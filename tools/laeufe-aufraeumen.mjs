@@ -36,6 +36,7 @@ import { secretZeilen } from './zugangs-secret-wache.mjs'
 import { holeSynchroJson, synchroWartezeitZeilen } from './synchro-wartezeit.mjs'
 import { meldeRoteSammlerPrs } from './rote-sammler-prs.mjs'
 import { eskalationsText } from './wache-eskalation.mjs'
+import { wartendeAus } from './cr-handlaeufe.mjs'
 import { wacheZeilen } from './wache-bilanz.mjs'
 import { fixZusatz } from './wache-fix-gemergt.mjs'
 import { zugHaltZeilen } from './zug-halt.mjs'
@@ -173,7 +174,7 @@ async function main() {
   for (const zeile of haltZeilen) console.log(zeile)
   const frachtZeilen = zugFrachtZeilen(gh, REPO, Date.now())
   for (const zeile of frachtZeilen) console.log(zeile)
-  const quellenZeilen = eskalationsText(gesundheitsDatei(), Date.now(), fixZusatz(wurzel()))
+  const quellenZeilen = eskalationsText(gesundheitsDatei(), Date.now(), fixZusatz(wurzel()), (name) => wartendeAus(name, wurzel()))
   for (const zeile of quellenZeilen) console.log(zeile)
   for (const zeile of zurueckgehaltenZeilen(wurzel())) console.log(zeile)
   for (const zeile of weichWache(ghStapel, REPO, wurzel(), Date.now(), weichSpeicher())) console.log(zeile)

@@ -26,6 +26,8 @@ const gleich = (name: string, ist: unknown, soll: unknown) => pruefe(name, JSON.
 
 const kulisse = mkdtempSync(join(tmpdir(), 'lib-reine-helfer-7-'))
 const echteUhrZurueck = festeUhr('2026-12-05T12:00:00.000Z')
+// Diese Prüfung vergleicht die Länge der Pausen: ohne die Kürzung von check:logic (tools/lauf-tempo.mjs).
+delete process.env.AK_PAUSE_HOECHSTENS_MS
 const echtesSetTimeout = globalThis.setTimeout
 const echtesFetch = globalThis.fetch
 const echtesWarn = console.warn

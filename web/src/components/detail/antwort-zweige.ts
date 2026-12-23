@@ -70,7 +70,9 @@ export function filmAntwort({ title, releases, today, hatSynchro, raus, gesamt }
   )
   const ohneWeg =
     !(title.streams ?? []).length && !(title.watchLinks ?? []).length && !imKino && !releases.some((r) => r.releaseType === 'disc')
-  return { art: 'film' as const, hatSynchro, raus, gesamt, ohneWeg, imKino }
+  /* Ein deutscher Kinostart steht noch aus (Witch on the Holy Night): eine Ankündigung, kein Nein. */
+  const kinoKommt = imKino && !hatSynchro && releases.some((r) => r.platform === 'kino' && !r.sprache && (r.schedule?.firstEpisodeDate ?? '') > today)
+  return { art: 'film' as const, hatSynchro, raus, gesamt, ohneWeg, imKino, ...(kinoKommt && { kinoKommt }) }
 }
 
 /** Die Antwort, solange Termine ausstehen (aus `berechneAntwort` herausgelöst). */

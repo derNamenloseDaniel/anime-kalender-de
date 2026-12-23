@@ -76,6 +76,41 @@ console.log('Variante mit Bestandstermin: unverändert')
   pruefe('aniSearchTermine liefert für Varianten mit Bestandstermin nichts (der Bestand bleibt maßgeblich)', varianten.filter((v) => v.release).every((v) => aniSearchTermine(v, { id: title.id, name: 'x' }, '2000-01-01').length === 0))
 }
 
+console.log('Verschobener Tag: die Zeile nennt den Tag aus dem Kalender')
+{
+  /* Quellen als [Tag, Stand]; der Termin steht am 25.02., die aniSearch-Artikel noch an den Tagen davor. */
+  type Stand = [string, 'aktuell' | 'ueberholt']
+  const quelle = ([sagt, stand]: Stand) => {
+    const url = 'https://example.org'
+    return { url, sagt, stand }
+  }
+  const termin = (quellen?: Stand[]) =>
+    ({
+      slug: 't-7',
+      titleId: title.id,
+      name: 'Sakamoto Days – Vol. 7',
+      platform: 'disc',
+      releaseType: 'disc',
+      schedule: { firstEpisodeDate: '2027-02-25' },
+      sources: [],
+      quellen: quellen?.map(quelle),
+    }) as unknown as Release
+  const tage = (quellen?: Stand[]) => {
+    const artikel = [art('Vol. 7', 'b', '2027-01-28', 900320), art('Vol. 7', 'd', '2027-03-04', 900321)]
+    const v = variantenVon(discAusgabenVon(artikel, [termin(quellen)], title), 'Sakamoto Days')
+    return v.map((x) => `${x.datumJe.b} ${x.datumJe.d}`).join()
+  }
+  const verschoben = tage([['2027-02-25', 'aktuell'], ['2027-01-28', 'ueberholt']])
+  pruefe('überholter Tag wird zum Kalendertag, ein anderer Tag daneben bleibt', verschoben === '2027-02-25 2027-03-04', verschoben)
+  const beide = tage([['2027-01-28', 'ueberholt'], ['2027-03-04', 'ueberholt']])
+  pruefe('zwei überholte Tage (Kette): beide Formate', beide === '2027-02-25 2027-02-25', beide)
+  const uneinig = tage([['2027-01-28', 'aktuell']])
+  pruefe('abweichender Tag ohne „überholt“ bleibt', uneinig === '2027-01-28 2027-03-04', uneinig)
+  pruefe('Termin ohne Quellenliste: nichts geändert', tage() === '2027-01-28 2027-03-04', tage())
+  const ohneTermin = variantenVon(discAusgabenVon([art('Vol. 8', 'b', '2027-01-28', 900322)], [], title), 'Sakamoto Days')
+  pruefe('Zeile ohne Termin behält den Artikeltag', ohneTermin[0]!.datumJe.b === '2027-01-28', ohneTermin[0]!.datumJe)
+}
+
 console.log('Kennung')
 {
   const a = termine([art('Vol. 3', 'b', '2027-02-05', 900301)])

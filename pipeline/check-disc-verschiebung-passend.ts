@@ -83,6 +83,30 @@ const stand = (r: Release, url: string) => r.quellen?.find((q) => q.url === url)
   pruefe('Kette zieht weiter: alte Ankündigung sagt 06.11., Grund nennt 05.02.', stand(weiter[0]!, A)?.sagt === '2026-11-06' && stand(weiter[0]!, A)?.grund === 'Termin verschoben auf: 2027-02-05', stand(weiter[0]!, A))
 }
 
+/* Tag schon passend: Der jüngste Artikel der Kette, der ihn nennt, kommt zu den Quellen (Beleg der Meldung). */
+{
+  const T2 = 'https://www.anime2you.de/news/900010/'
+  const zweimal = [...artikel, { articleUrl: T2, publishedAt: '2026-10-16', verschiebungen: [{ titel: 'Dragon Maid (Steelbook)', alt: '2026-12-04', neu: '2027-02-05' }] }]
+  const lauf = (sources: string[], quellen?: Release['quellen']) => {
+    const rs = [{ ...disc('Dragon Maid (Steelbook)', '2027-02-05', sources), ...(quellen ? { quellen } : {}) }]
+    verschiebungenAnwenden(rs, zweimal, '2026-12-01', new Map())
+    return rs[0]!
+  }
+  const ohne = lauf([SHOP])
+  pruefe('fehlt der jüngste Artikel: nur er kommt dazu, hinten, der Shop bleibt', ohne.sources.join(' ') === `${SHOP} ${T2}`, ohne.sources)
+  pruefe('… als aktuelle Quelle mit dem gezeigten Tag', stand(ohne, T2)?.stand === 'aktuell' && stand(ohne, T2)?.sagt === '2027-02-05', stand(ohne, T2))
+  pruefe('… die vorhandene Quelle bekommt keine Aussage angedichtet', stand(ohne, SHOP) !== undefined && stand(ohne, SHOP)?.sagt === undefined, stand(ohne, SHOP))
+  pruefe('… beide Einträge vollständig', JSON.stringify(ohne.quellen?.map((x) => [x.url, x.name, x.gesehenAm, x.stand])) === JSON.stringify([[SHOP, 'shop.example', '2026-12-01', 'aktuell'], [T2, 'anime2you.de', '2026-12-01', 'aktuell']]), ohne.quellen)
+  const mitAlt = lauf([A])
+  pruefe('mit älterer Ankündigung: sie bleibt überholt, der jüngste Artikel kommt dazu', stand(mitAlt, A)?.stand === 'ueberholt' && stand(mitAlt, T2)?.stand === 'aktuell' && mitAlt.quellen?.length === 2, mitAlt.quellen)
+  const schon = lauf([T2.replace(/\/$/, '')])
+  pruefe('Artikel schon in sources (ohne Schrägstrich): nichts doppelt', schon.sources.length === 1 && schon.quellen === undefined, schon.sources)
+  const nurAdresse = lauf([T2], [{ url: SHOP, name: 'x', gesehenAm: '2026-10-20', sagt: '2027-02-05' }])
+  pruefe('Artikel nur in sources (quellen ohne ihn): nichts doppelt', nurAdresse.sources.length === 1 && nurAdresse.quellen?.length === 1, nurAdresse.sources)
+  const nurQuelle = lauf([], [{ url: T2, name: 'x', gesehenAm: '2026-10-20', sagt: '2027-02-05' }])
+  pruefe('Artikel nur in quellen: nichts doppelt', nurQuelle.quellen?.length === 1 && nurQuelle.sources.length === 0, nurQuelle.quellen)
+}
+
 /* Handdatei: Zusammenführen (Bestand gewinnt) und Verdrahtung gegen die echte Datei. */
 {
   const zeile = { titel: 'Dragon Maid (Steelbook)', alt: '2026-11-06', neu: '2026-12-04' }

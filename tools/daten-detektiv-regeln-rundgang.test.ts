@@ -45,26 +45,31 @@ const bestand = (b: Partial<Bestand>): Bestand => ({ ...leer, heute: HEUTE, jetz
 
 // ---- DD-33: Überschrift gegen Status-Pille ----
 {
-  const mononoke = titel(1)
-  const alt = titel(2, { streams: [], jpEnd: undefined, dubConfidence: 'low', deErstausgabe: { von: '1997-11-10', bis: '1998-07-01', synchro: true } })
+  /* Ausgabe ohne Synchro-Marke und ohne Sprechrollen: Die Überschrift zählt sie, die Pille nicht. */
+  const nurAusgabe = { streams: [], jpEnd: undefined, dubConfidence: 'low', deErstausgabe: { von: '2016-04-07' } } as unknown as Partial<Title>
+  /* Seit 22.12.2026 behoben (`shared/deutsch-erschienen.ts`): Neuausgabe eines erschienenen Titels, Erstausgabe ohne Weg. */
+  const mononoke = titel(7)
+  const alt = titel(8, { streams: [], jpEnd: undefined, dubConfidence: 'low', deErstausgabe: { von: '1997-11-10', bis: '1998-07-01', synchro: true } })
   const eris = titel(3, { episodes: 1, format: 'SPECIAL', deErstausgabe: { von: '2027-02-05', synchro: true } })
   const onePiece = titel(4, { deErstausgabe: { von: '2003-04-22', synchro: true } })
   const schalter = { ...titel(5), os: true } as Title
-  const releases = [disc('m-disc', 1, '2027-02-19'), woche('op', 4, '2026-12-07'), disc('s-disc', 5, '2027-02-19')]
-  const r = ueberschriftGegenPille(bestand({ titles: [mononoke, alt, eris, onePiece, schalter, titel(6)], releases }))
+  const releases = [disc('n-disc', 1, '2027-02-19'), disc('m-disc', 7, '2027-02-19'), woche('op', 4, '2026-12-07'), disc('s-disc', 5, '2027-02-19')]
+  const r = ueberschriftGegenPille(bestand({ titles: [titel(1, nurAusgabe), titel(2, nurAusgabe), eris, onePiece, schalter, titel(6), mononoke, alt], releases }))
   assert.equal(r.id, 'DD-33')
-  assert.deepEqual(keys(r), ['1', '2', '3'], 'Neuausgabe macht „TBA“, fehlender Weg „Termin unbekannt“, künftige Disc „Demnächst“; „Läuft“ bei weiterem Anbieter, Titel hinter dem Schalter und ein stimmiger Titel nicht')
+  assert.deepEqual(keys(r), ['1', '2', '3'], 'Ausgabe ohne Synchro-Marke mit und ohne künftige Disc, künftige Disc „Demnächst“; Neuausgabe eines erschienenen Titels, Erstausgabe ohne Weg, „Läuft“ bei weiterem Anbieter, Titel hinter dem Schalter und ein stimmiger Titel nicht')
   assert.match(r.treffer[0]!.text, /Kachel unter „Schon erschienen“ trägt „TBA“/)
   assert.match(r.treffer[1]!.text, /„Schon erschienen“ trägt „Termin unbekannt“/)
   assert.match(r.treffer[2]!.text, /„Demnächst“ trägt „Erschienen“/)
   assert.equal(r.treffer[0]!.ort, '/t/t1/')
-  assert.equal(r.geprueft, 5, 'Nenner ohne den Titel hinter dem Schalter')
+  assert.equal(r.geprueft, 7, 'Nenner ohne den Titel hinter dem Schalter')
 }
 
 // ---- DD-34: Datenbank-Gruppe gegen Kasten ----
 {
-  /* The Detective Is Already Dead Staffel 2: Prime-Eintrag vom Start mit Untertiteln liegt vor der deutschen Wochenserie. */
-  const detective = titel(1, { jpYear: 2026, jpEnd: '2026-12-30' })
+  /* Ein früherer Start mit Folgenzahl gilt der Datenbank als erste Fassung, der Kasten nennt die laufende Wochenserie. */
+  const mitZahl = titel(1, { jpYear: 2026, jpEnd: '2026-12-30' })
+  /* The Detective Is Already Dead Staffel 2: Prime-Eintrag vom Start mit Untertiteln vor der deutschen Wochenserie, seit 22.12.2026 „Läuft jetzt“. */
+  const detective = titel(12, { jpYear: 2026, jpEnd: '2026-12-30' })
   const eris = titel(2, { episodes: 1, format: 'SPECIAL', deErstausgabe: { von: '2027-02-05', synchro: true } })
   const laeuft = titel(3, { jpYear: 2026, jpEnd: '2026-12-30' })
   const fertig = titel(4)
@@ -75,13 +80,14 @@ const bestand = (b: Partial<Bestand>): Bestand => ({ ...leer, heute: HEUTE, jetz
   const film = titel(7, { format: 'MOVIE', episodes: 1, deErstausgabe: { von: '2027-02-05', synchro: true } })
   const teil = titel(8, { deErstausgabe: { von: '2027-02-05', synchro: true }, streams: [weg({ dubRanges: [] })], episodes: 12 })
   const releases = [
-    woche('d-cr', 1, '2026-10-26'), release('d-prime', 1, '2026-10-05', { platform: 'primevideo', schedule: { firstEpisodeDate: '2026-10-05' } }),
+    woche('z-cr', 1, '2026-10-26'), release('z-prime', 1, '2026-10-05', { platform: 'primevideo', schedule: { firstEpisodeDate: '2026-10-05', episodeCount: 9 } }),
+    woche('d-cr', 12, '2026-10-26'), release('d-prime', 12, '2026-10-05', { platform: 'primevideo', schedule: { firstEpisodeDate: '2026-10-05' } }),
     woche('l-cr', 3, '2026-10-26'),
     woche('w-rtl', 5, '2026-06-05', { platform: 'rtlplus', tvLetzteSichtung: '2026-12-18', schedule: { firstEpisodeDate: '2026-06-05', episodeCount: 3 } }),
     woche('o-rtl', 11, '2026-06-05', { platform: 'rtlplus', tvLetzteSichtung: '2026-12-18', schedule: { firstEpisodeDate: '2026-06-05', episodeCount: 3, episodeCountAssumed: true, episodeCountNurGesichtet: true } }),
     release('k-cr', 6, '2027-01-04'),
   ]
-  const b = bestand({ titles: [detective, eris, laeuft, fertig, wiederholung, kuenftig, film, teil, offen], releases })
+  const b = bestand({ titles: [mitZahl, eris, laeuft, fertig, wiederholung, kuenftig, film, teil, offen, detective], releases })
   const ohneZahl = sichtVon(b).antwortVon(offen)
   assert.ok(ohneZahl?.art === 'fertig', 'Fixture: Kasten „fertig“')
   /* Der Bau nennt bei Beyblade X keine Gesamtzahl; hier ausdrücklich so gesetzt. */
@@ -93,7 +99,7 @@ const bestand = (b: Partial<Bestand>): Bestand => ({ ...leer, heute: HEUTE, jetz
   assert.match(r.treffer[0]!.text, /Datenbank „Schon erschienen“, Kasten nennt Folge 10 am 2026-12-28/)
   assert.match(r.treffer[1]!.text, /Datenbank „Demnächst“ \(ab 2027-02-05\), Kasten sagt „auf Deutsch erschienen“/)
   assert.match(r.treffer[2]!.text, /„Läuft jetzt“/)
-  assert.equal(r.geprueft, 9)
+  assert.equal(r.geprueft, 10)
 
   /* Teilweise deutsch und noch „Demnächst“. */
   const halb = titel(9, { episodes: 12, hasVoices: true, streams: [], deErstausgabe: { von: '2027-02-05', synchro: true, teil: true } })
@@ -106,17 +112,20 @@ const bestand = (b: Partial<Bestand>): Bestand => ({ ...leer, heute: HEUTE, jetz
 
 // ---- DD-35: Kasten verneint die deutsche Fassung ----
 {
-  const voltron = titel(1, { streams: [] })
+  /* Ein Streaming-Start belegt keinen deutschen Ton, der Kasten verneint weiter. */
+  const nurStart = titel(1, { streams: [] })
+  /* Voltron: vergangene DVDs belegen die Fassung (seit 22.12.2026). */
+  const voltron = titel(8, { streams: [] })
   const film = titel(2, { streams: [], format: 'MOVIE', episodes: 1 })
   const angekuendigt = titel(3, { streams: [], synchroAnkuendigung: { zeitraum: '2027', quelle: 'https://www.ksm-anime.de/x', stand: '2026-12-01' } as Title['synchroAnkuendigung'] })
   const filmDeutsch = titel(4, { format: 'MOVIE', episodes: 1 })
   const schalter = { ...titel(5, { streams: [] }), os: true } as Title
-  const r = kastenVerneint(bestand({ titles: [voltron, film, angekuendigt, filmDeutsch, schalter, titel(6)], releases: [disc('v1', 1, '2008-03-31'), disc('v2', 1, '2008-08-25')] }))
+  const r = kastenVerneint(bestand({ titles: [nurStart, film, angekuendigt, filmDeutsch, schalter, titel(6), voltron], releases: [release('s1', 1, '2025-03-31'), release('s2', 1, '2025-08-25', { platform: 'primevideo' }), disc('v1', 8, '2008-03-31')] }))
   assert.equal(r.id, 'DD-35')
-  assert.deepEqual(keys(r), ['1', '2'], 'Serie und Film ohne Beleg; mit Zeitraum angekündigte Synchro, Film und Serie auf Deutsch sowie Titel hinter dem Schalter nicht')
-  assert.match(r.treffer[0]!.text, /Kalender: DVD \/ Blu-ray 2008-03-31, DVD \/ Blu-ray 2008-08-25$/, 'der Fund nennt die deutschen Termine')
+  assert.deepEqual(keys(r), ['1', '2'], 'Serie und Film ohne Beleg; Serie mit vergangener DVD, mit Zeitraum angekündigte Synchro, Film und Serie auf Deutsch sowie Titel hinter dem Schalter nicht')
+  assert.match(r.treffer[0]!.text, /Kalender: Crunchyroll 2025-03-31, Prime Video 2025-08-25$/, 'der Fund nennt die Termine')
   assert.match(r.treffer[1]!.text, /mit deutscher Fassung$/, 'ohne Termin kein Kalender-Zusatz')
-  assert.equal(r.geprueft, 5)
+  assert.equal(r.geprueft, 6)
   const angesagt = titel(7, { streams: [], ankuendigung: { platform: 'crunchyroll', synchro: 'angekuendigt', quellen: ['https://x/'], stand: '2026-12-01' } as unknown as Title['ankuendigung'] })
   assert.deepEqual(keys(kastenVerneint(bestand({ titles: [angesagt] }))), [], 'angekündigte Synchro: der Kasten sagt „angekündigt“, nicht „keine“')
 }
@@ -125,13 +134,22 @@ const bestand = (b: Partial<Bestand>): Bestand => ({ ...leer, heute: HEUTE, jetz
 {
   const teil2 = titel(1, { titleEn: 'Orient Part 2', titleRomaji: 'Orient: Awajishima Gekitou-hen' })
   const deutsch = titel(2, { titleDe: 'Die Tagebücher der Apothekerin', titleRomaji: 'Kusuriya no Hitorigoto' })
-  const r = sucheFindetNameNicht(bestand({ titles: [teil2, deutsch, { ...titel(3, { titleEn: 'Orient Part 2' }), os: true } as Title] }))
+  const titles = [teil2, deutsch, { ...titel(3, { titleEn: 'Orient Part 2' }), os: true } as Title]
+  assert.deepEqual(keys(sucheFindetNameNicht(bestand({ titles }))), [], 'die Suche kennt den angezeigten Namen')
+  assert.equal(sichtVon(bestand({ titles })).sucheFindet(deutsch, 'Voltron'), false, 'ein fremder Name findet ihn nicht')
+  /* Rückfall nachgestellt: Gesucht wird wieder nur im Rohnamen. */
+  const nurRohname = (b: Bestand): Bestand => {
+    const echt = sichtVon(b).sucheFindet
+    sichtVon(b).sucheFindet = (t, name) => t.id !== 1 && echt(t, name)
+    return b
+  }
+  const r = sucheFindetNameNicht(nurRohname(bestand({ titles })))
   assert.equal(r.id, 'DD-36')
   assert.deepEqual(keys(r), ['1'], 'die Kachel sagt „Teil 2“, gesucht wird in „Part 2“')
   assert.match(r.treffer[0]!.text, /Suche nach „Orient Teil 2“/)
   assert.equal(r.geprueft, 2)
-  assert.deepEqual(keys(sucheFindetNameNicht(bestand({ titles: [teil2], synonyme: { 1: ['Orient Teil 2'] } }))), [], 'ein Synonym mit dem Namen genügt')
-  assert.deepEqual(keys(sucheFindetNameNicht(bestand({ titles: [teil2], synonyme: { 1: ['Orient'] } }))), ['1'], 'ein Synonym ohne alle Wörter genügt nicht')
+  assert.deepEqual(keys(sucheFindetNameNicht(nurRohname(bestand({ titles: [teil2], synonyme: { 1: ['Orient Teil 2'] } })))), [], 'ein Synonym mit dem Namen genügt')
+  assert.deepEqual(keys(sucheFindetNameNicht(nurRohname(bestand({ titles: [teil2], synonyme: { 1: ['Orient'] } })))), ['1'], 'ein Synonym ohne alle Wörter genügt nicht')
 }
 
 // ---- DD-37: Disc-Zeile gegen Kalender ----
@@ -195,7 +213,11 @@ const bestand = (b: Partial<Bestand>): Bestand => ({ ...leer, heute: HEUTE, jetz
 {
   const titles = [titel(1), titel(2), titel(3, { streams: [weg({ dub: undefined })] }), titel(4), titel(5), titel(6), titel(7, { streams: [weg(), weg({ platform: 'netflix' }), weg({ platform: 'adn', dub: false })] })]
   const releases = [disc('a', 1, '2027-02-19'), release('b', 2, '2026-01-01'), disc('b2', 2, '2027-02-19'), disc('c', 3, '2027-02-19'), release('d', 4, '2026-09-24', { platform: 'tv' }), release('e', 5, '2026-08-18', { platform: 'kino', releaseType: 'movie' }), disc('g', 7, '2027-02-19')]
-  const r = kachelNenntKeinenStream(bestand({ titles, releases }))
+  const b = bestand({ titles, releases })
+  assert.deepEqual(keys(kachelNenntKeinenStream(b)), [], 'die Kachel nennt den deutschen Stream')
+  /* Rückfall nachgestellt: Die Kachel nennt das erste Release. */
+  sichtVon(b).kachelPlattform = (t) => sichtVon(b).releasesVon(t.id)[0]?.platform ?? t.streams[0]?.platform
+  const r = kachelNenntKeinenStream(b)
   assert.equal(r.id, 'DD-40')
   assert.deepEqual(keys(r), ['1', '4', '5', '7'], 'Disc, TV und Kino vorn; Stream vorn, Titel ohne deutschen Stream und Titel ohne Termin nicht')
   assert.match(r.treffer[0]!.text, /Kachel nennt „DVD \/ Blu-ray“, auf Deutsch streambar bei Crunchyroll$/)
@@ -297,7 +319,7 @@ const bestand = (b: Partial<Bestand>): Bestand => ({ ...leer, heute: HEUTE, jetz
 // ---- Liste, Einstufung, Meldegrenze ----
 {
   const ids = regelnSeite(bestand({})).map((r) => r.id)
-  assert.deepEqual(ids.slice(6), ['DD-33', 'DD-34', 'DD-35', 'DD-36', 'DD-37', 'DD-38', 'DD-39', 'DD-40', 'DD-41', 'DD-42', 'DD-43'], 'alle elf Regeln laufen im täglichen Lauf')
+  assert.deepEqual(ids.slice(6, 17), ['DD-33', 'DD-34', 'DD-35', 'DD-36', 'DD-37', 'DD-38', 'DD-39', 'DD-40', 'DD-41', 'DD-42', 'DD-43'], 'alle elf Regeln laufen im täglichen Lauf')
   for (const id of ids) assert.equal(EINSTUFUNG[id]?.empfehlung, 'nein', `${id}: eingestuft, nicht in der Wochenwache`)
   assert.ok(ids.slice(6).every((id) => !MESSUNG.has(id)), 'Funde, keine Messungen')
   assert.equal(HOECHSTENS, ids.length, 'tools/seiten-detektiv-melden.mjs meldet jede Regel, keine fällt still weg')

@@ -77,11 +77,15 @@ pruefe('kanal-erbt: Blase „Deutsch laut Anbieter“, nicht „✓ Deutsch“',
 pruefe('joyn-pauschal: Blase „Deutsch laut Anbieter“, nicht „✓ Deutsch“', nurJoyn.includes('Deutsch laut Anbieter') && !nurJoyn.includes('✓ Deutsch'), nurJoyn.slice(0, 300))
 pruefe('Blase des Anbieters ist grau (bg-ak-fremd), nicht grün', nurAbgeleitet.includes('bg-ak-fremd') && !nurAbgeleitet.includes('bg-ak-gut'), nurAbgeleitet.slice(0, 300))
 pruefe('gemessener Stream bleibt deutsch, ohne sichtbares Schild (Gegenprobe)', nurGemessen.includes('Deutsche Synchro') && !nurGemessen.includes('bg-ak-gut') && !nurGemessen.includes('Deutsch laut Anbieter'), nurGemessen.slice(0, 300))
-const beide = sortiertVon([abgeleitet, gemessen]).flatMap((x) => x.plattformen)
-pruefe('Horimiya: abgeleiteter und gemessener Prime-Weg bleiben beide Pillen', beide.length === 2 && beide.some((s) => !s.dubAbgeleitet), beide)
-pruefe('Horimiya, gemessener zuerst: ebenso beide Pillen', sortiertVon([gemessen, abgeleitet]).flatMap((x) => x.plattformen).length === 2)
+/* Bis 22.12.2026 blieben beide; seit „eine Pille je Anbieter“ stünde derselbe Kanal mit denselben Folgen zweimal in einer Pille. */
+const nurDerGemessene = (streams: StreamLink[]): boolean => {
+  const bleibt = sortiertVon(streams).flatMap((x) => x.plattformen)
+  return bleibt.length === 1 && !bleibt[0].dubAbgeleitet
+}
+pruefe('Horimiya: derselbe Kanal steht einmal, der gemessene Weg bleibt', nurDerGemessene([abgeleitet, gemessen]))
+pruefe('Horimiya, gemessener zuerst: ebenso', nurDerGemessene([gemessen, abgeleitet]))
 const horimiya = markup([abgeleitet, gemessen])
-pruefe('Horimiya: nur der abgeleitete Weg trägt ein Schild, der gemessene keins', horimiya.includes('Deutsch laut Anbieter') && horimiya.includes('data-voll-deutsch') && !horimiya.includes('✓ Deutsch'), horimiya.slice(0, 300))
+pruefe('Horimiya: der gemessene Weg trägt kein Schild „laut Anbieter“', !horimiya.includes('Deutsch laut Anbieter') && horimiya.includes('data-voll-deutsch') && !horimiya.includes('✓ Deutsch'), horimiya.slice(0, 300))
 const teil = (von: number, bis: number, extra: Partial<StreamLink>): StreamLink => ({ ...prime('B0TEILWEG', extra), teilBereich: { von, bis } })
 pruefe('Teilwege: anschließend, aber einer abgeleitet, einer gemessen: nicht zu einer Pille gefaltet', falteTeilwege([teil(1, 6, { dubAbgeleitet: 'kanal-erbt' }), teil(7, 12, {})]).length === 2)
 pruefe('Teilwege: anschließend und beide gemessen: eine Pille (Gegenprobe)', falteTeilwege([teil(1, 6, {}), teil(7, 12, {})]).length === 1)

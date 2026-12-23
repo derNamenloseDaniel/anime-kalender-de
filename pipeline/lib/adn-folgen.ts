@@ -86,6 +86,32 @@ export function sortiereFolgen(episodes: AdnEpisode[]): void {
   )
 }
 
+/** Die Katalogserie mit den deutschen Folgen (`vde`) einer frischen Antwort; `undefined`, wenn die Antwort keine nennt. */
+export function mitFrischenFolgen(alt: AdnShow, videos: readonly AdnVideo[]): AdnShow | undefined {
+  const episodes: AdnEpisode[] = []
+  for (const v of videos.filter((v) => v.languages?.includes('vde'))) {
+    const when = toBerlin(v.releaseDate)
+    if (when) episodes.push(episodeAus(v, when))
+  }
+  if (!episodes.length) return undefined
+  sortiereFolgen(episodes)
+  return { ...alt, episodes, batch: bestimmeRhythmus(episodes) !== 'weekly' && episodes.length > 1 }
+}
+
+/**
+ * Trägt neue deutsche Folgen laufender Serien in den Katalog ein. Der Kalender nennt seit 02.12.2026 kein `vde` mehr; ohne diesen Schritt kämen sie
+ * erst mit dem Wochenlauf an. Nur Zuwachs zählt: Weniger Folgen beurteilt der Katalog-Lauf mit seiner Frist (`adn-katalog-frist.ts`).
+ */
+export function katalogNachfuehren(katalog: readonly AdnShow[], frisch: ReadonlyMap<number, readonly AdnVideo[]>): { shows: AdnShow[]; zeilen: string[] } {
+  const zeilen: string[] = []
+  const shows = katalog.map((alt) => {
+    const neu = mitFrischenFolgen(alt, frisch.get(alt.showId) ?? [])
+    if (!neu || neu.episodes.length <= alt.episodes.length) return alt
+    zeilen.push(`${alt.title}: ${alt.episodes.length} → ${neu.episodes.length} Folgen`)
+    return neu
+  })
+  return { shows, zeilen }
+}
 
 /** Ein Eintrag der Serienliste von ADN (`/show`), soweit wir ihn brauchen. */
 export interface AdnListenEintrag {

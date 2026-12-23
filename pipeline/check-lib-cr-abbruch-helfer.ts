@@ -163,6 +163,8 @@ const titel = (id: number, format: string, episodes: number | undefined, namen: 
 // ---------------------------------------------------------------------------------------------------------------------
 // leseAlleSeitenanzeige: Schleife über Adressen; Fehlschlag wird nie gespeichert; alle 10 Adressen gesichert; Rückgabe = Seiten ohne deutsche Tonspur
 {
+  // Diese Prüfung vergleicht die Länge der Pausen: ohne die Kürzung von check:logic (tools/lauf-tempo.mjs).
+  delete process.env.AK_PAUSE_HOECHSTENS_MS
   const warteAlt = globalThis.setTimeout
   // `sleep(1500)` je Adresse würde die Prüfung unnötig ausbremsen: Zeitgeber sofort auslösen (nur in diesem Block).
   const wartezeiten: number[] = []

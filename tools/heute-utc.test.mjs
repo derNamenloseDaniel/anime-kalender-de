@@ -183,6 +183,7 @@ try {
     assert.deepEqual(funde(`${quelle}\n`), [], `zählt nicht: ${JSON.stringify(quelle)}`)
   }
   assert.deepEqual(funde('// new Date().toISOString().slice(0, 10)\nconst t = 1\n'), [], 'Zeilenkommentar')
+  assert.deepEqual(funde('const t = new Date().toI\\u0053OString().slice(0, 10)\n'), ['pipeline/a.ts:1'], 'der Textfilter übersieht keine Escape-Schreibweise')
 
   // Reichweite: getrackte Code-Dateien in den fünf Ordnern; nichts sonst.
   const zeile = 'const t = new Date().toISOString().slice(0, 10)\n'

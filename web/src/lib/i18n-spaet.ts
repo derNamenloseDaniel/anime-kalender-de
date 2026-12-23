@@ -158,6 +158,9 @@ export const TEXTE_SPAET = {
     'Führt zu {count} unserer Einträge. Der Anbieter teilt die Reihe womöglich anders in Staffeln.',
   'detail.dubNurEine': 'nur Fg. 1',
   'detail.kanalAuch': 'auch per Kanal: {namen}',
+  'detail.kanalNurMit': 'nur mit {name}-Kanal',
+  'detail.kanalName': '{name}-Kanal',
+  'detail.primeAbo': 'Prime-Abo',
   'detail.kanalEigenesAbo': 'Kanal {name}: eigenes Abo über Amazon.',
   'detail.kanalEigenesAboAnbieter': 'Kanal {name}: eigenes Abo über Amazon, nicht das {name}-Abo.',
   'detail.dubUntilTitel': 'Deutscher Ton bis Folge {n}',
@@ -448,7 +451,7 @@ export const TEXTE_SPAET = {
   'news.loadingPrefs': 'Einstellungen werden geladen …',
   'news.allPlatforms': 'alle',
   'fav.gesehenBis': 'gesehen bis',
-  'fav.gesehenHinweis': 'Bis zu welcher Folge du geschaut hast — erschienen ist bis Folge {n}. Bleibt nur in diesem Browser.',
+  'fav.gesehenHinweis': 'Bis zu welcher Folge du geschaut hast — erschienen ist bis Folge {n}. Mit Newsletter-Abo auf allen deinen Geräten gleich.',
   'news.franchiseHint': 'Auch Neues aus gemerkten Reihen',
   'news.franchiseHintNote':
     'Erscheint zu einer Reihe, von der du etwas gemerkt hast, eine neue Staffel, ein Film oder ein Special, steht es in der nächsten Mail.',

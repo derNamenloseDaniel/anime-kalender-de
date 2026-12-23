@@ -33,6 +33,7 @@ import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import ts from 'typescript'
 import { ratscheExit, wirksamOderNull } from './ratsche-main.mjs'
+import { kannEnthalten } from './text-vorfilter.mjs'
 
 const WURZEL = resolve(import.meta.dirname, '..')
 const TESTNAME = /\.test\.(ts|mts|cts|tsx|js|mjs|cjs|jsx)$/
@@ -151,6 +152,7 @@ function misstLaufzeit(n) {
 /** Zeilen (1-basiert) mit einem Kommentar nach dem Muster `grund` (Vorgabe `uhr-echt: <Grund>`): Kommentare hängen als Trivia an einem Token, nie in einem String. */
 function ausnahmeZeilen(sf, text, grund) {
   const zeilen = new Set()
+  if (!grund.test(text)) return zeilen
   // Hinter dem Ende von Knoten und Token: ein Kommentar derselben Zeile ist immer Trailing-Trivia des Tokens davor.
   const kommentare = (pos) => ts.getTrailingCommentRanges(text, pos) ?? []
   const besuche = (n) => {
@@ -166,8 +168,17 @@ function ausnahmeZeilen(sf, text, grund) {
   return zeilen
 }
 
+/** Ohne einen dieser Namen im Text findet die Regel nichts, der Syntaxbaum entfällt (22.12.2026: 41 s → siehe PR „Datenprüfungen wieder schneller“). */
+const VORFILTER = new Map([
+  [liestUhr, ['Date']],
+  [liestUhrIndirekt, [...ZEIT_HELFER]],
+  [misstLaufzeit, ['performance', 'hrtime']],
+])
+
 /** Fundstellen `pfad:zeile` einer Quelle, eine je Vorkommen; `liest` entscheidet je Knoten (Vorgabe: direkte Uhr). */
 export function stellenInQuelle(pfad, text, liest = liestUhr, grund = GRUND) {
+  const namen = VORFILTER.get(liest)
+  if (namen && !kannEnthalten(text, namen)) return []
   const sf = quellbaum(pfad, text)
   const frei = ausnahmeZeilen(sf, text, grund)
   const funde = []
@@ -249,6 +260,7 @@ function laesstUhrWeg(n, vorgaben, eigene) {
 
 /** Aufrufe in einer Testdatei, die das Uhr-Argument weglassen; ein lokal neu definierter Name zählt nicht. */
 export function stellenOhneUhrArgument(pfad, text, vorgaben) {
+  if (!kannEnthalten(text, [...vorgaben].filter(([, pos]) => pos >= 0).map(([name]) => name))) return []
   const eigene = new Set(funktionen(pfad, text).map((f) => f.name))
   return stellenInQuelle(pfad, text, (n) => laesstUhrWeg(n, vorgaben, eigene))
 }
@@ -384,6 +396,7 @@ function istExportiert(anweisung) {
 
 /** Namen der Funktionen auf oberster Ebene mit `export` und einem Parameter mit Uhr-Vorgabe (`function f(x, jetzt = new Date())`, `export const f = (jetzt = Date.now()) => …`). */
 export function exportierteUhrVorgaben(pfad, text) {
+  if (!kannEnthalten(text, ['Date', ...ZEIT_HELFER])) return []
   const sf = quellbaum(pfad, text)
   const mitUhr = (fn) => fn.parameters.some((p) => p.initializer !== undefined && istUhrWert(p.initializer))
   const namen = []
@@ -488,6 +501,7 @@ export function internVorgaben(definitionen) {
 
 /** Aufrufe `f(…)`/`x.f(…)` der Namen in einer Quelle (unabhängig von der Argumentzahl); ein lokal definierter Name zählt nicht. */
 export function stellenInternAufruf(pfad, text, namen) {
+  if (!kannEnthalten(text, [...namen])) return []
   const eigene = new Set(funktionen(pfad, text).map((f) => f.name))
   const gesucht = new Set([...namen].filter((n) => !eigene.has(n)))
   return stellenInQuelle(pfad, text, (n) => ruftAuf(n, gesucht))
@@ -498,9 +512,13 @@ export function fundstellenIntern(quelle) {
   const git = execFileSync('git', ['-C', quelle, 'ls-files', '-z'], { encoding: 'utf8', windowsHide: true, maxBuffer: 1 << 28 }).split('\0')
   const quellen = git.filter((p) => QUELLNAME.test(p) && !TESTNAME.test(p))
   const texte = new Map(quellen.map((p) => [p, readFileSync(join(quelle, p), 'utf8')]))
-  const definitionen = []
-  for (const [p, t] of texte) definitionen.push(...uhrImRumpf(p, t).map((d) => ({ ...d, pfad: p })))
-  const namen = internVorgaben(definitionen)
+  const lies = ([p, t]) => uhrImRumpf(p, t).map((d) => ({ ...d, pfad: p }))
+  const angebot = (p) => /^(web\/src|shared)\//.test(p)
+  const eigene = [...texte].filter(([p]) => angebot(p)).flatMap(lies)
+  // Nur ein dort exportierter Name mit Uhr im Rumpf kann zählen; andere Dateien zählen als Definition nur, wenn sie einen solchen Namen nennen.
+  const kandidaten = [...new Set(eigene.filter((d) => d.exportiert && d.intern).map((d) => d.name))]
+  const fremde = [...texte].filter(([p, t]) => !angebot(p) && kannEnthalten(t, kandidaten)).flatMap(lies)
+  const namen = internVorgaben([...eigene, ...fremde])
   return [...texte].filter(([p]) => /^pipeline\//.test(p)).flatMap(([p, t]) => stellenInternAufruf(p, t, namen))
 }
 

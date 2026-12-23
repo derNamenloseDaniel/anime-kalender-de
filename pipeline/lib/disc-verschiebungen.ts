@@ -5,15 +5,16 @@
  * und tragen deren Namen — ein Name ist hier also eine Kennung, keine Ähnlichkeit. Übernommen
  * wird trotzdem nur, wenn unser Termin in der Kette der Verschiebungen steht; sonst kennt eine
  * andere Quelle etwas, das diese Tabelle nicht weiß. Heißt unser Eintrag anders als die Zeile
- * („Sailor Moon S" gegen „Sailor Moon – Staffel 3"), entscheidet die Staffelnummer
- * (`disc-verschiebungen-staffel.ts`). Hintergrund: docs/wissen/quellen.md,
+ * („Sailor Moon S" gegen „Sailor Moon – Staffel 3"), entscheidet die Staffelnummer, bei durchgezählten
+ * Bänden der Name ohne Teil (`disc-verschiebungen-staffel.ts`). Hintergrund: docs/wissen/quellen.md,
  * „Disc-Verschiebungen aus Anime2You".
  */
 import type { Quelle, Release, Title } from '../../shared/types.ts'
 import { addDays } from '../../shared/time.ts'
 import { istKalenderTag } from './kalender-tag.ts'
 import { quellenName } from './meldungen.ts'
-import { reihenIndex, staffelKette } from './disc-verschiebungen-staffel.ts'
+import { reihenIndex, staffelKette, teilKette } from './disc-verschiebungen-staffel.ts'
+import { titelnamenKetten } from './disc-verschiebungen-titelname.ts'
 import { buyUrlNachVerschiebung, type DiscIndex } from './disc-ean.ts'
 import { veroeffentlichungstage } from './disc-anisearch-datum.ts'
 
@@ -149,6 +150,18 @@ function alteAnkuendigungen(r: Release, kette: Kettenglied[], artikel: Verschieb
 }
 
 /**
+ * Der Tag passt schon (Handeintrag, aniSearch): Der jüngste Artikel der Kette, der ihn nennt, gehört trotzdem zu den Quellen des
+ * Termins, sonst kann er nicht Beleg der Meldung sein. `undefined`, wenn das Release ihn schon führt; die übrigen Quellen bleiben.
+ */
+function mitArtikelZumTag(r: Release, kette: Kettenglied[], heute: string): { sources: string[]; quellen: Quelle[] } | undefined {
+  const { url, neu } = kette.at(-1)!
+  const ohneStrich = (u: string): string => u.replace(/\/$/, '')
+  const bisher: Quelle[] = r.quellen ?? r.sources.map((u) => ({ url: u, name: quellenName(u), gesehenAm: heute, stand: 'aktuell' }))
+  if ([...r.sources, ...bisher.map((q) => q.url)].some((u) => ohneStrich(u) === ohneStrich(url))) return undefined
+  return { sources: [...r.sources, url], quellen: [...bisher, { url, name: quellenName(url), gesehenAm: heute, sagt: neu, stand: 'aktuell' }] }
+}
+
+/**
  * Zieht Disc-Termine nach, die ein Sammelartikel verschoben hat. Ersetzt die betroffenen Releases
  * im Array und gibt zurück, was sich geändert hat.
  */
@@ -161,16 +174,24 @@ export function verschiebungenAnwenden(
 ): { name: string; von: string; nach: string }[] {
   const nachName = ketten(artikel)
   const reihen = reihenIndex(titel.values())
+  const discNamen = new Set(releases.filter((r) => r.releaseType === 'disc').map((r) => discSchluessel(r.name)))
   const geaendert: { name: string; von: string; nach: string }[] = []
-  releases.forEach((r, i) => {
+  const discs = releases.filter((r) => r.releaseType === 'disc')
+  const eigene = new Map(discs.map((r) => {
     const name = discSchluessel(r.name)
-    const kette = r.releaseType === 'disc' ? (nachName.get(name) ?? staffelKette(name, titel.get(r.titleId), nachName, reihen)) : undefined
+    return [r, nachName.get(name) ?? staffelKette(name, titel.get(r.titleId), nachName, reihen) ?? teilKette(name, nachName, discNamen)]
+  }))
+  const ueberTitel = titelnamenKetten(discs, titel, nachName, new Set(discs.filter((r) => eigene.get(r))), discSchluessel)
+  releases.forEach((r, i) => {
+    const kette = eigene.get(r) ?? ueberTitel.get(r)
     const von = r.schedule.firstEpisodeDate
     if (!kette || !von) return
     const nach = kette.at(-1)!.neu
     if (von === nach) {
       const quellen = alteAnkuendigungen(r, kette, artikel, heute)
-      if (quellen) releases[i] = { ...r, quellen }
+      const stand = quellen ? { ...r, quellen } : r
+      const dazu = mitArtikelZumTag(stand, kette, heute)
+      if (quellen || dazu) releases[i] = { ...stand, ...dazu }
       return
     }
     if (!kette.some((g) => g.alt === von || g.neu === von)) return

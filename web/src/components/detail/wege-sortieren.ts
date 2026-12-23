@@ -2,6 +2,7 @@ import { type Zugangsart } from '@shared/zugangsart.ts'
 import { gruppiereKaufwege } from './pillen.tsx'
 import { type Title } from '@shared/types.ts'
 import { falteTeilwege } from './wege-falten.ts'
+import { einzelneWege, ohneGleicheWege } from './gleiche-wege.ts'
 import { bezugswegeOhneVerweisDoppel } from './weg-doppel.ts'
 
 /** Schlüssel einer Weg-Pille: Anbieter, Adresse und, wo ein Weg je Staffel geführt wird (Cartoons), sein Ausschnitt. */
@@ -15,21 +16,11 @@ export function sortiereNachZugang({ title }: {
   const arten: Zugangsart[] = ['kostenlos', 'abo', 'kauf', 'unbekannt']
   const gruppen = arten.map((art) => ({
     art,
-    /*
-      **Zwei gleiche Wege sind eine Pille** (18.09.2026). Amazon führt manchen Film
-      unter zwei Kennungen mit demselben Angebot („Giovannis Insel": B00TCOTQHS und
-      B00TE2CQLQ, beide Abo, beide DE ✓). 14 Titel zeigten zwei Prime-Pillen, die
-      sich durch nichts unterschieden. Zusammengelegt wird nur, was in Plattform,
-      Zugang, Sprachurteil und Folgenbereich übereinstimmt — sonst sagen die Pillen
-      Verschiedenes und bleiben beide. Im Datensatz stehen weiter beide.
-    */
-    plattformen: falteTeilwege(title?.streams ?? [])
-      .filter((s) => (s.zugang ?? 'abo') === art)
-      .filter((s, i, alle) => {
-        const sig = (x: typeof s) =>
-          `${x.platform}|${x.zugang ?? ''}|${x.dub}|${x.dubAbgeleitet ?? ''}|${JSON.stringify((x.dubRanges ?? []).filter((r) => r.dub).map((r) => [r.from, r.to]))}|${JSON.stringify(x.teilBereich ?? null)}`
-        return alle.findIndex((x) => sig(x) === sig(s)) === i
-      }),
+    /* Zwei gleiche Wege sind eine Pille (`gleiche-wege.ts`). */
+    plattformen: ohneGleicheWege(
+      falteTeilwege(title?.streams ?? []).filter((s) => (s.zugang ?? 'abo') === art),
+      title?.episodes ?? undefined,
+    ),
     /*
       **Was man ansieht, ist Stream — was man kauft, ist Disc.**
 
@@ -54,9 +45,9 @@ export function sortiereNachZugang({ title }: {
       Der Disc-Reiter nimmt deshalb nur noch `kind: 'buy'` — Händler, die einen
       Datenträger verschicken.
     */
-    streamWege: gruppiereKaufwege(
+    streamWege: einzelneWege(gruppiereKaufwege(
       bezugswegeOhneVerweisDoppel(title).filter((w) => w.kind === 'stream' && (w.zugang ?? 'abo') === art),
-    ),
+    )),
     shops: gruppiereKaufwege([
       /**
        * Kaufwege gehören in die Kauf-Gruppe, nicht in einen zweiten Block.

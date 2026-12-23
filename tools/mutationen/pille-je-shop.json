@@ -1,0 +1,327 @@
+[
+  {
+    "name": "Bezugsweg ohne Anbieter an der Pille",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/wege-zeilen.tsx",
+        "suche": "anbieter={anbieterDesShops(g.shop)}",
+        "ersetze": "anbieter={undefined}"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-je-shop.ts"
+    ]
+  },
+  {
+    "name": "Wege eines Hosts bleiben gebündelt",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/wege-sortieren.ts",
+        "suche": "streamWege: einzelneWege(gruppiereKaufwege(",
+        "ersetze": "streamWege: ((g: ReturnType<typeof gruppiereKaufwege>) => g)(gruppiereKaufwege("
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-je-shop.ts"
+    ]
+  },
+  {
+    "name": "Zusatz fehlt im Namen des Wegs",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/gleiche-wege.ts",
+        "suche": "shop: e.label ?",
+        "ersetze": "shop: !e.label ?"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-je-shop.ts"
+    ]
+  },
+  {
+    "name": "ganz gleiche Wege stehen doppelt",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/gleiche-wege.ts",
+        "suche": "return [...new Map(einzeln.map((w) => [`${w.shop}|${w.eintraege[0]!.url}`, w])).values()]",
+        "ersetze": "return einzeln"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-je-shop.ts"
+    ]
+  },
+  {
+    "name": "gleiche Adresse zweier Kanäle zählt als ein Weg",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/gleiche-wege.ts",
+        "suche": "[`${w.shop}|${w.eintraege[0]!.url}`, w]",
+        "ersetze": "[w.eintraege[0]!.url, w]"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-je-shop.ts"
+    ]
+  },
+  {
+    "name": "nichts gilt als gebündelt",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/gleiche-wege.ts",
+        "suche": "gebuendelt: g.eintraege.length > 1",
+        "ersetze": "gebuendelt: g.eintraege.length > 99"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-je-shop.ts"
+    ]
+  },
+  {
+    "name": "auch ein einzelner Weg gilt als gebündelt",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/gleiche-wege.ts",
+        "suche": "gebuendelt: g.eintraege.length > 1",
+        "ersetze": "gebuendelt: g.eintraege.length > 0"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-je-shop.ts"
+    ]
+  },
+  {
+    "name": "gebündelter Weg weicht dem Verweis",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/wege-sichtbar.ts",
+        "suche": "(w.gebuendelt ? undefined :",
+        "ersetze": "(w.gebuendelt && !w.gebuendelt ? undefined :"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-je-shop.ts"
+    ]
+  },
+  {
+    "name": "Kanal geht am Anbieter verloren",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/pille-name.ts",
+        "suche": "if (kanal) return { id: 'primevideo', kanal }",
+        "ersetze": "if (kanal) return { id: 'primevideo' }"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-je-shop.ts"
+    ]
+  },
+  {
+    "name": "„Amazon Prime“ ist ein eigener Anbieter",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/pille-name.ts",
+        "suche": "if (PRIME_NAMEN.test(name))",
+        "ersetze": "if (PRIME_NAMEN.test(name) && !name)"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-je-shop.ts"
+    ]
+  },
+  {
+    "name": "„Amazon Prime Video“ ist ein eigener Anbieter",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/pille-name.ts",
+        "suche": "Amazon Prime(?: Video)?|",
+        "ersetze": "Amazon Prime|"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-je-shop.ts"
+    ]
+  },
+  {
+    "name": "TMDB-Zusatz trennt die Plattform",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/pille-name.ts",
+        "suche": "const name = shop.replace(/ \\((?:über|via) TMDB\\)$/, '')",
+        "ersetze": "const name = shop"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-je-shop.ts"
+    ]
+  },
+  {
+    "name": "„über Apple TV“ wird zu Paramount+",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/pille-name.ts",
+        "suche": "/\\(| über /i.test(name) ?",
+        "ersetze": "/\\(/i.test(name) ?"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-je-shop.ts"
+    ]
+  },
+  {
+    "name": "Zusatz in Klammern wird abgeschnitten",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/pille-name.ts",
+        "suche": "/\\(| über /i.test(name) ?",
+        "ersetze": "/ über /i.test(name) ?"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-je-shop.ts"
+    ]
+  },
+  {
+    "name": "Plattform nur über Zweitnamen erkannt",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/pille-name.ts",
+        "suche": "PLATFORMS[p].name.toLowerCase() === name.toLowerCase()",
+        "ersetze": "PLATFORMS[p].name === name.toLowerCase()"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-je-shop.ts"
+    ]
+  },
+  {
+    "name": "Zweitname bleibt eigener Anbieter",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/pille-name.ts",
+        "suche": ": plattformVonWegName(name)) ?? name",
+        "ersetze": ": undefined) ?? name"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-je-shop.ts"
+    ]
+  },
+  {
+    "name": "Kopf zeigt die Kennung statt des Namens",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/sammel-pille.tsx",
+        "suche": "const name = plattform?.name ?? id",
+        "ersetze": "const name = id"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-je-shop.ts"
+    ]
+  },
+  {
+    "name": "Shop-Pille ohne Farbe",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/sammel-pille.tsx",
+        "suche": "plattform?.color ?? farbeZuAnbieter(id)",
+        "ersetze": "plattform?.color"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-je-shop.ts"
+    ]
+  },
+  {
+    "name": "ohne Farbe fehlt die Variable",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/sammel-pille.tsx",
+        "suche": "color ?? 'transparent'",
+        "ersetze": "color"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-je-shop.ts"
+    ]
+  },
+  {
+    "name": "stumme Option bleibt leer",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/sammel-pille.tsx",
+        "suche": "(!status || stumm)",
+        "ersetze": "!status"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-je-shop.ts"
+    ]
+  },
+  {
+    "name": "Option unter „nur mit Kanal“ bleibt leer",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/sammel-pille.tsx",
+        "suche": "(lage.nurKanal ? sonstLeer :",
+        "ersetze": "(lage.nurKanal ? null :"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-je-shop.ts"
+    ]
+  },
+  {
+    "name": "kein Schild gilt als stumm",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/pille.tsx",
+        "suche": "return !status.props.teilweise && !schildSichtbar(status.props.art, kopfOffen)",
+        "ersetze": "return false"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-je-shop.ts"
+    ]
+  },
+  {
+    "name": "Teilbereich-Schild gilt als stumm",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/pille.tsx",
+        "suche": "!status.props.teilweise && !schildSichtbar",
+        "ersetze": "!schildSichtbar"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-je-shop.ts"
+    ]
+  },
+  {
+    "name": "sichtbares Schild gilt als stumm",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/pille.tsx",
+        "suche": "&& !schildSichtbar(status.props.art, kopfOffen)",
+        "ersetze": ""
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-je-shop.ts"
+    ]
+  },
+  {
+    "name": "Kopf „offen“ zählt nicht",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/pille.tsx",
+        "suche": "schildSichtbar(status.props.art, kopfOffen)",
+        "ersetze": "schildSichtbar(status.props.art, false)"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-je-shop.ts"
+    ]
+  }
+]

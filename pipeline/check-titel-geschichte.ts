@@ -6,7 +6,7 @@
 import { createElement as h } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import type { GeschichteEintrag, NewsEintrag, NewsMeldung } from '../shared/types.ts'
-import { fehlerAm, leseGeschichten, ohneWiderlegteErstmaligkeit, sagtErstmals, fruehererStreamBelegt } from './lib/titel-geschichte.ts'
+import { fehlerAm, fruehereStreams, leseGeschichten, ordneGeschichte, ohneWiderlegteErstmaligkeit, sagtErstmals, fruehererStreamBelegt } from './lib/titel-geschichte.ts'
 import { erstmalsTrotzGeschichte } from '../tools/daten-detektiv/regeln-seite-geschichte.ts'
 import { felderAenderungen } from './lib/news-felder-fest.ts'
 import { uebersetzeDatei } from './lib/ausgabe-kennung.ts'
@@ -59,6 +59,8 @@ const geschichten = leseGeschichten(YAML)
 const liste = geschichten[7]!
 pruefe('Reihenfolge: neuestes zuerst, Messung unter ihrem Eintrag', liste.map((g) => g.art).join() === 'rueckkehr,messung,disc,lief')
 pruefe('Beleg trägt Adresse, Name, Veröffentlichung', liste[3]!.beleg.url === URL_A && liste[3]!.beleg.name === 'anime2you.de' && liste[3]!.beleg.veroeffentlichtAm === '2023-01-25')
+pruefe('ordneGeschichte ordnet jede Eingabefolge gleich', ordneGeschichte([...liste].reverse()).map((g) => g.art).join() === 'rueckkehr,messung,disc,lief')
+pruefe('fruehereStreams: nur vor dem Tag, ohne Disc', fruehereStreams(geschichten, 7, '2023-02-10').length === 1 && fruehereStreams(geschichten, 7, '2023-02-09').length === 0)
 let wirft = false
 try {
   leseGeschichten("- anilistId: 7\n  eintraege:\n    - { art: lief, am: '2023-02-09', platform: primevideo }\n")

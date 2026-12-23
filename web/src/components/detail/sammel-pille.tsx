@@ -7,12 +7,13 @@ import { AnbieterIcon } from '../../lib/anbieter-icon.tsx'
 import { useLang } from '../../lib/i18n.tsx'
 import { Tooltip } from '../ui.tsx'
 import { kanalTitel } from './kanal-zeile.ts'
+import { farbeZuAnbieter } from './pillen.tsx'
 import { pilleIstVollDeutsch } from './pille-schild.ts'
 import type { Gruppe } from './stream-pillen.ts'
 
-/** Zu welchem Anbieter eine Pille gehört und über welchen Kanal; danach fasst der Kasten zusammen. */
+/** Zu welchem Anbieter eine Pille gehört und über welchen Kanal; danach fasst der Kasten zusammen. `id`: Plattform, sonst der Name des Shops. */
 export interface PillenAnbieter {
-  id: keyof typeof PLATFORMS
+  id: keyof typeof PLATFORMS | (string & {})
   kanal?: string
 }
 
@@ -70,11 +71,14 @@ function KanalMarke({ kanal, nur }: { kanal: string; nur: boolean }) {
 function SammelPille({ id, gruppe, children }: { id: PillenAnbieter['id']; gruppe: Gruppe | 'sonst'; children: ReactNode }) {
   const kanaele = Children.toArray(children).map((p) => anbieterVon(p)?.kanal)
   const einer = kanaele[0] && kanaele.every((k) => k?.toLowerCase() === kanaele[0]!.toLowerCase()) ? kanaele[0] : undefined
-  const { name, color } = PLATFORMS[id]
+  const plattform = Object.hasOwn(PLATFORMS, id) ? PLATFORMS[id as keyof typeof PLATFORMS] : undefined
+  const name = plattform?.name ?? id
+  const color = plattform?.color ?? farbeZuAnbieter(id)
   return (
     <div
       data-sammel-pille={id}
-      style={{ '--marke': color } as CSSProperties}
+      /* Ohne Markenfarbe durchsichtig: eine fehlende Variable machte den ganzen Schatten samt Ring ungültig. */
+      style={{ '--marke': color ?? 'transparent' } as CSSProperties}
       className="flex w-full min-w-0 flex-col gap-1 rounded-xl bg-ak-pille p-1.5 pl-2.5 text-ak-text shadow-[inset_0_0_0_1px_var(--pille-ring-wert),inset_3px_0_0_var(--marke)]"
     >
       <div className="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-0.5">
@@ -92,13 +96,15 @@ function SammelPille({ id, gruppe, children }: { id: PillenAnbieter['id']; grupp
 }
 
 /** Eine Option in der Sammel-Pille: Kanal oder „Prime-Abo“, Folgen, nächster Teil; der Kalenderknopf nur, wo etwas aussteht. */
-export function PillenOption({ name, anbieter, ziel, hinweis, unten, status, durchgestrichen, eckKnopf, aktion, fuss }: {
+export function PillenOption({ name, anbieter, ziel, hinweis, unten, status, stumm, durchgestrichen, eckKnopf, aktion, fuss }: {
   name: ReactNode
   anbieter?: PillenAnbieter
   ziel?: PillenZiel
   hinweis?: ReactNode
   unten?: ReactNode
   status?: ReactNode
+  /** Das Schild zeichnet nichts Sichtbares (`schildSichtbar`): ohne Folgen und Kanalmarke trägt die Option dann den Namen, sonst wäre sie leer. */
+  stumm?: boolean
   durchgestrichen?: boolean
   eckKnopf?: ReactNode
   aktion?: ReactNode
@@ -108,11 +114,12 @@ export function PillenOption({ name, anbieter, ziel, hinweis, unten, status, dur
   const lage = useContext(AlsOption)!
   const href = primeUebersicht(ziel?.url) || undefined
   const kanal = anbieter?.kanal
+  const sonstLeer = !unten && (!status || stumm) && <b className="font-semibold text-ak-text">{name}</b>
   const label = kanal
-    ? !lage.nurKanal && <KanalMarke kanal={kanal} nur={false} />
+    ? (lage.nurKanal ? sonstLeer : <KanalMarke kanal={kanal} nur={false} />)
     : anbieter?.id === 'primevideo' && lage.gruppe === 'abo'
       ? <b className="font-semibold text-ak-text">{t('detail.primeAbo')}</b>
-      : !unten && !status && <b className="font-semibold text-ak-text">{name}</b>
+      : sonstLeer
   const klasse = `flex min-h-11 min-w-0 flex-1 flex-wrap items-center gap-x-1.5 gap-y-0.5 px-2 py-1 text-t5 text-ak-leise ${durchgestrichen ? 'line-through opacity-70' : ''}`
   const inhalt = <>{label}{status}{unten}{!href && !fuss && <span data-link-folgt>{t('detail.linkFolgt')}</span>}</>
   const haupt = href ? <a href={href} target="_blank" rel="noreferrer noopener" className={`${klasse} rounded-lg transition hover:bg-ak-pille-hover`}>{inhalt}</a> : <span className={klasse}>{inhalt}</span>

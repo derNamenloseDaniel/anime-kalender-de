@@ -168,13 +168,13 @@
     ]
   },
   {
-    "name": "pille.tsx:173 Teilbereich auch an abgeleitetem Deutsch",
+    "name": "pille.tsx:174 Teilbereich auch an abgeleitetem Deutsch",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "const schild: SchildArt = teilweise && istVollDeutsch(art) ? 'teilweise' : art",
         "ersetze": "const schild: SchildArt = teilweise ? 'teilweise' : art",
-        "zeile": 173
+        "zeile": 174
       }
     ],
     "tests": [
@@ -182,13 +182,13 @@
     ]
   },
   {
-    "name": "pille.tsx:173 Teilbereich wird nie gezeigt",
+    "name": "pille.tsx:174 Teilbereich wird nie gezeigt",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "const schild: SchildArt = teilweise && istVollDeutsch(art) ? 'teilweise' : art",
         "ersetze": "const schild: SchildArt = art",
-        "zeile": 173
+        "zeile": 174
       }
     ],
     "tests": [
@@ -196,13 +196,13 @@
     ]
   },
   {
-    "name": "pille.tsx:176 kein Vorlesetext bei voll deutsch",
+    "name": "pille.tsx:177 kein Vorlesetext bei voll deutsch",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "return istVollDeutsch(art) ? <span data-beleg={belegAttr} className=\"sr-only\">",
         "ersetze": "return false ? <span data-beleg={belegAttr} className=\"sr-only\">",
-        "zeile": 176
+        "zeile": 177
       }
     ],
     "tests": [
@@ -293,13 +293,13 @@
     ]
   },
   {
-    "name": "pille-name.ts:17 kurzer Name ohne „-Kanal“",
+    "name": "pille-name.ts:37 kurzer Name ohne „-Kanal“",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-name.ts",
         "suche": "{ kurz: `${kanal}-Kanal`, voll: `${anbieter} (${kanal})` }",
         "ersetze": "{ kurz: `${kanal}`, voll: `${anbieter} (${kanal})` }",
-        "zeile": 17
+        "zeile": 37
       }
     ],
     "tests": [
@@ -307,13 +307,13 @@
     ]
   },
   {
-    "name": "pille-name.ts:17 voller Name ohne Anbieter",
+    "name": "pille-name.ts:37 voller Name ohne Anbieter",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-name.ts",
         "suche": "{ kurz: `${kanal}-Kanal`, voll: `${anbieter} (${kanal})` }",
         "ersetze": "{ kurz: `${kanal}-Kanal`, voll: `${kanal}` }",
-        "zeile": 17
+        "zeile": 37
       }
     ],
     "tests": [

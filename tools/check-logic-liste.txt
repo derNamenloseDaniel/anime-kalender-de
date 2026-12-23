@@ -288,6 +288,8 @@ pipeline/check-disc-termin-frische.ts
 pipeline/check-disc-uebersicht-teile.ts
 pipeline/check-disc-verschiebung-passend.ts
 pipeline/check-disc-verschiebung-staffel.ts
+pipeline/check-disc-shop-termin.ts
+pipeline/check-disc-verschiebung-titelname.ts
 pipeline/check-disc-zuordnung.ts
 pipeline/check-disney-gesamtnummer.ts
 pipeline/check-disney-staffel-nein.ts
@@ -646,6 +648,7 @@ pipeline/check-neue-quellen-lauf.ts
 pipeline/check-neue-quellen-lib.ts
 pipeline/check-neuigkeiten-panel.ts
 pipeline/check-news-altbestand.ts
+pipeline/check-news-beleg-termin.ts
 pipeline/check-news-cr-zuordnung.ts
 pipeline/check-news-einfrieren.ts
 pipeline/check-news-felder-bestand-ablauf.ts
@@ -1223,6 +1226,7 @@ pipeline/check-anbieter-umwandeln-luecken.ts
 pipeline/check-anbieter-luecken-bericht.ts
 pipeline/check-pille-schild.ts
 pipeline/check-pille-je-anbieter.ts
+pipeline/check-pille-je-shop.ts
 pipeline/check-cours-teile.ts
 pipeline/check-aniverse-wird-kanal.ts
 pipeline/check-aniverse-wird-kanal-abschluss.ts
@@ -1234,8 +1238,11 @@ pipeline/check-lauf-speicher.ts
 pipeline/check-cr-sammelblock.ts
 pipeline/check-auto-release-je-titel.ts
 tools/daten-detektiv-regeln-rundgang.test.ts
+tools/daten-detektiv-regeln-meldungen.test.ts
 tools/daten-detektiv-seite-laden.test.ts
 tools/daten-detektiv-entschieden.test.ts
 pipeline/check-gesehen-bis-stapel.ts
+pipeline/check-gesehen-abgleich.ts
+pipeline/check-gesehen-verdrahtung.ts
 pipeline/check-gesehen-feld.ts
 pipeline/check-cours-hinweis.ts

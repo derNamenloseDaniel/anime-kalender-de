@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { nowHhMm, todayIso } from '@shared/time.ts'
 import type { Dataset } from '../../lib/data.ts'
-import { gesehenLesen, gesehenSchreiben } from '../../lib/gesehen.ts'
+import { gesehenLesen, gesehenSchreiben, useFremdesGesehen } from '../../lib/gesehen.ts'
 import { useLang, type TranslationKey } from '../../lib/i18n.tsx'
 import { VERPASST_BEREICHE, naechsterWechsel, ordneVerpasst, verpasstTag, type VerpasstBereich, type VerpasstEintrag } from '../../lib/verpasst.ts'
 import { useNeuZeichnenUm } from '../../lib/zeitpunkt-takt.ts'
@@ -22,6 +22,7 @@ const UEBERSCHRIFT: Record<VerpasstBereich, TranslationKey> = {
 export function VerpasstView({ data, favorites, oeffne }: { data: Dataset; favorites: Set<number>; oeffne: (id: number) => void }) {
   const { t } = useLang()
   const [, neuZeichnen] = useState(0)
+  useFremdesGesehen()
   const [zuletzt, setZuletzt] = useState<{ id: number; name: string; vorher?: number }>()
   const heute = todayIso()
   const jetzt = nowHhMm()

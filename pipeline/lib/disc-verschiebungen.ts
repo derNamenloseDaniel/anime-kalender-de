@@ -72,6 +72,23 @@ function neuerTag(ddmm: string, alt: string): string | undefined {
   return istKalenderTag(Number(tag.slice(0, 4)), Number(m[2]), Number(m[1])) ? tag : undefined
 }
 
+/** Ein Termin wird höchstens so viele Tage vorgezogen; darüber hinaus gilt „früher im Jahr" als Folgejahr. */
+const VORGEZOGEN_TAGE = 92
+
+/**
+ * Ein vorgezogener Termin („07.05." → „05.03."): Ohne Jahr gelesen liegt er mehr als ein halbes Jahr später — entweder weil der alte Tag ins
+ * Vorjahr gerutscht ist (Kaiju No. 8, 06.11.2026: 07.05.2026 statt 2027) oder der neue ins Jahr darauf. Liegen beide Tage kurz hintereinander
+ * in einem Jahr und der neue nicht vor dem Artikel, ist das gemeint.
+ */
+function vorgezogen(v: { alt: string; neu: string }, am: string): { alt: string; neu: string } {
+  if (v.neu <= addDays(v.alt, 183)) return v
+  const jahr = Number(v.alt.slice(0, 4)) + (v.alt < am ? 1 : 0)
+  const alt = `${jahr}${v.alt.slice(4)}`
+  const neu = `${jahr}${v.neu.slice(4)}`
+  const gueltig = [alt, neu].every((t) => istKalenderTag(jahr, Number(t.slice(5, 7)), Number(t.slice(8))))
+  return gueltig && neu < alt && neu >= am && neu >= addDays(alt, -VORGEZOGEN_TAGE) ? { alt, neu } : v
+}
+
 /** Liest alle Tabellenzeilen „Titel | Alt | Neu" eines Sammelartikels. */
 export function leseVerschiebungstabelle(html: string, am: string): Verschiebung[] {
   const zeilen: Verschiebung[] = []
@@ -80,18 +97,19 @@ export function leseVerschiebungstabelle(html: string, am: string): Verschiebung
     if (zellen.length < 3) continue
     const alt = tagZuIso(zellen[1]!, am, 183)
     const neu = alt ? neuerTag(zellen[2]!, alt) : undefined
-    if (alt && neu && zellen[0]) zeilen.push({ titel: zellen[0], alt, neu })
+    if (alt && neu && zellen[0]) zeilen.push({ titel: zellen[0], ...vorgezogen({ alt, neu }, am) })
   }
   return zeilen
 }
 
-/** Vergleichsform eines Namens: ohne Ausgabe in Klammern, ohne Satzzeichen, „&" = „and". */
+/** Vergleichsform eines Namens: ohne Ausgabe in Klammern, ohne Satzzeichen, „&" = „and", „No.8" = „No. 8". */
 export function discSchluessel(name: string): string {
   return name
     .replace(/\s*\([^)]*\)\s*$/, '')
     .toLowerCase()
     .replace(/[’`]/g, "'")
     .replace(/&/g, 'and')
+    .replace(/\bno\.(?=\d)/g, 'no. ')
     .replace(/[^a-z0-9äöüß'.]+/g, ' ')
     .trim()
 }

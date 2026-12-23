@@ -10,7 +10,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { claudeDiscDoppelteEntfernen } from './bau/claude-termine.ts'
-import { leseVerschiebungstabelle, verschiebungenAnwenden, verschiebungenFaellig, type Verschiebung, type VerschiebungsStand } from './lib/disc-verschiebungen.ts'
+import { discSchluessel, leseVerschiebungstabelle, verschiebungenAnwenden, verschiebungenFaellig, type Verschiebung, type VerschiebungsStand } from './lib/disc-verschiebungen.ts'
 import { vorschlaegeMitBestand } from './lib/proposals-bestand.ts'
 import type { Release } from '../shared/types.ts'
 
@@ -30,6 +30,21 @@ pruefe('Artikel 19.12.: 10.12. → 17.12. bleibt im selben Jahr', z1[1]?.alt ===
 const z2 = leseVerschiebungstabelle(tabelle([['Probe Gamma', '18.12.', '15.01.'], ['Probe Delta', '20.11.', '05.03.']]), '2026-12-19')
 pruefe('Artikel 19.12.: 18.12. → 15.01. liegt im Folgejahr', z2[0]?.alt === '2026-12-18' && z2[0]?.neu === '2027-01-15', z2[0])
 pruefe('Artikel 19.12.: 20.11. → 05.03. liegt im Folgejahr', z2[1]?.alt === '2026-11-20' && z2[1]?.neu === '2027-03-05', z2[1])
+
+console.log('Tabelle: vorgezogene Termine („07.05.“ → „05.03.“) bleiben in einem Jahr')
+const jahre = (alt: string, neu: string, am: string): string => leseVerschiebungstabelle(tabelle([['Probe Epsilon', alt, neu]]), am).map((v) => `${v.alt} ${v.neu}`).join()
+const faelle: [string, string, string, string, string][] = [
+  ['alter Tag im Vorjahr gelesen', '07.05.', '05.03.', '2026-11-06', '2027-05-07 2027-03-05'],
+  ['neuer Tag ins Folgejahr gerutscht', '05.03.', '05.02.', '2026-11-06', '2027-03-05 2027-02-05'],
+  ['92 Tage vorgezogen', '07.05.', '04.02.', '2026-11-06', '2027-05-07 2027-02-04'],
+  ['93 Tage: Verschiebung ins Folgejahr bleibt', '07.05.', '03.02.', '2026-11-06', '2026-05-07 2027-02-03'],
+  ['neuer Tag läge vor dem Artikel: Folgejahr bleibt', '07.05.', '05.03.', '2027-03-10', '2027-05-07 2028-03-05'],
+  ['neuer Tag am Artikeltag gilt', '07.05.', '05.03.', '2027-03-05', '2027-05-07 2027-03-05'],
+  ['Jahreswechsel nach hinten', '18.12.', '15.01.', '2026-12-19', '2026-12-18 2027-01-15'],
+  ['halbes Jahr später, alter Tag vergangen', '11.12.', '11.06.', '2026-12-19', '2026-12-11 2027-06-11'],
+]
+for (const [name, alt, neu, am, soll] of faelle) pruefe(name, jahre(alt, neu, am) === soll, jahre(alt, neu, am))
+pruefe('„No.8“ der Tabelle ist „No. 8“ unseres Eintrags', discSchluessel('Probe No.8 – Staffel 2 (Komplettbox)') === discSchluessel('Probe No. 8 – Staffel 2'))
 
 console.log('Kette: mit Tabelle wandert der Handeintrag und die Lesung entfällt, ohne Tabelle bleibt alles')
 const disc = (slug: string, name: string, titleId: number, tag: string): Release =>

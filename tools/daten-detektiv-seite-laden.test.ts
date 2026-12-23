@@ -14,6 +14,7 @@ try {
   assert.deepEqual(leer.discAusgaben, {}, 'ohne Ordner keine Ausgaben')
   assert.equal(leer.synonyme, undefined)
   assert.equal(leer.aboFeed, undefined)
+  assert.equal(leer.aussagen, undefined)
   assert.equal(leer.folgenListe?.(1), undefined)
 
   const daten = join(wurzel, 'public', 'data')
@@ -26,7 +27,11 @@ try {
   schreibe('feeds/all.ics', 'BEGIN:VCALENDAR')
   schreibe('folgen/5.json', JSON.stringify({ f: [[1, 'Anfang']], de: [[1, 1]] }))
 
+  mkdirSync(join(wurzel, 'data', 'proposals'), { recursive: true })
+  writeFileSync(join(wurzel, 'data', 'proposals', 'aussagen.json'), JSON.stringify({ aussagen: [{ titleId: 1 }] }))
+
   const b = ladeSeitenBestand(HEUTE)
+  assert.equal(b.aussagen?.length, 1)
   assert.deepEqual(Object.keys(b.discAusgaben ?? {}), ['1', '34'], 'alle Gruppen zusammen, nur JSON-Dateien')
   assert.equal(b.discAusgaben?.[34]?.[0]?.[3], '2020-01-01')
   assert.deepEqual(b.synonyme, { 1: ['Anderer Name'] })

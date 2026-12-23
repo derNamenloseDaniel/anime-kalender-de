@@ -27,5 +27,6 @@
   {"name":"DD-55: Titel egal","aenderungen":[{"datei":"tools/daten-detektiv/regeln-seite-rueckkehr.ts","suche":"`${titelId}|${platform}|${url}`","ersetze":"`${platform}|${url}`"}],"tests":["npx tsx pipeline/check-wieder-bei.ts"]},
   {"name":"DD-55: auch „Wieder bei“ zählt","aenderungen":[{"datei":"tools/daten-detektiv/regeln-seite-rueckkehr.ts","suche":"!text.includes('Neu bei') || ","ersetze":""}],"tests":["npx tsx pipeline/check-wieder-bei.ts"]},
   {"name":"DD-55: jede Karte zählt als geprüft","aenderungen":[{"datei":"tools/daten-detektiv/regeln-seite-rueckkehr.ts","suche":"    if (kartenArt([e], { releaseBySlug }) !== 'imAngebot') continue\n","ersetze":""}],"tests":["npx tsx pipeline/check-wieder-bei.ts"]},
-  {"name":"Handeintrag verliert die Rückkehr","aenderungen":[{"datei":"pipeline/lib/curated.ts","suche":"...(entry.rueckkehr ? { rueckkehr: true as const } : {}),","ersetze":""}],"tests":["npx tsx pipeline/check-wieder-bei.ts"]}
+  {"name":"Handeintrag verliert die Rückkehr","aenderungen":[{"datei":"pipeline/lib/curated.ts","suche":"...(entry.rueckkehr ? { rueckkehr: true as const } : {}),","ersetze":""}],"tests":["npx tsx pipeline/check-wieder-bei.ts"]},
+  {"name":"DD-55: Lader liest keine Aussagen","aenderungen":[{"datei":"tools/daten-detektiv/seite-hilfen.ts","suche":"liesWurzel('data/proposals/aussagen.json') ?? '{}'","ersetze":"'{}'","zeile":62}],"tests":["npx tsx tools/daten-detektiv-seite-laden.test.ts"]}
 ]

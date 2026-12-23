@@ -7,7 +7,7 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { discBeginn, istReihenbeginn } from './lib/disc-beginn.ts'
+import { discBeginn, discReihen, istReihenbeginn, vorgaengerReichtHeran } from './lib/disc-beginn.ts'
 
 const wurzel = mkdtempSync(join(tmpdir(), 'erstausgabe-ohne-band-1-'))
 process.env.AK_ROOT = wurzel
@@ -20,7 +20,7 @@ function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
 }
 
 type Disc = { edition: string; datum: string; kurz?: string }
-type Fall = { name: string; discs: Disc[]; von: string | undefined; format?: string; deutsch?: string; verlage?: string[]; wiki?: string; wikiGilt?: boolean; teil?: boolean; publisher?: string }
+type Fall = { name: string; discs: Disc[]; von: string | undefined; format?: string; deutsch?: string; verlage?: string[]; wiki?: string; wikiGilt?: boolean; teil?: boolean; publisher?: string; vor?: { discs?: Disc[]; japan?: string } }
 
 const disc = (kurz: string, datum: string, reihe = 'Reihe'): Disc => ({ edition: `${reihe} - ${kurz}`, datum, kurz })
 /** Simulcast: der deutsche Block nennt den japanischen Start und einen Streamingdienst, der hier keine Synchro führt. */
@@ -46,20 +46,33 @@ const FAELLE: Fall[] = [
   { name: 'dasselbe mit abgebrochener Synchro: die Marke „nur ein Teil“ bleibt', discs: [disc('Vol. 09', '2023-04-20')], wiki: '2018-10-01', wikiGilt: true, teil: true, publisher: undefined, von: '2018-10-01' },
   { name: 'belegter Band 1: Wikipedia überschreibt ihn nicht', discs: [disc('Vol. 01', '2019-04-01')], wiki: '2018-10-01', von: '2019-04-01' },
   { name: 'aniSearch nennt nur ein Jahr: Wikipedia überschreibt es nicht', deutsch: '2018', verlage: ['KSM Anime'], discs: [], wiki: '2018-10-01', von: undefined },
+  /* Durchgezählte Bände (Auflage vom 23.12.2026): `vor` ist der Vorgänger, ohne `japan` lief er am 05.04.2016. */
+  { name: 'Vorgänger führt Vol. 1–2, dieser ab Vol. 3 (Haikyu!! Cour 2): der Tag bleibt', discs: [disc('Vol. 4/4', '2021-12-02', 'A'), disc('Vol. 3/4', '2021-10-21', 'A')], vor: { discs: [disc('Vol. 1/4', '2021-04-15', 'A'), disc('Vol. 2/4', '2021-06-17', 'A')] }, von: '2021-10-21' },
+  { name: 'Lücke vor dem ersten Band (Vorgänger nur Vol. 1): kein „seit“', discs: [disc('Vol. 3/4', '2021-10-21', 'B')], vor: { discs: [disc('Vol. 1/4', '2021-04-15', 'B')] }, von: undefined },
+  { name: 'Lücke am Anfang (Vorgänger nur Vol. 2): kein „seit“', discs: [disc('Vol. 3/4', '2021-10-21', 'C')], vor: { discs: [disc('Vol. 2/4', '2021-06-17', 'C')] }, von: undefined },
+  { name: 'Vorgänger ohne Disc-Liste: kein „seit“', discs: [disc('Vol. 3/4', '2021-10-21', 'D')], vor: {}, von: undefined },
+  { name: 'Vorgänger führt den Band selbst (Zugabe auf Vol. 2/2): kein „seit“', discs: [disc('Vol. 2/2', '2026-08-28', 'E')], vor: { discs: [disc('Vol. 1/2', '2026-07-17', 'E'), disc('Vol. 2/2', '2026-08-28', 'E')] }, von: undefined },
+  { name: 'die Bände davor gehören einem späteren Titel: kein „seit“', discs: [disc('Box 2/2', '2025-02-07', 'F')], vor: { discs: [disc('Box 1/2', '2024-12-06', 'F')], japan: '05.04.2018' }, von: undefined },
+  { name: 'Vorgänger ohne bekannten Japan-Start: kein „seit“', discs: [disc('Box 2/2', '2025-02-07', 'G')], vor: { discs: [disc('Box 1/2', '2024-12-06', 'G')], japan: '?' }, von: undefined },
+  { name: 'Vorgänger mit anderer Bandzahl (1/3 gegen 2/2): kein „seit“', discs: [disc('Box 2/2', '2025-02-07', 'H')], vor: { discs: [disc('Box 1/3', '2024-12-06', 'H')] }, von: undefined },
+  { name: 'Vorgänger mit anderem Reihennamen: kein „seit“', discs: [disc('Box 2/2', '2025-02-07', 'I')], vor: { discs: [disc('Box 1/2', '2024-12-06', 'I Extra')] }, von: undefined },
+  { name: 'nur der spätere Band schließt an, der früheste nicht (Part 3/4 vor Box 2): kein „seit“', discs: [disc('Part 3/4', '2026-07-13', 'J'), disc('Box 2', '2027-12-31', 'J')], vor: { discs: [disc('Box 1', '2024-08-08', 'J')] }, von: undefined },
 ]
 const kennung = (i: number): number => 900901 + i
+const kennungVor = (i: number): number => 901901 + i
 const verlageVon = (f: Fall): string[] => f.verlage ?? ['Crunchyroll', 'KSM Anime']
 
 type Erstausgabe = { von?: string; publisher?: string; synchro?: boolean; teil?: boolean; quelle?: string }
 
 function schreibeKulisse(): void {
-  const je = <T>(wert: (f: Fall) => T | undefined) => JSON.stringify(Object.fromEntries(FAELLE.flatMap((f, i) => (wert(f) === undefined ? [] : [[kennung(i), wert(f)]]))))
+  const je = <T>(wert: (f: Fall) => T | undefined, vor: (f: Fall) => T | undefined = () => undefined) =>
+    JSON.stringify(Object.fromEntries(FAELLE.flatMap((f, i) => [[kennung(i), wert(f)], [kennungVor(i), vor(f)]].filter(([, w]) => w !== undefined))))
   mkdirSync(join(wurzel, 'data'), { recursive: true })
   writeFileSync(join(wurzel, 'data', 'anisearch.json'), je((f) => ({ info: { languages: [
     { language: 'Japanisch', released: '05.04.2017' },
     { language: 'Deutsch', released: f.deutsch ?? '05.04.2017', publisher: verlageVon(f), dubbed: true },
-  ] } })))
-  writeFileSync(join(wurzel, 'data', 'disc-ausgaben.json'), je((f) => f.discs))
+  ] } }), (f) => (f.vor ? { info: { languages: [{ language: 'Japanisch', released: f.vor.japan ?? '05.04.2016' }] } } : undefined)))
+  writeFileSync(join(wurzel, 'data', 'disc-ausgaben.json'), je((f) => f.discs, (f) => f.vor?.discs))
   writeFileSync(join(wurzel, 'data', 'wikipedia-folgen.json'), `{"titel":${je((f) => (f.wiki ? { folgen: [{ ead: '2018-10-08' }, { ead: f.wiki }] } : undefined))}}`)
   writeFileSync(join(wurzel, 'data', 'anisearch-ids-hand.yaml'), '')
   writeFileSync(join(wurzel, 'data', 'anisearch-dubs.json'), je((f) => (f.teil ? 'c' : 'd')))
@@ -69,6 +82,9 @@ pruefe('Regel direkt: Vol. 09 ist kein Beginn, Vol. 01 und eine Ausgabe ohne Num
 pruefe('Regel direkt: leere Liste und Liste ohne Tag ergeben nichts', discBeginn([]) === undefined && discBeginn([disc('Vol. 01', '')]) === undefined)
 const spaet = discBeginn([disc('Vol. 10', '2023-06-22'), disc('Vol. 09', '2023-04-20')])
 pruefe('Regel direkt: frühester Tag, nicht als Beginn belegt', spaet?.tag === '2023-04-20' && spaet.belegt === false, spaet)
+const reihen = discReihen({ 1: [disc('Vol. 1/3: Limited', ''), disc('Vol. 2/3', '')], 2: [disc('Vol. 3/3', '')] })
+pruefe('Regel direkt: Vol. 3/3 schließt an Titel 1 an, ohne dessen Vorgängerschaft nicht', vorgaengerReichtHeran(disc('Vol. 3/3', ''), reihen, (t) => t === '1') && !vorgaengerReichtHeran(disc('Vol. 3/3', ''), reihen, () => false))
+pruefe('Regel direkt: eine Ausgabe ohne Bandnummer schließt an nichts an', !vorgaengerReichtHeran({ edition: 'Der Film' }, reihen, () => true))
 
 try {
   schreibeKulisse()
@@ -83,7 +99,7 @@ try {
     console.log = echt
   }
   const zahlen = meldungen.join(' ').match(/\d+ (?=deutsche|vor|Simulcast|durch|ohne Tag)/g)?.map(Number)
-  pruefe('die Baumeldung zählt: 21 übernommen, 0 vor Japan, 0 Simulcast, 8 aus der Disc-Liste, 10 ohne Tag', JSON.stringify(zahlen) === '[21,0,0,8,10]', meldungen)
+  pruefe('die Baumeldung zählt: 31 übernommen, 0 vor Japan, 0 Simulcast, 9 aus der Disc-Liste, 19 ohne Tag', JSON.stringify(zahlen) === '[31,0,0,9,19]', meldungen)
   ergaenzeErstausgabeAusWikiUndHand({ titles: titles as never })
   FAELLE.forEach((f, i) => {
     const e = (titles.get(kennung(i)) as unknown as { deErstausgabe?: Erstausgabe }).deErstausgabe

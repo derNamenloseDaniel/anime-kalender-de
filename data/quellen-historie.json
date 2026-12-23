@@ -1404,27 +1404,38 @@
   ],
   "black-butler-emerald-witch-vol1": [
     {
-      "url": "https://www.anime2you.de/news/1042244/animoon-crunchyroll-sechs-verschiebungen/",
+      "url": "https://www.anime2you.de/news/1053393/crunchyroll-blu-ray-releaseplan-bis-november-2026/",
       "name": "anime2you.de",
-      "gesehenAm": "2026-10-01",
-      "sagt": "2027-01-31",
+      "gesehenAm": "2026-12-23",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1052887/disc-neuheiten-oktober-2026/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-23",
       "stand": "aktuell"
     },
     {
       "url": "https://www.anime2you.de/news/1035826/amazon-22-blu-ray-neuheiten-vorbestellbar/",
       "name": "anime2you.de",
       "gesehenAm": "2026-10-01",
-      "sagt": "2026-10-02",
-      "stand": "ueberholt",
-      "grund": "Termin verschoben auf: 2027-01-31"
+      "stand": "aktuell",
+      "sagt": "2026-10-02"
     },
     {
       "url": "https://www.anime2you.de/news/1038181/black-butler-emerald-witch-arc-blu-ray-termin/",
       "name": "anime2you.de",
       "gesehenAm": "2026-10-01",
-      "sagt": "2026-10-02",
+      "stand": "aktuell",
+      "sagt": "2026-10-02"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1042244/animoon-crunchyroll-sechs-verschiebungen/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-10-01",
+      "sagt": "2027-01-31",
       "stand": "ueberholt",
-      "grund": "Termin verschoben auf: 2027-01-31"
+      "grund": "Termin verschoben auf: 2026-10-02"
     }
   ],
   "blue-exorcist-blue-night-saga-vol2": [
@@ -5580,19 +5591,19 @@
   ],
   "auto-148969-disc": [
     {
-      "url": "https://www.anime2you.de/news/1044503/kubo-wont-let-me-be-invisible-blu-ray-komplettbox/",
-      "name": "anime2you.de",
-      "gesehenAm": "2026-10-01",
-      "sagt": "2026-11-19",
-      "stand": "aktuell"
-    },
-    {
       "url": "https://www.anime2you.de/news/1082946/kubo-wont-let-me-be-invisible-synchro-trailer/",
       "name": "anime2you.de",
       "gesehenAm": "2026-12-09",
       "sagt": "2026-12-10",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1044503/kubo-wont-let-me-be-invisible-blu-ray-komplettbox/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-10-01",
+      "sagt": "2026-11-19",
       "stand": "ueberholt",
-      "grund": "Termin verschoben auf: 2026-11-19"
+      "grund": "Jüngere Meldung nennt: 2026-12-10"
     }
   ],
   "auto-113971-netflix": [
@@ -7640,27 +7651,33 @@
   ],
   "kaiju-no8-s2-komplettbox": [
     {
-      "url": "https://www.anime2you.de/news/1061001/neun-animoon-crunchyroll-hardball-disc-verschiebungen/",
+      "url": "https://www.anime2you.de/news/1068595/28-blu-ray-verschiebungen/",
       "name": "anime2you.de",
-      "gesehenAm": "2026-10-17",
-      "sagt": "2027-05-07",
+      "gesehenAm": "2026-12-23",
+      "sagt": "2027-03-05",
       "stand": "aktuell"
     },
     {
       "url": "https://www.anime2you.de/news/1058332/kaiju-no-8-staffel-1-steelbook-edition/",
       "name": "anime2you.de",
       "gesehenAm": "2026-10-12",
-      "sagt": "2027-03-05",
-      "stand": "ueberholt",
-      "grund": "Termin verschoben auf: 2027-05-07"
+      "stand": "aktuell",
+      "sagt": "2027-03-05"
     },
     {
       "url": "https://www.anime2you.de/news/1044367/kaiju-no-8-staffel-2-disc-release/",
       "name": "anime2you.de",
       "gesehenAm": "2026-10-12",
-      "sagt": "2027-03-05",
+      "stand": "aktuell",
+      "sagt": "2027-03-05"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1061001/neun-animoon-crunchyroll-hardball-disc-verschiebungen/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-10-17",
+      "sagt": "2027-05-07",
       "stand": "ueberholt",
-      "grund": "Termin verschoben auf: 2027-05-07"
+      "grund": "Termin verschoben auf: 2027-03-05"
     }
   ],
   "demon-slayer-entertainment-district-arc-primevideo": [
@@ -10007,11 +10024,19 @@
   ],
   "auto-9041-disc": [
     {
+      "url": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-23",
+      "sagt": "2027-01-29",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1075784/infinite-stratos-neue-blu-ray-staffelboxen/",
       "name": "anime2you.de",
       "gesehenAm": "2026-11-25",
       "sagt": "2027-01-22",
-      "stand": "aktuell"
+      "stand": "ueberholt",
+      "grund": "Jüngere Meldung nennt: 2027-01-29"
     }
   ],
   "berserk-1997-part2-primevideo": [

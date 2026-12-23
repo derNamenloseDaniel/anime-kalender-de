@@ -120,6 +120,7 @@ const NEUSTART = { logik: 'cancelled', bau: 'cancelled' }
 assert.equal(kettenUrteil(mitAussehen('1', 'skipped', NEUSTART, 'cancelled')), 'abgebrochen', 'Neustart während des Baus: die übersprungenen Teile sind kein Fehlschlag')
 assert.equal(kettenUrteil(mitAussehen('1', 'skipped', NEUSTART, 'failure')), 'rot', 'Bau rot, Rest abgebrochen')
 assert.equal(kettenUrteil(mitAussehen('1', 'skipped', NEUSTART, 'success')), 'rot', 'Bau fertig, Teile trotzdem übersprungen')
+assert.equal(kettenUrteil(mitAussehen('1', 'skipped', NEUSTART, null)), 'rot', 'Bau fehlt in needs: übersprungene Teile bleiben ein Fehlschlag')
 assert.equal(kettenUrteil(mitAussehen('1', 'skipped', {}, 'cancelled')), 'rot', 'nur der Bau abgebrochen, Rest grün')
 assert.equal(kettenUrteil(mitAussehen('1', 'cancelled', { logik: 'skipped', bau: 'cancelled' }, 'cancelled')), 'rot', 'die Nachsicht gilt nur für die Teile, nicht für andere Jobs')
 

@@ -20,7 +20,7 @@ export interface PillenAnbieter {
 export const hatZugang = (a: PillenAnbieter | undefined, mitKauf = false): boolean =>
   a?.id === 'primevideo' && Boolean(a.imPrimeAbo || kanaeleVon(a).length || (mitKauf && a.kauf))
 
-const ZEICHEN = 'inline-flex min-h-[18px] items-center gap-1 rounded-full px-1.5 py-px text-t5 font-bold'
+const ZEICHEN = 'inline-flex min-h-[18px] items-center gap-0.5 whitespace-nowrap rounded-full px-1 py-px text-t5 font-bold'
 
 /**
  * **Womit man bei Prime schauen kann, überall mit denselben Zeichen** (Daniel, 23.12.2026: „wieso 2 verschiedene pill-label für die selbe
@@ -31,7 +31,7 @@ export function PrimeZugaenge({ anbieter, mitKauf }: { anbieter?: PillenAnbieter
   const { t } = useLang()
   if (!anbieter || !hatZugang(anbieter, mitKauf)) return null
   return (
-    <span data-zugaenge className="flex min-w-0 flex-wrap items-center gap-1" style={{ '--prime': PLATFORMS.primevideo.color } as CSSProperties}>
+    <span data-zugaenge className="flex min-w-0 flex-wrap items-center gap-1 py-px" style={{ '--prime': PLATFORMS.primevideo.color } as CSSProperties}>
       {anbieter.imPrimeAbo && (
         <span data-im-prime className={`${ZEICHEN} bg-[color-mix(in_srgb,var(--prime)_24%,var(--ak-pille))] text-ak-text ring-1 ring-inset ring-[var(--prime)]`}>
           <svg aria-hidden viewBox="0 0 12 12" className="size-2.5 shrink-0" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">

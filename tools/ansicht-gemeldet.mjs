@@ -13,6 +13,8 @@ const MARKE = `${KACHEL} [data-gemeldet]`
 const DATEIEN = /^\/data\/(woche-kacheln|woche|events)\.json$/
 /** Summe der Farbkanal-Unterschiede, ab der zwei Pixel als verschieden gelten. */
 const VERSCHIEDEN = 12
+/** So weit unter die Kachel reicht das Bild: Ist die Marke ihr letztes Element, liegt die Zeile darunter im Abstand zur nächsten. */
+const UNTER_DER_KACHEL = 4
 
 /** Setzt an jedem Termin (`releaseSlug`) beide Marken: der engste Fall der Unterzeile. */
 export function mitMarke(daten) {
@@ -59,12 +61,13 @@ async function messeThema(seite, lesePixel, thema) {
   const { kachel: k, marke: m, cover: c } = lage
   const rel = (x, y) => [x - k.l, y - k.t]
   const namen = ['Cover-Ecke oben links', 'Cover-Ecke oben rechts', 'Unterkante des Covers links', 'Unterkante des Covers rechts', 'Zeile unter der Marke']
-  const fest = [rel(c.l, c.t), rel(c.r - 1, c.t), rel(c.l, c.b - 1), rel(c.r - 1, c.b - 1), rel(Math.round((m.l + m.r) / 2), Math.min(m.b + 1, k.b - 1))]
+  const fest = [rel(c.l, c.t), rel(c.r - 1, c.t), rel(c.l, c.b - 1), rel(c.r - 1, c.b - 1), rel(Math.round((m.l + m.r) / 2), m.b + 1)]
   const quer = Array.from({ length: 24 }, (_, i) => rel(m.l + Math.round(((m.r - m.l - 1) * i) / 23), Math.round((m.t + m.b) / 2)))
   const punkte = [...fest, ...quer]
-  const mit = await lesePixel({ png: (await kachel.screenshot()).toString('base64'), punkte })
+  const ausschnitt = { x: k.l, y: k.t, width: k.r - k.l, height: k.b - k.t + UNTER_DER_KACHEL }
+  const mit = await lesePixel({ png: (await seite.screenshot({ clip: ausschnitt })).toString('base64'), punkte })
   await seite.locator(MARKE).first().evaluate((e) => { e.style.visibility = 'hidden' })
-  const ohne = await lesePixel({ png: (await kachel.screenshot()).toString('base64'), punkte })
+  const ohne = await lesePixel({ png: (await seite.screenshot({ clip: ausschnitt })).toString('base64'), punkte })
   const gleich = Object.fromEntries(namen.map((n, i) => [n, [mit[i], ohne[i]]]))
   const reihe = quer.map((_, i) => [mit[fest.length + i], ohne[fest.length + i]])
   console.log(`  ${thema}: Marke ${m.r - m.l}×${m.b - m.t} px, ${m.l - k.l} px von links, ${k.r - m.r} px frei nach rechts, Seite quer ${lage.quer} px`)

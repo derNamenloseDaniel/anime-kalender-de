@@ -81,6 +81,7 @@ const bleibt = (name: string, e: ReleaseEvent) => assert.deepEqual([e.staffelsta
 bleibt('kein anderer Weg', start([]))
 bleibt('ohne Folgenbereiche', start([weg('crunchyroll', { dubRanges: undefined })]))
 bleibt('Weg ohne deutsches Ja', start([weg('crunchyroll', { dub: undefined })]))
+bleibt('nur abgeleitetes Ja', start([weg('crunchyroll', { dubAbgeleitet: 'joyn-pauschal' })]))
 bleibt('Folge 1 nur als Untertitel', start([weg('crunchyroll', { dubRanges: [{ from: 1, to: 11, dub: false }] })]))
 bleibt('andere Folgen, nicht die erste', start([weg('crunchyroll', { dubRanges: [{ from: 2, to: 11, dub: true }] })]))
 bleibt('nur der sendende Anbieter', start([weg('joyn')]))
@@ -111,6 +112,8 @@ assert.equal(istFrueherBelegt({ date: '2026-12-26', platform: 'joyn', episode: u
 const wege = titel([weg('crunchyroll'), weg('netflix', { dubRanges: [{ from: 1, to: 10, dub: true }] }), weg('adn', { dubRanges: undefined })])
 assert.deepEqual(komplettBelegteWege(wege, 11).map((s) => s.platform), ['crunchyroll'])
 assert.deepEqual(komplettBelegteWege(wege, undefined), [], 'ohne Folgenzahl keine Aussage')
+
+assert.deepEqual(komplettBelegteWege(titel([weg('joyn', { dubAbgeleitet: 'joyn-pauschal' })]), 11), [], 'abgeleitetes Ja belegt nichts')
 
 // ---- „≈“ fällt nur, wenn genau die Staffel 1–N belegt ist ----
 const bleibtGeschaetzt = (name: string, tt: Title, r: Release = joyn()) => assert.deepEqual(loeseFolgenzahlBeiWiederholung([r], new Map([[1, tt]])), [], name)

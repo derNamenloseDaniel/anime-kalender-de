@@ -1,5 +1,6 @@
 [
   {"name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["npx tsx pipeline/check-wiederholung-start.ts"]},
+  {"name": "abgeleitetes Ja belegt", "aenderungen": [{"datei": "shared/wiederholung.ts", "suche": "!s.dubAbgeleitet && ", "ersetze": ""}], "tests": ["npx tsx pipeline/check-wiederholung-start.ts"]},
   {"name": "Folge nur als Untertitel genügt", "aenderungen": [{"datei": "shared/wiederholung.ts", "suche": "b.dub && b.from <= folge", "ersetze": "b.from <= folge"}], "tests": ["npx tsx pipeline/check-wiederholung-start.ts"]},
   {"name": "Untergrenze weg", "aenderungen": [{"datei": "shared/wiederholung.ts", "suche": "b.from <= folge && folge <= b.to", "ersetze": "folge <= b.to"}], "tests": ["npx tsx pipeline/check-wiederholung-start.ts"]},
   {"name": "gleichzeitiger Wochentakt zählt", "aenderungen": [{"datei": "shared/wiederholung.ts", "suche": "if (eigene.length) return eigene.every((r) => letzterTag(r) < tag)", "ersetze": "if (eigene.length) return eigene.every((r) => letzterTag(r) <= tag)"}], "tests": ["npx tsx pipeline/check-wiederholung-start.ts"]},

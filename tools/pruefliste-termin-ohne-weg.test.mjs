@@ -49,7 +49,7 @@ try {
     mkdirSync(join(wurzel, pfad, '..'), { recursive: true })
     writeFileSync(join(wurzel, pfad), typeof inhalt === 'string' ? inhalt : JSON.stringify(inhalt))
   }
-  const start = { schedule: { firstEpisodeDate: addDays(todayIso(), -3) } }
+  const start = { schedule: { firstEpisodeDate: addDays(todayIso(), -3) } } // uhr-echt: der Erzeuger läuft als Prozess gegen die echte Uhr
   schreibe('public/data/titles.json', TITEL)
   schreibe('public/data/cartoons.json', [])
   schreibe('public/data/releases.json', [termin(1, { ...start, platform: 'adn' }), termin(2, start), termin(3, start)])

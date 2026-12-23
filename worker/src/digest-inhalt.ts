@@ -127,22 +127,20 @@ export function digestFuer(sub: SubscriberRow, k: DigestKontext): DigestPost | n
   const base = k.workerUrl.replace(/\/$/, '')
   const unsubUrl = `${base}/unsubscribe?token=${sub.unsub_token}`
   /**
-   * Befristeter Abgleich-Link statt des Dauerschlüssels.
+   * Befristeter Schlüssel für den Rhythmus-Knopf statt des Dauerschlüssels.
    *
-   * Der `pref_token` verlässt den Server nicht mehr (siehe `handleSync`).
+   * Der `pref_token` steht in keiner Mail (siehe `handleRhythmus`).
    * Je Versand entsteht ein neuer, dreißig Tage gültiger Schlüssel — eine
    * drei Monate alte weitergeleitete Mail führt damit ins Leere, eine
    * gestern empfangene funktioniert.
    */
   const syncToken = crypto.randomUUID()
-  const syncUrl = `${base}/sync?token=${syncToken}`
   // Der Umstell-Knopf zeigt auf den jeweils **anderen** Rhythmus — was in
   // der Mail steht, ist ja der aktuelle.
   const rhythmusUrl = `${base}/rhythmus?token=${syncToken}&auf=${k.frequency === 'daily' ? 'weekly' : 'daily'}`
   const meineNews = newsFuerAbonnent(k.news, seit, k.iso, k.until, k.frequency)
   const mail = digestMail(events, k.frequency, k.siteUrl, unsubUrl, {
     favorites,
-    syncUrl,
     rhythmusUrl,
     links: k.links,
     neuMitSynchro,

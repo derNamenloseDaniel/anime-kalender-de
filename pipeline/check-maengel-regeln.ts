@@ -1,5 +1,6 @@
 /** Test der Regeltabelle des Mängel-Registers: je Regel Treffer, Ausnahme und Grenzfälle. Die Fortschreibung testet `check-maengel-register.ts`. */
 import type { Release, Title } from '../shared/types.ts'
+import { alleFolgenGeliefert } from './lib/alle-folgen-geliefert.ts'
 import { adresseMehrfach, REGELN, zaehleMaengel, type Kontext } from './lib/maengel-regeln.ts'
 import { laufzeitAusnahme, WERTUNG_OHNE_ANILIST_EINTRAG, wertungAusnahme } from './lib/maengel-wertung.ts'
 import { baueNeinGilt } from './lib/maengel-nein.ts'
@@ -239,6 +240,10 @@ pruefe('termin-fehlt-laufend: durchgezählt E13–E24 bei 12 Folgen ist geliefer
   !fehlt([woche('2026-08-30', { firstEpisodeNumber: 13 })]) && fehlt([woche('2026-08-30', { firstEpisodeNumber: 13, episodeCount: 11 })]) && fehlt([woche('2026-08-30', { firstEpisodeNumber: 13, episodeCount: 3 })]))
 const tvGezaehlt = (folgenBelegt: boolean) => woche('2026-08-30', { observed: Object.fromEntries(Array.from({ length: 12 }, (_, i) => [i + 1, '2026-11-01'])) }, { platform: 'tv', tvLetzteSichtung: '2026-11-01', folgenBelegt } as Partial<Release>)
 pruefe('termin-fehlt-laufend: ungezählte TV-Sichtungen belegen nichts, belegte Folgen schon', fehlt([tvGezaehlt(false)]) && !fehlt([tvGezaehlt(true)]))
+pruefe('alleFolgenGeliefert direkt: letzte Folge heute zählt, am Vortag noch nicht',
+  alleFolgenGeliefert(12, [woche('2026-08-31')], HEUTE) && !alleFolgenGeliefert(12, [woche('2026-08-31')], '2026-11-15'))
+pruefe('alleFolgenGeliefert direkt: ohne Folgenzahl, mit Zahl 0 oder ohne Releases nie geliefert',
+  !alleFolgenGeliefert(undefined, [stapel(12)], HEUTE) && !alleFolgenGeliefert(0, [stapel(12)], HEUTE) && !alleFolgenGeliefert(12, [], HEUTE))
 const sichtung = (ueber: Partial<Release> = {}) => rel({ releaseType: 'weekly', tvLetzteSichtung: '2026-11-14', ...ueber })
 /* Nur 6 von 12 Folgen: Sonst wäre alles geliefert und die Art schlüge gar nicht an. */
 const teil = (ueber: Partial<Release> = {}) => stapel(6, ueber)

@@ -8,7 +8,7 @@ import type { DubCheck } from './lib/dub-confirmed.ts'
 import { motnTonSchluessel } from './lib/belegstaerke.ts'
 import { ohneKanalSprache } from './lib/kanal-titel.ts'
 import { verschmelze } from './lib/dub-confirmed.ts'
-import { belegArtenVon, handQuelle, katalogQuelle, kennzeichneBelege, meldungQuelle, rohStaffelDeutschAm, videoQuelle, type BelegQuellen } from './bau/beleg-art.ts'
+import { anderswoQuelle, belegArtenVon, handQuelle, katalogQuelle, kennzeichneBelege, meldungQuelle, netflixMessungQuelle, rohStaffelDeutschAm, videoQuelle, type BelegQuellen } from './bau/beleg-art.ts'
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
@@ -19,7 +19,7 @@ function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
 
 const check = (extra: Partial<DubCheck>): DubCheck => ({ anilistId: 1, platform: 'netflix', dub: true, checkedAt: '2026-11-12', ...extra }) as DubCheck
 const weg = (extra: Partial<StreamLink>): StreamLink => ({ platform: 'netflix', url: 'https://www.netflix.com/title/80001305', dub: true, zugang: 'abo', ...extra }) as StreamLink
-const leer: BelegQuellen = { hand: new Map(), katalog: new Map(), video: new Map(), adn: () => false, meldung: new Set(), motnTon: new Set() }
+const leer: BelegQuellen = { hand: new Map(), katalog: new Map(), video: new Map(), adn: () => false, meldung: new Set(), motnTon: new Set(), netflixGemessen: () => false, netflixEigen: new Set(), anderswo: { beiAnbieter: new Set(), anAdresse: new Set() } }
 const mit = (q: Partial<BelegQuellen>): BelegQuellen => ({ ...leer, ...q })
 
 console.log('\nHandbeleg:')
@@ -144,9 +144,48 @@ const veraltet = [{ id: 1, streams: [weg({ dubBeleg: 'hand@2020-01-01' })] }] as
 kennzeichneBelege(veraltet, leer)
 pruefe('ein früherer Beleg ohne Quelle wird entfernt (kein Überbleibsel)', veraltet[0]!.streams[0]!.dubBeleg === undefined)
 
+console.log('\nNetflix: gemessene Staffelliste (DD-30, 23.12.2026):')
+const URTEILE = {
+  '1|netflix|1': { urteil: 'deutsch', art: 'gemessen' },
+  '2|netflix|6': { urteil: 'deutsch', art: 'gemessen' },
+  '3|netflix|1': { urteil: 'deutsch', art: 'angenommen' },
+  '4|netflix|1': { urteil: 'kein deutsch', art: 'gemessen' },
+  '5|primevideo|1': { urteil: 'deutsch', art: 'gemessen' },
+}
+const SEITEN = {
+  '11': { folgen: { '1': { ton: 'angenommen', b: 'dub' }, '2': { ton: 'gemessen', b: 'dub' } } },
+  '12': { folgen: { '1': { ton: 'angenommen', b: 'dub' }, '2': { ton: 'gemessen', b: 'omu' } } },
+}
+const messung = netflixMessungQuelle(URTEILE, SEITEN)
+const netflix = (nr: number) => `https://www.netflix.com/title/${nr}`
+pruefe('gemessenes Urteil und gemessene Folge mit Deutsch an der Seite: meldung', [1, 2].every((id) => belegArtenVon(id, weg({ url: netflix(11) }), mit({ netflixGemessen: messung })).join() === 'meldung'))
+pruefe('Adresse mit Sprachkürzel trifft ebenso', messung(1, 'https://www.netflix.com/de/title/11'))
+pruefe('nur angenommenes oder verneinendes Urteil, oder keines für Netflix: nichts', [3, 4, 5, 9].every((id) => !messung(id, netflix(11))))
+pruefe('Seite ohne gemessenes Deutsch oder unbekannte Seite: nichts', !messung(1, netflix(12)) && !messung(1, netflix(13)) && !messung(1, 'https://www.netflix.com/browse'))
+pruefe('die Netflix-Messung gilt nur für Netflix-Wege', belegArtenVon(1, weg({ platform: 'primevideo', url: netflix(11) }), mit({ netflixGemessen: messung })).length === 0)
+
+console.log('\nKein Beleg an dieser Seite:')
+const amazon = (asin: string) => `https://www.amazon.de/dp/${asin}`
+const primeWeg = weg({ platform: 'primevideo', url: amazon('B0HIER0000') })
+const woanders = anderswoQuelle([check({ platform: 'primevideo', url: amazon('B0ANDERS00') }), check({ anilistId: 6, platform: 'primevideo', dub: false, url: amazon('B0ANDERS06') })], new Set(['7|primevideo']))
+const nurAnderswo = mit({ anderswo: woanders })
+pruefe('Handbeleg an anderer Seite desselben Anbieters: anderswo', belegArtenVon(1, primeWeg, nurAnderswo).join() === 'anderswo')
+pruefe('nur ein Urteil für Titel und Anbieter: anderswo', belegArtenVon(7, primeWeg, nurAnderswo).join() === 'anderswo')
+pruefe('nur ein Nein an anderer Seite, fremder Titel oder Anbieter: nichts', [belegArtenVon(6, primeWeg, nurAnderswo), belegArtenVon(8, primeWeg, nurAnderswo), belegArtenVon(1, weg({}), nurAnderswo)].every((a) => a.length === 0))
+pruefe('steht zu dieser Adresse schon ein Handbeleg (auch ein nicht zählender), heißt es nicht „anderswo“', belegArtenVon(1, weg({ platform: 'primevideo', url: amazon('B0ANDERS00') }), nurAnderswo).length === 0)
+pruefe('auch die Seitenadresse zählt als diese Seite', belegArtenVon(1, { ...primeWeg, seite: amazon('B0ANDERS00') }, nurAnderswo).length === 0)
+const eigen = mit({ netflixEigen: new Set([1, 2]), anderswo: anderswoQuelle([check({ url: netflix(99) })], new Set()) })
+pruefe('Netflix-Eigenproduktion mit Synchro, an der Seite nichts: netflix-eigen (vor anderswo)', [1, 2].every((id) => belegArtenVon(id, weg({}), eigen).join() === 'netflix-eigen'))
+pruefe('netflix-eigen gilt nur für Netflix-Wege und eigene Titel', belegArtenVon(1, primeWeg, eigen).length === 0 && belegArtenVon(3, weg({}), eigen).length === 0)
+pruefe('ein Beleg schlägt jedes Kennzeichen', belegArtenVon(1, weg({}), { ...eigen, hand: handQuelle([check({})]) }).join() === 'hand@2026-11-12')
+pruefe('abgeleitet oder ohne Ja: auch kein Kennzeichen', belegArtenVon(1, weg({ dubAbgeleitet: 'joyn-pauschal' }), eigen).length === 0 && belegArtenVon(1, weg({ dub: undefined }), eigen).length === 0)
+const gemischt = [{ id: 1, streams: [weg({}), { ...primeWeg }] }] as unknown as Title[]
+const belege = kennzeichneBelege(gemischt, mit({ netflixEigen: new Set([1]), anderswo: woanders }))
+pruefe('Kennzeichen steht am Weg, zählt aber nicht als Beleg', belege === 0 && gemischt[0]!.streams[0]!.dubBeleg === 'netflix-eigen' && gemischt[0]!.streams[1]!.dubBeleg === 'anderswo', [belege, gemischt[0]!.streams.map((s) => s.dubBeleg)])
+
 console.log('\nVerdrahtung im Bau:')
 const schreiben = readFileSync(new URL('./bau/13-schreiben.ts', import.meta.url), 'utf8')
-const aufruf = schreiben.indexOf('kennzeichneBelegeAusDateien(allTitles, motnTon)')
+const aufruf = schreiben.indexOf('kennzeichneBelegeAusDateien(allTitles, motnTon, releases)')
 pruefe('13-schreiben ruft die Kennzeichnung auf (mit motnTon) und vor der Auslieferung', aufruf > 0 && aufruf < schreiben.indexOf('baueAuslieferung({'))
 
 if (verletzt) {

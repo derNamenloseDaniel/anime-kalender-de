@@ -31,7 +31,7 @@
   },
   {
     "name": "anderswo: ein Nein an anderer Seite zählt als Ja",
-    "aenderungen": [{ "datei": "pipeline/bau/beleg-art.ts", "suche": "checks.filter((c) => c.dub === true)", "ersetze": "checks", "zeile": 64 }],
+    "aenderungen": [{ "datei": "pipeline/bau/beleg-art.ts", "suche": "checks.filter((c) => c.dub)", "ersetze": "checks", "zeile": 64 }],
     "tests": ["npx tsx pipeline/check-beleg-art.ts"]
   },
   {

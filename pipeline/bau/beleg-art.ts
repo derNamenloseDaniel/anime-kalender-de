@@ -61,7 +61,7 @@ export function netflixMessungQuelle(
 
 /** Bei welchem Anbieter eines Titels ein Ja vorliegt (`titel|anbieter`) und zu welchen Adressen schon ein Handbeleg steht (`titel|adressKern`). */
 export function anderswoQuelle(checks: readonly DubCheck[], urteilJa: ReadonlySet<string>): BelegQuellen['anderswo'] {
-  const ja = checks.filter((c) => c.dub === true)
+  const ja = checks.filter((c) => c.dub)
   return {
     beiAnbieter: new Set([...urteilJa, ...ja.map((c) => `${c.anilistId}|${c.platform}`)]),
     anAdresse: new Set(checks.filter((c) => c.url).map((c) => `${c.anilistId}|${adressKern(c.url!)}`)),

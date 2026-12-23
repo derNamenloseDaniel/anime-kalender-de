@@ -14,6 +14,7 @@ import { sichtbareTermine, sichtbareWege } from './wege-sichtbar.ts'
 import { ohneSprachbelegFuer, wegeOhneNurUntertitel } from './legende-zeilen.ts'
 import { kastenNotizVon, wegeHinweisVon } from './kasten-hinweise.ts'
 import { useReleaseSichten } from './release-sichten.ts'
+import { termineOhneWeg } from './weg-termine.ts'
 
 interface PanelAntwortEingabe {
   title: Title | undefined
@@ -61,10 +62,7 @@ function useWegeSichten({ title, releases, nurUntertitel, today }: Pick<PanelAnt
   const alleTermine = useTerminReleases(releases, title, kinoRelease?.slug, today)
   const terminReleases = useMemo(() => sichtbareTermine(alleTermine, sortiertNachZugang), [alleTermine, sortiertNachZugang])
   /* Führt der Titel den Anbieter schon als Link, steht dort dessen Pille; der Termin allein erst vor der ersten Folge. */
-  const streamReleases = useMemo(
-    () => terminReleases.filter((r) => !(title?.streams ?? []).some((s) => s.platform === r.platform)),
-    [terminReleases, title],
-  )
+  const streamReleases = useMemo(() => termineOhneWeg(terminReleases, title?.streams ?? [], today), [terminReleases, title, today])
   return { sortiertNachZugang, ohneSprachbeleg, discReleases, releaseJePlattform, kinoRelease, terminReleases, streamReleases }
 }
 

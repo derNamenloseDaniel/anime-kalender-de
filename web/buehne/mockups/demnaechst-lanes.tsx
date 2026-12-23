@@ -50,7 +50,7 @@ mockup({
   name: 'demnaechst-lanes',
   titel: 'Datenbank: „Demnächst“ nach Erscheinungsart, Abzeichen im Cover',
   ausschnitt: 'entwurf',
-  faelle: ['alle', 'bride-barrier-master', 'witch-holy-night', 'bocchi-the-rock', 'digimon-tri-tv', 'black-clover-s2', 'inazuma-eleven-film'],
+  faelle: ['demnaechst-alle', 'bride-barrier-master', 'witch-holy-night', 'bocchi-the-rock', 'digimon-tri-tv', 'a-new-dawn', 'black-clover-s2', 'inazuma-eleven-film'],
   mit360: true,
   vorher: Vorher,
   varianten: Object.fromEntries(VARIANTEN.map((v) => [v, { ersatz: {}, entwurf: nachher(v), notiz: NOTIZ[v] }])),
@@ -60,6 +60,6 @@ mockup({
   name: 'demnaechst-lanes-kachel',
   titel: 'Datenbank: „Demnächst“ nach Erscheinungsart im echten Raster',
   ausschnitt: 'kachel',
-  faelle: ['alle'],
+  faelle: ['demnaechst-alle'],
   varianten: Object.fromEntries(VARIANTEN.map((v) => [v, { ersatz: { DbRaster: rasterMitZeilen(v) }, notiz: NOTIZ[v] }])),
 })

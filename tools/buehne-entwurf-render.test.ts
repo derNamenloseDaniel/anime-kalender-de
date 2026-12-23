@@ -14,7 +14,8 @@ import { abzeichenVon, angekuendigteOhneTermin, bildeZeilen, datumKurz, erschein
 import { DemnaechstAnsicht, DemnaechstVorher } from '../web/buehne/mockups/demnaechst-lanes-teile.tsx'
 import '../web/buehne/mockups/demnaechst-lanes.tsx'
 import type { AusschnittEigenschaften } from '../web/buehne/ausschnitte/typ.ts'
-import { baueFaelle, ladeFaelleAus, type FaelleDatei, type Fall } from '../web/buehne/faelle-bau.ts'
+import { readFileSync } from 'node:fs'
+import { EIGENE_BESTAENDE, baueFaelle, ladeFaelleAus, type FaelleDatei, type Fall } from '../web/buehne/faelle-bau.ts'
 import { mockup, mockupMit } from '../web/buehne/register.ts'
 import { ZelleInhalt } from '../web/buehne/zelle-inhalt.tsx'
 import { VorschlaegeAnsicht } from '../web/buehne/mockups/empfehlung-reise.tsx'
@@ -49,6 +50,29 @@ assert.deepEqual(fertig.faelle['nutzer-aktiv']!.nutzer, { merkliste: [10, 11, 12
 assert.deepEqual(fertig.faelle['nutzer-aktiv']!['titles.json'], fertig.faelle.alle!['titles.json'])
 assert.equal(fertig.faelle.alle!.nutzer, undefined)
 assert.deepEqual(baueFaelle(roh()).faelle['nutzer-aktiv']!.nutzer, fertig.faelle['nutzer-aktiv']!.nutzer)
+
+// --- Eigene Bestände (PR 7894): ihre Fälle stehen nicht in `alle`, ältere Mockups sehen sie nicht; der eigene Bestand ist `alle` plus sie.
+{
+  const kennungenVon = (f: Fall) => (f['titles.json'] as { id: number }[]).map((x) => x.id)
+  const mitEigenem = baueFaelle(roh(), { eigen: { name: 'Eigener Bestand', faelle: ['c', 'gibt-es-nicht'] }, leer: { name: 'Leer', faelle: ['gibt-es-nicht'] } }).faelle
+  assert.deepEqual(kennungenVon(mitEigenem.alle!), [10, 11, 12, 13, 14, 15, 16], '`alle` ohne den Fall des eigenen Bestands')
+  assert.equal(mitEigenem.alle!.name, 'Alle 2 Fälle zusammen')
+  assert.deepEqual(kennungenVon(mitEigenem.eigen!), [10, 11, 12, 13, 14, 15, 16, 17, 18, 19], 'eigener Bestand: `alle` plus seine Fälle')
+  assert.equal(mitEigenem.eigen!.name, 'Eigener Bestand')
+  assert.deepEqual(kennungenVon(mitEigenem.c!), [17, 18, 19], 'der Fall selbst bleibt wählbar')
+  assert.ok(!('leer' in mitEigenem), 'ein Bestand ohne vorhandenen Fall entsteht nicht')
+  assert.deepEqual(kennungenVon(mitEigenem['nutzer-aktiv']!), kennungenVon(mitEigenem.alle!), 'Nutzer-Fälle tragen `alle`, nicht den eigenen Bestand')
+  const echteDatei = JSON.parse(readFileSync(new URL('../web/buehne/faelle.json', import.meta.url), 'utf8')) as FaelleDatei
+  const echt = baueFaelle(echteDatei).faelle
+  const eigeneKennungen = EIGENE_BESTAENDE['demnaechst-alle']!.faelle
+  for (const kennung of eigeneKennungen) assert.ok(echt[kennung], `${kennung} steht in faelle.json`)
+  assert.equal(echt.alle!.name, 'Alle 29 Fälle zusammen', '`alle` bleibt der freigegebene Bestand; ein neuer Fall für ein einzelnes Mockup gehört in EIGENE_BESTAENDE')
+  const eigeneTitel = new Set(eigeneKennungen.flatMap((k) => kennungenVon(echt[k]!)))
+  assert.ok(eigeneTitel.size >= 5, 'eigene Fälle tragen Titel')
+  assert.ok(kennungenVon(echt.alle!).every((id) => !eigeneTitel.has(id)), 'kein Titel der neuen Fälle in `alle`')
+  assert.ok([...eigeneTitel].every((id) => kennungenVon(echt['demnaechst-alle']!).includes(id)), 'alle Titel der neuen Fälle im eigenen Bestand')
+  assert.equal(kennungenVon(echt['demnaechst-alle']!).length, kennungenVon(echt.alle!).length + eigeneTitel.size)
+}
 
 // --- Zelle: Mockup-Name, Variante (leer ohne `v`), Ersatz und Stil kommen beim Ausschnitt an.
 const erhalten: AusschnittEigenschaften[] = []
@@ -202,6 +226,7 @@ assert.match(ansicht('empfehlung-reise', ''), /Neu – diese Ansicht/)
   assert.ok(lanes.vorher, 'Vorher ist ein Bauteil, nicht „Neu“')
   const imRaster = mockupMit('demnaechst-lanes-kachel')!
   assert.equal(imRaster.ausschnitt, 'kachel')
+  assert.deepEqual([lanes.faelle[0], ...imRaster.faelle], ['demnaechst-alle', 'demnaechst-alle'], 'beide zeigen den eigenen Bestand, nicht `alle`')
   assert.equal(new Set(Object.values(imRaster.varianten).map((v) => v.ersatz.DbRaster)).size, 3, 'im echten Raster tauscht jede Variante nur `DbRaster`')
 }
 

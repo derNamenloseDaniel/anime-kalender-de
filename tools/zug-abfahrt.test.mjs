@@ -370,6 +370,32 @@ for (const [name, fremd] of [['Code-Datei', 'web/src/q.ts'], ['Tonspur-Datei (sc
   pruefe('Log-Liste: ab 21 gekürzt mit Rest', nenne(namen) === `${namen.slice(0, 20).join(', ')} und 2 weitere`, nenne(namen))
 }
 
+{
+  // Mehr Dateien als ein Block (500): alle kommen an, die Zahl der git-Aufrufe wächst nicht je Datei.
+  const viele = Array.from({ length: 502 }, (_, i) => `public/data/folgen/${900000 + i}.json`)
+  const w = welt()
+  const stand = (text) => {
+    mkdirSync(path.join(w.klon, 'public/data/folgen'), { recursive: true })
+    for (const d of viele) writeFileSync(path.join(w.klon, d), `${text}\n`)
+    w.git(['add', 'public/data/folgen'])
+    w.git(['commit', '-q', `--author=${BOT} <a@example.invalid>`, '-m', text])
+  }
+  stand('basis')
+  w.git(['push', '-q', 'origin', 'main'])
+  w.git(['checkout', '-q', 'zug'])
+  w.git(['merge', '-q', '--no-edit', 'main'])
+  stand('zug')
+  w.git(['push', '-q', 'origin', 'zug'])
+  w.git(['checkout', '-q', 'main'])
+  stand('main')
+  w.git(['push', '-q', 'origin', 'main'])
+  let aufrufe = 0
+  const r = nachzug((a) => (aufrufe++, w.git(a)))
+  const gleich = w.gitOrigin(['diff', '--name-only', 'main', 'zug', '--', 'public/data/folgen']).trim()
+  pruefe('502 Konfliktdateien → alle Stand main', !r.alarm && gleich === '' && r.zeile.endsWith('und 482 weitere'), { zeile: r.zeile.slice(0, 120), gleich: gleich.slice(0, 120) })
+  pruefe('502 Konfliktdateien → unter 20 git-Aufrufen (blockweise)', aufrufe < 20, aufrufe)
+}
+
 console.log('urteil --auto: der Schalter auf main entscheidet die Abfahrt')
 {
   const w = welt()

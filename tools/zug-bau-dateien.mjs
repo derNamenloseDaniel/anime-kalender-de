@@ -35,24 +35,19 @@ const NENNEN_HOECHSTENS = 20
 export const nenne = (dateien) =>
   dateien.length <= NENNEN_HOECHSTENS ? dateien.join(', ') : `${dateien.slice(0, NENNEN_HOECHSTENS).join(', ')} und ${dateien.length - NENNEN_HOECHSTENS} weitere`
 
-/** Gibt es das Objekt? `git` wirft bei Exit ≠ 0. */
-const gibtEs = (git, objekt) => {
-  try {
-    git(['cat-file', '-e', objekt])
-    return true
-  } catch {
-    return false
-  }
-}
+/** Dateien je git-Aufruf: hält die Befehlszeile klein, auch wenn ein Bau Tausende Dateien ändert. */
+const BLOCK = 500
 
-/** Konfliktdatei auf den Stand von origin/main setzen (fehlt sie dort: löschen) und vormerken. */
-function nimmMain(git, datei) {
-  if (!gibtEs(git, `origin/main:${datei}`)) {
-    git(['rm', '-q', '-f', '--', datei])
-    return
+/** Konfliktdateien auf den Stand von origin/main setzen (fehlen sie dort: löschen) und vormerken, je Block höchstens drei git-Aufrufe. */
+function nimmMain(git, dateien) {
+  for (let i = 0; i < dateien.length; i += BLOCK) {
+    const block = dateien.slice(i, i + BLOCK)
+    const aufMain = new Set(git(['ls-tree', '-r', '--name-only', 'origin/main', '--', ...block]).split('\n'))
+    const weg = block.filter((d) => !aufMain.has(d))
+    if (weg.length > 0) git(['rm', '-q', '-f', '--', ...weg])
+    const holen = block.filter((d) => aufMain.has(d))
+    if (holen.length > 0) git(['checkout', '-q', 'origin/main', '--', ...holen])
   }
-  git(['checkout', '-q', 'origin/main', '--', datei])
-  git(['add', '--', datei])
 }
 
 /**
@@ -67,7 +62,7 @@ export function loeseMergeKonflikt(git) {
     git(['merge', '--abort'])
     return { dateien }
   }
-  for (const d of alle) nimmMain(git, d)
+  nimmMain(git, alle)
   git(['commit', '-q', '--no-edit'])
   return { botDateien: alle }
 }

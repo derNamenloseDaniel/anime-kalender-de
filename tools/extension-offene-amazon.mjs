@@ -39,6 +39,7 @@ import { fileURLToPath } from 'node:url'
 const wurzel = process.env.AK_ROOT ?? resolve(dirname(fileURLToPath(import.meta.url)), '..')
 import yaml from 'js-yaml'
 import { belegeJeTitel, nurWegOhneSeite, wartendeTitel } from '../pipeline/lib/prime-wartet-termin.ts'
+import { mitFaelligen } from './prime-faellig.mjs'
 import { todayIso } from '../shared/time.ts'
 import { verdachtsFelder, verdachtHinweis, verdachtsfaelle } from './verdacht.mjs'
 import { ausgeblendet, brauchtUrteil, eintragsInfo, ladeBestand, ladeCartoons, nachRang, regeln, wartet } from './pruef-bestand.mjs'
@@ -195,7 +196,7 @@ const ERNEUT = {
 
 const JAHRESZEIT = { WINTER: 0, SPRING: 1, SUMMER: 2, FALL: 3 }
 let schonGeprueft = 0
-const offen = {}
+let offen = {}
 for (const [asin, eintraege] of nachRang(jeAsin, 'primevideo')) {
   /*
     **Ein Verdachtsfall ist beantwortet und trotzdem offen.**
@@ -683,6 +684,18 @@ for (const [asin, wert] of Object.entries(ERNEUT)) {
   Die Erweiterung vergleicht ihn gegen genau diese Datei auf der Live-Seite und
   merkt so selbst, dass sie eine alte Liste führt.
 */
+/* Fällige Termine zuerst (`tools/prime-faellig.mjs`): nach allen Filtern, damit „schon geprüft“ sie nicht wieder hinauswirft. */
+const liesData = (pfad) => {
+  try {
+    return JSON.parse(readFileSync(resolve(wurzel, 'public/data', pfad), 'utf8'))
+  } catch {
+    return []
+  }
+}
+const { liste: offenMitFaelligen, ohneSeite } = mitFaelligen(offen, liesData('events.json'), liesData('releases.json'), todayIso())
+if (ohneSeite) console.log(`  ${ohneSeite} fällige(r) Prime-Termin(e) ohne Titelseite, nicht auf der Liste`)
+offen = offenMitFaelligen
+
 writeFileSync(
   resolve(wurzel, 'extension/offene-amazon.js'),
   'globalThis.AK_OFFENE_AMAZON = ' + JSON.stringify(offen) + '\n',

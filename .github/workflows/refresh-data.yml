@@ -181,7 +181,7 @@ jobs:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: bash tools/schritt.sh --zeit 10m "YouTube-Kaufangebote" -- npm run data:youtube:kauf -- --limit 30
 
-      # Prime-Kauf/Leihe erscheint mit Kinoende oder Disc-Start (All You Need Is Kill, 23.10.2026): Titel mit Kino-/Disc-Termin der letzten 90 Tage fragt JustWatch alle 3 Tage, bis ein Prime-Kauf bekannt ist (`lib/jw-frische.ts`, höchstens 60 Abrufe, eine Sekunde Abstand).
+      # Prime-Kauf/Leihe erscheint mit Kinoende oder Disc-Start (All You Need Is Kill, 23.10.2026): Titel mit Kino-/Disc-Termin der letzten 90 Tage fragt JustWatch alle 3 Tage, bis ein Prime-Kauf bekannt ist (`lib/jw-frische.ts`, höchstens 100 Titel je Lauf, davon bis zu 40 mit fälligem „≈“- oder „offen“-Termin (`lib/faellige-termine.ts`); eine Sekunde Abstand).
       # Montags nicht: Der Wochenlauf (05:00) fragt JustWatch mit 800 Titeln, die frischen stehen dort vorn; zwei Läufe kurz hintereinander lösten am 23.09.2026 ein 429 aus.
       - name: JustWatch — frische Kino- und Disc-Titel
         run: |

@@ -493,6 +493,7 @@ pipeline/check-jw-namenssuche-lauf.ts
 pipeline/check-jw-namenssuche.ts
 pipeline/check-jw-namenstreffer-lauf.ts
 pipeline/check-jw-schlange.ts
+pipeline/check-faellige-termine.ts
 pipeline/check-jw-seite.ts
 pipeline/check-jw-staffeln.ts
 pipeline/check-jw-verfehlt-nachfrage.ts

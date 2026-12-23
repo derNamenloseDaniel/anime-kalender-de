@@ -59,6 +59,8 @@ export const FAELLE = [
   { slug: 'pokemon-horizonte', name: 'Pokémon Horizonte (große Reihe)', titel: 158871 },
   /* Filmreihe mit Unterreihe (20.12.2026, Film-Reiter): Evangelion, die Rebuild-Filme zählen 1–4 für sich. */
   { slug: 'evangelion-filme', name: 'Evangelion (Filmreihe, Rebuild 1–4)', titel: 3785 },
+  /* Serie und Filme gleichen Namens (Issue 7914): die Art muss im Panel sofort erkennbar sein. */
+  { slug: 'irregular', name: 'The Irregular at Magic High School (Film, gleichnamige Serie)', titel: 21684 },
   { slug: 'gundam-hathaway', name: 'Mobile Suit Gundam Hathaway (52 Teile, 4 gezeigt)', titel: 105595 },
   /* Prime nur zum Kauf/zur Leihe neben Abo-Weg (Mockup `kalender-wuensche-bereiche`, 23.11.2026): Akira mit Joyn-Abo, Prime und YouTube zum Kauf. */
   { slug: 'akira', name: 'Akira (Film: Joyn im Abo, Prime und YouTube zum Kauf)', titel: 47 },

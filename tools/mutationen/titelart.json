@@ -1,0 +1,20 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["npx tsx pipeline/check-titelart.ts"] },
+  { "name": "Art: Film ist Serie", "aenderungen": [{ "datei": "shared/titelart.ts", "suche": "return 'film'", "ersetze": "return 'serie'" }], "tests": ["npx tsx pipeline/check-titelart.ts"] },
+  { "name": "Art: Special ist Serie", "aenderungen": [{ "datei": "shared/titelart.ts", "suche": "case 'SPECIAL':\n      return 'special'", "ersetze": "case 'SPECIAL':\n      return 'serie'" }], "tests": ["npx tsx pipeline/check-titelart.ts"] },
+  { "name": "Art: Musikvideo ist Special", "aenderungen": [{ "datei": "shared/titelart.ts", "suche": "return 'musikvideo'", "ersetze": "return 'special'" }], "tests": ["npx tsx pipeline/check-titelart.ts"] },
+  { "name": "Art: TV_SHORT ist Serie", "aenderungen": [{ "datei": "shared/titelart.ts", "suche": "case 'TV_SHORT':\n      return 'kurzserie'", "ersetze": "case 'TV_SHORT':\n      return 'serie'" }], "tests": ["npx tsx pipeline/check-titelart.ts"] },
+  { "name": "Art: einzelne ONA/OVA wird Serie", "aenderungen": [{ "datei": "shared/titelart.ts", "suche": "t.episodes === 1) return 'special'", "ersetze": "t.episodes === 0) return 'special'" }], "tests": ["npx tsx pipeline/check-titelart.ts"] },
+  { "name": "Art: zwei Folgen wie eine", "aenderungen": [{ "datei": "shared/titelart.ts", "suche": "t.episodes === 1) return", "ersetze": "(t.episodes ?? 0) <= 2) return" }], "tests": ["npx tsx pipeline/check-titelart.ts"] },
+  { "name": "Art: ohne Format Serie", "aenderungen": [{ "datei": "shared/titelart.ts", "suche": "return undefined", "ersetze": "return 'serie'" }], "tests": ["npx tsx pipeline/check-titelart.ts"] },
+  { "name": "Art: Grenze 16 zählt als kurz", "aenderungen": [{ "datei": "shared/titelart.ts", "suche": "t.runtimeMin < KURZSERIE_UNTER_MIN", "ersetze": "t.runtimeMin <= KURZSERIE_UNTER_MIN" }], "tests": ["npx tsx pipeline/check-titelart.ts"] },
+  { "name": "Art: Grenze 15", "aenderungen": [{ "datei": "shared/titelart.ts", "suche": "KURZSERIE_UNTER_MIN = 16", "ersetze": "KURZSERIE_UNTER_MIN = 15" }], "tests": ["npx tsx pipeline/check-titelart.ts"] },
+  { "name": "Art: ohne Laufzeit Kurzserie", "aenderungen": [{ "datei": "shared/titelart.ts", "suche": "t.runtimeMin && t.runtimeMin < KURZSERIE_UNTER_MIN", "ersetze": "(t.runtimeMin ?? 0) < KURZSERIE_UNTER_MIN" }], "tests": ["npx tsx pipeline/check-titelart.ts"] },
+  { "name": "Kopf: keine Marke", "aenderungen": [{ "datei": "web/src/components/detail/buehne.tsx", "suche": "{art && <ArtMarke art={art} />}", "ersetze": "" }], "tests": ["npx tsx pipeline/check-titelart.ts"] },
+  { "name": "Marke: ohne Zeichen", "aenderungen": [{ "datei": "web/src/components/detail/art-zeichen.tsx", "suche": "<ArtZeichen art={art} klasse=\"size-3.5 shrink-0\" />", "ersetze": "" }], "tests": ["npx tsx pipeline/check-titelart.ts"] },
+  { "name": "Marke: ohne Wort", "aenderungen": [{ "datei": "web/src/components/detail/art-zeichen.tsx", "suche": "{TITELART_WORT[art]}", "ersetze": "" }], "tests": ["npx tsx pipeline/check-titelart.ts"] },
+  { "name": "Liste: rohes Format", "aenderungen": [{ "datei": "web/src/components/detail/reihen-teil.ts", "suche": "(art ? TITELART_WORT[art] : m.format)", "ersetze": "m.format" }], "tests": ["npx tsx pipeline/check-titelart.ts"] },
+  { "name": "Liste: TV mit Wort", "aenderungen": [{ "datei": "web/src/components/detail/reihen-teil.ts", "suche": "m.format && m.format !== 'TV' ?", "ersetze": "m.format ?" }], "tests": ["npx tsx pipeline/check-titelart.ts"] },
+  { "name": "Reiter: ohne Film-Zeichen", "aenderungen": [{ "datei": "web/src/components/detail/reihen-reiter.tsx", "suche": "<ArtZeichen art=\"film\" klasse=\"size-3\" />", "ersetze": "" }], "tests": ["npx tsx pipeline/check-titelart.ts"] },
+  { "name": "Reiter: Zeichen auch bei Staffeln", "aenderungen": [{ "datei": "web/src/components/detail/reihen-reiter.tsx", "suche": "{r.art === 'film' ? (", "ersetze": "{r.art !== 'x' ? (" }], "tests": ["npx tsx pipeline/check-titelart.ts"] }
+]

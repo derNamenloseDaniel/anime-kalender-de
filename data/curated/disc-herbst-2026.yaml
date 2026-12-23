@@ -156,6 +156,8 @@
 
 # ---------------------------------------------------------------- 02.10.2026
 
+# Anime2You 1042244 (18.08.2026) nannte „02.10. → 31.01.“ ohne Jahr. Crunchyrolls Releaseplan (1053393, 23.09.) und die Oktober-Liste (1052887, 26.09.) führen
+# Vol. 1 danach wieder am 02.10.; die Rückverlegung steht in `data/disc-verschiebungen-hand.json`.
 - slug: black-butler-emerald-witch-vol1
   search: "Kuroshitsuji: Midori no Majo-hen"
   titleDe: "Black Butler: Emerald Witch Arc – Vol. 1"
@@ -164,7 +166,11 @@
   publisher: "Crunchyroll"
   edition: "Limited Edition mit Sammelschuber, DVD"
   schedule: { firstEpisodeDate: "2026-10-02" }
-  sources: [https://www.anime2you.de/news/1035826/amazon-22-blu-ray-neuheiten-vorbestellbar/, https://www.anime2you.de/news/1038181/black-butler-emerald-witch-arc-blu-ray-termin/]
+  sources:
+    - https://www.anime2you.de/news/1035826/amazon-22-blu-ray-neuheiten-vorbestellbar/
+    - https://www.anime2you.de/news/1038181/black-butler-emerald-witch-arc-blu-ray-termin/
+    - https://www.anime2you.de/news/1053393/crunchyroll-blu-ray-releaseplan-bis-november-2026/
+    - https://www.anime2you.de/news/1052887/disc-neuheiten-oktober-2026/
 
 - slug: blue-exorcist-blue-night-saga-vol2
   search: "Blue Exorcist: The Blue Night Saga"

@@ -138,6 +138,10 @@ gleich('verschiebungen: alt 31.04. gibt es nicht', tabelle('31.04.', '20.11.'), 
 gleich('verschiebungen: neu 29.02. landet 2027, kein Schaltjahr', tabelle('10.09.', '29.02.'), [zweite])
 gleich('verschiebungen: neu 29.02. landet 2028, Schaltjahr', tabelle('10.09.', '29.02.', '2027-10-01').slice(0, 1), ['Titel A 2027-09-10 2028-02-29'])
 
+// Alter Tag ohne Jahr: die Kalenderprobe gilt dem gewählten Jahr, nicht dem des Artikels.
+gleich('verschiebungen: alt 29.02. rutscht ins Folgejahr 2028 (Artikel 2027)', tabelle('29.02.', '20.11.', '2027-10-01').slice(0, 1), ['Titel A 2028-02-29 2028-11-20'])
+gleich('verschiebungen: alt 29.02. rutscht ins Folgejahr 2029, kein Schaltjahr (Artikel 2028)', tabelle('29.02.', '20.11.', '2028-10-01').map((z) => z.slice(0, 7)), ['Titel B'])
+
 // tv-programm: „Bald im TV“, Zeile „TT.MM., HH:MM - HH:MM Uhr“ (heute 01.10.2026)
 const bald = (zeit: string, heute = '2026-10-01'): string[] => {
   try {

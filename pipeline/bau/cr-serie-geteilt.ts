@@ -181,28 +181,11 @@ export function staffelNameStimmt(staffelName: string, titel: Title): boolean {
  * bleibt, wie es ist. Ebenso, wo Crunchyroll zusammenfasst, was AniList trennt (Haikyu, Tokyo Ghoul).
  */
 export function entferneFremdeNachStaffeln(titles: Map<number, Title>, kennungVon: KennungVon, staffeln: Map<string, CrStaffel[]> = crStaffeln()): number {
-  const anSerie = new Map<string, Title[]>()
-  for (const t of titles.values()) {
-    const s = t.streams.find((x) => x.platform === 'crunchyroll')
-    const kennung = s && kennungVon(s.url)
-    if (kennung && staffeln.has(kennung)) anSerie.set(kennung, [...(anSerie.get(kennung) ?? []), t])
-  }
   let weg = 0
-  for (const [kennung, ts] of anSerie) {
+  for (const [kennung, ts] of titelAnSerien(titles, kennungVon, staffeln)) {
     if (ts.length < 2) continue
-    const frei = new Set(ts)
-    const zugeordnet = new Set<Title>()
-    let aufgeht = true
-    for (const st of staffeln.get(kennung)!) {
-      const kandidaten = [...frei].filter((t) => t.episodes === st.folgen && staffelNameStimmt(st.name, t))
-      if (kandidaten.length !== 1) {
-        aufgeht = false
-        break
-      }
-      zugeordnet.add(kandidaten[0]!)
-      frei.delete(kandidaten[0]!)
-    }
-    if (!aufgeht) continue
+    const zugeordnet = titelDerStaffeln(ts, staffeln.get(kennung)!)
+    if (!zugeordnet) continue
     for (const t of ts) {
       if (zugeordnet.has(t)) continue
       t.streams = t.streams.filter((x) => !(x.platform === 'crunchyroll' && kennungVon(x.url) === kennung))
@@ -210,4 +193,28 @@ export function entferneFremdeNachStaffeln(titles: Map<number, Title>, kennungVo
     }
   }
   return weg
+}
+
+/** Die Titel je Serienkennung, soweit deren Staffeln bekannt sind. */
+function titelAnSerien(titles: Map<number, Title>, kennungVon: KennungVon, staffeln: Map<string, CrStaffel[]>): Map<string, Title[]> {
+  const anSerie = new Map<string, Title[]>()
+  for (const t of titles.values()) {
+    const s = t.streams.find((x) => x.platform === 'crunchyroll')
+    const kennung = s && kennungVon(s.url)
+    if (kennung && staffeln.has(kennung)) anSerie.set(kennung, [...(anSerie.get(kennung) ?? []), t])
+  }
+  return anSerie
+}
+
+/** Die Titel, denen die Staffeln gehören; `undefined`, sobald eine Staffel keinen oder mehrere Kandidaten hat. */
+function titelDerStaffeln(ts: Title[], staffeln: CrStaffel[]): Set<Title> | undefined {
+  const frei = new Set(ts)
+  const zugeordnet = new Set<Title>()
+  for (const st of staffeln) {
+    const kandidaten = [...frei].filter((t) => t.episodes === st.folgen && staffelNameStimmt(st.name, t))
+    if (kandidaten.length !== 1) return undefined
+    zugeordnet.add(kandidaten[0]!)
+    frei.delete(kandidaten[0]!)
+  }
+  return zugeordnet
 }

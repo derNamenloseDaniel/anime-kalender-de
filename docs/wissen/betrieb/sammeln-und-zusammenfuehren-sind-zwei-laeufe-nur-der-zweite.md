@@ -52,8 +52,7 @@ Seitdem gilt:
   höchstens einer offen, kein Stau. Der nächste Lauf holt auf main alles neu (der rote Fund
   ist dort nicht angekommen), legt einen eigenen Zweig an (Lauf-ID im Namen, kein Konflikt mit
   dem alten) und ist wieder rot oder, wenn der Fehler auf main behoben ist, grün und gemergt.
-  In diesem Fall bleibt der alte rote PR offen, bis ihn die Wachphase (`rote-sammler-prs`,
-  `laeufe-aufraeumen.mjs`) meldet; er wird nicht automatisch geschlossen.
+  Ist er gemergt, schließt er den alten (23.12.2026); ohne PR (nichts geändert) bleibt er offen.
 - **Bleibt ein Pull Request wegen eines Konflikts offen, übernimmt
   `Claude — Daten-PR zusammenführen`** — der einzige Ort im Projekt, an dem ein
   Konflikt in Datendateien aufgelöst wird. Daniel dazu: „So ist es sicherer.

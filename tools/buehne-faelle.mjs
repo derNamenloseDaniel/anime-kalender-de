@@ -73,8 +73,7 @@ export const FAELLE = [
   { slug: 'witch-holy-night', name: 'Witch on the Holy Night (Demnächst: Kino)', titel: 143103 },
   { slug: 'digimon-tri-tv', name: 'Digimon Adventure tri. Chapter 4 (Demnächst: Fernsehen)', titel: 97734 },
   { slug: 'inazuma-eleven-film', name: 'Inazuma Eleven: The Movie (Demnächst: Disc, langer Titel)', titel: 9032 },
-  /* Zwei Erscheinungsarten an einem Titel: Kino am 15.10., Disc am 18.12.2026 (am selben Tag gibt es im Bestand keinen Fall unter „Demnächst“). */
-  { slug: 'a-new-dawn', name: 'A New Dawn (Demnächst: erst Kino, dann Disc)', titel: 177132 },
+  /* Kein Fall mit Termin in der Woche des Fernsehtags (12.–18.10.2026): Er verschiebt den Kalender, an dem `relative-uhrzeit` misst (A New Dawn, Kino 15.10., PR 7894). */
 ]
 
 /**

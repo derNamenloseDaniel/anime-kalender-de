@@ -152,16 +152,16 @@ export function Zeilen({ variante, zeilen, rahmen }: { variante: Variante; zeile
 const LEER = new Set<number>()
 const nichts = () => {}
 
-/** Der Rahmen einer Karte im Ausschnitt `entwurf`: nichts gemerkt, nichts ausgeblendet, ein Klick tut nichts. */
-export const entwurfRahmen = (data: Dataset, today: string): KartenRahmen => ({
-  data, today, grouped: true, favorites: LEER, hidden: LEER, onToggleFavorite: nichts, onToggleHidden: nichts, onOpenTitle: nichts, share: async () => {}, copiedSlug: undefined,
+/** Der Rahmen einer Karte im Ausschnitt `entwurf`: nichts gemerkt, nichts ausgeblendet; ein Klick meldet den Titel an `oeffne` (ohne Angabe tut er nichts). */
+export const entwurfRahmen = (data: Dataset, today: string, oeffne: (id: number) => void = nichts): KartenRahmen => ({
+  data, today, grouped: true, favorites: LEER, hidden: LEER, onToggleFavorite: nichts, onToggleHidden: nichts, onOpenTitle: oeffne, share: async () => {}, copiedSlug: undefined,
 })
 
 /** Nachher im Ausschnitt `entwurf` (getrennt vom Laden, damit ein Render-Test es ohne Browser sieht). */
-export function DemnaechstAnsicht({ variante, data, titel, today }: { variante: Variante; data: Dataset; titel: Title[]; today: string }) {
+export function DemnaechstAnsicht({ variante, data, titel, today, oeffne }: { variante: Variante; data: Dataset; titel: Title[]; today: string; oeffne?: (id: number) => void }) {
   return (
     <div className="p-4">
-      <Zeilen variante={variante} zeilen={bildeZeilen(titel, data.releasesByTitle, today)} rahmen={entwurfRahmen(data, today)} />
+      <Zeilen variante={variante} zeilen={bildeZeilen(titel, data.releasesByTitle, today)} rahmen={entwurfRahmen(data, today, oeffne)} />
     </div>
   )
 }
@@ -170,7 +170,7 @@ export function DemnaechstAnsicht({ variante, data, titel, today }: { variante: 
  * Vorher: das echte Raster der Seite mit denselben Karten. Was heute unter „Demnächst“ steht, trägt die Pille „ab …“;
  * die angekündigten ohne Termin stehen heute unter „Ohne bekannten Termin“ (dort zwischen allen Titeln ohne Termin, hier nur sie).
  */
-export function DemnaechstVorher({ data, titel, today }: { data: Dataset; titel: Title[]; today: string }) {
+export function DemnaechstVorher({ data, titel, today, oeffne }: { data: Dataset; titel: Title[]; today: string; oeffne?: (id: number) => void }) {
   const bald = gruppiereNachRelevanz(groupByFranchise(titel), data.releasesByTitle, today).find((g) => g.art === 'bald')?.eintraege ?? []
   const offen = angekuendigteOhneTermin(titel, data.releasesByTitle, today)
   const liste: ListenEintrag[] = [
@@ -179,7 +179,7 @@ export function DemnaechstVorher({ data, titel, today }: { data: Dataset; titel:
   ]
   return (
     <div className="p-4">
-      <DbRaster liste={liste} zahlen={{ bald: bald.length, unbekannt: offen.length }} {...entwurfRahmen(data, today)} />
+      <DbRaster liste={liste} zahlen={{ bald: bald.length, unbekannt: offen.length }} {...entwurfRahmen(data, today, oeffne)} />
     </div>
   )
 }

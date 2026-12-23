@@ -1,5 +1,0 @@
-kategorie: bugfix
-text: Takagi-san Staffel 2 nicht mehr fälschlich deutsch
-untertitel: Der Crunchyroll-Link zeigte eine Folge aus Staffel 1
-wartetAuf: "Nächster Bau nach diesem PR. Probe: public/data/titles.json, Titel 107068 (Karakai Jozu no Takagi-san: Staffel 2) trägt am Crunchyroll-Weg kein dub. Ändert sich nichts, wird der Eintrag gelöscht."
-seit: '2026-12-23'

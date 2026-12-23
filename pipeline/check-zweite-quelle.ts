@@ -57,6 +57,7 @@ console.log('\nHandbeleg:')
   const mitSeite = () => rel({ platform: 'primevideo', kanal: undefined, sprache: 'offen', platformUrl: 'https://www.amazon.de/gp/video/detail/B0DVL9GK6H' })
   nein('andere Seite desselben Anbieters', { ...beleg, platform: 'primevideo', url: 'https://www.amazon.de/gp/video/detail/B0HG7S7624' }, mitSeite())
   pruefe('ein Beleg ohne Adresse zählt', lauf(mitSeite(), undefined, [{ ...beleg, platform: 'primevideo', url: undefined }]).length === 1)
+  nein('Prime-Termin ohne Adresse: kein Beleg zuzuordnen', { ...beleg, platform: 'primevideo', url: 'https://www.amazon.de/dp/B0HG7S7624' }, rel({ platform: 'primevideo', kanal: undefined }))
   pruefe('dieselbe Seite in anderer Schreibweise zählt', lauf(mitSeite(), undefined, [{ ...beleg, platform: 'primevideo', url: 'https://www.amazon.de/dp/B0DVL9GK6H' }]).length === 1)
 }
 

@@ -53,6 +53,8 @@ export function jwBelegtTitel(r: Release, befund: JwBefundKurz | undefined): boo
 function handbeleg(r: Release, belege: readonly HandbelegKurz[]): HandbelegKurz | undefined {
   const start = r.schedule.firstEpisodeDate
   if (!start || r.kanal) return undefined
+  /* Prime hat je Staffel eine eigene Seite: Ohne Adresse am Termin (sie kommt erst später im Bau) ist kein Beleg zuzuordnen (Demon Slayer). */
+  if (r.platform === 'primevideo' && !r.platformUrl) return undefined
   const seite = r.platformUrl ? adressKern(r.platformUrl) : undefined
   return belege.find(
     (b) => b.anilistId === r.titleId && b.platform === r.platform && b.dub === true && b.kanalMessung === undefined && (b.checkedAt ?? '') >= start && (!seite || !b.url || adressKern(b.url) === seite),

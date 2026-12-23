@@ -30,6 +30,8 @@ export function titelartVon(t: { format?: string; episodes?: number; runtimeMin?
     case 'ONA':
       /* Eine einzelne Folge außerhalb des Fernsehens ist keine Serie; ein Film ist sie nach der Quelle auch nicht. */
       if (t.episodes === 1) return 'special'
+      /* Ohne Folgenzahl kann es Einzelstück oder Serie sein: dann steht keine Art da. */
+      if (t.episodes === undefined) return undefined
       break
     case 'TV':
       break

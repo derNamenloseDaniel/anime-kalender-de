@@ -67,9 +67,9 @@ function abDatum(deStart: string): string {
  * (der deutsche Disc-Termin 20.11.2026 stand bei Dragon Ball Z zwischen „1986" und „1996"); ein kommender Teil behält sein „ab" mit dem deutschen Termin,
  * denn auf den wartet jemand.
  */
-export function angabenZeile(m: FranchiseMember, offen: boolean, t: Translate): string {
+export function angabenZeile(m: FranchiseMember, offen: boolean, t: Translate, laufzeitMin?: number): string {
   const termin = offen && m.deStart ? abDatum(m.deStart) : m.jpYear ? String(m.jpYear) : m.deStart ? m.deStart.slice(0, 4) : ''
-  const art = titelartVon(m)
+  const art = titelartVon({ format: m.format, episodes: m.episodes, runtimeMin: laufzeitMin })
   return [
     /* TV ohne Wort: die Staffeln der Serie sind der Normalfall der Liste. */
     m.format && m.format !== 'TV' ? (art ? TITELART_WORT[art] : m.format) : '',

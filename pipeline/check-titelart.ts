@@ -9,6 +9,7 @@ import type { FranchiseMember, Title } from '../shared/types.ts'
 import { ArtStreifen } from '../web/src/components/detail/art-zeichen.tsx'
 import { PanelBuehne } from '../web/src/components/detail/buehne.tsx'
 import { metaVon } from '../web/src/components/detail/kopf-texte.ts'
+import { reihenKarte } from '../web/src/components/detail/reihen-inhalt.tsx'
 import { angabenZeile } from '../web/src/components/detail/reihen-teil.ts'
 import { ReihenReiterZeile } from '../web/src/components/detail/reihen-reiter.tsx'
 
@@ -34,7 +35,8 @@ const faelle: [string, { format?: string; episodes?: number; runtimeMin?: number
   ['ONA mit einer Folge', { format: 'ONA', episodes: 1, runtimeMin: 10 }, 'special'],
   ['ONA mit Folgen', { format: 'ONA', episodes: 8, runtimeMin: 24 }, 'serie'],
   ['ONA kurz', { format: 'ONA', episodes: 8, runtimeMin: 5 }, 'kurzserie'],
-  ['ONA ohne Folgenzahl', { format: 'ONA' }, 'serie'],
+  ['ONA ohne Folgenzahl', { format: 'ONA' }, undefined],
+  ['OVA ohne Folgenzahl', { format: 'OVA', runtimeMin: 24 }, undefined],
   ['ohne Format', { episodes: 12 }, undefined],
   ['unbekanntes Format', { format: 'XYZ' }, undefined],
 ]
@@ -77,6 +79,17 @@ const teil = (format: string, episodes: number) => ({ id: 1, name: 'x', format, 
 pruefe('ONA mit einer Folge heißt Special', angabenZeile(teil('ONA', 1), false, t).startsWith('Special'), angabenZeile(teil('ONA', 1), false, t))
 pruefe('OVA-Folgen heißen Serie', angabenZeile(teil('OVA', 3), false, t).startsWith('Serie'), angabenZeile(teil('OVA', 3), false, t))
 pruefe('TV-Staffel ohne Wort', angabenZeile(teil('TV', 12), false, t).startsWith('2020'), angabenZeile(teil('TV', 12), false, t))
+
+pruefe('kurze ONA heißt in der Liste Kurzserie wie im Panel', angabenZeile(teil('ONA', 8), false, t, 5).startsWith('Kurzserie'), angabenZeile(teil('ONA', 8), false, t, 5))
+const karte = reihenKarte({ ...teil('ONA', 8), id: 7 }, { kuenftig: () => false, istHauptstaffel: () => false, nummern: new Map(), unterschied: new Map(), staffelLabel: new Map() } as never, {
+  t,
+  reihenName: 'x',
+  title: film,
+  favorites: new Set<number>(),
+  wechsleZu() {},
+  titleById: new Map([[7, { ...film, id: 7, runtimeMin: 5 }]]),
+}) as ReactElement<{ angaben: string }>
+pruefe('die Karte der Liste reicht die Laufzeit durch', karte.props.angaben.startsWith('Kurzserie'), karte.props.angaben)
 
 console.log('\nFilm-Reiter:')
 const reiter = (art?: 'film') => renderToStaticMarkup(

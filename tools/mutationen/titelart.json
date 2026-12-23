@@ -20,5 +20,7 @@
   { "name": "Streifen: fängt Klicks", "aenderungen": [{ "datei": "web/src/components/detail/art-zeichen.tsx", "suche": "ak-immer-dunkel pointer-events-none ", "ersetze": "ak-immer-dunkel " }], "tests": ["npx tsx pipeline/check-titelart.ts"] },
   { "name": "Streifen: Film wie Serie", "aenderungen": [{ "datei": "web/src/components/detail/art-zeichen.tsx", "suche": "film: 'bg-ak-text text-ak-grund'", "ersetze": "film: 'bg-ak-grund text-ak-text'" }], "tests": ["npx tsx pipeline/check-titelart.ts"] },
   { "name": "Streifen: Kurzserie anders als Serie", "aenderungen": [{ "datei": "web/src/components/detail/art-zeichen.tsx", "suche": "kurzserie: 'bg-ak-grund", "ersetze": "kurzserie: 'bg-ak-finale" }], "tests": ["npx tsx pipeline/check-titelart.ts"] },
-  { "name": "Poster: ohne Streifen", "aenderungen": [{ "datei": "web/src/components/detail/kopf-bild.tsx", "suche": "{art && <ArtStreifen art={art} />}", "ersetze": "" }], "tests": ["npx tsx pipeline/check-titelart.ts"] }
+  { "name": "Poster: ohne Streifen", "aenderungen": [{ "datei": "web/src/components/detail/kopf-bild.tsx", "suche": "{art && <ArtStreifen art={art} />}", "ersetze": "" }], "tests": ["npx tsx pipeline/check-titelart.ts"] },
+  { "name": "Art: ohne Folgenzahl Serie", "aenderungen": [{ "datei": "shared/titelart.ts", "suche": "if (t.episodes === undefined) return undefined", "ersetze": "if (t.episodes === 0) return undefined" }], "tests": ["npx tsx pipeline/check-titelart.ts"] },
+  { "name": "Liste: ohne Laufzeit", "aenderungen": [{ "datei": "web/src/components/detail/reihen-inhalt.tsx", "suche": "p.titleById?.get(m.id)?.runtimeMin", "ersetze": "undefined" }], "tests": ["npx tsx pipeline/check-titelart.ts"] }
 ]

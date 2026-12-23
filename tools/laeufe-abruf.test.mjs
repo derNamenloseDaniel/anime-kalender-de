@@ -372,7 +372,7 @@ const rotMitBekannterNotiz = () => {
   const stub =
     `Date.now=()=>Date.parse("2026-11-26T00:00:00Z");` +
     `globalThis.fetch=async(u,o)=>{u=String(u);if(o&&o.method==="POST"){console.log("POST "+o.body);return new Response("{}",{status:200})}` +
-    `return new Response(u.includes("?verlauf=")?${JSON.stringify(JSON.stringify({ laeufe: [{ lauf_id: 'r1', zustand: 'fehler', gemeldet_am: T(2), notiz: BEKANNT_STILLSTAND }] }))}:${JSON.stringify(JSON.stringify({ laeufe: [], verlauf: { 'Bestand — zusammenführen und bauen': [eintrag('fehler', T(2))] } }))},{status:200})}`
+    `if(u.includes("?verlauf="))console.log("ABRUF verlauf");return new Response(u.includes("?verlauf=")?${JSON.stringify(JSON.stringify({ laeufe: [{ lauf_id: 'r1', zustand: 'fehler', gemeldet_am: T(2), notiz: BEKANNT_STILLSTAND }] }))}:${JSON.stringify(JSON.stringify({ laeufe: [], verlauf: { 'Bestand — zusammenführen und bauen': [eintrag('fehler', T(2))] } }))},{status:200})}`
   return spawnSync(process.execPath, ['--import', `data:text/javascript,${encodeURIComponent(stub)}`, werkzeug, ...SL], {
     encoding: 'utf8',
     timeout: 60_000,
@@ -383,4 +383,5 @@ const rotBekannt = rotMitBekannterNotiz()
 assert.equal(rotBekannt.status, 0, rotBekannt.stderr)
 assert.match(rotBekannt.stdout, /^ROT im Verlauf: Bestand — zusammenführen und bauen — letzter Lauf fehler am /m)
 assert.equal(posts(rotBekannt), 0, 'roter Eintrag mit bekannter Notiz: kein POST')
+assert.doesNotMatch(rotBekannt.stdout, /^ABRUF verlauf$/m, 'roter Eintrag: kein Notiz-Abruf')
 console.log('laeufe-abruf rot mit bekannter Notiz: ok')

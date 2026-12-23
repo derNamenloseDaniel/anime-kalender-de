@@ -13,6 +13,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import yaml from 'js-yaml'
 import { vereinigeBereiche, vereinigeGleichzeitige } from './dub-bereiche.ts'
+import { ladeYaml } from './lauf-speicher.ts'
 import { ROOT } from './util.ts'
 import { adressKern, adressGleich, istSammelKern } from '../../shared/adresse-kern.ts'
 import { PLATFORMS, type PlatformId } from '../../shared/types.ts'
@@ -219,13 +220,13 @@ function eintragGenuegt(item: DubCheck): boolean {
 /** Die Zeilen der Datei unverschmolzen: `verschmelze` behält das jüngste Datum, wer den Tag jeder Prüfung braucht (`synchroPruefungen`), verlöre ihn. */
 export function roheHandbelege(): Pick<DubCheck, 'anilistId' | 'platform' | 'dub' | 'checkedAt'>[] {
   if (!existsSync(DATEI)) return []
-  const raw = yaml.load(readFileSync(DATEI, 'utf8'))
+  const raw = ladeYaml(readFileSync(DATEI, 'utf8'))
   return Array.isArray(raw) ? (raw as DubCheck[]) : []
 }
 
 export function ladeHandbelege(): DubCheck[] {
   if (!existsSync(DATEI)) return []
-  const raw = yaml.load(readFileSync(DATEI, 'utf8'))
+  const raw = ladeYaml(readFileSync(DATEI, 'utf8'))
   if (!Array.isArray(raw)) return []
   const out: DubCheck[] = []
   // Schlüssel (Titel, Plattform, Adresskern) → Platz in `out`; ein Suchlauf je Eintrag war quadratisch.

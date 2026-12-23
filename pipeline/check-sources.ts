@@ -15,11 +15,12 @@
 import { readSourceHealth } from './lib/health.ts'
 import { readFileSync } from 'node:fs'
 import yaml from 'js-yaml'
-import { log, warn, writeJson } from './lib/util.ts'
+import { log, ROOT, warn, writeJson } from './lib/util.ts'
 import { meldeAnClaude } from './lib/meldung.ts'
 import { FRISTEN } from '../tools/quellen-fristen.mjs'
 import { leerZeilen } from '../tools/quellen-leer.mjs'
 import { gesperrteQuellen } from '../tools/quellen-gesperrt.mjs'
+import { wartendeAus, wartetText } from '../tools/cr-handlaeufe.mjs'
 
 const args = process.argv.slice(2)
 const index = args.indexOf('--max-age')
@@ -41,16 +42,21 @@ function main(): void {
   }
 
   const stale: string[] = []
+  const hinweis = new Map<string, string>()
   for (const name of names) {
     const state = health[name]
     const age = daysSince(state.lastOk)
     const frist = FRISTEN[name] ?? MAX_AGE_DAYS
     const label = Number.isFinite(age) ? `${age.toFixed(1)} Tage` : 'noch nie'
-    if (age > frist) {
+    const wartet = age > frist ? wartendeAus(name, ROOT) : undefined
+    if (wartet?.length === 0) {
+      log(`${name}: ok, seit ${label} kein Lauf, kein Titel wartet darauf`)
+    } else if (age > frist) {
       stale.push(name)
+      hinweis.set(name, wartetText(name, wartet))
       warn(`${name}: seit ${label} nichts geliefert (zuletzt ${state.lastCount} Treffer)${
         state.lastError ? ` — ${state.lastError}` : ''
-      }`)
+      }${hinweis.get(name)}`)
     } else {
       log(`${name}: ok, vor ${label}, ${state.lastCount} Treffer`)
     }
@@ -63,7 +69,7 @@ function main(): void {
   if (args.includes('--nur-melden')) {
     if (leer.length) meldeAnClaude('wache-woechentlich', 'warnung', `Quellen grün, aber leer: ${leer.join('; ')}`, 'data/source-health.json')
     if (stale.length) {
-      meldeAnClaude('wache-woechentlich', 'warnung', `Stumme Quellen (Frist überschritten): ${stale.map((n) => `${n} ${Number.isFinite(daysSince(health[n]?.lastOk)) ? `seit ${daysSince(health[n]?.lastOk).toFixed(0)} Tagen` : 'noch nie'}`).join(', ')}`, 'data/source-health.json')
+      meldeAnClaude('wache-woechentlich', 'warnung', `Stumme Quellen (Frist überschritten): ${stale.map((n) => `${n} ${Number.isFinite(daysSince(health[n]?.lastOk)) ? `seit ${daysSince(health[n]?.lastOk).toFixed(0)} Tagen` : 'noch nie'}${hinweis.get(n) ?? ''}`).join(', ')}`, 'data/source-health.json')
     }
     return
   }

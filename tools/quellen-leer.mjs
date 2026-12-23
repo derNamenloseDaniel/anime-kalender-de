@@ -18,6 +18,8 @@ export const LEER_OK = {
   messbelege: 'keine verpassten Termine offen: Warteschlange leer ist der Normalfall',
   rohfolgen: 'Briefkasten leer: Daniel hat nichts gemeldet (Anlass 29.08.2026)',
   vorfaelle: '0 Vorfälle ist der Normalfall',
+  cinestar:
+    'Wochenlauf: Anime laufen als Sondervorstellung, viele Wochen ohne (30.11. und 14.12.2026: 42 Standorte, 0 Filme; 21.12.2026 wieder Witch on the Holy Night). Ein geändertes Format meldet der Sammler als Fehler',
   'anilist-voices':
     'Wochenlauf fragt nur Titel ohne Datei oder über 180 Tage alt und ohne aniSearch-Besetzung: am 11.12.2026 drei neue Titel (alle AniList-Dateien vom 15.08.2026, Wiedervorlage ab 11.02.2027), ohne deutsche Stimme bei AniList; API gesund (Probe: Cowboy Bebop liefert deutsche Sprecher). 0 ist hier Normalfall (Anlass Wochenwache 11.12.2026)',
 }

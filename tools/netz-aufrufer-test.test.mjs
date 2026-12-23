@@ -15,10 +15,10 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 
 const REPO = resolve(import.meta.dirname, '..')
-const KOPIEN = ['heute-utc.test.mjs', 'heute-utc.mjs', 'ratsche-main.mjs', 'netz-exit.mjs']
+const KOPIEN = ['heute-utc.test.mjs', 'heute-utc.mjs', 'ratsche-main.mjs', 'text-vorfilter.mjs', 'netz-exit.mjs']
 // Nur als Text gelesen (heute-utc.test.mjs prüft Zeilen darin), nie ausgeführt: gehören nicht in die Kopierliste der Importe.
 const NUR_TEXT = ['commit-data.sh', 'check-logic-liste.txt', 'heute-utc-grenzen.json']
-const UHR_KOPIEN = ['uhr-in-tests.mjs', 'ratsche-main.mjs', 'netz-exit.mjs', 'uhr-in-tests-grenzen.json']
+const UHR_KOPIEN = ['uhr-in-tests.mjs', 'ratsche-main.mjs', 'text-vorfilter.mjs', 'netz-exit.mjs', 'uhr-in-tests-grenzen.json']
 const R = mkdtempSync(join(tmpdir(), 'netz-aufrufer-'))
 
 const git = (...a) => {

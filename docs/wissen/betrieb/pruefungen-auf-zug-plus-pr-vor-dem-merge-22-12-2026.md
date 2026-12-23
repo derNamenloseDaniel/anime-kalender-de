@@ -14,8 +14,8 @@
 
 **Welche Prüfung hängt woran.** `tools/abhaengigkeits-graph.mjs` liest Importe (auch `@shared/`, ohne reine Typ-Importe); in Prüfdateien und Shell-Skripten dazu genannte Repo-Pfade. Nicht gesehen: `data/`, `docs/`, `public/`, Prüfungen über ganze Ordner (Zähl-Ratschen), Union-Listen und der Typcheck. Dort zeigt sich ein Bruch weiter erst nach dem Merge.
 
-**Gemessen** (30 zuletzt gemergte PRs, echte Köpfe gegen die zug-Spitze vor ihrem Merge): 7 enthielten die Spitze, 10 hatten keine betroffene Prüfung (rund 1 s), 12 passen in die Frist, 1 (PR 7770, 550 Prüfungen) bekäme einen Nachzug. PR 7795 nachgestellt: 61 Prüfungen, 90 s auf 4 Kernen, genau die eine rot.
+**Gemessen** (30 zuletzt gemergte PRs, echte Köpfe gegen die zug-Spitze vor ihrem Merge): 7 enthielten die Spitze, 10 hatten keine betroffene Prüfung (rund 1 s), 12 passen in die Frist, 1 (PR 7770, 550 Prüfungen) bekäme einen Nachzug. PR 7795 nachgestellt: 61 Prüfungen, 85 s auf 4 Kernen, genau die eine rot.
 
 **Nacht-Merger.** Er läuft ohne `npm ci`; Auswahl und Merge brauchen keine Pakete, erst vor dem ersten echten Prüflauf installiert das Tor sie im Wegwerf-Repo, je Fassung von `package-lock.json` einmal. Code aus dem PR läuft ohne Token in der Umgebung, aus einem Fork gar nicht. Reicht die Zeit bis zum Job-Ende nicht (340 s Obergrenze je PR), kommt der PR im nächsten Lauf dran.
 
-Tests: `tools/zug-tests.test.mjs` (Fall 7788/7795 in beiden Reihenfolgen, echtes git), dazu je ein Test neben jedem Modul (`tools/zug-tests-wahl.test.mjs`, `tools/zug-tests-lauf.test.mjs`, `tools/abhaengigkeits-graph.test.mjs`, `tools/nacht-merger-zugtests.test.mjs`); Mutanten `tools/mutationen/zug-tests.json`.
+Tests: `tools/zug-tests.test.mjs` (Fall 7788/7795 in beiden Reihenfolgen, echtes git), dazu je ein Test neben jedem Modul (`tools/zug-tests-wahl.test.mjs`, `tools/zug-tests-lauf.test.mjs`, `tools/zug-tests-buehne.test.mjs`, `tools/abhaengigkeits-graph.test.mjs`, `tools/nacht-merger-zugtests.test.mjs`); Mutanten `tools/mutationen/zug-tests.json`.

@@ -4,7 +4,7 @@
  * Deutsch und stand trotzdem unter „Demnächst, ab 05.02.2027“. Sieben Titel betraf das. Die Disc selbst bleibt Termin, nur die Aussage „erstmals“ fällt;
  * ein früheres Datum wird nicht geraten.
  */
-import { loadDubChecks, type DubCheck } from '../lib/dub-confirmed.ts'
+import { loadDubChecks, urteilVon, type DubCheck } from '../lib/dub-confirmed.ts'
 import { log } from '../lib/util.ts'
 import { todayIso } from '../../shared/time.ts'
 import type { Title } from '../../shared/types.ts'
@@ -14,7 +14,7 @@ const nenntDeutscheFolgen = (s: Title['streams'][number]): boolean => s.dub === 
 
 /** Nimmt den künftigen Tag samt Verlag aus `deErstausgabe` von Titeln, deren deutsche Fassung am Weg oder per Handbeleg gemessen ist; liefert die Kennungen. */
 export function streicheKuenftigeErstausgabe(titles: Iterable<Title>, checks: readonly DubCheck[], heute: string): number[] {
-  const handJa = new Set(checks.filter((c) => c.dub === true && c.available !== false).map((c) => c.anilistId)) // dub-lesart: handbeleg – gemessenes Ja des Belegs, nicht abgeleitet
+  const handJa = new Set(checks.filter((c) => urteilVon(c) === 'ja').map((c) => c.anilistId))
   const gestrichen: number[] = []
   for (const t of titles) {
     const von = t.deErstausgabe?.von

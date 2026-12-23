@@ -22,6 +22,7 @@ import { kennzeichneAdnNeuzugaengeOhneSprache } from './adn-sprache-offen.ts'
 import { kennzeichneNeinTermineAlsOffen } from './nein-sprache-offen.ts'
 import { kennzeichneKanalVorSynchro } from './kanal-vor-synchro.ts'
 import { widerlegeNeinNachStart } from './nein-nach-start-widerlegt.ts'
+import { werteKanalNeinNachStart } from './kanal-nein-nach-start.ts'
 import { adressenMitSynchroZusage, klaereDeutschBelegteTermine } from './deutsch-belegt-klaeren.ts'
 import { ladeHandbelege } from '../lib/dub-confirmed.ts'
 import { baueNeinGilt } from '../lib/maengel-nein.ts'
@@ -118,6 +119,8 @@ function ordneSpracheDerTermine(releases: Release[], titles: Map<number, Title>,
   kennzeichneNeinTermineAlsOffen(releases, titles, baueNeinGilt(belegeHand))
   widerlegeNeinNachStart(releases, belegeHand, todayIso())
   klaereDeutschBelegteTermine(releases, titles, adressenMitSynchroZusage(), belegeHand, todayIso())
+  /* Nach dem Klären: ein altes Ja des Titels räumt „offen“ sonst wieder ab, obwohl die Seite seit dem Start kein Deutsch zeigt. */
+  werteKanalNeinNachStart(releases, belegeHand, todayIso())
   kennzeichneKanalVorSynchro(releases)
 }
 

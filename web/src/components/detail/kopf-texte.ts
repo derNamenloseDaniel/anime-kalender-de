@@ -1,4 +1,3 @@
-import { FORMAT_DE } from '@shared/mappings.ts'
 import type { Title, FranchiseMember } from '@shared/types.ts'
 import { jpAngabe } from './kino.tsx'
 import type { Translate } from '../../lib/i18n.tsx'
@@ -22,10 +21,9 @@ export function fskAngabeVon(title: Title, t: Translate): { text: string; hinwei
   return { text: FSK_GESCHLOSSEN.has(title.fskQuelle) ? `≈ ${kurz}` : kurz, hinweis: t(FSK_HINWEIS[title.fskQuelle], { n: title.fsk }) }
 }
 
-/** Dritte Zeile: Format, Laufzeit (nur hier), Start und Studio. */
+/** Dritte Zeile: Laufzeit (nur hier), Start und Studio; die Art steht über dem Titel (`ArtMarke`). */
 export function metaVon(title: Title, eigenerTeil: FranchiseMember | undefined, t: Translate): string {
   return [
-    title.format ? (FORMAT_DE[title.format] ?? title.format) : undefined,
     title.runtimeMin ? t(title.episodes && title.episodes > 1 ? 'detail.laufzeitJe' : 'detail.laufzeit', { n: title.runtimeMin }) : undefined,
     jpAngabe(eigenerTeil?.jpStart ?? (title.westlich ? title.jpStart : undefined), title.jpYear, title.land),
     title.studios?.[0],

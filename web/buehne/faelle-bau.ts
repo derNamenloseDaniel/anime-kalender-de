@@ -56,6 +56,10 @@ export const EIGENE_BESTAENDE: Record<string, { name: string; faelle: string[] }
     name: 'Demnächst: alle Fälle samt den fünf eigenen',
     faelle: ['bride-barrier-master', 'witch-holy-night', 'digimon-tri-tv', 'inazuma-eleven-film', 'a-new-dawn'],
   },
+  'titelart-alle': {
+    name: 'Art eines Titels: alle Fälle samt The Irregular at Magic High School',
+    faelle: ['irregular'],
+  },
 }
 
 /** Aus der geladenen Datei: Gesamtbestand (ohne die Fälle eigener Bestände), eigene Bestände und Nutzer-Fälle kommen dazu. */

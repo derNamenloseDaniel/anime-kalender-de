@@ -115,6 +115,33 @@ const eigene: StreamLink[] = [weg({ dub: true }), weg({ url: 'https://www.netfli
 kennzeichneGemeldet({ releases: [spaet], events: [], titles: new Map([[112300, { id: 112300, streams: eigene } as Title]]) }, [])
 assert.deepEqual(eigene.map((s) => s.gemeldet), [undefined, 'Anime2You'])
 
+/* Bezugswege über den Kanal (aniSearch „Amazon Prime (Aniverse)“): gemeldet gekennzeichnet, widerlegt entfernt. */
+const bezug = () => ({
+  id: 112300,
+  streams: [
+    { platform: 'primevideo', url: SEITE, kanaele: ['Aniverse', 'ADN'] },
+    { platform: 'primevideo', kanal: 'Aniverse', url: SEITE },
+    { platform: 'netflix', url: 'n' },
+  ],
+  watchLinks: [
+    { name: 'Amazon Prime (Aniverse)', url: SEITE, kind: 'stream' },
+    { name: 'Amazon Prime (ADN)', url: SEITE, kind: 'stream' },
+    { name: 'aniSearch', url: 'a', kind: 'buy' },
+  ],
+}) as unknown as Title
+const nurGemeldet = bezug()
+kennzeichneGemeldet({ releases: [release()], events: [], titles: new Map([[112300, nurGemeldet]]) }, [])
+assert.deepEqual(nurGemeldet.watchLinks!.map((w) => w.gemeldet), ['Anime2You', undefined, undefined])
+const ohne = bezug()
+kennzeichneGemeldet({ releases: [], events: [], titles: new Map([[112300, ohne]]), widerlegt: [release()] }, [])
+assert.deepEqual(ohne.watchLinks!.map((w) => w.name), ['Amazon Prime (ADN)', 'aniSearch'])
+assert.deepEqual(ohne.streams.map((s) => [s.platform, s.kanaele]), [['primevideo', ['ADN']], ['netflix', undefined]])
+
+/* Bleibt ein anderer Termin im selben Kanal, bleiben die Wege. */
+const beide = bezug()
+kennzeichneGemeldet({ releases: [release()], events: [], titles: new Map([[112300, beide]]), widerlegt: [release({ slug: 'w' })] }, [])
+assert.equal(beide.watchLinks!.length, 3)
+
 /* ICS, Abo und Mail nennen die Quelle; ohne Meldung nichts. */
 const ev = events[0]!
 assert.match(eventSummary(ev), /\(laut Anime2You\)$/)

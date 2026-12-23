@@ -114,6 +114,27 @@ export type StandJeQuelle = Record<string, Record<AnbieterStand, number>>
 /** Anbieter samt Kanal: Schlüssel, unter dem Weg und Termin zusammengehören. */
 const anbieterSchluessel = (platform: string, kanal?: string): string => `${platform}|${(kanal ?? '').toLowerCase()}`
 
+/** „Amazon Prime (Aniverse)“: der Bezugsweg über einen Prime-Kanal. */
+const KANAL_WEG = /^(?:Amazon Prime|Prime Video) \((.+)\)$/i
+const wegSchluessel = (name: string): string | undefined => {
+  const kanal = KANAL_WEG.exec(name)?.[1]
+  return kanal ? anbieterSchluessel('primevideo', kanal) : undefined
+}
+
+/** Widerlegt heißt auch: keine Pille für den Kanal, weder als Bezugsweg noch als Kanalname am Prime-Weg. */
+function entferneKanalWege(titles: ReadonlyMap<number, Title>, widerlegt: readonly Release[], bleiben: readonly Release[]): void {
+  for (const r of widerlegt) {
+    const titel = titles.get(r.titleId)
+    /* Trägt ein anderer Release denselben Titel im selben Kanal, bleiben die Wege. */
+    if (!titel || !r.kanal || bleiben.some((b) => b.titleId === r.titleId && b.kanal?.toLowerCase() === r.kanal!.toLowerCase())) continue
+    const schluessel = anbieterSchluessel(r.platform, r.kanal)
+    const kanal = r.kanal.toLowerCase()
+    if (titel.watchLinks) titel.watchLinks = titel.watchLinks.filter((w) => wegSchluessel(w.name) !== schluessel)
+    titel.streams = (titel.streams ?? []).filter((s) => anbieterSchluessel(s.platform, s.kanal) !== schluessel)
+    for (const s of titel.streams) if (s.kanaele) s.kanaele = s.kanaele.filter((k) => k.toLowerCase() !== kanal)
+  }
+}
+
 /** Trägt `gemeldet` an Releases, Terminen und den Wegen, für die es nichts Bestätigtes gibt; `widerlegt` zählt in der Kennzahl mit. */
 export function kennzeichneGemeldet(
   { releases, events, titles, widerlegt = [] }: { releases: Release[]; events: ReleaseEvent[]; titles: ReadonlyMap<number, Title>; widerlegt?: readonly Release[] },
@@ -125,6 +146,7 @@ export function kennzeichneGemeldet(
     for (const quelle of magazineVon(r.sources)) (kennzahl[quelle] ??= { gemeldet: 0, bestaetigt: 0, widerlegt: 0 })[stand]++
   }
   for (const r of widerlegt) zaehle(r, 'widerlegt')
+  entferneKanalWege(titles, widerlegt, releases)
   const quelleJeSlug = new Map<string, string>()
   const offenJeTitel = new Map<number, Map<string, string>>()
   const bestaetigtJeTitel = new Map<number, Set<string>>()
@@ -151,6 +173,11 @@ export function kennzeichneGemeldet(
       const quelle = offen.get(schluessel)
       const belegt = bestaetigtJeTitel.get(id)?.has(schluessel) || (s.dub === true && !s.dubAbgeleitet && s.herkunft !== 'termin' && !s.kanal) || s.herkunft === 'justwatch'
       if (quelle && !belegt) s.gemeldet = quelle
+    }
+    for (const w of titles.get(id)?.watchLinks ?? []) {
+      const schluessel = wegSchluessel(w.name)
+      const quelle = schluessel ? offen.get(schluessel) : undefined
+      if (quelle && !bestaetigtJeTitel.get(id)?.has(schluessel!)) w.gemeldet = quelle
     }
   }
   return kennzahl

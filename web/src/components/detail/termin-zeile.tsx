@@ -265,7 +265,7 @@ export function TerminZeile({ release, titel, today, tvText, deutsch }: {
   const tv = release.platform === 'tv'
   const zweite = [release.publisher, kurzeAusgabe(release.edition)].filter(Boolean).join(' · ')
   const ab = terminAbBlase(release, tvText, today, t, Boolean(deutsch))
-  const laut = release.gemeldet ? `${t('kal.laut', { quelle: release.gemeldet })}, ${t('kal.nichtBestaetigt')}` : ''
+  const laut = release.gemeldet ? `${t('kal.laut', { quelle: release.gemeldet })}. ${t('kal.nichtBestaetigt')}` : ''
   const text = [zweite, deutsch?.folgen || fortschrittVon(release, t), ab ? '' : terminTeil(release, tvText, today, t), laut].filter(Boolean).join(' · ')
   const tvLink = tv ? programmZiel(release, tvText, t) : undefined
   /* Ohne Adresse zeigt die Pille „Link folgt“, bei TV führt sie zum Programm bzw. zur Quelle (Heidi auf RTL+, 17.12.2026: nie eine Suche). */

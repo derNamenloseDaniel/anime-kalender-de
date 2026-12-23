@@ -297,7 +297,7 @@ function streamWegPillen({ sortiertNachZugang, title, t, folgenAngabeFuer }: {
           gar nichts. Die Angabe steht am Weg, weil sie zu ihm
           gehört, nicht zum Titel.
         */
-        unten={wegUnten(g, title, t, folgenAngabeFuer)}
+        unten={mitQuelle(wegUnten(g, title, t, folgenAngabeFuer), g.eintraege[0], t)}
         vollDeutsch={istVollDeutsch(streamWegStatus(g, title))}
         status={<DubStatus art={streamWegStatus(g, title)} />}
       />
@@ -387,9 +387,9 @@ export function discZeilen({ sortiertNachZugang, title, t, today, folgenAngabeFu
 }
 
 /** Nennt nur ein Magazin den Anbieter, steht das sichtbar unter der Pille. */
-function mitQuelle(unten: ReactNode, s: StreamLink, t: Translate): ReactNode {
+function mitQuelle(unten: ReactNode, s: Pick<StreamLink, 'gemeldet'>, t: Translate): ReactNode {
   if (!s.gemeldet) return unten
-  return <>{unten}<span data-gemeldet className="block text-ak-leise">{t('kal.laut', { quelle: s.gemeldet })}, {t('kal.nichtBestaetigt')}</span></>
+  return <>{unten}<span data-gemeldet className="block text-ak-leise">{t('kal.laut', { quelle: s.gemeldet })}. {t('kal.nichtBestaetigt')}</span></>
 }
 
 /** Der Name einer Pille: gekürzte Form sichtbar, der volle Name für Screenreader (und im Hinweis der Pille). */

@@ -6,14 +6,40 @@
  *
  * Staffel: Film oder einstaffelige Serie zählt am Titel; bei mehreren Staffeln nur, wenn der Terminname „Staffel N“ nennt und JustWatch genau diese Staffel
  * führt. Eine Wochenfolge belegt eine Titelangabe nicht. ADN bleibt aussen vor.
+ *
+ * **Bei Prime genügt JustWatch nicht** (DRAMAtical Murder, 23.12.2026): JustWatch nannte für zwei Prime-Kanäle Deutsch, die Seite führte in allen 12 Folgen
+ * nur Japanisch. Dort muss zusätzlich eine Messung genau der Seite, die JustWatch nennt, am Starttag oder danach Deutsch zeigen.
  */
 import { KEIN_STREAMING_FILM } from '../../shared/logic.ts'
 import type { Release } from '../../shared/types.ts'
 import { adressKern } from './dub-confirmed.ts'
 
-export interface JwAngebotKurz { anbieter: string; art: string; audio: string[] }
-export interface JwBefundKurz { geprueftAm?: string; ohneTreffer?: boolean; jwPfad?: string; angebote?: JwAngebotKurz[]; staffeln?: { nr: number; folgen?: number; angebote?: JwAngebotKurz[] }[] }
-export interface HandbelegKurz { anilistId: number; platform: string; dub?: boolean; checkedAt?: string; url?: string; kanalMessung?: string }
+export interface JwAngebotKurz {
+  anbieter: string
+  art: string
+  audio: string[]
+  url?: string
+}
+export interface JwBefundKurz {
+  geprueftAm?: string
+  ohneTreffer?: boolean
+  jwPfad?: string
+  angebote?: JwAngebotKurz[]
+  staffeln?: {
+    nr: number
+    folgen?: number
+    angebote?: JwAngebotKurz[]
+  }[]
+}
+export interface HandbelegKurz {
+  anilistId: number
+  platform: string
+  dub?: boolean
+  checkedAt?: string
+  url?: string
+  note?: string
+  kanalMessung?: string
+}
 
 const STREAMING = new Set(['FLATRATE', 'ADS', 'FREE'])
 /** JustWatchs Anbietername je Plattform ohne Kanal; ein Kanal heisst „<Kanal> Amazon Channel“. */
@@ -38,12 +64,32 @@ export function angeboteDerStaffel(r: Release, befund: JwBefundKurz): JwAngebotK
   return nr ? staffeln.find((s) => s.nr === Number(nr))?.angebote : undefined
 }
 
+/** JustWatchs Angebote zu diesem Release beim selben Anbieter mit deutschem Ton. */
+const deutscheAngebote = (r: Release, befund: JwBefundKurz): JwAngebotKurz[] =>
+  (angeboteDerStaffel(r, befund) ?? []).filter((a) => STREAMING.has(a.art) && a.audio.includes('de') && passtAnbieter(r, a.anbieter))
+
 /** Belegt JustWatch für diesen Release Anbieter, Staffel und deutschen Ton, geprüft am Starttag oder danach? */
 export function jwBelegtTitel(r: Release, befund: JwBefundKurz | undefined): boolean {
   const start = r.schedule.firstEpisodeDate
   if (!befund || befund.ohneTreffer || !befund.jwPfad || !start || (befund.geprueftAm ?? '') < start) return false
   if (r.releaseType !== 'movie' && r.releaseType !== 'batch') return false
-  return (angeboteDerStaffel(r, befund) ?? []).some((a) => STREAMING.has(a.art) && a.audio.includes('de') && passtAnbieter(r, a.anbieter))
+  return deutscheAngebote(r, befund).length > 0
+}
+
+const gtiVon = (text: string | undefined): string | undefined => /amzn1\.dv\.gti\.[a-z0-9-]+/i.exec(text ?? '')?.[0].toLowerCase()
+
+/**
+ * Die Messung der Prime-Seite, die JustWatch nennt (gleiche gti in Adresse oder Notiz), am Starttag oder danach; nur wenn die jüngste Deutsch zeigt.
+ * Eine Kanal-Messung zählt hier: Sie bestätigt die Meldung und JustWatch, sie steht nicht allein.
+ */
+function primeSeiteDeutsch(r: Release, befund: JwBefundKurz, belege: readonly HandbelegKurz[]): HandbelegKurz | undefined {
+  const start = r.schedule.firstEpisodeDate ?? '9999'
+  const seiten = new Set(deutscheAngebote(r, befund).flatMap((a) => gtiVon(a.url) ?? []))
+  const [juengste] = belege
+    .filter((b) => b.anilistId === r.titleId && b.platform === r.platform && (b.checkedAt ?? '') >= start && seiten.has(gtiVon(b.url) ?? gtiVon(b.note) ?? ''))
+    .sort((a, b) => b.checkedAt!.localeCompare(a.checkedAt!))
+  if (!juengste || juengste.kanalMessung === 'nein') return undefined
+  return juengste.dub === true || juengste.kanalMessung === 'ja' ? juengste : undefined
 }
 
 /**
@@ -70,8 +116,10 @@ export function bestaetigeFaellige(releases: Release[], befunde: Record<string, 
     const geschaetzt = Boolean(r.schedule.estimated) && imAngebot(r)
     if ((!geschaetzt && r.sprache !== 'offen') || r.platform === 'adn' || r.widerlegt || (r.schedule.firstEpisodeDate ?? '9999') > heute) continue
     const befund = befunde[String(r.titleId)]
-    const jw = jwBelegtTitel(r, befund)
-    const hand = jw ? undefined : handbeleg(r, belege)
+    const jwSagtJa = jwBelegtTitel(r, befund)
+    const anPrime = r.platform === 'primevideo'
+    const jw = jwSagtJa && !anPrime
+    const hand = jw ? undefined : (handbeleg(r, belege) ?? (jwSagtJa && anPrime ? primeSeiteDeutsch(r, befund!, belege) : undefined))
     if (!jw && !hand) continue
     if (geschaetzt) delete r.schedule.estimated
     if (r.sprache === 'offen') delete r.sprache

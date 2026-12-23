@@ -1,5 +1,5 @@
 /**
- * Zweite Quelle für „≈“ (Issue 7911, Nachtrag 23.12.2026): Die Meldung allein genügt nicht. DRAMAtical Murder fällt weg, The Irregular bleibt.
+ * Zweite Quelle für „≈“ (Issue 7911, Nachtrag 23.12.2026): Die Meldung allein genügt nicht, bei Prime auch JustWatch dazu nicht (DRAMAtical Murder).
  * Aufruf: `npm run check:logic`.
  */
 import { angeboteDerStaffel, bestaetigeFaellige, jwBelegtTitel, widerlegeDurchZweiteQuelle, zweiteQuelleWiderspricht, type HandbelegKurz, type JwBefundKurz } from './lib/faellig-bestaetigung.ts'
@@ -17,15 +17,49 @@ const HEUTE = '2026-12-23'
 const MELDUNG = 'https://www.anime2you.de/news/1088372/aniverse-motto-to-love-ru-und-mehr/'
 const rel = (o: Partial<Release> = {}): Release =>
   ({ slug: 's', titleId: 7, name: 'Serie', platform: 'primevideo', kanal: 'Aniverse', releaseType: 'batch', dateMeaning: 'available-from', schedule: { firstEpisodeDate: '2026-12-21', estimated: true }, sources: [MELDUNG], ...o }) as Release
-const aniverse = { anbieter: 'Aniverse Amazon Channel', art: 'FLATRATE', audio: ['de', 'ja'] }
+const GTI = 'amzn1.dv.gti.fff5a93d-9b0c-4d3f-9d20-f5f3eda5fd30'
+const aniverse = { anbieter: 'Aniverse Amazon Channel', art: 'FLATRATE', audio: ['de', 'ja'], url: `https://watch.amazon.de/detail?gti=${GTI}` }
 const jw = (o: Partial<JwBefundKurz> = {}): JwBefundKurz => ({ geprueftAm: '2026-12-22', jwPfad: '/de/Serie/x', staffeln: [{ nr: 1, angebote: [aniverse] }], angebote: [aniverse], ...o })
+/** Eine Messung genau der Seite, die JustWatch nennt, nach dem Start und mit Deutsch. */
+const messung = (o: Partial<HandbelegKurz> = {}): HandbelegKurz => ({
+  anilistId: 7,
+  platform: 'primevideo',
+  checkedAt: '2026-12-22',
+  url: 'https://www.amazon.de/gp/video/detail/0UB4SA78D8SYA59JN6RTWUCQ40',
+  note: `Abos: aniversede, gti=${GTI}`,
+  kanalMessung: 'ja',
+  ...o,
+})
 const lauf = (r: Release, befund?: JwBefundKurz, belege: HandbelegKurz[] = []) => bestaetigeFaellige([r], befund ? { '7': befund } : {}, HEUTE, belege)
 
 console.log('\nDie zwei Fälle aus dem Nachtrag:')
 {
-  const dramatical = rel({ slug: 'auto-20677-primevideo' })
-  pruefe('DRAMAtical Murder: Meldung plus JustWatch im Aniverse-Kanal → „≈“ weg, Quelle hängt an',
-    lauf(dramatical, jw()).length === 1 && !dramatical.schedule.estimated && dramatical.sources?.length === 2 && dramatical.quellen?.[0]?.url === 'https://www.justwatch.com/de/Serie/x', dramatical)
+  const dramatical = () => rel({ slug: 'auto-20677-primevideo' })
+  const bleibt = (name: string, belege: HandbelegKurz[], befund = jw()) => {
+    const r = dramatical()
+    pruefe(`DRAMAtical Murder, ${name}: „≈“ bleibt`, lauf(r, befund, belege).length === 0 && r.schedule.estimated === true && r.sources?.length === 1, r)
+  }
+  bleibt('Meldung und JustWatch, Seite nie gemessen', [])
+  bleibt('Seite ohne Deutsch', [messung({ kanalMessung: 'nein' })])
+  bleibt('Seite ohne Deutsch als Handbeleg', [messung({ kanalMessung: undefined, dub: false })])
+  bleibt('altes Ja mit neuem Nein in einer Zeile', [messung({ dub: true, kanalMessung: 'nein' })])
+  bleibt('Seite vor dem Start gemessen', [messung({ checkedAt: '2026-12-20' })])
+  bleibt('andere Seite gemessen', [messung({ note: 'gti=amzn1.dv.gti.00000000-0000' })])
+  bleibt('Beleg ohne gti, JustWatch ohne Adresse', [messung({ note: undefined })], jw({ angebote: [{ ...aniverse, url: undefined as unknown as string }] }))
+  bleibt('Ja eines anderen Titels', [messung({ anilistId: 8 })])
+  bleibt('Ja eines anderen Anbieters', [messung({ platform: 'netflix' })])
+  bleibt('Seite mit Deutsch, JustWatch ohne', [messung()], jw({ angebote: [{ ...aniverse, audio: ['ja'] }] }))
+  bleibt('erst Ja, dann Nein', [messung({ checkedAt: '2026-12-21' }), messung({ checkedAt: '2026-12-23', kanalMessung: 'nein' })])
+  const belegt = (name: string, belege: HandbelegKurz[]) => {
+    const r = dramatical()
+    pruefe(`Seite mit Deutsch (${name}): „≈“ weg, die Seite ist die Quelle`, lauf(r, jw(), belege).length === 1 && !r.schedule.estimated && r.sources?.[1] === belege.at(-1)!.url && r.quellen?.[0]?.name === 'amazon.de', r)
+  }
+  belegt('gti in der Notiz', [messung()])
+  belegt('gti in der Adresse, am Starttag', [messung({ url: `https://www.amazon.de/gp/video/detail/${GTI}`, note: undefined, checkedAt: '2026-12-21' })])
+  belegt('Handbeleg mit Deutsch', [messung({ kanalMessung: undefined, dub: true })])
+  belegt('erst Nein, dann Ja', [messung({ checkedAt: '2026-12-21', kanalMessung: 'nein' }), messung({ checkedAt: '2026-12-23' })])
+  const cr = rel({ platform: 'crunchyroll', kanal: undefined })
+  pruefe('anderer Anbieter: Meldung plus JustWatch genügt', lauf(cr, jw({ angebote: [{ ...aniverse, anbieter: 'Crunchyroll', audio: ['de'] }] })).length === 1 && !cr.schedule.estimated && cr.quellen?.[0]?.url === 'https://www.justwatch.com/de/Serie/x', cr)
   const irregular = rel({ slug: 'auto-112300-primevideo', name: 'The Irregular at Magic High School: Visitor Arc' })
   pruefe('The Irregular: nur die Meldung, JustWatch ohne Treffer → „≈“ bleibt', lauf(irregular, { geprueftAm: '2026-12-22', ohneTreffer: true }).length === 0 && irregular.schedule.estimated === true, irregular)
 }
@@ -61,9 +95,9 @@ console.log('\nHandbeleg:')
   pruefe('dieselbe Seite in anderer Schreibweise zählt', lauf(mitSeite(), undefined, [{ ...beleg, platform: 'primevideo', url: 'https://www.amazon.de/dp/B0DVL9GK6H' }]).length === 1)
 }
 
-console.log('\nGegenfälle JustWatch:')
+console.log('\nGegenfälle JustWatch (die Seite ist jeweils mit Deutsch gemessen):')
 {
-  const nein = (name: string, release: Release, befund: JwBefundKurz | undefined) => pruefe(`Gegenfall: ${name}`, lauf(release, befund).length === 0 && Boolean(release.schedule.estimated || release.sprache), release)
+  const nein = (name: string, release: Release, befund: JwBefundKurz | undefined) => pruefe(`Gegenfall: ${name}`, lauf(release, befund, [messung()]).length === 0 && Boolean(release.schedule.estimated || release.sprache), release)
   nein('kein Befund', rel(), undefined)
   nein('ohne Treffer mit sonst gültigen Angaben', rel(), jw({ ohneTreffer: true }))
   pruefe('angeboteDerStaffel nennt nur die Angebote der Staffel im Namen', angeboteDerStaffel(rel({ name: 'Serie – Staffel 2' }), jw({ staffeln: [{ nr: 1 }, { nr: 2, angebote: [] }] }))?.length === 0)

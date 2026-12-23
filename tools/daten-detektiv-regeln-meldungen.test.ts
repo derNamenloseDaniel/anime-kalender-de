@@ -89,7 +89,7 @@ const BERSERK_TERMINE = [aniverse('berserk-1', 900001, '2026-10-01', 1, 13), ani
   const kuenftig = titel(900015, { jpYear: 2027, jpEnd: undefined, streams: [weg({ platform: 'crunchyroll', url: cr('KU') })] })
   const laufend = (id: number, serie: string) => titel(id, { jpYear: 2026, jpEnd: undefined, streams: [weg({ platform: 'crunchyroll', url: cr(serie) })] })
   const [frueh, spaet] = [laufend(900016, 'FR'), laufend(900017, 'SP')]
-  /* Seit Jahren im Stream, neu nur als Disc: Der Kasten nennt zwölf Folgen, die Karte keine Zahl. */
+  /* Seit Jahren im Stream, neu nur als Disc: Seit 23.12.2026 nennt auch die Karte zwölf (Bereich „Schon im Katalog“). */
   const nurDisc = titel(900018, { streams: [weg({ platform: 'crunchyroll', url: cr('DI') })] })
   const b = bestand([blackClover, zweite, komplett, film, kuenftig, frueh, spaet, nurDisc], [
     woche('fr', 900016, '2026-12-08', 12, { schedule: { firstEpisodeDate: '2026-12-08', time: '09:00', episodeCount: 12 } }), woche('sp', 900017, '2026-12-08', 12),
@@ -102,11 +102,11 @@ const BERSERK_TERMINE = [aniverse('berserk-1', 900001, '2026-10-01', 1, 13), ani
   const r = verpasstGegenPanel(b)
   assert.equal(r.id, 'DD-44')
   assert.deepEqual(r.treffer, [], 'nach PR 7802 zählen Karte und Panel gleich')
-  assert.equal(r.geprueft, 5, 'Nenner: Karten mit Zahl; Film, Titel ohne erschienene Folge und Titel mit bloßem Disc-Termin nicht')
+  assert.equal(r.geprueft, 6, 'Nenner: Karten mit Zahl; Film und Titel ohne erschienene Folge nicht')
   assert.deepEqual([r.name, r.folge], ['„Verpasst?“ zählt gegen eine andere Zahl als das Panel', 'Favorit sieht einen falschen Rückstand'])
   /* Folge von heute: um 12:00 ist die von 09:00 da, die von 17:00 nicht; Karte und Panel sehen das gleich. */
   assert.deepEqual([frueh, spaet].map((t) => { const a = sichtVon(b).antwortVon(t); return a?.art === 'laeuft' && a.raus }), [3, 2], 'Fixture: 3 und 2 Folgen erschienen')
-  const eintrag = { titelId: 900011, bereich: 'mehrmals', folgen: [6, 7], anzahl: 2, tage: b.events.filter((e) => e.titleId === 900011).slice(5, 7), wo: ['Crunchyroll'], allesGesehen: 7, angefangen: true } as const
+  const eintrag = { titelId: 900011, bereich: 'mehrmals', folgen: [6, 7], anzahl: 2, film: false, tage: b.events.filter((e) => e.titleId === 900011).slice(5, 7), wo: ['Crunchyroll'], allesGesehen: 7, angefangen: true } as const
   const karte = karteVon(b)({ ...eintrag, folgen: [6, 7], tage: [...eintrag.tage], wo: [...eintrag.wo] }, blackClover)
   assert.ok(karte.includes('>Name 900011<') && karte.includes('>Folgen 6–7 · seit 13.12.<') && karte.includes('>von 7 erschienenen<'), `die echte Karte mit Name, Spanne und Bezug, im laufenden Jahr ohne Jahreszahl: ${karte}`)
   assert.ok(karteVon(b)({ ...eintrag, folgen: [6, 7], tage: [{ ...eintrag.tage[0]!, date: '2025-12-30' }], wo: [...eintrag.wo] }, blackClover).includes('am 30.12.2025<'), 'ein Termin aus dem Vorjahr mit Jahreszahl')
@@ -272,6 +272,6 @@ const BERSERK_TERMINE = [aniverse('berserk-1', 900001, '2026-10-01', 1, 13), ani
 }
 
 // ---- Liste: die Regeln laufen im täglichen Lauf ----
-assert.deepEqual(regelnSeite(bestand([])).map((r) => r.id).slice(17), ['DD-44', 'DD-45', 'DD-46', 'DD-47', 'DD-48', 'DD-49'])
+assert.deepEqual(regelnSeite(bestand([])).map((r) => r.id).slice(17), ['DD-44', 'DD-45', 'DD-46', 'DD-47', 'DD-48', 'DD-49', 'DD-50'])
 
 console.log('ok daten-detektiv-regeln-meldungen')

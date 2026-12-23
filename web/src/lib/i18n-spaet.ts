@@ -739,6 +739,7 @@ export const TEXTE_SPAET = {
   'verpasst.einleitung': 'Erschienen, aber noch nicht gesehen. Deinen Stand trägst du im Titel bei „gesehen bis“ ein.',
   'verpasst.einmal': 'Ein Termin verpasst',
   'verpasst.mehrmals': 'Mehrere Termine verpasst',
+  'verpasst.katalog': 'Schon im Katalog',
   'verpasst.kino': 'Im Kino',
   'verpasst.tvHandel': 'Im Fernsehen und im Handel',
   'verpasst.folge': 'Folge {n}',

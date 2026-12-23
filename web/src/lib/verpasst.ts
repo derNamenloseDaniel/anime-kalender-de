@@ -11,12 +11,18 @@ import { gezaehlteFolgen, zaehltSchon } from './gesehen.ts'
  * - `einmal`: alle ungesehenen Folgen kamen an einem Tag (eine Folge, eine Doppelfolge, ein Katalog-Release);
  *   `mehrmals`: an mehreren Tagen. Je Folge zählt ihr erster Tag, ein zweiter Anbieter macht keinen zweiten Termin.
  * - Hat ein Titel Ungesehenes im Stream, steht er dort, auch wenn er zugleich im Fernsehen läuft: Nur der Stream hat
- *   die Folgennummern von „gesehen bis“. Sonst `kino` (Kinostart, noch nichts als gesehen eingetragen), sonst `tvHandel`
- *   (Fernsehen oder Disc, nur für Titel ohne Stream-Folge; deren Nummer ist dann die Folge im Fernsehen, ohne Nummer 1).
+ *   die Folgennummern von „gesehen bis“. Der Kalender kennt nicht jede Stream-Folge; nennt das Panel mehr, als gesehen ist (`Verfuegbar`), steht der
+ *   Titel unter `katalog`, ohne Datum (Daniel, 23.12.2026: Black Clover verschwand bei 1 von 170, weil nur eine Disc einen Termin hatte).
+ * - Sonst `kino` (Kinostart, noch nichts als gesehen eingetragen), sonst `tvHandel` (Fernsehen oder Disc, nur für Titel, die es nicht im Stream gibt;
+ *   deren Nummer ist die Folge im Fernsehen, ohne Nummer 1).
+ * - Jeder Titel bleibt stehen, bis „gesehen bis“ die Zahl des Panels erreicht. Titel ganz ohne erschienenen Termin stehen hier nicht.
  */
-export type VerpasstBereich = 'einmal' | 'mehrmals' | 'kino' | 'tvHandel'
+export type VerpasstBereich = 'einmal' | 'mehrmals' | 'katalog' | 'kino' | 'tvHandel'
 
-export const VERPASST_BEREICHE: readonly VerpasstBereich[] = ['einmal', 'mehrmals', 'kino', 'tvHandel']
+export const VERPASST_BEREICHE: readonly VerpasstBereich[] = ['einmal', 'mehrmals', 'katalog', 'kino', 'tvHandel']
+
+/** Bis zu welcher Folge das Panel eine deutsche Fassung nennt und wo es die Folgen nach `bis` gibt (`wo` leer: in keinem Stream); `undefined`, wenn es keine nennt. */
+export type Verfuegbar = (titelId: number, bis: number) => { folgen: number; wo: string[]; film: boolean } | undefined
 
 export interface VerpasstEintrag {
   titelId: number
@@ -25,7 +31,9 @@ export interface VerpasstEintrag {
   folgen?: [von: number, bis: number]
   /** Wie viele Stream-Folgen offen sind, gezählt (nicht `bis - von + 1`: Lücken in der Nummerierung zählen nicht mit); fehlt wie `folgen`. */
   anzahl?: number
-  /** Je Erscheinungstag ein Termin, ältester zuerst. */
+  /** Ein Film: Er zählt in „gesehen bis“ als Folge 1, angezeigt wird er als Film. */
+  film: boolean
+  /** Je Erscheinungstag ein Termin, ältester zuerst; leer unter `katalog`. */
   tage: ReleaseEvent[]
   /** Wo das Ungesehene erschien (Anbieter, Sender, „DVD / Blu-ray“). */
   wo: string[]
@@ -53,6 +61,7 @@ export function ordneVerpasst(
   gesehenBis: Readonly<Record<string, number>>,
   heute: string,
   jetzt: string,
+  verfuegbar: Verfuegbar,
 ): VerpasstEintrag[] {
   const je = new Map<number, Sammlung>()
   for (const e of termine) {
@@ -63,7 +72,7 @@ export function ordneVerpasst(
   }
   const liste: VerpasstEintrag[] = []
   for (const [titelId, s] of je) {
-    const eintrag = einordnen(titelId, s, gesehenBis[titelId] ?? 0)
+    const eintrag = einordnen(titelId, s, gesehenBis[titelId] ?? 0, verfuegbar)
     if (eintrag) liste.push(eintrag)
   }
   return liste.sort(vergleicheVerpasst)
@@ -72,7 +81,7 @@ export function ordneVerpasst(
 /**
  * **Reihenfolge der Karten** (Daniel, 15.12.2026), Schlüssel nacheinander:
  * a) angefangen zuerst (schon Folgen gesehen), b) weniger verpasste Folgen zuerst, Einträge ohne `anzahl` (Kino, Fernsehen, Handel) hinter denen mit,
- * c) neueste erschienene verpasste Folge zuerst. Gleiche Schlüssel behalten ihre Reihenfolge (Sortierung ist stabil).
+ * c) neueste erschienene verpasste Folge zuerst, ohne Datum zuletzt. Gleiche Schlüssel behalten ihre Reihenfolge (Sortierung ist stabil).
  */
 export function vergleicheVerpasst(a: VerpasstEintrag, b: VerpasstEintrag): number {
   if (a.angefangen !== b.angefangen) return a.angefangen ? -1 : 1
@@ -81,8 +90,10 @@ export function vergleicheVerpasst(a: VerpasstEintrag, b: VerpasstEintrag): numb
     if (b.anzahl === undefined) return -1
     return a.anzahl - b.anzahl
   }
-  return zeitpunkt(b.tage.at(-1)!).localeCompare(zeitpunkt(a.tage.at(-1)!))
+  return juengster(b).localeCompare(juengster(a))
 }
+
+const juengster = (e: VerpasstEintrag): string => (e.tage.length ? zeitpunkt(e.tage.at(-1)!) : '')
 
 function sammle(s: Sammlung, e: ReleaseEvent): void {
   const folgen = gezaehlteFolgen(e)
@@ -96,7 +107,9 @@ function sammle(s: Sammlung, e: ReleaseEvent): void {
   else if (e.platform === 'tv' || e.platform === 'disc' || e.releaseType === 'disc') s.tvHandel.push(e)
 }
 
-function einordnen(titelId: number, s: Sammlung, bis: number): VerpasstEintrag | undefined {
+const nurFilm = (termine: ReleaseEvent[]): boolean => termine.every((e) => e.releaseType === 'movie')
+
+function einordnen(titelId: number, s: Sammlung, bis: number, verfuegbar: Verfuegbar): VerpasstEintrag | undefined {
   let neueste = 0
   const offen: number[] = []
   for (const n of s.ersterTermin.keys()) {
@@ -107,13 +120,20 @@ function einordnen(titelId: number, s: Sammlung, bis: number): VerpasstEintrag |
     offen.sort((a, b) => a - b)
     const tage = jeTag(offen.map((n) => s.ersterTermin.get(n)!))
     const wo = anbieterVon(s.stream.filter((e) => gezaehlteFolgen(e)![1] > bis))
-    return { titelId, bereich: tage.length === 1 ? 'einmal' : 'mehrmals', folgen: [offen[0]!, offen.at(-1)!], anzahl: offen.length, tage, wo, allesGesehen: neueste, angefangen: bis > 0 }
+    return { titelId, bereich: tage.length === 1 ? 'einmal' : 'mehrmals', folgen: [offen[0]!, offen.at(-1)!], anzahl: offen.length, film: nurFilm(tage), tage, wo, allesGesehen: neueste, angefangen: bis > 0 }
   }
-  if (s.kino.length && bis < 1) return { titelId, bereich: 'kino', tage: jeTag(s.kino), wo: anbieterVon(s.kino), allesGesehen: 1, angefangen: false }
-  const tvHandel = s.tvHandel.filter((e) => tvHandelNummer(e) > bis)
+  if (!s.stream.length && !s.kino.length && !s.tvHandel.length) return undefined
+  const da = verfuegbar(titelId, bis)
+  const bisDa = da?.folgen ?? 0
+  if (da?.wo.length && bisDa > bis) {
+    return { titelId, bereich: 'katalog', folgen: [bis + 1, bisDa], anzahl: bisDa - bis, film: da.film, tage: [], wo: da.wo, allesGesehen: bisDa, angefangen: bis > 0 }
+  }
+  if (s.kino.length && bis < 1) return { titelId, bereich: 'kino', film: nurFilm(s.kino), tage: jeTag(s.kino), wo: anbieterVon(s.kino), allesGesehen: 1, angefangen: false }
+  /* Nennt das Panel mehr Folgen, als gesehen sind, bleibt die Disc stehen: Sie trägt keine Folgennummer. */
+  const tvHandel = bisDa > bis ? s.tvHandel : s.tvHandel.filter((e) => tvHandelNummer(e) > bis)
   if (neueste > 0 || !tvHandel.length) return undefined
-  const allesGesehen = Math.max(...tvHandel.map(tvHandelNummer))
-  return { titelId, bereich: 'tvHandel', tage: jeTag(tvHandel), wo: anbieterVon(tvHandel), allesGesehen, angefangen: bis > 0 }
+  const allesGesehen = Math.max(bisDa, ...tvHandel.map(tvHandelNummer))
+  return { titelId, bereich: 'tvHandel', film: nurFilm(tvHandel), tage: jeTag(tvHandel), wo: anbieterVon(tvHandel), allesGesehen, angefangen: bis > 0 }
 }
 
 /** Je Tag der späteste Termin, ältester Tag zuerst. */
@@ -143,7 +163,7 @@ const erscheintMs = (e: Pick<ReleaseEvent, 'date' | 'time' | 'ohneSichtung' | 'v
 export type VerpasstTag = 'heute' | 'gestern'
 
 export function verpasstTag(e: VerpasstEintrag, heute: string): VerpasstTag | undefined {
-  const tag = e.tage.at(-1)!.date
+  const tag = e.tage.at(-1)?.date
   return tag === heute ? 'heute' : tag === addDays(heute, -1) ? 'gestern' : undefined
 }
 

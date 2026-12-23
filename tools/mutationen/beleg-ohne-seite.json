@@ -26,7 +26,7 @@
   },
   {
     "name": "Netflix: Messung gilt auch für andere Anbieter",
-    "aenderungen": [{ "datei": "pipeline/bau/beleg-art.ts", "suche": "(s.platform === 'netflix' && q.netflixGemessen", "ersetze": "(q.netflixGemessen", "zeile": 182 }],
+    "aenderungen": [{ "datei": "pipeline/bau/beleg-art.ts", "suche": "(s.platform === 'netflix' && q.netflixGemessen", "ersetze": "(q.netflixGemessen", "zeile": 179 }],
     "tests": ["npx tsx pipeline/check-beleg-art.ts"]
   },
   {
@@ -41,27 +41,27 @@
   },
   {
     "name": "anderswo: auch an einer schon belegten Adresse",
-    "aenderungen": [{ "datei": "pipeline/bau/beleg-art.ts", "suche": "!hier && ", "ersetze": "", "zeile": 192 }],
+    "aenderungen": [{ "datei": "pipeline/bau/beleg-art.ts", "suche": "!hier && ", "ersetze": "", "zeile": 189 }],
     "tests": ["npx tsx pipeline/check-beleg-art.ts"]
   },
   {
     "name": "anderswo: Anbieter egal",
-    "aenderungen": [{ "datei": "pipeline/bau/beleg-art.ts", "suche": "q.anderswo.beiAnbieter.has(`${titleId}|${s.platform}`)", "ersetze": "true", "zeile": 192 }],
+    "aenderungen": [{ "datei": "pipeline/bau/beleg-art.ts", "suche": "q.anderswo.beiAnbieter.has(`${titleId}|${s.platform}`)", "ersetze": "true", "zeile": 189 }],
     "tests": ["npx tsx pipeline/check-beleg-art.ts"]
   },
   {
     "name": "netflix-eigen auch an anderen Anbietern",
-    "aenderungen": [{ "datei": "pipeline/bau/beleg-art.ts", "suche": "s.platform === 'netflix' && q.netflixEigen", "ersetze": "q.netflixEigen", "zeile": 190 }],
+    "aenderungen": [{ "datei": "pipeline/bau/beleg-art.ts", "suche": "s.platform === 'netflix' && q.netflixEigen", "ersetze": "q.netflixEigen", "zeile": 187 }],
     "tests": ["npx tsx pipeline/check-beleg-art.ts"]
   },
   {
     "name": "Kennzeichen verdrängt den Beleg",
-    "aenderungen": [{ "datei": "pipeline/bau/beleg-art.ts", "suche": "belege.length ? belege : ", "ersetze": "", "zeile": 185 }],
+    "aenderungen": [{ "datei": "pipeline/bau/beleg-art.ts", "suche": "belege.length ? belege : ", "ersetze": "", "zeile": 182 }],
     "tests": ["npx tsx pipeline/check-beleg-art.ts"]
   },
   {
     "name": "Kennzeichen zählt als Beleg",
-    "aenderungen": [{ "datei": "pipeline/bau/beleg-art.ts", "suche": "if (istBeleg(arten[0])) n++", "ersetze": "n++", "zeile": 206 }],
+    "aenderungen": [{ "datei": "pipeline/bau/beleg-art.ts", "suche": "if (istBeleg(arten[0])) n++", "ersetze": "n++", "zeile": 203 }],
     "tests": ["npx tsx pipeline/check-beleg-art.ts"]
   },
   {

@@ -34,7 +34,7 @@
         "datei": "pipeline/bau/beleg-art.ts",
         "suche": "neuester.deutschImAngebot === false ? rohDeutschAm",
         "ersetze": "neuester.deutschImAngebot !== true ? rohDeutschAm",
-        "zeile": 122
+        "zeile": 119
       }
     ],
     "tests": [
@@ -48,7 +48,7 @@
         "datei": "pipeline/bau/beleg-art.ts",
         "suche": " || s.audio_locales?.includes('de-DE')",
         "ersetze": "",
-        "zeile": 108
+        "zeile": 105
       }
     ],
     "tests": [
@@ -62,7 +62,7 @@
         "datei": "shared/adresse-kern.ts",
         "suche": ".replace(/^crunchyroll\\.com\\/de\\//, 'crunchyroll.com/')",
         "ersetze": "",
-        "zeile": 93
+        "zeile": 37
       }
     ],
     "tests": [
@@ -76,7 +76,7 @@
         "datei": "pipeline/bau/beleg-art.ts",
         "suche": "if (t.episodes !== 1) continue",
         "ersetze": "",
-        "zeile": 140
+        "zeile": 137
       }
     ],
     "tests": [
@@ -90,7 +90,7 @@
         "datei": "pipeline/bau/beleg-art.ts",
         "suche": "b?.herkunft !== 'video' || !b.dub",
         "ersetze": "!b?.dub",
-        "zeile": 143
+        "zeile": 140
       }
     ],
     "tests": [
@@ -104,7 +104,7 @@
         "datei": "pipeline/bau/beleg-art.ts",
         "suche": "if (seite && !istKanalSeite(m.titleId, seite))",
         "ersetze": "if (seite)",
-        "zeile": 165
+        "zeile": 162
       }
     ],
     "tests": [
@@ -118,7 +118,7 @@
         "datei": "pipeline/bau/beleg-art.ts",
         "suche": "s.platform === 'adn' && q.adn(s.url)",
         "ersetze": "q.adn(s.url)",
-        "zeile": 181
+        "zeile": 178
       }
     ],
     "tests": [

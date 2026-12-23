@@ -2,6 +2,7 @@ import { readJson, log } from '../lib/util.ts'
 import { type OffenerBefund, gleicherBlock } from '../lib/cr-nein-ueberholt.ts'
 import { vorDemStart } from '../lib/crunchyroll-vollstaendig.ts'
 import { type Title } from '../../shared/types.ts'
+import { crunchyrollKern } from '../../shared/adresse-kern.ts'
 
 /**
  * **Der Befund des Sammlers kommt auch an Wegen an, die erst nach der Bauphase 09-4-3-3 entstehen** (N-414, Folge aus N-411).
@@ -14,7 +15,7 @@ import { type Title } from '../../shared/types.ts'
  * Nur ein Ja: Ein Nein entfernt Wege und gehört zur frühen Runde samt ihrer Gegenprobe (`neinUeberholt`); hier wird es gezählt.
  * Ein `tot` und ein Befund ohne Urteil tragen kein `dub` und setzen nichts, ebenso ein Befund vor dem Startdatum der Ankündigung (`vorDemStart`).
  *
- * **Geteilte Adresse** (mehrere Titel an einer Adresse, etwa zwei Staffeln unter einer Folgenadresse): Der Befund gilt für die Adresse,
+ * **Geteilte Adresse** (mehrere Titel an einer Seite, `crunchyrollKern`, etwa zwei Staffeln unter einer Folgenadresse): Der Befund gilt für die Adresse,
  * nicht für jeden Titel daran. Er kommt nur an, wenn sein Staffelname genau einem der Titel an der Adresse entspricht
  * (`gleicherBlock`); nennt er eine Folge oder passt auf keinen oder mehrere, bleibt der Weg ohne Urteil und wird gemeldet.
  */
@@ -39,10 +40,14 @@ function zuordnung(b: OffenerBefund, t: Title, teilende: Title[]): 'ja' | 'ander
 
 export function befundAnSpaetenWegen(titles: Iterable<Title>, offene: Record<string, OffenerBefund>): SpaeteBefunde {
   const alle = [...titles]
-  const jeAdresse = new Map<string, Title[]>()
+  /* Je Seite, nicht je Schreibweise (`/de/`, `www.`, http); ein Titel mit beiden Schreibweisen zählt einmal. */
+  const jeAdresse = new Map<string, Set<Title>>()
   for (const t of alle)
-    for (const s of t.streams ?? [])
-      if (s.platform === 'crunchyroll') jeAdresse.set(s.url, [...(jeAdresse.get(s.url) ?? []), t])
+    for (const s of t.streams ?? []) {
+      if (s.platform !== 'crunchyroll') continue
+      const kern = crunchyrollKern(s.url)
+      jeAdresse.set(kern, (jeAdresse.get(kern) ?? new Set<Title>()).add(t))
+    }
   const ergebnis: SpaeteBefunde = { uebernommen: 0, mehrdeutig: [], neinOffen: 0 }
   for (const t of alle) {
     for (const s of t.streams ?? []) {
@@ -53,7 +58,7 @@ export function befundAnSpaetenWegen(titles: Iterable<Title>, offene: Record<str
         ergebnis.neinOffen++
         continue
       }
-      const z = zuordnung(b, t, jeAdresse.get(s.url) ?? [])
+      const z = zuordnung(b, t, [...(jeAdresse.get(crunchyrollKern(s.url)) ?? [])])
       if (z === 'anderer') continue
       if (z === 'mehrdeutig') {
         ergebnis.mehrdeutig.push({ titleId: t.id, url: s.url })

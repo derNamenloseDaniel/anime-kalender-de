@@ -107,6 +107,29 @@ try {
   erwarte('mehrdeutig gemeldet (Titel)', ergebnis.mehrdeutig.map((m) => m.titleId).sort((a, b) => a - b), [5680, 7791, 960001, 960002, 960003, 960004, 960009])
   erwarte('ein Nein wird gezählt, nicht angewandt', ergebnis.neinOffen, 1)
 
+  /* Eine Seite, zwei Schreibweisen: mit und ohne `/de/`, mit und ohne `www.` (Serien- und Kurzadresse). Die Titel teilen sich die Adresse. */
+  const PP = 'https://www.crunchyroll.com/series/GEXH3W414/princess-principal'
+  const PP_DE = 'https://www.crunchyroll.com/de/series/GEXH3W414/princess-principal'
+  const HQ = 'https://www.crunchyroll.com/haikyu'
+  const HQ_DE = 'http://crunchyroll.com/de/haikyu'
+  const TG = 'https://www.crunchyroll.com/de/series/G000000AA/tokyo-ghoul'
+  const TG_OHNE = 'https://www.crunchyroll.com/series/G000000AA/tokyo-ghoul'
+  const befund = (titelName: string) => ({ herkunft: 'katalog', dub: true, titel: titelName, geprueftAm: '2026-12-14' })
+  const zweiSchreibweisen = [
+    titel(960020, 'Princess Principal', [weg(PP)]),
+    titel(960021, 'Princess Principal Season 2', [weg(PP_DE)]),
+    titel(960022, 'Haikyu!!', [weg(HQ)]),
+    titel(960023, 'Haikyu!! To the Top', [weg(HQ_DE)]),
+    /* Ein Titel mit beiden Schreibweisen teilt mit niemandem. */
+    titel(960024, 'Tokyo Ghoul', [weg(TG), weg(TG_OHNE)]),
+  ]
+  const je = befundAnSpaetenWegen(zweiSchreibweisen, { [PP]: befund('Season 2'), [PP_DE]: befund('Season 2'), [HQ]: befund('Der erste Kampf'), [HQ_DE]: befund('Der erste Kampf'), [TG]: befund('Folge'), [TG_OHNE]: befund('Folge') })
+  const urteile = (id: number) => zweiSchreibweisen.find((t) => t.id === id)!.streams.map((s) => s.dub)
+  erwarte('/de/ und ohne: der Staffelname entscheidet, nur Season 2 bekommt das Ja', [urteile(960020), urteile(960021)], [[undefined], [true]])
+  erwarte('/de/ und ohne, Kurzadresse: passt auf keinen eindeutig, kein Urteil', [urteile(960022), urteile(960023)], [[undefined], [undefined]])
+  erwarte('ein Titel mit beiden Schreibweisen: beide Wege bekommen das Ja', urteile(960024), [true, true])
+  erwarte('mehrdeutig gemeldet über die Schreibweisen hinweg', je.mehrdeutig.map((m) => m.titleId), [960022, 960023])
+
   /* Der Bau liest die Datei selbst: gleiche Fälle, frische Titel, Befund aus der Kulisse. */
   writeFileSync(join(kulisse, 'data', 'crunchyroll-offene.json'), JSON.stringify(offene))
   const { uebernehmeSpaeteBefunde } = await import('./bau/offene-befunde-spaet.ts')

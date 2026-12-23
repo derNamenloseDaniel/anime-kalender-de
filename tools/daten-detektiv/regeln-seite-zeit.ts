@@ -15,6 +15,8 @@ import { jetztVon, tagUndUhr, type SeitenBestand as Bestand } from './seite-hilf
 const TAGE_UMSCHALTEN = 1
 /** So weit voraus liegt der nächste Termin eines Titels, nach dem die Seite geprüft wird (DD-49). Weiter rechnet sie mit veraltetem Datenstand. */
 const TAGE_VORAUS = 14
+/** Die Uhrzeiten eines Tages für DD-50: früh, mittags, abends und in der Minute, ab der ein Termin ohne Uhrzeit zählt. */
+const TAGESZEITEN = ['00:01', '12:00', '18:00', '23:59']
 
 /** Ein gestellter Zeitpunkt und die Titel, an denen sich dort etwas tut. */
 export interface Zeitpunkt { jetzt: Date; titel: Set<number> }
@@ -98,4 +100,17 @@ export function verpasstBeimErscheinen(b: Bestand, karte: KartenHtml = karteVon(
 export function widerspruchNachDemTermin(b: Bestand): Regel {
   const { treffer, geprueft } = anPunkten(b, nachNaechstemTermin(b.events, jetztVon(b)), [gruppeGegenKasten, pilleMehrAlsKasten])
   return regel('DD-49', 'Nach dem nächsten Termin widersprechen sich Kasten, Pille und Datenbank', 'Besucher sieht eine fertige Serie plötzlich als „1 von 11 Folgen“', geprueft, treffer)
+}
+
+/** Heute zu jeder der `TAGESZEITEN`, jedes Mal mit dem ganzen Bestand. */
+export function tageszeiten(b: Bestand): Zeitpunkt[] {
+  const { heute } = tagUndUhr(jetztVon(b))
+  const titel = new Set(b.titles.map((t) => t.id))
+  return TAGESZEITEN.map((uhr) => ({ jetzt: berlinToUtc(heute, uhr), titel }))
+}
+
+/** DD-50: „Verpasst?“ gegen das Panel im Lauf des Tages (ein Termin ohne Uhrzeit zählte hier ab 00:00, dort erst ab 23:59). */
+export function verpasstImTageslauf(b: Bestand, karte: KartenHtml = karteVon(b)): Regel {
+  const { treffer, geprueft } = anPunkten(b, tageszeiten(b), [(x) => verpasstGegenPanel(x, karte)])
+  return regel('DD-50', 'Im Lauf des Tages zählt „Verpasst?“ anders als das Panel', 'Favorit liest „13 von 13 verpasst“, das Panel „12 von 13 erschienen“', geprueft, treffer)
 }

@@ -9,7 +9,7 @@ import type { Release, ReleaseEvent, StreamLink, Title } from '../shared/types.t
 import { translate } from '../web/src/lib/i18n.tsx'
 import { EINSTUFUNG } from './daten-detektiv/einstufung.ts'
 import type { KartenHtml } from './daten-detektiv/regeln-seite-meldungen.ts'
-import { nachNaechstemTermin, umschaltPunkte, verpasstBeimErscheinen, widerspruchNachDemTermin } from './daten-detektiv/regeln-seite-zeit.ts'
+import { nachNaechstemTermin, umschaltPunkte, verpasstBeimErscheinen, tageszeiten, verpasstImTageslauf, widerspruchNachDemTermin } from './daten-detektiv/regeln-seite-zeit.ts'
 import type { SeitenBestand as Bestand } from './daten-detektiv/seite-hilfen.ts'
 import { regelnSeite } from './daten-detektiv/seiten-liste.ts'
 import { festeUhr } from './feste-uhr.ts'
@@ -89,10 +89,32 @@ const bestand = (titles: Title[], releases: Release[]): Bestand => ({ ...leer, h
   assert.deepEqual(widerspruchNachDemTermin(bestand([laufend], [release('l', 900012, '2026-12-10')])).treffer, [])
 }
 
+// ---- DD-50: „Verpasst?“ zu mehreren Uhrzeiten eines Tages, über den ganzen Bestand ----
+{
+  const mitUhrzeit = titel(900021, { jpYear: 2026, jpEnd: undefined })
+  const ohneTermin = titel(900022)
+  const b = bestand([mitUhrzeit, ohneTermin], [release('t', 900021, '2026-12-08')])
+  assert.deepEqual(tageszeiten(b).map((p) => [p.jetzt.toISOString(), [...p.titel]]), [
+    ['2026-12-21T23:01:00.000Z', [900021, 900022]],
+    ['2026-12-22T11:00:00.000Z', [900021, 900022]],
+    ['2026-12-22T17:00:00.000Z', [900021, 900022]],
+    ['2026-12-22T22:59:00.000Z', [900021, 900022]],
+  ])
+  /* Eine Karte, die erst ab der dritten Folge zu viel zählt: heute 12:00 stimmt sie, um 18:00 (Folge 3 seit 17:00) nicht mehr. */
+  const karte: KartenHtml = (e) => `<b>${translate('verpasst.vonGesamt', { n: e.allesGesehen >= 3 ? e.allesGesehen + 1 : e.allesGesehen })}</b>`
+  const r = verpasstImTageslauf(b, karte)
+  assert.deepEqual([r.id, r.name, r.folge], ['DD-50', 'Im Lauf des Tages zählt „Verpasst?“ anders als das Panel', 'Favorit liest „13 von 13 verpasst“, das Panel „12 von 13 erschienen“'])
+  assert.deepEqual(r.treffer.map((t) => t.schluessel), ['DD-44|900021'])
+  assert.match(r.treffer[0]!.text, /\(Stand 22\.12\. 18:00\)$/)
+  /* Die echte Karte zählt wie das Panel, auch bei einem Termin ohne Uhrzeit heute. */
+  const ohneUhr = release('o', 900021, '2026-12-08', { platform: 'netflix', schedule: { firstEpisodeDate: '2026-12-08', episodeCount: 12 } })
+  assert.deepEqual(verpasstImTageslauf(bestand([mitUhrzeit], [ohneUhr])).treffer, [])
+}
+
 // ---- Liste und Einstufung ----
 {
   const ids = regelnSeite(bestand([], [])).map((r) => r.id)
-  assert.ok(ids.includes('DD-48') && ids.includes('DD-49'), 'beide Regeln laufen täglich')
+  assert.ok(ids.includes('DD-48') && ids.includes('DD-49') && ids.includes('DD-50'), 'die Regeln laufen täglich')
   assert.equal(EINSTUFUNG['DD-48']?.empfehlung, 'nein')
   assert.equal(EINSTUFUNG['DD-49']?.empfehlung, 'nein')
 }

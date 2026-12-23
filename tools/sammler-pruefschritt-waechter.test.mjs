@@ -130,6 +130,7 @@ assert.equal(REST_SEKUNDEN, 420)
 
 // Probebau (31.10.2026): Schalter, Reihenfolge, Bedingung, Standardbefehl und Frist.
 const BAU = 'quellen-bauprobe.sh'
+const ZURUECK = 'quellen-zurueckhalten.sh'
 erwarte('Workflow setzt QUELLEN_BAUBEFEHL', (s) => { s.workflows['neu.yml'] = neuerWorkflow([{ run: 'true', env: { QUELLEN_BAUBEFEHL: 'true' } }]) }, /neu\.yml: setzt oder nennt einen Schalter/)
 erwarte('Aktion setzt QUELLEN_BAUFRIST', (s) => { aufrufSchritt(s).env.QUELLEN_BAUFRIST = '1' }, /einreichen: setzt oder nennt einen Schalter/)
 erwarte('quellen-pr.sh ruft den Probebau nicht auf', (s) => { s.skripte[PR] = s.skripte[PR].replace('quellen_bauprobe)"', 'true)"') }, /Reihenfolge muss sein/)
@@ -143,6 +144,10 @@ erwarte('Probebau fährt etwas anderes', (s) => { s.skripte[BAU] = s.skripte[BAU
 erwarte('Probebau fährt als Basis etwas anderes', (s) => { s.skripte[BAU] = s.skripte[BAU].replace('npm run data:bauprobe-basis}', 'true}') }, /quellen-bauprobe\.sh: Basisbefehl/)
 erwarte('Workflow setzt QUELLEN_BAUBASISBEFEHL', (s) => { s.workflows['neu.yml'] = neuerWorkflow([{ run: 'true', env: { QUELLEN_BAUBASISBEFEHL: 'true' } }]) }, /neu\.yml: setzt oder nennt einen Schalter/)
 erwarte('Aktion setzt QUELLEN_BAUBASISFRIST', (s) => { aufrufSchritt(s).env.QUELLEN_BAUBASISFRIST = '1' }, /einreichen: setzt oder nennt einen Schalter/)
+// Zurückhalten einzelner Titel (22.12.2026): Frist und Basisverzicht setzt nur tools/quellen-zurueckhalten.sh selbst, nie ein Workflow.
+erwarte('Workflow setzt QUELLEN_ZURUECKFRIST', (s) => { s.workflows['neu.yml'] = neuerWorkflow([{ run: 'true', env: { QUELLEN_ZURUECKFRIST: '9999' } }]) }, /neu\.yml: setzt oder nennt einen Schalter .*QUELLEN_ZURUECKFRIST/)
+erwarte('Workflow setzt QUELLEN_OHNE_BASIS', (s) => { s.workflows['neu.yml'] = neuerWorkflow([{ run: 'true', env: { QUELLEN_OHNE_BASIS: '1' } }]) }, /neu\.yml: setzt oder nennt einen Schalter .*QUELLEN_OHNE_BASIS/)
+erwarte('Aktion setzt QUELLEN_OHNE_BASIS', (s) => { aufrufSchritt(s).env.QUELLEN_OHNE_BASIS = '1' }, /einreichen: setzt oder nennt einen Schalter/)
 // A1: der Schritt „Probebau vormerken“ in der Aktion (Mutanten des Prüfers: `if: ${{ false }}`, `QUELLEN_BAUPROBE=0`).
 const vormerken = (s) => schritteDerAktion(s).find((x) => x.name === 'Probebau vormerken')
 erwarte('Aktion: Vormerken nie (if false)', (s) => { vormerken(s).if = '${{ false }}' }, /läuft nicht genau bei/)
@@ -159,15 +164,16 @@ erwarte('Aktion: Eingabe bauprobe fehlt', (s) => { delete s.aktionen.einreichen.
 erwarte('Aktion: Aufruf setzt QUELLEN_BAUPROBE im env des Schritts pr', (s) => { aufrufSchritt(s).env.QUELLEN_BAUPROBE = '1' }, /2 Schritte nennen QUELLEN_BAUPROBE/)
 erwarte('daten-auf-abruf.yml verlangt bauprobe nicht', (s) => { delete s.workflows['daten-auf-abruf.yml'].jobs.lauf.steps.find((x) => String(x.uses).includes('actions/einreichen')).with.bauprobe }, /verlangt nicht `bauprobe/)
 erwarte('daten-auf-abruf.yml: bauprobe false', (s) => { s.workflows['daten-auf-abruf.yml'].jobs.lauf.steps.find((x) => String(x.uses).includes('actions/einreichen')).with.bauprobe = 'false' }, /verlangt nicht `bauprobe/)
-// Ein Job mit Probebau braucht die Baufristen zusätzlich (840 s Prüfung + 240 s Vergleich + 900 s Fund-Bau + 600 s Basis-Bau + 420 s Rest = 50 min); ohne `bauprobe` genügen 30 min.
+// Ein Job mit Probebau braucht die Baufristen zusätzlich (840 s Prüfung + 240 s Vergleich + 900 s Fund-Bau + 600 s Basis-Bau + 1500 s Zurückhalten + 420 s Rest = 75 min); ohne `bauprobe` genügen 30 min.
 const bauJob = (minuten, bauprobe) => ({ 'x.yml': { jobs: { a: { 'timeout-minutes': minuten, steps: [{ uses: './.github/actions/einreichen', with: bauprobe === undefined ? {} : { bauprobe } }] } } } })
-assert.deepEqual(pruefeFristen(bauJob(30), original.skripte[PRUEFEN], original.skripte[BAU]), [], '30 min ohne Probebau genügen')
-assert.match(pruefeFristen(bauJob(30, 'true'), original.skripte[PRUEFEN], original.skripte[BAU]).join(), /x\.yml: Job a \(timeout 1800 s\) lässt nach Prüfung und Vergleich samt Probebau \((2580 s)\)/, '30 min mit Probebau sind zu knapp')
-assert.deepEqual(pruefeFristen(bauJob(50, 'true'), original.skripte[PRUEFEN], original.skripte[BAU]), [], '50 min mit Probebau: genau auf der Grenze')
-assert.match(pruefeFristen(bauJob(49, 'true'), original.skripte[PRUEFEN], original.skripte[BAU]).join(), /samt Probebau/, '49 min: eine Minute unter der Grenze')
-assert.match(pruefeFristen(bauJob(50, 'true'), original.skripte[PRUEFEN], original.skripte[BAU].replace(/^QUELLEN_BAUBASISFRIST_STANDARD=\d+$/m, 'QUELLEN_BAUBASISFRIST_STANDARD=601')).join(), /samt Probebau/, 'Basisfrist zählt mit: 601 s sprengen 50 min')
-assert.deepEqual(pruefeFristen(bauJob(30, 'false'), original.skripte[PRUEFEN], original.skripte[BAU]), [], 'bauprobe: false zählt nicht')
-assert.deepEqual(pruefeFristen(bauJob(30, 'true'), original.skripte[PRUEFEN], 'QUELLEN_BAUFRIST_STANDARD=x\n'), ['quellen-bauprobe.sh: QUELLEN_BAUFRIST_STANDARD als Zahl erwartet'], 'Baufrist nicht lesbar')
+assert.deepEqual(pruefeFristen(bauJob(30), original.skripte[PRUEFEN], original.skripte[BAU], original.skripte[ZURUECK]), [], '30 min ohne Probebau genügen')
+assert.match(pruefeFristen(bauJob(30, 'true'), original.skripte[PRUEFEN], original.skripte[BAU], original.skripte[ZURUECK]).join(), /x\.yml: Job a \(timeout 1800 s\) lässt nach Prüfung und Vergleich samt Probebau \((4080 s)\)/, '30 min mit Probebau sind zu knapp')
+assert.deepEqual(pruefeFristen(bauJob(75, 'true'), original.skripte[PRUEFEN], original.skripte[BAU], original.skripte[ZURUECK]), [], '75 min mit Probebau: genau auf der Grenze')
+assert.match(pruefeFristen(bauJob(74, 'true'), original.skripte[PRUEFEN], original.skripte[BAU], original.skripte[ZURUECK]).join(), /samt Probebau/, '74 min: eine Minute unter der Grenze')
+assert.match(pruefeFristen(bauJob(75, 'true'), original.skripte[PRUEFEN], original.skripte[BAU].replace(/^QUELLEN_BAUBASISFRIST_STANDARD=\d+$/m, 'QUELLEN_BAUBASISFRIST_STANDARD=601'), original.skripte[ZURUECK]).join(), /samt Probebau/, 'Basisfrist zählt mit: 601 s sprengen 75 min')
+assert.deepEqual(pruefeFristen(bauJob(30, 'false'), original.skripte[PRUEFEN], original.skripte[BAU], original.skripte[ZURUECK]), [], 'bauprobe: false zählt nicht')
+assert.deepEqual(pruefeFristen(bauJob(30, 'true'), original.skripte[PRUEFEN], 'QUELLEN_BAUFRIST_STANDARD=x\n'), ['quellen-bauprobe.sh, quellen-zurueckhalten.sh: QUELLEN_BAUFRIST_STANDARD, QUELLEN_BAUBASISFRIST_STANDARD und QUELLEN_ZURUECKFRIST_STANDARD als Zahl erwartet'], 'Baufrist nicht lesbar')
+assert.match(pruefeFristen(bauJob(75, 'true'), original.skripte[PRUEFEN], original.skripte[BAU], '').join(), /als Zahl erwartet/, 'Frist des Zurückhaltens fehlt: rot, nicht still 0')
 assert.equal(original.workflows['daten-auf-abruf.yml'].jobs.lauf.steps.find((x) => String(x.uses).includes('actions/einreichen')).with.bauprobe, 'true', 'daten-auf-abruf.yml verlangt den Probebau')
 
 // Weg 6 (09.11.2026, PR 3282): Probebau an jedem Einreichen-Schritt von Tages- und Wochenlauf, nie im Stundenlauf.
@@ -184,8 +190,8 @@ for (const datei of ['refresh-data.yml', 'refresh-weekly.yml']) {
 }
 assert.ok(einreichenIn(original, 'refresh-hourly.yml').length === 1 && einreichenIn(original, 'refresh-hourly.yml').every((x) => x.with.bauprobe === undefined), 'Stundenlauf ohne bauprobe')
 erwarte('Stundenlauf mit bauprobe (49 + 25 min > 59 min)', (s) => { einreichenIn(s, 'refresh-hourly.yml')[0].with.bauprobe = 'true' }, /refresh-hourly\.yml: Einreichen .* im Stundenlauf sprengt/)
-// Die Fristrechnung (Weg 5) allein sieht den Stundenlauf nicht: 840 + 1500 s Probebau-Worst-Case passen rechnerisch in 59 min, ohne die 49 min Schrittgrenzen davor.
-assert.deepEqual(pruefeFristen(bauJob(59, 'true'), original.skripte[PRUEFEN], original.skripte[BAU]), [], 'Weg 5 allein meldet 59 min mit Probebau nicht')
+// Seit dem Zurückhalten (22.12.2026) sieht auch die Fristrechnung (Weg 5), dass der Probebau nicht in die 59 min des Stundenlaufs passt.
+assert.match(pruefeFristen(bauJob(59, 'true'), original.skripte[PRUEFEN], original.skripte[BAU], original.skripte[ZURUECK]).join(), /samt Probebau/, 'Weg 5 meldet 59 min mit Probebau')
 
 // Fund-Schlüssel (Auflage 1): daten-auf-abruf hat einen Job, aber wechselnde Läufe — die Nachricht trägt den Lauf, sonst löste ein roter TOGGO-Fund einen roten aniSearch-Fund ab.
 const abruf = original.workflows['daten-auf-abruf.yml'].jobs.lauf.steps

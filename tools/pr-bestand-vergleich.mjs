@@ -16,7 +16,8 @@ import { pathToFileURL } from 'node:url'
 import { NETZ_PAUSE_S } from './arbeiterpool.mjs'
 import { NETZ_EXIT } from './netz-exit.mjs'
 import { mitNetzWiederholung } from './netz-wiederholen.mjs'
-import { warnText } from './quarantaene.mjs'
+import { WAHL, warnText } from './quarantaene.mjs'
+import { kennzeichenDesTitels } from './quarantaene-kennzeichen.mjs'
 import { ausgabeDerPruefungen, probeQuarantaene } from './pr-quarantaene-probe.mjs'
 import { fasseRoteZusammen, mitPraefix, netzOhneZaehlung, teileListenAusgabe, trenneGeerbtUndNeu, verstoesseText, zaehleOderMelde, zahlText } from './pr-bestand-zaehlen.mjs'
 
@@ -180,7 +181,8 @@ async function ohneTitelPruefen(wurzel, liste, basisRot) {
     spawnSync('git', ['checkout', 'HEAD', '--', 'public/data'], { cwd: wurzel })
     spawnSync('git', ['clean', '-fdq', '--', 'public/data'], { cwd: wurzel })
     const bau = await bauMitListen(wurzel, { ...process.env, BAU_QUARANTAENE: datei })
-    if (bau.status !== 0) return { ausgabe: bau.aus, neu: ['data:build'] }
+    // Ohne Text: Der Bestandsbau gibt an dieser Stelle auf (`quarantaene_versuchen`), also zählen auch die Marken eines Bauabbruchs hier nicht.
+    if (bau.status !== 0) return { ausgabe: '', neu: ['data:build'] }
     const ausgaben = new Map()
     const rot = await roteImStand(wurzel, stand(wurzel), '', ausgaben)
     const { neu } = trenneGeerbtUndNeu(rot, basisRot)
@@ -188,6 +190,16 @@ async function ohneTitelPruefen(wurzel, liste, basisRot) {
   } finally {
     rmSync(ordner, { recursive: true, force: true })
   }
+}
+
+/** Adressen und Namen je Titel aus dem ersten Bau: gelesen, bevor der Neubau ohne die Titel `public/data` überschreibt. */
+function kennzeichenLeser(wurzel) {
+  const lies = (datei) => {
+    const pfad = join(wurzel, 'public/data', datei)
+    return existsSync(pfad) ? JSON.parse(readFileSync(pfad, 'utf8')) : []
+  }
+  const [titles, releases] = [lies('titles.json'), lies('releases.json')]
+  return (id) => kennzeichenDesTitels(id, titles, releases)
 }
 
 /** Exit-Code des Schritts: 0, wenn jede rote Prüfung auch auf der Basis rot ist oder der Bestandsbau die Titel dahinter zurückstellt. */
@@ -210,8 +222,10 @@ async function vergleiche(wurzel, basisRef) {
   for (const k of geerbt) console.log(`::warning::${k} ist schon auf der Basis ${basisRef} rot (${prRot.get(k)} Verstöße, Basis ${basisRot.get(k)}; nicht diesem PR angelastet)`)
   if (neu.length === 0) return 0
   for (const k of neu) console.log(`${k}: ${verstoesseText(prRot.get(k))} auf dem PR, ${basisRot.has(k) ? verstoesseText(basisRot.get(k)) : 'grün'} auf der Basis`)
+  const kennzeichen = kennzeichenLeser(wurzel)
   const q = await probeQuarantaene(ausgabeDerPruefungen(ausgaben, neu), (liste) => ohneTitelPruefen(wurzel, liste, basisRot))
   if (q.ok) {
+    for (const e of q.liste) console.log(WAHL + JSON.stringify({ ...e, ...kennzeichen(e.titleId) }))
     console.log(`::warning::Der Bestandsbau stellt nach dem Merge zurück (Titel-Quarantäne), der Rest des PR geht durch: ${warnText(q.liste)}`)
     return 0
   }

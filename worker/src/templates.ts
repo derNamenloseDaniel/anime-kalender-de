@@ -1,3 +1,4 @@
+import { codeLesbar } from './geraet-code.ts'
 import type { NewsEintrag, ReleaseEvent } from '../../shared/types.ts'
 import { PLATFORMS, RELEASE_TYPES, anbieterName } from '../../shared/types.ts'
 import { SLOGAN } from '../../shared/marke.ts'
@@ -120,35 +121,24 @@ export function confirmMail(
 }
 
 /**
- * Wiederherstellungsmail — der einzige Weg zurück an die gemerkten Titel.
- *
- * Sie muss drei Dinge leisten, und alle drei stehen bewusst im Text:
- * **warum** sie kommt, dass sie **dreißig Minuten** gilt, und dass **Nichtstun
- * sicher ist**, falls sie jemand anderes ausgelöst hat. Der letzte Punkt ist
- * der wichtigste: Wer eine unerwartete Mail über sein Abo bekommt, soll sie
- * beruhigt ignorieren können, statt aus Sorge auf einen Link zu klicken, den
- * ein Fremder angefordert hat.
+ * Die Mail mit dem Code, der ein Gerät mit dem Abo verbindet. Kein Link: Er öffnete den Browser statt der App, in der der Code gebraucht wird.
+ * Dass Nichtstun sicher ist, steht dabei, falls jemand anderes die Mail ausgelöst hat.
  */
-export function restoreMail(url: string): { subject: string; html: string; text: string } {
-  const subject = 'Deine gemerkten Titel wiederherstellen'
+export function codeMail(code: string): { subject: string; html: string; text: string } {
+  const lesbar = codeLesbar(code)
+  const subject = `${lesbar} ist dein Code`
   const html = SHELL(
     subject,
-    `<p style="margin:0 0 14px;">Für diese Adresse wurde angefordert, die gemerkten Titel in einen
-     Browser zurückzuholen — etwa nach dem Löschen der Browserdaten oder auf einem neuen Gerät.</p>
-     <p style="margin:0 0 20px;"><a href="${url}"
-       style="display:inline-block;background:#38bdf8;color:#06121d;text-decoration:none;padding:11px 20px;border-radius:9px;font-weight:700;">
-       Favoriten wiederherstellen</a></p>
-     <p style="margin:0 0 14px;color:#9aa5bd;font-size:13px;">Der Link gilt
-     <strong style="color:#cbd5e1;">dreißig Minuten</strong> und lässt sich nur einmal benutzen.</p>
-     <p style="margin:0;color:#9aa5bd;font-size:13px;">Falls der Knopf nicht geht:<br>
-     <a href="${url}" style="color:#7dd3fc;word-break:break-all;">${url}</a></p>`,
-    'Warst du das nicht, ignoriere diese Mail einfach. Ohne deinen Klick passiert nichts, und an deinem Abo ändert sich nichts.',
+    `<p style="margin:0 0 14px;">Gib diesen Code auf dem Gerät ein, das du verbinden willst:</p>
+     <p style="margin:0 0 20px;font-size:30px;font-weight:700;letter-spacing:3px;">${lesbar}</p>
+     <p style="margin:0;color:#9aa5bd;font-size:13px;">Er gilt
+     <strong style="color:#cbd5e1;">dreißig Minuten</strong> und nur einmal.</p>`,
+    'Warst du das nicht, ignoriere diese Mail einfach und gib den Code niemandem. An deinem Abo ändert sich nichts.',
   )
   const text =
-    `Für diese Adresse wurde angefordert, die gemerkten Titel in einen Browser zurückzuholen.\n\n` +
-    `Wiederherstellen: ${url}\n\n` +
-    `Der Link gilt dreißig Minuten und lässt sich nur einmal benutzen.\n` +
-    `Warst du das nicht, ignoriere diese Mail — ohne deinen Klick passiert nichts.`
+    `Dein Code: ${lesbar}\n\n` +
+    `Gib ihn auf dem Gerät ein, das du verbinden willst. Er gilt dreißig Minuten und nur einmal.\n` +
+    `Warst du das nicht, ignoriere diese Mail und gib den Code niemandem.`
   return { subject, html, text }
 }
 
@@ -280,8 +270,6 @@ export interface NeuMitSynchro {
 export interface DigestOptions {
   /** AniList-IDs der gemerkten Titel. */
   favorites?: Set<number>
-  /** Adresse, über die der Nutzer seine Favoriten abgleichen kann. */
-  syncUrl?: string
   /** Direktlinks zum Anbieter, je Release-Slug. */
   links?: Map<string, ReleaseLink>
   /**
@@ -515,11 +503,11 @@ export function digestMail(
 
   // Ohne gemerkte Titel ist der Hinweis nützlich; mit gemerkten wäre er Lärm.
   const favouriteHint =
-    favorites.size === 0 && options.syncUrl
+    favorites.size === 0
       ? `<p style="margin:22px 0 0;padding:12px 14px;background:#1d2536;border-radius:9px;color:#9aa5bd;font-size:13px;line-height:1.6;">
            Du hast noch keine Favoriten hinterlegt. Markiere im Kalender die Serien, denen du folgst —
            ihre neuen Folgen stehen dann ganz oben in dieser Mail.<br>
-           <a href="${options.syncUrl}" style="color:#7dd3fc;">Dieses Gerät mit dem Newsletter verbinden</a>
+           <a href="${siteUrl}#/newsletter" style="color:#7dd3fc;">Gerät mit dem Newsletter verbinden</a>
          </p>`
       : ''
 
@@ -536,7 +524,7 @@ export function digestMail(
     `${subject}\n\n` +
     textKoerper({ ctx, meine, nachSorte, wiederholungen, verschoben, meldungen, siteUrl, neu, auchBei }) +
     `Kalender: ${siteUrl}\n` +
-    (options.syncUrl ? `Dieses Gerät mit dem Newsletter verbinden: ${options.syncUrl}\n` : '') +
+    `Gerät mit dem Newsletter verbinden: ${siteUrl}#/newsletter\n` +
     `\n${SLOGAN}\nDas hier ist der ${rhythmus.name} — er kommt ${rhythmus.wann}.\n` +
     (options.rhythmusUrl
       ? `Auf ${rhythmus.andere} umstellen: ${options.rhythmusUrl}\n`

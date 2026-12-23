@@ -2,6 +2,7 @@ import { log } from '../lib/util.ts'
 import { sperrKern } from '../lib/sperr-kern.ts'
 import type { StreamLink, Title, WatchLink } from '../../shared/types.ts'
 import { reihenVon, type Reihen } from './11-2-9-folgenlage.ts'
+import { istBeleg } from './beleg-art.ts'
 
 /** Ein Hinweis auf einen Anbieter, den unser eigener Stand überholt hat: Titel, Weg, Anbieter und der Stand, der ihn überholt. */
 export type UeberholterHinweis = { titleId: number; art: 'stream' | 'link'; plattform: string; url: string; stand: string; dubStand?: string }
@@ -17,7 +18,7 @@ export type HinweisFunde = { ueberholt: UeberholterHinweis[]; neuer: NeuerHinwei
  *
  * Ein Hinweis ist ein Weg, der keine Aussage zur Sprache trägt (kein `dub`, keine `dubRanges`, kein „laut JustWatch“): ein Link aus JustWatch, TMDB
  * oder aniSearch. Er zeigt „Sprache offen“ und besagt nur, dass es den Anbieter gibt. Hat derselbe Anbieter unter **derselben Seite** (`sperrKern`) schon
- * einen eigenen, datierten Stand (`dubBeleg`) zu einer früheren Staffel der Reihe (niedrigere Staffelnummer), und sagt dieser Stand am Ende „kein Deutsch“
+ * einen eigenen Stand mit Beleg (`istBeleg`; die Kennzeichen „an dieser Seite nicht geprüft“ zählen nicht) zu einer früheren Staffel der Reihe (niedrigere Staffelnummer), und sagt dieser Stand am Ende „kein Deutsch“
  * (`dub: false` oder letzter Bereich `dub: false`: Black Clover bei Netflix Folgen 1-155 ja, 156-170 nein, `hand@2026-08-31`), ist die Frage für die spätere
  * Staffel nicht offen: Es gibt keinen Anlass, dort Deutsch zu vermuten.
  *
@@ -86,7 +87,7 @@ function standZu(t: Title, url: string, reihen: Reihen): { text: string; datum: 
   for (const s of reihen.reihe(t)) {
     const nummerS = reihen.nummer(s)
     if (s.id === t.id || !nummerS || nummerS >= nummer) continue
-    const eigen = (s.streams ?? []).find((x) => x.dubBeleg && sperrKern(x.url) === kern && endetOhneDeutsch(x))
+    const eigen = (s.streams ?? []).find((x) => istBeleg(x.dubBeleg) && sperrKern(x.url) === kern && endetOhneDeutsch(x))
     if (!eigen) continue
     const datum = standDatum(eigen.dubBeleg)
     /* Mehrere Stände an der Seite: der jüngste datierte gilt, denn ein Hinweis, der älter ist als irgendein Stand, ist von ihm überholt. */

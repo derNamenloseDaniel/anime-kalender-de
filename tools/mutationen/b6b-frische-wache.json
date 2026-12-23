@@ -12,6 +12,6 @@
   { "name": "l47 ALARM-Zeile weg", "aenderungen": [{ "datei": "worker/src/frische-wache.ts", "zeile": 47, "suche": "console.error(`[frische] ALARM: ${befund}`)", "ersetze": "void 0" }], "tests": ["npx tsx tools/worker-frische-wache.test.ts"] },
   { "name": "l48 Alarm nicht abgelegt", "aenderungen": [{ "datei": "worker/src/frische-wache.ts", "zeile": 48, "suche": "await alarmSetzen(env, FRISCHE_ALARM", "ersetze": "await 0 && alarmSetzen(env, FRISCHE_ALARM" }], "tests": ["npx tsx tools/worker-frische-wache.test.ts"] },
   { "name": "l48 Hinweis zum Nachsehen weg", "aenderungen": [{ "datei": "worker/src/frische-wache.ts", "zeile": 48, "suche": "`${befund}. ${FRISCHE_HINWEIS}`", "ersetze": "befund" }], "tests": ["npx tsx tools/worker-frische-wache.test.ts"] },
-  { "name": "index l718 Wache nicht aufgerufen", "aenderungen": [{ "datei": "worker/src/index.ts", "zeile": 727, "suche": "frischeWache(env, now)", "ersetze": "Promise.resolve()" }], "tests": ["npx tsx tools/worker-frische-wache.test.ts"] },
-  { "name": "index l718 Uhr statt scheduledTime", "aenderungen": [{ "datei": "worker/src/index.ts", "zeile": 727, "suche": "frischeWache(env, now)", "ersetze": "frischeWache(env, new Date())" }], "tests": ["npx tsx tools/worker-frische-wache.test.ts"] }
+  { "name": "index l718 Wache nicht aufgerufen", "aenderungen": [{ "datei": "worker/src/index.ts", "zeile": 731, "suche": "frischeWache(env, now)", "ersetze": "Promise.resolve()" }], "tests": ["npx tsx tools/worker-frische-wache.test.ts"] },
+  { "name": "index l718 Uhr statt scheduledTime", "aenderungen": [{ "datei": "worker/src/index.ts", "zeile": 731, "suche": "frischeWache(env, now)", "ersetze": "frischeWache(env, new Date())" }], "tests": ["npx tsx tools/worker-frische-wache.test.ts"] }
 ]

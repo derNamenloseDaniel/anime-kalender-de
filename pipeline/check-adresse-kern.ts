@@ -2,7 +2,7 @@
  * Direkte Zusicherungen zu `shared/adresse-kern.ts`: Kern ohne Protokoll, Parameter und Schrägstrich; Amazon über die Kennung,
  * YouTube und Awin über ihren Parameter; Sammelseiten; Staffelmarke nur bei Netflix. Läuft in `check:logic`.
  */
-import { adressGleich, adressKern, istSammelKern, ohneStaffelMarke } from '../shared/adresse-kern.ts'
+import { adressGleich, adressKern, crunchyrollKern, istSammelKern, ohneStaffelMarke } from '../shared/adresse-kern.ts'
 
 let fehler = 0
 function pruefe(text: string, ist: unknown, soll: unknown) {
@@ -33,6 +33,13 @@ pruefe('Awin behält Produkt', adressKern('https://www.awin1.com/pclick.php?p=12
 pruefe('Amazon gleich trotz Pfadform', adressGleich('https://amazon.de/dp/B0ABCDEFGH', 'https://www.amazon.de/gp/video/detail/B0ABCDEFGH'), true)
 pruefe('zwei Videos sind ungleich', adressGleich('https://youtube.com/watch?v=a', 'https://youtube.com/watch?v=b'), false)
 pruefe('leer ist nie gleich', adressGleich(undefined, undefined), false)
+
+// crunchyrollKern
+pruefe('mit und ohne /de/ dieselbe Seite', crunchyrollKern('http://crunchyroll.com/de/haikyu/'), 'crunchyroll.com/haikyu')
+pruefe('ohne /de/ unverändert', crunchyrollKern('https://www.crunchyroll.com/haikyu'), 'crunchyroll.com/haikyu')
+pruefe('fremder Anbieter behält /de/', crunchyrollKern('https://animationdigitalnetwork.com/de/video/1'), 'animationdigitalnetwork.com/de/video/1')
+pruefe('/de/ weiter hinten bleibt', crunchyrollKern('https://crunchyroll.com/series/de/x'), 'crunchyroll.com/series/de/x')
+pruefe('leer', crunchyrollKern(undefined), '')
 
 // istSammelKern
 pruefe('nur Host', istSammelKern('crunchyroll.com'), true)

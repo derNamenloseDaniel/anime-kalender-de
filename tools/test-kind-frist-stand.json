@@ -82,7 +82,7 @@
   "tools/quellen-pr.test.mjs": 1,
   "tools/quittung-nach-commit-waechter.test.mjs": 1,
   "tools/quittung-umgehungen.test.mjs": 1,
-  "tools/rote-sammler-prs.test.mjs": 2,
+  "tools/rote-sammler-prs.test.mjs": 1,
   "tools/schwer.test.mjs": 4,
   "tools/skript-aufrufer-wache.test.mjs": 3,
   "tools/stand-prs-hook.test.mjs": 2,

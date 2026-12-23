@@ -14,3 +14,4 @@ Teile von `docs/wissen/datensatz.md` in der Reihenfolge der Quelle (ungefähr al
 - [Abo-Wege „deutsch“ ohne Beleg: 149 aufgeteilt (DD-30, 22.12.2026)](abo-deutsch-beleg-verknuepft-22-12-2026.md)
 - [Belegleiter der Folgenzahl: Cours-Aussage statt Pauschale (22.12.2026)](belegleiter-der-folgenzahl-cours-22-12-2026.md)
 - [Crunchyroll-Weg an der Serie eines anderen Titels (Steins;Gate, 23.12.2026)](crunchyroll-weg-an-der-serie-eines-anderen-titels-23-12-2026.md)
+- [Wege ohne Beleg an der Seite: anderswo, netflix-eigen (DD-30, 23.12.2026)](abo-wege-ohne-beleg-gekennzeichnet-23-12-2026.md)

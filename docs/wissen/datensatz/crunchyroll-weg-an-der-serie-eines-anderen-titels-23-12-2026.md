@@ -14,8 +14,8 @@
 | 11-2, 11-2-5 (`jwBefund`) | JustWatch-Angebote auf eine Folge eines anderen Titels fallen weg (3 am 23.12.2026) |
 | `entferneFremdeNachStaffeln` | passen mehrere Titel zu einer Staffel, entscheidet der genaue Name (Code Geass) |
 
-**Gemessen:** 144 gesuchte Kennungen: 22 fremd (21 gestrichen, „Fujiko Mines Lüge“ umgehängt), 19 Filme und Specials an der Serie statt an ihrer Filmreihe (umgehängt, der Film steht dort als Block mit deutschem Ton), 103 richtig.
+**Gemessen:** 144 gesuchte Kennungen: 22 fremd (21 gestrichen, „Fujiko Mines Lüge“ umgehängt), 19 Filme und Specials an der Serie statt an ihrer Filmreihe (umgehängt, der Film steht dort als Block mit deutschem Ton), 101 richtig, 2 nicht entscheidbar.
 
-**Nicht entscheidbar:** Filme und Specials an der Seite ihrer Reihe ohne eigenen Block (Ikki Tousen: Western Wolves, Sword Art Online: Extra Edition). Der Name passt zur Reihe, ob die Folge dort liegt, sagt der Katalog nicht. Sie bleiben stehen.
+**Nicht entscheidbar:** Filme und Specials an der Seite ihrer Reihe ohne eigenen Block, 23 Titel (Ikki Tousen: Western Wolves, Sword Art Online: Extra Edition). Der Name passt zur Reihe, ob die Folge dort liegt, sagt der Katalog nicht. Sie bleiben stehen.
 
 **Wächter:** `check-cr-fremde-serie.ts` (Regel und Aufrufer), `check-cr-fremde-serie-bestand.ts` (gebauter Bestand).

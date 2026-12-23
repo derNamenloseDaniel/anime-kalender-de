@@ -14,6 +14,7 @@ import { addDays } from '../../shared/time.ts'
 import { istKalenderTag } from './kalender-tag.ts'
 import { quellenName } from './meldungen.ts'
 import { reihenIndex, staffelKette, teilKette } from './disc-verschiebungen-staffel.ts'
+import { titelnamenKetten } from './disc-verschiebungen-titelname.ts'
 import { buyUrlNachVerschiebung, type DiscIndex } from './disc-ean.ts'
 import { veroeffentlichungstage } from './disc-anisearch-datum.ts'
 
@@ -175,9 +176,14 @@ export function verschiebungenAnwenden(
   const reihen = reihenIndex(titel.values())
   const discNamen = new Set(releases.filter((r) => r.releaseType === 'disc').map((r) => discSchluessel(r.name)))
   const geaendert: { name: string; von: string; nach: string }[] = []
-  releases.forEach((r, i) => {
+  const discs = releases.filter((r) => r.releaseType === 'disc')
+  const eigene = new Map(discs.map((r) => {
     const name = discSchluessel(r.name)
-    const kette = r.releaseType === 'disc' ? (nachName.get(name) ?? staffelKette(name, titel.get(r.titleId), nachName, reihen) ?? teilKette(name, nachName, discNamen)) : undefined
+    return [r, nachName.get(name) ?? staffelKette(name, titel.get(r.titleId), nachName, reihen) ?? teilKette(name, nachName, discNamen)]
+  }))
+  const ueberTitel = titelnamenKetten(discs, titel, nachName, new Set(discs.filter((r) => eigene.get(r))), discSchluessel)
+  releases.forEach((r, i) => {
+    const kette = eigene.get(r) ?? ueberTitel.get(r)
     const von = r.schedule.firstEpisodeDate
     if (!kette || !von) return
     const nach = kette.at(-1)!.neu

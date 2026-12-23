@@ -1251,5 +1251,6 @@ pipeline/check-gesehen-abgleich.ts
 pipeline/check-gesehen-verdrahtung.ts
 pipeline/check-gesehen-feld.ts
 pipeline/check-cours-hinweis.ts
+pipeline/check-widerspruch-marken.ts
 pipeline/check-cr-fremde-serie.ts
 pipeline/check-cr-folge-staffel.ts

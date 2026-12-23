@@ -4,7 +4,8 @@
  */
 import { faelligeTermine, faelligeTitel, FAELLIG_JE_LAUF } from './lib/faellige-termine.ts'
 import { warteschlange } from './lib/jw-schlange.ts'
-import { mitFaelligen, primeKennung } from '../tools/prime-faellig.mjs'
+import { addDays } from '../shared/time.ts'
+import { mitFaelligen, primeKennung, UNGEMESSEN_TAGE, type PrimeMessung } from '../tools/prime-faellig.mjs'
 import type { Release, ReleaseEvent, Title } from '../shared/types.ts'
 
 let verletzt = 0
@@ -56,6 +57,54 @@ console.log('\nPrüfliste der Erweiterung:')
   const doppelt = mitFaelligen({}, [ev('ohne', '2026-12-22'), ev('ohne', '2026-12-21'), ev('neu', '2026-12-20'), ev('neu2', '2026-12-19')], [...releases, { slug: 'neu2', platformUrl: gti } as Release], HEUTE)
   pruefe('je Release einmal gezählt', doppelt.ohneSeite === 1, doppelt.ohneSeite)
   pruefe('gleiche Titelseite: der jüngste Termin gewinnt', doppelt.liste['amzn1.dv.gti.abc-123']?.faellig === '2026-12-20', doppelt.liste)
+}
+
+console.log('\nNie gemessener Prime-Start (DRAMAtical Murder, 23.12.2026):')
+{
+  const seite = (n: number) => `https://watch.amazon.de/detail?gti=amzn1.dv.gti.aaaa-${n}`
+  const start = (id: number, tag: string, o: Partial<Release> = {}): Release =>
+    ({ slug: `auto-${id}-primevideo`, titleId: id, name: `Titel ${id}`, platform: 'primevideo', releaseType: 'batch', schedule: { firstEpisodeDate: tag, episodeCount: 12 }, platformUrl: seite(id), ...o }) as Release
+  const auf = (r: Release, belege: PrimeMessung[] = [], events: ReleaseEvent[] = []) => mitFaelligen({}, events, [start(8, '2026-12-01', { platform: 'netflix' }), r, start(9, '2027-01-01')], HEUTE, belege).liste
+  const drauf = (name: string, r: Release, belege: PrimeMessung[] = []) => pruefe(`auf der Liste: ${name}`, Object.keys(auf(r, belege)).join() === `amzn1.dv.gti.aaaa-${r.titleId}`, auf(r, belege))
+  const nicht = (name: string, r: Release, belege: PrimeMessung[] = [], events: ReleaseEvent[] = []) => pruefe(`nicht auf der Liste: ${name}`, Object.keys(auf(r, belege, events)).length === 0, auf(r, belege, events))
+  const beleg = (checkedAt: string, o: Partial<PrimeMessung> = {}): PrimeMessung => ({ anilistId: 1, platform: 'primevideo', checkedAt, dub: false, ...o })
+  const dm = start(1, '2026-12-21')
+  drauf('Termin ohne „≈“, nie gemessen', dm)
+  drauf('vor dem Start gemessen, ohne Ja', dm, [beleg('2026-12-20')])
+  drauf('nur ein anderer Titel gemessen', dm, [beleg('2026-12-22', { anilistId: 2, dub: true })])
+  drauf('nur ein anderer Anbieter gemessen', dm, [beleg('2026-12-22', { platform: 'netflix', dub: true })])
+  drauf('Start heute', start(1, HEUTE))
+  drauf('Start am Rand des Fensters', start(1, addDays(HEUTE, -UNGEMESSEN_TAGE)))
+  nicht('Start vor dem Fenster', start(1, addDays(HEUTE, -UNGEMESSEN_TAGE - 1)))
+  nicht('Start morgen', start(1, '2026-12-24'))
+  nicht('vor dem Start mit Ja gemessen', dm, [beleg('2026-12-20', { dub: true })])
+  nicht('vor dem Start am Kanal mit Ja gemessen', dm, [beleg('2026-12-20', { dub: undefined, kanalMessung: 'ja' })])
+  nicht('am Starttag gemessen, auch mit Nein', dm, [beleg('2026-12-21')])
+  nicht('mehrere Messungen, die jüngste zählt', dm, [beleg('2026-12-22'), beleg('2026-12-01')])
+  nicht('widerlegt', start(1, '2026-12-21', { widerlegt: {} as never }))
+  nicht('nur mit Untertiteln angekündigt', start(1, '2026-12-21', { sprache: 'omu' }))
+  nicht('Disc', start(1, '2026-12-21', { releaseType: 'disc' }))
+  const etwa = { firstEpisodeDate: '2026-12-01', episodeCount: 12, estimated: true }
+  drauf('noch „≈“ nach drei Wochen, altes Ja', start(1, '2026-12-01', { schedule: etwa }), [beleg('2026-11-20', { dub: true })])
+  nicht('noch „≈“, seit dem Start gemessen', start(1, '2026-12-01', { schedule: etwa }), [beleg('2026-12-02')])
+  nicht('Wochenserie mit „≈“ und altem Ja (Folgen kommen einzeln)', start(1, '2026-12-01', { releaseType: 'weekly', schedule: etwa }), [beleg('2026-11-20', { dub: true })])
+  const faellig = [ev('auto-1-primevideo', '2026-12-21')]
+  nicht('fällig mit „≈“, seit dem Termin gemeldet', dm, [beleg('2026-12-22')], faellig)
+  pruefe('fällig und nie gemessen: ein Eintrag mit Titel, Folgenzahl und Grund', JSON.stringify(auf(dm)['amzn1.dv.gti.aaaa-1']) === JSON.stringify({ titel: 'Titel 1', url: seite(1), erneut: 'Seit 21.12. als deutsch gemeldet, Ton nie an der Seite geprüft. Bitte melden', faellig: '2026-12-21', eintraege: [{ id: 1, name: 'Titel 1', folgen: 12, offen: true }] }), auf(dm))
+  const zwei = mitFaelligen({}, [ev('auto-1-primevideo', '2026-12-10')], [start(1, '2026-12-10'), start(2, '2026-12-22')], HEUTE).liste
+  pruefe('beide Arten gemischt: jüngste zuerst', Object.keys(zwei).join() === 'amzn1.dv.gti.aaaa-2,amzn1.dv.gti.aaaa-1', zwei)
+}
+
+console.log('\nVerdachtsfall ohne Stream:')
+{
+  const url = 'https://watch.amazon.de/detail?gti=amzn1.dv.gti.bbbb-1'
+  const r = (id: number, o: Partial<Release> = {}): Release => ({ slug: `r${id}`, titleId: id, name: `Titel ${id}`, platform: 'primevideo', releaseType: 'batch', schedule: { firstEpisodeDate: '2026-12-21', episodeCount: 12 }, platformUrl: url, widerlegt: {} as never, ...o }) as Release
+  const verdacht = new Map([[1, { erneut: 'Bitte bestätigen' }]])
+  const lauf = (releases: Release[], offen = {}) => mitFaelligen(offen, [], releases, HEUTE, [{ anilistId: 1, platform: 'primevideo', checkedAt: '2026-12-23', dub: false }], verdacht).liste
+  const da = lauf([r(2, { platformUrl: 'https://www.amazon.de/dp/B0BBBBBBB2' }), r(1), r(3, { platformUrl: 'https://www.amazon.de/dp/B0BBBBBBB3' })])
+  pruefe('steht mit Seite und Grund auf der Liste, auch gemessen und widerlegt; andere Titel nicht', JSON.stringify(da) === JSON.stringify({ 'amzn1.dv.gti.bbbb-1': { erneut: 'Bitte bestätigen', titel: 'Titel 1', url, eintraege: [{ id: 1, name: 'Titel 1', folgen: 12, offen: true }] } }), da)
+  pruefe('ein vorhandener Auftrag bleibt', lauf([r(1)], { 'amzn1.dv.gti.bbbb-1': { titel: 'schon da' } })['amzn1.dv.gti.bbbb-1']?.titel === 'schon da')
+  pruefe('anderer Anbieter oder ohne Seite: nichts', Object.keys(lauf([r(1, { platform: 'netflix' }), r(1, { platformUrl: undefined })])).length === 0)
 }
 
 console.log(verletzt ? `\n${verletzt} Zusicherung(en) verletzt.` : '\nAlle Zusicherungen halten.')

@@ -9,4 +9,13 @@ export interface PrimeAuftrag {
 }
 
 export function primeKennung(url: string): string | undefined
-export function mitFaelligen(offen: Record<string, PrimeAuftrag>, events: readonly ReleaseEvent[], releases: readonly Release[], heute: string): { liste: Record<string, PrimeAuftrag>; ohneSeite: number }
+export interface PrimeMessung {
+  anilistId: number
+  platform: string
+  dub?: boolean
+  kanalMessung?: string
+  checkedAt?: string
+}
+
+export const UNGEMESSEN_TAGE: number
+export function mitFaelligen(offen: Record<string, PrimeAuftrag>, events: readonly ReleaseEvent[], releases: readonly Release[], heute: string, belege?: readonly PrimeMessung[], verdacht?: ReadonlyMap<number, Partial<PrimeAuftrag>>): { liste: Record<string, PrimeAuftrag>; ohneSeite: number }

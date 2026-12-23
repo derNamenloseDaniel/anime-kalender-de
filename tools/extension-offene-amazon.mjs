@@ -689,7 +689,8 @@ const liesData = (pfad) => {
   const datei = resolve(wurzel, 'public/data', pfad)
   return existsSync(datei) ? JSON.parse(readFileSync(datei, 'utf8')) : []
 }
-const { liste: offenMitFaelligen, ohneSeite } = mitFaelligen(offen, liesData('events.json'), liesData('releases.json'), todayIso())
+const verdachtFelder = new Map([...verdaechtig].map(([id, fall]) => [id, verdachtsFelder(fall)]))
+const { liste: offenMitFaelligen, ohneSeite } = mitFaelligen(offen, liesData('events.json'), liesData('releases.json'), todayIso(), yaml.load(belege) ?? [], verdachtFelder)
 if (ohneSeite) console.log(`  ${ohneSeite} fällige(r) Prime-Termin(e) ohne Titelseite, nicht auf der Liste`)
 offen = offenMitFaelligen
 

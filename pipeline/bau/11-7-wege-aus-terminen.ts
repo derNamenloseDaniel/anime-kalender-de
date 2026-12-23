@@ -97,6 +97,12 @@ function tonAusBeleg(beleg: Pick<DubCheck, 'dub' | 'dubRanges'> | undefined): Pi
   return { dub: true, ...(bereiche?.length ? { dubRanges: bereiche } : {}) }
 }
 
+/** Der Handbeleg geht vor; ohne sein Ja entscheidet ADNs Folgenliste, sonst bleibt der Ton offen. */
+function wegTon(r: Release, beleg: Parameters<typeof tonAusBeleg>[0]): ReturnType<typeof tonAusBeleg> {
+  const ton = tonAusBeleg(beleg)
+  return ton.dub ? ton : (adnTon(r) ?? ton)
+}
+
 /**
  * **Wer einen sicheren Kalendertermin bei einem Anbieter hat, hat dort einen Weg** (11.10.2026).
  *
@@ -140,7 +146,7 @@ export function ergaenzeWegeAusTerminen({ titles, releases, istTot, verweiseEntf
       handNein.add(schluessel)
       continue
     }
-    const weg: StreamLink = { platform: r.platform, url, ...(beleg?.dub === true ? tonAusBeleg(beleg) : (adnTon(r) ?? tonAusBeleg(beleg))), zugang: wegZugang(r.platform, url) }
+    const weg: StreamLink = { platform: r.platform, url, ...wegTon(r, beleg), zugang: wegZugang(r.platform, url) }
     if (r.kanal) weg.kanal = r.kanal
     neu.set(schluessel, { titel, weg })
     termine.set(schluessel, r.platformUrl)

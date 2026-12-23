@@ -19,23 +19,25 @@ import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
 export const MARKE = 'QUARANTAENE '
+/** Zeile je Titel, den der Bestandsbau nach dem Merge zurückstellen würde (`tools/pr-bestand-vergleich.mjs`); Leser: `tools/sammel-zurueckhalten.mjs`. */
+export const WAHL = 'QUARANTAENE-WAHL '
 /** Mehr betroffene Titel sind eher ein Fehler im Bau als in den Daten einzelner Titel. */
 export const OBERGRENZE = 3
 
-/** Die Zeile, die eine Prüfung je betroffenem Titel druckt. */
-export function markenZeile(titleId, pruefung, grund) {
-  return MARKE + JSON.stringify({ titleId, pruefung, grund })
+/** Die Zeile, die eine Prüfung je betroffenem Titel druckt; `kennzeichen` (`tools/quarantaene-kennzeichen.mjs`) braucht nur, wer Quell-Einträge zuordnet. */
+export function markenZeile(titleId, pruefung, grund, kennzeichen) {
+  return MARKE + JSON.stringify({ titleId, pruefung, grund, ...kennzeichen })
 }
 
 /** Alle gültigen Marken eines Prüfprotokolls; eine unlesbare Marke zählt nicht (dann fehlt die Kennung, und es bleibt bei der Sperre). */
-export function liesMarken(text) {
+export function liesMarken(text, vorsatz = MARKE) {
   const marken = []
   for (const zeile of text.split('\n')) {
     const rest = zeile.trimStart()
-    if (!rest.startsWith(MARKE)) continue
+    if (!rest.startsWith(vorsatz)) continue
     try {
-      const m = JSON.parse(rest.slice(MARKE.length))
-      if (Number.isInteger(m.titleId)) marken.push({ titleId: m.titleId, pruefung: String(m.pruefung), grund: String(m.grund) })
+      const m = JSON.parse(rest.slice(vorsatz.length))
+      if (Number.isInteger(m.titleId)) marken.push({ titleId: m.titleId, pruefung: String(m.pruefung), grund: String(m.grund), ...(m.adressen ? { adressen: m.adressen, namen: m.namen ?? [] } : {}) })
     } catch {
       continue
     }

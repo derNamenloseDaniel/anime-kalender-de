@@ -25,7 +25,7 @@ import { logJobs } from './zug-trocken.mjs'
 import { leseZugAktiv } from './zug-aktiv.mjs'
 import { FAHRT_MERGE, TAGES_GRENZE, ausnahmenZeile, fahrtenHeute, holeBotStand, nachzug } from './zug-abfahrt.mjs'
 import { AUSNAHME_LABEL } from './zug-tor.mjs'
-import { loeseMergeKonflikt } from './zug-bau-dateien.mjs'
+import { loeseMergeKonflikt, nenne } from './zug-bau-dateien.mjs'
 import { HALT_ZWEIG, aktualisiereHalt, liesHalt, loeseHalt, nimmAusDemZug, probeNoetig, ruecknahmeText, setzeHalt } from './zug-halt.mjs'
 import { zugHerkunft, zugPrVonCommit } from './zug-herkunft.mjs'
 import { FAHRT_ZWEIG, KETTE_NAME, PROBE_ZWEIG, datenbilanzMeldung, ersteProbeRot, probeNachricht, probeNummer, rotePruefungen, rotReaktion, basisGrenzen, basisRef, bauUndDeployBefehle, fahrtLog, fahrtSchritt, fahrtWeg, ffEntscheidung, ketteArt, ratschenZustand, revertPlan, schuldsuche, zugEintraege, zugStandGeprueft } from './zug.mjs'
@@ -134,7 +134,7 @@ export function start(ctx) {
     return 1
   }
   melde(`Fahrt ${fahrt.kopf.slice(0, 9)}: Zug ${fahrt.zugVorher.slice(0, 9)} plus main`)
-  if (fahrt.botDateien?.length) melde(`Bot-Datei(en) vom Stand main übernommen: ${fahrt.botDateien.join(', ')}`)
+  if (fahrt.botDateien?.length) melde(`Bot-Datei(en) vom Stand main übernommen: ${nenne(fahrt.botDateien)}`)
   const heute = fahrtenHeute(git, jetzt)
   melde(`Fahrten heute (Berliner Tag): ${heute} von ${TAGES_GRENZE}`)
   melde(ausnahmenZeile(gh, jetzt, AUSNAHME_LABEL))
@@ -267,7 +267,8 @@ function schiebeMain({ git, trocken, schieben }, zugKopf, schritt) {
 /** main ist weitergelaufen: Bot-Stand nachholen (tools/zug-abfahrt.mjs); geholt → 'geschoben', sonst bleibt 'main-holen' mit Grund. */
 function holeBotStandIn(git, zugKopf, schritt) {
   const r = holeBotStand(git, zugKopf)
-  if (r.art === 'geholt') return Object.assign(schritt, { art: 'geschoben', grund: `main steht auf ${r.kopf.slice(0, 9)} (geprüfter Zug-Kopf plus Bot-Stand), Bau und Deploy werden gestartet` })
+  const geloest = r.botDateien?.length ? `; Konflikt gelöst, vom Stand main übernommen: ${nenne(r.botDateien)}` : ''
+  if (r.art === 'geholt') return Object.assign(schritt, { art: 'geschoben', grund: `main steht auf ${r.kopf.slice(0, 9)} (geprüfter Zug-Kopf plus Bot-Stand), Bau und Deploy werden gestartet${geloest}` })
   return Object.assign(schritt, { grund: `${schritt.grund}; keine Fahrt: ${r.grund}` })
 }
 

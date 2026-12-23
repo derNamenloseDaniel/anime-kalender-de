@@ -11,8 +11,29 @@ import { istBotDatei } from './pr-nachrechnen-bot-pfade.mjs'
  */
 export const ZUG_BOT_DATEIEN = ['daniel-zum-abarbeiten/00-wache.md', 'data/meldungen-an-claude.jsonl']
 
+/**
+ * Ausgaben des Bestandsbaus unter `public/data/`, die nur `pipeline/bau/` (samt den Bibliotheken, die nur er ruft) schreibt: nie von Hand, bei Konflikt beim
+ * Holen von main gewinnt main, der nächste Bau erzeugt sie neu (Zug-Halt 23.12., Lauf 51247002620: `datenbank-kopf.json`). Ein Eintrag ohne Endung ist
+ * ein Ordner. Nicht dabei, weil ein anderer Schreiber sie erzeugt: `voices/` (fetch-voices, fetch-ann-voices), `pruefstand.json` (tools/pruefstand.mjs),
+ * `prime-suche.json` (tools/extension-offene-amazon.mjs), `pruefliste-stand.json`, `blocker.json`. Eine neue Ausgabe bleibt bis zum Eintrag hier ein Konflikt (sichere Seite).
+ */
+export const BAU_DATEIEN = [
+  'aktionen.json', 'cartoons.json', 'datenbank-kacheln.json', 'datenbank-kopf.json', 'disc', 'eingabe-stand.json', 'empfehlung.json', 'events.json', 'feeds',
+  'folgen', 'franchises.json', 'kino-zuletzt.json', 'meldungen.json', 'meta.json', 'neu-mit-synchro.json', 'news.json', 'ohne-synchro-namen.json',
+  'ohne-synchro.json', 'ohne-weg.json', 'patchnotes.json', 'reihen.json', 'releases.json', 'saison-ausblick.json', 'saison-kopf.json', 'saison.json', 'sprecher',
+  'sprecher.json', 'synonyme.json', 'synopses', 'titles-core.json', 'titles.json', 'woche-kacheln.json', 'woche.json', 'worker-termine.json',
+].map((name) => `public/data/${name}`)
+
+const istBauDatei = (datei) => BAU_DATEIEN.some((p) => datei === p || (!p.endsWith('.json') && datei.startsWith(`${p}/`)))
+
 /** Zählt die Datei bei einem Konflikt als „main gewinnt“? */
-export const mainGewinnt = (datei) => ZUG_BOT_DATEIEN.includes(datei) || istBotDatei(datei)
+export const mainGewinnt = (datei) => ZUG_BOT_DATEIEN.includes(datei) || istBauDatei(datei) || istBotDatei(datei)
+
+const NENNEN_HOECHSTENS = 20
+
+/** Dateiliste für die Log-Zeile; gekürzt, weil die Zeile auch als PR-Kommentar geht und ein Bau Hunderte Dateien ändern kann. */
+export const nenne = (dateien) =>
+  dateien.length <= NENNEN_HOECHSTENS ? dateien.join(', ') : `${dateien.slice(0, NENNEN_HOECHSTENS).join(', ')} und ${dateien.length - NENNEN_HOECHSTENS} weitere`
 
 /** Gibt es das Objekt? `git` wirft bei Exit ≠ 0. */
 const gibtEs = (git, objekt) => {

@@ -2,11 +2,12 @@
  * Tests für tools/zug-abfahrt.mjs und die Abfahrt in tools/zug-fahrt.mjs (Tagesgrenze, Bot-Stand nachholen, Nachzug, `urteil --auto`):
  * echtes git in Wegwerf-Repos unter os.tmpdir, gh als Attrappe. Erwartete Werte stehen fest hier. Aufruf: node tools/zug-abfahrt.test.mjs
  */
-import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { ausnahmenZeile, fahrtenHeute, fremdeCommits, holeBotStand, istBotPfad, nachzug } from './zug-abfahrt.mjs'
-import { gitIn, main, start, urteil } from './zug-fahrt.mjs'
+import { bereiteFahrt, gitIn, main, start, urteil } from './zug-fahrt.mjs'
+import { BAU_DATEIEN, mainGewinnt, nenne } from './zug-bau-dateien.mjs'
 
 const fehler = []
 const pruefe = (name, ok, info) => {
@@ -50,7 +51,7 @@ function welt() {
     schreibe(datei, inhalt, text, autor)
     git(['push', '-q', 'origin', 'main'])
   }
-  return { git, schreibe, gitOrigin, ref, aufMain, ordner }
+  return { git, schreibe, gitOrigin, ref, aufMain, ordner, klon }
 }
 /** Welt mit gestarteter Fahrt; `kopf` ist der Kopf von zug-fahrt. */
 function weltMitFahrt() {
@@ -294,8 +295,82 @@ console.log('Nachzug: main in den Zug')
   pruefe('Konflikt beim Nachzug → ALARM-Zeile, Merge abgebrochen', r.alarm && /^ALARM Nachzug: Konflikt/.test(r.zeile) && w.git(['status', '--porcelain']).trim() === '', r)
 }
 
-console.log('urteil --auto: der Schalter auf main entscheidet die Abfahrt')
 const schalterAn = (w) => w.aufMain('tools/zug-aktiv.json', '{ "aktiv": true }\n', 'Schalter an', 'Daniel')
+console.log('Erzeugte Dateien im Konflikt: main gewinnt (Zug-Halt 23.12., datenbank-kopf.json)')
+const KOPF = 'public/data/datenbank-kopf.json'
+const FEED = 'public/data/feeds/all.ics'
+/** Beide Seiten ändern `dateien` verschieden: Basis auf main und zug, dann zug ('zug'); main ('main') erst mit `aufMain` (jetzt = sofort). */
+function weltKonflikt(dateien, { jetzt = true } = {}) {
+  const w = welt()
+  for (const d of dateien) w.aufMain(d, 'basis\n', `Basis ${d}`)
+  w.git(['checkout', '-q', 'zug'])
+  w.git(['merge', '-q', '--no-edit', 'main'])
+  for (const d of dateien) w.schreibe(d, 'zug\n', `feat: ${d} (#101)`)
+  w.git(['push', '-q', 'origin', 'zug'])
+  w.git(['checkout', '-q', 'main'])
+  const aendereMain = () => dateien.forEach((d) => w.aufMain(d, 'main\n', `chore(data): ${d}`))
+  if (jetzt) aendereMain()
+  return { ...w, aendereMain, inhalt: (ref, d) => w.gitOrigin(['show', `${ref}:${d}`]) }
+}
+const sauber = (w) => w.git(['status', '--porcelain']).trim() === '' && !existsSync(path.resolve(w.klon, '.git/MERGE_HEAD'))
+{
+  const w = weltKonflikt([KOPF, FEED])
+  const r = nachzug(w.git)
+  pruefe('Nachzug: Konflikt nur in Kopfdatei und Feed → kein Alarm, beide mit Stand main auf zug', !r.alarm && w.inhalt('zug', KOPF) === 'main\n' && w.inhalt('zug', FEED) === 'main\n', r)
+  pruefe('Nachzug: Zeile nennt die gelösten Dateien', r.zeile.endsWith(`(main hineingemergt); Konflikt gelöst, vom Stand main übernommen: ${KOPF}, ${FEED}`), r.zeile)
+  pruefe('Nachzug: Merge-Betreff bleibt, zwei Eltern', w.gitOrigin(['log', '-1', '--format=%s', 'zug']).trim() === 'Nachzug: main in den Zug' && w.gitOrigin(['rev-list', '--parents', '-n', '1', 'zug']).trim().split(' ').length === 3)
+}
+for (const [name, fremd] of [['Code-Datei', 'web/src/q.ts'], ['Tonspur-Datei (schreibt fetch-voices, nicht der Bau)', 'public/data/voices/1.json'], ['Prüfstand', 'public/data/pruefstand.json']]) {
+  const w = weltKonflikt([KOPF, fremd])
+  const zugVorher = w.ref('refs/heads/zug')
+  const r = nachzug(w.git)
+  pruefe(`Nachzug: ${name} neben Kopfdatei → ALARM, nur ${fremd} genannt, zug unverändert, Merge abgebrochen`, r.alarm && r.zeile.includes(`(${fremd}), der Zug hält an`) && w.ref('refs/heads/zug') === zugVorher && sauber(w), r)
+}
+{
+  const w = weltKonflikt([KOPF, FEED])
+  const f = bereiteFahrt(w.git)
+  pruefe('Fahrt: Konflikt nur in erzeugten Dateien → bereit, beide Stand main, genannt', f.art === 'bereit' && f.botDateien.join() === `${KOPF},${FEED}` && w.git(['show', `HEAD:${KOPF}`]) === 'main\n', f)
+}
+{
+  const w = weltKonflikt([KOPF, FEED], { jetzt: false })
+  start({ gh: ghAttrappe().gh, git: w.git, melde: () => {}, trocken: false, jetzt: new Date('2026-12-01T10:00:00Z') })
+  const kopf = w.ref('refs/heads/zug-fahrt')
+  w.aendereMain()
+  const r = holeBotStand(w.git, kopf)
+  pruefe('Bot-Stand: main änderte die Kopfdatei während der Kette → geholt, Stand main, Dateien genannt', r.art === 'geholt' && w.inhalt('main', KOPF) === 'main\n' && w.inhalt('main', FEED) === 'main\n' && r.botDateien.join() === `${KOPF},${FEED}`, r)
+  pruefe('Bot-Stand: Merge-Betreff und erster Elternteil wie ohne Konflikt', w.gitOrigin(['log', '-1', '--format=%s', 'main']).trim() === 'Merge: geprüfter Zug-Kopf plus Bot-Stand von main' && w.gitOrigin(['rev-parse', 'main^1']).trim() === kopf)
+}
+{
+  const PRUEFSTAND = 'public/data/pruefstand.json'
+  const w = weltKonflikt([KOPF, PRUEFSTAND], { jetzt: false })
+  start({ gh: ghAttrappe().gh, git: w.git, melde: () => {}, trocken: false, jetzt: new Date('2026-12-01T10:00:00Z') })
+  const kopf = w.ref('refs/heads/zug-fahrt')
+  w.aendereMain()
+  const vorher = w.ref('refs/heads/main')
+  const r = holeBotStand(w.git, kopf)
+  pruefe('Bot-Stand: nicht erzeugte Datei im Konflikt → nein, nur sie genannt, main unverändert, Merge abgebrochen', r.art === 'nein' && r.grund === `Konflikt mit dem Bot-Stand in: ${PRUEFSTAND}` && w.ref('refs/heads/main') === vorher && sauber(w), r)
+}
+{
+  const w = weltKonflikt([KOPF, FEED], { jetzt: false })
+  schalterAn(w)
+  start({ gh: ghAttrappe().gh, git: w.git, melde: () => {}, trocken: false, jetzt: new Date('2026-12-01T10:00:00Z') })
+  const kopf = w.ref('refs/heads/zug-fahrt')
+  w.aendereMain()
+  const zeilen = []
+  const exit = main(['urteil', '--zweig', 'zug-fahrt', '--lauf', '9', '--auto'], { gh: ghAttrappe({ kopf }).gh, git: w.git, melde: (z) => zeilen.push(z) })
+  pruefe('urteil: die Log-Zeile der Fahrt nennt die gelösten Dateien', exit === 0 && zeilen.some((z) => z.includes(`Bau und Deploy werden gestartet; Konflikt gelöst, vom Stand main übernommen: ${KOPF}, ${FEED}`)), zeilen)
+}
+{
+  const ja = [...BAU_DATEIEN.filter((d) => d.endsWith('.json')), 'public/data/feeds/all.ics', 'public/data/folgen/1.json', 'public/data/disc/2.json', 'public/data/synopses/3.json', 'public/data/sprecher/4.json']
+  const nein = ['public/data/voices/1.json', 'public/data/voices/2.json', 'public/data/pruefstand.json', 'public/data/prime-suche.json', 'public/data/pruefliste-stand.json', 'public/data/blocker.json', 'data/curated/a.yaml', 'web/src/x.ts', 'public/data/titles.json.bak', 'public/data/feedsx/a.ics', 'public/data/sprecher.jsonx', 'x/public/data/meta.json', 'public/data/meta.json/x']
+  pruefe('erzeugte Dateien: main gewinnt', ja.filter((d) => !mainGewinnt(d)).length === 0, ja.filter((d) => !mainGewinnt(d)))
+  pruefe('andere Schreiber, Handpflege, ähnliche Namen: main gewinnt nicht', nein.filter(mainGewinnt).length === 0, nein.filter(mainGewinnt))
+  const namen = Array.from({ length: 22 }, (_, i) => `d${i + 1}`)
+  pruefe('Log-Liste: bis 20 vollständig', nenne(namen.slice(0, 20)) === namen.slice(0, 20).join(', '))
+  pruefe('Log-Liste: ab 21 gekürzt mit Rest', nenne(namen) === `${namen.slice(0, 20).join(', ')} und 2 weitere`, nenne(namen))
+}
+
+console.log('urteil --auto: der Schalter auf main entscheidet die Abfahrt')
 {
   const w = welt()
   schalterAn(w)

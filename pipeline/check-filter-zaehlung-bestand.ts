@@ -1,7 +1,7 @@
 /**
  * Rückrechnung der Chip-Zahlen am Bestand (`public/data`, Filterkonzept S5, 23.11.2026): Jede Zahl des Filterfensters muss der Trefferzahl entsprechen,
- * die `filterTitles` mit genau diesem einen Filter liefert (ungruppiert: Titel, gruppiert: Karten wie `groupByFranchise`). Pflichtfall: `auto-544-disc` hat
- * Plattform disc und Art movie — die Art-Zahl „Disc" zählt ihn mit, wie der Filter (`istDiscWeg`). Liest `public/data`.
+ * die `filterTitles` mit genau diesem einen Filter liefert (ungruppiert: Titel, gruppiert: Karten wie `groupByFranchise`). Pflichtfall: ein Termin mit
+ * Plattform disc und Art movie zählt in der Art-Zahl „Disc" mit, wie im Filter (`istDiscWeg`), als Kunstfall. Liest `public/data`.
  * Mutationsprobe: Status-Chips, „kostenlos" oder `istDiscWeg` aus der Zählung nehmen macht die Zeilen rot.
  */
 import { readFileSync } from 'node:fs'
@@ -83,11 +83,34 @@ console.log('\nDisc-Zahl unabhängig von der Weg-Logik, direkt aus den Releases 
   pruefe('Filter „Art Disc" trifft genau diese Titel', abweichend.length === 0, abweichend.slice(0, 10))
 }
 
-console.log('\nPflichtfall: Disc-Plattform mit Art movie')
-/* Nur Beleg: Verschwindet der Titel aus dem Bestand, fällt der Fall weg, der Lauf bleibt grün (kein Titelurteil). */
-if (titel.some((t) => t.id === 544)) {
-  pruefe('Titel 544 (auto-544-disc): der Filter „Art Disc" lässt ihn durch', filterTitles(titel, data, { ...EMPTY_FILTERS, releaseTypes: ['disc'] }, heute, new Set()).some((t) => t.id === 544))
-} else console.log('  Titel 544 nicht mehr im Bestand, Pflichtfall entfällt')
+console.log('\nPflichtfall: Disc-Weg neben einer anderen Art, und Disc-Plattform mit Art movie')
+/*
+  Nicht an einem Titel festgemacht (23.12.2026: vorher 544 — fiel sein automatischer Disc-Termin weg, blieb der Titel und der Lauf wurde rot):
+  Am Bestand jeder Titel mit Disc-Termin und zugleich einem anderen Termin, dazu erfundene Titel für die Form „Plattform disc, Art movie".
+*/
+{
+  const artDisc = (liste: Title[], rs: Map<number, Release[]>) => new Set(filterTitles(liste, { releasesByTitle: rs } as never, { ...EMPTY_FILTERS, releaseTypes: ['disc'] }, heute, new Set()).map((t) => t.id))
+  const istDisc = (r: Release) => r.platform === 'disc' || r.releaseType === 'disc'
+  const gemischt = titel.filter((t) => {
+    const rs = releasesByTitle.get(t.id) ?? []
+    return rs.some(istDisc) && rs.some((r) => !istDisc(r))
+  })
+  if (!gemischt.length) console.log('  ⚠ WARNUNG Filter „Art Disc": kein Titel mit Disc-Termin und anderem Termin im Bestand, nur der Kunstfall hat geprüft')
+  const imFilter = artDisc(titel, releasesByTitle)
+  const fehlt = gemischt.filter((t) => !imFilter.has(t.id)).map((t) => t.id)
+  for (const id of fehlt) melde(id, 'filter-zaehlung', 'Disc-Termin, aber nicht im Filter „Art Disc"')
+  pruefe(`der Filter „Art Disc" lässt jeden Titel mit gemischten Terminen durch (${gemischt.length})`, fehlt.length === 0, fehlt.slice(0, 10))
+
+  const kunstTitel = [900001, 900002, 900003].map((id) => ({ id, titleDe: `Kunst ${id}`, streams: [], watchLinks: [], genres: [] }) as unknown as Title)
+  const termin = (titleId: number, platform: string, releaseType: string) => ({ slug: `kunst-${titleId}-${platform}`, titleId, platform, releaseType, name: 'Kunst', year: 2020, schedule: { firstEpisodeDate: '2020-01-01' } }) as unknown as Release
+  const kunstReleases = new Map([
+    [900001, [termin(900001, 'disc', 'movie')]],
+    [900002, [termin(900002, 'kino', 'movie')]],
+    [900003, [termin(900003, 'kino', 'movie'), termin(900003, 'disc', 'movie')]],
+  ])
+  const durch = [...artDisc(kunstTitel, kunstReleases)].sort()
+  pruefe('Kunstfall: Plattform disc mit Art movie zählt als Disc, Kino allein nicht', durch.join() === '900001,900003', durch)
+}
 
 if (verletzt) {
   console.error(`\n${verletzt} Zusicherung(en) verletzt.`)

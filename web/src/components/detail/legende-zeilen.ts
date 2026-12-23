@@ -8,7 +8,8 @@ import type { Translate } from '../../lib/i18n.tsx'
 import { istToggo } from './pillen.tsx'
 import { legendeFuer, statusArt, type DubStatusArt } from './pille.tsx'
 import { pillenSchluessel } from './wege-sortieren.ts'
-import { seitDatumVon } from './chips-regeln.ts'
+import { seitDatumVon, seitenKern } from './chips-regeln.ts'
+import { anbieterDesShops } from './pille-name.ts'
 import type { Gruppe } from './stream-pillen.ts'
 import type { sortiereNachZugang } from './wege-sortieren.ts'
 
@@ -63,15 +64,21 @@ export function streamWegStatus(g: Kaufweg, title: Title): DubStatusArt {
 /**
  * Die Gruppe jeder Stream-Zeile: nach Zugang (kostenlos, Abo, Kauf), außer ohne Sprachbeleg — diese Zeilen stehen
  * gesammelt unter „Weitere Anbieter“, damit die Überschrift „Auf Deutsch …“ nur über belegten Zeilen steht (Daniel, 11.10.2026).
+ * Ein Anbieter wird nicht aufgeteilt (Daniel, 23.12.2026, DRAMAtical Murder): Steht er schon im Abo, stehen seine offenen Abo-Wege dabei und tragen
+ * „Sprache offen“ selbst; ein Kauf-Weg auf derselben Seite wie ein Abo-Weg ebenso.
  */
-export function zeilenGruppen(sortiert: Wege, title: Title, releases: Release[]): (readonly [string, Gruppe])[] {
-  return sortiert.flatMap(({ art, plattformen, streamWege }) => {
+export function zeilenGruppen(sortiert: Wege, title: Title, releases: Release[], termine: Release[] = []): (readonly [string, Gruppe])[] {
+  const zeilen = sortiert.flatMap(({ art, plattformen, streamWege }) => {
     const gruppe: Gruppe = art === 'kostenlos' ? 'frei' : art
     return [
-      ...plattformen.map((s) => [pillenSchluessel(s), ohneBeleg(streamStatus(title, s, releases)) ? 'offen' : gruppe] as const),
-      ...streamWege.map((g) => [`sw-${g.shop}-${g.eintraege[0].url}`, streamWegStatus(g, title) === 'offen' ? 'offen' : gruppe] as const),
+      ...plattformen.map((s) => ({ key: pillenSchluessel(s), id: s.platform as string, url: s.url, gruppe, offen: ohneBeleg(streamStatus(title, s, releases)) })),
+      ...streamWege.map((g) => ({ key: `sw-${g.shop}-${g.eintraege[0].url}`, id: anbieterDesShops(g.shop).id as string, url: g.eintraege[0].url, gruppe, offen: streamWegStatus(g, title) === 'offen' })),
     ]
   })
+  const imAbo = zeilen.filter((z) => z.gruppe === 'abo' && !z.offen)
+  const anbieter = new Set([...imAbo.map((z) => z.id), ...termine.filter((r) => r.platform !== 'tv').map((r) => r.platform as string)])
+  const seiten = new Set(imAbo.map((z) => `${z.id}|${seitenKern(z.url)}`))
+  return zeilen.map((z) => [z.key, (z.gruppe === 'abo' && anbieter.has(z.id)) || (z.gruppe === 'kauf' && seiten.has(`${z.id}|${seitenKern(z.url)}`)) ? 'abo' : z.offen ? 'offen' : z.gruppe] as const)
 }
 
 /** Die Statusart jeder Stream-Zeile (Pillen und Kaufwege), Grundlage der Kopf-Entscheidungen; eine Vorschaufolge belegt dort nichts (`istVorschauFolge`). */

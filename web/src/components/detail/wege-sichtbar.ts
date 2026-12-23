@@ -50,11 +50,11 @@ export function sichtbareWege(gruppen: Wege, title: Title, releases: Release[]):
     .map((g, _i, alle) => ({ ...g, zeigeUeberschrift: alle.length > 1 || g.art === 'kauf' }))
 }
 
-/** Die Kanäle, die nach `sichtbareWege` noch als Pille stehen (Verweis oder Bezugsweg). */
+/** Die Kanäle, die nach `sichtbareWege` noch als Pille stehen (Verweis oder Bezugsweg, auch gebündelt: DRAMAtical Murder nannte Aniverse als Termin und als Weg). */
 const sichtbareKanaele = (wege: Wege): Set<string> =>
   new Set(
     wege
-      .flatMap((g) => [...g.plattformen.flatMap((s) => [s.kanal, ...(s.kanaele ?? [])].map((k) => k?.toLowerCase())), ...g.streamWege.map(kanalVon)])
+      .flatMap((g) => [...g.plattformen.flatMap((s) => [s.kanal, ...(s.kanaele ?? [])].map((k) => k?.toLowerCase())), ...g.streamWege.map((w) => PRIME_KANAL_WEG.exec(w.shop)?.[1].toLowerCase())])
       .filter((k): k is string => Boolean(k)),
   )
 

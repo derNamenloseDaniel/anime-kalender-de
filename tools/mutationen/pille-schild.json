@@ -168,13 +168,13 @@
     ]
   },
   {
-    "name": "pille.tsx:174 Teilbereich auch an abgeleitetem Deutsch",
+    "name": "pille.tsx:184 Teilbereich auch an abgeleitetem Deutsch",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "const schild: SchildArt = teilweise && istVollDeutsch(art) ? 'teilweise' : art",
         "ersetze": "const schild: SchildArt = teilweise ? 'teilweise' : art",
-        "zeile": 174
+        "zeile": 184
       }
     ],
     "tests": [
@@ -182,13 +182,13 @@
     ]
   },
   {
-    "name": "pille.tsx:174 Teilbereich wird nie gezeigt",
+    "name": "pille.tsx:184 Teilbereich wird nie gezeigt",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "const schild: SchildArt = teilweise && istVollDeutsch(art) ? 'teilweise' : art",
         "ersetze": "const schild: SchildArt = art",
-        "zeile": 174
+        "zeile": 184
       }
     ],
     "tests": [
@@ -196,13 +196,13 @@
     ]
   },
   {
-    "name": "pille.tsx:177 kein Vorlesetext bei voll deutsch",
+    "name": "pille.tsx:187 kein Vorlesetext bei voll deutsch",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "return istVollDeutsch(art) ? <span data-beleg={belegAttr} className=\"sr-only\">",
         "ersetze": "return false ? <span data-beleg={belegAttr} className=\"sr-only\">",
-        "zeile": 177
+        "zeile": 187
       }
     ],
     "tests": [
@@ -223,13 +223,13 @@
     ]
   },
   {
-    "name": "antwort-kasten-teile.tsx:36 Kopf-Satz: „alle“ bei einer Pille",
+    "name": "antwort-kasten-teile.tsx:37 Kopf-Satz: „alle“ bei einer Pille",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kasten-teile.tsx",
         "suche": "T(teil.length > 1 ? 'detail.alleDeutsch' : 'detail.einerDeutsch')",
         "ersetze": "T(teil.length > 1 ? 'detail.einerDeutsch' : 'detail.alleDeutsch')",
-        "zeile": 36
+        "zeile": 37
       }
     ],
     "tests": [
@@ -243,7 +243,7 @@
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "vollDeutsch={istVollDeutsch(art) && !ab && !teil}",
         "ersetze": "vollDeutsch={istVollDeutsch(art) && !ab}",
-        "zeile": 183
+        "zeile": 182
       }
     ],
     "tests": [
@@ -257,7 +257,7 @@
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "const teil = istVollDeutsch(art) ? teilweiseBereich(",
         "ersetze": "const teil = !istVollDeutsch(art) ? teilweiseBereich(",
-        "zeile": 150
+        "zeile": 149
       }
     ],
     "tests": [
@@ -271,7 +271,7 @@
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "status={<DubStatus art=\"nurOmu\" />}",
         "ersetze": "status={undefined}",
-        "zeile": 234
+        "zeile": 233
       }
     ],
     "tests": [
@@ -279,41 +279,12 @@
     ]
   },
   {
-    "name": "wege-zeilen.tsx:166 Kanal-Pille ohne Kanalnamen",
+    "name": "pille.tsx: kompakte Pille ohne Kanal",
     "aenderungen": [
       {
-        "datei": "web/src/components/detail/wege-zeilen.tsx",
-        "suche": "name={<PillenNameText n={pillenName(PLATFORMS[s.platform].name, s.kanal)} />}",
-        "ersetze": "name={PLATFORMS[s.platform].name}",
-        "zeile": 166
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-schild.ts"
-    ]
-  },
-  {
-    "name": "pille-name.ts:37 kurzer Name ohne „-Kanal“",
-    "aenderungen": [
-      {
-        "datei": "web/src/components/detail/pille-name.ts",
-        "suche": "{ kurz: `${kanal}-Kanal`, voll: `${anbieter} (${kanal})` }",
-        "ersetze": "{ kurz: `${kanal}`, voll: `${anbieter} (${kanal})` }",
-        "zeile": 37
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-schild.ts"
-    ]
-  },
-  {
-    "name": "pille-name.ts:37 voller Name ohne Anbieter",
-    "aenderungen": [
-      {
-        "datei": "web/src/components/detail/pille-name.ts",
-        "suche": "{ kurz: `${kanal}-Kanal`, voll: `${anbieter} (${kanal})` }",
-        "ersetze": "{ kurz: `${kanal}-Kanal`, voll: `${kanal}` }",
-        "zeile": 37
+        "datei": "web/src/components/detail/pille.tsx",
+        "suche": "zugaenge={<PrimeZugaenge anbieter={anbieter} />}",
+        "ersetze": "zugaenge={null}"
       }
     ],
     "tests": [
@@ -327,7 +298,7 @@
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "today, t, staffelAngabe: staffelText })",
         "ersetze": "today, t, staffelAngabe: undefined })",
-        "zeile": 152
+        "zeile": 151
       }
     ],
     "tests": [
@@ -341,7 +312,7 @@
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "pillenAngabenMitFolge({ title, s, releases, folgenAngabe: teil",
         "ersetze": "pillenAngabenMitFolge({ title, s, releases: [], folgenAngabe: teil",
-        "zeile": 152
+        "zeile": 151
       }
     ],
     "tests": [
@@ -360,7 +331,7 @@
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "vollDeutsch={deutsch && !teil}",
         "ersetze": "vollDeutsch={deutsch}",
-        "zeile": 357
+        "zeile": 355
       }
     ],
     "tests": [
@@ -374,7 +345,7 @@
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "ranges?.length && !teil",
         "ersetze": "ranges?.length",
-        "zeile": 353
+        "zeile": 351
       }
     ],
     "tests": [
@@ -388,7 +359,7 @@
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "<DubStatus art=\"belegt\" teilweise={teil} />",
         "ersetze": "<DubStatus art=\"belegt\" />",
-        "zeile": 358
+        "zeile": 356
       }
     ],
     "tests": [
@@ -402,7 +373,7 @@
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "const teil = deutsch ? teilweiseBereich(ranges, undefined, false) : undefined",
         "ersetze": "const teil = undefined as string | undefined",
-        "zeile": 344
+        "zeile": 342
       }
     ],
     "tests": [
@@ -416,7 +387,7 @@
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "folgenAngabe: teil ? '' : folgenAngabe, today, t,",
         "ersetze": "folgenAngabe: teil ? '' : folgenAngabe, t,",
-        "zeile": 152
+        "zeile": 151
       }
     ],
     "tests": [
@@ -435,7 +406,7 @@
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "folgenAngabe: teil ? '' : folgenAngabe",
         "ersetze": "folgenAngabe: ''",
-        "zeile": 152
+        "zeile": 151
       }
     ],
     "tests": [
@@ -449,7 +420,7 @@
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "folgenAngabe: teil ? '' : folgenAngabe",
         "ersetze": "folgenAngabe",
-        "zeile": 152
+        "zeile": 151
       }
     ],
     "tests": [

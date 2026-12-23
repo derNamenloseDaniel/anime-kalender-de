@@ -111,6 +111,9 @@ const KANAL_NAMEN: Record<string, string> = {
   maxde: 'HBO Max',
 }
 
+/** Anzeigename eines Kanals zu seiner Kennung („rtlde“ → „RTL+“); unbekannt = `undefined`. */
+export const kanalNameVon = (kennung: string): string | undefined => KANAL_NAMEN[kennung]
+
 export function kanalAusNotiz(notiz: string | null | undefined): string | undefined {
   const abos = /Abos: ([^—"]+)/.exec(notiz ?? '')?.[1]
   if (!abos || /\bPrime\b/.test(abos)) return undefined

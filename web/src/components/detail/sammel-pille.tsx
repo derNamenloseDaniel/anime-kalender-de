@@ -1,26 +1,36 @@
-import { Children, cloneElement, createContext, isValidElement, useContext, type CSSProperties, type ReactElement, type ReactNode } from 'react'
-import type { Release } from '@shared/types.ts'
+import { Children, cloneElement, createContext, isValidElement, useContext, useId, type CSSProperties, type ReactElement, type ReactNode } from 'react'
+import type { Release, StreamLink } from '@shared/types.ts'
 import { PLATFORMS } from '@shared/types.ts'
+import { seitenKern } from '@shared/adresse-kern.ts'
 import type { PillenZiel } from '@shared/pillen-ziel.ts'
 import { primeUebersicht } from '@shared/prime-uebersicht.ts'
 import { AnbieterIcon } from '../../lib/anbieter-icon.tsx'
 import { useLang } from '../../lib/i18n.tsx'
 import { Tooltip } from '../ui.tsx'
-import { kanalTitel } from './kanal-zeile.ts'
+import { kanaeleVon, zugangTitel } from './kanal-zeile.ts'
 import { farbeZuAnbieter } from './pillen.tsx'
+import { terminZiel, wegZiel } from './pillen-ziel.ts'
 import { pilleIstVollDeutsch } from './pille-schild.ts'
+import { hatZugang, PrimeZugaenge, type PillenAnbieter } from './prime-zugaenge.tsx'
 import type { Gruppe } from './stream-pillen.ts'
 
-/** Zu welchem Anbieter eine Pille gehört und über welchen Kanal; danach fasst der Kasten zusammen. `id`: Plattform, sonst der Name des Shops. */
-export interface PillenAnbieter {
-  id: keyof typeof PLATFORMS | (string & {})
-  kanal?: string
+/** Innerhalb einer Sammel-Pille zeichnet sich jede Pille als Zeile (`PillenOption`) im Knopf ihrer Seite. */
+export const AlsOption = createContext<{ gruppe: Gruppe | 'sonst' } | null>(null)
+
+interface Angaben {
+  anbieter?: PillenAnbieter
+  release?: Release
+  /** Der nächste Teil eines Wegs (`NaechsterTeil`): er steht auf dessen Seite. */
+  s?: StreamLink
+  deutschTeil?: boolean
+  ziel?: PillenZiel
+  unten?: ReactNode
+  status?: ReactNode
+  titel?: string
+  eckKnopf?: ReactNode
+  aktion?: ReactNode
+  fuss?: ReactNode
 }
-
-/** Innerhalb einer Sammel-Pille zeichnet sich jede Pille als Option (`PillenOption`); `nurKanal`: der Kopf nennt den Kanal schon. */
-export const AlsOption = createContext<{ gruppe: Gruppe | 'sonst'; nurKanal: boolean } | null>(null)
-
-type Angaben = { anbieter?: PillenAnbieter; release?: Release; deutschTeil?: boolean }
 const angaben = (p: ReactNode): Angaben => (isValidElement(p) ? (p.props as Angaben) : {})
 
 /** Anbieter einer Pille oder Terminzeile; TV und Kino haben keinen (Sender stehen für sich). */
@@ -30,10 +40,41 @@ function anbieterVon(p: ReactNode): PillenAnbieter | undefined {
   return release && release.releaseType !== 'disc' && release.platform !== 'tv' && release.platform !== 'kino' ? { id: release.platform, kanal: release.kanal } : undefined
 }
 
+/** Wohin eine Pille oder Terminzeile führt; ohne Titelseite `undefined`. */
+function adresseVon(p: ReactNode): string | undefined {
+  const { ziel, release, s } = angaben(p)
+  return (release ? terminZiel(release) : s ? wegZiel(s.platform, s.url) : ziel)?.url
+}
+
+/**
+ * Woran zwei Wege derselben Seite als dieselbe Auskunft zu erkennen sind: gleiche Folgen, gleiches Schild. Mit eigenem Knopf, eigener Fußzeile oder
+ * gestaltetem Text bleibt ein Weg für sich (`undefined`).
+ */
+function auskunft(p: ReactNode): string | undefined {
+  const a = angaben(p)
+  const seite = adresseVon(p)
+  if (!seite || a.release || a.s || a.eckKnopf || a.aktion || a.fuss || (a.unten && typeof a.unten !== 'string')) return undefined
+  return JSON.stringify([seitenKern(seite), a.unten, isValidElement(a.status) ? a.status.props : null, Boolean(a.anbieter?.kauf)])
+}
+
+/** Fasst Wege mit derselben Seite und derselben Auskunft zu einem zusammen, der alle ihre Zugänge nennt (DRAMAtical Murder: Aniverse und Crunchyroll). */
+function gleicheAuskunftEinmal(pillen: ReactNode[]): ReactNode[] {
+  const je = new Map<string, ReactNode[]>()
+  for (const [i, p] of pillen.entries()) {
+    const k = auskunft(p) ?? `eigen-${i}`
+    je.set(k, [...(je.get(k) ?? []), p])
+  }
+  return [...je.values()].map((gleiche) => {
+    if (gleiche.length < 2) return gleiche[0]
+    const alle = gleiche.map((p) => anbieterVon(p)!)
+    const anbieter: PillenAnbieter = { ...alle[0]!, kanal: undefined, kanaele: alle.flatMap(kanaeleVon), imPrimeAbo: alle.some((a) => a.imPrimeAbo) }
+    return cloneElement(gleiche[0] as ReactElement<Angaben>, { anbieter })
+  })
+}
+
 /**
  * **Je Bereich eine Pille pro Anbieter** (Daniel, 22.12.2026, Berserk: „pro section soll nur 1 pill pro anbieter stehen, innerhalb der pill
- * zusammengefasst die jeweiligen optionen“). Mehrere Wege desselben Anbieters (Prime-Abo, Kanäle, Staffeln auf eigenen Seiten) werden Optionen
- * einer Sammel-Pille an der Stelle des ersten; ein einzelner Weg bleibt die kompakte Pille.
+ * zusammengefasst die jeweiligen optionen“). Sagen alle Wege dasselbe und führen auf dieselbe Seite, bleibt die kompakte Pille.
  */
 export function jeAnbieterEine(pillen: ReactNode[], gruppe: Gruppe | 'sonst'): ReactNode[] {
   const je = new Map<string, ReactNode[]>()
@@ -43,67 +84,103 @@ export function jeAnbieterEine(pillen: ReactNode[], gruppe: Gruppe | 'sonst'): R
   }
   return pillen.flatMap((p): ReactNode[] => {
     const id = anbieterVon(p)?.id
-    const gleiche = id ? je.get(id)! : []
-    if (gleiche.length < 2) return [p]
-    return gleiche[0] === p ? [<SammelPille key={`sammel-${gruppe}-${id}`} id={id!} gruppe={gruppe}>{gleiche}</SammelPille>] : []
+    const alle = id ? je.get(id)! : []
+    if (alle.length < 2) return [p]
+    if (alle[0] !== p) return []
+    const wege = gleicheAuskunftEinmal(alle)
+    return wege.length < 2 ? wege : [<SammelPille key={`sammel-${gruppe}-${id}`} id={id!} gruppe={gruppe}>{wege}</SammelPille>]
   })
 }
 
-/** Alles in diesem Bereich auf Deutsch? In einer Sammel-Pille zählt auch ein Weg, dem nur Folgen fehlen, die eine andere Option hat. */
+/** Die Wege einer Sammel-Pille, sonst die Pille selbst. */
+const wegeDarin = (p: ReactNode): ReactNode[] => (isValidElement(p) && p.type === SammelPille ? Children.toArray((p.props as { children: ReactNode }).children) : [p])
+
+/** Alles in diesem Bereich auf Deutsch? In einer Sammel-Pille zählt auch ein Weg, dem nur Folgen fehlen, die ein anderer hat. */
 export function alleDeutsch(pillen: ReactNode[]): boolean {
   return pillen.every((p) => {
-    const kinder = isValidElement(p) && p.type === SammelPille ? Children.toArray((p.props as { children: ReactNode }).children) : undefined
-    return kinder ? kinder.every((k) => pilleIstVollDeutsch(k) || Boolean(angaben(k).deutschTeil)) : pilleIstVollDeutsch(p)
+    const wege = wegeDarin(p)
+    return wege.every((k) => pilleIstVollDeutsch(k) || (wege.length > 1 && Boolean(angaben(k).deutschTeil)))
   })
 }
 
-function KanalMarke({ kanal, nur }: { kanal: string; nur: boolean }) {
-  const { t } = useLang()
-  return (
-    <Tooltip text={kanalTitel({ platform: 'primevideo', kanaele: [kanal] }, t).join(' ')} seite="oben">
-      <span data-kanal={kanal} className="inline-flex min-h-4 items-center rounded-full bg-ak-warnung-grund px-1.5 py-px text-t5 font-bold text-ak-warnung-text">
-        {t(nur ? 'detail.kanalNurMit' : 'detail.kanalName', { name: kanal })}
-      </span>
-    </Tooltip>
-  )
+/** Ein Teil auf Deutsch, ein Teil offen: Dann sagt es der Kopf nicht für alle, und die deutschen Wege tragen ihr Schild selbst. */
+export const teilsDeutsch = (pillen: ReactNode[]): boolean => !alleDeutsch(pillen) && pillen.flatMap(wegeDarin).some(pilleIstVollDeutsch)
+
+/** Die Wege je Seite, in der Reihenfolge der ersten Nennung; ein Weg ohne Adresse steht für sich. „In Prime enthalten“ kommt zuerst. */
+function jeSeite(wege: ReactNode[]): ReactNode[][] {
+  const je = new Map<string, ReactNode[]>()
+  for (const [i, p] of wege.entries()) {
+    const seite = adresseVon(p)
+    const k = seite ? seitenKern(seite) : `ohne-${i}`
+    je.set(k, [...(je.get(k) ?? []), p])
+  }
+  const rang = (s: ReactNode[]): number => (s.some((p) => anbieterVon(p)?.imPrimeAbo) ? 0 : 1)
+  return [...je.values()].sort((a, b) => rang(a) - rang(b))
 }
 
 function SammelPille({ id, gruppe, children }: { id: PillenAnbieter['id']; gruppe: Gruppe | 'sonst'; children: ReactNode }) {
-  const kanaele = Children.toArray(children).map((p) => anbieterVon(p)?.kanal)
-  const einer = kanaele[0] && kanaele.every((k) => k?.toLowerCase() === kanaele[0]!.toLowerCase()) ? kanaele[0] : undefined
   const plattform = Object.hasOwn(PLATFORMS, id) ? PLATFORMS[id as keyof typeof PLATFORMS] : undefined
-  const name = plattform?.name ?? id
   const color = plattform?.color ?? farbeZuAnbieter(id)
   return (
     <div
       data-sammel-pille={id}
       /* Ohne Markenfarbe durchsichtig: eine fehlende Variable machte den ganzen Schatten samt Ring ungültig. */
       style={{ '--marke': color ?? 'transparent' } as CSSProperties}
-      className="flex w-full min-w-0 flex-col gap-1 rounded-xl bg-ak-pille p-1.5 pl-2.5 text-ak-text shadow-[inset_0_0_0_1px_var(--pille-ring-wert),inset_3px_0_0_var(--marke)]"
+      className="flex w-full min-w-0 flex-col gap-1.5 rounded-xl bg-ak-pille p-1.5 pl-2.5 text-ak-text shadow-[inset_0_0_0_1px_var(--pille-ring-wert),inset_3px_0_0_var(--marke)]"
     >
-      <div className="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-0.5">
+      <div className="flex min-w-0 items-center gap-x-1.5">
         <span className="flex shrink-0 items-center" style={{ color }}>
           <AnbieterIcon was={id} />
         </span>
-        <span className="text-t4 font-semibold">{name}</span>
-        {einer && <KanalMarke kanal={einer} nur />}
+        <span className="text-t4 font-semibold">{plattform?.name ?? id}</span>
       </div>
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(130px,1fr))] gap-1">
-        <AlsOption.Provider value={{ gruppe, nurKanal: Boolean(einer) }}>{children}</AlsOption.Provider>
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-1.5">
+        <AlsOption.Provider value={{ gruppe }}>
+          {jeSeite(Children.toArray(children)).map((wege, i) => (
+            <SeitenKnopf key={i} wege={wege} />
+          ))}
+        </AlsOption.Provider>
       </div>
     </div>
   )
 }
 
-/** Eine Option in der Sammel-Pille: Kanal oder „Prime-Abo“, Folgen, nächster Teil; der Kalenderknopf nur, wo etwas aussteht. */
-export function PillenOption({ name, anbieter, ziel, hinweis, unten, status, stumm, durchgestrichen, eckKnopf, aktion, fuss }: {
+/** Der Pfeil sagt: Dieser Kasten führt zur Seite des Anbieters. */
+function Absprung() {
+  return (
+    <svg aria-hidden viewBox="0 0 12 12" className="size-3 shrink-0 text-ak-leise" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
+      <path d="M4 2.5h5.5V8M9.2 2.8L2.8 9.2" />
+    </svg>
+  )
+}
+
+/**
+ * **Eine Seite des Anbieters, ein Knopf** (Daniel, 23.12.2026, DRAMAtical Murder: „wenn ein klick zum selben ziel führt sollte das auch
+ * zusammengefasst werden“). Der Link liegt über der ganzen Fläche, die Wege stehen als Zeilen darin; Kalenderknöpfe liegen über dem Link.
+ */
+function SeitenKnopf({ wege }: { wege: ReactNode[] }) {
+  const { t } = useLang()
+  const id = useId()
+  const href = primeUebersicht(adresseVon(wege[0])) || undefined
+  const hinweis = [...new Set(wege.flatMap((p) => [angaben(p).titel, ...zugangTitel(anbieterVon(p), t)]).filter(Boolean))].join('\n')
+  const link = href && <a href={href} target="_blank" rel="noreferrer noopener" aria-labelledby={id} className="absolute inset-0 rounded-lg" />
+  return (
+    <div data-seite className={`relative flex min-h-11 min-w-0 items-center gap-1 rounded-lg px-2 py-1.5 ring-1 ring-inset ring-ak-rand ${href ? 'transition hover:bg-ak-pille-hover' : ''}`}>
+      {link && (hinweis ? <Tooltip text={hinweis} seite="oben" className="!absolute inset-0 [&>span]:!static">{link}</Tooltip> : link)}
+      <div id={id} className="flex min-w-0 flex-1 flex-col gap-1">{wege}</div>
+      {href && <Absprung />}
+    </div>
+  )
+}
+
+/** Ein Weg als Zeile im Knopf seiner Seite: Zugänge, Folgen, nächster Teil; der Kalenderknopf nur, wo etwas aussteht. */
+export function PillenOption({ name, anbieter, ziel, unten, status, stumm, durchgestrichen, eckKnopf, aktion, fuss }: {
   name: ReactNode
   anbieter?: PillenAnbieter
   ziel?: PillenZiel
-  hinweis?: ReactNode
   unten?: ReactNode
   status?: ReactNode
-  /** Das Schild zeichnet nichts Sichtbares (`schildSichtbar`): ohne Folgen und Kanalmarke trägt die Option dann den Namen, sonst wäre sie leer. */
+  /** Das Schild zeichnet nichts Sichtbares (`schildSichtbar`): ohne Folgen und Zugang trägt die Zeile dann den Namen, sonst wäre sie leer. */
   stumm?: boolean
   durchgestrichen?: boolean
   eckKnopf?: ReactNode
@@ -111,25 +188,20 @@ export function PillenOption({ name, anbieter, ziel, hinweis, unten, status, stu
   fuss?: ReactNode
 }) {
   const { t } = useLang()
-  const lage = useContext(AlsOption)!
-  const href = primeUebersicht(ziel?.url) || undefined
-  const kanal = anbieter?.kanal
-  const sonstLeer = !unten && (!status || stumm) && <b className="font-semibold text-ak-text">{name}</b>
-  const label = kanal
-    ? (lage.nurKanal ? sonstLeer : <KanalMarke kanal={kanal} nur={false} />)
-    : anbieter?.id === 'primevideo' && lage.gruppe === 'abo'
-      ? <b className="font-semibold text-ak-text">{t('detail.primeAbo')}</b>
-      : sonstLeer
-  const klasse = `flex min-h-11 min-w-0 flex-1 flex-wrap items-center gap-x-1.5 gap-y-0.5 px-2 py-1 text-t5 text-ak-leise ${durchgestrichen ? 'line-through opacity-70' : ''}`
-  const inhalt = <>{label}{status}{unten}{!href && !fuss && <span data-link-folgt>{t('detail.linkFolgt')}</span>}</>
-  const haupt = href ? <a href={href} target="_blank" rel="noreferrer noopener" className={`${klasse} rounded-lg transition hover:bg-ak-pille-hover`}>{inhalt}</a> : <span className={klasse}>{inhalt}</span>
+  const mitKauf = useContext(AlsOption)!.gruppe !== 'kauf'
+  const leer = !hatZugang(anbieter, mitKauf) && !unten && (!status || stumm)
+  /* In der Zeile statt in der Ecke: ohne Markenfarbe setzt sich der Knopf in den Fluss (`merkenHuelleKlasse`). */
+  const knopf = isValidElement(eckKnopf) ? cloneElement(eckKnopf as ReactElement<{ farbe?: string }>, { farbe: undefined }) : eckKnopf
   return (
-    <div data-option={kanal ?? ''} className="relative flex min-w-0 items-center rounded-lg pr-1 ring-1 ring-inset ring-ak-rand">
-      {hinweis ? <Tooltip text={hinweis} seite="oben" className="flex min-w-0 flex-1">{haupt}</Tooltip> : haupt}
-      {/* In der Zeile statt in der Ecke: ohne Markenfarbe setzt sich der Knopf in den Fluss (`merkenHuelleKlasse`). */}
-      {isValidElement(eckKnopf) ? cloneElement(eckKnopf as ReactElement<{ farbe?: string }>, { farbe: undefined }) : eckKnopf}
-      {aktion}
-      {fuss}
+    <div data-option={anbieter?.kanal ?? ''} className="flex min-w-0 items-center gap-1">
+      <span className={`flex min-w-0 flex-1 flex-wrap items-center gap-x-1.5 gap-y-0.5 text-t5 text-ak-leise ${durchgestrichen ? 'line-through opacity-70' : ''}`}>
+        <PrimeZugaenge anbieter={anbieter} mitKauf={mitKauf} />
+        {leer && <b className="font-semibold text-ak-text">{name}</b>}
+        {status}
+        {unten}
+        {!ziel?.url && !fuss && <span data-link-folgt>{t('detail.linkFolgt')}</span>}
+      </span>
+      {(knopf || aktion || fuss) && <span className="relative z-10 flex shrink-0 items-center">{knopf}{aktion}{fuss}</span>}
     </div>
   )
 }

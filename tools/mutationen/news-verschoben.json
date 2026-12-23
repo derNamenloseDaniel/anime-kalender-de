@@ -1,0 +1,22 @@
+[
+  {"name":"Kontrolle (unmutiert)","aenderungen":[],"tests":["npx tsx pipeline/check-news-verschoben.ts"]},
+  {"name":"Alte Fehlerzeile: kein Nachfolger unter neuer Kennung","aenderungen":[{"datei":"pipeline/lib/news-verlauf.ts","suche":"nachfolger.quelle } : umgezogen","ersetze":"nachfolger.quelle } : undefined","zeile":223}],"tests":["npx tsx pipeline/check-news-verschoben.ts"]},
+  {"name":"Vermerk zurückgezogen trotz verschoben","aenderungen":[{"datei":"pipeline/lib/news-verlauf.ts","suche":"zurueckgezogen: ersetzt ?","ersetze":"zurueckgezogen: nachfolger ?","zeile":237}],"tests":["npx tsx pipeline/check-news-verschoben.ts"]},
+  {"name":"auch Streams","aenderungen":[{"datei":"pipeline/lib/news-verlauf.ts","suche":"alt.platform === 'disc' && ","ersetze":"","zeile":222}],"tests":["npx tsx pipeline/check-news-verschoben.ts"]},
+  {"name":"auch Verspätung","aenderungen":[{"datei":"pipeline/lib/news-verlauf.ts","suche":" && istTermin(alt.art) ?","ersetze":" ?","zeile":222}],"tests":["npx tsx pipeline/check-news-verschoben.ts"]},
+  {"name":"Termine werden nicht durchgereicht","aenderungen":[{"datei":"pipeline/lib/news-verlauf.ts","suche":"verschobeneDiscs(releases ?? [])","ersetze":"verschobeneDiscs([])","zeile":170}],"tests":["npx tsx pipeline/check-news-verschoben.ts"]},
+  {"name":"news.ts reicht die Termine nicht weiter","aenderungen":[{"datei":"pipeline/lib/news.ts","suche":"heute, nurOriginalton, releases }))","ersetze":"heute, nurOriginalton }))","zeile":590}],"tests":["npx tsx pipeline/check-news-verschoben.ts"]},
+  {"name":"aniSearch zählt","aenderungen":[{"datei":"pipeline/lib/news-verschoben.ts","suche":"!q.url.includes","ersetze":"true || !q.url.includes","zeile":18}],"tests":["npx tsx pipeline/check-news-verschoben.ts"]},
+  {"name":"alter Tag egal","aenderungen":[{"datei":"pipeline/lib/news-verschoben.ts","suche":"q.sagt === alt && ","ersetze":"","zeile":25}],"tests":["npx tsx pipeline/check-news-verschoben.ts"]},
+  {"name":"Stand egal","aenderungen":[{"datei":"pipeline/lib/news-verschoben.ts","suche":" && q.stand === 'ueberholt'","ersetze":"","zeile":25}],"tests":["npx tsx pipeline/check-news-verschoben.ts"]},
+  {"name":"Grund egal","aenderungen":[{"datei":"pipeline/lib/news-verschoben.ts","suche":" && q.grund === `Termin verschoben auf: ${neu}`","ersetze":"","zeile":25}],"tests":["npx tsx pipeline/check-news-verschoben.ts"]},
+  {"name":"ohne Überholt-Vermerk","aenderungen":[{"datei":"pipeline/lib/news-verschoben.ts","suche":"if (!ueberholt) return undefined","ersetze":"void 0","zeile":26}],"tests":["npx tsx pipeline/check-news-verschoben.ts"]},
+  {"name":"neuer Tag ohne Quelle","aenderungen":[{"datei":"pipeline/lib/news-verschoben.ts","suche":"return beleg && { datum: neu, release: r.slug, quelle: beleg.url }","ersetze":"return { datum: neu, release: r.slug, quelle: beleg?.url ?? '' }","zeile":28}],"tests":["npx tsx pipeline/check-news-verschoben.ts"]},
+  {"name":"aktuelle Quelle ohne Vorrang","aenderungen":[{"datei":"pipeline/lib/news-verschoben.ts","suche":"q.sagt === neu && q.stand === 'aktuell'","ersetze":"q.sagt === neu","zeile":27}],"tests":["npx tsx pipeline/check-news-verschoben.ts"]},
+  {"name":"nur aktuelle Quelle","aenderungen":[{"datei":"pipeline/lib/news-verschoben.ts","suche":" ?? quellen.find((q) => q.sagt === neu)","ersetze":"","zeile":27}],"tests":["npx tsx pipeline/check-news-verschoben.ts"]},
+  {"name":"Nicht-Disc zählt","aenderungen":[{"datei":"pipeline/lib/news-verschoben.ts","suche":"r.platform === 'disc' && ","ersetze":"","zeile":34}],"tests":["npx tsx pipeline/check-news-verschoben.ts"]},
+  {"name":"widerlegt zählt","aenderungen":[{"datei":"pipeline/lib/news-verschoben.ts","suche":" && !r.widerlegt","ersetze":"","zeile":34}],"tests":["npx tsx pipeline/check-news-verschoben.ts"]},
+  {"name":"nur ein Release je Titel","aenderungen":[{"datei":"pipeline/lib/news-verschoben.ts","suche":"[...(jeTitel.get(r.titleId) ?? []), r]","ersetze":"[r]","zeile":34}],"tests":["npx tsx pipeline/check-news-verschoben.ts"]},
+  {"name":"belegter alter Tag egal","aenderungen":[{"datei":"pipeline/lib/news-verschoben.ts","suche":"if (discs.some((r) => r.schedule?.firstEpisodeDate === alt)) return undefined","ersetze":"void 0","zeile":37}],"tests":["npx tsx pipeline/check-news-verschoben.ts"]},
+  {"name":"zwei Ziele: erstes gewinnt","aenderungen":[{"datei":"pipeline/lib/news-verschoben.ts","suche":".size === 1 ?","ersetze":".size >= 1 ?","zeile":39}],"tests":["npx tsx pipeline/check-news-verschoben.ts"]}
+]

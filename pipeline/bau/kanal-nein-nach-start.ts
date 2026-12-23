@@ -2,6 +2,7 @@ import { log } from '../lib/util.ts'
 import { PLATFORMS, type Release } from '../../shared/types.ts'
 import { adressKern, type DubCheck } from '../lib/dub-confirmed.ts'
 import { handbelegteJaWege } from '../lib/handbeleg-weg.ts'
+import { aboKennungen } from '../lib/kanal-namen.ts'
 
 type Beleg = Pick<DubCheck, 'anilistId' | 'platform' | 'url' | 'dub' | 'available' | 'kanalMessung' | 'checkedAt' | 'note'>
 
@@ -24,7 +25,7 @@ function kanalNein(belege: readonly Beleg[], r: Release, ab: string): Beleg | un
   const kennung = ABO_KENNUNG[r.kanal ?? '']
   const prime = belege.filter((b) => b.anilistId === r.titleId && b.platform === 'primevideo')
   const [nein] = prime
-    .filter((b) => b.kanalMessung === 'nein' && (b.checkedAt ?? '') >= ab && kennung !== undefined && (b.note ?? '').includes(kennung))
+    .filter((b) => b.kanalMessung === 'nein' && (b.checkedAt ?? '') >= ab && kennung !== undefined && aboKennungen(b.note).includes(kennung))
     .sort((a, b) => b.checkedAt!.localeCompare(a.checkedAt!))
   if (!nein) return undefined
   const ueberholt = prime.some((b) => sagtJa(b) && (adressKern(b.url) !== adressKern(nein.url) || (b.checkedAt ?? '') >= nein.checkedAt!))

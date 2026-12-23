@@ -59,7 +59,7 @@
     "name": "Crunchyroll mit und ohne /de/ verschieden",
     "aenderungen": [
       {
-        "datei": "pipeline/bau/beleg-art.ts",
+        "datei": "shared/adresse-kern.ts",
         "suche": ".replace(/^crunchyroll\\.com\\/de\\//, 'crunchyroll.com/')",
         "ersetze": "",
         "zeile": 93

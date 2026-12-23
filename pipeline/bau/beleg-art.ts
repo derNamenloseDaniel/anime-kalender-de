@@ -18,7 +18,7 @@
  * Nicht erfasst (Kernsatz bleibt): Termin des Anbieters, Messurteile der Linkprüfung. Wege mit `dubAbgeleitet` bekommen nichts:
  * sie zeigen „Deutsch laut Anbieter“, kein „✓ Deutsch“. Reihenfolge = Stärke; die Oberfläche zeigt den ersten Eintrag (`web/.../beleg-text.ts`).
  */
-import { adressKern } from '../../shared/adresse-kern.ts'
+import { adressKern, crunchyrollKern } from '../../shared/adresse-kern.ts'
 import { hatDeutschenTon } from '../../shared/sprachen-ton.ts'
 import type { StreamLink, Title } from '../../shared/types.ts'
 import type { DubCheck } from '../lib/dub-confirmed.ts'
@@ -89,9 +89,6 @@ export function handQuelle(checks: readonly DubCheck[]): Map<string, string> {
 
 type KatalogSerie = { url: string; seriesId?: string; geprueftAm?: string; deutschImAngebot?: boolean }
 
-/** Crunchyroll führt dieselbe Seite mit und ohne `/de/` im Pfad (15 Film-Wege im Bau-Vergleich vom 22.12.2026 verloren daran ihren Beleg). */
-const crKern = (url: string | undefined): string => adressKern(url).replace(/^crunchyroll\.com\/de\//, 'crunchyroll.com/')
-
 /** Die Rohantwort des deutschen Crunchyroll-Katalogs zu einer Serie (`data/crunchyroll-raw/<Kennung>.de.json.gz`), soweit hier gebraucht. */
 export interface CrRohserie {
   holtAm?: string
@@ -122,9 +119,9 @@ export function katalogQuelle(serien: readonly KatalogSerie[], rohDeutschAm: (se
     const tag = neuester.deutschImAngebot === false ? rohDeutschAm(neuester.seriesId!) : urteilAm
     if (!tag) continue
     katalog.set(`serie:${kennung}`, tag)
-    for (const s of liste) katalog.set(crKern(s.url), tag)
+    for (const s of liste) katalog.set(crunchyrollKern(s.url), tag)
   }
-  for (const s of serien.filter((e) => !e.seriesId && e.deutschImAngebot && e.geprueftAm)) katalog.set(crKern(s.url), s.geprueftAm!)
+  for (const s of serien.filter((e) => !e.seriesId && e.deutschImAngebot && e.geprueftAm)) katalog.set(crunchyrollKern(s.url), s.geprueftAm!)
   return katalog
 }
 
@@ -173,7 +170,7 @@ export function belegArtenVon(titleId: number, s: StreamLink, q: BelegQuellen): 
   const kerne = [adressKern(s.url), adressKern(s.seite)].filter(Boolean)
   const handDatum = [...kerne.map((k) => q.hand.get(`${titleId}|${k}`)), q.hand.get(`${titleId}|${s.platform}`)].filter(Boolean).sort().pop()
   const serie = /\/series\/([a-z0-9]+)/i.exec(s.url)?.[1]?.toLowerCase()
-  const crKerne = [crKern(s.url), crKern(s.seite)].filter(Boolean)
+  const crKerne = [crunchyrollKern(s.url), crunchyrollKern(s.seite)].filter(Boolean)
   const katalogDatum = s.platform === 'crunchyroll' ? [...crKerne.map((k) => q.katalog.get(k)), serie ? q.katalog.get(`serie:${serie}`) : undefined, ...kerne.map((k) => q.video.get(`${titleId}|${k}`))].filter(Boolean).sort().pop() : undefined
   const belege = [
     handDatum ? `hand@${handDatum}` : '',

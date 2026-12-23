@@ -5,12 +5,12 @@ import { DetailPanel } from '../../src/components/DetailPanel.tsx'
 import type { Dataset } from '../../src/lib/data.ts'
 import { useDatensatz, useTitelListen } from '../ausschnitte/datensatz.ts'
 import { mockup, type Entwurf } from '../register.ts'
-import { DemnaechstAnsicht, DemnaechstVorher, rasterMitZeilen, type Variante } from './demnaechst-lanes-teile.tsx'
+import { DemnaechstAnsicht, rasterMitZeilen, type Variante } from './demnaechst-lanes-teile.tsx'
 
 /**
  * „Demnächst“ nach Erscheinungsart, Staffel und Datum als Abzeichen im Cover (Issue 7885). Zwei Ansichten derselben Varianten:
  * `demnaechst-lanes` zeigt nur die geteilte Gruppe (Ausschnitt `entwurf`, je Fall), `demnaechst-lanes-kachel` dieselben Zeilen im echten Raster.
- * Die Regel steht in `demnaechst-lanes-art.ts`, die Bauteile in `demnaechst-lanes-teile.tsx`.
+ * Gebaut ist Variante B (Issue 7902): Regel in `web/src/lib/db-demnaechst.ts`, Bauteil in `web/src/components/db-demnaechst.tsx`.
  */
 const LEER = new Set<number>()
 const nichts = () => {}
@@ -36,7 +36,8 @@ const nachher = (variante: Variante): Entwurf =>
     return <MitPanel zeige={(p) => <DemnaechstAnsicht variante={variante} {...p} />} />
   }
 
-const Vorher: Entwurf = () => <MitPanel zeige={(p) => <DemnaechstVorher {...p} />} />
+/* Gebaut ist B: „Vorher“ zeigt den Stand der Seite. */
+const Vorher: Entwurf = nachher('B')
 
 const NOTIZ: Record<Variante, string> = {
   A: 'Zeilen untereinander, jede mit eigener Überschrift; Abzeichen als Pille unten links im Cover.',
@@ -61,5 +62,5 @@ mockup({
   titel: 'Datenbank: „Demnächst“ nach Erscheinungsart im echten Raster',
   ausschnitt: 'kachel',
   faelle: ['demnaechst-alle'],
-  varianten: Object.fromEntries(VARIANTEN.map((v) => [v, { ersatz: { DbRaster: rasterMitZeilen(v) }, notiz: NOTIZ[v] }])),
+  varianten: Object.fromEntries(VARIANTEN.map((v) => [v, { ersatz: v === 'B' ? {} : { DbRaster: rasterMitZeilen(v) }, notiz: NOTIZ[v] }])),
 })

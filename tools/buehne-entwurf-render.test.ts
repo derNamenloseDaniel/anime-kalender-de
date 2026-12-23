@@ -10,8 +10,9 @@ import { EIGENE_AUSSCHNITTE } from '../web/buehne/ausschnitte/eigene.ts'
 import { EntwurfAnsicht } from '../web/buehne/ausschnitte/entwurf.tsx'
 import type { Release, Title } from '../shared/types.ts'
 import type { Dataset } from '../web/src/lib/data.ts'
-import { abzeichenVon, angekuendigteOhneTermin, bildeZeilen, datumKurz, erscheinungsArt } from '../web/buehne/mockups/demnaechst-lanes-art.ts'
-import { DemnaechstAnsicht, DemnaechstVorher } from '../web/buehne/mockups/demnaechst-lanes-teile.tsx'
+import { abzeichenVon, datumKurz, erscheinungsArt } from '../web/src/lib/db-demnaechst.ts'
+import { baldListe, zeilenAus } from '../web/buehne/mockups/demnaechst-lanes-art.ts'
+import { DemnaechstAnsicht } from '../web/buehne/mockups/demnaechst-lanes-teile.tsx'
 import '../web/buehne/mockups/demnaechst-lanes.tsx'
 import type { AusschnittEigenschaften } from '../web/buehne/ausschnitte/typ.ts'
 import { readFileSync } from 'node:fs'
@@ -147,7 +148,7 @@ assert.match(ansicht('empfehlung-reise', ''), /Neu – diese Ansicht/)
   assert.deepEqual([...gewaehlt].sort(), [1, 2, 4], 'je ein Titel mit Termin heute, gestern und früher; Zukunft fehlt')
 }
 
-// --- „Demnächst“ nach Erscheinungsart (Issue 7885): Regel der Zeile, Abzeichen und die drei Varianten.
+// --- „Demnächst“ nach Erscheinungsart (Issue 7885): Regel der Zeile, Abzeichen und die verworfenen Entwürfe A und C; B ist gebaut.
 {
   const HEUTE = '2026-10-11'
   let nr = 0
@@ -185,9 +186,8 @@ assert.match(ansicht('empfehlung-reise', ''), /Neu – diese Ansicht/)
   ]
   const releasesByTitle = new Map<number, Release[]>()
   for (const r of termine) releasesByTitle.set(r.titleId, [...(releasesByTitle.get(r.titleId) ?? []), r])
-  const zeilen = bildeZeilen(titelListe, releasesByTitle, HEUTE)
+  const zeilen = zeilenAus(baldListe(titelListe, releasesByTitle, HEUTE).liste)
   assert.deepEqual(zeilen.map((z) => [z.art, z.eintraege.map((e) => e.titelId)]), [['stream', [5, 1]], ['kino', [2]], ['disc', [4, 3]], ['angekuendigt', [6, 9]]], 'feste Reihenfolge, je Zeile nächster Termin zuerst, leere Zeilen fehlen, „Längst da“ fehlt')
-  assert.deepEqual(angekuendigteOhneTermin(titelListe, releasesByTitle, HEUTE).map((e) => e.titelId), [6, 9], 'ohne Quelle, nur Untertitel, Trickfilm oder schon erschienen: nicht dabei')
   const eintrag = (id: number) => zeilen.flatMap((z) => z.eintraege).find((e) => e.titelId === id)!
   assert.deepEqual(abzeichenVon(eintrag(5), HEUTE), { haupt: '27.11. + Disc' })
   assert.deepEqual(abzeichenVon({ ...eintrag(1), staffel: 'Staffel 2' }, HEUTE), { haupt: '06.01.27', klein: 'Staffel 2' })
@@ -198,7 +198,7 @@ assert.match(ansicht('empfehlung-reise', ''), /Neu – diese Ansicht/)
   const bestandDemnaechst = { releasesByTitle } as unknown as Dataset
   const nachher = (variante: 'A' | 'B' | 'C') => rendere(DemnaechstAnsicht, { variante, data: bestandDemnaechst, titel: titelListe, today: HEUTE })
   const treffer = (html: string, muster: RegExp) => [...html.matchAll(muster)].map((m) => m[1])
-  for (const [variante, form] of [['A', 'pille'], ['B', 'blatt'], ['C', 'leiste']] as const) {
+  for (const [variante, form] of [['A', 'pille'], ['C', 'leiste']] as const) {
     const html = nachher(variante)
     assert.match(html, new RegExp(`data-zeilen="${variante}"`))
     assert.deepEqual(treffer(html, /data-zeilen-kopf="(\w+)"/g), ['stream', 'kino', 'disc', 'angekuendigt'], `${variante}: Zeilen in fester Reihenfolge`)
@@ -207,17 +207,13 @@ assert.match(ansicht('empfehlung-reise', ''), /Neu – diese Ansicht/)
     assert.equal((html.match(/class="ak-oeffnen/g) ?? []).length, 7, `${variante}: sieben Karten`)
     assert.match(html, /Demnächst<!-- --> <span[^>]*>· <!-- -->7</)
     assert.match(html, /27\.11\. \+ Disc/)
-    assert.doesNotMatch(html, />ab \d\d\.\d\d\.</, `${variante}: die Pille „ab …“ unter dem Titel entfällt`)
     assert.doesNotMatch(html, />angekündigt</, `${variante}: „angekündigt“ sagt die Zeile, nicht die Karte`)
     for (const fehlt of ['Nur Untertitel', 'Ohne Beleg', 'Längst da', 'Trickfilm', 'Schon auf Disc']) assert.ok(!html.includes(fehlt), `${variante}: ${fehlt} steht nicht unter „Demnächst“`)
   }
+  const gebaut = nachher('B')
+  assert.deepEqual(treffer(gebaut, /data-bereich="(\w+)"/g), ['stream', 'kino', 'disc', 'angekuendigt'], 'B ist das echte Raster der Seite')
   assert.match(nachher('C').replaceAll('<!-- -->', ''), /2 Titel · ab 27\.11\./, 'C: die Kopf-Kachel nennt Zahl und nächsten Termin')
   assert.equal(rendere(DemnaechstAnsicht, { variante: 'A', data: bestandDemnaechst, titel: [t(10, 'Längst da')], today: HEUTE }), '<div class="p-4"></div>', 'nichts unter „Demnächst“: keine Überschrift')
-
-  const vorher = rendere(DemnaechstVorher, { data: bestandDemnaechst, titel: titelListe, today: HEUTE })
-  assert.deepEqual(treffer(vorher, />(ab \d\d\.\d\d\.)</g), ['ab 15.10.', 'ab 20.11.', 'ab 27.11.', 'ab 04.12.', 'ab 06.01.'], 'Vorher: das echte Raster mit der Pille unter dem Titel')
-  assert.match(vorher, />angekündigt</)
-  assert.doesNotMatch(vorher, /data-abzeichen/)
 
   const lanes = mockupMit('demnaechst-lanes')!
   assert.equal(lanes.ausschnitt, 'entwurf')
@@ -227,7 +223,8 @@ assert.match(ansicht('empfehlung-reise', ''), /Neu – diese Ansicht/)
   const imRaster = mockupMit('demnaechst-lanes-kachel')!
   assert.equal(imRaster.ausschnitt, 'kachel')
   assert.deepEqual([lanes.faelle[0], ...imRaster.faelle], ['demnaechst-alle', 'demnaechst-alle'], 'beide zeigen den eigenen Bestand, nicht `alle`')
-  assert.equal(new Set(Object.values(imRaster.varianten).map((v) => v.ersatz.DbRaster)).size, 3, 'im echten Raster tauscht jede Variante nur `DbRaster`')
+  assert.equal(imRaster.varianten.B.ersatz.DbRaster, undefined, 'gebaut: B ist das echte Raster')
+  assert.equal(new Set([imRaster.varianten.A.ersatz.DbRaster, imRaster.varianten.C.ersatz.DbRaster]).size, 2, 'A und C tauschen nur `DbRaster`')
 }
 
 console.log('buehne-entwurf-render.test: ok')

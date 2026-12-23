@@ -9,6 +9,7 @@ import type { Quelle, Release, Title } from '../shared/types.ts'
 import { verschiebungenAnwenden } from './lib/disc-verschiebungen.ts'
 import { verschiebungsArtikelVonHand } from './lib/disc-verschiebungen-hand.ts'
 import { claudeDiscDoppelteEntfernen } from './bau/claude-termine.ts'
+import { quellenName } from './lib/meldungen.ts'
 
 let fehler = 0
 function pruefe(name: string, bedingung: boolean, gefunden?: unknown): void {
@@ -58,6 +59,8 @@ pruefe('Lesung ohne Quellen: kein Wurf, Eintrag unverändert', ohneQuellen.lengt
 const mit = lauf({}, [q('https://x/alt-1', 'ueberholt'), q('https://x/alt-2', 'ueberholt'), q('https://x/neu', 'aktuell'), q('https://x/hand', 'ueberholt')])
 pruefe('nur die überholten mit neuer Adresse kommen dazu', mit[1]!.sources.join() === 'https://x/hand,https://x/alt-1,https://x/alt-2', mit[1]!.sources)
 pruefe('die bisherige Quelle des Eintrags steht als aktuell davor', mit[1]!.quellen!.map((x) => `${x.url} ${x.stand}`).join() === 'https://x/hand aktuell,https://x/alt-1 ueberholt,https://x/alt-2 ueberholt', mit[1]!.quellen)
+const erste = mit[1]!.quellen![0]!
+pruefe('sie trägt den Seitennamen und den Lesetag', erste.name === quellenName('https://x/hand') && /^20..-..-..$/.test(erste.gesehenAm ?? ''), erste)
 pruefe('der fremde Titel bleibt unberührt', mit[0]!.quellen === undefined && mit[0]!.sources.length === 1, mit[0])
 const schon = lauf({ quellen: [q('https://x/hand', 'aktuell'), q('https://x/alt-1', 'ueberholt')] }, [q('https://x/alt-1', 'ueberholt'), q('https://x/alt-2', 'ueberholt')])
 pruefe('führt der Eintrag die Adresse schon als Quelle, kommt sie nicht doppelt', schon[1]!.quellen!.map((x) => x.url).join() === 'https://x/hand,https://x/alt-1,https://x/alt-2', schon[1]!.quellen)

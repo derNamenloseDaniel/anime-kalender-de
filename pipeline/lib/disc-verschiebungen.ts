@@ -14,6 +14,7 @@ import { addDays } from '../../shared/time.ts'
 import { istKalenderTag } from './kalender-tag.ts'
 import { quellenName } from './meldungen.ts'
 import { reihenIndex, staffelKette, teilKette } from './disc-verschiebungen-staffel.ts'
+import { titelnamenKetten } from './disc-verschiebungen-titelname.ts'
 import { buyUrlNachVerschiebung, type DiscIndex } from './disc-ean.ts'
 import { veroeffentlichungstage } from './disc-anisearch-datum.ts'
 
@@ -71,6 +72,22 @@ function neuerTag(ddmm: string, alt: string): string | undefined {
   return istKalenderTag(Number(tag.slice(0, 4)), Number(m[2]), Number(m[1])) ? tag : undefined
 }
 
+/** Ein Termin wird höchstens so viele Tage vorgezogen; darüber hinaus gilt „früher im Jahr" als Folgejahr. */
+const VORGEZOGEN_TAGE = 92
+
+/**
+ * Ein vorgezogener Termin („07.05." → „05.03."): Ohne Jahr gelesen liegt er mehr als ein halbes Jahr später — entweder weil der alte Tag ins
+ * Vorjahr gerutscht ist (Kaiju No. 8, 06.11.2026: 07.05.2026 statt 2027) oder der neue ins Jahr darauf. Liegen beide Tage kurz hintereinander
+ * in einem Jahr und der neue nicht vor dem Artikel, ist das gemeint.
+ */
+function vorgezogen(v: { alt: string; neu: string }, am: string): { alt: string; neu: string } {
+  const jahr = Number(v.alt.slice(0, 4)) + (v.alt < am ? 1 : 0)
+  const alt = `${jahr}${v.alt.slice(4)}`
+  const neu = `${jahr}${v.neu.slice(4)}`
+  const gueltig = [alt, neu].every((t) => istKalenderTag(jahr, Number(t.slice(5, 7)), Number(t.slice(8))))
+  return gueltig && neu < alt && neu >= am && neu >= addDays(alt, -VORGEZOGEN_TAGE) ? { alt, neu } : v
+}
+
 /** Liest alle Tabellenzeilen „Titel | Alt | Neu" eines Sammelartikels. */
 export function leseVerschiebungstabelle(html: string, am: string): Verschiebung[] {
   const zeilen: Verschiebung[] = []
@@ -79,18 +96,19 @@ export function leseVerschiebungstabelle(html: string, am: string): Verschiebung
     if (zellen.length < 3) continue
     const alt = tagZuIso(zellen[1]!, am, 183)
     const neu = alt ? neuerTag(zellen[2]!, alt) : undefined
-    if (alt && neu && zellen[0]) zeilen.push({ titel: zellen[0], alt, neu })
+    if (alt && neu && zellen[0]) zeilen.push({ titel: zellen[0], ...vorgezogen({ alt, neu }, am) })
   }
   return zeilen
 }
 
-/** Vergleichsform eines Namens: ohne Ausgabe in Klammern, ohne Satzzeichen, „&" = „and". */
+/** Vergleichsform eines Namens: ohne Ausgabe in Klammern, ohne Satzzeichen, „&" = „and", „No.8" = „No. 8". */
 export function discSchluessel(name: string): string {
   return name
     .replace(/\s*\([^)]*\)\s*$/, '')
     .toLowerCase()
     .replace(/[’`]/g, "'")
     .replace(/&/g, 'and')
+    .replace(/\bno\.(?=\d)/g, 'no. ')
     .replace(/[^a-z0-9äöüß'.]+/g, ' ')
     .trim()
 }
@@ -138,6 +156,8 @@ function belege(r: Release, kette: Kettenglied[], heute: string): Quelle[] {
 function alteAnkuendigungen(r: Release, kette: Kettenglied[], artikel: VerschiebungsArtikel[], heute: string): Quelle[] | undefined {
   const erster = kette[0]!
   const ziel = kette.at(-1)!.neu
+  /* Zurückverlegt: Die Kette endet, wo sie begann. Die Ankündigungen davor nennen den geltenden Tag. */
+  if (erster.alt === ziel) return undefined
   const ohneStrich = (u: string): string => u.replace(/\/$/, '')
   const am = veroeffentlichungstage(artikel)
   const bisher: Quelle[] = r.quellen ?? r.sources.map((url) => ({ url, name: quellenName(url), gesehenAm: heute, sagt: r.schedule.firstEpisodeDate }))
@@ -146,6 +166,18 @@ function alteAnkuendigungen(r: Release, kette: Kettenglied[], artikel: Verschieb
   if (!bisher.some(alt)) return undefined
   const grund = `Termin verschoben auf: ${ziel}`
   return bisher.map((q) => (alt(q) ? { ...q, sagt: erster.alt, stand: 'ueberholt' as const, grund } : q))
+}
+
+/**
+ * Der Tag passt schon (Handeintrag, aniSearch): Der jüngste Artikel der Kette, der ihn nennt, gehört trotzdem zu den Quellen des
+ * Termins, sonst kann er nicht Beleg der Meldung sein. `undefined`, wenn das Release ihn schon führt; die übrigen Quellen bleiben.
+ */
+function mitArtikelZumTag(r: Release, kette: Kettenglied[], heute: string): { sources: string[]; quellen: Quelle[] } | undefined {
+  const { url, neu } = kette.at(-1)!
+  const ohneStrich = (u: string): string => u.replace(/\/$/, '')
+  const bisher: Quelle[] = r.quellen ?? r.sources.map((u) => ({ url: u, name: quellenName(u), gesehenAm: heute, stand: 'aktuell' }))
+  if ([...r.sources, ...bisher.map((q) => q.url)].some((u) => ohneStrich(u) === ohneStrich(url))) return undefined
+  return { sources: [...r.sources, url], quellen: [...bisher, { url, name: quellenName(url), gesehenAm: heute, sagt: neu, stand: 'aktuell' }] }
 }
 
 /**
@@ -163,15 +195,22 @@ export function verschiebungenAnwenden(
   const reihen = reihenIndex(titel.values())
   const discNamen = new Set(releases.filter((r) => r.releaseType === 'disc').map((r) => discSchluessel(r.name)))
   const geaendert: { name: string; von: string; nach: string }[] = []
-  releases.forEach((r, i) => {
+  const discs = releases.filter((r) => r.releaseType === 'disc')
+  const eigene = new Map(discs.map((r) => {
     const name = discSchluessel(r.name)
-    const kette = r.releaseType === 'disc' ? (nachName.get(name) ?? staffelKette(name, titel.get(r.titleId), nachName, reihen) ?? teilKette(name, nachName, discNamen)) : undefined
+    return [r, nachName.get(name) ?? staffelKette(name, titel.get(r.titleId), nachName, reihen) ?? teilKette(name, nachName, discNamen)]
+  }))
+  const ueberTitel = titelnamenKetten(discs, titel, nachName, new Set(discs.filter((r) => eigene.get(r))), discSchluessel)
+  releases.forEach((r, i) => {
+    const kette = eigene.get(r) ?? ueberTitel.get(r)
     const von = r.schedule.firstEpisodeDate
     if (!kette || !von) return
     const nach = kette.at(-1)!.neu
     if (von === nach) {
       const quellen = alteAnkuendigungen(r, kette, artikel, heute)
-      if (quellen) releases[i] = { ...r, quellen }
+      const stand = quellen ? { ...r, quellen } : r
+      const dazu = mitArtikelZumTag(stand, kette, heute)
+      if (quellen || dazu) releases[i] = { ...stand, ...dazu }
       return
     }
     if (!kette.some((g) => g.alt === von || g.neu === von)) return

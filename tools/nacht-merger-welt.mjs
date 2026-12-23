@@ -17,6 +17,7 @@ import { main as nachrechnenMain, schlafe } from './pr-nachrechnen.mjs'
 import { aktualisiereZweig } from './pr-nachrechnen-zweig.mjs'
 import { gitLokal, zugStandAmKopf } from './pr-nachrechnen-zug.mjs'
 import { ZUG, leseZugAktiv } from './zug-aktiv.mjs'
+import { zugTestsTor } from './zug-tests.mjs'
 
 const BAU = 'bestand-bauen.yml'
 /** Frist für `pr-stufe` (lädt den Diff über gh): Messung steht beim Eintrag in der PR-Beschreibung. */
@@ -208,7 +209,7 @@ export function labelWelt(gh, repo) {
   }
 }
 
-export function echteWelt({ gh = ghEcht, stufeAus, repo = process.env.GITHUB_REPOSITORY, zeileAus = (t) => console.log(t), zugAktiv = leseZugAktiv, gitToken = process.env.GH_TOKEN, git = gitLokal } = {}) {
+export function echteWelt({ gh = ghEcht, stufeAus, repo = process.env.GITHUB_REPOSITORY, zeileAus = (t) => console.log(t), zugAktiv = leseZugAktiv, gitToken = process.env.GH_TOKEN, git = gitLokal, zugTests = zugTestsTor({ gh, repoPfad: repo, git }) } = {}) {
   if (!/^[\w.-]+\/[\w.-]+$/.test(repo ?? '')) throw new Error('GITHUB_REPOSITORY fehlt oder ist ungültig')
   const stufeSkript = stufeAus ?? ((args) => mitLimit(args[0], args.slice(1), { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 }, { limitMs: STUFE_LIMIT_MS }))
   const zusammenfassung = process.env.GITHUB_STEP_SUMMARY
@@ -270,6 +271,7 @@ export function echteWelt({ gh = ghEcht, stufeAus, repo = process.env.GITHUB_REP
       const exit = nachrechnenMain([String(n)], ghNachrechnen, (t) => meldungen.push(t), undefined, git)
       return { exit, text: meldungen.join(' | ') }
     },
+    zugTests: (pr) => zugTests(pr.kopf, { fremd: pr.fremd }),
     bauCommittet: () => {
       const id = gh(['run', 'list', '--workflow', BAU, '--status', 'in_progress', '--limit', '1', '--json', 'databaseId', '--jq', '.[0].databaseId']).trim()
       return id !== '' && id !== 'null' && bauCommittetGerade(JSON.parse(gh(['run', 'view', id, '--json', 'jobs'])).jobs)

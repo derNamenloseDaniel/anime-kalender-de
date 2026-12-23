@@ -1,0 +1,12 @@
+[
+  {"name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["npx tsx pipeline/check-sonderfolgen.ts", "npx tsx pipeline/check-beleg-sonderfolgen.ts", "npx tsx pipeline/check-werbetarif-weg.ts", "npx tsx pipeline/check-angebot-stichtag.ts"]},
+  {"name": "Zwilling: fehlende Kennzeichnung fällt nicht auf", "tests": ["npx tsx pipeline/check-sonderfolgen.ts"], "aenderungen": [{"datei": "pipeline/check-sonderfolgen.ts", "suche": "JSON.stringify(b.sonderfolgen) !== mit.get(messungVon(b))", "ersetze": "false"}]},
+  {"name": "Zwilling: Spanne zählt nicht zur Messung", "tests": ["npx tsx pipeline/check-sonderfolgen.ts"], "aenderungen": [{"datei": "pipeline/check-sonderfolgen.ts", "suche": "(b.dubRanges ?? []).map((r) => [r.from, r.to])", "ersetze": "[]"}]},
+  {"name": "Schlüssel: sonderfolgen zählt mit", "tests": ["npx tsx pipeline/check-beleg-sonderfolgen.ts"], "aenderungen": [{"datei": "pipeline/lib/dub-confirmed.ts", "suche": "sonderfolgen: _s, ", "ersetze": ""}]},
+  {"name": "Schlüssel: Adresshinweis zählt mit", "tests": ["npx tsx pipeline/check-beleg-sonderfolgen.ts"], "aenderungen": [{"datei": "pipeline/lib/dub-confirmed.ts", "suche": "rest.note = rest.note.replace(ADRESSHINWEIS, '')", "ersetze": "rest.note = rest.note"}]},
+  {"name": "Schlüssel: Adresse zählt nicht", "tests": ["npx tsx pipeline/check-beleg-sonderfolgen.ts"], "aenderungen": [{"datei": "pipeline/lib/dub-confirmed.ts", "suche": "  return JSON.stringify(rest)\n", "ersetze": "  delete rest.url\n  return JSON.stringify(rest)\n"}]},
+  {"name": "Werbetarif bleibt im Namen", "tests": ["npx tsx pipeline/check-werbetarif-weg.ts"], "aenderungen": [{"datei": "shared/mappings-anbieter.ts", "suche": "with[\\s-]+ads$/i, '$1')", "ersetze": "mit[\\s-]+ads$/i, '$1')"}]},
+  {"name": "Weg je Name doppelt", "tests": ["npx tsx pipeline/check-werbetarif-weg.ts"], "aenderungen": [{"datei": "pipeline/bau/11-2-2-wege-ohne-weg.ts", "suche": "wege.some((w) => w.name === name) || ", "ersetze": ""}]},
+  {"name": "Stichtag: Schwelle 11", "tests": ["npx tsx pipeline/check-angebot-stichtag.ts"], "aenderungen": [{"datei": "pipeline/bau/angebot-stichtag.ts", "suche": "STICHTAG_AB = 12", "ersetze": "STICHTAG_AB = 11"}]},
+  {"name": "Stichtag: Anbieter zählt nicht", "tests": ["npx tsx pipeline/check-angebot-stichtag.ts"], "aenderungen": [{"datei": "pipeline/bau/angebot-stichtag.ts", "suche": "`${anbieter}|${seit}`", "ersetze": "`x|${seit}`"}]}
+]

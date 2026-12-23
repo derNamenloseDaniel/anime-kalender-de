@@ -10,12 +10,12 @@ export interface BelegAngabe {
   beleg?: string
 }
 
-export type BelegArt = 'justwatch' | 'hand' | 'katalog' | 'adn' | 'meldung' | 'tonspur' | 'handbeleg' | 'allgemein'
+export type BelegArt = 'justwatch' | 'hand' | 'katalog' | 'adn' | 'meldung' | 'tonspur' | 'netflix-eigen' | 'anderswo' | 'handbeleg' | 'allgemein'
 
 /** Der Beleg des Baus als Art und Datum (`hand@2026-11-12` → hand, 2026-11-12); unbekannte Arten zählen nicht. */
 function zerlegeBeleg(beleg: string | undefined): { art: BelegArt; datum: string } | undefined {
   const [art, datum = ''] = (beleg ?? '').split('@')
-  return art === 'hand' || art === 'katalog' || art === 'adn' || art === 'meldung' || art === 'tonspur' ? { art, datum } : undefined
+  return art === 'hand' || art === 'katalog' || art === 'adn' || art === 'meldung' || art === 'tonspur' || art === 'netflix-eigen' || art === 'anderswo' ? { art, datum } : undefined
 }
 
 /** Welcher Beleg-Hinweis gilt; steht als `data-beleg` am Abzeichen, damit Wächter die Verdrahtung sehen. */
@@ -33,6 +33,8 @@ const SCHLUESSEL: Record<BelegArt, Parameters<Translate>[0]> = {
   adn: 'detail.belegAdn',
   meldung: 'detail.belegMeldung',
   tonspur: 'detail.belegTonspur',
+  'netflix-eigen': 'detail.belegNetflixEigen',
+  anderswo: 'detail.belegAnderswo',
   handbeleg: 'detail.belegHandbeleg',
   allgemein: 'detail.belegDeutsch',
 }
@@ -43,7 +45,7 @@ function datumDeutsch(iso: string | undefined): string {
   return m ? `${m[3]}.${m[2]}.${m[1]}` : ''
 }
 
-/** Der Hinweis am Abzeichen „✓ Deutsch“: was belegt ist und, soweit der Datensatz es am Weg trägt, wodurch und seit wann. */
+/** Der Hinweis am Abzeichen „✓ Deutsch“: was belegt ist und, soweit der Datensatz es am Weg trägt, wodurch und seit wann; bei Wegen ohne Beleg, dass diese Seite nicht geprüft ist. */
 export function belegText(art: 'belegt' | 'jwDeutsch', beleg: BelegAngabe | undefined, t: Translate): string {
   const welche = belegArt(art, beleg)
   const datum = datumDeutsch(welche === 'justwatch' ? beleg?.stand : zerlegeBeleg(beleg?.beleg)?.datum)

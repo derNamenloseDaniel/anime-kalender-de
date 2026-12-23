@@ -124,12 +124,14 @@ const b17 = {
   releases: [release('r-da-1', 1), release('r-da-2', 2)],
   titles: [titel(1), titel(2)],
   cartoons: [titel(900)],
+  ohneSynchro: [titel(800), titel(801)],
   news: [
     { titel: 'Beides da', titelId: 1, meldungen: [meldung({ release: 'r-da-1' }), meldung({ release: 'r-da-2' })] },
     { titel: 'Release fehlt', titelId: 1, meldungen: [meldung({ release: 'r-weg-1' }), meldung({ release: 'r-da-1' }), meldung({ release: 'r-weg-2', datum: undefined })] },
     { titel: 'Titel fehlt', titelId: 77, meldungen: [meldung({ release: 'r-da-1' }), meldung({})] },
     { titel: 'Beides fehlt', titelId: 78, meldungen: [meldung({ release: 'r-weg-3' })] },
     { titel: 'Cartoon', titelId: 900, meldungen: [meldung({})] },
+    { titel: 'Nur angekündigt, ohne Synchro', titelId: 801, meldungen: [meldung({})] },
     { titel: 'Ohne Titelkennung', meldungen: [meldung({}), meldung({ release: 'r-da-2' })] },
     { titel: 'Abgelöst', titelId: 2, meldungen: [meldung({ release: 'r-alt', ersetzt: { von: 'x' } }), meldung({ release: 'r-alt2', zurueckgezogen: true })] },
     { titel: 'Abgelöst, Titel weg', titelId: 79, meldungen: [meldung({ release: 'r-alt3', ersetzt: true })] },
@@ -140,9 +142,9 @@ assert.equal(r17.id, 'DD-17')
 assert.deepEqual(
   r17.treffer.map((t) => t.schluessel),
   ['Release fehlt|r-weg-1', 'Release fehlt|r-weg-2', 'Titel fehlt|77', 'Titel fehlt|77', 'Beides fehlt|r-weg-3', 'Abgelöst, Titel weg|79'],
-  'Release-Zweig vor Titel-Zweig; Cartoon-Kennung und fehlende Titelkennung sind kein Treffer; abgelöste Meldung zählt nur über den Titel',
+  'Release-Zweig vor Titel-Zweig; Cartoon-Kennung, Titel ohne Synchro und fehlende Titelkennung sind kein Treffer; abgelöste Meldung zählt nur über den Titel',
 )
-assert.equal(r17.geprueft, 14, 'Nenner: jede Meldung')
+assert.equal(r17.geprueft, 15, 'Nenner: jede Meldung')
 assert.equal(r17.treffer[0].text, '„Release fehlt" (termin, 2026-11-01): Release r-weg-1 gibt es nicht mehr')
 assert.equal(r17.treffer[1].text, '„Release fehlt" (termin, ?): Release r-weg-2 gibt es nicht mehr', 'ohne Datum steht „?"')
 assert.equal(r17.treffer[2].text, '„Titel fehlt" (termin): Titel 77 gibt es nicht')

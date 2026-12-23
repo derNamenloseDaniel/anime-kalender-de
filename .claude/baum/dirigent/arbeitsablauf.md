@@ -15,6 +15,8 @@ Skill `regeln-im-detail`).
 zielführend. Vorher fragen nur bei: Geld, Außenwirkung, schwer Umkehrbarem, Serverstart,
 Umkehr einer Entscheidung, Rechtsgrauzone. Eine eigene Sperre (Hook, Zug-Halt, Werkzeug), die einen eindeutigen Fall aufhält, ist ein Werkzeugfehler: selbst entscheiden und die Sperre per PR schärfen, nie an Daniel eskalieren (Daniel, 03.12.2026).
 
+**Gesperrte Eingriffe gar nicht erst versuchen (Daniel, 23.12.2026: „keine user questions erlaubt“):** Schon ein einziger gesperrter Versuch öffnet am Turn-Ende ein Freigabefenster. Workflows oder Schutzregeln schalten, fremde Läufe beenden, Zweige löschen (außer `zug-halt`), global installieren: Weg ohne Eingriff nehmen oder F-Zeile. „F<n> test“ erlaubt genau einen Versuch dieses Befehls in einer Untersitzung, ist kein „ja“.
+
 **Nichts Asynchrones ohne Besitzer, Frist und Eintrag:** jedes Skript, das nach der Antwort weiterläuft, startet über `prozess-register.mjs` (Frist ≤ 4 h), nie `python -`/Heredoc/Schleife ohne Grenze; vor Turn- und Sitzungsende `list` und `aufraeumen` (Skill `hintergrundprozesse`, Wächter-Hook meldet Reste).
 
 **Globale Sitzung = Projekte nur lesen.** Startet eine Sitzung ohne Projekt (Scratch-Ordner,

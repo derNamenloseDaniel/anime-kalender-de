@@ -85,6 +85,8 @@ pipeline/check-anime2you-namensfaelle.ts
 pipeline/check-anime2you-produktzusatz.ts
 pipeline/check-anime2you-rubriken.ts
 pipeline/check-anime2you-sammel-tabelle.ts
+pipeline/check-disc-band-im-namen.ts
+pipeline/check-disc-juengere-meldung.ts
 pipeline/check-anime2you-uebernahme-bau.ts
 pipeline/check-anime2you-uebernahme.ts
 pipeline/check-anime2you-rhythmus-grenzen.ts
@@ -262,6 +264,7 @@ pipeline/check-db-staffel-kachel.ts
 pipeline/check-detektiv-funde.ts
 pipeline/check-durchsicht-ersetzen.ts
 pipeline/check-deutsch-belegt-klaeren.ts
+pipeline/check-deutsch-erschienen.ts
 pipeline/check-deutsche-folgenzahl-hinweis.ts
 pipeline/check-deutsche-folgenzahl.ts
 pipeline/check-disc-anisearch-bau.ts
@@ -286,8 +289,11 @@ pipeline/check-disc-teil-verdrahtung.ts
 pipeline/check-disc-termin-frische-lauf.ts
 pipeline/check-disc-termin-frische.ts
 pipeline/check-disc-uebersicht-teile.ts
+pipeline/check-disc-oger-termin.ts
 pipeline/check-disc-verschiebung-passend.ts
 pipeline/check-disc-verschiebung-staffel.ts
+pipeline/check-disc-shop-termin.ts
+pipeline/check-disc-verschiebung-titelname.ts
 pipeline/check-disc-zuordnung.ts
 pipeline/check-disney-gesamtnummer.ts
 pipeline/check-disney-staffel-nein.ts
@@ -646,6 +652,7 @@ pipeline/check-neue-quellen-lauf.ts
 pipeline/check-neue-quellen-lib.ts
 pipeline/check-neuigkeiten-panel.ts
 pipeline/check-news-altbestand.ts
+pipeline/check-news-beleg-termin.ts
 pipeline/check-news-cr-zuordnung.ts
 pipeline/check-news-einfrieren.ts
 pipeline/check-news-felder-bestand-ablauf.ts
@@ -655,6 +662,7 @@ pipeline/check-news-offiziell.ts
 pipeline/check-preisaktion-fehler.ts
 pipeline/check-preisaktion.ts
 pipeline/check-news-rhythmus.ts
+pipeline/check-news-rueckzug.ts
 pipeline/check-news-staffel-zuordnung.ts
 pipeline/check-norm-schluessel.ts
 pipeline/check-notiz-fassung.ts
@@ -1223,6 +1231,7 @@ pipeline/check-anbieter-umwandeln-luecken.ts
 pipeline/check-anbieter-luecken-bericht.ts
 pipeline/check-pille-schild.ts
 pipeline/check-pille-je-anbieter.ts
+pipeline/check-pille-je-shop.ts
 pipeline/check-cours-teile.ts
 pipeline/check-aniverse-wird-kanal.ts
 pipeline/check-aniverse-wird-kanal-abschluss.ts
@@ -1234,6 +1243,7 @@ pipeline/check-lauf-speicher.ts
 pipeline/check-cr-sammelblock.ts
 pipeline/check-auto-release-je-titel.ts
 tools/daten-detektiv-regeln-rundgang.test.ts
+tools/daten-detektiv-regeln-meldungen.test.ts
 tools/daten-detektiv-seite-laden.test.ts
 tools/daten-detektiv-entschieden.test.ts
 pipeline/check-gesehen-bis-stapel.ts
@@ -1241,3 +1251,5 @@ pipeline/check-gesehen-abgleich.ts
 pipeline/check-gesehen-verdrahtung.ts
 pipeline/check-gesehen-feld.ts
 pipeline/check-cours-hinweis.ts
+pipeline/check-widerspruch-marken.ts
+pipeline/check-cr-fremde-serie.ts

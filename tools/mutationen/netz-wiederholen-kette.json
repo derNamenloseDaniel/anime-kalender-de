@@ -22,22 +22,22 @@
   },
   {
     "name": "restSkripte:37 Glied mit Wiederholung wird nicht gelesen",
-    "aenderungen": [{ "datei": "tools/pr-bestand-vergleich.mjs", "suche": "/^(?:npm run|node tools\\/netz-wiederholen\\.mjs) (\\S+)$/", "ersetze": "/^npm run (\\S+)$/", "zeile": 37 }],
+    "aenderungen": [{ "datei": "tools/pr-bestand-vergleich.mjs", "suche": "/^(?:npm run|node tools\\/netz-wiederholen\\.mjs) (\\S+)$/", "ersetze": "/^npm run (\\S+)$/", "zeile": 38 }],
     "tests": ["node tools/netz-wiederholen-cli.test.mjs"]
   },
   {
     "name": "roteAusListe:56 Netz-Zusatz im Namen der roten Prüfung bleibt",
-    "aenderungen": [{ "datei": "tools/pr-bestand-vergleich.mjs", "suche": "( \\(nicht prüfbar \\(Netz\\)\\))?$/", "ersetze": "()$/", "zeile": 56 }],
+    "aenderungen": [{ "datei": "tools/pr-bestand-vergleich.mjs", "suche": "( \\(nicht prüfbar \\(Netz\\)\\))?$/", "ersetze": "()$/", "zeile": 57 }],
     "tests": ["node tools/pr-bestand-vergleich.test.mjs"]
   },
   {
     "name": "roteImStand:122 Einzelprüfung ohne Wiederholung bei Exit 3",
-    "aenderungen": [{ "datei": "tools/pr-bestand-vergleich.mjs", "suche": "const r = await mitNetzWiederholung(() => lauf('npm', ['run', skript], wurzel), { pauseS: netzPause() })", "ersetze": "const r = await lauf('npm', ['run', skript], wurzel)", "zeile": 122 }],
+    "aenderungen": [{ "datei": "tools/pr-bestand-vergleich.mjs", "suche": "const r = await mitNetzWiederholung(() => lauf('npm', ['run', skript], wurzel), { pauseS: netzPause() })", "ersetze": "const r = await lauf('npm', ['run', skript], wurzel)", "zeile": 123 }],
     "tests": ["node tools/pr-bestand-vergleich.test.mjs"]
   },
   {
     "name": "roteImStand:126 bleibender Netzfehler wie Absturz gezählt",
-    "aenderungen": [{ "datei": "tools/pr-bestand-vergleich.mjs", "suche": "rote.set(skript, r.netz ? netzOhneZaehlung(", "ersetze": "rote.set(skript, false ? netzOhneZaehlung(", "zeile": 126 }],
+    "aenderungen": [{ "datei": "tools/pr-bestand-vergleich.mjs", "suche": "rote.set(skript, r.netz ? netzOhneZaehlung(", "ersetze": "rote.set(skript, false ? netzOhneZaehlung(", "zeile": 127 }],
     "tests": ["node tools/pr-bestand-vergleich.test.mjs"]
   },
   {

@@ -1,4 +1,4 @@
-import { createContext, useContext, type CSSProperties, type ReactNode } from 'react'
+import { createContext, isValidElement, useContext, type CSSProperties, type ReactNode } from 'react'
 import { Tooltip } from '../ui.tsx'
 import { useLang, type Translate } from '../../lib/i18n.tsx'
 import { primeUebersicht } from '@shared/prime-uebersicht.ts'
@@ -60,6 +60,7 @@ export function Pille({ name, anbieter, farbe, ziel, url, unten, titel, titelKop
   const { t } = useLang()
   const raster = useContext(PillenRaster)
   const alsOption = useContext(AlsOption)
+  const kopfOffen = useContext(KopfSagtOffen)
   const fuell = breit || raster
   const href = primeUebersicht(ziel?.url ?? url) || undefined
   /* Ohne Titelseite kein Link und keine Suche (Daniel, 17.12.2026): die Pille sagt „Link folgt“ und reagiert nicht wie ein Link.
@@ -80,7 +81,7 @@ export function Pille({ name, anbieter, farbe, ziel, url, unten, titel, titelKop
     </span>
   )
   const hinweis = hinweisMitKopf(titelKopf, titel)
-  if (alsOption) return <PillenOption {...{ name, anbieter, ziel, hinweis, unten, status, durchgestrichen, eckKnopf, aktion, fuss }} />
+  if (alsOption) return <PillenOption {...{ name, anbieter, ziel, hinweis, unten, status, durchgestrichen, eckKnopf, aktion, fuss }} stumm={ohneSichtbaresSchild(status, kopfOffen)} />
   const kopf = hinweis ? (
     <Tooltip text={hinweis} seite="oben" className={fuell ? 'flex min-w-0 max-w-full flex-1' : 'min-w-0 max-w-full'}>
       {haupt}
@@ -184,6 +185,12 @@ export function DubStatus({ art, beleg, teilweise, nurLuecke }: { art: DubStatus
       {sichtbar}
     </span>
   )
+}
+
+/** Zeichnet das Schild nichts Sichtbares (`DubStatus` voll deutsch, oder „offen“, wo der Bereich es sagt)? Dann braucht eine Option den Namen. */
+function ohneSichtbaresSchild(status: ReactNode, kopfOffen: boolean): boolean {
+  if (!isValidElement<{ art: DubStatusArt | 'nurOmu'; teilweise?: string }>(status) || status.type !== DubStatus) return false
+  return !status.props.teilweise && !schildSichtbar(status.props.art, kopfOffen)
 }
 
 /**

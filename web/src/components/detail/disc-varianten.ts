@@ -150,8 +150,21 @@ export function spaetestes(v: Variante): string {
   return Object.values(v.datumJe).filter(Boolean).sort().pop() ?? ''
 }
 
+/**
+ * **Ein verschobener Tag gilt nicht mehr** (DD-37): aniSearch zieht Verschiebungen nicht nach. Führen die Quellen des Termins den Tag
+ * einer Zeile als überholt, steht dort der Tag aus dem Kalender („Die letzte Blüte“: 28.01. → 25.02.2027). Andere Abweichungen bleiben.
+ */
+function ohneVerschobeneTage(v: Variante): Variante {
+  const kalender = v.release?.schedule.firstEpisodeDate
+  if (!kalender) return v
+  const alt = new Set(v.release!.quellen?.filter((q) => q.stand === 'ueberholt').map((q) => q.sagt))
+  const datumJe = { ...v.datumJe }
+  for (const f of v.formate) if (alt.has(datumJe[f])) datumJe[f] = kalender
+  return { ...v, datumJe }
+}
+
 export function variantenVon(ausgaben: Ausgabe[], titel: string): Variante[] {
-  return fuegeZusammen(ausgaben.map((a) => ausAusgabe(a, titel))).sort(
+  return fuegeZusammen(ausgaben.map((a) => ausAusgabe(a, titel))).map(ohneVerschobeneTage).sort(
     (a, b) => spaetestes(b).localeCompare(spaetestes(a)) || (b.nummer ?? 0) - (a.nummer ?? 0) || a.name.localeCompare(b.name),
   )
 }

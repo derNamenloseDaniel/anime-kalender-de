@@ -58,3 +58,6 @@ an — eine britische Blu-ray sah damit aus wie eine deutsche von Crunchyroll, u
 angebliche Widersprüche gingen allein darauf zurück. Erkennbar sind sie am Flaggenbild im
 Block (`class="flag" alt="us"`); **deutsche Ausgaben tragen keine Flagge**. 28 von 122
 Vorschlägen waren ausländisch.
+
+**Shop-Tag und Handelstag derselben Ausgabe (23.12.2026):** Übernimmt der Bau den Shop-Tag eines Artikels, trägt der Name den Shop
+(„Kill Blue (polyband-Shop)“, `lib/disc-shop-termin.ts`); beide Einträge bleiben, weil beide Tage belegt sind.

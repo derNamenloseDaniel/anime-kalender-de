@@ -99,7 +99,7 @@ export function schreibeDatensatz({
   uebernehmeSpaeteBefunde(allTitles)
 
   tonDerKanalWege(allTitles, releases, jwNeinAnSeite())
-  kennzeichneBelegeAusDateien(allTitles, motnTon)
+  kennzeichneBelegeAusDateien(allTitles, motnTon, releases)
   streicheGesperrteBelegeImBau(allTitles)
   entferneUeberholteHinweise(allTitles)
   markiereNummernspruengeImBau(allTitles)

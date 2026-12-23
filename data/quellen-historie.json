@@ -1025,18 +1025,51 @@
   ],
   "inazuma-eleven-movie-team-oger": [
     {
+      "url": "https://www.anime2you.de/news/1087082/22-animoon-ksm-polyband-disc-termine-verschoben/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-23",
+      "sagt": "2027-03-26",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1056385/22-verschiebungen-animoon-crunchyroll-peppermint/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-23",
+      "sagt": "2026-12-18",
+      "stand": "ueberholt",
+      "grund": "Termin verschoben auf: 2027-03-26"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1072337/animoon-polyband-20-disc-verschiebungen/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-23",
+      "sagt": "2027-01-29",
+      "stand": "ueberholt",
+      "grund": "Termin verschoben auf: 2027-03-26"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1074177/inazuma-eleven-staffel-1-blu-ray-design/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-23",
+      "sagt": "2027-01-29",
+      "stand": "ueberholt",
+      "grund": "Termin verschoben auf: 2027-03-26"
+    },
+    {
       "url": "https://www.anime2you.de/news/1033082/disc-neuheiten-august-2026/",
       "name": "anime2you.de",
       "gesehenAm": "2026-10-01",
-      "stand": "aktuell",
-      "sagt": "2026-11-06"
+      "sagt": "2026-11-06",
+      "stand": "ueberholt",
+      "grund": "Termin verschoben auf: 2027-03-26"
     },
     {
       "url": "https://www.anime2you.de/news/1035909/24-blu-ray-termine-verschoben/",
       "name": "anime2you.de",
       "gesehenAm": "2026-10-01",
-      "stand": "aktuell",
-      "sagt": "2026-11-06"
+      "sagt": "2026-11-06",
+      "stand": "ueberholt",
+      "grund": "Termin verschoben auf: 2027-03-26"
     }
   ],
   "nukitashi-vol1": [
@@ -2461,10 +2494,16 @@
   ],
   "adn-1160-s1-20241003-185660": [
     {
+      "url": "https://news.animationdigitalnetwork.com/de/2026/12/21/dan-da-dan-staffel-3-juli-2027-film-2028/",
+      "name": "news.animationdigitalnetwork.com",
+      "gesehenAm": "2026-12-23",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://news.animationdigitalnetwork.com/de/2026/11/10/adn-erscheint-mit-app-auf-fire-tv-und-ps4/",
       "name": "news.animationdigitalnetwork.com",
       "gesehenAm": "2026-11-14",
-      "stand": "aktuell"
+      "stand": "vermutlich-ueberholt"
     },
     {
       "url": "https://gw.api.animationdigitalnetwork.com/video/show/1160",
@@ -2495,7 +2534,7 @@
       "url": "https://news.animationdigitalnetwork.com/de/2026/06/29/maedchen-mit-toedlichen-waffen-gunslinger-girl-jetzt-bei-adn/",
       "name": "news.animationdigitalnetwork.com",
       "gesehenAm": "2026-10-01",
-      "stand": "aktuell",
+      "stand": "vermutlich-ueberholt",
       "sagt": "2026-06-29"
     }
   ],
@@ -2512,7 +2551,7 @@
       "url": "https://news.animationdigitalnetwork.com/de/2026/06/29/maedchen-mit-toedlichen-waffen-gunslinger-girl-jetzt-bei-adn/",
       "name": "news.animationdigitalnetwork.com",
       "gesehenAm": "2026-10-01",
-      "stand": "aktuell",
+      "stand": "vermutlich-ueberholt",
       "sagt": "2026-06-29"
     }
   ],
@@ -2977,10 +3016,16 @@
   ],
   "adn-1272": [
     {
+      "url": "https://news.animationdigitalnetwork.com/de/2026/12/22/witch-watch-staffel-2-oktober-2027-teaser/",
+      "name": "news.animationdigitalnetwork.com",
+      "gesehenAm": "2026-12-23",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://news.animationdigitalnetwork.com/de/2026/11/16/witch-watch-staffel-2-ausstrahlung-in-2027-manga-beendet/",
       "name": "news.animationdigitalnetwork.com",
       "gesehenAm": "2026-11-17",
-      "stand": "aktuell"
+      "stand": "vermutlich-ueberholt"
     },
     {
       "url": "https://gw.api.animationdigitalnetwork.com/video/show/1272",
@@ -3390,6 +3435,12 @@
   ],
   "adn-405-s1-20250115": [
     {
+      "url": "https://news.animationdigitalnetwork.com/de/2026/12/21/my-hero-academia-neuer-film/",
+      "name": "news.animationdigitalnetwork.com",
+      "gesehenAm": "2026-12-23",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://gw.api.animationdigitalnetwork.com/video/show/405",
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
@@ -3399,6 +3450,12 @@
     }
   ],
   "adn-405-s2-20250115": [
+    {
+      "url": "https://news.animationdigitalnetwork.com/de/2026/12/21/my-hero-academia-neuer-film/",
+      "name": "news.animationdigitalnetwork.com",
+      "gesehenAm": "2026-12-23",
+      "stand": "aktuell"
+    },
     {
       "url": "https://gw.api.animationdigitalnetwork.com/video/show/405",
       "name": "ADN API",
@@ -3753,6 +3810,12 @@
   ],
   "adn-948": [
     {
+      "url": "https://news.animationdigitalnetwork.com/de/2026/12/21/one-piece-film-god-valley-starttermin-teaser/",
+      "name": "news.animationdigitalnetwork.com",
+      "gesehenAm": "2026-12-23",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://gw.api.animationdigitalnetwork.com/video/show/948",
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
@@ -4101,6 +4164,12 @@
   ],
   "adn-882": [
     {
+      "url": "https://news.animationdigitalnetwork.com/de/2026/12/21/one-piece-film-god-valley-starttermin-teaser/",
+      "name": "news.animationdigitalnetwork.com",
+      "gesehenAm": "2026-12-23",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://gw.api.animationdigitalnetwork.com/video/show/882",
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
@@ -4420,6 +4489,13 @@
     }
   ],
   "sailor-moon-super-s-2026-12-04": [
+    {
+      "url": "https://www.anime2you.de/news/1045437/30-crunchyroll-animoon-termine-verschoben/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-23",
+      "sagt": "2027-01-15",
+      "stand": "aktuell"
+    },
     {
       "url": "https://www.anime2you.de/news/1056789/akiba-pass-shop-sailor-moon-und-mehr/",
       "name": "anime2you.de",
@@ -4943,16 +5019,35 @@
   ],
   "sakamoto-days-teil-2-vol-3-2026-11-13": [
     {
+      "url": "https://www.anime2you.de/news/1087082/22-animoon-ksm-polyband-disc-termine-verschoben/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-23",
+      "sagt": "2027-02-12",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1061001/neun-animoon-crunchyroll-hardball-disc-verschiebungen/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-23",
+      "sagt": "2027-01-15",
+      "stand": "ueberholt",
+      "grund": "Termin verschoben auf: 2027-02-12"
+    },
+    {
       "url": "https://www.anime2you.de/news/1068595/28-blu-ray-verschiebungen/",
       "name": "anime2you.de",
       "gesehenAm": "2026-11-11",
-      "stand": "aktuell"
+      "sagt": "2027-01-29",
+      "stand": "ueberholt",
+      "grund": "Termin verschoben auf: 2027-02-12"
     },
     {
       "url": "https://www.anisearch.de/article/201864,sakamoto-days-vol-3-4-limited-steelcase-edition-blu-ray",
       "name": "anisearch.de",
       "gesehenAm": "2026-10-02",
-      "stand": "aktuell"
+      "sagt": "2027-01-29",
+      "stand": "ueberholt",
+      "grund": "Termin verschoben auf: 2027-02-12"
     },
     {
       "url": "sakamoto-days-vol-3-4-limited-steelcase-edition-blu-ray",
@@ -4960,21 +5055,32 @@
       "gesehenAm": "2026-10-01",
       "stand": "ueberholt",
       "sagt": "2026-11-13",
-      "grund": "Termin verschoben auf: 2027-01-29"
+      "grund": "Termin verschoben auf: 2027-02-12"
     }
   ],
   "sakamoto-days-teil-2-vol-4-2026-12-18": [
     {
+      "url": "https://www.anime2you.de/news/1087082/22-animoon-ksm-polyband-disc-termine-verschoben/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-23",
+      "sagt": "2027-03-12",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1068595/28-blu-ray-verschiebungen/",
       "name": "anime2you.de",
       "gesehenAm": "2026-11-11",
-      "stand": "aktuell"
+      "sagt": "2027-03-05",
+      "stand": "ueberholt",
+      "grund": "Termin verschoben auf: 2027-03-12"
     },
     {
       "url": "https://www.anisearch.de/article/201866,sakamoto-days-vol-4-4-limited-steelcase-edition-blu-ray",
       "name": "anisearch.de",
       "gesehenAm": "2026-10-02",
-      "stand": "aktuell"
+      "sagt": "2027-03-05",
+      "stand": "ueberholt",
+      "grund": "Termin verschoben auf: 2027-03-12"
     },
     {
       "url": "sakamoto-days-vol-4-4-limited-steelcase-edition-blu-ray",
@@ -4982,7 +5088,7 @@
       "gesehenAm": "2026-10-01",
       "stand": "ueberholt",
       "sagt": "2026-12-25",
-      "grund": "Termin verschoben auf: 2027-03-05"
+      "grund": "Termin verschoben auf: 2027-03-12"
     },
     {
       "url": "https://www.anime2you.de/news/1052846/animoon-crunchyroll-ksm-25-verschiebungen/",
@@ -4990,7 +5096,7 @@
       "gesehenAm": "2026-10-01",
       "stand": "ueberholt",
       "sagt": "2026-12-25",
-      "grund": "Termin verschoben auf: 2027-03-05"
+      "grund": "Termin verschoben auf: 2027-03-12"
     }
   ],
   "my-gift-lvl-9999-unlimited-gacha-backstabbed-in-a-backwater-dungeon-i-m-out-for-": [
@@ -5241,6 +5347,13 @@
   ],
   "sailor-moon-s-2026-11-06": [
     {
+      "url": "https://www.anime2you.de/news/1045437/30-crunchyroll-animoon-termine-verschoben/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-23",
+      "sagt": "2026-12-18",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1056789/akiba-pass-shop-sailor-moon-und-mehr/",
       "name": "anime2you.de",
       "gesehenAm": "2026-10-13",
@@ -5314,6 +5427,13 @@
     }
   ],
   "sailor-moon-r-2026-11-06": [
+    {
+      "url": "https://www.anime2you.de/news/1068595/28-blu-ray-verschiebungen/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-23",
+      "sagt": "2026-11-20",
+      "stand": "aktuell"
+    },
     {
       "url": "https://www.anime2you.de/news/1056789/akiba-pass-shop-sailor-moon-und-mehr/",
       "name": "anime2you.de",
@@ -5404,6 +5524,13 @@
     }
   ],
   "sailor-moon-sailor-stars-2027-01-15": [
+    {
+      "url": "https://www.anime2you.de/news/1045437/30-crunchyroll-animoon-termine-verschoben/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-23",
+      "sagt": "2027-02-19",
+      "stand": "aktuell"
+    },
     {
       "url": "https://www.anime2you.de/news/1056789/akiba-pass-shop-sailor-moon-und-mehr/",
       "name": "anime2you.de",
@@ -6043,11 +6170,19 @@
   ],
   "auto-1313-disc": [
     {
+      "url": "https://www.anime2you.de/news/1087082/22-animoon-ksm-polyband-disc-termine-verschoben/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-23",
+      "sagt": "2027-01-28",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1052231/digimon-adventure-02-blu-ray-komplettbox/",
       "name": "anime2you.de",
       "gesehenAm": "2026-10-01",
       "sagt": "2026-12-10",
-      "stand": "aktuell"
+      "stand": "ueberholt",
+      "grund": "Termin verschoben auf: 2027-01-28"
     }
   ],
   "auto-1638-disc": [
@@ -10374,36 +10509,54 @@
   ],
   "auto-a2y-198113-disc-2027-01-29": [
     {
+      "url": "https://www.anime2you.de/news/1087082/22-animoon-ksm-polyband-disc-termine-verschoben/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-23",
+      "sagt": "2027-02-26",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/",
       "name": "anime2you.de",
       "gesehenAm": "2026-12-09",
       "sagt": "2027-01-29",
-      "stand": "aktuell",
-      "ausgabeHinweis": "Vol 1"
+      "stand": "ueberholt",
+      "ausgabeHinweis": "Vol 1",
+      "grund": "Termin verschoben auf: 2027-02-26"
     },
     {
       "url": "https://www.anime2you.de/news/1076257/akiba-pass-shop-sechs-polyband-neuheiten/",
       "name": "anime2you.de",
       "gesehenAm": "2026-12-05",
       "sagt": "2027-01-29",
-      "stand": "vermutlich-ueberholt"
+      "stand": "ueberholt",
+      "grund": "Termin verschoben auf: 2027-02-26"
     }
   ],
   "auto-a2y-180746-disc-2027-01-29": [
     {
+      "url": "https://www.anime2you.de/news/1087082/22-animoon-ksm-polyband-disc-termine-verschoben/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-23",
+      "sagt": "2027-02-26",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/",
       "name": "anime2you.de",
       "gesehenAm": "2026-12-09",
       "sagt": "2027-01-29",
-      "stand": "aktuell",
-      "ausgabeHinweis": "Vol 1"
+      "stand": "ueberholt",
+      "ausgabeHinweis": "Vol 1",
+      "grund": "Termin verschoben auf: 2027-02-26"
     },
     {
       "url": "https://www.anime2you.de/news/1076257/akiba-pass-shop-sechs-polyband-neuheiten/",
       "name": "anime2you.de",
       "gesehenAm": "2026-12-05",
       "sagt": "2027-01-29",
-      "stand": "vermutlich-ueberholt"
+      "stand": "ueberholt",
+      "grund": "Termin verschoben auf: 2027-02-26"
     }
   ],
   "auto-a2y-170695-primevideo": [
@@ -10697,10 +10850,16 @@
   ],
   "adn-1160-s1-20240925": [
     {
+      "url": "https://news.animationdigitalnetwork.com/de/2026/12/21/dan-da-dan-staffel-3-juli-2027-film-2028/",
+      "name": "news.animationdigitalnetwork.com",
+      "gesehenAm": "2026-12-23",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://news.animationdigitalnetwork.com/de/2026/11/10/adn-erscheint-mit-app-auf-fire-tv-und-ps4/",
       "name": "news.animationdigitalnetwork.com",
       "gesehenAm": "2026-12-09",
-      "stand": "aktuell"
+      "stand": "vermutlich-ueberholt"
     },
     {
       "url": "https://gw.api.animationdigitalnetwork.com/video/show/1160",

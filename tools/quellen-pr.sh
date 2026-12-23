@@ -52,6 +52,7 @@ source "$(dirname "${BASH_SOURCE[0]}")/quellen-liste.sh"
 source "$(dirname "${BASH_SOURCE[0]}")/quellen-aufsetzen.sh"
 source "$(dirname "${BASH_SOURCE[0]}")/quellen-pruefen.sh"
 source "$(dirname "${BASH_SOURCE[0]}")/quellen-bauprobe.sh"
+source "$(dirname "${BASH_SOURCE[0]}")/quellen-zurueckhalten.sh"
 
 # `tools/daten-pr-mergen.sh` und `claude-daten-merge.yml` überspringen Titel mit dieser Marke.
 MARKE_ROT="[Prüfung rot]"
@@ -187,8 +188,13 @@ fi
 # **Vor dem Einreichen prüfen (17.10.2026):** Ein Fund, der die Datenprüfungen (`check:logic`) bricht, darf nicht still auf `main` landen — und nicht still verloren gehen.
 # Rot: Der Pull Request entsteht trotzdem, mit Titelpräfix, Label und dem Grund im Text; gemergt wird er nicht (ein Mensch löst, `tools/daten-pr-mergen.sh`).
 PRUEF_ROT=0
+# Fund-Schlüssel: Ein Workflow hat mehrere Einreicher (refresh-weekly: sieben Jobs), ein neuer roter PR löst nur denselben Fund ab (`tools/rote-sammler-prs.mjs`).
+SCHLUESSEL="${GITHUB_WORKFLOW:-lokal}/${GITHUB_JOB:-lokal}/$NACHRICHT"
 # Zeilen des roten Grunds im PR-Text; der Probebau meldet bis zu 20 ✖-Zeilen plus Zählzeile und Protokollende (siehe quellen-bauprobe.sh).
 PRUEF_ZEILEN=20
+# Text zu zurückgehaltenen Titeln (tools/sammel-zurueckhalten.mjs) bzw. der Grund, warum keine zurückgehalten wurden.
+ZURUECK_TEXT=""
+NICHT_ZURUECK=""
 PRUEF_GRUND="$(quellen_pruefen)" || PRUEF_ROT=1
 # Ist `main` selbst rot, zählen nur die Fehler, die erst der Fund bringt: sonst bliebe jeder Sammler-PR markiert liegen, und nach der Reparatur löste ihn nichts.
 if [ "$PRUEF_ROT" = 1 ]; then
@@ -203,11 +209,24 @@ fi
 # Probebau (nur wenn der Einreicher ihn verlangt): ein Fund, der erst beim Bau bricht, bleibt als roter PR liegen statt `main` rot zu machen.
 if [ "$PRUEF_ROT" = 0 ] && [ "${QUELLEN_BAUPROBE:-}" = 1 ]; then
   PRUEF_ZEILEN=32
+  ZURUECK_ORDNER="$(mktemp -d)"
   PRUEF_GRUND="$(quellen_bauprobe)" || PRUEF_ROT=1
+  # Hängt das Ergebnis nur an einzelnen Titeln, bleibt deren neuer Stand draußen und der Rest geht durch (tools/quellen-zurueckhalten.sh).
+  if [ -f "$ZURUECK_ORDNER/titel.json" ]; then
+    if NICHT_ZURUECK="$(quellen_zurueckhalten)"; then
+      PRUEF_ROT=0
+      ZURUECK_TEXT="$(cat "$ZURUECK_ORDNER/bericht.md")"
+    else
+      echo "::warning title=Titel nicht zurückgehalten::$NICHT_ZURUECK"
+    fi
+  elif [ "$PRUEF_ROT" = 0 ]; then
+    quellen_zurueck_aufheben
+  else
+    NICHT_ZURUECK="$(head -1 "$ZURUECK_ORDNER/warum-nicht.txt" 2>/dev/null)" || NICHT_ZURUECK=""
+  fi
+  rm -rf "$ZURUECK_ORDNER"
 fi
 TITEL="$NACHRICHT"
-# Fund-Schlüssel: Ein Workflow hat mehrere Einreicher (refresh-weekly: sieben Jobs), ein neuer roter PR löst nur denselben Fund ab (`tools/rote-sammler-prs.mjs`).
-SCHLUESSEL="${GITHUB_WORKFLOW:-lokal}/${GITHUB_JOB:-lokal}/$NACHRICHT"
 BODY="Automatisch eingereicht von **${GITHUB_WORKFLOW:-lokal}** (Lauf ${GITHUB_RUN_ID:-—}).
 <!-- fund-schluessel: $SCHLUESSEL -->"
 if [ "$PRUEF_ROT" = 1 ]; then
@@ -219,8 +238,19 @@ if [ "$PRUEF_ROT" = 1 ]; then
 \`\`\`
 $(printf '%s\n' "$PRUEF_GRUND" | head -"$PRUEF_ZEILEN")
 \`\`\`
-
+${NICHT_ZURUECK:+
+Einzelne Titel zurückhalten ging nicht: $NICHT_ZURUECK
+}
 Beheben, dann den Titelpräfix mit \`gh pr edit <Nr> --title\` entfernen und \`tools/daten-pr-mergen.sh <Nr>\` laufen lassen."
+fi
+if [ -n "$ZURUECK_TEXT" ]; then
+  BODY="$BODY
+
+$ZURUECK_TEXT"
+  ART=warning
+  if printf '%s' "$ZURUECK_TEXT" | grep -q 'ALARM'; then ART=error; fi
+  echo "::$ART title=Titel zurückgehalten::$(printf '%s' "$ZURUECK_TEXT" | tr '\n' ' ' | cut -c1-900)"
+  if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then printf '%s\n' "$ZURUECK_TEXT" >> "$GITHUB_STEP_SUMMARY"; fi
 fi
 BODY="$BODY
 
@@ -265,6 +295,20 @@ pr_anlegen() {
   echo "::error::Der Pull Request konnte nach drei Versuchen nicht angelegt werden: $letzter"
   return 1
 }
+
+# Schließt die roten PRs desselben Funds, die PR $NUMMER ablöst (`tools/rote-sammler-prs.mjs <Modus>`); ihr Zweig bleibt erhalten, derselbe Job holt auf frischem main alles neu.
+# Scheitert das Nachsehen, bleiben sie offen (Warnung), der Lauf geht weiter.
+rote_prs_abloesen() {
+  local alte alt
+  if ! alte="$(gh pr list --state open --limit 100 --json number,title,body | node "$(dirname "${BASH_SOURCE[0]}")/rote-sammler-prs.mjs" "$1" "$SCHLUESSEL" "$NUMMER")"; then
+    echo "::warning title=Ältere rote PRs nicht abgelöst::Die Liste offener Pull Requests war nicht lesbar; ältere rote PRs desselben Funds bleiben offen."
+    return 0
+  fi
+  for alt in $alte; do
+    gh pr close "$alt" --comment "Abgelöst durch #$NUMMER ($2). Der Zweig bleibt erhalten." >/dev/null 2>&1 || true
+  done
+}
+
 PR=""
 pr_anlegen || exit 1
 NUMMER="$(printf '%s' "$PR" | grep -oE '[0-9]+$' || true)"
@@ -275,14 +319,8 @@ if [ "$PRUEF_ROT" = 1 ]; then
   # Das Label ist eine Zugabe: Fehlt es oder schlägt das Anlegen fehl, bleibt der Titelpräfix als Markierung.
   gh label create "$LABEL_ROT" --color B60205 --description "Datenprüfung rot, nicht gemergt" --force >/dev/null 2>&1 || true
   gh pr edit "$ZWEIG" --add-label "$LABEL_ROT" >/dev/null 2>&1 || true
-  # Grenze: Je Fund liegt höchstens ein roter PR offen; die älteren löst der neue ab (ihr Zweig bleibt erhalten, derselbe Job holt auf frischem main alles neu).
-  if ! ALTE="$(gh pr list --state open --limit 100 --json number,title,body | node "$(dirname "${BASH_SOURCE[0]}")/rote-sammler-prs.mjs" nummern "$SCHLUESSEL" "$NUMMER")"; then
-    ALTE=""
-    echo "::warning title=Ältere rote PRs nicht abgelöst::Die Liste offener Pull Requests war nicht lesbar; ältere rote PRs desselben Funds bleiben offen."
-  fi
-  for alt in $ALTE; do
-    gh pr close "$alt" --comment "Abgelöst durch #$NUMMER (neuerer roter Fund desselben Jobs). Der Zweig bleibt erhalten." >/dev/null 2>&1 || true
-  done
+  # Grenze: Je Fund liegt höchstens ein roter PR offen; die älteren löst der neue ab.
+  rote_prs_abloesen nummern "neuerer roter Fund desselben Jobs"
   echo "::warning title=Datenprüfung rot::Pull Request $NUMMER ist eingereicht, aber nicht gemergt: $(printf '%s' "$PRUEF_GRUND" | tr '\n' ' ' | cut -c1-300)"
   if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
     { echo "### Pull Request $NUMMER nicht gemergt (Prüfung rot)"; echo '```'; printf '%s\n' "$PRUEF_GRUND" | head -"$PRUEF_ZEILEN"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
@@ -310,6 +348,13 @@ serverfehler() {
 # Pause in Sekunden; QUELLEN_PAUSE_FAKTOR (Prozent, Standard 100) stellt sie im Test herunter.
 pause_s() { sleep $(($1 * ${QUELLEN_PAUSE_FAKTOR:-100} / 100)); }
 
+# Der Fund steht auf main: Erst jetzt löst er die älteren roten PRs desselben Funds ab (nie ohne Merge, nie einen jüngeren).
+gemerged_abschluss() {
+  melde "gemerged=true"
+  rote_prs_abloesen aeltere "grüner Fund desselben Jobs steht auf main"
+  exit 0
+}
+
 # Mergt den PR und setzt ZUSTAND (Mergebarkeit nach der letzten Ablehnung); gelingt er, steht `gemerged=true` und das Skript endet. Rückgabe 1 = nicht gemergt.
 # „Base branch was modified": kurze Pause, höchstens 6 Versuche. 5xx: Pausen 15/30/60/120 s (~4 min); ein 502 kann den Merge trotzdem vollzogen haben, darum vor jedem neuen Versuch den Zustand lesen.
 pr_mergen() {
@@ -318,8 +363,7 @@ pr_mergen() {
   while :; do
     if ausgabe="$(gh pr merge "$ZWEIG" --squash --admin --delete-branch --subject "$NACHRICHT" 2>&1)"; then
       printf '%s\n' "$ausgabe"
-      melde "gemerged=true"
-      exit 0
+      gemerged_abschluss
     fi
     printf '%s\n' "$ausgabe"
     MERGE_GRUND="$(printf '%s' "$ausgabe" | tr '\n' ' ' | cut -c1-300)"
@@ -331,8 +375,7 @@ pr_mergen() {
       zustand="$(gh pr view "$ZWEIG" --json state -q .state 2>/dev/null)" || zustand=""
       if [ "$zustand" = "MERGED" ]; then
         echo "Pull Request ist trotz Serverfehler gemergt."
-        melde "gemerged=true"
-        exit 0
+        gemerged_abschluss
       fi
       continue
     fi

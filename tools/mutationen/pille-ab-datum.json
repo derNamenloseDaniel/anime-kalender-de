@@ -18,13 +18,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-berechnen.ts:44 ?: Zweige vertauscht",
+    "name": "web/src/components/detail/antwort-berechnen.ts:45 ?: Zweige vertauscht",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-berechnen.ts",
         "suche": "istVorschauFolge(w) ? [] : belegteBereiche(w)",
         "ersetze": "istVorschauFolge(w) ? belegteBereiche(w) : []",
-        "zeile": 44
+        "zeile": 45
       }
     ],
     "tests": [
@@ -36,13 +36,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-berechnen.ts:44 Parameter am Aufrufort entfernt istVorschauFolge (1. von 1)",
+    "name": "web/src/components/detail/antwort-berechnen.ts:45 Parameter am Aufrufort entfernt istVorschauFolge (1. von 1)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-berechnen.ts",
         "suche": "istVorschauFolge(w)",
         "ersetze": "istVorschauFolge()",
-        "zeile": 44
+        "zeile": 45
       }
     ],
     "tests": [
@@ -54,13 +54,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-berechnen.ts:44 Parameter am Aufrufort entfernt belegteBereiche (1. von 1)",
+    "name": "web/src/components/detail/antwort-berechnen.ts:45 Parameter am Aufrufort entfernt belegteBereiche (1. von 1)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-berechnen.ts",
         "suche": "belegteBereiche(w)",
         "ersetze": "belegteBereiche()",
-        "zeile": 44
+        "zeile": 45
       }
     ],
     "tests": [
@@ -72,13 +72,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-berechnen.ts:164 Parameter am Aufrufort entfernt (title.watchLinks ?? []).flatMap (1. von 1)",
+    "name": "web/src/components/detail/antwort-berechnen.ts:165 Parameter am Aufrufort entfernt (title.watchLinks ?? []).flatMap (1. von 1)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-berechnen.ts",
         "suche": "(title.watchLinks ?? []).flatMap(angebotsBereiche)",
         "ersetze": "(title.watchLinks ?? []).flatMap()",
-        "zeile": 164
+        "zeile": 165
       }
     ],
     "tests": [
@@ -90,13 +90,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-berechnen.ts:184 Parameter am Aufrufort entfernt angebotsBereiche(w).some (1. von 1)",
+    "name": "web/src/components/detail/antwort-berechnen.ts:185 Parameter am Aufrufort entfernt angebotsBereiche(w).some (1. von 1)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-berechnen.ts",
         "suche": "angebotsBereiche(w).some((r) => r.dub)",
         "ersetze": "angebotsBereiche(w).some()",
-        "zeile": 184
+        "zeile": 185
       }
     ],
     "tests": [
@@ -108,13 +108,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-berechnen.ts:184 Parameter am Aufrufort entfernt angebotsBereiche (1. von 1)",
+    "name": "web/src/components/detail/antwort-berechnen.ts:185 Parameter am Aufrufort entfernt angebotsBereiche (1. von 1)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-berechnen.ts",
         "suche": "angebotsBereiche(w)",
         "ersetze": "angebotsBereiche()",
-        "zeile": 184
+        "zeile": 185
       }
     ],
     "tests": [
@@ -126,13 +126,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-berechnen.ts:185 Argumente getauscht dubAbdeckung",
+    "name": "web/src/components/detail/antwort-berechnen.ts:186 Argumente getauscht dubAbdeckung",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-berechnen.ts",
         "suche": "dubAbdeckung(angebotsBereiche(w), gesamt)",
         "ersetze": "dubAbdeckung(gesamt, angebotsBereiche(w))",
-        "zeile": 185
+        "zeile": 186
       }
     ],
     "tests": [
@@ -144,13 +144,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-berechnen.ts:185 Parameter am Aufrufort entfernt dubAbdeckung (1. von 2)",
+    "name": "web/src/components/detail/antwort-berechnen.ts:186 Parameter am Aufrufort entfernt dubAbdeckung (1. von 2)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-berechnen.ts",
         "suche": "dubAbdeckung(angebotsBereiche(w), gesamt)",
         "ersetze": "dubAbdeckung(gesamt)",
-        "zeile": 185
+        "zeile": 186
       }
     ],
     "tests": [
@@ -162,13 +162,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-berechnen.ts:185 Parameter am Aufrufort entfernt dubAbdeckung (2. von 2)",
+    "name": "web/src/components/detail/antwort-berechnen.ts:186 Parameter am Aufrufort entfernt dubAbdeckung (2. von 2)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-berechnen.ts",
         "suche": "dubAbdeckung(angebotsBereiche(w), gesamt)",
         "ersetze": "dubAbdeckung(angebotsBereiche(w))",
-        "zeile": 185
+        "zeile": 186
       }
     ],
     "tests": [
@@ -180,13 +180,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-berechnen.ts:185 Argument → Nachbar dubAbdeckung (1. durch 2.)",
+    "name": "web/src/components/detail/antwort-berechnen.ts:186 Argument → Nachbar dubAbdeckung (1. durch 2.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-berechnen.ts",
         "suche": "dubAbdeckung(angebotsBereiche(w), gesamt)",
         "ersetze": "dubAbdeckung(gesamt, gesamt)",
-        "zeile": 185
+        "zeile": 186
       }
     ],
     "tests": [
@@ -198,13 +198,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-berechnen.ts:185 Argument → Nachbar dubAbdeckung (2. durch 1.)",
+    "name": "web/src/components/detail/antwort-berechnen.ts:186 Argument → Nachbar dubAbdeckung (2. durch 1.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-berechnen.ts",
         "suche": "dubAbdeckung(angebotsBereiche(w), gesamt)",
         "ersetze": "dubAbdeckung(angebotsBereiche(w), angebotsBereiche(w))",
-        "zeile": 185
+        "zeile": 186
       }
     ],
     "tests": [
@@ -3326,13 +3326,13 @@
     ]
   },
     {
-    "name": "web/src/components/detail/pille.tsx:174 ?: Zweige vertauscht",
+    "name": "web/src/components/detail/pille.tsx:175 ?: Zweige vertauscht",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "art === 'belegt' || art === 'jwDeutsch' ? belegArt(art, beleg) : undefined",
         "ersetze": "art === 'belegt' || art === 'jwDeutsch' ? undefined : belegArt(art, beleg)",
-        "zeile": 174
+        "zeile": 175
       }
     ],
     "tests": [
@@ -3346,13 +3346,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille.tsx:174 || → &&",
+    "name": "web/src/components/detail/pille.tsx:175 || → &&",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "art === 'belegt' || art === 'jwDeutsch'",
         "ersetze": "art === 'belegt' && art === 'jwDeutsch'",
-        "zeile": 174
+        "zeile": 175
       }
     ],
     "tests": [
@@ -3366,13 +3366,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille.tsx:174 === → !==",
+    "name": "web/src/components/detail/pille.tsx:175 === → !==",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "art === 'belegt'",
         "ersetze": "art !== 'belegt'",
-        "zeile": 174
+        "zeile": 175
       }
     ],
     "tests": [
@@ -3386,13 +3386,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille.tsx:174 === → !==",
+    "name": "web/src/components/detail/pille.tsx:175 === → !==",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "art === 'jwDeutsch'",
         "ersetze": "art !== 'jwDeutsch'",
-        "zeile": 174
+        "zeile": 175
       }
     ],
     "tests": [
@@ -3406,13 +3406,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille.tsx:174 Argumente getauscht belegArt",
+    "name": "web/src/components/detail/pille.tsx:175 Argumente getauscht belegArt",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "belegArt(art, beleg)",
         "ersetze": "belegArt(beleg, art)",
-        "zeile": 174
+        "zeile": 175
       }
     ],
     "tests": [
@@ -3426,13 +3426,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille.tsx:174 Parameter am Aufrufort entfernt belegArt (1. von 2)",
+    "name": "web/src/components/detail/pille.tsx:175 Parameter am Aufrufort entfernt belegArt (1. von 2)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "belegArt(art, beleg)",
         "ersetze": "belegArt(beleg)",
-        "zeile": 174
+        "zeile": 175
       }
     ],
     "tests": [
@@ -3446,13 +3446,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille.tsx:174 Parameter am Aufrufort entfernt belegArt (2. von 2)",
+    "name": "web/src/components/detail/pille.tsx:175 Parameter am Aufrufort entfernt belegArt (2. von 2)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "belegArt(art, beleg)",
         "ersetze": "belegArt(art)",
-        "zeile": 174
+        "zeile": 175
       }
     ],
     "tests": [
@@ -3466,13 +3466,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille.tsx:174 Argument → Nachbar belegArt (1. durch 2.)",
+    "name": "web/src/components/detail/pille.tsx:175 Argument → Nachbar belegArt (1. durch 2.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "belegArt(art, beleg)",
         "ersetze": "belegArt(beleg, beleg)",
-        "zeile": 174
+        "zeile": 175
       }
     ],
     "tests": [
@@ -3486,13 +3486,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille.tsx:174 Argument → Nachbar belegArt (2. durch 1.)",
+    "name": "web/src/components/detail/pille.tsx:175 Argument → Nachbar belegArt (2. durch 1.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "belegArt(art, beleg)",
         "ersetze": "belegArt(art, art)",
-        "zeile": 174
+        "zeile": 175
       }
     ],
     "tests": [
@@ -5564,13 +5564,13 @@
     ]
   },
   {
-    "name": "web/src/lib/i18n-zeilen.ts:27 Objekt-Eigenschaft entfernt 'detail.abVorlesen'",
+    "name": "web/src/lib/i18n-zeilen.ts:29 Objekt-Eigenschaft entfernt 'detail.abVorlesen'",
     "aenderungen": [
       {
         "datei": "web/src/lib/i18n-zeilen.ts",
         "suche": "'detail.abVorlesen': 'ab {d}'",
         "ersetze": "...{}",
-        "zeile": 27
+        "zeile": 29
       }
     ],
     "tests": [
@@ -5582,13 +5582,13 @@
     ]
   },
   {
-    "name": "web/src/lib/i18n-zeilen.ts:28 Objekt-Eigenschaft entfernt 'detail.abEtwaVorlesen'",
+    "name": "web/src/lib/i18n-zeilen.ts:30 Objekt-Eigenschaft entfernt 'detail.abEtwaVorlesen'",
     "aenderungen": [
       {
         "datei": "web/src/lib/i18n-zeilen.ts",
         "suche": "'detail.abEtwaVorlesen': 'ab etwa {d}'",
         "ersetze": "...{}",
-        "zeile": 28
+        "zeile": 30
       }
     ],
     "tests": [
@@ -5642,13 +5642,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille.tsx:212 Legendensatz entfernt",
+    "name": "web/src/components/detail/pille.tsx:219 Legendensatz entfernt",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "ohneAngabe ? t('detail.legendeOhneAngabe') : ''",
         "ersetze": "''",
-        "zeile": 212
+        "zeile": 219
       }
     ],
     "tests": [

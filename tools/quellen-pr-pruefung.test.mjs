@@ -1,5 +1,6 @@
 /**
  * `tools/quellen-pr.sh` prüft den Fund vor dem Einreichen (`tools/quellen-pruefen.sh`, 17.10.2026): grün = wie bisher, rot = Pull Request mit Marke, Grund und ohne Merge.
+ * Dazu das Ablösen: Ein gemergter grüner Fund schließt die älteren roten PRs desselben Funds (23.12.2026, PR 7850 blieb neben grünen Läufen offen).
  * Anlass: Ein Sammler-PR brachte zwei Sammlerdateien in Widerspruch, erst der Bestandsbau merkte es, `main` war über sieben Stunden rot.
  * Lokaler Ursprung, Attrappe für `gh` (schreibt jeden Aufruf mit); die Prüfung ist ein Wegwerf-Befehl (`QUELLEN_PRUEFBEFEHL`).
  */
@@ -18,7 +19,7 @@ function pruefe(name, bedingung, gefunden) {
 
 const wurzel = join(dirname(fileURLToPath(import.meta.url)), '..')
 // Kopierliste der Kulisse; tools/kopierlisten-importgraph.test.mjs prüft sie gegen den Importgraph von quellen-pr.sh.
-const KOPIEN = ['quellen-liste.sh', 'quellen-aufsetzen.sh', 'quellen-pr.sh', 'quellen-pruefen.sh', 'quellen-bauprobe.sh', 'health-vereinen.mjs', 'dub-belege-vereinen.mjs', 'rote-sammler-prs.mjs', 'kind-mit-limit.mjs', 'fund-paket.mjs', 'stempel-nur.mjs']
+const KOPIEN = ['quellen-liste.sh', 'quellen-aufsetzen.sh', 'quellen-pr.sh', 'quellen-pruefen.sh', 'quellen-bauprobe.sh', 'quellen-zurueckhalten.sh', 'sammel-zurueckhalten.mjs', 'sammel-eintraege.mjs', 'sammler-herkunft.mjs', 'quarantaene.mjs', 'health-vereinen.mjs', 'dub-belege-vereinen.mjs', 'rote-sammler-prs.mjs', 'kind-mit-limit.mjs', 'fund-paket.mjs', 'stempel-nur.mjs']
 const posix = (p) => p.replace(/\\/g, '/').replace(/^([A-Za-z]):/, (_, l) => `/${l.toLowerCase()}`)
 const git = 'git -c user.name=t -c user.email=t@t'
 const sh = (cwd, befehl, env = {}) => {
@@ -43,9 +44,9 @@ function schreibeGh(bin, dir) {
 echo "$*" | head -n 1 >> "${d}/aufrufe.txt"
 case "$1 $2" in
   "pr create") printf '%s\\0' "$@" > "${d}/create.bin"; if [ -f "${d}/pruefung-lief" ]; then : > "${d}/create-nach-pruefung"; fi; if [ -f "${d}/bau-lief" ]; then : > "${d}/create-nach-bau"; fi; echo "https://github.com/x/y/pull/99" ;;
-  "pr view") echo "MERGEABLE" ;;
+  "pr view") case "$*" in *"--json state"*) if [ -f "${d}/trotzdem-gemergt" ]; then echo "MERGED"; else echo "OPEN"; fi ;; *) if [ -f "${d}/konflikt" ]; then echo "CONFLICTING"; else echo "MERGEABLE"; fi ;; esac ;;
   "pr list") if [ -f "${d}/liste-kaputt" ]; then cat "${d}/liste.json"; echo "HTTP 502" >&2; exit 1; fi; case "$*" in *"--state open"*"--json number,title,body"*) if [ -f "${d}/liste.json" ]; then cat "${d}/liste.json"; else echo "[]"; fi ;; *) echo "falsche Parameter: $*" >&2; exit 1 ;; esac ;;
-  "pr merge") exit 0 ;;
+  "pr merge") if [ -f "${d}/merge-kaputt" ]; then echo "HTTP 502: Bad Gateway" >&2; exit 1; fi ;;
   "pr edit"|"label create") if [ -f "${d}/label-kaputt" ]; then echo "label kaputt" >&2; exit 1; fi ;;
 esac
 `,
@@ -66,7 +67,7 @@ echo "$*" >> "${d}/npm.txt"
 }
 
 /** Ein Sammel-Lauf mit einer geänderten Quelle (oder keiner); `befehl` ist die Prüfung, `frist` ihre Zeitgrenze in Sekunden. */
-async function szenario({ befehl, frist = 60, aenderung = true, labelKaputt = false, nurFund = false, liste = null, module = false, listeKaputt = false, bau, bauAn = bau !== undefined, bauFrist = null, basis, basisFrist = null }) {
+async function szenario({ befehl, frist = 60, aenderung = true, labelKaputt = false, nurFund = false, liste = null, module = false, listeKaputt = false, merge = 'ok', bau, bauAn = bau !== undefined, bauFrist = null, basis, basisFrist = null }) {
   const dir = mkdtempSync(join(tmpdir(), 'quellen-pr-pruefung-'))
   try {
     const bin = join(dir, 'bin')
@@ -75,6 +76,10 @@ async function szenario({ befehl, frist = 60, aenderung = true, labelKaputt = fa
     if (labelKaputt) writeFileSync(join(dir, 'label-kaputt'), '')
     if (listeKaputt) writeFileSync(join(dir, 'liste-kaputt'), '')
     if (liste) writeFileSync(join(dir, 'liste.json'), JSON.stringify(liste))
+    /* merge: 'ok', 'konflikt' (nicht mergebar), '502' (Serverfehler, nie gemergt), '502-gemergt' (Serverfehler, der PR ist trotzdem gemergt). */
+    if (merge === 'konflikt') writeFileSync(join(dir, 'konflikt'), '')
+    if (merge.startsWith('502')) writeFileSync(join(dir, 'merge-kaputt'), '')
+    if (merge === '502-gemergt') writeFileSync(join(dir, 'trotzdem-gemergt'), '')
     sh(dir, 'git init -q --bare -b main ursprung.git && git clone -q ursprung.git lauf 2>/dev/null')
     const lauf = join(dir, 'lauf')
     mkdirSync(join(lauf, 'data'), { recursive: true })
@@ -96,6 +101,8 @@ async function szenario({ befehl, frist = 60, aenderung = true, labelKaputt = fa
       PATH: `${posix(bin)}:${process.env.PATH}`,
       GITHUB_OUTPUT: posix(ausgabeDatei),
       GITHUB_RUN_ID: '77',
+      /* Die Pausen nach einem 5xx beim Merge (15/30/60/120 s) entfallen im Test. */
+      QUELLEN_PAUSE_FAKTOR: '0',
       /* In der CI gesetzt: sonst meldet sich quellen-pr.sh mit dem App-Token an und holt von github.com (hing 600 s). */
       GITHUB_ACTIONS: '',
       GITHUB_WORKFLOW: 'Sammler Test',
@@ -156,6 +163,8 @@ const LISTE = [
   pr(14, '[Prüfung rot] chore(data): Älter', SCHLUESSEL),
   pr(15, '[Prüfung rot] chore(data): Dritter', `${SCHLUESSEL} 2`),
   { number: 17, title: '[Prüfung rot] chore(data): ohne Schlüssel', body: 'von **Sammler Test** (Lauf 3)' },
+  /* Jünger als der eigene PR (99): ein später gestarteter Lauf, den ein langsamer grüner Lauf nicht ablösen darf. */
+  pr(120, '[Prüfung rot] chore(data): Jünger', SCHLUESSEL),
 ]
 const imFund = (zeile) => `if grep -q '"v":2' data/anisearch.json; then echo "  - ${zeile}"; fi`
 const [gruen, rot, ohneListe, zuLang, nichtDa, labelKaputt, leer, ohneFrist, mainGleich, mainNeu, mainAbsturz, mainLangerText, mainMitModulen, ohneFristRot, basisHaengt, mainViele, listeKaputt] = await Promise.all([
@@ -177,7 +186,14 @@ const [gruen, rot, ohneListe, zuLang, nichtDa, labelKaputt, leer, ohneFrist, mai
   szenario({ befehl: `for i in $(seq 1 25); do echo "  - alt$i"; done; ${imFund('neu26')}; exit 1` }),
   szenario({ befehl: rotBefehl, nurFund: true, liste: LISTE, listeKaputt: true }),
 ])
-const gruenMitListe = await szenario({ befehl: gruenBefehl, liste: LISTE })
+const [gruenMitListe, gruenKonflikt, gruen502, gruen502Gemergt, gruenLeerMitListe, gruenListeKaputt] = await Promise.all([
+  szenario({ befehl: gruenBefehl, liste: LISTE }),
+  szenario({ befehl: 'true', liste: LISTE, merge: 'konflikt' }),
+  szenario({ befehl: 'true', liste: LISTE, merge: '502' }),
+  szenario({ befehl: 'true', liste: LISTE, merge: '502-gemergt' }),
+  szenario({ befehl: 'true', liste: LISTE, aenderung: false }),
+  szenario({ befehl: 'true', liste: LISTE, listeKaputt: true }),
+])
 
 pruefe('Prüfung läuft auf dem Stand, der eingereicht wird, und vor dem Anlegen des Pull Requests', gruen.nachPruefung && gruen.status === 0, gruen.out.slice(-500))
 pruefe('grün: Titel ohne Marke, gemergt', gruen.titel === 'chore(data): Test' && /pr merge/.test(gruen.aufrufe) && /gemerged=true/.test(gruen.ausgabe), [gruen.titel, gruen.aufrufe])
@@ -203,11 +219,21 @@ pruefe('Vergleichslauf sieht node_modules des Sammlers (verlinkt): gleiche Prüf
 pruefe('Vergleichslauf räumt auf: kein Arbeitsbaum bleibt zurück', [mainGleich, mainNeu, mainAbsturz, mainLangerText, rot].every((s) => s.arbeitsbaeume === 1), [mainGleich.arbeitsbaeume, mainNeu.arbeitsbaeume, mainAbsturz.arbeitsbaeume])
 
 console.log('Grenze: je Fund (Workflow, Job, Nachricht) ein roter PR')
-pruefe('rot: ältere rote PRs desselben Funds werden geschlossen (12 und 14), der Fund eines anderen Jobs (16, mittendrin) und alle übrigen bleiben', /pr close 12 /.test(rot.aufrufe) && /pr close 14 /.test(rot.aufrufe) && !/pr close (11|13|15|16|17|99)/.test(rot.aufrufe), rot.aufrufe)
+pruefe('rot: ältere rote PRs desselben Funds werden geschlossen (12 und 14), der Fund eines anderen Jobs (16, mittendrin) und alle übrigen bleiben', /pr close 12 /.test(rot.aufrufe) && /pr close 14 /.test(rot.aufrufe) && /pr close 120 --comment .*neuerer roter Fund desselben Jobs/.test(rot.aufrufe) && !/pr close (11|13|15|16|17|99)/.test(rot.aufrufe), rot.aufrufe)
 pruefe('Text trägt den Fund-Schlüssel als eigene Zeile', rot.text.split('\n').includes(`<!-- fund-schluessel: ${SCHLUESSEL} -->`) && gruen.text.includes(`<!-- fund-schluessel: ${SCHLUESSEL} -->`), rot.text.slice(0, 200))
 pruefe('pr list scheitert (auch nach ausgegebener Liste): Lauf grün, PR mit Marke, nichts geschlossen, Warnung im Lauf', listeKaputt.status === 0 && listeKaputt.titel.startsWith('[Prüfung rot]') && /pr=99/.test(listeKaputt.ausgabe) && /gemerged=false/.test(listeKaputt.ausgabe) && !/pr close|pr merge/.test(listeKaputt.aufrufe) && /::warning title=Ältere rote PRs nicht abgelöst::/.test(listeKaputt.out), [listeKaputt.status, listeKaputt.aufrufe, listeKaputt.out.slice(-400)])
 pruefe('rot: der Abbau läuft nach dem Anlegen des neuen PR', rot.aufrufe.indexOf('pr create') < rot.aufrufe.indexOf('pr close'), rot.aufrufe)
-pruefe('grün: es wird nichts geschlossen, auch wenn rote PRs offen sind', gruenMitListe.status === 0 && !/pr close/.test(gruenMitListe.aufrufe) && /pr merge/.test(gruenMitListe.aufrufe), gruenMitListe.aufrufe)
+
+console.log('grün löst ab, sobald der eigene Fund auf main steht')
+const geschlossen = (s) => [...s.aufrufe.matchAll(/^pr close (\d+) /gm)].map((m) => m[1]).join(',')
+pruefe('grün gemergt: nur die älteren roten PRs desselben Funds (12, 14); fremde Funde und der jüngere (120) bleiben', gruenMitListe.status === 0 && geschlossen(gruenMitListe) === '12,14', gruenMitListe.aufrufe)
+pruefe('grün gemergt: Kommentar nennt den ablösenden PR, der Zweig bleibt erhalten', /pr close 12 --comment Abgelöst durch #99 \(grüner Fund desselben Jobs steht auf main\)\. Der Zweig bleibt erhalten\.\n/.test(gruenMitListe.aufrufe), gruenMitListe.aufrufe)
+pruefe('grün: geschlossen wird erst nach dem Merge', gruenMitListe.aufrufe.indexOf('pr merge') >= 0 && gruenMitListe.aufrufe.indexOf('pr merge') < gruenMitListe.aufrufe.indexOf('pr close'), gruenMitListe.aufrufe)
+pruefe('grün, aber nicht mergebar: nichts geschlossen', gruenKonflikt.status === 0 && /gemerged=false/.test(gruenKonflikt.ausgabe) && geschlossen(gruenKonflikt) === '', gruenKonflikt.aufrufe)
+pruefe('grün, Merge scheitert: Lauf rot, nichts geschlossen', gruen502.status === 1 && /gemerged=false/.test(gruen502.ausgabe) && geschlossen(gruen502) === '', [gruen502.status, gruen502.aufrufe])
+pruefe('grün, 502 beim Merge, PR trotzdem gemergt: die älteren werden geschlossen', gruen502Gemergt.status === 0 && /gemerged=true/.test(gruen502Gemergt.ausgabe) && geschlossen(gruen502Gemergt) === '12,14', [gruen502Gemergt.status, gruen502Gemergt.aufrufe])
+pruefe('keine Änderung, kein PR: kein eigener Fund, also nichts geschlossen', gruenLeerMitListe.status === 0 && gruenLeerMitListe.aufrufe === '', gruenLeerMitListe.aufrufe)
+pruefe('grün, pr list scheitert: gemergt, Lauf grün, nichts geschlossen, Warnung', gruenListeKaputt.status === 0 && /gemerged=true/.test(gruenListeKaputt.ausgabe) && geschlossen(gruenListeKaputt) === '' && /::warning title=Ältere rote PRs nicht abgelöst::/.test(gruenListeKaputt.out), [gruenListeKaputt.status, gruenListeKaputt.aufrufe])
 
 console.log('rot ohne Liste, Frist, Start')
 pruefe('Exit ohne Liste roter Prüfungen: rot, mit Exit-Code und Protokollende im Text', ohneListe.titel.startsWith('[Prüfung rot]') && /Exit 3/.test(ohneListe.text) && /Absturz-Text/.test(ohneListe.text), ohneListe.text)

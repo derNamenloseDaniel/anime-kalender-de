@@ -7,6 +7,7 @@ import { ladeAkVon, uebersetzeDatei } from './lib/ausgabe-kennung.ts'
 import { istFolgenDatei } from './lib/folgen-dateiname.ts'
 import { readdirSync, readFileSync } from 'node:fs'
 import yaml from 'js-yaml'
+import { loadCurated } from './lib/curated.ts'
 import { belegeUeberFolgenzahl } from './lib/dub-confirmed.ts'
 import { malDubletten } from './lib/mal-dubletten.ts'
 import type { Title } from '../shared/types.ts'
@@ -76,24 +77,30 @@ console.log('\nWerktitel gegen Teiltitel')
   /**
    * Die Gegenrichtung: Beim **Release** gehoert die Nummer hin. Sie sagt,
    * welcher Teil erscheint -- ohne sie stuenden zwei gleichnamige Termine
-   * untereinander.
+   * untereinander. Geprueft an jedem kuratierten Eintrag mit Staffelnummer im Namen,
+   * nicht an einem einzelnen Titel (23.12.2026: vorher Yu-Gi-Oh, Staffel 2 und 3 bei
+   * Disney+ -- eine herausgenommene Staffel haette den Bau rot gemacht).
    */
-  const rohR = lies('public/data/releases.json') as Array<{
-    titleId: number
-    name: string
-    platform: string
-  }>
-  type KurzRelease = { titleId: number; name: string; platform: string }
-  const releasesR: KurzRelease[] = Array.isArray(rohR)
-    ? rohR
-    : (Object.values(rohR) as KurzRelease[])
-  const yugi = releasesR.filter((r) => r.titleId === 481 && r.platform === "disneyplus")
-  pruefe(
-    'die beiden Yu-Gi-Oh-Ausgaben behalten ihre Staffelnummern',
-    yugi.length === 0 ||
-      (yugi.some((r) => /Staffel 2/.test(r.name)) && yugi.some((r) => /Staffel 3/.test(r.name))),
-    yugi.map((r) => r.name),
+  type Benannt = { slug: string; titleDe?: string }
+  type KurzRelease = { slug: string; name: string }
+  const nummern = (s: string) => (s.match(/Staffel\s*\d+(\s*[–-]\s*\d+)?/g) ?? []).map((n) => n.replace(/\s+/g, ''))
+  /** Slugs, deren gebauter Termin eine Staffelnummer des Eintrags verloren hat; `geprueft` zaehlt die Paare aus Eintrag und Termin. */
+  const staffelVerloren = (eintraege: Benannt[], releases: KurzRelease[]) => {
+    const jeSlug = new Map(releases.map((r) => [r.slug, r.name]))
+    const paare = eintraege.filter((e) => nummern(e.titleDe ?? '').length && jeSlug.has(e.slug))
+    const weg = paare.filter((e) => nummern(e.titleDe!).some((n) => !nummern(jeSlug.get(e.slug)!).includes(n)))
+    return { geprueft: paare.length, verloren: weg.map((e) => e.slug) }
+  }
+
+  const kunst = staffelVerloren(
+    [{ slug: 'kunst-a', titleDe: 'Reihe – Staffel 2' }, { slug: 'kunst-b', titleDe: 'Reihe – Staffel 3' }, { slug: 'kunst-c', titleDe: 'Reihe – Staffel 1–2' }, { slug: 'kunst-d', titleDe: 'Reihe' }],
+    [{ slug: 'kunst-a', name: 'Reihe – Staffel 2' }, { slug: 'kunst-b', name: 'Reihe' }, { slug: 'kunst-c', name: 'Reihe – Staffel 1' }, { slug: 'kunst-d', name: 'Reihe' }],
   )
+  pruefe('Kunstfall: verlorene Nummer und verkürzte Spanne fallen auf, erhaltene nicht', kunst.geprueft === 3 && kunst.verloren.join() === 'kunst-b,kunst-c', kunst)
+
+  const bestand = staffelVerloren(loadCurated(), lies('public/data/releases.json') as KurzRelease[])
+  if (!bestand.geprueft) console.log('  ⚠ WARNUNG Staffelnummern: kein kuratierter Eintrag mit „Staffel“ hat einen Termin im Bestand, nur der Kunstfall hat geprüft')
+  pruefe(`jeder Termin behält die Staffelnummer seines Eintrags (${bestand.geprueft} geprüft)`, bestand.verloren.length === 0, bestand.verloren.slice(0, 5))
 }
 /*
   **Eine Ausgabe ohne Deutsch steht nur neben einer mit Deutsch — und nie selbst als Verweis.**

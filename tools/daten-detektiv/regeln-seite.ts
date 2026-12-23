@@ -72,7 +72,7 @@ export function wegIstSuchadresse(b: Bestand): Regel {
   return regel('DD-29', 'Weg führt in eine Suche', 'Pille öffnet die Suche eines Anbieters statt des Titels', adressen.length, treffer)
 }
 
-/** DD-30 (nur Messung, Bestandsliste): Abo-Weg mit „deutsch“, aber ohne Beleg (`dubBeleg`) und ohne ausgewiesene Ableitung (`dubAbgeleitet`). Beleg aus deutscher Quelle: Hand, Meldung, Katalog, Tonspur. */
+/** DD-30 (nur Messung, Bestandsliste): Abo-Weg mit „deutsch“, aber ohne Beleg (`dubBeleg`) und ohne ausgewiesene Ableitung (`dubAbgeleitet`). Beleg aus deutscher Quelle: Hand, Meldung, Katalog, Tonspur; die Kennzeichen „an dieser Seite nicht geprüft“ (`anderswo`, `netflix-eigen`) zählen als ausgewiesen. */
 export function aboWegOhneBeleg(b: Bestand): Regel {
   const treffer: Treffer[] = []
   let geprueft = 0

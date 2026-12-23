@@ -14,6 +14,8 @@ export const TEXTE_ZEILEN = {
   'detail.belegAdn': 'ADN führt diese Folgen mit deutschem Ton.',
   'detail.belegMeldung': 'Die Seite des Anbieters nennt Deutsch als Sprache.',
   'detail.belegTonspur': 'Deutsche Tonspur laut Streaming-Datenbank.',
+  'detail.belegNetflixEigen': 'Netflix-Eigenproduktion mit deutscher Synchro, an dieser Seite nicht geprüft.',
+  'detail.belegAnderswo': 'An dieser Seite nicht geprüft: Deutsch stammt von einer anderen Seite dieses Anbieters.',
   'detail.belegHandbeleg': 'Deutsche Synchro belegt per Handbeleg: von Hand mit Adresse eingetragen.',
   'detail.belegJustwatch': 'Deutscher Ton laut JustWatch an genau dieser Seite, Stand {datum}. Eine zweite Quelle fehlt.',
   'detail.statusJustwatch': 'laut JustWatch',

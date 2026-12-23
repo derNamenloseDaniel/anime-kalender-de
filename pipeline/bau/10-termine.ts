@@ -131,7 +131,7 @@ export function rolleTermineAus({ releases, titles, jpStart }: {
   const pruefung = pruefeErgebnis(releases, events, titles, todayIso())
   for (const w of pruefung.warnungen) warn(w)
   for (const w of hinweiseAnVerworfenen(titles, releases)) warn(w)
-  brichAbBeiWiderspruch(pruefung.fehler, 'Widersprüche im erzeugten Datensatz — nichts geschrieben.')
+  brichAbBeiWiderspruch(pruefung.fehler, 'Widersprüche im erzeugten Datensatz — nichts geschrieben.', { titles, releases })
 
   // Welche Titel haben deutsche Sprechrollen? Nur der Merker wandert in den
   // Datensatz — die Rollen selbst holt die Oberfläche beim Aufklappen aus

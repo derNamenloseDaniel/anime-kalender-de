@@ -25,7 +25,7 @@ import { logJobs } from './zug-trocken.mjs'
 import { leseZugAktiv } from './zug-aktiv.mjs'
 import { FAHRT_MERGE, TAGES_GRENZE, ausnahmenZeile, fahrtenHeute, holeBotStand, nachzug } from './zug-abfahrt.mjs'
 import { AUSNAHME_LABEL } from './zug-tor.mjs'
-import { istBotDatei } from './pr-nachrechnen-bot-pfade.mjs'
+import { loeseMergeKonflikt, nenne } from './zug-bau-dateien.mjs'
 import { HALT_ZWEIG, aktualisiereHalt, liesHalt, loeseHalt, nimmAusDemZug, probeNoetig, ruecknahmeText, setzeHalt } from './zug-halt.mjs'
 import { zugHerkunft, zugPrVonCommit } from './zug-herkunft.mjs'
 import { FAHRT_ZWEIG, KETTE_NAME, PROBE_ZWEIG, datenbilanzMeldung, ersteProbeRot, probeNachricht, probeNummer, rotePruefungen, rotReaktion, basisGrenzen, basisRef, bauUndDeployBefehle, fahrtLog, fahrtSchritt, fahrtWeg, ffEntscheidung, ketteArt, ratschenZustand, revertPlan, schuldsuche, zugEintraege, zugStandGeprueft } from './zug.mjs'
@@ -78,29 +78,9 @@ const istVorfahr = (git, a, b) => versuche(() => git(['merge-base', '--is-ancest
 const ersteEltern = (git, kopf) => git(['rev-parse', `${kopf}^1`]).trim()
 
 /**
- * Bot-Dateien, die ein Prüfschritt liest (darum nicht in `istBotDatei`), aber nur Bots auf main schreiben: bei Konflikt beim Holen von main gewinnt main.
- * Belege (11.12.2026, Fahrt-Lauf 48842440782): `daniel-zum-abarbeiten/00-wache.md` schreibt `delta-wache.yml` (Schritt „Änderung committen“) und
- * `claude-wache-urteil.yml` auf main; `data/meldungen-an-claude.jsonl` hängen `delta-wache.yml`, `wecker-wache.yml` und `claude-wache-urteil.yml` an.
- */
-export const ZUG_BOT_DATEIEN = ['daniel-zum-abarbeiten/00-wache.md', 'data/meldungen-an-claude.jsonl']
-
-/** Zählt die Datei bei einem Konflikt als „main gewinnt“? */
-export const mainGewinnt = (datei) => ZUG_BOT_DATEIEN.includes(datei) || istBotDatei(datei)
-
-/** Konfliktdatei auf den Stand von origin/main setzen (fehlt sie dort: löschen) und vormerken. */
-function nimmMain(git, datei) {
-  if (versuche(() => git(['cat-file', '-e', `origin/main:${datei}`]) ?? '') === null) {
-    git(['rm', '-q', '-f', '--', datei])
-    return
-  }
-  git(['checkout', '-q', 'origin/main', '--', datei])
-  git(['add', '--', datei])
-}
-
-/**
  * Zug-Zweig lokal als `zug-fahrt` anlegen und main hereinholen. Rückgabe { art, ... }:
  *   kein-zug (origin/zug fehlt), leer (Zug hat nichts, was main nicht hat), konflikt { dateien }, bereit { kopf, zugVorher, botDateien? }.
- * Konflikte nur in Bot-Dateien (`mainGewinnt`) löst der Stand von main, `botDateien` nennt sie. Ist eine andere Datei im Konflikt, wird der
+ * Konflikte nur in Bot-Dateien (`mainGewinnt`, tools/zug-bau-dateien.mjs) löst der Stand von main, `botDateien` nennt sie. Ist eine andere Datei im Konflikt, wird der
  * Merge abgebrochen (nichts bleibt halb stehen) und `dateien` nennt nur die echten Konfliktdateien.
  */
 export function bereiteFahrt(git) {
@@ -112,15 +92,9 @@ export function bereiteFahrt(git) {
   git(['checkout', '-q', '-B', FAHRT_ZWEIG, 'origin/zug'])
   // Steckt main schon im Zug, ist der Merge ein Nichts (kein neuer Commit).
   if (versuche(() => git(['merge', '--no-edit', '-m', "Merge branch 'main' into zug", 'origin/main']) ?? '') === null) {
-    const alle = git(['diff', '--name-only', '--diff-filter=U']).split('\n').filter(Boolean)
-    const dateien = alle.filter((d) => !mainGewinnt(d))
-    if (dateien.length > 0 || alle.length === 0) {
-      git(['merge', '--abort'])
-      return { art: 'konflikt', dateien }
-    }
-    for (const d of alle) nimmMain(git, d)
-    git(['commit', '-q', '--no-edit'])
-    return { art: 'bereit', kopf: git(['rev-parse', 'HEAD']).trim(), zugVorher, botDateien: alle }
+    const { botDateien, dateien } = loeseMergeKonflikt(git)
+    if (dateien) return { art: 'konflikt', dateien }
+    return { art: 'bereit', kopf: git(['rev-parse', 'HEAD']).trim(), zugVorher, botDateien }
   }
   // Ohne neuen Commit trotzdem ein Merge-Commit: er ist die Marke, an der fahrtenHeute die Fahrten des Tages auf main zählt (Baum = Zug).
   if (git(['rev-parse', 'HEAD']).trim() === zugVorher) git(['reset', '-q', '--hard', git(['commit-tree', 'HEAD^{tree}', '-p', 'HEAD', '-p', 'origin/main', '-m', FAHRT_MERGE]).trim()])
@@ -160,7 +134,7 @@ export function start(ctx) {
     return 1
   }
   melde(`Fahrt ${fahrt.kopf.slice(0, 9)}: Zug ${fahrt.zugVorher.slice(0, 9)} plus main`)
-  if (fahrt.botDateien?.length) melde(`Bot-Datei(en) vom Stand main übernommen: ${fahrt.botDateien.join(', ')}`)
+  if (fahrt.botDateien?.length) melde(`Bot-Datei(en) vom Stand main übernommen: ${nenne(fahrt.botDateien)}`)
   const heute = fahrtenHeute(git, jetzt)
   melde(`Fahrten heute (Berliner Tag): ${heute} von ${TAGES_GRENZE}`)
   melde(ausnahmenZeile(gh, jetzt, AUSNAHME_LABEL))
@@ -293,7 +267,8 @@ function schiebeMain({ git, trocken, schieben }, zugKopf, schritt) {
 /** main ist weitergelaufen: Bot-Stand nachholen (tools/zug-abfahrt.mjs); geholt → 'geschoben', sonst bleibt 'main-holen' mit Grund. */
 function holeBotStandIn(git, zugKopf, schritt) {
   const r = holeBotStand(git, zugKopf)
-  if (r.art === 'geholt') return Object.assign(schritt, { art: 'geschoben', grund: `main steht auf ${r.kopf.slice(0, 9)} (geprüfter Zug-Kopf plus Bot-Stand), Bau und Deploy werden gestartet` })
+  const geloest = r.botDateien?.length ? `; Konflikt gelöst, vom Stand main übernommen: ${nenne(r.botDateien)}` : ''
+  if (r.art === 'geholt') return Object.assign(schritt, { art: 'geschoben', grund: `main steht auf ${r.kopf.slice(0, 9)} (geprüfter Zug-Kopf plus Bot-Stand), Bau und Deploy werden gestartet${geloest}` })
   return Object.assign(schritt, { grund: `${schritt.grund}; keine Fahrt: ${r.grund}` })
 }
 

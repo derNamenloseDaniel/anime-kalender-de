@@ -33,6 +33,9 @@ export interface StandBeleg {
   note?: string
 }
 
+/** Ein eigenes Ja zu Deutsch: an Wegen nie das abgeleitete, Handbelege kennen keine Ableitung. */
+const eigenesJa = (x: { dub?: boolean; dubAbgeleitet?: unknown }): boolean => x.dub === true && !x.dubAbgeleitet
+
 const wirt = (url: string): string => /^https?:\/\/(?:www\.)?([^/]+)/.exec(url)?.[1] ?? ''
 
 /** Die Magazine hinter den Quellen eines Releases; leer, wenn keines dabei ist. */
@@ -92,7 +95,7 @@ function wegBestaetigt(r: Release, streams: readonly StreamLink[] = []): boolean
   return streams.some((s) => {
     if (s.platform !== r.platform || s.herkunft === 'termin') return false
     if (s.herkunft === 'justwatch' || s.dubQuelle === 'justwatch') return true
-    return s.dub === true && !s.dubAbgeleitet && Boolean(s.dubBeleg)
+    return eigenesJa(s) && Boolean(s.dubBeleg)
   })
 }
 
@@ -104,7 +107,7 @@ function wegBestaetigt(r: Release, streams: readonly StreamLink[] = []): boolean
 function anderswoDa(r: Release, belege: readonly StandBeleg[], ab: string): boolean {
   const kennung = r.kanal ? KANAL_KENNUNG[r.kanal.toLowerCase()] : undefined
   return belege.some(
-    (b) => b.anilistId === r.titleId && b.platform === r.platform && b.dub === true && b.available !== false && (b.checkedAt ?? '') >= ab && (!r.kanal || Boolean(kennung && abosDesBelegs(b)?.includes(kennung))),
+    (b) => b.anilistId === r.titleId && b.platform === r.platform && eigenesJa(b) && b.available !== false && (b.checkedAt ?? '') >= ab && (!r.kanal || Boolean(kennung && abosDesBelegs(b)?.includes(kennung))),
   )
 }
 
@@ -198,7 +201,7 @@ export function kennzeichneGemeldet(
     for (const s of titles.get(id)?.streams ?? []) {
       const schluessel = anbieterSchluessel(s.platform, s.kanal)
       const quelle = offen.get(schluessel)
-      const belegt = bestaetigtJeTitel.get(id)?.has(schluessel) || (s.dub === true && !s.dubAbgeleitet && s.herkunft !== 'termin' && !s.kanal) || s.herkunft === 'justwatch'
+      const belegt = bestaetigtJeTitel.get(id)?.has(schluessel) || (eigenesJa(s) && s.herkunft !== 'termin' && !s.kanal) || s.herkunft === 'justwatch'
       if (quelle && !belegt) s.gemeldet = quelle
     }
     for (const w of titles.get(id)?.watchLinks ?? []) {

@@ -130,15 +130,15 @@
     ]
   },
   {
-    "name": "shared/anbieter-stand.ts: && !s.dubAbgeleitet && Boolean → && Boolean (16)",
+    "name": "shared/anbieter-stand.ts: eigenesJa(s) && Boolean → && Boolean (16)",
     "tests": [
       "npx tsx pipeline/check-anbieter-stand.ts"
     ],
     "aenderungen": [
       {
         "datei": "shared/anbieter-stand.ts",
-        "suche": "&& !s.dubAbgeleitet && Boolean",
-        "ersetze": "&& Boolean"
+        "suche": "eigenesJa(s) && Boolean",
+        "ersetze": "s.dub === true && Boolean"
       }
     ]
   },
@@ -800,8 +800,8 @@
     "aenderungen": [
       {
         "datei": "shared/anbieter-stand.ts",
-        "suche": "b.anilistId === r.titleId && b.platform === r.platform && b.dub === true",
-        "ersetze": "b.platform === r.platform && b.dub === true"
+        "suche": "b.anilistId === r.titleId && b.platform === r.platform && eigenesJa(b)",
+        "ersetze": "b.platform === r.platform && eigenesJa(b)"
       }
     ]
   },
@@ -813,34 +813,34 @@
     "aenderungen": [
       {
         "datei": "shared/anbieter-stand.ts",
-        "suche": "b.anilistId === r.titleId && b.platform === r.platform && b.dub === true",
-        "ersetze": "b.anilistId === r.titleId && b.dub === true"
+        "suche": "b.anilistId === r.titleId && b.platform === r.platform && eigenesJa(b)",
+        "ersetze": "b.anilistId === r.titleId && eigenesJa(b)"
       }
     ]
   },
   {
-    "name": "shared/anbieter-stand.ts: b.dub === true && b.available !== false && (b.checkedAt → b.available !== false && (b.ch (w3)",
+    "name": "shared/anbieter-stand.ts: eigenesJa(b) && b.available !== false && (b.checkedAt → b.available !== false && (b.ch (w3)",
     "tests": [
       "npx tsx pipeline/check-anbieter-stand.ts"
     ],
     "aenderungen": [
       {
         "datei": "shared/anbieter-stand.ts",
-        "suche": "b.dub === true && b.available !== false && (b.checkedAt",
+        "suche": "eigenesJa(b) && b.available !== false && (b.checkedAt",
         "ersetze": "b.available !== false && (b.checkedAt"
       }
     ]
   },
   {
-    "name": "shared/anbieter-stand.ts: b.dub === true && b.available !== false && (b.checkedAt → b.dub === true && (b.checkedAt (w4)",
+    "name": "shared/anbieter-stand.ts: eigenesJa(b) && b.available !== false && (b.checkedAt → eigenesJa(b) && (b.checkedAt (w4)",
     "tests": [
       "npx tsx pipeline/check-anbieter-stand.ts"
     ],
     "aenderungen": [
       {
         "datei": "shared/anbieter-stand.ts",
-        "suche": "b.dub === true && b.available !== false && (b.checkedAt",
-        "ersetze": "b.dub === true && (b.checkedAt"
+        "suche": "eigenesJa(b) && b.available !== false && (b.checkedAt",
+        "ersetze": "eigenesJa(b) && (b.checkedAt"
       }
     ]
   },
@@ -893,6 +893,32 @@
         "datei": "shared/anbieter-stand.ts",
         "suche": "if (juengstes && !anderswoDa(r, belege, juengstes.am)) return 'widerlegt'",
         "ersetze": "if (juengstes) return 'widerlegt'"
+      }
+    ]
+  },
+  {
+    "name": "shared/anbieter-stand.ts: eigenesJa → x.dub === true (j1)",
+    "tests": [
+      "npx tsx pipeline/check-anbieter-stand.ts"
+    ],
+    "aenderungen": [
+      {
+        "datei": "shared/anbieter-stand.ts",
+        "suche": "x.dub === true && !x.dubAbgeleitet",
+        "ersetze": "x.dub === true"
+      }
+    ]
+  },
+  {
+    "name": "shared/anbieter-stand.ts: eigenesJa → x.dub !== false && !x.dubAbgeleitet (j2)",
+    "tests": [
+      "npx tsx pipeline/check-anbieter-stand.ts"
+    ],
+    "aenderungen": [
+      {
+        "datei": "shared/anbieter-stand.ts",
+        "suche": "x.dub === true && !x.dubAbgeleitet",
+        "ersetze": "x.dub !== false && !x.dubAbgeleitet"
       }
     ]
   }

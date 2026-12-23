@@ -37,6 +37,9 @@ export interface SeitenBestand extends Bestand {
 
 const DATEN = resolve(WURZEL, 'public/data')
 
+/** Eine Datei der Projektwurzel; `undefined`, wenn sie fehlt. */
+const liesWurzel = (pfad: string): string | undefined => (existsSync(resolve(WURZEL, pfad)) ? readFileSync(resolve(WURZEL, pfad), 'utf8') : undefined)
+
 const liesText = (pfad: string): string | undefined => (existsSync(resolve(DATEN, pfad)) ? readFileSync(resolve(DATEN, pfad), 'utf8') : undefined)
 
 function liesJson<T>(pfad: string): T | undefined {
@@ -56,12 +59,12 @@ export function ladeSeitenBestand(heute = todayIso()): SeitenBestand {
     jetzt: heute === todayIso() ? new Date() : undefined,
     katalogBelege: ladeKatalogBelegEintraege(resolve(WURZEL, 'data/katalog-release-von-hand.yaml')),
     handbelege: ladeHandbelege(),
-    belegZeilen: ladeYaml(readFileSync(resolve(WURZEL, 'data/dub-confirmed.yaml'), 'utf8')) as BelegZeile[],
+    belegZeilen: ladeYaml(liesWurzel('data/dub-confirmed.yaml') ?? '[]') as BelegZeile[],
     folgenListe: (id) => liesJson<FolgenListeKurz>(`folgen/${id}.json`),
     discAusgaben: ladeDiscAusgaben(),
     synonyme: liesJson('synonyme.json'),
     aboFeed: liesText('feeds/all.ics'),
-    aussagen: (JSON.parse(readFileSync(resolve(WURZEL, 'data/proposals/aussagen.json'), 'utf8')) as { aussagen: AussageKurz[] }).aussagen,
+    aussagen: (JSON.parse(liesWurzel('data/proposals/aussagen.json') ?? '{}') as { aussagen?: AussageKurz[] }).aussagen,
   }
 }
 

@@ -12,7 +12,11 @@
 | `ladeKennungen` | verwirft gesuchte Kennungen, die die Suchdatei nicht mehr führt |
 | 09-4-1, 09-4-2, 09-6-4 | kein Deutsch, wenn alle deutschen Blöcke der Serie anderen Titeln gehören (nur TV und ONA) |
 | 11-2, 11-2-5 (`jwBefund`) | JustWatch-Angebote auf eine Folge eines anderen Titels fallen weg (3 am 23.12.2026) |
+| `ohneAbgeloesteAbrufe` | meldet die jüngste Prüfung einer Kennung „nicht gefunden“, gilt das für jede ihrer Adressen (Steins;Gate 0, `/de/steinsgate-0`) |
+| Geschwister-Runde 09-4-2-1 | eine Folgenseite wird nie der Weg eines Geschwisters |
 | `entferneFremdeNachStaffeln` | passen mehrere Titel zu einer Staffel, entscheidet der genaue Name (Code Geass) |
+
+**Falle:** Ein falscher Weg kann einen zweiten verdecken. Solange Steins;Gate an der Serie von Steins;Gate 0 hing, galt sie als seine, und deren tote Seite fiel nebenbei. Der Ersatz-Cache von `tools/bau-vergleich.mjs` zeigt das nicht: Er führt nur Adressen, die im Bestand stehen.
 
 **Gemessen:** 144 gesuchte Kennungen: 22 fremd (21 gestrichen, „Fujiko Mines Lüge“ umgehängt), 19 Filme und Specials an der Serie statt an ihrer Filmreihe (umgehängt, der Film steht dort als Block mit deutschem Ton), 101 richtig, 2 nicht entscheidbar.
 

@@ -4,12 +4,15 @@
  *
  * Teil 1 prüft die Regel (`lib/cr-fremde-serie.ts`), Teil 2 die Aufrufer im Bau und im Lader auf einer Kulisse (`AK_ROOT`): Phase 09-4,
  * Nachbewertung 09-6-4, Staffelzuordnung samt Katalog-Runde 09-6-2, JustWatch-Runden 11-2 und 11-2-5, Kennungslader des Dub-Abrufs.
+ * Teil 1 prüft auch, dass eine jüngere Meldung „Seite nicht gefunden“ für jede Adresse derselben Kennung gilt (`lib/cr-abgeloest.ts`, Steins;Gate 0).
  * Die Suche selbst prüft `tools/cr-suchwerkzeuge.test.mjs`, den Bestand `check-cr-fremde-serie-bestand.ts`. Läuft in `check:logic`.
  */
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import type { Title } from '../shared/types.ts'
+import type { CrSerie } from './lib/crunchyroll-dub.ts'
+import { ohneAbgeloesteAbrufe } from './lib/cr-abgeloest.ts'
 import { blockJeFolge, fremdeFolge, fremderTitel, namensverzeichnis, namensWoerter, nurFremdeBloecke, type Benannt } from './lib/cr-fremde-serie.ts'
 
 const wurzel = mkdtempSync(join(tmpdir(), 'cr-fremde-serie-'))
@@ -87,6 +90,28 @@ gleich('Folgen: jede Kennung führt zu ihrem Block', [...folgen], [['GK9U35DG2',
 gleich('Folge des anderen Titels, mit und ohne Sprachteil', [TOR0, `${CR}/de/watch/GK9U35DG2/missing-link`].map((u) => fremdeFolge(u, tor, folgen, alle)?.id), [900012, 900012])
 gleich('eigene Folge, unbekannte Folge, Serienseite, fremder Host, keine Adresse', [`${CR}/watch/GR09N5K9R`, `${CR}/watch/GXXXXXXXX`, TOR, 'https://example.test/watch/GK9U35DG2', undefined].map((u) => fremdeFolge(u, tor, folgen, alle)?.id), [undefined, undefined, undefined, undefined, undefined])
 
+/* Die drei Schreibweisen von `GYW4D15K6`, wie sie am 23.12.2026 im Bestand stehen, dazu je Bedingung ein Eintrag, der bleiben muss. */
+const abruf = (url: string, seriesId: string | undefined, geprueftAm: string, mehr: object): CrSerie => ({ url, seriesId, quelle: 'api', katalog: 'de', geprueftAm, ...mehr }) as unknown as CrSerie
+const GUT = { deutschImAngebot: true, staffeln: [{ name: '(DE) Steins;Gate 0', deutsch: 24, folgen: 24 }] }
+const WEG = { nichtVerfuegbar: true, fehler: '404 - Seite nicht gefunden' }
+const abrufe = [
+  abruf('/de/steinsgate-0', 'GNULL', '2026-09-21', GUT),
+  abruf('/steinsgate-0', 'GNULL', '2026-10-05', WEG),
+  abruf('/steinsgate-0-alt', 'GNULL', '2026-08-21', WEG),
+  abruf('/jünger-gut', 'GNULL', '2026-10-06', GUT),
+  abruf('/gleicher-tag', 'GNULL', '2026-10-05', GUT),
+  abruf('/andere-serie', 'GANDERE', '2026-09-21', GUT),
+  abruf('/us-gut', 'GUS', '2026-09-21', GUT),
+  abruf('/us-weg', 'GUS', '2026-10-05', { ...WEG, katalog: 'us' }),
+  abruf('/stumm-gut', 'GSTUMM', '2026-09-21', GUT),
+  abruf('/stumm', 'GSTUMM', '2026-10-05', { fehler: 'keine Auskunft' }),
+  abruf('/ohne-kennung-gut', undefined, '2026-09-21', GUT),
+  abruf('/ohne-kennung-weg', undefined, '2026-10-05', WEG),
+]
+const abgeloest = ohneAbgeloesteAbrufe(abrufe)
+gleich('Abgelöst: nur ältere Einträge der Kennung melden jetzt auch „nicht gefunden“', abgeloest.filter((s) => s.nichtVerfuegbar).map((s) => `${s.url} ${s.geprueftAm}`), ['/de/steinsgate-0 2026-10-05', '/steinsgate-0 2026-10-05', '/steinsgate-0-alt 2026-10-05', '/us-weg 2026-10-05', '/ohne-kennung-weg 2026-10-05'])
+gleich('Abgelöst: ohne Staffeln, die übrigen Einträge unverändert', [abgeloest[0]!.staffeln ?? null, abgeloest.slice(3).every((s, i) => s === abrufe[i + 3])], [null, true])
+
 /* ── Teil 2: die Aufrufer ──────────────────────────────────────────────────────────────────────────────── */
 const nummern = (n: number, vorsatz: string) => Array.from({ length: n }, (_, i) => ({ nummer: i + 1, laufend: i + 1, guid: i === 0 && vorsatz === 'NULL' ? 'GK9U35DG2' : `G${vorsatz}${i + 1}` }))
 const block = (name: string, staffelId: string, anzahl: number, deutsch: number, vorsatz: string) => ({ name, staffelId, folgen: anzahl, kacheln: anzahl, deutsch, fremd: anzahl - deutsch, deutscheFassung: deutsch === anzahl, deutscheFolgen: nummern(deutsch, vorsatz) })
@@ -130,6 +155,33 @@ async function phase094(): Promise<void> {
   const verneint = torTitel()
   bewerteErgaenzteWegeNach({ crDub: nein as never, titles: verneint, belegFuer: () => undefined, crOffeneBefunde: {}, crSerienJeKennung: new Map(), adnArchiv: { serien: new Map() } as never, adnStreamSchaerfen: () => false, verweiseEntfernt: [] })
   gleich('Nachbewertung: ein Nein der Serie wirkt weiter (der Weg fällt)', dubVon(verneint, 900101), [])
+}
+
+/** Ein Block ohne Titel geht an das Geschwister; steht die Serie nur unter einer Folgenseite im Bestand, gibt es dafür keine Adresse. */
+async function geschwister(): Promise<void> {
+  const { ordneGeschwisterBloeckeZu } = await import('./bau/09-4-2-1-geschwister.ts')
+  const zuordnen = (url: string) => {
+    const titles = alsMap([titel(900101, 'Steins;Gate', 'TV', 24, [], { franchiseId: 900101 }), titel(900102, 'Steins;Gate 0', 'TV', 23, [], { franchiseId: 900101 })])
+    const nachSerienId = new Map([['GYWE7W5GY', { serie: serie(url, 'GYWE7W5GY', torAbrufe['beide Blöcke deutsch']) as unknown as CrSerie, titel: alsMap([titles.get(900101)!]) }]])
+    ordneGeschwisterBloeckeZu({ nachSerienId, titles, katalogEintraege: [], handNein: new Set() })
+    return titles.get(900102)!.streams.map((s) => s.url)
+  }
+  gleich('Geschwister: die Serienseite wird zum Weg des Titels mit diesem Block', zuordnen(`${CR}/de/series/GYWE7W5GY/steinsgate`), [`${CR}/de/series/GYWE7W5GY/steinsgate`])
+  gleich('Geschwister: eine Folgenseite nicht', [zuordnen(`${CR}/steinsgate-0/episode-24-valentines-850036`), zuordnen(TOR0)], [[], []])
+}
+
+/** Steins;Gate 0 und seine OVA an der Seite, die es nicht mehr gibt: Der Weg fällt in der Synchro-Phase, statt stehenzubleiben. */
+async function toteSeite(): Promise<void> {
+  const { pruefeSynchroJePlattform } = await import('./bau/09-synchro.ts')
+  const SEITE = `${CR}/de/steinsgate-0`
+  const titles = alsMap([titel(900102, 'Steins;Gate 0', 'TV', 23, [weg(SEITE)]), titel(900104, "Steins;Gate 0: Valentine's", 'OVA', 1, [weg(SEITE)]), titel(900103, 'Kulisse Kontrolle', 'TV', 12, [weg(`${CR}/de/kulisse-kontrolle`)])])
+  const { staffeln: _ohne, ...gleiche } = serie(`${CR}/steinsgate-0`, 'GYW4D15K6', [])
+  schreibe('crunchyroll-dub.json', {
+    scrapedAt: '2026-12-21T00:00:00Z',
+    serien: [{ ...serie(SEITE, 'GYW4D15K6', [block('(DE) Steins;Gate 0', 'G6ZXCMXD1', 24, 24, 'ALT')]), geprueftAm: '2026-09-21' }, { ...gleiche, geprueftAm: '2026-10-05', deutschImAngebot: undefined, nichtVerfuegbar: true, fehler: '404 - Seite nicht gefunden' }, kontrolle],
+  })
+  pruefeSynchroJePlattform({ releases: [], titles, crBySeriesId: new Map(), tmdbMehrdeutig: new Set(), tmdbTitles: {}, tvJeTmdb: new Set(), toteAdressen: new Set(), anisearch: {}, verweiseEntfernt: [], katalogEintraege: [], adnKatalog: { shows: [] } as never, adnVerweiseErgaenzt: 0, vorherTitles: [], schreibWurzel: wurzel, handbelege: [] as never })
+  gleich('Synchro-Phase: die tote Seite fällt an beiden Titeln, die Kontrolle behält ihren deutschen Weg', [900102, 900104, 900103].map((id) => dubVon(titles, id)), [[], [], [true]])
 }
 
 async function staffelzuordnung(): Promise<void> {
@@ -224,7 +276,7 @@ async function lader(): Promise<void> {
 
 try {
   mkdirSync(join(wurzel, 'data', 'curated'), { recursive: true })
-  for (const leer of ['kino-ankuendigungen.yaml', 'shop-wege-falsches-ziel.yaml', 'dub-confirmed.yaml']) schreibe(leer, '[]\n')
+  for (const leer of ['kino-ankuendigungen.yaml', 'shop-wege-falsches-ziel.yaml', 'dub-confirmed.yaml', 'anisearch-ids-hand.yaml']) schreibe(leer, '[]\n')
   schreibe('ankuendigungen.yaml', 'eintraege: []\n')
   schreibe('verweise-entfernt.json', { verweise: [] })
   schreibe('cr-katalog-de.json', { geholtAm: '2026-09-09T00:00:00Z', eintraege: [] })
@@ -244,9 +296,11 @@ try {
     900103: befund('ts3', [cr('GUNBEKANNT')]),
   })
   await phase094()
+  await geschwister()
   await staffelzuordnung()
   await justwatch()
   await lader()
+  await toteSeite()
 } finally {
   rmSync(wurzel, { recursive: true, force: true })
 }

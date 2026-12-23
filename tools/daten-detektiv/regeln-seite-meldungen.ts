@@ -1,0 +1,118 @@
+/**
+ * Seiten-Detektiv: Regeln zu Daniels Meldungen vom 22.12.2026 (Issue 7764, Abschnitt 22). Jede Regel liest die gerenderte Oberfläche (`VerpasstKarte`,
+ * Antwortkasten über `seite-kasten.ts`) und hält sie gegen eine zweite Auskunft der Seite. Befunde und Grenzen: `docs/wissen/daten-detektiv/seiten-detektiv-meldungen.md`.
+ */
+import { createElement as h } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { wegZiel } from '../../web/src/components/detail/pillen-ziel.ts'
+import { termineDesWegs } from '../../web/src/components/detail/weg-termine.ts'
+import { VerpasstKarte } from '../../web/src/components/verpasst/VerpasstKarte.tsx'
+import type { Dataset } from '../../web/src/lib/data.ts'
+import { translate } from '../../web/src/lib/i18n.tsx'
+import { ordneVerpasst, type VerpasstEintrag } from '../../web/src/lib/verpasst.ts'
+import { primeUebersicht } from '../../shared/prime-uebersicht.ts'
+import type { StreamLink, Title } from '../../shared/types.ts'
+import { titelName } from './laden.ts'
+import { regel, type Regel, type Treffer } from './regel.ts'
+import { folgenDesKastens } from './regeln-seite-panel.ts'
+import { tagUndUhr, type SeitenBestand as Bestand } from './seite-hilfen.ts'
+import { ausstehende, hoechstensAngaben, kastenVon, type Bereich, type KastenSicht, type Option } from './seite-kasten.ts'
+import { sichtVon } from './seite-sicht.ts'
+
+const fund = (t: Title, schluessel: string, text: string): Treffer => ({ schluessel, text: `${titelName(t)}${text}`, ort: `/t/${t.slug}/` })
+const nichts = (): void => undefined
+
+/** Eine Karte aus „Verpasst?“ als HTML. */
+export type KartenHtml = (e: VerpasstEintrag, t: Title) => string
+
+const karteVon = (b: Bestand): KartenHtml => {
+  const data = { titleById: new Map(b.titles.map((t) => [t.id, t])) } as Dataset
+  return (e) => renderToStaticMarkup(h(VerpasstKarte, { e, data, jahr: b.heute.slice(0, 4), oeffne: nichts, gesehen: nichts }))
+}
+
+/** Die Zahl hinter „von …“ auf der Karte („von 7 erschienenen“, „von 12“); `undefined` ohne Marke (Film, Kino, Fernsehen, Handel). */
+export function bezugAufKarte(html: string): number | undefined {
+  for (const [, text] of html.matchAll(/>([^<>]+)</g)) {
+    const n = /\d+/.exec(text!)?.[0]
+    if (n && [translate('verpasst.vonGesamt', { n }), translate('verpasst.vonErschienen', { n })].includes(text!)) return Number(n)
+  }
+  return undefined
+}
+
+/**
+ * DD-44: Die Karte im Reiter „Verpasst?“ zählt gegen eine andere Zahl als der Antwortkasten des Titels (Black Clover Staffel 2: „von 13“ bei „7 von 13
+ * Folgen erschienen“). Gerechnet, als wäre jeder Titel Favorit und nichts gesehen: Die Bezugszahl hängt nicht davon ab.
+ */
+export function verpasstGegenPanel(b: Bestand, karte: KartenHtml = karteVon(b)): Regel {
+  const s = sichtVon(b)
+  const { heute, uhr } = tagUndUhr(s.jetzt)
+  const je = new Map(b.titles.map((t) => [t.id, t]))
+  const treffer: Treffer[] = []
+  let geprueft = 0
+  for (const e of ordneVerpasst(s.events, new Set(je.keys()), {}, heute, uhr)) {
+    const t = je.get(e.titelId)!
+    const bezug = bezugAufKarte(karte(e, t))
+    const panel = folgenDesKastens(s.antwortVon(t))
+    if (bezug === undefined || panel === undefined) continue
+    geprueft++
+    if (bezug !== panel) treffer.push(fund(t, String(t.id), `: Karte in „Verpasst?“ zählt „von ${bezug}“, das Panel nennt ${panel} Folgen`))
+  }
+  return regel('DD-44', '„Verpasst?“ zählt gegen eine andere Zahl als das Panel', 'Favorit sieht einen falschen Rückstand', geprueft, treffer)
+}
+
+/** Bereiche, in denen ein Anbieter nur einmal stehen soll (Daniel, 22.12.2026, Berserk: „pro section soll nur 1 pill pro anbieter stehen“). */
+const EINMAL: readonly Bereich['gruppe'][] = ['abo', 'kauf']
+const bereichName = (g: Bereich['gruppe']): string => translate(g === 'kauf' ? 'bereich.kauf' : 'bereich.abo')
+const zielText = (o: Option): string => o.href?.replace(/^https?:\/\//, '').slice(0, 80) ?? 'ohne Link'
+
+/** DD-45: Derselbe Anbieter (gleiches Zeichen, sonst gleicher Name) steht im Bereich „Abo“ oder „Kauf / Leihe“ in mehreren Pillen. */
+export function anbieterMehrfach(b: Bestand, kasten: KastenSicht = kastenVon(b)): Regel {
+  const treffer: Treffer[] = []
+  let geprueft = 0
+  for (const t of b.titles) {
+    if (hoechstensAngaben(b, t) < 2) continue
+    for (const { gruppe, angaben } of kasten(t)) {
+      if (!EINMAL.includes(gruppe) || angaben.length < 2) continue
+      geprueft++
+      for (const anbieter of new Set(angaben.map((a) => a.anbieter))) {
+        const gleiche = angaben.filter((a) => a.anbieter === anbieter)
+        if (gleiche.length < 2) continue
+        const pillen = gleiche.map((a) => `„${a.name}“ (${a.optionen.map(zielText).join(', ')})`)
+        treffer.push(fund(t, `${t.id}|${gruppe}|${anbieter}`, `: ${gleiche.length} Pillen desselben Anbieters unter „${bereichName(gruppe)}“: ${pillen.join(' und ')}`))
+      }
+    }
+  }
+  return regel('DD-45', 'Derselbe Anbieter steht mehrfach in einem Bereich', 'Besucher vergleicht zwei gleich aussehende Pillen und sieht nicht, was sie unterscheidet', geprueft, treffer)
+}
+
+/** Der Bereich, in dem ein Weg nach seiner Zugangsart steht; ohne Sprachbeleg steht er unter „Weitere Anbieter“ (`offen`). */
+const imBereich = (w: StreamLink, gruppe: Bereich['gruppe']): boolean => {
+  const art = w.zugang ?? 'abo'
+  return gruppe === 'offen' || gruppe === (art === 'kostenlos' ? 'frei' : art)
+}
+
+/** Die Wege des Titels, zu denen eine Option führt: gleiche Adresse im selben Bereich (eine Terminzeile im Abo kann auf die Seite eines Kauf-Wegs zeigen). */
+const wegeDerOption = (t: Title, gruppe: Bereich['gruppe'], o: Option): StreamLink[] =>
+  (t.streams ?? []).filter((w) => imBereich(w, gruppe) && primeUebersicht(wegZiel(w.platform, w.url)?.url) === o.href)
+
+/**
+ * DD-46: Eine Pille trägt den Kalenderknopf, obwohl an genau ihrem Weg nichts aussteht (Berserk: Knopf an beiden Kauf-Wegen, der Termin gehört zum
+ * Aniverse-Kanal). Welche Termine zu einem Weg gehören, sagt `termineDesWegs`. Terminzeilen ohne Weg zählen nicht: Dort ist der Termin die Zeile selbst.
+ */
+export function kalenderknopfOhneTermin(b: Bestand, kasten: KastenSicht = kastenVon(b)): Regel {
+  const treffer: Treffer[] = []
+  let geprueft = 0
+  for (const t of b.titles) {
+    const offen = ausstehende(b, t)
+    if (!offen.length) continue
+    for (const { gruppe, angaben } of kasten(t)) for (const a of angaben) for (const o of a.optionen) {
+      const wege = o.kalenderknopf ? wegeDerOption(t, gruppe, o) : []
+      if (!wege.length) continue
+      geprueft++
+      if (wege.some((w) => termineDesWegs(w, offen).length)) continue
+      const anderswo = offen.map((r) => `${r.schedule.firstEpisodeDate} (${r.slug})`).join(', ')
+      treffer.push(fund(t, `${t.id}|${gruppe}|${wege[0]!.url}`, `: Kalenderknopf an ${a.name} (${zielText(o)}), dort steht nichts aus; Termin des Titels: ${anderswo}`))
+    }
+  }
+  return regel('DD-46', 'Kalenderknopf an einem Weg ohne künftigen Termin', 'Besucher trägt sich einen Termin ein, an dem dort nichts erscheint', geprueft, treffer)
+}

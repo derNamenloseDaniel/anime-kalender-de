@@ -4,6 +4,7 @@ import type { Regel } from './regel.ts'
 import { aboWegOhneBeleg, alleFolgenOhneGesehenBis, erstausgabeAmSelbenTag, katalogBelegWirktNicht, wegIstSuchadresse } from './regeln-seite.ts'
 import { aboGegenKalender, newsGegenKalender } from './regeln-seite-abo.ts'
 import { gruppeGegenKasten, kachelNenntKeinenStream, kastenVerneint, sucheFindetNameNicht, ueberschriftGegenPille } from './regeln-seite-datenbank.ts'
+import { anbieterMehrfach, kalenderknopfOhneTermin, verpasstGegenPanel } from './regeln-seite-meldungen.ts'
 import { discZeileGegenKalender, erstausgabeNachPille, kanalVorAnbieter, pilleMehrAlsKasten } from './regeln-seite-panel.ts'
 import { reiterGegenKasten } from './regeln-seite-reiter.ts'
 
@@ -16,4 +17,7 @@ const regelnRundgang = (b: Bestand): Regel[] => [
   kanalVorAnbieter(b), kachelNenntKeinenStream(b), pilleMehrAlsKasten(b), aboGegenKalender(b), newsGegenKalender(b),
 ]
 
-export const regelnSeite = (b: Bestand): Regel[] => [alleFolgenOhneGesehenBis(b), reiterGegenKasten(b), wegIstSuchadresse(b), aboWegOhneBeleg(b), katalogBelegWirktNicht(b), erstausgabeAmSelbenTag(b), ...regelnRundgang(b)]
+/** Daniels Meldungen vom 22.12.2026 (`docs/wissen/daten-detektiv/seiten-detektiv-meldungen.md`). */
+const regelnMeldungen = (b: Bestand): Regel[] => [verpasstGegenPanel(b), anbieterMehrfach(b), kalenderknopfOhneTermin(b)]
+
+export const regelnSeite = (b: Bestand): Regel[] => [alleFolgenOhneGesehenBis(b), reiterGegenKasten(b), wegIstSuchadresse(b), aboWegOhneBeleg(b), katalogBelegWirktNicht(b), erstausgabeAmSelbenTag(b), ...regelnRundgang(b), ...regelnMeldungen(b)]

@@ -1236,4 +1236,5 @@ pipeline/check-auto-release-je-titel.ts
 tools/daten-detektiv-regeln-rundgang.test.ts
 tools/daten-detektiv-seite-laden.test.ts
 pipeline/check-gesehen-bis-stapel.ts
+pipeline/check-gesehen-feld.ts
 pipeline/check-cours-hinweis.ts

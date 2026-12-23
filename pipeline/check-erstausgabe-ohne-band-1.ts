@@ -40,6 +40,7 @@ const FAELLE: Fall[] = [
   { name: 'ohne Disc-Verlag: Synchro bleibt, kein Verlag', verlage: ['Crunchyroll'], publisher: undefined, discs: [disc('Box 2/2', '2025-02-07')], von: undefined },
   { name: 'Disc-Verlag dicht am japanischen Start (kein Dienst genannt): kein „seit“', verlage: ['KSM Anime'], discs: [disc('Vol. 3/4', '2021-10-21')], von: undefined },
   { name: 'aniSearch nennt einen eigenen deutschen Start: der gilt', deutsch: '25.01.2019', verlage: ['KSM Anime'], discs: [disc('Box 7/7', '2019-05-01')], von: '2019-01-25' },
+  { name: 'aniSearch nennt denselben Tag wie der späte Band: aniSearchs Angabe gilt', deutsch: '10.04.2017', verlage: ['KSM Anime'], discs: [disc('Vol. 3/4', '2017-04-10')], von: '2017-04-10' },
   { name: 'Wikipedia nennt die deutsche TV-Premiere: die gilt', discs: [disc('Vol. 09', '2023-04-20')], wiki: '2018-10-01', wikiGilt: true, publisher: undefined, von: '2018-10-01' },
   { name: 'dasselbe mit abgebrochener Synchro: die Marke „nur ein Teil“ bleibt', discs: [disc('Vol. 09', '2023-04-20')], wiki: '2018-10-01', wikiGilt: true, teil: true, publisher: undefined, von: '2018-10-01' },
   { name: 'belegter Band 1: Wikipedia überschreibt ihn nicht', discs: [disc('Vol. 01', '2019-04-01')], wiki: '2018-10-01', von: '2019-04-01' },
@@ -67,7 +68,16 @@ try {
   schreibeKulisse()
   const { uebernehmeAnisearchErstausgabe, ergaenzeErstausgabeAusWikiUndHand } = await import('./bau/09-5-0-erstausgabe.ts')
   const titles = new Map(FAELLE.map((f, i) => [kennung(i), { id: kennung(i), jpYear: 2017, format: f.format ?? 'TV', episodes: 12, streams: [], keywords: [], genres: [] }]))
-  uebernehmeAnisearchErstausgabe({ releases: [], titles: titles as never })
+  const meldungen: string[] = []
+  const echt = console.log
+  console.log = (...t: unknown[]) => void meldungen.push(t.join(' '))
+  try {
+    uebernehmeAnisearchErstausgabe({ releases: [], titles: titles as never })
+  } finally {
+    console.log = echt
+  }
+  const zahlen = meldungen.join(' ').match(/\d+ (?=deutsche|vor|Simulcast|durch|ohne Tag)/g)?.map(Number)
+  pruefe('die Baumeldung zählt: 21 übernommen, 0 vor Japan, 0 Simulcast, 8 aus der Disc-Liste, 10 ohne Tag', JSON.stringify(zahlen) === '[21,0,0,8,10]', meldungen)
   ergaenzeErstausgabeAusWikiUndHand({ titles: titles as never })
   FAELLE.forEach((f, i) => {
     const e = (titles.get(kennung(i)) as unknown as { deErstausgabe?: Erstausgabe }).deErstausgabe

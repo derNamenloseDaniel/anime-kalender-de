@@ -36,7 +36,7 @@ export function ergaenzeGemeldete(offen, wurzel) {
       titel: bisher?.titel ?? r.name,
       url,
       vorrang: 0,
-      erneut: `Nur laut ${r.gemeldet}${r.kanal ? `: Führt ${r.kanal} den Titel?` : ''} Bitte melden.`,
+      erneut: `Nur laut ${r.gemeldet}${r.kanal ? `: Führt ${r.kanal} den Titel?` : '.'} Bitte melden.`,
       eintraege: [...(bisher?.eintraege ?? []).filter((e) => e.id !== r.titleId), eintrag],
     }
     zahl++

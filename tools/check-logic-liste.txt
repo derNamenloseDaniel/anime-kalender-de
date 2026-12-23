@@ -1227,6 +1227,7 @@ tools/wege-anderer-titel-bau.test.ts
 pipeline/check-wege-anderer-titel-abschluss.ts
 pipeline/check-cr-katalog-nein.ts
 pipeline/check-cr-weg-ohne-de.ts
+pipeline/check-anbieter-stand-bau.ts
 pipeline/check-anbieter-stand.ts
 pipeline/check-anbieter-roh.ts
 pipeline/check-prime-roh-ohne-nummer.ts

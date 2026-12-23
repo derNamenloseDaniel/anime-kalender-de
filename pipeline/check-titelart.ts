@@ -49,9 +49,19 @@ const marke = renderToStaticMarkup(h(ArtMarke, { art: 'film' }))
 pruefe('Marke: Zeichen und Wort zusammen', marke.includes('<svg') && marke.includes('aria-hidden="true"') && marke.includes('Film') && marke.includes('data-titelart="film"'), marke)
 const kopf = (title: Title) => renderToStaticMarkup(
   h(PanelBuehne, {
-    reihenName: 'Ein langer Name der Reihe', teilName: '', reihenTeile: [], buehnenBild: undefined, title,
-    onToggleHidden() {}, favorites: new Set<number>(), onToggleFavorite() {}, onClose() {}, t, folgenImKasten: false,
-    eigenerTeil: undefined, kinoRelease: undefined,
+    reihenName: 'Ein langer Name der Reihe',
+    teilName: '',
+    reihenTeile: [],
+    buehnenBild: undefined,
+    title,
+    onToggleHidden() {},
+    favorites: new Set<number>(),
+    onToggleFavorite() {},
+    onClose() {},
+    t,
+    folgenImKasten: false,
+    eigenerTeil: undefined,
+    kinoRelease: undefined,
   }) as ReactElement,
 )
 const html = kopf(film)

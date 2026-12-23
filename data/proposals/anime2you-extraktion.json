@@ -4355,6 +4355,11 @@
     "1089186": {
       "am": "2026-12-23",
       "vorschlaege": 1
+    },
+    "1089199": {
+      "am": "2026-12-23",
+      "vorschlaege": 0,
+      "grund": "Crossover-Visual, keine neue Terminangabe"
     }
   },
   "vorschlaege": [

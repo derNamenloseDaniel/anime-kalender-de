@@ -7,6 +7,7 @@ import { ergebnisDatei, sammler } from './seiten-bedienung.mjs'
 import { JE_ISSUE, abschnitt, alterStand, buendle } from './seiten-bedienung/issue.mjs'
 import { issueAbgleichen, main, ISSUE_TITEL } from './seiten-detektiv-melden.mjs'
 
+const JETZT = new Date('2026-12-23T12:00:00Z')
 const tipp = (name, gruppe = 'button.chip') => ({ art: 'Tippziel', text: `button „${name}“ nur 28×28 px`, gruppe, wo: ['Abo 390'] })
 const lauf = (...funde) => ({ funde, ausgelassen: 0, offen: [] })
 
@@ -69,9 +70,9 @@ try {
   writeFileSync(join(ordner, 'b.json'), JSON.stringify(datei))
   const rufe = []
   const attrappe = (args, eingabe) => (eingabe ? rufe.push(eingabe) : [])
-  assert.equal(main(['issue', join(ordner, 'e.json'), join(ordner, 'b.json')], new Date(), { gh: attrappe, repo: 'x/y' }), 0)
+  assert.equal(main(['issue', join(ordner, 'e.json'), join(ordner, 'b.json')], JETZT, { gh: attrappe, repo: 'x/y' }), 0)
   assert.match(rufe[0].body, /button „A“ nur 28×28 px/)
-  assert.equal(main(['issue', join(ordner, 'e.json'), join(ordner, 'fehlt.json')], new Date(), { gh: attrappe, repo: 'x/y' }), 0)
+  assert.equal(main(['issue', join(ordner, 'e.json'), join(ordner, 'fehlt.json')], JETZT, { gh: attrappe, repo: 'x/y' }), 0)
   assert.equal(rufe.length, 1, 'ohne Datei und ohne Funde entsteht kein Issue')
 } finally {
   rmSync(ordner, { recursive: true, force: true })

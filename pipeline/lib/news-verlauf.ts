@@ -175,9 +175,10 @@ export function pflegeTerminverlauf({
  * Disc-Ausgabe zusammengelegt), stehen Titel, Anbieter und Tag weiter da; „zurückgezogen“ daneben wäre falsch (23.12.2026: 16 von 49 Meldungen).
  * Nur Terminaussagen: Takt, Rhythmus, Verspätung sagen mehr als den Tag.
  */
+const istTermin = (art: NewsArt): boolean => art === 'angekuendigt' || art === 'nachgetragen' || art === 'disc'
+
 function terminAussage(titelId: number, platform: PlatformId | undefined, art: NewsArt, datum: string | undefined): string {
-  const termin = art === 'angekuendigt' || art === 'nachgetragen' || art === 'disc'
-  return termin && platform ? `${titelId}|${platform}|${tag(datum)}` : ''
+  return istTermin(art) && platform ? `${titelId}|${platform}|${tag(datum)}` : ''
 }
 
 /**
@@ -218,7 +219,7 @@ function verlaufsKette({
       /* Takt-Meldungen sind je Tag eigene Aussagen: eine andere Takt-Meldung löst sie nicht ab. */
       const nachfolger = alt.art === 'takt' ? undefined : (kette.slice(i + 1).find((k) => k.art === alt.art) ?? aktuell.find((n) => n.art === alt.art))
       if (!nachfolger && geltend.has(terminAussage(alt.titelId, alt.platform, alt.art, alt.datum))) continue
-      const umgezogen = !nachfolger && alt.platform === 'disc' && terminAussage(alt.titelId, alt.platform, alt.art, alt.datum) ? verschoben(alt.titelId, tag(alt.datum)) : undefined
+      const umgezogen = !nachfolger && alt.platform === 'disc' && istTermin(alt.art) ? verschoben(alt.titelId, tag(alt.datum)) : undefined
       const ersetzt = nachfolger ? { datum: nachfolger.datum, release, quelle: nachfolger.quelle } : umgezogen
       raus.push({
         art: alt.art,

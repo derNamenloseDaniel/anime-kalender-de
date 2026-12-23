@@ -27,10 +27,10 @@ const disc = (slug: string, titleId: number, tag: string, quellen: Quelle[], aus
 const vol1 = (titleId: number, quellen = [ueberholt(), geltend()], aus: Partial<Release> = {}) => disc(`vol1-${titleId}`, titleId, NEU, quellen, aus)
 
 /** Liefert je Fall, was der Verlauf über die alte Meldung unter `auto-<titelId>` sagt. */
-function lauf(releases: Release[] | undefined, titelId: number, aus: { art?: NewsArt; platform?: PlatformId; datum?: string } = {}) {
+function lauf(releases: Release[] | undefined, titelId: number, aus: { art?: NewsArt; platform?: PlatformId; datum?: string; jetzt?: DatiertNews[] } = {}) {
   const alt: TerminVerlauf = { datum: aus.datum ?? ALT, art: aus.art ?? 'disc', titelId, name: `T${titelId}`, wurzel: titelId, platform: aus.platform ?? 'disc', am: '2026-12-10' }
   const raus: DatiertNews[] = pflegeTerminverlauf({
-    datiert: [],
+    datiert: aus.jetzt ?? [],
     nachId: new Map<number, Title>(),
     historie: { termine: { [`auto-${titelId}`]: [alt] } },
     vorherige: [],
@@ -77,6 +77,11 @@ for (const [name, releases, titelId, aus] of bleibt) {
   pruefe(`bleibt zurückgezogen: ${name}`, e.anzahl === 1 && e.zurueck && e.ersetzt === undefined, e)
 }
 pruefe('ohne Termine bleibt es beim Rückzug', lauf(undefined, 900030).zurueck)
+
+/* Unter derselben Kennung verschoben: Tag, Kennung und Beleg der neuen Meldung, auch ohne Termine. */
+const neueMeldung = { release: 'auto-900031', art: 'disc', platform: 'disc', datum: NEU, quelle: `${ARTIKEL}8/`, am: '2026-12-14', titel: { id: 900031 }, schluessel: 'n' } as unknown as DatiertNews
+const gleiche = lauf(undefined, 900031, { jetzt: [neueMeldung] })
+pruefe('gleiche Kennung: ersetzt durch die neue Meldung', !gleiche.zurueck && JSON.stringify(gleiche.ersetzt) === JSON.stringify({ datum: NEU, release: 'auto-900031', quelle: `${ARTIKEL}8/` }), gleiche)
 
 /* Durch den echten Aufrufer: `baueNews` reicht die Termine an den Verlauf weiter. */
 const uhrZurueck = festeUhr('2026-12-23T12:00:00Z')

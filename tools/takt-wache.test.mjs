@@ -1,5 +1,6 @@
 /** Test für tools/takt-wache.mjs: Fälle je Taktart und Mutationsprobe an extension/amazon.js (Leerlauf-Bremse entfernt → rot). */
 import assert from 'node:assert/strict'
+import { fileURLToPath } from 'node:url'
 import { readFileSync } from 'node:fs'
 import { pruefeDateien, quellDateien, taktFunde, zuPruefen } from './takt-wache.mjs'
 
@@ -70,4 +71,11 @@ assert.equal(zuPruefen('web/src/lib/x.ts'), true)
 assert.equal(zuPruefen('web/src/lib/x.test.ts'), false)
 assert.equal(zuPruefen('shared/titles.ts'), false)
 assert.ok(quellDateien().length > 400)
+// Datei zwischen Auflisten und Lesen verschwunden (oder im Diff gelöscht): kein Absturz, ihr Bestandseintrag gilt nicht als veraltet; andere Fehler bleiben laut.
+{
+  const basis = fileURLToPath(new URL('..', import.meta.url))
+  const r = pruefeDateien(['web/src/weg.ts', 'extension/amazon.js'], { basis, bekannt: [{ datei: 'web/src/weg.ts', art: 'setInterval', aufruf: 'setInterval(f, 1)' }] })
+  assert.deepEqual(r.veraltet.filter((b) => b.datei === 'web/src/weg.ts'), [])
+  assert.throws(() => pruefeDateien(['web/src'], { basis }), { code: 'EISDIR' })
+}
 console.log('takt-wache.test: ok')

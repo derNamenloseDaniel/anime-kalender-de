@@ -10,6 +10,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { codeFunde, dateienVon } from './stumme-pfade.mjs'
 
 const tools = dirname(fileURLToPath(import.meta.url))
 const werkzeug = join(tools, 'stumme-pfade.mjs')
@@ -180,6 +181,24 @@ try {
   const ohneBasisDatei = lauf(zweiAlt, wert(2), '--git', kulisse('basis-ohne-datei', null))
   assert.equal(ohneBasisDatei.status, 0)
   assert.match(ohneBasisDatei.stdout, /Basisvergleich entfällt: Grenzdatei steht noch nicht/)
+
+  // --dateien: nur die genannten Code-Dateien; fremde Ordner und verschwundene Dateien fallen weg, die Liste endet am nächsten Schalter
+  assert.deepEqual(dateienVon(['node', 'x', '--dateien', 'a', 'b', '--liste']), ['a', 'b'])
+  assert.deepEqual(dateienVon(['--dateien']), [])
+  assert.equal(dateienVon(['--liste']), null)
+  const nur = mkdtempSync(join(tmpdir(), 'stumm-dateien-'))
+  try {
+    mkdirSync(join(nur, 'tools'))
+    mkdirSync(join(nur, 'web'))
+    for (const d of ['tools/a.mjs', 'tools/b.mjs', 'web/c.mjs']) writeFileSync(join(nur, d), 'try { x() } catch {}\n')
+    assert.deepEqual(Object.keys(codeFunde(nur, undefined, ['tools/a.mjs', 'tools/weg.mjs', 'web/c.mjs'])), ['tools/a.mjs'])
+    assert.deepEqual(codeFunde(nur, undefined, []), {})
+    const fest = spawnSync(process.execPath, [join(tools, 'stumme-pfade.mjs'), '--festschreiben', '--dateien', 'tools/a.mjs'], { encoding: 'utf8', timeout: LIMIT_EINZEL_MS })
+    assert.equal(fest.status, 1)
+    assert.match(fest.stderr, /ganzen Bestand/)
+  } finally {
+    rmSync(nur, { recursive: true, force: true })
+  }
 
   // Kette: der Wächter hängt in check:logic (dort läuft er gegen den echten Bestand).
   const liste = readFileSync(join(tools, 'check-logic-liste.txt'), 'utf8').split('\n')

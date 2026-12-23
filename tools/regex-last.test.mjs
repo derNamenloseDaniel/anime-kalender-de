@@ -1,5 +1,6 @@
 /** Test für tools/regex-last.mjs: Mutationsprobe mit dem alten Ausdruck aus Fall 1b (prime-seitentitel.js, 16.12.2026) und Bestandsliste. */
 import assert from 'node:assert/strict'
+import { fileURLToPath } from 'node:url'
 import { feindlicheEingaben, pruefeDateien, pruefeMuster, quellDateien, regexFunde, zuPruefen } from './regex-last.mjs'
 
 const ALT = String.raw`/\s+[-–—]\s+(?:Staffel|Season)\s+\d+/i`
@@ -69,5 +70,12 @@ const folge = (werte) => { let i = 0; const aufrufe = []; return { f: () => { au
   const r = pruefeDateien([datei], { texte: { [datei]: 'const R = /abc/' }, stufen: stufe, messfunktion: folge([300, 5]).f })
   assert.equal(r.neu.length, 0)
   assert.equal(r.ausreisser, 1)
+}
+// Datei zwischen Auflisten und Lesen verschwunden (oder im Diff gelöscht): kein Absturz, ihr Bestandseintrag gilt nicht als veraltet; andere Fehler bleiben laut.
+{
+  const basis = fileURLToPath(new URL('..', import.meta.url))
+  const r = pruefeDateien(['web/src/weg.ts', 'extension/amazon.js'], { basis, bekannt: [{ datei: 'web/src/weg.ts', muster: 'x', flags: '' }] })
+  assert.deepEqual(r.veraltet.filter((b) => b.datei === 'web/src/weg.ts'), [])
+  assert.throws(() => pruefeDateien(['web/src'], { basis }), { code: 'EISDIR' })
 }
 console.log('regex-last.test: ok')

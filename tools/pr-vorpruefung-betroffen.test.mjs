@@ -7,7 +7,7 @@ import { execFileSync, spawnSync } from 'node:child_process'
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, unlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
-import { bericht, fahre, fehlerZeilen, HOECHSTENS_S, nenntDatei, waehle, WAECHTER } from './pr-vorpruefung-betroffen.mjs'
+import { bericht, fahre, fehlerZeilen, fundstellen, HOECHSTENS_S, istTechnisch, nenntDatei, waehle, WAECHTER } from './pr-vorpruefung-betroffen.mjs'
 
 // Dateiname als ganzes Wort
 assert.equal(nenntDatei("import './lib/x.ts'", 'x.ts'), true)
@@ -36,8 +36,30 @@ assert.deepEqual(waechter('docs/wissen/a.md'), ['tools/md-groesse.mjs', 'tools/w
 assert.deepEqual(waechter('CLAUDE.md'), ['tools/md-groesse.mjs', 'tools/wissen-zeilen.mjs', 'tools/wissensbaum-pruefen.mjs', 'tools/wissensbaum-erhalt.test.mjs'])
 assert.deepEqual(waechter('data/patchnotes/a.yaml'), ['tools/wissen-zeilen.mjs', 'pipeline/check-patchnotes-titel.ts'])
 assert.deepEqual(waechter('data/patchnotes/_ueberarbeitet-bis.txt'), ['tools/wissen-zeilen.mjs'])
-assert.deepEqual(waechter('pipeline/check-x-bestand.ts'), ['tools/wissen-zeilen.mjs', 'tools/bestand-marken.test.mjs'])
-assert.deepEqual(waechter('tools/check-bestand-liste.txt'), ['tools/wissen-zeilen.mjs', 'tools/bestand-marken.test.mjs'])
+assert.deepEqual(waechter('pipeline/check-x-bestand.ts'), ['tools/wissen-zeilen.mjs', 'tools/bestand-marken.test.mjs', 'tools/check-logic-vollstaendig.mjs', 'tools/stumme-pfade.mjs', 'tools/shared-ungetestet.mjs'])
+assert.deepEqual(waechter('tools/check-bestand-liste.txt'), ['tools/wissen-zeilen.mjs', 'tools/bestand-marken.test.mjs', 'tools/check-logic-vollstaendig.mjs'])
+// Abschnitt 21: je Regel des Auftrags ihr Wächter, und nur bei passendem Diff
+const ohneZeilen = (...d) => waechter(...d).filter((s) => s !== 'tools/wissen-zeilen.mjs')
+assert.deepEqual(ohneZeilen('pipeline/check-neu.ts'), ['tools/check-logic-vollstaendig.mjs', 'tools/stumme-pfade.mjs', 'tools/shared-ungetestet.mjs'])
+assert.deepEqual(ohneZeilen('web/src/a/b.tsx'), ['pipeline/check-beleg-href.ts', 'node_modules/eslint/bin/eslint.js'])
+assert.deepEqual(ohneZeilen('web/src/a.css'), [])
+assert.deepEqual(ohneZeilen('shared/neu.ts'), ['tools/stumme-pfade.mjs', 'tools/shared-ungetestet.mjs'])
+assert.deepEqual(ohneZeilen('pipeline/lib/neu.ts'), ['tools/stumme-pfade.mjs', 'tools/shared-ungetestet.mjs'])
+assert.deepEqual(ohneZeilen('.github/workflows/a.yml'), ['tools/stumme-pfade.mjs'])
+assert.deepEqual(ohneZeilen('data/a.yaml'), [])
+// Nur vorhandene Dateien werden angehängt; eslint ohne eine läuft nicht (ohne Argument läse es alles)
+const mit = (dateien, da) => waehle({ dateien, tests: new Map(), dauer: () => 1, gibtEs: (p) => p.startsWith('tools/') || p.startsWith('node_modules/') || da.includes(p) }).auftraege
+const eslint = (l) => l.find((a) => a.skript === 'node_modules/eslint/bin/eslint.js')
+assert.deepEqual(eslint(mit(['web/src/a.tsx', 'web/src/weg.ts', 'shared/x.ts'], ['web/src/a.tsx', 'shared/x.ts'])).anhang, ['web/src/a.tsx'])
+assert.equal(eslint(mit(['web/src/weg.ts'], [])), undefined)
+assert.deepEqual(mit(['.github/workflows/a.yml'], []).find((a) => a.skript === 'tools/stumme-pfade.mjs').anhang, [], 'nur Workflows: der Lauf bleibt, ohne Code-Dateien')
+
+// Absturz gegen Fund
+assert.equal(istTechnisch(2, []), true)
+assert.equal(istTechnisch(1, ['Error: kaputt', 'Node.js v22.1.0']), true)
+assert.equal(istTechnisch(1, ['✖ Fund', 'siehe Node.js v22']), false)
+assert.deepEqual(fundstellen(['modulGetestet shared/a.ts neu', 'unberuehrt    shared/ab.ts x', 'tools/b.mjs: 3 no-empty'], ['shared/a.ts', 'tools/b.mjs']), ['modulGetestet shared/a.ts neu', 'tools/b.mjs: 3 no-empty'])
+assert.equal(fundstellen(Array.from({ length: 9 }, () => 'a.ts'), ['a.ts']).length, 8)
 for (const w of WAECHTER) assert.doesNotThrow(() => readFileSync(resolve(import.meta.dirname, '..', w.skript)), `Wächter ${w.skript} gibt es`)
 
 // Zeitgrenze (gestellte Uhr in ms): nach Ablauf startet nichts mehr, höchstens n zugleich
@@ -115,6 +137,21 @@ try {
   assert.equal(titel.status, 1, titel.fehler)
   assert.match(titel.fehler, new RegExp(`Betroffene Prüfung rot: npx tsx pipeline/check-patchnotes-titel\\.ts\n {4}FEHLER: Basis ${git('rev-parse', 'basis').trim()}`))
   assert.doesNotMatch(titel.fehler, /durchgereicht/, 'nur der Wächter bekommt die Basis')
+  // Abgestürzter Wächter: rot, auch wenn er auf der Basis ebenso abstürzt. Ein Fund, den auch die Basis hat, bleibt Hinweis; ein eigener nennt Fundstelle und Abhilfe.
+  git('checkout', '-q', '--detach', 'basis')
+  schreibe({
+    'tools/check-logic-vollstaendig.mjs': "throw new Error('Paket fehlt')\n",
+    'tools/stumme-pfade.mjs': "import { existsSync } from 'node:fs'\nif (process.argv.includes('--liste')) { console.log('tools/neu.mjs: 1 no-empty\\ntools/alt.mjs: 2 no-empty'); process.exit(0) }\nif (existsSync('tools/neu.mjs')) { console.error('✖ Neue stumme catch-Blöcke ' + process.argv.slice(2).join(' ')); process.exit(1) }\n",
+    'tools/shared-ungetestet.mjs': 'process.exit(1)',
+  })
+  git('branch', '-f', 'basis', 'HEAD')
+  schreibe({ 'tools/neu.mjs': 'export const n = 1', 'pipeline/lib/x.ts': 'export const x = 1', 'pipeline/check-x.ts': 'export const c = 1' })
+  const waechterLauf = starte()
+  assert.equal(waechterLauf.status, 1)
+  assert.match(waechterLauf.fehler, /Wächter nicht gelaufen \(technischer Fehler[^\n]*: node tools\/check-logic-vollstaendig\.mjs\n[^]*Paket fehlt/)
+  assert.match(waechterLauf.fehler, /Betroffene Prüfung rot: node tools\/stumme-pfade\.mjs --dateien pipeline\/check-x\.ts pipeline\/lib\/x\.ts tools\/neu\.mjs\n {4}✖ Neue stumme catch-Blöcke --dateien pipeline\/check-x\.ts pipeline\/lib\/x\.ts tools\/neu\.mjs\n {4}Fundstelle: tools\/neu\.mjs: 1 no-empty\n {4}Tun: Im neuen catch/)
+  assert.doesNotMatch(waechterLauf.fehler, /alt\.mjs/)
+  assert.match(waechterLauf.aus, /tools\/shared-ungetestet\.mjs ist rot, auf der Basis aber auch/)
   assert.equal(git('status', '--porcelain'), '', 'der Lauf lässt nichts im Repo liegen')
   assert.deepEqual(readdirSync(temp).filter((n) => /^(?:vorpruefung-basis|lauf-temp)-/.test(n)), [], 'und keinen Klon im Temp-Ordner')
 } finally {

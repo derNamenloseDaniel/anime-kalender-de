@@ -390,11 +390,14 @@ for (const [name, fremd] of [['Code-Datei', 'web/src/q.ts'], ['Tonspur-Datei (sc
   w.git(['checkout', '-q', 'main'])
   stand('main')
   w.git(['push', '-q', 'origin', 'main'])
-  let aufrufe = 0
-  const r = nachzug((a) => (aufrufe++, w.git(a)))
+  const aufrufe = []
+  const r = nachzug((a) => (aufrufe.push(a), w.git(a)))
+  const pfade = (a) => a.filter((x) => x.startsWith('public/data/')).length
   const gleich = w.gitOrigin(['diff', '--name-only', 'main', 'zug', '--', 'public/data/folgen']).trim()
   pruefe('502 Konfliktdateien → alle Stand main', !r.alarm && gleich === '' && r.zeile.endsWith('und 482 weitere'), { zeile: r.zeile.slice(0, 120), gleich: gleich.slice(0, 120) })
-  pruefe('502 Konfliktdateien → unter 20 git-Aufrufen (blockweise)', aufrufe < 20, aufrufe)
+  pruefe('502 Konfliktdateien → unter 20 git-Aufrufen (blockweise)', aufrufe.length < 20, aufrufe.length)
+  pruefe('502 Konfliktdateien → höchstens 500 Pfade je git-Aufruf, der Rest im zweiten Block', Math.max(...aufrufe.map(pfade)) === 500 && aufrufe.some((a) => pfade(a) === 2), aufrufe.map(pfade))
+  pruefe('alle Dateien gibt es auf main → nichts gelöscht', !aufrufe.some((a) => a[0] === 'rm'), aufrufe.map((a) => a[0]))
 }
 
 {

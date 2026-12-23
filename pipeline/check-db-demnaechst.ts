@@ -103,13 +103,12 @@ const dom = installiereMiniDom({ ...uhr, matchMedia: () => ({ matches: false, ad
 {
   const { DatabaseView } = await import('../web/src/components/DatabaseView.tsx')
   const { EMPTY_FILTERS } = await import('../web/src/lib/filters.ts')
-  const { todayIso } = await import('../shared/time.ts')
   /* Die Ansicht rechnet mit „heute“: die Termine liegen weit vorn. */
   const weit = new Map<number, Release[]>([[1, [termin(1, 'netflix', 'weekly', '2999-01-06')]], [6, [termin(6, 'tv', 'movie', '2999-12-25')]]])
   const nichts = () => {}
   const props = { data: { releasesByTitle: weit, meta: {}, titles: titel, releases: [] } as never, titles: [titel[0]!, titel[4]!], grouped: true, onGroupedChange: nichts, ohneSynchro: false, onOhneSynchroChange: nichts, ohneSynchroLaedt: false, favorites: new Set<number>(), hidden: new Set<number>(), onToggleFavorite: nichts, onToggleHidden: nichts, onOpenTitle: nichts, suche: '', onSortChange: nichts, filters: EMPTY_FILTERS, onFiltersChange: nichts, onHinweisLoesen: nichts }
   const ansicht = renderToStaticMarkup(h(DatabaseView, props)).replaceAll('<!-- -->', '')
-  pruefe(`Vorgabe (Relevanz ohne Suche, heute ${todayIso()}): die Ansicht zeigt Bereiche mit Abzeichen`, ansicht.includes('data-bereich="stream"') && ansicht.includes('data-bereich="tv"') && ansicht.includes('06.01.99'), ansicht.slice(-1500))
+  pruefe('Vorgabe (Relevanz ohne Suche): die Ansicht zeigt Bereiche mit Abzeichen', ansicht.includes('data-bereich="stream"') && ansicht.includes('data-bereich="tv"') && ansicht.includes('06.01.99'), ansicht.slice(-1500))
   pruefe('nach Titel sortiert: keine Bereiche', !renderToStaticMarkup(h(DatabaseView, { ...props, gewaehlt: 'titel' as const })).includes('data-bereich='))
 }
 dom.entferne()

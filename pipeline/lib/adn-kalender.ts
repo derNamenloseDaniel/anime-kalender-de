@@ -16,14 +16,20 @@ export function kalenderVideos(body: unknown): AdnVideo[] | undefined {
 }
 
 /** Deutsche Folgen (`vde`) in den Archivdateien mit Erscheinungstag (UTC-Datum) von `von` bis `bis` (jeweils einschließlich). */
-export function archivDeutschImFenster(archive: readonly { videos?: readonly AdnVideo[] }[], von: string, bis: string): number {
-  let n = 0
+export function archivDeutschImFenster(archive: readonly { videos?: readonly AdnVideo[] }[], von: string, bis: string): AdnVideo[] {
+  const folgen: AdnVideo[] = []
   for (const a of archive)
     for (const v of a.videos ?? []) {
       const tag = (v.releaseDate ?? '').slice(0, 10)
-      if (v.languages?.includes('vde') && tag >= von && tag <= bis) n++
+      if (v.languages?.includes('vde') && tag >= von && tag <= bis) folgen.push(v)
     }
-  return n
+  return folgen
+}
+
+/** Wie viele dieser Folgen der Katalog (`data/adn-catalog.json`) nicht führt, verglichen über die Folgenadresse. */
+export function nichtImKatalog(folgen: readonly Pick<AdnVideo, 'url'>[], katalog: readonly { episodes: readonly { url?: string }[] }[]): number {
+  const adressen = new Set(katalog.flatMap((s) => s.episodes.map((e) => e.url)))
+  return folgen.filter((f) => !adressen.has(f.url)).length
 }
 
 /** Zählt je Sprachkürzel (`vde`, `vostde`, `vf` …) die Kalendervideos; ein Video ohne `languages` zählt unter „ohne“. Ändert `zaehler`. */
@@ -48,13 +54,30 @@ export interface KalenderUrteil {
   erfolg: boolean
   /** Meldung für `lastError`, wenn nicht erfolgreich. */
   fehler?: string
+  /** Kalender ohne `vde`, aber alle deutschen Folgen stehen im Katalog. */
+  ohneVde?: boolean
 }
 
-export function kalenderUrteil(e: { tageOk: number; tageFormfehler: number; serien: number; archivDeutsch: number; sprachen?: string }): KalenderUrteil {
+/**
+ * Seit dem 02.12.2026 nennt der Kalender kein `vde` mehr, auch nicht an Folgen, die der Serien-Endpunkt mit `vde` führt (21.12.2026: vostde 735,
+ * vostf 51, vde 0). `ohneVde`: Er zeigt die deutsche Sicht (`vostde`), und der Katalog führt jede deutsche Folge des Archivs. Dann fehlt nichts.
+ */
+export function kalenderUrteil(e: {
+  tageOk: number
+  tageFormfehler: number
+  serien: number
+  archivDeutsch: number
+  sprachen?: string
+  /** Der Kalender nannte mindestens ein Video mit `vostde`. */
+  deutscheSicht?: boolean
+  /** Deutsche Archivfolgen im Fenster, die im Katalog fehlen. */
+  ohneKatalog?: number
+}): KalenderUrteil {
   if (e.tageOk === 0 && e.tageFormfehler > 0) return { erfolg: false, fehler: `Kalenderantwort ohne videos-Liste an ${e.tageFormfehler} Tagen (Format geändert?)` }
   if (e.tageOk === 0) return { erfolg: false, fehler: 'kein einziger Tag abrufbar' }
   if (e.serien > 0) return { erfolg: true }
+  if (e.archivDeutsch > 0 && e.deutscheSicht && e.ohneKatalog === 0) return { erfolg: true, ohneVde: true }
   if (e.archivDeutsch > 0)
-    return { erfolg: false, fehler: `Kalender leer, Archiv kennt ${e.archivDeutsch} deutsche Folgen im Fenster (Kalender kaputt oder Format geändert?)${e.sprachen ? `; Kalender nannte: ${e.sprachen}` : ''}` }
+    return { erfolg: false, fehler: `Kalender leer, Archiv kennt ${e.archivDeutsch} deutsche Folgen im Fenster${e.ohneKatalog ? `, ${e.ohneKatalog} davon nicht im Katalog` : ''} (Kalender kaputt oder Format geändert?)${e.sprachen ? `; Kalender nannte: ${e.sprachen}` : ''}` }
   return { erfolg: true }
 }

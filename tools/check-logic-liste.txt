@@ -222,6 +222,7 @@ pipeline/check-cr-film-wege.ts
 pipeline/check-cr-staffeln-abruf.ts
 pipeline/check-cr-folgenzahl-untergrenze.ts
 pipeline/check-cr-folgestaffel.ts
+pipeline/check-cr-deutscher-block.ts
 pipeline/check-cr-frisch.ts
 pipeline/check-cr-ja-deckung.ts
 pipeline/check-cr-kalender-auswahl.ts

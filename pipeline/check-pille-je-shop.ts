@@ -164,6 +164,8 @@ const einKanal = bereiche(kasten(film([stream('primevideo', 'https://www.amazon.
   weg('Amazon Prime (Aniverse)', 'https://www.amazon.de/gp/video/detail/B0VIER', 'kauf'),
 ])))
 pruefe('Kauf über denselben Kanal: jede Zeile nennt ihn', Boolean(einKanal.kauf?.[0]?.optionen.length === 2 && einKanal.kauf[0].optionen.every((o) => o.text === 'Aniverse-Kanal')), einKanal.kauf)
+const kaufKanal = bereiche(kasten(film(['B0FUENF', 'B0SECHS'].map((k, i) => stream('primevideo', `https://www.amazon.de/gp/video/detail/${k}`, { kanal: i ? 'Aniverse' : 'Mubi', zugang: 'kauf' })), []))).kauf?.[0]
+pruefe('unter „Kauf / Leihe“ sagt keine Zeile es noch einmal', kaufKanal?.optionen.length === 2 && !JSON.stringify(kaufKanal).includes('Kauf / Leihe'), kaufKanal)
 pruefe('der Kopf nennt nur den Anbieter', einKanal.kauf?.[0]?.kopf === 'Prime Video', koepfe(einKanal.kauf))
 
 /* Sagt der Bereich „Sprache offen“ schon, ist das Schild stumm: die Option trägt den Namen. */

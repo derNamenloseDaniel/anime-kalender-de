@@ -1250,3 +1250,4 @@ pipeline/check-gesehen-verdrahtung.ts
 pipeline/check-gesehen-feld.ts
 pipeline/check-cours-hinweis.ts
 pipeline/check-erstausgabe-trotz-deutsch.ts
+pipeline/check-news-verschoben.ts

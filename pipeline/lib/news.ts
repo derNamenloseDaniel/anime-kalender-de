@@ -587,7 +587,7 @@ export function baueNews(
   for (const t of titles) if (wurzelVon(t) === t.id) kopfTitel.set(t.id, t)
 
   datiert = ohneDoppelteTakte(ohneDoppelteFolgen(verschmelzeGleicheQuelle(datiert)))
-  datiert.push(...pflegeTerminverlauf({ datiert, nachId, historie, vorherige, name, wurzel: wurzelVon, grenze, heute, nurOriginalton }))
+  datiert.push(...pflegeTerminverlauf({ datiert, nachId, historie, vorherige, name, wurzel: wurzelVon, grenze, heute, nurOriginalton, releases }))
   datiert = haltFelderFest(historie, bereinigeNews(ohneKuenstlicheAnkuendigung(datiert)), vorherige)
 
   const eintraege = gruppiereNachTagUndReihe(datiert).map((g) => eintragVon(g, kopfTitel))

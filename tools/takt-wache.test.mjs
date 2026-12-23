@@ -1,7 +1,9 @@
 /** Test für tools/takt-wache.mjs: Fälle je Taktart und Mutationsprobe an extension/amazon.js (Leerlauf-Bremse entfernt → rot). */
 import assert from 'node:assert/strict'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { readFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { pruefeDateien, quellDateien, taktFunde, zuPruefen } from './takt-wache.mjs'
 
 const ohne = (code) => taktFunde(code, 'extension/probe.js').filter((f) => !f.bremse)
@@ -77,5 +79,22 @@ assert.ok(quellDateien().length > 400)
   const r = pruefeDateien(['web/src/weg.ts', 'extension/amazon.js'], { basis, bekannt: [{ datei: 'web/src/weg.ts', art: 'setInterval', aufruf: 'setInterval(f, 1)' }] })
   assert.deepEqual(r.veraltet.filter((b) => b.datei === 'web/src/weg.ts'), [])
   assert.throws(() => pruefeDateien(['web/src'], { basis }), { code: 'EISDIR' })
+}
+// Das Überspringen wird gemeldet (nie still), und gelesen wird unter `basis`, nicht im Arbeitsordner.
+{
+  const basis = mkdtempSync(join(tmpdir(), 'takt-wache-basis-'))
+  const meldungen = []
+  const warn = console.warn
+  console.warn = (t) => meldungen.push(t)
+  try {
+    mkdirSync(join(basis, 'extension'))
+    writeFileSync(join(basis, 'extension/nur-hier.js'), 'setInterval(arbeit, 500)')
+    pruefeDateien(['extension/nur-hier.js', 'extension/weg.js'], { basis })
+  } finally {
+    console.warn = warn
+    rmSync(basis, { recursive: true, force: true })
+  }
+  assert.equal(meldungen.length, 1)
+  assert.match(meldungen[0], /^takt-wache: .*weg\.js ist verschwunden/)
 }
 console.log('takt-wache.test: ok')

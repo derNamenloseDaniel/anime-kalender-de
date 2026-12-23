@@ -1,5 +1,8 @@
 /** Test für tools/regex-last.mjs: Mutationsprobe mit dem alten Ausdruck aus Fall 1b (prime-seitentitel.js, 16.12.2026) und Bestandsliste. */
 import assert from 'node:assert/strict'
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { feindlicheEingaben, pruefeDateien, pruefeMuster, quellDateien, regexFunde, zuPruefen } from './regex-last.mjs'
 
@@ -77,5 +80,22 @@ const folge = (werte) => { let i = 0; const aufrufe = []; return { f: () => { au
   const r = pruefeDateien(['web/src/weg.ts', 'extension/amazon.js'], { basis, bekannt: [{ datei: 'web/src/weg.ts', muster: 'x', flags: '' }] })
   assert.deepEqual(r.veraltet.filter((b) => b.datei === 'web/src/weg.ts'), [])
   assert.throws(() => pruefeDateien(['web/src'], { basis }), { code: 'EISDIR' })
+}
+// Das Überspringen wird gemeldet (nie still), und gelesen wird unter `basis`, nicht im Arbeitsordner.
+{
+  const basis = mkdtempSync(join(tmpdir(), 'regex-last-basis-'))
+  const meldungen = []
+  const warn = console.warn
+  console.warn = (t) => meldungen.push(t)
+  try {
+    mkdirSync(join(basis, 'extension'))
+    writeFileSync(join(basis, 'extension/nur-hier.js'), 'const x = 1')
+    pruefeDateien(['extension/nur-hier.js', 'extension/weg.js'], { basis })
+  } finally {
+    console.warn = warn
+    rmSync(basis, { recursive: true, force: true })
+  }
+  assert.equal(meldungen.length, 1)
+  assert.match(meldungen[0], /^regex-last: .*weg\.js ist verschwunden/)
 }
 console.log('regex-last.test: ok')

@@ -186,6 +186,7 @@ try {
   assert.deepEqual(dateienVon(['node', 'x', '--dateien', 'a', 'b', '--liste']), ['a', 'b'])
   assert.deepEqual(dateienVon(['--dateien']), [])
   assert.equal(dateienVon(['--liste']), null)
+  assert.deepEqual(dateienVon(['--dateien', '--liste']), [])
   const nur = mkdtempSync(join(tmpdir(), 'stumm-dateien-'))
   try {
     mkdirSync(join(nur, 'tools'))
@@ -193,9 +194,17 @@ try {
     for (const d of ['tools/a.mjs', 'tools/b.mjs', 'web/c.mjs']) writeFileSync(join(nur, d), 'try { x() } catch {}\n')
     assert.deepEqual(Object.keys(codeFunde(nur, undefined, ['tools/a.mjs', 'tools/weg.mjs', 'web/c.mjs'])), ['tools/a.mjs'])
     assert.deepEqual(codeFunde(nur, undefined, []), {})
-    const fest = spawnSync(process.execPath, [join(tools, 'stumme-pfade.mjs'), '--festschreiben', '--wurzel', nur, '--grenzen', join(nur, 'g.json'), '--dateien', 'tools/a.mjs'], { encoding: 'utf8', timeout: LIMIT_EINZEL_MS })
+    const kind = (...args) => spawnSync(process.execPath, [join(tools, 'stumme-pfade.mjs'), '--wurzel', nur, '--grenzen', join(nur, 'g.json'), ...args], { encoding: 'utf8', timeout: LIMIT_EINZEL_MS })
+    const liste = kind('--dateien', 'tools/b.mjs', '--liste')
+    assert.match(liste.stdout, /^tools\/b\.mjs: /)
+    assert.doesNotMatch(liste.stdout, /a\.mjs/, 'auch als Kommandozeile nur die genannten Dateien')
+    // sauberer Ausschnitt: ohne die Sperre schriebe --festschreiben die Grenzdatei und endete mit 0
+    writeFileSync(join(nur, 'g.json'), '{"code":{},"workflows":{}}')
+    writeFileSync(join(nur, 'tools/sauber.mjs'), 'export const n = 1')
+    const fest = kind('--festschreiben', '--dateien', 'tools/sauber.mjs')
     assert.equal(fest.status, 1)
     assert.match(fest.stderr, /ganzen Bestand/)
+    assert.equal(readFileSync(join(nur, 'g.json'), 'utf8'), '{"code":{},"workflows":{}}')
   } finally {
     rmSync(nur, { recursive: true, force: true })
   }

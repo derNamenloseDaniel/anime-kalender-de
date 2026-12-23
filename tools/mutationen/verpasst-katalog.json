@@ -16,7 +16,7 @@
   {"name":"Panel: Anbieter ohne deutsche Fassung zählen","aenderungen":[{"datei":"web/src/lib/verpasst-stream.ts","suche":"w.dub === true && ","ersetze":""}],"tests":["npx tsx pipeline/check-verpasst-ansicht.ts"]},
   {"name":"Panel: Folgen vor dem Stand gelten als weitere","aenderungen":[{"datei":"web/src/lib/verpasst-stream.ts","suche":"b.dub && b.to > bis","ersetze":"b.dub && b.to < bis"}],"tests":["npx tsx pipeline/check-verpasst-ansicht.ts"]},
   {"name":"Panel: Anbieter fehlen","aenderungen":[{"datei":"web/src/lib/verpasst-stream.ts","suche":"wo: anbieterAb(title, bis)","ersetze":"wo: []"}],"tests":["npx tsx pipeline/check-verpasst-ansicht.ts"]},
-  {"name":"Panel: keine Folgen","aenderungen":[{"datei":"web/src/lib/verpasst-stream.ts","suche":"return folgen ?","ersetze":"return !folgen ?"}],"tests":["npx tsx pipeline/check-verpasst-ansicht.ts"]},
+  {"name":"Panel: keine Folgen","aenderungen":[{"datei":"web/src/lib/verpasst-stream.ts","suche":"folgen: folgen || 0","ersetze":"folgen: 0"}],"tests":["npx tsx pipeline/check-verpasst-ansicht.ts"]},
   {"name":"Panel: Kauf steht neben dem Abo","aenderungen":[{"datei":"web/src/lib/verpasst-stream.ts","suche":"ohneKauf.length ? ohneKauf : wege","ersetze":"wege"}],"tests":["npx tsx pipeline/check-verpasst-ansicht.ts"]},
   {"name":"Panel: nur Kauf nennt keinen Anbieter","aenderungen":[{"datei":"web/src/lib/verpasst-stream.ts","suche":"ohneKauf.length ? ohneKauf : wege","ersetze":"ohneKauf"}],"tests":["npx tsx pipeline/check-verpasst-ansicht.ts"]},
   {"name":"Panel: jeder Titel ein Film","aenderungen":[{"datei":"web/src/lib/verpasst-stream.ts","suche":"film: antwort?.art === 'film' || antwort?.art === 'filmDe'","ersetze":"film: true"}],"tests":["npx tsx pipeline/check-verpasst-ansicht.ts"]},
@@ -24,5 +24,9 @@
   {"name":"DD-50: prüft Stand 1 nicht","aenderungen":[{"datei":"tools/daten-detektiv/regeln-seite-verpasst.ts","suche":"bis > 1 && !beiEins.has(t.id) ? 1 : ","ersetze":""}],"tests":["npx tsx tools/daten-detektiv-regeln-verpasst.test.ts"]},
   {"name":"DD-50: prüft „eine fehlt noch“ nicht","aenderungen":[{"datei":"tools/daten-detektiv/regeln-seite-verpasst.ts","suche":"bis > 1 && !fastFertig.has(t.id) ? bis - 1 : ","ersetze":""}],"tests":["npx tsx tools/daten-detektiv-regeln-verpasst.test.ts"]},
   {"name":"DD-50: „Gesehen“ ungeprüft","aenderungen":[{"datei":"tools/daten-detektiv/regeln-seite-verpasst.ts","suche":"else if (e.allesGesehen !== bis)","ersetze":"else if (false)"}],"tests":["npx tsx tools/daten-detektiv-regeln-verpasst.test.ts"]},
-  {"name":"DD-50: Häkchen zählt als Zahl","aenderungen":[{"datei":"tools/daten-detektiv/regeln-seite-verpasst.ts","suche":"if (typeof bis === 'number') ","ersetze":""}],"tests":["npx tsx tools/daten-detektiv-regeln-verpasst.test.ts"]}
+  {"name":"DD-50: Häkchen zählt als Zahl","aenderungen":[{"datei":"tools/daten-detektiv/regeln-seite-verpasst.ts","suche":"if (typeof bis === 'number') ","ersetze":""}],"tests":["npx tsx tools/daten-detektiv-regeln-verpasst.test.ts"]},
+  {"name":"Nur auf Disc: Stream zählt nicht","aenderungen":[{"datei":"web/src/lib/verpasst.ts","suche":"da?.imStream || ","ersetze":""}],"tests":["npx tsx pipeline/check-verpasst.ts"]},
+  {"name":"Nur auf Disc: früherer Stream vergessen","aenderungen":[{"datei":"web/src/lib/verpasst-stream.ts","suche":", ...(title.entfernteStreams ?? [])","ersetze":""}],"tests":["npx tsx pipeline/check-verpasst-ansicht.ts"]},
+  {"name":"Nur auf Disc: jeder Weg zählt, auch ohne Deutsch","aenderungen":[{"datei":"web/src/lib/verpasst-stream.ts","suche":".some((w) => w.dub === true)","ersetze":".some(() => true)"}],"tests":["npx tsx pipeline/check-verpasst-ansicht.ts"]},
+  {"name":"Nur auf Disc: Stream ohne Folgenzahl verloren","aenderungen":[{"datei":"web/src/lib/verpasst-stream.ts","suche":"if (!folgen && !imStream)","ersetze":"if (!folgen)"}],"tests":["npx tsx pipeline/check-verpasst-ansicht.ts"]}
 ]

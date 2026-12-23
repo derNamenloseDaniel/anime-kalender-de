@@ -30,6 +30,8 @@ export function verfuegbarLautPanel(data: Pick<Dataset, 'titleById' | 'releasesB
     const title = titelMitTerminBereichen(roh, releases, jetzt) ?? roh
     const antwort = berechneAntwort({ title, releases, today: heute, jetzt })
     const folgen = verfuegbareFolgen(antwort, { title, releases, heute })
-    return folgen ? { folgen, wo: anbieterAb(title, bis), film: antwort?.art === 'film' || antwort?.art === 'filmDe' } : undefined
+    const imStream = [...(title.streams ?? []), ...(title.entfernteStreams ?? [])].some((w) => w.dub === true)
+    if (!folgen && !imStream) return undefined
+    return { folgen: folgen || 0, wo: anbieterAb(title, bis), film: antwort?.art === 'film' || antwort?.art === 'filmDe', imStream }
   }
 }

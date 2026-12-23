@@ -48,7 +48,7 @@ function zeige(favoriten: number[]): string {
 
 {
   const html = zeige([900101, 900102, 900103, 900104, 900105, 900106, 900108])
-  const reihenfolge = ['Folge verpasst?', 'Favoriten', 'Ein Termin verpasst', 'Ein Neuer', 'Mehrere Termine verpasst', 'Zwei Termine', 'Im Kino', 'Ein Kinofilm', 'Im Fernsehen und im Handel', 'Im Fernsehen']
+  const reihenfolge = ['Folge verpasst?', 'Favoriten', 'Ein Termin verpasst', 'Ein Neuer', 'Mehrere Termine verpasst', 'Zwei Termine', 'Im Kino', 'Ein Kinofilm', 'Nur auf Disc oder im TV', 'Im Fernsehen']
   let ab = 0
   for (const text of reihenfolge) {
     const stelle = html.indexOf(text, ab)
@@ -104,7 +104,7 @@ function zeige(favoriten: number[]): string {
   const katalog = { events: mitDisc, titles: alle, titleById: new Map(alle.map((x) => [x.id, x])), releasesByTitle: new Map() }
   const karte = () => renderToStaticMarkup(h(VerpasstView, { data: katalog as never, favorites: new Set([900110]), oeffne() {} }))
   const beiNull = karte()
-  assert.ok(beiNull.includes('Schon im Katalog') && !beiNull.includes('Im Fernsehen und im Handel'), `eigener Bereich, nicht Handel: ${beiNull}`)
+  assert.ok(beiNull.includes('Schon im Katalog') && !beiNull.includes('Nur auf Disc oder im TV'), `eigener Bereich, nicht Handel: ${beiNull}`)
   assert.ok(beiNull.includes('>Folgen 1–170<') && beiNull.includes('Crunchyroll') && !beiNull.includes('07.08.'), 'Spanne und Anbieter, kein Disc-Datum')
   speicher.set('gesehenBis', JSON.stringify({ 900110: 1 }))
   assert.ok(karte().includes('>Folgen 2–170<') && karte().includes('>169<'), 'bei 1 bleibt er stehen')
@@ -114,9 +114,9 @@ function zeige(favoriten: number[]): string {
 
   /* Anbieter: Kauf nur, wenn es sonst keinen gibt; ein Weg ohne deutschen Ton oder ohne weitere Folgen zählt nicht. */
   const weg = (platform: string, extra: object) => ({ platform, url: 'https://x.de/', dub: true, dubRanges: [{ from: 1, to: 12, dub: true }], ...extra })
-  const zeigeWege = (id: number, format: string, streams: object[], bis = 0) => {
+  const zeigeWege = (id: number, format: string, streams: object[], bis = 0, entfernteStreams: object[] = []) => {
     speicher.set('gesehenBis', JSON.stringify(bis ? { [id]: bis } : {}))
-    const werk = { ...titel(id, `Werk ${id}`, format === 'MOVIE' ? 1 : 12), format, streams } as unknown as Title
+    const werk = { ...titel(id, `Werk ${id}`, format === 'MOVIE' ? 1 : 12), format, streams, entfernteStreams } as unknown as Title
     const data2 = { events: [t(id, '2026-08-07', 'disc', { releaseType: 'disc' })], titles: [werk], titleById: new Map([[id, werk]]), releasesByTitle: new Map() }
     return renderToStaticMarkup(h(VerpasstView, { data: data2 as never, favorites: new Set([id]), oeffne() {} }))
   }
@@ -125,6 +125,11 @@ function zeige(favoriten: number[]): string {
   assert.ok(zeigeWege(900112, 'TV', [weg('primevideo', { zugang: 'kauf' })]).includes('Prime Video'), 'nur Kauf: dann steht er da')
   const teil = zeigeWege(900113, 'TV', [weg('netflix', { dubRanges: [{ from: 1, to: 6, dub: true }] }), weg('crunchyroll', {})], 6)
   assert.ok(teil.includes('>Folgen 7–12<') && teil.includes('Crunchyroll') && !teil.includes('Netflix'), `nur Anbieter mit weiteren Folgen: ${teil}`)
+  /* „Nur auf Disc oder im TV“: weg, sobald es einen deutschen Stream gibt oder gab. */
+  const nurDisc = zeigeWege(900115, 'TV', [weg('netflix', { dub: false, dubRanges: undefined })])
+  assert.ok(nurDisc.includes('Nur auf Disc oder im TV'), `Stream ohne deutschen Ton zählt nicht: ${nurDisc}`)
+  assert.ok(zeigeWege(900116, 'TV', [], 0, [weg('joyn', { entferntAm: '2026-01-01' })]).includes('Du hast nichts verpasst.'), 'früher im Stream: nicht mehr hier')
+  assert.ok(zeigeWege(900117, 'TV', [], 0, [weg('joyn', { dub: false, dubRanges: undefined, entferntAm: '2026-01-01' })]).includes('Nur auf Disc oder im TV'), 'früherer Stream ohne Deutsch zählt nicht')
   const film = zeigeWege(900114, 'MOVIE', [weg('netflix', { dubRanges: undefined })])
   assert.ok(film.includes('Schon im Katalog') && film.includes('>Film<') && !film.includes('data-stufe'), `Film ohne Zahl: ${film}`)
   speicher.delete('gesehenBis')

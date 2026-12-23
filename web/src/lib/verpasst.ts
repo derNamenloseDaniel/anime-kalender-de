@@ -13,16 +13,17 @@ import { gezaehlteFolgen, zaehltSchon } from './gesehen.ts'
  * - Hat ein Titel Ungesehenes im Stream, steht er dort, auch wenn er zugleich im Fernsehen läuft: Nur der Stream hat
  *   die Folgennummern von „gesehen bis“. Der Kalender kennt nicht jede Stream-Folge; nennt das Panel mehr, als gesehen ist (`Verfuegbar`), steht der
  *   Titel unter `katalog`, ohne Datum (Daniel, 23.12.2026: Black Clover verschwand bei 1 von 170, weil nur eine Disc einen Termin hatte).
- * - Sonst `kino` (Kinostart, noch nichts als gesehen eingetragen), sonst `tvHandel` (Fernsehen oder Disc, nur für Titel, die es nicht im Stream gibt;
- *   deren Nummer ist die Folge im Fernsehen, ohne Nummer 1).
+ * - Sonst `kino` (Kinostart, noch nichts als gesehen eingetragen), sonst `tvHandel` (Fernsehen oder Disc; Daniel, 23.12.2026: nur, solange es
+ *   auf Deutsch keinen Stream gibt und nie einen gab; Nummer ist die Folge im Fernsehen, ohne Nummer 1).
  * - Jeder Titel bleibt stehen, bis „gesehen bis“ die Zahl des Panels erreicht. Titel ganz ohne erschienenen Termin stehen hier nicht.
  */
 export type VerpasstBereich = 'einmal' | 'mehrmals' | 'katalog' | 'kino' | 'tvHandel'
 
 export const VERPASST_BEREICHE: readonly VerpasstBereich[] = ['einmal', 'mehrmals', 'katalog', 'kino', 'tvHandel']
 
-/** Bis zu welcher Folge das Panel eine deutsche Fassung nennt und wo es die Folgen nach `bis` gibt (`wo` leer: in keinem Stream); `undefined`, wenn es keine nennt. */
-export type Verfuegbar = (titelId: number, bis: number) => { folgen: number; wo: string[]; film: boolean } | undefined
+/** Bis zu welcher Folge das Panel eine deutsche Fassung nennt und wo es die Folgen nach `bis` gibt (`wo` leer: in keinem Stream);
+ * `imStream`: Ein Stream führt oder führte den Titel auf Deutsch. `undefined`, wenn beides fehlt. */
+export type Verfuegbar = (titelId: number, bis: number) => { folgen: number; wo: string[]; film: boolean; imStream?: boolean } | undefined
 
 export interface VerpasstEintrag {
   titelId: number
@@ -131,7 +132,7 @@ function einordnen(titelId: number, s: Sammlung, bis: number, verfuegbar: Verfue
   if (s.kino.length && bis < 1) return { titelId, bereich: 'kino', film: nurFilm(s.kino), tage: jeTag(s.kino), wo: anbieterVon(s.kino), allesGesehen: 1, angefangen: false }
   /* Nennt das Panel mehr Folgen, als gesehen sind, bleibt die Disc stehen: Sie trägt keine Folgennummer. */
   const tvHandel = bisDa > bis ? s.tvHandel : s.tvHandel.filter((e) => tvHandelNummer(e) > bis)
-  if (neueste > 0 || !tvHandel.length) return undefined
+  if (neueste > 0 || da?.imStream || !tvHandel.length) return undefined
   const allesGesehen = Math.max(bisDa, ...tvHandel.map(tvHandelNummer))
   return { titelId, bereich: 'tvHandel', film: nurFilm(tvHandel), tage: jeTag(tvHandel), wo: anbieterVon(tvHandel), allesGesehen, angefangen: bis > 0 }
 }

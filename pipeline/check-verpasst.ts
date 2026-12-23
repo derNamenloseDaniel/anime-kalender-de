@@ -126,6 +126,7 @@ const kurz = (e: VerpasstEintrag | undefined) => e && { bereich: e.bereich, folg
   /* In keinem Stream: Handel, bis alle Folgen gesehen sind (die Disc hat keine Folgennummer). */
   assert.deepEqual(kurz(bei(3, da(12, []))), { bereich: 'tvHandel', folgen: undefined, tage: 1, wo: ['DVD / Blu-ray'], allesGesehen: 12 }, 'nur auf Disc, 3 von 12 gesehen')
   assert.equal(bei(12, da(12, [])), undefined, 'nur auf Disc, alle gesehen')
+  assert.equal(bei(3, () => ({ folgen: 12, wo: [], film: false, imStream: true })), undefined, 'gibt oder gab es einen deutschen Stream, steht die Disc nicht mehr da')
 
   /* Kalender und Panel: Die Termine gehen vor; sind sie gesehen, zählt, was das Panel darüber hinaus nennt. */
   const stream = [folge(900034, 5, '2026-12-01')]

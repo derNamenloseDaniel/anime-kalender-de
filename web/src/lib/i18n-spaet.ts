@@ -741,7 +741,7 @@ export const TEXTE_SPAET = {
   'verpasst.mehrmals': 'Mehrere Termine verpasst',
   'verpasst.katalog': 'Schon im Katalog',
   'verpasst.kino': 'Im Kino',
-  'verpasst.tvHandel': 'Im Fernsehen und im Handel',
+  'verpasst.tvHandel': 'Nur auf Disc oder im TV',
   'verpasst.folge': 'Folge {n}',
   'verpasst.folgen': 'Folgen {von}–{bis}',
   'verpasst.film': 'Film',

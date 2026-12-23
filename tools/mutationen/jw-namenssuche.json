@@ -39,7 +39,7 @@
   { "name": "lib namensLage: Titel ohne Namen zählen mit", "aenderungen": [{ "datei": "pipeline/lib/jw-namenssuche.ts", "suche": "const ohne = titles.filter((t) => !tmdbVon(t) && suchNamen(t).length)", "ersetze": "const ohne = titles.filter((t) => !tmdbVon(t))" }], "tests": ["npx tsx pipeline/check-jw-namenssuche.ts"] },
   { "name": "lib Tageslaeufe 17", "aenderungen": [{ "datei": "pipeline/lib/jw-namenssuche.ts", "suche": "TAGESLAEUFE_IN_21_TAGEN = 18", "ersetze": "TAGESLAEUFE_IN_21_TAGEN = 17" }], "tests": ["npx tsx pipeline/check-jw-namenssuche.ts"] },
   { "name": "lib Tageslaeufe 19", "aenderungen": [{ "datei": "pipeline/lib/jw-namenssuche.ts", "suche": "TAGESLAEUFE_IN_21_TAGEN = 18", "ersetze": "TAGESLAEUFE_IN_21_TAGEN = 19" }], "tests": ["npx tsx pipeline/check-jw-namenssuche.ts"] },
-  { "name": "package.json: Tageslauf ohne --namen", "aenderungen": [{ "datei": "package.json", "suche": "--limit 100 --namen 80\"", "ersetze": "--limit 100\"" }], "tests": ["npx tsx pipeline/check-jw-namenssuche.ts"] },
+  { "name": "package.json: Tageslauf ohne --namen", "aenderungen": [{ "datei": "package.json", "suche": "--limit 60 --namen 80\"", "ersetze": "--limit 60\"" }], "tests": ["npx tsx pipeline/check-jw-namenssuche.ts"] },
   { "name": "package.json: --namen 47", "aenderungen": [{ "datei": "package.json", "suche": "--namen 80", "ersetze": "--namen 47" }], "tests": ["npx tsx pipeline/check-jw-namenssuche.ts"] },
   { "name": "package.json: Cartoon-Lauf mit --namen", "aenderungen": [{ "datei": "package.json", "suche": "--nur-cartoons --limit 2000", "ersetze": "--nur-cartoons --limit 2000 --namen 10" }], "tests": ["npx tsx pipeline/check-jw-namenssuche.ts"] }
 ]

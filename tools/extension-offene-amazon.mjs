@@ -30,7 +30,7 @@
  *
  * Das npm-Skript ruft beide auf, dazu die Vorschläge und die Wiedervorlage.
  */
-import { readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -686,11 +686,8 @@ for (const [asin, wert] of Object.entries(ERNEUT)) {
 */
 /* Fällige Termine zuerst (`tools/prime-faellig.mjs`): nach allen Filtern, damit „schon geprüft“ sie nicht wieder hinauswirft. */
 const liesData = (pfad) => {
-  try {
-    return JSON.parse(readFileSync(resolve(wurzel, 'public/data', pfad), 'utf8'))
-  } catch {
-    return []
-  }
+  const datei = resolve(wurzel, 'public/data', pfad)
+  return existsSync(datei) ? JSON.parse(readFileSync(datei, 'utf8')) : []
 }
 const { liste: offenMitFaelligen, ohneSeite } = mitFaelligen(offen, liesData('events.json'), liesData('releases.json'), todayIso())
 if (ohneSeite) console.log(`  ${ohneSeite} fällige(r) Prime-Termin(e) ohne Titelseite, nicht auf der Liste`)

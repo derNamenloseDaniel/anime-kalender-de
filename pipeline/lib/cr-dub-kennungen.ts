@@ -72,6 +72,22 @@ interface DeKennung {
   gesuchtAm?: string
 }
 const DE_KENNUNGS_DATEI = 'data/crunchyroll-de-kennungen.json'
+const AUS_DER_SUCHE = 'aus der Suche im deutschen Katalog'
+
+/**
+ * Eine gesuchte Kennung gilt nur, solange die Suchdatei sie führt. Wird sie dort gestrichen (23.12.2026: „Steins;Gate“ zeigte auf „Steins;Gate 0“),
+ * stünde sie hier sonst für immer: Das Gedächtnis löst eine Adresse mit Kennung nie neu auf. Ohne Eintrag fragt der Lauf wieder die Adresse selbst.
+ */
+function verwirfGestrichene(kennungen: KennungsDatei, gesucht: Iterable<{ url?: string; seriesId: string }>): number {
+  const gueltig = new Set([...gesucht].map((e) => `${e.url} ${e.seriesId}`))
+  let verworfen = 0
+  for (const [url, e] of Object.entries(kennungen.adressen)) {
+    if (e.ziel !== AUS_DER_SUCHE || gueltig.has(`${url} ${e.seriesId}`)) continue
+    delete kennungen.adressen[url]
+    verworfen++
+  }
+  return verworfen
+}
 
 /**
  * Lädt das Gedächtnis und legt die deutschen Kennungen darüber.
@@ -87,6 +103,8 @@ export function ladeKennungen(): KennungsDatei {
     DE_KENNUNGS_DATEI,
     { kennungen: {} },
   )
+  const verworfen = verwirfGestrichene(kennungen, Object.values(deKennungen.kennungen ?? {}))
+  if (verworfen) console.log(`${verworfen} gesuchte Kennungen verworfen: die Suchdatei führt sie nicht mehr`)
   let deUebernommen = 0
   for (const eintrag of Object.values(deKennungen.kennungen ?? {})) {
     if (!eintrag.url || !eintrag.seriesId) continue
@@ -95,7 +113,7 @@ export function ladeKennungen(): KennungsDatei {
     kennungen.adressen[eintrag.url] = {
       seriesId: eintrag.seriesId,
       geprueftAm: eintrag.gesuchtAm ?? todayIso(),
-      ziel: 'aus der Suche im deutschen Katalog',
+      ziel: AUS_DER_SUCHE,
     }
     deUebernommen++
   }

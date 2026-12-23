@@ -6,6 +6,7 @@ import { kennungAusZiel } from '../lib/crunchyroll-api.ts'
 import { type EntfernterVerweis } from './grundlagen.ts'
 import { istHandbelegterJaWeg } from '../lib/handbeleg-weg.ts'
 import { deutschBelegtSerie, istDeutscheAdresse } from '../lib/cr-us-nein-adresse.ts'
+import { namensverzeichnis, nurFremdeBloecke, type Namensverzeichnis } from '../lib/cr-fremde-serie.ts'
 
 /**
  * **Alle Titel, an denen diese Crunchyroll-Serie hängt — über die Adresse *und* die Kennung**
@@ -100,12 +101,13 @@ function entferneVerweiseDerSerie(serie: CrSerie, nachUrl: Map<string, Title[]>,
 }
 
 /** Trägt die Urteile der lebenden Serie an den Verweisen ein, die noch kein `dub` haben; liefert die Zahl der belegten Verweise. */
-function belegeVerweiseDerSerie(serie: CrSerie, nachUrl: Map<string, Title[]>, titles: Map<number, Title>): number {
+function belegeVerweiseDerSerie(serie: CrSerie, nachUrl: Map<string, Title[]>, titles: Map<number, Title>, namen: Namensverzeichnis): number {
   let belegt = 0
   for (const urteil of beurteileMitTeilDeutsch(serie, nachUrl.get(serie.url) ?? [])) {
     const title = titles.get(urteil.titleId)
     const stream = title?.streams.find((s) => s.platform === 'crunchyroll' && s.url === serie.url)
-    if (!stream || stream.dub !== undefined) continue
+    if (!title || !stream || stream.dub !== undefined) continue
+    if (urteil.dub && nurFremdeBloecke(serie.staffeln, title, namen)) continue
     stream.dub = urteil.dub
     if (urteil.dubRanges) stream.dubRanges = urteil.dubRanges
     belegt++
@@ -129,6 +131,7 @@ function belegeVerweiseDerSerie(serie: CrSerie, nachUrl: Map<string, Title[]>, t
 export function ordneCrSerienZu({ titles, crDub, usNeinWiderlegt, verweiseEntfernt }: CrSerienEingabe) {
     const nachUrl = indexiereCrVerweise(titles)
     const deutschJa = deutschBelegtSerie(crDub)
+    const namen = namensverzeichnis(titles.values())
     let belegt = 0
     let verschwunden = 0
     let usNeinOffen = 0
@@ -191,7 +194,7 @@ export function ordneCrSerienZu({ titles, crDub, usNeinWiderlegt, verweiseEntfer
         verschwunden += entferneVerweiseDerSerie(serie, nachUrl, deutschJa, verweiseEntfernt)
         continue
       }
-      belegt += belegeVerweiseDerSerie(serie, nachUrl, titles)
+      belegt += belegeVerweiseDerSerie(serie, nachUrl, titles, namen)
     }
   return { nachUrl, belegt, verschwunden, usNeinOffen }
 }

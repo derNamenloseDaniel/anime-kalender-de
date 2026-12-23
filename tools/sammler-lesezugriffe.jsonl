@@ -225,3 +225,7 @@
 {"datei":"pipeline/check-jw-takt.ts","liest":"data/justwatch-audio.json","grund":"nur die Zahl der Einträge (Bestand) für die Umlauf-Rechnung; kein fester Schlüssel (19.12.2026)"}
 {"datei":"pipeline/check-handbeleg-nummernsprung-bestand.ts","liest":"data/anbieter-staffeln.json","grund":"Bestandsprüfung (Z.21): die Staffellisten der Anbieter als Ganzes auf Nummernsprünge, kein fester Schlüssel"}
 {"datei":"pipeline/check-aniverse-wird-kanal-abschluss.ts","liest":"data/anisearch-dubs.json","grund":"setzt Testmarken über setzeMarkenFuerPruefung in einer Kulisse (AK_ROOT), liest die Datei nicht"}
+{"datei":"pipeline/check-cr-fremde-serie-bestand.ts","liest":"data/crunchyroll-dub.json","grund":"Bestandsprüfung: Serienliste der Crunchyroll-Dubs als Ganzes, kein fester Schlüssel"}
+{"datei":"pipeline/check-cr-fremde-serie-bestand.ts","liest":"data/crunchyroll-de-kennungen.json","grund":"Bestandsprüfung: alle gesuchten Kennungen als Ganzes, kein fester Schlüssel"}
+{"datei":"pipeline/check-cr-zuordnung-bestand.ts","liest":"data/crunchyroll-dub.json","grund":"Bestandsprüfung: Serienliste der Crunchyroll-Dubs als Ganzes, kein fester Schlüssel"}
+{"datei":"pipeline/check-cr-zuordnung-bestand.ts","liest":"data/cr-katalog-de.json","grund":"Bestandsprüfung: alle Katalogeinträge mit deutscher Tonspur als Ganzes, kein fester Schlüssel"}

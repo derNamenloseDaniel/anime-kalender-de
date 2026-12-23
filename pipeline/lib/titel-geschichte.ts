@@ -13,6 +13,9 @@ export const GESCHICHTE_DATEI = 'data/titel-geschichte.yaml'
 const ARTEN: readonly GeschichteArt[] = ['lief', 'abgang', 'rueckkehr', 'disc', 'messung']
 /** Arten, die ein Magazin meldet: sie brauchen Zitat und Veröffentlichungstag. */
 const MAGAZIN: ReadonlySet<GeschichteArt> = new Set<GeschichteArt>(['lief', 'abgang', 'rueckkehr'])
+/** Arten, die deutschen Ton behaupten: ihr Zitat muss ihn nennen; „Deutschland“ allein sagt nichts über den Ton. */
+const MIT_TON: ReadonlySet<GeschichteArt> = new Set<GeschichteArt>(['lief', 'rueckkehr'])
+const TON_WORT = /deutsch(?!land)|\bdub\b|synchro/i
 const TAG = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/
 
 type Roh = Record<string, unknown>
@@ -29,6 +32,7 @@ export function fehlerAm(e: Roh): string[] {
   if (art !== 'disc' && !e.platform) fehler.push('platform fehlt')
   if (art === 'disc' && !e.ausgabe) fehler.push('ausgabe fehlt')
   if (MAGAZIN.has(art) && (!e.zitat || !tag(e.veroeffentlichtAm))) fehler.push('zitat oder veroeffentlichtAm fehlt')
+  if (MIT_TON.has(art) && e.zitat && !TON_WORT.test(String(e.zitat))) fehler.push('zitat nennt den Ton nicht (Deutsch, Dub, Synchro)')
   if (art === 'messung' && (!e.ton || !tag(e.gemessenAm))) fehler.push('ton oder gemessenAm fehlt')
   if (e.widerlegt !== undefined && (art !== 'messung' || !tag(e.widerlegt))) fehler.push('widerlegt nur an messung, mit Tag')
   return fehler

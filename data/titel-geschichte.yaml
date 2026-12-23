@@ -2,6 +2,7 @@
 # Nur im Panel des Titels, nie in News-Liste, Newsletter, Push oder ICS. Ohne `sources` kein Eintrag (Bau bricht ab).
 # art: lief | abgang | rueckkehr | disc | messung. `am` = Ereignistag. `spaetestens: true`: nur der Tag bekannt, an dem wir es bemerkt haben.
 # Magazin-Arten (lief, abgang, rueckkehr) brauchen `zitat` (wörtlich) und `veroeffentlichtAm`; `messung` braucht `gemessenAm` und `ton`.
+# Bei `lief` und `rueckkehr` muss das Zitat den Ton nennen (Deutsch, Dub, Synchro).
 # `widerlegt` (nur messung): Ereignistag des Eintrags, unter dem die Messung steht.
 - anilistId: 20677
   titel: DRAMAtical Murder
@@ -12,7 +13,7 @@
       kanal: Aniverse
       sources: ['https://www.anime2you.de/news/640593/aniverse-februar-2023-neuzugaenge/']
       veroeffentlichtAm: '2023-01-25'
-      zitat: 'Eine Woche später, ab dem 9. Februar 2023, kann »DRAMAtical Murder« bei aniverse gestreamt werden.'
+      zitat: 'worauf am 9. Februar 2023 die Action-Serie »DRAMAtical Murder« ihren Weg auf Deutsch in den Katalog der Plattform findet'
     - art: disc
       am: '2023-05-19'
       ausgabe: Blu-ray
@@ -23,7 +24,7 @@
       kanal: Aniverse
       sources: ['https://www.anime2you.de/news/1088372/aniverse-motto-to-love-ru-und-mehr/']
       veroeffentlichtAm: '2026-12-21'
-      zitat: 'Hinweis: Rückkehr ins Programm'
+      zitat: 'Sprache: Deutsch, Japanisch (UT) Hinweis: Rückkehr ins Programm'
     - art: messung
       am: '2026-12-23'
       platform: primevideo

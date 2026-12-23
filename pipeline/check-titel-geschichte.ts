@@ -22,7 +22,7 @@ function pruefe(name: string, ok: boolean): void {
 }
 
 const URL_A = 'https://www.anime2you.de/news/1/'
-const roh = (art: string, mehr: Record<string, unknown> = {}) => ({ art, am: '2023-02-09', platform: 'primevideo', sources: [URL_A], zitat: 'z', veroeffentlichtAm: '2023-01-25', ...mehr })
+const roh = (art: string, mehr: Record<string, unknown> = {}) => ({ art, am: '2023-02-09', platform: 'primevideo', sources: [URL_A], zitat: 'mit deutscher Synchro', veroeffentlichtAm: '2023-01-25', ...mehr })
 
 console.log('\nLader: je Art, ohne sources kein Eintrag')
 const gut: Record<string, Record<string, unknown>> = {
@@ -47,13 +47,19 @@ pruefe('Messung ohne ton', fehlerAm({ ...gut.messung, ton: undefined }).length =
 pruefe('Messung ohne gemessenAm', fehlerAm({ ...gut.messung, gemessenAm: undefined }).length === 1)
 pruefe('widerlegt nur an messung', fehlerAm(roh('lief', { widerlegt: '2026-12-21' })).length === 1)
 pruefe('Quelle ohne Adresse', fehlerAm(roh('lief', { sources: ['anime2you'] })).length === 1)
+for (const art of ['lief', 'rueckkehr']) {
+  pruefe(`${art}: Zitat ohne Ton ist ein Fehler`, fehlerAm(roh(art, { zitat: 'kann bei aniverse gestreamt werden' })).some((f) => f.startsWith('zitat nennt den Ton nicht')))
+  pruefe(`${art}: „in Deutschland“ nennt keinen Ton`, fehlerAm(roh(art, { zitat: 'jetzt in Deutschland' })).length === 1)
+}
+for (const zitat of ['auf Deutsch', 'DRAMAtical Murder (Dub)', 'mit Synchro', 'deutsche Vertonung']) pruefe(`Ton genannt: ${zitat}`, fehlerAm(roh('lief', { zitat })).length === 0)
+pruefe('abgang braucht kein Ton-Wort', fehlerAm(roh('abgang', { zitat: 'wird entfernt' })).length === 0)
 
 const YAML = `- anilistId: 7
   eintraege:
-    - { art: lief, am: '2023-02-09', platform: primevideo, kanal: Aniverse, sources: ['${URL_A}'], zitat: z, veroeffentlichtAm: '2023-01-25' }
+    - { art: lief, am: '2023-02-09', platform: primevideo, kanal: Aniverse, sources: ['${URL_A}'], zitat: auf Deutsch, veroeffentlichtAm: '2023-01-25' }
     - { art: messung, am: '2026-12-23', platform: primevideo, ton: Japanisch, gemessenAm: '2026-12-23', widerlegt: '2026-12-21', sources: ['https://www.amazon.de/x'] }
     - { art: disc, am: '2023-05-19', ausgabe: Blu-ray, sources: ['https://www.anisearch.de/article/1'] }
-    - { art: rueckkehr, am: '2026-12-21', platform: primevideo, sources: ['https://www.anime2you.de/news/2/'], zitat: z, veroeffentlichtAm: '2026-12-21' }
+    - { art: rueckkehr, am: '2026-12-21', platform: primevideo, sources: ['https://www.anime2you.de/news/2/'], zitat: Dub, veroeffentlichtAm: '2026-12-21' }
 `
 const geschichten = leseGeschichten(YAML)
 const liste = geschichten[7]!
@@ -111,17 +117,17 @@ const data = { releaseBySlug: new Map(), releases: [], titleById: new Map() } as
 const erst = { id: 7, deErstausgabe: { von: '2023-05-19', synchro: true, publisher: 'Verlag X' } } as never
 const html = (g: GeschichteEintrag[]) => renderToStaticMarkup(h(NeuigkeitenKarte, { data, zeilen: [], erst, geschichte: g }))
 const voll = html(liste)
-const saetze = ['Laut anime2you.de zurück bei Prime Video, auf Deutsch', 'Prime Video führt nur Japanisch', 'Auf Blu-ray erschienen', 'Auf Deutsch bei Prime Video (Aniverse)']
+const saetze = ['Laut anime2you.de zurück bei Prime Video, auf Deutsch', 'Prime Video führt nur Japanisch', 'Auf Blu-ray erschienen', 'Laut anime2you.de auf Deutsch bei Prime Video (Aniverse)']
 pruefe('alle vier stehen offen, in Reihenfolge', saetze.every((s, i) => voll.indexOf(s) > (i ? voll.indexOf(saetze[i - 1]!) : 0)))
 pruefe('Marken je Art', ['Rückkehr', 'Nachgeprüft', 'Disc', 'Start'].every((m) => voll.includes(`>${m}</span>`)))
 pruefe('Erstausgabe nicht doppelt', !voll.includes('Verlag X'))
 pruefe('Erstausgabe auch bei kurzer Geschichte nicht doppelt', !html(liste.filter((g) => g.art === 'disc')).includes('Verlag X'))
 pruefe('ohne Disc in der Geschichte bleibt die Erstausgabe', html(liste.filter((g) => g.art !== 'disc')).includes('Verlag X'))
 const abgang: GeschichteEintrag = { art: 'abgang', am: '2026-09-20', platform: 'netflix', beleg: { url: URL_A, name: 'anime2you.de' } }
-pruefe('Abgang mit Tag', html([abgang]).includes('Nicht mehr bei Netflix'))
+pruefe('Abgang mit Tag', html([abgang]).includes('Laut anime2you.de nicht mehr bei Netflix'))
 pruefe('Abgang ohne genauen Tag', html([{ ...abgang, spaetestens: true }]).includes('Seit spätestens 20.09.2026 nicht mehr bei Netflix'))
 const fuenf = html([...liste, { ...abgang, am: '2020-01-01' }])
-pruefe('der fünfte steht hinter „mehr“', !fuenf.includes('Nicht mehr bei Netflix') && fuenf.includes('Alle 5 Meldungen'))
+pruefe('der fünfte steht hinter „mehr“', !fuenf.includes('nicht mehr bei Netflix') && fuenf.includes('Alle 5 Meldungen'))
 
 console.log('\nSeiten-Detektiv DD-56')
 const bestandVon = (m: NewsMeldung, g = geschichten) => ({ titles: [{ id: 7, slug: 't-7', titleDe: 'Sieben' }], news: [eintrag(m)], geschichten: g }) as never

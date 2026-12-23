@@ -16,8 +16,8 @@ import { pathToFileURL } from 'node:url'
 import { bekannteTexte } from './bestand-warnung-melden.mjs'
 import { abschnitt } from './seiten-bedienung/issue.mjs'
 
-/** Mehr neue Wortlaute je Lauf als Regeln gibt es nicht; die Grenze schützt den Posteingang vor einem Fehler in der Rechnung. */
-export const HOECHSTENS = 28
+/** Schützt den Posteingang vor einem Fehler in der Rechnung: weit über der Zahl der Regeln (je Regel höchstens ein Wortlaut), damit eine neue Regel sie nicht ändert. */
+export const HOECHSTENS = 100
 export const ISSUE_TITEL = 'Seiten-Detektiv: offene Funde'
 /** So viele Funde je Regel stehen im Issue; der Rest steht in der Ergebnisdatei des Laufs. */
 export const ISSUE_JE_REGEL = 25

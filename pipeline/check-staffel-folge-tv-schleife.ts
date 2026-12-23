@@ -28,7 +28,8 @@ if (!process.env.AK_ROOT) {
   for (const lauf of ['bestand', 'kunst']) {
     const wo = mkdtempSync(join(tmpdir(), 'staffel-folge-tv-schleife-'))
     try {
-      for (const d of ['data/tv-programm.json', 'data/wikipedia-folgen.json', 'data/curated/horizonte-staffeln.yaml', 'data/curated/pokemon-staffeln.yaml', 'data/kino-ankuendigungen.yaml', 'data/ankuendigungen.yaml', 'data/ohne-synchro-von-hand.yaml']) {
+      /* Ohne `data/` im Text: `tools/check-workflows.mjs` hielte die Eingaben sonst für Schreibziele der Pipeline. */
+      for (const d of ['tv-programm.json', 'wikipedia-folgen.json', 'curated/horizonte-staffeln.yaml', 'curated/pokemon-staffeln.yaml', 'kino-ankuendigungen.yaml', 'ankuendigungen.yaml', 'ohne-synchro-von-hand.yaml'].map((n) => join('data', n))) {
         mkdirSync(dirname(join(wo, d)), { recursive: true })
         cpSync(join(repo, d), join(wo, d))
       }

@@ -1,12 +1,12 @@
 import { addDays, berlinToUtc } from '@shared/time.ts'
-import { istAusgeblieben } from '@shared/termin-zustand.ts'
+import { FAELLIG_HOECHSTENS_MS, istAusgeblieben } from '@shared/termin-zustand.ts'
 import { anbieterName, type ReleaseEvent } from '@shared/types.ts'
-import { gezaehlteFolgen, istErschienen } from './gesehen.ts'
+import { gezaehlteFolgen, zaehltSchon } from './gesehen.ts'
 
 /**
  * **Einordnung des Reiters „Verpasst?“** (Daniel, 07.12.2026): Favoriten mit Erschienenem, das noch nicht gesehen ist.
  *
- * - Gezählt wird wie bei „gesehen bis“ (`gezaehlteFolgen`, `istErschienen`): Stream-Folgen ab ihrem Termin in Berlin.
+ * - Gezählt wird wie bei „gesehen bis“ (`gezaehlteFolgen`, `zaehltSchon`): Stream-Folgen ab ihrem Termin in Berlin, eine ohne Sichtung erst wie im Kasten.
  *   Ein leeres „gesehen bis“ heißt hier 0 gesehen; vor Folge 1 lässt sich nichts eintragen.
  * - `einmal`: alle ungesehenen Folgen kamen an einem Tag (eine Folge, eine Doppelfolge, ein Katalog-Release);
  *   `mehrmals`: an mehreren Tagen. Je Folge zählt ihr erster Tag, ein zweiter Anbieter macht keinen zweiten Termin.
@@ -56,7 +56,7 @@ export function ordneVerpasst(
 ): VerpasstEintrag[] {
   const je = new Map<number, Sammlung>()
   for (const e of termine) {
-    if (!favoriten.has(e.titleId) || istAusgeblieben(e) || !istErschienen(e, heute, jetzt)) continue
+    if (!favoriten.has(e.titleId) || istAusgeblieben(e) || !zaehltSchon(e, heute, jetzt)) continue
     let s = je.get(e.titleId)
     if (!s) je.set(e.titleId, (s = { ersterTermin: new Map(), stream: [], kino: [], tvHandel: [] }))
     sammle(s, e)
@@ -130,8 +130,14 @@ function anbieterVon(termine: ReleaseEvent[]): string[] {
   return [...new Set(termine.map((e) => anbieterName(e.releaseType === 'disc' ? 'disc' : e.platform, e.sender)))]
 }
 
-/** Ab wann ein Termin als erschienen gilt, in ms: mit Uhrzeit diese, ohne den Tagesbeginn in Berlin (wie `istErschienen`). */
-const erscheintMs = (e: Pick<ReleaseEvent, 'date' | 'time'>): number => berlinToUtc(e.date, e.time ?? '00:00').getTime()
+/**
+ * Ab wann ein Termin zählt, in ms: mit Uhrzeit diese, ohne den Tagesbeginn in Berlin. Ohne Sichtung (und ohne verlässlichen Takt) erst, wenn er nicht
+ * mehr „fällig“ ist: ohne Uhrzeit ab Tagesende gerechnet, plus eine Minute, weil `jetzt` in ganzen Minuten rechnet (`zaehltSchon`).
+ */
+const erscheintMs = (e: Pick<ReleaseEvent, 'date' | 'time' | 'ohneSichtung' | 'verlaesslich'>): number =>
+  e.ohneSichtung && !e.verlaesslich
+    ? berlinToUtc(e.date, e.time ?? '23:59').getTime() + FAELLIG_HOECHSTENS_MS + 60_000
+    : berlinToUtc(e.date, e.time ?? '00:00').getTime()
 
 /** Kalendertag der Karte (Daniel, 14.12.2026, ersetzt das 24-h-Fenster): „heute“ oder „gestern“ nach Berliner Tag (`todayIso`) des jüngsten verpassten Termins, sonst keiner. */
 export type VerpasstTag = 'heute' | 'gestern'
@@ -153,12 +159,16 @@ export function naechsterWechsel(
   heute: string,
   jetzt: string,
 ): number | undefined {
-  /* Erst den frühesten per Zeichenkette suchen, nur ihn in ms umrechnen („datum “ ohne Uhrzeit ordnet vor „datum 00:00“, beides Tagesbeginn). */
+  /* Erst den frühesten per Zeichenkette suchen, nur ihn in ms umrechnen („datum “ ohne Uhrzeit ordnet vor „datum 00:00“, beides Tagesbeginn).
+     Termine ohne Sichtung ordnen nicht nach ihrer Uhrzeit, sie werden einzeln gerechnet (wenige). */
   let erster: ReleaseEvent | undefined
+  let ohneSichtung = Infinity
   for (const e of termine) {
-    if (favoriten.has(e.titleId) && !istErschienen(e, heute, jetzt) && (!erster || zeitpunkt(e) < zeitpunkt(erster))) erster = e
+    if (!favoriten.has(e.titleId) || zaehltSchon(e, heute, jetzt)) continue
+    if (e.ohneSichtung && !e.verlaesslich) ohneSichtung = Math.min(ohneSichtung, erscheintMs(e))
+    else if (!erster || zeitpunkt(e) < zeitpunkt(erster)) erster = e
   }
-  let naechster = erster ? erscheintMs(erster) : Infinity
+  let naechster = Math.min(ohneSichtung, erster ? erscheintMs(erster) : Infinity)
   /* „Heute“ wird um Mitternacht Berlin zu „Gestern“, „Gestern“ zu nichts: neu zeichnen, sobald der nächste Tag beginnt. */
   if (eintraege.some((e) => verpasstTag(e, heute))) naechster = Math.min(naechster, berlinToUtc(addDays(heute, 1)).getTime())
   return naechster === Infinity ? undefined : naechster

@@ -8,6 +8,8 @@
  * Auswahl: (1) feste Wächter je Pfad (`WAECHTER`), (2) Tests, die der Diff ändert, (3) Tests, die eine geänderte Datei beim Namen nennen (Regel K2f), seltene Namen zuerst.
  * Nicht dabei: Nacht-Prüfungen (tools/pruefung-ort.json), Bestandsprüfungen (brauchen den Bau) und Tests über HOECHSTENS_S laut tools/pruef-dauern.json.
  * Ein roter Test läuft einmal gegen die Basis: ist er auch dort rot, gibt es nur einen Hinweis (16 Urteile kamen aus einem roten zug, nicht aus dem PR).
+ * Ab dem ersten roten Ergebnis bleibt Zeit für diesen Vergleich frei (Klon plus Dauer der roten Prüfungen, Issue 7920); reicht sie trotzdem nicht, heißt die Meldung „Basis nicht verglichen“ und bleibt rot.
+ * Die Prüfungen aus `NUR_LINUX` laufen unter Windows nicht (Hinweis), in der Kette unverändert.
  * Was nicht mehr lief, nennt ein Hinweis; das Urteil fällt weiter die Kette. In der Cloud vier zugleich, auf dem Rechner einer nach dem anderen (Daniel, 29.11.2026: leise).
  * Exit 1 bei mindestens einem Test, der nur am Kopf rot ist; Hinweise stehen auf stdout, Befunde auf stderr.
  */
@@ -26,6 +28,10 @@ import { dauerVon, leseDauern } from './tests-teil.mjs'
 
 /** Längere Prüfungen bleiben der Kette (Sekunden laut tools/pruef-dauern.json). */
 export const HOECHSTENS_S = 20
+/** Brauchen Linux (Symlinks ohne EPERM, Linux-Pfade, sudo); unter Windows waren sie immer rot. */
+export const NUR_LINUX = ['tools/zug-tests-kapsel.test.mjs', 'tools/zug-tests.test.mjs']
+/** Sekunden für Klon und Auschecken der Basis (rund 8 s, gemessen 22.12.2026, plus Luft). */
+export const KLON_S = 10
 /** Schaltet den Lauf ab; gesetzt für die Tests selbst, damit eine getestete Vorprüfung nicht wieder Tests startet. */
 export const AUS = 'VORPRUEFUNG_TESTS'
 /** Eingaben von pr-einreichen.sh: gelten der Vorprüfung, nie den Tests (mit PR_BASIS=zug war extension-version.test falsch rot, 22.12.2026). */
@@ -61,8 +67,8 @@ export function nenntDatei(text, name) {
   return false
 }
 
-/** Auswahl in Startreihenfolge: `{ auftraege: [{ skript, args }], zuLang: [skript] }`. `tests` = Map Pfad → Quelltext, `dauer(pfad)` in Sekunden. */
-export function waehle({ dateien, tests, dauer, gibtEs = () => true }) {
+/** Auswahl in Startreihenfolge: `{ auftraege: [{ skript, args }], zuLang: [skript], nurLinux: [skript] }`. `tests` = Map Pfad → Quelltext, `dauer(pfad)` in Sekunden. */
+export function waehle({ dateien, tests, dauer, gibtEs = () => true, plattform = process.platform }) {
   const fest = WAECHTER.filter((w) => dateien.some((d) => w.wenn.test(d)) && gibtEs(w.skript)).flatMap(({ wenn, nur, ...auftrag }) => {
     const anhang = nur ? dateien.filter((d) => nur.test(d) && gibtEs(d)) : []
     return auftrag.ohneLeer && !anhang.length ? [] : [{ ...auftrag, fest: true, ...(nur && { anhang }) }]
@@ -75,8 +81,10 @@ export function waehle({ dateien, tests, dauer, gibtEs = () => true }) {
     for (const p of nenner) rang.set(p, Math.min(rang.get(p) ?? Infinity, nenner.length))
   }
   const reihe = [...rang].filter(([p]) => !schon.has(p)).sort((a, b) => a[1] - b[1] || dauer(a[0]) - dauer(b[0]) || (a[0] < b[0] ? -1 : 1)).map(([p]) => p)
-  const kurz = reihe.filter((p) => dauer(p) <= HOECHSTENS_S)
-  return { auftraege: [...fest, ...kurz.map((skript) => ({ skript, args: [] }))], zuLang: reihe.filter((p) => dauer(p) > HOECHSTENS_S) }
+  const nurLinux = plattform === 'win32' ? reihe.filter((p) => NUR_LINUX.includes(p)) : []
+  const hier = reihe.filter((p) => !nurLinux.includes(p))
+  const kurz = hier.filter((p) => dauer(p) <= HOECHSTENS_S)
+  return { auftraege: [...fest, ...kurz.map((skript) => ({ skript, args: [] }))], zuLang: hier.filter((p) => dauer(p) > HOECHSTENS_S), nurLinux }
 }
 
 /** Tests der PR-Kette mit Quelltext: Logik-Liste, tools/*.test.mjs, Hook-Tests; ohne Nacht-Einträge. */
@@ -135,14 +143,22 @@ async function starte(auftrag, ordner, basisSha, umgebung, restS, diff = []) {
   return { ...auftrag, rot, offen, technisch, ende }
 }
 
-/** Fährt die Aufträge bis `bis` (ms, `performance.now()`), höchstens `n` zugleich. Ergebnis in Startreihenfolge; nicht gestartete sind `offen`. `jetzt` ist die Uhr (austauschbar für Tests). */
-export async function fahre(auftraege, { bis, n, lauf, jetzt = () => performance.now() }) {
+/**
+ * Fährt die Aufträge bis `bis` (ms, `performance.now()`), höchstens `n` zugleich. Ergebnis in Startreihenfolge; nicht gestartete sind `offen`. `jetzt` ist die Uhr (austauschbar für Tests).
+ * Mit `klonS`: ab dem ersten roten Ergebnis enden neue Aufträge so früh, dass Klon und ein Nachlauf der roten Prüfungen noch bis `bis` passen.
+ */
+export async function fahre(auftraege, { bis, n, lauf, klonS, jetzt = () => performance.now() }) {
   const ergebnisse = auftraege.map((a) => ({ ...a, rot: false, offen: true, ende: [] }))
   let naechster = 0
+  let reserve = 0 // ms; ohne Rot 0
+  const frei = () => bis - reserve - jetzt()
   const arbeiter = async () => {
-    while (naechster < auftraege.length && bis - jetzt() > 1000) {
+    while (naechster < auftraege.length && frei() > 1000) {
       const i = naechster++
-      ergebnisse[i] = await lauf(auftraege[i], (bis - jetzt()) / 1000)
+      const start = jetzt()
+      ergebnisse[i] = await lauf(auftraege[i], frei() / 1000)
+      // Ein abgestürzter Wächter wird nie verglichen; `+ 1000`: unter einer Sekunde Rest startet auch der Nachlauf nicht
+      if (klonS !== undefined && ergebnisse[i].rot && !ergebnisse[i].technisch) reserve += (reserve ? 0 : klonS * 1000 + 1000) + jetzt() - start
     }
   }
   await Promise.all(Array.from({ length: n }, arbeiter))
@@ -160,15 +176,20 @@ function basisKlon(wurzel, basisSha) {
   return ordner
 }
 
-/** Skripte, die auch auf der Basis rot sind; neue Dateien und alles, was nicht mehr lief, zählen nicht dazu. */
+/**
+ * `rot`: Skripte, die auch auf der Basis rot sind (neue Dateien zählen nicht dazu).
+ * `ungeprueft`: rote, für deren Vergleich die Zeit nicht reichte oder das Netz fehlte.
+ */
 async function rotAufBasis(rote, wurzel, basisSha, env, bis) {
-  if (!rote.length || bis - performance.now() < 15_000) return new Set() // Klon und Auschecken brauchen rund 8 s (gemessen 22.12.2026)
+  // Ein abgestürzter Wächter hat nicht geurteilt: „auf der Basis auch rot“ entschuldigt ihn nicht
+  const urteile = rote.filter((r) => !r.technisch)
+  if (!urteile.length || bis - performance.now() < KLON_S * 1000) return { rot: new Set(), ungeprueft: new Set(urteile.map((r) => r.skript)) }
   const ordner = basisKlon(wurzel, basisSha)
   try {
-    // Ein abgestürzter Wächter hat nicht geurteilt: „auf der Basis auch rot“ entschuldigt ihn nicht
-    const da = rote.filter((r) => !r.technisch && existsSync(join(ordner, r.skript))).map((r) => ({ ...r, liste: false }))
+    const da = urteile.filter((r) => existsSync(join(ordner, r.skript))).map((r) => ({ ...r, liste: false }))
     const e = await fahre(da, { bis, n: 1, lauf: (a, s) => starte(a, ordner, basisSha, env, s) })
-    return new Set(e.filter((x) => x.rot).map((x) => x.skript))
+    const skripte = (filter) => new Set(e.filter(filter).map((x) => x.skript))
+    return { rot: skripte((x) => x.rot), ungeprueft: skripte((x) => x.offen) }
   } finally {
     if (existsSync(join(ordner, 'node_modules'))) unlinkSync(join(ordner, 'node_modules')) // erst den Verweis lösen, nie sein Ziel löschen
     rmSync(ordner, { recursive: true, force: true })
@@ -177,20 +198,22 @@ async function rotAufBasis(rote, wurzel, basisSha, env, bis) {
 
 const befehl = (r) => `${r.skript.endsWith('.ts') ? 'npx tsx' : 'node'} ${[r.skript, ...r.args, ...(r.anhang ?? [])].join(' ')}`
 
-function meldung(e) {
-  const kopf = e.technisch ? 'Wächter nicht gelaufen (technischer Fehler, kein Urteil; reparieren oder melden)' : 'Betroffene Prüfung rot'
+function meldung(e, ungeprueft) {
+  const urteil = ungeprueft.has(e.skript) ? 'Betroffene Prüfung rot, Basis nicht verglichen' : 'Betroffene Prüfung rot'
+  const kopf = e.technisch ? 'Wächter nicht gelaufen (technischer Fehler, kein Urteil; reparieren oder melden)' : urteil
   const zeilen = [...e.ende, ...(e.tun && !e.technisch ? [`Tun: ${e.tun}`] : [])]
   return `${kopf}: ${befehl(e)}\n${zeilen.map((z) => `    ${z}`).join('\n')}`
 }
 
 /** Befunde und Hinweise als Text: `{ rot: string[], gelb: string[] }`. */
-export function bericht(ergebnisse, basisRot, zuLang) {
+export function bericht(ergebnisse, basisRot, zuLang, { ungeprueft = new Set(), nurLinux = [] } = {}) {
   const rote = ergebnisse.filter((e) => e.rot)
   const eigene = rote.filter((e) => !basisRot.has(e.skript))
   const offen = [...ergebnisse.filter((e) => e.offen).map((e) => e.skript), ...zuLang]
   const gelb = rote.filter((e) => basisRot.has(e.skript)).map((e) => `${e.skript} ist rot, auf der Basis aber auch (nicht von diesem PR); in den PR-Text schreiben, sonst fragt der Prüfer nach.`)
   if (offen.length) gelb.push(`${offen.length} betroffene Prüfungen liefen nicht (Zeit, Länge oder Netz), sie laufen in der Kette: ${offen.slice(0, 6).join(', ')}${offen.length > 6 ? ', …' : ''}`)
-  return { rot: eigene.map(meldung), gelb }
+  if (nurLinux.length) gelb.push(`Unter Windows übersprungen (nur Linux), sie laufen in der Kette: ${nurLinux.join(', ')}`)
+  return { rot: eigene.map((e) => meldung(e, ungeprueft)), gelb }
 }
 
 async function main() {
@@ -200,14 +223,14 @@ async function main() {
   const wurzel = process.cwd()
   const basisSha = git(wurzel, 'merge-base', basisRef, 'HEAD').trim()
   const dateien = git(wurzel, 'diff', '--name-only', '--no-renames', basisSha, 'HEAD').split('\n').filter(Boolean)
-  const { auftraege, zuLang } = waehle({ dateien, tests: ladeTests(wurzel), dauer: dauerLeser(wurzel), gibtEs: (p) => existsSync(join(wurzel, p)) })
+  const { auftraege, zuLang, nurLinux } = waehle({ dateien, tests: ladeTests(wurzel), dauer: dauerLeser(wurzel), gibtEs: (p) => existsSync(join(wurzel, p)) })
   const temp = tempLauf()
   const env = temp.umgebung({ ...sperreUmgebung(), [AUS]: 'aus' })
   for (const name of EINGABEN) delete env[name]
   const n = process.env.CLAUDE_CODE_REMOTE === 'true' || process.env.CI === 'true' ? 4 : 1
-  const ergebnisse = await fahre(auftraege, { bis, n, lauf: (a, s) => starte(a, wurzel, basisSha, env, s, dateien) })
-  const basisRot = await rotAufBasis(ergebnisse.filter((e) => e.rot), wurzel, basisSha, env, bis)
-  const { rot, gelb } = bericht(ergebnisse, basisRot, zuLang)
+  const ergebnisse = await fahre(auftraege, { bis, n, klonS: KLON_S, lauf: (a, s) => starte(a, wurzel, basisSha, env, s, dateien) })
+  const basis = await rotAufBasis(ergebnisse.filter((e) => e.rot), wurzel, basisSha, env, bis)
+  const { rot, gelb } = bericht(ergebnisse, basis.rot, zuLang, { ungeprueft: basis.ungeprueft, nurLinux })
   for (const g of gelb) console.log(g)
   for (const r of rot) console.error(r)
   if (rot.length) process.exitCode = 1

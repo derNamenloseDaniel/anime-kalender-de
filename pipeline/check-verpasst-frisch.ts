@@ -14,13 +14,14 @@ const ms = (iso: string) => new Date(iso).getTime()
 let n = 0
 const folge = (titleId: number, date: string, time?: string): ReleaseEvent =>
   ({ id: `f${++n}`, releaseSlug: `r${titleId}`, titleId, date, time, platform: 'crunchyroll', releaseType: 'weekly', episode: n, name: `Titel ${titleId}` }) as ReleaseEvent
-const eintrag = (...tage: ReleaseEvent[]) => ({ titelId: 900200, bereich: 'einmal', tage, wo: [], allesGesehen: 1, angefangen: false }) as VerpasstEintrag
+const eintrag = (...tage: ReleaseEvent[]) => ({ titelId: 900200, bereich: 'einmal', film: false, tage, wo: [], allesGesehen: 1, angefangen: false }) as VerpasstEintrag
 
 /* verpasstTag: nach Berliner Kalendertag des jüngsten Termins, keine 24-h-Grenze. */
 {
   const tag = (e: VerpasstEintrag, heute: string) => verpasstTag(e, heute)
   assert.equal(tag(eintrag(folge(900200, '2026-12-11', '17:00')), '2026-12-11'), 'heute', 'heute')
   assert.equal(tag(eintrag(folge(900201, '2026-12-11')), '2026-12-11'), 'heute', 'heute ohne Uhrzeit')
+  assert.equal(tag(eintrag(), '2026-12-11'), undefined, 'ohne Termin (Katalog) kein Reiter')
   assert.equal(tag(eintrag(folge(900202, '2026-12-10', '23:30')), '2026-12-11'), 'gestern', 'gestern, auch knapp vor Mitternacht')
   assert.equal(tag(eintrag(folge(900203, '2026-12-10', '00:10')), '2026-12-11'), 'gestern', 'gestern, auch über 24 h her')
   assert.equal(tag(eintrag(folge(900204, '2026-12-09', '23:59')), '2026-12-11'), undefined, 'vorgestern: kein Rand')
@@ -43,7 +44,7 @@ const eintrag = (...tage: ReleaseEvent[]) => ({ titelId: 900200, bereich: 'einma
 }
 {
   /* Über den echten Weg `ordneVerpasst`: dessen `tage.at(-1)` ist der neueste Tag. */
-  const [e] = ordneVerpasst([folge(900212, '2026-11-30'), folge(900212, '2026-12-07', '17:30')], new Set([900212]), {}, '2026-12-07', '18:00')
+  const [e] = ordneVerpasst([folge(900212, '2026-11-30'), folge(900212, '2026-12-07', '17:30')], new Set([900212]), {}, '2026-12-07', '18:00', () => undefined)
   assert.equal(verpasstTag(e!, '2026-12-07'), 'heute', 'ordneVerpasst + verpasstTag')
 }
 
@@ -61,7 +62,9 @@ const eintrag = (...tage: ReleaseEvent[]) => ({ titelId: 900200, bereich: 'einma
   assert.equal(wechsel([folge(900220, HEUTE, '18:01')]), ms('2026-12-07T17:01:00Z'), 'eine Minute später')
   assert.equal(wechsel([folge(900299, HEUTE, '18:30'), folge(900220, HEUTE, '19:00')]), ms('2026-12-07T18:00:00Z'), 'kein Favorit: übergangen')
   assert.equal(wechsel([folge(900220, '2026-12-09', '08:00'), folge(900221, '2026-12-08', '20:00'), folge(900220, '2026-12-08', '10:00')]), ms('2026-12-08T09:00:00Z'), 'frühester gewinnt, egal in welcher Reihenfolge')
-  assert.equal(wechsel([folge(900220, '2026-12-08', '00:30'), folge(900221, '2026-12-08')]), MITTERNACHT, 'Tageswechsel: ohne Uhrzeit ab 00:00 Berlin, vor 00:30')
+  assert.equal(wechsel([folge(900220, '2026-12-08', '00:30'), folge(900221, '2026-12-08')]), ms('2026-12-07T23:30:00Z'), 'ohne Uhrzeit erst 23:59: 00:30 ist früher')
+  assert.equal(wechsel([folge(900221, HEUTE)]), ms('2026-12-07T22:59:00Z'), 'heute ohne Uhrzeit: um 23:59 Berlin')
+  assert.equal(wechsel([folge(900221, HEUTE), folge(900220, HEUTE, '23:00')]), ms('2026-12-07T22:00:00Z'), 'ein früherer Termin mit Uhrzeit gewinnt')
   assert.equal(wechsel([folge(900220, '2026-12-08'), folge(900221, HEUTE, '23:30')]), ms('2026-12-07T22:30:00Z'), 'heute 23:30 vor morgen ohne Uhrzeit')
 
   /* Ohne Sichtung zählt der Termin erst 24 h später (plus eine Minute): dann wird neu gezeichnet, ein verlässlicher zur Uhrzeit. */
@@ -69,6 +72,13 @@ const eintrag = (...tage: ReleaseEvent[]) => ({ titelId: 900200, bereich: 'einma
   assert.equal(wechsel([faellig]), ms('2026-12-08T16:01:00Z'), 'fällig: 24 h und eine Minute nach dem Termin')
   assert.equal(wechsel([{ ...faellig, verlaesslich: true, time: '19:00' }]), ms('2026-12-07T18:00:00Z'), 'verlässlich: zur Uhrzeit')
   assert.equal(wechsel([faellig, folge(900221, HEUTE, '19:00')]), ms('2026-12-07T18:00:00Z'), 'der frühere von beiden gewinnt')
+  assert.equal(wechsel([{ ...faellig, time: undefined }]), ms('2026-12-08T23:00:00Z'), 'fällig ohne Uhrzeit: ab 23:59 gerechnet, 24 h und eine Minute danach')
+
+  /* Ein Katalogstart ohne Uhrzeit zählt ab 00:00 seines Tages, nicht erst ab 23:59. Zwei einzeln gerechnete: der frühere gewinnt, in jeder Reihenfolge. */
+  const katalog = { ...folge(900221, '2026-12-08'), releaseType: 'batch', platform: 'netflix', episodeCount: 12, katalog: 'belegt' } as ReleaseEvent
+  assert.equal(wechsel([katalog]), MITTERNACHT, 'Katalogstart morgen ohne Uhrzeit: zum Berliner Tagesbeginn')
+  assert.equal(wechsel([katalog, faellig]), MITTERNACHT, 'einzeln gerechnet: der frühere zuerst')
+  assert.equal(wechsel([faellig, katalog]), MITTERNACHT, 'einzeln gerechnet: der frühere zuletzt')
 
   const heuteKarte = eintrag(folge(900220, HEUTE, '17:30'))
   const gesternKarte = eintrag(folge(900220, '2026-12-06', '23:30'))

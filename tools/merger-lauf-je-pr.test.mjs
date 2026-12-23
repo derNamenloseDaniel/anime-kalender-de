@@ -136,9 +136,10 @@ pruefe('Präfix in PRAEFIXE, nicht mehr in der Quelle', eigene.filter((p) => !ge
 // 8. Abruf über REST: ohne ID erst die Laufliste, mit ID gleich der Job; Pfade fest.
 const aufrufe = []
 const gh = (args) => {
-  aufrufe.push(args[0])
-  if (args[0].includes('/workflows/nacht-merger.yml/runs')) return '{"workflow_runs":[{"id":4711}]}'
-  if (args[0].endsWith('/runs/4711/jobs?per_page=100') || args[0].endsWith('/runs/815/jobs?per_page=100')) return '{"jobs":[{"id":99}]}'
+  const pfad = args.at(-1)
+  aufrufe.push(pfad)
+  if (pfad.includes('/workflows/nacht-merger.yml/runs')) return '{"workflow_runs":[{"id":4711}]}'
+  if (pfad.endsWith('/runs/4711/jobs?per_page=100') || pfad.endsWith('/runs/815/jobs?per_page=100')) return '{"jobs":[{"id":99}]}'
   return 'LOG'
 }
 pruefe('Log ohne ID', holeLog(null, gh), 'LOG')
@@ -199,7 +200,7 @@ const antworten = {
   ${JSON.stringify(`api ${R}/workflows/nacht-merger.yml/runs?status=completed&per_page=1`)}: '{"workflow_runs":[{"id":815}]}',
   ${JSON.stringify(`api ${R}/runs/815/jobs?per_page=100`)}: '{"jobs":[{"id":99}]}',
   ${JSON.stringify(`api ${R}/runs/42/jobs?per_page=100`)}: '{"jobs":[{"id":99}]}',
-  ${JSON.stringify(`api ${R}/jobs/99/logs`)}: readFileSync(${JSON.stringify(join(TOOLS, 'merger-lauf-je-pr-fixture.log'))}, 'utf8'),
+  ${JSON.stringify(`api --allow-escape-sequences ${R}/jobs/99/logs`)}: readFileSync(${JSON.stringify(join(TOOLS, 'merger-lauf-je-pr-fixture.log'))}, 'utf8'),
 }
 const frage = process.argv.slice(2).join(' ')
 if (frage in antworten) process.stdout.write(antworten[frage])

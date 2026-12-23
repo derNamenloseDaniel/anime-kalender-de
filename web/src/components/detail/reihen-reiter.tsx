@@ -6,6 +6,7 @@ import type { AntwortKastenProps } from './antwort-kasten-props.ts'
 import { reihenLageMitGrund, type ReihenReiter } from './reihen-reiter-liste.ts'
 import { ReiterPfeil, rolleUm, usePfeilLage } from './staffel-pfeile.tsx'
 import { useReiterBlase } from './reiter-blase.tsx'
+import { ArtZeichen } from './art-zeichen.tsx'
 import { TeilUmschalter } from './reihen-teil-umschalter.tsx'
 import { Akzentstrich, gestrichelt, LAGE_WORT, LageMarke, LEISTE, LEISTE_HUELLE, naechsterReiter, reiterKlassen, reiterTitel, zeigeGewaehlten } from './staffel-reiter.tsx'
 import { useLang } from '../../lib/i18n.tsx'
@@ -84,7 +85,14 @@ export function ReihenReiterZeile(p: { reiter: ReihenReiter[]; aktiv: number; la
               className={r.ohneSynchro || r.nochNichtErschienen ? gestrichelt(reiterKlassen(gewaehlt, farbe)) : reiterKlassen(gewaehlt, farbe)}
             >
               {gewaehlt && <Akzentstrich />}
-              {r.label}
+              {r.art === 'film' ? (
+                <span className="flex items-center gap-1">
+                  <ArtZeichen art="film" klasse="size-3" />
+                  {r.label}
+                </span>
+              ) : (
+                r.label
+              )}
               <LageMarke lage={l} />
             </button>
           )

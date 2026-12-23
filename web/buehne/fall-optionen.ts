@@ -58,6 +58,12 @@ export const OPTIONS_FAELLE: Record<string, { von: string; name: string; optione
   'jojo-reiter': { von: 'fernsehtag-jojo', name: 'JoJo – Steel Ball Run Phase 1 (Reiter 8 noch nicht erschienen)', optionen: { titel: 17588 } },
   'detektiv-conan-film': { von: 'fernsehtag-detektiv-conan', name: 'Detektiv Conan: Der Magier des letzten Jahrhunderts', optionen: { titel: 690 } },
   /* Film-Reiter (Mockup `film-reiter`, 20.12.2026): eine Reihe mit genau zwei Filmen. */
+  /* Art eines Titels (Mockup `titelart`, Issue 7914): je Art ein Titel mit langem Namen; die Kennungen sind ak (Stand 23.12.2026). */
+  'irregular-serie': { von: 'irregular', name: 'The Irregular at Magic High School (Serie)', optionen: { titel: 7025 } },
+  'conan-special': { von: 'fernsehtag-detektiv-conan', name: 'Detektiv Conan: Episode One (Special)', optionen: { titel: 8566 } },
+  'slime-ova': { von: 'fernsehtag-slime', name: 'Slime OAD (OVA mit fünf Folgen)', optionen: { titel: 10220 } },
+  'conan-kurzserie': { von: 'fernsehtag-detektiv-conan', name: 'Detektiv Conan: The Culprit Hanzawa (Kurzserie)', optionen: { titel: 13488 } },
+  'slime-ona-eine-folge': { von: 'fernsehtag-slime', name: 'Slime: Diablos Tagebuch (ONA mit einer Folge)', optionen: { titel: 18326 } },
   'slime-zwei-filme': { von: 'fernsehtag-slime', name: 'Slime: Der Film – Feuerrote Bande (Reihe mit zwei Filmen)', optionen: { titel: 13439 } },
 }
 

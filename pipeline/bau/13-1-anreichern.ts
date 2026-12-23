@@ -6,7 +6,7 @@ import { richtePrimeWege } from './13-1-prime-richten.ts'
 import { kanalAusHandtermin } from './kanal-aus-handtermin.ts'
 import { richteTerminAdressen } from './13-1-termin-adressen.ts'
 import { ladeRtlKatalog } from './13-1-weg-adresse-katalog.ts'
-import { kanaeleJeSeite } from './13-1-prime-kanal-abos.ts'
+import { kanaeleJeSeite, setzePrimeZugaenge } from './13-1-prime-kanal-abos.ts'
 import { ladeHandbelege } from '../lib/dub-confirmed.ts'
 import { setzeJoynFenster } from './13-1-joyn-fenster.ts'
 import { setzeToggoFenster } from './13-1-toggo-fenster.ts'
@@ -94,7 +94,10 @@ export function schreibeSynopsenUndReichereAn({ allTitles, releases, kanalJeAdre
   gerichtet += amazon.gerichtet
   const kanalBenannt = amazon.kanalBenannt
   if (kanalBenannt) log(`${kanalBenannt} Kanal-Wege mit Amazon-Adresse als „Amazon Prime (Kanal)" benannt`)
-  const terminAdressen = richteTerminAdressen(releases, allTitles, kanaeleJeSeite(ladeHandbelege()), ladeRtlKatalog())
+  const belege = ladeHandbelege()
+  const terminAdressen = richteTerminAdressen(releases, allTitles, kanaeleJeSeite(belege), ladeRtlKatalog())
+  const zugaenge = setzePrimeZugaenge(allTitles, belege)
+  log(`Prime-Wege: ${zugaenge.imPrime} in Prime enthalten, ${zugaenge.nurKanaele} nur über Kanäle, ${zugaenge.ohneAngabe} ohne Angabe${zugaenge.unbekannt.length ? `; Kanäle ohne Namen: ${zugaenge.unbekannt.join(', ')}` : ''}`)
   gerichtet += terminAdressen
   if (gerichtet) log(`${gerichtet} Prime-Verweise auf die Video-Adresse gerichtet`)
   return { trenneQuelle, synopses, annKennungen, trailer }

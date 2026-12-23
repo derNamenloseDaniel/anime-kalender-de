@@ -88,12 +88,16 @@ if (zurueckgestelltText) console.log(zurueckgestelltText)
 /* Der Prüfstand wird je Aufruf von `luecken` gebraucht — einmal lesen (ein Vollauf prüft Tausende Einträge). */
 let pruefstandMerk = null
 
+/** Titelseiten, die nur am Termin stehen (DRAMAtical Murder, 23.12.2026: Prime-Termin ohne Prime-Weg am Titel). */
+const terminDatei = resolve(wurzel, 'public/data/releases.json')
+const terminSeiten = (id, plattform) =>
+  (existsSync(terminDatei) ? JSON.parse(readFileSync(terminDatei, 'utf8')) : []).filter((r) => r.titleId === id && r.platform === plattform && r.platformUrl).map((r) => r.platformUrl)
+
 /** Steht der Titel in der Prüfliste und im Prüfstand seines Anbieters? Leer heißt: ja. */
 function luecken(id, plattform) {
   const fehlt = []
-  const urls = (titel.get(id)?.streams ?? [])
-    .filter((s) => s.platform === plattform)
-    .flatMap((s) => [s.url, s.seite].filter(Boolean))
+  const wege = (titel.get(id)?.streams ?? []).filter((s) => s.platform === plattform).flatMap((s) => [s.url, s.seite].filter(Boolean))
+  const urls = wege.length ? wege : terminSeiten(id, plattform)
   const liste = lies(ANBIETER[plattform].liste)
   /*
     **Auch unter der Kennung des Anbieters** (24.09.2026). Hat Netflix seine Staffeln einmal

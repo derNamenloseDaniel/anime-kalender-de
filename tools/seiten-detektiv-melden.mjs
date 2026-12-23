@@ -16,8 +16,8 @@ import { pathToFileURL } from 'node:url'
 import { bekannteTexte } from './bestand-warnung-melden.mjs'
 import { abschnitt } from './seiten-bedienung/issue.mjs'
 
-/** Mehr neue Wortlaute je Lauf als Regeln gibt es nicht; die Grenze schützt den Posteingang vor einem Fehler in der Rechnung. */
-export const HOECHSTENS = 24
+/** Schützt den Posteingang vor einem Fehler in der Rechnung: weit über der Zahl der Regeln (je Regel höchstens ein Wortlaut), damit eine neue Regel sie nicht ändert. */
+export const HOECHSTENS = 100
 export const ISSUE_TITEL = 'Seiten-Detektiv: offene Funde'
 /** So viele Funde je Regel stehen im Issue; der Rest steht in der Ergebnisdatei des Laufs. */
 export const ISSUE_JE_REGEL = 25
@@ -39,14 +39,29 @@ export function neueZeilen(ergebnis, jsonl, jetzt) {
     .map((text) => JSON.stringify({ am: jetzt.toISOString(), quelle: 'seiten-detektiv', schwere: 'warnung', text }) + '\n')
 }
 
+/** Regel, deren Fundzahl als Kennzahl mit Verlauf im Issue steht, und wie viele Tage der Verlauf behält. */
+export const KENNZAHL_REGEL = 'DD-52'
+export const VERLAUF_TAGE = 30
+const VERLAUF_MARKE = /<!-- dd52-verlauf ([0-9:,-]*) -->/
+
+/** Der Verlauf der Kennzahl: die Zahlen aus dem bisherigen Issue-Text plus die von heute (ein Wert je Tag, der jüngste gewinnt). */
+export function verlaufNach(ergebnis, altKoerper = '') {
+  const je = new Map((VERLAUF_MARKE.exec(altKoerper)?.[1] ?? '').split(',').filter(Boolean).map((p) => p.split(':')))
+  const r = ergebnis.regeln.find((x) => x.id === KENNZAHL_REGEL)
+  if (r) je.set(ergebnis.stand.slice(0, 10), String(r.anzahl))
+  return [...je].sort(([a], [b]) => a.localeCompare(b)).slice(-VERLAUF_TAGE)
+}
+
+const verlaufTeil = (verlauf) => (verlauf.length ? [`<!-- dd52-verlauf ${verlauf.map((p) => p.join(':')).join(',')} -->`, `**Überfällige Termine (${KENNZAHL_REGEL}), Verlauf:** ${verlauf.map(([tag, n]) => `${tag.slice(8)}.${tag.slice(5, 7)}.: ${n}`).join(' · ')}`, ''] : [])
+
 /** Der Text des Sammel-Issues: Zahlen je Regel, darunter die ersten Funde. */
-export function issueKoerper(ergebnis, lauf = '') {
+export function issueKoerper(ergebnis, lauf = '', altKoerper = '') {
   const offen = ergebnis.regeln.filter((r) => r.anzahl > 0 && !r.messung)
   const kopf = [`Stand ${ergebnis.stand.slice(0, 16).replace('T', ' ')} UTC, Datensatz vom ${String(ergebnis.datensatz).slice(0, 16).replace('T', ' ')} UTC.${lauf ? ` Lauf: ${lauf}` : ''}`, '', '| Regel | Funde | geprüft |', '|---|---|---|']
   const zeilen = ergebnis.regeln.map((r) => `| ${r.id} ${r.name}${r.messung ? ' (Messung)' : ''} | ${r.anzahl} | ${r.geprueft} |`)
   const teile = ergebnis.regeln.filter((r) => r.anzahl > 0).map((r) => [`### ${r.id} ${r.name}`, `Folge für Besucher: ${r.folge}.`, '', ...r.treffer.slice(0, ISSUE_JE_REGEL).map((t) => `- ${t.text}${t.ort ? ` (${t.ort})` : ''}`), ...(r.anzahl > ISSUE_JE_REGEL ? [`- … und ${r.anzahl - ISSUE_JE_REGEL} weitere`] : []), ''].join('\n'))
   const fuss = ['Dieses Issue schreibt der tägliche Lauf `seiten-detektiv.yml` immer wieder neu; es schließt sich, wenn kein Fund (außer Messungen) offen ist.', 'Wie eine Regel arbeitet und eine neue entsteht: `docs/wissen/daten-detektiv/seiten-detektiv.md`.']
-  return [offen.length ? `**${offen.length} Regel(n) mit Funden.**` : '**Keine offenen Funde.**', '', ...kopf, ...zeilen, '', ...teile, ...fuss].join('\n')
+  return [offen.length ? `**${offen.length} Regel(n) mit Funden.**` : '**Keine offenen Funde.**', '', ...verlaufTeil(verlaufNach(ergebnis, altKoerper)), ...kopf, ...zeilen, '', ...teile, ...fuss].join('\n')
 }
 
 /** Führt `gh api` aus; Antwort als JSON. `eingabe`: Körper als JSON auf stdin. */
@@ -72,7 +87,7 @@ export function issueAbgleichen(ergebnis, { gh = ghApi, repo = process.env.GITHU
   /* Der Abschnitt „Seite bedienen“ vergleicht mit dem Stand im bisherigen Issue-Text. */
   const bedient = abschnitt(bedienung, vorhanden?.body)
   const offen = bedient.offen || ergebnis.regeln.some((r) => r.anzahl > 0 && !r.messung)
-  const body = `${issueKoerper(ergebnis, lauf)}\n\n${bedient.text}`
+  const body = `${issueKoerper(ergebnis, lauf, vorhanden?.body ?? '')}\n\n${bedient.text}`
   if (!vorhanden) {
     if (!offen) return 'kein Issue nötig'
     gh(['-X', 'POST', `repos/${repo}/issues`], { title: ISSUE_TITEL, body })

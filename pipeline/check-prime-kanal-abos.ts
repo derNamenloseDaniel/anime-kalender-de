@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs'
 import type { Release, Title } from '../shared/types.ts'
 import { unbedingteAufrufe } from './lib/unbedingte-aufrufe.ts'
 import type { DubCheck } from './lib/dub-confirmed.ts'
-import { kanaeleJeSeite } from './bau/13-1-prime-kanal-abos.ts'
+import { kanaeleJeSeite, setzePrimeZugaenge } from './bau/13-1-prime-kanal-abos.ts'
 import { richteTerminAdressen } from './bau/13-1-termin-adressen.ts'
 import { offeneTerminSuchen } from './bau/13-3-termin-suchen.ts'
 
@@ -108,10 +108,43 @@ const rEcht = [termin(13161, 'Aniverse')]
 richteTerminAdressen(rEcht, [titel(13161, [wegEcht])], echt)
 pruefe('Erzeugerformat: Termin „Aniverse“ nimmt die Seite', rEcht[0]!.platformUrl === wegEcht.url, rEcht[0]!.platformUrl)
 
+/* „In Prime enthalten“ nur, wo die jüngste Prüfung der Seite „Prime“ nennt; Kanäle derselben Seite kommen dazu. */
+const zWeg = (id: number, extra: Record<string, unknown> = {}, url = SEITE): Title => titel(id, [weg(url, extra)])
+const zTitel = [
+  zWeg(21), zWeg(22), zWeg(23), zWeg(24), zWeg(25), zWeg(26, { kanal: 'Aniverse' }), zWeg(27, { zugang: 'kauf' }), zWeg(28, { kanaele: ['Aniverse'] }),
+  zWeg(29, { seite: 'https://www.amazon.de/gp/video/detail/B0TESTGGGG' }, GTI), zWeg(30, { platform: 'netflix' }), zWeg(31), titel(32, []),
+]
+const zBelege = [
+  beleg(21, SEITE, 'Prime'), beleg(22, SEITE, 'Prime, aniversede, crunchyrollde'), beleg(23, SEITE, 'rtlde, crunchyrollde'), beleg(24, SEITE, 'keine Angabe'),
+  beleg(25, SEITE, 'Prime', '2026-10-01'), beleg(25, SEITE, 'aniversede', '2026-11-15'), beleg(26, SEITE, 'Prime'), beleg(27, SEITE, 'Prime'),
+  beleg(28, SEITE, 'Prime, aniversede, animedigitalde'), beleg(29, 'https://www.amazon.de/gp/video/detail/B0TESTGGGG', 'Prime'), beleg(30, SEITE, 'Prime'), beleg(31, SEITE, 'FVOD, wowfictionde'),
+]
+const bilanz = setzePrimeZugaenge(zTitel, zBelege)
+const zStand = (id: number): string => {
+  const s = zTitel.find((x) => x.id === id)!.streams![0]!
+  return `${s.imPrimeAbo ?? '-'} ${(s.kanaele ?? []).join('+') || '-'}`
+}
+const soll: Record<number, [string, string]> = {
+  21: ['true -', 'Prime allein'],
+  22: ['true aniverse+Crunchyroll', 'Prime und zwei Kanäle'],
+  23: ['- RTL++Crunchyroll', 'nur Kanäle: nie „In Prime“'],
+  24: ['- -', 'keine Angabe: keine Aussage'],
+  25: ['- aniverse', 'der jüngste Beleg gilt'],
+  26: ['- -', 'Weg mit Kanal bleibt, wie er ist'],
+  27: ['- -', 'Kaufweg bleibt, wie er ist'],
+  28: ['true Aniverse+ADN', 'vorhandener Kanal nicht doppelt'],
+  29: ['true -', 'Beleg liegt auf der Seite des Wegs'],
+  30: ['- -', 'anderer Anbieter bleibt'],
+  31: ['- -', 'unbekannte Kennung wird nicht erfunden'],
+}
+for (const [id, [erwartet, was]] of Object.entries(soll)) pruefe(`Zugang: ${was}`, zStand(Number(id)) === erwartet, zStand(Number(id)))
+pruefe('Zugang: Bilanz zählt jeden Weg einmal und nennt unbekannte Kennungen', JSON.stringify(bilanz) === JSON.stringify({ imPrime: 4, nurKanaele: 3, ohneAngabe: 1, unbekannt: ['fvod', 'wowfictionde'] }), bilanz)
+
 /* Verdrahtung: `schreibeSynopsenUndReichereAn` reicht die Belegkarte unbedingt an `richteTerminAdressen` (Mutant: Aufruf ohne Karte, `new Map()`). */
 const anreichern = unbedingteAufrufe(readFileSync(new URL('./bau/13-1-anreichern.ts', import.meta.url), 'utf8'), 'schreibeSynopsenUndReichereAn')
 const terminAufruf = anreichern.find((a) => a.name === 'richteTerminAdressen')
-pruefe('13-1-anreichern: richteTerminAdressen(releases, allTitles, kanaeleJeSeite(ladeHandbelege()), ladeRtlKatalog())', terminAufruf?.args.join('|') === 'releases|allTitles|kanaeleJeSeite(ladeHandbelege())|ladeRtlKatalog()', terminAufruf?.args)
+pruefe('13-1-anreichern: setzePrimeZugaenge(allTitles, belege)', anreichern.find((a) => a.name === 'setzePrimeZugaenge')?.args.join('|') === 'allTitles|belege')
+pruefe('13-1-anreichern: richteTerminAdressen(releases, allTitles, kanaeleJeSeite(belege), ladeRtlKatalog())', terminAufruf?.args.join('|') === 'releases|allTitles|kanaeleJeSeite(belege)|ladeRtlKatalog()', terminAufruf?.args)
 
 if (fehler) process.exit(1)
 console.log('check-prime-kanal-abos: ok')

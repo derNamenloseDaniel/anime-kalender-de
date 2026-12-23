@@ -57,6 +57,26 @@ const animeTeil = verschmelze(eintrag(7, '2026-10-11', [bereich(1, 12, true, fol
 pruefe('Anime: Teilmeldung ergänzt die ältere', gleich(animeTeil.dubRanges, [bereich(1, 13, true, folgen(1, 13))]), zeig(animeTeil.dubRanges ?? []))
 const animeTeilUmgekehrt = verschmelze(eintrag(7, '2026-10-12', [bereich(13, 13, true, [13])]), eintrag(7, '2026-10-11', [bereich(1, 12, true, folgen(1, 12))]))
 pruefe('Anime: Reihenfolge der Zeilen egal', gleich(animeTeilUmgekehrt.dubRanges, animeTeil.dubRanges))
+// Vollmeldung ohne `dubRanges` (nur Notiz „Folgen 1–N“) neben einer Teilmeldung: alle Folgen bleiben deutsch (Durarara!! bei ADN, 23.12.2026).
+const voll = (am: string, note = 'Folgen 1–24 mit deutschem Ton — Tonspuren: ja, de', extra: Partial<DubCheck> = {}): DubCheck =>
+  ({ anilistId: 7, platform: 'adn', url: 'https://animationdigitalnetwork.com/de/video/1327-durarara', checkedAt: am, dub: true, note, ...extra }) as DubCheck
+const einzeln = (am: string, r: DubBereich[] = [bereich(12, 12, true, [12])]): DubCheck => voll(am, 'Folge 12 mit deutschem Ton — Tonspuren: ja, de', { dubRanges: r })
+const vollFaelle: [string, DubCheck, DubCheck, DubBereich[] | undefined][] = [
+  ['Teilmeldung am selben Tag', voll('2026-12-23'), einzeln('2026-12-23'), [bereich(1, 24, true, [12])]],
+  ['Teilmeldung davor', einzeln('2026-12-22'), voll('2026-12-23'), [bereich(1, 24)]],
+  ['Teilmeldung danach', voll('2026-12-22'), einzeln('2026-12-23'), [bereich(1, 24, true, [12])]],
+  ['älteres Nein ist überholt', einzeln('2026-12-01', [bereich(1, 9), bereich(10, 24, false)]), voll('2026-12-23'), [bereich(1, 24)]],
+  ['jüngeres Nein gilt für seine Folgen', voll('2026-12-01'), einzeln('2026-12-23', [bereich(24, 24, false)]), [bereich(1, 23), bereich(24, 24, false)]],
+  ['Notiz endet nach „Ton“', voll('2026-12-23', 'Folgen 1–24 mit deutschem Ton'), einzeln('2026-12-23'), [bereich(1, 24, true, [12])]],
+  ['Notiz nennt daneben ein Nein: keine Vollmeldung', voll('2026-12-23', 'Folgen 1–24 mit deutschem Ton, Folge 25 ohne deutschen Ton'), einzeln('2026-12-23'), [bereich(12, 12, true, [12])]],
+  ['Notiz beginnt nicht bei Folge 1', voll('2026-12-23', 'Folgen 5–24 mit deutschem Ton — Tonspuren: ja, de'), einzeln('2026-12-23'), [bereich(12, 12, true, [12])]],
+  ['ohne Ja keine Vollmeldung', voll('2026-12-23', undefined, { dub: undefined }), einzeln('2026-12-23'), [bereich(12, 12, true, [12])]],
+  ['zwei Vollmeldungen: weiter ohne Bereiche', voll('2026-12-22'), voll('2026-12-23'), undefined],
+]
+for (const [name, a, b, soll] of vollFaelle) {
+  pruefe(`Vollmeldung: ${name}`, gleich(verschmelze(a, b).dubRanges, soll), zeig(verschmelze(a, b).dubRanges ?? []))
+  pruefe(`Vollmeldung, Zeilen getauscht: ${name}`, gleich(verschmelze(b, a).dubRanges, soll), zeig(verschmelze(b, a).dubRanges ?? []))
+}
 const animeNein = verschmelze(eintrag(7, '2026-10-11', [bereich(1, 12, true, folgen(1, 12))]), eintrag(7, '2026-10-12', [bereich(12, 12, false, [12])]))
 pruefe('Anime: neueres Nein streicht nur seine Folge', gleich(animeNein.dubRanges, [bereich(1, 11, true, folgen(1, 11)), bereich(12, 12, false, [12])]), zeig(animeNein.dubRanges ?? []))
 const animeUeberholt = verschmelze(eintrag(7, '2026-10-11', [bereich(1, 2, true, [1, 2]), bereich(3, 12, false, [3, 12])]), eintrag(7, '2026-10-12', [bereich(1, 4, true, folgen(1, 4))]))

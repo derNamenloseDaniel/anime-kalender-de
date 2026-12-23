@@ -212,8 +212,8 @@
     "aenderungen": [
       {
         "datei": "web/src/components/detail/sammel-pille.tsx",
-        "suche": "const name = plattform?.name ?? id",
-        "ersetze": "const name = id"
+        "suche": "{plattform?.name ?? id}</span>",
+        "ersetze": "{id}</span>"
       }
     ],
     "tests": [
@@ -260,12 +260,12 @@
     ]
   },
   {
-    "name": "Option unter „nur mit Kanal“ bleibt leer",
+    "name": "Zeile ohne Zugang, Folgen und Schild bleibt leer",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/sammel-pille.tsx",
-        "suche": "(lage.nurKanal ? sonstLeer :",
-        "ersetze": "(lage.nurKanal ? null :"
+        "suche": "{leer && <b",
+        "ersetze": "{false && <b"
       }
     ],
     "tests": [
@@ -318,6 +318,123 @@
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "schildSichtbar(status.props.art, kopfOffen)",
         "ersetze": "schildSichtbar(status.props.art, false)"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-je-shop.ts"
+    ]
+  },
+  {
+    "name": "„In Prime enthalten“ steht nicht vorn",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/sammel-pille.tsx",
+        "suche": "anbieterVon(p)?.imPrimeAbo) ? 0 : 1",
+        "ersetze": "anbieterVon(p)?.imPrimeAbo) ? 1 : 1"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-je-shop.ts"
+    ]
+  },
+  {
+    "name": "Kauf neben dem Abo bleibt unbenannt",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/sammel-pille.tsx",
+        "suche": "!.gruppe !== 'kauf'",
+        "ersetze": "!.gruppe === 'kauf'"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-je-shop.ts"
+    ]
+  },
+  {
+    "name": "Hinweis am Knopf fehlt",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/sammel-pille.tsx",
+        "suche": "link && (hinweis ?",
+        "ersetze": "link && (false ?"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-je-shop.ts"
+    ]
+  },
+  {
+    "name": "Kauf auf der Abo-Seite bleibt getrennt",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/legende-zeilen.ts",
+        "suche": "z.gruppe === 'kauf' && seiten.has(`${z.id}|${seitenKern(z.url)}`)",
+        "ersetze": "false"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-je-shop.ts"
+    ]
+  },
+  {
+    "name": "jeder Kaufweg rückt ins Abo",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/legende-zeilen.ts",
+        "suche": "z.gruppe === 'kauf' && seiten.has(`${z.id}|${seitenKern(z.url)}`)",
+        "ersetze": "z.gruppe === 'kauf'"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-je-shop.ts"
+    ]
+  },
+  {
+    "name": "offener Weg bleibt vom belegten getrennt",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/legende-zeilen.ts",
+        "suche": "z.gruppe === 'abo' && anbieter.has(z.id)",
+        "ersetze": "false"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-je-shop.ts"
+    ]
+  },
+  {
+    "name": "offene Wege aller Anbieter rücken ins Abo",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/legende-zeilen.ts",
+        "suche": "z.gruppe === 'abo' && anbieter.has(z.id)",
+        "ersetze": "z.gruppe === 'abo'"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-je-shop.ts"
+    ]
+  },
+  {
+    "name": "teils deutscher Bereich sagt es nicht je Zeile",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/antwort-kasten-teile.tsx",
+        "suche": "value={teilsDeutsch(teil)}",
+        "ersetze": "value={false}"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-je-shop.ts"
+    ]
+  },
+  {
+    "name": "ganz deutscher Bereich wiederholt „Deutsch“",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/antwort-kasten-teile.tsx",
+        "suche": "value={teilsDeutsch(teil)}",
+        "ersetze": "value={true}"
       }
     ],
     "tests": [

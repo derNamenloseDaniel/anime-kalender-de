@@ -31,7 +31,7 @@ const folge = (titleId: number, episode: number, date: string, time?: string) =>
   ({ id: `l${titleId}-${episode}`, releaseSlug: `r${titleId}`, titleId, date, time, platform: 'crunchyroll', releaseType: 'weekly', episode, name: `Titel ${titleId}` }) as ReleaseEvent
 const events = [folge(900301, 1, '2026-12-07', '18:30'), folge(900302, 3, '2026-12-01', '18:00')]
 const titles = [{ id: 900301, titleDe: 'Gleich Neu' }, { id: 900302, titleDe: 'Schon Alt' }] as Title[]
-const data = { events, titles, titleById: new Map(titles.map((x) => [x.id, x])) }
+const data = { events, titles, titleById: new Map(titles.map((x) => [x.id, x])), releasesByTitle: new Map() }
 
 const uhr = attrappeUhr()
 let gesetzt = 0

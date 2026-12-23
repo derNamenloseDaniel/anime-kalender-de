@@ -159,15 +159,12 @@ export function gezaehlteFolgen(e: Termin): [von: number, bis: number] | undefin
   return folge ? [folge, folge] : undefined
 }
 
-/** Erschienen ist ein Termin ab seinem Tag in Berlin, mit Uhrzeit erst ab dieser; ohne Uhrzeit zählt der ganze Tag. */
-export function istErschienen(e: Pick<Termin, 'date' | 'time'>, heute: string, jetzt: string): boolean {
-  return e.date < heute || (e.date === heute && (!e.time || e.time <= jetzt))
-}
-
 /**
- * Zählt die Folge für „gesehen bis“, „N neu“ und „Verpasst?“? Wie `istErschienen`, aber eine Folge ohne Sichtung erst, wenn auch Kasten und Pille
- * sie zählen (`zaehltAlsDa`): sonst stand im Panel „8 Folgen erschienen“ neben „Verpasst? 9 von 9“ (Magic Knight Rayearth, 23.12.2026).
+ * Zählt die Folge für „gesehen bis“, „N neu“ und „Verpasst?“? Nach derselben Regel wie Kasten und Pille (`zaehltAlsDa`): mit Uhrzeit ab dieser, ohne
+ * Uhrzeit erst, wenn der Tag vorbei ist (23:59; ein Katalogstart ab 00:00), ohne Sichtung nicht, solange sie fällig ist. Sonst stand im Panel
+ * „12 von 13 Folgen erschienen“ neben „Verpasst? 13 von 13“ (The Ramparts of Ice, 24.12.2026).
  */
 export function zaehltSchon(e: Pick<Termin, 'date' | 'time' | 'ohneSichtung' | 'verlaesslich' | 'platform' | 'releaseType'>, heute: string, jetzt: string): boolean {
-  return istErschienen(e, heute, jetzt) && (!e.ohneSichtung || zaehltAlsDa(e, berlinToUtc(heute, jetzt)))
+  /* Vergangene Tage mit Sichtung ohne Umrechnung: Die Frage läuft über jeden Termin eines Favoriten. */
+  return e.date < heute && !e.ohneSichtung ? true : zaehltAlsDa(e, berlinToUtc(heute, jetzt))
 }

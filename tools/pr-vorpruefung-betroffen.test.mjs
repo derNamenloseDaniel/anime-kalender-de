@@ -7,7 +7,7 @@ import { execFileSync, spawnSync } from 'node:child_process'
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, unlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
-import { bericht, fahre, fehlerZeilen, fundstellen, HOECHSTENS_S, istTechnisch, nenntDatei, waehle, WAECHTER } from './pr-vorpruefung-betroffen.mjs'
+import { bericht, fahre, fehlerZeilen, fundstellen, HOECHSTENS_S, istTechnisch, KLON_S, nenntDatei, NUR_LINUX, waehle, WAECHTER } from './pr-vorpruefung-betroffen.mjs'
 
 // Dateiname als ganzes Wort
 assert.equal(nenntDatei("import './lib/x.ts'", 'x.ts'), true)
@@ -93,6 +93,39 @@ uhr = 0
 assert.deepEqual((await fahre(sechs, { bis: 1000, n: 2, lauf, jetzt: () => uhr })).map((e) => e.offen), sechs.map(() => true), 'eine Sekunde Rest: nichts startet')
 assert.deepEqual((await fahre(sechs, { bis: 25_000, n: 1, lauf, jetzt: () => uhr })).map((e) => e.offen), [false, false, false, true, true, true], 'nach Ablauf bleibt der Rest offen')
 
+// Zeit für den Basisvergleich (Issue 7920): ab dem ersten Rot bleiben Klon plus Dauer der roten Prüfungen frei
+const reste = []
+const mitRot = (rote, mehr = {}) => async (a, rest) => {
+  reste.push(rest)
+  uhr += 5000
+  return { ...a, rot: rote.includes(a.skript), offen: false, ende: [], ...mehr }
+}
+const gestartet = async (rote, opt, mehr) => {
+  uhr = 0
+  reste.length = 0
+  return (await fahre(sechs, { bis: 40_000, n: 1, jetzt: () => uhr, lauf: mitRot(rote, mehr), ...opt })).filter((e) => !e.offen).length
+}
+assert.equal(await gestartet(['t0'], { klonS: 10 }), 5, '40 s: t0 rot (5 s), frei bleiben 10 + 1 + 5 = 16 s, gestartet wird bei 5, 10, 15, 20')
+assert.deepEqual(reste, [40, 19, 14, 9, 4], 'auch die Frist eines Auftrags endet vor der Reserve')
+assert.equal(await gestartet(['t0', 't1'], { klonS: 10 }), 4, 'die zweite rote Prüfung kostet ihre Dauer dazu, den Klon nicht noch einmal')
+assert.deepEqual(reste, [40, 19, 9, 4])
+assert.equal(await gestartet([], { klonS: 10 }), 6, 'ohne Rot wie bisher')
+assert.equal(await gestartet(['t0'], {}), 6, 'ohne klonS (Lauf auf der Basis) keine Reserve')
+assert.equal(await gestartet(['t0'], { klonS: 10 }, { technisch: true }), 6, 'ein abgestürzter Wächter wird nie verglichen: keine Reserve')
+assert.equal(KLON_S, 10)
+
+// Linux-Prüfungen: nur unter Windows ausgelassen, mit Zeile
+const linux = new Map([...NUR_LINUX, 'tools/a.test.mjs'].map((p) => [p, 'x.mjs']))
+const auf = (plattform) => waehle({ dateien: ['tools/x.mjs'], tests: linux, dauer: (p) => (p === NUR_LINUX[0] ? HOECHSTENS_S + 1 : 1), gibtEs: () => false, plattform })
+assert.deepEqual(NUR_LINUX, ['tools/zug-tests-kapsel.test.mjs', 'tools/zug-tests.test.mjs'])
+assert.deepEqual(auf('win32').auftraege.map((a) => a.skript), ['tools/a.test.mjs'])
+assert.deepEqual([...auf('win32').nurLinux].sort(), NUR_LINUX)
+assert.deepEqual(auf('win32').zuLang, [], 'übersprungen wird nur einmal genannt')
+assert.deepEqual(auf('linux').auftraege.map((a) => a.skript), ['tools/a.test.mjs', 'tools/zug-tests.test.mjs'])
+assert.deepEqual(auf('linux').nurLinux, [])
+for (const p of NUR_LINUX) assert.doesNotThrow(() => readFileSync(resolve(import.meta.dirname, '..', p)), `${p} gibt es`)
+assert.deepEqual(bericht([], new Set(), [], { nurLinux: NUR_LINUX }).gelb, [`Unter Windows übersprungen (nur Linux), sie laufen in der Kette: ${NUR_LINUX.join(', ')}`])
+
 // Fehlerzeilen vor den letzten Zeilen
 assert.deepEqual(fehlerZeilen(['  ✓ a', 'FEHLER: b', '  ✓ c']), ['FEHLER: b'])
 assert.deepEqual(fehlerZeilen(['  ✓ a', '✗ b', '✖ c', 'AssertionError [X]: d', 'TypeError: e']), ['✗ b', '✖ c', 'AssertionError [X]: d', 'TypeError: e'])
@@ -106,6 +139,7 @@ assert.equal(b.gelb.length, 2)
 assert.match(b.gelb[0], /^tools\/k\.mjs ist rot, auf der Basis aber auch/)
 assert.match(b.gelb[1], /^2 betroffene Prüfungen liefen nicht .*: tools\/o\.mjs, tools\/lang\.mjs$/)
 assert.deepEqual(bericht([e('tools/g.mjs', false)], new Set(), []), { rot: [], gelb: [] })
+assert.deepEqual(bericht([e('tools/k.mjs', true), e('tools/n.mjs', true)], new Set(), [], { ungeprueft: new Set(['tools/k.mjs']) }).rot, ['Betroffene Prüfung rot, Basis nicht verglichen: node tools/k.mjs\n    Grund', 'Betroffene Prüfung rot: node tools/n.mjs\n    Grund'])
 
 // Echter Lauf im Wegwerf-Repo
 const SKRIPT = resolve(import.meta.dirname, 'pr-vorpruefung-betroffen.mjs')
@@ -120,8 +154,8 @@ const schreibe = (dateien) => {
   git('add', '.')
   git('commit', '-q', '-m', 'x')
 }
-const starte = (env = {}) => {
-  const r = spawnSync(process.execPath, [SKRIPT, 'basis', '40'], { cwd: wurzel, encoding: 'utf8', timeout: 60_000, env: { ...process.env, TMPDIR: temp, TEMP: temp, TMP: temp, VORPRUEFUNG_TESTS: '', PR_BASIS: 'zug', PR_TEXT: 'x', PR_ZIEL: 'y', ...env } })
+const starte = (env = {}, sekunden = '40') => {
+  const r = spawnSync(process.execPath, [SKRIPT, 'basis', sekunden], { cwd: wurzel, encoding: 'utf8', timeout: 60_000, env: { ...process.env, TMPDIR: temp, TEMP: temp, TMP: temp, VORPRUEFUNG_TESTS: '', PR_BASIS: 'zug', PR_TEXT: 'x', PR_ZIEL: 'y', ...env } })
   return { status: r.status, aus: r.stdout, fehler: r.stderr }
 }
 const PRUEFT = (soll) => `import { wert } from './wert.mjs'\nfor (const n of ['PR_BASIS', 'PR_TEXT', 'PR_ZIEL', 'PATCHNOTES_BASIS']) if (n in process.env) { console.error('FEHLER: ' + n + ' durchgereicht'); process.exit(1) }\nif (process.env.VORPRUEFUNG_TESTS !== 'aus') { console.error('FEHLER: Tests starten Tests'); process.exit(1) }\nif (wert !== ${soll}) { console.error('FEHLER: Wert ' + wert); process.exit(1) }\n`
@@ -170,6 +204,22 @@ try {
   assert.match(befunde, /Betroffene Prüfung rot: node node_modules\/eslint\/bin\/eslint\.js web\/src\/neu\.tsx\n[^]*neu\.tsx\n {4}[^\n]*rules-of-hooks[^]*Tun: eslint-Fehler/)
   assert.match(waechterLauf.aus, /tools\/check-logic-vollstaendig\.mjs ist rot, auf der Basis aber auch/)
   assert.match(waechterLauf.aus, /liefen nicht .*: pipeline\/check-beleg-href\.ts/, 'ohne Netz kein Urteil: gemeldet, nie still')
+  // Viele Aufträge, einer rot, auch auf der Basis rot (Issue 7920): es bleibt Zeit für den Vergleich, also nur ein Hinweis
+  git('checkout', '-q', '--detach', 'basis')
+  git('rm', '-q', '-r', 'tools', 'eslint.config.js')
+  const langsam = Object.fromEntries(Array.from({ length: 20 }, (_, i) => [`tools/s${String(i).padStart(2, '0')}.test.mjs`, "// viel.mjs\nawait new Promise((r) => setTimeout(r, 1000))\n"]))
+  schreibe({ ...langsam, 'tools/a-rot.test.mjs': "// viel.mjs\nprocess.exit(1)\n", 'tools/viel.mjs': 'export const v = 1\n' })
+  git('branch', '-f', 'basis', 'HEAD')
+  schreibe({ 'tools/viel.mjs': 'export const v = 2\n' })
+  const einer = { CI: '', CLAUDE_CODE_REMOTE: '' } // eine Prüfung nach der anderen
+  const viele = starte(einer, '16')
+  assert.equal(viele.status, 0, viele.fehler)
+  assert.match(viele.aus, /tools\/a-rot\.test\.mjs ist rot, auf der Basis aber auch/)
+  assert.match(viele.aus, /liefen nicht /)
+  // Reicht die Zeit nicht einmal für den Klon: weiter rot, aber ehrlich benannt
+  const knapp = starte(einer, '4')
+  assert.equal(knapp.status, 1)
+  assert.match(knapp.fehler, /Betroffene Prüfung rot, Basis nicht verglichen: node tools\/a-rot\.test\.mjs/)
   assert.equal(git('status', '--porcelain'), '', 'der Lauf lässt nichts im Repo liegen')
   assert.deepEqual(readdirSync(temp).filter((n) => /^(?:vorpruefung-basis|lauf-temp)-/.test(n)), [], 'und keinen Klon im Temp-Ordner')
 } finally {

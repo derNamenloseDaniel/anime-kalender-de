@@ -31,18 +31,27 @@
   },
   {
     "name": "web/src/components/detail/wege-zeilen.tsx: Kopf der Pille entfällt",
-    "aenderungen": [{ "datei": "web/src/components/detail/wege-zeilen.tsx", "suche": "titelKopf={nummernlueckeHinweis(s.nummernLuecke, PLATFORMS[s.platform].name, t)}", "ersetze": "titelKopf={undefined}", "zeile": 181 }],
+    "aenderungen": [{ "datei": "web/src/components/detail/wege-zeilen.tsx", "suche": "titelKopf={nummernlueckeHinweis(s.nummernLuecke, PLATFORMS[s.platform].name, t)}", "ersetze": "titelKopf={undefined}", "zeile": 180 }],
     "tests": ["npx tsx pipeline/check-nummernsprung-markieren.ts"]
   },
   {
     "name": "web/src/components/detail/wege-zeilen.tsx: Kopf mit der Lücke eines anderen Weges",
-    "aenderungen": [{ "datei": "web/src/components/detail/wege-zeilen.tsx", "suche": "nummernlueckeHinweis(s.nummernLuecke,", "ersetze": "nummernlueckeHinweis(sortiertNachZugang[0]?.plattformen[0]?.nummernLuecke,", "zeile": 181 }],
+    "aenderungen": [{ "datei": "web/src/components/detail/wege-zeilen.tsx", "suche": "nummernlueckeHinweis(s.nummernLuecke,", "ersetze": "nummernlueckeHinweis(sortiertNachZugang[0]?.plattformen[0]?.nummernLuecke,", "zeile": 180 }],
     "tests": ["npx tsx pipeline/check-nummernsprung-markieren.ts"]
   },
   {
     "name": "web/src/components/detail/pille.tsx: Kopf wird nicht an den Hinweis gegeben",
-    "aenderungen": [{ "datei": "web/src/components/detail/pille.tsx", "suche": "hinweisMitKopf(titelKopf, titel)", "ersetze": "titel", "zeile": 83 }],
-    "tests": ["npx tsx pipeline/check-nummernsprung-markieren.ts"]
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/pille.tsx",
+        "suche": "hinweisMitKopf(titelKopf, [titel",
+        "ersetze": "hinweisMitKopf(undefined, [titel",
+        "zeile": 86
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-nummernsprung-markieren.ts"
+    ]
   },
   {
     "name": "web/src/components/detail/nummernluecke-hinweis.tsx: Kopf und Text vertauscht",
@@ -58,5 +67,7 @@
     "name": "shared/nummernluecke.ts: Folge nach der Lücke um eins daneben",
     "aenderungen": [{ "datei": "shared/nummernluecke.ts", "suche": "anbieterFolge: bis + 1", "ersetze": "anbieterFolge: bis", "zeile": 17 }],
     "tests": ["npx tsx pipeline/check-nummernsprung-markieren.ts"]
-  }
+  },
+  { "name": "Sammel-Pille verliert die Nummernsprünge", "aenderungen": [{ "datei": "web/src/components/detail/sammel-pille.tsx", "suche": "wege.flatMap((p) => angaben(p).titelKopf ?? [])", "ersetze": "wege.flatMap(() => [])" }], "tests": ["npx tsx pipeline/check-nummernsprung-markieren.ts"] },
+  { "name": "Weg mit Nummernsprung verschmilzt", "aenderungen": [{ "datei": "web/src/components/detail/sammel-pille.tsx", "suche": " || a.titelKopf ||", "ersetze": " ||" }], "tests": ["npx tsx pipeline/check-nummernsprung-markieren.ts"] }
 ]

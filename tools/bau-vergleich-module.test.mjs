@@ -27,6 +27,8 @@ const schreibe = (ort, pfad, text) => {
 const LEERE_KONFIG = path.join(wurzel, 'leere-gitconfig')
 const KENNUNG = { GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@t', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@t' }
 const OHNE_KONFIG = { GIT_CONFIG_GLOBAL: LEERE_KONFIG, GIT_CONFIG_NOSYSTEM: '1' }
+// Der Bau im Wegwerf-Repo; zusammengesetzt, weil der Pfad im Text eine Kante zum echten Bau und damit zur halben Webseite wäre (`abhaengigkeits-graph.mjs`)
+const BAU = ['pipeline', 'build.ts'].join('/')
 const tsxAttrappe = (ort, marke) => {
   schreibe(ort, 'node_modules/tsx/package.json', '{"name":"tsx","version":"0.0.0","type":"module","exports":"./index.mjs"}\n')
   schreibe(ort, 'node_modules/tsx/index.mjs', `console.log('TSX-VON-${marke}')\n`)
@@ -91,11 +93,11 @@ try {
     schreibe(haupt, 'public/data/titles.json', '[]\n')
     schreibe(haupt, 'public/data/franchises.json', '[]\n')
     schreibe(haupt, 'data/leer.json', '{}\n')
-    schreibe(haupt, 'pipeline/build.ts', "import { writeFileSync } from 'node:fs'\nwriteFileSync('public/data/ergebnis.json', '{\"v\":1}\\n')\n")
+    schreibe(haupt, BAU, "import { writeFileSync } from 'node:fs'\nwriteFileSync('public/data/ergebnis.json', '{\"v\":1}\\n')\n")
     gitIn(haupt, 'add', '-A')
     gitIn(haupt, 'commit', '-q', '-m', 'basis')
     const basis = gitIn(haupt, 'rev-parse', 'HEAD')
-    schreibe(haupt, 'pipeline/build.ts', "import { writeFileSync } from 'node:fs'\nwriteFileSync('public/data/ergebnis.json', '{\"v\":2}\\n')\n")
+    schreibe(haupt, BAU, "import { writeFileSync } from 'node:fs'\nwriteFileSync('public/data/ergebnis.json', '{\"v\":2}\\n')\n")
     gitIn(haupt, 'add', '-A')
     gitIn(haupt, 'commit', '-q', '-m', 'kandidat')
     const kandidat = gitIn(haupt, 'rev-parse', 'HEAD')

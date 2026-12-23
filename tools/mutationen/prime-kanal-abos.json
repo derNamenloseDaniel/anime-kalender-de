@@ -16,8 +16,16 @@
   },
   {
     "name": "13-1-anreichern.ts: Aufruf ohne Belegkarte",
-    "aenderungen": [{ "datei": "pipeline/bau/13-1-anreichern.ts", "suche": "kanaeleJeSeite(ladeHandbelege())", "ersetze": "new Map()" }],
-    "tests": ["npx tsx pipeline/check-prime-kanal-abos.ts"]
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/13-1-anreichern.ts",
+        "suche": "kanaeleJeSeite(belege)",
+        "ersetze": "new Map()"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-prime-kanal-abos.ts"
+    ]
   },
   {
     "name": "13-1-prime-kanal-abos.ts: Termin ohne Kanal nimmt jetzt auch Seiten",
@@ -93,5 +101,83 @@
     "name": "13-1-prime-kanal-abos.ts: Beleg anderer Anbieter zählt mit",
     "aenderungen": [{ "datei": "pipeline/bau/13-1-prime-kanal-abos.ts", "suche": "c.platform === 'primevideo' && ", "ersetze": "" }],
     "tests": ["npx tsx pipeline/check-prime-kanal-abos.ts"]
+  },
+  {
+    "name": "Zugang: „In Prime enthalten“ ohne „Prime“ im Beleg",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/13-1-prime-kanal-abos.ts",
+        "suche": "if (abos.has('prime')) {",
+        "ersetze": "if (abos.size) {"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-prime-kanal-abos.ts"
+    ]
+  },
+  {
+    "name": "Zugang: Weg mit eigenem Kanal wird überschrieben",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/13-1-prime-kanal-abos.ts",
+        "suche": " || s.kanal || s.zugang === 'kauf') continue",
+        "ersetze": " || s.zugang === 'kauf') continue"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-prime-kanal-abos.ts"
+    ]
+  },
+  {
+    "name": "Zugang: Kaufweg gilt als im Abo",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/13-1-prime-kanal-abos.ts",
+        "suche": " || s.kanal || s.zugang === 'kauf') continue",
+        "ersetze": " || s.kanal) continue"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-prime-kanal-abos.ts"
+    ]
+  },
+  {
+    "name": "Zugang: Seite des Wegs wird nicht gelesen",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/13-1-prime-kanal-abos.ts",
+        "suche": "[s.url, s.seite].flatMap",
+        "ersetze": "[s.url].flatMap"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-prime-kanal-abos.ts"
+    ]
+  },
+  {
+    "name": "Zugang: Kanäle der Seite fehlen",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/13-1-prime-kanal-abos.ts",
+        "suche": "if (neu.length) s.kanaele =",
+        "ersetze": "if (false) s.kanaele ="
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-prime-kanal-abos.ts"
+    ]
+  },
+  {
+    "name": "Zugang: Schritt läuft nicht",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/13-1-anreichern.ts",
+        "suche": "setzePrimeZugaenge(allTitles, belege)",
+        "ersetze": "setzePrimeZugaenge([], belege)"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-prime-kanal-abos.ts"
+    ]
   }
 ]

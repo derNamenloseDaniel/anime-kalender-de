@@ -16,7 +16,7 @@ import type { Release, Title } from '../../shared/types.ts'
 import { jeTitel, type SeitenBestand } from './seite-hilfen.ts'
 import { sichtVon } from './seite-sicht.ts'
 
-/** Ein Link in der Angabe eines Anbieters; eine einzelne Pille hat genau eine Option. */
+/** Ein Knopf in der Angabe eines Anbieters, je Seite einer (`SeitenKnopf`); eine einzelne Pille hat genau einen. */
 export interface Option {
   href?: string
   kalenderknopf: boolean
@@ -70,7 +70,7 @@ function optionVon(html: string): Option {
 }
 
 function angabeVon(html: string): Angabe {
-  const [kopf, ...optionen] = html.split('data-option')
+  const [kopf, ...optionen] = html.split('data-seite')
   const name = klartext(ERSTER_TEXT.exec(kopf!)?.[1] ?? '')
   return { anbieter: ZEICHEN.exec(kopf!)?.[1] ?? name, name, optionen: (optionen.length ? optionen : [kopf!]).map(optionVon) }
 }

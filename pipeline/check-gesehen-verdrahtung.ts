@@ -50,7 +50,7 @@ const folge = (titleId: number, episode: number) =>
   ({ id: `l${titleId}-${episode}`, releaseSlug: `r${titleId}`, titleId, date: '2026-12-01', platform: 'crunchyroll', releaseType: 'weekly', episode, name: `Titel ${titleId}` }) as ReleaseEvent
 const events = [folge(900301, 3), folge(900302, 3)]
 const titles = [{ id: 900301, titleDe: 'Erster Titel' }, { id: 900302, titleDe: 'Zweiter Titel' }] as Title[]
-const data = { events, titles, titleById: new Map(titles.map((x) => [x.id, x])), releaseBySlug: new Map() }
+const data = { events, titles, titleById: new Map(titles.map((x) => [x.id, x])), releaseBySlug: new Map(), releasesByTitle: new Map() }
 const favorites = new Set([900301, 900302])
 
 {

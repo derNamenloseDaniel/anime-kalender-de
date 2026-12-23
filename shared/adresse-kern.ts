@@ -33,6 +33,9 @@ export function adressKern(u: string | undefined): string {
   return awin ? `${ohne}?p=${awin[1]}` : ohne
 }
 
+/** Crunchyroll führt dieselbe Seite mit und ohne `/de/` im Pfad (15 Film-Wege im Bau-Vergleich vom 22.12.2026 verloren daran ihren Beleg). */
+export const crunchyrollKern = (url: string | undefined): string => adressKern(url).replace(/^crunchyroll\.com\/de\//, 'crunchyroll.com/')
+
 /** Meinen zwei Adressen dieselbe Ausgabe? */
 export function adressGleich(a: string | undefined, b: string | undefined): boolean {
   const ka = adressKern(a)

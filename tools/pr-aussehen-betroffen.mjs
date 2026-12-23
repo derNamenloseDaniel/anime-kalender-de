@@ -1,5 +1,5 @@
 /**
- * Betrifft ein PR die Oberfläche? (27.11.2026, Issue 5209) Der Job `scope` der PR-Prüfkette fragt das einmal und gibt `aussehen=1|0` aus; die 19 Jobs
+ * Betrifft ein PR die Oberfläche? (27.11.2026, Issue 5209) Der Job `scope` der PR-Prüfkette fragt das einmal und gibt `aussehen=1|0` aus; die Jobs
  * `PR-Aussehen – …` starten nur bei 1. Vorher startete jeder von ihnen für jeden PR, prüfte in einem Schritt dieselbe Frage und endete ohne Arbeit
  * (7 von 12 Ketten, Messung 27.11.2026: 19 Jobs, zusammen 286–324 s), hinter den Ketten-Jobs anderer PRs in der Warteschlange (20-Jobs-Grenze).
  *
@@ -31,13 +31,15 @@ export const betroffen = (dateien, liste, paketZaehlt = true) => dateien.some((d
 const NPM_LAUF = /\bnpm (?:run|run-script)\s+(?:-\S+\s+)*([\w:.-]+)|\bnpm (test|start|stop|restart)\b/g
 const npmZiele = (text) => [...text.matchAll(NPM_LAUF)].map((m) => m[1] ?? m[2])
 
-/** Zeilen des Jobs `aussehen` aus dem Workflowtext (bis zum nächsten Job auf Einrückung 2), ohne Kommentare; leer, wenn es ihn nicht gibt. */
+/** Zeilen der Jobs `aussehen` und `aussehen-bau` (dort steht `npm run build`) aus dem Workflowtext, je bis zum nächsten Job auf Einrückung 2, ohne Kommentare; leer, wenn es keinen gibt. */
 export function aussehenZeilen(workflowText) {
-  const zeilen = workflowText.split('\n')
-  const start = zeilen.findIndex((z) => /^ {2}aussehen:\s*$/.test(z))
-  if (start < 0) return []
-  const ende = zeilen.findIndex((z, i) => i > start && /^ {2}\S/.test(z))
-  return zeilen.slice(start + 1, ende < 0 ? undefined : ende).map((z) => z.replace(/\s#\s.*$/, ''))
+  let drin = false
+  const aus = []
+  for (const zeile of workflowText.split('\n')) {
+    if (/^ {2}\S/.test(zeile)) drin = /^ {2}aussehen(?:-bau)?:\s*$/.test(zeile)
+    else if (drin) aus.push(zeile.replace(/\s#\s.*$/, ''))
+  }
+  return aus
 }
 
 /** Alle npm-Skripte, die der Job `aussehen` startet: seine `npm run`-Ziele, deren `npm run`-Aufrufe, dazu `pre<x>`/`post<x>`. Leer, wenn der Job keines nennt. */

@@ -1,0 +1,117 @@
+/**
+ * Fällige Prime-Termine auf der Prüfliste der Erweiterung (23.12.2026): Prime sperrt Abrufe, nachsehen kann nur ein Browser. Sie stehen oben
+ * (`faellig` = Termintag) mit direkter Titelseite und dem Grund. Ohne Titelseite kein Eintrag (die Zahl nennt der Aufrufer).
+ *
+ * **Auch ohne „≈“** (DRAMAtical Murder, 23.12.2026: zwei Tage als deutsch geführt, nie an der Seite gemessen, auf keiner Liste): Jeder gestartete Prime-Termin,
+ * dessen Ton seit dem Start niemand gemessen hat und zu dem es auch vorher kein Ja gibt; mit „≈“ auch bei altem Ja, denn nur eine Messung seit dem Start
+ * bestätigt ihn (`pipeline/lib/faellig-bestaetigung.ts`). Eine Meldung seit dem Termintag nimmt ihn herunter, gleich wie sie ausfällt.
+ *
+ * **Verdachtsfälle ohne Stream:** `tools/verdacht.mjs` nennt Titel, die trotz Beleg noch einmal drankommen. Die Liste kannte sie nur mit Prime-Weg am
+ * Titel; ein Titel, der nur einen Termin mit Seite hat, fiel heraus.
+ */
+import { faelligeTermine } from '../pipeline/lib/faellige-termine.ts'
+import { addDays } from '../shared/time.ts'
+import { sagtEtwasZumTon } from './pruefliste-termin-ohne-weg.mjs'
+
+/** So weit zurück kommt ein nie gemessener Prime-Start auf die Liste. */
+export const UNGEMESSEN_TAGE = 120
+const KEIN_STREAM = new Set(['disc', 'kino', 'tv'])
+
+/** Dieselbe Kennung wie `extension/prime-stand-ziele.js`: ASIN, GTI oder JustWatchs `?gti=`. */
+export const primeKennung = (url) =>
+  /\/(?:dp|detail)\/([A-Z0-9]{10,32}|amzn1\.dv\.gti\.[a-z0-9-]+)/i.exec(url)?.[1] ?? /[?&]gti=(amzn1\.dv\.gti\.[a-z0-9-]+)/i.exec(url)?.[1]
+
+/** Die Messtage der Prime-Seiten je Titel aus den Handbelegen, dazu ob je ein Ja darunter war. */
+function messungenJeTitel(belege) {
+  const jeTitel = new Map()
+  for (const b of belege) {
+    if (b.platform !== 'primevideo' || !sagtEtwasZumTon(b)) continue
+    const m = jeTitel.get(b.anilistId) ?? { zuletzt: '', ja: false }
+    const am = String(b.checkedAt ?? '')
+    if (am > m.zuletzt) m.zuletzt = am
+    m.ja ||= b.dub === true || b.kanalMessung === 'ja'
+    jeTitel.set(b.anilistId, m)
+  }
+  return jeTitel
+}
+
+/** Trägt der Komplettstart noch „≈“? Wochenfolgen führt `faelligeTermine` einzeln. */
+const geschaetzt = (r) => Boolean(r.schedule.estimated) && r.releaseType !== 'weekly'
+
+/** Gestartete Prime-Termine, deren Ton zu messen ist (vorher nie mit Ja, oder noch „≈“), als Ereignisse; `ungemessen` ohne jedes Ja. */
+function ungemesseneStarts(releases, messungen, heute) {
+  const ab = addDays(heute, -UNGEMESSEN_TAGE)
+  return releases
+    .filter((r) => {
+      const start = r.schedule?.firstEpisodeDate ?? ''
+      if (KEIN_STREAM.has(r.releaseType) || r.widerlegt || r.sprache === 'omu') return false
+      return start >= ab && start <= heute && (geschaetzt(r) || !messungen.get(r.titleId)?.ja)
+    })
+    .map((r) => ({
+      releaseSlug: r.slug,
+      titleId: r.titleId,
+      name: r.name,
+      platform: r.platform,
+      date: r.schedule.firstEpisodeDate,
+      episodeCount: r.schedule.episodeCount,
+      ungemessen: !messungen.get(r.titleId)?.ja,
+    }))
+}
+
+/** Die Verdachtsfälle, deren Prime-Seite nur am Termin steht (`verdacht`: Titel → Felder des Auftrags) und noch nicht auf der Liste ist. */
+function verdachtOhneStream(liste, releases, verdacht) {
+  const neu = {}
+  for (const r of releases) {
+    const felder = r.platform === 'primevideo' ? verdacht.get(r.titleId) : undefined
+    const kennung = felder && r.platformUrl && primeKennung(r.platformUrl)
+    if (!kennung || liste[kennung] || neu[kennung]) continue
+    neu[kennung] = {
+      ...felder,
+      titel: r.name,
+      url: r.platformUrl,
+      eintraege: [{ id: r.titleId, name: r.name, folgen: r.schedule?.episodeCount ?? null, offen: true }],
+    }
+  }
+  return neu
+}
+
+function grundVon(e) {
+  if (e.ungemessen) return `Seit ${deutsch(e.date)} als deutsch gemeldet, Ton nie an der Seite geprüft. Bitte melden`
+  const folge = e.episode === undefined ? '' : `Folge ${e.episode} `
+  return `Fällig seit ${deutsch(e.date)}: ${folge}${e.sprache ? 'mit deutschem Ton?' : 'mit deutschem Ton da? Bitte melden'}`
+}
+
+const deutsch = (iso) => `${iso.slice(8)}.${iso.slice(5, 7)}.`
+
+/**
+ * Setzt die fälligen Prime-Termine an den Anfang der Liste (jüngste zuerst); ein vorhandener Eintrag derselben Adresse behält seine Daten und
+ * bekommt den Grund. `belege`: die Handbelege; was seit dem Termintag gemessen ist, kommt nicht wieder. Liefert die neue Liste und die Zahl der Termine
+ * ohne Titelseite.
+ */
+export function mitFaelligen(offen, events, releases, heute, belege = [], verdacht = new Map()) {
+  const jeSlug = new Map(releases.map((r) => [r.slug, r]))
+  const vorn = {}
+  const gesehen = new Set()
+  let ohneSeite = 0
+  const messungen = messungenJeTitel(belege)
+  const kandidaten = [...faelligeTermine(events, heute), ...ungemesseneStarts(releases, messungen, heute)].sort((a, b) => b.date.localeCompare(a.date))
+  for (const e of kandidaten) {
+    if (e.platform !== 'primevideo' || gesehen.has(e.releaseSlug)) continue
+    if ((messungen.get(e.titleId)?.zuletzt ?? '') >= e.date) continue
+    gesehen.add(e.releaseSlug)
+    const url = jeSlug.get(e.releaseSlug)?.platformUrl
+    const kennung = url && primeKennung(url)
+    if (!kennung) {
+      ohneSeite++
+      continue
+    }
+    if (vorn[kennung]) continue
+    const grund = grundVon(e)
+    const da = offen[kennung]
+    vorn[kennung] = da
+      ? { ...da, erneut: grund, faellig: e.date }
+      : { titel: e.name, url, erneut: grund, faellig: e.date, eintraege: [{ id: e.titleId, name: e.name, folgen: e.episodeCount ?? null, offen: true }] }
+  }
+  const liste = { ...vorn, ...Object.fromEntries(Object.entries(offen).filter(([k]) => !vorn[k])) }
+  return { liste: { ...verdachtOhneStream(liste, releases, verdacht), ...liste }, ohneSeite }
+}

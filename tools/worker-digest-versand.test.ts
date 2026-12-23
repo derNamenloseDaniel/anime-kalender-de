@@ -56,7 +56,7 @@ function pruefeMails(db: DatabaseSync, n: number) {
       kopf['List-Unsubscribe'] === `<https://w.example.invalid/unsubscribe?token=${z.unsub_token}>` &&
       kopf['List-Unsubscribe-Post'] === 'List-Unsubscribe=One-Click' &&
       String(m?.html).includes(`/unsubscribe?token=${z.unsub_token}`) &&
-      String(m?.html).includes(`/sync?token=${z.sync_token}`)
+      String(m?.html).includes(`/rhythmus?token=${z.sync_token}`)
     )
   })
   pruefe(mails.length === n && passt, `N=${n}: jede Mail mit Abmeldelink, List-Unsubscribe und gespeichertem Sync-Schlüssel`)

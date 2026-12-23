@@ -12,7 +12,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import yaml from 'js-yaml'
-import { vereinigeBereiche, vereinigeGleichzeitige } from './dub-bereiche.ts'
+import { vereinigeBereiche, vereinigeGleichzeitige, type DubBereich } from './dub-bereiche.ts'
 import { ladeYaml } from './lauf-speicher.ts'
 import { ROOT } from './util.ts'
 import { adressKern, adressGleich, istSammelKern } from '../../shared/adresse-kern.ts'
@@ -312,9 +312,10 @@ export function verschmelze(a0: DubCheck, b0: DubCheck): DubCheck {
     Meldungen sind oft Teilmeldungen (Cartoon je Staffel, Anime aus der Erweiterung): Die Bereiche ergänzen sich,
     ein Urteil der jüngeren Meldung gilt nur für die Folgen, die sie nennt.
   */
-  if (Number.isFinite(a.anilistId) && a.anilistId === b.anilistId && alt.dubRanges?.length && neu.dubRanges?.length) {
+  const [altBereiche, neuBereiche] = [gemesseneBereiche(alt), gemesseneBereiche(neu)]
+  if (Number.isFinite(a.anilistId) && a.anilistId === b.anilistId && altBereiche && neuBereiche && (alt.dubRanges?.length || neu.dubRanges?.length)) {
     const gleichAlt = (a.checkedAt ?? '') === (b.checkedAt ?? '')
-    verschmolzen.dubRanges = (gleichAlt ? vereinigeGleichzeitige : vereinigeBereiche)(alt.dubRanges, neu.dubRanges)
+    verschmolzen.dubRanges = (gleichAlt ? vereinigeGleichzeitige : vereinigeBereiche)(altBereiche, neuBereiche)
   }
   delete verschmolzen.juengstesUrteil
   const urteil = juengeresUrteil(alt, neu)
@@ -323,6 +324,16 @@ export function verschmelze(a0: DubCheck, b0: DubCheck): DubCheck {
   if (urteil === 'ja' && verschmolzen.available === false) delete verschmolzen.available
   if (kanalJaUeberholtNein(alt, neu)) delete verschmolzen.available
   return alt.seiteNichtWerk || neu.seiteNichtWerk ? seiteNichtWerkUrteil(verschmolzen) : verschmolzen
+}
+
+/**
+ * Die gemessenen Bereiche einer Zeile. Sind alle Folgen der Seite deutsch, schreibt die Erweiterung kein `dubRanges`, nur die Notiz „Folgen 1–24 mit
+ * deutschem Ton“; neben einer Teilmeldung „Folge 12“ blieb sonst allein die Folge 12 stehen (Durarara!! bei ADN, 23.12.2026).
+ */
+function gemesseneBereiche(c: DubCheck): DubBereich[] | undefined {
+  if (c.dubRanges?.length) return c.dubRanges
+  const bis = c.dub === true ? /^Folgen 1–(\d+) mit deutschem Ton(?: —|$)/.exec(c.note ?? '')?.[1] : undefined
+  return bis ? [{ from: 1, to: Number(bis), dub: true }] : undefined
 }
 
 /** Das Nein „Seite ist nicht das Werk“ gilt vor jeder Messung: Messwerte der falschen Seite fallen weg. */

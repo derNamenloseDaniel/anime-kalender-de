@@ -28,6 +28,8 @@ import { blockStand } from './extension-block.mjs'
 import { ergaenzeKommtAm } from './netflix-kommt-am.mjs'
 import { ergaenzeZweiteKennungen, ladeZusatz } from './netflix-zweite-kennung.mjs'
 import { verdachtHinweis, verdachtsfaelle } from './verdacht.mjs'
+import { termineOhneWeg } from './pruefliste-termin-ohne-weg.mjs'
+import { todayIso } from '../shared/time.ts'
 import { ausgeblendet, brauchtUrteil, eintragsInfo, ladeBestand, ladeCartoons, nachRang, wartet } from './pruef-bestand.mjs'
 
 // AK_ROOT: Kulissentest (tools/pruefliste-asid.test.mjs) lässt den echten Lauf in einem Wegwerf-Ordner arbeiten.
@@ -69,6 +71,18 @@ for (const t of titel) {
   }
 }
 /* Nennen aniSearch oder JustWatch eine andere Kennung, ist auch sie ein Prüfziel. */
+/** Titel mit Netflix-Termin, aber ohne Netflix-Weg: ohne Urteil auf die Liste (`pruefliste-termin-ohne-weg.mjs`). */
+function ergaenzeTermineOhneWeg() {
+  const datei = resolve(wurzel, 'public/data/releases.json')
+  const releases = existsSync(datei) ? JSON.parse(readFileSync(datei, 'utf8')) : []
+  const belegDatei = resolve(wurzel, 'data/dub-confirmed.yaml')
+  const belege = existsSync(belegDatei) ? (yaml.load(readFileSync(belegDatei, 'utf8')) ?? []) : []
+  for (const { t, url } of termineOhneWeg({ titel, releases, belege, plattform: 'netflix', heute: todayIso() })) {
+    const id = kennung(url)
+    if (id) jeAdresse.set(id, [...(jeAdresse.get(id) ?? []), { t, dub: undefined, wartet: false }])
+  }
+}
+ergaenzeTermineOhneWeg()
 ergaenzeZweiteKennungen(jeAdresse, ladeZusatz(titel, wurzel))
 
 /**

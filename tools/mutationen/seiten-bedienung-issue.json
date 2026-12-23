@@ -1,0 +1,14 @@
+[
+  {"name":"Kontrolle (unmutiert)","aenderungen":[],"tests":["node tools/seiten-bedienung-issue.test.mjs"]},
+  {"name":"buendle: Klasse zählt nicht","aenderungen":[{"datei":"tools/seiten-bedienung/issue.mjs","suche":"${f.gruppe ?? ","ersetze":"${undefined ?? "}],"tests":["node tools/seiten-bedienung-issue.test.mjs"]},
+  {"name":"buendle: Anzahl bleibt 0","aenderungen":[{"datei":"tools/seiten-bedienung/issue.mjs","suche":"g.anzahl += 1","ersetze":"g.anzahl += 0"}],"tests":["node tools/seiten-bedienung-issue.test.mjs"]},
+  {"name":"neu: nie","aenderungen":[{"datei":"tools/seiten-bedienung/issue.mjs","suche":"gruppen.filter((g) => !alt.has(g.schluessel))","ersetze":"[]"}],"tests":["node tools/seiten-bedienung-issue.test.mjs"]},
+  {"name":"weg: nie","aenderungen":[{"datei":"tools/seiten-bedienung/issue.mjs","suche":"[...alt].filter((k) => !jetzt.has(k)).length","ersetze":"0"}],"tests":["node tools/seiten-bedienung-issue.test.mjs"]},
+  {"name":"unvollstaendig: nie","aenderungen":[{"datei":"tools/seiten-bedienung/issue.mjs","suche":"lauf.ausgelassen > 0 || lauf.offen?.length > 0","ersetze":"false"}],"tests":["node tools/seiten-bedienung-issue.test.mjs"]},
+  {"name":"unvollstaendig: offene Elemente zählen nicht","aenderungen":[{"datei":"tools/seiten-bedienung/issue.mjs","suche":" || lauf.offen?.length > 0","ersetze":""}],"tests":["node tools/seiten-bedienung-issue.test.mjs"]},
+  {"name":"offen: unvollständig schließt","aenderungen":[{"datei":"tools/seiten-bedienung/issue.mjs","suche":" || (unvollstaendig && Boolean(alt?.size))","ersetze":""}],"tests":["node tools/seiten-bedienung-issue.test.mjs"]},
+  {"name":"offen: ohne Datei geschlossen","aenderungen":[{"datei":"tools/seiten-bedienung/issue.mjs","suche":"offen: Boolean(alt?.size) }","ersetze":"offen: false }"}],"tests":["node tools/seiten-bedienung-issue.test.mjs"]},
+  {"name":"Marke: unvollständig verliert alte","aenderungen":[{"datei":"tools/seiten-bedienung/issue.mjs","suche":"new Set([...alt, ...jetzt])","ersetze":"jetzt"}],"tests":["node tools/seiten-bedienung-issue.test.mjs"]},
+  {"name":"neue Zeilen nicht oben","aenderungen":[{"datei":"tools/seiten-bedienung/issue.mjs","suche":"Number(neu.includes(b)) - Number(neu.includes(a))","ersetze":"0"}],"tests":["node tools/seiten-bedienung-issue.test.mjs"]},
+  {"name":"Grenze je Issue fehlt","aenderungen":[{"datei":"tools/seiten-bedienung/issue.mjs","suche":"sortiert.slice(0, JE_ISSUE)","ersetze":"sortiert"}],"tests":["node tools/seiten-bedienung-issue.test.mjs"]}
+]

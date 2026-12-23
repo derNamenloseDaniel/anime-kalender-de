@@ -15,6 +15,8 @@ Skill `regeln-im-detail`).
 zielführend. Vorher fragen nur bei: Geld, Außenwirkung, schwer Umkehrbarem, Serverstart,
 Umkehr einer Entscheidung, Rechtsgrauzone. Eine eigene Sperre (Hook, Zug-Halt, Werkzeug), die einen eindeutigen Fall aufhält, ist ein Werkzeugfehler: selbst entscheiden und die Sperre per PR schärfen, nie an Daniel eskalieren (Daniel, 03.12.2026).
 
+**Vielleicht gesperrter Eingriff: erst der Test, dann die F-Zeile (Daniel, 23.12.2026: „mach das nächste mal direkt den test, und danach die f-zeile mit bericht“):** Ist nur offen, ob der Auto-Modus sperrt (z. B. geprüfter Merge im Nativ-Repo), versucht eine Untersitzung genau diesen Befehl genau einmal. Durch: F-Zeile als Bericht, nichts zu entscheiden. Gesperrt: kein zweiter Versuch, kein anderer Weg, F-Zeile mit Sperrgrund und „ja“/„ja - permanent lösen“. Nie testen, sondern Weg ohne Eingriff oder vorher fragen: Rückfragegründe oben, Workflows oder Schutzregeln schalten, fremde Läufe beenden, Zweige löschen (außer `zug-halt`), global installieren.
+
 **Nichts Asynchrones ohne Besitzer, Frist und Eintrag:** jedes Skript, das nach der Antwort weiterläuft, startet über `prozess-register.mjs` (Frist ≤ 4 h), nie `python -`/Heredoc/Schleife ohne Grenze; vor Turn- und Sitzungsende `list` und `aufraeumen` (Skill `hintergrundprozesse`, Wächter-Hook meldet Reste).
 
 **Globale Sitzung = Projekte nur lesen.** Startet eine Sitzung ohne Projekt (Scratch-Ordner,

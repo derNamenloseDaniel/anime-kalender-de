@@ -57,6 +57,14 @@ const eigen = { jwId: 'tsOwn', angebote: [], staffeln: staffeln([12, []], [12, [
 const ausEigen = mitFolgestaffelEintraegen({ 900101: { ...eintrag }, 900102: eigen } as never, reihe)
 pruefe('Titel mit eigenem Schlüssel behält seinen Eintrag, auch wenn die Staffel der Reihe passt', ausEigen['900102'] === eigen, ausEigen['900102'])
 
+const verfehlt = { ohneTreffer: true, angebote: [] }
+const basisVerfehlt = { 900101: eintrag, 900102: verfehlt } as never
+const ausVerfehlt = mitFolgestaffelEintraegen(basisVerfehlt, reihe)
+pruefe('„ohne Treffer“ am eigenen Schlüssel sperrt nicht: die Staffel der Serie zählt (The Irregular, Visitor Arc)', namen(ausVerfehlt['900102']) === 'Aniverse Amazon Channel', ausVerfehlt['900102'])
+pruefe('… und zählt als neu angelegt', JSON.stringify(neueFolgestaffelIds(basisVerfehlt, ausVerfehlt)) === '["900102"]', neueFolgestaffelIds(basisVerfehlt, ausVerfehlt))
+const ohneStaffelTreffer = { 900102: verfehlt } as never
+pruefe('„ohne Treffer“ ohne passende Serie bleibt, und zählt nicht als neu', neueFolgestaffelIds(ohneStaffelTreffer, mitFolgestaffelEintraegen(ohneStaffelTreffer, reihe)).length === 0)
+
 const ohneZahl = tabelle(titel(900701, 12, 7007, 2018), titel(900702, undefined, 7007, 2023))
 const ausOhneZahl = mitFolgestaffelEintraegen({ 900701: { jwId: 'tsF', staffeln: [{ nr: 1, angebote: [] }, { nr: 2, angebote: [kanal] }] } } as never, ohneZahl)
 pruefe('Titel ohne Folgenzahl, Staffel ohne Folgenzahl (undefined = undefined): kein Eintrag', !('900702' in ausOhneZahl), ausOhneZahl['900702'])

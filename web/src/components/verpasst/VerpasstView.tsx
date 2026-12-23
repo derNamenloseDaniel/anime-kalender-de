@@ -3,6 +3,7 @@ import { nowHhMm, todayIso } from '@shared/time.ts'
 import type { Dataset } from '../../lib/data.ts'
 import { gesehenLesen, gesehenSchreiben, useFremdesGesehen } from '../../lib/gesehen.ts'
 import { useLang, type TranslationKey } from '../../lib/i18n.tsx'
+import { verfuegbarLautPanel } from '../../lib/verpasst-stream.ts'
 import { VERPASST_BEREICHE, naechsterWechsel, ordneVerpasst, verpasstTag, type VerpasstBereich, type VerpasstEintrag } from '../../lib/verpasst.ts'
 import { useNeuZeichnenUm } from '../../lib/zeitpunkt-takt.ts'
 import { VerpasstKarte } from './VerpasstKarte.tsx'
@@ -10,12 +11,13 @@ import { VerpasstKarte } from './VerpasstKarte.tsx'
 const UEBERSCHRIFT: Record<VerpasstBereich, TranslationKey> = {
   einmal: 'verpasst.einmal',
   mehrmals: 'verpasst.mehrmals',
+  katalog: 'verpasst.katalog',
   kino: 'verpasst.kino',
   tvHandel: 'verpasst.tvHandel',
 }
 
 /**
- * **„Verpasst?“** (Daniel, 07.12.2026): Favoriten mit Erschienenem, das noch nicht gesehen ist, in vier Bereichen
+ * **„Verpasst?“** (Daniel, 07.12.2026): Favoriten mit Erschienenem, das noch nicht gesehen ist, in fünf Bereichen
  * (`ordneVerpasst`). Gelesen wird bei jedem Zeichnen, damit ein im Panel geänderter Stand nach dem Schließen gilt.
  * Bleibt der Reiter offen, zeichnet er neu, sobald ein Termin eines Favoriten erscheint oder der Berliner Tag wechselt und „Heute“/„Gestern“ weiterrutschen (`naechsterWechsel`).
  */
@@ -26,7 +28,7 @@ export function VerpasstView({ data, favorites, oeffne }: { data: Dataset; favor
   const [zuletzt, setZuletzt] = useState<{ id: number; name: string; vorher?: number }>()
   const heute = todayIso()
   const jetzt = nowHhMm()
-  const eintraege = ordneVerpasst(data.events, favorites, gesehenLesen(), heute, jetzt)
+  const eintraege = ordneVerpasst(data.events, favorites, gesehenLesen(), heute, jetzt, verfuegbarLautPanel(data, heute, jetzt))
   useNeuZeichnenUm(naechsterWechsel(data.events, favorites, eintraege, heute, jetzt), () => neuZeichnen((n) => n + 1))
   const setze = (id: number, bis: number | undefined) => {
     gesehenSchreiben(id, bis)

@@ -23,6 +23,8 @@ export type ReihenListeProps = {
   setReiheSuche: Dispatch<SetStateAction<{ reihe: number; text: string; }>>
   /** Titel, die als Reiter am Antwortkasten stehen (F157): sie fehlen in den Gruppen, nichts steht zweimal da. */
   ohne?: ReadonlySet<number>
+  /** Laufzeit je Teil, damit die Liste dieselbe Art nennt wie der Kopf (Kurzserie). */
+  titleById?: Map<number, Title>
 }
 
 /** Wie die Reihe geordnet wird: Hauptstaffeln, Gruppen (ohne die Teile in `ohne`), Staffelnummern. */
@@ -105,7 +107,7 @@ export function reihenOrdnung(reihenTeile: FranchiseMember[], reihenName: string
 export type Ordnung = ReturnType<typeof reihenOrdnung>
 
 /** Ein Teil als Cover-Karte der Spur; Spur und Übersicht großer Reihen bauen sie hier, damit beide gleich groß sind. */
-export function reihenKarte(m: FranchiseMember, o: Ordnung, p: Pick<ReihenListeProps, 't' | 'reihenName' | 'title' | 'favorites' | 'wechsleZu'>) {
+export function reihenKarte(m: FranchiseMember, o: Ordnung, p: Pick<ReihenListeProps, 't' | 'reihenName' | 'title' | 'favorites' | 'wechsleZu' | 'titleById'>) {
   const offen = o.kuenftig(m)
   return (
     <ReihenCover
@@ -118,17 +120,17 @@ export function reihenKarte(m: FranchiseMember, o: Ordnung, p: Pick<ReihenListeP
       nr={o.nummern.get(m.id)}
       unterschied={o.unterschied.get(m.id)}
       namen={teilNamen(m, p.reihenName, o.istHauptstaffel(m), o.staffelLabel.get(m.id))}
-      angaben={angabenZeile(m, offen, p.t)}
+      angaben={angabenZeile(m, offen, p.t, p.titleById?.get(m.id)?.runtimeMin)}
       onWaehlen={p.wechsleZu}
     />
   )
 }
 
 /** Der Inhalt der Reihen-Karte:Suche, Schalter und die Gruppen mit ihren Teilen. */
-export function reihenInhalt({ reihenTeile, t, reihenName, title, favorites, wechsleZu, reihenSchluessel, reiheSuche, setReiheSuche, ohne = new Set() }: ReihenListeProps) {
+export function reihenInhalt({ reihenTeile, t, reihenName, title, favorites, wechsleZu, reihenSchluessel, reiheSuche, setReiheSuche, titleById, ohne = new Set() }: ReihenListeProps) {
   const o = reihenOrdnung(reihenTeile, reihenName, t, ohne)
   const { gruppen } = o
-  const karte = (m: FranchiseMember) => reihenKarte(m, o, { t, reihenName, title, favorites, wechsleZu })
+  const karte = (m: FranchiseMember) => reihenKarte(m, o, { t, reihenName, title, favorites, wechsleZu, titleById })
 
   const lang = reihenTeile.length >= 15
   const suchText = reiheSuche.reihe === reihenSchluessel ? reiheSuche.text.trim() : ''

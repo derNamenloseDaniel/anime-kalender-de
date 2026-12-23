@@ -35,7 +35,8 @@ mkdirSync(join(haupt, 'tools'))
 copyFileSync(join(tools, 'erneut-melden.mjs'), join(haupt, 'tools', 'erneut-melden.mjs'))
 copyFileSync(join(tools, 'erneut-melden-worktree.mjs'), join(haupt, 'tools', 'erneut-melden-worktree.mjs'))
 copyFileSync(join(tools, 'erneut-melden-vollauf.mjs'), join(haupt, 'tools', 'erneut-melden-vollauf.mjs'))
-datei('tools/verdacht.mjs', 'export const verdachtsfaelle = () => []\n')
+/* `AK_VERDACHT`: eine offene Wiedervorlage bei Prime (für `--pruefen`). */
+datei('tools/verdacht.mjs', "export const verdachtsfaelle = (_w, p) => (process.env.AK_VERDACHT && p === 'primevideo' ? [[Number(process.env.AK_VERDACHT), { wiedervorlage: 'x' }]] : [])\n")
 /* Der Netflix-Erzeuger übernimmt die YAML in die Liste; `AK_LEER` lässt ihn nichts eintragen (Weg „FEHL“). */
 datei('tools/extension-offene-liste.mjs', `import { readFileSync, writeFileSync } from 'node:fs'\nwriteFileSync('extension/offene-netflix.js', process.env.AK_LEER ? '' : 'liste ' + readFileSync('data/erneut-melden.yaml', 'utf8'))\n`)
 datei('tools/extension-offene-amazon.mjs', '')
@@ -47,11 +48,14 @@ datei('tools/pr-einreichen.sh', '#!/usr/bin/env bash\nexec node tools/pr-attrapp
 datei('package.json', JSON.stringify({ name: 'kulisse', private: true, scripts: { 'check:vor-commit': 'node tools/vor-commit-attrappe.mjs' } }))
 datei('public/data/titles.json', JSON.stringify([{ id: 900001, titleDe: 'Testtitel', streams: [{ platform: 'netflix', url: 'https://www.netflix.com/title/900001' }] }]))
 datei('public/data/cartoons.json', JSON.stringify([{ id: -900002, titleEn: 'Testcartoon', streams: [{ platform: 'netflix', url: 'https://www.netflix.com/title/900002' }] }]))
-datei('public/data/pruefstand.json', JSON.stringify({ anbieter: [{ plattform: 'netflix', ziele: [{ url: 'https://www.netflix.com/title/900001' }, { url: 'https://www.netflix.com/title/900002' }] }] }))
+datei('public/data/pruefstand.json', JSON.stringify({ anbieter: [{ plattform: 'netflix', ziele: [{ url: 'https://www.netflix.com/title/900001' }, { url: 'https://www.netflix.com/title/900002' }] }, { plattform: 'primevideo', ziele: [{ url: 'https://watch.amazon.de/detail?gti=eins' }] }] }))
+const primeTermin = (titleId, seite, platform = 'primevideo') => ({ titleId, platform, platformUrl: `https://watch.amazon.de/detail?gti=${seite}` })
+datei('public/data/releases.json', JSON.stringify([primeTermin(900003, 'eins'), primeTermin(900001, 'zwei'), primeTermin(900001, 'eins', 'joyn'), primeTermin(900004, 'eins')]))
 datei('public/data/pruefliste-stand.json', '{}')
 datei('data/erneut-melden.yaml', '[]\n')
 datei('data/dub-confirmed.yaml', '[]\n')
-for (const d of ['offene-netflix.js', 'offene-amazon.js', 'offene-amazon-stand.js', 'offene-disney.js']) datei(`extension/${d}`, '')
+for (const d of ['offene-netflix.js', 'offene-amazon-stand.js', 'offene-disney.js']) datei(`extension/${d}`, '')
+datei('extension/offene-amazon.js', '900001 900003')
 datei('.gitignore', 'node_modules\n')
 git(haupt, 'add', '-A')
 git(haupt, ...persoenlich, 'commit', '-q', '-m', 'kulisse')
@@ -114,6 +118,14 @@ try {
   assert.match(fremd.stderr, /keine Kennung im Bestand/, 'unbekannte Kennung: abgelehnt')
   assert.ok(!existsSync(join(sonde, 'pr.txt')), 'unbekannte Kennung: kein PR')
   aufgeraeumt('unbekannte Kennung')
+
+  /* 1d. --pruefen: Eine Wiedervorlage ohne Weg am Titel gilt mit der Seite ihres Termins als nachgezogen, nie mit der eines anderen Titels oder Anbieters. */
+  const pruefen = (id) => lauf(['--pruefen'], { AK_VERDACHT: String(id) })
+  assert.equal(pruefen(900003).status, 0, 'Seite nur am Termin, im Prüfstand: nachgezogen')
+  assert.equal(pruefen(900001).status, 1, 'Seite am Termin fehlt im Prüfstand (der Joyn-Termin zählt nicht)')
+  assert.match(pruefen(900001).stdout, /fehlt in: public\/data\/pruefstand\.json$/m)
+  assert.match(pruefen(900004).stdout, /fehlt in: extension\/offene-amazon\.js$/m, 'nicht auf der Liste')
+  assert.match(pruefen(900005).stdout, /offene-amazon\.js, public\/data\/pruefstand\.json$/m, 'ohne Weg und ohne Termin fehlt beides')
 
   /* 1c. Vollauf Rohdaten: ohne `--scharf` Trockenlauf (kein Arbeitsbaum, kein PR), mit `--scharf` ein PR mit Zahlen im Titel. */
   const trocken = lauf(['--vollauf'])

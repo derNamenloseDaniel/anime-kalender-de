@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { istAusgeblieben } from '@shared/termin-zustand.ts'
+import { istAusgeblieben, zaehltAlsDa } from '@shared/termin-zustand.ts'
+import { berlinToUtc } from '@shared/time.ts'
 import type { GesehenStand } from './gesehen-vereinigen.ts'
 import { speicherLesen, speicherSchreiben } from './speicher.ts'
 
@@ -84,6 +85,9 @@ export type Termin = {
   staffelVersatz?: number
   /** Vermerk des Laufs, dass der Termin ausblieb (`istAusgeblieben`). */
   verpasst?: { erschienenAm?: string }
+  /** Nur angekündigt, keine Sichtung belegt die Folge (`terminZustand`: „fällig“). */
+  ohneSichtung?: boolean
+  verlaesslich?: boolean
 }
 
 /** Die Folge eines Termins in Staffelzählung: Crunchyroll-Folge 24 von Wistoria Staffel 2 ist Folge 12 (`staffelVersatz`, vom Bau gesetzt). */
@@ -118,7 +122,7 @@ export function neuesteErschienen(termine: Termin[], titelId: number, heute: str
   let max = 0
   for (const e of termineJeTitel(termine).get(titelId) ?? []) {
     const bis = gezaehlteFolgen(e)?.[1] ?? 0
-    if (bis > max && istErschienen(e, heute, jetzt)) max = bis
+    if (bis > max && zaehltSchon(e, heute, jetzt)) max = bis
   }
   return max
 }
@@ -155,7 +159,12 @@ export function gezaehlteFolgen(e: Termin): [von: number, bis: number] | undefin
   return folge ? [folge, folge] : undefined
 }
 
-/** Erschienen ist ein Termin ab seinem Tag in Berlin, mit Uhrzeit erst ab dieser; ohne Uhrzeit zählt der ganze Tag. */
-export function istErschienen(e: Pick<Termin, 'date' | 'time'>, heute: string, jetzt: string): boolean {
-  return e.date < heute || (e.date === heute && (!e.time || e.time <= jetzt))
+/**
+ * Zählt die Folge für „gesehen bis“, „N neu“ und „Verpasst?“? Nach derselben Regel wie Kasten und Pille (`zaehltAlsDa`): mit Uhrzeit ab dieser, ohne
+ * Uhrzeit erst, wenn der Tag vorbei ist (23:59; ein Katalogstart ab 00:00), ohne Sichtung nicht, solange sie fällig ist. Sonst stand im Panel
+ * „12 von 13 Folgen erschienen“ neben „Verpasst? 13 von 13“ (The Ramparts of Ice, 24.12.2026).
+ */
+export function zaehltSchon(e: Pick<Termin, 'date' | 'time' | 'ohneSichtung' | 'verlaesslich' | 'platform' | 'releaseType'>, heute: string, jetzt: string): boolean {
+  /* Vergangene Tage mit Sichtung ohne Umrechnung: Die Frage läuft über jeden Termin eines Favoriten. */
+  return e.date < heute && !e.ohneSichtung ? true : zaehltAlsDa(e, berlinToUtc(heute, jetzt))
 }

@@ -28,3 +28,6 @@ Teile von `docs/wissen/betrieb.md` in der Reihenfolge der Quelle (ungefähr alt 
 - [`check:logic` auf die Hälfte: was je Lauf statt je Prozess entsteht (22.12.2026)](check-logic-tempo-22-12-2026.md)
 - [Zug-Konflikt in Bau-Dateien: main gewinnt an allen drei Stellen (23.12.2026)](zug-konflikt-in-bau-dateien-main-gewinnt-23-12-2026.md)
 - [Vorprüfung ruft die Wächter der Kette, die am Diff nicht auffallen (23.12.2026)](vorpruefung-waechter-vor-dem-push-23-12-2026.md)
+- [Aussehen-Jobs: ein Bau für alle Teile, kurze Teile in einem Job (23.12.2026)](aussehen-jobs-ein-bau-23-12-2026.md)
+- [Zug-Tor: „Frist reicht nicht“ war meist eine Hängepartie (23.12.2026)](zug-tor-frist-und-node-24-23-12-2026.md)
+- [Langsamer Paketspiegel riss Prüfungen in die Zeitgrenze (23.12.2026)](apt-frist-23-12-2026.md)

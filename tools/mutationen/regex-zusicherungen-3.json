@@ -7,7 +7,7 @@
   { "name": "hand-gesehen: Wege ignoriert", "datei": "pipeline/lib/hand-gesehen.ts", "suche": "for (const v of verweise)", "ersetze": "for (const v of [] as typeof verweise)", "tests": ["npx tsx pipeline/check-hand-gesehen.ts"] },
   { "name": "kanal-namen: Klammerzusatz bleibt", "datei": "pipeline/lib/kanal-namen.ts", "suche": "a.replace(/\\s*\\(.*?\\)\\s*/g, '').trim()", "ersetze": "a.trim()", "tests": ["npx tsx pipeline/check-kanal-namen.ts"] },
   { "name": "kanal-namen: de am Ende bleibt", "datei": "pipeline/lib/kanal-namen.ts", "suche": ".replace(/de$/, '')", "ersetze": "", "tests": ["npx tsx pipeline/check-kanal-namen.ts"] },
-  { "name": "kanal-namen: prime zaehlt", "datei": "pipeline/lib/kanal-namen.ts", "suche": " && a !== 'prime'", "ersetze": "", "tests": ["npx tsx pipeline/check-kanal-namen.ts"] },
+  { "name": "kanal-namen: prime zaehlt", "datei": "pipeline/lib/kanal-namen.ts", "suche": ".filter((a) => a !== 'prime')", "ersetze": "", "tests": ["npx tsx pipeline/check-kanal-namen.ts"] },
   { "name": "kanal-namen: keine angabe zaehlt", "datei": "pipeline/lib/kanal-namen.ts", "suche": " && a !== 'keine angabe'", "ersetze": "", "tests": ["npx tsx pipeline/check-kanal-namen.ts"] },
   { "name": "kanal-namen: Leerer Name bleibt", "datei": "pipeline/lib/kanal-namen.ts", "suche": ".filter((a) => a && ", "ersetze": ".filter((a) => true && ", "tests": ["npx tsx pipeline/check-kanal-namen.ts"] },
   { "name": "kanal-namen: zugang= beendet die Liste nicht", "datei": "pipeline/lib/kanal-namen.ts", "suche": "(?:, zugang=|", "ersetze": "(?:, zugangX=|", "tests": ["npx tsx pipeline/check-kanal-namen.ts"] },

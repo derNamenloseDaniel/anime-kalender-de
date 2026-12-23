@@ -121,23 +121,28 @@ pruefe('Panel: ein Titel ohne Wege bleibt ohne Kopf-Aussage', (await panel(titel
 
 /* Anbieter ohne eigene Webseite (Aniverse) als Kanal der Prime-Pille (Daniel, 20.12.2026, Gunslinger Girl Il Teatrino 3231). */
 console.log('\nKanäle der Prime-Pille:')
-const { kanalTitel, kanalUnten, kanalZeileAnhaengen } = await import('../web/src/components/detail/kanal-zeile.ts')
+const { kanaeleVon, zugangTitel } = await import('../web/src/components/detail/kanal-zeile.ts')
 const T = translate as (k: string, v?: Record<string, string | number>) => string
 const primeMitKanal = verweis({ platform: 'primevideo', url: 'https://www.amazon.de/gp/video/detail/B0C8WS43WW', dub: true, kanaele: ['Aniverse', 'ADN'] })
-pruefe('Unterzeile nennt alle Kanäle in einer Zeile', kanalUnten(primeMitKanal, T) === 'auch per Kanal: Aniverse · ADN', kanalUnten(primeMitKanal, T))
-pruefe('ohne Kanäle keine Zeile', kanalUnten(verweis({ platform: 'primevideo' }), T) === undefined)
-pruefe('nur die Prime-Pille trägt die Zeile', kanalUnten({ ...primeMitKanal, platform: 'adn' }, T) === undefined && kanalTitel({ ...primeMitKanal, platform: 'adn' }, T).length === 0)
+const gleich = (a: unknown, b: unknown): boolean => JSON.stringify(a) === JSON.stringify(b)
+pruefe('Kanäle je einmal und in der Schreibweise des Anbieters', gleich(kanaeleVon({ id: 'primevideo', kanal: 'aniverse', kanaele: ['Aniverse', 'ADN', 'Mubi'] }), ['Aniverse', 'ADN', 'Mubi']), kanaeleVon({ id: 'primevideo', kanal: 'aniverse', kanaele: ['Aniverse', 'ADN', 'Mubi'] }))
+pruefe('ohne Kanäle leer', gleich(kanaeleVon({ id: 'primevideo' }), []) && gleich(kanaeleVon(undefined), []))
+pruefe('nur Prime bekommt den Hinweis', gleich(zugangTitel({ id: 'adn', kanal: 'Aniverse' }, T), []) && gleich(zugangTitel(undefined, T), []))
 pruefe(
   'Tooltip: Aniverse (keine eigene Seite) eigenes Abo über Amazon; ADN (eigene Seite) nicht das ADN-Abo',
-  JSON.stringify(kanalTitel(primeMitKanal, T)) === JSON.stringify(['Kanal Aniverse: eigenes Abo über Amazon.', 'Kanal ADN: eigenes Abo über Amazon, nicht das ADN-Abo.']),
-  kanalTitel(primeMitKanal, T),
+  gleich(zugangTitel({ id: 'primevideo', kanaele: ['Aniverse', 'ADN'] }, T), ['Kanal Aniverse: eigenes Abo über Amazon.', 'Kanal ADN: eigenes Abo über Amazon, nicht das ADN-Abo.']),
+  zugangTitel({ id: 'primevideo', kanaele: ['Aniverse', 'ADN'] }, T),
 )
-const abzeichen = h('span', null, 'Fg. 24 ab 12.12.')
-pruefe('Zweite Zeile: Text bekommt die Kanalzeile angehängt', kanalZeileAnhaengen('Fg. 1–12', 'auch per Kanal: Aniverse') === 'Fg. 1–12 · auch per Kanal: Aniverse')
-pruefe('Zweite Zeile: ohne Kanalzeile bleibt sie unverändert, auch ein Element (Abzeichen)', kanalZeileAnhaengen(abzeichen, undefined) === abzeichen && kanalZeileAnhaengen(undefined, undefined) === undefined)
-pruefe('Zweite Zeile: leer + Kanalzeile ergibt die Kanalzeile', kanalZeileAnhaengen(undefined, 'auch per Kanal: Aniverse') === 'auch per Kanal: Aniverse')
-const gemischt = kanalZeileAnhaengen(abzeichen, 'auch per Kanal: Aniverse') as { props: { children: unknown[] } }
-pruefe('Zweite Zeile: Element bleibt erhalten, Kanalzeile kommt dazu (nichts fällt still weg)', gemischt.props.children[0] === abzeichen && gemischt.props.children[2] === 'auch per Kanal: Aniverse')
+const { PrimeZugaenge } = await import('../web/src/components/detail/prime-zugaenge.tsx')
+const { renderToStaticMarkup } = await import('react-dom/server')
+const zeichen = (anbieter: object, mitKauf = false): string => renderToStaticMarkup(h(PrimeZugaenge, { anbieter, mitKauf } as never)).replace(/<[^>]+>/g, '|').replace(/\|+/g, '|')
+pruefe('Zeichen: „In Prime enthalten“ vor den Kanälen', zeichen({ id: 'primevideo', imPrimeAbo: true, kanaele: ['Aniverse', 'ADN'] }) === '|In Prime enthalten|Aniverse-Kanal|ADN-Kanal|', zeichen({ id: 'primevideo', imPrimeAbo: true, kanaele: ['Aniverse', 'ADN'] }))
+pruefe('Zeichen: ohne Beleg und Kanal keines, bei anderen Anbietern nie', zeichen({ id: 'primevideo' }) === '' && zeichen({ id: 'netflix', imPrimeAbo: true, kanal: 'Aniverse' }) === '')
+pruefe('Zeichen: Kauf nur auf Wunsch', zeichen({ id: 'primevideo', kauf: true }) === '' && zeichen({ id: 'primevideo', kauf: true }, true) === '|Kauf / Leihe|', zeichen({ id: 'primevideo', kauf: true }, true))
+/* DRAMAtical Murder: Aniverse und Crunchyroll sind Bezugswege derselben Seite; der Aniverse-Termin stand als dritter Knopf daneben. */
+const bezug = (shop: string) => ({ name: `Amazon Prime (${shop})`, url: 'https://watch.amazon.de/detail?gti=amzn1.dv.gti.fff5a93d-9b0c-4d3f-9d20-f5f3eda5fd30', kind: 'stream', zugang: 'abo' }) as never
+pruefe('Aniverse-Termin entfällt neben gebündelten Bezugswegen', sichtbareTermine([termin({ kanal: 'Aniverse', sprache: 'offen' })], wege(titel([], [bezug('Aniverse'), bezug('Crunchyroll')]))).length === 0)
+pruefe('ein Termin eines anderen Kanals bleibt daneben', sichtbareTermine([termin({ kanal: 'Aniverse', sprache: 'offen' })], wege(titel([], [bezug('Mubi'), bezug('Crunchyroll')]))).length === 1)
 const aniverseTermin = termin({ kanal: 'Aniverse', sprache: 'offen' })
 pruefe('Aniverse-Termin entfällt, wo die Prime-Pille den Kanal führt', sichtbareTermine([aniverseTermin], wege(titel([primeMitKanal], []))).length === 0)
 pruefe('Aniverse-Termin bleibt, wo kein Weg den Kanal führt', sichtbareTermine([aniverseTermin], wege(titel([verweis({ platform: 'primevideo', url: 'https://www.amazon.de/gp/video/detail/B0C8WS43WW', dub: true })], []))).length === 1)

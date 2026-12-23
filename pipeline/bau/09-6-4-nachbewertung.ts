@@ -9,6 +9,7 @@ import { vorDemStart } from '../lib/crunchyroll-vollstaendig.ts'
 import { beurteileAdnVerweis, type AdnArchiv } from '../lib/adn-sprachen.ts'
 import { type EntfernterVerweis } from './grundlagen.ts'
 import { namensverzeichnis, nurFremdeBloecke, type Namensverzeichnis } from '../lib/cr-fremde-serie.ts'
+import { blockNamenJeFolge, folgeAusAndererStaffel } from '../lib/cr-folge-staffel.ts'
 
 type Stream = Title['streams'][number]
 type BelegFuer = (titleId: number, plattform: PlatformId, url?: string, anzahlWege?: number) => DubCheck | undefined
@@ -38,7 +39,7 @@ function wendeHandbelegAn(title: Title, stream: Stream, belegFuer: BelegFuer): b
   return true
 }
 
-function beurteileCrunchyrollWeg(title: Title, stream: Stream, crOffeneBefunde: Record<string, OffenerBefund>, crSerienJeKennung: Map<string, CrSerie[]>, crNachUrl: Map<string, CrSerie>, namen: Namensverzeichnis): void {
+function beurteileCrunchyrollWeg(title: Title, stream: Stream, crOffeneBefunde: Record<string, OffenerBefund>, crSerienJeKennung: Map<string, CrSerie[]>, crNachUrl: Map<string, CrSerie>, namen: Namensverzeichnis, folgenBloecke: ReadonlyMap<string, ReadonlySet<string>>): void {
   /**
    * **Auch `crunchyroll-offene.json` gehört hierher — sonst bleibt das
    * Urteil im Bestand liegen.**
@@ -58,7 +59,7 @@ function beurteileCrunchyrollWeg(title: Title, stream: Stream, crOffeneBefunde: 
    * Deutsch“ vom 21.12.2026 gab der angekündigten Staffel 3 von Mashle das Deutsch von Staffel 1 und 2, der Bau brach ab.
    */
   const ausOffenen = crOffeneBefunde[stream.url]
-  if (typeof ausOffenen?.dub === 'boolean' && !vorDemStart(title, ausOffenen.geprueftAm) && !neinUeberholtMitLog(ausOffenen, crSerienJeKennung, title)) {
+  if (typeof ausOffenen?.dub === 'boolean' && !folgeAusAndererStaffel(stream.url, title, folgenBloecke) && !vorDemStart(title, ausOffenen.geprueftAm) && !neinUeberholtMitLog(ausOffenen, crSerienJeKennung, title)) {
     stream.dub = ausOffenen.dub
     return
   }
@@ -96,7 +97,7 @@ function beurteileAdnWeg(title: Title, stream: Stream, adnArchiv: AdnArchiv, adn
   if (befund.dub !== undefined) stream.dub = befund.dub
 }
 
-export function beurteileFrischeWege({ title, belegFuer, crOffeneBefunde, crSerienJeKennung, crNachUrl, adnArchiv, adnStreamSchaerfen, namen = new Map() }: {
+export function beurteileFrischeWege({ title, belegFuer, crOffeneBefunde, crSerienJeKennung, crNachUrl, adnArchiv, adnStreamSchaerfen, namen = new Map(), folgenBloecke = new Map() }: {
   title: Title
   belegFuer: BelegFuer
   crOffeneBefunde: Record<string, OffenerBefund>
@@ -106,11 +107,12 @@ export function beurteileFrischeWege({ title, belegFuer, crOffeneBefunde, crSeri
   adnStreamSchaerfen: AdnSchaerfen
   /** Alle Titel nach Namen; ohne Angabe gilt kein Block als fremd. */
   namen?: Namensverzeichnis
+  folgenBloecke?: ReadonlyMap<string, ReadonlySet<string>>
 }) {
   for (const stream of title.streams) {
     if (stream.dub !== undefined) continue
     if (wendeHandbelegAn(title, stream, belegFuer)) continue
-    if (stream.platform === 'crunchyroll') beurteileCrunchyrollWeg(title, stream, crOffeneBefunde, crSerienJeKennung, crNachUrl, namen)
+    if (stream.platform === 'crunchyroll') beurteileCrunchyrollWeg(title, stream, crOffeneBefunde, crSerienJeKennung, crNachUrl, namen, folgenBloecke)
     else if (stream.platform === 'adn' && adnArchiv.serien.size) beurteileAdnWeg(title, stream, adnArchiv, adnStreamSchaerfen)
   }
 }
@@ -144,8 +146,9 @@ export function bewerteErgaenzteWegeNach({ crDub, titles, belegFuer, crOffeneBef
   let nachNein = 0
   const regionGesperrt = regionGesperrteWege(ladeHandbelege())
   const namen = namensverzeichnis(titles.values())
+  const folgenBloecke = blockNamenJeFolge(crDub.serien)
   for (const title of titles.values()) {
-    beurteileFrischeWege({ title, belegFuer, crOffeneBefunde, crSerienJeKennung, crNachUrl, adnArchiv, adnStreamSchaerfen, namen })
+    beurteileFrischeWege({ title, belegFuer, crOffeneBefunde, crSerienJeKennung, crNachUrl, adnArchiv, adnStreamSchaerfen, namen, folgenBloecke })
     /*
       **Ein Nein entfernt den Verweis — auch hier unten.**
 

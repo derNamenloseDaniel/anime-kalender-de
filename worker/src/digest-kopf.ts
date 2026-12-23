@@ -140,6 +140,6 @@ export function digestFuss(rhythmus: { name: string; wann: string; andere: strin
           und dabei sein Abo beendet, ohne es zu wollen. -->
      <a href="${unsubUrl}" style="color:#7dd3fc;">Newsletter abbestellen</a> ·
      <a href="${siteUrl}#/datenschutz" style="color:#7dd3fc;">Datenschutz</a>${
-       options.syncUrl ? `<br><a href="${options.syncUrl}" style="color:#7dd3fc;">Dieses Gerät mit dem Newsletter verbinden</a>` : ''
+       `<br><a href="${siteUrl}#/newsletter" style="color:#7dd3fc;">Gerät mit dem Newsletter verbinden</a>`
      }`
 }

@@ -9,6 +9,7 @@ import { join } from 'node:path'
 import { EMPTY_FILTERS, releaseMatches } from '../web/src/lib/filters.ts'
 import { anbieterStand, entferneWiderlegte, kennzeichneGemeldet, type StandBeleg } from '../shared/anbieter-stand.ts'
 import { eventDescription, eventSummary } from '../shared/ics.ts'
+import { badge } from '../worker/src/mail-abschnitte.ts'
 import { expandEvents } from '../shared/logic.ts'
 import type { Release, ReleaseEvent, StreamLink, Title } from '../shared/types.ts'
 import { gemeldetOhnePruefung } from '../tools/daten-detektiv/regeln-termine.ts'
@@ -147,6 +148,8 @@ const ev = events[0]!
 assert.match(eventSummary(ev), /\(laut Anime2You\)$/)
 assert.match(eventDescription(ev), /Laut Anime2You, vom Anbieter noch nicht bestätigt\./)
 assert.match(eventSummary({ ...ev, sprache: 'offen' }), /\(Synchro offen, laut Anime2You\)$/)
+assert.match(badge(ev), />laut Anime2You<\/span>/)
+assert.doesNotMatch(badge({ ...ev, gemeldet: undefined }), /Anime2You/)
 assert.doesNotMatch(eventSummary({ ...ev, gemeldet: undefined }) + eventDescription({ ...ev, gemeldet: undefined }), /Anime2You/)
 assert.equal(expandEvents(gemeldet)[0]!.gemeldet, undefined)
 assert.equal(expandEvents(release({ gemeldet: 'Anime2You' }))[0]!.gemeldet, 'Anime2You')

@@ -15,6 +15,8 @@ export interface PrimeMessung {
   dub?: boolean
   kanalMessung?: string
   checkedAt?: string
+  available?: boolean
+  note?: string
 }
 
 export const UNGEMESSEN_TAGE: number

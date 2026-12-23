@@ -1,6 +1,7 @@
 [
   {"name":"Kontrolle (unmutiert)","aenderungen":[],"tests":["npx tsx pipeline/check-faellige-termine.ts"]},
-  {"name":"prime-faellig.mjs:27 Messung bei jedem Anbieter zählt","datei":"tools/prime-faellig.mjs","zeile":27,"suche":"if (b.platform !== 'primevideo') continue","ersetze":"if (!b.platform) continue","tests":["npx tsx pipeline/check-faellige-termine.ts"]},
+  {"name":"prime-faellig.mjs:28 Messung bei jedem Anbieter zählt","datei":"tools/prime-faellig.mjs","zeile":28,"suche":"if (b.platform !== 'primevideo' || ","ersetze":"if (","tests":["npx tsx pipeline/check-faellige-termine.ts"]},
+  {"name":"prime-faellig.mjs:28 Adresszeile zählt als Messung","datei":"tools/prime-faellig.mjs","zeile":28,"suche":" || !sagtEtwasZumTon(b)) continue","ersetze":") continue","tests":["npx tsx pipeline/check-faellige-termine.ts"]},
   {"name":"prime-faellig.mjs:30 älteste Messung gilt","datei":"tools/prime-faellig.mjs","zeile":30,"suche":"if (am > m.zuletzt) m.zuletzt = am","ersetze":"if (!m.zuletzt || am < m.zuletzt) m.zuletzt = am","tests":["npx tsx pipeline/check-faellige-termine.ts"]},
   {"name":"prime-faellig.mjs:30 letzte Zeile gilt","datei":"tools/prime-faellig.mjs","zeile":30,"suche":"if (am > m.zuletzt) m.zuletzt = am","ersetze":"m.zuletzt = am","tests":["npx tsx pipeline/check-faellige-termine.ts"]},
   {"name":"prime-faellig.mjs:31 Ja am Kanal zählt nicht","datei":"tools/prime-faellig.mjs","zeile":31,"suche":"b.dub === true || b.kanalMessung === 'ja'","ersetze":"b.dub === true","tests":["npx tsx pipeline/check-faellige-termine.ts"]},

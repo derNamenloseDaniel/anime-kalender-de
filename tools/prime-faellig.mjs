@@ -11,6 +11,7 @@
  */
 import { faelligeTermine } from '../pipeline/lib/faellige-termine.ts'
 import { addDays } from '../shared/time.ts'
+import { sagtEtwasZumTon } from './pruefliste-termin-ohne-weg.mjs'
 
 /** So weit zurück kommt ein nie gemessener Prime-Start auf die Liste. */
 export const UNGEMESSEN_TAGE = 120
@@ -24,7 +25,7 @@ export const primeKennung = (url) =>
 function messungenJeTitel(belege) {
   const jeTitel = new Map()
   for (const b of belege) {
-    if (b.platform !== 'primevideo') continue
+    if (b.platform !== 'primevideo' || !sagtEtwasZumTon(b)) continue
     const m = jeTitel.get(b.anilistId) ?? { zuletzt: '', ja: false }
     const am = String(b.checkedAt ?? '')
     if (am > m.zuletzt) m.zuletzt = am

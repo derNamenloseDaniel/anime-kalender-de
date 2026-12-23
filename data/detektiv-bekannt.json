@@ -488,5 +488,67 @@
    "geprueft": "2026-12-03",
    "ablauf": "2027-03-03"
   }
+ },
+ "DD-35": {
+  "1341": {
+   "grund": "nicht belegt: aniSearch 3255 führt Deutsch als „Geplant“ (anisearch-dubs.json: p), Block „Zukünftig“, Datum „?“, Publisher Fehse Benfeghoul GbR (anisearch.json, Abruf 30.11.2026); Disc-Artikel 68686 nennt Englisch und Japanisch, 118900 keine Tonspur",
+   "geprueft": "2026-12-22",
+   "ablauf": "2027-03-22"
+  },
+  "1343": {
+   "grund": "nicht belegt: aniSearch 1208 führt Deutsch als „Geplant“ (anisearch-dubs.json: p), Block „Zukünftig“, Datum „?“, Publisher Fehse Benfeghoul GbR (anisearch.json, Abruf 30.11.2026); Disc-Artikel 68686 nennt Englisch und Japanisch, 118900 keine Tonspur",
+   "geprueft": "2026-12-22",
+   "ablauf": "2027-03-22"
+  },
+  "1629": {
+   "grund": "nicht belegt: aniSearch 289 führt Deutsch als „Geplant“ (anisearch-dubs.json: p), Block „Zukünftig“, Datum „?“, Publisher Fehse Benfeghoul GbR (anisearch.json, Abruf 30.11.2026); keine deutschen Sprecher",
+   "geprueft": "2026-12-22",
+   "ablauf": "2027-03-22"
+  },
+  "10947": {
+   "grund": "nicht belegt: „Synchronisiert“ (d) gehört zu aniSearch 4405 (26 Folgen), geteilt mit AniList 1335; deutsche Discs führen 4405 als Bonus mit 26 Folgen, nicht diesen Einzelfilm; 0 deutsche Sprecher",
+   "geprueft": "2026-12-22",
+   "ablauf": "2027-03-22"
+  },
+  "13709": {
+   "grund": "nicht belegt: „Synchronisiert“ (d) und 16 deutsche Sprecher gehören zu aniSearch 1119, geteilt mit der Serie AniList 1292 (5 Folgen); deutsche Discs führen 1119 als TV-Serie, nicht den Film",
+   "geprueft": "2026-12-22",
+   "ablauf": "2027-03-22"
+  },
+  "99643": {
+   "grund": "nicht belegt: keine aniSearch-Kennung; der geprüfte YouTube-Weg ist ohne Deutsch (dub-confirmed.yaml, 23.08.2026)",
+   "geprueft": "2026-12-22",
+   "ablauf": "2027-03-22"
+  },
+  "99717": {
+   "grund": "nicht belegt: aniSearch 3421 nennt nur einen japanischen Block (anisearch.json), keine Dub-Marke, keine deutschen Sprecher",
+   "geprueft": "2026-12-22",
+   "ablauf": "2027-03-22"
+  },
+  "102651": {
+   "grund": "nicht belegt: aniSearch 13519 nennt nur einen japanischen Block (anisearch.json), keine Dub-Marke, keine deutschen Sprecher",
+   "geprueft": "2026-12-22",
+   "ablauf": "2027-03-22"
+  },
+  "120892": {
+   "grund": "nicht belegt: „Abgebrochen“ (c) gehört zu aniSearch 12629 (3 Filme), geteilt mit AniList 99470 (nur Teil auf Deutsch); DVD-Artikel 84271 (Deutsch, Japanisch) sagt nicht, ob „Stargazer“ dabei ist",
+   "geprueft": "2026-12-22",
+   "ablauf": "2027-03-22"
+  },
+  "145850": {
+   "grund": "nicht belegt: aniSearch 14179 nennt nur einen japanischen Block (anisearch.json), keine Dub-Marke, keine deutschen Sprecher; der geprüfte YouTube-Weg ist ohne Deutsch (dub-confirmed.yaml, 23.08.2026)",
+   "geprueft": "2026-12-22",
+   "ablauf": "2027-03-22"
+  },
+  "154147": {
+   "grund": "nicht belegt: aniSearch 9732 nennt nur einen japanischen Block (anisearch.json), keine Dub-Marke, keine deutschen Sprecher",
+   "geprueft": "2026-12-22",
+   "ablauf": "2027-03-22"
+  },
+  "185515": {
+   "grund": "nicht belegt: aniSearch 19938 (Staffel 2) nur japanisch, „Zukünftig“; Crunchyroll-Katalog DE nur ja-JP (dub-confirmed.yaml, 13.10.2026)",
+   "geprueft": "2026-12-22",
+   "ablauf": "2027-03-22"
+  }
  }
 }

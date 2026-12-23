@@ -4,6 +4,7 @@ import { verlagIstAnbieter } from '../../shared/verlag-anbieter.ts'
 import { istSichererTermin } from '../bau/11-7-wege-aus-terminen.ts'
 import { ANISEARCH_ID_BASIS } from '../bau/anisearch-titel.ts'
 import { fehlendes } from '../bau/luecken-titel.ts'
+import { alleFolgenGeliefert } from './alle-folgen-geliefert.ts'
 import { zaehleErstausgabeOhneWeg } from './erstausgabe-ohne-weg.ts'
 import { folgenzahlAusnahme, type FranchiseTeil } from './folgenzahl-erklaerung.ts'
 import { herkunftFremderTitel } from './herkunft-fremder-titel.ts'
@@ -174,7 +175,8 @@ const belegtesNein = (t: Title, k: Kontext): string | undefined =>
 
 function terminFehltLaufend(t: Title, k: Kontext): boolean {
   if (!(t.format === 'TV' || t.format === 'ONA') || !t.streams?.some((s) => s.dub === true)) return false
-  return (!t.jpEnd || t.jpEnd >= k.heute) && !k.kuenftig.has(t.id)
+  /* Japans Ende sagt nichts über die deutschen Folgen: Sind alle geliefert, fehlt kein Termin (189123 vor `jpEnd`, 212888 ohne `jpEnd`, 209872 am Endtag). */
+  return (!t.jpEnd || t.jpEnd >= k.heute) && !k.kuenftig.has(t.id) && !alleFolgenGeliefert(t.episodes, k.releases.get(t.id) ?? [], k.heute)
 }
 
 /** Nur Sichtungen schreiben nichts fort (`expandEvents`); nur wöchentliche Releases zählen, ein alter Batch (Disney+) erklärt keinen künftigen Termin. */

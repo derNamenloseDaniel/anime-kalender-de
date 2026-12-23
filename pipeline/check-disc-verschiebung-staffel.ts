@@ -6,7 +6,7 @@
  */
 import type { Release, Title } from '../shared/types.ts'
 import { verschiebungenAnwenden } from './lib/disc-verschiebungen.ts'
-import { reihenIndex, staffelKette } from './lib/disc-verschiebungen-staffel.ts'
+import { reihenIndex, staffelKette, teilKette } from './lib/disc-verschiebungen-staffel.ts'
 
 let fehler = 0
 function pruefe(name: string, bedingung: boolean, gefunden?: unknown): void {
@@ -116,6 +116,43 @@ const artikel = [
   pruefe('Reihe mit nur einer Staffel: keine Zuordnung über die Nummer', tag(r1, 0) === '2026-10-02', tag(r1, 0))
 }
 
+/* Durchgezählte Bände (22.12.2026): Anime2You nennt „Sakamoto Days – Vol. 3", unser Eintrag heißt nach seinem Teil „Sakamoto Days: Teil 2 – Vol. 3" (Artikel 1068595 und 1087082). */
+{
+  const zeile = (titelZeile: string, alt: string, neu: string) => ({ titel: titelZeile, alt, neu })
+  const zwei = [
+    { articleUrl: 'https://a2y/1', publishedAt: '2026-11-06', verschiebungen: [zeile('Sakamoto Days – Vol. 3 (Limited Edition)', '2027-01-15', '2027-01-29'), zeile('Sakamoto Days – Vol. 4 (Limited Edition)', '2027-02-19', '2027-03-05')] },
+    { articleUrl: 'https://a2y/2', publishedAt: '2026-12-19', verschiebungen: [zeile('Sakamoto Days – Vol. 3 (Limited Edition)', '2027-01-29', '2027-02-12'), zeile('Sakamoto Days – Vol. 4 (Limited Edition)', '2027-03-05', '2027-03-12'), zeile('Beispiel – Box 2', '2027-01-29', '2027-02-12')] },
+  ]
+  const nach = (rs: Release[]): (string | undefined)[] => {
+    verschiebungenAnwenden(rs, zwei, '2026-12-22', new Map())
+    return rs.map((r) => r.schedule.firstEpisodeDate)
+  }
+  const baende = [disc('Sakamoto Days – Vol. 1', 1, '2026-12-18'), disc('Sakamoto Days: Teil 2 – Vol. 3', 2, '2027-01-29'), disc('Sakamoto Days: Teil 2 – Vol. 4', 2, '2027-03-05')]
+  const tage = nach(baende)
+  pruefe('Teil 2, Vol. 3 und Vol. 4 folgen der Zeile ohne Teil: 12.02. und 12.03.', tage.join() === '2026-12-18,2027-02-12,2027-03-12', tage)
+  pruefe('… mit dem jüngsten Artikel als aktuellem Beleg', baende[1]!.quellen?.find((q) => q.url === 'https://a2y/2')?.stand === 'aktuell', baende[1]!.quellen)
+  const weitere = nach([disc('Beispiel Part 2 – Box 2', 3, '2027-01-29'), disc('Beispiel Cour 2 – Box 2', 4, '2027-01-29')])
+  pruefe('„Part" und „Cour" und eine Box zählen ebenso', weitere.join() === '2027-02-12,2027-02-12', weitere)
+  const vergeben = nach([disc('Sakamoto Days – Vol. 3', 1, '2026-10-02'), disc('Sakamoto Days: Teil 2 – Vol. 3', 2, '2027-01-29')])
+  pruefe('Führen wir den Band unter dem Namen der Zeile, gehört sie ihm; der gleiche Band eines Teils bleibt', vergeben.join() === '2026-10-02,2027-01-29', vergeben)
+  const tvGleich = nach([{ ...disc('Sakamoto Days – Vol. 3', 1, '2026-10-02'), releaseType: 'weekly' } as Release, disc('Sakamoto Days: Teil 2 – Vol. 3', 2, '2027-01-29')])
+  pruefe('… nur eine Disc kann den Namen belegen', tvGleich[1] === '2027-02-12', tvGleich)
+  const fremderTag = nach([disc('Sakamoto Days: Teil 2 – Vol. 3', 2, '2027-01-22')])
+  pruefe('Ein Tag außerhalb der Kette bleibt', fremderTag.join() === '2027-01-22', fremderTag)
+  const andere = nach([disc('Sakamoto Days: Teil 2 – Vol. 5', 2, '2027-01-29'), disc('Sakamoto Days: Staffel 2 – Vol. 3', 2, '2027-01-29'), disc('Sakamoto Days Extra: Teil 2 – Vol. 3', 2, '2027-01-29')])
+  pruefe('Anderer Band, andere Staffel (zählt neu ab Vol. 1), andere Reihe: bleiben', andere.join() === '2027-01-29,2027-01-29,2027-01-29', andere)
+}
+
+/* `teilKette` direkt: Schlüssel rein, Kette raus, ohne den Umweg über Tage und Releases. */
+{
+  const ketten = new Map([['sakamoto days vol. 2', ['zwei']], ['sakamoto days vol. 3', ['drei', 'drei neu']], ['beispiel box 12', ['zwölf']]])
+  const kette = (schluessel: string, vergeben: string[] = []) => teilKette(schluessel, ketten, new Set(vergeben))?.join()
+  pruefe('teilKette: „teil 2 vol. 3" bekommt die ganze Kette von „vol. 3", nicht die von „vol. 2"', kette('sakamoto days teil 2 vol. 3') === 'drei,drei neu', kette('sakamoto days teil 2 vol. 3'))
+  pruefe('teilKette: zweistellige Teile und Boxen', kette('beispiel part 10 box 12') === 'zwölf', kette('beispiel part 10 box 12'))
+  pruefe('teilKette: Name der Zeile vergeben: keine Kette; ein anderer vergebener Name stört nicht', kette('sakamoto days teil 2 vol. 3', ['sakamoto days vol. 3']) === undefined && kette('sakamoto days teil 2 vol. 3', ['sakamoto days vol. 2']) === 'drei,drei neu')
+  pruefe('teilKette: ohne Teil, ohne Band oder mit Zusatz dahinter: keine Kette', ['sakamoto days vol. 3', 'sakamoto days teil 2', 'sakamoto days teil 2 vol. 3 steelbook'].every((s) => kette(s) === undefined))
+}
+
 /* Passen zwei Reihennamen („sailor moon", „sailor moon s"), gilt der längste — in beiden Reihenfolgen. */
 {
   const reihen = reihenIndex([
@@ -136,4 +173,4 @@ if (fehler) {
   console.error(`\n${fehler} Prüfung(en) fehlgeschlagen`)
   process.exit(1)
 }
-console.log('\nDisc-Verschiebungen über die Staffelnummer: alle Prüfungen bestanden')
+console.log('\nDisc-Verschiebungen über Staffelnummer und Teil: alle Prüfungen bestanden')

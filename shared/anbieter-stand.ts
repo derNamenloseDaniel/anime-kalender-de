@@ -96,6 +96,18 @@ function wegBestaetigt(r: Release, streams: readonly StreamLink[] = []): boolean
   })
 }
 
+/**
+ * Führt der Anbieter den Titel nach einer Messung ab `ab` doch, auf welcher Seite auch immer? Dann widerlegt ein „nicht da“ nicht:
+ * Es galt einer alten Seite (Yu-Gi-Oh! 5D’s, 23.12.2026: die Seite am Termin ist tot, drei andere zeigen deutschen Ton). Bei einem
+ * Zusatzkanal muss die Messung ihn nennen.
+ */
+function anderswoDa(r: Release, belege: readonly StandBeleg[], ab: string): boolean {
+  const kennung = r.kanal ? KANAL_KENNUNG[r.kanal.toLowerCase()] : undefined
+  return belege.some(
+    (b) => b.anilistId === r.titleId && b.platform === r.platform && b.dub === true && b.available !== false && (b.checkedAt ?? '') >= ab && (!r.kanal || Boolean(kennung && abosDesBelegs(b)?.includes(kennung))),
+  )
+}
+
 /** Der Zustand eines Releases; `undefined`, wenn er für diese Art Termin nicht gilt (`mitZustand`). */
 export function anbieterStand(r: Release, belege: readonly StandBeleg[], streams?: readonly StreamLink[]): AnbieterStand | undefined {
   if (!mitZustand(r)) return undefined
@@ -108,7 +120,9 @@ export function anbieterStand(r: Release, belege: readonly StandBeleg[], streams
     return urteil ? [{ urteil, am: b.checkedAt! }] : []
   })
   urteile.sort((a, b) => b.am.localeCompare(a.am) || (a.urteil === 'ja' ? -1 : 1))
-  if (urteile[0]) return urteile[0].urteil === 'ja' ? 'bestaetigt' : 'widerlegt'
+  const juengstes = urteile[0]
+  if (juengstes?.urteil === 'ja') return 'bestaetigt'
+  if (juengstes && !anderswoDa(r, belege, juengstes.am)) return 'widerlegt'
   return wegBestaetigt(r, streams) ? 'bestaetigt' : 'gemeldet'
 }
 

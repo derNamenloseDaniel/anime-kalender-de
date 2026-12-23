@@ -791,5 +791,109 @@
         "ersetze": ""
       }
     ]
+  },
+  {
+    "name": "shared/anbieter-stand.ts: b.anilistId === r.titleId && b.platform === r.platform && b.dub === tr → b.platform === r.platform && b (w1)",
+    "tests": [
+      "npx tsx pipeline/check-anbieter-stand.ts"
+    ],
+    "aenderungen": [
+      {
+        "datei": "shared/anbieter-stand.ts",
+        "suche": "b.anilistId === r.titleId && b.platform === r.platform && b.dub === true",
+        "ersetze": "b.platform === r.platform && b.dub === true"
+      }
+    ]
+  },
+  {
+    "name": "shared/anbieter-stand.ts: b.anilistId === r.titleId && b.platform === r.platform && b.dub === tr → b.anilistId === r.titleId && b (w2)",
+    "tests": [
+      "npx tsx pipeline/check-anbieter-stand.ts"
+    ],
+    "aenderungen": [
+      {
+        "datei": "shared/anbieter-stand.ts",
+        "suche": "b.anilistId === r.titleId && b.platform === r.platform && b.dub === true",
+        "ersetze": "b.anilistId === r.titleId && b.dub === true"
+      }
+    ]
+  },
+  {
+    "name": "shared/anbieter-stand.ts: b.dub === true && b.available !== false && (b.checkedAt → b.available !== false && (b.ch (w3)",
+    "tests": [
+      "npx tsx pipeline/check-anbieter-stand.ts"
+    ],
+    "aenderungen": [
+      {
+        "datei": "shared/anbieter-stand.ts",
+        "suche": "b.dub === true && b.available !== false && (b.checkedAt",
+        "ersetze": "b.available !== false && (b.checkedAt"
+      }
+    ]
+  },
+  {
+    "name": "shared/anbieter-stand.ts: b.dub === true && b.available !== false && (b.checkedAt → b.dub === true && (b.checkedAt (w4)",
+    "tests": [
+      "npx tsx pipeline/check-anbieter-stand.ts"
+    ],
+    "aenderungen": [
+      {
+        "datei": "shared/anbieter-stand.ts",
+        "suche": "b.dub === true && b.available !== false && (b.checkedAt",
+        "ersetze": "b.dub === true && (b.checkedAt"
+      }
+    ]
+  },
+  {
+    "name": "shared/anbieter-stand.ts: (b.checkedAt ?? '') >= ab && (!r.kanal → (!r.kanal (w5)",
+    "tests": [
+      "npx tsx pipeline/check-anbieter-stand.ts"
+    ],
+    "aenderungen": [
+      {
+        "datei": "shared/anbieter-stand.ts",
+        "suche": "(b.checkedAt ?? '') >= ab && (!r.kanal",
+        "ersetze": "(!r.kanal"
+      }
+    ]
+  },
+  {
+    "name": "shared/anbieter-stand.ts: (!r.kanal || Boolean(kennung && abosDesBelegs(b)?.includes(kennung))) → true (w6)",
+    "tests": [
+      "npx tsx pipeline/check-anbieter-stand.ts"
+    ],
+    "aenderungen": [
+      {
+        "datei": "shared/anbieter-stand.ts",
+        "suche": "(!r.kanal || Boolean(kennung && abosDesBelegs(b)?.includes(kennung)))",
+        "ersetze": "true"
+      }
+    ]
+  },
+  {
+    "name": "shared/anbieter-stand.ts: (!r.kanal || Boolean(kennung && abosDesBelegs(b)?.includes(kennung))) → !r.kanal (w7)",
+    "tests": [
+      "npx tsx pipeline/check-anbieter-stand.ts"
+    ],
+    "aenderungen": [
+      {
+        "datei": "shared/anbieter-stand.ts",
+        "suche": "(!r.kanal || Boolean(kennung && abosDesBelegs(b)?.includes(kennung)))",
+        "ersetze": "!r.kanal"
+      }
+    ]
+  },
+  {
+    "name": "shared/anbieter-stand.ts: if (juengstes && !anderswoDa(r, belege, juengstes.am)) return 'widerle → if (juengstes) return 'widerle (w8)",
+    "tests": [
+      "npx tsx pipeline/check-anbieter-stand.ts"
+    ],
+    "aenderungen": [
+      {
+        "datei": "shared/anbieter-stand.ts",
+        "suche": "if (juengstes && !anderswoDa(r, belege, juengstes.am)) return 'widerlegt'",
+        "ersetze": "if (juengstes) return 'widerlegt'"
+      }
+    ]
   }
 ]

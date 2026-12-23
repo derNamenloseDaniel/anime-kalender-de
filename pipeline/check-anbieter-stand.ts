@@ -81,6 +81,22 @@ const mitGti = { ...prime, meldungSeite: `https://watch.amazon.de/detail?gti=${G
 assert.equal(anbieterStand(mitGti, [beleg({ url: undefined, note: `Abos: Prime, zugang=abo, gti=${GTI}` })]), 'bestaetigt')
 assert.equal(anbieterStand(prime, [], [{ platform: 'primevideo', url: SEITE, herkunft: 'justwatch' }, { platform: 'primevideo', url: SEITE, dub: true, dubBeleg: 'adn' }]), 'gemeldet')
 
+/* Die Seite am Termin ist tot, dieselbe Messrunde zeigt den Titel auf anderen Seiten mit Deutsch (Yu-Gi-Oh! 5D’s): nicht widerlegt. */
+const tot = release({ slug: 'y', kanal: undefined, meldungSeite: undefined, platformUrl: SEITE })
+const weg404 = beleg({ available: false, dub: undefined, note: 'Amazon-Seite B0DPZW2L8B: alle 0 Folgen geprüft, Abos: keine Angabe' })
+const andere = beleg({ url: 'https://www.amazon.de/dp/B0GZDK1NTM', note: 'Abos: Prime, aniversede' })
+assert.equal(anbieterStand(tot, [weg404]), 'widerlegt')
+assert.equal(anbieterStand(tot, [weg404, andere]), 'gemeldet')
+assert.equal(anbieterStand(tot, [weg404, { ...andere, checkedAt: '2026-12-22' }]), 'widerlegt')
+assert.equal(anbieterStand(tot, [weg404, { ...andere, dub: false }]), 'widerlegt')
+assert.equal(anbieterStand(tot, [weg404, { ...andere, available: false }]), 'widerlegt')
+assert.equal(anbieterStand(tot, [weg404, { ...andere, anilistId: 1 }]), 'widerlegt')
+assert.equal(anbieterStand(tot, [weg404, { ...andere, platform: 'netflix' }]), 'widerlegt')
+/* Beim Zusatzkanal zählt nur eine Messung, die ihn nennt. */
+const totKanal = { ...tot, kanal: 'Aniverse' }
+assert.equal(anbieterStand(totKanal, [weg404, andere]), 'gemeldet')
+assert.equal(anbieterStand(totKanal, [weg404, { ...andere, note: 'Abos: Prime' }]), 'widerlegt')
+
 /* Quellen und Wege: Anbieterquelle, Sichtung, JustWatch und belegter Weg bestätigen; Weg aus dem Termin selbst nicht. */
 assert.equal(anbieterStand({ ...netflix, sources: [A2Y, 'https://www.netflix.com/title/1'] }, []), 'bestaetigt')
 assert.equal(anbieterStand({ ...netflix, schedule: { ...netflix.schedule, observed: { 1: '2026-12-21' } } }, []), 'bestaetigt')

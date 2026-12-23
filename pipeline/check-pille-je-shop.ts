@@ -8,8 +8,9 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import type { StreamLink, Title, WatchLink } from '../shared/types.ts'
 import { KastenPillen } from '../web/src/components/detail/antwort-kasten-teile.tsx'
 import { zeilenGruppen } from '../web/src/components/detail/legende-zeilen.ts'
-import { KopfSagtOffen } from '../web/src/components/detail/pille.tsx'
+import { AbBlase, KopfSagtOffen, Pille } from '../web/src/components/detail/pille.tsx'
 import { anbieterDesShops } from '../web/src/components/detail/pille-name.ts'
+import { AlsOption } from '../web/src/components/detail/sammel-pille.tsx'
 import { gruppeVon } from '../web/src/components/detail/stream-pillen.ts'
 import { sichtbareWege } from '../web/src/components/detail/wege-sichtbar.ts'
 import { sortiereNachZugang } from '../web/src/components/detail/wege-sortieren.ts'
@@ -102,7 +103,7 @@ pruefe('Biest: Prime-Abo, RTL+-Max- und Mubi-Kanal mit je eigener Adresse', JSON
 /* Gleiche Anbieter unter anderem Namen; verschiedene Angebote bleiben getrennt. */
 const namen = ['Netflix', 'Netflix standard with Ads', 'Animation Digital Network', 'Amazon Prime', 'Amazon Prime Video', 'Paramount+ (über TMDB)', 'Wow']
 pruefe('Schreibweisen führen zur Plattform', namen.map((n) => anbieterDesShops(n).id).join(',') === 'netflix,netflix,adn,primevideo,primevideo,paramountplus,wow', namen.map((n) => anbieterDesShops(n).id))
-const getrennt = ['Paramount+ über Apple TV', 'Amazon Video', 'Amazon (DVD / Blu-ray)', 'Kino On Demand', 'maxdome']
+const getrennt = ['Paramount+ über Apple TV', 'Amazon Video', 'Amazon (DVD / Blu-ray)', 'Kino On Demand', 'Paramount+ (Testangebot)', 'maxdome']
 pruefe('andere Angebote behalten ihren Namen', getrennt.every((n) => anbieterDesShops(n).id === n), getrennt.map((n) => anbieterDesShops(n).id))
 pruefe('Kanal aus dem Namen', JSON.stringify(anbieterDesShops('Amazon Prime (ADN)')) === JSON.stringify({ id: 'primevideo', kanal: 'ADN' }))
 
@@ -130,6 +131,11 @@ pruefe('gebündelter Kanalweg bleibt erreichbar', buendel.includes('B0WEG') && b
 const allein = kasten(film([verweis], [weg('Amazon Prime (Aniverse)', 'https://www.amazon.de/gp/video/detail/B0WEG', 'abo')]))
 pruefe('einzelner Bezugsweg desselben Kanals weicht dem Verweis wie bisher', !allein.includes('B0WEG') && allein.includes('B0VERWEIS'), hrefsVon(allein))
 
+/* Ein belegter Bezugsweg verdrängt den Verweis desselben Kanals ohne Sprachurteil. */
+const ohneUrteil = stream('primevideo', 'https://www.amazon.de/gp/video/detail/B0OHNE', { kanal: 'Aniverse', dub: undefined })
+const belegterWeg = kasten(film([ohneUrteil], [weg('Amazon Prime (Aniverse)', 'https://www.amazon.de/gp/video/detail/B0WEG', 'abo')]))
+pruefe('belegter Bezugsweg ersetzt den Verweis ohne Urteil', belegterWeg.includes('B0WEG') && !belegterWeg.includes('B0OHNE'), hrefsVon(belegterWeg))
+
 /* Alle Optionen desselben Kanals: der Kopf nennt ihn, eine Option ohne Folgen und Schild trägt ihren Namen. */
 const einKanal = bereiche(kasten(film([stream('primevideo', 'https://www.amazon.de/gp/video/detail/B0EINS', { kanal: 'Crunchyroll' })], [
   weg('Amazon Prime (Crunchyroll)', 'https://www.amazon.de/gp/video/detail/B0ZWEI', 'abo'),
@@ -147,6 +153,37 @@ const offen = [
 const texte = (kopfOffen: boolean): string[] => bereiche(kasten(film([], offen), kopfOffen)).offen?.[0]?.optionen.map((o) => o.text) ?? []
 pruefe('Kopf sagt „offen“: Option trägt den Namen', JSON.stringify(texte(true)) === JSON.stringify(['Pluto TV', 'Pluto TV']), texte(true))
 pruefe('Schild sichtbar: Option trägt nur das Schild', texte(false).length === 2 && texte(false).every((t) => t === 'Sprache offen'), texte(false))
+
+/* Kopf eines Shops ohne Plattform: seine Farbe, ohne Farbe durchsichtig (sonst fiele der Ring weg). */
+const farbeVon = (name: string): string | undefined =>
+  /data-sammel-pille="[^"]*" style="--marke:([^"]*)"/.exec(kasten(film([], [weg(name, 'https://example.org/eins', 'kauf'), weg(name, 'https://example.org/zwei', 'kauf')])))?.[1]
+pruefe('Shop-Pille trägt die Farbe des Shops', farbeVon('freenet meinVOD') === '#84bc34', farbeVon('freenet meinVOD'))
+pruefe('Shop ohne Farbe: durchsichtiger Markenstreifen', farbeVon('Akibapass') === 'transparent', farbeVon('Akibapass'))
+
+/* Ein Schild mit Bereich („teilweise“) sagt schon etwas: kein Name dazu. */
+const halb = [{ from: 1, to: 5, dub: true }, { from: 6, to: 10, dub: false }]
+const teil = bereiche(
+  kasten({ ...film([stream('netflix', 'https://www.netflix.com/title/3', { dubRanges: halb }), stream('netflix', 'https://www.netflix.com/title/4', { dubRanges: halb, kanal: undefined, zugang: 'abo', dubBeleg: 'meldung' })], [weg('Netflix', 'https://www.netflix.com/title/5', 'abo')]), format: 'TV', episodes: 10 } as Title),
+).abo?.[0]?.optionen.map((o) => o.text)
+pruefe('Option mit Teilbereich-Schild trägt keinen Namen dazu', Boolean(teil?.[0]?.includes('1–5') && !teil[0].includes('Netflix')), teil)
+
+/* Die Kanalmarke steht, wo die Optionen verschiedene Kanäle haben; nennt der Kopf den Kanal, tragen die Optionen keine. */
+const marken = (name: string): boolean[] => kasten(film([], [weg(`Amazon Prime (${name})`, amazon('eins'), 'abo'), weg('Amazon Prime (Mubi)', amazon('zwei'), 'abo')])).split('data-option').slice(1).map((o) => o.includes('data-kanal'))
+pruefe('verschiedene Kanäle: jede Option trägt ihre Marke', JSON.stringify(marken('ADN')) === '[true,true]', marken('ADN'))
+pruefe('gleicher Kanal: keine Option trägt die Marke', JSON.stringify(marken('Mubi')) === '[false,false]', marken('Mubi'))
+
+/* Eine Option ohne Schild (Terminzeile) trägt den Namen; ein anderes Schild als `DubStatus` sagt selbst etwas. */
+const option = (rest: Record<string, unknown>): string =>
+  sichtbar(`>${renderToStaticMarkup(createElement(AlsOption.Provider, { value: { gruppe: 'kauf', nurKanal: false } }, createElement(Pille, { name: 'Shopname', ...rest } as never)))}`)
+pruefe('Option ohne Schild trägt den Namen', option({}).includes('Shopname'), option({}))
+pruefe('Option mit Datums-Schild trägt keinen Namen dazu', !option({ status: createElement(AbBlase, { ab: { text: 'ab 24.12.', vorlesen: 'ab 24. Dezember' } }) }).includes('Shopname'))
+
+/* Was die Pille sonst trägt, trägt auch die Option. */
+const mit = (rest: Record<string, unknown>): string =>
+  renderToStaticMarkup(createElement(AlsOption.Provider, { value: { gruppe: 'kauf', nurKanal: false } }, createElement(Pille, { name: 'Shopname', ...rest } as never)))
+pruefe('Option behält die Durchstreichung', mit({ durchgestrichen: true }).includes('line-through') && !mit({}).includes('line-through'))
+pruefe('Option behält ihre Knöpfe', mit({ aktion: createElement('i', null, 'AKTION'), fuss: createElement('i', null, 'FUSS') }).includes('<i>AKTION</i><i>FUSS</i>'), mit({ aktion: createElement('i', null, 'AKTION'), fuss: createElement('i', null, 'FUSS') }))
+pruefe('Option behält ihren Hinweis', mit({ titel: 'HINWEISTEXT', ziel: { url: 'https://example.org/' } }) !== mit({ ziel: { url: 'https://example.org/' } }), mit({ titel: 'HINWEISTEXT' }))
 
 if (verletzt) {
   console.error(`check-pille-je-shop: ${verletzt} Zusicherung(en) verletzt`)

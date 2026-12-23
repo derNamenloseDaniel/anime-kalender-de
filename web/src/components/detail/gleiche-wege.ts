@@ -26,15 +26,13 @@ export function ohneGleicheWege<T extends Weg>(wege: T[], folgen: number | undef
   return wege.filter((s) => bester.get(schluessel(s)) === s)
 }
 
-type Gruppiert = { shop: string; eintraege: { url: string; label?: string }[]; gebuendelt?: boolean }
-
 /**
  * **Jeder Bezugsweg ist eine eigene Angabe** (23.12.2026, Der Junge und das Biest): `gruppiereKaufwege` zieht Wege eines Hosts zusammen, die Pille
  * verlinkt aber nur den ersten, Kanäle und Adressen der übrigen fielen weg. Ein Weg mit Zusatz heißt „Shop (Zusatz)“; zusammengefasst wird erst je
  * Anbieter in der Sammel-Pille. Nur ganz gleiche Wege (Name und Adresse) stehen einmal. `gebuendelt` merkt die Herkunft aus einer Gruppe: für sie
  * gilt der Kanalabgleich nicht (`wege-sichtbar.ts`), sonst fiele eine Adresse weg, die bisher erreichbar war.
  */
-export function einzelneWege<T extends Gruppiert>(gruppen: T[]): T[] {
-  const einzeln = gruppen.flatMap((g) => g.eintraege.map((e) => ({ ...g, shop: e.label ? `${g.shop} (${e.label})` : g.shop, eintraege: [e], gebuendelt: g.eintraege.length > 1 })))
+export function einzelneWege<E extends { url: string; label?: string }>(gruppen: { shop: string; eintraege: E[] }[]): { shop: string; eintraege: E[]; gebuendelt?: boolean }[] {
+  const einzeln = gruppen.flatMap((g) => g.eintraege.map((e) => ({ shop: e.label ? `${g.shop} (${e.label})` : g.shop, eintraege: [e], gebuendelt: g.eintraege.length > 1 })))
   return [...new Map(einzeln.map((w) => [`${w.shop}|${w.eintraege[0]!.url}`, w])).values()]
 }

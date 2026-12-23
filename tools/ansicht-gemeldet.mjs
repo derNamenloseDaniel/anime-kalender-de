@@ -1,6 +1,6 @@
 /**
- * Messung der Marke „laut <Quelle>“ an der Kalenderkachel (PR 7926, Messregel K9): 360 px, hell und dunkel, im engsten Fall
- * (zusammen mit „Synchro offen“). Dieselbe Kachel mit und ohne Marke: Cover-Ecken, Unterkante und die Zeile unter der Marke
+ * Messung der Marke „laut <Quelle>“ an der Kalenderkachel und in der Tagesliste der Monatsansicht (PR 7926, Messregel K9): 360 px,
+ * hell und dunkel, im engsten Fall (zusammen mit „Synchro offen“). Dieselbe Kachel bzw. Zeile mit und ohne Marke: Cover-Ecken, Unterkante und die Zeile unter der Marke
  * bleiben gleich, die Marke ist sichtbar, liegt ganz in der Kachel und die Seite läuft nicht quer über. Die Kennzeichnung wird in
  * die Kalenderdaten der Antwort gesetzt (`mitMarke`), die Messung hängt nicht daran, ob der Datenstand gemeldete Termine hat.
  */
@@ -8,8 +8,11 @@ import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 
 const BREITE = 360
-const KACHEL = 'article:has([data-gemeldet])'
-const MARKE = `${KACHEL} [data-gemeldet]`
+/** Wo die Marke steht: Kalenderkachel und (am Handy) die Zeile der Tagesliste, die ein Tipp auf einen Tag der Monatsansicht öffnet. */
+export const FAELLE = [
+  { name: 'Kachel', adresse: 'http://ak.test/', element: 'article:has([data-gemeldet])', cover: 'div.relative > div' },
+  { name: 'Monatsliste', adresse: 'http://ak.test/#/monat', element: 'button[data-schliesst]:has([data-gemeldet])', cover: 'span.relative', tag: 'button:has([data-monatspunkt])' },
+]
 const DATEIEN = /^\/data\/(woche-kacheln|woche|events)\.json$/
 /** Summe der Farbkanal-Unterschiede, ab der zwei Pixel als verschieden gelten. */
 const VERSCHIEDEN = 12
@@ -39,25 +42,25 @@ export function gemeldetFehler({ kachel, marke, quer, gleich, reihe }) {
 }
 
 /** Rechtecke von Kachel, Marke und Cover. Läuft im Browser. */
-function rechtecke([kachel, marke]) {
+function rechtecke([element, cover]) {
   const rel = (e) => {
     const r = e.getBoundingClientRect()
     return { l: Math.round(r.left), t: Math.round(r.top), r: Math.round(r.right), b: Math.round(r.bottom) }
   }
-  const k = document.querySelector(kachel)
+  const k = document.querySelector(element)
   return {
     kachel: rel(k),
-    marke: rel(document.querySelector(marke)),
-    cover: rel(k.querySelector('div.relative > div')),
+    marke: rel(k.querySelector('[data-gemeldet]')),
+    cover: rel(k.querySelector(cover)),
     quer: document.documentElement.scrollWidth - window.innerWidth,
   }
 }
 
-async function messeThema(seite, lesePixel, thema) {
-  const kachel = seite.locator(KACHEL).first()
+async function messeThema(seite, lesePixel, name, fall) {
+  const kachel = seite.locator(fall.element).first()
   await kachel.evaluate((e) => e.scrollIntoView({ block: 'center' }))
   await seite.waitForTimeout(400)
-  const lage = await seite.evaluate(rechtecke, [KACHEL, MARKE])
+  const lage = await seite.evaluate(rechtecke, [fall.element, fall.cover])
   const { kachel: k, marke: m, cover: c } = lage
   const rel = (x, y) => [x - k.l, y - k.t]
   const namen = ['Cover-Ecke oben links', 'Cover-Ecke oben rechts', 'Unterkante des Covers links', 'Unterkante des Covers rechts', 'Zeile unter der Marke']
@@ -66,12 +69,12 @@ async function messeThema(seite, lesePixel, thema) {
   const punkte = [...fest, ...quer]
   const ausschnitt = { x: k.l, y: k.t, width: k.r - k.l, height: k.b - k.t + UNTER_DER_KACHEL }
   const mit = await lesePixel({ png: (await seite.screenshot({ clip: ausschnitt })).toString('base64'), punkte })
-  await seite.locator(MARKE).first().evaluate((e) => { e.style.visibility = 'hidden' })
+  await kachel.locator('[data-gemeldet]').evaluate((e) => { e.style.visibility = 'hidden' })
   const ohne = await lesePixel({ png: (await seite.screenshot({ clip: ausschnitt })).toString('base64'), punkte })
   const gleich = Object.fromEntries(namen.map((n, i) => [n, [mit[i], ohne[i]]]))
   const reihe = quer.map((_, i) => [mit[fest.length + i], ohne[fest.length + i]])
-  console.log(`  ${thema}: Marke ${m.r - m.l}×${m.b - m.t} px, ${m.l - k.l} px von links, ${k.r - m.r} px frei nach rechts, Seite quer ${lage.quer} px`)
-  return gemeldetFehler({ ...lage, gleich, reihe }).map((f) => `${thema}: ${f}`)
+  console.log(`  ${name}: Marke ${m.r - m.l}×${m.b - m.t} px, ${m.l - k.l} px von links, ${k.r - m.r} px frei nach rechts, Seite quer ${lage.quer} px`)
+  return gemeldetFehler({ ...lage, gleich, reihe }).map((f) => `${name}: ${f}`)
 }
 
 /** Beide Themen am Handy; druckt die Ergebniszeile und gibt wahr zurück, wenn etwas rot ist. */
@@ -87,17 +90,21 @@ export async function meldeGemeldet({ chromium, antworte, dist, lesePixel }) {
       const daten = JSON.parse(await readFile(path.join(dist, pfad.slice(1)), 'utf8'))
       return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(mitMarke(daten)) })
     })
-    try {
-      await seite.goto('http://ak.test/', { waitUntil: 'networkidle' })
-      await seite.waitForSelector(MARKE, { timeout: 15_000 })
-      fehler.push(...(await messeThema(seite, (a) => seite.evaluate(lesePixel, a), thema)))
-    } catch (e) {
-      fehler.push(`${thema}: keine Kalenderkachel mit Marke (${String(e).slice(0, 80)})`)
+    for (const fall of FAELLE) {
+      const name = `${thema} ${fall.name}`
+      try {
+        await seite.goto(fall.adresse, { waitUntil: 'networkidle' })
+        if (fall.tag) await seite.locator(fall.tag).first().click()
+        await seite.waitForSelector(fall.element, { timeout: 15_000 })
+        fehler.push(...(await messeThema(seite, (a) => seite.evaluate(lesePixel, a), name, fall)))
+      } catch (e) {
+        fehler.push(`${name}: keine Marke gefunden (${String(e).slice(0, 80)})`)
+      }
     }
     await kontext.close()
   }
   await browser.close()
-  console.log(`\nMarke „laut <Quelle>“ an der Kalenderkachel (360 px, hell und dunkel, mit und ohne Marke: Cover-Ecken, Unterkante, Zeile darunter gleich, Marke sichtbar und in der Kachel): ${fehler.length ? '' : 'ok'}`)
+  console.log(`\nMarke „laut <Quelle>“ an Kalenderkachel und Monatsliste (360 px, hell und dunkel, mit und ohne Marke: Cover-Ecken, Unterkante, Zeile darunter gleich, Marke sichtbar und in der Kachel): ${fehler.length ? '' : 'ok'}`)
   for (const f of fehler) console.log(`  ✕ ${f}`)
   return fehler.length > 0
 }

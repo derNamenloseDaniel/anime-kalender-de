@@ -5,7 +5,7 @@
  */
 import type { Release, ReleaseEvent } from '../shared/types.ts'
 import { schreibeKatalogRelease } from '../shared/katalog-release.ts'
-import { loeseFolgenzahlAnnahmen, loeseStarttagVermutungen, urteilFolgenzahl, urteilKatalog, urteilSchwesterShop, urteilStarttag, vermutungenMitBeleg, type Beobachtungen } from '../shared/vermutung-beleg.ts'
+import { istAmMeldetagBelegt, loeseFolgenzahlAnnahmen, loeseStarttagVermutungen, urteilFolgenzahl, urteilKatalog, urteilSchwesterShop, urteilStarttag, vermutungenMitBeleg, type Beobachtungen } from '../shared/vermutung-beleg.ts'
 import { katalogBelege, katalogBelegFehler, ladeKatalogBelegEintraege, katalogBeobachtungen } from './lib/katalog-belege.ts'
 
 let verletzt = 0
@@ -65,6 +65,27 @@ console.log('\nAbgeleiteter Starttag (`estimated`):')
   pruefe('Gegenfall: eine Wochenserie behält `estimated` (die Folgetermine bleiben abgeleitet)', !!woche.schedule.estimated)
   const w = vermutungenMitBeleg([est(), est({ slug: 'x' })], [], mit(START, 12))
   pruefe('Wächter zählt Marker und löst nur den mit Beleg', w.starttag.marker === 2 && w.starttag.aufloesbar === 1 && w.zeilen.length === 1, w)
+}
+
+console.log('\nMeldetag „ab sofort“ (DRAMAtical Murder, Anime2You 1088372 vom 21.12.2026):')
+{
+  const URL_AB_SOFORT = 'https://www.anime2you.de/news/1088372/aniverse-motto-to-love-ru-und-mehr/'
+  const tage = new Map([[URL_AB_SOFORT, '2026-12-21T12:00:00+01:00']])
+  const dram = (o: Partial<Release> = {}): Release =>
+    rel({ slug: 'auto-20677-primevideo', platform: 'primevideo', dateMeaning: 'available-from', sources: [URL_AB_SOFORT], schedule: { firstEpisodeDate: '2026-12-21', episodeCount: 12, estimated: true }, ...o })
+  const r = dram()
+  const geloest = loeseStarttagVermutungen([r], new Map(), tage)
+  pruefe('„im Angebot seit“ am Meldetag: kein ≈ mehr', geloest.join() === 'auto-20677-primevideo' && !r.schedule.estimated, geloest)
+  pruefe('Film bei einem Streaming-Anbieter zählt mit', istAmMeldetagBelegt(dram({ releaseType: 'movie', dateMeaning: undefined }), tage))
+  pruefe('Gegenfall: Erscheinungstermin ohne „im Angebot seit“ bleibt ≈', !istAmMeldetagBelegt(dram({ dateMeaning: undefined }), tage))
+  pruefe('Gegenfall: Film auf Disc bleibt ≈', !istAmMeldetagBelegt(dram({ releaseType: 'movie', dateMeaning: undefined, platform: 'disc' }), tage))
+  pruefe('Gegenfall: Starttag ist nicht der Meldetag', !istAmMeldetagBelegt(dram({ schedule: { firstEpisodeDate: '2026-12-20', estimated: true } }), tage))
+  pruefe('Gegenfall: Release ohne Starttag und unbekannte Meldung', !istAmMeldetagBelegt(dram({ schedule: { estimated: true } as Release['schedule'] }), new Map()))
+  pruefe('Gegenfall: Meldung unbekannt', !istAmMeldetagBelegt(dram(), new Map()))
+  pruefe('Gegenfall: keine Anime2You-Quelle', !istAmMeldetagBelegt(dram({ sources: ['https://example.org/news/1/'] }), new Map([['https://example.org/news/1/', '2026-12-21']])))
+  pruefe('Gegenfall: eine Quelle widerspricht (widerlegt)', !istAmMeldetagBelegt(dram({ widerlegt: { am: '2026-12-22' } as never }), tage))
+  const w = vermutungenMitBeleg([dram()], [], new Map(), tage)
+  pruefe('Wächter meldet den Marker, dessen Meldetag belegt ist', w.starttag.aufloesbar === 1 && w.zeilen.length === 1, w)
 }
 
 console.log('\nWächter:')

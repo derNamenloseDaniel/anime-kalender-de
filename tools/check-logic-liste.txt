@@ -1247,6 +1247,7 @@ pipeline/check-auto-release-je-titel.ts
 tools/daten-detektiv-regeln-rundgang.test.ts
 tools/daten-detektiv-regeln-meldungen.test.ts
 tools/daten-detektiv-regeln-zeit.test.ts
+tools/daten-detektiv-regeln-faellig.test.ts
 tools/daten-detektiv-seite-laden.test.ts
 tools/daten-detektiv-entschieden.test.ts
 pipeline/check-gesehen-bis-stapel.ts

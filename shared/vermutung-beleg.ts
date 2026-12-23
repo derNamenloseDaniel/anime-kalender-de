@@ -3,6 +3,7 @@
  * Eine Stelle entscheidet je Marker und Belegen: `bleibt` Vermutung, `belegt` oder `widerlegt`. Bau (`schreibeKatalogRelease`,
  * `loeseFolgenzahlAnnahmen`) und Wächter (`vermutungenMitBeleg`) fragen dieselben Funktionen; Inventur der Marker: `docs/wissen/projektregeln-im-detail.md`.
  */
+import { KEIN_STREAMING_FILM } from './logic.ts'
 import type { Release, ReleaseEvent, Schedule, Title } from './types.ts'
 
 export type Beleglage = 'bleibt' | 'belegt' | 'widerlegt'
@@ -70,13 +71,30 @@ export function urteilStarttag(s: Pick<Schedule, 'firstEpisodeDate' | 'observed'
   return gesehen ? 'belegt' : 'bleibt'
 }
 
+/** Veröffentlichungstag (`publishedAt`) je Meldungsadresse bei Anime2You. */
+export type Meldetage = ReadonlyMap<string, string>
+
+/**
+ * Meldetag einer „ab sofort“-Meldung (23.12.2026): Ein Termin, der „im Angebot seit“ sagt (`available-from`, Film bei einem Streaming-Anbieter),
+ * ist an dem Tag belegt, an dem die Meldung erschien und ihn als verfügbar nennt. Offen bleibt nur, ob er schon früher da war, und „seit“ behauptet
+ * darüber nichts. Ein widerlegter Termin bleibt aussen vor: dort widerspricht eine Quelle.
+ */
+export function istAmMeldetagBelegt(r: Release, meldetage: Meldetage): boolean {
+  const imAngebot = r.dateMeaning === 'available-from' || (r.releaseType === 'movie' && !KEIN_STREAMING_FILM.has(r.platform))
+  if (!imAngebot || r.widerlegt) return false
+  const start = r.schedule.firstEpisodeDate
+  return Boolean(start) && (r.sources ?? []).some((url) => url.includes('anime2you.de/news/') && meldetage.get(url)?.slice(0, 10) === start)
+}
+
 const EINZELTERMIN = new Set<Release['releaseType']>(['batch', 'movie'])
 
+const starttagBelegt = (r: Release, b: Beobachtungen, m: Meldetage): boolean => urteilStarttag(r.schedule, b.get(r.slug)) === 'belegt' || istAmMeldetagBelegt(r, m)
+
 /** Nimmt `estimated` weg, wo der Starttag belegt ist (nur Einzeltermin-Releases); liefert die Kennungen. */
-export function loeseStarttagVermutungen(releases: Release[], beobachtungen: Beobachtungen): string[] {
+export function loeseStarttagVermutungen(releases: Release[], beobachtungen: Beobachtungen, meldetage: Meldetage = new Map()): string[] {
   const geloest: string[] = []
   for (const r of releases) {
-    if (!r.schedule.estimated || !EINZELTERMIN.has(r.releaseType) || urteilStarttag(r.schedule, beobachtungen.get(r.slug)) !== 'belegt') continue
+    if (!r.schedule.estimated || !EINZELTERMIN.has(r.releaseType) || !starttagBelegt(r, beobachtungen, meldetage)) continue
     delete r.schedule.estimated
     geloest.push(r.slug)
   }
@@ -104,7 +122,7 @@ export interface VermutungsBilanz {
 }
 
 /** Wächter: jeder Marker im Datensatz, dessen Auflösebeleg vorliegt, ist eine Zeile. Gleiche Funktionen wie der Bau. */
-export function vermutungenMitBeleg(releases: readonly Release[], events: readonly ReleaseEvent[], beobachtungen: Beobachtungen): VermutungsBilanz {
+export function vermutungenMitBeleg(releases: readonly Release[], events: readonly ReleaseEvent[], beobachtungen: Beobachtungen, meldetage: Meldetage = new Map()): VermutungsBilanz {
   const bilanz: VermutungsBilanz = { katalog: { marker: 0, aufloesbar: 0 }, folgenzahl: { marker: 0, aufloesbar: 0 }, starttag: { marker: 0, aufloesbar: 0 }, zeilen: [] }
   const gemeldet = new Set<string>()
   for (const e of events) {
@@ -126,9 +144,9 @@ export function vermutungenMitBeleg(releases: readonly Release[], events: readon
   for (const r of releases) {
     if (!r.schedule.estimated || !EINZELTERMIN.has(r.releaseType)) continue
     bilanz.starttag.marker++
-    if (urteilStarttag(r.schedule, beobachtungen.get(r.slug)) !== 'belegt') continue
+    if (!starttagBelegt(r, beobachtungen, meldetage)) continue
     bilanz.starttag.aufloesbar++
-    bilanz.zeilen.push(`Starttag abgeleitet trotz Beobachtung am Starttag oder davor: ${r.slug}`)
+    bilanz.zeilen.push(`Starttag abgeleitet trotz Beleg am Starttag: ${r.slug}`)
   }
   return bilanz
 }

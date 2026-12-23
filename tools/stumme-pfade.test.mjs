@@ -182,7 +182,7 @@ try {
   assert.equal(ohneBasisDatei.status, 0)
   assert.match(ohneBasisDatei.stdout, /Basisvergleich entfällt: Grenzdatei steht noch nicht/)
 
-  // --dateien: nur die genannten Code-Dateien; fremde Ordner und verschwundene Dateien fallen weg, die Liste endet am nächsten Schalter
+  // --dateien: nur die genannten Code-Dateien; verschwundene Dateien fallen weg, fremde Ordner liest die Konfiguration nicht, die Liste endet am nächsten Schalter
   assert.deepEqual(dateienVon(['node', 'x', '--dateien', 'a', 'b', '--liste']), ['a', 'b'])
   assert.deepEqual(dateienVon(['--dateien']), [])
   assert.equal(dateienVon(['--liste']), null)
@@ -193,7 +193,7 @@ try {
     for (const d of ['tools/a.mjs', 'tools/b.mjs', 'web/c.mjs']) writeFileSync(join(nur, d), 'try { x() } catch {}\n')
     assert.deepEqual(Object.keys(codeFunde(nur, undefined, ['tools/a.mjs', 'tools/weg.mjs', 'web/c.mjs'])), ['tools/a.mjs'])
     assert.deepEqual(codeFunde(nur, undefined, []), {})
-    const fest = spawnSync(process.execPath, [join(tools, 'stumme-pfade.mjs'), '--festschreiben', '--dateien', 'tools/a.mjs'], { encoding: 'utf8', timeout: LIMIT_EINZEL_MS })
+    const fest = spawnSync(process.execPath, [join(tools, 'stumme-pfade.mjs'), '--festschreiben', '--wurzel', nur, '--grenzen', join(nur, 'g.json'), '--dateien', 'tools/a.mjs'], { encoding: 'utf8', timeout: LIMIT_EINZEL_MS })
     assert.equal(fest.status, 1)
     assert.match(fest.stderr, /ganzen Bestand/)
   } finally {

@@ -49,7 +49,7 @@ export function dateienVon(argv) {
 export function codeFunde(wurzel, konfig = join(REPO, 'eslint.stumm.config.js'), dateien = null) {
   const eslint = join(REPO, 'node_modules/eslint/bin/eslint.js')
   const ordner = dateien
-    ? dateien.filter((d) => CODE_ORDNER.includes(d.split('/')[0]) && existsSync(join(wurzel, d)))
+    ? dateien.filter((d) => existsSync(join(wurzel, d)))
     : CODE_ORDNER.filter((o) => existiert(wurzel, o))
   if (!ordner.length) return {}
   const lauf = spawnSync(process.execPath, [eslint, '-c', konfig, '-f', 'json', ...ordner], {

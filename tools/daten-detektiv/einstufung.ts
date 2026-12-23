@@ -57,6 +57,7 @@ export const EINSTUFUNG: Record<string, Einstufung> = {
   'DD-47': { wirkung: 2, sicherheit: 1.0, empfehlung: 'nein', stichprobe: '23.12.2026: 1 von 2.856 Titeln, echt (Shin-chan: bei Prime auf Deutsch, keine Folgenzahl bekannt); vor PR 7804 2.621 von 2.856, darunter Bright: Samurai Soul' },
   'DD-48': { wirkung: 3, sicherheit: 1.0, empfehlung: 'nein', stichprobe: '23.12.2026: 4 von 4 Karten an den nächsten Erscheinungszeiten, alle im Browser bzw. an den Terminen belegt: drei fällige Folgen (PR 7884), The Ramparts of Ice ohne Uhrzeit (offen)' },
   'DD-49': { wirkung: 3, sicherheit: 1.0, empfehlung: 'nein', stichprobe: '23.12.2026: Oshi no Ko ab 27.12. (Joyn-Wiederholung), im Browser bestätigt, 3 Funde an 1 Titel (PR 7887)' },
+  'DD-51': { wirkung: 3, sicherheit: 1.0, empfehlung: 'nein', stichprobe: '23.12.2026: 2 Funde vor dem Fix (Oshi no Ko Joyn 26.12., Das Band der Unterwelt Netflix 12.12.), 0 danach' },
   'DD-25': { wirkung: 1, sicherheit: 0.5, empfehlung: 'nein', stichprobe: '08.10.2026: 0 von 158 ohne Handlung haben eine aniSearch-Beschreibung' },
   'DD-14': { wirkung: 2, sicherheit: 0.5, empfehlung: 'hart', stichprobe: '08.10.2026: 0 Treffer' },
   'DD-15': { wirkung: 2, sicherheit: 0.5, empfehlung: 'hart', stichprobe: '08.10.2026: 0 Treffer (franchises.json führt nur Reihen ab zwei Gliedern)' },

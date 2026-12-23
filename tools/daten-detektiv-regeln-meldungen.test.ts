@@ -272,6 +272,6 @@ const BERSERK_TERMINE = [aniverse('berserk-1', 900001, '2026-10-01', 1, 13), ani
 }
 
 // ---- Liste: die Regeln laufen im täglichen Lauf ----
-assert.deepEqual(regelnSeite(bestand([])).map((r) => r.id).slice(17), ['DD-44', 'DD-45', 'DD-46', 'DD-47', 'DD-48', 'DD-49'])
+assert.deepEqual(regelnSeite(bestand([])).map((r) => r.id).slice(17), ['DD-44', 'DD-45', 'DD-46', 'DD-47', 'DD-48', 'DD-49', 'DD-51'])
 
 console.log('ok daten-detektiv-regeln-meldungen')

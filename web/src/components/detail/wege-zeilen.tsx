@@ -1,4 +1,5 @@
 import { PLATFORMS, type Release, type Title, type DiscAusgabe, type StreamLink } from '@shared/types.ts'
+import type { ReactNode } from 'react'
 import { anzeigeName } from '@shared/titles.ts'
 import { farbeZuAnbieter, istToggo } from './pillen.tsx'
 import { DiscBereich } from './disc-bereich.tsx'
@@ -168,7 +169,7 @@ function anbieterPillen({ sortiertNachZugang, title, t, today, folgenAngabeFuer,
           farbe={PLATFORMS[s.platform].color}
           icon={<AnbieterIcon was={s.platform} />}
           ziel={wegZiel(s.platform, s.url)}
-          unten={ablauf ? <>{unten}<span data-joyn-ablauf className="block text-ak-warnung-text">{ablauf.text}</span></> : kanalZeileAnhaengen(unten, kanalUnten(s, t))}
+          unten={mitQuelle(ablauf ? <>{unten}<span data-joyn-ablauf className="block text-ak-warnung-text">{ablauf.text}</span></> : kanalZeileAnhaengen(unten, kanalUnten(s, t)), s, t)}
           /*
             **Was in der Pille kürzt, steht hier ausgeschrieben.**
 
@@ -383,6 +384,12 @@ export function discZeilen({ sortiertNachZugang, title, t, today, folgenAngabeFu
   /* Die Varianten stehen als Matrix (Mockup B3, F96); ohne Ausgabe und Termin bleiben nur die Kaufwege. */
   if (!discAusgaben.length && !discReleases.length) return kaufwege
   return [<DiscBereich key="disc-bereich" title={title} today={today} discAusgaben={discAusgaben} discReleases={discReleases} kaufwege={kaufwege} />]
+}
+
+/** Nennt nur ein Magazin den Anbieter, steht das sichtbar unter der Pille. */
+function mitQuelle(unten: ReactNode, s: StreamLink, t: Translate): ReactNode {
+  if (!s.gemeldet) return unten
+  return <>{unten}<span data-gemeldet className="block text-ak-leise">{t('kal.laut', { quelle: s.gemeldet })}, {t('kal.nichtBestaetigt')}</span></>
 }
 
 /** Der Name einer Pille: gekürzte Form sichtbar, der volle Name für Screenreader (und im Hinweis der Pille). */

@@ -16,6 +16,8 @@ import { terminKostenlos } from '../../shared/kostenlos.ts'
 import { sprecherRollen } from './sprecher-anisearch.ts'
 import { leiteJoynAusTv } from './13-1-joyn-aus-tv.ts'
 import { widerlegeDeutscheTermine } from './widerlegung-woche.ts'
+import { entferneWiderlegte } from '../../shared/anbieter-stand.ts'
+import { loadDubChecks } from '../lib/dub-confirmed.ts'
 import { ohneVerschobene, verschiebeHinterToggle } from './hinter-toggle.ts'
 import { urteilSchliesstLuecken } from './urteil-schliesst-luecken.ts'
 import { hinweiseAnVerworfenen } from './omu-ohne-termin.ts'
@@ -99,6 +101,8 @@ export function rolleTermineAus({ releases, titles, jpStart }: {
 }) {
   /* Erst widerlegen, dann auffalten: Ein widerlegter Termin erzeugt kein Ereignis (02.10.2026). */
   widerlegeDeutscheTermine(releases, titles)
+  const ohneAngebot = entferneWiderlegte(releases, loadDubChecks())
+  if (ohneAngebot.length) log(`${ohneAngebot.length} gemeldete(r) Termin(e) widerlegt, der Anbieter führt den Titel nicht: ${ohneAngebot.map((r) => r.slug).join(', ')}`)
   for (const r of veralteteSynchroHinweise(releases, todayIso())) {
     warn(`Hinweis an „${r.slug}“ entfällt: Die deutsche Folge ist schon erschienen, der Ankündigungs-Hinweis gilt nicht mehr (data/ bereinigen).`)
     delete r.hinweis
@@ -145,7 +149,7 @@ export function rolleTermineAus({ releases, titles, jpStart }: {
   log(`Staffel und Folge: ${schreibeStaffelFolgen(events, staffelListen(ladeStaffelGrenzen()))} Termine`)
   meldeTvStaffelFolgen(schreibeTvStaffelFolgen(events, ladeTvStaffelEingaben()))
   log(`Staffelversatz (Anbieter zählt durch): ${schreibeStaffelVersatz(events, new Map(releases.map((r) => [r.slug, r])), titles)} Termine`)
-  return { events: ohneVerschobene(events, verschoben), mitStimmen, verschoben }
+  return { events: ohneVerschobene(events, verschoben), mitStimmen, verschoben, ohneAngebot }
 }
 
 /**

@@ -1,0 +1,157 @@
+/**
+ * **Gemeldet, bestätigt, widerlegt** (23.12.2026, Irregular S2 stand als „Neu bei Aniverse“ im Kalender, Aniverse führt sie nicht).
+ *
+ * Gilt für Streaming-Termine, die ein Magazin meldet (Disc, TV und Kino haben andere Belege). Der Zustand wird aus `sources`
+ * und den Belegen abgeleitet, es gibt kein Handfeld:
+ * - `gemeldet`: nur Magazine sagen es.
+ * - `bestaetigt`: eine andere Quelle, JustWatch, ein Handbeleg oder ein Beleg am Weg nennt denselben Titel (also dieselbe Staffel) beim selben Anbieter.
+ * - `widerlegt`: Ein Handbeleg zeigt den Titel dort nicht.
+ * Bei einem Prime-Zusatzkanal zählt nur ein Handbeleg, der den Kanal nennt: „bei Prime“ sagt nichts über Aniverse.
+ */
+import { adressKern } from './adresse-kern.ts'
+import type { Release, ReleaseEvent, StreamLink, Title } from './types.ts'
+
+export type AnbieterStand = 'gemeldet' | 'bestaetigt' | 'widerlegt'
+
+/** Seiten, die über Anbieter berichten, ohne selbst anzubieten. */
+export const MAGAZINE: Record<string, string> = { 'anime2you.de': 'Anime2You', 'anisearch.de': 'aniSearch', 'manime.de': 'Manime' }
+
+/** Kanalname am Release → `benefitId` der Kaufbox (nur Kanäle, die ein Termin tragen kann). */
+const KANAL_KENNUNG: Record<string, string> = { aniverse: 'aniversede', crunchyroll: 'crunchyrollde', adn: 'animedigitalde' }
+
+const OHNE_ANBIETER = new Set(['disc', 'tv', 'kino'])
+
+/** Was der Zustand von einem Handbeleg liest (`DubCheck` ist eine Obermenge davon). */
+export interface StandBeleg {
+  anilistId: number
+  platform: string
+  url?: string
+  dub?: boolean
+  available?: boolean
+  checkedAt?: string
+  note?: string
+}
+
+const wirt = (url: string): string => /^https?:\/\/(?:www\.)?([^/]+)/.exec(url)?.[1] ?? ''
+
+/** Die Magazine hinter den Quellen eines Releases; leer, wenn keines dabei ist. */
+export function magazineVon(sources: readonly string[] = []): string[] {
+  return [...new Set(sources.flatMap((u) => MAGAZINE[wirt(u)] ?? []))]
+}
+
+/** Zählt dieses Release für den Zustand? Nur Streaming mit mindestens einem Magazin als Quelle. */
+export const mitZustand = (r: Pick<Release, 'platform' | 'sources'>): boolean => !OHNE_ANBIETER.has(r.platform) && magazineVon(r.sources).length > 0
+
+/** Die Seiten, die eine Meldung der Erweiterung nennt: Adresse, gelesene Seite und geöffnete Seite. */
+function seitenDesBelegs(b: StandBeleg): string[] {
+  const notiz = [...(b.note ?? '').matchAll(/(?:Amazon-Seite|Seitenadresse:) ([A-Z0-9]{10,26})/g)].map((m) => m[1]!)
+  return [...(b.url ? [adressKern(b.url)] : []), ...notiz]
+}
+
+/** Die `benefitId`-Liste der Meldung; `undefined`, wenn sie keine trägt. */
+function abosDesBelegs(b: StandBeleg): string[] | undefined {
+  const liste = /Abos: ([^—"]+)/.exec(b.note ?? '')?.[1]
+  if (!liste || /keine Angabe/.test(liste)) return undefined
+  return liste.split(/[,\s]+/).filter(Boolean)
+}
+
+type Urteil = 'ja' | 'nein' | undefined
+
+/**
+ * Was sagt ein Handbeleg über dieses Release? Ein Ja zum Titel zählt von jedem Tag, „ohne Deutsch“ bestätigt nichts.
+ * Ein Nein zählt erst ab dem Starttag (vorher sagt es nichts), ebenso alles über einen Zusatzkanal: Er führt Titel nur zeitweise.
+ */
+function urteilDesBelegs(r: Release, b: StandBeleg): Urteil {
+  if (b.anilistId !== r.titleId || b.platform !== r.platform || !b.checkedAt) return undefined
+  const nachStart = b.checkedAt >= (r.schedule.firstEpisodeDate ?? '')
+  const seite = r.meldungSeite ? adressKern(r.meldungSeite) : undefined
+  const aufDerSeite = !seite || seitenDesBelegs(b).includes(seite)
+  if (b.available === false) return nachStart && (aufDerSeite || !b.url) ? 'nein' : undefined
+  if (!r.kanal) return b.dub === false ? undefined : 'ja'
+  const kennung = KANAL_KENNUNG[r.kanal.toLowerCase()]
+  const abos = abosDesBelegs(b)
+  if (!nachStart || !kennung || !abos) return undefined
+  if (abos.includes(kennung)) return b.dub === false ? undefined : 'ja'
+  return seite && aufDerSeite ? 'nein' : undefined
+}
+
+/** Belegt ein Weg des Titels denselben Anbieter? Nicht bei Kanälen und nicht mit Wegen, die nur aus dem Termin selbst stammen. */
+function wegBestaetigt(r: Release, streams: readonly StreamLink[] = []): boolean {
+  if (r.kanal) return false
+  return streams.some((s) => {
+    if (s.platform !== r.platform || s.herkunft === 'termin') return false
+    if (s.herkunft === 'justwatch' || s.dubQuelle === 'justwatch') return true
+    return s.dub === true && !s.dubAbgeleitet && Boolean(s.dubBeleg)
+  })
+}
+
+/** Der Zustand eines Releases; `undefined`, wenn er für diese Art Termin nicht gilt (`mitZustand`). */
+export function anbieterStand(r: Release, belege: readonly StandBeleg[], streams?: readonly StreamLink[]): AnbieterStand | undefined {
+  if (!mitZustand(r)) return undefined
+  if (r.sources.some((u) => !MAGAZINE[wirt(u)])) return 'bestaetigt'
+  if (Object.keys(r.schedule.observed ?? {}).length) return 'bestaetigt'
+  /* Widersprechen sich Belege, gilt der jüngste; am selben Tag das Ja. */
+  const urteile = belege.flatMap((b) => {
+    const urteil = urteilDesBelegs(r, b)
+    return urteil ? [{ urteil, am: b.checkedAt! }] : []
+  })
+  urteile.sort((a, b) => b.am.localeCompare(a.am) || (a.urteil === 'ja' ? -1 : 1))
+  if (urteile[0]) return urteile[0].urteil === 'ja' ? 'bestaetigt' : 'widerlegt'
+  return wegBestaetigt(r, streams) ? 'bestaetigt' : 'gemeldet'
+}
+
+/** Nimmt widerlegte Releases aus der Liste (vor dem Auffalten: kein Termin, kein Weg, keine Meldung) und liefert sie. */
+export function entferneWiderlegte(releases: Release[], belege: readonly StandBeleg[]): Release[] {
+  const weg = new Set(releases.filter((r) => anbieterStand(r, belege) === 'widerlegt'))
+  if (!weg.size) return []
+  releases.splice(0, releases.length, ...releases.filter((r) => !weg.has(r)))
+  return [...weg]
+}
+
+/** Wie verlässlich eine Quelle ist: Releases je Magazin und Zustand (`meta.anbieterStand`). */
+export type StandJeQuelle = Record<string, Record<AnbieterStand, number>>
+
+/** Anbieter samt Kanal: Schlüssel, unter dem Weg und Termin zusammengehören. */
+const anbieterSchluessel = (platform: string, kanal?: string): string => `${platform}|${(kanal ?? '').toLowerCase()}`
+
+/** Trägt `gemeldet` an Releases, Terminen und den Wegen, für die es nichts Bestätigtes gibt; `widerlegt` zählt in der Kennzahl mit. */
+export function kennzeichneGemeldet(
+  { releases, events, titles, widerlegt = [] }: { releases: Release[]; events: ReleaseEvent[]; titles: ReadonlyMap<number, Title>; widerlegt?: readonly Release[] },
+  belege: readonly StandBeleg[],
+): StandJeQuelle {
+  const kennzahl: StandJeQuelle = {}
+  const zaehle = (r: Release, stand: AnbieterStand | undefined): void => {
+    if (!stand) return
+    for (const quelle of magazineVon(r.sources)) (kennzahl[quelle] ??= { gemeldet: 0, bestaetigt: 0, widerlegt: 0 })[stand]++
+  }
+  for (const r of widerlegt) zaehle(r, 'widerlegt')
+  const quelleJeSlug = new Map<string, string>()
+  const offenJeTitel = new Map<number, Map<string, string>>()
+  const bestaetigtJeTitel = new Map<number, Set<string>>()
+  for (const r of releases) {
+    const schluessel = anbieterSchluessel(r.platform, r.kanal)
+    delete r.gemeldet
+    const stand = anbieterStand(r, belege, titles.get(r.titleId)?.streams)
+    zaehle(r, stand)
+    if (stand === 'gemeldet') {
+      r.gemeldet = magazineVon(r.sources)[0]!
+      quelleJeSlug.set(r.slug, r.gemeldet)
+      offenJeTitel.set(r.titleId, (offenJeTitel.get(r.titleId) ?? new Map()).set(schluessel, r.gemeldet))
+    } else if (r.platform !== 'disc') {
+      bestaetigtJeTitel.set(r.titleId, (bestaetigtJeTitel.get(r.titleId) ?? new Set()).add(schluessel))
+    }
+  }
+  for (const e of events) {
+    const quelle = quelleJeSlug.get(e.releaseSlug)
+    if (quelle) e.gemeldet = quelle
+  }
+  for (const [id, offen] of offenJeTitel) {
+    for (const s of titles.get(id)?.streams ?? []) {
+      const schluessel = anbieterSchluessel(s.platform, s.kanal)
+      const quelle = offen.get(schluessel)
+      const belegt = bestaetigtJeTitel.get(id)?.has(schluessel) || (s.dub === true && !s.dubAbgeleitet && s.herkunft !== 'termin' && !s.kanal) || s.herkunft === 'justwatch'
+      if (quelle && !belegt) s.gemeldet = quelle
+    }
+  }
+  return kennzahl
+}

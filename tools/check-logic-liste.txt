@@ -1237,5 +1237,7 @@ tools/daten-detektiv-regeln-rundgang.test.ts
 tools/daten-detektiv-seite-laden.test.ts
 tools/daten-detektiv-entschieden.test.ts
 pipeline/check-gesehen-bis-stapel.ts
+pipeline/check-gesehen-abgleich.ts
+pipeline/check-gesehen-verdrahtung.ts
 pipeline/check-gesehen-feld.ts
 pipeline/check-cours-hinweis.ts

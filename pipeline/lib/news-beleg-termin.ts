@@ -20,5 +20,5 @@ export function belegZumTermin(r: Release): string | undefined {
 
 /** Die Belege mit diesem Dokument an erster Stelle; keines fällt weg. */
 export function vorneweg<T extends { url: string }>(belege: T[], url: string | undefined): T[] {
-  return [...belege].sort((a, b) => Number(b.url === url) - Number(a.url === url))
+  return [...belege.filter((b) => b.url === url), ...belege.filter((b) => b.url !== url)]
 }

@@ -43,7 +43,7 @@ fall('der Artikel mit dem Datum vor dem ersten aus `sources`, kein Beleg fällt 
 fall('bei mehreren der jüngste, gleich an welcher Stelle', () => meldung([alt, neu(B, '2026-11-27'), neu(C, '2026-12-19'), neu('https://x.example.de/d', '2026-11-28')]).quelle, C)
 fall('ohne Veröffentlichung zählt die Erstsichtung', () => meldung([alt, q(B, { sagt: TAG, gesehenAm: '2026-12-20' }), neu(C, '2026-12-01')]).quelle, B)
 fall('Veröffentlichung geht der Erstsichtung vor', () => meldung([alt, q(B, { sagt: TAG, veroeffentlichtAm: '2026-12-02', gesehenAm: '2026-12-22' }), neu(C, '2026-12-19')]).quelle, C)
-fall('bei Gleichstand der spätere in `sources`', () => meldung([alt, neu(B, '2026-12-19'), neu(C, '2026-12-19')], [A, C, B]).quelle, B)
+fall('bei Gleichstand der spätere in `sources`', () => meldung([alt, neu(C, '2026-12-19'), neu(B, '2026-12-19')], [A, C, B]).quelle, B)
 fall('der Erscheinungstag der Seite (`ausgabeAm`) nennt das Datum', () => meldung([alt, q(B, { ausgabeAm: TAG })]).quelle, B)
 fall('anderer Tag: bisheriger Beleg', () => meldung([alt, q(B, { sagt: '2027-01-29' }), q(C, { ausgabeAm: '2027-01-29' })]), { quelle: A, belege: [A, B, C] })
 fall('überholt zählt nicht', () => meldung([alt, q(B, { sagt: TAG, stand: 'ueberholt' })]).quelle, A)

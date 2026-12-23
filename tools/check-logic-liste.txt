@@ -259,6 +259,7 @@ pipeline/check-datei-kennungen.ts
 pipeline/check-daten-adressen.ts
 pipeline/check-daten-kennung.ts
 pipeline/check-daten-zaehler.ts
+pipeline/check-db-demnaechst.ts
 pipeline/check-db-karte-lauf.ts
 pipeline/check-db-relevanz.ts
 pipeline/check-db-staffel-kachel.ts

@@ -1,11 +1,14 @@
 /**
- * Bestandsteil zum Falten der Cartoon-Wege: Das Panel (`sortiereNachZugang`) zeigt für Om Nom Stories nicht mehr 56 Pillen,
- * und jedes Rohstück trägt die Aussage seiner Pille (Haken-Art gleich, Bereiche vereinigt); an jedem Cartoon gehen beim Falten keine Folgen verloren. Die Zeilen selbst (`streamZeilen`, Aufrufer von `teilAngaben`)
- * stehen einmal je Angabe da: Jack „Fg. 2–11 · Staffel 2", nie zusätzlich „Flg. 2–11". Fängt die Aufrufer, die
- * `check-cartoon-wege-falten.ts` nicht sieht. Läuft in `check:bestand`.
+ * Bestandsteil zum Falten der Cartoon-Wege: An jedem Cartoon gehen beim Falten im Panel (`sortiereNachZugang`) keine Folgen verloren, jedes
+ * Rohstück trägt die Aussage seiner Pille (Haken-Art gleich, Bereiche vereinigt), und die Zeile jeder Teil-Pille (`streamZeilen`, Aufrufer von
+ * `teilAngaben`) nennt ihre Folgen genau einmal („Fg. 2–11“ oder „Flg. 2–11“, nie beide) und die Staffel, wo der Ausschnitt Staffeln trifft.
+ * Fängt die Aufrufer, die `check-cartoon-wege-falten.ts` nicht sieht. Läuft in `check:bestand`.
+ *
+ * Kein Fall hängt an einem einzelnen echten Titel (23.12.2026): Bis dahin musste Om Nom Stories eine Zeile mit „Flg.“ haben. TMDB zählte in
+ * Staffel 6 eine Folge weniger als JustWatch, der Bau verteilte den Weg darum nicht mehr (`waehleStaffeln`), und der Tageslauf blieb rot liegen.
+ * Die Zeilen werden an allen Cartoons geprüft und an zwei Kunstfällen, die auch ohne passenden Titel im Bestand laufen.
  */
 import type { ReactElement } from 'react'
-import { renderToStaticMarkup } from 'react-dom/server'
 import { sortiereNachZugang } from '../web/src/components/detail/wege-sortieren.ts'
 import { streamZeilen } from '../web/src/components/detail/wege-zeilen.tsx'
 import { folgenAuskunft } from '../web/src/components/detail/folgen-angabe.ts'
@@ -14,14 +17,9 @@ import { todayIso } from '../shared/time.ts'
 import { readJson } from './lib/util.ts'
 import type { Release, StreamLink, Title } from '../shared/types.ts'
 
-const OM_NOM = -57480
-const JACK = -92684
-const MAX_PILLEN_OM_NOM = 12
-
 const cartoonsRoh = readJson<Title[] | null>('public/data/cartoons.json', null)
 const cartoons = cartoonsRoh ?? []
-const pillen = (id: number) =>
-  sortiereNachZugang({ title: cartoons.find((t) => t.id === id) }).flatMap((g) => g.plattformen)
+const pillenVon = (title: Title): StreamLink[] => sortiereNachZugang({ title }).flatMap((g) => g.plattformen)
 let fehler = 0
 function pruefe(ok: boolean, text: string): void {
   if (ok) return
@@ -30,8 +28,13 @@ function pruefe(ok: boolean, text: string): void {
 }
 pruefe(cartoonsRoh !== null && cartoons.length > 0, 'public/data/cartoons.json fehlt oder ist leer: nichts zu prüfen')
 
-/** Unterzeile und Tooltip jeder Stream-Pille, wie sie das Panel zusammensetzt (echte Daten, echte Texte, ohne Termine). */
-function zeilenTexte(title: Title): { name: string; unten: string; titel: string }[] {
+interface Zeile {
+  unten: string
+  titel: string
+}
+
+/** Unterzeile und Tooltip jeder Stream-Pille, wie sie das Panel zusammensetzt (echte Texte, ohne Termine); die Anbieter-Pillen stehen vorn, in der Reihenfolge von `pillenVon`. */
+function zeilenTexte(title: Title): Zeile[] {
   const t = translate
   const releases: Release[] = []
   const heute = todayIso()
@@ -47,8 +50,9 @@ function zeilenTexte(title: Title): { name: string; unten: string; titel: string
     releases,
     tvVorbei: [],
   }) as ReactElement<{ name: unknown; unten?: string; titel?: string }>[]
-  return zeilen.filter((z) => z.props.name !== undefined).map((z) => ({ name: renderToStaticMarkup(z.props.name as never).replace(/<[^>]+>/g, ''), unten: z.props.unten ?? '', titel: z.props.titel ?? '' }))
+  return zeilen.filter((z) => z.props.name !== undefined).map((z) => ({ unten: z.props.unten ?? '', titel: z.props.titel ?? '' }))
 }
+
 /** Die Folgen, die die Teilwege eines Titels je Anbieter und Zugang abdecken (Adressen zusammen: `sortiereNachZugang` legt gleiche Wege zusammen). */
 function abgedeckt(wege: StreamLink[]): Map<string, Set<number>> {
   const je = new Map<string, Set<number>>()
@@ -94,62 +98,105 @@ function pruefeAussagen(t: Title, gezeigt: StreamLink[]): void {
   for (const p of gezeigt) pruefe(adressen.has(`${p.platform}|${p.url}`), `${t.id} ${p.platform}: Adresse „${p.url}“ der Pille steht nicht im Datensatz`)
 }
 
-/** Eigenschaften der Faltung an jedem Cartoon: nichts geht verloren, nichts Faltbares bleibt getrennt, nichts Verschiedenes wird vermengt. */
-function pruefeAlleCartoons(): void {
-  for (const t of cartoons) {
-    const gezeigt = sortiereNachZugang({ title: t }).flatMap((g) => g.plattformen)
-    pruefeAbdeckung(t, gezeigt)
-    pruefeAussagen(t, gezeigt)
-    const getrennt = gezeigt.some((a) => gezeigt.some((b) => schliessenAn(a, b)))
-    pruefe(!getrennt, `${t.id}: zwei Pillen, die zusammengehören`)
-  }
-}
-const vorkommen = (text: string, muster: RegExp) => text.match(muster)?.length ?? 0
+const vorkommen = (text: string, muster: string) => text.match(new RegExp(muster, 'g'))?.length ?? 0
 
-/** Jacks Netflix-Zeilen: je Pille eine Zeile; wo die Pille ein Teilweg ist, stehen Folgen und Staffel genau einmal und der Tooltip nennt den Ausschnitt. */
-function pruefeJackZeilen(): void {
-  const titel = cartoons.find((x) => x.id === JACK)
-  const netflix = pillen(JACK).filter((s) => s.platform === 'netflix')
-  if (!titel || !netflix.some((s) => s.teilBereich)) {
-    console.log('⚠ WARNUNG Cartoon-Wege falten (Bestand): Jack ohne Netflix-Teilwege im Bestand, Anker übersprungen')
-    return
-  }
-  const zeilen = zeilenTexte(titel).filter((z) => z.name === 'Netflix')
-  pruefe(zeilen.length === netflix.length, `Jack: ${zeilen.length} Netflix-Zeilen für ${netflix.length} Netflix-Pillen`)
-  zeilen.forEach((z, i) => {
-    if (!netflix[i]?.teilBereich) return
-    pruefe(vorkommen(z.unten, /Fg\./g) === 1 && !z.unten.includes('Flg.'), `Jack: Folgen nicht genau einmal in „${z.unten}“`)
-    pruefe(/Staffel \d/.test(z.unten), `Jack: keine Staffelangabe in „${z.unten}“`)
-    pruefe(z.titel.includes('Dieser Eintrag umfasst dort die Folge'), `Jack: Tooltip nennt den Ausschnitt nicht: „${z.titel}“`)
+/** Eigenes Orakel (bewusst nicht `staffelSpanne`): die Staffeln, deren Grenzen der Ausschnitt genau trifft, als Text „3“ oder „1–2“. */
+function staffelSoll(title: Title, teil: { von: number; bis: number }): string | undefined {
+  const staffeln = title.staffeln ?? []
+  const enden = staffeln.map((_, i) => staffeln.slice(0, i + 1).reduce((n, s) => n + s.folgen, 0))
+  const erste = [0, ...enden].indexOf(teil.von - 1)
+  const letzte = enden.indexOf(teil.bis)
+  if (erste < 0 || letzte < erste) return undefined
+  return erste === letzte ? `${staffeln[erste]!.nr}` : `${staffeln[erste]!.nr}–${staffeln[letzte]!.nr}`
+}
+
+/** Wie viele Zeilen `pruefeZeile` wirklich gesehen hat (Bestand und Kunstfälle); steht in der Ergebniszeile. */
+let zeilenGeprueft = 0
+
+/** Die Zeile einer Teil-Pille: Folgen genau einmal, Staffel genau dort, wo der Ausschnitt eine trifft, der Ausschnitt als Satz nur im Tooltip. */
+function pruefeZeile(t: Title, teil: { von: number; bis: number }, z: Zeile | undefined, wo: string): void {
+  zeilenGeprueft++
+  const einzeln = teil.von === teil.bis
+  const bereich = einzeln ? `${teil.von}` : `${teil.von}–${teil.bis}`
+  const unten = z?.unten ?? ''
+  pruefe(vorkommen(unten, `Fl?g\\. ${bereich}(?![\\d–])`) === 1, `${wo}: Folgen ${bereich} nicht genau einmal in „${unten}“`)
+  const staffel = staffelSoll(t, teil)
+  pruefe(vorkommen(unten, 'Staffel \\d') === (staffel ? 1 : 0), `${wo}: ${staffel ? `Staffel ${staffel} nicht genau einmal` : 'Staffel ohne Staffelgrenze'} in „${unten}“`)
+  if (staffel) pruefe(vorkommen(unten, `Staffel ${staffel}(?![\\d–])`) === 1, `${wo}: Staffel ${staffel} fehlt in „${unten}“`)
+  pruefe(!unten.includes('Dieser Eintrag'), `${wo}: Tooltip-Text in der Unterzeile „${unten}“`)
+  const satz = `Dieser Eintrag umfasst dort die ${einzeln ? `Folge ${teil.von}` : `Folgen ${teil.von} bis ${teil.bis}`}`
+  pruefe((z?.titel ?? '').split('\n').includes(satz), `${wo}: Tooltip nennt den Ausschnitt nicht: „${z?.titel}“`)
+}
+
+/**
+ * Alle Eigenschaften an einem Titel: nichts geht verloren, nichts Faltbares bleibt getrennt, nichts Verschiedenes wird vermengt, jede Teil-Pille
+ * nennt ihren Ausschnitt. Rückgabe: die Zeilen der Teil-Pillen.
+ */
+function pruefeTitel(t: Title): Zeile[] {
+  const gezeigt = pillenVon(t)
+  pruefeAbdeckung(t, gezeigt)
+  pruefeAussagen(t, gezeigt)
+  pruefe(!gezeigt.some((a) => gezeigt.some((b) => schliessenAn(a, b))), `${t.id}: zwei Pillen, die zusammengehören`)
+  if (!gezeigt.some((s) => s.teilBereich)) return []
+  const zeilen = zeilenTexte(t)
+  gezeigt.forEach((s, i) => {
+    if (s.teilBereich) pruefeZeile(t, s.teilBereich, zeilen[i], `${t.id} ${s.platform}`)
   })
+  return zeilen.filter((_, i) => gezeigt[i]?.teilBereich)
 }
 
-/** Om-Nom-Anker: Pillenzahl, Staffel und Folgen je Zeile; übersprungen, wenn der Titel im Bestand fehlt (die Eigenschaften aller Cartoons laufen trotzdem). */
-function pruefeOmNom(): void {
-  const om = pillen(OM_NOM)
-  if (om.length === 0) {
-    console.log('⚠ WARNUNG Cartoon-Wege falten (Bestand): Om Nom Stories nicht im Bestand, Anker übersprungen')
-    return
+const teilweg = (platform: StreamLink['platform'], von: number, bis: number, extra: Partial<StreamLink> = {}): StreamLink =>
+  ({ platform, url: `https://${platform}.invalid/serie`, teilBereich: { von, bis }, ...extra })
+const haken = (von: number, bis: number, dub: boolean): StreamLink => teilweg('netflix', von, bis, { dub, dubRanges: [{ from: von, to: bis, dub }] })
+const staffeln = (...folgen: number[]) => folgen.map((n, i) => ({ nr: i + 1, folgen: n }))
+const JW: Partial<StreamLink> = { dubQuelle: 'justwatch', dubStand: '2026-12-14', dubHintOnly: true }
+
+/** Kunstfälle in der Form der beiden Anlassfälle, Zeilen wörtlich: Wege ohne Haken mit JustWatch-Hinweis in der Mitte (Om Nom Stories; dazu Ausschnitte, die keine Staffel treffen) und Wege mit Haken (Jack, der Monsterschreck). */
+const KUNSTFAELLE: { titel: Partial<Title>; zeilen: string[] }[] = [
+  {
+    titel: {
+      id: -900001,
+      episodes: 49,
+      staffeln: staffeln(11, 10, 8, 10, 10),
+      staffelnQuelle: 'justwatch',
+      streams: [teilweg('disneyplus', 1, 11), teilweg('disneyplus', 12, 21), teilweg('disneyplus', 22, 29, JW), teilweg('disneyplus', 30, 39), teilweg('disneyplus', 40, 49), teilweg('rtlplus', 5, 9), teilweg('rtlplus', 11, 11)],
+    },
+    zeilen: ['Staffel 1–2 · Flg. 1–21', 'JustWatch-Stand 14.12.2026 · Staffel 3 · Flg. 22–29', 'Staffel 4–5 · Flg. 30–49', 'Flg. 5–9', 'Flg. 11'],
+  },
+  {
+    titel: {
+      id: -900002,
+      episodes: 31,
+      staffeln: staffeln(1, 10, 10, 10),
+      staffelnQuelle: 'handbeleg',
+      streams: [haken(1, 1, true), haken(2, 11, false), haken(12, 21, true), haken(22, 31, true)],
+    },
+    zeilen: ['Fg. 1 · Staffel 1', 'Staffel 2 · Flg. 2–11', 'Fg. 12–31 · Staffel 3–4'],
+  },
+]
+
+/** Die Kunstfälle laufen durch dieselben Eigenschaften und zeigen genau die erwarteten Unterzeilen, also auch genau so viele Pillen. Rückgabe: ihre Zahl. */
+function pruefeKunstfaelle(): number {
+  for (const k of KUNSTFAELLE) {
+    const unten = pruefeTitel(k.titel as Title).map((z) => z.unten)
+    pruefe(unten.join('\n') === k.zeilen.join('\n'), `Kunstfall ${k.titel.id}: Zeilen „${unten.join('“, „')}“ statt „${k.zeilen.join('“, „')}“`)
   }
-  pruefe(om.length <= MAX_PILLEN_OM_NOM, `Om Nom Stories zeigt ${om.length} Pillen (höchstens ${MAX_PILLEN_OM_NOM})`)
-  // Die Zeilen: Staffel und Folgen stehen je Pille genau einmal.
-  const omZeilen = zeilenTexte(cartoons.find((x) => x.id === OM_NOM)!).filter((z) => z.unten.includes('Flg.'))
-  // Eigenschaft statt Zahl: wie viele Ausschnitte JustWatch trennt, wechselt mit den Live-Daten (18.10.2026: 6 → 3).
-  pruefe(omZeilen.length >= 1, 'Om Nom: keine Zeile mit Folgenausschnitt')
-  for (const z of omZeilen) {
-    pruefe(/Staffel \d/.test(z.unten), `Om Nom ${z.name}: keine Staffelangabe in „${z.unten}“`)
-    pruefe(vorkommen(z.unten, /Flg\./g) === 1, `Om Nom ${z.name}: „Flg.“ nicht genau einmal in „${z.unten}“`)
-    pruefe(!z.unten.includes('Dieser Eintrag'), `Om Nom ${z.name}: Tooltip-Text in der Unterzeile „${z.unten}“`)
-    pruefe(z.titel.includes('Dieser Eintrag umfasst dort die Folge'), `Om Nom ${z.name}: Tooltip nennt den Ausschnitt nicht: „${z.titel}“`)
-  }
+  return KUNSTFAELLE.length
+}
+
+/** Alle Cartoons; die Zahl der gefundenen Fälle steht im Lauf-Log, fehlt eine Form ganz, sagt es eine Warnung. */
+function pruefeAlleCartoons(): void {
+  const jeTitel = cartoons.map(pruefeTitel).filter((zeilen) => zeilen.length)
+  const alle = jeTitel.flat()
+  const flg = alle.filter((z) => z.unten.includes('Flg.')).length
+  console.log(`Cartoon-Wege falten (Bestand): ${jeTitel.length} Cartoons mit Teilweg, Zeilen: ${flg} mit „Flg.“, ${alle.length - flg} mit „Fg.“`)
+  for (const [form, anzahl] of [['„Flg.“', flg], ['„Fg.“', alle.length - flg]] as const)
+    if (anzahl === 0) console.log(`⚠ WARNUNG Cartoon-Wege falten (Bestand): kein Cartoon mit einer Zeile ${form} im Bestand, geprüft nur am Kunstfall`)
 }
 
 pruefeAlleCartoons()
-pruefeOmNom()
-// Jacks Bücher haben je einen eigenen Beleg; ihre Getrenntheit prüft `pruefeAussagen`, hier nur der Haken (Vorhandensein und Anzahl wechseln mit den Daten).
-const jack = pillen(JACK).filter((s) => s.platform === 'netflix' && s.teilBereich)
-pruefe(jack.every((s) => s.dub), `Jack: ${jack.length} Netflix-Teilpillen, nicht jede mit Haken`)
-pruefeJackZeilen()
+const kunstfaelle = pruefeKunstfaelle()
+console.log(`Cartoon-Wege falten (Bestand): dazu ${kunstfaelle} Kunstfälle, zusammen ${zeilenGeprueft} Zeilen geprüft`)
 
 if (fehler) {
   console.log(`VERSTÖSSE: ${fehler}`)

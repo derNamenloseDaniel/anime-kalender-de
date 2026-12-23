@@ -657787,7 +657787,7 @@
         "86: Eighty Six - Part 2"
       ]
     },
-    "fetchedAt": "2026-11-23T04:07:42.415Z"
+    "fetchedAt": "2026-12-23T06:01:53.921Z"
   },
   "131598": {
     "anisearchId": 15923,
@@ -659955,7 +659955,7 @@
         "The Cuckoo’s Fiancée"
       ]
     },
-    "fetchedAt": "2026-11-23T04:07:49.201Z"
+    "fetchedAt": "2026-12-23T06:02:01.198Z"
   },
   "132055": {
     "anisearchId": 16169,
@@ -758423,7 +758423,7 @@
         "Beyblade Burst Staffel 7"
       ]
     },
-    "fetchedAt": "2026-11-23T04:08:09.570Z"
+    "fetchedAt": "2026-12-23T06:02:15.693Z"
   },
   "166093": {
     "anisearchId": 18503,
@@ -782517,6 +782517,67 @@
     },
     "fetchedAt": "2026-10-09T09:35:20.606Z"
   },
+  "173334": {
+    "anisearchId": 22145,
+    "streams": [],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Wanpaku! Touken Ranbu",
+          "titleNative": "Wanpaku! Tōken Ranbu",
+          "status": "Zukünftig",
+          "released": "06.01.2027 - ?"
+        },
+        {
+          "language": "Englisch",
+          "title": "Wanpaku! Touken Ranbu",
+          "status": "Zukünftig",
+          "released": "06.01.2027 - ?",
+          "publisher": [
+            "MediaLink Entertainment Limited",
+            "Amazon.com, Inc.",
+            "REMOW Co., Ltd."
+          ]
+        },
+        {
+          "language": "Deutsch",
+          "status": "Zukünftig",
+          "released": "06.01.2027 - ?",
+          "publisher": [
+            "Animation Digital Network (DE)"
+          ]
+        },
+        {
+          "language": "Französisch",
+          "status": "Zukünftig",
+          "released": "06.01.2027 - ?",
+          "publisher": [
+            "Animation Digital Network"
+          ]
+        }
+      ],
+      "issues": [
+        "Episodenanzahl: vorläufige Schätzung"
+      ],
+      "format": "TV-Serie",
+      "episodes": 12,
+      "episodesEstimated": true,
+      "season": "Winter 2026/27",
+      "adaptedFrom": "Videospiel",
+      "websites": [
+        {
+          "name": "X",
+          "url": "https://x.com/wnpk_tkrb_s"
+        },
+        {
+          "name": "Touken Ranbu Athree3pr",
+          "url": "https://touken-ranbu.athree3pr.com/"
+        }
+      ]
+    },
+    "fetchedAt": "2026-12-23T06:02:30.185Z"
+  },
   "173335": {
     "anisearchId": 19012,
     "descriptionDe": "Sieben Jahre sind inzwischen vergangen, seit die Menschheit von einer großen Katastrophe heimgesucht wurde. Auf den ersten Blick ist Kamitsubaki City, das selbst nach den Schrecken der Vergangenheit floriert, ein Leuchtturm moderner urbaner Perfektion – hoch entwickelte Technologie, weitläufige Stadtlandschaften und friedliebende Bürger. Doch was die Bewohner der Metropole nicht wissen, ist, dass in den Schatten hinter der glänzenden Fassade der Stadt Tesseractoren lauern, die das empfindliche Gleichgewicht zu zerstören drohen.\n\nDiese Monster sorgen schließlich sogar für Störungen bei der Infrastruktur und den digitalen Systemen, weswegen schnell eingeschritten werden muss. So kommt es, dass eine mysteriöse Organisation von Hexen, die jeweils über einzigartige, musikbasierte Kräfte verfügen, hinzugezogen wird, um Nachforschungen durchzuführen und die friedlichen Bürger zu beschützen. Diese »singenden Hexen« werden dafür aber nicht weniger als die Wahrheit hinter den dunklen Geheimnissen von Kamitsubaki City aufdecken müssen. Können sie mit ihrer Musik, Harmonie und ein wenig Magie die Ordnung in der Hightech-Metropole wiederherstellen? \n\nQuelle: www.anisearch.de/anime/19012",
@@ -784258,7 +784319,7 @@
         "Nukige Mitai na Shima ni Sunderu Watashi wa Dou Surya Ii desu ka? (抜きゲーみたいな島に住んでる貧乳はどうすりゃいいですか？)"
       ]
     },
-    "fetchedAt": "2026-12-23T04:01:26.145Z"
+    "fetchedAt": "2026-12-23T06:01:24.875Z"
   },
   "174390": {
     "anisearchId": 19453,
@@ -792656,7 +792717,7 @@
         "Bakugan: Revolution"
       ]
     },
-    "fetchedAt": "2026-11-23T04:08:16.318Z"
+    "fetchedAt": "2026-12-23T06:02:22.956Z"
   },
   "177175": {
     "anisearchId": 19243,
@@ -845802,7 +845863,8 @@
           "released": "03.04.2026 - 26.06.2026",
           "publisher": [
             "Crunchyroll",
-            "The Walt Disney Company"
+            "The Walt Disney Company",
+            "KSM Anime"
           ]
         },
         {
@@ -845885,7 +845947,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-23T04:08:02.823Z"
+    "fetchedAt": "2026-12-23T06:02:08.446Z"
   },
   "196187": {
     "anisearchId": 20774,
@@ -880964,6 +881026,37 @@
     },
     "fetchedAt": "2026-10-26T06:01:47.913Z"
   },
+  "218938": {
+    "anisearchId": 22180,
+    "streams": [],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Hotaru no Yomeiri: Choitashi",
+          "titleNative": "ホタルの嫁入り ちょいたし",
+          "status": "Laufend",
+          "released": "12.10.2026 - ?"
+        }
+      ],
+      "issues": [
+        "Episodenanzahl: vorläufige Schätzung"
+      ],
+      "format": "Web",
+      "episodes": 12,
+      "episodesEstimated": true,
+      "runtimeMinutes": 1,
+      "season": "Herbst 2026",
+      "studios": [
+        "NOKID inc."
+      ],
+      "adaptedFrom": "Manga",
+      "synonyms": [
+        "Firefly Wedding Mini Anime"
+      ]
+    },
+    "fetchedAt": "2026-12-23T06:02:37.416Z"
+  },
   "218956": {
     "anisearchId": 22081,
     "streams": [],
@@ -883331,6 +883424,41 @@
     },
     "fetchedAt": "2026-12-20T06:01:52.864Z"
   },
+  "221311": {
+    "anisearchId": 22178,
+    "streams": [],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Gekijouban Boku no Hero Academia",
+          "titleNative": "Gekijōban Boku no Hero Academia",
+          "status": "Zukünftig",
+          "released": "?"
+        }
+      ],
+      "format": "Film",
+      "episodes": 1,
+      "studios": [
+        "bones film inc."
+      ],
+      "adaptedFrom": "Manga",
+      "websites": [
+        {
+          "name": "Twitter",
+          "url": "https://twitter.com/heroaca_anime"
+        },
+        {
+          "name": "Heroaca Movie",
+          "url": "https://heroaca-movie.com/"
+        }
+      ],
+      "synonyms": [
+        "My Hero Academia the Movie"
+      ]
+    },
+    "fetchedAt": "2026-12-23T06:02:44.658Z"
+  },
   "221333": {
     "anisearchId": 21781,
     "streams": [],
@@ -883562,5 +883690,50 @@
       ]
     },
     "fetchedAt": "2026-12-21T06:16:29.493Z"
+  },
+  "221430": {
+    "anisearchId": 22182,
+    "streams": [],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Yokuaru Reijou Tensei da to Omota no ni",
+          "titleNative": "Yokuaru Reijō Tensei da to Omota no ni",
+          "status": "Zukünftig",
+          "released": "?"
+        }
+      ],
+      "issues": [
+        "Episodenanzahl: vorläufige Schätzung"
+      ],
+      "format": "TV-Serie",
+      "episodes": 12,
+      "episodesEstimated": true,
+      "studios": [
+        "100studio",
+        "NAMU Animation Co., Ltd."
+      ],
+      "adaptedFrom": "Web Novel",
+      "websites": [
+        {
+          "name": "X",
+          "url": "https://x.com/yokuaru_reijo"
+        },
+        {
+          "name": "Yokuaru Reijo",
+          "url": "https://yokuaru-reijo.com/"
+        }
+      ],
+      "synonyms": [
+        "Heunhan Binguimurin Jul Aratda",
+        "흔한 빙의물인 줄 알았다",
+        "Not Your Typical Reincarnation Story",
+        "Edith: Keine gewöhnliche Wiedergeburt",
+        "Una atípica historia de reencarnación",
+        "Une réincarnation presque ordinaire"
+      ]
+    },
+    "fetchedAt": "2026-12-23T06:02:51.894Z"
   }
 }

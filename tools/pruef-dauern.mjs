@@ -62,7 +62,7 @@ export function tabelle(werte) {
 
 function main(anzahl) {
   const repo = process.env.GH_REPO ?? 'derNamenloseDaniel/anime-kalender-de'
-  const gh = (pfad) => execFileSync('gh', ['api', pfad], { encoding: 'utf8', maxBuffer: 1 << 28, timeout: 120_000 })
+  const gh = (...args) => execFileSync('gh', ['api', ...args], { encoding: 'utf8', maxBuffer: 1 << 28, timeout: 120_000 })
   const laeufe = JSON.parse(gh(`repos/${repo}/actions/workflows/pr-pruefung.yml/runs?status=success&per_page=50`)).workflow_runs
   const werte = { tests: {}, logik: {} }
   let gelesen = 0
@@ -70,7 +70,7 @@ function main(anzahl) {
     if (gelesen >= anzahl) break
     const jobs = JSON.parse(gh(`repos/${repo}/actions/runs/${lauf.id}/jobs?per_page=100`)).jobs.filter((j) => JOBS.includes(j.name) && j.conclusion === 'success')
     if (jobs.length !== JOBS.length) continue
-    for (const j of jobs) werteAusLog(gh(`repos/${repo}/actions/jobs/${j.id}/logs`), werte)
+    for (const j of jobs) werteAusLog(gh('--allow-escape-sequences', `repos/${repo}/actions/jobs/${j.id}/logs`), werte)
     gelesen += 1
   }
   if (gelesen === 0) throw new Error('kein grüner Lauf mit allen vier Teiljobs gefunden')

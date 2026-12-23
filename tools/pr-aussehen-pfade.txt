@@ -28,6 +28,7 @@ tools/ansicht-such-icon-fokus.mjs
 tools/ansicht-termin-karte.mjs
 tools/ansicht-trefferprobe.mjs
 tools/ansicht-tv-reihe.mjs
+tools/aussehen-gruppe.mjs
 tools/bau-vergleich-log.mjs
 tools/bereich-auge-messen.mjs
 tools/bereich-auge-urteil.mjs

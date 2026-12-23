@@ -17,6 +17,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parse } from 'yaml'
+import { pruefeAussehen } from './pr-kette-aussehen.mjs'
 import { DATENBAU_NAME, pruefeDatenbau } from './pr-kette-datenbau.mjs'
 import { ortFehler, ortZeile } from './pr-kette-ort.mjs'
 import { WAECHTER_NAME, pruefeWaechter } from './pr-kette-waechter.mjs'
@@ -176,6 +177,7 @@ export function pruefeKette(doc, scripts, aktion) {
     ...pruefeAuflagen(doc, jobs, sammlerId, vorCommit),
     ...pruefeDatenbau(jobs),
     ...pruefeSchnellweg(jobs),
+    ...pruefeAussehen(jobs),
     ...pruefeWaechter(jobs),
     ...pruefeRahmen(doc, pflichtJobs, aktion),
   ]

@@ -10,6 +10,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { parse } from 'yaml'
+import { einzelbefehle } from './aussehen-gruppe.mjs'
 import { WURZELN } from './pr-aussehen-pfade.test.mjs'
 
 const WURZEL = resolve(import.meta.dirname, '..')
@@ -46,7 +47,7 @@ export function befehleVon(doc, mitMatrix) {
   const aus = []
   for (const job of Object.values(doc.jobs)) {
     for (const s of job.steps ?? []) if (typeof s.run === 'string') aus.push(schluessel(s.run))
-    if (mitMatrix) for (const e of job.strategy?.matrix?.include ?? []) aus.push(schluessel(e.befehl ?? ''))
+    if (mitMatrix) for (const e of job.strategy?.matrix?.include ?? []) aus.push(...einzelbefehle(e.befehl ?? '').map(schluessel))
   }
   return aus.filter(Boolean)
 }
@@ -95,7 +96,7 @@ function main() {
   const veraltet = veralteteAusnahmen(AUSNAHMEN, nachts, pr)
   assert.deepEqual(veraltet, [], `AUSNAHMEN veraltet (läuft jetzt im PR oder nicht mehr nachts): ${veraltet.join(', ')}`)
 
-  const matrix = prDoc.jobs.aussehen.strategy.matrix.include.map((e) => schluessel(e.befehl))
+  const matrix = prDoc.jobs.aussehen.strategy.matrix.include.flatMap((e) => einzelbefehle(e.befehl)).map(schluessel)
   const lose = ohneWurzel(matrix, WURZELN)
   assert.deepEqual(lose, [], `Matrix-Befehl ohne Wurzel in pr-aussehen-pfade: ${lose.join(', ')}`)
   console.log(`nachtlauf-bildpruefungen-im-pr.test: grün (${nachts.length} nachts, ${Object.keys(AUSNAHMEN).length} Ausnahmen, ${matrix.length} Matrix-Befehle)`)

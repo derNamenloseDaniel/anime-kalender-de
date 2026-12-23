@@ -114,7 +114,7 @@ function main() {
   const scripts = JSON.parse(readFileSync(resolve(WURZEL, 'package.json'), 'utf8')).scripts
   const namen = Object.keys(scripts).filter((n) => WURZELN.some((w) => n === w || n.startsWith(`${w}-`)))
   const dateien = huelle(namen.flatMap((n) => [...skripteVon(scripts, n)]))
-  const muss = [...dateien, 'package.json', 'web/src/main.tsx', '.github/workflows/pr-pruefung.yml']
+  const muss = [...dateien, 'tools/aussehen-gruppe.mjs', 'package.json', 'web/src/main.tsx', '.github/workflows/pr-pruefung.yml']
   const fehlen = muss.filter((d) => !ausdruck.test(d))
   assert.deepEqual(fehlen, [], `lösen den Job aussehen nicht aus: ${fehlen.join(', ')}`)
   assert.ok(dateien.size >= 15, `zu wenige Werkzeuge erkannt (${dateien.size})`)

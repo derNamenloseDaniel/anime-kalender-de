@@ -44,7 +44,6 @@ import { todayIso } from '../shared/time.ts'
 import { verdachtsFelder, verdachtHinweis, verdachtsfaelle } from './verdacht.mjs'
 import { ausgeblendet, brauchtUrteil, eintragsInfo, ladeBestand, ladeCartoons, nachRang, regeln, wartet } from './pruef-bestand.mjs'
 import { nachschlagVon } from './prime-nachschlag.mjs'
-import { ergaenzeGemeldete } from './pruefliste-gemeldet.mjs'
 import { kennung, listenName, mitTeilnummer, suchbegriffAus } from './prime-liste-namen.mjs'
 /**
  * **Ein Verdachtsfall ist geprüft und trotzdem offen.**
@@ -670,10 +669,6 @@ for (const [asin, wert] of Object.entries(ERNEUT)) {
     eintraege: [{ id: null, name: wert.titel, folgen: null, offen: true }],
   }
 }
-
-/* Was nur ein Magazin meldet, kommt ganz nach oben, mit der im Artikel verlinkten Seite (`tools/pruefliste-gemeldet.mjs`). */
-const gemeldete = ergaenzeGemeldete(offen, wurzel)
-if (gemeldete) console.log(`  ${gemeldete} gemeldete Termine ohne Bestätigung zuerst`)
 
 /*
   **Die Liste trägt ihren Stand mit — sonst ist sie stumm veraltet.**

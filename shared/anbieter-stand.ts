@@ -5,10 +5,11 @@
  * und den Belegen abgeleitet, es gibt kein Handfeld:
  * - `gemeldet`: nur Magazine sagen es.
  * - `bestaetigt`: eine andere Quelle, JustWatch, ein Handbeleg oder ein Beleg am Weg nennt denselben Titel (also dieselbe Staffel) beim selben Anbieter.
- * - `widerlegt`: Ein Handbeleg zeigt den Titel dort nicht.
- * Bei einem Prime-Zusatzkanal zählt nur ein Handbeleg, der den Kanal nennt: „bei Prime“ sagt nichts über Aniverse.
+ * - `widerlegt`: Ein Handbeleg zeigt den Titel dort nicht, oder der Bau hat den Termin schon widerlegt (`Release.widerlegt`).
+ * Bei Prime bestätigt nur die Messung genau der Seite seit dem Starttag, weder JustWatch noch ein Weg (wie `faellig-bestaetigung.ts`);
+ * ein Zusatzkanal muss in der Messung genannt sein: „bei Prime“ sagt nichts über Aniverse.
  */
-import { adressKern } from './adresse-kern.ts'
+import { primeKennung } from '../tools/prime-faellig.mjs'
 import type { Release, ReleaseEvent, StreamLink, Title } from './types.ts'
 
 export type AnbieterStand = 'gemeldet' | 'bestaetigt' | 'widerlegt'
@@ -42,10 +43,10 @@ export function magazineVon(sources: readonly string[] = []): string[] {
 /** Zählt dieses Release für den Zustand? Nur Streaming mit mindestens einem Magazin als Quelle. */
 export const mitZustand = (r: Pick<Release, 'platform' | 'sources'>): boolean => !OHNE_ANBIETER.has(r.platform) && magazineVon(r.sources).length > 0
 
-/** Die Seiten, die eine Meldung der Erweiterung nennt: Adresse, gelesene Seite und geöffnete Seite. */
+/** Die Seiten, die eine Meldung der Erweiterung nennt: Adresse, gelesene Seite, geöffnete Seite und gti. */
 function seitenDesBelegs(b: StandBeleg): string[] {
-  const notiz = [...(b.note ?? '').matchAll(/(?:Amazon-Seite|Seitenadresse:) ([A-Z0-9]{10,26})/g)].map((m) => m[1]!)
-  return [...(b.url ? [adressKern(b.url)] : []), ...notiz]
+  const notiz = [...(b.note ?? '').matchAll(/(?:Amazon-Seite|Seitenadresse:|gti=) ?([A-Za-z0-9.-]{10,60}[A-Za-z0-9])/g)].map((m) => m[1]!)
+  return [...(b.url ? [primeKennung(b.url) ?? ''] : []), ...notiz]
 }
 
 /** Die `benefitId`-Liste der Meldung; `undefined`, wenn sie keine trägt. */
@@ -57,27 +58,37 @@ function abosDesBelegs(b: StandBeleg): string[] | undefined {
 
 type Urteil = 'ja' | 'nein' | undefined
 
+const seiteDer = (url: string | undefined): string | undefined => (url ? primeKennung(url) : undefined)
+
+/** Ein Ja am Anbieter. Bei Prime nur seit dem Starttag an genau der Seite des Termins; ohne Seite ist keiner zuzuordnen. */
+function bestaetigt(r: Release, b: StandBeleg, nachStart: boolean): boolean {
+  if (b.dub === false) return false
+  if (r.platform !== 'primevideo') return true
+  const seite = seiteDer(r.meldungSeite ?? r.platformUrl)
+  return nachStart && Boolean(seite) && seitenDesBelegs(b).includes(seite!)
+}
+
 /**
- * Was sagt ein Handbeleg über dieses Release? Ein Ja zum Titel zählt von jedem Tag, „ohne Deutsch“ bestätigt nichts.
- * Ein Nein zählt erst ab dem Starttag (vorher sagt es nichts), ebenso alles über einen Zusatzkanal: Er führt Titel nur zeitweise.
+ * Was sagt ein Handbeleg über dieses Release? „Ohne Deutsch“ bestätigt nichts. Ein Nein zählt erst ab dem Starttag (vorher
+ * sagt es nichts). Widerlegen kann nur die Seite, die der Artikel verlinkt: Die Seite am Termin kann eine andere Staffel sein.
  */
 function urteilDesBelegs(r: Release, b: StandBeleg): Urteil {
   if (b.anilistId !== r.titleId || b.platform !== r.platform || !b.checkedAt) return undefined
   const nachStart = b.checkedAt >= (r.schedule.firstEpisodeDate ?? '')
-  const seite = r.meldungSeite ? adressKern(r.meldungSeite) : undefined
-  const aufDerSeite = !seite || seitenDesBelegs(b).includes(seite)
+  const artikelSeite = seiteDer(r.meldungSeite)
+  const aufDerSeite = !artikelSeite || seitenDesBelegs(b).includes(artikelSeite)
   if (b.available === false) return nachStart && (aufDerSeite || !b.url) ? 'nein' : undefined
-  if (!r.kanal) return b.dub === false ? undefined : 'ja'
+  if (!r.kanal) return bestaetigt(r, b, nachStart) ? 'ja' : undefined
   const kennung = KANAL_KENNUNG[r.kanal.toLowerCase()]
   const abos = abosDesBelegs(b)
   if (!nachStart || !kennung || !abos) return undefined
-  if (abos.includes(kennung)) return b.dub === false ? undefined : 'ja'
-  return seite && aufDerSeite ? 'nein' : undefined
+  if (abos.includes(kennung)) return bestaetigt(r, b, nachStart) ? 'ja' : undefined
+  return artikelSeite && aufDerSeite ? 'nein' : undefined
 }
 
 /** Belegt ein Weg des Titels denselben Anbieter? Nicht bei Kanälen und nicht mit Wegen, die nur aus dem Termin selbst stammen. */
 function wegBestaetigt(r: Release, streams: readonly StreamLink[] = []): boolean {
-  if (r.kanal) return false
+  if (r.platform === 'primevideo') return false
   return streams.some((s) => {
     if (s.platform !== r.platform || s.herkunft === 'termin') return false
     if (s.herkunft === 'justwatch' || s.dubQuelle === 'justwatch') return true
@@ -88,6 +99,7 @@ function wegBestaetigt(r: Release, streams: readonly StreamLink[] = []): boolean
 /** Der Zustand eines Releases; `undefined`, wenn er für diese Art Termin nicht gilt (`mitZustand`). */
 export function anbieterStand(r: Release, belege: readonly StandBeleg[], streams?: readonly StreamLink[]): AnbieterStand | undefined {
   if (!mitZustand(r)) return undefined
+  if (r.widerlegt) return 'widerlegt'
   if (r.sources.some((u) => !MAGAZINE[wirt(u)])) return 'bestaetigt'
   if (Object.keys(r.schedule.observed ?? {}).length) return 'bestaetigt'
   /* Widersprechen sich Belege, gilt der jüngste; am selben Tag das Ja. */
@@ -102,7 +114,8 @@ export function anbieterStand(r: Release, belege: readonly StandBeleg[], streams
 
 /** Nimmt widerlegte Releases aus der Liste (vor dem Auffalten: kein Termin, kein Weg, keine Meldung) und liefert sie. */
 export function entferneWiderlegte(releases: Release[], belege: readonly StandBeleg[]): Release[] {
-  const weg = new Set(releases.filter((r) => anbieterStand(r, belege) === 'widerlegt'))
+  /* Was der Bau schon widerlegt hat, bleibt mit Grund im Datensatz (`Release.widerlegt`, ohne Kalendertermin). */
+  const weg = new Set(releases.filter((r) => !r.widerlegt && anbieterStand(r, belege) === 'widerlegt'))
   if (!weg.size) return []
   releases.splice(0, releases.length, ...releases.filter((r) => !weg.has(r)))
   return [...weg]
@@ -159,7 +172,7 @@ export function kennzeichneGemeldet(
       r.gemeldet = magazineVon(r.sources)[0]!
       quelleJeSlug.set(r.slug, r.gemeldet)
       offenJeTitel.set(r.titleId, (offenJeTitel.get(r.titleId) ?? new Map()).set(schluessel, r.gemeldet))
-    } else if (r.platform !== 'disc') {
+    } else if (!r.widerlegt && r.platform !== 'disc') {
       bestaetigtJeTitel.set(r.titleId, (bestaetigtJeTitel.get(r.titleId) ?? new Set()).add(schluessel))
     }
   }

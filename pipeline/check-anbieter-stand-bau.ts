@@ -2,7 +2,7 @@
  * Verdrahtung von `shared/anbieter-stand.ts`: das echte `pipeline/build.ts` als Prozess gegen eine Kulisse (`AK_ROOT`).
  * Ohne Beleg trägt der Netflix-Termin laut Magazin `gemeldet` an Release und Termin, `meta.anbieterStand` zählt ihn; mit dem
  * Handbeleg „nicht da“ gibt es ihn nicht, auch nicht im nächsten Lauf. Danach erzeugt `tools/extension-offene-amazon.mjs` auf
- * demselben Bestand die Prüfliste: Der gemeldete Prime-Termin steht mit `vorrang: 0` darauf. Aufruf: npx tsx pipeline/check-anbieter-stand-bau.ts
+ * demselben Bestand die Prüfliste: Der gemeldete Prime-Termin steht mit dem Grund darauf (`mitFaelligen`). Aufruf: npx tsx pipeline/check-anbieter-stand-bau.ts
  */
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
@@ -115,8 +115,7 @@ try {
   assert.equal(liste.status, 0, `Prüfliste bricht ab:\n${liste.stderr.slice(-1500)}`)
   const text = readFileSync(join(wurzel, 'extension', 'offene-amazon.js'), 'utf8')
   const prime = JSON.parse(text.replace('globalThis.AK_OFFENE_AMAZON = ', '')).B0PROBE0001
-  assert.equal(prime?.vorrang, 0)
-  assert.equal(prime.erneut, 'Nur laut Anime2You. Bitte melden.')
+  assert.match(prime?.erneut ?? '', /nur laut Anime2You: Titel mit deutschem Ton da\? Bitte melden/)
 } finally {
   rmSync(wurzel, { recursive: true, force: true })
 }

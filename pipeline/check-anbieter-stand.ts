@@ -3,9 +3,6 @@
  * stand als „Neu bei Aniverse“ im Kalender; die verlinkte Prime-Seite B0DPZW2L8B nennt nur Prime, Crunchyroll und Kauf.
  */
 import assert from 'node:assert/strict'
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
-import { tmpdir } from 'node:os'
-import { join } from 'node:path'
 import { EMPTY_FILTERS, releaseMatches } from '../web/src/lib/filters.ts'
 import { anbieterStand, entferneWiderlegte, kennzeichneGemeldet, magazineVon, type StandBeleg } from '../shared/anbieter-stand.ts'
 import { eventDescription, eventSummary, gemeldetHinweis, gemeldetMarke } from '../shared/ics.ts'
@@ -14,7 +11,8 @@ import { expandEvents } from '../shared/logic.ts'
 import type { Release, ReleaseEvent, StreamLink, Title } from '../shared/types.ts'
 import { gemeldetOhnePruefung } from '../tools/daten-detektiv/regeln-termine.ts'
 import type { Bestand } from '../tools/daten-detektiv/laden.ts'
-import { ergaenzeGemeldete } from '../tools/pruefliste-gemeldet.mjs'
+import { mitFaelligen } from '../tools/prime-faellig.mjs'
+import { widerlegeNeinNachStart } from './bau/nein-nach-start-widerlegt.ts'
 import { artikelZeilen, leseSammelartikel, mitPrimeSeiten, vorschlaegeAusSammelartikel } from './lib/sammelartikel.ts'
 
 const A2Y = 'https://www.anime2you.de/news/1088372/aniverse/'
@@ -63,13 +61,25 @@ assert.equal(anbieterStand(release(), [{ ...aniverse, dub: false }]), 'gemeldet'
 assert.equal(anbieterStand(release(), [beleg(), { ...aniverse, checkedAt: '2026-12-24' }]), 'bestaetigt')
 assert.equal(anbieterStand(release(), [aniverse, beleg({ checkedAt: '2026-12-24' })]), 'widerlegt')
 
-/* Ohne Zusatzkanal: ein Ja zählt von jedem Tag, ohne Deutsch bestätigt nicht, „nicht da“ widerlegt erst ab dem Starttag. */
+/* Ohne Zusatzkanal außerhalb von Prime: ein Ja zählt von jedem Tag, ohne Deutsch bestätigt nicht, „nicht da“ widerlegt erst ab dem Starttag. */
 const netflix = release({ slug: 'n', platform: 'netflix', kanal: undefined, meldungSeite: undefined })
 const nf = (teil: Partial<StandBeleg>): StandBeleg => ({ anilistId: 112300, platform: 'netflix', checkedAt: '2026-08-01', ...teil })
 assert.equal(anbieterStand(netflix, [nf({ dub: true })]), 'bestaetigt')
 assert.equal(anbieterStand(netflix, [nf({ dub: false })]), 'gemeldet')
 assert.equal(anbieterStand(netflix, [nf({ available: false })]), 'gemeldet')
 assert.equal(anbieterStand(netflix, [nf({ available: false, checkedAt: '2026-12-22' })]), 'widerlegt')
+
+/* Bei Prime nur die Messung genau der Seite seit dem Starttag, auch als gti-Adresse; weder JustWatch noch ein Weg. */
+const prime = release({ slug: 'p', kanal: undefined })
+assert.equal(anbieterStand(prime, [beleg()]), 'bestaetigt')
+assert.equal(anbieterStand(prime, [beleg({ checkedAt: '2026-12-20' })]), 'gemeldet')
+assert.equal(anbieterStand(prime, [beleg({ url: 'https://www.amazon.de/dp/B0CN3Q9DH8', note: undefined })]), 'gemeldet')
+assert.equal(anbieterStand({ ...prime, meldungSeite: undefined }, [beleg()]), 'gemeldet')
+assert.equal(anbieterStand({ ...prime, meldungSeite: undefined, platformUrl: SEITE }, [beleg()]), 'bestaetigt')
+const GTI = 'amzn1.dv.gti.fff5a93d-9b0c-4d3f-9d20-f5f3eda5fd30'
+const mitGti = { ...prime, meldungSeite: `https://watch.amazon.de/detail?gti=${GTI}` }
+assert.equal(anbieterStand(mitGti, [beleg({ url: undefined, note: `Abos: Prime, zugang=abo, gti=${GTI}` })]), 'bestaetigt')
+assert.equal(anbieterStand(prime, [], [{ platform: 'primevideo', url: SEITE, herkunft: 'justwatch' }, { platform: 'primevideo', url: SEITE, dub: true, dubBeleg: 'adn' }]), 'gemeldet')
 
 /* Quellen und Wege: Anbieterquelle, Sichtung, JustWatch und belegter Weg bestätigen; Weg aus dem Termin selbst nicht. */
 assert.equal(anbieterStand({ ...netflix, sources: [A2Y, 'https://www.netflix.com/title/1'] }, []), 'bestaetigt')
@@ -147,6 +157,13 @@ const beide = bezug()
 kennzeichneGemeldet({ releases: [release()], events: [], titles: new Map([[112300, beide]]), widerlegt: [release({ slug: 'w' })] }, [])
 assert.equal(beide.watchLinks!.length, 3)
 
+/* Ein widerlegter Termin daneben zählt nicht als Bestätigung: Der Weg desselben Anbieters bleibt „gemeldet“. */
+const daneben = release({ slug: 'd', platform: 'netflix', kanal: undefined, meldungSeite: undefined })
+const verworfen = { ...daneben, slug: 'v', widerlegt: { am: '2026-12-22', grund: 'x', gemeldet: true } }
+const netflixWege: StreamLink[] = [weg({})]
+kennzeichneGemeldet({ releases: [daneben, verworfen], events: [], titles: new Map([[112300, { id: 112300, streams: netflixWege } as Title]]) }, [])
+assert.equal(netflixWege[0]!.gemeldet, 'Anime2You')
+
 /* ICS, Abo und Mail nennen die Quelle; ohne Meldung nichts. */
 const ev = events[0]!
 assert.match(eventSummary(ev), /\(laut Anime2You\)$/)
@@ -181,23 +198,39 @@ assert.equal(vorschlag[0]!.seite, SEITE)
 const zwei = html(link('B0DPZW2L8B')).replace('<h2>»Chrono', `<h2>»The Irregular at Magic High School«</h2><p>${link('B0CN3Q9DH8')}</p><h2>»Chrono`)
 assert.equal(lese(zwei)[0]!.seite, SEITE)
 
-/* Prüfliste der Erweiterung: gemeldete Prime-Termine mit der Artikelseite, ganz oben. */
-const wurzel = mkdtempSync(join(tmpdir(), 'ak-stand-'))
-try {
-  mkdirSync(join(wurzel, 'public/data'), { recursive: true })
-  const liste = [release({ gemeldet: 'Anime2You' }), release({ slug: 'b', titleId: 2 }), { ...netflix, gemeldet: 'Anime2You', meldungSeite: 'https://www.amazon.de/dp/B0NETFLIX01' }]
-  writeFileSync(join(wurzel, 'public/data/releases.json'), JSON.stringify(liste))
-  const offen: Record<string, { vorrang?: number; url: string; erneut: string; eintraege: { id: number }[] }> = {
-    B0DPZW2L8B: { vorrang: 2, url: 'alt', erneut: 'alt', eintraege: [{ id: 5 }] },
-  }
-  assert.equal(ergaenzeGemeldete(offen, wurzel), 1)
-  assert.deepEqual(Object.keys(offen), ['B0DPZW2L8B'])
-  const e = offen.B0DPZW2L8B!
-  assert.deepEqual([e.vorrang, e.url, e.eintraege.map((x) => x.id)], [0, SEITE, [5, 112300]])
-  assert.equal(e.erneut, 'Nur laut Anime2You: Führt Aniverse den Titel? Bitte melden.')
-} finally {
-  rmSync(wurzel, { recursive: true, force: true })
-}
+/* Prüfliste der Erweiterung (`mitFaelligen`): gemeldet auch mit altem Ja, mit der Artikelseite (auch gti) und dem Grund. */
+const gemeldetStart = release({ gemeldet: 'Anime2You', schedule: { firstEpisodeDate: '2026-12-21', episodeCount: 13 }, platformUrl: 'https://www.amazon.de/dp/B0CN3Q9DH8' })
+const altesJa = [beleg({ checkedAt: '2026-08-30' })]
+const listeAus = (r: Release, belege: StandBeleg[] = altesJa) => mitFaelligen({}, [], [r], '2026-12-23', belege).liste as Record<string, { url: string; erneut: string }>
+assert.equal(listeAus(gemeldetStart).B0DPZW2L8B!.url, SEITE)
+assert.match(listeAus(gemeldetStart).B0DPZW2L8B!.erneut, /nur laut Anime2You: Aniverse führt den Titel mit deutschem Ton da\? Bitte melden/)
+assert.match(listeAus({ ...gemeldetStart, kanal: undefined }).B0DPZW2L8B!.erneut, /nur laut Anime2You: Titel mit deutschem Ton da\?/)
+assert.deepEqual(Object.keys(listeAus({ ...gemeldetStart, gemeldet: undefined })), [])
+assert.deepEqual(Object.keys(listeAus({ ...gemeldetStart, meldungSeite: mitGti.meldungSeite })), [GTI])
+/* Eine Messung seit dem Termintag nimmt ihn herunter. */
+assert.deepEqual(Object.keys(listeAus(gemeldetStart, [beleg()])), [])
+/* Ein vorhandener Eintrag derselben Seite behält seine Daten und bekommt den Grund. */
+const vorhanden = mitFaelligen({ B0DPZW2L8B: { url: 'alt', titel: 'T' } }, [], [gemeldetStart], '2026-12-23', altesJa).liste as Record<string, { url: string; titel: string }>
+assert.deepEqual([vorhanden.B0DPZW2L8B!.url, vorhanden.B0DPZW2L8B!.titel], [SEITE, 'T'])
+
+/*
+  DRAMAtical Murder (20677): Die Seite führt nach dem Start nur 日本語. Der Bau widerlegt den Termin (`nein-nach-start-widerlegt.ts`);
+  „gemeldet“ holt ihn nicht zurück, er bleibt ohne Kalendertermin, ohne Marke und zählt als widerlegt.
+*/
+const dmmd = release({ slug: 'auto-20677-primevideo', titleId: 20677, meldungSeite: undefined, automatisch: true, sprache: 'offen' })
+const nurOton = beleg({ anilistId: 20677, dub: false, url: 'https://www.amazon.de/gp/video/detail/0UB4SA78D8SYA59JN6RTWUCQ40', checkedAt: '2026-12-23', note: 'Tonspuren: 日本語, Abos: aniversede, crunchyrollde' })
+widerlegeNeinNachStart([dmmd], [nurOton as never], '2026-12-23')
+assert.ok(dmmd.widerlegt)
+const liste20677 = [dmmd]
+assert.deepEqual(entferneWiderlegte(liste20677, [nurOton]), [])
+assert.equal(liste20677.length, 1)
+assert.equal(anbieterStand(dmmd, [nurOton]), 'widerlegt')
+assert.deepEqual(expandEvents(dmmd), [])
+const wege20677: StreamLink[] = [{ platform: 'primevideo', kanal: 'Aniverse', url: SEITE }]
+const zahl = kennzeichneGemeldet({ releases: liste20677, events: [], titles: new Map([[20677, { id: 20677, streams: wege20677 } as Title]]) }, [nurOton])
+assert.deepEqual(zahl, { Anime2You: { gemeldet: 0, bestaetigt: 0, widerlegt: 1 } })
+assert.equal(dmmd.gemeldet, undefined)
+assert.equal(wege20677[0]!.gemeldet, undefined)
 
 /* DD-54: erst nach mehr als 24 Stunden. */
 const bestand = (gesehenAm: string) =>
@@ -206,4 +239,4 @@ assert.equal(gemeldetOhnePruefung(bestand('2026-12-21')).treffer.length, 1)
 assert.equal(gemeldetOhnePruefung(bestand('2026-12-22')).treffer.length, 0)
 assert.equal(gemeldetOhnePruefung(bestand('2026-12-22')).geprueft, 1)
 
-console.log('✓ Gemeldet, bestätigt, widerlegt: Zustand, Kennzeichnung, ICS, Artikelseite, Prüfliste, DD-54')
+console.log('✓ Gemeldet, bestätigt, widerlegt: Zustand, Kennzeichnung, ICS, Artikelseite, Prüfliste, Nein nach dem Start, DD-54')

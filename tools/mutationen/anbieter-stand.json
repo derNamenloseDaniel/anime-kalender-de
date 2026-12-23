@@ -52,19 +52,6 @@
     ]
   },
   {
-    "name": "shared/anbieter-stand.ts: !seite || seitenDesBelegs(b).includes(seite) → true (5)",
-    "tests": [
-      "npx tsx pipeline/check-anbieter-stand.ts"
-    ],
-    "aenderungen": [
-      {
-        "datei": "shared/anbieter-stand.ts",
-        "suche": "!seite || seitenDesBelegs(b).includes(seite)",
-        "ersetze": "true"
-      }
-    ]
-  },
-  {
     "name": "shared/anbieter-stand.ts: return nachStart && (aufDerSeite || !b.url) ? 'nein' : undefined → return (aufDerSeite || !b.url) (6)",
     "tests": [
       "npx tsx pipeline/check-anbieter-stand.ts"
@@ -91,19 +78,6 @@
     ]
   },
   {
-    "name": "shared/anbieter-stand.ts: if (!r.kanal) return b.dub === false ? undefined : 'ja' → if (!r.kanal) return 'ja' (8)",
-    "tests": [
-      "npx tsx pipeline/check-anbieter-stand.ts"
-    ],
-    "aenderungen": [
-      {
-        "datei": "shared/anbieter-stand.ts",
-        "suche": "if (!r.kanal) return b.dub === false ? undefined : 'ja'",
-        "ersetze": "if (!r.kanal) return 'ja'"
-      }
-    ]
-  },
-  {
     "name": "shared/anbieter-stand.ts: if (!nachStart || !kennung || !abos) return undefined → if (!kennung || !abos) return  (9)",
     "tests": [
       "npx tsx pipeline/check-anbieter-stand.ts"
@@ -113,45 +87,6 @@
         "datei": "shared/anbieter-stand.ts",
         "suche": "if (!nachStart || !kennung || !abos) return undefined",
         "ersetze": "if (!kennung || !abos) return undefined"
-      }
-    ]
-  },
-  {
-    "name": "shared/anbieter-stand.ts: return b.dub === false ? undefined : 'ja'\n  return seite → return 'ja'\n  return seite (10)",
-    "tests": [
-      "npx tsx pipeline/check-anbieter-stand.ts"
-    ],
-    "aenderungen": [
-      {
-        "datei": "shared/anbieter-stand.ts",
-        "suche": "return b.dub === false ? undefined : 'ja'\n  return seite",
-        "ersetze": "return 'ja'\n  return seite"
-      }
-    ]
-  },
-  {
-    "name": "shared/anbieter-stand.ts: return seite && aufDerSeite ? 'nein' : undefined → return 'nein' (11)",
-    "tests": [
-      "npx tsx pipeline/check-anbieter-stand.ts"
-    ],
-    "aenderungen": [
-      {
-        "datei": "shared/anbieter-stand.ts",
-        "suche": "return seite && aufDerSeite ? 'nein' : undefined",
-        "ersetze": "return 'nein'"
-      }
-    ]
-  },
-  {
-    "name": "shared/anbieter-stand.ts: if (r.kanal) return false → entfernt (12)",
-    "tests": [
-      "npx tsx pipeline/check-anbieter-stand.ts"
-    ],
-    "aenderungen": [
-      {
-        "datei": "shared/anbieter-stand.ts",
-        "suche": "if (r.kanal) return false",
-        "ersetze": ""
       }
     ]
   },
@@ -360,71 +295,6 @@
         "datei": "pipeline/lib/sammelartikel.ts",
         "suche": "...(e.seite ? { seite: e.seite } : {}),",
         "ersetze": ""
-      }
-    ]
-  },
-  {
-    "name": "tools/pruefliste-gemeldet.mjs: !r.gemeldet || → entfernt (29)",
-    "tests": [
-      "npx tsx pipeline/check-anbieter-stand.ts"
-    ],
-    "aenderungen": [
-      {
-        "datei": "tools/pruefliste-gemeldet.mjs",
-        "suche": "!r.gemeldet || ",
-        "ersetze": ""
-      }
-    ]
-  },
-  {
-    "name": "tools/pruefliste-gemeldet.mjs: || r.platform !== 'primevideo' → entfernt (30)",
-    "tests": [
-      "npx tsx pipeline/check-anbieter-stand.ts"
-    ],
-    "aenderungen": [
-      {
-        "datei": "tools/pruefliste-gemeldet.mjs",
-        "suche": "|| r.platform !== 'primevideo'",
-        "ersetze": ""
-      }
-    ]
-  },
-  {
-    "name": "tools/pruefliste-gemeldet.mjs: r.meldungSeite ?? r.platformUrl → r.platformUrl (31)",
-    "tests": [
-      "npx tsx pipeline/check-anbieter-stand.ts"
-    ],
-    "aenderungen": [
-      {
-        "datei": "tools/pruefliste-gemeldet.mjs",
-        "suche": "r.meldungSeite ?? r.platformUrl",
-        "ersetze": "r.platformUrl"
-      }
-    ]
-  },
-  {
-    "name": "tools/pruefliste-gemeldet.mjs: vorrang: 0, → entfernt (32)",
-    "tests": [
-      "npx tsx pipeline/check-anbieter-stand.ts"
-    ],
-    "aenderungen": [
-      {
-        "datei": "tools/pruefliste-gemeldet.mjs",
-        "suche": "vorrang: 0,",
-        "ersetze": ""
-      }
-    ]
-  },
-  {
-    "name": "tools/pruefliste-gemeldet.mjs: filter((e) => e.id !== r.titleId) → filter(() => false) (33)",
-    "tests": [
-      "npx tsx pipeline/check-anbieter-stand.ts"
-    ],
-    "aenderungen": [
-      {
-        "datei": "tools/pruefliste-gemeldet.mjs",
-        "suche": "filter((e) => e.id !== r.titleId)",
-        "ersetze": "filter(() => false)"
       }
     ]
   },
@@ -676,32 +546,6 @@
     ]
   },
   {
-    "name": "tools/extension-offene-amazon.mjs: const gemeldete = ergaenzeGemeldete(offen, wurzel) → const gemeldete = 0 (53)",
-    "tests": [
-      "npx tsx pipeline/check-anbieter-stand-bau.ts"
-    ],
-    "aenderungen": [
-      {
-        "datei": "tools/extension-offene-amazon.mjs",
-        "suche": "const gemeldete = ergaenzeGemeldete(offen, wurzel)",
-        "ersetze": "const gemeldete = 0"
-      }
-    ]
-  },
-  {
-    "name": "tools/pruefliste-gemeldet.mjs: den Titel?` : '.'} → den Titel?` : ''} (54)",
-    "tests": [
-      "npx tsx pipeline/check-anbieter-stand-bau.ts"
-    ],
-    "aenderungen": [
-      {
-        "datei": "tools/pruefliste-gemeldet.mjs",
-        "suche": "den Titel?` : '.'}",
-        "ersetze": "den Titel?` : ''}"
-      }
-    ]
-  },
-  {
     "name": "worker/src/mail-abschnitte.ts: return marke + frei + sprache + quellenMarke(ev) → return marke + frei + sprache (55)",
     "tests": [
       "npx tsx pipeline/check-anbieter-stand.ts"
@@ -711,6 +555,240 @@
         "datei": "worker/src/mail-abschnitte.ts",
         "suche": "return marke + frei + sprache + quellenMarke(ev)",
         "ersetze": "return marke + frei + sprache"
+      }
+    ]
+  },
+  {
+    "name": "shared/anbieter-stand.ts: if (b.dub === false) return false → if (b.dub === false) return tr (n1)",
+    "tests": [
+      "npx tsx pipeline/check-anbieter-stand.ts"
+    ],
+    "aenderungen": [
+      {
+        "datei": "shared/anbieter-stand.ts",
+        "suche": "if (b.dub === false) return false",
+        "ersetze": "if (b.dub === false) return true"
+      }
+    ]
+  },
+  {
+    "name": "shared/anbieter-stand.ts: if (r.platform !== 'primevideo') return true → return true (n2)",
+    "tests": [
+      "npx tsx pipeline/check-anbieter-stand.ts"
+    ],
+    "aenderungen": [
+      {
+        "datei": "shared/anbieter-stand.ts",
+        "suche": "if (r.platform !== 'primevideo') return true",
+        "ersetze": "return true"
+      }
+    ]
+  },
+  {
+    "name": "shared/anbieter-stand.ts: return nachStart && Boolean(seite) && seitenDesBelegs(b).includes(seit → return Boolean(seite) && seite (n3)",
+    "tests": [
+      "npx tsx pipeline/check-anbieter-stand.ts"
+    ],
+    "aenderungen": [
+      {
+        "datei": "shared/anbieter-stand.ts",
+        "suche": "return nachStart && Boolean(seite) && seitenDesBelegs(b).includes(seite!)",
+        "ersetze": "return Boolean(seite) && seitenDesBelegs(b).includes(seite!)"
+      }
+    ]
+  },
+  {
+    "name": "shared/anbieter-stand.ts: return nachStart && Boolean(seite) && seitenDesBelegs(b).includes(seit → return nachStart (n4)",
+    "tests": [
+      "npx tsx pipeline/check-anbieter-stand.ts"
+    ],
+    "aenderungen": [
+      {
+        "datei": "shared/anbieter-stand.ts",
+        "suche": "return nachStart && Boolean(seite) && seitenDesBelegs(b).includes(seite!)",
+        "ersetze": "return nachStart"
+      }
+    ]
+  },
+  {
+    "name": "shared/anbieter-stand.ts: seiteDer(r.meldungSeite ?? r.platformUrl) → seiteDer(r.meldungSeite) (n5)",
+    "tests": [
+      "npx tsx pipeline/check-anbieter-stand.ts"
+    ],
+    "aenderungen": [
+      {
+        "datei": "shared/anbieter-stand.ts",
+        "suche": "seiteDer(r.meldungSeite ?? r.platformUrl)",
+        "ersetze": "seiteDer(r.meldungSeite)"
+      }
+    ]
+  },
+  {
+    "name": "shared/anbieter-stand.ts: const aufDerSeite = !artikelSeite || seitenDesBelegs(b).includes(artik → const aufDerSeite = true (n6)",
+    "tests": [
+      "npx tsx pipeline/check-anbieter-stand.ts"
+    ],
+    "aenderungen": [
+      {
+        "datei": "shared/anbieter-stand.ts",
+        "suche": "const aufDerSeite = !artikelSeite || seitenDesBelegs(b).includes(artikelSeite)",
+        "ersetze": "const aufDerSeite = true"
+      }
+    ]
+  },
+  {
+    "name": "shared/anbieter-stand.ts: return artikelSeite && aufDerSeite ? 'nein' : undefined → return 'nein' (n7)",
+    "tests": [
+      "npx tsx pipeline/check-anbieter-stand.ts"
+    ],
+    "aenderungen": [
+      {
+        "datei": "shared/anbieter-stand.ts",
+        "suche": "return artikelSeite && aufDerSeite ? 'nein' : undefined",
+        "ersetze": "return 'nein'"
+      }
+    ]
+  },
+  {
+    "name": "shared/anbieter-stand.ts: if (!r.kanal) return bestaetigt(r, b, nachStart) ? 'ja' : undefined → if (!r.kanal) return 'ja' (n8)",
+    "tests": [
+      "npx tsx pipeline/check-anbieter-stand.ts"
+    ],
+    "aenderungen": [
+      {
+        "datei": "shared/anbieter-stand.ts",
+        "suche": "if (!r.kanal) return bestaetigt(r, b, nachStart) ? 'ja' : undefined",
+        "ersetze": "if (!r.kanal) return 'ja'"
+      }
+    ]
+  },
+  {
+    "name": "shared/anbieter-stand.ts: if (abos.includes(kennung)) return bestaetigt(r, b, nachStart) ? 'ja'  → if (abos.includes(kennung)) re (n9)",
+    "tests": [
+      "npx tsx pipeline/check-anbieter-stand.ts"
+    ],
+    "aenderungen": [
+      {
+        "datei": "shared/anbieter-stand.ts",
+        "suche": "if (abos.includes(kennung)) return bestaetigt(r, b, nachStart) ? 'ja' : undefined",
+        "ersetze": "if (abos.includes(kennung)) return 'ja'"
+      }
+    ]
+  },
+  {
+    "name": "shared/anbieter-stand.ts: Seitenadresse:|gti=) → Seitenadresse:) (n10)",
+    "tests": [
+      "npx tsx pipeline/check-anbieter-stand.ts"
+    ],
+    "aenderungen": [
+      {
+        "datei": "shared/anbieter-stand.ts",
+        "suche": "Seitenadresse:|gti=)",
+        "ersetze": "Seitenadresse:)"
+      }
+    ]
+  },
+  {
+    "name": "shared/anbieter-stand.ts: if (r.widerlegt) return 'widerlegt' → entfernt (n13)",
+    "tests": [
+      "npx tsx pipeline/check-anbieter-stand.ts"
+    ],
+    "aenderungen": [
+      {
+        "datei": "shared/anbieter-stand.ts",
+        "suche": "  if (r.widerlegt) return 'widerlegt'\n",
+        "ersetze": ""
+      }
+    ]
+  },
+  {
+    "name": "shared/anbieter-stand.ts: releases.filter((r) => !r.widerlegt && anbieterStand → releases.filter((r) => anbiete (n14)",
+    "tests": [
+      "npx tsx pipeline/check-anbieter-stand.ts"
+    ],
+    "aenderungen": [
+      {
+        "datei": "shared/anbieter-stand.ts",
+        "suche": "releases.filter((r) => !r.widerlegt && anbieterStand",
+        "ersetze": "releases.filter((r) => anbieterStand"
+      }
+    ]
+  },
+  {
+    "name": "shared/anbieter-stand.ts: } else if (!r.widerlegt && r.platform !== 'disc') { → } else if (r.platform !== 'dis (n15)",
+    "tests": [
+      "npx tsx pipeline/check-anbieter-stand.ts"
+    ],
+    "aenderungen": [
+      {
+        "datei": "shared/anbieter-stand.ts",
+        "suche": "} else if (!r.widerlegt && r.platform !== 'disc') {",
+        "ersetze": "} else if (r.platform !== 'disc') {"
+      }
+    ]
+  },
+  {
+    "name": "tools/prime-faellig.mjs: (Boolean(r.gemeldet) || geschaetzt(r) → (geschaetzt(r) (n16)",
+    "tests": [
+      "npx tsx pipeline/check-anbieter-stand.ts"
+    ],
+    "aenderungen": [
+      {
+        "datei": "tools/prime-faellig.mjs",
+        "suche": "(Boolean(r.gemeldet) || geschaetzt(r)",
+        "ersetze": "(geschaetzt(r)"
+      }
+    ]
+  },
+  {
+    "name": "tools/prime-faellig.mjs: if (r?.gemeldet) return → if (false) return (n18)",
+    "tests": [
+      "npx tsx pipeline/check-anbieter-stand.ts"
+    ],
+    "aenderungen": [
+      {
+        "datei": "tools/prime-faellig.mjs",
+        "suche": "if (r?.gemeldet) return",
+        "ersetze": "if (false) return"
+      }
+    ]
+  },
+  {
+    "name": "tools/prime-faellig.mjs: r.kanal ? `${r.kanal} führt den Titel` : 'Titel' → 'Titel' (n19)",
+    "tests": [
+      "npx tsx pipeline/check-anbieter-stand.ts"
+    ],
+    "aenderungen": [
+      {
+        "datei": "tools/prime-faellig.mjs",
+        "suche": "r.kanal ? `${r.kanal} führt den Titel` : 'Titel'",
+        "ersetze": "'Titel'"
+      }
+    ]
+  },
+  {
+    "name": "tools/prime-faellig.mjs: r?.meldungSeite ?? r?.platformUrl → r?.platformUrl (n20)",
+    "tests": [
+      "npx tsx pipeline/check-anbieter-stand.ts"
+    ],
+    "aenderungen": [
+      {
+        "datei": "tools/prime-faellig.mjs",
+        "suche": "r?.meldungSeite ?? r?.platformUrl",
+        "ersetze": "r?.platformUrl"
+      }
+    ]
+  },
+  {
+    "name": "tools/prime-faellig.mjs: ...(r?.meldungSeite ? { url } : {}), → entfernt (n21)",
+    "tests": [
+      "npx tsx pipeline/check-anbieter-stand.ts"
+    ],
+    "aenderungen": [
+      {
+        "datei": "tools/prime-faellig.mjs",
+        "suche": "...(r?.meldungSeite ? { url } : {}), ",
+        "ersetze": ""
       }
     ]
   }

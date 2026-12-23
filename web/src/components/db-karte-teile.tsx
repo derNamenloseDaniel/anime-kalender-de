@@ -1,5 +1,6 @@
 /** Teile der Datenbank-Kachel: Cover mit Marken und Knöpfen, Textblock mit Status und Plattform. */
 
+import { CoverStreifen } from './cover-streifen.tsx'
 import type { PlatformId, ReleaseStatus, Title } from '@shared/types.ts'
 import { useLang, type Translate } from '../lib/i18n.tsx'
 import { kuerzungsHinweis } from '../lib/titel-bei-kuerzung.ts'
@@ -162,9 +163,9 @@ function UntererStapel({ keinDub, members, t, today, abzeichen, angekuendigtOhne
     <span className="absolute inset-x-0 bottom-0 flex flex-col items-start">
       {abzeichen && <Abzeichen {...abzeichen} />}
       {keinDub && (
-        <span className="ak-immer-dunkel w-full bg-ak-grund/80 px-1.5 py-1 text-center text-[11px] font-semibold uppercase tracking-wide text-ak-text backdrop-blur-[1px]">
+        <CoverStreifen className="ak-immer-dunkel w-full bg-ak-grund/80 text-[11px] font-semibold text-ak-text backdrop-blur-[1px]">
           {t(streifen)}
-        </span>
+        </CoverStreifen>
       )}
     </span>
   )

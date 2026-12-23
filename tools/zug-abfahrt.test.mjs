@@ -317,7 +317,7 @@ const sauber = (w) => w.git(['status', '--porcelain']).trim() === '' && !existsS
   const w = weltKonflikt([KOPF, FEED])
   const r = nachzug(w.git)
   pruefe('Nachzug: Konflikt nur in Kopfdatei und Feed → kein Alarm, beide mit Stand main auf zug', !r.alarm && w.inhalt('zug', KOPF) === 'main\n' && w.inhalt('zug', FEED) === 'main\n', r)
-  pruefe('Nachzug: Zeile nennt die gelösten Dateien', r.zeile.endsWith(`(main hineingemergt); Konflikt gelöst, vom Stand main übernommen: ${KOPF}, ${FEED}`), r.zeile)
+  pruefe('Nachzug: Zeile nennt Kopf und gelöste Dateien, kein Alarm', r.alarm === false && r.zeile === `Nachzug: zug steht auf ${w.ref('refs/heads/zug').slice(0, 9)} (main hineingemergt); Konflikt gelöst, vom Stand main übernommen: ${KOPF}, ${FEED}`, r)
   pruefe('Nachzug: Merge-Betreff bleibt, zwei Eltern', w.gitOrigin(['log', '-1', '--format=%s', 'zug']).trim() === 'Nachzug: main in den Zug' && w.gitOrigin(['rev-list', '--parents', '-n', '1', 'zug']).trim().split(' ').length === 3)
 }
 for (const [name, fremd] of [['Code-Datei', 'web/src/q.ts'], ['Tonspur-Datei (schreibt fetch-voices, nicht der Bau)', 'public/data/voices/1.json'], ['Prüfstand', 'public/data/pruefstand.json']]) {
@@ -358,7 +358,8 @@ for (const [name, fremd] of [['Code-Datei', 'web/src/q.ts'], ['Tonspur-Datei (sc
   w.aendereMain()
   const zeilen = []
   const exit = main(['urteil', '--zweig', 'zug-fahrt', '--lauf', '9', '--auto'], { gh: ghAttrappe({ kopf }).gh, git: w.git, melde: (z) => zeilen.push(z) })
-  pruefe('urteil: die Log-Zeile der Fahrt nennt die gelösten Dateien', exit === 0 && zeilen.some((z) => z.includes(`Bau und Deploy werden gestartet; Konflikt gelöst, vom Stand main übernommen: ${KOPF}, ${FEED}`)), zeilen)
+  const soll = `main steht auf ${w.ref('refs/heads/main').slice(0, 9)} (geprüfter Zug-Kopf plus Bot-Stand), Bau und Deploy werden gestartet; Konflikt gelöst, vom Stand main übernommen: ${KOPF}, ${FEED}`
+  pruefe('urteil: die Log-Zeile der Fahrt nennt Kopf und gelöste Dateien', exit === 0 && zeilen.some((z) => z.includes('Schritt geschoben') && z.includes(soll)), zeilen)
 }
 {
   const ja = [...BAU_DATEIEN.filter((d) => d.endsWith('.json')), 'public/data/feeds/all.ics', 'public/data/folgen/1.json', 'public/data/disc/2.json', 'public/data/synopses/3.json', 'public/data/sprecher/4.json']
@@ -394,6 +395,29 @@ for (const [name, fremd] of [['Code-Datei', 'web/src/q.ts'], ['Tonspur-Datei (sc
   const gleich = w.gitOrigin(['diff', '--name-only', 'main', 'zug', '--', 'public/data/folgen']).trim()
   pruefe('502 Konfliktdateien → alle Stand main', !r.alarm && gleich === '' && r.zeile.endsWith('und 482 weitere'), { zeile: r.zeile.slice(0, 120), gleich: gleich.slice(0, 120) })
   pruefe('502 Konfliktdateien → unter 20 git-Aufrufen (blockweise)', aufrufe < 20, aufrufe)
+}
+
+{
+  // Ohne Konflikt keine Lös-Zeile; mit genau einer Datei steht genau sie da.
+  const w = weltKonflikt([KOPF])
+  const eins = nachzug(w.git)
+  pruefe('Nachzug: eine gelöste Datei steht in der Zeile', eins.zeile.endsWith(`; Konflikt gelöst, vom Stand main übernommen: ${KOPF}`), eins)
+  const w2 = welt()
+  w2.aufMain('public/data/a.json', '1\n', 'Bot')
+  const ohne = nachzug(w2.git)
+  pruefe('Nachzug ohne Konflikt: Zeile endet beim Merge', ohne.zeile === `Nachzug: zug steht auf ${w2.ref('refs/heads/zug').slice(0, 9)} (main hineingemergt)`, ohne)
+}
+{
+  // Merge scheitert ohne erkennbare Konfliktdatei: die Meldung trägt den git-Grund.
+  const w = welt()
+  w.aufMain('public/data/a.json', '1\n', 'Bot')
+  const git = (a) => {
+    if (a[0] === 'merge' && a.includes('--no-edit')) throw Object.assign(new Error('x'), { stderr: 'fatal: refusing to merge unrelated histories\nmehr' })
+    if (a[0] === 'merge' && a[1] === '--abort') return ''
+    return w.git(a)
+  }
+  const r = nachzug(git)
+  pruefe('Nachzug: Merge ohne Konfliktdatei → ALARM mit erster Fehlerzeile', r.alarm && r.zeile === 'ALARM Nachzug: Konflikt beim Holen von main in den Zug (fatal: refusing to merge unrelated histories), der Zug hält an', r)
 }
 
 console.log('urteil --auto: der Schalter auf main entscheidet die Abfahrt')

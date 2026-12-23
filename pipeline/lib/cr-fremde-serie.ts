@@ -81,13 +81,33 @@ export interface Block {
  * Gehören alle deutschen Blöcke dieser Serie anderen Titeln, und keiner ihrer Blöcke uns? Dann sagt ihr deutscher Ton nichts über unseren.
  *
  * Steins;Gate: Die Serie `GYWE7W5GY` führt in Deutschland „Steins;Gate 0“ und „OVA“, das Original nicht. Nur für Serien (TV, ONA): Filme und
- * Sonderfolgen stehen oft als Folge in einem Block mit anderem Namen. Mindestens ein Block muss den Namen eines anderen Titels tragen.
+ * Sonderfolgen stehen oft als Folge in einem Block mit anderem Namen. Mindestens ein Block muss den Namen eines anderen Titels tragen, auch
+ * wenn der selbst gerade keine deutsche Folge führt (Abruf vom 30.11.2026: „Steins;Gate 0“ leer, „OVA“ deutsch).
  */
 export function nurFremdeBloecke(bloecke: readonly Block[] | undefined, unser: Benannt & { format?: string | null }, verzeichnis: Namensverzeichnis): boolean {
   if (unser.format !== 'TV' && unser.format !== 'ONA') return false
   const alle = bloecke ?? []
   if (alle.some((b) => namensWoerter(b.name).length > 0 && sagtNichtsNeues(namensWoerter(b.name), unser))) return false
-  const deutsch = alle.filter((b) => (b.deutsch ?? 0) > 0)
-  const fremd = deutsch.filter((b) => fremderTitel(b.name, unser, verzeichnis))
-  return fremd.length > 0 && deutsch.every((b) => fremd.includes(b) || SONDERBLOCK.test(b.name ?? ''))
+  const fremd = alle.filter((b) => fremderTitel(b.name, unser, verzeichnis))
+  return fremd.length > 0 && alle.every((b) => !b.deutsch || fremd.includes(b) || SONDERBLOCK.test(b.name ?? ''))
+}
+
+/** Eine Serie aus `data/crunchyroll-dub.json`, soweit hier gebraucht. */
+export interface SerieMitFolgen {
+  staffeln?: { name?: string; deutscheFolgen?: { guid?: string }[] }[]
+}
+
+/** Der Block je Folgenkennung (`/watch/<Kennung>`), aus allen gespeicherten Abrufen. */
+export function blockJeFolge(serien: readonly SerieMitFolgen[]): Map<string, string> {
+  const aus = new Map<string, string>()
+  for (const b of serien.flatMap((s) => s.staffeln ?? [])) {
+    for (const f of b.deutscheFolgen ?? []) if (f.guid && b.name) aus.set(f.guid, b.name)
+  }
+  return aus
+}
+
+/** Führt diese Folgenadresse in einen Block, der einem anderen Titel gehört? Unbekannte Folgen und Serienseiten sind nie fremd. */
+export function fremdeFolge(url: string | undefined, unser: Benannt, block: ReadonlyMap<string, string>, verzeichnis: Namensverzeichnis): Benannt | undefined {
+  const folge = /crunchyroll\.com\/(?:[a-z-]+\/)?watch\/([A-Z0-9]+)/.exec(url ?? '')?.[1]
+  return folge ? fremderTitel(block.get(folge), unser, verzeichnis) : undefined
 }

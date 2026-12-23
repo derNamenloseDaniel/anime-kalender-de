@@ -3,6 +3,7 @@
  * bleibt erreichbar. Gemeldet: „Aura“ (zweimal „freenet meinVOD“), „Der Junge und das Biest“ („Prime Video“ neben „Amazon Prime“, dahinter nur
  * der erste von zwei Kanälen verlinkt). Feste Zeit, keine Uhr, eigene Beispieldaten. Aufruf: `npm run check:logic`.
  */
+import { einzelneWege } from '../web/src/components/detail/gleiche-wege.ts'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import type { StreamLink, Title, WatchLink } from '../shared/types.ts'
@@ -123,6 +124,8 @@ const doppel = bereiche(kasten(film([], [
   weg('Amazon Prime (Seven Entertainment)', amazon('gemeinsam'), 'abo'),
 ])))
 pruefe('ganz gleicher Weg steht einmal', doppel.kauf?.length === 1 && doppel.kauf[0]!.hrefs.length === 1, doppel.kauf)
+const gleich = { url: 'https://store.maxdome.de/probe' }
+pruefe('einzelneWege: gleicher Name und gleiche Adresse nur einmal', einzelneWege([{ shop: 'maxdome', eintraege: [gleich, { ...gleich }, { url: 'https://store.maxdome.de/zwei' }] }]).length === 2)
 pruefe('zwei Kanäle auf einer Seite: ein Knopf, beide genannt', doppel.abo?.[0]?.kopf === 'Prime Video ProSieben Fun-Kanal Seven Entertainment-Kanal' && doppel.abo[0].hrefs.length === 1 && !doppel.abo[0].optionen.length, doppel.abo)
 
 const seite = 'https://www.amazon.de/gp/video/detail/B0GLEICH'
@@ -184,6 +187,11 @@ const teil = bereiche(
   kasten({ ...film([stream('netflix', 'https://www.netflix.com/title/3', { dubRanges: halb }), stream('netflix', 'https://www.netflix.com/title/4', { dubRanges: halb, kanal: undefined, zugang: 'abo', dubBeleg: 'meldung' })], [weg('Netflix', 'https://www.netflix.com/title/5', 'abo')]), format: 'TV', episodes: 10 } as Title),
 ).abo?.[0]?.optionen.map((o) => o.text)
 pruefe('Option mit Teilbereich-Schild trägt keinen Namen dazu', Boolean(teil?.[0]?.includes('1–5') && !teil[0].includes('Netflix')), teil)
+
+/* Nur Teilbereiche, kein voll deutscher Weg daneben: Das Schild spricht weiter für sich. */
+const nurHalb = bereiche(kasten({ ...film([5, 4].map((bis) => stream('netflix', `https://www.netflix.com/title/${bis}`, { dubRanges: [{ from: 1, to: bis, dub: true }, { from: bis + 1, to: 10, dub: false }] })), []), format: 'TV', episodes: 10 } as Title))
+const halbTexte = Object.values(nurHalb).flatMap((a) => a ?? []).flatMap((a) => a.optionen.map((o) => o.text))
+pruefe('nur Teilbereiche: kein Name an der Zeile', halbTexte.length > 0 && halbTexte.every((x) => !x.includes('Netflix')), halbTexte)
 
 /* Der Kanal steht an jeder Zeile gleich, auch wenn alle Zeilen denselben haben (eine Beschriftung für dieselbe Aussage). */
 const marken = (name: string): boolean[] => kasten(film([], [weg(`Amazon Prime (${name})`, amazon('eins'), 'abo'), weg('Amazon Prime (Mubi)', amazon('zwei'), 'abo')])).split('data-option').slice(1).map((o) => o.includes('data-kanal'))

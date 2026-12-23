@@ -67,5 +67,7 @@
     "name": "shared/nummernluecke.ts: Folge nach der Lücke um eins daneben",
     "aenderungen": [{ "datei": "shared/nummernluecke.ts", "suche": "anbieterFolge: bis + 1", "ersetze": "anbieterFolge: bis", "zeile": 17 }],
     "tests": ["npx tsx pipeline/check-nummernsprung-markieren.ts"]
-  }
+  },
+  { "name": "Sammel-Pille verliert die Nummernsprünge", "aenderungen": [{ "datei": "web/src/components/detail/sammel-pille.tsx", "suche": "wege.flatMap((p) => angaben(p).titelKopf ?? [])", "ersetze": "wege.flatMap(() => [])" }], "tests": ["npx tsx pipeline/check-nummernsprung-markieren.ts"] },
+  { "name": "Weg mit Nummernsprung verschmilzt", "aenderungen": [{ "datei": "web/src/components/detail/sammel-pille.tsx", "suche": " || a.titelKopf ||", "ersetze": " ||" }], "tests": ["npx tsx pipeline/check-nummernsprung-markieren.ts"] }
 ]

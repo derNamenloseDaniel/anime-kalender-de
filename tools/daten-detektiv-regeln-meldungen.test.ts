@@ -149,7 +149,7 @@ const BERSERK_TERMINE = [aniverse('berserk-1', 900001, '2026-10-01', 1, 13), ani
 
   const lang = `https://www.example.org/${'x'.repeat(200)}`
   const zweiLinks = { anbieter: 'A', name: 'A', optionen: [{ href: 'http://a.example/1', kalenderknopf: false }, { href: lang, kalenderknopf: false }] }
-  assert.match(anbieterMehrfach(bestand([zweimal]), () => [{ gruppe: 'abo', angaben: [zweiLinks, zweiLinks] }]).treffer[0]!.text, /„A“ \(a\.example\/1, www\.example\.org\/x{64}\) und/, 'Links getrennt, ohne Vorsatz, auf 80 Zeichen gekürzt')
+  assert.match(anbieterMehrfach(bestand([zweimal]), () => [{ gruppe: 'abo', angaben: [zweiLinks, zweiLinks] }]).treffer.find((f) => f.schluessel.includes('|abo|'))!.text, /„A“ \(a\.example\/1, www\.example\.org\/x{64}\) und/, 'Links getrennt, ohne Vorsatz, auf 80 Zeichen gekürzt')
   const pille = (name: string, anbieter = name) => ({ anbieter, name, optionen: [{ kalenderknopf: false }] })
   const mit = (...bereiche: Bereich[]) => anbieterMehrfach(bestand([zweimal]), () => bereiche)
   assert.deepEqual(keys(mit({ gruppe: 'kauf', angaben: [pille('freenet meinVOD', 'freenet'), pille('MagentaTV'), pille('freenet Video', 'freenet')] })), ['900021|kauf|freenet'], 'gleiches Zeichen genügt, auch bei anderem Namen und Abstand')

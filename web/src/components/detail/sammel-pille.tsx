@@ -8,6 +8,7 @@ import { AnbieterIcon } from '../../lib/anbieter-icon.tsx'
 import { useLang } from '../../lib/i18n.tsx'
 import { Tooltip } from '../ui.tsx'
 import { kanaeleVon, zugangTitel } from './kanal-zeile.ts'
+import { hinweisMitKopf } from './nummernluecke-hinweis.tsx'
 import { farbeZuAnbieter } from './pillen.tsx'
 import { terminZiel, wegZiel } from './pillen-ziel.ts'
 import { pilleIstVollDeutsch } from './pille-schild.ts'
@@ -27,6 +28,7 @@ interface Angaben {
   unten?: ReactNode
   status?: ReactNode
   titel?: string
+  titelKopf?: ReactNode
   eckKnopf?: ReactNode
   aktion?: ReactNode
   fuss?: ReactNode
@@ -48,12 +50,12 @@ function adresseVon(p: ReactNode): string | undefined {
 
 /**
  * Woran zwei Wege derselben Seite als dieselbe Auskunft zu erkennen sind: gleiche Folgen, gleiches Schild. Mit eigenem Knopf, eigener Fußzeile oder
- * gestaltetem Text bleibt ein Weg für sich (`undefined`).
+ * gestaltetem Text oder Hinweis bleibt ein Weg für sich (`undefined`).
  */
 function auskunft(p: ReactNode): string | undefined {
   const a = angaben(p)
   const seite = adresseVon(p)
-  if (!seite || a.release || a.s || a.eckKnopf || a.aktion || a.fuss || (a.unten && typeof a.unten !== 'string')) return undefined
+  if (!seite || a.release || a.s || a.eckKnopf || a.aktion || a.fuss || a.titelKopf || (a.unten && typeof a.unten !== 'string')) return undefined
   return JSON.stringify([seitenKern(seite), a.unten, isValidElement(a.status) ? a.status.props : null, Boolean(a.anbieter?.kauf)])
 }
 
@@ -162,7 +164,9 @@ function SeitenKnopf({ wege }: { wege: ReactNode[] }) {
   const { t } = useLang()
   const id = useId()
   const href = primeUebersicht(adresseVon(wege[0])) || undefined
-  const hinweis = [...new Set(wege.flatMap((p) => [angaben(p).titel, ...zugangTitel(anbieterVon(p), t)]).filter(Boolean))].join('\n')
+  const text = [...new Set(wege.flatMap((p) => [angaben(p).titel, ...zugangTitel(anbieterVon(p), t)]).filter(Boolean))].join('\n')
+  const koepfe = wege.flatMap((p) => angaben(p).titelKopf ?? [])
+  const hinweis = hinweisMitKopf(koepfe.length ? Children.toArray(koepfe) : undefined, text || undefined)
   const link = href && <a href={href} target="_blank" rel="noreferrer noopener" aria-labelledby={id} className="absolute inset-0 rounded-lg" />
   return (
     <div data-seite className={`relative flex min-h-11 min-w-0 items-center gap-1 rounded-lg px-2 py-1.5 ring-1 ring-inset ring-ak-rand ${href ? 'transition hover:bg-ak-pille-hover' : ''}`}>

@@ -2162,13 +2162,13 @@
     ]
   },
   {
-    "name": "shared/vermutung-beleg.ts:12 Parameter am Aufrufort entfernt Boolean (1. von 1)",
+    "name": "shared/vermutung-beleg.ts:13 Parameter am Aufrufort entfernt Boolean (1. von 1)",
     "aenderungen": [
       {
         "datei": "shared/vermutung-beleg.ts",
         "suche": "Boolean(t.streams?.some((s) => s.dub === true) || t.deErstausgabe?.synchro || t.hasVoices)",
         "ersetze": "Boolean()",
-        "zeile": 12
+        "zeile": 13
       }
     ],
     "tests": [
@@ -2178,13 +2178,13 @@
     ]
   },
   {
-    "name": "shared/vermutung-beleg.ts:12 || → &&",
+    "name": "shared/vermutung-beleg.ts:13 || → &&",
     "aenderungen": [
       {
         "datei": "shared/vermutung-beleg.ts",
         "suche": "t.streams?.some((s) => s.dub === true) || t.deErstausgabe?.synchro || t.hasVoices",
         "ersetze": "t.streams?.some((s) => s.dub === true) || t.deErstausgabe?.synchro && t.hasVoices",
-        "zeile": 12
+        "zeile": 13
       }
     ],
     "tests": [
@@ -2194,13 +2194,13 @@
     ]
   },
   {
-    "name": "shared/vermutung-beleg.ts:12 || → &&",
+    "name": "shared/vermutung-beleg.ts:13 || → &&",
     "aenderungen": [
       {
         "datei": "shared/vermutung-beleg.ts",
         "suche": "t.streams?.some((s) => s.dub === true) || t.deErstausgabe?.synchro",
         "ersetze": "t.streams?.some((s) => s.dub === true) && t.deErstausgabe?.synchro",
-        "zeile": 12
+        "zeile": 13
       }
     ],
     "tests": [
@@ -2210,13 +2210,13 @@
     ]
   },
   {
-    "name": "shared/vermutung-beleg.ts:12 Parameter am Aufrufort entfernt t.streams?.some (1. von 1)",
+    "name": "shared/vermutung-beleg.ts:13 Parameter am Aufrufort entfernt t.streams?.some (1. von 1)",
     "aenderungen": [
       {
         "datei": "shared/vermutung-beleg.ts",
         "suche": "t.streams?.some((s) => s.dub === true)",
         "ersetze": "t.streams?.some()",
-        "zeile": 12
+        "zeile": 13
       }
     ],
     "tests": [
@@ -2226,13 +2226,13 @@
     ]
   },
   {
-    "name": "shared/vermutung-beleg.ts:12 === → !==",
+    "name": "shared/vermutung-beleg.ts:13 === → !==",
     "aenderungen": [
       {
         "datei": "shared/vermutung-beleg.ts",
         "suche": "s.dub === true",
         "ersetze": "s.dub !== true",
-        "zeile": 12
+        "zeile": 13
       }
     ],
     "tests": [
@@ -2242,13 +2242,13 @@
     ]
   },
   {
-    "name": "shared/vermutung-beleg.ts:18 ?: Zweige vertauscht",
+    "name": "shared/vermutung-beleg.ts:19 ?: Zweige vertauscht",
     "aenderungen": [
       {
         "datei": "shared/vermutung-beleg.ts",
         "suche": "synchroBelegt(t) ? 'belegt' : 'bleibt'",
         "ersetze": "synchroBelegt(t) ? 'bleibt' : 'belegt'",
-        "zeile": 18
+        "zeile": 19
       }
     ],
     "tests": [
@@ -2258,13 +2258,13 @@
     ]
   },
   {
-    "name": "shared/vermutung-beleg.ts:18 Parameter am Aufrufort entfernt synchroBelegt (1. von 1)",
+    "name": "shared/vermutung-beleg.ts:19 Parameter am Aufrufort entfernt synchroBelegt (1. von 1)",
     "aenderungen": [
       {
         "datei": "shared/vermutung-beleg.ts",
         "suche": "synchroBelegt(t)",
         "ersetze": "synchroBelegt()",
-        "zeile": 18
+        "zeile": 19
       }
     ],
     "tests": [

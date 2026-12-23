@@ -13,6 +13,7 @@ import { ergaenzeAboWege, handJaOhneAdresse, type JwAbo } from './11-2-3-abo-weg
 import { ergaenzeJwWeitereWege } from './11-2-7-jw-weitere-wege.ts'
 import { ergaenzeKaufWege, primeNeinTitel, type JwKauf } from './11-2-4-kauf-wege.ts'
 import type { JwDateiAngebot, JwDateiTeil } from '../lib/jw-eintrag.ts'
+import { jwBefund } from './11-2-10-jw-fremde-folgen.ts'
 
 type Runde = {
   titles: Map<number, Title>
@@ -69,12 +70,12 @@ const kern = (x: string) => x.toLowerCase().replace(/[^a-z0-9]/g, '')
 export function ergaenzeWegeAusJustwatch({ titles, tmdbMehrdeutig, istTot }: Runde) {
   /* Die Staffelwahl gilt für jede Runde, die Angebote liest: sonst legten die Abo- und die Kaufrunde die serienweiten Angebote an, die die erste Runde verwirft (Black Clover Staffel 2). */
   const verworfen: StaffelVerworfen = { angebote: 0, titel: new Set(), kauf: 0 }
-  const basis = mitStaffelTreffer(readJson<Record<string, JwEintrag>>('data/justwatch-audio.json', {}), titles, verworfen)
+  const roh = jwBefund(titles)
+  const basis = mitStaffelTreffer(roh, titles, verworfen)
   log(staffelVerworfenZeile('erste Runde', verworfen))
   log(kaufVerworfenZeile('erste Runde', verworfen))
   log(staffelOffenZeile('erste Runde', verworfen))
   log(staffelPruefZeile('erste Runde', verworfen))
-  const roh = readJson<Record<string, JwEintrag>>('data/justwatch-audio.json', {})
   const spaeter = mitStaffelTreffer(roh, titles, undefined, true)
   legeWegeAn({ titles, tmdbMehrdeutig, istTot }, basis, spaeter)
   verlinkeBezugswege({ titles, tmdbMehrdeutig, istTot }, spaeter as JwAngebote)

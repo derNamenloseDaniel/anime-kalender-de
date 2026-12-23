@@ -8,7 +8,7 @@
   {"name":"disc-shop-termin.ts:12 Satz eines anderen Tags zählt","datei":"pipeline/lib/disc-shop-termin.ts","suche":"d.iso === tag && ","ersetze":"","tests":["npx tsx pipeline/check-disc-shop-termin.ts"]},
   {"name":"disc-shop-termin.ts:13 nur der erste Eintrag","datei":"pipeline/lib/disc-shop-termin.ts","suche":"if (m) return ` (${m[1]})`","ersetze":"return m ? ` (${m[1]})` : ''","tests":["npx tsx pipeline/check-disc-shop-termin.ts"]},
   {"name":"disc-shop-termin.ts:15 Zusatz ohne Shop","datei":"pipeline/lib/disc-shop-termin.ts","suche":"  return ''\n}","ersetze":"  return ' (Shop)'\n}","tests":["npx tsx pipeline/check-disc-shop-termin.ts"]},
-  {"name":"meldungen.ts:487 alte Fehlerzeile: Name ohne Shop","datei":"pipeline/lib/meldungen.ts","suche":"name: art === 'disc' ? name + shopZusatz(v.dates, tag) : name,","ersetze":"name,","tests":["npx tsx pipeline/check-disc-shop-termin.ts"]},
-  {"name":"meldungen.ts:487 auch ohne Disc","datei":"pipeline/lib/meldungen.ts","suche":"art === 'disc' ? name + shopZusatz","ersetze":"true ? name + shopZusatz","tests":["npx tsx pipeline/check-disc-shop-termin.ts"]},
+  {"name":"meldungen.ts:487 alte Fehlerzeile: Name ohne Shop","datei":"pipeline/lib/meldungen.ts","suche":"name: art === 'disc' ? name + bandZusatz(name, v.dates?.find((d) => d.iso === tag)?.context ?? '') + shopZusatz(v.dates, tag) : name,","ersetze":"name,","tests":["npx tsx pipeline/check-disc-shop-termin.ts"]},
+  {"name":"meldungen.ts:487 auch ohne Disc","datei":"pipeline/lib/meldungen.ts","suche":"art === 'disc' ? name + bandZusatz","ersetze":"true ? name + bandZusatz","tests":["npx tsx pipeline/check-disc-shop-termin.ts"]},
   {"name":"meldungen.ts:487 falscher Tag","datei":"pipeline/lib/meldungen.ts","suche":"shopZusatz(v.dates, tag)","ersetze":"shopZusatz(v.dates, v.publishedAt)","tests":["npx tsx pipeline/check-disc-shop-termin.ts"]}
 ]

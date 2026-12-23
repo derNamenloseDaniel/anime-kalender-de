@@ -1,5 +1,6 @@
+import { jwBefund } from './11-2-10-jw-fremde-folgen.ts'
 import { type IstTot } from '../lib/adresse-tot.ts'
-import { log, readJson } from '../lib/util.ts'
+import { log } from '../lib/util.ts'
 import { type Title } from '../../shared/types.ts'
 import { rueckfallGrund, staffelFuehrt, type Staffel } from '../lib/jw-staffel-des-titels.ts'
 import { reihenVon, waehleStaffelnImBau } from './11-2-9-folgenlage.ts'
@@ -33,7 +34,7 @@ export function ergaenzeWegeNachBegrenzung({ titles, hatteStream, tmdbMehrdeutig
 }) {
   const verloren = new Map([...titles].filter(([id, t]) => hatteStream.has(id) && !(t.streams ?? []).length))
   const verworfen: StaffelVerworfen = { angebote: 0, titel: new Set() }
-  const basis = mitStaffelTreffer(readJson<Record<string, JwEintrag>>('data/justwatch-audio.json', {}), titles, verworfen)
+  const basis = mitStaffelTreffer(jwBefund(titles), titles, verworfen)
   log(staffelVerworfenZeile('nach der Begrenzung', verworfen))
   log(kaufVerworfenZeile('nach der Begrenzung', verworfen))
   log(staffelOffenZeile('nach der Begrenzung', verworfen))

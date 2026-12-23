@@ -52,3 +52,17 @@ export function bandImSatz(satz: string): number | undefined {
   for (const m of satz.matchAll(/\bvol(?:ume|\.)?\s*(\d{1,2})\b/gi)) baende.add(Number(m[1]))
   return baende.size === 1 ? [...baende][0] : undefined
 }
+
+/**
+ * „ – Vol. 2“ für den Namen eines automatischen Disc-Eintrags, dessen Artikel den Band nennt, sonst ''. Gefragt wird nur nach diesem Titel:
+ * der Band im Titel der Lesung, direkt hinter dem Titel im Zitat („Black Butler: Emerald Witch Arc – Vol. 2 DVD & Blu-ray“ mitten in einer
+ * Terminliste) oder im Satz „Das erste Volume von »Clevatess« …“. Ein Band hinter einem anderen Titel derselben Liste zählt nie; zwei
+ * verschiedene Bände: keiner.
+ */
+export function bandZusatz(titel: string, zitat: string): string {
+  if (volNummer(titel) !== undefined) return ` – Vol. ${volNummer(titel)}`
+  const muster = titel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  const dahinter = new Set([...zitat.matchAll(new RegExp(`${muster}(?:\\s*[–-]\\s*Staffel \\d{1,2})?\\s*[–-]\\s*Vol(?:ume|\\.)?\\s*(\\d{1,2})\\b`, 'g'))].map((m) => Number(m[1])))
+  const band = dahinter.size === 1 ? [...dahinter][0] : !dahinter.size && zitat.includes(`»${titel}«`) ? bandImSatz(zitat) : undefined
+  return band === undefined ? '' : ` – Vol. ${band}`
+}

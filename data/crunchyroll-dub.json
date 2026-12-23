@@ -6298,64 +6298,606 @@
       "seriesId": "GY8VM8MWY",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-21",
+      "geprueftAm": "2026-11-16",
       "deutschImAngebot": true,
       "staffeln": [
         {
           "name": "HAIKYU!!",
-          "staffelId": "GRZX4P4XY",
-          "folgen": 0,
-          "kacheln": 0,
-          "deutsch": 0,
-          "fremd": 0,
-          "deutscheFassung": true
-        },
-        {
-          "name": "HAIKYU!! 2nd Season",
-          "staffelId": "GR3VW8ME6",
-          "folgen": 0,
-          "kacheln": 0,
-          "deutsch": 0,
-          "fremd": 0,
-          "deutscheFassung": true
-        },
-        {
-          "name": "HAIKYU!! 3rd Season",
-          "staffelId": "G65VJ8ND6",
-          "folgen": 0,
-          "kacheln": 0,
-          "deutsch": 0,
-          "fremd": 0,
-          "deutscheFassung": true
-        },
-        {
-          "name": "HAIKYU!! TO THE TOP",
-          "staffelId": "GYVD55XXY",
-          "folgen": 1,
-          "kacheln": 1,
-          "deutsch": 1,
+          "staffelId": "G63VC232D",
+          "folgen": 25,
+          "kacheln": 25,
+          "deutsch": 25,
           "fremd": 0,
           "deutscheFassung": true,
           "deutscheFolgen": [
+            {
+              "nummer": 1,
+              "guid": "G31UX00WM",
+              "laufend": 1,
+              "verfuegbarAb": "2014-04-06T13:00:00Z"
+            },
+            {
+              "nummer": 2,
+              "guid": "G2XU08845",
+              "laufend": 2,
+              "verfuegbarAb": "2014-04-13T13:00:00Z"
+            },
+            {
+              "nummer": 3,
+              "guid": "G8WUN44GW",
+              "laufend": 3,
+              "verfuegbarAb": "2014-04-20T13:00:00Z"
+            },
+            {
+              "nummer": 4,
+              "guid": "GD9UVPPQP",
+              "laufend": 4,
+              "verfuegbarAb": "2014-04-27T13:00:00Z"
+            },
+            {
+              "nummer": 5,
+              "guid": "G50UZ77XP",
+              "laufend": 5,
+              "verfuegbarAb": "2014-05-04T13:00:00Z"
+            },
+            {
+              "nummer": 6,
+              "guid": "GG1U2334G",
+              "laufend": 6,
+              "verfuegbarAb": "2014-05-11T13:00:00Z"
+            },
+            {
+              "nummer": 7,
+              "guid": "GEVUZ44XX",
+              "laufend": 7,
+              "verfuegbarAb": "2014-05-18T13:00:00Z"
+            },
+            {
+              "nummer": 8,
+              "guid": "G7PU4XXM1",
+              "laufend": 8,
+              "verfuegbarAb": "2014-05-25T13:00:00Z"
+            },
+            {
+              "nummer": 9,
+              "guid": "GX9UQPPW1",
+              "laufend": 9,
+              "verfuegbarAb": "2014-06-01T13:00:00Z"
+            },
+            {
+              "nummer": 10,
+              "guid": "GJWU25502",
+              "laufend": 10,
+              "verfuegbarAb": "2014-06-08T13:00:00Z"
+            },
+            {
+              "nummer": 11,
+              "guid": "GN7UDPP1N",
+              "laufend": 11,
+              "verfuegbarAb": "2014-06-15T13:00:00Z"
+            },
+            {
+              "nummer": 12,
+              "guid": "GMKUX88PD",
+              "laufend": 12,
+              "verfuegbarAb": "2014-06-22T13:00:00Z"
+            },
+            {
+              "nummer": 13,
+              "guid": "G31UX004M",
+              "laufend": 13,
+              "verfuegbarAb": "2014-06-29T13:00:00Z"
+            },
+            {
+              "nummer": 14,
+              "guid": "GPWUK11VQ",
+              "laufend": 14,
+              "verfuegbarAb": "2014-07-06T13:00:00Z"
+            },
+            {
+              "nummer": 15,
+              "guid": "G2XU088G5",
+              "laufend": 15,
+              "verfuegbarAb": "2014-07-13T13:00:00Z"
+            },
+            {
+              "nummer": 16,
+              "guid": "GZ7UV00EJ",
+              "laufend": 16,
+              "verfuegbarAb": "2014-07-20T13:00:00Z"
+            },
+            {
+              "nummer": 17,
+              "guid": "G50UZ77VP",
+              "laufend": 17,
+              "verfuegbarAb": "2014-07-27T13:00:00Z"
+            },
+            {
+              "nummer": 18,
+              "guid": "GG1U233NG",
+              "laufend": 18,
+              "verfuegbarAb": "2014-08-03T13:00:00Z"
+            },
+            {
+              "nummer": 19,
+              "guid": "GEVUZ44DX",
+              "laufend": 19,
+              "verfuegbarAb": "2014-08-10T13:00:00Z"
+            },
+            {
+              "nummer": 20,
+              "guid": "G9DUE11M0",
+              "laufend": 20,
+              "verfuegbarAb": "2014-08-17T13:00:00Z"
+            },
+            {
+              "nummer": 21,
+              "guid": "G4VUQEE50",
+              "laufend": 21,
+              "verfuegbarAb": "2014-08-24T13:00:00Z"
+            },
+            {
+              "nummer": 22,
+              "guid": "G14U4WW7P",
+              "laufend": 22,
+              "verfuegbarAb": "2014-08-31T13:00:00Z"
+            },
+            {
+              "nummer": 23,
+              "guid": "GJWU255W2",
+              "laufend": 23,
+              "verfuegbarAb": "2014-09-07T13:00:00Z"
+            },
+            {
+              "nummer": 24,
+              "guid": "GK9U355EW",
+              "laufend": 24,
+              "verfuegbarAb": "2014-09-14T13:00:00Z"
+            },
+            {
+              "nummer": 25,
+              "guid": "GMKUX881D",
+              "laufend": 25,
+              "verfuegbarAb": "2014-09-21T13:00:00Z"
+            }
+          ]
+        },
+        {
+          "name": "HAIKYU!! 2nd Season",
+          "staffelId": "G6P8CX5X7",
+          "folgen": 25,
+          "kacheln": 25,
+          "deutsch": 25,
+          "fremd": 0,
+          "deutscheFassung": true,
+          "deutscheFolgen": [
+            {
+              "nummer": 1,
+              "guid": "GEVUZ447X",
+              "laufend": 1,
+              "verfuegbarAb": "2015-10-03T09:00:00Z"
+            },
+            {
+              "nummer": 2,
+              "guid": "G7PU4XX71",
+              "laufend": 2,
+              "verfuegbarAb": "2015-10-10T09:00:00Z"
+            },
+            {
+              "nummer": 3,
+              "guid": "G9DUE1100",
+              "laufend": 3,
+              "verfuegbarAb": "2015-10-17T09:00:00Z"
+            },
+            {
+              "nummer": 4,
+              "guid": "GX9UQPG11",
+              "laufend": 4,
+              "verfuegbarAb": "2015-10-24T09:00:00Z"
+            },
+            {
+              "nummer": 5,
+              "guid": "G14U4W0QP",
+              "laufend": 5,
+              "verfuegbarAb": "2015-10-31T09:00:00Z"
+            },
+            {
+              "nummer": 6,
+              "guid": "GJWU25GN2",
+              "laufend": 6,
+              "verfuegbarAb": "2015-11-07T10:00:00Z"
+            },
+            {
+              "nummer": 7,
+              "guid": "GN7UDP9XN",
+              "laufend": 7,
+              "verfuegbarAb": "2015-11-14T10:00:00Z"
+            },
+            {
+              "nummer": 8,
+              "guid": "GK9U350VW",
+              "laufend": 8,
+              "verfuegbarAb": "2015-11-21T10:00:00Z"
+            },
+            {
+              "nummer": 9,
+              "guid": "GMKUX879D",
+              "laufend": 9,
+              "verfuegbarAb": "2015-11-28T10:00:00Z"
+            },
+            {
+              "nummer": 10,
+              "guid": "G8WUN483W",
+              "laufend": 10,
+              "verfuegbarAb": "2015-12-05T10:00:00Z"
+            },
+            {
+              "nummer": 11,
+              "guid": "GD9UVPJ9P",
+              "laufend": 11,
+              "verfuegbarAb": "2015-12-12T10:00:00Z"
+            },
+            {
+              "nummer": 12,
+              "guid": "G50UZ79KP",
+              "laufend": 12,
+              "verfuegbarAb": "2015-12-19T10:00:00Z"
+            },
+            {
+              "nummer": 13,
+              "guid": "G0DUN51GJ",
+              "laufend": 13,
+              "verfuegbarAb": "2015-12-26T10:00:00Z"
+            },
+            {
+              "nummer": 14,
+              "guid": "GEVUZ42JX",
+              "laufend": 14,
+              "verfuegbarAb": "2016-01-09T10:00:00Z"
+            },
+            {
+              "nummer": 15,
+              "guid": "GX9UQPGM1",
+              "laufend": 15,
+              "verfuegbarAb": "2016-01-16T10:00:00Z"
+            },
+            {
+              "nummer": 16,
+              "guid": "G4VUQEJ00",
+              "laufend": 16,
+              "verfuegbarAb": "2016-01-23T10:00:00Z"
+            },
+            {
+              "nummer": 17,
+              "guid": "GJWU25G72",
+              "laufend": 17,
+              "verfuegbarAb": "2016-01-30T10:00:00Z"
+            },
+            {
+              "nummer": 18,
+              "guid": "GK9U3502W",
+              "laufend": 18,
+              "verfuegbarAb": "2016-02-06T10:00:00Z"
+            },
+            {
+              "nummer": 19,
+              "guid": "GWDU85WM4",
+              "laufend": 19,
+              "verfuegbarAb": "2016-02-13T10:00:00Z"
+            },
+            {
+              "nummer": 20,
+              "guid": "G0DUN51W3",
+              "laufend": 20,
+              "verfuegbarAb": "2016-02-20T10:00:00Z"
+            },
+            {
+              "nummer": 21,
+              "guid": "GEVUZ4238",
+              "laufend": 21,
+              "verfuegbarAb": "2016-02-27T10:00:00Z"
+            },
+            {
+              "nummer": 22,
+              "guid": "G9DUE1QN7",
+              "laufend": 22,
+              "verfuegbarAb": "2016-03-05T10:00:00Z"
+            },
+            {
+              "nummer": 23,
+              "guid": "GX9UQPGMP",
+              "laufend": 23,
+              "verfuegbarAb": "2016-03-12T10:00:00Z"
+            },
+            {
+              "nummer": 24,
+              "guid": "G14U4W0JD",
+              "laufend": 24,
+              "verfuegbarAb": "2016-03-19T09:00:00Z"
+            },
+            {
+              "nummer": 25,
+              "guid": "GK9U3502D",
+              "laufend": 25,
+              "verfuegbarAb": "2016-03-26T09:00:00Z"
+            }
+          ]
+        },
+        {
+          "name": "HAIKYU!! 3rd Season",
+          "staffelId": "GR2PCV3VE",
+          "folgen": 10,
+          "kacheln": 10,
+          "deutsch": 10,
+          "fremd": 0,
+          "deutscheFassung": true,
+          "deutscheFolgen": [
+            {
+              "nummer": 1,
+              "guid": "G14U4W0XZ",
+              "laufend": 1,
+              "verfuegbarAb": "2016-10-07T09:00:00Z"
+            },
+            {
+              "nummer": 2,
+              "guid": "GJWU25GJP",
+              "laufend": 2,
+              "verfuegbarAb": "2016-10-14T09:00:00Z"
+            },
+            {
+              "nummer": 3,
+              "guid": "GN7UDP9W5",
+              "laufend": 3,
+              "verfuegbarAb": "2016-10-21T09:00:00Z"
+            },
+            {
+              "nummer": 4,
+              "guid": "GK9U3508Z",
+              "laufend": 4,
+              "verfuegbarAb": "2016-10-28T09:00:00Z"
+            },
+            {
+              "nummer": 5,
+              "guid": "GWDU85WPK",
+              "laufend": 5,
+              "verfuegbarAb": "2016-11-04T09:00:00Z"
+            },
+            {
+              "nummer": 6,
+              "guid": "GEVUZ4282",
+              "laufend": 6,
+              "verfuegbarAb": "2016-11-11T10:00:00Z"
+            },
+            {
+              "nummer": 7,
+              "guid": "G9DUE1QD8",
+              "laufend": 7,
+              "verfuegbarAb": "2016-11-18T10:00:00Z"
+            },
+            {
+              "nummer": 8,
+              "guid": "GX9UQPGK0",
+              "laufend": 8,
+              "verfuegbarAb": "2016-11-25T10:00:00Z"
+            },
+            {
+              "nummer": 9,
+              "guid": "G14U4W0X9",
+              "laufend": 9,
+              "verfuegbarAb": "2016-12-02T10:00:00Z"
+            },
+            {
+              "nummer": 10,
+              "guid": "GN7UDP9WM",
+              "laufend": 10,
+              "verfuegbarAb": "2016-12-09T10:00:00Z"
+            }
+          ]
+        },
+        {
+          "name": "HAIKYU!! TO THE TOP",
+          "staffelId": "GY8VCPWPM",
+          "folgen": 25,
+          "kacheln": 25,
+          "deutsch": 25,
+          "fremd": 0,
+          "deutscheFassung": true,
+          "deutscheFolgen": [
+            {
+              "nummer": 1,
+              "guid": "GX9UQPGP0",
+              "laufend": 1,
+              "verfuegbarAb": "2020-01-10T14:00:00Z"
+            },
+            {
+              "nummer": 2,
+              "guid": "G4VUQEJE8",
+              "laufend": 2,
+              "verfuegbarAb": "2020-01-17T14:00:00Z"
+            },
+            {
+              "nummer": 3,
+              "guid": "GN7UDP9PM",
+              "laufend": 3,
+              "verfuegbarAb": "2020-01-24T14:00:00Z"
+            },
+            {
+              "nummer": 4,
+              "guid": "GMKUX877M",
+              "laufend": 4,
+              "verfuegbarAb": "2020-01-31T14:00:00Z"
+            },
+            {
+              "nummer": 5,
+              "guid": "G31UX0DDX",
+              "laufend": 5,
+              "verfuegbarAb": "2020-02-07T14:00:00Z"
+            },
+            {
+              "nummer": 6,
+              "guid": "GPWUK1448",
+              "laufend": 6,
+              "verfuegbarAb": "2020-02-14T14:00:00Z"
+            },
+            {
+              "nummer": 7,
+              "guid": "GZ7UV088W",
+              "laufend": 7,
+              "verfuegbarAb": "2020-02-21T14:00:00Z"
+            },
+            {
+              "nummer": 8,
+              "guid": "GD9UVPJJ4",
+              "laufend": 8,
+              "verfuegbarAb": "2020-02-28T14:00:00Z"
+            },
+            {
+              "nummer": 9,
+              "guid": "G50UZ799E",
+              "laufend": 9,
+              "verfuegbarAb": "2020-03-06T14:00:00Z"
+            },
+            {
+              "nummer": 10,
+              "guid": "G0DUN5115",
+              "laufend": 10,
+              "verfuegbarAb": "2020-03-13T13:00:00Z"
+            },
+            {
+              "nummer": 11,
+              "guid": "GEVUZ4222",
+              "laufend": 11,
+              "verfuegbarAb": "2020-03-20T13:00:00Z"
+            },
+            {
+              "nummer": 12,
+              "guid": "G9DUE1QQ8",
+              "laufend": 12,
+              "verfuegbarAb": "2020-03-27T13:00:00Z"
+            },
+            {
+              "nummer": 13,
+              "guid": "G4VUQEJJ8",
+              "laufend": 13,
+              "verfuegbarAb": "2020-04-03T13:00:00Z"
+            },
+            {
+              "nummer": 14,
+              "guid": "GJWU25GG0",
+              "laufend": 14,
+              "verfuegbarAb": "2020-10-02T13:00:00Z"
+            },
+            {
+              "nummer": 15,
+              "guid": "GK9U350JV",
+              "laufend": 15,
+              "verfuegbarAb": "2020-10-09T13:00:00Z"
+            },
+            {
+              "nummer": 16,
+              "guid": "GWDU85WX3",
+              "laufend": 16,
+              "verfuegbarAb": "2020-10-16T13:00:00Z"
+            },
+            {
+              "nummer": 17,
+              "guid": "G0DUN51PM",
+              "laufend": 17,
+              "verfuegbarAb": "2020-10-23T13:00:00Z"
+            },
             {
               "nummer": 18,
               "guid": "G7PU4XZEN",
               "laufend": 18,
               "verfuegbarAb": "2020-10-30T13:00:00Z"
+            },
+            {
+              "nummer": 19,
+              "guid": "GX9UQPGXN",
+              "laufend": 19,
+              "verfuegbarAb": "2020-11-06T14:00:00Z"
+            },
+            {
+              "nummer": 20,
+              "guid": "G4VUQEJ93",
+              "laufend": 20,
+              "verfuegbarAb": "2020-11-13T14:00:00Z"
+            },
+            {
+              "nummer": 21,
+              "guid": "GN7UDP9EG",
+              "laufend": 21,
+              "verfuegbarAb": "2020-11-20T14:00:00Z"
+            },
+            {
+              "nummer": 22,
+              "guid": "GMKUX8727",
+              "laufend": 22,
+              "verfuegbarAb": "2020-11-27T14:00:00Z"
+            },
+            {
+              "nummer": 23,
+              "guid": "G31UX0D1G",
+              "laufend": 23,
+              "verfuegbarAb": "2020-12-04T14:00:00Z"
+            },
+            {
+              "nummer": 24,
+              "guid": "G2XU08WKD",
+              "laufend": 24,
+              "verfuegbarAb": "2020-12-11T14:00:00Z"
+            },
+            {
+              "nummer": 25,
+              "guid": "GZ7UV08KE",
+              "laufend": 25,
+              "verfuegbarAb": "2020-12-18T14:00:00Z"
             }
           ]
         },
         {
           "name": "HAIKYU!! OVAs",
-          "staffelId": "GYNQCJZDG",
-          "folgen": 0,
-          "kacheln": 0,
-          "deutsch": 0,
+          "staffelId": "GR09CX0NX",
+          "folgen": 5,
+          "kacheln": 5,
+          "deutsch": 5,
           "fremd": 0,
-          "deutscheFassung": true
+          "deutscheFassung": true,
+          "deutscheFolgen": [
+            {
+              "nummer": 1,
+              "guid": "G31UX00NM",
+              "laufend": 1,
+              "verfuegbarAb": "2022-06-01T09:00:00Z"
+            },
+            {
+              "nummer": 2,
+              "guid": "GVWU0Q5X7",
+              "laufend": 2,
+              "verfuegbarAb": "2022-06-01T09:00:00Z"
+            },
+            {
+              "nummer": 3,
+              "guid": "GPWUK14GG",
+              "laufend": 3,
+              "verfuegbarAb": "2022-06-01T09:00:00Z"
+            },
+            {
+              "nummer": 4,
+              "guid": "G14U4W0W9",
+              "laufend": 4,
+              "verfuegbarAb": "2020-01-10T14:00:00Z"
+            },
+            {
+              "nummer": 5,
+              "guid": "GJWU25G50",
+              "laufend": 5,
+              "verfuegbarAb": "2020-01-10T14:00:00Z"
+            }
+          ]
         },
         {
-          "name": "HAIKYU!! The Dumpster Battle",
+          "name": "Haikyu!! The Dumpster Battle",
           "staffelId": "GRP8CXGQQ",
           "folgen": 1,
           "kacheln": 1,
@@ -31152,64 +31694,606 @@
       "seriesId": "GY8VM8MWY",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-21",
+      "geprueftAm": "2026-11-16",
       "deutschImAngebot": true,
       "staffeln": [
         {
           "name": "HAIKYU!!",
-          "staffelId": "GRZX4P4XY",
-          "folgen": 0,
-          "kacheln": 0,
-          "deutsch": 0,
-          "fremd": 0,
-          "deutscheFassung": true
-        },
-        {
-          "name": "HAIKYU!! 2nd Season",
-          "staffelId": "GR3VW8ME6",
-          "folgen": 0,
-          "kacheln": 0,
-          "deutsch": 0,
-          "fremd": 0,
-          "deutscheFassung": true
-        },
-        {
-          "name": "HAIKYU!! 3rd Season",
-          "staffelId": "G65VJ8ND6",
-          "folgen": 0,
-          "kacheln": 0,
-          "deutsch": 0,
-          "fremd": 0,
-          "deutscheFassung": true
-        },
-        {
-          "name": "HAIKYU!! TO THE TOP",
-          "staffelId": "GYVD55XXY",
-          "folgen": 1,
-          "kacheln": 1,
-          "deutsch": 1,
+          "staffelId": "G63VC232D",
+          "folgen": 25,
+          "kacheln": 25,
+          "deutsch": 25,
           "fremd": 0,
           "deutscheFassung": true,
           "deutscheFolgen": [
+            {
+              "nummer": 1,
+              "guid": "G31UX00WM",
+              "laufend": 1,
+              "verfuegbarAb": "2014-04-06T13:00:00Z"
+            },
+            {
+              "nummer": 2,
+              "guid": "G2XU08845",
+              "laufend": 2,
+              "verfuegbarAb": "2014-04-13T13:00:00Z"
+            },
+            {
+              "nummer": 3,
+              "guid": "G8WUN44GW",
+              "laufend": 3,
+              "verfuegbarAb": "2014-04-20T13:00:00Z"
+            },
+            {
+              "nummer": 4,
+              "guid": "GD9UVPPQP",
+              "laufend": 4,
+              "verfuegbarAb": "2014-04-27T13:00:00Z"
+            },
+            {
+              "nummer": 5,
+              "guid": "G50UZ77XP",
+              "laufend": 5,
+              "verfuegbarAb": "2014-05-04T13:00:00Z"
+            },
+            {
+              "nummer": 6,
+              "guid": "GG1U2334G",
+              "laufend": 6,
+              "verfuegbarAb": "2014-05-11T13:00:00Z"
+            },
+            {
+              "nummer": 7,
+              "guid": "GEVUZ44XX",
+              "laufend": 7,
+              "verfuegbarAb": "2014-05-18T13:00:00Z"
+            },
+            {
+              "nummer": 8,
+              "guid": "G7PU4XXM1",
+              "laufend": 8,
+              "verfuegbarAb": "2014-05-25T13:00:00Z"
+            },
+            {
+              "nummer": 9,
+              "guid": "GX9UQPPW1",
+              "laufend": 9,
+              "verfuegbarAb": "2014-06-01T13:00:00Z"
+            },
+            {
+              "nummer": 10,
+              "guid": "GJWU25502",
+              "laufend": 10,
+              "verfuegbarAb": "2014-06-08T13:00:00Z"
+            },
+            {
+              "nummer": 11,
+              "guid": "GN7UDPP1N",
+              "laufend": 11,
+              "verfuegbarAb": "2014-06-15T13:00:00Z"
+            },
+            {
+              "nummer": 12,
+              "guid": "GMKUX88PD",
+              "laufend": 12,
+              "verfuegbarAb": "2014-06-22T13:00:00Z"
+            },
+            {
+              "nummer": 13,
+              "guid": "G31UX004M",
+              "laufend": 13,
+              "verfuegbarAb": "2014-06-29T13:00:00Z"
+            },
+            {
+              "nummer": 14,
+              "guid": "GPWUK11VQ",
+              "laufend": 14,
+              "verfuegbarAb": "2014-07-06T13:00:00Z"
+            },
+            {
+              "nummer": 15,
+              "guid": "G2XU088G5",
+              "laufend": 15,
+              "verfuegbarAb": "2014-07-13T13:00:00Z"
+            },
+            {
+              "nummer": 16,
+              "guid": "GZ7UV00EJ",
+              "laufend": 16,
+              "verfuegbarAb": "2014-07-20T13:00:00Z"
+            },
+            {
+              "nummer": 17,
+              "guid": "G50UZ77VP",
+              "laufend": 17,
+              "verfuegbarAb": "2014-07-27T13:00:00Z"
+            },
+            {
+              "nummer": 18,
+              "guid": "GG1U233NG",
+              "laufend": 18,
+              "verfuegbarAb": "2014-08-03T13:00:00Z"
+            },
+            {
+              "nummer": 19,
+              "guid": "GEVUZ44DX",
+              "laufend": 19,
+              "verfuegbarAb": "2014-08-10T13:00:00Z"
+            },
+            {
+              "nummer": 20,
+              "guid": "G9DUE11M0",
+              "laufend": 20,
+              "verfuegbarAb": "2014-08-17T13:00:00Z"
+            },
+            {
+              "nummer": 21,
+              "guid": "G4VUQEE50",
+              "laufend": 21,
+              "verfuegbarAb": "2014-08-24T13:00:00Z"
+            },
+            {
+              "nummer": 22,
+              "guid": "G14U4WW7P",
+              "laufend": 22,
+              "verfuegbarAb": "2014-08-31T13:00:00Z"
+            },
+            {
+              "nummer": 23,
+              "guid": "GJWU255W2",
+              "laufend": 23,
+              "verfuegbarAb": "2014-09-07T13:00:00Z"
+            },
+            {
+              "nummer": 24,
+              "guid": "GK9U355EW",
+              "laufend": 24,
+              "verfuegbarAb": "2014-09-14T13:00:00Z"
+            },
+            {
+              "nummer": 25,
+              "guid": "GMKUX881D",
+              "laufend": 25,
+              "verfuegbarAb": "2014-09-21T13:00:00Z"
+            }
+          ]
+        },
+        {
+          "name": "HAIKYU!! 2nd Season",
+          "staffelId": "G6P8CX5X7",
+          "folgen": 25,
+          "kacheln": 25,
+          "deutsch": 25,
+          "fremd": 0,
+          "deutscheFassung": true,
+          "deutscheFolgen": [
+            {
+              "nummer": 1,
+              "guid": "GEVUZ447X",
+              "laufend": 1,
+              "verfuegbarAb": "2015-10-03T09:00:00Z"
+            },
+            {
+              "nummer": 2,
+              "guid": "G7PU4XX71",
+              "laufend": 2,
+              "verfuegbarAb": "2015-10-10T09:00:00Z"
+            },
+            {
+              "nummer": 3,
+              "guid": "G9DUE1100",
+              "laufend": 3,
+              "verfuegbarAb": "2015-10-17T09:00:00Z"
+            },
+            {
+              "nummer": 4,
+              "guid": "GX9UQPG11",
+              "laufend": 4,
+              "verfuegbarAb": "2015-10-24T09:00:00Z"
+            },
+            {
+              "nummer": 5,
+              "guid": "G14U4W0QP",
+              "laufend": 5,
+              "verfuegbarAb": "2015-10-31T09:00:00Z"
+            },
+            {
+              "nummer": 6,
+              "guid": "GJWU25GN2",
+              "laufend": 6,
+              "verfuegbarAb": "2015-11-07T10:00:00Z"
+            },
+            {
+              "nummer": 7,
+              "guid": "GN7UDP9XN",
+              "laufend": 7,
+              "verfuegbarAb": "2015-11-14T10:00:00Z"
+            },
+            {
+              "nummer": 8,
+              "guid": "GK9U350VW",
+              "laufend": 8,
+              "verfuegbarAb": "2015-11-21T10:00:00Z"
+            },
+            {
+              "nummer": 9,
+              "guid": "GMKUX879D",
+              "laufend": 9,
+              "verfuegbarAb": "2015-11-28T10:00:00Z"
+            },
+            {
+              "nummer": 10,
+              "guid": "G8WUN483W",
+              "laufend": 10,
+              "verfuegbarAb": "2015-12-05T10:00:00Z"
+            },
+            {
+              "nummer": 11,
+              "guid": "GD9UVPJ9P",
+              "laufend": 11,
+              "verfuegbarAb": "2015-12-12T10:00:00Z"
+            },
+            {
+              "nummer": 12,
+              "guid": "G50UZ79KP",
+              "laufend": 12,
+              "verfuegbarAb": "2015-12-19T10:00:00Z"
+            },
+            {
+              "nummer": 13,
+              "guid": "G0DUN51GJ",
+              "laufend": 13,
+              "verfuegbarAb": "2015-12-26T10:00:00Z"
+            },
+            {
+              "nummer": 14,
+              "guid": "GEVUZ42JX",
+              "laufend": 14,
+              "verfuegbarAb": "2016-01-09T10:00:00Z"
+            },
+            {
+              "nummer": 15,
+              "guid": "GX9UQPGM1",
+              "laufend": 15,
+              "verfuegbarAb": "2016-01-16T10:00:00Z"
+            },
+            {
+              "nummer": 16,
+              "guid": "G4VUQEJ00",
+              "laufend": 16,
+              "verfuegbarAb": "2016-01-23T10:00:00Z"
+            },
+            {
+              "nummer": 17,
+              "guid": "GJWU25G72",
+              "laufend": 17,
+              "verfuegbarAb": "2016-01-30T10:00:00Z"
+            },
+            {
+              "nummer": 18,
+              "guid": "GK9U3502W",
+              "laufend": 18,
+              "verfuegbarAb": "2016-02-06T10:00:00Z"
+            },
+            {
+              "nummer": 19,
+              "guid": "GWDU85WM4",
+              "laufend": 19,
+              "verfuegbarAb": "2016-02-13T10:00:00Z"
+            },
+            {
+              "nummer": 20,
+              "guid": "G0DUN51W3",
+              "laufend": 20,
+              "verfuegbarAb": "2016-02-20T10:00:00Z"
+            },
+            {
+              "nummer": 21,
+              "guid": "GEVUZ4238",
+              "laufend": 21,
+              "verfuegbarAb": "2016-02-27T10:00:00Z"
+            },
+            {
+              "nummer": 22,
+              "guid": "G9DUE1QN7",
+              "laufend": 22,
+              "verfuegbarAb": "2016-03-05T10:00:00Z"
+            },
+            {
+              "nummer": 23,
+              "guid": "GX9UQPGMP",
+              "laufend": 23,
+              "verfuegbarAb": "2016-03-12T10:00:00Z"
+            },
+            {
+              "nummer": 24,
+              "guid": "G14U4W0JD",
+              "laufend": 24,
+              "verfuegbarAb": "2016-03-19T09:00:00Z"
+            },
+            {
+              "nummer": 25,
+              "guid": "GK9U3502D",
+              "laufend": 25,
+              "verfuegbarAb": "2016-03-26T09:00:00Z"
+            }
+          ]
+        },
+        {
+          "name": "HAIKYU!! 3rd Season",
+          "staffelId": "GR2PCV3VE",
+          "folgen": 10,
+          "kacheln": 10,
+          "deutsch": 10,
+          "fremd": 0,
+          "deutscheFassung": true,
+          "deutscheFolgen": [
+            {
+              "nummer": 1,
+              "guid": "G14U4W0XZ",
+              "laufend": 1,
+              "verfuegbarAb": "2016-10-07T09:00:00Z"
+            },
+            {
+              "nummer": 2,
+              "guid": "GJWU25GJP",
+              "laufend": 2,
+              "verfuegbarAb": "2016-10-14T09:00:00Z"
+            },
+            {
+              "nummer": 3,
+              "guid": "GN7UDP9W5",
+              "laufend": 3,
+              "verfuegbarAb": "2016-10-21T09:00:00Z"
+            },
+            {
+              "nummer": 4,
+              "guid": "GK9U3508Z",
+              "laufend": 4,
+              "verfuegbarAb": "2016-10-28T09:00:00Z"
+            },
+            {
+              "nummer": 5,
+              "guid": "GWDU85WPK",
+              "laufend": 5,
+              "verfuegbarAb": "2016-11-04T09:00:00Z"
+            },
+            {
+              "nummer": 6,
+              "guid": "GEVUZ4282",
+              "laufend": 6,
+              "verfuegbarAb": "2016-11-11T10:00:00Z"
+            },
+            {
+              "nummer": 7,
+              "guid": "G9DUE1QD8",
+              "laufend": 7,
+              "verfuegbarAb": "2016-11-18T10:00:00Z"
+            },
+            {
+              "nummer": 8,
+              "guid": "GX9UQPGK0",
+              "laufend": 8,
+              "verfuegbarAb": "2016-11-25T10:00:00Z"
+            },
+            {
+              "nummer": 9,
+              "guid": "G14U4W0X9",
+              "laufend": 9,
+              "verfuegbarAb": "2016-12-02T10:00:00Z"
+            },
+            {
+              "nummer": 10,
+              "guid": "GN7UDP9WM",
+              "laufend": 10,
+              "verfuegbarAb": "2016-12-09T10:00:00Z"
+            }
+          ]
+        },
+        {
+          "name": "HAIKYU!! TO THE TOP",
+          "staffelId": "GY8VCPWPM",
+          "folgen": 25,
+          "kacheln": 25,
+          "deutsch": 25,
+          "fremd": 0,
+          "deutscheFassung": true,
+          "deutscheFolgen": [
+            {
+              "nummer": 1,
+              "guid": "GX9UQPGP0",
+              "laufend": 1,
+              "verfuegbarAb": "2020-01-10T14:00:00Z"
+            },
+            {
+              "nummer": 2,
+              "guid": "G4VUQEJE8",
+              "laufend": 2,
+              "verfuegbarAb": "2020-01-17T14:00:00Z"
+            },
+            {
+              "nummer": 3,
+              "guid": "GN7UDP9PM",
+              "laufend": 3,
+              "verfuegbarAb": "2020-01-24T14:00:00Z"
+            },
+            {
+              "nummer": 4,
+              "guid": "GMKUX877M",
+              "laufend": 4,
+              "verfuegbarAb": "2020-01-31T14:00:00Z"
+            },
+            {
+              "nummer": 5,
+              "guid": "G31UX0DDX",
+              "laufend": 5,
+              "verfuegbarAb": "2020-02-07T14:00:00Z"
+            },
+            {
+              "nummer": 6,
+              "guid": "GPWUK1448",
+              "laufend": 6,
+              "verfuegbarAb": "2020-02-14T14:00:00Z"
+            },
+            {
+              "nummer": 7,
+              "guid": "GZ7UV088W",
+              "laufend": 7,
+              "verfuegbarAb": "2020-02-21T14:00:00Z"
+            },
+            {
+              "nummer": 8,
+              "guid": "GD9UVPJJ4",
+              "laufend": 8,
+              "verfuegbarAb": "2020-02-28T14:00:00Z"
+            },
+            {
+              "nummer": 9,
+              "guid": "G50UZ799E",
+              "laufend": 9,
+              "verfuegbarAb": "2020-03-06T14:00:00Z"
+            },
+            {
+              "nummer": 10,
+              "guid": "G0DUN5115",
+              "laufend": 10,
+              "verfuegbarAb": "2020-03-13T13:00:00Z"
+            },
+            {
+              "nummer": 11,
+              "guid": "GEVUZ4222",
+              "laufend": 11,
+              "verfuegbarAb": "2020-03-20T13:00:00Z"
+            },
+            {
+              "nummer": 12,
+              "guid": "G9DUE1QQ8",
+              "laufend": 12,
+              "verfuegbarAb": "2020-03-27T13:00:00Z"
+            },
+            {
+              "nummer": 13,
+              "guid": "G4VUQEJJ8",
+              "laufend": 13,
+              "verfuegbarAb": "2020-04-03T13:00:00Z"
+            },
+            {
+              "nummer": 14,
+              "guid": "GJWU25GG0",
+              "laufend": 14,
+              "verfuegbarAb": "2020-10-02T13:00:00Z"
+            },
+            {
+              "nummer": 15,
+              "guid": "GK9U350JV",
+              "laufend": 15,
+              "verfuegbarAb": "2020-10-09T13:00:00Z"
+            },
+            {
+              "nummer": 16,
+              "guid": "GWDU85WX3",
+              "laufend": 16,
+              "verfuegbarAb": "2020-10-16T13:00:00Z"
+            },
+            {
+              "nummer": 17,
+              "guid": "G0DUN51PM",
+              "laufend": 17,
+              "verfuegbarAb": "2020-10-23T13:00:00Z"
+            },
             {
               "nummer": 18,
               "guid": "G7PU4XZEN",
               "laufend": 18,
               "verfuegbarAb": "2020-10-30T13:00:00Z"
+            },
+            {
+              "nummer": 19,
+              "guid": "GX9UQPGXN",
+              "laufend": 19,
+              "verfuegbarAb": "2020-11-06T14:00:00Z"
+            },
+            {
+              "nummer": 20,
+              "guid": "G4VUQEJ93",
+              "laufend": 20,
+              "verfuegbarAb": "2020-11-13T14:00:00Z"
+            },
+            {
+              "nummer": 21,
+              "guid": "GN7UDP9EG",
+              "laufend": 21,
+              "verfuegbarAb": "2020-11-20T14:00:00Z"
+            },
+            {
+              "nummer": 22,
+              "guid": "GMKUX8727",
+              "laufend": 22,
+              "verfuegbarAb": "2020-11-27T14:00:00Z"
+            },
+            {
+              "nummer": 23,
+              "guid": "G31UX0D1G",
+              "laufend": 23,
+              "verfuegbarAb": "2020-12-04T14:00:00Z"
+            },
+            {
+              "nummer": 24,
+              "guid": "G2XU08WKD",
+              "laufend": 24,
+              "verfuegbarAb": "2020-12-11T14:00:00Z"
+            },
+            {
+              "nummer": 25,
+              "guid": "GZ7UV08KE",
+              "laufend": 25,
+              "verfuegbarAb": "2020-12-18T14:00:00Z"
             }
           ]
         },
         {
           "name": "HAIKYU!! OVAs",
-          "staffelId": "GYNQCJZDG",
-          "folgen": 0,
-          "kacheln": 0,
-          "deutsch": 0,
+          "staffelId": "GR09CX0NX",
+          "folgen": 5,
+          "kacheln": 5,
+          "deutsch": 5,
           "fremd": 0,
-          "deutscheFassung": true
+          "deutscheFassung": true,
+          "deutscheFolgen": [
+            {
+              "nummer": 1,
+              "guid": "G31UX00NM",
+              "laufend": 1,
+              "verfuegbarAb": "2022-06-01T09:00:00Z"
+            },
+            {
+              "nummer": 2,
+              "guid": "GVWU0Q5X7",
+              "laufend": 2,
+              "verfuegbarAb": "2022-06-01T09:00:00Z"
+            },
+            {
+              "nummer": 3,
+              "guid": "GPWUK14GG",
+              "laufend": 3,
+              "verfuegbarAb": "2022-06-01T09:00:00Z"
+            },
+            {
+              "nummer": 4,
+              "guid": "G14U4W0W9",
+              "laufend": 4,
+              "verfuegbarAb": "2020-01-10T14:00:00Z"
+            },
+            {
+              "nummer": 5,
+              "guid": "GJWU25G50",
+              "laufend": 5,
+              "verfuegbarAb": "2020-01-10T14:00:00Z"
+            }
+          ]
         },
         {
-          "name": "HAIKYU!! The Dumpster Battle",
+          "name": "Haikyu!! The Dumpster Battle",
           "staffelId": "GRP8CXGQQ",
           "folgen": 1,
           "kacheln": 1,
@@ -31312,64 +32396,606 @@
       "seriesId": "GY8VM8MWY",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-21",
+      "geprueftAm": "2026-11-16",
       "deutschImAngebot": true,
       "staffeln": [
         {
           "name": "HAIKYU!!",
-          "staffelId": "GRZX4P4XY",
-          "folgen": 0,
-          "kacheln": 0,
-          "deutsch": 0,
-          "fremd": 0,
-          "deutscheFassung": true
-        },
-        {
-          "name": "HAIKYU!! 2nd Season",
-          "staffelId": "GR3VW8ME6",
-          "folgen": 0,
-          "kacheln": 0,
-          "deutsch": 0,
-          "fremd": 0,
-          "deutscheFassung": true
-        },
-        {
-          "name": "HAIKYU!! 3rd Season",
-          "staffelId": "G65VJ8ND6",
-          "folgen": 0,
-          "kacheln": 0,
-          "deutsch": 0,
-          "fremd": 0,
-          "deutscheFassung": true
-        },
-        {
-          "name": "HAIKYU!! TO THE TOP",
-          "staffelId": "GYVD55XXY",
-          "folgen": 1,
-          "kacheln": 1,
-          "deutsch": 1,
+          "staffelId": "G63VC232D",
+          "folgen": 25,
+          "kacheln": 25,
+          "deutsch": 25,
           "fremd": 0,
           "deutscheFassung": true,
           "deutscheFolgen": [
+            {
+              "nummer": 1,
+              "guid": "G31UX00WM",
+              "laufend": 1,
+              "verfuegbarAb": "2014-04-06T13:00:00Z"
+            },
+            {
+              "nummer": 2,
+              "guid": "G2XU08845",
+              "laufend": 2,
+              "verfuegbarAb": "2014-04-13T13:00:00Z"
+            },
+            {
+              "nummer": 3,
+              "guid": "G8WUN44GW",
+              "laufend": 3,
+              "verfuegbarAb": "2014-04-20T13:00:00Z"
+            },
+            {
+              "nummer": 4,
+              "guid": "GD9UVPPQP",
+              "laufend": 4,
+              "verfuegbarAb": "2014-04-27T13:00:00Z"
+            },
+            {
+              "nummer": 5,
+              "guid": "G50UZ77XP",
+              "laufend": 5,
+              "verfuegbarAb": "2014-05-04T13:00:00Z"
+            },
+            {
+              "nummer": 6,
+              "guid": "GG1U2334G",
+              "laufend": 6,
+              "verfuegbarAb": "2014-05-11T13:00:00Z"
+            },
+            {
+              "nummer": 7,
+              "guid": "GEVUZ44XX",
+              "laufend": 7,
+              "verfuegbarAb": "2014-05-18T13:00:00Z"
+            },
+            {
+              "nummer": 8,
+              "guid": "G7PU4XXM1",
+              "laufend": 8,
+              "verfuegbarAb": "2014-05-25T13:00:00Z"
+            },
+            {
+              "nummer": 9,
+              "guid": "GX9UQPPW1",
+              "laufend": 9,
+              "verfuegbarAb": "2014-06-01T13:00:00Z"
+            },
+            {
+              "nummer": 10,
+              "guid": "GJWU25502",
+              "laufend": 10,
+              "verfuegbarAb": "2014-06-08T13:00:00Z"
+            },
+            {
+              "nummer": 11,
+              "guid": "GN7UDPP1N",
+              "laufend": 11,
+              "verfuegbarAb": "2014-06-15T13:00:00Z"
+            },
+            {
+              "nummer": 12,
+              "guid": "GMKUX88PD",
+              "laufend": 12,
+              "verfuegbarAb": "2014-06-22T13:00:00Z"
+            },
+            {
+              "nummer": 13,
+              "guid": "G31UX004M",
+              "laufend": 13,
+              "verfuegbarAb": "2014-06-29T13:00:00Z"
+            },
+            {
+              "nummer": 14,
+              "guid": "GPWUK11VQ",
+              "laufend": 14,
+              "verfuegbarAb": "2014-07-06T13:00:00Z"
+            },
+            {
+              "nummer": 15,
+              "guid": "G2XU088G5",
+              "laufend": 15,
+              "verfuegbarAb": "2014-07-13T13:00:00Z"
+            },
+            {
+              "nummer": 16,
+              "guid": "GZ7UV00EJ",
+              "laufend": 16,
+              "verfuegbarAb": "2014-07-20T13:00:00Z"
+            },
+            {
+              "nummer": 17,
+              "guid": "G50UZ77VP",
+              "laufend": 17,
+              "verfuegbarAb": "2014-07-27T13:00:00Z"
+            },
+            {
+              "nummer": 18,
+              "guid": "GG1U233NG",
+              "laufend": 18,
+              "verfuegbarAb": "2014-08-03T13:00:00Z"
+            },
+            {
+              "nummer": 19,
+              "guid": "GEVUZ44DX",
+              "laufend": 19,
+              "verfuegbarAb": "2014-08-10T13:00:00Z"
+            },
+            {
+              "nummer": 20,
+              "guid": "G9DUE11M0",
+              "laufend": 20,
+              "verfuegbarAb": "2014-08-17T13:00:00Z"
+            },
+            {
+              "nummer": 21,
+              "guid": "G4VUQEE50",
+              "laufend": 21,
+              "verfuegbarAb": "2014-08-24T13:00:00Z"
+            },
+            {
+              "nummer": 22,
+              "guid": "G14U4WW7P",
+              "laufend": 22,
+              "verfuegbarAb": "2014-08-31T13:00:00Z"
+            },
+            {
+              "nummer": 23,
+              "guid": "GJWU255W2",
+              "laufend": 23,
+              "verfuegbarAb": "2014-09-07T13:00:00Z"
+            },
+            {
+              "nummer": 24,
+              "guid": "GK9U355EW",
+              "laufend": 24,
+              "verfuegbarAb": "2014-09-14T13:00:00Z"
+            },
+            {
+              "nummer": 25,
+              "guid": "GMKUX881D",
+              "laufend": 25,
+              "verfuegbarAb": "2014-09-21T13:00:00Z"
+            }
+          ]
+        },
+        {
+          "name": "HAIKYU!! 2nd Season",
+          "staffelId": "G6P8CX5X7",
+          "folgen": 25,
+          "kacheln": 25,
+          "deutsch": 25,
+          "fremd": 0,
+          "deutscheFassung": true,
+          "deutscheFolgen": [
+            {
+              "nummer": 1,
+              "guid": "GEVUZ447X",
+              "laufend": 1,
+              "verfuegbarAb": "2015-10-03T09:00:00Z"
+            },
+            {
+              "nummer": 2,
+              "guid": "G7PU4XX71",
+              "laufend": 2,
+              "verfuegbarAb": "2015-10-10T09:00:00Z"
+            },
+            {
+              "nummer": 3,
+              "guid": "G9DUE1100",
+              "laufend": 3,
+              "verfuegbarAb": "2015-10-17T09:00:00Z"
+            },
+            {
+              "nummer": 4,
+              "guid": "GX9UQPG11",
+              "laufend": 4,
+              "verfuegbarAb": "2015-10-24T09:00:00Z"
+            },
+            {
+              "nummer": 5,
+              "guid": "G14U4W0QP",
+              "laufend": 5,
+              "verfuegbarAb": "2015-10-31T09:00:00Z"
+            },
+            {
+              "nummer": 6,
+              "guid": "GJWU25GN2",
+              "laufend": 6,
+              "verfuegbarAb": "2015-11-07T10:00:00Z"
+            },
+            {
+              "nummer": 7,
+              "guid": "GN7UDP9XN",
+              "laufend": 7,
+              "verfuegbarAb": "2015-11-14T10:00:00Z"
+            },
+            {
+              "nummer": 8,
+              "guid": "GK9U350VW",
+              "laufend": 8,
+              "verfuegbarAb": "2015-11-21T10:00:00Z"
+            },
+            {
+              "nummer": 9,
+              "guid": "GMKUX879D",
+              "laufend": 9,
+              "verfuegbarAb": "2015-11-28T10:00:00Z"
+            },
+            {
+              "nummer": 10,
+              "guid": "G8WUN483W",
+              "laufend": 10,
+              "verfuegbarAb": "2015-12-05T10:00:00Z"
+            },
+            {
+              "nummer": 11,
+              "guid": "GD9UVPJ9P",
+              "laufend": 11,
+              "verfuegbarAb": "2015-12-12T10:00:00Z"
+            },
+            {
+              "nummer": 12,
+              "guid": "G50UZ79KP",
+              "laufend": 12,
+              "verfuegbarAb": "2015-12-19T10:00:00Z"
+            },
+            {
+              "nummer": 13,
+              "guid": "G0DUN51GJ",
+              "laufend": 13,
+              "verfuegbarAb": "2015-12-26T10:00:00Z"
+            },
+            {
+              "nummer": 14,
+              "guid": "GEVUZ42JX",
+              "laufend": 14,
+              "verfuegbarAb": "2016-01-09T10:00:00Z"
+            },
+            {
+              "nummer": 15,
+              "guid": "GX9UQPGM1",
+              "laufend": 15,
+              "verfuegbarAb": "2016-01-16T10:00:00Z"
+            },
+            {
+              "nummer": 16,
+              "guid": "G4VUQEJ00",
+              "laufend": 16,
+              "verfuegbarAb": "2016-01-23T10:00:00Z"
+            },
+            {
+              "nummer": 17,
+              "guid": "GJWU25G72",
+              "laufend": 17,
+              "verfuegbarAb": "2016-01-30T10:00:00Z"
+            },
+            {
+              "nummer": 18,
+              "guid": "GK9U3502W",
+              "laufend": 18,
+              "verfuegbarAb": "2016-02-06T10:00:00Z"
+            },
+            {
+              "nummer": 19,
+              "guid": "GWDU85WM4",
+              "laufend": 19,
+              "verfuegbarAb": "2016-02-13T10:00:00Z"
+            },
+            {
+              "nummer": 20,
+              "guid": "G0DUN51W3",
+              "laufend": 20,
+              "verfuegbarAb": "2016-02-20T10:00:00Z"
+            },
+            {
+              "nummer": 21,
+              "guid": "GEVUZ4238",
+              "laufend": 21,
+              "verfuegbarAb": "2016-02-27T10:00:00Z"
+            },
+            {
+              "nummer": 22,
+              "guid": "G9DUE1QN7",
+              "laufend": 22,
+              "verfuegbarAb": "2016-03-05T10:00:00Z"
+            },
+            {
+              "nummer": 23,
+              "guid": "GX9UQPGMP",
+              "laufend": 23,
+              "verfuegbarAb": "2016-03-12T10:00:00Z"
+            },
+            {
+              "nummer": 24,
+              "guid": "G14U4W0JD",
+              "laufend": 24,
+              "verfuegbarAb": "2016-03-19T09:00:00Z"
+            },
+            {
+              "nummer": 25,
+              "guid": "GK9U3502D",
+              "laufend": 25,
+              "verfuegbarAb": "2016-03-26T09:00:00Z"
+            }
+          ]
+        },
+        {
+          "name": "HAIKYU!! 3rd Season",
+          "staffelId": "GR2PCV3VE",
+          "folgen": 10,
+          "kacheln": 10,
+          "deutsch": 10,
+          "fremd": 0,
+          "deutscheFassung": true,
+          "deutscheFolgen": [
+            {
+              "nummer": 1,
+              "guid": "G14U4W0XZ",
+              "laufend": 1,
+              "verfuegbarAb": "2016-10-07T09:00:00Z"
+            },
+            {
+              "nummer": 2,
+              "guid": "GJWU25GJP",
+              "laufend": 2,
+              "verfuegbarAb": "2016-10-14T09:00:00Z"
+            },
+            {
+              "nummer": 3,
+              "guid": "GN7UDP9W5",
+              "laufend": 3,
+              "verfuegbarAb": "2016-10-21T09:00:00Z"
+            },
+            {
+              "nummer": 4,
+              "guid": "GK9U3508Z",
+              "laufend": 4,
+              "verfuegbarAb": "2016-10-28T09:00:00Z"
+            },
+            {
+              "nummer": 5,
+              "guid": "GWDU85WPK",
+              "laufend": 5,
+              "verfuegbarAb": "2016-11-04T09:00:00Z"
+            },
+            {
+              "nummer": 6,
+              "guid": "GEVUZ4282",
+              "laufend": 6,
+              "verfuegbarAb": "2016-11-11T10:00:00Z"
+            },
+            {
+              "nummer": 7,
+              "guid": "G9DUE1QD8",
+              "laufend": 7,
+              "verfuegbarAb": "2016-11-18T10:00:00Z"
+            },
+            {
+              "nummer": 8,
+              "guid": "GX9UQPGK0",
+              "laufend": 8,
+              "verfuegbarAb": "2016-11-25T10:00:00Z"
+            },
+            {
+              "nummer": 9,
+              "guid": "G14U4W0X9",
+              "laufend": 9,
+              "verfuegbarAb": "2016-12-02T10:00:00Z"
+            },
+            {
+              "nummer": 10,
+              "guid": "GN7UDP9WM",
+              "laufend": 10,
+              "verfuegbarAb": "2016-12-09T10:00:00Z"
+            }
+          ]
+        },
+        {
+          "name": "HAIKYU!! TO THE TOP",
+          "staffelId": "GY8VCPWPM",
+          "folgen": 25,
+          "kacheln": 25,
+          "deutsch": 25,
+          "fremd": 0,
+          "deutscheFassung": true,
+          "deutscheFolgen": [
+            {
+              "nummer": 1,
+              "guid": "GX9UQPGP0",
+              "laufend": 1,
+              "verfuegbarAb": "2020-01-10T14:00:00Z"
+            },
+            {
+              "nummer": 2,
+              "guid": "G4VUQEJE8",
+              "laufend": 2,
+              "verfuegbarAb": "2020-01-17T14:00:00Z"
+            },
+            {
+              "nummer": 3,
+              "guid": "GN7UDP9PM",
+              "laufend": 3,
+              "verfuegbarAb": "2020-01-24T14:00:00Z"
+            },
+            {
+              "nummer": 4,
+              "guid": "GMKUX877M",
+              "laufend": 4,
+              "verfuegbarAb": "2020-01-31T14:00:00Z"
+            },
+            {
+              "nummer": 5,
+              "guid": "G31UX0DDX",
+              "laufend": 5,
+              "verfuegbarAb": "2020-02-07T14:00:00Z"
+            },
+            {
+              "nummer": 6,
+              "guid": "GPWUK1448",
+              "laufend": 6,
+              "verfuegbarAb": "2020-02-14T14:00:00Z"
+            },
+            {
+              "nummer": 7,
+              "guid": "GZ7UV088W",
+              "laufend": 7,
+              "verfuegbarAb": "2020-02-21T14:00:00Z"
+            },
+            {
+              "nummer": 8,
+              "guid": "GD9UVPJJ4",
+              "laufend": 8,
+              "verfuegbarAb": "2020-02-28T14:00:00Z"
+            },
+            {
+              "nummer": 9,
+              "guid": "G50UZ799E",
+              "laufend": 9,
+              "verfuegbarAb": "2020-03-06T14:00:00Z"
+            },
+            {
+              "nummer": 10,
+              "guid": "G0DUN5115",
+              "laufend": 10,
+              "verfuegbarAb": "2020-03-13T13:00:00Z"
+            },
+            {
+              "nummer": 11,
+              "guid": "GEVUZ4222",
+              "laufend": 11,
+              "verfuegbarAb": "2020-03-20T13:00:00Z"
+            },
+            {
+              "nummer": 12,
+              "guid": "G9DUE1QQ8",
+              "laufend": 12,
+              "verfuegbarAb": "2020-03-27T13:00:00Z"
+            },
+            {
+              "nummer": 13,
+              "guid": "G4VUQEJJ8",
+              "laufend": 13,
+              "verfuegbarAb": "2020-04-03T13:00:00Z"
+            },
+            {
+              "nummer": 14,
+              "guid": "GJWU25GG0",
+              "laufend": 14,
+              "verfuegbarAb": "2020-10-02T13:00:00Z"
+            },
+            {
+              "nummer": 15,
+              "guid": "GK9U350JV",
+              "laufend": 15,
+              "verfuegbarAb": "2020-10-09T13:00:00Z"
+            },
+            {
+              "nummer": 16,
+              "guid": "GWDU85WX3",
+              "laufend": 16,
+              "verfuegbarAb": "2020-10-16T13:00:00Z"
+            },
+            {
+              "nummer": 17,
+              "guid": "G0DUN51PM",
+              "laufend": 17,
+              "verfuegbarAb": "2020-10-23T13:00:00Z"
+            },
             {
               "nummer": 18,
               "guid": "G7PU4XZEN",
               "laufend": 18,
               "verfuegbarAb": "2020-10-30T13:00:00Z"
+            },
+            {
+              "nummer": 19,
+              "guid": "GX9UQPGXN",
+              "laufend": 19,
+              "verfuegbarAb": "2020-11-06T14:00:00Z"
+            },
+            {
+              "nummer": 20,
+              "guid": "G4VUQEJ93",
+              "laufend": 20,
+              "verfuegbarAb": "2020-11-13T14:00:00Z"
+            },
+            {
+              "nummer": 21,
+              "guid": "GN7UDP9EG",
+              "laufend": 21,
+              "verfuegbarAb": "2020-11-20T14:00:00Z"
+            },
+            {
+              "nummer": 22,
+              "guid": "GMKUX8727",
+              "laufend": 22,
+              "verfuegbarAb": "2020-11-27T14:00:00Z"
+            },
+            {
+              "nummer": 23,
+              "guid": "G31UX0D1G",
+              "laufend": 23,
+              "verfuegbarAb": "2020-12-04T14:00:00Z"
+            },
+            {
+              "nummer": 24,
+              "guid": "G2XU08WKD",
+              "laufend": 24,
+              "verfuegbarAb": "2020-12-11T14:00:00Z"
+            },
+            {
+              "nummer": 25,
+              "guid": "GZ7UV08KE",
+              "laufend": 25,
+              "verfuegbarAb": "2020-12-18T14:00:00Z"
             }
           ]
         },
         {
           "name": "HAIKYU!! OVAs",
-          "staffelId": "GYNQCJZDG",
-          "folgen": 0,
-          "kacheln": 0,
-          "deutsch": 0,
+          "staffelId": "GR09CX0NX",
+          "folgen": 5,
+          "kacheln": 5,
+          "deutsch": 5,
           "fremd": 0,
-          "deutscheFassung": true
+          "deutscheFassung": true,
+          "deutscheFolgen": [
+            {
+              "nummer": 1,
+              "guid": "G31UX00NM",
+              "laufend": 1,
+              "verfuegbarAb": "2022-06-01T09:00:00Z"
+            },
+            {
+              "nummer": 2,
+              "guid": "GVWU0Q5X7",
+              "laufend": 2,
+              "verfuegbarAb": "2022-06-01T09:00:00Z"
+            },
+            {
+              "nummer": 3,
+              "guid": "GPWUK14GG",
+              "laufend": 3,
+              "verfuegbarAb": "2022-06-01T09:00:00Z"
+            },
+            {
+              "nummer": 4,
+              "guid": "G14U4W0W9",
+              "laufend": 4,
+              "verfuegbarAb": "2020-01-10T14:00:00Z"
+            },
+            {
+              "nummer": 5,
+              "guid": "GJWU25G50",
+              "laufend": 5,
+              "verfuegbarAb": "2020-01-10T14:00:00Z"
+            }
+          ]
         },
         {
-          "name": "HAIKYU!! The Dumpster Battle",
+          "name": "Haikyu!! The Dumpster Battle",
           "staffelId": "GRP8CXGQQ",
           "folgen": 1,
           "kacheln": 1,
@@ -31392,64 +33018,606 @@
       "seriesId": "GY8VM8MWY",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-21",
+      "geprueftAm": "2026-11-16",
       "deutschImAngebot": true,
       "staffeln": [
         {
           "name": "HAIKYU!!",
-          "staffelId": "GRZX4P4XY",
-          "folgen": 0,
-          "kacheln": 0,
-          "deutsch": 0,
-          "fremd": 0,
-          "deutscheFassung": true
-        },
-        {
-          "name": "HAIKYU!! 2nd Season",
-          "staffelId": "GR3VW8ME6",
-          "folgen": 0,
-          "kacheln": 0,
-          "deutsch": 0,
-          "fremd": 0,
-          "deutscheFassung": true
-        },
-        {
-          "name": "HAIKYU!! 3rd Season",
-          "staffelId": "G65VJ8ND6",
-          "folgen": 0,
-          "kacheln": 0,
-          "deutsch": 0,
-          "fremd": 0,
-          "deutscheFassung": true
-        },
-        {
-          "name": "HAIKYU!! TO THE TOP",
-          "staffelId": "GYVD55XXY",
-          "folgen": 1,
-          "kacheln": 1,
-          "deutsch": 1,
+          "staffelId": "G63VC232D",
+          "folgen": 25,
+          "kacheln": 25,
+          "deutsch": 25,
           "fremd": 0,
           "deutscheFassung": true,
           "deutscheFolgen": [
+            {
+              "nummer": 1,
+              "guid": "G31UX00WM",
+              "laufend": 1,
+              "verfuegbarAb": "2014-04-06T13:00:00Z"
+            },
+            {
+              "nummer": 2,
+              "guid": "G2XU08845",
+              "laufend": 2,
+              "verfuegbarAb": "2014-04-13T13:00:00Z"
+            },
+            {
+              "nummer": 3,
+              "guid": "G8WUN44GW",
+              "laufend": 3,
+              "verfuegbarAb": "2014-04-20T13:00:00Z"
+            },
+            {
+              "nummer": 4,
+              "guid": "GD9UVPPQP",
+              "laufend": 4,
+              "verfuegbarAb": "2014-04-27T13:00:00Z"
+            },
+            {
+              "nummer": 5,
+              "guid": "G50UZ77XP",
+              "laufend": 5,
+              "verfuegbarAb": "2014-05-04T13:00:00Z"
+            },
+            {
+              "nummer": 6,
+              "guid": "GG1U2334G",
+              "laufend": 6,
+              "verfuegbarAb": "2014-05-11T13:00:00Z"
+            },
+            {
+              "nummer": 7,
+              "guid": "GEVUZ44XX",
+              "laufend": 7,
+              "verfuegbarAb": "2014-05-18T13:00:00Z"
+            },
+            {
+              "nummer": 8,
+              "guid": "G7PU4XXM1",
+              "laufend": 8,
+              "verfuegbarAb": "2014-05-25T13:00:00Z"
+            },
+            {
+              "nummer": 9,
+              "guid": "GX9UQPPW1",
+              "laufend": 9,
+              "verfuegbarAb": "2014-06-01T13:00:00Z"
+            },
+            {
+              "nummer": 10,
+              "guid": "GJWU25502",
+              "laufend": 10,
+              "verfuegbarAb": "2014-06-08T13:00:00Z"
+            },
+            {
+              "nummer": 11,
+              "guid": "GN7UDPP1N",
+              "laufend": 11,
+              "verfuegbarAb": "2014-06-15T13:00:00Z"
+            },
+            {
+              "nummer": 12,
+              "guid": "GMKUX88PD",
+              "laufend": 12,
+              "verfuegbarAb": "2014-06-22T13:00:00Z"
+            },
+            {
+              "nummer": 13,
+              "guid": "G31UX004M",
+              "laufend": 13,
+              "verfuegbarAb": "2014-06-29T13:00:00Z"
+            },
+            {
+              "nummer": 14,
+              "guid": "GPWUK11VQ",
+              "laufend": 14,
+              "verfuegbarAb": "2014-07-06T13:00:00Z"
+            },
+            {
+              "nummer": 15,
+              "guid": "G2XU088G5",
+              "laufend": 15,
+              "verfuegbarAb": "2014-07-13T13:00:00Z"
+            },
+            {
+              "nummer": 16,
+              "guid": "GZ7UV00EJ",
+              "laufend": 16,
+              "verfuegbarAb": "2014-07-20T13:00:00Z"
+            },
+            {
+              "nummer": 17,
+              "guid": "G50UZ77VP",
+              "laufend": 17,
+              "verfuegbarAb": "2014-07-27T13:00:00Z"
+            },
+            {
+              "nummer": 18,
+              "guid": "GG1U233NG",
+              "laufend": 18,
+              "verfuegbarAb": "2014-08-03T13:00:00Z"
+            },
+            {
+              "nummer": 19,
+              "guid": "GEVUZ44DX",
+              "laufend": 19,
+              "verfuegbarAb": "2014-08-10T13:00:00Z"
+            },
+            {
+              "nummer": 20,
+              "guid": "G9DUE11M0",
+              "laufend": 20,
+              "verfuegbarAb": "2014-08-17T13:00:00Z"
+            },
+            {
+              "nummer": 21,
+              "guid": "G4VUQEE50",
+              "laufend": 21,
+              "verfuegbarAb": "2014-08-24T13:00:00Z"
+            },
+            {
+              "nummer": 22,
+              "guid": "G14U4WW7P",
+              "laufend": 22,
+              "verfuegbarAb": "2014-08-31T13:00:00Z"
+            },
+            {
+              "nummer": 23,
+              "guid": "GJWU255W2",
+              "laufend": 23,
+              "verfuegbarAb": "2014-09-07T13:00:00Z"
+            },
+            {
+              "nummer": 24,
+              "guid": "GK9U355EW",
+              "laufend": 24,
+              "verfuegbarAb": "2014-09-14T13:00:00Z"
+            },
+            {
+              "nummer": 25,
+              "guid": "GMKUX881D",
+              "laufend": 25,
+              "verfuegbarAb": "2014-09-21T13:00:00Z"
+            }
+          ]
+        },
+        {
+          "name": "HAIKYU!! 2nd Season",
+          "staffelId": "G6P8CX5X7",
+          "folgen": 25,
+          "kacheln": 25,
+          "deutsch": 25,
+          "fremd": 0,
+          "deutscheFassung": true,
+          "deutscheFolgen": [
+            {
+              "nummer": 1,
+              "guid": "GEVUZ447X",
+              "laufend": 1,
+              "verfuegbarAb": "2015-10-03T09:00:00Z"
+            },
+            {
+              "nummer": 2,
+              "guid": "G7PU4XX71",
+              "laufend": 2,
+              "verfuegbarAb": "2015-10-10T09:00:00Z"
+            },
+            {
+              "nummer": 3,
+              "guid": "G9DUE1100",
+              "laufend": 3,
+              "verfuegbarAb": "2015-10-17T09:00:00Z"
+            },
+            {
+              "nummer": 4,
+              "guid": "GX9UQPG11",
+              "laufend": 4,
+              "verfuegbarAb": "2015-10-24T09:00:00Z"
+            },
+            {
+              "nummer": 5,
+              "guid": "G14U4W0QP",
+              "laufend": 5,
+              "verfuegbarAb": "2015-10-31T09:00:00Z"
+            },
+            {
+              "nummer": 6,
+              "guid": "GJWU25GN2",
+              "laufend": 6,
+              "verfuegbarAb": "2015-11-07T10:00:00Z"
+            },
+            {
+              "nummer": 7,
+              "guid": "GN7UDP9XN",
+              "laufend": 7,
+              "verfuegbarAb": "2015-11-14T10:00:00Z"
+            },
+            {
+              "nummer": 8,
+              "guid": "GK9U350VW",
+              "laufend": 8,
+              "verfuegbarAb": "2015-11-21T10:00:00Z"
+            },
+            {
+              "nummer": 9,
+              "guid": "GMKUX879D",
+              "laufend": 9,
+              "verfuegbarAb": "2015-11-28T10:00:00Z"
+            },
+            {
+              "nummer": 10,
+              "guid": "G8WUN483W",
+              "laufend": 10,
+              "verfuegbarAb": "2015-12-05T10:00:00Z"
+            },
+            {
+              "nummer": 11,
+              "guid": "GD9UVPJ9P",
+              "laufend": 11,
+              "verfuegbarAb": "2015-12-12T10:00:00Z"
+            },
+            {
+              "nummer": 12,
+              "guid": "G50UZ79KP",
+              "laufend": 12,
+              "verfuegbarAb": "2015-12-19T10:00:00Z"
+            },
+            {
+              "nummer": 13,
+              "guid": "G0DUN51GJ",
+              "laufend": 13,
+              "verfuegbarAb": "2015-12-26T10:00:00Z"
+            },
+            {
+              "nummer": 14,
+              "guid": "GEVUZ42JX",
+              "laufend": 14,
+              "verfuegbarAb": "2016-01-09T10:00:00Z"
+            },
+            {
+              "nummer": 15,
+              "guid": "GX9UQPGM1",
+              "laufend": 15,
+              "verfuegbarAb": "2016-01-16T10:00:00Z"
+            },
+            {
+              "nummer": 16,
+              "guid": "G4VUQEJ00",
+              "laufend": 16,
+              "verfuegbarAb": "2016-01-23T10:00:00Z"
+            },
+            {
+              "nummer": 17,
+              "guid": "GJWU25G72",
+              "laufend": 17,
+              "verfuegbarAb": "2016-01-30T10:00:00Z"
+            },
+            {
+              "nummer": 18,
+              "guid": "GK9U3502W",
+              "laufend": 18,
+              "verfuegbarAb": "2016-02-06T10:00:00Z"
+            },
+            {
+              "nummer": 19,
+              "guid": "GWDU85WM4",
+              "laufend": 19,
+              "verfuegbarAb": "2016-02-13T10:00:00Z"
+            },
+            {
+              "nummer": 20,
+              "guid": "G0DUN51W3",
+              "laufend": 20,
+              "verfuegbarAb": "2016-02-20T10:00:00Z"
+            },
+            {
+              "nummer": 21,
+              "guid": "GEVUZ4238",
+              "laufend": 21,
+              "verfuegbarAb": "2016-02-27T10:00:00Z"
+            },
+            {
+              "nummer": 22,
+              "guid": "G9DUE1QN7",
+              "laufend": 22,
+              "verfuegbarAb": "2016-03-05T10:00:00Z"
+            },
+            {
+              "nummer": 23,
+              "guid": "GX9UQPGMP",
+              "laufend": 23,
+              "verfuegbarAb": "2016-03-12T10:00:00Z"
+            },
+            {
+              "nummer": 24,
+              "guid": "G14U4W0JD",
+              "laufend": 24,
+              "verfuegbarAb": "2016-03-19T09:00:00Z"
+            },
+            {
+              "nummer": 25,
+              "guid": "GK9U3502D",
+              "laufend": 25,
+              "verfuegbarAb": "2016-03-26T09:00:00Z"
+            }
+          ]
+        },
+        {
+          "name": "HAIKYU!! 3rd Season",
+          "staffelId": "GR2PCV3VE",
+          "folgen": 10,
+          "kacheln": 10,
+          "deutsch": 10,
+          "fremd": 0,
+          "deutscheFassung": true,
+          "deutscheFolgen": [
+            {
+              "nummer": 1,
+              "guid": "G14U4W0XZ",
+              "laufend": 1,
+              "verfuegbarAb": "2016-10-07T09:00:00Z"
+            },
+            {
+              "nummer": 2,
+              "guid": "GJWU25GJP",
+              "laufend": 2,
+              "verfuegbarAb": "2016-10-14T09:00:00Z"
+            },
+            {
+              "nummer": 3,
+              "guid": "GN7UDP9W5",
+              "laufend": 3,
+              "verfuegbarAb": "2016-10-21T09:00:00Z"
+            },
+            {
+              "nummer": 4,
+              "guid": "GK9U3508Z",
+              "laufend": 4,
+              "verfuegbarAb": "2016-10-28T09:00:00Z"
+            },
+            {
+              "nummer": 5,
+              "guid": "GWDU85WPK",
+              "laufend": 5,
+              "verfuegbarAb": "2016-11-04T09:00:00Z"
+            },
+            {
+              "nummer": 6,
+              "guid": "GEVUZ4282",
+              "laufend": 6,
+              "verfuegbarAb": "2016-11-11T10:00:00Z"
+            },
+            {
+              "nummer": 7,
+              "guid": "G9DUE1QD8",
+              "laufend": 7,
+              "verfuegbarAb": "2016-11-18T10:00:00Z"
+            },
+            {
+              "nummer": 8,
+              "guid": "GX9UQPGK0",
+              "laufend": 8,
+              "verfuegbarAb": "2016-11-25T10:00:00Z"
+            },
+            {
+              "nummer": 9,
+              "guid": "G14U4W0X9",
+              "laufend": 9,
+              "verfuegbarAb": "2016-12-02T10:00:00Z"
+            },
+            {
+              "nummer": 10,
+              "guid": "GN7UDP9WM",
+              "laufend": 10,
+              "verfuegbarAb": "2016-12-09T10:00:00Z"
+            }
+          ]
+        },
+        {
+          "name": "HAIKYU!! TO THE TOP",
+          "staffelId": "GY8VCPWPM",
+          "folgen": 25,
+          "kacheln": 25,
+          "deutsch": 25,
+          "fremd": 0,
+          "deutscheFassung": true,
+          "deutscheFolgen": [
+            {
+              "nummer": 1,
+              "guid": "GX9UQPGP0",
+              "laufend": 1,
+              "verfuegbarAb": "2020-01-10T14:00:00Z"
+            },
+            {
+              "nummer": 2,
+              "guid": "G4VUQEJE8",
+              "laufend": 2,
+              "verfuegbarAb": "2020-01-17T14:00:00Z"
+            },
+            {
+              "nummer": 3,
+              "guid": "GN7UDP9PM",
+              "laufend": 3,
+              "verfuegbarAb": "2020-01-24T14:00:00Z"
+            },
+            {
+              "nummer": 4,
+              "guid": "GMKUX877M",
+              "laufend": 4,
+              "verfuegbarAb": "2020-01-31T14:00:00Z"
+            },
+            {
+              "nummer": 5,
+              "guid": "G31UX0DDX",
+              "laufend": 5,
+              "verfuegbarAb": "2020-02-07T14:00:00Z"
+            },
+            {
+              "nummer": 6,
+              "guid": "GPWUK1448",
+              "laufend": 6,
+              "verfuegbarAb": "2020-02-14T14:00:00Z"
+            },
+            {
+              "nummer": 7,
+              "guid": "GZ7UV088W",
+              "laufend": 7,
+              "verfuegbarAb": "2020-02-21T14:00:00Z"
+            },
+            {
+              "nummer": 8,
+              "guid": "GD9UVPJJ4",
+              "laufend": 8,
+              "verfuegbarAb": "2020-02-28T14:00:00Z"
+            },
+            {
+              "nummer": 9,
+              "guid": "G50UZ799E",
+              "laufend": 9,
+              "verfuegbarAb": "2020-03-06T14:00:00Z"
+            },
+            {
+              "nummer": 10,
+              "guid": "G0DUN5115",
+              "laufend": 10,
+              "verfuegbarAb": "2020-03-13T13:00:00Z"
+            },
+            {
+              "nummer": 11,
+              "guid": "GEVUZ4222",
+              "laufend": 11,
+              "verfuegbarAb": "2020-03-20T13:00:00Z"
+            },
+            {
+              "nummer": 12,
+              "guid": "G9DUE1QQ8",
+              "laufend": 12,
+              "verfuegbarAb": "2020-03-27T13:00:00Z"
+            },
+            {
+              "nummer": 13,
+              "guid": "G4VUQEJJ8",
+              "laufend": 13,
+              "verfuegbarAb": "2020-04-03T13:00:00Z"
+            },
+            {
+              "nummer": 14,
+              "guid": "GJWU25GG0",
+              "laufend": 14,
+              "verfuegbarAb": "2020-10-02T13:00:00Z"
+            },
+            {
+              "nummer": 15,
+              "guid": "GK9U350JV",
+              "laufend": 15,
+              "verfuegbarAb": "2020-10-09T13:00:00Z"
+            },
+            {
+              "nummer": 16,
+              "guid": "GWDU85WX3",
+              "laufend": 16,
+              "verfuegbarAb": "2020-10-16T13:00:00Z"
+            },
+            {
+              "nummer": 17,
+              "guid": "G0DUN51PM",
+              "laufend": 17,
+              "verfuegbarAb": "2020-10-23T13:00:00Z"
+            },
             {
               "nummer": 18,
               "guid": "G7PU4XZEN",
               "laufend": 18,
               "verfuegbarAb": "2020-10-30T13:00:00Z"
+            },
+            {
+              "nummer": 19,
+              "guid": "GX9UQPGXN",
+              "laufend": 19,
+              "verfuegbarAb": "2020-11-06T14:00:00Z"
+            },
+            {
+              "nummer": 20,
+              "guid": "G4VUQEJ93",
+              "laufend": 20,
+              "verfuegbarAb": "2020-11-13T14:00:00Z"
+            },
+            {
+              "nummer": 21,
+              "guid": "GN7UDP9EG",
+              "laufend": 21,
+              "verfuegbarAb": "2020-11-20T14:00:00Z"
+            },
+            {
+              "nummer": 22,
+              "guid": "GMKUX8727",
+              "laufend": 22,
+              "verfuegbarAb": "2020-11-27T14:00:00Z"
+            },
+            {
+              "nummer": 23,
+              "guid": "G31UX0D1G",
+              "laufend": 23,
+              "verfuegbarAb": "2020-12-04T14:00:00Z"
+            },
+            {
+              "nummer": 24,
+              "guid": "G2XU08WKD",
+              "laufend": 24,
+              "verfuegbarAb": "2020-12-11T14:00:00Z"
+            },
+            {
+              "nummer": 25,
+              "guid": "GZ7UV08KE",
+              "laufend": 25,
+              "verfuegbarAb": "2020-12-18T14:00:00Z"
             }
           ]
         },
         {
           "name": "HAIKYU!! OVAs",
-          "staffelId": "GYNQCJZDG",
-          "folgen": 0,
-          "kacheln": 0,
-          "deutsch": 0,
+          "staffelId": "GR09CX0NX",
+          "folgen": 5,
+          "kacheln": 5,
+          "deutsch": 5,
           "fremd": 0,
-          "deutscheFassung": true
+          "deutscheFassung": true,
+          "deutscheFolgen": [
+            {
+              "nummer": 1,
+              "guid": "G31UX00NM",
+              "laufend": 1,
+              "verfuegbarAb": "2022-06-01T09:00:00Z"
+            },
+            {
+              "nummer": 2,
+              "guid": "GVWU0Q5X7",
+              "laufend": 2,
+              "verfuegbarAb": "2022-06-01T09:00:00Z"
+            },
+            {
+              "nummer": 3,
+              "guid": "GPWUK14GG",
+              "laufend": 3,
+              "verfuegbarAb": "2022-06-01T09:00:00Z"
+            },
+            {
+              "nummer": 4,
+              "guid": "G14U4W0W9",
+              "laufend": 4,
+              "verfuegbarAb": "2020-01-10T14:00:00Z"
+            },
+            {
+              "nummer": 5,
+              "guid": "GJWU25G50",
+              "laufend": 5,
+              "verfuegbarAb": "2020-01-10T14:00:00Z"
+            }
+          ]
         },
         {
-          "name": "HAIKYU!! The Dumpster Battle",
+          "name": "Haikyu!! The Dumpster Battle",
           "staffelId": "GRP8CXGQQ",
           "folgen": 1,
           "kacheln": 1,
@@ -31552,64 +33720,606 @@
       "seriesId": "GY8VM8MWY",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-21",
+      "geprueftAm": "2026-11-16",
       "deutschImAngebot": true,
       "staffeln": [
         {
           "name": "HAIKYU!!",
-          "staffelId": "GRZX4P4XY",
-          "folgen": 0,
-          "kacheln": 0,
-          "deutsch": 0,
-          "fremd": 0,
-          "deutscheFassung": true
-        },
-        {
-          "name": "HAIKYU!! 2nd Season",
-          "staffelId": "GR3VW8ME6",
-          "folgen": 0,
-          "kacheln": 0,
-          "deutsch": 0,
-          "fremd": 0,
-          "deutscheFassung": true
-        },
-        {
-          "name": "HAIKYU!! 3rd Season",
-          "staffelId": "G65VJ8ND6",
-          "folgen": 0,
-          "kacheln": 0,
-          "deutsch": 0,
-          "fremd": 0,
-          "deutscheFassung": true
-        },
-        {
-          "name": "HAIKYU!! TO THE TOP",
-          "staffelId": "GYVD55XXY",
-          "folgen": 1,
-          "kacheln": 1,
-          "deutsch": 1,
+          "staffelId": "G63VC232D",
+          "folgen": 25,
+          "kacheln": 25,
+          "deutsch": 25,
           "fremd": 0,
           "deutscheFassung": true,
           "deutscheFolgen": [
+            {
+              "nummer": 1,
+              "guid": "G31UX00WM",
+              "laufend": 1,
+              "verfuegbarAb": "2014-04-06T13:00:00Z"
+            },
+            {
+              "nummer": 2,
+              "guid": "G2XU08845",
+              "laufend": 2,
+              "verfuegbarAb": "2014-04-13T13:00:00Z"
+            },
+            {
+              "nummer": 3,
+              "guid": "G8WUN44GW",
+              "laufend": 3,
+              "verfuegbarAb": "2014-04-20T13:00:00Z"
+            },
+            {
+              "nummer": 4,
+              "guid": "GD9UVPPQP",
+              "laufend": 4,
+              "verfuegbarAb": "2014-04-27T13:00:00Z"
+            },
+            {
+              "nummer": 5,
+              "guid": "G50UZ77XP",
+              "laufend": 5,
+              "verfuegbarAb": "2014-05-04T13:00:00Z"
+            },
+            {
+              "nummer": 6,
+              "guid": "GG1U2334G",
+              "laufend": 6,
+              "verfuegbarAb": "2014-05-11T13:00:00Z"
+            },
+            {
+              "nummer": 7,
+              "guid": "GEVUZ44XX",
+              "laufend": 7,
+              "verfuegbarAb": "2014-05-18T13:00:00Z"
+            },
+            {
+              "nummer": 8,
+              "guid": "G7PU4XXM1",
+              "laufend": 8,
+              "verfuegbarAb": "2014-05-25T13:00:00Z"
+            },
+            {
+              "nummer": 9,
+              "guid": "GX9UQPPW1",
+              "laufend": 9,
+              "verfuegbarAb": "2014-06-01T13:00:00Z"
+            },
+            {
+              "nummer": 10,
+              "guid": "GJWU25502",
+              "laufend": 10,
+              "verfuegbarAb": "2014-06-08T13:00:00Z"
+            },
+            {
+              "nummer": 11,
+              "guid": "GN7UDPP1N",
+              "laufend": 11,
+              "verfuegbarAb": "2014-06-15T13:00:00Z"
+            },
+            {
+              "nummer": 12,
+              "guid": "GMKUX88PD",
+              "laufend": 12,
+              "verfuegbarAb": "2014-06-22T13:00:00Z"
+            },
+            {
+              "nummer": 13,
+              "guid": "G31UX004M",
+              "laufend": 13,
+              "verfuegbarAb": "2014-06-29T13:00:00Z"
+            },
+            {
+              "nummer": 14,
+              "guid": "GPWUK11VQ",
+              "laufend": 14,
+              "verfuegbarAb": "2014-07-06T13:00:00Z"
+            },
+            {
+              "nummer": 15,
+              "guid": "G2XU088G5",
+              "laufend": 15,
+              "verfuegbarAb": "2014-07-13T13:00:00Z"
+            },
+            {
+              "nummer": 16,
+              "guid": "GZ7UV00EJ",
+              "laufend": 16,
+              "verfuegbarAb": "2014-07-20T13:00:00Z"
+            },
+            {
+              "nummer": 17,
+              "guid": "G50UZ77VP",
+              "laufend": 17,
+              "verfuegbarAb": "2014-07-27T13:00:00Z"
+            },
+            {
+              "nummer": 18,
+              "guid": "GG1U233NG",
+              "laufend": 18,
+              "verfuegbarAb": "2014-08-03T13:00:00Z"
+            },
+            {
+              "nummer": 19,
+              "guid": "GEVUZ44DX",
+              "laufend": 19,
+              "verfuegbarAb": "2014-08-10T13:00:00Z"
+            },
+            {
+              "nummer": 20,
+              "guid": "G9DUE11M0",
+              "laufend": 20,
+              "verfuegbarAb": "2014-08-17T13:00:00Z"
+            },
+            {
+              "nummer": 21,
+              "guid": "G4VUQEE50",
+              "laufend": 21,
+              "verfuegbarAb": "2014-08-24T13:00:00Z"
+            },
+            {
+              "nummer": 22,
+              "guid": "G14U4WW7P",
+              "laufend": 22,
+              "verfuegbarAb": "2014-08-31T13:00:00Z"
+            },
+            {
+              "nummer": 23,
+              "guid": "GJWU255W2",
+              "laufend": 23,
+              "verfuegbarAb": "2014-09-07T13:00:00Z"
+            },
+            {
+              "nummer": 24,
+              "guid": "GK9U355EW",
+              "laufend": 24,
+              "verfuegbarAb": "2014-09-14T13:00:00Z"
+            },
+            {
+              "nummer": 25,
+              "guid": "GMKUX881D",
+              "laufend": 25,
+              "verfuegbarAb": "2014-09-21T13:00:00Z"
+            }
+          ]
+        },
+        {
+          "name": "HAIKYU!! 2nd Season",
+          "staffelId": "G6P8CX5X7",
+          "folgen": 25,
+          "kacheln": 25,
+          "deutsch": 25,
+          "fremd": 0,
+          "deutscheFassung": true,
+          "deutscheFolgen": [
+            {
+              "nummer": 1,
+              "guid": "GEVUZ447X",
+              "laufend": 1,
+              "verfuegbarAb": "2015-10-03T09:00:00Z"
+            },
+            {
+              "nummer": 2,
+              "guid": "G7PU4XX71",
+              "laufend": 2,
+              "verfuegbarAb": "2015-10-10T09:00:00Z"
+            },
+            {
+              "nummer": 3,
+              "guid": "G9DUE1100",
+              "laufend": 3,
+              "verfuegbarAb": "2015-10-17T09:00:00Z"
+            },
+            {
+              "nummer": 4,
+              "guid": "GX9UQPG11",
+              "laufend": 4,
+              "verfuegbarAb": "2015-10-24T09:00:00Z"
+            },
+            {
+              "nummer": 5,
+              "guid": "G14U4W0QP",
+              "laufend": 5,
+              "verfuegbarAb": "2015-10-31T09:00:00Z"
+            },
+            {
+              "nummer": 6,
+              "guid": "GJWU25GN2",
+              "laufend": 6,
+              "verfuegbarAb": "2015-11-07T10:00:00Z"
+            },
+            {
+              "nummer": 7,
+              "guid": "GN7UDP9XN",
+              "laufend": 7,
+              "verfuegbarAb": "2015-11-14T10:00:00Z"
+            },
+            {
+              "nummer": 8,
+              "guid": "GK9U350VW",
+              "laufend": 8,
+              "verfuegbarAb": "2015-11-21T10:00:00Z"
+            },
+            {
+              "nummer": 9,
+              "guid": "GMKUX879D",
+              "laufend": 9,
+              "verfuegbarAb": "2015-11-28T10:00:00Z"
+            },
+            {
+              "nummer": 10,
+              "guid": "G8WUN483W",
+              "laufend": 10,
+              "verfuegbarAb": "2015-12-05T10:00:00Z"
+            },
+            {
+              "nummer": 11,
+              "guid": "GD9UVPJ9P",
+              "laufend": 11,
+              "verfuegbarAb": "2015-12-12T10:00:00Z"
+            },
+            {
+              "nummer": 12,
+              "guid": "G50UZ79KP",
+              "laufend": 12,
+              "verfuegbarAb": "2015-12-19T10:00:00Z"
+            },
+            {
+              "nummer": 13,
+              "guid": "G0DUN51GJ",
+              "laufend": 13,
+              "verfuegbarAb": "2015-12-26T10:00:00Z"
+            },
+            {
+              "nummer": 14,
+              "guid": "GEVUZ42JX",
+              "laufend": 14,
+              "verfuegbarAb": "2016-01-09T10:00:00Z"
+            },
+            {
+              "nummer": 15,
+              "guid": "GX9UQPGM1",
+              "laufend": 15,
+              "verfuegbarAb": "2016-01-16T10:00:00Z"
+            },
+            {
+              "nummer": 16,
+              "guid": "G4VUQEJ00",
+              "laufend": 16,
+              "verfuegbarAb": "2016-01-23T10:00:00Z"
+            },
+            {
+              "nummer": 17,
+              "guid": "GJWU25G72",
+              "laufend": 17,
+              "verfuegbarAb": "2016-01-30T10:00:00Z"
+            },
+            {
+              "nummer": 18,
+              "guid": "GK9U3502W",
+              "laufend": 18,
+              "verfuegbarAb": "2016-02-06T10:00:00Z"
+            },
+            {
+              "nummer": 19,
+              "guid": "GWDU85WM4",
+              "laufend": 19,
+              "verfuegbarAb": "2016-02-13T10:00:00Z"
+            },
+            {
+              "nummer": 20,
+              "guid": "G0DUN51W3",
+              "laufend": 20,
+              "verfuegbarAb": "2016-02-20T10:00:00Z"
+            },
+            {
+              "nummer": 21,
+              "guid": "GEVUZ4238",
+              "laufend": 21,
+              "verfuegbarAb": "2016-02-27T10:00:00Z"
+            },
+            {
+              "nummer": 22,
+              "guid": "G9DUE1QN7",
+              "laufend": 22,
+              "verfuegbarAb": "2016-03-05T10:00:00Z"
+            },
+            {
+              "nummer": 23,
+              "guid": "GX9UQPGMP",
+              "laufend": 23,
+              "verfuegbarAb": "2016-03-12T10:00:00Z"
+            },
+            {
+              "nummer": 24,
+              "guid": "G14U4W0JD",
+              "laufend": 24,
+              "verfuegbarAb": "2016-03-19T09:00:00Z"
+            },
+            {
+              "nummer": 25,
+              "guid": "GK9U3502D",
+              "laufend": 25,
+              "verfuegbarAb": "2016-03-26T09:00:00Z"
+            }
+          ]
+        },
+        {
+          "name": "HAIKYU!! 3rd Season",
+          "staffelId": "GR2PCV3VE",
+          "folgen": 10,
+          "kacheln": 10,
+          "deutsch": 10,
+          "fremd": 0,
+          "deutscheFassung": true,
+          "deutscheFolgen": [
+            {
+              "nummer": 1,
+              "guid": "G14U4W0XZ",
+              "laufend": 1,
+              "verfuegbarAb": "2016-10-07T09:00:00Z"
+            },
+            {
+              "nummer": 2,
+              "guid": "GJWU25GJP",
+              "laufend": 2,
+              "verfuegbarAb": "2016-10-14T09:00:00Z"
+            },
+            {
+              "nummer": 3,
+              "guid": "GN7UDP9W5",
+              "laufend": 3,
+              "verfuegbarAb": "2016-10-21T09:00:00Z"
+            },
+            {
+              "nummer": 4,
+              "guid": "GK9U3508Z",
+              "laufend": 4,
+              "verfuegbarAb": "2016-10-28T09:00:00Z"
+            },
+            {
+              "nummer": 5,
+              "guid": "GWDU85WPK",
+              "laufend": 5,
+              "verfuegbarAb": "2016-11-04T09:00:00Z"
+            },
+            {
+              "nummer": 6,
+              "guid": "GEVUZ4282",
+              "laufend": 6,
+              "verfuegbarAb": "2016-11-11T10:00:00Z"
+            },
+            {
+              "nummer": 7,
+              "guid": "G9DUE1QD8",
+              "laufend": 7,
+              "verfuegbarAb": "2016-11-18T10:00:00Z"
+            },
+            {
+              "nummer": 8,
+              "guid": "GX9UQPGK0",
+              "laufend": 8,
+              "verfuegbarAb": "2016-11-25T10:00:00Z"
+            },
+            {
+              "nummer": 9,
+              "guid": "G14U4W0X9",
+              "laufend": 9,
+              "verfuegbarAb": "2016-12-02T10:00:00Z"
+            },
+            {
+              "nummer": 10,
+              "guid": "GN7UDP9WM",
+              "laufend": 10,
+              "verfuegbarAb": "2016-12-09T10:00:00Z"
+            }
+          ]
+        },
+        {
+          "name": "HAIKYU!! TO THE TOP",
+          "staffelId": "GY8VCPWPM",
+          "folgen": 25,
+          "kacheln": 25,
+          "deutsch": 25,
+          "fremd": 0,
+          "deutscheFassung": true,
+          "deutscheFolgen": [
+            {
+              "nummer": 1,
+              "guid": "GX9UQPGP0",
+              "laufend": 1,
+              "verfuegbarAb": "2020-01-10T14:00:00Z"
+            },
+            {
+              "nummer": 2,
+              "guid": "G4VUQEJE8",
+              "laufend": 2,
+              "verfuegbarAb": "2020-01-17T14:00:00Z"
+            },
+            {
+              "nummer": 3,
+              "guid": "GN7UDP9PM",
+              "laufend": 3,
+              "verfuegbarAb": "2020-01-24T14:00:00Z"
+            },
+            {
+              "nummer": 4,
+              "guid": "GMKUX877M",
+              "laufend": 4,
+              "verfuegbarAb": "2020-01-31T14:00:00Z"
+            },
+            {
+              "nummer": 5,
+              "guid": "G31UX0DDX",
+              "laufend": 5,
+              "verfuegbarAb": "2020-02-07T14:00:00Z"
+            },
+            {
+              "nummer": 6,
+              "guid": "GPWUK1448",
+              "laufend": 6,
+              "verfuegbarAb": "2020-02-14T14:00:00Z"
+            },
+            {
+              "nummer": 7,
+              "guid": "GZ7UV088W",
+              "laufend": 7,
+              "verfuegbarAb": "2020-02-21T14:00:00Z"
+            },
+            {
+              "nummer": 8,
+              "guid": "GD9UVPJJ4",
+              "laufend": 8,
+              "verfuegbarAb": "2020-02-28T14:00:00Z"
+            },
+            {
+              "nummer": 9,
+              "guid": "G50UZ799E",
+              "laufend": 9,
+              "verfuegbarAb": "2020-03-06T14:00:00Z"
+            },
+            {
+              "nummer": 10,
+              "guid": "G0DUN5115",
+              "laufend": 10,
+              "verfuegbarAb": "2020-03-13T13:00:00Z"
+            },
+            {
+              "nummer": 11,
+              "guid": "GEVUZ4222",
+              "laufend": 11,
+              "verfuegbarAb": "2020-03-20T13:00:00Z"
+            },
+            {
+              "nummer": 12,
+              "guid": "G9DUE1QQ8",
+              "laufend": 12,
+              "verfuegbarAb": "2020-03-27T13:00:00Z"
+            },
+            {
+              "nummer": 13,
+              "guid": "G4VUQEJJ8",
+              "laufend": 13,
+              "verfuegbarAb": "2020-04-03T13:00:00Z"
+            },
+            {
+              "nummer": 14,
+              "guid": "GJWU25GG0",
+              "laufend": 14,
+              "verfuegbarAb": "2020-10-02T13:00:00Z"
+            },
+            {
+              "nummer": 15,
+              "guid": "GK9U350JV",
+              "laufend": 15,
+              "verfuegbarAb": "2020-10-09T13:00:00Z"
+            },
+            {
+              "nummer": 16,
+              "guid": "GWDU85WX3",
+              "laufend": 16,
+              "verfuegbarAb": "2020-10-16T13:00:00Z"
+            },
+            {
+              "nummer": 17,
+              "guid": "G0DUN51PM",
+              "laufend": 17,
+              "verfuegbarAb": "2020-10-23T13:00:00Z"
+            },
             {
               "nummer": 18,
               "guid": "G7PU4XZEN",
               "laufend": 18,
               "verfuegbarAb": "2020-10-30T13:00:00Z"
+            },
+            {
+              "nummer": 19,
+              "guid": "GX9UQPGXN",
+              "laufend": 19,
+              "verfuegbarAb": "2020-11-06T14:00:00Z"
+            },
+            {
+              "nummer": 20,
+              "guid": "G4VUQEJ93",
+              "laufend": 20,
+              "verfuegbarAb": "2020-11-13T14:00:00Z"
+            },
+            {
+              "nummer": 21,
+              "guid": "GN7UDP9EG",
+              "laufend": 21,
+              "verfuegbarAb": "2020-11-20T14:00:00Z"
+            },
+            {
+              "nummer": 22,
+              "guid": "GMKUX8727",
+              "laufend": 22,
+              "verfuegbarAb": "2020-11-27T14:00:00Z"
+            },
+            {
+              "nummer": 23,
+              "guid": "G31UX0D1G",
+              "laufend": 23,
+              "verfuegbarAb": "2020-12-04T14:00:00Z"
+            },
+            {
+              "nummer": 24,
+              "guid": "G2XU08WKD",
+              "laufend": 24,
+              "verfuegbarAb": "2020-12-11T14:00:00Z"
+            },
+            {
+              "nummer": 25,
+              "guid": "GZ7UV08KE",
+              "laufend": 25,
+              "verfuegbarAb": "2020-12-18T14:00:00Z"
             }
           ]
         },
         {
           "name": "HAIKYU!! OVAs",
-          "staffelId": "GYNQCJZDG",
-          "folgen": 0,
-          "kacheln": 0,
-          "deutsch": 0,
+          "staffelId": "GR09CX0NX",
+          "folgen": 5,
+          "kacheln": 5,
+          "deutsch": 5,
           "fremd": 0,
-          "deutscheFassung": true
+          "deutscheFassung": true,
+          "deutscheFolgen": [
+            {
+              "nummer": 1,
+              "guid": "G31UX00NM",
+              "laufend": 1,
+              "verfuegbarAb": "2022-06-01T09:00:00Z"
+            },
+            {
+              "nummer": 2,
+              "guid": "GVWU0Q5X7",
+              "laufend": 2,
+              "verfuegbarAb": "2022-06-01T09:00:00Z"
+            },
+            {
+              "nummer": 3,
+              "guid": "GPWUK14GG",
+              "laufend": 3,
+              "verfuegbarAb": "2022-06-01T09:00:00Z"
+            },
+            {
+              "nummer": 4,
+              "guid": "G14U4W0W9",
+              "laufend": 4,
+              "verfuegbarAb": "2020-01-10T14:00:00Z"
+            },
+            {
+              "nummer": 5,
+              "guid": "GJWU25G50",
+              "laufend": 5,
+              "verfuegbarAb": "2020-01-10T14:00:00Z"
+            }
+          ]
         },
         {
-          "name": "HAIKYU!! The Dumpster Battle",
+          "name": "Haikyu!! The Dumpster Battle",
           "staffelId": "GRP8CXGQQ",
           "folgen": 1,
           "kacheln": 1,
@@ -73036,23 +75746,195 @@
       "seriesId": "GXJHM3N2E",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-21",
+      "geprueftAm": "2026-09-17",
       "deutschImAngebot": true,
       "staffeln": [
         {
-          "name": "K-On!: Season 2",
-          "staffelId": "G675CDKXD",
-          "folgen": 1,
-          "kacheln": 1,
-          "deutsch": 1,
+          "name": "K-ON!! (German Dub)",
+          "staffelId": "G675CDKQD",
+          "folgen": 27,
+          "kacheln": 27,
+          "deutsch": 27,
           "fremd": 0,
           "deutscheFassung": true,
           "deutscheFolgen": [
             {
+              "nummer": 1,
+              "guid": "GG1U2DWX5",
+              "verfuegbarAb": "2021-03-17T16:00:00Z",
+              "laufend": 1
+            },
+            {
+              "nummer": 2,
+              "guid": "GEVUZ8JWZ",
+              "verfuegbarAb": "2021-03-17T16:00:00Z",
+              "laufend": 2
+            },
+            {
+              "nummer": 3,
+              "guid": "G9DUEDZ94",
+              "verfuegbarAb": "2021-03-17T16:00:00Z",
+              "laufend": 3
+            },
+            {
+              "nummer": 4,
+              "guid": "G4VUQMKWG",
+              "verfuegbarAb": "2021-03-17T16:00:00Z",
+              "laufend": 4
+            },
+            {
+              "nummer": 5,
+              "guid": "GN7UDWXNW",
+              "verfuegbarAb": "2021-03-17T16:00:00Z",
+              "laufend": 5
+            },
+            {
+              "nummer": 6,
+              "guid": "GMKUX59EW",
+              "verfuegbarAb": "2021-03-17T16:00:00Z",
+              "laufend": 6
+            },
+            {
+              "nummer": 7,
+              "guid": "GPWUK0N87",
+              "verfuegbarAb": "2021-03-17T16:00:00Z",
+              "laufend": 7
+            },
+            {
+              "nummer": 8,
+              "guid": "G8WUN237M",
+              "verfuegbarAb": "2021-03-17T16:00:00Z",
+              "laufend": 8
+            },
+            {
+              "nummer": 9,
+              "guid": "GD9UV29EQ",
+              "verfuegbarAb": "2021-03-17T16:00:00Z",
+              "laufend": 9
+            },
+            {
+              "nummer": 10,
+              "guid": "GVWU0PN1Q",
+              "verfuegbarAb": "2021-03-17T16:00:00Z",
+              "laufend": 10
+            },
+            {
+              "nummer": 11,
+              "guid": "GPWUK0NM7",
+              "verfuegbarAb": "2021-03-17T16:00:00Z",
+              "laufend": 11
+            },
+            {
+              "nummer": 12,
+              "guid": "G8WUN235M",
+              "verfuegbarAb": "2021-03-17T16:00:00Z",
+              "laufend": 12
+            },
+            {
+              "nummer": 13,
+              "guid": "GD9UV297Q",
+              "verfuegbarAb": "2021-03-17T16:00:00Z",
+              "laufend": 13
+            },
+            {
+              "nummer": 14,
+              "guid": "G50UZEKG0",
+              "verfuegbarAb": "2021-03-17T16:00:00Z",
+              "laufend": 14
+            },
+            {
+              "nummer": 15,
+              "guid": "GG1U2DWP5",
+              "verfuegbarAb": "2021-03-17T16:00:00Z",
+              "laufend": 15
+            },
+            {
+              "nummer": 16,
+              "guid": "G14U4XQZ8",
+              "verfuegbarAb": "2021-03-17T16:00:00Z",
+              "laufend": 16
+            },
+            {
+              "nummer": 17,
+              "guid": "GJWU2JNDM",
+              "verfuegbarAb": "2021-03-17T16:00:00Z",
+              "laufend": 17
+            },
+            {
+              "nummer": 18,
+              "guid": "GK9U38VP4",
+              "verfuegbarAb": "2021-03-17T16:00:00Z",
+              "laufend": 18
+            },
+            {
+              "nummer": 19,
+              "guid": "GVWU0PNGQ",
+              "verfuegbarAb": "2021-03-17T16:00:00Z",
+              "laufend": 19
+            },
+            {
+              "nummer": 20,
+              "guid": "G7PU4WPG3",
+              "verfuegbarAb": "2021-03-17T16:00:00Z",
+              "laufend": 20
+            },
+            {
+              "nummer": 21,
+              "guid": "G9DUEDZK4",
+              "verfuegbarAb": "2021-03-17T16:00:00Z",
+              "laufend": 21
+            },
+            {
+              "nummer": 22,
+              "guid": "G4VUQMKGG",
+              "verfuegbarAb": "2021-03-17T16:00:00Z",
+              "laufend": 22
+            },
+            {
+              "nummer": 23,
+              "guid": "GJWU2JNPM",
+              "verfuegbarAb": "2021-03-17T16:00:00Z",
+              "laufend": 23
+            },
+            {
+              "nummer": 24,
+              "guid": "G7PU4WPG9",
+              "verfuegbarAb": "2021-03-17T16:00:00Z",
+              "laufend": 24
+            },
+            {
+              "nummer": 25,
+              "guid": "G9DUEDZKG",
+              "verfuegbarAb": "2021-03-17T16:00:00Z",
+              "laufend": 25
+            },
+            {
+              "nummer": 26,
+              "guid": "G4VUQMKGV",
+              "verfuegbarAb": "2021-03-17T16:00:00Z",
+              "laufend": 26
+            },
+            {
               "nummer": 27,
               "guid": "G14U4XQK7",
-              "laufend": 27,
-              "verfuegbarAb": "2021-03-17T16:00:00Z"
+              "verfuegbarAb": "2021-03-17T16:00:00Z",
+              "laufend": 27
+            }
+          ]
+        },
+        {
+          "name": "K-ON! The Movie",
+          "staffelId": "GYJQC1MX3",
+          "folgen": 2,
+          "kacheln": 2,
+          "deutsch": 2,
+          "fremd": 0,
+          "deutscheFassung": true,
+          "deutscheFolgen": [
+            {
+              "guid": "GG1U2EX49",
+              "verfuegbarAb": "2021-12-15T17:00:00Z",
+              "laufend": 0
             }
           ]
         }
@@ -155505,25 +158387,106 @@
       "seriesId": "GYJQV73V6",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-21",
+      "geprueftAm": "2026-09-14",
       "deutschImAngebot": true,
       "staffeln": [
         {
-          "name": "(DE) Love, Chunibyo & Other Delusions - Heart Throb -",
-          "staffelId": "GR2PCVZM5",
-          "folgen": 1,
-          "kacheln": 1,
-          "deutsch": 1,
+          "name": "Love, Chunibyo & Other Delusions - Heart Throb - (German Dub)",
+          "staffelId": "GYP8CXW2Q",
+          "folgen": 13,
+          "kacheln": 13,
+          "deutsch": 13,
           "fremd": 0,
           "deutscheFassung": true,
           "deutscheFolgen": [
             {
+              "nummer": 1,
+              "guid": "GG1U2M5E0",
+              "verfuegbarAb": "2020-11-24T17:00:00Z",
+              "laufend": 1
+            },
+            {
+              "nummer": 2,
+              "guid": "G0DUN3W05",
+              "verfuegbarAb": "2020-11-24T17:00:00Z",
+              "laufend": 2
+            },
+            {
+              "nummer": 3,
+              "guid": "G7PU452VE",
+              "verfuegbarAb": "2020-11-24T17:00:00Z",
+              "laufend": 3
+            },
+            {
+              "nummer": 4,
+              "guid": "GX9UQDM70",
+              "verfuegbarAb": "2020-11-24T17:00:00Z",
+              "laufend": 4
+            },
+            {
+              "nummer": 5,
+              "guid": "G14U43JE9",
+              "verfuegbarAb": "2020-11-24T17:00:00Z",
+              "laufend": 5
+            },
+            {
+              "nummer": 6,
+              "guid": "GN7UDZK7M",
+              "verfuegbarAb": "2020-11-24T17:00:00Z",
+              "laufend": 6
+            },
+            {
+              "nummer": 7,
+              "guid": "GMKUXZMWM",
+              "verfuegbarAb": "2020-11-24T17:00:00Z",
+              "laufend": 7
+            },
+            {
+              "nummer": 8,
+              "guid": "G31UXPEQX",
+              "verfuegbarAb": "2020-11-24T17:00:00Z",
+              "laufend": 8
+            },
+            {
+              "nummer": 9,
+              "guid": "G2XU021J9",
+              "verfuegbarAb": "2020-11-24T17:00:00Z",
+              "laufend": 9
+            },
+            {
+              "nummer": 10,
+              "guid": "GD9UVNZD4",
+              "verfuegbarAb": "2020-11-24T17:00:00Z",
+              "laufend": 10
+            },
+            {
+              "nummer": 11,
+              "guid": "GQJUGD07D",
+              "verfuegbarAb": "2020-11-24T17:00:00Z",
+              "laufend": 11
+            },
+            {
+              "nummer": 12,
+              "guid": "GWDU89MGK",
+              "verfuegbarAb": "2020-11-24T17:00:00Z",
+              "laufend": 12
+            },
+            {
               "nummer": 13,
               "guid": "G0DUN3W45",
-              "laufend": 13,
-              "verfuegbarAb": "2020-11-24T17:00:00Z"
+              "verfuegbarAb": "2020-11-24T17:00:00Z",
+              "laufend": 13
             }
           ]
+        },
+        {
+          "name": "Love, Chunibyo & Other Delusions - Heart Throb - (OVA)",
+          "staffelId": "GR2PCVZM5",
+          "folgen": 1,
+          "kacheln": 1,
+          "deutsch": 0,
+          "fremd": 0,
+          "deutscheFassung": false
         }
       ]
     },

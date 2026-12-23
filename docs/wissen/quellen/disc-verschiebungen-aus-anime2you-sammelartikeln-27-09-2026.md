@@ -33,6 +33,8 @@ auf überholten Tagen (Sakamoto Days Vol. 1 auf dem 28.08. statt dem 23.10.).
   unserem Namen in `data/disc-verschiebungen-hand.json` (Form des Vorschlags, `lib/disc-verschiebungen-hand.ts`). Phase 08
   verkettet sie mit den abgerufenen Artikeln. Eine Ankündigung ohne Vorschlag gilt als alt über ihr `veroeffentlichtAm`;
   bei weiterziehender Kette sagt sie den alten Tag der Kette. Anlass: Nachprüfung PR 5660, B1.
+- **Titelname (23.12.2026):** Finden Name, Staffel und Teil nichts, gilt der Titelname (de/en/romaji) mit genau einer
+  Disc am alten Tag (`lib/disc-verschiebungen-titelname.ts`); Band, Box, Staffel passen, Mehrdeutiges wird gemeldet.
 - **Jahr:** Die Tabelle nennt keins. Ein neuer Tag vor dem Artikel liegt im Folgejahr, ein alter bis
   ein halbes Jahr davor bleibt im Jahr.
 - **Gemessen am 27.09.2026:** 61 Zeilen aus drei Artikeln, 22 treffen einen Termin, alle 22 mit

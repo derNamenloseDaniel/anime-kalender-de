@@ -1,7 +1,7 @@
 import type { FranchiseMember } from '@shared/types.ts'
 import { erscheintErst } from '@shared/logic.ts'
 import { eindeutschenStaffel } from '@shared/titles.ts'
-import { FORMAT_DE } from '@shared/mappings.ts'
+import { TITELART_WORT, titelartVon } from '@shared/titelart.ts'
 import type { Translate } from '../../lib/i18n.tsx'
 import { kurzName } from './reihen-regeln.ts'
 
@@ -67,10 +67,12 @@ function abDatum(deStart: string): string {
  * (der deutsche Disc-Termin 20.11.2026 stand bei Dragon Ball Z zwischen „1986" und „1996"); ein kommender Teil behält sein „ab" mit dem deutschen Termin,
  * denn auf den wartet jemand.
  */
-export function angabenZeile(m: FranchiseMember, offen: boolean, t: Translate): string {
+export function angabenZeile(m: FranchiseMember, offen: boolean, t: Translate, laufzeitMin?: number): string {
   const termin = offen && m.deStart ? abDatum(m.deStart) : m.jpYear ? String(m.jpYear) : m.deStart ? m.deStart.slice(0, 4) : ''
+  const art = titelartVon({ format: m.format, episodes: m.episodes, runtimeMin: laufzeitMin })
   return [
-    m.format && m.format !== 'TV' ? (FORMAT_DE[m.format] ?? m.format) : '',
+    /* TV ohne Wort: die Staffeln der Serie sind der Normalfall der Liste. */
+    m.format && m.format !== 'TV' ? (art ? TITELART_WORT[art] : m.format) : '',
     termin,
     m.episodes && m.episodes > 1 ? t('detail.folgenKurz', { n: m.episodes }) : '',
   ]

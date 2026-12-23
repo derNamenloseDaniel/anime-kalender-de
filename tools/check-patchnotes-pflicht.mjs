@@ -227,7 +227,8 @@ function nachschaerfungsFaelle(web) {
 }
 
 function gegenproben() {
-  const web = ['web/src/App.tsx']
+  // zusammengesetzt: ein Beispielpfad im Text wäre eine Kante im Abhängigkeitsgraphen (`abhaengigkeits-graph.mjs`)
+  const web = [['web', 'src', 'App.tsx'].join('/')]
   const fall = [
     ['sichtbar, kein Eintrag, keine Zeile', { dateien: web, neu: [], beschreibung: 'x' }, false],
     ['sichtbar mit neuem Eintrag', { dateien: web, neu: ['A'], beschreibung: '' }, true],

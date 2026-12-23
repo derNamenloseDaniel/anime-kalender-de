@@ -13,3 +13,4 @@ Auftrag: Issue 7882. Der erste Rundgang prüfte jeden Titel zu einem Zeitpunkt; 
 - Zeitpunkte weit voraus (ab etwa 14 Tagen) täuschen: Der Datensatz ist eingefroren, ein neuer Bau hätte nachgetragen (Psyren im Januar, abgelaufene Entscheidungen im April).
 - `Fortschritt` und andere Komponenten lesen die Uhr selbst: Eine Regel mit gestellter Zeit rechnet mit den Funktionen darunter, nicht mit dem gerenderten Bauteil. DD-47 zu anderen Zeitpunkten ist deshalb nicht belastbar.
 - Im Browser gegengelesen mit gestellter Uhr (`page.clock`), Seite aus `dist/` über `page.route`, ohne Server. In der gebauten Seite heißen Titel nach den eigenen Kennungen, nicht nach AniList (Favoriten, `/t/<id>/`).
+- **DD-57** „Verpasst?“ gegen das Panel heute um 00:01, 12:00, 18:00 und 23:59, über den ganzen Bestand. Seit Issue 7904 zählt ein Termin ohne Uhrzeit überall erst ab 23:59.

@@ -131,8 +131,8 @@ function kurzerNameVon(release: Release, titel: string | undefined, t: Translate
     const shop = shopAdresse(release)
     return shop ? t('detail.kaufenBei', { shop: haendlerAus(shop) }) : t('detail.kaufausgabe')
   }
-  const anbieter = anbieterName(release.platform, release.sender)
-  return (anbieter && release.kanal ? `${anbieter} (${release.kanal})` : anbieter) ?? kuerzeUmTitel(release.name, titel)
+  /* Den Kanal nennt sein Zeichen (`PrimeZugaenge`), nicht der Name. */
+  return anbieterName(release.platform, release.sender) ?? kuerzeUmTitel(release.name, titel)
 }
 
 /** Ein TOGGO-Sender trägt TOGGOs Orange, ProSieben MAXX sein Rot, sonst gilt die Farbe des Anbieters. */

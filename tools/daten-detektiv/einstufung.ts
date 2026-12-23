@@ -52,7 +52,7 @@ export const EINSTUFUNG: Record<string, Einstufung> = {
   'DD-43': { wirkung: 3, sicherheit: 0.5, empfehlung: 'nein', stichprobe: '22.12.2026: 0 von 179 gültigen Ankündigungen' },
   /* Daniels Meldungen vom 22.12.2026 (`regeln-seite-meldungen.ts`): Zahlen und Ursachen in der Teildatei seiten-detektiv-meldungen. */
   'DD-44': { wirkung: 3, sicherheit: 1.0, empfehlung: 'nein', stichprobe: '23.12.2026: 0 von 201 Karten; mit der Oberfläche vor PR 7802 14 von 201, alle laufende Staffeln (Black Clover Staffel 2 „von 13“ bei 7)' },
-  'DD-45': { wirkung: 2, sicherheit: 1.0, empfehlung: 'nein', stichprobe: '23.12.2026: 2 von 850 Bereichen, beide echt (Aura: zweimal freenet meinVOD; Der Junge und das Biest: „Prime Video“ und „Amazon Prime“); vor PR 7812 44 von 866' },
+  'DD-45': { wirkung: 2, sicherheit: 1.0, empfehlung: 'nein', stichprobe: '23.12.2026: 2 von 850 Bereichen, beide echt (Aura: zweimal freenet meinVOD; Der Junge und das Biest: „Prime Video“ und „Amazon Prime“); vor PR 7812 44 von 866; seit 23.12. auch zwei Knöpfe zur selben Seite: 0 Titel' },
   'DD-46': { wirkung: 3, sicherheit: 1.0, empfehlung: 'nein', stichprobe: '23.12.2026: 0 von 22 Knöpfen an Wegen; vor PR 7812 3 von 25 (Berserk zweimal unter Kauf / Leihe, Peter Pan im Prime-Abo)' },
   'DD-47': { wirkung: 2, sicherheit: 1.0, empfehlung: 'nein', stichprobe: '23.12.2026: 1 von 2.856 Titeln, echt (Shin-chan: bei Prime auf Deutsch, keine Folgenzahl bekannt); vor PR 7804 2.621 von 2.856, darunter Bright: Samurai Soul' },
   'DD-48': { wirkung: 3, sicherheit: 1.0, empfehlung: 'nein', stichprobe: '23.12.2026: 4 von 4 Karten an den nächsten Erscheinungszeiten, alle im Browser bzw. an den Terminen belegt: drei fällige Folgen (PR 7884), The Ramparts of Ice ohne Uhrzeit (offen)' },
@@ -60,6 +60,9 @@ export const EINSTUFUNG: Record<string, Einstufung> = {
   'DD-50': { wirkung: 3, sicherheit: 1.0, empfehlung: 'nein', stichprobe: '23.12.2026: 0 von 310 Einträgen; ohne den Bereich „Schon im Katalog“ 85 von 310, darunter Black Clover (bei 1 von 170 gesehenen Folgen weg)' },
   'DD-51': { wirkung: 3, sicherheit: 1.0, empfehlung: 'nein', stichprobe: '23.12.2026: 2 Funde vor dem Fix (Oshi no Ko Joyn 26.12., Das Band der Unterwelt Netflix 12.12.), 0 danach' },
   'DD-55': { wirkung: 2, sicherheit: 1.0, empfehlung: 'nein', stichprobe: '23.12.2026: 2 von 473 Karten, beide echt (Cross Ange bei aniverse, Detektiv Conan 484–486 bei Crunchyroll), 0 danach' },
+  'DD-53': { wirkung: 2, sicherheit: 0.7, empfehlung: 'nein', stichprobe: '23.12.2026: The Irregular (Prime) als Anlass; Zahl im Sammel-Issue' },
+  'DD-52': { wirkung: 3, sicherheit: 1.0, empfehlung: 'nein', stichprobe: '23.12.2026: 123 Termine gemessen (public/data, ohne TV); Kennzahl mit Verlauf im Sammel-Issue' },
+  'DD-57': { wirkung: 3, sicherheit: 1.0, empfehlung: 'nein', stichprobe: '23.12.2026: 0 von 884 Vergleichen; mit der Zählung vor Issue 7904 am 24.12. The Ramparts of Ice Staffel 2 („von 13“ bei 12)' },
   'DD-25': { wirkung: 1, sicherheit: 0.5, empfehlung: 'nein', stichprobe: '08.10.2026: 0 von 158 ohne Handlung haben eine aniSearch-Beschreibung' },
   'DD-14': { wirkung: 2, sicherheit: 0.5, empfehlung: 'hart', stichprobe: '08.10.2026: 0 Treffer' },
   'DD-15': { wirkung: 2, sicherheit: 0.5, empfehlung: 'hart', stichprobe: '08.10.2026: 0 Treffer (franchises.json führt nur Reihen ab zwei Gliedern)' },

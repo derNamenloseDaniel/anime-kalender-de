@@ -290,7 +290,7 @@ export { istKatalogstartOhneUhrzeit, istAusgeblieben, zaehltAlsDa }
  */
 export const NETFLIX_UHRZEIT_UTC = '08:00'
 
-const KEIN_STREAMING_FILM = new Set<string>(['tv', 'disc', 'kino', 'unbekannt'])
+export const KEIN_STREAMING_FILM = new Set<string>(['tv', 'disc', 'kino', 'unbekannt'])
 
 export function expandEvents(release: Release): ReleaseEvent[] {
   if (istNurUntertitel(release)) return [] // nur deutsche Termine (`shared/nur-deutsch.ts`)

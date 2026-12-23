@@ -33,3 +33,4 @@ Teile von `docs/wissen/quellen.md` in der Reihenfolge der Quelle (ungefähr alt 
 - [Sammelartikel: Wochentakt und angebrochene Staffel, Oshi no Ko bei Joyn (22.12.2026)](sammelartikel-wochentakt-und-angebrochene-staffel-22-12-2026.md)
 - [Sammelartikel: „Deutsch (Termin offen)“ ist kein deutscher Start (22.12.2026)](sammelartikel-deutsch-termin-offen-22-12-2026.md)
 - [Leser-Aussagen: scharf je Aussageart, Weiche für Disc-Tabellen (22.12.2026)](leser-aussagen-scharf-je-art-22-12.md)
+- [Prime-Kanal: Magazin und JustWatch belegen den Ton nicht (23.12.2026)](prime-kanal-meldung-ohne-deutsch-23-12-2026.md)

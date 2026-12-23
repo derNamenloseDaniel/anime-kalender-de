@@ -7,14 +7,16 @@ import { Tooltip } from '../ui.tsx'
 import { createPortal } from 'react-dom'
 import { googleCalendarUrl, wochenserie } from '@shared/ics.ts'
 import { downloadIcs } from './hilfen.tsx'
-import { MERKEN_ZEILE_HUELLE, MERKEN_ZEILE_KNOPF, merkenHuelleKlasse, merkenKnopfKlasse, merkenSymbolKlasse } from './merken-optik.ts'
+import { MERKEN_ZEILE_HUELLE, MERKEN_ZEILE_KNOPF, merkenHuelleKlasse, merkenKnopfKlasse, merkenMenueLage, merkenSymbolKlasse } from './merken-optik.ts'
+
+type MenueStelle = ReturnType<typeof merkenMenueLage> & { right: number }
 
 /** Zustand und Stelle des Menüs; steht im Knopf vor jedem frühen Return. */
 function useMerkenMenue() {
   const [offen, setOffen] = useState(false)
   /* Das Menü steht am `<body>` und wird gemessen: Als Kind der scrollenden Anbieterliste erzeugte es dort eine Bildlaufleiste. */
   const knopf = useRef<HTMLButtonElement>(null)
-  const [pos, setPos] = useState<{ top: number; right: number } | null>(null)
+  const [pos, setPos] = useState<MenueStelle | null>(null)
   useEffect(() => {
     if (!offen) return
     /* Scrollt die Liste unter dem offenen Menü weg, stimmt seine Stelle nicht mehr. */
@@ -32,7 +34,7 @@ function useMerkenMenue() {
       return
     }
     const r = knopf.current?.getBoundingClientRect()
-    if (r) setPos({ top: r.bottom + 4, right: Math.max(8, sichtbareBreite() - r.right) })
+    if (r) setPos({ ...merkenMenueLage(r, window.innerHeight), right: Math.max(8, sichtbareBreite() - r.right) })
     setOffen(true)
   }
   return { offen, pos, knopf, umschalten, schliessen: () => setOffen(false) }
@@ -56,7 +58,7 @@ function MerkenSymbol({ klasse }: MerkenSymbolProps) {
 }
 
 interface MerkenMenueProps {
-  pos: { top: number; right: number } | null
+  pos: MenueStelle | null
   ev: ReleaseEvent
   kuenftige: ReleaseEvent[]
   slug: string
@@ -79,7 +81,7 @@ function MerkenMenue({ pos, ev, kuenftige, slug, schliessen }: MerkenMenueProps)
         className="fixed inset-0 z-40"
       />
       <span
-        style={pos ? { top: pos.top, right: pos.right } : { left: -9999, top: 0 }}
+        style={pos ?? { left: -9999, top: 0 }}
         className="fixed z-50 flex w-max flex-col overflow-hidden rounded-lg border border-ak-rand bg-ak-flaeche text-t4 shadow-lg"
       >
         <a

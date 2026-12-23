@@ -10491,11 +10491,19 @@
   ],
   "auto-a2y-164-tv-prosieben-maxx": [
     {
+      "url": "https://www.anime2you.de/news/1088443/prosieben-maxx-heiligabend-ghibli-marathon/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-23",
+      "sagt": "2026-12-25",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1077600/prosieben-maxx-weihnachten-2026-filme/",
       "name": "anime2you.de",
       "gesehenAm": "2026-12-05",
       "sagt": "2026-12-24",
-      "stand": "aktuell"
+      "stand": "ueberholt",
+      "grund": "Termin verschoben auf: 2026-12-25"
     }
   ],
   "auto-a2y-20802-tv-prosieben-maxx": [
@@ -11695,6 +11703,15 @@
       "name": "anime2you.de",
       "gesehenAm": "2026-12-22",
       "sagt": "2026-12-26",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-a2y-2890-tv-prosieben-maxx": [
+    {
+      "url": "https://www.anime2you.de/news/1088443/prosieben-maxx-heiligabend-ghibli-marathon/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-23",
+      "sagt": "2026-12-31",
       "stand": "aktuell"
     }
   ]

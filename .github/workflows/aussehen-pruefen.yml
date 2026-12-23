@@ -66,7 +66,7 @@ jobs:
 
       # apt-Störung (security.ubuntu.com, 11.11.2026) darf den Lauf nicht reißen; fehlt danach eine Bibliothek, scheitert sichtbar erst der Browserstart (nicht gemessen).
       - name: Chromium-Systempakete
-        run: npx playwright install-deps chromium || echo "::warning::Chromium-Systempakete nicht installiert (apt-Störung)"
+        run: sudo env "PATH=$PATH" timeout -k 10 150 npx playwright install-deps chromium || echo "::warning::Chromium-Systempakete nicht installiert (apt gestört oder zu langsam)"
 
       # Die Bildwerkzeuge lesen aus `dist/` — sie rendern genau das, was
       # ausgeliefert wird, ohne Server (`page.route()` beantwortet jede

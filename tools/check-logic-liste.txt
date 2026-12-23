@@ -262,6 +262,7 @@ pipeline/check-db-staffel-kachel.ts
 pipeline/check-detektiv-funde.ts
 pipeline/check-durchsicht-ersetzen.ts
 pipeline/check-deutsch-belegt-klaeren.ts
+pipeline/check-deutsch-erschienen.ts
 pipeline/check-deutsche-folgenzahl-hinweis.ts
 pipeline/check-deutsche-folgenzahl.ts
 pipeline/check-disc-anisearch-bau.ts
@@ -286,6 +287,7 @@ pipeline/check-disc-teil-verdrahtung.ts
 pipeline/check-disc-termin-frische-lauf.ts
 pipeline/check-disc-termin-frische.ts
 pipeline/check-disc-uebersicht-teile.ts
+pipeline/check-disc-oger-termin.ts
 pipeline/check-disc-verschiebung-passend.ts
 pipeline/check-disc-verschiebung-staffel.ts
 pipeline/check-disc-shop-termin.ts

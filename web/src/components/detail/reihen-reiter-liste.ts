@@ -120,7 +120,8 @@ export function reihenLageVon(titel: Title, releases: Release[], today: string, 
 export function reihenLageMitGrund(titel: Title, releases: Release[], today: string, jetzt: Date): LageMitGrund {
   const ende = titel.staffelTitel ? staffelEnde(titel) : 0
   const offen = ende > 0 ? releases.filter((r) => gesichtetBis(r) < ende) : releases
-  const status = titleStatus(offen, today, titel)
+  /* Ohne den Titel: Der Reiter nennt den nächsten Termin, auch den einer Neuausgabe; die Status-Pille der Datenbank zählt sie nicht. */
+  const status = titleStatus(offen, today)
   const lage: StaffelLage = status === 'airing' ? 'laeuft' : status === 'tba' ? 'kommt' : status === 'abgeschlossen' && titel.episodes === undefined ? 'laeuft' : 'ruht'
   if (lage === 'ruht') return { lage }
   const ausloeser = offen.filter((r) => releaseStatus(r, today) === status)

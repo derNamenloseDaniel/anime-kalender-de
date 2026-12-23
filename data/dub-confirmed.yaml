@@ -43199,6 +43199,18 @@
   dub: true
   checkedAt: '2026-12-19'
   note: "Crunchyroll-Schnittstelle, deutscher Katalog (Abruf 14.12.2026, Serie GYP8DP1MY): Staffel „Season 2: Stardust Crusaders“ (G6Q4K93ZR) mit 48 Folgen, 48 davon mit deutscher Version, 0 ohne. Die Folgen 25–48 dieser Staffel sind dieser Eintrag (24), die Folgen 1–24 gehören zu Stardust Crusaders (20474); Zuordnung über die Folgenzahl 24 + 24 = 48."
+- anilistId: 141534
+  title: "Mushoku Tensei: Jobless Reincarnation - Eris auf Goblinjagd"
+  platform: crunchyroll
+  url: https://www.crunchyroll.com/de/mushoku-tensei-jobless-reincarnation
+  dub: true
+  dubRanges:
+    - from: 1
+      to: 1
+      dub: true
+      checked: [1]
+  checkedAt: '2026-12-14'
+  note: "Crunchyroll-Schnittstelle, deutscher Katalog (Abruf 14.12.2026, Serie G24H1N3MP, data/crunchyroll-raw/G24H1N3MP.de.json.gz): Staffel „Season 1“ führt als Folge 24 (OVA) „Eris auf Goblinjagd“ mit deutscher Version GEVUZEDMZ (audio_locale de-DE), verfügbar seit 14.08.2022. Diese eine Folge ist der Titel; die Folgen 1–23 gehören zur Serie. Die Blu-ray am 05.02.2027 ist also nicht die deutsche Premiere."
 - anilistId: 114308
   title: "Sword Art Online: Alicization - War of Underworld Part 2"
   platform: crunchyroll

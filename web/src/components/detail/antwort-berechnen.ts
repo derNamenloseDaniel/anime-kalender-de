@@ -1,6 +1,7 @@
 import { addDays } from '@shared/time.ts'
 import { expandEvents, istErschienen, istAusgeblieben, titleStatus } from '@shared/logic.ts'
 import { titelSynchroAngekuendigt, widerlegterTermin } from '@shared/ankuendigung.ts'
+import { discOderKinoErschienen } from '@shared/deutsch-erschienen.ts'
 import { dubAbdeckung } from '@shared/dub-grenze.ts'
 import { type Title, type Release, type ReleaseEvent, type WatchLink } from '@shared/types.ts'
 import { istVorschauFolge } from '@shared/vorschau-folge.ts'
@@ -223,8 +224,9 @@ export function berechneAntwort({ title, releases: alleReleases, today, jetzt }:
   if (kuenftig.length > 0) {
     return kuenftigeAntwort({ kuenftig, hatSynchro, title, raus: rausMitDavor, today, releases, vollstaendig, abgeschlossenFuerKasten, alleEvents, jetzt, gesamt, vereint, ohneDisc, offen })
   }
+  const aufDisc = discOderKinoErschienen(releases, today)
   if (title.format === 'MOVIE') {
-    return filmAntwort({ title, releases, today, hatSynchro, raus, gesamt })
+    return filmAntwort({ title, releases, today, hatSynchro: hatSynchro || aufDisc, raus, gesamt })
   }
   if (hatSynchro && !vollstaendig && gesamt) {
     /*
@@ -236,5 +238,7 @@ export function berechneAntwort({ title, releases: alleReleases, today, jetzt }:
   if (hatSynchro || titleStatus(releases, today, title) === 'erschienen') {
     return fertigAntwort(raus || gesamt, gesamt, vereint.size, alleEvents, today, releases)
   }
+  /* Ohne Folgenzahl: Ein erschienener Band sagt nicht, dass alle Folgen da sind. */
+  if (aufDisc) return fertigAntwort(undefined, undefined, 0, [])
   return { art: 'ohne' as const, gesamt }
 }

@@ -19,8 +19,14 @@ export const SEITEN = {
   Titelseite: 't/21/',
 }
 
+/**
+ * Nur im Profil `live` gemessen (A33, 23.12.2026; `ladezeiten.yml`): die Reiter unter ihrer echten Adresse (`shared/ansicht-seiten.ts`,
+ * der Seitenbau schreibt `dist/<reiter>/index.html`). Nicht in `pr`: die PR-Kette soll nicht länger dauern.
+ */
+export const SEITEN_NUR_LIVE = { Saison: 'saison/', Entdecken: 'entdecken/', News: 'news/', Abo: 'abo/', Verpasst: 'verpasst/' }
+
 /** Welche Seiten ein Profil misst. */
-export const SEITEN_JE_PROFIL = { pr: SEITEN, live: SEITEN }
+export const SEITEN_JE_PROFIL = { pr: SEITEN, live: { ...SEITEN, ...SEITEN_NUR_LIVE } }
 
 /**
  * TBT (ms, Obergrenze) und Performance (Punkte, Untergrenze) je Runner-Band (benchmarkIndex; Urteil: `lighthouse-urteil.mjs`, `grenzeFuer`).
@@ -59,9 +65,21 @@ const BASIS_PR = {
  */
 const mitTitelseite = (basis) => ({ ...basis, Titelseite: { ...basis.Titel } })
 
+/**
+ * Reiter (nur `live`, A33, 23.12.2026): VORLÄUFIG, noch keine Messung auf dem Runner. Herleitung aus 3 lokalen Läufen gegen den eigenen Bau
+ * (Cloud-Container, benchmark 2007–2366; die vier alten Seiten lagen dort nah an den Live-Läufen, z. B. Datenbank LCP 3309 ms, live 3140–3532):
+ * LCP = lokaler Median × 2 (aufgerundet), Bytes = lokales Minimum × 2, mindestens 1 000 000 (Nachlader). Median/Minimum: Saison 5528 ms / 810 206,
+ * Entdecken 6116 / 1 008 326, News 5830 / 970 406, Abo 2697 / 246 707, Verpasst 5399 / 722 024. TBT und Performance: Bänder der Datenbank
+ * (alle fünf warten auf den Datensatz oder Teile davon). SEO 69: die Reiter-Seiten tragen absichtlich `noindex` (`pipeline/lib/ansicht-seiten.ts`).
+ * Fängt nur den groben Rückfall (Verdopplung). Nachschärfen nach 7 Tagesläufen (Tabelle „Lighthouse mobil“ im Protokoll des Jobs `live`):
+ * LCP = höchster Median × 1,15, Bytes = kleinstes Minimum × 1,1; strenger lässt die Ratsche immer durch.
+ */
+const reiter = (lcp, bytes) => ({ lcp, cls: 0.1, ...BAND_DATENBANK, bytes, accessibility: 100, 'best-practices': 96, seo: 69 })
+const BASIS_REITER = { Saison: reiter(11500, 1700000), Entdecken: reiter(12500, 2100000), News: reiter(12000, 2000000), Abo: reiter(5500, 1000000), Verpasst: reiter(11000, 1500000) }
+
 export const GRENZEN = {
   pr: mitTitelseite(BASIS_PR),
-  live: mitTitelseite(BASIS_18_11),
+  live: { ...mitTitelseite(BASIS_18_11), ...BASIS_REITER },
 }
 
 /** Lockerung der TBT-Bänder vom 24.11.2026 in beiden Profilen (sie teilen `BAND_*`). */

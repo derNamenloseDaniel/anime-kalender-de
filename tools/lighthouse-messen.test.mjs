@@ -65,7 +65,7 @@ const bericht = (lcp, cache = false, daten = false, element, zeit) => ({
 })
 
 /** Ein Lauf des Skripts; `wurzel` ist ein Wegwerf-Repo mit Kopie der Werkzeuge (Ratsche liest `HEAD^1` dort), `pr` setzt das PR-Ereignis. */
-function lauf(fall, lcp, { scheitern = false, wurzel = path.join(import.meta.dirname, '..'), pr = false, cache = false, daten = false, element, dist, zeit, zeitleiste = false } = {}) {
+function lauf(fall, lcp, { scheitern = false, wurzel = path.join(import.meta.dirname, '..'), pr = false, cache = false, daten = false, element, dist, zeit, zeitleiste = false, profil = 'pr' } = {}) {
   const datei = path.join(ordner, `${fall}.json`)
   writeFileSync(datei, JSON.stringify(bericht(lcp, cache, daten, element, zeit)))
   const env = { ...process.env, AK_NPX_EINSTIEG: npx, LH_BERICHT: datei, LH_AUFRUFE: path.join(ordner, `${fall}.aufrufe`), CHROME_PATH: '/bin/true', GITHUB_STEP_SUMMARY: path.join(ordner, `${fall}.md`) }
@@ -73,7 +73,7 @@ function lauf(fall, lcp, { scheitern = false, wurzel = path.join(import.meta.dir
   if (pr) env.GITHUB_EVENT_NAME = 'pull_request'
   if (scheitern) env.LH_SCHEITERN = '1'
   const ausgabe = path.join(ordner, `${fall}-ergebnis.json`)
-  const r = spawnSync(process.execPath, [path.join(wurzel, 'tools', 'lighthouse-messen.mjs'), ...(dist ? ['--dist', dist] : ['--basis', 'http://127.0.0.1:9/']), '--profil', 'pr', '--n', '2', ...(zeitleiste ? ['--zeitleiste'] : []), '--ausgabe', ausgabe], { env, encoding: 'utf8', timeout: 60000 })
+  const r = spawnSync(process.execPath, [path.join(wurzel, 'tools', 'lighthouse-messen.mjs'), ...(dist ? ['--dist', dist] : ['--basis', 'http://127.0.0.1:9/']), '--profil', profil, '--n', '2', ...(zeitleiste ? ['--zeitleiste'] : []), '--ausgabe', ausgabe], { env, encoding: 'utf8', timeout: 60000 })
   return { ...r, ausgabe, aufrufe: existsSync(env.LH_AUFRUFE) ? readFileSync(env.LH_AUFRUFE, 'utf8').trim().split('\n') : [], md: existsSync(env.GITHUB_STEP_SUMMARY) ? readFileSync(env.GITHUB_STEP_SUMMARY, 'utf8') : '' }
 }
 
@@ -144,6 +144,24 @@ try {
   const text = lauf('text', 900, { element: 'text' })
   assert.match(text.stdout, /Titel Lauf 2 LCP-Element: Beschreibung des Titels\n/, 'Text: ohne Selektor gilt die Knotenbeschreibung')
 
+  // A33: das Profil `live` misst zusätzlich fünf Reiter, `pr` bleibt bei vier Seiten; ein unbekanntes Profil misst nichts.
+  assert.equal(gut.aufrufe.length, 8, 'pr: vier Seiten, je zwei Läufe')
+  assert.ok(!gut.aufrufe.some((a) => /\/(saison|entdecken|news|abo|verpasst)\//.test(a)), 'pr misst keinen Reiter')
+  const live = lauf('live', 900, { profil: 'live' })
+  assert.equal(live.status, 0, `live in den Grenzen: Exit 0\n${live.stdout}${live.stderr}`)
+  assert.equal(live.aufrufe.length, 18, 'live: neun Seiten, je zwei Läufe')
+  for (const r of ['saison', 'entdecken', 'news', 'abo', 'verpasst']) assert.equal(live.aufrufe.filter((a) => a.includes(` http://127.0.0.1:9/${r}/ --output=json`)).length, 2, `live misst /${r}/`)
+  assert.equal(JSON.parse(readFileSync(live.ausgabe, 'utf8')).laeufe.News.length, 2, 'Einzelläufe der Reiter im Ausgabe-JSON')
+  assert.match(live.md, /\| News \| 900 \(≤ 12000\) /, 'Reiter in der Tabelle mit seiner Grenze')
+  const fremd = lauf('fremd', 900, { profil: 'quatsch' })
+  assert.deepEqual([fremd.status, fremd.aufrufe.length], [1, 0], 'unbekanntes Profil: Exit 1, kein Lauf')
+  assert.match(fremd.stderr, /unbekanntes Profil „quatsch“/, 'und benannt')
+  // Ratsche im PR-Lauf: main ohne die Reiter, PR mit ihnen: grün.
+  const ohneReiter = GRENZEN_TEXT.replace('...mitTitelseite(BASIS_18_11), ...BASIS_REITER }', '...mitTitelseite(BASIS_18_11) }')
+  assert.notEqual(ohneReiter, GRENZEN_TEXT, 'Attrappe: Reiter stehen in der Grenzdatei')
+  const neueSeiten = lauf('neue-seiten', 900, { wurzel: ratschenRepo('neue-seiten', ohneReiter, GRENZEN_TEXT), pr: true })
+  assert.equal(neueSeiten.status, 0, `neue Seiten gegenüber main: grün\n${neueSeiten.stdout}${neueSeiten.stderr}`)
+
   const rot = lauf('rot', 30000)
   assert.equal(rot.status, 1, 'LCP über der Grenze: Exit 1')
   assert.match(rot.stdout, /✖ Kalender: lcp 30000 > 2500/, 'Verstoß benannt')
@@ -190,6 +208,10 @@ try {
   const mitBau = lauf('mit-bau', 900, { dist: distOhne })
   assert.equal(mitBau.status, 0, `Seitenbau da: Messung läuft\n${mitBau.stdout}${mitBau.stderr}`)
   assert.equal(mitBau.aufrufe.length, 2 * Object.keys(SEITEN).length, 'alle Seiten gemessen')
+  // A33: `live` verlangt auch die Reiter-Seiten im Build.
+  const liveOhne = lauf('live-ohne-bau', 900, { dist: distOhne, profil: 'live' })
+  assert.deepEqual([liveOhne.status, liveOhne.aufrufe.length], [1, 0], 'Reiter-Seiten fehlen im Build: Exit 1 vor der Messung')
+  assert.match(liveOhne.stderr, /Seitenbau fehlt: Saison: .*saison[\\/]index\.html fehlt; Entdecken: /, 'Meldung nennt die fehlenden Reiter')
 
   // Zeitleiste (N-844): nur mit `--zeitleiste`; Fall A mit Kette, Fall B nur Teilzeiten (Baum fehlt), Fall ohne Audits (Negativfall); das Urteil bleibt (Exit 0).
   const zA = lauf('zeit-a', 900, { zeit: 'A', zeitleiste: true })
@@ -213,4 +235,4 @@ try {
 } finally {
   rmSync(ordner, { recursive: true, force: true })
 }
-console.log('lighthouse-messen: 55 Zusicherungen ✓')
+console.log('lighthouse-messen: 70 Zusicherungen ✓')

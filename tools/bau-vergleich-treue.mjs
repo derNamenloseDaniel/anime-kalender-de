@@ -1,7 +1,7 @@
 /**
  * Wie treu baut der Ersatz-Cache den ausgelieferten Bestand nach? Für `bau-vergleich.mjs`: Weichen die Anbieter-Wege eines Titels
  * schon im Basisbau von `public/data/titles.json` der Basis ab, läuft der Bau dort anders als in der Kette (der echte AniList-Verweis
- * fehlt, weil der Bau ihn ersetzt hat). Eine Änderung an diesen Titeln kann der Vergleich übersehen (PR 7856: 104174), ein „gleich“
+ * fehlt, weil der Bau ihn ersetzt hat). Eine Änderung an diesen Titeln kann der Vergleich übersehen, ein „gleich“
  * sagt zu ihnen nichts. Untergrenze: Auch ein Titel mit gleichen Wegen kann im Cache andere Eingaben haben.
  */
 import { existsSync, readFileSync } from 'node:fs'

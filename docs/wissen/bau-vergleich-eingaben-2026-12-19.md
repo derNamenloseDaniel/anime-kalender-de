@@ -26,5 +26,5 @@ Anlass: PR 7856. Der erste PR-Datenbau nannte 15 Titel unerklärt, der Vergleich
 
 - **Regel** (`verweiseFuerErsatzCache`): Ein Stream, dessen Adresse `germanizeUrl` noch ändert, fehlt im Ersatz-Cache. `mapStreams` (`pipeline/bau/titel-hilfen.ts`) schreibt jeden AniList-Verweis durch diese Funktion.
 - **Gemessen** (Basis `03e0ad6a`, Titel mit anderen Wegen als der Bestand, nach Anbieter, Deutsch und Bereichen oder Adresse): vorher 138, danach 58; 80 Titel stimmen jetzt, keiner neu falsch. Die 14 Conan-Filme zeigen im Vergleich ihren Folgenbereich 1–1.
-- **Nicht herstellbar:** Verweise, die der Bau ersetzt hat. 104174 (Steins;Gate 0, OVA) brauchte den AniList-Verweis `/de/steinsgate-0`; im Bestand steht nur die Folgenseite.
+- **Nicht herstellbar:** Verweise, die der Bau ersetzt hat. 104174 (Steins;Gate 0, OVA) brauchte den AniList-Verweis `/de/steinsgate-0`; im Bestand steht nur die Folgenseite. Der Basisbau trifft den Bestand dort trotzdem, der Titel steht also auch nicht in der Zeile unten: Dieser eine der 15 bleibt unsichtbar.
 - **Zeile „nicht mitgemessen: N Titel, …“** (`tools/bau-vergleich-treue.mjs`): nennt die Titel, deren Wege schon der Basisbau anders schreibt als `public/data/titles.json` der Basis. Steht ein Titel der eigenen Änderung darunter, ist der Vergleich dort kein Beleg. Die Zahl ist eine Untergrenze.

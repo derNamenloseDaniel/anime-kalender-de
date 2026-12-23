@@ -25,3 +25,4 @@ Teile von `docs/wissen/betrieb.md` in der Reihenfolge der Quelle (ungefähr alt 
 - [Vorprüfung fängt die häufigsten Prüfer-Auflagen vor dem Push (22.12.2026)](vorpruefung-haeufigste-auflagen-22-12-2026.md)
 - [Bauer-Worktrees sofort nach dem Schlussbericht räumen (20.12.2026)](bauer-worktrees-sofort-raeumen-20-12-2026.md)
 - [`check:logic` auf die Hälfte: was je Lauf statt je Prozess entsteht (22.12.2026)](check-logic-tempo-22-12-2026.md)
+- [Vorprüfung ruft die Wächter der Kette, die am Diff nicht auffallen (23.12.2026)](vorpruefung-waechter-vor-dem-push-23-12-2026.md)

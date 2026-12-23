@@ -68,7 +68,7 @@ const favorites = new Set([900301, 900302])
     return geplant.length
   }
   function Abgleich() {
-    useFavoritenAbgleich(favorites)
+    useFavoritenAbgleich(favorites) // uhr-echt: Der Takt misst nur Abstände zwischen zwei Abgleichen, kein Kalendertag im Ergebnis
     return null
   }
   const weg = await zeige(h(Abgleich))

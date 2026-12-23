@@ -1,4 +1,5 @@
-import { istBelegtAbgeschlossen, deutschBegonnen, fertigAntwort, gesamtGeschaetzt, ohneWiederholungen } from './antwort-regeln.ts'
+import { istBelegtAbgeschlossen, deutschBegonnen, fertigAntwort, gesamtGeschaetzt } from './antwort-regeln.ts'
+import { ohneWiederholungen } from './antwort-wiederholung.ts'
 import { expandEvents, istErschienen, istAusgeblieben } from '@shared/logic.ts'
 import { istFaellig } from '@shared/ausbleiben-plan.ts'
 import { bandAngaben } from './antwort-vorstart.ts'

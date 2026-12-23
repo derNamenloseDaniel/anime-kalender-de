@@ -11,6 +11,7 @@ import { erstmalsTrotzGeschichte } from '../tools/daten-detektiv/regeln-seite-ge
 import { felderAenderungen } from './lib/news-felder-fest.ts'
 import { uebersetzeDatei } from './lib/ausgabe-kennung.ts'
 import { mitGeschichte, type Zeile } from '../web/src/components/detail/neuigkeiten-regeln.ts'
+import { ungefaehrText } from '../web/src/components/detail/geschichte-zeile.tsx'
 import { NeuigkeitenKarte } from '../web/src/components/detail/neuigkeiten.tsx'
 import { artLabel, newsSatz } from '../web/src/lib/news-text.ts'
 import type { Dataset } from '../web/src/lib/data.ts'
@@ -53,6 +54,11 @@ for (const art of ['lief', 'rueckkehr']) {
 }
 for (const zitat of ['auf Deutsch', 'DRAMAtical Murder (Dub)', 'mit Synchro', 'deutsche Vertonung']) pruefe(`Ton genannt: ${zitat}`, fehlerAm(roh('lief', { zitat })).length === 0)
 pruefe('abgang braucht kein Ton-Wort', fehlerAm(roh('abgang', { zitat: 'wird entfernt' })).length === 0)
+const ungefaehr = { zitat: 'noch 30 Tage mit deutscher Vertonung', etwa: true }
+pruefe('etwa am Abgang ist in Ordnung', fehlerAm(roh('abgang', ungefaehr)).length === 0)
+pruefe('etwa nur am Abgang', fehlerAm(roh('lief', ungefaehr)).some((f) => f.startsWith('etwa nur')))
+pruefe('etwa nicht zusammen mit spaetestens', fehlerAm(roh('abgang', { ...ungefaehr, spaetestens: true })).length === 1)
+pruefe('etwa sagt „auf Deutsch“: Zitat muss den Ton nennen', fehlerAm(roh('abgang', { etwa: true, zitat: 'noch 30 Tage' })).length === 1)
 
 const YAML = `- anilistId: 7
   eintraege:
@@ -75,6 +81,8 @@ try {
 }
 pruefe('ein Eintrag ohne sources bricht ab', wirft)
 pruefe('Kennung wird in die Ausgabe-Kennung übersetzt', Object.keys(uebersetzeDatei('geschichte.json', { 7: [] }, (id) => id + 1000) as object).join() === '1007')
+const ausYaml = leseGeschichten(`- anilistId: 7\n  eintraege:\n    - { art: abgang, am: '2026-03-03', etwa: true, platform: primevideo, sources: ['${URL_A}'], zitat: auf Deutsch, veroeffentlichtAm: '2026-02-01' }\n`)[7]!
+pruefe('etwa kommt in der Ausgabe an', ausYaml[0]!.etwa === true && liste.every((g) => g.etwa === undefined))
 
 console.log('\nMeldungen: „erstmals“ und „Nach N Jahren“ entfallen')
 const meldung = (m: Partial<NewsMeldung>): NewsMeldung => ({ art: 'angekuendigt', platform: 'primevideo', datum: '2026-12-21', ...m })
@@ -126,8 +134,13 @@ pruefe('ohne Disc in der Geschichte bleibt die Erstausgabe', html(liste.filter((
 const abgang: GeschichteEintrag = { art: 'abgang', am: '2026-09-20', platform: 'netflix', beleg: { url: URL_A, name: 'anime2you.de' } }
 pruefe('Abgang mit Tag', html([abgang]).includes('Laut anime2you.de nicht mehr bei Netflix'))
 pruefe('Abgang ohne genauen Tag', html([{ ...abgang, spaetestens: true }]).includes('Seit spätestens 20.09.2026 nicht mehr bei Netflix'))
-const fuenf = html([...liste, { ...abgang, am: '2020-01-01' }])
-pruefe('der fünfte steht hinter „mehr“', !fuenf.includes('nicht mehr bei Netflix') && fuenf.includes('Alle 5 Meldungen'))
+const sechs = html([...liste, { ...abgang, am: '2021-01-01' }, { ...abgang, am: '2020-01-01', platform: 'disneyplus' }])
+pruefe('fünf stehen offen, der sechste hinter „mehr“', sechs.includes('nicht mehr bei Netflix') && !sechs.includes('nicht mehr bei Disney+') && sechs.includes('Alle 6 Meldungen'))
+const frist: GeschichteEintrag = { art: 'abgang', am: '2026-03-03', etwa: true, platform: 'primevideo', beleg: { url: URL_A, name: 'anime2you.de' } }
+pruefe('ungefährer Abgang: kein genauer Tag, Prime ohne Aufpreis', html([frist]).includes('Laut anime2you.de bis etwa Anfang März 2026 in Prime enthalten, auf Deutsch') && html([frist]).includes('≈ 03.2026') && !html([frist]).includes('03.03.2026'))
+pruefe('ungefährer Abgang im Kanal nennt den Kanal', html([{ ...frist, kanal: 'Aniverse' }]).includes('bei Prime Video (Aniverse), auf Deutsch'))
+pruefe('ungefährer Abgang bei anderem Anbieter', html([{ ...frist, platform: 'netflix' }]).includes('bis etwa Anfang März 2026 bei Netflix, auf Deutsch'))
+pruefe('Anfang, Mitte, Ende', ['2026-03-10', '2026-03-11', '2026-03-20', '2026-03-21'].map(ungefaehrText).join() === 'Anfang März 2026,Mitte März 2026,Mitte März 2026,Ende März 2026')
 
 console.log('\nSeiten-Detektiv DD-56')
 const bestandVon = (m: NewsMeldung, g = geschichten) => ({ titles: [{ id: 7, slug: 't-7', titleDe: 'Sieben' }], news: [eintrag(m)], geschichten: g }) as never

@@ -19,6 +19,8 @@ export interface GeschichteEintrag {
   /** Ereignistag (bei `spaetestens` der Tag, an dem wir es bemerkt haben). */
   am: string
   spaetestens?: true
+  /** Bei `abgang`: die Quelle nennt nur eine Frist; `am` ist gerechnet und wird nur ungefähr gezeigt. */
+  etwa?: true
   platform?: PlatformId
   kanal?: string
   /** Bei `disc`: das Medium („Blu-ray“). */

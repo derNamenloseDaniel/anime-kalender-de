@@ -16,9 +16,9 @@ import { GlockeZeichen, PanelKarte } from './panel-karte.tsx'
 import { ErstausgabeZeile } from './erstausgabe-zeile.tsx'
 import { erstausgabeNeuigkeitTitel } from './antwort-regeln.ts'
 
-/** Wie viele Meldungen ohne Aufklappen zu sehen sind; mit belegter Geschichte vier (Start, Disc, Rückkehr, Messung gehören zusammen). */
+/** Wie viele Meldungen ohne Aufklappen zu sehen sind; mit belegter Geschichte fünf (Start, Disc, Abgang, Rückkehr, Messung gehören zusammen). */
 const SICHTBAR = 3
-const SICHTBAR_MIT_GESCHICHTE = 4
+const SICHTBAR_MIT_GESCHICHTE = 5
 
 const KNOPF = 'mt-2 min-h-11 cursor-pointer rounded-full border border-ak-rand bg-ak-flaeche-2 px-4 text-t3 font-bold text-ak-text transition hover:border-ak-leise'
 const ZEITLEISTE = 'relative flex flex-col gap-3.5 pl-4 before:absolute before:bottom-1 before:left-[3px] before:top-1.5 before:w-px before:bg-ak-rand'

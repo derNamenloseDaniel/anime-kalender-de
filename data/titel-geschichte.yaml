@@ -3,6 +3,7 @@
 # art: lief | abgang | rueckkehr | disc | messung. `am` = Ereignistag. `spaetestens: true`: nur der Tag bekannt, an dem wir es bemerkt haben.
 # Magazin-Arten (lief, abgang, rueckkehr) brauchen `zitat` (wörtlich) und `veroeffentlichtAm`; `messung` braucht `gemessenAm` und `ton`.
 # Bei `lief` und `rueckkehr` muss das Zitat den Ton nennen (Deutsch, Dub, Synchro).
+# `etwa: true` (nur abgang): die Quelle nennt nur eine Frist, `am` ist gerechnet; angezeigt wird nur der Monat, und das Zitat muss den Ton nennen.
 # `widerlegt` (nur messung): Ereignistag des Eintrags, unter dem die Messung steht.
 - anilistId: 20677
   titel: DRAMAtical Murder
@@ -18,6 +19,13 @@
       am: '2023-05-19'
       ausgabe: Blu-ray
       sources: ['https://www.anisearch.de/article/138041,dramatical-murder-gesamtausgabe-premium-collection-blu-ray']
+    - art: abgang
+      am: '2026-03-03'
+      etwa: true
+      platform: primevideo
+      sources: ['https://www.anime2you.de/news/976998/prime-video-entfernt-konosuba-film-und-mehr/']
+      veroeffentlichtAm: '2026-02-01'
+      zitat: '»DRAMAtical Murder« wird nur noch maximal 30 Tage ohne Mehrkosten mit deutscher und japanischer Vertonung bei Prime Video angeboten.'
     - art: rueckkehr
       am: '2026-12-21'
       platform: primevideo

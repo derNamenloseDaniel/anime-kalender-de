@@ -32,8 +32,9 @@ export function fehlerAm(e: Roh): string[] {
   if (art !== 'disc' && !e.platform) fehler.push('platform fehlt')
   if (art === 'disc' && !e.ausgabe) fehler.push('ausgabe fehlt')
   if (MAGAZIN.has(art) && (!e.zitat || !tag(e.veroeffentlichtAm))) fehler.push('zitat oder veroeffentlichtAm fehlt')
-  if (MIT_TON.has(art) && e.zitat && !TON_WORT.test(String(e.zitat))) fehler.push('zitat nennt den Ton nicht (Deutsch, Dub, Synchro)')
+  if ((MIT_TON.has(art) || e.etwa) && e.zitat && !TON_WORT.test(String(e.zitat))) fehler.push('zitat nennt den Ton nicht (Deutsch, Dub, Synchro)')
   if (art === 'messung' && (!e.ton || !tag(e.gemessenAm))) fehler.push('ton oder gemessenAm fehlt')
+  if (e.etwa && (art !== 'abgang' || e.spaetestens)) fehler.push('etwa nur an abgang ohne spaetestens')
   if (e.widerlegt !== undefined && (art !== 'messung' || !tag(e.widerlegt))) fehler.push('widerlegt nur an messung, mit Tag')
   return fehler
 }
@@ -45,6 +46,7 @@ function alsEintrag(e: Roh): GeschichteEintrag {
     art: e.art as GeschichteArt,
     am: e.am as string,
     ...(e.spaetestens ? { spaetestens: true as const } : {}),
+    ...(e.etwa ? { etwa: true as const } : {}),
     ...feld('platform'),
     ...feld('kanal'),
     ...feld('ausgabe'),

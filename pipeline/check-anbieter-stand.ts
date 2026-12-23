@@ -7,8 +7,8 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { EMPTY_FILTERS, releaseMatches } from '../web/src/lib/filters.ts'
-import { anbieterStand, entferneWiderlegte, kennzeichneGemeldet, type StandBeleg } from '../shared/anbieter-stand.ts'
-import { eventDescription, eventSummary } from '../shared/ics.ts'
+import { anbieterStand, entferneWiderlegte, kennzeichneGemeldet, magazineVon, type StandBeleg } from '../shared/anbieter-stand.ts'
+import { eventDescription, eventSummary, gemeldetHinweis, gemeldetMarke } from '../shared/ics.ts'
 import { badge } from '../worker/src/mail-abschnitte.ts'
 import { expandEvents } from '../shared/logic.ts'
 import type { Release, ReleaseEvent, StreamLink, Title } from '../shared/types.ts'
@@ -84,6 +84,10 @@ assert.equal(anbieterStand(release(), [], [{ ...weg({ platform: 'primevideo', he
 /* Disc, TV und Kino haben keinen Anbieterstand, ebenso Termine ohne Magazin. */
 for (const platform of ['disc', 'tv', 'kino'] as const) assert.equal(anbieterStand(release({ platform }), []), undefined)
 assert.equal(anbieterStand(release({ sources: ['https://www.crunchyroll.com/x'] }), []), undefined)
+
+assert.deepEqual(magazineVon([A2Y, A2Y, 'https://www.anisearch.de/article/1', 'https://www.netflix.com/x']), ['Anime2You', 'aniSearch'])
+assert.equal(gemeldetMarke('Anime2You'), 'laut Anime2You')
+assert.equal(gemeldetHinweis('Anime2You'), 'Laut Anime2You, vom Anbieter noch nicht bestätigt.')
 
 /* Widerlegt heißt: kein Termin — und derselbe Artikel legt ihn beim nächsten Lauf nicht wieder an. */
 for (let lauf = 0; lauf < 2; lauf++) {

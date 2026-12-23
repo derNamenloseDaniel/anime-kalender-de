@@ -52,5 +52,6 @@ export function abschnitt(lauf, alterBody) {
     ...(gruppen.length > JE_ISSUE ? [`- … und ${gruppen.length - JE_ISSUE} weitere Arten`] : []),
     marke(unvollstaendig && alt ? new Set([...alt, ...jetzt]) : jetzt),
   ].join('\n')
-  return { text, offen: gruppen.length > 0 }
+  /* Unvollständig ohne Funde heißt nicht „alles behoben“: Der alte Stand hält das Issue offen. */
+  return { text, offen: gruppen.length > 0 || (unvollstaendig && Boolean(alt?.size)) }
 }

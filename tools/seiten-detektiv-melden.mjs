@@ -82,16 +82,16 @@ export function issueAbgleichen(ergebnis, { gh = ghApi, repo = process.env.GITHU
   return offen ? `Issue ${vorhanden.number} aktualisiert` : `Issue ${vorhanden.number} geschlossen`
 }
 
-export function main(args, jetzt = new Date()) {
+export function main(args, jetzt = new Date(), { gh, repo } = {}) {
   const [art, ergebnisPfad, ziel] = args
   if (!['melden', 'issue'].includes(art) || !ergebnisPfad || (art === 'melden' && !ziel)) {
-    console.log('Aufruf: node tools/seiten-detektiv-melden.mjs melden <ergebnis.json> <meldungen.jsonl> | issue <ergebnis.json>')
+    console.log('Aufruf: node tools/seiten-detektiv-melden.mjs melden <ergebnis.json> <meldungen.jsonl> | issue <ergebnis.json> [<bedienung.json>]')
     return 2
   }
   const ergebnis = JSON.parse(readFileSync(ergebnisPfad, 'utf8'))
   if (art === 'issue') {
     const bedienung = ziel && existsSync(ziel) ? JSON.parse(readFileSync(ziel, 'utf8')) : undefined
-    console.log(issueAbgleichen(ergebnis, { lauf: process.env.LAUF_ADRESSE ?? '', bedienung }))
+    console.log(issueAbgleichen(ergebnis, { lauf: process.env.LAUF_ADRESSE ?? '', bedienung, ...(gh && { gh, repo }) }))
     return 0
   }
   const bisher = existsSync(ziel) ? readFileSync(ziel, 'utf8') : ''

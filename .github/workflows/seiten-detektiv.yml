@@ -60,6 +60,9 @@ jobs:
   # Zusammenfassung und im Sammel-Issue (gebündelt, mit „neu seit dem letzten Lauf“); rot wird er nur, wenn nichts geprüft werden konnte (Exit 2) oder das Werkzeug abstürzt.
   bedienung:
     name: Seite bedienen
+    # Liest nur; das Issue schreibt der Job „detektiv“.
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

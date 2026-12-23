@@ -186,6 +186,11 @@ export function bericht(ergebnis) {
   return funde.map((f) => `${f.art}: ${f.text} — ${[...f.wo].slice(0, 4).join(', ')}${f.wo.size > 4 ? ` +${f.wo.size - 4}` : ''}`)
 }
 
+/** Die Ergebnisdatei (`--json`), wie `seiten-bedienung/issue.mjs` sie liest: `offen` nennt Ansichten mit nicht mehr betätigten Elementen. */
+export function ergebnisDatei(ergebnis, { titel, ausgelassen, offen, sekunden }) {
+  return { funde: [...ergebnis.funde.values()].map((f) => ({ ...f, wo: [...f.wo] })), zaehler: Object.fromEntries(ergebnis.zaehler), titel, ausgelassen, offen, sekunden }
+}
+
 async function main() {
   const start = Date.now()
   const dist = path.resolve(argument('--dist', 'dist'))
@@ -206,7 +211,7 @@ async function main() {
   console.log(zeilen.join('\n'))
   if (ausgelassen || umfeld.offen.length) console.log(`Zeit aus: ${ausgelassen} Aufträge nicht begonnen; offen: ${umfeld.offen.join('; ') || '–'}`)
   const json = argument('--json', '')
-  if (json) writeFileSync(json, JSON.stringify({ funde: [...ergebnis.funde.values()].map((f) => ({ ...f, wo: [...f.wo] })), zaehler: Object.fromEntries(ergebnis.zaehler), titel, ausgelassen, offen: umfeld.offen, sekunden: Math.round((Date.now() - start) / 1000) }, null, 1))
+  if (json) writeFileSync(json, JSON.stringify(ergebnisDatei(ergebnis, { titel, ausgelassen, offen: umfeld.offen, sekunden: Math.round((Date.now() - start) / 1000) }), null, 1))
   console.error(`${zeilen.length} Verstöße, ${titel.length} Titel, ${Math.round((Date.now() - start) / 1000)} s`)
   if (!ergebnis.zaehler.size) process.exit(2)
   process.exit(zeilen.length || ausgelassen ? 1 : 0)

@@ -219,6 +219,11 @@ try {
   const geblockt = [titel(960070, 'Steins Film', [weg('https://www.crunchyroll.com/de/watch/BLOCK1')]), titel(960071, 'Grancrest', [])]
   erwarte('Bau liest data/crunchyroll-dub.json: fremder Block, kein Urteil', [uebernehmeSpaeteBefunde(geblockt), geblockt[0]!.streams[0]!.dub], [0, undefined])
 
+  /* Ohne die Datei gibt es keine Blöcke; der Bau läuft weiter. */
+  rmSync(join(kulisse, 'data', 'crunchyroll-dub.json'))
+  const ohneBloecke = [titel(960072, 'Steins Film', [weg('https://www.crunchyroll.com/de/watch/BLOCK1')])]
+  erwarte('ohne data/crunchyroll-dub.json: Name des Werks genügt', [uebernehmeSpaeteBefunde(ohneBloecke), ohneBloecke[0]!.streams[0]!.dub], [1, true])
+
   /* Verdrahtung: unbedingt, mit allen Titeln, nach dem späten Urteil und vor dem Kanal-Erbe. */
   const aufrufe = unbedingteAufrufe(readFileSync(new URL('./bau/13-schreiben.ts', import.meta.url), 'utf8'), 'schreibeDatensatz')
   const stelle = (name: string) => aufrufe.find((a) => a.name === name)?.stelle ?? -1

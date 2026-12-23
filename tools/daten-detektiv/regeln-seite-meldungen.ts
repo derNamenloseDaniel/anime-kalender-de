@@ -10,6 +10,7 @@ import { VerpasstKarte } from '../../web/src/components/verpasst/VerpasstKarte.t
 import type { Dataset } from '../../web/src/lib/data.ts'
 import { translate } from '../../web/src/lib/i18n.tsx'
 import { ordneVerpasst, type VerpasstEintrag } from '../../web/src/lib/verpasst.ts'
+import { merkbareTermine } from '../../shared/logic.ts'
 import { primeUebersicht } from '../../shared/prime-uebersicht.ts'
 import type { StreamLink, Title } from '../../shared/types.ts'
 import { titelName } from './laden.ts'
@@ -22,10 +23,10 @@ import { sichtVon } from './seite-sicht.ts'
 const fund = (t: Title, schluessel: string, text: string): Treffer => ({ schluessel, text: `${titelName(t)}${text}`, ort: `/t/${t.slug}/` })
 const nichts = (): void => undefined
 
-/** Eine Karte aus „Verpasst?“ als HTML. */
+/** Eine Karte aus „Verpasst?“ als HTML; die Regel nimmt sie als Parameter, damit der Test den alten Fehler einspielen kann. */
 export type KartenHtml = (e: VerpasstEintrag, t: Title) => string
 
-const karteVon = (b: Bestand): KartenHtml => {
+export const karteVon = (b: Bestand): KartenHtml => {
   const data = { titleById: new Map(b.titles.map((t) => [t.id, t])) } as Dataset
   return (e) => renderToStaticMarkup(h(VerpasstKarte, { e, data, jahr: b.heute.slice(0, 4), oeffne: nichts, gesehen: nichts }))
 }
@@ -110,8 +111,8 @@ export function kalenderknopfOhneTermin(b: Bestand, kasten: KastenSicht = kasten
       if (!wege.length) continue
       geprueft++
       if (wege.some((w) => termineDesWegs(w, offen).length)) continue
-      const anderswo = offen.map((r) => `${r.schedule.firstEpisodeDate} (${r.slug})`).join(', ')
-      treffer.push(fund(t, `${t.id}|${gruppe}|${wege[0]!.url}`, `: Kalenderknopf an ${a.name} (${zielText(o)}), dort steht nichts aus; Termin des Titels: ${anderswo}`))
+      const anderswo = offen.map((r) => `${merkbareTermine(r, b.heute)[0]!.date} (${r.slug})`).join(', ')
+      treffer.push(fund(t, `${t.id}|${gruppe}|${wege[0]!.url}`, `: Kalenderknopf an ${a.name} (${zielText(o)}), dort steht nichts aus; nächster Termin des Titels: ${anderswo}`))
     }
   }
   return regel('DD-46', 'Kalenderknopf an einem Weg ohne künftigen Termin', 'Besucher trägt sich einen Termin ein, an dem dort nichts erscheint', geprueft, treffer)

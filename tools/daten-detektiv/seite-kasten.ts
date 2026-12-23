@@ -78,10 +78,10 @@ function angabeVon(html: string): Angabe {
 /** Liest die Bereiche aus dem HTML; der Kasten endet mit `</section>`, dahinter stehen Folgenliste und Ankündigung. */
 export function bereicheVon(html: string): Bereich[] {
   const [kasten] = html.split('</section>')
-  return kasten!.split('data-bereich="').slice(1).map((teil) => {
-    const ende = teil.indexOf('"')
-    return { gruppe: teil.slice(0, ende) as Bereich['gruppe'], angaben: teil.slice(ende).split('style="z-index:').slice(1).map(angabeVon) }
-  })
+  return kasten!.split('data-bereich="').slice(1).map((teil) => ({
+    gruppe: teil.slice(0, teil.indexOf('"')) as Bereich['gruppe'],
+    angaben: teil.split('style="z-index:').slice(1).map(angabeVon),
+  }))
 }
 
 const KAESTEN = new WeakMap<SeitenBestand, KastenSicht>()

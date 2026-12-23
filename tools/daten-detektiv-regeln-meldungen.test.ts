@@ -11,7 +11,7 @@ import { berlinToUtc } from '../shared/time.ts'
 import type { Release, StreamLink, Title, WatchLink } from '../shared/types.ts'
 import { VerpasstMarke } from '../web/src/components/verpasst/VerpasstMarke.tsx'
 import type { Regel } from './daten-detektiv/regel.ts'
-import { anbieterMehrfach, bezugAufKarte, kalenderknopfOhneTermin, verpasstGegenPanel } from './daten-detektiv/regeln-seite-meldungen.ts'
+import { anbieterMehrfach, bezugAufKarte, kalenderknopfOhneTermin, karteVon, verpasstGegenPanel } from './daten-detektiv/regeln-seite-meldungen.ts'
 import type { SeitenBestand as Bestand } from './daten-detektiv/seite-hilfen.ts'
 import { bereicheVon, hoechstensAngaben, kastenHtmlVon, kastenVon, type Bereich, type KastenSicht } from './daten-detektiv/seite-kasten.ts'
 import { sichtVon } from './daten-detektiv/seite-sicht.ts'
@@ -19,7 +19,8 @@ import { regelnSeite } from './daten-detektiv/seiten-liste.ts'
 import { festeUhr } from './feste-uhr.ts'
 
 const HEUTE = '2026-12-22'
-festeUhr('2026-12-22T11:00:00Z')
+/* Die Uhr des Rechners geht elf Stunden vor (23:00 in Berlin): Gerechnet wird mit der Uhrzeit des Bestands (12:00). */
+festeUhr('2026-12-22T22:00:00Z')
 const keys = (r: Regel): string[] => r.treffer.map((t) => t.schluessel)
 
 const seite = (asin: string): string => `https://www.amazon.de/gp/video/detail/${asin}`
@@ -30,7 +31,7 @@ const bezug = (name: string, url: string, extra: Partial<WatchLink> = {}): Watch
 const titel = (id: number, extra: Partial<Title> = {}): Title =>
   ({ id, slug: `t${id}`, titleDe: `Name ${id}`, format: 'TV', jpYear: 2015, jpEnd: '2015-12-20', episodes: 12, dubConfidence: 'high', genres: [], keywords: [], streams: [], ...extra }) as unknown as Title
 const release = (slug: string, titleId: number, tag: string, extra: Partial<Release> = {}): Release =>
-  ({ slug, titleId, name: `Name ${titleId}`, platform: 'primevideo', releaseType: 'batch', schedule: { firstEpisodeDate: tag, episodeCount: 12 }, year: Number(tag.slice(0, 4)), sources: ['https://www.anime2you.de/x/'], ...extra }) as Release
+  ({ slug, titleId, name: `Termin ${titleId}`, platform: 'primevideo', releaseType: 'batch', schedule: { firstEpisodeDate: tag, episodeCount: 12 }, year: Number(tag.slice(0, 4)), sources: ['https://www.anime2you.de/x/'], ...extra }) as Release
 /** Wochenserie ab `tag`, 17:00. */
 const woche = (slug: string, titleId: number, tag: string, episodeCount: number, extra: Partial<Release> = {}): Release =>
   release(slug, titleId, tag, { platform: 'crunchyroll', releaseType: 'weekly', schedule: { firstEpisodeDate: tag, time: '17:00', episodeCount }, ...extra })
@@ -66,6 +67,11 @@ const BERSERK_TERMINE = [aniverse('berserk-1', 900001, '2026-10-01', 1, 13), ani
   assert.ok(html.includes('Fg. 1–13') && !html.includes('25 Fg.'), 'gerendert wird der Titel, wie das Panel ihn bekommt (Folgen um die Termine ergänzt)')
   assert.deepEqual(bereicheVon(`${html}<div data-bereich="tv"><div style="z-index:1">Dahinter</div></div>`), kasten(BERSERK), 'nach dem Kasten wird nichts gelesen')
   assert.deepEqual(bereicheVon('<section></section>'), [])
+  assert.equal(bereicheVon('<section><div data-bereich="abo"><div style="z-index:1"><b>A &amp;lt; B &quot;C&quot; D&#x27;s &lt;E&gt;</b></div></div></section>')[0]!.angaben[0]!.name, 'A &lt; B "C" D\'s <E>', 'Namen ohne HTML-Schreibweise')
+
+  /* Erste Folge heute um 17:00: Um 12:00 steht nur die Terminzeile da, die Wege kommen erst mit der Folge. */
+  const heuteErst = titel(900004, { jpYear: 2026, jpEnd: undefined, streams: [weg({ platform: 'crunchyroll', url: cr('HE') }), weg({ url: seite('B0HE'), zugang: 'kauf' })] })
+  assert.deepEqual(kastenVon(bestand([heuteErst], [woche('he', 900004, HEUTE, 12)]))(heuteErst).map((x) => x.gruppe), ['abo'], 'gerechnet wird mit der Uhrzeit des Bestands')
 }
 
 // ---- DD-44: „Verpasst?“ gegen Panel ----
@@ -80,7 +86,13 @@ const BERSERK_TERMINE = [aniverse('berserk-1', 900001, '2026-10-01', 1, 13), ani
   const komplett = titel(900013, { streams: [weg({ platform: 'crunchyroll', url: cr('KO') })] })
   const film = titel(900014, { format: 'MOVIE', episodes: 1, streams: [weg()] })
   const kuenftig = titel(900015, { jpYear: 2027, jpEnd: undefined, streams: [weg({ platform: 'crunchyroll', url: cr('KU') })] })
-  const b = bestand([blackClover, zweite, komplett, film, kuenftig], [
+  const laufend = (id: number, serie: string) => titel(id, { jpYear: 2026, jpEnd: undefined, streams: [weg({ platform: 'crunchyroll', url: cr(serie) })] })
+  const [frueh, spaet] = [laufend(900016, 'FR'), laufend(900017, 'SP')]
+  /* Seit Jahren im Stream, neu nur als Disc: Der Kasten nennt zwölf Folgen, die Karte keine Zahl. */
+  const nurDisc = titel(900018, { streams: [weg({ platform: 'crunchyroll', url: cr('DI') })] })
+  const b = bestand([blackClover, zweite, komplett, film, kuenftig, frueh, spaet, nurDisc], [
+    woche('fr', 900016, '2026-12-08', 12, { schedule: { firstEpisodeDate: '2026-12-08', time: '09:00', episodeCount: 12 } }), woche('sp', 900017, '2026-12-08', 12),
+    release('di', 900018, '2026-12-01', { platform: 'disc', releaseType: 'disc', schedule: { firstEpisodeDate: '2026-12-01' } }),
     woche('bc', 900011, '2026-11-08', 13), woche('zw', 900012, '2026-12-06', 24), woche('ko', 900013, '2026-09-06', 12),
     release('film', 900014, '2026-12-01', { releaseType: 'movie', schedule: { firstEpisodeDate: '2026-12-01' } }), woche('ku', 900015, '2027-01-10', 12),
   ])
@@ -89,11 +101,17 @@ const BERSERK_TERMINE = [aniverse('berserk-1', 900001, '2026-10-01', 1, 13), ani
   const r = verpasstGegenPanel(b)
   assert.equal(r.id, 'DD-44')
   assert.deepEqual(r.treffer, [], 'nach PR 7802 zählen Karte und Panel gleich')
-  assert.equal(r.geprueft, 3, 'Nenner: Karten mit Zahl; Film und Titel ohne erschienene Folge nicht')
+  assert.equal(r.geprueft, 5, 'Nenner: Karten mit Zahl; Film, Titel ohne erschienene Folge und Titel mit bloßem Disc-Termin nicht')
+  assert.deepEqual([r.name, r.folge], ['„Verpasst?“ zählt gegen eine andere Zahl als das Panel', 'Favorit sieht einen falschen Rückstand'])
+  /* Folge von heute: um 12:00 ist die von 09:00 da, die von 17:00 nicht; Karte und Panel sehen das gleich. */
+  assert.deepEqual([frueh, spaet].map((t) => { const a = sichtVon(b).antwortVon(t); return a?.art === 'laeuft' && a.raus }), [3, 2], 'Fixture: 3 und 2 Folgen erschienen')
+  const eintrag = { titelId: 900011, bereich: 'mehrmals', folgen: [6, 7], anzahl: 2, tage: b.events.filter((e) => e.titleId === 900011).slice(5, 7), wo: ['Crunchyroll'], allesGesehen: 7, angefangen: true } as const
+  const karte = karteVon(b)({ ...eintrag, folgen: [6, 7], tage: [...eintrag.tage], wo: [...eintrag.wo] }, blackClover)
+  assert.ok(karte.includes('>Name 900011<') && karte.includes('>Folgen 6–7 · seit 13.12.<') && karte.includes('>von 7 erschienenen<'), `die echte Karte mit Name, Spanne und Bezug, im laufenden Jahr ohne Jahreszahl: ${karte}`)
 
   /* Stand vor PR 7802: Bezug ist die geplante Folgenzahl. */
   const alt = verpasstGegenPanel(b, (e, t) => renderToStaticMarkup(h(VerpasstMarke, { anzahl: e.anzahl ?? 1, gesamt: t.episodes, erschienen: t.episodes! })))
-  assert.deepEqual(keys(alt).sort(), ['900011', '900012'], 'laufende Staffeln; die komplett erschienene zählt auch alt richtig')
+  assert.deepEqual(keys(alt).sort(), ['900011', '900012', '900016', '900017'], 'laufende Staffeln; die komplett erschienene zählt auch alt richtig')
   assert.equal(alt.treffer.find((t) => t.schluessel === '900011')!.text, 'Name 900011 (2026, 13 Fg.): Karte in „Verpasst?“ zählt „von 13“, das Panel nennt 7 Folgen')
   assert.equal(alt.treffer[0]!.ort, `/t/t${keys(alt)[0]}/`)
 
@@ -108,9 +126,10 @@ const BERSERK_TERMINE = [aniverse('berserk-1', 900001, '2026-10-01', 1, 13), ani
   const zweimal = titel(900021, { streams: [weg({ dubRanges: teil(1, 6) }), weg({ url: seite('B0ABO2'), dubRanges: teil(7, 12) }), weg({ platform: 'netflix', url: 'https://www.netflix.com/title/1' })] })
   const einWeg = titel(900022, { streams: [weg()] })
   const aboUndKauf = titel(900023, { streams: [weg(), weg({ url: seite('B0KAUF'), zugang: 'kauf' })] })
-  const b = bestand([zweimal, BERSERK, einWeg, aboUndKauf], BERSERK_TERMINE)
+  const nurZwei = titel(900025, { streams: [weg({ dubRanges: teil(1, 6) }), weg({ url: seite('B0ABO2'), dubRanges: teil(7, 12) })] })
+  const b = bestand([zweimal, BERSERK, einWeg, aboUndKauf, nurZwei], BERSERK_TERMINE)
   const r = anbieterMehrfach(b)
-  assert.equal(r.id, 'DD-45')
+  assert.deepEqual([r.id, r.name, r.folge], ['DD-45', 'Derselbe Anbieter steht mehrfach in einem Bereich', 'Besucher vergleicht zwei gleich aussehende Pillen und sieht nicht, was sie unterscheidet'])
   assert.deepEqual(r.treffer, [], 'nach PR 7812 steht je Bereich eine Pille pro Anbieter')
   assert.equal(r.geprueft, 1, 'Nenner: Bereiche mit mindestens zwei Pillen (Prime und Netflix)')
 
@@ -121,11 +140,14 @@ const BERSERK_TERMINE = [aniverse('berserk-1', 900001, '2026-10-01', 1, 13), ani
     return echt(t).map((x) => ({ ...x, angaben: x.angaben.flatMap((a) => a.optionen.map((o) => ({ ...a, optionen: [o] }))) }))
   }
   const alt = anbieterMehrfach(b, jeWegEine)
-  assert.deepEqual(keys(alt), ['900021|abo|primevideo', '900001|abo|primevideo', '900001|kauf|primevideo'], 'Abo und Kauf je für sich; Netflix daneben und ein Anbieter einmal in jedem Bereich nicht')
+  assert.deepEqual(keys(alt), ['900021|abo|primevideo', '900001|abo|primevideo', '900001|kauf|primevideo', '900025|abo|primevideo'], 'Abo und Kauf je für sich; Netflix daneben und ein Anbieter einmal in jedem Bereich nicht')
   assert.match(alt.treffer[2]!.text, /: 2 Pillen desselben Anbieters unter „Kauf \/ Leihe“: „Prime Video“ \(www\.amazon\.de\/gp\/video\/detail\/B0KAUF1\?autoplay=0\) und „Prime Video“ \(www\.amazon\.de\/gp\/video\/detail\/B0KAUF2\?autoplay=0\)$/)
   assert.match(alt.treffer[0]!.text, /unter „Abo“/)
-  assert.equal(alt.geprueft, 3)
+  assert.equal(alt.geprueft, 4)
 
+  const lang = `https://www.example.org/${'x'.repeat(200)}`
+  const zweiLinks = { anbieter: 'A', name: 'A', optionen: [{ href: 'http://a.example/1', kalenderknopf: false }, { href: lang, kalenderknopf: false }] }
+  assert.match(anbieterMehrfach(bestand([zweimal]), () => [{ gruppe: 'abo', angaben: [zweiLinks, zweiLinks] }]).treffer[0]!.text, /„A“ \(a\.example\/1, www\.example\.org\/x{64}\) und/, 'Links getrennt, ohne Vorsatz, auf 80 Zeichen gekürzt')
   const pille = (name: string, anbieter = name) => ({ anbieter, name, optionen: [{ kalenderknopf: false }] })
   const mit = (...bereiche: Bereich[]) => anbieterMehrfach(bestand([zweimal]), () => bereiche)
   assert.deepEqual(keys(mit({ gruppe: 'kauf', angaben: [pille('freenet meinVOD', 'freenet'), pille('MagentaTV'), pille('freenet Video', 'freenet')] })), ['900021|kauf|freenet'], 'gleiches Zeichen genügt, auch bei anderem Namen und Abstand')
@@ -135,8 +157,9 @@ const BERSERK_TERMINE = [aniverse('berserk-1', 900001, '2026-10-01', 1, 13), ani
   /* Die Auswahl zählt jede Quelle einer Angabe. */
   const zaehle = (extra: Partial<Title>, releases: Release[] = []) => hoechstensAngaben(bestand([], releases), titel(900024, extra))
   assert.equal(zaehle({}), 0)
-  assert.equal(zaehle({ streams: [weg()], watchLinks: [bezug('X', 'https://x/'), bezug('Y', 'https://y/', { kind: 'buy' })], ausgabenOhneDe: [{ platform: 'primevideo', url: seite('B0OMU') }] as Title['ausgabenOhneDe'] }), 3, 'Weg, Bezugsweg, Ausgabe ohne Deutsch; ein Kaufartikel steht im Disc-Reiter')
-  assert.equal(zaehle({}, [release('a', 900024, '2026-12-24'), release('d', 900024, '2026-12-24', { platform: 'disc', releaseType: 'disc' })]), 1, 'Termin ja, Disc nein')
+  assert.equal(zaehle({ streams: undefined }), 0, 'Titel ohne Feld `streams`')
+  assert.equal(zaehle({ streams: [weg()], watchLinks: [bezug('X', 'https://x/'), bezug('Z', 'https://z/'), bezug('Y', 'https://y/', { kind: 'buy' })], ausgabenOhneDe: [{ platform: 'primevideo', url: seite('B0OMU') }] as Title['ausgabenOhneDe'] }), 4, 'Weg, Bezugsweg, Ausgabe ohne Deutsch; ein Kaufartikel steht im Disc-Reiter')
+  assert.equal(zaehle({}, [release('a', 900024, '2026-12-24'), release('a-2', 900024, '2026-12-31'), release('d', 900024, '2026-12-24', { platform: 'disc', releaseType: 'disc' })]), 2, 'Termine ja, Disc nein')
 }
 
 // ---- DD-46: Kalenderknopf an einem Weg ohne künftigen Termin ----
@@ -153,11 +176,11 @@ const BERSERK_TERMINE = [aniverse('berserk-1', 900001, '2026-10-01', 1, 13), ani
   const b = bestand([BERSERK, kaufSeite, kanalNeben, frei, offen, nurTermin, vorbei], [
     ...BERSERK_TERMINE,
     woche('ks', 900031, '2026-12-06', 12, { ...prime, kanal: 'Aniverse', platformUrl: seite('B0KS') }), woche('kan', 900032, '2026-12-06', 12, { ...prime, kanal: 'Aniverse' }),
-    woche('frei', 900033, '2026-12-06', 12, { platform: 'youtube' }), woche('offen', 900034, '2026-12-06', 12),
+    woche('kan-2', 900032, '2027-03-01', 12, { ...prime, kanal: 'Aniverse' }), woche('frei', 900033, '2026-12-06', 12, { platform: 'youtube' }), woche('offen', 900034, '2026-12-06', 12),
     woche('netflix', 900035, '2026-12-06', 12, { platform: 'netflix' }), release('vorbei', 900036, '2026-12-01'),
   ])
   const r = kalenderknopfOhneTermin(b)
-  assert.equal(r.id, 'DD-46')
+  assert.deepEqual([r.id, r.name, r.folge], ['DD-46', 'Kalenderknopf an einem Weg ohne künftigen Termin', 'Besucher trägt sich einen Termin ein, an dem dort nichts erscheint'])
   assert.deepEqual(r.treffer, [], 'nach PR 7812 steht der Knopf nur, wo etwas aussteht')
   assert.deepEqual(kastenVon(b)(kaufSeite).map((x) => [x.gruppe, x.angaben.flatMap((a) => a.optionen)]), [['abo', [{ href: `${seite('B0KS')}?autoplay=0`, kalenderknopf: true }]], ['kauf', [{ href: `${seite('B0KS')}?autoplay=0`, kalenderknopf: false }]]], 'Fixture: Terminzeile im Abo, Kauf-Weg daneben, gleiche Adresse')
   assert.equal(r.geprueft, 4, 'Nenner: Knöpfe an einem Weg (Berserk Teil 2, Kanal, kostenlos, Sprache offen); die Terminzeilen von Netflix und Aniverse haben keinen Weg')
@@ -170,7 +193,8 @@ const BERSERK_TERMINE = [aniverse('berserk-1', 900001, '2026-10-01', 1, 13), ani
   }
   const alt = kalenderknopfOhneTermin(b, ueberall)
   assert.deepEqual(keys(alt), [`900001|kauf|${seite('B0KAUF1')}`, `900001|kauf|${seite('B0KAUF2')}`, `900031|kauf|${seite('B0KS')}`, `900032|abo|${seite('B0OHNE')}`, `900035|abo|${seite('B0ALT')}`], 'beide Kauf-Wege von Berserk, der Kauf-Weg neben der Terminzeile, der Weg ohne Kanal neben dem Kanal, der Prime-Weg neben dem Netflix-Termin')
-  assert.match(alt.treffer[0]!.text, /: Kalenderknopf an Prime Video \(www\.amazon\.de\/gp\/video\/detail\/B0KAUF1\?autoplay=0\), dort steht nichts aus; Termin des Titels: 2026-12-24 \(berserk-2\)$/)
+  assert.match(alt.treffer[0]!.text, /: Kalenderknopf an Prime Video \(www\.amazon\.de\/gp\/video\/detail\/B0KAUF1\?autoplay=0\), dort steht nichts aus; nächster Termin des Titels: 2026-12-24 \(berserk-2\)$/)
+  assert.match(alt.treffer[3]!.text, /: 2026-12-27 \(kan\), 2027-03-01 \(kan-2\)$/, 'je Termin der nächste ausstehende Tag, nicht der Start der Serie')
   assert.equal(alt.treffer[0]!.ort, '/t/t900001/')
 
   /* Ein Disc-Termin ist kein Termin eines Wegs. */

@@ -4,6 +4,7 @@ import { type DataMeta, type PlatformId } from '@shared/types.ts'
 import { WORKER_URL, Card, PlatformToggleList, type FormState } from './static-bausteine.tsx'
 import type { Dispatch, SetStateAction } from 'react'
 import { requestRestore } from '../lib/newsletterSync.ts'
+import { CodeEingabe } from './newsletter-code.tsx'
 import { type AbmeldeState } from './AboBeenden.tsx'
 
 interface GeraetVerbundenProps {
@@ -49,16 +50,15 @@ interface RestoreFormularProps {
   setRestoreState: Dispatch<SetStateAction<'idle' | 'sending' | 'done'>>
   email: string
   setEmail: Dispatch<SetStateAction<string>>
+  verbinde: (token: string) => void
 }
 
-function RestoreFormular({ t, restoreState, setRestoreState, email, setEmail }: RestoreFormularProps) {
+function RestoreFormular({ t, restoreState, setRestoreState, email, setEmail, verbinde }: RestoreFormularProps) {
   return (
     <>
       <p className="text-sm text-ak-leise">{t('news.restoreBody')}</p>
       {restoreState === 'done' ? (
-        <p className="mt-3 rounded-lg bg-ak-gut-grund px-3 py-2 text-sm text-ak-gut-text">
-          {t('news.restoreSent')}
-        </p>
+        <CodeEingabe t={t} email={email} verbinde={verbinde} zurueck={() => setRestoreState('idle')} />
       ) : (
         <form
           className="mt-3 flex flex-wrap gap-2"
@@ -93,8 +93,9 @@ function RestoreFormular({ t, restoreState, setRestoreState, email, setEmail }: 
   )
 }
 
-export function WiederherstellenKasten({ t, zeigeGeraet, abmeldeState, setRestoreOffen, restoreState, setRestoreState, email, setEmail }: {
+export function WiederherstellenKasten({ t, zeigeGeraet, abmeldeState, setRestoreOffen, restoreState, setRestoreState, email, setEmail, verbinde }: {
   t: Translate
+  verbinde: (token: string) => void
   zeigeGeraet: boolean
   abmeldeState: AbmeldeState
   setRestoreOffen: Dispatch<SetStateAction<boolean>>
@@ -151,6 +152,7 @@ export function WiederherstellenKasten({ t, zeigeGeraet, abmeldeState, setRestor
             setRestoreState={setRestoreState}
             email={email}
             setEmail={setEmail}
+            verbinde={verbinde}
           />
         )}
       </Card>

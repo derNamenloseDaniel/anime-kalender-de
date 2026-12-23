@@ -98307,7 +98307,7 @@
         "Pokémon: Die TV-Serie - Rubin und Saphir"
       ]
     },
-    "fetchedAt": "2026-12-13T04:16:09.742Z"
+    "fetchedAt": "2026-12-23T04:04:02.590Z"
   },
   "1565": {
     "anisearchId": 3721,
@@ -98431,7 +98431,7 @@
         "Pokémon: The Series - Diamond and Pearl"
       ]
     },
-    "fetchedAt": "2026-12-13T04:16:16.691Z"
+    "fetchedAt": "2026-12-23T04:04:09.380Z"
   },
   "1566": {
     "anisearchId": 3602,
@@ -206627,7 +206627,7 @@
         "アフロサムライ Resurrection"
       ]
     },
-    "fetchedAt": "2026-12-13T04:16:44.460Z"
+    "fetchedAt": "2026-12-23T04:04:16.347Z"
   },
   "4975": {
     "anisearchId": 5009,
@@ -324238,14 +324238,14 @@
         }
       ],
       "synonyms": [
-        "PkMn: BW 2 / Black and White 2 / SW 2 / Schwarz und Weiß 2 / Schwarz und Weiss 2",
+        "PkMn: BW 2 / Black and White 2 / SW 2 / Schwarz und Weiß 2",
         "Pokémon: BW: Rival Destinies / BW - Adventures in Unova (Staffel 15.2-16.1)",
-        "Pokémon: Die TV-Serie - Schwarz & Weiss",
-        "Pokémon: Schwarz & Weiss: Rivalen des Schicksals / Schwarz & Weiss - Abenteuer in Einall (Staffel 15.2-16.1)",
-        "Pokémon: The Series - Black & White"
+        "Pokémon: The Series - Black & White",
+        "Pokémon: Die TV-Serie - Schwarz & Weiß",
+        "Pokémon: Schwarz & Weiß: Rivalen des Schicksals / Schwarz & Weiß - Abenteuer in Einall (Staffel 15.2-16.1)"
       ]
     },
-    "fetchedAt": "2026-12-13T04:17:05.254Z"
+    "fetchedAt": "2026-12-23T04:04:23.118Z"
   },
   "14095": {
     "anisearchId": 7891,
@@ -345337,14 +345337,14 @@
         }
       ],
       "synonyms": [
-        "PkMn: BW 2 Episode N / Black and White 2 / SW 2 / Schwarz und Weiß 2 / Schwarz und Weiss 2",
+        "PkMn: BW 2 Episode N / Black and White 2 / SW 2 / Schwarz und Weiß 2",
         "Pokémon: Black & White - Adventures in Unova (Season 16.2)",
-        "Pokémon: Die TV-Serie - Schwarz & Weiss",
-        "Pokémon: Schwarz & Weiss - Abenteuer in Einall (Staffel 16.2)",
-        "Pokémon: The Series - Black & White"
+        "Pokémon: The Series - Black & White",
+        "Pokémon: Die TV-Serie - Schwarz & Weiß",
+        "Pokémon: Schwarz & Weiß - Abenteuer in Einall (Staffel 16.2)"
       ]
     },
-    "fetchedAt": "2026-12-13T04:17:12.190Z"
+    "fetchedAt": "2026-12-23T04:04:29.970Z"
   },
   "17117": {
     "anisearchId": 3545,
@@ -351226,14 +351226,14 @@
         }
       ],
       "synonyms": [
-        "PkMn: BW 2 DA! / Black and White 2 / SW 2 / Schwarz und Weiß 2 / Schwarz und Weiss 2",
+        "PkMn: BW 2 DA! / Black and White 2 / SW 2 / Schwarz und Weiß 2",
         "Pokémon: Black and White Season 2 (Season 16.3)",
-        "Pokémon: Die TV-Serie - Schwarz & Weiss",
-        "Pokémon: Schwarz und Weiß Staffel 2 (Staffel 16.3)",
-        "Pokémon: The Series - Black & White"
+        "Pokémon: The Series - Black & White",
+        "Pokémon: Die TV-Serie - Schwarz & Weiß",
+        "Pokémon: Schwarz und Weiß Staffel 2 (Staffel 16.3)"
       ]
     },
-    "fetchedAt": "2026-12-13T04:17:19.103Z"
+    "fetchedAt": "2026-12-23T04:04:36.768Z"
   },
   "17875": {
     "anisearchId": 8488,
@@ -361867,7 +361867,7 @@
         "Pokémon: XY - Kalos Quest (Season 18)"
       ]
     },
-    "fetchedAt": "2026-12-13T04:17:26.277Z"
+    "fetchedAt": "2026-12-23T04:04:43.559Z"
   },
   "19305": {
     "anisearchId": 8721,
@@ -416533,7 +416533,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-12-13T04:17:33.204Z"
+    "fetchedAt": "2026-12-23T04:04:50.337Z"
   },
   "21194": {
     "anisearchId": 10666,
@@ -426708,7 +426708,7 @@
         "Pokémon: XYZ (Staffel 19)"
       ]
     },
-    "fetchedAt": "2026-12-13T04:17:47.036Z"
+    "fetchedAt": "2026-12-23T04:05:03.987Z"
   },
   "21357": {
     "anisearchId": 10750,
@@ -428590,7 +428590,8 @@
           "dubbed": true,
           "released": "16.11.2018",
           "publisher": [
-            "Kazé (DE)"
+            "Kazé (DE)",
+            "KSM Anime"
           ]
         }
       ],
@@ -428607,7 +428608,7 @@
         "Bikini Warriors: Kounyu Shite Itadaita Houhou no Tame ni Fudan Mirarenai Mono wo Teikyou Suru no wa Touzen no Koto de Aru"
       ]
     },
-    "fetchedAt": "2026-12-13T04:17:40.127Z"
+    "fetchedAt": "2026-12-23T04:04:57.204Z"
   },
   "21388": {
     "anisearchId": 10446,
@@ -459529,7 +459530,7 @@
         "Pokémon: The TV Series - Sun & Moon - Ultra Legends (Season 22)"
       ]
     },
-    "fetchedAt": "2026-12-13T04:17:53.975Z"
+    "fetchedAt": "2026-12-23T04:05:10.764Z"
   },
   "97635": {
     "anisearchId": 12102,
@@ -566950,7 +566951,7 @@
         "Sora no Aosa wo Shiru Hito yo"
       ]
     },
-    "fetchedAt": "2026-12-13T04:18:07.820Z"
+    "fetchedAt": "2026-12-23T04:05:17.631Z"
   },
   "108581": {
     "anisearchId": 14280,
@@ -568353,7 +568354,7 @@
         "Yakuneba 2"
       ]
     },
-    "fetchedAt": "2026-12-13T04:18:14.798Z"
+    "fetchedAt": "2026-12-23T04:05:24.474Z"
   },
   "108726": {
     "anisearchId": 14296,
@@ -608301,7 +608302,7 @@
         "Date a Live 4"
       ]
     },
-    "fetchedAt": "2026-12-13T04:18:21.732Z"
+    "fetchedAt": "2026-12-23T04:05:31.275Z"
   },
   "116610": {
     "anisearchId": 15078,
@@ -609494,7 +609495,7 @@
         "FGO Temple of Time"
       ]
     },
-    "fetchedAt": "2026-12-13T04:18:28.670Z"
+    "fetchedAt": "2026-12-23T04:05:38.071Z"
   },
   "116784": {
     "anisearchId": 13813,
@@ -610143,7 +610144,7 @@
         "So I’ll Max Out My Defense. Staffel 2"
       ]
     },
-    "fetchedAt": "2026-12-13T04:18:35.631Z"
+    "fetchedAt": "2026-12-23T04:05:44.873Z"
   },
   "116906": {
     "anisearchId": 13359,
@@ -610852,7 +610853,7 @@
         "Magia Record: Puella Magi Madoka Magica Side Story 2nd Season"
       ]
     },
-    "fetchedAt": "2026-12-13T04:18:42.559Z"
+    "fetchedAt": "2026-12-23T04:05:51.752Z"
   },
   "117012": {
     "anisearchId": 18656,
@@ -644402,7 +644403,7 @@
         "Mushoku Tensei: Jobless Reincarnation Part 2"
       ]
     },
-    "fetchedAt": "2026-12-13T04:18:49.480Z"
+    "fetchedAt": "2026-12-23T04:05:58.591Z"
   },
   "127721": {
     "anisearchId": 16035,
@@ -668405,7 +668406,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-12-13T04:18:56.390Z"
+    "fetchedAt": "2026-12-23T04:06:05.420Z"
   },
   "136110": {
     "anisearchId": 9418,
@@ -670460,7 +670461,7 @@
         "Miss Kobayashi’s Dragon Maid S Special"
       ]
     },
-    "fetchedAt": "2026-12-13T04:19:03.317Z"
+    "fetchedAt": "2026-12-23T04:06:12.186Z"
   },
   "136452": {
     "anisearchId": 16493,
@@ -689008,7 +689009,7 @@
         "Mushoku Tensei: Jobless Reincarnation Special"
       ]
     },
-    "fetchedAt": "2026-12-13T04:19:10.223Z"
+    "fetchedAt": "2026-12-23T04:06:19.067Z"
   },
   "141774": {
     "anisearchId": 16792,
@@ -695310,7 +695311,7 @@
         "Arceus"
       ]
     },
-    "fetchedAt": "2026-12-13T04:19:17.128Z"
+    "fetchedAt": "2026-12-23T04:06:25.932Z"
   },
   "142806": {
     "anisearchId": 16703,
@@ -740332,7 +740333,7 @@
         "Pokémon: Aim to Be a Pokémon Master"
       ]
     },
-    "fetchedAt": "2026-12-13T04:19:24.047Z"
+    "fetchedAt": "2026-12-23T04:06:32.735Z"
   },
   "158871": {
     "anisearchId": 17947,
@@ -771490,7 +771491,7 @@
         "Bleach: Thousand-Year Blood War Part 3"
       ]
     },
-    "fetchedAt": "2026-12-13T04:19:30.967Z"
+    "fetchedAt": "2026-12-23T04:06:39.558Z"
   },
   "169766": {
     "anisearchId": 17340,
@@ -784257,7 +784258,7 @@
         "Nukige Mitai na Shima ni Sunderu Watashi wa Dou Surya Ii desu ka? (抜きゲーみたいな島に住んでる貧乳はどうすりゃいいですか？)"
       ]
     },
-    "fetchedAt": "2026-12-22T19:16:53.377Z"
+    "fetchedAt": "2026-12-23T04:01:26.145Z"
   },
   "174390": {
     "anisearchId": 19453,
@@ -789199,7 +789200,7 @@
         "Demon Slave : Saison 2"
       ]
     },
-    "fetchedAt": "2026-12-13T04:13:08.990Z"
+    "fetchedAt": "2026-12-23T04:01:53.262Z"
   },
   "176283": {
     "anisearchId": 19147,
@@ -789704,7 +789705,7 @@
         "The Pharmacist’s Monologue 2"
       ]
     },
-    "fetchedAt": "2026-12-13T04:13:15.951Z"
+    "fetchedAt": "2026-12-23T04:02:00.079Z"
   },
   "176311": {
     "anisearchId": 19134,
@@ -792345,7 +792346,7 @@
         {
           "language": "Englisch",
           "title": "A New Dawn",
-          "status": "Zukünftig",
+          "status": "Abgeschlossen",
           "released": "14.12.2026",
           "publisher": [
             "Dazzler Media"
@@ -792375,6 +792376,7 @@
           "language": "Französisch",
           "title": "Une Aube Nouvelle",
           "status": "Abgeschlossen",
+          "dubbed": true,
           "released": "12.08.2026",
           "publisher": [
             "Animation Digital Network"
@@ -792430,7 +792432,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-12-13T04:13:22.869Z"
+    "fetchedAt": "2026-12-23T04:02:06.850Z"
   },
   "177143": {
     "anisearchId": 6253,
@@ -793826,7 +793828,7 @@
         "Yaiba 2025"
       ]
     },
-    "fetchedAt": "2026-12-13T04:13:29.828Z"
+    "fetchedAt": "2026-12-23T04:02:13.709Z"
   },
   "177494": {
     "anisearchId": 19219,
@@ -795599,7 +795601,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-12-13T04:13:36.765Z"
+    "fetchedAt": "2026-12-23T04:02:20.473Z"
   },
   "177687": {
     "anisearchId": 19296,
@@ -796307,7 +796309,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-12-13T04:13:43.734Z"
+    "fetchedAt": "2026-12-23T04:02:27.341Z"
   },
   "177761": {
     "anisearchId": 19310,
@@ -797867,7 +797869,7 @@
         "Kimama ni Majutsu wo Kiwamemasu Dai 2 Ki"
       ]
     },
-    "fetchedAt": "2026-12-13T04:13:50.677Z"
+    "fetchedAt": "2026-12-23T04:02:34.180Z"
   },
   "178100": {
     "anisearchId": 19363,
@@ -798682,7 +798684,7 @@
         "I’ll Use My Appraisal Skill to Rise in the World 2"
       ]
     },
-    "fetchedAt": "2026-12-13T04:13:57.646Z"
+    "fetchedAt": "2026-12-23T04:02:40.963Z"
   },
   "178436": {
     "anisearchId": 19751,
@@ -799988,7 +799990,7 @@
         "Kaiju No. 8 2nd Season"
       ]
     },
-    "fetchedAt": "2026-12-13T04:14:04.577Z"
+    "fetchedAt": "2026-12-23T04:02:47.741Z"
   },
   "178758": {
     "anisearchId": 19213,
@@ -800884,7 +800886,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-12-13T04:14:11.545Z"
+    "fetchedAt": "2026-12-23T04:02:54.527Z"
   },
   "178886": {
     "anisearchId": 19456,
@@ -801131,7 +801133,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-12-13T04:14:18.479Z"
+    "fetchedAt": "2026-12-23T04:03:01.335Z"
   },
   "179062": {
     "anisearchId": 19465,
@@ -804603,7 +804605,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-12-13T04:14:25.430Z"
+    "fetchedAt": "2026-12-23T04:03:08.129Z"
   },
   "179954": {
     "anisearchId": 19372,
@@ -804886,7 +804888,7 @@
         "Takamine-san"
       ]
     },
-    "fetchedAt": "2026-12-13T04:14:32.569Z"
+    "fetchedAt": "2026-12-23T04:03:14.931Z"
   },
   "179966": {
     "anisearchId": 19506,
@@ -805485,7 +805487,7 @@
         "Kaiju No. 8: Hoshina’s Day Off"
       ]
     },
-    "fetchedAt": "2026-12-13T04:19:37.910Z"
+    "fetchedAt": "2026-12-23T04:06:46.331Z"
   },
   "180052": {
     "anisearchId": 19572,
@@ -810605,7 +810607,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-12-13T04:19:44.831Z"
+    "fetchedAt": "2026-12-23T04:06:53.104Z"
   },
   "181864": {
     "anisearchId": 7806,
@@ -813210,7 +813212,7 @@
     "streams": [
       {
         "provider": "primevideo-channel-aniverse-de",
-        "url": "https://www.amazon.de/dp/B0G5JVLNHH?tag=anisearch.de-21"
+        "url": "https://www.amazon.de/dp/B0GGH25M14?tag=anisearch.de-21"
       },
       {
         "provider": "crunchyroll",
@@ -813331,7 +813333,7 @@
         "Oshi no Ko: Mein Star - Staffel 3"
       ]
     },
-    "fetchedAt": "2026-12-13T04:14:46.444Z"
+    "fetchedAt": "2026-12-23T04:03:28.583Z"
   },
   "182616": {
     "anisearchId": 19694,
@@ -815003,7 +815005,7 @@
         "The Lady with a Peculiar Palate and the Mad-Blooded Duke"
       ]
     },
-    "fetchedAt": "2026-12-13T04:14:53.392Z"
+    "fetchedAt": "2026-12-23T04:03:35.395Z"
   },
   "183384": {
     "anisearchId": 20889,
@@ -816547,7 +816549,7 @@
         "Sakamoto Days Part 2"
       ]
     },
-    "fetchedAt": "2026-12-13T04:15:00.316Z"
+    "fetchedAt": "2026-12-23T04:03:42.167Z"
   },
   "184279": {
     "anisearchId": 19762,
@@ -831679,7 +831681,7 @@
         "Material Collector’s Another World Travels"
       ]
     },
-    "fetchedAt": "2026-12-13T04:15:28.062Z"
+    "fetchedAt": "2026-12-23T04:03:48.948Z"
   },
   "187833": {
     "anisearchId": 21773,
@@ -835576,7 +835578,7 @@
         "Dr. Stone: Season 4 - Part 2"
       ]
     },
-    "fetchedAt": "2026-12-13T04:15:34.994Z"
+    "fetchedAt": "2026-12-23T04:03:55.718Z"
   },
   "189121": {
     "anisearchId": 21294,
@@ -840095,7 +840097,7 @@
         "Jujutsu Kaisen: Der versteckte Schatz / Der verdorbene Schatz - Der Film"
       ]
     },
-    "fetchedAt": "2026-12-13T04:14:39.514Z"
+    "fetchedAt": "2026-12-23T04:03:21.701Z"
   },
   "192928": {
     "anisearchId": 20456,
@@ -847687,21 +847689,22 @@
           "title": "Kekkaishi no Ichirinka",
           "titleNative": "結界師の一輪華",
           "status": "Zukünftig",
-          "released": "01.2027 - ?"
+          "released": "06.01.2027 - ?"
         },
         {
           "language": "Englisch",
           "title": "Bride of the Barrier Master",
           "status": "Zukünftig",
-          "released": "01.2027 - ?",
+          "released": "06.01.2027 - ?",
           "publisher": [
             "Netflix, Inc."
           ]
         },
         {
           "language": "Deutsch",
+          "title": "Bride of the Barrier Master",
           "status": "Zukünftig",
-          "released": "01.2027 - ?",
+          "released": "06.01.2027 - ?",
           "publisher": [
             "Netflix, Inc."
           ]
@@ -847710,23 +847713,25 @@
           "language": "Spanisch",
           "title": "La novia del amo de las barreras",
           "status": "Zukünftig",
-          "released": "01.2027 - ?",
+          "released": "06.01.2027 - ?",
           "publisher": [
             "Netflix, Inc."
           ]
         },
         {
           "language": "Französisch",
+          "title": "La Fiancée du maître des portails",
           "status": "Zukünftig",
-          "released": "01.2027 - ?",
+          "released": "06.01.2027 - ?",
           "publisher": [
             "Netflix, Inc."
           ]
         },
         {
           "language": "Italienisch",
+          "title": "Bride of the Barrier Master",
           "status": "Zukünftig",
-          "released": "01.2027 - ?",
+          "released": "06.01.2027 - ?",
           "publisher": [
             "Netflix, Inc."
           ]
@@ -847775,12 +847780,9 @@
           "name": "Kekkaishi Ichirinka Anime",
           "url": "https://kekkaishi-ichirinka-anime.com/"
         }
-      ],
-      "synonyms": [
-        "La Fiancée du maître des portails"
       ]
     },
-    "fetchedAt": "2026-10-09T10:38:05.581Z"
+    "fetchedAt": "2026-12-23T04:06:59.890Z"
   },
   "197620": {
     "anisearchId": 20850,

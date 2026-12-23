@@ -110,7 +110,7 @@
         "titel": "Pokémon 2"
       }
     ],
-    "geprueftAm": "2026-11-20"
+    "geprueftAm": "2026-12-23"
   },
   "1118": {
     "aehnlich": [
@@ -208,6 +208,11 @@
       }
     ],
     "geprueftAm": "2026-11-24"
+  },
+  "5998": {
+    "video": "YP4bRqf3mDo",
+    "titel": "Haruka und der Zauberspiegel",
+    "geprueftAm": "2026-12-23"
   },
   "6372": {
     "aehnlich": [
@@ -437,6 +442,11 @@
     "video": "QTZvD-pEYo8",
     "titel": "Dragon Nest: Die Chroniken von Altera",
     "geprueftAm": "2026-09-23"
+  },
+  "102658": {
+    "video": "KWHCWeMgxm4",
+    "titel": "Throne of Elves - Die Chroniken von Altera",
+    "geprueftAm": "2026-12-23"
   },
   "103047": {
     "video": "xFCzu-SH9eg",

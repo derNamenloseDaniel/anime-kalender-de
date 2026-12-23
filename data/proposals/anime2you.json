@@ -1,12 +1,13 @@
 {
-  "scrapedAt": "2026-12-22T23:02:00.947Z",
+  "scrapedAt": "2026-12-23T04:20:29.435Z",
   "verworfen": {
-    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 8,
+    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 42,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 15,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 14,
-    "schon in einem Rubrik-Feed gelesen": 9,
-    "Sprachhinweis älter als 45 Tage": 6
+    "schon in einem Rubrik-Feed gelesen": 24,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 55,
+    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 3,
+    "Sprachhinweis älter als 45 Tage": 5
   },
   "proposals": [
     {
@@ -2023,7 +2024,7 @@
           "datumGeschaetzt": true
         }
       ],
-      "sammelGelesen": "2026-12-14"
+      "sammelGelesen": "2026-12-23"
     },
     {
       "articleTitle": "Netflix lizenziert neuen Original-Anime »GROTESQQQUE« + Trailer",
@@ -2108,7 +2109,7 @@
           ]
         }
       ],
-      "sammelGelesen": "2026-12-14"
+      "sammelGelesen": "2026-12-23"
     },
     {
       "articleTitle": "Nur heute: Große Action- und Fantasy-Rabattaktion im AKIBA PASS SHOP",
@@ -2314,7 +2315,7 @@
           "datum": "2026-12-27"
         }
       ],
-      "sammelGelesen": "2026-12-16"
+      "sammelGelesen": "2026-12-23"
     },
     {
       "articleTitle": "Disney TV streicht nächtliches Teleshopping nach fast 13 Jahren",
@@ -2497,7 +2498,7 @@
           "datumGeschaetzt": true
         }
       ],
-      "sammelGelesen": "2026-12-15"
+      "sammelGelesen": "2026-12-23"
     },
     {
       "articleTitle": "Amazon vergrößert Anime-Rabattaktion mit zahlreichen Crunchyroll-Produkten",
@@ -2691,7 +2692,7 @@
           "stream": []
         }
       ],
-      "sammelGelesen": "2026-12-16"
+      "sammelGelesen": "2026-12-23"
     },
     {
       "articleTitle": "Alle Anime-Filme im Dezember 2026 auf ProSieben MAXX",
@@ -2761,7 +2762,7 @@
           ]
         }
       ],
-      "sammelGelesen": "2026-12-15"
+      "sammelGelesen": "2026-12-23"
     },
     {
       "articleTitle": "aniverse entfernt zwölf Anime-Serien und -Filme zum Jahresende",
@@ -3258,10 +3259,6 @@
         "primevideo"
       ],
       "dates": [
-        {
-          "iso": "2026-12-22",
-          "context": "mengefasst. Sechs Anime-Abgänge Während »Oshi no Ko« nur noch bis zum 22. Dezember 2026 ohne Mehrkosten gestreamt werden kann, sind »Kanon«,"
-        },
         {
           "month": "2026-12",
           "context": "ime-Serien aus seinem Programm Der Streaming-Dienst Prime Video nimmt im Dezember 2026 sechs Anime-Serien aus seinem Programm. Welche Titel"

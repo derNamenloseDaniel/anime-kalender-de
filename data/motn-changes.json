@@ -4,7 +4,7 @@
     "2026-09": 68,
     "2026-10": 99,
     "2026-11": 102,
-    "2026-12": 39
+    "2026-12": 41
   },
   "gesehen": {
     "26341901:netflix": {
@@ -11121,7 +11121,7 @@
       "imdbId": "tt21030032",
       "tmdbId": "tv/203737",
       "dienst": "prime",
-      "am": "2026-11-26",
+      "am": "2026-12-20",
       "deutsch": false,
       "deutschBeiDienst": false
     },
@@ -11528,7 +11528,7 @@
       "imdbId": "tt27124268",
       "tmdbId": "tv/222559",
       "dienst": "prime",
-      "am": "2026-11-13",
+      "am": "2026-12-22",
       "deutsch": true,
       "deutschBeiDienst": false
     },
@@ -19649,7 +19649,183 @@
       "am": "2026-12-15",
       "deutsch": false,
       "deutschBeiDienst": false
+    },
+    "new:27779369:disney": {
+      "art": "new",
+      "titel": "Emergency Room 24 Hours",
+      "originalTitel": "救命病棟24時",
+      "imdbId": "tt0989779",
+      "tmdbId": "tv/36409",
+      "dienst": "disney",
+      "am": "2026-12-23",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "new:25370349:disney": {
+      "art": "new",
+      "titel": "Soy Luna: Let's Roll Again",
+      "originalTitel": "Soy Luna: Volver a rodar",
+      "imdbId": "tt41515375",
+      "tmdbId": "tv/324434",
+      "dienst": "disney",
+      "am": "2026-12-23",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "new:3655:prime": {
+      "art": "new",
+      "titel": "You Me Her",
+      "originalTitel": "You Me Her",
+      "imdbId": "tt5179408",
+      "tmdbId": "tv/66008",
+      "dienst": "prime",
+      "am": "2026-12-22",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "removed:81571:prime": {
+      "art": "removed",
+      "titel": "An Eye For An Eye",
+      "originalTitel": "เธอเขาเงาแค้น",
+      "imdbId": "tt13662114",
+      "tmdbId": "tv/122553",
+      "dienst": "prime",
+      "am": "2026-12-23",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:15813:prime": {
+      "art": "removed",
+      "titel": "Tomorrow with You",
+      "originalTitel": "내일 그대와",
+      "imdbId": "tt5994346",
+      "tmdbId": "tv/68250",
+      "dienst": "prime",
+      "am": "2026-12-23",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:9609:prime": {
+      "art": "removed",
+      "titel": "The Great Escapists",
+      "originalTitel": "The Great Escapists",
+      "imdbId": "tt10948294",
+      "tmdbId": "tv/116034",
+      "dienst": "prime",
+      "am": "2026-12-22",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:20933366:netflix": {
+      "art": "removed",
+      "titel": "Faro",
+      "originalTitel": "Faro",
+      "imdbId": "tt32014851",
+      "tmdbId": "tv/282769",
+      "dienst": "netflix",
+      "am": "2026-12-22",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:63480:prime": {
+      "art": "removed",
+      "titel": "True Story with",
+      "originalTitel": "True Story Avec",
+      "imdbId": "tt12491408",
+      "tmdbId": "tv/104399",
+      "dienst": "prime",
+      "am": "2026-12-22",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:62728:prime": {
+      "art": "removed",
+      "titel": "T-Rex Ranch",
+      "originalTitel": "T-Rex Ranch",
+      "imdbId": "tt12518484",
+      "tmdbId": "tv/206233",
+      "dienst": "prime",
+      "am": "2026-12-22",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:30069:prime": {
+      "art": "removed",
+      "titel": "News of a Kidnapping",
+      "originalTitel": "Noticia de un Secuestro",
+      "imdbId": "tt10345942",
+      "tmdbId": "tv/206637",
+      "dienst": "prime",
+      "am": "2026-12-22",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:23394449:prime": {
+      "art": "removed",
+      "titel": "Silence",
+      "originalTitel": "Silencio",
+      "imdbId": "tt37538765",
+      "tmdbId": "tv/298651",
+      "dienst": "prime",
+      "am": "2026-12-22",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:26996:prime": {
+      "art": "removed",
+      "titel": "Tampa Baes",
+      "originalTitel": "Tampa Baes",
+      "imdbId": "tt15076878",
+      "tmdbId": "tv/130702",
+      "dienst": "prime",
+      "am": "2026-12-21",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:7656:netflix": {
+      "art": "removed",
+      "titel": "2gether: The Series",
+      "originalTitel": "เพราะเราคู่กัน",
+      "imdbId": "tt12048276",
+      "tmdbId": "tv/99631",
+      "dienst": "netflix",
+      "am": "2026-12-21",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:72479:prime": {
+      "art": "removed",
+      "titel": "Payback: Money and Power",
+      "originalTitel": "법쩐",
+      "imdbId": "tt25403636",
+      "tmdbId": "tv/209751",
+      "dienst": "prime",
+      "am": "2026-12-21",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:19839369:prime": {
+      "art": "removed",
+      "titel": "The Child Snatcher: Manhunt",
+      "originalTitel": "The Child Snatcher: Manhunt",
+      "imdbId": "tt34319348",
+      "tmdbId": "tv/232258",
+      "dienst": "prime",
+      "am": "2026-12-21",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "removed:27356:netflix": {
+      "art": "removed",
+      "titel": "Reincarnated as a Sword",
+      "originalTitel": "転生したら剣でした",
+      "imdbId": "tt15483602",
+      "tmdbId": "tv/134667",
+      "dienst": "netflix",
+      "am": "2026-12-20",
+      "deutsch": true,
+      "deutschBeiDienst": false
     }
   },
-  "fetchedAt": "2026-12-16T04:11:28.029Z"
+  "fetchedAt": "2026-12-23T04:13:42.041Z"
 }

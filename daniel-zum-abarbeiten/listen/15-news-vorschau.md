@@ -1,6 +1,6 @@
 # Angekündigt, aber noch nicht im Datensatz
 
-Stand: 2026-12-22. Erzeugt von `npm run data:report` aus den Anime2You-Vorschlägen.
+Stand: 2026-12-23. Erzeugt von `npm run data:report` aus den Anime2You-Vorschlägen.
 
 ## Kuratierung: was noch fehlt
 
@@ -15,7 +15,7 @@ Stand: 2026-12-22. Erzeugt von `npm run data:report` aus den Anime2You-Vorschlä
 | 2026-12-27, 2026-12 (Monat) | crunchyroll | ❌ nur Originalton | [Crunchyroll zeigt »Spirit Circle« mit 7-Episoden-Premiere im Simulcast](https://www.anime2you.de/news/1082364/spirit-circle-crunchyroll-simulcast/) |
 | 2026-12-21, 2026-12 (Monat) | ? | ✅ zugesagt | [»The Promised Neverland« kehrt ins deutsche Fernsehen zurück](https://www.anime2you.de/news/1080666/prosieben-fun-wiederholt-the-promised-neverland/) |
 | 2026-12-31, 2026-12 (Monat) | primevideo, aniverse | – unklar | [aniverse entfernt zwölf Anime-Serien und -Filme zum Jahresende](https://www.anime2you.de/news/1081027/aniverse-entfernt-angels-of-death-und-mehr/) |
-| 2026-12-22, 2026-12 (Monat) | primevideo | – unklar | [Prime Video entfernt sechs Anime-Serien aus seinem Programm](https://www.anime2you.de/news/1078657/prime-video-entfernt-sechs-serien/) |
+| 2026-12 (Monat) | primevideo | – unklar | [Prime Video entfernt sechs Anime-Serien aus seinem Programm](https://www.anime2you.de/news/1078657/prime-video-entfernt-sechs-serien/) |
 | 2026-12 (Monat) | ? | – unklar | [Kostenloser 24-Stunden-Sender AKIBA ANIME kommt zu Vodafone](https://www.anime2you.de/news/1078666/akiba-anime-kommt-zu-vodafone/) |
 | 2026-12 (Monat) | netflix | – unklar | [Netflix kündigt vier Anime-Neuzugänge für nächsten Monat an](https://www.anime2you.de/news/1078613/netflix-rebuild-of-evangelion-neuzugaenge/) |
 | 2026-12-26, 2026-12 (Monat) | ? | ✅ zugesagt | [ProSieben MAXX holt »Oshi no Ko« ins Programm zurück](https://www.anime2you.de/news/1078101/prosieben-maxx-wiederholt-oshi-no-ko/) |
@@ -51,58 +51,58 @@ Stand: 2026-12-22. Erzeugt von `npm run data:report` aus den Anime2You-Vorschlä
 
 … und 86 weitere.
 
-Dazu 66 Disc-Meldungen mit künftigem Termin; sie laufen über die Disc-Übersicht.
+Dazu 65 Disc-Meldungen mit künftigem Termin; sie laufen über die Disc-Übersicht.
 
 ## Quellen
 
 | Quelle | zuletzt erfolgreich | Treffer |
 |---|---|---|
-| adn | 20.6 Tage her | 0 |
-| adn-catalog | 1.6 Tage her | 124 |
-| adn-news | 0.5 Tage her | 59 |
-| anilist-voices | 1.6 Tage her | 0 |
-| anime-offline-database | 8.6 Tage her | 0 |
-| anime2you | 0.0 Tage her | 98 |
-| anisearch | 0.5 Tage her | 105 |
-| anisearch-cover-eigen | 48.2 Tage her | 138 |
-| anisearch-dubs | 0.6 Tage her | 12002 |
-| anisearch-eintraege | 8.6 Tage her | 400 |
-| anisearch-folgen | 1.6 Tage her | 1639 |
-| anisearch-slugs | 1.6 Tage her | 14965 |
-| anisearch-zuordnung | 0.6 Tage her | 18580 |
-| ann-voices | 1.6 Tage her | 8876 |
-| beleg-lesungen | 4.6 Tage her | 27 |
-| cartoon-folgen | 8.6 Tage her | 368 |
-| cartoon-reihen | 4.6 Tage her | 3 |
-| cartoons | 4.6 Tage her | 895 |
-| cinestar | 0.0 Tage her | 1 |
-| cr-einzelwerke | 39.1 Tage her | 1 |
-| cr-filmbloecke | 39.1 Tage her | 1 |
-| crunchyroll-dub | 1.6 Tage her | 1167 |
+| adn | 21.0 Tage her | 0 |
+| adn-catalog | 0.4 Tage her | 125 |
+| adn-news | 0.1 Tage her | 58 |
+| anilist-voices | 0.4 Tage her | 0 |
+| anime-offline-database | 0.4 Tage her | 8876 |
+| anime2you | 0.0 Tage her | 97 |
+| anisearch | 0.4 Tage her | 60 |
+| anisearch-cover-eigen | 48.6 Tage her | 138 |
+| anisearch-dubs | 1.0 Tage her | 12002 |
+| anisearch-eintraege | 0.4 Tage her | 400 |
+| anisearch-folgen | 0.4 Tage her | 1356 |
+| anisearch-slugs | 0.4 Tage her | 14970 |
+| anisearch-zuordnung | 1.0 Tage her | 18580 |
+| ann-voices | 0.4 Tage her | 8876 |
+| beleg-lesungen | 0.0 Tage her | 57 |
+| cartoon-folgen | 0.4 Tage her | 368 |
+| cartoon-reihen | 5.0 Tage her | 3 |
+| cartoons | 5.0 Tage her | 895 |
+| cinestar | 0.4 Tage her | 1 |
+| cr-einzelwerke | 39.5 Tage her | 1 |
+| cr-filmbloecke | 39.5 Tage her | 1 |
+| crunchyroll-dub | 0.4 Tage her | 1167 |
 | crunchyroll-neu | 0.0 Tage her | 257 |
-| crunchyroll-offene | 8.6 Tage her | 13 |
-| crunchyroll-woche | 0.0 Tage her | 46 |
-| justwatch-audio | 4.6 Tage her | 45 |
-| kinoheld | 0.0 Tage her | 0 |
-| kitsu-folgen | 8.6 Tage her | 2 |
-| link-check | 1.6 Tage her | 400 |
-| messbelege | 0.0 Tage her | 0 |
-| motn | 9.6 Tage her | 2218 |
-| motn-changes | 4.6 Tage her | 61 |
-| rohfolgen | 0.5 Tage her | 0 |
-| rtlplus-folgen | 1.6 Tage her | 3 |
-| tmdb-banner | 8.6 Tage her | 3 |
-| tmdb-folgen | 8.6 Tage her | 1068 |
-| tmdb-kino | 8.6 Tage her | 2 |
-| tmdb-poster | 8.6 Tage her | 235 |
-| tmdb-titles | 8.6 Tage her | 400 |
-| toggo | 0.7 Tage her | 24 |
-| trailer | 4.6 Tage her | 2 |
-| tv-de | 46.8 Tage her | 0 |
-| tv-programm | 0.0 Tage her | 273 |
+| crunchyroll-offene | 0.3 Tage her | 11 |
+| crunchyroll-woche | 0.1 Tage her | 46 |
+| justwatch-audio | 0.3 Tage her | 1362 |
+| kinoheld | 0.4 Tage her | 0 |
+| kitsu-folgen | 0.4 Tage her | 2 |
+| link-check | 0.4 Tage her | 4 |
+| messbelege | 0.1 Tage her | 0 |
+| motn | 10.0 Tage her | 2218 |
+| motn-changes | 0.0 Tage her | 16 |
+| rohfolgen | 0.9 Tage her | 0 |
+| rtlplus-folgen | 0.4 Tage her | 3 |
+| tmdb-banner | 0.4 Tage her | 1 |
+| tmdb-folgen | 0.4 Tage her | 1069 |
+| tmdb-kino | 0.4 Tage her | 3 |
+| tmdb-poster | 0.4 Tage her | 196 |
+| tmdb-titles | 0.4 Tage her | 400 |
+| toggo | 0.0 Tage her | 24 |
+| trailer | 5.0 Tage her | 2 |
+| tv-de | 47.2 Tage her | 0 |
+| tv-programm | 0.1 Tage her | 273 |
 | vorfaelle | 0.0 Tage her | 0 |
-| wikidata-imdb | 0.0 Tage her | 5407 |
-| wikidata-titel | 0.0 Tage her | 2 |
-| wikipedia-folgen | 4.6 Tage her | 10 |
-| wikipedia-sprecher | 4.6 Tage her | 72 |
-| youtube-check | 0.0 Tage her | 1 |
+| wikidata-imdb | 0.4 Tage her | 5407 |
+| wikidata-titel | 0.4 Tage her | 2 |
+| wikipedia-folgen | 0.0 Tage her | 10 |
+| wikipedia-sprecher | 0.0 Tage her | 74 |
+| youtube-check | 0.4 Tage her | 1 |

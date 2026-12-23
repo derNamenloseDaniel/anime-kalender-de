@@ -89,6 +89,7 @@ export const DOKU_AUSNAHMEN = [
   ...aus('nennt docs/wissen/design-regeln.md nur im Hinweistext der Meldung; geprüft wird web/src', 'tools/design-klassen.mjs'),
   ...aus('baut Diffs aus erfundenen Dateiobjekten (Pfade wie docs/wissen/gross.md sind Prüfwerte); liest keine Doku des Repos', 'tools/pr-diff-bauen.test.mjs'),
   ...aus('vergleicht Größe und Zeit aller Dateien vor und nach einem Lauf; kein Urteil über Inhalte', 'tools/akroot-schreibziel.test.mjs'),
+  ...aus('listet alle Dateien für den Abhängigkeitsgraphen; gelesen werden nur Quelldateien (istQuelle), keine Doku', 'tools/abhaengigkeits-graph.test.mjs'),
   ...aus('schreibt .md-Dateien in einen Temp-Baum (git init im Systemtemp) und misst deren Größe; liest keine Doku des Repos', 'tools/token-kennzahl.test.mjs'),
   ...aus(
     KULISSE,

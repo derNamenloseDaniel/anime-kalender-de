@@ -46,6 +46,7 @@ import { pruefeFortsetzen } from './ansicht-fortsetzen.mjs'
 import { meldeAbzeichen } from './ansicht-abzeichen.mjs'
 import { meldeTerminKarte } from './ansicht-termin-karte.mjs'
 import { meldeGemeldet } from './ansicht-gemeldet.mjs'
+import { meldeArtStreifen } from './ansicht-art-streifen.mjs'
 
 const WURZEL = path.resolve(import.meta.dirname, '..')
 const DIST = path.join(WURZEL, 'dist')
@@ -542,6 +543,7 @@ async function meldeZusatzpruefungen(seite, ansichten, handy) {
     if (await meldeAbzeichen({ chromium, antworte: antworteAusDist, dist: DIST, lesePixel: lesePixelPng })) rot = true
     if (await meldeTerminKarte({ chromium, antworte: antworteAusDist, dist: DIST, lesePixel: lesePixelPng })) rot = true
     if (await meldeGemeldet({ chromium, antworte: antworteAusDist, dist: DIST, lesePixel: lesePixelPng })) rot = true
+    if (await meldeArtStreifen({ chromium, antworte: antworteAusDist, lesePixel: lesePixelPng })) rot = true
     if (meldeSaisonChip(await pruefeSaisonChip(DIST))) rot = true
     if (meldeFahne(await pruefeFahne(DIST))) rot = true
   }

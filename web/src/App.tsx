@@ -12,6 +12,7 @@ import { usePushNachfuehren } from './lib/push-nachfuehren.ts'
 import { useRoute, type ViewId } from './lib/router.ts'
 import { useDbSchalter } from './lib/db-schalter.ts'
 import { todayIso } from '@shared/time.ts'
+import { useHeute } from './lib/use-heute.ts'
 import { useCoverSicherung, useKalenderTermine, useNachladeTitel, useTitelAnsicht } from './lib/app-ansicht.ts'
 import { AppDetail, AppInhalt, appKopf } from './components/AppBereiche.tsx'
 import { InstallDialog } from './components/InstallPrompt.tsx'
@@ -71,7 +72,7 @@ export default function App() {
   usePushNachfuehren(favorites, kalenderFilters, tvAus)
   // Bittet den Browser einmalig, den lokalen Speicher nicht selbst zu räumen (iOS-Safari: sieben Tage).
   useEffect(speicherSichern, [])
-  const today = todayIso()
+  const today = useHeute()
   /* Die Wochenansicht startet aus der kleinen Wochen-Datei; `data` ist bis zum vollen Datensatz (`voll`) nur diese Woche. */
   const { data, voll, dbStart, error, neuLaden } = useStartdaten(route, today, { grouped, zeigeOhneSynchro })
   useCoverSicherung(data, today)

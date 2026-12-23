@@ -5,6 +5,8 @@
  *  - nur in Prüfdateien und Shell-Skripten: einem Repo-Pfad außerhalb von Kommentaren (`'tools/x.sh'`: Prozesstests, Kopierlisten) und einem Dateinamen in
  *    Anführungszeichen, der neben der Datei liegt (`join(tools, 'x.mjs')`); in Shell-Skripten dazu die Nennungen aus `importgraph.mjs`. In Modulen stehen solche
  *    Pfade meist in Meldungen; mitgezählt hingen an fast jeder Datei über 100 Prüfungen (gemessen 22.12.2026).
+ * Eine bloße Nennung einer anderen Testdatei (`*.test.*`) ist keine Kante: sie steht in Beispieldaten und Meldungen. Über sie hingen am 23.12.2026
+ * `zug-fahrt` und `pr-vorpruefung-lauf` an Webseite und Worker. Importe zählen weiter.
  * Nicht gesehen: `data/`, `docs/`, `public/` (Bot-Läufe ändern sie ständig), Prüfungen, die einen Ordner durchgehen (`readdirSync('tools')`: Zähl-Ratschen),
  * und zusammengesetzte Namen. Dort bleibt es beim Lauf auf zug bzw. main.
  */
@@ -21,6 +23,7 @@ const IMPORT = /(\bimport\s+type\b[^;'"`]*?)?(?:\bfrom\s*|\bimport\s*\(?\s*|\bre
 const TYP_EXPORT = /\bexport\s+type\s*(?:\{[^}]*\}|\*)\s*from\s*['"][^'"]+['"]/g
 const REPO_PFAD = /(?<![\w./@-])(?:tools|pipeline|shared|web|worker|extension|\.claude|\.github|weiche-vercel)\/[\w.@/-]*\w\.\w+/g
 const NAME = /['"`/]([\w-][\w.-]*\.(?:[mc]?[jt]s|[jt]sx|sh))['"`]/g
+const TESTDATEI = /[.-]test\.\w+$/
 const ENDUNGEN = ['', '.ts', '.tsx', '.mts', '.mjs', '.js', '.cjs', '/index.ts', '/index.tsx']
 
 /** Ohne Kommentarzeilen. Zeilenweise, damit `'web/**' + '/*.ts'` in einem String nichts verschluckt; ein übersehener Kommentar gibt höchstens eine Kante zu viel. */
@@ -47,8 +50,9 @@ export function verweise(pfad, text, gibtEs) {
   for (const m of text.replace(TYP_EXPORT, '').matchAll(IMPORT)) if (m[1] === undefined) nimm(aufloesen(importZiel(pfad, m[2]), gibtEs))
   if (!istPruefung(pfad) && !pfad.endsWith('.sh')) return ziele
   const code = ohneKommentarzeilen(text)
-  for (const [ziel] of code.matchAll(REPO_PFAD)) if (gibtEs(ziel)) nimm(ziel)
-  for (const m of code.matchAll(NAME)) if (gibtEs(posix.join(ordner, m[1]))) nimm(posix.join(ordner, m[1]))
+  const genannt = (z) => !TESTDATEI.test(z) && gibtEs(z) && nimm(z)
+  for (const [ziel] of code.matchAll(REPO_PFAD)) genannt(ziel)
+  for (const m of code.matchAll(NAME)) genannt(posix.join(ordner, m[1]))
   if (pfad.endsWith('.sh') && ordner === 'tools') for (const n of direkteNachbarn(posix.basename(pfad), text)) if (gibtEs(`tools/${n}`)) nimm(`tools/${n}`)
   return ziele
 }

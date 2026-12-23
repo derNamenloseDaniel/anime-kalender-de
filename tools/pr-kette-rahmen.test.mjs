@@ -23,7 +23,7 @@ const aktion = () => ({
       { name: 'Browser-Cache', if: "inputs.playwright == 'true'", id: 'pw', uses: 'actions/cache@v4', with: { path: '~/.cache/ms-playwright', key: "pw-${{ runner.os }}-${{ hashFiles('package-lock.json') }}" } },
       { name: 'Microsoft-Paketquelle entfernen', if: "inputs.playwright == 'true'", shell: 'bash', run: 'sudo grep -l packages.microsoft.com /etc/apt/sources.list.d/* | sudo xargs -r rm -fv || true' },
       { name: 'Chromium installieren', if: "inputs.playwright == 'true' && steps.pw.outputs.cache-hit != 'true'", shell: 'bash', run: 'npx playwright install chromium' },
-      { name: 'Chromium-Systempakete', if: "inputs.playwright == 'true'", shell: 'bash', run: 'npx playwright install-deps chromium || echo "::warning::Chromium-Systempakete nicht installiert (apt-Störung); Browser-Tests laufen mit dem Runner-Abbild"' },
+      { name: 'Chromium-Systempakete', if: "inputs.playwright == 'true'", shell: 'bash', run: 'sudo env "PATH=$PATH" timeout -k 10 150 npx playwright install-deps chromium || echo "::warning::Chromium-Systempakete nicht installiert (apt gestört oder zu langsam); Browser-Tests laufen mit dem Runner-Abbild"' },
     ],
   },
 })

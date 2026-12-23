@@ -259,6 +259,7 @@ pipeline/check-datei-kennungen.ts
 pipeline/check-daten-adressen.ts
 pipeline/check-daten-kennung.ts
 pipeline/check-daten-zaehler.ts
+pipeline/check-db-demnaechst.ts
 pipeline/check-db-karte-lauf.ts
 pipeline/check-db-relevanz.ts
 pipeline/check-db-staffel-kachel.ts
@@ -493,6 +494,7 @@ pipeline/check-jw-namenssuche-lauf.ts
 pipeline/check-jw-namenssuche.ts
 pipeline/check-jw-namenstreffer-lauf.ts
 pipeline/check-jw-schlange.ts
+pipeline/check-faellige-termine.ts
 pipeline/check-jw-seite.ts
 pipeline/check-jw-staffeln.ts
 pipeline/check-jw-verfehlt-nachfrage.ts
@@ -630,6 +632,7 @@ pipeline/check-nein-handbeleg-cr.ts
 pipeline/check-nein-handbeleg-datum.ts
 pipeline/check-nein-handbeleg.ts
 pipeline/check-nein-nach-start-widerlegt.ts
+pipeline/check-kanal-nein-nach-start.ts
 pipeline/check-nein-nachmessung.ts
 pipeline/check-nein-sprache-offen.ts
 pipeline/check-nein-wiedervorlage-grenzen.ts
@@ -1003,6 +1006,7 @@ pipeline/check-verlauf-eintrag.ts
 pipeline/check-vermerk-berliner-tag.ts
 pipeline/check-vermutung-beleg-bau.ts
 pipeline/check-vermutung-beleg.ts
+pipeline/check-zweite-quelle.ts
 pipeline/check-verpasst-ankuendigung.ts
 pipeline/check-verpasst-beobachtet.ts
 pipeline/check-verpasst-katalog.ts
@@ -1149,6 +1153,7 @@ pipeline/check-verpasst-ansicht.ts
 pipeline/check-anbieter-aus.ts
 pipeline/check-verpasst-frisch.ts
 pipeline/check-verpasst-live.ts
+pipeline/check-tageswechsel.ts
 pipeline/check-lib-direkt-ab.ts
 pipeline/check-lib-direkt-x.ts
 pipeline/check-lib-direkt-r.ts
@@ -1249,6 +1254,7 @@ pipeline/check-auto-release-je-titel.ts
 tools/daten-detektiv-regeln-rundgang.test.ts
 tools/daten-detektiv-regeln-meldungen.test.ts
 tools/daten-detektiv-regeln-zeit.test.ts
+tools/daten-detektiv-regeln-faellig.test.ts
 tools/daten-detektiv-seite-laden.test.ts
 tools/daten-detektiv-entschieden.test.ts
 pipeline/check-gesehen-bis-stapel.ts
@@ -1262,3 +1268,5 @@ pipeline/check-widerspruch-marken.ts
 pipeline/check-cr-fremde-serie.ts
 tools/geraet-code-seite.test.ts
 pipeline/check-cr-folge-staffel.ts
+pipeline/check-titelart.ts
+pipeline/check-merken-menue-lage.ts

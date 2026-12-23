@@ -4179,6 +4179,11 @@
       "am": "2026-12-20",
       "vorschlaege": 15
     },
+    "1088318": {
+      "am": "2026-12-23",
+      "vorschlaege": 0,
+      "grund": "Interview über Besetzung, kein Deutschland-Bezug"
+    },
     "1088321": {
       "am": "2026-12-22",
       "vorschlaege": 0,
@@ -4217,6 +4222,15 @@
     "1088443": {
       "am": "2026-12-23",
       "vorschlaege": 15
+    },
+    "1088467": {
+      "am": "2026-12-23",
+      "vorschlaege": 15
+    },
+    "1088488": {
+      "am": "2026-12-23",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
     },
     "1088521": {
       "am": "2026-12-22",
@@ -4332,6 +4346,20 @@
       "am": "2026-12-23",
       "vorschlaege": 0,
       "uebersprungen": "kein Deutschland-Bezug"
+    },
+    "1089151": {
+      "am": "2026-12-23",
+      "vorschlaege": 0,
+      "grund": "Staffel-3-Ankündigung ohne deutsche Details"
+    },
+    "1089186": {
+      "am": "2026-12-23",
+      "vorschlaege": 1
+    },
+    "1089199": {
+      "am": "2026-12-23",
+      "vorschlaege": 0,
+      "grund": "Crossover-Visual, keine neue Terminangabe"
     }
   },
   "vorschlaege": [
@@ -31901,6 +31929,243 @@
       "artikelId": "1088443",
       "artikel": "ProSieben MAXX feiert Heiligabend mit XXL-Ghibli-Marathon inklusive Premieren",
       "quelle": "https://www.anime2you.de/news/1088443/prosieben-maxx-heiligabend-ghibli-marathon/",
+      "veroeffentlicht": "2026-12-23",
+      "gelesenAm": "2026-12-23"
+    },
+    {
+      "titel": "Akane-banashi – Staffel 2",
+      "zitat": "»Akane-banashi« – Staffel 2 Start: 10. Januar 2027 Sprache: Japanisch (UT)",
+      "art": "start",
+      "sprache": "omu",
+      "plattform": "netflix",
+      "datum": "2027-01-10",
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Sonntag",
+      "warnungen": [
+        "anbieter „Netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1088467",
+      "artikel": "18 Anime-Fortsetzungen, die im Winter 2027 im Simulcast starten",
+      "quelle": "https://www.anime2you.de/news/1088467/anime-fortsetzungen-winter-2027/",
+      "veroeffentlicht": "2026-12-23",
+      "gelesenAm": "2026-12-23"
+    },
+    {
+      "titel": "Akane-banashi – Staffel 2",
+      "zitat": "»Akane-banashi« – Staffel 2 Start: 10. Januar 2027 Sprache: Japanisch (UT)",
+      "art": "start",
+      "sprache": "omu",
+      "plattform": "aniverse",
+      "datum": "2027-01-10",
+      "uhrzeit": null,
+      "anbieter": "aniverse",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Sonntag",
+      "warnungen": [
+        "anbieter „aniverse“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „aniverse“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1088467",
+      "artikel": "18 Anime-Fortsetzungen, die im Winter 2027 im Simulcast starten",
+      "quelle": "https://www.anime2you.de/news/1088467/anime-fortsetzungen-winter-2027/",
+      "veroeffentlicht": "2026-12-23",
+      "gelesenAm": "2026-12-23"
+    },
+    {
+      "titel": "Disney Twisted-Wonderland – Staffel 2",
+      "zitat": "»Disney Twisted-Wonderland« – Staffel 2 Start: 23. Dezember 2026 Sprache: Japanisch (UT)",
+      "art": "start",
+      "sprache": "omu",
+      "plattform": "disneyplus",
+      "datum": "2026-12-23",
+      "uhrzeit": null,
+      "anbieter": "Disney+",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Mittwoch",
+      "warnungen": [
+        "anbieter „Disney+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „disney+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1088467",
+      "artikel": "18 Anime-Fortsetzungen, die im Winter 2027 im Simulcast starten",
+      "quelle": "https://www.anime2you.de/news/1088467/anime-fortsetzungen-winter-2027/",
+      "veroeffentlicht": "2026-12-23",
+      "gelesenAm": "2026-12-23"
+    },
+    {
+      "titel": "I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too – Staffel 2",
+      "zitat": "»I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too« – Staffel 2 Start: 10. Januar 2027 (OmU) Sprache: Deutsch, Japanisch (UT) Hinweis: Termin der deutschen Synchronfassung noch offen",
+      "art": "start",
+      "sprache": "omu",
+      "plattform": "crunchyroll",
+      "datum": "2027-01-10",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": "Starttermin gilt laut Artikel nur für OmU, Termin der deutschen Fassung ist laut Hinweis noch offen.",
+      "wochentag": "Sonntag",
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1088467",
+      "artikel": "18 Anime-Fortsetzungen, die im Winter 2027 im Simulcast starten",
+      "quelle": "https://www.anime2you.de/news/1088467/anime-fortsetzungen-winter-2027/",
+      "veroeffentlicht": "2026-12-23",
+      "gelesenAm": "2026-12-23"
+    },
+    {
+      "titel": "I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too – Staffel 2",
+      "zitat": "»I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too« – Staffel 2 Start: 10. Januar 2027 (OmU) Sprache: Deutsch, Japanisch (UT) Hinweis: Termin der deutschen Synchronfassung noch offen",
+      "art": "start",
+      "sprache": "omu",
+      "plattform": "primevideo",
+      "datum": "2027-01-10",
+      "uhrzeit": null,
+      "anbieter": "Prime Video",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": "Starttermin gilt laut Artikel nur für OmU, Termin der deutschen Fassung ist laut Hinweis noch offen.",
+      "wochentag": "Sonntag",
+      "warnungen": [
+        "anbieter „Prime Video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „prime video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1088467",
+      "artikel": "18 Anime-Fortsetzungen, die im Winter 2027 im Simulcast starten",
+      "quelle": "https://www.anime2you.de/news/1088467/anime-fortsetzungen-winter-2027/",
+      "veroeffentlicht": "2026-12-23",
+      "gelesenAm": "2026-12-23"
+    },
+    {
+      "titel": "Lord of Mysteries – Staffel 2",
+      "zitat": "»Lord of Mysteries« – Staffel 2 Start: Januar 2027 (OmU) Sprache: Deutsch, Chinesisch (UT) Hinweis: Termin der deutschen Synchronfassung noch offen",
+      "art": "ankuendigung",
+      "sprache": "omu",
+      "plattform": "crunchyroll",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": "Nur Monat genannt, kein Tag; der Termin gilt laut Artikel nur für OmU.",
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1088467",
+      "artikel": "18 Anime-Fortsetzungen, die im Winter 2027 im Simulcast starten",
+      "quelle": "https://www.anime2you.de/news/1088467/anime-fortsetzungen-winter-2027/",
+      "veroeffentlicht": "2026-12-23",
+      "gelesenAm": "2026-12-23"
+    },
+    {
+      "titel": "Lord of Mysteries – Staffel 2",
+      "zitat": "»Lord of Mysteries« – Staffel 2 Start: Januar 2027 (OmU) Sprache: Deutsch, Chinesisch (UT) Hinweis: Termin der deutschen Synchronfassung noch offen",
+      "art": "ankuendigung",
+      "sprache": "omu",
+      "plattform": "primevideo",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Prime Video",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": "Nur Monat genannt, kein Tag; der Termin gilt laut Artikel nur für OmU.",
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Prime Video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „prime video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1088467",
+      "artikel": "18 Anime-Fortsetzungen, die im Winter 2027 im Simulcast starten",
+      "quelle": "https://www.anime2you.de/news/1088467/anime-fortsetzungen-winter-2027/",
+      "veroeffentlicht": "2026-12-23",
+      "gelesenAm": "2026-12-23"
+    },
+    {
+      "titel": "MARRIAGETOXIN – Staffel 2",
+      "zitat": "»MARRIAGETOXIN« – Staffel 2 Start: 5. Januar 2027 (OmU) Sprache: Deutsch, Japanisch (UT) Hinweis: Termin der deutschen Synchronfassung noch offen",
+      "art": "start",
+      "sprache": "omu",
+      "plattform": "crunchyroll",
+      "datum": "2027-01-05",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": "Starttermin gilt laut Artikel nur für OmU, Termin der deutschen Fassung ist laut Hinweis noch offen.",
+      "wochentag": "Dienstag",
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1088467",
+      "artikel": "18 Anime-Fortsetzungen, die im Winter 2027 im Simulcast starten",
+      "quelle": "https://www.anime2you.de/news/1088467/anime-fortsetzungen-winter-2027/",
+      "veroeffentlicht": "2026-12-23",
+      "gelesenAm": "2026-12-23"
+    },
+    {
+      "titel": "MARRIAGETOXIN – Staffel 2",
+      "zitat": "»MARRIAGETOXIN« – Staffel 2 Start: 5. Januar 2027 (OmU) Sprache: Deutsch, Japanisch (UT) Hinweis: Termin der deutschen Synchronfassung noch offen",
+      "art": "start",
+      "sprache": "omu",
+      "plattform": "primevideo",
+      "datum": "2027-01-05",
+      "uhrzeit": null,
+      "anbieter": "Prime Video",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": "Starttermin gilt laut Artikel nur für OmU, Termin der deutschen Fassung ist laut Hinweis noch offen.",
+      "wochentag": "Dienstag",
+      "warnungen": [
+        "anbieter „Prime Video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „prime video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1088467",
+      "artikel": "18 Anime-Fortsetzungen, die im Winter 2027 im Simulcast starten",
+      "quelle": "https://www.anime2you.de/news/1088467/anime-fortsetzungen-winter-2027/",
+      "veroeffentlicht": "2026-12-23",
+      "gelesenAm": "2026-12-23"
+    },
+    {
+      "titel": "A Returner’s Magic Should Be Special",
+      "zitat": "Der Streaming-Dienst Crunchyroll bietet beide bisherigen Staffeln von »A Returner’s Magic Should Be Special«, die jeweils zwölf Episoden zählen, im japanischen Originalton mit deutschen Untertiteln auf Abruf an.",
+      "art": "sprachfassung",
+      "sprache": "omu",
+      "plattform": "crunchyroll",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1089186",
+      "artikel": "»A Returner’s Magic Should Be Special« erhält dritte Staffel + Teaser",
+      "quelle": "https://www.anime2you.de/news/1089186/a-returners-magic-should-be-special-staffel-3-angekuendigt/",
       "veroeffentlicht": "2026-12-23",
       "gelesenAm": "2026-12-23"
     }

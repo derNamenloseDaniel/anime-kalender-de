@@ -1,0 +1,8 @@
+[
+  {"name":"Kontrolle (unmutiert)","aenderungen":[],"tests":["node tools/apt-fremdquelle.test.mjs"]},
+  {"name":"pruefeAptFrist: meldet nie","aenderungen":[{"datei":"tools/apt-fremdquelle.mjs","suche":"INSTALL_DEPS.test(String(s.run ?? '')) &&","ersetze":"false &&"}],"tests":["node tools/apt-fremdquelle.test.mjs"]},
+  {"name":"pruefeAptFrist: sudo nicht nötig","aenderungen":[{"datei":"tools/apt-fremdquelle.mjs","suche":"/\\bsudo\\b[^\\n|;&]*\\btimeout","ersetze":"/\\btimeout"}],"tests":["node tools/apt-fremdquelle.test.mjs"]},
+  {"name":"pruefeAptFrist: Zahl nicht nötig","aenderungen":[{"datei":"tools/apt-fremdquelle.mjs","suche":"(-k\\s+\\d+\\s+)?\\d+\\s[^","ersetze":"(-k\\s+\\d+\\s+)?[^"}],"tests":["node tools/apt-fremdquelle.test.mjs"]},
+  {"name":"pruefeAptFrist: Frist an anderem Befehl genügt","aenderungen":[{"datei":"tools/apt-fremdquelle.mjs","suche":"\\d+\\s[^\\n|;&]*playwright","ersetze":"\\d+\\s[^\\n]*playwright"}],"tests":["node tools/apt-fremdquelle.test.mjs"]},
+  {"name":"pruefeAlle: Frist nicht verdrahtet","aenderungen":[{"datei":"tools/apt-fremdquelle.mjs","suche":", ...pruefeAptFrist(doc, d)]","ersetze":"]"}],"tests":["node tools/apt-fremdquelle.test.mjs"]}
+]

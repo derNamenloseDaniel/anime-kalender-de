@@ -30,7 +30,7 @@
  *
  * Das npm-Skript ruft beide auf, dazu die Vorschläge und die Wiedervorlage.
  */
-import { readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -39,6 +39,7 @@ import { fileURLToPath } from 'node:url'
 const wurzel = process.env.AK_ROOT ?? resolve(dirname(fileURLToPath(import.meta.url)), '..')
 import yaml from 'js-yaml'
 import { belegeJeTitel, nurWegOhneSeite, wartendeTitel } from '../pipeline/lib/prime-wartet-termin.ts'
+import { mitFaelligen } from './prime-faellig.mjs'
 import { todayIso } from '../shared/time.ts'
 import { verdachtsFelder, verdachtHinweis, verdachtsfaelle } from './verdacht.mjs'
 import { ausgeblendet, brauchtUrteil, eintragsInfo, ladeBestand, ladeCartoons, nachRang, regeln, wartet } from './pruef-bestand.mjs'
@@ -196,7 +197,7 @@ const ERNEUT = {
 
 const JAHRESZEIT = { WINTER: 0, SPRING: 1, SUMMER: 2, FALL: 3 }
 let schonGeprueft = 0
-const offen = {}
+let offen = {}
 for (const [asin, eintraege] of nachRang(jeAsin, 'primevideo')) {
   /*
     **Ein Verdachtsfall ist beantwortet und trotzdem offen.**
@@ -688,6 +689,16 @@ if (gemeldete) console.log(`  ${gemeldete} gemeldete Termine ohne Bestätigung z
   Die Erweiterung vergleicht ihn gegen genau diese Datei auf der Live-Seite und
   merkt so selbst, dass sie eine alte Liste führt.
 */
+/* Fällige Termine zuerst (`tools/prime-faellig.mjs`): nach allen Filtern, damit „schon geprüft“ sie nicht wieder hinauswirft. */
+const liesData = (pfad) => {
+  const datei = resolve(wurzel, 'public/data', pfad)
+  return existsSync(datei) ? JSON.parse(readFileSync(datei, 'utf8')) : []
+}
+const verdachtFelder = new Map([...verdaechtig].map(([id, fall]) => [id, verdachtsFelder(fall)]))
+const { liste: offenMitFaelligen, ohneSeite } = mitFaelligen(offen, liesData('events.json'), liesData('releases.json'), todayIso(), yaml.load(belege) ?? [], verdachtFelder)
+if (ohneSeite) console.log(`  ${ohneSeite} fällige(r) Prime-Termin(e) ohne Titelseite, nicht auf der Liste`)
+offen = offenMitFaelligen
+
 writeFileSync(
   resolve(wurzel, 'extension/offene-amazon.js'),
   'globalThis.AK_OFFENE_AMAZON = ' + JSON.stringify(offen) + '\n',

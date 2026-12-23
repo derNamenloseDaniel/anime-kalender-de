@@ -1,7 +1,8 @@
 /**
  * Fällige Termine bestätigen (23.12.2026, Issue 7911 mit Nachtrag): Eine Meldung von Anime2You allein belegt den Anbieter nicht. Ein „im Angebot seit“-Termin
  * verliert sein „≈“ (`estimated`) und ein Termin mit „offen“ seine Sprachfrage (`sprache`) erst, wenn eine zweite Quelle den Titel beim selben Anbieter,
- * derselben Staffel und mit deutschem Ton nennt: JustWatch oder ein Handbeleg (`dub-confirmed.yaml`), am Starttag oder danach geprüft. Widerlegt wird hier nie.
+ * derselben Staffel und mit deutschem Ton nennt: JustWatch oder ein Handbeleg (`dub-confirmed.yaml`), am Starttag oder danach geprüft. Führt JustWatch die
+ * Staffel einen Tag nach dem Start nur bei anderen Anbietern, ist der gemeldete Neuzugang widerlegt (`widerlegeDurchZweiteQuelle`).
  *
  * Staffel: Film oder einstaffelige Serie zählt am Titel; bei mehreren Staffeln nur, wenn der Terminname „Staffel N“ nennt und JustWatch genau diese Staffel
  * führt. Eine Wochenfolge belegt eine Titelangabe nicht. ADN bleibt aussen vor.
@@ -10,7 +11,7 @@ import { KEIN_STREAMING_FILM } from '../../shared/logic.ts'
 import type { Release } from '../../shared/types.ts'
 
 export interface JwAngebotKurz { anbieter: string; art: string; audio: string[] }
-export interface JwBefundKurz { geprueftAm?: string; ohneTreffer?: boolean; jwPfad?: string; angebote?: JwAngebotKurz[]; staffeln?: { nr: number; angebote?: JwAngebotKurz[] }[] }
+export interface JwBefundKurz { geprueftAm?: string; ohneTreffer?: boolean; jwPfad?: string; angebote?: JwAngebotKurz[]; staffeln?: { nr: number; folgen?: number; angebote?: JwAngebotKurz[] }[] }
 export interface HandbelegKurz { anilistId: number; platform: string; dub?: boolean; checkedAt?: string; url?: string }
 
 const STREAMING = new Set(['FLATRATE', 'ADS', 'FREE'])
@@ -73,4 +74,32 @@ export function bestaetigeFaellige(releases: Release[], befunde: Record<string, 
     bestaetigt.push(r.slug)
   }
   return bestaetigt
+}
+
+/** Ein Meldungstermin, den JustWatch bei anderen Anbietern, aber nicht beim gemeldeten führt: widerlegt. Der Starttag muss vorbei sein. */
+export function zweiteQuelleWiderspricht(r: Release, befund: JwBefundKurz | undefined): boolean {
+  const start = r.schedule.firstEpisodeDate
+  if (!befund || befund.ohneTreffer || !befund.jwPfad || !start || (befund.geprueftAm ?? '') <= start) return false
+  if (r.releaseType !== 'movie' && r.releaseType !== 'batch') return false
+  const angebote = angeboteDerStaffel(r, befund)
+  if (!angebote || angebote.some((a) => STREAMING.has(a.art) && passtAnbieter(r, a.anbieter))) return false
+  return angebote.some((a) => STREAMING.has(a.art) && a.audio.includes('de'))
+}
+
+/**
+ * Widerlegt automatisch übernommene Anime2You-Termine, die nach `bestaetigeFaellige` noch geschätzt sind und denen die zweite Quelle widerspricht:
+ * kein Kalendertermin. Still (`gemeldet: false`), denn behauptet war nur „≈“. Liefert die Kennungen.
+ */
+export function widerlegeDurchZweiteQuelle(releases: Release[], befunde: Record<string, JwBefundKurz>, heute: string): string[] {
+  const widerlegt: string[] = []
+  for (const r of releases) {
+    if (!r.automatisch || r.widerlegt || r.platform === 'adn' || !r.schedule.estimated || !imAngebot(r)) continue
+    if (!(r.sources ?? []).some((u) => u.includes('anime2you.de/news/'))) continue
+    const befund = befunde[String(r.titleId)]
+    if (!zweiteQuelleWiderspricht(r, befund)) continue
+    const quelle = `https://www.justwatch.com${befund!.jwPfad}`
+    r.widerlegt = { am: heute, grund: 'JustWatch führt die Staffel bei anderen Anbietern, nicht beim gemeldeten.', quelle, gemeldet: false }
+    widerlegt.push(r.slug)
+  }
+  return widerlegt
 }

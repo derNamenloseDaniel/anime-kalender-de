@@ -1,9 +1,8 @@
 /**
- * Fällige Termine nachprüfen (23.12.2026, Issue 7911): welche fällig sind, dass JustWatch sie zuerst fragt, wann JustWatch sie bestätigt und dass
+ * Fällige Termine nachprüfen (23.12.2026, Issue 7911): welche fällig sind, dass JustWatch sie zuerst fragt (Bestätigung: `check-zweite-quelle.ts`) und dass
  * fällige Prime-Termine oben auf der Prüfliste der Erweiterung stehen. Aufruf: `npm run check:logic`.
  */
 import { faelligeTermine, faelligeTitel, FAELLIG_JE_LAUF } from './lib/faellige-termine.ts'
-import { bestaetigeFaellige, jwBelegtTitel, type JwBefundKurz } from './lib/faellig-bestaetigung.ts'
 import { warteschlange } from './lib/jw-schlange.ts'
 import { mitFaelligen, primeKennung } from '../tools/prime-faellig.mjs'
 import type { Release, ReleaseEvent, Title } from '../shared/types.ts'
@@ -39,37 +38,6 @@ console.log('\nJustWatch-Schlange:')
   const lauf = (faellig: Set<number>) => warteschlange({ titles: [titel(1), titel(2), titel(3)], bestand: bestand as never, tmdb: {}, grenze: '2026-12-10', heute: HEUTE, cartoonIds: new Set(), faellig }).map((t) => t.id).join()
   pruefe('ohne fällige Titel nur der alte Befund', lauf(new Set()) === '1', lauf(new Set()))
   pruefe('ein fälliger Titel von gestern kommt nach vorn, heute Geprüftes nicht erneut', lauf(new Set([2, 3])) === '2,1', lauf(new Set([2, 3])))
-}
-
-console.log('\nBestätigung durch JustWatch:')
-{
-  const rel = (o: Partial<Release> = {}): Release =>
-    ({ slug: 's', titleId: 7, platform: 'primevideo', kanal: 'Aniverse', releaseType: 'batch', dateMeaning: 'available-from', schedule: { firstEpisodeDate: '2026-12-21', estimated: true }, sources: ['https://a'], ...o }) as Release
-  const jw = (o: Partial<JwBefundKurz> = {}): JwBefundKurz =>
-    ({ geprueftAm: '2026-12-22', jwPfad: '/de/Serie/x', staffeln: [{}], angebote: [{ anbieter: 'Aniverse Amazon Channel', art: 'FLATRATE', audio: ['de', 'ja'] }], ...o })
-  const r = rel()
-  const k = bestaetigeFaellige([r], { '7': jw() }, HEUTE)
-  pruefe('Anbieter mit deutschem Ton: „≈“ fällt weg, Quelle hängt an', k.join() === 's' && !r.schedule.estimated && r.sources?.length === 2 && r.quellen?.[0]?.url === 'https://www.justwatch.com/de/Serie/x', r)
-  const offen = rel({ platform: 'crunchyroll', kanal: undefined, releaseType: 'movie', sprache: 'offen', schedule: { firstEpisodeDate: '2026-12-15' }, dateMeaning: undefined })
-  pruefe('„offen“: bestätigter deutscher Ton klärt die Sprache', bestaetigeFaellige([offen], { '7': jw({ staffeln: undefined, angebote: [{ anbieter: 'Crunchyroll', art: 'FLATRATE', audio: ['de'] }] }) }, HEUTE).length === 1 && offen.sprache === undefined, offen)
-  const nein = (name: string, release: Release, befund: JwBefundKurz | undefined) => pruefe(`Gegenfall: ${name}`, bestaetigeFaellige([release], befund ? { '7': befund } : {}, HEUTE).length === 0 && Boolean(release.schedule.estimated || release.sprache), release)
-  nein('kein Befund', rel(), undefined)
-  nein('ohne Treffer', rel(), jw({ ohneTreffer: true }))
-  nein('ohne deutschen Ton', rel(), jw({ angebote: [{ anbieter: 'Aniverse Amazon Channel', art: 'FLATRATE', audio: ['ja'] }] }))
-  nein('nur zum Kauf', rel(), jw({ angebote: [{ anbieter: 'Aniverse Amazon Channel', art: 'BUY', audio: ['de'] }] }))
-  nein('anderer Kanal', rel(), jw({ angebote: [{ anbieter: 'Crunchyroll Amazon Channel', art: 'FLATRATE', audio: ['de'] }] }))
-  nein('direkt statt Kanal', rel(), jw({ angebote: [{ anbieter: 'Amazon Prime Video', art: 'FLATRATE', audio: ['de'] }] }))
-  nein('mehrere Staffeln', rel(), jw({ staffeln: [{}, {}] }))
-  nein('Befund ohne Seite', rel(), jw({ jwPfad: undefined }))
-  pruefe('am Starttag geprüft zählt', jwBelegtTitel(rel(), jw({ geprueftAm: '2026-12-21' })))
-  nein('ADN auch mit Kanalangabe', rel({ platform: 'adn', kanal: 'Aniverse' }), jw())
-  nein('vor dem Start geprüft', rel(), jw({ geprueftAm: '2026-12-20' }))
-  nein('Wochenfolge', rel({ releaseType: 'weekly' }), jw())
-  nein('Start in der Zukunft', rel({ schedule: { firstEpisodeDate: '2026-12-30', estimated: true } }), jw({ geprueftAm: '2026-12-30' }))
-  nein('widerlegt', rel({ widerlegt: {} as never }), jw())
-  nein('ADN bleibt aussen vor', rel({ platform: 'adn', kanal: undefined, sprache: 'offen' }), jw({ angebote: [{ anbieter: 'Animation Digital Network', art: 'FLATRATE', audio: ['de'] }] }))
-  nein('Erscheinungstermin ohne „im Angebot“', rel({ dateMeaning: undefined }), jw())
-  pruefe('Film ohne Staffeln zählt', jwBelegtTitel(rel({ releaseType: 'movie' }), jw({ staffeln: undefined })))
 }
 
 console.log('\nPrüfliste der Erweiterung:')

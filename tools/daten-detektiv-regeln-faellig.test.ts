@@ -5,6 +5,7 @@ import assert from 'node:assert/strict'
 import type { Release, ReleaseEvent } from '../shared/types.ts'
 import { EINSTUFUNG } from './daten-detektiv/einstufung.ts'
 import { faelligUnbestaetigt } from './daten-detektiv/regeln-seite-faellig.ts'
+import { handbelegOhneWeg } from './daten-detektiv/regeln-seite-handbeleg.ts'
 import type { SeitenBestand as Bestand } from './daten-detektiv/seite-hilfen.ts'
 import { MESSUNG } from './daten-detektiv/seiten-liste.ts'
 import { festeUhr } from './feste-uhr.ts'
@@ -54,5 +55,22 @@ assert.deepEqual(slugs([ev('genau', '2026-12-22', { time: '12:00' }), ev('knapp'
   assert.match(r.treffer[3]!.text, /^alt Folge 11, Prime Video, 2026-12-13: 10 Tage überfällig, „≈“; fehlt eine Sichtung der Folge mit deutschem Ton/)
 }
 
+// ---- DD-53: Handbeleg „auf Deutsch“ ohne Weg ----
+{
+  const titel = (id: number, extra: object = {}) => ({ id, slug: `t${id}`, titleDe: `Name ${id}`, streams: [], watchLinks: [], ...extra })
+  const beleg = (anilistId: number, extra: object = {}) => ({ anilistId, platform: 'primevideo', dub: true, checkedAt: '2026-08-25', ...extra })
+  const titles = [
+    titel(1), titel(2, { streams: [{ platform: 'primevideo' }] }), titel(3, { watchLinks: [{ kind: 'stream', url: 'https://www.amazon.de/dp/X' }] }),
+    titel(4, { watchLinks: [{ kind: 'buy', url: 'https://www.amazon.de/dp/X' }] }), titel(5), titel(6), titel(7, { watchLinks: [{ kind: 'stream', url: 'https://www.amazon.de/dp/X' }] }), titel(8), titel(9, { watchLinks: [{ kind: 'stream', url: 'https://www.netflix.com/title/1' }] }),
+  ]
+  const handbelege = [beleg(1), beleg(2), beleg(3), beleg(4), beleg(5), beleg(5, { dub: undefined, available: false, checkedAt: '2026-09-01' }), beleg(6, { dub: false }), beleg(7, { platform: 'netflix' }), beleg(99), beleg(8, { available: false }), beleg(9)]
+  const r = handbelegOhneWeg({ titles, handbelege } as unknown as Bestand)
+  assert.deepEqual([r.id, r.name], ['DD-53', 'Handbeleg „auf Deutsch“ ohne Weg beim Anbieter'])
+  assert.deepEqual(r.treffer.map((t) => t.schluessel), ['1|primevideo', '4|primevideo', '7|netflix', '9|primevideo'], 'Stream und Amazon-Bezugsweg zählen (nicht Kauf); ein jüngeres „nicht da“ gilt; unbekannte Titel nicht')
+  assert.equal(r.geprueft, 6, 'jüngster Beleg je Titel und Anbieter, nur Ja, nur Titel im Datensatz')
+  assert.match(r.treffer[0]!.text, /^Name 1 .*: Handbeleg vom 2026-08-25 „primevideo auf Deutsch“/)
+}
+
+assert.ok(EINSTUFUNG['DD-53'])
 assert.ok(EINSTUFUNG['DD-52'] && !MESSUNG.has('DD-52'), 'DD-52 ist eingestuft und kein reiner Messwert')
 console.log('✓ DD-52: fällige Termine')

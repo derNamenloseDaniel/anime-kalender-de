@@ -482,3 +482,13 @@
       url: https://www.youtube.com/watch?v=_WOgvEIjskc
   sources:
     - https://www.youtube.com/watch?v=_WOgvEIjskc
+
+# The Irregular, Staffel 1: bei Aniverse auf Deutsch (Issue 7911, 23.12.2026, Seite angesehen; JustWatch führt Staffel 1 dort mit `de`).
+- anilistId: 20458
+  title: The Irregular at Magic High School
+  links:
+    - name: Amazon Prime (Aniverse)
+      url: https://www.amazon.de/gp/video/detail/B0CN3Q9DH8
+      kind: stream
+  sources:
+    - https://www.amazon.de/gp/video/detail/B0CN3Q9DH8

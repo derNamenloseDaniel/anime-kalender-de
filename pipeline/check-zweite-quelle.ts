@@ -2,8 +2,9 @@
  * Zweite Quelle für „≈“ (Issue 7911, Nachtrag 23.12.2026): Die Meldung allein genügt nicht. DRAMAtical Murder fällt weg, The Irregular bleibt.
  * Aufruf: `npm run check:logic`.
  */
-import { angeboteDerStaffel, bestaetigeFaellige, jwBelegtTitel, type HandbelegKurz, type JwBefundKurz } from './lib/faellig-bestaetigung.ts'
-import type { Release } from '../shared/types.ts'
+import { angeboteDerStaffel, bestaetigeFaellige, jwBelegtTitel, widerlegeDurchZweiteQuelle, zweiteQuelleWiderspricht, type HandbelegKurz, type JwBefundKurz } from './lib/faellig-bestaetigung.ts'
+import { befundeJeStaffel } from './bau/faellig-befunde.ts'
+import type { Release, Title } from '../shared/types.ts'
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
@@ -74,6 +75,49 @@ console.log('\nGegenfälle JustWatch:')
   nein('Erscheinungstermin ohne „im Angebot“', rel({ dateMeaning: undefined }), jw())
   const offen = rel({ platform: 'crunchyroll', kanal: undefined, releaseType: 'movie', sprache: 'offen', schedule: { firstEpisodeDate: '2026-12-15' }, dateMeaning: undefined })
   pruefe('„offen“: bestätigter deutscher Ton klärt die Sprache', lauf(offen, jw({ staffeln: undefined, angebote: [{ anbieter: 'Crunchyroll', art: 'FLATRATE', audio: ['de'] }] })).length === 1 && offen.sprache === undefined, offen)
+}
+
+console.log('\nWiderlegen: The Irregular, Staffel 2, bei anderen Anbietern, nicht bei Aniverse:')
+{
+  const prime = { anbieter: 'Amazon Prime Video', art: 'FLATRATE', audio: ['de', 'ja'] }
+  const s2 = jw({ geprueftAm: '2026-12-22', staffeln: undefined, angebote: [prime, { anbieter: 'Crunchyroll Amazon Channel', art: 'FLATRATE', audio: ['de'] }] })
+  const einstaffelig = { ...s2, staffeln: [{ nr: 2, angebote: s2.angebote }] }
+  const irregular = (o: Partial<Release> = {}) => rel({ slug: 'auto-112300-primevideo', automatisch: true, ...o })
+  const r = irregular()
+  pruefe('Aniverse fehlt, andere führen sie auf Deutsch → widerlegt, still', widerlegeDurchZweiteQuelle([r], { '7': einstaffelig }, HEUTE).length === 1 && r.widerlegt?.gemeldet === false && r.widerlegt.quelle === 'https://www.justwatch.com/de/Serie/x', r.widerlegt)
+  const nein = (name: string, release: Release, befund: JwBefundKurz) => pruefe(`Gegenfall: ${name}`, widerlegeDurchZweiteQuelle([release], { '7': befund }, HEUTE).length === 0 && !release.widerlegt, release.widerlegt)
+  nein('der gemeldete Anbieter führt sie (auch ohne deutschen Ton)', irregular(), { ...einstaffelig, angebote: [prime, { ...aniverse, audio: ['ja'] }], staffeln: [{ nr: 2 }] })
+  nein('niemand führt sie auf Deutsch', irregular(), { ...einstaffelig, angebote: [{ ...prime, audio: ['ja'] }], staffeln: [{ nr: 2 }] })
+  nein('leerer Abruf', irregular(), { ...einstaffelig, angebote: [], staffeln: [{ nr: 2 }] })
+  nein('erst am Starttag geprüft', irregular(), { ...einstaffelig, geprueftAm: '2026-12-21' })
+  nein('von Hand eingetragen', irregular({ automatisch: undefined }), einstaffelig)
+  nein('keine Meldung als Quelle', irregular({ sources: ['https://example.org'] }), einstaffelig)
+  nein('schon bestätigt (kein ≈ mehr)', irregular({ schedule: { firstEpisodeDate: '2026-12-21' } }), einstaffelig)
+  nein('Staffel nicht eindeutig', irregular(), { ...s2, staffeln: [{ nr: 1 }, { nr: 2 }] })
+  nein('Wochenfolge', irregular({ releaseType: 'weekly' }), einstaffelig)
+  pruefe('ohne Treffer widerspricht nichts', !zweiteQuelleWiderspricht(irregular(), { ...einstaffelig, ohneTreffer: true }))
+}
+
+console.log('\nBefund je Staffel (JustWatch führt Folgestaffeln unter der Serie):')
+{
+  const titel = (id: number, episodes: number, jpYear: number): Title => ({ id, episodes, jpYear, franchiseId: 1, format: 'TV', titleEn: 'Serie' }) as unknown as Title
+  const titles = new Map([[1, titel(1, 26, 2014)], [2, titel(2, 13, 2020)]])
+  const eins = { nr: 1, folgen: 26, angebote: [aniverse] }
+  const zwei = { nr: 2, folgen: 13, angebote: [{ anbieter: 'Amazon Prime Video', art: 'FLATRATE', audio: ['de'] }] }
+  const serie = jw({ jwPfad: '/de/Serie/irregular', staffeln: [eins, zwei], angebote: [aniverse] })
+  const releases = [rel({ titleId: 2 }), rel({ titleId: 1 })]
+  const b = befundeJeStaffel(releases, { '1': serie, '2': { geprueftAm: '2026-12-22', ohneTreffer: true } }, titles)
+  pruefe('ohne eigenen Treffer: die Staffel 2 der Serie samt Seite und Prüfdatum', b['2']?.jwPfad === '/de/Serie/irregular' && b['2'].geprueftAm === '2026-12-22' && b['2'].angebote?.[0]?.anbieter === 'Amazon Prime Video' && !b['2'].ohneTreffer, b['2'])
+  pruefe('eigener Serien-Eintrag: auf die Staffel des Titels eingeengt', b['1']?.staffeln?.length === 1 && b['1'].angebote?.[0]?.anbieter === 'Aniverse Amazon Channel', b['1'])
+  const falsch = befundeJeStaffel(releases, { '1': jw({ staffeln: [eins, { ...zwei, folgen: 40 }] }), '2': { ohneTreffer: true } }, titles)
+  pruefe('Folgenzahl passt nicht: der „ohne Treffer“ bleibt', falsch['2']?.ohneTreffer === true, falsch['2'])
+  const beide = new Map([[1, titel(1, 13, 2014)], [2, titel(2, 13, 2020)]])
+  const gleich = befundeJeStaffel([rel({ titleId: 2 })], { '1': jw({ staffeln: [{ ...eins, folgen: 13 }, zwei] }) }, beide)
+  pruefe('gleiche Folgenzahl in beiden Staffeln: die Nummer entscheidet', gleich['2']?.angebote?.[0]?.anbieter === 'Amazon Prime Video', gleich['2'])
+  const fremd = befundeJeStaffel([rel({ titleId: 2 })], { '3': serie }, new Map([...titles, [3, { ...titel(3, 13, 2019), franchiseId: 9 }]]))
+  pruefe('eine andere Reihe liefert nichts', fremd['2'] === undefined, fremd['2'])
+  const zweiSerien = befundeJeStaffel([rel({ titleId: 2 })], { '1': serie, '3': { ...serie, jwPfad: '/de/Serie/andere' } }, new Map([...titles, [3, titel(3, 13, 2021)]]))
+  pruefe('zwei verschiedene Serien passen: nicht raten', zweiSerien['2'] === undefined, zweiSerien['2'])
 }
 
 console.log(verletzt ? `\n${verletzt} Zusicherung(en) verletzt.` : '\nAlle Zusicherungen halten.')

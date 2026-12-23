@@ -1,6 +1,7 @@
 /** Gemeinsame Hilfen der Seiten-Detektiv-Regeln (`regeln-seite.ts`, `regeln-seite-reiter.ts`) und ihr Bestand. */
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { ladeHandbelege, type DubCheck } from '../../pipeline/lib/dub-confirmed.ts'
 import { ladeKatalogBelegEintraege, type KatalogBelegEintrag } from '../../pipeline/lib/katalog-belege.ts'
 import { berlinToUtc, toIsoDate, todayIso, utcZeitInBerlin } from '../../shared/time.ts'
 import type { DiscAusgabe } from '../../shared/types.ts'
@@ -15,6 +16,8 @@ export interface SeitenBestand extends Bestand {
   jetzt?: Date
   /** Handbelege für den Katalog-Release (`data/katalog-release-von-hand.yaml`). */
   katalogBelege?: KatalogBelegEintrag[]
+  /** Handbelege (`data/dub-confirmed.yaml`), für DD-53. */
+  handbelege?: DubCheck[]
   /** Folgenliste eines Titels, `undefined` ohne Datei (Staffel-Reiter). */
   folgenListe?: (titelId: number) => FolgenListeKurz | undefined
   /** Disc-Ausgaben je Titel (`public/data/disc/*.json`), wie der Disc-Reiter sie lädt. */
@@ -45,6 +48,7 @@ export function ladeSeitenBestand(heute = todayIso()): SeitenBestand {
     ...ladeBestand(heute),
     jetzt: heute === todayIso() ? new Date() : undefined,
     katalogBelege: ladeKatalogBelegEintraege(resolve(WURZEL, 'data/katalog-release-von-hand.yaml')),
+    handbelege: ladeHandbelege(),
     folgenListe: (id) => liesJson<FolgenListeKurz>(`folgen/${id}.json`),
     discAusgaben: ladeDiscAusgaben(),
     synonyme: liesJson('synonyme.json'),

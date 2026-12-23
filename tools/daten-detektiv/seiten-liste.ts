@@ -2,6 +2,7 @@
 import type { SeitenBestand as Bestand } from './seite-hilfen.ts'
 import type { Regel } from './regel.ts'
 import { faelligUnbestaetigt } from './regeln-seite-faellig.ts'
+import { handbelegOhneWeg } from './regeln-seite-handbeleg.ts'
 import { aboWegOhneBeleg, alleFolgenOhneGesehenBis, erstausgabeAmSelbenTag, katalogBelegWirktNicht, wegIstSuchadresse } from './regeln-seite.ts'
 import { aboGegenKalender, newsGegenKalender } from './regeln-seite-abo.ts'
 import { gruppeGegenKasten, kachelNenntKeinenStream, kastenVerneint, sucheFindetNameNicht, ueberschriftGegenPille } from './regeln-seite-datenbank.ts'
@@ -25,4 +26,4 @@ const regelnMeldungen = (b: Bestand): Regel[] => [verpasstGegenPanel(b), anbiete
 /** Zweiter Rundgang (23.12.2026): an kommenden Zeitpunkten gerechnet (`docs/wissen/daten-detektiv/seiten-detektiv-zeit.md`). */
 const regelnZeit = (b: Bestand): Regel[] => [verpasstBeimErscheinen(b), widerspruchNachDemTermin(b)]
 
-export const regelnSeite = (b: Bestand): Regel[] => [alleFolgenOhneGesehenBis(b), reiterGegenKasten(b), wegIstSuchadresse(b), aboWegOhneBeleg(b), katalogBelegWirktNicht(b), erstausgabeAmSelbenTag(b), ...regelnRundgang(b), ...regelnMeldungen(b), ...regelnZeit(b), faelligUnbestaetigt(b)]
+export const regelnSeite = (b: Bestand): Regel[] => [alleFolgenOhneGesehenBis(b), reiterGegenKasten(b), wegIstSuchadresse(b), aboWegOhneBeleg(b), katalogBelegWirktNicht(b), erstausgabeAmSelbenTag(b), ...regelnRundgang(b), ...regelnMeldungen(b), ...regelnZeit(b), faelligUnbestaetigt(b), handbelegOhneWeg(b)]

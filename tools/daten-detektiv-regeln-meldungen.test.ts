@@ -241,7 +241,13 @@ const BERSERK_TERMINE = [aniverse('berserk-1', 900001, '2026-10-01', 1, 13), ani
   assert.deepEqual(mit(teilweise, 12), [])
   assert.deepEqual(mit(teilweise, 13), [': „gesehen bis“ geht bis 13, der Titel hat 12 Folgen'])
   assert.deepEqual(mit(laufend, 6, releases), [': „gesehen bis“ endet bei 6, auf Deutsch gibt es Folge 7'], 'auch der Kalender kennt die höchste Folge')
-  assert.deepEqual(mit(titel(900047, { streams: [crWeg('UE', { dubRanges: teil(1, 14) })] }), 12), [], 'Bereiche über die Gesamtzahl hinaus zählen nur bis zu ihr')
+  assert.deepEqual(keys(gesehenBisFalsch(bestand([teilweise]), () => bis(11))), ['900043|unter'])
+  assert.deepEqual(keys(gesehenBisFalsch(bestand([teilweise]), () => bis(13))), ['900043|ueber'])
+  /* Folge 3 kommt heute: um 12:00 ist die von 09:00 da, die von 17:00 nicht. */
+  const heuteUm = (time: string) => [woche('he', 900044, '2026-12-08', 13, { schedule: { firstEpisodeDate: '2026-12-08', time, episodeCount: 13 } })]
+  assert.deepEqual([mit(laufend, 2, heuteUm('09:00')).length, mit(laufend, 2, heuteUm('17:00')).length], [1, 0], 'die Uhrzeit des Bestands entscheidet')
+  const zuWeit = titel(900047, { streams: [crWeg('UE', { dubRanges: teil(1, 14) })] })
+  assert.deepEqual([mit(zuWeit, 12), mit(zuWeit, 11)], [[], [': „gesehen bis“ endet bei 11, auf Deutsch gibt es Folge 12']], 'Bereiche über die Gesamtzahl hinaus zählen nur bis zu ihr')
   const ohneZahl = titel(900048, { episodes: undefined, streams: [crWeg('OZ', { dubRanges: teil(1, 100) })] })
   assert.deepEqual([mit(ohneZahl, 99).length, mit(ohneZahl, 100).length, mit(ohneZahl, 101).length], [1, 0, 0], 'ohne Gesamtzahl gibt es kein „zu weit“')
   assert.deepEqual(gesehenBisFalsch(bestand([teilweise]), () => '<input type="checkbox"/>').treffer, [], 'ein Häkchen steht für das ganze Werk')
@@ -254,6 +260,9 @@ const BERSERK_TERMINE = [aniverse('berserk-1', 900001, '2026-10-01', 1, 13), ani
     return keys(gesehenBisFalsch(c, () => '', antwort ? undefined : kastenVon(c)))
   }
   assert.deepEqual(ohneFeld(shinChan, undefined), ['900049|fehlt'])
+  const nurOhneTon: KastenSicht = () => [{ gruppe: 'abo', angaben: [{ anbieter: 'primevideo', name: 'Prime Video', optionen: [{ href: `${seite('B0OT')}?autoplay=0`, kalenderknopf: false }] }] }]
+  assert.deepEqual(keys(gesehenBisFalsch(bestand([shinChan]), () => '', nurOhneTon)), [], 'eine Pille ohne deutschen Ton zählt nicht')
+  assert.deepEqual(ohneFeld(titel(900051), { art: 'fertig', gesamt: 12 }), ['900051|fehlt'], 'der Kasten nennt zwölf Folgen, ohne Weg (nur auf Disc)')
   assert.deepEqual(ohneFeld(kuenftig, undefined, releases), [], 'vor der ersten Folge zeigt der Kasten den Weg nicht')
   const nurDisc = titel(900050, { format: 'MOVIE', episodes: 1 })
   assert.deepEqual(ohneFeld(nurDisc, { art: 'film', hatSynchro: true }), ['900050|fehlt'], 'deutscher Film ohne Weg')

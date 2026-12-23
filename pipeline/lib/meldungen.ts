@@ -42,6 +42,7 @@ import { namensgleichLoesen, REIHEN_HINWEIS, type NamensBefund } from './titel-n
 import { artikelNamen, nameTrifft } from './titel-name-trifft.ts'
 import { bereichBelegtVermerkt, bereichPasst, mitFolgenbereich, type Folgenbereich } from './folgenbereich-meldung.ts'
 import { reihenTeil, teilAusUeberschrift } from './reihen-teil.ts'
+import { shopZusatz } from './disc-shop-termin.ts'
 
 /** Ein Fund, wie ihn `scrape-anime2you.ts` ablegt. */
 export interface Vorschlag {
@@ -483,7 +484,7 @@ function releaseAusMeldung(v: Vorschlag, treffer: Title, platform: string, tag: 
      */
     slug: freierSlug(`auto-${autoKennung(treffer.id)}-${platform}`, vorhanden, tag),
     titleId: treffer.id,
-    name,
+    name: art === 'disc' ? name + shopZusatz(v.dates, tag) : name,
     platform: platform as Release['platform'],
     ...(v.kanal && platform === 'primevideo' ? { kanal: v.kanal } : {}),
     ...zeitplanGeschaetzt(zeitplanAusVorschlag(v, art, tag, treffer, platform), v.dates?.some((d) => d.iso === tag && d.geschaetzt)), ...sprachHinweis(sprache, platform),

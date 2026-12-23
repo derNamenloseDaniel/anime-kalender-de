@@ -67,7 +67,7 @@ export function Header({
             }
           }}
           aria-label={t('kopf.startseite')}
-          className="flex shrink-0 cursor-pointer items-center gap-2 text-ak-text min-[360px]:gap-2.5"
+          className="ak-tz flex shrink-0 cursor-pointer items-center gap-2 text-ak-text min-[360px]:gap-2.5"
         >
           <LogoZeichen className="size-7 min-[360px]:size-8" />
           <SchriftzugMitSlogan />

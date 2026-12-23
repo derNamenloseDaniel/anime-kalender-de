@@ -514,12 +514,9 @@ export function loadKinoZuletzt(titleId: number): Promise<string | undefined> {
   return kinoZuletztPromise.then((monate) => monate[titleId])
 }
 
-let geschichtenPromise: Promise<Geschichten> | undefined
-
 /** Belegte Geschichte eines Titels (`geschichte.json`, Issue 7938): eine kleine Datei, erst geladen, wenn ein Panel offen ist. */
 export function loadGeschichte(titleId: number): Promise<GeschichteEintrag[]> {
-  geschichtenPromise ??= loadJson<Geschichten>('geschichte.json').catch(() => ({}))
-  return geschichtenPromise.then((alle) => alle[titleId] ?? [])
+  return gemerkt('geschichte', () => loadJson<Geschichten>('geschichte.json'), (): Geschichten => ({})).then((alle) => alle[titleId] ?? [])
 }
 
 const discGruppen = new Map<number, Promise<Record<number, DiscAusgabe[]>>>()

@@ -3,8 +3,10 @@
  * Quelle `data/titel-geschichte.yaml`; ohne `sources` kein Eintrag, ein fehlerhafter Eintrag bricht den Bau ab.
  */
 import { existsSync, readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import yaml from 'js-yaml'
 import type { GeschichteArt, GeschichteEintrag, Geschichten, NewsEintrag, NewsMeldung } from '../../shared/news-typen.ts'
+import { ROOT } from './util.ts'
 import { PLATFORMS, type PlatformId } from '../../shared/types.ts'
 import { hostVon, istLink } from '../../shared/quelle.ts'
 
@@ -82,7 +84,8 @@ export function leseGeschichten(text: string): Geschichten {
 }
 
 export function ladeGeschichten(pfad = GESCHICHTE_DATEI): Geschichten {
-  return existsSync(pfad) ? leseGeschichten(readFileSync(pfad, 'utf8')) : {}
+  const voll = resolve(ROOT, pfad)
+  return existsSync(voll) ? leseGeschichten(readFileSync(voll, 'utf8')) : {}
 }
 
 /** Die belegten deutschen Streams eines Titels vor `tag` (`lief` und `abgang`; eine Disc ist kein Stream). */

@@ -56,6 +56,16 @@ function passtAnbieter(r: Release, anbieter: string): boolean {
   return DIREKT[r.platform]?.test(anbieter) ?? false
 }
 
+/** Alle Anbieternamen, die in den Befunden vorkommen. */
+const namenIn = (befunde: Record<string, JwBefundKurz>): Set<string> =>
+  new Set(Object.values(befunde).flatMap((b) => [b.angebote, ...(b.staffeln ?? []).map((s) => s.angebote)].flatMap((l) => (l ?? []).map((a) => a.anbieter))))
+
+/**
+ * Führt JustWatch den Anbieter dieses Termins überhaupt unter einem Namen, den wir zuordnen können? Sonst sagt sein Fehlen nichts: RTL+, WOW oder ein Kanal
+ * mit anderer Schreibweise stünden immer als „nicht dabei“ da, und ein richtiger Termin fiele still weg.
+ */
+const anbieterErkennbar = (r: Release, namen: ReadonlySet<string>): boolean => [...namen].some((n) => passtAnbieter(r, n))
+
 /** Die Angebote genau der Staffel des Termins; `undefined`, wenn JustWatch die Staffel nicht eindeutig trennt. */
 export function angeboteDerStaffel(r: Release, befund: JwBefundKurz): JwAngebotKurz[] | undefined {
   const staffeln = befund.staffeln ?? []
@@ -145,15 +155,16 @@ export function zweiteQuelleWiderspricht(r: Release, befund: JwBefundKurz | unde
 
 /**
  * Widerlegt automatisch übernommene Anime2You-Termine, die nach `bestaetigeFaellige` noch geschätzt sind und denen die zweite Quelle widerspricht:
- * kein Kalendertermin. Still (`gemeldet: false`), denn behauptet war nur „≈“. Liefert die Kennungen.
+ * kein Kalendertermin. Nur bei Anbietern, die JustWatch erkennbar führt. Still (`gemeldet: false`), denn behauptet war nur „≈“. Liefert die Kennungen.
  */
 export function widerlegeDurchZweiteQuelle(releases: Release[], befunde: Record<string, JwBefundKurz>, heute: string): string[] {
   const widerlegt: string[] = []
+  const namen = namenIn(befunde)
   for (const r of releases) {
     if (!r.automatisch || r.widerlegt || r.platform === 'adn' || !r.schedule.estimated || !imAngebot(r)) continue
     if (!(r.sources ?? []).some((u) => u.includes('anime2you.de/news/'))) continue
     const befund = befunde[String(r.titleId)]
-    if (!zweiteQuelleWiderspricht(r, befund)) continue
+    if (!anbieterErkennbar(r, namen) || !zweiteQuelleWiderspricht(r, befund)) continue
     const quelle = `https://www.justwatch.com${befund!.jwPfad}`
     r.widerlegt = { am: heute, grund: 'JustWatch führt die Staffel bei anderen Anbietern, nicht beim gemeldeten.', quelle, gemeldet: false }
     widerlegt.push(r.slug)

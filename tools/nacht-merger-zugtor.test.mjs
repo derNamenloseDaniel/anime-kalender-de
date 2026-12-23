@@ -185,6 +185,7 @@ function welt(prs, o = {}) {
       return o.nachzug?.[n] === undefined ? NEU : o.nachzug[n]
     },
     ankerRot: () => ({ unklar: null, fehler: [] }),
+    zugTests: () => ({ art: 'frei', zeilen: [] }),
     bauCommittet: () => o.bau === true,
     bestandRot: () => o.bestandRot === true,
     merge: (p) => log.aufrufe.push(`merge ${p.nummer}`),

@@ -57,7 +57,7 @@ export function sammler() {
     melde(ansicht, breite, liste) {
       for (const f of liste) {
         const k = `${f.art}|${f.text}`
-        const e = funde.get(k) ?? { art: f.art, text: f.text, wo: new Set() }
+        const e = funde.get(k) ?? { art: f.art, text: f.text, gruppe: f.gruppe, wo: new Set() }
         e.wo.add(`${ansicht} ${breite}`)
         funde.set(k, e)
         const z = zaehler.get(`${ansicht}|${breite}`)

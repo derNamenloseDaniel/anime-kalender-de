@@ -19,6 +19,8 @@ export interface SchlangenEingabe {
   frisch?: ReadonlySet<number>
   /** Titel, die eine Anbieter-Liste führt, deren Befund den Anbieter aber nicht kennt (`listenVorrang`): sie kommen vor der Frist dran. */
   listenVorrang?: ReadonlySet<number>
+  /** Titel mit fälligem „≈“- oder „offen“-Termin (`lib/faellige-termine.ts`): sie kommen vor allen Lücken dran, einmal am Tag. */
+  faellig?: ReadonlySet<number>
   /** Kennungen der Cartoons unter `titles` (ihre Serien-Wege bekommen im Bau keine Flagge). */
   cartoonIds: Set<number>
   /** Handzuordnungen (`lib/jw-handzuordnung.ts`): ein Titel, dessen Befund die Handseite noch nicht trägt, kommt vor der Frist dran. */
@@ -36,9 +38,9 @@ export function dringend(t: Title): boolean {
 
 /**
  * Titel mit TMDB-Kennung, die fällig sind: Alter, berichtigte Kennung, Fehlschlag ohne gespeicherte Kennung oder Wiedervorlage.
- * Reihenfolge: berichtigte Kennung, vorgezogen, dringend (`dringend`), dann der älteste Befund zuerst.
+ * Reihenfolge: berichtigte Kennung, fällige Termine, vorgezogen, dringend (`dringend`), dann der älteste Befund zuerst.
  */
-export function warteschlange({ titles, bestand, tmdb, grenze, heute, frisch = new Set(), listenVorrang = new Set(), cartoonIds, hand = new Map() }: SchlangenEingabe): Title[] {
+export function warteschlange({ titles, bestand, tmdb, grenze, heute, frisch = new Set(), listenVorrang = new Set(), faellig = new Set(), cartoonIds, hand = new Map() }: SchlangenEingabe): Title[] {
   const mitFlagge = titelMitJwFlagge(titles, bestand, cartoonIds)
   const tmdbVon = (t: Title) => (t as Title & { tmdbId?: number }).tmdbId ?? tmdb[String(t.id)]?.tmdbId
   /*
@@ -72,12 +74,14 @@ export function warteschlange({ titles, bestand, tmdb, grenze, heute, frisch = n
   const vor = (t: Title) =>
     vorgezogen(t, bestand, heute, mitFlagge) || frischFaellig(t.id, bestand[String(t.id)], frisch, heute) || listenVorrang.has(t.id) ||
     nachfrageFaellig(bestand[String(t.id)], tmdbVon(t), heute) || handFaellig(bestand[String(t.id)], hand.get(t.id))
+  const nachzupruefen = (t: Title) => faellig.has(t.id) && (bestand[String(t.id)]?.geprueftAm ?? '') < heute
   return titles
     .filter((t) => tmdbVon(t))
-    .filter((t) => (bestand[String(t.id)]?.geprueftAm ?? '') < grenze || kennungGewechselt(t) || fehlschlagOhneKennung(t) || vor(t))
+    .filter((t) => (bestand[String(t.id)]?.geprueftAm ?? '') < grenze || kennungGewechselt(t) || fehlschlagOhneKennung(t) || vor(t) || nachzupruefen(t))
     .sort(
       (a, b) =>
         Number(kennungGewechselt(b)) - Number(kennungGewechselt(a)) ||
+        Number(nachzupruefen(b)) - Number(nachzupruefen(a)) ||
         Number(vor(b)) - Number(vor(a)) ||
         Number(dringend(b)) - Number(dringend(a)) ||
         (bestand[String(a.id)]?.geprueftAm ?? '').localeCompare(bestand[String(b.id)]?.geprueftAm ?? ''),

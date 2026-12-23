@@ -58,6 +58,10 @@ try {
     throw new Error('fatal: kaputt\nzweite Zeile')
   }
   assert.deepEqual(treueHinweise(kaputt, 'abc', wurzel), ['Treue des Ersatz-Caches nicht prüfbar: fatal: kaputt'])
+  const lang = () => {
+    throw new Error('x'.repeat(300))
+  }
+  assert.equal(treueHinweise(lang, 'abc', wurzel)[0], 'Treue des Ersatz-Caches nicht prüfbar: ' + 'x'.repeat(200), 'Meldung auf 200 Zeichen gekürzt')
 } finally {
   rmSync(wurzel, { recursive: true, force: true })
 }

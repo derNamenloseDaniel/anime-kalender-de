@@ -6,7 +6,7 @@
  *  - eigener PID-Raum mit eigenem /proc: kein fremder Prozess ist sichtbar; endet der Befehl oder seine Frist, beendet der Kernel alles darin;
  *  - eigene Sicht auf die Platte: alles nur lesbar, Heimatordner, Checkout, Runner-Ordner, /run und /tmp verdeckt; schreibbar sind das Werk samt eigenem /tmp und ein leeres Heim;
  *  - leere Umgebung bis auf PATH, HOME, TMPDIR und LANG.
- * Offen bleibt das Netz (`npm ci` und einige Prüfungen brauchen es) und der Verbrauch von Platte und Speicher.
+ * Bedrohungsmodell: docs/wissen/betrieb/nacht-merger-pr-code-nur-in-der-kapsel-23-12-2026.md. Offen bleibt das Netz (`npm ci` und einige Prüfungen brauchen es) und der Verbrauch von Platte und Speicher.
  *
  * Fail closed: Vor dem ersten PR-Code läuft `probe` in der Kapsel; meldet sie irgendetwas oder fehlt sudo, gibt `hindernis()` den Grund, und nichts läuft.
  */

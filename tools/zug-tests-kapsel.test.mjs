@@ -176,6 +176,8 @@ function inDerKapsel() {
 }
 
 const warte = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms)
+/** Eindeutig je Lauf: zwei Läufe dieses Tests auf einem Rechner sähen sonst die Prozesse des anderen. */
+const BRUT = `brut-${process.pid}`
 /** Prozesse des Fremden, deren Befehlszeile `wort` nennt (von außen gesehen). */
 const lebende = (wort) => readdirSync('/proc').filter((p) => /^\d+$/.test(p)).filter((p) => {
   try {
@@ -187,7 +189,7 @@ const lebende = (wort) => readdirSync('/proc').filter((p) => /^\d+$/.test(p)).fi
 
 function lebenszeiten({ buehne, kapsel }) {
   const brut = (wort, danach) => `import '../shared/x.mjs'\nimport { spawn } from 'node:child_process'\nspawn(process.execPath, ['-e', 'setInterval(() => {}, 1000)', '${wort}'], { detached: true, stdio: 'ignore' }).unref()\n${danach}\n`
-  const mitBrut = commit(basis, { 'tools/brut.test.mjs': brut('brut-ende', ''), 'tools/haenger.test.mjs': brut('brut-frist', 'setInterval(() => {}, 1000)'), 'tools/spur.test.mjs': "import '../shared/x.mjs'\nimport { existsSync, writeFileSync } from 'node:fs'\nif (existsSync('spur') || existsSync('/tmp/spur')) process.exit(1)\nwriteFileSync('spur', '')\nwriteFileSync('/tmp/spur', '')\nwriteFileSync('.git/hooks', '')\n", 'tools/typ.test.ts': "import { y } from '../shared/y.ts'\nconst z: number = y\nif (z !== 1) throw new Error('y')\n" })
+  const mitBrut = commit(basis, { 'tools/brut.test.mjs': brut(`${BRUT}-ende`, ''), 'tools/haenger.test.mjs': brut(`${BRUT}-frist`, 'setInterval(() => {}, 1000)'), 'tools/spur.test.mjs': "import '../shared/x.mjs'\nimport { existsSync, writeFileSync } from 'node:fs'\nif (existsSync('spur') || existsSync('/tmp/spur')) process.exit(1)\nwriteFileSync('spur', '')\nwriteFileSync('/tmp/spur', '')\nwriteFileSync('.git/hooks', '')\n", 'tools/typ.test.ts': "import { y } from '../shared/y.ts'\nconst z: number = y\nif (z !== 1) throw new Error('y')\n" })
   const { sha } = buehne.zusammen(basis, zug, mitBrut)
   const altes = kapsel.ort().werk
   kapsel.stelle(sha)
@@ -197,8 +199,9 @@ function lebenszeiten({ buehne, kapsel }) {
   const start = Date.now() // uhr-echt: misst, dass die Frist greift
   const h = fahreImKind(kapsel.ort(), pruefungen(['haenger']), 2000)
   gleich('Hänger: von der Frist beendet', [h[0].stand, Date.now() - start < 15_000], ['zeit', true]) // uhr-echt: misst, dass die Frist greift
-  warte(200)
-  gleich('kein abgekoppelter Kindprozess überlebt, weder nach dem Ende noch nach der Frist', [lebende('brut-ende'), lebende('brut-frist')], [[], []])
+  // Der Kernel räumt den PID-Raum sofort, aber nicht im selben Augenblick
+  for (let i = 0; i < 50 && lebende(BRUT).length > 0; i++) warte(100)
+  gleich('kein abgekoppelter Kindprozess überlebt, weder nach dem Ende noch nach der Frist', lebende(BRUT), [])
   kapsel.stelle(sha)
   gleich('neuer Stand, neues Werk: Spuren im Werk und in /tmp sind weg', fahreImKind(kapsel.ort(), pruefungen(['spur']), 60_000)[0].stand, 'gruen')
   gleich('eine Kapsel, die nicht steht, gibt kein Urteil', fahreImKind({ ...kapsel.ort(), quelle: '/gibt/es/nicht' }, pruefungen(['spur']), 60_000)[0].stand, 'zeit')
@@ -293,7 +296,7 @@ try {
   }
 } finally {
   // Nur nach einem Fehlschlag gibt es hier etwas zu beenden
-  if (kann) for (const p of lebende('brut-')) spawnSync('sudo', ['-n', 'kill', '-9', p], { timeout: 10_000 })
+  if (kann) for (const p of lebende(BRUT)) spawnSync('sudo', ['-n', 'kill', '-9', p], { timeout: 10_000 })
   if (kann) spawnSync('sudo', ['-n', 'chown', '-R', `${process.getuid()}`, wurzel], { timeout: 60_000 })
   rmSync(wurzel, { recursive: true, force: true })
 }

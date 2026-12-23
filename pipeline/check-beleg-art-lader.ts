@@ -46,7 +46,7 @@ schreibe('prime-zugeordnet.json', {
   [PRIME_GESPERRT]: { titleId: 3, asin: 'B0CCCCCCCC', folgen: [{ unsere: 1, sprachen: ['Deutsch'] }] },
 })
 schreibe('belege-entfernt.yaml', [{ anilistId: 3, url: PRIME_GESPERRT }])
-schreibe('urteile.json', { '10|netflix|1': { urteil: 'deutsch', art: 'gemessen' } })
+schreibe('urteile.json', { '10|netflix|1': { urteil: 'deutsch', art: 'gemessen' }, '14|primevideo|1': { urteil: 'deutsch', art: 'gemessen' } })
 schreibe('anbieter-roh.json', { netflix: { '10': { folgen: { '1': { ton: 'gemessen', b: 'dub' } } } } })
 
 const { kennzeichneBelegeAusDateien } = await import('./bau/beleg-art-laden.ts')
@@ -68,8 +68,10 @@ const titel = [
   { id: 10, streams: [weg({ platform: 'netflix', url: 'https://www.netflix.com/title/10' })] },
   { id: 11, deErstausgabe: { synchro: true }, streams: [weg({ platform: 'netflix', url: 'https://www.netflix.com/title/11' })] },
   { id: 12, streams: [weg({ platform: 'primevideo', url: 'https://www.amazon.de/dp/B0DDDDDDDD' })] },
+  { id: 13, deErstausgabe: { synchro: true }, streams: [weg({ platform: 'netflix', url: 'https://www.netflix.com/title/13' })] },
+  { id: 14, streams: [weg({ platform: 'primevideo', url: 'https://www.amazon.de/dp/B0FFFFFFFF' })] },
 ] as unknown as Title[]
-const releases = [{ titleId: 11, platform: 'netflix', netflixOriginal: true }] as unknown as Release[]
+const releases = [{ titleId: 11, platform: 'netflix', netflixOriginal: true }, { titleId: 13, platform: 'netflix' }, { titleId: 99, platform: 'netflix', netflixOriginal: true }] as unknown as Release[]
 const n = kennzeichneBelegeAusDateien(titel, new Set([motnTonSchluessel(4, MOTN_URL)]), releases)
 const beleg = (i: number, j = 0) => titel[i]!.streams[j]!.dubBeleg
 
@@ -90,6 +92,8 @@ pruefe('Prime-Kanal ohne zweite Quelle: weder Hand noch Meldung', beleg(7) === u
 pruefe('Netflix-Staffelliste mit gemessenem Urteil (urteile, anbieter-roh): meldung', beleg(8) === 'meldung', beleg(8))
 pruefe('Netflix-Eigenproduktion aus den Terminen: netflix-eigen', beleg(9) === 'netflix-eigen', beleg(9))
 pruefe('Ja an anderer Prime-Seite aus der Handdatei: anderswo', beleg(10) === 'anderswo', beleg(10))
+pruefe('Netflix-Termin ohne Eigenproduktion: kein Kennzeichen', beleg(11) === undefined, beleg(11))
+pruefe('Ja allein aus dem Urteil aus Stufe 3: anderswo', beleg(12) === 'anderswo', beleg(12))
 pruefe('der Lader zählt die Wege mit Beleg, Kennzeichen zählen nicht', n === 8, n)
 
 if (verletzt) {

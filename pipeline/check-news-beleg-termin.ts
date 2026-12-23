@@ -5,6 +5,7 @@
 import assert from 'node:assert/strict'
 import type { Quelle, Release, Title } from '../shared/types.ts'
 import { baueNews } from './lib/news.ts'
+import { belegZumTermin, vorneweg } from './lib/news-beleg-termin.ts'
 
 const HEUTE = '2026-12-23'
 const TAG = '2027-02-12'
@@ -50,6 +51,9 @@ fall('vermutlich überholt zählt nicht', () => meldung([alt, q(B, { sagt: TAG, 
 fall('ohne Stand gilt aktuell', () => meldung([alt, q(B, { sagt: TAG, stand: undefined })]).quelle, B)
 fall('eine API-Adresse ist kein Artikel', () => meldung([alt, q(API, { sagt: TAG })]).quelle, A)
 fall('andere Arten bleiben bei der bisherigen Wahl', () => meldung([alt, neu(B, '2026-12-19')], [A, B], 'batch'), { quelle: A, belege: [A, B] })
+
+fall('ohne Termin gibt es keinen Beleg zum Termin', () => belegZumTermin({ releaseType: 'disc', schedule: {}, sources: [], quellen: [q(B, {})] } as unknown as Release), undefined)
+fall('vorneweg reiht nur um', () => vorneweg([{ url: A }, { url: B }, { url: C }], C).map((x) => x.url), [C, A, B])
 
 console.log(fehler ? `${fehler} Fälle rot` : `Beleg zum Termin: alle Fälle grün (Stand ${HEUTE})`)
 process.exit(fehler ? 1 : 0)

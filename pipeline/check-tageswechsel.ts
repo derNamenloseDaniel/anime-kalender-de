@@ -3,12 +3,27 @@
  * Zeitpunkt; verborgen läuft keiner, die Rückkehr zieht den Tag nach. Gerendert im Mini-DOM. Aufruf: `npm run check:logic`.
  */
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import ts from 'typescript'
 import { act, createElement as h } from 'react'
 import { createRoot } from 'react-dom/client'
 import { festeUhr } from '../tools/feste-uhr.ts'
 import { attrappeUhr, installiereMiniDom, type MiniKnoten } from '../tools/mini-dom.ts'
 
 const { useHeute } = await import('../web/src/lib/use-heute.ts')
+
+/** Woraus `App` ihr `today` nimmt: der Name der aufgerufenen Funktion, gelesen am Syntaxbaum (Kommentare und Texte zählen nicht). */
+function quelleDesTags(quelltext: string): string | undefined {
+  const baum = ts.createSourceFile('App.tsx', quelltext, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)
+  const app = baum.statements.find((s): s is ts.FunctionDeclaration => ts.isFunctionDeclaration(s) && s.name?.text === 'App')
+  const today = app?.body?.statements
+    .flatMap((s) => (ts.isVariableStatement(s) ? [...s.declarationList.declarations] : []))
+    .find((d) => d.name.getText(baum) === 'today')?.initializer
+  return today && ts.isCallExpression(today) ? today.expression.getText(baum) : undefined
+}
+
+assert.equal(quelleDesTags("export default function App() {\n  // const today = useHeute()\n  const today = todayIso()\n}"), 'todayIso', 'Gegenfall: der alte Stand wird erkannt')
+assert.equal(quelleDesTags(readFileSync(new URL('../web/src/App.tsx', import.meta.url), 'utf8')), 'useHeute', 'App nimmt den Tag, der um Mitternacht neu zeichnet')
 
 let uhrZurueck = festeUhr('2026-12-31T22:00:00Z') // 31.12. 23:00 Berlin
 const stelleUhr = (iso: string) => {

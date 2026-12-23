@@ -36,6 +36,7 @@
  *   node tools/bau-vergleich.mjs [--katalog[=Pfad]] [basis] [kandidat]    Vorgabe: origin/main gegen HEAD
  * `--katalog` legt den echten `anilist-katalog.json` (Hauptordner, oder Pfad) in den Ersatz-Cache; ohne ihn läuft der Katalogpfad nicht mit.
  * Jede vom Bau gebrauchte Cache-Datei aus `data/cache-register.json`, die der Ersatz nicht schreibt, steht als „nicht mitgemessen: …“ im Ergebnis (`bau-vergleich-eingaben.mjs`).
+ * Titel, deren Anbieter-Wege schon der Basisbau anders schreibt als der ausgelieferte Bestand, stehen als „nicht mitgemessen: N Titel“ (`bau-vergleich-treue.mjs`).
  * TV-Termine und ihre Folgennummern entstehen in beiden Bauten aus `data/tv-programm.json` und den Folgenlisten unter `data/`; die Zeile „TV-Zuordnung“ zählt sie je Bau, auch bei „gleich“.
  * Was sie nicht zeigt: Änderungen an Schreibern (`fetch-*`) und Bedingungen, die im Bau nie greifen (z. B. die Staffel-Spanne in `spaetereStaffel`, `pipeline/lib/tv-termine.ts`).
  * `REIHEN_QUELLE` und `SITE_URL` aus der Umgebung gelten für beide Bauten und stehen im Namen der Ablage (`bau-vergleich-ablage.mjs`).
@@ -58,6 +59,7 @@ import { glatt } from './bau-vergleich-glatt.mjs'
 import { logge } from './bau-vergleich-log.mjs'
 import { versorgeModule } from './bau-vergleich-module.mjs'
 import { beschreibeDatei } from './bau-vergleich-stand.mjs'
+import { treueHinweise } from './bau-vergleich-treue.mjs'
 import { katalogHinweiseAusgeben } from './bau-vergleich-katalog.mjs'
 import { basisRotMeldung } from './bau-vergleich-protokoll.mjs'
 import { raeumeVerwaisteBaeume } from './bau-vergleich-reste.mjs'
@@ -181,6 +183,7 @@ if (!basisProtokoll.startsWith('exit 0')) {
   console.error(basisRotMeldung(basisProtokoll, basis.slice(0, 12), a))
   process.exit(EXIT.BAU_BASIS)
 }
+const treue = treueHinweise(git, basis, a)
 logge('Bau B (Kandidat) beginnt')
 const b = baueOderBeende(kandidat, basis)
 logge('Bau B (Kandidat) fertig, Vergleich beginnt')
@@ -203,7 +206,7 @@ logge(`Vergleich fertig: ${verschieden.length} verschiedene Dateien`)
 if (!verschieden.length) {
   console.log(`gleich: ${kandidat.slice(0, 12)} schreibt dasselbe wie ${basis.slice(0, 12)}`)
   for (const zeile of gleichTrotzDatenHinweis(git, basis, kandidat)) console.log(zeile)
-  for (const zeile of [...einstellungsZeilen(KATALOG_CACHE, process.env), tvZeileFuerAblagen(a, b), ...ungemessen, ...warnung]) console.log(zeile)
+  for (const zeile of [...einstellungsZeilen(KATALOG_CACHE, process.env), tvZeileFuerAblagen(a, b), ...ungemessen, ...treue, ...warnung]) console.log(zeile)
   process.exit(EXIT.GLEICH)
 }
 const standKontext = { git, basis, glatt, eigene: new Set(eigeneAenderungen(git, basis, kandidat).map((e) => e.pfad)) }
@@ -216,6 +219,6 @@ if (warnung.length) {
   console.log(fremdeUnterschiede(verschieden, vonBasisGeaendert(git, abstand, basis)) ?? 'Keine der verschiedenen Dateien hat die Basis seit der Merge-Basis geändert.')
   for (const zeile of warnung) console.log(zeile)
 }
-for (const zeile of [tvZeileFuerAblagen(a, b), ...ungemessen]) console.log(zeile)
+for (const zeile of [tvZeileFuerAblagen(a, b), ...ungemessen, ...treue]) console.log(zeile)
 console.log(`VERSCHIEDEN (${verschieden.length} Dateien) — Einzelheiten: ${a} gegen ${b}`)
 process.exit(EXIT.VERSCHIEDEN)

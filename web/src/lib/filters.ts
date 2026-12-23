@@ -333,7 +333,7 @@ export function releaseMatches(
   if (x.land.length && x.land.includes(herkunftOderUnbekannt(title))) return false
 
   if (f.years.length && !f.years.includes(release.year)) return false
-  if (f.confirmedOnly && release.schedule.estimated) return false
+  if (f.confirmedOnly && (release.schedule.estimated || release.gemeldet)) return false
   if (f.confirmedExcluded && !release.schedule.estimated) return false
   if (f.kostenlosOnly && (!title || !kostenloseFolgen(title))) return false
   if (f.kostenlosExcluded && title && kostenloseFolgen(title)) return false

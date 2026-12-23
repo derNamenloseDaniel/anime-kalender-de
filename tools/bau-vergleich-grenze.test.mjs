@@ -11,7 +11,7 @@ import { BEHALTEN_ANZAHL, BEHALTEN_TAGE, ablageEintraege, raeumeAlteAblagen, ueb
 const TAG = 24 * 60 * 60 * 1000
 const JETZT = Date.UTC(2026, 11, 6, 12, 0, 0)
 const hex = (i) => i.toString(16).padStart(12, '0')
-const name = (i) => `${hex(i)}-auf-${hex(i)}-ersatz3`
+const name = (i) => `${hex(i)}-auf-${hex(i)}-ersatz4`
 /** `n` Ablagen, die i-te `alterTage(i)` Tage alt; i = 0 ist die jüngste. */
 const ablagen = (n, alterTage) => Array.from({ length: n }, (_, i) => ({ name: name(i), mtimeMs: JETZT - alterTage(i) * TAG }))
 

@@ -32,7 +32,8 @@ pruefe('Kontrolle: „Ads“ im Namen ohne Werbetarif-Endung bleibt', providerNa
 /** Die Wege, die der Bau aus diesen JustWatch-Einträgen für Titel ohne Weg anlegt: je Titel die Namen. */
 function wegeNamen(jw: Record<string, JwEintrag>, ids: number[]): Map<number, string[]> {
   const titles = new Map<number, Title>(ids.map((id) => [id, { id, streams: [], keywords: [], genres: [] } as unknown as Title]))
-  ergaenzeWegeOhneWeg({ titles, jw, handNein: new Set(), tmdbMehrdeutig: new Set(), istTot: () => false })
+  const keine = new Set<string>()
+  ergaenzeWegeOhneWeg({ titles, jw, handNein: keine, tmdbMehrdeutig: keine, istTot: () => false })
   return new Map(ids.map((id) => [id, (titles.get(id)?.watchLinks ?? []).map((w) => w.name)]))
 }
 

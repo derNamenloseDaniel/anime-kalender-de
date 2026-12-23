@@ -1,7 +1,7 @@
 import { istKeineTitelseite } from './11-7-wege-aus-terminen.ts'
 import { type AdnData, type AdnShow } from '../lib/adn.ts'
 import { normSchluessel } from '../lib/util.ts'
-import { ADN_CALENDAR_URL, adnKatalogUrl } from './grundlagen.ts'
+import { ADN_CALENDAR_URL, adnKatalogUrl } from '../lib/adn-quellen.ts'
 import { type Release, type Title } from '../../shared/types.ts'
 
 const SERIE_IN_ADRESSE = /\/de\/video\/(\d+)(?:[-/?#]|$)/

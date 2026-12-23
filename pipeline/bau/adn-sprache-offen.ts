@@ -1,4 +1,4 @@
-import { ADN_CALENDAR_URL, adnKatalogShow } from './grundlagen.ts'
+import { ADN_CALENDAR_URL, adnKatalogShow } from '../lib/adn-quellen.ts'
 import { log } from '../lib/util.ts'
 import { type DubCheck } from '../lib/dub-confirmed.ts'
 import { type PlatformId, type Release, type Title } from '../../shared/types.ts'

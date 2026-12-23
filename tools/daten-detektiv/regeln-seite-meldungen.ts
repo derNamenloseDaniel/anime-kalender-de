@@ -4,19 +4,22 @@
  */
 import { createElement as h } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
+import { Fortschritt } from '../../web/src/components/detail/fortschritt.tsx'
 import { wegZiel } from '../../web/src/components/detail/pillen-ziel.ts'
 import { termineDesWegs } from '../../web/src/components/detail/weg-termine.ts'
 import { VerpasstKarte } from '../../web/src/components/verpasst/VerpasstKarte.tsx'
 import type { Dataset } from '../../web/src/lib/data.ts'
+import { neuesteErschienen } from '../../web/src/lib/gesehen.ts'
 import { translate } from '../../web/src/lib/i18n.tsx'
 import { ordneVerpasst, type VerpasstEintrag } from '../../web/src/lib/verpasst.ts'
+import { deutscheBereicheDerWege } from '../../shared/folgen-flagge.ts'
 import { merkbareTermine } from '../../shared/logic.ts'
 import { primeUebersicht } from '../../shared/prime-uebersicht.ts'
 import type { StreamLink, Title } from '../../shared/types.ts'
 import { titelName } from './laden.ts'
 import { regel, type Regel, type Treffer } from './regel.ts'
 import { folgenDesKastens } from './regeln-seite-panel.ts'
-import { tagUndUhr, type SeitenBestand as Bestand } from './seite-hilfen.ts'
+import { jeTitel, tagUndUhr, type SeitenBestand as Bestand } from './seite-hilfen.ts'
 import { ausstehende, hoechstensAngaben, kastenVon, type Bereich, type KastenSicht, type Option } from './seite-kasten.ts'
 import { sichtVon } from './seite-sicht.ts'
 
@@ -116,4 +119,51 @@ export function kalenderknopfOhneTermin(b: Bestand, kasten: KastenSicht = kasten
     }
   }
   return regel('DD-46', 'Kalenderknopf an einem Weg ohne künftigen Termin', 'Besucher trägt sich einen Termin ein, an dem dort nichts erscheint', geprueft, treffer)
+}
+
+/** Das Feld „gesehen bis“ eines Favoriten als HTML, leer ohne Feld. */
+export type FeldHtml = (t: Title) => string
+
+const feldVon = (b: Bestand): FeldHtml => {
+  const s = sichtVon(b)
+  const data = { events: s.events, releasesByTitle: jeTitel(s.releases) } as Pick<Dataset, 'events' | 'releasesByTitle'> as Dataset
+  return (t) => renderToStaticMarkup(h(Fortschritt, { data, title: s.panelTitel(t), antwort: s.antwortVon(t) }))
+}
+
+/** Bis zu welcher Folge sich etwas eintragen lässt; `ganz` beim Häkchen (Film, Einzelfolge), `undefined` ohne Feld. */
+export function hoechstwertImFeld(html: string): number | 'ganz' | undefined {
+  if (html.includes('type="checkbox"')) return 'ganz'
+  const max = / max="(\d+)"/.exec(html)?.[1]
+  return max ? Number(max) : undefined
+}
+
+/** Zeigt das Panel eine deutsche Fassung: Der Kasten nennt deutsche Folgen oder einen deutschen Film, oder eine sichtbare Pille führt zu einem Weg mit deutschem Ton. */
+function zeigtDeutsch(b: Bestand, t: Title, kasten: KastenSicht): boolean {
+  const antwort = sichtVon(b).antwortVon(t)
+  if (folgenDesKastens(antwort) || (antwort?.art === 'film' && antwort.hatSynchro)) return true
+  if (!(t.streams ?? []).some((w) => w.dub === true)) return false
+  return kasten(t).some(({ gruppe, angaben }) => angaben.some((a) => a.optionen.some((o) => wegeDerOption(t, gruppe, o).some((w) => w.dub === true))))
+}
+
+/**
+ * DD-47: „Gesehen bis“ fehlt einem Favoriten, obwohl das Panel eine deutsche Fassung zeigt (Bright: Samurai Soul), endet vor der höchsten deutschen Folge
+ * (Bereiche der Pillen, Kalender; höchstens die Gesamtzahl) oder geht über die Gesamtzahl des Titels hinaus. Ein Häkchen steht für das ganze Werk.
+ */
+export function gesehenBisFalsch(b: Bestand, feld: FeldHtml = feldVon(b), kasten: KastenSicht = kastenVon(b)): Regel {
+  const s = sichtVon(b)
+  const { heute, uhr } = tagUndUhr(s.jetzt)
+  const treffer: Treffer[] = []
+  let geprueft = 0
+  for (const t of b.titles) {
+    const bis = hoechstwertImFeld(feld(t))
+    if (bis === undefined && !zeigtDeutsch(b, t, kasten)) continue
+    geprueft++
+    if (bis === undefined) treffer.push(fund(t, `${t.id}|fehlt`, ': auf Deutsch verfügbar, aber als Favorit ohne „gesehen bis“'))
+    if (typeof bis !== 'number') continue
+    const hoechste = Math.max(neuesteErschienen(s.events, t.id, heute, uhr), ...deutscheBereicheDerWege(s.panelTitel(t)).map((r) => r.to))
+    const gesamt = t.episodes ?? Infinity
+    if (bis < Math.min(hoechste, gesamt)) treffer.push(fund(t, `${t.id}|unter`, `: „gesehen bis“ endet bei ${bis}, auf Deutsch gibt es Folge ${Math.min(hoechste, gesamt)}`))
+    if (bis > gesamt) treffer.push(fund(t, `${t.id}|ueber`, `: „gesehen bis“ geht bis ${bis}, der Titel hat ${gesamt} Folgen`))
+  }
+  return regel('DD-47', '„Gesehen bis“ fehlt oder endet bei der falschen Folge', 'Favorit kann seinen Stand nicht oder nur falsch eintragen', geprueft, treffer)
 }

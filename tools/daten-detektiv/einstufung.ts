@@ -54,6 +54,7 @@ export const EINSTUFUNG: Record<string, Einstufung> = {
   'DD-44': { wirkung: 3, sicherheit: 1.0, empfehlung: 'nein', stichprobe: '23.12.2026: 0 von 201 Karten; mit der Oberfläche vor PR 7802 14 von 201, alle laufende Staffeln (Black Clover Staffel 2 „von 13“ bei 7)' },
   'DD-45': { wirkung: 2, sicherheit: 1.0, empfehlung: 'nein', stichprobe: '23.12.2026: 2 von 850 Bereichen, beide echt (Aura: zweimal freenet meinVOD; Der Junge und das Biest: „Prime Video“ und „Amazon Prime“); vor PR 7812 44 von 866' },
   'DD-46': { wirkung: 3, sicherheit: 1.0, empfehlung: 'nein', stichprobe: '23.12.2026: 0 von 22 Knöpfen an Wegen; vor PR 7812 3 von 25 (Berserk zweimal unter Kauf / Leihe, Peter Pan im Prime-Abo)' },
+  'DD-47': { wirkung: 2, sicherheit: 1.0, empfehlung: 'nein', stichprobe: '23.12.2026: 1 von 2.856 Titeln, echt (Shin-chan: bei Prime auf Deutsch, keine Folgenzahl bekannt); vor PR 7804 2.621 von 2.856, darunter Bright: Samurai Soul' },
   'DD-25': { wirkung: 1, sicherheit: 0.5, empfehlung: 'nein', stichprobe: '08.10.2026: 0 von 158 ohne Handlung haben eine aniSearch-Beschreibung' },
   'DD-14': { wirkung: 2, sicherheit: 0.5, empfehlung: 'hart', stichprobe: '08.10.2026: 0 Treffer' },
   'DD-15': { wirkung: 2, sicherheit: 0.5, empfehlung: 'hart', stichprobe: '08.10.2026: 0 Treffer (franchises.json führt nur Reihen ab zwei Gliedern)' },

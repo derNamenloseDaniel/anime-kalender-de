@@ -1,6 +1,6 @@
 /**
  * Seiten-Detektiv (21.12.2026): rechnet jede abgeleitete Anzeige der Seite mit den Funktionen der Oberfläche und hält zwei Anzeigen derselben Tatsache
- * gegeneinander (`tools/daten-detektiv/regeln-seite*.ts`, DD-27 bis DD-46). Liest `public/data` und `data/`, schreibt nur die Ergebnisdatei.
+ * gegeneinander (`tools/daten-detektiv/regeln-seite*.ts`, DD-27 bis DD-47). Liest `public/data` und `data/`, schreibt nur die Ergebnisdatei.
  * Endet mit Exit 0, auch bei Funden: Funde sind Meldungen (`tools/seiten-detektiv-melden.mjs`), kein Rot; nur ein Absturz macht den Lauf rot.
  *
  *   npx tsx tools/seiten-detektiv.ts [--aus seiten-detektiv.json] [--heute 2026-12-21]

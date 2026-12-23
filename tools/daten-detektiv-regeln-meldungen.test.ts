@@ -1,7 +1,7 @@
 /**
- * Seiten-Detektiv, Regeln zu Daniels Meldungen vom 22.12.2026 (DD-44 bis DD-46, `regeln-seite-meldungen.ts`, `seite-kasten.ts`): Fixture-Bestand, kein
- * Zugriff auf `public/data`. Karte und Antwortkasten rendert die echte Oberfläche; der gemeldete Fehler wird je Regel eingespielt (Stand vor PR 7802
- * und PR 7812). Liest `seite-kasten.ts` den Kasten nach einem Umbau der Oberfläche nicht mehr, wird der Abschnitt „Kasten lesen“ rot.
+ * Seiten-Detektiv, Regeln zu Daniels Meldungen vom 22.12.2026 (DD-44 bis DD-47, `regeln-seite-meldungen.ts`, `seite-kasten.ts`): Fixture-Bestand, kein
+ * Zugriff auf `public/data`. Karte, Antwortkasten und Feld rendert die echte Oberfläche; der gemeldete Fehler wird je Regel eingespielt (Stand vor
+ * PR 7802, PR 7812 und PR 7804). Liest `seite-kasten.ts` den Kasten nach einem Umbau der Oberfläche nicht mehr, wird der Abschnitt „Kasten lesen“ rot.
  */
 import assert from 'node:assert/strict'
 import { createElement as h } from 'react'
@@ -9,9 +9,10 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { expandEvents } from '../shared/logic.ts'
 import { berlinToUtc } from '../shared/time.ts'
 import type { Release, StreamLink, Title, WatchLink } from '../shared/types.ts'
+import { Fortschritt } from '../web/src/components/detail/fortschritt.tsx'
 import { VerpasstMarke } from '../web/src/components/verpasst/VerpasstMarke.tsx'
 import type { Regel } from './daten-detektiv/regel.ts'
-import { anbieterMehrfach, bezugAufKarte, kalenderknopfOhneTermin, karteVon, verpasstGegenPanel } from './daten-detektiv/regeln-seite-meldungen.ts'
+import { anbieterMehrfach, bezugAufKarte, gesehenBisFalsch, hoechstwertImFeld, kalenderknopfOhneTermin, karteVon, verpasstGegenPanel } from './daten-detektiv/regeln-seite-meldungen.ts'
 import type { SeitenBestand as Bestand } from './daten-detektiv/seite-hilfen.ts'
 import { bereicheVon, hoechstensAngaben, kastenHtmlVon, kastenVon, type Bereich, type KastenSicht } from './daten-detektiv/seite-kasten.ts'
 import { sichtVon } from './daten-detektiv/seite-sicht.ts'
@@ -203,7 +204,65 @@ const BERSERK_TERMINE = [aniverse('berserk-1', 900001, '2026-10-01', 1, 13), ani
   assert.equal(kalenderknopfOhneTermin(disc, () => assert.fail('nicht gerendert')).geprueft, 0)
 }
 
+// ---- DD-47: „gesehen bis“ ----
+{
+  assert.equal(hoechstwertImFeld('<input type="number" min="0" max="24" value=""/>'), 24)
+  assert.equal(hoechstwertImFeld('<input type="checkbox"/>'), 'ganz')
+  assert.equal(hoechstwertImFeld(''), undefined)
+
+  const crWeg = (serie: string, extra: Partial<StreamLink> = {}) => weg({ platform: 'crunchyroll', url: cr(serie), ...extra })
+  const bright = titel(900041, { format: 'MOVIE', episodes: 1, streams: [weg({ platform: 'netflix', url: 'https://www.netflix.com/title/2' })] })
+  const fertig = titel(900042, { streams: [crWeg('FE')] })
+  /* Trinity Seven: Folgen 2–12 auf Deutsch, elf an der Zahl, die höchste ist die zwölfte. */
+  const teilweise = titel(900043, { streams: [crWeg('TE', { dubRanges: teil(2, 12) })] })
+  const laufend = titel(900044, { jpYear: 2026, jpEnd: undefined, episodes: 13, streams: [crWeg('LA')] })
+  const kuenftig = titel(900045, { jpYear: 2027, jpEnd: undefined, streams: [crWeg('KU')] })
+  const ohneTon = titel(900046, { streams: [crWeg('OT', { dub: undefined })], jpEnd: undefined, jpYear: 2026 })
+  const titles = [bright, fertig, teilweise, laufend, kuenftig, ohneTon]
+  const releases = [woche('la', 900044, '2026-11-08', 13), woche('ku', 900045, '2027-01-10', 12)]
+  const b = bestand(titles, releases)
+  const r = gesehenBisFalsch(b)
+  assert.deepEqual([r.id, r.name, r.folge], ['DD-47', '„Gesehen bis“ fehlt oder endet bei der falschen Folge', 'Favorit kann seinen Stand nicht oder nur falsch eintragen'])
+  assert.deepEqual(r.treffer, [], 'nach PR 7804 hat jeder verfügbare Titel ein Feld bis zur richtigen Folge')
+  assert.equal(r.geprueft, 4, 'Nenner: verfügbare Titel; künftiger Start und Weg ohne deutschen Ton nicht')
+
+  /* Stand vor PR 7804: Das Feld kennt nur den Kalender. */
+  const data = { events: b.events, releasesByTitle: new Map() } as never
+  const alt = gesehenBisFalsch(b, (t) => renderToStaticMarkup(h(Fortschritt, { data, title: t, antwort: undefined })))
+  assert.deepEqual(keys(alt), ['900041|fehlt', '900042|fehlt', '900043|fehlt'], 'Film, fertige und teilweise deutsche Serie ohne Termin; die laufende Serie steht im Kalender')
+  assert.equal(alt.treffer[0]!.text, 'Name 900041 (2015, 1 Fg.): auf Deutsch verfügbar, aber als Favorit ohne „gesehen bis“')
+  assert.equal(alt.treffer[0]!.ort, '/t/t900041/')
+  assert.equal(alt.geprueft, 4)
+
+  /* Das Feld endet bei der falschen Folge (erste Fassung von PR 7804: Zahl der Termine statt der Folgennummer). */
+  const bis = (n: number) => `<input type="number" max="${n}"/>`
+  const mit = (t: Title, n: number, plan: Release[] = []) => gesehenBisFalsch(bestand([t], plan), () => bis(n)).treffer.map((x) => x.text.split('Fg.)')[1])
+  assert.deepEqual(mit(teilweise, 11), [': „gesehen bis“ endet bei 11, auf Deutsch gibt es Folge 12'], 'Anzahl statt Nummer')
+  assert.deepEqual(mit(teilweise, 12), [])
+  assert.deepEqual(mit(teilweise, 13), [': „gesehen bis“ geht bis 13, der Titel hat 12 Folgen'])
+  assert.deepEqual(mit(laufend, 6, releases), [': „gesehen bis“ endet bei 6, auf Deutsch gibt es Folge 7'], 'auch der Kalender kennt die höchste Folge')
+  assert.deepEqual(mit(titel(900047, { streams: [crWeg('UE', { dubRanges: teil(1, 14) })] }), 12), [], 'Bereiche über die Gesamtzahl hinaus zählen nur bis zu ihr')
+  const ohneZahl = titel(900048, { episodes: undefined, streams: [crWeg('OZ', { dubRanges: teil(1, 100) })] })
+  assert.deepEqual([mit(ohneZahl, 99).length, mit(ohneZahl, 100).length, mit(ohneZahl, 101).length], [1, 0, 0], 'ohne Gesamtzahl gibt es kein „zu weit“')
+  assert.deepEqual(gesehenBisFalsch(bestand([teilweise]), () => '<input type="checkbox"/>').treffer, [], 'ein Häkchen steht für das ganze Werk')
+
+  /* Shin-chan: Prime verkauft ihn auf Deutsch, der Kasten nennt keine Folgenzahl. Dann entscheidet die sichtbare Pille. */
+  const shinChan = titel(900049, { episodes: undefined, streams: [weg({ url: seite('B0OT'), dub: undefined }), weg({ url: seite('B0SHIN'), zugang: 'kauf' })] })
+  const ohneFeld = (t: Title, antwort: unknown, plan: Release[] = []) => {
+    const c = bestand([t], plan)
+    if (antwort) sichtVon(c).antwortVon = () => antwort as never
+    return keys(gesehenBisFalsch(c, () => '', antwort ? undefined : kastenVon(c)))
+  }
+  assert.deepEqual(ohneFeld(shinChan, undefined), ['900049|fehlt'])
+  assert.deepEqual(ohneFeld(kuenftig, undefined, releases), [], 'vor der ersten Folge zeigt der Kasten den Weg nicht')
+  const nurDisc = titel(900050, { format: 'MOVIE', episodes: 1 })
+  assert.deepEqual(ohneFeld(nurDisc, { art: 'film', hatSynchro: true }), ['900050|fehlt'], 'deutscher Film ohne Weg')
+  assert.deepEqual(ohneFeld(nurDisc, { art: 'film', hatSynchro: false }), [])
+  assert.deepEqual(ohneFeld(nurDisc, { art: 'ohne', hatSynchro: true }), [], 'nur ein Film trägt die Angabe')
+  assert.deepEqual(keys(gesehenBisFalsch(bestand([ohneTon]), () => '', () => assert.fail('ohne deutschen Weg wird nicht gerendert'))), [])
+}
+
 // ---- Liste: die Regeln laufen im täglichen Lauf ----
-assert.deepEqual(regelnSeite(bestand([])).map((r) => r.id).slice(17), ['DD-44', 'DD-45', 'DD-46'])
+assert.deepEqual(regelnSeite(bestand([])).map((r) => r.id).slice(17), ['DD-44', 'DD-45', 'DD-46', 'DD-47'])
 
 console.log('ok daten-detektiv-regeln-meldungen')

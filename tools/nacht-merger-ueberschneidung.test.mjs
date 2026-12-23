@@ -29,7 +29,7 @@ function pruefe(name, ok, info = '') {
 function fahre(optionen, laufOptionen = {}) {
   const z = zaehlerWelt(optionen)
   const alle = []
-  const welt = echteWelt({ gh: z.gh, git: z.git, stufeAus: z.stufeAus, repo: 'o/r', zeileAus: (t) => alle.push(t), zugAktiv: () => true })
+  const welt = echteWelt({ gh: z.gh, git: z.git, stufeAus: z.stufeAus, repo: 'o/r', zeileAus: (t) => alle.push(t), zugAktiv: () => true, zugTests: () => ({ art: 'frei', zeilen: [] }) })
   welt.warte = () => {}
   welt.nachziehen = (n) => {
     alle.push(`NACHZIEHEN-AUFRUF #${n}`)

@@ -1,0 +1,131 @@
+/**
+ * Belegte Geschichte je Titel (Issue 7938): Prüfung je Art und je Regel an Fixtures, nie am Bestand.
+ *
+ *   npx tsx pipeline/check-titel-geschichte.ts
+ */
+import { createElement as h } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import type { GeschichteEintrag, NewsEintrag, NewsMeldung } from '../shared/types.ts'
+import { fehlerAm, leseGeschichten, ohneWiderlegteErstmaligkeit, sagtErstmals, fruehererStreamBelegt } from './lib/titel-geschichte.ts'
+import { erstmalsTrotzGeschichte } from '../tools/daten-detektiv/regeln-seite-geschichte.ts'
+import { felderAenderungen } from './lib/news-felder-fest.ts'
+import { uebersetzeDatei } from './lib/ausgabe-kennung.ts'
+import { mitGeschichte, type Zeile } from '../web/src/components/detail/neuigkeiten-regeln.ts'
+import { NeuigkeitenKarte } from '../web/src/components/detail/neuigkeiten.tsx'
+import { artLabel, newsSatz } from '../web/src/lib/news-text.ts'
+import type { Dataset } from '../web/src/lib/data.ts'
+
+let fehler = 0
+function pruefe(name: string, ok: boolean): void {
+  console.log(`  ${ok ? '✔' : '✖'} ${name}`)
+  if (!ok) fehler++
+}
+
+const URL_A = 'https://www.anime2you.de/news/1/'
+const roh = (art: string, mehr: Record<string, unknown> = {}) => ({ art, am: '2023-02-09', platform: 'primevideo', sources: [URL_A], zitat: 'z', veroeffentlichtAm: '2023-01-25', ...mehr })
+
+console.log('\nLader: je Art, ohne sources kein Eintrag')
+const gut: Record<string, Record<string, unknown>> = {
+  lief: roh('lief'),
+  abgang: roh('abgang'),
+  rueckkehr: roh('rueckkehr'),
+  disc: { art: 'disc', am: '2023-05-19', ausgabe: 'Blu-ray', sources: [URL_A] },
+  messung: { art: 'messung', am: '2026-12-23', platform: 'primevideo', ton: 'Japanisch', gemessenAm: '2026-12-23', widerlegt: '2026-12-21', sources: [URL_A] },
+}
+for (const [art, e] of Object.entries(gut)) {
+  pruefe(`${art}: vollständig ist in Ordnung`, fehlerAm(e).length === 0)
+  pruefe(`${art}: ohne sources ein Fehler`, fehlerAm({ ...e, sources: [] }).some((f) => f.startsWith('sources')))
+}
+pruefe('unbekannte Art', fehlerAm(roh('neu')).some((f) => f.startsWith('unbekannte art')))
+pruefe('kein Tag', fehlerAm(roh('lief', { am: '2023-02' })).length === 1)
+pruefe('unbekannte Plattform', fehlerAm(roh('lief', { platform: 'xy' })).length === 1)
+pruefe('ohne platform', fehlerAm(roh('lief', { platform: undefined })).length === 1)
+pruefe('disc ohne ausgabe', fehlerAm({ ...gut.disc, ausgabe: undefined }).length === 1)
+pruefe('Magazin ohne Zitat', fehlerAm(roh('abgang', { zitat: undefined })).length === 1)
+pruefe('Magazin ohne Veröffentlichungstag', fehlerAm(roh('rueckkehr', { veroeffentlichtAm: undefined })).length === 1)
+pruefe('Messung ohne ton', fehlerAm({ ...gut.messung, ton: undefined }).length === 1)
+pruefe('Messung ohne gemessenAm', fehlerAm({ ...gut.messung, gemessenAm: undefined }).length === 1)
+pruefe('widerlegt nur an messung', fehlerAm(roh('lief', { widerlegt: '2026-12-21' })).length === 1)
+pruefe('Quelle ohne Adresse', fehlerAm(roh('lief', { sources: ['anime2you'] })).length === 1)
+
+const YAML = `- anilistId: 7
+  eintraege:
+    - { art: lief, am: '2023-02-09', platform: primevideo, kanal: Aniverse, sources: ['${URL_A}'], zitat: z, veroeffentlichtAm: '2023-01-25' }
+    - { art: messung, am: '2026-12-23', platform: primevideo, ton: Japanisch, gemessenAm: '2026-12-23', widerlegt: '2026-12-21', sources: ['https://www.amazon.de/x'] }
+    - { art: disc, am: '2023-05-19', ausgabe: Blu-ray, sources: ['https://www.anisearch.de/article/1'] }
+    - { art: rueckkehr, am: '2026-12-21', platform: primevideo, sources: ['https://www.anime2you.de/news/2/'], zitat: z, veroeffentlichtAm: '2026-12-21' }
+`
+const geschichten = leseGeschichten(YAML)
+const liste = geschichten[7]!
+pruefe('Reihenfolge: neuestes zuerst, Messung unter ihrem Eintrag', liste.map((g) => g.art).join() === 'rueckkehr,messung,disc,lief')
+pruefe('Beleg trägt Adresse, Name, Veröffentlichung', liste[3]!.beleg.url === URL_A && liste[3]!.beleg.name === 'anime2you.de' && liste[3]!.beleg.veroeffentlichtAm === '2023-01-25')
+let wirft = false
+try {
+  leseGeschichten("- anilistId: 7\n  eintraege:\n    - { art: lief, am: '2023-02-09', platform: primevideo }\n")
+} catch {
+  wirft = true
+}
+pruefe('ein Eintrag ohne sources bricht ab', wirft)
+pruefe('Kennung wird in die Ausgabe-Kennung übersetzt', Object.keys(uebersetzeDatei('geschichte.json', { 7: [] }, (id) => id + 1000) as object).join() === '1007')
+
+console.log('\nMeldungen: „erstmals“ und „Nach N Jahren“ entfallen')
+const meldung = (m: Partial<NewsMeldung>): NewsMeldung => ({ art: 'angekuendigt', platform: 'primevideo', datum: '2026-12-21', ...m })
+const eintrag = (m: NewsMeldung, titelId = 7, am = '2026-12-21'): NewsEintrag => ({ am, titelId, titel: 'T', slug: 't', meldungen: [m] })
+const nach = (m: NewsMeldung, g = geschichten, titelId = 7, am?: string): NewsMeldung => ohneWiderlegteErstmaligkeit([eintrag(m, titelId, am)], g)[0]!.meldungen[0]!
+
+const mitJahren = meldung({ jahre: 12, discSeitText: '3 Jahren', weiterer: true })
+pruefe('„Nach N Jahren“ und Disc-Dauer weg, weiterer bleibt', nach(mitJahren).jahre === undefined && nach(mitJahren).discSeitText === undefined && nach(mitJahren).weiterer === true)
+pruefe('der Satz sagt kein „endlich“ mehr', !newsSatz(nach(mitJahren)).includes('endlich') && newsSatz(mitJahren).includes('endlich'))
+pruefe('anderer Titel bleibt', nach(mitJahren, geschichten, 8).jahre === 12)
+pruefe('Stream erst nach dem Tag: bleibt', nach(meldung({ jahre: 12, datum: '2023-02-09' })).jahre === 12)
+const nurDisc = { 7: liste.filter((g) => g.art === 'disc') }
+pruefe('eine Disc ist kein früherer Stream', nach(mitJahren, nurDisc).jahre === 12)
+const nurAbgang = { 7: [{ ...liste[3]!, art: 'abgang' as const }] }
+pruefe('ein Abgang belegt den früheren Stream', nach(mitJahren, nurAbgang).jahre === undefined)
+const neu = meldung({ art: 'neu', datum: undefined })
+pruefe('neu beim selben Anbieter: „wieder“', nach(neu).frueher === 'gleich' && newsSatz(nach(neu)).startsWith('Wieder'))
+pruefe('neu bei anderem Anbieter: nicht „erstmals“, nicht „wieder“', nach({ ...neu, platform: 'crunchyroll' }).frueher === 'anderer' && newsSatz(nach({ ...neu, platform: 'crunchyroll' })).startsWith('Jetzt mit'))
+pruefe('Art-Marke sagt nicht mehr „Neu“', artLabel(nach(neu)) === 'Wieder auf Deutsch' && artLabel(neu) === 'Neu auf Deutsch')
+pruefe('neu zählt nach dem Tag des Eintrags', nach({ ...neu, datum: '2030-01-01' }, geschichten, 7, '2023-01-01').frueher === undefined)
+pruefe('„auch bei“ bleibt „auch bei“', nach({ ...neu, weiterer: true }).frueher === undefined)
+pruefe('sagtErstmals: Jahre, Disc-Dauer, erstes neu', sagtErstmals(meldung({ jahre: 5 })) && sagtErstmals(meldung({ discSeitText: 'x' })) && sagtErstmals(neu))
+pruefe('sagtErstmals: Ankündigung ohne Jahre und „auch bei“ nicht', !sagtErstmals(meldung({})) && !sagtErstmals({ ...neu, weiterer: true }) && !sagtErstmals({ ...neu, frueher: 'gleich' }))
+const vorher = [eintrag(meldung({ jahre: 12 }))]
+const jetzt = [eintrag(meldung({}))]
+pruefe('Wächter: belegtes Wegfallen ist kein Fehler', felderAenderungen(vorher, jetzt, fruehererStreamBelegt(geschichten)).length === 0)
+pruefe('Wächter: ohne Geschichte rot', felderAenderungen(vorher, jetzt).length === 1)
+pruefe('Wächter: andere Zahl bleibt rot', felderAenderungen(vorher, [eintrag(meldung({ jahre: 11 }))], fruehererStreamBelegt(geschichten)).length === 1)
+
+console.log('\nPanel')
+const zeile = (am: string, quelle: string): Zeile => ({ am, teilId: 7, m: { art: 'folgen', platform: 'primevideo', von: 1, quelle } })
+const posten = mitGeschichte([zeile('2027-01-01', 'https://x.de/neu'), zeile('2026-12-21', 'https://www.anime2you.de/news/2/'), zeile('2024-01-01', 'https://x.de/alt'), zeile('2020-01-01', 'https://x.de/uralt')], liste)
+pruefe('Meldung und Geschichte nach Tag, gleiche Quelle einmal', posten.map((p) => p.eintrag?.art ?? p.am).join() === '2027-01-01,rueckkehr,messung,2024-01-01,disc,lief,2020-01-01')
+pruefe('gleiche Adresse im Beleg zählt auch', mitGeschichte([{ ...zeile('2026-12-21', ''), m: { art: 'folgen', belege: [{ url: URL_A, name: 'a' }] } }], liste).length === liste.length)
+
+const data = { releaseBySlug: new Map(), releases: [], titleById: new Map() } as unknown as Dataset
+const erst = { id: 7, deErstausgabe: { von: '2023-05-19', synchro: true, publisher: 'Verlag X' } } as never
+const html = (g: GeschichteEintrag[]) => renderToStaticMarkup(h(NeuigkeitenKarte, { data, zeilen: [], erst, geschichte: g }))
+const voll = html(liste)
+const saetze = ['Laut anime2you.de zurück bei Prime Video, auf Deutsch', 'Prime Video führt nur Japanisch', 'Auf Blu-ray erschienen', 'Auf Deutsch bei Prime Video (Aniverse)']
+pruefe('alle vier stehen offen, in Reihenfolge', saetze.every((s, i) => voll.indexOf(s) > (i ? voll.indexOf(saetze[i - 1]!) : 0)))
+pruefe('Marken je Art', ['Rückkehr', 'Nachgeprüft', 'Disc', 'Start'].every((m) => voll.includes(`>${m}</span>`)))
+pruefe('Erstausgabe nicht doppelt', !voll.includes('Verlag X'))
+pruefe('ohne Disc in der Geschichte bleibt die Erstausgabe', html(liste.filter((g) => g.art !== 'disc')).includes('Verlag X'))
+const abgang: GeschichteEintrag = { art: 'abgang', am: '2026-09-20', platform: 'netflix', beleg: { url: URL_A, name: 'anime2you.de' } }
+pruefe('Abgang mit Tag', html([abgang]).includes('Nicht mehr bei Netflix'))
+pruefe('Abgang ohne genauen Tag', html([{ ...abgang, spaetestens: true }]).includes('Seit spätestens 20.09.2026 nicht mehr bei Netflix'))
+const fuenf = html([...liste, { ...abgang, am: '2020-01-01' }])
+pruefe('der fünfte steht hinter „mehr“', !fuenf.includes('Nicht mehr bei Netflix') && fuenf.includes('Alle 5 Meldungen'))
+
+console.log('\nSeiten-Detektiv DD-50')
+const bestandVon = (m: NewsMeldung, g = geschichten) => ({ titles: [{ id: 7, slug: 't-7', titleDe: 'Sieben' }], news: [eintrag(m)], geschichten: g }) as never
+const fund = erstmalsTrotzGeschichte(bestandVon(mitJahren))
+pruefe('„Nach N Jahren“ trotz früherem Stream ist ein Fund', fund.id === 'DD-50' && fund.geprueft === 1 && fund.treffer.length === 1 && fund.treffer[0]!.ort === '/t/t-7/' && fund.treffer[0]!.text.startsWith('Sieben'))
+pruefe('ohne Geschichte kein Fund', erstmalsTrotzGeschichte(bestandVon(mitJahren, {})).treffer.length === 0)
+pruefe('berichtigte Meldung zählt nicht', erstmalsTrotzGeschichte(bestandVon(nach(mitJahren))).geprueft === 0)
+
+if (fehler) {
+  console.error(`\n${fehler} Prüfung(en) rot.`)
+  process.exit(1)
+}
+console.log('\nBelegte Geschichte je Titel: alles grün.')

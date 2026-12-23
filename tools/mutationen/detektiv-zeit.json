@@ -19,5 +19,5 @@
   {"name": "anPunkten: Stempel ohne Zeit", "aenderungen": [{"datei": "tools/daten-detektiv/regeln-seite-zeit.ts", "suche": "(Stand ${stempel(p.jetzt)})", "ersetze": ""}], "tests": ["npx tsx tools/daten-detektiv-regeln-zeit.test.ts"]},
   {"name": "anPunkten: Nenner zählt nicht", "aenderungen": [{"datei": "tools/daten-detektiv/regeln-seite-zeit.ts", "suche": "geprueft += x.geprueft", "ersetze": "geprueft += 0"}], "tests": ["npx tsx tools/daten-detektiv-regeln-zeit.test.ts"]},
   {"name": "DD-49: Pille gegen Kasten fehlt", "aenderungen": [{"datei": "tools/daten-detektiv/regeln-seite-zeit.ts", "suche": "[gruppeGegenKasten, pilleMehrAlsKasten]", "ersetze": "[gruppeGegenKasten]"}], "tests": ["npx tsx tools/daten-detektiv-regeln-zeit.test.ts"]},
-  {"name": "Liste: Zeitregeln fehlen", "aenderungen": [{"datei": "tools/daten-detektiv/seiten-liste.ts", "suche": "...regelnMeldungen(b), ...regelnZeit(b)]", "ersetze": "...regelnMeldungen(b)]"}], "tests": ["npx tsx tools/daten-detektiv-regeln-zeit.test.ts"]}
+  {"name": "Liste: Zeitregeln fehlen", "aenderungen": [{"datei": "tools/daten-detektiv/seiten-liste.ts", "suche": "...regelnMeldungen(b), ...regelnZeit(b), erstmalsTrotzGeschichte(b)]", "ersetze": "...regelnMeldungen(b)]"}], "tests": ["npx tsx tools/daten-detektiv-regeln-zeit.test.ts"]}
 ]

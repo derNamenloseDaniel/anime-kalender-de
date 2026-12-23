@@ -4,7 +4,7 @@ import { gemerkt, holeMitNeuversuch, zusageVon, type NeuversuchOptionen } from '
 import { gibGrosseFrei, nachGrossen, nachKopfBild } from './kopf-bild-signal.ts'
 import { ecchiZeigen, istEcchi, ohneEcchi } from './ecchi.ts'
 import { merkeSammelartikel } from './sammel-belege.ts'
-import type { DiscAusgabe } from '@shared/types.ts'
+import type { DiscAusgabe, GeschichteEintrag, Geschichten } from '@shared/types.ts'
 import { gruppeVon } from '@shared/synopsis-gruppe.ts'
 import type { WochenDatei } from '@shared/wochen-datei.ts'
 import { DB_KACHEL_DATEI } from '@shared/datenbank-kacheln.ts'
@@ -512,6 +512,14 @@ let kinoZuletztPromise: Promise<Record<number, string>> | undefined
 export function loadKinoZuletzt(titleId: number): Promise<string | undefined> {
   kinoZuletztPromise ??= loadJson<Record<number, string>>('kino-zuletzt.json').catch(() => ({}))
   return kinoZuletztPromise.then((monate) => monate[titleId])
+}
+
+let geschichtenPromise: Promise<Geschichten> | undefined
+
+/** Belegte Geschichte eines Titels (`geschichte.json`, Issue 7938): eine kleine Datei, erst geladen, wenn ein Panel offen ist. */
+export function loadGeschichte(titleId: number): Promise<GeschichteEintrag[]> {
+  geschichtenPromise ??= loadJson<Geschichten>('geschichte.json').catch(() => ({}))
+  return geschichtenPromise.then((alle) => alle[titleId] ?? [])
 }
 
 const discGruppen = new Map<number, Promise<Record<number, DiscAusgabe[]>>>()

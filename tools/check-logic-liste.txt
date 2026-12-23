@@ -1263,3 +1263,4 @@ pipeline/check-cr-fremde-serie.ts
 tools/geraet-code-seite.test.ts
 pipeline/check-cr-folge-staffel.ts
 pipeline/check-merken-menue-lage.ts
+pipeline/check-titel-geschichte.ts

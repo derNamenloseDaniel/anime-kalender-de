@@ -19,6 +19,9 @@ export const SEITEN = {
   Titelseite: 't/21/',
 }
 
+/** Welche Seiten ein Profil misst. */
+export const SEITEN_JE_PROFIL = { pr: SEITEN, live: SEITEN }
+
 /**
  * TBT (ms, Obergrenze) und Performance (Punkte, Untergrenze) je Runner-Band (benchmarkIndex; Urteil: `lighthouse-urteil.mjs`, `grenzeFuer`).
  * Grundgrenze = schnelle Runner (≥ 3250), `-mittel` 2750–3250, `-langsam` darunter; Herleitung: betrieb/tbt-auf-den-runner-normiert-21-11-2026-nachlauf-datenbank.md, „TBT auf den Runner normiert“.

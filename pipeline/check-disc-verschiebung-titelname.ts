@@ -5,7 +5,7 @@
 import assert from 'node:assert/strict'
 import type { Release, Title } from '../shared/types.ts'
 import { verschiebungenAnwenden, type Verschiebung } from './lib/disc-verschiebungen.ts'
-import { titelnamenZuordnung, zaehlungPasst } from './lib/disc-verschiebungen-titelname.ts'
+import { titelnamenKetten, titelnamenZuordnung, zaehlungPasst } from './lib/disc-verschiebungen-titelname.ts'
 
 const ALT = '2026-12-10'
 const NEU = '2027-01-28'
@@ -80,6 +80,11 @@ const meldungen = (lauf: () => void): string[] => {
 }
 fall('mehrdeutige Zeilen stehen gezählt und benannt im Protokoll', () => meldungen(() => tage([disc('Probe 02', 900001), disc('Probe 02 X', 900001), disc('A', 900003), disc('B', 900004)], zeile('Probe Two'), zeile('Doppel'))), ['2 Disc-Verschiebungen über den Titelnamen mehrdeutig, nicht zugeordnet: probe two | doppel'])
 fall('eine Disc mit eigener Kette wird nicht als mehrdeutig gemeldet', () => meldungen(() => tage([disc('Probe 02', 900001)], zeile('Probe 02'), zeile('Probe Two'), zeile('Probe Adventure 02'))), [])
+
+fall('die Ketten tragen die Zeile der einen Disc', () => {
+  const d = disc('A', 900001)
+  return titelnamenKetten([d], titel, new Map([['probe two', [{ alt: ALT }]]]), new Set(), (n) => n.toLowerCase()).get(d)
+}, [{ alt: ALT }])
 
 fall('Zählung: Box, Staffel und Teil brauchen dieselbe Nummer in der Zeile', () => [
   zaehlungPasst('x', 'x box 1'),

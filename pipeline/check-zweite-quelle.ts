@@ -124,8 +124,20 @@ console.log('\nWiderlegen: The Irregular, Staffel 2, bei anderen Anbietern, nich
   const einstaffelig = { ...s2, staffeln: [{ nr: 2, angebote: s2.angebote }] }
   const irregular = (o: Partial<Release> = {}) => rel({ slug: 'auto-112300-primevideo', automatisch: true, ...o })
   const r = irregular()
-  pruefe('Aniverse fehlt, andere führen sie auf Deutsch → widerlegt, still', widerlegeDurchZweiteQuelle([r], { '7': einstaffelig }, HEUTE).length === 1 && r.widerlegt?.gemeldet === false && r.widerlegt.quelle === 'https://www.justwatch.com/de/Serie/x', r.widerlegt)
-  const nein = (name: string, release: Release, befund: JwBefundKurz) => pruefe(`Gegenfall: ${name}`, widerlegeDurchZweiteQuelle([release], { '7': befund }, HEUTE).length === 0 && !release.widerlegt, release.widerlegt)
+  /* Ein anderer Titel zeigt, dass JustWatch den Kanal Aniverse unter diesem Namen führt. */
+  const anderer = { '8': jw() }
+  pruefe('Aniverse fehlt, andere führen sie auf Deutsch → widerlegt, still', widerlegeDurchZweiteQuelle([r], { '7': einstaffelig, ...anderer }, HEUTE).length === 1 && r.widerlegt?.gemeldet === false && r.widerlegt.quelle === 'https://www.justwatch.com/de/Serie/x', r.widerlegt)
+  const nein = (name: string, release: Release, befund: JwBefundKurz) => pruefe(`Gegenfall: ${name}`, widerlegeDurchZweiteQuelle([release], { '7': befund, ...anderer }, HEUTE).length === 0 && !release.widerlegt, release.widerlegt)
+  const ohneKanal = (platform: Release['platform']) => irregular({ slug: `auto-7-${platform}`, platform, kanal: undefined })
+  nein('Plattform aniverse ohne Kanal: kein bekannter Name bei JustWatch', ohneKanal('aniverse'), einstaffelig)
+  nein('RTL+: kein bekannter Name bei JustWatch', ohneKanal('rtlplus'), einstaffelig)
+  nein('Kanal, den JustWatch nirgends so nennt', irregular({ kanal: 'ANIVERSE' }), einstaffelig)
+  const netflix = ohneKanal('netflix')
+  const mitNetflix = { '7': einstaffelig, '9': jw({ staffeln: undefined, angebote: [{ anbieter: 'Netflix', art: 'FLATRATE', audio: ['de'] }] }) }
+  pruefe('Netflix ist bekannt und fehlt hier → widerlegt', widerlegeDurchZweiteQuelle([netflix], mitNetflix, HEUTE).length === 1, netflix.widerlegt)
+  const netflixAnStaffel = { '7': einstaffelig, '9': jw({ angebote: undefined, staffeln: [{ nr: 1, angebote: [{ anbieter: 'Netflix', art: 'FLATRATE', audio: ['de'] }] }] }) }
+  pruefe('Name nur an einer Staffel gefunden: zählt auch', widerlegeDurchZweiteQuelle([ohneKanal('netflix')], netflixAnStaffel, HEUTE).length === 1)
+  nein('Netflix kommt in den Befunden nicht vor', ohneKanal('netflix'), einstaffelig)
   nein('der gemeldete Anbieter führt sie (auch ohne deutschen Ton)', irregular(), { ...einstaffelig, angebote: [prime, { ...aniverse, audio: ['ja'] }], staffeln: [{ nr: 2 }] })
   nein('niemand führt sie auf Deutsch', irregular(), { ...einstaffelig, angebote: [{ ...prime, audio: ['ja'] }], staffeln: [{ nr: 2 }] })
   nein('leerer Abruf', irregular(), { ...einstaffelig, angebote: [], staffeln: [{ nr: 2 }] })

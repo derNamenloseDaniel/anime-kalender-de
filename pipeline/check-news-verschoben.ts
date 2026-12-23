@@ -2,6 +2,8 @@
  * Verschobene Disc unter neuer Kennung (`lib/news-verschoben.ts`): „verschoben“ nur, wenn eine Artikelquelle am heutigen Termin den alten Tag
  * überholt hat. Nachbildung der Fälle vom 23.12.2026 (Sakamoto Days, Bocchi, Inazuma Eleven; Dragon Ball bleibt „zurückgezogen“).
  */
+import { festeUhr } from '../tools/feste-uhr.ts'
+import { baueNews } from './lib/news.ts'
 import { pflegeTerminverlauf, type DatiertNews, type TerminVerlauf } from './lib/news-verlauf.ts'
 import type { NewsArt, PlatformId, Release, Title } from '../shared/types.ts'
 
@@ -75,5 +77,14 @@ for (const [name, releases, titelId, aus] of bleibt) {
   pruefe(`bleibt zurückgezogen: ${name}`, e.anzahl === 1 && e.zurueck && e.ersetzt === undefined, e)
 }
 pruefe('ohne Termine bleibt es beim Rückzug', lauf(undefined, 900030).zurueck)
+
+/* Durch den echten Aufrufer: `baueNews` reicht die Termine an den Verlauf weiter. */
+const uhrZurueck = festeUhr('2026-12-23T12:00:00Z')
+const band = disc('vol1-900040', 900040, NEU, [ueberholt(), geltend()], { name: 'T', releaseType: 'disc', sources: [], year: 2026 })
+const alteMeldung: TerminVerlauf = { datum: ALT, art: 'disc', titelId: 900040, name: 'T900040', wurzel: 900040, platform: 'disc', quelle: `${ARTIKEL}1/`, am: '2026-12-10' }
+const news = baueNews([{ id: 900040, titleDe: 'T900040', streams: [] } as unknown as Title], [band], [], [], { zuerst: {}, termine: { 'auto-900040': [alteMeldung] } }, [], [], new Set(), [], [])
+uhrZurueck()
+const alt = news.flatMap((e) => e.meldungen).find((m) => m.release === 'auto-900040')
+pruefe('baueNews: die alte Meldung zeigt „verschoben“', alt?.ersetzt?.release === 'vol1-900040' && !alt.zurueckgezogen, news)
 
 if (fehler) process.exit(1)

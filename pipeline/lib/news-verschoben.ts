@@ -20,7 +20,7 @@ const istArtikel = (q: Quelle): boolean => !q.url.includes('anisearch.')
 /** Nennt das Release eine belegte Verschiebung weg von `alt`? Dann der neue Tag samt Beleg. */
 function verschobenVon(r: Release, alt: string): Nachfolger | undefined {
   const neu = r.schedule?.firstEpisodeDate
-  if (!neu || neu === alt) return undefined
+  if (!neu) return undefined
   const quellen = (r.quellen ?? []).filter(istArtikel)
   const ueberholt = quellen.some((q) => q.sagt === alt && q.stand === 'ueberholt' && q.grund === `Termin verschoben auf: ${neu}`)
   if (!ueberholt) return undefined

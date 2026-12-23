@@ -226,5 +226,4 @@
 {"datei":"pipeline/check-handbeleg-nummernsprung-bestand.ts","liest":"data/anbieter-staffeln.json","grund":"Bestandsprüfung (Z.21): die Staffellisten der Anbieter als Ganzes auf Nummernsprünge, kein fester Schlüssel"}
 {"datei":"pipeline/check-aniverse-wird-kanal-abschluss.ts","liest":"data/anisearch-dubs.json","grund":"setzt Testmarken über setzeMarkenFuerPruefung in einer Kulisse (AK_ROOT), liest die Datei nicht"}
 {"datei":"pipeline/check-cr-fremde-serie-bestand.ts","liest":"data/crunchyroll-dub.json","grund":"Bestandsprüfung: Serienliste der Crunchyroll-Dubs als Ganzes, kein fester Schlüssel"}
-{"datei":"pipeline/check-cr-fremde-serie.ts","liest":"data/crunchyroll-dub.json","grund":"Kulisse im Temp-Ordner (AK_ROOT): der Test legt die Datei selbst an, kein Lesen des echten Bestands"}
-{"datei":"pipeline/check-cr-fremde-serie.ts","liest":"data/justwatch-audio.json","grund":"Kulisse im Temp-Ordner (AK_ROOT): der Test legt die Datei selbst an, kein Lesen des echten Bestands"}
+{"datei":"pipeline/check-cr-fremde-serie-bestand.ts","liest":"data/crunchyroll-de-kennungen.json","grund":"Bestandsprüfung: alle gesuchten Kennungen als Ganzes, kein fester Schlüssel"}

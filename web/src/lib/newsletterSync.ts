@@ -1,5 +1,7 @@
 import { useSyncExternalStore } from 'react'
 import { dienstFetch } from './dienstFetch.ts'
+import type { ServerStand } from './favoriten-vereinigen.ts'
+import type { GesehenStand } from './gesehen-vereinigen.ts'
 import { speicherLesen, speicherLoeschen, speicherSchreiben } from './speicher.ts'
 
 /**
@@ -22,6 +24,7 @@ import { speicherLesen, speicherLoeschen, speicherSchreiben } from './speicher.t
 const TOKEN_KEY = 'newsletterSyncToken'
 /* Eigener Schlüssel: der alte `newsletterSyncSent` war der letzte Upload dieses Geräts, nicht der gemeinsame Stand (23.11.2026). */
 const BASIS_KEY = 'favoritenAbgleichBasis'
+const GESEHEN_BASIS_KEY = 'gesehenAbgleichBasis'
 const ALT_SENT_KEY = 'newsletterSyncSent'
 const MAIL_KEY = 'newsletterMail'
 const WORKER_URL = import.meta.env?.VITE_NEWSLETTER_API ?? ''
@@ -92,11 +95,15 @@ export function setSyncToken(token: string): void {
 /** Stand des letzten erfolgreichen Abgleichs (Basis der Vereinigung); `null` = noch nie. */
 export const gesendeterStand = (): string | null => speicherLesen(BASIS_KEY) ?? null
 export const merkeGesendet = (text: string): void => void speicherSchreiben(BASIS_KEY, text)
+/** Dasselbe für „gesehen bis“. */
+export const gesehenBasis = (): string | null => speicherLesen(GESEHEN_BASIS_KEY) ?? null
+export const merkeGesehenBasis = (text: string): void => void speicherSchreiben(GESEHEN_BASIS_KEY, text)
 export const vergissAltenSendestand = (): void => void speicherLoeschen(ALT_SENT_KEY)
 
 export function clearSyncToken(): void {
   speicherLoeschen(TOKEN_KEY)
   speicherLoeschen(BASIS_KEY)
+  speicherLoeschen(GESEHEN_BASIS_KEY)
   speicherLoeschen(ALT_SENT_KEY)
   speicherLoeschen(MAIL_KEY)
   melden()
@@ -119,11 +126,11 @@ export function setSyncMail(mail: string): void {
 
 /** Sendet die Liste und meldet, ob der Schlüssel noch gilt. */
 /** `ersetzen` nur nach Abholen und Vereinigen (Abgleich); sonst vereinigt der Dienst mit seinem Stand. */
-export async function pushFavorites(token: string, favorites: number[], ersetzen: boolean): Promise<number> {
+export async function pushFavorites(token: string, favorites: number[], ersetzen: boolean, gesehen?: GesehenStand): Promise<number> {
   const res = await dienstFetch(`${WORKER_URL}/favorites`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ token, favorites, ak: 1, ersetzen }),
+    body: JSON.stringify({ token, favorites, ak: 1, ersetzen, gesehen }),
   })
   const body = (await res.json()) as { ok?: boolean; count?: number; error?: string }
   if (res.status === 404) {
@@ -143,11 +150,15 @@ export async function pushFavorites(token: string, favorites: number[], ersetzen
  * die Liste jedes Abonnenten, gab sie aber nie heraus. Wer seine Browserdaten
  * löschte oder das Gerät wechselte, verlor sie deshalb, obwohl sie da waren.
  */
-export async function pullFavorites(token: string): Promise<number[]> {
+export const pullFavorites = async (token: string): Promise<number[]> => (await pullStand(token)).favoriten
+
+/** Favoriten und „gesehen bis“ in einem Abruf; `gesehen` fehlt bei einem Dienst, der es noch nicht kennt. */
+export async function pullStand(token: string): Promise<ServerStand> {
   const res = await dienstFetch(`${WORKER_URL}/favorites?token=${encodeURIComponent(token)}`)
   const body = (await res.json()) as {
     ok?: boolean
     favorites?: number[]
+    gesehen?: GesehenStand
     email?: string
     error?: string
   }
@@ -159,7 +170,7 @@ export async function pullFavorites(token: string): Promise<number[]> {
   // Der Dienst liefert die Adresse mit; sie bleibt hier liegen, damit die
   // Oberfläche sie nennen kann, statt im Konjunktiv zu bleiben.
   if (body.email) setSyncMail(body.email)
-  return body.favorites ?? []
+  return { favoriten: body.favorites ?? [], gesehen: body.gesehen }
 }
 
 /**

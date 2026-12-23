@@ -2,7 +2,7 @@ import { type Zugangsart } from '@shared/zugangsart.ts'
 import { gruppiereKaufwege } from './pillen.tsx'
 import { type Title } from '@shared/types.ts'
 import { falteTeilwege } from './wege-falten.ts'
-import { ohneGleicheWege } from './gleiche-wege.ts'
+import { einzelneWege, ohneGleicheWege } from './gleiche-wege.ts'
 import { bezugswegeOhneVerweisDoppel } from './weg-doppel.ts'
 
 /** Schlüssel einer Weg-Pille: Anbieter, Adresse und, wo ein Weg je Staffel geführt wird (Cartoons), sein Ausschnitt. */
@@ -45,9 +45,9 @@ export function sortiereNachZugang({ title }: {
       Der Disc-Reiter nimmt deshalb nur noch `kind: 'buy'` — Händler, die einen
       Datenträger verschicken.
     */
-    streamWege: gruppiereKaufwege(
+    streamWege: einzelneWege(gruppiereKaufwege(
       bezugswegeOhneVerweisDoppel(title).filter((w) => w.kind === 'stream' && (w.zugang ?? 'abo') === art),
-    ),
+    )),
     shops: gruppiereKaufwege([
       /**
        * Kaufwege gehören in die Kauf-Gruppe, nicht in einen zweiten Block.

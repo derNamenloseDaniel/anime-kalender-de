@@ -10,6 +10,8 @@ CREATE TABLE IF NOT EXISTS subscribers (
   -- AniList-IDs der gemerkten Titel, kommagetrennt. Sie liegen sonst nur im
   -- Browser des Nutzers; für den Versand müssen sie hierher gespiegelt werden.
   favorites    TEXT NOT NULL DEFAULT '',
+  -- „Gesehen bis“ je Titel (`12:7,15:3`) — siehe migrations/068.
+  gesehen      TEXT NOT NULL DEFAULT '',
   status       TEXT NOT NULL CHECK (status IN ('pending', 'active')) DEFAULT 'pending',
   confirm_token TEXT NOT NULL,
   unsub_token  TEXT NOT NULL,

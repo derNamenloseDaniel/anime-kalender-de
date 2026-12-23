@@ -7,7 +7,7 @@ import { wegZiel } from './pillen-ziel.ts'
 import { Pille, DubStatus, AbBlase } from './pille.tsx'
 import { istVollDeutsch, teilweiseBereich } from './pille-schild.ts'
 import { belegText } from './beleg-text.ts'
-import { kanalAusShop, pillenName, shopName } from './pille-name.ts'
+import { anbieterDesShops, pillenName, shopName } from './pille-name.ts'
 import { deutschAbgeschlossen } from './antwort-regeln.ts'
 import { nummernlueckeHinweis } from './nummernluecke-hinweis.tsx'
 import { istAnnahme, streamStatus, streamWegStatus } from './legende-zeilen.ts'
@@ -248,7 +248,7 @@ function streamWegPillen({ sortiertNachZugang, title, t, folgenAngabeFuer }: {
       <Pille
         key={`sw-${g.shop}-${g.eintraege[0].url}`}
         name={<PillenNameText n={shopName(g.shop)} />}
-        anbieter={kanalAusShop(g.shop) ? { id: 'primevideo', kanal: kanalAusShop(g.shop) } : undefined}
+        anbieter={anbieterDesShops(g.shop)}
         titel={shopName(g.shop).kurz !== g.shop ? g.shop : undefined}
         ziel={wegZiel('unbekannt', g.eintraege[0].url)}
         /*

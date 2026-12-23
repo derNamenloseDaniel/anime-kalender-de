@@ -77,6 +77,7 @@ Patch Notes: keine – Technik${opt.zusatz ?? ''}`
   delete env.PR_BASIS
   if (opt.prBasis) env.PR_BASIS = opt.prBasis
   env.PR_PRIVAT_ORDNER = '' // nie einen echten privaten Ordner lesen (Leckschutz); nur die Kulisse des Falls
+  env.VORPRUEFUNG_TESTS = 'aus' // betroffene Prüfungen nur im eigenen Fall fahren (sonst startet jeder Fall Tests)
   Object.assign(env, opt.env)
   env.ZUG_SCHALTER_DATEI = opt.schalter === true ? SCHALTER_AN : SCHALTER_AUS
   const r = spawnSync(process.execPath, [SKRIPT, '--titel', opt.titel ?? 't', '--text', text], { cwd: arbeit, encoding: 'utf8', env })
@@ -230,7 +231,35 @@ try {
   assert.equal(nachgezogen.status, 0, `Liste nachgezogen bleibt grün: ${nachgezogen.text}`)
   const unberuehrt = lauf('unberuehrt', SORTIERT, undefined, 0, { nurReadme: true, readme: 'k\na b\nc\n', basis: { ...ANKER_BASIS, 'q.ts': ANKER_NEU } })
   assert.equal(unberuehrt.status, 0, `ohne berührte angekerte Datei läuft die Bestandsprüfung nicht (Basis hat selbst verrutschte Anker): ${unberuehrt.text}`)
-  console.log('pr-vorpruefung-lauf.test: ok (verrutschte Anker rot, nachgezogen grün, unberührt nicht gefahren, Leckschutz Diff rot, Text rot, sauber grün, ohne Ordner grün, prtext angelegt rot, gelöscht grün, doppelt rot, Reihenfolge egal, sortiert grün, Uhr über Grenze rot, an Grenze grün, Leerraum rot, Ausweg grün, Daten-Titel rot, Bot-Pfade-Wächter bei Kettendatei rot, ohne Kettendatei nicht gefahren, Kindprozess ohne Frist rot, mit Frist grün, ohne berührten Test nicht gefahren, Mutant ohne tests und alter Stempel als Hinweis, neuer Eintrag ohne Stempel-Hinweis, neuer Test mit/ohne Basis-Beleg, neues Werkzeug ohne Test rot, mit Test oder Freigabe grün, geändertes Altwerkzeug grün, Basis zug, Schalter an gibt zug, PR_BASIS vor Schalter)')
+  // Auflagen-Klassen (22.12.2026): Beleg neuer Tests, Verdrahtung, Ankerziel, Diff-Größe, betroffene Prüfungen; je ein roter Fall über main() und die Gegenprobe
+  const PRUEFLING = { basis: { 'tools/pruef.mjs': 'export const f = 1\n' }, extra: { 'tools/pruef.mjs': 'export const f = 2\n' } }
+  const belegFehlt = lauf('belegfehlt', SORTIERT, PRUEFTEST, 0, { ...PRUEFLING, zusatz: ' tools/pruef.mjs' })
+  assert.equal(belegFehlt.status, 1, `neuer Test zu geändertem Prüfling ohne Beleg macht die Vorprüfung rot: ${belegFehlt.text}`)
+  assert.match(belegFehlt.text, /✖ Vorprüfung: Test ohne Beleg, dass er etwas fängt: tools\/zeit\.test\.mjs/, 'Meldung nennt den Test')
+  const belegDa = lauf('belegda', SORTIERT, PRUEFTEST, 0, { ...PRUEFLING, zusatz: '\nAn der Basis rot: Fall 1. tools/pruef.mjs' })
+  assert.equal(belegDa.status, 0, `mit Beleg grün: ${belegDa.text}`)
+  const ruf = lauf('ruf', SORTIERT, undefined, 0, { basis: { 'tools/alt-g.mjs': 'export const a = 1\n', 'tools/alt-h.mjs': 'export const h = () => 1\n', 'tools/werkzeug-ohne-test-bekannt.txt': '# alt\ntools/alt-g.mjs # Altbestand\ntools/alt-h.mjs # Altbestand\n' }, extra: { 'tools/alt-g.mjs': "import { h } from './alt-h.mjs'\nexport const a = h()\n" }, zusatz: ' tools/alt-g.mjs' })
+  assert.match(ruf.text, /! Hinweis: Verdrahtung tools\/alt-g\.mjs: neuer Aufruf h ohne Mutant/, 'main meldet den ungeprüften Aufruf')
+  assert.equal(ruf.status, 0, `der Hinweis bricht nicht ab: ${ruf.text}`)
+  const zielListe = (zeile) => JSON.stringify([{ name: 'z', datei: 'q.ts', suche: '2', ersetze: '0', zeile, tests: ['node t'] }])
+  const ZIEL = { basis: { 'q.ts': 'x2\ny2\n', 'tools/mutationsanker-verrutscht-bekannt.json': '{}\n', 'tools/mutationen/l.json': zielListe(2) }, zusatz: ' q.ts tools/mutationen/l.json' }
+  const zielFalsch = lauf('zielfalsch', SORTIERT, undefined, 0, { ...ZIEL, extra: { 'q.ts': 'neu\nx2\ny2\n', 'tools/mutationen/l.json': zielListe(2).replace('"z"', '"z" ') } })
+  assert.equal(zielFalsch.status, 1, `Anker auf der Nachbarstelle macht die Vorprüfung rot: ${zielFalsch.text}`)
+  assert.match(zielFalsch.text, /„z“: q\.ts zeile 2, richtig 3 \(vorher 2\)/, 'Meldung nennt die richtige Zeile')
+  const zielRichtig = lauf('zielrichtig', SORTIERT, undefined, 0, { ...ZIEL, extra: { 'q.ts': 'neu\nx2\ny2\n', 'tools/mutationen/l.json': zielListe(3) } })
+  assert.equal(zielRichtig.status, 0, `richtig nachgezogen bleibt grün: ${zielRichtig.text}`)
+  const QUELLEN = { 'tools/quellen-liste.sh': 'QUELLEN=(\n  data/x\n)\n' }
+  const gross = lauf('gross', SORTIERT, undefined, 0, { basis: QUELLEN, extra: { 'docs/gross.txt': `${'x'.repeat(401_000)}\n` }, zusatz: ' docs/gross.txt' })
+  assert.equal(gross.status, 1, 'Diff über der Prüfergrenze macht die Vorprüfung rot')
+  assert.match(gross.text, /Diff zu groß für den Prüfer .*docs\/gross\.txt \(401 KB\)/, 'Meldung nennt die Datei')
+  const AN = { VORPRUEFUNG_TESTS: '' }
+  const testRot = lauf('testrot', SORTIERT, "console.error('FEHLER: Soll 1')\nprocess.exit(1)\n", 0, { env: AN })
+  assert.equal(testRot.status, 1, `roter betroffener Test macht die Vorprüfung rot: ${testRot.text}`)
+  assert.match(testRot.text, /✖ Vorprüfung: Betroffene Prüfung rot: node tools\/zeit\.test\.mjs\n {4}FEHLER: Soll 1/, 'Meldung nennt Befehl und Fehlerzeile')
+  const testLang = lauf('testlang', SORTIERT, undefined, 0, { env: AN, basis: { 'tools/pruef-dauern.json': '{"tests":{"zeit.test.mjs":99}}\n' } })
+  assert.equal(testLang.status, 0, `zu langer Test wird nicht gefahren: ${testLang.text}`)
+  assert.match(testLang.text, /! Hinweis: 1 betroffene Prüfungen liefen nicht .*tools\/zeit\.test\.mjs/, 'main gibt den Hinweis weiter')
+  console.log('pr-vorpruefung-lauf.test: ok (Test ohne Beleg rot, mit Beleg grün, Verdrahtung als Hinweis, Ankerziel falsch rot, richtig grün, Diff zu groß rot, betroffener Test rot, zu langer Test als Hinweis, verrutschte Anker rot, nachgezogen grün, unberührt nicht gefahren, Leckschutz Diff rot, Text rot, sauber grün, ohne Ordner grün, prtext angelegt rot, gelöscht grün, doppelt rot, Reihenfolge egal, sortiert grün, Uhr über Grenze rot, an Grenze grün, Leerraum rot, Ausweg grün, Daten-Titel rot, Bot-Pfade-Wächter bei Kettendatei rot, ohne Kettendatei nicht gefahren, Kindprozess ohne Frist rot, mit Frist grün, ohne berührten Test nicht gefahren, Mutant ohne tests und alter Stempel als Hinweis, neuer Eintrag ohne Stempel-Hinweis, neuer Test mit/ohne Basis-Beleg, neues Werkzeug ohne Test rot, mit Test oder Freigabe grün, geändertes Altwerkzeug grün, Basis zug, Schalter an gibt zug, PR_BASIS vor Schalter)')
 } finally {
   rmSync(wurzel, { recursive: true, force: true })
 }

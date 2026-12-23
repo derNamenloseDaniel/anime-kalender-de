@@ -41,7 +41,7 @@
   },
   {
     "name": "web/src/components/detail/pille.tsx: Kopf wird nicht an den Hinweis gegeben",
-    "aenderungen": [{ "datei": "web/src/components/detail/pille.tsx", "suche": "hinweisMitKopf(titelKopf, titel)", "ersetze": "titel", "zeile": 82 }],
+    "aenderungen": [{ "datei": "web/src/components/detail/pille.tsx", "suche": "hinweisMitKopf(titelKopf, titel)", "ersetze": "titel", "zeile": 83 }],
     "tests": ["npx tsx pipeline/check-nummernsprung-markieren.ts"]
   },
   {

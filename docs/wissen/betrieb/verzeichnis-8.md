@@ -20,5 +20,6 @@ Teile von `docs/wissen/betrieb.md` in der Reihenfolge der Quelle (ungefähr alt 
 - [Exit 3 = nicht prüfbar (Netz): Sammler wiederholen einmal (19.12.2026, N-628)](exit-3-nicht-pruefbar-netz-wird-einmal-wiederholt-19-12-2026.md)
 - [Service Worker lädt nichts vor und meldet sich nach load im Leerlauf an (19.12.2026, PR 7428)](service-worker-meldet-sich-erst-spaeter-an-19-12-2026.md)
 - [Fünf Routen ohne Lighthouse-Messung der Kette: Tabelle und Befund (19.12.2026, N-658)](routen-ohne-lighthouse-messung-19-12-2026.md)
+- [Vorprüfung fängt die häufigsten Prüfer-Auflagen vor dem Push (22.12.2026)](vorpruefung-haeufigste-auflagen-22-12-2026.md)
 - [Bauer-Worktrees sofort nach dem Schlussbericht räumen (20.12.2026)](bauer-worktrees-sofort-raeumen-20-12-2026.md)
 - [`check:logic` auf die Hälfte: was je Lauf statt je Prozess entsteht (22.12.2026)](check-logic-tempo-22-12-2026.md)

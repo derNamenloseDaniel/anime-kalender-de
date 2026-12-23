@@ -21,11 +21,13 @@ export interface AbgleichZustand {
    * Entscheidung, 14.08.2026, gegen eine eigene Vergleichsseite).
    */
   uebernommen: number[]
+  /** Verbindet diesen Browser oder diese App mit dem Abo und gleicht die Favoriten ab. */
+  verbinde: (token: string) => void
 }
 
 /**
- * Zwei Wege führen auf die Seite: die Bestätigungsmail (`welcome=1`) und der
- * Abgleich-Link aus jeder Digest-Mail. Beide bringen den Schlüssel mit.
+ * Die Bestätigungsmail (`welcome=1`) und der Rhythmus-Knopf der Digest-Mail bringen den Schlüssel in der Adresse mit;
+ * ein weiteres Gerät verbindet der Code aus der Mail (`newsletter-code.tsx`) über `verbinde`.
  *
  * Er wird im Browser hinterlegt — ab da meldet jede Änderung an den
  * Favoriten sich von selbst, ohne dass jemand einen Link anklicken muss.
@@ -36,12 +38,7 @@ export function useAbgleichBeimOeffnen(favorites: Favoriten, t: Translate): Abgl
   const [syncMessage, setSyncMessage] = useState('')
   const [welcome, setWelcome] = useState(false)
 
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.hash.split('?')[1] ?? '')
-    const token = params.get('sync')
-    setWelcome(params.get('welcome') === '1')
-    if (!token || !WORKER_URL) return
-
+  const verbinde = (token: string): void => {
     setSyncToken(token)
     setSyncState('sending')
 
@@ -70,11 +67,18 @@ export function useAbgleichBeimOeffnen(favorites: Favoriten, t: Translate): Abgl
         setSyncState('error')
         setSyncMessage(err.message)
       })
+  }
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.hash.split('?')[1] ?? '')
+    const token = params.get('sync')
+    setWelcome(params.get('welcome') === '1')
+    if (token && WORKER_URL) verbinde(token)
     // Nur beim Öffnen. Spätere Änderungen übernimmt der Abgleich in App.tsx.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  return { welcome, syncState, syncMessage, uebernommen }
+  return { welcome, syncState, syncMessage, uebernommen, verbinde }
 }
 
 /** Formularzustand der Anmeldung samt Absenden (Einwilligung vorausgesetzt). */

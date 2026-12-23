@@ -91,6 +91,15 @@ pruefe('Prime: jüngerer JW-Hinweis ist neuer', neuer([s1([primeStand]), s2([jw(
 pruefe('Stand Disney+ gegen JW-Hinweis Netflix: bleibt, kein Fall', keiner([s1([stand({ platform: 'disneyplus', url: DISNEY })]), s2([jw('2026-08-01')])]))
 pruefe('Stand Disney+ gegen jüngeren JW-Hinweis Netflix: kein Neu-Eintrag', keiner([s1([stand({ platform: 'disneyplus', url: DISNEY })]), s2([jw('2026-12-12')])]))
 
+console.log('\nRolle Kennzeichen (`dubBeleg` ohne Belegwert, kein eigener Stand):')
+for (const art of ['anderswo', 'netflix-eigen']) {
+  const nur = s1([stand({ dubBeleg: art })])
+  pruefe(`Stand nur mit Kennzeichen ${art}: Hinweis ohne Sprache bleibt`, keiner([nur, s2([stream({})])]), fund([nur, s2([stream({})])]))
+  pruefe(`Stand nur mit Kennzeichen ${art}: JW-Hinweis bleibt ohne Eintrag`, keiner([nur, s2([jw('2026-08-01')])]))
+  const daneben = s1([stand({ dubBeleg: art }), stand({ dubBeleg: 'hand@2026-08-31' })])
+  pruefe(`Kennzeichen ${art} vor dem belegten Weg derselben Seite: der Beleg gilt`, /hand@2026-08-31/.test(fund([daneben, s2([stream({})])]).ueberholt[0]?.stand ?? ''), fund([daneben, s2([stream({})])]))
+}
+
 console.log('\nRolle Datum (Zeichenkettenvergleich JJJJ-MM-TT):')
 const jahresende = (hinweis: string) => [s1([stand({ dubBeleg: 'hand@2026-12-31' })]), s2([jw(hinweis)])]
 pruefe('Jahresgrenze: JW 2027-01-01 gegen Stand 2026-12-31 ist neuer', neuer(jahresende('2027-01-01')))

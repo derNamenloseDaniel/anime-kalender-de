@@ -25,5 +25,12 @@
   { "name": "Teilspur zählt", "datei": "pipeline/lib/deutsch-belegt.ts", "suche": "&& ganzDeutsch(s, title.episodes))", "ersetze": ")", "tests": ["npx tsx pipeline/check-deutsch-belegt-klaeren.ts"] },
   { "name": "eine Folge genügt", "datei": "pipeline/lib/deutsch-belegt.ts", "suche": ".every((n) => s.dubRanges!", "ersetze": ".some((n) => s.dubRanges!", "tests": ["npx tsx pipeline/check-deutsch-belegt-klaeren.ts"] },
   { "name": "Bereich ohne Ja zählt", "datei": "pipeline/lib/deutsch-belegt.ts", "suche": "b.dub && b.from <= n", "ersetze": "b.from <= n", "tests": ["npx tsx pipeline/check-deutsch-belegt-klaeren.ts"] },
-  { "name": "Folgenzahl fehlt gilt als gedeckt", "datei": "pipeline/lib/deutsch-belegt.ts", "suche": "(!!folgen && Array", "ersetze": "(!folgen || Array", "tests": ["npx tsx pipeline/check-deutsch-belegt-klaeren.ts"] }
+  { "name": "Folgenzahl fehlt gilt als gedeckt", "datei": "pipeline/lib/deutsch-belegt.ts", "suche": "(!!folgen && Array", "ersetze": "(!folgen || Array", "tests": ["npx tsx pipeline/check-deutsch-belegt-klaeren.ts"] },
+  {"name":"Weg aus Termin ohne ADN-Ton (Aufruf weg)","datei":"pipeline/bau/11-7-wege-aus-terminen.ts","suche":"(adnTon(r) ?? tonAusBeleg(beleg))","ersetze":"tonAusBeleg(beleg)","tests":["npx tsx pipeline/check-adn-kuratiert-ton.ts"]},
+  {"name":"ADN-Ton für jeden Anbieter","datei":"pipeline/bau/11-7-wege-aus-terminen.ts","suche":"r.platform === 'adn' && ausAdnFolgenliste(r)","ersetze":"ausAdnFolgenliste(r)","tests":["npx tsx pipeline/check-adn-kuratiert-ton.ts"]},
+  {"name":"ADN-Ton ohne Folgenliste","datei":"pipeline/bau/11-7-wege-aus-terminen.ts","suche":"&& ausAdnFolgenliste(r) &&","ersetze":"&&","tests":["npx tsx pipeline/check-adn-kuratiert-ton.ts"]},
+  {"name":"ADN-Ton auch in der Zukunft","datei":"pipeline/bau/11-7-wege-aus-terminen.ts","suche":"&& r.schedule.firstEpisodeDate <= todayIso() ?","ersetze":"?","tests":["npx tsx pipeline/check-adn-kuratiert-ton.ts"]},
+  {"name":"Handbeleg verliert den Vorrang","datei":"pipeline/bau/11-7-wege-aus-terminen.ts","suche":"beleg?.dub === true ? tonAusBeleg(beleg) :","ersetze":"false ? tonAusBeleg(beleg) :","tests":["npx tsx pipeline/check-adn-kuratiert-ton.ts"]},
+  {"name":"ohne Staffel doch ein früher Weg","datei":"pipeline/bau/adn-kuratiert-ton.ts","suche":"if (!genannt) {","ersetze":"if (false) {","tests":["npx tsx pipeline/check-adn-kuratiert-ton.ts"]},
+  {"name":"Quelle immer Kalender","datei":"pipeline/bau/adn-kuratiert-ton.ts","suche":"show.fromCatalog ? adnKatalogUrl(kennung) : ADN_CALENDAR_URL","ersetze":"ADN_CALENDAR_URL","tests":["npx tsx pipeline/check-adn-kuratiert-ton.ts"]}
 ]

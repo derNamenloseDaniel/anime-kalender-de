@@ -1,0 +1,12 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["npx tsx pipeline/check-disc-oger-termin.ts"] },
+  { "name": "nachlauf: Belege der Lesung gehen verloren", "datei": "pipeline/bau/claude-termine.ts", "suche": "releases[j] = mitUeberholtenBelegen(releases[j]!, r)", "ersetze": "releases[j] = releases[j]!", "tests": ["npx tsx pipeline/check-disc-oger-termin.ts"] },
+  { "name": "nachlauf: auch ohne Treffer entfernen (j < -1)", "datei": "pipeline/bau/claude-termine.ts", "suche": "if (j < 0) continue", "ersetze": "if (j < -1) continue", "tests": ["npx tsx pipeline/check-anime2you-uebernahme-bau.ts"] },
+  { "name": "nachlauf: erster Listenplatz zaehlt nicht als Treffer (j < 1)", "datei": "pipeline/bau/claude-termine.ts", "suche": "if (j < 0) continue", "ersetze": "if (j < 1) continue", "tests": ["npx tsx pipeline/check-anime2you-uebernahme-bau.ts"] },
+  { "name": "belege: auch aktuelle Belege wandern", "datei": "pipeline/bau/claude-termine.ts", "suche": "q.stand === 'ueberholt' && !bekannt.has(q.url)", "ersetze": "!bekannt.has(q.url)", "tests": ["npx tsx pipeline/check-disc-oger-termin.ts"] },
+  { "name": "belege: bekannte Adressen wandern doppelt", "datei": "pipeline/bau/claude-termine.ts", "suche": "q.stand === 'ueberholt' && !bekannt.has(q.url)", "ersetze": "q.stand === 'ueberholt'", "tests": ["npx tsx pipeline/check-disc-oger-termin.ts"] },
+  { "name": "belege: Adressen der Quellen gelten nicht als bekannt", "datei": "pipeline/bau/claude-termine.ts", "suche": "new Set([...bleibt.sources, ...(bleibt.quellen ?? []).map((q) => q.url)])", "ersetze": "new Set(bleibt.sources)", "tests": ["npx tsx pipeline/check-disc-oger-termin.ts"] },
+  { "name": "belege: ohne Ueberholtes trotzdem umgebaut", "datei": "pipeline/bau/claude-termine.ts", "suche": "if (!alt.length) return bleibt", "ersetze": "if (false) return bleibt", "tests": ["npx tsx pipeline/check-disc-oger-termin.ts"] },
+  { "name": "belege: bisherige Quellen des Eintrags ohne Rueckfall", "datei": "pipeline/bau/claude-termine.ts", "suche": "const bisher = bleibt.quellen ?? bleibt.sources.map(", "ersetze": "const bisher = bleibt.quellen ?? [].map(", "tests": ["npx tsx pipeline/check-disc-oger-termin.ts"] },
+  { "name": "belege: Adressen fehlen in sources", "datei": "pipeline/bau/claude-termine.ts", "suche": "sources: [...bleibt.sources, ...alt.map((q) => q.url)]", "ersetze": "sources: bleibt.sources", "tests": ["npx tsx pipeline/check-disc-oger-termin.ts"] }
+]

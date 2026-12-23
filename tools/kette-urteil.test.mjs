@@ -92,9 +92,10 @@ assert.equal(kettenUrteil({ ...jobs('1', UEB), dokuschnell: { result: 'failure' 
 assert.equal(kettenUrteil({ ...dok('1', DOK), aussehen: { result: 'skipped' } }), 'gruen', 'nur Doku: Aussehen übersprungen ist in Ordnung')
 
 // Aussehen-Jobs ohne Oberfläche (27.11.2026, Issue 5209): `scope.outputs.aussehen == '0'` erlaubt „übersprungen“ für den Job `aussehen`, nur für ihn
-const mitAussehen = (aussehen, ergebnis, rest = {}) => ({
+const mitAussehen = (aussehen, ergebnis, rest = {}, bau = ergebnis) => ({
   ...jobs('0', rest),
   scope: { result: 'success', outputs: { nur_mod: '0', ...(aussehen === undefined ? {} : { aussehen }) } },
+  ...(bau === null ? {} : { 'aussehen-bau': { result: bau } }),
   aussehen: { result: ergebnis },
 })
 assert.equal(kettenUrteil(mitAussehen('0', 'skipped')), 'gruen', 'ohne Oberfläche: Aussehen übersprungen ist grün')
@@ -108,6 +109,19 @@ assert.equal(kettenUrteil(mitAussehen('0', 'failure')), 'rot', 'Aussehen rot zä
 assert.equal(kettenUrteil(mitAussehen('0', 'skipped', { logik: 'skipped' })), 'rot', 'ohne Oberfläche: nur Aussehen darf übersprungen sein')
 assert.equal(kettenUrteil(mitAussehen('0', 'skipped', { logik: 'cancelled', bau: 'cancelled' })), 'abgebrochen', 'Neustart ohne Oberfläche: übersprungenes Aussehen verhindert „abgebrochen“ nicht')
 assert.equal(kettenUrteil(mitAussehen('0', 'skipped', { logik: 'cancelled', bau: 'success' })), 'rot', 'Mix bleibt rot')
+
+// Gemeinsamer Bau der Aussehen-Jobs (23.12.2026, Issue 7874): ohne `success` von `aussehen-bau` nie grün
+assert.equal(kettenUrteil(mitAussehen('1', 'skipped', {}, 'failure')), 'rot', 'Bau rot, Teile von GitHub übersprungen')
+assert.equal(kettenUrteil(mitAussehen('1', 'success', {}, 'skipped')), 'rot', 'mit Oberfläche: Bau übersprungen')
+assert.equal(kettenUrteil(mitAussehen('0', 'success', {}, 'skipped')), 'rot', 'ohne Oberfläche: grüne Teile ohne Bau')
+assert.equal(kettenUrteil(mitAussehen('1', 'success', {}, null)), 'rot', 'Bau fehlt in needs: grüne Teile belegen nichts')
+assert.equal(kettenUrteil(mitAussehen('0', 'skipped', {}, 'failure')), 'rot', 'ohne Oberfläche: roter Bau zählt immer')
+const NEUSTART = { logik: 'cancelled', bau: 'cancelled' }
+assert.equal(kettenUrteil(mitAussehen('1', 'skipped', NEUSTART, 'cancelled')), 'abgebrochen', 'Neustart während des Baus: die übersprungenen Teile sind kein Fehlschlag')
+assert.equal(kettenUrteil(mitAussehen('1', 'skipped', NEUSTART, 'failure')), 'rot', 'Bau rot, Rest abgebrochen')
+assert.equal(kettenUrteil(mitAussehen('1', 'skipped', NEUSTART, 'success')), 'rot', 'Bau fertig, Teile trotzdem übersprungen')
+assert.equal(kettenUrteil(mitAussehen('1', 'skipped', {}, 'cancelled')), 'rot', 'nur der Bau abgebrochen, Rest grün')
+assert.equal(kettenUrteil(mitAussehen('1', 'cancelled', { logik: 'skipped', bau: 'cancelled' }, 'cancelled')), 'rot', 'die Nachsicht gilt nur für die Teile, nicht für andere Jobs')
 
 const ZIEL = 'repos/eigner/repo/actions/runs/4711/force-cancel'
 // Abbruch des eigenen Laufs: Attrappe prüft Befehl und Argumente

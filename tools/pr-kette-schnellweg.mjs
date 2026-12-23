@@ -19,6 +19,8 @@ export const KEIN_NUR_DOKU = "needs.scope.outputs.nur_doku != '1'"
 /** `if` jedes Jobs, der bei Nur-Mod oder Nur-Doku entfällt (Teiljobs, Datenbau, Aussehen). */
 export const IF_VOLLE_KETTE = `\${{ ${KEIN_NUR_MOD} && ${KEIN_NUR_DOKU} && ${NICHT_DATEN} }}`
 export const NEEDS_SCOPE = ['scope']
+/** Die Aussehen-Teile warten zusätzlich auf ihren gemeinsamen Bau (tools/pr-kette-aussehen.mjs). */
+const NEEDS_AUSSEHEN = ['scope', 'aussehen-bau']
 /** Bedingung der Aussehen-Jobs (27.11.2026): zusätzlich nur bei Oberflächen-PRs; fehlt die Ausgabe (leer), läuft die volle Kette. `tools/kette-urteil.mjs` lässt übersprungene Aussehen-Jobs nur bei genau '0' zu. */
 export const IF_AUSSEHEN = `\${{ ${KEIN_NUR_MOD} && ${KEIN_NUR_DOKU} && needs.scope.outputs.aussehen != '0' && ${NICHT_DATEN} }}`
 
@@ -91,7 +93,8 @@ export function pruefeSchnellweg(jobs) {
   if (jobs.dokuschnell?.name !== DOKU_NAME) fehler.push(`Der Job mit dem Schlüssel "dokuschnell" fehlt oder heißt nicht "${DOKU_NAME}" (DOKU_JOB in kette-urteil.mjs)`)
   for (const [id, job] of Object.entries(jobs)) {
     if (!String(job.name ?? '').startsWith('PR-Aussehen')) continue
-    if (!isDeepStrictEqual(job.needs, NEEDS_SCOPE)) fehler.push(`Aussehen-Job "${id}": needs ist nicht exakt ["scope"]`)
+    const needs = id === 'aussehen-bau' ? NEEDS_SCOPE : NEEDS_AUSSEHEN
+    if (!isDeepStrictEqual(job.needs, needs)) fehler.push(`Aussehen-Job "${id}": needs ist nicht exakt ${JSON.stringify(needs)}`)
     if (job.if !== IF_AUSSEHEN) fehler.push(`Aussehen-Job "${id}": if ist nicht textgleich "${IF_AUSSEHEN}"`)
   }
   return fehler

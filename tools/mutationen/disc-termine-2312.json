@@ -1,20 +1,20 @@
 [
  {
-  "name": "disc-verschiebungen.ts:89 vorgezogen nie",
+  "name": "disc-verschiebungen.ts:88 vorgezogen nie",
   "tests": [
    "npx tsx pipeline/check-anime2you-sammel-tabelle.ts"
   ],
   "aenderungen": [
    {
     "datei": "pipeline/lib/disc-verschiebungen.ts",
-    "zeile": 89,
+    "zeile": 88,
     "suche": "? { alt, neu } : v\n",
     "ersetze": "? v : v\n"
    }
   ]
  },
  {
-  "name": "disc-verschiebungen.ts:84 ohne Halbjahresgrenze",
+  "name": "disc-verschiebungen.ts:84 alter Tag nie ins Folgejahr",
   "tests": [
    "npx tsx pipeline/check-anime2you-sammel-tabelle.ts"
   ],
@@ -22,62 +22,48 @@
    {
     "datei": "pipeline/lib/disc-verschiebungen.ts",
     "zeile": 84,
-    "suche": "if (v.neu <= addDays(v.alt, 183)) return v",
-    "ersetze": "if (false) return v"
-   }
-  ]
- },
- {
-  "name": "disc-verschiebungen.ts:85 alter Tag nie ins Folgejahr",
-  "tests": [
-   "npx tsx pipeline/check-anime2you-sammel-tabelle.ts"
-  ],
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/disc-verschiebungen.ts",
-    "zeile": 85,
     "suche": "(v.alt < am ? 1 : 0)",
     "ersetze": "0"
    }
   ]
  },
  {
-  "name": "disc-verschiebungen.ts:85 alter Tag immer ins Folgejahr",
+  "name": "disc-verschiebungen.ts:84 alter Tag immer ins Folgejahr",
   "tests": [
    "npx tsx pipeline/check-anime2you-sammel-tabelle.ts"
   ],
   "aenderungen": [
    {
     "datei": "pipeline/lib/disc-verschiebungen.ts",
-    "zeile": 85,
+    "zeile": 84,
     "suche": "(v.alt < am ? 1 : 0)",
     "ersetze": "1"
    }
   ]
  },
  {
-  "name": "disc-verschiebungen.ts:89 neuer Tag vor dem Artikel erlaubt",
+  "name": "disc-verschiebungen.ts:88 neuer Tag vor dem Artikel erlaubt",
   "tests": [
    "npx tsx pipeline/check-anime2you-sammel-tabelle.ts"
   ],
   "aenderungen": [
    {
     "datei": "pipeline/lib/disc-verschiebungen.ts",
-    "zeile": 89,
+    "zeile": 88,
     "suche": "&& neu >= am &&",
     "ersetze": "&&"
    }
   ]
  },
  {
-  "name": "disc-verschiebungen.ts:89 neuer Tag am Artikeltag gilt nicht",
+  "name": "disc-verschiebungen.ts:88 neuer Tag am Artikeltag gilt nicht",
   "tests": [
    "npx tsx pipeline/check-anime2you-sammel-tabelle.ts"
   ],
   "aenderungen": [
    {
     "datei": "pipeline/lib/disc-verschiebungen.ts",
-    "zeile": 89,
+    "zeile": 88,
     "suche": "neu >= am &&",
     "ersetze": "neu > am &&"
    }
@@ -112,28 +98,28 @@
   ]
  },
  {
-  "name": "disc-verschiebungen.ts:112 No.8 nicht angeglichen",
+  "name": "disc-verschiebungen.ts:111 No.8 nicht angeglichen",
   "tests": [
    "npx tsx pipeline/check-anime2you-sammel-tabelle.ts"
   ],
   "aenderungen": [
    {
     "datei": "pipeline/lib/disc-verschiebungen.ts",
-    "zeile": 112,
+    "zeile": 111,
     "suche": ".replace(/\\bno\\.(?=\\d)/g, 'no. ')",
     "ersetze": ""
    }
   ]
  },
  {
-  "name": "disc-verschiebungen.ts:161 zurueckverlegt wird nicht erkannt",
+  "name": "disc-verschiebungen.ts:160 zurueckverlegt wird nicht erkannt",
   "tests": [
    "npx tsx pipeline/check-anime2you-sammel-tabelle.ts"
   ],
   "aenderungen": [
    {
     "datei": "pipeline/lib/disc-verschiebungen.ts",
-    "zeile": 161,
+    "zeile": 160,
     "suche": "if (erster.alt === ziel) return undefined",
     "ersetze": "if (false) return undefined"
    }

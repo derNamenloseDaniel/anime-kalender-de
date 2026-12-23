@@ -56,6 +56,10 @@ pruefe('Komplettbox nur im Titel der Zeile', lauf({ lesungTitel: 'Probe Box – 
 console.log('Ohne Beleg für dieselbe Ausgabe bleiben beide')
 pruefe('gleicher Veröffentlichungstag', lauf({ feedAm: '2026-12-09' }).kurz, BEIDE)
 pruefe('Lesung ohne Komplettbox', lauf({ lesungText: 'Probe Box erscheint am 10. Dezember.' }).kurz, BEIDE)
+const fremderTag = [zeile('neu', '2026-12-09', '2026-12-10', 'Probe Box erscheint.'), zeile('neu', '2026-12-09', '2027-01-07', 'Probe Box Komplettbox.')]
+const rs2 = [disc('auto-9100021-disc', 'Probe Box', '2026-11-19', 'alt'), disc('auto-a2y-9100021-disc-2026-12-10', 'Probe Box', '2026-12-10', 'neu')]
+juengereMeldungAnwenden(rs2, fundstellenAus(fremderTag, [meldung('alt', '2026-08-31', '2026-11-19', 'Probe Box Komplettbox.')]))
+pruefe('Komplettbox nur zu einem anderen Tag', rs2.length, 2)
 pruefe('Feed ohne Komplettbox', lauf({ feedText: 'Probe Box erscheint am 19. November.' }).kurz, BEIDE)
 pruefe('Feed nennt ein Volume', lauf({ feedText: 'Das erste Volume der Komplettbox erscheint.' }).kurz, BEIDE)
 pruefe('Zeile der Lesung ist ein Vol.', lauf({ lesungTitel: 'Probe Box – Vol. 2 (Komplettbox)' }).kurz, BEIDE)

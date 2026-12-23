@@ -81,7 +81,6 @@ const VORGEZOGEN_TAGE = 92
  * in einem Jahr und der neue nicht vor dem Artikel, ist das gemeint.
  */
 function vorgezogen(v: { alt: string; neu: string }, am: string): { alt: string; neu: string } {
-  if (v.neu <= addDays(v.alt, 183)) return v
   const jahr = Number(v.alt.slice(0, 4)) + (v.alt < am ? 1 : 0)
   const alt = `${jahr}${v.alt.slice(4)}`
   const neu = `${jahr}${v.neu.slice(4)}`

@@ -45,7 +45,7 @@ gleich('unbekannte Datei: nur sie selbst', [...abhaengige(ZURUECK, ['docs/x.md']
 // Am echten Bestand (23.12.2026): die langsamen Prüfungen des Zug-Werkzeugs hingen nur über Beispielpfade an Webseite und Worker, das Zug-Tor wählte sie
 // deshalb für reine Webseiten-PRs. Wird das rot, nennt die Meldung die Prüfung: meist steht irgendwo auf dem Weg ein Beispielpfad als Text (zusammensetzen).
 const WURZEL = fileURLToPath(new URL('..', import.meta.url))
-const BESTAND = new Set(execFileSync('git', ['-C', WURZEL, 'ls-files', '-z'], { encoding: 'utf8', maxBuffer: 1 << 28 }).split('\0').filter((p) => p !== '' && existsSync(WURZEL + p)))
+const BESTAND = new Set(execFileSync('git', ['-C', WURZEL, 'ls-files', '-z'], { encoding: 'utf8', maxBuffer: 1 << 28, timeout: 30_000 }).split('\0').filter((p) => p !== '' && existsSync(WURZEL + p)))
 const ECHT = rueckwaerts(new Map([...BESTAND].filter(istQuelle).map((p) => [p, readFileSync(WURZEL + p, 'utf8')])), BESTAND)
 const AN_DER_SEITE = abhaengige(ECHT, ['web/src/App.tsx', 'web/src/lib/newsletterSync.ts', 'web/src/lib/i18n-spaet.ts', 'worker/src/index.ts'])
 gleich('die Probe sieht Abhängige', AN_DER_SEITE.size > 4, true)

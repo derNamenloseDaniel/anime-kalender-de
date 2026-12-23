@@ -50,20 +50,28 @@ const KURATIERT =
   eintrag('probe-crunchyroll', 'crunchyroll', 'https://www.crunchyroll.com/de/news/2026/10/1/probe')
 
 /** Handdateien, die der Bau voraussetzt (ohne sie bricht er mit ENOENT ab). */
-const HAND = ['kino-ankuendigungen.yaml', 'ohne-synchro-von-hand.yaml', 'ankuendigungen.yaml', 'anisearch-ids-hand.yaml', 'fanservice-urteil.yaml', 'shop-wege-falsches-ziel.yaml', 'synchron-forum-treffer.yaml', 'folgen-hinweise.yaml']
+const HAND = ['kino-ankuendigungen.yaml', 'ohne-synchro-von-hand.yaml', 'ankuendigungen.yaml', 'anisearch-ids-hand.yaml', 'fanservice-urteil.yaml', 'shop-wege-falsches-ziel.yaml', 'synchron-forum-treffer.yaml', 'offizielle-meldungen.yaml', 'folgen-hinweise.yaml']
 
+/* Der Lader als Adresse: im Arbeitsordner der Kulisse gibt es kein `node_modules`. */
+const TSX = import.meta.resolve('tsx')
+/* Ebenso die Pfadkürzel (`@shared`): tsx sucht die tsconfig sonst im Arbeitsordner. */
+const TSCONFIG = join(import.meta.dirname, '..', 'tsconfig.json')
 const wurzel = mkdtempSync(join(tmpdir(), 'anbieter-stand-bau-'))
 mkdirSync(join(wurzel, 'data', 'cache'), { recursive: true })
 mkdirSync(join(wurzel, 'data', 'curated'), { recursive: true })
 mkdirSync(join(wurzel, 'public', 'data'), { recursive: true })
+/* Der Bau ruft das Kennungen-Werkzeug relativ zum Arbeitsordner auf: Es läuft in der Kulisse, sonst läse und schriebe es den echten Bestand. */
+mkdirSync(join(wurzel, 'tools'), { recursive: true })
+copyFileSync(join(import.meta.dirname, '..', 'tools', 'kennungen-erzeugen.mjs'), join(wurzel, 'tools', 'kennungen-erzeugen.mjs'))
 for (const datei of HAND) copyFileSync(join(import.meta.dirname, '..', 'data', datei), join(wurzel, 'data', datei))
 writeFileSync(join(wurzel, 'data', 'cache', 'anilist-media.json'), JSON.stringify({ '900101': medium }))
 writeFileSync(join(wurzel, 'data', 'curated', 'probe.yaml'), KURATIERT)
 
 function baue(handbeleg: string) {
   writeFileSync(join(wurzel, 'data', 'dub-confirmed.yaml'), handbeleg)
-  const lauf = spawnSync(process.execPath, ['--import', 'tsx', join(import.meta.dirname, 'build.ts')], {
-    env: { ...process.env, AK_ROOT: wurzel, AK_PHASE_ZUSTAND: '', AK_PHASE_TITEL: '' },
+  const lauf = spawnSync(process.execPath, ['--import', TSX, join(import.meta.dirname, 'build.ts')], {
+    cwd: wurzel,
+    env: { ...process.env, TSX_TSCONFIG_PATH: TSCONFIG, AK_ROOT: wurzel, AK_PHASE_ZUSTAND: '', AK_PHASE_TITEL: '' },
     encoding: 'utf8',
     windowsHide: true,
     timeout: 120000,
@@ -97,8 +105,9 @@ try {
   /* Der Aufrufer der Prüfliste: das Werkzeug selbst, gegen den eben gebauten Bestand. */
   mkdirSync(join(wurzel, 'extension'), { recursive: true })
   writeFileSync(join(wurzel, 'data', 'link-check.json'), '{}')
-  const liste = spawnSync(process.execPath, ['--import', 'tsx', join(import.meta.dirname, '..', 'tools', 'extension-offene-amazon.mjs')], {
-    env: { ...process.env, AK_ROOT: wurzel },
+  const liste = spawnSync(process.execPath, ['--import', TSX, join(import.meta.dirname, '..', 'tools', 'extension-offene-amazon.mjs')], {
+    cwd: wurzel,
+    env: { ...process.env, TSX_TSCONFIG_PATH: TSCONFIG, AK_ROOT: wurzel },
     encoding: 'utf8',
     windowsHide: true,
     timeout: 120000,

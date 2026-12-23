@@ -1025,18 +1025,51 @@
   ],
   "inazuma-eleven-movie-team-oger": [
     {
+      "url": "https://www.anime2you.de/news/1087082/22-animoon-ksm-polyband-disc-termine-verschoben/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-23",
+      "sagt": "2027-03-26",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1056385/22-verschiebungen-animoon-crunchyroll-peppermint/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-23",
+      "sagt": "2026-12-18",
+      "stand": "ueberholt",
+      "grund": "Termin verschoben auf: 2027-03-26"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1072337/animoon-polyband-20-disc-verschiebungen/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-23",
+      "sagt": "2027-01-29",
+      "stand": "ueberholt",
+      "grund": "Termin verschoben auf: 2027-03-26"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1074177/inazuma-eleven-staffel-1-blu-ray-design/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-23",
+      "sagt": "2027-01-29",
+      "stand": "ueberholt",
+      "grund": "Termin verschoben auf: 2027-03-26"
+    },
+    {
       "url": "https://www.anime2you.de/news/1033082/disc-neuheiten-august-2026/",
       "name": "anime2you.de",
       "gesehenAm": "2026-10-01",
-      "stand": "aktuell",
-      "sagt": "2026-11-06"
+      "sagt": "2026-11-06",
+      "stand": "ueberholt",
+      "grund": "Termin verschoben auf: 2027-03-26"
     },
     {
       "url": "https://www.anime2you.de/news/1035909/24-blu-ray-termine-verschoben/",
       "name": "anime2you.de",
       "gesehenAm": "2026-10-01",
-      "stand": "aktuell",
-      "sagt": "2026-11-06"
+      "sagt": "2026-11-06",
+      "stand": "ueberholt",
+      "grund": "Termin verschoben auf: 2027-03-26"
     }
   ],
   "nukitashi-vol1": [

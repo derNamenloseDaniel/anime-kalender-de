@@ -1,4 +1,4 @@
-import type { Title } from '@shared/types.ts'
+import type { Release, Title } from '@shared/types.ts'
 import { anzeigeName } from '@shared/titles.ts'
 import type { Dataset } from '../lib/data.ts'
 import { kuerzungsHinweis } from '../lib/titel-bei-kuerzung.ts'
@@ -11,6 +11,7 @@ import { teilenZiel } from '@shared/teilen.ts'
 import { HideEye } from './ui.tsx'
 import { KartenCover, KartenText } from './db-karte-teile.tsx'
 import type { KachelBildPlan } from '../lib/kachel-bild.ts'
+import { abzeichenVon, terminPlattform, type Bereich } from '../lib/db-demnaechst.ts'
 
 export interface DbKarteProps {
   main: Title
@@ -27,12 +28,14 @@ export interface DbKarteProps {
   onOpenTitle: (id: number) => void
   share: (slug: string, title: string) => Promise<void>
   copiedSlug: string | undefined
-  /** Unter welcher Gruppenüberschrift die Kachel steht (Relevanz-Ansicht), und ab wann es die deutsche Fassung gibt. */
+  /** Unter welcher Gruppenüberschrift die Kachel steht (Relevanz-Ansicht), und ab wann es die deutsche Fassung gibt (Abzeichen unter „Demnächst“). */
   gruppe?: RelevanzArt
   ab?: string
   /** Die Staffel, die die Kachel meint: sie wird geöffnet (sonst `main`), `staffel` ist ihre Beschriftung („Staffel 2"). */
   titelId?: number
   staffel?: string
+  /** Unter „Demnächst“: der Bereich der Kachel (Abzeichen im Cover statt Pille „ab …“, Anbieter zum gezeigten Termin). */
+  demnaechst?: { bereich: Bereich; auchDisc?: boolean; zeitraum?: string }
   /** Wann das Cover der Kachel lädt (die ersten Kacheln der Liste sofort, späte erst nach den ersten Bildern); ohne Angabe: lazy. */
   bildPlan?: KachelBildPlan
 }
@@ -51,6 +54,16 @@ function AusgeblendeteKarte({ main, onToggleHidden }: AusgeblendeteKarteProps) {
   )
 }
 
+/** Der Anbieter der Kachel; unter „Demnächst“ der zum gezeigten Termin, sonst wie bisher. Die Ausschlüsse der Filter gelten in beiden Fällen. */
+function plattformDerKachel(main: Title, releases: Release[], ausgeschlossen: FilterLists | undefined, termin?: { bereich: Bereich; ab: string | undefined; today: string }) {
+  const frei = (r: Release) => !ausgeschlossen || kartenPlattform(main, [r], ausgeschlossen) === r.platform
+  return (
+    (termin && terminPlattform(releases, termin.ab, termin.bereich, termin.today, frei)) ??
+    (ausgeschlossen && kartenPlattform(main, releases, ausgeschlossen)) ??
+    kartenPlattform(main, releases, emptyLists())
+  )
+}
+
 function kartenKlassen(keinDub: boolean, favorite: boolean): string {
   return [
     'group flex cursor-pointer flex-col overflow-hidden rounded-xl text-left transition',
@@ -66,16 +79,18 @@ function kartenKlassen(keinDub: boolean, favorite: boolean): string {
 }
 
 /** Eine Kachel der Datenbank (oder, ausgeblendet, ihr Platzhalter). */
-export function DbKarte({ main, members, data, today, grouped, favorites, hidden, onToggleFavorite, onToggleHidden, onOpenTitle, share, copiedSlug, gruppe, ab, titelId, staffel, ausgeschlossen, bildPlan }: DbKarteProps) {
+export function DbKarte({ main, members, data, today, grouped, favorites, hidden, onToggleFavorite, onToggleHidden, onOpenTitle, share, copiedSlug, gruppe, ab, titelId, staffel, ausgeschlossen, bildPlan, demnaechst }: DbKarteProps) {
   const { t } = useLang()
   const releases = members.flatMap((m) => data.releasesByTitle.get(m.id) ?? [])
   const status = statusDerKachel(members, data.releasesByTitle, today)
-  const statusZeigen = !gruppe || !ueberschriftSagtStatus(gruppe, status)
+  /* Unter „Ohne Termin“ sagt die Überschrift auch „Termin unbekannt“ schon. */
+  const statusZeigen = demnaechst?.bereich !== 'angekuendigt' && (!gruppe || !ueberschriftSagtStatus(gruppe, status))
   const favorite = members.some((m) => favorites.has(m.id))
   // Eine Reihe gilt als ausgeblendet, sobald eine ihrer Staffeln es ist —
   // sonst käme das Cover über den Umweg der Fortsetzung doch wieder.
   const isHidden = members.some((m) => hidden.has(m.id))
-  const platform = (ausgeschlossen && kartenPlattform(main, releases, ausgeschlossen)) ?? kartenPlattform(main, releases, emptyLists())
+  const platform = plattformDerKachel(main, releases, ausgeschlossen, demnaechst && { bereich: demnaechst.bereich, ab, today })
+  const abzeichen = demnaechst && abzeichenVon({ ...demnaechst, ab, staffel }, today)
   /**
    * Ein Titel ohne belegte deutsche Synchro. Er sieht bewusst anders
    * aus als der gepflegte Bestand: gestrichelter Rahmen, entsättigtes
@@ -125,6 +140,8 @@ export function DbKarte({ main, members, data, today, grouped, favorites, hidden
           copiedSlug={copiedSlug}
           grouped={grouped}
           bildPlan={bildPlan}
+          abzeichen={abzeichen}
+          angekuendigtOhneTermin={demnaechst?.bereich === 'angekuendigt'}
         />
       </div>
       <div className="flex flex-1 flex-col gap-1.5 p-2">
@@ -135,9 +152,7 @@ export function DbKarte({ main, members, data, today, grouped, favorites, hidden
           favorite={favorite}
           statusZeigen={statusZeigen}
           status={status}
-          gruppe={gruppe}
-          ab={ab}
-          staffel={staffel}
+          staffel={demnaechst ? undefined : staffel}
           platform={platform}
         />
       </div>

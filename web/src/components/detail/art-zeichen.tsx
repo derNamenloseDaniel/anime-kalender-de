@@ -33,7 +33,7 @@ const FLAECHE: Record<Titelart, string> = {
 /** Die Art als Streifen am unteren Rand des Posters (Issue 7914). Klicks gehen an das Poster darunter. */
 export function ArtStreifen({ art }: { art: Titelart }) {
   return (
-    <CoverStreifen data-titelart={art} className={`ak-immer-dunkel pointer-events-none flex items-center justify-center gap-1.5 rounded-b-xl text-[13px] font-bold ${FLAECHE[art]}`}>
+    <CoverStreifen data-titelart={art} className={`absolute inset-x-0 bottom-0 ak-immer-dunkel pointer-events-none flex items-center justify-center gap-1.5 rounded-b-xl text-[13px] font-bold ${FLAECHE[art]}`}>
       <ArtZeichen art={art} klasse="size-4 shrink-0" />
       {TITELART_WORT[art]}
     </CoverStreifen>

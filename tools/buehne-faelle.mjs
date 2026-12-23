@@ -70,6 +70,13 @@ export const FAELLE = [
   { slug: 'bocchi-the-rock', name: 'Bocchi the Rock! (Disc nur aus aniSearch, zwei Tage je Format)', titel: 130003 },
   /* Preisaktion des Akiba Pass Shops, 08.12.2026 bis 23:59 (Mockup `preisaktion`, 09.12.2026); die Aktion kommt aus `data/aktionen.yaml`, auch abgelaufen. */
   { slug: 'banana-fish', name: 'Banana Fish (Preisaktion Akiba Pass Shop)', titel: 100388 },
+  /* „Demnächst“ nach Erscheinungsart (Mockup `demnaechst-lanes`, 23.12.2026): je Zeile ein Titel aus dem Bestand vom 23.12.2026. Diese Fälle stehen nicht in `alle`, sondern im eigenen Bestand `demnaechst-alle` (`EIGENE_BESTAENDE` in `web/buehne/faelle-bau.ts`). */
+  { slug: 'bride-barrier-master', name: 'Bride of the Barrier Master (Demnächst: Stream, einzige Karte)', titel: 197619 },
+  { slug: 'witch-holy-night', name: 'Witch on the Holy Night (Demnächst: Kino)', titel: 143103 },
+  { slug: 'digimon-tri-tv', name: 'Digimon Adventure tri. Chapter 4 (Demnächst: Fernsehen)', titel: 97734 },
+  { slug: 'inazuma-eleven-film', name: 'Inazuma Eleven: The Movie (Demnächst: Disc, langer Titel)', titel: 9032 },
+  /* Zwei Erscheinungsarten an einem Titel: Kino am 15.10., Disc am 18.12.2026 (am selben Tag gibt es im Bestand keinen Fall unter „Demnächst“). */
+  { slug: 'a-new-dawn', name: 'A New Dawn (Demnächst: erst Kino, dann Disc)', titel: 177132 },
 ]
 
 /**

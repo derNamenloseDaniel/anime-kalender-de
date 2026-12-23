@@ -25,7 +25,7 @@ try {
   // Titel 900701 hat im Sprachblock „dubbed“, 900702 nicht, 900703 ist die Serie auf derselben Ausgabe.
   writeFileSync(join(wurzel, 'data', 'anisearch.json'), JSON.stringify({ 900701: block(true), 900702: block(false), 900703: block(false) }))
   writeFileSync(join(wurzel, 'data', 'anisearch-ids-hand.yaml'), '')
-  writeFileSync(join(wurzel, 'data', 'disc-ausgaben.json'), JSON.stringify({ 900701: [{ datum: '2020-01-10', url: 'https://www.anisearch.de/article/666,box' }] }))
+  writeFileSync(join(wurzel, 'data', 'disc-ausgaben.json'), JSON.stringify({ 900701: [{ edition: 'Reihe - Box', datum: '2020-01-10', url: 'https://www.anisearch.de/article/666,box' }] }))
   writeFileSync(join(wurzel, 'data', 'anisearch-artikel.json'), JSON.stringify({
     '666': {
       audio: ['Deutsch (Dolby Digital 5.1)', 'Japanisch'],

@@ -13,6 +13,7 @@ import { japanStartTag, istNahAmJapanStart } from '../lib/nah-am-japan-start.ts'
 import { type Release, type Title } from '../../shared/types.ts'
 import { anisearchFelderAnwenden } from '../lib/anisearch-felder.ts'
 import { ladeErstausgabeVonHand, handErstausgabe } from '../lib/erstausgabe-von-hand.ts'
+import { discBeginn, discReihen, vorgaengerReichtHeran, type DiscAusgabe } from '../lib/disc-beginn.ts'
 
 export function ergaenzeErstausgabeAusWikiUndHand({ titles }: {
   titles: Map<number, Title>
@@ -22,7 +23,7 @@ export function ergaenzeErstausgabeAusWikiUndHand({ titles }: {
     eigenem Termin bekommen von aniSearch kein Datum (siehe oben) — eine TV-Sichtung ist aber
     kein Starttermin. Dragon Ball, One Piece, Conan, Dragon Ball Super, Pokémon Horizonte und
     Daima standen deshalb ohne „Auf Deutsch seit". Die Liste nennt je Folge `EAD`; die früheste
-    gilt, wenn der Titel noch keine Angabe hat.
+    gilt, wenn der Titel noch keine Zeitangabe hat; eine schon belegte Synchro (Disc-Liste ohne Band 1) behält ihre Marke.
   */
   {
     const wiki = readJson<{ titel?: Record<string, { folgen: { ead?: string }[] }> }>('data/wikipedia-folgen.json', {}).titel ?? {}
@@ -30,8 +31,9 @@ export function ergaenzeErstausgabeAusWikiUndHand({ titles }: {
     for (const [id, liste] of Object.entries(wiki)) {
       const title = titles.get(Number(id))
       const erste = liste.folgen.map((f) => f.ead).filter((d): d is string => Boolean(d)).sort()[0]
-      if (!title || title.deErstausgabe || !erste) continue
-      title.deErstausgabe = { von: erste, quelle: 'wikipedia' }
+      const alt = title?.deErstausgabe
+      if (!title || alt?.von || alt?.zeitraum || !erste) continue
+      title.deErstausgabe = { von: erste, quelle: 'wikipedia', ...(alt?.synchro ? { synchro: true } : {}), ...(alt?.teil ? { teil: true } : {}) }
       ausWiki++
     }
     if (ausWiki) log(`${ausWiki} deutsche Erstausstrahlungen aus Wikipedia-Episodenlisten`)
@@ -54,6 +56,7 @@ interface ErstausgabeZaehler {
   vorJp: number
   simulcast: number
   disc: number
+  ohneBand1: number
 }
 
 /**
@@ -76,9 +79,10 @@ const tagAus = (s?: string) => {
 
 /**
  * Setzt `deErstausgabe` für einen Titel, dessen aniSearch-Termin feststeht und nicht vor Japan liegt. Drei Pfade:
- * früheste Disc statt Simulcast-/Nah-am-Start-Datum, Simulcast ohne Datum (nur ein Disc-Verlag bleibt), sonst der Termin selbst.
+ * früheste Disc statt Simulcast-/Nah-am-Start-Datum (ohne Tag, wenn der Liste Band 1 fehlt), Simulcast ohne Datum (nur ein Disc-Verlag bleibt),
+ * sonst der Termin selbst.
  */
-function setzeErstausgabe(title: Title, termin: AnisearchTermin, asDe: AnisearchSprache[], discAusgaben: { datum: string }[], z: ErstausgabeZaehler): void {
+function setzeErstausgabe(title: Title, termin: AnisearchTermin, asDe: AnisearchSprache[], beginn: ReturnType<typeof discBeginn>, z: ErstausgabeZaehler): void {
   /*
     **Ein Simulcast-Datum ist kein Synchro-Datum.** aniSearchs deutscher Block
     nennt die erste deutsche Veröffentlichung überhaupt, und das ist oft der
@@ -101,18 +105,18 @@ function setzeErstausgabe(title: Title, termin: AnisearchTermin, asDe: Anisearch
     „Undefeated Bahamut Chronicle": deutscher Block 20.01.–02.04.2016 (neun Tage nach dem
     japanischen Start, Verlag Nipponart), die deutschen Discs ab 30.06.2017 — Volume 1 bis 4,
     Gesamtausgabe 25.05.2020. Dann gilt das früheste Disc-Datum.
+
+    **Fehlt der Liste Band 1, ist auch dieser Tag keiner** (Boruto: erst ab „Vol. 09“ geführt, 20.04.2023): Die Synchro bleibt belegt, „seit“ entfällt
+    (Daniel, 23.12.2026: lieber keine Angabe als eine falsche). Schließt der erste Band an den Vorgänger an (Cour 2 ab „Vol. 3/4“), ist er der Beginn.
   */
-  const fruehesteDisc = discAusgaben
-    .map((a) => a.datum)
-    .filter(Boolean)
-    .sort()[0]
   const nahAmStart = istNahAmJapanStart(deTag, jpTag, title.format)
   const discDatumGilt =
-    Boolean(fruehesteDisc) && (simulcast || nahAmStart) && (!termin.start || fruehesteDisc! > termin.start)
+    beginn !== undefined && (simulcast || nahAmStart) && (!termin.start || beginn.tag > termin.start)
   if (discDatumGilt) {
     const disc = verlage.find((v) => verlagAlsDienst(v) === undefined)
-    title.deErstausgabe = { von: fruehesteDisc!, ...(disc ? { publisher: disc } : {}), ...(termin.synchro ? { synchro: true } : {}), ...(termin.teil ? { teil: true } : {}) }
-    z.disc++
+    title.deErstausgabe = { ...(beginn.belegt ? { von: beginn.tag } : {}), ...(disc ? { publisher: disc } : {}), ...(termin.synchro ? { synchro: true } : {}), ...(termin.teil ? { teil: true } : {}) }
+    if (beginn.belegt) z.disc++
+    else z.ohneBand1++
     z.neu++
     return
   }
@@ -140,7 +144,7 @@ function meldeErstausgaben(z: ErstausgabeZaehler): void {
     `${z.neu} deutsche Erstausgaben aus aniSearch übernommen ` +
       `(${z.vorJp} vor der japanischen Ausstrahlung verworfen, ` +
       `${z.simulcast} Simulcast-Daten ohne Dub-Stream nicht als Synchro-Datum, ` +
-      `${z.disc} durch das früheste Disc-Datum ersetzt)`,
+      `${z.disc} durch das früheste Disc-Datum ersetzt, ${z.ohneBand1} ohne Tag, weil der Disc-Liste Band 1 fehlt)`,
   )
 }
 
@@ -168,8 +172,10 @@ export function uebernehmeAnisearchErstausgabe({ releases, titles }: {
 }) {
   const asRoh = ladeAnisearchAbruf<{ info?: { languages?: unknown[] } }>()
   const eigenerStart = eigeneStartTage(releases)
-  const z: ErstausgabeZaehler = { neu: 0, vorJp: 0, simulcast: 0, disc: 0 }
-  const discFuerErstausgabe = readJson<Record<string, { datum: string }[]>>('data/disc-ausgaben.json', {})
+  const z: ErstausgabeZaehler = { neu: 0, vorJp: 0, simulcast: 0, disc: 0, ohneBand1: 0 }
+  const discFuerErstausgabe = readJson<Record<string, DiscAusgabe[]>>('data/disc-ausgaben.json', {})
+  const reihen = discReihen(discFuerErstausgabe)
+  const sprachen = (id: string) => (asRoh[id]?.info?.languages as AnisearchSprache[] | undefined) ?? []
   const sammeleintrag = sammeleintragTitel(anisearchBruecke(), titles.keys(), ladeJustwatchDeutsch())
   for (const title of titles.values()) {
     const info = asRoh[String(title.id)]?.info as { languages?: never[] } | undefined
@@ -185,8 +191,11 @@ export function uebernehmeAnisearchErstausgabe({ releases, titles }: {
       z.vorJp++
       continue
     }
-    const asDe = (asRoh[String(title.id)]?.info?.languages as AnisearchSprache[] | undefined) ?? []
-    setzeErstausgabe(title, termin, asDe, discFuerErstausgabe[String(title.id)] ?? [], z)
+    const asDe = sprachen(String(title.id))
+    const jpStart = japanStartTag(asDe)
+    const liefFrueher = (id: string) => (japanStartTag(sprachen(id)) ?? Infinity) < (jpStart ?? -Infinity)
+    const beginn = discBeginn(discFuerErstausgabe[String(title.id)] ?? [], (a) => vorgaengerReichtHeran(a, reihen, liefFrueher))
+    setzeErstausgabe(title, termin, asDe, beginn, z)
   }
   meldeErstausgaben(z)
 }

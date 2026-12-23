@@ -192,8 +192,8 @@ function ohneBelegKennzeichen(titleId: number, s: StreamLink, kerne: readonly st
   return !hier && q.anderswo.beiAnbieter.has(`${titleId}|${s.platform}`) ? ['anderswo'] : []
 }
 
-/** Ist der Eintrag am Weg ein Beleg oder nur das Kennzeichen „an dieser Seite nicht geprüft“? */
-const istKennzeichen = (art: string): boolean => art === 'anderswo' || art === 'netflix-eigen'
+/** Ist der Eintrag am Weg (`dubBeleg`) ein Beleg? Die Kennzeichen „an dieser Seite nicht geprüft“ sind keiner. */
+export const istBeleg = (dubBeleg: string | undefined): boolean => Boolean(dubBeleg) && dubBeleg !== 'anderswo' && dubBeleg !== 'netflix-eigen'
 
 /** Schreibt den stärksten Beleg (sonst das Kennzeichen) als `dubBeleg` an jeden Weg, der einen hat (das Panel liest nur diesen); gibt die Zahl der Wege mit **Beleg** zurück. */
 export function kennzeichneBelege(titel: Iterable<Title>, q: BelegQuellen): number {
@@ -203,7 +203,7 @@ export function kennzeichneBelege(titel: Iterable<Title>, q: BelegQuellen): numb
       const arten = belegArtenVon(t.id, s, q)
       if (arten.length) {
         s.dubBeleg = arten[0]
-        if (!istKennzeichen(arten[0]!)) n++
+        if (istBeleg(arten[0])) n++
       } else delete s.dubBeleg
     }
   }

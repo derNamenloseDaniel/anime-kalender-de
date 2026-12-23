@@ -25,6 +25,7 @@ import type { DubCheck } from '../lib/dub-confirmed.ts'
 import { motnTonSchluessel } from '../lib/belegstaerke.ts'
 import { amazonTitelAdresse } from '../lib/amazon-adresse.ts'
 import { gruppiereJeKennung } from '../lib/je-kennung.ts'
+import { befundJeSeite } from './offene-befunde-spaet.ts'
 
 export interface BelegQuellen {
   /** `titel|adressKern` oder `titel|anbieter` → jüngstes Prüfdatum eines Handbelegs mit Deutsch. */
@@ -133,10 +134,11 @@ type OffenesVideo = { herkunft?: string; dub?: boolean; geprueftAm?: string }
  */
 export function videoQuelle(titel: Iterable<Title>, offene: Readonly<Record<string, OffenesVideo>>): Map<string, string> {
   const video = new Map<string, string>()
+  const jeSeite = befundJeSeite(offene)
   for (const t of titel) {
     if (t.episodes !== 1) continue
     for (const s of t.streams ?? []) {
-      const b = s.platform === 'crunchyroll' ? offene[s.url] : undefined
+      const b = s.platform === 'crunchyroll' ? (offene[s.url] ?? jeSeite.get(crunchyrollKern(s.url))) : undefined
       if (b?.herkunft !== 'video' || !b.dub || !b.geprueftAm) continue
       video.set(`${t.id}|${adressKern(s.url)}`, b.geprueftAm)
     }

@@ -3,7 +3,7 @@
  * Funde des Seiten-Detektivs (`tools/seiten-detektiv.ts`, Ergebnisdatei als JSON) in den Posteingang und ins Sammel-Issue (21.12.2026).
  *
  *   node tools/seiten-detektiv-melden.mjs melden <ergebnis.json> <meldungen.jsonl>   je Regel mit Funden eine Zeile anhängen (einmal je Fundstand)
- *   node tools/seiten-detektiv-melden.mjs issue <ergebnis.json>                      das eine Sammel-Issue anlegen oder aktualisieren (Aufruf `gh api`, Repo aus GITHUB_REPOSITORY)
+ *   node tools/seiten-detektiv-melden.mjs issue <ergebnis.json> [<bedienung.json>]   das eine Sammel-Issue anlegen oder aktualisieren (Aufruf `gh api`, Repo aus GITHUB_REPOSITORY)
  *
  * Eine Meldung nennt Regel, Zahl und den ersten Fund; ihr Wortlaut trägt einen Stempel der Fundschlüssel. Derselbe Fundstand ergibt denselben Wortlaut und wird
  * nicht noch einmal gemeldet (`bekannteTexte`, die letzten 500 Zeilen); ändert sich die Menge der Funde, kommt eine neue Zeile. Reine Messungen (`messung`) stehen nur im Issue.
@@ -14,6 +14,7 @@ import { execFileSync } from 'node:child_process'
 import { appendFileSync, existsSync, readFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { bekannteTexte } from './bestand-warnung-melden.mjs'
+import { abschnitt } from './seiten-bedienung/issue.mjs'
 
 /** Mehr neue Wortlaute je Lauf als Regeln gibt es nicht; die Grenze schützt den Posteingang vor einem Fehler in der Rechnung. */
 export const HOECHSTENS = 24
@@ -66,10 +67,12 @@ export function findeIssue(gh, repo) {
 }
 
 /** Legt das Sammel-Issue an, aktualisiert es oder schließt es (Titel als Schlüssel); `gh` und Repo sind einsetzbar. */
-export function issueAbgleichen(ergebnis, { gh = ghApi, repo = process.env.GITHUB_REPOSITORY, lauf = '' } = {}) {
-  const offen = ergebnis.regeln.some((r) => r.anzahl > 0 && !r.messung)
-  const body = issueKoerper(ergebnis, lauf)
+export function issueAbgleichen(ergebnis, { gh = ghApi, repo = process.env.GITHUB_REPOSITORY, lauf = '', bedienung } = {}) {
   const vorhanden = findeIssue(gh, repo)
+  /* Der Abschnitt „Seite bedienen“ vergleicht mit dem Stand im bisherigen Issue-Text. */
+  const bedient = abschnitt(bedienung, vorhanden?.body)
+  const offen = bedient.offen || ergebnis.regeln.some((r) => r.anzahl > 0 && !r.messung)
+  const body = `${issueKoerper(ergebnis, lauf)}\n\n${bedient.text}`
   if (!vorhanden) {
     if (!offen) return 'kein Issue nötig'
     gh(['-X', 'POST', `repos/${repo}/issues`], { title: ISSUE_TITEL, body })
@@ -79,15 +82,16 @@ export function issueAbgleichen(ergebnis, { gh = ghApi, repo = process.env.GITHU
   return offen ? `Issue ${vorhanden.number} aktualisiert` : `Issue ${vorhanden.number} geschlossen`
 }
 
-export function main(args, jetzt = new Date()) {
+export function main(args, jetzt = new Date(), { gh, repo } = {}) {
   const [art, ergebnisPfad, ziel] = args
   if (!['melden', 'issue'].includes(art) || !ergebnisPfad || (art === 'melden' && !ziel)) {
-    console.log('Aufruf: node tools/seiten-detektiv-melden.mjs melden <ergebnis.json> <meldungen.jsonl> | issue <ergebnis.json>')
+    console.log('Aufruf: node tools/seiten-detektiv-melden.mjs melden <ergebnis.json> <meldungen.jsonl> | issue <ergebnis.json> [<bedienung.json>]')
     return 2
   }
   const ergebnis = JSON.parse(readFileSync(ergebnisPfad, 'utf8'))
   if (art === 'issue') {
-    console.log(issueAbgleichen(ergebnis, { lauf: process.env.LAUF_ADRESSE ?? '' }))
+    const bedienung = ziel && existsSync(ziel) ? JSON.parse(readFileSync(ziel, 'utf8')) : undefined
+    console.log(issueAbgleichen(ergebnis, { lauf: process.env.LAUF_ADRESSE ?? '', bedienung, ...(gh && { gh, repo }) }))
     return 0
   }
   const bisher = existsSync(ziel) ? readFileSync(ziel, 'utf8') : ''

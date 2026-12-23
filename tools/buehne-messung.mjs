@@ -44,7 +44,7 @@ export function tippzieleImRahmen(minimum) {
     if (el.closest('[aria-disabled="true"]')) continue
     const w = wirksam(el, traeger, 'w')
     const h = wirksam(el, traeger, 'h')
-    if (w < minimum || h < minimum) fehler.push({ schluessel: beschreibung(el), w: Math.round(w), h: Math.round(h) })
+    if (w < minimum || h < minimum) fehler.push({ schluessel: beschreibung(el), w: Math.round(w), h: Math.round(h), ...(globalThis.__akMitKlasse && { klasse: `${el.tagName.toLowerCase()}.${el.getAttribute('class') ?? ''}` }) })
   }
   return fehler
 }

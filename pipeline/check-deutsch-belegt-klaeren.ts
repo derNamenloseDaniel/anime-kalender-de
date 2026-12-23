@@ -5,7 +5,7 @@
 import { klaereDeutschBelegteTermine } from './bau/deutsch-belegt-klaeren.ts'
 import { autoReleaseWidersprueche } from './lib/auto-release-pruefung.ts'
 import type { DubCheck } from './lib/dub-confirmed.ts'
-import { deutschBelegtTrotzOffen } from './lib/deutsch-belegt.ts'
+import { anbieterJaTrotzOffen, deutschBelegtTrotzOffen } from './lib/deutsch-belegt.ts'
 import { SPRACH_NOTIZEN } from './lib/meldungen.ts'
 import { schlussFehler } from './lib/pruefung.ts'
 import type { Release, Title } from '../shared/types.ts'
@@ -107,6 +107,7 @@ console.log('\nHandtermin „offen“, Anbieter führt Deutsch an anderer Adress
   const geht = (r: Release, t: Title, b: DubCheck[] = []) => klaereDeutschBelegteTermine([r], new Map([[7, t]]), new Set(), b, HEUTE).length === 1
   const r = hand()
   pruefe('geklärt, „offen“ und Hinweis fallen weg', geht(r, weg()) && r.sprache === undefined && r.hinweis === undefined, r)
+  pruefe('anbieterJaTrotzOffen: Ja nur für den fälligen Handtermin „offen“', anbieterJaTrotzOffen(hand(), weg(), [], HEUTE) && !anbieterJaTrotzOffen(termin(), weg(), [], HEUTE))
   pruefe('Starttag heute zählt', geht(hand({ schedule: { firstEpisodeDate: HEUTE } as never }), weg()))
   pruefe('Starttag in der Zukunft bleibt offen', !geht(hand({ schedule: { firstEpisodeDate: '2026-11-28' } as never }), weg()))
   pruefe('automatischer Termin bleibt offen', !geht(termin(), weg(), []))

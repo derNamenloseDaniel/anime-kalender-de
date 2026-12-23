@@ -104,6 +104,7 @@ pruefe('Serie an einer Folgenadresse: kein Beleg (die Folge kann aus Staffel 1 s
 pruefe('Video ohne Deutsch, andere Herkunft oder ohne Prüfdatum: kein Beleg', [{ dub: false }, { herkunft: 'katalog' }, { geprueftAm: undefined }].every((x) => alsBeleg(film(), { [VIDEO]: { ...befund[VIDEO], ...x } }) === ''))
 pruefe('Video unter anderer Schreibweise (/de/, ohne www.): Beleg', alsBeleg(film({ streams: [weg({ platform: 'crunchyroll', url: 'http://crunchyroll.com/de/watch/G9DUEPQM4' })] }), befund) === 'katalog@2026-12-14')
 pruefe('andere Schreibweise: der genaue Befund geht vor', alsBeleg(film(), { [VIDEO]: { ...befund[VIDEO]!, dub: false }, 'https://www.crunchyroll.com/de/watch/G9DUEPQM4': befund[VIDEO]! }) === '')
+pruefe('andere Schreibweise mit Nein am selben Tag: das genaue Ja bleibt Beleg', alsBeleg(film(), { [VIDEO]: befund[VIDEO]!, 'https://www.crunchyroll.com/de/watch/G9DUEPQM4': { ...befund[VIDEO]!, dub: false } }) === alsBeleg(film(), befund))
 pruefe('andere Schreibweise ohne Deutsch: kein Beleg', alsBeleg(film(), { 'https://www.crunchyroll.com/de/watch/G9DUEPQM4': { ...befund[VIDEO]!, dub: false } }) === '')
 
 console.log('\nADN:')

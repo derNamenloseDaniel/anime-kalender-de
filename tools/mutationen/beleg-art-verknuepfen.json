@@ -276,6 +276,6 @@
       "npx tsx pipeline/check-beleg-abzeichen.ts"
     ]
   },
-  {"name":"beleg-art.ts:141 Video unter anderer Schreibweise wird nicht gefunden (alte Fehlerzeile)","aenderungen":[{"datei":"pipeline/bau/beleg-art.ts","zeile":141,"suche":"offene[s.url] ?? jeSeite.get(crunchyrollKern(s.url))","ersetze":"offene[s.url]"}],"tests":["npx tsx pipeline/check-beleg-art.ts"]},
-  {"name":"beleg-art.ts:141 andere Schreibweise geht vor dem genauen Befund","aenderungen":[{"datei":"pipeline/bau/beleg-art.ts","zeile":141,"suche":"offene[s.url] ?? jeSeite.get(crunchyrollKern(s.url))","ersetze":"jeSeite.get(crunchyrollKern(s.url)) ?? offene[s.url]"}],"tests":["npx tsx pipeline/check-beleg-art.ts"]}
+  {"name":"videoQuelle: Video unter anderer Schreibweise wird nicht gefunden (alte Fehlerzeile)","aenderungen":[{"datei":"pipeline/bau/beleg-art.ts","zeile":141,"suche":"offene[s.url] ?? jeSeite.get(crunchyrollKern(s.url))","ersetze":"offene[s.url]"}],"tests":["npx tsx pipeline/check-beleg-art.ts"]},
+  {"name":"videoQuelle: andere Schreibweise geht vor dem genauen Befund","aenderungen":[{"datei":"pipeline/bau/beleg-art.ts","zeile":141,"suche":"offene[s.url] ?? jeSeite.get(crunchyrollKern(s.url))","ersetze":"jeSeite.get(crunchyrollKern(s.url)) ?? offene[s.url]"}],"tests":["npx tsx pipeline/check-beleg-art.ts"]}
 ]

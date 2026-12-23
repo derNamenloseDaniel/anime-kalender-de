@@ -1256,3 +1256,4 @@ pipeline/check-erstausgabe-trotz-deutsch.ts
 pipeline/check-news-verschoben.ts
 pipeline/check-widerspruch-marken.ts
 pipeline/check-cr-fremde-serie.ts
+pipeline/check-cr-folge-staffel.ts

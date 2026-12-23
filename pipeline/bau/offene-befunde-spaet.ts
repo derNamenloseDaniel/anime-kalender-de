@@ -2,6 +2,7 @@ import { readJson, log } from '../lib/util.ts'
 import { type OffenerBefund, gleicherBlock } from '../lib/cr-nein-ueberholt.ts'
 import { zerlege } from '../lib/cr-staffel-nummer.ts'
 import { blockJeFolge, fremdeFolge, fremderTitel, namensverzeichnis, type Namensverzeichnis, type SerieMitFolgen } from '../lib/cr-fremde-serie.ts'
+import { blockNamenJeFolge, folgeAusAndererStaffel } from '../lib/cr-folge-staffel.ts'
 import { vorDemStart } from '../lib/crunchyroll-vollstaendig.ts'
 import { type Title } from '../../shared/types.ts'
 import { crunchyrollKern } from '../../shared/adresse-kern.ts'
@@ -75,7 +76,10 @@ const nachweislich = (b: OffenerBefund, t: Title, teilende: number): boolean =>
 
 export function befundAnSpaetenWegen(titles: Iterable<Title>, offene: Record<string, OffenerBefund>, serien: () => readonly SerieMitFolgen[] = () => []): SpaeteBefunde {
   const alle = [...titles]
-  const fremd = fremdPruefer(alle, serien)
+  let gelesen: readonly SerieMitFolgen[] | undefined
+  const abruf = () => (gelesen ??= serien())
+  const fremd = fremdPruefer(alle, abruf)
+  let bloecke: Map<string, Set<string>> | undefined
   /* Je Seite, nicht je Schreibweise (`/de/`, `www.`, http); ein Titel mit beiden Schreibweisen zählt einmal. */
   const jeAdresse = new Map<string, Set<Title>>()
   for (const t of alle)
@@ -93,6 +97,7 @@ export function befundAnSpaetenWegen(titles: Iterable<Title>, offene: Record<str
       const teilende = [...(jeAdresse.get(kern) ?? [])]
       const b = offene[s.url] ?? jeSeite.get(kern)
       if (!b || typeof b.dub !== 'boolean' || vorDemStart(t, b.geprueftAm)) continue
+      if (folgeAusAndererStaffel(s.url, t, (bloecke ??= blockNamenJeFolge(abruf())))) continue
       if (!b.dub) {
         ergebnis.neinOffen++
         continue

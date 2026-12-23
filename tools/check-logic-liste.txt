@@ -1252,3 +1252,4 @@ pipeline/check-gesehen-verdrahtung.ts
 pipeline/check-gesehen-feld.ts
 pipeline/check-cours-hinweis.ts
 pipeline/check-cr-fremde-serie.ts
+pipeline/check-cr-folge-staffel.ts

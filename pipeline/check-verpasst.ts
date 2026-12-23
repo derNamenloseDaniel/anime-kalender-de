@@ -38,6 +38,19 @@ const kurz = (e: VerpasstEintrag | undefined) => e && { bereich: e.bereich, folg
   assert.equal(neuesteErschienen([alt, faellig], 900091, '2026-12-08', '16:16'), 9, 'nach 24 h gilt sie als erschienen')
 }
 
+/* Ohne Uhrzeit (The Ramparts of Ice, 24.12.2026): am Tag selbst 12, ab 23:59 13; der Katalogstart zählt ab 00:00, mit Uhrzeit bleibt alles. */
+{
+  const netflix = (episode: number, date: string, extra: Partial<ReleaseEvent> = {}) => t(900092, date, 'netflix', { episode, ...extra })
+  const reihe = [netflix(12, '2026-12-17'), netflix(13, '2026-12-24')]
+  assert.equal(neuesteErschienen(reihe, 900092, '2026-12-24', '12:00'), 12, 'mittags: 12 von 13')
+  assert.deepEqual(ordne(reihe, {}, '12:00', '2026-12-24').get(900092)?.folgen, [12, 12])
+  assert.equal(neuesteErschienen(reihe, 900092, '2026-12-24', '23:59'), 13, '23:59: 13 von 13')
+  assert.equal(neuesteErschienen(reihe, 900092, '2026-12-25', '00:00'), 13, 'am Folgetag erst recht')
+  assert.equal(neuesteErschienen([netflix(13, '2026-12-24', { time: '09:00' })], 900092, '2026-12-24', '12:00'), 13, 'mit Uhrzeit unverändert')
+  const katalog = t(900093, '2026-12-24', 'netflix', { releaseType: 'batch', episodeCount: 12, katalog: 'belegt' })
+  assert.equal(neuesteErschienen([katalog], 900093, '2026-12-24', '00:00'), 12, 'Katalogstart ohne Uhrzeit: ab 00:00')
+}
+
 /* Bereich 1: alles Ungesehene kam an einem Tag. */
 {
   const m = ordne([folge(900001, 1, '2026-12-05')])
@@ -73,7 +86,7 @@ const kurz = (e: VerpasstEintrag | undefined) => e && { bereich: e.bereich, folg
   assert.deepEqual(kurz(m.get(900010)), { bereich: 'mehrmals', folgen: [11, 12], tage: 2, wo: ['Crunchyroll'], allesGesehen: 12 }, 'zwei Folgen an zwei Tagen, die künftige zählt nicht')
 }
 {
-  const m = ordne([folge(900011, 1, '2026-11-30'), folge(900011, 2, '2026-12-07')])
+  const m = ordne([folge(900011, 1, '2026-11-30'), folge(900011, 2, '2026-12-07', { time: '17:00' })])
   assert.equal(m.get(900011)?.bereich, 'mehrmals', 'leeres „gesehen bis“ mit zwei Folgen an zwei Tagen')
 }
 {
@@ -112,7 +125,8 @@ const kurz = (e: VerpasstEintrag | undefined) => e && { bereich: e.bereich, folg
   const heute = [folge(900040, 1, HEUTE, { time: '18:00' })]
   assert.equal(ordne(heute, {}, '17:59').size, 0, 'heute 18:00, jetzt 17:59: noch nicht erschienen')
   assert.equal(ordne(heute, {}, '18:00').get(900040)?.bereich, 'einmal', 'heute 18:00, jetzt 18:00: erschienen')
-  assert.equal(ordne([folge(900041, 1, HEUTE)], {}, '00:00').get(900041)?.bereich, 'einmal', 'heute ohne Uhrzeit: zählt den ganzen Tag (wie „gesehen bis“)')
+  assert.equal(ordne([folge(900041, 1, HEUTE)], {}, '23:58').get(900041), undefined, 'heute ohne Uhrzeit: noch nicht (wie Kasten und Pille)')
+  assert.equal(ordne([folge(900041, 1, HEUTE)], {}, '23:59').get(900041)?.bereich, 'einmal', 'ab 23:59 zählt sie')
   assert.equal(ordne([folge(900042, 1, '2026-12-08')], {}, '23:59').size, 0, 'morgen: noch nicht erschienen')
   assert.equal(ordne([t(900043, '2026-12-08', 'kino', { releaseType: 'movie' })]).size, 0, 'Kinostart morgen')
   assert.equal(ordneVerpasst([folge(900044, 1, '2026-12-01')], new Set([1]), {}, HEUTE, JETZT).length, 0, 'kein Favorit')

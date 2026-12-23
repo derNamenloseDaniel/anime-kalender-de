@@ -61,7 +61,9 @@ const eintrag = (...tage: ReleaseEvent[]) => ({ titelId: 900200, bereich: 'einma
   assert.equal(wechsel([folge(900220, HEUTE, '18:01')]), ms('2026-12-07T17:01:00Z'), 'eine Minute später')
   assert.equal(wechsel([folge(900299, HEUTE, '18:30'), folge(900220, HEUTE, '19:00')]), ms('2026-12-07T18:00:00Z'), 'kein Favorit: übergangen')
   assert.equal(wechsel([folge(900220, '2026-12-09', '08:00'), folge(900221, '2026-12-08', '20:00'), folge(900220, '2026-12-08', '10:00')]), ms('2026-12-08T09:00:00Z'), 'frühester gewinnt, egal in welcher Reihenfolge')
-  assert.equal(wechsel([folge(900220, '2026-12-08', '00:30'), folge(900221, '2026-12-08')]), MITTERNACHT, 'Tageswechsel: ohne Uhrzeit ab 00:00 Berlin, vor 00:30')
+  assert.equal(wechsel([folge(900220, '2026-12-08', '00:30'), folge(900221, '2026-12-08')]), ms('2026-12-07T23:30:00Z'), 'ohne Uhrzeit erst 23:59: 00:30 ist früher')
+  assert.equal(wechsel([folge(900221, HEUTE)]), ms('2026-12-07T22:59:00Z'), 'heute ohne Uhrzeit: um 23:59 Berlin')
+  assert.equal(wechsel([folge(900221, HEUTE), folge(900220, HEUTE, '23:00')]), ms('2026-12-07T22:00:00Z'), 'ein früherer Termin mit Uhrzeit gewinnt')
   assert.equal(wechsel([folge(900220, '2026-12-08'), folge(900221, HEUTE, '23:30')]), ms('2026-12-07T22:30:00Z'), 'heute 23:30 vor morgen ohne Uhrzeit')
 
   /* Ohne Sichtung zählt der Termin erst 24 h später (plus eine Minute): dann wird neu gezeichnet, ein verlässlicher zur Uhrzeit. */

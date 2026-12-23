@@ -210,6 +210,33 @@ function lebenszeiten({ buehne, kapsel }) {
   gleich('ende() räumt das Werk des Fremden', [existsSync(werk), kapsel.ort()], [false, null])
 }
 
+/**
+ * Ein Checkout außerhalb von /tmp und Heimatordner: die Kulisse oben liegt unter /tmp und wäre schon dadurch verdeckt. Lesbar für alle, wie ein gewöhnlicher Checkout;
+ * nur das Verdecken hält den Fremden ab.
+ */
+function checkoutAnderswo() {
+  const dort = `/opt/zug-kapsel-${process.pid}`
+  const sudo = (...args) => execFileSync('sudo', ['-n', ...args], { timeout: 60_000 })
+  sudo('mkdir', dort)
+  try {
+    sudo('chown', String(process.getuid()), dort)
+    mkdirSync(join(dort, '.git'))
+    writeFileSync(join(dort, '.git', 'config'), MARKE, { mode: 0o644 })
+    const { kapsel, buehne, ordner } = aufbau({ wurzel: dort })
+    gleich('Checkout in /opt: Selbstprobe findet nichts Offenes', kapsel.hindernis(), null)
+    const werk = join(ordner, 'kapsel', 'von-hand')
+    mkdirSync(join(werk, 'baum'), { recursive: true })
+    mkdirSync(join(werk, 'tmp'))
+    const liest = (verdeckt) => {
+      const { befehl, args } = kapselBefehl({ werk, quelle: buehne.ordner, klon: buehne.klonObjekte(), pakete: null, verdeckt }, ['cat', join(dort, '.git', 'config')], 20)
+      return spawnSync(befehl, args, { encoding: 'utf8', timeout: 30_000 }).stdout
+    }
+    gleich('nicht verdeckt wäre der Zugang lesbar, verdeckt ist er weg', [liest([]), liest(verdeckte(dort))], [MARKE, ''])
+  } finally {
+    sudo('rm', '-rf', '--', dort)
+  }
+}
+
 /** Andere Paketliste als beim Merger: `npm ci` läuft in der Kapsel, ohne Installationsskripte, und seine Pakete sind danach nur lesbar. */
 function paketeInDerKapsel() {
   const { buehne, kapsel, ordner } = aufbau()
@@ -293,6 +320,7 @@ try {
   if (kann) {
     lebenszeiten(inDerKapsel())
     paketeInDerKapsel()
+    checkoutAnderswo()
   }
 } finally {
   // Nur nach einem Fehlschlag gibt es hier etwas zu beenden

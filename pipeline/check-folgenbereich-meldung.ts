@@ -8,7 +8,7 @@
 import type { Release, Title } from '../shared/types.ts'
 import { releasesAus, leereVerluste, type Vorschlag } from './lib/meldungen.ts'
 import { bereichBelegtVermerkt, bereichPasst, folgenbereichAusZusatz, folgenbereichDesEintrags, mitFolgenbereich } from './lib/folgenbereich-meldung.ts'
-import { sammelVerwurf, vorschlaegeAusAllenSammelartikeln, type SammelEintrag } from './lib/sammelartikel.ts'
+import { leseSammelartikel, sammelVerwurf, vorschlaegeAusAllenSammelartikeln, type SammelEintrag } from './lib/sammelartikel.ts'
 import { unzugeordnet } from './lib/sammel-unzugeordnet.ts'
 
 let fehler = 0
@@ -182,6 +182,17 @@ function gewoehnlicherWeg(): void {
   pruefe('Quelle: Sichtungstag ist der Bautag, „sagt“ der Termintag', conan0()?.quellen?.[0]?.gesehenAm === '2026-12-12' && conan0()?.quellen?.[0]?.sagt === '2026-12-09', conan0()?.quellen)
 }
 
+/* Kopfzeilen und Felder wörtlich wie in Anime2You 1070797 (ohne Tag), 1082980 („Ab sofort“) und 1077111 (ohne „(OmU)“). */
+function kopfNurOmu(): void {
+  const lies = (kopf: string, bereich: string) =>
+    leseSammelartikel([kopf, `Episoden: ${bereich}`, 'Sprache: Deutsch, Japanisch (UT)', 'Stream: Crunchyroll'].join('\n'), '2026-12-09')[0]!
+  const omu = [lies('»Detektiv Conan« – Episode 1 bis 150 (OmU)', '1 bis 150'), lies('Ab sofort: »Detektiv Conan« – Episode 151 bis 235 (OmU)', '151 bis 235')]
+  pruefe('Kopfzeile „(OmU)“: kein neuer deutscher Ton, trotz „Sprache: Deutsch“', omu.every((e) => !e.deutsch && sammelVerwurf(e, 'crunchyroll') === 'kein deutscher Ton'), omu)
+  const deutsch = [lies('»Detektiv Conan« – Episode 484 bis 486', '484 bis 486'), lies('Ab sofort: »Detektiv Conan« – Episode 151 bis 235 (OmU & Dub)', '151 bis 235')]
+  pruefe('Ohne Klammer oder mit „OmU & Dub“: deutsch wie in der Zeile „Sprache“', deutsch.every((e) => e.deutsch), deutsch)
+}
+
+kopfNurOmu()
 reineFunktionen()
 terminFaelle()
 offeneFaelle()

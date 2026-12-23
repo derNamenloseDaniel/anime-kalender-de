@@ -1,6 +1,6 @@
 /**
  * Lässt die echte `DbKarte` laufen (react-dom/client auf dem Mini-DOM aus `tools/mini-dom.ts`): Ein Klick auf die Kachel einer
- * Staffel öffnet `titelId`, nicht den Vertreter der Reihe; die Pille nennt „Staffel N · ab TT.MM.". Aufruf: `npm run check:logic`.
+ * Staffel öffnet `titelId`, nicht den Vertreter der Reihe; unter „Demnächst“ nennt das Abzeichen im Cover Datum und Staffel. Aufruf: `npm run check:logic`.
  */
 import { act, createElement as h } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -42,7 +42,7 @@ const gemeinsam = (geoeffnet: number[]) => ({
   copiedSlug: undefined,
 })
 
-async function zeige(extra: { titelId?: number; staffel?: string; gruppe?: 'bald' | 'laeuft'; ab?: string }) {
+async function zeige(extra: { titelId?: number; staffel?: string; gruppe?: 'bald' | 'laeuft'; ab?: string; demnaechst?: { bereich: 'stream' } }) {
   const geoeffnet: number[] = []
   const props = { main: staffel1, members: [staffel1], ...gemeinsam(geoeffnet), ...extra }
   await act(async () => wurzel.render(h(DbKarte, props)))
@@ -51,15 +51,16 @@ async function zeige(extra: { titelId?: number; staffel?: string; gruppe?: 'bald
 const knoepfe = (k: MiniKnoten) => k.finde((x) => x.tagName === 'BUTTON' && (x.getAttribute('class') ?? '').includes('ak-oeffnen'))[0]!
 const karte = () => dom.wurzel.finde((x) => (x.getAttribute('class') ?? '').includes('cursor-pointer'))[0]!
 const text = () => dom.wurzel.textContent
+const abzeichen = () => dom.wurzel.finde((x) => x.getAttribute('data-abzeichen') !== null)[0]?.textContent
 
 console.log('\nDbKarte läuft wirklich: Klick öffnet die Staffel der Kachel')
 {
-  const offen = await zeige({ titelId: staffel2.id, staffel: 'Staffel 2', gruppe: 'bald', ab: '2026-10-30' })
+  const offen = await zeige({ titelId: staffel2.id, staffel: 'Staffel 2', gruppe: 'bald', ab: '2026-10-30', demnaechst: { bereich: 'stream' } })
   await act(async () => klicke(dom.wurzel, karte()))
   pruefe('Klick auf die Kachel öffnet titelId (185515), nicht main (158559)', offen.length === 1 && offen[0] === 185515, offen)
   await act(async () => klicke(dom.wurzel, knoepfe(dom.wurzel)))
   pruefe('Tastatur-Knopf (sr-only) öffnet ebenfalls titelId', offen.length === 2 && offen[1] === 185515, offen)
-  pruefe('Pille nennt „Staffel 2 · ab 30.10."', text().includes('Staffel 2 · ab 30.10.'), text())
+  pruefe('Abzeichen nennt Staffel und Datum, keine Pille', abzeichen() === 'Staffel 230.10.' && !text().includes('ab 30.10.'), [abzeichen(), text()])
 }
 {
   const offen = await zeige({})
@@ -69,10 +70,10 @@ console.log('\nDbKarte läuft wirklich: Klick öffnet die Staffel der Kachel')
 {
   await zeige({ titelId: staffel2.id, staffel: 'Staffel 2', gruppe: 'laeuft' })
   pruefe('„Läuft jetzt": „Staffel 2" steht ohne Datum auf der Kachel', text().includes('Staffel 2') && !text().includes('ab '), text())
-  await zeige({ gruppe: 'bald', ab: '2026-10-30' })
-  pruefe('Reihe mit einer Staffel: nur „ab 30.10.", kein „Staffel"-Zusatz', text().includes('ab 30.10.') && !text().includes('· ab'), text())
-  await zeige({ gruppe: 'bald' })
-  pruefe('„Demnächst" ohne Startdatum: keine Pille, kein Absturz', !text().includes('ab '), text())
+  await zeige({ gruppe: 'bald', ab: '2026-10-30', demnaechst: { bereich: 'stream' } })
+  pruefe('Reihe mit einer Staffel: nur das Datum, kein „Staffel"-Zusatz', abzeichen() === '30.10.' && !text().includes('Staffel'), [abzeichen(), text()])
+  await zeige({ gruppe: 'bald', demnaechst: { bereich: 'stream' } })
+  pruefe('„Demnächst" ohne Startdatum: kein Abzeichen, kein Absturz', abzeichen() === undefined, abzeichen())
 }
 console.log('\nAnbieter auf der Kachel (DD-40): der deutsche Stream vor dem Disc-Termin')
 {
@@ -119,11 +120,11 @@ console.log('\nDbRaster läuft wirklich: titelId und Staffelmarke kommen aus der
 {
   const geoeffnet: number[] = []
   const rest = gemeinsam(geoeffnet)
-  const liste = [{ main: staffel1, members: [staffel1], art: 'bald' as const, ab: '2026-10-30', titelId: staffel2.id, staffel: 'Staffel 2' }]
+  const liste = [{ main: staffel1, members: [staffel1], art: 'bald' as const, ab: '2026-10-30', titelId: staffel2.id, staffel: 'Staffel 2', bereich: 'stream' as const }]
   await act(async () => wurzel.render(h(DbRaster, { liste, zahlen: { bald: 1 }, ...rest })))
   await act(async () => klicke(dom.wurzel, karte()))
   pruefe('Raster: Klick öffnet titelId aus der Liste', geoeffnet.length === 1 && geoeffnet[0] === 185515, geoeffnet)
-  pruefe('Raster: Pille „Staffel 2 · ab 30.10." steht auf der Kachel', text().includes('Staffel 2 · ab 30.10.'), text())
+  pruefe('Raster: Abzeichen „Staffel 2 / 30.10." steht auf der Kachel', abzeichen() === 'Staffel 230.10.', [abzeichen(), text()])
 }
 console.log('\nListe -> DbRaster -> DbKarte: Kachel-Text und Klickziel an echten Reihen (Kamisama Kiss, Clannad)')
 {
@@ -141,7 +142,7 @@ console.log('\nListe -> DbRaster -> DbKarte: Kachel-Text und Klickziel an echten
   const kachel = (id: number) => dom.wurzel.finde((x) => (x.getAttribute('class') ?? '').includes('cursor-pointer') && x.textContent.includes(id === 20801 ? 'Kamisama' : 'Clannad'))[0]!
   const sichtbar = (k: MiniKnoten) => k.textContent.replace(knoepfe(k).textContent, '')
   const kamisamaText = sichtbar(kachel(20801))
-  pruefe('Kamisama Kiss Staffel 2: „Staffel 2" steht genau einmal auf der Kachel, das Datum bleibt', kamisamaText.split('Staffel 2').length === 2 && kamisamaText.includes('ab 15.11.'), kamisamaText)
+  pruefe('Kamisama Kiss Staffel 2: „Staffel 2" steht genau einmal auf der Kachel, das Datum bleibt', kamisamaText.split('Staffel 2').length === 2 && kamisamaText.includes('15.11.') && !kamisamaText.includes('ab '), kamisamaText)
   await act(async () => klicke(dom.wurzel, kachel(2167)))
   pruefe('Clannad (erschienen): Klick öffnet main 2167, nicht den Film 1723', geoeffnet.length === 1 && geoeffnet[0] === 2167, geoeffnet)
   pruefe('Liste: nur bei „Läuft jetzt"/„Demnächst" weicht titelId von main ab', liste.every((e) => e.art === 'laeuft' || e.art === 'bald' || e.titelId === e.main.id), liste.map((e) => [e.art, e.titelId, e.main.id]))

@@ -1,4 +1,9 @@
 {
+ "adn":{
+  "OAV":{"folgen":{
+   "12":{"t":"DURARARA!! - OVA 12.5","s":1,"ton":"gemessen","b":"dub","sp":"[\"ja\",\"de\"]","am":"2026-12-23"}
+  }}
+ },
  "netflix":{
   "0":{"folgen":{}},
   "540533":{"folgen":{}},

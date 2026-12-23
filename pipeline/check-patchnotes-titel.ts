@@ -1,7 +1,7 @@
 /**
  * Patch Notes nennen Titel so, wie die Seite sie anzeigt (`anzeigeName`). Läuft in der PR-Prüfkette (`check:logic`, Ereignis `pull_request`):
  * geprüft werden nur die im PR neuen oder geänderten Einträge, gegen `titles.json` und `cartoons.json` der Basis des PR (per `git show`,
- * nie der gebaute Bestand im Arbeitsbaum). Außerhalb des PR-Ereignisses laufen nur die Gegenproben.
+ * nie der gebaute Bestand im Arbeitsbaum). Vor dem Push nennt die Vorprüfung die Basis in `PATCHNOTES_BASIS` (tools/pr-vorpruefung-betroffen.mjs). Sonst laufen nur die Gegenproben.
  * Prüft nur Namen, die als englischer/Romaji-Name eines Titels erkennbar sind (keine Heuristik über beliebige Wörter).
  */
 import { execFileSync } from 'node:child_process'
@@ -74,7 +74,7 @@ function gegenprobenAnzeigename(): void {
 /** Die im PR neuen oder geänderten Einträge gegen die Titel der Basis; die Basis kommt aus dem Ereignis der Action und wird bei Bedarf nachgeladen. */
 function pruefeGegenBasis(): void {
   const git: Git = (...args) => execFileSync('git', args, { encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] })
-  const basis = ladeBasis(git)
+  const basis = process.env.PATCHNOTES_BASIS || ladeBasis(git)
   const titel = basisTitel(basis, git)
   pruefe('Basis: titles.json und cartoons.json sind gelesen', titel.length > 0)
   const eintraege = geaenderteEintraege(basis, git)
@@ -86,7 +86,7 @@ function main(): void {
   gegenproben()
   gegenprobenReihenUndKopf()
   gegenprobenAnzeigename()
-  if (process.env.GITHUB_EVENT_NAME === 'pull_request') pruefeGegenBasis()
+  if (process.env.PATCHNOTES_BASIS || process.env.GITHUB_EVENT_NAME === 'pull_request') pruefeGegenBasis()
   else console.log('  – Patch-Notes-Titel: nur im PR-Ereignis gegen die Basis geprüft (hier nicht).')
   if (fehler > 0) process.exit(1)
 }

@@ -24,3 +24,4 @@ Teile von `docs/wissen/daten-detektiv.md` in der Reihenfolge der Quelle (ungefä
 - [DD-35: zwölf Funde ohne deutschen Termin entschieden (22.12.2026)](dd-35-entschiedene-funde-22-12-2026.md)
 - [Künftige Erstausgabe trotz gemessenem Deutsch: DD-33 und DD-34 an „Eris auf Goblinjagd“ (23.12.2026)](eris-kuenftige-erstausgabe-23-12-2026.md)
 - [DD-17 und „zurückgezogen“: Titel ohne Synchro, Vorgänger unter neuer Kennung (23.12.2026)](dd-17-und-rueckzug-23-12-2026.md)
+- [Seiten-Bedienung: die gebaute Seite anfassen (23.12.2026)](seiten-bedienung.md)

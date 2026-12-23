@@ -41,7 +41,7 @@ export function klaereDeutschBelegteTermine(releases: Release[], titles: Map<num
       if (weg) weg.dub = true
     }
     const belegt = istDeutschBelegt(r, title) || anbieterJaTrotzOffen(r, title, handbelege, heute)
-    if (r.sprache === 'omu' || !belegt ||(r.sprache !== 'offen' && !istSprachNotiz(r))) continue
+    if (r.sprache === 'omu' || !belegt || (r.sprache !== 'offen' && !istSprachNotiz(r))) continue
     if (r.automatisch && !zusagen.has(r.sources[0] ?? '')) {
       const beleg = handbelegFuer(r, handbelege)
       if (!beleg) continue

@@ -1,6 +1,7 @@
 import { readJson, log } from '../lib/util.ts'
 import { type OffenerBefund, serienNachKennung, neinUeberholtMitLog } from '../lib/cr-nein-ueberholt.ts'
 import { vorDemStart } from '../lib/crunchyroll-vollstaendig.ts'
+import { blockNamenJeFolge, folgeAusAndererStaffel } from '../lib/cr-folge-staffel.ts'
 import { todayIso } from '../../shared/time.ts'
 import { type CrDubData } from '../lib/crunchyroll-dub.ts'
 import { type Title } from '../../shared/types.ts'
@@ -33,6 +34,7 @@ export function beurteileOffeneCrVerweise({ crDub, titles, verweiseEntfernt }: {
   {
     const offene = readJson<Record<string, OffenerBefund & { grund?: string }>>('data/crunchyroll-offene.json', {})
     const crSerienJeKennung = serienNachKennung(crDub.serien)
+    const folgenBloecke = blockNamenJeFolge(crDub.serien)
     let ausOffenen = 0
     let toteOffene = 0
     for (const title of titles.values()) {
@@ -76,7 +78,8 @@ export function beurteileOffeneCrVerweise({ crDub, titles, verweiseEntfernt }: {
           })
           continue
         }
-        if (typeof b.dub !== 'boolean') continue
+        /* Der Befund gilt nur für seine Folge; gehört sie zu einer anderen Staffel, sagt er über diesen Titel nichts. */
+        if (typeof b.dub !== 'boolean' || folgeAusAndererStaffel(stream.url, title, folgenBloecke)) continue
         /* Ein Nein, das der jüngere Dub-Bestand widerlegt, gilt nicht: der normale Weg entscheidet. */
         if (neinUeberholtMitLog(b, crSerienJeKennung, title)) continue
         stream.dub = b.dub

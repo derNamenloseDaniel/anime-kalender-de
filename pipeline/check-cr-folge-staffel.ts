@@ -94,6 +94,13 @@ try {
   bewerteErgaenzteWegeNach({ crDub, titles: new Map(nach.map((t) => [t.id, t])), belegFuer: () => undefined, crOffeneBefunde: offene, crSerienJeKennung: serienNachKennung([]), adnArchiv: { serien: new Map() } as never, adnStreamSchaerfen: () => false, verweiseEntfernt: [] })
   erwarte('09-6-4: fremde Folge ohne Urteil', urteile(nach), soll)
 
+  /* Die Nachbarregel an derselben Zeile: ein Nein, das der jüngere Dub-Bestand widerlegt, gilt auch hier nicht. */
+  const nein = { ...befund(false), seriesId: 'S1', titel: 'Season 1' }
+  const juenger = { url: 'https://www.crunchyroll.com/series/S1/x', seriesId: 'S1', geprueftAm: '2026-12-20', staffeln: [{ name: 'Season 1', deutsch: 5 }] }
+  const ueberholt = [titel(960107, 'Widerlegt Season 1', CR('NEINALT'))]
+  bewerteErgaenzteWegeNach({ crDub, titles: new Map(ueberholt.map((t) => [t.id, t])), belegFuer: () => undefined, crOffeneBefunde: { [CR('NEINALT')]: nein }, crSerienJeKennung: serienNachKennung([juenger as never]), adnArchiv: { serien: new Map() } as never, adnStreamSchaerfen: () => false, verweiseEntfernt: [] })
+  erwarte('09-6-4: überholtes Nein entfernt den Weg nicht', ueberholt.map((t) => [t.streams.length, t.streams[0]?.dub ?? 'offen']), [[1, 'offen']])
+
   const { uebernehmeSpaeteBefunde, befundAnSpaetenWegen } = await import('./bau/offene-befunde-spaet.ts')
   /* Ein Lauf mit genauem Befund und Befund unter anderer Schreibweise braucht die Blöcke an zwei Stellen. */
   let zweimal = 0

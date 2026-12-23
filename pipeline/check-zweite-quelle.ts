@@ -2,7 +2,7 @@
  * Zweite Quelle für „≈“ (Issue 7911, Nachtrag 23.12.2026): Die Meldung allein genügt nicht. DRAMAtical Murder fällt weg, The Irregular bleibt.
  * Aufruf: `npm run check:logic`.
  */
-import { bestaetigeFaellige, jwBelegtTitel, type HandbelegKurz, type JwBefundKurz } from './lib/faellig-bestaetigung.ts'
+import { angeboteDerStaffel, bestaetigeFaellige, jwBelegtTitel, type HandbelegKurz, type JwBefundKurz } from './lib/faellig-bestaetigung.ts'
 import type { Release } from '../shared/types.ts'
 
 let verletzt = 0
@@ -58,6 +58,8 @@ console.log('\nGegenfälle JustWatch:')
 {
   const nein = (name: string, release: Release, befund: JwBefundKurz | undefined) => pruefe(`Gegenfall: ${name}`, lauf(release, befund).length === 0 && Boolean(release.schedule.estimated || release.sprache), release)
   nein('kein Befund', rel(), undefined)
+  nein('ohne Treffer mit sonst gültigen Angaben', rel(), jw({ ohneTreffer: true }))
+  pruefe('angeboteDerStaffel nennt nur die Angebote der Staffel im Namen', angeboteDerStaffel(rel({ name: 'Serie – Staffel 2' }), jw({ staffeln: [{ nr: 1 }, { nr: 2, angebote: [] }] }))?.length === 0)
   nein('Befund ohne Seite', rel(), jw({ jwPfad: undefined }))
   nein('ohne deutschen Ton', rel(), jw({ angebote: [{ ...aniverse, audio: ['ja'] }] }))
   nein('nur zum Kauf', rel(), jw({ angebote: [{ ...aniverse, art: 'BUY' }] }))

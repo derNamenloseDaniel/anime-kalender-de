@@ -167,12 +167,35 @@ try {
   erwarte('andere Schreibweise, geteilte Seite: kein Urteil, auch bei passendem Namen', [960034, 960035].map(zwDub), [undefined, undefined])
   erwarte('andere Schreibweise: das jüngere Nein gilt', [zwDub(960036), zw.neinOffen], [undefined, 1])
   erwarte('nicht belegt, gemeldet', (zw.ungeprueft ?? []).map((m) => m.titleId), [960032, 960033, 960034, 960035, 960039])
+  erwarte('nicht belegt, gemeldet mit Adresse des Wegs', zw.ungeprueft[0]?.url, MIT_DE('FOLGE'))
+
+  /* Gleicher Prüftag unter zwei Schreibweisen: das Nein gilt, in jeder Reihenfolge; ohne Prüftag zählt ein Befund auch. */
+  const gleichtag = [titel(960040, 'Nein zuerst', [weg(MIT_DE('TAG1'))]), titel(960041, 'Ja zuerst', [weg(MIT_DE('TAG2'))]), titel(960042, 'Ohne Prueftag', [weg(MIT_DE('TAG3'))])]
+  befundAnSpaetenWegen(gleichtag, {
+    [OHNE('TAG1')]: video('Nein zuerst', { dub: false }),
+    'https://crunchyroll.com/watch/TAG1': video('Nein zuerst'),
+    [OHNE('TAG2')]: video('Ja zuerst'),
+    'https://crunchyroll.com/watch/TAG2': video('Ja zuerst', { dub: false }),
+    [OHNE('TAG3')]: { herkunft: 'video', dub: true, titel: 'Ohne Prueftag' },
+  })
+  erwarte('gleicher Prüftag: das Nein gilt; ein Befund ohne Prüftag zählt', gleichtag.map((t) => t.streams[0]!.dub), [undefined, undefined, true])
 
   /* Der Bau liest die Datei selbst: gleiche Fälle, frische Titel, Befund aus der Kulisse. */
   writeFileSync(join(kulisse, 'data', 'crunchyroll-offene.json'), JSON.stringify(offene))
   const { uebernehmeSpaeteBefunde } = await import('./bau/offene-befunde-spaet.ts')
   const frisch = [titel(9617, 'K-On! The Movie', [weg(CR('GG1U2EX49'), JW)]), titel(107068, 'Takagi', [weg(CR('GEVUZE9V9'))])]
   erwarte('Bau liest data/crunchyroll-offene.json und belegt beide Wege', [uebernehmeSpaeteBefunde(frisch), frisch.map((t) => t.streams[0]!.dub)], [2, [true, true]])
+
+  /* Das Bau-Protokoll nennt die Titel, deren Ja nur unter anderer Schreibweise steht und nicht belegt ist. */
+  const zeilen: string[] = []
+  const vorher = console.log
+  console.log = (...teile: unknown[]) => void zeilen.push(teile.join(' '))
+  try {
+    uebernehmeSpaeteBefunde([titel(960050, 'Fremd eins', [weg('https://www.crunchyroll.com/de/watch/GEVUZE9V9')]), titel(960051, 'Fremd zwei', [weg('https://www.crunchyroll.com/de/watch/G7PU41GQN')])])
+  } finally {
+    console.log = vorher
+  }
+  erwarte('Protokoll nennt Zahl und Titel ohne Zugehörigkeit', zeilen.filter((z) => z.includes('nicht belegt')).map((z) => /(\d+) spät.*\((.*)\)$/.exec(z)?.slice(1)), [['2', '960050, 960051']])
 
   /* Verdrahtung: unbedingt, mit allen Titeln, nach dem späten Urteil und vor dem Kanal-Erbe. */
   const aufrufe = unbedingteAufrufe(readFileSync(new URL('./bau/13-schreiben.ts', import.meta.url), 'utf8'), 'schreibeDatensatz')

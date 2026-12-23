@@ -45,12 +45,15 @@ function zuordnung(b: OffenerBefund, t: Title, teilende: Title[]): 'ja' | 'ander
   return besitzer[0] === t ? 'ja' : 'anderer'
 }
 
-/** Je Seite (`crunchyrollKern`) der jüngste Befund mit Urteil. */
+/** Je Seite (`crunchyrollKern`) der jüngste Befund mit Urteil; am selben Tag gilt das Nein. */
 export function befundJeSeite<B extends { dub?: boolean; geprueftAm?: string }>(offene: Readonly<Record<string, B>>): Map<string, B> {
   const aus = new Map<string, B>()
   for (const [url, b] of Object.entries(offene)) {
     const kern = crunchyrollKern(url)
-    if (typeof b.dub === 'boolean' && (b.geprueftAm ?? '') >= (aus.get(kern)?.geprueftAm ?? '')) aus.set(kern, b)
+    if (typeof b.dub !== 'boolean') continue
+    const bisher = aus.get(kern)
+    const [tag, tagBisher] = [b.geprueftAm ?? '', bisher?.geprueftAm ?? '']
+    if (!bisher || tag > tagBisher || (tag === tagBisher && !b.dub)) aus.set(kern, b)
   }
   return aus
 }

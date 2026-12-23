@@ -74,7 +74,7 @@ pruefe('die Liste ordnet laufend, demnächst, erschienen (Anime vor Cartoons, We
 pruefe('die Kopfdatei trägt die ersten zehn Karten in dieser Reihenfolge, darunter zwei Cartoons', ids(kopf.titles) === '1,5,2,6,7,3,4,8,-1,-2', ids(kopf.titles))
 pruefe('ein Kern-Titel trägt seine vollen Felder (Kern geht vor), ein anderer nicht', 'trailer' in kopf.titles[0]! && kopf.titles[0]!.titleDe === 'Kern-Name 1' && !('trailer' in kopf.titles[4]!), Object.keys(kopf.titles[4]!))
 pruefe('die Seitengröße der Kopfdatei ist die der Datenbank-Ansicht (60)', DB_SEITE === 60 && /const PAGE_SIZE = DB_SEITE/.test(readFileSync(new URL('../web/src/components/DatabaseView.tsx', import.meta.url), 'utf8')))
-pruefe('die Zahlen nennen die ganze Liste: 11 Ergebnisse, 10 mit Synchro (ein Cartoon ohne belegte Synchro), Gruppen 2 / 2 / 7', JSON.stringify(gesamt) === '{"ergebnisse":11,"mitSynchro":10,"zahlen":{"laeuft":2,"bald":2,"erschienen":7}}', gesamt)
+pruefe('die Zahlen nennen die ganze Liste: 11 Ergebnisse, 10 mit Synchro (ein Cartoon ohne belegte Synchro), Gruppen 2 / 2 / 7, die zwei unter „Demnächst“ ohne Ort', JSON.stringify(gesamt) === '{"ergebnisse":11,"mitSynchro":10,"zahlen":{"laeuft":2,"bald":2,"offen":2,"erschienen":7}}', gesamt)
 pruefe('die Releases der Kopf-Titel stehen dabei (auch die nur mit Untertiteln), fremde nicht', kopf.releases.map((r) => r.slug).join() === 'r-1,r-3,r-1-omu,r-5', kopf.releases.map((r) => r.slug))
 pruefe('ohne Angabe schneidet baueDatenbankKopf die erste Seite (60)', baueDatenbankKopf(Array.from({ length: 70 }, (_, i) => anime(i % 8)), [], gesamt, HEUTE).titles.length === 60)
 pruefe('eine kurze Liste bleibt ganz', baueDatenbankKopf(liste.slice(0, 3), RELEASES, gesamt, HEUTE).titles.length === 3)

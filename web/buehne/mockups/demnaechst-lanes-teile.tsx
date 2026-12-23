@@ -1,4 +1,5 @@
 import type { ComponentProps, ReactNode } from 'react'
+import { erscheintErst } from '@shared/logic.ts'
 import type { Title } from '@shared/types.ts'
 import { DbGruppenKopf, DbRaster } from '../../src/components/db-bedienung.tsx'
 import { DbKarte, type DbKarteProps } from '../../src/components/db-karte.tsx'
@@ -6,6 +7,7 @@ import type { Dataset } from '../../src/lib/data.ts'
 import type { ListenEintrag } from '../../src/lib/db-liste.ts'
 import { groupByFranchise } from '../../src/lib/db-gruppen.ts'
 import { gruppiereNachRelevanz } from '../../src/lib/db-relevanz.ts'
+import { useLang } from '../../src/lib/i18n.tsx'
 import { istOhneBelegteSynchro } from '../../src/lib/titel-sortierung.ts'
 import { ZEILEN_NAME, abzeichenVon, angekuendigteOhneTermin, bildeZeilen, datumKurz, teileInZeilen, zaehleKarten, type Zeile, type ZeilenEintrag } from './demnaechst-lanes-art.ts'
 
@@ -19,18 +21,15 @@ export type KartenRahmen = Omit<DbKarteProps, 'main' | 'members' | 'gruppe' | 'a
 const RASTER = 'grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6'
 /** Dunkler Grund wie die Uhrzeit-Marke der Wochenkachel: lesbar auf jedem Cover, in beiden Themen. */
 const DUNKEL = 'ak-immer-dunkel bg-[rgba(13,15,20,.85)] text-ak-text'
-
 interface AbzeichenProps {
   haupt: string
   klein?: string
-  /** Abstand vom unteren Rand des Covers (über dem Streifen „keine deutsche Synchro“ höher). */
-  hoch: string
 }
 
 /** A: eine Pille unten links, Staffel leichter, Datum fett; bricht bei schmaler Karte in zwei Zeilen. */
-function Pille({ haupt, klein, hoch }: AbzeichenProps) {
+function Pille({ haupt, klein }: AbzeichenProps) {
   return (
-    <span data-abzeichen="pille" className={`absolute left-1 ${hoch} flex max-w-[calc(100%-0.5rem)] flex-wrap gap-x-1.5 rounded-md px-1.5 py-0.5 text-xs tabular-nums ${DUNKEL}`}>
+    <span data-abzeichen="pille" className={`mb-1 ml-1 flex max-w-[calc(100%-0.5rem)] flex-wrap gap-x-1.5 rounded-md px-1.5 py-0.5 text-xs tabular-nums ${DUNKEL}`}>
       {klein && <span className="whitespace-nowrap font-medium">{klein}</span>}
       <span className="whitespace-nowrap font-bold">{haupt}</span>
     </span>
@@ -38,19 +37,19 @@ function Pille({ haupt, klein, hoch }: AbzeichenProps) {
 }
 
 /** B: ein Blatt unten links, das Datum groß, die Staffel klein darüber. */
-function Blatt({ haupt, klein, hoch }: AbzeichenProps) {
+function Blatt({ haupt, klein }: AbzeichenProps) {
   return (
-    <span data-abzeichen="blatt" className={`absolute left-1 ${hoch} flex max-w-[calc(100%-0.5rem)] flex-col items-start rounded-md px-1.5 py-1 leading-tight tabular-nums ${DUNKEL}`}>
+    <span data-abzeichen="blatt" className={`mb-1 ml-1 flex max-w-[calc(100%-0.5rem)] flex-col items-start rounded-md px-1.5 py-1 leading-tight tabular-nums ${DUNKEL}`}>
       {klein && <span className="max-w-full truncate text-[11px] font-semibold">{klein}</span>}
       <span className="max-w-full truncate text-sm font-bold">{haupt}</span>
     </span>
   )
 }
 
-/** C: eine Leiste über die ganze Breite, Staffel links, Datum rechts. */
-function Leiste({ haupt, klein, hoch }: AbzeichenProps) {
+/** C: eine Leiste über die ganze Breite, Staffel links, Datum rechts; sie schließt bündig an die Unterkante des Covers bzw. an den Streifen an. */
+function Leiste({ haupt, klein }: AbzeichenProps) {
   return (
-    <span data-abzeichen="leiste" className={`absolute inset-x-0 ${hoch === 'bottom-1' ? 'bottom-0' : hoch} flex items-baseline justify-between gap-2 px-2 py-1 text-xs tabular-nums ${DUNKEL}`}>
+    <span data-abzeichen="leiste" className={`flex items-baseline justify-between gap-2 self-stretch px-2 py-1 text-xs tabular-nums ${DUNKEL}`}>
       <span className="min-w-0 truncate font-medium">{klein}</span>
       <span className="whitespace-nowrap font-bold">{haupt}</span>
     </span>
@@ -63,9 +62,19 @@ const ABZEICHEN: Record<Variante, (p: AbzeichenProps) => ReactNode> = { A: Pille
 const ohneAnkuendigung = (t: Title): Title => ({ ...t, ankuendigung: undefined, synchroAnkuendigung: undefined })
 
 /**
+ * Platzhalter in der Höhe des Streifens „keine deutsche Synchro“ der Karte (`KartenCover`): dieselben Klassen und derselbe Text, also dieselbe
+ * Zeilenzahl bei jeder Kartenbreite. Unsichtbar und ohne Textknoten (der Text kommt per `::before` aus `data-`), damit ihn niemand doppelt liest.
+ */
+function StreifenPlatz({ members, today }: { members: Title[]; today: string }) {
+  const { t } = useLang()
+  const text = t(members.every((m) => erscheintErst(m, today)) ? 'geplant.marke' : 'db.noDubBadge')
+  return <span aria-hidden="true" data-streifen-platz={text} className="invisible self-stretch px-1.5 py-1 text-center text-[11px] font-semibold uppercase tracking-wide before:content-[attr(data-streifen-platz)]" />
+}
+
+/**
  * Die echte Karte, darüber das Abzeichen im Cover. Die Pille „ab 11.10.“ unter dem Titel entfällt (`ab` und `staffel` bleiben leer).
- * Das Abzeichen sitzt unten links: Oben links stehen FSK, Cartoon-Hinweis und „angekündigt“, oben rechts die Knöpfe;
- * über dem Streifen „keine deutsche Synchro“ rückt es hoch.
+ * Das Abzeichen sitzt unten links: Oben links stehen FSK, Cartoon-Hinweis und „angekündigt“, oben rechts die Knöpfe.
+ * Trägt die Karte den Streifen „keine deutsche Synchro“, steht das Abzeichen genau darüber, wie hoch der Streifen auch ist (`StreifenPlatz`).
  */
 export function ZeilenKarte({ eintrag, variante, rahmen }: { eintrag: ZeilenEintrag; variante: Variante; rahmen: KartenRahmen }) {
   const angekuendigt = eintrag.art === 'angekuendigt'
@@ -78,14 +87,14 @@ export function ZeilenKarte({ eintrag, variante, rahmen }: { eintrag: ZeilenEint
   return (
     <div data-zeilen-karte={eintrag.art} className="relative grid min-w-0">
       {karte}
-      {/* Genau über dem Cover (Rahmen 1 px, Seitenverhältnis 2:3); Klicks gehen an die Karte darunter. */}
-      <span className="pointer-events-none absolute inset-x-px top-px aspect-[2/3] overflow-hidden rounded-t-xl">
-        <Abzeichen {...abzeichen} hoch={members.every(istOhneBelegteSynchro) ? 'bottom-7' : 'bottom-1'} />
+      {/* Genau über dem Cover (Rahmen 1 px, Seitenverhältnis 2:3), von unten gefüllt; Klicks gehen an die Karte darunter. */}
+      <span className="pointer-events-none absolute inset-x-px top-px flex aspect-[2/3] flex-col items-start justify-end overflow-hidden rounded-t-xl">
+        <Abzeichen {...abzeichen} />
+        {members.every(istOhneBelegteSynchro) && <StreifenPlatz members={members} today={rahmen.today} />}
       </span>
     </div>
   )
 }
-
 function ZeilenKopf({ zeile, klasse = '' }: { zeile: Zeile; klasse?: string }) {
   return (
     <h3 data-zeilen-kopf={zeile.art} className={`col-span-full text-[13px] font-semibold text-ak-text ${klasse}`}>
@@ -152,16 +161,16 @@ export function Zeilen({ variante, zeilen, rahmen }: { variante: Variante; zeile
 const LEER = new Set<number>()
 const nichts = () => {}
 
-/** Der Rahmen einer Karte im Ausschnitt `entwurf`: nichts gemerkt, nichts ausgeblendet; ein Klick meldet den Titel an `oeffne` (ohne Angabe tut er nichts). */
-export const entwurfRahmen = (data: Dataset, today: string, oeffne: (id: number) => void = nichts): KartenRahmen => ({
-  data, today, grouped: true, favorites: LEER, hidden: LEER, onToggleFavorite: nichts, onToggleHidden: nichts, onOpenTitle: oeffne, share: async () => {}, copiedSlug: undefined,
+/** Der Rahmen einer Karte im Ausschnitt `entwurf`: ohne Angabe nichts gemerkt, nichts ausgeblendet, Klick und Stern tun nichts; `mehr` überschreibt (Panel öffnen, merken). */
+export const entwurfRahmen = (data: Dataset, today: string, mehr: Partial<KartenRahmen> = {}): KartenRahmen => ({
+  data, today, grouped: true, favorites: LEER, hidden: LEER, onToggleFavorite: nichts, onToggleHidden: nichts, onOpenTitle: nichts, share: async () => {}, copiedSlug: undefined, ...mehr,
 })
 
 /** Nachher im Ausschnitt `entwurf` (getrennt vom Laden, damit ein Render-Test es ohne Browser sieht). */
-export function DemnaechstAnsicht({ variante, data, titel, today, oeffne }: { variante: Variante; data: Dataset; titel: Title[]; today: string; oeffne?: (id: number) => void }) {
+export function DemnaechstAnsicht({ variante, data, titel, today, rahmen }: { variante: Variante; data: Dataset; titel: Title[]; today: string; rahmen?: Partial<KartenRahmen> }) {
   return (
     <div className="p-4">
-      <Zeilen variante={variante} zeilen={bildeZeilen(titel, data.releasesByTitle, today)} rahmen={entwurfRahmen(data, today, oeffne)} />
+      <Zeilen variante={variante} zeilen={bildeZeilen(titel, data.releasesByTitle, today)} rahmen={entwurfRahmen(data, today, rahmen)} />
     </div>
   )
 }
@@ -170,7 +179,7 @@ export function DemnaechstAnsicht({ variante, data, titel, today, oeffne }: { va
  * Vorher: das echte Raster der Seite mit denselben Karten. Was heute unter „Demnächst“ steht, trägt die Pille „ab …“;
  * die angekündigten ohne Termin stehen heute unter „Ohne bekannten Termin“ (dort zwischen allen Titeln ohne Termin, hier nur sie).
  */
-export function DemnaechstVorher({ data, titel, today, oeffne }: { data: Dataset; titel: Title[]; today: string; oeffne?: (id: number) => void }) {
+export function DemnaechstVorher({ data, titel, today, rahmen }: { data: Dataset; titel: Title[]; today: string; rahmen?: Partial<KartenRahmen> }) {
   const bald = gruppiereNachRelevanz(groupByFranchise(titel), data.releasesByTitle, today).find((g) => g.art === 'bald')?.eintraege ?? []
   const offen = angekuendigteOhneTermin(titel, data.releasesByTitle, today)
   const liste: ListenEintrag[] = [
@@ -179,7 +188,7 @@ export function DemnaechstVorher({ data, titel, today, oeffne }: { data: Dataset
   ]
   return (
     <div className="p-4">
-      <DbRaster liste={liste} zahlen={{ bald: bald.length, unbekannt: offen.length }} {...entwurfRahmen(data, today, oeffne)} />
+      <DbRaster liste={liste} zahlen={{ bald: bald.length, unbekannt: offen.length }} {...entwurfRahmen(data, today, rahmen)} />
     </div>
   )
 }

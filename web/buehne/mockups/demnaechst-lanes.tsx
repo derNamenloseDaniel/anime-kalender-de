@@ -5,7 +5,7 @@ import { DetailPanel } from '../../src/components/DetailPanel.tsx'
 import type { Dataset } from '../../src/lib/data.ts'
 import { useDatensatz, useTitelListen } from '../ausschnitte/datensatz.ts'
 import { mockup, type Entwurf } from '../register.ts'
-import { DemnaechstAnsicht, DemnaechstVorher, rasterMitZeilen, type Variante } from './demnaechst-lanes-teile.tsx'
+import { DemnaechstAnsicht, DemnaechstVorher, rasterMitZeilen, type KartenRahmen, type Variante } from './demnaechst-lanes-teile.tsx'
 
 /**
  * „Demnächst“ nach Erscheinungsart, Staffel und Datum als Abzeichen im Cover (Issue 7885). Zwei Ansichten derselben Varianten:
@@ -15,17 +15,19 @@ import { DemnaechstAnsicht, DemnaechstVorher, rasterMitZeilen, type Variante } f
 const LEER = new Set<number>()
 const nichts = () => {}
 
-/** Lädt den Bestand des Falls; ein Klick auf eine Karte öffnet das echte Detail-Panel wie im Ausschnitt `kachel` (Escape und Kreuz schließen es). */
-function MitPanel({ zeige }: { zeige: (p: { data: Dataset; titel: Title[]; today: string; oeffne: (id: number) => void }) => ReactNode }) {
+/** Lädt den Bestand des Falls. Ein Klick auf eine Karte öffnet das echte Detail-Panel wie im Ausschnitt `kachel` (Escape und Kreuz schließen es), der Stern merkt den Titel in der Zelle. */
+function MitPanel({ zeige }: { zeige: (p: { data: Dataset; titel: Title[]; today: string; rahmen: Partial<KartenRahmen> }) => ReactNode }) {
   const data = useDatensatz()
   const listen = useTitelListen(data)
   const [offen, setOffen] = useState<number>()
+  const [gemerkt, setGemerkt] = useState(LEER)
   if (!data || !listen) return null
+  const merke = (id: number) => setGemerkt((alt) => new Set(alt.has(id) ? [...alt].filter((x) => x !== id) : [...alt, id]))
   return (
     <>
-      {zeige({ data, titel: [...listen.mit, ...listen.ohne], today: todayIso(), oeffne: setOffen })}
+      {zeige({ data, titel: [...listen.mit, ...listen.ohne], today: todayIso(), rahmen: { onOpenTitle: setOffen, favorites: gemerkt, onToggleFavorite: merke } })}
       {offen !== undefined && (
-        <DetailPanel data={data} titleId={offen} favorites={LEER} hidden={LEER} onToggleFavorite={nichts} onToggleHidden={nichts} onClose={() => setOffen(undefined)} onOpenTitle={setOffen} onFilterBy={nichts} />
+        <DetailPanel data={data} titleId={offen} favorites={gemerkt} hidden={LEER} onToggleFavorite={merke} onToggleHidden={nichts} onClose={() => setOffen(undefined)} onOpenTitle={setOffen} onFilterBy={nichts} />
       )}
     </>
   )

@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import yaml from 'js-yaml'
+import { ladeYaml } from './lauf-speicher.ts'
 import { bekanntZeile } from './zuordnung-fremd-bestand.ts'
 import { findeFremdZugeordnete, type FremdZugeordnet, type ZuordnungEintrag } from './zuordnung-fremd.ts'
 import { leseZugeordnet } from './prime-meldung-riegel.ts'
@@ -35,7 +35,7 @@ export interface Besitz {
  */
 export function ladeBesitz(wurzel: string, titel?: BesitzTitel[]): Besitz {
   const datei = resolve(wurzel, 'data/dub-confirmed.yaml')
-  const belege = (existsSync(datei) ? (yaml.load(readFileSync(datei, 'utf8')) as BelegAdresse[] | null) : null) ?? []
+  const belege = (existsSync(datei) ? (ladeYaml(readFileSync(datei, 'utf8')) as BelegAdresse[] | null) : null) ?? []
   // Über `leseZugeordnet` (einziger Zugang): ohne gesperrte Seiten. Der Wächter liest roh; nur bei gesperrten Seiten weicht das Urteil ab (der Einleser sperrt dort mal mehr, mal weniger).
   const zugeordnet = Object.entries(leseZugeordnet<ZuordnungEintrag>())
   const notizseiten = titel && baueBesitz(titel, Object.fromEntries(zugeordnet))

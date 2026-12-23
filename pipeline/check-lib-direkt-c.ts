@@ -12,6 +12,8 @@ import { festeUhr } from '../tools/feste-uhr.ts'
 import type { Title } from '../shared/types.ts'
 
 const echteUhr = festeUhr('2026-12-06T10:00:00Z')
+// Diese Prüfung vergleicht die Länge der Pausen: ohne die Kürzung von check:logic (tools/lauf-tempo.mjs).
+delete process.env.AK_PAUSE_HOECHSTENS_MS
 const echterTimeout = globalThis.setTimeout
 const schlaf: number[] = []
 globalThis.setTimeout = ((f: () => void, ms?: number) => {

@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import yaml from 'js-yaml'
+import { ladeYaml } from './lauf-speicher.ts'
 import { schluesselAdresse } from './zuordnung.ts'
 import { leseZugeordnet } from './prime-meldung-riegel.ts'
 
@@ -48,7 +48,7 @@ export function fremdeAdressen(wurzel: string, bestand: Set<number>): (url: stri
   // Meldungen liest leseZugeordnet aus ROOT; der Aufrufer übergibt ROOT (Probe: check-urteil-fremde-adresse über AK_ROOT).
   for (const [url, z] of Object.entries(leseZugeordnet<{ titleId: number }>()))
     if (z.titleId && !bestand.has(z.titleId)) dazu(url)
-  const belege = yaml.load(readFileSync(resolve(wurzel, 'data/dub-confirmed.yaml'), 'utf8')) as { anilistId?: number; url?: string }[]
+  const belege = ladeYaml(readFileSync(resolve(wurzel, 'data/dub-confirmed.yaml'), 'utf8')) as { anilistId?: number; url?: string }[]
   for (const b of belege ?? []) {
     if (b.anilistId && bestand.has(b.anilistId)) belegtEigen.add(ohneSprache(b.url ?? ''))
     else if (b.anilistId) dazu(b.url)

@@ -13,6 +13,8 @@ import { fileURLToPath } from 'node:url'
 import { alsText, FRISCH_TAGE, sammle, type Abruf, type SprecherDatei } from './lib/wikipedia-sprecher-sammeln.ts'
 import { sprecherAusSeite, synchronAbschnitte, wikipediaAdresse } from './lib/wikipedia-sprecher-seite.ts'
 
+// Diese Prüfung vergleicht die Länge der Pausen: ohne die Kürzung von check:logic (tools/lauf-tempo.mjs).
+delete process.env.AK_PAUSE_HOECHSTENS_MS
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..')
 let verletzt = 0
 function pruefe(name: string, ok: boolean, gefunden?: unknown): void {

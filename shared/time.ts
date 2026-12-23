@@ -7,16 +7,21 @@
 
 export const TZ = 'Europe/Berlin'
 
-const partsFormatter = new Intl.DateTimeFormat('en-US', {
-  timeZone: TZ,
-  hour12: false,
-  year: 'numeric',
-  month: '2-digit',
-  day: '2-digit',
-  hour: '2-digit',
-  minute: '2-digit',
-  second: '2-digit',
-})
+let formatter: Intl.DateTimeFormat | undefined
+
+/** Erst beim ersten Gebrauch gebaut: Der Bau kostet beim Laden rund 20 ms, viele Prozesse und Seiten laden das Modul nur für reine Datumsrechnung. */
+function partsFormatter(): Intl.DateTimeFormat {
+  return (formatter ??= new Intl.DateTimeFormat('en-US', {
+    timeZone: TZ,
+    hour12: false,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+  }))
+}
 
 /** Erstes und letztes Jahr, für das die EU-Regel gilt (Ende der Sommerzeit am letzten Sonntag im Oktober seit 1996). */
 const EU_VON = 1996
@@ -52,7 +57,7 @@ function zoneOffsetMinutes(utcDate: Date): number {
 
 /** Offset über Intl: gilt für jedes Jahr, ist aber langsam. */
 function intlOffsetMinutes(utcDate: Date): number {
-  const parts = partsFormatter.formatToParts(utcDate)
+  const parts = partsFormatter().formatToParts(utcDate)
   const get = (t: string) => Number(parts.find((p) => p.type === t)!.value)
   const asUtc = Date.UTC(
     get('year'),
@@ -93,7 +98,7 @@ export function berlinToUtc(date: string, time = '00:00'): Date {
 export function toIsoDate(d: Date): string {
   const eu = euOffsetMinuten(d)
   if (eu !== undefined) return new Date(d.getTime() + eu * 60000).toISOString().slice(0, 10)
-  const parts = partsFormatter.formatToParts(d)
+  const parts = partsFormatter().formatToParts(d)
   const get = (t: string) => parts.find((p) => p.type === t)!.value
   return `${get('year')}-${get('month')}-${get('day')}`
 }
@@ -111,7 +116,7 @@ export function todayIso(): string {
  * solange beide Seiten zweistellig sind.
  */
 export function nowHhMm(): string {
-  const parts = partsFormatter.formatToParts(new Date())
+  const parts = partsFormatter().formatToParts(new Date())
   const get = (t: string) => parts.find((p) => p.type === t)!.value
   return `${get('hour') === '24' ? '00' : get('hour')}:${get('minute')}`
 }

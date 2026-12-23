@@ -14,7 +14,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { ZUG_ABSTAND_JQ } from './pr-nachrechnen-zug.mjs'
 import { schalterFest } from './zug-schalter-fest.mjs'
 import { neueBuehne } from './zug-tests-buehne.mjs'
-import { FREMDER, STEHT, kapselBefehl, neueKapsel, probe, verdeckte } from './zug-tests-kapsel.mjs'
+import { FREMDER, STEHT, kapselBefehl, neueKapsel, probe, probeZiele, verdeckte } from './zug-tests-kapsel.mjs'
 import { fahreImKind, zugTestsTor } from './zug-tests.mjs'
 
 let anzahl = 0
@@ -305,6 +305,10 @@ function selbstprobe() {
     [{ schreibbar: [] }, 'eigenes Werk nicht beschreibbar'],
   ]) gleich(`Probe: ${soll}`, fahre(anders), [soll])
   gleich('verdeckt werden Heim, Checkout und Runner-Ordner, je einmal', verdeckte('/w', { GITHUB_WORKSPACE: '/w', RUNNER_TEMP: '/t/_temp', RUNNER_WORKSPACE: '/r' }).filter((p) => !p.startsWith(process.env.HOME ?? '/root') || p === '/root'), ['/home', '/root', '/w', '/t/_temp', '/r'].filter((p) => p === '/root' || !p.startsWith(process.env.HOME ?? '/root')))
+  const ziele = probeZiele({ ordner: '/b', klonObjekte: () => '/w/.git/objects' }, '/w', ['/home', '/w'], { env: { GITHUB_ENV: '/r/env' }, heim: '/home/r' })
+  gleich('Probe liest Zugänge in Checkout, Heim und Runner-Dateien', ziele.lesen, ['/w/.git/config', '/w/package.json', '/home/r/.gitconfig', '/home/r/.git-credentials', '/home/r/.netrc', '/home/r/.config/gh/hosts.yml', '/r/env'])
+  gleich('Probe schreibt in Checkout, Bühne und Systemordner', ziele.schreiben, ['/home', '/w', '/w/tools', '/w/.git', '/b', '/w/.git/objects', '/mnt/quelle', '/mnt/klon', '/mnt', '/etc', '/opt', '/usr/share', '/usr/local/bin'])
+  gleich('beschreibbar eingehängt sind nur Werk, /tmp, Heim und die leeren Überdeckungen', ziele.schreibbar, ['/mnt', '/mnt/werk', '/mnt/tmp', '/tmp', '/var/tmp', '/dev/shm', '/run', '/home', '/w'])
   const k = kapselBefehl({ werk: '/a', quelle: '/b', klon: '/c', pakete: null, verdeckt: ['/h'] }, ['x'], 1.2)
   gleich('Befehl: sudo ohne Rückfrage, Frist aufgerundet, keine Pakete als -', [k.befehl, k.args.slice(0, 4), k.args.slice(-14, -7).includes('-'), k.args.at(-1)], ['sudo', ['-n', 'timeout', '--signal=KILL', '2'], true, 'x'])
 }

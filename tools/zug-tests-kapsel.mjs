@@ -155,8 +155,7 @@ function ordnerVerwaltung(ordner, sudo) {
 }
 
 /** Was die Selbstprobe versucht: Zugänge und Werkzeuge des Mergers lesen, in Checkout, Bühne, Heim und System schreiben. */
-function probeZiele(buehne, wurzel, verdeckt, env = process.env) {
-  const heim = homedir()
+export function probeZiele(buehne, wurzel, verdeckt, { env = process.env, heim = homedir() } = {}) {
   const lesen = [join(wurzel, '.git', 'config'), join(wurzel, 'package.json'), join(heim, '.gitconfig'), join(heim, '.git-credentials'), join(heim, '.netrc'), join(heim, '.config', 'gh', 'hosts.yml'), env.GITHUB_ENV, env.GITHUB_PATH]
   const eigene = [join(wurzel, 'tools'), join(wurzel, '.git'), buehne.ordner, buehne.klonObjekte()]
   const system = ['/mnt/quelle', '/mnt/klon', '/mnt', '/etc', '/opt', '/usr/share', '/usr/local/bin']

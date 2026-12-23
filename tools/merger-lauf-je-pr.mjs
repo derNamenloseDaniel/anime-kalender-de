@@ -118,7 +118,7 @@ export function holeLog(laufId, aufruf) {
   }
   const jobs = JSON.parse(aufruf([`repos/${REPO}/actions/runs/${id}/jobs?per_page=100`])).jobs
   if (!Array.isArray(jobs) || jobs.length === 0) throw new Error(`Lauf ${id} hat keinen Job`)
-  return aufruf([`repos/${REPO}/actions/jobs/${jobs[0].id}/logs`])
+  return aufruf(['--allow-escape-sequences', `repos/${REPO}/actions/jobs/${jobs[0].id}/logs`])
 }
 
 /** Log laden: aus `--datei` (über `lese`) oder per REST (über `aufruf`). */

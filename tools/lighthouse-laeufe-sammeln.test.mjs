@@ -43,13 +43,14 @@ const LOGS = {
 const attrappe = join(dir, 'gh-attrappe.mjs')
 writeFileSync(
   attrappe,
-  `const [api, pfad] = process.argv.slice(2)
+  `const [api, ...rest] = process.argv.slice(2)
+const pfad = rest.at(-1)
 const ANTWORTEN = ${JSON.stringify(ANTWORTEN)}
 const LOGS = ${JSON.stringify(LOGS)}
 const m = /^${REPO.replace(/\//g, '\\/')}\\/(.+?)(?:\\?(.*))?$/.exec(pfad ?? '')
 const abfrage = new URLSearchParams(m?.[2] ?? '')
 const log = /^actions\\/jobs\\/(\\d+)\\/logs$/.exec(m?.[1] ?? '')
-if (api === 'api' && log && LOGS[log[1]]) process.stdout.write(LOGS[log[1]])
+if (api === 'api' && log && rest[0] === '--allow-escape-sequences' && LOGS[log[1]]) process.stdout.write(LOGS[log[1]])
 else if (api === 'api' && m && ANTWORTEN[m[1]] && abfrage.get('page') === '1' && abfrage.get('per_page') === '100') process.stdout.write(JSON.stringify(ANTWORTEN[m[1]]))
 else { process.stderr.write('unerwartet: ' + pfad + '\\n'); process.exit(1) }
 `,

@@ -256,6 +256,11 @@ export function NewsletterView({ meta, data }: { meta: DataMeta; data: Dataset }
         setRestoreState={setRestoreState}
         email={anmeldung.email}
         setEmail={anmeldung.setEmail}
+        verbinde={(token) => {
+          abgleich.verbinde(token)
+          setRestoreOffen(false)
+          setRestoreState('idle')
+        }}
       />
 
       <WarteUndFunktionsKarten t={t} />

@@ -133,6 +133,7 @@ pipeline/check-ansicht-scroll.ts
 pipeline/check-antwort-film-naht.ts
 pipeline/check-antwort-jetzt.ts
 pipeline/check-antwort-vorstart.ts
+pipeline/check-antwort-wiederholung.ts
 pipeline/check-auf-deutsch-vorstart.ts
 pipeline/check-ausbleiben-messen.ts
 pipeline/check-ausgeblieben-text.ts
@@ -1245,6 +1246,7 @@ pipeline/check-cr-sammelblock.ts
 pipeline/check-auto-release-je-titel.ts
 tools/daten-detektiv-regeln-rundgang.test.ts
 tools/daten-detektiv-regeln-meldungen.test.ts
+tools/daten-detektiv-regeln-zeit.test.ts
 tools/daten-detektiv-seite-laden.test.ts
 tools/daten-detektiv-entschieden.test.ts
 pipeline/check-gesehen-bis-stapel.ts
@@ -1256,5 +1258,6 @@ pipeline/check-erstausgabe-trotz-deutsch.ts
 pipeline/check-news-verschoben.ts
 pipeline/check-widerspruch-marken.ts
 pipeline/check-cr-fremde-serie.ts
+tools/geraet-code-seite.test.ts
 pipeline/check-cr-folge-staffel.ts
 pipeline/check-merken-menue-lage.ts

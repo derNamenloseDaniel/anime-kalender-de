@@ -8,6 +8,8 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import type { Title } from '../shared/types.ts'
 
+// Diese Prüfung vergleicht die Länge der Pausen: ohne die Kürzung von check:logic (tools/lauf-tempo.mjs).
+delete process.env.AK_PAUSE_HOECHSTENS_MS
 const tmp = mkdtempSync(join(tmpdir(), 'anilist-cover-'))
 process.env.AK_ROOT = tmp
 const { anilistMasse, bildMasse, coverDatei, messeCover, ungemessene } = await import('./lib/anilist-cover-masse.ts')

@@ -4,6 +4,7 @@
  * Ein Name, der nicht als Zeichenkette dasteht (Variable, Vorlage), zählt als „?“.
  */
 import ts from 'typescript'
+import { kannEnthalten } from '../../tools/text-vorfilter.mjs'
 
 function parse(text: string): ts.SourceFile {
   return ts.createSourceFile('x.ts', text, ts.ScriptTarget.Latest, true)
@@ -31,6 +32,8 @@ export function fristNamen(text: string): string[] {
 
 /** Erste Argumente aller `recordSource(…)`-Aufrufe; Nicht-Zeichenketten als '?'. */
 export function schreiberNamen(text: string): string[] {
+  // Ohne den Namen im Text ruft ihn niemand.
+  if (!kannEnthalten(text, ['recordSource'])) return []
   const namen: string[] = []
   const besuche = (n: ts.Node): void => {
     if (ts.isCallExpression(n) && ts.isIdentifier(n.expression) && n.expression.text === 'recordSource') {

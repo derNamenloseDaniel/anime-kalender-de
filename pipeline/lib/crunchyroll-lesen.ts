@@ -27,10 +27,12 @@ import { todayIso } from '../../shared/time.ts'
 import type { CrSerie, CrStaffel } from './crunchyroll-dub.ts'
 import {
   BUENDEL,
+  deutscheKennung,
   hatDeutsch,
   hauptStaffeln,
   nameNenntDeutsch,
   staffelAuszaehlen,
+  type CrApiFolge,
   type CrApiObjekt,
   type CrApiStaffel,
   type CrQuelle,
@@ -146,7 +148,6 @@ interface CrArchiv {
 
 /** Eine Staffelliste, die nicht antwortet, und eine leere sind zwei verschiedene Auskünfte. */
 type StaffelListe = NonNullable<Awaited<ReturnType<CrQuelle['staffeln']>>>
-type FolgenListe = NonNullable<Awaited<ReturnType<CrQuelle['folgen']>>>
 
 function archivKopf(quelle: CrQuelle, url: string, seriesId: string, staffelAntwort: StaffelListe): CrArchiv {
   return {
@@ -184,16 +185,14 @@ async function leereStaffelliste(
   return { ...kopf, fehler: KEINE_STAFFEL }
 }
 
-/** Eine Staffel samt Auszählung und deutschen Terminen; schreibt die Folgenantwort ins Archiv. */
+/** Eine Staffel samt Auszählung und deutschen Terminen. */
 async function staffelLesen(
   quelle: CrQuelle,
   st: CrApiStaffel,
-  folgenAntwort: FolgenListe,
+  folgen: CrApiFolge[],
   archiv: CrArchiv,
 ): Promise<CrStaffel> {
-  archiv.episodes[st.id] = JSON.parse(folgenAntwort.roh)
-
-  const { jeFolge, deutscheFolgen } = staffelAuszaehlen(folgenAntwort.data)
+  const { jeFolge, deutscheFolgen } = staffelAuszaehlen(folgen)
   const tonspuren = [...jeFolge.values()]
   const termine = deutscheFolgen.length
     ? await deutscheTermine(
@@ -206,7 +205,7 @@ async function staffelLesen(
     name: st.title || `Staffel ${st.season_number ?? '?'}`,
     staffelId: st.id,
     folgen: jeFolge.size,
-    kacheln: folgenAntwort.data.length,
+    kacheln: folgen.length,
     deutsch: tonspuren.filter((t) => t === 'deutsch').length,
     fremd: tonspuren.filter((t) => t === 'fremd').length,
     deutscheFassung: hatDeutsch(st.versions),
@@ -214,6 +213,46 @@ async function staffelLesen(
       ? deutscheFolgen.map((f) => ({ ...f, verfuegbarAb: termine.get(f.guid) }))
       : undefined,
   }
+}
+
+/** Eine gelesene Hauptstaffel mit ihrer Folgenliste. */
+interface Gelesen {
+  st: CrApiStaffel
+  folgen: CrApiFolge[]
+  staffel: CrStaffel
+}
+
+export const summeDeutsch = (staffeln: readonly { deutsch?: number }[]): number => staffeln.reduce((n, s) => n + (s.deutsch ?? 0), 0)
+
+/**
+ * **Der Originalblock kann leer sein, während die deutschen Folgen nur im deutschen Block stehen** (21.12.2026, Haikyu!!): Crunchyroll listet
+ * „HAIKYU!!" japanisch mit 0 Folgen und daneben den deutschen Block `G63VC232D`; gefragt wurde nur der erste, aus 91 deutschen Folgen wurden 2.
+ *
+ * Nachgefragt wird der deutsche Block nur, wenn der Originalblock keine deutsche Folge nennt oder die Serie weniger deutsche Folgen hat als beim
+ * letzten Lesen (`vorherDeutsch`). Seine Folgen kommen zu denen des Originalblocks dazu. Führt die Staffelliste keinen deutschen Block, gilt die
+ * Antwort: Dann hat Crunchyroll die Fassung genommen. Gibt `false` zurück, wenn ein deutscher Block nicht antwortet.
+ */
+async function deutscheBloeckeNachfragen(
+  quelle: CrQuelle,
+  alle: CrApiStaffel[],
+  gelesen: Gelesen[],
+  archiv: CrArchiv,
+  vorherDeutsch: number,
+): Promise<boolean> {
+  const geschrumpft = summeDeutsch(gelesen.map((g) => g.staffel)) < vorherDeutsch
+  const gelistet = new Set(alle.map((s) => s.id))
+  for (const g of gelesen) {
+    const block = deutscheKennung(g.st.versions)
+    if (!block || block === g.st.id || !gelistet.has(block)) continue
+    if (g.staffel.deutsch > 0 && !geschrumpft) continue
+    const antwort = await quelle.folgen(block)
+    if (!antwort) return false
+    archiv.episodes[block] = JSON.parse(antwort.roh)
+    const bekannt = new Set(g.folgen.map((f) => deutscheKennung(f.versions)))
+    const neue = antwort.data.filter((f) => !bekannt.has(f.id))
+    if (neue.length) g.staffel = await staffelLesen(quelle, g.st, [...g.folgen, ...neue], archiv)
+  }
+  return true
 }
 
 /**
@@ -228,8 +267,10 @@ async function staffelnLesen(
   quelle: CrQuelle,
   staffelAntwort: StaffelListe,
   archiv: CrArchiv,
+  vorherDeutsch: number,
 ): Promise<{ staffeln: CrStaffel[]; unvollstaendig: boolean }> {
-  const staffeln: CrStaffel[] = []
+  const gelesen: Gelesen[] = []
+  const staffeln = () => gelesen.map((g) => g.staffel)
   const gesehen = new Set<string>()
   for (const st of hauptStaffeln(staffelAntwort.data)) {
     if (gesehen.has(st.id)) continue
@@ -244,10 +285,12 @@ async function staffelnLesen(
      * deutsch" wäre bei einem fehlenden Block schlicht falsch. Lieber gar keine
      * Aussage als eine aus lückenhafter Grundlage.
      */
-    if (!folgenAntwort) return { staffeln, unvollstaendig: true }
-    staffeln.push(await staffelLesen(quelle, st, folgenAntwort, archiv))
+    if (!folgenAntwort) return { staffeln: staffeln(), unvollstaendig: true }
+    archiv.episodes[st.id] = JSON.parse(folgenAntwort.roh)
+    gelesen.push({ st, folgen: folgenAntwort.data, staffel: await staffelLesen(quelle, st, folgenAntwort.data, archiv) })
   }
-  return { staffeln, unvollstaendig: false }
+  const vollstaendig = await deutscheBloeckeNachfragen(quelle, staffelAntwort.data, gelesen, archiv, vorherDeutsch)
+  return { staffeln: staffeln(), unvollstaendig: !vollstaendig }
 }
 
 /**
@@ -291,6 +334,8 @@ export async function serieLesen(
   url: string,
   seriesId: string,
   seiten?: () => Promise<CrunchyrollSeiten>,
+  /** Deutsche Folgen der Serie beim letzten Lesen: Werden es weniger, fragt der Leser die deutschen Blöcke einzeln nach. */
+  vorherDeutsch = 0,
 ): Promise<CrSerie> {
   const heute = todayIso()
   const kopf: CrSerie = { url, seriesId, quelle: 'api', katalog: quelle.katalog, geprueftAm: heute }
@@ -300,7 +345,7 @@ export async function serieLesen(
   const archiv = archivKopf(quelle, url, seriesId, staffelAntwort)
   if (!staffelAntwort.data.length) return leereStaffelliste(quelle, kopf, archiv, seiten)
 
-  const { staffeln, unvollstaendig } = await staffelnLesen(quelle, staffelAntwort, archiv)
+  const { staffeln, unvollstaendig } = await staffelnLesen(quelle, staffelAntwort, archiv, vorherDeutsch)
   archiviere(seriesId, quelle, archiv)
 
   const deutschImAngebot =

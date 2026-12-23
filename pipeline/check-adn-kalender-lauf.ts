@@ -37,7 +37,7 @@ globalThis.fetch = (async (url: string | URL) =>
   String(url).includes('/video/calendar') ? new Response(JSON.stringify(antwort), { status: 200 }) : new Response('[]', { status: 200 })) as typeof fetch
 
 const archiv = (sprachen: string[]) => writeFileSync(join(wurzel, 'data', 'adn-raw', '9.json.gz'), gzipSync(JSON.stringify({ showId: 9, videos: [video(sprachen)] })))
-const gesundheit = () => (JSON.parse(readFileSync(join(wurzel, 'data', 'source-health.json'), 'utf8')) as Record<string, { lastOk?: string; lastError?: string; lastCount: number }>).adn
+const gesundheit = () => (JSON.parse(readFileSync(join(wurzel, 'data', 'source-health.json'), 'utf8')) as Record<string, { lastOk?: string; lastError?: string; leerSeit?: string; lastCount: number }>).adn
 const stumm = console.log
 const warnung = console.warn
 const lauf = async () => {
@@ -67,6 +67,20 @@ try {
   assert.equal(s.lastOk, undefined, 'französischer Kalender, Archiv kennt vde: kein lastOk')
   assert.match(s.lastError ?? '', /Kalender nannte: vf 3, vostf 3$/)
 
+  /* Stand seit 02.12.2026: deutsche Sicht ohne vde. Führt der Katalog die Archivfolge, fehlt nichts; fehlt sie dort, bleibt es ein Fehler. */
+  antwort = { videos: [video(['vostde'])] }
+  s = await lauf()
+  assert.equal(s.lastOk, undefined, 'Kalender ohne vde, Katalog kennt die Folge nicht: kein lastOk')
+  assert.match(s.lastError ?? '', /1 deutsche Folgen im Fenster, 1 davon nicht im Katalog .*Kalender nannte: vostde 3$/)
+  writeFileSync(join(wurzel, 'data', 'adn-catalog.json'), JSON.stringify({ scrapedAt: '', window: { from: '', to: '' }, shows: [{ showId: 9, title: 'ERFUNDEN', url: 'u', batch: false, episodes: [{ date: heute, time: '17:00', url: video([]).url }] }] }))
+  s = await lauf()
+  assert.ok(s.lastOk, 'Kalender ohne vde, Katalog führt die Folge: ok')
+  assert.equal(s.leerSeit, undefined, 'nichts offen: zählt nicht als „grün, aber leer“')
+  antwort = { videos: [video(['vostf', 'vf'])] }
+  rmSync(join(wurzel, 'data', 'source-health.json'))
+  s = await lauf()
+  assert.equal(s.lastOk, undefined, 'französische Sicht bleibt ein Fehler, auch wenn der Katalog alles führt')
+
   archiv(['vostde'])
   s = await lauf()
   assert.ok(s.lastOk, 'leer, Archiv ohne vde: erreichbar, aber leer = ok')
@@ -91,4 +105,4 @@ try {
   uhrZurueck()
   rmSync(wurzel, { recursive: true, force: true })
 }
-console.log('check-adn-kalender-lauf: Urteil ist im Kalenderlauf verdrahtet (5 Fälle)')
+console.log('check-adn-kalender-lauf: Urteil ist im Kalenderlauf verdrahtet (8 Fälle)')

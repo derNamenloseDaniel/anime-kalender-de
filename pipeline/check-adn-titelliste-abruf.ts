@@ -6,6 +6,8 @@
 import { ABRUF_GRENZEN, holeTitelliste } from './lib/adn-zuordnung-lauf.ts'
 import { holen, ladeTitelliste, type Zwischenspeicher } from './fetch-anisearch-katalog-abgleich.ts'
 
+// Diese Prüfung vergleicht die Länge der Pausen: ohne die Kürzung von check:logic (tools/lauf-tempo.mjs).
+delete process.env.AK_PAUSE_HOECHSTENS_MS
 let fehler = 0
 function pruefe(name: string, bedingung: boolean, gefunden?: unknown): void {
   if (bedingung) return

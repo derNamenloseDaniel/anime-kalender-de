@@ -4,8 +4,10 @@
  *  - Sichtbarkeit: `meldeRoteSammlerPrs` listet die offenen Marken-PRs mit Alter; `tools/laeufe-aufraeumen.mjs` ruft es an jeder Wachphase auf.
  *  - Grenze: Ein neuer roter PR desselben Funds löst die älteren ab (`nummern`); es liegt je Fund höchstens einer. Der Fund-Schlüssel (Workflow/Job/Nachricht)
  *    steht als Kommentarzeile im Text: Ein Workflow hat mehrere Einreicher (refresh-weekly: sieben Jobs), der Name allein schlösse fremde Funde.
+ *  - Auch ein grüner Fund löst ab, sobald er gemergt ist (`aeltere`, 23.12.2026: PR 7850 blieb neben grünen Läufen offen). Ohne PR (nichts geändert) wird nichts
+ *    geschlossen: Es gibt keinen eigenen Fund auf main, und eine ausgefallene Quelle sähe genauso aus.
  *
- * Aufruf: `gh pr list --state open --limit 100 --json number,title,body,createdAt | node tools/rote-sammler-prs.mjs nummern "<Fund-Schlüssel>" "<neue Nummer>"`
+ * Aufruf: `gh pr list --state open --limit 100 --json number,title,body,createdAt | node tools/rote-sammler-prs.mjs nummern|aeltere "<Fund-Schlüssel>" "<neue Nummer>"`
  * gibt die Nummern der abzulösenden PRs aus, eine je Zeile.
  */
 import { mitLimit } from './kind-mit-limit.mjs'
@@ -53,11 +55,16 @@ export function meldeRoteSammlerPrs(lies = ghListe, log = console.log, jetzt = D
   }
 }
 
-if (process.argv[2] === 'nummern') {
+/** Nummern, die ein gemergter grüner PR (`neu`) ablöst: nur ältere, denn ein jüngerer roter PR desselben Funds kann neuere Daten tragen. Ohne Nummer: keine. */
+export const aelterRot = (liste, schluessel, neu) => abzuloesen(liste, schluessel, neu).filter((nr) => nr < Number(neu))
+
+const AUSWAHL = { nummern: abzuloesen, aeltere: aelterRot }
+
+if (Object.hasOwn(AUSWAHL, process.argv[2] ?? '')) {
   const eingabe = await new Promise((fertig) => {
     let text = ''
     process.stdin.on('data', (d) => (text += d))
     process.stdin.on('end', () => fertig(text))
   })
-  for (const nr of abzuloesen(JSON.parse(eingabe), process.argv[3], process.argv[4])) console.log(nr)
+  for (const nr of AUSWAHL[process.argv[2]](JSON.parse(eingabe), process.argv[3], process.argv[4])) console.log(nr)
 }

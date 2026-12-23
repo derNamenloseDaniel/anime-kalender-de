@@ -318,6 +318,13 @@ serverfehler() {
 # Pause in Sekunden; QUELLEN_PAUSE_FAKTOR (Prozent, Standard 100) stellt sie im Test herunter.
 pause_s() { sleep $(($1 * ${QUELLEN_PAUSE_FAKTOR:-100} / 100)); }
 
+# Der Fund steht auf main: Erst jetzt löst er die älteren roten PRs desselben Funds ab (nie ohne Merge, nie einen jüngeren).
+gemerged_abschluss() {
+  melde "gemerged=true"
+  rote_prs_abloesen aeltere "grüner Fund desselben Jobs steht auf main"
+  exit 0
+}
+
 # Mergt den PR und setzt ZUSTAND (Mergebarkeit nach der letzten Ablehnung); gelingt er, steht `gemerged=true` und das Skript endet. Rückgabe 1 = nicht gemergt.
 # „Base branch was modified": kurze Pause, höchstens 6 Versuche. 5xx: Pausen 15/30/60/120 s (~4 min); ein 502 kann den Merge trotzdem vollzogen haben, darum vor jedem neuen Versuch den Zustand lesen.
 pr_mergen() {
@@ -326,8 +333,7 @@ pr_mergen() {
   while :; do
     if ausgabe="$(gh pr merge "$ZWEIG" --squash --admin --delete-branch --subject "$NACHRICHT" 2>&1)"; then
       printf '%s\n' "$ausgabe"
-      melde "gemerged=true"
-      exit 0
+      gemerged_abschluss
     fi
     printf '%s\n' "$ausgabe"
     MERGE_GRUND="$(printf '%s' "$ausgabe" | tr '\n' ' ' | cut -c1-300)"
@@ -339,8 +345,7 @@ pr_mergen() {
       zustand="$(gh pr view "$ZWEIG" --json state -q .state 2>/dev/null)" || zustand=""
       if [ "$zustand" = "MERGED" ]; then
         echo "Pull Request ist trotz Serverfehler gemergt."
-        melde "gemerged=true"
-        exit 0
+        gemerged_abschluss
       fi
       continue
     fi

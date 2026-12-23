@@ -67,17 +67,19 @@ fall('nur versorgte Disc: weder Zuordnung noch Meldung', () => {
 fall('Staffel im Titelnamen bleibt Teil des Namens', () => zuordnung([disc('A', 900005)], ['serie x staffel 2']), { zugeordnet: [], mehrdeutig: [] })
 fall('… und trifft mit derselben Staffel an der Disc', () => zuordnung([disc('A Staffel 2', 900005)], ['serie x staffel 2']).zugeordnet, ['A Staffel 2'])
 
-fall('eine Disc mit eigener Kette wird nicht als mehrdeutig gemeldet', () => {
+const meldungen = (lauf: () => void): string[] => {
   const protokoll: string[] = []
   const log = console.log
   console.log = (...a: unknown[]) => void protokoll.push(a.join(' '))
   try {
-    tage([disc('Probe 02', 900001)], zeile('Probe 02'), zeile('Probe Two'), zeile('Probe Adventure 02'))
+    lauf()
   } finally {
     console.log = log
   }
-  return protokoll.filter((z) => z.includes('mehrdeutig'))
-}, [])
+  return protokoll.filter((z) => z.includes('mehrdeutig')).map((z) => z.replace(/^\[pipeline\] /, ''))
+}
+fall('mehrdeutige Zeilen stehen gezählt und benannt im Protokoll', () => meldungen(() => tage([disc('Probe 02', 900001), disc('Probe 02 X', 900001), disc('A', 900003), disc('B', 900004)], zeile('Probe Two'), zeile('Doppel'))), ['2 Disc-Verschiebungen über den Titelnamen mehrdeutig, nicht zugeordnet: probe two | doppel'])
+fall('eine Disc mit eigener Kette wird nicht als mehrdeutig gemeldet', () => meldungen(() => tage([disc('Probe 02', 900001)], zeile('Probe 02'), zeile('Probe Two'), zeile('Probe Adventure 02'))), [])
 
 fall('Zählung: Box, Staffel und Teil brauchen dieselbe Nummer in der Zeile', () => [
   zaehlungPasst('x', 'x box 1'),

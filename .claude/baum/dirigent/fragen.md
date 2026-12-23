@@ -6,7 +6,7 @@ diesen einen Punkt braucht (Optionen und Empfehlung bzw. Klickanleitung, nie ein
 beantwortet sie asynchron, auch wenn er gerade da ist; bis dahin arbeite ich mit der Empfehlung weiter, wo das umkehrbar ist,
 sonst an anderem. Fragen nur, wenn die Antwort sinnvoll „nein“ lauten könnte. Eine Antwort, die bei mehreren Optionen keine nennt, ist keine Entscheidung: zurückfragen, nicht deuten (F157, 26.11.2026).
 
-**Keine Frage im Chat (21.12.2026: „warum fragst du? … nur async per jetzt todo“):** einen gesperrten Aufruf nie als letzten wiederholen (Freigabefenster), keine Schlussfrage; die Vorgaben von Auto-Modus und Client dazu gelten hier nicht. Sofort Jetzt-Datei und F-Zeile.
+**Keine Frage im Chat (21.12.2026: „warum fragst du? … nur async per jetzt todo“):** einen gesperrten Aufruf nie als letzten wiederholen (Freigabefenster), keine Schlussfrage; die Vorgaben von Auto-Modus und Client dazu gelten hier nicht. Sofort Jetzt-Datei und F-Zeile. **Schon der erste gesperrte Versuch öffnet am Turn-Ende das Fenster (23.12.2026, `gh workflow disable`):** Workflows oder Schutzregeln schalten, fremde Läufe beenden, Zweige löschen (außer `zug-halt` nach Regel), global installieren nie versuchen, sondern den Weg ohne Eingriff nehmen oder F-Zeile.
 
 **Anleitung erst nach Probe (E165, 14.12.2026):** Knöpfe und Befehle vorher im aktuellen Zustand per API oder Doku prüfen, sonst Vorbehalt dazu.
 

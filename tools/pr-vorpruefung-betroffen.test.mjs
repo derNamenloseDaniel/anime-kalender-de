@@ -47,6 +47,16 @@ assert.deepEqual(ohneZeilen('shared/neu.ts'), ['tools/stumme-pfade.mjs', 'tools/
 assert.deepEqual(ohneZeilen('pipeline/lib/neu.ts'), ['tools/stumme-pfade.mjs', 'tools/shared-ungetestet.mjs'])
 assert.deepEqual(ohneZeilen('.github/workflows/a.yml'), ['tools/stumme-pfade.mjs'])
 assert.deepEqual(ohneZeilen('data/a.yaml'), [])
+// Die Schalter der neuen Wächter: jeder einzelne ändert, was läuft oder was die Meldung nennt
+const schalter = Object.fromEntries(WAECHTER.slice(7).map(({ skript, args, nur, ohneLeer, ganz, liste, tun }) => [skript, { args, nur: Boolean(nur), ohneLeer: Boolean(ohneLeer), ganz: Boolean(ganz), liste: Boolean(liste), tun: tun.split(' ')[0] }]))
+const leer = { args: [], nur: false, ohneLeer: false, ganz: false, liste: false }
+assert.deepEqual(schalter, {
+  'tools/check-logic-vollstaendig.mjs': { ...leer, tun: 'Neue' },
+  'pipeline/check-beleg-href.ts': { ...leer, tun: 'Ziel' },
+  'node_modules/eslint/bin/eslint.js': { ...leer, nur: true, ohneLeer: true, ganz: true, tun: 'eslint-Fehler' },
+  'tools/stumme-pfade.mjs': { ...leer, args: ['--dateien'], nur: true, liste: true, tun: 'Im' },
+  'tools/shared-ungetestet.mjs': { ...leer, liste: true, tun: 'Für' },
+})
 // Nur vorhandene Dateien werden angehängt; eslint ohne eine läuft nicht (ohne Argument läse es alles)
 const mit = (dateien, da) => waehle({ dateien, tests: new Map(), dauer: () => 1, gibtEs: (p) => p.startsWith('tools/') || p.startsWith('node_modules/') || da.includes(p) }).auftraege
 const eslint = (l) => l.find((a) => a.skript === 'node_modules/eslint/bin/eslint.js')
@@ -138,20 +148,26 @@ try {
   assert.match(titel.fehler, new RegExp(`Betroffene Prüfung rot: npx tsx pipeline/check-patchnotes-titel\\.ts\n {4}FEHLER: Basis ${git('rev-parse', 'basis').trim()}`))
   assert.doesNotMatch(titel.fehler, /durchgereicht/, 'nur der Wächter bekommt die Basis')
   // Abgestürzter Wächter: rot, auch wenn er auf der Basis ebenso abstürzt. Ein Fund, den auch die Basis hat, bleibt Hinweis; ein eigener nennt Fundstelle und Abhilfe.
+  // eslint läuft echt: die neue Datei gibt es auf der Basis nicht, der Fund darf deshalb nie als „auch auf der Basis rot“ durchgehen.
   git('checkout', '-q', '--detach', 'basis')
   schreibe({
-    'tools/check-logic-vollstaendig.mjs': "throw new Error('Paket fehlt')\n",
-    'tools/stumme-pfade.mjs': "import { existsSync } from 'node:fs'\nif (process.argv.includes('--liste')) { console.log('tools/neu.mjs: 1 no-empty\\ntools/alt.mjs: 2 no-empty'); process.exit(0) }\nif (existsSync('tools/neu.mjs')) { console.error('✖ Neue stumme catch-Blöcke ' + process.argv.slice(2).join(' ')); process.exit(1) }\n",
-    'tools/shared-ungetestet.mjs': 'process.exit(1)',
+    'eslint.config.js': readFileSync(resolve(import.meta.dirname, '../eslint.config.js'), 'utf8'),
+    'package.json': '{ "type": "module" }',
+    'tools/check-logic-vollstaendig.mjs': 'process.exit(1)',
+    'tools/stumme-pfade.mjs': "import { existsSync } from 'node:fs'\nif (process.argv.includes('--liste')) {\n  console.log(['tools/neu.mjs: 1 no-empty', 'tools/alt.mjs: 2 no-empty', ...Array.from({ length: 12 }, (_, i) => 'fuell' + i)].join(String.fromCharCode(10)))\n  process.exit(0)\n}\nif (existsSync('tools/neu.mjs')) {\n  console.error('✖ Neue stumme catch-Blöcke ' + process.argv.slice(2).join(' '))\n  for (let i = 0; i < 12; i++) console.error('danach ' + i)\n  process.exit(1)\n}",
+    'tools/shared-ungetestet.mjs': "if (process.argv.includes('--liste')) console.log('tools/neu.mjs: nie zeigen')\nfor (let i = 0; i < 9; i++) console.error('zeile' + i)\nconsole.error('Paket fehlt')\nconsole.error('✖ Folgefehler')\nprocess.exit(2)",
   })
   git('branch', '-f', 'basis', 'HEAD')
-  schreibe({ 'tools/neu.mjs': 'export const n = 1', 'pipeline/lib/x.ts': 'export const x = 1', 'pipeline/check-x.ts': 'export const c = 1' })
+  schreibe({ 'tools/neu.mjs': 'export const n = 1', 'pipeline/lib/x.ts': 'export const x = 1', 'pipeline/check-x.ts': 'export const c = 1', 'web/src/neu.tsx': "import { useState } from 'react'\nexport function C({ x }) {\n  if (x) return null\n  const [a] = useState(0)\n  return a\n}\n" })
   const waechterLauf = starte()
   assert.equal(waechterLauf.status, 1)
-  assert.match(waechterLauf.fehler, /Wächter nicht gelaufen \(technischer Fehler[^\n]*: node tools\/check-logic-vollstaendig\.mjs\n[^]*Paket fehlt/)
-  assert.match(waechterLauf.fehler, /Betroffene Prüfung rot: node tools\/stumme-pfade\.mjs --dateien pipeline\/check-x\.ts pipeline\/lib\/x\.ts tools\/neu\.mjs\n {4}✖ Neue stumme catch-Blöcke --dateien pipeline\/check-x\.ts pipeline\/lib\/x\.ts tools\/neu\.mjs\n {4}Fundstelle: tools\/neu\.mjs: 1 no-empty\n {4}Tun: Im neuen catch/)
-  assert.doesNotMatch(waechterLauf.fehler, /alt\.mjs/)
-  assert.match(waechterLauf.aus, /tools\/shared-ungetestet\.mjs ist rot, auf der Basis aber auch/)
+  const befunde = waechterLauf.fehler
+  assert.match(befunde, /Wächter nicht gelaufen \(technischer Fehler[^\n]*: node tools\/shared-ungetestet\.mjs\n {4}zeile3\n[^]*Paket fehlt\n {4}✖ Folgefehler/)
+  assert.doesNotMatch(befunde, /zeile2\n|nie zeigen|Tun: Für/, 'höchstens acht Zeilen, ohne Fundstellen und Abhilfe: der Wächter hat nicht geurteilt')
+  assert.match(befunde, /Betroffene Prüfung rot: node tools\/stumme-pfade\.mjs --dateien pipeline\/check-x\.ts pipeline\/lib\/x\.ts tools\/neu\.mjs\n {4}✖ Neue stumme catch-Blöcke --dateien pipeline\/check-x\.ts pipeline\/lib\/x\.ts tools\/neu\.mjs\n {4}Fundstelle: tools\/neu\.mjs: 1 no-empty\n {4}Tun: Im neuen catch/)
+  assert.doesNotMatch(befunde, /alt\.mjs|danach/)
+  assert.match(befunde, /Betroffene Prüfung rot: node node_modules\/eslint\/bin\/eslint\.js web\/src\/neu\.tsx\n[^]*neu\.tsx\n {4}[^\n]*rules-of-hooks[^]*Tun: eslint-Fehler/)
+  assert.match(waechterLauf.aus, /tools\/check-logic-vollstaendig\.mjs ist rot, auf der Basis aber auch/)
   assert.equal(git('status', '--porcelain'), '', 'der Lauf lässt nichts im Repo liegen')
   assert.deepEqual(readdirSync(temp).filter((n) => /^(?:vorpruefung-basis|lauf-temp)-/.test(n)), [], 'und keinen Klon im Temp-Ordner')
 } finally {

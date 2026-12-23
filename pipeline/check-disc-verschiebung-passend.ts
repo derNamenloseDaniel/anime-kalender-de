@@ -100,6 +100,8 @@ const stand = (r: Release, url: string) => r.quellen?.find((q) => q.url === url)
   pruefe('mit älterer Ankündigung: sie bleibt überholt, der jüngste Artikel kommt dazu', stand(mitAlt, A)?.stand === 'ueberholt' && stand(mitAlt, T2)?.stand === 'aktuell' && mitAlt.quellen?.length === 2, mitAlt.quellen)
   const schon = lauf([T2.replace(/\/$/, '')])
   pruefe('Artikel schon in sources (ohne Schrägstrich): nichts doppelt', schon.sources.length === 1 && schon.quellen === undefined, schon.sources)
+  const nurAdresse = lauf([T2], [{ url: SHOP, name: 'x', gesehenAm: '2026-10-20', sagt: '2027-02-05' }])
+  pruefe('Artikel nur in sources (quellen ohne ihn): nichts doppelt', nurAdresse.sources.length === 1 && nurAdresse.quellen?.length === 1, nurAdresse.sources)
   const nurQuelle = lauf([], [{ url: T2, name: 'x', gesehenAm: '2026-10-20', sagt: '2027-02-05' }])
   pruefe('Artikel nur in quellen: nichts doppelt', nurQuelle.quellen?.length === 1 && nurQuelle.sources.length === 0, nurQuelle.quellen)
 }

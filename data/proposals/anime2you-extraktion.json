@@ -4351,6 +4351,15 @@
       "am": "2026-12-23",
       "vorschlaege": 0,
       "grund": "Staffel-3-Ankündigung ohne deutsche Details"
+    },
+    "1089186": {
+      "am": "2026-12-23",
+      "vorschlaege": 1
+    },
+    "1089199": {
+      "am": "2026-12-23",
+      "vorschlaege": 0,
+      "grund": "Crossover-Visual, keine neue Terminangabe"
     }
   },
   "vorschlaege": [
@@ -32136,6 +32145,27 @@
       "artikelId": "1088467",
       "artikel": "18 Anime-Fortsetzungen, die im Winter 2027 im Simulcast starten",
       "quelle": "https://www.anime2you.de/news/1088467/anime-fortsetzungen-winter-2027/",
+      "veroeffentlicht": "2026-12-23",
+      "gelesenAm": "2026-12-23"
+    },
+    {
+      "titel": "A Returner’s Magic Should Be Special",
+      "zitat": "Der Streaming-Dienst Crunchyroll bietet beide bisherigen Staffeln von »A Returner’s Magic Should Be Special«, die jeweils zwölf Episoden zählen, im japanischen Originalton mit deutschen Untertiteln auf Abruf an.",
+      "art": "sprachfassung",
+      "sprache": "omu",
+      "plattform": "crunchyroll",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1089186",
+      "artikel": "»A Returner’s Magic Should Be Special« erhält dritte Staffel + Teaser",
+      "quelle": "https://www.anime2you.de/news/1089186/a-returners-magic-should-be-special-staffel-3-angekuendigt/",
       "veroeffentlicht": "2026-12-23",
       "gelesenAm": "2026-12-23"
     }

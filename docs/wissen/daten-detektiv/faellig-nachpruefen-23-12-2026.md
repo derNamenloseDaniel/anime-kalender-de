@@ -9,3 +9,4 @@
 - **Rückrechnung (123 Fälle, Datensatz vom 23.12.):** 22 bestätigt (JustWatch oder Handbeleg), 1 widerlegt (The Irregular bei Aniverse), 100 offen. Je Fall mit Quelle: [faellig-rueckrechnung-23-12-2026.csv](faellig-rueckrechnung-23-12-2026.csv).
 - **Stichprobe (15):** 8 bestätigte, 7 offene gegen die lokalen Daten gelesen, nicht im Netz.
 - **Kein Handbeleg für The Irregular Staffel 2:** Die Prime-Seite `B0DPZW2L8B` nennt Prime, Crunchyroll und Kauf, aber keinen Ton in einer eigenen Messung; ein „deutsch“ allein aus JustWatch ist als Handbeleg gesperrt. Die Wege kommen aus JustWatch über die Folgestaffel (PR 7921); der Kaufweg fehlt.
+- **Datenbilanz am PR:** erwartet sind genau zwei Änderungen: 112300 verliert den Aniverse-Termin (widerlegt), 20677 bekommt einen Weg (bestätigt).

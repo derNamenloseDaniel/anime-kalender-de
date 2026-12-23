@@ -1,5 +1,8 @@
 /** Test zu `abhaengigkeits-graph.mjs`: was als Verweis zählt, Rückwärtskanten und Abstände. */
 import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
+import { existsSync, readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import { abhaengige, istPruefung, istQuelle, rueckwaerts, verweise } from './abhaengigkeits-graph.mjs'
 
 let anzahl = 0
@@ -24,6 +27,9 @@ gleich('Shell außerhalb von tools/: der Nachbar liegt nicht in tools/', von('.c
 gleich('Prüfdateien dem Namen nach', ['tools/a.test.ts', '.claude/hooks/a-test.mjs', 'pipeline/check-a.ts', 'tools/attest.mjs', 'pipeline/lib/a.ts'].map(istPruefung), [true, true, true, false, false])
 gleich('Quellen', ['a.ts', 'a.tsx', 'a.mjs', 'a.cjs', 'a.sh', 'a.json', 'a.md'].map(istQuelle), [true, true, true, true, true, false, false])
 
+gleich('Nennung einer anderen Testdatei ist keine Kante', von('tools/n.test.mjs', "const beispiel = 'tools/x.test.mjs'\nconst n = 'x.test.mjs'\n"), [])
+gleich('Import einer Testdatei zählt', von('tools/n.test.mjs', "import './x.test.mjs'\n"), ['tools/x.test.mjs'])
+
 const TEXTE = new Map([
   ['shared/a.ts', "import { b } from './b.ts'\n"],
   ['shared/b.ts', "import { a } from './a.ts'\n"],
@@ -35,5 +41,17 @@ const TEXTE = new Map([
 const ZURUECK = rueckwaerts(TEXTE, DA)
 gleich('Abstände über einen Kreis, Blätter ohne eigenen Text', [...abhaengige(ZURUECK, ['shared/b.ts'])].sort(), [['pipeline/check-p.ts', 3], ['pipeline/lib/p.ts', 2], ['shared/a.ts', 1], ['shared/b.ts', 0], ['tools/x.test.mjs', 1]])
 gleich('unbekannte Datei: nur sie selbst', [...abhaengige(ZURUECK, ['docs/x.md'])], [['docs/x.md', 0]])
+
+// Am echten Bestand (23.12.2026): die langsamen Prüfungen des Zug-Werkzeugs hingen nur über Beispielpfade an Webseite und Worker, das Zug-Tor wählte sie
+// deshalb für reine Webseiten-PRs. Wird das rot, nennt die Meldung die Prüfung: meist steht irgendwo auf dem Weg ein Beispielpfad als Text (zusammensetzen).
+const WURZEL = fileURLToPath(new URL('..', import.meta.url))
+const BESTAND = new Set(execFileSync('git', ['-C', WURZEL, 'ls-files', '-z'], { encoding: 'utf8', maxBuffer: 1 << 28 }).split('\0').filter((p) => p !== '' && existsSync(WURZEL + p)))
+const ECHT = rueckwaerts(new Map([...BESTAND].filter(istQuelle).map((p) => [p, readFileSync(WURZEL + p, 'utf8')])), BESTAND)
+const AN_DER_SEITE = abhaengige(ECHT, ['web/src/App.tsx', 'web/src/lib/newsletterSync.ts', 'web/src/lib/i18n-spaet.ts', 'worker/src/index.ts'])
+gleich('die Probe sieht Abhängige', AN_DER_SEITE.size > 4, true)
+for (const p of ['tools/zug-fahrt.test.mjs', 'tools/pr-vorpruefung-lauf.test.mjs']) {
+  gleich(`${p} ist vorhanden`, BESTAND.has(p), true)
+  gleich(`${p} hängt nicht an Webseite oder Worker`, AN_DER_SEITE.has(p), false)
+}
 
 console.log(`abhaengigkeits-graph.test: ${anzahl} Fälle grün`)

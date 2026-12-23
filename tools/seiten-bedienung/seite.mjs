@@ -81,6 +81,9 @@ export async function neueSeite(browser, { dist, breite, thema = 'light', speich
   return { kontext, seite, fehler }
 }
 
+/** Ein Warten oder Klicken, das scheitern darf: auf stderr vermerken, stdout bleibt den Verstößen. */
+export const vermerkt = (was) => (e) => console.error(`${was}: ${e.message.split('\n')[0]}`)
+
 /** Lädt die Adresse frisch und wartet, bis Netz und Ladeanzeige ruhen. */
 export async function laden(seite, adresse) {
   await seite.goto('about:blank')
@@ -89,13 +92,13 @@ export async function laden(seite, adresse) {
 }
 
 export async function ruhe(seite) {
-  await seite.waitForLoadState('networkidle').catch(() => {})
-  await seite.waitForFunction(() => !document.querySelector('.ak-ladeschirm, [data-panel-platzhalter]'), null, { timeout: 5000 }).catch(() => {})
+  await seite.waitForLoadState('networkidle').catch(vermerkt('Netz nicht ruhig'))
+  await seite.waitForFunction(() => !document.querySelector('.ak-ladeschirm, [data-panel-platzhalter]'), null, { timeout: 5000 }).catch(vermerkt('Ladeanzeige bleibt'))
 }
 
 /** Einfahrende Panels sind sonst halb außerhalb des Fensters und zählten als Überstand; endlose Animationen werden nicht abgewartet. */
 export async function animationenFertig(seite) {
   /* Zwei Bilder abwarten: Vorher ist die Einfahr-Animation oft noch nicht angemeldet. */
-  await seite.evaluate(() => new Promise((f) => requestAnimationFrame(() => requestAnimationFrame(f)))).catch(() => {})
-  await seite.evaluate(() => Promise.race([Promise.all(document.getAnimations().filter((a) => a.effect?.getTiming().iterations !== Infinity).map((a) => a.finished.catch(() => {}))), new Promise((f) => setTimeout(f, 1000))])).catch(() => {})
+  await seite.evaluate(() => new Promise((f) => requestAnimationFrame(() => requestAnimationFrame(f)))).catch(vermerkt('kein Bild abgewartet'))
+  await seite.evaluate(() => Promise.race([Promise.allSettled(document.getAnimations().filter((a) => a.effect?.getTiming().iterations !== Infinity).map((a) => a.finished)), new Promise((f) => setTimeout(f, 1000))])).catch(vermerkt('Animation nicht abgewartet'))
 }

@@ -3,7 +3,7 @@
  * Ergebnis in „Verpasst?“ auf Handy und PC.
  */
 import { readFile } from 'node:fs/promises'
-import { laden, neueSeite, ruhe } from './seite.mjs'
+import { laden, neueSeite, ruhe, vermerkt } from './seite.mjs'
 
 const PANEL = '[data-panel="titel"]'
 
@@ -61,7 +61,7 @@ export async function pruefeKalenderZeichen(seite, adresse, heute) {
     try {
       await knoepfe.nth(i).click()
       const datei = seite.waitForEvent('download', { timeout: 3000 })
-      datei.catch(() => {})
+      datei.catch(vermerkt('kein Download'))
       await seite.locator('button:text-is("Kalenderdatei (.ics)")').click()
       const tage = icsTage(await readFile(await (await datei).path(), 'utf8'))
       if (!tage.length || tage.some((t) => t <= heute.replaceAll('-', ''))) funde.push({ art: 'Kalender-Zeichen', text: `${wo}: Datei ohne künftigen Termin (${tage.slice(0, 3).join(', ') || 'leer'})` })
@@ -89,7 +89,7 @@ export async function pruefeMerken(seite, titelId) {
   await stern.click()
   const zahl = seite.locator(`${PANEL} input[type="number"]`).first()
   if (await zahl.count()) await zahl.fill('1')
-  else await seite.locator(`${PANEL} label:has-text("Gesehen") input[type="checkbox"]`).first().check().catch(() => {})
+  else await seite.locator(`${PANEL} label:has-text("Gesehen") input[type="checkbox"]`).first().check().catch(vermerkt(`Titel ${titelId}: kein Gesehen-Haken`))
   await laden(seite, '#/datenbank?fsk=12&sort=titel')
   const vorher = await seite.evaluate(zustand)
   await seite.reload()

@@ -5,7 +5,7 @@
  * werden an drei Stellen geprüft. Ausnahmen ohne Klick: deaktiviert, schon gewählt (`aria-current`, `aria-selected`, gewählter Radio),
  * Texteingaben, Links nach außen (dort zählt nur die Adresse).
  */
-import { URSPRUNG, laden, ruhe } from './seite.mjs'
+import { URSPRUNG, laden, ruhe, vermerkt } from './seite.mjs'
 
 const JE_ART = 6
 
@@ -112,7 +112,7 @@ export function linkUrteil(ziel) {
  */
 export async function bedieneAnsicht(seite, adresse, { vorbereiten, ende = Infinity, erledigt = new Set() } = {}) {
   const start = async () => {
-    await seite.evaluate(() => { localStorage.clear(); sessionStorage.clear() }).catch(() => {})
+    await seite.evaluate(() => { localStorage.clear(); sessionStorage.clear() }).catch(vermerkt('Speicher nicht geleert'))
     await laden(seite, adresse)
     if (vorbereiten) { await vorbereiten(seite); await ruhe(seite) }
   }

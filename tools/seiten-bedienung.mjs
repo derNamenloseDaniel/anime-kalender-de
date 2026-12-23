@@ -10,7 +10,7 @@
 import { existsSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { laden, neueSeite, starteBrowser } from './seiten-bedienung/seite.mjs'
+import { laden, neueSeite, starteBrowser, vermerkt } from './seiten-bedienung/seite.mjs'
 import { pruefeLayout } from './seiten-bedienung/layout.mjs'
 import { bedieneAnsicht } from './seiten-bedienung/bedienen.mjs'
 import { titelAus } from './seiten-bedienung/titel.mjs'
@@ -124,7 +124,7 @@ function panelAuftrag(umfeld, ergebnis, titel, breite, thema) {
         const zahl = Math.min(await reiter.count(), 6)
         for (let i = 0; i < zahl; i += 1) {
           if ((await reiter.nth(i).getAttribute('aria-selected').catch(() => 'true')) === 'true') continue
-          await reiter.nth(i).click({ timeout: 2000 }).catch(() => {})
+          await reiter.nth(i).click({ timeout: 2000 }).catch(vermerkt(`Titel ${titel.id}, Reiter ${i}`))
           await seite.waitForTimeout(150)
           funde.push(...(await pruefeLayout(seite, tippen)))
         }

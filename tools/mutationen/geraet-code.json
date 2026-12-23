@@ -128,5 +128,148 @@
     "tests": [
       "npx tsx tools/worker-geraet-code.test.ts"
     ]
+  },
+  {
+    "name": "Seite: verbinde speichert den Schlüssel nicht",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/newsletter-zustand.ts",
+        "suche": "    setSyncToken(token)\n",
+        "ersetze": ""
+      }
+    ],
+    "tests": [
+      "npx tsx tools/geraet-code-seite.test.ts"
+    ]
+  },
+  {
+    "name": "Seite: Favoriten vom Dienst werden nicht übernommen",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/newsletter-zustand.ts",
+        "suche": "      favoritenErgaenzen(vomServer)\n",
+        "ersetze": ""
+      }
+    ],
+    "tests": [
+      "npx tsx tools/geraet-code-seite.test.ts"
+    ]
+  },
+  {
+    "name": "Seite: eingelöster Code verbindet nicht",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/newsletter-code.tsx",
+        "suche": "verbinde(await loeseCodeEin(email, code))",
+        "ersetze": "await loeseCodeEin(email, code)"
+      }
+    ],
+    "tests": [
+      "npx tsx tools/geraet-code-seite.test.ts"
+    ]
+  },
+  {
+    "name": "Seite: Adresse und Code vertauscht",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/newsletter-code.tsx",
+        "suche": "loeseCodeEin(email, code)",
+        "ersetze": "loeseCodeEin(code, email)"
+      }
+    ],
+    "tests": [
+      "npx tsx tools/geraet-code-seite.test.ts"
+    ]
+  },
+  {
+    "name": "Seite: Fehler steht nicht am Feld",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/newsletter-code.tsx",
+        "suche": "setFehler((err as Error).message)",
+        "ersetze": "setFehler('')"
+      }
+    ],
+    "tests": [
+      "npx tsx tools/geraet-code-seite.test.ts"
+    ]
+  },
+  {
+    "name": "Seite: kein neuer Versuch nach Fehler",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/newsletter-code.tsx",
+        "suche": "      setLaeuft(false)\n",
+        "ersetze": ""
+      }
+    ],
+    "tests": [
+      "npx tsx tools/geraet-code-seite.test.ts"
+    ]
+  },
+  {
+    "name": "Seite: Antwort ohne Schlüssel gilt",
+    "aenderungen": [
+      {
+        "datei": "web/src/lib/geraet-code.ts",
+        "suche": " || !inhalt.token",
+        "ersetze": ""
+      }
+    ],
+    "tests": [
+      "npx tsx tools/geraet-code-seite.test.ts"
+    ]
+  },
+  {
+    "name": "Seite: Callback ruft verbinde nicht",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/StaticViews.tsx",
+        "suche": "          abgleich.verbinde(token)\n",
+        "ersetze": ""
+      }
+    ],
+    "tests": [
+      "npx tsx tools/geraet-code-seite.test.ts"
+    ]
+  },
+  {
+    "name": "Seite: Formular bleibt nach der zweiten Verbindung offen",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/StaticViews.tsx",
+        "suche": "          setRestoreOffen(false)\n",
+        "ersetze": ""
+      }
+    ],
+    "tests": [
+      "npx tsx tools/geraet-code-seite.test.ts"
+    ]
+  },
+  {
+    "name": "Seite: Formular zeigt beim nächsten Öffnen das alte Codefeld",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/StaticViews.tsx",
+        "suche": "          setRestoreState('idle')\n",
+        "ersetze": ""
+      }
+    ],
+    "tests": [
+      "npx tsx tools/geraet-code-seite.test.ts"
+    ]
+  },
+  {
+    "name": "Seite: neuer Code führt nicht zurück zur Adresse",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/newsletter-kaesten.tsx",
+        "suche": "zurueck={() => setRestoreState('idle')}",
+        "ersetze": "zurueck={() => undefined}"
+      }
+    ],
+    "tests": [
+      "npx tsx tools/geraet-code-seite.test.ts"
+    ]
   }
 ]

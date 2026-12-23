@@ -5,7 +5,7 @@
  *   GET  /confirm?token=…    — Bestätigung, ab hier ist das Abo aktiv
  *   GET  /unsubscribe?token=…— Abmeldung, löscht den Datensatz
  *   GET  /rhythmus?token=…    — Rhythmus aus der Mail umstellen
- *   GET  /health             — Status
+ *   POST /restore, /restore/code — Code per Mail anfordern und auf dem Gerät einlösen · GET /health — Status
  *   cron stündlich           — versendet um 07:00 Berliner Zeit Tages- bzw. Wochen-Digest
  *
  * Die Termine kommen aus denselben JSON-Dateien, die auch die Website lädt.

@@ -2,11 +2,13 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { ladeHandbelege, type DubCheck } from '../../pipeline/lib/dub-confirmed.ts'
+import { ladeYaml } from '../../pipeline/lib/lauf-speicher.ts'
 import { ladeKatalogBelegEintraege, type KatalogBelegEintrag } from '../../pipeline/lib/katalog-belege.ts'
 import { berlinToUtc, toIsoDate, todayIso, utcZeitInBerlin } from '../../shared/time.ts'
 import type { DiscAusgabe } from '../../shared/types.ts'
 import { ladeBestand, WURZEL, type Bestand } from './laden.ts'
 import type { AussageKurz } from './regeln-seite-rueckkehr.ts'
+import type { BelegZeile } from './regeln-seite-vollmeldung.ts'
 
 /** Die Folgenliste eines Titels (`public/data/folgen/<id>.json`), soweit die Staffel-Reiter sie lesen. */
 export interface FolgenListeKurz { f: [nr: number, titel: string, minuten?: number][]; de: [number, number][]; s?: [number, number, number?][]; sn?: Record<string, string>; c?: unknown }
@@ -19,6 +21,8 @@ export interface SeitenBestand extends Bestand {
   katalogBelege?: KatalogBelegEintrag[]
   /** Handbelege (`data/dub-confirmed.yaml`), für DD-53. */
   handbelege?: DubCheck[]
+  /** Dieselbe Datei Zeile für Zeile, unverschmolzen, für DD-59. */
+  belegZeilen?: BelegZeile[]
   /** Folgenliste eines Titels, `undefined` ohne Datei (Staffel-Reiter). */
   folgenListe?: (titelId: number) => FolgenListeKurz | undefined
   /** Disc-Ausgaben je Titel (`public/data/disc/*.json`), wie der Disc-Reiter sie lädt. */
@@ -52,6 +56,7 @@ export function ladeSeitenBestand(heute = todayIso()): SeitenBestand {
     jetzt: heute === todayIso() ? new Date() : undefined,
     katalogBelege: ladeKatalogBelegEintraege(resolve(WURZEL, 'data/katalog-release-von-hand.yaml')),
     handbelege: ladeHandbelege(),
+    belegZeilen: ladeYaml(readFileSync(resolve(WURZEL, 'data/dub-confirmed.yaml'), 'utf8')) as BelegZeile[],
     folgenListe: (id) => liesJson<FolgenListeKurz>(`folgen/${id}.json`),
     discAusgaben: ladeDiscAusgaben(),
     synonyme: liesJson('synonyme.json'),

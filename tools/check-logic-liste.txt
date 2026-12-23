@@ -1258,6 +1258,7 @@ tools/daten-detektiv-regeln-zeit.test.ts
 tools/daten-detektiv-regeln-verpasst.test.ts
 tools/daten-detektiv-regeln-faellig.test.ts
 tools/daten-detektiv-regeln-ungemessen.test.ts
+tools/daten-detektiv-regeln-vollmeldung.test.ts
 tools/daten-detektiv-seite-laden.test.ts
 tools/daten-detektiv-entschieden.test.ts
 pipeline/check-gesehen-bis-stapel.ts

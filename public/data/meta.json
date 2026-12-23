@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-23T04:24:10.745Z",
-  "titleCount": 2932,
+  "generatedAt": "2026-12-23T04:36:58.199Z",
+  "titleCount": 2933,
   "belegtCount": 2659,
-  "releaseCount": 1041,
-  "eventCount": 4637,
+  "releaseCount": 1044,
+  "eventCount": 4640,
   "genres": [
     "Action",
     "Adventure",
@@ -200,8 +200,8 @@
     "Rtl+",
     "Thalia",
     "TOGGO",
-    "bücher.de",
     "Rtl+ Max Amazon Channel",
+    "bücher.de",
     "YouTube",
     "Netflix",
     "Prosieben Fun Amazon Channel",
@@ -304,7 +304,7 @@
     2008,
     2001
   ],
-  "patchnotesStand": "2026-12-22",
+  "patchnotesStand": "2026-12-23",
   "attribution": [
     "Dub-Daten: MyDubList (https://mydublist.com) — CC BY 4.0",
     "Metadaten: AniList (https://anilist.co)",
@@ -314,13 +314,5 @@
     "Termine: aniSearch, Anime2You — siehe Quellenangabe je Eintrag",
     "Markenzeichen der Anbieter: simple-icons (https://simpleicons.org) — CC0, Wikimedia Commons (https://commons.wikimedia.org) — gemeinfrei, ADN-Wortmarke aus der französischen Wikipedia, maxdome-Zeichen nach „Maxdome Logo (2021)“ von videociety GmbH (CC BY-SA 4.0, zugeschnitten); die Marken gehören ihren Inhabern",
     "Welche Folgen auf Netflix eine deutsche Tonspur haben: Streaming Availability API (https://www.movieofthenight.com/about/api)"
-  ],
-  "quarantaene": [
-    {
-      "titleId": 120892,
-      "pruefung": "telekom-annahme",
-      "grund": "Deutsch-Antwort hängt allein an der Annahme",
-      "releases": []
-    }
   ]
 }

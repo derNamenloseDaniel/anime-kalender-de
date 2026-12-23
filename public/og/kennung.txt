@@ -202,7 +202,7 @@ auto-103631-primevideo 5f1981d234
 auto-10490-primevideo cf5d1634da
 auto-108553-joyn ec24c69722
 auto-109-disc 23f228b197
-auto-110547-disc 76670cb4ee
+auto-110547-disc 972afb9b15
 auto-112153-tv-toggo-plus da89aedc01
 auto-112300-primevideo 5c3f5373fd
 auto-112609-disc 7e081be463
@@ -217,7 +217,7 @@ auto-128207-primevideo 81149b4040
 auto-128400-primevideo 24ae42333b
 auto-128893-tv-prosieben-fun 9a1de9b39c
 auto-129188-primevideo ad1325b7e3
-auto-1313-disc 834392ccd7
+auto-1313-disc a0a9dee10f
 auto-13161-primevideo 92df14905d
 auto-132405-disc 16aaa0c148
 auto-133845-primevideo e944bb0f36
@@ -279,7 +279,7 @@ auto-196144-disc 9f2aa64255
 auto-196144-disneyplus 42d6d9597b
 auto-196144-primevideo cc6ff8b2ee
 auto-197619-netflix 342e1f75dd
-auto-198113-disc 1a62a79bc0
+auto-198113-disc f1aa0654c0
 auto-20462-primevideo ed6591cb27
 auto-20613-tv-prosieben-fun e260d4247e
 auto-20677-primevideo bfbebd4376
@@ -351,9 +351,9 @@ auto-a2y-176298-disc-2027-03-05 9bfb70db87
 auto-a2y-176301-disc-2027-03-05 b5b2f04608
 auto-a2y-178869-disc-2027-02-05 455425a86c
 auto-a2y-179054-disc-2026-12-04 117d8a0810
-auto-a2y-180746-disc-2027-01-29 17bef0a786
+auto-a2y-180746-disc-2027-01-29 2c3b9b4b97
 auto-a2y-186794-disc-2027-03-05 8402f2a334
-auto-a2y-198113-disc-2027-01-29 e4c9f82094
+auto-a2y-198113-disc-2027-01-29 d4bbc03e1c
 auto-a2y-20701-aniverse b024a8df6e
 auto-a2y-20802-tv-prosieben-maxx 5431f361f5
 auto-a2y-21500-tv-prosieben-maxx 6b42fbb2da
@@ -602,6 +602,7 @@ jujutsu-kaisen-2026-12-04 1ee68ae286
 jujutsu-kaisen-2027-05-07 bc5ada9a97
 jujutsu-kaisen-hidden-inventory-premature-death-blu-ray 0d66149da8
 junge-und-das-biest-ultimate-edition 5f2e04c0cb
+k-on-extrafolge-livemusik-klub-crunchyroll-de-2021-03-17 ec8aec0d25
 k-on-plaene-crunchyroll-de-2021-03-17 7d3319901e
 kabaneri-of-the-iron-fortress-crunchyroll-de-2019-11-01 64323c7677
 kaiju-no8-mission-recon-steelbook bd2792a701
@@ -634,6 +635,8 @@ loner-life-vol2 e4ebca9093
 lord-of-mysteries-crunchyroll-de-2025-08-01 63d5cda6d7
 lord-of-mysteries-crunchyroll-de-2026-09-10 b0ba88a55f
 lord-of-mysteries-s1-komplettbox 1714ca1f1a
+love-chunibyo-other-delusions-heart-throb-crunchyroll-de-2020-11-24 71727b199d
+love-chunibyo-other-delusions-heart-throb-offenbarung-des-wahren-auge-2020-11-24 6397b4ba2d
 love-hina-komplett-bundle 738552d652
 love-of-kill-crunchyroll-de-2022-01-13 7dccf95f7a
 lu-over-the-wall-crunchyroll-de-2021-04-14 8d9c643334
@@ -856,8 +859,8 @@ sailor-moon-s-2026-11-06 8c7b671d3a
 sailor-moon-s1-steelbook 96daf29f1b
 sailor-moon-sailor-stars-2027-01-15 cccfe9e9eb
 sailor-moon-super-s-2026-12-04 039384ba35
-sakamoto-days-teil-2-vol-3-2026-11-13 ec20138d46
-sakamoto-days-teil-2-vol-4-2026-12-18 2d19b1cc1e
+sakamoto-days-teil-2-vol-3-2026-11-13 08c84f103f
+sakamoto-days-teil-2-vol-4-2026-12-18 3691378eee
 sakamoto-days-vol1 2bcef03b3a
 sakamoto-days-vol2 023c91a44b
 sakugan-crunchyroll-de-2021-10-08 577423c971

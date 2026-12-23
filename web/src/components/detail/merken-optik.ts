@@ -22,3 +22,15 @@ export function merkenKnopfKlasse(mitFarbe: boolean): string {
 }
 
 export const merkenSymbolKlasse = (mitFarbe: boolean): string => (mitFarbe ? 'size-3.5' : 'size-4')
+
+/** Höhe des Menüs: zwei Einträge zu je `py-2` (16 px) und einer Zeile `text-t4` (18 px), dazu 2 px Rand. */
+export const MERKEN_MENUE_HOEHE = 70
+
+/**
+ * Wo das Menü steht: unter dem Knopf, über ihm, wenn darunter kein Platz ist. Unten im Handy-Fenster öffnete es sich sonst
+ * außerhalb des Bilds, und Rollen schließt es (23.12.2026, Issue 7883). Passt es weder noch, bleibt es am unteren Rand im Bild.
+ */
+export function merkenMenueLage(knopf: { top: number; bottom: number }, fensterHoehe: number): { top: number } | { bottom: number } {
+  if (knopf.bottom + 4 + MERKEN_MENUE_HOEHE <= fensterHoehe) return { top: knopf.bottom + 4 }
+  return knopf.top - 4 - MERKEN_MENUE_HOEHE >= 0 ? { bottom: fensterHoehe - knopf.top + 4 } : { bottom: 4 }
+}

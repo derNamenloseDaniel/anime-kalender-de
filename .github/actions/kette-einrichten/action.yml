@@ -48,7 +48,8 @@ runs:
 
     # Das Runner-Abbild bringt Chromiums Bibliotheken schon mit, apt ergänzt vor allem Schriften. Am 11.11.2026 war security.ubuntu.com
     # über eine Stunde nicht erreichbar und riss jede Kette ohne Codefehler; fehlt wirklich etwas, scheitert der Browser-Test selbst.
+    # Am 23.12.2026 lieferte der Spiegel nur tröpfchenweise (563 und 1000 s statt 20 s), der Job lief in seine Zeitgrenze: nach 150 s geht es ohne weiter. `sudo` vor `timeout`, sonst träfe das Ende apt nicht.
     - name: Chromium-Systempakete
       if: inputs.playwright == 'true'
       shell: bash
-      run: npx playwright install-deps chromium || echo "::warning::Chromium-Systempakete nicht installiert (apt-Störung); Browser-Tests laufen mit dem Runner-Abbild"
+      run: sudo env "PATH=$PATH" timeout -k 10 150 npx playwright install-deps chromium || echo "::warning::Chromium-Systempakete nicht installiert (apt gestört oder zu langsam); Browser-Tests laufen mit dem Runner-Abbild"

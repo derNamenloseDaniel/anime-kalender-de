@@ -1,12 +1,11 @@
 import type { Title } from '@shared/types.ts'
-import { titleStatus } from '@shared/logic.ts'
 import { anzeigeName } from '@shared/titles.ts'
 import type { Dataset } from '../lib/data.ts'
 import { kuerzungsHinweis } from '../lib/titel-bei-kuerzung.ts'
 import { emptyLists, type FilterLists } from '../lib/filters.ts'
 import { kartenPlattform } from '../lib/wege-filter.ts'
 import { useLang } from '../lib/i18n.tsx'
-import { ueberschriftSagtStatus, type RelevanzArt } from '../lib/db-relevanz.ts'
+import { statusDerKachel, ueberschriftSagtStatus, type RelevanzArt } from '../lib/db-relevanz.ts'
 import { istOhneBelegteSynchro } from '../lib/titel-sortierung.ts'
 import { teilenZiel } from '@shared/teilen.ts'
 import { HideEye } from './ui.tsx'
@@ -70,7 +69,7 @@ function kartenKlassen(keinDub: boolean, favorite: boolean): string {
 export function DbKarte({ main, members, data, today, grouped, favorites, hidden, onToggleFavorite, onToggleHidden, onOpenTitle, share, copiedSlug, gruppe, ab, titelId, staffel, ausgeschlossen, bildPlan }: DbKarteProps) {
   const { t } = useLang()
   const releases = members.flatMap((m) => data.releasesByTitle.get(m.id) ?? [])
-  const status = titleStatus(releases, today, main)
+  const status = statusDerKachel(members, data.releasesByTitle, today)
   const statusZeigen = !gruppe || !ueberschriftSagtStatus(gruppe, status)
   const favorite = members.some((m) => favorites.has(m.id))
   // Eine Reihe gilt als ausgeblendet, sobald eine ihrer Staffeln es ist —

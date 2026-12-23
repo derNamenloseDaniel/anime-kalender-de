@@ -24,6 +24,9 @@ auf überholten Tagen (Sakamoto Days Vol. 1 auf dem 28.08. statt dem 23.10.).
   Film hat keine Nummer. Der Termin muss wie sonst in der Kette stehen. Anlass: Sailor Moon Staffel 3–5
   standen auf den aniSearch-Tagen vor der Verschiebung (Anime2You 1045437), von Hand berichtigt.
   Geprüft von `check-disc-verschiebung-staffel.ts`.
+- **Durchgezählte Bände (22.12.2026):** „Sakamoto Days – Vol. 3“ trifft auch „Sakamoto Days: Teil 2 – Vol. 3“
+  (`teilKette`), solange keine Disc den Namen der Zeile selbst trägt und der Termin in der Kette steht. Nur
+  Teil/Part/Cour: Eine Staffel zählt ihre Bände wieder ab 1.
 - **Handdatei (03.12.2026):** Steht die Tabelle nicht in `data/proposals/anime2you.json` (Artikel 1052846) oder trägt
   die Zeile einen anderen Namen als unser Eintrag (1061001: „Afro Samurai (Komplettbox im limitierten Steelbook)“ gegen
   „Afro Samurai + Afro Samurai Resurrection“, daher blieb der Termin auf 05.03. statt 07.05.2027), steht die Zeile unter
@@ -35,9 +38,7 @@ auf überholten Tagen (Sakamoto Days Vol. 1 auf dem 28.08. statt dem 23.10.).
 - **Gemessen am 27.09.2026:** 61 Zeilen aus drei Artikeln, 22 treffen einen Termin, alle 22 mit
   unserem Datum in der Kette. Nicht getroffen: Titel, die wir nicht führen (Sailor Moon S2–5,
   Strike Witches Vol. 2–3 u. a.), und abweichende Namen — Takamine hieß bei uns „Please Put Them
-  On" (auf den deutschen Namen umgestellt), Afro Samurai von Hand nachgetragen. Offen bleiben die
-  aniSearch-Einträge „Sakamoto Days: Teil 2 – Vol. 4" (18.12., laut Tabelle 25.12.) und „Miss
-  Kobayashi’s Dragon Maid S" (06.11., laut Tabelle 04.12.) — `disc-anisearch.yaml` ist erzeugt,
-  eine Handänderung ginge verloren.
+  On" (auf den deutschen Namen umgestellt), Afro Samurai von Hand nachgetragen. Die damals
+  offenen Einträge („Sakamoto Days: Teil 2 – Vol. 4", „Miss Kobayashi’s Dragon Maid S") sind erledigt.
 - **Einzelmeldung mit Verschiebung** („nicht wie geplant am 2. Oktober, sondern erst am 20.
   November"): `terminDerMeldung` nimmt den späteren Tag. Vorher stand Gantz auf dem alten.

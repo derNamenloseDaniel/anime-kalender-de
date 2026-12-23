@@ -5,15 +5,15 @@
  * und tragen deren Namen — ein Name ist hier also eine Kennung, keine Ähnlichkeit. Übernommen
  * wird trotzdem nur, wenn unser Termin in der Kette der Verschiebungen steht; sonst kennt eine
  * andere Quelle etwas, das diese Tabelle nicht weiß. Heißt unser Eintrag anders als die Zeile
- * („Sailor Moon S" gegen „Sailor Moon – Staffel 3"), entscheidet die Staffelnummer
- * (`disc-verschiebungen-staffel.ts`). Hintergrund: docs/wissen/quellen.md,
+ * („Sailor Moon S" gegen „Sailor Moon – Staffel 3"), entscheidet die Staffelnummer, bei durchgezählten
+ * Bänden der Name ohne Teil (`disc-verschiebungen-staffel.ts`). Hintergrund: docs/wissen/quellen.md,
  * „Disc-Verschiebungen aus Anime2You".
  */
 import type { Quelle, Release, Title } from '../../shared/types.ts'
 import { addDays } from '../../shared/time.ts'
 import { istKalenderTag } from './kalender-tag.ts'
 import { quellenName } from './meldungen.ts'
-import { reihenIndex, staffelKette } from './disc-verschiebungen-staffel.ts'
+import { reihenIndex, staffelKette, teilKette } from './disc-verschiebungen-staffel.ts'
 import { buyUrlNachVerschiebung, type DiscIndex } from './disc-ean.ts'
 import { veroeffentlichungstage } from './disc-anisearch-datum.ts'
 
@@ -161,10 +161,11 @@ export function verschiebungenAnwenden(
 ): { name: string; von: string; nach: string }[] {
   const nachName = ketten(artikel)
   const reihen = reihenIndex(titel.values())
+  const discNamen = new Set(releases.filter((r) => r.releaseType === 'disc').map((r) => discSchluessel(r.name)))
   const geaendert: { name: string; von: string; nach: string }[] = []
   releases.forEach((r, i) => {
     const name = discSchluessel(r.name)
-    const kette = r.releaseType === 'disc' ? (nachName.get(name) ?? staffelKette(name, titel.get(r.titleId), nachName, reihen)) : undefined
+    const kette = r.releaseType === 'disc' ? (nachName.get(name) ?? staffelKette(name, titel.get(r.titleId), nachName, reihen) ?? teilKette(name, nachName, discNamen)) : undefined
     const von = r.schedule.firstEpisodeDate
     if (!kette || !von) return
     const nach = kette.at(-1)!.neu

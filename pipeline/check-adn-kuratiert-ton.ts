@@ -57,6 +57,26 @@ console.log('\nStaffel (die Kennung ist ein Franchise, 14.10.2026):')
   pruefe('Folge ohne Staffel: kein Schluss', lauf(termin(), [titel(1)], [show(1423, ['2026-10-08'], null)]).n === 0)
 }
 
+console.log('\nHandtermin ohne Staffel (Durarara!!, 23.12.2026):')
+{
+  const QUELLE = 'https://gw.api.animationdigitalnetwork.com/show/1423'
+  const benannt = (extra: Partial<Title>): Title => ({ id: 1, streams: [], ...extra }) as unknown as Title
+  const serie = (staffel = '1', name = 'DURARARA!!') => ({ ...show(1423, ['2026-10-08'], staffel), title: name, originalTitle: 'Durarara!!' }) as AdnShow
+  const ohne = (extra: Partial<Release> = {}) => termin({ slug: 'auto-1-adn', ...extra })
+  const de = lauf(ohne(), [benannt({ titleDe: 'Durarara!!' })], [serie()])
+  pruefe('Name gleich Serie, Staffel 1 hat vde am Starttag: Weg ohne Folgenbereich', de.n === 1 && de.karte.get(1)!.streams[0]!.dub === true && !de.karte.get(1)!.streams[0]!.dubRanges)
+  pruefe('englischer Name genügt', lauf(ohne(), [benannt({ titleEn: 'durarara' })], [serie()]).n === 1)
+  pruefe('Romaji-Name genügt, Originaltitel der Serie zählt', lauf(ohne(), [benannt({ titleRomaji: 'Durarara!!' })], [serie('1', 'x')]).n === 1)
+  pruefe('anderer Name (Folgestaffel): nichts', lauf(ohne(), [benannt({ titleDe: 'Durarara!! x2' })], [serie()]).n === 0)
+  pruefe('Name gleich, aber nur Staffel 2 hat vde am Starttag: nichts (Franchise-Sperre)', lauf(ohne(), [benannt({ titleDe: 'Durarara!!' })], [serie('2')]).n === 0)
+  const nurQuelle = ohne({ platformUrl: undefined, sources: ['https://www.anime2you.de/x/', QUELLE] })
+  pruefe('Kennung allein aus der Quelle /show/', lauf(nurQuelle, [benannt({ titleDe: 'Durarara!!' })], [serie()]).n === 1)
+  pruefe('Kennung allein aus der Quelle /video/show/', lauf(ohne({ platformUrl: undefined, sources: [QUELLE.replace('/show/', '/video/show/')] }), [benannt({ titleDe: 'Durarara!!' })], [serie()]).n === 1)
+  const widerspruch = ohne({ sources: [QUELLE.replace('1423', '9')] })
+  pruefe('Adresse und Quelle nennen verschiedene Serien: nichts', lauf(widerspruch, [benannt({ titleDe: 'Durarara!!' })], [serie()]).n === 0)
+  pruefe('fremde Adresse mit angehängter Quelle zählt nicht', lauf(ohne({ platformUrl: undefined, sources: [`https://x.de/?u=${QUELLE}`] }), [benannt({ titleDe: 'Durarara!!' })], [serie()]).n === 0)
+}
+
 console.log('\nVorhandener ADN-Weg bleibt:')
 {
   const vorhanden = titel(1, [{ platform: 'adn', url: 'https://x/', dub: false }])

@@ -1,13 +1,23 @@
 import { istKeineTitelseite } from './11-7-wege-aus-terminen.ts'
 import { type AdnData, type AdnShow } from '../lib/adn.ts'
+import { normSchluessel } from '../lib/util.ts'
 import { type Release, type Title } from '../../shared/types.ts'
 
 const SERIE_IN_ADRESSE = /\/de\/video\/(\d+)(?:[-/?#]|$)/
 
-/** Die ADN-Serienkennung aus der Adresse eines kuratierten Termins (`…/de/video/1423-eighty-six`). */
+const SERIE_IN_QUELLE = /^https:\/\/gw\.api\.animationdigitalnetwork\.com\/(?:video\/)?show\/(\d+)$/
+
+/** Die ADN-Serienkennung aus Adresse (`…/de/video/1423-eighty-six`) oder Quelle (`…/show/1423`) eines kuratierten Termins; nennen sie verschiedene, gilt keine. */
 function serienKennung(release: Release): number | undefined {
-  const treffer = SERIE_IN_ADRESSE.exec(release.platformUrl ?? '')
-  return treffer ? Number(treffer[1]) : undefined
+  const treffer = [SERIE_IN_ADRESSE.exec(release.platformUrl ?? ''), ...(release.sources ?? []).map((u) => SERIE_IN_QUELLE.exec(u))]
+  const kennungen = new Set(treffer.flatMap((t) => (t ? [Number(t[1])] : [])))
+  return kennungen.size === 1 ? [...kennungen][0] : undefined
+}
+
+/** Nennt der Termin keine Staffel, ist die erste gemeint, wenn der Titel heißt wie die Serie (Folgestaffeln heißen anders). */
+function ersteStaffelBeiGleichemNamen(titel: Title, show: AdnShow): string | undefined {
+  const serie = new Set([show.title, show.originalTitle].flatMap((n) => (n ? [normSchluessel(n)] : [])))
+  return [titel.titleDe, titel.titleEn, titel.titleRomaji].some((n) => n && serie.has(normSchluessel(n))) ? '1' : undefined
 }
 
 /** Die ADN-Staffel des Termins: `?s=N` in der Adresse, sonst `-sN-` im Slug (`adn-1423-s1-20261008-116589`); fehlt beides, gibt es keinen Schluss. */
@@ -33,8 +43,8 @@ export function belegeTonKuratierterAdnTermine(releases: Release[], titles: Map<
     const tag = release.schedule.firstEpisodeDate
     if (release.platform !== 'adn' || !titel || kennung === undefined || tag > heute) continue
     if (titel.streams.some((s) => s.platform === 'adn')) continue
-    const staffel = staffelDesTermins(release)
     const show = shows.find((s) => s.showId === kennung)
+    const staffel = staffelDesTermins(release) ?? (show && ersteStaffelBeiGleichemNamen(titel, show))
     if (!staffel || !show?.episodes.some((e) => e.date === tag && e.season === staffel)) continue
     const url = release.platformUrl && !istKeineTitelseite(release.platformUrl) ? release.platformUrl : show.url
     titel.streams.push({ platform: 'adn', url, dub: true })

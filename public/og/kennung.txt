@@ -241,7 +241,7 @@ auto-156092-disc 6a71741f96
 auto-158871-tv-super-rtl 3d5f74ea12
 auto-158871-tv-toggo-plus 3d5f74ea12
 auto-158927-disc 91d069ceee
-auto-1638-primevideo 3490c9968a
+auto-1638-primevideo 88721adff8
 auto-164-disc 462705ef6b
 auto-16498-primevideo 9c0d32090f
 auto-165159-rtlplus-staffel-3 0104334ca5
@@ -378,7 +378,7 @@ bass-x-machina-netflix 49885bcbb9
 battle-game-in-5-seconds-crunchyroll-de-2021-07-13 58f15b6348
 beelzebub-netflix 6afc8af439
 berserk-1997-part1-primevideo 78e83640d9
-berserk-1997-part2-primevideo 4f77a8b4e9
+berserk-1997-part2-primevideo a678ef114a
 beyblade-x-s2-teil-2-disneyplus d623a7b95e
 black-butler-emerald-witch-arc-crunchyroll-de-2025-04-26 934c8ff2e2
 black-butler-emerald-witch-vol1 72022c5175
@@ -430,7 +430,7 @@ code-geass-lelouch-of-the-rebellion-r2-2026-09-18 0b33fd409d
 code-geass-lelouch-of-the-rebellion-r2-crunchyroll-de-2023-09-19 c76ffa7804
 concrete-revolutio-primevideo 051ac2a9b5
 coppelion-crunchyroll-de-2022-09-22 97e160ffb4
-cr-G24H1N334 7b559777dd
+cr-G24H1N334 9418c1e7ea
 cr-G24H1NWKE d63b2ec745
 cr-G4PH0WX5J 23a12aa6a7
 cr-G6793XKZY 38b9987c75
@@ -452,7 +452,7 @@ cr-GT00371866 4c456d7076
 cr-GT00371869 8e0a69345b
 cr-GT00371893 33743e4200
 cr-GT00378078 910b291c17
-cr-GT00383994 6d13b02024
+cr-GT00383994 e995a5b193
 cr-GT00383999 84b8087dea
 cr-GT00384004 80ea4b2bcd
 cr-GT00384006 7680df266a
@@ -796,7 +796,7 @@ nukitashi-vol1 5e45d4f0a3
 nyaight-of-the-living-cat-crunchyroll-de-2025-07-27 a22a3268c0
 one-piece-film-red-crunchyroll-de-2023-09-01 03026a4cae
 one-piece-s4-s8-disneyplus 90b705f97f
-one-piece-whole-cake-island-prosieben-maxx 6455fe4870
+one-piece-whole-cake-island-prosieben-maxx b80273cc72
 one-punch-man-s1-disneyplus f5a50519a8
 one-punch-man-s2-disneyplus f2ea3a8fa4
 oshi-no-ko-s3-vol1 d34ec20ab5

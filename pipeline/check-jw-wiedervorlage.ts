@@ -97,7 +97,7 @@ pruefe('Cartoon-Ausschluss trifft nur die Kennungen der Cartoons', [...imGemisch
 /* Verdrahtung im Abruf: main bildet die Schlange unbedingt aus den Titeln und dem Bestand. */
 const abruf = readFileSync('pipeline/fetch-justwatch-audio.ts', 'utf8')
 const aufruf = unbedingteAufrufe(abruf, 'main').filter((a) => a.name === 'warteschlange')
-pruefe('main ruft warteschlange({ titles, bestand, … }) unbedingt auf', aufruf.length === 1 && aufruf[0]!.args[0] === '{ titles, bestand, tmdb, grenze, heute: todayIso(), frisch: frischeAusTermine(), listenVorrang: listen.vorrang, cartoonIds: new Set(cartoons.map((t) => t.id)), hand }', aufruf)
+pruefe('main ruft warteschlange({ titles, bestand, … }) unbedingt auf', aufruf.length === 1 && aufruf[0]!.args[0] === '{ titles, bestand, tmdb, grenze, heute: todayIso(), frisch: frischeAusTermine(), faellig, listenVorrang: listen.vorrang, cartoonIds: new Set(cartoons.map((t) => t.id)), hand }', aufruf)
 
 /*
   `offen` (die Schlange) wird in main und in `frageOffene` nur gelesen: `offen.length`, `offen.slice(0, limit)` und die Übergabe als erstes

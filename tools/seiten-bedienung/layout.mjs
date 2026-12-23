@@ -70,7 +70,8 @@ export async function pruefeLayout(seite, beruehrung) {
   for (const t of await seite.evaluate(ueberstandImBrowser)) funde.push({ art: 'Überstand', text: t })
   for (const t of await seite.evaluate(verdecktImBrowser)) funde.push({ art: 'verdeckt', text: t })
   if (beruehrung) {
-    for (const f of await seite.evaluate(tippzieleImRahmen, MIN_TIPPZIEL)) if (!ausgenommen(f)) funde.push({ art: 'Tippziel', text: `${f.schluessel} nur ${f.w}×${f.h} px` })
+    await seite.evaluate(() => { window.__akMitKlasse = true })
+    for (const f of await seite.evaluate(tippzieleImRahmen, MIN_TIPPZIEL)) if (!ausgenommen(f)) funde.push({ art: 'Tippziel', text: `${f.schluessel} nur ${f.w}×${f.h} px`, gruppe: f.klasse })
     await seite.evaluate(() => scrollTo(0, 0))
   }
   return funde

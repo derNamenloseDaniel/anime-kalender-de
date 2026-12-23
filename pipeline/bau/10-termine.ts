@@ -7,7 +7,10 @@ import { schreibeStreamingVorher } from '../../shared/streaming-vorher.ts'
 import { ladeKatalogBelegEintraege, katalogBeobachtungen, schreibeKatalogReleaseVonHand } from '../lib/katalog-belege.ts'
 import { loeseFolgenzahlAnnahmen, loeseStarttagVermutungen, vermutungenMitBeleg } from '../../shared/vermutung-beleg.ts'
 import { schreibeCoursHinweise } from '../lib/cours.ts'
-import { log, warn } from '../lib/util.ts'
+import { bestaetigeFaellige, widerlegeDurchZweiteQuelle } from '../lib/faellig-bestaetigung.ts'
+import { ladeHandbelege } from '../lib/dub-confirmed.ts'
+import { befundeJeStaffel } from './faellig-befunde.ts'
+import { log, readJson, warn } from '../lib/util.ts'
 import { pruefeErgebnis } from '../lib/pruefung.ts'
 import { brichAbBeiWiderspruch } from '../lib/bau-widerspruch.ts'
 import { schreibePremiereMitMeldung } from '../lib/premiere.ts'
@@ -117,6 +120,11 @@ export function rolleTermineAus({ releases, titles, jpStart }: {
     warn(`Hinweis an „${r.slug}“ entfällt: Die deutsche Folge ist schon erschienen, der Ankündigungs-Hinweis gilt nicht mehr (data/ bereinigen).`)
     delete r.hinweis
   }
+  const befunde = befundeJeStaffel(releases, readJson('data/justwatch-audio.json', {}), titles)
+  const jetztBelegt = bestaetigeFaellige(releases, befunde, todayIso(), ladeHandbelege())
+  if (jetztBelegt.length) log(`${jetztBelegt.length} Termin(e) durch eine zweite Quelle (JustWatch oder Handbeleg) bestätigt: ${jetztBelegt.join(', ')}`)
+  const jetztWiderlegt = widerlegeDurchZweiteQuelle(releases, befunde, todayIso())
+  if (jetztWiderlegt.length) log(`${jetztWiderlegt.length} Neuzugang/-zugänge durch die zweite Quelle widerlegt: ${jetztWiderlegt.join(', ')}`)
   const joynAusTv = leiteJoynAusTv(releases)
   if (joynAusTv.length) log(`${joynAusTv.length} Joyn-Termin(e) aus dem belegten TV-Sendeplan abgeleitet: ${joynAusTv.join(', ')}`)
   const folgenzahlBelegt = loeseFolgenzahlAnnahmen(releases)

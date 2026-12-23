@@ -72,6 +72,13 @@ if (modus === 'halte') {
   // Wiederverwendete PID: lebt, gehört aber einem anderen Programm → verwaist. Fehlendes Feld `exe` = alte Prüfung (nur PID).
   const meinName = basename(process.execPath).toLowerCase()
   assert.equal(lebt(process.pid, meinName), true, 'echter Name des eigenen Prozesses stimmt')
+  // Thread-Name und Programm weichen ab (Node 24: „MainThread“): hier gestellt durch ein `sleep`, das sich als `node` vorstellt
+  if (process.platform === 'linux') {
+    const fremd = spawn('sleep', ['30'], { argv0: '/usr/bin/node', stdio: 'ignore', timeout: 30_000 })
+    await new Promise((fertig) => fremd.once('spawn', fertig))
+    assert.equal(lebt(fremd.pid, 'node'), true, 'Linux: es zählt das gestartete Programm, nicht der Thread-Name')
+    fremd.kill()
+  }
   assert.equal(lebt(process.pid, 'explorer.exe'), false, 'echter Namensabgleich: PID gehört einem anderen Programm')
   assert.equal(lebt(process.pid), true, 'ältere Sperre ohne exe: nur PID zählt')
   assert.equal(lebt(process.pid, 'x.exe', () => null), true, 'Name nicht ermittelbar: im Zweifel lebt der Halter')

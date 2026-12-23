@@ -1,0 +1,10 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [] },
+  { "name": "graph: Nennung einer Testdatei zählt wieder", "aenderungen": [{ "datei": "tools/abhaengigkeits-graph.mjs", "suche": "!TESTDATEI.test(z) && ", "ersetze": "" }], "tests": ["node tools/abhaengigkeits-graph.test.mjs"] },
+  { "name": "graph: Repo-Pfad ungefiltert", "aenderungen": [{ "datei": "tools/abhaengigkeits-graph.mjs", "suche": "of code.matchAll(REPO_PFAD)) genannt(ziel)", "ersetze": "of code.matchAll(REPO_PFAD)) if (gibtEs(ziel)) nimm(ziel)" }], "tests": ["node tools/abhaengigkeits-graph.test.mjs"] },
+  { "name": "graph: Nachbarname ungefiltert", "aenderungen": [{ "datei": "tools/abhaengigkeits-graph.mjs", "suche": "genannt(posix.join(ordner, m[1]))", "ersetze": "nimm(posix.join(ordner, m[1]))" }], "tests": ["node tools/abhaengigkeits-graph.test.mjs"] },
+  { "name": "graph: Filter trifft auch Importe", "aenderungen": [{ "datei": "tools/abhaengigkeits-graph.mjs", "suche": "if (m[1] === undefined) nimm(", "ersetze": "if (m[1] === undefined && !TESTDATEI.test(m[2])) nimm(" }], "tests": ["node tools/abhaengigkeits-graph.test.mjs"] },
+  { "name": "beispielpfad: wieder als Text", "aenderungen": [{ "datei": "tools/check-patchnotes-pflicht.mjs", "suche": "[['web', 'src', 'App.tsx'].join('/')]", "ersetze": "['web/src/App.tsx']" }], "tests": ["node tools/abhaengigkeits-graph.test.mjs"] },
+  { "name": "sperre: Linux liest wieder ps", "aenderungen": [{ "datei": "tools/einzel-sperre.mjs", "suche": "process.platform === 'linux'", "ersetze": "process.platform === 'nie'" }], "tests": ["node tools/einzel-sperre.test.mjs"] },
+  { "name": "sperre: zweites Argument statt Programm", "aenderungen": [{ "datei": "tools/einzel-sperre.mjs", "suche": "split('\\0')[0]", "ersetze": "split('\\0')[1]" }], "tests": ["node tools/einzel-sperre.test.mjs"] }
+]

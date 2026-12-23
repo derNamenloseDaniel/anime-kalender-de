@@ -6,13 +6,14 @@ import { staffelDesTitels } from './widerlegung-staffel.ts'
  * **JustWatch führt eine Folgestaffel unter dem Eintrag der Serie, nicht unter einem eigenen** (Goblin Slayer II 129188: `data/justwatch-audio.json`
  * kennt nur 101165, die Angebote stehen in `staffeln[nr=2]`). Dieser Titel bekommt hier einen Eintrag aus der Staffel des Verwandten seiner Reihe,
  * dessen `nr` die Staffelnummer des Titels (`staffelDesTitels`) **und** dessen `folgen` seine Folgenzahl trägt. Nur die Folgenzahl allein
- * (31 statt 23 Titel, 11.11.2026) legte falsche Wege an (Shingeki 3 → JW 2:12, Dr. Stone NEW WORLD → JW 2:11). Titel mit eigenem Eintrag bleiben unberührt;
+ * (31 statt 23 Titel, 11.11.2026) legte falsche Wege an (Shingeki 3 → JW 2:12, Dr. Stone NEW WORLD → JW 2:11). Titel mit eigenem Eintrag bleiben unberührt (ein „ohne Treffer“ ist keiner);
  * passen zwei verschiedene Serien-Einträge, wird keiner genommen.
  */
 export function mitFolgestaffelEintraegen(jw: Record<string, JwEintrag>, titles: ReadonlyMap<number, Title>): Record<string, JwEintrag> {
   const neu: Record<string, JwEintrag> = {}
   for (const t of titles.values()) {
-    if (jw[String(t.id)] || t.franchiseId === undefined || !t.episodes) continue
+    /* Ein „ohne Treffer“ des eigenen Schlüssels zählt nicht: JustWatch führt die Staffel unter der Serie, nicht unter dem Namen des Titels (The Irregular, Visitor Arc). */
+    if (hatEigenen(jw, String(t.id)) || t.franchiseId === undefined || !t.episodes) continue
     const nummer = staffelDesTitels(t, titles.values())
     if (!nummer) continue
     const treffer = [...titles.values()]
@@ -25,9 +26,12 @@ export function mitFolgestaffelEintraegen(jw: Record<string, JwEintrag>, titles:
   return { ...jw, ...neu }
 }
 
-/** Kennungen, die `mitFolgestaffelEintraegen` neu angelegt hat (nicht schon in `basis` standen). */
+/** Trägt der Titel einen eigenen Eintrag mit Angeboten? Ein „ohne Treffer“ ist keiner. */
+const hatEigenen = (jw: Record<string, JwEintrag>, id: string): boolean => Boolean(jw[id]) && !jw[id]!.ohneTreffer
+
+/** Kennungen, die `mitFolgestaffelEintraegen` neu angelegt hat (nicht schon mit eigenem Eintrag in `basis` standen). */
 export function neueFolgestaffelIds(basis: Record<string, JwEintrag>, mit: Record<string, JwEintrag>): string[] {
-  return Object.keys(mit).filter((id) => !(id in basis))
+  return Object.keys(mit).filter((id) => !hatEigenen(basis, id) && !mit[id]!.ohneTreffer)
 }
 
 /** Anzahl Bezugswege je Titel, vor der Runde, die sie anlegen könnte. */

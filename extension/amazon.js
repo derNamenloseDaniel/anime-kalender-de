@@ -4198,7 +4198,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
       if (a[0] === listenId) return -1
       if (b[0] === listenId) return 1
       const d = Number(fertig(a[0])) - Number(fertig(b[0]))
-      return d || a[1].titel.localeCompare(b[1].titel, 'de')
+      return d || (b[1].faellig ?? '').localeCompare(a[1].faellig ?? '') || a[1].titel.localeCompare(b[1].titel, 'de')
     })
   }
 

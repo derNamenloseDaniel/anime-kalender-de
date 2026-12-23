@@ -25,6 +25,9 @@ concurrency:
 jobs:
   detektiv:
     name: Seiten-Detektiv
+    # Nach „Seite bedienen“, damit dessen Funde ins selbe Issue kommen; auch wenn der Job scheiterte.
+    needs: bedienung
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -39,9 +42,49 @@ jobs:
         shell: bash
         run: npx tsx tools/seiten-detektiv.ts --aus "$RUNNER_TEMP/seiten-detektiv.json" | tee -a "$GITHUB_STEP_SUMMARY"
 
+      # `pattern` statt `name`: Fehlt die Datei, scheitert der Schritt nicht, das Issue sagt „nicht geprüft“.
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: seiten-bedienung
+          merge-multiple: true
+          path: ${{ runner.temp }}
+
       - name: Sammel-Issue abgleichen
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           LAUF_ADRESSE: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: node tools/seiten-detektiv-melden.mjs issue "$RUNNER_TEMP/seiten-detektiv.json" | tee -a "$GITHUB_STEP_SUMMARY"
+        run: node tools/seiten-detektiv-melden.mjs issue "$RUNNER_TEMP/seiten-detektiv.json" "$RUNNER_TEMP/seiten-bedienung.json" | tee -a "$GITHUB_STEP_SUMMARY"
+
+  # **Die Seite bedienen** (Issue 7883): eigener Job, damit ein Absturz hier die Rechnung oben nicht mitreißt. Funde (Exit 1) machen den Lauf nicht rot und stehen in der
+  # Zusammenfassung und im Sammel-Issue (gebündelt, mit „neu seit dem letzten Lauf“); rot wird er nur, wenn nichts geprüft werden konnte (Exit 2) oder das Werkzeug abstürzt.
+  bedienung:
+    name: Seite bedienen
+    # Liest nur; das Issue schreibt der Job „detektiv“.
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: ./.github/actions/kette-einrichten
+        with:
+          playwright: 'true'
+
+      - name: Seite bauen
+        run: npx vite build
+
+      - name: Bedienen
+        shell: bash
+        run: |
+          code=0
+          node tools/seiten-bedienung.mjs --json "$RUNNER_TEMP/seiten-bedienung.json" | tee -a "$GITHUB_STEP_SUMMARY" || code=$?
+          if [ "$code" -gt 1 ]; then exit "$code"; fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seiten-bedienung
+          path: ${{ runner.temp }}/seiten-bedienung.json

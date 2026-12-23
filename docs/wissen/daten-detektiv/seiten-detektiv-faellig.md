@@ -1,0 +1,8 @@
+## DD-52: fällige Termine mit „≈“ oder „offen“ (23.12.2026)
+
+Anlass: Am 21.12. standen drei Titel zwei Tage später noch als „≈ Neu bei Prime Video“ im Kalender (Issue 7911).
+
+- **Regel** (`tools/daten-detektiv/regeln-seite-faellig.ts`): Termin seit mehr als 24 Stunden fällig, `estimated` oder `sprache`, ohne TV und ohne Ausgebliebene. Je Fund Titel, Anbieter, Tage überfällig, was fehlt; jüngste zuerst. Stand 23.12.: 122 von 3578 (Datensatz vom Bau davor).
+- **Kennzahl:** Das Sammel-Issue führt die Zahl je Tag (30 Tage, Kommentar `dd52-verlauf` im Issue-Text).
+- **Zweite Quelle** (`pipeline/lib/faellig-bestaetigung.ts`, Nachtrag zu Issue 7911): Eine Anime2You-Meldung allein belegt den Anbieter nicht (The Irregular Staffel 2: zweimal bei Aniverse gemeldet, auf der Prime-Seite nicht geführt). „≈“ fällt erst mit JustWatch (deutscher Ton, selber Anbieter und Kanal, selbe Staffel) oder einem Handbeleg, geprüft am Starttag oder danach.
+- **Prime: JustWatch genügt nicht** (23.12.2026): DRAMAtical Murder stand nach Anime2You und JustWatch (Aniverse- und Crunchyroll-Kanal, je `de`) auf Deutsch, die Prime-Seite nennt bei allen 12 Folgen nur 日本語. „≈“ fällt bei Prime erst, wenn genau die Seite aus JustWatch (gleiche gti) am Starttag oder danach mit Deutsch gemessen ist. Auf den Aniverse-Seiten im Bestand widersprechen sich Seite und JustWatch selten (rund 280 gleich, 11 verschieden); die Messung ist trotzdem Pflicht, weil Anime2You und JustWatch hier gemeinsam falsch lagen. Am Datensatz vom 23.12. bleiben dadurch sechs Titel „≈“ (60, 10490, 14175, 20677, 20701, 133845), Cross Ange (20806) ist an der Seite belegt.

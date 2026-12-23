@@ -53,7 +53,7 @@ jobs:
 
       # apt-Störung (security.ubuntu.com, 11.11.2026) darf die Messung nicht reißen; fehlt danach eine Bibliothek, scheitert sichtbar erst der Browserstart (nicht gemessen).
       - name: Systembibliotheken für Chromium
-        run: npx playwright install-deps chromium || echo "::warning::Chromium-Systempakete nicht installiert (apt-Störung)"
+        run: sudo env "PATH=$PATH" timeout -k 10 150 npx playwright install-deps chromium || echo "::warning::Chromium-Systempakete nicht installiert (apt gestört oder zu langsam)"
 
       - name: Messen (nur messen, ohne Urteil)
         run: npm run check:ladezeiten -- --bauen --nur-messen --ausgabe ergebnis/ladezeiten.json

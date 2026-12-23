@@ -133,6 +133,7 @@ pipeline/check-ansicht-scroll.ts
 pipeline/check-antwort-film-naht.ts
 pipeline/check-antwort-jetzt.ts
 pipeline/check-antwort-vorstart.ts
+pipeline/check-antwort-wiederholung.ts
 pipeline/check-auf-deutsch-vorstart.ts
 pipeline/check-ausbleiben-messen.ts
 pipeline/check-ausgeblieben-text.ts
@@ -1259,3 +1260,4 @@ pipeline/check-widerspruch-marken.ts
 pipeline/check-cr-fremde-serie.ts
 tools/geraet-code-seite.test.ts
 pipeline/check-cr-folge-staffel.ts
+pipeline/check-merken-menue-lage.ts

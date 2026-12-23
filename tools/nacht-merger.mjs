@@ -17,6 +17,7 @@
  * Zeit je PR (N-149, 12.12.2026, Lauf 48868666275 mit 0 Merges in 15 min): jeder PR bekommt eine Zeile `ZEIT #n: lesen …, nachrechnen …, status …, anker …, bau …, merge …`
  * (`nacht-merger-zeit.mjs`); billig gelesen wird zuerst, absehbar langsame Bereite (Kopf hinter der zug-Spitze) kommen nach allen anderen an die teuren Tore, ein Abruffehler
  * oder eine Überschreitung von `PR_LIMIT_MS` überspringt nur den einen PR, und ein dauerhaftes „unklar“ der Ankerprüfung wird nicht nach 20 s wiederholt.
+ * Auf zug laufen vor dem Merge die Prüfungen, die am PR und an seit der Merge-Basis geänderten zug-Dateien hängen (`zug-tests.mjs`, 22.12.2026); rot sperrt.
  * Exit 0 sonst, 1 wenn ein Merge scheiterte, 2 bei Aufruffehlern.
  */
 import { pathToFileURL } from 'node:url'
@@ -25,6 +26,7 @@ import { EXIT_HINTER_ZUG } from './pr-nachrechnen-zug.mjs'
 import { abrufZeile, auswahl, ereignisAus } from './nacht-merger-ereignis.mjs'
 import { konfliktAlarm, konfliktLabelAufraeumen } from './nacht-merger-konflikt.mjs'
 import { MERGER_LABEL, NACHPRUEFUNG_LABEL, brauchtNachpruefung, fahrtWartetGrund, freigabeVerworfen, kandidat, ketteFehltUrteil, nachzugGrund, nurDirty, reihenfolge, unterwegs, vorabGrund } from './nacht-merger-wahl.mjs'
+import { zugTestsFall } from './nacht-merger-zugtests.mjs'
 import { PR_LIMIT_MS, messe, neueZeiten, summeOhneKaltstart, zeitZeile } from './nacht-merger-zeit.mjs'
 import { FAHRT_ZWEIG } from './zug.mjs'
 import { pruefLaufAmKopf, pruefLaufText } from './pruefer-laeuft.mjs'
@@ -171,8 +173,8 @@ function kaltstartBuchen(welt, zeiten, pr) {
 }
 
 /**
- * Die Tore zwischen Kopfprüfung und Merge: nachrechnen, Mergestatus (mit Nachzug), Ankerprüfung gegen Basis+PR, Bestandsbau (mit Warten; danach
- * Mergestatus erneut). Rückgabe null (alle offen), `{ erledigt: true }` (Nachzug) oder `{ grund, unentschieden }` (Abweisung).
+ * Die Tore zwischen Kopfprüfung und Merge: nachrechnen, Mergestatus (mit Nachzug), Ankerprüfung gegen Basis+PR, auf zug die Prüfungen am gemergten Stand
+ * (`zugTestsFall`), Bestandsbau (mit Warten; danach Mergestatus erneut). Rückgabe null (alle offen), `{ erledigt: true }` (Nachzug) oder `{ grund, unentschieden }` (Abweisung).
  */
 function toreVorMerge(welt, pr, z) {
   const zeiten = zeitenVon(z, pr.nummer)
@@ -191,6 +193,9 @@ function toreVorMerge(welt, pr, z) {
   const anker = messe(welt, zeiten, 'anker', () => ankerTor(welt, pr))
   if (anker !== null) return anker
   if (summeOhneKaltstart(zeiten) > PR_LIMIT_MS) return { grund: `Zeitgrenze je PR (${PR_LIMIT_MS / 1000} s) überschritten, nur dieser PR kommt im nächsten Lauf dran`, unentschieden: true }
+  // Nach der Zeitgrenze und mit eigener Frist: die Prüfungen auf zug + PR dürfen länger dauern als alle Tore davor zusammen
+  const zusammen = aufZug(pr) ? messe(welt, zeiten, 'zugtests', () => zugTestsFall(welt, pr, z)) : null
+  if (zusammen !== null) return zusammen
   // N-369: Der Bestandsbau baut main und schreibt nur nach main; ein Merge nach zug löst keinen Bau aus, der Bau-Riegel gilt nur für Basis main
   const bau = aufZug(pr) ? { gewartet: false } : messe(welt, zeiten, 'bau', () => bauBlockiert(welt, z))
   if (bau.blockiert) {
@@ -632,7 +637,7 @@ function ungeprueftMelden(welt, z, erste) {
 /**
  * Ein Lauf. `welt` bringt alle Seiteneffekte mit (im Test eine Attrappe):
  *   offene() -> PRs der Liste; details(pr) -> pr + { kopf, stufe, pfade, checks, kommentare }; kopfVon(n);
- *   nachrechnen(n) -> { exit, text }; bauCommittet(); bestandRot(); merge(pr); zeile(text);
+ *   nachrechnen(n) -> { exit, text }; zugTests(pr) -> Urteil von `zug-tests.mjs`; bauCommittet(); bestandRot(); merge(pr); zeile(text);
  *   vorgaenger(pr) -> [Köpfe]; unionNachziehen(pr, trocken) -> Ergebnis von `unionNachzug` (`nacht-merger-union.mjs`);
  *   kommentiere(n, text), markiere(n, label), labelEntfernen(n, label) (Konflikt-Alarm, `nacht-merger-konflikt.mjs`).
  * `ereignis` (`ereignisAus` in `nacht-merger-ereignis.mjs`): mit Ereignis nur der PR des auslösenden Laufs (Basis zug), ohne passenden PR kein Scan;

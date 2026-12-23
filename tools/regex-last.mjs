@@ -142,14 +142,28 @@ export function pruefeMuster(muster, flags, stufen = [STUFE1, STUFE2], { messfun
 /** Schlüssel eines Bestandseintrags. */
 const schluessel = (datei, muster) => `${datei}\u0000${muster}`
 
+/** Text der Datei; null, wenn sie zwischen Auflisten und Lesen verschwunden ist (paralleler Lauf, im Diff gelöscht). Andere Fehler bleiben laut. */
+function liesOderNull(pfad) {
+  try {
+    return readFileSync(pfad, 'utf8')
+  } catch (e) {
+    if (e.code !== 'ENOENT') throw e
+    console.warn(`regex-last: ${pfad} ist verschwunden, übersprungen`)
+    return null
+  }
+}
+
 /** Prüft die Dateien; `texte` (datei → Inhalt) für Tests, sonst von der Platte. Liefert Überschreiter, neue Überschreiter und veraltete Bestandseinträge. */
 export function pruefeDateien(dateien, { bekannt = [], texte = null, basis = wurzel, stufen, messfunktion } = {}) {
   const funde = []
   const zaehler = { ausreisser: 0 }
   let gesehen = 0
   const mustergeprueft = new Map()
+  const geprueftDateien = new Set()
   for (const d of dateien) {
-    const text = texte ? texte[d] : readFileSync(join(basis, d), 'utf8')
+    const text = texte ? texte[d] : liesOderNull(join(basis, d))
+    if (text === null) continue
+    geprueftDateien.add(d)
     for (const f of regexFunde(text, d)) {
       gesehen++
       const k = `${f.muster}\u0000${f.flags}`
@@ -161,7 +175,6 @@ export function pruefeDateien(dateien, { bekannt = [], texte = null, basis = wur
   const bekanntSchluessel = new Map(bekannt.map((b) => [schluessel(b.datei, b.muster), b]))
   const neu = funde.filter((f) => !bekanntSchluessel.has(schluessel(f.datei, f.muster)))
   const genutzt = new Set(funde.map((f) => schluessel(f.datei, f.muster)))
-  const geprueftDateien = new Set(dateien)
   const veraltet = bekannt.filter((b) => geprueftDateien.has(b.datei) && !genutzt.has(schluessel(b.datei, b.muster)))
   return { gesehen, funde, neu, veraltet, ausreisser: zaehler.ausreisser }
 }

@@ -29,9 +29,14 @@
  *
  * Ohne `--alle` werden nur Verweise gesucht, die heute keine brauchbare Kennung
  * haben. `--trocken` schreibt nichts.
+ *
+ * Ein Treffer, der den Namen eines **anderen** unserer Titel trägt, wird abgelehnt und
+ * gemeldet (`cr-fremde-serie.ts`, 23.12.2026: „Steins;Gate“ bekam „Steins;Gate 0“).
+ * Einträge mit `vonHand` sind berichtigt und bleiben, auch mit `--alle`.
  */
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { todayIso } from '../shared/time.ts'
+import { fremderTitel, namensverzeichnis } from '../pipeline/lib/cr-fremde-serie.ts'
 
 const ZIEL = 'data/crunchyroll-de-kennungen.json'
 const UA =
@@ -120,6 +125,34 @@ async function suche(kopf, frage) {
   }
 }
 
+/**
+ * Wählt je Titel den besten Treffer. Serien mit dem Namen eines anderen unserer Titel (`fremderTitel`) scheiden aus und stehen in `abgelehnt`.
+ * Der Adressteil zählt als Name unseres Titels: `/higurashi-when-they-cry-gou` meint wirklich die Serie „GOU“.
+ * Verglichen wird mit allen Titeln, auch denen ohne deutsche Fassung („The Fire Hunter“ an „Hunter × Hunter“).
+ */
+function trefferWahl(titel) {
+  const ohne = 'public/data/ohne-synchro.json'
+  const verzeichnis = namensverzeichnis([...titel, ...(existsSync(ohne) ? JSON.parse(readFileSync(ohne, 'utf8')) : [])])
+  const abgelehnt = []
+  const waehle = (o, treffer) => {
+    const unser = { ...o.namen, synonyme: [o.url.split(/[?#]/)[0].split('/').filter(Boolean).at(-1)] }
+    const bewertet = treffer
+      .map((x) => ({ ...x, punkte: bewerte(o.titel, x.titel) }))
+      .sort((a, b) => b.punkte - a.punkte)
+    return bewertet.find((x) => {
+      const fremd = x.punkte < 1 ? undefined : fremderTitel(x.titel, unser, verzeichnis)
+      if (fremd) abgelehnt.push(`„${o.titel}“ (${o.id}): „${x.titel}“ ist unser Titel ${fremd.id}`)
+      return !fremd
+    })
+  }
+  return { waehle, abgelehnt }
+}
+
+function meldeAbgelehnte(abgelehnt) {
+  console.log(`${abgelehnt.length} Treffer abgelehnt: die Serie trägt den Namen eines anderen unserer Titel.`)
+  for (const zeile of abgelehnt) console.log(`  ✗ ${zeile}`)
+}
+
 async function main() {
   const roh = JSON.parse(readFileSync('public/data/titles.json', 'utf8'))
   const titel = Array.isArray(roh) ? roh : (roh.titles ?? Object.values(roh))
@@ -137,7 +170,8 @@ async function main() {
       const brauchbar = Boolean(b?.seriesId && (b.staffeln ?? []).length)
       if (!ALLE && brauchbar) continue
       if (bestand.kennungen[t.id] && !ALLE) continue
-      offen.push({ id: t.id, titel: t.titleDe ?? t.titleEn ?? t.titleRomaji ?? `#${t.id}`, url: s.url })
+      if (bestand.kennungen[t.id]?.vonHand) continue
+      offen.push({ id: t.id, namen: t, titel: t.titleDe ?? t.titleEn ?? t.titleRomaji ?? `#${t.id}`, url: s.url })
     }
   }
   const arbeit = LIMIT > 0 ? offen.slice(0, LIMIT) : offen
@@ -152,6 +186,7 @@ async function main() {
   let gefunden = 0
   let mitDeutsch = 0
   let ohne = 0
+  const { waehle, abgelehnt } = trefferWahl(titel)
   for (const [i, o] of arbeit.entries()) {
     const { treffer, fehler } = await suche(kopf, o.titel)
     await warte(350)
@@ -159,10 +194,7 @@ async function main() {
       console.log(`  ✗ HTTP ${fehler} bei „${o.titel}"`)
       continue
     }
-    const bewertet = treffer
-      .map((x) => ({ ...x, punkte: bewerte(o.titel, x.titel) }))
-      .sort((a, b) => b.punkte - a.punkte)
-    const beste = bewertet[0]
+    const beste = waehle(o, treffer)
     /*
       Ein schwacher Treffer ist schlimmer als keiner: Er bindet unseren Titel an
       eine fremde Serie, und der Folgen-Lauf urteilt danach über die falsche.
@@ -191,6 +223,7 @@ async function main() {
 
   console.log(`\n${gefunden} Kennungen gefunden, davon ${mitDeutsch} mit de-DE.`)
   console.log(`${ohne} ohne ausreichend guten Treffer — die bleiben offen.`)
+  meldeAbgelehnte(abgelehnt)
   if (TROCKEN) return console.log('(trocken — nichts geschrieben)')
   bestand.gesuchtAm = new Date().toISOString()
   bestand.hinweis =

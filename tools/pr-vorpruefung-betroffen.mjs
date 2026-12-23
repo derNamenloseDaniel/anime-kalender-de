@@ -4,6 +4,7 @@
  *
  *   node tools/pr-vorpruefung-betroffen.mjs <Basis-Ref> <Sekunden>
  *
+ * Ein fester Wächter, der selbst abstürzt (technischer Fehler, kein Fund), ist immer rot, auch wenn er auf der Basis ebenso abstürzt.
  * Auswahl: (1) feste Wächter je Pfad (`WAECHTER`), (2) Tests, die der Diff ändert, (3) Tests, die eine geänderte Datei beim Namen nennen (Regel K2f), seltene Namen zuerst.
  * Nicht dabei: Nacht-Prüfungen (tools/pruefung-ort.json), Bestandsprüfungen (brauchen den Bau) und Tests über HOECHSTENS_S laut tools/pruef-dauern.json.
  * Ein roter Test läuft einmal gegen die Basis: ist er auch dort rot, gibt es nur einen Hinweis (16 Urteile kamen aus einem roten zug, nicht aus dem PR).
@@ -30,7 +31,15 @@ export const AUS = 'VORPRUEFUNG_TESTS'
 /** Eingaben von pr-einreichen.sh: gelten der Vorprüfung, nie den Tests (mit PR_BASIS=zug war extension-version.test falsch rot, 22.12.2026). */
 const EINGABEN = ['PR_BASIS', 'PR_TEXT', 'PR_ZIEL']
 
-/** Feste Wächter: laufen, sobald eine Datei des Diffs auf `wenn` passt (gemessen 22.12.2026: je unter 4 s); `basisAls` nennt die Umgebungsvariable, in der nur dieser Wächter die Basis bekommt. */
+const WEB_CODE = /^web\/src\/.*\.tsx?$/
+const STUMM_CODE = /^(?:pipeline|tools|worker|shared)\/.*\.(?:[cm]?js|ts|tsx)$/
+
+/**
+ * Feste Wächter: laufen, sobald eine Datei des Diffs auf `wenn` passt (gemessen 23.12.2026: je unter 6 s).
+ * `basisAls`: Umgebungsvariable, in der nur dieser Wächter die Basis bekommt. `nur`: die passenden Dateien des Diffs werden angehängt
+ * (`ohneLeer`: ohne solche Datei kein Lauf). `liste`: bei Rot nennt ein Lauf mit `--liste` die Fundstellen in Dateien des Diffs.
+ * `ganz`: Meldung mit den letzten Zeilen statt nur den Fehlerzeilen. `tun`: was zu tun ist.
+ */
 export const WAECHTER = [
   { skript: 'tools/md-groesse.mjs', args: ['--pruefen'], wenn: /\.md$/ },
   { skript: 'tools/wissen-zeilen.mjs', args: [], wenn: /./ },
@@ -39,6 +48,11 @@ export const WAECHTER = [
   { skript: 'tools/bestand-marken.test.mjs', args: [], wenn: /^(?:tools\/check-bestand-liste\.txt|tools\/bestand-ohne-marke\.json|pipeline\/check-.*-bestand\.ts)$/ },
   { skript: 'tools/mutantenname-zeile.test.mjs', args: [], wenn: /^tools\/mutationen\// },
   { skript: 'pipeline/check-patchnotes-titel.ts', args: [], basisAls: 'PATCHNOTES_BASIS', wenn: /^data\/patchnotes\/[^/]+\.yaml$/ },
+  { skript: 'tools/check-logic-vollstaendig.mjs', args: [], wenn: /^(?:pipeline|tools)\/(?:check-[^/]+\.(?:ts|mjs)|[^/]+\.test\.(?:mjs|ts))$|^tools\/check-(?:logic|bestand)-liste[^/]*\.txt$|^package\.json$/, tun: 'Neue Prüfdatei in tools/check-logic-liste.txt eintragen (oder mit Grund in tools/check-logic-liste-ausnahmen.txt).' },
+  { skript: 'pipeline/check-beleg-href.ts', args: [], wenn: /^web\/src\/.*\.tsx?$|^pipeline\/(?:check-beleg-href|lib\/href-scan)\.ts$/, tun: 'Ziel über belegLink/istLink führen oder den href mit Grund in ERLAUBT (pipeline/check-beleg-href.ts) eintragen.' },
+  { skript: 'node_modules/eslint/bin/eslint.js', args: [], nur: WEB_CODE, ohneLeer: true, ganz: true, wenn: WEB_CODE, tun: 'eslint-Fehler in der genannten Datei beheben (eslint.config.js).' },
+  { skript: 'tools/stumme-pfade.mjs', args: ['--dateien'], nur: STUMM_CODE, liste: true, wenn: /^(?:pipeline|tools|worker|shared)\/.*\.(?:[cm]?js|ts|tsx)$|^\.github\/(?:workflows|actions)\/|^tools\/stumme-pfade-grenzen\.json$/, tun: 'Im neuen catch loggen oder werfen; neues „|| true“ mit „# stumm: <Grund>“.' },
+  { skript: 'tools/shared-ungetestet.mjs', args: [], liste: true, wenn: /^(?:shared|pipeline\/lib)\/|\.test\.[^/]+$|^pipeline\/check-[^/]+\.(?:ts|mjs)$|^tools\/shared-ungetestet-grenzen\.json$/, tun: 'Für die neue exportierte Funktion einen Test schreiben, der sie beim Namen nennt.' },
 ]
 
 /** Steht `name` im Text als ganzer Dateiname (davor kein Namenszeichen: `x.ts` steht nicht in `abc-x.ts`)? */
@@ -49,7 +63,10 @@ export function nenntDatei(text, name) {
 
 /** Auswahl in Startreihenfolge: `{ auftraege: [{ skript, args }], zuLang: [skript] }`. `tests` = Map Pfad → Quelltext, `dauer(pfad)` in Sekunden. */
 export function waehle({ dateien, tests, dauer, gibtEs = () => true }) {
-  const fest = WAECHTER.filter((w) => dateien.some((d) => w.wenn.test(d)) && gibtEs(w.skript)).map(({ wenn, ...auftrag }) => auftrag)
+  const fest = WAECHTER.filter((w) => dateien.some((d) => w.wenn.test(d)) && gibtEs(w.skript)).flatMap(({ wenn, nur, ...auftrag }) => {
+    const anhang = nur ? dateien.filter((d) => nur.test(d) && gibtEs(d)) : []
+    return auftrag.ohneLeer && !anhang.length ? [] : [{ ...auftrag, fest: true, ...(nur && { anhang }) }]
+  })
   const schon = new Set(fest.map((w) => w.skript))
   const rang = new Map() // Test → kleinste Zahl von Tests, die dieselbe geänderte Datei nennen (0 = selbst geändert)
   for (const d of dateien) if (tests.has(d)) rang.set(d, 0)
@@ -91,13 +108,31 @@ export function fehlerZeilen(zeilen) {
   return (fehler.length ? fehler : zeilen).slice(-8)
 }
 
-/** Startet einen Auftrag in `ordner`; `offen`, wenn die Zeit nicht reichte oder das Netz fehlte. */
-async function starte({ skript, args, basisAls }, ordner, basisSha, umgebung, restS) {
+/** Abgestürzt statt geurteilt: Node endet dann mit seiner Versionszeile; Exit 2 heißt bei eslint „Lauf oder Konfiguration kaputt“. */
+export const istTechnisch = (status, zeilen) => status === 2 || zeilen.some((z) => /^Node\.js v\d+/.test(z))
+
+/** Zeilen der Fundstellenliste, die eine Datei des Diffs nennen. */
+export const fundstellen = (zeilen, dateien) => zeilen.filter((z) => z.split(/[\s:]+/).some((wort) => dateien.includes(wort))).slice(0, 8)
+
+/** Startet einen Auftrag in `ordner`; `offen`, wenn die Zeit nicht reichte oder das Netz fehlte. `diff` = Dateien des PR (für die Fundstellen). */
+async function starte(auftrag, ordner, basisSha, umgebung, restS, diff = []) {
+  const { skript, args, basisAls, fest, anhang, ohneLeer, liste, ganz } = auftrag
+  // In der Basis fehlen neue Dateien; ohne eine einzige wäre der Aufruf ein anderer (eslint ohne Datei liest alles)
+  const da = (anhang ?? []).filter((d) => existsSync(join(ordner, d)))
+  if (ohneLeer && !da.length) return { ...auftrag, rot: false, offen: false, ende: [] }
   const env = basisAls ? { ...umgebung, [basisAls]: basisSha } : umgebung
   const tsx = /\.tsx?$/.test(skript) ? [createRequire(join(ordner, 'package.json')).resolve('tsx/cli')] : []
-  const e = await starteMitWiederholung({ befehl: process.execPath, args: [...tsx, skript, ...args], cwd: ordner, env }, restS)
+  const lauf = async (mehr, anzahl) => {
+    const e = await starteMitWiederholung({ befehl: process.execPath, args: [...tsx, skript, ...args, ...da, ...mehr], cwd: ordner, env }, restS)
+    return { e, zeilen: letzteZeilen(e.teile, anzahl) }
+  }
+  const { e, zeilen } = await lauf([], 400)
   const offen = e.status === NETZ_EXIT || (e.status !== 0 && (e.sekunden ?? 0) >= restS)
-  return { skript, args, rot: e.status !== 0 && !offen, offen, ende: fehlerZeilen(letzteZeilen(e.teile, 400)) }
+  const rot = e.status !== 0 && !offen
+  const technisch = Boolean(fest) && rot && istTechnisch(e.status, zeilen)
+  let ende = ganz || technisch ? zeilen.filter((z) => z.trim()).slice(-8) : fehlerZeilen(zeilen)
+  if (rot && !technisch && liste) ende = [...ende, ...fundstellen((await lauf(['--liste'], 100_000)).zeilen, diff).map((z) => `Fundstelle: ${z}`)]
+  return { ...auftrag, rot, offen, technisch, ende }
 }
 
 /** Fährt die Aufträge bis `bis` (ms, `performance.now()`), höchstens `n` zugleich. Ergebnis in Startreihenfolge; nicht gestartete sind `offen`. `jetzt` ist die Uhr (austauschbar für Tests). */
@@ -130,7 +165,8 @@ async function rotAufBasis(rote, wurzel, basisSha, env, bis) {
   if (!rote.length || bis - performance.now() < 15_000) return new Set() // Klon und Auschecken brauchen rund 8 s (gemessen 22.12.2026)
   const ordner = basisKlon(wurzel, basisSha)
   try {
-    const da = rote.filter((r) => existsSync(join(ordner, r.skript)))
+    // Ein abgestürzter Wächter hat nicht geurteilt: „auf der Basis auch rot“ entschuldigt ihn nicht
+    const da = rote.filter((r) => !r.technisch && existsSync(join(ordner, r.skript))).map((r) => ({ ...r, liste: false }))
     const e = await fahre(da, { bis, n: 1, lauf: (a, s) => starte(a, ordner, basisSha, env, s) })
     return new Set(e.filter((x) => x.rot).map((x) => x.skript))
   } finally {
@@ -139,7 +175,13 @@ async function rotAufBasis(rote, wurzel, basisSha, env, bis) {
   }
 }
 
-const befehl = (r) => `${r.skript.endsWith('.ts') ? 'npx tsx' : 'node'} ${[r.skript, ...r.args].join(' ')}`
+const befehl = (r) => `${r.skript.endsWith('.ts') ? 'npx tsx' : 'node'} ${[r.skript, ...r.args, ...(r.anhang ?? [])].join(' ')}`
+
+function meldung(e) {
+  const kopf = e.technisch ? 'Wächter nicht gelaufen (technischer Fehler, kein Urteil; reparieren oder melden)' : 'Betroffene Prüfung rot'
+  const zeilen = [...e.ende, ...(e.tun && !e.technisch ? [`Tun: ${e.tun}`] : [])]
+  return `${kopf}: ${befehl(e)}\n${zeilen.map((z) => `    ${z}`).join('\n')}`
+}
 
 /** Befunde und Hinweise als Text: `{ rot: string[], gelb: string[] }`. */
 export function bericht(ergebnisse, basisRot, zuLang) {
@@ -148,7 +190,7 @@ export function bericht(ergebnisse, basisRot, zuLang) {
   const offen = [...ergebnisse.filter((e) => e.offen).map((e) => e.skript), ...zuLang]
   const gelb = rote.filter((e) => basisRot.has(e.skript)).map((e) => `${e.skript} ist rot, auf der Basis aber auch (nicht von diesem PR); in den PR-Text schreiben, sonst fragt der Prüfer nach.`)
   if (offen.length) gelb.push(`${offen.length} betroffene Prüfungen liefen nicht (Zeit, Länge oder Netz), sie laufen in der Kette: ${offen.slice(0, 6).join(', ')}${offen.length > 6 ? ', …' : ''}`)
-  return { rot: eigene.map((e) => `Betroffene Prüfung rot: ${befehl(e)}\n${e.ende.map((z) => `    ${z}`).join('\n')}`), gelb }
+  return { rot: eigene.map(meldung), gelb }
 }
 
 async function main() {
@@ -163,7 +205,7 @@ async function main() {
   const env = temp.umgebung({ ...sperreUmgebung(), [AUS]: 'aus' })
   for (const name of EINGABEN) delete env[name]
   const n = process.env.CLAUDE_CODE_REMOTE === 'true' || process.env.CI === 'true' ? 4 : 1
-  const ergebnisse = await fahre(auftraege, { bis, n, lauf: (a, s) => starte(a, wurzel, basisSha, env, s) })
+  const ergebnisse = await fahre(auftraege, { bis, n, lauf: (a, s) => starte(a, wurzel, basisSha, env, s, dateien) })
   const basisRot = await rotAufBasis(ergebnisse.filter((e) => e.rot), wurzel, basisSha, env, bis)
   const { rot, gelb } = bericht(ergebnisse, basisRot, zuLang)
   for (const g of gelb) console.log(g)

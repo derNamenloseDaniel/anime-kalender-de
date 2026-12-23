@@ -9,11 +9,12 @@
  *
  *   node tools/stumme-pfade.mjs                  prüfen (Exit 1 bei Überschreitung)
  *   node tools/stumme-pfade.mjs --liste          Fundstellen
+ *   node tools/stumme-pfade.mjs --dateien a b    nur diese Code-Dateien lesen (Vorprüfung vor dem Push; Workflows immer)
  *   node tools/stumme-pfade.mjs --festschreiben  gesunkene Werte übernehmen (erhöht nie; nur der Bestandsbau)
  *   --wurzel <ordner> --grenzen <datei> --konfig <datei> --git <ordner>   andere Wurzel, Grenzen, ESLint-Konfig, Git-Repo (Test)
  */
 import { spawnSync } from 'node:child_process'
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, relative, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { ratscheExit, wirksamOderNull } from './ratsche-main.mjs'
@@ -33,10 +34,23 @@ function existiert(wurzel, ordner) {
   }
 }
 
-/** Fundstellen im Code je Datei: `{ 'pfad': ['zeile regel', …] }`. Ein Parsefehler bricht den Lauf ab, er zählt nicht als 0. */
-export function codeFunde(wurzel, konfig = join(REPO, 'eslint.stumm.config.js')) {
+const CODE_ORDNER = ['pipeline', 'tools', 'worker', 'shared']
+
+/** Werte hinter `--dateien` bis zum nächsten Schalter; ohne den Schalter null (= der ganze Bestand). */
+export function dateienVon(argv) {
+  const i = argv.indexOf('--dateien')
+  if (i < 0) return null
+  const rest = argv.slice(i + 1)
+  const ende = rest.findIndex((a) => a.startsWith('--'))
+  return ende < 0 ? rest : rest.slice(0, ende)
+}
+
+/** Fundstellen im Code je Datei: `{ 'pfad': ['zeile regel', …] }`. Ein Parsefehler bricht den Lauf ab, er zählt nicht als 0. `dateien` = nur diese. */
+export function codeFunde(wurzel, konfig = join(REPO, 'eslint.stumm.config.js'), dateien = null) {
   const eslint = join(REPO, 'node_modules/eslint/bin/eslint.js')
-  const ordner = ['pipeline', 'tools', 'worker', 'shared'].filter((o) => existiert(wurzel, o))
+  const ordner = dateien
+    ? dateien.filter((d) => existsSync(join(wurzel, d)))
+    : CODE_ORDNER.filter((o) => existiert(wurzel, o))
   if (!ordner.length) return {}
   const lauf = spawnSync(process.execPath, [eslint, '-c', konfig, '-f', 'json', ...ordner], {
     cwd: wurzel,
@@ -159,7 +173,12 @@ function angehobeneGrenzen(erlaubt) {
 function main() {
   const wurzel = argument('--wurzel', REPO)
   const grenzDatei = argument('--grenzen', join(REPO, 'tools/stumme-pfade-grenzen.json'))
-  const funde = { code: codeFunde(wurzel, argument('--konfig', undefined)), workflows: workflowFunde(wurzel) }
+  const dateien = dateienVon(process.argv)
+  if (dateien && process.argv.includes('--festschreiben')) {
+    console.error('✖ --festschreiben braucht den ganzen Bestand, nicht --dateien.')
+    return 1
+  }
+  const funde = { code: codeFunde(wurzel, argument('--konfig', undefined), dateien), workflows: workflowFunde(wurzel) }
   const ist = { code: zahlen(funde.code), workflows: zahlen(funde.workflows) }
 
   if (process.argv.includes('--liste')) {

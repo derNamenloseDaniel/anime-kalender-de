@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { gunzipSync } from 'node:zlib'
-import type { Title } from '../../shared/types.ts'
+import type { Release, Title } from '../../shared/types.ts'
 import { ausreisserAusArchiv, videoIdAusAdresse } from '../lib/adn-ausreisser.ts'
 import { beurteileAdnVerweis, ladeAdnArchiv } from '../lib/adn-sprachen.ts'
 import { loadDubChecks } from '../lib/dub-confirmed.ts'
@@ -9,7 +9,10 @@ import { kanalAdressenOhneBeleg } from '../lib/kanal-titel.ts'
 import { kanalWissen } from '../lib/kanal-wissen.ts'
 import { log, readJson, ROOT, warn } from '../lib/util.ts'
 import { leseZugeordnet } from '../lib/prime-meldung-riegel.ts'
-import { handQuelle, katalogQuelle, kennzeichneBelege, meldungQuelle, rohStaffelDeutschAm, videoQuelle, type CrRohserie } from './beleg-art.ts'
+import { netflixOriginalMitSynchro } from '../lib/deutsch-belegt.ts'
+import { ladeRoh } from '../lib/anbieter-roh-datei.ts'
+import { anderswoQuelle, handQuelle, katalogQuelle, kennzeichneBelege, meldungQuelle, netflixMessungQuelle, rohStaffelDeutschAm, videoQuelle, type CrRohserie } from './beleg-art.ts'
+import { urteilJaJeWeg } from './urteil-schliesst-luecken.ts'
 
 /** Der Abruftag, an dem die gespeicherte Rohantwort zur Crunchyroll-Serie eine deutsche Staffel führt; ohne lesbare Datei keiner. */
 function rohSerieDeutschAm(seriesId: string): string | undefined {
@@ -31,8 +34,10 @@ function adnFuehrtDeutsch(): (url: string) => boolean {
 }
 
 /** Liest die Quelldateien und schreibt `dubBeleg` an die Wege (`beleg-art.ts`); läuft im Bau vor der Auslieferung, wenn `dub` feststeht. */
-export function kennzeichneBelegeAusDateien(titel: Title[], motnTon: ReadonlySet<string>): number {
+export function kennzeichneBelegeAusDateien(titel: Title[], motnTon: ReadonlySet<string>, releases: readonly Release[]): number {
   const checks = loadDubChecks()
+  const jeTitel = new Map(titel.map((t) => [t.id, t]))
+  const netflixEigen = new Set(releases.filter((r) => jeTitel.has(r.titleId) && netflixOriginalMitSynchro(r, jeTitel.get(r.titleId)!)).map((r) => r.titleId))
   const kanal = kanalAdressenOhneBeleg(kanalWissen(checks))
   const n = kennzeichneBelege(titel, {
     hand: handQuelle(checks),
@@ -41,6 +46,9 @@ export function kennzeichneBelegeAusDateien(titel: Title[], motnTon: ReadonlySet
     adn: adnFuehrtDeutsch(),
     meldung: meldungQuelle(leseZugeordnet(), (titleId, kern) => kanal.has(`${titleId}|${kern}`)),
     motnTon,
+    netflixGemessen: netflixMessungQuelle(readJson('data/urteile.json', {}), ladeRoh().netflix ?? {}),
+    netflixEigen,
+    anderswo: anderswoQuelle(checks, urteilJaJeWeg()),
   })
   const belegt = titel.reduce((z, t) => z + (t.streams ?? []).filter((s) => s.dub === true && !s.dubAbgeleitet).length, 0)
   log(`Belegart am Weg: ${n} von ${belegt} belegten Wegen tragen mindestens einen Beleg (dubBeleg), der Rest bleibt beim Kernsatz`)

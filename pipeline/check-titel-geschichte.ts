@@ -88,6 +88,7 @@ pruefe('neu bei anderem Anbieter: nicht „erstmals“, nicht „wieder“', nac
 pruefe('Art-Marke sagt nicht mehr „Neu“', artLabel(nach(neu)) === 'Wieder auf Deutsch' && artLabel(neu) === 'Neu auf Deutsch')
 pruefe('neu zählt nach dem Tag des Eintrags', nach({ ...neu, datum: '2030-01-01' }, geschichten, 7, '2023-01-01').frueher === undefined)
 pruefe('„auch bei“ bleibt „auch bei“', nach({ ...neu, weiterer: true }).frueher === undefined)
+pruefe('„auch bei“ mit Jahren: Jahre weg, kein „wieder“', nach({ ...neu, weiterer: true, jahre: 9 }).jahre === undefined && nach({ ...neu, weiterer: true, jahre: 9 }).frueher === undefined)
 pruefe('sagtErstmals: Jahre, Disc-Dauer, erstes neu', sagtErstmals(meldung({ jahre: 5 })) && sagtErstmals(meldung({ discSeitText: 'x' })) && sagtErstmals(neu))
 pruefe('sagtErstmals: Ankündigung ohne Jahre und „auch bei“ nicht', !sagtErstmals(meldung({})) && !sagtErstmals({ ...neu, weiterer: true }) && !sagtErstmals({ ...neu, frueher: 'gleich' }))
 const vorher = [eintrag(meldung({ jahre: 12 }))]
@@ -101,6 +102,8 @@ const zeile = (am: string, quelle: string): Zeile => ({ am, teilId: 7, m: { art:
 const posten = mitGeschichte([zeile('2027-01-01', 'https://x.de/neu'), zeile('2026-12-21', 'https://www.anime2you.de/news/2/'), zeile('2024-01-01', 'https://x.de/alt'), zeile('2020-01-01', 'https://x.de/uralt')], liste)
 pruefe('Meldung und Geschichte nach Tag, gleiche Quelle einmal', posten.map((p) => p.eintrag?.art ?? p.am).join() === '2027-01-01,rueckkehr,messung,2024-01-01,disc,lief,2020-01-01')
 pruefe('gleiche Adresse im Beleg zählt auch', mitGeschichte([{ ...zeile('2026-12-21', ''), m: { art: 'folgen', belege: [{ url: URL_A, name: 'a' }] } }], liste).length === liste.length)
+const allein = mitGeschichte([zeile('2026-12-22', 'https://x.de/n')], liste.filter((g) => g.art === 'messung'))
+pruefe('die Messung steht am Platz des widerlegten Tags, auch ohne ihn', allein[0]!.meldung?.am === '2026-12-22' && allein[1]!.eintrag?.art === 'messung')
 
 const data = { releaseBySlug: new Map(), releases: [], titleById: new Map() } as unknown as Dataset
 const erst = { id: 7, deErstausgabe: { von: '2023-05-19', synchro: true, publisher: 'Verlag X' } } as never
@@ -110,6 +113,7 @@ const saetze = ['Laut anime2you.de zurück bei Prime Video, auf Deutsch', 'Prime
 pruefe('alle vier stehen offen, in Reihenfolge', saetze.every((s, i) => voll.indexOf(s) > (i ? voll.indexOf(saetze[i - 1]!) : 0)))
 pruefe('Marken je Art', ['Rückkehr', 'Nachgeprüft', 'Disc', 'Start'].every((m) => voll.includes(`>${m}</span>`)))
 pruefe('Erstausgabe nicht doppelt', !voll.includes('Verlag X'))
+pruefe('Erstausgabe auch bei kurzer Geschichte nicht doppelt', !html(liste.filter((g) => g.art === 'disc')).includes('Verlag X'))
 pruefe('ohne Disc in der Geschichte bleibt die Erstausgabe', html(liste.filter((g) => g.art !== 'disc')).includes('Verlag X'))
 const abgang: GeschichteEintrag = { art: 'abgang', am: '2026-09-20', platform: 'netflix', beleg: { url: URL_A, name: 'anime2you.de' } }
 pruefe('Abgang mit Tag', html([abgang]).includes('Nicht mehr bei Netflix'))

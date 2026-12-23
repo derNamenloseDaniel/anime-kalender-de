@@ -60,6 +60,44 @@ pruefe('Teilmenge ist keine Kopie', titelMitKopierterAnbieterliste({ n: nb, x: b
 pruefe('gleicherName: false und gleiche Liste ist Kopie', titelMitKopierterAnbieterliste({ n: nb, x: befund(false) }, tmdb('Netflix', 'maxdome Store')).has('x'))
 pruefe('gleicherName: true ist Zuordnungsfrage, keine Kopie', titelMitKopierterAnbieterliste({ n: nb, x: befund(true) }, tmdb('Netflix', 'maxdome Store')).size === 0)
 
+/*
+ * 22.12.2026: JustWatch nennt dem Nachbarn zusätzlich „Freenet meinVOD“, TMDB führt beide Filme unverändert gleich. Zwei Paare (99470/120892,
+ * 900001/900002), je drei Einträge unter der Nachbar-Kennung mit dem gleichen in der Mitte.
+ */
+const zuwachs = [...angebote, { anbieter: 'Freenet meinVOD', art: 'RENT' }]
+const netz = [{ anbieter: 'Netflix', art: 'FLATRATE' }]
+const paare: Record<string, JwBefundKopf> = {
+  '900010': { jwId: 'tm474818', angebote: netz },
+  '99470': { jwId: 'tm474818', angebote: zuwachs },
+  '900011': { jwId: 'tm474818', angebote: netz },
+  '120892': jw['120892']!,
+  '900001': { jwId: 'tm900001', angebote: netz },
+  '900002': { ohneTreffer: true, namenTreffer: { jwId: 'tm900001', gleicherName: false } },
+}
+const offers = (...namen: string[]) => ({ offers: liste(...namen) })
+const paarTmdb = {
+  '900010': offers('Netflix'),
+  '99470': { offers: gemeinsam },
+  '900011': offers('Netflix'),
+  '120892': { offers: gemeinsam },
+  '900001': offers('Netflix', 'Apple TV Store'),
+  '900002': offers('Apple TV Store', 'Netflix'),
+}
+const kopienVon = (j: Record<string, JwBefundKopf>, t: Record<string, { offers?: { name: string }[] }>) =>
+  [...titelMitKopierterAnbieterliste(j, t)].sort().join(',')
+pruefe('JustWatch-Zuwachs beim Nachbarn: TMDB-Listen entscheiden', kopienVon(paare, paarTmdb) === '120892,900002', kopienVon(paare, paarTmdb))
+const verschieden = { ...paarTmdb, '99470': offers('Amazon Prime Video'), '900001': offers('Netflix') }
+pruefe('Weder TMDB- noch JustWatch-Liste gleich: keine Kopie', kopienVon(paare, verschieden) === '', kopienVon(paare, verschieden))
+const fremd = { ...verschieden, '900020': { offers: gemeinsam } }
+const paareFremd: Record<string, JwBefundKopf> = { ...paare, '900020': { jwId: 'tm900020', angebote: netz } }
+pruefe('Gleiche Liste eines Nicht-Nachbarn zählt nicht', kopienVon(paareFremd, fremd) === '', kopienVon(paareFremd, fremd))
+
+/* Nur JustWatch belegt die Kopie (keine TMDB-Liste beim Nachbarn); seine Kauf-Duplikate zählen dabei nicht. */
+const nurJw = { ...verschieden, '99470': offers(), '900001': offers() }
+const paareJw = { ...paare, '99470': jw['99470']!, '900001': { jwId: 'tm900001', angebote: [...netz, { anbieter: 'Buecher', art: 'BUY' }] } }
+const nurJwTmdb = { ...nurJw, '900002': offers('Netflix') }
+pruefe('JustWatch-Liste ohne Kauf-Duplikate genügt', kopienVon(paareJw, nurJwTmdb) === '120892,900002', kopienVon(paareJw, nurJwTmdb))
+
 /* Echter Bestand: nach dem Verwerfen bleibt keine Kopie; ein Fund davor ist nur eine Warnung. */
 const echtJw = JSON.parse(readFileSync('data/justwatch-audio.json', 'utf8')) as Record<string, JwBefundKopf>
 const echt = JSON.parse(readFileSync('data/tmdb-titles.json', 'utf8')) as Record<string, TmdbTitelEintrag>

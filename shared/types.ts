@@ -159,7 +159,7 @@ export interface Schedule {
   zahlHinweis?: string // „2 Cours laut …, 10.11.2026“, nur bei `episodeCountSource: 'cours'`; steht ebenso an jedem Termin
 }
 
-export interface StreamLink {
+export interface StreamLink extends Meldungsstand {
   platform: PlatformId
   url: string
   /** Die Amazon-Seite (`/dp/<ASIN>`), wenn `url` auf JustWatchs gti-Adresse umgestellt ist (17.09.2026). An ihr hängen Handbelege und Prüfliste. */
@@ -523,14 +523,14 @@ export interface Title {
    */
   angebotSeit?: { platform: PlatformId; date: string }
 }
-
+import type { Meldungsstand, MeldungsstandRelease } from './meldungsstand-typ.ts'
 export type { Quelle } from './quelle-typ.ts'
 export type { Meldung } from './meldung-typ.ts'
 export type { WatchLink } from './watchlink-typ.ts'
 export type { VermerkAusgeblieben } from './vermerk-typ.ts'
 
 /** Eine konkrete deutsche Veröffentlichung — das, was im Kalender steht. */
-export interface Release {
+export interface Release extends MeldungsstandRelease {
   slug: string; kanal?: string // kanal: Prime-Zusatzkanal (z. B. Aniverse), nur wo die Quelle genau einen nennt
   titleId: number
   /** Anzeigename inklusive Staffel- oder Volume-Angabe. */
@@ -662,7 +662,7 @@ export interface Release {
   rhythmus?: ReleaseRhythmus
 }
 
-export interface ReleaseEvent {
+export interface ReleaseEvent extends Meldungsstand {
   id: string
   releaseSlug: string
   titleId: number

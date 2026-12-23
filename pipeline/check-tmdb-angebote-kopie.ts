@@ -98,6 +98,10 @@ const paareJw = { ...paare, '99470': jw['99470']!, '900001': { jwId: 'tm900001',
 const nurJwTmdb = { ...nurJw, '900002': offers('Netflix') }
 pruefe('JustWatch-Liste ohne Kauf-Duplikate genügt', kopienVon(paareJw, nurJwTmdb) === '120892,900002', kopienVon(paareJw, nurJwTmdb))
 
+/* Ein Eintrag, den JustWatch selbst verfehlt, ist kein Nachbar, auch wenn er noch eine Kennung trägt. */
+const verfehlt: Record<string, JwBefundKopf> = { '900030': { jwId: 'tm900030', ohneTreffer: true }, x: { ohneTreffer: true, namenTreffer: { jwId: 'tm900030', gleicherName: false } } }
+pruefe('Verfehlter Eintrag ist kein Nachbar', kopienVon(verfehlt, { '900030': offers('Netflix'), x: offers('Netflix') }) === '')
+
 /* Echter Bestand: nach dem Verwerfen bleibt keine Kopie; ein Fund davor ist nur eine Warnung. */
 const echtJw = JSON.parse(readFileSync('data/justwatch-audio.json', 'utf8')) as Record<string, JwBefundKopf>
 const echt = JSON.parse(readFileSync('data/tmdb-titles.json', 'utf8')) as Record<string, TmdbTitelEintrag>

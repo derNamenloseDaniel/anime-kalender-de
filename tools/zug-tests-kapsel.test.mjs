@@ -225,7 +225,7 @@ function checkoutAnderswo() {
     const { kapsel, buehne, ordner } = aufbau({ wurzel: dort })
     gleich('Checkout in /opt: Selbstprobe findet nichts Offenes', kapsel.hindernis(), null)
     const werk = join(ordner, 'kapsel', 'von-hand')
-    mkdirSync(join(werk, 'baum'), { recursive: true })
+    mkdirSync(join(werk, 'stand'), { recursive: true })
     mkdirSync(join(werk, 'tmp'))
     const liest = (verdeckt) => {
       const { befehl, args } = kapselBefehl({ werk, quelle: buehne.ordner, klon: buehne.klonObjekte(), pakete: null, verdeckt }, ['cat', join(dort, '.git', 'config')], 20)

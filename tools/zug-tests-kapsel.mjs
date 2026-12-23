@@ -33,7 +33,7 @@ werk=$1 quelle=$2 klon=$3 pakete=$4
 shift 4
 mount -t tmpfs -o mode=755,nosuid,nodev zug /mnt
 mkdir /mnt/werk /mnt/tmp /mnt/quelle /mnt/klon /mnt/pakete /mnt/heim
-mount --bind "$werk/baum" /mnt/werk
+mount --bind "$werk/stand" /mnt/werk
 mount --bind "$werk/tmp" /mnt/tmp
 mount --bind "$quelle" /mnt/quelle
 mount --bind "$klon" /mnt/klon
@@ -73,7 +73,7 @@ exit $ende`
 /** Ordner, die in der Kapsel leer erscheinen: Heimatordner, Checkout des Mergers und was der Runner für den Lauf anlegt. */
 export const verdeckte = (wurzel, env = process.env) => [...new Set(['/home', '/root', homedir(), wurzel, env.GITHUB_WORKSPACE, env.RUNNER_TEMP, env.RUNNER_WORKSPACE].filter(Boolean).map((p) => resolve(p)))]
 
-/** Aufruf `{ befehl, args }`, der `argv` in der Kapsel zu `ort` ({ werk: Ordner mit `baum` und `tmp`, quelle, klon, pakete, verdeckt }) fährt und nach `fristS` samt allen Kindern beendet. */
+/** Aufruf `{ befehl, args }`, der `argv` in der Kapsel zu `ort` ({ werk: Ordner mit `stand` und `tmp`, quelle, klon, pakete, verdeckt }) fährt und nach `fristS` samt allen Kindern beendet. */
 export function kapselBefehl(ort, argv, fristS, sudo = 'sudo') {
   const umgebung = ['env', '-i', `PATH=${dirname(process.execPath)}:/usr/local/bin:/usr/bin:/bin`, 'HOME=/mnt/heim', 'TMPDIR=/tmp', 'LANG=C.UTF-8']
   const raum = ['unshare', '--mount', '--pid', '--ipc', '--fork', '--kill-child', '--mount-proc', '--propagation', 'private']
@@ -126,7 +126,7 @@ function rufe(ort, argv, fristS) {
   return r.stdout
 }
 
-/** Ordner für den Fremden unter `ordner`: `neu(name)` legt einen mit `baum` und `tmp` an, `leere(pfad)` löscht ihn, `alle()` nennt die vorhandenen. */
+/** Ordner für den Fremden unter `ordner`: `neu(name)` legt einen mit `stand` und `tmp` an, `leere(pfad)` löscht ihn, `alle()` nennt die vorhandenen. */
 function ordnerVerwaltung(ordner, sudo) {
   const angelegt = new Set()
   let nummer = 0
@@ -134,7 +134,7 @@ function ordnerVerwaltung(ordner, sudo) {
     alle: () => [...angelegt],
     neu(name) {
       const pfad = join(ordner, `${name}-${++nummer}`)
-      mkdirSync(join(pfad, 'baum'), { recursive: true })
+      mkdirSync(join(pfad, 'stand'), { recursive: true })
       // Eigenes /tmp je Werk statt je Prüfung: darin liegt der Übersetzungsspeicher von tsx, ohne ihn braucht jede Prüfung ein Mehrfaches
       mkdirSync(join(pfad, 'tmp'))
       chmodSync(join(pfad, 'tmp'), 0o1777)
@@ -213,10 +213,10 @@ export function neueKapsel({ buehne, ordner, wurzel, sudo = 'sudo' }) {
     let ziel = buehne.eigenePakete(fassung, wurzel)
     if (ziel === null) {
       const pfad = platz.neu('pakete')
-      writeFileSync(join(pfad, 'baum', 'package-lock.json'), fassung)
-      writeFileSync(join(pfad, 'baum', 'package.json'), buehne.datei(sha, 'package.json') ?? '{}')
+      writeFileSync(join(pfad, 'stand', 'package-lock.json'), fassung)
+      writeFileSync(join(pfad, 'stand', 'package.json'), buehne.datei(sha, 'package.json') ?? '{}')
       rufe(ortVon(pfad), ['npm', 'ci', '--ignore-scripts', '--no-audit', '--no-fund'], NPM_FRIST_S)
-      ziel = join(pfad, 'baum', 'node_modules')
+      ziel = join(pfad, 'stand', 'node_modules')
       // Eine Liste ohne Pakete legt keinen Ordner an
       if (!existsSync(ziel)) ziel = null
     }

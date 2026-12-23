@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { botPfadeNoetig, botPfadeRot } from './pr-vorpruefung-bot-pfade.mjs'
-import { basisZweigVon, eingabeVon, LEER_MELDUNG, existiertIn, genanntePfade, hinweiseVon, istErwaehnt, istVermerkt, fundeImDiff, listenRot, prtextRot, vorpruefe } from './pr-vorpruefung.mjs'
+import { basisZweigVon, eingabeVon, LEER_MELDUNG, existiertIn, genanntePfade, hinweiseVon, istErwaehnt, istVermerkt, fundeImDiff, listenRot, prtextRot, uhrBetroffen, vorpruefe } from './pr-vorpruefung.mjs'
 import { schalterFest } from './zug-schalter-fest.mjs'
 
 const fehler = []
@@ -100,6 +100,10 @@ pruefe('Liste: echte Listen im Repo sind in Ordnung', listenRot((n) => readFileS
 const funde = 'tools/a.test.mjs:3\ntools/b.test.mjs:7\ntools/b.test.mjs.bak:2\n'
 pruefe('Uhr: nur Fundstellen der Diff-Dateien, ganze Pfade', fundeImDiff(funde, ['tools/b.test.mjs']).join() === 'tools/b.test.mjs:7')
 pruefe('Uhr: keine Diff-Datei mit Fund gibt nichts', fundeImDiff(funde, ['tools/c.test.mjs']).length === 0)
+
+pruefe('Uhr: Code jeder Art fährt die Prüfung', ['a.ts', 'a.tsx', 'a.js', 'a.mjs', 'a.cjs'].every((d) => uhrBetroffen(['docs/x.md', d])))
+pruefe('Uhr: die Grenzdatei fährt die Prüfung', uhrBetroffen(['tools/uhr-in-tests-grenzen.json']))
+pruefe('Uhr: Daten und Doku allein fahren sie nicht', !uhrBetroffen(['data/a.yaml', 'docs/x.md', 'public/data/titles.json', 'tools/x.ts.txt']))
 
 const ketten = ['tools/a.test.mjs', 'pipeline/check-b.ts']
 pruefe('Bot-Pfade: Kettendatei im Diff -> nötig', botPfadeNoetig(['README.md', 'tools/a.test.mjs'], ketten))

@@ -26,3 +26,4 @@ Teile von `docs/wissen/betrieb.md` in der Reihenfolge der Quelle (ungefähr alt 
 - [Bauer-Worktrees sofort nach dem Schlussbericht räumen (20.12.2026)](bauer-worktrees-sofort-raeumen-20-12-2026.md)
 - [`check:logic` auf die Hälfte: was je Lauf statt je Prozess entsteht (22.12.2026)](check-logic-tempo-22-12-2026.md)
 - [Zug-Konflikt in Bau-Dateien: main gewinnt an allen drei Stellen (23.12.2026)](zug-konflikt-in-bau-dateien-main-gewinnt-23-12-2026.md)
+- [Vorprüfung ruft die Wächter der Kette, die am Diff nicht auffallen (23.12.2026)](vorpruefung-waechter-vor-dem-push-23-12-2026.md)

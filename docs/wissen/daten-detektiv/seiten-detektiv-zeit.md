@@ -4,7 +4,7 @@ Auftrag: Issue 7882. Der erste Rundgang prüfte jeden Titel zu einem Zeitpunkt; 
 
 - **DD-48** „Verpasst?“ gegen Panel kurz nach jedem Erscheinen von heute und morgen (Uhrzeit + 1 Minute, ohne Uhrzeit 00:01), nur über die Titel dieses Zeitpunkts. Fund am 23.12.: 4 / 4. Drei fällige Crunchyroll-Folgen (PR 7884), The Ramparts of Ice ohne Uhrzeit.
 - **DD-49** Kasten, Pille und Datenbank am Mittag nach dem nächsten Termin (höchstens 14 Tage voraus). Fund: Oshi no Ko ab 27.12., Joyn-Wiederholung machte die fertige Serie wieder „laufend“ (PR 7887).
-- **Offener Tab:** Monat und News behielten nach Mitternacht „heute“ auf dem Vortag (PR 7888). Kein Detektiv-Fall, denn es ist keine Rechnung über den Bestand: `pipeline/check-tageswechsel.ts`.
+- **Offener Tab:** Monat und News behielten nach Mitternacht „heute“ auf dem Vortag (PR 7888). Kein Detektiv-Fall, denn es ist keine Rechnung über den Bestand; die Prüfung dazu liegt in PR 7888.
 - **Laufzeit** des Seiten-Detektivs: vorher 5,5 s, nachher 6,0 s.
 
 **Offen (fachlich):** Ein Wochentermin ohne Uhrzeit zählt in „Verpasst?“ und „gesehen bis“ ab 00:00 (`istErschienen`), in Kasten und Pille erst ab 23:59 (`terminZustand`). Beides steht als Regel im Code. DD-48 meldet solche Fälle, bis eine der beiden gilt.

@@ -5,7 +5,7 @@
  *   GET  /confirm?token=…    — Bestätigung, ab hier ist das Abo aktiv
  *   GET  /unsubscribe?token=…— Abmeldung, löscht den Datensatz
  *   GET  /rhythmus?token=…    — Rhythmus aus der Mail umstellen
- *   GET  /health             — Status
+ *   POST /restore, /restore/code — Code per Mail anfordern und auf dem Gerät einlösen · GET /health — Status
  *   cron stündlich           — versendet um 07:00 Berliner Zeit Tages- bzw. Wochen-Digest
  *
  * Die Termine kommen aus denselben JSON-Dateien, die auch die Website lädt.
@@ -48,7 +48,8 @@ import { frischeWache } from './frische-wache.ts'
 import { handleWaechterAlarme } from './waechter-alarm.ts'
 import { starteFaelligeLaeufe, starteSchnelleLaeufe } from './wecker.ts'
 import { cors, json } from './antwort.ts'
-import { handleSubscribe, imRahmen, handleRestore, handleSync, handleRhythmus, handleRestoreConfirm, handleConfirm, handleFavoritesGet, handleFavorites, handlePrefsGet, handlePrefsPost, handleUnsubscribeByPref, handleUnsubscribe, handleFeedToken } from './abo-routen.ts'
+import { handleSubscribe, imRahmen, handleRestore, handleRhythmus, handleConfirm, handleFavoritesGet, handleFavorites, handlePrefsGet, handlePrefsPost, handleUnsubscribeByPref, handleUnsubscribe, handleFeedToken } from './abo-routen.ts'
+import { handleGeraetCode } from './geraet-verbinden.ts'
 
 export { Ereignisse }
 export { Schnellmesser } from './schnellmesser.ts'
@@ -629,10 +630,13 @@ function routeAbo(request: Request, env: Env, ctx: ExecutionContext, url: URL): 
     case '/restore':
       if (request.method !== 'POST') return json(env, { error: 'POST erwartet' }, 405)
       return handleRestore(request, env)
+    case '/restore/code':
+      if (request.method !== 'POST') return json(env, { error: 'POST erwartet' }, 405)
+      return handleGeraetCode(request, env)
     case '/restore/confirm':
-      return handleRestoreConfirm(request, env)
     case '/sync':
-      return handleSync(request, env)
+      /* Links aus Mails vor dem Code-Weg; verschickte Links galten dreißig Tage. Entfernen ab 01.02.2027. */
+      return Response.redirect(`${env.SITE_URL.replace(/\/$/, '')}/#/newsletter`, 302)
     case '/rhythmus':
       // Der Umstell-Knopf aus der Mail. Setzt den Rhythmus und verbindet den
       // Browser gleich mit — ein Klick, beide Wirkungen.

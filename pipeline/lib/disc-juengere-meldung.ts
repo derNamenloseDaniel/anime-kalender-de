@@ -58,7 +58,7 @@ function zusammen(feed: Release, gilt: Release, alt: Release, heute: string): Re
   const bisher = belege(alt, heute)
     .filter((q) => !urls.has(q.url))
     .map((q): Quelle => (q.sagt === tag ? q : { ...q, stand: 'ueberholt', grund }))
-  return { ...feed, schedule: gilt.schedule, year: Number(tag.slice(0, 4)), sources: [...new Set([...feed.sources, ...gilt.sources, ...alt.sources])], quellen: [...bisher, ...neu] }
+  return { ...feed, schedule: gilt.schedule, year: Number(tag.slice(0, 4)), sources: [...new Set([...gilt.sources, ...alt.sources])], quellen: [...bisher, ...neu] }
 }
 
 /** Ersetzt in `releases` je Paar den Feed-Eintrag und entfernt die Claude-Lesung; gibt die Änderungen zurück. */

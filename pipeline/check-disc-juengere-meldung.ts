@@ -47,7 +47,7 @@ pruefe('alte Aussage bleibt als überholt', gut.rs[0]?.quellen?.map((q) => [q.sa
   ['2026-11-19', 'ueberholt', 'Jüngere Meldung nennt: 2026-12-10'],
   ['2026-12-10', 'aktuell', undefined],
 ])
-pruefe('beide Artikel in den Quellen', gut.rs[0]?.sources, [url('alt'), url('neu')])
+pruefe('beide Artikel in den Quellen, der geltende zuerst (News und Feed nennen die erste Quelle)', gut.rs[0]?.sources, [url('neu'), url('alt')])
 const andersrum = lauf({ feedAm: '2026-12-15' })
 pruefe('ist der Feed-Artikel jünger, gilt sein Tag', andersrum.kurz, ['auto-9100021-disc 2026-11-19'])
 pruefe('„Staffelbox“ zählt wie Komplettbox', lauf({ lesungText: 'Die Staffelbox erscheint.' }).kurz, ['auto-9100021-disc 2026-12-10'])

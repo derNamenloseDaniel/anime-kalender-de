@@ -1,3 +1,5 @@
+import type { Titelart } from '@shared/titelart.ts'
+import { ArtStreifen } from './art-zeichen.tsx'
 import { bannerBild } from '../../lib/banner-bild.ts'
 import { kopfBildFertig } from '../../lib/kopf-bild-signal.ts'
 
@@ -41,10 +43,18 @@ export function KopfGrund({ banner, cover }: { banner: string | undefined; cover
 const POSTER =
   'pointer-events-auto h-[180px] w-[120px] shrink-0 rounded-xl object-cover shadow-[0_8px_24px_rgba(0,0,0,.35)] ring-2 ring-ak-flaeche min-[512px]:h-[210px] min-[512px]:w-[140px]'
 
-/** Das ganze Cover, unbeschnitten, als Karte; ragt in das Banner (der Kopf legt sie dorthin). */
-export function Posterkarte({ bild, onClick }: { bild: string | undefined; onClick: (e: { target: EventTarget }) => void }) {
-  if (!bild) return <div data-poster aria-hidden="true" className={`${POSTER} bg-ak-flaeche-2`} />
-  return <img data-poster src={bild} alt="" width={120} height={180} decoding="async" onClick={onClick} className={`${POSTER} cursor-zoom-in`} />
+/** Das ganze Cover, unbeschnitten, als Karte; ragt in das Banner (der Kopf legt sie dorthin). Unten darauf der Streifen mit der Art. */
+export function Posterkarte({ bild, art, onClick }: { bild: string | undefined; art?: Titelart; onClick: (e: { target: EventTarget }) => void }) {
+  return (
+    <div className="relative h-fit w-fit self-start">
+      {bild ? (
+        <img data-poster src={bild} alt="" width={120} height={180} decoding="async" onClick={onClick} className={`${POSTER} block cursor-zoom-in`} />
+      ) : (
+        <div data-poster aria-hidden="true" className={`${POSTER} bg-ak-flaeche-2`} />
+      )}
+      {art && <ArtStreifen art={art} />}
+    </div>
+  )
 }
 
 /** Der einzige Knopf auf dem Bild: rund, 44 px, oben rechts. */

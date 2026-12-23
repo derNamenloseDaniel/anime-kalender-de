@@ -1,5 +1,6 @@
 import { beiBannerKlick, beiCoverKlick, CoverMaximieren, coverVorwaermen } from './cover-max.tsx'
 import { anzeigeName } from '@shared/titles.ts'
+import { titelartVon } from '@shared/titelart.ts'
 import { TrailerKino } from './kino.tsx'
 import { fskAngabeVon, metaVon, unterzeileVon } from './kopf-texte.ts'
 import { Tooltip } from '../ui.tsx'
@@ -54,7 +55,7 @@ export function PanelBuehne({ reihenName, teilName, reihenTeile, buehnenBild, gr
       </div>
       <CoverMaximieren bild={buehnenBild} banner={title.bannerImage} gross={grossBild} titel={anzeigeName(title)} />
       <div data-kopfblock className="pointer-events-none relative z-10 -mt-[72px] grid shrink-0 grid-cols-[120px_1fr] gap-3 px-4 pb-3 min-[512px]:-mt-[84px] min-[512px]:grid-cols-[140px_1fr]">
-        <Posterkarte bild={buehnenBild} onClick={beiCoverKlick} />
+        <Posterkarte bild={buehnenBild} art={titelartVon(title)} onClick={beiCoverKlick} />
         <div className="min-w-0 pt-[80px] min-[512px]:pt-[92px] [&>*]:pointer-events-auto">
           <Tooltip text={reihenName} seite="unten" fuellend ohneTabHalt>
             <h2 className="line-clamp-2 min-w-0 text-t1 font-bold text-ak-text">

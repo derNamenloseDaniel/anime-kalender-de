@@ -94,6 +94,7 @@ export function PanelKoerper(p: PanelKoerperProps) {
             reihenSchluessel={p.reihe.reihenSchluessel}
             reiheSuche={p.reihe.reiheSuche}
             setReiheSuche={p.reihe.setReiheSuche}
+            titleById={p.data.titleById}
           />
         }
       />

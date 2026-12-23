@@ -1,0 +1,6 @@
+[
+  {"name":"Kontrolle (unmutiert)","aenderungen":[],"tests":["node tools/gh-job-log-schalter.test.mjs"]},
+  {"name":"lighthouse-laeufe-sammeln.ts:47 Schalter fehlt","datei":"tools/lighthouse-laeufe-sammeln.ts","zeile":47,"suche":"'--allow-escape-sequences', ","ersetze":"","tests":["node tools/gh-job-log-schalter.test.mjs"]},
+  {"name":"merger-lauf-je-pr.mjs:121 Schalter fehlt","datei":"tools/merger-lauf-je-pr.mjs","zeile":121,"suche":"'--allow-escape-sequences', ","ersetze":"","tests":["node tools/gh-job-log-schalter.test.mjs"]},
+  {"name":"pruef-dauern.mjs:73 Schalter fehlt","datei":"tools/pruef-dauern.mjs","zeile":73,"suche":"'--allow-escape-sequences', ","ersetze":"","tests":["node tools/gh-job-log-schalter.test.mjs"]}
+]

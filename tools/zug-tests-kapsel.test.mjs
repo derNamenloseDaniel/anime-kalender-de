@@ -18,9 +18,23 @@ import { FREMDER, STEHT, kapselBefehl, neueKapsel, probe, probeZiele, verdeckte 
 import { fahreImKind, zugTestsTor } from './zug-tests.mjs'
 
 let anzahl = 0
+/** Alle Fehlschläge; keiner bricht ab: Unterschiede des Runners sollen in einem Lauf sichtbar sein, nicht einer je Runde. */
+const rote = []
+const versuche = (name, f) => {
+  try {
+    return f()
+  } catch (e) {
+    rote.push(`${name}: ${String(e.message).split('\n')[0]}`)
+    return undefined
+  }
+}
 const gleich = (name, ist, soll) => {
   anzahl++
-  assert.deepEqual(ist, soll, `${name}: ${JSON.stringify(ist)}`)
+  versuche(name, () => assert.deepEqual(ist, soll, `ist ${JSON.stringify(ist)}, soll ${JSON.stringify(soll)}`))
+}
+const wirft = (name, f, muster) => {
+  anzahl++
+  versuche(name, () => assert.throws(f, muster))
 }
 const wurzel = mkdtempSync(join(tmpdir(), 'zug-kapsel-'))
 chmodSync(wurzel, 0o755)
@@ -95,9 +109,8 @@ function ohneTrennung() {
     const { sha } = buehne.zusammen(basis, zug, pr)
     const grund = kapsel.hindernis()
     gleich(`${name}: Hindernis genannt`, muster.test(grund), true)
-    assert.throws(() => kapsel.stelle(sha), new RegExp('^Error: keine Trennung vom Merger'))
+    wirft(`${name}: stelle verweigert`, () => kapsel.stelle(sha), /^Error: keine Trennung vom Merger/)
     gleich(`${name}: kein Werk, kein PR-Code auf der Platte`, [kapsel.ort(), readdirSync(join(ordner, 'kapsel'))], [null, []])
-    anzahl++
   }
   // Durch das ganze Tor: kein Lauf, „nachziehen“ mit Grund. PATH ohne sudo, git bleibt erreichbar
   const bin = join(wurzel, 'nur-git')
@@ -237,6 +250,43 @@ function checkoutAnderswo() {
   }
 }
 
+/** Ersatz für `sudo` als Node-Skript `name`: `rumpf` bekommt `args` und `sudo(args)`. */
+function ersatzSudo(name, rumpf) {
+  const pfad = join(wurzel, name)
+  writeFileSync(pfad, `#!${process.execPath}\nconst { spawnSync } = require('node:child_process')\nconst sudo = (a) => process.exit(spawnSync('sudo', a, { stdio: 'inherit' }).status ?? 1)\nconst args = process.argv.slice(2)\n${rumpf}\n`)
+  chmodSync(pfad, 0o755)
+  return pfad
+}
+
+/**
+ * Der Runner hat Einhängungen, die es anderswo nicht gibt (23.12.2026: /proc/sys/fs/binfmt_misc, beschreibbar). Nachgestellt: je eine für alle beschreibbare unter /proc, /sys,
+ * /mnt und /run, schon da, bevor die Kapsel entsteht. Die Kapsel muss dicht sein, und geschrieben wird wirklich, nicht nur der Schalter der Einhängung gelesen.
+ */
+const FREMDE_PUNKTE = ['/proc/sys/fs', '/sys/kernel', '/mnt', '/mnt/platte', '/run', '/run/nutzer']
+function fremdeEinhaengungen() {
+  const aufbauen = FREMDE_PUNKTE.map((p) => `mkdir -p ${p} && mount -t tmpfs -o mode=1777 fremd ${p}`).join(' && ')
+  const sudo = ersatzSudo('sudo-mit-einhaengungen', `sudo(['-n', 'unshare', '--mount', '--propagation', 'private', '/bin/sh', '-c', ${JSON.stringify(`${aufbauen} && exec "$@"`)}, 'zug', ...args.slice(1)])`)
+  gleich('Kapsel dicht, auch mit fremden beschreibbaren Einhängungen', aufbau({ sudo }).kapsel.hindernis(), null)
+  const { buehne, ordner } = aufbau()
+  const werk = join(ordner, 'kapsel', 'von-hand')
+  mkdirSync(join(werk, 'stand'), { recursive: true })
+  mkdirSync(join(werk, 'tmp'))
+  const schreibe = `const f = require('node:fs'); console.log(JSON.stringify(${JSON.stringify(FREMDE_PUNKTE)}.filter((p) => { try { f.writeFileSync(p + '/x', 'x'); return true } catch { return false } })))`
+  const { befehl, args } = kapselBefehl({ werk, quelle: buehne.ordner, klon: buehne.klonObjekte(), pakete: null, verdeckt: verdeckte(merger) }, [process.execPath, '-e', schreibe], 20, sudo)
+  gleich('dort ist wirklich nichts zu schreiben', spawnSync(befehl, args, { encoding: 'utf8', timeout: 30_000 }).stdout.trim(), '[]')
+}
+
+/** Kapsel offen: der Grund nennt alle Stellen auf einmal, und es läuft nichts. */
+function offeneKapsel() {
+  const sudo = ersatzSudo('sudo-undicht', "sudo(args.map((a) => a.replace('remount,bind,ro', 'remount,bind,rw').replace('-o ro,nosuid', '-o rw,nosuid')))")
+  const { kapsel, buehne, ordner } = aufbau({ sudo })
+  const grund = kapsel.hindernis()
+  gleich('Kapsel offen: / und /proc stehen beide im Grund', ['/', '/proc'].map((p) => String(grund).split('; ').some((z) => z.endsWith(`beschreibbar eingehängt: ${p}`))), [true, true])
+  const { sha } = buehne.zusammen(basis, zug, pr)
+  wirft('Kapsel offen: es läuft nichts', () => kapsel.stelle(sha), /^Error: keine Trennung vom Merger \(offen: /)
+  gleich('Kapsel offen: kein PR-Code auf der Platte', [kapsel.ort(), readdirSync(join(ordner, 'kapsel'))], [null, []])
+}
+
 /** Andere Paketliste als beim Merger: `npm ci` läuft in der Kapsel, ohne Installationsskripte, und seine Pakete sind danach nur lesbar. */
 function paketeInDerKapsel() {
   const { buehne, kapsel, ordner } = aufbau()
@@ -257,7 +307,7 @@ function paketeInDerKapsel() {
   const { sha: mitLuecke } = buehne.zusammen(basis, zug, luecke)
   const blob = git(['rev-parse', `${luecke}:shared/luecke.mjs`]).trim()
   rmSync(join(merger, '.git', 'objects', blob.slice(0, 2), blob.slice(2)), { force: true })
-  assert.throws(() => kapsel.stelle(mitLuecke), /^Error: Kapsel Exit/, 'unvollständiger Stand')
+  wirft('unvollständiger Stand', () => kapsel.stelle(mitLuecke), /^Error: Kapsel Exit/)
   gleich('unvollständiger Stand: kein Werk', kapsel.ort(), null)
   kapsel.ende()
   gleich('ende() räumt auch die Pakete', readdirSync(join(ordner, 'kapsel')), [])
@@ -272,8 +322,15 @@ function selbstprobe() {
       readFileSync: (p) => {
         if (p === '/proc/self/status') return w.status
         if (p === '/proc/self/mountinfo') return w.mounts
+        if (p.startsWith('/proc/self/fdinfo/')) return `pos:\t0\nmnt_id:\t${p.slice(18)}\nino:\t1\n`
         if (w.lesbar.includes(p)) return ''
         throw new Error('EACCES')
+      },
+      // /x: die vierte Zeile liegt über der dritten
+      openSync: (p) => {
+        const id = { '/x': 4, ...w.oben }[p] ?? 'ENOENT'
+        if (typeof id === 'string') throw Object.assign(new Error(id), { code: id })
+        return id
       },
       readdirSync: () => ['1', String(process.pid), 'self', '22'],
       writeFileSync: (p) => {
@@ -289,6 +346,7 @@ function selbstprobe() {
     }
   }
   gleich('Probe: alles zu', fahre(), [])
+  gleich('Probe: eine beschreibbare Einhängung unter einer anderen ist nicht erreichbar', fahre({ mounts: `${gut.mounts}7 1 0:4 / /x/unter rw - ext4 /dev/c rw\n` }), [])
   for (const [anders, soll] of [
     [{ status: gut.status.replace('Uid:\t65534\t65534', 'Uid:\t65534\t0') }, 'Benutzer'],
     [{ status: gut.status.replace('Gid:\t65534', 'Gid:\t0') }, 'Gruppe'],
@@ -299,7 +357,8 @@ function selbstprobe() {
     [{ sudo: 0 }, 'sudo'],
     [{ lesbar: ['/g/config'] }, 'liest /g/config'],
     [{ schreibbar: ['/mnt/werk', '/g'] }, 'schreibt nach /g'],
-    [{ mounts: `${gut.mounts}7 1 0:4 / /opt rw - ext4 /dev/c rw\n` }, 'beschreibbar eingehängt: /opt'],
+    [{ mounts: `${gut.mounts}7 1 0:4 / /opt rw - ext4 /dev/c rw\n`, oben: { '/opt': 7 } }, 'beschreibbar eingehängt: /opt'],
+    [{ mounts: `${gut.mounts}8 1 0:4 / /zu rw - ext4 /dev/c rw\n`, oben: { '/zu': 'EACCES' } }, 'beschreibbar eingehängt: /zu'],
     [{ mounts: gut.mounts.replace('tmpfs zug rw\n5', 'tmpfs zug rw\n5').replace(/6 1 .*\n/, '7 1 0:4 / /run ro - tmpfs tmpfs rw\n') }, 'nicht verdeckt: /run'],
     [{ env: { PATH: 'p', GH_TOKEN: 'x' } }, 'Umgebung: GH_TOKEN'],
     [{ schreibbar: [] }, 'eigenes Werk nicht beschreibbar'],
@@ -322,15 +381,22 @@ try {
     gleich('ohne Kapsel gelingt sudo genau dort, wo es sudo gibt', sudoDirekt, kann ? 'rot' : 'gruen')
   }
   if (kann) {
-    lebenszeiten(inDerKapsel())
-    paketeInDerKapsel()
-    checkoutAnderswo()
+    versuche('Kapsel offen', offeneKapsel)
+    const grund = aufbau().kapsel.hindernis()
+    // Auf diesem Rechner nicht dicht: kein Angriff wird gefahren, so wie der Merger dann nichts fährt
+    if (grund !== null) rote.push(`KAPSEL HIER NICHT DICHT, es lief kein PR-Code: ${grund}`)
+    else for (const f of [() => lebenszeiten(inDerKapsel()), paketeInDerKapsel, checkoutAnderswo]) versuche('Kapsel dicht', f)
+    versuche('fremde Einhängungen', fremdeEinhaengungen)
   }
 } finally {
   // Nur nach einem Fehlschlag gibt es hier etwas zu beenden
   if (kann) for (const p of lebende(BRUT)) spawnSync('sudo', ['-n', 'kill', '-9', p], { timeout: 10_000 })
   if (kann) spawnSync('sudo', ['-n', 'chown', '-R', `${process.getuid()}`, wurzel], { timeout: 60_000 })
   rmSync(wurzel, { recursive: true, force: true })
+}
+if (rote.length > 0) {
+  console.error(`zug-tests-kapsel.test: ${rote.length} rot (${anzahl} Fälle):\n${rote.map((z) => `  ✗ ${z}`).join('\n')}`)
+  process.exit(1)
 }
 if (!kann) {
   console.error(`⚠ WARNUNG zug-tests-kapsel.test: NICHT GEPRÜFT, dass die Kapsel die Angriffe (${NAMEN.join(', ')}) abhält und Kindprozesse beendet: ${process.platform}, kein \`sudo -n\`. Geprüft (${anzahl} Fälle): Selbstprobe, Fail-closed ohne sudo, Angriffe ohne Kapsel gelingen.`)

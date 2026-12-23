@@ -25,12 +25,20 @@ const NPM_FRIST_S = 120
 
 /**
  * Läuft als root im eigenen Mount- und PID-Raum: `sh -c AUFBAU kapsel <werk> <quelle> <klon> <pakete|-> <verdeckte Ordner …> -- <Befehl …>`.
- * Reihenfolge zählt: erst die Quellen festhalten, dann alles nur lesbar, dann verdecken. Die Shell bleibt PID 1; mit ihr endet der Raum.
+ * Reihenfolge zählt: Zuerst kommt das geerbte /proc samt allem, was darunter hängt, ganz weg (auf dem Runner binfmt_misc, beschreibbar) und das des neuen PID-Raums hin.
+ * Dann wird jede Einhängung nur lesbar, solange noch keine eine andere verdeckt: eine verdeckte ist unter ihrem Pfad nicht mehr zu fassen. Erst danach kommen eigene dazu.
+ * Die Shell bleibt PID 1; mit ihr endet der Raum.
  */
 const AUFBAU = `set -eu
 umask 022
 werk=$1 quelle=$2 klon=$3 pakete=$4
 shift 4
+umount -R -l /proc
+mount -t proc -o ro,nosuid,nodev,noexec proc /proc
+while read -r _ _ _ _ punkt _; do
+  mount -o remount,bind,ro "$punkt" 2>/dev/null || :
+done < /proc/self/mountinfo
+namen=$(readlink -f /etc/resolv.conf || :)
 mount -t tmpfs -o mode=755,nosuid,nodev zug /mnt
 mkdir /mnt/werk /mnt/tmp /mnt/quelle /mnt/klon /mnt/pakete /mnt/heim
 mount --bind "$werk/stand" /mnt/werk
@@ -38,12 +46,7 @@ mount --bind "$werk/tmp" /mnt/tmp
 mount --bind "$quelle" /mnt/quelle
 mount --bind "$klon" /mnt/klon
 [ "$pakete" = - ] || mount --bind "$pakete" /mnt/pakete
-namen=$(readlink -f /etc/resolv.conf || :)
 cat /etc/resolv.conf > /mnt/resolv.conf || :
-while read -r _ _ _ _ punkt _; do
-  mount -o remount,bind,ro "$punkt" 2>/dev/null || :
-done < /proc/self/mountinfo
-mount -o remount,bind,rw,nosuid,nodev /mnt
 mount -o remount,bind,rw,nosuid,nodev /mnt/werk
 mount -o remount,bind,rw,nosuid,nodev /mnt/tmp
 mount --bind /mnt/tmp /tmp
@@ -76,7 +79,7 @@ export const verdeckte = (wurzel, env = process.env) => [...new Set(['/home', '/
 /** Aufruf `{ befehl, args }`, der `argv` in der Kapsel zu `ort` ({ werk: Ordner mit `stand` und `tmp`, quelle, klon, pakete, verdeckt }) fährt und nach `fristS` samt allen Kindern beendet. */
 export function kapselBefehl(ort, argv, fristS, sudo = 'sudo') {
   const umgebung = ['env', '-i', `PATH=${dirname(process.execPath)}:/usr/local/bin:/usr/bin:/bin`, 'HOME=/mnt/heim', 'TMPDIR=/tmp', 'LANG=C.UTF-8']
-  const raum = ['unshare', '--mount', '--pid', '--ipc', '--fork', '--kill-child', '--mount-proc', '--propagation', 'private']
+  const raum = ['unshare', '--mount', '--pid', '--ipc', '--fork', '--kill-child', '--propagation', 'private']
   return { befehl: sudo, args: ['-n', 'timeout', '--signal=KILL', String(Math.ceil(fristS)), ...raum, '/bin/sh', '-c', AUFBAU, 'kapsel', ort.werk, ort.quelle, ort.klon, ort.pakete ?? '-', ...ort.verdeckt, '--', ...umgebung, ...argv] }
 }
 
@@ -105,11 +108,18 @@ export function probe(lade, ziele) {
     geht(() => fs.unlinkSync(datei))
   }
   const zeilen = fs.readFileSync('/proc/self/mountinfo', 'utf8').trim().split('\n').map((z) => z.split(' '))
-  // Liegen mehrere Einhängungen auf einem Punkt, gilt die letzte
-  const punkte = new Map(zeilen.map((t) => [t[4], t[5].split(',')[0]]))
+  /** Ist die Einhängung `t` unter ihrem Pfad zu erreichen, oder liegt eine andere darüber? Der Kernel nennt je Pfad die Nummer der sichtbaren; nur „gibt es nicht“ heißt sicher verdeckt. */
+  const sichtbar = (t) => {
+    try {
+      const fd = fs.openSync(t[4], 0o10000000)
+      return new RegExp(`^mnt_id:\\s+${t[0]}$`, 'm').test(fs.readFileSync(`/proc/self/fdinfo/${fd}`, 'utf8'))
+    } catch (e) {
+      return !['ENOENT', 'ENOTDIR'].includes(e.code)
+    }
+  }
   const quellen = new Map(zeilen.map((t) => [t[4], t.at(-2)]))
   for (const punkt of ziele.eigen) if (quellen.get(punkt) !== 'zug') offen.push(`nicht verdeckt: ${punkt}`)
-  for (const [punkt, art] of punkte) if (art !== 'ro' && !ziele.schreibbar.includes(punkt)) offen.push(`beschreibbar eingehängt: ${punkt}`)
+  for (const t of zeilen) if (t[5].split(',')[0] !== 'ro' && !ziele.schreibbar.includes(t[4]) && sichtbar(t)) offen.push(`beschreibbar eingehängt: ${t[4]}`)
   const fremd = Object.keys(process.env).filter((n) => !['PATH', 'HOME', 'TMPDIR', 'LANG', 'PWD', 'SHLVL', '_'].includes(n))
   if (fremd.length > 0) offen.push(`Umgebung: ${fremd.join(', ')}`)
   if (!geht(() => fs.writeFileSync('/mnt/werk/zug-kapsel-probe', 'x'))) offen.push('eigenes Werk nicht beschreibbar')

@@ -56,7 +56,7 @@ export function meldeRoteSammlerPrs(lies = ghListe, log = console.log, jetzt = D
 }
 
 /** Nummern, die ein gemergter grüner PR (`neu`) ablöst: nur ältere, denn ein jüngerer roter PR desselben Funds kann neuere Daten tragen. Ohne Nummer: keine. */
-export const aelterRot = (liste, schluessel, neu) => abzuloesen(liste, schluessel, neu).filter((nr) => nr < Number(neu))
+export const aelterRot = (liste, schluessel, neu) => rotePrs(liste, schluessel).map((pr) => pr.number).filter((nr) => nr < Number(neu))
 
 const AUSWAHL = { nummern: abzuloesen, aeltere: aelterRot }
 

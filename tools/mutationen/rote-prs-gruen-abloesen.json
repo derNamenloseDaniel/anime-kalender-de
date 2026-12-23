@@ -9,6 +9,6 @@
   {"name": "Liste unlesbar: keine Warnung", "tests": ["node tools/quellen-pr-pruefung.test.mjs"], "aenderungen": [{"datei": "tools/quellen-pr.sh", "suche": "::warning title=Ältere rote PRs nicht abgelöst::", "ersetze": ""}]},
   {"name": "aeltere: jüngere statt ältere", "tests": ["node tools/rote-sammler-prs.test.mjs"], "aenderungen": [{"datei": "tools/rote-sammler-prs.mjs", "suche": "nr < Number(neu)", "ersetze": "nr > Number(neu)"}]},
   {"name": "aeltere: ohne Altersgrenze", "tests": ["node tools/rote-sammler-prs.test.mjs"], "aenderungen": [{"datei": "tools/rote-sammler-prs.mjs", "suche": ".filter((nr) => nr < Number(neu))", "ersetze": ""}]},
-  {"name": "aeltere: fremde Funde dabei", "tests": ["node tools/rote-sammler-prs.test.mjs", "node tools/quellen-pr-pruefung.test.mjs"], "aenderungen": [{"datei": "tools/rote-sammler-prs.mjs", "suche": "abzuloesen(liste, schluessel, neu).filter((nr)", "ersetze": "liste.map((pr) => pr.number).filter((nr)"}]},
+  {"name": "aeltere: fremde Funde dabei", "tests": ["node tools/rote-sammler-prs.test.mjs", "node tools/quellen-pr-pruefung.test.mjs"], "aenderungen": [{"datei": "tools/rote-sammler-prs.mjs", "suche": "rotePrs(liste, schluessel).map", "ersetze": "liste.map"}]},
   {"name": "Aufruf aeltere führt zur Auswahl nummern", "tests": ["node tools/rote-sammler-prs.test.mjs"], "aenderungen": [{"datei": "tools/rote-sammler-prs.mjs", "suche": "aeltere: aelterRot }", "ersetze": "aeltere: abzuloesen }"}]}
 ]

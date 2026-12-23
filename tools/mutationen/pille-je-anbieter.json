@@ -4,8 +4,8 @@
     "aenderungen": [
       {
         "datei": "web/src/components/detail/sammel-pille.tsx",
-        "suche": "if (gleiche.length < 2) return [p]",
-        "ersetze": "if (gleiche.length < 99) return [p]"
+        "suche": "if (alle.length < 2) return [p]",
+        "ersetze": "if (alle.length < 99) return [p]"
       }
     ],
     "tests": [
@@ -17,8 +17,8 @@
     "aenderungen": [
       {
         "datei": "web/src/components/detail/sammel-pille.tsx",
-        "suche": "if (gleiche.length < 2) return [p]",
-        "ersetze": "if (gleiche.length < 1) return [p]"
+        "suche": "return wege.length < 2 ? wege :",
+        "ersetze": "return wege.length < 1 ? wege :"
       }
     ],
     "tests": [
@@ -26,12 +26,12 @@
     ]
   },
   {
-    "name": "Kopf verschweigt „nur mit Kanal“",
+    "name": "gleiche Seite wird nicht zusammengefasst",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/sammel-pille.tsx",
-        "suche": "{einer && <KanalMarke kanal={einer} nur />}",
-        "ersetze": ""
+        "suche": "const wege = gleicheAuskunftEinmal(alle)",
+        "ersetze": "const wege = alle"
       }
     ],
     "tests": [
@@ -231,6 +231,84 @@
     ],
     "tests": [
       "npx tsx pipeline/check-pille-je-anbieter.ts"
+    ]
+  },
+  {
+    "name": "jede Zeile ein eigener Knopf",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/sammel-pille.tsx",
+        "suche": "const k = seite ? seitenKern(seite) : `ohne-${i}`",
+        "ersetze": "const k = `${seite}-${i}`"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-je-anbieter.ts"
+    ]
+  },
+  {
+    "name": "verschiedene Folgen verschmelzen",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/sammel-pille.tsx",
+        "suche": "[seitenKern(seite), a.unten,",
+        "ersetze": "[seitenKern(seite), null,"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-je-anbieter.ts"
+    ]
+  },
+  {
+    "name": "verschmolzene Pille verliert „In Prime enthalten“",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/sammel-pille.tsx",
+        "suche": "imPrimeAbo: alle.some((a) => a.imPrimeAbo)",
+        "ersetze": "imPrimeAbo: undefined"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-je-anbieter.ts"
+    ]
+  },
+  {
+    "name": "verschmolzene Pille nennt nur den ersten Kanal",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/sammel-pille.tsx",
+        "suche": "kanaele: alle.flatMap(kanaeleVon)",
+        "ersetze": "kanaele: kanaeleVon(alle[0])"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-je-shop.ts"
+    ]
+  },
+  {
+    "name": "Weg ohne „imPrimeAbo“ an der Pille",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/wege-zeilen.tsx",
+        "suche": "imPrimeAbo: s.imPrimeAbo, ",
+        "ersetze": ""
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-je-anbieter.ts"
+    ]
+  },
+  {
+    "name": "nächster Teil bekommt einen eigenen Knopf",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/sammel-pille.tsx",
+        "suche": ": s ? wegZiel(s.platform, s.url) : ziel)",
+        "ersetze": ": ziel)"
+      }
+    ],
+    "tests": [
+      "npx tsx tools/daten-detektiv-regeln-meldungen.test.ts"
     ]
   }
 ]

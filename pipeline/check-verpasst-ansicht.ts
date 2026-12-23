@@ -40,7 +40,7 @@ const events = [
   t(900108, '2026-12-06', 'crunchyroll', { episode: 1, time: '23:30' }),
 ]
 const titles = [titel(900101, 'Ein Neuer', 12), titel(900102, 'Zwei Termine', 8), titel(900103, 'Ein Kinofilm'), titel(900104, 'Im Fernsehen'), titel(900105, 'Heute Abend'), titel(900106, 'Ein Streamfilm'), titel(900107, 'Vom Vorjahr'), titel(900108, 'Von Gestern')]
-const data = { events, titles, titleById: new Map(titles.map((x) => [x.id, x])) }
+const data = { events, titles, titleById: new Map(titles.map((x) => [x.id, x])), releasesByTitle: new Map() }
 
 function zeige(favoriten: number[]): string {
   return renderToStaticMarkup(h(VerpasstView, { data: data as never, favorites: new Set(favoriten), oeffne() {} }))
@@ -48,7 +48,7 @@ function zeige(favoriten: number[]): string {
 
 {
   const html = zeige([900101, 900102, 900103, 900104, 900105, 900106, 900108])
-  const reihenfolge = ['Folge verpasst?', 'Favoriten', 'Ein Termin verpasst', 'Ein Neuer', 'Mehrere Termine verpasst', 'Zwei Termine', 'Im Kino', 'Ein Kinofilm', 'Im Fernsehen und im Handel', 'Im Fernsehen']
+  const reihenfolge = ['Folge verpasst?', 'Favoriten', 'Ein Termin verpasst', 'Ein Neuer', 'Mehrere Termine verpasst', 'Zwei Termine', 'Im Kino', 'Ein Kinofilm', 'Nur auf Disc oder im TV', 'Im Fernsehen']
   let ab = 0
   for (const text of reihenfolge) {
     const stelle = html.indexOf(text, ab)
@@ -94,6 +94,45 @@ function zeige(favoriten: number[]): string {
   speicher.set('gesehenBis', JSON.stringify({ 900101: 1, 900102: 8, 900103: 1, 900104: 2 }))
   assert.ok(zeige([900101, 900102, 900103, 900104]).includes('Du hast nichts verpasst.'), 'alles gesehen: leerer Zustand')
   assert.ok(zeige([]).includes('Markiere Titel mit dem Stern'), 'ohne Favoriten: Hinweis auf den Stern')
+}
+{
+  /* „Schon im Katalog“ (23.12.2026): Black Clover, 170 Folgen bei Crunchyroll, einziger Termin eine Disc. Die Ansicht fragt das Panel, die Karte nennt kein Datum. */
+  speicher.delete('gesehenBis')
+  const clover = { ...titel(900110, 'Schwarzer Klee', 170), format: 'TV', streams: [{ platform: 'crunchyroll', url: 'https://www.crunchyroll.com/de/series/X', dub: true, dubRanges: [{ from: 1, to: 170, dub: true }] }] } as Title
+  const mitDisc = [...events, t(900110, '2026-08-07', 'disc', { releaseType: 'disc' })]
+  const alle = [...titles, clover]
+  const katalog = { events: mitDisc, titles: alle, titleById: new Map(alle.map((x) => [x.id, x])), releasesByTitle: new Map() }
+  const karte = () => renderToStaticMarkup(h(VerpasstView, { data: katalog as never, favorites: new Set([900110]), oeffne() {} }))
+  const beiNull = karte()
+  assert.ok(beiNull.includes('Schon im Katalog') && !beiNull.includes('Nur auf Disc oder im TV'), `eigener Bereich, nicht Handel: ${beiNull}`)
+  assert.ok(beiNull.includes('>Folgen 1–170<') && beiNull.includes('Crunchyroll') && !beiNull.includes('07.08.'), 'Spanne und Anbieter, kein Disc-Datum')
+  speicher.set('gesehenBis', JSON.stringify({ 900110: 1 }))
+  assert.ok(karte().includes('>Folgen 2–170<') && karte().includes('>169<'), 'bei 1 bleibt er stehen')
+  speicher.set('gesehenBis', JSON.stringify({ 900110: 170 }))
+  assert.ok(karte().includes('Du hast nichts verpasst.'), 'bei 170 ist er weg')
+  speicher.delete('gesehenBis')
+
+  /* Anbieter: Kauf nur, wenn es sonst keinen gibt; ein Weg ohne deutschen Ton oder ohne weitere Folgen zählt nicht. */
+  const weg = (platform: string, extra: object) => ({ platform, url: 'https://x.de/', dub: true, dubRanges: [{ from: 1, to: 12, dub: true }], ...extra })
+  const zeigeWege = (id: number, format: string, streams: object[], bis = 0, entfernteStreams: object[] = []) => {
+    speicher.set('gesehenBis', JSON.stringify(bis ? { [id]: bis } : {}))
+    const werk = { ...titel(id, `Werk ${id}`, format === 'MOVIE' ? 1 : 12), format, streams, entfernteStreams } as unknown as Title
+    const data2 = { events: [t(id, '2026-08-07', 'disc', { releaseType: 'disc' })], titles: [werk], titleById: new Map([[id, werk]]), releasesByTitle: new Map() }
+    return renderToStaticMarkup(h(VerpasstView, { data: data2 as never, favorites: new Set([id]), oeffne() {} }))
+  }
+  const beide = zeigeWege(900111, 'TV', [weg('netflix', { zugang: 'abo' }), weg('primevideo', { zugang: 'kauf' }), weg('adn', { dub: false, dubRanges: undefined })])
+  assert.ok(beide.includes('Netflix') && !beide.includes('Prime Video') && !beide.includes('ADN'), `Abo vor Kauf, nur deutscher Ton: ${beide}`)
+  assert.ok(zeigeWege(900112, 'TV', [weg('primevideo', { zugang: 'kauf' })]).includes('Prime Video'), 'nur Kauf: dann steht er da')
+  const teil = zeigeWege(900113, 'TV', [weg('netflix', { dubRanges: [{ from: 1, to: 6, dub: true }] }), weg('crunchyroll', {})], 6)
+  assert.ok(teil.includes('>Folgen 7–12<') && teil.includes('Crunchyroll') && !teil.includes('Netflix'), `nur Anbieter mit weiteren Folgen: ${teil}`)
+  /* „Nur auf Disc oder im TV“: weg, sobald es einen deutschen Stream gibt oder gab. */
+  const nurDisc = zeigeWege(900115, 'TV', [weg('netflix', { dub: false, dubRanges: undefined })])
+  assert.ok(nurDisc.includes('Nur auf Disc oder im TV'), `Stream ohne deutschen Ton zählt nicht: ${nurDisc}`)
+  assert.ok(zeigeWege(900116, 'TV', [], 0, [weg('joyn', { entferntAm: '2026-01-01' })]).includes('Du hast nichts verpasst.'), 'früher im Stream: nicht mehr hier')
+  assert.ok(zeigeWege(900117, 'TV', [], 0, [weg('joyn', { dub: false, dubRanges: undefined, entferntAm: '2026-01-01' })]).includes('Nur auf Disc oder im TV'), 'früherer Stream ohne Deutsch zählt nicht')
+  const film = zeigeWege(900114, 'MOVIE', [weg('netflix', { dubRanges: undefined })])
+  assert.ok(film.includes('Schon im Katalog') && film.includes('>Film<') && !film.includes('data-stufe'), `Film ohne Zahl: ${film}`)
+  speicher.delete('gesehenBis')
 }
 {
   /* Jahreszahl: im laufenden Jahr weggelassen, sonst angezeigt (`jahr` aus dem heutigen Tag). */

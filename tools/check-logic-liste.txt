@@ -134,6 +134,7 @@ pipeline/check-antwort-film-naht.ts
 pipeline/check-antwort-jetzt.ts
 pipeline/check-antwort-vorstart.ts
 pipeline/check-antwort-wiederholung.ts
+pipeline/check-wiederholung-start.ts
 pipeline/check-auf-deutsch-vorstart.ts
 pipeline/check-ausbleiben-messen.ts
 pipeline/check-ausgeblieben-text.ts
@@ -1193,6 +1194,7 @@ pipeline/check-prime-uebersicht.ts
 tools/wissen-kopf.mjs
 pipeline/check-weg-adresse-aus-jw.ts
 pipeline/check-verpasst-anteil.ts
+pipeline/check-verpasst-ohne-uhrzeit.ts
 pipeline/check-og-kennung.ts
 pipeline/check-katalog-ohne-weg.ts
 pipeline/check-katalog-pruefliste-bau.ts
@@ -1254,6 +1256,7 @@ pipeline/check-auto-release-je-titel.ts
 tools/daten-detektiv-regeln-rundgang.test.ts
 tools/daten-detektiv-regeln-meldungen.test.ts
 tools/daten-detektiv-regeln-zeit.test.ts
+tools/daten-detektiv-regeln-verpasst.test.ts
 tools/daten-detektiv-regeln-faellig.test.ts
 tools/daten-detektiv-seite-laden.test.ts
 tools/daten-detektiv-entschieden.test.ts

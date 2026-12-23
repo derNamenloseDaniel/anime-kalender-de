@@ -111,7 +111,7 @@ const imStream = html(
     tvVorbei: [],
   }),
 )
-pruefe('Panel: die Prime-Kanal-Pille unter den Streams trägt „Deutsch“ und die Folgen des Anbieters', (imStream.match(new RegExp(FOLGEN, 'g')) ?? []).length === 2 && imStream.includes('Prime Video (Crunchyroll)'), imStream.length)
+pruefe('Panel: die Prime-Kanal-Pille unter den Streams trägt „Deutsch“ und die Folgen des Anbieters', (imStream.match(new RegExp(FOLGEN, 'g')) ?? []).length === 2 && /Prime Video[\s\S]*Crunchyroll-Kanal/.test(imStream) && !imStream.includes('Prime Video (Crunchyroll)'), imStream.length)
 const ohneDe = terminHtml(titel({ streams: [cr({ dub: false })] }), primeKanal())
 pruefe('ohne Ja des Anbieters: weder Blase noch Folgen (Gegenprobe)', !ohneDe.includes('Deutsch') && !ohneDe.includes(FOLGEN), ohneDe.slice(0, 200))
 

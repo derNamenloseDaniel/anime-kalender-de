@@ -106,7 +106,7 @@ export function eventSummary(ev: ReleaseEvent, bis?: number): string {
 /** Bei „Im Angebot seit“ sagt der Titel schon „neu bei <Anbieter>“, dort entfällt die zweite Nennung. */
 function summaryOhneMarke(ev: ReleaseEvent, bis?: number): string {
   const text = summaryBasis(ev, bis)
-  return ev.zweitanbieter && !ev.imAngebot ? `${text} (neu bei ${anbieterName(ev.platform, ev.sender)})` : text
+  return (ev.zweitanbieter && !ev.imAngebot) || (ev.wiederholung && ev.imAngebot) ? `${text} (neu bei ${anbieterName(ev.platform, ev.sender)})` : text
 }
 
 function summaryBasis(ev: ReleaseEvent, bis?: number): string {

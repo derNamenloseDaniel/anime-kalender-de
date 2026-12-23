@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import type { PlatformId, ReleaseEvent, ReleaseType } from '../shared/types.ts'
 import { neuesteErschienen } from '../web/src/lib/gesehen.ts'
-import { ordneVerpasst, type VerpasstEintrag } from '../web/src/lib/verpasst.ts'
+import { ordneVerpasst, type Verfuegbar, type VerpasstEintrag } from '../web/src/lib/verpasst.ts'
 
 const HEUTE = '2026-12-07'
 const JETZT = '18:00'
@@ -20,9 +20,12 @@ const t = (titleId: number, date: string, platform: PlatformId, extra: Partial<R
 })
 const folge = (titleId: number, episode: number, date: string, extra: Partial<ReleaseEvent> = {}) => t(titleId, date, 'crunchyroll', { episode, ...extra })
 
-function ordne(termine: ReleaseEvent[], bis: Record<number, number> = {}, jetzt = JETZT, heute = HEUTE): Map<number, VerpasstEintrag> {
+/** Das Panel nennt nichts über den Kalender hinaus. */
+const nurKalender: Verfuegbar = () => undefined
+
+function ordne(termine: ReleaseEvent[], bis: Record<number, number> = {}, jetzt = JETZT, heute = HEUTE, verfuegbar = nurKalender): Map<number, VerpasstEintrag> {
   const favoriten = new Set(termine.map((e) => e.titleId))
-  return new Map(ordneVerpasst(termine, favoriten, bis, heute, jetzt).map((e) => [e.titelId, e]))
+  return new Map(ordneVerpasst(termine, favoriten, bis, heute, jetzt, verfuegbar).map((e) => [e.titelId, e]))
 }
 const kurz = (e: VerpasstEintrag | undefined) => e && { bereich: e.bereich, folgen: e.folgen, tage: e.tage.length, wo: e.wo, allesGesehen: e.allesGesehen }
 
@@ -36,6 +39,19 @@ const kurz = (e: VerpasstEintrag | undefined) => e && { bereich: e.bereich, folg
   assert.equal(neuesteErschienen([alt, { ...faellig, verlaesslich: true }], 900091, HEUTE, '16:00'), 8, 'verlässlich, aber vor der Uhrzeit: zählt nicht')
   assert.equal(neuesteErschienen([alt, faellig], 900091, '2026-12-08', '16:15'), 8, 'genau 24 h später noch fällig')
   assert.equal(neuesteErschienen([alt, faellig], 900091, '2026-12-08', '16:16'), 9, 'nach 24 h gilt sie als erschienen')
+}
+
+/* Ohne Uhrzeit (The Ramparts of Ice, 24.12.2026): am Tag selbst 12, ab 23:59 13; der Katalogstart zählt ab 00:00, mit Uhrzeit bleibt alles. */
+{
+  const netflix = (episode: number, date: string, extra: Partial<ReleaseEvent> = {}) => t(900092, date, 'netflix', { episode, ...extra })
+  const reihe = [netflix(12, '2026-12-17'), netflix(13, '2026-12-24')]
+  assert.equal(neuesteErschienen(reihe, 900092, '2026-12-24', '12:00'), 12, 'mittags: 12 von 13')
+  assert.deepEqual(ordne(reihe, {}, '12:00', '2026-12-24').get(900092)?.folgen, [12, 12])
+  assert.equal(neuesteErschienen(reihe, 900092, '2026-12-24', '23:59'), 13, '23:59: 13 von 13')
+  assert.equal(neuesteErschienen(reihe, 900092, '2026-12-25', '00:00'), 13, 'am Folgetag erst recht')
+  assert.equal(neuesteErschienen([netflix(13, '2026-12-24', { time: '09:00' })], 900092, '2026-12-24', '12:00'), 13, 'mit Uhrzeit unverändert')
+  const katalog = t(900093, '2026-12-24', 'netflix', { releaseType: 'batch', episodeCount: 12, katalog: 'belegt' })
+  assert.equal(neuesteErschienen([katalog], 900093, '2026-12-24', '00:00'), 12, 'Katalogstart ohne Uhrzeit: ab 00:00')
 }
 
 /* Bereich 1: alles Ungesehene kam an einem Tag. */
@@ -73,7 +89,7 @@ const kurz = (e: VerpasstEintrag | undefined) => e && { bereich: e.bereich, folg
   assert.deepEqual(kurz(m.get(900010)), { bereich: 'mehrmals', folgen: [11, 12], tage: 2, wo: ['Crunchyroll'], allesGesehen: 12 }, 'zwei Folgen an zwei Tagen, die künftige zählt nicht')
 }
 {
-  const m = ordne([folge(900011, 1, '2026-11-30'), folge(900011, 2, '2026-12-07')])
+  const m = ordne([folge(900011, 1, '2026-11-30'), folge(900011, 2, '2026-12-07', { time: '17:00' })])
   assert.equal(m.get(900011)?.bereich, 'mehrmals', 'leeres „gesehen bis“ mit zwei Folgen an zwei Tagen')
 }
 {
@@ -107,15 +123,52 @@ const kurz = (e: VerpasstEintrag | undefined) => e && { bereich: e.bereich, folg
   assert.equal(ordne(termine, { 900032: 6 }).size, 0, 'Stream gesehen: die Fernsehfolge macht ihn nicht wieder offen')
 }
 
+/* Bereich „Schon im Katalog“: Das Panel nennt mehr Stream-Folgen, als der Kalender Termine hat (Black Clover: 170 Folgen, einziger Termin eine Disc). */
+{
+  const da = (folgen: number, wo: string[], film = false): Verfuegbar => () => ({ folgen, wo, film })
+  const disc = t(900033, '2026-08-07', 'disc', { releaseType: 'disc' })
+  const bei = (bis: number, v = da(170, ['Crunchyroll', 'Netflix'])) => ordne([disc], bis ? { 900033: bis } : {}, JETZT, HEUTE, v).get(900033)
+  const katalog = (von: number) => ({ titelId: 900033, bereich: 'katalog', folgen: [von, 170], anzahl: 171 - von, film: false, tage: [], wo: ['Crunchyroll', 'Netflix'], allesGesehen: 170, angefangen: von > 1 })
+  assert.deepEqual(bei(0), katalog(1), 'nichts gesehen: alle 170, kein Disc-Datum')
+  assert.deepEqual(bei(1), katalog(2), 'eine gesehen: 169 bleiben')
+  assert.deepEqual(bei(169), katalog(170), 'eine offen')
+  assert.equal(bei(170), undefined, 'alle gesehen: weg')
+  assert.deepEqual(kurz(bei(0, da(1, ['Netflix'], true))), { bereich: 'katalog', folgen: [1, 1], tage: 0, wo: ['Netflix'], allesGesehen: 1 }, 'Film im Stream, der nur als Disc einen Termin hat')
+  assert.equal(bei(0, da(1, ['Netflix'], true))?.film, true)
+
+  /* In keinem Stream: Handel, bis alle Folgen gesehen sind (die Disc hat keine Folgennummer). */
+  assert.deepEqual(kurz(bei(3, da(12, []))), { bereich: 'tvHandel', folgen: undefined, tage: 1, wo: ['DVD / Blu-ray'], allesGesehen: 12 }, 'nur auf Disc, 3 von 12 gesehen')
+  assert.equal(bei(12, da(12, [])), undefined, 'nur auf Disc, alle gesehen')
+  assert.equal(bei(3, () => ({ folgen: 12, wo: [], film: false, imStream: true })), undefined, 'gibt oder gab es einen deutschen Stream, steht die Disc nicht mehr da')
+
+  /* Kalender und Panel: Die Termine gehen vor; sind sie gesehen, zählt, was das Panel darüber hinaus nennt. */
+  const stream = [folge(900034, 5, '2026-12-01')]
+  const mit = (bis: number) => ordne(stream, { 900034: bis }, JETZT, HEUTE, da(12, ['Netflix'])).get(900034)
+  assert.equal(mit(4)?.bereich, 'einmal', 'offener Termin geht vor')
+  assert.deepEqual([mit(5)?.bereich, mit(5)?.folgen], ['katalog', [6, 12]], 'Termin gesehen, Panel nennt 12')
+  const kino = t(900035, '2026-11-12', 'kino', { releaseType: 'movie' })
+  assert.equal(ordne([kino], {}, JETZT, HEUTE, da(1, [], true)).get(900035)?.bereich, 'kino', 'im Kino gelaufen, in keinem Stream')
+  assert.equal(ordne([kino], {}, JETZT, HEUTE, da(1, ['Netflix'], true)).get(900035)?.bereich, 'katalog', 'Kinofilm, der im Stream liegt')
+  assert.equal(ordne([t(900036, '2026-11-01', 'adn', { releaseType: 'batch', episodeCount: 24, imAngebot: true } as Partial<ReleaseEvent>)], {}, JETZT, HEUTE, da(24, ['ADN'])).size, 0, 'nur „im Angebot seit“: weiter nicht im Reiter')
+
+  /* Gefragt wird mit dem Stand des Nutzers, und ohne Datum steht der Titel hinter gleich vielen mit Datum. */
+  const gefragt: number[][] = []
+  ordne([disc], { 900033: 7 }, JETZT, HEUTE, (id, bis) => { gefragt.push([id, bis]); return undefined })
+  assert.deepEqual(gefragt, [[900033, 7]])
+  const reihe = [...ordne([disc, folge(900037, 1, '2020-01-01')], {}, JETZT, HEUTE, (id) => (id === 900033 ? { folgen: 1, wo: ['Netflix'], film: false } : undefined)).keys()]
+  assert.deepEqual(reihe, [900037, 900033], 'ohne Datum zuletzt')
+}
+
 /* Grenzen: Termin heute, noch nicht erschienen, kein Favorit, „im Angebot seit“. */
 {
   const heute = [folge(900040, 1, HEUTE, { time: '18:00' })]
   assert.equal(ordne(heute, {}, '17:59').size, 0, 'heute 18:00, jetzt 17:59: noch nicht erschienen')
   assert.equal(ordne(heute, {}, '18:00').get(900040)?.bereich, 'einmal', 'heute 18:00, jetzt 18:00: erschienen')
-  assert.equal(ordne([folge(900041, 1, HEUTE)], {}, '00:00').get(900041)?.bereich, 'einmal', 'heute ohne Uhrzeit: zählt den ganzen Tag (wie „gesehen bis“)')
+  assert.equal(ordne([folge(900041, 1, HEUTE)], {}, '23:58').get(900041), undefined, 'heute ohne Uhrzeit: noch nicht (wie Kasten und Pille)')
+  assert.equal(ordne([folge(900041, 1, HEUTE)], {}, '23:59').get(900041)?.bereich, 'einmal', 'ab 23:59 zählt sie')
   assert.equal(ordne([folge(900042, 1, '2026-12-08')], {}, '23:59').size, 0, 'morgen: noch nicht erschienen')
   assert.equal(ordne([t(900043, '2026-12-08', 'kino', { releaseType: 'movie' })]).size, 0, 'Kinostart morgen')
-  assert.equal(ordneVerpasst([folge(900044, 1, '2026-12-01')], new Set([1]), {}, HEUTE, JETZT).length, 0, 'kein Favorit')
+  assert.equal(ordneVerpasst([folge(900044, 1, '2026-12-01')], new Set([1]), {}, HEUTE, JETZT, nurKalender).length, 0, 'kein Favorit')
   const angebot = t(900045, '2026-11-01', 'adn', { releaseType: 'batch', episodeCount: 24, imAngebot: true } as Partial<ReleaseEvent>)
   assert.equal(ordne([angebot]).size, 0, '„im Angebot seit“ ohne Katalog-Urteil sagt nicht, wann es erschien')
   assert.equal(ordne([folge(900046, 7, '2026-12-01')], { 900046: 9 }).size, 0, '„gesehen bis“ über der neuesten Folge')
@@ -123,7 +176,7 @@ const kurz = (e: VerpasstEintrag | undefined) => e && { bereich: e.bereich, folg
 
 /* Reihenfolge: neuester Erscheinungstag zuerst. */
 {
-  const liste = ordneVerpasst([folge(900050, 1, '2026-11-01'), folge(900051, 1, '2026-12-01'), folge(900052, 1, '2026-11-15')], new Set([900050, 900051, 900052]), {}, HEUTE, JETZT)
+  const liste = ordneVerpasst([folge(900050, 1, '2026-11-01'), folge(900051, 1, '2026-12-01'), folge(900052, 1, '2026-11-15')], new Set([900050, 900051, 900052]), {}, HEUTE, JETZT, nurKalender)
   assert.deepEqual(liste.map((e) => e.titelId), [900051, 900052, 900050], 'neuester zuerst')
 }
 
@@ -158,7 +211,7 @@ const kurz = (e: VerpasstEintrag | undefined) => e && { bereich: e.bereich, folg
 /* Reihenfolge (15.12.2026): a) angefangen zuerst, b) weniger verpasste Folgen zuerst (ohne Anzahl hinten), c) neueste Folge zuerst. */
 {
   const reihenfolge = (termine: ReleaseEvent[], bis: Record<number, number> = {}) =>
-    ordneVerpasst(termine, new Set(termine.map((e) => e.titleId)), bis, HEUTE, JETZT).map((e) => e.titelId)
+    ordneVerpasst(termine, new Set(termine.map((e) => e.titleId)), bis, HEUTE, JETZT, nurKalender).map((e) => e.titelId)
   const folgen = (id: number, von: number, bis: number, date: string) => Array.from({ length: bis - von + 1 }, (_, i) => folge(id, von + i, date))
   /* a) angefangen mit vielen offenen Folgen vor nicht angefangen mit einer, obwohl die neuer ist. */
   assert.deepEqual(reihenfolge([...folgen(900300, 2, 9, '2026-11-20'), folge(900301, 1, '2026-12-06')], { 900300: 1 }), [900300, 900301], 'a) angefangen zuerst')

@@ -10187,6 +10187,14 @@
   ],
   "auto-101291-adn": [
     {
+      "url": "https://gw.api.animationdigitalnetwork.com/video/show/1313",
+      "name": "ADN API",
+      "gesehenAm": "2026-12-23",
+      "stand": "aktuell",
+      "gelesenAm": "2026-12-22",
+      "bestaetigt": "2026-12-05"
+    },
+    {
       "url": "https://gw.api.animationdigitalnetwork.com/show/1313",
       "name": "ADN API",
       "gesehenAm": "2026-11-29",
@@ -10201,6 +10209,14 @@
     }
   ],
   "auto-6547-adn": [
+    {
+      "url": "https://gw.api.animationdigitalnetwork.com/video/show/1304",
+      "name": "ADN API",
+      "gesehenAm": "2026-12-23",
+      "stand": "aktuell",
+      "gelesenAm": "2026-12-22",
+      "bestaetigt": "2026-12-10"
+    },
     {
       "url": "https://gw.api.animationdigitalnetwork.com/show/1304",
       "name": "ADN API",
@@ -10217,6 +10233,14 @@
   ],
   "auto-21685-adn": [
     {
+      "url": "https://gw.api.animationdigitalnetwork.com/video/show/1314",
+      "name": "ADN API",
+      "gesehenAm": "2026-12-23",
+      "stand": "aktuell",
+      "gelesenAm": "2026-12-22",
+      "bestaetigt": "2026-12-15"
+    },
+    {
       "url": "https://gw.api.animationdigitalnetwork.com/show/1314",
       "name": "ADN API",
       "gesehenAm": "2026-11-29",
@@ -10231,6 +10255,14 @@
     }
   ],
   "auto-6746-adn": [
+    {
+      "url": "https://gw.api.animationdigitalnetwork.com/video/show/1327",
+      "name": "ADN API",
+      "gesehenAm": "2026-12-23",
+      "stand": "aktuell",
+      "gelesenAm": "2026-12-22",
+      "bestaetigt": "2026-12-21"
+    },
     {
       "url": "https://gw.api.animationdigitalnetwork.com/show/1327",
       "name": "ADN API",

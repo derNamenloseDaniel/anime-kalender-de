@@ -13,22 +13,17 @@ function tagText(iso: string, jahr: string): string {
   return iso.startsWith(jahr) ? voll.slice(0, 6) : voll
 }
 
-const alleFilm = (e: VerpasstEintrag): boolean => e.tage.every((x) => x.releaseType === 'movie')
-
-/** Was offen ist und wann: „Folgen 9–13 · 3 Termine seit 01.11.“, „Kinostart 18.08.“, „Folge 4 · am 02.12.“. */
+/** Was offen ist und wann: „Folgen 9–13 · 3 Termine seit 01.11.“, „Kinostart 18.08.“, „Folge 4 · am 02.12.“; ohne Termin nur „Folgen 2–170“. */
 export function wasUndWann(e: VerpasstEintrag, jahr: string, t: Translate): string {
+  const was = e.film ? t('verpasst.film') : e.folgen && folgenText(e.folgen, t)
+  const letzter = e.tage.at(-1)
+  if (!letzter) return was ?? ''
   const erster = tagText(e.tage[0]!.date, jahr)
-  const letzter = e.tage.at(-1)!
   if (e.bereich === 'kino') return t('verpasst.kinostart', { d: erster })
-  /* Ein Film zählt in „gesehen bis“ als Folge 1; angezeigt wird er als Film. */
-  const folgen = alleFilm(e)
-    ? t('verpasst.film')
-    : e.folgen
-      ? folgenText(e.folgen, t)
-      : letzter.episode && letzter.platform === 'tv' ? t('verpasst.folge', { n: letzter.episode }) : undefined
+  const folgen = was ?? (letzter.episode && letzter.platform === 'tv' ? t('verpasst.folge', { n: letzter.episode }) : undefined)
   /* Mit Folgenspanne trägt die Marke die Anzahl; die Zeile nennt nur Spanne und Beginn („Folgen 1–11 · seit 04.10.“). */
   const wann = e.tage.length > 1
-    ? t(e.folgen && !alleFilm(e) ? 'verpasst.seit' : 'verpasst.termineSeit', { n: e.tage.length, d: erster })
+    ? t(e.folgen && !e.film ? 'verpasst.seit' : 'verpasst.termineSeit', { n: e.tage.length, d: erster })
     : t('verpasst.am', { d: tagText(letzter.date, jahr) })
   return folgen ? `${folgen} · ${wann}` : wann
 }
@@ -63,10 +58,10 @@ export function VerpasstKarte({ e, tag, data, jahr, oeffne, gesehen }: {
 }) {
   const { t } = useLang()
   const titel = data.titleById.get(e.titelId)
-  const name = titel ? anzeigeName(titel) : e.tage[0]!.name
+  const name = titel ? anzeigeName(titel) : (e.tage[0]?.name ?? '')
   const cover = titel?.coverImage
   /* Die Marke nennt die Anzahl offener Stream-Folgen; Film, Kino, Fernsehen und Handel haben keine Zahl. */
-  const anzahl = alleFilm(e) ? undefined : e.anzahl
+  const anzahl = e.film ? undefined : e.anzahl
   const mitMarke = anzahl !== undefined
   return (
     <li

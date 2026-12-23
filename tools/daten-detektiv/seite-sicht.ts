@@ -6,6 +6,8 @@ import { berechneAntwort } from '../../web/src/components/detail/antwort-berechn
 import { erstausgabeAlsNeuigkeit } from '../../web/src/components/detail/antwort-regeln.ts'
 import { titelMitTerminBereichen } from '../../web/src/components/detail/stream-bereiche.ts'
 import { EMPTY_FILTERS, filterTitles } from '../../web/src/lib/filters.ts'
+import { verfuegbarLautPanel } from '../../web/src/lib/verpasst-stream.ts'
+import type { Verfuegbar } from '../../web/src/lib/verpasst.ts'
 import { kartenPlattform } from '../../web/src/lib/wege-filter.ts'
 import { fuerBesucher } from '../../shared/nur-deutsch.ts'
 import type { Release, ReleaseEvent, Title } from '../../shared/types.ts'
@@ -32,6 +34,8 @@ export interface Sicht {
   sucheFindet: (t: Title, name: string) => boolean
   /** Der Anbieter, den die Kachel nennt. */
   kachelPlattform: (t: Title) => ReturnType<typeof kartenPlattform>
+  /** Was „Verpasst?“ über das Panel weiß. */
+  verfuegbar: Verfuegbar
 }
 
 /** Merkt sich das Ergebnis je Titel. */
@@ -45,7 +49,7 @@ function gemerkt<R>(rechne: (t: Title) => R): (t: Title) => R {
 
 function baueSicht(b: SeitenBestand): Sicht {
   const jetzt = jetztVon(b)
-  const { heute } = tagUndUhr(jetzt)
+  const { heute, uhr } = tagUndUhr(jetzt)
   const releases = fuerBesucher(b.releases)
   const je = jeTitel(releases)
   const releasesVon = (id: number): Release[] => je.get(id) ?? []
@@ -55,7 +59,8 @@ function baueSicht(b: SeitenBestand): Sicht {
   const ohneReleases = { releasesByTitle: new Map() } as never
   const sucheFindet = (t: Title, name: string): boolean => filterTitles([t], ohneReleases, { ...EMPTY_FILTERS, search: name }, heute, new Set()).length > 0
   const kachelPlattform: Sicht['kachelPlattform'] = (t) => kartenPlattform(t, releasesVon(t.id), EMPTY_FILTERS.excluded)
-  return { jetzt, heute, releases, events: fuerBesucher(b.events), releasesVon, panelTitel, antwortVon, neuigkeitVon, sucheFindet, kachelPlattform }
+  const verfuegbar = verfuegbarLautPanel({ titleById: new Map(b.titles.map((t) => [t.id, t])), releasesByTitle: je }, heute, uhr)
+  return { verfuegbar, jetzt, heute, releases, events: fuerBesucher(b.events), releasesVon, panelTitel, antwortVon, neuigkeitVon, sucheFindet, kachelPlattform }
 }
 
 const SICHTEN = new WeakMap<SeitenBestand, Sicht>()

@@ -168,13 +168,13 @@
     ]
   },
   {
-    "name": "pille.tsx:174 Teilbereich auch an abgeleitetem Deutsch",
+    "name": "pille.tsx:184 Teilbereich auch an abgeleitetem Deutsch",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "const schild: SchildArt = teilweise && istVollDeutsch(art) ? 'teilweise' : art",
         "ersetze": "const schild: SchildArt = teilweise ? 'teilweise' : art",
-        "zeile": 174
+        "zeile": 184
       }
     ],
     "tests": [
@@ -182,13 +182,13 @@
     ]
   },
   {
-    "name": "pille.tsx:174 Teilbereich wird nie gezeigt",
+    "name": "pille.tsx:184 Teilbereich wird nie gezeigt",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "const schild: SchildArt = teilweise && istVollDeutsch(art) ? 'teilweise' : art",
         "ersetze": "const schild: SchildArt = art",
-        "zeile": 174
+        "zeile": 184
       }
     ],
     "tests": [
@@ -196,13 +196,13 @@
     ]
   },
   {
-    "name": "pille.tsx:177 kein Vorlesetext bei voll deutsch",
+    "name": "pille.tsx:187 kein Vorlesetext bei voll deutsch",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "return istVollDeutsch(art) ? <span data-beleg={belegAttr} className=\"sr-only\">",
         "ersetze": "return false ? <span data-beleg={belegAttr} className=\"sr-only\">",
-        "zeile": 177
+        "zeile": 187
       }
     ],
     "tests": [
@@ -237,13 +237,13 @@
     ]
   },
   {
-    "name": "wege-zeilen.tsx:184 Teilweise zählt für den Kopf als voll",
+    "name": "wege-zeilen.tsx:182 Teilweise zählt für den Kopf als voll",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "vollDeutsch={istVollDeutsch(art) && !ab && !teil}",
         "ersetze": "vollDeutsch={istVollDeutsch(art) && !ab}",
-        "zeile": 184
+        "zeile": 182
       }
     ],
     "tests": [
@@ -251,12 +251,161 @@
     ]
   },
   {
-    "name": "wege-zeilen.tsx:151 Teilbereich nur an Nicht-Deutsch",
+    "name": "wege-zeilen.tsx:149 Teilbereich nur an Nicht-Deutsch",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "const teil = istVollDeutsch(art) ? teilweiseBereich(",
         "ersetze": "const teil = !istVollDeutsch(art) ? teilweiseBereich(",
+        "zeile": 149
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-schild.ts"
+    ]
+  },
+  {
+    "name": "wege-zeilen.tsx:233 Ausgabe ohne Deutsch ohne Schild",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/wege-zeilen.tsx",
+        "suche": "status={<DubStatus art=\"nurOmu\" />}",
+        "ersetze": "status={undefined}",
+        "zeile": 233
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-schild.ts"
+    ]
+  },
+  {
+    "name": "pille.tsx: kompakte Pille ohne Kanal",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/pille.tsx",
+        "suche": "zugaenge={<PrimeZugaenge anbieter={anbieter} />}",
+        "ersetze": "zugaenge={null}"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-schild.ts"
+    ]
+  },
+  {
+    "name": "wege-zeilen.tsx:151 Aufruf ohne Staffelangabe",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/wege-zeilen.tsx",
+        "suche": "today, t, staffelAngabe: staffelText })",
+        "ersetze": "today, t, staffelAngabe: undefined })",
+        "zeile": 151
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-staffel-anzeige-panel.ts"
+    ]
+  },
+  {
+    "name": "wege-zeilen.tsx:151 Aufruf ohne Termine",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/wege-zeilen.tsx",
+        "suche": "pillenAngabenMitFolge({ title, s, releases, folgenAngabe: teil",
+        "ersetze": "pillenAngabenMitFolge({ title, s, releases: [], folgenAngabe: teil",
+        "zeile": 151
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-schild.ts",
+      "npx tsx pipeline/check-pille-ab-blase.ts",
+      "npx tsx pipeline/check-panel-chips.ts",
+      "npx tsx pipeline/check-termin-pille.ts",
+      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts",
+      "npx tsx pipeline/check-stream-ab-disc-kopf.ts"
+    ]
+  },
+  {
+    "name": "wege-zeilen.tsx:355 Kaufweg: teilweise zählt als voll deutsch",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/wege-zeilen.tsx",
+        "suche": "vollDeutsch={deutsch && !teil}",
+        "ersetze": "vollDeutsch={deutsch}",
+        "zeile": 355
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-schild.ts"
+    ]
+  },
+  {
+    "name": "wege-zeilen.tsx:351 Kaufweg: Bereich doppelt in der zweiten Zeile",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/wege-zeilen.tsx",
+        "suche": "ranges?.length && !teil",
+        "ersetze": "ranges?.length",
+        "zeile": 351
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-schild.ts"
+    ]
+  },
+  {
+    "name": "wege-zeilen.tsx:356 Kaufweg: Schild ohne Bereich",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/wege-zeilen.tsx",
+        "suche": "<DubStatus art=\"belegt\" teilweise={teil} />",
+        "ersetze": "<DubStatus art=\"belegt\" />",
+        "zeile": 356
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-schild.ts"
+    ]
+  },
+  {
+    "name": "wege-zeilen.tsx:342 Kaufweg: Teilbereich nie",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/wege-zeilen.tsx",
+        "suche": "const teil = deutsch ? teilweiseBereich(ranges, undefined, false) : undefined",
+        "ersetze": "const teil = undefined as string | undefined",
+        "zeile": 342
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-schild.ts"
+    ]
+  },
+  {
+    "name": "wege-zeilen.tsx:151 Aufruf ohne Tag (Doppelung)",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/wege-zeilen.tsx",
+        "suche": "folgenAngabe: teil ? '' : folgenAngabe, today, t,",
+        "ersetze": "folgenAngabe: teil ? '' : folgenAngabe, t,",
+        "zeile": 151
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-schild.ts",
+      "npx tsx pipeline/check-pille-ab-blase.ts",
+      "npx tsx pipeline/check-panel-chips.ts",
+      "npx tsx pipeline/check-termin-pille.ts",
+      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts",
+      "npx tsx pipeline/check-stream-ab-disc-kopf.ts"
+    ]
+  },
+  {
+    "name": "wege-zeilen.tsx:151 Folgenangabe fehlt auch bei voll deutsch",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/wege-zeilen.tsx",
+        "suche": "folgenAngabe: teil ? '' : folgenAngabe",
+        "ersetze": "folgenAngabe: ''",
         "zeile": 151
       }
     ],
@@ -265,191 +414,13 @@
     ]
   },
   {
-    "name": "wege-zeilen.tsx:235 Ausgabe ohne Deutsch ohne Schild",
-    "aenderungen": [
-      {
-        "datei": "web/src/components/detail/wege-zeilen.tsx",
-        "suche": "status={<DubStatus art=\"nurOmu\" />}",
-        "ersetze": "status={undefined}",
-        "zeile": 235
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-schild.ts"
-    ]
-  },
-  {
-    "name": "wege-zeilen.tsx:167 Kanal-Pille ohne Kanalnamen",
-    "aenderungen": [
-      {
-        "datei": "web/src/components/detail/wege-zeilen.tsx",
-        "suche": "name={<PillenNameText n={pillenName(PLATFORMS[s.platform].name, s.kanal)} />}",
-        "ersetze": "name={PLATFORMS[s.platform].name}",
-        "zeile": 167
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-schild.ts"
-    ]
-  },
-  {
-    "name": "pille-name.ts:37 kurzer Name ohne „-Kanal“",
-    "aenderungen": [
-      {
-        "datei": "web/src/components/detail/pille-name.ts",
-        "suche": "{ kurz: `${kanal}-Kanal`, voll: `${anbieter} (${kanal})` }",
-        "ersetze": "{ kurz: `${kanal}`, voll: `${anbieter} (${kanal})` }",
-        "zeile": 37
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-schild.ts"
-    ]
-  },
-  {
-    "name": "pille-name.ts:37 voller Name ohne Anbieter",
-    "aenderungen": [
-      {
-        "datei": "web/src/components/detail/pille-name.ts",
-        "suche": "{ kurz: `${kanal}-Kanal`, voll: `${anbieter} (${kanal})` }",
-        "ersetze": "{ kurz: `${kanal}-Kanal`, voll: `${kanal}` }",
-        "zeile": 37
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-schild.ts"
-    ]
-  },
-  {
-    "name": "wege-zeilen.tsx:153 Aufruf ohne Staffelangabe",
-    "aenderungen": [
-      {
-        "datei": "web/src/components/detail/wege-zeilen.tsx",
-        "suche": "today, t, staffelAngabe: staffelText })",
-        "ersetze": "today, t, staffelAngabe: undefined })",
-        "zeile": 153
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-staffel-anzeige-panel.ts"
-    ]
-  },
-  {
-    "name": "wege-zeilen.tsx:153 Aufruf ohne Termine",
-    "aenderungen": [
-      {
-        "datei": "web/src/components/detail/wege-zeilen.tsx",
-        "suche": "pillenAngabenMitFolge({ title, s, releases, folgenAngabe: teil",
-        "ersetze": "pillenAngabenMitFolge({ title, s, releases: [], folgenAngabe: teil",
-        "zeile": 153
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-schild.ts",
-      "npx tsx pipeline/check-pille-ab-blase.ts",
-      "npx tsx pipeline/check-panel-chips.ts",
-      "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts",
-      "npx tsx pipeline/check-stream-ab-disc-kopf.ts"
-    ]
-  },
-  {
-    "name": "wege-zeilen.tsx:358 Kaufweg: teilweise zählt als voll deutsch",
-    "aenderungen": [
-      {
-        "datei": "web/src/components/detail/wege-zeilen.tsx",
-        "suche": "vollDeutsch={deutsch && !teil}",
-        "ersetze": "vollDeutsch={deutsch}",
-        "zeile": 358
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-schild.ts"
-    ]
-  },
-  {
-    "name": "wege-zeilen.tsx:354 Kaufweg: Bereich doppelt in der zweiten Zeile",
-    "aenderungen": [
-      {
-        "datei": "web/src/components/detail/wege-zeilen.tsx",
-        "suche": "ranges?.length && !teil",
-        "ersetze": "ranges?.length",
-        "zeile": 354
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-schild.ts"
-    ]
-  },
-  {
-    "name": "wege-zeilen.tsx:359 Kaufweg: Schild ohne Bereich",
-    "aenderungen": [
-      {
-        "datei": "web/src/components/detail/wege-zeilen.tsx",
-        "suche": "<DubStatus art=\"belegt\" teilweise={teil} />",
-        "ersetze": "<DubStatus art=\"belegt\" />",
-        "zeile": 359
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-schild.ts"
-    ]
-  },
-  {
-    "name": "wege-zeilen.tsx:345 Kaufweg: Teilbereich nie",
-    "aenderungen": [
-      {
-        "datei": "web/src/components/detail/wege-zeilen.tsx",
-        "suche": "const teil = deutsch ? teilweiseBereich(ranges, undefined, false) : undefined",
-        "ersetze": "const teil = undefined as string | undefined",
-        "zeile": 345
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-schild.ts"
-    ]
-  },
-  {
-    "name": "wege-zeilen.tsx:153 Aufruf ohne Tag (Doppelung)",
-    "aenderungen": [
-      {
-        "datei": "web/src/components/detail/wege-zeilen.tsx",
-        "suche": "folgenAngabe: teil ? '' : folgenAngabe, today, t,",
-        "ersetze": "folgenAngabe: teil ? '' : folgenAngabe, t,",
-        "zeile": 153
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-schild.ts",
-      "npx tsx pipeline/check-pille-ab-blase.ts",
-      "npx tsx pipeline/check-panel-chips.ts",
-      "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts",
-      "npx tsx pipeline/check-stream-ab-disc-kopf.ts"
-    ]
-  },
-  {
-    "name": "wege-zeilen.tsx:153 Folgenangabe fehlt auch bei voll deutsch",
-    "aenderungen": [
-      {
-        "datei": "web/src/components/detail/wege-zeilen.tsx",
-        "suche": "folgenAngabe: teil ? '' : folgenAngabe",
-        "ersetze": "folgenAngabe: ''",
-        "zeile": 153
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-schild.ts"
-    ]
-  },
-  {
-    "name": "wege-zeilen.tsx:153 zweite Zeile wiederholt den Bereich (einfache Bedingung)",
+    "name": "wege-zeilen.tsx:151 zweite Zeile wiederholt den Bereich (einfache Bedingung)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "folgenAngabe: teil ? '' : folgenAngabe",
         "ersetze": "folgenAngabe",
-        "zeile": 153
+        "zeile": 151
       }
     ],
     "tests": [

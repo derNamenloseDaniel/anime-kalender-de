@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-23T08:22:09.336Z",
+  "stand": "2026-12-23T20:42:23.538Z",
   "verweise": [
     {
       "titleId": 99629,
@@ -5726,6 +5726,17 @@
       "titel": "DRAMAtical Murder",
       "plattform": "crunchyroll",
       "url": "https://www.crunchyroll.com/de/dramatical-murder",
+      "seriesId": null,
+      "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
+      "geprueftAm": null,
+      "entferntAm": "2026-12-23",
+      "letzterWeg": true
+    },
+    {
+      "titleId": 20677,
+      "titel": "DRAMAtical Murder",
+      "plattform": "primevideo",
+      "url": "https://www.amazon.de/gp/video/detail/0UB4SA78D8SYA59JN6RTWUCQ40",
       "seriesId": null,
       "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
       "geprueftAm": null,

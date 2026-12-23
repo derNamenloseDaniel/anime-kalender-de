@@ -2,7 +2,7 @@ import type { Title } from '@shared/types.ts'
 import { anzeigeName } from '@shared/titles.ts'
 import type { Dataset } from '../lib/data.ts'
 import { kuerzungsHinweis } from '../lib/titel-bei-kuerzung.ts'
-import type { FilterLists } from '../lib/filters.ts'
+import { emptyLists, type FilterLists } from '../lib/filters.ts'
 import { kartenPlattform } from '../lib/wege-filter.ts'
 import { useLang } from '../lib/i18n.tsx'
 import { statusDerKachel, ueberschriftSagtStatus, type RelevanzArt } from '../lib/db-relevanz.ts'
@@ -75,7 +75,7 @@ export function DbKarte({ main, members, data, today, grouped, favorites, hidden
   // Eine Reihe gilt als ausgeblendet, sobald eine ihrer Staffeln es ist —
   // sonst käme das Cover über den Umweg der Fortsetzung doch wieder.
   const isHidden = members.some((m) => hidden.has(m.id))
-  const platform = (ausgeschlossen && kartenPlattform(main, releases, ausgeschlossen)) || (releases[0]?.platform ?? main.streams[0]?.platform)
+  const platform = (ausgeschlossen && kartenPlattform(main, releases, ausgeschlossen)) ?? kartenPlattform(main, releases, emptyLists())
   /**
    * Ein Titel ohne belegte deutsche Synchro. Er sieht bewusst anders
    * aus als der gepflegte Bestand: gestrichelter Rahmen, entsättigtes

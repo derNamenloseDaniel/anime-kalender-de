@@ -7,7 +7,7 @@ import { todayIso } from '../../shared/time.ts'
 import type { CrSerie } from './crunchyroll-dub.ts'
 import { crunchyrollSeriesId } from './crunchyroll.ts'
 import { serieAblegen } from './cr-frisch.ts'
-import { serieHinterFolge, serieLesen } from './crunchyroll-lesen.ts'
+import { serieHinterFolge, serieLesen, summeDeutsch } from './crunchyroll-lesen.ts'
 import type { KennungsDatei } from './cr-dub-kennungen.ts'
 import {
   CrunchyrollGesperrt,
@@ -75,10 +75,17 @@ async function loeseAuf(url: string, k: AdressKontext): Promise<{ seriesId?: str
   return { seriesId, art: befund.art, zeile: befund.zeile }
 }
 
+/** Die meisten deutschen Folgen, die ein Eintrag dieser Serie im Bestand trägt (eine Serie steht dort oft unter mehreren Adressen). */
+export function vorherDeutsch(bestand: ReadonlyMap<string, CrSerie>, seriesId: string): number {
+  let meiste = 0
+  for (const s of bestand.values()) if (s.seriesId === seriesId) meiste = Math.max(meiste, summeDeutsch(s.staffeln ?? []))
+  return meiste
+}
+
 /** Lesen und Ablegen einer Serie; `behalten` heißt: Ein Fehlersatz hat einen guten Eintrag nicht überschrieben. */
 async function leseUndLege(url: string, seriesId: string, k: AdressKontext): Promise<{ serie: CrSerie; behalten: boolean }> {
   const schon = k.jeSerie.get(seriesId)
-  const serie = schon ? { ...schon, url } : await serieLesen(k.quelle, url, seriesId, k.seitenHolen)
+  const serie = schon ? { ...schon, url } : await serieLesen(k.quelle, url, seriesId, k.seitenHolen, vorherDeutsch(k.bestand, seriesId))
   if (!schon) k.jeSerie.set(seriesId, serie)
   /*
     **Ein Fehlersatz überschreibt keinen guten Eintrag** (17.09.2026). Antwortet die

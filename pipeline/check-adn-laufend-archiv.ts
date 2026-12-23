@@ -86,7 +86,7 @@ function laufend(archiv: Record<number, unknown[]>, liste: number[], mitVdeListe
     const videos = Object.fromEntries(readdirSync(dir).map((d) => [Number(d.split('.')[0]), gelesen(d)]))
     const offenDatei = join(ordner, 'data', 'adn-anisearch-offen.json')
     const offen = existsSync(offenDatei) ? (JSON.parse(readFileSync(offenDatei, 'utf8')) as { serien: { showId: number; grund: string }[] }).serien : undefined
-    const katalog = (JSON.parse(readFileSync(join(ordner, 'data', 'adn-catalog.json'), 'utf8')) as { shows: { showId: number; anisearchId?: number }[] }).shows
+    const katalog = (JSON.parse(readFileSync(join(ordner, 'data', 'adn-catalog.json'), 'utf8')) as { shows: { showId: number; anisearchId?: number; episodes?: unknown[] }[] }).shows
     return { l, ausgabe: `${l.stdout}${l.stderr}`, videos, offen, katalog }
   } finally {
     rmSync(ordner, { recursive: true, force: true })
@@ -118,6 +118,7 @@ const mitBestand = laufend({ 3001: ALT }, [3001, 3004, 3005], [3001, 3004], best
 pruefe('Bestand: Lauf endet mit Exit 0', mitBestand.l.status === 0, mitBestand.ausgabe.slice(-400))
 pruefe('Bestand: Katalog hat 3001, 3005 und 3004', JSON.stringify(mitBestand.katalog.map((s) => s.showId)) === '[3001,3005,3004]', mitBestand.katalog)
 pruefe('Bestand: 3001 behält seine Kennung, 3005 und 3004 haben keine', JSON.stringify(mitBestand.katalog.map((s) => s.anisearchId ?? null)) === '[777,null,null]', mitBestand.katalog)
+pruefe('Bestand: die neue deutsche Folge der laufenden Serie 3001 steht sofort im Katalog, 3005 wurde nicht gefragt', JSON.stringify(mitBestand.katalog.slice(0, 2).map((s) => s.episodes?.length)) === '[1,0]', mitBestand.katalog)
 pruefe('Bestand: Liste der offenen führt alte 3005 (Grund bleibt) und neue 3004', JSON.stringify(mitBestand.offen?.map((o) => [o.showId, o.grund])) === '[[3004,"titelliste-fehlt"],[3005,"kein-kandidat"]]', mitBestand.offen)
 
 if (fehler) process.exit(1)

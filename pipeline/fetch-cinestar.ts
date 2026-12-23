@@ -221,6 +221,11 @@ function ordneZu(kandidaten: Kandidat[], titel: string): number | undefined {
   return treffer.size === 1 ? [...treffer][0] : undefined
 }
 
+/** Vorstellungen mit lesbarem Tag und bekannter Fassung, über alle Filme (nicht nur Anime): 0 heißt, das Format passt nicht mehr. */
+function lesbareVorstellungen(filme: CsFilm[]): number {
+  return filme.flatMap((f) => f.showtimes ?? []).filter((s) => /^\d{4}-\d{2}-\d{2}/.test(s.datetime ?? '') && fassungAus(s.attributes) !== 'unbekannt').length
+}
+
 /** Trägt die Vorstellungen eines Films in seine Sammlung ein. */
 function trageVorstellungen(bestand: Sammlung, vorstellungen: Vorstellung[], stadt: string): void {
   for (const s of vorstellungen) {
@@ -276,9 +281,10 @@ async function sammleStandorte(
   abstandMs: number,
   kinos: Kino[],
   kandidaten: Kandidat[],
-): Promise<{ filme: Map<string, Sammlung>; fehler: number }> {
+): Promise<{ filme: Map<string, Sammlung>; fehler: number; lesbar: number }> {
   const filme = new Map<string, Sammlung>()
   let fehler = 0
+  let lesbar = 0
 
   for (const [i, kino] of kinos.entries()) {
     await sleep(abstandMs)
@@ -289,10 +295,12 @@ async function sammleStandorte(
     }
     const stadt = kino.city ?? kino.name ?? String(kino.id)
 
-    for (const f of alsListe<CsFilm>(daten)) nimmFilmAuf(filme, f, stadt, kandidaten)
+    const programm = alsListe<CsFilm>(daten)
+    lesbar += lesbareVorstellungen(programm)
+    for (const f of programm) nimmFilmAuf(filme, f, stadt, kandidaten)
     if ((i + 1) % 15 === 0) log(`  ${i + 1}/${kinos.length} Standorte`)
   }
-  return { filme, fehler }
+  return { filme, fehler, lesbar }
 }
 
 /** Was schon gelaufen ist, hilft dem Kalender nicht mehr. */
@@ -337,14 +345,19 @@ function meldeErgebnis(ergebnis: Record<string, Sammlung>, fehler: number): void
  * es keine; Frist-Kommentar in `tools/quellen-fristen.mjs`). Ohne `gearbeitet`
  * zählte 0 Filme als Misserfolg: `lastOk` blieb am 23.11. stehen, und der
  * Alarm „seit 18 Tagen ohne Erfolg“ kam trotz grünem Wochenlauf (11.12.2026).
- * Gearbeitet heißt: mindestens ein Standort antwortete.
+ * Gearbeitet heißt: mindestens ein Standort antwortete und das Kinoprogramm war lesbar.
+ *
+ * „Kein Anime“ steht deshalb in `LEER_OK` (`tools/quellen-leer.mjs`), ein geändertes Format nicht: Zeigen alle Standorte zusammen keine
+ * Vorstellung mit Tag und Fassung, ist der Lauf ein Misserfolg (21.12.2026).
  */
 export function gesundheitMeldung(
   standorte: number,
   fehler: number,
   filme: number,
+  lesbar: number,
 ): [number, string | undefined, number] {
   const erreicht = standorte - fehler
+  if (erreicht > 0 && lesbar === 0) return [filme, 'keine Vorstellung mit Tag und Fassung lesbar (Format geändert?)', 0]
   const err = erreicht <= 0 ? 'kein Standort erreichbar' : fehler ? `${fehler} Standorte nicht erreichbar` : undefined
   return [filme, err, Math.max(erreicht, 0)]
 }
@@ -362,14 +375,14 @@ export async function main(abruf: Abruf = holeJson, abstandMs = ABSTAND_MS): Pro
   const titles = readJson<Title[]>('public/data/titles.json', [])
   const kandidaten = baueKandidaten(titles)
 
-  const { filme, fehler } = await sammleStandorte(abruf, abstandMs, kinos, kandidaten)
+  const { filme, fehler, lesbar } = await sammleStandorte(abruf, abstandMs, kinos, kandidaten)
   const ergebnis = nurKuenftige(filme, todayIso())
 
   writeJson(ZIEL, { geholtAm: new Date().toISOString(), standorte: kinos.length, filme: ergebnis })
 
   meldeErgebnis(ergebnis, fehler)
 
-  recordSource('cinestar', ...gesundheitMeldung(kinos.length, fehler, Object.keys(ergebnis).length))
+  recordSource('cinestar', ...gesundheitMeldung(kinos.length, fehler, Object.keys(ergebnis).length, lesbar))
 }
 
 if (process.argv[1]?.endsWith('fetch-cinestar.ts')) await main()

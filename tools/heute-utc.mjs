@@ -26,6 +26,7 @@ import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import ts from 'typescript'
 import { ratscheExit, wirksamOderNull } from './ratsche-main.mjs'
+import { kannEnthalten } from './text-vorfilter.mjs'
 
 const WURZEL = resolve(import.meta.dirname, '..')
 const ORDNER = /^(pipeline|tools|shared|worker|web)\//
@@ -140,6 +141,8 @@ function merkeBindung(n, bind) {
 
 /** Fundstellen `pfad:zeile` einer Quelle, eine je Vorkommen. */
 export function stellenInQuelle(pfad, text) {
+  // Jeder Fund braucht `toISOString` oder `toJSON` im Text.
+  if (!kannEnthalten(text, [...KOPF_ISO])) return []
   const sf = ts.createSourceFile(pfad, text, ts.ScriptTarget.Latest, true)
   const bind = neueBindungen()
   const funde = []

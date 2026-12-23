@@ -17,12 +17,12 @@
   },
   {
     "name": "heute-utc.test:257 Netz-Zweig des echten Wächters entfällt",
-    "aenderungen": [{ "datei": "tools/heute-utc.test.mjs", "suche": "if (echt.status === 3) {", "ersetze": "if (false) {", "zeile": 257 }],
+    "aenderungen": [{ "datei": "tools/heute-utc.test.mjs", "suche": "if (echt.status === 3) {", "ersetze": "if (false) {", "zeile": 258 }],
     "tests": ["node tools/netz-aufrufer-test.test.mjs"]
   },
   {
     "name": "uhr-in-tests.test:537 Netz-Zweig des echten Wächters entfällt",
-    "aenderungen": [{ "datei": "tools/uhr-in-tests.test.mjs", "suche": "if (echt.status === 3) {", "ersetze": "if (false) {", "zeile": 563 }],
+    "aenderungen": [{ "datei": "tools/uhr-in-tests.test.mjs", "suche": "if (echt.status === 3) {", "ersetze": "if (false) {", "zeile": 566 }],
     "tests": ["node tools/netz-aufrufer-test.test.mjs"]
   },
   {
@@ -62,12 +62,12 @@
   },
   {
     "name": "heute-utc:188 Netzfehler endet mit Exit 1",
-    "aenderungen": [{ "datei": "tools/heute-utc.mjs", "suche": "if (!wirksam) return ratscheExit()", "ersetze": "if (!wirksam) return 1", "zeile": 188 }],
+    "aenderungen": [{ "datei": "tools/heute-utc.mjs", "suche": "if (!wirksam) return ratscheExit()", "ersetze": "if (!wirksam) return 1", "zeile": 191 }],
     "tests": ["node tools/ratsche-main-verdrahtung.test.mjs"]
   },
   {
     "name": "uhr-in-tests:347 Netzfehler endet mit Exit 1",
-    "aenderungen": [{ "datei": "tools/uhr-in-tests.mjs", "suche": "if (!grenzen) return ratscheExit()", "ersetze": "if (!grenzen) return 1", "zeile": 347 }],
+    "aenderungen": [{ "datei": "tools/uhr-in-tests.mjs", "suche": "if (!grenzen) return ratscheExit()", "ersetze": "if (!grenzen) return 1", "zeile": 359 }],
     "tests": ["node tools/ratsche-main-verdrahtung.test.mjs"]
   },
   {

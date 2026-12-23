@@ -24,7 +24,7 @@ export function KartenText({ main, t, keinDub, favorite, statusZeigen, status, g
   gruppe: RelevanzArt | undefined
   ab: string | undefined
   staffel: string | undefined
-  platform: PlatformId
+  platform: PlatformId | undefined
 }) {
   return (
     <>

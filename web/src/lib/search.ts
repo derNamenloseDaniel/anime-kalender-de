@@ -309,6 +309,21 @@ export function normalize(value: string): string {
   return neu
 }
 
+/** Satzzeichen mitten im Wort: nur dort ändert das Weglassen etwas an den Wörtern eines Namens. */
+const ZEICHEN_IM_WORT = /[\p{L}\p{N}][^\p{L}\p{N}\s]+[\p{L}\p{N}]/u
+const ohneZeichen = new Map<string, string>()
+
+/** Der normalisierte Name ohne Satzzeichen, Leerzeichen bleiben: „Yu-Gi-Oh! Der Film" → „yugioh der film". */
+function ohneSatzzeichen(value: string): string {
+  const gemerkt = ohneZeichen.get(value)
+  if (gemerkt !== undefined) return gemerkt
+  const name = normalize(value)
+  const neu = ZEICHEN_IM_WORT.test(name) ? name.replace(/[^\p{L}\p{N}\s]+/gu, '') : name
+  if (ohneZeichen.size >= NORMALISIERT_MAX) ohneZeichen.clear()
+  ohneZeichen.set(value, neu)
+  return neu
+}
+
 /**
  * Zerlegt in Wörter.
  *
@@ -405,7 +420,7 @@ function wortTrifftUngefaehr(suchwort: string, heuhaufen: string[]): boolean {
 }
 
 /**
- * Stufe 1: Jedes Suchwort muss als Teilzeichenkette vorkommen.
+ * Stufe 1: Jedes Suchwort muss als Teilzeichenkette vorkommen, mit oder ohne die Satzzeichen des Feldes („yugioh" in „Yu-Gi-Oh!").
  *
  * `felder` ist alles, was durchsucht werden darf — Titel in allen drei
  * Sprachen, dazu Studio, Genres und Keywords.
@@ -413,7 +428,7 @@ function wortTrifftUngefaehr(suchwort: string, heuhaufen: string[]): boolean {
 export function trifftGenau(suchwoerter: string[], felder: string[]): boolean {
   if (!suchwoerter.length) return true
   const heu = felder.map(normalize)
-  return suchwoerter.every((w) => heu.some((h) => h.includes(w)))
+  return suchwoerter.every((w) => heu.some((h) => h.includes(w)) || felder.some((f) => ohneSatzzeichen(f).includes(w)))
 }
 
 /** Stufe 2: Jedes Suchwort muss einem Titelwort ähneln. */

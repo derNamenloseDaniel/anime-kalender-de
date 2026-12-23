@@ -5,11 +5,9 @@
  */
 import { antwortKopf } from '../../web/src/components/detail/antwort-kopf.tsx'
 import { stufeTitelEin, ueberschriftSagtStatus, type RelevanzArt } from '../../web/src/lib/db-relevanz.ts'
-import { EMPTY_FILTERS, filterTitles } from '../../web/src/lib/filters.ts'
 import { translate } from '../../web/src/lib/i18n.tsx'
 import { trifftGenau, woerter } from '../../web/src/lib/search.ts'
 import { istOhneBelegteSynchro } from '../../web/src/lib/titel-sortierung.ts'
-import { kartenPlattform } from '../../web/src/lib/wege-filter.ts'
 import { titleStatus } from '../../shared/logic.ts'
 import { anzeigeName } from '../../shared/titles.ts'
 import { anbieterName, STATUS_LABEL, type Release, type ReleaseStatus, type Title } from '../../shared/types.ts'
@@ -97,11 +95,10 @@ export function kastenVerneint(b: Bestand): Regel {
 export function sucheFindetNameNicht(b: Bestand): Regel {
   const s = sichtVon(b)
   const liste = kacheln(b)
-  const daten = { releasesByTitle: new Map() } as never
   const treffer = liste
     .filter((t) => {
       const name = anzeigeName(t)
-      const gefunden = filterTitles([t], daten, { ...EMPTY_FILTERS, search: name }, s.heute, new Set()).length > 0
+      const gefunden = s.sucheFindet(t, name)
       return !gefunden && !trifftGenau(woerter(name), b.synonyme?.[t.id] ?? [])
     })
     .map((t) => fund(t, `Suche nach „${anzeigeName(t)}“ (so steht es auf der Kachel) findet den Titel nicht`))
@@ -116,7 +113,7 @@ export function kachelNenntKeinenStream(b: Bestand): Regel {
   const mitStream = kacheln(b).filter((t) => (t.streams ?? []).some((w) => w.dub === true))
   const treffer: Treffer[] = []
   for (const t of mitStream) {
-    const p = kartenPlattform(t, s.releasesVon(t.id), EMPTY_FILTERS.excluded)
+    const p = s.kachelPlattform(t)
     if (!p || !KEIN_STREAM.has(p)) continue
     const wege = [...new Set(t.streams.filter((w) => w.dub === true).map((w) => anbieterName(w.platform)))]
     treffer.push(fund(t, `Kachel nennt „${anbieterName(p)}“, auf Deutsch streambar bei ${wege.join(', ')}`))

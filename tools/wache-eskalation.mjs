@@ -5,6 +5,7 @@
  * Kehrt das Schweigen über die **doppelte** Frist hinaus wieder, wird es zur `ALARM`-Zeile in `laeufe-aufraeumen`.
  */
 import { readFileSync } from 'node:fs'
+import { HANDLAEUFE } from './cr-handlaeufe.mjs'
 import { FRISTEN } from './quellen-fristen.mjs'
 
 const TAG_MS = 86_400_000
@@ -15,7 +16,7 @@ const TAG_MS = 86_400_000
  */
 export const STANDARD_FRIST_TAGE = 4
 /** Läuft nur von Daniels Rechner (anonymes Crunchyroll-Token mit deutscher Region), nie aus der Cloud. */
-export const DANIELS_HANDGRIFF = new Set(['cr-einzelwerke', 'cr-filmbloecke'])
+export const DANIELS_HANDGRIFF = new Set(HANDLAEUFE)
 
 /**
  * `frist` in Tagen (kein Wert → keine Eskalation), `letzterErfolg` als ISO-Zeit oder leer („noch nie“).
@@ -31,19 +32,22 @@ export function eskalation(name, frist, letzterErfolg, jetztMs) {
   return { eskalieren: true, tage, text: `ALARM Quelle ${name} ${seit} ohne Erfolg (Frist ${frist} Tage, Eskalation ab ${2 * frist})${hand}` }
 }
 
-/** Alle Alarmzeilen zu einem Gesundheitsstand `{ name: { lastOk } }`, nach Name sortiert. */
-export function eskalationsZeilen(gesundheit, jetztMs, fristen = FRISTEN, zusatz = () => '') {
+/**
+ * Alle Alarmzeilen zu einem Gesundheitsstand `{ name: { lastOk } }`, nach Name sortiert. `wartende(name)` nennt bei Handläufen die Titel, die
+ * auf den Lauf warten (`cr-handlaeufe.mjs`): eine leere Liste heißt nichts zu tun, kein Alarm; `undefined` lässt die Frist allein entscheiden.
+ */
+export function eskalationsZeilen(gesundheit, jetztMs, fristen = FRISTEN, zusatz = () => '', wartende = () => undefined) {
   return Object.keys(gesundheit)
     .sort()
     .map((name) => ({ name, e: eskalation(name, fristen[name] ?? STANDARD_FRIST_TAGE, gesundheit[name]?.lastOk, jetztMs) }))
-    .filter(({ e }) => e.eskalieren)
+    .filter(({ name, e }) => e.eskalieren && wartende(name)?.length !== 0)
     .map(({ name, e }) => e.text + zusatz(name, gesundheit[name]))
 }
 
 /** Liest den Stand aus `datei`; nicht lesbar ist selbst eine Zeile, nie Schweigen. */
-export function eskalationsText(datei, jetztMs, zusatz) {
+export function eskalationsText(datei, jetztMs, zusatz, wartende) {
   try {
-    return eskalationsZeilen(JSON.parse(readFileSync(datei, 'utf8')), jetztMs, FRISTEN, zusatz)
+    return eskalationsZeilen(JSON.parse(readFileSync(datei, 'utf8')), jetztMs, FRISTEN, zusatz, wartende)
   } catch (fehler) {
     return [`ALARM? ${datei} nicht lesbar: ${fehler.message}`]
   }

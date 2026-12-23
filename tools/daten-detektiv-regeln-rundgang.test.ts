@@ -134,13 +134,22 @@ const bestand = (b: Partial<Bestand>): Bestand => ({ ...leer, heute: HEUTE, jetz
 {
   const teil2 = titel(1, { titleEn: 'Orient Part 2', titleRomaji: 'Orient: Awajishima Gekitou-hen' })
   const deutsch = titel(2, { titleDe: 'Die Tagebücher der Apothekerin', titleRomaji: 'Kusuriya no Hitorigoto' })
-  const r = sucheFindetNameNicht(bestand({ titles: [teil2, deutsch, { ...titel(3, { titleEn: 'Orient Part 2' }), os: true } as Title] }))
+  const titles = [teil2, deutsch, { ...titel(3, { titleEn: 'Orient Part 2' }), os: true } as Title]
+  assert.deepEqual(keys(sucheFindetNameNicht(bestand({ titles }))), [], 'die Suche kennt den angezeigten Namen')
+  assert.equal(sichtVon(bestand({ titles })).sucheFindet(deutsch, 'Voltron'), false, 'ein fremder Name findet ihn nicht')
+  /* Rückfall nachgestellt: Gesucht wird wieder nur im Rohnamen. */
+  const nurRohname = (b: Bestand): Bestand => {
+    const echt = sichtVon(b).sucheFindet
+    sichtVon(b).sucheFindet = (t, name) => t.id !== 1 && echt(t, name)
+    return b
+  }
+  const r = sucheFindetNameNicht(nurRohname(bestand({ titles })))
   assert.equal(r.id, 'DD-36')
   assert.deepEqual(keys(r), ['1'], 'die Kachel sagt „Teil 2“, gesucht wird in „Part 2“')
   assert.match(r.treffer[0]!.text, /Suche nach „Orient Teil 2“/)
   assert.equal(r.geprueft, 2)
-  assert.deepEqual(keys(sucheFindetNameNicht(bestand({ titles: [teil2], synonyme: { 1: ['Orient Teil 2'] } }))), [], 'ein Synonym mit dem Namen genügt')
-  assert.deepEqual(keys(sucheFindetNameNicht(bestand({ titles: [teil2], synonyme: { 1: ['Orient'] } }))), ['1'], 'ein Synonym ohne alle Wörter genügt nicht')
+  assert.deepEqual(keys(sucheFindetNameNicht(nurRohname(bestand({ titles: [teil2], synonyme: { 1: ['Orient Teil 2'] } })))), [], 'ein Synonym mit dem Namen genügt')
+  assert.deepEqual(keys(sucheFindetNameNicht(nurRohname(bestand({ titles: [teil2], synonyme: { 1: ['Orient'] } })))), ['1'], 'ein Synonym ohne alle Wörter genügt nicht')
 }
 
 // ---- DD-37: Disc-Zeile gegen Kalender ----
@@ -204,7 +213,11 @@ const bestand = (b: Partial<Bestand>): Bestand => ({ ...leer, heute: HEUTE, jetz
 {
   const titles = [titel(1), titel(2), titel(3, { streams: [weg({ dub: undefined })] }), titel(4), titel(5), titel(6), titel(7, { streams: [weg(), weg({ platform: 'netflix' }), weg({ platform: 'adn', dub: false })] })]
   const releases = [disc('a', 1, '2027-02-19'), release('b', 2, '2026-01-01'), disc('b2', 2, '2027-02-19'), disc('c', 3, '2027-02-19'), release('d', 4, '2026-09-24', { platform: 'tv' }), release('e', 5, '2026-08-18', { platform: 'kino', releaseType: 'movie' }), disc('g', 7, '2027-02-19')]
-  const r = kachelNenntKeinenStream(bestand({ titles, releases }))
+  const b = bestand({ titles, releases })
+  assert.deepEqual(keys(kachelNenntKeinenStream(b)), [], 'die Kachel nennt den deutschen Stream')
+  /* Rückfall nachgestellt: Die Kachel nennt das erste Release. */
+  sichtVon(b).kachelPlattform = (t) => sichtVon(b).releasesVon(t.id)[0]?.platform ?? t.streams[0]?.platform
+  const r = kachelNenntKeinenStream(b)
   assert.equal(r.id, 'DD-40')
   assert.deepEqual(keys(r), ['1', '4', '5', '7'], 'Disc, TV und Kino vorn; Stream vorn, Titel ohne deutschen Stream und Titel ohne Termin nicht')
   assert.match(r.treffer[0]!.text, /Kachel nennt „DVD \/ Blu-ray“, auf Deutsch streambar bei Crunchyroll$/)

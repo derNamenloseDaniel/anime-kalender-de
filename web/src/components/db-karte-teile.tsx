@@ -1,5 +1,6 @@
 /** Teile der Datenbank-Kachel: Cover mit Marken und Knöpfen, Textblock mit Status und Plattform. */
 
+import { CoverStreifen } from './cover-streifen.tsx'
 import type { PlatformId, ReleaseStatus, Title } from '@shared/types.ts'
 import { useLang, type Translate } from '../lib/i18n.tsx'
 import { kuerzungsHinweis } from '../lib/titel-bei-kuerzung.ts'
@@ -129,9 +130,9 @@ export function KartenCover({ main, keinDub, members, t, today, favorite, onTogg
       */}
       <LinkeMarken main={main} angekuendigt={keinDub && members.some(titelSynchroAngekuendigt)} />
       {keinDub && (
-        <span className="absolute inset-x-0 bottom-0 ak-immer-dunkel bg-ak-grund/80 px-1.5 py-1 text-center text-[11px] font-semibold uppercase tracking-wide text-ak-text backdrop-blur-[1px]">
+        <CoverStreifen className="ak-immer-dunkel bg-ak-grund/80 text-[11px] font-semibold text-ak-text backdrop-blur-[1px]">
           {t(members.every((m) => erscheintErst(m, today)) ? 'geplant.marke' : 'db.noDubBadge')}
-        </span>
+        </CoverStreifen>
       )}
       <KartenKnoepfe
         favorite={favorite}

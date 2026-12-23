@@ -28,8 +28,12 @@ if (!process.env.AK_ROOT) {
   for (const lauf of ['bestand', 'kunst']) {
     const wo = mkdtempSync(join(tmpdir(), 'staffel-folge-tv-schleife-'))
     try {
-      /* Ohne `data/` im Text: `tools/check-workflows.mjs` hielte die Eingaben sonst für Schreibziele der Pipeline. */
-      for (const d of ['tv-programm.json', 'wikipedia-folgen.json', 'curated/horizonte-staffeln.yaml', 'curated/pokemon-staffeln.yaml', 'kino-ankuendigungen.yaml', 'ankuendigungen.yaml', 'ohne-synchro-von-hand.yaml'].map((n) => join('data', n))) {
+      /*
+        Die Sammlerdateien stehen mit Pfad da (`check-sammler-lesezugriffe.ts` sieht sie so), die Handdateien ohne `data/`:
+        `tools/check-workflows.mjs` hielte sie in einer schreibenden Datei sonst für Schreibziele der Pipeline.
+      */
+      const hand = ['curated/horizonte-staffeln.yaml', 'curated/pokemon-staffeln.yaml', 'kino-ankuendigungen.yaml', 'ankuendigungen.yaml', 'ohne-synchro-von-hand.yaml'].map((n) => join('data', n))
+      for (const d of ['data/tv-programm.json', 'data/wikipedia-folgen.json', ...hand]) {
         mkdirSync(dirname(join(wo, d)), { recursive: true })
         cpSync(join(repo, d), join(wo, d))
       }

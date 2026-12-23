@@ -1221,6 +1221,7 @@ pipeline/check-anbieter-umwandeln-luecken.ts
 pipeline/check-anbieter-luecken-bericht.ts
 pipeline/check-pille-schild.ts
 pipeline/check-pille-je-anbieter.ts
+pipeline/check-pille-je-shop.ts
 pipeline/check-cours-teile.ts
 pipeline/check-aniverse-wird-kanal.ts
 pipeline/check-aniverse-wird-kanal-abschluss.ts

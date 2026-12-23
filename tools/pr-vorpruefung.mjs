@@ -212,6 +212,9 @@ function uhrRot(dateien) {
   return [eigene.length ? `${rot[0]}\nEchte Uhr in Dateien dieses PR: ${eigene.join(', ')}` : rot[0]]
 }
 
+/** Die Uhr-Prüfung liest nur Code und ihre Grenzdatei; bei reinem Daten- oder Doku-Diff entfallen ihre rund 15 s. */
+export const uhrBetroffen = (dateien) => dateien.some((d) => /\.[cm]?[jt]sx?$/.test(d) || d === 'tools/uhr-in-tests-grenzen.json')
+
 /** Die Vorprüfung endet spätestens nach so vielen Sekunden (Auftrag 22.12.2026: höchstens zwei Minuten); betroffene Prüfungen bekommen den Rest. */
 const GESAMT_S = 110
 
@@ -274,7 +277,7 @@ function main() {
   }
   const beleg = rotBeleg({ nameStatus, diff: diffNull, text, lies })
   const ankerZiel = ankerZielRot({ nameStatus, diff: diffNull, text, lies, liesBasis })
-  const rot = [...urteil.rot, ...listenRot(lies), ...werkzeug, ...umfangRot(), ...uhrRot(dateien), ...botPfade, ...kindFrist, ...zeilenAnker, ...lastRot(dateien, (s, n, m) => waechterRot(s, n, m.length ? ['--dateien', ...m] : [])), ...versionRot(basisRef), ...leerraum, ...leck, ...prtextRot(nameStatus), ...beleg.rot, ...ankerZiel, ...diffGroesse(basisRef)]
+  const rot = [...urteil.rot, ...listenRot(lies), ...werkzeug, ...umfangRot(), ...(uhrBetroffen(dateien) ? uhrRot(dateien) : []), ...botPfade, ...kindFrist, ...zeilenAnker, ...lastRot(dateien, (s, n, m) => waechterRot(s, n, m.length ? ['--dateien', ...m] : [])), ...versionRot(basisRef), ...leerraum, ...leck, ...prtextRot(nameStatus), ...beleg.rot, ...ankerZiel, ...diffGroesse(basisRef)]
   const pruefungen = betroffen(basisRef)
   rot.push(...pruefungen.rot)
   const hinweise = [...hinweiseVon({ gelb: urteil.gelb, dateien, nameStatus, text, lies, liesBasis }), ...beleg.gelb, ...verdrahtungHinweise({ nameStatus, diff: diffNull }), ...pruefungen.gelb]

@@ -6,6 +6,8 @@ import { schreibeStreamingVorher } from '../../shared/streaming-vorher.ts'
 import { ladeKatalogBelegEintraege, katalogBeobachtungen, schreibeKatalogReleaseVonHand } from '../lib/katalog-belege.ts'
 import { loeseFolgenzahlAnnahmen, loeseStarttagVermutungen, vermutungenMitBeleg } from '../../shared/vermutung-beleg.ts'
 import { schreibeCoursHinweise } from '../lib/cours.ts'
+import { bestaetigeFaellige } from '../lib/faellig-bestaetigung.ts'
+import { ladeHandbelege } from '../lib/dub-confirmed.ts'
 import { log, readJson, warn } from '../lib/util.ts'
 import { pruefeErgebnis } from '../lib/pruefung.ts'
 import { brichAbBeiWiderspruch } from '../lib/bau-widerspruch.ts'
@@ -71,19 +73,9 @@ export function schreibeTvAuskunft(events: ReleaseEvent[], releases: Release[], 
   schreibeZweitanbieterMitMeldung(events, releases, titles)
 }
 
-/** Meldetag je Anime2You-Adresse: aus den gelesenen Meldungen, ersatzweise aus dem Veröffentlichungsdatum am Beleg. */
-function ladeMeldetage(releases: Release[]): Map<string, string> {
-  const meldetage = new Map<string, string>()
-  for (const r of releases) for (const q of r.quellen ?? []) if (q.veroeffentlichtAm) meldetage.set(q.url, q.veroeffentlichtAm)
-  for (const p of readJson<{ proposals?: { articleUrl: string; publishedAt?: string }[] }>('data/proposals/anime2you.json', {}).proposals ?? []) {
-    if (p.publishedAt) meldetage.set(p.articleUrl, p.publishedAt)
-  }
-  return meldetage
-}
-
 /** Wächter über den erzeugten Datensatz: jede Vermutung, deren Beleg vorliegt, ist eine Warnung (`shared/vermutung-beleg.ts`). */
 function meldeVermutungenMitBeleg(events: ReleaseEvent[], releases: Release[]): void {
-  const b = vermutungenMitBeleg(releases, events, katalogBeobachtungen(ladeKatalogBelegEintraege()), ladeMeldetage(releases))
+  const b = vermutungenMitBeleg(releases, events, katalogBeobachtungen(ladeKatalogBelegEintraege()))
   for (const z of b.zeilen) warn(z)
   log(`Vermutungen: Katalog ≈ ${b.katalog.marker} (${b.katalog.aufloesbar} mit Beleg), angenommene Folgenzahl ${b.folgenzahl.marker} (${b.folgenzahl.aufloesbar} mit Beleg), Starttag abgeleitet ${b.starttag.marker} (${b.starttag.aufloesbar} mit Beleg)`)
 }
@@ -113,12 +105,14 @@ export function rolleTermineAus({ releases, titles, jpStart }: {
     warn(`Hinweis an „${r.slug}“ entfällt: Die deutsche Folge ist schon erschienen, der Ankündigungs-Hinweis gilt nicht mehr (data/ bereinigen).`)
     delete r.hinweis
   }
+  const jetztBelegt = bestaetigeFaellige(releases, readJson('data/justwatch-audio.json', {}), todayIso(), ladeHandbelege())
+  if (jetztBelegt.length) log(`${jetztBelegt.length} Termin(e) durch eine zweite Quelle (JustWatch oder Handbeleg) bestätigt: ${jetztBelegt.join(', ')}`)
   const joynAusTv = leiteJoynAusTv(releases)
   if (joynAusTv.length) log(`${joynAusTv.length} Joyn-Termin(e) aus dem belegten TV-Sendeplan abgeleitet: ${joynAusTv.join(', ')}`)
   const folgenzahlBelegt = loeseFolgenzahlAnnahmen(releases)
   if (folgenzahlBelegt.length) log(`${folgenzahlBelegt.length} Folgenzahl(en) nicht mehr angenommen (letzte Folge beobachtet): ${folgenzahlBelegt.join(', ')}`)
-  const starttagBelegt = loeseStarttagVermutungen(releases, katalogBeobachtungen(ladeKatalogBelegEintraege()), ladeMeldetage(releases))
-  if (starttagBelegt.length) log(`${starttagBelegt.length} Starttag(e) nicht mehr abgeleitet (Beobachtung oder Meldetag „ab sofort“): ${starttagBelegt.join(', ')}`)
+  const starttagBelegt = loeseStarttagVermutungen(releases, katalogBeobachtungen(ladeKatalogBelegEintraege()))
+  if (starttagBelegt.length) log(`${starttagBelegt.length} Starttag(e) nicht mehr abgeleitet (Beobachtung am Starttag oder davor): ${starttagBelegt.join(', ')}`)
   const ausCours = schreibeCoursHinweise(releases)
   log(`${ausCours.length} Folgenzahl(en) aus einer Cours-Aussage geschätzt${ausCours.length ? `: ${ausCours.join(', ')}` : ''}`)
   const events: ReleaseEvent[] = releases

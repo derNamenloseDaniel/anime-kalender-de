@@ -1003,6 +1003,7 @@ pipeline/check-verlauf-eintrag.ts
 pipeline/check-vermerk-berliner-tag.ts
 pipeline/check-vermutung-beleg-bau.ts
 pipeline/check-vermutung-beleg.ts
+pipeline/check-zweite-quelle.ts
 pipeline/check-verpasst-ankuendigung.ts
 pipeline/check-verpasst-beobachtet.ts
 pipeline/check-verpasst-katalog.ts

@@ -292,6 +292,7 @@ export function TerminZeile({ release, titel, today, tvText, deutsch }: {
   return (
     <Pille
       name={terminName(release, titel, t, zeigtPremiere(release, tvText?.premiere))}
+      anbieter={{ id: release.platform, kanal: release.kanal }}
       farbe={farbeVon(release)}
       ziel={ziel}
       icon={release.releaseType !== 'disc' ? <AnbieterIcon was={tv ? (release.sender ?? '') : release.platform} groesse={18} /> : undefined}

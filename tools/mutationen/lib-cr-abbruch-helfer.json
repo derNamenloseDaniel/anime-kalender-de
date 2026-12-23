@@ -1217,7 +1217,7 @@
   ]
  },
  {
-  "name": "crunchyroll-dub-je-block.ts:84 Leerzeichen am Blocknamen bleiben",
+  "name": "crunchyroll-dub-je-block.ts:84 Leerzeichen vor dem Blocknamen verhindern den Treffer",
   "tests": [
    "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
   ],
@@ -1225,8 +1225,8 @@
    {
     "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
     "zeile": 84,
-    "suche": "(b.name ?? '').trim()",
-    "ersetze": "(b.name ?? '')"
+    "suche": "/^\\s*(ovas?",
+    "ersetze": "/^(ovas?"
    }
   ]
  },

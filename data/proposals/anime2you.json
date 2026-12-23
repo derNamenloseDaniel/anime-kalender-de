@@ -1,13 +1,12 @@
 {
-  "scrapedAt": "2026-12-22T18:02:17.870Z",
+  "scrapedAt": "2026-12-22T23:02:00.947Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 8,
-    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
+    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 15,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
-    "schon in einem Rubrik-Feed gelesen": 10,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 13,
-    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
-    "Sprachhinweis älter als 45 Tage": 5
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 14,
+    "schon in einem Rubrik-Feed gelesen": 9,
+    "Sprachhinweis älter als 45 Tage": 6
   },
   "proposals": [
     {
@@ -20,7 +19,44 @@
       ],
       "dates": [],
       "dub": "ja",
-      "alreadyCurated": false
+      "alreadyCurated": false,
+      "sammel": [
+        {
+          "titel": "Durarara!!",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "ADN",
+            "Prime Video"
+          ],
+          "datum": "2026-12-22",
+          "datumGeschaetzt": true
+        },
+        {
+          "titel": "Durarara!! x2",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [
+            "ADN",
+            "Prime Video"
+          ],
+          "datum": "2026-12-22",
+          "datumGeschaetzt": true
+        },
+        {
+          "titel": "Eromanga Sensei",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "ADN",
+            "Prime Video"
+          ],
+          "folgen": 12,
+          "datum": "2026-12-22",
+          "datumGeschaetzt": true
+        }
+      ],
+      "sammelGelesen": "2026-12-22"
     },
     {
       "articleTitle": "Crunchyroll bringt verschwundene »Demon Slayer«-Synchro zurück",
@@ -136,6 +172,21 @@
       "alreadyCurated": false
     },
     {
+      "articleTitle": "Isekai-Webtoon »My Bias is Obsessed with Me« erhält Anime + Visual",
+      "articleUrl": "https://www.anime2you.de/news/1088927/my-bias-is-obsessed-with-me-erhaelt-anime/",
+      "publishedAt": "2026-12-22",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "month": "2027-04",
+          "context": "ner TV-Serie erhält. Ein erstes Visual findet ihr weiter unten. Start im April 2027 Bislang ist lediglich bekannt, dass die Anime-Umsetzung"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
       "articleTitle": "Bis zu 89 % Rabatt: Große Feelgood-Anime-Aktion im AKIBA PASS SHOP",
       "articleUrl": "https://www.anime2you.de/news/1087126/akiba-pass-feelgood-anime-rabattaktion/",
       "publishedAt": "2026-12-21",
@@ -173,7 +224,75 @@
         }
       ],
       "dub": "unklar",
-      "alreadyCurated": true
+      "alreadyCurated": true,
+      "sammel": [
+        {
+          "titel": "YAIBA: Samurai Legend",
+          "datum": "2027-01-01",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "Netflix"
+          ],
+          "folgen": 24
+        },
+        {
+          "titel": "Bride of the Barrier Master",
+          "datum": "2027-01-06",
+          "deutsch": true,
+          "woechentlich": true,
+          "stream": [
+            "Netflix"
+          ]
+        },
+        {
+          "titel": "Hirayasumi",
+          "datum": "2027-01-09",
+          "deutsch": false,
+          "woechentlich": true,
+          "stream": []
+        },
+        {
+          "titel": "Akane-banashi",
+          "zusatz": "Staffel 2",
+          "datum": "2027-01-10",
+          "deutsch": false,
+          "woechentlich": true,
+          "stream": [
+            "Netflix"
+          ]
+        },
+        {
+          "titel": "Sakamoto Days",
+          "zusatz": "Staffel 2",
+          "datum": "2027-01-18",
+          "deutsch": false,
+          "woechentlich": true,
+          "stream": [
+            "Netflix"
+          ]
+        },
+        {
+          "titel": "Blue Eye Samurai",
+          "zusatz": "Staffel 2",
+          "datum": "2027-01-19",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "Netflix"
+          ],
+          "folgen": 6
+        },
+        {
+          "titel": "Dragon Ball Super: Beerus",
+          "deutsch": false,
+          "woechentlich": true,
+          "stream": [
+            "Netflix"
+          ]
+        }
+      ],
+      "sammelGelesen": "2026-12-22"
     },
     {
       "articleTitle": "Vier Anime-Neuzugänge ab sofort bei aniverse verfügbar",
@@ -186,7 +305,54 @@
       ],
       "dates": [],
       "dub": "unklar",
-      "alreadyCurated": false
+      "alreadyCurated": false,
+      "sammel": [
+        {
+          "titel": "DRAMAtical Murder",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "aniverse"
+          ],
+          "folgen": 12,
+          "datum": "2026-12-21",
+          "datumGeschaetzt": true
+        },
+        {
+          "titel": "Gunslinger Girl: Il Teatrino",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "aniverse"
+          ],
+          "datum": "2026-12-21",
+          "datumGeschaetzt": true
+        },
+        {
+          "titel": "Motto To Love-Ru: Trouble",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "aniverse"
+          ],
+          "folgen": 12,
+          "datum": "2026-12-21",
+          "datumGeschaetzt": true
+        },
+        {
+          "titel": "The Irregular at Magic High School",
+          "zusatz": "Staffel 2",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "aniverse"
+          ],
+          "folgen": 13,
+          "datum": "2026-12-21",
+          "datumGeschaetzt": true
+        }
+      ],
+      "sammelGelesen": "2026-12-22"
     },
     {
       "articleTitle": "Isekai-Anime »From Far Away« erhält eine Fortsetzung",
@@ -319,7 +485,222 @@
         }
       ],
       "dub": "unklar",
-      "alreadyCurated": false
+      "alreadyCurated": false,
+      "sammel": [
+        {
+          "titel": "Durarara!!",
+          "datum": "2026-12-21",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "ADN"
+          ]
+        },
+        {
+          "titel": "Durarara!! x2",
+          "datum": "2026-12-21",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [
+            "ADN"
+          ]
+        },
+        {
+          "titel": "Disney Twisted-Wonderland",
+          "zusatz": "Staffel 2",
+          "datum": "2026-12-23",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [
+            "Disney+"
+          ]
+        },
+        {
+          "titel": "Berserk",
+          "zusatz": "Part 2",
+          "datum": "2026-12-24",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "aniverse"
+          ]
+        },
+        {
+          "titel": "GROTESQQQUE",
+          "datum": "2026-12-24",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [
+            "Netflix"
+          ],
+          "folgen": 3
+        },
+        {
+          "titel": "Peter Pan",
+          "datum": "2026-12-24",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [],
+          "folgen": 41
+        },
+        {
+          "titel": "Das letzte Einhorn",
+          "datum": "2026-12-24",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "RTL+ (nach der TV-Ausstrahlung auf RTL ZWEI)"
+          ]
+        },
+        {
+          "titel": "Die Legende der Prinzessin Kaguya",
+          "datum": "2026-12-24",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "Joyn (kostenlos",
+            "nach TV-Ausstrahlung)"
+          ]
+        },
+        {
+          "titel": "Kikis kleiner Lieferservice",
+          "datum": "2026-12-24",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "Joyn (kostenlos",
+            "nach TV-Ausstrahlung)"
+          ]
+        },
+        {
+          "titel": "Ponyo – Das große Abenteuer am Meer",
+          "datum": "2026-12-24",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "Joyn (kostenlos",
+            "nach TV-Ausstrahlung)"
+          ]
+        },
+        {
+          "titel": "Prinzessin Mononoke",
+          "datum": "2026-12-24",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "Joyn (kostenlos",
+            "nach TV-Ausstrahlung)"
+          ]
+        },
+        {
+          "titel": "Stimme des Herzens",
+          "datum": "2026-12-24",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "Joyn (kostenlos",
+            "nach TV-Ausstrahlung)"
+          ]
+        },
+        {
+          "titel": "Tränen der Erinnerung",
+          "datum": "2026-12-24",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "Joyn (kostenlos",
+            "nach TV-Ausstrahlung)"
+          ]
+        },
+        {
+          "titel": "Beauty Water",
+          "datum": "2026-12-25",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "Joyn (kostenlos",
+            "nach TV-Ausstrahlung)"
+          ]
+        },
+        {
+          "titel": "Digimon Adventure tri. Chapter 1 – Reunion",
+          "datum": "2026-12-25",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "Joyn (kostenlos",
+            "nach TV-Ausstrahlung)"
+          ]
+        },
+        {
+          "titel": "Digimon Adventure tri. Chapter 2 – Determination",
+          "datum": "2026-12-25",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "Joyn (kostenlos",
+            "nach TV-Ausstrahlung)"
+          ]
+        },
+        {
+          "titel": "Digimon Adventure tri. Chapter 3 – Confession",
+          "datum": "2026-12-25",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "Joyn (kostenlos",
+            "nach TV-Ausstrahlung)"
+          ]
+        },
+        {
+          "titel": "Digimon Adventure tri. Chapter 4 – Lost",
+          "datum": "2026-12-25",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "Joyn (kostenlos",
+            "nach TV-Ausstrahlung)"
+          ]
+        },
+        {
+          "titel": "Digimon Adventure tri. Chapter 5 – Coexistence",
+          "datum": "2026-12-25",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "Joyn (kostenlos",
+            "nach TV-Ausstrahlung)"
+          ]
+        },
+        {
+          "titel": "Digimon Adventure tri. Chapter 6 – Our Future",
+          "datum": "2026-12-25",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "Joyn (kostenlos",
+            "nach TV-Ausstrahlung)"
+          ]
+        },
+        {
+          "titel": "Oshi no Ko",
+          "zusatz": "Staffel 1",
+          "datum": "2026-12-26",
+          "deutsch": true,
+          "woechentlich": true,
+          "stream": [
+            "Joyn (kostenlos)"
+          ]
+        },
+        {
+          "titel": "Spirit Circle",
+          "datum": "2026-12-27",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": []
+        }
+      ],
+      "sammelGelesen": "2026-12-22"
     },
     {
       "articleTitle": "TV-Guide: Anime im deutschen Fernsehen in KW 52/2026",
@@ -827,6 +1208,7 @@
           "deutsch": true,
           "woechentlich": false,
           "stream": [],
+          "terminOffen": true,
           "datum": "2027-01-09"
         },
         {
@@ -854,6 +1236,7 @@
             "Crunchyroll",
             "Prime Video"
           ],
+          "terminOffen": true,
           "datum": "2027-01-10"
         },
         {
@@ -885,13 +1268,15 @@
           "stream": [
             "Crunchyroll",
             "Prime Video"
-          ]
+          ],
+          "terminOffen": true
         },
         {
           "titel": "Magical Buffs: The Support Caster is Stronger Than He Realized!",
           "deutsch": true,
           "woechentlich": false,
           "stream": [],
+          "terminOffen": true,
           "datum": "2027-01-04"
         },
         {
@@ -903,6 +1288,7 @@
             "Crunchyroll",
             "Prime Video"
           ],
+          "terminOffen": true,
           "datum": "2027-01-05"
         },
         {
@@ -914,6 +1300,7 @@
             "Crunchyroll",
             "Prime Video"
           ],
+          "terminOffen": true,
           "datum": "2027-01-09"
         },
         {
@@ -964,6 +1351,7 @@
             "Crunchyroll",
             "Prime Video"
           ],
+          "terminOffen": true,
           "datum": "2027-01-09"
         },
         {
@@ -991,7 +1379,8 @@
           "titel": "Sekiro: No Defeat",
           "deutsch": true,
           "woechentlich": false,
-          "stream": []
+          "stream": [],
+          "terminOffen": true
         },
         {
           "titel": "Shangri-La Frontier",
@@ -1002,6 +1391,7 @@
             "Crunchyroll",
             "Prime Video"
           ],
+          "terminOffen": true,
           "datum": "2027-01-10"
         },
         {
@@ -1020,6 +1410,7 @@
             "Crunchyroll",
             "Prime Video"
           ],
+          "terminOffen": true,
           "datum": "2027-01-13"
         },
         {
@@ -1034,6 +1425,7 @@
           "deutsch": true,
           "woechentlich": false,
           "stream": [],
+          "terminOffen": true,
           "datum": "2027-01-06"
         },
         {
@@ -1094,6 +1486,7 @@
           "deutsch": true,
           "woechentlich": false,
           "stream": [],
+          "terminOffen": true,
           "datum": "2027-01-08"
         },
         {
@@ -1119,6 +1512,7 @@
             "Crunchyroll",
             "Prime Video"
           ],
+          "terminOffen": true,
           "datum": "2027-01-13"
         },
         {
@@ -1137,6 +1531,7 @@
           "deutsch": true,
           "woechentlich": false,
           "stream": [],
+          "terminOffen": true,
           "datum": "2027-01-04"
         },
         {
@@ -1147,7 +1542,7 @@
           "datum": "2027-01-09"
         }
       ],
-      "sammelGelesen": "2026-12-16"
+      "sammelGelesen": "2026-12-22"
     },
     {
       "articleTitle": "Crunchyroll zeigt 14 Anime-Neustarts im Winter 2027 auf Deutsch",
@@ -1369,7 +1764,7 @@
           ]
         }
       ],
-      "sammelGelesen": "2026-12-14"
+      "sammelGelesen": "2026-12-22"
     },
     {
       "articleTitle": "TV-Guide: Anime im deutschen Fernsehen in KW 51/2026",
@@ -1876,13 +2271,6 @@
       ],
       "dates": [],
       "dub": "ja",
-      "zeiten": [
-        {
-          "tag": "mittwoch",
-          "zeit": "11:00",
-          "satz": "in der sie sich mit ihrer Zukunft abseits des Schlachtfelds beschäftigen. »Huo Wang« (Simulcast) Episoden: 18 (laufend) Sprache: Chinesisch (UT) Hinweis: Neue Episoden erscheinen mittwochs um 11:00 Uhr. Stream: Crunchyroll , Prime Video Hand"
-        }
-      ],
       "alreadyCurated": true,
       "sammel": [
         {
@@ -2709,13 +3097,9 @@
       "platforms": [
         "netflix"
       ],
-      "dates": [
-        {
-          "iso": "2026-12-19",
-          "context": "ffel der Isekai-Serie »Reincarnated as a Sword«, die nur noch bis zum 19. Dezember 2026 auf Deutsch sowie im Originalton mit deutschen Unter"
-        }
-      ],
+      "dates": [],
       "dub": "ja",
+      "hinweis": "sprache",
       "alreadyCurated": false
     },
     {
@@ -3566,7 +3950,7 @@
           "edition": "limited-edition"
         }
       ],
-      "discGelesen": "2026-12-15"
+      "discGelesen": "2026-12-22"
     },
     {
       "articleTitle": "Fast 500 Produkte: Große 3-für-2-Aktion bei Anime Planet endet bald",
@@ -4454,10 +4838,6 @@
         "netflix"
       ],
       "dates": [
-        {
-          "iso": "2026-12-18",
-          "context": "a Fish« (10. Dezember 2026), alle vier »Rebuild of Evangelion«-Filme (18. Dezember 2026) […] Der Beitrag Netflix: Alle Anime-Neuzugänge im"
-        },
         {
           "month": "2026-12",
           "context": "Netflix: Alle Anime-Neuzugänge im Dezember 2026 Der Streaming-Dienst Netflix erweitert sein Anime-Pro"
@@ -5472,19 +5852,6 @@
         }
       ],
       "dub": "unklar",
-      "alreadyCurated": false
-    },
-    {
-      "articleTitle": "Deutscher Synchronsprecher will Netflix wegen KI-Trainings verklagen",
-      "articleUrl": "https://www.anime2you.de/news/1067729/deutscher-synchronsprecher-will-netflix-verklagen/",
-      "publishedAt": "2026-11-07",
-      "category": "streaming",
-      "platforms": [
-        "netflix"
-      ],
-      "dates": [],
-      "dub": "ja",
-      "hinweis": "sprache",
       "alreadyCurated": false
     },
     {

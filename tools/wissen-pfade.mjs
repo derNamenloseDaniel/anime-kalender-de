@@ -65,10 +65,22 @@ export function linkZiel(roh, datei) {
   return pfad === '..' || pfad.startsWith('../') ? null : pfad
 }
 
+const ORDNER = new WeakMap()
+
+/** Alle Ordner der Repo-Pfade, je Menge einmal gebaut (der Lauf fragt sie für jede Wissensdatei ab). */
+function ordnerVon(repoPfade) {
+  let ordner = ORDNER.get(repoPfade)
+  if (!ordner) {
+    ordner = new Set()
+    for (const p of repoPfade) for (let i = p.indexOf('/'); i > 0; i = p.indexOf('/', i + 1)) ordner.add(p.slice(0, i))
+    ORDNER.set(repoPfade, ordner)
+  }
+  return ordner
+}
+
 /** Eingabe: Text einer Datei, Menge der Repo-Pfade (git ls-files), Ausnahme-Prüfer, Repo-Pfad der Datei (für Links). */
 export function wissenPfade(text, repoPfade, ausnahme = () => null, datei = null) {
-  const ordner = new Set()
-  for (const p of repoPfade) for (let i = p.indexOf('/'); i > 0; i = p.indexOf('/', i + 1)) ordner.add(p.slice(0, i))
+  const ordner = ordnerVon(repoPfade)
   const aus = { fehlend: [], ignoriert: [], lokal: [], platzhalter: [], ueberholt: [] }
   const ordne = (zeile, i, pfad, platzhalter) => {
     const eintrag = { zeile: i + 1, pfad }

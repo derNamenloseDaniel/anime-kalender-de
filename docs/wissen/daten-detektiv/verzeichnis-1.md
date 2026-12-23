@@ -19,3 +19,4 @@ Teile von `docs/wissen/daten-detektiv.md` in der Reihenfolge der Quelle (ungefä
 - [Seiten-Detektiv: Rundgang durch die Seite, DD-33 bis DD-43 (22.12.2026)](seiten-detektiv-rundgang.md)
 - [Seiten-Detektiv: zwei Anzeigen derselben Tatsache widersprechen sich (21.12.2026)](seiten-detektiv.md)
 - [„Alle N Folgen“ und „gesehen bis“: DD-27 und DD-32 aufgelöst (22.12.2026)](gesehen-bis-und-erstausgabe-22-12-2026.md)
+- [DD-35: zwölf Funde ohne deutschen Termin entschieden (22.12.2026)](dd-35-entschiedene-funde-22-12-2026.md)

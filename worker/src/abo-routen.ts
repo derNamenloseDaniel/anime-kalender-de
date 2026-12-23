@@ -2,6 +2,7 @@
 import { type Env } from './env.ts'
 import { json, baseUrl } from './antwort.ts'
 import { schreibeFavoriten, leseFavoriten, ladeKennungen, vereinigeGespeichert, zaehleFavoriten } from './favoriten-kennung.ts'
+import { leseGesehen, schreibeGesehen } from './gesehen-stand.ts'
 import { EMAIL_RE } from './anmelde-schutz.ts'
 import { confirmMail, codeMail, page } from './templates.ts'
 import { CODE_MINUTEN, geraetCode } from './geraet-code.ts'
@@ -400,10 +401,10 @@ export async function handleFavoritesGet(request: Request, env: Env): Promise<Re
   if (!(await schluesselErneuert(env, token))) return json(env, { error: SCHLUESSEL_UNGUELTIG }, 404)
 
   const row = await env.DB.prepare(
-    "SELECT favorites, email, franchise_hinweis FROM subscribers WHERE pref_token = ?1 AND status = 'active'",
+    "SELECT favorites, gesehen, email, franchise_hinweis FROM subscribers WHERE pref_token = ?1 AND status = 'active'",
   )
     .bind(token)
-    .first<{ favorites: string; email: string; franchise_hinweis: number }>()
+    .first<{ favorites: string; gesehen: string; email: string; franchise_hinweis: number }>()
 
   if (!row) return json(env, { error: SCHLUESSEL_UNGUELTIG }, 404)
   /**
@@ -413,7 +414,12 @@ export async function handleFavoritesGet(request: Request, env: Env): Promise<Re
    * dem Browser, in dem das Abo bestätigt wurde, und er beantwortet ohnehin
    * schon die schärfere Frage, ob es zu dieser Adresse ein Abo gibt.
    */
-  return json(env, { ok: true, favorites: [...leseFavoriten(row.favorites, await ladeKennungen(env))], email: row.email })
+  return json(env, {
+    ok: true,
+    favorites: [...leseFavoriten(row.favorites, await ladeKennungen(env))],
+    gesehen: leseGesehen(row.gesehen),
+    email: row.email,
+  })
 }
 
 /**
@@ -423,6 +429,7 @@ export async function handleFavoritesGet(request: Request, env: Env): Promise<Re
  * jederzeit ändern, ohne dass der Dienst davon erfährt. Jede Mail trägt einen
  * Link hierher; die Seite schickt beim Öffnen ihren aktuellen Stand.
  * Ersetzt wird nur mit `ersetzen: true` (Abgleich nach Abholen); sonst wird vereinigt.
+ * „Gesehen bis“ reist mit (22.12.2026) und wird ebenfalls nur mit `ersetzen` übernommen; fehlt es, bleibt der gespeicherte Stand.
  */
 async function gespeicherteFavoriten(env: Env, token: string): Promise<string | undefined> {
   const row = await env.DB.prepare("SELECT favorites FROM subscribers WHERE pref_token = ?1 AND status = 'active'")
@@ -432,7 +439,7 @@ async function gespeicherteFavoriten(env: Env, token: string): Promise<string | 
 }
 
 export async function handleFavorites(request: Request, env: Env): Promise<Response> {
-  let payload: { token?: string; favorites?: number[]; ak?: number; ersetzen?: boolean }
+  let payload: { token?: string; favorites?: number[]; ak?: number; ersetzen?: boolean; gesehen?: unknown }
   try {
     payload = await request.json()
   } catch {
@@ -446,9 +453,9 @@ export async function handleFavorites(request: Request, env: Env): Promise<Respo
   const gesendet = schreibeFavoriten(payload.favorites, payload.ak)
   const favorites = payload.ersetzen === true ? gesendet : vereinigeGespeichert(await gespeicherteFavoriten(env, token), gesendet)
   const result = await env.DB.prepare(
-    "UPDATE subscribers SET favorites = ?1, favorites_at = ?2 WHERE pref_token = ?3 AND status = 'active'",
+    "UPDATE subscribers SET favorites = ?1, favorites_at = ?2, gesehen = COALESCE(?4, gesehen) WHERE pref_token = ?3 AND status = 'active'",
   )
-    .bind(favorites, new Date().toISOString(), token)
+    .bind(favorites, new Date().toISOString(), token, payload.ersetzen === true ? schreibeGesehen(payload.gesehen) : null)
     .run()
 
   if (!result.meta.changes) {

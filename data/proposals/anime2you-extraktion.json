@@ -4183,6 +4183,10 @@
       "am": "2026-12-22",
       "vorschlaege": 1
     },
+    "1088345": {
+      "am": "2026-12-23",
+      "vorschlaege": 5
+    },
     "1088361": {
       "am": "2026-12-22",
       "vorschlaege": 0,
@@ -4258,6 +4262,16 @@
       "am": "2026-12-22",
       "vorschlaege": 0,
       "grund": "Live-Action, keine Animation"
+    },
+    "1088908": {
+      "am": "2026-12-22",
+      "vorschlaege": 0,
+      "grund": "Fortsetzung ohne Termin, kein Deutschland-Bezug"
+    },
+    "1088927": {
+      "am": "2026-12-22",
+      "vorschlaege": 0,
+      "grund": "nur japanischer Starttermin"
     }
   },
   "vorschlaege": [

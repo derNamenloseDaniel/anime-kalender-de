@@ -23,8 +23,13 @@ export function loadEnv(): void {
   }
 }
 
+/**
+ * Pause zwischen Abrufen. `AK_PAUSE_HOECHSTENS_MS` kürzt sie; nur `check:logic` setzt es (tools/lauf-tempo.mjs), dort antworten Attrappen. Im Betrieb ungesetzt.
+ * Eine Prüfung, die die Länge der Pause selbst prüft, löscht die Variable am Anfang aus `process.env`.
+ */
 export function sleep(ms: number): Promise<void> {
-  return new Promise((r) => setTimeout(r, ms))
+  const hoechstens = Number(process.env.AK_PAUSE_HOECHSTENS_MS || Infinity)
+  return new Promise((r) => setTimeout(r, Math.min(ms, hoechstens)))
 }
 
 /** Vergleichsschlüssel eines Titels: klein, nur a–z und 0–9 (Umlaute und Satzzeichen fallen weg). */

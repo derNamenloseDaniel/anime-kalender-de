@@ -2,6 +2,24 @@
   "stand": "2026-12-22",
   "eintraege": [
     {
+      "titel": "Berserk",
+      "artikel": "https://www.anime2you.de/news/1088208/streaming-guide-52-2026/",
+      "tag": "2026-12-24",
+      "anbieter": [
+        "primevideo"
+      ],
+      "quelle": "Sammelartikel"
+    },
+    {
+      "titel": "Das letzte Einhorn",
+      "artikel": "https://www.anime2you.de/news/1088208/streaming-guide-52-2026/",
+      "tag": "2026-12-24",
+      "anbieter": [
+        "rtlplus"
+      ],
+      "quelle": "Sammelartikel"
+    },
+    {
       "titel": "Danganronpa 3 – Future & Despair",
       "artikel": "https://www.anime2you.de/news/1035676/aniverse-august-2026-neuzugaenge/",
       "tag": "2026-08-13",
@@ -107,6 +125,16 @@
         "disc"
       ],
       "quelle": "Claude-Lesung",
+      "grund": "ohneTitel: Kein Titel im Bestand mit genau diesem Namen (neuer Titel bekommt keinen Termin)"
+    },
+    {
+      "titel": "Cyborg 009: Call of Justice (inklusive Film)",
+      "artikel": "https://www.anime2you.de/news/1082936/vier-ksm-maerz-2027-neuheiten-bei-anime-planet/",
+      "tag": "2027-03-25",
+      "anbieter": [
+        "disc"
+      ],
+      "quelle": "Leser",
       "grund": "ohneTitel: Kein Titel im Bestand mit genau diesem Namen (neuer Titel bekommt keinen Termin)"
     },
     {
@@ -828,17 +856,6 @@
       ],
       "quelle": "Claude-Lesung",
       "grund": "ohneTitel: Kein Titel im Bestand mit genau diesem Namen (neuer Titel bekommt keinen Termin)"
-    },
-    {
-      "titel": "One Punch Man",
-      "artikel": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
-      "tag": "2027-01-09",
-      "anbieter": [
-        "crunchyroll",
-        "primevideo"
-      ],
-      "quelle": "Sammelartikel",
-      "grund": "Staffel unklar: „Staffel 3, Part 2“ — keine Staffel geraten, kein Release"
     },
     {
       "titel": "One Punch Man",

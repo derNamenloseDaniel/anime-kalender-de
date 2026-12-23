@@ -54,8 +54,9 @@ export const WECKPLAN: Weckplan[] = [
   { workflow: 'tonspuren-monatlich.yml', stunden: [4], tagImMonat: 2, nachholen: true, abstandMin: 20160 },
   // Sammelzug (ab 01.12.2026): Einsteigeschluss zu jeder geraden UTC-Stunde; der Start friert den Zug als Schnappschuss ein. Abfahrt: auf dem schnellen Weg (Zug-Stand
   // schon geprüft, main bringt nur Daten; ab 07.12.2026) im selben Lauf, Vorlauf wenige Minuten (Ziel ≤ 5); sonst nach grüner Kette auf dem Fahrt-PR (~30 min).
-  // Der Wecker startet nur bei Fracht (zug vor main). Abstand 10: ein Urteilslauf (workflow_run) kurz vor dem Takt darf den Start nicht sperren.
-  { workflow: 'zug-fahrt.yml', stunden: [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22], abstandMin: 10 },
+  // Der Wecker startet nur bei Fracht (zug vor main). Urteilsläufe (workflow_run) zählen nicht (23.12.2026: zwei Fahrten fielen aus); gegen Doppelstarts schützen
+  // concurrency-Gruppe und `start` (bricht bei laufender Fahrt ab).
+  { workflow: 'zug-fahrt.yml', stunden: [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22], abstandMin: 10, ereignisseOhneSperre: ['workflow_run'] },
 ]
 
 /** Mindestabstand eines Workflows in Minuten (Vorgabe 30 für Unbekannte). */
@@ -84,12 +85,12 @@ export interface LaufStand {
 const ABBRUCH_SCHUTZ_MIN = 30
 
 /**
- * Darf der Wecker diesen Workflow jetzt starten? Ein laufender oder wartender Lauf sperrt immer. Sonst zählt der neueste Lauf, den kein Abbruch ersetzt (Schutz vor Doppelstarts);
+ * Darf der Wecker diesen Workflow jetzt starten? Ein laufender oder wartender Lauf sperrt (außer ausgenommene Ereignisse). Sonst zählt der neueste Lauf, den kein Abbruch ersetzt (Schutz vor Doppelstarts);
  * abgebrochene Läufe zählen nur in den ersten `ABBRUCH_SCHUTZ_MIN` Minuten, bei `nachholen` nie — so holt der nächste Tag einen abgebrochenen Monatslauf nach, ein Lauf im selben Monat wird nicht wiederholt.
  * `null` im Altersfall (keine Läufe) heißt: starten.
  */
 export function startErlaubt(workflow: string, alleLaeufe: LaufStand[], jetzt: Date, plan: Weckplan[] = WECKPLAN): boolean {
-  // Ereignisläufe (Nacht-Merger: `workflow_run`) sperren nicht und setzen den Abstand nicht neu: sie scannen ohne offenen PR nichts, der Wecker-Lauf prüft alle (11.12.2026: über eine Stunde kein Start).
+  // Ausgenommene Ereignisläufe (`ereignisseOhneSperre`) sperren nicht und setzen den Abstand nicht neu: sie ersetzen den Wecker-Start nicht (11.12.2026: Merger über eine Stunde ohne Start).
   const ohne = plan.find((p) => p.workflow === workflow)?.ereignisseOhneSperre ?? []
   const laeufe = alleLaeufe.filter((l) => !ohne.includes(l.event ?? ''))
   const nachholen = plan.find((p) => p.workflow === workflow)?.nachholen === true

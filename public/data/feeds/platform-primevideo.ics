@@ -11,62 +11,8 @@ X-WR-TIMEZONE:Europe/Berlin
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:auto-a2y-2571-primevideo@2026-12-15@anime-kalender-de
-DTSTAMP:20261222T194513Z
-DTSTART;VALUE=DATE:20261215
-DTEND;VALUE=DATE:20261216
-SUMMARY:Die Biene Maja (neu bei Prime Video)
-DESCRIPTION:Plattform: Prime Video\nRelease-Art: Katalogtitel\nIm Angebot s
- eit diesem Tag – nicht der Erscheinungstag der deutschen Fassung.\nUhrze
- it noch nicht bestätigt.\nDetails: https://anime-kalender.de/t/2145/
-CATEGORIES:Prime Video
-END:VEVENT
-BEGIN:VEVENT
-UID:auto-a2y-8373-primevideo@2026-12-15@anime-kalender-de
-DTSTAMP:20261222T194513Z
-DTSTART;VALUE=DATE:20261215
-DTEND;VALUE=DATE:20261216
-SUMMARY:Die Biene Maja (neu bei Prime Video)
-DESCRIPTION:Plattform: Prime Video\nRelease-Art: Katalogtitel\nIm Angebot s
- eit diesem Tag – nicht der Erscheinungstag der deutschen Fassung.\nUhrze
- it noch nicht bestätigt.\nDetails: https://anime-kalender.de/t/4522/
-CATEGORIES:Prime Video
-END:VEVENT
-BEGIN:VEVENT
-UID:auto-a2y-2225-primevideo@2026-12-15@anime-kalender-de
-DTSTAMP:20261222T194513Z
-DTSTART;VALUE=DATE:20261215
-DTEND;VALUE=DATE:20261216
-SUMMARY:Heidi (neu bei Prime Video)
-DESCRIPTION:Plattform: Prime Video\nRelease-Art: Katalogtitel\nIm Angebot s
- eit diesem Tag – nicht der Erscheinungstag der deutschen Fassung.\nUhrze
- it noch nicht bestätigt.\nDetails: https://anime-kalender.de/t/1907/
-CATEGORIES:Prime Video
-END:VEVENT
-BEGIN:VEVENT
-UID:auto-a2y-2836-primevideo@2026-12-15@anime-kalender-de
-DTSTAMP:20261222T194513Z
-DTSTART;VALUE=DATE:20261215
-DTEND;VALUE=DATE:20261216
-SUMMARY:Wickie und die starken Männer (neu bei Prime Video)
-DESCRIPTION:Plattform: Prime Video\nRelease-Art: Katalogtitel\nIm Angebot s
- eit diesem Tag – nicht der Erscheinungstag der deutschen Fassung.\nUhrze
- it noch nicht bestätigt.\nDetails: https://anime-kalender.de/t/2385/
-CATEGORIES:Prime Video
-END:VEVENT
-BEGIN:VEVENT
-UID:auto-3231-primevideo@2026-12-17@anime-kalender-de
-DTSTAMP:20261222T194513Z
-DTSTART;VALUE=DATE:20261217
-DTEND;VALUE=DATE:20261218
-SUMMARY:Gunslinger Girl: Il Teatrino
-DESCRIPTION:Plattform: Prime Video\nRelease-Art: Katalogtitel\nUhrzeit noch
-  nicht bestätigt.\nDetails: https://anime-kalender.de/t/2599/
-CATEGORIES:Prime Video
-END:VEVENT
-BEGIN:VEVENT
 UID:devils-crest-primevideo@2026-12-18@anime-kalender-de
-DTSTAMP:20261222T194513Z
+DTSTAMP:20261223T071140Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261219
 SUMMARY:Devils' Crest – Folge 8/≈24
@@ -80,7 +26,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:seven-knights-marronnier-kingdom-primevideo@2026-12-19@anime-kalender-d
  e
-DTSTAMP:20261222T194513Z
+DTSTAMP:20261223T071140Z
 DTSTART:20261219T160000Z
 DTEND:20261219T163000Z
 SUMMARY:Die sieben Ritter des Königreichs der Marronniers – Folge 12/20
@@ -92,7 +38,7 @@ CATEGORIES:Prime Video
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-186541-primevideo@2026-12-20@anime-kalender-de
-DTSTAMP:20261222T194513Z
+DTSTAMP:20261223T071140Z
 DTSTART:20261220T150000Z
 DTEND:20261220T153000Z
 SUMMARY:Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Stars
@@ -105,7 +51,7 @@ CATEGORIES:Prime Video
 END:VEVENT
 BEGIN:VEVENT
 UID:tank-chair-primevideo@2026-12-20@anime-kalender-de
-DTSTAMP:20261222T194513Z
+DTSTAMP:20261223T071140Z
 DTSTART:20261220T153000Z
 DTEND:20261220T160000Z
 SUMMARY:Tank Chair – Folge 12/12
@@ -116,8 +62,61 @@ DESCRIPTION:Plattform: Prime Video\nRelease-Art: Wöchentlich (Simuldub)\nG
 CATEGORIES:Prime Video
 END:VEVENT
 BEGIN:VEVENT
+UID:auto-20677-primevideo@2026-12-21@anime-kalender-de
+DTSTAMP:20261223T071140Z
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20261222
+SUMMARY:DRAMAtical Murder (neu bei Prime Video)
+DESCRIPTION:Plattform: Prime Video\nRelease-Art: Katalogtitel\nIm Angebot s
+ eit diesem Tag – nicht der Erscheinungstag der deutschen Fassung.\nUhrze
+ it noch nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter genannte
+ r Tag\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDetails: h
+ ttps://anime-kalender.de/t/7228/
+CATEGORIES:Prime Video
+END:VEVENT
+BEGIN:VEVENT
+UID:auto-3231-primevideo@2026-12-21@anime-kalender-de
+DTSTAMP:20261223T071140Z
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20261222
+SUMMARY:Gunslinger Girl: Il Teatrino (neu bei Prime Video)
+DESCRIPTION:Plattform: Prime Video\nRelease-Art: Katalogtitel\nIm Angebot s
+ eit diesem Tag – nicht der Erscheinungstag der deutschen Fassung.\nUhrze
+ it noch nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter genannte
+ r Tag\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDetails: h
+ ttps://anime-kalender.de/t/2599/
+CATEGORIES:Prime Video
+END:VEVENT
+BEGIN:VEVENT
+UID:auto-9181-primevideo@2026-12-21@anime-kalender-de
+DTSTAMP:20261223T071140Z
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20261222
+SUMMARY:Motto To Love-Ru: Trouble (neu bei Prime Video)
+DESCRIPTION:Plattform: Prime Video\nRelease-Art: Katalogtitel\nIm Angebot s
+ eit diesem Tag – nicht der Erscheinungstag der deutschen Fassung.\nUhrze
+ it noch nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter genannte
+ r Tag\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDetails: h
+ ttps://anime-kalender.de/t/4765/
+CATEGORIES:Prime Video
+END:VEVENT
+BEGIN:VEVENT
+UID:auto-112300-primevideo@2026-12-21@anime-kalender-de
+DTSTAMP:20261223T071140Z
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20261222
+SUMMARY:The Irregular at Magic High School: Visitor Arc (neu bei Prime Vide
+ o)
+DESCRIPTION:Plattform: Prime Video\nRelease-Art: Katalogtitel\nIm Angebot s
+ eit diesem Tag – nicht der Erscheinungstag der deutschen Fassung.\nUhrze
+ it noch nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter genannte
+ r Tag\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDetails: h
+ ttps://anime-kalender.de/t/10858/
+CATEGORIES:Prime Video
+END:VEVENT
+BEGIN:VEVENT
 UID:berserk-1997-part2-primevideo@2026-12-24@anime-kalender-de
-DTSTAMP:20261222T194513Z
+DTSTAMP:20261223T071140Z
 DTSTART;VALUE=DATE:20261224
 DTEND;VALUE=DATE:20261225
 SUMMARY:Berserk – Teil 2 (neu bei Prime Video)
@@ -128,7 +127,7 @@ CATEGORIES:Prime Video
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-1638-primevideo@2026-12-24@anime-kalender-de
-DTSTAMP:20261222T194513Z
+DTSTAMP:20261223T071140Z
 DTSTART;VALUE=DATE:20261224
 DTEND;VALUE=DATE:20261225
 SUMMARY:Peter Pan (neu bei Prime Video)
@@ -139,7 +138,7 @@ CATEGORIES:Prime Video
 END:VEVENT
 BEGIN:VEVENT
 UID:devils-crest-primevideo@2026-12-25@anime-kalender-de
-DTSTAMP:20261222T194513Z
+DTSTAMP:20261223T071140Z
 DTSTART;VALUE=DATE:20261225
 DTEND;VALUE=DATE:20261226
 SUMMARY:Devils' Crest – Folge 9/≈24
@@ -153,7 +152,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:seven-knights-marronnier-kingdom-primevideo@2026-12-26@anime-kalender-d
  e
-DTSTAMP:20261222T194513Z
+DTSTAMP:20261223T071140Z
 DTSTART:20261226T160000Z
 DTEND:20261226T163000Z
 SUMMARY:Die sieben Ritter des Königreichs der Marronniers – Folge 13/20
@@ -165,7 +164,7 @@ CATEGORIES:Prime Video
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-186541-primevideo@2026-12-27@anime-kalender-de
-DTSTAMP:20261222T194513Z
+DTSTAMP:20261223T071140Z
 DTSTART:20261227T150000Z
 DTEND:20261227T153000Z
 SUMMARY:Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Stars
@@ -178,7 +177,7 @@ CATEGORIES:Prime Video
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-27-primevideo@2026-12-31@anime-kalender-de
-DTSTAMP:20261222T194513Z
+DTSTAMP:20261223T071140Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Trinity Blood (neu bei Prime Video)
@@ -189,7 +188,7 @@ CATEGORIES:Prime Video
 END:VEVENT
 BEGIN:VEVENT
 UID:devils-crest-primevideo@2027-01-01@anime-kalender-de
-DTSTAMP:20261222T194513Z
+DTSTAMP:20261223T071140Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:Devils' Crest – Folge 10/≈24
@@ -203,7 +202,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:seven-knights-marronnier-kingdom-primevideo@2027-01-02@anime-kalender-d
  e
-DTSTAMP:20261222T194513Z
+DTSTAMP:20261223T071140Z
 DTSTART:20270102T160000Z
 DTEND:20270102T163000Z
 SUMMARY:Die sieben Ritter des Königreichs der Marronniers – Folge 14/20
@@ -215,7 +214,7 @@ CATEGORIES:Prime Video
 END:VEVENT
 BEGIN:VEVENT
 UID:devils-crest-primevideo@2027-01-08@anime-kalender-de
-DTSTAMP:20261222T194513Z
+DTSTAMP:20261223T071140Z
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
 SUMMARY:Devils' Crest – Folge 11/≈24
@@ -229,7 +228,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:seven-knights-marronnier-kingdom-primevideo@2027-01-09@anime-kalender-d
  e
-DTSTAMP:20261222T194513Z
+DTSTAMP:20261223T071140Z
 DTSTART:20270109T160000Z
 DTEND:20270109T163000Z
 SUMMARY:Die sieben Ritter des Königreichs der Marronniers – Folge 15/20
@@ -241,7 +240,7 @@ CATEGORIES:Prime Video
 END:VEVENT
 BEGIN:VEVENT
 UID:devils-crest-primevideo@2027-01-15@anime-kalender-de
-DTSTAMP:20261222T194513Z
+DTSTAMP:20261223T071140Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Devils' Crest – Folge 12/≈24
@@ -255,7 +254,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:seven-knights-marronnier-kingdom-primevideo@2027-01-16@anime-kalender-d
  e
-DTSTAMP:20261222T194513Z
+DTSTAMP:20261223T071140Z
 DTSTART:20270116T160000Z
 DTEND:20270116T163000Z
 SUMMARY:Die sieben Ritter des Königreichs der Marronniers – Folge 16/20
@@ -267,7 +266,7 @@ CATEGORIES:Prime Video
 END:VEVENT
 BEGIN:VEVENT
 UID:devils-crest-primevideo@2027-01-22@anime-kalender-de
-DTSTAMP:20261222T194513Z
+DTSTAMP:20261223T071140Z
 DTSTART;VALUE=DATE:20270122
 DTEND;VALUE=DATE:20270123
 SUMMARY:Devils' Crest – Folge 13/≈24
@@ -281,7 +280,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:seven-knights-marronnier-kingdom-primevideo@2027-01-23@anime-kalender-d
  e
-DTSTAMP:20261222T194513Z
+DTSTAMP:20261223T071140Z
 DTSTART:20270123T160000Z
 DTEND:20270123T163000Z
 SUMMARY:Die sieben Ritter des Königreichs der Marronniers – Folge 17/20
@@ -293,7 +292,7 @@ CATEGORIES:Prime Video
 END:VEVENT
 BEGIN:VEVENT
 UID:devils-crest-primevideo@2027-01-29@anime-kalender-de
-DTSTAMP:20261222T194513Z
+DTSTAMP:20261223T071140Z
 DTSTART;VALUE=DATE:20270129
 DTEND;VALUE=DATE:20270130
 SUMMARY:Devils' Crest – Folge 14/≈24
@@ -307,7 +306,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:seven-knights-marronnier-kingdom-primevideo@2027-01-30@anime-kalender-d
  e
-DTSTAMP:20261222T194513Z
+DTSTAMP:20261223T071140Z
 DTSTART:20270130T160000Z
 DTEND:20270130T163000Z
 SUMMARY:Die sieben Ritter des Königreichs der Marronniers – Folge 18/20
@@ -319,7 +318,7 @@ CATEGORIES:Prime Video
 END:VEVENT
 BEGIN:VEVENT
 UID:devils-crest-primevideo@2027-02-05@anime-kalender-de
-DTSTAMP:20261222T194513Z
+DTSTAMP:20261223T071140Z
 DTSTART;VALUE=DATE:20270205
 DTEND;VALUE=DATE:20270206
 SUMMARY:Devils' Crest – Folge 15/≈24
@@ -333,7 +332,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:seven-knights-marronnier-kingdom-primevideo@2027-02-06@anime-kalender-d
  e
-DTSTAMP:20261222T194513Z
+DTSTAMP:20261223T071140Z
 DTSTART:20270206T160000Z
 DTEND:20270206T163000Z
 SUMMARY:Die sieben Ritter des Königreichs der Marronniers – Folge 19/20
@@ -345,7 +344,7 @@ CATEGORIES:Prime Video
 END:VEVENT
 BEGIN:VEVENT
 UID:devils-crest-primevideo@2027-02-12@anime-kalender-de
-DTSTAMP:20261222T194513Z
+DTSTAMP:20261223T071140Z
 DTSTART;VALUE=DATE:20270212
 DTEND;VALUE=DATE:20270213
 SUMMARY:Devils' Crest – Folge 16/≈24
@@ -359,7 +358,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:seven-knights-marronnier-kingdom-primevideo@2027-02-13@anime-kalender-d
  e
-DTSTAMP:20261222T194513Z
+DTSTAMP:20261223T071140Z
 DTSTART:20270213T160000Z
 DTEND:20270213T163000Z
 SUMMARY:Die sieben Ritter des Königreichs der Marronniers – Folge 20/20
@@ -371,7 +370,7 @@ CATEGORIES:Prime Video
 END:VEVENT
 BEGIN:VEVENT
 UID:devils-crest-primevideo@2027-02-19@anime-kalender-de
-DTSTAMP:20261222T194513Z
+DTSTAMP:20261223T071140Z
 DTSTART;VALUE=DATE:20270219
 DTEND;VALUE=DATE:20270220
 SUMMARY:Devils' Crest – Folge 17/≈24
@@ -384,7 +383,7 @@ CATEGORIES:Prime Video
 END:VEVENT
 BEGIN:VEVENT
 UID:devils-crest-primevideo@2027-02-26@anime-kalender-de
-DTSTAMP:20261222T194513Z
+DTSTAMP:20261223T071140Z
 DTSTART;VALUE=DATE:20270226
 DTEND;VALUE=DATE:20270227
 SUMMARY:Devils' Crest – Folge 18/≈24
@@ -397,7 +396,7 @@ CATEGORIES:Prime Video
 END:VEVENT
 BEGIN:VEVENT
 UID:devils-crest-primevideo@2027-03-05@anime-kalender-de
-DTSTAMP:20261222T194513Z
+DTSTAMP:20261223T071140Z
 DTSTART;VALUE=DATE:20270305
 DTEND;VALUE=DATE:20270306
 SUMMARY:Devils' Crest – Folge 19/≈24
@@ -410,7 +409,7 @@ CATEGORIES:Prime Video
 END:VEVENT
 BEGIN:VEVENT
 UID:devils-crest-primevideo@2027-03-12@anime-kalender-de
-DTSTAMP:20261222T194513Z
+DTSTAMP:20261223T071140Z
 DTSTART;VALUE=DATE:20270312
 DTEND;VALUE=DATE:20270313
 SUMMARY:Devils' Crest – Folge 20/≈24
@@ -423,7 +422,7 @@ CATEGORIES:Prime Video
 END:VEVENT
 BEGIN:VEVENT
 UID:devils-crest-primevideo@2027-03-19@anime-kalender-de
-DTSTAMP:20261222T194513Z
+DTSTAMP:20261223T071140Z
 DTSTART;VALUE=DATE:20270319
 DTEND;VALUE=DATE:20270320
 SUMMARY:Devils' Crest – Folge 21/≈24
@@ -436,7 +435,7 @@ CATEGORIES:Prime Video
 END:VEVENT
 BEGIN:VEVENT
 UID:the-mighty-nein-s2-primevideo@2027-03-24@anime-kalender-de
-DTSTAMP:20261222T194513Z
+DTSTAMP:20261223T071140Z
 DTSTART;VALUE=DATE:20270324
 DTEND;VALUE=DATE:20270325
 SUMMARY:The Mighty Nein
@@ -446,7 +445,7 @@ CATEGORIES:Prime Video
 END:VEVENT
 BEGIN:VEVENT
 UID:devils-crest-primevideo@2027-03-26@anime-kalender-de
-DTSTAMP:20261222T194513Z
+DTSTAMP:20261223T071140Z
 DTSTART;VALUE=DATE:20270326
 DTEND;VALUE=DATE:20270327
 SUMMARY:Devils' Crest – Folge 22/≈24
@@ -459,7 +458,7 @@ CATEGORIES:Prime Video
 END:VEVENT
 BEGIN:VEVENT
 UID:devils-crest-primevideo@2027-04-02@anime-kalender-de
-DTSTAMP:20261222T194513Z
+DTSTAMP:20261223T071140Z
 DTSTART;VALUE=DATE:20270402
 DTEND;VALUE=DATE:20270403
 SUMMARY:Devils' Crest – Folge 23/≈24
@@ -472,7 +471,7 @@ CATEGORIES:Prime Video
 END:VEVENT
 BEGIN:VEVENT
 UID:devils-crest-primevideo@2027-04-09@anime-kalender-de
-DTSTAMP:20261222T194513Z
+DTSTAMP:20261223T071140Z
 DTSTART;VALUE=DATE:20270409
 DTEND;VALUE=DATE:20270410
 SUMMARY:Devils' Crest – Folge 24/≈24

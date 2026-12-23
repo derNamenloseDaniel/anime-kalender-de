@@ -1,0 +1,8 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["npx tsx pipeline/check-disc-anisearch-kalender.ts"] },
+  { "name": "verschoben: Regel nicht angewandt (alte Fehlerzeile)", "datei": "web/src/components/detail/disc-varianten.ts", "suche": ".map(ohneVerschobeneTage)", "ersetze": "", "tests": ["npx tsx pipeline/check-disc-anisearch-kalender.ts"] },
+  { "name": "verschoben: ohne Termin nicht abgewiesen", "datei": "web/src/components/detail/disc-varianten.ts", "suche": "if (!kalender) return v", "ersetze": "if (false) return v", "tests": ["npx tsx pipeline/check-disc-anisearch-kalender.ts"] },
+  { "name": "verschoben: jede Quelle gilt als ueberholt", "datei": "web/src/components/detail/disc-varianten.ts", "suche": "q.stand === 'ueberholt'", "ersetze": "q.stand !== undefined", "tests": ["npx tsx pipeline/check-disc-anisearch-kalender.ts"] },
+  { "name": "verschoben: nur das erste Format", "datei": "web/src/components/detail/disc-varianten.ts", "suche": "for (const f of v.formate) if (alt.has", "ersetze": "for (const f of v.formate.slice(0, 1)) if (alt.has", "tests": ["npx tsx pipeline/check-disc-anisearch-kalender.ts"] },
+  { "name": "verschoben: jeder abweichende Tag ersetzt", "datei": "web/src/components/detail/disc-varianten.ts", "suche": "if (alt.has(datumJe[f]))", "ersetze": "if (alt.size || f)", "tests": ["npx tsx pipeline/check-disc-anisearch-kalender.ts"] }
+]

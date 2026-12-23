@@ -895,56 +895,56 @@
   ]
  },
  {
-  "name": "cr-dub-kennungen.ts:107 Stand aus dem Argument statt Jetztzeit",
+  "name": "cr-dub-kennungen.ts:125 Stand aus dem Argument statt Jetztzeit",
   "tests": [
    "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
   ],
   "aenderungen": [
    {
     "datei": "pipeline/lib/cr-dub-kennungen.ts",
-    "zeile": 107,
+    "zeile": 125,
     "suche": "new Date().toISOString()",
     "ersetze": "kennungen.aufgeloestAm"
    }
   ]
  },
  {
-  "name": "cr-dub-kennungen.ts:107 Adressen leer geschrieben",
+  "name": "cr-dub-kennungen.ts:125 Adressen leer geschrieben",
   "tests": [
    "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
   ],
   "aenderungen": [
    {
     "datei": "pipeline/lib/cr-dub-kennungen.ts",
-    "zeile": 107,
+    "zeile": 125,
     "suche": "adressen: kennungen.adressen }",
     "ersetze": "adressen: {} }"
    }
   ]
  },
  {
-  "name": "cr-dub-kennungen.ts:107 Schlüssel aufgeloestAm umbenannt",
+  "name": "cr-dub-kennungen.ts:125 Schlüssel aufgeloestAm umbenannt",
   "tests": [
    "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
   ],
   "aenderungen": [
    {
     "datei": "pipeline/lib/cr-dub-kennungen.ts",
-    "zeile": 107,
+    "zeile": 125,
     "suche": "{ aufgeloestAm: new Date()",
     "ersetze": "{ stand: new Date()"
    }
   ]
  },
  {
-  "name": "cr-dub-kennungen.ts:107 nicht eingerückt",
+  "name": "cr-dub-kennungen.ts:125 nicht eingerückt",
   "tests": [
    "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
   ],
   "aenderungen": [
    {
     "datei": "pipeline/lib/cr-dub-kennungen.ts",
-    "zeile": 107,
+    "zeile": 125,
     "suche": "kennungen.adressen }, true)",
     "ersetze": "kennungen.adressen })"
    }
@@ -1217,7 +1217,7 @@
   ]
  },
  {
-  "name": "crunchyroll-dub-je-block.ts:84 Leerzeichen am Blocknamen bleiben",
+  "name": "crunchyroll-dub-je-block.ts:84 Leerzeichen vor dem Blocknamen verhindern den Treffer",
   "tests": [
    "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
   ],
@@ -1225,8 +1225,8 @@
    {
     "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
     "zeile": 84,
-    "suche": "(b.name ?? '').trim()",
-    "ersetze": "(b.name ?? '')"
+    "suche": "/^\\s*(ovas?",
+    "ersetze": "/^(ovas?"
    }
   ]
  },

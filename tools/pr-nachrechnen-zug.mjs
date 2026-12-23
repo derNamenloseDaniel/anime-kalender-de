@@ -25,6 +25,8 @@ export function autorLogin(author) {
 /** Exit-Codes einer Zug-Sperre (siehe Kopf von `pr-nachrechnen.mjs`): 5 nicht frei, 6 nur hinter der zug-Spitze mit Überschneidung (nachziehen genügt). */
 export const EXIT_ZUG_SPERRE = 5
 export const EXIT_HINTER_ZUG = 6
+/** Prüfung auf zug + PR rot (`zug-tests.mjs`); 7 bis 9 vergibt `pr-mergen.mjs`. */
+export const EXIT_ZUG_TESTS_ROT = 10
 
 /**
  * Ein Abruf `compare/zug...<kopf>` liefert, was es zum Abstand braucht: `behind_by`, die Merge-Basis und die Dateien, die der PR seit ihr ändert

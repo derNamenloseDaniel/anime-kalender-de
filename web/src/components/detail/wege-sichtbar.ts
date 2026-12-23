@@ -7,7 +7,8 @@ type Wege = ReturnType<typeof sortiereNachZugang>
 /** „Amazon Prime (Aniverse)“ — der Bezugsweg über einen Prime-Kanal; Gruppe 1 ist der Kanal. */
 const PRIME_KANAL_WEG = /^(?:Amazon Prime|Prime Video) \((.+)\)$/i
 
-const kanalVon = (shop: string): string | undefined => PRIME_KANAL_WEG.exec(shop)?.[1].toLowerCase()
+/* Ein Weg aus einer Bündelung (`einzelneWege`) zählt nicht als „Kanal schon da“ und weicht keinem Verweis: seine Adresse bliebe sonst unerreichbar. */
+const kanalVon = (w: { shop: string; gebuendelt?: boolean }): string | undefined => (w.gebuendelt ? undefined : PRIME_KANAL_WEG.exec(w.shop)?.[1].toLowerCase())
 
 /** Trägt die Zeile eine Sprachaussage (Beleg, JustWatch, laut Anbieter) — nicht offen, nicht nur Untertitel, nicht abgeleitet? */
 const belegt = (art: ReturnType<typeof streamStatus>): boolean => art !== 'offen' && art !== 'omu' && art !== 'schwester'
@@ -30,7 +31,7 @@ export function sichtbareWege(gruppen: Wege, title: Title, releases: Release[]):
   const verweise = ohneOmu.flatMap((g) => g.plattformen).filter((s) => s.kanal)
   const verweisBelegt = new Set(verweise.filter((s) => belegt(streamStatus(title, s, releases))).map((s) => s.kanal!.toLowerCase()))
   const verweisKanaele = new Set(verweise.map((s) => s.kanal!.toLowerCase()))
-  const wegBelegt = new Set(ohneOmu.flatMap((g) => g.streamWege).filter((w) => belegt(streamWegStatus(w, title))).map((w) => kanalVon(w.shop)))
+  const wegBelegt = new Set(ohneOmu.flatMap((g) => g.streamWege).filter((w) => belegt(streamWegStatus(w, title))).map(kanalVon))
   return ohneOmu
     .map((g) => ({
       ...g,
@@ -41,7 +42,7 @@ export function sichtbareWege(gruppen: Wege, title: Title, releases: Release[]):
       }),
       /* Der Bezugsweg weicht dem Verweis desselben Kanals, außer er trägt den Beleg und der Verweis nicht. */
       streamWege: g.streamWege.filter((w) => {
-        const kanal = kanalVon(w.shop)
+        const kanal = kanalVon(w)
         return !(kanal && verweisKanaele.has(kanal) && (verweisBelegt.has(kanal) || !belegt(streamWegStatus(w, title))))
       }),
     }))
@@ -53,7 +54,7 @@ export function sichtbareWege(gruppen: Wege, title: Title, releases: Release[]):
 const sichtbareKanaele = (wege: Wege): Set<string> =>
   new Set(
     wege
-      .flatMap((g) => [...g.plattformen.flatMap((s) => [s.kanal, ...(s.kanaele ?? [])].map((k) => k?.toLowerCase())), ...g.streamWege.map((w) => kanalVon(w.shop))])
+      .flatMap((g) => [...g.plattformen.flatMap((s) => [s.kanal, ...(s.kanaele ?? [])].map((k) => k?.toLowerCase())), ...g.streamWege.map(kanalVon)])
       .filter((k): k is string => Boolean(k)),
   )
 

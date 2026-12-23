@@ -12,6 +12,7 @@ import { type KatalogEintrag } from '../lib/anilist.ts'
 import { startetNachDerMessung, vorOmuStart } from '../lib/crunchyroll-vollstaendig.ts'
 import { loadDubChecks, neinHandbelege } from '../lib/dub-confirmed.ts'
 import { ordneGeschwisterBloeckeZu } from './09-4-2-1-geschwister.ts'
+import { namensverzeichnis, nurFremdeBloecke } from '../lib/cr-fremde-serie.ts'
 
 type CrSerie = CrDubData['serien'][number]
 type SerienGruppe = { serie: CrSerie; titel: Map<number, Title> }
@@ -236,6 +237,15 @@ function titelNachDerMessung(crDub: CrDubData, nachUrl: Map<string, Title[]>): T
   return [...titel.values()].filter((t) => startetNachDerMessung(t, stand.get(t.id)))
 }
 
+/**
+ * Titel, an deren Kennung jeder deutsche Block einem anderen Titel gehört (`nurFremdeBloecke`): Sie bekommen aus den Blöcken kein Ja.
+ * „Steins;Gate“ hängt an der Serie `GYWE7W5GY`, die in Deutschland nur „Steins;Gate 0“ und eine OVA führt (23.12.2026).
+ */
+function titelNurFremdeBloecke(nachSerienId: SerienGruppen, titles: Map<number, Title>): Title[] {
+  const namen = namensverzeichnis(titles.values())
+  return [...nachSerienId.values()].flatMap(({ serie, titel }) => [...titel.values()].filter((t) => nurFremdeBloecke(serie.staffeln, t, namen)))
+}
+
 /** Merkt sich die Crunchyroll-Verweise ohne Urteil und gibt sie zurück, falls die Runden ihnen ein Ja gaben. */
 function sperreJa(titel: Title[]): () => void {
   const vorher = titel.flatMap((t) => t.streams.filter((s) => s.platform === 'crunchyroll' && s.dub === undefined).map((s) => ({ s, kopie: { ...s } })))
@@ -256,7 +266,7 @@ export function ordneCrBloeckeZu({ crDub, nachUrl, titles, katalogEintraege }: {
 }) {
   ergaenzeBereicheAusDubBestand(crDub, nachUrl)
   const nachSerienId = gruppiereNachSerienId(crDub, nachUrl)
-  const nimmJaZurueck = sperreJa(titelNachDerMessung(crDub, nachUrl))
+  const nimmJaZurueck = sperreJa([...titelNachDerMessung(crDub, nachUrl), ...titelNurFremdeBloecke(nachSerienId, titles)])
   urteileUeberNummern(nachSerienId, titles)
   urteileJeBlock(nachSerienId, titles)
   urteileUeberBlockketten(nachSerienId, titles)

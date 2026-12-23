@@ -151,6 +151,42 @@ for (const [id, titelText, , punkte] of bewertungsFaelle) {
 }
 pruefe('Treffer ohne Metadaten: Folgen und Staffeln null, Sprachen leer, keine de-DE-Zählung', JSON.stringify([bd[901].folgen, bd[901].staffeln, bd[901].sprachen]) === '[null,null,[]]' && b.aus.includes('5 Kennungen gefunden, davon 0 mit de-DE.') && b.aus.includes('2 ohne ausreichend guten Treffer'))
 
+// Serien mit dem Namen eines anderen Titels (23.12.2026: „Steins;Gate“ bekam „Steins;Gate 0“). Der Träger des Namens steht im Bestand oder bei den Titeln ohne Synchro.
+const fremdTitel = [
+  { id: 960, titleDe: 'Steins;Gate', streams: [{ platform: 'crunchyroll', url: 'https://www.crunchyroll.com/de/steinsgate' }] },
+  { id: 961, titleDe: 'Steins;Gate 0', streams: [] },
+  { id: 962, titleDe: 'Hunter × Hunter', streams: [{ platform: 'crunchyroll', url: 'https://www.crunchyroll.com/de/hunter-x-hunter' }] },
+  { id: 963, titleDe: 'Higurashi: When They Cry Sotsu', streams: [{ platform: 'crunchyroll', url: 'https://www.crunchyroll.com/higurashi-when-they-cry-gou?von=/start' }] },
+  { id: 964, titleDe: 'Higurashi: When They Cry - Gou', streams: [] },
+  { id: 965, titleDe: 'Von Hand Berichtigt', streams: [cr(965)] },
+  { id: 966, titleDe: 'Alpha Beta', streams: [cr(966)] },
+  { id: 967, titleDe: 'Beta Gamma', streams: [] },
+]
+const fremdDateien = {
+  'public/data/titles.json': fremdTitel,
+  'public/data/ohne-synchro.json': [{ id: 970, titleEn: 'The Fire Hunter' }],
+  'data/crunchyroll-dub.json': { serien: [] },
+  'data/crunchyroll-de-kennungen.json': { kennungen: { 965: { seriesId: 'GHAND', crTitel: 'Von Hand', vonHand: '2026-12-23' } } },
+}
+const fremdKonfig = {
+  land: 'DE',
+  treffer: {
+    'Steins;Gate': [{ id: 'GNULL', title: 'Steins;Gate 0' }, { id: 'GSPIN', title: 'Steins;Gate Extra Kapitel' }],
+    'Hunter × Hunter': [{ id: 'GFIRE', title: 'The Fire Hunter' }],
+    'Higurashi: When They Cry Sotsu': [{ id: 'GGOU', title: 'Higurashi: When They Cry - GOU' }],
+    'Von Hand Berichtigt': [{ id: 'GFALSCH', title: 'Von Hand Berichtigt' }],
+    'Alpha Beta': [{ id: 'GSCHWACH', title: 'Beta Gamma' }],
+  },
+}
+const fremd = lauf('cr-kennungen-suchen.mjs', fremdDateien, fremdKonfig, ['--alle'])
+const fd = fremd.lies('data/crunchyroll-de-kennungen.json')?.kennungen ?? {}
+pruefe('Fremde Serie: „Steins;Gate 0“ wird abgelehnt, der nächste Treffer über der Schwelle gilt', fd[960]?.seriesId === 'GSPIN')
+pruefe('Fremde Serie: auch der Name eines Titels ohne Synchro zählt („The Fire Hunter“)', !('962' in fd))
+pruefe('Fremde Serie: nennt die Adresse selbst die Serie, bleibt der Treffer („…-gou“)', fd[963]?.seriesId === 'GGOU')
+pruefe('Von Hand berichtigt: bleibt auch mit --alle und wird nicht gesucht', fd[965]?.seriesId === 'GHAND' && !fremd.netz.some((z) => z.includes('Von Hand')))
+pruefe('Fremde Serie: Meldung mit Zahl und je Fall eine Zeile; ein Treffer unter der Schwelle zählt nicht als abgelehnt', fremd.aus.includes('2 Treffer abgelehnt: die Serie trägt den Namen eines anderen unserer Titel.') && fremd.aus.includes('  ✗ „Steins;Gate“ (960): „Steins;Gate 0“ ist unser Titel 961') && fremd.aus.includes('„The Fire Hunter“ ist unser Titel 970') && fremd.aus.includes('2 ohne ausreichend guten Treffer'))
+pruefe('Fremde Serie: ohne Fall steht die Zahl 0', k.aus.includes('0 Treffer abgelehnt'))
+
 const gruppeVorn = lauf('cr-kennungen-suchen.mjs', kDateien(), { ...kKonfig, gruppen: 'vorn' })
 pruefe('Serien-Gruppe wird gewählt, auch wenn eine andere Gruppe davor steht', gruppeVorn.lies('data/crunchyroll-de-kennungen.json').kennungen['901'].seriesId === 'GW4HM7NV3')
 const gruppeAndere = lauf('cr-kennungen-suchen.mjs', kDateien(), { ...kKonfig, gruppen: 'andere' })

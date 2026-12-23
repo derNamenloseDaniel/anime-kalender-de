@@ -47,6 +47,8 @@ interface Fall {
   main?: Dateien
   /** Kopf ist ein einfacher Commit statt des Merge-Commits der CI. */
   linear?: boolean
+  /** Wie die Vorprüfung vor dem Push: einfacher Commit, kein PR-Ereignis, Basis in `PATCHNOTES_BASIS`. */
+  vorPush?: boolean
 }
 
 function mainWeiter(ordner: string, dateien: Dateien): void {
@@ -64,7 +66,8 @@ function flacherKlon(ursprung: string): string {
 }
 
 /** Baut Basis- und Kopf-Commit, startet den Check als Prozess; liefert Exit-Code und Ausgabe. */
-function lauf(fall: Fall): { status: number | null; ausgabe: string } {
+function lauf(eingabe: Fall): { status: number | null; ausgabe: string } {
+  const fall = eingabe.vorPush ? { ...eingabe, linear: true, event: 'push' } : eingabe
   const ordner = mkdtempSync(join(wurzel, 'patchnotes-titel-'))
   try {
     git(ordner, 'init', '-q', '-b', 'main')
@@ -84,7 +87,7 @@ function lauf(fall: Fall): { status: number | null; ausgabe: string } {
     const arbeit = fall.flach ? flacherKlon(ordner) : ordner
     const ereignis = join(ordner, '..', `${basis}.json`)
     writeFileSync(ereignis, JSON.stringify({ pull_request: { base: { sha: basis } } }))
-    const env = { ...process.env, GITHUB_EVENT_NAME: fall.event ?? 'pull_request', GITHUB_EVENT_PATH: ereignis, NODE_OPTIONS: '' }
+    const env = { ...process.env, GITHUB_EVENT_NAME: fall.event ?? 'pull_request', GITHUB_EVENT_PATH: ereignis, NODE_OPTIONS: '', PATCHNOTES_BASIS: fall.vorPush ? basis : '' }
     const r = spawnSync(process.execPath, ['--import', import.meta.resolve('tsx'), SKRIPT], { cwd: arbeit, env, encoding: 'utf8', windowsHide: true })
     rmSync(ereignis)
     if (arbeit !== ordner) rmSync(arbeit, { recursive: true, force: true })
@@ -135,6 +138,16 @@ function faelle(): void {
   pruefe('Außerhalb des PR-Ereignisses: Exit 0, nur Gegenproben', ohnePr.status === 0 && ohnePr.ausgabe.includes('nur im PR-Ereignis'), ohnePr.ausgabe)
 }
 
+/** Vor dem Push (tools/pr-vorpruefung-betroffen.mjs): ohne PR-Ereignis zählt die Basis aus der Umgebung. */
+function faelleVorPush(): void {
+  const alt = { ...bestand(), ...note('alt', 'bei Tempal') }
+  const rot = lauf({ basis: alt, kopf: note('neu', 'bei Tempal'), vorPush: true })
+  pruefe('Vor dem Push, falscher Titel: Exit 1, nur der neue Eintrag gemeldet', rot.status === 1 && rot.ausgabe.includes('neu: nennt „Tempal“') && !rot.ausgabe.includes('alt: nennt'), rot.ausgabe)
+  const sauber = lauf({ basis: alt, kopf: note('neu', 'bei Overgeared'), vorPush: true })
+  pruefe('Vor dem Push, richtiger Titel: Exit 0, ein Eintrag geprüft', sauber.status === 0 && /✓ Patch-Notes-Titel: 1 neue/.test(sauber.ausgabe), sauber.ausgabe)
+}
+
 faelle()
+faelleVorPush()
 if (fehler > 0) process.exit(1)
 console.log('  ✓ Patch-Notes-Titel-Ablauf: Kopf gegen Basis, Altlast und Löschung still, Rot trägt den Exit-Code')

@@ -1,4 +1,4 @@
-import { gehoertAnderem, crKatalog, kennungAusAdresse } from './cr-serie-geteilt.ts'
+import { gehoertAnderem, crKatalog, kennungAusAdresse, vergebeneSerien } from './cr-serie-geteilt.ts'
 import { type Title, type PlatformId } from '../../shared/types.ts'
 import { type DubCheck } from '../lib/dub-confirmed.ts'
 import { log } from '../lib/util.ts'
@@ -40,6 +40,7 @@ export function ergaenzeCrWegeAusKatalog({ titles, crAdresseZu, crKatalogDeutsch
     dieses Projekts nichts sagt, ist die Mühe des Klicks nicht wert.
   */
   let crAusKatalog = 0
+  const vergeben = vergebeneSerien(titles, kennungAusAdresse())
   for (const title of titles.values()) {
     if (title.streams.some((s) => s.platform === 'crunchyroll')) continue
     const url = crAdresseZu(title.titleEn ?? title.titleRomaji ?? '')
@@ -48,7 +49,7 @@ export function ergaenzeCrWegeAusKatalog({ titles, crAdresseZu, crKatalogDeutsch
     if (!crKatalogDeutsch.has(kennung) || gehoertAnderem(titles, kennung, title, crKatalog(), kennungAusAdresse())) continue
     const kern = adressKern(url)
     if (frueherEntfernt.has(kern, title.id)) continue
-    if (toteCrSerien.has(kennung)) continue
+    if (toteCrSerien.has(kennung) || vergeben.has(kennung)) continue
     const beleg = belegFuer(title.id, 'crunchyroll', url)
     if (beleg && (beleg.dub !== true || beleg.available === false)) continue
     if (lautPruefungTot(url)) continue

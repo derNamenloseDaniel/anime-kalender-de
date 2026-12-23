@@ -4,6 +4,7 @@ import { type Title } from '../../shared/types.ts'
 import { type KatalogEintrag } from '../lib/anilist.ts'
 import { type CrDubData } from '../lib/crunchyroll-dub.ts'
 import { wegVerneint } from '../lib/dub-confirmed.ts'
+import { istFolgenseite } from './cr-serie-geteilt.ts'
 
 type SerieMitTiteln = { serie: CrDubData['serien'][number]; titel: Map<number, Title> }
 
@@ -29,6 +30,8 @@ type SerieMitTiteln = { serie: CrDubData['serien'][number]; titel: Map<number, T
  * - Unter den Geschwistern derselben Reihe darf es **genau einen** Titel
  *   mit dieser Folgenzahl geben, und der darf noch keinen
  *   Crunchyroll-Verweis tragen.
+ * - Die Adresse der Serie ist keine Folgenseite: Die öffnet eine Folge eines
+ *   anderen Blocks (23.12.2026: Steins;Gate 0 bekam die Seite seiner OVA).
  *
  * Bleibt es mehrdeutig, passiert nichts: Eine falsche Zuordnung behauptet
  * eine Sprachfassung über den falschen Titel, und das ist schlimmer als
@@ -42,7 +45,7 @@ export function ordneGeschwisterBloeckeZu({ nachSerienId, titles, katalogEintrae
 }) {
   let geschwisterBloecke = 0
   for (const { serie, titel: gruppe } of nachSerienId.values()) {
-    if (serie.katalog !== 'de' || !serie.deutschImAngebot || serie.nichtVerfuegbar) continue
+    if (serie.katalog !== 'de' || !serie.deutschImAngebot || serie.nichtVerfuegbar || istFolgenseite(serie.url)) continue
     const unsere = [...gruppe.values()]
     if (!unsere.length) continue
     const reihe = unsere[0]!.franchiseId ?? unsere[0]!.id

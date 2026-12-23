@@ -201,15 +201,31 @@ export function taktFunde(text, datei) {
 
 const schluessel = (f) => `${f.datei}\u0000${f.art}\u0000${f.aufruf}`
 
+/** Text der Datei; null, wenn sie zwischen Auflisten und Lesen verschwunden ist (paralleler Lauf, im Diff gelöscht). Andere Fehler bleiben laut. */
+function liesOderNull(pfad) {
+  try {
+    return readFileSync(pfad, 'utf8')
+  } catch (e) {
+    if (e.code !== 'ENOENT') throw e
+    console.warn(`takt-wache: ${pfad} ist verschwunden, übersprungen`)
+    return null
+  }
+}
+
 /** Prüft die Dateien; `texte` (datei → Inhalt) für Tests. Liefert alle Funde ohne Bremse, davon neue, und veraltete Bestandseinträge. */
 export function pruefeDateien(dateien, { bekannt = [], texte = null, basis = wurzel } = {}) {
   const alle = []
-  for (const d of dateien) alle.push(...taktFunde(texte ? texte[d] : readFileSync(join(basis, d), 'utf8'), d))
+  const geprueft = new Set()
+  for (const d of dateien) {
+    const text = texte ? texte[d] : liesOderNull(join(basis, d))
+    if (text === null) continue
+    geprueft.add(d)
+    alle.push(...taktFunde(text, d))
+  }
   const ohne = alle.filter((f) => !f.bremse)
   const kennt = new Set(bekannt.map((b) => `${b.datei}\u0000${b.art}\u0000${b.aufruf}`))
   const neu = ohne.filter((f) => !kennt.has(schluessel(f)))
   const genutzt = new Set(ohne.map(schluessel))
-  const geprueft = new Set(dateien)
   const veraltet = bekannt.filter((b) => geprueft.has(b.datei) && !genutzt.has(`${b.datei}\u0000${b.art}\u0000${b.aufruf}`))
   return { gesehen: alle.length, ohne, neu, veraltet }
 }

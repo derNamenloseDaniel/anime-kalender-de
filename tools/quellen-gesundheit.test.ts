@@ -9,6 +9,8 @@ import { fristNamen, ohneSchreiber, schreiberNamen } from '../pipeline/lib/quell
 import { fortschritt, meldeLinkCheckZwischenstand, pauseMitStand } from '../pipeline/lib/link-check-gesundheit.ts'
 
 /* --- Syntaxbaum-Leser --- */
+// Diese Prüfung vergleicht die Länge der Pausen: ohne die Kürzung von check:logic (tools/lauf-tempo.mjs).
+delete process.env.AK_PAUSE_HOECHSTENS_MS
 const fristen = fristNamen(`
   // FRISTEN = { 'kommentar': 1 }
   const ANDERE = { 'nein': 1 }
@@ -32,6 +34,8 @@ assert.deepEqual(schreiber, ['a-b', 'd'], 'nur echte Aufrufe, auch mehrzeilig; K
 assert.deepEqual(schreiberNamen('recordSource(name, 1)'), ['?'], 'Variable als Name ist „?“')
 assert.deepEqual(schreiberNamen('recordSource(`x-${n}`, 1)'), ['?'], 'Vorlage mit Platzhalter ist „?“')
 assert.deepEqual(schreiberNamen('recordSource(`fest`, 1)'), ['fest'], 'Vorlage ohne Platzhalter ist ein Name')
+assert.deepEqual(schreiberNamen('const x = 1'), [], 'ohne den Namen kein Schreiber')
+assert.deepEqual(schreiberNamen("record\\u0053ource('e', 1)"), ['e'], 'der Textfilter übersieht keine Escape-Schreibweise')
 
 assert.deepEqual(ohneSchreiber(['a-b', 'c', 'd'], ['a-b', 'd']), ['c'], 'Frist ohne Schreiber wird genannt')
 assert.deepEqual(ohneSchreiber(['a'], ['a']), [], 'alle bedient')

@@ -392,19 +392,14 @@ function kopfFilmDe({ antwort, T }: Omit<KopfEingabe, 'antwort'> & { antwort: Ex
 /** Antwortart „film“. */
 function kopfFilm({ antwort, T, deSeitNeben, title }: Omit<KopfEingabe, 'antwort'> & { antwort: Extract<Antwort, { art: 'film' }> }): KopfTeile {
   let haupt: ReactNode, neben: string, anteil: number | undefined, zaehl: ReactNode, fakten: Fakt[] | undefined, gedaempft = false, nebenTitel: string | undefined
-  haupt = antwort.hatSynchro ? T(antwort.ohneWeg ? 'antwort.filmSynchronisiert' : 'antwort.filmTitel') : T('antwort.filmOhneTitel')
+  haupt = antwort.hatSynchro ? T(antwort.ohneWeg ? 'antwort.filmSynchronisiert' : 'antwort.filmTitel') : T(antwort.kinoKommt ? 'antwort.synchroAngekuendigt' : 'antwort.filmOhneTitel')
   /*
     Unter einem Kino-Banner ohne Stream-Weg fehlt genau eine Angabe, und der Leser
     sucht sie: wann er den Film zu Hause sehen kann (Madoka, 17.09.2026).
   */
-  neben = antwort.hatSynchro
-    ? deSeitNeben
-    : antwort.imKino && !(title.streams ?? []).length
-      ? T('antwort.filmDeStreamOffen')
-      : antwort.ohneWeg
-        ? T('antwort.filmOhneNeben')
-        : ''
-  gedaempft = !antwort.hatSynchro
+  const streamOffen = antwort.imKino && !(title.streams ?? []).length ? T('antwort.filmDeStreamOffen') : ''
+  neben = antwort.hatSynchro ? deSeitNeben || streamOffen : streamOffen || (antwort.ohneWeg ? T('antwort.filmOhneNeben') : '')
+  gedaempft = !antwort.hatSynchro && !antwort.kinoKommt
   zaehl = ''
   nebenTitel = antwort.hatSynchro && title.deErstausgabe ? T(deSeitQuelleSchluessel(title.deErstausgabe.quelle)) : undefined
   /* Ohne Synchro, aber vom Verlag mit Zeitraum angekündigt (Girls & Panzer das Finale 5): dieselbe Antwort wie bei Serien. */

@@ -15,6 +15,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { join, relative, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import ts from 'typescript'
+import { kannEnthalten } from './text-vorfilter.mjs'
 
 /* Pfad -> Grund: Dateien, die absichtlich online gehen. Eigene Datei mit „ausnahmen“ im Namen, damit die
  * skript-aufrufer-wache die Pfade als Daten liest und nicht als Aufrufer zählt (sonst fällt jede Ausnahme dort durch). */
@@ -134,7 +135,10 @@ export function pruefe(wurzel, ausnahmen = AUSNAHMEN) {
     }
     for (const datei of liste) {
       const rel = relative(wurzel, datei).split('\\').join('/')
-      const u = untersuche(readFileSync(datei, 'utf8'), rel)
+      const text = readFileSync(datei, 'utf8')
+      // Ohne den Namen eines Starters im Text kann keiner gerufen werden.
+      if (!kannEnthalten(text, [...STARTER])) continue
+      const u = untersuche(text, rel)
       if (!u.startet) continue
       browser++
       if (rel in ausnahmen) {

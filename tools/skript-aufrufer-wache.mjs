@@ -30,7 +30,6 @@ const AUSNAHMEN = 'tools/skript-aufrufer-ausnahmen.txt'
 // Ein Grund, der nur die offene Entscheidung nennt, ist keiner (z40, 03.11.2026).
 const KEIN_GRUND = /verwaist|besitzer\s+kl(?:ae|ä|a)ren|ungekl(?:ae|ä|a)rt|\btbd\b/i
 
-const maskiere = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 const istTest = (pfad) => /\.test\./.test(pfad)
 const zeilen = (text) => text.split(/\r?\n/).filter((z) => z.replace(/#.*/, '').trim())
 const grund = (zeile) => zeile.split('#').slice(1).join('#').trim()
@@ -52,24 +51,40 @@ export function istPruefskript(pfad, text) {
 
 /** Nennt `text` das Skript als eigenes Wort (Dateiname) oder, bei TypeScript, als Importpfad ohne Endung nach einem „/“? */
 export function nenntSkript(text, pfad) {
-  const { basis, muster } = nennMuster(pfad)
-  // Jeder Treffer des Musters enthält den Basisnamen; die Teilzeichenkettensuche spart fast alle Regex-Läufe.
-  return text.includes(basis) && muster.test(text)
+  const { name, basis } = skriptName(pfad)
+  const { woerter, importe } = zerlege(text)
+  if (woerter.has(name)) return true
+  return /\.m?ts$/.test(pfad) && (importe.has(basis) || importe.has(`${basis}.js`))
 }
 
-const MUSTER = new Map()
+const NAMEN = new Map()
 
-/** Basisname und Suchmuster je Skriptpfad, einmal gebaut (erreichbar() fragt jedes Skript je Text). */
-function nennMuster(pfad) {
-  let m = MUSTER.get(pfad)
-  if (!m) {
+/** Dateiname und Basisname (ohne Endung) je Skriptpfad, einmal gebaut. */
+function skriptName(pfad) {
+  let n = NAMEN.get(pfad)
+  if (!n) {
     const name = pfad.split('/').pop()
-    const basis = name.replace(/\.(mjs|cjs|js|mts|ts)$/, '')
-    const import_ = /\.m?ts$/.test(pfad) ? `|(?<=\\/)${maskiere(basis)}(?:\\.js)?(?=['"])` : ''
-    m = { basis, muster: new RegExp(`(?<![\\w.-])(?:${maskiere(name)}${import_})(?![\\w.-])`) }
-    MUSTER.set(pfad, m)
+    n = { name, basis: name.replace(/\.(mjs|cjs|js|mts|ts)$/, '') }
+    NAMEN.set(pfad, n)
   }
-  return m
+  return n
+}
+
+const ZERLEGT = new Map()
+// Ein ganzer Lauf aus `\w . -` mit Endung; ohne Punkt ist es kein Dateiname.
+const DATEINAME = /(?<![\w.-])[\w-]*\.[\w.-]+/g
+
+/**
+ * Die Dateinamen eines Textes (längste Läufe aus `\w . -` mit Punkt) und die Importpfad-Enden (`/…'`), je Text einmal: Die Wächter fragen jeden Text nach
+ * tausenden Skripten. Ein Dateiname besteht nur aus diesen Zeichen, steht also genau dann als eigenes Wort da, wenn er einem ganzen Lauf gleicht.
+ */
+function zerlege(text) {
+  let z = ZERLEGT.get(text)
+  if (!z) {
+    z = { woerter: new Set(text.match(DATEINAME)), importe: new Set(text.match(/(?<=\/)[\w.-]+(?=['"])/g)) }
+    ZERLEGT.set(text, z)
+  }
+  return z
 }
 
 /** Alle `run`-Werte eines YAML-Dokuments (Workflows, Actions). */

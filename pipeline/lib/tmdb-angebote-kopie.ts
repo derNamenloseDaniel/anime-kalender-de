@@ -4,8 +4,10 @@
  * TMDB führt zu „Grisaia: Phantom Trigger THE ANIMATION – Stargazer“ (779019, 2020) dieselben acht Anbieter wie zu „Grisaia Phantom Trigger“
  * (601980, 2019, Titel 99470). JustWatch kennt unter 779019 nichts (`ohneTreffer`, einziger Namenstreffer ist 99470 mit `gleicherName: false`).
  * Aus der Kopie wurden MagentaTV/Videoload mit angenommenem Deutsch und der Titel kam in die Quarantäne. Eine Liste gilt als Kopie,
- * wenn JustWatch den Titel verfehlt, der Namenstreffer ein anderer Bestandstitel ist und beide Listen dieselben Anbieter nennen
- * (Kauf-Duplikate des Nachbarn ausgenommen). Eine bloße Teilmenge genügt nicht: ein Film darf einzelne Anbieter seiner Serie führen.
+ * wenn JustWatch den Titel verfehlt, der Namenstreffer ein anderer Bestandstitel ist und dessen Liste dieselben Anbieter nennt:
+ * TMDBs eigene Liste des Nachbarn oder seine JustWatch-Liste (Kauf-Duplikate ausgenommen). TMDB zählt seit 22.12.2026 mit: JustWatch
+ * gab 99470 „Freenet meinVOD“ dazu, die unveränderte Kopie bei 120892 galt damit nicht mehr als Kopie.
+ * Eine bloße Teilmenge genügt nicht: ein Film darf einzelne Anbieter seiner Serie führen.
  */
 import { log, readJson } from './util.ts'
 import type { JwDateiAngebot, JwDateiEintrag, JwDateiNamenTreffer, JwDateiTeil } from './jw-eintrag.ts'
@@ -25,14 +27,15 @@ export function titelMitKopierterAnbieterliste(
   jw: Record<string, JwBefundKopf>,
   tmdbTitles: Record<string, { offers?: { name: string }[] }>,
 ): Set<string> {
-  const nachJwId = new Map<string, JwBefundKopf[]>()
-  for (const e of Object.values(jw)) if (e.jwId && !e.ohneTreffer) nachJwId.set(e.jwId, [...(nachJwId.get(e.jwId) ?? []), e])
+  const nachJwId = new Map<string, [string, JwBefundKopf][]>()
+  for (const [id, e] of Object.entries(jw)) if (e.jwId && !e.ohneTreffer) nachJwId.set(e.jwId, [...(nachJwId.get(e.jwId) ?? []), [id, e]])
+  const tmdbMenge = (id: string) => anbieterMenge((tmdbTitles[id]?.offers ?? []).map((o) => o.name))
   const kopien = new Set<string>()
   for (const [id, e] of Object.entries(jw)) {
-    const offers = tmdbTitles[id]?.offers
-    if (!e.ohneTreffer || !e.namenTreffer || e.namenTreffer.gleicherName || !offers?.length) continue
-    const eigene = anbieterMenge(offers.map((o) => o.name))
-    const gleicheListe = (nachbar: JwBefundKopf) =>
+    if (!e.ohneTreffer || !e.namenTreffer || e.namenTreffer.gleicherName || !tmdbTitles[id]?.offers?.length) continue
+    const eigene = tmdbMenge(id)
+    const gleicheListe = ([nachbarId, nachbar]: [string, JwBefundKopf]) =>
+      tmdbMenge(nachbarId) === eigene ||
       anbieterMenge((nachbar.angebote ?? []).filter((a) => a.art !== 'BUY').map((a) => a.anbieter)) === eigene
     if ((nachJwId.get(e.namenTreffer.jwId) ?? []).some(gleicheListe)) kopien.add(id)
   }

@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import yaml from 'js-yaml'
+import { ladeYaml } from './lauf-speicher.ts'
 import { ROOT } from './util.ts'
 import { neinWiedervorlage, type DeutscheQuelle, type NeinBeleg, type NeinFall } from '../../shared/nein-wiedervorlage.ts'
 import type { Release } from '../../shared/types.ts'
@@ -50,7 +50,7 @@ function lies<T>(wurzel: string, pfad: string, leer: T, lader: (text: string) =>
  * der entfernten Verweise, dazu JustWatch DE als deutsche Quelle für Gebiets-Nein. Nennt der Beleg keine Adresse, trägt der entfernte Verweis die seine.
  */
 export function ladeNeinFaelle(wurzel = ROOT, jetzt = new Date()): NeinFall[] {
-  const belege = lies<NeinBeleg[]>(wurzel, 'data/dub-confirmed.yaml', [], (t) => (yaml.load(t) as NeinBeleg[] | undefined) ?? [])
+  const belege = lies<NeinBeleg[]>(wurzel, 'data/dub-confirmed.yaml', [], (t) => (ladeYaml(t) as NeinBeleg[] | undefined) ?? [])
   const releases = lies<Release[]>(wurzel, 'public/data/releases.json', [], (t) => JSON.parse(t))
   const entfernt = lies<{ verweise?: EntfernterEintrag[] }>(wurzel, 'data/verweise-entfernt.json', {}, (t) => JSON.parse(t))
   const adressen = adresseJeWeg(entfernt.verweise ?? [])

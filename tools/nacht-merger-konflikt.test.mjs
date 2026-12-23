@@ -80,6 +80,7 @@ function welt(prs, o = {}) {
       return o.nachziehenNull?.includes(n) ? null : NEU
     },
     ankerRot: () => ({ unklar: null, fehler: [] }),
+    zugTests: () => ({ art: 'frei', zeilen: [] }),
     bauCommittet: () => false,
     bestandRot: () => false,
     merge: (p) => {

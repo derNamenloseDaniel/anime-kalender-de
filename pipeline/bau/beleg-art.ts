@@ -7,8 +7,13 @@
  * - `hand@JJJJ-MM-TT`   Handbeleg (`data/dub-confirmed.yaml`) oder Zitat am kuratierten Termin, mit Prüfdatum; gilt je Adresse, sonst je Anbieter des Titels
  * - `katalog@JJJJ-MM-TT` Crunchyroll-Katalog nennt Deutsch für die Serie (`data/crunchyroll-dub.json`) oder für das eine Video des Titels (`data/crunchyroll-offene.json`), mit Abrufdatum
  * - `adn`               ADN nennt an jeder Folge des Wegs den Sprachcode `vde` (`data/adn-raw`, `beurteileAdnVerweis`); ohne Datum, das Archiv führt keines je Folge
- * - `meldung`           Sprachangabe der Anbieterseite, von einer angemeldeten Sitzung gelesen (`data/prime-zugeordnet.json`, auch Disney+ und Netflix)
+ * - `meldung`           Sprachangabe der Anbieterseite, von einer angemeldeten Sitzung gelesen (`data/prime-zugeordnet.json`, auch Disney+ und Netflix);
+ *                       bei Netflix auch die gemessene Staffelliste (`data/anbieter-roh.json`) samt gemessenem Urteil des Titels
  * - `tonspur`           Tonspur laut Streaming-Availability-API (`motnTon`)
+ *
+ * Wo keiner davon steht, kennzeichnet der Eintrag das Ja als **nicht an dieser Seite geprüft** (kein Beleg, 23.12.2026, DD-30):
+ * - `netflix-eigen`     Netflix-Eigenproduktion, deren deutsche Synchro die Erstausgabe nennt (`netflixOriginalMitSynchro`)
+ * - `anderswo`          Ja stammt von einer anderen Seite desselben Anbieters (Handbeleg oder Urteil aus Stufe 3); an dieser Adresse steht nichts
  *
  * Nicht erfasst (Kernsatz bleibt): Termin des Anbieters, Messurteile der Linkprüfung. Wege mit `dubAbgeleitet` bekommen nichts:
  * sie zeigen „Deutsch laut Anbieter“, kein „✓ Deutsch“. Reihenfolge = Stärke; die Oberfläche zeigt den ersten Eintrag (`web/.../beleg-text.ts`).
@@ -34,6 +39,33 @@ export interface BelegQuellen {
   meldung: ReadonlySet<string>
   /** Streams, deren Ton nur die Streaming-Availability-API belegt (`motnTonSchluessel`). */
   motnTon: ReadonlySet<string>
+  /** Misst die Netflix-Staffelliste an dieser Seite Deutsch, und steht ein gemessenes Urteil des Titels dazu (`netflixMessungQuelle`)? */
+  netflixGemessen: (titleId: number, url: string) => boolean
+  /** Titel mit einem Netflix-Eigenproduktions-Termin und genannter deutscher Synchro. */
+  netflixEigen: ReadonlySet<number>
+  /** Woher ein Ja ohne Beleg an dieser Seite stammen kann (`anderswoQuelle`). */
+  anderswo: { beiAnbieter: ReadonlySet<string>; anAdresse: ReadonlySet<string> }
+}
+
+/** Steht für den Titel bei Netflix ein gemessenes Ja, und nennt die gelesene Staffelliste dieser Seite gemessenen deutschen Ton? */
+export function netflixMessungQuelle(
+  urteile: Readonly<Record<string, { urteil?: string; art?: string }>>,
+  seiten: Readonly<Record<string, { folgen?: Record<string, { ton?: string; b?: string }> }>>,
+): BelegQuellen['netflixGemessen'] {
+  const gemessen = new Set(Object.entries(urteile).filter(([k, u]) => k.split('|')[1] === 'netflix' && u.urteil === 'deutsch' && u.art === 'gemessen').map(([k]) => Number(k.split('|')[0])))
+  return (titleId, url) => {
+    const kennung = /netflix\.com\/(?:[a-z-]+\/)?title\/(\d+)/i.exec(url)?.[1]
+    return gemessen.has(titleId) && Object.values(seiten[kennung ?? '']?.folgen ?? {}).some((f) => f.ton === 'gemessen' && f.b === 'dub')
+  }
+}
+
+/** Bei welchem Anbieter eines Titels ein Ja vorliegt (`titel|anbieter`) und zu welchen Adressen schon ein Handbeleg steht (`titel|adressKern`). */
+export function anderswoQuelle(checks: readonly DubCheck[], urteilJa: ReadonlySet<string>): BelegQuellen['anderswo'] {
+  const ja = checks.filter((c) => c.dub)
+  return {
+    beiAnbieter: new Set([...urteilJa, ...ja.map((c) => `${c.anilistId}|${c.platform}`)]),
+    anAdresse: new Set(checks.filter((c) => c.url).map((c) => `${c.anilistId}|${adressKern(c.url!)}`)),
+  }
 }
 
 const juenger = (a: string | undefined, b: string): string => (a && a > b ? a : b)
@@ -143,16 +175,27 @@ export function belegArtenVon(titleId: number, s: StreamLink, q: BelegQuellen): 
   const serie = /\/series\/([a-z0-9]+)/i.exec(s.url)?.[1]?.toLowerCase()
   const crKerne = [crKern(s.url), crKern(s.seite)].filter(Boolean)
   const katalogDatum = s.platform === 'crunchyroll' ? [...crKerne.map((k) => q.katalog.get(k)), serie ? q.katalog.get(`serie:${serie}`) : undefined, ...kerne.map((k) => q.video.get(`${titleId}|${k}`))].filter(Boolean).sort().pop() : undefined
-  return [
+  const belege = [
     handDatum ? `hand@${handDatum}` : '',
     katalogDatum ? `katalog@${katalogDatum}` : '',
     s.platform === 'adn' && q.adn(s.url) ? 'adn' : '',
-    kerne.some((k) => q.meldung.has(`${titleId}|${s.platform}|${k}`)) ? 'meldung' : '',
+    kerne.some((k) => q.meldung.has(`${titleId}|${s.platform}|${k}`)) || (s.platform === 'netflix' && q.netflixGemessen(titleId, s.url)) ? 'meldung' : '',
     q.motnTon.has(motnTonSchluessel(titleId, s.url)) ? 'tonspur' : '',
   ].filter(Boolean)
+  return belege.length ? belege : ohneBelegKennzeichen(titleId, s, kerne, q)
 }
 
-/** Schreibt den stärksten Beleg als `dubBeleg` an jeden belegten Weg, der mindestens einen hat (das Panel liest nur diesen); gibt die Zahl der Wege mit Eintrag zurück. */
+/** Das Kennzeichen eines Ja, für das an dieser Seite nichts steht; leer, wo auch seine Herkunft nicht erkennbar ist. */
+function ohneBelegKennzeichen(titleId: number, s: StreamLink, kerne: readonly string[], q: BelegQuellen): string[] {
+  if (s.platform === 'netflix' && q.netflixEigen.has(titleId)) return ['netflix-eigen']
+  const hier = kerne.some((k) => q.anderswo.anAdresse.has(`${titleId}|${k}`))
+  return !hier && q.anderswo.beiAnbieter.has(`${titleId}|${s.platform}`) ? ['anderswo'] : []
+}
+
+/** Ist der Eintrag am Weg ein Beleg oder nur das Kennzeichen „an dieser Seite nicht geprüft“? */
+const istKennzeichen = (art: string): boolean => art === 'anderswo' || art === 'netflix-eigen'
+
+/** Schreibt den stärksten Beleg (sonst das Kennzeichen) als `dubBeleg` an jeden Weg, der einen hat (das Panel liest nur diesen); gibt die Zahl der Wege mit **Beleg** zurück. */
 export function kennzeichneBelege(titel: Iterable<Title>, q: BelegQuellen): number {
   let n = 0
   for (const t of titel) {
@@ -160,7 +203,7 @@ export function kennzeichneBelege(titel: Iterable<Title>, q: BelegQuellen): numb
       const arten = belegArtenVon(t.id, s, q)
       if (arten.length) {
         s.dubBeleg = arten[0]
-        n++
+        if (!istKennzeichen(arten[0]!)) n++
       } else delete s.dubBeleg
     }
   }

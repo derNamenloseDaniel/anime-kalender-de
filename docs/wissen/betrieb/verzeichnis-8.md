@@ -11,6 +11,8 @@ Teile von `docs/wissen/betrieb.md` in der Reihenfolge der Quelle (ungefähr alt 
 - [Fremde Netflix-Adressen in Staffelliste und Handbeleg (13.12.2026)](fremde-netflix-adressen-in-staffelliste-und-handbeleg-13-12.md)
 - [Festes Maß „Workflow-Werkzeuge ohne Mutationsliste“ (13.12.2026, N-354)](festes-mass-workflow-werkzeuge-ohne-mutationsliste-13-12.md)
 - [Nacht-Merger: Ankerprüfung bei 300 oder mehr Dateien im Vergleich (N-366, 13.12.2026)](nacht-merger-ankerpruefung-bei-300-oder-mehr-dateien-im.md)
+- [Vor dem Merge nach zug laufen die Prüfungen, die am PR und an zug hängen (22.12.2026)](pruefungen-auf-zug-plus-pr-vor-dem-merge-22-12-2026.md)
+- [Nacht-Merger: PR-Code läuft nur in einer Kapsel, Bedrohungsmodell (23.12.2026)](nacht-merger-pr-code-nur-in-der-kapsel-23-12-2026.md)
 - [Hauptthread messen ohne Server: tools/hauptthread-messen.mjs, nicht gleich Lighthouse (19.12.2026, N-610)](hauptthread-messen-ohne-server-19-12-2026.md)
 - [Kachelbilder vor dem LCP-Bild: was Lighthouse der Seite „Titel“ anrechnet (19.12.2026, N-632)](kachelbilder-vor-dem-lcp-bild-19-12-2026.md)
 - [Mutanten über alle Zeilen einer Datei: tools/mutanten-alle-zeilen.mjs (19.12.2026, N-630)](mutanten-alle-zeilen-19-12-2026.md)

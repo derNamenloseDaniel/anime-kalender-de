@@ -63,6 +63,7 @@ function welt(prs, o = {}) {
     nachrechnen: () => ({ exit: 0, text: 'Exit 0' }),
     mergeStatus: () => 'CLEAN',
     ankerRot: () => ({ unklar: null, fehler: [] }),
+    zugTests: () => ({ art: 'frei', zeilen: [] }),
     bauCommittet: () => false,
     bestandRot: () => false,
     merge: (p) => log.aufrufe.push(`merge ${p.nummer}`),

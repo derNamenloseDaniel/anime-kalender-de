@@ -6,7 +6,7 @@ import { createElement as h, type ReactElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { titelartVon, TITELART_WORT } from '../shared/titelart.ts'
 import type { FranchiseMember, Title } from '../shared/types.ts'
-import { ArtMarke } from '../web/src/components/detail/art-zeichen.tsx'
+import { ArtStreifen } from '../web/src/components/detail/art-zeichen.tsx'
 import { PanelBuehne } from '../web/src/components/detail/buehne.tsx'
 import { metaVon } from '../web/src/components/detail/kopf-texte.ts'
 import { angabenZeile } from '../web/src/components/detail/reihen-teil.ts'
@@ -45,8 +45,8 @@ console.log('\nPanelkopf:')
 const film = { id: 8035, titleRomaji: 'Film', titleDe: 'Ein Film', format: 'MOVIE', episodes: 1, runtimeMin: 90, studios: ['8-bit'], streams: [] } as unknown as Title
 const t = ((k: string, v?: { n?: unknown }) => `${k}:${v?.n ?? ''}`) as never
 pruefe('Metazeile nennt die Art nicht mehr', !metaVon(film, undefined, t).includes('Film') && metaVon(film, undefined, t).includes('8-bit'), metaVon(film, undefined, t))
-const marke = renderToStaticMarkup(h(ArtMarke, { art: 'film' }))
-pruefe('Marke: Zeichen und Wort zusammen', marke.includes('<svg') && marke.includes('aria-hidden="true"') && marke.includes('Film') && marke.includes('data-titelart="film"'), marke)
+const marke = renderToStaticMarkup(h(ArtStreifen, { art: 'film' }))
+pruefe('Streifen: Zeichen und Wort zusammen', marke.includes('<svg') && marke.includes('aria-hidden="true"') && marke.includes('Film') && marke.includes('data-titelart="film"'), marke)
 const kopf = (title: Title) => renderToStaticMarkup(
   h(PanelBuehne, {
     reihenName: 'Ein langer Name der Reihe',
@@ -65,7 +65,11 @@ const kopf = (title: Title) => renderToStaticMarkup(
   }) as ReactElement,
 )
 const html = kopf(film)
-pruefe('Marke steht vor dem Titel', html.indexOf('data-titelart') > -1 && html.indexOf('data-titelart') < html.indexOf('<h2'), html.indexOf('data-titelart'))
+pruefe('Streifen liegt am Poster, nicht über dem Titel', html.indexOf('data-poster') < html.indexOf('data-titelart') && html.indexOf('data-titelart') < html.indexOf('<h2'), html)
+pruefe('Klicks gehen durch den Streifen an das Poster', marke.includes('pointer-events-none'), marke)
+const flaeche = (art: 'serie' | 'film' | 'special' | 'musikvideo' | 'kurzserie') => renderToStaticMarkup(h(ArtStreifen, { art })).match(/bg-ak-[a-z]+/)![0]
+pruefe('Film, Serie, Special und Musikvideo je eigene Fläche', new Set([flaeche('serie'), flaeche('film'), flaeche('special'), flaeche('musikvideo')]).size === 4 && flaeche('kurzserie') === flaeche('serie'))
+pruefe('kein Stern für Special', !renderToStaticMarkup(h(ArtStreifen, { art: 'special' })).includes('2.7 5.6'))
 pruefe('ohne Format keine Marke', !kopf({ ...film, format: undefined } as Title).includes('data-titelart'))
 
 console.log('\nReihenliste:')

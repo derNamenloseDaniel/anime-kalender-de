@@ -9,7 +9,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { eventSummary } from '../shared/ics.ts'
 import { expandEvents } from '../shared/logic.ts'
 import type { Release, ReleaseEvent, StreamLink, Title } from '../shared/types.ts'
-import { istFrueherBelegt, loeseFolgenzahlBeiWiederholung } from '../shared/wiederholung.ts'
+import { istFrueherBelegt, komplettBelegteWege, loeseFolgenzahlBeiWiederholung } from '../shared/wiederholung.ts'
 import { startTrotzFruehererFassung } from '../tools/daten-detektiv/regeln-seite-wiederholung.ts'
 import type { SeitenBestand } from '../tools/daten-detektiv/seite-hilfen.ts'
 import { festeUhr } from '../tools/feste-uhr.ts'
@@ -106,6 +106,11 @@ assert.equal(istFrueherBelegt({ date: '2026-12-26', platform: 'joyn', episode: 1
 const teil = bau(titel([weg('crunchyroll', { dubRanges: [{ from: 1, to: 3, dub: true }] })]), [release('joyn', 'joyn', '2026-12-26')])
 assert.equal(teil.at(-1)!.staffelfinale, true, 'letzte Folge dort nicht belegt: Finale bleibt')
 assert.equal(istFrueherBelegt({ date: '2026-12-26', platform: 'joyn', episode: undefined }, t, []), false, 'ohne Folge keine Aussage')
+
+// ---- Die gemeinsame Regel von Kasten und Bau: nur Wege, die alle Folgen mit Bereichen belegen ----
+const wege = titel([weg('crunchyroll'), weg('netflix', { dubRanges: [{ from: 1, to: 10, dub: true }] }), weg('adn', { dubRanges: undefined })])
+assert.deepEqual(komplettBelegteWege(wege, 11).map((s) => s.platform), ['crunchyroll'])
+assert.deepEqual(komplettBelegteWege(wege, undefined), [], 'ohne Folgenzahl keine Aussage')
 
 // ---- „≈“ fällt nur, wenn genau die Staffel 1–N belegt ist ----
 const bleibtGeschaetzt = (name: string, tt: Title, r: Release = joyn()) => assert.deepEqual(loeseFolgenzahlBeiWiederholung([r], new Map([[1, tt]])), [], name)

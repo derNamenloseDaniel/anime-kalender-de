@@ -61,6 +61,7 @@ export const EINSTUFUNG: Record<string, Einstufung> = {
   'DD-51': { wirkung: 3, sicherheit: 1.0, empfehlung: 'nein', stichprobe: '23.12.2026: 2 Funde vor dem Fix (Oshi no Ko Joyn 26.12., Das Band der Unterwelt Netflix 12.12.), 0 danach' },
   'DD-53': { wirkung: 2, sicherheit: 0.7, empfehlung: 'nein', stichprobe: '23.12.2026: The Irregular (Prime) als Anlass; Zahl im Sammel-Issue' },
   'DD-52': { wirkung: 3, sicherheit: 1.0, empfehlung: 'nein', stichprobe: '23.12.2026: 123 Termine gemessen (public/data, ohne TV); Kennzahl mit Verlauf im Sammel-Issue' },
+  'DD-57': { wirkung: 3, sicherheit: 1.0, empfehlung: 'nein', stichprobe: '23.12.2026: 0 von 884 Vergleichen; mit der Zählung vor Issue 7904 am 24.12. The Ramparts of Ice Staffel 2 („von 13“ bei 12)' },
   'DD-25': { wirkung: 1, sicherheit: 0.5, empfehlung: 'nein', stichprobe: '08.10.2026: 0 von 158 ohne Handlung haben eine aniSearch-Beschreibung' },
   'DD-14': { wirkung: 2, sicherheit: 0.5, empfehlung: 'hart', stichprobe: '08.10.2026: 0 Treffer' },
   'DD-15': { wirkung: 2, sicherheit: 0.5, empfehlung: 'hart', stichprobe: '08.10.2026: 0 Treffer (franchises.json führt nur Reihen ab zwei Gliedern)' },

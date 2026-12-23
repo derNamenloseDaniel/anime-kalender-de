@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-22T23:16:43.859Z",
+  "stand": "2026-12-23T20:42:23.538Z",
   "verweise": [
     {
       "titleId": 99629,
@@ -167,6 +167,17 @@
       "letzterWeg": true
     },
     {
+      "titleId": 21175,
+      "titel": "Dragon Ball Super",
+      "plattform": "crunchyroll",
+      "url": "http://www.crunchyroll.com/de/dragon-ball-super",
+      "seriesId": "GR19V7816",
+      "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
+      "geprueftAm": "2026-08-22",
+      "entferntAm": "2026-12-23",
+      "letzterWeg": false
+    },
+    {
       "titleId": 21234,
       "titel": "Erased: Die Stadt, in der es mich nicht gibt",
       "plattform": "crunchyroll",
@@ -332,6 +343,28 @@
       "letzterWeg": true
     },
     {
+      "titleId": 11061,
+      "titel": "Hunter × Hunter",
+      "plattform": "crunchyroll",
+      "url": "http://www.crunchyroll.com/de/hunter-x-hunter",
+      "seriesId": "GY3VKX1MR",
+      "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
+      "geprueftAm": "2026-08-22",
+      "entferntAm": "2026-12-23",
+      "letzterWeg": false
+    },
+    {
+      "titleId": 21742,
+      "titel": "Katsugeki: Touken Ranbu",
+      "plattform": "crunchyroll",
+      "url": "http://www.crunchyroll.com/de/katsugeki-touken-ranbu",
+      "seriesId": "GRE5Z5196",
+      "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
+      "geprueftAm": "2026-08-22",
+      "entferntAm": "2026-12-23",
+      "letzterWeg": false
+    },
+    {
       "titleId": 21421,
       "titel": "Kiznaiver",
       "plattform": "crunchyroll",
@@ -396,6 +429,28 @@
       "geprueftAm": "2026-12-22",
       "entferntAm": "2026-12-23",
       "letzterWeg": false
+    },
+    {
+      "titleId": 21584,
+      "titel": "Love Live! Sunshine!!",
+      "plattform": "crunchyroll",
+      "url": "http://www.crunchyroll.com/de/love-live-sunshine",
+      "seriesId": "GRWEX4X8R",
+      "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
+      "geprueftAm": "2026-08-22",
+      "entferntAm": "2026-12-23",
+      "letzterWeg": true
+    },
+    {
+      "titleId": 98349,
+      "titel": "Love Live! Sunshine!! Staffel 2",
+      "plattform": "crunchyroll",
+      "url": "http://www.crunchyroll.com/de/love-live-sunshine",
+      "seriesId": "GRWEX4X8R",
+      "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
+      "geprueftAm": "2026-08-22",
+      "entferntAm": "2026-12-23",
+      "letzterWeg": true
     },
     {
       "titleId": 16067,
@@ -497,6 +552,17 @@
       "letzterWeg": false
     },
     {
+      "titleId": 9756,
+      "titel": "Puella Magi Madoka Magica",
+      "plattform": "crunchyroll",
+      "url": "http://www.crunchyroll.com/de/puella-magi-madoka-magica",
+      "seriesId": "GRDQK39GY",
+      "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
+      "geprueftAm": "2026-08-22",
+      "entferntAm": "2026-12-23",
+      "letzterWeg": false
+    },
+    {
       "titleId": 14751,
       "titel": "Pretty Guardian Sailor Moon Crystal",
       "plattform": "crunchyroll",
@@ -517,6 +583,17 @@
       "geprueftAm": "2026-12-22",
       "entferntAm": "2026-12-23",
       "letzterWeg": true
+    },
+    {
+      "titleId": 21127,
+      "titel": "Steins;Gate 0",
+      "plattform": "crunchyroll",
+      "url": "http://www.crunchyroll.com/de/steinsgate-0",
+      "seriesId": "GYW4D15K6",
+      "grund": "Crunchyroll meldet: Videos dieser Serie nicht mehr verfügbar",
+      "geprueftAm": "2026-10-05",
+      "entferntAm": "2026-12-23",
+      "letzterWeg": false
     },
     {
       "titleId": 21131,
@@ -572,6 +649,17 @@
       "geprueftAm": "2026-12-22",
       "entferntAm": "2026-12-23",
       "letzterWeg": true
+    },
+    {
+      "titleId": 11763,
+      "titel": "Wanna Be the Strongest in the World!",
+      "plattform": "crunchyroll",
+      "url": "http://www.crunchyroll.com/de/wanna-be-the-strongest-in-the-world",
+      "seriesId": "GRDQVE1ZY",
+      "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
+      "geprueftAm": "2026-08-22",
+      "entferntAm": "2026-12-23",
+      "letzterWeg": false
     },
     {
       "titleId": 20665,
@@ -812,6 +900,28 @@
       "seriesId": "GY49PW7QR",
       "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
       "geprueftAm": "2026-12-22",
+      "entferntAm": "2026-12-23",
+      "letzterWeg": true
+    },
+    {
+      "titleId": 100668,
+      "titel": "Arifureta: From Commonplace to World’s Strongest",
+      "plattform": "crunchyroll",
+      "url": "https://www.crunchyroll.com/de/arifureta-from-commonplace-to-worlds-strongest",
+      "seriesId": "G4PH0WXD1",
+      "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
+      "geprueftAm": "2026-08-22",
+      "entferntAm": "2026-12-23",
+      "letzterWeg": false
+    },
+    {
+      "titleId": 112323,
+      "titel": "Arifureta: From Commonplace to World’s Strongest 2nd Season",
+      "plattform": "crunchyroll",
+      "url": "https://www.crunchyroll.com/de/arifureta-from-commonplace-to-worlds-strongest",
+      "seriesId": "G4PH0WXD1",
+      "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
+      "geprueftAm": "2026-08-22",
       "entferntAm": "2026-12-23",
       "letzterWeg": true
     },
@@ -1454,6 +1564,39 @@
       "letzterWeg": true
     },
     {
+      "titleId": 223,
+      "titel": "Dragon Ball",
+      "plattform": "crunchyroll",
+      "url": "https://www.crunchyroll.com/de/dragon-ball",
+      "seriesId": "G8DHV7W21",
+      "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
+      "geprueftAm": "2026-08-22",
+      "entferntAm": "2026-12-23",
+      "letzterWeg": false
+    },
+    {
+      "titleId": 225,
+      "titel": "Dragon Ball GT",
+      "plattform": "crunchyroll",
+      "url": "https://www.crunchyroll.com/de/dragon-ball-gt",
+      "seriesId": "G4PH0WXXM",
+      "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
+      "geprueftAm": "2026-08-22",
+      "entferntAm": "2026-12-23",
+      "letzterWeg": true
+    },
+    {
+      "titleId": 813,
+      "titel": "Dragon Ball Z",
+      "plattform": "crunchyroll",
+      "url": "https://www.crunchyroll.com/de/dragon-ball-z",
+      "seriesId": "G9VHN9PPW",
+      "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
+      "geprueftAm": "2026-08-22",
+      "entferntAm": "2026-12-23",
+      "letzterWeg": true
+    },
+    {
       "titleId": 5630,
       "titel": "Eden of the East",
       "plattform": "crunchyroll",
@@ -1562,6 +1705,72 @@
       "geprueftAm": "2026-12-22",
       "entferntAm": "2026-12-23",
       "letzterWeg": false
+    },
+    {
+      "titleId": 17187,
+      "titel": "Ghost in the Shell: Arise - Border 1: Ghost Pain",
+      "plattform": "crunchyroll",
+      "url": "https://www.crunchyroll.com/de/ghost-in-the-shell-arise",
+      "seriesId": "GYDKQX9Z6",
+      "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
+      "geprueftAm": "2026-08-22",
+      "entferntAm": "2026-12-23",
+      "letzterWeg": true
+    },
+    {
+      "titleId": 19191,
+      "titel": "Ghost in the Shell: Arise - Border 2: Ghost Whispers",
+      "plattform": "crunchyroll",
+      "url": "https://www.crunchyroll.com/de/ghost-in-the-shell-arise",
+      "seriesId": "GYDKQX9Z6",
+      "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
+      "geprueftAm": "2026-08-22",
+      "entferntAm": "2026-12-23",
+      "letzterWeg": true
+    },
+    {
+      "titleId": 19193,
+      "titel": "Ghost in the Shell: Arise - Border 3: Ghost Tears",
+      "plattform": "crunchyroll",
+      "url": "https://www.crunchyroll.com/de/ghost-in-the-shell-arise",
+      "seriesId": "GYDKQX9Z6",
+      "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
+      "geprueftAm": "2026-08-22",
+      "entferntAm": "2026-12-23",
+      "letzterWeg": true
+    },
+    {
+      "titleId": 19195,
+      "titel": "Ghost in the Shell: Arise - Border 4: Ghost Stands Alone",
+      "plattform": "crunchyroll",
+      "url": "https://www.crunchyroll.com/de/ghost-in-the-shell-arise",
+      "seriesId": "GYDKQX9Z6",
+      "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
+      "geprueftAm": "2026-08-22",
+      "entferntAm": "2026-12-23",
+      "letzterWeg": true
+    },
+    {
+      "titleId": 21057,
+      "titel": "Ghost in the Shell: The New Movie",
+      "plattform": "crunchyroll",
+      "url": "https://www.crunchyroll.com/de/ghost-in-the-shell-arise",
+      "seriesId": "GYDKQX9Z6",
+      "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
+      "geprueftAm": "2026-08-22",
+      "entferntAm": "2026-12-23",
+      "letzterWeg": true
+    },
+    {
+      "titleId": 21056,
+      "titel": "Ghost in the Shell: Arise - Pyrophoric Cult",
+      "plattform": "crunchyroll",
+      "url": "https://www.crunchyroll.com/de/ghost-in-the-shell-arise",
+      "seriesId": "GYDKQX9Z6",
+      "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
+      "geprueftAm": "2026-08-22",
+      "entferntAm": "2026-12-23",
+      "letzterWeg": true
     },
     {
       "titleId": 101165,
@@ -2308,6 +2517,17 @@
       "seriesId": "G65V1MND6",
       "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
       "geprueftAm": "2026-12-22",
+      "entferntAm": "2026-12-23",
+      "letzterWeg": true
+    },
+    {
+      "titleId": 207,
+      "titel": "Record of Lodoss War",
+      "plattform": "crunchyroll",
+      "url": "https://www.crunchyroll.com/de/record-of-lodoss-war",
+      "seriesId": "G6KE59GE6",
+      "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
+      "geprueftAm": "2026-08-22",
       "entferntAm": "2026-12-23",
       "letzterWeg": true
     },
@@ -3368,15 +3588,70 @@
       "letzterWeg": true
     },
     {
+      "titleId": 2966,
+      "titel": "Spice and Wolf",
+      "plattform": "crunchyroll",
+      "url": "https://www.crunchyroll.com/de/spice-and-wolf",
+      "seriesId": "G6GG38246",
+      "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
+      "geprueftAm": "2026-08-22",
+      "entferntAm": "2026-12-23",
+      "letzterWeg": true
+    },
+    {
+      "titleId": 5341,
+      "titel": "Spice and Wolf II",
+      "plattform": "crunchyroll",
+      "url": "https://www.crunchyroll.com/de/spice-and-wolf",
+      "seriesId": "G6GG38246",
+      "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
+      "geprueftAm": "2026-08-22",
+      "entferntAm": "2026-12-23",
+      "letzterWeg": true
+    },
+    {
+      "titleId": 6007,
+      "titel": "Spice and Wolf OVA",
+      "plattform": "crunchyroll",
+      "url": "https://www.crunchyroll.com/de/spice-and-wolf",
+      "seriesId": "G6GG38246",
+      "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
+      "geprueftAm": "2026-08-22",
+      "entferntAm": "2026-12-23",
+      "letzterWeg": true
+    },
+    {
       "titleId": 12029,
       "titel": "Star Blazers 2199: Space Battleship Yamato",
       "plattform": "crunchyroll",
       "url": "https://www.crunchyroll.com/de/star-blazers-space-battleship-yamato",
       "seriesId": "G65V4P4K6",
-      "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
-      "geprueftAm": "2026-12-21",
+      "grund": "Crunchyroll meldet: Videos dieser Serie nicht mehr verfügbar",
+      "geprueftAm": "2026-12-22",
       "entferntAm": "2026-12-23",
       "letzterWeg": true
+    },
+    {
+      "titleId": 9253,
+      "titel": "Steins;Gate",
+      "plattform": "crunchyroll",
+      "url": "https://www.crunchyroll.com/de/steinsgate",
+      "seriesId": "GYWE7W5GY",
+      "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
+      "geprueftAm": "2026-08-22",
+      "entferntAm": "2026-12-23",
+      "letzterWeg": false
+    },
+    {
+      "titleId": 104174,
+      "titel": "Steins;Gate 0: Polymorpher Valentin - Bittersweet Intermedio",
+      "plattform": "crunchyroll",
+      "url": "https://www.crunchyroll.com/de/steinsgate-0",
+      "seriesId": "GYW4D15K6",
+      "grund": "Crunchyroll meldet: Videos dieser Serie nicht mehr verfügbar",
+      "geprueftAm": "2026-10-05",
+      "entferntAm": "2026-12-23",
+      "letzterWeg": false
     },
     {
       "titleId": 3186,
@@ -3593,8 +3868,8 @@
       "plattform": "crunchyroll",
       "url": "https://www.crunchyroll.com/de/the-testament-of-sister-new-devil",
       "seriesId": "G67570P3R",
-      "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
-      "geprueftAm": "2026-12-21",
+      "grund": "Crunchyroll meldet: Videos dieser Serie nicht mehr verfügbar",
+      "geprueftAm": "2026-12-22",
       "entferntAm": "2026-12-23",
       "letzterWeg": false
     },
@@ -3604,8 +3879,8 @@
       "plattform": "crunchyroll",
       "url": "https://www.crunchyroll.com/de/the-testament-of-sister-new-devil",
       "seriesId": "G67570P3R",
-      "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
-      "geprueftAm": "2026-12-21",
+      "grund": "Crunchyroll meldet: Videos dieser Serie nicht mehr verfügbar",
+      "geprueftAm": "2026-12-22",
       "entferntAm": "2026-12-23",
       "letzterWeg": false
     },
@@ -3630,6 +3905,28 @@
       "geprueftAm": "2026-12-21",
       "entferntAm": "2026-12-23",
       "letzterWeg": false
+    },
+    {
+      "titleId": 6,
+      "titel": "Trigun",
+      "plattform": "crunchyroll",
+      "url": "https://www.crunchyroll.com/de/trigun",
+      "seriesId": "GYP58QMMY",
+      "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
+      "geprueftAm": "2026-08-22",
+      "entferntAm": "2026-12-23",
+      "letzterWeg": false
+    },
+    {
+      "titleId": 4106,
+      "titel": "Trigun: The Movie - Badlands Rumble",
+      "plattform": "crunchyroll",
+      "url": "https://www.crunchyroll.com/de/trigun",
+      "seriesId": "GYP58QMMY",
+      "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
+      "geprueftAm": "2026-08-22",
+      "entferntAm": "2026-12-23",
+      "letzterWeg": true
     },
     {
       "titleId": 27,
@@ -5117,17 +5414,6 @@
       "letzterWeg": true
     },
     {
-      "titleId": 9756,
-      "titel": "Puella Magi Madoka Magica",
-      "plattform": "crunchyroll",
-      "url": "http://www.crunchyroll.com/de/puella-magi-madoka-magica",
-      "seriesId": null,
-      "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
-      "geprueftAm": null,
-      "entferntAm": "2026-12-23",
-      "letzterWeg": false
-    },
-    {
       "titleId": 9926,
       "titel": "Sekaiichi Hatsukoi: The World’s Greatest First Love",
       "plattform": "crunchyroll",
@@ -5154,17 +5440,6 @@
       "titel": "Yu-Gi-Oh! Zexal",
       "plattform": "crunchyroll",
       "url": "https://www.crunchyroll.com/de/yu-gi-oh-zexal",
-      "seriesId": null,
-      "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
-      "geprueftAm": null,
-      "entferntAm": "2026-12-23",
-      "letzterWeg": false
-    },
-    {
-      "titleId": 11061,
-      "titel": "Hunter × Hunter",
-      "plattform": "crunchyroll",
-      "url": "http://www.crunchyroll.com/de/hunter-x-hunter",
       "seriesId": null,
       "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
       "geprueftAm": null,
@@ -5200,17 +5475,6 @@
       "url": "https://www.amazon.de/gp/video/detail/B0D169XWP1",
       "seriesId": null,
       "grund": "belegtes Nein: laut Seite in dieser Region nicht mehr im Angebot (keine Aussage zur Tonspur)",
-      "geprueftAm": null,
-      "entferntAm": "2026-12-23",
-      "letzterWeg": true
-    },
-    {
-      "titleId": 11763,
-      "titel": "Wanna Be the Strongest in the World!",
-      "plattform": "crunchyroll",
-      "url": "http://www.crunchyroll.com/de/wanna-be-the-strongest-in-the-world",
-      "seriesId": null,
-      "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
       "geprueftAm": null,
       "entferntAm": "2026-12-23",
       "letzterWeg": true
@@ -5271,17 +5535,6 @@
       "letzterWeg": false
     },
     {
-      "titleId": 17187,
-      "titel": "Ghost in the Shell: Arise - Border 1: Ghost Pain",
-      "plattform": "crunchyroll",
-      "url": "https://www.crunchyroll.com/de/ghost-in-the-shell-arise",
-      "seriesId": null,
-      "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
-      "geprueftAm": null,
-      "entferntAm": "2026-12-23",
-      "letzterWeg": true
-    },
-    {
       "titleId": 18115,
       "titel": "Magi: The Kingdom of Magic",
       "plattform": "crunchyroll",
@@ -5335,39 +5588,6 @@
       "geprueftAm": null,
       "entferntAm": "2026-12-23",
       "letzterWeg": false
-    },
-    {
-      "titleId": 19191,
-      "titel": "Ghost in the Shell: Arise - Border 2: Ghost Whispers",
-      "plattform": "crunchyroll",
-      "url": "https://www.crunchyroll.com/de/ghost-in-the-shell-arise",
-      "seriesId": null,
-      "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
-      "geprueftAm": null,
-      "entferntAm": "2026-12-23",
-      "letzterWeg": true
-    },
-    {
-      "titleId": 19193,
-      "titel": "Ghost in the Shell: Arise - Border 3: Ghost Tears",
-      "plattform": "crunchyroll",
-      "url": "https://www.crunchyroll.com/de/ghost-in-the-shell-arise",
-      "seriesId": null,
-      "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
-      "geprueftAm": null,
-      "entferntAm": "2026-12-23",
-      "letzterWeg": true
-    },
-    {
-      "titleId": 19195,
-      "titel": "Ghost in the Shell: Arise - Border 4: Ghost Stands Alone",
-      "plattform": "crunchyroll",
-      "url": "https://www.crunchyroll.com/de/ghost-in-the-shell-arise",
-      "seriesId": null,
-      "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
-      "geprueftAm": null,
-      "entferntAm": "2026-12-23",
-      "letzterWeg": true
     },
     {
       "titleId": 20458,
@@ -5513,6 +5733,17 @@
       "letzterWeg": true
     },
     {
+      "titleId": 20677,
+      "titel": "DRAMAtical Murder",
+      "plattform": "primevideo",
+      "url": "https://www.amazon.de/gp/video/detail/0UB4SA78D8SYA59JN6RTWUCQ40",
+      "seriesId": null,
+      "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
+      "geprueftAm": null,
+      "entferntAm": "2026-12-23",
+      "letzterWeg": true
+    },
+    {
       "titleId": 20691,
       "titel": "Attack on Titan: Teil 1 - Feuerroter Pfeil und Bogen",
       "plattform": "youtube",
@@ -5623,17 +5854,6 @@
       "letzterWeg": true
     },
     {
-      "titleId": 21057,
-      "titel": "Ghost in the Shell: The New Movie",
-      "plattform": "crunchyroll",
-      "url": "https://www.crunchyroll.com/de/ghost-in-the-shell-arise",
-      "seriesId": null,
-      "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
-      "geprueftAm": null,
-      "entferntAm": "2026-12-23",
-      "letzterWeg": true
-    },
-    {
       "titleId": 20853,
       "titel": "Aldnoah.Zero 2",
       "plattform": "crunchyroll",
@@ -5687,17 +5907,6 @@
       "geprueftAm": null,
       "entferntAm": "2026-12-23",
       "letzterWeg": false
-    },
-    {
-      "titleId": 21056,
-      "titel": "Ghost in the Shell: Arise - Pyrophoric Cult",
-      "plattform": "crunchyroll",
-      "url": "https://www.crunchyroll.com/de/ghost-in-the-shell-arise",
-      "seriesId": null,
-      "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
-      "geprueftAm": null,
-      "entferntAm": "2026-12-23",
-      "letzterWeg": true
     },
     {
       "titleId": 21170,
@@ -5832,17 +6041,6 @@
       "letzterWeg": true
     },
     {
-      "titleId": 21584,
-      "titel": "Love Live! Sunshine!!",
-      "plattform": "crunchyroll",
-      "url": "http://www.crunchyroll.com/de/love-live-sunshine",
-      "seriesId": null,
-      "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
-      "geprueftAm": null,
-      "entferntAm": "2026-12-23",
-      "letzterWeg": true
-    },
-    {
       "titleId": 21679,
       "titel": "Bungo Stray Dogs 2",
       "plattform": "crunchyroll",
@@ -5852,17 +6050,6 @@
       "geprueftAm": null,
       "entferntAm": "2026-12-23",
       "letzterWeg": true
-    },
-    {
-      "titleId": 21742,
-      "titel": "Katsugeki: Touken Ranbu",
-      "plattform": "crunchyroll",
-      "url": "http://www.crunchyroll.com/de/katsugeki-touken-ranbu",
-      "seriesId": null,
-      "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
-      "geprueftAm": null,
-      "entferntAm": "2026-12-23",
-      "letzterWeg": false
     },
     {
       "titleId": 21741,
@@ -6001,17 +6188,6 @@
       "titel": "Bungo Stray Dogs: Dead Apple",
       "plattform": "crunchyroll",
       "url": "https://www.crunchyroll.com/de/bungo-stray-dogs",
-      "seriesId": null,
-      "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
-      "geprueftAm": null,
-      "entferntAm": "2026-12-23",
-      "letzterWeg": true
-    },
-    {
-      "titleId": 98349,
-      "titel": "Love Live! Sunshine!! Staffel 2",
-      "plattform": "crunchyroll",
-      "url": "http://www.crunchyroll.com/de/love-live-sunshine",
       "seriesId": null,
       "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
       "geprueftAm": null,
@@ -6177,17 +6353,6 @@
       "titel": "Attack on Titan Movie Teil 3: Gebrüll des Erwachens",
       "plattform": "youtube",
       "url": "https://www.youtube.com/watch?v=VoLMhaee2cs",
-      "seriesId": null,
-      "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
-      "geprueftAm": null,
-      "entferntAm": "2026-12-23",
-      "letzterWeg": false
-    },
-    {
-      "titleId": 100668,
-      "titel": "Arifureta: From Commonplace to World’s Strongest",
-      "plattform": "crunchyroll",
-      "url": "https://www.crunchyroll.com/de/arifureta-from-commonplace-to-worlds-strongest",
       "seriesId": null,
       "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
       "geprueftAm": null,
@@ -6562,17 +6727,6 @@
       "titel": "The Irregular at Magic High School: Visitor Arc",
       "plattform": "crunchyroll",
       "url": "https://crunchyroll.com/de/series/GRMGDGZVR/the-irregular-at-magic-high-school",
-      "seriesId": null,
-      "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
-      "geprueftAm": null,
-      "entferntAm": "2026-12-23",
-      "letzterWeg": true
-    },
-    {
-      "titleId": 112323,
-      "titel": "Arifureta: From Commonplace to World’s Strongest 2nd Season",
-      "plattform": "crunchyroll",
-      "url": "https://www.crunchyroll.com/de/arifureta-from-commonplace-to-worlds-strongest",
       "seriesId": null,
       "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
       "geprueftAm": null,

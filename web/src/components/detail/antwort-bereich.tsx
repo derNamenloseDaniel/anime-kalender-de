@@ -25,7 +25,7 @@ function useAngabenDesTitels(title: Title, art: Parameters<typeof ankuendigungOh
 /** Zuordnung Termin-Kennung → Pillen-Gruppe (Abo/TV) für die Kopfzeilen-Pillen. */
 function pillenGruppenVon(sortiert: ReturnType<typeof sortiereNachZugang>, title: Title, releases: Release[], terminReleases: Release[], tvVorbei: TvZuletzt[]) {
   return new Map([
-    ...zeilenGruppen(sortiert, title, releases),
+    ...zeilenGruppen(sortiert, title, releases, terminReleases),
     ...terminReleases.map((r) => [r.slug, r.platform === 'tv' ? 'tv' : 'abo'] as const),
     ...tvVorbeiGruppen(tvVorbei),
   ])

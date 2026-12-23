@@ -47,9 +47,28 @@ function ergaenzeNutzerFaelle(faelle: Record<string, Fall>): void {
   }
 }
 
-/** Aus der geladenen Datei: Gesamtbestand und Nutzer-Fälle kommen dazu. */
-export function baueFaelle(datei: FaelleDatei): FaelleDatei {
-  datei.faelle[ALLE] = gesamtbestand(Object.values(datei.faelle))
+/**
+ * Eigene Bestände: Fälle, die nur ihr Mockup zeigt. Sie stehen nicht in `alle`, damit ältere Mockups ihre freigegebenen Fälle unverändert
+ * zeigen (PR 7894: ein neuer Kinotermin verschob den Kalender, an dem `relative-uhrzeit` misst). Der eigene Bestand ist `alle` plus diese Fälle.
+ */
+export const EIGENE_BESTAENDE: Record<string, { name: string; faelle: string[] }> = {
+  'demnaechst-alle': {
+    name: 'Demnächst: alle Fälle samt den fünf eigenen',
+    faelle: ['bride-barrier-master', 'witch-holy-night', 'digimon-tri-tv', 'inazuma-eleven-film', 'a-new-dawn'],
+  },
+  'titelart-alle': {
+    name: 'Art eines Titels: alle Fälle samt The Irregular at Magic High School',
+    faelle: ['irregular'],
+  },
+}
+
+/** Aus der geladenen Datei: Gesamtbestand (ohne die Fälle eigener Bestände), eigene Bestände und Nutzer-Fälle kommen dazu. */
+export function baueFaelle(datei: FaelleDatei, eigeneBestaende = EIGENE_BESTAENDE): FaelleDatei {
+  const eigene = new Set(Object.values(eigeneBestaende).flatMap((b) => b.faelle))
+  const gemeinsam = Object.entries(datei.faelle).filter(([kennung]) => !eigene.has(kennung)).map(([, fall]) => fall)
+  const bestaende = Object.entries(eigeneBestaende).map(([kennung, b]) => ({ kennung, name: b.name, dazu: b.faelle.flatMap((k) => (datei.faelle[k] ? [datei.faelle[k]] : [])) }))
+  datei.faelle[ALLE] = gesamtbestand(gemeinsam)
+  for (const b of bestaende) if (b.dazu.length) datei.faelle[b.kennung] = { ...gesamtbestand([...gemeinsam, ...b.dazu]), name: b.name }
   ergaenzeNutzerFaelle(datei.faelle)
   ergaenzeOptionsFaelle(datei.faelle)
   return datei

@@ -19,11 +19,14 @@ export const DB_SEITE = 60
 /** Die Gruppen der Relevanz-Ansicht (`web/src/lib/db-relevanz.ts`, `RelevanzArt`). */
 export type KopfArt = 'laeuft' | 'bald' | 'erschienen' | 'unbekannt'
 
+/** Die Bereiche unter „Demnächst“ (`web/src/lib/db-demnaechst.ts`, `Bereich`). */
+export type KopfBereich = 'stream' | 'kino' | 'disc' | 'tv' | 'offen' | 'angekuendigt'
+
 /** Zahlen der ganzen Liste (nicht nur der Kopfdatei): Ergebnisse, davon mit belegter Synchro, und Karten je Gruppe. */
 export interface KopfZahlen {
   ergebnisse: number
   mitSynchro: number
-  zahlen: Partial<Record<KopfArt, number>>
+  zahlen: Partial<Record<KopfArt | KopfBereich, number>>
 }
 
 export interface DatenbankKopf {

@@ -7,7 +7,7 @@ import { spawnSync } from 'node:child_process'
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
-import { pruefeAlle, pruefeAptQuelle } from './apt-fremdquelle.mjs'
+import { pruefeAlle, pruefeAptFrist, pruefeAptQuelle } from './apt-fremdquelle.mjs'
 
 assert.deepEqual(pruefeAlle(resolve(import.meta.dirname, '..')), [], 'echte Workflows müssen grün sein')
 
@@ -44,9 +44,24 @@ const gruen = {
 for (const [fall, doc] of Object.entries(gruen)) {
   assert.deepEqual(pruefeAptQuelle(doc, 'x.yml'), [], `${fall}: muss grün sein`)
 }
+// Frist: nur `sudo … timeout <n>` direkt vor install-deps zählt.
+const FRIST = 'sudo env "PATH=$PATH" timeout -k 10 150 npx playwright install-deps chromium'
+const ohneFrist = {
+  'ganz ohne': DEPS.run,
+  'timeout ohne sudo beendet apt nicht': 'timeout 150 npx playwright install-deps chromium',
+  'Frist an einem anderen Befehl': 'sudo timeout 5 true; npx playwright install-deps chromium',
+  'timeout ohne Zahl': 'sudo timeout npx playwright install-deps chromium',
+}
+for (const [fall, run] of Object.entries(ohneFrist)) {
+  assert.equal(pruefeAptFrist(job({ run }), 'x.yml').length, 1, `${fall}: Verstoß im Workflow`)
+  assert.equal(pruefeAptFrist(aktion({ run }), 'x.yml').length, 1, `${fall}: Verstoß in der Action`)
+}
+for (const run of [FRIST, `${FRIST} || echo x`, 'sudo timeout 150 npx playwright install-deps chromium', OHNE_APT.run, INSTALL.run]) assert.deepEqual(pruefeAptFrist(job({ run }), 'x.yml'), [], `${run}: grün`)
+
 // Verzeichnisfälle: je ein Verstoß in einem Workflow UND einer Action, damit weder das Überspringen von .github/actions noch von .github/workflows noch ein leeres Ergebnis durchgeht.
 const wfRot = 'jobs:\n  a:\n    steps:\n      - run: npx playwright install --with-deps chromium\n'
-const akRot = 'runs:\n  using: composite\n  steps:\n    - run: npx playwright install-deps chromium\n'
+const akRot = 'runs:\n  using: composite\n  steps:\n    - run: npx playwright install --with-deps chromium\n'
+const ENTFERNT_AK = 'runs:\n  using: composite\n  steps:\n    - run: rm -f packages.microsoft.com\n'
 const gruenWf = 'jobs:\n  a:\n    steps:\n      - run: npm ci\n'
 const gruenAk = 'runs:\n  using: composite\n  steps:\n    - run: npm ci\n'
 function baum(wf, ak) {
@@ -65,6 +80,7 @@ assert.deepEqual(pruefeAlle(beide).map((f) => f.split(':')[0]).sort(), ['.github
 assert.equal(pruefeAlle(nurWf).length, 1, 'nur Workflow rot')
 assert.equal(pruefeAlle(nurAk).length, 1, 'nur Action rot')
 assert.equal(pruefeAlle(keine).length, 0, 'beide grün')
+assert.equal(pruefeAlle(baum(gruenWf, `${ENTFERNT_AK}    - run: npx playwright install-deps chromium\n`)).length, 1, 'fehlende Frist kommt in pruefeAlle an')
 
 // Verdrahtung: der Läufer von check:logic führt das Skript wirklich aus (Ergebniszeile im Log), der Exit-Code kommt an, und die Prüfliste enthält es.
 const WURZEL = resolve(import.meta.dirname, '..')

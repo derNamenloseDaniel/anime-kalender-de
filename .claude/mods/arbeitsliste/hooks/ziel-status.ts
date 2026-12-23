@@ -39,12 +39,14 @@ const BINDEWORT = /^(und|oder|statt|trotz|für|mit|ohne|nach|bis|nur|nicht|als|w
 // am Ende weggelassen („Liste von“ → „Liste“), mitten im Kurzthema erlaubt („Folge von heute“)
 const FUELLWORT = /^(von|vom|zum|zur|im|in|an|am|auf|aus|bei|der|die|das|den|dem|des|ein|eine)$/i
 export function kurzThema(titel: string): string {
-  const teil = aenderung(titel).split(/\s[—–-]\s|[:(,;„"]/)[0]!
+  const ganz = aenderung(titel)
+  // Der erste nicht leere Teil: Beginnt der Titel mit einem Zitat („Auf Deutsch seit“ …), ist es das Zitat (Daniel 23.12.2026: Zeile ohne Thema).
+  const teil = ganz.split(/\s[—–-]\s|[:(),;„“"]/).find(t => /[\p{L}]/u.test(t)) ?? ganz
   const woerter = teil.split(/\s+/).filter(w => w && !/^#?\d+$/.test(w))
   const schnitt = woerter.findIndex((w, i) => i > 0 && BINDEWORT.test(w))
   const kurz = woerter.slice(0, Math.min(3, schnitt < 0 ? 3 : schnitt))
   while (kurz.length > 1 && FUELLWORT.test(kurz[kurz.length - 1]!)) kurz.pop()
-  return kurz.join(' ')
+  return kurz.join(' ') || ganz
 }
 
 const tagMonat = (tag: number, monat: number): string => `${String(tag).padStart(2, '0')}.${String(monat).padStart(2, '0')}.`

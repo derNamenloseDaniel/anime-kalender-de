@@ -13,13 +13,18 @@ import { readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { basename, join } from 'node:path'
 
-/** Programmname des Prozesses `pid` (klein, ohne Pfad), null wenn nicht ermittelbar. Windows: `tasklist` (ohne PowerShell), sonst `ps`. */
+/**
+ * Programmname des Prozesses `pid` (klein, ohne Pfad), null wenn nicht ermittelbar. Windows: `tasklist` (ohne PowerShell), Linux: erstes Argument aus
+ * `/proc/<pid>/cmdline`, sonst `ps`. `ps -o comm=` nennt den Haupt-Thread, bei Node 24 „MainThread“: das eigene Ticket galt als tot, `wartAufSperre` wartete
+ * endlos (Nacht-Merger, 23.12.2026).
+ */
 function prozessName(pid) {
   try {
     if (process.platform === 'win32') {
       const aus = execFileSync('tasklist', ['/FI', `PID eq ${pid}`, '/FO', 'CSV', '/NH'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], windowsHide: true })
       return /^"([^"]+)"/.exec(aus)?.[1].toLowerCase() ?? null
     }
+    if (process.platform === 'linux') return basename(readFileSync(`/proc/${pid}/cmdline`, 'utf8').split('\0')[0]).toLowerCase() || null
     const comm = execFileSync('ps', ['-p', String(pid), '-o', 'comm='], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], windowsHide: true })
     return basename(comm.trim()).toLowerCase() || null
   } catch {

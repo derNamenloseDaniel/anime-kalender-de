@@ -118,7 +118,7 @@ try {
   chmodSync(join(bin, 'gh'), 0o755)
   mkdirSync(join(lauf, 'data'), { recursive: true })
   mkdirSync(join(lauf, 'tools'), { recursive: true })
-  for (const datei of ['quellen-liste.sh', 'quellen-aufsetzen.sh', 'quellen-pr.sh', 'quellen-pruefen.sh', 'quellen-bauprobe.sh', 'health-vereinen.mjs', 'dub-belege-vereinen.mjs', 'fund-paket.mjs'])
+  for (const datei of ['quellen-liste.sh', 'quellen-aufsetzen.sh', 'quellen-pr.sh', 'quellen-pruefen.sh', 'quellen-bauprobe.sh', 'quellen-zurueckhalten.sh', 'sammel-zurueckhalten.mjs', 'sammel-eintraege.mjs', 'sammler-herkunft.mjs', 'quarantaene.mjs', 'health-vereinen.mjs', 'dub-belege-vereinen.mjs', 'fund-paket.mjs'])
     copyFileSync(join(wurzel, 'tools', datei), join(lauf, 'tools', datei))
   // Kein Warten zwischen den Push-Versuchen (Rebase-Weg).
   writeFileSync(join(bin, 'sleep'), '#!/bin/sh\nexit 0\n')

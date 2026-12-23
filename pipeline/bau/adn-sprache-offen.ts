@@ -1,13 +1,16 @@
-import { ADN_CALENDAR_URL, adnKatalogShow } from './grundlagen.ts'
+import { ADN_CALENDAR_URL, adnKatalogShow } from '../lib/adn-quellen.ts'
 import { log } from '../lib/util.ts'
 import { type DubCheck } from '../lib/dub-confirmed.ts'
 import { type PlatformId, type Release, type Title } from '../../shared/types.ts'
 
 type BelegFuer = (titleId: number, plattform: PlatformId, url?: string) => DubCheck | undefined
 
+/** Stammt der Termin aus ADNs Kalender oder Katalog-Folgenliste? Beide führen nur Folgen mit `vde`. */
+export const ausAdnFolgenliste = (release: Release): boolean => !!release.sources?.some((u) => u === ADN_CALENDAR_URL || adnKatalogShow(u) !== undefined)
+
 /** Sagt ADN, ein Mensch oder die Quelle des Termins selbst, dass es die Synchro gibt? */
 function hatSprachzusage(release: Release, titel: Title | undefined, belegFuer: BelegFuer): boolean {
-  if (release.sources?.some((u) => u === ADN_CALENDAR_URL || adnKatalogShow(u) !== undefined)) return true // aus ADNs Kalender oder Katalog-Folgenliste, beide nur Folgen mit `vde`
+  if (ausAdnFolgenliste(release)) return true
   if (titel?.streams.some((s) => s.platform === 'adn' && s.dub === true)) return true // vde im Archiv (`adn-sprachen.ts`) oder am Starttag (`adn-kuratiert-ton.ts`)
   return belegFuer(release.titleId, 'adn')?.dub === true // dub-lesart: handbeleg – gemessenes Ja des Belegs, nicht abgeleitet
 }

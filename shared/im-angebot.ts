@@ -8,6 +8,8 @@ declare module './types.ts' {
     imAngebot?: boolean
     /** Das Datum ist laut aniSearch der erste Tag der deutschen Fassung überhaupt (F9, 14.10.2026): statt „Neu bei …“ die Erstveröffentlichung. */
     erstausgabe?: boolean
+    /** Ein anderer Anbieter führt diese Folge schon vorher belegt auf Deutsch (`shared/wiederholung.ts`): kein Staffelstart, kein Finale. */
+    wiederholung?: true
   }
 
   interface Release {

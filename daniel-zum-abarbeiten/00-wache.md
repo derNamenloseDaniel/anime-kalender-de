@@ -1,6 +1,6 @@
 # Wache — Bestand und Briefkasten
 
-**⚠ Auffälligkeit** · letzter Befund vom 22.12.2026 um 16:03 Uhr
+**⚠ Auffälligkeit** · letzter Befund vom 23.12.2026 um 15:58 Uhr
 
 Diese Zeile nennt den letzten **Befund**, nicht den letzten Lauf: Seit dem 26.09.2026 wird nur noch
 ein Befund committet (Daniel: „Behalten, still bei Ruhe"). Ob die Wache täglich läuft, steht in
@@ -19,23 +19,76 @@ komisch vorkam. Das soll ihm keiner mehr abverlangen.
 
 ## Was aufgefallen ist
 
-- Patch Notes: infamomo-auf-deutsch-bei-youtube liegt seit 2026-12-11 im Vorrat (wartet auf: Bestandsbau, der den YouTube-Weg aus data/watch-links.yaml (PR 6493) übernimmt. Probe: public/data/titles.json, Titel 10019036, trägt unter streams oder watchLinks die Adresse https://www.youtube.com/watch?v=_WOgvEIjskc (am 11.12.2026 nach mehreren Bestandsbauten beide leer, auch live). Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben
-- Patch Notes: tv-folgennummer-luecke liegt seit 2026-12-12 im Vorrat (wartet auf: Bestandsbau nach dem PR zu data/maengel-sichtung-wertung. Probe: Eyeshield 21 (Titel 15) trägt bei der ProSieben-MAXX-Sendung „Mit Kampf zum Höllenaufstieg“ (26.09.2026 07:00) die Folge 91 in public/data/releases.json. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben
-- Terminableitung: 1 Serien mehr wegen „Folgenzahl geht nicht auf" (jetzt 45)
+- 2 Urteile verloren; primevideo: 2 Synchro-Belege weniger; primevideo: fehlt Saber Rider und die Star Sheriffs (2361): https://www.amazon.de/gp/video/detail/B088TL37GH (link-check: {"status":200,"geprueftAm":"2026-10-26","prime":true}); primevideo: fehlt Um die Welt mit Willy Fog (2579): https://www.amazon.de/gp/video/detail/B0CV7C4LF1 (link-check: {"status":200,"geprueftAm":"2026-10-26","prime":true}); primevideo: fehlt Yu-Gi-Oh! 5D’s (3972): https://watch.amazon.de/detail?gti=amzn1.dv.gti.a3fa85b3-9fd1-4c50-89ce-13e8d5953f92 (link-check: {"status":200,"geprueftAm":"2026-09-21"}); primevideo: fehlt Magic Kaito 1412 (20790): https://www.amazon.de/gp/video/detail/B0DNGD99Q3 (link-check: {"status":503,"geprueftAm":"2026-10-26"}); primevideo: fehlt Kiznaiver (21421): https://www.amazon.de/gp/video/detail/B09PQH5G1G (link-check: {"status":200,"geprueftAm":"2026-10-26","prime":true}); primevideo: fehlt How I Attended an All-Guy’s Mixer (169931): https://www.amazon.de/gp/video/detail/B0GQCTM6N6 (link-check: {"status":200,"geprueftAm":"2026-12-21","prime":true}); primevideo: fehlt Plus-Sized Elf (173388): https://www.amazon.de/gp/video/detail/B0DJM2FGH6 (link-check: {"status":200,"geprueftAm":"2026-11-29","prime":true})
+- 1 Titel weniger; 1 Titel ohne Synchro-Beleg; joyn: 2 Synchro-Belege weniger
+- 2 Titel ohne Synchro-Beleg
+- Terminableitung: 10 Serien mehr wegen „Katalogdatum ist das japanische Sendedatum" (jetzt 43)
+- Terminableitung: 3 Serien mehr wegen „Folgentage laufen rückwärts" (jetzt 3)
 
 ## Bestand — die letzten 24 Stunden
 
 ```
-⚠  Patch Notes: infamomo-auf-deutsch-bei-youtube liegt seit 2026-12-11 im Vorrat (wartet auf: Bestandsbau, der den YouTube-Weg aus data/watch-links.yaml (PR 6493) übernimmt. Probe: public/data/titles.json, Titel 10019036, trägt unter streams oder watchLinks die Adresse https://www.youtube.com/watch?v=_WOgvEIjskc (am 11.12.2026 nach mehreren Bestandsbauten beide leer, auch live). Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben
+33 Läufe in den letzten 1 Tagen (3469 insgesamt)
 
-⚠  Patch Notes: tv-folgennummer-luecke liegt seit 2026-12-12 im Vorrat (wartet auf: Bestandsbau nach dem PR zu data/maengel-sichtung-wertung. Probe: Eyeshield 21 (Titel 15) trägt bei der ProSieben-MAXX-Sendung „Mit Kampf zum Höllenaufstieg“ (26.09.2026 07:00) die Folge 91 in public/data/releases.json. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben
+22.12., 16:43  Bestand — zusammenführ   releases +1, termine +1
+22.12., 18:46  Bestand — zusammenführ   titel -11, verweise -10, mitUrteil -2, ohneUrteil -8, releases -11, termine +1
+            ℹ  erklärt, nicht rot: 11 Titel verschoben nach ohne-synchro: The World’s Finest Assassin Gets Reincarnated in Another World as an Aristocrat Staffel 2, Mashle: Magic and Muscles - The Tri-Magicathlon Divine Visionary Final Exam Arc, Spice and Wolf: Merchant Meets the Wise Wolf, The Guy She Was Interested in Wasn’t a Guy at All, Shangri-La Frontier Staffel 3, Welcome to Demon School! Iruma-kun: IruMafia Edition, Magical Buffs: The Support Caster Is Stronger Than He Realized!, I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too Staffel 2, Dengeki Daisy, MARRIAGETOXIN Staffel 2, SSS-Class Revival Hunter
+            ⚠  2 Urteile verloren; primevideo: 2 Synchro-Belege weniger; primevideo: fehlt Saber Rider und die Star Sheriffs (2361): https://www.amazon.de/gp/video/detail/B088TL37GH (link-check: {"status":200,"geprueftAm":"2026-10-26","prime":true}); primevideo: fehlt Um die Welt mit Willy Fog (2579): https://www.amazon.de/gp/video/detail/B0CV7C4LF1 (link-check: {"status":200,"geprueftAm":"2026-10-26","prime":true}); primevideo: fehlt Yu-Gi-Oh! 5D’s (3972): https://watch.amazon.de/detail?gti=amzn1.dv.gti.a3fa85b3-9fd1-4c50-89ce-13e8d5953f92 (link-check: {"status":200,"geprueftAm":"2026-09-21"}); primevideo: fehlt Magic Kaito 1412 (20790): https://www.amazon.de/gp/video/detail/B0DNGD99Q3 (link-check: {"status":503,"geprueftAm":"2026-10-26"}); primevideo: fehlt Kiznaiver (21421): https://www.amazon.de/gp/video/detail/B09PQH5G1G (link-check: {"status":200,"geprueftAm":"2026-10-26","prime":true}); primevideo: fehlt How I Attended an All-Guy’s Mixer (169931): https://www.amazon.de/gp/video/detail/B0GQCTM6N6 (link-check: {"status":200,"geprueftAm":"2026-12-21","prime":true}); primevideo: fehlt Plus-Sized Elf (173388): https://www.amazon.de/gp/video/detail/B0DJM2FGH6 (link-check: {"status":200,"geprueftAm":"2026-11-29","prime":true})
+               • Saber Rider und die Star Sheriffs (2361) · primevideo · Synchro-Beleg weg (link-check: 200 am 2026-10-26)
+               • Um die Welt mit Willy Fog (2579) · primevideo · Synchro-Beleg weg (link-check: 200 am 2026-10-26)
+               • Yu-Gi-Oh! 5D’s (3972) · primevideo · Synchro-Urteil jetzt offen (link-check: 200 am 2026-09-21)
+               • Magic Kaito 1412 (20790) · primevideo · Synchro-Beleg weg (link-check: 503 am 2026-10-26)
+               • Kiznaiver (21421) · primevideo · Synchro-Beleg weg (link-check: 200 am 2026-10-26)
+               • The World’s Finest Assassin Gets Reincarnated in Another World as an Aristocrat Staffel 2 (169579) · Titel entfernt
+               • How I Attended an All-Guy’s Mixer (169931) · primevideo · Synchro-Beleg weg (link-check: 200 am 2026-12-21)
+               • Plus-Sized Elf (173388) · primevideo · Synchro-Urteil jetzt offen (link-check: 200 am 2026-11-29)
+               • Mashle: Magic and Muscles - The Tri-Magicathlon Divine Visionary Final Exam Arc (177704) · Titel entfernt
+               • Spice and Wolf: Merchant Meets the Wise Wolf (181951) · Titel entfernt
+               • The Guy She Was Interested in Wasn’t a Guy at All (186822) · Titel entfernt
+               • Shangri-La Frontier Staffel 3 (189323) · Titel entfernt
+               • Welcome to Demon School! Iruma-kun: IruMafia Edition (207251) · Titel entfernt
+               • Magical Buffs: The Support Caster Is Stronger Than He Realized! (209661) · Titel entfernt
+               • I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too Staffel 2 (209980) · Titel entfernt
+               • Dengeki Daisy (213052) · Titel entfernt
+               • MARRIAGETOXIN Staffel 2 (213752) · Titel entfernt
+               • SSS-Class Revival Hunter (216624) · Titel entfernt
+22.12., 21:52  --ersetzen               titel -1, verweise -2, ohneUrteil -2, titelMitSynchro -1, releases +3, termine +14
+            ⚠  1 Titel weniger; 1 Titel ohne Synchro-Beleg; joyn: 2 Synchro-Belege weniger
+               • One Piece (21) · joyn · Synchro-Beleg weg (link-check: 200 am 2026-11-09)
+               • Tico: Ein toller Freund (3199) · primevideo · Synchro-Beleg weg
+               • Magic Kaito: Kid the Phantom Thief (8310) · primevideo · Synchro-Beleg weg
+               • Log Horizon (17265) · joyn · Synchro-Beleg weg (link-check: 200 am 2026-11-09)
+               • Appleseed: Alpha (20786) · primevideo · Synchro-Beleg weg
+               • Log Horizon Staffel 2 (20671) · joyn · Synchro-Beleg weg (link-check: 200 am 2026-11-09)
+               • Mob Psycho 100 (21507) · joyn · Synchro-Beleg weg (link-check: 200 am 2026-11-09)
+               • The Rising of the Shield Hero (99263) · joyn · Synchro-Beleg weg (link-check: 200 am 2026-11-09)
+               • Detektiv Conan: Zero der Vollstrecker (100653) · primevideo · Synchro-Beleg weg (link-check: 200 am 2026-11-02)
+               • The Quintessential Quintuplets (103572) · joyn · Synchro-Beleg weg (link-check: 200 am 2026-11-09)
+               • Fruits Basket (105334) · joyn · Synchro-Beleg weg (link-check: 200 am 2026-11-09)
+               • Welcome to Demon School! Iruma-kun (107693) · joyn · Synchro-Beleg weg (link-check: 200 am 2026-11-09)
+               • Fruits Basket Staffel 2 (111762) · joyn · Synchro-Beleg weg (link-check: 200 am 2026-11-09)
+               • Yashahime: Princess Half-Demon (118399) · joyn · Synchro-Beleg weg (link-check: 200 am 2026-11-09)
+               • Grisaia: Phantom Trigger THE ANIMATION - Stargazer (120892) · Titel entfernt
+               • Yashahime: Princess Half-Demon (131264) · joyn · Synchro-Beleg weg (link-check: 200 am 2026-11-09)
+               • Frieren: Nach dem Ende der Reise (154587) · joyn · Synchro-Beleg weg (link-check: 200 am 2026-11-09)
+23.12., 02:26  --ersetzen               releases +33, termine +198
+23.12., 04:37  Bestand — zusammenführ   titel +1, verweise +1, mitUrteil +4, ohneUrteil -3, titelMitSynchro +3, releases +3, termine +3
+23.12., 06:51  Bestand — zusammenführ   releases -1, termine -1
+23.12., 08:44  Bestand — zusammenführ   titel -1, verweise -7, mitUrteil -7, titelMitSynchro -2, releases -2, termine -2
+            ℹ  erklärt, nicht rot: 1 Titel verschoben nach ohne-synchro: Code Geass: Boukoku no Akito 2 - Hikisakareshi Yokuryuu Picture Drama
+            ⚠  2 Titel ohne Synchro-Beleg
+               • Record of Lodoss War (207) · crunchyroll · Synchro-Beleg weg
+               • Steins;Gate (9253) · crunchyroll · Synchro-Beleg weg
+               • Code Geass: Boukoku no Akito 2 - Hikisakareshi Yokuryuu Picture Drama (109002) · Titel entfernt
+               • Code Geass: Lelouch of the Rebellion - Initiation (101811) · crunchyroll · Synchro-Beleg verschoben zu Code Geass: Lelouch of the Rebellion (1575)
+               • Code Geass: Lelouch of the Rebellion - Überschreitung (101812) · crunchyroll · Synchro-Beleg verschoben zu Code Geass: Lelouch of the Rebellion (1575)
+               • Code Geass: Lelouch of the Rebellion - Verherrlichung (101813) · crunchyroll · Synchro-Beleg verschoben zu Code Geass: Lelouch of the Rebellion (1575)
+               • Code Geass: Rozé of the Recapture (126830) · crunchyroll · Synchro-Beleg weg
 
-9 Läufe in den letzten 1 Tagen (3436 insgesamt)
+Stand jetzt: 2932 Titel, 2422 Urteile, 116 offen
+Über den Zeitraum: Titel -12, Urteile -5, offen -13
 
-22.12., 07:37  Bestand — zusammenführ   titel +1, verweise +3, mitUrteil +1, ohneUrteil +2, releases +2, termine +1
-
-Stand jetzt: 2944 Titel, 2427 Urteile, 129 offen
-Über den Zeitraum: Titel 0, Urteile 0, offen 0
+⚠  3 Lauf/Läufe mit Auffälligkeiten — siehe oben.
 ```
 
 ## Briefkasten
@@ -48,18 +101,18 @@ Alle Adressen sind gelistet.
 Übernahme: zuletzt 2026-12-22T08:12:31.646Z (data/meldungen-uebernahme.json)
 ✓ refresh-hourly.yml: letzter Erfolg vor 1 h (Frist 3 h)
 ✓ refresh-data.yml: letzter Erfolg vor 11 h (Frist 36 h)
-✓ refresh-weekly.yml: letzter Erfolg vor 34 h (Frist 336 h)
+✓ refresh-weekly.yml: letzter Erfolg vor 20 h (Frist 336 h)
 ✓ daten-auf-abruf.yml: letzter Erfolg vor 7 h (Frist 36 h)
 ✓ anisearch-katalog.yml: letzter Erfolg vor 9 h (Frist 36 h)
-✓ tonspuren-monatlich.yml: letzter Erfolg vor 227 h (Frist 1008 h)
+✓ tonspuren-monatlich.yml: letzter Erfolg vor 251 h (Frist 1008 h)
 ✓ bestand-bauen.yml: letzter Erfolg vor 1 h (Frist 18 h)
-✓ d1-verbrauch.yml: letzter Erfolg vor 22 h (Frist 48 h)
+✓ d1-verbrauch.yml: letzter Erfolg vor 24 h (Frist 48 h)
 ✓ claude-anime2you-extraktion.yml: letzter Erfolg vor 1 h (Frist 3 h)
 ✓ claude-wache-urteil.yml: letzter Erfolg vor 6 h (Frist 36 h)
 ✓ claude-verpasst-recherche.yml: letzter Erfolg vor 4 h (Frist 36 h)
 ✓ claude-daten-merge.yml: letzter Erfolg vor 1 h (Frist 48 h)
-✓ freenet-sprache.yml: letzter Erfolg vor 65 h (Frist 252 h)
-✓ GITHUB_WECKER_TOKEN: letzter Start durch den Wecker vor 0 h
+✓ freenet-sprache.yml: letzter Erfolg vor 89 h (Frist 252 h)
+✓ GITHUB_WECKER_TOKEN: letzter Start durch den Wecker vor 1 h
 ℹ Ablaufdatum unbekannt (gueltigBis leer): CLAUDE_CODE_OAUTH_TOKEN, LAUF_TOKEN, CR_ZUGANG, PRIVAT_MUSTER, ANISEARCH_TOKEN, TMDB_API_KEY, YOUTUBE_API_KEY, STREAMING_API_KEY, SERPER_API_KEY, DATEN_APP_KEY, DISCORD_WEBHOOK, CLOUDFLARE_API_TOKEN, CLOUDFLARE_ANALYTICS_TOKEN, NACHT_MERGER_TOKEN, GITHUB_WECKER_TOKEN, MAIL_API_KEY, WEICHE_TOKEN — Daniel liest es einmal im Konto ab und trägt es ins Register ein.
 
 Zugänge unauffällig.
@@ -71,11 +124,12 @@ Serien, für die keine Termine entstanden — je Grund, mit der Veränderung sei
 (`data/termine-ausgelassen.json`, Skill `stille-ausfaelle-verhindern`).
 
 ```
- 225  Blöcke und Titel verschieden viele (-1)
-  45  Folgenzahl geht nicht auf (+1)
-  33  Katalogdatum ist das japanische Sendedatum (±0)
+ 207  Blöcke und Titel verschieden viele (-18)
+  43  Katalogdatum ist das japanische Sendedatum (+10)
+  19  Folgenzahl geht nicht auf (-26)
    4  deutscher Termin vor der japanischen Ausstrahlung (±0)
-(Vergleich mit dem Stand vom 2026-12-21)
+   3  Folgentage laufen rückwärts (+3)
+(Vergleich mit dem Stand vom 2026-12-22)
 ```
 
 ## Tagebuch
@@ -84,6 +138,7 @@ Die letzten 60 Läufe. Älteres hat seinen Zweck erfüllt.
 
 | Zeitpunkt | Titel / Urteile / offen | Veränderung | Befund |
 |---|---|---|---|
+| 23.12.2026 15:58 | 2932 / 2422 / 116 | Titel -12, Urteile -5, offen -13 | 2 Urteile verloren; primevideo: 2 Synchro-Belege weniger; primevideo: fehlt Saber Rider und die Star Sheriffs (2361): https://www.amazon.de/gp/video/detail/B088TL37GH (link-check: {"status":200,"geprueftAm":"2026-10-26","prime":true}); primevideo: fehlt Um die Welt mit Willy Fog (2579): https://www.amazon.de/gp/video/detail/B0CV7C4LF1 (link-check: {"status":200,"geprueftAm":"2026-10-26","prime":true}); primevideo: fehlt Yu-Gi-Oh! 5D’s (3972): https://watch.amazon.de/detail?gti=amzn1.dv.gti.a3fa85b3-9fd1-4c50-89ce-13e8d5953f92 (link-check: {"status":200,"geprueftAm":"2026-09-21"}); primevideo: fehlt Magic Kaito 1412 (20790): https://www.amazon.de/gp/video/detail/B0DNGD99Q3 (link-check: {"status":503,"geprueftAm":"2026-10-26"}); primevideo: fehlt Kiznaiver (21421): https://www.amazon.de/gp/video/detail/B09PQH5G1G (link-check: {"status":200,"geprueftAm":"2026-10-26","prime":true}); primevideo: fehlt How I Attended an All-Guy’s Mixer (169931): https://www.amazon.de/gp/video/detail/B0GQCTM6N6 (link-check: {"status":200,"geprueftAm":"2026-12-21","prime":true}); primevideo: fehlt Plus-Sized Elf (173388): https://www.amazon.de/gp/video/detail/B0DJM2FGH6 (link-check: {"status":200,"geprueftAm":"2026-11-29","prime":true}); 1 Titel weniger; 1 Titel ohne Synchro-Beleg; joyn: 2 Synchro-Belege weniger |
 | 22.12.2026 16:03 | 2944 / 2427 / 129 | Titel 0, Urteile 0, offen 0 | Patch Notes: infamomo-auf-deutsch-bei-youtube liegt seit 2026-12-11 im Vorrat (wartet auf: Bestandsbau, der den YouTube-Weg aus data/watch-links.yaml (PR 6493) übernimmt. Probe: public/data/titles.json, Titel 10019036, trägt unter streams oder watchLinks die Adresse https://www.youtube.com/watch?v=_WOgvEIjskc (am 11.12.2026 nach mehreren Bestandsbauten beide leer, auch live). Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben; Patch Notes: tv-folgennummer-luecke liegt seit 2026-12-12 im Vorrat (wartet auf: Bestandsbau nach dem PR zu data/maengel-sichtung-wertung. Probe: Eyeshield 21 (Titel 15) trägt bei der ProSieben-MAXX-Sendung „Mit Kampf zum Höllenaufstieg“ (26.09.2026 07:00) die Folge 91 in public/data/releases.json. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben |
 | 21.12.2026 17:53 | 2943 / 2426 / 127 | Titel 0, Urteile -5, offen +2 | Patch Notes: infamomo-auf-deutsch-bei-youtube liegt seit 2026-12-11 im Vorrat (wartet auf: Bestandsbau, der den YouTube-Weg aus data/watch-links.yaml (PR 6493) übernimmt. Probe: public/data/titles.json, Titel 10019036, trägt unter streams oder watchLinks die Adresse https://www.youtube.com/watch?v=_WOgvEIjskc (am 11.12.2026 nach mehreren Bestandsbauten beide leer, auch live). Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben; Patch Notes: tv-folgennummer-luecke liegt seit 2026-12-12 im Vorrat (wartet auf: Bestandsbau nach dem PR zu data/maengel-sichtung-wertung. Probe: Eyeshield 21 (Titel 15) trägt bei der ProSieben-MAXX-Sendung „Mit Kampf zum Höllenaufstieg“ (26.09.2026 07:00) die Folge 91 in public/data/releases.json. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben |
 | 20.12.2026 14:21 | 2943 / 2431 / 125 | Titel +1, Urteile +12, offen -22 | Patch Notes: infamomo-auf-deutsch-bei-youtube liegt seit 2026-12-11 im Vorrat (wartet auf: Bestandsbau, der den YouTube-Weg aus data/watch-links.yaml (PR 6493) übernimmt. Probe: public/data/titles.json, Titel 10019036, trägt unter streams oder watchLinks die Adresse https://www.youtube.com/watch?v=_WOgvEIjskc (am 11.12.2026 nach mehreren Bestandsbauten beide leer, auch live). Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben; Patch Notes: tv-folgennummer-luecke liegt seit 2026-12-12 im Vorrat (wartet auf: Bestandsbau nach dem PR zu data/maengel-sichtung-wertung. Probe: Eyeshield 21 (Titel 15) trägt bei der ProSieben-MAXX-Sendung „Mit Kampf zum Höllenaufstieg“ (26.09.2026 07:00) die Folge 91 in public/data/releases.json. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben |
@@ -143,4 +198,3 @@ Die letzten 60 Läufe. Älteres hat seinen Zweck erfüllt.
 | 15.09.2026 14:41 | 2771 / 1986 / 3 | Titel 0, Urteile +6, offen -4 | unauffällig |
 | 14.09.2026 16:04 | 2771 / 1980 / 7 | Titel 0, Urteile +8, offen -12 | unauffällig |
 | 13.09.2026 14:43 | 2771 / 1972 / 19 | Titel 0, Urteile +3, offen -1 | unauffällig |
-| 12.09.2026 13:36 | 2771 / 1969 / 20 | Titel +3, Urteile +1, offen 0 | unauffällig |

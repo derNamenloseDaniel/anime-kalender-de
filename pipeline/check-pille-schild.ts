@@ -9,7 +9,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { DubStatus, KopfSagtOffen, Pille } from '../web/src/components/detail/pille.tsx'
 import { pilleIstVollDeutsch, schildSichtbar, teilweiseBereich, type SchildArt } from '../web/src/components/detail/pille-schild.ts'
 import { KastenPillen } from '../web/src/components/detail/antwort-kasten-teile.tsx'
-import { pillenName, shopName } from '../web/src/components/detail/pille-name.ts'
+import { shopName } from '../web/src/components/detail/pille-name.ts'
 import { discZeilen, streamZeilen } from '../web/src/components/detail/wege-zeilen.tsx'
 import { sortiereNachZugang } from '../web/src/components/detail/wege-sortieren.ts'
 import { translate } from '../web/src/lib/i18n.tsx'
@@ -84,7 +84,7 @@ pruefe('eine weicht ab: der Kopf sagt nichts über „alle“', !zwei.includes('
 const nurOmu = kastenVon([netflix({ dubRanges: [r(1, 12, true)] })], { ausgabenOhneDe: [{ platform: 'primevideo', url: 'https://www.amazon.de/gp/video/detail/B0OMU', kanal: 'Crunchyroll' }] } as Partial<Title>)
 pruefe('Ausgabe ohne Deutsch: Schild „Nur OmU“, durchgestrichen, ohne „ohne DE“ in der Zeile', nurOmu.includes('Nur OmU') && nurOmu.includes('line-through') && !nurOmu.includes('ohne DE'), nurOmu.replace(/<[^>]+>/g, ' ').slice(0, 250))
 const kanal = kastenVon([{ platform: 'primevideo', url: 'https://www.amazon.de/gp/video/detail/B0KANAL', kanal: 'Crunchyroll', zugang: 'abo' } as StreamLink])
-pruefe('Prime-Kanal: sichtbar „Crunchyroll-Kanal“, voller Name im Hinweis und für Screenreader', kanal.includes('Crunchyroll-Kanal') && kanal.includes('sr-only') && kanal.includes('Prime Video (Crunchyroll)'), kanal.replace(/<[^>]+>/g, ' ').slice(0, 250))
+pruefe('Prime-Kanal: „Prime Video“ und das Zeichen „Crunchyroll-Kanal“', kanal.includes('Prime Video') && kanal.includes('data-kanal="Crunchyroll"') && kanal.includes('Crunchyroll-Kanal'), kanal.replace(/<[^>]+>/g, ' ').slice(0, 250))
 
 /* Auflage 3 des Prüfers: die zweite Zeile wiederholt den Bereich des Schilds nicht; mit Staffelzählung bleibt sie. */
 const zaehle = (m: string, was: string): number => m.replace(/<[^>]+>/g, ' ').split(was).length - 1
@@ -106,11 +106,9 @@ pruefe('Kaufweg nur zum Teil deutsch: Schild „Deutsch Fg. 1–5“, kein Satz 
 const kaufVoll = kaufwege([r(1, 12, true)])
 pruefe('Kaufweg ganz deutsch: kein Schild, der Kasten sagt „mit deutscher Synchro“', !kaufVoll.includes('data-schild') && kaufVoll.includes('mit deutscher Synchro'), kaufVoll.replace(/<[^>]+>/g, ' ').slice(0, 250))
 
-console.log('\nName der Kanal-Pille:')
-pruefe('Kanal: „<Kanal>-Kanal“, voll mit Klammer', pillenName('Prime Video', 'ADN').kurz === 'ADN-Kanal' && pillenName('Prime Video', 'ADN').voll === 'Prime Video (ADN)')
-pruefe('ohne Kanal: Name unverändert', pillenName('Netflix').kurz === 'Netflix' && pillenName('Netflix').voll === 'Netflix')
-pruefe('Bezugsweg „Amazon Prime (Crunchyroll)“ wird gekürzt', shopName('Amazon Prime (Crunchyroll)').kurz === 'Crunchyroll-Kanal' && shopName('Amazon Prime (Crunchyroll)').voll === 'Amazon Prime (Crunchyroll)')
-pruefe('anderer Shop bleibt', shopName('maxdome').kurz === 'maxdome' && shopName('Videobuster (Test)').kurz === 'Videobuster (Test)')
+console.log('\nName der Prime-Pille:')
+pruefe('Bezugsweg „Amazon Prime (Crunchyroll)“ heißt „Prime Video“ wie jeder Weg dort', shopName('Amazon Prime (Crunchyroll)') === 'Prime Video' && shopName('Amazon Prime') === 'Prime Video')
+pruefe('anderer Shop bleibt', shopName('maxdome') === 'maxdome' && shopName('Videobuster (Test)') === 'Videobuster (Test)')
 
 if (verletzt) {
   console.error(`\n✖ ${verletzt} Zusicherung(en) verletzt`)

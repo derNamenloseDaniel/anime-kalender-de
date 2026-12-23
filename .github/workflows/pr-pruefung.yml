@@ -61,7 +61,7 @@ jobs:
       - name: Nur Mod-Dateien?
         id: pfad
         run: node tools/pr-nur-mod.mjs HEAD^1 HEAD >> "$GITHUB_OUTPUT"
-      # Einmal fragen statt in jedem der 19 Aussehen-Jobs (27.11.2026, Issue 5209): ohne Oberfläche starten sie nicht (Warteschlange, 20-Jobs-Grenze).
+      # Einmal fragen statt in jedem Aussehen-Job (27.11.2026, Issue 5209): ohne Oberfläche starten sie nicht (Warteschlange, 20-Jobs-Grenze).
       - name: Betrifft der PR die Oberfläche?
         id: aussehen
         run: node tools/pr-aussehen-betroffen.mjs HEAD^1 HEAD >> "$GITHUB_OUTPUT"
@@ -238,7 +238,7 @@ jobs:
   # diesen Job überspringen, und übersprungen zählt als bestanden. Hier zählt nur `success`; sind alle Teiljobs `cancelled` (Neustart durch Push), ist es kein Fehlschlag.
   kette:
     name: PR-Prüfkette
-    needs: [scope, modschnell, dokuschnell, logik, logik2, bau, workflows, workflows2, typen, uebrige, datenbau, aussehen]
+    needs: [scope, modschnell, dokuschnell, logik, logik2, bau, workflows, workflows2, typen, uebrige, datenbau, aussehen-bau, aussehen]
     if: ${{ always() && !startsWith(github.head_ref, 'daten/') && !github.event.pull_request.draft }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -344,13 +344,38 @@ jobs:
         name: Bestandsprüfungen auf der Bauausgabe
         run: node tools/pr-bestand-vergleich.mjs HEAD^1
 
-  # Aussehen (wie aussehen-pruefen.yml), nur bei Änderungen an der Oberfläche; sonst endet jeder Teil nach der Pfadprüfung grün.
-  # Drei parallele Teile statt einer Kette (16.10.2026): die längste Kette wächst durch die Trefferprobe sonst um ≈ 130 s. Jeder Teil
-  # baut selbst (parallel kostet das keine Wartezeit; ein Artefakt-Umweg würde seriell Hoch- und Herunterladen anhängen). Der Sammeljob
-  # führt `aussehen` in `needs`, ein roter Teil hält also den Merge auf.
+  # Aussehen (wie aussehen-pruefen.yml), nur bei Änderungen an der Oberfläche. Ein Bau für alle Teile (23.12.2026, Issue 7874): bis dahin baute jeder der 19 Jobs selbst
+  # (58–104 s je Job, rund 26 von 110 Runner-Minuten), und bei höchstens 20 gleichzeitigen Jobs warteten andere PRs darauf. Nicht der Bau aus dem Job `bau`: der setzt
+  # VITE_NEWSLETTER_API, die Aussehen-Prüfungen messen die Seite ohne Worker-Adresse. Form beider Jobs: tools/pr-kette-aussehen.mjs.
+  aussehen-bau:
+    name: PR-Aussehen – Bau
+    needs: [scope]
+    if: ${{ needs.scope.outputs.nur_mod != '1' && needs.scope.outputs.nur_doku != '1' && needs.scope.outputs.aussehen != '0' && !startsWith(github.head_ref, 'daten/') && !github.event.pull_request.draft }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: ./.github/actions/kette-einrichten
+      - run: npm run build
+      # Ein Archiv statt rund 11 000 Einzeldateien; schon gepackt, darum ohne zweite Kompression.
+      - name: Bau packen
+        run: tar -I 'gzip -1' -cf "$RUNNER_TEMP/dist.tar.gz" dist
+      - name: Bau für die Aussehen-Teile ablegen
+        uses: actions/upload-artifact@v4
+        with:
+          name: aussehen-dist
+          path: ${{ runner.temp }}/dist.tar.gz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 3
+
+  # Scheitert der Bau, überspringt GitHub diese Jobs; der Sammeljob führt beide in `needs` und wertet das als rot (tools/kette-urteil.mjs).
   aussehen:
     name: PR-Aussehen – ${{ matrix.teil }}
-    needs: [scope]
+    needs: [scope, aussehen-bau]
     if: ${{ needs.scope.outputs.nur_mod != '1' && needs.scope.outputs.nur_doku != '1' && needs.scope.outputs.aussehen != '0' && !startsWith(github.head_ref, 'daten/') && !github.event.pull_request.draft }}
     runs-on: ubuntu-latest
     timeout-minutes: ${{ matrix.frist || 20 }}
@@ -368,20 +393,21 @@ jobs:
             befehl: npm run check:cls-erstladen
           - teil: Ansichtswechsel
             befehl: npm run check:cls-wechsel
-          - teil: Einstellungen
-            befehl: npm run check:einstellungen
-          - teil: Suchhinweis
-            befehl: npm run check:suchhinweis
-          - teil: Filter-Tempo
-            befehl: npm run check:filter-tempo
+          # Sechs kurze Prüfungen in einem Job (23.12.2026: zusammen rund 210 s, der längste Teil „Ansichten“ rund 820 s). Die Bühnen-Prüfungen schreiben alle
+          # buehne-dist/ und teilen sich darum eine Spur; Filter-Tempo misst Zeit und läuft danach allein.
+          - teil: Kurze Teile
+            befehl: >-
+              node tools/aussehen-gruppe.mjs
+              --spur "npm run check:buehne-fenster" "npm run check:suchhinweis" "npm run check:buehne-panel"
+              --spur "npm run check:einstellungen"
+              --spur "npm run check:kasten"
+              --allein "npm run check:filter-tempo"
           # Lighthouse mobil gegen dist (3 Läufe je Seite, Median gegen tools/lighthouse-grenzen.mjs) und Leerlauf/Leck (70 s je Ansicht), 18.11.2026.
           # Nur hier, nicht in `npm run build` und nicht im Deploy-Weg: der Deploy wartet sonst auf ≈ 5 min Messung.
           - teil: Lighthouse
             befehl: npm run check:lighthouse
           - teil: Leerlauf
             befehl: npm run check:leerlauf
-          - teil: Bühne-Fenster
-            befehl: npm run check:buehne-fenster
           # Bühne-Messen in 5 Scheiben (CI 20.11.2026: eine Scheibe 1214 s abgebrochen); der Umfang (nur berührte Mockups?) kommt aus tools/buehne-umfang.mjs.
           - teil: Bühne-Messen 1/5
             befehl: npm run check:buehne-messen
@@ -401,10 +427,6 @@ jobs:
           - teil: Bühne-Basis
             befehl: npm run check:buehne-basis
             frist: 25 # CI-Messung 12.11.2026: Einrichtung 2 + Basis 7 + Kopf 7 min; Fristen 10 + 10 min in buehne-basis.mjs
-          - teil: Bühne-Panel
-            befehl: npm run check:buehne-panel
-          - teil: Melde-Kasten
-            befehl: npm run check:kasten
     steps:
       - uses: actions/checkout@v4
         with:
@@ -412,7 +434,14 @@ jobs:
       - uses: ./.github/actions/kette-einrichten
         with:
           playwright: 'true'
-      - run: npm run build
+      - name: Bau holen
+        uses: actions/download-artifact@v4
+        with:
+          name: aussehen-dist
+          path: ${{ runner.temp }}/bau
+      # -m setzt die Zeit auf jetzt: tools/dist-frisch.mjs hielte ein dist/, das älter als dieser Checkout ist, für veraltet.
+      - name: Bau entpacken
+        run: tar -xzmf "$RUNNER_TEMP/bau/dist.tar.gz"
       - name: Umfang der Bühne-Messung
         id: umfang
         if: matrix.scheibe

@@ -2,11 +2,15 @@ import { type ReleaseEvent, type Title, type Release } from '../../shared/types.
 import { expandEvents } from '../../shared/logic.ts'
 import { istPremiere, istStaffelfinale, istStaffelstart } from '../../shared/tv-signale.ts'
 import { primeKanalAnbieter, schreibeZweitanbieter } from '../../shared/zweitanbieter.ts'
+import { istFrueherBelegt, loeseFolgenzahlBeiWiederholung } from '../../shared/wiederholung.ts'
 import { schreibeStreamingVorher } from '../../shared/streaming-vorher.ts'
 import { ladeKatalogBelegEintraege, katalogBeobachtungen, schreibeKatalogReleaseVonHand } from '../lib/katalog-belege.ts'
 import { loeseFolgenzahlAnnahmen, loeseStarttagVermutungen, vermutungenMitBeleg } from '../../shared/vermutung-beleg.ts'
 import { schreibeCoursHinweise } from '../lib/cours.ts'
-import { log, warn } from '../lib/util.ts'
+import { bestaetigeFaellige, widerlegeDurchZweiteQuelle } from '../lib/faellig-bestaetigung.ts'
+import { ladeHandbelege } from '../lib/dub-confirmed.ts'
+import { befundeJeStaffel } from './faellig-befunde.ts'
+import { log, readJson, warn } from '../lib/util.ts'
 import { pruefeErgebnis } from '../lib/pruefung.ts'
 import { brichAbBeiWiderspruch } from '../lib/bau-widerspruch.ts'
 import { schreibePremiereMitMeldung } from '../lib/premiere.ts'
@@ -58,6 +62,7 @@ export function schreibeTvAuskunft(events: ReleaseEvent[], releases: Release[], 
         else wiederholungen++
       }
     }
+    if (title) markiereWiederholung(ev, title, releasesJeTitel.get(ev.titleId) ?? [], releaseBySlug)
     if (istStaffelfinale(ev, { releaseBySlug })) {
       ev.staffelfinale = true
       finale++
@@ -69,6 +74,18 @@ export function schreibeTvAuskunft(events: ReleaseEvent[], releases: Release[], 
   meldeVermutungenMitBeleg(events, releases)
   schreibePremiereMitMeldung(events, releases, titles)
   schreibeZweitanbieterMitMeldung(events, releases, titles)
+}
+
+/**
+ * Würde der Termin Staffelstart oder -finale heißen, führt aber ein anderer Anbieter die Folge schon vorher belegt auf Deutsch, ist es eine Wiederholung:
+ * die erste Folge trägt „Neu bei {Anbieter}“ (`imAngebot`). Die eine Entscheidung für Seite, Newsletter und Kalender-Abo.
+ */
+function markiereWiederholung(ev: ReleaseEvent, title: Title, releases: Release[], releaseBySlug: Map<string, Release>): void {
+  const start = istStaffelstart(ev, { releaseBySlug })
+  if (!start && !istStaffelfinale(ev, { releaseBySlug })) return
+  if (!istFrueherBelegt(ev, title, releases)) return
+  ev.wiederholung = true
+  if (start) ev.imAngebot = true
 }
 
 /** Wächter über den erzeugten Datensatz: jede Vermutung, deren Beleg vorliegt, ist eine Warnung (`shared/vermutung-beleg.ts`). */
@@ -103,6 +120,11 @@ export function rolleTermineAus({ releases, titles, jpStart }: {
     warn(`Hinweis an „${r.slug}“ entfällt: Die deutsche Folge ist schon erschienen, der Ankündigungs-Hinweis gilt nicht mehr (data/ bereinigen).`)
     delete r.hinweis
   }
+  const befunde = befundeJeStaffel(releases, readJson('data/justwatch-audio.json', {}), titles)
+  const jetztBelegt = bestaetigeFaellige(releases, befunde, todayIso(), ladeHandbelege())
+  if (jetztBelegt.length) log(`${jetztBelegt.length} Termin(e) durch eine zweite Quelle (JustWatch oder Handbeleg) bestätigt: ${jetztBelegt.join(', ')}`)
+  const jetztWiderlegt = widerlegeDurchZweiteQuelle(releases, befunde, todayIso())
+  if (jetztWiderlegt.length) log(`${jetztWiderlegt.length} Neuzugang/-zugänge durch die zweite Quelle widerlegt: ${jetztWiderlegt.join(', ')}`)
   const joynAusTv = leiteJoynAusTv(releases)
   if (joynAusTv.length) log(`${joynAusTv.length} Joyn-Termin(e) aus dem belegten TV-Sendeplan abgeleitet: ${joynAusTv.join(', ')}`)
   const folgenzahlBelegt = loeseFolgenzahlAnnahmen(releases)
@@ -111,6 +133,8 @@ export function rolleTermineAus({ releases, titles, jpStart }: {
   if (starttagBelegt.length) log(`${starttagBelegt.length} Starttag(e) nicht mehr abgeleitet (Beobachtung am Starttag oder davor): ${starttagBelegt.join(', ')}`)
   const ausCours = schreibeCoursHinweise(releases)
   log(`${ausCours.length} Folgenzahl(en) aus einer Cours-Aussage geschätzt${ausCours.length ? `: ${ausCours.join(', ')}` : ''}`)
+  const ausWiederholung = loeseFolgenzahlBeiWiederholung(releases, titles)
+  if (ausWiederholung.length) log(`${ausWiederholung.length} Folgenzahl(en) durch die Wiederholung eines belegten Anbieters gesichert: ${ausWiederholung.join(', ')}`)
   const events: ReleaseEvent[] = releases
     .flatMap(expandEvents)
     .sort(nachTagUndZeit)
@@ -131,7 +155,7 @@ export function rolleTermineAus({ releases, titles, jpStart }: {
   const pruefung = pruefeErgebnis(releases, events, titles, todayIso())
   for (const w of pruefung.warnungen) warn(w)
   for (const w of hinweiseAnVerworfenen(titles, releases)) warn(w)
-  brichAbBeiWiderspruch(pruefung.fehler, 'Widersprüche im erzeugten Datensatz — nichts geschrieben.')
+  brichAbBeiWiderspruch(pruefung.fehler, 'Widersprüche im erzeugten Datensatz — nichts geschrieben.', { titles, releases })
 
   // Welche Titel haben deutsche Sprechrollen? Nur der Merker wandert in den
   // Datensatz — die Rollen selbst holt die Oberfläche beim Aufklappen aus

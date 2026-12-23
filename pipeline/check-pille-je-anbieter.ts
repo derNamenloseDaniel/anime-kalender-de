@@ -1,6 +1,6 @@
 /**
  * Zusicherung (Daniel, 22.12.2026, Berserk): je Bereich (Abo, Kauf/Leihe) steht **eine** Pille pro Anbieter, darin die Optionen.
- * - Abo: „nur mit Aniverse-Kanal“, Folgen 1–13 (nicht 25) und 14–25 ab 24.12.; nur diese Option trägt den Kalenderknopf.
+ * - Abo: „Aniverse-Kanal“, Folgen 1–13 (nicht 25) und 14–25 ab 24.12.; nur diese Option trägt den Kalenderknopf.
  * - Kauf/Leihe: 1–13 und 14–25, ohne Kanal und ohne Kalenderknopf.
  * - Den Kanal bekommt ein Weg nur aus Handterminen, die eindeutig zu ihm gehören.
  * Feste Zeit, keine Uhr, eigene Beispieldaten. Aufruf: `npm run check:logic`.
@@ -112,7 +112,7 @@ pruefe('Kauf-Wege bekommen keinen Kanal', !mitKanal.streams!.slice(1).some((s) =
 
 const [abo, kauf, ...mehr] = sammelPillen(kasten(mitKanal, TERMINE, heute))
 pruefe('genau eine Prime-Pille je Bereich', Boolean(abo && kauf) && mehr.length === 0, mehr)
-pruefe('Abo-Kopf sagt „nur mit Aniverse-Kanal“', Boolean(abo?.kopf.includes('nur mit Aniverse-Kanal')), abo?.kopf)
+pruefe('Abo: jede Zeile nennt den Aniverse-Kanal, keine „In Prime enthalten“', Boolean(abo?.optionen.length && abo.optionen.every((o) => o.startsWith('Aniverse-Kanal')) && !JSON.stringify(abo).includes('In Prime')), abo)
 pruefe('Abo: zwei Optionen', abo?.optionen.length === 2, abo?.optionen)
 pruefe('Abo Option 1: Folgen 1–13, kein Kalenderknopf', Boolean(abo?.optionen[0]?.includes('1–13') && !abo.optionen[0].includes('[K]')), abo?.optionen[0])
 pruefe('Abo Option 2: Folgen 14–25 ab 24.12. mit Kalenderknopf', Boolean(/14–25.*24\.12\..*\[K\]/.test(abo?.optionen[1] ?? '')), abo?.optionen[1])
@@ -127,6 +127,14 @@ pruefe('ab dem 24.12. ist das Abo eine einzelne Pille mit Aniverse-Kanal', samme
 const bereiche = (jetzt: string): unknown => titelMitTerminBereichen(mitKanal, TERMINE, new Date(jetzt))!.streams![0]!.dubRanges
 pruefe('vor dem 24.12. gilt für den Abo-Weg nur 1–13', JSON.stringify(bereiche('2026-12-22T12:00:00Z')) === JSON.stringify([{ from: 1, to: 13, dub: true }]), bereiche('2026-12-22T12:00:00Z'))
 pruefe('ab dem 24.12. fällt die Einschränkung weg', bereiche('2026-12-25T12:00:00Z') === undefined, bereiche('2026-12-25T12:00:00Z'))
+
+/* Dieselbe Seite, verschiedene Folgen: ein Link, zwei Zeilen; gleiche Folgen: die kompakte Pille mit allen Zugängen. */
+const linksIn = (html: string): number => html.split('<a href="').length - 1
+const gleicheSeite = (bis: number): string =>
+  kasten({ ...berserk(), streams: [weg('B0ABO', { kanal: 'Aniverse', dubRanges: [{ from: 1, to: 13, dub: true }] }), weg('B0ABO', { imPrimeAbo: true, dubRanges: [{ from: 1, to: bis, dub: true }] })] } as Title, [], heute)
+const zweiZeilen = sammelPillen(gleicheSeite(6))[0]
+pruefe('gleiche Seite, verschiedene Folgen: ein Link, zwei Zeilen', linksIn(gleicheSeite(6)) === 1 && Boolean(zweiZeilen?.optionen[0]?.includes('Aniverse-Kanal') && zweiZeilen.optionen[1]?.includes('In Prime enthalten') && zweiZeilen.optionen[1].includes('1–6')), zweiZeilen)
+pruefe('gleiche Seite, gleiche Folgen: eine kompakte Pille nennt beide Zugänge', linksIn(gleicheSeite(13)) === 1 && !gleicheSeite(13).includes('data-sammel-pille') && gleicheSeite(13).includes('In Prime enthalten') && gleicheSeite(13).includes('Aniverse-Kanal'))
 
 const einzeln = { ...berserk(), streams: [weg('B0ABO', {})] } as Title
 pruefe('ein einzelner Weg bleibt die kompakte Pille', !kasten(einzeln, [], heute).includes('data-sammel-pille'))

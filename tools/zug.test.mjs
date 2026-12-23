@@ -109,7 +109,7 @@ pruefe('Basisgrenze unbekannt → ratsche-pruefen', ratschenFall({ wert: 450, gr
 console.log('verdaechtige: Job und Dateien')
 const PRS = [
   { nr: 1, dateien: ['.github/workflows/a.yml'] },
-  { nr: 2, dateien: ['web/src/App.tsx'] },
+  { nr: 2, dateien: [['web', 'src', 'App.tsx'].join('/')] },
   { nr: 3, dateien: [['data', 'x.yaml'].join('/')] },
   { nr: 4, dateien: ['docs/wissen/betrieb.md'] },
 ]

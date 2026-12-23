@@ -3215,6 +3215,11 @@
       "am": "2026-12-08",
       "vorschlaege": 0
     },
+    "1082356": {
+      "am": "2026-12-23",
+      "vorschlaege": 0,
+      "grund": "Müsli nur in den USA erhältlich, kein Deutschland-Bezug"
+    },
     "1082364": {
       "am": "2026-12-08",
       "vorschlaege": 2
@@ -3824,6 +3829,10 @@
       "vorschlaege": 0,
       "uebersprungen": "kein Deutschland-Bezug"
     },
+    "1086234": {
+      "am": "2026-12-23",
+      "vorschlaege": 1
+    },
     "1086244": {
       "am": "2026-12-17",
       "vorschlaege": 1
@@ -4055,6 +4064,11 @@
       "vorschlaege": 0,
       "uebersprungen": "kein Deutschland-Bezug"
     },
+    "1087610": {
+      "am": "2026-12-23",
+      "vorschlaege": 0,
+      "grund": "Wirtschaftsbericht ohne Deutschland-Bezug"
+    },
     "1087682": {
       "am": "2026-12-19",
       "vorschlaege": 3
@@ -4165,6 +4179,11 @@
       "am": "2026-12-20",
       "vorschlaege": 15
     },
+    "1088318": {
+      "am": "2026-12-23",
+      "vorschlaege": 0,
+      "grund": "Interview über Besetzung, kein Deutschland-Bezug"
+    },
     "1088321": {
       "am": "2026-12-22",
       "vorschlaege": 0,
@@ -4200,6 +4219,19 @@
       "am": "2026-12-22",
       "vorschlaege": 7
     },
+    "1088443": {
+      "am": "2026-12-23",
+      "vorschlaege": 15
+    },
+    "1088467": {
+      "am": "2026-12-23",
+      "vorschlaege": 15
+    },
+    "1088488": {
+      "am": "2026-12-23",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
     "1088521": {
       "am": "2026-12-22",
       "vorschlaege": 0,
@@ -4215,6 +4247,10 @@
     },
     "1088662": {
       "am": "2026-12-22",
+      "vorschlaege": 1
+    },
+    "1088664": {
+      "am": "2026-12-23",
       "vorschlaege": 1
     },
     "1088668": {
@@ -4272,6 +4308,58 @@
       "am": "2026-12-22",
       "vorschlaege": 0,
       "grund": "nur japanischer Starttermin"
+    },
+    "1088964": {
+      "am": "2026-12-23",
+      "vorschlaege": 0,
+      "grund": "Pause betrifft nur japanische TV-Ausstrahlung, kein Deutschland-Bezug"
+    },
+    "1088969": {
+      "am": "2026-12-23",
+      "vorschlaege": 0,
+      "grund": "nur japanische Ankündigung, kein Deutschland-Bezug"
+    },
+    "1088981": {
+      "am": "2026-12-23",
+      "vorschlaege": 0,
+      "grund": "nur japanischer Termin, kein Simulcast bestätigt"
+    },
+    "1088994": {
+      "am": "2026-12-23",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
+    "1089002": {
+      "am": "2026-12-23",
+      "vorschlaege": 0,
+      "grund": "nur japanischer Sendeplan, kein Deutschland-Termin"
+    },
+    "1089010": {
+      "am": "2026-12-23",
+      "vorschlaege": 1
+    },
+    "1089055": {
+      "am": "2026-12-23",
+      "vorschlaege": 2
+    },
+    "1089077": {
+      "am": "2026-12-23",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
+    "1089151": {
+      "am": "2026-12-23",
+      "vorschlaege": 0,
+      "grund": "Staffel-3-Ankündigung ohne deutsche Details"
+    },
+    "1089186": {
+      "am": "2026-12-23",
+      "vorschlaege": 1
+    },
+    "1089199": {
+      "am": "2026-12-23",
+      "vorschlaege": 0,
+      "grund": "Crossover-Visual, keine neue Terminangabe"
     }
   },
   "vorschlaege": [
@@ -21939,7 +22027,8 @@
         "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
         "Uhrzeit widerspricht 09:10 (Artikel 1077600) – gegenlesen",
         "Uhrzeit widerspricht 09:10 (Artikel 1077600), 09:10 (Artikel 1079563) – gegenlesen",
-        "Uhrzeit widerspricht 09:10 (Artikel 1077600), 09:10 (Artikel 1079563), 18:35 (Artikel 1081013) – gegenlesen"
+        "Uhrzeit widerspricht 09:10 (Artikel 1077600), 09:10 (Artikel 1079563), 18:35 (Artikel 1081013) – gegenlesen",
+        "Uhrzeit widerspricht 09:10 (Artikel 1077600), 09:10 (Artikel 1079563), 18:35 (Artikel 1081013), 09:10 (Artikel 1088443) – gegenlesen"
       ],
       "artikelId": "1079536",
       "artikel": "ProSieben MAXX zeigt sieben Anime-Filme an Silvester 2026",
@@ -21964,7 +22053,8 @@
       "warnungen": [
         "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
         "Uhrzeit widerspricht 11:05 (Artikel 1077600) – gegenlesen",
-        "Uhrzeit widerspricht 11:05 (Artikel 1077600), 11:05 (Artikel 1079563) – gegenlesen"
+        "Uhrzeit widerspricht 11:05 (Artikel 1077600), 11:05 (Artikel 1079563) – gegenlesen",
+        "Uhrzeit widerspricht 11:05 (Artikel 1077600), 11:05 (Artikel 1079563), 11:05 (Artikel 1088443) – gegenlesen"
       ],
       "artikelId": "1079536",
       "artikel": "ProSieben MAXX zeigt sieben Anime-Filme an Silvester 2026",
@@ -21991,7 +22081,8 @@
         "Uhrzeit widerspricht 12:55 (Artikel 1077600), 12:55 (Artikel 1078075) – gegenlesen",
         "Uhrzeit widerspricht 12:55 (Artikel 1077600), 12:55 (Artikel 1078075), 12:55 (Artikel 1079563) – gegenlesen",
         "Uhrzeit widerspricht 12:55 (Artikel 1077600), 12:55 (Artikel 1078075), 12:55 (Artikel 1079563), 09:50 (Artikel 1081013) – gegenlesen",
-        "Uhrzeit widerspricht 12:55 (Artikel 1077600), 12:55 (Artikel 1078075), 12:55 (Artikel 1079563), 09:50 (Artikel 1081013), 12:55 (Artikel 1088255) – gegenlesen"
+        "Uhrzeit widerspricht 12:55 (Artikel 1077600), 12:55 (Artikel 1078075), 12:55 (Artikel 1079563), 09:50 (Artikel 1081013), 12:55 (Artikel 1088255) – gegenlesen",
+        "Uhrzeit widerspricht 12:55 (Artikel 1077600), 12:55 (Artikel 1078075), 12:55 (Artikel 1079563), 09:50 (Artikel 1081013), 12:55 (Artikel 1088255), 12:55 (Artikel 1088443) – gegenlesen"
       ],
       "artikelId": "1079536",
       "artikel": "ProSieben MAXX zeigt sieben Anime-Filme an Silvester 2026",
@@ -22016,7 +22107,8 @@
       "warnungen": [
         "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
         "Uhrzeit widerspricht 15:10 (Artikel 1077600), 15:10 (Artikel 1078075) – gegenlesen",
-        "Uhrzeit widerspricht 15:10 (Artikel 1077600), 15:10 (Artikel 1078075), 15:10 (Artikel 1088255) – gegenlesen"
+        "Uhrzeit widerspricht 15:10 (Artikel 1077600), 15:10 (Artikel 1078075), 15:10 (Artikel 1088255) – gegenlesen",
+        "Uhrzeit widerspricht 15:10 (Artikel 1077600), 15:10 (Artikel 1078075), 15:10 (Artikel 1088255), 15:10 (Artikel 1088443) – gegenlesen"
       ],
       "artikelId": "1079536",
       "artikel": "ProSieben MAXX zeigt sieben Anime-Filme an Silvester 2026",
@@ -22041,7 +22133,8 @@
       "warnungen": [
         "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
         "Uhrzeit widerspricht 17:45 (Artikel 1077600) – gegenlesen",
-        "Uhrzeit widerspricht 17:45 (Artikel 1077600), 16:45 (Artikel 1081013) – gegenlesen"
+        "Uhrzeit widerspricht 17:45 (Artikel 1077600), 16:45 (Artikel 1081013) – gegenlesen",
+        "Uhrzeit widerspricht 17:45 (Artikel 1077600), 16:45 (Artikel 1081013), 17:45 (Artikel 1088443) – gegenlesen"
       ],
       "artikelId": "1079536",
       "artikel": "ProSieben MAXX zeigt sieben Anime-Filme an Silvester 2026",
@@ -23397,7 +23490,8 @@
       "warnungen": [
         "sender „ProSieben FUN“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
         "Uhrzeit widerspricht 12:55 (Artikel 1077600), 12:55 (Artikel 1078075), 11:15 (Artikel 1079536), 12:55 (Artikel 1079563) – gegenlesen",
-        "Uhrzeit widerspricht 12:55 (Artikel 1077600), 12:55 (Artikel 1078075), 11:15 (Artikel 1079536), 12:55 (Artikel 1079563), 12:55 (Artikel 1088255) – gegenlesen"
+        "Uhrzeit widerspricht 12:55 (Artikel 1077600), 12:55 (Artikel 1078075), 11:15 (Artikel 1079536), 12:55 (Artikel 1079563), 12:55 (Artikel 1088255) – gegenlesen",
+        "Uhrzeit widerspricht 12:55 (Artikel 1077600), 12:55 (Artikel 1078075), 11:15 (Artikel 1079536), 12:55 (Artikel 1079563), 12:55 (Artikel 1088255), 12:55 (Artikel 1088443), 11:15 (Artikel 1088443) – gegenlesen"
       ],
       "artikelId": "1081013",
       "artikel": "Zehn Studio-Ghibli-Filme morgen im deutschen Fernsehen",
@@ -23490,7 +23584,8 @@
       "wochentag": null,
       "warnungen": [
         "sender „ProSieben FUN“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
-        "Uhrzeit widerspricht 17:45 (Artikel 1077600), 16:05 (Artikel 1079536) – gegenlesen"
+        "Uhrzeit widerspricht 17:45 (Artikel 1077600), 16:05 (Artikel 1079536) – gegenlesen",
+        "Uhrzeit widerspricht 17:45 (Artikel 1077600), 16:05 (Artikel 1079536), 17:45 (Artikel 1088443), 16:05 (Artikel 1088443) – gegenlesen"
       ],
       "artikelId": "1081013",
       "artikel": "Zehn Studio-Ghibli-Filme morgen im deutschen Fernsehen",
@@ -23514,7 +23609,8 @@
       "wochentag": null,
       "warnungen": [
         "sender „ProSieben FUN“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
-        "Uhrzeit widerspricht 09:10 (Artikel 1077600), 07:30 (Artikel 1079536), 09:10 (Artikel 1079563) – gegenlesen"
+        "Uhrzeit widerspricht 09:10 (Artikel 1077600), 07:30 (Artikel 1079536), 09:10 (Artikel 1079563) – gegenlesen",
+        "Uhrzeit widerspricht 09:10 (Artikel 1077600), 07:30 (Artikel 1079536), 09:10 (Artikel 1079563), 09:10 (Artikel 1088443), 07:30 (Artikel 1088443) – gegenlesen"
       ],
       "artikelId": "1081013",
       "artikel": "Zehn Studio-Ghibli-Filme morgen im deutschen Fernsehen",
@@ -30430,7 +30526,8 @@
       "unsicher": null,
       "wochentag": null,
       "warnungen": [
-        "Uhrzeit widerspricht 11:15 (Artikel 1079536), 09:50 (Artikel 1081013) – gegenlesen"
+        "Uhrzeit widerspricht 11:15 (Artikel 1079536), 09:50 (Artikel 1081013) – gegenlesen",
+        "Uhrzeit widerspricht 11:15 (Artikel 1079536), 09:50 (Artikel 1081013), 11:15 (Artikel 1088443) – gegenlesen"
       ],
       "artikelId": "1088255",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 52/2026",
@@ -30453,7 +30550,8 @@
       "unsicher": null,
       "wochentag": null,
       "warnungen": [
-        "Uhrzeit widerspricht 13:30 (Artikel 1079536) – gegenlesen"
+        "Uhrzeit widerspricht 13:30 (Artikel 1079536) – gegenlesen",
+        "Uhrzeit widerspricht 13:30 (Artikel 1079536), 13:30 (Artikel 1088443) – gegenlesen"
       ],
       "artikelId": "1088255",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 52/2026",
@@ -31464,6 +31562,612 @@
       "quelle": "https://www.anime2you.de/news/1088690/netflix-entfernt-oshi-no-ko-und-mehr/",
       "veroeffentlicht": "2026-12-22",
       "gelesenAm": "2026-12-22"
+    },
+    {
+      "titel": "The Diary of a Middle-Aged Sage’s Carefree Life in Another World",
+      "zitat": "»The Diary of a Middle-Aged Sage’s Carefree Life in Another World« umfasst demnach 13 Episoden, die ab dem 4. Januar 2027 in Japan ausgestrahlt und hierzulande bei Crunchyroll im Originalton mit deutschen Untertiteln im Simulcast gezeigt werden.",
+      "art": "start",
+      "sprache": "omu",
+      "plattform": "crunchyroll",
+      "datum": "2027-01-04",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Montag",
+      "warnungen": [],
+      "artikelId": "1089010",
+      "artikel": "Episodenanzahl von »The Diary of a Middle-Aged Sage’s Carefree Life in Another World«",
+      "quelle": "https://www.anime2you.de/news/1089010/middle-aged-sages-carefree-life-episodenanzahl/",
+      "veroeffentlicht": "2026-12-23",
+      "gelesenAm": "2026-12-23"
+    },
+    {
+      "titel": "Kagurabachi",
+      "zitat": "Derzeit arbeitet das Studio an der Anime-Umsetzung des Action-Manga »Kagurabachi«, die ab dem 3. April 2027 im japanischen Fernsehen ausgestrahlt und hierzulande bei Crunchyroll mit deutschen Untertiteln im Simulcast zu sehen sein wird.",
+      "art": "start",
+      "sprache": "omu",
+      "plattform": "crunchyroll",
+      "datum": "2027-04-03",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Samstag",
+      "warnungen": [],
+      "artikelId": "1088664",
+      "artikel": "Verlust stark gestiegen: »Kagurabachi«-Studio schreibt erneut rote Zahlen",
+      "quelle": "https://www.anime2you.de/news/1088664/kagurabachi-studio-schreibt-rote-zahlen/",
+      "veroeffentlicht": "2026-12-23",
+      "gelesenAm": "2026-12-23"
+    },
+    {
+      "titel": "Sekiro: No Defeat",
+      "zitat": "Die achtteilige Serie wird hierzulande bei Crunchyroll im Originalton mit deutschen Untertiteln im Simulcast gezeigt.",
+      "art": "start",
+      "sprache": "omu",
+      "plattform": "crunchyroll",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": "Der genannte Starttermin (6. Januar 2027) wird im Artikel nur für das japanische Fernsehen genannt, nicht ausdrücklich für den Crunchyroll-Simulcast.",
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1089055",
+      "artikel": "Simulcast-Termin von »Sekiro: No Defeat« auf Crunchyroll + Trailer",
+      "quelle": "https://www.anime2you.de/news/1089055/sekiro-no-defeat-simulcast-termin/",
+      "veroeffentlicht": "2026-12-23",
+      "gelesenAm": "2026-12-23"
+    },
+    {
+      "titel": "Sekiro: No Defeat",
+      "zitat": "Eine deutsche Synchronfassung wurde ebenfalls bereits angekündigt, hat allerdings noch keinen Termin.",
+      "art": "sprachfassung",
+      "sprache": "deutsch",
+      "plattform": null,
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": null,
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1089055",
+      "artikel": "Simulcast-Termin von »Sekiro: No Defeat« auf Crunchyroll + Trailer",
+      "quelle": "https://www.anime2you.de/news/1089055/sekiro-no-defeat-simulcast-termin/",
+      "veroeffentlicht": "2026-12-23",
+      "gelesenAm": "2026-12-23"
+    },
+    {
+      "titel": "Kikis kleiner Lieferservice",
+      "zitat": "Den Auftakt macht am 24. Dezember 2026 um 09:10 Uhr der Fantasy-Film »Kikis kleiner Lieferservice«, gefolgt von »Ponyo – Das große Abenteuer am Meer« um 11:05 Uhr und »Tränen der Erinnerung« um 12:55 Uhr.",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": "2026-12-24",
+      "uhrzeit": "09:10",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 07:30 (Artikel 1079536), 18:35 (Artikel 1081013) – gegenlesen"
+      ],
+      "artikelId": "1088443",
+      "artikel": "ProSieben MAXX feiert Heiligabend mit XXL-Ghibli-Marathon inklusive Premieren",
+      "quelle": "https://www.anime2you.de/news/1088443/prosieben-maxx-heiligabend-ghibli-marathon/",
+      "veroeffentlicht": "2026-12-23",
+      "gelesenAm": "2026-12-23"
+    },
+    {
+      "titel": "Ponyo – Das große Abenteuer am Meer",
+      "zitat": "Den Auftakt macht am 24. Dezember 2026 um 09:10 Uhr der Fantasy-Film »Kikis kleiner Lieferservice«, gefolgt von »Ponyo – Das große Abenteuer am Meer« um 11:05 Uhr und »Tränen der Erinnerung« um 12:55 Uhr.",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": "2026-12-24",
+      "uhrzeit": "11:05",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 09:25 (Artikel 1079536) – gegenlesen"
+      ],
+      "artikelId": "1088443",
+      "artikel": "ProSieben MAXX feiert Heiligabend mit XXL-Ghibli-Marathon inklusive Premieren",
+      "quelle": "https://www.anime2you.de/news/1088443/prosieben-maxx-heiligabend-ghibli-marathon/",
+      "veroeffentlicht": "2026-12-23",
+      "gelesenAm": "2026-12-23"
+    },
+    {
+      "titel": "Tränen der Erinnerung",
+      "zitat": "Den Auftakt macht am 24. Dezember 2026 um 09:10 Uhr der Fantasy-Film »Kikis kleiner Lieferservice«, gefolgt von »Ponyo – Das große Abenteuer am Meer« um 11:05 Uhr und »Tränen der Erinnerung« um 12:55 Uhr.",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": "2026-12-24",
+      "uhrzeit": "12:55",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 11:15 (Artikel 1079536), 09:50 (Artikel 1081013) – gegenlesen"
+      ],
+      "artikelId": "1088443",
+      "artikel": "ProSieben MAXX feiert Heiligabend mit XXL-Ghibli-Marathon inklusive Premieren",
+      "quelle": "https://www.anime2you.de/news/1088443/prosieben-maxx-heiligabend-ghibli-marathon/",
+      "veroeffentlicht": "2026-12-23",
+      "gelesenAm": "2026-12-23"
+    },
+    {
+      "titel": "Die Legende der Prinzessin Kaguya",
+      "zitat": "Den Auftakt macht am 24. Dezember 2026 um 09:10 Uhr der Fantasy-Film »Kikis kleiner Lieferservice«, gefolgt von »Ponyo – Das große Abenteuer am Meer« um 11:05 Uhr und »Tränen der Erinnerung« um 12:55 Uhr. Am Nachmittag geht es um 15:10 Uhr mit »Die Legende der Prinzessin Kaguya« und um 17:45 Uhr mit »Stimme des Herzens« weiter, bevor »Prinzessin Mononoke« ab 19:55 Uhr den Abschluss des über 13-stündigen Marathons bildet.",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": "2026-12-24",
+      "uhrzeit": "15:10",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 13:30 (Artikel 1079536) – gegenlesen"
+      ],
+      "artikelId": "1088443",
+      "artikel": "ProSieben MAXX feiert Heiligabend mit XXL-Ghibli-Marathon inklusive Premieren",
+      "quelle": "https://www.anime2you.de/news/1088443/prosieben-maxx-heiligabend-ghibli-marathon/",
+      "veroeffentlicht": "2026-12-23",
+      "gelesenAm": "2026-12-23"
+    },
+    {
+      "titel": "Stimme des Herzens",
+      "zitat": "Den Auftakt macht am 24. Dezember 2026 um 09:10 Uhr der Fantasy-Film »Kikis kleiner Lieferservice«, gefolgt von »Ponyo – Das große Abenteuer am Meer« um 11:05 Uhr und »Tränen der Erinnerung« um 12:55 Uhr. Am Nachmittag geht es um 15:10 Uhr mit »Die Legende der Prinzessin Kaguya« und um 17:45 Uhr mit »Stimme des Herzens« weiter, bevor »Prinzessin Mononoke« ab 19:55 Uhr den Abschluss des über 13-stündigen Marathons bildet.",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": "2026-12-24",
+      "uhrzeit": "17:45",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 16:05 (Artikel 1079536), 16:45 (Artikel 1081013) – gegenlesen"
+      ],
+      "artikelId": "1088443",
+      "artikel": "ProSieben MAXX feiert Heiligabend mit XXL-Ghibli-Marathon inklusive Premieren",
+      "quelle": "https://www.anime2you.de/news/1088443/prosieben-maxx-heiligabend-ghibli-marathon/",
+      "veroeffentlicht": "2026-12-23",
+      "gelesenAm": "2026-12-23"
+    },
+    {
+      "titel": "Prinzessin Mononoke",
+      "zitat": "Den Auftakt macht am 24. Dezember 2026 um 09:10 Uhr der Fantasy-Film »Kikis kleiner Lieferservice«, gefolgt von »Ponyo – Das große Abenteuer am Meer« um 11:05 Uhr und »Tränen der Erinnerung« um 12:55 Uhr. Am Nachmittag geht es um 15:10 Uhr mit »Die Legende der Prinzessin Kaguya« und um 17:45 Uhr mit »Stimme des Herzens« weiter, bevor »Prinzessin Mononoke« ab 19:55 Uhr den Abschluss des über 13-stündigen Marathons bildet.",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": "2026-12-24",
+      "uhrzeit": "19:55",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1088443",
+      "artikel": "ProSieben MAXX feiert Heiligabend mit XXL-Ghibli-Marathon inklusive Premieren",
+      "quelle": "https://www.anime2you.de/news/1088443/prosieben-maxx-heiligabend-ghibli-marathon/",
+      "veroeffentlicht": "2026-12-23",
+      "gelesenAm": "2026-12-23"
+    },
+    {
+      "titel": "Kikis kleiner Lieferservice",
+      "zitat": "09:10 Uhr: »Kikis kleiner Lieferservice« Laufzeit: 103 Minuten Sprache: Deutsch Wiederholung: 31. Dezember 2026 um 07:30 Uhr",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "tv",
+      "datum": "2026-12-31",
+      "uhrzeit": "07:30",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 18:35 (Artikel 1081013) – gegenlesen"
+      ],
+      "artikelId": "1088443",
+      "artikel": "ProSieben MAXX feiert Heiligabend mit XXL-Ghibli-Marathon inklusive Premieren",
+      "quelle": "https://www.anime2you.de/news/1088443/prosieben-maxx-heiligabend-ghibli-marathon/",
+      "veroeffentlicht": "2026-12-23",
+      "gelesenAm": "2026-12-23"
+    },
+    {
+      "titel": "Ponyo – Das große Abenteuer am Meer",
+      "zitat": "11:05 Uhr: »Ponyo – Das große Abenteuer am Meer« Laufzeit: 101 Minuten Sprache: Deutsch Wiederholung: 31. Dezember 2026 um 09:25 Uhr",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "tv",
+      "datum": "2026-12-31",
+      "uhrzeit": "09:25",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1088443",
+      "artikel": "ProSieben MAXX feiert Heiligabend mit XXL-Ghibli-Marathon inklusive Premieren",
+      "quelle": "https://www.anime2you.de/news/1088443/prosieben-maxx-heiligabend-ghibli-marathon/",
+      "veroeffentlicht": "2026-12-23",
+      "gelesenAm": "2026-12-23"
+    },
+    {
+      "titel": "Tränen der Erinnerung",
+      "zitat": "12:55 Uhr: »Tränen der Erinnerung« Laufzeit: 118 Minuten Sprache: Deutsch Wiederholung: 31. Dezember 2026 um 11:15 Uhr",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "tv",
+      "datum": "2026-12-31",
+      "uhrzeit": "11:15",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 09:50 (Artikel 1081013), 12:55 (Artikel 1088255) – gegenlesen"
+      ],
+      "artikelId": "1088443",
+      "artikel": "ProSieben MAXX feiert Heiligabend mit XXL-Ghibli-Marathon inklusive Premieren",
+      "quelle": "https://www.anime2you.de/news/1088443/prosieben-maxx-heiligabend-ghibli-marathon/",
+      "veroeffentlicht": "2026-12-23",
+      "gelesenAm": "2026-12-23"
+    },
+    {
+      "titel": "Die Legende der Prinzessin Kaguya",
+      "zitat": "15:10 Uhr: »Die Legende der Prinzessin Kaguya« Laufzeit: 137 Minuten Sprache: Deutsch Wiederholung: 31. Dezember 2026 um 13:30 Uhr",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "tv",
+      "datum": "2026-12-31",
+      "uhrzeit": "13:30",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 15:10 (Artikel 1088255) – gegenlesen"
+      ],
+      "artikelId": "1088443",
+      "artikel": "ProSieben MAXX feiert Heiligabend mit XXL-Ghibli-Marathon inklusive Premieren",
+      "quelle": "https://www.anime2you.de/news/1088443/prosieben-maxx-heiligabend-ghibli-marathon/",
+      "veroeffentlicht": "2026-12-23",
+      "gelesenAm": "2026-12-23"
+    },
+    {
+      "titel": "Stimme des Herzens",
+      "zitat": "17:45 Uhr: »Stimme des Herzens« Laufzeit: 111 Minuten Sprache: Deutsch Wiederholung: 31. Dezember 2026 um 16:05 Uhr",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "tv",
+      "datum": "2026-12-31",
+      "uhrzeit": "16:05",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 16:45 (Artikel 1081013) – gegenlesen"
+      ],
+      "artikelId": "1088443",
+      "artikel": "ProSieben MAXX feiert Heiligabend mit XXL-Ghibli-Marathon inklusive Premieren",
+      "quelle": "https://www.anime2you.de/news/1088443/prosieben-maxx-heiligabend-ghibli-marathon/",
+      "veroeffentlicht": "2026-12-23",
+      "gelesenAm": "2026-12-23"
+    },
+    {
+      "titel": "Prinzessin Mononoke",
+      "zitat": "19:55 Uhr: »Prinzessin Mononoke« Laufzeit: 134 Minuten Sprache: Deutsch Wiederholung: 25. Dezember 2026 um 03:05 Uhr",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "tv",
+      "datum": "2026-12-25",
+      "uhrzeit": "03:05",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1088443",
+      "artikel": "ProSieben MAXX feiert Heiligabend mit XXL-Ghibli-Marathon inklusive Premieren",
+      "quelle": "https://www.anime2you.de/news/1088443/prosieben-maxx-heiligabend-ghibli-marathon/",
+      "veroeffentlicht": "2026-12-23",
+      "gelesenAm": "2026-12-23"
+    },
+    {
+      "titel": "Akane-banashi – Staffel 2",
+      "zitat": "»Akane-banashi« – Staffel 2 Start: 10. Januar 2027 Sprache: Japanisch (UT)",
+      "art": "start",
+      "sprache": "omu",
+      "plattform": "netflix",
+      "datum": "2027-01-10",
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Sonntag",
+      "warnungen": [
+        "anbieter „Netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1088467",
+      "artikel": "18 Anime-Fortsetzungen, die im Winter 2027 im Simulcast starten",
+      "quelle": "https://www.anime2you.de/news/1088467/anime-fortsetzungen-winter-2027/",
+      "veroeffentlicht": "2026-12-23",
+      "gelesenAm": "2026-12-23"
+    },
+    {
+      "titel": "Akane-banashi – Staffel 2",
+      "zitat": "»Akane-banashi« – Staffel 2 Start: 10. Januar 2027 Sprache: Japanisch (UT)",
+      "art": "start",
+      "sprache": "omu",
+      "plattform": "aniverse",
+      "datum": "2027-01-10",
+      "uhrzeit": null,
+      "anbieter": "aniverse",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Sonntag",
+      "warnungen": [
+        "anbieter „aniverse“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „aniverse“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1088467",
+      "artikel": "18 Anime-Fortsetzungen, die im Winter 2027 im Simulcast starten",
+      "quelle": "https://www.anime2you.de/news/1088467/anime-fortsetzungen-winter-2027/",
+      "veroeffentlicht": "2026-12-23",
+      "gelesenAm": "2026-12-23"
+    },
+    {
+      "titel": "Disney Twisted-Wonderland – Staffel 2",
+      "zitat": "»Disney Twisted-Wonderland« – Staffel 2 Start: 23. Dezember 2026 Sprache: Japanisch (UT)",
+      "art": "start",
+      "sprache": "omu",
+      "plattform": "disneyplus",
+      "datum": "2026-12-23",
+      "uhrzeit": null,
+      "anbieter": "Disney+",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Mittwoch",
+      "warnungen": [
+        "anbieter „Disney+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „disney+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1088467",
+      "artikel": "18 Anime-Fortsetzungen, die im Winter 2027 im Simulcast starten",
+      "quelle": "https://www.anime2you.de/news/1088467/anime-fortsetzungen-winter-2027/",
+      "veroeffentlicht": "2026-12-23",
+      "gelesenAm": "2026-12-23"
+    },
+    {
+      "titel": "I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too – Staffel 2",
+      "zitat": "»I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too« – Staffel 2 Start: 10. Januar 2027 (OmU) Sprache: Deutsch, Japanisch (UT) Hinweis: Termin der deutschen Synchronfassung noch offen",
+      "art": "start",
+      "sprache": "omu",
+      "plattform": "crunchyroll",
+      "datum": "2027-01-10",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": "Starttermin gilt laut Artikel nur für OmU, Termin der deutschen Fassung ist laut Hinweis noch offen.",
+      "wochentag": "Sonntag",
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1088467",
+      "artikel": "18 Anime-Fortsetzungen, die im Winter 2027 im Simulcast starten",
+      "quelle": "https://www.anime2you.de/news/1088467/anime-fortsetzungen-winter-2027/",
+      "veroeffentlicht": "2026-12-23",
+      "gelesenAm": "2026-12-23"
+    },
+    {
+      "titel": "I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too – Staffel 2",
+      "zitat": "»I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too« – Staffel 2 Start: 10. Januar 2027 (OmU) Sprache: Deutsch, Japanisch (UT) Hinweis: Termin der deutschen Synchronfassung noch offen",
+      "art": "start",
+      "sprache": "omu",
+      "plattform": "primevideo",
+      "datum": "2027-01-10",
+      "uhrzeit": null,
+      "anbieter": "Prime Video",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": "Starttermin gilt laut Artikel nur für OmU, Termin der deutschen Fassung ist laut Hinweis noch offen.",
+      "wochentag": "Sonntag",
+      "warnungen": [
+        "anbieter „Prime Video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „prime video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1088467",
+      "artikel": "18 Anime-Fortsetzungen, die im Winter 2027 im Simulcast starten",
+      "quelle": "https://www.anime2you.de/news/1088467/anime-fortsetzungen-winter-2027/",
+      "veroeffentlicht": "2026-12-23",
+      "gelesenAm": "2026-12-23"
+    },
+    {
+      "titel": "Lord of Mysteries – Staffel 2",
+      "zitat": "»Lord of Mysteries« – Staffel 2 Start: Januar 2027 (OmU) Sprache: Deutsch, Chinesisch (UT) Hinweis: Termin der deutschen Synchronfassung noch offen",
+      "art": "ankuendigung",
+      "sprache": "omu",
+      "plattform": "crunchyroll",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": "Nur Monat genannt, kein Tag; der Termin gilt laut Artikel nur für OmU.",
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1088467",
+      "artikel": "18 Anime-Fortsetzungen, die im Winter 2027 im Simulcast starten",
+      "quelle": "https://www.anime2you.de/news/1088467/anime-fortsetzungen-winter-2027/",
+      "veroeffentlicht": "2026-12-23",
+      "gelesenAm": "2026-12-23"
+    },
+    {
+      "titel": "Lord of Mysteries – Staffel 2",
+      "zitat": "»Lord of Mysteries« – Staffel 2 Start: Januar 2027 (OmU) Sprache: Deutsch, Chinesisch (UT) Hinweis: Termin der deutschen Synchronfassung noch offen",
+      "art": "ankuendigung",
+      "sprache": "omu",
+      "plattform": "primevideo",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Prime Video",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": "Nur Monat genannt, kein Tag; der Termin gilt laut Artikel nur für OmU.",
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Prime Video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „prime video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1088467",
+      "artikel": "18 Anime-Fortsetzungen, die im Winter 2027 im Simulcast starten",
+      "quelle": "https://www.anime2you.de/news/1088467/anime-fortsetzungen-winter-2027/",
+      "veroeffentlicht": "2026-12-23",
+      "gelesenAm": "2026-12-23"
+    },
+    {
+      "titel": "MARRIAGETOXIN – Staffel 2",
+      "zitat": "»MARRIAGETOXIN« – Staffel 2 Start: 5. Januar 2027 (OmU) Sprache: Deutsch, Japanisch (UT) Hinweis: Termin der deutschen Synchronfassung noch offen",
+      "art": "start",
+      "sprache": "omu",
+      "plattform": "crunchyroll",
+      "datum": "2027-01-05",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": "Starttermin gilt laut Artikel nur für OmU, Termin der deutschen Fassung ist laut Hinweis noch offen.",
+      "wochentag": "Dienstag",
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1088467",
+      "artikel": "18 Anime-Fortsetzungen, die im Winter 2027 im Simulcast starten",
+      "quelle": "https://www.anime2you.de/news/1088467/anime-fortsetzungen-winter-2027/",
+      "veroeffentlicht": "2026-12-23",
+      "gelesenAm": "2026-12-23"
+    },
+    {
+      "titel": "MARRIAGETOXIN – Staffel 2",
+      "zitat": "»MARRIAGETOXIN« – Staffel 2 Start: 5. Januar 2027 (OmU) Sprache: Deutsch, Japanisch (UT) Hinweis: Termin der deutschen Synchronfassung noch offen",
+      "art": "start",
+      "sprache": "omu",
+      "plattform": "primevideo",
+      "datum": "2027-01-05",
+      "uhrzeit": null,
+      "anbieter": "Prime Video",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": "Starttermin gilt laut Artikel nur für OmU, Termin der deutschen Fassung ist laut Hinweis noch offen.",
+      "wochentag": "Dienstag",
+      "warnungen": [
+        "anbieter „Prime Video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „prime video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1088467",
+      "artikel": "18 Anime-Fortsetzungen, die im Winter 2027 im Simulcast starten",
+      "quelle": "https://www.anime2you.de/news/1088467/anime-fortsetzungen-winter-2027/",
+      "veroeffentlicht": "2026-12-23",
+      "gelesenAm": "2026-12-23"
+    },
+    {
+      "titel": "A Returner’s Magic Should Be Special",
+      "zitat": "Der Streaming-Dienst Crunchyroll bietet beide bisherigen Staffeln von »A Returner’s Magic Should Be Special«, die jeweils zwölf Episoden zählen, im japanischen Originalton mit deutschen Untertiteln auf Abruf an.",
+      "art": "sprachfassung",
+      "sprache": "omu",
+      "plattform": "crunchyroll",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1089186",
+      "artikel": "»A Returner’s Magic Should Be Special« erhält dritte Staffel + Teaser",
+      "quelle": "https://www.anime2you.de/news/1089186/a-returners-magic-should-be-special-staffel-3-angekuendigt/",
+      "veroeffentlicht": "2026-12-23",
+      "gelesenAm": "2026-12-23"
     }
   ]
 }

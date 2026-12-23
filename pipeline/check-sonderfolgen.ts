@@ -38,26 +38,31 @@ pruefe('eine Spanne nur aus Sonderfolgen über der Zahl zählt nicht', zeilen([k
 pruefe('Sonderfolge 26 lässt die 25 darunter zählen', zeilen([kai({ sonderfolgen: [26] }, [{ from: 1, to: 26 }])]).join() === `1889 primevideo ${URL_KAI}: bis Folge 25 bei 24`)
 pruefe('Spanne ohne from und ohne Sonderfolge zählt über der Zahl', zeilen([kai({}, [{ to: 25 } as never])]).length === 1)
 
-/* Der echte Beleg: Er steht in der Handbeleg-Datei, trägt die Kennzeichnung, und die Prüfung findet keine Zeile für ihn. */
-const liste = yaml.load(readFileSync(new URL('../data/dub-confirmed.yaml', import.meta.url), 'utf8')) as (ReturnType<typeof kai> & { sonderfolgen?: number[] })[]
-const echt = liste.filter((b) => b.anilistId === 1889 && b.url === URL_KAI)
-pruefe('der echte Beleg steht genau einmal in der Datei', echt.length === 1, echt.length)
-pruefe('der echte Beleg nennt Folge 25 als Sonderfolge', JSON.stringify(echt[0]?.sonderfolgen) === '[25]', echt[0]?.sonderfolgen)
-pruefe('der echte Beleg: keine Zeile über der Folgenzahl 24', zeilen(echt).length === 0, zeilen(echt))
-const ohne = echt.map((b) => ({ ...b, sonderfolgen: undefined }))
-pruefe('derselbe Beleg ohne Kennzeichnung würde zählen', zeilen(ohne).length === 1, zeilen(ohne))
+/*
+  Am echten Bestand (Handbelege, die auch Meldungen fortschreiben): Neben einem Beleg mit `sonderfolgen` steht kein zweiter derselben Messung
+  (Titel, Adresse, Spannen) ohne sie. Eine erneute Meldung ersetzt den Beleg (`beleg-durchsicht-ersetzen.ts`, N-379); der Bestandsbau 13.12.2026
+  (Lauf 49157057511) hatte zwei. Kein fester Titel (23.12.2026: vorher 1889 und 154116 mit fester Adresse). Geht die Kennzeichnung ganz verloren,
+  zählt `check-logic.ts` die Folge als überzählig.
+*/
+type Beleg = { anilistId?: number; url?: string; sonderfolgen?: number[]; dubRanges?: { from?: number; to?: number }[] }
+const messungVon = (b: Beleg) => JSON.stringify([b.anilistId, b.url, (b.dubRanges ?? []).map((r) => [r.from, r.to])])
+/** Messungen mit `sonderfolgen`, zu denen ein Zwilling mit anderer oder ohne Kennzeichnung steht. */
+function zwillingeOhne(belege: Beleg[]): { geprueft: number; schief: string[] } {
+  const mit = new Map(belege.filter((b) => b.sonderfolgen?.length).map((b) => [messungVon(b), JSON.stringify(b.sonderfolgen)]))
+  const schief = belege.filter((b) => mit.has(messungVon(b)) && JSON.stringify(b.sonderfolgen) !== mit.get(messungVon(b)))
+  return { geprueft: mit.size, schief: schief.map((b) => `${b.anilistId} ${b.url}`) }
+}
 
-/* Undead Unluck (30.10.2026): Disney+ führt als Folge 25 das TV-Special „Winter Arc“; unser Titel hat 24 Folgen. */
-const URL_UU = 'https://www.disneyplus.com/de-de/series/undead-unluck/6yBbjezPBwNW'
-const uu = liste.filter((b) => b.anilistId === 154116 && b.url === URL_UU && JSON.stringify((b as { dubRanges?: unknown }).dubRanges).includes('"to":25'))
-const folgenUu = new Map([[154116, 24]])
-// Eine erneute Meldung ersetzt den Beleg derselben Adresse und Spanne (`beleg-durchsicht-ersetzen.ts`, N-379); der Bestandsbau
-// 13.12.2026 (Lauf 49157057511) hatte zwei, daher stand hier kurz „jeder“. Wieder genau einer, mit Sonderfolge.
-pruefe('Undead Unluck: der Disney+-Beleg bis Folge 25 nennt sie als Sonderfolge', uu.length === 1 && JSON.stringify(uu[0]?.sonderfolgen) === '[25]', uu.map((b) => b.sonderfolgen))
-pruefe('Undead Unluck: keine Zeile über der Folgenzahl 24', zeilen(uu, folgenUu).length === 0, zeilen(uu, folgenUu))
+const nachbar = kai({ anilistId: 900001, sonderfolgen: [25] })
+const kunst = zwillingeOhne([nachbar, kai({ sonderfolgen: [25] }), kai(), kai({ anilistId: 900001 }, [{ from: 1, to: 24 }])])
+pruefe('Kunstfall: der Zwilling ohne Kennzeichnung fällt auf, andere Spanne nicht', kunst.geprueft === 2 && kunst.schief.join() === `1889 ${URL_KAI}`, kunst)
+
+const echt = zwillingeOhne(yaml.load(readFileSync(new URL('../data/dub-confirmed.yaml', import.meta.url), 'utf8')) as Beleg[])
+if (!echt.geprueft) console.log('  ⚠ WARNUNG Sonderfolgen: kein Handbeleg mit `sonderfolgen`, nur die Kunstfälle haben geprüft')
+pruefe(`kein Beleg mit Sonderfolge hat einen Zwilling ohne sie (${echt.geprueft} geprüft)`, echt.schief.length === 0, echt.schief)
 
 if (fehler) {
   console.error(`FEHL check-sonderfolgen: ${fehler} Zusicherung(en) rot`)
   process.exit(1)
 }
-console.log('OK check-sonderfolgen: 18 Zusicherungen')
+console.log('OK check-sonderfolgen: alle Zusicherungen halten')

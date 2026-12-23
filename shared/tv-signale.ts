@@ -161,7 +161,7 @@ function woechentlich(e: ReleaseEvent, data: MitReleases): Release | undefined {
  */
 export function istStaffelstart(e: ReleaseEvent, data: MitReleases): boolean {
   const release = woechentlich(e, data)
-  return !!release && e.episode === (release.schedule?.firstEpisodeNumber ?? 1) && !hatFruehereFolgen(release, data.releaseBySlug)
+  return !!release && !e.wiederholung && e.episode === (release.schedule?.firstEpisodeNumber ?? 1) && !hatFruehereFolgen(release, data.releaseBySlug)
 }
 
 const releasesJeTitelUndAnbieter = new WeakMap<Map<string, Release>, { groesse: number; index: Map<string, Release[]> }>()
@@ -200,7 +200,7 @@ function hatFruehereFolgen(release: Release, releaseBySlug: Map<string, Release>
 export function istStaffelfinale(e: ReleaseEvent, data: MitReleases): boolean {
   const release = woechentlich(e, data)
   const s = release?.schedule
-  if (!release || !s?.episodeCount || s.episodeCountAssumed || istAusgeblieben(e)) return false
+  if (!release || !s?.episodeCount || s.episodeCountAssumed || istAusgeblieben(e) || e.wiederholung) return false
   if (release.tvLetzteSichtung && !s.lastEpisodeDate) return false
   return !!e.episodeCount && e.episode === e.episodeCount
 }

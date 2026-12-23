@@ -11,7 +11,7 @@ import { mockup, type Entwurf } from '../register.ts'
  */
 export function waehleVerpasstFavoriten(events: readonly ReleaseEvent[], heute: string, jetzt: string): Set<number> {
   const alle = new Set(events.map((e) => e.titleId))
-  const eintraege = ordneVerpasst(events, alle, {}, heute, jetzt)
+  const eintraege = ordneVerpasst(events, alle, {}, heute, jetzt, () => undefined)
   const von = (tag: ReturnType<typeof verpasstTag>) => eintraege.find((e) => verpasstTag(e, heute) === tag)?.titelId
   return new Set([von('heute'), von('gestern'), von(undefined)].filter((id): id is number => id !== undefined))
 }

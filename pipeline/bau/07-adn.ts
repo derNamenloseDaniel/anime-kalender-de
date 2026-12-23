@@ -50,7 +50,7 @@ export function ergaenzeAdnTitel(eingabe: AdnEingabe) {
   const alleShows = adnShowsAusKalenderUndKatalog(readJson<AdnData>('data/adn.json', LEER_ADN), ergebnis.adnKatalog)
   const shows = ohneAusreisser(alleShows, ausreisser)
   const belegt = belegeTonKuratierterAdnTermine(eingabe.releases, eingabe.titles, shows, todayIso())
-  if (belegt) log(`${belegt} ADN-Wege kuratierter Termine mit deutscher Synchro belegt (vde am Starttag laut ADN)`)
+  if (belegt) log(`${belegt} kuratierte ADN-Termine mit deutscher Synchro belegt (vde am Starttag laut ADN)`)
   const aufgegangen = verschmelzeAdnMitKuratiertem(eingabe.releases)
   if (aufgegangen) log(`${aufgegangen} ADN-Termine mit dem kuratierten Termin desselben Titels am selben Tag zusammengelegt`)
   return ergebnis

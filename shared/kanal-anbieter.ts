@@ -1,5 +1,13 @@
 import type { PlatformId, StreamLink } from './types.ts'
 
+/* Als Erweiterung hier statt in `types.ts`, die an der Dateigrenze steht (wie `im-angebot.ts`). */
+declare module './types.ts' {
+  interface StreamLink {
+    /** Die jüngste Prüfung dieser Prime-Seite nennt „Prime“ unter den Abos (`bau/13-1-prime-kanal-abos.ts`); fehlt das Feld, ist es nicht belegt. */
+    imPrimeAbo?: true
+  }
+}
+
 /**
  * **Kanal → Anbieter: Prime-Video-Kanäle, deren Bestand der Anbieter selbst führt** (11.10.2026,
  * Daniel: „die echte Webseite führt den Prime-Kanal“). Schlüssel ist `kanal` klein geschrieben.

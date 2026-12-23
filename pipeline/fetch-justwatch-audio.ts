@@ -55,6 +55,7 @@ import { handNachTitel, ladeHandzuordnung, type HandZuordnung } from './lib/jw-h
 import { abrufAlterTage } from './lib/jw-vertrauen.ts'
 import { limitNachBudget, WOCHEN_BUDGET_MINUTEN } from './lib/jw-takt.ts'
 import { ladeFrische } from './lib/jw-frische.ts'
+import { faelligeTitel } from './lib/faellige-termine.ts'
 import { ANBIETERLISTEN, listenVorrangAbrufen, seiteVonJustWatch } from './lib/jw-anbieterliste.ts'
 import { bekannteTmdbKennungen, geschwisterKennungen, namensSchlange, suchNamen, waehleKnoten } from './lib/jw-namenssuche.ts'
 
@@ -183,6 +184,11 @@ async function sucheOderNachfrage(t: Title, erwartet: number, vorher: Befund | u
     ergebnis = { ...ergebnis, treffer: await nachfrageUeberPfad(vorher.jwPfad, erwartet, w.abruf, ENDPUNKT, UA) }
   }
   return ergebnis.treffer && jahrFremd(t, ergebnis.treffer) ? { naeherung: ergebnis.naeherung, jahrAbgewiesen: ergebnis.treffer.content.originalReleaseYear as number } : ergebnis
+}
+
+/** Titel mit fälligem „≈“- oder „offen“-Termin aus den veröffentlichten Terminen. */
+function faelligeAusTermine(): Set<number> {
+  return faelligeTitel(readJson('public/data/events.json', []), todayIso())
 }
 
 /** Titel mit frischem Kino- oder Disc-Termin aus den veröffentlichten Terminen (`jw-frische.ts`). */
@@ -429,7 +435,9 @@ export async function main(args: string[] = process.argv.slice(2), welt: Welt = 
   const listen = await listenVorrangAbrufen(ANBIETERLISTEN, seiteVonJustWatch(ENDPUNKT, UA, welt.abruf), welt.pause, titles, bestand, tmdbVon, todayIso())
   log(`JustWatch: ${listen.vorrang.size} Titel aus Anbieter-Listen vorgezogen (${listen.abrufe} Listenabrufe).`)
   const hand = handNachTitel(ladeHandzuordnung())
-  const offen = warteschlange({ titles, bestand, tmdb, grenze, heute: todayIso(), frisch: frischeAusTermine(), listenVorrang: listen.vorrang, cartoonIds: new Set(cartoons.map((t) => t.id)), hand })
+  const faellig = faelligeAusTermine()
+  log(`JustWatch: ${faellig.size} Titel mit fälligem Termin vorgezogen.`)
+  const offen = warteschlange({ titles, bestand, tmdb, grenze, heute: todayIso(), frisch: frischeAusTermine(), faellig, listenVorrang: listen.vorrang, cartoonIds: new Set(cartoons.map((t) => t.id)), hand })
   /* `--limit auto`: alle fälligen Titel, soweit das Zeitbudget (`--budget` Minuten) reicht; der Takt wächst so mit dem Bestand (`lib/jw-takt.ts`). */
   const budgetMinuten = zahl('--budget', WOCHEN_BUDGET_MINUTEN)
   const limit = limitAuto ? limitNachBudget(offen.length, budgetMinuten) : limitFest

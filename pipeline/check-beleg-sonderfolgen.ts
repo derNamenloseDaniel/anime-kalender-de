@@ -70,8 +70,21 @@ pruefe('Schlüssel gleich trotz sonderfolgen und checkedAt', belegSchluessel(a[0
   „laut Adresse Staffel 2“ in der Notiz nicht, die Meldungen vom 31.10. (25035–25059) tragen ihn. Die Notiz allein machte den
   Beleg zu einem neuen, der ohne `sonderfolgen` „bis Folge 25 bei 24“ zählte; die 2552-Fälle oben hatten keine Notiz.
 */
-const liste = yaml.load(readFileSync(new URL('../data/dub-confirmed.yaml', import.meta.url), 'utf8')) as Record<string, unknown>[]
-const echt = liste.find((x) => x.anilistId === 1889 && String(x.url).endsWith('/B09KX2VLPR'))!
+/* Der Wortlaut vom 13.10. als Fixture: Der echte Beleg wird bei jeder neuen Meldung ersetzt (23.12.2026). */
+const echt: Record<string, unknown> = {
+  anilistId: 1889,
+  platform: 'primevideo',
+  url: 'https://www.amazon.de/gp/video/detail/B09KX2VLPR',
+  dub: true,
+  dubRanges: [
+    { from: 1, to: 24, dub: true },
+    { from: 25, to: 25, dub: false, checked: [25] },
+  ],
+  sonderfolgen: [25],
+  kanalMessung: 'ja',
+  checkedAt: '2026-10-13',
+  note: 'Folgen 1–24 mit deutschem Ton, Folge 25 ohne deutschen Ton — Tonspuren: 日本語 — Amazon-Seite B09KX2VLPR: alle 25 Folgen geprüft, Abos: aniversede, zugang=abo_und_kauf, gti=amzn1.dv.gti.20887904-6ae6-4e37-a0cd-8dad8368d910 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg',
+}
 const HINWEIS = ', laut Adresse Staffel 2'
 const mitHinweis = (note: string) => note.replace(', zugang=abo_und_kauf', `${HINWEIS}, zugang=abo_und_kauf`)
 const meldung = (aenderung: Record<string, unknown>): string[] => {
@@ -86,6 +99,17 @@ pruefe('echter Beleg: die Meldung mit Adresshinweis hängt ihn nicht erneut an',
 pruefe('anderer Staffelnummer-Hinweis: ebenso kein neuer Beleg', neueBelegBloecke(altText, meldung({ note: String(echt.note).replace(', zugang=abo_und_kauf', ', laut Adresse Staffel 3, zugang=abo_und_kauf') })).neu.length === 0)
 pruefe('andere Tonspuren in der Notiz bleiben ein neuer Beleg', neueBelegBloecke(altText, meldung({ note: mitHinweis(String(echt.note)).replace('Tonspuren: 日本語', 'Tonspuren: Deutsch, 日本語') })).neu.length === 1)
 pruefe('andere Adresse mit Adresshinweis bleibt ein neuer Beleg', neueBelegBloecke(altText, meldung({ url: 'https://www.amazon.de/gp/video/detail/B0CBKJKYM4' })).neu.length === 1)
+
+/* Am Bestand: Jeder Beleg mit `sonderfolgen`, erneut gemeldet ohne das Feld, wird nicht angehängt; an anderer Adresse schon. */
+const bestand = (yaml.load(readFileSync(new URL('../data/dub-confirmed.yaml', import.meta.url), 'utf8')) as Record<string, unknown>[]).filter((b) => b.sonderfolgen)
+if (!bestand.length) console.log('⚠ WARNUNG check-beleg-sonderfolgen: kein Handbeleg mit `sonderfolgen`, nur die Kunstfälle haben geprüft')
+const angehaengt = (b: Record<string, unknown>, aenderung: Record<string, unknown>): number => {
+  const gemeldet: Record<string, unknown> = { ...b, checkedAt: '2999-01-01', ...aenderung }
+  delete gemeldet.sonderfolgen
+  return neueBelegBloecke(yaml.dump([b]), yaml.dump([gemeldet]).trimEnd().split('\n')).neu.length
+}
+const doppelt = bestand.filter((b) => angehaengt(b, {}) !== 0 || angehaengt(b, { url: 'https://example.invalid/andere' }) !== 1)
+pruefe(`Bestand: Wiederholmeldung hängt keinen Beleg mit Sonderfolge erneut an (${bestand.length} geprüft)`, doppelt.length === 0, doppelt.map((b) => b.anilistId))
 
 /* Handfelder staffeln, nichtImBestand, zweiteQuelle (09.11.2026): Wiederholmeldung ohne das Feld hängt nichts an. */
 const handFelder: Record<string, string[]> = {

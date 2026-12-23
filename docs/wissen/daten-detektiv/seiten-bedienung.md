@@ -1,0 +1,11 @@
+## Seiten-Bedienung (23.12.2026, Issue 7883)
+
+`npx vite build && node tools/seiten-bedienung.mjs [--nur <Ansicht>] [--json <datei>]` — bedient die gebaute Seite (320/390/820/1280, hell/dunkel) ohne Server über `page.route` und gibt nur Verstöße aus; rund 4 min, Budget 285 s. Teile: `tools/seiten-bedienung/`, Kulisse: `tools/seiten-bedienung.test.mjs`.
+
+Fallen beim Bauen, jede hat Fehlalarme erzeugt:
+
+- Einfahrende Panels erst nach zwei Bildern als Animation sichtbar: ohne Warten meldet der Überstand das ganze Panel.
+- Die Seite schreibt die Ansicht teils in den Pfad (`/datenbank/`), Zurück also nach Pfad und Raute vergleichen.
+- 1×1-Knöpfe „Details zu …“ sind Absicht (die Karte ist das Ziel).
+- Ein Element zählt je Breite einmal, sonst reicht die Zeit nicht (Kopfleiste in jeder Ansicht).
+- Chromium ohne Proxy und Namensauflösung: Rahmen fremder Seiten (Trailer) verlassen den Rechner sonst an `page.route` vorbei.

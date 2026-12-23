@@ -35518,6 +35518,7 @@
   kanalMessung: ja
   checkedAt: '2026-10-16'
   note: "Tonspuren: Deutsch, 日本語 — Amazon-Seite B0FD7YTKWK: alle 11 Folgen geprüft, Abos: FVOD, aniversede, crunchyrollde, rtlde, zugang=abo, gti=amzn1.dv.gti.7e7bb8bd-931b-487d-8091-7b4bd5ddc503 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+  zweiteQuelle: "Anime2You (Artikel 10.10.2026, gelesen 23.12.2026): Swordsmith Village Arc bei Prime Video mit „Sprache: Deutsch, Japanisch (UT)“ — https://www.anime2you.de/news/1059642/prime-video-weitere-demon-slayer-staffeln/ ; JustWatch (data/justwatch-audio.json, 22.12.2026): Staffel 4 im Aniverse Amazon Channel mit Ton de; eigene Netflix-Messung 29.09.2026: deutsche Fassung vorhanden"
 - anilistId: 166240
   title: "Demon Slayer: Kimetsu no Yaiba - Hashira Training Arc"
   platform: primevideo
@@ -35541,6 +35542,7 @@
   kanalMessung: ja
   checkedAt: '2026-10-16'
   note: "Tonspuren: Deutsch, 日本語 — Amazon-Seite B0DVL9GK6H: alle 8 Folgen geprüft, Abos: FVOD, aniversede, crunchyrollde, rtlde, zugang=abo, gti=amzn1.dv.gti.69e13e76-8280-45e8-832b-f7f5712181fc — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+  zweiteQuelle: "Anime2You (Artikel 10.10.2026, gelesen 23.12.2026): Hashira Training Arc bei Prime Video mit „Sprache: Deutsch, Japanisch (UT)“ — https://www.anime2you.de/news/1059642/prime-video-weitere-demon-slayer-staffeln/ ; eigene Netflix-Messung 29.09.2026: deutsche Fassung vorhanden"
 - anilistId: 185613
   title: "Der Herr der Ringe: Die Schlacht der Rohirrim"
   platform: primevideo
@@ -43397,7 +43399,6 @@
   kanalMessung: nein
   checkedAt: '2026-12-21'
   note: "Tonspuren: 日本語 — Amazon-Seite B0F5HDQBTM: alle 17 Folgen geprüft, Abos: aniversede, FVOD, zugang=abo_und_kauf, gti=amzn1.dv.gti.1986ab7e-ec69-4665-ae39-09b83d40887b — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
-
 # --- Aus dem Browser gemeldet, abgeholt am 2026-12-22 ---
 
 - anilistId: 177474
@@ -43408,7 +43409,6 @@
   kanalMessung: ja
   checkedAt: '2026-12-21'
   note: "Tonspuren: Deutsch, 日本語, 日本語 Dialogue Boost: Medium, 日本語 Dialogue Boost: High — Amazon-Seite B0CWCQRMBX: alle 24 Folgen geprüft, Abos: aniversede, animedigitalde, crunchyrollde, FVOD, zugang=abo_und_kauf, gti=amzn1.dv.gti.7064cf21-bfbb-4389-95ad-085b3a2f71e7 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
-
 - anilistId: 204650
   title: "Tougen Anki: Nikko Kegon Falls Arc"
   platform: primevideo
@@ -43417,7 +43417,6 @@
   kanalMessung: ja
   checkedAt: '2026-12-21'
   note: "Tonspuren: Deutsch, 日本語, 日本語 Dialogue Boost: Medium, 日本語 Dialogue Boost: High — Amazon-Seite B0CWCQRMBX: alle 24 Folgen geprüft, Abos: aniversede, animedigitalde, crunchyrollde, FVOD, zugang=abo_und_kauf, gti=amzn1.dv.gti.7064cf21-bfbb-4389-95ad-085b3a2f71e7 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
-
 - anilistId: 177474
   title: "Tougen Anki"
   platform: primevideo
@@ -43426,7 +43425,6 @@
   kanalMessung: ja
   checkedAt: '2026-12-21'
   note: "Tonspuren: Deutsch, 日本語, 日本語 Dialogue Boost: Medium, 日本語 Dialogue Boost: High — Amazon-Seite B0FCM73RXD: alle 24 Folgen geprüft, Abos: aniversede, animedigitalde, crunchyrollde, FVOD, zugang=abo_und_kauf, gti=amzn1.dv.gti.7064cf21-bfbb-4389-95ad-085b3a2f71e7 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
-
 - anilistId: 204650
   title: "Tougen Anki: Nikko Kegon Falls Arc"
   platform: primevideo
@@ -43435,3 +43433,32 @@
   kanalMessung: ja
   checkedAt: '2026-12-21'
   note: "Tonspuren: Deutsch, 日本語, 日本語 Dialogue Boost: Medium, 日本語 Dialogue Boost: High — Amazon-Seite B0FCM73RXD: alle 24 Folgen geprüft, Abos: aniversede, animedigitalde, crunchyrollde, FVOD, zugang=abo_und_kauf, gti=amzn1.dv.gti.7064cf21-bfbb-4389-95ad-085b3a2f71e7 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+# --- Aus dem Browser gemeldet, abgeholt am 2026-12-23 ---
+
+- anilistId: 6746
+  title: "Durarara!!"
+  platform: adn
+  url: https://animationdigitalnetwork.com/de/video/1327-durarara
+  dub: true
+  checkedAt: '2026-12-23'
+  note: "Folgen 1–24 mit deutschem Ton — Tonspuren: ja, de"
+- anilistId: 6746
+  title: "Durarara!!"
+  platform: adn
+  url: https://animationdigitalnetwork.com/de/video/1327-durarara
+  dub: true
+  dubRanges:
+    - from: 12
+      to: 12
+      dub: true
+      checked: [12]
+  checkedAt: '2026-12-23'
+  note: "Folge 12 mit deutschem Ton — Tonspuren: ja, de"
+- anilistId: 20677
+  title: "DRAMAtical Murder"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/0UB4SA78D8SYA59JN6RTWUCQ40
+  dub: false
+  checkedAt: '2026-12-23'
+  zweiteQuelle: "Meldung vom 23.12.2026 beim Ansehen: keine deutsche Tonspur"
+  note: "Tonspuren: 日本語 — Amazon-Seite 0UB4SA78D8SYA59JN6RTWUCQ40: alle 12 Folgen geprüft (ohne Abo gelesen), Abos: aniversede, crunchyrollde, zugang=abo, gti=amzn1.dv.gti.fff5a93d-9b0c-4d3f-9d20-f5f3eda5fd30 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe allein ist hier kein Beleg; Anime2You (21.12.) und JustWatch nennen Deutsch"

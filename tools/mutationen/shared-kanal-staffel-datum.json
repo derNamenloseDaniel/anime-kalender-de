@@ -105,13 +105,13 @@
     ]
   },
   {
-    "name": "shared/kanal-anbieter.ts:19 Kleinschreibung entfällt",
+    "name": "shared/kanal-anbieter.ts:27 Kleinschreibung entfällt",
     "aenderungen": [
       {
         "datei": "shared/kanal-anbieter.ts",
         "suche": "(kanal ?? '').toLowerCase()",
         "ersetze": "(kanal ?? '')",
-        "zeile": 19
+        "zeile": 27
       }
     ],
     "tests": [

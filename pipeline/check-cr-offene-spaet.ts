@@ -107,11 +107,122 @@ try {
   erwarte('mehrdeutig gemeldet (Titel)', ergebnis.mehrdeutig.map((m) => m.titleId).sort((a, b) => a - b), [5680, 7791, 960001, 960002, 960003, 960004, 960009])
   erwarte('ein Nein wird gezählt, nicht angewandt', ergebnis.neinOffen, 1)
 
+  /* Eine Seite, zwei Schreibweisen: mit und ohne `/de/`, mit und ohne `www.` (Serien- und Kurzadresse). Die Titel teilen sich die Adresse. */
+  const PP = 'https://www.crunchyroll.com/series/GEXH3W414/princess-principal'
+  const PP_DE = 'https://www.crunchyroll.com/de/series/GEXH3W414/princess-principal'
+  const HQ = 'https://www.crunchyroll.com/haikyu'
+  const HQ_DE = 'http://crunchyroll.com/de/haikyu'
+  const TG = 'https://www.crunchyroll.com/de/series/G000000AA/tokyo-ghoul'
+  const TG_OHNE = 'https://www.crunchyroll.com/series/G000000AA/tokyo-ghoul'
+  const befund = (titelName: string) => ({ herkunft: 'katalog', dub: true, titel: titelName, geprueftAm: '2026-12-14' })
+  const zweiSchreibweisen = [
+    titel(960020, 'Princess Principal', [weg(PP)]),
+    titel(960021, 'Princess Principal Season 2', [weg(PP_DE)]),
+    titel(960022, 'Haikyu!!', [weg(HQ)]),
+    titel(960023, 'Haikyu!! To the Top', [weg(HQ_DE)]),
+    /* Ein Titel mit beiden Schreibweisen teilt mit niemandem. */
+    titel(960024, 'Tokyo Ghoul', [weg(TG), weg(TG_OHNE)]),
+  ]
+  const je = befundAnSpaetenWegen(zweiSchreibweisen, { [PP]: befund('Season 2'), [PP_DE]: befund('Season 2'), [HQ]: befund('Der erste Kampf'), [HQ_DE]: befund('Der erste Kampf'), [TG]: befund('Folge'), [TG_OHNE]: befund('Folge') })
+  const urteile = (id: number) => zweiSchreibweisen.find((t) => t.id === id)!.streams.map((s) => s.dub)
+  erwarte('/de/ und ohne: der Staffelname entscheidet, nur Season 2 bekommt das Ja', [urteile(960020), urteile(960021)], [[undefined], [true]])
+  erwarte('/de/ und ohne, Kurzadresse: passt auf keinen eindeutig, kein Urteil', [urteile(960022), urteile(960023)], [[undefined], [undefined]])
+  erwarte('ein Titel mit beiden Schreibweisen: beide Wege bekommen das Ja', urteile(960024), [true, true])
+  erwarte('mehrdeutig gemeldet über die Schreibweisen hinweg', je.mehrdeutig.map((m) => m.titleId), [960022, 960023])
+
+  /* Befund nur unter anderer Schreibweise: er zählt, wenn er nachweislich diesem Titel gehört. */
+  const MIT_DE = (kennung: string) => `https://www.crunchyroll.com/de/watch/${kennung}`
+  const OHNE = (kennung: string) => CR(kennung)
+  const video = (name: string, mehr: object = {}) => ({ herkunft: 'video', dub: true, titel: name, geprueftAm: '2026-12-14', ...mehr })
+  const zwilling = [
+    titel(960030, 'DanMachi: Arrow of the Orion', [weg(MIT_DE('FILM1'), JW)]),
+    titel(960031, 'Deutscher Name', [weg('http://crunchyroll.com/de/watch/FILM2')], { titleEn: 'given The Movie: To the Sea' }),
+    titel(960032, 'Karakai Jozu no Takagi-san: Staffel 2', [weg(MIT_DE('FOLGE'))]),
+    titel(960033, 'Aoashi', [weg(MIT_DE('STAFFEL'))], { titleEn: 'Aoashi Season 2' }),
+    titel(960034, 'Geteilter Film', [weg(MIT_DE('GETEILT'))]),
+    titel(960035, 'Geteilter Film: Recap', [weg(MIT_DE('GETEILT'))]),
+    titel(960036, 'Juenger ist Nein', [weg(MIT_DE('ALT'))]),
+    titel(960037, 'Juenger ist Ja', [weg(MIT_DE('NEU'))]),
+    titel(960038, 'Genauer Befund offen', [weg(MIT_DE('GENAU'))]),
+    titel(960039, 'Ohne Befundname', [weg(MIT_DE('NAMENLOS'))]),
+  ]
+  const zw = befundAnSpaetenWegen(zwilling, {
+    [OHNE('FILM1')]: video('DanMachi: Arrow of the Orion'),
+    [OHNE('FILM2')]: video('given The Movie: To the Sea'),
+    [OHNE('FOLGE')]: video('Ratzefummel / Klassendienst'),
+    [OHNE('STAFFEL')]: video('Season 2'),
+    [OHNE('GETEILT')]: video('Geteilter Film'),
+    [OHNE('ALT')]: video('Juenger ist Nein'),
+    'https://crunchyroll.com/watch/ALT': video('Juenger ist Nein', { dub: false, geprueftAm: '2026-12-20' }),
+    [OHNE('NEU')]: video('Juenger ist Ja', { dub: false }),
+    'https://crunchyroll.com/watch/NEU': video('Juenger ist Ja', { geprueftAm: '2026-12-21' }),
+    'http://crunchyroll.com/de/watch/NEU': { herkunft: 'offen', geprueftAm: '2026-12-22' },
+    [MIT_DE('GENAU')]: { herkunft: 'offen', geprueftAm: '2026-12-22' },
+    [OHNE('GENAU')]: video('Genauer Befund offen'),
+    [OHNE('NAMENLOS')]: { herkunft: 'video', dub: true, geprueftAm: '2026-12-14' },
+  })
+  /* Fremdes Werk: der Name des Befunds oder der Block der Folge gehört einem anderen Titel. */
+  const fremdTitel = [
+    titel(960060, 'Jagd Staffel 2', [weg(MIT_DE('FREMDNAME'))]),
+    titel(960061, 'Lupin Jagd Staffel 2', [weg(MIT_DE('NEBEN'))]),
+    titel(960062, 'Steins Film', [weg(MIT_DE('FREMDBLOCK'))]),
+    titel(960063, 'Grancrest', [weg(MIT_DE('NEBEN2'))]),
+    titel(960064, 'Eigener Film', [weg(MIT_DE('EIGENBLOCK'))]),
+  ]
+  const fremd = befundAnSpaetenWegen(
+    fremdTitel,
+    { [OHNE('FREMDNAME')]: video('Lupin Jagd Staffel 2'), [OHNE('FREMDBLOCK')]: video('Steins Film'), [OHNE('EIGENBLOCK')]: video('Eigener Film') },
+    () => [{ staffeln: [{ name: 'Grancrest', deutscheFolgen: [{ guid: 'FREMDBLOCK' }] }, { name: 'Eigener Film', deutscheFolgen: [{ guid: 'EIGENBLOCK' }] }] }],
+  )
+  erwarte('andere Schreibweise: fremder Befundname und fremder Block bleiben ohne Urteil, der eigene Block nicht', fremdTitel.map((t) => t.streams[0]!.dub), [undefined, undefined, undefined, undefined, true])
+  erwarte('fremdes Werk, gemeldet', fremd.ungeprueft.map((m) => m.titleId), [960060, 960062])
+
+  const zwDub = (id: number) => zwilling.find((t) => t.id === id)!.streams[0]!.dub
+  erwarte('andere Schreibweise, Name des Werks: das Ja kommt an', [960030, 960031, 960037].map(zwDub), [true, true, true])
+  erwarte('andere Schreibweise: Folgenname, nur Staffelnummer, ohne Name, genauer Befund offen: kein Urteil', [960032, 960033, 960039, 960038].map(zwDub), [undefined, undefined, undefined, undefined])
+  erwarte('andere Schreibweise, geteilte Seite: kein Urteil, auch bei passendem Namen', [960034, 960035].map(zwDub), [undefined, undefined])
+  erwarte('andere Schreibweise: das jüngere Nein gilt', [zwDub(960036), zw.neinOffen], [undefined, 1])
+  erwarte('nicht belegt, gemeldet', (zw.ungeprueft ?? []).map((m) => m.titleId), [960032, 960033, 960034, 960035, 960039])
+  erwarte('nicht belegt, gemeldet mit Adresse des Wegs', zw.ungeprueft[0]?.url, MIT_DE('FOLGE'))
+
+  /* Gleicher Prüftag unter zwei Schreibweisen: das Nein gilt, in jeder Reihenfolge; ohne Prüftag zählt ein Befund auch. */
+  const gleichtag = [titel(960040, 'Nein zuerst', [weg(MIT_DE('TAG1'))]), titel(960041, 'Ja zuerst', [weg(MIT_DE('TAG2'))]), titel(960042, 'Ohne Prueftag', [weg(MIT_DE('TAG3'))])]
+  befundAnSpaetenWegen(gleichtag, {
+    [OHNE('TAG1')]: video('Nein zuerst', { dub: false }),
+    'https://crunchyroll.com/watch/TAG1': video('Nein zuerst'),
+    [OHNE('TAG2')]: video('Ja zuerst'),
+    'https://crunchyroll.com/watch/TAG2': video('Ja zuerst', { dub: false }),
+    [OHNE('TAG3')]: { herkunft: 'video', dub: true, titel: 'Ohne Prueftag' },
+  })
+  erwarte('gleicher Prüftag: das Nein gilt; ein Befund ohne Prüftag zählt', gleichtag.map((t) => t.streams[0]!.dub), [undefined, undefined, true])
+
   /* Der Bau liest die Datei selbst: gleiche Fälle, frische Titel, Befund aus der Kulisse. */
   writeFileSync(join(kulisse, 'data', 'crunchyroll-offene.json'), JSON.stringify(offene))
   const { uebernehmeSpaeteBefunde } = await import('./bau/offene-befunde-spaet.ts')
   const frisch = [titel(9617, 'K-On! The Movie', [weg(CR('GG1U2EX49'), JW)]), titel(107068, 'Takagi', [weg(CR('GEVUZE9V9'))])]
   erwarte('Bau liest data/crunchyroll-offene.json und belegt beide Wege', [uebernehmeSpaeteBefunde(frisch), frisch.map((t) => t.streams[0]!.dub)], [2, [true, true]])
+
+  /* Das Bau-Protokoll nennt die Titel, deren Ja nur unter anderer Schreibweise steht und nicht belegt ist. */
+  const zeilen: string[] = []
+  const vorher = console.log
+  console.log = (...teile: unknown[]) => void zeilen.push(teile.join(' '))
+  try {
+    uebernehmeSpaeteBefunde([titel(960050, 'Fremd eins', [weg('https://www.crunchyroll.com/de/watch/GEVUZE9V9')]), titel(960051, 'Fremd zwei', [weg('https://www.crunchyroll.com/de/watch/G7PU41GQN')])])
+  } finally {
+    console.log = vorher
+  }
+  erwarte('Protokoll nennt Zahl und Titel ohne Zugehörigkeit', zeilen.filter((z) => z.includes('nicht belegt')).map((z) => /(\d+) spät.*\((.*)\)$/.exec(z)?.slice(1)), [['2', '960050, 960051']])
+
+  /* Der Bau liest die Blöcke aus data/crunchyroll-dub.json: eine Folge im Block eines anderen Titels bleibt ohne Urteil. */
+  writeFileSync(join(kulisse, 'data', 'crunchyroll-offene.json'), JSON.stringify({ [CR('BLOCK1')]: { herkunft: 'video', dub: true, titel: 'Steins Film', geprueftAm: '2026-12-14' } }))
+  writeFileSync(join(kulisse, 'data', 'crunchyroll-dub.json'), JSON.stringify({ serien: [{ staffeln: [{ name: 'Grancrest', deutscheFolgen: [{ guid: 'BLOCK1' }] }] }] }))
+  const geblockt = [titel(960070, 'Steins Film', [weg('https://www.crunchyroll.com/de/watch/BLOCK1')]), titel(960071, 'Grancrest', [])]
+  erwarte('Bau liest data/crunchyroll-dub.json: fremder Block, kein Urteil', [uebernehmeSpaeteBefunde(geblockt), geblockt[0]!.streams[0]!.dub], [0, undefined])
+
+  /* Ohne die Datei gibt es keine Blöcke; der Bau läuft weiter. */
+  rmSync(join(kulisse, 'data', 'crunchyroll-dub.json'))
+  const ohneBloecke = [titel(960072, 'Steins Film', [weg('https://www.crunchyroll.com/de/watch/BLOCK1')])]
+  erwarte('ohne data/crunchyroll-dub.json: Name des Werks genügt', [uebernehmeSpaeteBefunde(ohneBloecke), ohneBloecke[0]!.streams[0]!.dub], [1, true])
 
   /* Verdrahtung: unbedingt, mit allen Titeln, nach dem späten Urteil und vor dem Kanal-Erbe. */
   const aufrufe = unbedingteAufrufe(readFileSync(new URL('./bau/13-schreiben.ts', import.meta.url), 'utf8'), 'schreibeDatensatz')

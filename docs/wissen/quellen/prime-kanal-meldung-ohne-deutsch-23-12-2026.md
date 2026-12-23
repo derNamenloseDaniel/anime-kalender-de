@@ -4,8 +4,8 @@ Anlass: DRAMAtical Murder (20677) stand ab 21.12. als deutsch bei Prime (Anivers
 
 **Drei Lücken:**
 
-- **Bestätigung:** JustWatch hätte „≈“ entfernt. Bei Prime zählt nur die Messung genau der Seite seit dem Starttag (`pipeline/lib/faellig-bestaetigung.ts`, PR 7915).
-- **Prüfliste:** Sie nahm nur Titel mit Prime-Weg; ein Titel mit bloßem Termin fehlte (`tools/prime-faellig.mjs`, PR 7918).
+- **Bestätigung:** JustWatch hätte „≈“ entfernt. Bei Prime zählt nur die Messung genau der Seite seit dem Starttag (PR 7918).
+- **Prüfliste:** Sie nahm nur Titel mit Prime-Weg; ein Titel mit bloßem Termin fehlte (PR 7918).
 - **Meldung ohne Wirkung:** „Kein Deutsch“ an einem Kanal-Titel schreibt `kanalMessung: nein`, kein Urteil. Der Termin blieb deutsch. Jetzt (`pipeline/bau/kanal-nein-nach-start.ts`): Aniverse-Termin widerlegt, bei Crunchyroll und ADN „Synchro offen“.
 
 **Warum Aniverse anders:** Die Seite nennt Deutsch auch ohne Abo. Handbelege vom 23.12. mit Aniverse unter „Abos“ und ohne weiteren Kanal: 290 Seiten mit Deutsch, 8 ohne, davon 1 im Widerspruch zu JustWatch (Higurashi Kai, mit zweiter Quelle). Crunchyroll-Seiten ohne Deutsch: 37 von 211.

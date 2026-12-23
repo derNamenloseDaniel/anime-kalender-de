@@ -1,8 +1,9 @@
 import { log } from '../lib/util.ts'
 import { PLATFORMS, type Release } from '../../shared/types.ts'
 import { adressKern, type DubCheck } from '../lib/dub-confirmed.ts'
+import { handbelegteJaWege } from '../lib/handbeleg-weg.ts'
 
-type Beleg = Pick<DubCheck, 'anilistId' | 'platform' | 'url' | 'dub' | 'kanalMessung' | 'checkedAt' | 'note'>
+type Beleg = Pick<DubCheck, 'anilistId' | 'platform' | 'url' | 'dub' | 'available' | 'kanalMessung' | 'checkedAt' | 'note'>
 
 /** Amazons Kennung je Kanal, wie sie in der Notiz einer Meldung unter „Abos:“ steht. */
 const ABO_KENNUNG: Record<string, string> = {
@@ -13,7 +14,7 @@ const ABO_KENNUNG: Record<string, string> = {
 /** Kanäle, deren Prime-Seite den deutschen Ton auch ohne Abo nennt; ein „kein Deutsch“ ist dort ein Beleg. */
 const SEITE_ZEIGT_DEUTSCH = new Set(['Aniverse'])
 
-const sagtJa = (b: Beleg): boolean => b.kanalMessung !== 'nein' && (b.dub === true || b.kanalMessung === 'ja')
+const sagtJa = (b: Beleg): boolean => b.kanalMessung !== 'nein' && (handbelegteJaWege([b]).size > 0 || b.kanalMessung === 'ja')
 
 /**
  * Die jüngste Meldung „kein Deutsch“ ab dem Tag `ab` von einer Seite dieses Kanals. Keine, wenn irgendeine Prime-Seite des Titels Deutsch zeigt:

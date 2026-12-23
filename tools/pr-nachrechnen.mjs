@@ -232,7 +232,10 @@ export const nachziehenMain = (argv, ausfuehrer, melde, warte, zugAktiv = leseZu
   mitArgumenten(argv, melde, (nummer, trocken) => nachziehen(nummer, ausfuehrer, melde, warte, trocken, zugAktiv))
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
-  // Erst hier geladen: der Datenlauf importiert aus dieser Datei nur `istDatenpfad` (logik-beleg, neuversuch-art), das Tor mit seinen zwölf Modulen braucht er nie
+  // Erst hier geladen: der Datenlauf importiert aus dieser Datei nur `istDatenpfad` (logik-beleg, neuversuch-art), das Tor mit seinen Modulen braucht er nie
   const { zugTestsTor } = await import(new URL('./zug-tests.mjs', import.meta.url).href)
-  process.exit(main(process.argv.slice(2), gh, (t) => console.log(t), undefined, undefined, zugTestsTor({ gh })))
+  // Unter Windows (Handweg auf Daniels Rechner) gibt es die Kapsel nicht, dort läuft PR-Code unter dem eigenen Benutzer. Hinnehmbar, weil der Aufruf nichts Neues erlaubt:
+  // Bis hierher kommen nur PRs aus diesem Repo mit grüner Kette und Prüfer-ok (sonst Exit 5), und gleich nach dem Merge holt `git pull` denselben Code in den Hauptordner,
+  // dessen Werkzeuge derselbe Benutzer fährt. Überall sonst gilt die Kapsel, ohne sie läuft nichts.
+  process.exit(main(process.argv.slice(2), gh, (t) => console.log(t), undefined, undefined, zugTestsTor({ gh, getrennt: process.platform !== 'win32' })))
 }

@@ -68,6 +68,11 @@ try {
   assert.throws(() => buehne.lese(sha), /^Error: git ls-tree: .*ENOENT/, 'git fehlt')
   process.env.PATH = pfad
 
+  const luecke = commit(eins, { 'shared/luecke.ts': 'nur hier\n' })
+  const blob = git(['rev-parse', `${luecke}:shared/luecke.ts`]).trim()
+  rmSync(join(quelle, '.git', 'objects', blob.slice(0, 2), blob.slice(2)), { force: true })
+  assert.throws(() => buehne.stelle(luecke), /^Error: (Stand unvollständig ausgecheckt|git checkout Exit)/, 'ein fehlender Inhalt fällt auf')
+
   // Pakete: gleiche Fassung verlinkt, andere installiert; der Wechsel löst den Verweis, ohne seinen Inhalt zu löschen
   buehne.stelle(eins)
   assert.equal(existsSync(join(ordner, 'node_modules', 'echt')), true, 'gleiche Fassung: verlinkt')

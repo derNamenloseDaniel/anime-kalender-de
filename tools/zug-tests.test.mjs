@@ -102,12 +102,12 @@ function aufbau(zug, kopf, { flach = false, fahre = fahreImKind, jetzt = SPAET, 
   mkdirSync(ordner)
   const buehne = neueBuehne({ git: imKlon, ordner, wurzel: paketeAus, ...(installieren ? { installieren } : {}) })
   const laeufe = []
-  const mitSpur = (baum, liste, frist) => {
-    laeufe.push({ frist, stand: sh(baum, 'rev-parse', 'HEAD'), pfade: liste.map((p) => p.pfad).sort() })
-    return fahre(baum, liste, frist, laeufe.length)
+  const mitSpur = (ort, liste, frist) => {
+    laeufe.push({ frist, stand: sh(ort.baum, 'rev-parse', 'HEAD'), pfade: liste.map((p) => p.pfad).sort() })
+    return fahre(ort, liste, frist, laeufe.length)
   }
-  const ohneBuehne = zugTestsTor({ gh, git: imKlon, fahre: mitSpur, jetzt: () => jetzt })
-  return { tor: zugTestsTor({ gh, git: imKlon, buehne, fahre: mitSpur, plaetze, jetzt: () => jetzt }), laeufe, buehne, klon, gefragt, ohneBuehne }
+  const ohneBuehne = zugTestsTor({ gh, git: imKlon, getrennt: false, fahre: mitSpur, jetzt: () => jetzt })
+  return { tor: zugTestsTor({ gh, git: imKlon, getrennt: false, buehne, fahre: mitSpur, plaetze, jetzt: () => jetzt }), laeufe, buehne, klon, gefragt, ohneBuehne }
 }
 const text = (u) => u.zeilen.join('\n')
 
@@ -180,6 +180,13 @@ for (const zahl of [5, 6]) {
   const viele = commit(quelle, basis, `viele-${zahl}`, { [LISTE]: `tools/alt.test.ts\n${neue.join('\n')}\n`, ...Object.fromEntries(neue.map((p) => [p, "import './sicht.ts'\n"])) })
   const u = aufbau(viele, pr7795, { fahre: (b, liste, f, n) => alle(liste, n < 3 ? 'rot' : 'gruen') }).tor(pr7795)
   pruefe(`${zahl} rote Prüfungen: höchstens fünf stehen im Grund und im Protokoll`, u.grund === `auf zug + PR rot, auf zug allein grün: ${neue.slice(0, 5).join(', ')}${zahl > 5 ? ' und 1 weitere' : ''}` && u.zeilen.filter((z) => z.startsWith('--- ')).length === 5, u)
+}
+
+{
+  const { tor } = aufbau(pr7788, pr7795, { fahre: (b, liste, f, n) => alle(liste, 'rot') })
+  // Beide Prüfungen gibt es auf zug (7788 brachte sie mit), dort sind sie ebenso rot
+  const u = tor(pr7795)
+  pruefe('alles rot, auch auf zug: nicht messbar statt frei', u.art === 'nachziehen' && u.grund === 'Prüfungen auf zug + PR nicht messbar (keine Prüfung lief grün: tools/rundgang.test.ts, tools/zweite.test.ts)', u)
 }
 
 // --- Frisch nachgezogen oder nicht ----------------------------------------------------------------------------------------------------------
@@ -271,10 +278,10 @@ pruefe('Altersgrenze ist 6 h', FRISCH_MS === 21_600_000)
   tor(pr7795)
   pruefe('ohne passende Pakete wird installiert, je Fassung einmal', u.art === 'rot' && aufrufe.length === 1 && aufrufe[0] === buehne.ordner, aufrufe)
   const vorgabe = aufbau(pr7788, pr7795).ohneBuehne(pr7795)
-  pruefe('ohne eingespeiste Bühne: eigene im Temp-Ordner, die Pakete dieses Repos passen nicht, also npm ci (leere Liste, danach fehlt tsx)', vorgabe.art === 'nachziehen' && /nicht messbar \(Testlauf Exit 1: node:internal/.test(vorgabe.grund), vorgabe)
+  pruefe('ohne eingespeiste Bühne: eigene im Temp-Ordner, die Pakete dieses Repos passen nicht, also npm ci (leere Liste, danach fehlt tsx)', vorgabe.art === 'nachziehen' && /nicht messbar \(Testlauf Exit 1: Error: tsx fehlt in den Paketen\)$/.test(vorgabe.grund), vorgabe)
   let wurf = ''
-  try { fahreImKind(join(wurzel, 'gibt-es-nicht'), [{ pfad: 'a.ts', tsx: true, dauer: 1 }], 1000) } catch (e) { wurf = e.message }
-  pruefe('gescheiterter Kindprozess wirft mit Exit', /^Testlauf Exit 1: ./.test(wurf), wurf)
+  try { fahreImKind({ art: 'direkt', baum: join(wurzel, 'gibt-es-nicht') }, [{ pfad: 'a.ts', tsx: true, dauer: 1 }], 1000) } catch (e) { wurf = e.message }
+  pruefe('gescheiterter Kindprozess wirft mit Exit', wurf === 'Testlauf Exit 1: Error: tsx fehlt in den Paketen', wurf)
   const s = aufbau(pr7788, pr7795, { installieren: () => ({ status: 1, stderr: 'E404 paket\nmehr' }), paketeAus: join(wurzel, 'gibt-es-nicht') }).tor(pr7795)
   pruefe('Installation scheitert: nachziehen mit Grund', s.art === 'nachziehen' && s.grund.endsWith('(npm ci Exit 1: E404 paket)'), s)
 }

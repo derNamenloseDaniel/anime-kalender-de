@@ -16,7 +16,10 @@ const AUTOR = { GIT_AUTHOR_NAME: 'zug-tests', GIT_AUTHOR_EMAIL: 'zug-tests@local
 const LISTEN = new Set(['.gitattributes', 'package.json', 'tools/check-logic-liste.txt', 'tools/pruefung-ort.json', 'tools/pruef-dauern.json'])
 const GEHEIM = /TOKEN|SECRET|PASSW|API_KEY|^(?:ACTIONS|EREIGNIS|GH|GITHUB|GIT_CONFIG_(?:COUNT|KEY|VALUE)|INPUT|MERGER|RUNNER)(?:_|$)|^CI$/i
 
-/** Umgebung für Code aus dem PR: ohne Token und ohne alles, was eine Prüfung glauben ließe, sie liefe in einem Workflow. */
+/**
+ * Umgebung ohne Token und ohne alles, was eine Prüfung glauben ließe, sie liefe in einem Workflow. Das allein trennt nicht: derselbe Benutzer liest die Umgebung des
+ * Elternprozesses in /proc. Wo ein Token im Spiel ist, läuft PR-Code darum in der Kapsel (`zug-tests-kapsel.mjs`).
+ */
 export const testUmgebung = (env = process.env) => Object.fromEntries(Object.entries(ohneGeheimnisse(ohneBauVariablen(env))).filter(([name]) => !GEHEIM.test(name)))
 
 function gitRoh(ordner, args, { env = {}, input } = {}) {
@@ -63,8 +66,13 @@ const npmCi = (ordner) => spawnSync('npm', ['ci', '--ignore-scripts', '--no-audi
  */
 export function neueBuehne({ git, ordner, wurzel, installieren = npmCi }) {
   let pakete = null
+  const ausKlon = (name) => resolve(git(['rev-parse', '--git-path', name]).trim())
+  /** `node_modules` in `woher`, wenn die Paketliste dort dieselbe Fassung ist, sonst null. */
+  const eigenePakete = (fassung, woher) => {
+    const [liste, ordnerDort] = [join(woher, 'package-lock.json'), join(woher, 'node_modules')]
+    return existsSync(ordnerDort) && existsSync(liste) && readFileSync(liste, 'utf8') === fassung ? ordnerDort : null
+  }
   const anlegen = () => {
-    const ausKlon = (name) => resolve(git(['rev-parse', '--git-path', name]).trim())
     if (!existsSync(join(ordner, '.git'))) {
       // Ohne Vorlagen: sonst liefen Hooks des Nutzers mit
       gitOk(ordner, ['-c', 'init.templateDir=', 'init', '-q'])
@@ -78,6 +86,15 @@ export function neueBuehne({ git, ordner, wurzel, installieren = npmCi }) {
   }
   return {
     ordner,
+    eigenePakete,
+    klonObjekte: () => ausKlon('objects'),
+    /** Wo die Prüfungen laufen: hier direkt, unter demselben Benutzer (Handweg). Im Nacht-Merger gilt stattdessen `zug-tests-kapsel.mjs`. */
+    ort: () => ({ art: 'direkt', baum: ordner }),
+    gibtEs: (sha, pfad) => gitRoh(ordner, ['cat-file', '-e', `${sha}:${pfad}`]).status === 0,
+    /** Inhalt einer Datei am Stand oder null, wenn es sie dort nicht gibt. */
+    datei(sha, pfad) {
+      return this.gibtEs(sha, pfad) ? gitOk(ordner, ['cat-file', 'blob', `${sha}:${pfad}`]).stdout : null
+    },
     /** Merge-Commit „zug + Kopf“ (erster Elter zug, wie in der Kette): { sha } oder { konflikt: [Dateien] }. */
     zusammen(basis, zug, kopf) {
       anlegen()
@@ -97,16 +114,17 @@ export function neueBuehne({ git, ordner, wurzel, installieren = npmCi }) {
     stelle(sha) {
       gitOk(ordner, ['checkout', '-q', '--force', '--detach', sha])
       gitOk(ordner, ['clean', '-fdq'])
+      // Ein leerer Status belegt den vollständigen Stand, der Exit von `git checkout` allein nicht
+      if (gitOk(ordner, ['status', '--porcelain']).stdout !== '') throw new Error('Stand unvollständig ausgecheckt')
       const lock = join(ordner, 'package-lock.json')
       const fassung = existsSync(lock) ? readFileSync(lock, 'utf8') : ''
       if (fassung === pakete || fassung === '') return
       const ziel = join(ordner, 'node_modules')
       entferne(ziel)
       pakete = null
-      const vorhanden = join(wurzel, 'node_modules')
-      if (existsSync(vorhanden) && existsSync(join(wurzel, 'package-lock.json')) && readFileSync(join(wurzel, 'package-lock.json'), 'utf8') === fassung) {
-        symlinkSync(vorhanden, ziel, 'junction')
-      } else {
+      const vorhanden = eigenePakete(fassung, wurzel)
+      if (vorhanden !== null) symlinkSync(vorhanden, ziel, 'junction')
+      else {
         const r = installieren(ordner)
         if (r.status !== 0) throw new Error(`npm ci Exit ${r.status}: ${String(r.stderr || r.error || '').split('\n')[0]}`)
       }

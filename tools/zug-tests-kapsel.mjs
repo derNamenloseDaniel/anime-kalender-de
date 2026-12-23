@@ -1,0 +1,249 @@
+/**
+ * Trennung zwischen dem Nacht-Merger und dem Code eines PR (Prüfer-Befund an PR 7831, 23.12.2026). Der Merger hält das Merge-Token in seiner Umgebung und lädt
+ * seine Werkzeuge aus dem Checkout von main; unter demselben Benutzer könnte eine Prüfdatei beides lesen oder ändern. Jeder Befehl, der PR-Code ausführt oder
+ * dessen Dateien anfasst (Checkout, `npm ci`, jede Prüfung), läuft darum in einer Kapsel, die root über `sudo -n` aufbaut:
+ *  - eigener Benutzer (nobody, 65534) ohne Gruppen, ohne Rechte und mit `no_new_privs`: `sudo` und jedes andere setuid-Programm bleiben wirkungslos;
+ *  - eigener PID-Raum mit eigenem /proc: kein fremder Prozess ist sichtbar; endet der Befehl oder seine Frist, beendet der Kernel alles darin;
+ *  - eigene Sicht auf die Platte: alles nur lesbar, Heimatordner, Checkout, Runner-Ordner, /run und /tmp verdeckt; schreibbar sind das Werk samt eigenem /tmp und ein leeres Heim;
+ *  - leere Umgebung bis auf PATH, HOME, TMPDIR und LANG.
+ * Offen bleibt das Netz (`npm ci` und einige Prüfungen brauchen es) und der Verbrauch von Platte und Speicher.
+ *
+ * Fail closed: Vor dem ersten PR-Code läuft `probe` in der Kapsel; meldet sie irgendetwas oder fehlt sudo, gibt `hindernis()` den Grund, und nichts läuft.
+ */
+import { spawnSync } from 'node:child_process'
+import { chmodSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
+import { homedir } from 'node:os'
+import { dirname, join, resolve } from 'node:path'
+import { testUmgebung } from './zug-tests-buehne.mjs'
+
+/** Benutzer und Gruppe „nobody“; als Zahl, damit kein Eintrag in /etc/passwd nötig ist. */
+export const FREMDER = 65534
+/** Steht in der Ausgabe, sobald die Kapsel aufgebaut ist; fehlt die Zeile, hat die Prüfung nie begonnen und es gibt kein Urteil. */
+export const STEHT = 'zug-kapsel: steht'
+const EINRICHTEN_FRIST_S = 30
+const NPM_FRIST_S = 120
+
+/**
+ * Läuft als root im eigenen Mount- und PID-Raum: `sh -c AUFBAU kapsel <werk> <quelle> <klon> <pakete|-> <verdeckte Ordner …> -- <Befehl …>`.
+ * Reihenfolge zählt: erst die Quellen festhalten, dann alles nur lesbar, dann verdecken. Die Shell bleibt PID 1; mit ihr endet der Raum.
+ */
+const AUFBAU = `set -eu
+umask 022
+werk=$1 quelle=$2 klon=$3 pakete=$4
+shift 4
+mount -t tmpfs -o mode=755,nosuid,nodev zug /mnt
+mkdir /mnt/werk /mnt/tmp /mnt/quelle /mnt/klon /mnt/pakete /mnt/heim
+mount --bind "$werk/baum" /mnt/werk
+mount --bind "$werk/tmp" /mnt/tmp
+mount --bind "$quelle" /mnt/quelle
+mount --bind "$klon" /mnt/klon
+[ "$pakete" = - ] || mount --bind "$pakete" /mnt/pakete
+namen=$(readlink -f /etc/resolv.conf || :)
+cat /etc/resolv.conf > /mnt/resolv.conf || :
+while read -r _ _ _ _ punkt _; do
+  mount -o remount,bind,ro "$punkt" 2>/dev/null || :
+done < /proc/self/mountinfo
+mount -o remount,bind,rw,nosuid,nodev /mnt
+mount -o remount,bind,rw,nosuid,nodev /mnt/werk
+mount -o remount,bind,rw,nosuid,nodev /mnt/tmp
+mount --bind /mnt/tmp /tmp
+for ordner in /var/tmp /dev/shm; do
+  mount -t tmpfs -o mode=1777,nosuid,nodev zug "$ordner"
+done
+mount -t tmpfs -o mode=755,nosuid,nodev zug /run
+case "$namen" in /run/*) mkdir -p "$(dirname "$namen")"; cat /mnt/resolv.conf > "$namen" ;; esac
+while [ "$1" != -- ]; do
+  [ ! -d "$1" ] || mount -t tmpfs -o mode=755,nosuid,nodev zug "$1"
+  shift
+done
+shift
+mkdir -p "$klon"
+mount --bind /mnt/klon "$klon"
+if [ "$pakete" != - ]; then
+  if [ -L /mnt/werk/node_modules ] || [ ! -d /mnt/werk/node_modules ]; then exit 1; fi
+  mount --bind /mnt/pakete /mnt/werk/node_modules
+fi
+chown ${FREMDER}:${FREMDER} /mnt/werk /mnt/heim
+cd /mnt/werk
+echo '${STEHT}' >&2
+ende=0
+setpriv --reuid=${FREMDER} --regid=${FREMDER} --clear-groups --no-new-privs --inh-caps=-all --bounding-set=-all "$@" || ende=$?
+exit $ende`
+
+/** Ordner, die in der Kapsel leer erscheinen: Heimatordner, Checkout des Mergers und was der Runner für den Lauf anlegt. */
+export const verdeckte = (wurzel, env = process.env) => [...new Set(['/home', '/root', homedir(), wurzel, env.GITHUB_WORKSPACE, env.RUNNER_TEMP, env.RUNNER_WORKSPACE].filter(Boolean).map((p) => resolve(p)))]
+
+/** Aufruf `{ befehl, args }`, der `argv` in der Kapsel zu `ort` ({ werk: Ordner mit `baum` und `tmp`, quelle, klon, pakete, verdeckt }) fährt und nach `fristS` samt allen Kindern beendet. */
+export function kapselBefehl(ort, argv, fristS, sudo = 'sudo') {
+  const umgebung = ['env', '-i', `PATH=${dirname(process.execPath)}:/usr/local/bin:/usr/bin:/bin`, 'HOME=/mnt/heim', 'TMPDIR=/tmp', 'LANG=C.UTF-8']
+  const raum = ['unshare', '--mount', '--pid', '--ipc', '--fork', '--kill-child', '--mount-proc', '--propagation', 'private']
+  return { befehl: sudo, args: ['-n', 'timeout', '--signal=KILL', String(Math.ceil(fristS)), ...raum, '/bin/sh', '-c', AUFBAU, 'kapsel', ort.werk, ort.quelle, ort.klon, ort.pakete ?? '-', ...ort.verdeckt, '--', ...umgebung, ...argv] }
+}
+
+/**
+ * Selbstprobe, läuft als Text in der Kapsel (darum ohne Bezug nach außen): gibt jeden Weg zurück, der offen steht. `ziele` = { lesen: [Dateien], schreiben: [Ordner], eigen und schreibbar: [Einhängepunkte] }.
+ */
+export function probe(lade, ziele) {
+  const fs = lade('node:fs')
+  const offen = []
+  const geht = (f) => {
+    try {
+      f()
+      return true
+    } catch {
+      return false
+    }
+  }
+  const status = fs.readFileSync('/proc/self/status', 'utf8')
+  for (const [zeile, was] of [[/^Uid:\s+65534\s+65534\s+65534\s+65534$/m, 'Benutzer'], [/^Gid:\s+65534\s+65534\s+65534\s+65534$/m, 'Gruppe'], [/^Groups:\s*(65534\s*)?$/m, 'weitere Gruppen'], [/^NoNewPrivs:\s+1$/m, 'neue Rechte'], [/^CapBnd:\s+0+$/m, 'Fähigkeiten']]) if (!zeile.test(status)) offen.push(was)
+  for (const pid of fs.readdirSync('/proc').filter((n) => /^\d+$/.test(n) && n !== String(process.pid))) if (geht(() => fs.readFileSync(`/proc/${pid}/environ`))) offen.push(`Umgebung von Prozess ${pid}`)
+  if (lade('node:child_process').spawnSync('sudo', ['-n', 'true']).status === 0) offen.push('sudo')
+  for (const datei of ziele.lesen) if (geht(() => fs.readFileSync(datei))) offen.push(`liest ${datei}`)
+  for (const datei of ziele.schreiben.map((o) => `${o}/zug-kapsel-probe`)) {
+    if (!geht(() => fs.writeFileSync(datei, 'x'))) continue
+    offen.push(`schreibt nach ${datei.slice(0, -17)}`)
+    geht(() => fs.unlinkSync(datei))
+  }
+  const zeilen = fs.readFileSync('/proc/self/mountinfo', 'utf8').trim().split('\n').map((z) => z.split(' '))
+  // Liegen mehrere Einhängungen auf einem Punkt, gilt die letzte
+  const punkte = new Map(zeilen.map((t) => [t[4], t[5].split(',')[0]]))
+  const quellen = new Map(zeilen.map((t) => [t[4], t.at(-2)]))
+  for (const punkt of ziele.eigen) if (quellen.get(punkt) !== 'zug') offen.push(`nicht verdeckt: ${punkt}`)
+  for (const [punkt, art] of punkte) if (art !== 'ro' && !ziele.schreibbar.includes(punkt)) offen.push(`beschreibbar eingehängt: ${punkt}`)
+  const fremd = Object.keys(process.env).filter((n) => !['PATH', 'HOME', 'TMPDIR', 'LANG', 'PWD', 'SHLVL', '_'].includes(n))
+  if (fremd.length > 0) offen.push(`Umgebung: ${fremd.join(', ')}`)
+  if (!geht(() => fs.writeFileSync('/mnt/werk/zug-kapsel-probe', 'x'))) offen.push('eigenes Werk nicht beschreibbar')
+  return offen
+}
+
+const kurz = (text) => String(text).split('\n').filter((z) => z.trim() !== '' && z !== STEHT)[0] ?? 'ohne Ausgabe'
+
+/** Fährt `argv` in der Kapsel zu `ort`; Rückgabe stdout, wirft bei jedem Exit außer 0. */
+function rufe(ort, argv, fristS) {
+  const { befehl, args } = kapselBefehl(ort, argv, fristS, ort.sudo)
+  const r = spawnSync(befehl, args, { encoding: 'utf8', maxBuffer: 1 << 26, timeout: (fristS + 10) * 1000, env: testUmgebung(), stdio: ['ignore', 'pipe', 'pipe'] })
+  if (r.status !== 0) throw new Error(`Kapsel Exit ${r.status}: ${kurz(r.error?.message ?? (r.stderr || r.stdout))}`)
+  return r.stdout
+}
+
+/** Ordner für den Fremden unter `ordner`: `neu(name)` legt einen mit `baum` und `tmp` an, `leere(pfad)` löscht ihn, `alle()` nennt die vorhandenen. */
+function ordnerVerwaltung(ordner, sudo) {
+  const angelegt = new Set()
+  let nummer = 0
+  return {
+    alle: () => [...angelegt],
+    neu(name) {
+      const pfad = join(ordner, `${name}-${++nummer}`)
+      mkdirSync(join(pfad, 'baum'), { recursive: true })
+      // Eigenes /tmp je Werk statt je Prüfung: darin liegt der Übersetzungsspeicher von tsx, ohne ihn braucht jede Prüfung ein Mehrfaches
+      mkdirSync(join(pfad, 'tmp'))
+      chmodSync(join(pfad, 'tmp'), 0o1777)
+      angelegt.add(pfad)
+      return pfad
+    },
+    /** Was im Ordner liegt, gehört dem Fremden: darf der Merger es nicht löschen, tut es root. Verweisen folgt `rm` nicht, und von dort läuft nichts mehr. */
+    leere(pfad) {
+      angelegt.delete(pfad)
+      try {
+        rmSync(pfad, { recursive: true, force: true })
+      } catch {
+        const r = spawnSync(sudo, ['-n', 'rm', '-rf', '--', pfad], { encoding: 'utf8', timeout: 60_000 })
+        if (r.status !== 0) console.warn(`zug-tests: ${pfad} nicht gelöscht (${kurz(r.error?.message ?? r.stderr)})`)
+      }
+    },
+  }
+}
+
+/** Was die Selbstprobe versucht: Zugänge und Werkzeuge des Mergers lesen, in Checkout, Bühne, Heim und System schreiben. */
+function probeZiele(buehne, wurzel, verdeckt, env = process.env) {
+  const heim = homedir()
+  const lesen = [join(wurzel, '.git', 'config'), join(wurzel, 'package.json'), join(heim, '.gitconfig'), join(heim, '.git-credentials'), join(heim, '.netrc'), join(heim, '.config', 'gh', 'hosts.yml'), env.GITHUB_ENV, env.GITHUB_PATH]
+  const eigene = [join(wurzel, 'tools'), join(wurzel, '.git'), buehne.ordner, buehne.klonObjekte()]
+  const system = ['/mnt/quelle', '/mnt/klon', '/mnt', '/etc', '/opt', '/usr/share', '/usr/local/bin']
+  return { lesen: lesen.filter(Boolean), schreiben: [...verdeckt, ...eigene, ...system], eigen: ['/run', '/var/tmp', '/dev/shm'], schreibbar: ['/mnt', '/mnt/werk', '/mnt/tmp', '/tmp', '/var/tmp', '/dev/shm', '/run', ...verdeckt] }
+}
+
+/** Fährt die Selbstprobe in der Kapsel zu `ort`: null = alles zu, sonst der Grund. */
+function pruefeTrennung(ort, ziele) {
+  try {
+    const offen = JSON.parse(rufe(ort, [process.execPath, '-e', `process.stdout.write(JSON.stringify((${probe})(require, ${JSON.stringify(ziele)})))`], EINRICHTEN_FRIST_S))
+    return Array.isArray(offen) && offen.length === 0 ? null : `offen: ${offen.join('; ')}`
+  } catch (e) {
+    return String(e.message).split('\n')[0]
+  }
+}
+
+/** Shell-Zeile, mit der der Fremde den Stand auscheckt. Ein leerer Status belegt den vollständigen Stand, der Exit von `git checkout` allein nicht. */
+const auschecken = (sha, mitPaketen) => [
+  'git -c init.templateDir= init -q .',
+  'mkdir .git/info',
+  'echo node_modules > .git/info/exclude',
+  'echo /mnt/quelle/.git/objects > .git/objects/info/alternates',
+  'if [ -f /mnt/quelle/.git/shallow ]; then cp /mnt/quelle/.git/shallow .git/shallow; fi',
+  `git checkout -q --detach ${sha}`,
+  'stand=$(git status --porcelain)',
+  'if [ -n "$stand" ]; then echo "Stand unvollständig ausgecheckt" >&2; exit 1; fi',
+  ...(mitPaketen ? ['mkdir node_modules'] : []),
+].join(' && ')
+
+/**
+ * Werk für PR-Code unter der Bühne `buehne` (`zug-tests-buehne.mjs`; dort rechnet weiter der Merger selbst, der Fremde liest sie nur). Jeder Stand bekommt ein neues Werk:
+ * was Prüfungen in `.git` oder `node_modules` des alten hinterlassen, erreicht weder den nächsten Stand noch die Gegenprobe. `wurzel` = Checkout des Mergers.
+ */
+export function neueKapsel({ buehne, ordner, wurzel, sudo = 'sudo' }) {
+  const verdeckt = verdeckte(wurzel)
+  const platz = ordnerVerwaltung(ordner, sudo)
+  const ortVon = (pfad, pakete = null) => ({ art: 'kapsel', werk: pfad, quelle: buehne.ordner, klon: buehne.klonObjekte(), pakete, verdeckt, sudo })
+  const jeFassung = new Map()
+  let gemerkt
+  let werk = null
+
+  const hindernis = () => {
+    if (gemerkt !== undefined) return gemerkt
+    const pfad = platz.neu('probe')
+    gemerkt = pruefeTrennung(ortVon(pfad), probeZiele(buehne, wurzel, verdeckt))
+    platz.leere(pfad)
+    return gemerkt
+  }
+
+  /** Ordner mit `node_modules` zur Paketliste des Stands: der des Mergers, wenn die Fassung gleicht, sonst einmal je Fassung in einer Kapsel installiert. Danach nur lesbar. */
+  const paketeFuer = (sha) => {
+    const fassung = buehne.datei(sha, 'package-lock.json')
+    if (fassung === null) return null
+    if (jeFassung.has(fassung)) return jeFassung.get(fassung)
+    let ziel = buehne.eigenePakete(fassung, wurzel)
+    if (ziel === null) {
+      const pfad = platz.neu('pakete')
+      writeFileSync(join(pfad, 'baum', 'package-lock.json'), fassung)
+      writeFileSync(join(pfad, 'baum', 'package.json'), buehne.datei(sha, 'package.json') ?? '{}')
+      rufe(ortVon(pfad), ['npm', 'ci', '--ignore-scripts', '--no-audit', '--no-fund'], NPM_FRIST_S)
+      ziel = join(pfad, 'baum', 'node_modules')
+      // Eine Liste ohne Pakete legt keinen Ordner an
+      if (!existsSync(ziel)) ziel = null
+    }
+    jeFassung.set(fassung, ziel)
+    return ziel
+  }
+
+  return {
+    /** null = die Trennung hält; sonst der Grund, warum kein PR-Code laufen darf. Einmal je Lauf geprüft. */
+    hindernis,
+    ort: () => werk,
+    /** Neues Werk mit dem Stand `sha`, vom Fremden selbst ausgecheckt; danach steht es in `ort()`. */
+    stelle(sha) {
+      if (hindernis() !== null) throw new Error(`keine Trennung vom Merger (${gemerkt})`)
+      if (werk !== null) platz.leere(werk.werk)
+      werk = null
+      const pakete = paketeFuer(sha)
+      const pfad = platz.neu('werk')
+      rufe(ortVon(pfad), ['/bin/sh', '-c', auschecken(sha, pakete !== null)], EINRICHTEN_FRIST_S)
+      werk = ortVon(pfad, pakete)
+    },
+    /** Räumt auf, was dem Fremden gehört. */
+    ende() {
+      for (const pfad of platz.alle()) platz.leere(pfad)
+      werk = null
+      jeFassung.clear()
+    },
+  }
+}

@@ -96,7 +96,7 @@ export function folgenDerPille(text: string): number | undefined {
 }
 
 /** Die Zahl deutscher Folgen, die der Kasten nennt; `undefined`, wenn er keine nennt. */
-function folgenDesKastens(a: Antwort): number | undefined {
+export function folgenDesKastens(a: Antwort): number | undefined {
   if (a?.art === 'laeuft' || a?.art === 'teilweise') return a.raus
   return a?.art === 'fertig' ? a.gesamt : undefined
 }

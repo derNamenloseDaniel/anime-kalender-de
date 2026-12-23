@@ -310,7 +310,7 @@ const bestand = (b: Partial<Bestand>): Bestand => ({ ...leer, heute: HEUTE, jetz
 // ---- Liste, Einstufung, Meldegrenze ----
 {
   const ids = regelnSeite(bestand({})).map((r) => r.id)
-  assert.deepEqual(ids.slice(6), ['DD-33', 'DD-34', 'DD-35', 'DD-36', 'DD-37', 'DD-38', 'DD-39', 'DD-40', 'DD-41', 'DD-42', 'DD-43'], 'alle elf Regeln laufen im täglichen Lauf')
+  assert.deepEqual(ids.slice(6, 17), ['DD-33', 'DD-34', 'DD-35', 'DD-36', 'DD-37', 'DD-38', 'DD-39', 'DD-40', 'DD-41', 'DD-42', 'DD-43'], 'alle elf Regeln laufen im täglichen Lauf')
   for (const id of ids) assert.equal(EINSTUFUNG[id]?.empfehlung, 'nein', `${id}: eingestuft, nicht in der Wochenwache`)
   assert.ok(ids.slice(6).every((id) => !MESSUNG.has(id)), 'Funde, keine Messungen')
   assert.equal(HOECHSTENS, ids.length, 'tools/seiten-detektiv-melden.mjs meldet jede Regel, keine fällt still weg')

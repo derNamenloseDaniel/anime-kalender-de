@@ -10,7 +10,7 @@ import { useZielTag } from '../lib/ziel-tag.ts'
 import { buendeleKacheln } from '../lib/buendel.ts'
 import { kartenArt } from '../lib/kachel-folgen.ts'
 import { eigenstaendigBeiAnbietern, kanalAnbieterVon, kanalStartVon, vereineAnbieter } from '../lib/anbieter-kachel.ts'
-import { gesehenLesen, neuAnKarte } from '../lib/gesehen.ts'
+import { gesehenLesen, useFremdesGesehen, neuAnKarte } from '../lib/gesehen.ts'
 import { PosterKarte } from './kalender/PosterKarte.tsx'
 import { useHoverCover } from './kalender/HoverCover.tsx'
 import { TvKasten } from './kalender/TvKasten.tsx'
@@ -204,6 +204,7 @@ export function PosterRaster({
   landingRef: React.RefObject<HTMLDivElement | null>
 }) {
   const { t } = useLang()
+  useFremdesGesehen()
   const gesehen = gesehenLesen()
   const fruehste = heute ? fruehesteKommende(tag.stream, tag.date, now) : undefined
   const gruppen = buendeleKacheln(tag.stream.filter((e) => !e.zweitanbieter), (ev) => istStaffelstart(ev, p.data), (ev) => !!ev.premiere)

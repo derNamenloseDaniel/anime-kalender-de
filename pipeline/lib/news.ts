@@ -33,6 +33,7 @@ import { addDays, todayIso, toIsoDate } from '../../shared/time.ts'
 import { eindeutschenStaffel } from '../../shared/titles.ts'
 import { hostVon, istApiAdresse } from '../../shared/quelle.ts'
 import { adnApiBeleg } from './beleg-api.ts'
+import { belegZumTermin, vorneweg } from './news-beleg-termin.ts'
 import { geerbteWege } from '../../shared/kanal-anbieter.ts'
 import { ohneDoppelteFolgen, verspaetungsMeldungen } from './news-verspaetung.ts'
 import { omuMeldungen } from './news-omu.ts'
@@ -129,6 +130,7 @@ function quelleVonRelease(r: Release): string | undefined {
   */
   const aktuelle = (r.quellen ?? []).filter((q) => q.stand === 'aktuell')
   return (
+    belegZumTermin(r) ??
     r.sources?.find((u) => !u.includes('//gw.api.')) ??
     aktuelle.find((q) => !q.url.includes('//gw.api.'))?.url ??
     r.sources?.[0] ??
@@ -160,7 +162,7 @@ export function belegeVonRelease(r: Release): NewsBeleg[] | undefined {
   }
   /* Kuratierte Termine tragen nackte Adressen in `sources` — sie sind ebenso Belege. */
   for (const u of r.sources ?? []) if (!nachUrl.has(u) && !istApiAdresse(u)) nachUrl.set(u, { url: u, name: hostVon(u) })
-  return nachUrl.size ? [...nachUrl.values()] : undefined
+  return nachUrl.size ? vorneweg([...nachUrl.values()], belegZumTermin(r)) : undefined
 }
 
 /** Die Marke „Deutsche TV-Premiere“ nur, wenn der Handbeleg unter den Belegen der Meldung selbst steht (Meldung = Aussage zu ihrem Tag). */

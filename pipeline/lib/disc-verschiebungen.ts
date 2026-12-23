@@ -150,6 +150,18 @@ function alteAnkuendigungen(r: Release, kette: Kettenglied[], artikel: Verschieb
 }
 
 /**
+ * Der Tag passt schon (Handeintrag, aniSearch): Der jüngste Artikel der Kette, der ihn nennt, gehört trotzdem zu den Quellen des
+ * Termins, sonst kann er nicht Beleg der Meldung sein. `undefined`, wenn das Release ihn schon führt; die übrigen Quellen bleiben.
+ */
+function mitArtikelZumTag(r: Release, kette: Kettenglied[], heute: string): { sources: string[]; quellen: Quelle[] } | undefined {
+  const { url, neu } = kette.at(-1)!
+  const ohneStrich = (u: string): string => u.replace(/\/$/, '')
+  const bisher: Quelle[] = r.quellen ?? r.sources.map((u) => ({ url: u, name: quellenName(u), gesehenAm: heute, stand: 'aktuell' }))
+  if ([...r.sources, ...bisher.map((q) => q.url)].some((u) => ohneStrich(u) === ohneStrich(url))) return undefined
+  return { sources: [...r.sources, url], quellen: [...bisher, { url, name: quellenName(url), gesehenAm: heute, sagt: neu, stand: 'aktuell' }] }
+}
+
+/**
  * Zieht Disc-Termine nach, die ein Sammelartikel verschoben hat. Ersetzt die betroffenen Releases
  * im Array und gibt zurück, was sich geändert hat.
  */
@@ -177,7 +189,9 @@ export function verschiebungenAnwenden(
     const nach = kette.at(-1)!.neu
     if (von === nach) {
       const quellen = alteAnkuendigungen(r, kette, artikel, heute)
-      if (quellen) releases[i] = { ...r, quellen }
+      const stand = quellen ? { ...r, quellen } : r
+      const dazu = mitArtikelZumTag(stand, kette, heute)
+      if (quellen || dazu) releases[i] = { ...stand, ...dazu }
       return
     }
     if (!kette.some((g) => g.alt === von || g.neu === von)) return

@@ -44,3 +44,6 @@ auf überholten Tagen (Sakamoto Days Vol. 1 auf dem 28.08. statt dem 23.10.).
   offenen Einträge („Sakamoto Days: Teil 2 – Vol. 4", „Miss Kobayashi’s Dragon Maid S") sind erledigt.
 - **Einzelmeldung mit Verschiebung** („nicht wie geplant am 2. Oktober, sondern erst am 20.
   November"): `terminDerMeldung` nimmt den späteren Tag. Vorher stand Gantz auf dem alten.
+- **Beleg der Meldung (23.12.2026):** Bei Discs ist es die jüngste aktuelle Quelle, die den gezeigten Tag nennt
+  (`lib/news-beleg-termin.ts`), sonst die bisherige Wahl. Passt der Tag schon, kommt der nennende Artikel der Kette
+  zu den Quellen (`mitArtikelZumTag`).

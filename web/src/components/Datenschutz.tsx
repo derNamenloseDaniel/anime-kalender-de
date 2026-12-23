@@ -65,7 +65,8 @@ function BrowserAbschnitte() {
           <em>localStorage</em> deines Browsers abgelegt, für die Offline-Nutzung außerdem
           Seitendateien im Browser-Cache. Das ist für diese Funktionen nötig (§ 25 Abs. 2 Nr. 2
           TDDDG). Alles bleibt auf deinem Gerät; nur wenn du den Newsletter oder
-          Browser-Benachrichtigungen einschaltest, gehen die Favoriten an unseren Dienst (siehe unten).
+          Browser-Benachrichtigungen einschaltest, gehen die Favoriten an unseren Dienst, mit dem Newsletter
+          auch dein Stand bei „gesehen bis“ (siehe unten).
           Löschen kannst du sie jederzeit über die Browsereinstellungen.
         </p>
       </Abschnitt>
@@ -128,8 +129,9 @@ function DienstAbschnitte() {
           jeder Mail möglich; der Datensatz wird dabei vollständig gelöscht.
         </p>
         <p className="mt-2">
-          Mit dem Newsletter wird auch deine Favoritenliste (AniList-Kennungen) gespeichert und bei
-          jeder Änderung abgeglichen; im Browser liegen dafür ein Abgleich-Schlüssel und deine
+          Mit dem Newsletter werden auch deine Favoritenliste und dein Stand bei „gesehen bis“ (je Titel
+          Kennung und Folge) gespeichert und bei jeder Änderung abgeglichen, damit alle verbundenen
+          Geräte dasselbe zeigen; im Browser liegen dafür ein Abgleich-Schlüssel und deine
           Adresse. Der persönliche Kalender-Feed und die Wiederherstellung per Mail nutzen
           denselben Bestand.
         </p>

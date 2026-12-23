@@ -30,7 +30,13 @@ const YAML = `- anilistId: 900001
     - { art: lief, am: '2023-02-09', platform: primevideo, sources: ['https://www.anime2you.de/news/1/'], zitat: auf Deutsch, veroeffentlichtAm: '2023-01-25' }
 `
 const titel = {
-  id: 900001, franchiseId: 900001, slug: 'probe-900001', titleDe: 'Probe', jpYear: 2014, keywords: [], genres: [],
+  id: 900001,
+  franchiseId: 900001,
+  slug: 'probe-900001',
+  titleDe: 'Probe',
+  jpYear: 2014,
+  keywords: [],
+  genres: [],
   streams: [{ platform: 'primevideo', url: 'https://www.amazon.de/gp/video/detail/B0PROBE', dub: true, zugang: 'abo' }],
 } as unknown as Title
 const meta = { generatedAt: '2026-12-23T00:00:00Z', titleCount: 0, releaseCount: 0, eventCount: 0 } as unknown as DataMeta

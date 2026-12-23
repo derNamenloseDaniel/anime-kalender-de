@@ -55,10 +55,10 @@ assert.equal(schluesselVon({ body: `<!-- fund-schluessel: ${ADN} --> Nachsatz\n<
 assert.equal(zeilen(jobs, JETZT)[0], '6 Sammler-PR(s) mit roter Datenprüfung offen (nicht gemergt, ein Mensch löst sie):', 'die Liste nennt rote PRs mit und ohne Schlüssel')
 assert.equal(schluesselVon(jobs[2]), ADN)
 assert.equal(schluesselVon({ body: null }), undefined)
-const cli = spawnSync(process.execPath, [fileURLToPath(new URL('./rote-sammler-prs.mjs', import.meta.url)), 'nummern', ADN, '507'], { input: JSON.stringify(jobs), encoding: 'utf8' })
+const cli = spawnSync(process.execPath, [fileURLToPath(new URL('./rote-sammler-prs.mjs', import.meta.url)), 'nummern', ADN, '507'], { input: JSON.stringify(jobs), encoding: 'utf8', timeout: 60_000 })
 assert.equal(cli.stdout, '502\n503\n', `Aufruf wie in quellen-pr.sh: ${cli.stderr}`)
 // Grüner Fund (PR 503 gemergt): nur ältere Nummern; der jüngere (507) kann neuere Daten tragen.
-const aeltere = (neu) => spawnSync(process.execPath, [fileURLToPath(new URL('./rote-sammler-prs.mjs', import.meta.url)), 'aeltere', ADN, neu], { input: JSON.stringify(jobs), encoding: 'utf8' })
+const aeltere = (neu) => spawnSync(process.execPath, [fileURLToPath(new URL('./rote-sammler-prs.mjs', import.meta.url)), 'aeltere', ADN, neu], { input: JSON.stringify(jobs), encoding: 'utf8', timeout: 60_000 })
 assert.equal(aeltere('503').stdout, '502\n', 'nur ältere rote PRs desselben Funds')
 assert.equal(aeltere('508').stdout, '502\n503\n507\n')
 assert.equal(aeltere('').stdout, '', 'ohne eigene Nummer wird nichts geschlossen')

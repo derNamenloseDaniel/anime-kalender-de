@@ -18,13 +18,14 @@
  * Nicht erfasst (Kernsatz bleibt): Termin des Anbieters, Messurteile der Linkprüfung. Wege mit `dubAbgeleitet` bekommen nichts:
  * sie zeigen „Deutsch laut Anbieter“, kein „✓ Deutsch“. Reihenfolge = Stärke; die Oberfläche zeigt den ersten Eintrag (`web/.../beleg-text.ts`).
  */
-import { adressKern } from '../../shared/adresse-kern.ts'
+import { adressKern, crunchyrollKern } from '../../shared/adresse-kern.ts'
 import { hatDeutschenTon } from '../../shared/sprachen-ton.ts'
 import type { StreamLink, Title } from '../../shared/types.ts'
 import type { DubCheck } from '../lib/dub-confirmed.ts'
 import { motnTonSchluessel } from '../lib/belegstaerke.ts'
 import { amazonTitelAdresse } from '../lib/amazon-adresse.ts'
 import { gruppiereJeKennung } from '../lib/je-kennung.ts'
+import { befundJeSeite } from './offene-befunde-spaet.ts'
 
 export interface BelegQuellen {
   /** `titel|adressKern` oder `titel|anbieter` → jüngstes Prüfdatum eines Handbelegs mit Deutsch. */
@@ -89,9 +90,6 @@ export function handQuelle(checks: readonly DubCheck[]): Map<string, string> {
 
 type KatalogSerie = { url: string; seriesId?: string; geprueftAm?: string; deutschImAngebot?: boolean }
 
-/** Crunchyroll führt dieselbe Seite mit und ohne `/de/` im Pfad (15 Film-Wege im Bau-Vergleich vom 22.12.2026 verloren daran ihren Beleg). */
-const crKern = (url: string | undefined): string => adressKern(url).replace(/^crunchyroll\.com\/de\//, 'crunchyroll.com/')
-
 /** Die Rohantwort des deutschen Crunchyroll-Katalogs zu einer Serie (`data/crunchyroll-raw/<Kennung>.de.json.gz`), soweit hier gebraucht. */
 export interface CrRohserie {
   holtAm?: string
@@ -122,9 +120,9 @@ export function katalogQuelle(serien: readonly KatalogSerie[], rohDeutschAm: (se
     const tag = neuester.deutschImAngebot === false ? rohDeutschAm(neuester.seriesId!) : urteilAm
     if (!tag) continue
     katalog.set(`serie:${kennung}`, tag)
-    for (const s of liste) katalog.set(crKern(s.url), tag)
+    for (const s of liste) katalog.set(crunchyrollKern(s.url), tag)
   }
-  for (const s of serien.filter((e) => !e.seriesId && e.deutschImAngebot && e.geprueftAm)) katalog.set(crKern(s.url), s.geprueftAm!)
+  for (const s of serien.filter((e) => !e.seriesId && e.deutschImAngebot && e.geprueftAm)) katalog.set(crunchyrollKern(s.url), s.geprueftAm!)
   return katalog
 }
 
@@ -136,10 +134,11 @@ type OffenesVideo = { herkunft?: string; dub?: boolean; geprueftAm?: string }
  */
 export function videoQuelle(titel: Iterable<Title>, offene: Readonly<Record<string, OffenesVideo>>): Map<string, string> {
   const video = new Map<string, string>()
+  const jeSeite = befundJeSeite(offene)
   for (const t of titel) {
     if (t.episodes !== 1) continue
     for (const s of t.streams ?? []) {
-      const b = s.platform === 'crunchyroll' ? offene[s.url] : undefined
+      const b = s.platform === 'crunchyroll' ? (offene[s.url] ?? jeSeite.get(crunchyrollKern(s.url))) : undefined
       if (b?.herkunft !== 'video' || !b.dub || !b.geprueftAm) continue
       video.set(`${t.id}|${adressKern(s.url)}`, b.geprueftAm)
     }
@@ -173,7 +172,7 @@ export function belegArtenVon(titleId: number, s: StreamLink, q: BelegQuellen): 
   const kerne = [adressKern(s.url), adressKern(s.seite)].filter(Boolean)
   const handDatum = [...kerne.map((k) => q.hand.get(`${titleId}|${k}`)), q.hand.get(`${titleId}|${s.platform}`)].filter(Boolean).sort().pop()
   const serie = /\/series\/([a-z0-9]+)/i.exec(s.url)?.[1]?.toLowerCase()
-  const crKerne = [crKern(s.url), crKern(s.seite)].filter(Boolean)
+  const crKerne = [crunchyrollKern(s.url), crunchyrollKern(s.seite)].filter(Boolean)
   const katalogDatum = s.platform === 'crunchyroll' ? [...crKerne.map((k) => q.katalog.get(k)), serie ? q.katalog.get(`serie:${serie}`) : undefined, ...kerne.map((k) => q.video.get(`${titleId}|${k}`))].filter(Boolean).sort().pop() : undefined
   const belege = [
     handDatum ? `hand@${handDatum}` : '',
@@ -192,8 +191,8 @@ function ohneBelegKennzeichen(titleId: number, s: StreamLink, kerne: readonly st
   return !hier && q.anderswo.beiAnbieter.has(`${titleId}|${s.platform}`) ? ['anderswo'] : []
 }
 
-/** Ist der Eintrag am Weg ein Beleg oder nur das Kennzeichen „an dieser Seite nicht geprüft“? */
-const istKennzeichen = (art: string): boolean => art === 'anderswo' || art === 'netflix-eigen'
+/** Ist der Eintrag am Weg (`dubBeleg`) ein Beleg? Die Kennzeichen „an dieser Seite nicht geprüft“ sind keiner. */
+export const istBeleg = (dubBeleg: string | undefined): boolean => Boolean(dubBeleg) && dubBeleg !== 'anderswo' && dubBeleg !== 'netflix-eigen'
 
 /** Schreibt den stärksten Beleg (sonst das Kennzeichen) als `dubBeleg` an jeden Weg, der einen hat (das Panel liest nur diesen); gibt die Zahl der Wege mit **Beleg** zurück. */
 export function kennzeichneBelege(titel: Iterable<Title>, q: BelegQuellen): number {
@@ -203,7 +202,7 @@ export function kennzeichneBelege(titel: Iterable<Title>, q: BelegQuellen): numb
       const arten = belegArtenVon(t.id, s, q)
       if (arten.length) {
         s.dubBeleg = arten[0]
-        if (!istKennzeichen(arten[0]!)) n++
+        if (istBeleg(arten[0])) n++
       } else delete s.dubBeleg
     }
   }

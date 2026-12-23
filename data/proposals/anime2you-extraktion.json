@@ -4064,6 +4064,11 @@
       "vorschlaege": 0,
       "uebersprungen": "kein Deutschland-Bezug"
     },
+    "1087610": {
+      "am": "2026-12-23",
+      "vorschlaege": 0,
+      "grund": "Wirtschaftsbericht ohne Deutschland-Bezug"
+    },
     "1087682": {
       "am": "2026-12-19",
       "vorschlaege": 3
@@ -4300,6 +4305,16 @@
       "am": "2026-12-23",
       "vorschlaege": 0,
       "grund": "nur japanischer Termin, kein Simulcast bestätigt"
+    },
+    "1088994": {
+      "am": "2026-12-23",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
+    "1089002": {
+      "am": "2026-12-23",
+      "vorschlaege": 0,
+      "grund": "nur japanischer Sendeplan, kein Deutschland-Termin"
     },
     "1089010": {
       "am": "2026-12-23",

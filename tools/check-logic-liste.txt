@@ -259,6 +259,7 @@ pipeline/check-datei-kennungen.ts
 pipeline/check-daten-adressen.ts
 pipeline/check-daten-kennung.ts
 pipeline/check-daten-zaehler.ts
+pipeline/check-db-demnaechst.ts
 pipeline/check-db-karte-lauf.ts
 pipeline/check-db-relevanz.ts
 pipeline/check-db-staffel-kachel.ts
@@ -1149,6 +1150,7 @@ pipeline/check-verpasst-ansicht.ts
 pipeline/check-anbieter-aus.ts
 pipeline/check-verpasst-frisch.ts
 pipeline/check-verpasst-live.ts
+pipeline/check-tageswechsel.ts
 pipeline/check-lib-direkt-ab.ts
 pipeline/check-lib-direkt-x.ts
 pipeline/check-lib-direkt-r.ts
@@ -1261,3 +1263,4 @@ pipeline/check-widerspruch-marken.ts
 pipeline/check-cr-fremde-serie.ts
 tools/geraet-code-seite.test.ts
 pipeline/check-cr-folge-staffel.ts
+pipeline/check-merken-menue-lage.ts

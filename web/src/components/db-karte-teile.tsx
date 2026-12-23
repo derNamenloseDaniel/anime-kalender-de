@@ -9,20 +9,17 @@ import { titelSynchroAngekuendigt } from '@shared/ankuendigung.ts'
 import { erscheintErst } from '@shared/logic.ts'
 import { TrefferName, FundstellenZeichen } from './Suchtreffer.tsx'
 import { anzeigeName } from '@shared/titles.ts'
-import { type RelevanzArt } from '../lib/db-relevanz.ts'
 
 const KNOPF_GRUND = 'flex flex-col items-center rounded-full bg-[rgba(13,15,20,.72)] p-0.5 text-ak-text ak-immer-dunkel'
 const ERST_BEIM_ZEIGEN = 'transition-opacity group-focus-within:opacity-100 group-hover:opacity-100 [@media(hover:hover)]:opacity-0'
 
-export function KartenText({ main, t, keinDub, favorite, statusZeigen, status, gruppe, ab, staffel, platform }: {
+export function KartenText({ main, t, keinDub, favorite, statusZeigen, status, staffel, platform }: {
   main: Title
   t: Translate
   keinDub: boolean
   favorite: boolean
   statusZeigen: boolean
   status: ReleaseStatus
-  gruppe: RelevanzArt | undefined
-  ab: string | undefined
   staffel: string | undefined
   platform: PlatformId | undefined
 }) {
@@ -57,7 +54,7 @@ export function KartenText({ main, t, keinDub, favorite, statusZeigen, status, g
         ) : (
           <>
             {statusZeigen && <StatusBadge status={status} small />}
-            {gruppe === 'bald' && ab ? <AbPille ab={ab} staffel={staffel} /> : staffel && <StaffelMarke staffel={staffel} />}
+            {staffel && <StaffelMarke staffel={staffel} />}
             {platform && <PlatformBadge platform={platform} small />}
           </>
         )}
@@ -66,23 +63,12 @@ export function KartenText({ main, t, keinDub, favorite, statusZeigen, status, g
   )
 }
 
-/** „ab 11.10." — Start der deutschen Fassung unter der Überschrift „Demnächst"; bei einer Reihe „Staffel 2 · ab 11.10.". */
-function AbPille({ ab, staffel }: { ab: string; staffel?: string }) {
-  const { t } = useLang()
-  const datum = `${ab.slice(8, 10)}.${ab.slice(5, 7)}.`
-  return (
-    <span className="inline-flex h-4 items-center rounded bg-ak-info-grund px-1.5 text-[11px] font-semibold leading-none text-ak-info-text ring-1 ring-ak-info/40">
-      {staffel ? t('db.abStaffel', { staffel, datum }) : t('db.ab', { datum })}
-    </span>
-  )
-}
-
 /** „Staffel 2" unter „Läuft jetzt", wo kein Startdatum danebensteht. */
 function StaffelMarke({ staffel }: { staffel: string }) {
   return <span className="text-[11px] font-semibold leading-none text-ak-leise">{staffel}</span>
 }
 
-export function KartenCover({ main, keinDub, members, t, today, favorite, onToggleFavorite, onToggleHidden, teilbar, share, copiedSlug, grouped, bildPlan }: {
+export function KartenCover({ main, keinDub, members, t, today, favorite, onToggleFavorite, onToggleHidden, teilbar, share, copiedSlug, grouped, bildPlan, abzeichen, angekuendigtOhneTermin }: {
   main: Title
   keinDub: boolean
   members: Title[]
@@ -97,6 +83,10 @@ export function KartenCover({ main, keinDub, members, t, today, favorite, onTogg
   grouped: boolean
   /** Wann das Cover lädt (`kachel-bild.ts`); ohne Angabe: lazy, mit Quelle. */
   bildPlan?: KachelBildPlan
+  /** Unter „Demnächst“: Datum groß, Staffel klein darüber, unten links. */
+  abzeichen?: { haupt: string; klein?: string }
+  /** Unter „Ohne Termin“: der Streifen sagt „Synchro angekündigt“, die Marke oben links entfällt. */
+  angekuendigtOhneTermin?: boolean
 }) {
   const plan = bildPlan ?? kachelBildPlan(undefined, true)
   return (
@@ -127,12 +117,8 @@ export function KartenCover({ main, keinDub, members, t, today, favorite, onTogg
         „ohne Synchro"-Band unten kollidiert; beides zugleich kommt
         vor.
       */}
-      <LinkeMarken main={main} angekuendigt={keinDub && members.some(titelSynchroAngekuendigt)} />
-      {keinDub && (
-        <span className="absolute inset-x-0 bottom-0 ak-immer-dunkel bg-ak-grund/80 px-1.5 py-1 text-center text-[11px] font-semibold uppercase tracking-wide text-ak-text backdrop-blur-[1px]">
-          {t(members.every((m) => erscheintErst(m, today)) ? 'geplant.marke' : 'db.noDubBadge')}
-        </span>
-      )}
+      <LinkeMarken main={main} angekuendigt={!angekuendigtOhneTermin && keinDub && members.some(titelSynchroAngekuendigt)} />
+      <UntererStapel keinDub={keinDub} members={members} t={t} today={today} abzeichen={abzeichen} angekuendigtOhneTermin={angekuendigtOhneTermin} />
       <KartenKnoepfe
         favorite={favorite}
         onToggleFavorite={() => onToggleFavorite(main.id)}
@@ -158,6 +144,39 @@ export function KartenCover({ main, keinDub, members, t, today, favorite, onTogg
         </span>
       )}
     </>
+  )
+}
+
+/** Der Stapel am unteren Rand des Covers: das Abzeichen sitzt immer über dem Streifen, auch wenn der zweizeilig wird. */
+function UntererStapel({ keinDub, members, t, today, abzeichen, angekuendigtOhneTermin }: {
+  keinDub: boolean
+  members: Title[]
+  t: Translate
+  today: string
+  abzeichen?: { haupt: string; klein?: string }
+  angekuendigtOhneTermin?: boolean
+}) {
+  if (!keinDub && !abzeichen) return null
+  const streifen = angekuendigtOhneTermin ? 'db.synchroAngekuendigtStreifen' : members.every((m) => erscheintErst(m, today)) ? 'geplant.marke' : 'db.noDubBadge'
+  return (
+    <span className="absolute inset-x-0 bottom-0 flex flex-col items-start">
+      {abzeichen && <Abzeichen {...abzeichen} />}
+      {keinDub && (
+        <span className="ak-immer-dunkel w-full bg-ak-grund/80 px-1.5 py-1 text-center text-[11px] font-semibold uppercase tracking-wide text-ak-text backdrop-blur-[1px]">
+          {t(streifen)}
+        </span>
+      )}
+    </span>
+  )
+}
+
+/** Das Abzeichen im Cover: dunkler Grund wie die Uhrzeit-Marke der Wochenkachel, lesbar auf jedem Bild in beiden Themen. */
+function Abzeichen({ haupt, klein }: { haupt: string; klein?: string }) {
+  return (
+    <span data-abzeichen="" className="ak-immer-dunkel mb-1 ml-1 flex max-w-[calc(100%-0.5rem)] flex-col items-start rounded-md bg-[rgba(13,15,20,.85)] px-1.5 py-1 leading-tight tabular-nums text-ak-text">
+      {klein && <span className="max-w-full truncate text-[11px] font-semibold">{klein}</span>}
+      <span className="max-w-full truncate text-sm font-bold">{haupt}</span>
+    </span>
   )
 }
 

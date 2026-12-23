@@ -1,11 +1,11 @@
 {
-  "scrapedAt": "2026-12-23T12:03:51.485Z",
+  "scrapedAt": "2026-12-23T16:03:09.116Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 8,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 15,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 15,
-    "schon in einem Rubrik-Feed gelesen": 7,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 17,
+    "schon in einem Rubrik-Feed gelesen": 5,
     "Sprachhinweis älter als 45 Tage": 5
   },
   "proposals": [
@@ -68,6 +68,21 @@
         }
       ],
       "dub": "ja",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "ProSieben MAXX feiert Heiligabend mit XXL-Anime-Marathon inklusive Premieren",
+      "articleUrl": "https://www.anime2you.de/news/1088443/prosieben-maxx-heiligabend-ghibli-marathon/",
+      "publishedAt": "2026-12-23",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "iso": "2026-12-24",
+          "context": "ren. Wir fassen zusammen. Zwei Free-TV-Premieren Den Auftakt macht am 24. Dezember 2026 um 09:10 Uhr der Fantasy-Film »Kikis kleiner Liefers"
+        }
+      ],
+      "dub": "unklar",
       "alreadyCurated": false
     },
     {

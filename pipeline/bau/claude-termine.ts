@@ -7,6 +7,7 @@ import { uebernahmeAus, uebernahmeZeile } from '../lib/anime2you-uebernahme.ts'
 import type { Bestand } from '../lib/anime2you-bestand.ts'
 import { ergaenzeProtokoll, LESER_DATEI, leserFuerBau, leserScharf, leserZeile, schattenLauf, type LeserEintrag, type LeserLauf, type LeserProtokoll } from '../lib/anime2you-leser.ts'
 import { istClaudeLesung } from '../lib/claude-lesung.ts'
+import { quellenName } from '../lib/meldungen.ts'
 import { todayIso } from '../../shared/time.ts'
 import type { Release, Title } from '../../shared/types.ts'
 
@@ -67,9 +68,25 @@ export function claudeDiscDoppelteEntfernen(releases: Release[]): Release[] {
     const r = releases[i]!
     if (r.platform !== 'disc' || !istClaudeLesung(r)) continue
     const tag = r.schedule.firstEpisodeDate
-    if (releases.some((o) => o !== r && o.platform === 'disc' && !istClaudeLesung(o) && o.titleId === r.titleId && o.schedule.firstEpisodeDate === tag)) entfernt.push(...releases.splice(i, 1))
+    const j = releases.findIndex((o) => o !== r && o.platform === 'disc' && !istClaudeLesung(o) && o.titleId === r.titleId && o.schedule.firstEpisodeDate === tag)
+    if (j < 0) continue
+    releases[j] = mitUeberholtenBelegen(releases[j]!, r)
+    entfernt.push(...releases.splice(i, 1))
   }
   return entfernt
+}
+
+/**
+ * Die überholten Belege der entfallenden Lesung (Artikel mit dem Tag vor einer Verschiebung) gehen an den bleibenden Eintrag, sonst wären sie mit ihr weg.
+ * Nur Belege mit `stand: 'ueberholt'` und neuer Adresse; ohne einen solchen bleibt der Eintrag unverändert.
+ */
+function mitUeberholtenBelegen(bleibt: Release, lesung: Release): Release {
+  const bekannt = new Set([...bleibt.sources, ...(bleibt.quellen ?? []).map((q) => q.url)])
+  const alt = (lesung.quellen ?? []).filter((q) => q.stand === 'ueberholt' && !bekannt.has(q.url))
+  if (!alt.length) return bleibt
+  const heute = todayIso()
+  const bisher = bleibt.quellen ?? bleibt.sources.map((url) => ({ url, name: quellenName(url), gesehenAm: heute, stand: 'aktuell' as const }))
+  return { ...bleibt, sources: [...bleibt.sources, ...alt.map((q) => q.url)], quellen: [...bisher, ...alt] }
 }
 
 /** Die Tageszeile des Leser-Schattens in `LESER_DATEI`; ein Fehler beim Schreiben stoppt den Bau nicht (er wird gemeldet), die Datei ist nur Messung. */

@@ -1,15 +1,17 @@
 /**
- * Fällige Termine bestätigen (23.12.2026): Führt JustWatch den Titel beim Anbieter des Termins mit deutschem Ton, verliert ein „im Angebot seit“-Termin
- * sein „≈“ (`estimated`) und ein Termin mit „offen“ seine Sprachfrage (`sprache`). Widerlegt wird hier nie: Ein fehlendes Angebot belegt nichts.
+ * Fällige Termine bestätigen (23.12.2026, Issue 7911 mit Nachtrag): Eine Meldung von Anime2You allein belegt den Anbieter nicht. Ein „im Angebot seit“-Termin
+ * verliert sein „≈“ (`estimated`) und ein Termin mit „offen“ seine Sprachfrage (`sprache`) erst, wenn eine zweite Quelle den Titel beim selben Anbieter,
+ * derselben Staffel und mit deutschem Ton nennt: JustWatch oder ein Handbeleg (`dub-confirmed.yaml`), am Starttag oder danach geprüft. Widerlegt wird hier nie.
  *
- * Nur wo die Angabe den ganzen Titel trägt: Film oder einstaffelige Serie (bei Mehrteilern sagt der Titelknoten nur „irgendwo in der Serie“, `jw-staffeln.ts`),
- * Komplettveröffentlichung oder Film (eine Wochenfolge belegt eine Titelangabe nicht), geprüft am Termintag oder danach. ADN bleibt aussen vor.
+ * Staffel: Film oder einstaffelige Serie zählt am Titel; bei mehreren Staffeln nur, wenn der Terminname „Staffel N“ nennt und JustWatch genau diese Staffel
+ * führt. Eine Wochenfolge belegt eine Titelangabe nicht. ADN bleibt aussen vor.
  */
 import { KEIN_STREAMING_FILM } from '../../shared/logic.ts'
 import type { Release } from '../../shared/types.ts'
 
 export interface JwAngebotKurz { anbieter: string; art: string; audio: string[] }
-export interface JwBefundKurz { geprueftAm?: string; ohneTreffer?: boolean; jwPfad?: string; angebote?: JwAngebotKurz[]; staffeln?: unknown[] }
+export interface JwBefundKurz { geprueftAm?: string; ohneTreffer?: boolean; jwPfad?: string; angebote?: JwAngebotKurz[]; staffeln?: { nr: number; angebote?: JwAngebotKurz[] }[] }
+export interface HandbelegKurz { anilistId: number; platform: string; dub?: boolean; checkedAt?: string; url?: string }
 
 const STREAMING = new Set(['FLATRATE', 'ADS', 'FREE'])
 /** JustWatchs Anbietername je Plattform ohne Kanal; ein Kanal heisst „<Kanal> Amazon Channel“. */
@@ -26,29 +28,48 @@ function passtAnbieter(r: Release, anbieter: string): boolean {
   return DIREKT[r.platform]?.test(anbieter) ?? false
 }
 
-/** Belegt JustWatch für diesen Release den ganzen Titel beim Anbieter mit deutschem Ton? */
+/** Die Angebote genau der Staffel des Termins; `undefined`, wenn JustWatch die Staffel nicht eindeutig trennt. */
+export function angeboteDerStaffel(r: Release, befund: JwBefundKurz): JwAngebotKurz[] | undefined {
+  const staffeln = befund.staffeln ?? []
+  if (r.releaseType === 'movie' || staffeln.length === 1) return befund.angebote
+  const nr = /\bStaffel (\d+)\b/.exec(r.name)?.[1]
+  return nr ? staffeln.find((s) => s.nr === Number(nr))?.angebote : undefined
+}
+
+/** Belegt JustWatch für diesen Release Anbieter, Staffel und deutschen Ton, geprüft am Starttag oder danach? */
 export function jwBelegtTitel(r: Release, befund: JwBefundKurz | undefined): boolean {
   const start = r.schedule.firstEpisodeDate
   if (!befund || befund.ohneTreffer || !befund.jwPfad || !start || (befund.geprueftAm ?? '') < start) return false
-  if (r.releaseType !== 'movie' && !(r.releaseType === 'batch' && befund.staffeln?.length === 1)) return false
-  return (befund.angebote ?? []).some((a) => STREAMING.has(a.art) && a.audio.includes('de') && passtAnbieter(r, a.anbieter))
+  if (r.releaseType !== 'movie' && r.releaseType !== 'batch') return false
+  return (angeboteDerStaffel(r, befund) ?? []).some((a) => STREAMING.has(a.art) && a.audio.includes('de') && passtAnbieter(r, a.anbieter))
+}
+
+/** Ein Handbeleg am selben Anbieter (ohne Kanal, den er nicht unterscheidet), deutsch, am Starttag oder danach. */
+function handbeleg(r: Release, belege: readonly HandbelegKurz[]): HandbelegKurz | undefined {
+  const start = r.schedule.firstEpisodeDate
+  if (!start || r.kanal) return undefined
+  return belege.find((b) => b.anilistId === r.titleId && b.platform === r.platform && b.dub === true && (b.checkedAt ?? '') >= start)
 }
 
 const imAngebot = (r: Release): boolean => r.dateMeaning === 'available-from' || (r.releaseType === 'movie' && !KEIN_STREAMING_FILM.has(r.platform))
 
-/** Bestätigt fällige Releases (Starttag bis heute); liefert die Kennungen und hängt JustWatch als Quelle an. */
-export function bestaetigeFaellige(releases: Release[], befunde: Record<string, JwBefundKurz>, heute: string): string[] {
+/** Bestätigt Releases, deren Starttag erreicht ist; liefert die Kennungen und hängt die zweite Quelle an. */
+export function bestaetigeFaellige(releases: Release[], befunde: Record<string, JwBefundKurz>, heute: string, belege: readonly HandbelegKurz[] = []): string[] {
   const bestaetigt: string[] = []
   for (const r of releases) {
     const geschaetzt = Boolean(r.schedule.estimated) && imAngebot(r)
     if ((!geschaetzt && r.sprache !== 'offen') || r.platform === 'adn' || r.widerlegt || (r.schedule.firstEpisodeDate ?? '9999') > heute) continue
     const befund = befunde[String(r.titleId)]
-    if (!jwBelegtTitel(r, befund)) continue
-    const url = `https://www.justwatch.com${befund!.jwPfad}`
+    const jw = jwBelegtTitel(r, befund)
+    const hand = jw ? undefined : handbeleg(r, belege)
+    if (!jw && !hand) continue
     if (geschaetzt) delete r.schedule.estimated
     if (r.sprache === 'offen') delete r.sprache
-    r.sources = [...(r.sources ?? []), url]
-    r.quellen = [...(r.quellen ?? []), { url, name: 'justwatch.com', gesehenAm: befund!.geprueftAm!, stand: 'aktuell' }]
+    const url = jw ? `https://www.justwatch.com${befund!.jwPfad}` : hand!.url
+    if (url) {
+      r.sources = [...(r.sources ?? []), url]
+      r.quellen = [...(r.quellen ?? []), { url, name: jw ? 'justwatch.com' : new URL(url).hostname.replace(/^www\./, ''), gesehenAm: (jw ? befund!.geprueftAm : hand!.checkedAt)!, stand: 'aktuell' }]
+    }
     bestaetigt.push(r.slug)
   }
   return bestaetigt

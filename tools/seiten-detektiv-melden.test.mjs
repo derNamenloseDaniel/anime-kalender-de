@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { HOECHSTENS, ISSUE_JE_REGEL, ISSUE_TITEL, SEITEN, findeIssue, issueAbgleichen, issueKoerper, main, meldungsText, neueZeilen, stempel } from './seiten-detektiv-melden.mjs'
+import { HOECHSTENS, ISSUE_JE_REGEL, ISSUE_TITEL, SEITEN, VERLAUF_TAGE, findeIssue, issueAbgleichen, issueKoerper, main, meldungsText, neueZeilen, stempel, verlaufNach } from './seiten-detektiv-melden.mjs'
 
 const JETZT = new Date('2026-12-21T20:00:00Z')
 const treffer = (...ids) => ids.map((id) => ({ schluessel: id, text: `Fund ${id}`, ort: `/t/${id}/` }))
@@ -121,3 +121,34 @@ assert.match(meldungsText(regel('DD-27', ['1', '2'])), /^Seiten-Detektiv DD-27 \
   }
 }
 console.log('ok seiten-detektiv-melden')
+
+// Kennzahl DD-52 mit Verlauf: die Zahlen aus dem bisherigen Issue bleiben, ein Wert je Tag, höchstens 30 Tage.
+{
+  const mit = (tag, anzahl) => ({ stand: `${tag}T08:00:00.000Z`, datensatz: tag, regeln: [{ id: 'DD-52', name: 'x', folge: 'y', geprueft: 9, messung: false, anzahl, treffer: [] }] })
+  const erst = issueKoerper(mit('2026-12-23', 122))
+  assert.match(erst, /<!-- dd52-verlauf 2026-12-23:122 -->/)
+  const dann = issueKoerper(mit('2026-12-24', 90), '', erst)
+  assert.match(dann, /<!-- dd52-verlauf 2026-12-23:122,2026-12-24:90 -->/)
+  assert.match(dann, /23\.12\.: 122 · 24\.12\.: 90/)
+  assert.match(issueKoerper(mit('2026-12-24', 80), '', dann), /2026-12-23:122,2026-12-24:80 -->/)
+  const voll = verlaufNach(mit('2027-02-01', 1), `<!-- dd52-verlauf ${Array.from({ length: VERLAUF_TAGE }, (_, i) => `2027-01-${String(i + 1).padStart(2, '0')}:${i}`).join(',')} -->`)
+  assert.equal(voll.length, VERLAUF_TAGE)
+  assert.deepEqual(voll.at(-1), ['2027-02-01', '1'])
+  assert.equal(voll[0][0], '2027-01-02')
+  assert.doesNotMatch(issueKoerper({ stand: '2026-12-23T08:00:00.000Z', datensatz: 'x', regeln: [] }), /dd52-verlauf/)
+}
+console.log('✓ Verlauf der Kennzahl')
+
+// Verlauf sortiert, und das Aktualisieren des Issues liest den bisherigen Verlauf.
+{
+  const stand = { stand: '2026-12-24T08:00:00.000Z', datensatz: 'x', regeln: [{ id: 'DD-52', name: 'x', folge: 'y', geprueft: 9, messung: false, anzahl: 7, treffer: [{ schluessel: 'a', text: 't' }] }] }
+  assert.deepEqual(verlaufNach(stand, '<!-- dd52-verlauf 2026-12-23:9,2026-12-21:5 -->').map((p) => p[0]), ['2026-12-21', '2026-12-23', '2026-12-24'])
+  const aufrufe = []
+  const gh = (args, body) => {
+    aufrufe.push(body)
+    return body ? undefined : [{ number: 9, title: ISSUE_TITEL, body: '<!-- dd52-verlauf 2026-12-23:9 -->' }]
+  }
+  issueAbgleichen(stand, { gh, repo: 'o/r' })
+  assert.match(aufrufe.at(-1).body, /dd52-verlauf 2026-12-23:9,2026-12-24:7 -->/)
+}
+console.log('✓ Verlauf beim Aktualisieren')

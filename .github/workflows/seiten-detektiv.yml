@@ -45,3 +45,28 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           LAUF_ADRESSE: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: node tools/seiten-detektiv-melden.mjs issue "$RUNNER_TEMP/seiten-detektiv.json" | tee -a "$GITHUB_STEP_SUMMARY"
+
+  # **Die Seite bedienen** (Issue 7883): eigener Job, damit ein Absturz hier die Rechnung oben nicht mitreißt. Funde (Exit 1) machen den Lauf nicht rot und stehen in der
+  # Zusammenfassung; rot wird er nur, wenn nichts geprüft werden konnte (Exit 2) oder das Werkzeug abstürzt.
+  bedienung:
+    name: Seite bedienen
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: ./.github/actions/kette-einrichten
+        with:
+          playwright: 'true'
+
+      - name: Seite bauen
+        run: npx vite build
+
+      - name: Bedienen
+        shell: bash
+        run: |
+          code=0
+          node tools/seiten-bedienung.mjs | tee -a "$GITHUB_STEP_SUMMARY" || code=$?
+          if [ "$code" -gt 1 ]; then exit "$code"; fi

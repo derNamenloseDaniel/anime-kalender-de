@@ -130,6 +130,44 @@ try {
   erwarte('ein Titel mit beiden Schreibweisen: beide Wege bekommen das Ja', urteile(960024), [true, true])
   erwarte('mehrdeutig gemeldet über die Schreibweisen hinweg', je.mehrdeutig.map((m) => m.titleId), [960022, 960023])
 
+  /* Befund nur unter anderer Schreibweise: er zählt, wenn er nachweislich diesem Titel gehört. */
+  const MIT_DE = (kennung: string) => `https://www.crunchyroll.com/de/watch/${kennung}`
+  const OHNE = (kennung: string) => CR(kennung)
+  const video = (name: string, mehr: object = {}) => ({ herkunft: 'video', dub: true, titel: name, geprueftAm: '2026-12-14', ...mehr })
+  const zwilling = [
+    titel(960030, 'DanMachi: Arrow of the Orion', [weg(MIT_DE('FILM1'), JW)]),
+    titel(960031, 'Deutscher Name', [weg('http://crunchyroll.com/de/watch/FILM2')], { titleEn: 'given The Movie: To the Sea' }),
+    titel(960032, 'Karakai Jozu no Takagi-san: Staffel 2', [weg(MIT_DE('FOLGE'))]),
+    titel(960033, 'Aoashi', [weg(MIT_DE('STAFFEL'))], { titleEn: 'Aoashi Season 2' }),
+    titel(960034, 'Geteilter Film', [weg(MIT_DE('GETEILT'))]),
+    titel(960035, 'Geteilter Film: Recap', [weg(MIT_DE('GETEILT'))]),
+    titel(960036, 'Juenger ist Nein', [weg(MIT_DE('ALT'))]),
+    titel(960037, 'Juenger ist Ja', [weg(MIT_DE('NEU'))]),
+    titel(960038, 'Genauer Befund offen', [weg(MIT_DE('GENAU'))]),
+    titel(960039, 'Ohne Befundname', [weg(MIT_DE('NAMENLOS'))]),
+  ]
+  const zw = befundAnSpaetenWegen(zwilling, {
+    [OHNE('FILM1')]: video('DanMachi: Arrow of the Orion'),
+    [OHNE('FILM2')]: video('given The Movie: To the Sea'),
+    [OHNE('FOLGE')]: video('Ratzefummel / Klassendienst'),
+    [OHNE('STAFFEL')]: video('Season 2'),
+    [OHNE('GETEILT')]: video('Geteilter Film'),
+    [OHNE('ALT')]: video('Juenger ist Nein'),
+    'https://crunchyroll.com/watch/ALT': video('Juenger ist Nein', { dub: false, geprueftAm: '2026-12-20' }),
+    [OHNE('NEU')]: video('Juenger ist Ja', { dub: false }),
+    'https://crunchyroll.com/watch/NEU': video('Juenger ist Ja', { geprueftAm: '2026-12-21' }),
+    'http://crunchyroll.com/de/watch/NEU': { herkunft: 'offen', geprueftAm: '2026-12-22' },
+    [MIT_DE('GENAU')]: { herkunft: 'offen', geprueftAm: '2026-12-22' },
+    [OHNE('GENAU')]: video('Genauer Befund offen'),
+    [OHNE('NAMENLOS')]: { herkunft: 'video', dub: true, geprueftAm: '2026-12-14' },
+  })
+  const zwDub = (id: number) => zwilling.find((t) => t.id === id)!.streams[0]!.dub
+  erwarte('andere Schreibweise, Name des Werks: das Ja kommt an', [960030, 960031, 960037].map(zwDub), [true, true, true])
+  erwarte('andere Schreibweise: Folgenname, nur Staffelnummer, ohne Name, genauer Befund offen: kein Urteil', [960032, 960033, 960039, 960038].map(zwDub), [undefined, undefined, undefined, undefined])
+  erwarte('andere Schreibweise, geteilte Seite: kein Urteil, auch bei passendem Namen', [960034, 960035].map(zwDub), [undefined, undefined])
+  erwarte('andere Schreibweise: das jüngere Nein gilt', [zwDub(960036), zw.neinOffen], [undefined, 1])
+  erwarte('nicht belegt, gemeldet', (zw.ungeprueft ?? []).map((m) => m.titleId), [960032, 960033, 960034, 960035, 960039])
+
   /* Der Bau liest die Datei selbst: gleiche Fälle, frische Titel, Befund aus der Kulisse. */
   writeFileSync(join(kulisse, 'data', 'crunchyroll-offene.json'), JSON.stringify(offene))
   const { uebernehmeSpaeteBefunde } = await import('./bau/offene-befunde-spaet.ts')

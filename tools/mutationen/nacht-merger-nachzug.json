@@ -188,13 +188,13 @@
     ]
   },
   {
-    "name": "tools/nacht-merger.mjs:542 Ablauf: Riegel zählt nicht",
+    "name": "tools/nacht-merger.mjs:547 Ablauf: Riegel zählt nicht",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",
         "suche": "  z.nachzuege += 1\n  welt.zeile(nachzugZeile(pr, r))",
         "ersetze": "  welt.zeile(nachzugZeile(pr, r))",
-        "zeile": 542
+        "zeile": 547
       }
     ],
     "tests": [
@@ -202,13 +202,13 @@
     ]
   },
   {
-    "name": "tools/nacht-merger.mjs:525 Ablauf: Vorgänger nie gefragt",
+    "name": "tools/nacht-merger.mjs:530 Ablauf: Vorgänger nie gefragt",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",
         "suche": "if (nachzugGrund(voll)?.startsWith('nicht abgenommen'))",
         "ersetze": "if (false)",
-        "zeile": 525
+        "zeile": 530
       }
     ],
     "tests": [
@@ -216,13 +216,13 @@
     ]
   },
   {
-    "name": "tools/nacht-merger.mjs:324 Ablauf: Kandidat ohne Vorgänger-Prüfung",
+    "name": "tools/nacht-merger.mjs:329 Ablauf: Kandidat ohne Vorgänger-Prüfung",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",
         "suche": "if (urteil.freigabeFehlt === true) {",
         "ersetze": "if (false) {",
-        "zeile": 324
+        "zeile": 329
       }
     ],
     "tests": [
@@ -230,13 +230,13 @@
     ]
   },
   {
-    "name": "tools/nacht-merger.mjs:663 Ablauf: DIRTY-PRs auf main nie nachgezogen",
+    "name": "tools/nacht-merger.mjs:668 Ablauf: DIRTY-PRs auf main nie nachgezogen",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",
         "suche": "for (const pr of dirty.filter((p) => !aufZug(p))) unionNachzugFall(welt, pr, z)",
         "ersetze": "",
-        "zeile": 663
+        "zeile": 668
       }
     ],
     "tests": [
@@ -250,7 +250,7 @@
         "datei": "tools/nacht-merger.mjs",
         "suche": "zugNachzug(welt, z, dirty.filter(aufZug))",
         "ersetze": "zugNachzug(welt, z)",
-        "zeile": 662
+        "zeile": 667
       }
     ],
     "tests": [

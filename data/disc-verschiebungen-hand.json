@@ -16,6 +16,13 @@
       ]
     },
     {
+      "articleUrl": "https://www.anime2you.de/news/1056385/22-verschiebungen-animoon-crunchyroll-peppermint/",
+      "publishedAt": "2026-10-02",
+      "verschiebungen": [
+        { "titel": "Inazuma Eleven: The Movie - Team Oger greift an", "alt": "2026-11-06", "neu": "2026-12-18" }
+      ]
+    },
+    {
       "articleUrl": "https://www.anime2you.de/news/1061001/neun-animoon-crunchyroll-hardball-disc-verschiebungen/",
       "publishedAt": "2026-10-16",
       "verschiebungen": [
@@ -23,10 +30,18 @@
       ]
     },
     {
+      "articleUrl": "https://www.anime2you.de/news/1072337/animoon-polyband-20-disc-verschiebungen/",
+      "publishedAt": "2026-11-17",
+      "verschiebungen": [
+        { "titel": "Inazuma Eleven: The Movie - Team Oger greift an", "alt": "2026-12-18", "neu": "2027-01-29" }
+      ]
+    },
+    {
       "articleUrl": "https://www.anime2you.de/news/1087082/22-animoon-ksm-polyband-disc-termine-verschoben/",
       "publishedAt": "2026-12-19",
       "verschiebungen": [
-        { "titel": "A New Dawn", "alt": "2026-12-11", "neu": "2026-12-18" }
+        { "titel": "A New Dawn", "alt": "2026-12-11", "neu": "2026-12-18" },
+        { "titel": "Inazuma Eleven: The Movie - Team Oger greift an", "alt": "2027-01-29", "neu": "2027-03-26" }
       ]
     }
   ]

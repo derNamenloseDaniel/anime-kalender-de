@@ -50,13 +50,13 @@ const pr = (nummer, o = {}) => ({
 })
 
 /**
- * Attrappe-Welt mit Uhr: `o.dauer` = ms je Schritt (lesen, nachrechnen, status, anker, merge), `o.wirft` = { schritt: [Nummern] },
+ * Attrappe-Welt mit Uhr: `o.dauer` = ms je Schritt (lesen, nachrechnen, status, anker, zugtests, merge), `o.wirft` = { schritt: [Nummern] },
  * `o.anker` = Antwort je PR (sonst sauber).
  */
 function welt(prs, o = {}) {
   const log = { zeilen: [], aufrufe: [], gemergt: [] }
   let uhr = 1_000_000
-  const dauer = { lesen: 0, nachrechnen: 0, status: 0, anker: 0, merge: 0, ...o.dauer }
+  const dauer = { lesen: 0, nachrechnen: 0, status: 0, anker: 0, zugtests: 0, merge: 0, ...o.dauer }
   const schritt = (name, n, f) => {
     log.aufrufe.push(`${name} ${n}`)
     uhr += dauer[name]
@@ -78,6 +78,7 @@ function welt(prs, o = {}) {
     mergeStatus: (n) => schritt('status', n, () => 'CLEAN'),
     nachrechnen: (n) => schritt('nachrechnen', n, () => ({ exit: 0, text: 'Exit 0' })),
     ankerRot: (p) => schritt('anker', p.nummer, () => o.anker?.[p.nummer] ?? { unklar: null, fehler: [] }),
+    zugTests: (p) => schritt('zugtests', p.nummer, () => o.zugTests?.[p.nummer] ?? { art: 'frei', zeilen: [] }),
     bauCommittet: () => false,
     bestandRot: () => false,
     merge: (p) => schritt('merge', p.nummer, () => log.gemergt.push(p.nummer)),
@@ -153,6 +154,23 @@ pruefe('zeitZeile: ohne Schritt nur die Summe', zeitZeile(8, new Map(), 0) === '
   pruefe('Zug-Riegel 1: der zurückgestellte #118 trifft in Runde 2 auf den Riegel', r3.gemergt.join() === '117' && zeilen(drei, /^ÜBERSPRUNGEN #118: Riegel: höchstens 1 Merges/).length === 1 && zeilen(drei, /^ZEIT #118:/).length === 1, JSON.stringify(drei.log.zeilen))
 }
 
+{
+  // Prüfungen auf zug + PR (`zug-tests.mjs`, 22.12.2026): letztes Tor, eigene Zeit (200 s sprengen die 180 s je PR nicht), rot sperrt nur diesen PR und zieht zug nach
+  const aufZug = (nummer) => pr(nummer, { zugAktiv: true, basis: 'zug', zugUeberschneidung: [], hinterZug: 2, erstellt: `2026-11-01T01:00:${nummer - 100}Z` })
+  const w = welt([aufZug(121), aufZug(122), aufZug(123), pr(124)], { dauer: { zugtests: 200_000 }, zugTests: { 122: { art: 'rot', grund: 'tools/a.test.ts', zeilen: [] } } })
+  w.nachziehen = () => 'f'.repeat(40)
+  const r = lauf(w, { hoechstens: 5 })
+  pruefe('Zug-Tests: rot hält nur #122 auf', r.gemergt.join() === '124,121,123', JSON.stringify([r.gemergt, w.log.zeilen]))
+  pruefe('Zug-Tests: gefragt wird nur für PRs auf zug, nach der Ankerprüfung', reihe(w, /^zugtests/) === '121,122,123' && w.log.aufrufe.indexOf('anker 121') < w.log.aufrufe.indexOf('zugtests 121'), JSON.stringify(w.log.aufrufe))
+  pruefe('Zug-Tests: #122 nennt die Prüfung und wird nachgezogen', zeilen(w, /^NICHT GEMERGT #122: ZUG-TESTS ROT: tools\/a\.test\.ts$/).length === 1 && zeilen(w, /^NACHGEZOGEN #122:/).length === 1, JSON.stringify(w.log.zeilen))
+  const spaet = welt([aufZug(125)])
+  spaet.offene = () => {
+    spaet.warte(800_001)
+    return [aufZug(125)]
+  }
+  pruefe('Zug-Tests: 800 s nach Laufbeginn reicht die Zeit bis zum Job-Ende nicht, der PR kommt im nächsten Lauf dran', lauf(spaet, { hoechstens: 5 }).gemergt.length === 0 && zeilen(spaet, /^ÜBERSPRUNGEN #125: Zeit bis zum Job-Ende reicht nicht/).length === 1 && reihe(spaet, /^zugtests/) === '', JSON.stringify(spaet.log.zeilen))
+  pruefe('Zug-Tests: eigener Schritt in der Zeitzeile', /anker 0\.0 s, zugtests 200\.0 s/.test(zeilen(w, /^ZEIT #121:/)[0]), zeilen(w, /^ZEIT #121:/)[0])
+}
 {
   // Grenze: schon ein Commit hinter der Spitze zählt als absehbar langsam, null nicht
   const w = welt([pr(36, { hinterZug: 1 }), pr(37, { hinterZug: 0 })])

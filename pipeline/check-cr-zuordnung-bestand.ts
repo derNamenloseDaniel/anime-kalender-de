@@ -9,6 +9,7 @@ import type { StreamLink, Title } from '../shared/types.ts'
 import { crStaffeln, entferneFremdeNachStaffeln, kennungAusAdresse } from './bau/cr-serie-geteilt.ts'
 import { fehlerZahl, pruefe } from './lib/cr-zuordnung-pruefe.ts'
 import { beurteile, type CrDubData } from './lib/crunchyroll-dub.ts'
+import { melde } from './lib/quarantaene.ts'
 import { readJson, ROOT } from './lib/util.ts'
 
 console.log('Crunchyroll-Zuordnung am gebauten Bestand\n')
@@ -44,7 +45,7 @@ console.log('Crunchyroll-Zuordnung am gebauten Bestand\n')
   const UNTERGRENZE = 300
   pruefe(
     `die Auswertung liefert auf dem echten Bestand mindestens ${UNTERGRENZE} Urteile (Stand 23.08.2026: 470)`,
-    crDub.serien.length === 0 || urteile >= UNTERGRENZE,
+    urteile >= UNTERGRENZE,
     urteile,
   )
 }
@@ -124,7 +125,7 @@ console.log('Crunchyroll-Zuordnung am gebauten Bestand\n')
 
 /* Gegenprobe auf dem gebauten Bestand (07.10.2026, Black Butler): Kein Titel hängt an einer Crunchyroll-Serie, deren Staffeln alle anderen Titeln gehören. */
 {
-  const roh = readJson<Title[] | { titles?: Title[] }>('public/data/titles.json', [])
+  const roh = readJson<Title[] | { titles?: Title[] }>(resolve(ROOT, 'public/data/titles.json'), [])
   const liste = Array.isArray(roh) ? roh : (roh.titles ?? [])
   const titel = new Map(liste.map((t) => [t.id, { ...t, streams: [...t.streams] }]))
   const weg = entferneFremdeNachStaffeln(titel, kennungAusAdresse(), crStaffeln())
@@ -133,8 +134,13 @@ console.log('Crunchyroll-Zuordnung am gebauten Bestand\n')
   const mitWeg = (herkunft?: StreamLink['herkunft']) => ({ streams: [{ platform: 'primevideo', url: 'https://x/p', herkunft }] }) as unknown as Title
   pruefe('Fixture: ein JustWatch-Kaufweg zählt nicht als erraten', erraten(mitWeg('justwatch')) === 0)
   pruefe('Fixture-Kontrolle: derselbe Weg ohne Herkunft zählt als erraten', erraten(mitWeg(undefined)) === 1)
-  pruefe('Titel nur bei aniSearch tragen keinen erratenen Weg', liste.every((t) => t.id < 10_000_000 || !erraten(t)), liste.filter((t) => t.id >= 10_000_000 && erraten(t)).map((t) => t.titleEn ?? t.id).slice(0, 5))
-  pruefe('im Bestand hängt kein Titel an einer Crunchyroll-Serie, die ihm nicht gehört', weg === 0, [...titel.values()].filter((t, i) => t.streams.length !== liste[i]!.streams.length).map((t) => t.titleEn ?? t.id).slice(0, 8))
+  const nurAnisearch = liste.filter((t) => t.id >= 10_000_000 && erraten(t))
+  const fremd = [...titel.values()].filter((t, i) => t.streams.length !== liste[i]!.streams.length)
+  for (const t of nurAnisearch) melde(t.id, 'cr-zuordnung', 'Weg ohne Herkunft an einem Titel, den nur aniSearch führt')
+  for (const t of fremd) melde(t.id, 'cr-zuordnung', 'Crunchyroll-Weg an der Serie eines anderen Titels')
+  const namen = (titelListe: Title[]) => titelListe.map((t) => t.titleEn ?? t.id).slice(0, 8)
+  pruefe('Titel nur bei aniSearch tragen keinen erratenen Weg', !nurAnisearch.length, namen(nurAnisearch))
+  pruefe('im Bestand hängt kein Titel an einer Crunchyroll-Serie, die ihm nicht gehört', liste.length > 0 && weg === 0, namen(fremd))
 }
 
 const fehler = fehlerZahl()

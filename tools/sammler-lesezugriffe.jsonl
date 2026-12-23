@@ -227,3 +227,5 @@
 {"datei":"pipeline/check-aniverse-wird-kanal-abschluss.ts","liest":"data/anisearch-dubs.json","grund":"setzt Testmarken über setzeMarkenFuerPruefung in einer Kulisse (AK_ROOT), liest die Datei nicht"}
 {"datei":"pipeline/check-cr-fremde-serie-bestand.ts","liest":"data/crunchyroll-dub.json","grund":"Bestandsprüfung: Serienliste der Crunchyroll-Dubs als Ganzes, kein fester Schlüssel"}
 {"datei":"pipeline/check-cr-fremde-serie-bestand.ts","liest":"data/crunchyroll-de-kennungen.json","grund":"Bestandsprüfung: alle gesuchten Kennungen als Ganzes, kein fester Schlüssel"}
+{"datei":"pipeline/check-cr-zuordnung-bestand.ts","liest":"data/crunchyroll-dub.json","grund":"Bestandsprüfung: Serienliste der Crunchyroll-Dubs als Ganzes, kein fester Schlüssel"}
+{"datei":"pipeline/check-cr-zuordnung-bestand.ts","liest":"data/cr-katalog-de.json","grund":"Bestandsprüfung: alle Katalogeinträge mit deutscher Tonspur als Ganzes, kein fester Schlüssel"}

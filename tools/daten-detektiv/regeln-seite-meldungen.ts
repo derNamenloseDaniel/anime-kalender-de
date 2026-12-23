@@ -53,7 +53,7 @@ export function verpasstGegenPanel(b: Bestand, karte: KartenHtml = karteVon(b)):
   const je = new Map(b.titles.map((t) => [t.id, t]))
   const treffer: Treffer[] = []
   let geprueft = 0
-  for (const e of ordneVerpasst(s.events, new Set(je.keys()), {}, heute, uhr)) {
+  for (const e of ordneVerpasst(s.events, new Set(je.keys()), {}, heute, uhr, s.verfuegbar)) {
     const t = je.get(e.titelId)!
     const bezug = bezugAufKarte(karte(e, t))
     const panel = folgenDesKastens(s.antwortVon(t))
@@ -124,7 +124,7 @@ export function kalenderknopfOhneTermin(b: Bestand, kasten: KastenSicht = kasten
 /** Das Feld „gesehen bis“ eines Favoriten als HTML, leer ohne Feld. */
 export type FeldHtml = (t: Title) => string
 
-const feldVon = (b: Bestand): FeldHtml => {
+export const feldVon = (b: Bestand): FeldHtml => {
   const s = sichtVon(b)
   const data = { events: s.events, releasesByTitle: jeTitel(s.releases) } as Pick<Dataset, 'events' | 'releasesByTitle'> as Dataset
   return (t) => renderToStaticMarkup(h(Fortschritt, { data, title: s.panelTitel(t), antwort: s.antwortVon(t) }))

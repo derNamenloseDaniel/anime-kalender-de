@@ -46,7 +46,7 @@ const spaet = new Set(schluessel(quellen.get(join(LIB, 'i18n-spaet.ts')) ?? ''))
 const frueh = readdirSync(LIB).filter((n) => /^i18n(-[a-z]+)?\.tsx?$/.test(n) && !/spaet|knoten/.test(n)).flatMap((n) => schluessel(quellen.get(join(LIB, n)) ?? ''))
 pruefe('die späten Texte sind nicht leer', spaet.size > 400, spaet.size)
 pruefe('kein Schlüssel steht in der frühen und der späten Tafel', frueh.every((k) => !spaet.has(k)), frueh.filter((k) => spaet.has(k)))
-pruefe('Fall: Wurzel ohne Import wird erkannt', nachgeladeneWurzeln(new Map([['/x/a.tsx', "x(() => import('./B.tsx'))"]])).join() === '/x/B.tsx')
+pruefe('Fall: Wurzel ohne Import wird erkannt', nachgeladeneWurzeln(new Map([['/x/a.tsx', "x(() => import('./B.tsx'))"]])).join() === resolve('/x/B.tsx'))
 pruefe('Fall: typeof import zählt nicht', nachgeladeneWurzeln(new Map([['/x/a.tsx', "T<typeof import('./B.tsx').B>"]])).length === 0)
 
 if (fehler) {

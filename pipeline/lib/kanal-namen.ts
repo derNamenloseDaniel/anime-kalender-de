@@ -5,8 +5,15 @@
  * Kanal-Angebot nicht gibt (A Silent Voice).
  */
 export function kanalNamen(note: string | undefined): string[] {
+  return aboKennungen(note)
+    .map((a) => a.replace(/de$/, ''))
+    .filter((a) => a !== 'prime')
+}
+
+/** Alle Abos der Notiz, wie die Seite sie nennt („prime“, „aniversede“, „rtlde“), klein geschrieben. */
+export function aboKennungen(note: string | undefined): string[] {
   return (/Abos: ([^—]*?)(?:, zugang=|, Seitenadresse|\s—|$)/.exec(note ?? '')?.[1] ?? '')
     .split(/,\s*/)
-    .map((a) => a.replace(/\s*\(.*?\)\s*/g, '').trim().toLowerCase().replace(/de$/, ''))
-    .filter((a) => a && a !== 'prime' && a !== 'keine angabe')
+    .map((a) => a.replace(/\s*\(.*?\)\s*/g, '').trim().toLowerCase())
+    .filter((a) => a && a !== 'keine angabe')
 }

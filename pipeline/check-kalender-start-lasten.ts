@@ -65,7 +65,7 @@ const TERMINE: Termin[] = [
   t(1, '2026-12-09', 5, { time: '12:00' }), // erschienen: Uhrzeit vorbei
   t(1, '2026-12-09', 6, { time: '18:00' }), // noch nicht
   t(1, '2026-12-16', 7),
-  t(2, '2026-12-09', 2), // ohne Uhrzeit: der ganze Tag zählt
+  t(2, '2026-12-09', 2), // ohne Uhrzeit: zählt ab 23:59
   t(2, '2026-12-02', 1, { staffelVersatz: 0 }),
   t(2, '2026-12-03', 9, { platform: 'tv' }), // Fernsehen zählt nicht
   t(3, '2026-11-01', 13, { staffelVersatz: 12 }), // Staffelzählung: Folge 1
@@ -75,8 +75,9 @@ const TERMINE: Termin[] = [
 ]
 pruefe('neueste: Uhrzeit heute vorbei, spätere nicht', neuesteErschienen(TERMINE, 1, HEUTE, JETZT), 5)
 pruefe('neueste: abends zählt Folge 6', neuesteErschienen(TERMINE, 1, HEUTE, '18:00'), 6)
-pruefe('neueste: eine Woche später Folge 7', neuesteErschienen(TERMINE, 1, '2026-12-16', '00:00'), 7)
-pruefe('neueste: ohne Uhrzeit zählt der ganze Tag, Fernsehen nicht', neuesteErschienen(TERMINE, 2, HEUTE, '00:00'), 2)
+pruefe('neueste: eine Woche später Folge 7', neuesteErschienen(TERMINE, 1, '2026-12-16', '23:59'), 7)
+pruefe('neueste: ohne Uhrzeit erst ab 23:59, Fernsehen nicht', neuesteErschienen(TERMINE, 2, HEUTE, '23:58'), 1)
+pruefe('neueste: ab 23:59 zählt sie', neuesteErschienen(TERMINE, 2, HEUTE, '23:59'), 2)
 pruefe('neueste: Staffelzählung und Sichtung', neuesteErschienen(TERMINE, 3, HEUTE, JETZT), 1)
 pruefe('neueste: Katalog bis Folge 12', neuesteErschienen(TERMINE, 4, HEUTE, JETZT), 12)
 pruefe('neueste: nur Zukunft ist 0', neuesteErschienen(TERMINE, 5, HEUTE, JETZT), 0)
@@ -93,7 +94,7 @@ pruefe('Karte: nicht die neueste Folge, keine Marke', neuAnKarte(TERMINE, 1, 3, 
 pruefe('Karte: ohne Eintrag (bis fehlt) 0', neuAnKarte(TERMINE, 1, undefined, karte(TERMINE[2]!), HEUTE, JETZT), 0)
 pruefe('Karte: letzte Folge der Karte zählt', neuAnKarte(TERMINE, 1, 4, karte(TERMINE[1]!, TERMINE[2]!), HEUTE, JETZT), 1)
 pruefe('Karte: Staffelzählung, Folge 1 der Staffel', neuAnKarte(TERMINE, 3, 0, karte(TERMINE[8]!), HEUTE, JETZT), 1)
-pruefe('Karte: zweiter Titel, bis 1 → 1 neu', neuAnKarte(TERMINE, 2, 1, karte(TERMINE[5]!), HEUTE, JETZT), 1)
+pruefe('Karte: zweiter Titel, bis 1 → 1 neu', neuAnKarte(TERMINE, 2, 1, karte(TERMINE[5]!), HEUTE, '23:59'), 1)
 pruefe('Karte: leere Karte 0', neuAnKarte(TERMINE, 2, 1, [], HEUTE, JETZT), 0)
 
 // Der Merker je Liste: wächst dieselbe Liste, zählt der neue Termin sofort mit.

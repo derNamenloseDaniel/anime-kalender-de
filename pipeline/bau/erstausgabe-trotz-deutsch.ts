@@ -12,7 +12,7 @@ import type { Title } from '../../shared/types.ts'
 /** Ein Weg, dessen deutsche Folgen für diesen Titel gemessen sind. `dub: true` ohne Folgenbereich kann geerbt oder nur angekündigt sein. */
 const nenntDeutscheFolgen = (s: Title['streams'][number]): boolean => s.dub === true && !s.dubAbgeleitet && (s.dubRanges ?? []).some((r) => r.dub)
 
-/** Nimmt `deErstausgabe` mit künftigem Tag von Titeln, deren deutsche Fassung am Weg oder per Handbeleg gemessen ist; liefert die Kennungen. */
+/** Nimmt den künftigen Tag samt Verlag aus `deErstausgabe` von Titeln, deren deutsche Fassung am Weg oder per Handbeleg gemessen ist; liefert die Kennungen. */
 export function streicheKuenftigeErstausgabe(titles: Iterable<Title>, checks: readonly DubCheck[], heute: string): number[] {
   const handJa = new Set(checks.filter((c) => c.dub === true && c.available !== false).map((c) => c.anilistId)) // dub-lesart: handbeleg – gemessenes Ja des Belegs, nicht abgeleitet
   const gestrichen: number[] = []
@@ -20,7 +20,9 @@ export function streicheKuenftigeErstausgabe(titles: Iterable<Title>, checks: re
     const von = t.deErstausgabe?.von
     if (!von || von <= heute) continue
     if (!handJa.has(t.id) && !t.streams.some(nenntDeutscheFolgen)) continue
-    delete t.deErstausgabe
+    /* Tag, Ende, Zeitraum und Verlag gehören zu der kommenden Ausgabe; `synchro` und `teil` sagen etwas über die Fassung (Belegstärke zählt `synchro`). */
+    const { von: _v, bis: _b, zeitraum: _z, publisher: _p, ...fassung } = t.deErstausgabe!
+    t.deErstausgabe = fassung
     gestrichen.push(t.id)
   }
   return gestrichen

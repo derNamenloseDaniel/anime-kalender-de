@@ -1,0 +1,5 @@
+kategorie: bugfix
+text: Zwei Filme zeigen Deutsch bei Crunchyroll
+untertitel: Given und Danmachi, bisher ohne Urteil
+wartetAuf: "Nächster Bau nach diesem PR. Probe: public/data/titles.json, Titel 175199 (Given: The Movie - To the Sea) und 101166 (Danmachi: Is It Wrong to Try to Pick Up Girls in a Dungeon? Arrow of the Orion) tragen am Crunchyroll-Weg dub true. Ändert sich nichts, wird der Eintrag gelöscht."
+seit: '2026-12-23'

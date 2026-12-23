@@ -40,15 +40,13 @@ export function namensWoerter(name: string | null | undefined): string[] {
 const schluessel = (woerter: string[]): string => [...woerter].sort().join(' ')
 const hauptnamen = (t: Benannt): string[] => [t.titleDe, t.titleEn, t.titleRomaji].filter((n): n is string => Boolean(n))
 
-/** Alle Titel unter ihren tragenden Wörtern. */
-export type Namensverzeichnis = Map<string, Benannt[]>
+/** Je Name (seine tragenden Wörter) ein Titel, der ihn trägt; tragen ihn mehrere, genügt einer. */
+export type Namensverzeichnis = Map<string, Benannt>
 
 export function namensverzeichnis(titel: Iterable<Benannt>): Namensverzeichnis {
   const aus: Namensverzeichnis = new Map()
   for (const t of titel) {
-    for (const k of new Set(hauptnamen(t).map((n) => schluessel(namensWoerter(n))))) {
-      if (k) aus.set(k, [...(aus.get(k) ?? []), t])
-    }
+    for (const n of hauptnamen(t)) aus.set(schluessel(namensWoerter(n)), t)
   }
   return aus
 }
@@ -65,7 +63,7 @@ function sagtNichtsNeues(woerter: string[], unser: Benannt): boolean {
 export function fremderTitel(name: string | null | undefined, unser: Benannt, verzeichnis: Namensverzeichnis): Benannt | undefined {
   const woerter = namensWoerter(name)
   if (!woerter.length || sagtNichtsNeues(woerter, unser)) return undefined
-  return verzeichnis.get(schluessel(woerter))?.find((t) => t.id !== unser.id)
+  return verzeichnis.get(schluessel(woerter))
 }
 
 /** Ein Block, der nur „OVA“, „OADs“ oder „Specials“ heißt. */

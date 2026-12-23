@@ -156,7 +156,7 @@ const fremdTitel = [
   { id: 960, titleDe: 'Steins;Gate', streams: [{ platform: 'crunchyroll', url: 'https://www.crunchyroll.com/de/steinsgate' }] },
   { id: 961, titleDe: 'Steins;Gate 0', streams: [] },
   { id: 962, titleDe: 'Hunter × Hunter', streams: [{ platform: 'crunchyroll', url: 'https://www.crunchyroll.com/de/hunter-x-hunter' }] },
-  { id: 963, titleDe: 'Higurashi: When They Cry Sotsu', streams: [{ platform: 'crunchyroll', url: 'https://www.crunchyroll.com/higurashi-when-they-cry-gou?ssid=1' }] },
+  { id: 963, titleDe: 'Higurashi: When They Cry Sotsu', streams: [{ platform: 'crunchyroll', url: 'https://www.crunchyroll.com/higurashi-when-they-cry-gou?von=/start' }] },
   { id: 964, titleDe: 'Higurashi: When They Cry - Gou', streams: [] },
   { id: 965, titleDe: 'Von Hand Berichtigt', streams: [cr(965)] },
   { id: 966, titleDe: 'Alpha Beta', streams: [cr(966)] },

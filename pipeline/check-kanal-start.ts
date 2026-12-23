@@ -13,6 +13,7 @@ import { kanalStartVon } from '../web/src/lib/anbieter-kachel.ts'
 import { Unterzeile } from '../web/src/components/kalender/PosterKarte.tsx'
 import { PosterRaster } from '../web/src/components/WeekView.tsx'
 import { newsSatz as mailSatz } from '../worker/src/mail-abschnitte.ts'
+import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 
 let fehler = 0
@@ -143,7 +144,7 @@ const raster = (titel: Title): string => {
   const data = { titleById: new Map([[885, titel]]), releaseBySlug: new Map([[ANIVERSE.slug, ANIVERSE]]) }
   const props = { data, favorites: new Set<number>(), hidden: new Set<number>(), tvAn: false, gefiltert: false, onToggleFavorite: () => {}, onToggleHidden: () => {}, onOpen: () => {} }
   const tag = { date: '2099-11-05', stream: [wochenEvent], disc: [], tv: [], zweit: [] }
-  return renderToStaticMarkup(PosterRaster({ tag: tag as never, p: props as never, heute: false, now: '12:00', landingRef: { current: null } }))
+  return renderToStaticMarkup(createElement(PosterRaster, { tag: tag as never, p: props as never, heute: false, now: '12:00', landingRef: { current: null } }))
 }
 pruefe('Wochenraster (echte Kachel): Marke „neu bei Aniverse“', raster(ANGELS_EGG).includes('>neu bei Aniverse<'), raster(ANGELS_EGG).slice(0, 300))
 pruefe('Wochenraster, Gegenprobe ohne Kauf-Weg: kein „neu bei“', !raster(mitStreams([])).includes('neu bei'))

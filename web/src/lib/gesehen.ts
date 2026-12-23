@@ -1,14 +1,26 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { istAusgeblieben } from '@shared/termin-zustand.ts'
+import type { GesehenStand } from './gesehen-vereinigen.ts'
 import { speicherLesen, speicherSchreiben } from './speicher.ts'
 
 /**
  * **„Gesehen bis Folge n" — was der Nutzer selbst einträgt** (18.09.2026, Feature-Vergleich:
  * animeschedule.net, Simkl). Die Seite schätzt nichts: Wer mag, trägt seine Folge ein, und es wird
- * gezählt, wie viele deutsche Folgen seither erschienen sind. Nur im Browser gespeichert; die Zahl
+ * gezählt, wie viele deutsche Folgen seither erschienen sind. Gespeichert im Browser, mit Newsletter-Abo
+ * auch beim Dienst (`favoriten-abgleich.ts`), damit alle Geräte denselben Stand zeigen; die Zahl
  * ist die Folge der Staffel (`folgeInStaffel`: Crunchyroll-Folge 13 von Wistoria Staffel 2 zählt als 1), sonst die des Kalenders.
  */
 const GESEHEN = 'gesehenBis'
+
+/** Wer von einer Änderung erfährt: der Abgleich von einer Eingabe des Nutzers, die Oberfläche von einem Stand, der von außen kam. */
+const beiEingabe = new Set<() => void>()
+const beiFremdem = new Set<() => void>()
+const anmelden = (menge: Set<() => void>) => (f: () => void): (() => void) => {
+  menge.add(f)
+  return () => void menge.delete(f)
+}
+export const beiGesehenEingabe = anmelden(beiEingabe)
+export const beiFremdemGesehen = anmelden(beiFremdem)
 
 export function gesehenLesen(): Record<string, number> {
   try {
@@ -24,11 +36,25 @@ export function gesehenSchreiben(titelId: number, n: number | undefined): void {
   else alle[titelId] = n
   /* Gesperrter Speicher: dann gilt es nur für diesen Besuch. */
   speicherSchreiben(GESEHEN, JSON.stringify(alle))
+  for (const f of beiEingabe) f()
+}
+
+/** Der abgeglichene Stand ersetzt den lokalen; offene Ansichten zeichnen neu. */
+export function gesehenErsetzen(stand: GesehenStand): void {
+  speicherSchreiben(GESEHEN, JSON.stringify(stand))
+  for (const f of beiFremdem) f()
+}
+
+/** Zeichnet die Ansicht neu, wenn der Abgleich einen Stand von einem anderen Gerät bringt. */
+export function useFremdesGesehen(): void {
+  const [, neuZeichnen] = useState(0)
+  useEffect(() => beiFremdemGesehen(() => neuZeichnen((n) => n + 1)), [])
 }
 
 /** Eingetragener Stand eines Titels samt Setzer. */
 export function useGesehen(titelId: number): [number | undefined, (n: number | undefined) => void] {
   const [bis, setBis] = useState<number | undefined>(() => gesehenLesen()[titelId])
+  useEffect(() => beiFremdemGesehen(() => setBis(gesehenLesen()[titelId])), [titelId])
   const setzen = (n: number | undefined) => {
     gesehenSchreiben(titelId, n)
     setBis(n)

@@ -165,7 +165,7 @@ jobs:
       # apt-Störung (security.ubuntu.com, 11.11.2026) darf den Lauf nicht reißen; fehlt danach eine Bibliothek, scheitert sichtbar erst der Browserstart (nicht gemessen).
       - name: Chromium-Systempakete
         if: ${{ inputs.lauf == 'data:cr-dub' }}
-        run: npx playwright install-deps chromium || echo "::warning::Chromium-Systempakete nicht installiert (apt-Störung)"
+        run: sudo env "PATH=$PATH" timeout -k 10 150 npx playwright install-deps chromium || echo "::warning::Chromium-Systempakete nicht installiert (apt gestört oder zu langsam)"
 
       # Vor dem Cover-Lauf: robots.txt von www.anisearch.de und cdn.anisearch.de wörtlich nach data/anisearch-robots.txt. Sperrt sie den Cover-Pfad, wird der Lauf rot
       # und lädt nichts; die Datei geht trotzdem in den Pull Request (der Schritt „Quellen als Pull Request einreichen“ läuft immer).

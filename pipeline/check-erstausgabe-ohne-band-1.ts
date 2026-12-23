@@ -36,6 +36,7 @@ const FAELLE: Fall[] = [
   { name: '„1/2“ ohne Wort davor: gültig', discs: [disc('1/2', '2021-10-21')], von: '2021-10-21' },
   { name: 'Sammelpack „Box 1-5“ belegt keinen Beginn (Black Clover)', discs: [disc('Set: Box 1-5', '2026-06-05'), disc('Box 11/17', '2023-02-23')], von: undefined },
   { name: 'Band 1 ohne Tag belegt den Tag von Band 2 nicht', discs: [disc('Vol. 1/2', ''), disc('Vol. 2/2', '2021-10-21')], von: undefined },
+  { name: 'Band 1 mit Tag, Band 2 ohne: der Tag von Band 1', discs: [disc('Vol. 1/2', '2021-10-21'), disc('Vol. 2/2', '')], von: '2021-10-21' },
   { name: 'ohne Disc-Verlag: Synchro bleibt, kein Verlag', verlage: ['Crunchyroll'], publisher: undefined, discs: [disc('Box 2/2', '2025-02-07')], von: undefined },
   { name: 'Disc-Verlag dicht am japanischen Start (kein Dienst genannt): kein „seit“', verlage: ['KSM Anime'], discs: [disc('Vol. 3/4', '2021-10-21')], von: undefined },
   { name: 'aniSearch nennt einen eigenen deutschen Start: der gilt', deutsch: '25.01.2019', verlage: ['KSM Anime'], discs: [disc('Box 7/7', '2019-05-01')], von: '2019-01-25' },

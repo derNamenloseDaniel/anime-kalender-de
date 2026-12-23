@@ -1,0 +1,408 @@
+[
+ {
+  "name": "disc-verschiebungen.ts:88 vorgezogen nie",
+  "tests": [
+   "npx tsx pipeline/check-anime2you-sammel-tabelle.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/disc-verschiebungen.ts",
+    "zeile": 88,
+    "suche": "? { alt, neu } : v\n",
+    "ersetze": "? v : v\n"
+   }
+  ]
+ },
+ {
+  "name": "disc-verschiebungen.ts:84 alter Tag nie ins Folgejahr",
+  "tests": [
+   "npx tsx pipeline/check-anime2you-sammel-tabelle.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/disc-verschiebungen.ts",
+    "zeile": 84,
+    "suche": "(v.alt < am ? 1 : 0)",
+    "ersetze": "0"
+   }
+  ]
+ },
+ {
+  "name": "disc-verschiebungen.ts:84 alter Tag immer ins Folgejahr",
+  "tests": [
+   "npx tsx pipeline/check-anime2you-sammel-tabelle.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/disc-verschiebungen.ts",
+    "zeile": 84,
+    "suche": "(v.alt < am ? 1 : 0)",
+    "ersetze": "1"
+   }
+  ]
+ },
+ {
+  "name": "disc-verschiebungen.ts:88 neuer Tag vor dem Artikel erlaubt",
+  "tests": [
+   "npx tsx pipeline/check-anime2you-sammel-tabelle.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/disc-verschiebungen.ts",
+    "zeile": 88,
+    "suche": "&& neu >= am &&",
+    "ersetze": "&&"
+   }
+  ]
+ },
+ {
+  "name": "disc-verschiebungen.ts:88 neuer Tag am Artikeltag gilt nicht",
+  "tests": [
+   "npx tsx pipeline/check-anime2you-sammel-tabelle.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/disc-verschiebungen.ts",
+    "zeile": 88,
+    "suche": "neu >= am &&",
+    "ersetze": "neu > am &&"
+   }
+  ]
+ },
+ {
+  "name": "disc-verschiebungen.ts:76 Frist 91 Tage",
+  "tests": [
+   "npx tsx pipeline/check-anime2you-sammel-tabelle.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/disc-verschiebungen.ts",
+    "zeile": 76,
+    "suche": "const VORGEZOGEN_TAGE = 92",
+    "ersetze": "const VORGEZOGEN_TAGE = 91"
+   }
+  ]
+ },
+ {
+  "name": "disc-verschiebungen.ts:76 Frist 93 Tage",
+  "tests": [
+   "npx tsx pipeline/check-anime2you-sammel-tabelle.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/disc-verschiebungen.ts",
+    "zeile": 76,
+    "suche": "const VORGEZOGEN_TAGE = 92",
+    "ersetze": "const VORGEZOGEN_TAGE = 93"
+   }
+  ]
+ },
+ {
+  "name": "disc-verschiebungen.ts:111 No.8 nicht angeglichen",
+  "tests": [
+   "npx tsx pipeline/check-anime2you-sammel-tabelle.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/disc-verschiebungen.ts",
+    "zeile": 111,
+    "suche": ".replace(/\\bno\\.(?=\\d)/g, 'no. ')",
+    "ersetze": ""
+   }
+  ]
+ },
+ {
+  "name": "disc-verschiebungen.ts:160 zurueckverlegt wird nicht erkannt",
+  "tests": [
+   "npx tsx pipeline/check-anime2you-sammel-tabelle.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/disc-verschiebungen.ts",
+    "zeile": 160,
+    "suche": "if (erster.alt === ziel) return undefined",
+    "ersetze": "if (false) return undefined"
+   }
+  ]
+ },
+ {
+  "name": "anime2you-produktzusatz.ts:63 Band im Titel zaehlt nicht",
+  "tests": [
+   "npx tsx pipeline/check-disc-band-im-namen.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/anime2you-produktzusatz.ts",
+    "zeile": 63,
+    "suche": "if (volNummer(titel) !== undefined) return",
+    "ersetze": "if (false) return"
+   }
+  ]
+ },
+ {
+  "name": "anime2you-produktzusatz.ts:66 zwei Baende: der erste gilt",
+  "tests": [
+   "npx tsx pipeline/check-disc-band-im-namen.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/anime2you-produktzusatz.ts",
+    "zeile": 66,
+    "suche": "dahinter.size === 1 ?",
+    "ersetze": "dahinter.size >= 1 ?"
+   }
+  ]
+ },
+ {
+  "name": "anime2you-produktzusatz.ts:66 Satz ohne Titel zaehlt",
+  "tests": [
+   "npx tsx pipeline/check-disc-band-im-namen.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/anime2you-produktzusatz.ts",
+    "zeile": 66,
+    "suche": "!dahinter.size && zitat.includes(`»${titel}«`)",
+    "ersetze": "!dahinter.size"
+   }
+  ]
+ },
+ {
+  "name": "anime2you-produktzusatz.ts:66 Satzweg entfaellt",
+  "tests": [
+   "npx tsx pipeline/check-disc-band-im-namen.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/anime2you-produktzusatz.ts",
+    "zeile": 66,
+    "suche": "? bandImSatz(zitat) : undefined",
+    "ersetze": "? undefined : undefined"
+   }
+  ]
+ },
+ {
+  "name": "anime2you-produktzusatz.ts:65 Staffel zwischen Titel und Band nicht erlaubt",
+  "tests": [
+   "npx tsx pipeline/check-disc-band-im-namen.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/anime2you-produktzusatz.ts",
+    "zeile": 65,
+    "suche": "(?:\\\\s*[–-]\\\\s*Staffel \\\\d{1,2})?",
+    "ersetze": ""
+   }
+  ]
+ },
+ {
+  "name": "disc-juengere-meldung.ts:76 gleicher Tag der Veroeffentlichung zaehlt",
+  "tests": [
+   "npx tsx pipeline/check-disc-juengere-meldung.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/disc-juengere-meldung.ts",
+    "zeile": 76,
+    "suche": "|| a === b) continue",
+    "ersetze": ") continue"
+   }
+  ]
+ },
+ {
+  "name": "disc-juengere-meldung.ts:77 immer die Lesung",
+  "tests": [
+   "npx tsx pipeline/check-disc-juengere-meldung.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/disc-juengere-meldung.ts",
+    "zeile": 77,
+    "suche": "b > a ? [lesung, feed] : [feed, lesung]",
+    "ersetze": "[lesung, feed]"
+   }
+  ]
+ },
+ {
+  "name": "disc-juengere-meldung.ts:77 immer der Feed",
+  "tests": [
+   "npx tsx pipeline/check-disc-juengere-meldung.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/disc-juengere-meldung.ts",
+    "zeile": 77,
+    "suche": "b > a ? [lesung, feed] : [feed, lesung]",
+    "ersetze": "[feed, lesung]"
+   }
+  ]
+ },
+ {
+  "name": "disc-juengere-meldung.ts:46 ohne Komplettbox",
+  "tests": [
+   "npx tsx pipeline/check-disc-juengere-meldung.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/disc-juengere-meldung.ts",
+    "zeile": 46,
+    "suche": "stellen.filter((f) => KOMPLETTBOX.test(`${f.titel} ${f.text}`))",
+    "ersetze": "stellen"
+   }
+  ]
+ },
+ {
+  "name": "disc-juengere-meldung.ts:45 Band egal",
+  "tests": [
+   "npx tsx pipeline/check-disc-juengere-meldung.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/disc-juengere-meldung.ts",
+    "zeile": 45,
+    "suche": "return undefined\n  return stellen",
+    "ersetze": "return \"9\"\n  return stellen"
+   }
+  ]
+ },
+ {
+  "name": "disc-juengere-meldung.ts:43 Zeile anderer Titel zaehlt",
+  "tests": [
+   "npx tsx pipeline/check-disc-juengere-meldung.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/disc-juengere-meldung.ts",
+    "zeile": 43,
+    "suche": "&& `${discSchluessel(f.titel)} ${f.titel.toLowerCase()}`.includes(name)",
+    "ersetze": ""
+   }
+  ]
+ },
+ {
+  "name": "disc-juengere-meldung.ts:43 anderer Tag zaehlt",
+  "tests": [
+   "npx tsx pipeline/check-disc-juengere-meldung.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/disc-juengere-meldung.ts",
+    "zeile": 43,
+    "suche": "f.tag === r.schedule.firstEpisodeDate &&",
+    "ersetze": ""
+   }
+  ]
+ },
+ {
+  "name": "disc-juengere-meldung.ts:71 Name egal",
+  "tests": [
+   "npx tsx pipeline/check-disc-juengere-meldung.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/disc-juengere-meldung.ts",
+    "zeile": 71,
+    "suche": "&& f.name === lesung.name",
+    "ersetze": ""
+   }
+  ]
+ },
+ {
+  "name": "disc-juengere-meldung.ts:71 Titel egal",
+  "tests": [
+   "npx tsx pipeline/check-disc-juengere-meldung.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/disc-juengere-meldung.ts",
+    "zeile": 71,
+    "suche": "&& f.titleId === lesung.titleId",
+    "ersetze": ""
+   }
+  ]
+ },
+ {
+  "name": "disc-juengere-meldung.ts:71 Handeintrag zaehlt",
+  "tests": [
+   "npx tsx pipeline/check-disc-juengere-meldung.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/disc-juengere-meldung.ts",
+    "zeile": 71,
+    "suche": "&& f.automatisch",
+    "ersetze": ""
+   }
+  ]
+ },
+ {
+  "name": "disc-juengere-meldung.ts:60 alte Aussage bleibt aktuell",
+  "tests": [
+   "npx tsx pipeline/check-disc-juengere-meldung.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/disc-juengere-meldung.ts",
+    "zeile": 60,
+    "suche": "(q.sagt === tag ? q : { ...q, stand: 'ueberholt', grund })",
+    "ersetze": "q"
+   }
+  ]
+ },
+ {
+  "name": "disc-juengere-meldung.ts:79 Lesung bleibt stehen",
+  "tests": [
+   "npx tsx pipeline/check-disc-juengere-meldung.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/disc-juengere-meldung.ts",
+    "zeile": 79,
+    "suche": "releases.splice(releases.indexOf(lesung), 1)",
+    "ersetze": ""
+   }
+  ]
+ },
+ {
+  "name": "disc-juengere-meldung.ts:88 Aufruf im Bau ohne Lesungen",
+  "tests": [
+   "npx tsx pipeline/check-disc-juengere-meldung.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/disc-juengere-meldung.ts",
+    "zeile": 88,
+    "suche": "fundstellenAus(lesungen.vorschlaege, meldungen)",
+    "ersetze": "fundstellenAus([], meldungen)"
+   }
+  ]
+ },
+ {
+  "name": "anime2you-uebernahme.ts:179 Claude-Name ohne Band",
+  "tests": [
+   "npx tsx pipeline/check-disc-band-im-namen.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/anime2you-uebernahme.ts",
+    "zeile": 179,
+    "suche": "(platform === 'disc' ? bandZusatz(v.titel, v.zitat) : '')",
+    "ersetze": "''"
+   }
+  ]
+ },
+ {
+  "name": "meldungen.ts:488 Feed-Name ohne Band",
+  "tests": [
+   "npx tsx pipeline/check-disc-band-im-namen.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/meldungen.ts",
+    "zeile": 488,
+    "suche": "bandZusatz(name, v.dates?.find((d) => d.iso === tag)?.context ?? '')",
+    "ersetze": "''"
+   }
+  ]
+ }
+]

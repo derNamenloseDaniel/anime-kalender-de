@@ -16,7 +16,7 @@ import { unbelastbarGrund } from './anime2you-entwurf.ts'
 import { titelNamen } from './titel-name-trifft.ts'
 import { slugify } from './util.ts'
 import { CLAUDE_SLUG } from './claude-lesung.ts'
-import { bandImSatz, ohneProduktzusatz, volNummer, type OhneProduktzusatz } from './anime2you-produktzusatz.ts'
+import { bandImSatz, bandZusatz, ohneProduktzusatz, volNummer, type OhneProduktzusatz } from './anime2you-produktzusatz.ts'
 import { titelUndUntertitel, untertitelBelegt, weicheNamen } from './anime2you-weicher-name.ts'
 import type { GespeicherterVorschlag } from './anime2you-bestand.ts'
 import { discNummerImZitat } from './disc-termin.ts'
@@ -176,7 +176,7 @@ function releaseAus(v: GespeicherterVorschlag, t: Title, platform: string, tag: 
   return {
     slug: platform === 'disc' || belegteSlugs.has(grundSlug) ? `${grundSlug}-${tag}` : grundSlug,
     titleId: t.id,
-    name: t.titleDe ?? t.titleEn ?? t.titleRomaji ?? `#${t.id}`,
+    name: (t.titleDe ?? t.titleEn ?? t.titleRomaji ?? `#${t.id}`) + (platform === 'disc' ? bandZusatz(v.titel, v.zitat) : ''),
     platform: platform as Release['platform'],
     ...(platform === 'tv' ? { sender: v.sender! } : {}),
     ...plan,

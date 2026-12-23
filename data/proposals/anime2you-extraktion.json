@@ -4214,6 +4214,10 @@
       "am": "2026-12-22",
       "vorschlaege": 7
     },
+    "1088443": {
+      "am": "2026-12-23",
+      "vorschlaege": 15
+    },
     "1088521": {
       "am": "2026-12-22",
       "vorschlaege": 0,
@@ -4323,6 +4327,11 @@
     "1089055": {
       "am": "2026-12-23",
       "vorschlaege": 2
+    },
+    "1089077": {
+      "am": "2026-12-23",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
     }
   },
   "vorschlaege": [
@@ -21990,7 +21999,8 @@
         "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
         "Uhrzeit widerspricht 09:10 (Artikel 1077600) – gegenlesen",
         "Uhrzeit widerspricht 09:10 (Artikel 1077600), 09:10 (Artikel 1079563) – gegenlesen",
-        "Uhrzeit widerspricht 09:10 (Artikel 1077600), 09:10 (Artikel 1079563), 18:35 (Artikel 1081013) – gegenlesen"
+        "Uhrzeit widerspricht 09:10 (Artikel 1077600), 09:10 (Artikel 1079563), 18:35 (Artikel 1081013) – gegenlesen",
+        "Uhrzeit widerspricht 09:10 (Artikel 1077600), 09:10 (Artikel 1079563), 18:35 (Artikel 1081013), 09:10 (Artikel 1088443) – gegenlesen"
       ],
       "artikelId": "1079536",
       "artikel": "ProSieben MAXX zeigt sieben Anime-Filme an Silvester 2026",
@@ -22015,7 +22025,8 @@
       "warnungen": [
         "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
         "Uhrzeit widerspricht 11:05 (Artikel 1077600) – gegenlesen",
-        "Uhrzeit widerspricht 11:05 (Artikel 1077600), 11:05 (Artikel 1079563) – gegenlesen"
+        "Uhrzeit widerspricht 11:05 (Artikel 1077600), 11:05 (Artikel 1079563) – gegenlesen",
+        "Uhrzeit widerspricht 11:05 (Artikel 1077600), 11:05 (Artikel 1079563), 11:05 (Artikel 1088443) – gegenlesen"
       ],
       "artikelId": "1079536",
       "artikel": "ProSieben MAXX zeigt sieben Anime-Filme an Silvester 2026",
@@ -22042,7 +22053,8 @@
         "Uhrzeit widerspricht 12:55 (Artikel 1077600), 12:55 (Artikel 1078075) – gegenlesen",
         "Uhrzeit widerspricht 12:55 (Artikel 1077600), 12:55 (Artikel 1078075), 12:55 (Artikel 1079563) – gegenlesen",
         "Uhrzeit widerspricht 12:55 (Artikel 1077600), 12:55 (Artikel 1078075), 12:55 (Artikel 1079563), 09:50 (Artikel 1081013) – gegenlesen",
-        "Uhrzeit widerspricht 12:55 (Artikel 1077600), 12:55 (Artikel 1078075), 12:55 (Artikel 1079563), 09:50 (Artikel 1081013), 12:55 (Artikel 1088255) – gegenlesen"
+        "Uhrzeit widerspricht 12:55 (Artikel 1077600), 12:55 (Artikel 1078075), 12:55 (Artikel 1079563), 09:50 (Artikel 1081013), 12:55 (Artikel 1088255) – gegenlesen",
+        "Uhrzeit widerspricht 12:55 (Artikel 1077600), 12:55 (Artikel 1078075), 12:55 (Artikel 1079563), 09:50 (Artikel 1081013), 12:55 (Artikel 1088255), 12:55 (Artikel 1088443) – gegenlesen"
       ],
       "artikelId": "1079536",
       "artikel": "ProSieben MAXX zeigt sieben Anime-Filme an Silvester 2026",
@@ -22067,7 +22079,8 @@
       "warnungen": [
         "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
         "Uhrzeit widerspricht 15:10 (Artikel 1077600), 15:10 (Artikel 1078075) – gegenlesen",
-        "Uhrzeit widerspricht 15:10 (Artikel 1077600), 15:10 (Artikel 1078075), 15:10 (Artikel 1088255) – gegenlesen"
+        "Uhrzeit widerspricht 15:10 (Artikel 1077600), 15:10 (Artikel 1078075), 15:10 (Artikel 1088255) – gegenlesen",
+        "Uhrzeit widerspricht 15:10 (Artikel 1077600), 15:10 (Artikel 1078075), 15:10 (Artikel 1088255), 15:10 (Artikel 1088443) – gegenlesen"
       ],
       "artikelId": "1079536",
       "artikel": "ProSieben MAXX zeigt sieben Anime-Filme an Silvester 2026",
@@ -22092,7 +22105,8 @@
       "warnungen": [
         "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
         "Uhrzeit widerspricht 17:45 (Artikel 1077600) – gegenlesen",
-        "Uhrzeit widerspricht 17:45 (Artikel 1077600), 16:45 (Artikel 1081013) – gegenlesen"
+        "Uhrzeit widerspricht 17:45 (Artikel 1077600), 16:45 (Artikel 1081013) – gegenlesen",
+        "Uhrzeit widerspricht 17:45 (Artikel 1077600), 16:45 (Artikel 1081013), 17:45 (Artikel 1088443) – gegenlesen"
       ],
       "artikelId": "1079536",
       "artikel": "ProSieben MAXX zeigt sieben Anime-Filme an Silvester 2026",
@@ -23448,7 +23462,8 @@
       "warnungen": [
         "sender „ProSieben FUN“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
         "Uhrzeit widerspricht 12:55 (Artikel 1077600), 12:55 (Artikel 1078075), 11:15 (Artikel 1079536), 12:55 (Artikel 1079563) – gegenlesen",
-        "Uhrzeit widerspricht 12:55 (Artikel 1077600), 12:55 (Artikel 1078075), 11:15 (Artikel 1079536), 12:55 (Artikel 1079563), 12:55 (Artikel 1088255) – gegenlesen"
+        "Uhrzeit widerspricht 12:55 (Artikel 1077600), 12:55 (Artikel 1078075), 11:15 (Artikel 1079536), 12:55 (Artikel 1079563), 12:55 (Artikel 1088255) – gegenlesen",
+        "Uhrzeit widerspricht 12:55 (Artikel 1077600), 12:55 (Artikel 1078075), 11:15 (Artikel 1079536), 12:55 (Artikel 1079563), 12:55 (Artikel 1088255), 12:55 (Artikel 1088443), 11:15 (Artikel 1088443) – gegenlesen"
       ],
       "artikelId": "1081013",
       "artikel": "Zehn Studio-Ghibli-Filme morgen im deutschen Fernsehen",
@@ -23541,7 +23556,8 @@
       "wochentag": null,
       "warnungen": [
         "sender „ProSieben FUN“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
-        "Uhrzeit widerspricht 17:45 (Artikel 1077600), 16:05 (Artikel 1079536) – gegenlesen"
+        "Uhrzeit widerspricht 17:45 (Artikel 1077600), 16:05 (Artikel 1079536) – gegenlesen",
+        "Uhrzeit widerspricht 17:45 (Artikel 1077600), 16:05 (Artikel 1079536), 17:45 (Artikel 1088443), 16:05 (Artikel 1088443) – gegenlesen"
       ],
       "artikelId": "1081013",
       "artikel": "Zehn Studio-Ghibli-Filme morgen im deutschen Fernsehen",
@@ -23565,7 +23581,8 @@
       "wochentag": null,
       "warnungen": [
         "sender „ProSieben FUN“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
-        "Uhrzeit widerspricht 09:10 (Artikel 1077600), 07:30 (Artikel 1079536), 09:10 (Artikel 1079563) – gegenlesen"
+        "Uhrzeit widerspricht 09:10 (Artikel 1077600), 07:30 (Artikel 1079536), 09:10 (Artikel 1079563) – gegenlesen",
+        "Uhrzeit widerspricht 09:10 (Artikel 1077600), 07:30 (Artikel 1079536), 09:10 (Artikel 1079563), 09:10 (Artikel 1088443), 07:30 (Artikel 1088443) – gegenlesen"
       ],
       "artikelId": "1081013",
       "artikel": "Zehn Studio-Ghibli-Filme morgen im deutschen Fernsehen",
@@ -30481,7 +30498,8 @@
       "unsicher": null,
       "wochentag": null,
       "warnungen": [
-        "Uhrzeit widerspricht 11:15 (Artikel 1079536), 09:50 (Artikel 1081013) – gegenlesen"
+        "Uhrzeit widerspricht 11:15 (Artikel 1079536), 09:50 (Artikel 1081013) – gegenlesen",
+        "Uhrzeit widerspricht 11:15 (Artikel 1079536), 09:50 (Artikel 1081013), 11:15 (Artikel 1088443) – gegenlesen"
       ],
       "artikelId": "1088255",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 52/2026",
@@ -30504,7 +30522,8 @@
       "unsicher": null,
       "wochentag": null,
       "warnungen": [
-        "Uhrzeit widerspricht 13:30 (Artikel 1079536) – gegenlesen"
+        "Uhrzeit widerspricht 13:30 (Artikel 1079536) – gegenlesen",
+        "Uhrzeit widerspricht 13:30 (Artikel 1079536), 13:30 (Artikel 1088443) – gegenlesen"
       ],
       "artikelId": "1088255",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 52/2026",
@@ -31597,6 +31616,291 @@
       "artikelId": "1089055",
       "artikel": "Simulcast-Termin von »Sekiro: No Defeat« auf Crunchyroll + Trailer",
       "quelle": "https://www.anime2you.de/news/1089055/sekiro-no-defeat-simulcast-termin/",
+      "veroeffentlicht": "2026-12-23",
+      "gelesenAm": "2026-12-23"
+    },
+    {
+      "titel": "Kikis kleiner Lieferservice",
+      "zitat": "Den Auftakt macht am 24. Dezember 2026 um 09:10 Uhr der Fantasy-Film »Kikis kleiner Lieferservice«, gefolgt von »Ponyo – Das große Abenteuer am Meer« um 11:05 Uhr und »Tränen der Erinnerung« um 12:55 Uhr.",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": "2026-12-24",
+      "uhrzeit": "09:10",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 07:30 (Artikel 1079536), 18:35 (Artikel 1081013) – gegenlesen"
+      ],
+      "artikelId": "1088443",
+      "artikel": "ProSieben MAXX feiert Heiligabend mit XXL-Ghibli-Marathon inklusive Premieren",
+      "quelle": "https://www.anime2you.de/news/1088443/prosieben-maxx-heiligabend-ghibli-marathon/",
+      "veroeffentlicht": "2026-12-23",
+      "gelesenAm": "2026-12-23"
+    },
+    {
+      "titel": "Ponyo – Das große Abenteuer am Meer",
+      "zitat": "Den Auftakt macht am 24. Dezember 2026 um 09:10 Uhr der Fantasy-Film »Kikis kleiner Lieferservice«, gefolgt von »Ponyo – Das große Abenteuer am Meer« um 11:05 Uhr und »Tränen der Erinnerung« um 12:55 Uhr.",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": "2026-12-24",
+      "uhrzeit": "11:05",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 09:25 (Artikel 1079536) – gegenlesen"
+      ],
+      "artikelId": "1088443",
+      "artikel": "ProSieben MAXX feiert Heiligabend mit XXL-Ghibli-Marathon inklusive Premieren",
+      "quelle": "https://www.anime2you.de/news/1088443/prosieben-maxx-heiligabend-ghibli-marathon/",
+      "veroeffentlicht": "2026-12-23",
+      "gelesenAm": "2026-12-23"
+    },
+    {
+      "titel": "Tränen der Erinnerung",
+      "zitat": "Den Auftakt macht am 24. Dezember 2026 um 09:10 Uhr der Fantasy-Film »Kikis kleiner Lieferservice«, gefolgt von »Ponyo – Das große Abenteuer am Meer« um 11:05 Uhr und »Tränen der Erinnerung« um 12:55 Uhr.",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": "2026-12-24",
+      "uhrzeit": "12:55",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 11:15 (Artikel 1079536), 09:50 (Artikel 1081013) – gegenlesen"
+      ],
+      "artikelId": "1088443",
+      "artikel": "ProSieben MAXX feiert Heiligabend mit XXL-Ghibli-Marathon inklusive Premieren",
+      "quelle": "https://www.anime2you.de/news/1088443/prosieben-maxx-heiligabend-ghibli-marathon/",
+      "veroeffentlicht": "2026-12-23",
+      "gelesenAm": "2026-12-23"
+    },
+    {
+      "titel": "Die Legende der Prinzessin Kaguya",
+      "zitat": "Den Auftakt macht am 24. Dezember 2026 um 09:10 Uhr der Fantasy-Film »Kikis kleiner Lieferservice«, gefolgt von »Ponyo – Das große Abenteuer am Meer« um 11:05 Uhr und »Tränen der Erinnerung« um 12:55 Uhr. Am Nachmittag geht es um 15:10 Uhr mit »Die Legende der Prinzessin Kaguya« und um 17:45 Uhr mit »Stimme des Herzens« weiter, bevor »Prinzessin Mononoke« ab 19:55 Uhr den Abschluss des über 13-stündigen Marathons bildet.",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": "2026-12-24",
+      "uhrzeit": "15:10",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 13:30 (Artikel 1079536) – gegenlesen"
+      ],
+      "artikelId": "1088443",
+      "artikel": "ProSieben MAXX feiert Heiligabend mit XXL-Ghibli-Marathon inklusive Premieren",
+      "quelle": "https://www.anime2you.de/news/1088443/prosieben-maxx-heiligabend-ghibli-marathon/",
+      "veroeffentlicht": "2026-12-23",
+      "gelesenAm": "2026-12-23"
+    },
+    {
+      "titel": "Stimme des Herzens",
+      "zitat": "Den Auftakt macht am 24. Dezember 2026 um 09:10 Uhr der Fantasy-Film »Kikis kleiner Lieferservice«, gefolgt von »Ponyo – Das große Abenteuer am Meer« um 11:05 Uhr und »Tränen der Erinnerung« um 12:55 Uhr. Am Nachmittag geht es um 15:10 Uhr mit »Die Legende der Prinzessin Kaguya« und um 17:45 Uhr mit »Stimme des Herzens« weiter, bevor »Prinzessin Mononoke« ab 19:55 Uhr den Abschluss des über 13-stündigen Marathons bildet.",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": "2026-12-24",
+      "uhrzeit": "17:45",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 16:05 (Artikel 1079536), 16:45 (Artikel 1081013) – gegenlesen"
+      ],
+      "artikelId": "1088443",
+      "artikel": "ProSieben MAXX feiert Heiligabend mit XXL-Ghibli-Marathon inklusive Premieren",
+      "quelle": "https://www.anime2you.de/news/1088443/prosieben-maxx-heiligabend-ghibli-marathon/",
+      "veroeffentlicht": "2026-12-23",
+      "gelesenAm": "2026-12-23"
+    },
+    {
+      "titel": "Prinzessin Mononoke",
+      "zitat": "Den Auftakt macht am 24. Dezember 2026 um 09:10 Uhr der Fantasy-Film »Kikis kleiner Lieferservice«, gefolgt von »Ponyo – Das große Abenteuer am Meer« um 11:05 Uhr und »Tränen der Erinnerung« um 12:55 Uhr. Am Nachmittag geht es um 15:10 Uhr mit »Die Legende der Prinzessin Kaguya« und um 17:45 Uhr mit »Stimme des Herzens« weiter, bevor »Prinzessin Mononoke« ab 19:55 Uhr den Abschluss des über 13-stündigen Marathons bildet.",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": "2026-12-24",
+      "uhrzeit": "19:55",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1088443",
+      "artikel": "ProSieben MAXX feiert Heiligabend mit XXL-Ghibli-Marathon inklusive Premieren",
+      "quelle": "https://www.anime2you.de/news/1088443/prosieben-maxx-heiligabend-ghibli-marathon/",
+      "veroeffentlicht": "2026-12-23",
+      "gelesenAm": "2026-12-23"
+    },
+    {
+      "titel": "Kikis kleiner Lieferservice",
+      "zitat": "09:10 Uhr: »Kikis kleiner Lieferservice« Laufzeit: 103 Minuten Sprache: Deutsch Wiederholung: 31. Dezember 2026 um 07:30 Uhr",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "tv",
+      "datum": "2026-12-31",
+      "uhrzeit": "07:30",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 18:35 (Artikel 1081013) – gegenlesen"
+      ],
+      "artikelId": "1088443",
+      "artikel": "ProSieben MAXX feiert Heiligabend mit XXL-Ghibli-Marathon inklusive Premieren",
+      "quelle": "https://www.anime2you.de/news/1088443/prosieben-maxx-heiligabend-ghibli-marathon/",
+      "veroeffentlicht": "2026-12-23",
+      "gelesenAm": "2026-12-23"
+    },
+    {
+      "titel": "Ponyo – Das große Abenteuer am Meer",
+      "zitat": "11:05 Uhr: »Ponyo – Das große Abenteuer am Meer« Laufzeit: 101 Minuten Sprache: Deutsch Wiederholung: 31. Dezember 2026 um 09:25 Uhr",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "tv",
+      "datum": "2026-12-31",
+      "uhrzeit": "09:25",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1088443",
+      "artikel": "ProSieben MAXX feiert Heiligabend mit XXL-Ghibli-Marathon inklusive Premieren",
+      "quelle": "https://www.anime2you.de/news/1088443/prosieben-maxx-heiligabend-ghibli-marathon/",
+      "veroeffentlicht": "2026-12-23",
+      "gelesenAm": "2026-12-23"
+    },
+    {
+      "titel": "Tränen der Erinnerung",
+      "zitat": "12:55 Uhr: »Tränen der Erinnerung« Laufzeit: 118 Minuten Sprache: Deutsch Wiederholung: 31. Dezember 2026 um 11:15 Uhr",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "tv",
+      "datum": "2026-12-31",
+      "uhrzeit": "11:15",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 09:50 (Artikel 1081013), 12:55 (Artikel 1088255) – gegenlesen"
+      ],
+      "artikelId": "1088443",
+      "artikel": "ProSieben MAXX feiert Heiligabend mit XXL-Ghibli-Marathon inklusive Premieren",
+      "quelle": "https://www.anime2you.de/news/1088443/prosieben-maxx-heiligabend-ghibli-marathon/",
+      "veroeffentlicht": "2026-12-23",
+      "gelesenAm": "2026-12-23"
+    },
+    {
+      "titel": "Die Legende der Prinzessin Kaguya",
+      "zitat": "15:10 Uhr: »Die Legende der Prinzessin Kaguya« Laufzeit: 137 Minuten Sprache: Deutsch Wiederholung: 31. Dezember 2026 um 13:30 Uhr",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "tv",
+      "datum": "2026-12-31",
+      "uhrzeit": "13:30",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 15:10 (Artikel 1088255) – gegenlesen"
+      ],
+      "artikelId": "1088443",
+      "artikel": "ProSieben MAXX feiert Heiligabend mit XXL-Ghibli-Marathon inklusive Premieren",
+      "quelle": "https://www.anime2you.de/news/1088443/prosieben-maxx-heiligabend-ghibli-marathon/",
+      "veroeffentlicht": "2026-12-23",
+      "gelesenAm": "2026-12-23"
+    },
+    {
+      "titel": "Stimme des Herzens",
+      "zitat": "17:45 Uhr: »Stimme des Herzens« Laufzeit: 111 Minuten Sprache: Deutsch Wiederholung: 31. Dezember 2026 um 16:05 Uhr",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "tv",
+      "datum": "2026-12-31",
+      "uhrzeit": "16:05",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 16:45 (Artikel 1081013) – gegenlesen"
+      ],
+      "artikelId": "1088443",
+      "artikel": "ProSieben MAXX feiert Heiligabend mit XXL-Ghibli-Marathon inklusive Premieren",
+      "quelle": "https://www.anime2you.de/news/1088443/prosieben-maxx-heiligabend-ghibli-marathon/",
+      "veroeffentlicht": "2026-12-23",
+      "gelesenAm": "2026-12-23"
+    },
+    {
+      "titel": "Prinzessin Mononoke",
+      "zitat": "19:55 Uhr: »Prinzessin Mononoke« Laufzeit: 134 Minuten Sprache: Deutsch Wiederholung: 25. Dezember 2026 um 03:05 Uhr",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "tv",
+      "datum": "2026-12-25",
+      "uhrzeit": "03:05",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1088443",
+      "artikel": "ProSieben MAXX feiert Heiligabend mit XXL-Ghibli-Marathon inklusive Premieren",
+      "quelle": "https://www.anime2you.de/news/1088443/prosieben-maxx-heiligabend-ghibli-marathon/",
       "veroeffentlicht": "2026-12-23",
       "gelesenAm": "2026-12-23"
     }

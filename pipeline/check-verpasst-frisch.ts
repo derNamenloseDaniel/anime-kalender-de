@@ -64,6 +64,12 @@ const eintrag = (...tage: ReleaseEvent[]) => ({ titelId: 900200, bereich: 'einma
   assert.equal(wechsel([folge(900220, '2026-12-08', '00:30'), folge(900221, '2026-12-08')]), MITTERNACHT, 'Tageswechsel: ohne Uhrzeit ab 00:00 Berlin, vor 00:30')
   assert.equal(wechsel([folge(900220, '2026-12-08'), folge(900221, HEUTE, '23:30')]), ms('2026-12-07T22:30:00Z'), 'heute 23:30 vor morgen ohne Uhrzeit')
 
+  /* Ohne Sichtung zählt der Termin erst 24 h später (plus eine Minute): dann wird neu gezeichnet, ein verlässlicher zur Uhrzeit. */
+  const faellig = { ...folge(900220, HEUTE, '17:00'), ohneSichtung: true }
+  assert.equal(wechsel([faellig]), ms('2026-12-08T16:01:00Z'), 'fällig: 24 h und eine Minute nach dem Termin')
+  assert.equal(wechsel([{ ...faellig, verlaesslich: true, time: '19:00' }]), ms('2026-12-07T18:00:00Z'), 'verlässlich: zur Uhrzeit')
+  assert.equal(wechsel([faellig, folge(900221, HEUTE, '19:00')]), ms('2026-12-07T18:00:00Z'), 'der frühere von beiden gewinnt')
+
   const heuteKarte = eintrag(folge(900220, HEUTE, '17:30'))
   const gesternKarte = eintrag(folge(900220, '2026-12-06', '23:30'))
   const alteKarte = eintrag(folge(900220, '2026-12-05', '12:00'))

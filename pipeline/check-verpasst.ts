@@ -26,6 +26,18 @@ function ordne(termine: ReleaseEvent[], bis: Record<number, number> = {}, jetzt 
 }
 const kurz = (e: VerpasstEintrag | undefined) => e && { bereich: e.bereich, folgen: e.folgen, tage: e.tage.length, wo: e.wo, allesGesehen: e.allesGesehen }
 
+/* Ohne Sichtung: Die fällige Folge zählt nicht (wie Kasten und Pille), erst mit verlässlichem Takt oder nach 24 Stunden. */
+{
+  const alt = folge(900091, 8, '2026-11-30', { time: '16:15' })
+  const faellig = folge(900091, 9, HEUTE, { time: '16:15', ohneSichtung: true })
+  assert.deepEqual(ordne([alt, faellig]).get(900091)?.folgen, [8, 8], 'fällig: Folge 9 zählt nicht')
+  assert.equal(neuesteErschienen([alt, faellig], 900091, HEUTE, JETZT), 8, 'fällig: „gesehen bis“ endet bei 8')
+  assert.equal(neuesteErschienen([alt, { ...faellig, verlaesslich: true }], 900091, HEUTE, JETZT), 9, 'verlässlicher Takt: zählt ab der Uhrzeit')
+  assert.equal(neuesteErschienen([alt, { ...faellig, verlaesslich: true }], 900091, HEUTE, '16:00'), 8, 'verlässlich, aber vor der Uhrzeit: zählt nicht')
+  assert.equal(neuesteErschienen([alt, faellig], 900091, '2026-12-08', '16:15'), 8, 'genau 24 h später noch fällig')
+  assert.equal(neuesteErschienen([alt, faellig], 900091, '2026-12-08', '16:16'), 9, 'nach 24 h gilt sie als erschienen')
+}
+
 /* Bereich 1: alles Ungesehene kam an einem Tag. */
 {
   const m = ordne([folge(900001, 1, '2026-12-05')])

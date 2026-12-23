@@ -7,13 +7,13 @@
     ]
   },
   {
-    "name": "shared/kanal-anbieter.ts:20 Eigen-Prüfung entfernt (alter Fehler)",
+    "name": "shared/kanal-anbieter.ts:28 Eigen-Prüfung entfernt (alter Fehler)",
     "aenderungen": [
       {
         "datei": "shared/kanal-anbieter.ts",
         "suche": "Object.hasOwn(KANAL_ANBIETER, schluessel)",
         "ersetze": "true",
-        "zeile": 20
+        "zeile": 28
       }
     ],
     "tests": [
@@ -21,13 +21,13 @@
     ]
   },
   {
-    "name": "shared/kanal-anbieter.ts:20 Eigen-Prüfung umgekehrt",
+    "name": "shared/kanal-anbieter.ts:28 Eigen-Prüfung umgekehrt",
     "aenderungen": [
       {
         "datei": "shared/kanal-anbieter.ts",
         "suche": "Object.hasOwn(KANAL_ANBIETER, schluessel)",
         "ersetze": "!Object.hasOwn(KANAL_ANBIETER, schluessel)",
-        "zeile": 20
+        "zeile": 28
       }
     ],
     "tests": [
@@ -35,13 +35,13 @@
     ]
   },
   {
-    "name": "shared/kanal-anbieter.ts:20 Eigen-Prüfung immer falsch",
+    "name": "shared/kanal-anbieter.ts:28 Eigen-Prüfung immer falsch",
     "aenderungen": [
       {
         "datei": "shared/kanal-anbieter.ts",
         "suche": "Object.hasOwn(KANAL_ANBIETER, schluessel)",
         "ersetze": "false",
-        "zeile": 20
+        "zeile": 28
       }
     ],
     "tests": [
@@ -49,13 +49,13 @@
     ]
   },
   {
-    "name": "shared/kanal-anbieter.ts:19 Kleinschreibung entfernt",
+    "name": "shared/kanal-anbieter.ts:27 Kleinschreibung entfernt",
     "aenderungen": [
       {
         "datei": "shared/kanal-anbieter.ts",
         "suche": ".toLowerCase()",
         "ersetze": "",
-        "zeile": 19
+        "zeile": 27
       }
     ],
     "tests": [
@@ -63,13 +63,13 @@
     ]
   },
   {
-    "name": "shared/kanal-anbieter.ts:19 undefined wird nicht zu leerem Text",
+    "name": "shared/kanal-anbieter.ts:27 undefined wird nicht zu leerem Text",
     "aenderungen": [
       {
         "datei": "shared/kanal-anbieter.ts",
         "suche": "(kanal ?? '')",
         "ersetze": "(kanal ?? 'adn')",
-        "zeile": 19
+        "zeile": 27
       }
     ],
     "tests": [
@@ -77,13 +77,13 @@
     ]
   },
   {
-    "name": "shared/kanal-anbieter.ts:13 Tabelle: crunchyroll zeigt auf adn",
+    "name": "shared/kanal-anbieter.ts:21 Tabelle: crunchyroll zeigt auf adn",
     "aenderungen": [
       {
         "datei": "shared/kanal-anbieter.ts",
         "suche": "crunchyroll: 'crunchyroll'",
         "ersetze": "crunchyroll: 'adn'",
-        "zeile": 13
+        "zeile": 21
       }
     ],
     "tests": [

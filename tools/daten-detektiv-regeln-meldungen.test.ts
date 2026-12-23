@@ -13,6 +13,7 @@ import { Fortschritt } from '../web/src/components/detail/fortschritt.tsx'
 import { VerpasstMarke } from '../web/src/components/verpasst/VerpasstMarke.tsx'
 import type { Regel } from './daten-detektiv/regel.ts'
 import { anbieterMehrfach, bezugAufKarte, gesehenBisFalsch, hoechstwertImFeld, kalenderknopfOhneTermin, karteVon, verpasstGegenPanel } from './daten-detektiv/regeln-seite-meldungen.ts'
+import { anbieterOderZielMehrfach } from './daten-detektiv/regeln-seite-ziel.ts'
 import type { SeitenBestand as Bestand } from './daten-detektiv/seite-hilfen.ts'
 import { bereicheVon, hoechstensAngaben, kastenHtmlVon, kastenVon, type Bereich, type KastenSicht } from './daten-detektiv/seite-kasten.ts'
 import { sichtVon } from './daten-detektiv/seite-sicht.ts'
@@ -56,9 +57,9 @@ const BERSERK_TERMINE = [aniverse('berserk-1', 900001, '2026-10-01', 1, 13), ani
   assert.equal(kasten(BERSERK), kasten(BERSERK), 'je Titel einmal gerendert')
   const option = (asin: string, kalenderknopf = false) => ({ href: `${seite(asin)}?autoplay=0`, kalenderknopf })
   assert.deepEqual(kasten(BERSERK), [
-    { gruppe: 'abo', angaben: [{ anbieter: 'primevideo', name: 'Prime Video', optionen: [option('B0ABO'), option('B0ABO', true)] }] },
+    { gruppe: 'abo', angaben: [{ anbieter: 'primevideo', name: 'Prime Video', optionen: [option('B0ABO', true)] }] },
     { gruppe: 'kauf', angaben: [{ anbieter: 'primevideo', name: 'Prime Video', optionen: [option('B0KAUF1'), option('B0KAUF2')] }] },
-  ] satisfies Bereich[], 'Berserk nach PR 7812: je Bereich eine Pille mit zwei Optionen, Kalenderknopf nur am angekündigten Teil')
+  ] satisfies Bereich[], 'Berserk: je Bereich eine Pille, je Seite ein Knopf; der angekündigte Teil steht mit Kalenderknopf auf der Abo-Seite')
   assert.deepEqual(kasten(shops), [
     { gruppe: 'abo', angaben: [{ anbieter: 'crunchyroll', name: 'Crunchyroll', optionen: [{ href: cr('A?a=1&b=2'), kalenderknopf: false }] }] },
     { gruppe: 'kauf', angaben: [['rakuten-tv', 'Rakuten TV', 'https://rakuten.tv/x'], ['MagentaTV', 'MagentaTV', 'https://www.magenta.tv/x'], ['Videoload', 'Videoload', 'https://www.videoload.de/x']].map(([anbieter, name, href]) => ({ anbieter: anbieter!, name: name!, optionen: [{ href, kalenderknopf: false }] })) },
@@ -130,7 +131,7 @@ const BERSERK_TERMINE = [aniverse('berserk-1', 900001, '2026-10-01', 1, 13), ani
   const aboUndKauf = titel(900023, { streams: [weg(), weg({ url: seite('B0KAUF'), zugang: 'kauf' })] })
   const nurZwei = titel(900025, { streams: [weg({ dubRanges: teil(1, 6) }), weg({ url: seite('B0ABO2'), dubRanges: teil(7, 12) })] })
   const b = bestand([zweimal, BERSERK, einWeg, aboUndKauf, nurZwei], BERSERK_TERMINE)
-  const r = anbieterMehrfach(b)
+  const r = anbieterOderZielMehrfach(b)
   assert.deepEqual([r.id, r.name, r.folge], ['DD-45', 'Derselbe Anbieter steht mehrfach in einem Bereich', 'Besucher vergleicht zwei gleich aussehende Pillen und sieht nicht, was sie unterscheidet'])
   assert.deepEqual(r.treffer, [], 'nach PR 7812 steht je Bereich eine Pille pro Anbieter')
   assert.equal(r.geprueft, 1, 'Nenner: Bereiche mit mindestens zwei Pillen (Prime und Netflix)')
@@ -142,19 +143,32 @@ const BERSERK_TERMINE = [aniverse('berserk-1', 900001, '2026-10-01', 1, 13), ani
     return echt(t).map((x) => ({ ...x, angaben: x.angaben.flatMap((a) => a.optionen.map((o) => ({ ...a, optionen: [o] }))) }))
   }
   const alt = anbieterMehrfach(b, jeWegEine)
-  assert.deepEqual(keys(alt), ['900021|abo|primevideo', '900001|abo|primevideo', '900001|kauf|primevideo', '900025|abo|primevideo'], 'Abo und Kauf je für sich; Netflix daneben und ein Anbieter einmal in jedem Bereich nicht')
-  assert.match(alt.treffer[2]!.text, /: 2 Pillen desselben Anbieters unter „Kauf \/ Leihe“: „Prime Video“ \(www\.amazon\.de\/gp\/video\/detail\/B0KAUF1\?autoplay=0\) und „Prime Video“ \(www\.amazon\.de\/gp\/video\/detail\/B0KAUF2\?autoplay=0\)$/)
+  assert.deepEqual(keys(alt), ['900021|abo|primevideo', '900001|kauf|primevideo', '900025|abo|primevideo'], 'Abo und Kauf je für sich; Netflix daneben und ein Anbieter einmal in jedem Bereich nicht')
+  assert.match(alt.treffer[1]!.text, /: 2 Pillen desselben Anbieters unter „Kauf \/ Leihe“: „Prime Video“ \(www\.amazon\.de\/gp\/video\/detail\/B0KAUF1\?autoplay=0\) und „Prime Video“ \(www\.amazon\.de\/gp\/video\/detail\/B0KAUF2\?autoplay=0\)$/)
   assert.match(alt.treffer[0]!.text, /unter „Abo“/)
-  assert.equal(alt.geprueft, 4)
+  assert.equal(alt.geprueft, 3)
 
   const lang = `https://www.example.org/${'x'.repeat(200)}`
   const zweiLinks = { anbieter: 'A', name: 'A', optionen: [{ href: 'http://a.example/1', kalenderknopf: false }, { href: lang, kalenderknopf: false }] }
   assert.match(anbieterMehrfach(bestand([zweimal]), () => [{ gruppe: 'abo', angaben: [zweiLinks, zweiLinks] }]).treffer[0]!.text, /„A“ \(a\.example\/1, www\.example\.org\/x{64}\) und/, 'Links getrennt, ohne Vorsatz, auf 80 Zeichen gekürzt')
   const pille = (name: string, anbieter = name) => ({ anbieter, name, optionen: [{ kalenderknopf: false }] })
-  const mit = (...bereiche: Bereich[]) => anbieterMehrfach(bestand([zweimal]), () => bereiche)
+  const mit = (...bereiche: Bereich[]) => anbieterOderZielMehrfach(bestand([zweimal]), () => bereiche)
   assert.deepEqual(keys(mit({ gruppe: 'kauf', angaben: [pille('freenet meinVOD', 'freenet'), pille('MagentaTV'), pille('freenet Video', 'freenet')] })), ['900021|kauf|freenet'], 'gleiches Zeichen genügt, auch bei anderem Namen und Abstand')
   assert.match(mit({ gruppe: 'kauf', angaben: [pille('MagentaTV'), pille('MagentaTV')] }).treffer[0]!.text, /„MagentaTV“ \(ohne Link\)/, 'ohne Zeichen zählt der Name')
   assert.deepEqual(keys(mit({ gruppe: 'offen', angaben: [pille('Paramount+'), pille('Paramount+')] }, { gruppe: 'tv', angaben: [pille('A'), pille('A')] })), [], 'nur Abo und Kauf / Leihe')
+
+  /* DRAMAtical Murder bis 23.12.2026: Termin im Abo, zwei Kanäle unter „Weitere Anbieter“, alle auf derselben Prime-Seite. */
+  const gti = 'https://watch.amazon.de/detail?gti=amzn1.dv.gti.fff5a93d-9b0c-4d3f-9d20-f5f3eda5fd30'
+  const knopf = (href?: string) => ({ anbieter: 'primevideo', name: 'Prime Video', optionen: [{ href, kalenderknopf: false }] })
+  const dreimal = mit({ gruppe: 'abo', angaben: [knopf(gti)] }, { gruppe: 'offen', angaben: [knopf(gti), knopf(gti)] })
+  assert.deepEqual(keys(dreimal), [`900021|ziel|primevideo|${gti}`])
+  assert.match(dreimal.treffer[0]!.text, /: 3 Knöpfe von „Prime Video“ führen zur selben Seite \(watch\.amazon\.de\/detail\?gti=/)
+  assert.deepEqual(keys(mit({ gruppe: 'abo', angaben: [knopf(gti)] }, { gruppe: 'kauf', angaben: [{ ...knopf(gti), anbieter: 'Amazon Video' }, knopf()] }, { gruppe: 'offen', angaben: [knopf()] })), [], 'anderer Anbieter auf derselben Seite und Knöpfe ohne Link zählen nicht')
+  assert.deepEqual(keys(mit({ gruppe: 'offen', angaben: [knopf('https://www.themoviedb.org/tv/67667/watch'), knopf('https://www.themoviedb.org/tv/67667/watch')] })), [], 'die TMDB-Übersicht ist keine Seite des Anbieters')
+  const kanaele = titel(900026, { dubConfidence: 'high', watchLinks: ['Aniverse', 'Crunchyroll'].map((k) => bezug(`Amazon Prime (${k})`, gti, { zugang: 'abo', dubRanges: undefined })) })
+  const dmmd = bestand([kanaele], [release('dm', 900026, '2026-12-21', { kanal: 'Aniverse', sprache: 'offen' })])
+  assert.deepEqual(kastenVon(dmmd)(kanaele).flatMap((x) => x.angaben.map((a) => a.optionen.length)), [1], 'die echte Oberfläche: ein Anbieter, ein Knopf')
+  assert.deepEqual(keys(anbieterOderZielMehrfach(dmmd)), [])
 
   /* Die Auswahl zählt jede Quelle einer Angabe. */
   const zaehle = (extra: Partial<Title>, releases: Release[] = []) => hoechstensAngaben(bestand([], releases), titel(900024, extra))

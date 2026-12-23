@@ -7,12 +7,12 @@ import { wegZiel } from './pillen-ziel.ts'
 import { Pille, DubStatus, AbBlase } from './pille.tsx'
 import { istVollDeutsch, teilweiseBereich } from './pille-schild.ts'
 import { belegText } from './beleg-text.ts'
-import { anbieterDesShops, pillenName, shopName } from './pille-name.ts'
+import { anbieterDesShops, shopName } from './pille-name.ts'
 import { deutschAbgeschlossen } from './antwort-regeln.ts'
 import { nummernlueckeHinweis } from './nummernluecke-hinweis.tsx'
 import { istAnnahme, streamStatus, streamWegStatus } from './legende-zeilen.ts'
 import { DiscZeichen } from '../ui.tsx'
-import type { PillenAnbieter } from './sammel-pille.tsx'
+import type { PillenAnbieter } from './prime-zugaenge.tsx'
 import { AnbieterIcon, anbieterDatei } from '../../lib/anbieter-icon.tsx'
 import { MerkenKnopf } from './merken.tsx'
 import { toggoAngabe, jetztBerlin } from '../../lib/toggo.ts'
@@ -28,7 +28,6 @@ import { pillenAngabenMitFolge } from './pille-naechste-folge.tsx'
 import { pillenHinweis } from './kasten-hinweise.ts'
 import type { StaffelZeile } from '@shared/staffel-folge.ts'
 import { ausgabenOhneDeSichtbar, kanalTerminQuelle } from './chips-regeln.ts'
-import { kanalTitel, kanalUnten, kanalZeileAnhaengen } from './kanal-zeile.ts'
 import { kuenftigerTeil, terminZumMerken, termineDesWegs } from './weg-termine.ts'
 import { NAECHSTER_TEIL } from './stream-pillen.ts'
 import { abBlasenAngabe } from './seit-datum.ts'
@@ -163,12 +162,12 @@ function anbieterPillen({ sortiertNachZugang, title, t, today, folgenAngabeFuer,
             unter „Disc".
           */
           key={pillenSchluessel(s)}
-          name={<PillenNameText n={pillenName(PLATFORMS[s.platform].name, s.kanal)} />}
-          anbieter={{ id: s.platform, kanal: s.kanal }}
+          name={PLATFORMS[s.platform].name}
+          anbieter={anbieterDesWegs(s)}
           farbe={PLATFORMS[s.platform].color}
           icon={<AnbieterIcon was={s.platform} />}
           ziel={wegZiel(s.platform, s.url)}
-          unten={ablauf ? <>{unten}<span data-joyn-ablauf className="block text-ak-warnung-text">{ablauf.text}</span></> : kanalZeileAnhaengen(unten, kanalUnten(s, t))}
+          unten={ablauf ? <>{unten}<span data-joyn-ablauf className="block text-ak-warnung-text">{ablauf.text}</span></> : unten}
           /*
             **Was in der Pille kürzt, steht hier ausgeschrieben.**
 
@@ -186,7 +185,7 @@ function anbieterPillen({ sortiertNachZugang, title, t, today, folgenAngabeFuer,
           eckKnopf={merken && <MerkenKnopf release={merken} today={today} farbe={PLATFORMS[s.platform].color} anbieter={PLATFORMS[s.platform].name} />}
         />
       )
-      return naechster ? [pille, <NaechsterTeil key={pillenSchluessel(s) + NAECHSTER_TEIL} anbieter={{ id: s.platform, kanal: s.kanal }} deutschTeil={naechster.termin.sprache === undefined} s={s} naechster={naechster} today={today} t={t} />] : [pille]
+      return naechster ? [pille, <NaechsterTeil key={pillenSchluessel(s) + NAECHSTER_TEIL} anbieter={anbieterDesWegs(s)} deutschTeil={naechster.termin.sprache === undefined} s={s} naechster={naechster} today={today} t={t} />] : [pille]
     }),
   )
 }
@@ -206,7 +205,7 @@ function NaechsterTeil({ anbieter, s, naechster, today, t }: {
   const ab = abBlasenAngabe(date, today, t, tagGeschaetzt)
   return (
     <Pille
-      name={<PillenNameText n={pillenName(name, s.kanal)} />}
+      name={name}
       anbieter={anbieter}
       farbe={color}
       icon={<AnbieterIcon was={s.platform} />}
@@ -229,7 +228,7 @@ function ausgabePillen(title: Title, t: Translate) {
       farbe={PLATFORMS[a.platform]?.color}
       ziel={wegZiel(a.platform, a.url)}
       durchgestrichen
-      unten={a.kanal ? t('detail.ausgabeKanal', { kanal: a.kanal }) : t('detail.ausgabeAndere')}
+      unten={a.kanal ? undefined : t('detail.ausgabeAndere')}
       titel={t('detail.ausgabeTitel', { anbieter: PLATFORMS[a.platform]?.name ?? a.platform })}
       status={<DubStatus art="nurOmu" />}
     />
@@ -247,9 +246,8 @@ function streamWegPillen({ sortiertNachZugang, title, t, folgenAngabeFuer }: {
     streamWege.map((g) => (
       <Pille
         key={`sw-${g.shop}-${g.eintraege[0].url}`}
-        name={<PillenNameText n={shopName(g.shop)} />}
+        name={shopName(g.shop)}
         anbieter={anbieterDesShops(g.shop)}
-        titel={shopName(g.shop).kurz !== g.shop ? g.shop : undefined}
         ziel={wegZiel('unbekannt', g.eintraege[0].url)}
         /*
           **Dasselbe Zeichen wie am Verweis mit derselben Adresse.**
@@ -385,10 +383,8 @@ export function discZeilen({ sortiertNachZugang, title, t, today, folgenAngabeFu
   return [<DiscBereich key="disc-bereich" title={title} today={today} discAusgaben={discAusgaben} discReleases={discReleases} kaufwege={kaufwege} />]
 }
 
-/** Der Name einer Pille: gekürzte Form sichtbar, der volle Name für Screenreader (und im Hinweis der Pille). */
-function PillenNameText({ n }: { n: ReturnType<typeof pillenName> }) {
-  return n.kurz === n.voll ? <>{n.kurz}</> : <>{n.kurz}<span className="sr-only"> ({n.voll})</span></>
-}
+/** Anbieter und Zugänge eines Verweises; danach fasst der Kasten zusammen. */
+const anbieterDesWegs = (s: StreamLink): PillenAnbieter => ({ id: s.platform, kanal: s.kanal, kanaele: s.kanaele, imPrimeAbo: s.imPrimeAbo, kauf: s.zugang === 'kauf' })
 
 /** Der Hinweis einer Anbieter-Pille: voller Kanalname, Beleg (voll deutsch trägt kein Schild mehr), Folgen ohne Ton, Teilbereich, Ablauf, geteilte Adresse. */
 function anbieterHinweis({ title, s, t, releases, dubZeilen, folgenAngabe, ablaufTitel, art, teil, beleg }: {
@@ -405,9 +401,8 @@ function anbieterHinweis({ title, s, t, releases, dubZeilen, folgenAngabe, ablau
 }): string | undefined {
   return (
     [
-      s.kanal ? pillenName(PLATFORMS[s.platform].name, s.kanal).voll : '',
       !teil && istVollDeutsch(art) ? `${t('detail.statusDeutschLeise')}. ${belegText(art as 'belegt' | 'jwDeutsch', beleg, t)}` : '',
-      ...dubZeilen(s), ...kanalTitel(s, t),
+      ...dubZeilen(s),
       s.teilBereich ? teilAngaben(title, s.teilBereich, t, folgenAngabe).titel : '',
       ablaufTitel ?? '',
       s.kanal ? '' : pillenHinweis(termineDesWegs(s, releases), s.platform),

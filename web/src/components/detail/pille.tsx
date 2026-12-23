@@ -5,7 +5,9 @@ import { primeUebersicht } from '@shared/prime-uebersicht.ts'
 import type { PillenZiel } from '@shared/pillen-ziel.ts'
 import { hinweisMitKopf } from './nummernluecke-hinweis.tsx'
 import { belegArt, belegText, type BelegAngabe } from './beleg-text.ts'
-import { AlsOption, PillenOption, type PillenAnbieter } from './sammel-pille.tsx'
+import { AlsOption, PillenOption } from './sammel-pille.tsx'
+import { PrimeZugaenge, type PillenAnbieter } from './prime-zugaenge.tsx'
+import { zugangTitel } from './kanal-zeile.ts'
 import { SCHILD_KLASSE, STATUS_KLASSE, STATUS_TEXT, istVollDeutsch, schildSichtbar, type SchildArt } from './pille-schild.ts'
 
 /*
@@ -61,6 +63,7 @@ export function Pille({ name, anbieter, farbe, ziel, url, unten, titel, titelKop
   const raster = useContext(PillenRaster)
   const alsOption = useContext(AlsOption)
   const kopfOffen = useContext(KopfSagtOffen)
+  const zeigeDeutsch = useContext(DeutschZeigen)
   const fuell = breit || raster
   const href = primeUebersicht(ziel?.url ?? url) || undefined
   /* Ohne Titelseite kein Link und keine Suche (Daniel, 17.12.2026): die Pille sagt „Link folgt“ und reagiert nicht wie ein Link.
@@ -70,7 +73,7 @@ export function Pille({ name, anbieter, farbe, ziel, url, unten, titel, titelKop
   const form = fuss ? 'flex w-full rounded-b-none' : fuell ? `flex flex-1 ${RING} ${flaeche}` : `inline-flex max-w-full ${RING} ${flaeche}`
   const marke = farbe ? ({ '--marke': farbe } as CSSProperties) : undefined
   const klasse = `relative min-h-[44px] min-w-0 items-center gap-1.5 rounded-xl py-1 pl-2.5 ${eckKnopf ? 'pr-6' : 'pr-2.5'} ${href ? PILLE_HOVER : ''} ${form}`
-  const inhalt = <PilleInhalt icon={icon} farbe={farbe} name={name} durchgestrichen={durchgestrichen} unten={unten} folgt={folgt} status={status} fuell={fuell} />
+  const inhalt = <PilleInhalt icon={icon} farbe={farbe} name={name} zugaenge={<PrimeZugaenge anbieter={anbieter} />} durchgestrichen={durchgestrichen} unten={unten} folgt={folgt} status={status} fuell={fuell} />
   const haupt = href ? (
     <a href={href} target="_blank" rel="noreferrer noopener" style={fuss ? undefined : marke} className={klasse} data-voll-deutsch={vollDeutsch || undefined}>
       {inhalt}
@@ -80,8 +83,8 @@ export function Pille({ name, anbieter, farbe, ziel, url, unten, titel, titelKop
       {inhalt}
     </span>
   )
-  const hinweis = hinweisMitKopf(titelKopf, titel)
-  if (alsOption) return <PillenOption {...{ name, anbieter, ziel, hinweis, unten, status, durchgestrichen, eckKnopf, aktion, fuss }} stumm={ohneSichtbaresSchild(status, kopfOffen)} />
+  const hinweis = hinweisMitKopf(titelKopf, [titel, ...zugangTitel(anbieter, t)].filter(Boolean).join('\n') || undefined)
+  if (alsOption) return <PillenOption {...{ name, anbieter, ziel, unten, status, durchgestrichen, eckKnopf, aktion, fuss }} stumm={!zeigeDeutsch && ohneSichtbaresSchild(status, kopfOffen)} />
   const kopf = hinweis ? (
     <Tooltip text={hinweis} seite="oben" className={fuell ? 'flex min-w-0 max-w-full flex-1' : 'min-w-0 max-w-full'}>
       {haupt}
@@ -111,10 +114,12 @@ export function Pille({ name, anbieter, farbe, ziel, url, unten, titel, titelKop
  * Der Inhalt einer Pille: Zeichen und Name in der ersten Zeile, die zweite läuft unter dem Zeichen über die volle Breite (Daniel, 20.12.2026: kompakt);
  * sie steht nur bei Inhalt (Folgen, „seit“, „Link folgt“, Schild der Abweichung). Ein sehr langer Name bricht um, statt etwas abzuschneiden.
  */
-function PilleInhalt({ icon, farbe, name, durchgestrichen, unten, folgt, status, fuell }: {
+function PilleInhalt({ icon, farbe, name, zugaenge, durchgestrichen, unten, folgt, status, fuell }: {
   icon: ReactNode
   farbe: string | undefined
   name: ReactNode
+  /** Prime: „In Prime enthalten“ und Kanäle, zwischen Name und Folgen. */
+  zugaenge: ReactNode
   durchgestrichen: boolean | undefined
   unten: ReactNode
   folgt: string | undefined
@@ -131,6 +136,7 @@ function PilleInhalt({ icon, farbe, name, durchgestrichen, unten, folgt, status,
         )}
         <span className={`min-w-0 break-words text-t4 font-semibold ${durchgestrichen ? 'line-through' : ''}`}>{name}</span>
       </span>
+      {zugaenge}
       {(unten || folgt || status) && (
         <span className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-t5 text-ak-leise">
           {unten}
@@ -157,6 +163,9 @@ const BLASE = 'inline-flex min-h-4 max-w-full items-center rounded-full px-1.5 p
 /** Wahr in der Pillenreihe des Kastens (`KastenPillen`): jede Pille füllt ihre Rasterzelle, gleich breit wie die Nachbarn. */
 export const PillenRaster = createContext(false)
 
+/** Wahr in einem Bereich, der nur zum Teil deutsch ist (`teilsDeutsch`): dort trägt jeder deutsche Weg „✓ Deutsch“ selbst. */
+export const DeutschZeigen = createContext(false)
+
 /** Wahr, wenn der Kopf des Kastens „Sprache offen“ schon sagt (`kasten-marke.tsx`). */
 export const KopfSagtOffen = createContext(false)
 
@@ -169,11 +178,12 @@ export function DubStatus({ art, beleg, teilweise, nurLuecke }: { art: DubStatus
   const { t } = useLang()
   const alsOption = useContext(AlsOption)
   const kopfOffen = useContext(KopfSagtOffen)
+  const zeigeDeutsch = useContext(DeutschZeigen)
   /* Neben den anderen Optionen desselben Anbieters ist der Teilbereich keine Abweichung: die Folgen stehen schlicht da. */
   if (alsOption && teilweise && nurLuecke && istVollDeutsch(art)) return <b className="font-semibold text-ak-text">{t('detail.folgenBereich', { bereich: teilweise })}</b>
   const schild: SchildArt = teilweise && istVollDeutsch(art) ? 'teilweise' : art
   const belegAttr = art === 'belegt' || art === 'jwDeutsch' ? belegArt(art, beleg) : undefined
-  if (!schildSichtbar(schild, kopfOffen)) {
+  if (!schildSichtbar(schild, kopfOffen) && !(zeigeDeutsch && istVollDeutsch(art))) {
     return istVollDeutsch(art) ? <span data-beleg={belegAttr} className="sr-only">{t('detail.statusDeutschLeise')}</span> : null
   }
   const text = schild === 'teilweise' ? t('detail.statusTeilweise', { bereiche: teilweise! }) : schild === 'nurOmu' ? t('detail.statusNurOmu') : t(STATUS_TEXT[schild as Exclude<DubStatusArt, 'omu'>])

@@ -86,7 +86,10 @@ console.log('\nVerdrahtung in der Oberfläche (streamZeilen → Pille)')
   pruefe('Hinweis ohne Kopf und ohne Text: nichts', hinweisMitKopf(undefined, undefined) === undefined)
   /* Die Pille braucht einen Sprachkontext und zeigt die Blase erst beim Zeigen: ihre Verdrahtung hält der Quelltext fest (wie unten im Bau). */
   const pilleQuelle = readFileSync(new URL('../web/src/components/detail/pille.tsx', import.meta.url), 'utf8')
-  pruefe('Pille: Kopf und Text gehen durch hinweisMitKopf in die Blase', pilleQuelle.includes('const hinweis = hinweisMitKopf(titelKopf, titel)') && /<Tooltip text=\{hinweis\}/.test(pilleQuelle))
+  pruefe('Pille: Kopf und Text gehen durch hinweisMitKopf in die Blase', pilleQuelle.includes('const hinweis = hinweisMitKopf(titelKopf, [titel,') && /<Tooltip text=\{hinweis\}/.test(pilleQuelle))
+  const sammelQuelle = readFileSync(new URL('../web/src/components/detail/sammel-pille.tsx', import.meta.url), 'utf8')
+  pruefe('Sammel-Pille: der Knopf der Seite nennt die Nummernsprünge aller seiner Wege', sammelQuelle.includes('const koepfe = wege.flatMap((p) => angaben(p).titelKopf ?? [])') && sammelQuelle.includes('hinweisMitKopf(koepfe.length ? Children.toArray(koepfe) : undefined,') && /<Tooltip text=\{hinweis\}/.test(sammelQuelle))
+  pruefe('Sammel-Pille: ein Weg mit Nummernsprung geht nicht im gleichen Weg ohne ihn unter', sammelQuelle.includes('|| a.titelKopf ||'))
 }
 
 console.log('\nVerdrahtung im Bau (schreibeDatensatz)')

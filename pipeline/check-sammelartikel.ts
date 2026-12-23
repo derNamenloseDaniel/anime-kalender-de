@@ -6,6 +6,7 @@
  */
 import assert from 'node:assert/strict'
 import { aussagenAusAnime2You } from './lib/aussagen-anime2you.ts'
+import { leseSammelartikel } from './lib/sammelartikel.ts'
 import { aussagenAusLineup, aussagenAusSynchros } from './lib/aussagen-crunchyroll.ts'
 import { Katalog, normName, ordneZu } from './lib/aussagen-zuordnung.ts'
 import { datumAus } from './lib/aussagen.ts'
@@ -173,5 +174,16 @@ assert.ok(!robotsErlaubt('User-agent: anime-kalender\nDisallow: /\n\nUser-agent:
 assert.ok(robotsErlaubt('User-agent: *\nDisallow: /wp-json/\nAllow: /wp-json/wp/v2/\n', '/wp-json/wp/v2/posts'), 'die genauere Regel gewinnt')
 assert.ok(ABGANG.test('Drei Anime-Serien verlassen bald den Prime-Video-Katalog') && ABGANG.test('Prime Video entfernt drei Anime-Serien aus seinem Programm'))
 assert.ok(!ABGANG.test('Netflix ergänzt zwei Neuzugänge und holt zwei Serien zurück'), 'Rückkehr ist kein Abgang')
+
+// --- Kopfzeile „(OmU)“: kein neuer deutscher Ton, in beiden Lesern (Anime2You 1070797 ohne Tag, 1082980 „Ab sofort“) ---
+const zeilenZu = (kopf: string) => [kopf, 'Episoden: 151 bis 235', 'Sprache: Deutsch, Japanisch (UT)', 'Stream: Crunchyroll']
+const nurOmu = ['»Detektiv Conan« – Episode 1 bis 150 (OmU)', 'Ab sofort: »Detektiv Conan« – Episode 151 bis 235 (OmU)']
+const mitTon = ['»Detektiv Conan« – Episode 484 bis 486', 'Ab sofort: »Detektiv Conan« – Episode 151 bis 235 (OmU & Dub)']
+for (const [koepfe, deutsch] of [[nurOmu, false], [mitTon, true]] as const) {
+  for (const kopf of koepfe) {
+    assert.equal(leseSammelartikel(zeilenZu(kopf).join('\n'), '2026-12-09')[0]!.deutsch, deutsch, `Sammelleser: ${kopf}`)
+    assert.equal(aussagenAusAnime2You(zeilenZu(kopf), artikel)[0]!.deutsch, deutsch ? 'ja' : 'nein', `Aussagenleser: ${kopf}`)
+  }
+}
 
 console.log('check:sammelartikel ok')

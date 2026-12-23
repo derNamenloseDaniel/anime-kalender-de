@@ -102,7 +102,7 @@ try {
   await act(async () => wurzel.render(h(NewsletterView, { meta: { platforms: [], counts: {} }, data: { events: [], titles: [], releases: [], titleById: new Map(), releasesByTitle: new Map() } })))
   await ruhe()
 
-  assert.equal(codeFeld(), undefined, 'vor dem Absenden der Adresse gibt es kein Codefeld')
+  assert.ok(!codeFeld(), 'vor dem Absenden der Adresse gibt es kein Codefeld')
   const adresse = adressFelder().at(-1)!
   await tippeEin(adresse, 'geraet@beispiel.test', 'email')
   await sendeAb(adressFelder().at(-1)!)
@@ -127,21 +127,21 @@ try {
   assert.equal(anCode().length, 3, 'nach einem Fehlschlag ist ein neuer Versuch möglich')
   assert.equal(speicher.get('newsletterSyncToken'), 'schluessel-neu', 'der Schlüssel liegt im Speicher dieses Geräts')
   assert.ok(String(speicher.get('favorites')).includes('900302'), 'die Favoriten vom Dienst sind übernommen')
-  assert.equal(codeFeld(), undefined, 'nach dem Verbinden ist das Formular zu')
+  assert.ok(!codeFeld(), 'nach dem Verbinden ist das Formular zu')
 
   /* Mit bestehender Verbindung noch einmal öffnen: Es beginnt wieder bei der Adresse, nicht beim alten Code. */
   const wieder = dom.wurzel.finde((k) => k.localName === 'button' && k.textContent === WIEDER)[0]
   assert.ok(wieder, `Knopf „${WIEDER}“ fehlt`)
   await act(async () => klicke(dom.wurzel, wieder))
   assert.ok(adressFelder().length > 0, 'das erneut geöffnete Formular fragt nach der Adresse')
-  assert.equal(codeFeld(), undefined, 'und nicht nach dem alten Code')
+  assert.ok(!codeFeld(), 'und nicht nach dem alten Code')
 
   /* „Neuen Code anfordern“ führt vom Codefeld zurück zur Adresse; danach schließt auch die zweite Verbindung das Formular. */
   await sendeAb(adressFelder().at(-1)!)
   const zurueck = dom.wurzel.finde((k) => k.localName === 'button' && k.textContent === ZURUECK)[0]
   assert.ok(zurueck, `Knopf „${ZURUECK}“ fehlt`)
   await act(async () => klicke(dom.wurzel, zurueck))
-  assert.equal(codeFeld(), undefined, 'zurück bei der Adresse')
+  assert.ok(!codeFeld(), 'zurück bei der Adresse')
   await sendeAb(adressFelder().at(-1)!)
   codeAntwort = { status: 200, inhalt: { token: 'schluessel-zwei' } }
   await tippeEin(codeFeld()!, '87654321', 'text')

@@ -108,6 +108,7 @@ const BERSERK_TERMINE = [aniverse('berserk-1', 900001, '2026-10-01', 1, 13), ani
   const eintrag = { titelId: 900011, bereich: 'mehrmals', folgen: [6, 7], anzahl: 2, tage: b.events.filter((e) => e.titleId === 900011).slice(5, 7), wo: ['Crunchyroll'], allesGesehen: 7, angefangen: true } as const
   const karte = karteVon(b)({ ...eintrag, folgen: [6, 7], tage: [...eintrag.tage], wo: [...eintrag.wo] }, blackClover)
   assert.ok(karte.includes('>Name 900011<') && karte.includes('>Folgen 6–7 · seit 13.12.<') && karte.includes('>von 7 erschienenen<'), `die echte Karte mit Name, Spanne und Bezug, im laufenden Jahr ohne Jahreszahl: ${karte}`)
+  assert.ok(karteVon(b)({ ...eintrag, folgen: [6, 7], tage: [{ ...eintrag.tage[0]!, date: '2025-12-30' }], wo: [...eintrag.wo] }, blackClover).includes('am 30.12.2025<'), 'ein Termin aus dem Vorjahr mit Jahreszahl')
 
   /* Stand vor PR 7802: Bezug ist die geplante Folgenzahl. */
   const alt = verpasstGegenPanel(b, (e, t) => renderToStaticMarkup(h(VerpasstMarke, { anzahl: e.anzahl ?? 1, gesamt: t.episodes, erschienen: t.episodes! })))

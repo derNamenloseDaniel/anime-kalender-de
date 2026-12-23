@@ -4,7 +4,7 @@
  */
 import { readFileSync } from 'node:fs'
 import { unbedingteAufrufe } from './lib/unbedingte-aufrufe.ts'
-import { streicheKuenftigeErstausgabe }from './bau/erstausgabe-trotz-deutsch.ts'
+import { streicheKuenftigeErstausgabe, streicheKuenftigeErstausgabeImBau } from './bau/erstausgabe-trotz-deutsch.ts'
 import { stufeTitelEin } from '../web/src/lib/db-relevanz.ts'
 import type { DubCheck } from './lib/dub-confirmed.ts'
 import type { Title } from '../shared/types.ts'
@@ -48,6 +48,10 @@ const bleibt: [string, Title, DubCheck[]][] = [
 for (const [name, t, checks] of bleibt) pruefe(`bleibt: ${name}`, streiche([t], checks).length === 0 && Boolean(t.deErstausgabe))
 
 pruefe('Titel ohne Erstausgabe bleibt unberührt', streiche([{ id: 900020, streams: [] } as unknown as Title], [check(900020)]).length === 0)
+
+/* Der Aufruf im Bau liest Uhr und Handbelege selbst: Tage weit vor und nach jedem Lauf, Kennungen ohne Handbeleg. */
+const imBau = [titel(900030, '2999-01-01', [weg({ dubRanges: bereich })]), titel(900031, '2000-01-01', [weg({ dubRanges: bereich })]), titel(900032, '2999-01-02', [weg({ dubRanges: bereich })])]
+pruefe('im Bau: zählt, was fällt, und nur das', streicheKuenftigeErstausgabeImBau(imBau) === 2 && imBau.map((t) => Boolean(t.deErstausgabe)).join() === 'false,true,false')
 
 /* Verdrahtung: unbedingt, mit allen Titeln, nach den Sperren, vor der Auslieferung und vor dem „Im Angebot seit“ aus der Erstausgabe. */
 const aufrufe = unbedingteAufrufe(readFileSync(new URL('./bau/13-schreiben.ts', import.meta.url), 'utf8'), 'schreibeDatensatz')

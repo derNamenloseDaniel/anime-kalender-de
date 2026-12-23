@@ -1,0 +1,16 @@
+[
+  {"name":"Kontrolle (unmutiert)","aenderungen":[],"tests":["npx tsx pipeline/check-erstausgabe-trotz-deutsch.ts"]},
+  {"name":"Alte Fehlerzeile: nichts wird gestrichen","aenderungen":[{"datei":"pipeline/bau/erstausgabe-trotz-deutsch.ts","suche":"delete t.deErstausgabe","ersetze":"void 0","zeile":23}],"tests":["npx tsx pipeline/check-erstausgabe-trotz-deutsch.ts"]},
+  {"name":"Aufruf im Bau entfernt","aenderungen":[{"datei":"pipeline/bau/13-schreiben.ts","suche":"  streicheKuenftigeErstausgabeImBau(allTitles)","ersetze":"","zeile":105}],"tests":["npx tsx pipeline/check-erstausgabe-trotz-deutsch.ts"]},
+  {"name":"auch vergangene Tage","aenderungen":[{"datei":"pipeline/bau/erstausgabe-trotz-deutsch.ts","suche":"|| von <= heute","ersetze":"","zeile":21}],"tests":["npx tsx pipeline/check-erstausgabe-trotz-deutsch.ts"]},
+  {"name":"heute zählt als künftig","aenderungen":[{"datei":"pipeline/bau/erstausgabe-trotz-deutsch.ts","suche":"von <= heute","ersetze":"von < heute","zeile":21}],"tests":["npx tsx pipeline/check-erstausgabe-trotz-deutsch.ts"]},
+  {"name":"Handbeleg zählt nicht","aenderungen":[{"datei":"pipeline/bau/erstausgabe-trotz-deutsch.ts","suche":"!handJa.has(t.id) && ","ersetze":"","zeile":22}],"tests":["npx tsx pipeline/check-erstausgabe-trotz-deutsch.ts"]},
+  {"name":"Folgenbereich zählt nicht","aenderungen":[{"datei":"pipeline/bau/erstausgabe-trotz-deutsch.ts","suche":" && !t.streams.some(nenntDeutscheFolgen)","ersetze":"","zeile":22}],"tests":["npx tsx pipeline/check-erstausgabe-trotz-deutsch.ts"]},
+  {"name":"ohne jeden Beleg","aenderungen":[{"datei":"pipeline/bau/erstausgabe-trotz-deutsch.ts","suche":"if (!handJa.has(t.id) && !t.streams.some(nenntDeutscheFolgen)) continue","ersetze":"void 0","zeile":22}],"tests":["npx tsx pipeline/check-erstausgabe-trotz-deutsch.ts"]},
+  {"name":"Handbeleg-Nein zählt","aenderungen":[{"datei":"pipeline/bau/erstausgabe-trotz-deutsch.ts","suche":"c.dub === true && c.available","ersetze":"c.available","zeile":17}],"tests":["npx tsx pipeline/check-erstausgabe-trotz-deutsch.ts"]},
+  {"name":"nicht abrufbar zählt","aenderungen":[{"datei":"pipeline/bau/erstausgabe-trotz-deutsch.ts","suche":" && c.available !== false","ersetze":"","zeile":17}],"tests":["npx tsx pipeline/check-erstausgabe-trotz-deutsch.ts"]},
+  {"name":"Weg ohne Ja zählt","aenderungen":[{"datei":"pipeline/bau/erstausgabe-trotz-deutsch.ts","suche":"s.dub === true && !s.dubAbgeleitet","ersetze":"!s.dubAbgeleitet","zeile":13}],"tests":["npx tsx pipeline/check-erstausgabe-trotz-deutsch.ts"]},
+  {"name":"abgeleiteter Weg zählt","aenderungen":[{"datei":"pipeline/bau/erstausgabe-trotz-deutsch.ts","suche":" && !s.dubAbgeleitet","ersetze":"","zeile":13}],"tests":["npx tsx pipeline/check-erstausgabe-trotz-deutsch.ts"]},
+  {"name":"Bereich ohne Deutsch zählt","aenderungen":[{"datei":"pipeline/bau/erstausgabe-trotz-deutsch.ts","suche":".some((r) => r.dub)","ersetze":".some(() => true)","zeile":13}],"tests":["npx tsx pipeline/check-erstausgabe-trotz-deutsch.ts"]},
+  {"name":"ohne Bereich zählt","aenderungen":[{"datei":"pipeline/bau/erstausgabe-trotz-deutsch.ts","suche":"(s.dubRanges ?? []).some((r) => r.dub)","ersetze":"true","zeile":13}],"tests":["npx tsx pipeline/check-erstausgabe-trotz-deutsch.ts"]}
+]

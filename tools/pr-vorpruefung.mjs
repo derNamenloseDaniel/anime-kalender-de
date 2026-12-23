@@ -9,12 +9,14 @@
  * (Stand 06.12.2026: kein Lesen von stdin oder Datei, kein Rückgriff auf Commit-Betreffe); einzeln also `--text "<Text>"` oder `PR_TEXT=…` angeben.
  * Berührt der Diff eine Kettendatei, fährt sie auch den Bot-Pfade-Wächter (pr-vorpruefung-bot-pfade.mjs).
  * Berührt der Diff eine Datei, die eine Mutationsliste ankert, rechnet sie den Bestand „verrutschte Anker nur sinkend“ wie die Kette nach (pr-vorpruefung-anker-zeilen.mjs, seit 16.12.2026).
+ * Seit 22.12.2026 nach Auswertung von 215 Urteilen „aendern“ (docs/wissen/betrieb/vorpruefung-haeufigste-auflagen-22-12-2026.md): Rot-Beleg neuer Tests und Verdrahtung
+ * (pr-vorpruefung-rotbeleg.mjs), Ankerziele (pr-vorpruefung-ankerziel.mjs), Diff-Größe (pr-vorpruefung-diffgroesse.mjs) und betroffene Prüfungen in der Restzeit (pr-vorpruefung-betroffen.mjs).
  * Der Diff ist `git diff origin/<Basis>...HEAD` (nur Committetes; Basis wie in pr-einreichen.sh: PR_BASIS, sonst `zug` bei gelegtem Schalter tools/zug-aktiv.json, sonst main).
  * Exit 1 bei jedem roten Befund, Hinweise (gelb) brechen nicht ab.
  */
-import { execFileSync } from 'node:child_process'
+import { execFileSync, spawnSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
-import { basename } from 'node:path'
+import { basename, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { bewerte, neueEintraege, neueVorratEintraege } from './check-patchnotes-pflicht.mjs'
 import { PRTEXT } from './cloud-abgabe.mjs'
@@ -22,12 +24,17 @@ import { anhebungRot } from './extension-version.mjs'
 import { listenEintraege, listenFehler } from './liste-pruefen.mjs'
 import { leerraumRot } from './lib/leerraum-diff.mjs'
 import { ankerRot } from './mutationsanker.mjs'
+import { gitInhaltRunner, ladeQuellen } from './pr-diff-bauen.mjs'
 import { zeilenAnkerRot } from './pr-vorpruefung-anker-zeilen.mjs'
+import { ankerZielRot } from './pr-vorpruefung-ankerziel.mjs'
+import { AUS } from './pr-vorpruefung-betroffen.mjs'
+import { diffGroesseRot } from './pr-vorpruefung-diffgroesse.mjs'
 import { mutantenOhneTestsHinweise, neuerTestBasisHinweise, stempelHinweise } from './pr-vorpruefung-hinweise.mjs'
 import { heuteBerlin } from './patchnotes-stempel-alter.mjs'
 import { BOT_PFADE_TEST, botPfadeRot } from './pr-vorpruefung-bot-pfade.mjs'
 import { kindFristRot } from './pr-vorpruefung-kind-frist.mjs'
 import { lastRot } from './pr-vorpruefung-last.mjs'
+import { rotBeleg, verdrahtungHinweise } from './pr-vorpruefung-rotbeleg.mjs'
 import { leckschutzRot } from './pr-leckschutz-privat.mjs'
 import { UEBERHOLT } from './wissen-pfade.mjs'
 import { werkzeugOhneTestRot } from './pr-vorpruefung-werkzeug.mjs'
@@ -205,6 +212,26 @@ function uhrRot(dateien) {
   return [eigene.length ? `${rot[0]}\nEchte Uhr in Dateien dieses PR: ${eigene.join(', ')}` : rot[0]]
 }
 
+/** Die Vorprüfung endet spätestens nach so vielen Sekunden (Auftrag 22.12.2026: höchstens zwei Minuten); betroffene Prüfungen bekommen den Rest. */
+const GESAMT_S = 110
+
+/** Betroffene Prüfungen in der Restzeit (eigener Prozess): Befunde und Hinweise. */
+function betroffen(basisRef) {
+  if (process.env[AUS] === 'aus') return { rot: [], gelb: [] }
+  const rest = Math.floor(GESAMT_S - performance.now() / 1000)
+  if (rest < 5) return { rot: [], gelb: ['Betroffene Prüfungen nicht gefahren: keine Zeit übrig, sie laufen in der Kette.'] }
+  const r = spawnSync(process.execPath, [join(import.meta.dirname, 'pr-vorpruefung-betroffen.mjs'), basisRef, String(rest)], { encoding: 'utf8', windowsHide: true, timeout: (rest + 10) * 1000, maxBuffer: 1 << 28 })
+  return { rot: r.status === 0 ? [] : [r.stderr.trimEnd() || `Betroffene Prüfungen abgebrochen (${r.error?.message ?? r.signal})`], gelb: r.stdout.split('\n').filter(Boolean) }
+}
+
+/** Diff mit Umbenennungen, wie ihn der Prüfer bekommt, gegen dessen Größengrenze. */
+function diffGroesse(basisRef) {
+  const quellen = 'tools/quellen-liste.sh'
+  if (!existsSync(quellen)) return []
+  const diff = git('-c', 'core.quotepath=false', 'diff', '--no-color', '--no-ext-diff', '-M', `${basisRef}...HEAD`)
+  return diffGroesseRot(diff, ladeQuellen(readFileSync(quellen, 'utf8')), gitInhaltRunner(git('rev-parse', 'HEAD').trim()))
+}
+
 /** Basiszweig wie in pr-einreichen.sh: gesetztes PR_BASIS gewinnt, sonst `zug` bei gelegtem Sammelzug-Schalter, sonst main. */
 export function basisZweigVon(env = process.env, zugAktiv = leseZugAktiv(schalterDatei(env))) {
   return env.PR_BASIS || (zugAktiv ? ZUG : 'main')
@@ -236,7 +263,6 @@ function main() {
   const kindFrist = kindFristRot(dateien, () => waechterRot('tools/test-kind-frist.mjs', 'Kindprozess in Tests ohne Frist (test-kind-frist)'))
   const werkzeug = werkzeugOhneTestRot({ nameStatus, dateien: leseDateien(process.cwd()), freigabeText: lies(FREIGABE) })
   const zeilenAnker = zeilenAnkerRot(dateien, { wurzel: process.cwd(), basisRef })
-  const rot = [...urteil.rot, ...listenRot(lies), ...werkzeug, ...umfangRot(), ...uhrRot(dateien), ...botPfade, ...kindFrist, ...zeilenAnker, ...lastRot(dateien, (s, n, m) => waechterRot(s, n, m.length ? ['--dateien', ...m] : [])), ...versionRot(basisRef), ...leerraum, ...leck, ...prtextRot(nameStatus)]
   const liesBasis = (name) => {
     try {
       return git('show', `${basisRef}:${name}`)
@@ -246,7 +272,12 @@ function main() {
       throw e
     }
   }
-  const hinweise = hinweiseVon({ gelb: urteil.gelb, dateien, nameStatus, text, lies, liesBasis })
+  const beleg = rotBeleg({ nameStatus, diff: diffNull, text, lies })
+  const ankerZiel = ankerZielRot({ nameStatus, diff: diffNull, text, lies, liesBasis })
+  const rot = [...urteil.rot, ...listenRot(lies), ...werkzeug, ...umfangRot(), ...uhrRot(dateien), ...botPfade, ...kindFrist, ...zeilenAnker, ...lastRot(dateien, (s, n, m) => waechterRot(s, n, m.length ? ['--dateien', ...m] : [])), ...versionRot(basisRef), ...leerraum, ...leck, ...prtextRot(nameStatus), ...beleg.rot, ...ankerZiel, ...diffGroesse(basisRef)]
+  const pruefungen = betroffen(basisRef)
+  rot.push(...pruefungen.rot)
+  const hinweise = [...hinweiseVon({ gelb: urteil.gelb, dateien, nameStatus, text, lies, liesBasis }), ...beleg.gelb, ...verdrahtungHinweise({ nameStatus, diff: diffNull }), ...pruefungen.gelb]
   for (const h of hinweise) console.log(`  ! Hinweis: ${h}`)
   for (const r of rot) console.error(`  ✖ Vorprüfung: ${r}`)
   if (rot.length) {

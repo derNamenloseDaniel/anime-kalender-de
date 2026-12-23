@@ -70,6 +70,13 @@ const ohneEntfernt = claudeDiscDoppelteEntfernen(ohneTabelle)
 pruefe('ohne Tabelle: die Handeinträge bleiben auf dem alten Tag', tag(ohneTabelle, 'probe-alpha-vol1') === '2026-12-11' && tag(ohneTabelle, 'probe-beta-film') === '2027-02-05')
 pruefe('ohne Tabelle: nichts entfällt, vier Einträge', ohneEntfernt.length === 0 && ohneTabelle.length === 4, ohneEntfernt.length)
 
+console.log('Zurückverlegt: die Ankündigungen vor der Kette bleiben gültig')
+const reihe = (url: string, am: string, alt: string, neu: string) => ({ articleUrl: url, publishedAt: am, verschiebungen: [{ titel: 'Probe Alpha – Vol. 1', alt, neu }] })
+const zurueck = [{ ...disc('probe-alpha-vol1', 'Probe Alpha – Vol. 1', 9100901, '2026-10-02'), sources: ['https://x/vorher'] } as Release]
+const vorschlaege = [{ articleUrl: 'https://x/vorher', publishedAt: '2026-07-30' }, reihe('https://x/weg', '2026-08-18', '2026-10-02', '2027-01-31'), reihe('https://x/her', '2026-09-23', '2027-01-31', '2026-10-02')]
+verschiebungenAnwenden(zurueck, vorschlaege, '2026-12-19', new Map())
+pruefe('zurückverlegt: Tag 02.10., keine Quelle davor wird als überholt markiert', zurueck[0]?.schedule.firstEpisodeDate === '2026-10-02' && !zurueck[0]?.quellen?.some((q) => q.url === 'https://x/vorher' && q.stand === 'ueberholt'), zurueck[0]?.quellen)
+
 console.log('Lauf: der Stundenlauf (--leicht) holt die Tabelle eines neuen Sammelartikels')
 const wurzel = join(dirname(fileURLToPath(import.meta.url)), '..')
 const tsx = createRequire(join(wurzel, 'package.json')).resolve('tsx/cli')

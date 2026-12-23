@@ -157,6 +157,8 @@ function belege(r: Release, kette: Kettenglied[], heute: string): Quelle[] {
 function alteAnkuendigungen(r: Release, kette: Kettenglied[], artikel: VerschiebungsArtikel[], heute: string): Quelle[] | undefined {
   const erster = kette[0]!
   const ziel = kette.at(-1)!.neu
+  /* Zurückverlegt: Die Kette endet, wo sie begann. Die Ankündigungen davor nennen den geltenden Tag. */
+  if (erster.alt === ziel) return undefined
   const ohneStrich = (u: string): string => u.replace(/\/$/, '')
   const am = veroeffentlichungstage(artikel)
   const bisher: Quelle[] = r.quellen ?? r.sources.map((url) => ({ url, name: quellenName(url), gesehenAm: heute, sagt: r.schedule.firstEpisodeDate }))

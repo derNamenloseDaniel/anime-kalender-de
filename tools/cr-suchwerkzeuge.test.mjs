@@ -160,7 +160,7 @@ const fremdTitel = [
   { id: 964, titleDe: 'Higurashi: When They Cry - Gou', streams: [] },
   { id: 965, titleDe: 'Von Hand Berichtigt', streams: [cr(965)] },
   { id: 966, titleDe: 'Alpha Beta', streams: [cr(966)] },
-  { id: 967, titleDe: 'Beta Gamma Delta', streams: [] },
+  { id: 967, titleDe: 'Beta Gamma', streams: [] },
 ]
 const fremdDateien = {
   'public/data/titles.json': fremdTitel,
@@ -175,7 +175,7 @@ const fremdKonfig = {
     'Hunter × Hunter': [{ id: 'GFIRE', title: 'The Fire Hunter' }],
     'Higurashi: When They Cry Sotsu': [{ id: 'GGOU', title: 'Higurashi: When They Cry - GOU' }],
     'Von Hand Berichtigt': [{ id: 'GFALSCH', title: 'Von Hand Berichtigt' }],
-    'Alpha Beta': [{ id: 'GSCHWACH', title: 'Beta Gamma Delta' }],
+    'Alpha Beta': [{ id: 'GSCHWACH', title: 'Beta Gamma' }],
   },
 }
 const fremd = lauf('cr-kennungen-suchen.mjs', fremdDateien, fremdKonfig, ['--alle'])

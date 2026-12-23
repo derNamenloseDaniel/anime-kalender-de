@@ -74,6 +74,7 @@ gleich('Blöcke: anderer Titel und Sonderblock', nurFremdeBloecke([NULLTOR, OVA]
 gleich('Blöcke: der andere Titel leer, nur der Sonderblock deutsch (Abruf vom 30.11.2026)', nurFremdeBloecke([{ name: 'Steins;Gate 0', deutsch: 0 }, OVA], TV, alle), true)
 gleich('Blöcke: „OADs (German Dub)“ ist auch ein Sonderblock', nurFremdeBloecke([NULLTOR, { name: 'OADs (German Dub)', deutsch: 2 }], TV, alle), true)
 gleich('Blöcke: ein eigener Block daneben, auch ohne deutsche Folge', nurFremdeBloecke([NULLTOR, { name: 'STEINS;GATE', deutsch: 0 }], TV, alle), false)
+gleich('Blöcke: der eigene Block trägt nur ein Wort', nurFremdeBloecke([NULLTOR, { name: 'Lodoss', deutsch: 0 }], { ...N(900005, 'Lodoss'), format: 'TV' }, alle), false)
 gleich('Blöcke: ein deutscher Block mit unbekanntem Namen', nurFremdeBloecke([NULLTOR, { name: 'Season 1', deutsch: 24 }], TV, alle), false)
 gleich('Blöcke: ein leerer Block mit unbekanntem Namen stört nicht', nurFremdeBloecke([NULLTOR, { name: 'Season 1', deutsch: 0 }], TV, alle), true)
 gleich('Blöcke: ein Block ohne tragendes Wort („Season“) ist nicht unserer', nurFremdeBloecke([NULLTOR, { name: 'Season', deutsch: 0 }], TV, alle), true)
@@ -113,7 +114,15 @@ async function phase094(): Promise<void> {
     gleich(`Phase 09-4, ${name}: Steins;Gate bekommt kein Deutsch, der Weg bleibt`, dubVon(titles, 900101), [null])
     gleich(`Phase 09-4, ${name}: der Titel mit eigenem Block schon`, dubVon(titles, 900103), [true])
   }
+  /* Die erste Runde allein: Sonst setzte die Runde über die Blöcke dahinter dasselbe Urteil und verdeckte sie. */
+  const { ordneCrSerienZu } = await import('./bau/09-4-1-serien.ts')
+  const allein = torTitel()
   const crDub = { scrapedAt: '2026-11-04T00:00:00Z', serien: [serie(TOR, 'GYWE7W5GY', torAbrufe['beide Blöcke deutsch']), kontrolle] }
+  const { belegt } = ordneCrSerienZu({ titles: allein, crDub: crDub as never, usNeinWiderlegt: () => false, verweiseEntfernt: [] })
+  gleich('Phase 09-4-1 allein: kein Deutsch an Steins;Gate, die Kontrolle bekommt es und zählt', [dubVon(allein, 900101), dubVon(allein, 900103), belegt], [[null], [true], 1])
+  const ohneDeutsch = torTitel()
+  ordneCrSerienZu({ titles: ohneDeutsch, crDub: { ...crDub, serien: [{ ...serie(TOR, 'GYWE7W5GY', [block('Steins;Gate 0', 'GYG518W8Y', 23, 0, 'NULL')]), deutschImAngebot: false }] } as never, usNeinWiderlegt: () => false, verweiseEntfernt: [] })
+  gleich('Phase 09-4-1: ein Nein der Serie wirkt weiter', dubVon(ohneDeutsch, 900101), [false])
   const spaet = torTitel()
   bewerteErgaenzteWegeNach({ crDub: crDub as never, titles: spaet, belegFuer: () => undefined, crOffeneBefunde: {}, crSerienJeKennung: new Map(), adnArchiv: { serien: new Map() } as never, adnStreamSchaerfen: () => false, verweiseEntfernt: [] })
   gleich('Nachbewertung 09-6-4: kein Deutsch an Steins;Gate, aber an der Kontrolle', [dubVon(spaet, 900101), dubVon(spaet, 900103)], [[null], [true]])
@@ -152,6 +161,9 @@ async function staffelzuordnung(): Promise<void> {
   katalogRunde(allein)
   gleich('ist eine Staffel der Serie noch frei, legt sie ihn wie bisher an', wegeVon(allein), ['crunchyroll', 'crunchyroll'])
 
+  const eineStaffel = new Map([['GY2P9ED0Y', [{ name: LELOUCH, folgen: 25 }]]])
+  gleich('ein einziger Titel an einer Serie mit einer Staffel vergibt sie nicht', [...vergebeneSerien(alsMap([titel(900202, LELOUCH, 'TV', 25, [weg(CODE)])]), kennung, eineStaffel)], [])
+
   const doppelt = codeTitel([titel(900205, LELOUCH, 'TV', 25, [weg(CODE)])])
   gleich('zwei Titel mit genau dem Namen der Staffel: nicht eindeutig, nichts entfernt', entferneFremdeNachStaffeln(doppelt, kennung), 0)
 }
@@ -159,6 +171,18 @@ async function staffelzuordnung(): Promise<void> {
 async function justwatch(): Promise<void> {
   const { ergaenzeWegeAusJustwatch } = await import('./bau/11-2-justwatch.ts')
   const { ergaenzeWegeNachBegrenzung } = await import('./bau/11-2-5-wege-nach-begrenzung.ts')
+  const { ohneFremdeFolgen } = await import('./bau/11-2-10-jw-fremde-folgen.ts')
+  const angebot = (folge: string) => ({ anbieter: 'Crunchyroll', art: 'FLATRATE', url: `${CR}/watch/${folge}` })
+  const eintrag = { 900101: { jwId: 'ts1', angebote: [angebot('GK9U35DG2'), angebot('GUNBEKANNT')] }, 900102: { jwId: 'ts2', angebote: [angebot('GK9U35DG2')] }, 900199: { jwId: 'ts9' } }
+  const zeilen: string[] = []
+  const ausgabe = console.log
+  console.log = (...a: unknown[]) => void zeilen.push(a.join(' '))
+  const gefiltert = ohneFremdeFolgen(eintrag as never, torTitel(), [{ staffeln: [{ name: 'Steins;Gate 0', deutscheFolgen: [{ guid: 'GK9U35DG2' }] }] }]) as unknown as typeof eintrag
+  ohneFremdeFolgen(eintrag as never, torTitel(), [])
+  console.log = ausgabe
+  gleich('JustWatch: nur das fremde Angebot fällt, der übrige Befund bleibt', gefiltert, { ...eintrag, 900101: { jwId: 'ts1', angebote: [angebot('GUNBEKANNT')] } })
+  gleich('JustWatch: ein Befund ohne Fund bleibt derselbe', gefiltert[900102] === eintrag[900102], true)
+  gleich('JustWatch: gemeldet mit Zahl, Titel und Träger, ohne Fund still', zeilen.map((z) => z.replace(/^\[pipeline\] /, '')), [`1 JustWatch-Angebot(e) verworfen, die Folge gehört einem anderen Titel: 900101 ${TOR0} (Titel 900102)`])
   const jwTitel = () => alsMap([titel(900101, 'Steins;Gate', 'TV', 24), titel(900102, 'Steins;Gate 0', 'TV', 23), titel(900103, 'Kulisse Kontrolle', 'TV', 12)])
   const wegeVon = (t: Map<number, Title>, id: number) => [...t.get(id)!.streams.map((s) => s.url), ...(t.get(id)!.watchLinks ?? []).map((w) => w.url)]
   const erste = jwTitel()
@@ -186,7 +210,15 @@ async function lader(): Promise<void> {
   schreibe('crunchyroll-de-kennungen.json', {
     kennungen: { 900301: { seriesId: 'GNEU2', url: 'https://x/gueltig', gesuchtAm: '2026-09-06' }, 900302: { seriesId: 'GJETZT', url: 'https://x/andere-kennung', gesuchtAm: '2026-09-06' } },
   })
-  const adressen = ladeKennungen().adressen
+  const zeilen: string[] = []
+  const ausgabe = console.log
+  console.log = (...a: unknown[]) => void zeilen.push(a.join(' '))
+  const { adressen } = ladeKennungen()
+  schreibe('crunchyroll-series-ids.json', { aufgeloestAm: '', adressen })
+  const zweites = ladeKennungen().adressen
+  console.log = ausgabe
+  gleich('Lader: meldet verworfen und übernommen mit Zahl, beim zweiten Mal nichts mehr', zeilen, ['2 gesuchte Kennungen verworfen: die Suchdatei führt sie nicht mehr', '1 Kennungen aus der deutschen Suche übernommen'])
+  gleich('Lader: eine übernommene Kennung trägt die Marke der Suche und bleibt beim nächsten Laden', [adressen['https://x/andere-kennung']?.ziel, zweites['https://x/andere-kennung']?.seriesId], ['aus der Suche im deutschen Katalog', 'GJETZT'])
   gleich('Lader: die gestrichene Suchkennung fällt weg, gültige und aufgelöste bleiben, eine geänderte zieht nach', Object.fromEntries(Object.entries(adressen).map(([u, e]) => [u.slice(10), e.seriesId])), { gueltig: 'GNEU2', 'aus-der-adresse': 'GADR', 'andere-kennung': 'GJETZT' })
 }
 

@@ -69,29 +69,13 @@ const EINMAL: readonly Bereich['gruppe'][] = ['abo', 'kauf']
 const bereichName = (g: Bereich['gruppe']): string => translate(g === 'kauf' ? 'bereich.kauf' : 'bereich.abo')
 const zielText = (o: Option): string => o.href?.replace(/^https?:\/\//, '').slice(0, 80) ?? 'ohne Link'
 
-/** TMDBs Übersicht nennt mehrere Anbieter auf einer Seite; sie ist keine Seite des Anbieters. */
-const ZIEL_UEBERSICHT = /themoviedb\.org/
-
-/** Knöpfe desselben Anbieters mit derselben Adresse im ganzen Kasten (Daniel, 23.12.2026, DRAMAtical Murder: drei Knöpfe, eine Prime-Seite). */
-function gleichesZiel(t: Title, bereiche: Bereich[]): Treffer[] {
-  const je = new Map<string, { name: string; ziel: string; anzahl: number }>()
-  for (const a of bereiche.flatMap((x) => x.angaben)) for (const o of a.optionen) {
-    if (!o.href || ZIEL_UEBERSICHT.test(o.href)) continue
-    const k = `${a.anbieter}|${o.href}`
-    je.set(k, { name: a.name, ziel: zielText(o), anzahl: (je.get(k)?.anzahl ?? 0) + 1 })
-  }
-  return [...je].filter(([, z]) => z.anzahl > 1).map(([k, z]) => fund(t, `${t.id}|ziel|${k}`, `: ${z.anzahl} Knöpfe von „${z.name}“ führen zur selben Seite (${z.ziel})`))
-}
-
-/** DD-45: Derselbe Anbieter (gleiches Zeichen, sonst gleicher Name) steht im Bereich „Abo“ oder „Kauf / Leihe“ in mehreren Pillen, oder zwei seiner Knöpfe führen zur selben Seite. */
+/** DD-45: Derselbe Anbieter (gleiches Zeichen, sonst gleicher Name) steht im Bereich „Abo“ oder „Kauf / Leihe“ in mehreren Pillen. */
 export function anbieterMehrfach(b: Bestand, kasten: KastenSicht = kastenVon(b)): Regel {
   const treffer: Treffer[] = []
   let geprueft = 0
   for (const t of b.titles) {
     if (hoechstensAngaben(b, t) < 2) continue
-    const bereiche = kasten(t)
-    treffer.push(...gleichesZiel(t, bereiche))
-    for (const { gruppe, angaben } of bereiche) {
+    for (const { gruppe, angaben } of kasten(t)) {
       if (!EINMAL.includes(gruppe) || angaben.length < 2) continue
       geprueft++
       for (const anbieter of new Set(angaben.map((a) => a.anbieter))) {

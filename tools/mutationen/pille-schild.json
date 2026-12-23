@@ -223,13 +223,13 @@
     ]
   },
   {
-    "name": "antwort-kasten-teile.tsx:37 Kopf-Satz: „alle“ bei einer Pille",
+    "name": "antwort-kasten-teile.tsx:36 Kopf-Satz: „alle“ bei einer Pille",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kasten-teile.tsx",
         "suche": "T(teil.length > 1 ? 'detail.alleDeutsch' : 'detail.einerDeutsch')",
         "ersetze": "T(teil.length > 1 ? 'detail.einerDeutsch' : 'detail.alleDeutsch')",
-        "zeile": 37
+        "zeile": 36
       }
     ],
     "tests": [

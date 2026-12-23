@@ -31,13 +31,10 @@ export function KastenPillen({ pillen, mitBereichen, gruppeVon, kostenlosKopf, T
                 {(['frei', 'abo', 'kauf', 'tv', 'unbekannt', 'sonst', 'offen'] as const).map((g) => {
                   const teil = jeAnbieterEine(pillen.filter((p) => gruppeVon(p) === g), g)
                   if (!teil.length) return null
-                  const deutschJeWeg = teilsDeutsch(teil)
                   if (g === 'sonst') return <div key={g} data-bereich={g} className={PILLEN_RASTER}>{uebereinander(teil)}</div>
                   return (
                     <BereichKasten key={g} gruppe={g} text={g === 'frei' ? (kostenlosKopf ?? 'Kostenlos') : T(`bereich.${g}`)} hinweis={alleDeutsch(teil) ? T(teil.length > 1 ? 'detail.alleDeutsch' : 'detail.einerDeutsch') : undefined}>
-                      <DeutschZeigen.Provider value={deutschJeWeg}>
-                        <div className={PILLEN_RASTER}>{uebereinander(teil)}</div>
-                      </DeutschZeigen.Provider>
+                      <div className={PILLEN_RASTER}><DeutschZeigen.Provider value={teilsDeutsch(teil)}>{uebereinander(teil)}</DeutschZeigen.Provider></div>
                     </BereichKasten>
                   )
                 })}

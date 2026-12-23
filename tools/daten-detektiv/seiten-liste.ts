@@ -4,10 +4,11 @@ import type { Regel } from './regel.ts'
 import { aboWegOhneBeleg, alleFolgenOhneGesehenBis, erstausgabeAmSelbenTag, katalogBelegWirktNicht, wegIstSuchadresse } from './regeln-seite.ts'
 import { aboGegenKalender, newsGegenKalender } from './regeln-seite-abo.ts'
 import { gruppeGegenKasten, kachelNenntKeinenStream, kastenVerneint, sucheFindetNameNicht, ueberschriftGegenPille } from './regeln-seite-datenbank.ts'
-import { anbieterMehrfach, gesehenBisFalsch, kalenderknopfOhneTermin, verpasstGegenPanel } from './regeln-seite-meldungen.ts'
+import { gesehenBisFalsch, kalenderknopfOhneTermin, verpasstGegenPanel } from './regeln-seite-meldungen.ts'
 import { discZeileGegenKalender, erstausgabeNachPille, kanalVorAnbieter, pilleMehrAlsKasten } from './regeln-seite-panel.ts'
 import { reiterGegenKasten } from './regeln-seite-reiter.ts'
 import { verpasstBeimErscheinen, widerspruchNachDemTermin } from './regeln-seite-zeit.ts'
+import { anbieterOderZielMehrfach } from './regeln-seite-ziel.ts'
 
 /** Kennungen, die nur messen (Bestandsliste, kein Urteil): sie stehen im Sammel-Issue, lösen aber keine Meldung aus. */
 export const MESSUNG = new Set(['DD-30'])
@@ -19,7 +20,7 @@ const regelnRundgang = (b: Bestand): Regel[] => [
 ]
 
 /** Daniels Meldungen vom 22.12.2026 (`docs/wissen/daten-detektiv/seiten-detektiv-meldungen.md`). */
-const regelnMeldungen = (b: Bestand): Regel[] => [verpasstGegenPanel(b), anbieterMehrfach(b), kalenderknopfOhneTermin(b), gesehenBisFalsch(b)]
+const regelnMeldungen = (b: Bestand): Regel[] => [verpasstGegenPanel(b), anbieterOderZielMehrfach(b), kalenderknopfOhneTermin(b), gesehenBisFalsch(b)]
 
 /** Zweiter Rundgang (23.12.2026): an kommenden Zeitpunkten gerechnet (`docs/wissen/daten-detektiv/seiten-detektiv-zeit.md`). */
 const regelnZeit = (b: Bestand): Regel[] => [verpasstBeimErscheinen(b), widerspruchNachDemTermin(b)]

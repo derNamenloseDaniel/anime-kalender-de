@@ -1,0 +1,9 @@
+[
+  {"name":"Hand: DD-45 sieht zwei Knöpfe zur selben Seite nicht","aenderungen":[{"datei":"tools/daten-detektiv/regeln-seite-ziel.ts","suche":".flatMap((t) => gleichesZiel(t, kasten(t)))","ersetze":".flatMap(() => [])"}],"tests":["npx tsx tools/daten-detektiv-regeln-meldungen.test.ts"]},
+  {"name":"Hand: DD-45 meldet jeden Knopf","aenderungen":[{"datei":"tools/daten-detektiv/regeln-seite-ziel.ts","suche":"z.anzahl > 1","ersetze":"z.anzahl > 0"}],"tests":["npx tsx tools/daten-detektiv-regeln-meldungen.test.ts"]},
+  {"name":"Hand: DD-45 meldet erst drei Knöpfe","aenderungen":[{"datei":"tools/daten-detektiv/regeln-seite-ziel.ts","suche":"(je.get(k)?.anzahl ?? 0) + 1","ersetze":"(je.get(k)?.anzahl ?? 0) + 0.5"}],"tests":["npx tsx tools/daten-detektiv-regeln-meldungen.test.ts"]},
+  {"name":"Hand: DD-45 wirft Anbieter derselben Seite zusammen","aenderungen":[{"datei":"tools/daten-detektiv/regeln-seite-ziel.ts","suche":"const k = `${a.anbieter}|${o.href}`","ersetze":"const k = `|${o.href}`"}],"tests":["npx tsx tools/daten-detektiv-regeln-meldungen.test.ts"]},
+  {"name":"Hand: DD-45 zählt Knöpfe ohne Link","aenderungen":[{"datei":"tools/daten-detektiv/regeln-seite-ziel.ts","suche":"    if (!o.href || ZIEL_UEBERSICHT.test(o.href)) continue\n","ersetze":""}],"tests":["npx tsx tools/daten-detektiv-regeln-meldungen.test.ts"]},
+  {"name":"tools/daten-detektiv/seite-kasten.ts:73 Parameter am Aufrufort entfernt html.split (1. von 1)","aenderungen":[{"datei":"tools/daten-detektiv/seite-kasten.ts","suche":"html.split('data-seite')","ersetze":"html.split()","zeile":73}],"tests":["npx tsx tools/daten-detektiv-regeln-meldungen.test.ts"]},
+  {"name":"Hand: DD-45 verliert die Pillen je Bereich","aenderungen":[{"datei":"tools/daten-detektiv/regeln-seite-ziel.ts","suche":"[...r.treffer, ...b.titles","ersetze":"[...b.titles"}],"tests":["npx tsx tools/daten-detektiv-regeln-meldungen.test.ts"]}
+]

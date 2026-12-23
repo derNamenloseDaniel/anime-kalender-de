@@ -13,6 +13,7 @@ import { Fortschritt } from '../web/src/components/detail/fortschritt.tsx'
 import { VerpasstMarke } from '../web/src/components/verpasst/VerpasstMarke.tsx'
 import type { Regel } from './daten-detektiv/regel.ts'
 import { anbieterMehrfach, bezugAufKarte, gesehenBisFalsch, hoechstwertImFeld, kalenderknopfOhneTermin, karteVon, verpasstGegenPanel } from './daten-detektiv/regeln-seite-meldungen.ts'
+import { anbieterOderZielMehrfach } from './daten-detektiv/regeln-seite-ziel.ts'
 import type { SeitenBestand as Bestand } from './daten-detektiv/seite-hilfen.ts'
 import { bereicheVon, hoechstensAngaben, kastenHtmlVon, kastenVon, type Bereich, type KastenSicht } from './daten-detektiv/seite-kasten.ts'
 import { sichtVon } from './daten-detektiv/seite-sicht.ts'
@@ -130,7 +131,7 @@ const BERSERK_TERMINE = [aniverse('berserk-1', 900001, '2026-10-01', 1, 13), ani
   const aboUndKauf = titel(900023, { streams: [weg(), weg({ url: seite('B0KAUF'), zugang: 'kauf' })] })
   const nurZwei = titel(900025, { streams: [weg({ dubRanges: teil(1, 6) }), weg({ url: seite('B0ABO2'), dubRanges: teil(7, 12) })] })
   const b = bestand([zweimal, BERSERK, einWeg, aboUndKauf, nurZwei], BERSERK_TERMINE)
-  const r = anbieterMehrfach(b)
+  const r = anbieterOderZielMehrfach(b)
   assert.deepEqual([r.id, r.name, r.folge], ['DD-45', 'Derselbe Anbieter steht mehrfach in einem Bereich', 'Besucher vergleicht zwei gleich aussehende Pillen und sieht nicht, was sie unterscheidet'])
   assert.deepEqual(r.treffer, [], 'nach PR 7812 steht je Bereich eine Pille pro Anbieter')
   assert.equal(r.geprueft, 1, 'Nenner: Bereiche mit mindestens zwei Pillen (Prime und Netflix)')
@@ -149,9 +150,9 @@ const BERSERK_TERMINE = [aniverse('berserk-1', 900001, '2026-10-01', 1, 13), ani
 
   const lang = `https://www.example.org/${'x'.repeat(200)}`
   const zweiLinks = { anbieter: 'A', name: 'A', optionen: [{ href: 'http://a.example/1', kalenderknopf: false }, { href: lang, kalenderknopf: false }] }
-  assert.match(anbieterMehrfach(bestand([zweimal]), () => [{ gruppe: 'abo', angaben: [zweiLinks, zweiLinks] }]).treffer.find((f) => f.schluessel.includes('|abo|'))!.text, /„A“ \(a\.example\/1, www\.example\.org\/x{64}\) und/, 'Links getrennt, ohne Vorsatz, auf 80 Zeichen gekürzt')
+  assert.match(anbieterMehrfach(bestand([zweimal]), () => [{ gruppe: 'abo', angaben: [zweiLinks, zweiLinks] }]).treffer[0]!.text, /„A“ \(a\.example\/1, www\.example\.org\/x{64}\) und/, 'Links getrennt, ohne Vorsatz, auf 80 Zeichen gekürzt')
   const pille = (name: string, anbieter = name) => ({ anbieter, name, optionen: [{ kalenderknopf: false }] })
-  const mit = (...bereiche: Bereich[]) => anbieterMehrfach(bestand([zweimal]), () => bereiche)
+  const mit = (...bereiche: Bereich[]) => anbieterOderZielMehrfach(bestand([zweimal]), () => bereiche)
   assert.deepEqual(keys(mit({ gruppe: 'kauf', angaben: [pille('freenet meinVOD', 'freenet'), pille('MagentaTV'), pille('freenet Video', 'freenet')] })), ['900021|kauf|freenet'], 'gleiches Zeichen genügt, auch bei anderem Namen und Abstand')
   assert.match(mit({ gruppe: 'kauf', angaben: [pille('MagentaTV'), pille('MagentaTV')] }).treffer[0]!.text, /„MagentaTV“ \(ohne Link\)/, 'ohne Zeichen zählt der Name')
   assert.deepEqual(keys(mit({ gruppe: 'offen', angaben: [pille('Paramount+'), pille('Paramount+')] }, { gruppe: 'tv', angaben: [pille('A'), pille('A')] })), [], 'nur Abo und Kauf / Leihe')
@@ -167,7 +168,7 @@ const BERSERK_TERMINE = [aniverse('berserk-1', 900001, '2026-10-01', 1, 13), ani
   const kanaele = titel(900026, { dubConfidence: 'high', watchLinks: ['Aniverse', 'Crunchyroll'].map((k) => bezug(`Amazon Prime (${k})`, gti, { zugang: 'abo', dubRanges: undefined })) })
   const dmmd = bestand([kanaele], [release('dm', 900026, '2026-12-21', { kanal: 'Aniverse', sprache: 'offen' })])
   assert.deepEqual(kastenVon(dmmd)(kanaele).flatMap((x) => x.angaben.map((a) => a.optionen.length)), [1], 'die echte Oberfläche: ein Anbieter, ein Knopf')
-  assert.deepEqual(keys(anbieterMehrfach(dmmd)), [])
+  assert.deepEqual(keys(anbieterOderZielMehrfach(dmmd)), [])
 
   /* Die Auswahl zählt jede Quelle einer Angabe. */
   const zaehle = (extra: Partial<Title>, releases: Release[] = []) => hoechstensAngaben(bestand([], releases), titel(900024, extra))

@@ -420,7 +420,7 @@
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kasten-teile.tsx",
-        "suche": "value={deutschJeWeg}",
+        "suche": "value={teilsDeutsch(teil)}",
         "ersetze": "value={false}"
       }
     ],
@@ -433,7 +433,7 @@
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kasten-teile.tsx",
-        "suche": "value={deutschJeWeg}",
+        "suche": "value={teilsDeutsch(teil)}",
         "ersetze": "value={true}"
       }
     ],

@@ -43397,7 +43397,6 @@
   kanalMessung: nein
   checkedAt: '2026-12-21'
   note: "Tonspuren: 日本語 — Amazon-Seite B0F5HDQBTM: alle 17 Folgen geprüft, Abos: aniversede, FVOD, zugang=abo_und_kauf, gti=amzn1.dv.gti.1986ab7e-ec69-4665-ae39-09b83d40887b — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
-
 # --- Aus dem Browser gemeldet, abgeholt am 2026-12-22 ---
 
 - anilistId: 177474
@@ -43408,7 +43407,6 @@
   kanalMessung: ja
   checkedAt: '2026-12-21'
   note: "Tonspuren: Deutsch, 日本語, 日本語 Dialogue Boost: Medium, 日本語 Dialogue Boost: High — Amazon-Seite B0CWCQRMBX: alle 24 Folgen geprüft, Abos: aniversede, animedigitalde, crunchyrollde, FVOD, zugang=abo_und_kauf, gti=amzn1.dv.gti.7064cf21-bfbb-4389-95ad-085b3a2f71e7 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
-
 - anilistId: 204650
   title: "Tougen Anki: Nikko Kegon Falls Arc"
   platform: primevideo
@@ -43417,7 +43415,6 @@
   kanalMessung: ja
   checkedAt: '2026-12-21'
   note: "Tonspuren: Deutsch, 日本語, 日本語 Dialogue Boost: Medium, 日本語 Dialogue Boost: High — Amazon-Seite B0CWCQRMBX: alle 24 Folgen geprüft, Abos: aniversede, animedigitalde, crunchyrollde, FVOD, zugang=abo_und_kauf, gti=amzn1.dv.gti.7064cf21-bfbb-4389-95ad-085b3a2f71e7 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
-
 - anilistId: 177474
   title: "Tougen Anki"
   platform: primevideo
@@ -43426,7 +43423,6 @@
   kanalMessung: ja
   checkedAt: '2026-12-21'
   note: "Tonspuren: Deutsch, 日本語, 日本語 Dialogue Boost: Medium, 日本語 Dialogue Boost: High — Amazon-Seite B0FCM73RXD: alle 24 Folgen geprüft, Abos: aniversede, animedigitalde, crunchyrollde, FVOD, zugang=abo_und_kauf, gti=amzn1.dv.gti.7064cf21-bfbb-4389-95ad-085b3a2f71e7 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
-
 - anilistId: 204650
   title: "Tougen Anki: Nikko Kegon Falls Arc"
   platform: primevideo
@@ -43435,3 +43431,24 @@
   kanalMessung: ja
   checkedAt: '2026-12-21'
   note: "Tonspuren: Deutsch, 日本語, 日本語 Dialogue Boost: Medium, 日本語 Dialogue Boost: High — Amazon-Seite B0FCM73RXD: alle 24 Folgen geprüft, Abos: aniversede, animedigitalde, crunchyrollde, FVOD, zugang=abo_und_kauf, gti=amzn1.dv.gti.7064cf21-bfbb-4389-95ad-085b3a2f71e7 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+# --- Aus dem Browser gemeldet, abgeholt am 2026-12-23 ---
+
+- anilistId: 6746
+  title: "Durarara!!"
+  platform: adn
+  url: https://animationdigitalnetwork.com/de/video/1327-durarara
+  dub: true
+  checkedAt: '2026-12-23'
+  note: "Folgen 1–24 mit deutschem Ton — Tonspuren: ja, de"
+- anilistId: 6746
+  title: "Durarara!!"
+  platform: adn
+  url: https://animationdigitalnetwork.com/de/video/1327-durarara
+  dub: true
+  dubRanges:
+    - from: 12
+      to: 12
+      dub: true
+      checked: [12]
+  checkedAt: '2026-12-23'
+  note: "Folge 12 mit deutschem Ton — Tonspuren: ja, de"

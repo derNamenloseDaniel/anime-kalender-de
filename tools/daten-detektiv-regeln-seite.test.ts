@@ -135,6 +135,10 @@ const bestand = (b: Partial<Bestand>): Bestand => ({ ...leer, heute: HEUTE, jetz
   assert.equal(r.id, 'DD-30')
   assert.deepEqual(keys(r), ['6|adn'], 'nur Abo mit dub:true ohne Beleg und ohne Ableitung')
   assert.equal(r.geprueft, 3, 'Nenner: Abo-Wege mit dub:true (netflix, adn, joyn)')
+  const k = titel(7, { streams: [weg({ dubBeleg: 'netflix-eigen' }), weg({ platform: 'primevideo', dubBeleg: 'anderswo' }), weg({ platform: 'adn', dubBeleg: undefined })] })
+  const rk = aboWegOhneBeleg(bestand({ titles: [k] }))
+  assert.deepEqual(keys(rk), ['7|adn'], 'Kennzeichen „an dieser Seite nicht geprüft“ sind kein Fund')
+  assert.equal(rk.geprueft, 3, 'Nenner: die Wege mit Kennzeichen zählen mit')
 }
 
 // ---- DD-31: Katalog-Beleg wirkt ----

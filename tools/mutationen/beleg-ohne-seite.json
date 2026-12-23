@@ -61,7 +61,7 @@
   },
   {
     "name": "Kennzeichen zählt als Beleg",
-    "aenderungen": [{ "datei": "pipeline/bau/beleg-art.ts", "suche": "if (!istKennzeichen(arten[0]!)) n++", "ersetze": "n++", "zeile": 206 }],
+    "aenderungen": [{ "datei": "pipeline/bau/beleg-art.ts", "suche": "if (istBeleg(arten[0])) n++", "ersetze": "n++", "zeile": 206 }],
     "tests": ["npx tsx pipeline/check-beleg-art.ts"]
   },
   {

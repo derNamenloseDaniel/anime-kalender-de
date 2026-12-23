@@ -9,10 +9,11 @@
  */
 import { KEIN_STREAMING_FILM } from '../../shared/logic.ts'
 import type { Release } from '../../shared/types.ts'
+import { adressKern } from './dub-confirmed.ts'
 
 export interface JwAngebotKurz { anbieter: string; art: string; audio: string[] }
 export interface JwBefundKurz { geprueftAm?: string; ohneTreffer?: boolean; jwPfad?: string; angebote?: JwAngebotKurz[]; staffeln?: { nr: number; folgen?: number; angebote?: JwAngebotKurz[] }[] }
-export interface HandbelegKurz { anilistId: number; platform: string; dub?: boolean; checkedAt?: string; url?: string }
+export interface HandbelegKurz { anilistId: number; platform: string; dub?: boolean; checkedAt?: string; url?: string; kanalMessung?: string }
 
 const STREAMING = new Set(['FLATRATE', 'ADS', 'FREE'])
 /** JustWatchs Anbietername je Plattform ohne Kanal; ein Kanal heisst „<Kanal> Amazon Channel“. */
@@ -45,11 +46,17 @@ export function jwBelegtTitel(r: Release, befund: JwBefundKurz | undefined): boo
   return (angeboteDerStaffel(r, befund) ?? []).some((a) => STREAMING.has(a.art) && a.audio.includes('de') && passtAnbieter(r, a.anbieter))
 }
 
-/** Ein Handbeleg am selben Anbieter (ohne Kanal, den er nicht unterscheidet), deutsch, am Starttag oder danach. */
+/**
+ * Ein Handbeleg am selben Anbieter (ohne Kanal, den er nicht unterscheidet), deutsch, am Starttag oder danach. Eine Kanal-Messung zählt nicht (Amazons
+ * Sprachangabe ist dort kein Beleg), und nennen Termin und Beleg eine Adresse, muss es dieselbe Seite sein (eine andere Seite kann eine andere Staffel sein).
+ */
 function handbeleg(r: Release, belege: readonly HandbelegKurz[]): HandbelegKurz | undefined {
   const start = r.schedule.firstEpisodeDate
   if (!start || r.kanal) return undefined
-  return belege.find((b) => b.anilistId === r.titleId && b.platform === r.platform && b.dub === true && (b.checkedAt ?? '') >= start)
+  const seite = r.platformUrl ? adressKern(r.platformUrl) : undefined
+  return belege.find(
+    (b) => b.anilistId === r.titleId && b.platform === r.platform && b.dub === true && b.kanalMessung === undefined && (b.checkedAt ?? '') >= start && (!seite || !b.url || adressKern(b.url) === seite),
+  )
 }
 
 const imAngebot = (r: Release): boolean => r.dateMeaning === 'available-from' || (r.releaseType === 'movie' && !KEIN_STREAMING_FILM.has(r.platform))

@@ -53,6 +53,11 @@ console.log('\nHandbeleg:')
   nein('ohne deutschen Ton', { ...beleg, dub: false })
   nein('anderer Titel', { ...beleg, anilistId: 8 })
   nein('Kanal-Termin: der Beleg unterscheidet den Kanal nicht', { ...beleg, platform: 'primevideo' }, rel())
+  nein('Kanal-Messung ist kein Sprachbeleg (Demon Slayer, Hashira Training Arc)', { ...beleg, kanalMessung: 'ja' })
+  const mitSeite = () => rel({ platform: 'primevideo', kanal: undefined, sprache: 'offen', platformUrl: 'https://www.amazon.de/gp/video/detail/B0DVL9GK6H' })
+  nein('andere Seite desselben Anbieters', { ...beleg, platform: 'primevideo', url: 'https://www.amazon.de/gp/video/detail/B0HG7S7624' }, mitSeite())
+  pruefe('ein Beleg ohne Adresse zählt', lauf(mitSeite(), undefined, [{ ...beleg, platform: 'primevideo', url: undefined }]).length === 1)
+  pruefe('dieselbe Seite in anderer Schreibweise zählt', lauf(mitSeite(), undefined, [{ ...beleg, platform: 'primevideo', url: 'https://www.amazon.de/dp/B0DVL9GK6H' }]).length === 1)
 }
 
 console.log('\nGegenfälle JustWatch:')

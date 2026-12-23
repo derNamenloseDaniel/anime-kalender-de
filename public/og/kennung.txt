@@ -160,7 +160,7 @@ ame-und-yuki-ultimate-edition f2094c59c2
 angeloid-sora-no-otoshimono-s1-s2-bundle fe5fe4a9ab
 anisearch-103303-netflix 2a125a5fbb
 anisearch-169228-primevideo 9ecf37630e
-anisearch-176509-netflix ccd7056d05
+anisearch-176509-netflix 413f7e9866
 anisearch-177679-primevideo d4ead85546
 anisearch-182578-disneyplus 2c4950f390
 anisearch-185692-primevideo 85844c7404
@@ -168,11 +168,11 @@ anisearch-185874-disneyplus f8dc41744d
 anisearch-186497-netflix b676b270ae
 anisearch-189275-disneyplus 4bf69baece
 anisearch-197474-netflix e38c1839a3
-anisearch-201903-netflix acadda7ea3
+anisearch-201903-netflix a1633c5ee0
 anisearch-204949-netflix b68292031d
 anisearch-206914-primevideo 6f42310838
 anisearch-207141-netflix d734a602c1
-anisearch-210032-netflix 36e12d7ac8
+anisearch-210032-netflix 145ee6a22e
 anne-shirley-vol2 54ea16d564
 aoashi-staffel-2-crunchyroll-de-2026-10-25 c5ba3ee332
 apothecary-diaries-s1-steelbook 92647fae7b
@@ -200,7 +200,7 @@ auto-108553-joyn ec24c69722
 auto-109-disc 23f228b197
 auto-110547-disc 76670cb4ee
 auto-112153-tv-toggo-plus da89aedc01
-auto-112300-primevideo 12ef6bfb8b
+auto-112300-primevideo 5c3f5373fd
 auto-112609-disc 7e081be463
 auto-1132-disc efde7112fc
 auto-11433-primevideo 6433f8b1f9
@@ -227,6 +227,7 @@ auto-143103-kino 2812d1e911
 auto-14713-primevideo e086f807b7
 auto-148969-disc b54ba8b429
 auto-15-tv-prosieben-maxx a905974750
+auto-150672-joyn a9b8112358
 auto-152677-primevideo f4b99374a2
 auto-153288-disc 86e472f344
 auto-15377-primevideo 57962c4771
@@ -243,7 +244,7 @@ auto-16498-primevideo 9c0d32090f
 auto-165159-rtlplus-staffel-3 0104334ca5
 auto-165159-tv-toggo-plus 635f812453
 auto-16592-primevideo db0e4176bf
-auto-166216-netflix 012a9b0bfe
+auto-166216-netflix 8b838a152a
 auto-166477-disc d56fde8b28
 auto-167142-primevideo 74cebd8e64
 auto-16870-tv-prosieben-maxx fef4b4378b
@@ -256,6 +257,7 @@ auto-175914-primevideo 1afcc406df
 auto-176276-disc b53cb7fc13
 auto-176496-tv-prosieben-maxx 8e9d103f48
 auto-177132-disc 2eac88733c
+auto-177476-netflix f3b48ebe5d
 auto-177686-disc e5d0beacd5
 auto-178025-tv-prosieben-maxx 8911ce11a7
 auto-178869-disc 51e26d3fb3
@@ -274,10 +276,12 @@ auto-189123-netflix d54917fb46
 auto-196144-disc 9f2aa64255
 auto-196144-disneyplus 42d6d9597b
 auto-196144-primevideo cc6ff8b2ee
+auto-197619-netflix 342e1f75dd
 auto-198113-disc 1a62a79bc0
 auto-204389-primevideo 18508cd5db
 auto-20462-primevideo ed6591cb27
 auto-20613-tv-prosieben-fun e260d4247e
+auto-20677-primevideo bfbebd4376
 auto-20701-primevideo bb96149a50
 auto-20806-primevideo f2b6459d58
 auto-20981-primevideo e51b4f4cba
@@ -295,7 +299,7 @@ auto-269-disneyplus baa1c7cc25
 auto-27-primevideo 1f3cbaa6a9
 auto-2836-rtlplus 807258962a
 auto-30-disc 2802ec307a
-auto-3231-primevideo 9e4b08106b
+auto-3231-primevideo ddbd69fbb9
 auto-33-disc 96155f1e9e
 auto-338-disc 6fb48e183f
 auto-384-disc 7a8ef8096e
@@ -321,6 +325,7 @@ auto-885-primevideo 0030d610cf
 auto-8963-tv-disney-channel e500eb1eb8
 auto-8964-tv-disney-channel 1a66122cf4
 auto-9041-disc 4ca924310e
+auto-9181-primevideo 658c520eaf
 auto-97682-primevideo 8b29e34269
 auto-98659-disneyplus 7e701f48e6
 auto-99263-disneyplus 527972b216
@@ -343,12 +348,10 @@ auto-a2y-170695-primevideo 296dcbb2d4
 auto-a2y-176276-disc-2027-05-21 6b96655540
 auto-a2y-176298-disc-2027-03-05 9bfb70db87
 auto-a2y-176301-disc-2027-03-05 b5b2f04608
-auto-a2y-177476-netflix f3b48ebe5d
 auto-a2y-178869-disc-2027-02-05 455425a86c
 auto-a2y-179054-disc-2026-12-04 117d8a0810
 auto-a2y-180746-disc-2027-01-29 17bef0a786
 auto-a2y-186794-disc-2027-03-05 8402f2a334
-auto-a2y-197619-netflix 342e1f75dd
 auto-a2y-198113-disc-2027-01-29 e4c9f82094
 auto-a2y-20701-aniverse b024a8df6e
 auto-a2y-20802-tv-prosieben-maxx 5431f361f5
@@ -396,7 +399,7 @@ blue-exorcist-blue-night-saga-vol1 ae4da04332
 blue-exorcist-blue-night-saga-vol2 a2360752cc
 blue-exorcist-shimane-illuminati-saga-crunchyroll-de-2024-02-03 820c6be050
 blue-exorcist-the-blue-night-saga-crunchyroll-de-2025-01-26 9e23fd232e
-blue-eye-samurai-s2-netflix 5b4cabf80f
+blue-eye-samurai-s2-netflix f5251c7960
 bocchi-the-rock-vol1 875b167909
 bocchi-the-rock-vol2 4ac221feb8
 bocchi-the-rock-vol3 a87b32837f
@@ -445,7 +448,7 @@ cr-GT00362253 2a850606bf
 cr-GT00365598 ab95eb027b
 cr-GT00371857 5067f65464
 cr-GT00371860 829dad1ca9
-cr-GT00371866 edb2d01d94
+cr-GT00371866 4c456d7076
 cr-GT00371869 8e0a69345b
 cr-GT00371893 33743e4200
 cr-GT00378078 910b291c17
@@ -456,7 +459,7 @@ cr-GT00384006 7680df266a
 cr-GT00384015 6b7146c94b
 cr-GVDHX8504 7f76bf06e9
 cr-GW4HM7WK9 3364b6e356
-cr-GY4PD7Z06 9c0bae497f
+cr-GY4PD7Z06 56096b90e5
 cr-GYZJ43JMR bc2e069700
 cyberpunk-edgerunners-2-netflix 42a14b8c59
 d-gray-man-komplett-bundle cf9ba4c559
@@ -787,7 +790,7 @@ nukitashi-vol1 5e45d4f0a3
 nyaight-of-the-living-cat-crunchyroll-de-2025-07-27 a22a3268c0
 one-piece-film-red-crunchyroll-de-2023-09-01 03026a4cae
 one-piece-s4-s8-disneyplus 90b705f97f
-one-piece-whole-cake-island-prosieben-maxx fc20b5f7f4
+one-piece-whole-cake-island-prosieben-maxx 6455fe4870
 one-punch-man-s1-disneyplus f5a50519a8
 one-punch-man-s2-disneyplus f2ea3a8fa4
 oshi-no-ko-s3-vol1 d34ec20ab5

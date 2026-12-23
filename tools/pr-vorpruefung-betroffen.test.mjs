@@ -124,7 +124,7 @@ const starte = (env = {}) => {
   const r = spawnSync(process.execPath, [SKRIPT, 'basis', '40'], { cwd: wurzel, encoding: 'utf8', timeout: 60_000, env: { ...process.env, TMPDIR: temp, TEMP: temp, TMP: temp, VORPRUEFUNG_TESTS: '', PR_BASIS: 'zug', PR_TEXT: 'x', PR_ZIEL: 'y', ...env } })
   return { status: r.status, aus: r.stdout, fehler: r.stderr }
 }
-const PRUEFT = (soll) => `import { wert } from './wert.mjs'\nfor (const n of ['PR_BASIS', 'PR_TEXT', 'PR_ZIEL', 'PATCHNOTES_BASIS']) if (n in process.env) { console.error('FEHLER: ' + n + ' durchgereicht'); process.exit(1) }\nif (wert !== ${soll}) { console.error('FEHLER: Wert ' + wert); process.exit(1) }\n`
+const PRUEFT = (soll) => `import { wert } from './wert.mjs'\nfor (const n of ['PR_BASIS', 'PR_TEXT', 'PR_ZIEL', 'PATCHNOTES_BASIS']) if (n in process.env) { console.error('FEHLER: ' + n + ' durchgereicht'); process.exit(1) }\nif (process.env.VORPRUEFUNG_TESTS !== 'aus') { console.error('FEHLER: Tests starten Tests'); process.exit(1) }\nif (wert !== ${soll}) { console.error('FEHLER: Wert ' + wert); process.exit(1) }\n`
 try {
   git('init', '-q', '-b', 'main')
   symlinkSync(resolve(import.meta.dirname, '../node_modules'), join(wurzel, 'node_modules'), 'junction') // tsx für den Wächter in TypeScript
@@ -154,6 +154,7 @@ try {
     'eslint.config.js': readFileSync(resolve(import.meta.dirname, '../eslint.config.js'), 'utf8'),
     'package.json': '{ "type": "module" }',
     'tools/check-logic-vollstaendig.mjs': 'process.exit(1)',
+    'pipeline/check-beleg-href.ts': 'process.exit(3)',
     'tools/stumme-pfade.mjs': "import { existsSync } from 'node:fs'\nif (process.argv.includes('--liste')) {\n  console.log(['tools/neu.mjs: 1 no-empty', 'tools/alt.mjs: 2 no-empty', ...Array.from({ length: 12 }, (_, i) => 'fuell' + i)].join(String.fromCharCode(10)))\n  process.exit(0)\n}\nif (existsSync('tools/neu.mjs')) {\n  console.error('✖ Neue stumme catch-Blöcke ' + process.argv.slice(2).join(' '))\n  for (let i = 0; i < 12; i++) console.error('danach ' + i)\n  process.exit(1)\n}",
     'tools/shared-ungetestet.mjs': "if (process.argv.includes('--liste')) console.log('tools/neu.mjs: nie zeigen')\nfor (let i = 0; i < 9; i++) console.error('zeile' + i)\nconsole.error('Paket fehlt')\nconsole.error('✖ Folgefehler')\nprocess.exit(2)",
   })
@@ -168,6 +169,7 @@ try {
   assert.doesNotMatch(befunde, /alt\.mjs|danach/)
   assert.match(befunde, /Betroffene Prüfung rot: node node_modules\/eslint\/bin\/eslint\.js web\/src\/neu\.tsx\n[^]*neu\.tsx\n {4}[^\n]*rules-of-hooks[^]*Tun: eslint-Fehler/)
   assert.match(waechterLauf.aus, /tools\/check-logic-vollstaendig\.mjs ist rot, auf der Basis aber auch/)
+  assert.match(waechterLauf.aus, /liefen nicht .*: pipeline\/check-beleg-href\.ts/, 'ohne Netz kein Urteil: gemeldet, nie still')
   assert.equal(git('status', '--porcelain'), '', 'der Lauf lässt nichts im Repo liegen')
   assert.deepEqual(readdirSync(temp).filter((n) => /^(?:vorpruefung-basis|lauf-temp)-/.test(n)), [], 'und keinen Klon im Temp-Ordner')
 } finally {

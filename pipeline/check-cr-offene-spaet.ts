@@ -161,6 +161,22 @@ try {
     [OHNE('GENAU')]: video('Genauer Befund offen'),
     [OHNE('NAMENLOS')]: { herkunft: 'video', dub: true, geprueftAm: '2026-12-14' },
   })
+  /* Fremdes Werk: der Name des Befunds oder der Block der Folge gehört einem anderen Titel. */
+  const fremdTitel = [
+    titel(960060, 'Jagd Staffel 2', [weg(MIT_DE('FREMDNAME'))]),
+    titel(960061, 'Lupin Jagd Staffel 2', [weg(MIT_DE('NEBEN'))]),
+    titel(960062, 'Steins Film', [weg(MIT_DE('FREMDBLOCK'))]),
+    titel(960063, 'Grancrest', [weg(MIT_DE('NEBEN2'))]),
+    titel(960064, 'Eigener Film', [weg(MIT_DE('EIGENBLOCK'))]),
+  ]
+  const fremd = befundAnSpaetenWegen(
+    fremdTitel,
+    { [OHNE('FREMDNAME')]: video('Lupin Jagd Staffel 2'), [OHNE('FREMDBLOCK')]: video('Steins Film'), [OHNE('EIGENBLOCK')]: video('Eigener Film') },
+    () => [{ staffeln: [{ name: 'Grancrest', deutscheFolgen: [{ guid: 'FREMDBLOCK' }] }, { name: 'Eigener Film', deutscheFolgen: [{ guid: 'EIGENBLOCK' }] }] }],
+  )
+  erwarte('andere Schreibweise: fremder Befundname und fremder Block bleiben ohne Urteil, der eigene Block nicht', fremdTitel.map((t) => t.streams[0]!.dub), [undefined, undefined, undefined, undefined, true])
+  erwarte('fremdes Werk, gemeldet', fremd.ungeprueft.map((m) => m.titleId), [960060, 960062])
+
   const zwDub = (id: number) => zwilling.find((t) => t.id === id)!.streams[0]!.dub
   erwarte('andere Schreibweise, Name des Werks: das Ja kommt an', [960030, 960031, 960037].map(zwDub), [true, true, true])
   erwarte('andere Schreibweise: Folgenname, nur Staffelnummer, ohne Name, genauer Befund offen: kein Urteil', [960032, 960033, 960039, 960038].map(zwDub), [undefined, undefined, undefined, undefined])
@@ -196,6 +212,12 @@ try {
     console.log = vorher
   }
   erwarte('Protokoll nennt Zahl und Titel ohne Zugehörigkeit', zeilen.filter((z) => z.includes('nicht belegt')).map((z) => /(\d+) spät.*\((.*)\)$/.exec(z)?.slice(1)), [['2', '960050, 960051']])
+
+  /* Der Bau liest die Blöcke aus data/crunchyroll-dub.json: eine Folge im Block eines anderen Titels bleibt ohne Urteil. */
+  writeFileSync(join(kulisse, 'data', 'crunchyroll-offene.json'), JSON.stringify({ [CR('BLOCK1')]: { herkunft: 'video', dub: true, titel: 'Steins Film', geprueftAm: '2026-12-14' } }))
+  writeFileSync(join(kulisse, 'data', 'crunchyroll-dub.json'), JSON.stringify({ serien: [{ staffeln: [{ name: 'Grancrest', deutscheFolgen: [{ guid: 'BLOCK1' }] }] }] }))
+  const geblockt = [titel(960070, 'Steins Film', [weg('https://www.crunchyroll.com/de/watch/BLOCK1')]), titel(960071, 'Grancrest', [])]
+  erwarte('Bau liest data/crunchyroll-dub.json: fremder Block, kein Urteil', [uebernehmeSpaeteBefunde(geblockt), geblockt[0]!.streams[0]!.dub], [0, undefined])
 
   /* Verdrahtung: unbedingt, mit allen Titeln, nach dem späten Urteil und vor dem Kanal-Erbe. */
   const aufrufe = unbedingteAufrufe(readFileSync(new URL('./bau/13-schreiben.ts', import.meta.url), 'utf8'), 'schreibeDatensatz')

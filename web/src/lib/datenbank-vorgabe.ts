@@ -1,5 +1,5 @@
 import type { Release, Title } from '@shared/types.ts'
-import type { KopfArt, KopfZahlen } from '@shared/datenbank-kopf.ts'
+import type { KopfZahlen } from '@shared/datenbank-kopf.ts'
 import { fuerBesucher } from '@shared/nur-deutsch.ts'
 import type { Dataset } from './data.ts'
 import { ordneListe } from './db-liste.ts'
@@ -25,6 +25,6 @@ export function vorgabeListe(kacheln: Title[], cartoons: Title[], kern: Title[],
   const { liste, zahlen } = ordneListe(gefiltert.map((t) => ({ main: t, members: [t] })), 'relevanz', '', releasesByTitle, heute)
   return {
     liste: liste.map((e) => e.main),
-    gesamt: { ergebnisse: liste.length, mitSynchro: liste.filter((e) => e.members.some((m) => !istOhneBelegteSynchro(m))).length, zahlen: zahlen as Partial<Record<KopfArt, number>> },
+    gesamt: { ergebnisse: liste.length, mitSynchro: liste.filter((e) => e.members.some((m) => !istOhneBelegteSynchro(m))).length, zahlen },
   }
 }

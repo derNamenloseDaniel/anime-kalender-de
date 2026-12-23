@@ -43,7 +43,7 @@ const SOLL_AKTION = {
         name: 'Chromium-Systempakete',
         if: "inputs.playwright == 'true'",
         shell: 'bash',
-        run: 'npx playwright install-deps chromium || echo "::warning::Chromium-Systempakete nicht installiert (apt-Störung); Browser-Tests laufen mit dem Runner-Abbild"',
+        run: 'sudo env "PATH=$PATH" timeout -k 10 150 npx playwright install-deps chromium || echo "::warning::Chromium-Systempakete nicht installiert (apt gestört oder zu langsam); Browser-Tests laufen mit dem Runner-Abbild"',
       },
     ],
   },

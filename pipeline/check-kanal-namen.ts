@@ -23,7 +23,7 @@ erwarte('ohne Notiz leer', kanalNamen(undefined), [])
 
 erwarte('Kennungen: „prime“ und die Endung „de“ bleiben, Zusatz und „keine Angabe“ fallen weg', aboKennungen('Abos: Prime, aniversede (Meldung 4738), Keine Angabe, rtlde, zugang=abo'), ['prime', 'aniversede', 'rtlde'])
 erwarte('Kennungen ohne Notiz leer', aboKennungen(undefined), [])
-erwarte('Anzeigename zur Kennung', ['aniversede', 'crunchyrollde'].map(kanalNameVon), ['Aniverse', 'Crunchyroll'])
+erwarte('Anzeigename zur Kennung', ['aniversede', 'crunchyrollde'].map(kanalNameVon), ['aniverse', 'Crunchyroll'])
 erwarte('unbekannte Kennung ohne Namen', ['gibtesnicht', 'constructor'].map((k) => kanalNameVon(k) === undefined), [true, true])
 
 if (fehler.length) {

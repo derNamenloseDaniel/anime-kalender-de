@@ -237,7 +237,7 @@
     ]
   },
   {
-    "name": "wege-zeilen.tsx:183 Teilweise zählt für den Kopf als voll",
+    "name": "wege-zeilen.tsx:182 Teilweise zählt für den Kopf als voll",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
@@ -251,7 +251,7 @@
     ]
   },
   {
-    "name": "wege-zeilen.tsx:150 Teilbereich nur an Nicht-Deutsch",
+    "name": "wege-zeilen.tsx:149 Teilbereich nur an Nicht-Deutsch",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
@@ -265,7 +265,7 @@
     ]
   },
   {
-    "name": "wege-zeilen.tsx:234 Ausgabe ohne Deutsch ohne Schild",
+    "name": "wege-zeilen.tsx:233 Ausgabe ohne Deutsch ohne Schild",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
@@ -292,7 +292,7 @@
     ]
   },
   {
-    "name": "wege-zeilen.tsx:152 Aufruf ohne Staffelangabe",
+    "name": "wege-zeilen.tsx:151 Aufruf ohne Staffelangabe",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
@@ -306,7 +306,7 @@
     ]
   },
   {
-    "name": "wege-zeilen.tsx:152 Aufruf ohne Termine",
+    "name": "wege-zeilen.tsx:151 Aufruf ohne Termine",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
@@ -325,7 +325,7 @@
     ]
   },
   {
-    "name": "wege-zeilen.tsx:357 Kaufweg: teilweise zählt als voll deutsch",
+    "name": "wege-zeilen.tsx:355 Kaufweg: teilweise zählt als voll deutsch",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
@@ -339,7 +339,7 @@
     ]
   },
   {
-    "name": "wege-zeilen.tsx:353 Kaufweg: Bereich doppelt in der zweiten Zeile",
+    "name": "wege-zeilen.tsx:351 Kaufweg: Bereich doppelt in der zweiten Zeile",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
@@ -353,7 +353,7 @@
     ]
   },
   {
-    "name": "wege-zeilen.tsx:358 Kaufweg: Schild ohne Bereich",
+    "name": "wege-zeilen.tsx:356 Kaufweg: Schild ohne Bereich",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
@@ -367,7 +367,7 @@
     ]
   },
   {
-    "name": "wege-zeilen.tsx:344 Kaufweg: Teilbereich nie",
+    "name": "wege-zeilen.tsx:342 Kaufweg: Teilbereich nie",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
@@ -381,7 +381,7 @@
     ]
   },
   {
-    "name": "wege-zeilen.tsx:152 Aufruf ohne Tag (Doppelung)",
+    "name": "wege-zeilen.tsx:151 Aufruf ohne Tag (Doppelung)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
@@ -400,7 +400,7 @@
     ]
   },
   {
-    "name": "wege-zeilen.tsx:152 Folgenangabe fehlt auch bei voll deutsch",
+    "name": "wege-zeilen.tsx:151 Folgenangabe fehlt auch bei voll deutsch",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
@@ -414,7 +414,7 @@
     ]
   },
   {
-    "name": "wege-zeilen.tsx:152 zweite Zeile wiederholt den Bereich (einfache Bedingung)",
+    "name": "wege-zeilen.tsx:151 zweite Zeile wiederholt den Bereich (einfache Bedingung)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",

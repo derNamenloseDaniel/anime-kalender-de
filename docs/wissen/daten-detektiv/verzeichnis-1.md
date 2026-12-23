@@ -27,3 +27,4 @@ Teile von `docs/wissen/daten-detektiv.md` in der Reihenfolge der Quelle (ungefä
 - [DD-17 und „zurückgezogen“: Titel ohne Synchro, Vorgänger unter neuer Kennung (23.12.2026)](dd-17-und-rueckzug-23-12-2026.md)
 - [Seiten-Bedienung: die gebaute Seite anfassen (23.12.2026)](seiten-bedienung.md)
 - [DD-50: „Verpasst?“ verliert einen Titel, obwohl noch Folgen offen sind (23.12.2026)](seiten-detektiv-verpasst.md)
+- [„Staffelstart“ trotz früherer deutscher Fassung: DD-51 (23.12.2026)](seiten-detektiv-wiederholung.md)

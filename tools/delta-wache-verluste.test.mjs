@@ -45,6 +45,10 @@ const vorher = [
   // Teilt sich die entzogene Seite mit 900103 und verliert dazu eine eigene: Der Entzug gilt nur für 900103 und nur für diese Seite.
   t(900114, 'Seitennachbar', ja('netflix', NF(900103))),
   t(900115, 'Entzogen und mehr', ja('netflix', NF(900115)), ja('netflix', NF(900116))),
+  t(900116, 'ADN Nein', ja('adn', `${ADN}-zwei?s=2`)),
+  t(900117, 'ADN entzogen', ja('adn', `${ADN}-drei?s=4`)),
+  t(900118, 'Nicht verfügbar', ja('netflix', NF(900118))),
+  t(900119, 'Link tot, Hand jünger', ja('netflix', NF(900119))),
 ]
 const jetzt = [
   t(900101, 'Tausch', ja('primevideo', AMZ('B000900199'))),
@@ -60,6 +64,10 @@ const jetzt = [
   t(900113, 'Entzogen, schon länger'),
   t(900114, 'Seitennachbar'),
   t(900115, 'Entzogen und mehr'),
+  t(900116, 'ADN Nein'),
+  t(900117, 'ADN entzogen'),
+  t(900118, 'Nicht verfügbar'),
+  t(900119, 'Link tot, Hand jünger'),
 ]
 const block = (id, platform, url, urteil, note) => [`- anilistId: ${id}`, '  title: "Probe"', `  platform: ${platform}`, `  url: ${url}`, `  ${urteil}`, "  checkedAt: '2026-12-21'", `  note: "${note}"`, ''].join('\n')
 const entzug = (id, url, mehr = '') => [`- anilistId: ${id}`, `  url: ${url}`, `  grund: 'Grund ${id}'`, "  entferntAm: '2026-12-22'", mehr, ''].join('\n')
@@ -77,11 +85,13 @@ try {
   schreibe('public/data/titles.json', jetzt)
   schreibe('public/data/ohne-synchro.json', [t(900108, 'Ohne Synchro')])
   schreibe('data/kennungen.json', { naechste: 3, titel: [[1, 900101, 1], [2, 900109, 2, 1]] })
-  schreibe('data/link-check.json', { [NF(900105)]: { status: 404, geprueftAm: '2026-12-21' } })
+  schreibe('data/link-check.json', { [NF(900105)]: { status: 404, geprueftAm: '2026-12-21' }, [NF(900119)]: { status: 404, geprueftAm: '2026-12-20' } })
   schreibe('data/verweise-entfernt.json', { stand: 'A', verweise: [], belegWege: [{ titleId: 900107, plattform: 'crunchyroll', url: 'https://www.crunchyroll.com/series/G900107', grund: 'nicht mehr verfügbar', geprueftAm: '2026-12-21', entferntAm: '2026-12-22' }] })
   // Der ADN-Handbeleg sagt Nein zu Staffel 1; verloren ist Staffel 3 derselben Seite.
-  schreibe('data/dub-confirmed.yaml', block(900102, 'netflix', NF(900102), 'dub: false', 'Tonspuren: Japanisch') + block(900106, 'primevideo', AMZ('B000900106'), 'dub: true', 'Tonspuren: Deutsch — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg') + block(900112, 'adn', `${ADN}?s=1`, 'dub: false', 'nur OmU'))
-  schreibe('data/belege-entfernt.yaml', entzug(900103, NF(900103)) + entzug(900113, NF(900113)) + entzug(900115, NF(900115)) + entzug(900112, `${ADN}?s=1`))
+  schreibe('data/dub-confirmed.yaml', block(900102, 'netflix', NF(900102), 'dub: false', 'Tonspuren: Japanisch') + block(900106, 'primevideo', AMZ('B000900106'), 'dub: true', 'Tonspuren: Deutsch — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg')
+    + block(900112, 'adn', `${ADN}?s=1`, 'dub: false', 'nur OmU') + block(900116, 'adn', `${ADN}-zwei?s=2`, 'dub: false', 'nur OmU')
+    + block(900118, 'netflix', NF(900118), 'available: false', 'Daniels Sichtung: nicht im Angebot') + block(900119, 'netflix', NF(900119), 'dub: true', 'Tonspuren: Deutsch'))
+  schreibe('data/belege-entfernt.yaml', entzug(900103, NF(900103)) + entzug(900113, NF(900113)) + entzug(900115, NF(900115)) + entzug(900112, `${ADN}?s=1`) + entzug(900117, `${ADN}-drei?s=4`))
   schreibe('data/wege-gewollt-entfernt.yaml', entzug(900104, NF(900104), "  beleg: '#1234'") + entzug(900110, JOYN))
   const schonBekannt = '900113|netflix|netflix.com/title/900113'
   const vorzeile = { zeitpunkt: '2026-12-21T06:00:00.000Z', lauf: 'alt', ...kennzahlen(vorher), entfernteBelege: [schonBekannt], kanalOhneUrteil: {}, kanalTitelOhneSynchro: 0 }
@@ -97,19 +107,19 @@ try {
   // --- Erster Lauf: je Klasse ein Weg, drei ohne Beleg --------------------------------------------------------------------
   const eins = starte()
   assert.equal(eins.jeAnbieter.joyn, 1, 'Kulisse: der Joyn-Zähler steht still, obwohl ein Weg weg ist')
-  assert.deepEqual(eins.auffaellig, ['4 Titel ohne Synchro-Beleg (6 weitere erklärt)', 'netflix: 3 Synchro-Belege verloren (5 weitere erklärt)', 'joyn: 1 Synchro-Belege verloren', 'adn: 1 Synchro-Belege verloren'])
+  assert.deepEqual(eins.auffaellig, ['5 Titel ohne Synchro-Beleg (9 weitere erklärt)', 'netflix: 4 Synchro-Belege verloren (6 weitere erklärt)', 'joyn: 1 Synchro-Belege verloren', 'adn: 1 Synchro-Belege verloren (2 weitere erklärt)'])
   assert.deepEqual(eins.erklaert, [
     '1 Titel verschoben nach ohne-synchro: Ohne Synchro',
     '1 Titel zusammengelegt (zuAk): Zusammengelegt',
     `1 Synchro-Wege: Adresse getauscht – primevideo Tausch (900101): ${AMZ('B000900101')} (neu ${AMZ('B000900199')})`,
-    `1 Synchro-Wege: Handbeleg Nein – netflix Handbeleg (900102): ${NF(900102)} (Handbeleg 2026-12-21: kein Deutsch)`,
-    `3 Synchro-Wege: gewollt entfernt – netflix Entzogen (900103): ${NF(900103)} (Grund 900103); netflix Gewollt (900104): ${NF(900104)} (Grund 900104); netflix Entzogen und mehr (900115): ${NF(900115)} (Grund 900115)`,
+    `3 Synchro-Wege: Handbeleg Nein – netflix Handbeleg (900102): ${NF(900102)} (Handbeleg 2026-12-21: kein Deutsch); adn ADN Nein (900116): ${ADN}-zwei?s=2 (Handbeleg 2026-12-21: kein Deutsch); netflix Nicht verfügbar (900118): ${NF(900118)} (Handbeleg 2026-12-21: nicht verfügbar)`,
+    `4 Synchro-Wege: gewollt entfernt – netflix Entzogen (900103): ${NF(900103)} (Grund 900103); netflix Gewollt (900104): ${NF(900104)} (Grund 900104); netflix Entzogen und mehr (900115): ${NF(900115)} (Grund 900115); adn ADN entzogen (900117): ${ADN}-drei?s=4 (Grund 900117)`,
     `1 Synchro-Wege: Link tot – netflix Link (900105): ${NF(900105)} (link-check 404 am 2026-12-21)`,
     `1 Synchro-Wege: Kanal-Titel herabgestuft – primevideo Kanal (900106): ${AMZ('B000900106')} (Ja war nur Amazons Sprachangabe)`,
     '1 Synchro-Wege: Entfernung protokolliert – crunchyroll Protokoll (900107): https://www.crunchyroll.com/series/G900107 (nicht mehr verfügbar, geprüft 2026-12-21)',
     'wege-gewollt-entfernt.yaml zählt nicht: Eintrag 2 (900110): beleg fehlt (PR „#1234“ oder Adresse)',
   ])
-  assert.deepEqual(eins.verloren, ['900110|joyn|joyn.de/serien/probe|', '900112|adn|animationdigitalnetwork.com/de/video/900112-probe|s=3', '900113|netflix|netflix.com/title/900113|', '900114|netflix|netflix.com/title/900103|', '900115|netflix|netflix.com/title/900116|'])
+  assert.deepEqual(eins.verloren, ['900110|joyn|joyn.de/serien/probe|', '900112|adn|animationdigitalnetwork.com/de/video/900112-probe|s=3', '900113|netflix|netflix.com/title/900113|', '900114|netflix|netflix.com/title/900103|', '900115|netflix|netflix.com/title/900116|', '900119|netflix|netflix.com/title/900119|'])
   assert.equal(eins.stand, git(repo, 'hash-object', 'public/data/titles.json'), 'die Zeile nennt die Prüfsumme der gemessenen Titeldatei')
   assert.deepEqual(eins.titelWeg, [900108, 900109])
   assert.deepEqual(eins.betroffen.slice(0, 3).map((z) => z.split(' · ')[0]), ['Joyn verloren (900110)', 'ADN (900112)', 'Entzogen, schon länger (900113)'], 'die roten zuerst')
@@ -143,11 +153,11 @@ try {
   assert.equal(bestandsSumme(flach), git(flach, 'rev-parse', 'HEAD:public/data/titles.json'), 'dieselbe Prüfsumme wie nach dem Commit')
   assert.equal(bestandsSumme(join(wegwerf, 'fehlt')), undefined)
   assert.equal(objektDa(flach, summe, true), false, 'ohne origin nicht da')
-  assert.deepEqual([vergleichsstand(flach, { ...vorzeile, stand: summe }).passt, vergleichsstand(flach, { ...vorzeile, stand: summe }).bestand.length], [false, 13], 'HEAD passt nicht zur Zeile: Ersatzstand, nicht als Vergleich')
+  assert.deepEqual([vergleichsstand(flach, { ...vorzeile, stand: summe }).passt, vergleichsstand(flach, { ...vorzeile, stand: summe }).bestand.length], [false, 17], 'HEAD passt nicht zur Zeile: Ersatzstand, nicht als Vergleich')
   git(flach, 'remote', 'add', 'origin', repo)
   assert.equal(objektDa(flach, summe, false), false, 'ohne Nachladen nicht da')
   const geholt = vergleichsstand(flach, { ...vorzeile, stand: summe })
-  assert.deepEqual([geholt.passt, geholt.bestand.length], [true, 15], 'nachgeladen und passend')
+  assert.deepEqual([geholt.passt, geholt.bestand.length], [true, 19], 'nachgeladen und passend')
   for (const falsch of [undefined, 123, 'HEAD', summe.slice(0, 12), `${summe} --upload-pack=x`]) assert.equal(objektDa(flach, falsch, true), false, `kein ganzer Hash: ${falsch}`)
 } finally {
   rmSync(wegwerf, { recursive: true, force: true })
@@ -197,4 +207,4 @@ const verloren = wache([zeile(5), rot, zeile(7)])
 assert.equal(verloren.status, 1)
 assert.match(verloren.stdout, /⚠ {2}joyn: 2 Synchro-Belege verloren/)
 
-console.log('delta-wache-verluste.test: je Klasse ein Weg aus den echten Dateien (8 erklärt, 5 rot, Joyn bei stehendem Zähler), Rückkehr, Vergleichsstand mit Nachladen, Ausgleich nur durch dieselben Wege, Pendeln, Wache als Prozess')
+console.log('delta-wache-verluste.test: je Klasse ein Weg aus den echten Dateien (11 erklärt, 6 rot, Joyn bei stehendem Zähler), Rückkehr, Vergleichsstand mit Nachladen, Ausgleich nur durch dieselben Wege, Pendeln, Wache als Prozess')

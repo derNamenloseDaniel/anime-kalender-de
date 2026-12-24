@@ -8,6 +8,8 @@
  * bekommt genau eine Klasse, die erste passende aus `PRUEFUNGEN`. Eine Erklärung gilt nur, wenn Daten genau diesen Weg nennen. Alles andere ist
  * `unbelegt` und färbt die Wache rot, auch „Urteil jetzt offen“, eine Regeländerung ohne Eintrag oder ein alter Katalogstand.
  * Jede Klasse steht mit Zahl und Namen in der Ausgabe. Rein, ohne Dateizugriff; die Quellen kommen als Daten herein.
+ *
+ * `bestand-betroffen.ts` und `bestand-delta.ts` importieren dieses Modul nicht: Es zieht `js-yaml` mit, und `delta-pruefen.mjs` läuft ohne `npm ci`.
  */
 import { diffDays } from '../../shared/time.ts'
 import { anzeigeName } from '../../shared/titles.ts'
@@ -286,5 +288,20 @@ export function verlustBefunde(v: Verluste): Teilbefunde {
     const wege = v.wege.filter((w) => w.klasse === klasse)
     if (wege.length) aus.je.erklaert.push(`${wege.length} Synchro-Wege: ${text} – ${liste(wege.map((w) => `${w.anbieter} ${w.name} (${w.id}): ${w.url} (${w.grund})`))}`)
   }
+  return aus
+}
+
+/**
+ * Die Verluste eines Laufs als Zeilen: zuerst entfernte Titel und unbelegte Wege (rot), danach die erklärten. `befundZu` liefert je
+ * Adresse einen Zusatz (z. B. den link-check-Status) für die unbelegten.
+ */
+export function betroffeneZeilen(v: Verluste, befundZu: (url: string) => string | undefined = () => undefined): string[] {
+  const aus = v.titel.filter((t) => t.art === 'weg').map((t) => `${t.name} (${t.id}) · Titel entfernt`)
+  for (const w of v.wege.filter((x) => x.klasse === 'unbelegt')) {
+    const was = w.jetzt === 'weg' ? 'Synchro-Beleg weg' : `Synchro-Urteil jetzt ${w.jetzt}`
+    const zusatz = [w.grund, befundZu(w.url)].filter(Boolean).join('; ')
+    aus.push(`${w.name} (${w.id}) · ${w.anbieter} · ${was}: ${w.url}${zusatz ? ` (${zusatz})` : ''}`)
+  }
+  for (const w of v.wege.filter((x) => x.klasse !== 'unbelegt')) aus.push(`${w.name} (${w.id}) · ${w.anbieter} · erklärt (${w.klasse}): ${w.url} (${w.grund})`)
   return aus
 }

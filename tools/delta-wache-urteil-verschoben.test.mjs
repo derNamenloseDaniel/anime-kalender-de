@@ -11,9 +11,9 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { findeAuffaelliges } from '../pipeline/lib/bestand-delta.ts'
-import { andererBesitzer, betroffeneZeilen } from '../pipeline/lib/bestand-betroffen.ts'
+import { andererBesitzer } from '../pipeline/lib/bestand-betroffen.ts'
 import { linkAbgaenge } from '../pipeline/lib/bestand-link-abgang.ts'
-import { klassifiziereVerluste } from '../pipeline/lib/bestand-verluste.ts'
+import { betroffeneZeilen, klassifiziereVerluste } from '../pipeline/lib/bestand-verluste.ts'
 
 const wurzel = join(dirname(fileURLToPath(import.meta.url)), '..')
 const S3 = 'https://animationdigitalnetwork.com/de/video/427-sailor-moon?s=3'

@@ -4,7 +4,6 @@
  * und ohne `js-yaml`: `delta-pruefen.mjs` läuft in `delta-wache.yml` ohne `npm ci`.
  */
 import type { Title } from '../../shared/types.ts'
-import type { Verluste } from './bestand-verluste.ts'
 import { sperrKern } from './sperr-kern.ts'
 
 type Bestand = Pick<Title, 'id' | 'titleDe' | 'titleEn' | 'titleRomaji' | 'streams'>
@@ -41,21 +40,6 @@ export function andererBesitzer(jetzt: readonly Bestand[], platform: string, url
   const gesucht = schluessel(platform, url)
   const passt = (n: NonNullable<Bestand['streams']>[number]) => n.dub === true && schluessel(n.platform, n.url) === gesucht && parameter(n.url) === parameter(url)
   return jetzt.find((t) => t.id !== ausserId && (t.streams ?? []).some(passt))
-}
-
-/**
- * Die Verluste eines Laufs als Zeilen: zuerst entfernte Titel und unbelegte Wege (rot), danach die erklärten. `befundZu` liefert je
- * Adresse einen Zusatz (z. B. den link-check-Status) für die unbelegten.
- */
-export function betroffeneZeilen(v: Verluste, befundZu: (url: string) => string | undefined = () => undefined): string[] {
-  const aus = v.titel.filter((t) => t.art === 'weg').map((t) => `${t.name} (${t.id}) · Titel entfernt`)
-  for (const w of v.wege.filter((x) => x.klasse === 'unbelegt')) {
-    const was = w.jetzt === 'weg' ? 'Synchro-Beleg weg' : `Synchro-Urteil jetzt ${w.jetzt}`
-    const zusatz = [w.grund, befundZu(w.url)].filter(Boolean).join('; ')
-    aus.push(`${w.name} (${w.id}) · ${w.anbieter} · ${was}: ${w.url}${zusatz ? ` (${zusatz})` : ''}`)
-  }
-  for (const w of v.wege.filter((x) => x.klasse !== 'unbelegt')) aus.push(`${w.name} (${w.id}) · ${w.anbieter} · erklärt (${w.klasse}): ${w.url} (${w.grund})`)
-  return aus
 }
 
 /** Die ersten `max` Zeilen, danach „… und N weitere“. */

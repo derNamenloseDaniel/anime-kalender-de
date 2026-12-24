@@ -9,8 +9,8 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { betroffenAusgabe, betroffeneZeilen, kuerzeZeilen } from '../pipeline/lib/bestand-betroffen.ts'
-import { klassifiziereVerluste } from '../pipeline/lib/bestand-verluste.ts'
+import { betroffenAusgabe, kuerzeZeilen } from '../pipeline/lib/bestand-betroffen.ts'
+import { betroffeneZeilen, klassifiziereVerluste } from '../pipeline/lib/bestand-verluste.ts'
 
 const wurzel = join(dirname(fileURLToPath(import.meta.url)), '..')
 const JETZT = '2026-11-06T08:00:00.000Z'

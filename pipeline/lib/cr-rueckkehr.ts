@@ -5,6 +5,7 @@
  */
 import type { Geschichten, Release, Title } from '../../shared/types.ts'
 import type { CrSerie } from './crunchyroll-dub.ts'
+import { gruppiereJeKennung } from './je-kennung.ts'
 
 type TitelWege = Pick<Title, 'id' | 'streams' | 'entfernteStreams'>
 type ReleaseRueckkehr = Pick<Release, 'titleId' | 'platform' | 'rueckkehr' | 'schedule'>
@@ -31,15 +32,16 @@ export function rueckkehrSeitJeSerie(
   heute: string,
 ): Map<string, string> {
   const jeTitel = rueckkehrJeTitel(geschichten, releases, heute)
-  const jeSerie = new Map<string, string>()
+  const funde: { id: string | undefined; am: string }[] = []
   for (const t of titles) {
     const am = jeTitel.get(t.id)
     if (!am) continue
     for (const s of [...t.streams, ...(t.entfernteStreams ?? [])]) {
       if (s.platform !== 'crunchyroll') continue
       const id = bestand.get(s.url)?.seriesId ?? /\/series\/([A-Z0-9]+)/i.exec(s.url)?.[1]
-      if (id && am > (jeSerie.get(id) ?? '')) jeSerie.set(id, am)
+      funde.push({ id, am })
     }
   }
-  return jeSerie
+  /* Mehrere Titel teilen eine Serie: die jüngste Rückkehr zählt. */
+  return new Map([...gruppiereJeKennung(funde, (f) => f.id)].map(([kennung, liste]) => [kennung, liste.map((f) => f.am).sort().at(-1)!]))
 }

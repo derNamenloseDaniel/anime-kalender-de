@@ -128,6 +128,18 @@ try {
   assert.deepEqual(marke(spaet.releases, 'probe-ohne-seite'), [null])
   assert.deepEqual(marke(spaet.events, 'probe-ohne-seite'), [null])
   assert.deepEqual(spaet.meta.anbieterStand, { Anime2You: { gemeldet: 0, bestaetigt: 1, widerlegt: 0 } })
+  /*
+   * Die Verdrahtung von `shared/rueckkehr-nachmessen.ts` (Issue 8043): Der Netflix-Termin ist eine Rückkehr, der Beleg nennt nur Folge 12
+   * und ist älter. Im Bau verliert der Weg die Folgenangabe und trägt das Magazin, der Termin ebenso.
+   */
+  writeFileSync(join(wurzel, 'data', 'curated', 'probe.yaml'), eintrag('probe-zurueck', 'netflix', 'https://www.anime2you.de/news/3/probe/') + '  rueckkehr: true\n')
+  const zurueck = baue("- anilistId: 900001\n  platform: netflix\n  dub: true\n  dubRanges:\n    - { from: 12, to: 12, dub: true }\n  checkedAt: '2026-08-01'\n")
+  const weg = JSON.parse(readFileSync(join(wurzel, 'public', 'data', 'titles.json'), 'utf8'))
+    .flatMap((t: { streams?: { platform: string; nachzumessen?: boolean; gemeldet?: string; dubRanges?: unknown; dub?: boolean }[] }) => t.streams ?? [])
+    .filter((s: { platform: string }) => s.platform === 'netflix')
+  assert.deepEqual(weg.map((s: Record<string, unknown>) => [s.nachzumessen, s.gemeldet, s.dubRanges, s.dub]), [[true, 'Anime2You', undefined, true]])
+  assert.deepEqual(marke(zurueck.releases, 'probe-zurueck'), ['Anime2You'])
+  assert.deepEqual(marke(zurueck.events, 'probe-zurueck'), ['Anime2You'])
   /* Der Beleg am Weg (`dubBeleg`) zählt ebenso; die Kulisse kennt keinen Katalog, darum hier nur die Reihenfolge im Bau. */
   const schreiben = readFileSync(join(import.meta.dirname, 'bau', '13-schreiben.ts'), 'utf8')
   const stelle = (aufruf: string): number => schreiben.indexOf(`  ${aufruf}(`)

@@ -35,6 +35,8 @@ tools/check-bestand-liste.txt merge=union
 data/dub-confirmed.yaml merge=union
 tools/sammler-lesezugriffe.jsonl merge=union
 tools/bestand-ohne-ausgang.txt merge=union
+# Verzeichnisse der aufgeteilten Wissensdateien: jede neue Erkenntnis hängt unten eine Zeile an (24.12.2026: vier Konflikte an einem Nachmittag).
+docs/wissen/*/verzeichnis-*.md merge=union
 
 # Die Liste der Werkzeuge des Jobs "aussehen" (PR-Aussehen): jeder PR mit neuer Browser-Probe fügt eine Zeile ein.
 tools/pr-aussehen-pfade.txt merge=union

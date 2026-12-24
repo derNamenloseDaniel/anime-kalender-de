@@ -11,7 +11,7 @@ import yaml from 'js-yaml'
 import { loadCurated } from './lib/curated.ts'
 import { belegeUeberFolgenzahl } from './lib/dub-confirmed.ts'
 import { malDublettenFunde } from './lib/mal-dubletten.ts'
-import { meldeTitel } from './lib/quarantaene.ts'
+import { meldeTitel, zurueckgestellt } from './lib/quarantaene.ts'
 import type { Title } from '../shared/types.ts'
 import { todayIso } from '../shared/time.ts'
 import { ladeTitelDe } from './lib/titel-de.ts'
@@ -40,7 +40,7 @@ function keiner(name: string, ids: number[], gefunden?: unknown): void {
 console.log('\nTMDB-Kennungen von Hand (gegen den Bestand)')
 {
   const vomBand = (datei: string) => readFileSync(resolve(ROOT, datei), 'utf8')
-  const zusicherungen = pruefeTmdbHandBestand(vomBand, pruefe, console.log)
+  const zusicherungen = pruefeTmdbHandBestand(vomBand, pruefe, console.log, zurueckgestellt().ids)
   pruefe('der TMDB-Block hat 4 Zusicherungen gefahren', zusicherungen === 4, zusicherungen)
 }
 

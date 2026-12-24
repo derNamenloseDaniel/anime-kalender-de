@@ -9,8 +9,11 @@ import { geteilteFilmeWarnzeile, geteilteFilmGruppen, reihenfremdImBestand } fro
 
 type Pruefe = (name: string, bedingung: boolean, gefunden?: unknown) => void
 
-/** Fährt die Zusicherungen und druckt Hinweise über `ausgabe`; gibt die Zahl der Zusicherungen zurück (Abgriff für den Aufrufer). */
-export function pruefeTmdbHandBestand(lies: (datei: string) => string, pruefeEinzel: Pruefe, ausgabe: (zeile: string) => void): number {
+/**
+ * Fährt die Zusicherungen und druckt Hinweise über `ausgabe`; gibt die Zahl der Zusicherungen zurück (Abgriff für den Aufrufer).
+ * `zurueckgestellt`: Titel in Quarantäne (`meta.quarantaene`) fehlen absichtlich im Bestand, ihre Handzeile bleibt (Lauf 51625000275, Titel 21258).
+ */
+export function pruefeTmdbHandBestand(lies: (datei: string) => string, pruefeEinzel: Pruefe, ausgabe: (zeile: string) => void, zurueckgestellt: ReadonlySet<number> = new Set()): number {
   let gezaehlt = 0
   const pruefe: Pruefe = (name, bedingung, gefunden) => {
     gezaehlt++
@@ -51,8 +54,8 @@ export function pruefeTmdbHandBestand(lies: (datei: string) => string, pruefeEin
   if (filmWarnung) ausgabe(filmWarnung)
   pruefe(
     'jede AniList-Kennung steht im Bestand',
-    eintraege.every((e) => bestand.has(e.anilistId)),
-    eintraege.filter((e) => !bestand.has(e.anilistId)).map((e) => e.anilistId),
+    eintraege.every((e) => bestand.has(e.anilistId) || zurueckgestellt.has(e.anilistId)),
+    eintraege.filter((e) => !bestand.has(e.anilistId) && !zurueckgestellt.has(e.anilistId)).map((e) => e.anilistId),
   )
   // Ein Titel ohne eigenen TMDB-Eintrag trägt kein Plakat (Kitaro 10019697: es war das des Originals); die Handzeile räumt es ab, die Plakatläufe sparen ihn aus.
   const plakate = JSON.parse(lies('data/tmdb-poster.json')) as Record<string, unknown>

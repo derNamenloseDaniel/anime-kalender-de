@@ -117,3 +117,13 @@ pruefe('Lauf: zweiter Titel außerhalb des Bestands bildet keine Gruppe', ausser
 
 console.log(`TMDB-Kennung je Reihe: ${verletzt === 0 ? `alle ${gesamt} Fälle grün` : `${verletzt} von ${gesamt} Fällen rot`}`)
 if (verletzt) process.exit(1)
+
+// Quarantäne: ein zurückgestellter Titel fehlt absichtlich im Bestand, seine Handzeile ist nicht verwaist (Lauf 51625000275, Titel 21258).
+const verwaist = { ...basis, 'tmdb-von-hand.yaml': [{ anilistId: 99, tmdbId: 5 }], 'tmdb-titles.json': {} }
+const dateiVon = (d: Record<string, unknown>) => (name: string) => JSON.stringify(d[name.split('/').pop()!])
+const rotVerwaist: string[] = []
+pruefeTmdbHandBestand(dateiVon(verwaist), (name, ok) => void (ok || rotVerwaist.push(name)), () => {})
+pruefe('Lauf: Handzeile ohne Titel im Bestand: rot', rotVerwaist.join() === 'jede AniList-Kennung steht im Bestand', rotVerwaist)
+const rotZurueck: string[] = []
+pruefeTmdbHandBestand(dateiVon(verwaist), (name, ok) => void (ok || rotZurueck.push(name)), () => {}, new Set([99]))
+pruefe('Lauf: dieselbe Handzeile bei zurückgestelltem Titel: grün', rotZurueck.length === 0, rotZurueck)

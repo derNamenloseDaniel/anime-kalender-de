@@ -81,6 +81,7 @@ console.log('\nZeile der Ankündigung:')
   const a = OFFEN.ankuendigung!
   pruefe('„erwartet“ und Kalendertermin „offen“ beim selben Anbieter: offen', ankuendigungOffenZeile(a, T, [termin(1)]) === 'antwort.ankuendigungOffen')
   pruefe('Termin „offen“ eines anderen Anbieters ändert nichts', ankuendigungOffenZeile(a, T, [termin(1, { platform: 'primevideo' })]) === 'antwort.ankuendigungErwartet')
+  pruefe('Ohne Termine: „erwartet“', ankuendigungOffenZeile(a, T) === 'antwort.ankuendigungErwartet')
   pruefe('Termin „erwartet“ beim selben Anbieter: erwartet', ankuendigungOffenZeile(a, T, [termin(1, { sprache: 'erwartet' })]) === 'antwort.ankuendigungErwartet')
 }
 
@@ -94,6 +95,7 @@ console.log('\nVerpasst?:')
   pruefe('Alle verpassten Termine offen: die Karte sagt „Synchro offen“', karte(['offen', 'offen']).includes('Synchro offen'))
   pruefe('Erwartet: „Synchro erwartet“', karte(['erwartet']).includes('Synchro erwartet'))
   pruefe('Ein belegter Termin darunter: kein Zusatz', !karte(['offen', undefined]).includes('Synchro offen') && !karte([undefined, 'offen']).includes('Synchro offen') && !karte([undefined]).includes('Synchro'))
+  pruefe('Gemischt: das Wort des jüngsten Termins', karte(['offen', 'erwartet']).includes('Synchro erwartet') && karte(['erwartet', 'offen']).includes('Synchro offen'))
   pruefe('Ohne Termin (schon im Katalog): kein Zusatz', !karte([]).includes('Synchro'))
 }
 
@@ -115,8 +117,15 @@ console.log('\nMeldung:')
   pruefe('… eine Ankündigung ohne Termin behält ihr erstes Wort', o1!.omu === 'synchro-angekuendigt', o1)
   const [t2] = haltFelderFest({ zuerst: {}, felder: { 'angekuendigt:r900001:2027-06-25': { omu: 'synchro-offen-reihe' as const } } }, [roh({ release: 'r900001' })], [])
   pruefe('… fällt das Sprachwort am Termin weg, fällt es auch an der Meldung weg', t2!.omu === undefined, t2)
+  const fest = (omu: NewsMeldung['omu'], heute: NewsMeldung['omu']): NewsMeldung['omu'] =>
+    haltFelderFest({ zuerst: {}, felder: { 'angekuendigt:r900001:2027-06-25': omu ? { omu } : {} } }, [roh({ release: 'r900001', omu: heute })], [])[0]!.omu
+  pruefe('„erwartet“ folgt dem Termin, kommend und wegfallend', fest(undefined, 'synchro-erwartet') === 'synchro-erwartet' && fest('synchro-erwartet', undefined) === undefined)
+  pruefe('Ein anderes Wort als die beiden Termin-Wörter bleibt festgehalten', fest('synchro-angekuendigt', undefined) === 'synchro-angekuendigt' && fest(undefined, 'synchro-angekuendigt') === undefined)
+  const [t3] = haltFelderFest({ zuerst: {}, felder: { 'angekuendigt:r900001:2027-06-25': { jahre: 5 } } }, [roh({ release: 'r900001', omu: 'synchro-offen-reihe' })], [])
+  pruefe('… die übrigen festgehaltenen Felder bleiben dabei', t3!.jahre === 5 && t3!.omu === 'synchro-offen-reihe', t3)
   const eintrag = (m: Partial<NewsMeldung>): NewsEintrag[] => [{ am: '2026-12-07', titelId: 1, titel: 'x', meldungen: [{ art: 'angekuendigt', platform: 'netflix', datum: '2027-06-25', ...m }] } as NewsEintrag]
   pruefe('Bestandswächter: neues Sprachwort an einer Termin-Meldung ist kein Verstoß', felderAenderungen(eintrag({ release: 'r' }), eintrag({ release: 'r', omu: 'synchro-offen-reihe' })).length === 0)
+  pruefe('Bestandswächter: wegfallendes Sprachwort einer Termin-Meldung ist auch keiner', felderAenderungen(eintrag({ release: 'r', omu: 'synchro-erwartet' }), eintrag({ release: 'r' })).length === 0)
   pruefe('… an einer Meldung ohne Termin weiter einer', felderAenderungen(eintrag({}), eintrag({ omu: 'synchro-offen-reihe' })).length === 1)
 }
 
@@ -124,12 +133,18 @@ console.log('\nDetektiv DD-60:')
 {
   const r = synchroTrotzOffen(b)
   pruefe('Echte Oberfläche: zwei Titel mit Sprachwort geprüft, kein Fund', r.id === 'DD-60' && r.geprueft === 2 && r.treffer.length === 0, r)
+  pruefe('Die Regel nennt Fehler und Folge', r.name === 'Kasten verspricht Synchro, Termin sagt offen' && r.folge === 'Besucher erwartet eine deutsche Synchro, die niemand belegt hat', r)
   pruefe('Regel steht in der Liste des Seiten-Detektivs', regelnSeite(b).some((x) => x.id === 'DD-60'))
   const alt = (satz: string) => () => `<section><p class="text-t2 font-bold"><span>${satz}</span></p><p>Vorstaffel bei Netflix auf Deutsch</p></section>`
   const funde = (satz: string): string[] => synchroTrotzOffen(b, alt(satz)).treffer.map((x) => x.schluessel)
   pruefe('„mit deutscher Synchro erscheint“ ist ein Fund, auch bei belegter Synchro am Titel', funde('Die erste Folge mit deutscher Synchro erscheint am 25.06.2027').join() === '900001|r900001,900002|r900002')
   pruefe('„Alle 12 Folgen auf Deutsch“ nur ohne Beleg am Titel', funde('Alle 12 Folgen auf Deutsch').join() === '900001|r900001')
   pruefe('Neben- und Quellzeilen zählen nicht, „Noch keine deutsche Fassung“ auch nicht', funde('Noch keine deutsche Fassung').length === 0)
+  const fund = synchroTrotzOffen(b, alt('Alle 12 Folgen auf Deutsch')).treffer[0]!
+  pruefe('Fund nennt Titel, Sprachwort, Satz und Ort', fund.text === 'Name 900001 (2027, 12 Fg.): Der Termin sagt „Synchro offen“, der Kasten „Alle 12 Folgen auf Deutsch“' && fund.ort === '/t/t900001/', fund)
+  const kauf = titel(900005, { streams: [], watchLinks: [{ name: 'Shop', url: 'https://x.test', kind: 'buy', dubRanges: [{ from: 1, to: 12, dub: true }] }] } as Partial<Title>)
+  const mitKauf = bestand([kauf], [termin(900005)])
+  pruefe('Ein Kaufweg mit deutscher Spanne belegt den Titel', synchroTrotzOffen(mitKauf, alt('Alle 12 Folgen auf Deutsch')).treffer.length === 0)
 }
 
 console.log(verletzt === 0 ? '\nSynchro offen: alle Zusicherungen halten.' : `\nSynchro offen: ${verletzt} Zusicherung(en) verletzt.`)

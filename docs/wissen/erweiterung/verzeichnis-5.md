@@ -18,3 +18,4 @@ Teile von `docs/wissen/erweiterung.md` in der Reihenfolge der Quelle (ungefähr 
 - [Netflix: Grenzsuche statt Volllauf (20.12.2026)](netflix-grenzsuche-statt-volllauf-20-12-2026.md)
 - [Prime: Titel-Kennung eines gti-Auftrags nur an die eigene Staffel (24.12.2026)](prime-gti-auftrag-kennung-nur-eigene-staffel.md)
 - [Wiedervorlage kommt trotz Meldung zurück (24.12.2026)](wiedervorlage-kommt-trotz-meldung-zurueck-24-12-2026.md)
+- [Laufende Serie ohne frische Messung kommt zurück auf die Prüfliste (24.12.2026)](laufende-serie-ohne-frische-messung-24-12-2026.md)

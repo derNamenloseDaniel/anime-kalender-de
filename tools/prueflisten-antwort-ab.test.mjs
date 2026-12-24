@@ -46,7 +46,7 @@ const RELEASES = START.map(([platform, firstEpisodeDate], i) => ({
   slug: `t92-${i}`,
   titleId: 92,
   platform,
-  releaseType: 'weekly',
+  releaseType: 'batch',
   schedule: { firstEpisodeDate, episodeCount: 12 },
 }))
 const erbeten = [...Object.keys(seite), 'netflix'].map((platform, i) => `- { anilistId: ${i === 3 ? 91 : 10 * (i + 1) + 1}, platform: ${platform}, seit: '${SEIT}', grund: Probe }\n`)

@@ -31,6 +31,7 @@ import { hoechsteEchteFolge } from '../pipeline/lib/dub-confirmed.ts'
 import { endetOhneDeutsch } from '../pipeline/bau/13-0-stand-vor-hinweis.ts'
 import { jwDeutschSeit, trageDeutschSeitNach } from '../pipeline/lib/jw-deutsch-seit.ts'
 import { todayIso } from '../shared/time.ts'
+import { ladeUngemesseneFolgen, ungemessenHinweis } from './verdacht-ungemessene-folgen.mjs'
 
 /**
  * **Vierte Quelle: von Hand erbetene Wiedervorlage** (`data/erneut-melden.yaml`, 21.09.2026).
@@ -389,6 +390,7 @@ export function verdachtHinweis(v) {
   */
   if (v.wiedervorlage) return `Wiedervorlage: ${v.wiedervorlage} — bitte erneut melden`
   if (v.folgenzahlFehlt) return 'Folgenzahl fehlt: bitte alle Folgen melden, damit die Pille „N Fg.“ zeigt'
+  if (v.ungemessen) return ungemessenHinweis(v.ungemessen)
   if (v.laufendeSynchro) {
     return `Synchro läuft noch: am ${v.laufendeSynchro.am} deutsch bis Folge ${v.laufendeSynchro.bis} — bitte erneut melden`
   }
@@ -434,6 +436,7 @@ export function verdachtsfaelle(wurzel, plattform) {
   const raus = verdachtsfaelleBisher(wurzel, plattform)
   for (const [id, fall] of neinFaelleJeTitel(ladeNeinFaelle(wurzel), plattform)) if (!raus.has(id)) raus.set(id, fall)
   if (!regeln(wurzel).erweitert) return raus
+  for (const [id, fall] of ladeUngemesseneFolgen(wurzel, plattform, todayIso())) if (!raus.has(id)) raus.set(id, fall)
   try {
     const start = starttage(wurzel, plattform)
     for (const l of JSON.parse(readFileSync(resolve(wurzel, 'data/pillen-luecken.json'), 'utf8'))) {

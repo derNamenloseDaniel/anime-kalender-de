@@ -21,6 +21,7 @@ const LISTEN = [
   { datei: 'data/dub-confirmed.yaml', kopf: '- anilistId: 1\n  title: "Alt"\n', a: '- anilistId: 2\n  title: "A"\n', b: '- anilistId: 3\n  title: "B"\n', lies: (t) => yaml.parse(t).map((e) => e.title) },
   { datei: 'tools/sammler-lesezugriffe.jsonl', kopf: '{"datei":"x","liest":"y","grund":"alt"}\n', a: '{"datei":"a","liest":"y","grund":"A"}\n', b: '{"datei":"b","liest":"y","grund":"B"}\n', lies: (t) => t.split(/\r?\n/).filter(Boolean).map((z) => JSON.parse(z).grund) },
   { datei: 'tools/bestand-ohne-ausgang.txt', kopf: '# Kopf\npipeline/alt.ts\tgrund alt\n', a: 'pipeline/a.ts\tgrund A\n', b: 'pipeline/b.ts\tgrund B\n', lies: (t) => t.split(/\r?\n/).filter((z) => z &&!z.startsWith('#')).map((z) => z.split('\t')[1]) },
+  { datei: 'docs/wissen/datensatz/verzeichnis-5.md', muster: 'docs/wissen/*/verzeichnis-*.md', kopf: '# Verzeichnis\n\n- [Alt](alt.md)\n', a: '- [A](a.md)\n', b: '- [B](b.md)\n', lies: (t) => [...t.matchAll(/^- \[(.*?)\]/gm)].map((m) => m[1]) },
 ]
 
 const git = (cwd, ...args) => execFileSync('git', args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout: 30000, windowsHide: true })
@@ -56,8 +57,11 @@ function mergeLauf(liste, attribute) {
 
 const attribute = readFileSync(join(wurzel, '.gitattributes'), 'utf8')
 for (const liste of LISTEN) {
-  const zeile = attribute.split(/\r?\n/).find((z) => z.startsWith(`${liste.datei} `))
+  const zeile = attribute.split(/\r?\n/).find((z) => z.startsWith(`${liste.muster ?? liste.datei} `))
   assert.ok(zeile && /(^|\s)merge=union(\s|$)/.test(zeile), `${liste.datei}: .gitattributes braucht "merge=union"`)
+
+  /* Ein Muster muss die echte Datei auch treffen. */
+  assert.match(git(wurzel, 'check-attr', 'merge', '--', liste.datei), /: merge: union$/m, `${liste.datei}: Git wendet "merge=union" nicht an`)
 
   const kontrolle = mergeLauf(liste, '')
   assert.notEqual(kontrolle.rc, 0, `${liste.datei}: ohne Attribut müsste derselbe Merge kollidieren (Kontrolle)`)

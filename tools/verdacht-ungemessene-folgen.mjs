@@ -6,11 +6,14 @@
  * Wieder vorgelegt wird ein Titel mit mindestens `AB_FOLGEN` Folgen, die nach der jüngsten Messung hätten erscheinen sollen. Ob sie im
  * Kalender „≈“ tragen, zählt nicht: Ist nur der Start belegt, steht der Rest dort ohne Zeichen.
  * Jede neue Meldung rückt die Messung vor und schließt den Eintrag; ist die Staffel danach zu Ende, kommt er nicht wieder.
+ *
+ * **Rückkehr ins Angebot** (Issue 8043): Liegt die letzte Messung davor, kommt der Titel ebenso zurück (`shared/rueckkehr-nachmessen.ts`).
  */
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import yaml from 'js-yaml'
 import { expandEvents } from '../shared/logic.ts'
+import { vorRueckkehrGemessen } from '../shared/rueckkehr-nachmessen.ts'
 
 export const AB_FOLGEN = 3
 /** Weiter zurück liegt keine laufende Staffel mehr, sondern eine alte Lücke; die findet die Folgenzahl-Prüfung. */
@@ -48,14 +51,32 @@ export function ungemesseneFolgen(releases, belege, plattform, heute) {
   return raus
 }
 
-export function ungemessenHinweis({ folgen, am }) {
+/** Titel des Anbieters, deren letzte Messung vor der Rückkehr liegt; dieselbe Form wie `ungemesseneFolgen`. */
+export function vorRueckkehr(geschichten, releases, belege, plattform, heute) {
+  const raus = new Map()
+  const adressen = new Map(releases.filter((r) => r.platform === plattform && r.platformUrl).map((r) => [r.titleId, r.platformUrl]))
+  for (const f of vorRueckkehrGemessen(geschichten, releases, belege, heute).values()) {
+    if (f.platform !== plattform) continue
+    const url = adressen.get(f.titleId)
+    raus.set(f.titleId, { ungemessen: { rueckkehr: f.am, am: f.gemessen }, seit: f.am, ...(url ? { url } : {}) })
+  }
+  return raus
+}
+
+export function ungemessenHinweis({ folgen, am, rueckkehr }) {
+  if (rueckkehr) return `Zurück seit ${rueckkehr}, die letzte Messung ist vom ${am} — bitte alle Folgen neu melden`
   return `Läuft noch: ${folgen} Folgen sind seit der letzten Messung${am ? ` am ${am}` : ''} nur gerechnet — bitte alle Folgen melden`
 }
 
-/** Liest Termine und Belege unter `wurzel`; ohne gebaute Termine (Kulisse, frischer Klon) gibt es keine Fälle. */
+/** Liest Termine, Belege und Geschichte unter `wurzel`; ohne gebaute Termine (Kulisse, frischer Klon) gibt es keine Fälle. */
 export function ladeUngemesseneFolgen(wurzel, plattform, heute) {
   const termine = resolve(wurzel, 'public/data/releases.json')
   const belege = resolve(wurzel, 'data/dub-confirmed.yaml')
   if (!existsSync(termine)) return new Map()
-  return ungemesseneFolgen(JSON.parse(readFileSync(termine, 'utf8')), existsSync(belege) ? (yaml.load(readFileSync(belege, 'utf8')) ?? []) : [], plattform, heute)
+  const releases = JSON.parse(readFileSync(termine, 'utf8'))
+  const liste = existsSync(belege) ? (yaml.load(readFileSync(belege, 'utf8')) ?? []) : []
+  const geschichte = resolve(wurzel, 'public/data/geschichte.json')
+  const geschichten = existsSync(geschichte) ? JSON.parse(readFileSync(geschichte, 'utf8')) : {}
+  /* Die Rückkehr geht vor: Sie verlangt alle Folgen neu, nicht nur die seit der Messung gerechneten. */
+  return new Map([...ungemesseneFolgen(releases, liste, plattform, heute), ...vorRueckkehr(geschichten, releases, liste, plattform, heute)])
 }

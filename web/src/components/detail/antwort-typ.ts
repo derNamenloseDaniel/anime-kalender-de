@@ -50,7 +50,7 @@ export type Antwort =
       heuteOffen?: boolean
     }
   /** Belegt ist nur ein Teil — die Zahl sagt welcher. */
-  | { art: 'teilweise'; raus?: number; gesamt: number; /** false: M stammt nur aus Annahme oder Listenlänge — kein „von M“. */ gesamtBelegt: boolean; restBelegt: boolean; deFolgen?: { n: number; quelle: { name: string }; zitat: string } }
+  | { art: 'teilweise'; raus?: number; gesamt: number; /** false: M stammt nur aus Annahme oder Listenlänge — kein „von M“. */ gesamtBelegt: boolean; restBelegt: boolean; zurueck?: string; deFolgen?: { n: number; quelle: { name: string }; zitat: string } }
   | { art: 'film'; hatSynchro: boolean; raus: number; gesamt?: number; ohneWeg: boolean; imKino: boolean; /** Der deutsche Kinostart steht noch aus. */ kinoKommt?: boolean }
   /**
    * **Ein angekündigter Kinofilm ohne deutsche Fassung.** `jp` in der Genauigkeit

@@ -21,6 +21,7 @@ import { readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import yaml from 'js-yaml'
 import { ladeJwAuskunft, laufendeSynchro, widerspruchInDaten } from '../../tools/verdacht.mjs'
+import { vorRueckkehr } from '../../tools/verdacht-ungemessene-folgen.mjs'
 import { todayIso } from '../../shared/time.ts'
 import { belegSchluessel } from './dub-confirmed.ts'
 import { JW_ABO_PLATTFORMEN } from './jw-deutsch-seit.ts'
@@ -52,8 +53,11 @@ function abgeleiteteFaelle(datenOrdner: string): { id: number; plattform: string
   const jw = oder(() => ladeJwAuskunft(datenOrdner), {})
   const titel = oder(() => JSON.parse(readFileSync(join(dirname(datenOrdner), 'public', 'data', 'titles.json'), 'utf8')) as Beleg[] | Record<string, Beleg>, [])
   const liste = Array.isArray(titel) ? titel : Object.values(titel)
+  const daten = <T>(name: string, sonst: T) => oder(() => JSON.parse(readFileSync(join(dirname(datenOrdner), 'public', 'data', name), 'utf8')) as T, sonst)
+  const releases = daten('releases.json', [])
+  const geschichten = daten('geschichte.json', {})
   return JW_ABO_PLATTFORMEN.flatMap((plattform) =>
-    [...widerspruchInDaten(belege, jw, plattform), ...laufendeSynchro(belege, liste, plattform, todayIso())].map(([id, fall]) => ({ id, plattform, seit: fall.seit })),
+    [...widerspruchInDaten(belege, jw, plattform), ...laufendeSynchro(belege, liste, plattform, todayIso()), ...vorRueckkehr(geschichten, releases, belege, plattform, todayIso())].map(([id, fall]) => ({ id, plattform, seit: fall.seit })),
   )
 }
 

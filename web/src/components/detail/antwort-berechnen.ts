@@ -17,6 +17,8 @@ interface DubBelegung {
   vereint: Set<number>
   vollstaendig: boolean
   teilOhneZahl: boolean
+  /** Der einzige deutsche Weg wurde vor der Rückkehr gemessen: das Magazin, das sie nennt. */
+  zurueck?: string
   belegteFolgen: number
   restBelegt: boolean
 }
@@ -130,7 +132,7 @@ function gesamtFolgen(title: Title, fuerKopf: Release[], alleEvents: ReleaseEven
   gilt weiter für laufende Serien.
 */
 export function belegendeStreams(title: Title, today: string) {
-  const mitUrteil = (title.streams ?? []).filter((s) => s.dub === true)
+  const mitUrteil = (title.streams ?? []).filter((s) => s.dub === true && !s.nachzumessen)
   const abgeschlossenFuerKasten = title.jpEnd
     ? title.jpEnd < today
     : Boolean(title.jpYear && title.jpYear < Number(today.slice(0, 4)))
@@ -185,12 +187,14 @@ function dubBelegung(
       .filter((w) => angebotsBereiche(w).some((r) => r.dub))
       .map((w) => dubAbdeckung(angebotsBereiche(w), gesamt)),
   ]
-  if (!abdeckung.length && hatSynchro) abdeckung.push(dubAbdeckung(undefined, gesamt))
+  /* Nur noch ein Weg von vor der Rückkehr: weder „alle“ noch eine Zahl. */
+  const zurueck = abdeckung.length ? undefined : (title.streams ?? []).find((s) => s.nachzumessen && s.gemeldet)?.gemeldet
+  if (!abdeckung.length && hatSynchro && !zurueck) abdeckung.push(dubAbdeckung(undefined, gesamt))
   const vereint = vereinteFolgen(title, belegen, gesamt)
   const teilOhneZahl = Boolean(title.deErstausgabe?.teil) && vereint.size === 0 && !belegen.some((s) => s.dub === true) // abgebrochener Dub ohne Bereiche ist nicht „alle“ (Ranma ½ Staffel 2+)
   const vollstaendig = !teilOhneZahl && (abdeckung.some((a) => a.vollstaendig) || Boolean(gesamt && vereint.size >= gesamt))
   const belegteFolgen = Math.max(0, vereint.size, ...abdeckung.map((a) => a.belegt))
-  return { vereint, vollstaendig, teilOhneZahl, belegteFolgen, restBelegt: restIstBelegt(mitUrteil, gesamt), abgeschlossenFuerKasten }
+  return { vereint, vollstaendig, teilOhneZahl, zurueck, belegteFolgen, restBelegt: restIstBelegt(mitUrteil, gesamt), abgeschlossenFuerKasten }
 }
 
 export function berechneAntwort({ title, releases: alleReleases, today, jetzt }: AntwortEingabe) {
@@ -220,7 +224,7 @@ export function berechneAntwort({ title, releases: alleReleases, today, jetzt }:
     return { art: 'widerlegt' as const, datum: widerlegt.am, grund: widerlegt.grund, quelle: widerlegt.quelle, anbieter: widerlegt.anbieter, terminOffen: titelSynchroAngekuendigt(title) }
   }
   const gesamt = gesamtFolgen(title, fuerKopf, alleEvents)
-  const { vereint, vollstaendig, teilOhneZahl, belegteFolgen, restBelegt, abgeschlossenFuerKasten } = dubBelegung({ title, today, hatSynchro, gesamt })
+  const { vereint, vollstaendig, teilOhneZahl, zurueck, belegteFolgen, restBelegt, abgeschlossenFuerKasten } = dubBelegung({ title, today, hatSynchro, gesamt })
   const rausMitDavor = raus + folgenVorDemStart(fuerKopf, vereint, gesamt)
 
   /* Kino und Stream eines Films gehören in einen Kasten — `film-termine.ts`. */
@@ -236,7 +240,7 @@ export function berechneAntwort({ title, releases: alleReleases, today, jetzt }:
       Teilweise synchronisiert: Der Kasten nennt die belegte Zahl statt „alle".
       `laeuft` ist der Zustand, der genau das kann — er zeigt „x von y".
     */
-    return { art: 'teilweise' as const, raus: teilOhneZahl ? undefined : belegteFolgen, gesamt, gesamtBelegt: gesamtIstBelegt(title, fuerKopf, gesamt), restBelegt }
+    return { art: 'teilweise' as const, ...(zurueck ? { zurueck } : {}), raus: teilOhneZahl || zurueck ? undefined : belegteFolgen, gesamt, gesamtBelegt: gesamtIstBelegt(title, fuerKopf, gesamt), restBelegt }
   }
   if (hatSynchro || titleStatus(releases, today, title) === 'erschienen') {
     return fertigAntwort(raus || gesamt, gesamt, vereint.size, alleEvents, today, releases)

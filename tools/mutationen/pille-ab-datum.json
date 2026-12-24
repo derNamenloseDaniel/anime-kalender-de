@@ -4532,13 +4532,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/termin-zeile.tsx:269 Parameter am Aufrufort entfernt [zweite, deutsch?.folgen || fortschrittVon(release, t), ab ? '' : terminTeil(release, tvText, today, t), laut].filter(Boolean).join (1. von 1)",
+    "name": "web/src/components/detail/termin-zeile.tsx:270 Parameter am Aufrufort entfernt [offen, zweite, deutsch?.folgen || fortschrittVon(release, t), ab ? '' : terminTeil(release, tvText, today, t), laut].filter(Boolean).join (1. von 1)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/termin-zeile.tsx",
-        "suche": "[zweite, deutsch?.folgen || fortschrittVon(release, t), ab ? '' : terminTeil(release, tvText, today, t), laut].filter(Boolean).join(' · ')",
-        "ersetze": "[zweite, deutsch?.folgen || fortschrittVon(release, t), ab ? '' : terminTeil(release, tvText, today, t), laut].filter(Boolean).join()",
-        "zeile": 269
+        "suche": "[offen, zweite, deutsch?.folgen || fortschrittVon(release, t), ab ? '' : terminTeil(release, tvText, today, t), laut].filter(Boolean).join(' · ')",
+        "ersetze": "[offen, zweite, deutsch?.folgen || fortschrittVon(release, t), ab ? '' : terminTeil(release, tvText, today, t), laut].filter(Boolean).join()",
+        "zeile": 270
       }
     ],
     "tests": [
@@ -4551,13 +4551,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/termin-zeile.tsx:269 Parameter am Aufrufort entfernt [zweite, deutsch?.folgen || fortschrittVon(release, t), ab ? '' : terminTeil(release, tvText, today, t), laut].filter (1. von 1)",
+    "name": "web/src/components/detail/termin-zeile.tsx:270 Parameter am Aufrufort entfernt [offen, zweite, deutsch?.folgen || fortschrittVon(release, t), ab ? '' : terminTeil(release, tvText, today, t), laut].filter (1. von 1)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/termin-zeile.tsx",
-        "suche": "[zweite, deutsch?.folgen || fortschrittVon(release, t), ab ? '' : terminTeil(release, tvText, today, t), laut].filter(Boolean)",
-        "ersetze": "[zweite, deutsch?.folgen || fortschrittVon(release, t), ab ? '' : terminTeil(release, tvText, today, t), laut].filter()",
-        "zeile": 269
+        "suche": "[offen, zweite, deutsch?.folgen || fortschrittVon(release, t), ab ? '' : terminTeil(release, tvText, today, t), laut].filter(Boolean)",
+        "ersetze": "[offen, zweite, deutsch?.folgen || fortschrittVon(release, t), ab ? '' : terminTeil(release, tvText, today, t), laut].filter()",
+        "zeile": 270
       }
     ],
     "tests": [
@@ -4569,13 +4569,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/termin-zeile.tsx:269 || → &&",
+    "name": "web/src/components/detail/termin-zeile.tsx:270 || → &&",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/termin-zeile.tsx",
         "suche": "deutsch?.folgen || fortschrittVon(release, t)",
         "ersetze": "deutsch?.folgen && fortschrittVon(release, t)",
-        "zeile": 269
+        "zeile": 270
       }
     ],
     "tests": [
@@ -4587,13 +4587,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/termin-zeile.tsx:269 Argumente getauscht fortschrittVon",
+    "name": "web/src/components/detail/termin-zeile.tsx:270 Argumente getauscht fortschrittVon",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/termin-zeile.tsx",
         "suche": "fortschrittVon(release, t)",
         "ersetze": "fortschrittVon(t, release)",
-        "zeile": 269
+        "zeile": 270
       }
     ],
     "tests": [
@@ -4606,13 +4606,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/termin-zeile.tsx:269 Parameter am Aufrufort entfernt fortschrittVon (1. von 2)",
+    "name": "web/src/components/detail/termin-zeile.tsx:270 Parameter am Aufrufort entfernt fortschrittVon (1. von 2)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/termin-zeile.tsx",
         "suche": "fortschrittVon(release, t)",
         "ersetze": "fortschrittVon(t)",
-        "zeile": 269
+        "zeile": 270
       }
     ],
     "tests": [
@@ -4625,13 +4625,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/termin-zeile.tsx:269 Parameter am Aufrufort entfernt fortschrittVon (2. von 2)",
+    "name": "web/src/components/detail/termin-zeile.tsx:270 Parameter am Aufrufort entfernt fortschrittVon (2. von 2)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/termin-zeile.tsx",
         "suche": "fortschrittVon(release, t)",
         "ersetze": "fortschrittVon(release)",
-        "zeile": 269
+        "zeile": 270
       }
     ],
     "tests": [
@@ -4643,13 +4643,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/termin-zeile.tsx:269 Argument → Nachbar fortschrittVon (1. durch 2.)",
+    "name": "web/src/components/detail/termin-zeile.tsx:270 Argument → Nachbar fortschrittVon (1. durch 2.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/termin-zeile.tsx",
         "suche": "fortschrittVon(release, t)",
         "ersetze": "fortschrittVon(t, t)",
-        "zeile": 269
+        "zeile": 270
       }
     ],
     "tests": [
@@ -4662,13 +4662,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/termin-zeile.tsx:269 Argument → Nachbar fortschrittVon (2. durch 1.)",
+    "name": "web/src/components/detail/termin-zeile.tsx:270 Argument → Nachbar fortschrittVon (2. durch 1.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/termin-zeile.tsx",
         "suche": "fortschrittVon(release, t)",
         "ersetze": "fortschrittVon(release, release)",
-        "zeile": 269
+        "zeile": 270
       }
     ],
     "tests": [
@@ -4680,13 +4680,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/termin-zeile.tsx:269 ?: Zweige vertauscht",
+    "name": "web/src/components/detail/termin-zeile.tsx:270 ?: Zweige vertauscht",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/termin-zeile.tsx",
         "suche": "ab ? '' : terminTeil(release, tvText, today, t)",
         "ersetze": "ab ? terminTeil(release, tvText, today, t) : ''",
-        "zeile": 269
+        "zeile": 270
       }
     ],
     "tests": [
@@ -4698,13 +4698,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/termin-zeile.tsx:269 Argumente getauscht terminTeil",
+    "name": "web/src/components/detail/termin-zeile.tsx:270 Argumente getauscht terminTeil",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/termin-zeile.tsx",
         "suche": "terminTeil(release, tvText, today, t)",
         "ersetze": "terminTeil(tvText, release, today, t)",
-        "zeile": 269
+        "zeile": 270
       }
     ],
     "tests": [
@@ -4716,13 +4716,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/termin-zeile.tsx:269 Parameter am Aufrufort entfernt terminTeil (1. von 4)",
+    "name": "web/src/components/detail/termin-zeile.tsx:270 Parameter am Aufrufort entfernt terminTeil (1. von 4)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/termin-zeile.tsx",
         "suche": "terminTeil(release, tvText, today, t)",
         "ersetze": "terminTeil(tvText, today, t)",
-        "zeile": 269
+        "zeile": 270
       }
     ],
     "tests": [
@@ -4734,13 +4734,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/termin-zeile.tsx:269 Parameter am Aufrufort entfernt terminTeil (2. von 4)",
+    "name": "web/src/components/detail/termin-zeile.tsx:270 Parameter am Aufrufort entfernt terminTeil (2. von 4)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/termin-zeile.tsx",
         "suche": "terminTeil(release, tvText, today, t)",
         "ersetze": "terminTeil(release, today, t)",
-        "zeile": 269
+        "zeile": 270
       }
     ],
     "tests": [
@@ -4752,13 +4752,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/termin-zeile.tsx:269 Parameter am Aufrufort entfernt terminTeil (3. von 4)",
+    "name": "web/src/components/detail/termin-zeile.tsx:270 Parameter am Aufrufort entfernt terminTeil (3. von 4)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/termin-zeile.tsx",
         "suche": "terminTeil(release, tvText, today, t)",
         "ersetze": "terminTeil(release, tvText, t)",
-        "zeile": 269
+        "zeile": 270
       }
     ],
     "tests": [
@@ -4770,13 +4770,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/termin-zeile.tsx:269 Parameter am Aufrufort entfernt terminTeil (4. von 4)",
+    "name": "web/src/components/detail/termin-zeile.tsx:270 Parameter am Aufrufort entfernt terminTeil (4. von 4)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/termin-zeile.tsx",
         "suche": "terminTeil(release, tvText, today, t)",
         "ersetze": "terminTeil(release, tvText, today)",
-        "zeile": 269
+        "zeile": 270
       }
     ],
     "tests": [
@@ -4788,13 +4788,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/termin-zeile.tsx:269 Argument → Nachbar terminTeil (1. durch 2.)",
+    "name": "web/src/components/detail/termin-zeile.tsx:270 Argument → Nachbar terminTeil (1. durch 2.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/termin-zeile.tsx",
         "suche": "terminTeil(release, tvText, today, t)",
         "ersetze": "terminTeil(tvText, tvText, today, t)",
-        "zeile": 269
+        "zeile": 270
       }
     ],
     "tests": [
@@ -4806,13 +4806,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/termin-zeile.tsx:269 Argument → Nachbar terminTeil (2. durch 1.)",
+    "name": "web/src/components/detail/termin-zeile.tsx:270 Argument → Nachbar terminTeil (2. durch 1.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/termin-zeile.tsx",
         "suche": "terminTeil(release, tvText, today, t)",
         "ersetze": "terminTeil(release, release, today, t)",
-        "zeile": 269
+        "zeile": 270
       }
     ],
     "tests": [
@@ -4824,13 +4824,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/termin-zeile.tsx:269 Argument → Nachbar terminTeil (2. durch 3.)",
+    "name": "web/src/components/detail/termin-zeile.tsx:270 Argument → Nachbar terminTeil (2. durch 3.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/termin-zeile.tsx",
         "suche": "terminTeil(release, tvText, today, t)",
         "ersetze": "terminTeil(release, today, today, t)",
-        "zeile": 269
+        "zeile": 270
       }
     ],
     "tests": [
@@ -4842,13 +4842,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/termin-zeile.tsx:269 Argument → Nachbar terminTeil (3. durch 2.)",
+    "name": "web/src/components/detail/termin-zeile.tsx:270 Argument → Nachbar terminTeil (3. durch 2.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/termin-zeile.tsx",
         "suche": "terminTeil(release, tvText, today, t)",
         "ersetze": "terminTeil(release, tvText, tvText, t)",
-        "zeile": 269
+        "zeile": 270
       }
     ],
     "tests": [
@@ -4860,13 +4860,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/termin-zeile.tsx:269 Argument → Nachbar terminTeil (3. durch 4.)",
+    "name": "web/src/components/detail/termin-zeile.tsx:270 Argument → Nachbar terminTeil (3. durch 4.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/termin-zeile.tsx",
         "suche": "terminTeil(release, tvText, today, t)",
         "ersetze": "terminTeil(release, tvText, t, t)",
-        "zeile": 269
+        "zeile": 270
       }
     ],
     "tests": [
@@ -4878,13 +4878,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/termin-zeile.tsx:269 Argument → Nachbar terminTeil (4. durch 3.)",
+    "name": "web/src/components/detail/termin-zeile.tsx:270 Argument → Nachbar terminTeil (4. durch 3.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/termin-zeile.tsx",
         "suche": "terminTeil(release, tvText, today, t)",
         "ersetze": "terminTeil(release, tvText, today, today)",
-        "zeile": 269
+        "zeile": 270
       }
     ],
     "tests": [
@@ -4896,13 +4896,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/termin-zeile.tsx:301 ?: Zweige vertauscht",
+    "name": "web/src/components/detail/termin-zeile.tsx:302 ?: Zweige vertauscht",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/termin-zeile.tsx",
         "suche": "deutsch ? <DubStatus art=\"belegt\" /> : ab ? <AbBlase ab={ab} /> : undefined",
         "ersetze": "deutsch ? ab ? <AbBlase ab={ab} /> : undefined : <DubStatus art=\"belegt\" />",
-        "zeile": 301
+        "zeile": 302
       }
     ],
     "tests": [
@@ -4914,13 +4914,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/termin-zeile.tsx:301 ?: Zweige vertauscht",
+    "name": "web/src/components/detail/termin-zeile.tsx:302 ?: Zweige vertauscht",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/termin-zeile.tsx",
         "suche": "ab ? <AbBlase ab={ab} /> : undefined",
         "ersetze": "ab ? undefined : <AbBlase ab={ab} />",
-        "zeile": 301
+        "zeile": 302
       }
     ],
     "tests": [

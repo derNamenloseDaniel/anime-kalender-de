@@ -36,7 +36,7 @@ import { adnApiBeleg } from './beleg-api.ts'
 import { belegZumTermin, vorneweg } from './news-beleg-termin.ts'
 import { geerbteWege } from '../../shared/kanal-anbieter.ts'
 import { ohneDoppelteFolgen, verspaetungsMeldungen } from './news-verspaetung.ts'
-import { omuMeldungen } from './news-omu.ts'
+import { omuMeldungen, terminSprachWort } from './news-omu.ts'
 import { synchroOhneTagMeldungen } from './news-synchro-ohne-tag.ts'
 import { synchroOhneTagGilt } from '../../shared/ankuendigung.ts'
 import { fensterBeginn, offizielleMeldungen, type OffizielleMeldung } from './news-offiziell.ts'
@@ -224,6 +224,7 @@ function terminMeldungen(
         quelle, belege: belegeVonRelease(r), ...(r.schedule?.estimated ? { geschaetzt: true } : {}), ...(art === 'angekuendigt' && (t.deErstausgabe?.synchro || t.streams.some((s) => eigenesJa(s) && s.platform !== r.platform)) ? { weiterer: true } : {}),
         /* Die Notiz des Releases (`note`) ist intern und kommt nie in eine Meldung. */
         ...(art === 'angekuendigt' && r.platform !== 'tv' ? ankuendigungJahre(t, r, datum) : {}),
+        ...(art === 'angekuendigt' ? terminSprachWort(r, t) : {}),
       })
     }
     for (const m of verspaetungsMeldungen(r)) raus.push({ ...m, titel: t })

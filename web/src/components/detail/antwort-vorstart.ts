@@ -61,7 +61,7 @@ export function discVorStream(releases: Release[], streamDatum: string): boolean
 
 /**
  * Noch keine Folge erschienen und die erste ist die nächste? „Voraussichtlich“ nur, wo das Datum geschätzt ist. Ohne Sprachbeleg
- * (alle Zeilen ohne DE-Haken) entfällt „mit deutscher Synchro“: der Satz behauptete sonst, was keine Zeile trägt.
+ * (alle Zeilen ohne DE-Haken, oder Termin „Synchro offen“) entfällt „mit deutscher Synchro“: der Satz behauptete sonst, was keine Zeile trägt.
  */
 export function streamSatz(a: Laeuft, ohneSprachbeleg: boolean, discDavor = false): string | undefined {
   const e = a.haupt
@@ -69,7 +69,7 @@ export function streamSatz(a: Laeuft, ohneSprachbeleg: boolean, discDavor = fals
   if (a.komplett || discDavor) return undefined
   if (a.raus !== 0 || a.sichtung || a.offenesEnde || a.verschobenVon || istAusgeblieben(e)) return undefined
   if (e.episode !== undefined && e.episode !== 1) return undefined
-  const was = ohneSprachbeleg ? 'Die erste Folge' : 'Die erste Folge mit deutscher Synchro'
+  const was = ohneSprachbeleg || e.sprache ? 'Die erste Folge' : 'Die erste Folge mit deutscher Synchro'
   return `${was} erscheint ${e.estimated ? 'voraussichtlich ' : ''}am ${formatDate(e.date)}`
 }
 

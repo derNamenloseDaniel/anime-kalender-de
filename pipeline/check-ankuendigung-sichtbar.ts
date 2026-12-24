@@ -17,7 +17,7 @@ import type { AniListMedia } from './lib/anilist.ts'
 /* Der Bau schreibt Dateien unter `data/` (widerlegte Termine, Sprecherquellen): Er läuft gegen einen Wegwerf-Ordner (`AK_ROOT`), nie gegen das Repo. */
 const bauOrdner = mkdtempSync(join(tmpdir(), 'ankuendigung-sichtbar-bau-'))
 mkdirSync(join(bauOrdner, 'data'))
-for (const datei of ['ohne-synchro-von-hand.yaml', 'kino-ankuendigungen.yaml']) copyFileSync(join(import.meta.dirname, '..', 'data', datei), join(bauOrdner, 'data', datei))
+for (const datei of ['ohne-synchro-von-hand.yaml', 'kino-ankuendigungen.yaml', 'anisearch-ids-hand.yaml']) copyFileSync(join(import.meta.dirname, '..', 'data', datei), join(bauOrdner, 'data', datei))
 mkdirSync(join(bauOrdner, 'data', 'curated'))
 process.env.AK_ROOT = bauOrdner
 const { ankuendigungenLaden } = await import('./lib/ankuendigungen.ts')

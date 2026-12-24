@@ -1,0 +1,10 @@
+[
+  {"name":"Kontrolle (unmutiert)","aenderungen":[],"tests":["npx tsx pipeline/check-widerspruch-marken.ts","npx tsx pipeline/check-marke-hinter-toggle-bau.ts"]},
+  {"name":"alt: Marke kennt nur den Hauptbestand","aenderungen":[{"datei":"pipeline/lib/widerspruch-marken.ts","suche":"...(hinterToggle?.() ?? []).map((t) => [t.id, t] as const), ","ersetze":""}],"tests":["npx tsx pipeline/check-widerspruch-marken.ts"]},
+  {"name":"Titel hinter dem Schalter verdrängt den Hauptbestand","aenderungen":[{"datei":"pipeline/lib/widerspruch-marken.ts","suche":"[...(hinterToggle?.() ?? []).map((t) => [t.id, t] as const), ...titles]","ersetze":"[...titles, ...(hinterToggle?.() ?? []).map((t) => [t.id, t] as const)]"}],"tests":["npx tsx pipeline/check-widerspruch-marken.ts"]},
+  {"name":"bekannt nur im Hauptbestand","aenderungen":[{"datei":"pipeline/lib/widerspruch-marken.ts","suche":"(x) => alle.has(x)","ersetze":"(x) => titles.has(x)"}],"tests":["npx tsx pipeline/check-widerspruch-marken.ts"]},
+  {"name":"jede Kennung gilt als bekannt","aenderungen":[{"datei":"pipeline/lib/widerspruch-marken.ts","suche":"(x) => alle.has(x)","ersetze":"() => true"}],"tests":["npx tsx pipeline/check-widerspruch-marken.ts"]},
+  {"name":"Name nur aus dem Hauptbestand","aenderungen":[{"datei":"pipeline/lib/widerspruch-marken.ts","suche":"alle.values(), releases","ersetze":"titles.values(), releases"}],"tests":["npx tsx pipeline/check-widerspruch-marken.ts"]},
+  {"name":"Bau reicht die Titel hinter dem Schalter nicht durch","aenderungen":[{"datei":"pipeline/bau/13-5-kerndateien.ts","suche":"const bestand = { titles, releases, hinterToggle: () => readJson<Title[]>(`${OUT}/ohne-synchro.json`, []) }","ersetze":"const bestand = { titles, releases }"}],"tests":["npx tsx pipeline/check-marke-hinter-toggle-bau.ts"]},
+  {"name":"Bau liest die falsche Datei","aenderungen":[{"datei":"pipeline/bau/13-5-kerndateien.ts","suche":"hinterToggle: () => readJson<Title[]>(`${OUT}/ohne-synchro.json`, [])","ersetze":"hinterToggle: () => readJson<Title[]>(`${OUT}/titles.json`, [])"}],"tests":["npx tsx pipeline/check-marke-hinter-toggle-bau.ts"]}
+]

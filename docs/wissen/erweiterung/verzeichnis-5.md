@@ -21,3 +21,4 @@ Teile von `docs/wissen/erweiterung.md` in der Reihenfolge der Quelle (ungefähr 
 - [Gehäufte Vorfälle melden sich selbst (24.12.2026)](gehaeufte-vorfaelle-melden-sich-selbst-24-12-2026.md)
 - [Laufende Serie ohne frische Messung kommt zurück auf die Prüfliste (24.12.2026)](laufende-serie-ohne-frische-messung-24-12-2026.md)
 - [Amazon-Prüfliste: Meldung schließt den Eintrag nicht (24.12.2026)](amazon-meldung-schliesst-nicht-24-12-2026.md)
+- [Amazon-Prüfliste: alte Meldungen verdecken fällige Seiten (24.12.2026)](amazon-alte-meldungen-verdecken-24-12-2026.md)

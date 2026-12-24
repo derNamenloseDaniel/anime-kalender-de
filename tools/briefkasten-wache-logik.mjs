@@ -62,12 +62,15 @@ export const PRUEFLISTEN = [
   { datei: 'extension/offene-amazon.js', adresse: (_, x) => x.url },
 ]
 
+/** Ab welchem Tag eine Meldung den Eintrag beantwortet; die Wache und der Prüfstand (`tools/pruefstand.mjs`) rechnen gleich. */
+export const antwortTagVon = (x) => x?.antwortAb ?? x?.seit ?? x?.faellig
+
 /** Liest eine Liste (`globalThis.AK_… = {…}`) und gibt die erneut vorgelegten Einträge mit Adresse und Antworttag zurück. */
 export function erneutVorgelegte(text, adresse) {
   const liste = JSON.parse(text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1))
   return Object.entries(liste)
     .filter(([, x]) => x.wiedervorlage || x.erneut)
-    .map(([k, x]) => ({ url: adresse(k, x), titel: x.titel, grund: x.wiedervorlage ?? x.erneut, ab: x.antwortAb ?? x.seit ?? x.faellig, ...(x.auch ? { auch: x.auch } : {}) }))
+    .map(([k, x]) => ({ url: adresse(k, x), titel: x.titel, grund: x.wiedervorlage ?? x.erneut, ab: antwortTagVon(x), ...(x.auch ? { auch: x.auch } : {}) }))
     .filter((e) => e.url)
 }
 

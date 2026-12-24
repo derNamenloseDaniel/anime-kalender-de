@@ -19,4 +19,5 @@ tools/bestand-gleichstand.d.mts # reine Typdeklaration zu bestand-gleichstand.mj
 tools/pillen-kompakt-messen.ts # braucht Chromium, das gebaute CSS und public/data, die der Testjob nicht hat; reines Messwerkzeug für Vorher/Nachher im PR (Pillen-Raster, 20.12.2026), die Schild-Regel prüft pipeline/check-pille-schild.ts
 tools/prime-faellig.d.mts # reine Typdeklaration zu prime-faellig.mjs, ohne Laufzeitcode; die Passung prüft tsc über check-faellige-termine.ts, dieselbe Datei testet die Funktionen
 tools/verdacht.d.mts # reine Typdeklaration zu verdacht.mjs, ohne Laufzeitcode; die Passung prüft tsc über check-jw-deutsch-seit.ts, die Funktionen testet wiedervorlage-schliesst.test.mjs
+tools/verdacht-ungemessene-folgen.d.mts # reine Typdeklaration zu verdacht-ungemessene-folgen.mjs, ohne Laufzeitcode; die Passung prüft tsc über rueckkehr-nachmessen.test.ts, die Funktionen testet dieselbe Datei
 tools/prime-schwester-seiten.d.mts # reine Typdeklaration zu prime-schwester-seiten.mjs, ohne Laufzeitcode; die Passung prüft tsc über pillen-luecken.ts, die Funktionen testet amazon-liste-schliesst.test.mjs

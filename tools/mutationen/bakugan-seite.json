@@ -1,0 +1,5 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["npx tsx pipeline/check-bakugan-seite.ts"] },
+  { "name": "belegFuer: die gleiche Adresse gewinnt nicht", "datei": "pipeline/bau/09-1-1-beleg-index.ts", "suche": "if (genau) return genau", "ersetze": "if (false) return genau", "tests": ["npx tsx pipeline/check-bakugan-seite.ts"] },
+  { "name": "belegFuer: ein einziger Weg wird nicht korrigiert", "datei": "pipeline/bau/09-1-1-beleg-index.ts", "suche": "return belegOhneGenaueAdresse(liste, anzahlWege, kanalWissen(alleChecks), titleId, url)", "ersetze": "return undefined", "tests": ["npx tsx pipeline/check-bakugan-seite.ts"] }
+]

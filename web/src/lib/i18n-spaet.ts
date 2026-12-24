@@ -8,6 +8,7 @@ import { TEXTE_ANTWORT } from './i18n-antwort.ts'
  */
 export const TEXTE_SPAET = {
   ...TEXTE_ANTWORT,
+  'antwort.zurueckUngemessen': 'Laut {quelle} wieder auf Deutsch — noch nicht bestätigt',
   'antwort.teilweiseOhneZahl': 'Teilweise auf Deutsch — die Synchro wurde abgebrochen',
   'antwort.deSeitDisc': 'Die deutsche Tonspur steht bei der Disc-Ausgabe laut aniSearch (Bonus oder Teil der Ausgabe) — ob dieses Werk selbst gesprochen ist, ist nicht je Titel belegt.',
   'antwort.angebotRelativ': 'im Angebot {rel}, am {tag} den {datum}.',

@@ -218,6 +218,8 @@ export function leseSammelartikel(text: string, veroeffentlicht: string): Sammel
       if (f[1] === 'Hinweis' && /Synchronisation noch nicht bestätigt/i.test(f[2]!)) e.deutsch = false
       if (f[1] === 'Stream') e.stream = f[2]!.split(/,\s*/).filter((s) => !/noch nicht verfügbar/i.test(s))
     }
+    /* Kopfzeile „… (OmU)“: neu ist nur die Untertitelfassung; „Sprache: Deutsch, …“ meint den schon vorhandenen Ton (Conan 1–150 und 151–235). */
+    if (/^\s*OmU\s*$/i.test(k.klammer ?? '')) e.deutsch = false
     if (e.deutsch && deutschTerminOffen([k.klammer ?? '', feld.sprache ?? '', ...feld.hinweise].join('\n'))) e.terminOffen = true
     if (!e.datum) Object.assign(e, startOhneKopfTag(feld, abSofortListe, veroeffentlicht))
     const schluessel = `${e.titel}|${e.zusatz ?? ''}`

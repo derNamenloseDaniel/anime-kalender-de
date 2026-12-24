@@ -13,7 +13,8 @@ export interface AussageKurz {
   ergebnis?: { quelle?: { url?: string }; plattformen?: string[]; zitat?: string; zuordnung?: { anilistId?: number } }
 }
 
-const RUECKKEHR = /Rückkehr ins Programm|wieder (?:verfügbar|im Katalog|im Programm)/i
+/** Dieselben zwei Formen wie im Bau (`pipeline/lib/sammelartikel.ts`), je Zeile des Zitats; eine weitere Form wäre hier ein Fund, den der Bau nie behebt. */
+const RUECKKEHR = /Rückkehr ins Programm|\bentfernt\b.*\bwieder verfügbar\b/i
 
 const schluessel = (titelId: number, platform: string, url: string): string => `${titelId}|${platform}|${url}`
 

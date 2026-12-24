@@ -104,6 +104,8 @@ assert.deepEqual([fund.id, fund.geprueft, fund.treffer.map((t) => t.schluessel)]
 assert.equal(dd(erster!, wieder, [nennt]).treffer.length, 0, 'mit „Wieder bei“ kein Fund')
 assert.equal(dd(ohne!, neu).treffer.length, 0, 'ohne Aussagen kein Fund')
 assert.equal(dd(ohne!, neu, [aussage('Ab sofort bei aniverse')]).treffer.length, 0)
+assert.equal(dd(ohne!, neu, [aussage('»X«\nHinweis: Staffel 1 ist wieder verfügbar, Staffel 2 folgt')]).treffer.length, 0, 'ohne „entfernt“ kein Beleg, wie im Bau')
+assert.equal(dd(ohne!, neu, [aussage('»X«\nHinweis: Die Episoden wurden vor einigen Monaten aus dem Crunchyroll-Katalog entfernt und sind nun wieder verfügbar')]).treffer.length, 1, 'zweite Form wie im Bau')
 assert.equal(dd(ohne!, neu, [aussage(nennt.ergebnis!.zitat!, { plattformen: ['netflix'] })]).treffer.length, 0, 'anderer Anbieter')
 assert.equal(dd(ohne!, neu, [aussage(nennt.ergebnis!.zitat!, { quelle: { url: 'https://www.anime2you.de/news/1/x/' } })]).treffer.length, 0, 'andere Meldung')
 assert.equal(dd(ohne!, neu, [aussage(nennt.ergebnis!.zitat!, { zuordnung: { anilistId: 1 } })]).treffer.length, 0, 'anderer Titel')

@@ -88,12 +88,13 @@ assert.deepEqual(slugs([ev('genau', '2026-12-22', { time: '12:00' }), ev('knapp'
     [19, 'primevideo', weg('2026-09-28'), undefined],
     [20, 'aniverse', weg('2026-09-28', { kanal: 'aniverse' }), '2026-08-25'],
     [21, 'aniverse', weg('2026-09-28', { kanal: 'crunchyroll' }), '2026-08-25'],
+    [22, 'primevideo', weg('2026-09-28'), ''],
   ]
   const titles = faelle.map(([id, , extra]) => ({ id, slug: `t${id}`, titleDe: `Name ${id}`, streams: [], watchLinks: [], ...extra }))
   const handbelege = faelle.map(([anilistId, platform, , checkedAt]) => ({ anilistId, platform, dub: true, checkedAt }))
   const r = handbelegOhneWeg({ titles, handbelege } as unknown as Bestand)
-  assert.deepEqual(r.treffer.map((t) => t.schluessel), ['12|aniverse', '13|aniverse', '14|crunchyroll', '17|primevideo', '18|netflix', '19|primevideo', '21|aniverse'])
-  assert.equal(r.geprueft, 12)
+  assert.deepEqual(r.treffer.map((t) => t.schluessel), ['12|aniverse', '13|aniverse', '14|crunchyroll', '17|primevideo', '18|netflix', '19|primevideo', '21|aniverse', '22|primevideo'])
+  assert.equal(r.geprueft, 13)
 }
 
 assert.ok(EINSTUFUNG['DD-53'])

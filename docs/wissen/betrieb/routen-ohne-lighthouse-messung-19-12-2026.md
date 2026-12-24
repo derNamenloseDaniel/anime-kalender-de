@@ -1,5 +1,7 @@
 ## Fünf Routen ohne Lighthouse-Messung der Kette (19.12.2026, N-658)
 
+**Stand 23.12.2026:** Die fünf Routen misst jetzt täglich der Live-Lauf, die PR-Kette nicht ([Reiter im Profil live](lighthouse-reiter-live-23-12-2026.md)). Das Folgende ist der Stand vom 19.12.
+
 Die Kette misst vier Seiten (`SEITEN` in `tools/lighthouse-grenzen.mjs`: Kalender, Datenbank, Titel, Titelseite). `#/saison`, `#/entdecken`, `#/news`, `#/abo` und `#/verpasst` misst niemand, das Budget aus ZIELE.md (Handy, CPU 4×, LCP ≤ 2,5 s, CLS ≤ 0,1) gilt aber für alle.
 
 **Messweise.** Gebauter `dist`, ohne Server mit festem Port (`tools/dist-http.mjs`), `lighthouse@13.6.0` mit Standardprofil mobil wie `tools/lighthouse-messen.mjs`, Auswertung mit `tools/lighthouse-urteil.mjs`, je 3 Läufe (Entdecken 5), Median (Spanne). Der Rechner war langsamer als die Läufer der Kette (benchmarkIndex 1300–2700): TBT ist nur im Verhältnis lesbar, der simulierte LCP hängt an den Bytes.

@@ -75,15 +75,15 @@ const seitRuecknahme = (commits) => {
  */
 export function einzelneLaeufe(commits, dateien) {
   const neu = seitRuecknahme(commits)
+  // Fremde Commits fallen von selbst weg: Eine Datei, die einer von ihnen anfasst, steht nie in `dateien` (`sammlerAuswahl`).
   const laeufe = neu
-    .filter(istSammler)
     .map((c) => ({ sha: c.sha, dateien: c.dateien.filter((d) => dateien.includes(d) && d !== STEMPEL) }))
     .filter((c) => c.dateien.length)
     .reverse()
-  const mengen = laeufe.map((erster, i) => {
+  const mengen = laeufe.map((erster) => {
     const shas = []
     const ziele = new Map()
-    for (const l of laeufe.slice(i)) {
+    for (const l of laeufe) {
       if (l !== erster && !l.dateien.some((d) => ziele.has(d))) continue
       shas.push(l.sha)
       for (const d of l.dateien) if (!ziele.has(d)) ziele.set(d, `${l.sha}^`)

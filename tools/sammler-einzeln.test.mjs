@@ -142,6 +142,37 @@ const prozess = (r, zusatz = {}) => {
   assert.deepEqual([MARKEN, KATALOG].map((d) => lies(s.cwd, d)), ['d', 'neu'])
 }
 
+// 4b. Die Nachricht nennt nur den zurückgenommenen Lauf, auch wenn ein erhaltener dieselbe Datei trägt. Gelingt schon der erste Versuch, reicht kein Rest
+//     des Belegbaus in den Commit; Reste aus früheren Schritten des Jobs verfälschen den Belegbau nicht.
+{
+  const r = repo([[null, 'chore(data): a', { [MARKEN]: 'd', [KATALOG]: 'neu' }], [null, 'chore(data): b', { [MARKEN]: 'p' }]])
+  fs.writeFileSync(path.join(r.cwd, MARKEN), '-')
+  const { baue, commits } = fahre(r, ohneP)
+  assert.deepEqual(baue, [false, true])
+  assert.deepEqual(commits, [{ text: `chore(data): Sammler-Stand zurückgenommen (${r.kurz[1]})`, einzeln: true, spur: '|' }])
+}
+
+// 4c. Was nicht zurückgenommen werden kann (fremd geändert, außerhalb data/), verbindet keine Läufe; ein Lauf, von dem nichts übrig bleibt, wird nicht versucht.
+{
+  const r = repo([
+    [null, 'chore(data): nur Stempel', { [STEMPEL]: '9' }],
+    [null, 'chore(data): a', { [MARKEN]: 'p', [KATALOG]: 'neu', 'listen/a.md': '1' }],
+    [null, 'chore(data): b', { [FUNDE]: 'neu', [KATALOG]: 'neuer', 'listen/a.md': '2' }],
+    ['Daniel', 'fix: Katalog', { [KATALOG]: 'von Hand' }],
+  ])
+  const { erg } = fahre(r, ohneP)
+  assert.deepEqual(erg.einzeln.versuche.map((v) => v.shas), [[r.shas[1]]])
+  assert.deepEqual([erg.dateien, lies(r.cwd, KATALOG), lies(r.cwd, 'listen/a.md'), lies(r.cwd, FUNDE)], [[MARKEN], 'von Hand', '2', 'neu'])
+}
+
+// 4d. Ein einziger Lauf, oder einer, auf dem alle anderen aufbauen, ist schon „alle“: kein zweiter Versuch mit derselben Menge.
+{
+  const allein = fahre(repo([ANISEARCH]), ohneP)
+  assert.deepEqual([allein.baue.length, allein.erg.einzeln.grund], [1, 'kein Lauf lässt sich für sich zurücknehmen'])
+  const kette = fahre(repo([ANISEARCH, [null, 'chore(data): b', { [MARKEN]: 'p2' }]]), ohneP)
+  assert.deepEqual([kette.baue, kette.erg.einzeln.versuche.length], [[false, false, true], 1])
+}
+
 // 5. Fremder Grund (Code): kein Sammler-Lauf hilft, nichts geht verloren, die Meldung nennt die Zahl.
 {
   const r = repo([...VIER, ['Daniel', 'fix: Code', { 'pipeline/code.ts': 'kaputt' }]])
@@ -200,6 +231,11 @@ const prozess = (r, zusatz = {}) => {
   assert.deepEqual(erg.einzeln.versuche.map((v) => v.shas), [[r.shas[3]], [r.shas[4]]])
   assert.deepEqual(erg.laeufe, [r.shas[4], r.shas[3]])
   assert.equal(lies(r.cwd, LESESTAND), LESESTAND_NEU)
+  // Ein einziger Lauf danach ist nicht „alle“: Was vor der Rücknahme schon grün war, bleibt.
+  const s = repo([KATALOGLAUF, ANISEARCH, zurueck, [null, ANISEARCH[1], { [MARKEN]: 'p' }]])
+  const einer = fahre(s, ohneP).erg
+  assert.deepEqual([einer.dateien, lies(s.cwd, KATALOG)], [[MARKEN], 'neu'])
+  assert.match(szn.meldung(einer), /^1 von 1 Sammler-Läufen .* Erhalten bleiben 0$/)
   const ohne = fahre(repo([KATALOGLAUF, ANISEARCH, zurueck]), ohneP).erg
   assert.deepEqual([ohne.einzeln.grund, ohne.laeufe.length], ['kein Lauf lässt sich für sich zurücknehmen', 2])
 }

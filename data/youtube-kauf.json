@@ -1,11 +1,12 @@
 {
   "43": {
     "ohneTreffer": true,
-    "geprueftAm": "2026-11-23"
+    "geprueftAm": "2026-12-24"
   },
   "47": {
-    "ohneTreffer": true,
-    "geprueftAm": "2026-11-23"
+    "video": "Df4yascVL4M",
+    "titel": "Akira",
+    "geprueftAm": "2026-12-24"
   },
   "164": {
     "video": "gL61XAeu3q4",
@@ -29,7 +30,7 @@
         "titel": "Cardcaptor Sakura: The Movie"
       }
     ],
-    "geprueftAm": "2026-11-23"
+    "geprueftAm": "2026-12-24"
   },
   "415": {
     "video": "C8JZOc2AoGU",
@@ -38,7 +39,7 @@
   },
   "416": {
     "ohneTreffer": true,
-    "geprueftAm": "2026-11-23"
+    "geprueftAm": "2026-12-24"
   },
   "431": {
     "video": "mP_3jmdNkpI",
@@ -62,7 +63,7 @@
   },
   "543": {
     "ohneTreffer": true,
-    "geprueftAm": "2026-11-23"
+    "geprueftAm": "2026-12-24"
   },
   "565": {
     "video": "Xo_hwZoRFII",
@@ -96,7 +97,7 @@
         "titel": "Tränen der Erinnerung"
       }
     ],
-    "geprueftAm": "2026-11-23"
+    "geprueftAm": "2026-12-24"
   },
   "1030": {
     "video": "SgK9KWdZL5c",
@@ -110,7 +111,7 @@
         "titel": "Pokémon 2"
       }
     ],
-    "geprueftAm": "2026-11-20"
+    "geprueftAm": "2026-12-24"
   },
   "1118": {
     "aehnlich": [
@@ -119,7 +120,7 @@
         "titel": "Pokémon 3"
       }
     ],
-    "geprueftAm": "2026-11-23"
+    "geprueftAm": "2026-12-24"
   },
   "1119": {
     "aehnlich": [
@@ -128,7 +129,7 @@
         "titel": "Pokémon 4Ever"
       }
     ],
-    "geprueftAm": "2026-11-23"
+    "geprueftAm": "2026-12-24"
   },
   "1120": {
     "video": "IpANszbWVVg",
@@ -142,24 +143,20 @@
         "titel": "Pokémon 6 – Jirachi: Wishmaker (DE)"
       }
     ],
-    "geprueftAm": "2026-11-23"
+    "geprueftAm": "2026-12-24"
   },
   "1122": {
     "aehnlich": [
       {
         "video": "RXEad7VQaYA",
         "titel": "Pokémon 7 – Destiny Deoxys (DE)"
-      },
-      {
-        "video": "7R109egcXes",
-        "titel": "Pokémon - Der Film: Die Macht in uns"
       }
     ],
-    "geprueftAm": "2026-11-23"
+    "geprueftAm": "2026-12-24"
   },
   "1361": {
     "ohneTreffer": true,
-    "geprueftAm": "2026-11-23"
+    "geprueftAm": "2026-12-24"
   },
   "1526": {
     "video": "ZYrWZPVSTKQ",
@@ -178,7 +175,7 @@
   },
   "1943": {
     "ohneTreffer": true,
-    "geprueftAm": "2026-11-23"
+    "geprueftAm": "2026-12-24"
   },
   "2201": {
     "video": "e-XouE6kJxY",
@@ -208,6 +205,11 @@
       }
     ],
     "geprueftAm": "2026-11-24"
+  },
+  "5998": {
+    "video": "YP4bRqf3mDo",
+    "titel": "Haruka und der Zauberspiegel",
+    "geprueftAm": "2026-12-24"
   },
   "6372": {
     "aehnlich": [
@@ -437,6 +439,11 @@
     "video": "QTZvD-pEYo8",
     "titel": "Dragon Nest: Die Chroniken von Altera",
     "geprueftAm": "2026-09-23"
+  },
+  "102658": {
+    "video": "KWHCWeMgxm4",
+    "titel": "Throne of Elves - Die Chroniken von Altera",
+    "geprueftAm": "2026-12-24"
   },
   "103047": {
     "video": "xFCzu-SH9eg",

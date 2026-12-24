@@ -5,13 +5,14 @@
  */
 import type { Title } from '../shared/types.ts'
 import { readJson } from './lib/util.ts'
-import { zurueckgestellt } from './lib/quarantaene.ts'
+import { meldeTitel, zurueckgestellt } from './lib/quarantaene.ts'
 import { ladeErstausgabeVonHand } from './lib/erstausgabe-von-hand.ts'
 import { bewerteDeutscheFolgenzahl } from './lib/deutsche-folgenzahl-bestand.ts'
 import { bestandWarnzeile } from './lib/bestand-warnzeile.ts'
 
 const titel = new Map(readJson<Title[]>('public/data/titles.json', []).map((t) => [t.id, t]))
-const { fehler, hinweise } = bewerteDeutscheFolgenzahl(ladeErstausgabeVonHand(), titel, zurueckgestellt().ids)
+const { fehler, hinweise, ohneZahl } = bewerteDeutscheFolgenzahl(ladeErstausgabeVonHand(), titel, zurueckgestellt().ids)
+meldeTitel(ohneZahl, 'deutsche-folgenzahl', 'Folgenzahl des Werks fehlt, die Teilsynchro-Angabe verschwindet')
 
 if (hinweise.length) console.log(bestandWarnzeile('Deutsche Folgenzahl', 'überholt (Synchro vollständig, deFolgen in data/erstausgabe-von-hand.yaml bei Gelegenheit löschen)', hinweise))
 if (fehler.length) {

@@ -4,7 +4,8 @@
  * Optional: Pfad der Titel- und der Staffeldatei als Argumente (Ablauftest `check-netflix-umleitung-ablauf.ts`).
  */
 import { readFileSync } from 'node:fs'
-import { findeDoppelteNetflixKennungen, type StaffelListen, type TitelMitWegen } from './lib/netflix-doppelte-kennung.ts'
+import { findeDoppelteNetflixKennungen, titelMitUmleitung, type StaffelListen, type TitelMitWegen } from './lib/netflix-doppelte-kennung.ts'
+import { meldeTitel } from './lib/quarantaene.ts'
 
 const lies = <T>(pfad: string | URL): T => JSON.parse(readFileSync(pfad, 'utf8')) as T
 const titelPfad = process.argv[2] ?? new URL('../public/data/titles.json', import.meta.url)
@@ -13,6 +14,7 @@ const titles = lies<TitelMitWegen[]>(titelPfad)
 const listen = lies<StaffelListen>(listenPfad)
 const funde = findeDoppelteNetflixKennungen(titles, listen)
 if (funde.length) {
+  meldeTitel(titelMitUmleitung(titles), 'netflix-umleitung', 'Weg führt eine umgeleitete Netflix-Kennung')
   console.error(`FEHL check-netflix-umleitung-bestand: ${funde.join('; ')}`)
   console.log(`VERSTÖSSE: ${funde.length}`)
   process.exit(1)

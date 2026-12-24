@@ -71,18 +71,26 @@ export function jaOhneAnbieterWeg(titel: WegTitel[], belege: JaBeleg[], ausnahme
   return zeilen
 }
 
+/** Titelkennung je Verstoß (Anime ohne Weg, Cartoon ohne Weg des Anbieters), in der Reihenfolge der Meldungen; ein Cartoon mit zwei Anbietern steht zweimal. */
+export function verstossTitel(titel: WegTitel[], cartoons: WegTitel[], belege: JaBeleg[], ausnahmen: ReadonlyMap<number, string> = new Map()): number[] {
+  return [...jaOhneWeg(titel, belege, ausnahmen), ...jaOhneAnbieterWeg(cartoons, belege, ausnahmen)].map((z) => Number(z.split(' ')[0]))
+}
+
 /** Ausnahmen, die zu keinem Verstoß mehr gehören: sie stünden sonst als stille Freifahrt in der Liste. */
 export function ueberholteAusnahmen(titel: WegTitel[], cartoons: WegTitel[], belege: JaBeleg[], ausnahmen: ReadonlyMap<number, string>): number[] {
-  const offen = new Set([...jaOhneWeg(titel, belege), ...jaOhneAnbieterWeg(cartoons, belege)].map((z) => Number(z.split(' ')[0])))
+  const offen = new Set(verstossTitel(titel, cartoons, belege))
   return [...ausnahmen.keys()].filter((id) => !offen.has(id))
 }
 
-/** Alle Meldungen des Bestandslaufs: Titel mit Ja ohne Weg, Cartoons mit Ja ohne Weg des Anbieters und überholte Ausnahmen. Leer heißt grün. */
+/**
+ * Alle Meldungen des Bestandslaufs: Titel mit Ja ohne Weg, Cartoons mit Ja ohne Weg des Anbieters und überholte Ausnahmen. Leer heißt grün.
+ * Das ✖ steht je Fall, nicht an der Überschrift: `tools/sammel-zurueckhalten.mjs` hält Titel nur zurück, wenn jedes ✖ eine Marke hat.
+ */
 export function bestandsFehler(titel: WegTitel[], cartoons: WegTitel[], belege: JaBeleg[], ausnahmen: ReadonlyMap<number, string>): string[] {
   const offen = [...jaOhneWeg(titel, belege, ausnahmen), ...jaOhneAnbieterWeg(cartoons, belege, ausnahmen)]
   const alt = ueberholteAusnahmen(titel, cartoons, belege, ausnahmen)
   return [
-    ...(offen.length ? [`✖ ${offen.length} Fälle: gemessenes Ja ohne Weg (Cartoons: ohne deutschen Weg des Anbieters):`, ...offen.map((z) => `    ${z}`)] : []),
+    ...(offen.length ? [`${offen.length} Fälle: gemessenes Ja ohne Weg (Cartoons: ohne deutschen Weg des Anbieters):`, ...offen.map((z) => `  ✖ ${z}`)] : []),
     ...(alt.length ? [`✖ Ausnahmen ohne Verstoß (streichen): ${alt.join(', ')}`] : []),
   ]
 }

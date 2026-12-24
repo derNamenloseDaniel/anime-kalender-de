@@ -5,6 +5,7 @@
  */
 import { existsSync, readFileSync } from 'node:fs'
 import { landFehler } from './lib/pruefung.ts'
+import { meldeVerletzte } from './lib/quarantaene.ts'
 import type { Title } from '../shared/types.ts'
 
 let fehler = 0
@@ -20,7 +21,7 @@ const datei = 'public/data/titles.json'
 if (existsSync(datei)) {
   const titel = JSON.parse(readFileSync(datei, 'utf8')) as Title[]
   const mitLand = titel.filter((t) => t.land !== undefined)
-  pruefe('Land (Bestand): kein JP, kein ungültiges Kürzel, keine synthetische Kennung', landFehler(new Map(mitLand.map((t) => [t.id, t]))).length === 0)
+  pruefe('Land (Bestand): kein JP, kein ungültiges Kürzel, keine synthetische Kennung', !meldeVerletzte(mitLand, 'herkunftsland', 'Herkunftsland ungültig oder ohne Quelle', (t) => landFehler(new Map([[t.id, t]])).length > 0).length)
   if (mitLand.length > 0) {
     const zahl = (c: string) => mitLand.filter((t) => t.land === c).length
     pruefe('Land (Bestand): Korea und China erreichen die gemessene Untergrenze', zahl('KR') >= 25 && zahl('CN') >= 20, `KR ${zahl('KR')}, CN ${zahl('CN')}`)

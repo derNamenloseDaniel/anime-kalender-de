@@ -9,6 +9,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { commitsMitBlob, DATEIEN, GitNetzFehler, verlaufAusGit } from './tmdb-bilddatum.mjs'
 import { EXIT_NETZ, pruefeBestand } from './tmdb-bilddatum-bestand.mjs'
+import { liesMarken } from './quarantaene.mjs'
 
 const A = 'a'.repeat(40)
 const B = 'b'.repeat(40)
@@ -121,6 +122,8 @@ try {
   const rot = pruefeBestand(wurzel, { git: kulisse(lesen).git, holen: () => {} })
   assert.equal(rot.code, 1, 'Datum 09.10. nach Commit 07.10.: Verstoß')
   assert.equal(rot.verstoesse, DATEIEN.length)
+  assert.deepEqual(liesMarken(rot.aus.join('\n')).map((m) => [m.titleId, m.pruefung]), DATEIEN.map(() => [1, 'tmdb-bilddatum']), 'je Verstoß eine Titelmarke')
+  assert.deepEqual(liesMarken(gruen.aus.join('\n')), [], 'ohne Verstoß keine Marke')
 
   const netz = pruefeBestand(wurzel, { git: kulisse(() => { throw fehlerMit(PROMISOR, 128) }).git, holen: () => {} })
   assert.equal(netz.code, EXIT_NETZ)

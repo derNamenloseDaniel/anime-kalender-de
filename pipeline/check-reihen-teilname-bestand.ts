@@ -8,6 +8,7 @@ import type { FranchiseMember, Title } from '../shared/types.ts'
 import { reihenNameVon, teilNameVon } from '../web/src/components/detail/reihen-namen.ts'
 import { istNichtssagend } from '../web/src/components/detail/reihen-regeln.ts'
 import type { Dataset } from '../web/src/lib/data.ts'
+import { meldeTitel } from './lib/quarantaene.ts'
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
@@ -23,7 +24,7 @@ console.log('\nAusgelieferter Datensatz:')
   const reihen = lies<Record<string, FranchiseMember[]>>('public/data/franchises.json')
   const titel = [...lies<Title[]>('public/data/titles.json'), ...lies<Title[]>('public/data/ohne-synchro.json')]
   const data = { titleById: new Map(titel.map((t) => [t.id, t])) } as unknown as Dataset
-  const offen: string[] = []
+  const offen: { id: number; text: string }[] = []
   let teile = 0
   for (const reihe of Object.values(reihen)) {
     const erster = data.titleById.get(reihe[0]!.id)
@@ -34,10 +35,11 @@ console.log('\nAusgelieferter Datensatz:')
       if (!t) continue
       teile++
       const kopf = teilNameVon(t, reihenName, reihe)
-      if (istNichtssagend(kopf)) offen.push(`${reihenName} | ${m.name} → „${kopf}"`)
+      if (istNichtssagend(kopf)) offen.push({ id: m.id, text: `${reihenName} | ${m.name} → „${kopf}"` })
     }
   }
-  pruefe(`Kein Reihenteil heißt im Kopf nur „0", „2" oder „!" (${teile} Teile geprüft)`, offen.length === 0, offen.slice(0, 5))
+  meldeTitel(offen.map((o) => o.id), 'reihen-teilname', 'Teil einer Reihe trägt im Panel einen nichtssagenden Namen')
+  pruefe(`Kein Reihenteil heißt im Kopf nur „0", „2" oder „!" (${teile} Teile geprüft)`, offen.length === 0, offen.slice(0, 5).map((o) => o.text))
 }
 
 if (verletzt) {

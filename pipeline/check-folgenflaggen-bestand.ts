@@ -4,25 +4,24 @@
  * `check:bestand` (läuft im Bestandsbau), nicht `check:logic`.
  */
 import { existsSync, readFileSync } from 'node:fs'
-import { resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import type { Release, Title } from '../shared/types.ts'
-import { ROOT } from './lib/util.ts'
 import { pruefeSerienbeleg } from './lib/serienbeleg-ohne-folgenflagge.ts'
 import { deutscheBereicheDerWege, folgeIstDeutsch, titelMitTerminBereichen } from '../web/src/components/detail/stream-bereiche.ts'
 
-const DATEN = resolve(ROOT, 'public/data')
+const DATEN = new URL('../public/data/', import.meta.url)
 let fehler = 0
 let listen = 0
 let folgen = 0
 
-const titel = JSON.parse(readFileSync(resolve(DATEN, 'titles.json'), 'utf8')) as Title[]
-const roh = JSON.parse(readFileSync(resolve(DATEN, 'releases.json'), 'utf8'))
+const titel = JSON.parse(readFileSync(new URL('titles.json', DATEN), 'utf8')) as Title[]
+const roh = JSON.parse(readFileSync(new URL('releases.json', DATEN), 'utf8'))
 const releases: Release[] = roh.releases ?? roh
 const jeTitel = new Map<number, Release[]>()
 for (const r of releases) jeTitel.set(r.titleId, [...(jeTitel.get(r.titleId) ?? []), r])
 
 for (const t of titel) {
-  const datei = resolve(DATEN, `folgen/${t.id}.json`)
+  const datei = new URL(`folgen/${t.id}.json`, DATEN)
   if (!existsSync(datei)) continue
   listen++
   const liste = JSON.parse(readFileSync(datei, 'utf8')) as { f: [number, string][]; de: [number, number][] }
@@ -43,7 +42,7 @@ if (folgen < 1000) {
 }
 
 /* Serienbeleg ohne Folgenflagge: nur Zählung, nie Rot (`lib/serienbeleg-ohne-folgenflagge.ts`). */
-fehler += pruefeSerienbeleg(ROOT)
+fehler += pruefeSerienbeleg(fileURLToPath(new URL('../', import.meta.url)))
 
 console.log(`check-folgenflaggen-bestand: ${fehler ? `${fehler} Fehler` : 'ok'} (${listen} Folgenlisten, ${folgen} Folgen aus den Bereichen der Wege)`)
 console.log(`VERSTÖSSE: ${fehler}`)

@@ -5,12 +5,13 @@
 import { readJson } from './lib/util.ts'
 import { hatAufnahmeBeleg } from './lib/cartoon-aufnahme.ts'
 import type { CartoonEintrag } from './lib/cartoons.ts'
+import { meldeVerletzte } from './lib/quarantaene.ts'
 import type { Title } from '../shared/types.ts'
 
 const roh = readJson<Record<string, CartoonEintrag>>('data/cartoons.json', {})
-const ohne = readJson<Title[]>('public/data/cartoons.json', []).filter((t) => {
+const ohne = meldeVerletzte(readJson<Title[]>('public/data/cartoons.json', []), 'cartoon-aufnahme', 'ohne Anbieter, Sender und Studio', (t) => {
   const quelle = roh[String(t.id)]
-  return quelle && !hatAufnahmeBeleg(quelle)
+  return Boolean(quelle && !hatAufnahmeBeleg(quelle))
 })
 if (ohne.length) {
   console.error(`✖ ${ohne.length} Cartoon(s) ohne Anbieter, Sender und Studio in cartoons.json: ${ohne.map((t) => t.titleEn).join(', ')}`)

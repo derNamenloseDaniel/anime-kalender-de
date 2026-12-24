@@ -10,7 +10,8 @@ import { resolve } from 'node:path'
 import yaml from 'js-yaml'
 import { loadCurated } from './lib/curated.ts'
 import { belegeUeberFolgenzahl } from './lib/dub-confirmed.ts'
-import { malDubletten } from './lib/mal-dubletten.ts'
+import { malDublettenFunde } from './lib/mal-dubletten.ts'
+import { meldeTitel } from './lib/quarantaene.ts'
 import type { Title } from '../shared/types.ts'
 import { todayIso } from '../shared/time.ts'
 import { ladeTitelDe } from './lib/titel-de.ts'
@@ -28,6 +29,12 @@ function pruefe(name: string, bedingung: boolean, gefunden?: unknown): void {
   }
   fehler++
   console.error(`  ✖ ${name}${gefunden === undefined ? '' : ` — gefunden: ${JSON.stringify(gefunden)}`}`)
+}
+
+/** Zusicherung „keiner dieser Titel“, je betroffenem Titel mit Marke. */
+function keiner(name: string, ids: number[], gefunden?: unknown): void {
+  meldeTitel(ids, 'logic-bestand', `verletzt: ${name}`)
+  pruefe(name, ids.length === 0, gefunden)
 }
 
 console.log('\nTMDB-Kennungen von Hand (gegen den Bestand)')
@@ -70,9 +77,9 @@ console.log('\nWerktitel gegen Teiltitel')
     const m = /[–—-]\s*(staffel|season|vol\.?|teil|part)\s*(\d+)\s*$/i.exec(t.titleDe ?? '')
     return m && !nummerImEintrag(t, m[2]!) && !t.staffelTitel /* die Staffelnummer ist hier der Name aus der Yaml (Staffel-Titel) */
   })
-  pruefe(
+  keiner(
     'kein Titel traegt die Nummer eines seiner Teile im Namen',
-    mitTeilnummer.length === 0,
+    mitTeilnummer.map((t) => t.id),
     mitTeilnummer.map((t) => t.titleDe).slice(0, 5),
   )
 
@@ -100,9 +107,10 @@ console.log('\nWerktitel gegen Teiltitel')
   )
   pruefe('Kunstfall: verlorene Nummer und verkürzte Spanne fallen auf, erhaltene nicht', kunst.geprueft === 3 && kunst.verloren.join() === 'kunst-b,kunst-c', kunst)
 
-  const bestand = staffelVerloren(loadCurated(), lies('public/data/releases.json') as KurzRelease[])
+  const gebaut = lies('public/data/releases.json') as (KurzRelease & { titleId: number })[]
+  const bestand = staffelVerloren(loadCurated(), gebaut)
   if (!bestand.geprueft) console.log('  ⚠ WARNUNG Staffelnummern: kein kuratierter Eintrag mit „Staffel“ hat einen Termin im Bestand, nur der Kunstfall hat geprüft')
-  pruefe(`jeder Termin behält die Staffelnummer seines Eintrags (${bestand.geprueft} geprüft)`, bestand.verloren.length === 0, bestand.verloren.slice(0, 5))
+  keiner(`jeder Termin behält die Staffelnummer seines Eintrags (${bestand.geprueft} geprüft)`, gebaut.filter((r) => bestand.verloren.includes(r.slug)).map((r) => r.titleId), bestand.verloren.slice(0, 5))
 }
 /*
   **Eine Ausgabe ohne Deutsch steht nur neben einer mit Deutsch — und nie selbst als Verweis.**
@@ -124,9 +132,9 @@ console.log('\nWerktitel gegen Teiltitel')
         !(t.streams ?? []).some((s) => s.platform === a.platform && s.dub === true),
     ),
   )
-  pruefe(
+  keiner(
     'eine Ausgabe ohne Deutsch steht nur neben einer mit Deutsch und nie selbst als Verweis',
-    falsch.length === 0,
+    falsch.map((t) => t.id),
     falsch.map((t) => t.id),
   )
 }
@@ -143,7 +151,7 @@ console.log('\nWerktitel gegen Teiltitel')
     const vorhanden = nachId.get(e.id)?.titleDe
     return vorhanden !== undefined && vorhanden !== e.titleDe
   })
-  pruefe('kein Handtitel wurde im Datensatz durch eine Datenbank ersetzt', ueberschrieben.length === 0, ueberschrieben.map((e) => `${e.id}: ${nachId.get(e.id)?.titleDe} statt ${e.titleDe}`))
+  keiner('kein Handtitel wurde im Datensatz durch eine Datenbank ersetzt', ueberschrieben.map((e) => e.id), ueberschrieben.map((e) => `${e.id}: ${nachId.get(e.id)?.titleDe} statt ${e.titleDe}`))
 }
 
 {
@@ -164,7 +172,7 @@ console.log('\nWerktitel gegen Teiltitel')
   const hinter = new Map(lies('public/data/ohne-synchro.json').map((t) => [t.id, t]))
   const mitRelease = new Set((JSON.parse(readFileSync('public/data/releases.json', 'utf8')) as { titleId: number }[]).map((r) => r.titleId))
   const fehler = [...ohneSynchroVonHand()].filter((id) => !mitRelease.has(id) && (haupt.has(id) || hinter.get(id)?.ohneSynchro !== true))
-  pruefe('Ohne Synchro von Hand: jedes Handurteil „nein" steht nicht im Hauptbestand und trägt hinter dem Toggle ohneSynchro:true (außer mit belegtem deutschem Release)', fehler.length === 0, fehler.map((id) => `${id} ${haupt.has(id) ? 'im Hauptbestand' : hinter.has(id) ? 'ohne ohneSynchro-Marke' : 'fehlt hinter dem Toggle'}`).join('; '))
+  keiner('Ohne Synchro von Hand: jedes Handurteil „nein" steht nicht im Hauptbestand und trägt hinter dem Toggle ohneSynchro:true (außer mit belegtem deutschem Release)', fehler, fehler.map((id) => `${id} ${haupt.has(id) ? 'im Hauptbestand' : hinter.has(id) ? 'ohne ohneSynchro-Marke' : 'fehlt hinter dem Toggle'}`).join('; '))
 }
 {
   /* Gegenprobe am echten Bestand: Jede Folgendatei steht nach der Übersetzung auch im Verzeichnis, und umgekehrt. */
@@ -182,8 +190,8 @@ console.log('\nWerktitel gegen Teiltitel')
   /* Geprüft wird der Hauptbestand (aniSearch- und AniList-Titel) gegen alle AniList-Titel; die aniSearch-Katalogtitel hinter dem Toggle zählt der Befund nicht. */
   const alle = [...lies('public/data/titles.json'), ...lies('public/data/ohne-synchro.json').filter((t) => t.id < 10_000_000)]
   const eintraege = JSON.parse(readFileSync('data/anisearch-eintraege.json', 'utf8')) as Record<string, { mal?: number }>
-  const meldungen = malDubletten(alle, eintraege, todayIso())
-  pruefe('MAL-Dublette: im ausgelieferten Datensatz trägt kein aniSearch-Titel die MAL eines AniList-Titels ohne dokumentierte Ausnahme', meldungen.length === 0, meldungen)
+  const funde = malDublettenFunde(alle, eintraege, todayIso())
+  keiner('MAL-Dublette: im ausgelieferten Datensatz trägt kein aniSearch-Titel die MAL eines AniList-Titels ohne dokumentierte Ausnahme', funde.map((f) => f.titleId), funde.map((f) => f.text))
 }
 
 console.log('\nHandbelege gegen den Bestand')
@@ -281,10 +289,10 @@ console.log('\nRelease-Titel (gegen den Bestand)')
     Der Kern (`titles-core.json`) hat nicht jeden Release-Titel: „Im Angebot seit"-Releases kommen erst nach `schreibeKern`
     dazu (108 Titel am 13.10.2026). Vollständig ist `titles.json`; nur Cartoons stehen allein im Kern.
   */
-  const lade = (datei: string) => JSON.parse(readFileSync(`public/data/${datei}`, 'utf8')) as { id?: number; titleId?: number }[]
+  const lade = (datei: string) => JSON.parse(readFileSync(`public/data/${datei}`, 'utf8')) as { id: number; titleId: number }[]
   const bekannt = new Set([...lade('titles.json'), ...lade('titles-core.json')].map((t) => t.id))
   const ohneTitel = lade('releases.json').filter((r) => !bekannt.has(r.titleId))
-  pruefe('jeder Release hat seinen Titel in titles.json (Cartoons im Kern)', ohneTitel.length === 0, ohneTitel.slice(0, 10).map((r) => r.titleId))
+  keiner('jeder Release hat seinen Titel in titles.json (Cartoons im Kern)', ohneTitel.map((r) => r.titleId), ohneTitel.slice(0, 10).map((r) => r.titleId))
 }
 
 console.log(fehler ? `\n${fehler} Zusicherung(en) verletzt.` : '\nAlle Zusicherungen halten.')

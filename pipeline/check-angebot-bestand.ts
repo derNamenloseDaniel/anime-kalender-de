@@ -12,6 +12,7 @@ import { releasesOhneQuelle } from './lib/release-ohne-quelle.ts'
 import { erstausgabeBeimAnbieterBis } from '../shared/verlag-anbieter.ts'
 import { istNurUntertitel } from '../shared/nur-deutsch.ts'
 import { ROOT } from './lib/util.ts'
+import { meldeTitel } from './lib/quarantaene.ts'
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
@@ -19,6 +20,12 @@ function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
   verletzt++
   console.error(`  ✖ ${name}${gefunden === undefined ? '' : ` — gefunden: ${JSON.stringify(gefunden)}`}`)
 }
+/** Zusicherung „keiner dieser Funde“: je betroffenem Titel eine Marke, die ersten fünf Funde im Fehler. */
+function keine<T extends { titleId: number }>(name: string, funde: T[], zeige: (f: T) => string, genug = true): void {
+  meldeTitel(funde.map((f) => f.titleId), 'angebot', `verletzt: ${name}`)
+  pruefe(name, genug && !funde.length, funde.slice(0, 5).map(zeige))
+}
+const slug = (r: Release): string => r.slug
 const lies = <T>(datei: string): T => JSON.parse(readFileSync(resolve(ROOT, 'public/data', datei), 'utf8')) as T
 
 console.log('\n„Im Angebot seit“ im Bestand:')
@@ -28,20 +35,20 @@ console.log('\n„Im Angebot seit“ im Bestand:')
   const releases = katalog.filter((r) => !istNurUntertitel(r))
   const termine = new Map(lies<ReleaseEvent[]>('events.json').map((e) => [e.releaseSlug, e]))
   const kern = new Set(lies<Title[]>('titles-core.json').map((t) => t.id))
-  const ohneTermin = releases.filter((r) => !termine.has(r.slug)).map((r) => r.slug)
-  pruefe(`alle ${releases.length} Katalog-Releases haben einen Termin`, releases.length > 0 && !ohneTermin.length, ohneTermin.slice(0, 5))
-  const omuMitTermin = katalog.filter((r) => istNurUntertitel(r) && termine.has(r.slug)).map((r) => r.slug)
-  pruefe('kein Katalog-Release nur mit Untertiteln hat einen Termin', !omuMitTermin.length, omuMitTermin.slice(0, 5))
-  const ohneMarke = releases.filter((r) => termine.has(r.slug) && !termine.get(r.slug)!.imAngebot && !termine.get(r.slug)!.erstausgabe).map((r) => r.slug)
-  pruefe('jeder dieser Termine trägt „imAngebot“ oder „erstausgabe“', !ohneMarke.length, ohneMarke.slice(0, 5))
-  const beides = [...termine.values()].filter((e) => e.imAngebot && e.erstausgabe).map((e) => e.id)
-  pruefe('kein Termin trägt beide Marken', !beides.length, beides.slice(0, 5))
+  const ohneTermin = releases.filter((r) => !termine.has(r.slug))
+  keine(`alle ${releases.length} Katalog-Releases haben einen Termin`, ohneTermin, slug, releases.length > 0)
+  const omuMitTermin = katalog.filter((r) => istNurUntertitel(r) && termine.has(r.slug))
+  keine('kein Katalog-Release nur mit Untertiteln hat einen Termin', omuMitTermin, slug)
+  const ohneMarke = releases.filter((r) => termine.has(r.slug) && !termine.get(r.slug)!.imAngebot && !termine.get(r.slug)!.erstausgabe)
+  keine('jeder dieser Termine trägt „imAngebot“ oder „erstausgabe“', ohneMarke, slug)
+  const beides = [...termine.values()].filter((e) => e.imAngebot && e.erstausgabe)
+  keine('kein Termin trägt beide Marken', beides, (e) => e.id)
   const titel = new Map(lies<Title[]>('titles.json').map((t) => [t.id, t]))
-  const falsch = [...termine.values()].filter((e) => e.erstausgabe && titel.get(e.titleId)?.deErstausgabe?.von !== e.date).map((e) => e.id)
-  pruefe('jede Erstveröffentlichung liegt auf dem aniSearch-Erstausgabetag des Titels', !falsch.length, falsch.slice(0, 5))
+  const falsch = [...termine.values()].filter((e) => e.erstausgabe && titel.get(e.titleId)?.deErstausgabe?.von !== e.date)
+  keine('jede Erstveröffentlichung liegt auf dem aniSearch-Erstausgabetag des Titels', falsch, (e) => e.id)
   /* Eine MOTN-Neulistung beim Erstausgabe-Anbieter ist kein „Neu bei …“ (Exception: Netflix seit 13.10.2022, Feed „new“ am 25.11.2026). */
-  const neulistung = releases.filter((r) => r.slug.startsWith('motn-') && r.schedule.firstEpisodeDate !== titel.get(r.titleId)?.deErstausgabe?.von && erstausgabeBeimAnbieterBis(titel.get(r.titleId)?.deErstausgabe, r.platform, r.schedule.firstEpisodeDate)).map((r) => r.slug)
-  pruefe('kein „Neu bei …“ aus MOTN beim Anbieter, der den Titel laut aniSearch schon vorher führte', !neulistung.length, neulistung.slice(0, 5))
+  const neulistung = releases.filter((r) => r.slug.startsWith('motn-') && r.schedule.firstEpisodeDate !== titel.get(r.titleId)?.deErstausgabe?.von && erstausgabeBeimAnbieterBis(titel.get(r.titleId)?.deErstausgabe, r.platform, r.schedule.firstEpisodeDate))
+  keine('kein „Neu bei …“ aus MOTN beim Anbieter, der den Titel laut aniSearch schon vorher führte', neulistung, slug)
   /* Alle Releases des Titels, auch Disc und Fernsehen: ein früherer Termin heißt, die Synchro war nicht „zuerst“ hier (Bleach, Snowball Earth). */
   const alle = lies<Release[]>('releases.json').filter((r) => !r.widerlegt && r.schedule?.firstEpisodeDate)
   const fruehesterTag = new Map<number, string>()
@@ -49,20 +56,22 @@ console.log('\n„Im Angebot seit“ im Bestand:')
     const tag = r.schedule.firstEpisodeDate
     if (tag < (fruehesterTag.get(r.titleId) ?? '9999')) fruehesterTag.set(r.titleId, tag)
   }
-  const nichtErst = [...termine.values()].filter((e) => e.erstausgabe && (fruehesterTag.get(e.titleId) ?? e.date) < e.date).map((e) => e.id)
-  pruefe('keine Erstveröffentlichung, wenn der Titel einen früheren Termin hat (Disc eingeschlossen)', !nichtErst.length, nichtErst.slice(0, 5))
-  const ohneKern = releases.filter((r) => termine.has(r.slug) && !kern.has(r.titleId)).map((r) => `${r.slug}:${r.titleId}`)
-  pruefe('jeder Titel mit solchem Termin steht im Kern (Cover und Name für die Karte)', !ohneKern.length, ohneKern.slice(0, 5))
+  const nichtErst = [...termine.values()].filter((e) => e.erstausgabe && (fruehesterTag.get(e.titleId) ?? e.date) < e.date)
+  keine('keine Erstveröffentlichung, wenn der Titel einen früheren Termin hat (Disc eingeschlossen)', nichtErst, (e) => e.id)
+  const ohneKern = releases.filter((r) => termine.has(r.slug) && !kern.has(r.titleId))
+  keine('jeder Titel mit solchem Termin steht im Kern (Cover und Name für die Karte)', ohneKern, (r) => `${r.slug}:${r.titleId}`)
   const jeTag = new Map<string, number>()
   for (const r of releases.filter((x) => x.slug.startsWith('motn-'))) jeTag.set(`${r.platform} ${r.schedule.firstEpisodeDate}`, (jeTag.get(`${r.platform} ${r.schedule.firstEpisodeDate}`) ?? 0) + 1)
   const wellen = [...jeTag].filter(([, n]) => n >= STICHTAG_AB)
   pruefe('kein Erfassungsstichtag als Termin (Anbieter, Tag, Zahl)', !wellen.length, wellen)
   /* Kein Termin ohne Quelle, am fertigen Bestand: `pruefeErgebnis` läuft in Phase 10 und sieht die später angehängten Releases (Phase 13) nie (05.11.2026: 15 ohne `sources`). */
-  const ohneQuelle = releasesOhneQuelle(lies<Release[]>('releases.json'))
+  const bestand = lies<Release[]>('releases.json')
+  const slugsOhneQuelle = new Set(releasesOhneQuelle(bestand))
+  const ohneQuelle = bestand.filter((r) => slugsOhneQuelle.has(r.slug))
   console.log(`  Releases ohne Quelle: ${ohneQuelle.length}`)
-  pruefe('jedes Release trägt mindestens eine Quelle (sources)', !ohneQuelle.length, ohneQuelle.slice(0, 5))
-  const frueh = releases.filter((r) => /^(motn|anisearch)-/.test(r.slug) && r.schedule.firstEpisodeDate < '2026-01-01').map((r) => r.slug)
-  pruefe('die späten Angebots-Releases beginnen alle ab 2026 (Daniels Grenze vom 27.08.2026)', !frueh.length, frueh.slice(0, 5))
+  keine('jedes Release trägt mindestens eine Quelle (sources)', ohneQuelle, slug)
+  const frueh = releases.filter((r) => /^(motn|anisearch)-/.test(r.slug) && r.schedule.firstEpisodeDate < '2026-01-01')
+  keine('die späten Angebots-Releases beginnen alle ab 2026 (Daniels Grenze vom 27.08.2026)', frueh, slug)
 }
 
 if (verletzt) {

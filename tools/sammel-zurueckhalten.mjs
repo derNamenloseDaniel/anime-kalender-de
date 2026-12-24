@@ -26,18 +26,21 @@ import { setzeZurueck } from './sammel-eintraege.mjs'
 
 export const ORDNER = 'data/sammel-zurueckgehalten'
 export const ALARM_AB = 2
-const BAU_PRUEFUNG = 'bau-widerspruch'
+/** Was vor dem Vergleich mit der Basis rot endet (`npm run data:bauprobe-basis`): der Bau selbst und die eine Bestandsprüfung dahinter. */
+const VOR_DEM_VERGLEICH = new Set(['bau-widerspruch', 'ja-hat-weg'])
 
 /** Dateiname je Fund: parallele Jobs schreiben verschiedene Dateien und kommen einander nicht in die Quere. */
 export const zustandsPfad = (schluessel) => `${ORDNER}/${schluessel.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}.json`
 
 /**
  * Die Titel hinter dem Ergebnis eines Probebaus. Grün: die, die der Bestandsbau nach dem Merge ganz aus dem Datensatz nähme (`WAHL`).
- * Rot: nur ein Bau, der an Widersprüchen abbrach, und nur, wenn jede ✖-Zeile eine Marke hat.
+ * Rot nach dem Vergleich mit der Basis: die, die er als Ursache nennt (`WAHL`, auch Cartoons). Rot davor: nur, wenn jede ✖-Zeile eine Marke hat.
+ * Ob es ohne ihren neuen Stand grün ist, entscheidet danach immer der erneute Probebau.
  */
 export function titelAusProtokoll(text, gruen) {
-  if (gruen) return { titel: liesMarken(text, WAHL) }
-  const titel = liesMarken(text).filter((m) => m.pruefung === BAU_PRUEFUNG)
+  const wahl = liesMarken(text, WAHL)
+  if (gruen || wahl.length) return { titel: wahl }
+  const titel = liesMarken(text).filter((m) => VOR_DEM_VERGLEICH.has(m.pruefung))
   const fehler = text.split('\n').filter((z) => /^\s*✖/.test(z)).length
   if (!titel.length) return { sperre: 'kein Befund nennt einen eindeutigen Titel' }
   if (titel.length !== fehler) return { sperre: `${fehler - titel.length} von ${fehler} Befunden nennen keinen eindeutigen Titel` }
@@ -97,7 +100,7 @@ function befehlTitel([protokoll, ergebnis, ordner]) {
 }
 
 function befehlAnwenden([ordner, basis, fund, schluessel]) {
-  const urteil = entscheide(liesJson(join(ordner, 'liste.json'), []), liesJson(join(ordner, 'titel.json'), []))
+  const urteil = entscheide(liesJson(join(ordner, 'liste.json'), []), liesJson(join(ordner, 'titel.json'), []), { cartoons: true })
   if (urteil.sperre) return urteil.sperre
   const geaendert = git('-c', 'core.quotepath=off', 'diff', '--name-only', '--no-renames', basis, fund).split('\n').filter(Boolean)
   const e = setzeZurueck({ titel: urteil.liste, geaendert, lies: (d) => ({ alt: inhalt(basis, d), neu: inhalt(fund, d) }) })

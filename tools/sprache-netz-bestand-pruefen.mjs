@@ -11,6 +11,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import yaml from 'js-yaml'
 import { wartet } from './offen-erschienen.mjs'
 import { kennungAusAdresse, netzKlasse, netzZaehlung, offeneWege, pruefliste, vereinige } from '../pipeline/lib/sprache-netz.ts'
+import { meldeTitel } from '../pipeline/lib/quarantaene.ts'
 
 const WURZEL = process.cwd()
 const lies = (datei, rueckfall) => (existsSync(`${WURZEL}/${datei}`) ? JSON.parse(readFileSync(`${WURZEL}/${datei}`, 'utf8')) : rueckfall)
@@ -66,6 +67,7 @@ if (existsSync(`${WURZEL}/public/data/titles.json`) && existsSync(`${WURZEL}/pub
   for (const [k, n] of [...zaehler].sort()) console.log(`  ${n}\t${k}`)
   if (process.argv.includes('--bericht')) for (const { t, s } of luecken) console.log(`LÜCKE ${t.id} ${t.titleDe ?? t.titleEn} ${s.platform} ${s.url}`)
   if (luecken.length) {
+    meldeTitel(luecken.map(({ t }) => t.id), 'sprache-netz', '„Sprache offen“ weder belegt noch auf der Prüfliste')
     console.error(`FEHLER: ${luecken.length} Einträge „Sprache offen“ weder belegt noch auf der Prüfliste (Netflix, Prime, Disney+ mit Adresse): ${luecken.slice(0, 5).map(({ t, s }) => `${t.id}|${s.platform}`).join(', ')}`)
     console.log(`VERSTÖSSE: ${luecken.length}`)
     process.exit(1)

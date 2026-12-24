@@ -9,6 +9,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
+import { markenZeile } from './quarantaene.mjs'
 import { DATEIEN, erstesAuftreten, GitNetzFehler, verlaufAusGit } from './tmdb-bilddatum.mjs'
 
 export const EXIT_NETZ = 3
@@ -36,6 +37,7 @@ export function pruefeBestand(wurzel, optionen = {}) {
       geprueft++
       if (e.inhaltAm > tag) {
         verletzt++
+        aus.push(markenZeile(Number(id), 'tmdb-bilddatum', `Abruf ${e.inhaltAm} in ${datei} liegt nach dem ersten Commit (${tag})`))
         fehler.push(`  ✖ ${datei} ${id}: Abruf ${e.inhaltAm} liegt nach dem ersten Commit (${tag})`)
       }
     }

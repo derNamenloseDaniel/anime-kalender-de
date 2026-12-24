@@ -23,6 +23,10 @@ export const ROH_ERLAUBT: Record<string, string> = {
     'zählt tote Einträge in die Untergrenze 40 Reihen / 110 Titel mit: die Untergrenze wurde auf der ungefilterten Rohdatei gemessen (09.10.2026) und darf nicht sinken',
   'pipeline/check-cartoon-handliste-lauf.ts': 'liest in der Wegwerf-Kulisse zurück, was die Handliste in die Rohdatei geschrieben hat',
   'pipeline/check-cartoon-tote.ts': 'liest in der Wegwerf-Kulisse zurück, was der Holer in die Rohdatei geschrieben hat (tote Einträge sind der Prüfgegenstand)',
+  'tools/sammel-eintraege.mjs': 'nennt nur die Datei; setzt im Sammel-PR einzelne Einträge auf den Stand von main zurück, tote wie lebende',
+  'tools/sammel-zurueckhalten.test.mjs': 'nennt nur den Dateinamen der Regel in `sammel-eintraege.mjs`, die Einträge sind erfunden',
+  'tools/bestand-nennt-titel.test.ts': 'schreibt die Rohdatei einer Wegwerf-Kulisse, liest die echte nicht',
+  'tools/bestand-fall-7850.test.mjs': 'schreibt und liest die Rohdatei eines Wegwerf-Repos, liest die echte nicht',
 }
 
 const PFAD = /(?<!public['"`/]?,?\s*['"`]?\/?)data(?:\/|['"`]\s*,\s*['"`])cartoons\.json/g

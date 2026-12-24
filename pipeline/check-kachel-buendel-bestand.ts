@@ -10,6 +10,7 @@ import { buendeleKacheln } from '../web/src/lib/buendel.ts'
 import { istStaffelstart } from '../web/src/lib/staffelstart.ts'
 import { todayIso } from '../shared/time.ts'
 import { ROOT } from './lib/util.ts'
+import { meldeTitel } from './lib/quarantaene.ts'
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
@@ -35,7 +36,7 @@ function bestandspruefung(): void {
     nachTag.set(e.date, [...(nachTag.get(e.date) ?? []), e])
   }
   const schluessel = (e: ReleaseEvent) => `${e.titleId}|${e.platform}|${e.sender ?? ''}`
-  const doppelt: string[] = []
+  const doppelt: { titleId: number; text: string }[] = []
   let mitZusatz = 0
   for (const [tag, stream] of nachTag) {
     const gruppen = kacheln(stream, daten)
@@ -43,10 +44,11 @@ function bestandspruefung(): void {
       if (g[0]!.verpasst || g[0]!.premiere) continue
       if (g.length > 1) mitZusatz++
       const uebrige = gruppen.filter((h) => h !== g && schluessel(h[0]!) === schluessel(g[0]!))
-      if (uebrige.some((h) => !h[0]!.verpasst && !h[0]!.premiere)) doppelt.push(`${tag} ${g[0]!.name}`)
+      if (uebrige.some((h) => !h[0]!.verpasst && !h[0]!.premiere)) doppelt.push({ titleId: g[0]!.titleId, text: `${tag} ${g[0]!.name}` })
     }
   }
-  pruefe('keine zweite Kachel desselben Titels beim selben Anbieter am selben Tag', doppelt.length === 0, doppelt.slice(0, 10))
+  meldeTitel(doppelt.map((d) => d.titleId), 'kachel-buendel', 'zwei Kacheln beim selben Anbieter am selben Tag')
+  pruefe('keine zweite Kachel desselben Titels beim selben Anbieter am selben Tag', doppelt.length === 0, doppelt.slice(0, 10).map((d) => d.text))
   console.log(`  Info: ${mitZusatz} Kacheln tragen Zusatzfolgen (Stand ${todayIso()}).`)
 }
 

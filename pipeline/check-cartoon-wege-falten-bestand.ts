@@ -15,6 +15,7 @@ import { folgenAuskunft } from '../web/src/components/detail/folgen-angabe.ts'
 import { translate } from '../web/src/lib/i18n.tsx'
 import { todayIso } from '../shared/time.ts'
 import { readJson } from './lib/util.ts'
+import { melde } from './lib/quarantaene.ts'
 import type { Release, StreamLink, Title } from '../shared/types.ts'
 
 const cartoonsRoh = readJson<Title[] | null>('public/data/cartoons.json', null)
@@ -145,6 +146,14 @@ function pruefeTitel(t: Title): Zeile[] {
   return zeilen.filter((_, i) => gezeigt[i]?.teilBereich)
 }
 
+/** Ein Cartoon des Bestands: Verletzt er eine Eigenschaft, trägt er eine Marke, und nur sein neuer Stand bleibt draußen (Kunstfälle sind keine Titel). */
+function pruefeBestandstitel(t: Title): Zeile[] {
+  const vorher = fehler
+  const zeilen = pruefeTitel(t)
+  if (fehler > vorher) melde(t.id, 'cartoon-wege-falten', 'Folgen, Aussage oder Zeile einer Pille stimmt nicht mit dem Datensatz überein')
+  return zeilen
+}
+
 const teilweg = (platform: StreamLink['platform'], von: number, bis: number, extra: Partial<StreamLink> = {}): StreamLink =>
   ({ platform, url: `https://${platform}.invalid/serie`, teilBereich: { von, bis }, ...extra })
 const haken = (von: number, bis: number, dub: boolean): StreamLink => teilweg('netflix', von, bis, { dub, dubRanges: [{ from: von, to: bis, dub }] })
@@ -186,7 +195,7 @@ function pruefeKunstfaelle(): number {
 
 /** Alle Cartoons; die Zahl der gefundenen Fälle steht im Lauf-Log, fehlt eine Form ganz, sagt es eine Warnung. */
 function pruefeAlleCartoons(): void {
-  const jeTitel = cartoons.map(pruefeTitel).filter((zeilen) => zeilen.length)
+  const jeTitel = cartoons.map(pruefeBestandstitel).filter((zeilen) => zeilen.length)
   const alle = jeTitel.flat()
   const flg = alle.filter((z) => z.unten.includes('Flg.')).length
   console.log(`Cartoon-Wege falten (Bestand): ${jeTitel.length} Cartoons mit Teilweg, Zeilen: ${flg} mit „Flg.“, ${alle.length - flg} mit „Fg.“`)

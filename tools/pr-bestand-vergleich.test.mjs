@@ -377,6 +377,24 @@ try {
   e = fall({ prRot: ['pruef/b.mjs@-5'] })
   assert.equal(e.status, 1, e.aus)
   assert.match(e.aus, /keine Quarantäne: zurückgestellt werden nur Anime-Titel, nicht -5/)
+  // PR 7850: Der Bestandsbau kann den Cartoon nicht zurückstellen, es bleibt rot; der Sammel-PR erfährt trotzdem, wessen neuer Stand draußen bleiben kann.
+  const wahl = (aus) => liesMarken(aus, 'QUARANTAENE-WAHL ')
+  assert.deepEqual(e.ohne, [], 'ohne Cartoon wird nicht neu gebaut')
+  schreibe('public/data/cartoons.json', JSON.stringify([{ id: -5, titleEn: 'Fünf', streams: [{ url: 'https://a.example/5' }] }, { id: -6, titleEn: 'Sechs' }]))
+  e = fall({ prRot: ['pruef/b.mjs@-5', 'pruef/c.mjs@77'] })
+  assert.equal(e.status, 1, e.aus)
+  assert.deepEqual(wahl(e.aus).map((t) => [t.titleId, t.adressen, t.namen]), [[-5, { 'https://a.example/5': 0 }, ['Fünf']], [77, { 'https://a.example/77': 0, 'https://b.example/77': 1 }, ['Sieben']]])
+  assert.match(e.aus, /::error::.*verletzt sind: pruef\/b\.mjs, pruef\/c\.mjs\n/)
+  // Mehr als drei Titel oder gar keine Kennung: niemand wird genannt.
+  e = fall({ prRot: ['pruef/b.mjs@-5', 'pruef/b.mjs@-6', 'pruef/b.mjs@-7', 'pruef/b.mjs@-8'] })
+  assert.deepEqual([e.status, wahl(e.aus)], [1, []], e.aus)
+  e = fall({ prRot: ['pruef/b.mjs'] })
+  assert.deepEqual([e.status, wahl(e.aus)], [1, []], e.aus)
+  // Zeigt sich der Cartoon erst ohne den Anime, stehen beide da.
+  e = fall({ prRot: ['pruef/b.mjs@77'], prNach: ['pruef/c.mjs@-6'] })
+  assert.equal(e.status, 1, e.aus)
+  assert.deepEqual(e.ohne, ['77'])
+  assert.deepEqual(wahl(e.aus).map((t) => t.titleId), [77, -6])
   // Ein zweites Rot ohne Titel (im Cache, bleibt nach dem Neubau): der Titel allein löst es nicht, der PR bleibt rot.
   e = fall({ prRot: ['pruef/b.mjs@77', 'check:r2'], cacheRot: ['check:r2'] })
   assert.equal(e.status, 1, e.aus)

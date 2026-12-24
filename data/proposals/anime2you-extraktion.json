@@ -4186,6 +4186,11 @@
       "vorschlaege": 0,
       "uebersprungen": "kein Deutschland-Bezug"
     },
+    "1088135": {
+      "am": "2026-12-24",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
     "1088168": {
       "am": "2026-12-20",
       "vorschlaege": 3
@@ -4391,6 +4396,10 @@
       "am": "2026-12-23",
       "vorschlaege": 0,
       "grund": "Crossover-Visual, keine neue Terminangabe"
+    },
+    "1089212": {
+      "am": "2026-12-24",
+      "vorschlaege": 1
     },
     "1089225": {
       "am": "2026-12-24",
@@ -32418,6 +32427,27 @@
       "artikelId": "1089322",
       "artikel": "Erster Trailer zum Fantasy-Anime »ARCANADEA« + Visual",
       "quelle": "https://www.anime2you.de/news/1089322/arcanadea-erster-trailer/",
+      "veroeffentlicht": "2026-12-24",
+      "gelesenAm": "2026-12-24"
+    },
+    {
+      "titel": "GROTESQQQUE",
+      "zitat": "Sie alle stehen im Mittelpunkt des neuen Original-Anime »GROTESQQQUE«, der ab sofort auf Netflix verfügbar ist.",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "netflix",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1089212",
+      "artikel": "Einer der ungewöhnlichsten Anime des Jahres ist jetzt auf Netflix verfügbar",
+      "quelle": "https://www.anime2you.de/news/1089212/grotesqqque-ab-sofort-auf-netflix/",
       "veroeffentlicht": "2026-12-24",
       "gelesenAm": "2026-12-24"
     }

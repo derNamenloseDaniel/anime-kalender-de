@@ -18,13 +18,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-berechnen.ts:45 ?: Zweige vertauscht",
+    "name": "web/src/components/detail/antwort-berechnen.ts:47 ?: Zweige vertauscht",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-berechnen.ts",
         "suche": "istVorschauFolge(w) ? [] : belegteBereiche(w)",
         "ersetze": "istVorschauFolge(w) ? belegteBereiche(w) : []",
-        "zeile": 45
+        "zeile": 47
       }
     ],
     "tests": [
@@ -36,13 +36,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-berechnen.ts:45 Parameter am Aufrufort entfernt istVorschauFolge (1. von 1)",
+    "name": "web/src/components/detail/antwort-berechnen.ts:47 Parameter am Aufrufort entfernt istVorschauFolge (1. von 1)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-berechnen.ts",
         "suche": "istVorschauFolge(w)",
         "ersetze": "istVorschauFolge()",
-        "zeile": 45
+        "zeile": 47
       }
     ],
     "tests": [
@@ -54,13 +54,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-berechnen.ts:45 Parameter am Aufrufort entfernt belegteBereiche (1. von 1)",
+    "name": "web/src/components/detail/antwort-berechnen.ts:47 Parameter am Aufrufort entfernt belegteBereiche (1. von 1)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-berechnen.ts",
         "suche": "belegteBereiche(w)",
         "ersetze": "belegteBereiche()",
-        "zeile": 45
+        "zeile": 47
       }
     ],
     "tests": [
@@ -72,13 +72,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-berechnen.ts:165 Parameter am Aufrufort entfernt (title.watchLinks ?? []).flatMap (1. von 1)",
+    "name": "web/src/components/detail/antwort-berechnen.ts:167 Parameter am Aufrufort entfernt (title.watchLinks ?? []).flatMap (1. von 1)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-berechnen.ts",
         "suche": "(title.watchLinks ?? []).flatMap(angebotsBereiche)",
         "ersetze": "(title.watchLinks ?? []).flatMap()",
-        "zeile": 165
+        "zeile": 167
       }
     ],
     "tests": [
@@ -90,13 +90,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-berechnen.ts:185 Parameter am Aufrufort entfernt angebotsBereiche(w).some (1. von 1)",
+    "name": "web/src/components/detail/antwort-berechnen.ts:187 Parameter am Aufrufort entfernt angebotsBereiche(w).some (1. von 1)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-berechnen.ts",
         "suche": "angebotsBereiche(w).some((r) => r.dub)",
         "ersetze": "angebotsBereiche(w).some()",
-        "zeile": 185
+        "zeile": 187
       }
     ],
     "tests": [
@@ -108,13 +108,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-berechnen.ts:185 Parameter am Aufrufort entfernt angebotsBereiche (1. von 1)",
+    "name": "web/src/components/detail/antwort-berechnen.ts:187 Parameter am Aufrufort entfernt angebotsBereiche (1. von 1)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-berechnen.ts",
         "suche": "angebotsBereiche(w)",
         "ersetze": "angebotsBereiche()",
-        "zeile": 185
+        "zeile": 187
       }
     ],
     "tests": [
@@ -126,13 +126,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-berechnen.ts:186 Argumente getauscht dubAbdeckung",
+    "name": "web/src/components/detail/antwort-berechnen.ts:188 Argumente getauscht dubAbdeckung",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-berechnen.ts",
         "suche": "dubAbdeckung(angebotsBereiche(w), gesamt)",
         "ersetze": "dubAbdeckung(gesamt, angebotsBereiche(w))",
-        "zeile": 186
+        "zeile": 188
       }
     ],
     "tests": [
@@ -144,13 +144,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-berechnen.ts:186 Parameter am Aufrufort entfernt dubAbdeckung (1. von 2)",
+    "name": "web/src/components/detail/antwort-berechnen.ts:188 Parameter am Aufrufort entfernt dubAbdeckung (1. von 2)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-berechnen.ts",
         "suche": "dubAbdeckung(angebotsBereiche(w), gesamt)",
         "ersetze": "dubAbdeckung(gesamt)",
-        "zeile": 186
+        "zeile": 188
       }
     ],
     "tests": [
@@ -162,13 +162,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-berechnen.ts:186 Parameter am Aufrufort entfernt dubAbdeckung (2. von 2)",
+    "name": "web/src/components/detail/antwort-berechnen.ts:188 Parameter am Aufrufort entfernt dubAbdeckung (2. von 2)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-berechnen.ts",
         "suche": "dubAbdeckung(angebotsBereiche(w), gesamt)",
         "ersetze": "dubAbdeckung(angebotsBereiche(w))",
-        "zeile": 186
+        "zeile": 188
       }
     ],
     "tests": [
@@ -180,13 +180,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-berechnen.ts:186 Argument → Nachbar dubAbdeckung (1. durch 2.)",
+    "name": "web/src/components/detail/antwort-berechnen.ts:188 Argument → Nachbar dubAbdeckung (1. durch 2.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-berechnen.ts",
         "suche": "dubAbdeckung(angebotsBereiche(w), gesamt)",
         "ersetze": "dubAbdeckung(gesamt, gesamt)",
-        "zeile": 186
+        "zeile": 188
       }
     ],
     "tests": [
@@ -198,13 +198,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-berechnen.ts:186 Argument → Nachbar dubAbdeckung (2. durch 1.)",
+    "name": "web/src/components/detail/antwort-berechnen.ts:188 Argument → Nachbar dubAbdeckung (2. durch 1.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-berechnen.ts",
         "suche": "dubAbdeckung(angebotsBereiche(w), gesamt)",
         "ersetze": "dubAbdeckung(angebotsBereiche(w), angebotsBereiche(w))",
-        "zeile": 186
+        "zeile": 188
       }
     ],
     "tests": [
@@ -217,13 +217,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-berechnen.ts:185 Parameter am Aufrufort entfernt angebotsBereiche (1. von 1)",
+    "name": "web/src/components/detail/antwort-berechnen.ts:187 Parameter am Aufrufort entfernt angebotsBereiche (1. von 1)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-berechnen.ts",
         "suche": "angebotsBereiche(w)",
         "ersetze": "angebotsBereiche()",
-        "zeile": 185
+        "zeile": 187
       }
     ],
     "tests": [

@@ -135,6 +135,14 @@ for (const t of [...titel, ...ladeCartoons(wurzel)]) {
   }
 }
 
+/* Belegte Titelseite aus `erneut-melden.yaml` für einen Titel ohne Prime-Weg: Ohne sie hätte er keine Zeile (20763, Issue 8043). */
+for (const t of [...titel, ...ladeCartoons(wurzel)]) {
+  const v = verdaechtig.get(t.id)
+  const asin = v?.wiedervorlage && v.url && kennung(v.url)
+  if (!asin || (t.streams ?? []).some((s) => s.platform === 'primevideo')) continue
+  jeAsin.set(asin, [...(jeAsin.get(asin) ?? []), { t, url: v.url }])
+}
+
 /**
  * Adressen, die trotz vorhandenem Urteil noch einmal drankommen.
  *

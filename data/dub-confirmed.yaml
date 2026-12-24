@@ -43904,3 +43904,182 @@
       checked: [45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78]
   checkedAt: '2026-10-11'
   note: "Folgen 1–42 ohne deutschen Ton, Folgen 43–44 mit deutschem Ton, Folgen 45–78 ohne deutschen Ton — Tonspuren: en — Widersprüchliche Meldungen zu Folge 1, 2"
+# --- Aus dem Browser gemeldet, abgeholt am 2026-12-24 ---
+
+- anilistId: 21258
+  title: "Die rothaarige Schneeprinzessin: Staffel 2"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0FVLKDZQ5
+  dub: true
+  checkedAt: '2026-09-28'
+  note: "Folgen 1–12 mit deutschem Ton — Tonspuren: 日本語 — Amazon-Seite B0FVLKDZQ5: alle 13 Folgen geprüft, Abos: Prime, aniversede, zugang=abo_und_kauf, gti=amzn1.dv.gti.9c52d0da-daf8-453c-929e-2cbd603479c1"
+- anilistId: 142343
+  title: "Golden Kamuy 4"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CJYLSY3D
+  dub: true
+  dubRanges:
+    - from: 1
+      to: 2
+      dub: false
+      checked: [1, 2]
+    - from: 3
+      to: 3
+      dub: true
+      checked: [3]
+    - from: 4
+      to: 6
+      dub: false
+      checked: [4, 5, 6]
+    - from: 7
+      to: 13
+      dub: true
+      checked: [7, 8, 9, 10, 11, 12, 13]
+  kanalMessung: ja
+  checkedAt: '2026-09-28'
+  note: "Folgen 1–2 ohne deutschen Ton, Folge 3 mit deutschem Ton, Folgen 4–6 ohne deutschen Ton, Folgen 7–13 mit deutschem Ton — Tonspuren: Deutsch, English, 日本語 — Amazon-Seite B0CJYLSY3D: alle 13 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.8de72dbb-866d-4b99-b300-32c819845398 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 182205
+  title: "Meine Wiedergeburt als Schleim in einer anderen Welt: Staffel 4"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0GDGLLYLS
+  dub: true
+  dubRanges:
+    - from: 1
+      to: 23
+      dub: true
+      checked: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+    - from: 24
+      to: 24
+      dub: false
+      checked: [24]
+  kanalMessung: ja
+  checkedAt: '2026-10-11'
+  note: "Folgen 1–23 mit deutschem Ton, Folge 24 ohne deutschen Ton — Tonspuren: English, English [Audio Description], 日本語 — Amazon-Seite B0GDGLLYLS: alle 24 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.798adf98-a23c-4df0-b321-476e264cad43 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 153800
+  title: "One-Punch Man: Staffel 3"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0FTGLMFP3
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-10-13'
+  note: "Folgen 1–12 mit deutschem Ton — Tonspuren: Deutsch, English, Français, Italiano, Italiano [descrizione audio], 日本語 — Amazon-Seite B0FTGLMFP3: alle 13 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.0e49c3a7-6a8c-4201-9b45-780ee260bad4 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 20850
+  title: "Tokyo Ghoul √A"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0GPD236SM
+  dub: true
+  dubRanges:
+    - from: 1
+      to: 7
+      dub: true
+      checked: [1, 2, 3, 4, 5, 6, 7]
+    - from: 8
+      to: 8
+      dub: false
+      checked: [8]
+    - from: 9
+      to: 12
+      dub: true
+      checked: [9, 10, 11, 12]
+  kanalMessung: ja
+  checkedAt: '2026-10-13'
+  note: "Folgen 1–7 mit deutschem Ton, Folge 8 ohne deutschen Ton, Folgen 9–12 mit deutschem Ton — Tonspuren: Deutsch, 日本語 — Amazon-Seite B0GPD236SM: alle 12 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.bdf94f8a-80e2-4f91-8b9e-daf52b1db1b5 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 140439
+  title: "Mob Psycho 100 III"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CJRZY5ND
+  dub: true
+  dubRanges:
+    - from: 1
+      to: 1
+      dub: false
+      checked: [1]
+    - from: 2
+      to: 5
+      dub: true
+      checked: [2, 3, 4, 5]
+    - from: 6
+      to: 6
+      dub: false
+      checked: [6]
+    - from: 7
+      to: 7
+      dub: true
+      checked: [7]
+    - from: 8
+      to: 8
+      dub: false
+      checked: [8]
+    - from: 9
+      to: 9
+      dub: true
+      checked: [9]
+    - from: 10
+      to: 10
+      dub: false
+      checked: [10]
+    - from: 11
+      to: 12
+      dub: true
+      checked: [11, 12]
+  kanalMessung: ja
+  checkedAt: '2026-10-13'
+  note: "Folge 1 ohne deutschen Ton, Folgen 2–5 mit deutschem Ton, Folge 6 ohne deutschen Ton, Folge 7 mit deutschem Ton, Folge 8 ohne deutschen Ton, Folge 9 mit deutschem Ton, Folge 10 ohne deutschen Ton, Folgen 11–12 mit deutschem Ton — Tonspuren: Deutsch, English, English [Audio Description], Español (España), Español (Latinoamérica), Français, Italiano, Italiano [descrizione audio], Português (Brasil), Русский, 日本語 — Amazon-Seite B0CJRZY5ND: alle 12 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.0cfa91b9-b58a-46eb-98a2-be846b6687c7 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 21258
+  title: "Die rothaarige Schneeprinzessin: Staffel 2"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CVBLNC3X
+  dub: true
+  checkedAt: '2026-10-18'
+  note: "Folgen 1–12 mit deutschem Ton — Tonspuren: 日本語 — Amazon-Seite B0CVBLNC3X: alle 13 Folgen geprüft, Abos: Prime, aniversede, zugang=abo_und_kauf, gti=amzn1.dv.gti.9c52d0da-daf8-453c-929e-2cbd603479c1"
+- anilistId: 185756
+  title: "As a Reincarnated Aristocrat, I’ll Use My Appraisal Skill to Rise in the World: Staffel 3"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0HJ82WR5Z
+  dub: true
+  dubRanges:
+    - from: 1
+      to: 7
+      dub: true
+      checked: [1, 2, 3, 4, 5, 6, 7]
+    - from: 8
+      to: 10
+      dub: false
+      checked: [8, 9, 10]
+  kanalMessung: ja
+  checkedAt: '2026-12-04'
+  note: "Folgen 1–7 mit deutschem Ton, Folgen 8–10 ohne deutschen Ton — Tonspuren: 日本語 — Amazon-Seite B0HJ82WR5Z: alle 10 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.8953ff37-b057-417a-b8c7-b8f2103752d8 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 152677
+  title: "The Detective Is Already Dead: Staffel 2"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/0L0V6EM9LA7CP1FC5X2XACRT0B
+  dub: true
+  dubRanges:
+    - from: 1
+      to: 9
+      dub: true
+      checked: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+    - from: 10
+      to: 12
+      dub: false
+      checked: [10, 11, 12]
+  kanalMessung: ja
+  checkedAt: '2026-12-24'
+  note: "Folgen 1–9 mit deutschem Ton, Folgen 10–12 ohne deutschen Ton — Tonspuren: 日本語 — Amazon-Seite 0L0V6EM9LA7CP1FC5X2XACRT0B: alle 12 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.bccb7dd6-2815-41e9-9053-5c7f5deb3382 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 152677
+  title: "The Detective Is Already Dead: Staffel 2"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0HKK838BT
+  dub: true
+  dubRanges:
+    - from: 1
+      to: 9
+      dub: true
+      checked: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+    - from: 10
+      to: 12
+      dub: false
+      checked: [10, 11, 12]
+  kanalMessung: ja
+  checkedAt: '2026-12-24'
+  note: "Folgen 1–9 mit deutschem Ton, Folgen 10–12 ohne deutschen Ton — Tonspuren: 日本語 — Amazon-Seite B0HKK838BT: alle 12 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.bccb7dd6-2815-41e9-9053-5c7f5deb3382 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"

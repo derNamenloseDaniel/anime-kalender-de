@@ -179,6 +179,7 @@ function releaseAus(v: GespeicherterVorschlag, t: Title, platform: string, tag: 
     name: (t.titleDe ?? t.titleEn ?? t.titleRomaji ?? `#${t.id}`) + (platform === 'disc' ? bandZusatz(v.titel, v.zitat) : ''),
     platform: platform as Release['platform'],
     ...(platform === 'tv' ? { sender: v.sender! } : {}),
+    ...(platform === 'primevideo' && v.kanal ? { kanal: v.kanal } : {}),
     ...plan,
     /* Ein Stapel ohne Folgenzahl behauptet nie „alle Folgen an diesem Tag“, nur „im Angebot ab“. */
     ...(plan.releaseType === 'batch' && !plan.dateMeaning && !plan.schedule.episodeCount ? { dateMeaning: 'available-from' as const } : {}),

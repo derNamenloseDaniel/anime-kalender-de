@@ -12,7 +12,7 @@
  * Aufruf: `node tools/test-netz-wache.mjs [--wurzel <ordner>] [--ausnahmen <json>] [--dateien <pfad> …]` (Exit 1 bei Verstoß; die ersten Optionen sind für den Test).
  * `--dateien` (zuletzt, für die Vorprüfung): nur diese Dateien, ohne die Prüfung auf veraltete Ausnahmen.
  */
-import { readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join, relative, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import ts from 'typescript'
@@ -124,13 +124,7 @@ function dateien(ordner, liste = []) {
 function kandidaten(wurzel, nur) {
   const imLauf = (rel) => ENDUNGEN.test(rel) && BEREICHE.some((b) => rel.startsWith(`${b}/`)) && !rel.split('/').some((t) => AUSGELASSEN.has(t))
   if (nur) return nur.filter(imLauf).map((rel) => join(wurzel, rel))
-  return BEREICHE.flatMap((b) => {
-    try {
-      return dateien(join(wurzel, b))
-    } catch {
-      return []
-    }
-  })
+  return BEREICHE.map((b) => join(wurzel, b)).filter((o) => existsSync(o)).flatMap((o) => dateien(o))
 }
 
 /** Verstöße (ohne Absicherung, ohne Ausnahme) und Zähler. */

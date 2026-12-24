@@ -81,6 +81,7 @@ const attrappe = path.join(wurzel, 'attrappe.mjs')
 fs.writeFileSync(attrappe, [
   "import fs from 'node:fs'",
   "const lies = (d) => fs.readFileSync(d, 'utf8')",
+  "console.log('Ausgabe des Befehls')",
   `if (process.argv[2] === 'bau') process.exit(lies('${MARKEN}') === 'p' || lies('${FUNDE}') === 'kaputt' ? 1 : 0)`,
   "fs.appendFileSync('commit-aufrufe.txt', process.env.SZN_NACHRICHT)",
   "fs.writeFileSync('commit-umgebung.txt', `${process.env.BAU_LAUF}|${process.env.SZN_PROBE}`)",
@@ -267,6 +268,7 @@ assert.deepEqual([20.5, 33, 39, 40, 41, Infinity].map(szn.commitMinuten), [1, 13
   const aus = prozess(r, 35)
   assert.deepEqual(aus.match(/höchstens \d+ min/g), ['höchstens 10 min', 'höchstens 10 min', 'höchstens 10 min', 'höchstens 15 min'], aus)
   assert.equal(lies(r.cwd, 'commit-umgebung.txt'), '1|durchgereicht')
+  assert.equal(aus.split('Ausgabe des Befehls').length, 5, 'die Ausgabe von Bau und Commit steht im Log')
   const knapp = prozess(repo(VIER), 31)
   assert.deepEqual(knapp.match(/höchstens \d+ min/g), ['höchstens 10 min', 'höchstens 20 min'], knapp)
   assert.ok(knapp.includes('Sammler-Zurücknahme einzeln: die Restzeit des Jobs reicht nicht\n'), knapp)

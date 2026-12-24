@@ -83,12 +83,16 @@ fs.writeFileSync(attrappe, [
   "const lies = (d) => fs.readFileSync(d, 'utf8')",
   `if (process.argv[2] === 'bau') process.exit(lies('${MARKEN}') === 'p' || lies('${FUNDE}') === 'kaputt' ? 1 : 0)`,
   "fs.appendFileSync('commit-aufrufe.txt', process.env.SZN_NACHRICHT)",
+  "fs.writeFileSync('commit-umgebung.txt', `${process.env.BAU_LAUF}|${process.env.SZN_PROBE}`)",
 ].join('\n'))
 const rt = path.join(wurzel, 'rt')
 fs.mkdirSync(rt)
-const prozess = (r, zusatz = {}) => {
-  const env = { ...process.env, BAU_FRIST_EPOCH: '', RUNNER_TEMP: rt, SZN_BAU: `node "${attrappe}" bau`, SZN_COMMIT: `node "${attrappe}" commit`, ...zusatz }
-  const p = spawnSync(process.execPath, [path.join(hier, 'sammler-zuruecknehmen.mjs'), '--basis', r.basis], { cwd: r.cwd, env, encoding: 'utf8', windowsHide: true, timeout: 60000 })
+/** Fährt das Werkzeug als Prozess; `restMin` stellt die Uhr des Prozesses auf 20 Minuten nach null und die Jobfrist entsprechend später. */
+const prozess = (r, restMin) => {
+  const uhr = restMin === undefined ? [] : ['--import', 'data:text/javascript,Date.now=()=>1200000']
+  const frist = restMin === undefined ? '' : String((20 + restMin) * 60)
+  const env = { ...process.env, BAU_FRIST_EPOCH: frist, RUNNER_TEMP: rt, SZN_PROBE: 'durchgereicht', SZN_BAU: `node "${attrappe}" bau`, SZN_COMMIT: `node "${attrappe}" commit` }
+  const p = spawnSync(process.execPath, [...uhr, path.join(hier, 'sammler-zuruecknehmen.mjs'), '--basis', r.basis], { cwd: r.cwd, env, encoding: 'utf8', windowsHide: true, timeout: 60000 })
   assert.equal(p.status, 0, p.stdout + p.stderr)
   return p.stdout
 }
@@ -257,12 +261,16 @@ assert.equal(szn.restMinuten({}, 1200000), Infinity)
 assert.deepEqual([31.9, 32, Infinity, NaN].map(szn.zeitFuerEinzelversuch), [false, true, true, false])
 assert.deepEqual([20.5, 33, 39, 40, 41, Infinity].map(szn.commitMinuten), [1, 13, 19, 20, 20, 20])
 
-// 13. Verdrahtung der Jobfrist: Ist sie vorbei, sucht der Prozess nicht einzeln und sagt es.
+// 13. Verdrahtung der Jobfrist im Prozess (feste Uhr): 35 min Rest geben dem Commit des Einzelversuchs 15; bei 31 wird nicht einzeln gesucht, „alle“ behält 20.
 {
   const r = repo(VIER)
-  const aus = prozess(r, { BAU_FRIST_EPOCH: '1' })
-  assert.ok(aus.includes('Sammler-Zurücknahme einzeln: die Restzeit des Jobs reicht nicht\n'), aus)
-  assert.match(aus, /::warning title=Sammler-Zurücknahme::alle 4 Sammler-Läufe zurückgenommen .* die Restzeit des Jobs reicht nicht\n/)
+  const aus = prozess(r, 35)
+  assert.deepEqual(aus.match(/höchstens \d+ min/g), ['höchstens 10 min', 'höchstens 10 min', 'höchstens 10 min', 'höchstens 15 min'], aus)
+  assert.equal(lies(r.cwd, 'commit-umgebung.txt'), '1|durchgereicht')
+  const knapp = prozess(repo(VIER), 31)
+  assert.deepEqual(knapp.match(/höchstens \d+ min/g), ['höchstens 10 min', 'höchstens 20 min'], knapp)
+  assert.ok(knapp.includes('Sammler-Zurücknahme einzeln: die Restzeit des Jobs reicht nicht\n'), knapp)
+  assert.match(knapp, /::warning title=Sammler-Zurücknahme::alle 4 Sammler-Läufe zurückgenommen .* die Restzeit des Jobs reicht nicht\n/)
 }
 
 // 14. Die Frist eines Befehls beendet auch seine Kinder: Ein abgebrochener Commit schreibt nicht in den nächsten Versuch.

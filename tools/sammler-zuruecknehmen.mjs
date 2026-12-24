@@ -151,14 +151,14 @@ function sucheEinzeln(mengen, { bautMitAllen, nimmZurueck, zeitReicht }) {
  * geändert hat (`tools/sammler-herkunft.mjs`); ohne enge Auswahl zuerst jeder Sammler-Lauf für sich (`einzelneLaeufe`). Wird `main` damit nicht grün,
  * danach alle Sammler-Dateien der Spanne wie bisher.
  * @param {{cwd: string, basis: string, bauen: () => boolean, committen: (nachricht: string, einzeln: boolean) => boolean, zeitReicht?: () => boolean, schuldige?: number[] | null, lies?: (datei: string) => {alt: unknown, neu: unknown}}} o
- * @returns {{art: 'nichts' | 'zurueckgenommen' | 'bleibt-rot', dateien: string[], wahl: object, laeufe: string[], einzeln: object | null}} `laeufe`: die Sammler-Läufe, um die es ging
+ * @returns {{art: 'nichts' | 'zurueckgenommen' | 'bleibt-rot', dateien: string[], wahl: object | null, laeufe?: string[], einzeln?: object | null}} `laeufe`: die Sammler-Läufe, um die es ging
  */
 export function zuruecknehmen({ cwd, basis, bauen, committen, zeitReicht = () => true, schuldige = null, lies = paarAusGit(cwd, basis) }) {
   const commits = commitsSeit(cwd, basis)
   const { dateien: alle, ...ausgelassen } = sammlerAuswahl(commits)
   const laeufeIn = (liste) => liste.filter((c) => istSammler(c) && c.dateien.some((d) => alle.includes(d))).map((c) => c.sha)
   const laeufe = laeufeIn(commits)
-  if (alle.length === 0) return { art: 'nichts', dateien: alle, ausgelassen, wahl: null, laeufe, einzeln: null }
+  if (alle.length === 0) return { art: 'nichts', dateien: alle, ausgelassen, wahl: null }
   const wahl = { ...waehle({ schuldige, dateien: alle, lies }), zahlAlle: alle.length, engRot: false }
   const stand = { ausgelassen, wahl, laeufe, einzeln: null }
   const probiere = (ziele, betroffen, einzeln) => {
@@ -196,6 +196,7 @@ export const commitMinuten = (rest) => Math.min(20, Math.max(1, rest - ALLE_MINU
 
 /** Exit 0 des Befehls; `timeout` beendet bei der Frist die ganze Prozessgruppe, sonst liefe ein abgebrochener Commit neben dem nächsten Versuch weiter. */
 export function lauf(befehl, env, minuten) {
+  console.log(`Sammler-Zurücknahme: höchstens ${Math.round(minuten)} min für ${befehl}`)
   try {
     execFileSync('bash', ['-c', `timeout -k 10 ${Math.round(minuten * 60)} bash -c "$SZN_BEFEHL"`], { stdio: 'inherit', windowsHide: true, timeout: (minuten + 1) * 60 * 1000, env: { ...env, SZN_BEFEHL: befehl } })
     return true
@@ -240,15 +241,16 @@ function main(argv, env) {
   }
   const bauBefehl = env.SZN_BAU || 'npm run data:build'
   const commitBefehl = env.SZN_COMMIT || 'bash tools/commit-data.sh "$SZN_NACHRICHT"'
+  const rest = () => restMinuten(env, Date.now())
   const { ids, grund } = liesSchuldige(env)
   if (!ids?.length) console.log(`Sammler-Zurücknahme: ${grund}, es gelten alle Sammler-Dateien`)
   const erg = zuruecknehmen({
     cwd: process.cwd(),
     basis,
     schuldige: ids,
-    zeitReicht: () => zeitFuerEinzelversuch(restMinuten(env, Date.now())),
+    zeitReicht: () => zeitFuerEinzelversuch(rest()),
     bauen: () => lauf(bauBefehl, env, 10),
-    committen: (text, einzeln) => lauf(commitBefehl, { ...env, BAU_LAUF: '1', SZN_NACHRICHT: text }, einzeln ? commitMinuten(restMinuten(env, Date.now())) : 20),
+    committen: (text, einzeln) => lauf(commitBefehl, { ...env, BAU_LAUF: '1', SZN_NACHRICHT: text }, einzeln ? commitMinuten(rest()) : 20),
   })
   if (erg.wahl) console.log(auswahlZeile(erg.wahl))
   if (erg.einzeln) console.log(einzelnZeile(erg.einzeln))

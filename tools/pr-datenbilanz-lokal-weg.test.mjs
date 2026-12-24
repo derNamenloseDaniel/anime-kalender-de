@@ -1,7 +1,7 @@
 /**
  * Test für den Standardweg der lokalen Datenbilanz (`lokaleAblagen` in tools/pr-datenbilanz.mjs, `--lokal` ohne `--basis-ordner/--kopf-ordner`, Auflage Prüfer PR 7430, N-768):
  * startet `bau-vergleich.mjs` (hier eine Attrappe, die ihre Argumente protokolliert und den Exit aus der Umgebung nimmt), wertet Exit 0/1 als Erfolg und alles andere als Abbruch,
- * bildet die Ablagepfade aus rev-parse und `ablageName` (Soll-Literale: `-auf-`, `-delta`, `-ersatz3`, `-katalog<sha1 von „x“, 10 Zeichen>`), liest `--kopf-ref` und den Katalog.
+ * bildet die Ablagepfade aus rev-parse und `ablageName` (Soll-Literale: `-auf-`, `-delta`, `-ersatz4`, `-katalog<sha1 von „x“, 10 Zeichen>`), liest `--kopf-ref` und den Katalog.
  * Wegwerf-Repo mit vier Commits; die Ablage des Baus liegt unter TMPDIR/bau-vergleich der Wegwerf-Wurzel.
  * Aufruf: node tools/pr-datenbilanz-lokal-weg.test.mjs
  */
@@ -57,8 +57,8 @@ try {
   const a = lokaleAblagen({ 'basis-ref': 'c1' }, attrappe)
   assert.deepEqual(aufrufe(), ['c1 HEAD'], 'bau-vergleich bekommt Basis und HEAD')
   assert.deepEqual(a, {
-    basis: join(ablagen, `${zwoelf('c1')}-auf-${zwoelf('c1')}-ersatz3`),
-    kopf: join(ablagen, `${zwoelf('c4')}-auf-${zwoelf('c1')}-delta-ersatz3`),
+    basis: join(ablagen, `${zwoelf('c1')}-auf-${zwoelf('c1')}-ersatz4`),
+    kopf: join(ablagen, `${zwoelf('c4')}-auf-${zwoelf('c1')}-delta-ersatz4`),
     mitKatalog: false,
   })
 
@@ -70,8 +70,8 @@ try {
   delete process.env.SITE_URL
   assert.deepEqual(aufrufe(), ['c1 HEAD', 'c2 c3'], '--kopf-ref geht an bau-vergleich')
   assert.deepEqual(b, {
-    basis: join(ablagen, `${zwoelf('c2')}-auf-${zwoelf('c2')}-ersatz3-katalog11f6ad8ec5-site_url-https_x.test`),
-    kopf: join(ablagen, `${zwoelf('c3')}-auf-${zwoelf('c2')}-delta-ersatz3-katalog11f6ad8ec5-site_url-https_x.test`),
+    basis: join(ablagen, `${zwoelf('c2')}-auf-${zwoelf('c2')}-ersatz4-katalog11f6ad8ec5-site_url-https_x.test`),
+    kopf: join(ablagen, `${zwoelf('c3')}-auf-${zwoelf('c2')}-delta-ersatz4-katalog11f6ad8ec5-site_url-https_x.test`),
     mitKatalog: true,
   })
 

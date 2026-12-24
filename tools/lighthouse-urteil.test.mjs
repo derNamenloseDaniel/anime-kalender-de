@@ -1,7 +1,8 @@
 /** Test des Lighthouse-Urteils (`lighthouse-urteil.mjs`): Kennzahlen aus dem Bericht, Median, Grenzen in beide Richtungen, Ratsche samt Ausnahmeweg `LOCKERUNGEN`. */
 import assert from 'node:assert/strict'
 import { teilenPfad } from '../shared/teilen.ts'
-import { GRENZEN, LOCKERUNGEN, SEITEN } from './lighthouse-grenzen.mjs'
+import { ANSICHT_SEITEN } from '../shared/ansicht-seiten.ts'
+import { GRENZEN, LOCKERUNGEN, SEITEN, SEITEN_JE_PROFIL } from './lighthouse-grenzen.mjs'
 import { datenAnfragen, datenZeilen, gelockert, gemessenZeile, gemessenerLcp, groessteAnfragen, kennzahlen, kritischeKette, kurzeUrl, lcpElement, lcpPhasen, lcpUrsache, fruehAnfragen, mediane, tabelle, ursacheZeilen, verstoesse, zeitleiste, zeitleisteZeilen } from './lighthouse-urteil.mjs'
 
 const bericht = {
@@ -44,9 +45,16 @@ assert.deepEqual(gelockert(alt, null, [], JETZT_FEST), [], 'ohne Basis (Datei ne
 
 assert.match(tabelle({ Kalender: k }, { Kalender: g }), /\| Kalender \| 923 \(≤ 1000\) .* 194 KB \(≤ 195 KB\)/, 'Tabelle mit Grenze je Zelle')
 
+// A33: fünf Reiter nur im Profil `live` (die PR-Kette bleibt gleich lang), unter der echten Adresse des Seitenbaus.
+const PR_SEITEN = { Kalender: '', Datenbank: '#/datenbank', Titel: '#/datenbank?t=21', Titelseite: 't/21/' }
+const REITER = { Saison: 'saison/', Entdecken: 'entdecken/', News: 'news/', Abo: 'abo/', Verpasst: 'verpasst/' }
+assert.deepEqual(SEITEN_JE_PROFIL, { pr: PR_SEITEN, live: { ...PR_SEITEN, ...REITER } }, 'Seiten je Profil')
+for (const adresse of Object.values(REITER)) assert.ok(ANSICHT_SEITEN.includes(adresse.slice(0, -1)), `${adresse}: der Seitenbau schreibt diese Seite`)
+
 for (const profil of ['pr', 'live']) {
-  for (const seite of Object.keys(SEITEN)) assert.deepEqual(verstoesse(seite, { ...k, lcp: 0, tbt: 0, bytes: 0, cls: 0, performance: 100, accessibility: 100, 'best-practices': 100, seo: 100, benchmark: 3500 }, GRENZEN[profil][seite]), [], `${profil}/${seite}: jede Grenze gesetzt`)
-  assert.deepEqual(Object.keys(GRENZEN[profil]).sort(), Object.keys(SEITEN).sort(), `${profil}: Grenzen genau für die gemessenen Seiten`)
+  const seiten = SEITEN_JE_PROFIL[profil]
+  for (const seite of Object.keys(seiten)) assert.deepEqual(verstoesse(seite, { ...k, lcp: 0, tbt: 0, bytes: 0, cls: 0, performance: 100, accessibility: 100, 'best-practices': 100, seo: 100, benchmark: 3500 }, GRENZEN[profil][seite]), [], `${profil}/${seite}: jede Grenze gesetzt`)
+  assert.deepEqual(Object.keys(GRENZEN[profil]).sort(), Object.keys(seiten).sort(), `${profil}: Grenzen genau für die gemessenen Seiten`)
   // N-441 (17.12.2026): die Titelseite ist vorläufig so streng wie „Titel“ (noch keine Kettenmessung), je Profil dessen Bytes (pr 3 800 000, live 4 000 000).
   assert.deepEqual(GRENZEN[profil].Titelseite, GRENZEN[profil].Titel, `${profil}: Titelseite vorläufig mit den Grenzen von Titel`)
 }
@@ -57,6 +65,19 @@ const titelKennung = new URLSearchParams(SEITEN.Titel.split('?')[1]).get('t')
 assert.equal(titelKennung, '21', 'Titel misst Kennung 21')
 assert.equal(SEITEN.Titelseite, teilenPfad(titelKennung), 'Titelseite = Pfad des Seitenbaus für dieselbe Kennung')
 assert.equal(SEITEN.Titelseite, 't/21/', 'Titelseite misst t/21/')
+
+// A33: vorläufige Grenzen der Reiter (lokaler Median/Minimum × 2); ein lokaler Messwert liegt darin, eine Verdopplung fällt auf.
+assert.deepEqual(Object.keys(REITER).map((s) => [s, GRENZEN.live[s].lcp, GRENZEN.live[s].bytes]), [['Saison', 11500, 1700000], ['Entdecken', 12500, 2100000], ['News', 12000, 2000000], ['Abo', 5500, 1000000], ['Verpasst', 11000, 1500000]], 'LCP und Bytes je Reiter')
+for (const s of Object.keys(REITER)) assert.deepEqual([GRENZEN.live[s].seo, GRENZEN.live[s].cls, GRENZEN.live[s].accessibility, GRENZEN.live[s].tbt, GRENZEN.live[s]['performance-langsam']], [69, 0.1, 100, 680, 48], `${s}: noindex-SEO 69, CLS-Budget, Bänder der Datenbank`)
+const news = { lcp: 5830, cls: 0, tbt: 451, bytes: 970406, performance: 67, accessibility: 100, 'best-practices': 96, seo: 69, benchmark: 2269 }
+assert.deepEqual(verstoesse('News', news, GRENZEN.live.News), [], 'lokaler Median: grün')
+assert.deepEqual(verstoesse('News', { ...news, lcp: 12001 }, GRENZEN.live.News), ['News: lcp 12001 > 12000'], 'Rückfall über die Grenze: rot')
+// Ratsche: neue Seiten sind erlaubt (auf main fehlen sie), danach dürfen sie nicht lockerer werden und nicht verschwinden.
+const ohneReiter = { pr: GRENZEN.pr, live: Object.fromEntries(Object.entries(GRENZEN.live).filter(([s]) => !(s in REITER))) }
+const amA33 = new Date('2026-12-23T12:00:00Z')
+assert.deepEqual(gelockert(GRENZEN, ohneReiter, [], amA33), [], 'neue Seiten: keine Lockerung')
+assert.deepEqual(gelockert({ pr: GRENZEN.pr, live: { ...GRENZEN.live, News: { ...GRENZEN.live.News, lcp: 12001 } } }, GRENZEN, [], amA33), ['live/News/lcp: 12000 → 12001'], 'Reiter gelockert: rot')
+assert.ok(gelockert(ohneReiter, GRENZEN, [], amA33).includes('live/Abo/lcp: entfernt (main 5500)'), 'Reiter entfernt: rot')
 
 // Runner-Normierung (21.11.2026): echte Lauf-Mediane der Datenbank-Seite aus den Kettenläufen; Messwerte der übrigen Kennzahlen sind gleichgültig (grün).
 const db = { ...k, lcp: 14000, cls: 0.001, bytes: 2956332, accessibility: 100, 'best-practices': 100, seo: 100 }

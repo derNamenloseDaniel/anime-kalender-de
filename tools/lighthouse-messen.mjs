@@ -2,7 +2,7 @@
 /**
  * **Lighthouse mobil (gedrosselt, Standardprofil) gegen den Build oder die Live-Seite** (18.11.2026, Auftrag perf-waechter).
  *
- * Misst die Seiten aus `tools/lighthouse-grenzen.mjs` (`SEITEN`: Name → Adresse relativ zur Basis, Raute oder Pfad wie `t/21/`) je `--n`-mal, bildet den Median je Kennzahl
+ * Misst die Seiten des Profils aus `tools/lighthouse-grenzen.mjs` (`SEITEN_JE_PROFIL`: Name → Adresse relativ zur Basis, Raute oder Pfad wie `t/21/`) je `--n`-mal, bildet den Median je Kennzahl
  * (LCP, CLS, TBT, Byte-Gewicht als Minimum, vier Kategorien) und vergleicht ihn mit den Grenzen des Profils. Lighthouse kommt per `npx` in fester
  * Fassung (keine Abhängigkeit im Lockfile), Chrome ist Playwrights Chromium (`CHROME_PATH` geht vor).
  *
@@ -18,7 +18,7 @@ import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { distAusliefern } from './dist-http.mjs'
 import { npxStart } from './npx-start.mjs'
-import { GRENZEN, LOCKERUNGEN, SEITEN } from './lighthouse-grenzen.mjs'
+import { GRENZEN, LOCKERUNGEN, SEITEN_JE_PROFIL } from './lighthouse-grenzen.mjs'
 import { datenAnfragen, datenZeilen, gelockert, gemessenZeile, gemessenerLcp, groessteAnfragen, kennzahlen, lcpUrsache, mediane, tabelle, ursacheZeilen, verstoesse, zeitleiste, zeitleisteZeilen } from './lighthouse-urteil.mjs'
 
 export const LIGHTHOUSE = 'lighthouse@13.6.0'
@@ -111,7 +111,9 @@ async function messeAlle(basis, seiten, n, chrome) {
 async function main() {
   const profil = arg('profil', 'pr')
   const n = Number(arg('n', 3))
-  const fehlt = hat('dist') ? fehlendeSeiten(path.resolve(arg('dist')), SEITEN) : []
+  const seiten = SEITEN_JE_PROFIL[profil]
+  if (!seiten) throw new Error(`lighthouse: unbekanntes Profil „${profil}“ (pr oder live)`)
+  const fehlt = hat('dist') ? fehlendeSeiten(path.resolve(arg('dist')), seiten) : []
   if (fehlt.length) {
     console.error(`Seitenbau fehlt: ${fehlt.join('; ')}. Zuerst \`npx tsx pipeline/build-share-pages.ts\` (oder \`npm run build:schlank\`) auf dist ausführen; die Messung wurde nicht gestartet.`)
     process.exit(1)
@@ -120,7 +122,7 @@ async function main() {
   const basis = auslieferung?.basis ?? arg('basis', 'https://anime-kalender.de/')
   let gemessen
   try {
-    gemessen = await messeAlle(basis, SEITEN, n, await chromePfad())
+    gemessen = await messeAlle(basis, seiten, n, await chromePfad())
   } finally {
     await auslieferung?.schliessen()
   }

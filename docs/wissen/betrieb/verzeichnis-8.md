@@ -32,3 +32,4 @@ Teile von `docs/wissen/betrieb.md` in der Reihenfolge der Quelle (ungefähr alt 
 - [Zug-Tor: „Frist reicht nicht“ war meist eine Hängepartie (23.12.2026)](zug-tor-frist-und-node-24-23-12-2026.md)
 - [Zug-Tor: gestartet wie in der Kette, ohne Umweg über wirkungslose Dateien (24.12.2026)](zug-tor-startet-wie-check-logic-24-12-2026.md)
 - [Langsamer Paketspiegel riss Prüfungen in die Zeitgrenze (23.12.2026)](apt-frist-23-12-2026.md)
+- [Lighthouse: Saison, Entdecken, News, Abo, Verpasst täglich live, Grenzen nachschärfen (23.12.2026)](lighthouse-reiter-live-23-12-2026.md)

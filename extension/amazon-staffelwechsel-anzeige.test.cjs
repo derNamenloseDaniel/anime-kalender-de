@@ -49,7 +49,7 @@ pruefe('Aufruf in amazon.js', /akPrimeNaechsteStaffel\(gesehen\?\.seite\?\.staff
 /* Punkt 4 */
 const ort = { pathname: '/gp/video/detail/B0CKBMLDTL', search: '?ref_=atv_dp_season_select_s21' }
 const jetzt = ort.pathname + ort.search
-const stand = (gesamt, adresse) => k.akPrimeFolgenStand({ gesamt, fuerAdresse: adresse }, ort)
+const stand = (gesamt, adresse) => k.akPrimeFolgenStand({ gesamt, fuerAdresse: k.akPrimeAdressSchluessel(adresse) }, ort)
 pruefe('gleiche Zahl, alter gegen frischen Stand: verschiedene Kennung', stand(8, '/gp/video/detail/B0C94H534K') !== stand(8, jetzt))
 pruefe('andere Zahl, frisch: verschiedene Kennung', stand(7, jetzt) !== stand(8, jetzt))
 pruefe('ohne Stand: 0|0', k.akPrimeFolgenStand(undefined, ort) === '0|0')

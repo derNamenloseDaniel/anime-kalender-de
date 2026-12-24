@@ -30,10 +30,14 @@ Antworten mit der Startadresse samt Parameter, `amazon.js` verglich roh mit der 
 und warf **jede** Antwort als überholt weg: 0 von 7 Folgen, nie Sparmodus, der 500-ms-Takt
 arbeitete dauerhaft 412 ms (Spitze 956 ms). Daniel sah es als Prime-Tab mit 100 % CPU, Hover
 hakte sekundenlang (Devils' Crest aus „Verpasst?“). Seitdem vergleicht jede Stelle an
-`fuerAdresse` nur den Schlüssel `akPrimeAdressSchluessel(…)` (`amazon-knopf-zeichnen.js`), der
-`autoplay` weglässt; Test `amazon-autoplay-adresse.test.cjs`. Hängt die Seite künftig einen
-weiteren Parameter an Prime-Links, den Amazon wegräumt, gehört er in diesen Schlüssel, und
-`node tools/prime-last-messen.mjs <adresse>` misst vor dem Merge, ob der Sparmodus greift.
+`fuerAdresse` nur den Schlüssel `akPrimeAdressSchluessel(…)` (`amazon-knopf-zeichnen.js`); Test
+`amazon-autoplay-adresse.test.cjs`.
+
+**Derselbe Fehler mit `?tr=de` (24.12.2026).** Zwei Durchgänge, acht Serien, keine gemeldet: „Tonspuren
+nicht gefunden“. Amazon hängt `?tr=de` kurz nach dem Laden **an**; der Schlüssel ließ nur `autoplay` weg.
+Gemessen an Blood-C: Startadresse ohne, Adresszeile mit `?tr=de`, der Mitleser hatte zwölf Folgen, der
+Empfänger warf sie weg; nach dem Neuladen ging es. Seitdem besteht der Schlüssel einer Titelseite nur aus
+**Pfad und Staffel** (`ref_=…_sN`, wie im Leser): Eine Liste bekannter Zusätze läuft Amazon hinterher.
 
 ### Der Takt und sein Sparmodus
 

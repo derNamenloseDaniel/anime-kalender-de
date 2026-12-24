@@ -42,6 +42,8 @@ export interface SammelEintrag {
   terminOffen?: true
   /** Die Anbieter laut „Stream:" — im Klartext. */
   stream: string[]
+  /** Die im Artikel verlinkte Amazon-Seite dieses Titels (`/dp/<ASIN>`), wenn es genau eine ist. */
+  seite?: string
 }
 
 /** Überschriften der Anbieter-Sammelartikel: „Netflix: Alle Anime-Neuzugänge im Oktober 2026" u. ä. */
@@ -62,6 +64,25 @@ export function artikelZeilen(html: string): string {
     .replace(/&nbsp;/g, ' ')
     .replace(/&amp;/g, '&')
     .replace(/[ \t]+/g, ' ')
+}
+
+/**
+ * Hängt je Eintrag die verlinkte Amazon-Seite an: der Abschnitt unter der Zwischenüberschrift mit »Titel« (und Zusatz) nennt
+ * genau eine Kennung. Zwei Kennungen oder keine: kein Feld, die Prüfung sucht dann selbst.
+ */
+export function mitPrimeSeiten(eintraege: SammelEintrag[], html: string): SammelEintrag[] {
+  const bloecke = html.split(/(?=<h[234][\s>])/).slice(1).map((b) => ({
+    kopf: artikelZeilen(b.slice(0, b.indexOf('</h') + 5)).trim(),
+    seiten: new Set([...b.matchAll(/href="https:\/\/www\.amazon\.de\/(?:[^"]*\/)?(?:dp|detail)\/([A-Z0-9]{10,26})/g)].map((m) => m[1]!)),
+  }))
+  return eintraege.map((e) => {
+    const passend = bloecke.filter((b) => {
+      const k = /»(.+?)«\s*(?:[–-]\s*([^()]+?))?\s*(?:\(|$)/.exec(b.kopf)
+      return k?.[1]?.trim() === e.titel && (k[2]?.trim() ?? '') === (e.zusatz ?? '')
+    })
+    const seiten = new Set(passend.flatMap((b) => [...b.seiten]))
+    return seiten.size === 1 ? { ...e, seite: `https://www.amazon.de/dp/${[...seiten][0]}` } : e
+  })
 }
 
 const MONATE: Record<string, number> = {
@@ -317,6 +338,7 @@ export function vorschlaegeAusSammelartikel(
       /* Ausdrücklich auch `false`: Ein Eintrag ohne „Simulcast“-Zeile ist kein Wochenstart (`zeitplanAusVorschlag`). */
       woechentlich: Boolean(e.woechentlich),
       ...(kanalDesVorschlags ? { kanal: kanalDesVorschlags } : {}),
+      ...(e.seite ? { seite: e.seite } : {}),
     })
   }
   return raus

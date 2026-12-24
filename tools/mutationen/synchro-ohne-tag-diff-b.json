@@ -2274,7 +2274,7 @@
     ]
   },
   {
-    "name": "tools/pr-nachrechnen-bot-erzeugt.mjs:158 Objekt-Eigenschaft entfernt 'data/synchro-ankuendigungen.yaml'",
+    "name": "tools/pr-nachrechnen-bot-erzeugt.mjs:159 Objekt-Eigenschaft entfernt 'data/synchro-ankuendigungen.yaml'",
     "aenderungen": [
       {
         "datei": "tools/pr-nachrechnen-bot-erzeugt.mjs",

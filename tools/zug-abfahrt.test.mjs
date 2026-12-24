@@ -7,7 +7,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { ausnahmenZeile, fahrtenHeute, fremdeCommits, holeBotStand, istBotPfad, nachzug } from './zug-abfahrt.mjs'
 import { bereiteFahrt, gitIn, main, start, urteil } from './zug-fahrt.mjs'
-import { BAU_DATEIEN, LISTEN_DATEIEN, mainGewinnt, nenne } from './zug-bau-dateien.mjs'
+import { BAU_DATEIEN, LISTEN_DATEIEN, ZUG_BOT_DATEIEN, mainGewinnt, nenne } from './zug-bau-dateien.mjs'
 
 const fehler = []
 const pruefe = (name, ok, info) => {
@@ -400,7 +400,7 @@ for (const kollision of ACHT) {
 }
 
 {
-  const ja = [...BAU_DATEIEN.filter((d) => d.endsWith('.json')), 'public/data/feeds/all.ics', 'public/data/folgen/1.json', 'public/data/disc/2.json', 'public/data/synopses/3.json', 'public/data/sprecher/4.json', ...LISTEN_DATEIEN]
+  const ja = [...BAU_DATEIEN.filter((d) => d.endsWith('.json')), 'public/data/feeds/all.ics', 'public/data/folgen/1.json', 'public/data/disc/2.json', 'public/data/synopses/3.json', 'public/data/sprecher/4.json', ...LISTEN_DATEIEN, ...ZUG_BOT_DATEIEN]
   const nein = ['public/data/voices/1.json', 'public/data/voices/2.json', 'public/data/blocker.json', 'extension/amazon.js', 'extension/offene-netflix.js.bak', 'data/curated/a.yaml', 'web/src/x.ts', 'public/data/titles.json.bak', 'public/data/feedsx/a.ics', 'public/data/sprecher.jsonx', 'x/public/data/meta.json', 'public/data/meta.json/x']
   pruefe('erzeugte Dateien: main gewinnt', ja.filter((d) => !mainGewinnt(d)).length === 0, ja.filter((d) => !mainGewinnt(d)))
   pruefe('andere Schreiber, Handpflege, ähnliche Namen: main gewinnt nicht', nein.filter(mainGewinnt).length === 0, nein.filter(mainGewinnt))

@@ -25,7 +25,7 @@ function welt({ yaml = zeile(900001), liste = '900001', ziele = [900001], meta =
   datei('public/data/pruefstand.json', JSON.stringify({ anbieter: [{ plattform: 'netflix', ziele: ziele.map((id) => ({ url: seite(id) })) }] }))
   datei('extension/offene-netflix.js', liste)
 }
-const lauf = (skript, ...args) => spawnSync(process.execPath, [join(tools, skript), ...args], { env: { ...process.env, AK_ROOT: wurzel }, encoding: 'utf8' })
+const lauf = (skript, ...args) => spawnSync(process.execPath, [join(tools, skript), ...args], { cwd: tmpdir(), env: { ...process.env, AK_ROOT: wurzel }, encoding: 'utf8' })
 const streng = () => lauf('wiedervorlage-bestand-pruefen.mjs')
 
 try {
@@ -67,6 +67,35 @@ try {
     assert.equal(s.status, 1, `${fall}: streng rot`)
     assert.match(s.stdout, muster, fall)
   }
+  welt({ yaml: '- { anilistId: 900001, platform: netflix\n' })
+  assert.match(streng().stdout, /^✖ data\/erneut-melden\.yaml ist nicht lesbar: [^\n]+\nVERSTÖSSE: 1\n$/, 'die Meldung bleibt einzeilig')
+
+  /* Ohne cartoons.json und meta.json läuft die Prüfung. */
+  welt()
+  rmSync(join(wurzel, 'public/data/cartoons.json'))
+  rmSync(join(wurzel, 'public/data/meta.json'))
+  assert.equal(streng().status, 0, `ohne Nebendateien: grün (${streng().stderr})`)
+
+  /* Nur unter der Adresse oder nur unter der Kennung des Anbieters gelistet: beides zählt. */
+  welt({ liste: seite(900001) })
+  assert.equal(streng().status, 0, 'Liste führt die Adresse')
+  welt({ liste: '{"80063153":{}}' })
+  datei('public/data/titles.json', JSON.stringify([{ id: 900001, titleDe: 'Erster', streams: [{ platform: 'netflix', url: seite(80063153) }] }]))
+  datei('public/data/pruefstand.json', JSON.stringify({ anbieter: [{ plattform: 'netflix', ziele: [{ url: seite(80063153) }] }] }))
+  assert.equal(streng().status, 0, `Liste führt nur die Kennung des Anbieters (${streng().stdout})`)
+
+  /* Titel ohne Weg: Es gilt die Seite seines Termins. */
+  welt({ liste: seite(77) })
+  datei('public/data/titles.json', JSON.stringify([{ id: 900001, titleDe: 'Erster' }]))
+  datei('public/data/releases.json', JSON.stringify([{ titleId: 900001, platform: 'netflix', platformUrl: seite(77) }]))
+  datei('public/data/pruefstand.json', JSON.stringify({ anbieter: [{ plattform: 'netflix', ziele: [{ url: seite(77) }] }] }))
+  assert.equal(streng().status, 0, `Seite nur am Termin (${streng().stdout})`)
+
+  /* Disney+ hat seine eigene Liste. */
+  welt({ yaml: zeile(900001, 'disneyplus') })
+  datei('extension/offene-disney.js', '')
+  assert.match(streng().stdout, /fehlt in: extension\/offene-disney\.js, public\/data\/pruefstand\.json$/m)
+
   welt({ yaml: '# nur Kommentar\n' })
   assert.equal(streng().status, 0, 'leere Datei ist gültig')
 } finally {

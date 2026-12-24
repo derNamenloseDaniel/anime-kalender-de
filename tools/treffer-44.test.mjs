@@ -129,6 +129,7 @@ async function main() {
     for (const breite of [320, 360, 390, 820]) {
       const kontext = await browser.newContext({ viewport: { width: breite, height: 844 }, isMobile: breite < 600, hasTouch: true })
       const seite = await kontext.newPage()
+      await seite.route('**/*', (r) => r.abort())
       for (const [name, html] of Object.entries(seiten)) {
         /* `md:hidden` nimmt die Handy-Navigation ab 768 px weg. */
         if (name === 'nav' && breite >= 768) continue

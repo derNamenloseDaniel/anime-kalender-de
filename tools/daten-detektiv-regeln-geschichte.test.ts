@@ -100,6 +100,19 @@ const keys = (r: ReturnType<typeof lauf>) => r.treffer.map((t) => t.schluessel)
   assert.equal(lauf({ 9: [e('rueckkehr', HEUTE, 'netflix')] }, { titles: [titel(1)] }).geprueft, 0)
 }
 
+
+// ---- gleicher Tag: der zuerst geführte Eintrag zählt; Texte ----
+{
+  const g = { 1: [e('rueckkehr', '2026-12-01', 'netflix'), e('abgang', '2026-12-01', 'netflix')] }
+  const r = lauf(g, { titles: [titel(1)] })
+  assert.deepEqual(keys(r), ['1|netflix'])
+  assert.match(r.treffer[0]!.text, /^Name 1.*: Die Geschichte sagt „am 2026-12-01 bei Netflix auf Deutsch“/)
+  assert.equal(r.name, 'Geschichte widerspricht dem Bestand')
+  assert.match(r.folge, /^Panel erzählt/)
+  const weg_ = lauf({ 1: [e('abgang', '2026-12-01', 'netflix')] }, { titles: [titel(1, [weg('netflix', true)])] })
+  assert.match(weg_.treffer[0]!.text, /^Name 1.*: Die Geschichte sagt „bei Netflix seit 2026-12-01 weg“/)
+}
+
 // ---- läuft im täglichen Lauf ----
 const leer = { heute: HEUTE, titles: [], ohneSynchro: [], cartoons: [], releases: [], events: [], franchises: {}, news: [] }
 assert.ok(regelnSeite(leer as unknown as Bestand).some((r) => r.id === 'DD-61'))

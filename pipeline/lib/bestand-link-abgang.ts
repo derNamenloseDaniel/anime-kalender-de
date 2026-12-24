@@ -12,7 +12,7 @@ import { andererBesitzer } from './bestand-betroffen.ts'
 import { adressGleich, adressKern, dubKey, type DubCheck } from './dub-confirmed.ts'
 import { handStichtGegenLink, istTot, juengsteJeKern, type LinkBefund } from './link-befund.ts'
 
-type MitStreams = Pick<Title, 'id' | 'titleDe' | 'titleEn' | 'titleRomaji' | 'streams'>
+export type MitStreams = Pick<Title, 'id' | 'titleDe' | 'titleEn' | 'titleRomaji' | 'streams'>
 
 
 /** Handseite der Regel: Belege aus `dub-confirmed.yaml` und der Weg-Stempel aus `verweise-von-hand.yaml` (Adresskern → belegtAm). */
@@ -22,7 +22,7 @@ export interface HandStand {
 }
 
 /** Der jüngste Beleg mit Aussage (`dub` oder `available`) für genau diese Adresse; der Bau wählt über `belegFuer` ebenso den jüngsten. */
-function handBelegFuer(belege: readonly DubCheck[], titelId: number, platform: string, url: string): DubCheck | undefined {
+export function handBelegFuer(belege: readonly DubCheck[], titelId: number, platform: string, url: string): DubCheck | undefined {
   const passend = belege.filter(
     (b) => dubKey(b.anilistId, b.platform) === dubKey(titelId, platform) && (typeof b.dub === 'boolean' || b.available === false) && b.url && adressGleich(b.url, url),
   )
@@ -63,8 +63,13 @@ export function linkAbgaenge(
 
 /** Der Hauptbestand eines Commits samt Streams; ohne Git oder Datei leer (dann erklärt die Wache nichts). */
 export function bestandAusCommit(wurzel: string, stand = 'HEAD'): MitStreams[] {
+  return bestandAusObjekt(wurzel, `${stand}:public/data/titles.json`)
+}
+
+/** Wie `bestandAusCommit`, für jeden Git-Verweis auf eine Titeldatei (auch die Prüfsumme ihres Inhalts). */
+export function bestandAusObjekt(wurzel: string, objekt: string): MitStreams[] {
   try {
-    const text = execFileSync('git', ['show', `${stand}:public/data/titles.json`], {
+    const text = execFileSync('git', ['show', objekt], {
       cwd: wurzel,
       encoding: 'utf8',
       maxBuffer: 256 * 1024 * 1024,

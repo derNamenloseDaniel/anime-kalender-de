@@ -502,8 +502,6 @@ detektiv-conan-box1-30th-anniversary 2970d56802
 detektiv-conan-film-27-joyn 3065381dcd
 detektiv-conan-film-27-prosieben-maxx d593d6630c
 detektiv-conan-film-28-disc fb09f813cd
-detektiv-conan-folge-1-150-crunchyroll 3440729a37
-detektiv-conan-folge-151-235-crunchyroll d69aa57a54
 detektiv-conan-folge-484-486-crunchyroll cf77281fc5
 detektiv-conan-movie-29-kino e2f78fb287
 devil-may-cry-s2-netflix 12b59ea07b

@@ -85,6 +85,13 @@ function setzeAnbieterStand({ releases, events, titles, meta, ohneAngebot }: Pic
   log(`Vor der Rückkehr gemessen: ${alt.size} Titel und Anbieter, ${wege} Weg(e) ohne Folgenangabe`)
 }
 
+/** Die Ausgaben neben dem Datensatz: Wochendatei, Termine für den Worker, Patch Notes. */
+function schreibeNebenausgaben(): void {
+  schreibeWochenDatei()
+  schreibeWorkerTermine()
+  schreibePatchnotes()
+}
+
 export function schreibeDatensatz({
   allTitles,
   releases,
@@ -161,8 +168,6 @@ export function schreibeDatensatz({
   gleicheKernAngebotSeitAn(slim)
   const { newsFuerRss } = schreibeKernUndNews({ releases, events, titles, meta, bekannteSeiten })
   ergaenzeKennungen(); ergaenzeTitelRang()
-  schreibeWochenDatei()
-  schreibeWorkerTermine()
-  schreibePatchnotes()
+  schreibeNebenausgaben()
   return { newsFuerRss }
 }

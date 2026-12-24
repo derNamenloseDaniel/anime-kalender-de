@@ -415,8 +415,9 @@ export interface Title {
     synchro?: boolean
     /** Der deutsche Dub wurde abgebrochen: nur ein Teil ist synchronisiert (Zahl unbekannt). */
     teil?: boolean
-    /** Woher das Datum stammt, wenn nicht von aniSearch (19.09.2026: Wikipedia-Episodenliste). */
-    quelle?: 'wikipedia' | 'disc'
+    /** Woher das Datum stammt, wenn nicht von aniSearch (Wikipedia-Episodenliste, Disc; `beleg` mit `spaetestens`: an `von` lief es schon, Beginn unbekannt). */
+    quelle?: 'wikipedia' | 'disc' | 'beleg'
+    spaetestens?: true
   }
   /** Angekündigter Simulcast ohne deutsche Fassung (`data/ankuendigungen.yaml`), siehe `shared/ankuendigung-typ.ts`. */
   ankuendigung?: TitelAnkuendigung
@@ -430,8 +431,7 @@ export interface Title {
   /** Ende der japanischen Ausstrahlung als ISO-Datum, falls bekannt. */
   jpEnd?: string; jpStartTag?: string // nur im Bau: genauer japanischer Starttag (Tag, nicht Monat); wird nicht ausgeliefert
   /**
-   * Kleinste AniList-ID der zusammenhängenden Reihe (Vorgänger/Nachfolger).
-   * Dient dazu, Staffeln derselben Serie zu einer Karte zu bündeln.
+   * Kleinste AniList-ID der zusammenhängenden Reihe (Vorgänger/Nachfolger). Dient dazu, Staffeln derselben Serie zu einer Karte zu bündeln.
    */
   franchiseId?: number
   /** Hängt an einem anderen Teil der Reihe (AniList `PARENT`) und zählt nicht als Staffel; wie `FranchiseMember.beiwerk`. */

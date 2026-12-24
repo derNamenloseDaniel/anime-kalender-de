@@ -37,7 +37,7 @@ function tagDerBelegtenFolge(t: Title, releases: Release[]): string | undefined 
  */
 export function deutscheAngabe(t: Title, releases: Release[] | undefined): DeutschAngabe {
   if (!hatDeutsch(t)) return {}
-  const erstausgabe = t.deErstausgabe?.synchro ? ganzerTag(t.deErstausgabe.von) : undefined
+  const erstausgabe = t.deErstausgabe?.synchro && !t.deErstausgabe.spaetestens ? ganzerTag(t.deErstausgabe.von) : undefined
   const deVon = [erstausgabe, tagDerBelegtenFolge(t, releases ?? [])].filter(Boolean).sort()[0]
   const anbieter = anbieterVon(t, releases)
   return {

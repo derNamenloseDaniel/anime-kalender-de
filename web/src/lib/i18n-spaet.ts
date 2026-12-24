@@ -9,6 +9,7 @@ import { TEXTE_ANTWORT } from './i18n-antwort.ts'
 export const TEXTE_SPAET = {
   ...TEXTE_ANTWORT,
   'antwort.teilweiseOhneZahl': 'Teilweise auf Deutsch — die Synchro wurde abgebrochen',
+  'antwort.deSeitBeleg': 'An diesem Tag lief es laut unserer Prüfung schon auf Deutsch. Seit wann genau, ist nicht belegt.',
   'antwort.deSeitDisc': 'Die deutsche Tonspur steht bei der Disc-Ausgabe laut aniSearch (Bonus oder Teil der Ausgabe) — ob dieses Werk selbst gesprochen ist, ist nicht je Titel belegt.',
   'antwort.angebotRelativ': 'im Angebot {rel}, am {tag} den {datum}.',
   'antwort.angebotDatum': 'im Angebot ab {tag} den {datum}.',
@@ -249,6 +250,7 @@ export const TEXTE_SPAET = {
   'bereich.tv': 'TV',
   'bereich.unbekannt': 'Weitere',
   'antwort.deSeit': 'Auf Deutsch seit {datum}',
+  'antwort.deSpaetestens': 'Auf Deutsch spätestens seit {datum}',
   'antwort.deZeitraum': 'Auf Deutsch erschienen {zeitraum}',
   'antwort.deZeitraumPublisher': 'Auf Deutsch erschienen {zeitraum} · {publisher}',
   'antwort.deSeitFremd': 'aniSearch nennt {datum}',

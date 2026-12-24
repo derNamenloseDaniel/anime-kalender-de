@@ -41,7 +41,8 @@ import { schliesseSpaeteLuecken } from './urteil-schliesst-luecken.ts'
 import { streicheGesperrteBelegeImBau } from './gesperrte-belege-streichen.ts'
 import { uebernehmeSpaeteBefunde } from './offene-befunde-spaet.ts'
 import { log } from '../lib/util.ts'
-import { loadDubChecks } from '../lib/dub-confirmed.ts'
+import { loadDubChecks, roheHandbelege } from '../lib/dub-confirmed.ts'
+import { setzeSpaetestensSeit } from './erstausgabe-spaetestens.ts'
 import { kennzeichneGemeldet } from '../../shared/anbieter-stand.ts'
 import { entferneUeberholteHinweise } from './13-0-stand-vor-hinweis.ts'
 import { markiereNummernspruengeImBau } from './nummernsprung-markieren.ts'
@@ -110,6 +111,7 @@ export function schreibeDatensatz({
   kennzeichneBelegeAusDateien(allTitles, motnTon, releases)
   streicheGesperrteBelegeImBau(allTitles)
   streicheKuenftigeErstausgabeImBau(allTitles)
+  setzeSpaetestensSeit(allTitles, roheHandbelege())
   entferneUeberholteHinweise(allTitles)
   markiereNummernspruengeImBau(allTitles)
   setzeAnbieterStand({ releases, events, titles, meta, ohneAngebot })

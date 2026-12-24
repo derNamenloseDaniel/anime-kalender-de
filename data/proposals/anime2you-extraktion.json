@@ -3897,6 +3897,11 @@
       "am": "2026-12-17",
       "vorschlaege": 1
     },
+    "1086509": {
+      "am": "2026-12-24",
+      "vorschlaege": 0,
+      "grund": "Manga-Buch, kein Anime-Termin"
+    },
     "1086582": {
       "am": "2026-12-18",
       "vorschlaege": 1
@@ -4241,6 +4246,10 @@
       "am": "2026-12-23",
       "vorschlaege": 15
     },
+    "1088449": {
+      "am": "2026-12-24",
+      "vorschlaege": 3
+    },
     "1088467": {
       "am": "2026-12-23",
       "vorschlaege": 15
@@ -4417,6 +4426,11 @@
     "1089322": {
       "am": "2026-12-24",
       "vorschlaege": 1
+    },
+    "1089348": {
+      "am": "2026-12-24",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
     }
   },
   "vorschlaege": [

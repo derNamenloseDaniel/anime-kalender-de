@@ -22,7 +22,7 @@ Das Tor selbst an PR 7918, im Wechsel auf 4 Kernen, die andere Läufe mitbenutzt
 
 | Fall | vorher | nachher |
 |---|---|---|
-| vor dem Nachzug | ohne Lauf abgesagt, 52 von 209 offen | 91 gewählt, geplant 303 von 510 s; grün 91, 90 und 89, die zwei langen offen |
+| vor dem Nachzug | ohne Lauf abgesagt, 52 von 209 offen | 91 gewählt, geplant 303 von 510 s; grün 91 (108 s), bei weniger Rechenzeit 90 und 89, offen die zwei langen |
 | nach dem Nachzug | 82 und 63 von 248 grün, 166 und 184 offen | 103 gewählt, geplant 203 s; grün 103 (78 s), 103 (62 s) und 100 |
 
 Lang sind `pr-vorpruefung-lauf.test.mjs` (82 s in der Kette) und `pr-einreichen.test.mjs` (39 s): Sie bestimmen, wie viel Luft bleibt. Beide liefen im Tor auf GitHub schon durch (PR 7887, 66 von 66, Lauf 51359812775).

@@ -34,16 +34,18 @@ function gitOk(ordner, args, optionen) {
   return r
 }
 
-/** Inhalte zu `eintraege` ([Name, Objekt]) als Map Name -> Text; null, wo es das Objekt nicht gibt. Ein `cat-file --batch` für alle. */
+/** Inhalte zu `eintraege` ([Name, Objekt]) als Map Name -> Text; null, wo keine Datei liegt (nichts oder ein Ordner). Ein `cat-file --batch` für alle. */
 function leseObjekte(ordner, eintraege) {
   const { roh } = gitOk(ordner, ['cat-file', '--batch'], { input: eintraege.map(([, objekt]) => `${objekt}\n`).join('') })
   const texte = new Map()
   let von = 0
   for (const [name] of eintraege) {
     const zeile = roh.indexOf(10, von)
-    const laenge = /^[0-9a-f]{40} blob (\d+)$/.exec(roh.subarray(von, zeile).toString('utf8'))?.[1]
-    texte.set(name, laenge === undefined ? null : roh.subarray(zeile + 1, zeile + 1 + Number(laenge)).toString('utf8'))
-    von = laenge === undefined ? zeile + 1 : zeile + Number(laenge) + 2
+    const [, art, laenge] = /^[0-9a-f]{40} (\w+) (\d+)$/.exec(roh.subarray(von, zeile).toString('utf8')) ?? []
+    const ende = zeile + 1 + Number(laenge ?? 0)
+    texte.set(name, art === 'blob' ? roh.subarray(zeile + 1, ende).toString('utf8') : null)
+    // Hinter einem Inhalt steht ein Zeilenende, hinter „missing“ nichts
+    von = art === undefined ? ende : ende + 1
   }
   return texte
 }

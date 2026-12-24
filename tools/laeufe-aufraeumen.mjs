@@ -44,6 +44,7 @@ import { zugFrachtZeilen } from './zug-fracht.mjs'
 import { weichWache } from './wache-weicher-schritt.mjs'
 import { serienWache } from './wache-weicher-serie.mjs'
 import { zurueckgehaltenZeilen } from './sammel-zurueckhalten.mjs'
+import { lesestandZeilen } from './wache-lesestand.mjs'
 import { waechterAlarmZeilen } from './waechter-alarm-zeilen.mjs'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
@@ -177,6 +178,7 @@ async function main() {
   const quellenZeilen = eskalationsText(gesundheitsDatei(), Date.now(), fixZusatz(wurzel()), (name) => wartendeAus(name, wurzel()))
   for (const zeile of quellenZeilen) console.log(zeile)
   for (const zeile of zurueckgehaltenZeilen(wurzel())) console.log(zeile)
+  for (const zeile of lesestandZeilen(wurzel(), Date.now())) console.log(zeile)
   for (const zeile of weichWache(ghStapel, REPO, wurzel(), Date.now(), weichSpeicher())) console.log(zeile)
   for (const zeile of serienWache(ghStapel, REPO, wurzel(), Date.now(), weichSpeicher())) console.log(zeile)
   for (const zeile of prueferZeilen(gh, REPO)) console.log(zeile)

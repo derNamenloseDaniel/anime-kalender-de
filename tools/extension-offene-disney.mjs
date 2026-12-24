@@ -20,7 +20,8 @@ import { writeFileSync } from 'node:fs'
 import { resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-const wurzel = resolve(dirname(fileURLToPath(import.meta.url)), '..')
+// AK_ROOT: Kulissentest (tools/prueflisten-antwort-ab.test.mjs), wie bei den beiden anderen Erzeugern.
+const wurzel = process.env.AK_ROOT ?? resolve(dirname(fileURLToPath(import.meta.url)), '..')
 import { antwortAb, verdachtHinweis, verdachtRang, verdachtsfaelle } from './verdacht.mjs'
 import { ausgeblendet, brauchtUrteil, eintragsInfo, ladeBestand, ladeCartoons, nachRang, wartet } from './pruef-bestand.mjs'
 /** Verweise, denen eine zweite Quelle widerspricht — siehe `verdacht.mjs`. */

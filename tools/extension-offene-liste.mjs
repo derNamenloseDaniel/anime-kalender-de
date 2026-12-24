@@ -416,6 +416,7 @@ for (const [id, eintraege] of nachRang(jeAdresse, 'netflix')) {
     continue
   }
   offen[id] = {
+    ...(verdacht ? { wiedervorlage: verdachtHinweis(verdacht), ...antwortAb(verdacht) } : {}),
     titel: sortiert[0].t.titleDe ?? sortiert[0].t.titleEn ?? sortiert[0].t.titleRomaji ?? '',
     asId: sortiert[0].t.anisearchId ?? null,
     asTitel: sortiert[0].t.id,

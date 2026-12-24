@@ -1,0 +1,7 @@
+[
+  {"name":"Kontrolle unmutiert (antwortAb)","aenderungen":[],"tests":["node tools/prueflisten-antwort-ab.test.mjs"]},
+  {"name":"antwortAb fehlt in der Disney+-Liste","aenderungen":[{"datei":"tools/extension-offene-disney.mjs","suche":", ...antwortAb(verdacht) }","ersetze":" }"}],"tests":["node tools/prueflisten-antwort-ab.test.mjs"]},
+  {"name":"antwortAb fehlt in der Prime-Liste","aenderungen":[{"datei":"tools/verdacht.mjs","suche":"erneut: verdachtHinweis(v), ...antwortAb(v),","ersetze":"erneut: verdachtHinweis(v),"}],"tests":["node tools/prueflisten-antwort-ab.test.mjs"]},
+  {"name":"antwortAb fehlt bei Netflix mit Staffelzahlen","aenderungen":[{"datei":"tools/extension-offene-liste.mjs","suche":"\n    offen[id] = {\n      ...(verdacht ? { wiedervorlage: verdachtHinweis(verdacht), ...antwortAb(verdacht) } : {}),","ersetze":"\n    offen[id] = {"}],"tests":["node tools/prueflisten-antwort-ab.test.mjs"]},
+  {"name":"antwortAb fehlt bei Netflix ohne Staffelzahlen","aenderungen":[{"datei":"tools/extension-offene-liste.mjs","suche":"\n  offen[id] = {\n    ...(verdacht ? { wiedervorlage: verdachtHinweis(verdacht), ...antwortAb(verdacht) } : {}),","ersetze":"\n  offen[id] = {"}],"tests":["node tools/prueflisten-antwort-ab.test.mjs"]}
+]

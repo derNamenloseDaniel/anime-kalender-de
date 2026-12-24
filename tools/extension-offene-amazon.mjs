@@ -41,7 +41,7 @@ import yaml from 'js-yaml'
 import { belegeJeTitel, nurWegOhneSeite, wartendeTitel } from '../pipeline/lib/prime-wartet-termin.ts'
 import { mitFaelligen } from './prime-faellig.mjs'
 import { todayIso } from '../shared/time.ts'
-import { antwortAb, verdachtsFelder, verdachtHinweis, verdachtsfaelle } from './verdacht.mjs'
+import { verdachtsFelder, verdachtHinweis, verdachtsfaelle } from './verdacht.mjs'
 import { ausgeblendet, brauchtUrteil, eintragsInfo, ladeBestand, ladeCartoons, nachRang, regeln, wartet } from './pruef-bestand.mjs'
 import { nachschlagVon } from './prime-nachschlag.mjs'
 import { kennung, listenName, mitTeilnummer, suchbegriffAus } from './prime-liste-namen.mjs'
@@ -455,7 +455,7 @@ for (const t of titel) {
     suche[s.url] = {
       titel: angezeigt,
       /* `erneut` wie bei den Titelseiten — das Feld, das die Erweiterung liest. */
-      ...(verdacht ? { erneut: verdachtHinweis(verdacht), ...antwortAb(verdacht) } : {}),
+      ...(verdacht ? { erneut: verdachtHinweis(verdacht) } : {}),
       /*
         Der Begriff, mit dem wirklich gesucht wird — deutscher Titel zuerst,
         Englisch nur als Rückfall, Gattungswörter raus.

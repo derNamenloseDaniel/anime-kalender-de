@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-12-24T04:48:18.984Z",
+ "erzeugtAm": "2026-12-24T06:31:16.582Z",
  "anbieter": [
   {
    "name": "Amazon",
@@ -753,8 +753,8 @@
    "name": "Disney+",
    "plattform": "disneyplus",
    "gemeldet": 207,
-   "gesamt": 263,
-   "offen": 56,
+   "gesamt": 264,
+   "offen": 57,
    "ohneSeite": 13,
    "ziel": "https://www.disneyplus.com/browse/entity-27cceaed-30a3-4922-8a7e-36393f00658a",
    "ziele": [
@@ -767,6 +767,10 @@
      "url": "https://www.disneyplus.com/browse/entity-b7115365-988a-4ffc-b4d3-8f4d9f4ea616",
      "titel": "Randy Cunningham - Der Ninja aus der 9. Klasse",
      "hinweis": "Staffeln unklar: TMDB zählt 100 Folgen insgesamt, der Anbieter kann sie anders schneiden"
+    },
+    {
+     "url": "https://www.disneyplus.com/de-de/browse/entity-dea589b3-2f6d-4991-a875-c67d625a4e37",
+     "titel": "Disney Twisted-Wonderland: Die Serie - Episode of Heartslabyul"
     },
     {
      "url": "https://www.disneyplus.com/browse/entity-6037d617-2654-40c0-8d8c-3ac8384ca4cd",
@@ -859,7 +863,8 @@
     {
      "url": "https://www.disneyplus.com/browse/entity-bc3e4917-124a-4a76-94c5-a97e816f7803",
      "titel": "Om Nom Geschichten",
-     "hinweis": "Staffeln unklar: TMDB zählt 281 Folgen insgesamt, der Anbieter kann sie anders schneiden"
+     "hinweis": "Staffeln unklar: TMDB zählt 281 Folgen insgesamt, der Anbieter kann sie anders schneiden",
+     "seit": "2026-12-14"
     },
     {
      "url": "https://www.disneyplus.com/browse/entity-40e21824-c423-4293-a524-0a1e77ea7a40",
@@ -889,7 +894,6 @@
     "be391742-6617-42ad-b53a-be368ee73335": 24,
     "3AHbeFV7Lqvn": 25,
     "5AiiTRJ7OaKg": 9,
-    "dea589b3-2f6d-4991-a875-c67d625a4e37": 8,
     "52e7dbe7-b28a-428a-963e-acfaa81b4ba6": 12,
     "0e46c665-5191-407f-8dc5-e22a0095578c": 100,
     "4XHzb6tQBRtd": 12,

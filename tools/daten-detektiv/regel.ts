@@ -19,6 +19,8 @@ export interface Regel {
   treffer: Treffer[]
   /** Wie viele Einheiten geprüft wurden (Nenner für die Quote). */
   geprueft: number
+  /** Was die Zusammenfassung zusätzlich nennt, ohne dass es ein Fund ist. */
+  hinweis?: string
 }
 
 export const regel = (id: string, name: string, folge: string, geprueft: number, treffer: Treffer[]): Regel => ({ id, name, folge, geprueft, treffer })

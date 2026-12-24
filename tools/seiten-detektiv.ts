@@ -1,6 +1,6 @@
 /**
  * Seiten-Detektiv (21.12.2026): rechnet jede abgeleitete Anzeige der Seite mit den Funktionen der Oberfläche und hält zwei Anzeigen derselben Tatsache
- * gegeneinander (`tools/daten-detektiv/regeln-seite*.ts`, DD-27 bis DD-59). Liest `public/data` und `data/`, schreibt nur die Ergebnisdatei.
+ * gegeneinander (`tools/daten-detektiv/regeln-seite*.ts`, DD-27 bis DD-61). Liest `public/data` und `data/`, schreibt nur die Ergebnisdatei.
  * Funde, die `data/detektiv-bekannt.json` entscheidet (`SEITEN_MIT_ENTSCHEID`), zählen bis zum Ablauf nicht mit.
  * Endet mit Exit 0, auch bei Funden: Funde sind Meldungen (`tools/seiten-detektiv-melden.mjs`), kein Rot; nur ein Absturz macht den Lauf rot.
  *
@@ -26,7 +26,7 @@ const ergebnis = {
   stand: new Date().toISOString(),
   heute,
   datensatz: b.meta.generatedAt,
-  regeln: regeln.map((r) => ({ id: r.id, name: r.name, folge: r.folge, geprueft: r.geprueft, messung: MESSUNG.has(r.id), anzahl: r.treffer.length, entschieden: r.entschieden, treffer: r.treffer })),
+  regeln: regeln.map((r) => ({ id: r.id, name: r.name, folge: r.folge, geprueft: r.geprueft, messung: MESSUNG.has(r.id), anzahl: r.treffer.length, hinweis: r.hinweis, entschieden: r.entschieden, treffer: r.treffer })),
 }
 writeFileSync(argument('--aus') ?? 'seiten-detektiv.json', JSON.stringify(ergebnis, null, 1))
-for (const r of ergebnis.regeln) console.log(`${r.id} ${r.name}: ${r.anzahl} / ${r.geprueft}${r.messung ? ' (Messung)' : ''}${r.entschieden ? ` (${r.entschieden} entschieden)` : ''}`)
+for (const r of ergebnis.regeln) console.log(`${r.id} ${r.name}: ${r.anzahl} / ${r.geprueft}${r.messung ? ' (Messung)' : ''}${r.hinweis ? ` – ${r.hinweis}` : ''}${r.entschieden ? ` (${r.entschieden} entschieden)` : ''}`)

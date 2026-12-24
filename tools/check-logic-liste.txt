@@ -425,6 +425,7 @@ pipeline/check-handbeleg-fast-doppel-ratsche.ts
 pipeline/check-handbeleg-fast-doppel.ts
 pipeline/check-handbeleg-fremde-adresse.ts
 pipeline/check-handbeleg-gegen-messung.ts
+pipeline/check-netflix-platz.ts
 pipeline/check-handbeleg-hinter-toggle.ts
 pipeline/check-handbeleg-invariante-lauf.ts
 pipeline/check-handbeleg-note-asin-lauf.ts
@@ -1268,6 +1269,7 @@ tools/daten-detektiv-regeln-zeit.test.ts
 tools/daten-detektiv-regeln-verpasst.test.ts
 tools/daten-detektiv-regeln-faellig.test.ts
 tools/rueckkehr-nachmessen.test.ts
+tools/daten-detektiv-regeln-geschichte.test.ts
 tools/daten-detektiv-regeln-ungemessen.test.ts
 tools/daten-detektiv-regeln-vollmeldung.test.ts
 tools/daten-detektiv-seite-laden.test.ts

@@ -1,0 +1,11 @@
+[
+  {"name":"Kontrolle (unmutiert)","tests":["npx tsx pipeline/check-netflix-platz.ts"],"aenderungen":[]},
+  {"name":"09-7-abschluss.ts:65 Zählung ohne Tag rettet alles","tests":["npx tsx pipeline/check-netflix-platz.ts"],"aenderungen":[{"datei":"pipeline/bau/09-7-abschluss.ts","zeile":65,"suche":"if (!gemeldetAm) return false","ersetze":"if (!gemeldetAm) return true"}]},
+  {"name":"09-7-abschluss.ts:67 Termin eines anderen Titels rettet","tests":["npx tsx pipeline/check-netflix-platz.ts"],"aenderungen":[{"datei":"pipeline/bau/09-7-abschluss.ts","zeile":67,"suche":"r.titleId === title.id && ","ersetze":""}]},
+  {"name":"09-7-abschluss.ts:67 Termin bei anderem Anbieter rettet","tests":["npx tsx pipeline/check-netflix-platz.ts"],"aenderungen":[{"datei":"pipeline/bau/09-7-abschluss.ts","zeile":67,"suche":"r.platform === stream.platform && ","ersetze":""}]},
+  {"name":"09-7-abschluss.ts:67 geschätzter Termin rettet","tests":["npx tsx pipeline/check-netflix-platz.ts"],"aenderungen":[{"datei":"pipeline/bau/09-7-abschluss.ts","zeile":67,"suche":"!r.schedule.estimated && ","ersetze":""}]},
+  {"name":"09-7-abschluss.ts:67 Termin ohne Tag rettet","tests":["npx tsx pipeline/check-netflix-platz.ts"],"aenderungen":[{"datei":"pipeline/bau/09-7-abschluss.ts","zeile":67,"suche":"(r.schedule.firstEpisodeDate ?? '') >= gemeldetAm","ersetze":"(r.schedule.firstEpisodeDate ?? '9') >= gemeldetAm"}]},
+  {"name":"09-7-abschluss.ts:67 Tag der Zählung zählt nicht","tests":["npx tsx pipeline/check-netflix-platz.ts"],"aenderungen":[{"datei":"pipeline/bau/09-7-abschluss.ts","zeile":67,"suche":"?? '') >= gemeldetAm","ersetze":"?? '') > gemeldetAm"}]},
+  {"name":"09-7-abschluss.ts:67 jeder Termin rettet","tests":["npx tsx pipeline/check-netflix-platz.ts"],"aenderungen":[{"datei":"pipeline/bau/09-7-abschluss.ts","zeile":67,"suche":"(r.schedule.firstEpisodeDate ?? '') >= gemeldetAm","ersetze":"true"}]},
+  {"name":"09-7-abschluss.ts:126 Zugang nach der Zählung zählt nicht","tests":["npx tsx pipeline/check-netflix-platz.ts"],"aenderungen":[{"datei":"pipeline/bau/09-7-abschluss.ts","zeile":126,"suche":" && !kamNachDerZaehlung(e, releases, gemeldetAm)","ersetze":""}]}
+]

@@ -23,7 +23,9 @@ auch gegen die Client-Anweisung (Skill `links-im-windows-client`). **Ausnahme: i
 Daniel in VS Code öffnet, relativ** (`../berichte/x.md`) — die Markdown-Vorschau rendert `file:`-Links
 nicht als Link (10.10.2026). `stand.md` (liest die Mod) bleibt bei `file:///`. Jede Aufforderung, etwas
 anzufassen, verlinkt das Ziel der Handlung (bei „Rechtsklick auf Datei" den Ordner); Stellen in
-einer Anwendung mit Route („Detail-Panel", `#/quellen`).
+einer Anwendung mit Route („Detail-Panel", `#/quellen`). Titelseiten heißen `/t/<eigene Nummer>/` (erste Zahl
+je Eintrag in `data/kennungen.json`), nie AniList-Kennung: `/t/21/` ist Evangelion, nicht One Piece. Vor dem
+Verschicken den `<title>` der Seite lesen, HTTP 200 genügt nicht (24.12.2026).
 
 **Aufträge an Daniel sind strukturiert und einen Klick vom Ziel entfernt:** nummeriert, je Punkt
 ein geprüfter Link, der den Zustand schon trägt (Seite, Titel, Filter), dazu Vorher, Erwartet

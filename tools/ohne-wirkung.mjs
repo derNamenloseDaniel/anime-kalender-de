@@ -20,7 +20,7 @@ const IMPORTZIEL = /(?:\bfrom\s*|\bimport\s*\(?\s*|\brequire\s*\(\s*)['"`][^'"`\
 const STERN = /\*\s*(?:as\s+[\w$]+\s*)?from\s*['"`]([^'"`\n]+)['"`]/g
 const ORDNERGANG = /\breaddir|\bglob|\bls-files\b/
 
-/** Der Code ohne Typen und Kommentare in einheitlicher Schreibweise, null = der Parser liest ihn nicht (oder diese Node-Fassung kann es nicht: ab 26 fehlt `transform`). */
+/** Der Code ohne Typen und Kommentare in einheitlicher Schreibweise, null = der Parser liest ihn nicht (auch: es gibt die Datei dort nicht, oder diese Node-Fassung kann es nicht: ab 26 fehlt `transform`). */
 export function codeKern(text) {
   try {
     return modul.stripTypeScriptTypes(text, { mode: 'transform' })
@@ -47,7 +47,7 @@ const stamm = (pfad) => posix.basename(pfad).replace(/\.\w+$/, '')
 const mitStern = (texte, pfad) => [...texte.values()].some((t) => t.includes(stamm(pfad)) && [...t.matchAll(STERN)].some((m) => stamm(m[1]) === stamm(pfad)))
 
 function ohneWirkung(pfad, alt, neu, texte) {
-  if (!VERGLEICHBAR.test(pfad) || typeof alt !== 'string' || typeof neu !== 'string') return false
+  if (!VERGLEICHBAR.test(pfad)) return false
   const [a, b] = [codeKern(alt), codeKern(neu)]
   if (a === null || b === null) return false
   return a === b || (nurExportDazu(a, b) && !mitStern(texte, pfad))

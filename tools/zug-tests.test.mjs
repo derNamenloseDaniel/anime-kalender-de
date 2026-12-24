@@ -8,6 +8,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { neueBuehne, testUmgebung } from './zug-tests-buehne.mjs'
+import { PLAETZE } from './zug-tests-lauf.mjs'
 import { FRISCH_MS, GEGENPROBE_MS, TESTS_FRIST_MS, fahreImKind, istFrisch, zugTestsTor } from './zug-tests.mjs'
 
 let fehler = 0
@@ -176,6 +177,14 @@ const text = (u) => u.zeilen.join('\n')
   pruefe('ebenso, wenn die wirkungslose Änderung auf zug liegt', andersrum.tor(kopf).zeilen[0] === zeile && andersrum.laeufe.length === 0, andersrum.laeufe)
   const zuViel = aufbau(zug2, auchZweit, { plaetze: 0 }).tor(auchZweit)
   pruefe('reicht die Frist nicht, steht die Zeile auch beim Nachziehen', zuViel.art === 'nachziehen' && zuViel.zeilen.join().startsWith('1 Prüfungen entfallen'), zuViel)
+}
+{
+  // Je Platz passt genau eine Prüfung von 102 s (85 % der Frist) in den Plan; eine mehr als Plätze bleibt offen
+  const namen = Array.from({ length: PLAETZE + 1 }, (_, i) => `last-${i}.test.mjs`)
+  const last = commit(quelle, basis, 'last', { 'tools/pruef-dauern.json': JSON.stringify({ tests: Object.fromEntries(namen.map((n) => [n, 102])) }), ...Object.fromEntries(namen.map((n) => [`tools/${n}`, "import './sicht.ts'\n"])) })
+  const pille = commit(quelle, basis, 'pille', { 'shared/pille.ts': WIE_7795['shared/pille.ts'] })
+  const u = aufbau(last, pille).ohneBuehne(pille)
+  pruefe('geplant wird mit den Plätzen des Läufers', u.art === 'nachziehen' && u.grund.startsWith(`Frist 120 s reicht nicht für 1 von ${PLAETZE + 1} Prüfungen`), u)
 }
 {
   const daten = commit(quelle, basis, 'daten', { 'tools/daten.json': '{"a":1}' })

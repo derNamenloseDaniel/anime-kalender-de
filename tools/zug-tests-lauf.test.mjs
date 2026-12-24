@@ -4,7 +4,8 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { auszug, fahre } from './zug-tests-lauf.mjs'
+import { POOLGROESSE } from './arbeiterpool.mjs'
+import { PLAETZE, auszug, fahre } from './zug-tests-lauf.mjs'
 
 let anzahl = 0
 function gleich(name, ist, soll) {
@@ -74,6 +75,18 @@ function gleich(name, ist, soll) {
   } finally {
     rmSync(wurzel, { recursive: true, force: true })
   }
+}
+{
+  let jetzt = 0
+  let hoechstens = 0
+  const starte = async () => {
+    hoechstens = Math.max(hoechstens, ++jetzt)
+    await new Promise((r) => setImmediate(r))
+    jetzt--
+    return { status: 0, teile: [] }
+  }
+  await fahre({ ort: { art: 'direkt', baum: '/b' }, fristMs: 10_000, pruefungen: Array.from({ length: 20 }, (_, i) => ({ pfad: `${i}.mjs`, tsx: false, dauer: 1 })) }, { env: {}, starte, jetzt: () => 0 })
+  gleich('Läufer: gleichzeitig eine mehr als Kerne, höchstens sechs', [hoechstens, PLAETZE], [Math.min(6, POOLGROESSE + 1), Math.min(6, POOLGROESSE + 1)])
 }
 gleich('Auszug: Fehlerzeile zuerst, dann der Schluss', auszug([[2, `AssertionError [ERR_ASSERTION]: verschiedene Tage\n${Array.from({ length: 9 }, (_, i) => `z${i}`).join('\n')}\n`]]), ['AssertionError [ERR_ASSERTION]: verschiedene Tage', 'z1', 'z2', 'z3', 'z4', 'z5', 'z6', 'z7', 'z8'])
 gleich('Auszug: steht sie schon im Schluss, nicht doppelt', auszug([[1, '✗ Fall a\n1 von 2 rot\n']]), ['✗ Fall a', '1 von 2 rot'])

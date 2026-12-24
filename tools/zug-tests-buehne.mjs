@@ -34,20 +34,26 @@ function gitOk(ordner, args, optionen) {
   return r
 }
 
+/** Inhalte zu `eintraege` ([Name, Objekt]) als Map Name -> Text; null, wo es das Objekt nicht gibt. Ein `cat-file --batch` für alle. */
+function leseObjekte(ordner, eintraege) {
+  const { roh } = gitOk(ordner, ['cat-file', '--batch'], { input: eintraege.map(([, objekt]) => `${objekt}\n`).join('') })
+  const texte = new Map()
+  let von = 0
+  for (const [name] of eintraege) {
+    const zeile = roh.indexOf(10, von)
+    const laenge = /^[0-9a-f]{40} blob (\d+)$/.exec(roh.subarray(von, zeile).toString('utf8'))?.[1]
+    texte.set(name, laenge === undefined ? null : roh.subarray(zeile + 1, zeile + 1 + Number(laenge)).toString('utf8'))
+    von = laenge === undefined ? zeile + 1 : zeile + Number(laenge) + 2
+  }
+  return texte
+}
+
 /** Texte der Quellen und Listen am Stand `sha`, dazu alle Pfade: { alle: Set, texte: Map }. Ein `cat-file --batch`, ohne Checkout. */
 export function leseStand(ordner, sha) {
   const eintraege = gitOk(ordner, ['ls-tree', '-r', '-z', sha]).stdout.split('\0').map((z) => /^\d+ blob ([0-9a-f]{40})\t([\s\S]+)$/.exec(z)).filter((m) => m !== null)
   const lesen = eintraege.filter((m) => istQuelle(m[2]) || LISTEN.has(m[2]))
-  const { roh } = gitOk(ordner, ['cat-file', '--batch'], { input: lesen.map((m) => `${m[1]}\n`).join('') })
-  const texte = new Map()
-  let von = 0
-  for (const [, , pfad] of lesen) {
-    const zeile = roh.indexOf(10, von)
-    const laenge = Number(roh.subarray(von, zeile).toString('utf8').split(' ')[2])
-    if (!Number.isInteger(laenge)) throw new Error(`Inhalt von ${pfad} fehlt`)
-    texte.set(pfad, roh.subarray(zeile + 1, zeile + 1 + laenge).toString('utf8'))
-    von = zeile + laenge + 2
-  }
+  const texte = leseObjekte(ordner, lesen.map((m) => [m[2], m[1]]))
+  for (const [pfad, text] of texte) if (text === null) throw new Error(`Inhalt von ${pfad} fehlt`)
   return { alle: new Set(eintraege.map((m) => m[2])), texte }
 }
 

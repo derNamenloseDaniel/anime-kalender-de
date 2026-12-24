@@ -1,25 +1,19 @@
 {
- "erzeugtAm": "2026-12-24T06:31:16.582Z",
+ "erzeugtAm": "2026-12-24T18:36:50.156Z",
  "anbieter": [
   {
    "name": "Amazon",
    "plattform": "primevideo",
-   "gemeldet": 1034,
-   "gesamt": 1074,
-   "offen": 40,
+   "gemeldet": 1045,
+   "gesamt": 1073,
+   "offen": 28,
    "ohneSeite": 2,
    "suchAdressen": [
     "https://www.amazon.de/s?k=The%20Birth%20Of%20Kitaro%20-%20Das%20Geheimnis%20von%20Gegege&i=instant-video",
     "https://www.amazon.de/s?k=Black%20Butler&i=instant-video"
    ],
-   "ziel": "https://www.amazon.de/gp/video/detail/B0D79ZPZTL",
+   "ziel": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.631f1feb-57c1-4149-acb4-5cd5e5444f9b",
    "ziele": [
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0D79ZPZTL",
-     "titel": "Blaze und die Monster-Maschinen (Blaze and the Monster Machines)",
-     "hinweis": "Staffeln unklar: TMDB zählt 179 Folgen insgesamt, der Anbieter kann sie anders schneiden",
-     "erneut": "Wiedervorlage: Unser Beleg sagt „nicht da\", JustWatch nennt hier seit 2026-12-14 deutschen Ton — bitte erneut melden"
-    },
     {
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.631f1feb-57c1-4149-acb4-5cd5e5444f9b",
      "titel": "The Detective Is Already Dead: Staffel 2 (The Detective Is Already Dead Season 2)",
@@ -43,12 +37,12 @@
     {
      "url": "https://www.amazon.de/gp/video/detail/B0GDGLLYLS",
      "titel": "Meine Wiedergeburt als Schleim in einer anderen Welt: Staffel 4 (That Time I Got Reincarnated as a Slime Season 4)",
-     "erneut": "Synchro läuft noch: am 2026-09-17 deutsch bis Folge 19 — bitte erneut melden"
+     "erneut": "Synchro läuft noch: am 2026-10-11 deutsch bis Folge 23 — bitte erneut melden"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0HJ82WR5Z",
      "titel": "As a Reincarnated Aristocrat, I’ll Use My Appraisal Skill to Rise in the World: Staffel 3 (As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World Season 3)",
-     "erneut": "Folgenzahl fehlt: bitte alle Folgen melden, damit die Pille „N Fg.“ zeigt"
+     "erneut": "Synchro läuft noch: am 2026-12-04 deutsch bis Folge 7 — bitte erneut melden"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0HJK2XKR3",
@@ -61,11 +55,6 @@
      "erneut": "Synchro läuft noch: am 2026-12-04 deutsch bis Folge 7 — bitte erneut melden"
     },
     {
-     "url": "https://www.amazon.de/gp/video/detail/B0CJRZY5ND",
-     "titel": "Mob Psycho 100 III",
-     "erneut": "Wiedervorlage: Kanal-Nachmessung: altes Ja nur aus Amazons Kanal-Angabe, ohne Gegenprobe mit Deutsch (12.10.2026) — bitte erneut melden"
-    },
-    {
      "url": "https://www.amazon.de/gp/video/detail/B0CJYLSY3D",
      "titel": "Golden Kamuy 4 (Golden Kamuy Season 4)",
      "erneut": "Wiedervorlage: Kanal-Nachmessung: altes Ja nur aus Amazons Kanal-Angabe, ohne Gegenprobe mit Deutsch (12.10.2026) — bitte erneut melden"
@@ -76,19 +65,9 @@
      "erneut": "Wiedervorlage: Das „nein“ vom 2026-10-24 stammt aus der Zeit vor Version 4.32.1, bitte einmal nachmessen"
     },
     {
-     "url": "https://www.amazon.de/gp/video/detail/B0CVBLNC3X",
-     "titel": "Die rothaarige Schneeprinzessin: Staffel 2 (Snow White with the Red Hair Season 2)",
-     "erneut": "Wiedervorlage: Unser Beleg sagt „nicht da\", JustWatch nennt hier seit 2026-12-22 deutschen Ton — bitte erneut melden"
-    },
-    {
      "url": "https://www.amazon.de/gp/video/detail/B0B6R47YQ3",
      "titel": "Kuroko’s Basketball: 3rd Season (Kuroko's Basketball 3)",
      "erneut": "Wiedervorlage: Kanal-Nachmessung: altes Ja nur aus Amazons Kanal-Angabe, ohne Gegenprobe mit Deutsch (12.10.2026) — bitte erneut melden"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.fff5a93d-9b0c-4d3f-9d20-f5f3eda5fd30",
-     "titel": "DRAMAtical Murder",
-     "erneut": "Wiedervorlage: Anime2You und JustWatch nennen Deutsch, die Seite nur Japanisch (23.12.2026) — bitte erneut melden"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0CVFNLP9D",
@@ -103,6 +82,10 @@
     {
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.6aad68c8-1e46-46e9-be1e-3d4de43488a5",
      "titel": "Black Butler"
+    },
+    {
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.38b96790-6f2f-1299-0807-4b7dbf607245",
+     "titel": "Sonic X: The Metarex Saga"
     },
     {
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.a91edae6-6d15-43a2-b5cc-a9a417105282",
@@ -134,18 +117,12 @@
      "hinweis": "Staffeln unklar: TMDB zählt 62 Folgen insgesamt, der Anbieter kann sie anders schneiden"
     },
     {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.94a9f6d9-5665-d8c6-5364-5222c3b2847e",
-     "titel": "My Little Pony - Freundschaft ist Magie (My Little Pony: Friendship Is Magic)",
-     "hinweis": "Staffeln unklar: TMDB zählt 221 Folgen insgesamt, der Anbieter kann sie anders schneiden",
-     "erneut": "Wiedervorlage: Unser Beleg sagt „nicht da\", JustWatch nennt hier seit 2026-12-14 deutschen Ton — bitte erneut melden"
-    },
-    {
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.68b6854e-52f6-4cae-ad0a-0ec2cdb7115c",
      "titel": "Der Kater mit Hut (The Cat in the Hat Knows a Lot About That!)",
      "hinweis": "Staffeln unklar: TMDB zählt 160 Folgen insgesamt, der Anbieter kann sie anders schneiden"
     }
    ],
-   "naechster": "Blaze und die Monster-Maschinen (Blaze and the Monster Machines)",
+   "naechster": "The Detective Is Already Dead: Staffel 2 (The Detective Is Already Dead Season 2)",
    "bekannt": {
     "B0DGGZSKRM": 13,
     "B0FKZM9J6V": 25,
@@ -320,6 +297,7 @@
     "B0FJ7GC6S6": 10,
     "B0FDH3SLKB": 11,
     "B0DJWXLZ55": 12,
+    "B0HJ82WR5Z": 10,
     "B0HKFFGQ7F": 12,
     "B0FN41VKQ5": 12,
     "B0DQ6SDQL2": 12,
@@ -332,9 +310,9 @@
   {
    "name": "Netflix",
    "plattform": "netflix",
-   "gemeldet": 789,
+   "gemeldet": 785,
    "gesamt": 922,
-   "offen": 133,
+   "offen": 137,
    "ohneSeite": 13,
    "ziel": "https://www.netflix.com/title/81608820",
    "ziele": [
@@ -349,6 +327,10 @@
     {
      "url": "https://www.netflix.com/title/81663323",
      "titel": "Blue Box"
+    },
+    {
+     "url": "https://www.netflix.com/title/82031882",
+     "titel": "The Ramparts of Ice"
     },
     {
      "url": "https://www.netflix.com/title/80107103",
@@ -375,6 +357,10 @@
      "staffeln": [
       1
      ]
+    },
+    {
+     "url": "https://www.netflix.com/title/82719204",
+     "titel": "Das Band der Unterwelt"
     },
     {
      "url": "https://www.netflix.com/title/82746480",
@@ -668,6 +654,10 @@
      "titel": "Titipo: Der kleine Zug"
     },
     {
+     "url": "https://www.netflix.com/title/81171925",
+     "titel": "Ranma 1/2 (2024)"
+    },
+    {
      "url": "https://www.netflix.com/title/81516765",
      "titel": "Karmas Welt"
     },
@@ -690,6 +680,10 @@
     {
      "url": "https://www.netflix.com/title/81937398",
      "titel": "Pantheon"
+    },
+    {
+     "url": "https://www.netflix.com/title/82116553",
+     "titel": "Steel Ball Run: Jojo’s Bizarre Adventure - Phase 1"
     }
    ],
    "naechster": "Cosmo & Wanda – Ein neuer Wunsch",
@@ -752,9 +746,9 @@
   {
    "name": "Disney+",
    "plattform": "disneyplus",
-   "gemeldet": 207,
+   "gemeldet": 211,
    "gesamt": 264,
-   "offen": 57,
+   "offen": 53,
    "ohneSeite": 13,
    "ziel": "https://www.disneyplus.com/browse/entity-27cceaed-30a3-4922-8a7e-36393f00658a",
    "ziele": [
@@ -773,10 +767,9 @@
      "titel": "Disney Twisted-Wonderland: Die Serie - Episode of Heartslabyul"
     },
     {
-     "url": "https://www.disneyplus.com/browse/entity-6037d617-2654-40c0-8d8c-3ac8384ca4cd",
-     "titel": "Disney Sidekick Adventures",
-     "hinweis": "Staffeln unklar: TMDB zählt 5 Folgen insgesamt, der Anbieter kann sie anders schneiden",
-     "seit": "2026-12-22"
+     "url": "https://www.disneyplus.com/browse/entity-d45b72d4-3c8d-4961-960a-c0c182890189",
+     "titel": "Tokyo Revengers: War of the Three Titans",
+     "seit": "2026-12-24"
     },
     {
      "url": "https://www.disneyplus.com/browse/entity-dc471806-a107-436c-9bec-0e4455c7249c",
@@ -787,12 +780,6 @@
      "url": "https://www.disneyplus.com/browse/entity-7edca109-0b98-4722-a997-8c5f7db4c747",
      "titel": "RoboGobo",
      "hinweis": "Staffeln unklar: TMDB zählt 100 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-939e4a8f-e1f7-48e5-9426-1f34e0bab1e1",
-     "titel": "Hit-Monkey",
-     "hinweis": "Staffeln unklar: TMDB zählt 20 Folgen insgesamt, der Anbieter kann sie anders schneiden",
-     "seit": "2026-12-14"
     },
     {
      "url": "https://www.disneyplus.com/browse/entity-daa19b2a-6232-4b2e-a703-784dd0d3e408",
@@ -840,12 +827,6 @@
      "hinweis": "Staffeln unklar: TMDB zählt 73 Folgen insgesamt, der Anbieter kann sie anders schneiden"
     },
     {
-     "url": "https://www.disneyplus.com/browse/entity-12ef8ca2-20c5-476d-ad14-de5034382f97",
-     "titel": "Descendants Verhexte Welt",
-     "hinweis": "Staffeln unklar: TMDB zählt 36 Folgen insgesamt, der Anbieter kann sie anders schneiden",
-     "seit": "2026-12-14"
-    },
-    {
      "url": "https://www.disneyplus.com/browse/entity-d772d3ad-b8d8-4f85-a6a7-ede8452db70b",
      "titel": "Star gegen die Mächte des Bösen",
      "hinweis": "Staffeln unklar: TMDB zählt 140 Folgen insgesamt, der Anbieter kann sie anders schneiden"
@@ -859,12 +840,6 @@
      "url": "https://www.disneyplus.com/browse/entity-ed27c1b6-937b-48d8-a086-d7eebf509384",
      "titel": "Mia and Me - Abenteuer in Centopia",
      "hinweis": "Staffeln unklar: TMDB zählt 104 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-bc3e4917-124a-4a76-94c5-a97e816f7803",
-     "titel": "Om Nom Geschichten",
-     "hinweis": "Staffeln unklar: TMDB zählt 281 Folgen insgesamt, der Anbieter kann sie anders schneiden",
-     "seit": "2026-12-14"
     },
     {
      "url": "https://www.disneyplus.com/browse/entity-40e21824-c423-4293-a524-0a1e77ea7a40",

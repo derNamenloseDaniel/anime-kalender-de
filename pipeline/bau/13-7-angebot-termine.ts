@@ -5,6 +5,9 @@ import { OUT, mitAnkuendigung } from './grundlagen.ts'
 import { nachTagUndZeit } from './10-termine.ts'
 import { schreibeKatalogReleaseVonHand } from '../lib/katalog-belege.ts'
 import { markiereErstausgabe, synchroPruefungen, type SynchroPruefungen } from './erstausgabe-markieren.ts'
+import { markiereRueckkehr } from './rueckkehr-markieren.ts'
+import { ladeGeschichten } from '../lib/titel-geschichte.ts'
+import type { Geschichten } from '../../shared/news-typen.ts'
 import { loadDubChecks, neinHandbelege, roheHandbelege } from '../lib/dub-confirmed.ts'
 
 /** Rechnet die Termine der Releases nach und sortiert sie in `events` ein; gibt die neuen zurück. */
@@ -16,14 +19,16 @@ export function fuegeTermineEin(events: ReleaseEvent[], neue: Release[]): Releas
 }
 
 /** Markiert die Erstveröffentlichungen unter den neuen Releases, dann erst werden ihre Termine gerechnet (die Marke hängt an `expandEvents`), zuletzt der Katalog-Release (Phase 10 sah diese Termine nicht). */
-export function terminiereNeueReleases({ events, neue, alle, titles, handNein, pruefungen }: {
+export function terminiereNeueReleases({ events, neue, alle, titles, handNein, pruefungen, geschichten = ladeGeschichten() }: {
   events: ReleaseEvent[]
   neue: Release[]
   alle: Release[]
   titles: Map<number, Title>
   handNein: ReadonlySet<string>
   pruefungen?: SynchroPruefungen
+  geschichten?: Geschichten
 }): ReleaseEvent[] {
+  markiereRueckkehr(neue, geschichten)
   markiereErstausgabe({ alle, pruefen: neue, titles, handNein, pruefungen })
   const termine = fuegeTermineEin(events, neue)
   schreibeKatalogReleaseVonHand(termine, neue)

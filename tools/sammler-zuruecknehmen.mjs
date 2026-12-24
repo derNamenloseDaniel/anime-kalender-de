@@ -183,8 +183,8 @@ export function zuruecknehmen({ cwd, basis, bauen, committen, zeitReicht = () =>
 }
 
 // Ein Einzelversuch beginnt nur, wenn danach noch Zeit für „alle“ bleibt: sonst risse er die Jobfrist, `main` bliebe rot, und der nächste Lauf versuchte dasselbe.
-// Gemessen an 60 roten Läufen (02.–22.12.2026): „alle“ samt Commit und Prüfketten höchstens 19:16 min, meist 8 bis 13; ein Bau rund 1 min. Der Datensatzbau
-// bricht rund 3 min nach Jobbeginn ab (40 min Rest), eine Prüfung danach erst nach 10 bis 30 min.
+// Gemessen an 60 roten Läufen (12.–22.12.2026): „alle“ samt Commit und Prüfketten höchstens 19:16 min, im Median 11:42; ein Bau rund 1 min. Der Datensatzbau
+// bricht rund 3 min nach Jobbeginn ab (40 min Rest), eine Prüfung danach erst nach 10 bis 31 min.
 const ALLE_MINUTEN = 20
 const EINZELN_MINUTEN = 12
 

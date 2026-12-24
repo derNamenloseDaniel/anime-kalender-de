@@ -8,7 +8,7 @@
 
 - Ein Lauf geht als Ganzes zurück, dazu jeder spätere, der auf einer seiner Dateien aufbaut. Nur `data/source-health.json` verbindet keine Läufe und bleibt stehen.
 - Reihenfolge: kleinste Menge zuerst, unter gleichen der älteste. Läufe vor einer früheren Rücknahme in der Spanne zählen nicht.
-- Alle zusammen wie bisher, wenn kein einzelner genügt, der Datensatz auch mit allen baut (rot ist dann erst eine Prüfung danach) oder weniger als 32 Minuten Jobfrist bleiben; 20 davon sind für „alle“ reserviert (gemessen an 60 roten Läufen: höchstens 19:16 min).
+- Alle zusammen wie bisher, wenn kein einzelner genügt, der Datensatz auch mit allen baut (rot ist dann erst eine Prüfung danach) oder weniger als 32 Minuten Jobfrist bleiben; 20 davon sind für „alle“ reserviert (gemessen an 60 roten Läufen vom 12. bis 22.12.2026: höchstens 19:16 min).
 - Log: Zeile „Sammler-Zurücknahme einzeln: …“ mit jedem Versuch, dazu eine Warnung mit Zahl, Grund und den erhaltenen Läufen.
 
 **Nicht abgedeckt:** Rot erst in den Prüfungen nach dem Bau, 58 der 60 gemessenen Fälle. Dort greift die Schuldigenliste oder „alle“; für Einzelversuche fehlt meist die Zeit.

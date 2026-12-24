@@ -1,0 +1,61 @@
+[
+  {
+    "name": "Kontrolle (unmutiert)",
+    "aenderungen": [],
+    "tests": [
+      "node extension/amazon-autoplay-adresse.test.cjs"
+    ]
+  },
+  {
+    "name": "Zusätze bleiben im Schlüssel (Stand vor dem 24.12.2026)",
+    "aenderungen": [
+      {
+        "datei": "extension/amazon-knopf-zeichnen.js",
+        "suche": "`${adresse.split('?')[0]}|${",
+        "ersetze": "`${adresse}|${"
+      }
+    ],
+    "tests": [
+      "node extension/amazon-autoplay-adresse.test.cjs"
+    ]
+  },
+  {
+    "name": "Staffel fällt aus dem Schlüssel",
+    "aenderungen": [
+      {
+        "datei": "extension/amazon-knopf-zeichnen.js",
+        "suche": "_s(\\d+)/.exec(adresse)?.[1] ?? ''}` : adresse",
+        "ersetze": "_s(\\d+)/.exec('')?.[1] ?? ''}` : adresse"
+      }
+    ],
+    "tests": [
+      "node extension/amazon-autoplay-adresse.test.cjs"
+    ]
+  },
+  {
+    "name": "Suchseiten verlieren ihren Begriff",
+    "aenderungen": [
+      {
+        "datei": "extension/amazon-knopf-zeichnen.js",
+        "suche": "/^\\/(?:dp|gp\\/video\\/detail)\\//.test(adresse)",
+        "ersetze": "/^\\//.test(adresse)"
+      }
+    ],
+    "tests": [
+      "node extension/amazon-autoplay-adresse.test.cjs"
+    ]
+  },
+  {
+    "name": "/dp/ zählt nicht als Titelseite",
+    "aenderungen": [
+      {
+        "datei": "extension/amazon-knopf-zeichnen.js",
+        "suche": "(?:dp|gp\\/video\\/detail)",
+        "ersetze": "(?:gp\\/video\\/detail)"
+      }
+    ],
+    "tests": [
+      "node extension/amazon-autoplay-adresse.test.cjs"
+    ]
+  }
+]

@@ -1279,6 +1279,9 @@ tools/geraet-code-seite.test.ts
 pipeline/check-cr-folge-staffel.ts
 pipeline/check-titelart.ts
 pipeline/check-merken-menue-lage.ts
+pipeline/check-tv-staffelwechsel.ts
+pipeline/check-tv-staffelwechsel-direkt.ts
+pipeline/check-adn-geteilte-seite.ts
 pipeline/check-titel-geschichte.ts
 pipeline/check-titel-geschichte-bau.ts
 tools/titel-geschichte-panel.test.tsx

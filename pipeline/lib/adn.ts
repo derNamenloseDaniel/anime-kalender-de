@@ -135,9 +135,18 @@ export interface AdnBlock {
   rhythm: 'weekly' | 'batch' | 'single'
   firstDate: string
   lastDate: string
-  /** Eindeutige Folgennummern im Block, aufsteigend. */
+  /** Eindeutige ganze Folgennummern im Block, aufsteigend (ohne Zwischenfolgen). */
   nummern: number[]
 }
+
+/**
+ * Eine Folge „21.5“ steht zwischen zwei Folgen und zählt in keiner Staffel mit (23.12.2026): ADN führt bei Air Gear (Serie 22) Folge 1 bis 25 und dazu 21.5 „Special Trick“,
+ * bei AniList ein eigenes Special (3791). Mitgezählt ergab das 26 Folgen an einem Titel mit 25; DURARARA!! (1327) führt ebenso 12.5.
+ */
+export const istZwischenfolge = (e: Pick<AdnEpisode, 'episode'>): boolean => e.episode !== undefined && !Number.isInteger(e.episode)
+
+const folgenNummern = (folgen: AdnEpisode[]): number[] =>
+  [...new Set(folgen.filter((e) => !istZwischenfolge(e)).map((e) => e.episode).filter((n): n is number => !!n))].sort((a, b) => a - b)
 
 /**
  * Zerlegt eine ADN-Serie in Blöcke, die man ehrlich als je einen Termin
@@ -185,9 +194,7 @@ export function staffelBloecke(show: AdnShow): AdnBlock[] {
         rhythm: rhythm === 'weekly' ? 'weekly' : gruppe.length > 1 ? 'batch' : 'single',
         firstDate: daten[0],
         lastDate: daten[daten.length - 1],
-        nummern: [...new Set(gruppe.map((e) => e.episode).filter((n): n is number => !!n))].sort(
-          (a, b) => a - b,
-        ),
+        nummern: folgenNummern(gruppe),
       })
     }
   }
@@ -220,9 +227,7 @@ export function alsEinBlock(show: AdnShow): AdnBlock {
     rhythm: bestimmeRhythmus(show.episodes),
     firstDate: daten[0],
     lastDate: daten[daten.length - 1],
-    nummern: [...new Set(show.episodes.map((e) => e.episode).filter((n): n is number => !!n))].sort(
-      (a, b) => a - b,
-    ),
+    nummern: folgenNummern(show.episodes),
   }
 }
 
@@ -268,6 +273,8 @@ export interface Blockzuordnung {
    * zweimal im Datensatz stünde.
    */
   unscharf?: boolean
+  /** true, wenn die Teile auf einer gemeinsamen aniSearch-Seite stehen (`bau/adn-geteilte-seite.ts`); der erste Teil behält dann die alte Adresse des Termins. */
+  geteilteSeite?: true
 }
 
 /**
@@ -276,7 +283,7 @@ export interface Blockzuordnung {
  */
 export function blockPasstInTitel(block: AdnBlock, titel: Title | undefined): boolean {
   if (titel?.episodes === undefined) return false
-  return block.episodes.length <= titel.episodes && (block.nummern.at(-1) ?? 0) <= titel.episodes
+  return block.episodes.filter((e) => !istZwischenfolge(e)).length <= titel.episodes && (block.nummern.at(-1) ?? 0) <= titel.episodes
 }
 
 /**

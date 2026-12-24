@@ -5307,7 +5307,9 @@ console.log('\nPrime: ein Handbeleg gilt seiner Adresse:')
     const w = releasesAusTvProgramm([sl('Titel 14')], tm, [], liste)
     pruefe('TV-Sichtung: Folge 14 bei 12 Folgen wandert als Folge 2 in Staffel 2', w[0]?.titleId === 176496 && w[0]?.schedule.firstEpisodeNumber === 2, w[0] && { id: w[0].titleId, s: w[0].schedule })
     const quer = releasesAusTvProgramm([sl('Titel 12'), sl('Titel 14')], tm, [], liste)
-    pruefe('TV-Sichtung: über zwei Staffeln verteilt wird nicht zugeordnet, sondern gezählt', quer[0]?.titleId === 151807 && !quer[0]?.folgenBelegt, quer[0] && { id: quer[0].titleId, s: quer[0].schedule })
+    pruefe('TV-Sichtung: über zwei Staffeln verteilt bekommt jede ihren Termin, wenn die Liste auf der Staffelgrenze endet (25 = 12 + 13)', quer.map((r) => `${r.titleId}:${Object.keys(r.schedule.observed ?? {}).join('+')}`).join(' ') === '151807:12 176496:2', quer.map((r) => ({ id: r.titleId, s: r.schedule })))
+    const offen = releasesAusTvProgramm([sl('Titel 12'), sl('Titel 14')], tm, [], { '151807': { ...liste['151807'], folgen: liste['151807'].folgen.slice(0, 24) } })
+    pruefe('TV-Sichtung: über zwei Staffeln verteilt ohne passende Grenze (24 Folgen) wird gezählt, nicht geraten', offen.length === 1 && offen[0]?.titleId === 151807 && !offen[0]?.folgenBelegt, offen.map((r) => ({ id: r.titleId, s: r.schedule })))
   }
   /* TOGGO: Figurenseite → Serienseite über den Namen. */
   {

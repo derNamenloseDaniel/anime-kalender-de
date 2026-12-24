@@ -34,3 +34,4 @@ Teile von `docs/wissen/daten-detektiv.md` in der Reihenfolge der Quelle (ungefä
 - [Start als deutsch geführt, Ton nie gemessen: DD-58 (23.12.2026)](seiten-detektiv-ungemessen.md)
 - [„Neu bei …“ trotz Rückkehr: DD-55 (23.12.2026)](seiten-detektiv-rueckkehr.md)
 - [DD-52: fällige Termine mit „≈“ oder „offen“ (23.12.2026)](seiten-detektiv-faellig.md)
+- [DD-02: Termin mit mehr Folgen als der Titel, 9 → 5 (24.12.2026)](dd-02-folgen-ueber-der-titelzahl-24-12-2026.md)

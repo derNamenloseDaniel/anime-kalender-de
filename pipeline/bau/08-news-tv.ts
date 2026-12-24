@@ -19,7 +19,8 @@ import { ladeEigeneTitel } from './eigene-titel.ts'
 import { termineAusEigenen } from './eigene-termine.ts'
 import { todayIso, addDays } from '../../shared/time.ts'
 import { type TvSendung } from '../fetch-tv-programm.ts'
-import { type WikiListen, sendungNeuZuordnen, einzelsendungenMelden, releasesAusTvProgramm, sendungenAnhaengen } from '../lib/tv-termine.ts'
+import { type WikiListen, einzelsendungenMelden, releasesAusTvProgramm, sendungenAnhaengen } from '../lib/tv-termine.ts'
+import { sendungenZuordnen } from '../lib/tv-staffelwechsel.ts'
 import { belegeHandTermine } from '../lib/tv-hand-belege.ts'
 import { type AnisearchFolgen, anisearchFolgenListe, kennungenVereint } from '../lib/anisearch-folgen-liste.ts'
 import { mitAnisearchErsatz } from '../lib/tv-folgen-ersatz.ts'
@@ -102,7 +103,7 @@ export function ergaenzeTermineAusNewsUndTv({ titles, releases }: {
   const tvGehalten = sendungenHalten(tvProgramm, titles, releases, todayIso(), tvFolgenListen)
   const gehalten = tvGehalten.filter((s) => s.bleibt).length
   if (gehalten) log(`${gehalten} TV-Sendungen bleiben bei ihrer Kennung, weil die Folgen vor der ersten Sendung der Zielstaffel unbelegt sind`)
-  const tvZugeordnet = sendungNeuZuordnen(tvGehalten, titles, tvFolgenListen)
+  const tvZugeordnet = sendungenZuordnen(tvGehalten, titles, releases, tvFolgenListen)
   einzelsendungenMelden(tvZugeordnet, titles, tvFolgenListen)
   const ausTv = releasesAusTvProgramm(tvZugeordnet, titles, releases, tvFolgenListen)
   releases.push(...ausTv)

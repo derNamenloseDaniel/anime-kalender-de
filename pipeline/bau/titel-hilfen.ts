@@ -1,6 +1,6 @@
 import { type KatalogEintrag, type AniListMedia } from '../lib/anilist.ts'
 import { type Fsk, type Title, type StreamLink, type DubConfidence } from '../../shared/types.ts'
-import { type AdnBlock } from '../lib/adn.ts'
+import { istZwischenfolge, type AdnBlock } from '../lib/adn.ts'
 import { TAG_AS_GENRE_MIN_RANK, TAG_AS_GENRE, platformFromSite, PLATFORM_PRIORITY } from '../../shared/mappings.ts'
 import { germanizeUrl } from '../../shared/mappings-anbieter.ts'
 import { isUnusablePrimeLink, primeVideoSearchUrl } from '../../shared/plattform-suche.ts'
@@ -324,6 +324,9 @@ export function adnHinweis(
     saetze.push(
       `ADN listet ${folgenzahl} Folgen mit deutschem Ton, die Serie hat ${title.episodes} — die Zuordnung ist über die Folgenzahl erschlossen.`,
     )
+  }
+  for (const e of block.episodes.filter((x) => istZwischenfolge(x) && x.episode! > abschnitt.adnVon && x.episode! < abschnitt.adnBis)) {
+    saetze.push(`ADN führt dazu Folge ${String(e.episode).replace('.', ',')}${e.title ? ` („${e.title}“)` : ''}; sie steht zwischen zwei Folgen und ist nicht mitgezählt.`)
   }
   return saetze.length ? saetze.join(' ') : undefined
 }

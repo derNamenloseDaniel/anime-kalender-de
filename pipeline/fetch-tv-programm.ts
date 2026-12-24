@@ -62,8 +62,10 @@ export interface TvSendung {
   gesehenAm: string
   /** Nur im Bau gesetzt (`sendungNeuZuordnen`): der Titel, dessen Liste die Folge zählt, wenn der Vorspann die Sendung einem Geschwister zugeordnet hat. */
   nummernAus?: number
-  /** Nur im Bau gesetzt (`sendungenHalten`): `sendungNeuZuordnen` hängt die Sendung nicht um, sie bleibt bei ihrer Kennung (Folgen vor der Zielstaffel ohne Beleg). */
+  /** Nur im Bau gesetzt (`sendungenHalten`): `sendungNeuZuordnen` hängt die Sendung nicht um, sie bleibt bei ihrer Kennung (Folgen vor der Zielstaffel ohne Beleg); auch jede Sendung, die `sendungenJeStaffel` schon verteilt hat. */
   bleibt?: boolean
+  /** Nur im Bau gesetzt (`sendungenJeStaffel`): die Folge in Staffelzählung, gelesen aus der Liste von `nummernAus`. */
+  staffelFolge?: number
 }
 
 /** Vergleichbare Form eines Namens. */

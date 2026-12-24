@@ -51,6 +51,15 @@ export function omuMeldungen(
   return raus
 }
 
+/**
+ * **Sprachwort einer Termin-Meldung** (24.12.2026, JoJo 4th–6th STAGE): Trägt der Termin „Synchro offen“ bzw. „erwartet“ und belegt am Titel nichts
+ * die deutsche Fassung, sagt die Meldung dasselbe wie die Ankündigung (`omu`): Seite, Feed und Mail lesen es schon. Folgt dem Termin (`haltFelderFest`).
+ */
+export function terminSprachWort(r: Pick<Release, 'sprache'>, t: Title): Pick<NewsMeldung, 'omu'> {
+  if ((r.sprache !== 'offen' && r.sprache !== 'erwartet') || hatDeutsch(t)) return {}
+  return { omu: r.sprache === 'erwartet' ? 'synchro-erwartet' : 'synchro-offen-reihe' }
+}
+
 type Start = Pick<Title, 'jpStart' | 'jpYear'>
 const startJahr = (t: Start): number | undefined => t.jpYear ?? (t.jpStart ? Number(t.jpStart.slice(0, 4)) : undefined)
 

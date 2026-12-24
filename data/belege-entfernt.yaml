@@ -995,57 +995,57 @@
   entferntAm: '2026-11-22'
 - anilistId: 152677
   url: https://www.amazon.de/gp/video/detail/B0CNDC469M
-  grund: 'Seite ist Staffel 1 (12 Folgen), nicht Staffel 2: Die Erweiterung hängte die Kennung eines gti-Auftrags an eine fremde Staffel (24.12.2026)'
+  grund: 'Zuordnung nicht belegt: Meldung „alle 12 Folgen geprüft“ (dub-confirmed, 24.12.2026), Staffel 2 hat 13 (titles.json); Kennung eines gti-Auftrags an eine zweite Seite gehängt'
   entferntAm: '2026-12-24'
 - anilistId: 10330
   url: https://www.amazon.de/gp/video/detail/0FHLUKQCL9UWI28QKL6DZP7N9Z
-  grund: 'Seite gehört nicht zu Mechtanium Surge (46 Folgen = B09CFKMTNS, B09CFNWS52, B09CF4B3DJ, B09CFNWHZ7), sondern zu einer früheren Bakugan-Staffel: Kennung eines gti-Auftrags an fremder Staffel (24.12.2026)'
+  grund: 'Zuordnung nicht belegt: Der Titel hat 46 Folgen (titles.json), B09CFKMTNS, B09CFNWS52, B09CF4B3DJ und B09CFNWHZ7 ergeben sie allein (12+12+12+10), nur dort passen Folgen (prime-zugeordnet.json); Kennung eines gti-Auftrags an weitere Seiten gehängt'
   entferntAm: '2026-12-24'
 - anilistId: 10330
   url: https://www.amazon.de/gp/video/detail/B09BBMYLPZ
-  grund: 'Seite gehört nicht zu Mechtanium Surge (46 Folgen = B09CFKMTNS, B09CFNWS52, B09CF4B3DJ, B09CFNWHZ7), sondern zu einer früheren Bakugan-Staffel: Kennung eines gti-Auftrags an fremder Staffel (24.12.2026)'
+  grund: 'Zuordnung nicht belegt: Der Titel hat 46 Folgen (titles.json), B09CFKMTNS, B09CFNWS52, B09CF4B3DJ und B09CFNWHZ7 ergeben sie allein (12+12+12+10), nur dort passen Folgen (prime-zugeordnet.json); Kennung eines gti-Auftrags an weitere Seiten gehängt'
   entferntAm: '2026-12-24'
 - anilistId: 10330
   url: https://www.amazon.de/gp/video/detail/B09B5JH5FM
-  grund: 'Seite gehört nicht zu Mechtanium Surge (46 Folgen = B09CFKMTNS, B09CFNWS52, B09CF4B3DJ, B09CFNWHZ7), sondern zu einer früheren Bakugan-Staffel: Kennung eines gti-Auftrags an fremder Staffel (24.12.2026)'
+  grund: 'Zuordnung nicht belegt: Der Titel hat 46 Folgen (titles.json), B09CFKMTNS, B09CFNWS52, B09CF4B3DJ und B09CFNWHZ7 ergeben sie allein (12+12+12+10), nur dort passen Folgen (prime-zugeordnet.json); Kennung eines gti-Auftrags an weitere Seiten gehängt'
   entferntAm: '2026-12-24'
 - anilistId: 10330
   url: https://www.amazon.de/gp/video/detail/B09BG9KHG2
-  grund: 'Seite gehört nicht zu Mechtanium Surge (46 Folgen = B09CFKMTNS, B09CFNWS52, B09CF4B3DJ, B09CFNWHZ7), sondern zu einer früheren Bakugan-Staffel: Kennung eines gti-Auftrags an fremder Staffel (24.12.2026)'
+  grund: 'Zuordnung nicht belegt: Der Titel hat 46 Folgen (titles.json), B09CFKMTNS, B09CFNWS52, B09CF4B3DJ und B09CFNWHZ7 ergeben sie allein (12+12+12+10), nur dort passen Folgen (prime-zugeordnet.json); Kennung eines gti-Auftrags an weitere Seiten gehängt'
   entferntAm: '2026-12-24'
 - anilistId: 10330
   url: https://www.amazon.de/gp/video/detail/B09BT92PV4
-  grund: 'Seite gehört nicht zu Mechtanium Surge (46 Folgen = B09CFKMTNS, B09CFNWS52, B09CF4B3DJ, B09CFNWHZ7), sondern zu einer früheren Bakugan-Staffel: Kennung eines gti-Auftrags an fremder Staffel (24.12.2026)'
+  grund: 'Zuordnung nicht belegt: Der Titel hat 46 Folgen (titles.json), B09CFKMTNS, B09CFNWS52, B09CF4B3DJ und B09CFNWHZ7 ergeben sie allein (12+12+12+10), nur dort passen Folgen (prime-zugeordnet.json); Kennung eines gti-Auftrags an weitere Seiten gehängt'
   entferntAm: '2026-12-24'
 - anilistId: 10330
   url: https://www.amazon.de/gp/video/detail/B09BYF9TS2
-  grund: 'Seite gehört nicht zu Mechtanium Surge (46 Folgen = B09CFKMTNS, B09CFNWS52, B09CF4B3DJ, B09CFNWHZ7), sondern zu einer früheren Bakugan-Staffel: Kennung eines gti-Auftrags an fremder Staffel (24.12.2026)'
+  grund: 'Zuordnung nicht belegt: Der Titel hat 46 Folgen (titles.json), B09CFKMTNS, B09CFNWS52, B09CF4B3DJ und B09CFNWHZ7 ergeben sie allein (12+12+12+10), nur dort passen Folgen (prime-zugeordnet.json); Kennung eines gti-Auftrags an weitere Seiten gehängt'
   entferntAm: '2026-12-24'
 - anilistId: 10330
   url: https://www.amazon.de/gp/video/detail/B09C2LQFNW
-  grund: 'Seite gehört nicht zu Mechtanium Surge (46 Folgen = B09CFKMTNS, B09CFNWS52, B09CF4B3DJ, B09CFNWHZ7), sondern zu einer früheren Bakugan-Staffel: Kennung eines gti-Auftrags an fremder Staffel (24.12.2026)'
+  grund: 'Zuordnung nicht belegt: Der Titel hat 46 Folgen (titles.json), B09CFKMTNS, B09CFNWS52, B09CF4B3DJ und B09CFNWHZ7 ergeben sie allein (12+12+12+10), nur dort passen Folgen (prime-zugeordnet.json); Kennung eines gti-Auftrags an weitere Seiten gehängt'
   entferntAm: '2026-12-24'
 - anilistId: 10330
   url: https://www.amazon.de/gp/video/detail/B09C13VRKN
-  grund: 'Seite gehört nicht zu Mechtanium Surge (46 Folgen = B09CFKMTNS, B09CFNWS52, B09CF4B3DJ, B09CFNWHZ7), sondern zu einer früheren Bakugan-Staffel: Kennung eines gti-Auftrags an fremder Staffel (24.12.2026)'
+  grund: 'Zuordnung nicht belegt: Der Titel hat 46 Folgen (titles.json), B09CFKMTNS, B09CFNWS52, B09CF4B3DJ und B09CFNWHZ7 ergeben sie allein (12+12+12+10), nur dort passen Folgen (prime-zugeordnet.json); Kennung eines gti-Auftrags an weitere Seiten gehängt'
   entferntAm: '2026-12-24'
 - anilistId: 10330
   url: https://www.amazon.de/gp/video/detail/B09C2LB55W
-  grund: 'Seite gehört nicht zu Mechtanium Surge (46 Folgen = B09CFKMTNS, B09CFNWS52, B09CF4B3DJ, B09CFNWHZ7), sondern zu einer früheren Bakugan-Staffel: Kennung eines gti-Auftrags an fremder Staffel (24.12.2026)'
+  grund: 'Zuordnung nicht belegt: Der Titel hat 46 Folgen (titles.json), B09CFKMTNS, B09CFNWS52, B09CF4B3DJ und B09CFNWHZ7 ergeben sie allein (12+12+12+10), nur dort passen Folgen (prime-zugeordnet.json); Kennung eines gti-Auftrags an weitere Seiten gehängt'
   entferntAm: '2026-12-24'
 - anilistId: 10330
   url: https://www.amazon.de/gp/video/detail/B09C148HDL
-  grund: 'Seite gehört nicht zu Mechtanium Surge (46 Folgen = B09CFKMTNS, B09CFNWS52, B09CF4B3DJ, B09CFNWHZ7), sondern zu einer früheren Bakugan-Staffel: Kennung eines gti-Auftrags an fremder Staffel (24.12.2026)'
+  grund: 'Zuordnung nicht belegt: Der Titel hat 46 Folgen (titles.json), B09CFKMTNS, B09CFNWS52, B09CF4B3DJ und B09CFNWHZ7 ergeben sie allein (12+12+12+10), nur dort passen Folgen (prime-zugeordnet.json); Kennung eines gti-Auftrags an weitere Seiten gehängt'
   entferntAm: '2026-12-24'
 - anilistId: 10330
   url: https://www.amazon.de/gp/video/detail/B09C14514C
-  grund: 'Seite gehört nicht zu Mechtanium Surge (46 Folgen = B09CFKMTNS, B09CFNWS52, B09CF4B3DJ, B09CFNWHZ7), sondern zu einer früheren Bakugan-Staffel: Kennung eines gti-Auftrags an fremder Staffel (24.12.2026)'
+  grund: 'Zuordnung nicht belegt: Der Titel hat 46 Folgen (titles.json), B09CFKMTNS, B09CFNWS52, B09CF4B3DJ und B09CFNWHZ7 ergeben sie allein (12+12+12+10), nur dort passen Folgen (prime-zugeordnet.json); Kennung eines gti-Auftrags an weitere Seiten gehängt'
   entferntAm: '2026-12-24'
 - anilistId: 10330
   url: https://www.amazon.de/gp/video/detail/B09C13ZK7J
-  grund: 'Seite gehört nicht zu Mechtanium Surge (46 Folgen = B09CFKMTNS, B09CFNWS52, B09CF4B3DJ, B09CFNWHZ7), sondern zu einer früheren Bakugan-Staffel: Kennung eines gti-Auftrags an fremder Staffel (24.12.2026)'
+  grund: 'Zuordnung nicht belegt: Der Titel hat 46 Folgen (titles.json), B09CFKMTNS, B09CFNWS52, B09CF4B3DJ und B09CFNWHZ7 ergeben sie allein (12+12+12+10), nur dort passen Folgen (prime-zugeordnet.json); Kennung eines gti-Auftrags an weitere Seiten gehängt'
   entferntAm: '2026-12-24'
 - anilistId: 129610
   url: https://www.amazon.de/gp/video/detail/0III6NT3LCQ2B1OOEYJE98XQV9
-  grund: 'Seite führt 52 Folgen (Sonic X), The Metarex Saga hat 26: Kennung eines gti-Auftrags an fremder Staffel (24.12.2026)'
+  grund: 'Zuordnung nicht belegt: Meldung „alle 52 Folgen geprüft“ (dub-confirmed, 04.12.2026), der Titel hat 26 (titles.json); Kennung eines gti-Auftrags an fremde Seite gehängt'
   entferntAm: '2026-12-24'

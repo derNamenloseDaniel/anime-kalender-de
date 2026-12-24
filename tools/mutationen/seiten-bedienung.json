@@ -9,5 +9,7 @@
   {"name":"Issue: Ausgelassenes fehlt","aenderungen":[{"datei":"tools/seiten-bedienung/issue.mjs","suche":"(lauf.ausgelassenWas ? [","ersetze":"(false ? ["}],"tests":["node tools/seiten-bedienung-issue.test.mjs"]},
   {"name":"Tagesscheibe: Grenze","aenderungen":[{"datei":"tools/seiten-bedienung.mjs","suche":"ausgelassen.length < Math.ceil","ersetze":"ausgelassen.length <= Math.ceil"}],"tests":["node tools/seiten-bedienung.test.mjs"]},
   {"name":"Klick: kein Neuladen","aenderungen":[{"datei":"tools/seiten-bedienung/bedienen.mjs","suche":"    frisch = false\n","ersetze":""}],"tests":["node tools/seiten-bedienung.test.mjs"]},
-  {"name":"Klick: immer neu laden","aenderungen":[{"datei":"tools/seiten-bedienung/bedienen.mjs","suche":"if (!frisch) await start()","ersetze":"await start()"}],"tests":["node tools/seiten-bedienung.test.mjs"]}
+  {"name":"Klick: immer neu laden","aenderungen":[{"datei":"tools/seiten-bedienung/bedienen.mjs","suche":"if (!frisch) await start()","ersetze":"await start()"}],"tests":["node tools/seiten-bedienung.test.mjs"]},
+  {"name":"Kalender: kein Neuladen","aenderungen":[{"datei":"tools/seiten-bedienung/verhalten.mjs","suche":"if (i > 0) await laden(seite, adresse)","ersetze":""}],"tests":["node tools/seiten-bedienung.test.mjs"]},
+  {"name":"Kalender: immer neu laden","aenderungen":[{"datei":"tools/seiten-bedienung/verhalten.mjs","suche":"if (i > 0) await laden(seite, adresse)","ersetze":"await laden(seite, adresse)"}],"tests":["node tools/seiten-bedienung.test.mjs"]}
 ]

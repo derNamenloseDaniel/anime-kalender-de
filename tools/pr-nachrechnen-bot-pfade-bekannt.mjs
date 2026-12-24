@@ -33,6 +33,8 @@ const WEGWERF_WURZEL = {
   'pipeline/check-folgen-fremde-adressen-lauf.ts': ['data/folgen-zuordnung.json'],
   'pipeline/check-stumme-quellen.ts': ['data/source-health.json'],
   'pipeline/check-sammelartikel.ts': ['data/sammelartikel-stand.json'],
+  'tools/bestand-rot-alarm.test.mjs': ['data/sammelartikel-stand.json'],
+  'tools/wache-lesestand.test.mjs': ['data/sammelartikel-stand.json'],
   'pipeline/check-vorfaelle-ablauf.ts': ['daniel-zum-abarbeiten/listen/17-vorfaelle.md'],
   'pipeline/check-fetch-pruefungen-bausteine.ts': ['data/anbieter-vorschlaege.json'],
   'pipeline/check-fetch-pruefungen-nahtstellen.ts': ['data/anbieter-vorschlaege.json'],

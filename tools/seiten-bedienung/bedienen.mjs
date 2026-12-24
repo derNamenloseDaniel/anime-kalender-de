@@ -117,6 +117,8 @@ export async function bedieneAnsicht(seite, adresse, { vorbereiten, ende = Infin
     if (vorbereiten) { await vorbereiten(seite); await ruhe(seite) }
   }
   await start()
+  /* Neu geladen wird erst vor dem nächsten Klick: Nach dem letzten wäre es eine Ladung, die niemand prüft. */
+  let frisch = true
   /* Dasselbe Element (Kopfleiste, Fußzeile, Knopf im Panel) zählt je Breite einmal, nicht je Ansicht. */
   const ziele = auswahl(await seite.evaluate(sammleImBrowser)).filter((z) => !erledigt.has(kennung(z)))
   for (const z of ziele) erledigt.add(kennung(z))
@@ -128,13 +130,15 @@ export async function bedieneAnsicht(seite, adresse, { vorbereiten, ende = Infin
     geprueft += 1
     if (link === 'tot') funde.push({ art: 'ohne Wirkung', text: `${ziel.name} (Verweis ohne Ziel)` })
     if (link !== 'klicken' || ziel.gewaehlt) continue
+    if (!frisch) await start()
+    frisch = true
     /* Nach dem Neuladen neu zählen: Die Nummer kann sich verschieben, die Kennung nicht. */
     const jetzt = await seite.evaluate(sammleImBrowser)
     const hier = jetzt.find((z) => z.n === ziel.n && kennung(z) === kennung(ziel)) ?? jetzt.find((z) => kennung(z) === kennung(ziel))
     if (!hier) continue
+    frisch = false
     const fund = await klickeUndPruefe(seite, hier).catch((e) => ({ art: 'nicht klickbar', text: `${ziel.name}: ${e.message.split('\n')[0]}` }))
     if (fund) funde.push(fund)
-    await start()
   }
   return { funde, geprueft, offen: ziele.length - geprueft }
 }

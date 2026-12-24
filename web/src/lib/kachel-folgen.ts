@@ -49,8 +49,12 @@ export function markenTraeger(art: KartenArt, termine: ReleaseEvent[], data?: Mi
   }
 }
 
+/** Trägt der Termin, den die Fahne nennt, den Beleg der Rückkehr? */
+const istRueckkehr = (art: KartenArt, termine: ReleaseEvent[]): boolean => art === 'imAngebot' && Boolean(termine.find((e) => e.imAngebot)?.rueckkehr)
+
 /** Der Hinweis zur Fahne. Ein Film bei einem Streaming-Anbieter erscheint an diesem Tag: „nicht der Erscheinungstag“ gilt dort nicht (Prüfer-Auflage A1, 20.12.2026). */
 export function artHinweis(art: KartenArt, termine: ReleaseEvent[]): TranslationKey {
+  if (istRueckkehr(art, termine)) return 'kal.wiederHinweis'
   const marken = termine.filter((e) => e.imAngebot)
   return art === 'imAngebot' && marken.length > 0 && marken.every((e) => e.releaseType === 'movie') ? 'kal.imAngebotFilmHinweis' : ART_STIL[art].hinweis
 }
@@ -59,7 +63,7 @@ export function artHinweis(art: KartenArt, termine: ReleaseEvent[]): Translation
 export function artName(art: KartenArt, termine: ReleaseEvent[], t: Translate, data?: MitReleases): string {
   const anbieter = markenAnbieter(art, termine)
   const traeger = markenTraeger(art, termine, data)
-  const text = t(ART_STIL[art].name, anbieter ? { anbieter } : undefined)
+  const text = t(istRueckkehr(art, termine) ? 'kal.wieder' : ART_STIL[art].name, anbieter ? { anbieter } : undefined)
   return traeger?.estimated && !traeger.time ? `≈ ${text}` : text
 }
 

@@ -34,20 +34,28 @@ function gitOk(ordner, args, optionen) {
   return r
 }
 
+/** Inhalte zu `eintraege` ([Name, Objekt]) als Map Name -> Text; null, wo keine Datei liegt (nichts oder ein Ordner). Ein `cat-file --batch` für alle. */
+function leseObjekte(ordner, eintraege) {
+  const { roh } = gitOk(ordner, ['cat-file', '--batch'], { input: eintraege.map(([, objekt]) => `${objekt}\n`).join('') })
+  const texte = new Map()
+  let von = 0
+  for (const [name] of eintraege) {
+    const zeile = roh.indexOf(10, von)
+    const [, art, laenge] = /^[0-9a-f]{40} (\w+) (\d+)$/.exec(roh.subarray(von, zeile).toString('utf8')) ?? []
+    const ende = zeile + 1 + Number(laenge ?? 0)
+    texte.set(name, art === 'blob' ? roh.subarray(zeile + 1, ende).toString('utf8') : null)
+    // Hinter einem Inhalt steht ein Zeilenende, hinter „missing“ nichts
+    von = art === undefined ? ende : ende + 1
+  }
+  return texte
+}
+
 /** Texte der Quellen und Listen am Stand `sha`, dazu alle Pfade: { alle: Set, texte: Map }. Ein `cat-file --batch`, ohne Checkout. */
 export function leseStand(ordner, sha) {
   const eintraege = gitOk(ordner, ['ls-tree', '-r', '-z', sha]).stdout.split('\0').map((z) => /^\d+ blob ([0-9a-f]{40})\t([\s\S]+)$/.exec(z)).filter((m) => m !== null)
   const lesen = eintraege.filter((m) => istQuelle(m[2]) || LISTEN.has(m[2]))
-  const { roh } = gitOk(ordner, ['cat-file', '--batch'], { input: lesen.map((m) => `${m[1]}\n`).join('') })
-  const texte = new Map()
-  let von = 0
-  for (const [, , pfad] of lesen) {
-    const zeile = roh.indexOf(10, von)
-    const laenge = Number(roh.subarray(von, zeile).toString('utf8').split(' ')[2])
-    if (!Number.isInteger(laenge)) throw new Error(`Inhalt von ${pfad} fehlt`)
-    texte.set(pfad, roh.subarray(zeile + 1, zeile + 1 + laenge).toString('utf8'))
-    von = zeile + laenge + 2
-  }
+  const texte = leseObjekte(ordner, lesen.map((m) => [m[2], m[1]]))
+  for (const [pfad, text] of texte) if (text === null) throw new Error(`Inhalt von ${pfad} fehlt`)
   return { alle: new Set(eintraege.map((m) => m[2])), texte }
 }
 
@@ -104,6 +112,8 @@ export function neueBuehne({ git, ordner, wurzel, installieren = npmCi }) {
       return { sha: gitOk(ordner, ['commit-tree', m.baum, '-p', zug, '-p', kopf, '-m', 'zug + PR'], { env: AUTOR }).stdout.trim() }
     },
     lese: (sha) => leseStand(ordner, sha),
+    /** Inhalte der Dateien `pfade` am Stand als Map Pfad -> Text, null = dort nicht vorhanden. */
+    inhalte: (sha, pfade) => leseObjekte(ordner, pfade.map((p) => [p, `${sha}:${p}`])),
     /** Rohdaten eines Commits: { eltern, zeitMs }; `cat-file` nennt die Eltern auch an der Grenze eines flachen Klons. */
     commit(sha) {
       const kopfzeilen = gitOk(ordner, ['cat-file', 'commit', sha]).stdout.split('\n\n')[0].split('\n')

@@ -1,0 +1,1581 @@
+[
+ {
+  "name": "Kontrolle (unmutiert)",
+  "aenderungen": [],
+  "tests": [
+   "node tools/buehne-messung.test.mjs",
+   "npx tsx tools/daten-detektiv-regeln-faellig.test.ts",
+   "node tools/daten-detektiv.test.mjs"
+  ]
+ },
+ {
+  "name": "DD-53: alte Zeile (nur Plattform)",
+  "aenderungen": [
+   {
+    "datei": "tools/daten-detektiv/regeln-seite-handbeleg.ts",
+    "suche": "  s.platform === plattform ||\n",
+    "ersetze": "  s.platform === plattform && \n"
+   }
+  ],
+  "tests": [
+   "npx tsx tools/daten-detektiv-regeln-faellig.test.ts"
+  ]
+ },
+ {
+  "name": "DD-53: Abgang zählt nicht",
+  "aenderungen": [
+   {
+    "datei": "tools/daten-detektiv/regeln-seite-handbeleg.ts",
+    "suche": " && !seitherEntfernt(jeId.get(e.anilistId)!, e.platform, e.checkedAt))",
+    "ersetze": ")"
+   }
+  ],
+  "tests": [
+   "npx tsx tools/daten-detektiv-regeln-faellig.test.ts"
+  ]
+ },
+ {
+  "name": "DD-53: Abgang nur nach dem Beleg statt ab dem Tag",
+  "aenderungen": [
+   {
+    "datei": "tools/daten-detektiv/regeln-seite-handbeleg.ts",
+    "suche": ">= belegAm!",
+    "ersetze": "> belegAm!"
+   }
+  ],
+  "tests": [
+   "npx tsx tools/daten-detektiv-regeln-faellig.test.ts"
+  ]
+ },
+ {
+  "name": "DD-53: Beleg ohne Datum gilt als überholt",
+  "aenderungen": [
+   {
+    "datei": "tools/daten-detektiv/regeln-seite-handbeleg.ts",
+    "suche": "Boolean(belegAm) && ",
+    "ersetze": ""
+   }
+  ],
+  "tests": [
+   "npx tsx tools/daten-detektiv-regeln-faellig.test.ts"
+  ]
+ },
+ {
+  "name": "DD-53: Kanalname ohne Kleinschreibung",
+  "aenderungen": [
+   {
+    "datei": "tools/daten-detektiv/regeln-seite-handbeleg.ts",
+    "suche": "=== PLATFORMS[plattform].name.toLowerCase()",
+    "ersetze": "=== PLATFORMS[plattform].name"
+   }
+  ],
+  "tests": [
+   "npx tsx tools/daten-detektiv-regeln-faellig.test.ts"
+  ]
+ },
+ {
+  "name": "Berichtszeile: nur Schrägstrich (alte Fassung)",
+  "aenderungen": [
+   {
+    "datei": "tools/daten-detektiv.test.mjs",
+    "suche": "const BERICHT_ZEILE = /Bericht: .*bericht[\\\\/]daten",
+    "ersetze": "const BERICHT_ZEILE = /Bericht: .*bericht[/]daten"
+   }
+  ],
+  "tests": [
+   "node tools/daten-detektiv.test.mjs"
+  ]
+ },
+ {
+  "name": "Berichtszeile: beliebiges Zeichen als Trenner",
+  "aenderungen": [
+   {
+    "datei": "tools/daten-detektiv.test.mjs",
+    "suche": "const BERICHT_ZEILE = /Bericht: .*bericht[\\\\/]daten",
+    "ersetze": "const BERICHT_ZEILE = /Bericht: .*bericht.daten"
+   }
+  ],
+  "tests": [
+   "node tools/daten-detektiv.test.mjs"
+  ]
+ },
+ {
+  "name": "Messung: 8-px-Schritte überspringen die Lücke",
+  "aenderungen": [
+   {
+    "datei": "tools/buehne-messung.mjs",
+    "suche": "of [4, 1]) while",
+    "ersetze": "of [8, 1]) while"
+   }
+  ],
+  "tests": [
+   "node tools/buehne-messung.test.mjs"
+  ]
+ },
+ {
+  "name": "Messung: ohne Pixelraster",
+  "aenderungen": [
+   {
+    "datei": "tools/buehne-messung.mjs",
+    "suche": "const mitte = Math.floor(achse === 'w' ? r.left + r.width / 2 : r.top + r.height / 2)",
+    "ersetze": "const mitte = achse === 'w' ? r.left + r.width / 2 : r.top + r.height / 2"
+   }
+  ],
+  "tests": [
+   "node tools/buehne-messung.test.mjs"
+  ]
+ },
+ {
+  "name": "Messung: nur eine Richtung",
+  "aenderungen": [
+   {
+    "datei": "tools/buehne-messung.mjs",
+    "suche": "const strecke = vor + weit(1, genug - vor)",
+    "ersetze": "const strecke = vor"
+   }
+  ],
+  "tests": [
+   "node tools/buehne-messung.test.mjs"
+  ]
+ },
+ {
+  "name": "Messung: nie kleiner als die Box fehlt",
+  "aenderungen": [
+   {
+    "datei": "tools/buehne-messung.mjs",
+    "suche": "Math.max(laenge, strecke)",
+    "ersetze": "strecke"
+   }
+  ],
+  "tests": [
+   "node tools/buehne-messung.test.mjs"
+  ]
+ },
+ {
+  "name": "tools/buehne-messung.mjs:31 Argumente getauscht document.elementFromPoint",
+  "aenderungen": [
+   {
+    "datei": "tools/buehne-messung.mjs",
+    "suche": "document.elementFromPoint(achse === 'w' ? p : r.left + r.width / 2, achse === 'w' ? r.top + r.height / 2 : p)",
+    "ersetze": "document.elementFromPoint(achse === 'w' ? r.top + r.height / 2 : p, achse === 'w' ? p : r.left + r.width / 2)",
+    "zeile": 31
+   }
+  ],
+  "tests": [
+   "node tools/buehne-messung.test.mjs"
+  ]
+ },
+ {
+  "name": "tools/buehne-messung.mjs:31 Parameter am Aufrufort entfernt document.elementFromPoint (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "tools/buehne-messung.mjs",
+    "suche": "document.elementFromPoint(achse === 'w' ? p : r.left + r.width / 2, achse === 'w' ? r.top + r.height / 2 : p)",
+    "ersetze": "document.elementFromPoint(achse === 'w' ? r.top + r.height / 2 : p)",
+    "zeile": 31
+   }
+  ],
+  "tests": [
+   "node tools/buehne-messung.test.mjs"
+  ]
+ },
+ {
+  "name": "tools/buehne-messung.mjs:31 Parameter am Aufrufort entfernt document.elementFromPoint (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "tools/buehne-messung.mjs",
+    "suche": "document.elementFromPoint(achse === 'w' ? p : r.left + r.width / 2, achse === 'w' ? r.top + r.height / 2 : p)",
+    "ersetze": "document.elementFromPoint(achse === 'w' ? p : r.left + r.width / 2)",
+    "zeile": 31
+   }
+  ],
+  "tests": [
+   "node tools/buehne-messung.test.mjs"
+  ]
+ },
+ {
+  "name": "tools/buehne-messung.mjs:31 Argument → Nachbar document.elementFromPoint (1. durch 2.)",
+  "aenderungen": [
+   {
+    "datei": "tools/buehne-messung.mjs",
+    "suche": "document.elementFromPoint(achse === 'w' ? p : r.left + r.width / 2, achse === 'w' ? r.top + r.height / 2 : p)",
+    "ersetze": "document.elementFromPoint(achse === 'w' ? r.top + r.height / 2 : p, achse === 'w' ? r.top + r.height / 2 : p)",
+    "zeile": 31
+   }
+  ],
+  "tests": [
+   "node tools/buehne-messung.test.mjs"
+  ]
+ },
+ {
+  "name": "tools/buehne-messung.mjs:31 Argument → Nachbar document.elementFromPoint (2. durch 1.)",
+  "aenderungen": [
+   {
+    "datei": "tools/buehne-messung.mjs",
+    "suche": "document.elementFromPoint(achse === 'w' ? p : r.left + r.width / 2, achse === 'w' ? r.top + r.height / 2 : p)",
+    "ersetze": "document.elementFromPoint(achse === 'w' ? p : r.left + r.width / 2, achse === 'w' ? p : r.left + r.width / 2)",
+    "zeile": 31
+   }
+  ],
+  "tests": [
+   "node tools/buehne-messung.test.mjs"
+  ]
+ },
+ {
+  "name": "tools/buehne-messung.mjs:31 ?: Zweige vertauscht",
+  "aenderungen": [
+   {
+    "datei": "tools/buehne-messung.mjs",
+    "suche": "achse === 'w' ? p : r.left + r.width / 2",
+    "ersetze": "achse === 'w' ? r.left + r.width / 2 : p",
+    "zeile": 31
+   }
+  ],
+  "tests": [
+   "node tools/buehne-messung.test.mjs"
+  ]
+ },
+ {
+  "name": "tools/buehne-messung.mjs:31 === → !==",
+  "aenderungen": [
+   {
+    "datei": "tools/buehne-messung.mjs",
+    "suche": "achse === 'w'",
+    "ersetze": "achse !== 'w'",
+    "zeile": 31,
+    "nr": 1
+   }
+  ],
+  "tests": [
+   "node tools/buehne-messung.test.mjs"
+  ]
+ },
+ {
+  "name": "tools/buehne-messung.mjs:31 Zahl 2 → 0",
+  "aenderungen": [
+   {
+    "datei": "tools/buehne-messung.mjs",
+    "suche": "2",
+    "ersetze": "0",
+    "zeile": 31,
+    "nr": 1
+   }
+  ],
+  "tests": [
+   "node tools/buehne-messung.test.mjs"
+  ]
+ },
+ {
+  "name": "tools/buehne-messung.mjs:31 ?: Zweige vertauscht",
+  "aenderungen": [
+   {
+    "datei": "tools/buehne-messung.mjs",
+    "suche": "achse === 'w' ? r.top + r.height / 2 : p",
+    "ersetze": "achse === 'w' ? p : r.top + r.height / 2",
+    "zeile": 31
+   }
+  ],
+  "tests": [
+   "node tools/buehne-messung.test.mjs"
+  ]
+ },
+ {
+  "name": "tools/buehne-messung.mjs:31 === → !==",
+  "aenderungen": [
+   {
+    "datei": "tools/buehne-messung.mjs",
+    "suche": "achse === 'w'",
+    "ersetze": "achse !== 'w'",
+    "zeile": 31,
+    "nr": 2
+   }
+  ],
+  "tests": [
+   "node tools/buehne-messung.test.mjs"
+  ]
+ },
+ {
+  "name": "tools/buehne-messung.mjs:31 Zahl 2 → 0",
+  "aenderungen": [
+   {
+    "datei": "tools/buehne-messung.mjs",
+    "suche": "2",
+    "ersetze": "0",
+    "zeile": 31,
+    "nr": 2
+   }
+  ],
+  "tests": [
+   "node tools/buehne-messung.test.mjs"
+  ]
+ },
+ {
+  "name": "tools/buehne-messung.mjs:34 Parameter am Aufrufort entfernt Math.floor (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "tools/buehne-messung.mjs",
+    "suche": "Math.floor(achse === 'w' ? r.left + r.width / 2 : r.top + r.height / 2)",
+    "ersetze": "Math.floor()",
+    "zeile": 34
+   }
+  ],
+  "tests": [
+   "node tools/buehne-messung.test.mjs"
+  ]
+ },
+ {
+  "name": "tools/buehne-messung.mjs:34 ?: Zweige vertauscht",
+  "aenderungen": [
+   {
+    "datei": "tools/buehne-messung.mjs",
+    "suche": "achse === 'w' ? r.left + r.width / 2 : r.top + r.height / 2",
+    "ersetze": "achse === 'w' ? r.top + r.height / 2 : r.left + r.width / 2",
+    "zeile": 34
+   }
+  ],
+  "tests": [
+   "node tools/buehne-messung.test.mjs"
+  ]
+ },
+ {
+  "name": "tools/buehne-messung.mjs:34 === → !==",
+  "aenderungen": [
+   {
+    "datei": "tools/buehne-messung.mjs",
+    "suche": "achse === 'w'",
+    "ersetze": "achse !== 'w'",
+    "zeile": 34
+   }
+  ],
+  "tests": [
+   "node tools/buehne-messung.test.mjs"
+  ]
+ },
+ {
+  "name": "tools/buehne-messung.mjs:34 Zahl 2 → 0",
+  "aenderungen": [
+   {
+    "datei": "tools/buehne-messung.mjs",
+    "suche": "2",
+    "ersetze": "0",
+    "zeile": 34,
+    "nr": 1
+   }
+  ],
+  "tests": [
+   "node tools/buehne-messung.test.mjs"
+  ]
+ },
+ {
+  "name": "tools/buehne-messung.mjs:34 Zahl 2 → 0",
+  "aenderungen": [
+   {
+    "datei": "tools/buehne-messung.mjs",
+    "suche": "2",
+    "ersetze": "0",
+    "zeile": 34,
+    "nr": 2
+   }
+  ],
+  "tests": [
+   "node tools/buehne-messung.test.mjs"
+  ]
+ },
+ {
+  "name": "tools/buehne-messung.mjs:38 Zahl 0 → 1",
+  "aenderungen": [
+   {
+    "datei": "tools/buehne-messung.mjs",
+    "suche": "0",
+    "ersetze": "1",
+    "zeile": 38
+   }
+  ],
+  "tests": [
+   "node tools/buehne-messung.test.mjs"
+  ]
+ },
+ {
+  "name": "tools/buehne-messung.mjs:39 Zahl 4 → 0",
+  "aenderungen": [
+   {
+    "datei": "tools/buehne-messung.mjs",
+    "suche": "4",
+    "ersetze": "0",
+    "zeile": 39
+   }
+  ],
+  "tests": [
+   "node tools/buehne-messung.test.mjs"
+  ]
+ },
+ {
+  "name": "tools/buehne-messung.mjs:39 Zahl 1 → 0",
+  "aenderungen": [
+   {
+    "datei": "tools/buehne-messung.mjs",
+    "suche": "1",
+    "ersetze": "0",
+    "zeile": 39,
+    "nr": 1
+   }
+  ],
+  "tests": [
+   "node tools/buehne-messung.test.mjs"
+  ]
+ },
+ {
+  "name": "tools/buehne-messung.mjs:39 && → ||",
+  "aenderungen": [
+   {
+    "datei": "tools/buehne-messung.mjs",
+    "suche": "n < hoechstens && trifft(richtung < 0 ? mitte - n - schritt : mitte + n + schritt - 1)",
+    "ersetze": "n < hoechstens || trifft(richtung < 0 ? mitte - n - schritt : mitte + n + schritt - 1)",
+    "zeile": 39
+   }
+  ],
+  "tests": [
+   "node tools/buehne-messung.test.mjs"
+  ]
+ },
+ {
+  "name": "tools/buehne-messung.mjs:39 < → <=",
+  "aenderungen": [
+   {
+    "datei": "tools/buehne-messung.mjs",
+    "suche": "n < hoechstens",
+    "ersetze": "n <= hoechstens",
+    "zeile": 39
+   }
+  ],
+  "tests": [
+   "node tools/buehne-messung.test.mjs"
+  ],
+  "gleichwertig": "richtung ist nur -1 oder 1 (Tausch der Richtungen ändert nichts), ein Schritt mehr ändert das Urteil nicht"
+ },
+ {
+  "name": "tools/buehne-messung.mjs:39 < → >=",
+  "aenderungen": [
+   {
+    "datei": "tools/buehne-messung.mjs",
+    "suche": "n < hoechstens",
+    "ersetze": "n >= rest",
+    "zeile": 39
+   }
+  ],
+  "tests": [
+   "node tools/buehne-messung.test.mjs"
+  ]
+ },
+ {
+  "name": "tools/buehne-messung.mjs:39 Parameter am Aufrufort entfernt trifft (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "tools/buehne-messung.mjs",
+    "suche": "trifft(richtung < 0 ? mitte - n - schritt : mitte + n + schritt - 1)",
+    "ersetze": "trifft()",
+    "zeile": 39
+   }
+  ],
+  "tests": [
+   "node tools/buehne-messung.test.mjs"
+  ]
+ },
+ {
+  "name": "tools/buehne-messung.mjs:39 ?: Zweige vertauscht",
+  "aenderungen": [
+   {
+    "datei": "tools/buehne-messung.mjs",
+    "suche": "richtung < 0 ? mitte - n - schritt : mitte + n + schritt - 1",
+    "ersetze": "richtung < 0 ? mitte + n + schritt - 1 : mitte - n - schritt",
+    "zeile": 39
+   }
+  ],
+  "tests": [
+   "node tools/buehne-messung.test.mjs"
+  ],
+  "gleichwertig": "richtung ist nur -1 oder 1 (Tausch der Richtungen ändert nichts), ein Schritt mehr ändert das Urteil nicht"
+ },
+ {
+  "name": "tools/buehne-messung.mjs:39 < → <=",
+  "aenderungen": [
+   {
+    "datei": "tools/buehne-messung.mjs",
+    "suche": "richtung < 0",
+    "ersetze": "richtung <= 0",
+    "zeile": 39
+   }
+  ],
+  "tests": [
+   "node tools/buehne-messung.test.mjs"
+  ],
+  "gleichwertig": "richtung ist nur -1 oder 1 (Tausch der Richtungen ändert nichts), ein Schritt mehr ändert das Urteil nicht"
+ },
+ {
+  "name": "tools/buehne-messung.mjs:39 < → >=",
+  "aenderungen": [
+   {
+    "datei": "tools/buehne-messung.mjs",
+    "suche": "richtung < 0",
+    "ersetze": "richtung >= 0",
+    "zeile": 39
+   }
+  ],
+  "tests": [
+   "node tools/buehne-messung.test.mjs"
+  ],
+  "gleichwertig": "richtung ist nur -1 oder 1 (Tausch der Richtungen ändert nichts), ein Schritt mehr ändert das Urteil nicht"
+ },
+ {
+  "name": "tools/buehne-messung.mjs:39 Zahl 0 → 1",
+  "aenderungen": [
+   {
+    "datei": "tools/buehne-messung.mjs",
+    "suche": "0",
+    "ersetze": "1",
+    "zeile": 39
+   }
+  ],
+  "tests": [
+   "node tools/buehne-messung.test.mjs"
+  ],
+  "gleichwertig": "richtung ist nur -1 oder 1 (Tausch der Richtungen ändert nichts), ein Schritt mehr ändert das Urteil nicht"
+ },
+ {
+  "name": "tools/buehne-messung.mjs:39 Zahl 1 → 0",
+  "aenderungen": [
+   {
+    "datei": "tools/buehne-messung.mjs",
+    "suche": "1",
+    "ersetze": "0",
+    "zeile": 39,
+    "nr": 2
+   }
+  ],
+  "tests": [
+   "node tools/buehne-messung.test.mjs"
+  ]
+ },
+ {
+  "name": "tools/buehne-messung.mjs:40 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "tools/buehne-messung.mjs",
+    "suche": "return n",
+    "ersetze": "{ if (false) return n }",
+    "zeile": 40
+   }
+  ],
+  "tests": [
+   "node tools/buehne-messung.test.mjs"
+  ]
+ },
+ {
+  "name": "tools/buehne-messung.mjs:46 Argumente getauscht weit",
+  "aenderungen": [
+   {
+    "datei": "tools/buehne-messung.mjs",
+    "suche": "weit(-1, genug)",
+    "ersetze": "weit(genug, -1)",
+    "zeile": 46
+   }
+  ],
+  "tests": [
+   "node tools/buehne-messung.test.mjs"
+  ]
+ },
+ {
+  "name": "tools/buehne-messung.mjs:46 Parameter am Aufrufort entfernt weit (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "tools/buehne-messung.mjs",
+    "suche": "weit(-1, genug)",
+    "ersetze": "weit(genug)",
+    "zeile": 46
+   }
+  ],
+  "tests": [
+   "node tools/buehne-messung.test.mjs"
+  ]
+ },
+ {
+  "name": "tools/buehne-messung.mjs:46 Parameter am Aufrufort entfernt weit (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "tools/buehne-messung.mjs",
+    "suche": "weit(-1, genug)",
+    "ersetze": "weit(-1)",
+    "zeile": 46
+   }
+  ],
+  "tests": [
+   "node tools/buehne-messung.test.mjs"
+  ]
+ },
+ {
+  "name": "tools/buehne-messung.mjs:46 Argument → Nachbar weit (1. durch 2.)",
+  "aenderungen": [
+   {
+    "datei": "tools/buehne-messung.mjs",
+    "suche": "weit(-1, genug)",
+    "ersetze": "weit(genug, genug)",
+    "zeile": 46
+   }
+  ],
+  "tests": [
+   "node tools/buehne-messung.test.mjs"
+  ]
+ },
+ {
+  "name": "tools/buehne-messung.mjs:46 Argument → Nachbar weit (2. durch 1.)",
+  "aenderungen": [
+   {
+    "datei": "tools/buehne-messung.mjs",
+    "suche": "weit(-1, genug)",
+    "ersetze": "weit(-1, -1)",
+    "zeile": 46
+   }
+  ],
+  "tests": [
+   "node tools/buehne-messung.test.mjs"
+  ]
+ },
+ {
+  "name": "tools/buehne-messung.mjs:46 Zahl 1 → 0",
+  "aenderungen": [
+   {
+    "datei": "tools/buehne-messung.mjs",
+    "suche": "1",
+    "ersetze": "0",
+    "zeile": 46
+   }
+  ],
+  "tests": [
+   "node tools/buehne-messung.test.mjs"
+  ]
+ },
+ {
+  "name": "tools/buehne-messung.mjs:47 Argumente getauscht weit",
+  "aenderungen": [
+   {
+    "datei": "tools/buehne-messung.mjs",
+    "suche": "weit(1, genug - vor)",
+    "ersetze": "weit(genug - vor, 1)",
+    "zeile": 47
+   }
+  ],
+  "tests": [
+   "node tools/buehne-messung.test.mjs"
+  ]
+ },
+ {
+  "name": "tools/buehne-messung.mjs:47 Parameter am Aufrufort entfernt weit (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "tools/buehne-messung.mjs",
+    "suche": "weit(1, genug - vor)",
+    "ersetze": "weit(genug - vor)",
+    "zeile": 47
+   }
+  ],
+  "tests": [
+   "node tools/buehne-messung.test.mjs"
+  ]
+ },
+ {
+  "name": "tools/buehne-messung.mjs:47 Parameter am Aufrufort entfernt weit (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "tools/buehne-messung.mjs",
+    "suche": "weit(1, genug - vor)",
+    "ersetze": "weit(1)",
+    "zeile": 47
+   }
+  ],
+  "tests": [
+   "node tools/buehne-messung.test.mjs"
+  ]
+ },
+ {
+  "name": "tools/buehne-messung.mjs:47 Zahl 1 → 0",
+  "aenderungen": [
+   {
+    "datei": "tools/buehne-messung.mjs",
+    "suche": "1",
+    "ersetze": "0",
+    "zeile": 47
+   }
+  ],
+  "tests": [
+   "node tools/buehne-messung.test.mjs"
+  ],
+  "gleichwertig": "weit() liest von der Richtung nur das Vorzeichen; 0 und 1 laufen gleich"
+ },
+ {
+  "name": "tools/buehne-messung.mjs:48 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "tools/buehne-messung.mjs",
+    "suche": "return strecke >= minimum ? minimum : Math.max(laenge, strecke)",
+    "ersetze": "{ if (false) return strecke >= minimum ? minimum : Math.max(laenge, strecke) }",
+    "zeile": 48
+   }
+  ],
+  "tests": [
+   "node tools/buehne-messung.test.mjs"
+  ]
+ },
+ {
+  "name": "tools/buehne-messung.mjs:48 ?: Zweige vertauscht",
+  "aenderungen": [
+   {
+    "datei": "tools/buehne-messung.mjs",
+    "suche": "strecke >= minimum ? minimum : Math.max(laenge, strecke)",
+    "ersetze": "strecke >= minimum ? Math.max(laenge, strecke) : minimum",
+    "zeile": 48
+   }
+  ],
+  "tests": [
+   "node tools/buehne-messung.test.mjs"
+  ]
+ },
+ {
+  "name": "tools/buehne-messung.mjs:48 >= → >",
+  "aenderungen": [
+   {
+    "datei": "tools/buehne-messung.mjs",
+    "suche": "strecke >= minimum",
+    "ersetze": "strecke > minimum",
+    "zeile": 48
+   }
+  ],
+  "tests": [
+   "node tools/buehne-messung.test.mjs"
+  ],
+  "gleichwertig": "bei Gleichheit liefern beide Zweige die Grenze; Math.max ist symmetrisch"
+ },
+ {
+  "name": "tools/buehne-messung.mjs:48 >= → <",
+  "aenderungen": [
+   {
+    "datei": "tools/buehne-messung.mjs",
+    "suche": "strecke >= minimum",
+    "ersetze": "strecke < minimum",
+    "zeile": 48
+   }
+  ],
+  "tests": [
+   "node tools/buehne-messung.test.mjs"
+  ]
+ },
+ {
+  "name": "tools/buehne-messung.mjs:48 Argumente getauscht Math.max",
+  "aenderungen": [
+   {
+    "datei": "tools/buehne-messung.mjs",
+    "suche": "Math.max(laenge, strecke)",
+    "ersetze": "Math.max(strecke, laenge)",
+    "zeile": 48
+   }
+  ],
+  "tests": [
+   "node tools/buehne-messung.test.mjs"
+  ],
+  "gleichwertig": "bei Gleichheit liefern beide Zweige die Grenze; Math.max ist symmetrisch"
+ },
+ {
+  "name": "tools/buehne-messung.mjs:48 Parameter am Aufrufort entfernt Math.max (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "tools/buehne-messung.mjs",
+    "suche": "Math.max(laenge, strecke)",
+    "ersetze": "Math.max(strecke)",
+    "zeile": 48
+   }
+  ],
+  "tests": [
+   "node tools/buehne-messung.test.mjs"
+  ]
+ },
+ {
+  "name": "tools/buehne-messung.mjs:48 Parameter am Aufrufort entfernt Math.max (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "tools/buehne-messung.mjs",
+    "suche": "Math.max(laenge, strecke)",
+    "ersetze": "Math.max(laenge)",
+    "zeile": 48
+   }
+  ],
+  "tests": [
+   "node tools/buehne-messung.test.mjs"
+  ]
+ },
+ {
+  "name": "tools/buehne-messung.mjs:48 Argument → Nachbar Math.max (1. durch 2.)",
+  "aenderungen": [
+   {
+    "datei": "tools/buehne-messung.mjs",
+    "suche": "Math.max(laenge, strecke)",
+    "ersetze": "Math.max(strecke, strecke)",
+    "zeile": 48
+   }
+  ],
+  "tests": [
+   "node tools/buehne-messung.test.mjs"
+  ]
+ },
+ {
+  "name": "tools/buehne-messung.mjs:48 Argument → Nachbar Math.max (2. durch 1.)",
+  "aenderungen": [
+   {
+    "datei": "tools/buehne-messung.mjs",
+    "suche": "Math.max(laenge, strecke)",
+    "ersetze": "Math.max(laenge, laenge)",
+    "zeile": 48
+   }
+  ],
+  "tests": [
+   "node tools/buehne-messung.test.mjs"
+  ]
+ },
+ {
+  "name": "tools/daten-detektiv/regeln-seite-handbeleg.ts:15 || → &&",
+  "aenderungen": [
+   {
+    "datei": "tools/daten-detektiv/regeln-seite-handbeleg.ts",
+    "suche": "s.platform === plattform ||\n  (hatKeineEigeneSeite(plattform) && s.platform === 'primevideo' && [s.kanal, ...(s.kanaele ?? [])].some((k) => k?.toLowerCase() === PLATFORMS[plattform].name.toLowerCase()))",
+    "ersetze": "s.platform === plattform &&\n  (hatKeineEigeneSeite(plattform) && s.platform === 'primevideo' && [s.kanal, ...(s.kanaele ?? [])].some((k) => k?.toLowerCase() === PLATFORMS[plattform].name.toLowerCase()))",
+    "zeile": 15
+   }
+  ],
+  "tests": [
+   "npx tsx tools/daten-detektiv-regeln-faellig.test.ts"
+  ]
+ },
+ {
+  "name": "tools/daten-detektiv/regeln-seite-handbeleg.ts:15 === → !==",
+  "aenderungen": [
+   {
+    "datei": "tools/daten-detektiv/regeln-seite-handbeleg.ts",
+    "suche": "s.platform === plattform",
+    "ersetze": "s.platform !== plattform",
+    "zeile": 15
+   }
+  ],
+  "tests": [
+   "npx tsx tools/daten-detektiv-regeln-faellig.test.ts"
+  ]
+ },
+ {
+  "name": "tools/daten-detektiv/regeln-seite-handbeleg.ts:16 && → ||",
+  "aenderungen": [
+   {
+    "datei": "tools/daten-detektiv/regeln-seite-handbeleg.ts",
+    "suche": "hatKeineEigeneSeite(plattform) && s.platform === 'primevideo' && [s.kanal, ...(s.kanaele ?? [])].some((k) => k?.toLowerCase() === PLATFORMS[plattform].name.toLowerCase())",
+    "ersetze": "hatKeineEigeneSeite(plattform) && s.platform === 'primevideo' || [s.kanal, ...(s.kanaele ?? [])].some((k) => k?.toLowerCase() === PLATFORMS[plattform].name.toLowerCase())",
+    "zeile": 16
+   }
+  ],
+  "tests": [
+   "npx tsx tools/daten-detektiv-regeln-faellig.test.ts"
+  ]
+ },
+ {
+  "name": "tools/daten-detektiv/regeln-seite-handbeleg.ts:16 && → ||",
+  "aenderungen": [
+   {
+    "datei": "tools/daten-detektiv/regeln-seite-handbeleg.ts",
+    "suche": "hatKeineEigeneSeite(plattform) && s.platform === 'primevideo'",
+    "ersetze": "hatKeineEigeneSeite(plattform) || s.platform === 'primevideo'",
+    "zeile": 16
+   }
+  ],
+  "tests": [
+   "npx tsx tools/daten-detektiv-regeln-faellig.test.ts"
+  ]
+ },
+ {
+  "name": "tools/daten-detektiv/regeln-seite-handbeleg.ts:16 Parameter am Aufrufort entfernt hatKeineEigeneSeite (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "tools/daten-detektiv/regeln-seite-handbeleg.ts",
+    "suche": "hatKeineEigeneSeite(plattform)",
+    "ersetze": "hatKeineEigeneSeite()",
+    "zeile": 16
+   }
+  ],
+  "tests": [
+   "npx tsx tools/daten-detektiv-regeln-faellig.test.ts"
+  ]
+ },
+ {
+  "name": "tools/daten-detektiv/regeln-seite-handbeleg.ts:16 === → !==",
+  "aenderungen": [
+   {
+    "datei": "tools/daten-detektiv/regeln-seite-handbeleg.ts",
+    "suche": "s.platform === 'primevideo'",
+    "ersetze": "s.platform !== 'primevideo'",
+    "zeile": 16
+   }
+  ],
+  "tests": [
+   "npx tsx tools/daten-detektiv-regeln-faellig.test.ts"
+  ]
+ },
+ {
+  "name": "tools/daten-detektiv/regeln-seite-handbeleg.ts:16 Parameter am Aufrufort entfernt [s.kanal, ...(s.kanaele ?? [])].some (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "tools/daten-detektiv/regeln-seite-handbeleg.ts",
+    "suche": "[s.kanal, ...(s.kanaele ?? [])].some((k) => k?.toLowerCase() === PLATFORMS[plattform].name.toLowerCase())",
+    "ersetze": "[s.kanal, ...(s.kanaele ?? [])].some()",
+    "zeile": 16
+   }
+  ],
+  "tests": [
+   "npx tsx tools/daten-detektiv-regeln-faellig.test.ts"
+  ]
+ },
+ {
+  "name": "tools/daten-detektiv/regeln-seite-handbeleg.ts:16 === → !==",
+  "aenderungen": [
+   {
+    "datei": "tools/daten-detektiv/regeln-seite-handbeleg.ts",
+    "suche": "k?.toLowerCase() === PLATFORMS[plattform].name.toLowerCase()",
+    "ersetze": "k?.toLowerCase() !== PLATFORMS[plattform].name.toLowerCase()",
+    "zeile": 16
+   }
+  ],
+  "tests": [
+   "npx tsx tools/daten-detektiv-regeln-faellig.test.ts"
+  ]
+ },
+ {
+  "name": "tools/daten-detektiv/regeln-seite-handbeleg.ts:20 || → &&",
+  "aenderungen": [
+   {
+    "datei": "tools/daten-detektiv/regeln-seite-handbeleg.ts",
+    "suche": "(t.streams ?? []).some((s) => meint(s, plattform)) || (plattform === 'primevideo' && (t.watchLinks ?? []).some((w) => w.kind === 'stream' && AMAZON.test(w.url)))",
+    "ersetze": "(t.streams ?? []).some((s) => meint(s, plattform)) && (plattform === 'primevideo' && (t.watchLinks ?? []).some((w) => w.kind === 'stream' && AMAZON.test(w.url)))",
+    "zeile": 20
+   }
+  ],
+  "tests": [
+   "npx tsx tools/daten-detektiv-regeln-faellig.test.ts"
+  ]
+ },
+ {
+  "name": "tools/daten-detektiv/regeln-seite-handbeleg.ts:20 Parameter am Aufrufort entfernt (t.streams ?? []).some (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "tools/daten-detektiv/regeln-seite-handbeleg.ts",
+    "suche": "(t.streams ?? []).some((s) => meint(s, plattform))",
+    "ersetze": "(t.streams ?? []).some()",
+    "zeile": 20
+   }
+  ],
+  "tests": [
+   "npx tsx tools/daten-detektiv-regeln-faellig.test.ts"
+  ]
+ },
+ {
+  "name": "tools/daten-detektiv/regeln-seite-handbeleg.ts:20 Argumente getauscht meint",
+  "aenderungen": [
+   {
+    "datei": "tools/daten-detektiv/regeln-seite-handbeleg.ts",
+    "suche": "meint(s, plattform)",
+    "ersetze": "meint(plattform, s)",
+    "zeile": 20
+   }
+  ],
+  "tests": [
+   "npx tsx tools/daten-detektiv-regeln-faellig.test.ts"
+  ]
+ },
+ {
+  "name": "tools/daten-detektiv/regeln-seite-handbeleg.ts:20 Parameter am Aufrufort entfernt meint (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "tools/daten-detektiv/regeln-seite-handbeleg.ts",
+    "suche": "meint(s, plattform)",
+    "ersetze": "meint(plattform)",
+    "zeile": 20
+   }
+  ],
+  "tests": [
+   "npx tsx tools/daten-detektiv-regeln-faellig.test.ts"
+  ]
+ },
+ {
+  "name": "tools/daten-detektiv/regeln-seite-handbeleg.ts:20 Parameter am Aufrufort entfernt meint (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "tools/daten-detektiv/regeln-seite-handbeleg.ts",
+    "suche": "meint(s, plattform)",
+    "ersetze": "meint(s)",
+    "zeile": 20
+   }
+  ],
+  "tests": [
+   "npx tsx tools/daten-detektiv-regeln-faellig.test.ts"
+  ]
+ },
+ {
+  "name": "tools/daten-detektiv/regeln-seite-handbeleg.ts:20 Argument → Nachbar meint (1. durch 2.)",
+  "aenderungen": [
+   {
+    "datei": "tools/daten-detektiv/regeln-seite-handbeleg.ts",
+    "suche": "meint(s, plattform)",
+    "ersetze": "meint(plattform, plattform)",
+    "zeile": 20
+   }
+  ],
+  "tests": [
+   "npx tsx tools/daten-detektiv-regeln-faellig.test.ts"
+  ]
+ },
+ {
+  "name": "tools/daten-detektiv/regeln-seite-handbeleg.ts:20 Argument → Nachbar meint (2. durch 1.)",
+  "aenderungen": [
+   {
+    "datei": "tools/daten-detektiv/regeln-seite-handbeleg.ts",
+    "suche": "meint(s, plattform)",
+    "ersetze": "meint(s, s)",
+    "zeile": 20
+   }
+  ],
+  "tests": [
+   "npx tsx tools/daten-detektiv-regeln-faellig.test.ts"
+  ]
+ },
+ {
+  "name": "tools/daten-detektiv/regeln-seite-handbeleg.ts:20 && → ||",
+  "aenderungen": [
+   {
+    "datei": "tools/daten-detektiv/regeln-seite-handbeleg.ts",
+    "suche": "plattform === 'primevideo' && (t.watchLinks ?? []).some((w) => w.kind === 'stream' && AMAZON.test(w.url))",
+    "ersetze": "plattform === 'primevideo' || (t.watchLinks ?? []).some((w) => w.kind === 'stream' && AMAZON.test(w.url))",
+    "zeile": 20
+   }
+  ],
+  "tests": [
+   "npx tsx tools/daten-detektiv-regeln-faellig.test.ts"
+  ]
+ },
+ {
+  "name": "tools/daten-detektiv/regeln-seite-handbeleg.ts:20 === → !==",
+  "aenderungen": [
+   {
+    "datei": "tools/daten-detektiv/regeln-seite-handbeleg.ts",
+    "suche": "plattform === 'primevideo'",
+    "ersetze": "plattform !== 'primevideo'",
+    "zeile": 20
+   }
+  ],
+  "tests": [
+   "npx tsx tools/daten-detektiv-regeln-faellig.test.ts"
+  ]
+ },
+ {
+  "name": "tools/daten-detektiv/regeln-seite-handbeleg.ts:20 Parameter am Aufrufort entfernt (t.watchLinks ?? []).some (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "tools/daten-detektiv/regeln-seite-handbeleg.ts",
+    "suche": "(t.watchLinks ?? []).some((w) => w.kind === 'stream' && AMAZON.test(w.url))",
+    "ersetze": "(t.watchLinks ?? []).some()",
+    "zeile": 20
+   }
+  ],
+  "tests": [
+   "npx tsx tools/daten-detektiv-regeln-faellig.test.ts"
+  ]
+ },
+ {
+  "name": "tools/daten-detektiv/regeln-seite-handbeleg.ts:20 && → ||",
+  "aenderungen": [
+   {
+    "datei": "tools/daten-detektiv/regeln-seite-handbeleg.ts",
+    "suche": "w.kind === 'stream' && AMAZON.test(w.url)",
+    "ersetze": "w.kind === 'stream' || AMAZON.test(w.url)",
+    "zeile": 20
+   }
+  ],
+  "tests": [
+   "npx tsx tools/daten-detektiv-regeln-faellig.test.ts"
+  ]
+ },
+ {
+  "name": "tools/daten-detektiv/regeln-seite-handbeleg.ts:20 === → !==",
+  "aenderungen": [
+   {
+    "datei": "tools/daten-detektiv/regeln-seite-handbeleg.ts",
+    "suche": "w.kind === 'stream'",
+    "ersetze": "w.kind !== 'stream'",
+    "zeile": 20
+   }
+  ],
+  "tests": [
+   "npx tsx tools/daten-detektiv-regeln-faellig.test.ts"
+  ]
+ },
+ {
+  "name": "tools/daten-detektiv/regeln-seite-handbeleg.ts:20 Parameter am Aufrufort entfernt AMAZON.test (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "tools/daten-detektiv/regeln-seite-handbeleg.ts",
+    "suche": "AMAZON.test(w.url)",
+    "ersetze": "AMAZON.test()",
+    "zeile": 20
+   }
+  ],
+  "tests": [
+   "npx tsx tools/daten-detektiv-regeln-faellig.test.ts"
+  ]
+ },
+ {
+  "name": "tools/daten-detektiv/regeln-seite-handbeleg.ts:24 && → ||",
+  "aenderungen": [
+   {
+    "datei": "tools/daten-detektiv/regeln-seite-handbeleg.ts",
+    "suche": "Boolean(belegAm) && (t.entfernteStreams ?? []).some((s) => meint(s, plattform) && (s.entferntAm ?? '') >= belegAm!)",
+    "ersetze": "Boolean(belegAm) || (t.entfernteStreams ?? []).some((s) => meint(s, plattform) && (s.entferntAm ?? '') >= belegAm!)",
+    "zeile": 24
+   }
+  ],
+  "tests": [
+   "npx tsx tools/daten-detektiv-regeln-faellig.test.ts"
+  ]
+ },
+ {
+  "name": "tools/daten-detektiv/regeln-seite-handbeleg.ts:24 Parameter am Aufrufort entfernt Boolean (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "tools/daten-detektiv/regeln-seite-handbeleg.ts",
+    "suche": "Boolean(belegAm)",
+    "ersetze": "Boolean()",
+    "zeile": 24
+   }
+  ],
+  "tests": [
+   "npx tsx tools/daten-detektiv-regeln-faellig.test.ts"
+  ]
+ },
+ {
+  "name": "tools/daten-detektiv/regeln-seite-handbeleg.ts:24 Parameter am Aufrufort entfernt (t.entfernteStreams ?? []).some (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "tools/daten-detektiv/regeln-seite-handbeleg.ts",
+    "suche": "(t.entfernteStreams ?? []).some((s) => meint(s, plattform) && (s.entferntAm ?? '') >= belegAm!)",
+    "ersetze": "(t.entfernteStreams ?? []).some()",
+    "zeile": 24
+   }
+  ],
+  "tests": [
+   "npx tsx tools/daten-detektiv-regeln-faellig.test.ts"
+  ]
+ },
+ {
+  "name": "tools/daten-detektiv/regeln-seite-handbeleg.ts:24 && → ||",
+  "aenderungen": [
+   {
+    "datei": "tools/daten-detektiv/regeln-seite-handbeleg.ts",
+    "suche": "meint(s, plattform) && (s.entferntAm ?? '') >= belegAm!",
+    "ersetze": "meint(s, plattform) || (s.entferntAm ?? '') >= belegAm!",
+    "zeile": 24
+   }
+  ],
+  "tests": [
+   "npx tsx tools/daten-detektiv-regeln-faellig.test.ts"
+  ]
+ },
+ {
+  "name": "tools/daten-detektiv/regeln-seite-handbeleg.ts:24 Argumente getauscht meint",
+  "aenderungen": [
+   {
+    "datei": "tools/daten-detektiv/regeln-seite-handbeleg.ts",
+    "suche": "meint(s, plattform)",
+    "ersetze": "meint(plattform, s)",
+    "zeile": 24
+   }
+  ],
+  "tests": [
+   "npx tsx tools/daten-detektiv-regeln-faellig.test.ts"
+  ]
+ },
+ {
+  "name": "tools/daten-detektiv/regeln-seite-handbeleg.ts:24 Parameter am Aufrufort entfernt meint (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "tools/daten-detektiv/regeln-seite-handbeleg.ts",
+    "suche": "meint(s, plattform)",
+    "ersetze": "meint(plattform)",
+    "zeile": 24
+   }
+  ],
+  "tests": [
+   "npx tsx tools/daten-detektiv-regeln-faellig.test.ts"
+  ]
+ },
+ {
+  "name": "tools/daten-detektiv/regeln-seite-handbeleg.ts:24 Parameter am Aufrufort entfernt meint (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "tools/daten-detektiv/regeln-seite-handbeleg.ts",
+    "suche": "meint(s, plattform)",
+    "ersetze": "meint(s)",
+    "zeile": 24
+   }
+  ],
+  "tests": [
+   "npx tsx tools/daten-detektiv-regeln-faellig.test.ts"
+  ]
+ },
+ {
+  "name": "tools/daten-detektiv/regeln-seite-handbeleg.ts:24 Argument → Nachbar meint (1. durch 2.)",
+  "aenderungen": [
+   {
+    "datei": "tools/daten-detektiv/regeln-seite-handbeleg.ts",
+    "suche": "meint(s, plattform)",
+    "ersetze": "meint(plattform, plattform)",
+    "zeile": 24
+   }
+  ],
+  "tests": [
+   "npx tsx tools/daten-detektiv-regeln-faellig.test.ts"
+  ]
+ },
+ {
+  "name": "tools/daten-detektiv/regeln-seite-handbeleg.ts:24 Argument → Nachbar meint (2. durch 1.)",
+  "aenderungen": [
+   {
+    "datei": "tools/daten-detektiv/regeln-seite-handbeleg.ts",
+    "suche": "meint(s, plattform)",
+    "ersetze": "meint(s, s)",
+    "zeile": 24
+   }
+  ],
+  "tests": [
+   "npx tsx tools/daten-detektiv-regeln-faellig.test.ts"
+  ]
+ },
+ {
+  "name": "tools/daten-detektiv/regeln-seite-handbeleg.ts:24 >= → >",
+  "aenderungen": [
+   {
+    "datei": "tools/daten-detektiv/regeln-seite-handbeleg.ts",
+    "suche": "(s.entferntAm ?? '') >= belegAm!",
+    "ersetze": "(s.entferntAm ?? '') > belegAm!",
+    "zeile": 24
+   }
+  ],
+  "tests": [
+   "npx tsx tools/daten-detektiv-regeln-faellig.test.ts"
+  ]
+ },
+ {
+  "name": "tools/daten-detektiv/regeln-seite-handbeleg.ts:24 >= → <",
+  "aenderungen": [
+   {
+    "datei": "tools/daten-detektiv/regeln-seite-handbeleg.ts",
+    "suche": "(s.entferntAm ?? '') >= belegAm!",
+    "ersetze": "(s.entferntAm ?? '') < belegAm!",
+    "zeile": 24
+   }
+  ],
+  "tests": [
+   "npx tsx tools/daten-detektiv-regeln-faellig.test.ts"
+  ]
+ },
+ {
+  "name": "tools/daten-detektiv/regeln-seite-handbeleg.ts:35 && → ||",
+  "aenderungen": [
+   {
+    "datei": "tools/daten-detektiv/regeln-seite-handbeleg.ts",
+    "suche": "!hatWeg(jeId.get(e.anilistId)!, e.platform) && !seitherEntfernt(jeId.get(e.anilistId)!, e.platform, e.checkedAt)",
+    "ersetze": "!hatWeg(jeId.get(e.anilistId)!, e.platform) || !seitherEntfernt(jeId.get(e.anilistId)!, e.platform, e.checkedAt)",
+    "zeile": 35
+   }
+  ],
+  "tests": [
+   "npx tsx tools/daten-detektiv-regeln-faellig.test.ts"
+  ]
+ },
+ {
+  "name": "tools/daten-detektiv/regeln-seite-handbeleg.ts:35 Argumente getauscht hatWeg",
+  "aenderungen": [
+   {
+    "datei": "tools/daten-detektiv/regeln-seite-handbeleg.ts",
+    "suche": "hatWeg(jeId.get(e.anilistId)!, e.platform)",
+    "ersetze": "hatWeg(e.platform, jeId.get(e.anilistId)!)",
+    "zeile": 35
+   }
+  ],
+  "tests": [
+   "npx tsx tools/daten-detektiv-regeln-faellig.test.ts"
+  ]
+ },
+ {
+  "name": "tools/daten-detektiv/regeln-seite-handbeleg.ts:35 Parameter am Aufrufort entfernt hatWeg (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "tools/daten-detektiv/regeln-seite-handbeleg.ts",
+    "suche": "hatWeg(jeId.get(e.anilistId)!, e.platform)",
+    "ersetze": "hatWeg(e.platform)",
+    "zeile": 35
+   }
+  ],
+  "tests": [
+   "npx tsx tools/daten-detektiv-regeln-faellig.test.ts"
+  ]
+ },
+ {
+  "name": "tools/daten-detektiv/regeln-seite-handbeleg.ts:35 Parameter am Aufrufort entfernt hatWeg (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "tools/daten-detektiv/regeln-seite-handbeleg.ts",
+    "suche": "hatWeg(jeId.get(e.anilistId)!, e.platform)",
+    "ersetze": "hatWeg(jeId.get(e.anilistId)!)",
+    "zeile": 35
+   }
+  ],
+  "tests": [
+   "npx tsx tools/daten-detektiv-regeln-faellig.test.ts"
+  ]
+ },
+ {
+  "name": "tools/daten-detektiv/regeln-seite-handbeleg.ts:35 Argument → Nachbar hatWeg (1. durch 2.)",
+  "aenderungen": [
+   {
+    "datei": "tools/daten-detektiv/regeln-seite-handbeleg.ts",
+    "suche": "hatWeg(jeId.get(e.anilistId)!, e.platform)",
+    "ersetze": "hatWeg(e.platform, e.platform)",
+    "zeile": 35
+   }
+  ],
+  "tests": [
+   "npx tsx tools/daten-detektiv-regeln-faellig.test.ts"
+  ]
+ },
+ {
+  "name": "tools/daten-detektiv/regeln-seite-handbeleg.ts:35 Argument → Nachbar hatWeg (2. durch 1.)",
+  "aenderungen": [
+   {
+    "datei": "tools/daten-detektiv/regeln-seite-handbeleg.ts",
+    "suche": "hatWeg(jeId.get(e.anilistId)!, e.platform)",
+    "ersetze": "hatWeg(jeId.get(e.anilistId)!, jeId.get(e.anilistId)!)",
+    "zeile": 35
+   }
+  ],
+  "tests": [
+   "npx tsx tools/daten-detektiv-regeln-faellig.test.ts"
+  ]
+ },
+ {
+  "name": "tools/daten-detektiv/regeln-seite-handbeleg.ts:35 Parameter am Aufrufort entfernt jeId.get (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "tools/daten-detektiv/regeln-seite-handbeleg.ts",
+    "suche": "jeId.get(e.anilistId)",
+    "ersetze": "jeId.get()",
+    "zeile": 35,
+    "nr": 1
+   }
+  ],
+  "tests": [
+   "npx tsx tools/daten-detektiv-regeln-faellig.test.ts"
+  ]
+ },
+ {
+  "name": "tools/daten-detektiv/regeln-seite-handbeleg.ts:35 Argumente getauscht seitherEntfernt",
+  "aenderungen": [
+   {
+    "datei": "tools/daten-detektiv/regeln-seite-handbeleg.ts",
+    "suche": "seitherEntfernt(jeId.get(e.anilistId)!, e.platform, e.checkedAt)",
+    "ersetze": "seitherEntfernt(e.platform, jeId.get(e.anilistId)!, e.checkedAt)",
+    "zeile": 35
+   }
+  ],
+  "tests": [
+   "npx tsx tools/daten-detektiv-regeln-faellig.test.ts"
+  ]
+ },
+ {
+  "name": "tools/daten-detektiv/regeln-seite-handbeleg.ts:35 Parameter am Aufrufort entfernt seitherEntfernt (1. von 3)",
+  "aenderungen": [
+   {
+    "datei": "tools/daten-detektiv/regeln-seite-handbeleg.ts",
+    "suche": "seitherEntfernt(jeId.get(e.anilistId)!, e.platform, e.checkedAt)",
+    "ersetze": "seitherEntfernt(e.platform, e.checkedAt)",
+    "zeile": 35
+   }
+  ],
+  "tests": [
+   "npx tsx tools/daten-detektiv-regeln-faellig.test.ts"
+  ]
+ },
+ {
+  "name": "tools/daten-detektiv/regeln-seite-handbeleg.ts:35 Parameter am Aufrufort entfernt seitherEntfernt (2. von 3)",
+  "aenderungen": [
+   {
+    "datei": "tools/daten-detektiv/regeln-seite-handbeleg.ts",
+    "suche": "seitherEntfernt(jeId.get(e.anilistId)!, e.platform, e.checkedAt)",
+    "ersetze": "seitherEntfernt(jeId.get(e.anilistId)!, e.checkedAt)",
+    "zeile": 35
+   }
+  ],
+  "tests": [
+   "npx tsx tools/daten-detektiv-regeln-faellig.test.ts"
+  ]
+ },
+ {
+  "name": "tools/daten-detektiv/regeln-seite-handbeleg.ts:35 Parameter am Aufrufort entfernt seitherEntfernt (3. von 3)",
+  "aenderungen": [
+   {
+    "datei": "tools/daten-detektiv/regeln-seite-handbeleg.ts",
+    "suche": "seitherEntfernt(jeId.get(e.anilistId)!, e.platform, e.checkedAt)",
+    "ersetze": "seitherEntfernt(jeId.get(e.anilistId)!, e.platform)",
+    "zeile": 35
+   }
+  ],
+  "tests": [
+   "npx tsx tools/daten-detektiv-regeln-faellig.test.ts"
+  ]
+ },
+ {
+  "name": "tools/daten-detektiv/regeln-seite-handbeleg.ts:35 Argument → Nachbar seitherEntfernt (1. durch 2.)",
+  "aenderungen": [
+   {
+    "datei": "tools/daten-detektiv/regeln-seite-handbeleg.ts",
+    "suche": "seitherEntfernt(jeId.get(e.anilistId)!, e.platform, e.checkedAt)",
+    "ersetze": "seitherEntfernt(e.platform, e.platform, e.checkedAt)",
+    "zeile": 35
+   }
+  ],
+  "tests": [
+   "npx tsx tools/daten-detektiv-regeln-faellig.test.ts"
+  ]
+ },
+ {
+  "name": "tools/daten-detektiv/regeln-seite-handbeleg.ts:35 Argument → Nachbar seitherEntfernt (2. durch 1.)",
+  "aenderungen": [
+   {
+    "datei": "tools/daten-detektiv/regeln-seite-handbeleg.ts",
+    "suche": "seitherEntfernt(jeId.get(e.anilistId)!, e.platform, e.checkedAt)",
+    "ersetze": "seitherEntfernt(jeId.get(e.anilistId)!, jeId.get(e.anilistId)!, e.checkedAt)",
+    "zeile": 35
+   }
+  ],
+  "tests": [
+   "npx tsx tools/daten-detektiv-regeln-faellig.test.ts"
+  ]
+ },
+ {
+  "name": "tools/daten-detektiv/regeln-seite-handbeleg.ts:35 Argument → Nachbar seitherEntfernt (2. durch 3.)",
+  "aenderungen": [
+   {
+    "datei": "tools/daten-detektiv/regeln-seite-handbeleg.ts",
+    "suche": "seitherEntfernt(jeId.get(e.anilistId)!, e.platform, e.checkedAt)",
+    "ersetze": "seitherEntfernt(jeId.get(e.anilistId)!, e.checkedAt, e.checkedAt)",
+    "zeile": 35
+   }
+  ],
+  "tests": [
+   "npx tsx tools/daten-detektiv-regeln-faellig.test.ts"
+  ]
+ },
+ {
+  "name": "tools/daten-detektiv/regeln-seite-handbeleg.ts:35 Argument → Nachbar seitherEntfernt (3. durch 2.)",
+  "aenderungen": [
+   {
+    "datei": "tools/daten-detektiv/regeln-seite-handbeleg.ts",
+    "suche": "seitherEntfernt(jeId.get(e.anilistId)!, e.platform, e.checkedAt)",
+    "ersetze": "seitherEntfernt(jeId.get(e.anilistId)!, e.platform, e.platform)",
+    "zeile": 35
+   }
+  ],
+  "tests": [
+   "npx tsx tools/daten-detektiv-regeln-faellig.test.ts"
+  ]
+ },
+ {
+  "name": "tools/daten-detektiv/regeln-seite-handbeleg.ts:35 Parameter am Aufrufort entfernt jeId.get (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "tools/daten-detektiv/regeln-seite-handbeleg.ts",
+    "suche": "jeId.get(e.anilistId)",
+    "ersetze": "jeId.get()",
+    "zeile": 35,
+    "nr": 2
+   }
+  ],
+  "tests": [
+   "npx tsx tools/daten-detektiv-regeln-faellig.test.ts"
+  ]
+ },
+ {
+  "name": "Messung: angeschnittene Pixelzeile zählt mit",
+  "aenderungen": [
+   {
+    "datei": "tools/buehne-messung.mjs",
+    "suche": "weit(1, genug - vor) - rest",
+    "ersetze": "weit(1, genug - vor)"
+   }
+  ],
+  "tests": [
+   "node tools/buehne-messung.test.mjs"
+  ]
+ },
+ {
+  "name": "Messung: Rest ohne Aufrunden",
+  "aenderungen": [
+   {
+    "datei": "tools/buehne-messung.mjs",
+    "suche": "Math.ceil(bis)",
+    "ersetze": "Math.floor(bis)"
+   }
+  ],
+  "tests": [
+   "node tools/buehne-messung.test.mjs"
+  ]
+ },
+ {
+  "name": "Messung: Rest ohne Abrunden",
+  "aenderungen": [
+   {
+    "datei": "tools/buehne-messung.mjs",
+    "suche": "- Math.floor(von) - laenge",
+    "ersetze": "- von - laenge"
+   }
+  ],
+  "tests": [
+   "node tools/buehne-messung.test.mjs"
+  ]
+ },
+ {
+  "name": "Messung: Grenze ohne Rest",
+  "aenderungen": [
+   {
+    "datei": "tools/buehne-messung.mjs",
+    "suche": "const genug = minimum + rest",
+    "ersetze": "const genug = minimum"
+   }
+  ],
+  "tests": [
+   "node tools/buehne-messung.test.mjs"
+  ]
+ },
+ {
+  "name": "Messung: Achsen des Rests vertauscht",
+  "aenderungen": [
+   {
+    "datei": "tools/buehne-messung.mjs",
+    "suche": "achse === 'w' ? [r.left, r.right] : [r.top, r.bottom]",
+    "ersetze": "achse === 'w' ? [r.top, r.bottom] : [r.left, r.right]"
+   }
+  ],
+  "tests": [
+   "node tools/buehne-messung.test.mjs"
+  ]
+ }
+]

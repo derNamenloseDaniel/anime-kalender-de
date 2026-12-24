@@ -358,6 +358,7 @@
   platform: crunchyroll
   releaseType: batch
   dateMeaning: available-from
+  rueckkehr: true # Artikel: „vor einigen Monaten aus dem Crunchyroll-Katalog entfernt und sind nun wieder verfügbar“
   schedule:
     firstEpisodeDate: "2026-11-27"
     estimated: true

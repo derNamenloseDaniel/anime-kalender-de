@@ -224,6 +224,21 @@ function lebenszeiten({ buehne, kapsel }) {
 }
 
 /**
+ * Zwei Kapseln am selben Werk teilen /tmp, dort heißen Dateien nach der Prozessnummer. Jede Prüfung legt eine an und wartet auf die der anderen: Zählten beide ab 1, fände
+ * die zweite ihren Namen vergeben („EADDRINUSE“ bei `tsx-<uid>/<pid>.pipe`, 23.12.2026). Dazu der Vorlader des Stands und der gemeinsame Speicher, wirklich geladen.
+ */
+function gleichzeitige() {
+  const { buehne, kapsel } = aufbau()
+  const zaehlt = `import '../shared/x.mjs'\nimport { readdirSync, writeFileSync } from 'node:fs'\nwriteFileSync('/tmp/platz-' + process.pid, '', { flag: 'wx' })\nfor (let i = 0; i < 200 && readdirSync('/tmp').filter((n) => n.startsWith('platz-')).length < 2; i++) await new Promise((r) => setTimeout(r, 50))\nif (readdirSync('/tmp').filter((n) => n.startsWith('platz-')).length < 2) process.exit(1)\n`
+  const geladen = "import '../shared/x.mjs'\nif (globalThis.vorgeladen !== 1 || process.env.NODE_COMPILE_CACHE !== '/tmp/node-compile-cache') process.exit(1)\n"
+  const mitDreien = commit(basis, { 'tools/eins.test.mjs': zaehlt, 'tools/zwei.test.mjs': zaehlt, 'tools/geladen.test.mjs': geladen, 'tools/tsx-tempo.cjs': 'globalThis.vorgeladen = 1\n' })
+  kapsel.stelle(buehne.zusammen(basis, zug, mitDreien).sha)
+  gleich('gleichzeitige Kapseln: keine Prozessnummer doppelt', staende(fahreImKind(kapsel.ort(), pruefungen(['eins', 'zwei']), 60_000)), { eins: 'gruen', zwei: 'gruen' })
+  gleich('Vorlader des Stands und gemeinsamer Speicher wirken in der Kapsel', staende(fahreImKind(kapsel.ort(), pruefungen(['geladen']), 60_000)), { geladen: 'gruen' })
+  kapsel.ende()
+}
+
+/**
  * Ein Checkout außerhalb von /tmp und Heimatordner: die Kulisse oben liegt unter /tmp und wäre schon dadurch verdeckt. Lesbar für alle, wie ein gewöhnlicher Checkout;
  * nur das Verdecken hält den Fremden ab.
  */
@@ -385,7 +400,7 @@ try {
     const grund = aufbau().kapsel.hindernis()
     // Auf diesem Rechner nicht dicht: kein Angriff wird gefahren, so wie der Merger dann nichts fährt
     if (grund !== null) rote.push(`KAPSEL HIER NICHT DICHT, es lief kein PR-Code: ${grund}`)
-    else for (const f of [() => lebenszeiten(inDerKapsel()), paketeInDerKapsel, checkoutAnderswo]) versuche('Kapsel dicht', f)
+    else for (const f of [() => lebenszeiten(inDerKapsel()), gleichzeitige, paketeInDerKapsel, checkoutAnderswo]) versuche('Kapsel dicht', f)
     versuche('fremde Einhängungen', fremdeEinhaengungen)
   }
 } finally {

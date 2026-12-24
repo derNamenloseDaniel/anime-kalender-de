@@ -356,7 +356,7 @@ export function TerminZeile({ ev, p, gross }: { ev: ReleaseEvent; p: MonatProps;
               {artName(a, termineDerKachel(ev, p.mehrere, p.buendel), t, p.data)}
             </span>
           )}
-          {ev.premiere && <PremiereMarke platform={ev.platform} vorher={ev.premiereVorher} className="px-1.5" />}
+          {ev.premiere && <PremiereMarke platform={ev.platform} vorher={ev.premiereVorher} vorherDatum={ev.premiereVorherDatum} className="px-1.5" />}
         </span>
         <span className="line-clamp-2 text-[13px] font-bold leading-snug text-ak-text" {...kuerzungsHinweis(ev.name)}>{ev.name}</span>
         <span className="text-xs text-ak-leise">

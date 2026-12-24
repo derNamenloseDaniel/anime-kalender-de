@@ -29,6 +29,9 @@
  * `fetch-motn.ts` hinterlassen hat.
  *
  * Aufruf: npm run data:motn:check
+ *
+ * `data/motn-messung.md` schreibt nur `--schreiben` (so ruft das npm-Skript). Die Datei heißt wie eine Prüfung: Wer alle
+ * passenden `check-*.ts` durchfährt, überschrieb sonst den versionierten Bericht.
  */
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
@@ -383,7 +386,8 @@ md.push(
   '',
 )
 
-writeText('data/motn-messung.md', md.join('\n'))
+const schreiben = process.argv.includes('--schreiben')
+if (schreiben) writeText('data/motn-messung.md', md.join('\n'))
 
 log(`Kontrollmessung: ${verglichen} Vergleiche, ${bestaetigt.length} bestätigt, ${widerspruch.length} widersprochen, ${schweigen.length} ohne Angabe der Quelle`)
 for (const z of widerspruch) {
@@ -392,7 +396,7 @@ for (const z of widerspruch) {
 for (const v of verzuege) {
   log(`Verzug: „${v.name}" — wir Folge ${v.unsereFolge} (${v.unserDatum}), die Quelle Folge ${v.ihreFolge || 0}`)
 }
-log(`Bericht: data/motn-messung.md`)
+log(schreiben ? 'Bericht: data/motn-messung.md' : 'Bericht nicht geschrieben (nur mit --schreiben)')
 
 if (verglichen && quote > GRENZE) {
   console.error(

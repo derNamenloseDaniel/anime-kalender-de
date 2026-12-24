@@ -85,6 +85,15 @@ try {
   assert.match(rot.stderr, /tools\/schlecht\.mjs: startet einen Browser ohne Catch-all-route/)
   assert.match(rot.stdout, /test-netz-wache: 5 Dateien mit Browser, 1 abgesichert, 0 Ausnahmen, 4 Verstöße/)
 
+  // Nur benannte Dateien (Vorprüfung): kein Urteil über andere, über Archiv und Fremdordner, keine veralteten Ausnahmen
+  const teil = pruefe(wurzel, { 'tools/weg.mjs': 'gibt es nicht' }, ['tools/gut.mjs', 'tools/schlecht.mjs', 'tools/archiv/alt.mjs', 'docs/fehlt.mjs', 'tools/fehlt.md'])
+  assert.deepEqual([teil.verstoesse, teil.browser, teil.veraltet], [['tools/schlecht.mjs'], 2, []])
+  const benannt = (...d) => spawnSync(process.execPath, [join(import.meta.dirname, 'test-netz-wache.mjs'), '--wurzel', wurzel, '--ausnahmen', join(wurzel, 'weg.json'), '--dateien', ...d], { encoding: 'utf8', timeout: 60_000, windowsHide: true })
+  assert.equal(benannt('tools/schlecht.mjs').status, 1)
+  assert.equal(benannt('tools/gut.mjs').status, 0, 'eine abgesicherte Datei: grün, trotz veralteter Ausnahme')
+  assert.equal(benannt('pipeline/ohne-browser.ts').status, 0, 'keine Datei mit Browser: grün')
+  assert.equal(pruefe(join(wurzel, 'gibt-es-nicht'), {}).browser, 0, 'fehlende Bereiche zählen leer')
+
   for (const p of ['tools/schlecht.mjs', 'pipeline/online.ts', 'extension/lader.cjs', 'web/src/lade.tsx']) rmSync(join(wurzel, p))
   const gruen = lauf(wurzel)
   assert.equal(gruen.status, 0, `Exit 0 ohne Verstoß: ${gruen.stderr}`)

@@ -57,7 +57,12 @@ try {
   assert.match(rot[0], /eslint tools nicht gelaufen: node_modules\/eslint\/bin\/eslint\.js fehlt/)
   assert.match(rot[1], /test-netz-wache.* nicht gelaufen: tools\/test-netz-wache\.mjs fehlt/)
   assert.deepEqual(gefahren, [])
-  // Was die Kette nicht fährt, läuft auch hier nicht; gelöschte Dateien gehen an keinen Lauf
+  // Mit beiden Werkzeugen: die gelöschte Datei geht an keinen der Läufe
+  const mitWerkzeug = join(wurzel, 'mit')
+  schreibeIn(mitWerkzeug, { 'package.json': '{"scripts":{"l":"eslint tools"}}', 'tools/check-logic-liste.txt': 'tools/test-netz-wache.mjs\n', 'tools/a.mjs': '', 'node_modules/eslint/bin/eslint.js': '', 'tools/test-netz-wache.mjs': '' })
+  assert.deepEqual(lintNetzRot(['tools/a.mjs', 'tools/weg.mjs'], mitWerkzeug, fahre), [])
+  assert.deepEqual(gefahren.splice(0).map(([, , args]) => args), [['--no-warn-ignored', 'tools/a.mjs'], ['--dateien', 'tools/a.mjs']])
+  // Was die Kette nicht fährt, läuft auch hier nicht
   schreibeIn(ohne, { 'package.json': '{}', 'tools/check-logic-liste.txt': '' })
   assert.deepEqual(lintNetzRot(['tools/a.mjs'], ohne, fahre), [])
   assert.deepEqual(gefahren, [])

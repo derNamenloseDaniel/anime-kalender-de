@@ -103,7 +103,7 @@ export const DOKU_AUSNAHMEN = [
     '.claude/hooks/befehlsregister-test.mjs', '.claude/hooks/d1-sperre-test.mjs',
     'tools/bau-eingaben.test.mjs', 'tools/bau-vergleich-protokoll.test.mjs', 'tools/buehne-umfang.test.mjs', 'tools/cloud-abgabe.test.mjs', 'tools/deploy-aus-build-holen.test.mjs', 'tools/hauptordner-sperre.test.mjs', 'tools/nacht-merger.test.mjs', 'tools/neuversuch-art.test.mjs', 'tools/ohne-wirkung.test.mjs',
     'tools/pr-aussehen-betroffen.test.mjs', 'tools/pr-einreichen.test.mjs', 'tools/pr-nachrechnen-bot-pfade.test.mjs', 'tools/pr-nur-doku.test.mjs', 'tools/pr-nur-mod.test.mjs', 'tools/pr-stufe.test.mjs', 'tools/pr-vorpruefung-betroffen.test.mjs', 'tools/pr-vorpruefung-hinweise.test.mjs',
-    'tools/pr-vorpruefung-lauf.test.mjs', 'tools/pr-vorpruefung.test.mjs', 'tools/urteilsformat-tor.test.mjs', 'tools/wissen-npm-skripte.test.mjs', 'tools/wissen-pfade.test.mjs', 'tools/wissen-zeilen.test.mjs', 'tools/zug.test.mjs', 'tools/zweig-kategorien.test.mjs',
+    'tools/pr-vorpruefung-lauf.test.mjs', 'tools/pr-vorpruefung.test.mjs', 'tools/union-listen.test.mjs', 'tools/urteilsformat-tor.test.mjs', 'tools/wissen-npm-skripte.test.mjs', 'tools/wissen-pfade.test.mjs', 'tools/wissen-zeilen.test.mjs', 'tools/zug.test.mjs', 'tools/zweig-kategorien.test.mjs',
   ),
 ]
 

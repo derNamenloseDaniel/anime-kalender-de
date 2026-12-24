@@ -22,6 +22,7 @@ import { parseFeed } from './lib/feed.ts'
 import { log, readJson, ROOT, sleep, warn, writeJson } from './lib/util.ts'
 import { addDays, todayIso } from '../shared/time.ts'
 import { artikelText, lohntLesung, neueKandidaten, rubrikenAusHtml, type Kandidat } from './lib/anime2you-artikel.ts'
+import { mitPrimeKanal, offenePrimeKanaele, primeKanaeleImArtikel } from './lib/anime2you-prime-kanal.ts'
 import { beschreibe, pruefeVorschlag, sauber } from './lib/anime2you-vorschlag.ts'
 import { aktionsSignal } from './lib/anime2you-aktion.ts'
 import { ergaenzeBestand, mitWiderspruechen, type Bestand, type GelesenerArtikel, type GespeicherterVorschlag } from './lib/anime2you-bestand.ts'
@@ -95,6 +96,9 @@ async function auswahl(ordner: string): Promise<void> {
     }
     writeFileSync(resolve(ordner, 'artikel', `${k.id}.txt`), `${k.titel}\nVeröffentlicht: ${k.veroeffentlicht}\n\n${text}\n`, 'utf8')
     const antwort = leserAntwort({ ...k, html: html! }, leserScharf())
+    /* Die Links stehen nur im HTML, nicht im Artikeltext: hier gelesen, beim Übernehmen an die Prime-Vorschläge gehängt. */
+    const primeKanaele = primeKanaeleImArtikel(html!)
+    if (primeKanaele.length) k.primeKanaele = primeKanaele
     if ('grund' in antwort) {
       aus.kandidaten.push({ ...k, rubriken: rubrikenAusHtml(html!) })
       continue
@@ -150,11 +154,14 @@ function uebernehmen(ordner: string): void {
     const { vorschlaege: antwort, grund } = gelesenAntwort
     const text = readFileSync(resolve(ordner, 'artikel', `${k.id}.txt`), 'utf8')
     if (!antwort.length) ohneVorschlag.push({ artikelId: k.id, titel: k.titel, grund, signal: aktionsSignal(text) })
+    const abArtikel = neu.length
     for (const roh of antwort) {
       const geprueft = pruefeVorschlag(roh, { text, titel: k.titel, veroeffentlicht: k.veroeffentlicht })
       if ('grund' in geprueft) verworfen.push({ artikelId: k.id, titel: k.titel, vorschlag: beschreibe(roh), grund: geprueft.grund })
       else neu.push({ ...geprueft.ok, artikelId: k.id, artikel: k.titel, quelle: k.url, veroeffentlicht: k.veroeffentlicht, gelesenAm: heute, ...(vomLeser ? { leser: true as const } : {}) })
     }
+    for (let i = abArtikel; i < neu.length; i++) neu[i] = mitPrimeKanal(neu[i]!, k.primeKanaele ?? [])
+    for (const offen of offenePrimeKanaele(k.primeKanaele ?? [], neu.slice(abArtikel))) warn(`Artikel ${k.id}: Prime-Kanal-Link ohne Kanal am Termin – ${offen}`)
     gelesen[k.id] = { am: heute, vorschlaege: antwort.length, ...(vomLeser ? { durch: 'regel' as const } : {}), ...(grund ? { grund } : {}) }
   }
   const neuer = ergaenzeBestand(bestand, neu, gelesen, heute)

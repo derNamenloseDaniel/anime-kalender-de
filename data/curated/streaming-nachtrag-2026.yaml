@@ -451,7 +451,7 @@
   sources:
     - https://www.anime2you.de/news/1080994/joyn-elainas-reise-und-mehr/
 
-# 1084799 (13.12.2026; 1077491 vom 27.11.2026 steht bewusst nicht in den Quellen: ein Handtermin am Artikel nähme dem Prime-Termin der Lesung den Boden): „Die Biene Maja“ ab 15.12. bei RTL+, „Episoden: 104 (komplett)“. Die Zahl meint beide Staffeln: de.wikipedia (Die Biene Maja (Anime)) und fernsehserien.de führen 104 Folgen in zwei Staffeln zu je 52.
+# 1084799 (13.12.2026; 1077491 vom 27.11.2026 steht bewusst nicht in den Quellen: ein Handtermin am Artikel nähme dem Prime-Termin der Lesung den Boden; der Prime-Link dort führt auf den RTL+-Kanal, die Lesung trägt darum `kanal: RTL+`): „Die Biene Maja“ ab 15.12. bei RTL+, „Episoden: 104 (komplett)“. Die Zahl meint beide Staffeln: de.wikipedia (Die Biene Maja (Anime)) und fernsehserien.de führen 104 Folgen in zwei Staffeln zu je 52.
 # Bestand: 2571 = Staffel 1 (1975, 52 Folgen), 8373 = Staffel 2 (Fortsetzung 1982, 52 Folgen); der Auto-Termin hängte alle 104 an 2571 (Abruf 18.12.2026).
 - slug: die-biene-maja-staffel-1-rtlplus
   anilistId: 2571

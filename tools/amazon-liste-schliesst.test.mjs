@@ -34,7 +34,7 @@ const pruefe = (name, ok, gefunden) => {
   console.error(`  ✗ ${name}${gefunden === undefined ? '' : ` — gefunden: ${JSON.stringify(gefunden)}`}`)
 }
 
-const heute = todayIso()
+const heute = todayIso() // uhr-echt: belege-anhaengen.ts liest die echte Uhr, die Kulisse rechnet relativ dazu
 const start = addDays(heute, -9)
 const seite = (asin) => `https://www.amazon.de/gp/video/detail/${asin}`
 const block = (id, asin, datum, extra = '  dub: true\n') =>

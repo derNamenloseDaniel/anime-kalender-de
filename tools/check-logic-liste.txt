@@ -1297,4 +1297,3 @@ pipeline/check-sprache-offen.ts
 pipeline/check-prime-folgentage.ts
 pipeline/check-prime-folgentage-bau.ts
 pipeline/check-adn-ungeklaert.ts
-tools/amazon-liste-schliesst.test.mjs

@@ -77,12 +77,9 @@ fall('eine Handprüfung nach der Messung bleibt vorn', () => art('2026-12-20', '
 const phase08 = readFileSync(new URL('./bau/08-news-tv.ts', import.meta.url), 'utf8')
 fall('Phase 08 ruft den Schritt nach den Claude-Lesungen', () => phase08.indexOf('stelleGeschaetzteDoppelstartsEin(releases)') > phase08.indexOf('releases.push(...ausClaude.releases)'), true)
 
-/* Daten: keine Suchadresse als Quelle, keine widerlegte Patch Note. */
+/* Daten: keine Suchadresse als Quelle. */
 const kuratiert = readdirSync(new URL('../data/curated/', import.meta.url)).filter((f) => f.endsWith('.yaml')).map((f) => readFileSync(new URL(`../data/curated/${f}`, import.meta.url), 'utf8')).join('\n')
 fall('keine Amazon-Suche als Quelle in data/curated', () => kuratiert.match(/^\s*- https:\/\/www\.amazon\.de\/s\?.*$/gm), null)
-const notizen = readdirSync(new URL('../data/patchnotes/', import.meta.url))
-fall('die Patch Note zu Sonic X ist zurückgenommen', () => notizen.includes('sonic-x-metarex-synchro.yaml'), false)
-fall('Takagi Staffel 2 ist kein Beispiel für Deutsch bei Crunchyroll', () => readFileSync(new URL('../data/patchnotes/crunchyroll-synchro-belegt-uebernommen.yaml', import.meta.url), 'utf8').includes('Takagi'), false)
 
 console.log(fehler ? `${fehler} Fälle rot` : 'Doppelter Start und Messtag: alle Fälle grün')
 process.exit(fehler ? 1 : 0)

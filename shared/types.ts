@@ -416,8 +416,9 @@ export interface Title {
     synchro?: boolean
     /** Der deutsche Dub wurde abgebrochen: nur ein Teil ist synchronisiert (Zahl unbekannt). */
     teil?: boolean
-    /** Woher das Datum stammt, wenn nicht von aniSearch (19.09.2026: Wikipedia-Episodenliste). */
-    quelle?: 'wikipedia' | 'disc'
+    /** Woher das Datum stammt, wenn nicht von aniSearch (Wikipedia-Episodenliste, Disc; `beleg` mit `spaetestens`: an `von` lief es schon, Beginn unbekannt). */
+    quelle?: 'wikipedia' | 'disc' | 'beleg'
+    spaetestens?: true
   }
   /** Angekündigter Simulcast ohne deutsche Fassung (`data/ankuendigungen.yaml`), siehe `shared/ankuendigung-typ.ts`. */
   ankuendigung?: TitelAnkuendigung

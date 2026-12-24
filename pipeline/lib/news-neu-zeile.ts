@@ -40,7 +40,7 @@ export function neuZeile(t: Pick<Title, 'jpStartTag'>, r: Pick<Release, 'release
 export function neuJahre(t: Pick<Title, 'jpYear' | 'deErstausgabe'>, tag: string): { jahre?: number; discSeitText?: string } {
   const jahre = t.jpYear ? Number(tag.slice(0, 4)) - t.jpYear : 0
   if (jahre < 5) return {}
-  const von = t.deErstausgabe?.synchro && t.deErstausgabe.von
+  const von = t.deErstausgabe?.synchro && !t.deErstausgabe.spaetestens && t.deErstausgabe.von
   const tage = von ? tagesDiff(tag, von) : 0
   if (!von || tage < 90) return { jahre }
   const monate = Math.round(tage / 30.4)

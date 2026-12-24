@@ -17,7 +17,7 @@
     "datei": "web/src/components/detail/antwort-regeln.ts",
     "suche": "if (stream && stream < von) return false",
     "ersetze": "if (false) return false",
-    "zeile": 248
+    "zeile": 251
    }
   ]
  },
@@ -31,7 +31,7 @@
     "datei": "web/src/components/detail/antwort-regeln.ts",
     "suche": "stream && stream < von",
     "ersetze": "stream && stream <= von",
-    "zeile": 248
+    "zeile": 251
    }
   ]
  },
@@ -45,7 +45,7 @@
     "datei": "web/src/components/detail/antwort-regeln.ts",
     "suche": "stream && stream < von",
     "ersetze": "stream",
-    "zeile": 248
+    "zeile": 251
    }
   ]
  },
@@ -59,7 +59,7 @@
     "datei": "web/src/components/detail/antwort-regeln.ts",
     "suche": "fruehesterStreamStart({ streams: title.streams ?? [] }, releases)",
     "ersetze": "fruehesterStreamStart({ streams: title.streams ?? [] }, [])",
-    "zeile": 247
+    "zeile": 250
    }
   ]
  },
@@ -73,7 +73,7 @@
     "datei": "web/src/components/detail/antwort-regeln.ts",
     "suche": "fruehesterStreamStart({ streams: title.streams ?? [] }, releases)",
     "ersetze": "fruehesterStreamStart({ streams: [] }, releases)",
-    "zeile": 247
+    "zeile": 250
    }
   ]
  },

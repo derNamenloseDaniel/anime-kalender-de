@@ -30,7 +30,7 @@ interface Eingabe {
   jetzt?: Date
 }
 
-type Weg = { platform?: string; kanal?: string; url?: string; nurFolge?: number; dubRanges?: StreamLink['dubRanges']; ergaenzteFolgen?: number[]; dub?: boolean; fenster?: StreamLink['fenster'] }
+type Weg = { platform?: string; kanal?: string; url?: string; nurFolge?: number; dubRanges?: StreamLink['dubRanges']; ergaenzteFolgen?: number[]; dub?: boolean; nachzumessen?: true; fenster?: StreamLink['fenster'] }
 
 type Bereiche = NonNullable<StreamLink['dubRanges']>
 
@@ -136,5 +136,6 @@ function folgenAngabe(e: Eingabe, s: Weg | undefined): string {
 }
 
 export function folgenAuskunft(eingabe: Eingabe): (s: Weg | undefined) => string {
-  return (s) => folgenAngabe(eingabe, s)
+  /* Vor der Rückkehr gemessen: Bis zur neuen Messung nennt der Weg keine Zahl. */
+  return (s) => (s?.nachzumessen ? '' : folgenAngabe(eingabe, s))
 }

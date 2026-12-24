@@ -1,0 +1,10 @@
+[
+  {"name":"Kontrolle unmutiert","tests":["node tools/amazon-stand-seit.test.mjs"],"aenderungen":[]},
+  {"name":"pruefstand.mjs:97 Prime ohne Antworttag","tests":["node tools/amazon-stand-seit.test.mjs"],"aenderungen":[{"datei":"tools/pruefstand.mjs","zeile":97,"suche":"seit: antwortTagVon,","ersetze":""}]},
+  {"name":"pruefstand.mjs:223 Antworttag je Anbieter wird nicht gelesen","tests":["node tools/amazon-stand-seit.test.mjs"],"aenderungen":[{"datei":"tools/pruefstand.mjs","zeile":223,"suche":"(a.seit ?? faelligSeit)(wert)","ersetze":"faelligSeit(wert)"}]},
+  {"name":"pruefstand.mjs:223 Antworttag auch für die anderen Anbieter","tests":["node tools/amazon-stand-seit.test.mjs"],"aenderungen":[{"datei":"tools/pruefstand.mjs","zeile":223,"suche":"(a.seit ?? faelligSeit)(wert)","ersetze":"antwortTagVon(wert)"}]},
+  {"name":"briefkasten-wache-logik.mjs:66 antwortAb fehlt","tests":["node tools/amazon-stand-seit.test.mjs"],"aenderungen":[{"datei":"tools/briefkasten-wache-logik.mjs","zeile":66,"suche":"x?.antwortAb ?? ","ersetze":""}]},
+  {"name":"briefkasten-wache-logik.mjs:66 seit fehlt","tests":["node tools/amazon-stand-seit.test.mjs"],"aenderungen":[{"datei":"tools/briefkasten-wache-logik.mjs","zeile":66,"suche":"x?.seit ?? ","ersetze":""}]},
+  {"name":"briefkasten-wache-logik.mjs:66 faellig fehlt","tests":["node tools/amazon-stand-seit.test.mjs"],"aenderungen":[{"datei":"tools/briefkasten-wache-logik.mjs","zeile":66,"suche":" ?? x?.faellig","ersetze":""}]},
+  {"name":"briefkasten-wache-logik.mjs:66 Termin schlägt Antworttag","tests":["node tools/amazon-stand-seit.test.mjs"],"aenderungen":[{"datei":"tools/briefkasten-wache-logik.mjs","zeile":66,"suche":"x?.antwortAb ?? x?.seit ?? x?.faellig","ersetze":"x?.faellig ?? x?.antwortAb ?? x?.seit"}]}
+]

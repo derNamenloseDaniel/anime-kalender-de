@@ -44,6 +44,8 @@ import { log } from '../lib/util.ts'
 import { loadDubChecks, roheHandbelege } from '../lib/dub-confirmed.ts'
 import { setzeSpaetestensSeit } from './erstausgabe-spaetestens.ts'
 import { kennzeichneGemeldet } from '../../shared/anbieter-stand.ts'
+import { kennzeichneNachzumessen, vorRueckkehrGemessen } from '../../shared/rueckkehr-nachmessen.ts'
+import { ladeGeschichten } from '../lib/titel-geschichte.ts'
 import { entferneUeberholteHinweise } from './13-0-stand-vor-hinweis.ts'
 import { markiereNummernspruengeImBau } from './nummernsprung-markieren.ts'
 import { type IstTot } from '../lib/adresse-tot.ts'
@@ -74,8 +76,12 @@ export interface DatensatzEingaben {
 
 /** Nach Terminadressen und Belegen: Was dann nur ein Magazin sagt, heißt „gemeldet“. */
 function setzeAnbieterStand({ releases, events, titles, meta, ohneAngebot }: Pick<DatensatzEingaben, 'releases' | 'events' | 'titles' | 'meta' | 'ohneAngebot'>): void {
-  meta.anbieterStand = kennzeichneGemeldet({ releases, events, titles, widerlegt: ohneAngebot }, loadDubChecks())
+  const belege = loadDubChecks()
+  meta.anbieterStand = kennzeichneGemeldet({ releases, events, titles, widerlegt: ohneAngebot }, belege)
   log(`Anbieter-Stand je Quelle: ${JSON.stringify(meta.anbieterStand)}`)
+  const alt = vorRueckkehrGemessen(ladeGeschichten(), releases, belege, todayIso())
+  const wege = kennzeichneNachzumessen({ releases, events, titles }, alt)
+  log(`Vor der Rückkehr gemessen: ${alt.size} Titel und Anbieter, ${wege} Weg(e) ohne Folgenangabe`)
 }
 
 export function schreibeDatensatz({

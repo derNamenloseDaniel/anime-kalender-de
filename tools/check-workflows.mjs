@@ -115,6 +115,7 @@ const HANDGEPFLEGT = new Set([
   'data/laufzeit-hand.yaml',
   'data/ausserhalb-umfang.yaml',
   'data/jw-deutsch-seit.yaml',
+  'data/titel-geschichte.yaml',
 ])
 for (const datei of readdirSync(pipelineDir, { recursive: true })) {
   if (typeof datei !== 'string' || !/\.(ts|mjs|js)$/.test(datei)) continue

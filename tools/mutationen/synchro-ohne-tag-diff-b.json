@@ -1,12 +1,12 @@
 [
   {
-    "name": "pipeline/anime2you-extraktion.ts:173 Argumente getauscht resolve",
+    "name": "pipeline/anime2you-extraktion.ts:180 Argumente getauscht resolve",
     "aenderungen": [
       {
         "datei": "pipeline/anime2you-extraktion.ts",
         "suche": "resolve(ROOT, 'public/data/titles.json')",
         "ersetze": "resolve('public/data/titles.json', ROOT)",
-        "zeile": 173
+        "zeile": 180
       }
     ],
     "tests": [
@@ -14,13 +14,13 @@
     ]
   },
   {
-    "name": "pipeline/anime2you-extraktion.ts:173 Parameter am Aufrufort entfernt resolve (1. von 2)",
+    "name": "pipeline/anime2you-extraktion.ts:180 Parameter am Aufrufort entfernt resolve (1. von 2)",
     "aenderungen": [
       {
         "datei": "pipeline/anime2you-extraktion.ts",
         "suche": "resolve(ROOT, 'public/data/titles.json')",
         "ersetze": "resolve('public/data/titles.json')",
-        "zeile": 173
+        "zeile": 180
       }
     ],
     "tests": [
@@ -28,13 +28,13 @@
     ]
   },
   {
-    "name": "pipeline/anime2you-extraktion.ts:173 Parameter am Aufrufort entfernt resolve (2. von 2)",
+    "name": "pipeline/anime2you-extraktion.ts:180 Parameter am Aufrufort entfernt resolve (2. von 2)",
     "aenderungen": [
       {
         "datei": "pipeline/anime2you-extraktion.ts",
         "suche": "resolve(ROOT, 'public/data/titles.json')",
         "ersetze": "resolve(ROOT)",
-        "zeile": 173
+        "zeile": 180
       }
     ],
     "tests": [
@@ -42,13 +42,13 @@
     ]
   },
   {
-    "name": "pipeline/anime2you-extraktion.ts:173 Argumente getauscht resolve",
+    "name": "pipeline/anime2you-extraktion.ts:180 Argumente getauscht resolve",
     "aenderungen": [
       {
         "datei": "pipeline/anime2you-extraktion.ts",
         "suche": "resolve(ROOT, 'public/data/ohne-synchro.json')",
         "ersetze": "resolve('public/data/ohne-synchro.json', ROOT)",
-        "zeile": 173
+        "zeile": 180
       }
     ],
     "tests": [
@@ -56,13 +56,13 @@
     ]
   },
   {
-    "name": "pipeline/anime2you-extraktion.ts:173 Parameter am Aufrufort entfernt resolve (1. von 2)",
+    "name": "pipeline/anime2you-extraktion.ts:180 Parameter am Aufrufort entfernt resolve (1. von 2)",
     "aenderungen": [
       {
         "datei": "pipeline/anime2you-extraktion.ts",
         "suche": "resolve(ROOT, 'public/data/ohne-synchro.json')",
         "ersetze": "resolve('public/data/ohne-synchro.json')",
-        "zeile": 173
+        "zeile": 180
       }
     ],
     "tests": [
@@ -70,13 +70,13 @@
     ]
   },
   {
-    "name": "pipeline/anime2you-extraktion.ts:173 Parameter am Aufrufort entfernt resolve (2. von 2)",
+    "name": "pipeline/anime2you-extraktion.ts:180 Parameter am Aufrufort entfernt resolve (2. von 2)",
     "aenderungen": [
       {
         "datei": "pipeline/anime2you-extraktion.ts",
         "suche": "resolve(ROOT, 'public/data/ohne-synchro.json')",
         "ersetze": "resolve(ROOT)",
-        "zeile": 173
+        "zeile": 180
       }
     ],
     "tests": [
@@ -84,13 +84,13 @@
     ]
   },
   {
-    "name": "pipeline/anime2you-extraktion.ts:177 Objekt-Eigenschaft entfernt katalogDateien",
+    "name": "pipeline/anime2you-extraktion.ts:184 Objekt-Eigenschaft entfernt katalogDateien",
     "aenderungen": [
       {
         "datei": "pipeline/anime2you-extraktion.ts",
         "suche": "katalogDateien",
         "ersetze": "...{}",
-        "zeile": 177
+        "zeile": 184
       }
     ],
     "tests": [
@@ -98,13 +98,13 @@
     ]
   },
   {
-    "name": "pipeline/anime2you-extraktion.ts:184 Parameter am Aufrufort entfernt gibSynchroAnkuendigungenAb (1. von 1)",
+    "name": "pipeline/anime2you-extraktion.ts:191 Parameter am Aufrufort entfernt gibSynchroAnkuendigungenAb (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/anime2you-extraktion.ts",
         "suche": "gibSynchroAnkuendigungenAb({ vorschlaege: bestand.vorschlaege, wurzel: ROOT, katalog: ladeKatalog(katalogDateien) })",
         "ersetze": "gibSynchroAnkuendigungenAb()",
-        "zeile": 184
+        "zeile": 191
       }
     ],
     "tests": [
@@ -112,13 +112,13 @@
     ]
   },
   {
-    "name": "pipeline/anime2you-extraktion.ts:184 Objekt-Eigenschaft entfernt vorschlaege",
+    "name": "pipeline/anime2you-extraktion.ts:191 Objekt-Eigenschaft entfernt vorschlaege",
     "aenderungen": [
       {
         "datei": "pipeline/anime2you-extraktion.ts",
         "suche": "vorschlaege: bestand.vorschlaege",
         "ersetze": "...{}",
-        "zeile": 184
+        "zeile": 191
       }
     ],
     "tests": [
@@ -126,13 +126,13 @@
     ]
   },
   {
-    "name": "pipeline/anime2you-extraktion.ts:184 Objekt-Eigenschaft entfernt wurzel",
+    "name": "pipeline/anime2you-extraktion.ts:191 Objekt-Eigenschaft entfernt wurzel",
     "aenderungen": [
       {
         "datei": "pipeline/anime2you-extraktion.ts",
         "suche": "wurzel: ROOT",
         "ersetze": "...{}",
-        "zeile": 184
+        "zeile": 191
       }
     ],
     "tests": [
@@ -140,13 +140,13 @@
     ]
   },
   {
-    "name": "pipeline/anime2you-extraktion.ts:184 Objekt-Eigenschaft entfernt katalog",
+    "name": "pipeline/anime2you-extraktion.ts:191 Objekt-Eigenschaft entfernt katalog",
     "aenderungen": [
       {
         "datei": "pipeline/anime2you-extraktion.ts",
         "suche": "katalog: ladeKatalog(katalogDateien)",
         "ersetze": "...{}",
-        "zeile": 184
+        "zeile": 191
       }
     ],
     "tests": [
@@ -154,13 +154,13 @@
     ]
   },
   {
-    "name": "pipeline/anime2you-extraktion.ts:184 Parameter am Aufrufort entfernt ladeKatalog (1. von 1)",
+    "name": "pipeline/anime2you-extraktion.ts:191 Parameter am Aufrufort entfernt ladeKatalog (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/anime2you-extraktion.ts",
         "suche": "ladeKatalog(katalogDateien)",
         "ersetze": "ladeKatalog()",
-        "zeile": 184
+        "zeile": 191
       }
     ],
     "tests": [
@@ -168,13 +168,13 @@
     ]
   },
   {
-    "name": "pipeline/anime2you-extraktion.ts:186 Aufruf entfernt",
+    "name": "pipeline/anime2you-extraktion.ts:193 Aufruf entfernt",
     "aenderungen": [
       {
         "datei": "pipeline/anime2you-extraktion.ts",
         "suche": "writeFileSync(resolve(ordner, 'belege.md'), belegBericht(erg, heute) + ohneTagBericht(ohneTag), 'utf8')",
         "ersetze": "void 0",
-        "zeile": 186
+        "zeile": 193
       }
     ],
     "tests": [
@@ -182,13 +182,13 @@
     ]
   },
   {
-    "name": "pipeline/anime2you-extraktion.ts:186 Argumente getauscht writeFileSync",
+    "name": "pipeline/anime2you-extraktion.ts:193 Argumente getauscht writeFileSync",
     "aenderungen": [
       {
         "datei": "pipeline/anime2you-extraktion.ts",
         "suche": "writeFileSync(resolve(ordner, 'belege.md'), belegBericht(erg, heute) + ohneTagBericht(ohneTag), 'utf8')",
         "ersetze": "writeFileSync(belegBericht(erg, heute) + ohneTagBericht(ohneTag), resolve(ordner, 'belege.md'), 'utf8')",
-        "zeile": 186
+        "zeile": 193
       }
     ],
     "tests": [
@@ -196,13 +196,13 @@
     ]
   },
   {
-    "name": "pipeline/anime2you-extraktion.ts:186 Parameter am Aufrufort entfernt writeFileSync (1. von 3)",
+    "name": "pipeline/anime2you-extraktion.ts:193 Parameter am Aufrufort entfernt writeFileSync (1. von 3)",
     "aenderungen": [
       {
         "datei": "pipeline/anime2you-extraktion.ts",
         "suche": "writeFileSync(resolve(ordner, 'belege.md'), belegBericht(erg, heute) + ohneTagBericht(ohneTag), 'utf8')",
         "ersetze": "writeFileSync(belegBericht(erg, heute) + ohneTagBericht(ohneTag), 'utf8')",
-        "zeile": 186
+        "zeile": 193
       }
     ],
     "tests": [
@@ -210,13 +210,13 @@
     ]
   },
   {
-    "name": "pipeline/anime2you-extraktion.ts:186 Parameter am Aufrufort entfernt writeFileSync (2. von 3)",
+    "name": "pipeline/anime2you-extraktion.ts:193 Parameter am Aufrufort entfernt writeFileSync (2. von 3)",
     "aenderungen": [
       {
         "datei": "pipeline/anime2you-extraktion.ts",
         "suche": "writeFileSync(resolve(ordner, 'belege.md'), belegBericht(erg, heute) + ohneTagBericht(ohneTag), 'utf8')",
         "ersetze": "writeFileSync(resolve(ordner, 'belege.md'), 'utf8')",
-        "zeile": 186
+        "zeile": 193
       }
     ],
     "tests": [
@@ -224,13 +224,13 @@
     ]
   },
   {
-    "name": "pipeline/anime2you-extraktion.ts:186 Argumente getauscht resolve",
+    "name": "pipeline/anime2you-extraktion.ts:193 Argumente getauscht resolve",
     "aenderungen": [
       {
         "datei": "pipeline/anime2you-extraktion.ts",
         "suche": "resolve(ordner, 'belege.md')",
         "ersetze": "resolve('belege.md', ordner)",
-        "zeile": 186
+        "zeile": 193
       }
     ],
     "tests": [
@@ -238,13 +238,13 @@
     ]
   },
   {
-    "name": "pipeline/anime2you-extraktion.ts:186 Parameter am Aufrufort entfernt resolve (1. von 2)",
+    "name": "pipeline/anime2you-extraktion.ts:193 Parameter am Aufrufort entfernt resolve (1. von 2)",
     "aenderungen": [
       {
         "datei": "pipeline/anime2you-extraktion.ts",
         "suche": "resolve(ordner, 'belege.md')",
         "ersetze": "resolve('belege.md')",
-        "zeile": 186
+        "zeile": 193
       }
     ],
     "tests": [
@@ -252,13 +252,13 @@
     ]
   },
   {
-    "name": "pipeline/anime2you-extraktion.ts:186 Parameter am Aufrufort entfernt resolve (2. von 2)",
+    "name": "pipeline/anime2you-extraktion.ts:193 Parameter am Aufrufort entfernt resolve (2. von 2)",
     "aenderungen": [
       {
         "datei": "pipeline/anime2you-extraktion.ts",
         "suche": "resolve(ordner, 'belege.md')",
         "ersetze": "resolve(ordner)",
-        "zeile": 186
+        "zeile": 193
       }
     ],
     "tests": [
@@ -266,13 +266,13 @@
     ]
   },
   {
-    "name": "pipeline/anime2you-extraktion.ts:186 Argumente getauscht belegBericht",
+    "name": "pipeline/anime2you-extraktion.ts:193 Argumente getauscht belegBericht",
     "aenderungen": [
       {
         "datei": "pipeline/anime2you-extraktion.ts",
         "suche": "belegBericht(erg, heute)",
         "ersetze": "belegBericht(heute, erg)",
-        "zeile": 186
+        "zeile": 193
       }
     ],
     "tests": [
@@ -280,13 +280,13 @@
     ]
   },
   {
-    "name": "pipeline/anime2you-extraktion.ts:186 Parameter am Aufrufort entfernt belegBericht (1. von 2)",
+    "name": "pipeline/anime2you-extraktion.ts:193 Parameter am Aufrufort entfernt belegBericht (1. von 2)",
     "aenderungen": [
       {
         "datei": "pipeline/anime2you-extraktion.ts",
         "suche": "belegBericht(erg, heute)",
         "ersetze": "belegBericht(heute)",
-        "zeile": 186
+        "zeile": 193
       }
     ],
     "tests": [
@@ -294,13 +294,13 @@
     ]
   },
   {
-    "name": "pipeline/anime2you-extraktion.ts:186 Parameter am Aufrufort entfernt belegBericht (2. von 2)",
+    "name": "pipeline/anime2you-extraktion.ts:193 Parameter am Aufrufort entfernt belegBericht (2. von 2)",
     "aenderungen": [
       {
         "datei": "pipeline/anime2you-extraktion.ts",
         "suche": "belegBericht(erg, heute)",
         "ersetze": "belegBericht(erg)",
-        "zeile": 186
+        "zeile": 193
       }
     ],
     "tests": [
@@ -308,13 +308,13 @@
     ]
   },
   {
-    "name": "pipeline/anime2you-extraktion.ts:186 Parameter am Aufrufort entfernt ohneTagBericht (1. von 1)",
+    "name": "pipeline/anime2you-extraktion.ts:193 Parameter am Aufrufort entfernt ohneTagBericht (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/anime2you-extraktion.ts",
         "suche": "ohneTagBericht(ohneTag)",
         "ersetze": "ohneTagBericht()",
-        "zeile": 186
+        "zeile": 193
       }
     ],
     "tests": [
@@ -322,13 +322,13 @@
     ]
   },
   {
-    "name": "pipeline/anime2you-extraktion.ts:188 Aufruf entfernt",
+    "name": "pipeline/anime2you-extraktion.ts:195 Aufruf entfernt",
     "aenderungen": [
       {
         "datei": "pipeline/anime2you-extraktion.ts",
         "suche": "appendFileSync(process.env.GITHUB_OUTPUT, `anzahl=${anzahl}\\n`)",
         "ersetze": "void 0",
-        "zeile": 188
+        "zeile": 195
       }
     ],
     "tests": [
@@ -336,13 +336,13 @@
     ]
   },
   {
-    "name": "pipeline/anime2you-extraktion.ts:188 Argumente getauscht appendFileSync",
+    "name": "pipeline/anime2you-extraktion.ts:195 Argumente getauscht appendFileSync",
     "aenderungen": [
       {
         "datei": "pipeline/anime2you-extraktion.ts",
         "suche": "appendFileSync(process.env.GITHUB_OUTPUT, `anzahl=${anzahl}\\n`)",
         "ersetze": "appendFileSync(`anzahl=${anzahl}\\n`, process.env.GITHUB_OUTPUT)",
-        "zeile": 188
+        "zeile": 195
       }
     ],
     "tests": [
@@ -350,13 +350,13 @@
     ]
   },
   {
-    "name": "pipeline/anime2you-extraktion.ts:188 Parameter am Aufrufort entfernt appendFileSync (1. von 2)",
+    "name": "pipeline/anime2you-extraktion.ts:195 Parameter am Aufrufort entfernt appendFileSync (1. von 2)",
     "aenderungen": [
       {
         "datei": "pipeline/anime2you-extraktion.ts",
         "suche": "appendFileSync(process.env.GITHUB_OUTPUT, `anzahl=${anzahl}\\n`)",
         "ersetze": "appendFileSync(`anzahl=${anzahl}\\n`)",
-        "zeile": 188
+        "zeile": 195
       }
     ],
     "tests": [
@@ -364,13 +364,13 @@
     ]
   },
   {
-    "name": "pipeline/anime2you-extraktion.ts:188 Parameter am Aufrufort entfernt appendFileSync (2. von 2)",
+    "name": "pipeline/anime2you-extraktion.ts:195 Parameter am Aufrufort entfernt appendFileSync (2. von 2)",
     "aenderungen": [
       {
         "datei": "pipeline/anime2you-extraktion.ts",
         "suche": "appendFileSync(process.env.GITHUB_OUTPUT, `anzahl=${anzahl}\\n`)",
         "ersetze": "appendFileSync(process.env.GITHUB_OUTPUT)",
-        "zeile": 188
+        "zeile": 195
       }
     ],
     "tests": [
@@ -2832,13 +2832,13 @@
     ]
   },
   {
-    "name": "web/src/lib/i18n-spaet.ts:46 Objekt-Eigenschaft entfernt 'news.synchroOhneTag'",
+    "name": "web/src/lib/i18n-spaet.ts:47 Objekt-Eigenschaft entfernt 'news.synchroOhneTag'",
     "aenderungen": [
       {
         "datei": "web/src/lib/i18n-spaet.ts",
         "suche": "'news.synchroOhneTag': 'Deutsche Synchro angekündigt: {was}'",
         "ersetze": "...{}",
-        "zeile": 46
+        "zeile": 47
       }
     ],
     "tests": [
@@ -2846,13 +2846,13 @@
     ]
   },
   {
-    "name": "web/src/lib/i18n-spaet.ts:68 Objekt-Eigenschaft entfernt 'news.kurz.synchroOhneTag'",
+    "name": "web/src/lib/i18n-spaet.ts:69 Objekt-Eigenschaft entfernt 'news.kurz.synchroOhneTag'",
     "aenderungen": [
       {
         "datei": "web/src/lib/i18n-spaet.ts",
         "suche": "'news.kurz.synchroOhneTag': 'Synchro angekündigt · {was}'",
         "ersetze": "...{}",
-        "zeile": 68
+        "zeile": 69
       }
     ],
     "tests": [

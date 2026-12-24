@@ -16,14 +16,14 @@ JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine
 | aniverse | 2 | 0 | 0.0 % | Flagge |
 | crunchyroll | 9 | 0 | 0.0 % | Flagge |
 | disneyplus | 15 | 0 | 0.0 % | Flagge |
-| primevideo | 143 | 0 | 0.0 % | Flagge |
+| primevideo | 146 | 0 | 0.0 % | Flagge |
 
 ### Widersprüche (0)
 
 | Titel | Anbieter | Adresse | JustWatch | Gemessen |
 |---|---|---|---|---|
 
-### Kandidaten für neue Wege (812)
+### Kandidaten für neue Wege (809)
 
 JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „Weg ohne Kennung“: ein Weg zum Anbieter steht, seine Adresse trägt aber keine Seitenkennung.
 
@@ -151,7 +151,6 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Z wie Zorro (3010) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.5a8b96ab-226b-4fbc-abc0-02f63e871a39 | ja |
 | Kickers (3053) | Crunchyroll | crunchyroll:G50UZ2N2X | nein |
 | Kickers (3053) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.6ce36be7-58e4-47f6-aaa5-a808390338a4 | nein |
-| The Sky Crawlers (3089) | Amazon Prime Video | amazon:amzn1.dv.gti.1ea9f6d0-cd9a-25f1-9ce9-b09a231b8359 | ja |
 | Resident Evil: Degeneration (3446) | Amazon Video | amazon:amzn1.dv.gti.dfdc25ca-c02c-4092-a04c-8b254a96eb05 | ja |
 | Genji Monogatari: Die Geschichte von Prinz Genji (3488) | Amazon Video | amazon:amzn1.dv.gti.f8b900a5-5074-b9b0-ed95-b40af914b8f7 | ja |
 | Anja und die vier Jahreszeiten (3751) | Amazon Prime Video | amazon:amzn1.dv.gti.80dc8bf6-d375-42dd-a9c5-cd45b9c8c706 | ja |
@@ -279,7 +278,6 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Attack on Titan: Teil 1 - Feuerroter Pfeil und Bogen (20691) | Crunchyroll | crunchyroll:GG1U2DGWN | nein |
 | Attack on Titan - Movie Teil 2: Flügel der Freiheit (20692) | Crunchyroll | crunchyroll:G9DUED3N2 | nein |
 | Star Blazers 2199: Space Battleship Yamato - A Voyage to Remember (110732) | Amazon Prime Video | amazon:amzn1.dv.gti.580f82ab-f4f5-4ee9-9638-9b0f62f5d9cf | ja |
-| Miss Hokusai (20709) | Amazon Prime Video | amazon:amzn1.dv.gti.b6add055-70ac-9d9f-a5d4-390adef7d6ec | ja |
 | Lance N’ Masques (20712) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.9d0dfa9b-3d8b-4230-b3ca-55a7b859bc93 | ja |
 | Anti Magic Academy: Test-Trupp 35 (20704) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.7cb64cad-60ca-9552-1bf0-a6c677798051 | ja |
 | Arpeggio of Blue Steel: Ars Nova - Cadenza (20764) | Amazon Prime Video | amazon:amzn1.dv.gti.96b5fb8c-392a-2474-c581-699175b552c3 | ja |
@@ -683,7 +681,6 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Spy × Family Code: White (158928) | RTL+ Max Amazon Channel | amazon:amzn1.dv.gti.2e2a0c36-d2b7-4184-9bf2-4f07370017fb | ja |
 | Zom 100: Bucket List of the Dead (159831) | Crunchyroll | crunchyroll:GWDU82DWK | nein |
 | Zom 100: Bucket List of the Dead (159831) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.97b62b1a-2670-4d8c-8c08-a6c86121b1eb | nein |
-| Ghost Cat Anzu (158641) | Amazon Prime Video | amazon:amzn1.dv.gti.45fb7e7b-9935-4bb7-abc3-5b6a4d04aa37 | ja |
 | Make a Girl (154064) | Amazon Video | amazon:amzn1.dv.gti.ebec6bd5-560c-409e-96ec-10382ba4cc6a | ja |
 | Totto-chan: Das kleine Mädchen am Fenster (162904) | Amazon Video | amazon:amzn1.dv.gti.31f7b6e7-37c4-477a-bbd4-41b966d4e595 | ja |
 | Given: The Movie - Hiiragi Mix (162987) | Crunchyroll | crunchyroll:GMEE00266946ENUS | nein |

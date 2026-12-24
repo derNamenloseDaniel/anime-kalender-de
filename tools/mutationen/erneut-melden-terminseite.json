@@ -1,6 +1,6 @@
 [
   {"name":"Kontrolle (unmutiert)","aenderungen":[],"tests":["node tools/erneut-melden.test.mjs"]},
-  {"name":"wiedervorlage-luecken.mjs:60 Terminseite zählt nie","datei":"tools/wiedervorlage-luecken.mjs","zeile":60,"suche":"wege.length ? wege : terminSeiten(id, plattform)","ersetze":"wege","tests":["node tools/erneut-melden.test.mjs"]},
+  {"name":"wiedervorlage-luecken.mjs:64 Terminseite zählt nie","datei":"tools/wiedervorlage-luecken.mjs","zeile":64,"suche":"wege.length ? wege : [...terminSeiten(id, plattform), ...erbeteneSeiten(id, plattform)]","ersetze":"wege","tests":["node tools/erneut-melden.test.mjs"]},
   {"name":"wiedervorlage-luecken.mjs:54 Termin eines anderen Titels zählt","datei":"tools/wiedervorlage-luecken.mjs","zeile":54,"suche":"r.titleId === id && r.platform === plattform","ersetze":"r.platform === plattform","tests":["node tools/erneut-melden.test.mjs"]},
   {"name":"wiedervorlage-luecken.mjs:54 Termin eines anderen Anbieters zählt","datei":"tools/wiedervorlage-luecken.mjs","zeile":54,"suche":"r.titleId === id && r.platform === plattform","ersetze":"r.titleId === id","tests":["node tools/erneut-melden.test.mjs"]}
 ]

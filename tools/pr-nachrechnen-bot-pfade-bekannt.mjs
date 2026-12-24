@@ -51,6 +51,7 @@ const WEGWERF_WURZEL = {
   'tools/pruefliste-termin-ohne-weg.test.mjs': ['data/kanal-widerspruch.json'],
   'tools/pruefliste-asid.test.mjs': ['data/anbieter-vorschlaege.json', 'data/kanal-widerspruch.json'],
   'tools/prueflisten-antwort-ab.test.mjs': ['data/anbieter-vorschlaege.json', 'data/kanal-widerspruch.json', 'data/pillen-luecken.json'],
+  'tools/pruefliste-url-ohne-weg.test.mjs': ['data/anbieter-vorschlaege.json', 'data/kanal-widerspruch.json', 'data/pillen-luecken.json'],
   // Fixtures für die Stempelregeln (Texte im Test, echte Dateien werden nie gelesen); Wegwerf-Repo im Prozesstest.
   'tools/stempel-nur.test.mjs': ['daniel-zum-abarbeiten/listen/12-verpasste-termine.md', 'daniel-zum-abarbeiten/listen/17-vorfaelle.md', 'data/abruf-stempel.json', 'data/bestand-historie.jsonl', 'data/source-health.json'],
 }

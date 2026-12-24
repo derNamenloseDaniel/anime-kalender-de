@@ -80,5 +80,5 @@
   {"name": "titel-geschichte: Meldung am selben Tag rutscht vor", "aenderungen": [{"datei": "web/src/components/detail/neuigkeiten-regeln.ts", "suche": "offen[0]!.am > platz", "ersetze": "offen[0]!.am >= platz"}], "tests": ["npx tsx pipeline/check-titel-geschichte.ts"]},
   {"name": "titel-geschichte: Farbe des Starts fehlt", "aenderungen": [{"datei": "web/src/components/detail/geschichte-zeile.tsx", "suche": "punkt: 'bg-ak-gut'", "ersetze": "punkt: ''"}], "tests": ["npx tsx pipeline/check-titel-geschichte.ts"]},
   {"name": "titel-geschichte: Detektiv lädt keine Geschichte", "aenderungen": [{"datei": "tools/daten-detektiv/seite-hilfen.ts", "suche": "geschichten: liesJson('geschichte.json'),", "ersetze": ""}], "tests": ["npx tsx tools/daten-detektiv-seite-laden.test.ts"]},
-  {"name": "titel-geschichte: DD-56 nicht in der Liste", "aenderungen": [{"datei": "tools/daten-detektiv/seiten-liste.ts", "suche": ", erstmalsTrotzGeschichte(b)]", "ersetze": "]"}], "tests": ["npx tsx tools/daten-detektiv-regeln-meldungen.test.ts"]}
+  {"name": "titel-geschichte: DD-56 nicht in der Liste", "aenderungen": [{"datei": "tools/daten-detektiv/seiten-liste.ts", "suche": ", erstmalsTrotzGeschichte(b), ", "ersetze": ", "}], "tests": ["npx tsx tools/daten-detektiv-regeln-meldungen.test.ts"]}
 ]

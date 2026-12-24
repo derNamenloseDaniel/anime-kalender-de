@@ -1,0 +1,275 @@
+[
+  {
+    "name": "Kasten: offen nie gefiltert (alte Zeile)",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/antwort-berechnen.ts",
+        "suche": "!(r.sprache === 'offen' && r.platform === offeneAnk?.platform)",
+        "ersetze": "true"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-sprache-offen.ts"
+    ]
+  },
+  {
+    "name": "Kasten: offen auch bei belegter Synchro gefiltert",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/antwort-berechnen.ts",
+        "suche": "hatSynchro ? undefined : ankuendigungOffen(title, 'ohne')",
+        "ersetze": "ankuendigungOffen(title, 'ohne')"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-sprache-offen.ts"
+    ]
+  },
+  {
+    "name": "Vorstartsatz liest sprache nicht",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/antwort-vorstart.ts",
+        "suche": "ohneSprachbeleg || e.sprache ? ",
+        "ersetze": "ohneSprachbeleg ? "
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-sprache-offen.ts"
+    ]
+  },
+  {
+    "name": "Zeile der Ankündigung ohne Termine",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/antwort-kopf.tsx",
+        "suche": "ankuendigungOffenZeile(offen, T, releases)",
+        "ersetze": "ankuendigungOffenZeile(offen, T)"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-sprache-offen.ts"
+    ]
+  },
+  {
+    "name": "Zeile: Anbieter egal",
+    "aenderungen": [
+      {
+        "datei": "shared/ankuendigung.ts",
+        "suche": "r.platform === a.platform && r.sprache === 'offen'",
+        "ersetze": "r.sprache === 'offen'"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-sprache-offen.ts"
+    ]
+  },
+  {
+    "name": "Zeile: Sprachwort egal",
+    "aenderungen": [
+      {
+        "datei": "shared/ankuendigung.ts",
+        "suche": "r.platform === a.platform && r.sprache === 'offen'",
+        "ersetze": "r.platform === a.platform"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-sprache-offen.ts"
+    ]
+  },
+  {
+    "name": "Termin-Pille ohne Marke",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/termin-zeile.tsx",
+        "suche": "release.sprache === 'offen' && !deutsch ? t('kal.synchroOffen') : ''",
+        "ersetze": "''"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-sprache-offen.ts"
+    ]
+  },
+  {
+    "name": "Termin-Pille: alle Wege statt sichtbarer",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/panel-antwort.ts",
+        "suche": "termineOhneWeg(terminReleases, sortiertNachZugang.flatMap((g) => g.plattformen), today)",
+        "ersetze": "termineOhneWeg(terminReleases, title?.streams ?? [], today)"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-sprache-offen.ts"
+    ]
+  },
+  {
+    "name": "Verpasst: ein offener Termin genügt",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/verpasst/VerpasstKarte.tsx",
+        "suche": "e.tage.every((x) => x.sprache)",
+        "ersetze": "e.tage.some((x) => x.sprache)"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-sprache-offen.ts"
+    ]
+  },
+  {
+    "name": "Verpasst: erwartet als offen",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/verpasst/VerpasstKarte.tsx",
+        "suche": "sprache === 'erwartet' ? 'kal.synchroErwartet' : 'kal.synchroOffen'",
+        "ersetze": "'kal.synchroOffen'"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-sprache-offen.ts"
+    ]
+  },
+  {
+    "name": "Meldung: belegte Synchro egal",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/news-omu.ts",
+        "suche": "r.sprache !== 'erwartet') || hatDeutsch(t)",
+        "ersetze": "r.sprache !== 'erwartet')"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-sprache-offen.ts"
+    ]
+  },
+  {
+    "name": "Meldung: erwartet als offen",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/news-omu.ts",
+        "suche": "r.sprache === 'erwartet' ? 'synchro-erwartet' : 'synchro-offen-reihe'",
+        "ersetze": "'synchro-offen-reihe'"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-sprache-offen.ts"
+    ]
+  },
+  {
+    "name": "Meldung: Aufruf entfernt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/news.ts",
+        "suche": "...(art === 'angekuendigt' ? terminSprachWort(r, t) : {}),",
+        "ersetze": ""
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-sprache-offen.ts"
+    ]
+  },
+  {
+    "name": "Felder: Sprachwort wieder festgehalten",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/news-felder-fest.ts",
+        "suche": "folgtTermin(m, fest[k]!.omu) ? { ...fest[k]!, omu: m.omu } : fest[k]!",
+        "ersetze": "fest[k]!"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-sprache-offen.ts"
+    ]
+  },
+  {
+    "name": "Felder: Ankündigung ohne Termin folgt auch",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/news-felder-fest.ts",
+        "suche": "Boolean(m.release) && ",
+        "ersetze": ""
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-sprache-offen.ts"
+    ]
+  },
+  {
+    "name": "Felder: Wegfall folgt nicht",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/news-felder-fest.ts",
+        "suche": "(vomTermin(m.omu) || vomTermin(frueher))",
+        "ersetze": "vomTermin(m.omu)"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-sprache-offen.ts"
+    ]
+  },
+  {
+    "name": "Wächter meldet das Sprachwort",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/news-felder-fest.ts",
+        "suche": "if (f === 'omu' && folgtTermin(m, a.omu)) continue",
+        "ersetze": ""
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-sprache-offen.ts"
+    ]
+  },
+  {
+    "name": "DD-60: belegter Titel zählt trotzdem",
+    "aenderungen": [
+      {
+        "datei": "tools/daten-detektiv/regeln-seite-sprache.ts",
+        "suche": "(belegt(t) || !VOM_TITEL.test(satz))",
+        "ersetze": "!VOM_TITEL.test(satz)"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-sprache-offen.ts"
+    ]
+  },
+  {
+    "name": "DD-60: Terminsatz egal",
+    "aenderungen": [
+      {
+        "datei": "tools/daten-detektiv/regeln-seite-sprache.ts",
+        "suche": "!VOM_TERMIN.test(satz) && (belegt",
+        "ersetze": "(belegt"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-sprache-offen.ts"
+    ]
+  },
+  {
+    "name": "DD-60: nicht in der Liste",
+    "aenderungen": [
+      {
+        "datei": "tools/daten-detektiv/seiten-liste.ts",
+        "suche": ", synchroTrotzOffen(b)]",
+        "ersetze": "]"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-sprache-offen.ts"
+    ]
+  },
+  {
+    "name": "Kasten: Anbieter der Ankündigung egal",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/antwort-berechnen.ts",
+        "suche": "r.sprache === 'offen' && r.platform === offeneAnk?.platform",
+        "ersetze": "r.sprache === 'offen'"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-sprache-offen.ts"
+    ]
+  }
+]

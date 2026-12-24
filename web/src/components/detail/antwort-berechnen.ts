@@ -1,6 +1,6 @@
 import { addDays } from '@shared/time.ts'
 import { expandEvents, istErschienen, istAusgeblieben, titleStatus } from '@shared/logic.ts'
-import { titelSynchroAngekuendigt, widerlegterTermin } from '@shared/ankuendigung.ts'
+import { ankuendigungOffen, titelSynchroAngekuendigt, widerlegterTermin } from '@shared/ankuendigung.ts'
 import { discOderKinoErschienen } from '@shared/deutsch-erschienen.ts'
 import { dubAbdeckung } from '@shared/dub-grenze.ts'
 import { type Title, type Release, type ReleaseEvent, type WatchLink } from '@shared/types.ts'
@@ -195,10 +195,13 @@ function dubBelegung(
 
 export function berechneAntwort({ title, releases: alleReleases, today, jetzt }: AntwortEingabe) {
   if (!title) return undefined
-  /* Ein Termin „erwartet“ (`bau/13-8-erwartet-termine.ts`) steht im Kalender, ist aber kein deutscher Termin: die Antwort bleibt „ohne“ und sagt es mit der Zeile „deutsche Synchro erwartet“ (Daniel, 06.12.2026). */
-  const releases = alleReleases.filter((r) => r.sprache !== 'erwartet')
-
   const hatSynchro = hatDeutscheSynchro(title)
+  /*
+    Ein Termin „erwartet“ (`bau/13-8-erwartet-termine.ts`) steht im Kalender, ist aber kein deutscher Termin: die Antwort bleibt „ohne“ (Daniel, 06.12.2026).
+    Dasselbe gilt für „Synchro offen“, wo nichts am Titel die Synchro belegt und die Ankündigung mit offener Fassung Anbieter und Start selbst nennt (JoJo 4th–6th STAGE, 24.12.2026).
+  */
+  const offeneAnk = hatSynchro ? undefined : ankuendigungOffen(title, 'ohne')
+  const releases = alleReleases.filter((r) => r.sprache !== 'erwartet' && !(r.sprache === 'offen' && r.platform === offeneAnk?.platform))
   const ohneDisc = releasesOhneDisc(releases, today, hatSynchro)
   /*
     **Eine Kaufausgabe beantwortet nicht die Frage „wann kommt es".** „Code Geass" zeigte über

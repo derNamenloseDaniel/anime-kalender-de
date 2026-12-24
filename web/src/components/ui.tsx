@@ -505,7 +505,7 @@ export function Toggle({
   */
   const schalter = (
     /* Handy: Trefferfläche 44 px über ::after am umschließenden Pillen-Element (`relative`, siehe db-kopfzeile.tsx); die Pille bleibt 32 px. */
-    <label className={`inline-flex items-center gap-2 text-sm ${hoch ? 'max-sm:min-h-11' : "max-sm:after:absolute max-sm:after:inset-x-0 max-sm:after:-inset-y-1.5 max-sm:after:content-['']"} ${CLICKABLE}`}>
+    <label className={`inline-flex items-center gap-2 text-sm ${hoch ? 'ak-tz-schalter max-sm:min-h-11' : "max-sm:after:absolute max-sm:after:inset-x-0 max-sm:after:-inset-y-1.5 max-sm:after:content-['']"} ${CLICKABLE}`}>
       <input
         type="checkbox"
         checked={checked}

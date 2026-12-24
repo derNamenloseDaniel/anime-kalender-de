@@ -28,6 +28,13 @@ const reine = () => {
   assert.equal(ausgenommen({ schluessel: 'button „01.12.2026: X“', w: 38, h: 123 }), true)
   assert.equal(ausgenommen({ schluessel: 'button „01.12.2026: X“', w: 38, h: 40 }), false)
   assert.equal(ausgenommen({ schluessel: 'button „News“', w: 36, h: 48 }), false)
+  /* Begründete Kleinmaße: je Art die Grenze, darunter bleibt es ein Fund. */
+  const art = (a, w, h) => ausgenommen({ schluessel: 'button „X“', art: a, w, h })
+  assert.deepEqual([art('monatscover', 36, 44), art('monatscover', 35, 44), art('monatscover', 36, 43)], [true, false, false])
+  assert.deepEqual([art('chip', 44, 32), art('chip', 43, 32), art('chip', 44, 31)], [true, false, false])
+  assert.deepEqual([art('spalte', 44, 32), art('spalte', 43, 32), art('spalte', 44, 31)], [true, false, false])
+  assert.deepEqual([art('reihe', 22, 44), art('reihe', 21, 44), art('reihe', 22, 43)], [true, false, false])
+  assert.deepEqual([art('aktion-eng', 44, 38), art('aktion-eng', 43, 38), art('aktion-eng', 44, 37)], [true, false, false])
   assert.deepEqual(icsTage('DTSTART;VALUE=DATE:20270204\r\nDTSTART:20261226T120000Z\r\n'), ['20270204', '20261226'])
   assert.equal(ansichtVon('http://ak.test/datenbank/#?fsk=12'), 'datenbank')
   assert.equal(ansichtVon('#/news?x=1'), 'news')

@@ -56,11 +56,17 @@ export function verdecktImBrowser() {
 
 /**
  * Begründete Ausnahmen: 1×1 ist der unsichtbare Detail-Knopf einer Karte (die Karte ist das Ziel, wie in `buehne-messen.mjs`);
- * ein Tag im Monatsraster mit sieben Spalten kann auf 320 px nicht 44 px breit sein, zählt ab 36 px Breite und 44 px Höhe.
+ * ein Tag im Monatsraster mit sieben Spalten kann auf 320 px nicht 44 px breit sein, ein Cover dort ist 38 px breit (beide ab 36×44);
+ * Anbieter-Chips stehen 32 px auseinander, die erste Abo-Aktion hat unter 364 px nur 38 px frei; die Knöpfe auf den Karten
+ * stehen 32 px untereinander (Datenbank) bzw. 22 px nebeneinander (Woche) (`treffer-44.test.mjs`).
  */
-export function ausgenommen({ schluessel, w, h }) {
+export function ausgenommen({ schluessel, w, h, art }) {
   if (w <= 1 && h <= 1) return true
-  return /„\d\d\.\d\d\.\d{4}:/.test(schluessel) && w >= 36 && h >= 44
+  if (art === 'chip') return w >= 44 && h >= 32
+  if (art === 'spalte') return w >= 44 && h >= 32
+  if (art === 'reihe') return w >= 22 && h >= 44
+  if (art === 'aktion-eng') return w >= 44 && h >= 38
+  return (art === 'monatscover' || /„\d\d\.\d\d\.\d{4}:/.test(schluessel)) && w >= 36 && h >= 44
 }
 
 /** Alle Layout-Funde der geladenen Seite. Tippziele nur bei Berührung. */

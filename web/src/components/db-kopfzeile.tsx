@@ -24,7 +24,7 @@ export function DbSchalter({ ohneSynchro, onOhneSynchroChange, laedt, grouped, o
   const ruhig = 'border-ak-rand'
   return (
     /* Auf dem Handy eine rollbare Reihe (drei Zeilen Schalter über dem Raster waren zu viel), ab `sm` umbrechend. */
-    <div className="-mx-4 flex items-center gap-2 overflow-x-auto px-4 py-0.5 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0">
+    <div className="-mx-4 flex items-center gap-2 overflow-x-auto px-4 py-0.5 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0 sm:pointer-coarse:overflow-visible">
       <span className={`${pille} ${ohneSynchro ? PILLE_JA : `${ruhig} border-dashed`}`}>
         <Toggle hoch checked={ohneSynchro} onChange={onOhneSynchroChange} label={t('db.withoutDub')} hint={t('db.withoutDubHint')} />
       </span>

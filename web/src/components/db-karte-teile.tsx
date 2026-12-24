@@ -226,7 +226,7 @@ function KartenKnoepfe({ favorite, onToggleFavorite, onToggleHidden, onShare, co
   copied: boolean
 }) {
   return (
-    <span className="absolute right-1 top-1 flex flex-col items-end gap-1" onClick={(e) => e.stopPropagation()}>
+    <span className="ak-tz-spalte absolute right-1 top-1 flex flex-col items-end gap-1" onClick={(e) => e.stopPropagation()}>
       <span className={`${KNOPF_GRUND} ${favorite ? '' : ERST_BEIM_ZEIGEN}`}>
         <FavoriteStar active={favorite} onToggle={onToggleFavorite} grosseFlaeche />
       </span>

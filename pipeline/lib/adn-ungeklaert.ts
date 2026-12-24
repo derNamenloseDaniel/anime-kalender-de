@@ -7,12 +7,13 @@
  * hatte. Dann gilt jeder Wechsel dieses Tages (bzw. dieser Reihe) als ungeklärt. Eine neue Reihe, die vollständig deutsch ankommt, ist kein Wechsel.
  * Eine laufende Staffel (eine der betroffenen Folgen höchstens `ALT_AB_TAGEN` alt) behält ihren Termin als „Synchro offen“ (`offen`), sonst fällt
  * die Folge aus den Terminen (`entfaellt`). Ein geprüfter Fehlalarm kommt mit seiner Videokennung nach `freigegeben`.
+ *
+ * Ohne Import aus `util.ts`: `adn-ausreisser.ts` wird von Prüfungen geladen, bevor sie `AK_ROOT` setzen; die Wurzel reicht der Aufrufer herein.
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
 import { resolve } from 'node:path'
 import { addDays, todayIso } from '../../shared/time.ts'
-import { ROOT, warn } from './util.ts'
 
 export const UNGEKLAERT_DATEI = 'data/adn-ungeklaert.json'
 export const ALT_AB_TAGEN = 14
@@ -47,7 +48,7 @@ export interface Ungeklaert {
 
 const HINWEIS = 'Folgen, die bei ADN nachträglich auf vde wechselten. Schreibt der ADN-Abruf; das Urteil fällt beim Bau — siehe pipeline/lib/adn-ungeklaert.ts.'
 
-export function ladeUngeklaertDatei(wurzel = ROOT): UngeklaertDatei {
+export function ladeUngeklaertDatei(wurzel: string): UngeklaertDatei {
   const pfad = resolve(wurzel, UNGEKLAERT_DATEI)
   if (!existsSync(pfad)) return { tage: {} }
   /* Kein Rückfall bei kaputter Datei: still leer hieße, die falschen Termine kämen wieder. */
@@ -79,7 +80,7 @@ export function ungeklaerteFolgen(datei: UngeklaertDatei): Ungeklaert {
   return aus
 }
 
-export function ladeUngeklaerteFolgen(wurzel = ROOT): Ungeklaert {
+export function ladeUngeklaerteFolgen(wurzel: string): Ungeklaert {
   return ungeklaerteFolgen(ladeUngeklaertDatei(wurzel))
 }
 
@@ -90,7 +91,7 @@ export function archivFolgen(verzeichnis: string, showId: number): Video[] {
   try {
     return (JSON.parse(gunzipSync(readFileSync(pfad)).toString()) as { videos?: Video[] }).videos ?? []
   } catch {
-    warn(`ADN ${showId}: altes Archiv nicht lesbar — Wechsel auf vde nicht prüfbar.`)
+    console.warn(`⚠  ADN ${showId}: altes Archiv nicht lesbar — Wechsel auf vde nicht prüfbar.`)
     return []
   }
 }
@@ -108,7 +109,7 @@ export function wechselAufVde(alt: readonly Video[], neu: readonly Video[], beka
 }
 
 /** Nimmt die Wechsel einer Reihe in die Datei auf und gibt die dadurch neu ungeklärten Videos zurück (der Alarm der Wache). */
-export function merkeWechsel(showId: number, wechsel: Wechsel, wurzel = ROOT, tag = todayIso()): number[] {
+export function merkeWechsel(showId: number, wechsel: Wechsel, wurzel: string, tag = todayIso()): number[] {
   const datei = ladeUngeklaertDatei(wurzel)
   const bisher = ungeklaerteFolgen(datei)
   const reihen = (datei.tage[tag] ??= {})

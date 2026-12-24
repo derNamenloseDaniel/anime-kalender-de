@@ -102,7 +102,7 @@ interface AdnLauf {
   /* Ein Termin ab diesem Tag gilt als verfügbar — davor ist er angekündigt. */
   heute: string
   /** Folgen mit „Synchro offen“ (vde-Sprung in einer laufenden Staffel). */
-  offeneFolgen: ReadonlySet<number>
+  offeneFolgen?: ReadonlySet<number>
   /** ADN-Verweise, die aus einem ADN-Termin entstehen (der Termin belegt die Synchro). */
   adnVerweiseErgaenzt: number
   adnAdded: number
@@ -253,7 +253,7 @@ export function adnRelease(a: {
   const anzahl = new Set(folgen.filter((e) => !istZwischenfolge(e)).map((e) => e.episode ?? e.url)).size
   /* Lesbarer Artikel, falls ADN einen zur Serie veröffentlicht hat. */
   const artikel = lauf.artikelProShow.get(show.showId)
-  const offen = folgen.some((e) => lauf.offeneFolgen.has(videoIdAusAdresse(e.url) ?? -1))
+  const offen = folgen.some((e) => lauf.offeneFolgen?.has(videoIdAusAdresse(e.url) ?? -1))
   return {
     ...(offen ? { sprache: 'offen' as const } : {}),
     slug: a.slug,

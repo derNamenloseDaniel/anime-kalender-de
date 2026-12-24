@@ -103,13 +103,17 @@ writeFileSync(
 )
 merkeWechsel(7, { vorher: true, folgen: { ...folgen(6, '2026-10-01', 31), 37: { am: '2026-11-30', staffel: '1' } } }, wurzel, TAG)
 const titel = (id: number) => ({ id, titleRomaji: `Reihe ${id}`, streams: [] }) as unknown as Title
-const titles = new Map([5, 7].map((id) => [id, titel(id)]))
-const releases: Release[] = []
+const titles = new Map([5, 7, 8].map((id) => [id, titel(id)]))
+/* Ein kuratierter Termin derselben offenen Staffel darf aus ADNs vde keinen Beleg ziehen. */
+const kuratiert = { slug: 'hand-7', titleId: 8, name: 'Handeintrag', platform: 'adn', platformUrl: 'https://animationdigitalnetwork.com/de/video/7-x?s=1', releaseType: 'weekly', schedule: { firstEpisodeDate: am(1) }, year: 2026, sources: [] } as unknown as Release
+const releases: Release[] = [kuratiert]
 ergaenzeAdnTitel({ titles, releases, titleByName: new Map(), seenSlugs: new Set() })
 pruefe('alte Reihe: kein Termin', !releases.some((r) => r.titleId === 5), releases)
 const offen = releases.find((r) => r.titleId === 7)
 pruefe('laufende Staffel: Termin bleibt, Synchro offen', offen?.sprache === 'offen' && offen.schedule.episodeCount === 7, offen)
 pruefe('laufende Staffel: kein Weg mit dub', !titles.get(7)!.streams.some((s) => s.dub), titles.get(7)!.streams)
+
+pruefe('kuratierter Termin der offenen Staffel: kein Weg mit dub', !titles.get(8)!.streams.some((s) => s.dub), titles.get(8)!.streams)
 
 console.log('\nVerdrahtung im Abruf (fetch-adn.ts --laufend mit Attrappe)')
 const projekt = resolve(import.meta.dirname, '..')

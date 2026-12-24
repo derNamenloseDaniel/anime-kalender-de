@@ -186,7 +186,7 @@ export function ladeAdnArchiv(optionen: { pflegen?: boolean; schreibWurzel?: str
    * ausdrücklich verworfene Rückschluss-Regel stehen in `adn-vde-historie.ts`.
    */
   const historie = ladeVdeHistorie()
-  const sprung = ladeUngeklaerteFolgen()
+  const sprung = ladeUngeklaerteFolgen(ROOT)
   const ungeklaert = new Set([...sprung.entfaellt, ...sprung.offen])
   const heute = todayIso()
   let neu = 0

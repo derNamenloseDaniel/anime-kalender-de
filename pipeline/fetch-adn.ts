@@ -147,7 +147,7 @@ function archiviereSerie(showId: number, videos: AdnVideo[]): boolean {
   const alt = archivFolgen(ARCHIV_DIR, showId)
   if (!schreibeArchiv(ARCHIV_DIR, showId, videos)) return false
   const wechsel = wechselAufVde(alt, videos, ladeVdeHistorie()[String(showId)])
-  const sprung = wechsel ? merkeWechsel(showId, wechsel) : []
+  const sprung = wechsel ? merkeWechsel(showId, wechsel, ROOT) : []
   if (sprung.length) {
     warn(`ADN ${showId}: Sprung auf vde — ${sprung.length} Folgen als ungeklärt geführt (${UNGEKLAERT_DATEI}), bitte prüfen.`)
     process.exitCode = 1

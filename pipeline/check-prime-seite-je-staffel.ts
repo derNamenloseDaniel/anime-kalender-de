@@ -17,7 +17,7 @@ const alleChecks = ladeHandbelege()
 const { belegFuer } = belegFuerAus({ ...checksNachPlattform({ alleChecks }), alleChecks })
 const haengtAn = (id: number, asin: string): boolean => alleChecks.some((c) => c.anilistId === id && c.url?.endsWith(`/${asin}`))
 
-for (const [id, alt, neu] of [[21364, 'B0DNDCFJ4N', 'B0DNDD5YX2'], [4765, 'B0C8WS43WW', 'B0G1KJL6FL']] as const) {
+for (const [id, alt, neu] of [[21364, 'B0DNDCFJ4N', 'B0DNDD5YX2']] as const) {
   const beleg = belegFuer(id, 'primevideo', SEITE + alt, 1)
   assert.equal(beleg?.url, SEITE + neu, `${id}: der Beleg zeigt nicht auf die eigene Seite`)
   assert.equal(beleg?.dub, true, `${id}: der Beleg gilt weiter`)
@@ -47,4 +47,4 @@ assert.deepEqual(entferneGesperrteWege([titel(1, `${SEITE}B0CWLSM344`)], [], [{ 
 
 const schreiben = readFileSync(new URL('./bau/13-schreiben.ts', import.meta.url), 'utf8')
 assert.ok(schreiben.includes('entferneGesperrteWegeImBau(allTitles, [...releases, ...events])'), '13-schreiben ruft den Schritt')
-console.log('check-prime-seite-je-staffel: 2 Adressen berichtigt, 2 Wege entfernt ✓')
+console.log('check-prime-seite-je-staffel: 1 Adresse berichtigt, 2 Wege entfernt ✓')

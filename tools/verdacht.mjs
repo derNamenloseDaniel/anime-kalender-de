@@ -355,11 +355,29 @@ export function verdachtsFelder(v) {
 
 /**
  * Ab welchem Tag eine Meldung den Eintrag beantwortet. `tools/briefkasten-wache.mjs` findet damit Titel, die gemeldet sind und trotzdem
- * auf der Liste stehen. Eine fehlende Folgenzahl hat keinen Beginn: Dort hätte jede Meldung sie füllen müssen.
+ * auf der Liste stehen. Die Meldung, aus der ein Nein stammt, beantwortet dessen Wiedervorlage nicht: Dort zählt erst der Anlass, der Tag
+ * der verlässlichen Version oder der Tag nach der Messung. Eine Folgenzahl kann erst fehlen, seit der Titel beim Anbieter läuft.
  */
 export function antwortAb(v) {
-  if (v.folgenzahlFehlt) return { antwortAb: '2026-01-01' }
+  if (v.folgenzahlFehlt) return { antwortAb: v.start ?? '2026-01-01' }
+  if (v.neinFrist) return { antwortAb: neinAntwortAb(v.neinFrist) }
   return v.seit ? { antwortAb: v.seit } : {}
+}
+
+function neinAntwortAb({ messAm, zuletztAm, kachelAm, anlass, vorStichtag }) {
+  return kachelAm ?? anlass?.am ?? vorStichtag?.ab ?? plusTage(zuletztAm ?? messAm, 1)
+}
+
+/** Je Titel der jüngste Starttag bei diesem Anbieter: Staffeln teilen sich eine Adresse, eine Meldung davor galt der vorigen. */
+function starttage(wurzel, plattform) {
+  const raus = new Map()
+  const datei = resolve(wurzel, 'public/data/releases.json')
+  if (!existsSync(datei)) return raus
+  for (const r of JSON.parse(readFileSync(datei, 'utf8'))) {
+    const tag = r.platform === plattform ? r.schedule?.firstEpisodeDate : undefined
+    if (tag && tag > (raus.get(r.titleId) ?? '')) raus.set(r.titleId, tag)
+  }
+  return raus
 }
 
 /** Der Satz, der im Kasten der Erweiterung steht. */
@@ -417,9 +435,10 @@ export function verdachtsfaelle(wurzel, plattform) {
   for (const [id, fall] of neinFaelleJeTitel(ladeNeinFaelle(wurzel), plattform)) if (!raus.has(id)) raus.set(id, fall)
   if (!regeln(wurzel).erweitert) return raus
   try {
+    const start = starttage(wurzel, plattform)
     for (const l of JSON.parse(readFileSync(resolve(wurzel, 'data/pillen-luecken.json'), 'utf8'))) {
       /* Mit `handGrund` kann eine Meldung die Lücke nicht schließen (`pipeline/lib/pillen-luecken-hand.ts`): Handliste, keine Wiedervorlage. */
-      if (l.plattform === plattform && !l.handGrund && !raus.has(l.titleId)) raus.set(l.titleId, { folgenzahlFehlt: true })
+      if (l.plattform === plattform && !l.handGrund && !raus.has(l.titleId)) raus.set(l.titleId, { folgenzahlFehlt: true, start: start.get(l.titleId) })
     }
   } catch {
     /* Ohne die Messdatei gibt es keine Folgenzahl-Lücken. */

@@ -17,7 +17,9 @@ const wurzel = fs.mkdtempSync(path.join(os.tmpdir(), 'szn-einzeln-'))
 const git = (cwd, ...a) => execFileSync('git', ['-c', 'commit.gpgsign=false', '-c', 'maintenance.auto=false', ...a], { cwd, encoding: 'utf8', windowsHide: true, timeout: 30000 }).trim()
 const lies = (cwd, datei) => (fs.existsSync(path.join(cwd, datei)) ? fs.readFileSync(path.join(cwd, datei), 'utf8') : 'fehlt')
 
-const { STEMPEL } = szn
+// Wortlaut statt Import: Nähme der Test den Namen aus dem Modul, bliebe er bei einem falschen Wert dort grün.
+const STEMPEL = 'data/source-health.json'
+assert.ok(fs.readFileSync(path.join(hier, '..', 'pipeline', 'lib', 'health.ts'), 'utf8').includes(`const FILE = '${STEMPEL}'`), 'diese Datei stempelt jeder Sammler-Lauf (pipeline/lib/health.ts)')
 const MARKEN = 'data/marken.json'
 const FUNDE = 'data/funde.json'
 const LESESTAND = 'data/lesestand.json'

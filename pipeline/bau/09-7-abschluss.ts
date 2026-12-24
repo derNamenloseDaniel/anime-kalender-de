@@ -22,7 +22,7 @@ export interface SynchroAbschlussEingabe {
 }
 
 type NetflixEintrag = { title: Title; stream: StreamLink }
-type AnbieterStaffeln = Record<string, { staffeln?: { seq: number; folgen: number }[] }>
+type AnbieterStaffeln = Record<string, { staffeln?: { seq: number; folgen: number }[]; gemeldetAm?: string }>
 
 const netflixKennung = (u: string): string | null =>
   /netflix\.com\/(?:[a-z-]+\/)?title\/(\d+)/i.exec(u)?.[1] ?? null
@@ -58,6 +58,14 @@ function fuellenStaffelnExakt(beurteilt: NetflixEintrag[], staffeln: { folgen: n
     if (summe !== (st.folgen ?? 0)) return false
   }
   return i === beurteilt.length
+}
+
+/** Belegt ein Termin, dass der Titel erst am Tag der Zählung oder danach zu Netflix kam? Ohne Tag der Zählung ist das nicht zu sagen. */
+function kamNachDerZaehlung({ title, stream }: NetflixEintrag, releases: Release[], gemeldetAm: string | undefined): boolean {
+  if (!gemeldetAm) return false
+  return releases.some(
+    (r) => r.titleId === title.id && r.platform === stream.platform && !r.schedule.estimated && (r.schedule.firstEpisodeDate ?? '') >= gemeldetAm,
+  )
 }
 
 /** Streicht die offenen Verweise einer vollen Adresse und protokolliert sie; liefert ihre Zahl. */
@@ -105,14 +113,17 @@ function streicheOffeneVerweise(offen: NetflixEintrag[], staffeln: { folgen: num
  * Fehlt eine davon, wird nichts entfernt — das ist der Unterschied zu der
  * Positionspaarung, die am 22.08.2026 sechs Verweise zu Unrecht gestrichen
  * hat (siehe CLAUDE.md, „Der Anbieter zählt kumulativ").
+ *
+ * **Eine Zählung urteilt nicht über spätere Zugänge.** Die Aufteilung von „Sword Art Online“ stammt vom 24.10.2026, „War of Underworld“
+ * kam am 18.12.2026 zurück; der Bau strich beide Teile trotzdem (gefunden 24.12.2026).
  */
-function entferneVolleNetflixStaffeln(titles: Map<number, Title>, verweiseEntfernt: EntfernterVerweis[]): void {
+function entferneVolleNetflixStaffeln(titles: Map<number, Title>, verweiseEntfernt: EntfernterVerweis[], releases: Release[]): void {
   const staffelStruktur = readJson<AnbieterStaffeln>('data/anbieter-staffeln.json', {})
   let ohnePlatz = 0
   for (const [id, liste] of titelJeNetflixAdresse(titles)) {
-    const staffeln = staffelStruktur[id]?.staffeln
+    const { staffeln, gemeldetAm } = staffelStruktur[id] ?? {}
     if (!staffeln?.length) continue
-    const offen = liste.filter((e) => e.stream.dub !== true && e.stream.dub !== false)
+    const offen = liste.filter((e) => e.stream.dub !== true && e.stream.dub !== false && !kamNachDerZaehlung(e, releases, gemeldetAm))
     if (!offen.length) continue
     const sortiert = [...liste].sort((a, b) => jahrRang(a.title) - jahrRang(b.title) || a.title.id - b.title.id)
     const beurteilt = sortiert.filter((e) => e.stream.dub === true || e.stream.dub === false) // dub-lesart: irgendwie – jeder Weg mit Ja zählt (Menge/Weiche), auch ein abgeleiteter
@@ -169,7 +180,7 @@ function setzeBelegtBis(releases: Release[], titles: Map<number, Title>, belegFu
 }
 
 export function schliesseSynchroAb({ titles, verweiseEntfernt, releases, crDub, belegFuer, schreibWurzel }: SynchroAbschlussEingabe) {
-  entferneVolleNetflixStaffeln(titles, verweiseEntfernt)
+  entferneVolleNetflixStaffeln(titles, verweiseEntfernt, releases)
 
   if (verweiseEntfernt.length) {
     const ohneWeg = verweiseEntfernt.filter((e) => e.letzterWeg).length

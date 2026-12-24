@@ -425,6 +425,7 @@ pipeline/check-handbeleg-fast-doppel-ratsche.ts
 pipeline/check-handbeleg-fast-doppel.ts
 pipeline/check-handbeleg-fremde-adresse.ts
 pipeline/check-handbeleg-gegen-messung.ts
+pipeline/check-netflix-platz.ts
 pipeline/check-handbeleg-hinter-toggle.ts
 pipeline/check-handbeleg-invariante-lauf.ts
 pipeline/check-handbeleg-note-asin-lauf.ts

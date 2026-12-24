@@ -7,7 +7,7 @@ import { join } from 'node:path'
 import yaml from 'js-yaml'
 import type { Release, ReleaseEvent, Title } from '../shared/types.ts'
 import {
-  DATUM_VOM_ANBIETER, anbieterEintragProbleme, deutschNichtVorJapan, discTerminIstDisc, filmOhneMehrereFolgen, folgenDatumSteigt, folgennummernEindeutig, pruefeInvarianten, slugsEindeutig,
+  DATUM_VOM_ANBIETER, anbieterEintragProbleme, deutschNichtVorJapan, discTerminIstDisc, filmOhneMehrereFolgen, folgenDatumSteigt, folgennummernEindeutig, pruefeInvarianten, slugsEindeutig, vorJapanStart,
   terminKennungenEindeutig, verweiseAufgeloest, widerlegteOhneTermine, zaehlworteStimmen,
 } from './lib/invarianten.ts'
 import { artDerMeldung } from './lib/meldungen.ts'
@@ -125,6 +125,17 @@ console.log('\nHarte Regeln des Daten-Detektivs:')
   const jp = new Map<number, Title>([[1, titelMit({ id: 1, jpYear: 2021 })], [2, titelMit({ id: 2, jpYear: 2021, westlich: true })]])
   pruefe('DD-14: deutsch vor Japan wird gemeldet', deutschNichtVorJapan([{ ...release('a'), year: 2019 } as Release], jp).length === 1)
   pruefe('DD-14: westliche Serie und gleiches Jahr gehen durch', deutschNichtVorJapan([{ ...release('b', 2), year: 2019 } as Release, { ...release('c'), year: 2021 } as Release], jp).length === 0)
+  /* Saisonjahr 2027, Start 23.12.2026 (Twisted-Wonderland Staffel 2, 24.12.2026). */
+  const am = (tag: string) => ({ year: Number(tag.slice(0, 4)), schedule: { firstEpisodeDate: tag } }) as unknown as Release
+  const winter = { jpYear: 2027, jpStartTag: '2026-12-23' }
+  pruefe('DD-14: Dezember-Start der Wintersaison ist kein Widerspruch', !vorJapanStart(am('2026-12-23'), winter))
+  pruefe('DD-14: mit Starttag zählt dessen Jahr, das Jahr davor bleibt ein Fehler', vorJapanStart(am('2025-12-30'), winter))
+  pruefe('DD-14: Starttag nach dem Saisonjahr verschärft nichts', !vorJapanStart(am('2026-11-30'), { jpYear: 2026, jpStartTag: '2027-01-02' }))
+  pruefe('DD-14: Starttag im Saisonjahr, Termin im Dezember davor: gemeldet', vorJapanStart(am('2026-12-23'), { jpYear: 2027, jpStartTag: '2027-01-09' }))
+  pruefe('DD-14: ohne Starttag beweist der Dezember davor nichts', !vorJapanStart(am('2026-12-01'), { jpYear: 2027 }))
+  pruefe('DD-14: ohne Starttag bleibt der November davor ein Fehler', vorJapanStart(am('2026-11-30'), { jpYear: 2027 }))
+  pruefe('DD-14: ohne Starttag bleibt der Dezember zwei Jahre davor ein Fehler', vorJapanStart(am('2025-12-31'), { jpYear: 2027 }))
+  pruefe('DD-14: ohne Japanjahr nie', !vorJapanStart(am('2010-01-01'), {}))
   pruefe('DD-21: doppelte Termin-Kennung wird gemeldet', terminKennungenEindeutig([termin('a', 1, '2026-09-01'), termin('a', 1, '2026-09-01')]).length === 1)
   pruefe('DD-21: verschiedene Kennungen gehen durch', terminKennungenEindeutig([termin('a', 1, '2026-09-01'), termin('a', 2, '2026-09-08')]).length === 0)
   const widerlegt = { ...release('w'), widerlegt: { am: '2026-10-01', grund: 'x', gemeldet: true } } as Release

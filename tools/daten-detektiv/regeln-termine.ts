@@ -8,7 +8,7 @@ import { addDays } from '../../shared/time.ts'
 import type { Bestand } from './laden.ts'
 import { titelName } from './laden.ts'
 import { regel, type Regel, type Treffer } from './regel.ts'
-import { DATUM_VOM_ANBIETER, anbieterDatumSchluessel } from '../../pipeline/lib/invarianten.ts'
+import { DATUM_VOM_ANBIETER, anbieterDatumSchluessel, vorJapanStart } from '../../pipeline/lib/invarianten.ts'
 import { ankuendigungOhneFrischeQuelle as ankuendigungOhneFrischeQuelleMessung } from '../../pipeline/lib/ankuendigung-frische.ts'
 import { caTermine } from '../../pipeline/lib/ca-termine.ts'
 
@@ -118,7 +118,7 @@ export function deutschVorJapan(b: Bestand): Regel {
     const t = titel.get(r.titleId)
     if (!t?.jpYear || t.westlich || r.titleId < 0) continue
     geprueft++
-    if (r.year < t.jpYear) treffer.push({ schluessel: r.slug, text: `${r.name}: deutsch ${r.schedule.firstEpisodeDate}, Japan erst ${t.jpYear} (${titelName(t)})`, ort: `/r/${r.slug}/` })
+    if (vorJapanStart(r, t)) treffer.push({ schluessel: r.slug, text: `${r.name}: deutsch ${r.schedule.firstEpisodeDate}, Japan erst ${t.jpYear} (${titelName(t)})`, ort: `/r/${r.slug}/` })
   }
   return regel('DD-14', 'Deutscher Termin vor der japanischen Erstausstrahlung', 'Das Datum oder die Titelzuordnung ist falsch', geprueft, treffer)
 }

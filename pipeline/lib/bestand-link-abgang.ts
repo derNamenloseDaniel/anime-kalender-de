@@ -29,6 +29,13 @@ export function handBelegFuer(belege: readonly DubCheck[], titelId: number, plat
   return passend.sort((a, b) => String(b.checkedAt ?? '').localeCompare(String(a.checkedAt ?? '')))[0]
 }
 
+/** Der jüngste Linkbefund der Seite und ob eine jüngere Handprüfung ihn sticht; `tot` heißt: Die Linkprüfung hat diesen Weg vorgesehen entfernt. */
+export function linkLage(jeKern: ReadonlyMap<string, LinkBefund>, hand: HandStand, titelId: number, platform: string, url: string): { b: LinkBefund | undefined; sticht: boolean; tot: boolean } {
+  const b = jeKern.get(adressKern(url))
+  const sticht = handStichtGegenLink(handBelegFuer(hand.belege, titelId, platform, url), String(b?.geprueftAm ?? ''), url, hand.vonHandBelegtAm)
+  return { b, sticht, tot: istTot(b?.status) && !sticht }
+}
+
 export function linkAbgaenge(
   vorher: readonly MitStreams[],
   jetzt: readonly MitStreams[],
@@ -41,8 +48,7 @@ export function linkAbgaenge(
   for (const t of vorher) {
     for (const s of t.streams ?? []) {
       if (s.dub !== true || neu.get(t.id)?.has(adressKern(s.url))) continue
-      const b = jeKern.get(adressKern(s.url))
-      const sticht = handStichtGegenLink(handBelegFuer(hand.belege, t.id, s.platform, s.url), String(b?.geprueftAm ?? ''), s.url, hand.vonHandBelegtAm)
+      const { b, sticht, tot } = linkLage(jeKern, hand, t.id, s.platform, s.url)
       const eintrag: LinkAbgang = {
         anbieter: s.platform,
         text: `${anzeigeName(t)} (${t.id}): ${s.url}`,
@@ -50,11 +56,11 @@ export function linkAbgaenge(
       }
       /* Ein toter Link erklärt zuerst (Rangfolge wie vor der Verschiebung); sonst: hängt der Weg jetzt an einem anderen Titel? */
       const neuer = andererBesitzer(jetzt, s.platform, s.url, t.id)
-      if (neuer && (sticht || !istTot(b?.status))) {
+      if (neuer && !tot) {
         aus.verschoben.push({ ...eintrag, text: `${eintrag.text} → ${anzeigeName(neuer)} (${neuer.id})` })
         continue
       }
-      if (istTot(b?.status) && !sticht) aus.begruendet.push(eintrag)
+      if (tot) aus.begruendet.push(eintrag)
       else aus.unerklaert.push(eintrag)
     }
   }

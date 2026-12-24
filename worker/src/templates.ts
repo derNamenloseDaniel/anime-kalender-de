@@ -2,6 +2,7 @@ import { codeLesbar } from './geraet-code.ts'
 import type { NewsEintrag, ReleaseEvent } from '../../shared/types.ts'
 import { PLATFORMS, RELEASE_TYPES, anbieterName } from '../../shared/types.ts'
 import { SLOGAN } from '../../shared/marke.ts'
+import { angebotsWort } from '../../shared/im-angebot.ts'
 import { formatDate, weekdayName } from '../../shared/time.ts'
 import { zeitMitMarke } from '../../shared/zeit-text.ts'
 import { digestBetreff, neuBloecke, digestFuss } from './digest-kopf.ts'
@@ -155,7 +156,7 @@ function watchUrl(ctx: RowContext, ev: ReleaseEvent): string | undefined {
   return ev.releaseType === 'disc' ? (link.buyUrl ?? link.platformUrl) : (link.platformUrl ?? link.buyUrl)
 }
 
-function eventRow(ctx: RowContext, ev: ReleaseEvent, highlight: boolean): string {
+export function eventRow(ctx: RowContext, ev: ReleaseEvent, highlight: boolean): string {
   const type = RELEASE_TYPES[ev.releaseType]
   /*
     Ohne Uhrzeit steht hier nichts — die Teile werden deshalb gesammelt und
@@ -171,7 +172,7 @@ function eventRow(ctx: RowContext, ev: ReleaseEvent, highlight: boolean): string
   // Der Anbietername ist der Knopf zum Ansehen. Fehlt der Deeplink, bleibt er
   // schlichter Text — ein Link ins Leere wäre schlimmer als keiner.
   // Bei „Neu bei <Anbieter>“ ist die Marke selbst der Link (kein zweites „ADN ansehen“ daneben).
-  const marke = ev.imAngebot ? 'Neu bei' : ev.erstausgabe ? 'Erstveröffentlichung bei' : ''
+  const marke = ev.imAngebot ? `${angebotsWort(ev)} bei` : ev.erstausgabe ? 'Erstveröffentlichung bei' : ''
   const linkText = marke ? `${marke} ${plattformName}` : `${plattformName} ${ev.releaseType === 'disc' ? 'kaufen' : 'ansehen'}`
   const platformPart = watch
     ? `<a href="${escapeHtml(watch)}" style="color:${platform.color};text-decoration:none;font-weight:600;">${escapeHtml(linkText)} &rsaquo;</a>`

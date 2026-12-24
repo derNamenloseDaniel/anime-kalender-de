@@ -1,0 +1,11 @@
+[
+  {"name":"Kontrolle (unmutiert)","aenderungen":[],"tests":["npx tsx tools/weg-zuordnung.test.mjs","npx tsx pipeline/check-beleg-fremd-zugeordnet.ts","npx tsx pipeline/check-fetch-pruefungen-laufzeit.ts"]},
+  {"name":"Titel steht je Verweis erneut an der Adresse","aenderungen":[{"datei":"pipeline/lib/nach-url.ts","suche":"if (bisher.includes(t.id)) weitere","ersetze":"if (false) weitere"}],"tests":["npx tsx tools/weg-zuordnung.test.mjs"]},
+  {"name":"weitere Verweise werden nicht gezählt","aenderungen":[{"datei":"pipeline/lib/nach-url.ts","suche":"(weitere.get(schluessel) ?? 0) + 1)","ersetze":"0)"}],"tests":["npx tsx tools/weg-zuordnung.test.mjs"]},
+  {"name":"Toleranz der Summe aus","aenderungen":[{"datei":"pipeline/lib/nach-url.ts","suche":"> SUMME_TOLERANZ ?","ersetze":"> 0 ?"}],"tests":["npx tsx tools/weg-zuordnung.test.mjs"]},
+  {"name":"Toleranz der Summe eine Folge weiter","aenderungen":[{"datei":"pipeline/lib/nach-url.ts","suche":"> SUMME_TOLERANZ ?","ersetze":"> SUMME_TOLERANZ + 1 ?"}],"tests":["npx tsx tools/weg-zuordnung.test.mjs"]},
+  {"name":"Summe gilt auch bei einem einzelnen Verweis","aenderungen":[{"datei":"pipeline/lib/nach-url.ts","suche":"if (!weitere || !anbieter?.length","ersetze":"if (!anbieter?.length"}],"tests":["npx tsx tools/weg-zuordnung.test.mjs"]},
+  {"name":"negative Kennung nicht gelesen","aenderungen":[{"datei":"pipeline/lib/beleg-fremd-zugeordnet.ts","suche":"anilistId: (-?\\d+)$/","ersetze":"anilistId: (\\d+)$/"}],"tests":["npx tsx pipeline/check-beleg-fremd-zugeordnet.ts"]},
+  {"name":"abweichende Summe wird trotzdem übernommen","aenderungen":[{"datei":"pipeline/fetch-pruefungen.ts","suche":"if (summenGrund && gruppe.some(","ersetze":"if (false && gruppe.some("}],"tests":["npx tsx pipeline/check-fetch-pruefungen-laufzeit.ts"]},
+  {"name":"weg für eine Staffel streicht den Cartoon","aenderungen":[{"datei":"pipeline/fetch-pruefungen.ts","suche":"wegGiltGanzerAdresse(jueng, ids.length + weitere)","ersetze":"wegGiltGanzerAdresse(jueng, ids.length)"}],"tests":["npx tsx pipeline/check-fetch-pruefungen-laufzeit.ts"]}
+]

@@ -10,12 +10,17 @@ declare module './types.ts' {
     erstausgabe?: boolean
     /** Ein anderer Anbieter führt diese Folge schon vorher belegt auf Deutsch (`shared/wiederholung.ts`): kein Staffelstart, kein Finale. */
     wiederholung?: true
+    /** Der Anbieter führte den Titel schon einmal: „Wieder bei …“ statt „Neu bei …“ (immer zusammen mit `imAngebot`). */
+    rueckkehr?: true
   }
 
   interface Release {
     /** Ein Katalogdatum (`available-from`), das mit der aniSearch-Erstausgabe zusammenfällt, ohne dass ein Anbieter früher war (`markiereErstausgabe`). */
     erstausgabe?: true
+    /** Die Meldung sagt „Rückkehr ins Programm“ (DRAMAtical Murder, 23.12.2026). Nur mit diesem Beleg, nie aus fehlenden früheren Daten geschlossen. */
+    rueckkehr?: true
   }
 }
 
-export {}
+/** „Neu bei“ oder, belegt, „Wieder bei“ – ein Wort für Kachel, Kalender-Abo und Newsletter. */
+export const angebotsWort = (ev: { rueckkehr?: true }): 'Neu' | 'Wieder' => (ev.rueckkehr ? 'Wieder' : 'Neu')

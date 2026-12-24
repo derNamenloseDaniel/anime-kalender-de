@@ -24,9 +24,7 @@ import { schreibeAboFeeds } from './bau/14-ics.ts'
 import { pruefeSchalter } from './bau/phasen-zustand.ts'
 import { merkeBestandVorher } from './lib/bestand-vorher.ts'
 import { teileStaffelTitel } from './bau/staffel-titel.ts'
-import { kennzeichneGemeldet } from '../shared/anbieter-stand.ts'
-import { loadDubChecks } from './lib/dub-confirmed.ts'
-import { log } from './lib/util.ts'
+import { entferneKanalWege } from '../shared/anbieter-stand.ts'
 import { meldeWarnungen } from './lib/warnungen-melden.ts'
 
 function main(): void {
@@ -37,9 +35,7 @@ function main(): void {
 /** Ab `baueMeta` beginnt die Auslieferung: Meta, Datensatz, Abo-Feeds. */
 function liefereAus({ synchro, quarantaene, ...rest }: Phasenergebnis): void {
   const { titles, releases, events } = rest
-  /* Nach allen Wegen: Was nur ein Magazin sagt, heißt „gemeldet“. */
-  const anbieterStand = kennzeichneGemeldet({ releases, events, titles, widerlegt: rest.ohneAngebot }, loadDubChecks())
-  log(`Anbieter-Stand je Quelle: ${JSON.stringify(anbieterStand)}`)
+  entferneKanalWege(titles, rest.ohneAngebot, releases)
   /* Nach allen Wegen, Zuordnungen und der Quarantäne, vor `baueMeta`: Sammeltitel werden zu einem Titel je Staffel. */
   const staffelSammel = teileStaffelTitel({ titles, releases, events })
   const { allTitles, meta, platforms, genres, keywords } = baueMeta({
@@ -49,7 +45,6 @@ function liefereAus({ synchro, quarantaene, ...rest }: Phasenergebnis): void {
     motnBelege: synchro.motnBelege,
   })
   vermerkeQuarantaene(meta, quarantaene)
-  meta.anbieterStand = anbieterStand
   const { newsFuerRss } = schreibeDatensatzGemessen({
     ...rest,
     allTitles,

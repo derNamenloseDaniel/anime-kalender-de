@@ -80,6 +80,16 @@ const VORHER = ['- anilistId: 1', '  url: https://alt.example/', '  checkedAt: 2
 }
 
 {
+  // Cartoons tragen negative Kennungen: Der Besitzer der Seite ist auch dann beteiligt, sein Beleg bleibt (King Julien, 24.12.2026: „Titel 0“).
+  const eigen: Besitz = { ...besitz(), zugeordnet: besitz().zugeordnet.map(([k, e]) => [k, { ...e, titleId: -300 }]) }
+  const zeilen = [...VORHER, ...block(-300, SEITE)]
+  const vorher = [...zeilen]
+  const warnungen: string[] = []
+  pruefe('zurückziehen: Cartoon an seiner eigenen Seite', zieheFremdeBelegeZurueck(eigen, zeilen, VORHER.length, [{ id: 7 }], MELDUNG, warnungen, []), 0)
+  pruefe('zurückziehen: Cartoon, Zeilen und Warnungen unverändert', [zeilen, warnungen], [vorher, []])
+}
+
+{
   const zeilen = [...VORHER]
   pruefe('zurückziehen: nichts geschrieben', zieheFremdeBelegeZurueck(besitz(), zeilen, VORHER.length, [{ id: 7 }], MELDUNG, [], []), 0)
   pruefe('zurückziehen: nichts geschrieben, Zeilen gleich', zeilen, VORHER)
@@ -97,6 +107,7 @@ const VORHER = ['- anilistId: 1', '  url: https://alt.example/', '  checkedAt: 2
         { id: 15489, streams: [weg(prime('B0GWMY6WCP'))] },
         { id: 900001, streams: [weg(prime('B0SHARED01'), { sharedWith: 2 })] },
         { id: 900002, streams: [weg(prime('B0SHARED01'), { sharedWith: 2 })] },
+        { id: -61751, streams: [weg(prime('B0CWZF962L'))] },
         { id: 900007, streams: [weg(prime('B0SOLOSHA1'), { sharedWith: 2 })] },
       ],
       {},
@@ -124,6 +135,9 @@ const VORHER = ['- anilistId: 1', '  url: https://alt.example/', '  checkedAt: 2
   process.env.AK_NOTIZSEITE_ALTFAELLE = JSON.stringify(['10015@B0GWMY6WCP'])
   pruefe('Notizseite: Altfall der Ratsche wird nicht neu gesperrt', zieheFremdeBelegeZurueck(mitNotiz(besitz()), altfall, 0, [{ id: 7 }], MELDUNG, [], []), 0)
   delete process.env.AK_NOTIZSEITE_ALTFAELLE
+
+  const cartoon = [...primeBlock(-61751, 'B0CWZF962L', 'B0CWZF962L')]
+  pruefe('Notizseite: Cartoon (negative Kennung) an seiner eigenen Seite bleibt', zieheFremdeBelegeZurueck(mitNotiz(besitz()), cartoon, 0, [{ id: 7 }], MELDUNG, [], []), 0)
 
   const nurUrl = [...primeBlock(10015, 'B0GWMY6WCP', 'B07FBGYPR6')]
   pruefe('Notizseite: eine fremde url allein ist Sache der Adressprüfung, nicht dieser', zieheFremdeBelegeZurueck(mitNotiz(besitz()), nurUrl, 0, [{ id: 7 }], MELDUNG, [], []), 0)

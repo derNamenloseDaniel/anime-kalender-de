@@ -2,7 +2,7 @@ const WAECHTER_LEER = fileURLToPath(new URL('./waechter-alarme-leer.json', impor
 // Alarm „Bestandsbau rot“: Grenze 6 h, Gegenfälle, Lesefehler und die zwei Verdrahtungen (laeufe-aufraeumen, Wachen-Dossier) als echte Prozesse.
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
@@ -184,7 +184,11 @@ const FRISCH = [lauf('success', '2999-12-31T01:00:00Z'), lauf('failure', '2026-1
 const aufraeumen = fileURLToPath(new URL('./laeufe-aufraeumen.mjs', import.meta.url))
 const leereGesundheit = join(mkdtempSync(join(tmpdir(), 'bestand-rot-g-')), 'g.json')
 writeFileSync(leereGesundheit, '{}')
-const fahre = (laeufe) => spawnSync(process.execPath, ['--import', stub(laeufe), aufraeumen, '--trocken', '--gesundheit', leereGesundheit, '--waechter-alarme', WAECHTER_LEER, '--schreiblast-speicher', `${leereGesundheit}.schreiblast`], { encoding: 'utf8', env: { ...process.env, LAUF_TOKEN: '', BEKANNTE_WARNUNGEN_DATEI: LEERE_BEKANNTE_WARNUNGEN } })
+// Eigene Wurzel mit frischem Lesestand: „kein ALARM“ hinge sonst am echten Bestand des Tages (tools/wache-lesestand.mjs).
+const eigeneWurzel = mkdtempSync(join(tmpdir(), 'bestand-rot-w-'))
+mkdirSync(join(eigeneWurzel, 'data'))
+writeFileSync(join(eigeneWurzel, 'data', 'sammelartikel-stand.json'), JSON.stringify({ letzterAusgang: 'ok', letzterLauf: '2999-12-31T01:00:00Z' }))
+const fahre = (laeufe) => spawnSync(process.execPath, ['--import', stub(laeufe), aufraeumen, '--trocken', '--wurzel', eigeneWurzel, '--gesundheit', leereGesundheit, '--waechter-alarme', WAECHTER_LEER, '--schreiblast-speicher', `${leereGesundheit}.schreiblast`], { encoding: 'utf8', env: { ...process.env, LAUF_TOKEN: '', BEKANNTE_WARNUNGEN_DATEI: LEERE_BEKANNTE_WARNUNGEN } })
 const a1 = fahre(ALT)
 assert.equal(a1.status, 0, a1.stderr)
 assert.match(a1.stdout, /^ALARM Bestandsbau seit [\d.]+ h rot \(letzter grüner Lauf 2026-10-18T01:00:00Z, 1 rote/m)
@@ -203,6 +207,6 @@ try {
   const d2 = spawnSync(process.execPath, ['--import', stub(FRISCH), '--input-type=module', '-e', code], { encoding: 'utf8', cwd: wegwerf, env: { ...process.env, WACHE_WIEDERHOLUNG_PAUSE_MS: '0' } })
   assert.match(d2.stdout, /^Bestandsbau: kein Alarm/m, d2.stderr)
 } finally {
-  rmSync(wegwerf, { recursive: true, force: true })
+  for (const ordner of [wegwerf, eigeneWurzel]) rmSync(ordner, { recursive: true, force: true })
 }
 console.log('bestand-rot-alarm: ok (Grenze 6 h, 4 Gegenfälle, Deploy, Fehlerschritte, Lesefehler, aufraeumen + Dossier als Prozess)')

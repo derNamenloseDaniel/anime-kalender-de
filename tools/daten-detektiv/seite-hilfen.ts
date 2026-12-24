@@ -4,8 +4,9 @@ import { resolve } from 'node:path'
 import { ladeHandbelege, type DubCheck } from '../../pipeline/lib/dub-confirmed.ts'
 import { ladeKatalogBelegEintraege, type KatalogBelegEintrag } from '../../pipeline/lib/katalog-belege.ts'
 import { berlinToUtc, toIsoDate, todayIso, utcZeitInBerlin } from '../../shared/time.ts'
-import type { DiscAusgabe } from '../../shared/types.ts'
+import type { DiscAusgabe, Geschichten } from '../../shared/types.ts'
 import { ladeBestand, WURZEL, type Bestand } from './laden.ts'
+import type { AussageKurz } from './regeln-seite-rueckkehr.ts'
 
 /** Die Folgenliste eines Titels (`public/data/folgen/<id>.json`), soweit die Staffel-Reiter sie lesen. */
 export interface FolgenListeKurz { f: [nr: number, titel: string, minuten?: number][]; de: [number, number][]; s?: [number, number, number?][]; sn?: Record<string, string>; c?: unknown }
@@ -22,13 +23,20 @@ export interface SeitenBestand extends Bestand {
   folgenListe?: (titelId: number) => FolgenListeKurz | undefined
   /** Disc-Ausgaben je Titel (`public/data/disc/*.json`), wie der Disc-Reiter sie lädt. */
   discAusgaben?: Record<number, DiscAusgabe[]>
+  /** Belegte Geschichte je Titel (`public/data/geschichte.json`), wie das Panel sie lädt. */
+  geschichten?: Geschichten
   /** Weitere Namen je Titel, die die Suche kennt (`public/data/synonyme.json`). */
   synonyme?: Record<number, string[]>
   /** Der Sammelfeed des Kalender-Abos (`public/data/feeds/all.ics`). */
   aboFeed?: string
+  /** Der Aussagen-Speicher (`data/proposals/aussagen.json`): Zitat je Meldung. */
+  aussagen?: AussageKurz[]
 }
 
 const DATEN = resolve(WURZEL, 'public/data')
+
+/** Eine Datei der Projektwurzel; `undefined`, wenn sie fehlt. */
+const liesWurzel = (pfad: string): string | undefined => (existsSync(resolve(WURZEL, pfad)) ? readFileSync(resolve(WURZEL, pfad), 'utf8') : undefined)
 
 const liesText = (pfad: string): string | undefined => (existsSync(resolve(DATEN, pfad)) ? readFileSync(resolve(DATEN, pfad), 'utf8') : undefined)
 
@@ -51,8 +59,10 @@ export function ladeSeitenBestand(heute = todayIso()): SeitenBestand {
     handbelege: ladeHandbelege(),
     folgenListe: (id) => liesJson<FolgenListeKurz>(`folgen/${id}.json`),
     discAusgaben: ladeDiscAusgaben(),
+    geschichten: liesJson('geschichte.json'),
     synonyme: liesJson('synonyme.json'),
     aboFeed: liesText('feeds/all.ics'),
+    aussagen: (JSON.parse(liesWurzel('data/proposals/aussagen.json') ?? '{}') as { aussagen?: AussageKurz[] }).aussagen,
   }
 }
 

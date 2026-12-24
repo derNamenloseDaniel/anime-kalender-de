@@ -27,7 +27,7 @@ const TESTDATEI = /[.-]test\.\w+$/
 const ENDUNGEN = ['', '.ts', '.tsx', '.mts', '.mjs', '.js', '.cjs', '/index.ts', '/index.tsx']
 
 /** Ohne Kommentarzeilen. Zeilenweise, damit `'web/**' + '/*.ts'` in einem String nichts verschluckt; ein übersehener Kommentar gibt höchstens eine Kante zu viel. */
-const ohneKommentarzeilen = (text) => text.replace(/^[ \t]*(?:\/\/|\/?\*|#(?!!)).*$/gm, '').replace(/[ \t]\/\/ .*$/gm, '')
+export const ohneKommentarzeilen = (text) => text.replace(/^[ \t]*(?:\/\/|\/?\*|#(?!!)).*$/gm, '').replace(/[ \t]\/\/ .*$/gm, '')
 
 /** Erste vorhandene Datei zu einem Importziel (Endung darf fehlen, `.js` darf `.ts` meinen) oder null. */
 function aufloesen(ziel, gibtEs) {

@@ -79,7 +79,7 @@ function baue(handbeleg: string) {
   assert.equal(lauf.status, 0, `Bau bricht ab:\n${lauf.stderr.slice(-1500)}\n${lauf.stdout.slice(-800)}`)
   const lies = <T>(name: string): T => JSON.parse(readFileSync(join(wurzel, 'public', 'data', name), 'utf8')) as T
   return {
-    releases: lies<{ slug: string; gemeldet?: string }[]>('releases.json'),
+    releases: lies<{ slug: string; gemeldet?: string; platformUrl?: string }[]>('releases.json'),
     events: lies<{ releaseSlug: string; gemeldet?: string }[]>('events.json'),
     meta: lies<{ anbieterStand?: unknown }>('meta.json'),
   }
@@ -116,6 +116,29 @@ try {
   const text = readFileSync(join(wurzel, 'extension', 'offene-amazon.js'), 'utf8')
   const prime = JSON.parse(text.replace('globalThis.AK_OFFENE_AMAZON = ', '')).B0PROBE0001
   assert.match(prime?.erneut ?? '', /nur laut Anime2You: Titel mit deutschem Ton da\? Bitte melden/)
+
+  /*
+   * Der Stand wird erst berechnet, wenn Adressen und Belege stehen (24.12.2026): Dieser Prime-Termin nennt keine Seite, er bekommt
+   * sie beim Schreiben vom Weg. Genau diese Seite ist nach dem Start gemessen, also ist er bestätigt; vorher stand er als „gemeldet“ da.
+   */
+  writeFileSync(join(wurzel, 'data', 'curated', 'probe.yaml'), eintrag('probe-ohne-seite', 'primevideo', 'https://www.anime2you.de/news/2/probe/'))
+  const seite = 'https://www.amazon.de/gp/video/detail/B0PROBE0001'
+  const spaet = baue(`- anilistId: 900001\n  platform: primevideo\n  url: ${seite}\n  dub: true\n  checkedAt: '2026-11-01'\n`)
+  assert.deepEqual(spaet.releases.filter((r) => r.slug === 'probe-ohne-seite').map((r) => r.platformUrl), [seite])
+  assert.deepEqual(marke(spaet.releases, 'probe-ohne-seite'), [null])
+  assert.deepEqual(marke(spaet.events, 'probe-ohne-seite'), [null])
+  assert.deepEqual(spaet.meta.anbieterStand, { Anime2You: { gemeldet: 0, bestaetigt: 1, widerlegt: 0 } })
+  /* Der Beleg am Weg (`dubBeleg`) zählt ebenso; die Kulisse kennt keinen Katalog, darum hier nur die Reihenfolge im Bau. */
+  const schreiben = readFileSync(join(import.meta.dirname, 'bau', '13-schreiben.ts'), 'utf8')
+  const stelle = (aufruf: string): number => schreiben.indexOf(`  ${aufruf}(`)
+  const stand = stelle('setzeAnbieterStand')
+  assert.ok(stelle('kennzeichneBelegeAusDateien') > 0 && stand > stelle('kennzeichneBelegeAusDateien'), 'Stand nach den Belegen')
+  assert.ok(stelle('streicheGesperrteBelegeImBau') > 0 && stand > stelle('streicheGesperrteBelegeImBau'), 'Stand nach den gestrichenen Belegen')
+  assert.ok(stand < schreiben.indexOf('= baueAuslieferung('), 'Stand vor der Auslieferung')
+  /* Kanalwege widerlegter Termine entfallen vorher, solange ein Sammeltitel noch ungeteilt ist. */
+  const bau = readFileSync(join(import.meta.dirname, 'build.ts'), 'utf8')
+  const kanalwege = bau.indexOf('\n  entferneKanalWege(titles, rest.ohneAngebot, releases)')
+  assert.ok(kanalwege > 0 && kanalwege < bau.indexOf('= teileStaffelTitel('), 'Kanalwege widerlegter Termine vor der Teilung entfernt')
 } finally {
   rmSync(wurzel, { recursive: true, force: true })
 }

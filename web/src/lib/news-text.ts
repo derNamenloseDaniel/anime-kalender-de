@@ -30,14 +30,14 @@ export function uhrzeitKurz(zeit: string): string {
   return zeit.endsWith(':00') ? `${Number(zeit.slice(0, 2))} Uhr` : `${zeit} Uhr`
 }
 
-export function anbieterDerMeldung(m: NewsMeldung): string {
+export function anbieterDerMeldung(m: Pick<NewsMeldung, 'platform' | 'anbieter' | 'kanal'>): string {
   const name = m.platform ? (PLATFORMS[m.platform as PlatformId]?.name ?? m.platform) : (m.anbieter ?? '')
   return m.kanal ? `${name} (${m.kanal})` : name
 }
 
 /** Die Beschriftung der Art-Pille: „Angekündigt · neuer Anbieter", wo der Titel schon bei einem anderen Anbieter auf Deutsch läuft. */
 export const artLabel = (m: NewsMeldung): string =>
-  t(m.omu === 'synchro-erwartet' ? 'news.art.synchroErwartet' : m.art === 'angekuendigt' && m.weiterer ? 'news.art.angekuendigtNeuerAnbieter' : (`news.art.${m.art}` as never))
+  t(m.omu === 'synchro-erwartet' ? 'news.art.synchroErwartet' : m.frueher ? 'news.art.wieder' : m.art === 'angekuendigt' && m.weiterer ? 'news.art.angekuendigtNeuerAnbieter' : (`news.art.${m.art}` as never))
 
 /**
  * **Beide Daten offen nennen** (Daniel, 05.10.2026): Der Eintrag trägt den Tag, an dem wir die Meldung veröffentlichen; war die Quelle älter, steht ihr Tag dabei —
@@ -57,6 +57,7 @@ export function newsSatz(m: NewsMeldung, am?: string): string {
     case 'neu':
       if (m.jahre && anbieter) return t(m.discSeitText ? 'news.neuNachJahrenStream' : 'news.neuNachJahren', { jahre: m.jahre, anbieter, disc: m.discSeitText ?? '' })
       if (m.weiterer) return t('news.auchBei', { anbieter })
+      if (m.frueher) return t(m.frueher === 'gleich' ? 'news.wiederBei' : 'news.jetztBei', { anbieter })
       return anbieter ? t('news.neu', { anbieter }) : t('news.neuOhne')
     case 'folgen':
       return m.von === m.bis || m.bis === undefined

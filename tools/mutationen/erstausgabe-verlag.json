@@ -8,13 +8,13 @@
     "aenderungen": []
   },
   {
-    "name": "pipeline/bau/10-komplettabwurf.ts:50 Parameter-Vorgabe → 0 quelle",
+    "name": "pipeline/bau/10-komplettabwurf.ts:53 Parameter-Vorgabe → 0 quelle",
     "aenderungen": [
       {
         "datei": "pipeline/bau/10-komplettabwurf.ts",
-        "suche": "quelle: {\n    rolle?: typeof rolleTermineAus\n    handNein?: () => ReadonlySet<string>\n    pruefungen?: () => SynchroPruefungen\n    tmdb?: Parameters<typeof schreibeNachOriginal>[1]\n  } = {}",
-        "ersetze": "quelle: {\n    rolle?: typeof rolleTermineAus\n    handNein?: () => ReadonlySet<string>\n    pruefungen?: () => SynchroPruefungen\n    tmdb?: Parameters<typeof schreibeNachOriginal>[1]\n  } = 0",
-        "zeile": 50
+        "suche": "quelle: {\n    rolle?: typeof rolleTermineAus\n    handNein?: () => ReadonlySet<string>\n    pruefungen?: () => SynchroPruefungen\n    tmdb?: Parameters<typeof schreibeNachOriginal>[1]\n    geschichten?: () => Geschichten\n  } = {}",
+        "ersetze": "quelle: {\n    rolle?: typeof rolleTermineAus\n    handNein?: () => ReadonlySet<string>\n    pruefungen?: () => SynchroPruefungen\n    tmdb?: Parameters<typeof schreibeNachOriginal>[1]\n    geschichten?: () => Geschichten\n  } = 0",
+        "zeile": 53
       }
     ],
     "tests": [
@@ -23,13 +23,13 @@
     "gleichwertig": "quelle wird nur mit quelle.<feld> ?? Standard gelesen; (0).feld ist wie ({}).feld undefined"
   },
   {
-    "name": "pipeline/bau/10-komplettabwurf.ts:60 Parameter am Aufrufort entfernt neinHandbelege (1. von 1)",
+    "name": "pipeline/bau/10-komplettabwurf.ts:65 Parameter am Aufrufort entfernt neinHandbelege (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/10-komplettabwurf.ts",
         "suche": "neinHandbelege(loadDubChecks())",
         "ersetze": "neinHandbelege()",
-        "zeile": 60
+        "zeile": 65
       }
     ],
     "tests": [
@@ -37,13 +37,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/10-komplettabwurf.ts:61 Parameter am Aufrufort entfernt synchroPruefungen (1. von 1)",
+    "name": "pipeline/bau/10-komplettabwurf.ts:66 Parameter am Aufrufort entfernt synchroPruefungen (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/10-komplettabwurf.ts",
         "suche": "synchroPruefungen(roheHandbelege())",
         "ersetze": "synchroPruefungen()",
-        "zeile": 61
+        "zeile": 66
       }
     ],
     "tests": [
@@ -51,13 +51,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/10-komplettabwurf.ts:62 Aufruf entfernt",
+    "name": "pipeline/bau/10-komplettabwurf.ts:67 Aufruf entfernt",
     "aenderungen": [
       {
         "datei": "pipeline/bau/10-komplettabwurf.ts",
         "suche": "markiereErstausgabe({ alle: args.releases, pruefen: args.releases, titles: args.titles, handNein, pruefungen })",
         "ersetze": "void 0",
-        "zeile": 62
+        "zeile": 67
       }
     ],
     "tests": [
@@ -65,13 +65,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/10-komplettabwurf.ts:62 Parameter am Aufrufort entfernt markiereErstausgabe (1. von 1)",
+    "name": "pipeline/bau/10-komplettabwurf.ts:67 Parameter am Aufrufort entfernt markiereErstausgabe (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/10-komplettabwurf.ts",
         "suche": "markiereErstausgabe({ alle: args.releases, pruefen: args.releases, titles: args.titles, handNein, pruefungen })",
         "ersetze": "markiereErstausgabe()",
-        "zeile": 62
+        "zeile": 67
       }
     ],
     "tests": [
@@ -79,13 +79,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/10-komplettabwurf.ts:62 Objekt-Eigenschaft entfernt alle",
+    "name": "pipeline/bau/10-komplettabwurf.ts:67 Objekt-Eigenschaft entfernt alle",
     "aenderungen": [
       {
         "datei": "pipeline/bau/10-komplettabwurf.ts",
         "suche": "alle: args.releases",
         "ersetze": "...{}",
-        "zeile": 62
+        "zeile": 67
       }
     ],
     "tests": [
@@ -93,13 +93,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/10-komplettabwurf.ts:62 Objekt-Eigenschaft entfernt pruefen",
+    "name": "pipeline/bau/10-komplettabwurf.ts:67 Objekt-Eigenschaft entfernt pruefen",
     "aenderungen": [
       {
         "datei": "pipeline/bau/10-komplettabwurf.ts",
         "suche": "pruefen: args.releases",
         "ersetze": "...{}",
-        "zeile": 62
+        "zeile": 67
       }
     ],
     "tests": [
@@ -107,13 +107,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/10-komplettabwurf.ts:62 Objekt-Eigenschaft entfernt titles",
+    "name": "pipeline/bau/10-komplettabwurf.ts:67 Objekt-Eigenschaft entfernt titles",
     "aenderungen": [
       {
         "datei": "pipeline/bau/10-komplettabwurf.ts",
         "suche": "titles: args.titles",
         "ersetze": "...{}",
-        "zeile": 62
+        "zeile": 67
       }
     ],
     "tests": [
@@ -121,13 +121,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/10-komplettabwurf.ts:62 Objekt-Eigenschaft entfernt handNein",
+    "name": "pipeline/bau/10-komplettabwurf.ts:67 Objekt-Eigenschaft entfernt handNein",
     "aenderungen": [
       {
         "datei": "pipeline/bau/10-komplettabwurf.ts",
         "suche": "handNein",
         "ersetze": "...{}",
-        "zeile": 62
+        "zeile": 67
       }
     ],
     "tests": [
@@ -135,13 +135,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/10-komplettabwurf.ts:62 Objekt-Eigenschaft entfernt pruefungen",
+    "name": "pipeline/bau/10-komplettabwurf.ts:67 Objekt-Eigenschaft entfernt pruefungen",
     "aenderungen": [
       {
         "datei": "pipeline/bau/10-komplettabwurf.ts",
         "suche": "pruefungen",
         "ersetze": "...{}",
-        "zeile": 62
+        "zeile": 67
       }
     ],
     "tests": [
@@ -149,13 +149,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-7-angebot-termine.ts:27 Aufruf entfernt",
+    "name": "pipeline/bau/13-7-angebot-termine.ts:32 Aufruf entfernt",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-7-angebot-termine.ts",
         "suche": "markiereErstausgabe({ alle, pruefen: neue, titles, handNein, pruefungen })",
         "ersetze": "void 0",
-        "zeile": 27
+        "zeile": 32
       }
     ],
     "tests": [
@@ -163,13 +163,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-7-angebot-termine.ts:27 Parameter am Aufrufort entfernt markiereErstausgabe (1. von 1)",
+    "name": "pipeline/bau/13-7-angebot-termine.ts:32 Parameter am Aufrufort entfernt markiereErstausgabe (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-7-angebot-termine.ts",
         "suche": "markiereErstausgabe({ alle, pruefen: neue, titles, handNein, pruefungen })",
         "ersetze": "markiereErstausgabe()",
-        "zeile": 27
+        "zeile": 32
       }
     ],
     "tests": [
@@ -177,13 +177,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-7-angebot-termine.ts:27 Objekt-Eigenschaft entfernt alle",
+    "name": "pipeline/bau/13-7-angebot-termine.ts:32 Objekt-Eigenschaft entfernt alle",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-7-angebot-termine.ts",
         "suche": "alle",
         "ersetze": "...{}",
-        "zeile": 27
+        "zeile": 32
       }
     ],
     "tests": [
@@ -191,13 +191,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-7-angebot-termine.ts:27 Objekt-Eigenschaft entfernt pruefen",
+    "name": "pipeline/bau/13-7-angebot-termine.ts:32 Objekt-Eigenschaft entfernt pruefen",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-7-angebot-termine.ts",
         "suche": "pruefen: neue",
         "ersetze": "...{}",
-        "zeile": 27
+        "zeile": 32
       }
     ],
     "tests": [
@@ -205,13 +205,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-7-angebot-termine.ts:27 Objekt-Eigenschaft entfernt titles",
+    "name": "pipeline/bau/13-7-angebot-termine.ts:32 Objekt-Eigenschaft entfernt titles",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-7-angebot-termine.ts",
         "suche": "titles",
         "ersetze": "...{}",
-        "zeile": 27
+        "zeile": 32
       }
     ],
     "tests": [
@@ -233,13 +233,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-7-angebot-termine.ts:27 Objekt-Eigenschaft entfernt pruefungen",
+    "name": "pipeline/bau/13-7-angebot-termine.ts:32 Objekt-Eigenschaft entfernt pruefungen",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-7-angebot-termine.ts",
         "suche": "pruefungen",
         "ersetze": "...{}",
-        "zeile": 27
+        "zeile": 32
       }
     ],
     "tests": [
@@ -247,13 +247,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-7-angebot-termine.ts:58 Parameter-Vorgabe → 0 quelle",
+    "name": "pipeline/bau/13-7-angebot-termine.ts:63 Parameter-Vorgabe → 0 quelle",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-7-angebot-termine.ts",
         "suche": "quelle: {\n  handNein?: () => ReadonlySet<string>\n  pruefungen?: () => SynchroPruefungen\n  kern?: { lies: () => Title[]; schreibe: (kern: Title[]) => void }\n} = {}",
         "ersetze": "quelle: {\n  handNein?: () => ReadonlySet<string>\n  pruefungen?: () => SynchroPruefungen\n  kern?: { lies: () => Title[]; schreibe: (kern: Title[]) => void }\n} = 0",
-        "zeile": 58
+        "zeile": 63
       }
     ],
     "tests": [
@@ -262,13 +262,13 @@
     "gleichwertig": "quelle wird nur mit quelle.<feld> ?? Standard gelesen; (0).feld ist wie ({}).feld undefined"
   },
   {
-    "name": "pipeline/bau/13-7-angebot-termine.ts:65 Parameter am Aufrufort entfernt synchroPruefungen (1. von 1)",
+    "name": "pipeline/bau/13-7-angebot-termine.ts:70 Parameter am Aufrufort entfernt synchroPruefungen (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-7-angebot-termine.ts",
         "suche": "synchroPruefungen(roheHandbelege())",
         "ersetze": "synchroPruefungen()",
-        "zeile": 65
+        "zeile": 70
       }
     ],
     "tests": [
@@ -276,13 +276,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-7-angebot-termine.ts:66 Parameter am Aufrufort entfernt terminiereNeueReleases (1. von 1)",
+    "name": "pipeline/bau/13-7-angebot-termine.ts:71 Parameter am Aufrufort entfernt terminiereNeueReleases (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-7-angebot-termine.ts",
         "suche": "terminiereNeueReleases({ events, neue: releases.slice(ab), alle: releases, titles, handNein, pruefungen })",
         "ersetze": "terminiereNeueReleases()",
-        "zeile": 66
+        "zeile": 71
       }
     ],
     "tests": [
@@ -290,13 +290,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-7-angebot-termine.ts:66 Objekt-Eigenschaft entfernt events",
+    "name": "pipeline/bau/13-7-angebot-termine.ts:71 Objekt-Eigenschaft entfernt events",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-7-angebot-termine.ts",
         "suche": "events",
         "ersetze": "...{}",
-        "zeile": 66
+        "zeile": 71
       }
     ],
     "tests": [
@@ -304,13 +304,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-7-angebot-termine.ts:66 Objekt-Eigenschaft entfernt neue",
+    "name": "pipeline/bau/13-7-angebot-termine.ts:71 Objekt-Eigenschaft entfernt neue",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-7-angebot-termine.ts",
         "suche": "neue: releases.slice(ab)",
         "ersetze": "...{}",
-        "zeile": 66
+        "zeile": 71
       }
     ],
     "tests": [
@@ -318,13 +318,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-7-angebot-termine.ts:66 Parameter am Aufrufort entfernt releases.slice (1. von 1)",
+    "name": "pipeline/bau/13-7-angebot-termine.ts:71 Parameter am Aufrufort entfernt releases.slice (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-7-angebot-termine.ts",
         "suche": "releases.slice(ab)",
         "ersetze": "releases.slice()",
-        "zeile": 66
+        "zeile": 71
       }
     ],
     "tests": [
@@ -332,13 +332,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-7-angebot-termine.ts:66 Objekt-Eigenschaft entfernt alle",
+    "name": "pipeline/bau/13-7-angebot-termine.ts:71 Objekt-Eigenschaft entfernt alle",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-7-angebot-termine.ts",
         "suche": "alle: releases",
         "ersetze": "...{}",
-        "zeile": 66
+        "zeile": 71
       }
     ],
     "tests": [
@@ -346,13 +346,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-7-angebot-termine.ts:66 Objekt-Eigenschaft entfernt titles",
+    "name": "pipeline/bau/13-7-angebot-termine.ts:71 Objekt-Eigenschaft entfernt titles",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-7-angebot-termine.ts",
         "suche": "titles",
         "ersetze": "...{}",
-        "zeile": 66
+        "zeile": 71
       }
     ],
     "tests": [
@@ -360,13 +360,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-7-angebot-termine.ts:66 Objekt-Eigenschaft entfernt handNein",
+    "name": "pipeline/bau/13-7-angebot-termine.ts:71 Objekt-Eigenschaft entfernt handNein",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-7-angebot-termine.ts",
         "suche": "handNein",
         "ersetze": "...{}",
-        "zeile": 66
+        "zeile": 71
       }
     ],
     "tests": [
@@ -374,13 +374,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-7-angebot-termine.ts:66 Objekt-Eigenschaft entfernt pruefungen",
+    "name": "pipeline/bau/13-7-angebot-termine.ts:71 Objekt-Eigenschaft entfernt pruefungen",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-7-angebot-termine.ts",
         "suche": "pruefungen",
         "ersetze": "...{}",
-        "zeile": 66
+        "zeile": 71
       }
     ],
     "tests": [

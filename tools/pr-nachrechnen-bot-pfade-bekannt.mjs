@@ -15,6 +15,7 @@ const WEGWERF_WURZEL = {
   'tools/quellen-aufsetzen.test.mjs': ['data/source-health.json'],
   'tools/quellen-gesundheit.test.ts': ['data/source-health.json'],
   'tools/quellen-pr.test.mjs': ['data/source-health.json'],
+  'tools/sammler-einzeln.test.mjs': ['data/source-health.json'],
   'tools/wache-urteil.test.mjs': ['data/source-health.json', 'daniel-zum-abarbeiten/archiv/wache-auswertung'],
   'tools/wache-auswertung-dateien.test.mjs': ['daniel-zum-abarbeiten/archiv/wache-auswertung'],
   'tools/cr-suchwerkzeuge.test.mjs': ['data/anbieter-vorschlaege.json'],

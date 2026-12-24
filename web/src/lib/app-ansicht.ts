@@ -152,13 +152,17 @@ export function useTitelAnsicht(e: TitelAnsichtEingabe): DatenbankEingabe {
   const letzteQuelle = useRef<Title[] | undefined>(undefined)
   const quelle = stabileQuelle(letzteQuelle.current, neueQuelle, filters.search.trim() !== '')
   letzteQuelle.current = quelle
-  const { wert: titles, laeuft: titelRechnet } = useZeitscheibe(
+  const { wert: titles, laeuft: titelRechnet, veraltet } = useZeitscheibe(
     () => (data ? titelFuerAnsichtGen(quelle, data, filters, today, favorites, grouped, sprecher.auswahl) : leeresErgebnis(LEERE_ANSICHT)),
     [data, quelle, filters, today, favorites, grouped, sprecher.auswahl],
     LEERE_ANSICHT,
   )
+  /* Die Liste steht erst mit dem ersten Ergebnis aus den geladenen Titeln: Davor ist `titles` noch aus dem Kern gerechnet, und dessen Karten sprängen beim Tausch
+     (Titelseite, CLS 0,29). Danach bleibt sie bei jeder neuen Rechnung stehen; fehlen die Titel wieder (Filter über der Kopfdatei), gilt es neu. */
+  const listeSteht = useRef(false)
+  listeSteht.current = !!(allTitles ?? startTitel) && (listeSteht.current || !veraltet)
   return {
-    geladen: !!(allTitles ?? startTitel),
+    geladen: listeSteht.current,
     titles,
     quelle,
     grouped,

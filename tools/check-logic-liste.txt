@@ -1208,6 +1208,7 @@ pipeline/check-datenbank-kacheln.ts
 pipeline/check-datenbank-kopf.ts
 pipeline/check-saison-kopf.ts
 pipeline/check-datenbank-start.ts
+pipeline/check-datenbank-erste-liste.ts
 pipeline/check-release-folgen-regel.ts
 pipeline/check-tv-doppelfolge.ts
 pipeline/check-news-verweise-regel.ts

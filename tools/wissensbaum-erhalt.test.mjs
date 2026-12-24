@@ -3,7 +3,7 @@
 // Wegwerf-Kopie mit den Mutanten des Prüfers aus Runde 1 (PR 5721). Größen prüft `tools/wissensbaum-pruefen.mjs`.
 // Das Soll der echten Paare sind Mengen aus den Vorher-Zeilen, keine gepflegten Zahlen (Issue 5773).
 import assert from 'node:assert/strict'
-import { cpSync, mkdtempSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, mkdtempSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { basename, join } from 'node:path'
 import { spawnSync } from 'node:child_process'
@@ -353,23 +353,67 @@ function prueferPaar() {
 
 const WURZEL = ['--vorher', 'tools/wissensbaum/wurzel-vorher.txt', '--kern', 'kern.md', '--baum', '.claude/baum', '--ausnahmen', 'tools/wissensbaum/wurzel-ausnahmen.json']
 
+/**
+ * Wurzel-Paar aus `quelle` in `w` aufbauen. Der ganze Baum kommt mit, ohne die Blätter der anderen Kerne: was neu
+ * dazukommt, auch in einem neuen Ordner, braucht eine Wurzelzeile.
+ */
+function baueWurzel(quelle, w) {
+  cpSync(join(quelle, 'tools/wissensbaum'), join(w, 'tools/wissensbaum'), { recursive: true })
+  cpSync(join(quelle, '.claude/baum'), join(w, '.claude/baum'), { recursive: true })
+  const bauer = readdirSync(join(w, '.claude/baum/bauen')).filter((n) => n !== 'regeln')
+  for (const d of ['pruefen', 'analyst', ...bauer.map((n) => `bauen/${n}`)]) rmSync(join(w, '.claude/baum', d), { recursive: true, force: true })
+  const kern = ['CLAUDE.md', '.claude/rules/00-wurzel.md'].map((p) => readFileSync(join(quelle, p), 'utf8')).join('')
+  writeFileSync(join(w, 'kern.md'), kern)
+}
+
+function wurzelLauf(aendern = () => {}, danach = () => {}, quelle = REPO) {
+  const w = mkdtempSync(join(tmpdir(), 'wb-wurzel-'))
+  try {
+    baueWurzel(quelle, w)
+    aendern(w)
+    const r = lauf(w, ...WURZEL)
+    danach(w, r)
+    return r
+  } finally {
+    rmSync(w, { recursive: true, force: true })
+  }
+}
+
+/** Funde ohne die Schlusszeile: die Paarfälle prüfen die ganze Liste, nicht nur eine Zeile darin. */
+function funde(r, name) {
+  assert.equal(r.status, 1, `${name}: ${r.stdout}${r.stderr}`)
+  return r.stdout.trimEnd().split('\n').slice(0, -1).sort()
+}
+
+/** Paar Wurzelzeile/Blatt (Issue 5773, A6): je Richtung und Umbenennung zwei Glieder; kein Satz geht dabei verloren. */
+function wurzelZeilenFaelle() {
+  const B = '.claude/baum'
+  const neu = [`${B}/dirigent/neuling.md`, `${B}/neuordner/neuling.md`]
+  const quelle = mkdtempSync(join(tmpdir(), 'wb-quelle-'))
+  try {
+    for (const p of ['tools/wissensbaum', B, 'CLAUDE.md', '.claude/rules/00-wurzel.md']) cpSync(join(REPO, p), join(quelle, p), { recursive: true })
+    mkdirSync(join(quelle, B, 'neuordner'))
+    for (const p of neu) writeFileSync(join(quelle, p), '# Neuling\n')
+    const ohneZeile = wurzelLauf(undefined, undefined, quelle)
+    assert.deepEqual(funde(ohneZeile, 'Blatt ohne Wurzelzeile'), neu.map((p) => `Blatt ohne Verweis: ${p}`))
+  } finally {
+    rmSync(quelle, { recursive: true, force: true })
+  }
+  const ohneBlatt = wurzelLauf((w) => ersetze(w, 'kern.md', '\nBlatt: N grundsaetze (', '\nBlätter: N geist (nie), K spuk (nie).\nBlatt: N grundsaetze ('))
+  assert.deepEqual(funde(ohneBlatt, 'Wurzelzeile ohne Blatt'), [`Verweis ohne Blatt: ${B}/daten/geist.md`, `Verweis ohne Blatt: ${B}/kommunikation/spuk.md`])
+  const paare = [['dirigent/fragen', 'dirigent/rueckfragen'], ['lernen/belegen', 'lernen/nachweisen']]
+  const umbenannt = wurzelLauf((w) => {
+    for (const [alt, nach] of paare) renameSync(join(w, B, `${alt}.md`), join(w, B, `${nach}.md`))
+  })
+  assert.deepEqual(
+    funde(umbenannt, 'umbenanntes Blatt'),
+    paare.flatMap(([alt, nach]) => [`Blatt ohne Verweis: ${B}/${nach}.md`, `Verweis ohne Blatt: ${B}/${alt}.md`]).sort(),
+  )
+}
+
 /** Wurzel-Paar (S4): alte Regeldateien plus CLAUDE.md gegen CLAUDE.md + Wurzel und die S4-Blätter. */
 function wurzelPaar() {
-  const fahre = (aendern = () => {}, danach = () => {}) => {
-    const w = mkdtempSync(join(tmpdir(), 'wb-wurzel-'))
-    try {
-      cpSync(join(REPO, 'tools/wissensbaum'), join(w, 'tools/wissensbaum'), { recursive: true })
-      for (const d of WURZEL_ORDNER) cpSync(join(REPO, '.claude/baum', d), join(w, '.claude/baum', d), { recursive: true })
-      const kern = ['CLAUDE.md', '.claude/rules/00-wurzel.md'].map((p) => readFileSync(join(REPO, p), 'utf8')).join('')
-      writeFileSync(join(w, 'kern.md'), kern)
-      aendern(w)
-      const r = lauf(w, ...WURZEL)
-      danach(w, r)
-      return r
-    } finally {
-      rmSync(w, { recursive: true, force: true })
-    }
-  }
+  const fahre = wurzelLauf
   fahre(undefined, (w, r) => pruefePaar(w, WURZEL, r))
   const fragen = fahre((w) => rmSync(join(w, '.claude/baum/dirigent/fragen.md')))
   assert.equal(fragen.status, 1, 'Blatt fragen gelöscht')
@@ -393,4 +437,5 @@ indexProzess()
 echtesPaar()
 prueferPaar()
 wurzelPaar()
-console.log('wissensbaum-erhalt ok: Bauer-Paar grün und 10 Mutanten rot (zwei davon am Index), Index-Fälle mit je zwei Gliedern, Prüfer-Paar grün und 3 Mutanten rot, Wurzel-Paar grün und 3 Mutanten rot')
+wurzelZeilenFaelle()
+console.log('wissensbaum-erhalt ok: Bauer-Paar grün und 10 Mutanten rot (zwei davon am Index), Index-Fälle mit je zwei Gliedern, Prüfer-Paar grün und 3 Mutanten rot, Wurzel-Paar grün und 6 Mutanten rot')

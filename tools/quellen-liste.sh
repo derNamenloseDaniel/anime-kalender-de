@@ -138,6 +138,8 @@ QUELLEN=(
   data/anbieter-luecken.json
   # Stempel der jüngsten Übernahme (18.10.2026), liest tools/briefkasten-wache.mjs.
   data/meldungen-uebernahme.json
+  # Gründe der offenen Meldungen (24.12.2026, Issue 8065), `pipeline/lib/meldungen-liegen.ts`.
+  data/meldungen-liegen.json
   # Beim Eingrenzen zurückgestellte Meldungen mit Grund (18.10.2026), liest tools/briefkasten-wache.mjs.
   data/meldungen-zurueckgestellt.json
   # Vorfälle der Erweiterung je Tag und Art (24.12.2026), liest tools/briefkasten-wache.mjs; ohne die Zeile zählte jeder Lauf von vorn.

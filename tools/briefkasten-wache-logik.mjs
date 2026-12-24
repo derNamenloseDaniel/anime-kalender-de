@@ -37,6 +37,19 @@ export function uebernahmeStau(zuletzt, fehlend, meldungen, jetzt, stunden) {
   return wartend.length ? { stunden: Math.floor((jetzt - Date.parse(zuletzt)) / 36e5), wartend: wartend.length } : null
 }
 
+export const OHNE_GRUND_TAGE = 7
+
+/**
+ * **Meldungen ohne Übernahme und ohne Grund** (24.12.2026, Issue 8065): Adressen, unter denen eine offene Meldung älter als
+ * `tage` Tage liegt, die `data/meldungen-liegen.json` (`liegen.liegt`: Grund → Meldungsnummern) nicht nennt. `meldungen` ist die
+ * Listenabfrage, also nur, was wirklich noch nicht übernommen ist; `bekannt` sind zurückgestellte Adressen mit eigenem Grund.
+ */
+export function ohneGrund(meldungen, liegen, bekannt, jetzt, tage = OHNE_GRUND_TAGE) {
+  const mitGrund = new Set(Object.values(liegen.liegt ?? {}).flat())
+  const grenze = new Date(jetzt - tage * 864e5).toISOString()
+  return [...new Set(meldungen.filter((m) => !mitGrund.has(m.id) && !bekannt.has(m.url) && m.gemeldet_am < grenze).map((m) => m.url))]
+}
+
 /** Arten, die nur mitzählen oder einen Kalenderhinweis tragen, sind kein Fehler der Erweiterung. */
 const KEIN_FEHLER = new Set(['wochenprogramm', 'durchgang-zaehlung'])
 export const HAEUFUNG_AB = 3

@@ -152,7 +152,7 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:31 Argumente getauscht document.elementFromPoint",
+  "name": "tools/buehne-messung.mjs:41 Argumente getauscht document.elementFromPoint",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
@@ -166,7 +166,7 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:31 Parameter am Aufrufort entfernt document.elementFromPoint (1. von 2)",
+  "name": "tools/buehne-messung.mjs:41 Parameter am Aufrufort entfernt document.elementFromPoint (1. von 2)",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
@@ -180,7 +180,7 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:31 Parameter am Aufrufort entfernt document.elementFromPoint (2. von 2)",
+  "name": "tools/buehne-messung.mjs:41 Parameter am Aufrufort entfernt document.elementFromPoint (2. von 2)",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
@@ -194,7 +194,7 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:31 Argument → Nachbar document.elementFromPoint (1. durch 2.)",
+  "name": "tools/buehne-messung.mjs:41 Argument → Nachbar document.elementFromPoint (1. durch 2.)",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
@@ -208,7 +208,7 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:31 Argument → Nachbar document.elementFromPoint (2. durch 1.)",
+  "name": "tools/buehne-messung.mjs:41 Argument → Nachbar document.elementFromPoint (2. durch 1.)",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
@@ -222,7 +222,7 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:31 ?: Zweige vertauscht",
+  "name": "tools/buehne-messung.mjs:41 ?: Zweige vertauscht",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
@@ -236,7 +236,7 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:31 === → !==",
+  "name": "tools/buehne-messung.mjs:41 === → !==",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
@@ -251,7 +251,7 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:31 Zahl 2 → 0",
+  "name": "tools/buehne-messung.mjs:41 Zahl 2 → 0",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
@@ -266,7 +266,7 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:31 ?: Zweige vertauscht",
+  "name": "tools/buehne-messung.mjs:41 ?: Zweige vertauscht",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
@@ -280,7 +280,7 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:31 === → !==",
+  "name": "tools/buehne-messung.mjs:41 === → !==",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
@@ -295,7 +295,7 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:31 Zahl 2 → 0",
+  "name": "tools/buehne-messung.mjs:41 Zahl 2 → 0",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
@@ -310,7 +310,7 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:34 Parameter am Aufrufort entfernt Math.floor (1. von 1)",
+  "name": "tools/buehne-messung.mjs:44 Parameter am Aufrufort entfernt Math.floor (1. von 1)",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
@@ -324,7 +324,7 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:34 ?: Zweige vertauscht",
+  "name": "tools/buehne-messung.mjs:44 ?: Zweige vertauscht",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
@@ -338,7 +338,7 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:34 === → !==",
+  "name": "tools/buehne-messung.mjs:44 === → !==",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
@@ -352,7 +352,7 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:34 Zahl 2 → 0",
+  "name": "tools/buehne-messung.mjs:44 Zahl 2 → 0",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
@@ -367,7 +367,7 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:34 Zahl 2 → 0",
+  "name": "tools/buehne-messung.mjs:44 Zahl 2 → 0",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
@@ -382,7 +382,7 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:38 Zahl 0 → 1",
+  "name": "tools/buehne-messung.mjs:48 Zahl 0 → 1",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
@@ -396,7 +396,7 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:39 Zahl 4 → 0",
+  "name": "tools/buehne-messung.mjs:49 Zahl 4 → 0",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
@@ -410,7 +410,7 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:39 Zahl 1 → 0",
+  "name": "tools/buehne-messung.mjs:49 Zahl 1 → 0",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
@@ -425,7 +425,7 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:39 && → ||",
+  "name": "tools/buehne-messung.mjs:49 && → ||",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
@@ -439,7 +439,7 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:39 < → <=",
+  "name": "tools/buehne-messung.mjs:49 < → <=",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
@@ -454,7 +454,7 @@
   "gleichwertig": "richtung ist nur -1 oder 1 (Tausch der Richtungen ändert nichts), ein Schritt mehr ändert das Urteil nicht"
  },
  {
-  "name": "tools/buehne-messung.mjs:39 < → >=",
+  "name": "tools/buehne-messung.mjs:49 < → >=",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
@@ -468,7 +468,7 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:39 Parameter am Aufrufort entfernt trifft (1. von 1)",
+  "name": "tools/buehne-messung.mjs:49 Parameter am Aufrufort entfernt trifft (1. von 1)",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
@@ -482,7 +482,7 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:39 ?: Zweige vertauscht",
+  "name": "tools/buehne-messung.mjs:49 ?: Zweige vertauscht",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
@@ -497,7 +497,7 @@
   "gleichwertig": "richtung ist nur -1 oder 1 (Tausch der Richtungen ändert nichts), ein Schritt mehr ändert das Urteil nicht"
  },
  {
-  "name": "tools/buehne-messung.mjs:39 < → <=",
+  "name": "tools/buehne-messung.mjs:49 < → <=",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
@@ -512,7 +512,7 @@
   "gleichwertig": "richtung ist nur -1 oder 1 (Tausch der Richtungen ändert nichts), ein Schritt mehr ändert das Urteil nicht"
  },
  {
-  "name": "tools/buehne-messung.mjs:39 < → >=",
+  "name": "tools/buehne-messung.mjs:49 < → >=",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
@@ -527,7 +527,7 @@
   "gleichwertig": "richtung ist nur -1 oder 1 (Tausch der Richtungen ändert nichts), ein Schritt mehr ändert das Urteil nicht"
  },
  {
-  "name": "tools/buehne-messung.mjs:39 Zahl 0 → 1",
+  "name": "tools/buehne-messung.mjs:49 Zahl 0 → 1",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
@@ -542,7 +542,7 @@
   "gleichwertig": "richtung ist nur -1 oder 1 (Tausch der Richtungen ändert nichts), ein Schritt mehr ändert das Urteil nicht"
  },
  {
-  "name": "tools/buehne-messung.mjs:39 Zahl 1 → 0",
+  "name": "tools/buehne-messung.mjs:49 Zahl 1 → 0",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
@@ -557,7 +557,7 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:40 Anweisung → if (false)",
+  "name": "tools/buehne-messung.mjs:50 Anweisung → if (false)",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
@@ -571,7 +571,7 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:46 Argumente getauscht weit",
+  "name": "tools/buehne-messung.mjs:56 Argumente getauscht weit",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
@@ -585,7 +585,7 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:46 Parameter am Aufrufort entfernt weit (1. von 2)",
+  "name": "tools/buehne-messung.mjs:56 Parameter am Aufrufort entfernt weit (1. von 2)",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
@@ -599,7 +599,7 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:46 Parameter am Aufrufort entfernt weit (2. von 2)",
+  "name": "tools/buehne-messung.mjs:56 Parameter am Aufrufort entfernt weit (2. von 2)",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
@@ -613,7 +613,7 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:46 Argument → Nachbar weit (1. durch 2.)",
+  "name": "tools/buehne-messung.mjs:56 Argument → Nachbar weit (1. durch 2.)",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
@@ -627,7 +627,7 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:46 Argument → Nachbar weit (2. durch 1.)",
+  "name": "tools/buehne-messung.mjs:56 Argument → Nachbar weit (2. durch 1.)",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
@@ -641,7 +641,7 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:46 Zahl 1 → 0",
+  "name": "tools/buehne-messung.mjs:56 Zahl 1 → 0",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
@@ -655,7 +655,7 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:47 Argumente getauscht weit",
+  "name": "tools/buehne-messung.mjs:57 Argumente getauscht weit",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
@@ -669,7 +669,7 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:47 Parameter am Aufrufort entfernt weit (1. von 2)",
+  "name": "tools/buehne-messung.mjs:57 Parameter am Aufrufort entfernt weit (1. von 2)",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
@@ -683,7 +683,7 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:47 Parameter am Aufrufort entfernt weit (2. von 2)",
+  "name": "tools/buehne-messung.mjs:57 Parameter am Aufrufort entfernt weit (2. von 2)",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
@@ -697,7 +697,7 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:47 Zahl 1 → 0",
+  "name": "tools/buehne-messung.mjs:57 Zahl 1 → 0",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
@@ -712,7 +712,7 @@
   "gleichwertig": "weit() liest von der Richtung nur das Vorzeichen; 0 und 1 laufen gleich"
  },
  {
-  "name": "tools/buehne-messung.mjs:48 Anweisung → if (false)",
+  "name": "tools/buehne-messung.mjs:58 Anweisung → if (false)",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
@@ -726,7 +726,7 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:48 ?: Zweige vertauscht",
+  "name": "tools/buehne-messung.mjs:58 ?: Zweige vertauscht",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
@@ -740,7 +740,7 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:48 >= → >",
+  "name": "tools/buehne-messung.mjs:58 >= → >",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
@@ -755,7 +755,7 @@
   "gleichwertig": "bei Gleichheit liefern beide Zweige die Grenze; Math.max ist symmetrisch"
  },
  {
-  "name": "tools/buehne-messung.mjs:48 >= → <",
+  "name": "tools/buehne-messung.mjs:58 >= → <",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
@@ -769,7 +769,7 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:48 Argumente getauscht Math.max",
+  "name": "tools/buehne-messung.mjs:58 Argumente getauscht Math.max",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
@@ -784,7 +784,7 @@
   "gleichwertig": "bei Gleichheit liefern beide Zweige die Grenze; Math.max ist symmetrisch"
  },
  {
-  "name": "tools/buehne-messung.mjs:48 Parameter am Aufrufort entfernt Math.max (1. von 2)",
+  "name": "tools/buehne-messung.mjs:58 Parameter am Aufrufort entfernt Math.max (1. von 2)",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
@@ -798,7 +798,7 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:48 Parameter am Aufrufort entfernt Math.max (2. von 2)",
+  "name": "tools/buehne-messung.mjs:58 Parameter am Aufrufort entfernt Math.max (2. von 2)",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
@@ -812,7 +812,7 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:48 Argument → Nachbar Math.max (1. durch 2.)",
+  "name": "tools/buehne-messung.mjs:58 Argument → Nachbar Math.max (1. durch 2.)",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
@@ -826,7 +826,7 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:48 Argument → Nachbar Math.max (2. durch 1.)",
+  "name": "tools/buehne-messung.mjs:58 Argument → Nachbar Math.max (2. durch 1.)",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",

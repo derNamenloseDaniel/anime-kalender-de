@@ -124,11 +124,11 @@ function tausch(l: Lage): string | undefined {
 }
 
 /**
- * Derselbe Weg trägt sein Ja an einem anderen Titel (dieselbe Regel wie `andererBesitzer`). An Serienseiten, die mehrere Titel teilen, war der
+ * Derselbe Weg trägt sein Ja an einem anderen Titel (dieselbe Regel wie `andererBesitzer`; der eigene Titel hat ihn hier verloren). An Serienseiten, die mehrere Titel teilen, war der
  * andere oft schon vorher Besitzer (Haikyu 111790 und 20464 am 21.12.2026): Das steht dabei, denn der Titel hat sein Deutsch dort verloren.
  */
 function verschoben(l: Lage): string | undefined {
-  const besitzer = l.jetztJa.get(kernVon(l.weg))?.find((t) => t.id !== l.titel.id)
+  const besitzer = l.jetztJa.get(kernVon(l.weg))?.[0]
   if (!besitzer) return undefined
   const schonVorher = l.vorherJa.get(kernVon(l.weg))?.some((t) => t.id === besitzer.id)
   return `jetzt bei ${nennung(besitzer)}${schonVorher ? ', führte ihn schon vorher' : ''}${l.jetzt === 'weg' ? '' : `, hier ${l.jetzt}`}`

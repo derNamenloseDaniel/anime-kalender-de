@@ -94,7 +94,7 @@ erwarte('andere Seite desselben Anbieters ohne Parameter: Verlust', lauf([parade
 erwarte('Golden Wind 24.12.: dieselbe Seite nur noch mit offener Staffel: Verlust, Rest offen', lauf([parade(DP)], [parade(`${DP}?s=4`, { dub: undefined })]).v.wege.map((w) => w.jetzt), ['offen'])
 const kern = (rest: string, anbieter = 'adn') => wegKern(anbieter, `${DP}${rest}`)
 erwarte('derselbeWeg: gleich, einer ohne, beide ohne, andere Staffel, anderer Anbieter', [[kern('?s=1'), kern('?s=1')], [kern(''), kern('?s=1')], [kern(''), kern('')], [kern('?s=1'), kern('?s=2')], [kern(''), kern('', 'joyn')]].map(([a, b]) => [derselbeWeg(a!, b!), derselbeWeg(b!, a!)]), [[true, true], [true, true], [true, true], [false, false], [false, false]])
-erwarte('staffelParameter: nur die Staffelnummer', ['?s=3', '?a=1&S=12', '?ssid=394401', '?season=2', ''].map((r) => staffelParameter(`${DP}${r}`)), ['3', '12', '', '', ''])
+erwarte('staffelParameter: nur die Staffelnummer', ['?s=3', '?a=1&S=12', '?ssid=394401', '?gas=2', ''].map((r) => staffelParameter(`${DP}${r}`)), ['3', '12', '', '', ''])
 erwarte('neueBelege: nur was die vorige Zeile nicht kannte; ohne Feld nichts', [neueBelege({ entfernteBelege: ['a', 'b'] } as Kennzahlen, { entfernteBelege: ['a'] } as Kennzahlen), neueBelege({ entfernteBelege: ['a'] } as Kennzahlen, {} as Kennzahlen)], [['b'], []])
 erwarte('derselbe Weg doppelt am Titel zählt einmal', lauf([saber(alt, alt)], [saber()]).klassen, ['2361 unbelegt'])
 const nein = lauf([saber({ ...alt, dub: false }, { ...neu, dub: false })], [saber({ ...alt, dub: undefined })])
@@ -127,6 +127,7 @@ erwarte('Kanal-Titel verliert sein Ja am selben Weg: erklärt', [kn.klassen, kn.
 erwarte('neue Adresse ohne Ja (JustWatch tauscht sie): erklärt', lauf([saber(alt)], [saber({ ...neu, dub: undefined })], { kanal }).klassen, ['2361 kanal'])
 erwarte('Weg ganz weg: der Kanal-Beleg erklärt nichts', lauf([saber(alt)], [saber()], { kanal }).klassen, ['2361 unbelegt'])
 erwarte('schon vorher offener Weg erklärt nichts', lauf([saber(alt, { ...neu, dub: undefined })], [saber({ ...neu, dub: undefined })], { kanal }).klassen, ['2361 unbelegt'])
+erwarte('neuer offener Weg eines anderen Anbieters erklärt nichts', lauf([saber(alt)], [saber({ ...weg('netflix', 'https://www.netflix.com/title/900010'), dub: undefined })], { kanal }).klassen, ['2361 unbelegt'])
 erwarte('Kanal-Beleg eines anderen Anbieters erklärt nichts', lauf([saber(alt)], [saber({ ...alt, dub: undefined })], { kanal: new Set(['2361|netflix']) }).klassen, ['2361 unbelegt'])
 
 console.log('Protokoll')

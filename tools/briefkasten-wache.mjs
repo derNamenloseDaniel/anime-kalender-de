@@ -30,7 +30,7 @@
  * Rückgabe 1 bei einem Befund, sonst 0 — der Workflow wird dann rot.
  */
 import { readFileSync, existsSync } from 'node:fs'
-import { erneutVorgelegte, gemeldetUndTrotzdemOffen, liegengeblieben as liegengebliebeneAdressen, PRUEFLISTEN, uebernahmeStau } from './briefkasten-wache-logik.mjs'
+import { erneutVorgelegte, gemeldetUndTrotzdemOffen, liegengeblieben as liegengebliebeneAdressen, PRUEFLISTEN, uebernahmeStau, vorfallHaeufungen } from './briefkasten-wache-logik.mjs'
 
 const TOKEN = process.env.LAUF_TOKEN
 if (!TOKEN) {
@@ -42,6 +42,7 @@ const WORKER = 'https://newsletter.animekalender.workers.dev'
 const LISTE = 'daniel-zum-abarbeiten/listen/11-meldungen-ohne-zuordnung.md'
 const UEBERNAHME = 'data/meldungen-uebernahme.json'
 const ZURUECK = 'data/meldungen-zurueckgestellt.json'
+const VORFAELLE = 'data/vorfall-zaehler.json'
 
 /*
   **Gezählt wird über `?zaehlen=1`, nicht über die Liste.**
@@ -179,6 +180,15 @@ if (wiederDa.length) {
   console.log(`⚠  ${wiederDa.length} Titel sind gemeldet und stehen trotzdem auf der Prüfliste:`)
   for (const e of wiederDa) console.log(`   ${e.titel} (gemeldet ${e.am.slice(0, 10)}, zählt ab ${e.ab}): ${e.url} — ${e.grund}`)
   console.log('Das heißt: Die Meldung kam an, schließt den Eintrag aber nicht. Nicht noch einmal melden lassen, die Regel dahinter ist falsch.')
+  process.exitCode = 1
+}
+
+/* Gehäufte Vorfälle: Am 23.12.2026 las die Erweiterung zwölfmal keine Tonspur, gemeldet hat es Daniel. */
+const haeufungen = existsSync(VORFAELLE) ? vorfallHaeufungen(JSON.parse(readFileSync(VORFAELLE, 'utf8')).tage, Date.now()) : null
+console.log(`Vorfälle der Erweiterung: ${haeufungen ? `${haeufungen.length} Häufungen seit gestern` : `${VORFAELLE} fehlt`}`)
+if (haeufungen?.length) {
+  for (const h of haeufungen) console.log(`⚠  ${h.anzahl}× ${h.art} bei ${h.anbieter}`)
+  console.log('Das heißt: Die Erweiterung scheitert wiederholt an derselben Stelle. Einzelheiten in daniel-zum-abarbeiten/listen/17-vorfaelle.md und seiner Git-Geschichte.')
   process.exitCode = 1
 }
 

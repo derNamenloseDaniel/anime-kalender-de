@@ -1,0 +1,21 @@
+[
+  {"name":"Kontrolle unmutiert (Vorfall-Häufung)","aenderungen":[],"tests":["npx tsx pipeline/check-vorfall-zaehler.ts","node tools/briefkasten-wache-lauf.test.mjs","npx tsx pipeline/check-vorfaelle-ablauf.ts"]},
+  {"name":"Zähler: schon gezählte Kennung zählt doppelt","aenderungen":[{"datei":"pipeline/lib/vorfall-zaehler.ts","suche":"v.id <= letzteId || ","ersetze":""}],"tests":["npx tsx pipeline/check-vorfall-zaehler.ts"]},
+  {"name":"Zähler: Kennung gleich der Marke zählt noch einmal","aenderungen":[{"datei":"pipeline/lib/vorfall-zaehler.ts","suche":"v.id <= letzteId","ersetze":"v.id < letzteId"}],"tests":["npx tsx pipeline/check-vorfall-zaehler.ts"]},
+  {"name":"Zähler: alte Tage im Abruf bleiben","aenderungen":[{"datei":"pipeline/lib/vorfall-zaehler.ts","suche":" || tag < ab","ersetze":""}],"tests":["npx tsx pipeline/check-vorfall-zaehler.ts"]},
+  {"name":"Zähler: alte Tage im Bestand bleiben","aenderungen":[{"datei":"pipeline/lib/vorfall-zaehler.ts","suche":"tag >= ab)","ersetze":"tag)"}],"tests":["npx tsx pipeline/check-vorfall-zaehler.ts"]},
+  {"name":"Zähler: Tag genau an der Grenze fällt","aenderungen":[{"datei":"pipeline/lib/vorfall-zaehler.ts","suche":"tag >= ab)","ersetze":"tag > ab)"}],"tests":["npx tsx pipeline/check-vorfall-zaehler.ts"]},
+  {"name":"Zähler: Anbieter nicht getrennt","aenderungen":[{"datei":"pipeline/lib/vorfall-zaehler.ts","suche":"`${v.art}|${v.plattform}`","ersetze":"`${v.art}|primevideo`"}],"tests":["npx tsx pipeline/check-vorfall-zaehler.ts"]},
+  {"name":"Zähler: Marke fällt auf alte Kennungen zurück","aenderungen":[{"datei":"pipeline/lib/vorfall-zaehler.ts","suche":"Math.max(letzteId, ","ersetze":"Math.max("}],"tests":["npx tsx pipeline/check-vorfall-zaehler.ts"]},
+  {"name":"Zähler: alter Stand wird verändert","aenderungen":[{"datei":"pipeline/lib/vorfall-zaehler.ts","suche":"{ ...n }","ersetze":"n"}],"tests":["npx tsx pipeline/check-vorfall-zaehler.ts"]},
+  {"name":"Wache: erst ab vier","aenderungen":[{"datei":"tools/briefkasten-wache-logik.mjs","suche":"HAEUFUNG_AB = 3","ersetze":"HAEUFUNG_AB = 4"}],"tests":["node tools/briefkasten-wache-lauf.test.mjs"]},
+  {"name":"Wache: schon ab zwei","aenderungen":[{"datei":"tools/briefkasten-wache-logik.mjs","suche":"HAEUFUNG_AB = 3","ersetze":"HAEUFUNG_AB = 2"}],"tests":["node tools/briefkasten-wache-lauf.test.mjs"]},
+  {"name":"Wache: nur heute","aenderungen":[{"datei":"tools/briefkasten-wache-logik.mjs","suche":"[jetzt - 864e5, jetzt]","ersetze":"[jetzt]"}],"tests":["node tools/briefkasten-wache-lauf.test.mjs"]},
+  {"name":"Wache: auch vorgestern","aenderungen":[{"datei":"tools/briefkasten-wache-logik.mjs","suche":"[jetzt - 864e5, jetzt]","ersetze":"[jetzt - 1728e5, jetzt - 864e5, jetzt]"}],"tests":["node tools/briefkasten-wache-lauf.test.mjs"]},
+  {"name":"Wache: Zählarten melden sich","aenderungen":[{"datei":"tools/briefkasten-wache-logik.mjs","suche":" && !KEIN_FEHLER.has(h.art)","ersetze":""}],"tests":["node tools/briefkasten-wache-lauf.test.mjs"]},
+  {"name":"Wache: Netflix-Durchgangszahl meldet sich","aenderungen":[{"datei":"tools/briefkasten-wache-logik.mjs","suche":"['wochenprogramm', 'durchgang-zaehlung']","ersetze":"['wochenprogramm']"}],"tests":["node tools/briefkasten-wache-lauf.test.mjs"]},
+  {"name":"Wache: häufigste nicht zuerst","aenderungen":[{"datei":"tools/briefkasten-wache-logik.mjs","suche":"b.anzahl - a.anzahl","ersetze":"a.anzahl - b.anzahl"}],"tests":["node tools/briefkasten-wache-lauf.test.mjs"]},
+  {"name":"Abruf: bisheriger Stand wird nicht gelesen","aenderungen":[{"datei":"pipeline/fetch-vorfaelle.ts","suche":"existsSync(zaehler) ? JSON.parse(readFileSync(zaehler, 'utf8')) : null","ersetze":"null"}],"tests":["npx tsx pipeline/check-vorfaelle-ablauf.ts"]},
+  {"name":"Kontrolle unmutiert (Verdrahtung in der Wache)","tests":["node tools/briefkasten-wache-lauf.test.mjs"],"aenderungen":[]},
+  {"name":"briefkasten-wache.mjs:187 Aufruf weg","tests":["node tools/briefkasten-wache-lauf.test.mjs"],"aenderungen":[{"datei":"tools/briefkasten-wache.mjs","zeile":187,"suche":"existsSync(VORFAELLE) ? vorfallHaeufungen(JSON.parse(readFileSync(VORFAELLE, 'utf8')).tage, Date.now()) : null","ersetze":"null"}]}
+]

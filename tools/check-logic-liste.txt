@@ -1026,6 +1026,7 @@ pipeline/check-verweise-gedaechtnis.ts
 pipeline/check-verweise-von-hand.ts
 pipeline/check-vor-beobachtung.ts
 pipeline/check-vorfaelle-ablauf.ts
+pipeline/check-vorfall-zaehler.ts
 pipeline/check-vorlieben-getrennt.ts
 pipeline/check-vorlieben.ts
 pipeline/check-vorstand-katalog-leser.ts

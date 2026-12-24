@@ -140,6 +140,8 @@ QUELLEN=(
   data/meldungen-uebernahme.json
   # Beim Eingrenzen zurückgestellte Meldungen mit Grund (18.10.2026), liest tools/briefkasten-wache.mjs.
   data/meldungen-zurueckgestellt.json
+  # Vorfälle der Erweiterung je Tag und Art (24.12.2026), liest tools/briefkasten-wache.mjs; ohne die Zeile zählte jeder Lauf von vorn.
+  data/vorfall-zaehler.json
   data/tmdb.json
   # Deutsche Handlung, FSK und Anbieter je Titel. Fehlte hier bis zum
   # 21.08.2026 — der Abruf lief allerdings auch in keinem Workflow.

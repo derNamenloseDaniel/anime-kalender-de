@@ -23,13 +23,15 @@
  *
  * Aufruf: `npx tsx pipeline/fetch-vorfaelle.ts [--trocken | --nur-loeschen]`
  */
-import { writeFileSync, mkdirSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { log, warn, ROOT } from './lib/util.ts'
 import { recordSource } from './lib/health.ts'
 import { merkeZumQuittieren, quittiereGemerkte, VORFAELLE_LOESCHEN } from './lib/spaeter-quittieren.ts'
 import { schalterOderAbbruch } from './lib/schalter.ts'
+import { ZAEHLER_DATEI, zaehleVorfaelle } from './lib/vorfall-zaehler.ts'
+import { todayIso } from '../shared/time.ts'
 
 const WORKER = process.env.LAUF_WORKER ?? 'https://newsletter.animekalender.workers.dev'
 const TOKEN = process.env.LAUF_TOKEN ?? ''
@@ -159,6 +161,9 @@ export async function main(): Promise<void> {
   mkdirSync(resolve(ROOT, 'daniel-zum-abarbeiten/listen'), { recursive: true })
   writeFileSync(ziel, zeilen.join('\n') + '\n', 'utf8')
   log(`daniel-zum-abarbeiten/listen/17-vorfaelle.md geschrieben (${jeArt.size} Art(en)).`)
+  const zaehler = resolve(ROOT, ZAEHLER_DATEI)
+  const bisher = existsSync(zaehler) ? JSON.parse(readFileSync(zaehler, 'utf8')) : null
+  writeFileSync(zaehler, JSON.stringify(zaehleVorfaelle(bisher, alle, todayIso()), null, 1) + '\n')
 
   /*
     **Erst committen, dann löschen** (17.10.2026): Hier werden die Kennungen nur gemerkt; der Schritt

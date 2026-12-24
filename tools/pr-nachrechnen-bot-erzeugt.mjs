@@ -125,6 +125,7 @@ export const ERZEUGTE_DATEIEN = [
   'tv-programm.json',
   'urteile.json',
   'verweise-entfernt.json',
+  'vorfall-zaehler.json',
   'widerlegte-termine.json',
   'wiedervorlage.json',
   'wikidata-titel.json',

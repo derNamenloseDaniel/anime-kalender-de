@@ -251,8 +251,8 @@
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/seiten-liste.ts",
-        "suche": ", synchroTrotzOffen(b)]",
-        "ersetze": "]"
+        "suche": ", synchroTrotzOffen(b),",
+        "ersetze": ","
       }
     ],
     "tests": [

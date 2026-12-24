@@ -7140,6 +7140,12 @@
   ],
   "auto-118399-tv-prosieben-maxx": [
     {
+      "url": "https://de.wikipedia.org/wiki/Yashahime:_Princess_Half-Demon",
+      "name": "de.wikipedia.org",
+      "gesehenAm": "2026-12-24",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://tv.de/sendung/r/s,2446019403/",
       "name": "tv.de",
       "gesehenAm": "2026-10-07",
@@ -11777,6 +11783,38 @@
       "name": "anime2you.de",
       "gesehenAm": "2026-12-24",
       "sagt": "2026-12-23",
+      "stand": "aktuell"
+    }
+  ],
+  "concrete-revolutio-the-last-song-primevideo": [
+    {
+      "url": "https://www.anime2you.de/news/1044599/prime-video-yu-gi-oh-5ds-und-mehr/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-24",
+      "stand": "aktuell"
+    }
+  ],
+  "adn-1143-s1-20240816-1023": [
+    {
+      "url": "https://gw.api.animationdigitalnetwork.com/video/show/1143",
+      "name": "ADN API",
+      "gesehenAm": "2026-12-24",
+      "stand": "aktuell",
+      "gelesenAm": "2026-12-22",
+      "bestaetigt": "2024-08-16"
+    }
+  ],
+  "auto-131264-tv-prosieben-maxx": [
+    {
+      "url": "https://tv.de/sendung/r/s,2450050504/",
+      "name": "tv.de",
+      "gesehenAm": "2026-12-24",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://de.wikipedia.org/wiki/Yashahime:_Princess_Half-Demon",
+      "name": "de.wikipedia.org",
+      "gesehenAm": "2026-12-24",
       "stand": "aktuell"
     }
   ]

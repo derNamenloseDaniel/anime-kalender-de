@@ -1,0 +1,8 @@
+[
+  {"name":"Kontrolle (unmutiert)","aenderungen":[]},
+  {"name":"Termin ohne Sprachangabe zählt wieder","tests":["npx tsx pipeline/check-saison-deutsch.ts"],"aenderungen":[{"datei":"shared/saison.ts","zeile":50,"suche":"releases?.filter((r) => !r.sprache)","ersetze":"releases"}]},
+  {"name":"auch belegtes Deutsch verliert den Termin","tests":["npx tsx pipeline/check-saison-deutsch.ts"],"aenderungen":[{"datei":"shared/saison.ts","zeile":50,"suche":"hatDeutsch(t) ? releases :","ersetze":"false ? releases :"}]},
+  {"name":"nur erwartet zählt wieder","tests":["npx tsx pipeline/check-saison-deutsch.ts"],"aenderungen":[{"datei":"shared/saison.ts","zeile":50,"suche":"!r.sprache","ersetze":"r.sprache !== 'offen'"}]},
+  {"name":"Saisonreiter nimmt wieder jeden Termin","tests":["npx tsx pipeline/check-saison-deutsch.ts"],"aenderungen":[{"datei":"web/src/lib/saison.ts","zeile":96,"suche":"deutscherTermin(t, releasesByTitle.get(t.id))","ersetze":"deutscherTermin({ ...t, hasVoices: true }, releasesByTitle.get(t.id))"}]},
+  {"name":"Ausblick nimmt wieder jeden Termin","tests":["npx tsx pipeline/check-saison-deutsch.ts"],"aenderungen":[{"datei":"web/src/lib/saison-ausblick.ts","zeile":57,"suche":"deutscherTermin(t, releasesByTitle.get(t.id))","ersetze":"deutscherTermin({ ...t, hasVoices: true }, releasesByTitle.get(t.id))"}]}
+]

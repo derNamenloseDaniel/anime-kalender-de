@@ -45,6 +45,10 @@ export function ersterTermin(releases: Release[] | undefined): { datum: string; 
 export const hatDeutsch = (t: Pick<Title, 'streams' | 'deErstausgabe' | 'hasVoices'>): boolean =>
   Boolean((t.streams ?? []).some((s) => s.dub === true && !s.dubAbgeleitet) || t.deErstausgabe?.synchro || t.hasVoices)
 
+/** Der erste **deutsche** Termin: ohne belegtes Deutsch zählt kein Termin ohne Sprachangabe (`sprache`: Synchro offen oder nur erwartet) — die Saison sagte sonst „Auf Deutsch“, wo der Kalender „Synchro offen“ sagt. */
+export const deutscherTermin = (t: Pick<Title, 'streams' | 'deErstausgabe' | 'hasVoices'>, releases: Release[] | undefined): ReturnType<typeof ersterTermin> =>
+  ersterTermin(hatDeutsch(t) ? releases : releases?.filter((r) => !r.sprache))
+
 /**
  * Wo die Synchro läuft — oder, wo sie nur angekündigt ist, der Anbieter der Ankündigung (nicht der des Untertitel-Starts allein).
  * Ein sicherer Termin im Kalender nennt seinen Anbieter auch dort, wo der Titel noch keinen Weg trägt (Tokyo Revengers, Tank Chair; Daniel, 11.10.2026).

@@ -16,3 +16,4 @@ Teile von `docs/wissen/erweiterung.md` in der Reihenfolge der Quelle (ungefähr 
 - [Disney+: Endkasten nur bei Störung rot, Zurückgestellte nicht als Listenzeilen (13.12.2026)](disney-endkasten-nur-bei-stoerung-rot-zurueckgestellte.md)
 - [Rohfolge 1:1 je Anbieter: Format und Inventur Prime, Disney+, ADN (20.12.2026)](anbieter-roh-format-inventur-prime-disney-adn.md)
 - [Netflix: Grenzsuche statt Volllauf (20.12.2026)](netflix-grenzsuche-statt-volllauf-20-12-2026.md)
+- [Wiedervorlage kommt trotz Meldung zurück (24.12.2026)](wiedervorlage-kommt-trotz-meldung-zurueck-24-12-2026.md)

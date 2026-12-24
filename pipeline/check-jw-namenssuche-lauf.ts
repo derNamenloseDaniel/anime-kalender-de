@@ -86,6 +86,7 @@ interface Befund {
   verfehltAm?: string
   erstAm?: string
   geprueftAm: string
+  deutschSeit?: Record<string, string>
   angebote: { anbieter: string }[]
 }
 interface Lauf {
@@ -192,6 +193,7 @@ pruefe('Tag 21 danach: noch nicht fällig (Grenze genau 21 Tage)', tag21.aufrufe
 
 const tag22 = laeufe([{ tag: '2026-10-23' }, { tag: '2026-11-14' }])
 pruefe('Tag 22 danach: alle fünf wieder fällig (12 Suchen), Befund neu datiert, erstAm bleibt', tag22.aufrufe.length === 12 && tag22.bestand['900011']?.geprueftAm === '2026-11-14' && tag22.bestand['900011']?.erstAm === '2026-10-23', [tag22.aufrufe.length, tag22.bestand['900011']])
+pruefe('Tag 22 danach: seit wann JustWatch Deutsch nennt, bleibt der Tag des ersten Fundes', tag22.bestand['900011']?.deutschSeit?.netflix === '2026-10-23', tag22.bestand['900011'])
 
 const verfehlt = laeufe([{ tag: '2026-10-23' }, { tag: '2026-11-14', modus: 'leer' }])
 pruefe('Verfehlte Suche löscht die alte Antwort nicht', verfehlt.bestand['900011']?.jwId === 'jw11' && verfehlt.bestand['900011']?.verfehltAm === '2026-11-14', verfehlt.bestand['900011'])

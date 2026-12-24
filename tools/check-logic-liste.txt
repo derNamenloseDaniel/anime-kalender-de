@@ -494,6 +494,7 @@ pipeline/check-jw-jahr-fremd-lauf.ts
 pipeline/check-jw-kennung-fremd-lauf.ts
 pipeline/check-jw-kennung-fremd.ts
 pipeline/check-jw-main-naht.ts
+pipeline/check-jw-deutsch-seit.ts
 pipeline/check-jw-namenssuche-lauf.ts
 pipeline/check-jw-namenssuche.ts
 pipeline/check-jw-namenstreffer-lauf.ts

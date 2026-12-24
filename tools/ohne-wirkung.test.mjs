@@ -61,6 +61,7 @@ gleich('JavaScript zählt wie TypeScript', ['tools/a.mjs', 'tools/a.js', 'tools/
   gleich('ohne Wirkung sind genau die zwei', r.ohne, ['shared/m.ts', 'shared/n.ts'])
   gleich('es bleiben die übrigen und wer den Text der zwei lesen könnte, nicht wer sie importiert oder im Kommentar nennt', r.start, ['shared/echt.ts', 'docs/x.md', 'pipeline/check-liest.ts', 'tools/liest-adresse.mjs'])
   gleich('eine geänderte Prüfung läuft immer', wirksame(pfade, { alt, neu, texte, pruefungen: new Set(['shared/m.ts']) }).ohne, ['shared/n.ts'])
+  gleich('auch eine einzelne wirkungslose fällt heraus', wirksame(['shared/m.ts', 'docs/x.md'], { alt, neu, texte: new Map(), pruefungen: new Set() }), { start: ['docs/x.md'], ohne: ['shared/m.ts'] })
   gleich('ohne wirkungslose Datei bleibt die Liste', wirksame(['docs/x.md'], { alt, neu, texte, pruefungen: new Set() }), { start: ['docs/x.md'], ohne: [] })
 }
 

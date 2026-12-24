@@ -6,6 +6,7 @@
  */
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import { belegFuerAus, checksNachPlattform } from './bau/09-1-1-beleg-index.ts'
 import { entferneGesperrteWege } from './bau/gesperrte-belege-streichen.ts'
 import { ladeBelegeEntfernt } from './lib/belege-entfernt.ts'
@@ -34,7 +35,7 @@ const staffel2 = titel(21518, 'https://www.amazon.de/dp/B0FW93J46S', `${SEITE}B0
 const staffel1 = titel(20923, `${SEITE}B0FW93J46S`)
 const termin = { titleId: 2225, platformUrl: `${SEITE}B0F6Y9H5Q4` } as Release
 const fremd = { titleId: 9548, platformUrl: `${SEITE}B0F6Y9H5Q4` } as Release
-const sperrliste = ladeBelegeEntfernt(new URL('../data/belege-entfernt.yaml', import.meta.url).pathname)
+const sperrliste = ladeBelegeEntfernt(fileURLToPath(new URL('../data/belege-entfernt.yaml', import.meta.url)))
 const weg = entferneGesperrteWege([heidi, film, staffel2, staffel1], [termin, fremd], sperrliste)
 const adressen = (t: Title): string[] => t.streams.map((s) => s.url!)
 assert.deepEqual(adressen(heidi), [rtl], '2225: der Prime-Weg auf die Filmseite bleibt nicht')

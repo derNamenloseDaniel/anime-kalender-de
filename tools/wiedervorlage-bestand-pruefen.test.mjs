@@ -30,12 +30,21 @@ const streng = () => lauf('wiedervorlage-bestand-pruefen.mjs')
 
 try {
   welt()
-  assert.equal(streng().status, 0, `alles da: grün (${streng().stdout}${streng().stderr})`)
+  const gruen = streng()
+  assert.equal(gruen.status, 0, `alles da: grün (${gruen.stdout}${gruen.stderr})`)
+  assert.equal(gruen.stdout, 'VERSTÖSSE: 0\nWiedervorlagen: alle offenen stehen in Prüfliste und Prüfstand\n')
 
   welt({ liste: '', ziele: [] })
   const fehlt = streng()
   assert.equal(fehlt.status, 1, 'fehlender Listeneintrag: rot')
   assert.match(fehlt.stdout, /^✖ Erster \(900001, netflix\) .*fehlt in: extension\/offene-netflix\.js, public\/data\/pruefstand\.json$/m)
+
+  assert.match(fehlt.stdout, /^VERSTÖSSE: 1$/m)
+
+  /* Ohne deutschen Titel nennt die Zeile den englischen. */
+  welt({ yaml: zeile(-900003), liste: '', ziele: [] })
+  datei('public/data/cartoons.json', JSON.stringify([{ id: -900003, titleEn: 'Trickfilm', streams: [{ platform: 'netflix', url: seite(-900003) }] }]))
+  assert.match(streng().stdout, /^✖ Trickfilm \(-900003, netflix\)/m)
 
   welt({ liste: '', ziele: [], meta: { quarantaene: [{ titleId: 900001, releases: [] }] } })
   assert.equal(streng().status, 0, 'zurückgestellter Titel: seine Wiedervorlage zählt nicht')

@@ -39,7 +39,7 @@ copyFileSync(join(tools, 'wiedervorlage-luecken.mjs'), join(haupt, 'tools', 'wie
 copyFileSync(join(tools, 'zug-bau-dateien.mjs'), join(haupt, 'tools', 'zug-bau-dateien.mjs'))
 copyFileSync(join(tools, 'pr-nachrechnen-bot-pfade.mjs'), join(haupt, 'tools', 'pr-nachrechnen-bot-pfade.mjs'))
 /* `AK_VERDACHT`: eine offene Wiedervorlage bei Prime (für `--pruefen`). */
-datei('tools/verdacht.mjs', "export const verdachtsfaelle = (_w, p) => (process.env.AK_VERDACHT && p === 'primevideo' ? [[Number(process.env.AK_VERDACHT), { wiedervorlage: 'x' }]] : [])\n")
+datei('tools/verdacht.mjs', "export const verdachtsfaelle = (w, p) => (w.length && process.env.AK_VERDACHT && p === 'primevideo' ? [[Number(process.env.AK_VERDACHT), { wiedervorlage: 'x' }]] : [])\n")
 /* Der Netflix-Erzeuger übernimmt die YAML in die Liste; `AK_LEER` lässt ihn nichts eintragen (Weg „FEHL“). */
 datei('tools/extension-offene-liste.mjs', `import { readFileSync, writeFileSync } from 'node:fs'\nwriteFileSync('extension/offene-netflix.js', process.env.AK_LEER ? '' : 'liste ' + readFileSync('data/erneut-melden.yaml', 'utf8'))\n`)
 datei('tools/extension-offene-amazon.mjs', `import { writeFileSync } from 'node:fs'\nwriteFileSync('public/data/prime-suche.json', '{"neu":1}')\n`)
@@ -105,6 +105,7 @@ try {
   assert.match(pr[2], /^Prüfliste: Testtitel \(netflix\) erneut melden$/, 'Erfolg: PR-Titel')
   assert.deepEqual(pr.slice(3), ['data/erneut-melden.yaml'], 'Erfolg: Commit enthält nur die YAML')
   assert.equal(readFileSync(join(sonde, 'status.txt'), 'utf8'), '', 'Erfolg: erzeugte Listen sind zurückgesetzt')
+  assert.match(ok.stdout, /^Als Pull Request eingereicht — .*nach dem nächsten Bau\.$/m, 'Erfolg: Schlussmeldung')
   const prText = readFileSync(join(sonde, 'pr-text.txt'), 'utf8')
   for (const d of pr.slice(3)) assert.ok(prText.includes(d), `Erfolg: PR-Text nennt ${d} (sonst Vorprüfung rot)`)
   hauptUnberuehrt('Erfolg')
@@ -128,7 +129,8 @@ try {
   const pruefen = (id) => lauf(['--pruefen'], { AK_VERDACHT: String(id) })
   const da = pruefen(900003)
   assert.equal(da.status, 0, 'Seite nur am Termin, im Prüfstand: nachgezogen')
-  assert.doesNotMatch(da.stdout, /Hinweis/, 'nachgezogen: kein Hinweis')
+  assert.equal(da.stdout, 'Wiedervorlagen: alle offenen stehen in Prüfliste und Prüfstand\n', 'nachgezogen: kein Hinweis')
+  assert.equal(pruefen(900001).stdout, '  Hinweis: Testtitel (900001, primevideo) steht in data/erneut-melden.yaml, noch nicht in: public/data/pruefstand.json\n1 Wiedervorlage(n) erst nach dem nächsten Bau auf der Prüfliste\n')
   assert.equal(pruefen(900001).status, 0, 'fehlender Eintrag: nicht rot')
   assert.match(pruefen(900001).stdout, /Hinweis: .*noch nicht in: public\/data\/pruefstand\.json$/m, 'Seite am Termin fehlt im Prüfstand (der Joyn-Termin zählt nicht)')
   assert.match(pruefen(900004).stdout, /noch nicht in: extension\/offene-amazon\.js$/m, 'nicht auf der Liste')

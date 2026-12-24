@@ -40,6 +40,8 @@ const wurzel = process.env.AK_ROOT ?? resolve(dirname(fileURLToPath(import.meta.
 import yaml from 'js-yaml'
 import { belegeJeTitel, nurWegOhneSeite, wartendeTitel } from '../pipeline/lib/prime-wartet-termin.ts'
 import { mitFaelligen } from './prime-faellig.mjs'
+import { mitSchwesterAdressen, schwesterSeiten } from './prime-schwester-seiten.mjs'
+import { leseZugeordnet } from '../pipeline/lib/prime-meldung-riegel.ts'
 import { todayIso } from '../shared/time.ts'
 import { verdachtsFelder, verdachtHinweis, verdachtsfaelle } from './verdacht.mjs'
 import { ausgeblendet, brauchtUrteil, eintragsInfo, ladeBestand, ladeCartoons, nachRang, regeln, wartet } from './pruef-bestand.mjs'
@@ -692,7 +694,8 @@ const liesData = (pfad) => {
 const verdachtFelder = new Map([...verdaechtig].map(([id, fall]) => [id, verdachtsFelder(fall)]))
 const { liste: offenMitFaelligen, ohneSeite } = mitFaelligen(offen, liesData('events.json'), liesData('releases.json'), todayIso(), yaml.load(belege) ?? [], verdachtFelder)
 if (ohneSeite) console.log(`  ${ohneSeite} fällige(r) Prime-Termin(e) ohne Titelseite, nicht auf der Liste`)
-offen = offenMitFaelligen
+/* Meldungen kommen auch unter einer anderen Kennung derselben Seite an; die Wache fragt sie mit (`auch`). */
+offen = mitSchwesterAdressen(offenMitFaelligen, schwesterSeiten(leseZugeordnet()))
 
 writeFileSync(
   resolve(wurzel, 'extension/offene-amazon.js'),

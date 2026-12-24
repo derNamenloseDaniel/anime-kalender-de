@@ -26,6 +26,7 @@ export function HandyNavigation({
   const eintrag = (an: boolean, label: string, zeichen: ReactNode, onClick: () => void, key: string, voll?: string) => (
     <button
       key={key}
+      data-nav={key}
       type="button"
       onClick={onClick}
       aria-current={an ? 'page' : undefined}
@@ -43,7 +44,7 @@ export function HandyNavigation({
     <nav
       aria-label={t('nav.bereich')}
       /* Sechs Plätze nach Inhalt verteilt statt fester Spalten: „News“ gibt „Datenbank“ und „Entdecken“ Platz (360 px, 07.12.2026). */
-      className="flex justify-between border-t border-ak-linie pl-[max(0.375rem,env(safe-area-inset-left))] pr-[max(0.375rem,env(safe-area-inset-right))] py-1 md:hidden"
+      className="ak-tz-handynav flex justify-between border-t border-ak-linie pl-[max(0.375rem,env(safe-area-inset-left))] pr-[max(0.375rem,env(safe-area-inset-right))] py-1 md:hidden"
     >
       {eintrag(aktiv === 'kalender', t('nav.kalender'), <KalenderZeichen />, () => onView(kalender), 'kalender')}
       {eintrag(aktiv === 'datenbank', t('view.datenbank' as TranslationKey), <RasterZeichen />, () => onView('datenbank'), 'datenbank')}

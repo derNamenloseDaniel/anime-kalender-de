@@ -7,6 +7,6 @@
   {"name":"Trotzdem offen: Antworttag egal","aenderungen":[{"datei":"tools/briefkasten-wache-logik.mjs","suche":"t && t.slice(0, 10) >= e.ab && t < grenze","ersetze":"t && t < grenze"}],"tests":["node tools/briefkasten-wache-lauf.test.mjs"]},
   {"name":"Trotzdem offen: Meldung am Antworttag zählt nicht","aenderungen":[{"datei":"tools/briefkasten-wache-logik.mjs","suche":"t.slice(0, 10) >= e.ab","ersetze":"t.slice(0, 10) > e.ab"}],"tests":["node tools/briefkasten-wache-lauf.test.mjs"]},
   {"name":"Trotzdem offen: Prime-Feld erneut nicht gelesen","aenderungen":[{"datei":"tools/briefkasten-wache-logik.mjs","suche":"x.wiedervorlage || x.erneut)","ersetze":"x.wiedervorlage)"}],"tests":["node tools/briefkasten-wache-lauf.test.mjs"]},
-  {"name":"Trotzdem offen: seit und faellig nicht gelesen","aenderungen":[{"datei":"tools/briefkasten-wache-logik.mjs","suche":"x.antwortAb ?? x.seit ?? x.faellig","ersetze":"x.antwortAb"}],"tests":["node tools/briefkasten-wache-lauf.test.mjs"]},
+  {"name":"Trotzdem offen: seit und faellig nicht gelesen","aenderungen":[{"datei":"tools/briefkasten-wache-logik.mjs","suche":"x?.antwortAb ?? x?.seit ?? x?.faellig","ersetze":"x?.antwortAb"}],"tests":["node tools/briefkasten-wache-lauf.test.mjs"]},
   {"name":"Trotzdem offen: Netflix-Adresse fehlt","aenderungen":[{"datei":"tools/briefkasten-wache-logik.mjs","suche":"adresse: (nr) =>","ersetze":"adresse: (nr) => undefined &&"}],"tests":["node tools/briefkasten-wache-lauf.test.mjs"]}
 ]

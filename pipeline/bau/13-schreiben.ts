@@ -41,6 +41,8 @@ import { schliesseSpaeteLuecken } from './urteil-schliesst-luecken.ts'
 import { streicheGesperrteBelegeImBau } from './gesperrte-belege-streichen.ts'
 import { uebernehmeSpaeteBefunde } from './offene-befunde-spaet.ts'
 import { log } from '../lib/util.ts'
+import { loadDubChecks } from '../lib/dub-confirmed.ts'
+import { kennzeichneGemeldet } from '../../shared/anbieter-stand.ts'
 import { entferneUeberholteHinweise } from './13-0-stand-vor-hinweis.ts'
 import { markiereNummernspruengeImBau } from './nummernsprung-markieren.ts'
 import { type IstTot } from '../lib/adresse-tot.ts'
@@ -65,6 +67,14 @@ export interface DatensatzEingaben {
   /** Suchadressen, die der Bau entfernt hat; die Liste entsteht erst hier, im Endzustand. */
   suchOffen: OffeneSuche[]
   meta: DataMeta
+  /** Termine, die ein Handbeleg widerlegt hat (`entferneWiderlegte`); sie zählen in `meta.anbieterStand` mit. */
+  ohneAngebot: Release[]
+}
+
+/** Nach Terminadressen und Belegen: Was dann nur ein Magazin sagt, heißt „gemeldet“. */
+function setzeAnbieterStand({ releases, events, titles, meta, ohneAngebot }: Pick<DatensatzEingaben, 'releases' | 'events' | 'titles' | 'meta' | 'ohneAngebot'>): void {
+  meta.anbieterStand = kennzeichneGemeldet({ releases, events, titles, widerlegt: ohneAngebot }, loadDubChecks())
+  log(`Anbieter-Stand je Quelle: ${JSON.stringify(meta.anbieterStand)}`)
 }
 
 export function schreibeDatensatz({
@@ -83,14 +93,11 @@ export function schreibeDatensatz({
   istTot,
   suchOffen,
   meta,
+  ohneAngebot,
 }: DatensatzEingaben, staffelSammel: StaffelSammel[] = []) {
   /* Der vorige Bestand muss vor dem ersten Schreiben von titles.json gelesen werden (`13-3-listen`). */
   const bekannteSeiten = bekannteSeitenAusBestand()
-  const { trenneQuelle, synopses, annKennungen, trailer } = schreibeSynopsenUndReichereAn({
-    allTitles,
-    releases,
-    kanalJeAdresse,
-  })
+  const { trenneQuelle, synopses, annKennungen, trailer } = schreibeSynopsenUndReichereAn({ allTitles, releases, kanalJeAdresse })
 
   const joynBelegt = belegeJoynTermine(allTitles, releases, events)
   if (joynBelegt) log(`${joynBelegt} Joyn-Termin(e) ohne ≈: Tag aus belegtem Plan, Uhrzeit = Sendeende (abgeleitet)`)
@@ -105,6 +112,7 @@ export function schreibeDatensatz({
   streicheKuenftigeErstausgabeImBau(allTitles)
   entferneUeberholteHinweise(allTitles)
   markiereNummernspruengeImBau(allTitles)
+  setzeAnbieterStand({ releases, events, titles, meta, ohneAngebot })
 
   const { slim } = baueAuslieferung({
     allTitles: mitBelegstaerke(allTitles, releases, motnTon),

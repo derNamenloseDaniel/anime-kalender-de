@@ -185,7 +185,7 @@ export function NewsView({ data, oeffne }: { data: Dataset; oeffne: (titelId: nu
         <button
           type="button"
           onClick={() => setAeltereTage((n) => n + AELTERE_SCHRITT_TAGE)}
-          className="mt-1 w-full rounded-lg border border-ak-rand py-2 text-sm text-ak-leise transition hover:bg-ak-flaeche-2"
+          className="ak-tz mt-1 w-full rounded-lg border border-ak-rand py-2 text-sm text-ak-leise transition hover:bg-ak-flaeche-2"
         >
           {t('news.aeltere', { datum: datumKurz(addDays(grenze, -AELTERE_SCHRITT_TAGE)) })}
         </button>

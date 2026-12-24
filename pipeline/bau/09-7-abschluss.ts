@@ -9,7 +9,7 @@ import { hebeHandbelegeAufMessung } from './09-7-handbeleg-gegen-messung.ts'
 import { setzeTeilseiten } from './09-7-teilseiten.ts'
 import { rtlplusWochentermine, type RtlFolge } from '../lib/rtlplus-folgen.ts'
 import { type EntfernterVerweis } from './grundlagen.ts'
-import { type DubCheck } from '../lib/dub-confirmed.ts'
+import { gemesseneBereiche, type DubCheck } from '../lib/dub-confirmed.ts'
 
 export interface SynchroAbschlussEingabe {
   titles: Map<number, Title>
@@ -155,10 +155,13 @@ function setzeBelegtBis(releases: Release[], titles: Map<number, Title>, belegFu
     if (release.releaseType !== 'weekly') continue
     const title = titles.get(release.titleId)
     const stream = title?.streams.find((s) => s.platform === release.platform && s.dub === true)
-    const bis = Math.max(0, ...(stream?.dubRanges ?? []).filter((r) => r.dub).map((r) => r.to))
-    if (!title || !stream || !bis) continue
-    const am = messtag.get(stream) ?? belegFuer(title.id, stream.platform, stream.url)?.checkedAt?.slice(0, 10)
-    if (!am) continue
+    if (!title || !stream) continue
+    const beleg = belegFuer(title.id, stream.platform, stream.url)
+    // Ist die ganze Staffel deutsch, trägt der Weg keine Bereiche; die Folgen stehen nur im Beleg (Thunder 3, 24.12.2026).
+    const bereiche = stream.dubRanges?.length ? stream.dubRanges : ((beleg && gemesseneBereiche(beleg)) ?? [])
+    const bis = Math.max(0, ...bereiche.filter((r) => r.dub).map((r) => r.to))
+    const am = messtag.get(stream) ?? beleg?.checkedAt?.slice(0, 10)
+    if (!bis || !am) continue
     release.schedule.belegtBis = { folge: bis, am }
     belegtBisGesetzt++
   }

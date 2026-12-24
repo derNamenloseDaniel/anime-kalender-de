@@ -39,7 +39,7 @@ import { tonDerKanalWege } from './deutsch-nicht-gegen-sprach-termin.ts'
 import { kennzeichneBelegeAusDateien } from './beleg-art-laden.ts'
 import { bereinigeCrFolgenwege } from '../lib/cr-folgenweg.ts'
 import { schliesseSpaeteLuecken } from './urteil-schliesst-luecken.ts'
-import { streicheGesperrteBelegeImBau } from './gesperrte-belege-streichen.ts'
+import { entferneGesperrteWegeImBau, streicheGesperrteBelegeImBau } from './gesperrte-belege-streichen.ts'
 import { uebernehmeSpaeteBefunde } from './offene-befunde-spaet.ts'
 import { log } from '../lib/util.ts'
 import { loadDubChecks, roheHandbelege } from '../lib/dub-confirmed.ts'
@@ -118,6 +118,7 @@ export function schreibeDatensatz({
   kennzeichneBelegeAusDateien(allTitles, motnTon, releases)
   bereinigeCrFolgenwege(allTitles, verweiseEntfernt) // erst hier stehen dub und dubBeleg
   streicheGesperrteBelegeImBau(allTitles)
+  entferneGesperrteWegeImBau(allTitles, [...releases, ...events])
   streicheKuenftigeErstausgabeImBau(allTitles)
   setzeSpaetestensSeit(allTitles, roheHandbelege())
   entferneUeberholteHinweise(allTitles)

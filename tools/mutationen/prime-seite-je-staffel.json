@@ -1,0 +1,11 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["npx tsx pipeline/check-prime-seite-je-staffel.ts"] },
+  { "name": "belegFuer: ein einziger Weg wird nicht berichtigt", "datei": "pipeline/bau/09-1-1-beleg-index.ts", "suche": "return belegOhneGenaueAdresse(liste, anzahlWege, kanalWissen(alleChecks), titleId, url)", "ersetze": "return undefined", "tests": ["npx tsx pipeline/check-prime-seite-je-staffel.ts"] },
+  { "name": "belegOhneGenaueAdresse: kein Ersatzbeleg", "datei": "pipeline/lib/kanal-titel.ts", "suche": ": liste[0]", "ersetze": ": undefined", "tests": ["npx tsx pipeline/check-prime-seite-je-staffel.ts"] },
+  { "name": "Sperre ohne wegEntfaellt nimmt auch den Weg", "datei": "pipeline/bau/gesperrte-belege-streichen.ts", "suche": "entfernt.filter((x) => x.wegEntfaellt)", "ersetze": "entfernt.filter(() => true)", "tests": ["npx tsx pipeline/check-prime-seite-je-staffel.ts"] },
+  { "name": "Weg bleibt am Titel (alte Lücke)", "datei": "pipeline/bau/gesperrte-belege-streichen.ts", "suche": "title.streams = bleibt", "ersetze": "void 0", "tests": ["npx tsx pipeline/check-prime-seite-je-staffel.ts"] },
+  { "name": "Termin behält die gesperrte Adresse", "datei": "pipeline/bau/gesperrte-belege-streichen.ts", "suche": "delete t.platformUrl", "ersetze": "void 0", "tests": ["npx tsx pipeline/check-prime-seite-je-staffel.ts"] },
+  { "name": "Termin fremder Titel verliert die Adresse", "datei": "pipeline/bau/gesperrte-belege-streichen.ts", "suche": "wegIstGesperrt(sperren, t.titleId, { url: t.platformUrl })", "ersetze": "sperren.length", "tests": ["npx tsx pipeline/check-prime-seite-je-staffel.ts"] },
+  { "name": "entfallener Weg wird nicht gemeldet", "datei": "pipeline/bau/gesperrte-belege-streichen.ts", "suche": "if (!bleibt.includes(s)) weg.push(", "ersetze": "if (bleibt.includes(s)) weg.push(", "tests": ["npx tsx pipeline/check-prime-seite-je-staffel.ts"] },
+  { "name": "13-schreiben ruft den Schritt nicht", "datei": "pipeline/bau/13-schreiben.ts", "suche": "entferneGesperrteWegeImBau(allTitles, [...releases, ...events])", "ersetze": "void 0", "tests": ["npx tsx pipeline/check-prime-seite-je-staffel.ts"] }
+]

@@ -5,6 +5,7 @@
   "pipeline/bau/03-4-tmdb-angebote.ts::uebernehmeTmdbAngebote": { "anzahl": 2, "pruefung": "toteAdressen" },
   "pipeline/bau/03-5-wege-von-hand.ts::ergaenzeWegeVonHand": { "anzahl": 2, "pruefung": "ohne", "grund": "Handdaten (Wege von Hand); vor 09-2, deren Linkprüfung tote Adressen entfernt" },
   "pipeline/bau/07-adn.ts::ergaenzeTitelAusTermin": { "anzahl": 1, "pruefung": "ohne", "grund": "Adresse aus dem ADN-Kalender desselben Laufs (Folge erscheint dort); vor 09-2" },
+  "pipeline/bau/gesperrte-belege-streichen.ts::entferneGesperrteWege": { "anzahl": 1, "pruefung": "ohne", "grund": "legt keinen Weg an: filtert nur die laut belege-entfernt.yaml (wegEntfaellt) gesperrten Wege heraus" },
   "pipeline/bau/09-1-0-joyn-justwatch.ts::ergaenzeJoynAusJustwatch": { "anzahl": 1, "pruefung": "toteAdressen" },
   "pipeline/bau/09-1-1-beleg-index.ts::ergaenzeZweiteAusgaben": { "anzahl": 1, "pruefung": "ohne", "grund": "Adresse aus Handbelegen mit available-Filter; vor 09-2" },
   "pipeline/bau/09-2-linkpruefung.ts::ergaenzeHandAdressen": { "anzahl": 1, "pruefung": "lautPruefungTot" },

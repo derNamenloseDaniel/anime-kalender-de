@@ -6,6 +6,8 @@ export interface BelegEntfernt {
   url: string
   grund: string
   entferntAm: string
+  /** Nicht nur die Sprachangabe: Der Weg auf diese Seite entfällt für den Titel, gleich welche Quelle ihn liefert. */
+  wegEntfaellt?: true
 }
 
 /** Wie `adressKern`, zusätzlich ohne Sprach-/Ländersegment (Disney+ führt dieselbe Seite als `/browse/…` und `/de-de/browse/…`). */

@@ -6,7 +6,7 @@ Ursache war nicht die Anzeige, sondern die Bestandsbauten: Jeder Bau holt `prime
 diese drei Antworten. **Faustregel:** Ein neuer Vollexport im Worker gehört hinter `ausCache`. Zweiter Posten war `SQL_LAEUFE_LAUFEND` (Statusanzeige, 443.000 Zeilen am Tag): Migration
 `043-lauf-laeuft-index.sql`.
 
-**Worker-Befehle, die funktionieren:** Ausliefern `cd worker && npx wrangler deploy --config wrangler.toml` (nur aus einem sauberen Stand von `origin/main`, z. B. eigener Worktree).
+**Worker-Befehle, die funktionieren:** Ausliefern erledigt seit 24.12.2026 `newsletter-ausliefern.yml` ([Ablauf](newsletter-worker-liefert-sich-selbst-aus-24-12-2026.md)); nur als Notweg von Hand: `cd worker && npx wrangler deploy --config wrangler.toml` (nur aus einem sauberen Stand von `origin/main`, z. B. eigener Worktree).
 Migrationen: `CI=true npx wrangler d1 migrations apply DB --remote --config wrangler.toml` — **mit der Bindung `DB` und `--config wrangler.toml`**: `anime-kalender` als Name scheitert mit
 „Couldn't find a D1 DB … in your wrangler.jsonc". Eine Schemaänderung an der Produktionsdatenbank lehnt das Berechtigungssystem ohne ausdrücklichen Auftrag ab (04.10.2026, Daniel danach:
 „den wrangler command kannst du doch ausführen … mach den aufruf"); mit dem Auftrag lief sie durch.

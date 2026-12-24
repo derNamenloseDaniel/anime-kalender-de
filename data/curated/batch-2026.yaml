@@ -343,6 +343,7 @@
   platform: crunchyroll
   releaseType: batch
   dateMeaning: available-from
+  sprache: omu # 23.12.: „Episode 1 bis 150 (OmU)“, „Die deutsche Synchronfassung war zuvor bereits vorhanden“; neu ist nur OmU
   schedule:
     firstEpisodeDate: "2026-11-12"
     estimated: true
@@ -374,6 +375,7 @@
   platform: crunchyroll
   releaseType: batch
   dateMeaning: available-from
+  sprache: omu # 23.12.: „Episode 151 bis 235 (OmU)“, „zuvor nur mit deutscher Synchronisation“; neu ist nur OmU
   schedule:
     firstEpisodeDate: "2026-12-09"
     estimated: true

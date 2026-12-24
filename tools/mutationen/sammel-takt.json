@@ -1,6 +1,6 @@
 [
   {"name":"Kontrolle (unmutiert)","aenderungen":[],"tests":["npx tsx pipeline/check-sammel-takt.ts"]},
-  {"name":"Alte Fehlerzeile: Eintrag ohne Takt übernommen","aenderungen":[{"datei":"pipeline/lib/sammelartikel.ts","suche":"...mitTakt(e, feld, vermerke)","ersetze":"...e","zeile":230}],"tests":["npx tsx pipeline/check-sammel-takt.ts"]},
+  {"name":"Alte Fehlerzeile: Eintrag ohne Takt übernommen","aenderungen":[{"datei":"pipeline/lib/sammelartikel.ts","suche":"...mitTakt(e, feld, vermerke)","ersetze":"...e","zeile":232}],"tests":["npx tsx pipeline/check-sammel-takt.ts"]},
   {"name":"Hinweise werden nicht gesammelt","aenderungen":[{"datei":"pipeline/lib/sammelartikel.ts","suche":"if (f[1] === 'Hinweis') feld.hinweise.push(f[2]!)","ersetze":"","zeile":220}],"tests":["npx tsx pipeline/check-sammel-takt.ts"]},
   {"name":"Übersicht wird nicht gelesen","aenderungen":[{"datei":"pipeline/lib/sammelartikel.ts","suche":"wochentaktVermerke(zeilen)","ersetze":"wochentaktVermerke([])","zeile":183}],"tests":["npx tsx pipeline/check-sammel-takt.ts"]},
   {"name":"Vermerk auch mitten in der Zeile","aenderungen":[{"datei":"pipeline/lib/sammel-takt.ts","suche":"/\\(wöchentlich\\)$/i","ersetze":"/\\(wöchentlich\\)/i","zeile":14}],"tests":["npx tsx pipeline/check-sammel-takt.ts"]},

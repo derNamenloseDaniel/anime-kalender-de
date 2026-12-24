@@ -43462,3 +43462,13 @@
   checkedAt: '2026-12-23'
   zweiteQuelle: "Meldung vom 23.12.2026 beim Ansehen: keine deutsche Tonspur"
   note: "Tonspuren: 日本語 — Amazon-Seite 0UB4SA78D8SYA59JN6RTWUCQ40: alle 12 Folgen geprüft (ohne Abo gelesen), Abos: aniversede, crunchyrollde, zugang=abo, gti=amzn1.dv.gti.fff5a93d-9b0c-4d3f-9d20-f5f3eda5fd30 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe allein ist hier kein Beleg; Anime2You (21.12.) und JustWatch nennen Deutsch"
+
+# --- Aus dem Browser gemeldet, abgeholt am 2026-12-24 ---
+
+- anilistId: 104721
+  title: "Laidbackers"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CHMG2CZK
+  available: false
+  checkedAt: '2026-12-24'
+  note: "Amazon-Seite B0CHMG2CZK: alle 0 Folgen geprüft, Abos: keine Angabe"

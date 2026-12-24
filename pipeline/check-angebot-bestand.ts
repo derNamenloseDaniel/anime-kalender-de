@@ -9,6 +9,7 @@ import type { Release, ReleaseEvent, Title } from '../shared/types.ts'
 import { STICHTAG_AB } from './bau/angebot-stichtag.ts'
 import { releasesOhneQuelle } from './lib/release-ohne-quelle.ts'
 import { erstausgabeBeimAnbieterBis } from '../shared/verlag-anbieter.ts'
+import { istNurUntertitel } from '../shared/nur-deutsch.ts'
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
@@ -20,11 +21,15 @@ const lies = <T>(datei: string): T => JSON.parse(readFileSync(new URL(`../public
 
 console.log('\n„Im Angebot seit“ im Bestand:')
 {
-  const releases = lies<Release[]>('releases.json').filter((r) => r.dateMeaning === 'available-from' && !r.widerlegt && r.schedule?.firstEpisodeDate)
+  const katalog = lies<Release[]>('releases.json').filter((r) => r.dateMeaning === 'available-from' && !r.widerlegt && r.schedule?.firstEpisodeDate)
+  /* Kommt nur die Untertitelfassung dazu (`sprache: omu`), steht nichts im Kalender (Conan 1–150 und 151–235, PR 7958). */
+  const releases = katalog.filter((r) => !istNurUntertitel(r))
   const termine = new Map(lies<ReleaseEvent[]>('events.json').map((e) => [e.releaseSlug, e]))
   const kern = new Set(lies<Title[]>('titles-core.json').map((t) => t.id))
   const ohneTermin = releases.filter((r) => !termine.has(r.slug)).map((r) => r.slug)
   pruefe(`alle ${releases.length} Katalog-Releases haben einen Termin`, releases.length > 0 && !ohneTermin.length, ohneTermin.slice(0, 5))
+  const omuMitTermin = katalog.filter((r) => istNurUntertitel(r) && termine.has(r.slug)).map((r) => r.slug)
+  pruefe('kein Katalog-Release nur mit Untertiteln hat einen Termin', !omuMitTermin.length, omuMitTermin.slice(0, 5))
   const ohneMarke = releases.filter((r) => termine.has(r.slug) && !termine.get(r.slug)!.imAngebot && !termine.get(r.slug)!.erstausgabe).map((r) => r.slug)
   pruefe('jeder dieser Termine trägt „imAngebot“ oder „erstausgabe“', !ohneMarke.length, ohneMarke.slice(0, 5))
   const beides = [...termine.values()].filter((e) => e.imAngebot && e.erstausgabe).map((e) => e.id)

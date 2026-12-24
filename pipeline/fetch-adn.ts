@@ -26,6 +26,8 @@ import { archivDeutschImFenster, kalenderUrteil, kalenderVideos, nichtImKatalog,
 import { episodeAus, katalogNachfuehren, mitFrischenFolgen, sortiereFolgen, toBerlin, type AdnListenEintrag, type AdnVideo } from './lib/adn-folgen.ts'
 import { adnWeg, herkunftZeile, wegZeile } from './lib/adn-weg.ts'
 import { holeAdnNews } from './lib/adn-news.ts'
+import { archivFolgen, merkeWechsel, UNGEKLAERT_DATEI, wechselAufVde } from './lib/adn-ungeklaert.ts'
+import { ladeVdeHistorie } from './lib/adn-vde-historie.ts'
 import { istFranzoesischeSeite, istFranzoesischeSicht, type KatalogAuskunft, katalogBilanzZeile, mitWiederholung, gefragt, riegelBilanz, schreibeArchiv, verworfen, WIEDERHOLUNG_WARTE_MS } from './lib/adn-sprachriegel.ts'
 import { katalogMitFrist, type LeerZaehler } from './lib/adn-katalog-frist.ts'
 import { baueWarteschlange, fragWarteschlange, warteschlangeZeile } from './lib/adn-katalog-warteschlange.ts'
@@ -142,7 +144,15 @@ const LEER_FOLGE = 'data/adn-leer-folge.json'
  * Größe in der Historie.
  */
 function archiviereSerie(showId: number, videos: AdnVideo[]): boolean {
-  return schreibeArchiv(ARCHIV_DIR, showId, videos)
+  const alt = archivFolgen(ARCHIV_DIR, showId)
+  if (!schreibeArchiv(ARCHIV_DIR, showId, videos)) return false
+  const wechsel = wechselAufVde(alt, videos, ladeVdeHistorie()[String(showId)])
+  const sprung = wechsel ? merkeWechsel(showId, wechsel) : []
+  if (sprung.length) {
+    warn(`ADN ${showId}: Sprung auf vde — ${sprung.length} Folgen als ungeklärt geführt (${UNGEKLAERT_DATEI}), bitte prüfen.`)
+    process.exitCode = 1
+  }
+  return true
 }
 
 /**

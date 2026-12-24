@@ -23,7 +23,7 @@ const folgenKennung = (url: string): string | undefined => /crunchyroll\.com\/(?
 
 const namenVon = (t: Title) => [t.titleDe, t.titleEn, t.titleRomaji].filter((n): n is string => Boolean(n))
 
-const mehrereFolgen = (t: Title): boolean => t.format !== 'MOVIE' && (t.episodes ?? 0) > 1
+const mehrereFolgen = (t: Title): boolean => t.format !== 'MOVIE' && Number(t.episodes) > 1
 
 /** Die Reihenadresse zur Folge, wenn ein Block der Folge zum Titel passt und die Reihenseite nach dem jüngsten deutschen Abruf erreichbar ist. */
 function reihenAdresse(t: Title, seriesId: string | undefined, bloecke: ReadonlySet<string>, abrufe: readonly CrSerie[]): string | undefined {

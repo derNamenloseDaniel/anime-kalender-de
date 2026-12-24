@@ -39,16 +39,21 @@ const serien = [
   /* Umgekehrt: der jüngste deutsche Abruf ist gut. */
   serie(CR('DA1'), 'DA', '2026-10-01', 'Da', 'DA1', { nichtVerfuegbar: true }),
   serie(CR('DA2'), 'DA', '2026-11-01', 'Da', 'DA1'),
+  /* Der jüngste Abruf steht in der Mitte und meldet die Seite als fehlend. */
+  serie(CR('MITTE1'), 'MITTE', '2026-10-01', 'Mitte', 'MITTE1'),
+  serie(CR('MITTE2'), 'MITTE', '2026-12-01', 'Mitte', 'MITTE1', { nichtVerfuegbar: true }),
+  serie(CR('MITTE3'), 'MITTE', '2026-11-01', 'Mitte', 'MITTE1'),
 ]
 const befund = (seriesId: string, herkunft = 'video') => ({ herkunft, dub: true, seriesId, geprueftAm: '2026-12-14' })
 const offene = {
   [CR('NULL1')]: befund('GATE'),
   'https://www.crunchyroll.com/de/watch/NULL1/link-slug': befund('GATE'),
   [CR('TOT1')]: { herkunft: 'tot', geprueftAm: '2026-11-30', grund: 'Videokennung TOT1 gibt es nicht mehr' },
-  [CR('TOT2')]: { herkunft: 'tot' },
+  [CR('TOT2')]: { herkunft: 'tot', seriesId: 'GRIM' },
   [CR('EINS1')]: befund('TAKA'),
   [CR('WEG1')]: befund('WEG'),
   [CR('DA1')]: befund('DA'),
+  [CR('MITTE1')]: befund('MITTE'),
   [CR('OHNE1')]: { herkunft: 'video', dub: true },
   [CR('FREMD1')]: befund('GATE'),
   'https://www.crunchyroll.com/de/reihe-850036': { herkunft: 'tot' },
@@ -85,7 +90,9 @@ try {
   ])
   const allein = titel(900004, 'Grimgar', [weg(CR('TOT2'))])
   const alleinE = lauf(allein).entfernt[0]
-  erwarte('tot ohne Grund: letzter Weg, Ersatzwortlaut, kein Prüftag', [alleinE?.letzterWeg, alleinE?.grund, alleinE?.geprueftAm], [true, 'Adresse führt ins Leere (fetch-crunchyroll-offene)', null])
+  erwarte('tot ohne Grund: letzter Weg, Ersatzwortlaut, kein Prüftag', [alleinE?.letzterWeg, alleinE?.grund, alleinE?.geprueftAm, alleinE?.seriesId], [true, 'Adresse führt ins Leere (fetch-crunchyroll-offene)', null, 'GRIM'])
+  const namenlos = { id: 900006, format: 'TV', episodes: 12, streams: [weg(CR('TOT1'))] } as unknown as Title
+  erwarte('ohne jeden Namen nennt der Eintrag die Kennung', lauf(namenlos).entfernt[0]?.titel, '900006')
 
   const staffel = titel(900005, 'Takagi-san: Staffel 2', [weg(CR('EINS1'))])
   const staffelE = lauf(staffel)
@@ -101,6 +108,7 @@ try {
     ['unbekannte Folge', titel(900015, 'Steins;Gate 0', [weg(CR('NIX1'))])],
     ['ohne Serienkennung', titel(900016, 'Steins;Gate 0', [weg(CR('OHNE1'))])],
     ['Reihe zuletzt nicht verfügbar', titel(900017, 'Weg', [weg(CR('WEG1'))])],
+    ['jüngster Abruf in der Mitte nicht verfügbar', titel(900023, 'Mitte', [weg(CR('MITTE1'))])],
     ['kein Block der Folge passt zum Titel', titel(900018, 'Steins;Gate 0', [weg(CR('FREMD1'))])],
     ['Film-Titel zur Folge passt zu keinem Block', titel(900019, 'Anderes Werk', [weg(CR('NULL1'))])],
   ]
@@ -121,6 +129,14 @@ try {
   lauf(fremdeReihe)
   erwarte('andere Reihe oder andere Plattform zählt nicht als schon da', urls(fremdeReihe), ['https://www.crunchyroll.com/de/series/ANDERS', REIHE, REIHE])
 
+  /* Ohne die Dateien läuft Schritt 13 weiter und ändert nichts. */
+  const leer = [titel(900033, 'Grimgar', [weg(CR('TOT1'))])]
+  const still = console.log
+  console.log = () => {}
+  bereinigeCrFolgenwege(leer, [])
+  console.log = still
+  erwarte('ohne data/-Dateien bleibt der Weg', urls(leer[0]!), [CR('TOT1')])
+
   /* Schritt 13 liest beide Dateien und merkt die Entfernung. */
   writeFileSync(join(kulisse, 'data', 'crunchyroll-offene.json'), JSON.stringify(offene))
   writeFileSync(join(kulisse, 'data', 'crunchyroll-dub.json'), JSON.stringify({ serien }))
@@ -133,6 +149,7 @@ try {
   console.log = altLog
   erwarte('Bau: ersetzt und entfernt', bau.map(urls), [[REIHE], [], []])
   erwarte('Bau: Entfernungen im Gedächtnis, Vorhandenes bleibt', gemerkt.map((g) => g.titleId), [1, 900031, 900032])
+  erwarte('Bau: Entfernt-Tag ist ein Datum (die Sperrfrist hängt daran)', /^\d{4}-\d{2}-\d{2}$/.test(String(gemerkt[1]?.entferntAm)), true)
   erwarte('Bau: Zahlen und jeder Fall im Protokoll', [zeilen.some((z) => z.includes('1 durch die Reihe ersetzt, 2 entfernt')), [900030, 900031, 900032].every((id) => zeilen.some((z) => z.includes(`${id}: `)))], [true, true])
 
   /* Verdrahtung: unbedingt, nach der Belegart (dub und dubBeleg stehen) und vor der Auslieferung. */

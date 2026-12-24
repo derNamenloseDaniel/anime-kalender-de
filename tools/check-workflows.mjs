@@ -108,6 +108,7 @@ const HANDGEPFLEGT = new Set([
   'data/tmdb-von-hand.yaml',
   'data/adn-staffelzuordnung.yaml',
   'data/belege-entfernt.yaml',
+  'data/wege-gewollt-entfernt.yaml',
   'data/synchron-forum-treffer.yaml',
   'data/netflix-fremde-meldungen.json',
   'data/joyn-luecke-ausnahmen.json',

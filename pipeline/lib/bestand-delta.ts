@@ -213,7 +213,7 @@ function titelOhneBeleg(titelWeg: number, kanalTitel: number, belegAbzug: number
 }
 
 /** Die Zeilen, die das Urteil bilden: `kopf` (Titel, Urteile) steht vor den Rahmenzahlen, `je` (je Anbieter) danach. */
-interface Teilbefunde {
+export interface Teilbefunde {
   kopf: Befund
   je: Befund
 }
@@ -232,7 +232,10 @@ function titelAbgang(weg: number, verschoben: string[], zusammengelegt: string[]
 /** Unterschied einer Zählkennzahl zur vorigen Zeile. */
 const differenz = (jetzt: Kennzahlen, vorher: Kennzahlen) => (feld: keyof Kennzahlen) => (jetzt[feld] as number) - (vorher[feld] as number)
 
-/** Titel, Urteile und Anbieter aus den Zählern: Rückgang minus so viele Erklärungen, wie bekannt sind. */
+/**
+ * Titel, Urteile und Anbieter aus den Zählern: Rückgang minus so viele Erklärungen, wie bekannt sind. Nur der Rückfall, wenn die Wege
+ * nicht einzeln vergleichbar sind (Pendeln, kein passender Vergleichsstand): Summen verschweigen Verluste, die ein Gewinn ausgleicht.
+ */
 function zaehlerBefunde(
   jetzt: Kennzahlen,
   vorher: Kennzahlen,
@@ -282,6 +285,8 @@ function zaehlerBefunde(
  *
  * Die Schwellen sind bewusst niedrig: Lieber eine Zeile zu viel in der Historie
  * als ein stiller Verlust. Wer sie liest, entscheidet — die Datei urteilt nicht.
+ *
+ * `einzeln` sind die Zeilen aus den einzeln eingeordneten Verlusten (`verlustBefunde`, `bestand-verluste.ts`); fehlen sie, zählt `zaehlerBefunde`.
  */
 export function findeAuffaelliges(
   jetzt: Kennzahlen,
@@ -290,10 +295,11 @@ export function findeAuffaelliges(
   gruende: Record<string, string> = {},
   link: LinkAbgaenge = { begruendet: [], unerklaert: [] },
   zusammengelegt: string[] = [],
+  einzeln?: Teilbefunde,
 ): Befund {
   if (!vorher) return { auffaellig: [], erklaert: [] }
   const d = differenz(jetzt, vorher)
-  const { kopf, je } = zaehlerBefunde(jetzt, vorher, verschoben, gruende, link, zusammengelegt)
+  const { kopf, je } = einzeln ?? zaehlerBefunde(jetzt, vorher, verschoben, gruende, link, zusammengelegt)
   const auffaellig = [...kopf.auffaellig]
   if (d('termine') < -20) auffaellig.push(`${-d('termine')} Termine weniger`)
   /*
@@ -404,7 +410,7 @@ function verschobenErklaerung(anbieter: string, rest: number, link: LinkAbgaenge
 }
 
 /** Schlüssel der Belege, die `data/belege-entfernt.yaml` seit der vorigen Zeile neu entzieht; ohne das Feld in einer der Zeilen nichts. */
-function neueBelege(jetzt: Kennzahlen, vorher: Kennzahlen): string[] {
+export function neueBelege(jetzt: Kennzahlen, vorher: Kennzahlen): string[] {
   if (!vorher.entfernteBelege || !jetzt.entfernteBelege) return []
   const alt = new Set(vorher.entfernteBelege)
   return jetzt.entfernteBelege.filter((k) => !alt.has(k))

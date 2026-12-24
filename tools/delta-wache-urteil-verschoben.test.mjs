@@ -13,6 +13,7 @@ import { fileURLToPath } from 'node:url'
 import { findeAuffaelliges } from '../pipeline/lib/bestand-delta.ts'
 import { andererBesitzer, betroffeneZeilen } from '../pipeline/lib/bestand-betroffen.ts'
 import { linkAbgaenge } from '../pipeline/lib/bestand-link-abgang.ts'
+import { klassifiziereVerluste } from '../pipeline/lib/bestand-verluste.ts'
 
 const wurzel = join(dirname(fileURLToPath(import.meta.url)), '..')
 const S3 = 'https://animationdigitalnetwork.com/de/video/427-sailor-moon?s=3'
@@ -101,11 +102,17 @@ const netflix = findeAuffaelliges(kz({ verweise: 2592, mitUrteil: 2122, titelMit
 assert.ok(netflix.auffaellig.includes('netflix: 1 Synchro-Belege weniger'), netflix.auffaellig.join(' | '))
 
 // --- betroffen: Titel mit Kennung, verschoben gegen weg -----------------------------------------------------------------
-assert.deepEqual(betroffeneZeilen(vorher, verschoben), ['Pretty Guardian Sailor Moon Crystal Season III (21462) · adn · Synchro-Beleg verschoben zu Sailor Moon S (532)'])
-assert.deepEqual(betroffeneZeilen(vorher, [crystal(adn(S3, false)), sailorS(adn(S3))]), ['Pretty Guardian Sailor Moon Crystal Season III (21462) · adn · Synchro-Urteil jetzt Nein'], 'bleibender Weg mit anderem Urteil ist nicht verschoben')
-assert.deepEqual(betroffeneZeilen(vorher, verloren), [
-  'Pretty Guardian Sailor Moon Crystal Season III (21462) · adn · Synchro-Beleg weg',
-  'Sailor Moon S (532) · adn · Synchro-Beleg weg',
+/** Quellen, die nichts erklären. */
+const KEINE = { handNein: () => undefined, entzogen: () => undefined, linkTot: () => undefined, kanal: new Set(), protokoll: [], seit: '2026-11-01', ohneSynchro: () => new Set(), umgeleitet: () => new Set() }
+const zeilenVon = (vorher, jetzt, befund) => betroffeneZeilen(klassifiziereVerluste(vorher, jetzt, KEINE), befund)
+const CRYSTAL = `Pretty Guardian Sailor Moon Crystal Season III (21462) · adn · erklärt (verschoben): ${S3} (jetzt bei Sailor Moon S (532)`
+assert.deepEqual(zeilenVon(vorher, verschoben), [`${CRYSTAL}, führte ihn schon vorher)`])
+assert.deepEqual(zeilenVon([crystal(adn(S3)), sailorS()], verschoben), [`${CRYSTAL})`], 'neuer Besitzer: ohne Zusatz')
+assert.deepEqual(zeilenVon(vorher, [crystal(adn(S3, false)), sailorS(adn(S3))]), [`${CRYSTAL}, führte ihn schon vorher, hier Nein)`], 'der Weg steht hier noch, ohne Ja: das steht dabei')
+assert.deepEqual(zeilenVon(vorher, [crystal(), sailorS(adn(S1))]).length, 2, 'der andere hält nur Staffel 1: beide verloren')
+assert.deepEqual(zeilenVon(vorher, verloren), [
+  `Pretty Guardian Sailor Moon Crystal Season III (21462) · adn · Synchro-Beleg weg: ${S3}`,
+  `Sailor Moon S (532) · adn · Synchro-Beleg weg: ${S3}`,
 ])
 
 // --- Prozess: bestand-historie.ts gegen ein Wegwerf-Repo ------------------------------------------------------------------
@@ -137,9 +144,9 @@ try {
   const z = starte(baue('verschoben', verschoben))
   assert.equal(z.auffaellig, undefined, 'Prozess: verschoben ist nicht rot')
   assert.equal(z.betroffen, undefined)
-  assert.ok(z.erklaert.some((t) => t.startsWith('adn: Weg verschoben – Pretty Guardian Sailor Moon Crystal Season III (21462)') && t.endsWith('→ Sailor Moon S (532)')), JSON.stringify(z.erklaert))
+  assert.deepEqual(z.erklaert, ['1 Titel ohne Synchro-Beleg, jeder Weg erklärt', `1 Synchro-Wege: an einen anderen Titel verschoben – adn Pretty Guardian Sailor Moon Crystal Season III (21462): ${S3} (jetzt bei Sailor Moon S (532), führte ihn schon vorher)`])
   const v = starte(baue('verloren', verloren))
-  assert.ok(v.auffaellig.includes('adn: alle 2 Synchro-Belege weg'), JSON.stringify(v.auffaellig))
+  assert.deepEqual(v.auffaellig, ['2 Titel ohne Synchro-Beleg', 'adn: 2 Synchro-Belege verloren'])
   assert.equal(v.erklaert, undefined, 'Prozess: verloren erklärt nichts')
   assert.ok(v.betroffen.some((t) => t.includes('Sailor Moon S (532)')), 'betroffen nennt Titel und Kennung')
 } finally {

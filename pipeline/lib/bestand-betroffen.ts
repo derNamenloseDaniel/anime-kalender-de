@@ -3,8 +3,8 @@
  * nicht erkennen, dass Naruto Shippuden, Made in Abyss u. a. zu Unrecht ihre Streams verloren. Reine Funktionen ohne Dateizugriff
  * und ohne `js-yaml`: `delta-pruefen.mjs` läuft in `delta-wache.yml` ohne `npm ci`.
  */
-import { anzeigeName } from '../../shared/titles.ts'
 import type { Title } from '../../shared/types.ts'
+import type { Verluste } from './bestand-verluste.ts'
 import { sperrKern } from './sperr-kern.ts'
 
 type Bestand = Pick<Title, 'id' | 'titleDe' | 'titleEn' | 'titleRomaji' | 'streams'>
@@ -17,6 +17,22 @@ const schluessel = (platform: string, url: string | undefined): string => `${pla
 /** Der Parameterteil: bei ADN steht die Staffel dort (`?s=3`), `sperrKern` schneidet ihn ab. */
 const parameter = (url: string | undefined): string => (url ?? '').split('?')[1]?.toLowerCase() ?? ''
 
+/** Die Staffel im Parameter (ADN `?s=3`), sonst leer. Belege und Entzüge vergleichen nur sie; andere Parameter sind Beiwerk. */
+export const staffelParameter = (url: string | undefined): string => /[?&]s=(\d+)/i.exec(url ?? '')?.[1] ?? ''
+
+/** Ein Weg beim Anbieter samt Parameterteil: „Anbieter|Adresskern|Parameter“. */
+export const wegKern = (platform: string, url: string | undefined): string => `${schluessel(platform, url)}|${parameter(url)}`
+
+/**
+ * Derselbe Weg am selben Titel: gleiche Seite, und der Parameter ist gleich oder fehlt auf einer Seite. ADN-Wege wechseln zwischen
+ * `…/347-death-parade?s=1` und derselben Seite ohne Staffel (24.12.2026); zwei genannte Staffeln bleiben verschieden.
+ */
+export function derselbeWeg(a: string, b: string): boolean {
+  const [i, j] = [a.lastIndexOf('|'), b.lastIndexOf('|')]
+  const [pa, pb] = [a.slice(i + 1), b.slice(j + 1)]
+  return a.slice(0, i) === b.slice(0, j) && (pa === pb || !pa || !pb)
+}
+
 /**
  * Der andere Titel, der dieselbe Adresse beim selben Anbieter mit Synchro-Urteil Ja führt (Weg verschoben, nicht verloren; Sailor Moon S=3,
  * 10.11.2026). Der Parameterteil zählt mit: Hält ein Titel nur `?s=1` derselben Serie, ist `?s=3` nicht verschoben.
@@ -28,31 +44,18 @@ export function andererBesitzer(jetzt: readonly Bestand[], platform: string, url
 }
 
 /**
- * Was seit `vorher` einem Titel fehlt: der Titel selbst, ein Synchro-Beleg (`dub === true`), dessen Weg weg ist, oder dessen Urteil
- * nicht mehr Ja ist. `befundZu` liefert je Adresse einen Zusatz (z. B. den link-check-Status).
+ * Die Verluste eines Laufs als Zeilen: zuerst entfernte Titel und unbelegte Wege (rot), danach die erklärten. `befundZu` liefert je
+ * Adresse einen Zusatz (z. B. den link-check-Status) für die unbelegten.
  */
-export function betroffeneZeilen(vorher: readonly Bestand[], jetzt: readonly Bestand[], befundZu: (url: string) => string | undefined = () => undefined): string[] {
-  const neu = new Map(jetzt.map((t) => [t.id, t]))
-  const zeilen: string[] = []
-  for (const t of vorher) {
-    const name = `${anzeigeName(t)} (${t.id})`
-    const nun = neu.get(t.id)
-    if (!nun) {
-      zeilen.push(`${name} · Titel entfernt`)
-      continue
-    }
-    for (const s of t.streams ?? []) {
-      if (s.dub !== true) continue
-      const rest = (nun.streams ?? []).find((n) => schluessel(n.platform, n.url) === schluessel(s.platform, s.url))
-      const zusatz = befundZu(s.url)
-      const grund = zusatz ? ` (${zusatz})` : ''
-      const neuer = rest ? undefined : andererBesitzer(jetzt, s.platform, s.url, t.id)
-      if (neuer) zeilen.push(`${name} · ${s.platform} · Synchro-Beleg verschoben zu ${anzeigeName(neuer)} (${neuer.id})`)
-      else if (!rest) zeilen.push(`${name} · ${s.platform} · Synchro-Beleg weg${grund}`)
-      else if (rest.dub !== true) zeilen.push(`${name} · ${s.platform} · Synchro-Urteil jetzt ${rest.dub === false ? 'Nein' : 'offen'}${grund}`)
-    }
+export function betroffeneZeilen(v: Verluste, befundZu: (url: string) => string | undefined = () => undefined): string[] {
+  const aus = v.titel.filter((t) => t.art === 'weg').map((t) => `${t.name} (${t.id}) · Titel entfernt`)
+  for (const w of v.wege.filter((x) => x.klasse === 'unbelegt')) {
+    const was = w.jetzt === 'weg' ? 'Synchro-Beleg weg' : `Synchro-Urteil jetzt ${w.jetzt}`
+    const zusatz = [w.grund, befundZu(w.url)].filter(Boolean).join('; ')
+    aus.push(`${w.name} (${w.id}) · ${w.anbieter} · ${was}: ${w.url}${zusatz ? ` (${zusatz})` : ''}`)
   }
-  return zeilen
+  for (const w of v.wege.filter((x) => x.klasse !== 'unbelegt')) aus.push(`${w.name} (${w.id}) · ${w.anbieter} · erklärt (${w.klasse}): ${w.url} (${w.grund})`)
+  return aus
 }
 
 /** Die ersten `max` Zeilen, danach „… und N weitere“. */

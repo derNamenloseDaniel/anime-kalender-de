@@ -25,6 +25,10 @@
  * verlorenen Belegen — beides sieht in einer Zahl gleich aus. Deshalb steht in
  * `auffaellig` im Klartext, was zu prüfen wäre.
  *
+ * **Jeder verlorene Weg wird einzeln eingeordnet (24.12.2026, `lib/bestand-verluste.ts`), in jedem Lauf.** Summen verschwiegen 12
+ * verlorene Joyn-Wege, weil 12 andere dazukamen. Dafür trägt die Zeile `stand` (Prüfsumme der Titeldatei, gegen die der nächste Lauf
+ * vergleicht), `verloren` (was ohne Beleg fehlt) und `zurueck` (früher Verlorenes, das wieder da ist).
+ *
  * **Verworfene Läufe zählen nicht (19.10.2026).** Die Zeile entsteht vor der Entscheidung von `commit-data.sh`. Wird der Bau
  * danach nicht ausgeliefert oder ohne Titel neu gebaut, markieren `--verwerfen` bzw. `--ersetzen` sie mit `verworfen: true`;
  * Vergleich und Wache überspringen sie (`pipeline/lib/historie-zeilen.ts`).
@@ -40,22 +44,26 @@
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import type { Title } from '../shared/types.ts'
-import { belegGruende, findeAuffaelliges, kanalTitelMenge, messen, type Kennzahlen, type LinkAbgaenge } from './lib/bestand-delta.ts'
-import { betroffeneZeilen, kuerzeZeilen } from './lib/bestand-betroffen.ts'
-import { bestandAusCommit, linkAbgaenge } from './lib/bestand-link-abgang.ts'
+import { belegGruende, entfernterBelegSchluessel, findeAuffaelliges, kanalTitelMenge, messen, neueBelege, type Kennzahlen, type LinkAbgaenge } from './lib/bestand-delta.ts'
+import { betroffeneZeilen, kuerzeZeilen, staffelParameter } from './lib/bestand-betroffen.ts'
+import { bestandAusCommit, handBelegFuer, linkAbgaenge, linkLage } from './lib/bestand-link-abgang.ts'
+import { klassifiziereVerluste, verlorenAus, verlustBefunde, wiederDa, type ProtokollEintrag, type Quellen, type Verluste } from './lib/bestand-verluste.ts'
+import { vergleichsstand } from './lib/bestand-vergleichsstand.ts'
+import { ladeGewollteWege } from './lib/wege-gewollt-entfernt.ts'
 import { juengsteJeKern, type LinkBefund } from './lib/link-befund.ts'
 import { ladeGewerteteBefunde } from './lib/netflix-404-gate.ts'
-import { todayIso } from '../shared/time.ts'
+import { todayIso, toIsoDate } from '../shared/time.ts'
 import { ladeVonHandBelegtAm } from './lib/verweise-von-hand.ts'
-import { ladeBelegeEntfernt } from './lib/belege-entfernt.ts'
-import { fehlendeTitelIds, titelAusCommit, verschobeneTitel, zusammengelegteTitel } from './lib/bestand-verschoben.ts'
-import { aufschluesselStand, kopfCommit } from './lib/historie-basis.ts'
-import { letzteGeltende, letzteVerwerfen } from './lib/historie-zeilen.ts'
+import { ladeBelegeEntfernt, sperrKern, type BelegEntfernt } from './lib/belege-entfernt.ts'
+import { fehlendeTitelIds, titelAusCommit, umgeleiteteKennungen, verschobeneTitel, zusammengelegteTitel } from './lib/bestand-verschoben.ts'
+import { aufschluesselStand, bestandsSumme, kopfCommit } from './lib/historie-basis.ts'
+import { geltendeZeilen, letzteVerwerfen, offeneVerluste } from './lib/historie-zeilen.ts'
 import { adressKern, ladeHandbelege } from './lib/dub-confirmed.ts'
 import { ROOT } from './lib/util.ts'
 
 const DATEI = resolve(ROOT, 'data/bestand-historie.jsonl')
 const DATEI_BELEGE_ENTFERNT = resolve(ROOT, 'data/belege-entfernt.yaml')
+const DATEI_GEWOLLT = resolve(ROOT, 'data/wege-gewollt-entfernt.yaml')
 
 const args = process.argv.slice(2)
 const laufName = args[args.indexOf('--lauf') + 1] ?? process.env.GITHUB_WORKFLOW ?? 'lokal'
@@ -72,31 +80,78 @@ function lies<T>(pfad: string, vorgabe: T): T {
   }
 }
 
-let titelGelesen: Title[] | undefined
-
-/** Der ausgelieferte Hauptbestand, einmal je Lauf gelesen. */
-function titelJetzt(): Title[] {
-  if (!titelGelesen) {
-    const roh = lies<Title[] | Record<string, Title>>('public/data/titles.json', [])
-    titelGelesen = Array.isArray(roh) ? roh : Object.values(roh)
-  }
-  return titelGelesen
+/** Liest beim ersten Aufruf und behält das Ergebnis für den Lauf. */
+function einmal<T>(laden: () => T): () => T {
+  let wert: { t: T } | undefined
+  return () => (wert ??= { t: laden() }).t
 }
+
+/** Der ausgelieferte Hauptbestand. */
+const titelJetzt = einmal((): Title[] => {
+  const roh = lies<Title[] | Record<string, Title>>('public/data/titles.json', [])
+  return Array.isArray(roh) ? roh : Object.values(roh)
+})
+const handbelege = einmal(ladeHandbelege)
+const gewollteWege = einmal(() => ladeGewollteWege(DATEI_GEWOLLT))
+/** Beide Listen gewollter Entzüge: `belege-entfernt.yaml` sperrt den Beleg, `wege-gewollt-entfernt.yaml` erklärt nur. */
+const entzogene = einmal((): BelegEntfernt[] => [...ladeBelegeEntfernt(DATEI_BELEGE_ENTFERNT), ...gewollteWege().gueltig])
+const protokoll = einmal(() => lies<{ verweise?: ProtokollEintrag[]; belegWege?: ProtokollEintrag[] }>('data/verweise-entfernt.json', {}))
+const linkBefunde = einmal(() => juengsteJeKern(ladeGewerteteBefunde(todayIso()).befunde))
 
 function messenAusDateien(): Kennzahlen {
   return messen({
     titel: titelJetzt(),
     releases: lies<unknown[]>('public/data/releases.json', []),
     termine: lies<unknown[]>('public/data/events.json', []),
-    entfernt: lies<{ verweise?: unknown[]; belegWege?: unknown[] }>('data/verweise-entfernt.json', {}),
-    kanal: kanalTitelMenge(ladeHandbelege()),
-    belegeEntfernt: ladeBelegeEntfernt(DATEI_BELEGE_ENTFERNT),
+    entfernt: protokoll(),
+    kanal: kanalTitelMenge(handbelege()),
+    belegeEntfernt: entzogene(),
   })
 }
 
 /** Titel und Grund der gewollt entfernten Belege, für die ℹ-Zeilen der Wache. */
 function belegGruendeAusDateien(): Record<string, string> {
-  return belegGruende(ladeBelegeEntfernt(DATEI_BELEGE_ENTFERNT), titelJetzt())
+  return belegGruende(entzogene(), titelJetzt())
+}
+
+/** Was einen Verlust dieses Laufs erklären kann, aus den Dateien; teure Quellen erst, wenn ein Weg danach fragt. */
+function verlustQuellen(jetzt: Kennzahlen, vorher: Kennzahlen & { zeitpunkt: string }): Quellen {
+  const neu = new Set(neueBelege(jetzt, vorher))
+  const neuEntzogen = entzogene().filter((e) => neu.has(entfernterBelegSchluessel(e)))
+  const gleicherWeg = (a: string, b: string) => sperrKern(a) === sperrKern(b) && staffelParameter(a) === staffelParameter(b)
+  const hand = einmal(() => ({ belege: handbelege(), vonHandBelegtAm: ladeVonHandBelegtAm() }))
+  return {
+    handNein: (id, anbieter, url) => {
+      const b = handBelegFuer(handbelege().filter((x) => x.anilistId === id && staffelParameter(x.url) === staffelParameter(url)), id, anbieter, url)
+      return b && (b.available === false || b.dub === false) ? `Handbeleg ${b.checkedAt ?? 'ohne Datum'}: ${b.available === false ? 'nicht verfügbar' : 'kein Deutsch'}` : undefined
+    },
+    entzogen: (id, url) => neuEntzogen.find((e) => e.anilistId === id && gleicherWeg(e.url, url))?.grund,
+    linkTot: (id, anbieter, url) => {
+      const { b, tot } = linkLage(linkBefunde(), hand(), id, anbieter, url)
+      return tot ? `link-check ${b?.status} am ${b?.geprueftAm ?? '?'}` : undefined
+    },
+    kanal: kanalTitelMenge(handbelege()),
+    protokoll: [...(protokoll().verweise ?? []), ...(protokoll().belegWege ?? [])],
+    seit: toIsoDate(new Date(vorher.zeitpunkt)),
+    ohneSynchro: einmal(() => new Set(lies<Title[]>('public/data/ohne-synchro.json', []).map((t) => t.id))),
+    umgeleitet: einmal(() => new Set(umgeleiteteKennungen(lies<{ titel?: number[][] }>('data/kennungen.json', {}).titel ?? []))),
+  }
+}
+
+/** Die Verluste seit der vorigen Zeile, Weg für Weg; `passt` heißt, der Vergleichsstand trägt genau deren Zahlen. */
+function verlusteSeit(jetzt: Kennzahlen, vorher: Kennzahlen & { zeitpunkt: string }): { verluste: Verluste; passt: boolean } {
+  const { bestand, passt } = vergleichsstand(ROOT, vorher)
+  return { verluste: klassifiziereVerluste(bestand, titelJetzt(), verlustQuellen(jetzt, vorher)), passt }
+}
+
+/** Was die Wache nicht prüfen konnte, steht als Hinweis in der Zeile; ohne Lücke leer. */
+function luecken(seit: ReturnType<typeof verlusteSeit> | undefined): string[] {
+  const aus = gewollteWege().maengel.map((m) => `wege-gewollt-entfernt.yaml zählt nicht: ${m}`)
+  if (seit && !seit.passt) {
+    const offen = verlorenAus(seit.verluste).length
+    aus.push(`Wege nicht einzeln eingeordnet: kein lesbarer Stand passt zur vorigen Zeile, nur Zähler verglichen${offen ? ` (gegen den Ersatzstand fehlen ${offen} ohne Beleg)` : ''}`)
+  }
+  return aus
 }
 
 /** Titel, die seit dem letzten Commit aus dem Hauptbestand fehlen: verschoben nach `ohne-synchro.json`, gewollt zusammengelegt (`zuAk`) und die Kennungen aller; gelesen wird nur, wenn der Hauptbestand schrumpfte. */
@@ -114,19 +169,19 @@ function abgangSeitCommit(schrumpft: boolean, stand: string): { verschoben: stri
 /** Synchro-Belege, die seit dem letzten Commit fehlen, nach Linkprüfung begründet oder nicht; gelesen wird nur, wenn die Urteile sanken. */
 function linkAbgangSeitCommit(sinkt: boolean, stand: string): LinkAbgaenge {
   if (!sinkt) return { begruendet: [], unerklaert: [] }
-  const hand = { belege: ladeHandbelege(), vonHandBelegtAm: ladeVonHandBelegtAm() }
+  const hand = { belege: handbelege(), vonHandBelegtAm: ladeVonHandBelegtAm() }
   return linkAbgaenge(bestandAusCommit(ROOT, stand), titelJetzt(), ladeGewerteteBefunde(todayIso()).befunde, hand)
 }
 
 /** Titel, Anbieter und Änderung hinter einem roten Befund (höchstens 20 Zeilen); gelesen wird nur bei Befund. */
-function betroffenSeitCommit(rot: boolean, stand: string): string[] | undefined {
-  if (!rot) return undefined
+function betroffen(rot: boolean, verluste: Verluste | undefined): string[] | undefined {
+  if (!rot || !verluste) return undefined
   const jeKern = juengsteJeKern(lies<Record<string, LinkBefund>>('data/link-check.json', {}))
   const befundZu = (url: string) => {
     const b = jeKern.get(adressKern(url))
     return b ? `link-check: ${b.status} am ${b.geprueftAm ?? '?'}` : undefined
   }
-  const zeilen = kuerzeZeilen(betroffeneZeilen(bestandAusCommit(ROOT, stand), titelJetzt(), befundZu))
+  const zeilen = kuerzeZeilen(betroffeneZeilen(verluste, befundZu))
   return zeilen.length ? zeilen : undefined
 }
 
@@ -144,17 +199,27 @@ if (args.includes('--verwerfen') || args.includes('--ersetzen')) verwirfLetzte()
 
 if (!args.includes('--verwerfen')) {
   const jetzt = messenAusDateien()
-  const vorher = letzteGeltende(dateiText()) as (Kennzahlen & { zeitpunkt: string }) | null
+  const bisher = geltendeZeilen(dateiText())
+  const vorher = (bisher.at(-1) ?? null) as (Kennzahlen & { zeitpunkt: string }) | null
+  const seit = vorher ? verlusteSeit(jetzt, vorher) : undefined
+  const einzeln = seit?.passt ? seit.verluste : undefined
+  /* Rückfall auf die Zähler: Nur dann werden die Erklärungen dafür gelesen. */
+  const nurZaehler = !!vorher && !einzeln
   const stand = aufschluesselStand(ROOT, vorher)
-  const abgang = abgangSeitCommit(!!vorher && jetzt.titel < vorher.titel, stand)
-  const link = linkAbgangSeitCommit(!!vorher && jetzt.mitUrteil < vorher.mitUrteil, stand)
-  const { auffaellig, erklaert } = findeAuffaelliges(jetzt, vorher, abgang.verschoben, belegGruendeAusDateien(), link, abgang.zusammengelegt)
+  const abgang = abgangSeitCommit(nurZaehler && jetzt.titel < vorher.titel, stand)
+  const link = linkAbgangSeitCommit(nurZaehler && jetzt.mitUrteil < vorher.mitUrteil, stand)
+  const { auffaellig, erklaert } = findeAuffaelliges(jetzt, vorher, abgang.verschoben, belegGruendeAusDateien(), link, abgang.zusammengelegt, einzeln && verlustBefunde(einzeln))
+  erklaert.push(...luecken(seit))
+  const titelWeg = einzeln ? einzeln.titel.map((t) => t.id).slice(0, 10) : abgang.weg
+  const verloren = einzeln ? verlorenAus(einzeln) : []
+  const zurueck = wiederDa(offeneVerluste(bisher), titelJetzt())
 
   const zeile = {
     zeitpunkt: new Date().toISOString(),
     lauf: laufName,
     laufId,
     basis: kopfCommit(ROOT),
+    stand: bestandsSumme(ROOT),
     ...jetzt,
     delta: vorher
       ? {
@@ -169,8 +234,10 @@ if (!args.includes('--verwerfen')) {
       : null,
     auffaellig: auffaellig.length ? auffaellig : undefined,
     erklaert: erklaert.length ? erklaert : undefined,
-    betroffen: betroffenSeitCommit(!!vorher && auffaellig.length > 0, stand),
-    titelWeg: abgang.weg.length ? abgang.weg : undefined,
+    betroffen: betroffen(auffaellig.length > 0, seit?.verluste),
+    titelWeg: titelWeg.length ? titelWeg : undefined,
+    verloren: verloren.length ? verloren : undefined,
+    zurueck: zurueck.length ? zurueck : undefined,
   }
 
   appendFileSync(DATEI, JSON.stringify(zeile) + '\n')

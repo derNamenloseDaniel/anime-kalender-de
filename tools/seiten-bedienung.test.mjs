@@ -14,7 +14,7 @@ import { ausgenommen, pruefeLayout } from './seiten-bedienung/layout.mjs'
 import { browserPfad, laden, neueSeite, starteBrowser } from './seiten-bedienung/seite.mjs'
 import { gruppen, waehle } from './seiten-bedienung/titel.mjs'
 import { ansichtVon, icsTage } from './seiten-bedienung/verhalten.mjs'
-import { bericht, sammler } from './seiten-bedienung.mjs'
+import { abarbeiten, bericht, ergebnisDatei, nenne, reihenfolge, sammler } from './seiten-bedienung.mjs'
 
 const reine = () => {
   const zeilen = Array.from({ length: 9 }, (_, n) => ({ n, art: 'karte' }))
@@ -48,6 +48,27 @@ const berichtOhneDoppel = () => {
   s.melde('Woche', 320, [{ art: 'Tippziel', text: 'x' }])
   s.melde('News', 390, [{ art: 'Tippziel', text: 'x' }, { art: 'ohne Wirkung', text: 'y' }])
   assert.deepEqual(bericht(s), ['ohne Wirkung: y — News 390', 'Tippziel: x — Woche 320, News 390'])
+}
+
+/* Zeit reicht nur für ein Drittel: Über drei Tage kommt trotzdem jeder Auftrag dran, und das Ausgelassene wird benannt. */
+const rotation = async () => {
+  const gelaufen = new Set()
+  const liste = Array.from({ length: 10 }, (_, n) => ({ ansicht: 'A', breite: n, lauf: async () => gelaufen.add(n) }))
+  const tage = ['2026-12-24', '2026-12-25', '2026-12-26']
+  for (const tag of tage) {
+    const heute = reihenfolge(liste, tag)
+    assert.equal(new Set(heute).size, 10)
+    for (const a of heute.slice(0, 4)) await a.lauf()
+  }
+  assert.equal(gelaufen.size, 10)
+  assert.deepEqual(reihenfolge(liste, '1970-01-01').map((a) => a.breite), [0, 3, 6, 9, 1, 4, 7, 2, 5, 8])
+  assert.deepEqual(reihenfolge(liste, '1970-01-02').map((a) => a.breite), [1, 4, 7, 2, 5, 8, 0, 3, 6, 9])
+  const offen = [{ ansicht: 'Woche', breite: 1280 }, { ansicht: 'Titelpanel', breite: 390 }, { ansicht: 'Titelpanel', breite: 390 }].map((a) => ({ ...a, lauf: async () => assert.fail('nach dem Ende begonnen') }))
+  const ausgelassen = await abarbeiten(offen, Date.now() - 1, sammler())
+  assert.equal(nenne(ausgelassen), 'Woche 1280, Titelpanel 390 ×2')
+  const datei = ergebnisDatei(sammler(), { titel: [], ausgelassen, offen: [], sekunden: 1 })
+  assert.equal(datei.ausgelassen, 3)
+  assert.equal(datei.ausgelassenWas, 'Woche 1280, Titelpanel 390 ×2')
 }
 
 const KULISSE = `<!doctype html><html lang="de"><meta name="viewport" content="width=device-width"><body style="margin:0">
@@ -100,5 +121,6 @@ async function kulisse() {
 reine()
 titelGruppen()
 berichtOhneDoppel()
+await rotation()
 await kulisse()
 console.log('ok seiten-bedienung')

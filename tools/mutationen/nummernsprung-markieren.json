@@ -6,12 +6,12 @@
   },
   {
     "name": "pipeline/bau/13-schreiben.ts: Aufruf der Markierung entfällt",
-    "aenderungen": [{ "datei": "pipeline/bau/13-schreiben.ts", "suche": "  markiereNummernspruengeImBau(allTitles)\n", "ersetze": "", "zeile": 120 }],
+    "aenderungen": [{ "datei": "pipeline/bau/13-schreiben.ts", "suche": "  markiereNummernspruengeImBau(allTitles)\n", "ersetze": "", "zeile": 123 }],
     "tests": ["npx tsx pipeline/check-nummernsprung-markieren.ts"]
   },
   {
     "name": "pipeline/bau/13-schreiben.ts: Markierung mit leerer Titelliste",
-    "aenderungen": [{ "datei": "pipeline/bau/13-schreiben.ts", "suche": "markiereNummernspruengeImBau(allTitles)", "ersetze": "markiereNummernspruengeImBau([])", "zeile": 120 }],
+    "aenderungen": [{ "datei": "pipeline/bau/13-schreiben.ts", "suche": "markiereNummernspruengeImBau(allTitles)", "ersetze": "markiereNummernspruengeImBau([])", "zeile": 123 }],
     "tests": ["npx tsx pipeline/check-nummernsprung-markieren.ts"]
   },
   {

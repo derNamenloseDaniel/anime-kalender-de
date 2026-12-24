@@ -429,19 +429,6 @@
     ]
   },
   {
-    "name": "shared/anbieter-stand.ts: entferneKanalWege(titles, widerlegt, releases) → entfernt (44)",
-    "tests": [
-      "npx tsx pipeline/check-anbieter-stand.ts"
-    ],
-    "aenderungen": [
-      {
-        "datei": "shared/anbieter-stand.ts",
-        "suche": "entferneKanalWege(titles, widerlegt, releases)\n",
-        "ersetze": "\n"
-      }
-    ]
-  },
-  {
     "name": "shared/anbieter-stand.ts: if (quelle && !bestaetigtJeTitel.get(id)?.has(schluessel!)) w.gemeldet → entfernt (45)",
     "tests": [
       "npx tsx pipeline/check-anbieter-stand.ts"
@@ -494,54 +481,72 @@
     ]
   },
   {
-    "name": "pipeline/build.ts: const anbieterStand = kennzeichneGemeldet({ releases, events, titles,  → const anbieterStand = {} (49)",
+    "name": "pipeline/bau/13-schreiben.ts: Anbieter-Stand nie berechnet (49)",
     "tests": [
       "npx tsx pipeline/check-anbieter-stand-bau.ts"
     ],
     "aenderungen": [
       {
-        "datei": "pipeline/build.ts",
-        "suche": "const anbieterStand = kennzeichneGemeldet({ releases, events, titles, widerlegt: rest.ohneAngebot }, loadDubChecks())",
-        "ersetze": "const anbieterStand = {}"
+        "datei": "pipeline/bau/13-schreiben.ts",
+        "suche": "  setzeAnbieterStand({ releases, events, titles, meta, ohneAngebot })\n",
+        "ersetze": "\n"
       }
     ]
   },
   {
-    "name": "pipeline/build.ts: releases, events, titles, widerlegt: rest.ohneAngebot → releases, events: [], titles,  (50)",
+    "name": "pipeline/build.ts: Kanalwege widerlegter Termine bleiben (44)",
     "tests": [
       "npx tsx pipeline/check-anbieter-stand-bau.ts"
     ],
     "aenderungen": [
       {
         "datei": "pipeline/build.ts",
-        "suche": "releases, events, titles, widerlegt: rest.ohneAngebot",
-        "ersetze": "releases, events: [], titles, widerlegt: rest.ohneAngebot"
+        "suche": "  entferneKanalWege(titles, rest.ohneAngebot, releases)\n",
+        "ersetze": "\n"
       }
     ]
   },
   {
-    "name": "pipeline/build.ts: widerlegt: rest.ohneAngebot → widerlegt: [] (51)",
+    "name": "pipeline/bau/13-schreiben.ts: Marke fehlt am Termin (50)",
     "tests": [
       "npx tsx pipeline/check-anbieter-stand-bau.ts"
     ],
     "aenderungen": [
       {
-        "datei": "pipeline/build.ts",
-        "suche": "widerlegt: rest.ohneAngebot",
+        "datei": "pipeline/bau/13-schreiben.ts",
+        "suche": "releases, events, titles, widerlegt: ohneAngebot",
+        "ersetze": "releases, events: [], titles, widerlegt: ohneAngebot"
+      }
+    ]
+  },
+  {
+    "name": "pipeline/bau/13-schreiben.ts: widerlegte Termine zählen nicht mit (51)",
+    "tests": [
+      "npx tsx pipeline/check-anbieter-stand-bau.ts"
+    ],
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/13-schreiben.ts",
+        "suche": "widerlegt: ohneAngebot",
         "ersetze": "widerlegt: []"
       }
     ]
   },
   {
-    "name": "pipeline/build.ts: meta.anbieterStand = anbieterStand → entfernt (52)",
+    "name": "pipeline/bau/13-schreiben.ts: Stand vor den Terminadressen berechnet (52)",
     "tests": [
       "npx tsx pipeline/check-anbieter-stand-bau.ts"
     ],
     "aenderungen": [
       {
-        "datei": "pipeline/build.ts",
-        "suche": "  meta.anbieterStand = anbieterStand\n",
+        "datei": "pipeline/bau/13-schreiben.ts",
+        "suche": "  setzeAnbieterStand({ releases, events, titles, meta, ohneAngebot })\n",
         "ersetze": "\n"
+      },
+      {
+        "datei": "pipeline/bau/13-schreiben.ts",
+        "suche": "  const { trenneQuelle, synopses, annKennungen, trailer } = schreibeSynopsenUndReichereAn({",
+        "ersetze": "  setzeAnbieterStand({ releases, events, titles, meta, ohneAngebot })\n  const { trenneQuelle, synopses, annKennungen, trailer } = schreibeSynopsenUndReichereAn({"
       }
     ]
   },

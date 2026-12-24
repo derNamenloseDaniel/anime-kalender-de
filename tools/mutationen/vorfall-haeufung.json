@@ -15,5 +15,7 @@
   {"name":"Wache: Zählarten melden sich","aenderungen":[{"datei":"tools/briefkasten-wache-logik.mjs","suche":" && !KEIN_FEHLER.has(h.art)","ersetze":""}],"tests":["node tools/briefkasten-wache-lauf.test.mjs"]},
   {"name":"Wache: Netflix-Durchgangszahl meldet sich","aenderungen":[{"datei":"tools/briefkasten-wache-logik.mjs","suche":"['wochenprogramm', 'durchgang-zaehlung']","ersetze":"['wochenprogramm']"}],"tests":["node tools/briefkasten-wache-lauf.test.mjs"]},
   {"name":"Wache: häufigste nicht zuerst","aenderungen":[{"datei":"tools/briefkasten-wache-logik.mjs","suche":"b.anzahl - a.anzahl","ersetze":"a.anzahl - b.anzahl"}],"tests":["node tools/briefkasten-wache-lauf.test.mjs"]},
-  {"name":"Abruf: bisheriger Stand wird nicht gelesen","aenderungen":[{"datei":"pipeline/fetch-vorfaelle.ts","suche":"existsSync(zaehler) ? JSON.parse(readFileSync(zaehler, 'utf8')) : null","ersetze":"null"}],"tests":["npx tsx pipeline/check-vorfaelle-ablauf.ts"]}
+  {"name":"Abruf: bisheriger Stand wird nicht gelesen","aenderungen":[{"datei":"pipeline/fetch-vorfaelle.ts","suche":"existsSync(zaehler) ? JSON.parse(readFileSync(zaehler, 'utf8')) : null","ersetze":"null"}],"tests":["npx tsx pipeline/check-vorfaelle-ablauf.ts"]},
+  {"name":"Kontrolle unmutiert (Verdrahtung in der Wache)","tests":["node tools/briefkasten-wache-lauf.test.mjs"],"aenderungen":[]},
+  {"name":"briefkasten-wache.mjs:187 Aufruf weg","tests":["node tools/briefkasten-wache-lauf.test.mjs"],"aenderungen":[{"datei":"tools/briefkasten-wache.mjs","zeile":187,"suche":"existsSync(VORFAELLE) ? vorfallHaeufungen(JSON.parse(readFileSync(VORFAELLE, 'utf8')).tage, Date.now()) : null","ersetze":"null"}]}
 ]

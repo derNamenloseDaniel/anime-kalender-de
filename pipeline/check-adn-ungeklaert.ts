@@ -16,7 +16,7 @@ const wurzel = mkdtempSync(join(tmpdir(), 'adn-ungeklaert-'))
 process.env.AK_ROOT = wurzel
 mkdirSync(join(wurzel, 'data', 'adn-raw'), { recursive: true })
 writeFileSync(join(wurzel, 'data', 'kino-ankuendigungen.yaml'), '[]\n')
-const { ungeklaerteFolgen, wechselAufVde, merkeWechsel, archivFolgen, ladeUngeklaerteFolgen } = await import('./lib/adn-ungeklaert.ts')
+const { ungeklaerteFolgen, wechselAufVde, merkeWechsel, archivFolgen, ladeUngeklaerteFolgen, ladeUngeklaertDatei } = await import('./lib/adn-ungeklaert.ts')
 const { ladeAdnArchiv, beurteileAdnVerweis } = await import('./lib/adn-sprachen.ts')
 const { ausreisserAusArchiv } = await import('./lib/adn-ausreisser.ts')
 const { ergaenzeAdnTitel } = await import('./bau/07-adn.ts')
@@ -28,8 +28,8 @@ function pruefe(name: string, bedingung: boolean, gefunden?: unknown): void {
   console.error(`  ✖ ${name}${gefunden === undefined ? '' : ` — gefunden: ${JSON.stringify(gefunden)}`}`)
 }
 
-console.log('\nFestgehaltene Wechsel (data/adn-ungeklaert.json, Stand 24.12.2026)')
-const echt = JSON.parse(readFileSync(resolve(import.meta.dirname, '..', 'data', 'adn-ungeklaert.json'), 'utf8')) as UngeklaertDatei
+console.log('\nFestgehaltene Wechsel (eingefroren, Stand 24.12.2026)')
+const echt = JSON.parse(readFileSync(resolve(import.meta.dirname, 'fixtures', 'adn-ungeklaert-sprung.json'), 'utf8')) as UngeklaertDatei
 const urteil = ungeklaerteFolgen({ tage: Object.fromEntries(Object.entries(echt.tage).filter(([tag]) => tag <= '2026-12-24')) })
 pruefe('498 Folgen setzen keinen Termin', urteil.entfaellt.size === 498, urteil.entfaellt.size)
 pruefe('11 Folgen (Tougen Anki Staffel 2) bleiben mit „Synchro offen“', urteil.offen.size === 11 && urteil.offen.has(32922) && urteil.offen.has(32930), [...urteil.offen])
@@ -64,6 +64,8 @@ pruefe('erster Lauf unter der Schwelle: kein Alarm', merkeWechsel(5, teil(1, 4),
 pruefe('zweiter Lauf desselben Tages überschreitet sie: Alarm über alle 6', merkeWechsel(5, teil(5, 2), wurzel, TAG).length === 6)
 pruefe('derselbe Sprung meldet nicht zweimal', merkeWechsel(5, teil(5, 2), wurzel, TAG).length === 0)
 pruefe('die Datei hält den Befund', ladeUngeklaerteFolgen(wurzel).entfaellt.size === 6)
+
+pruefe('ohne Datei ist nichts festgehalten', Object.keys(ladeUngeklaertDatei(join(wurzel, 'leer')).tage).length === 0)
 
 console.log('\nWirkung: weder ja noch nein, kein Termin')
 const video = (show: number, id: number, nummer: number, sprachen: string[], am: string) => ({

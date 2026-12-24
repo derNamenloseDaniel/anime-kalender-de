@@ -17,6 +17,8 @@ const MIGRATION_PAUSE_MS = 30_000
 const PROBE_VERSUCHE = 6
 const PROBE_PAUSE_MS = 10_000
 
+const WRANGLER = fileURLToPath(new URL('../node_modules/wrangler/bin/wrangler.js', import.meta.url))
+
 const warteMs = (ms) => new Promise((fertig) => setTimeout(fertig, ms))
 
 export function veraltetText(dateien) {
@@ -70,7 +72,7 @@ export async function probiere(hole, { versuche, pauseMs, warte = warteMs, melde
 }
 
 const listeOffen = () =>
-  execFileSync('npx', ['wrangler', 'd1', 'migrations', 'list', 'DB', '--remote', '--config', 'wrangler.toml'], { cwd: 'worker', encoding: 'utf8', timeout: 60_000 })
+  execFileSync(process.execPath, [WRANGLER, 'd1', 'migrations', 'list', 'DB', '--remote', '--config', 'wrangler.toml'], { cwd: 'worker', encoding: 'utf8', timeout: 60_000 })
 const holeHealth = async () => {
   const antwort = await fetch(HEALTH, { signal: AbortSignal.timeout(15_000) })
   return { status: antwort.status, text: await antwort.text() }

@@ -30,7 +30,7 @@
  * Rückgabe 1 bei einem Befund, sonst 0 — der Workflow wird dann rot.
  */
 import { readFileSync, existsSync } from 'node:fs'
-import { erneutVorgelegte, gemeldetUndTrotzdemOffen, liegengeblieben as liegengebliebeneAdressen, PRUEFLISTEN, uebernahmeStau, vorfallHaeufungen } from './briefkasten-wache-logik.mjs'
+import { erneutVorgelegte, gemeldetUndTrotzdemOffen, liegengeblieben as liegengebliebeneAdressen, OHNE_GRUND_TAGE, ohneGrund, PRUEFLISTEN, uebernahmeStau, vorfallHaeufungen } from './briefkasten-wache-logik.mjs'
 
 const TOKEN = process.env.LAUF_TOKEN
 if (!TOKEN) {
@@ -43,6 +43,7 @@ const LISTE = 'daniel-zum-abarbeiten/listen/11-meldungen-ohne-zuordnung.md'
 const UEBERNAHME = 'data/meldungen-uebernahme.json'
 const ZURUECK = 'data/meldungen-zurueckgestellt.json'
 const VORFAELLE = 'data/vorfall-zaehler.json'
+const LIEGEN = 'data/meldungen-liegen.json'
 
 /*
   **Gezählt wird über `?zaehlen=1`, nicht über die Liste.**
@@ -154,6 +155,15 @@ if (stau) {
   console.log(`⚠  Übernahme-Stau: seit ${stau.stunden} Stunden keine Meldung übernommen, ${stau.wartend} zuzuordnende warten länger als ${NACHZUEGLER_STUNDEN} Stunden.`)
   console.log('Das heißt: Der Bestandslauf nimmt neue Meldungen zurück (Schritt „Neue Handbelege prüfen“) oder sieht sie nicht.')
 }
+/* Länger als eine Woche offen und ohne vermerkten Grund: ein Zweig des Abholers hat die Meldung still übersprungen. */
+if (existsSync(LIEGEN)) {
+  const still = ohneGrund(meldungen, JSON.parse(readFileSync(LIEGEN, 'utf8')), zurueckJeAdresse, Date.now())
+  console.log(`Ohne Übernahme und ohne Grund seit mehr als ${OHNE_GRUND_TAGE} Tagen: ${still.length} Adressen`)
+  if (still.length) {
+    for (const u of still.slice(0, 10)) console.log(`   ${u}`)
+    process.exitCode = 1
+  }
+} else console.log(`${LIEGEN} fehlt — Gründe nicht prüfbar.`)
 }
 
 /*

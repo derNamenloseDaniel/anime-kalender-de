@@ -5,7 +5,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { liegengeblieben, uebernahmeStau } from './briefkasten-wache-logik.mjs'
+import { liegengeblieben, ohneGrund, uebernahmeStau } from './briefkasten-wache-logik.mjs'
 
 const JETZT = Date.parse('2026-10-11T12:00:00Z')
 const meldung = (url, gemeldet_am) => ({ url, gemeldet_am })
@@ -48,7 +48,7 @@ const ADRESSE = 'https://www.amazon.de/gp/video/detail/B0TEST0001'
 function attrappe(protokoll, alter) {
   const zaehlen = { imBriefkasten: { primevideo: 3 }, adressen: ['https://x/gelistet', ADRESSE, ADRESSE] }
   const neu = new Date(Date.now() - alter * 36e5).toISOString()
-  const liste = { pruefungen: [meldung('https://x/gelistet', '2026-10-01T00:00:00Z'), meldung(ADRESSE, neu), meldung(ADRESSE, new Date().toISOString())] }
+  const liste = { pruefungen: [{ id: 10, ...meldung('https://x/gelistet', '2026-10-01T00:00:00Z') }, { id: 11, ...meldung(ADRESSE, neu) }, { id: 12, ...meldung(ADRESSE, new Date().toISOString()) }] }
   const basis = 'https://newsletter.animekalender.workers.dev/pruefung?'
   return [
     'import {appendFileSync} from "node:fs";',
@@ -58,7 +58,7 @@ function attrappe(protokoll, alter) {
     'return new Response("",{status:404})}',
   ].join('')
 }
-function wache({ zuletzt, gelistet = '', alter = 48, zurueck }) {
+function wache({ zuletzt, gelistet = '', alter = 48, zurueck, liegen }) {
   const ort = mkdtempSync(join(tmpdir(), 'briefkasten-wache-'))
   const protokoll = join(ort, 'abrufe.txt')
   mkdirSync(join(ort, 'daniel-zum-abarbeiten/listen'), { recursive: true })
@@ -66,6 +66,7 @@ function wache({ zuletzt, gelistet = '', alter = 48, zurueck }) {
   writeFileSync(join(ort, 'daniel-zum-abarbeiten/listen/11-meldungen-ohne-zuordnung.md'), `| [a](https://x/gelistet) |\n${gelistet}`)
   if (zuletzt !== undefined) writeFileSync(join(ort, 'data/meldungen-uebernahme.json'), JSON.stringify({ zuletzt, meldungen: 1 }))
   if (zurueck) writeFileSync(join(ort, 'data/meldungen-zurueckgestellt.json'), JSON.stringify(zurueck))
+  if (liegen) writeFileSync(join(ort, 'data/meldungen-liegen.json'), JSON.stringify(liegen))
   const vorlauf = `data:text/javascript,${encodeURIComponent(attrappe(protokoll, alter))}`
   const lauf = spawnSync(process.execPath, ['--import', vorlauf, WACHE], {
     cwd: ort,
@@ -124,4 +125,25 @@ assert.equal(ungeprueft.status, 0, ungeprueft.stdout)
 assert.match(ungeprueft.stdout, /B0TEST0001 — ungeprüft \(Versuchsgrenze\)$/m)
 const leer = wache({ zuletzt: vorStunden(2), zurueck: [] })
 assert.equal(leer.status, 1, 'leere Datei: die alte Adresse bleibt ein Befund')
+/* Ohne Grund: Meldungen mit Nummer, älter als sieben Tage, weder in `liegt` noch zurückgestellt. */
+const offene = [
+  { id: 1, url: 'https://x/still', gemeldet_am: '2026-10-03T12:00:00Z' },
+  { id: 2, url: 'https://x/still', gemeldet_am: '2026-10-03T12:00:00Z' },
+  { id: 3, url: 'https://x/begruendet', gemeldet_am: '2026-10-01T12:00:00Z' },
+  { id: 4, url: 'https://x/woche', gemeldet_am: new Date(JETZT - 7 * 864e5).toISOString() },
+  { id: 5, url: 'https://x/zurueck', gemeldet_am: '2026-10-01T12:00:00Z' },
+]
+assert.deepEqual(ohneGrund(offene, { liegt: { Grund: [2, 3] } }, new Set(['https://x/zurueck']), JETZT), ['https://x/still'], 'je Meldung, je Adresse einmal; genau sieben Tage zählt noch nicht')
+assert.deepEqual(ohneGrund(offene.slice(0, 2), {}, new Set(), JETZT), ['https://x/still'], 'leere Datei: kein Grund')
+assert.deepEqual(ohneGrund(offene, { liegt: { Grund: [1, 2, 3, 5] } }, new Set(), JETZT), [], 'alles begründet')
+assert.deepEqual(ohneGrund(offene.slice(0, 3), { liegt: {} }, new Set(), JETZT, 9), ['https://x/begruendet'], 'die Frist ist ein Parameter')
+
+const alt = { zuletzt: vorStunden(2), gelistet: `| [b](${ADRESSE}) |\n`, alter: 24 * 10 }
+const begruendet = wache({ ...alt, liegen: { liegt: { Grund: [10, 11] } } })
+assert.equal(begruendet.status, 0, begruendet.stdout + begruendet.stderr)
+assert.match(begruendet.stdout, /^Ohne Übernahme und ohne Grund seit mehr als 7 Tagen: 0 Adressen$/m)
+const unbegruendet = wache({ ...alt, liegen: { liegt: { Grund: [10, 12] } } })
+assert.equal(unbegruendet.status, 1, 'ohne Grund wird der Lauf rot')
+assert.match(unbegruendet.stdout, /^Ohne Übernahme und ohne Grund seit mehr als 7 Tagen: 1 Adressen\n {3}https:\/\/www\.amazon\.de\/gp\/video\/detail\/B0TEST0001$/m)
+assert.match(wache(alt).stdout, /^data\/meldungen-liegen\.json fehlt — Gründe nicht prüfbar\.$/m)
 console.log('briefkasten-wache.test: 6 Fälle Liegengeblieben, 6 Fälle Stau, 9 Wache-Läufe grün.')

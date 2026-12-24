@@ -10,12 +10,12 @@ const GRUND = 'rgb(255, 255, 255)'
 
 /** Ein Attrappen-Element; `marken` sind die Selektor-Teile, auf die `closest` anspricht (z. B. `:disabled`). */
 function el(tagName, mehr = {}) {
-  const e = { tagName, parentElement: null, marken: [], breite: 100, hoehe: 44, text: '', farbe: 'rgb(0, 0, 0)', hg: 'rgba(0, 0, 0, 0)', ...mehr }
+  const e = { tagName, parentElement: null, marken: [], breite: 100, hoehe: 44, links: 0, oben: 0, text: '', farbe: 'rgb(0, 0, 0)', hg: 'rgba(0, 0, 0, 0)', ...mehr }
   e.getAttribute = () => null
   e.scrollIntoView = () => { e.imBild = true }
   e.contains = (k) => { for (; k; k = k.parentElement) if (k === e) return true; return false }
   e.textContent = e.text
-  e.getBoundingClientRect = () => ({ width: e.breite, height: e.hoehe, left: 0, top: 0, right: e.breite, bottom: e.hoehe })
+  e.getBoundingClientRect = () => ({ width: e.breite, height: e.hoehe, left: e.links, top: e.oben, right: e.links + e.breite, bottom: e.oben + e.hoehe })
   e.closest = (sel) => {
     for (let k = e; k; k = k.parentElement) if (k.tagName.toLowerCase() === sel || k.marken.some((m) => sel.includes(m))) return k
     return null
@@ -116,6 +116,16 @@ const krumm = el('BUTTON', { breite: 93, hoehe: 21 })
 const pixel = (bis) => (x, y) => (y + 1 > 0 && y < bis ? krumm : null)
 assert.deepEqual(tippziele([krumm], pixel(43)).map((f) => f.h), [43], 'Pixelmodell, 43 bei gebrochener Mitte: gemeldet')
 assert.deepEqual(tippziele([krumm], pixel(44)), [], 'Pixelmodell, 44: ok')
+/* Gebrochene Position (Kette von PR 7963: ein 20-px-Knopf auf der Grundlinie maß 21 px): Der angeschnittene Rest zählt nicht mit. */
+const versetzt = (mehr, [x, y]) => {
+  const e = el('BUTTON', mehr)
+  const [l, o] = [e.links, e.oben]
+  return tippziele([e], (px, py) => (px + 1 > l && px < l + x && py + 1 > o && py < o + y ? e : null)).map((f) => [f.w, f.h])
+}
+assert.deepEqual(versetzt({ breite: 93, hoehe: 43, oben: 0.5 }, [93, 43]), [[93, 43]], '43 px auf halber Position: gemeldet')
+assert.deepEqual(versetzt({ breite: 43, hoehe: 93, links: 0.5 }, [43, 93]), [[43, 93]], '43 px breit auf halber Position: gemeldet')
+assert.deepEqual(versetzt({ breite: 93, hoehe: 20, oben: 0.75 }, [93, 43]), [[93, 43]], 'Erweiterung auf 43 bei gebrochener Position: gemeldet')
+assert.deepEqual(versetzt({ breite: 93, hoehe: 20, oben: 0.75 }, [93, 44]), [], 'Erweiterung auf 44 bei gebrochener Position: ok')
 
 // Kontrast
 assert.equal(kontrast([text({ farbe: SCHWACH })]).length, 1, 'schwacher Text wird gemeldet')
@@ -145,4 +155,4 @@ assert.deepEqual(reiter([-5, 90, 45, 108], [], [-5, 100, 45, 160]).includes('„
 globalThis.document = { querySelectorAll: () => [] }
 assert.deepEqual(reiterImRahmen(), [], 'ohne Reiter nichts')
 
-console.log('ok  buehne-messung: 27 Tippziel-Fälle, 6 Kontrast-Fälle (inkl. versteckte Felder, deaktivierte Elemente), 6 Reiter-Fälle')
+console.log('ok  buehne-messung: 31 Tippziel-Fälle, 6 Kontrast-Fälle (inkl. versteckte Felder, deaktivierte Elemente), 6 Reiter-Fälle')

@@ -130,7 +130,7 @@
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
-    "suche": "const strecke = vor + weit(1, minimum - vor)",
+    "suche": "const strecke = vor + weit(1, genug - vor)",
     "ersetze": "const strecke = vor"
    }
   ],
@@ -429,8 +429,8 @@
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
-    "suche": "n < rest && trifft(richtung < 0 ? mitte - n - schritt : mitte + n + schritt - 1)",
-    "ersetze": "n < rest || trifft(richtung < 0 ? mitte - n - schritt : mitte + n + schritt - 1)",
+    "suche": "n < hoechstens && trifft(richtung < 0 ? mitte - n - schritt : mitte + n + schritt - 1)",
+    "ersetze": "n < hoechstens || trifft(richtung < 0 ? mitte - n - schritt : mitte + n + schritt - 1)",
     "zeile": 39
    }
   ],
@@ -443,22 +443,22 @@
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
-    "suche": "n < rest",
-    "ersetze": "n <= rest",
+    "suche": "n < hoechstens",
+    "ersetze": "n <= hoechstens",
     "zeile": 39
    }
   ],
   "tests": [
    "node tools/buehne-messung.test.mjs"
   ],
-  "gleichwertig": "richtung ist nur -1 oder 1 (Tausch der Richtungen ändert nichts), n ganz und rest mit ,5"
+  "gleichwertig": "richtung ist nur -1 oder 1 (Tausch der Richtungen ändert nichts), ein Schritt mehr ändert das Urteil nicht"
  },
  {
   "name": "tools/buehne-messung.mjs:39 < → >=",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
-    "suche": "n < rest",
+    "suche": "n < hoechstens",
     "ersetze": "n >= rest",
     "zeile": 39
    }
@@ -494,7 +494,7 @@
   "tests": [
    "node tools/buehne-messung.test.mjs"
   ],
-  "gleichwertig": "richtung ist nur -1 oder 1 (Tausch der Richtungen ändert nichts), n ganz und rest mit ,5"
+  "gleichwertig": "richtung ist nur -1 oder 1 (Tausch der Richtungen ändert nichts), ein Schritt mehr ändert das Urteil nicht"
  },
  {
   "name": "tools/buehne-messung.mjs:39 < → <=",
@@ -509,7 +509,7 @@
   "tests": [
    "node tools/buehne-messung.test.mjs"
   ],
-  "gleichwertig": "richtung ist nur -1 oder 1 (Tausch der Richtungen ändert nichts), n ganz und rest mit ,5"
+  "gleichwertig": "richtung ist nur -1 oder 1 (Tausch der Richtungen ändert nichts), ein Schritt mehr ändert das Urteil nicht"
  },
  {
   "name": "tools/buehne-messung.mjs:39 < → >=",
@@ -524,7 +524,7 @@
   "tests": [
    "node tools/buehne-messung.test.mjs"
   ],
-  "gleichwertig": "richtung ist nur -1 oder 1 (Tausch der Richtungen ändert nichts), n ganz und rest mit ,5"
+  "gleichwertig": "richtung ist nur -1 oder 1 (Tausch der Richtungen ändert nichts), ein Schritt mehr ändert das Urteil nicht"
  },
  {
   "name": "tools/buehne-messung.mjs:39 Zahl 0 → 1",
@@ -539,7 +539,7 @@
   "tests": [
    "node tools/buehne-messung.test.mjs"
   ],
-  "gleichwertig": "richtung ist nur -1 oder 1 (Tausch der Richtungen ändert nichts), n ganz und rest mit ,5"
+  "gleichwertig": "richtung ist nur -1 oder 1 (Tausch der Richtungen ändert nichts), ein Schritt mehr ändert das Urteil nicht"
  },
  {
   "name": "tools/buehne-messung.mjs:39 Zahl 1 → 0",
@@ -571,13 +571,13 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:42 Argumente getauscht weit",
+  "name": "tools/buehne-messung.mjs:46 Argumente getauscht weit",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
-    "suche": "weit(-1, minimum)",
-    "ersetze": "weit(minimum, -1)",
-    "zeile": 42
+    "suche": "weit(-1, genug)",
+    "ersetze": "weit(genug, -1)",
+    "zeile": 46
    }
   ],
   "tests": [
@@ -585,13 +585,13 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:42 Parameter am Aufrufort entfernt weit (1. von 2)",
+  "name": "tools/buehne-messung.mjs:46 Parameter am Aufrufort entfernt weit (1. von 2)",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
-    "suche": "weit(-1, minimum)",
-    "ersetze": "weit(minimum)",
-    "zeile": 42
+    "suche": "weit(-1, genug)",
+    "ersetze": "weit(genug)",
+    "zeile": 46
    }
   ],
   "tests": [
@@ -599,13 +599,13 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:42 Parameter am Aufrufort entfernt weit (2. von 2)",
+  "name": "tools/buehne-messung.mjs:46 Parameter am Aufrufort entfernt weit (2. von 2)",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
-    "suche": "weit(-1, minimum)",
+    "suche": "weit(-1, genug)",
     "ersetze": "weit(-1)",
-    "zeile": 42
+    "zeile": 46
    }
   ],
   "tests": [
@@ -613,13 +613,13 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:42 Argument → Nachbar weit (1. durch 2.)",
+  "name": "tools/buehne-messung.mjs:46 Argument → Nachbar weit (1. durch 2.)",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
-    "suche": "weit(-1, minimum)",
-    "ersetze": "weit(minimum, minimum)",
-    "zeile": 42
+    "suche": "weit(-1, genug)",
+    "ersetze": "weit(genug, genug)",
+    "zeile": 46
    }
   ],
   "tests": [
@@ -627,13 +627,13 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:42 Argument → Nachbar weit (2. durch 1.)",
+  "name": "tools/buehne-messung.mjs:46 Argument → Nachbar weit (2. durch 1.)",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
-    "suche": "weit(-1, minimum)",
+    "suche": "weit(-1, genug)",
     "ersetze": "weit(-1, -1)",
-    "zeile": 42
+    "zeile": 46
    }
   ],
   "tests": [
@@ -641,13 +641,13 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:42 Zahl 1 → 0",
+  "name": "tools/buehne-messung.mjs:46 Zahl 1 → 0",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
     "suche": "1",
     "ersetze": "0",
-    "zeile": 42
+    "zeile": 46
    }
   ],
   "tests": [
@@ -655,13 +655,13 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:43 Argumente getauscht weit",
+  "name": "tools/buehne-messung.mjs:47 Argumente getauscht weit",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
-    "suche": "weit(1, minimum - vor)",
-    "ersetze": "weit(minimum - vor, 1)",
-    "zeile": 43
+    "suche": "weit(1, genug - vor)",
+    "ersetze": "weit(genug - vor, 1)",
+    "zeile": 47
    }
   ],
   "tests": [
@@ -669,13 +669,13 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:43 Parameter am Aufrufort entfernt weit (1. von 2)",
+  "name": "tools/buehne-messung.mjs:47 Parameter am Aufrufort entfernt weit (1. von 2)",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
-    "suche": "weit(1, minimum - vor)",
-    "ersetze": "weit(minimum - vor)",
-    "zeile": 43
+    "suche": "weit(1, genug - vor)",
+    "ersetze": "weit(genug - vor)",
+    "zeile": 47
    }
   ],
   "tests": [
@@ -683,13 +683,13 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:43 Parameter am Aufrufort entfernt weit (2. von 2)",
+  "name": "tools/buehne-messung.mjs:47 Parameter am Aufrufort entfernt weit (2. von 2)",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
-    "suche": "weit(1, minimum - vor)",
+    "suche": "weit(1, genug - vor)",
     "ersetze": "weit(1)",
-    "zeile": 43
+    "zeile": 47
    }
   ],
   "tests": [
@@ -697,13 +697,13 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:43 Zahl 1 → 0",
+  "name": "tools/buehne-messung.mjs:47 Zahl 1 → 0",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
     "suche": "1",
     "ersetze": "0",
-    "zeile": 43
+    "zeile": 47
    }
   ],
   "tests": [
@@ -712,13 +712,13 @@
   "gleichwertig": "weit() liest von der Richtung nur das Vorzeichen; 0 und 1 laufen gleich"
  },
  {
-  "name": "tools/buehne-messung.mjs:44 Anweisung → if (false)",
+  "name": "tools/buehne-messung.mjs:48 Anweisung → if (false)",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
     "suche": "return strecke >= minimum ? minimum : Math.max(laenge, strecke)",
     "ersetze": "{ if (false) return strecke >= minimum ? minimum : Math.max(laenge, strecke) }",
-    "zeile": 44
+    "zeile": 48
    }
   ],
   "tests": [
@@ -726,13 +726,13 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:44 ?: Zweige vertauscht",
+  "name": "tools/buehne-messung.mjs:48 ?: Zweige vertauscht",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
     "suche": "strecke >= minimum ? minimum : Math.max(laenge, strecke)",
     "ersetze": "strecke >= minimum ? Math.max(laenge, strecke) : minimum",
-    "zeile": 44
+    "zeile": 48
    }
   ],
   "tests": [
@@ -740,28 +740,28 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:44 >= → >",
+  "name": "tools/buehne-messung.mjs:48 >= → >",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
     "suche": "strecke >= minimum",
     "ersetze": "strecke > minimum",
-    "zeile": 44
+    "zeile": 48
    }
   ],
   "tests": [
    "node tools/buehne-messung.test.mjs"
   ],
-  "gleichwertig": "strecke ist ganz, die Grenze 43,5; Math.max ist symmetrisch"
+  "gleichwertig": "bei Gleichheit liefern beide Zweige die Grenze; Math.max ist symmetrisch"
  },
  {
-  "name": "tools/buehne-messung.mjs:44 >= → <",
+  "name": "tools/buehne-messung.mjs:48 >= → <",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
     "suche": "strecke >= minimum",
     "ersetze": "strecke < minimum",
-    "zeile": 44
+    "zeile": 48
    }
   ],
   "tests": [
@@ -769,28 +769,28 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:44 Argumente getauscht Math.max",
+  "name": "tools/buehne-messung.mjs:48 Argumente getauscht Math.max",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
     "suche": "Math.max(laenge, strecke)",
     "ersetze": "Math.max(strecke, laenge)",
-    "zeile": 44
+    "zeile": 48
    }
   ],
   "tests": [
    "node tools/buehne-messung.test.mjs"
   ],
-  "gleichwertig": "strecke ist ganz, die Grenze 43,5; Math.max ist symmetrisch"
+  "gleichwertig": "bei Gleichheit liefern beide Zweige die Grenze; Math.max ist symmetrisch"
  },
  {
-  "name": "tools/buehne-messung.mjs:44 Parameter am Aufrufort entfernt Math.max (1. von 2)",
+  "name": "tools/buehne-messung.mjs:48 Parameter am Aufrufort entfernt Math.max (1. von 2)",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
     "suche": "Math.max(laenge, strecke)",
     "ersetze": "Math.max(strecke)",
-    "zeile": 44
+    "zeile": 48
    }
   ],
   "tests": [
@@ -798,13 +798,13 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:44 Parameter am Aufrufort entfernt Math.max (2. von 2)",
+  "name": "tools/buehne-messung.mjs:48 Parameter am Aufrufort entfernt Math.max (2. von 2)",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
     "suche": "Math.max(laenge, strecke)",
     "ersetze": "Math.max(laenge)",
-    "zeile": 44
+    "zeile": 48
    }
   ],
   "tests": [
@@ -812,13 +812,13 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:44 Argument → Nachbar Math.max (1. durch 2.)",
+  "name": "tools/buehne-messung.mjs:48 Argument → Nachbar Math.max (1. durch 2.)",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
     "suche": "Math.max(laenge, strecke)",
     "ersetze": "Math.max(strecke, strecke)",
-    "zeile": 44
+    "zeile": 48
    }
   ],
   "tests": [
@@ -826,13 +826,13 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:44 Argument → Nachbar Math.max (2. durch 1.)",
+  "name": "tools/buehne-messung.mjs:48 Argument → Nachbar Math.max (2. durch 1.)",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
     "suche": "Math.max(laenge, strecke)",
     "ersetze": "Math.max(laenge, laenge)",
-    "zeile": 44
+    "zeile": 48
    }
   ],
   "tests": [
@@ -1511,6 +1511,71 @@
   ],
   "tests": [
    "npx tsx tools/daten-detektiv-regeln-faellig.test.ts"
+  ]
+ },
+ {
+  "name": "Messung: angeschnittene Pixelzeile zählt mit",
+  "aenderungen": [
+   {
+    "datei": "tools/buehne-messung.mjs",
+    "suche": "weit(1, genug - vor) - rest",
+    "ersetze": "weit(1, genug - vor)"
+   }
+  ],
+  "tests": [
+   "node tools/buehne-messung.test.mjs"
+  ]
+ },
+ {
+  "name": "Messung: Rest ohne Aufrunden",
+  "aenderungen": [
+   {
+    "datei": "tools/buehne-messung.mjs",
+    "suche": "Math.ceil(bis)",
+    "ersetze": "Math.floor(bis)"
+   }
+  ],
+  "tests": [
+   "node tools/buehne-messung.test.mjs"
+  ]
+ },
+ {
+  "name": "Messung: Rest ohne Abrunden",
+  "aenderungen": [
+   {
+    "datei": "tools/buehne-messung.mjs",
+    "suche": "- Math.floor(von) - laenge",
+    "ersetze": "- von - laenge"
+   }
+  ],
+  "tests": [
+   "node tools/buehne-messung.test.mjs"
+  ]
+ },
+ {
+  "name": "Messung: Grenze ohne Rest",
+  "aenderungen": [
+   {
+    "datei": "tools/buehne-messung.mjs",
+    "suche": "const genug = minimum + rest",
+    "ersetze": "const genug = minimum"
+   }
+  ],
+  "tests": [
+   "node tools/buehne-messung.test.mjs"
+  ]
+ },
+ {
+  "name": "Messung: Achsen des Rests vertauscht",
+  "aenderungen": [
+   {
+    "datei": "tools/buehne-messung.mjs",
+    "suche": "achse === 'w' ? [r.left, r.right] : [r.top, r.bottom]",
+    "ersetze": "achse === 'w' ? [r.top, r.bottom] : [r.left, r.right]"
+   }
+  ],
+  "tests": [
+   "node tools/buehne-messung.test.mjs"
   ]
  }
 ]

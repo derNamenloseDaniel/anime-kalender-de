@@ -34,13 +34,17 @@ export function tippzieleImRahmen(minimum) {
     const mitte = Math.floor(achse === 'w' ? r.left + r.width / 2 : r.top + r.height / 2)
     /* Von der Mitte aus beide Richtungen ablaufen, solange das Ziel getroffen wird: Die Erweiterung darf außermittig liegen.
        Erst in 4-px-Schritten (weniger Hit-Tests; eine Lücke unter 4 px trennt keinen Finger), den Rand dann in 1-px-Schritten. */
-    const weit = (richtung, rest) => {
+    const weit = (richtung, hoechstens) => {
       let n = 0
-      for (const schritt of [4, 1]) while (n < rest && trifft(richtung < 0 ? mitte - n - schritt : mitte + n + schritt - 1)) n += schritt
+      for (const schritt of [4, 1]) while (n < hoechstens && trifft(richtung < 0 ? mitte - n - schritt : mitte + n + schritt - 1)) n += schritt
       return n
     }
-    const vor = weit(-1, minimum)
-    const strecke = vor + weit(1, minimum - vor)
+    /* Auf gebrochener Position berührt das Ziel eine Pixelzeile mehr, als es lang ist; dieser Rest zählt nicht (43 px gingen sonst als 44 durch). */
+    const [von, bis] = achse === 'w' ? [r.left, r.right] : [r.top, r.bottom]
+    const rest = Math.ceil(bis) - Math.floor(von) - laenge
+    const genug = minimum + rest
+    const vor = weit(-1, genug)
+    const strecke = vor + weit(1, genug - vor) - rest
     return strecke >= minimum ? minimum : Math.max(laenge, strecke)
   }
   const fehler = []

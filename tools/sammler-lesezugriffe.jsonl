@@ -234,4 +234,3 @@
 {"datei":"pipeline/check-vertont-aus-katalog.ts","liest":"data/anisearch-dubs.json","grund":"liest die Marken der eigenen Kulisse (AK_ROOT), nicht die Datei des Repos"}
 {"datei":"pipeline/check-rohfolgen-nummern.ts","liest":"data/prime-zugeordnet.json","grund":"Kulisse: lese() liest den Wegwerf-Ordner des Tests, nicht das Repo"}
 {"datei":"pipeline/check-rohfolgen-nummern.ts","liest":"data/prime-unzugeordnet.json","grund":"Kulisse: lese() liest den Wegwerf-Ordner des Tests, nicht das Repo"}
-{"datei":"pipeline/check-bakugan-seite.ts","liest":"data/anisearch.json","grund":"Prime-Verweis zweier fester, alter Titel (5337, 7334) als zweiter Beleg für ihre Seitenadresse; aniSearch ergänzt Einträge und streicht sie nicht nach Zeitfenster"}

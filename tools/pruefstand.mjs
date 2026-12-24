@@ -31,6 +31,7 @@ import { bekannteFolgen } from './pruefstand-bekannt.mjs'
 import { ladeZusatz, zaehleZusatzZiele } from './netflix-zweite-kennung.mjs'
 import { unterscheideGleicheTitel } from './pruefstand-titel.mjs'
 import { suchadressenFuerPille } from './pruefstand-suchadressen.mjs'
+import { antwortTagVon } from './briefkasten-wache-logik.mjs'
 import { ladeBestand, ladeCartoons, sortiereListe } from './pruef-bestand.mjs'
 
 // AK_ROOT: Kulissentest (pipeline/check-netflix-zweite-kennung.ts) lässt den echten Lauf in einem Wegwerf-Ordner arbeiten.
@@ -55,8 +56,7 @@ function faelligSeit(wert) {
 }
 
 /** Ein Ziel der Prüfliste; die Warnung bei unklaren Staffeln reist mit (Statusanzeige, Erweiterung). */
-function zielVon(url, wert, staffeln) {
-  const seit = faelligSeit(wert)
+function zielVon(url, wert, staffeln, seit) {
   return {
     url,
     titel: wert?.titel ?? null,
@@ -90,6 +90,11 @@ const ANBIETER = [
     /* Dieselbe Regel wie in `extension-offene-amazon.mjs`: /dp/ oder /detail/, 10–32 Zeichen. */
     kennung: (u) => /\/(?:dp|detail)\/([A-Z0-9]{10,32})/.exec(u)?.[1],
     offene: (wert) => (wert.eintraege ?? []).filter((e) => e.offen).length,
+    /*
+      Die Prime-Liste nennt den Antworttag als `antwortAb` (Verdacht) oder `faellig` (Termin), nie als `seit` je Staffel.
+      Ohne ihn im Prüfstand deckte jede wartende Meldung das Ziel: 6 statt 22 offene Seiten (24.12.2026, Issue 8065).
+    */
+    seit: antwortTagVon,
     /*
       **Die Suchaufträge werden gezählt, nicht nachgerechnet.**
 
@@ -215,7 +220,7 @@ function zieleVon(a, liste) {
         NETFLIX_ZAEHLUNG.has(wert?.laut)
           ? [...new Set((wert.staffeln ?? []).filter((st) => st.offen && !st.film).map((st) => Number(st.nr)))].filter(Number.isFinite)
           : []
-      return zielVon(a.ziel(schluessel, wert), wert, staffeln)
+      return zielVon(a.ziel(schluessel, wert), wert, staffeln, (a.seit ?? faelligSeit)(wert))
     })
     .filter((z) => z.url), a.kennung)
 }

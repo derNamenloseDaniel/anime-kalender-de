@@ -231,6 +231,7 @@ pipeline/check-cr-folgestaffel.ts
 pipeline/check-cr-deutscher-block.ts
 pipeline/check-cr-frisch.ts
 pipeline/check-cr-ja-deckung.ts
+pipeline/check-cr-rueckkehr.ts
 pipeline/check-cr-kalender-auswahl.ts
 pipeline/check-cr-katalog-ein-werk.ts
 pipeline/check-cr-katalogblock.ts
@@ -666,6 +667,7 @@ pipeline/check-neue-quellen-lib.ts
 pipeline/check-neuigkeiten-panel.ts
 pipeline/check-news-altbestand.ts
 pipeline/check-news-beleg-termin.ts
+pipeline/check-news-disc-quelle-bau.ts
 pipeline/check-news-cr-zuordnung.ts
 pipeline/check-news-einfrieren.ts
 pipeline/check-news-felder-bestand-ablauf.ts
@@ -1297,3 +1299,4 @@ pipeline/check-sprache-offen.ts
 pipeline/check-prime-folgentage.ts
 pipeline/check-prime-folgentage-bau.ts
 pipeline/check-adn-ungeklaert.ts
+pipeline/check-anime2you-prime-kanal.ts

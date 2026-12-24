@@ -1,10 +1,10 @@
 # Von Hand geprüfte Belege ohne Fundstelle (Liste daniel-zum-abarbeiten/listen/22-belege-ohne-fundstelle.md; Leser: pipeline/lib/beleg-geprueft.ts).
-# stand: belegt  = die Stelle wurde an dem Tag gelesen (grund: was dort steht und was nicht).
-# stand: unsicher = nicht belegt: Seite nennt Termin oder Sender nicht, oder sie ließ sich nicht lesen (grund).
+# stand: belegt  = an dem Tag gelesen, die Stelle nennt Titel und gezeigten Termin (grund: was dort steht).
+# stand: unsicher = Seite nennt Termin oder Sender nicht, einen überholten Termin, oder sie ließ sich nicht lesen (grund).
 # Ein Eintrag entfernt keinen Beleg und ändert keinen Termin.
 - url: "https://www.anime2you.de/news/1044447/miss-kobayashis-dragon-maid-steelbook-edition/"
   titel: [107717]
-  stand: belegt
+  stand: unsicher
   am: "2026-12-24"
   grund: "Staffel 2 Steelbook mit deutscher Sprache; der Termin 6.11. dort ist überholt (heute 4.12.)"
 - url: "https://www.anime2you.de/news/1045437/30-crunchyroll-animoon-termine-verschoben/"
@@ -24,12 +24,12 @@
   grund: "Sailor Moon Staffel 2 auf 20.11., Kaiju No. 8 Staffel 2 Komplettbox auf 5.3."
 - url: "https://www.anime2you.de/news/1044367/kaiju-no-8-staffel-2-disc-release/"
   titel: [178754]
-  stand: belegt
+  stand: unsicher
   am: "2026-12-24"
   grund: "Komplettbox mit deutscher Synchro; der Termin 4.12. dort ist überholt (heute 5.3.)"
 - url: "https://www.anime2you.de/news/1052189/die-koenigin-der-1000-jahre-blu-ray-komplettbox/"
   titel: [1548]
-  stand: belegt
+  stand: unsicher
   am: "2026-12-24"
   grund: "Komplettbox angekündigt; der Termin 10.12. dort ist überholt, Tonspur nicht genannt"
 - url: "https://www.anime2you.de/news/1076668/ksm-animoon-vier-disc-verschiebungen/"
@@ -44,12 +44,12 @@
   grund: "25. Oktober: „My Happy Marriage“ Sonderfolgen, Sprache Deutsch"
 - url: "https://www.anime2you.de/news/1066144/netflix-held-ohne-klasse-und-mehr/"
   titel: [190054]
-  stand: belegt
+  stand: unsicher
   am: "2026-12-24"
   grund: "Special-Episoden auf Deutsch verfügbar; kein Datum genannt"
 - url: "https://www.anime2you.de/news/1054490/netflix-demon-slayer-infinity-castle-und-mehr/"
   titel: [9513]
-  stand: belegt
+  stand: unsicher
   am: "2026-12-24"
   grund: "Folgen 49 bis 60 auf Deutsch (28.09.); den Start 25.07. nennt er nicht"
 - url: "https://www.anime2you.de/news/1044599/prime-video-yu-gi-oh-5ds-und-mehr/"
@@ -59,17 +59,17 @@
   grund: "beide Staffeln „Concrete Revolutio“ bei Prime Video, ausschließlich deutsch (27.08.)"
 - url: "https://www.anime2you.de/news/1073600/netflix-anime-neu-im-dezember-2026/"
   titel: [210482]
-  stand: belegt
+  stand: unsicher
   am: "2026-12-24"
   grund: "Finale am 4.12. auf Deutsch; den Start 25.09. nennt er nicht"
 - url: "https://www.anime2you.de/news/1073600/netflix-anime-neu-im-dezember-2026/"
   titel: [209872]
-  stand: belegt
+  stand: unsicher
   am: "2026-12-24"
   grund: "Staffel 3 wöchentlich auf Deutsch; den Start 10.10. nennt er nicht"
 - url: "https://www.anime2you.de/news/1063615/crunchyroll-apotheke-staffel-3-synchro-und-mehr/"
   titel: [204389]
-  stand: belegt
+  stand: unsicher
   am: "2026-12-24"
   grund: "Staffel 2 auf Deutsch bei Crunchyroll und Prime Video; kein Starttag genannt"
 - url: "https://www.anime2you.de/news/1037106/ksm-30-neue-lizenzen-und-disc-titel/"
@@ -79,17 +79,17 @@
   grund: "Girls & Panzer das Finale Part 5: Disc 1. Halbjahr 2027, Synchronstudio G&G"
 - url: "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/"
   titel: [177704]
-  stand: belegt
+  stand: unsicher
   am: "2026-12-24"
   grund: "dort als „Mashle“ Staffel 3: Start 9.1.2027, Deutsch mit offenem Termin"
 - url: "https://www.anisearch.de/news/anime/58458,simulcast-uebersicht-sommer-2026"
   titel: [209669, 135865, 188139, 184356, 159309, 210031]
-  stand: belegt
+  stand: unsicher
   am: "2026-12-24"
   grund: "statt aniSearch (kein Abruf) gelesen: Anime2You 1022385 nennt Simulcaststart und Synchro ohne Termin"
 - url: "https://www.anisearch.de/news/anime/58458,simulcast-uebersicht-sommer-2026"
   titel: [178789]
-  stand: belegt
+  stand: unsicher
   am: "2026-12-24"
   grund: "statt aniSearch (kein Abruf) gelesen: Anime2You 1022385 nennt Simulcaststart und Synchro ohne Termin"
 - url: "https://de.wikipedia.org/wiki/Detektiv_Conan/Episodenliste"

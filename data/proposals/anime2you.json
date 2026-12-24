@@ -1,12 +1,11 @@
 {
-  "scrapedAt": "2026-12-24T04:20:01.825Z",
+  "scrapedAt": "2026-12-24T10:02:02.327Z",
   "verworfen": {
-    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 42,
+    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 8,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
-    "schon in einem Rubrik-Feed gelesen": 24,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 56,
-    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 3,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 17,
+    "schon in einem Rubrik-Feed gelesen": 5,
     "Sprachhinweis älter als 45 Tage": 5
   },
   "proposals": [
@@ -20,6 +19,23 @@
         {
           "iso": "2026-12-24",
           "context": "reiche Anime-Produkte zu Sonderpreisen an. Die Angebote gelten nur am 24. Dezember 2026. 44 Produkte zu Sonderpreisen Zu den Highlights der"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Dritte »Oshi no Ko«-Staffel bei Amazon auf Blu-ray vorbestellbar",
+      "articleUrl": "https://www.anime2you.de/news/1085945/oshi-no-ko-staffel-3-vorbestellbar/",
+      "publishedAt": "2026-12-24",
+      "category": "disc",
+      "platforms": [
+        "disc"
+      ],
+      "dates": [
+        {
+          "month": "2027-04",
+          "context": "zon vorbestellt werden. Die Details gibt es nachfolgend. Disc-Release ab April 2027 Das erste Volume der dritten Staffel von »Oshi no Ko« mi"
         }
       ],
       "dub": "unklar",

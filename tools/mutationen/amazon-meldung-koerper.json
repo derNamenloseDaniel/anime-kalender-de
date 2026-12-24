@@ -538,5 +538,174 @@
   "tests": [
    "node --require ./extension/test-kontext.cjs extension/amazon-meldung-koerper.test.cjs"
   ]
+ },
+ {
+  "name": "gti: Sperre entfernt",
+  "aenderungen": [
+   {
+    "datei": "extension/prime-meldung-koerper.js",
+    "suche": "      if (fremdeStaffelBeiGti(eintrag, hierKennung, staffelNummer)) return null\n",
+    "ersetze": ""
+   }
+  ],
+  "tests": [
+   "node --require ./extension/test-kontext.cjs extension/amazon-meldung-koerper.test.cjs"
+  ]
+ },
+ {
+  "name": "gti: Staffelnummer nicht an titelId",
+  "aenderungen": [
+   {
+    "datei": "extension/prime-meldung-koerper.js",
+    "suche": "kennungAus, suchauftrag, staffelNummer }) {",
+    "ersetze": "kennungAus, suchauftrag }) {\n    const staffelNummer = () => null"
+   }
+  ],
+  "tests": [
+   "node --require ./extension/test-kontext.cjs extension/amazon-meldung-koerper.test.cjs"
+  ]
+ },
+ {
+  "name": "gti: auch ohne gti gesperrt",
+  "aenderungen": [
+   {
+    "datei": "extension/prime-meldung-koerper.js",
+    "suche": "if (!gti) return false",
+    "ersetze": "if (!gti) return true"
+   }
+  ],
+  "tests": [
+   "node --require ./extension/test-kontext.cjs extension/amazon-meldung-koerper.test.cjs"
+  ]
+ },
+ {
+  "name": "gti: Namen der Eintraege fehlen",
+  "aenderungen": [
+   {
+    "datei": "extension/prime-meldung-koerper.js",
+    "suche": "const namen = [eintrag?.titel, ...(eintrag?.eintraege ?? []).map((e) => e?.name)]",
+    "ersetze": "const namen = [eintrag?.url]"
+   }
+  ],
+  "tests": [
+   "node --require ./extension/test-kontext.cjs extension/amazon-meldung-koerper.test.cjs"
+  ]
+ },
+ {
+  "name": "gti: 2nd Season zaehlt nicht",
+  "aenderungen": [
+   {
+    "datei": "extension/prime-meldung-koerper.js",
+    "suche": "|(\\d+)(?:st|nd|rd|th)\\s+Season/i",
+    "ersetze": "/i"
+   }
+  ],
+  "tests": [
+   "node --require ./extension/test-kontext.cjs extension/amazon-meldung-koerper.test.cjs"
+  ]
+ },
+ {
+  "name": "gti: Nummer verloren",
+  "aenderungen": [
+   {
+    "datei": "extension/prime-meldung-koerper.js",
+    "suche": "if (n) return Number(n[1] ?? n[2])",
+    "ersetze": "if (n) return null"
+   }
+  ],
+  "tests": [
+   "node --require ./extension/test-kontext.cjs extension/amazon-meldung-koerper.test.cjs"
+  ]
+ },
+ {
+  "name": "gti: Nummern andersherum",
+  "aenderungen": [
+   {
+    "datei": "extension/prime-meldung-koerper.js",
+    "suche": "return soll !== ist",
+    "ersetze": "return soll === ist"
+   }
+  ],
+  "tests": [
+   "node --require ./extension/test-kontext.cjs extension/amazon-meldung-koerper.test.cjs"
+  ]
+ },
+ {
+  "name": "gti: Nummernvergleich nie",
+  "aenderungen": [
+   {
+    "datei": "extension/prime-meldung-koerper.js",
+    "suche": "if (soll !== null && Number.isFinite(ist)) return",
+    "ersetze": "if (false) return"
+   }
+  ],
+  "tests": [
+   "node --require ./extension/test-kontext.cjs extension/amazon-meldung-koerper.test.cjs"
+  ]
+ },
+ {
+  "name": "gti: Landeseite nicht verglichen",
+  "aenderungen": [
+   {
+    "datei": "extension/prime-meldung-koerper.js",
+    "suche": "return !hierKennung || sessionStorage.getItem(GTI_LANDUNG + gti) !== hierKennung",
+    "ersetze": "return false"
+   }
+  ],
+  "tests": [
+   "node --require ./extension/test-kontext.cjs extension/amazon-meldung-koerper.test.cjs"
+  ]
+ },
+ {
+  "name": "gti: Landeseite immer fremd",
+  "aenderungen": [
+   {
+    "datei": "extension/prime-meldung-koerper.js",
+    "suche": "return !hierKennung || sessionStorage.getItem(GTI_LANDUNG + gti) !== hierKennung",
+    "ersetze": "return true"
+   }
+  ],
+  "tests": [
+   "node --require ./extension/test-kontext.cjs extension/amazon-meldung-koerper.test.cjs"
+  ]
+ },
+ {
+  "name": "gti: Landung nicht gemerkt",
+  "aenderungen": [
+   {
+    "datei": "extension/prime-meldung-koerper.js",
+    "suche": "  gtiLandungMerken()\n\n",
+    "ersetze": "\n"
+   }
+  ],
+  "tests": [
+   "node --require ./extension/test-kontext.cjs extension/amazon-meldung-koerper.test.cjs"
+  ]
+ },
+ {
+  "name": "gti: Landung ohne ref-Pruefung",
+  "aenderungen": [
+   {
+    "datei": "extension/prime-meldung-koerper.js",
+    "suche": "if (!/[?&]ref_=atv_dl_rdr\\b/.test(location.search)) return\n",
+    "ersetze": ""
+   }
+  ],
+  "tests": [
+   "node --require ./extension/test-kontext.cjs extension/amazon-meldung-koerper.test.cjs"
+  ]
+ },
+ {
+  "name": "gti: Sprung ohne Frist",
+  "aenderungen": [
+   {
+    "datei": "extension/prime-meldung-koerper.js",
+    "suche": "sprung && Date.now() - sprung.zeit < 120000)",
+    "ersetze": "sprung)"
+   }
+  ],
+  "tests": [
+   "node --require ./extension/test-kontext.cjs extension/amazon-meldung-koerper.test.cjs"
+  ]
  }
 ]

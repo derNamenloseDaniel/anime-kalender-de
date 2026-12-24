@@ -6,9 +6,9 @@
  * füllt. `with` löst jeden bloßen Namen im Rumpf dort auf — der Rumpf blieb dadurch Zeile für Zeile
  * unverändert. Lädt im Manifest vor `amazon.js`; Aufruf: `globalThis.AK_KNOPF_ZEICHNEN()`.
  */
-/* Adressschlüssel ohne `autoplay`: Amazon räumt `?autoplay=0` nach dem Laden weg, Antworten blieben sonst „überholt“ (docs/wissen/erweiterung.md, 16.12.2026). */
+/* Adressschlüssel einer Titelseite: Pfad und Staffel, sonst nichts. Amazon räumt nach dem Laden `?autoplay=0` weg (16.12.2026) und hängt `?tr=de` an (24.12.2026); jeder Zusatz im Schlüssel machte die Antworten „überholt“ (docs/wissen/erweiterung.md). */
 globalThis.akPrimeAdressSchluessel = (adresse) =>
-  typeof adresse === 'string' ? adresse.replace(/([?&])autoplay(=[^&]*)?(&|$)/g, (_, vor, _wert, nach) => (nach ? vor : '')) : adresse
+  /^\/(?:dp|gp\/video\/detail)\//.test(adresse) ? `${adresse.split('?')[0]}|${/[?&]ref_=[^&]*_s(\d+)/.exec(adresse)?.[1] ?? ''}` : adresse
 globalThis.AK_ZEICHNEN_WELT = { __proto__: null }
 with (globalThis.AK_ZEICHNEN_WELT) {
   globalThis.AK_KNOPF_ZEICHNEN = function zeichnenRoh() {

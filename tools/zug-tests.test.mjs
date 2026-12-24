@@ -175,6 +175,13 @@ const text = (u) => u.zeilen.join('\n')
   const kopf = commit(quelle, export1, 'kopf-2', WIE_7788)
   const andersrum = aufbau(export2, kopf)
   pruefe('ebenso, wenn die wirkungslose Änderung auf zug liegt', andersrum.tor(kopf).zeilen[0] === zeile && andersrum.laeufe.length === 0, andersrum.laeufe)
+  // Auf jeder Seite eine wirkungslose Datei: beide stehen da
+  const zugKommentar = commit(quelle, pr7788, 'zug-kommentar', { 'tools/sicht.ts': `// zug\n${BASIS['tools/sicht.ts']}` })
+  const beide = aufbau(zugKommentar, nurText).tor(nurText)
+  pruefe('wirkungslose Dateien beider Seiten stehen in der Zeile', beide.zeilen[0].endsWith('dazu): shared/pille.ts, tools/sicht.ts'), beide)
+  const pruefungKommentiert = commit(quelle, basis, 'pruefung-kommentiert', { 'tools/alt.test.ts': `${BASIS['tools/alt.test.ts']}// neu\n` })
+  const selbst = aufbau(pr7795, pruefungKommentiert)
+  pruefe('eine Prüfung, die der PR selbst ändert, läuft auch bei nur einem Kommentar', selbst.tor(pruefungKommentiert).art === 'frei' && selbst.laeufe[0]?.pfade.join() === 'tools/alt.test.ts', selbst.laeufe)
   const zuViel = aufbau(zug2, auchZweit, { plaetze: 0 }).tor(auchZweit)
   pruefe('reicht die Frist nicht, steht die Zeile auch beim Nachziehen', zuViel.art === 'nachziehen' && zuViel.zeilen.join().startsWith('1 Prüfungen entfallen'), zuViel)
 }

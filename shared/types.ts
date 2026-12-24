@@ -431,9 +431,7 @@ export interface Title {
   jpSeason?: string
   /** Ende der japanischen Ausstrahlung als ISO-Datum, falls bekannt. */
   jpEnd?: string; jpStartTag?: string // nur im Bau: genauer japanischer Starttag (Tag, nicht Monat); wird nicht ausgeliefert
-  /**
-   * Kleinste AniList-ID der zusammenhängenden Reihe (Vorgänger/Nachfolger). Dient dazu, Staffeln derselben Serie zu einer Karte zu bündeln.
-   */
+  /** Kleinste AniList-ID der zusammenhängenden Reihe (Vorgänger/Nachfolger). Dient dazu, Staffeln derselben Serie zu einer Karte zu bündeln. */
   franchiseId?: number
   /** Hängt an einem anderen Teil der Reihe (AniList `PARENT`) und zählt nicht als Staffel; wie `FranchiseMember.beiwerk`. */
   beiwerk?: true

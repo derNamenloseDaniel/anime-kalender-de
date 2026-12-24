@@ -5,6 +5,7 @@
  */
 import { staffelRiegel } from './staffel-riegel.ts'
 import { belegtDurchStaffel } from './netflix-staffeln.ts'
+import { mitNummernRueckfall, type NummernLage } from './rohfolgen-nummern.ts'
 import { anbieterFolgeAus } from './folgen-datum.ts'
 import type { Offen, Zaehler, Zugeordnet } from './rohfolgen-abschluss.ts'
 import { istReihenkopf, seiteDer, type Rohfolge } from './rohfolgen-zeile.ts'
@@ -16,6 +17,8 @@ import type { Title } from '../../shared/types.ts'
 export interface ZuordnerKontext extends TitelKontext {
   /** Alle Anker eines Titels: aniSearch, dann TMDB (`shared/folgen-anker.ts`). */
   listenFuer: (t: Title) => AnkerErgebnis
+  /** Staffel und Seitenzahl eines Titels für den Rückfall auf die Folgennummer (`rohfolgen-nummern.ts`); ohne sie bleibt er aus. */
+  nummernLage?: (titelId: number) => NummernLage
 }
 
 /** Was eine Adresse ergibt; Sammeln, Zählen und Schreiben macht der Aufrufer. */
@@ -204,7 +207,8 @@ function ordneFolgenZu(g: Gruppe, gemeldeteStaffel: number | null, ctx: Zuordner
   const belastbar = (ausBestand || nameGenau) && sprachen.size === 1
   const ohneKopf = (t: Title) => gemeldeteStaffel !== null && gemeldeteStaffel > 1 && istReihenkopf(t, ctx.titles)
   const probe = () => probeGeschwister(anbieter, titel, ctx.titles, (t) => ctx.listenFuer(t).listen, ohneKopf)
-  const wahl = belegtDurchStaffel(schluessel, belastbar, entscheideZuordnung(anbieter, titel, ak, belastbar, probe))
+  const entschieden = belegtDurchStaffel(schluessel, belastbar, entscheideZuordnung(anbieter, titel, ak, belastbar, probe))
+  const wahl = mitNummernRueckfall(entschieden, g, ctx.nummernLage)
   if (wahl.art === 'offen') {
     return ergebnis({ offen: { url: liste[0]!.url, titel: titel.titleDe ?? titel.titleEn ?? null, grund: wahl.grund, folgen: liste.length } })
   }

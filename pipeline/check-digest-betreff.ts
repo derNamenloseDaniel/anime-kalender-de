@@ -109,6 +109,7 @@ const textZeile = (e: ReleaseEvent) =>
 gleich('Text: offen', textZeile(offen), '  - Offene Serie, Crunchyroll — Synchro offen')
 gleich('Text: erwartet', textZeile(erwartet), '  - Erwartete Serie, Crunchyroll — Synchro erwartet')
 gleich('Text: belegt ohne Zusatz', textZeile(folge1), '  - Folge Eins, Crunchyroll')
+gleich('Text: TV-Premiere nennt den Sender, dazu kostenlos und offen', textZeile(ev('p1', 'Neue Serie', { platform: 'tv', tvPremiere: true, sender: 'Sender C', sprache: 'offen', kostenlos: true })), '  - Neue Serie, Sender C — heute kostenlos — Synchro offen')
 const wdh = wiederholungsText([
   ev('w1', 'Alte Serie', { platform: 'tv', sender: 'Sender A', sprache: 'offen' }),
   ev('w2', 'Belegte Serie', { platform: 'tv', sender: 'Sender B' }),

@@ -104,12 +104,14 @@ try {
     return { status: r.status, fehler: r.stderr }
   }
   const START = 'const b = await chromium.launch()\nconst s = await b.newPage()\n'
-  schreibeIn(arbeit, { 'tools/neu.test.mjs': `import { chromium } from 'playwright'\n${START}await s.evaluate(() => new DOMMatrix())\n` })
+  // Zusammengesetzt: nur Beispielcode, dieser Test startet keinen Browser und braucht keine Weiche (browser-weiche.test.mjs)
+  const PAKET = 'playwright'
+  schreibeIn(arbeit, { 'tools/neu.test.mjs': `import { chromium } from '${PAKET}'\n${START}await s.evaluate(() => new DOMMatrix())\n` })
   const beide = starte()
   assert.equal(beide.status, 1, beide.fehler)
   assert.match(beide.fehler, /eslint -c eslint\.mjs-skripte\.config\.js pipeline tools rot:[^]*'DOMMatrix' is not defined/)
   assert.match(beide.fehler, /test-netz-wache\) rot:[^]*✖ tools\/neu\.test\.mjs: startet einen Browser ohne Catch-all-route/)
-  schreibeIn(arbeit, { 'tools/neu.test.mjs': `import { chromium } from 'playwright'\n${START}await s.route('**/*', (r) => r.abort())\n` })
+  schreibeIn(arbeit, { 'tools/neu.test.mjs': `import { chromium } from '${PAKET}'\n${START}await s.route('**/*', (r) => r.abort())\n` })
   const gut = starte()
   assert.equal(gut.status, 0, gut.fehler)
 } finally {

@@ -56,6 +56,7 @@ export const WAECHTER = [
   { skript: 'pipeline/check-patchnotes-titel.ts', args: [], basisAls: 'PATCHNOTES_BASIS', wenn: /^data\/patchnotes\/[^/]+\.yaml$/ },
   { skript: 'tools/wissen-pfade.mjs', args: [], wenn: /\.md$/, beiLoeschung: true, tun: 'Toten Verweis auf den heutigen Ort umschreiben oder in derselben Zeile als entfernt vermerken.' },
   { skript: 'tools/pr-nur-doku-inventar.test.mjs', args: [], wenn: /^(?:pipeline|tools)\/(?:check-[^/]+\.(?:ts|mjs)|[^/]+\.test\.(?:mjs|ts)|pr-nur-doku(?:-inventar)?\.mjs)$/, tun: 'Neue Doku-Prüfung in DOKU_PRUEFUNGEN oder DOKU_AUSNAHMEN (tools/pr-nur-doku.mjs) eintragen.' },
+  { skript: 'tools/browser-weiche.test.mjs', args: [], wenn: /^tools\/[^/]+\.test\.mjs$/, tun: 'Browser-Test über browserDa aus tools/browser-weiche.mjs starten.' },
   { skript: 'pipeline/check-patchnotes.ts', args: [], wenn: /^data\/patchnotes\/[^/]+\.yaml$/ },
   { skript: 'tools/check-logic-vollstaendig.mjs', args: [], wenn: /^(?:pipeline|tools)\/(?:check-[^/]+\.(?:ts|mjs)|[^/]+\.test\.(?:mjs|ts))$|^tools\/check-(?:logic|bestand)-liste[^/]*\.txt$|^package\.json$/, tun: 'Neue Prüfdatei in tools/check-logic-liste.txt eintragen (oder mit Grund in tools/check-logic-liste-ausnahmen.txt).' },
   { skript: 'pipeline/check-beleg-href.ts', args: [], wenn: /^web\/src\/.*\.tsx?$|^pipeline\/(?:check-beleg-href|lib\/href-scan)\.ts$/, tun: 'Ziel über belegLink/istLink führen oder den href mit Grund in ERLAUBT (pipeline/check-beleg-href.ts) eintragen.' },

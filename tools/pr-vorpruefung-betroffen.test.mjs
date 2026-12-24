@@ -49,6 +49,8 @@ assert.deepEqual(ohneZeilen('.github/workflows/a.yml'), ['tools/stumme-pfade.mjs
 assert.deepEqual(ohneZeilen('data/a.yaml'), [])
 assert.deepEqual(ohneZeilen('tools/pr-nur-doku.mjs'), ['tools/pr-nur-doku-inventar.test.mjs', 'tools/stumme-pfade.mjs'])
 assert.deepEqual(ohneZeilen('tools/pr-nur-doku-inventar.mjs'), ['tools/pr-nur-doku-inventar.test.mjs', 'tools/stumme-pfade.mjs'])
+assert.deepEqual(ohneZeilen('tools/neu.test.mjs').slice(0, 2), ['tools/pr-nur-doku-inventar.test.mjs', 'tools/browser-weiche.test.mjs'])
+assert.equal(ohneZeilen('tools/unter/neu.test.mjs').includes('tools/browser-weiche.test.mjs'), false, 'die Weiche prüft nur tools/ selbst')
 // Gelöschte oder umbenannte Datei: tote Verweise in der Doku, auch ohne geänderte .md
 const geloescht = waehle({ dateien: ['data/weg.json'], tests: new Map(), dauer: () => 1, gibtEs: (p) => p !== 'data/weg.json' }).auftraege
 assert.deepEqual(geloescht.map((a) => [a.skript, a.beiLoeschung]), [['tools/wissen-zeilen.mjs', undefined], ['tools/wissen-pfade.mjs', undefined]])
@@ -58,6 +60,7 @@ const leer = { args: [], nur: false, liste: false, beiLoeschung: false }
 assert.deepEqual(schalter, {
   'tools/wissen-pfade.mjs': { ...leer, beiLoeschung: true, tun: 'Toten' },
   'tools/pr-nur-doku-inventar.test.mjs': { ...leer, tun: 'Neue' },
+  'tools/browser-weiche.test.mjs': { ...leer, tun: 'Browser-Test' },
   'pipeline/check-patchnotes.ts': { ...leer, tun: undefined },
   'tools/check-logic-vollstaendig.mjs': { ...leer, tun: 'Neue' },
   'pipeline/check-beleg-href.ts': { ...leer, tun: 'Ziel' },

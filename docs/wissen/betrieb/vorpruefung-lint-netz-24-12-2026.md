@@ -4,7 +4,7 @@
 
 **Neu (`tools/pr-vorpruefung-lint.mjs`, immer, ohne Zeitgrenze und Basisvergleich):** die eslint-Aufrufe aus `package.json` je auf die geänderten Dateien; `test-netz-wache.mjs --dateien`. Fehlt das Werkzeug, ist das rot.
 
-**Neu als feste Wächter:** `wissen-pfade` (geänderte `.md`, gelöschte Datei), `pr-nur-doku-inventar.test` (neue Prüfdatei), `check-patchnotes` (Patch Notes).
+**Neu als feste Wächter:** `wissen-pfade` (geänderte `.md`, gelöschte Datei), `pr-nur-doku-inventar.test` (neue Prüfdatei), `browser-weiche.test` (Test unter `tools/`), `check-patchnotes` (Patch Notes).
 
 **Rote Ketten vom 17. bis 24.12.** (`pr-pruefung.yml`, 123 Läufe, jeder zweite bis zur Abrufgrenze gelesen: 58; gezählt Läufe je Prüfung):
 

@@ -22,14 +22,16 @@
  * (`dub === undefined`). Ein Verdachtsfall hat eines, es ist nur womöglich
  * überholt. Deshalb dieser Umweg statt einer Änderung am Grundfilter.
  */
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import yaml from 'js-yaml'
 import { regeln } from './pruef-bestand.mjs'
 import { ladeNeinFaelle } from '../pipeline/lib/nein-wiedervorlage-lesen.ts'
 import { hoechsteEchteFolge } from '../pipeline/lib/dub-confirmed.ts'
 import { endetOhneDeutsch } from '../pipeline/bau/13-0-stand-vor-hinweis.ts'
+import { jwDeutschSeit, trageDeutschSeitNach } from '../pipeline/lib/jw-deutsch-seit.ts'
 import { todayIso } from '../shared/time.ts'
+import { ladeUngemesseneFolgen, ungemessenHinweis } from './verdacht-ungemessene-folgen.mjs'
 
 /**
  * **Vierte Quelle: von Hand erbetene Wiedervorlage** (`data/erneut-melden.yaml`, 21.09.2026).
@@ -45,7 +47,7 @@ function vonHandErbetene(wurzel, plattform, raus) {
     for (const w of liste) {
       if (w.platform !== plattform || raus.has(w.anilistId)) continue
       const zu = belege.filter((b) => b.anilistId === w.anilistId && b.platform === plattform)
-      const neuer = zu.some((b) => String(b.checkedAt ?? '') >= w.seit)
+      const neuer = zu.some((b) => gemessenAm(b) >= w.seit)
       if (neuer) continue
       /*
         Ein Kanal-Titel ist über Prime nicht zu klären — 139 der 367 Einträge, sonst eine Schleife (30.09.2026).
@@ -72,7 +74,7 @@ function ausTonspurVerdacht(wurzel, plattform, raus) {
     for (const v of Array.isArray(roh) ? roh : []) {
       if (v.erledigt || v.platform !== plattform) continue
       /* Eine Meldung nach `seit` beantwortet den Verdacht, wie bei der erbetenen Wiedervorlage (06.12.2026): `erledigt` setzt sonst nur eine Quelle, die wieder Deutsch nennt. */
-      if (v.seit && belege.some((b) => b.anilistId === v.titleId && b.platform === plattform && String(b.checkedAt ?? '') >= v.seit)) continue
+      if (v.seit && belege.some((b) => b.anilistId === v.titleId && b.platform === plattform && gemessenAm(b) >= v.seit)) continue
       raus.set(v.titleId, { von: v.von, bis: v.bis, vorherSeit: v.vorherSeit, seit: v.seit })
     }
   } catch {
@@ -185,9 +187,6 @@ export function verdachtsfaelleBisher(wurzel, plattform) {
   return raus
 }
 
-/** JustWatchs Anbietername → unsere Plattform; nur Abo-Angebote zählen. */
-const JW_PLATTFORM = { 'Disney Plus': 'disneyplus', Netflix: 'netflix', 'Amazon Prime Video': 'primevideo' }
-
 /**
  * **Ein altes Nein, dem eine neuere Quelle widerspricht, gehört zurück auf die Prüfliste.**
  *
@@ -198,31 +197,60 @@ const JW_PLATTFORM = { 'Disney Plus': 'disneyplus', Netflix: 'netflix', 'Amazon 
  * Hier wird nicht entschieden, wer recht hat — der Titel kommt auf die Liste, und die nächste
  * Meldung entscheidet.
  *
+ * **„Neuer" heißt: neu gesagt, nicht neu abgerufen** (`jw-deutsch-seit.ts`, 24.12.2026). Bis dahin zählte das Datum des Abrufs,
+ * und Descendants kam alle vier Wochen mit derselben, längst beantworteten Auskunft zurück.
+ *
  * @returns {Map<number, {gegenauskunft: string, seit: string}>}
  */
 export function justwatchWiderspruch(wurzel, plattform) {
-  const raus = new Map()
   try {
     const belege = yaml.load(readFileSync(resolve(wurzel, 'data/dub-confirmed.yaml'), 'utf8')) ?? []
-    const jw = JSON.parse(readFileSync(resolve(wurzel, 'data/justwatch-audio.json'), 'utf8'))
-    const jeTitel = new Map()
-    for (const b of belege) {
-      if (b.platform !== plattform || (b.dub === undefined && b.available === undefined)) continue
-      jeTitel.set(b.anilistId, [...(jeTitel.get(b.anilistId) ?? []), b])
-    }
-    for (const [id, liste] of jeTitel) {
-      const juengster = liste.reduce((a, b) => (String(b.checkedAt ?? '') >= String(a.checkedAt ?? '') ? b : a))
-      /* Ein Stand mit Bereichsende Nein („Folgen 1-154 ja, 155-170 nein“) ist ein Nein wie `dub: false`: Black Clover hat `dub: true` und endet ohne Deutsch (N-828). */
-      if (!endetOhneDeutsch(juengster) && juengster.available !== false) continue
-      const befund = jw[String(id)]
-      const deutsch = (befund?.angebote ?? []).some(
-        (a) => JW_PLATTFORM[a.anbieter] === plattform && a.art === 'FLATRATE' && (a.audio ?? []).includes('de'),
-      )
-      const seit = String(befund?.geprueftAm ?? '')
-      if (deutsch && seit > String(juengster.checkedAt ?? '')) raus.set(id, { gegenauskunft: 'JustWatch', seit })
-    }
+    return widerspruchInDaten(belege, ladeJwAuskunft(resolve(wurzel, 'data')), plattform)
   } catch {
     /* Ohne Belege oder JustWatch-Befunde gibt es nichts zu vergleichen. */
+    return new Map()
+  }
+}
+
+/** `justwatch-audio.json` samt dem belegten Beginn aus `jw-deutsch-seit.yaml` (fehlt die Datei, gilt das Abrufdatum). */
+export function ladeJwAuskunft(datenOrdner) {
+  const jw = JSON.parse(readFileSync(resolve(datenOrdner, 'justwatch-audio.json'), 'utf8'))
+  const nachtrag = resolve(datenOrdner, 'jw-deutsch-seit.yaml')
+  if (existsSync(nachtrag)) trageDeutschSeitNach(jw, yaml.load(readFileSync(nachtrag, 'utf8')))
+  return jw
+}
+
+/**
+ * Wann zuletzt nachgesehen wurde. Bei Kanal-Titeln ist die erneute Meldung „kein Deutsch“ kein Beleg und setzt nur `nachgemessenAm`
+ * (`pipeline/lib/nein-nachmessung.ts`); die Frage ist damit trotzdem beantwortet (DRAMAtical Murder, 24.12.2026).
+ */
+export function gemessenAm(b) {
+  const [am, nach] = [String(b.checkedAt ?? ''), String(b.nachgemessenAm ?? '')]
+  return nach > am ? nach : am
+}
+
+/** Was unser Beleg sagt, für den Satz in der Erweiterung: nicht verfügbar, kein Deutsch, oder ab welcher Folge es fehlt. */
+function neinStand(b) {
+  if (b.available === false) return 'nicht verfügbar'
+  const letzter = [...(b.dubRanges ?? [])].sort((x, y) => y.to - x.to)[0]
+  if (!letzter) return 'kein Deutsch'
+  return letzter.from === letzter.to ? `Folge ${letzter.to} ohne Deutsch` : `Folge ${letzter.from}–${letzter.to} ohne Deutsch`
+}
+
+/** Der Vergleich von `justwatchWiderspruch` an schon gelesenen Daten. */
+export function widerspruchInDaten(belege, jw, plattform) {
+  const raus = new Map()
+  const jeTitel = new Map()
+  for (const b of belege) {
+    if (b.platform !== plattform || (b.dub === undefined && b.available === undefined)) continue
+    jeTitel.set(b.anilistId, [...(jeTitel.get(b.anilistId) ?? []), b])
+  }
+  for (const [id, liste] of jeTitel) {
+    const juengster = liste.reduce((a, b) => (String(b.checkedAt ?? '') >= String(a.checkedAt ?? '') ? b : a))
+    /* Ein Stand mit Bereichsende Nein („Folgen 1-154 ja, 155-170 nein“) ist ein Nein wie `dub: false`: Black Clover hat `dub: true` und endet ohne Deutsch (N-828). */
+    if (!endetOhneDeutsch(juengster) && juengster.available !== false) continue
+    const seit = jwDeutschSeit(jw[String(id)], plattform)
+    if (seit && seit > gemessenAm(juengster)) raus.set(id, { gegenauskunft: 'JustWatch', seit, stand: neinStand(juengster) })
   }
   return raus
 }
@@ -323,7 +351,34 @@ export function laufendeSynchro(belege, titel, plattform, heute) {
 
 /** Die Felder eines Listeneintrags der Prime-Liste: der Satz im Kasten und, wo gesetzt, der Vorrang im Durchgang (1 = zuerst). */
 export function verdachtsFelder(v) {
-  return { erneut: verdachtHinweis(v), ...(v.vorrang ? { vorrang: v.vorrang } : {}) }
+  return { erneut: verdachtHinweis(v), ...antwortAb(v), ...(v.vorrang ? { vorrang: v.vorrang } : {}) }
+}
+
+/**
+ * Ab welchem Tag eine Meldung den Eintrag beantwortet. `tools/briefkasten-wache.mjs` findet damit Titel, die gemeldet sind und trotzdem
+ * auf der Liste stehen. Die Meldung, aus der ein Nein stammt, beantwortet dessen Wiedervorlage nicht: Dort zählt erst der Anlass, der Tag
+ * der verlässlichen Version oder der Tag nach der Messung. Eine Folgenzahl kann erst fehlen, seit der Titel beim Anbieter läuft.
+ */
+export function antwortAb(v) {
+  if (v.folgenzahlFehlt) return { antwortAb: v.start ?? '2026-01-01' }
+  if (v.neinFrist) return { antwortAb: neinAntwortAb(v.neinFrist) }
+  return v.seit ? { antwortAb: v.seit } : {}
+}
+
+function neinAntwortAb({ messAm, zuletztAm, kachelAm, anlass, vorStichtag }) {
+  return kachelAm ?? anlass?.am ?? vorStichtag?.ab ?? plusTage(zuletztAm ?? messAm, 1)
+}
+
+/** Je Titel der jüngste Starttag bei diesem Anbieter: Staffeln teilen sich eine Adresse, eine Meldung davor galt der vorigen. */
+function starttage(wurzel, plattform) {
+  const raus = new Map()
+  const datei = resolve(wurzel, 'public/data/releases.json')
+  if (!existsSync(datei)) return raus
+  for (const r of JSON.parse(readFileSync(datei, 'utf8'))) {
+    const tag = r.platform === plattform ? r.schedule?.firstEpisodeDate : undefined
+    if (tag && tag > (raus.get(r.titleId) ?? '')) raus.set(r.titleId, tag)
+  }
+  return raus
 }
 
 /** Der Satz, der im Kasten der Erweiterung steht. */
@@ -335,6 +390,7 @@ export function verdachtHinweis(v) {
   */
   if (v.wiedervorlage) return `Wiedervorlage: ${v.wiedervorlage} — bitte erneut melden`
   if (v.folgenzahlFehlt) return 'Folgenzahl fehlt: bitte alle Folgen melden, damit die Pille „N Fg.“ zeigt'
+  if (v.ungemessen) return ungemessenHinweis(v.ungemessen)
   if (v.laufendeSynchro) {
     return `Synchro läuft noch: am ${v.laufendeSynchro.am} deutsch bis Folge ${v.laufendeSynchro.bis} — bitte erneut melden`
   }
@@ -356,7 +412,7 @@ export function verdachtHinweis(v) {
       ? `Wiedervorlage: Das „nein“ (zuerst ${messAm}, zuletzt ${zuletztAm}) ist ${zuletztTage} Tage alt — bitte erneut melden`
       : `Wiedervorlage: Das „nein“ vom ${messAm} ist ${alterTage} Tage alt — bitte erneut melden`
   }
-  if (v.gegenauskunft) return `Wiedervorlage: Unser Beleg sagt „nicht da", ${v.gegenauskunft} nennt hier seit ${v.seit} deutschen Ton — bitte erneut melden`
+  if (v.gegenauskunft) return `Wiedervorlage: Unser Beleg sagt „${v.stand ?? 'nicht da'}“, ${v.gegenauskunft} nennt hier seit ${v.seit} deutschen Ton — bitte erneut melden`
   if (v.kanalWiderspruch) {
     return (
       `Wiedervorlage: Die Meldung sagt „kein Deutsch", ${v.kanalWiderspruch} findet deutschen Ton — ` +
@@ -380,10 +436,12 @@ export function verdachtsfaelle(wurzel, plattform) {
   const raus = verdachtsfaelleBisher(wurzel, plattform)
   for (const [id, fall] of neinFaelleJeTitel(ladeNeinFaelle(wurzel), plattform)) if (!raus.has(id)) raus.set(id, fall)
   if (!regeln(wurzel).erweitert) return raus
+  for (const [id, fall] of ladeUngemesseneFolgen(wurzel, plattform, todayIso())) if (!raus.has(id)) raus.set(id, fall)
   try {
+    const start = starttage(wurzel, plattform)
     for (const l of JSON.parse(readFileSync(resolve(wurzel, 'data/pillen-luecken.json'), 'utf8'))) {
       /* Mit `handGrund` kann eine Meldung die Lücke nicht schließen (`pipeline/lib/pillen-luecken-hand.ts`): Handliste, keine Wiedervorlage. */
-      if (l.plattform === plattform && !l.handGrund && !raus.has(l.titleId)) raus.set(l.titleId, { folgenzahlFehlt: true })
+      if (l.plattform === plattform && !l.handGrund && !raus.has(l.titleId)) raus.set(l.titleId, { folgenzahlFehlt: true, start: start.get(l.titleId) })
     }
   } catch {
     /* Ohne die Messdatei gibt es keine Folgenzahl-Lücken. */

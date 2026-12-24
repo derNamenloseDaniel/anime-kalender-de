@@ -4,8 +4,9 @@
 cd worker && npx wrangler deploy --config wrangler.toml
 ```
 
-**Ausliefern macht der Agent selbst**, nach jedem geprüften Commit unter `worker/src`, ohne
-Rückfrage (Daniel, 02.10.2026: „worker auslieferung in zukunft selber machen").
+**Ausliefern macht seit dem 24.12.2026 `newsletter-ausliefern.yml`** nach jedem Push auf `main`, der Worker-Code
+ändert ([Einzelheiten](newsletter-worker-liefert-sich-selbst-aus-24-12-2026.md)). Den Befehl oben braucht nur noch,
+wer bei einem Ausfall von GitHub von Hand ausliefern muss, dann aus dem Stand von `origin/main`.
 
 **Aus der Wurzel bricht es ab**, und die Meldung führt in die Irre: „The
 `assets` property in your configuration is missing the required `directory`

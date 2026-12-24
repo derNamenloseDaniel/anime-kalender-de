@@ -48,6 +48,7 @@ pruefe('Handbeleg mit Nein oder ohne Kanal-Beleg zählt nicht', belegArtenVon(1,
 const mitArtikel = (belege: DubCheck[], extra: Partial<BelegQuellen> = {}): BelegQuellen => mit({ hand: handQuelle(belege), artikel: artikelQuelle(belege), ...extra })
 const artikel = check({ nurArtikel: true, checkedAt: '2026-12-15' })
 pruefe('Handbeleg nur aus einem Artikel: artikel@Datum, nie hand@', belegArtenVon(1, weg({}), mitArtikel([artikel])).join() === 'artikel@2026-12-15')
+pruefe('eine Messung allein ist kein Artikel', belegArtenVon(1, weg({}), mitArtikel([check({})])).join() === 'hand@2026-11-12')
 pruefe('ältere Messung geht vor dem jüngeren Artikel', belegArtenVon(1, weg({}), mitArtikel([artikel, check({ url: weg({}).url })])).join() === 'hand@2026-11-12,artikel@2026-12-15')
 pruefe('der Artikel steht hinter jeder gelesenen Angabe', belegArtenVon(1, weg({}), mitArtikel([artikel], { motnTon: new Set([motnTonSchluessel(1, weg({}).url)]) })).join() === 'tonspur,artikel@2026-12-15')
 pruefe('der Artikel geht vor dem Kennzeichen „Eigenproduktion“', belegArtenVon(1, weg({}), mitArtikel([artikel], { netflixEigen: new Set([1]) })).join() === 'artikel@2026-12-15')

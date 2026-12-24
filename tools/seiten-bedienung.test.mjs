@@ -77,7 +77,15 @@ async function kulisse() {
     assert.match(texte('Tippziel'), /„k“ nur 20×20/)
     assert.doesNotMatch(texte('Tippziel'), /Wirkt/)
     assert.match(texte('verdeckt'), /„Unten“ liegt unter button „Oben“/)
+    let ladungen = 0
+    const goto = seite.goto.bind(seite)
+    seite.goto = (adresse, ...rest) => {
+      if (adresse !== 'about:blank') ladungen += 1
+      return goto(adresse, ...rest)
+    }
     const { funde } = await bedieneAnsicht(seite, '')
+    /* Sieben Klicks (Stumm, k, Wirkt, Aus, Haken, Unten, Oben): je Klick eine frische Seite, keine Ladung nach dem letzten. */
+    assert.equal(ladungen, 7)
     const je = funde.map((f) => `${f.art} ${f.text}`).join('\n')
     assert.match(je, /ohne Wirkung button „Stumm“/)
     assert.match(je, /ohne Wirkung a „Tot“/)

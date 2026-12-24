@@ -26,14 +26,17 @@ function CopyField({ value }: { value: string }) {
   const { t } = useLang()
   const [copied, setCopied] = useState(false)
   return (
-    <div className="flex gap-2">
-      <input
-        readOnly
-        aria-label={t('sub.adresse')}
-        value={value}
-        onFocus={(e) => e.currentTarget.select()}
-        className="min-w-0 flex-1 cursor-text rounded-lg border border-ak-rand bg-ak-flaeche-2 px-2 py-1.5 font-mono text-xs"
-      />
+    <div className="ak-tz-kopieren flex gap-2">
+      {/* Das Etikett trägt die Trefferfläche: Ein Eingabefeld hat kein `::after`. */}
+      <label className="flex min-w-0 flex-1 cursor-text">
+        <input
+          readOnly
+          aria-label={t('sub.adresse')}
+          value={value}
+          onFocus={(e) => e.currentTarget.select()}
+          className="min-w-0 flex-1 cursor-text rounded-lg border border-ak-rand bg-ak-flaeche-2 px-2 py-1.5 font-mono text-xs"
+        />
+      </label>
       <Button
         size="sm"
         onClick={() => {
@@ -77,7 +80,7 @@ function FavoritenFeed() {
       ) : url ? (
         <>
           <CopyField value={url} />
-          <div className="mt-3 flex flex-wrap gap-2">
+          <div className="ak-tz-aktionen mt-3 flex flex-wrap gap-2">
             <Button href={url.replace(/^https?:/, 'webcal:')} size="sm">
               {t('sub.favAbonnieren')}
             </Button>
@@ -122,7 +125,7 @@ export function SubscribeView({ meta }: { meta: DataMeta }) {
           />
         </div>
         <CopyField value={url} />
-        <div className="mt-3 flex flex-wrap gap-2">
+        <div className="ak-tz-aktionen mt-3 flex flex-wrap gap-2">
           <Button href={url} download={feed} size="sm">
             ⬇ {t('sub.download')}
           </Button>

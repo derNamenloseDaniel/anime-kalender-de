@@ -2860,13 +2860,13 @@
     ]
   },
   {
-    "name": "web/src/lib/news-text.ts:68 && → ||",
+    "name": "web/src/lib/news-text.ts:69 && → ||",
     "aenderungen": [
       {
         "datei": "web/src/lib/news-text.ts",
         "suche": "m.omu && !m.datum",
         "ersetze": "m.omu || !m.datum",
-        "zeile": 68
+        "zeile": 69
       }
     ],
     "tests": [
@@ -2874,13 +2874,13 @@
     ]
   },
   {
-    "name": "web/src/lib/news-text.ts:68 Argumente getauscht t",
+    "name": "web/src/lib/news-text.ts:69 Argumente getauscht t",
     "aenderungen": [
       {
         "datei": "web/src/lib/news-text.ts",
         "suche": "t('news.synchroOhneTag', { was: synchroOhneTagWas(m) })",
         "ersetze": "t({ was: synchroOhneTagWas(m) }, 'news.synchroOhneTag')",
-        "zeile": 68
+        "zeile": 69
       }
     ],
     "tests": [
@@ -2888,13 +2888,13 @@
     ]
   },
   {
-    "name": "web/src/lib/news-text.ts:68 Parameter am Aufrufort entfernt t (1. von 2)",
+    "name": "web/src/lib/news-text.ts:69 Parameter am Aufrufort entfernt t (1. von 2)",
     "aenderungen": [
       {
         "datei": "web/src/lib/news-text.ts",
         "suche": "t('news.synchroOhneTag', { was: synchroOhneTagWas(m) })",
         "ersetze": "t({ was: synchroOhneTagWas(m) })",
-        "zeile": 68
+        "zeile": 69
       }
     ],
     "tests": [
@@ -2902,13 +2902,13 @@
     ]
   },
   {
-    "name": "web/src/lib/news-text.ts:68 Parameter am Aufrufort entfernt t (2. von 2)",
+    "name": "web/src/lib/news-text.ts:69 Parameter am Aufrufort entfernt t (2. von 2)",
     "aenderungen": [
       {
         "datei": "web/src/lib/news-text.ts",
         "suche": "t('news.synchroOhneTag', { was: synchroOhneTagWas(m) })",
         "ersetze": "t('news.synchroOhneTag')",
-        "zeile": 68
+        "zeile": 69
       }
     ],
     "tests": [
@@ -2916,13 +2916,13 @@
     ]
   },
   {
-    "name": "web/src/lib/news-text.ts:68 Objekt-Eigenschaft entfernt was",
+    "name": "web/src/lib/news-text.ts:69 Objekt-Eigenschaft entfernt was",
     "aenderungen": [
       {
         "datei": "web/src/lib/news-text.ts",
         "suche": "was: synchroOhneTagWas(m)",
         "ersetze": "...{}",
-        "zeile": 68
+        "zeile": 69
       }
     ],
     "tests": [
@@ -2930,13 +2930,13 @@
     ]
   },
   {
-    "name": "web/src/lib/news-text.ts:68 Parameter am Aufrufort entfernt synchroOhneTagWas (1. von 1)",
+    "name": "web/src/lib/news-text.ts:69 Parameter am Aufrufort entfernt synchroOhneTagWas (1. von 1)",
     "aenderungen": [
       {
         "datei": "web/src/lib/news-text.ts",
         "suche": "synchroOhneTagWas(m)",
         "ersetze": "synchroOhneTagWas()",
-        "zeile": 68
+        "zeile": 69
       }
     ],
     "tests": [
@@ -2944,13 +2944,13 @@
     ]
   },
   {
-    "name": "web/src/lib/news-text.ts:122 && → ||",
+    "name": "web/src/lib/news-text.ts:123 && → ||",
     "aenderungen": [
       {
         "datei": "web/src/lib/news-text.ts",
         "suche": "m.omu && !m.datum",
         "ersetze": "m.omu || !m.datum",
-        "zeile": 122
+        "zeile": 123
       }
     ],
     "tests": [
@@ -2958,13 +2958,13 @@
     ]
   },
   {
-    "name": "web/src/lib/news-text.ts:122 Argumente getauscht t",
+    "name": "web/src/lib/news-text.ts:123 Argumente getauscht t",
     "aenderungen": [
       {
         "datei": "web/src/lib/news-text.ts",
         "suche": "t('news.kurz.synchroOhneTag', { was: synchroOhneTagWas(m) })",
         "ersetze": "t({ was: synchroOhneTagWas(m) }, 'news.kurz.synchroOhneTag')",
-        "zeile": 122
+        "zeile": 123
       }
     ],
     "tests": [
@@ -2972,13 +2972,13 @@
     ]
   },
   {
-    "name": "web/src/lib/news-text.ts:122 Parameter am Aufrufort entfernt t (1. von 2)",
+    "name": "web/src/lib/news-text.ts:123 Parameter am Aufrufort entfernt t (1. von 2)",
     "aenderungen": [
       {
         "datei": "web/src/lib/news-text.ts",
         "suche": "t('news.kurz.synchroOhneTag', { was: synchroOhneTagWas(m) })",
         "ersetze": "t({ was: synchroOhneTagWas(m) })",
-        "zeile": 122
+        "zeile": 123
       }
     ],
     "tests": [
@@ -2986,13 +2986,13 @@
     ]
   },
   {
-    "name": "web/src/lib/news-text.ts:122 Parameter am Aufrufort entfernt t (2. von 2)",
+    "name": "web/src/lib/news-text.ts:123 Parameter am Aufrufort entfernt t (2. von 2)",
     "aenderungen": [
       {
         "datei": "web/src/lib/news-text.ts",
         "suche": "t('news.kurz.synchroOhneTag', { was: synchroOhneTagWas(m) })",
         "ersetze": "t('news.kurz.synchroOhneTag')",
-        "zeile": 122
+        "zeile": 123
       }
     ],
     "tests": [
@@ -3000,13 +3000,13 @@
     ]
   },
   {
-    "name": "web/src/lib/news-text.ts:122 Objekt-Eigenschaft entfernt was",
+    "name": "web/src/lib/news-text.ts:123 Objekt-Eigenschaft entfernt was",
     "aenderungen": [
       {
         "datei": "web/src/lib/news-text.ts",
         "suche": "was: synchroOhneTagWas(m)",
         "ersetze": "...{}",
-        "zeile": 122
+        "zeile": 123
       }
     ],
     "tests": [
@@ -3014,13 +3014,13 @@
     ]
   },
   {
-    "name": "web/src/lib/news-text.ts:122 Parameter am Aufrufort entfernt synchroOhneTagWas (1. von 1)",
+    "name": "web/src/lib/news-text.ts:123 Parameter am Aufrufort entfernt synchroOhneTagWas (1. von 1)",
     "aenderungen": [
       {
         "datei": "web/src/lib/news-text.ts",
         "suche": "synchroOhneTagWas(m)",
         "ersetze": "synchroOhneTagWas()",
-        "zeile": 122
+        "zeile": 123
       }
     ],
     "tests": [
@@ -3028,13 +3028,13 @@
     ]
   },
   {
-    "name": "worker/src/mail-abschnitte.ts:139 && → ||",
+    "name": "worker/src/mail-abschnitte.ts:140 && → ||",
     "aenderungen": [
       {
         "datei": "worker/src/mail-abschnitte.ts",
         "suche": "m.omu && !m.datum",
         "ersetze": "m.omu || !m.datum",
-        "zeile": 139
+        "zeile": 140
       }
     ],
     "tests": [
@@ -3042,13 +3042,13 @@
     ]
   },
   {
-    "name": "worker/src/mail-abschnitte.ts:139 Parameter am Aufrufort entfernt synchroOhneTagWas (1. von 1)",
+    "name": "worker/src/mail-abschnitte.ts:140 Parameter am Aufrufort entfernt synchroOhneTagWas (1. von 1)",
     "aenderungen": [
       {
         "datei": "worker/src/mail-abschnitte.ts",
         "suche": "synchroOhneTagWas(m)",
         "ersetze": "synchroOhneTagWas()",
-        "zeile": 139
+        "zeile": 140
       }
     ],
     "tests": [

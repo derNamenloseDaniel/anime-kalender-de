@@ -357,6 +357,7 @@ pipeline/check-fetch-pruefungen-laufzeit.ts
 pipeline/check-fetch-pruefungen-nahtstellen.ts
 pipeline/check-fetch-pruefungen-bausteine.ts
 pipeline/check-fetch-pruefungen-seite.ts
+pipeline/check-fetch-pruefungen-staffelzahl.ts
 pipeline/check-fetch-pruefungen-unbekannt.ts
 pipeline/check-film-ohne-weg.ts
 pipeline/check-film-serie-filter.ts
@@ -494,6 +495,7 @@ pipeline/check-jw-jahr-fremd-lauf.ts
 pipeline/check-jw-kennung-fremd-lauf.ts
 pipeline/check-jw-kennung-fremd.ts
 pipeline/check-jw-main-naht.ts
+pipeline/check-jw-deutsch-seit.ts
 pipeline/check-jw-namenssuche-lauf.ts
 pipeline/check-jw-namenssuche.ts
 pipeline/check-jw-namenstreffer-lauf.ts
@@ -789,6 +791,7 @@ pipeline/check-remake-zaehlung-pipeline.ts
 pipeline/check-remake-zaehlung.ts
 pipeline/check-unterreihe-zaehlung.ts
 pipeline/check-rohfolgen-ablauf.ts
+pipeline/check-rohfolgen-nummern.ts
 pipeline/check-rohfolgen-cartoons.ts
 pipeline/check-rohfolgen-doppelte.ts
 pipeline/check-rohfolgen-staffelmisch.ts
@@ -1288,3 +1291,4 @@ pipeline/check-titel-geschichte-bau.ts
 tools/titel-geschichte-panel.test.tsx
 tools/bestand-nennt-titel.test.ts
 pipeline/check-sprache-offen.ts
+pipeline/check-adn-ungeklaert.ts

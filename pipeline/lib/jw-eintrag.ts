@@ -40,6 +40,8 @@ export interface JwDateiEintrag {
   /** Ton und Adresse je Staffel (Serien, seit 11.10.2026); fehlt bei Filmen und älteren Befunden. */
   staffeln?: Staffel[]
   angebote: JwDateiAngebot[]
+  /** Plattform → Tag, seit dem JustWatch dort durchgehend deutschen Ton im Abo nennt (`jw-deutsch-seit.ts`, seit 24.12.2026). */
+  deutschSeit?: Record<string, string>
   /** Kein Treffer bei JustWatch. */
   ohneTreffer?: boolean
   erstAm?: string

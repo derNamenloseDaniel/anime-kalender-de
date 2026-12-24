@@ -30,7 +30,7 @@ function pruefe(name: string, ok: boolean, info: unknown = ''): void {
   console.error(`FEHLER: ${name} ${JSON.stringify(info)}`)
 }
 
-type Bestand = Record<string, { geprueftAm?: string; jwId?: string; ohneTreffer?: boolean; tmdbId?: number; ueberName?: boolean; angebote?: unknown[] }>
+type Bestand = Record<string, { geprueftAm?: string; jwId?: string; ohneTreffer?: boolean; tmdbId?: number; ueberName?: boolean; angebote?: unknown[]; deutschSeit?: Record<string, string> }>
 const film = (id: number, tmdbId: number | undefined) => ({
   id,
   tmdbId,
@@ -156,6 +156,18 @@ const faellig = await lauf({ titles: [film(900041, 41)], bestand: { 900041: alt 
 pruefe('alter: --alter 0 fragt den Titel erneut', faellig.bestand['900041']?.geprueftAm === '2026-10-23', faellig.bestand['900041'])
 const frisch = await lauf({ titles: [film(900041, 41)], bestand: { 900041: alt }, antwort: 'treffer-mit-angebot' }, ['--alter', '5'])
 pruefe('alter: --alter 5 lässt den Titel in Ruhe, keine offenen Verweise', frisch.bestand['900041']?.geprueftAm === '2026-10-20' && frisch.zeilen.some((z) => z.includes('keine offenen Verweise')) && !frisch.zeilen.some((z) => z.includes('Titel zugeordnet')), frisch.zeilen)
+
+/* Beginn der deutschen Auskunft: der erneute Abruf rückt `geprueftAm` vor, `deutschSeit` bleibt (Descendants, 24.12.2026). */
+const erstmals = await lauf({ titles: [film(900061, 61)], antwort: 'treffer-mit-angebot' }, ['--alter', '0'])
+pruefe('deutschSeit: der erste Fund trägt den heutigen Tag', erstmals.bestand['900061']?.deutschSeit?.netflix === '2026-10-23', erstmals.bestand['900061'])
+const wiederholt = await lauf({ titles: [film(900061, 61)], bestand: { 900061: { ...erstmals.bestand['900061'], geprueftAm: '2026-09-20', deutschSeit: { netflix: '2026-09-20' } } }, antwort: 'treffer-mit-angebot' }, ['--alter', '0'])
+pruefe('deutschSeit: der erneute Abruf mit gleicher Aussage behält den Tag', wiederholt.bestand['900061']?.geprueftAm === '2026-10-23' && wiederholt.bestand['900061']?.deutschSeit?.netflix === '2026-09-20', wiederholt.bestand['900061'])
+writeFileSync(join(ordner, 'jw-deutsch-seit.yaml'), "- { id: 900061, platform: netflix, seit: '2026-09-08' }\n")
+const ausNachtrag = await lauf({ titles: [film(900061, 61)], bestand: { 900061: { ...erstmals.bestand['900061'], geprueftAm: '2026-09-20', deutschSeit: undefined } }, antwort: 'treffer-mit-angebot' }, ['--alter', '0'])
+pruefe('deutschSeit: der belegte Beginn aus jw-deutsch-seit.yaml wird fest eingetragen', ausNachtrag.bestand['900061']?.deutschSeit?.netflix === '2026-09-08', ausNachtrag.bestand['900061'])
+rmSync(join(ordner, 'jw-deutsch-seit.yaml'))
+const verfehlt = await lauf({ titles: [film(900061, 61)], bestand: { 900061: { ...erstmals.bestand['900061'], geprueftAm: '2026-09-20', deutschSeit: undefined } }, antwort: 'nichts' }, ['--alter', '0'])
+pruefe('deutschSeit: eine verfehlte Suche hält den Tag des letzten Fundes fest', verfehlt.bestand['900061']?.geprueftAm === '2026-10-23' && verfehlt.bestand['900061']?.deutschSeit?.netflix === '2026-09-20', verfehlt.bestand['900061'])
 
 /* Namenssuche-Anzahl: zwei Titel ohne Kennung, `--namen 1` fragt nur einen. */
 const eins = await lauf({ titles: [film(900051, undefined), film(900052, undefined)], antwort: 'nichts' }, ['--alter', '0', '--namen', '1'])

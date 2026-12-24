@@ -38,6 +38,7 @@ import {
 } from './lib/rohfolgen-cartoons.ts'
 import { baueFolgenKarten, baueSuchZuTitel } from './lib/rohfolgen-titelwahl.ts'
 import { bearbeiteAlle } from './lib/rohfolgen-ordnen.ts'
+import { nummernLageAus } from './lib/rohfolgen-nummern.ts'
 import type { Rohfolge, TmdbEintrag } from './lib/rohfolgen-zeile.ts'
 import { readFileSync } from 'node:fs'
 import yaml from 'js-yaml'
@@ -149,6 +150,7 @@ async function main(): Promise<void> {
     /** Alle Anker eines Titels: aniSearch, dann TMDB (`shared/folgen-anker.ts`). */
     listenFuer: (t: Title) =>
       sammleAnker(asFolgen[String(asKennung[String(t.id)]?.anisearchId)]?.folgen, tmdbFuerTitel(t, tmdbFolgen), t),
+    nummernLage: nummernLageAus(folgen, readJson('public/data/franchises.json', {})),
   }
   /* Cartoons und Handbeleg-Adressen zuerst: sie stehen nicht in titles.json (F20, 16.10.2026). */
   const cartoonLauf = ordneCartoonsZu(

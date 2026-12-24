@@ -20,8 +20,9 @@ import { writeFileSync } from 'node:fs'
 import { resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-const wurzel = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-import { verdachtHinweis, verdachtRang, verdachtsfaelle } from './verdacht.mjs'
+// AK_ROOT: Kulissentest (tools/prueflisten-antwort-ab.test.mjs), wie bei den beiden anderen Erzeugern.
+const wurzel = process.env.AK_ROOT ?? resolve(dirname(fileURLToPath(import.meta.url)), '..')
+import { antwortAb, verdachtHinweis, verdachtRang, verdachtsfaelle } from './verdacht.mjs'
 import { ausgeblendet, brauchtUrteil, eintragsInfo, ladeBestand, ladeCartoons, nachRang, wartet } from './pruef-bestand.mjs'
 /** Verweise, denen eine zweite Quelle widerspricht — siehe `verdacht.mjs`. */
 const verdaechtig = verdachtsfaelle(wurzel, 'disneyplus')
@@ -76,7 +77,7 @@ for (const [id, eintraege] of nachAlter(nachRang(jeAdresse, 'disneyplus'))) {
   /* Beantwortete Seiten stehen mit lauter `offen: false` drin: Der Melder darf dort berichtigen,
      Prüfliste und Durchgang zählen nur Einträge mit offener Staffel (`disney.js`). */
   offen[id] = {
-    ...(verdacht ? { wiedervorlage: verdachtHinweis(verdacht) } : {}),
+    ...(verdacht ? { wiedervorlage: verdachtHinweis(verdacht), ...antwortAb(verdacht) } : {}),
     /* Ab wann eine Meldung die Wiedervorlage beantwortet — ältere zählen nicht (disney.js). */
     ...(verdacht?.seit ? { seit: verdacht.seit } : {}),
     titel: sortiert[0].t.titleDe ?? sortiert[0].t.titleEn ?? sortiert[0].t.titleRomaji ?? '',

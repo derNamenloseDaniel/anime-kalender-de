@@ -30,7 +30,7 @@
  * Rückgabe 1 bei einem Befund, sonst 0 — der Workflow wird dann rot.
  */
 import { readFileSync, existsSync } from 'node:fs'
-import { liegengeblieben as liegengebliebeneAdressen, uebernahmeStau } from './briefkasten-wache-logik.mjs'
+import { erneutVorgelegte, gemeldetUndTrotzdemOffen, liegengeblieben as liegengebliebeneAdressen, PRUEFLISTEN, uebernahmeStau } from './briefkasten-wache-logik.mjs'
 
 const TOKEN = process.env.LAUF_TOKEN
 if (!TOKEN) {
@@ -153,6 +153,33 @@ if (stau) {
   console.log(`⚠  Übernahme-Stau: seit ${stau.stunden} Stunden keine Meldung übernommen, ${stau.wartend} zuzuordnende warten länger als ${NACHZUEGLER_STUNDEN} Stunden.`)
   console.log('Das heißt: Der Bestandslauf nimmt neue Meldungen zurück (Schritt „Neue Handbelege prüfen“) oder sieht sie nicht.')
 }
+}
+
+/*
+  **Gemeldet, aber wieder auf der Liste.** Die Teile oben sehen nur, was im Briefkasten liegt. Hier geht es um Meldungen, die ankamen und
+  trotzdem nichts bewirkten (`gemeldetUndTrotzdemOffen`). Die Auskunft ist öffentlich und nimmt je Anfrage höchstens 250 Adressen.
+*/
+const JE_ANFRAGE = 40
+const vorgelegt = PRUEFLISTEN.flatMap(({ datei, adresse }) => (existsSync(datei) ? erneutVorgelegte(readFileSync(datei, 'utf8'), adresse) : []))
+const antworten = {}
+let unbeantwortet = 0
+for (let i = 0; i < vorgelegt.length; i += JE_ANFRAGE) {
+  const teil = vorgelegt.slice(i, i + JE_ANFRAGE).map((e) => e.url)
+  const r = await fetch(`${WORKER}/pruefung?gemeldet-liste=${encodeURIComponent(teil.join(','))}`)
+  if (r.ok) Object.assign(antworten, (await r.json()).adressen)
+  else unbeantwortet += teil.length
+}
+const wiederDa = gemeldetUndTrotzdemOffen(vorgelegt, antworten, Date.now(), 24)
+console.log(`Prüflisten: ${vorgelegt.length} erneut vorgelegte Titel, ${vorgelegt.filter((e) => !e.ab).length} ohne Antworttag`)
+if (unbeantwortet) {
+  console.log(`⚠  ${unbeantwortet} davon nicht prüfbar: Der Briefkasten gab keine Auskunft über ihre Meldungen.`)
+  process.exitCode = 1
+}
+if (wiederDa.length) {
+  console.log(`⚠  ${wiederDa.length} Titel sind gemeldet und stehen trotzdem auf der Prüfliste:`)
+  for (const e of wiederDa) console.log(`   ${e.titel} (gemeldet ${e.am.slice(0, 10)}, zählt ab ${e.ab}): ${e.url} — ${e.grund}`)
+  console.log('Das heißt: Die Meldung kam an, schließt den Eintrag aber nicht. Nicht noch einmal melden lassen, die Regel dahinter ist falsch.')
+  process.exitCode = 1
 }
 
 /*

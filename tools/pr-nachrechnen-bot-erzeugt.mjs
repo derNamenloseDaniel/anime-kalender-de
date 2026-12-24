@@ -13,6 +13,7 @@ export const ERZEUGTE_DATEIEN = [
   'adn-leer-folge.json',
   'adn-news.json',
   'adn-offen-seit.json',
+  'adn-ungeklaert.json',
   'adn-vde-historie.json',
   'adn.json',
   'akibapass-sprache.json',

@@ -15,14 +15,16 @@ const UHR = `const E=Date,f=${JETZT};globalThis.Date=class extends E{constructor
 const vorStunden = (h) => new Date(JETZT - h * 36e5).toISOString()
 const adr = (n) => `https://x/a${String(n).padStart(2, '0')}`
 
-/** `zaehlen`/`liste`: Antwortkörper (Objekt) oder Zahl = HTTP-Status; `listeText`: null = Datei fehlt. */
-function lauf({ zaehlen, liste = { pruefungen: [] }, listeText = '', token = 'geheim', zurueck } = {}) {
+/** `zaehlen`/`liste`: Antwortkörper (Objekt) oder Zahl = HTTP-Status; `listeText`: null = Datei fehlt. `prueflisten`: Anbieter → Liste, `gemeldet`: Adresse → Meldetage oder HTTP-Status. */
+function lauf({ zaehlen, liste = { pruefungen: [] }, listeText = '', token = 'geheim', zurueck, prueflisten = {}, gemeldet = {} } = {}) {
   const ort = mkdtempSync(join(tmpdir(), 'briefkasten-lauf-'))
   try {
     mkdirSync(join(ort, 'daniel-zum-abarbeiten/listen'), { recursive: true })
     mkdirSync(join(ort, 'data'))
     if (listeText !== null) writeFileSync(join(ort, LISTE), listeText)
     if (zurueck) writeFileSync(join(ort, 'data/meldungen-zurueckgestellt.json'), JSON.stringify(zurueck))
+    mkdirSync(join(ort, 'extension'))
+    for (const [a, l] of Object.entries(prueflisten)) writeFileSync(join(ort, `extension/offene-${a}.js`), `globalThis.AK_${a} = ${JSON.stringify(l)}\n`)
     const antwort = (k) => (typeof k === 'number' ? `new Response("",{status:${k}})` : `new Response(${JSON.stringify(JSON.stringify(k))})`)
     const basis = 'https://newsletter.animekalender.workers.dev/pruefung'
     const code = [
@@ -30,6 +32,8 @@ function lauf({ zaehlen, liste = { pruefungen: [] }, listeText = '', token = 'ge
       `globalThis.fetch=async(u)=>{u=String(u);`,
       `if(u===${JSON.stringify(basis + '?zaehlen=1')})return ${antwort(zaehlen)};`,
       `if(u===${JSON.stringify(basis)})return ${antwort(liste)};`,
+      `const G=${JSON.stringify(gemeldet)},q=new URL(u).searchParams.get('gemeldet-liste');`,
+      'if(q!==null){if(typeof G==="number")return new Response("",{status:G});const a={};for(const x of q.split(","))a[x]={nummern:[],paare:(G[x]??[]).map((am)=>({nummer:1,am}))};return new Response(JSON.stringify({adressen:a}))}',
       'return new Response("",{status:404})}',
     ].join('')
     const env = { ...process.env }
@@ -120,4 +124,51 @@ assert.equal(elfZurueck.status, 0, elfZurueck.stdout)
 assert.match(elfZurueck.stdout, /: 11 Adressen im Briefkasten$/m)
 assert.equal(elfZurueck.stdout.split('\n').filter((z) => /^ {3}zurückgestellt seit /.test(z)).length, 10)
 
-console.log('briefkasten-wache-lauf.test: Token, zwei HTTP-Fehler, Zählung, Listenlesen, Grenze 24 h, Kürzung 10 (Befund und Zurückgestellte) grün')
+// Gemeldet, aber wieder auf der Liste (Descendants, 24.12.2026): je Anbieterliste ein Fall, Exit 1, Titel mit Meldetag und Antworttag.
+const ruhig = { imBriefkasten: {}, adressen: [] }
+const vorlage = (mehr) => ({ titel: 'T', url: 'https://d/1', wiedervorlage: 'Wiedervorlage: X', antwortAb: '2026-12-01', ...mehr })
+const alleDrei = lauf({
+  zaehlen: ruhig,
+  prueflisten: {
+    disney: { a: vorlage({ titel: 'Disneytitel' }), ohne: { titel: 'Neu', url: 'https://d/2' } },
+    netflix: { 815: vorlage({ titel: 'Netflixtitel', url: undefined }) },
+    amazon: { B0: vorlage({ titel: 'Amazontitel', url: 'https://a/1', wiedervorlage: undefined, erneut: 'Folgenzahl fehlt' }) },
+  },
+  gemeldet: { 'https://d/1': [vorStunden(300), vorStunden(48)], 'https://d/2': [vorStunden(48)], 'https://www.netflix.com/title/815': [vorStunden(48)], 'https://a/1': [vorStunden(48)] },
+})
+assert.equal(alleDrei.status, 1, alleDrei.stdout + alleDrei.stderr)
+assert.match(alleDrei.stdout, /^Prüflisten: 3 erneut vorgelegte Titel, 0 ohne Antworttag$/m)
+assert.match(alleDrei.stdout, /^⚠ {2}3 Titel sind gemeldet und stehen trotzdem auf der Prüfliste:$/m)
+assert.match(alleDrei.stdout, /^ {3}Disneytitel \(gemeldet 2026-12-11, zählt ab 2026-12-01\): https:\/\/d\/1 — Wiedervorlage: X$/m)
+assert.match(alleDrei.stdout, /^ {3}Netflixtitel .*https:\/\/www\.netflix\.com\/title\/815/m)
+assert.match(alleDrei.stdout, /^ {3}Amazontitel .*Folgenzahl fehlt$/m)
+
+// Kein Befund: Meldung vor dem Antworttag, Meldung jünger als 24 h (der Bestandslauf kommt noch), keine Meldung, kein Antworttag.
+for (const [name, mehr, tage] of [
+  ['vor dem Antworttag', { antwortAb: '2026-12-12' }, [vorStunden(48)]],
+  ['zu jung', {}, [vorStunden(23.5)]],
+  ['nicht gemeldet', {}, []],
+  ['ohne Antworttag', { antwortAb: undefined }, [vorStunden(48)]],
+]) {
+  const r = lauf({ zaehlen: ruhig, prueflisten: { disney: { a: vorlage(mehr) } }, gemeldet: { 'https://d/1': tage } })
+  assert.equal(r.status, 0, `${name}: ${r.stdout}${r.stderr}`)
+  assert.match(r.stdout, name === 'ohne Antworttag' ? /1 erneut vorgelegte Titel, 1 ohne Antworttag/ : /1 erneut vorgelegte Titel, 0 ohne Antworttag/)
+}
+// Grenzen: Meldung am Antworttag selbst zählt; 24,5 h alt zählt; ohne `antwortAb` gelten `seit` (Disney) und `faellig` (Prime).
+for (const [mehr, tage] of [
+  [{ antwortAb: '2026-12-11' }, [vorStunden(48)]],
+  [{}, [vorStunden(24.5)]],
+  [{ antwortAb: undefined, seit: '2026-12-01' }, [vorStunden(48)]],
+  [{ antwortAb: undefined, faellig: '2026-12-01' }, [vorStunden(48)]],
+]) assert.equal(lauf({ zaehlen: ruhig, prueflisten: { disney: { a: vorlage(mehr) } }, gemeldet: { 'https://d/1': tage } }).status, 1, JSON.stringify(mehr))
+
+// Mehr als eine Anfrage (41 Titel): auch der letzte wird gefragt. Auskunft gestört: rot mit Zahl, nicht still grün.
+const vieleVorlagen = Object.fromEntries(Array.from({ length: 41 }, (_, i) => [i, vorlage({ titel: `T${i}`, url: `https://d/${i}` })]))
+const letzter = lauf({ zaehlen: ruhig, prueflisten: { disney: vieleVorlagen }, gemeldet: { 'https://d/40': [vorStunden(48)] } })
+assert.equal(letzter.status, 1)
+assert.match(letzter.stdout, /^ {3}T40 /m)
+const gestoert = lauf({ zaehlen: ruhig, prueflisten: { disney: vieleVorlagen }, gemeldet: 503 })
+assert.equal(gestoert.status, 1)
+assert.match(gestoert.stdout, /^⚠ {2}41 davon nicht prüfbar/m)
+
+console.log('briefkasten-wache-lauf.test: Token, zwei HTTP-Fehler, Zählung, Listenlesen, Grenze 24 h, Kürzung 10 (Befund und Zurückgestellte), gemeldet und trotzdem auf der Liste grün')

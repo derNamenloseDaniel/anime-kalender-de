@@ -36,3 +36,33 @@ export function uebernahmeStau(zuletzt, fehlend, meldungen, jetzt, stunden) {
   const wartend = meldungen.filter((m) => offen.has(m.url) && Date.parse(m.gemeldet_am) < grenze)
   return wartend.length ? { stunden: Math.floor((jetzt - Date.parse(zuletzt)) / 36e5), wartend: wartend.length } : null
 }
+
+/** Anbieterlisten der Erweiterung; Netflix führt statt der Adresse die Titelnummer als Schlüssel. */
+export const PRUEFLISTEN = [
+  { datei: 'extension/offene-disney.js', adresse: (_, x) => x.url },
+  { datei: 'extension/offene-netflix.js', adresse: (nr) => `https://www.netflix.com/title/${nr}` },
+  { datei: 'extension/offene-amazon.js', adresse: (_, x) => x.url },
+]
+
+/** Liest eine Liste (`globalThis.AK_… = {…}`) und gibt die erneut vorgelegten Einträge mit Adresse und Antworttag zurück. */
+export function erneutVorgelegte(text, adresse) {
+  const liste = JSON.parse(text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1))
+  return Object.entries(liste)
+    .filter(([, x]) => x.wiedervorlage || x.erneut)
+    .map(([k, x]) => ({ url: adresse(k, x), titel: x.titel, grund: x.wiedervorlage ?? x.erneut, ab: x.antwortAb ?? x.seit ?? x.faellig }))
+    .filter((e) => e.url)
+}
+
+/**
+ * **Gemeldet, aber wieder auf der Liste** (24.12.2026): Descendants kam viermal zurück, obwohl jede Meldung ankam. Kein Lauf wurde rot,
+ * gefunden hat es Daniel. Befund ist ein Eintrag, zu dem seit dem Tag, ab dem eine Meldung ihn beantwortet, eine Meldung vorliegt, die älter
+ * als `stunden` ist: Der Bestandslauf hatte Zeit, sie zu übernehmen. `antworten`: Adresse → Antwort von `?gemeldet-liste=`.
+ */
+export function gemeldetUndTrotzdemOffen(eintraege, antworten, jetzt, stunden) {
+  const grenze = new Date(jetzt - stunden * 36e5).toISOString()
+  return eintraege.flatMap((e) => {
+    if (!e.ab) return []
+    const am = (antworten[e.url]?.paare ?? []).map((p) => p.am).filter((t) => t && t.slice(0, 10) >= e.ab && t < grenze).sort().at(-1)
+    return am ? [{ ...e, am }] : []
+  })
+}

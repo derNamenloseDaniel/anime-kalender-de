@@ -10,7 +10,7 @@ import path from 'node:path'
 import { execFileSync, spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import yaml from 'js-yaml'
-import { zuruecknehmen, nachricht, sammlerDateien, sammlerAuswahl, ausgelassenZeile, SAMMLER } from './sammler-zuruecknehmen.mjs'
+import { zuruecknehmen, nachricht, sammlerDateien, sammlerAuswahl, ausgelassenZeile, meldung, SAMMLER } from './sammler-zuruecknehmen.mjs'
 
 const hier = path.dirname(fileURLToPath(import.meta.url))
 const wurzel = fs.mkdtempSync(path.join(os.tmpdir(), 'szn-'))
@@ -120,10 +120,14 @@ const committen = (ok = true) => (text) => {
   commit(cwd, SAMMLER, 'chore(data): Sendezeiten gesammelt', { 'data/proposals/anime2you.json': '["a"]', 'data/zweite-datei.json': '{"stand":"neuer"}' })
   const e = zuruecknehmen({ cwd, basis, bauen: bauAttrappe(cwd), committen: committen() })
   assert.equal(e.art, 'zurueckgenommen')
-  assert.deepEqual(e.dateien, ['data/neu-vom-sammler.json', 'data/proposals/anime2you.json', 'data/zweite-datei.json'])
+  // Nur der Lauf nach der Rücknahme ist die Ursache; was davor schon grün war, bleibt (Stand 24.12.2026, vorher gingen alle drei Dateien zurück).
+  assert.deepEqual(e.dateien, ['data/proposals/anime2you.json', 'data/zweite-datei.json'])
+  assert.equal(lies(cwd, 'data/neu-vom-sammler.json'), '{}')
+  assert.equal(e.laeufe.length, 1)
   assert.equal(e.ausgelassen.ruecknahmen, 1)
   assert.equal(e.ausgelassen.fremd.length, 0)
   assert.equal(lies(cwd, 'data/zweite-datei.json'), '{"stand":"alt"}')
+  assert.match(meldung(e), /^1 von 1 Sammler-Läufen zurückgenommen .* Erhalten bleiben 0$/)
 }
 
 // 2d. Gegenfälle zu 2c: gleicher Betreff von einem Menschen, derselbe Bot mit anderem Betreff (echter Bau) und ohne Betreff bleiben „fremd“.

@@ -1469,13 +1469,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:109 Anweisung → if (false)",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:110 Anweisung → if (false)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "return !fruehererAnbieter(release, geschwister) && synchroAnDiesemTagBelegt(release, title, pruefungen)",
         "ersetze": "{ if (false) return !fruehererAnbieter(release, geschwister) && synchroAnDiesemTagBelegt(release, title, pruefungen) }",
-        "zeile": 109
+        "zeile": 110
       }
     ],
     "tests": [
@@ -1483,13 +1483,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:109 && → ||",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:110 && → ||",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "!fruehererAnbieter(release, geschwister) && synchroAnDiesemTagBelegt(release, title, pruefungen)",
         "ersetze": "!fruehererAnbieter(release, geschwister) || synchroAnDiesemTagBelegt(release, title, pruefungen)",
-        "zeile": 109
+        "zeile": 110
       }
     ],
     "tests": [
@@ -1497,13 +1497,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:109 Argumente getauscht fruehererAnbieter",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:110 Argumente getauscht fruehererAnbieter",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "fruehererAnbieter(release, geschwister)",
         "ersetze": "fruehererAnbieter(geschwister, release)",
-        "zeile": 109
+        "zeile": 110
       }
     ],
     "tests": [
@@ -1511,13 +1511,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:109 Parameter am Aufrufort entfernt fruehererAnbieter (1. von 2)",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:110 Parameter am Aufrufort entfernt fruehererAnbieter (1. von 2)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "fruehererAnbieter(release, geschwister)",
         "ersetze": "fruehererAnbieter(geschwister)",
-        "zeile": 109
+        "zeile": 110
       }
     ],
     "tests": [
@@ -1525,13 +1525,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:109 Parameter am Aufrufort entfernt fruehererAnbieter (2. von 2)",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:110 Parameter am Aufrufort entfernt fruehererAnbieter (2. von 2)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "fruehererAnbieter(release, geschwister)",
         "ersetze": "fruehererAnbieter(release)",
-        "zeile": 109
+        "zeile": 110
       }
     ],
     "tests": [
@@ -1539,13 +1539,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:109 Argumente getauscht synchroAnDiesemTagBelegt",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:110 Argumente getauscht synchroAnDiesemTagBelegt",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "synchroAnDiesemTagBelegt(release, title, pruefungen)",
         "ersetze": "synchroAnDiesemTagBelegt(title, release, pruefungen)",
-        "zeile": 109
+        "zeile": 110
       }
     ],
     "tests": [
@@ -1553,13 +1553,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:109 Parameter am Aufrufort entfernt synchroAnDiesemTagBelegt (1. von 3)",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:110 Parameter am Aufrufort entfernt synchroAnDiesemTagBelegt (1. von 3)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "synchroAnDiesemTagBelegt(release, title, pruefungen)",
         "ersetze": "synchroAnDiesemTagBelegt(title, pruefungen)",
-        "zeile": 109
+        "zeile": 110
       }
     ],
     "tests": [
@@ -1567,13 +1567,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:109 Parameter am Aufrufort entfernt synchroAnDiesemTagBelegt (2. von 3)",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:110 Parameter am Aufrufort entfernt synchroAnDiesemTagBelegt (2. von 3)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "synchroAnDiesemTagBelegt(release, title, pruefungen)",
         "ersetze": "synchroAnDiesemTagBelegt(release, pruefungen)",
-        "zeile": 109
+        "zeile": 110
       }
     ],
     "tests": [
@@ -1581,13 +1581,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:109 Parameter am Aufrufort entfernt synchroAnDiesemTagBelegt (3. von 3)",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:110 Parameter am Aufrufort entfernt synchroAnDiesemTagBelegt (3. von 3)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "synchroAnDiesemTagBelegt(release, title, pruefungen)",
         "ersetze": "synchroAnDiesemTagBelegt(release, title)",
-        "zeile": 109
+        "zeile": 110
       }
     ],
     "tests": [

@@ -6,7 +6,9 @@
 Fassung, die ihren Zweck erfüllt; immer beide Skills `kurze-texte-fuer-nutzer` und
 `menschlich-schreiben`. Schreiben, was geliefert wird, nicht was fehlt — niemanden in
 Geberschuld setzen („ungeprüft", „niemand hat nachgesehen"). **News, Patch Notes und Changelogs
-beschreiben den Nutzen des Besuchers, nicht die Maßnahme** (Daniel, 10.10.2026).
+beschreiben den Nutzen des Besuchers, nicht die Maßnahme:** vor jedem Eintrag fragen, welchen
+Nutzen der Besucher hat und wie man es schreibt, damit er genau den liest (Daniel, 10.10.2026;
+Skill `kurze-texte-fuer-nutzer`).
 
 **Blöcke:** Was Daniel ausführen, aufheben oder weitergeben soll, kommt in einen Block;
 Befehle, die ich selbst ausführe, und Belege gehören nicht hinein. Längeres als Datei unter
@@ -21,8 +23,7 @@ auch gegen die Client-Anweisung (Skill `links-im-windows-client`). **Ausnahme: i
 Daniel in VS Code öffnet, relativ** (`../berichte/x.md`) — die Markdown-Vorschau rendert `file:`-Links
 nicht als Link (10.10.2026). `stand.md` (liest die Mod) bleibt bei `file:///`. Jede Aufforderung, etwas
 anzufassen, verlinkt das Ziel der Handlung (bei „Rechtsklick auf Datei" den Ordner); Stellen in
-einer Anwendung mit Route („Detail-Panel", `#/quellen`). Titelseite: `/t/<ak>/`
-(erste Zahl in `data/kennungen.json`, nie AniList); den `<title>` lesen, HTTP 200 genügt nicht.
+einer Anwendung mit Route („Detail-Panel", `#/quellen`).
 
 **Aufträge an Daniel sind strukturiert und einen Klick vom Ziel entfernt:** nummeriert, je Punkt
 ein geprüfter Link, der den Zustand schon trägt (Seite, Titel, Filter), dazu Vorher, Erwartet

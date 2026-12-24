@@ -94,6 +94,7 @@ export const ERZEUGTE_DATEIEN = [
   'pillen-luecken.json',
   'prime-kanal-aussortiert.json',
   'prime-teilseiten-pruefliste.json',
+  'prime-folgentage.json',
   'prime-unzugeordnet.json',
   'prime-zugeordnet.json',
   'qualitaet-verlauf.json',

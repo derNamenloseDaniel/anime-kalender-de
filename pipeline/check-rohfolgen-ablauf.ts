@@ -53,6 +53,7 @@ const rohfolgen = [
     ...zeile(9, 'https://www.amazon.de/dp/B0BZGQZCFT', ['Deutsch'], 'primevideo', 'Die Zukunft ist unvorhersehbar und änderbar'),
     staffel_text: 'Staffel 1',
     staffel_nr: 5,
+    erschienen: '4. Sept. 2026',
     gemeldet_am: '2026-09-10T06:49:16Z',
   },
 ]
@@ -139,6 +140,8 @@ try {
   if (zugeordnet[DISNEY]?.titleId !== -987654) fehler.push('Handbeleg-Adresse nicht zugeordnet')
   if (Object.values(zugeordnet).some((z) => z.titleId === -987655)) fehler.push('Anime-Adresse landete im Handbeleg-Weg')
   if (zugeordnet[ANIME]?.titleId !== 7) fehler.push('Anime-Adresse nicht beim Anime-Weg zugeordnet')
+  const tage = JSON.stringify(lies('data/prime-folgentage.json'))
+  if (tage !== '{"B0BZGQZCFT":{"gemessen":"2026-09-10T06:49:16Z","tage":{"9":"2026-09-04"}}}') fehler.push(`Erscheinungstage nicht gemerkt: ${tage}`)
   fehler.push(...pruefeAbhakenNachCommit())
   const offen = lies('data/prime-unzugeordnet.json') as { url: string; grund: string }[]
   if (offen.length !== 1 || offen[0]!.url !== FREMD) fehler.push('die unbekannte Adresse bleibt nicht als einziger Rest offen')

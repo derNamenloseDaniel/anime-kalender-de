@@ -1285,4 +1285,5 @@ pipeline/check-adn-geteilte-seite.ts
 pipeline/check-titel-geschichte.ts
 pipeline/check-titel-geschichte-bau.ts
 tools/titel-geschichte-panel.test.tsx
+tools/bestand-nennt-titel.test.ts
 pipeline/check-sprache-offen.ts

@@ -5,7 +5,7 @@
  */
 import { existsSync } from 'node:fs'
 import { readJson } from './lib/util.ts'
-import { zurueckgestellt } from './lib/quarantaene.ts'
+import { meldeTitel, zurueckgestellt } from './lib/quarantaene.ts'
 import { PRIME_PRUEFLISTE } from './bau/09-7-prime-teilseiten.ts'
 import { prueflisteMaengel, type TeilseitenPruefung } from './lib/teilseiten.ts'
 import type { Title } from '../shared/types.ts'
@@ -23,12 +23,15 @@ if (existsSync(OUT)) {
   const titel = new Map(readJson<Title[]>(OUT, []).map((t) => [t.id, t]))
   const geteilt = [...titel.values()].flatMap((t) => t.streams.filter((s) => s.platform === 'primevideo' && s.sharedWith && s.dubRanges?.length).map((s) => ({ t, s })))
   const ueber = geteilt.filter(({ t, s }) => !t.episodes || s.dubRanges!.filter((r) => r.dub).some((r) => r.from < 1 || r.to < r.from || r.to > t.episodes!))
+  meldeTitel(ueber.map((x) => x.t.id), 'prime-teilseiten', 'deutscher Bereich eines geteilten Prime-Wegs liegt außerhalb der Folgenzahl')
   pruefe('Bestand: Bereiche geteilter Prime-Wege liegen in 1 bis Folgenzahl', ueber.length === 0, ueber.map((x) => x.t.id).slice(0, 10).join())
   const liste = readJson<TeilseitenPruefung[]>(PRIME_PRUEFLISTE, [])
   // Auch Katalog-Titel ohne Weg stehen auf einer Prüfliste; sie liegen in franchises.json, nicht in titles.json.
   const katalog = new Set(Object.values(readJson<Record<string, { id: number }[]>>('public/data/franchises.json', {})).flatMap((r) => r.map((g) => g.id)))
   pruefe('Bestand: die Prüfliste nennt nur vorhandene Titel mit Grund', prueflisteMaengel(liste, new Set(titel.keys()), katalog, zurueckgestellt().ids).length === 0)
-  pruefe('Bestand: kein Titel steht mit Bereich und auf der Prüfliste', liste.every((p) => !geteilt.some(({ t, s }) => t.id === p.titleId && s.url === p.url)))
+  const beides = liste.filter((p) => geteilt.some(({ t, s }) => t.id === p.titleId && s.url === p.url)).map((p) => p.titleId)
+  meldeTitel(beides, 'prime-teilseiten', 'geteilter Prime-Weg mit Bereich und auf der Prüfliste')
+  pruefe('Bestand: kein Titel steht mit Bereich und auf der Prüfliste', beides.length === 0)
 }
 
 if (fehler) {

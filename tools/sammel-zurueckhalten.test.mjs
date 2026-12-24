@@ -39,6 +39,13 @@ const ids = (r) => r.titel?.map((t) => t.titleId)
 assert.deepEqual(ids(titelAusProtokoll([bau(1), 'Text ✖ mittendrin', bau(2)].join('\n'), false)), [1, 2])
 assert.equal(titelAusProtokoll(`${bau(1)}\n  ✖ Struktur`, false).sperre, '1 von 2 Befunden nennen keinen eindeutigen Titel')
 assert.equal(titelAusProtokoll(`✖ x\n${markenZeile(5, 'andere', 'g')}`, false).sperre, 'kein Befund nennt einen eindeutigen Titel')
+// Die eine Bestandsprüfung vor dem Vergleich zählt wie der Bauabbruch, auch bei einem Cartoon und nur, wenn jedes ✖ eine Marke hat.
+const jaWeg = (id) => `  ✖ ${id} Name\n${markenZeile(id, 'ja-hat-weg', 'g')}`
+assert.deepEqual(ids(titelAusProtokoll([jaWeg(1), jaWeg(-2)].join('\n'), false)), [1, -2])
+assert.equal(titelAusProtokoll(`${jaWeg(1)}\n✖ Ausnahmen ohne Verstoß`, false).sperre, '1 von 2 Befunden nennen keinen eindeutigen Titel')
+// Rot nach dem Vergleich mit der Basis: Er nennt die Titel selbst; Marken geerbter Prüfungen und ✖-Zeilen ohne Marke ändern daran nichts (Protokoll wie PR 7850).
+const rotVergleich = [`    ${markenZeile(120892, 'telekom-annahme', 'geerbt')}`, '  ✖ Zeile ohne Marke', 'QUARANTAENE-WAHL {"titleId":-57480,"pruefung":"cartoon-wege-falten","grund":"g"}'].join('\n')
+assert.deepEqual(ids(titelAusProtokoll(rotVergleich, false)), [-57480])
 // Grün: nur, was der Bestandsbau zurückstellen würde; die Marken geerbter roter Prüfungen zählen nicht.
 assert.deepEqual(ids(titelAusProtokoll(`${markenZeile(5, 'geerbt', 'g')}\nQUARANTAENE-WAHL {"titleId":6,"pruefung":"p","grund":"g"}`, true)), [6])
 assert.deepEqual(ids(titelAusProtokoll('alles grün', true)), [])
@@ -50,6 +57,10 @@ assert.deepEqual(dateiZurueck({ 90000: 1, 900002: 1 }, { 90000: 2, 900002: 2, 90
 assert.deepEqual(dateiZurueck({}, { 900001: 2, 900002: 2 }, jw, t2).inhalt, { 900001: 2 })
 assert.deepEqual(dateiZurueck({ 900002: 1 }, { 900001: 2 }, jw, t2).inhalt, { 900001: 2, 900002: 1 })
 assert.equal(dateiZurueck({ 900001: 1, 900002: 1 }, { 900001: 2, 900002: 1 }, jw, t2), null, 'unverändert: kein Beleg')
+// Cartoons: beide Dateien führen sie unter der negativen Kennung.
+for (const datei of ['data/cartoons.json', 'data/cartoon-folgen.json']) {
+  assert.deepEqual(dateiZurueck({ '-5': 1, '-57480': 1 }, { '-5': 2, '-57480': 2 }, form(datei), { titleId: -57480 }), { inhalt: { '-5': 2, '-57480': 1 }, eintraege: [{ eintrag: '-57480', weitere: 0 }] }, datei)
+}
 // Nach ganzer Adresse; die Zahl der anderen Titel geht mit.
 const cr = form('data/crunchyroll-offene.json')
 assert.deepEqual(dateiZurueck({}, { [`${ADRESSE}/x`]: 1, [ADRESSE]: 1 }, cr, t2), { inhalt: { [`${ADRESSE}/x`]: 1 }, eintraege: [{ eintrag: ADRESSE, weitere: 2 }] })

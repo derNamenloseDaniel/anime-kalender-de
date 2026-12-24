@@ -5,6 +5,7 @@
  */
 import { existsSync } from 'node:fs'
 import { readJson } from './lib/util.ts'
+import { meldeTitel } from './lib/quarantaene.ts'
 import { PRUEFLISTE } from './bau/09-7-cr-teilseiten.ts'
 import type { TeilseitenPruefung } from './lib/teilseiten.ts'
 import { bereicheBelegt, belegteFolgen } from './lib/cr-bereiche-belegt.ts'
@@ -26,13 +27,16 @@ if (existsSync(OUT)) {
   const crGeteilt = [...titel.values()].flatMap((t) => t.streams.filter((s) => s.platform === 'crunchyroll' && s.sharedWith && s.dubRanges?.length).map((s) => ({ t, s })))
   const crDub = readJson<CrDubData>('data/crunchyroll-dub.json', { scrapedAt: '', serien: [] })
   const ueber = crGeteilt.filter(({ t, s }) => (t.episodes ? s.dubRanges!.some((r) => r.from < 1 || r.to < r.from || r.to > t.episodes!) : !bereicheBelegt(s.dubRanges!, belegteFolgen(crDub, s.url, staffelDesTitels(t, titel.values())))))
+  meldeTitel(ueber.map((x) => x.t.id), 'cr-teilseiten', 'deutscher Bereich einer geteilten Crunchyroll-Seite liegt außerhalb der Folgenzahl')
   pruefe('Bestand: Bereiche geteilter Crunchyroll-Seiten liegen in 1 bis Folgenzahl, ohne Folgenzahl nur auf belegten deutschen Folgen', ueber.length === 0, ueber.map((x) => x.t.id).slice(0, 10).join())
   const liste = readJson<TeilseitenPruefung[]>(PRUEFLISTE, [])
   // Titel, die ein späterer Bauschritt in den Katalog verschiebt (Specials, Zusammenfassungen), sind ebenfalls vorhanden.
   const katalog = new Set(readJson<Title[]>('public/data/ohne-synchro.json', []).map((t) => t.id))
   const fremd = liste.filter((p) => !(titel.has(p.titleId) || katalog.has(p.titleId)) || !p.grund.length)
   pruefe('Bestand: die Prüfliste nennt nur vorhandene Titel mit Grund', fremd.length === 0, fremd.map((p) => p.titleId).slice(0, 10).join())
-  pruefe('Bestand: kein Titel steht mit Bereich und auf der Prüfliste', liste.every((p) => !crGeteilt.some(({ t, s }) => t.id === p.titleId && s.url === p.url)))
+  const beides = liste.filter((p) => crGeteilt.some(({ t, s }) => t.id === p.titleId && s.url === p.url)).map((p) => p.titleId)
+  meldeTitel(beides, 'cr-teilseiten', 'geteilte Crunchyroll-Seite mit Bereich und auf der Prüfliste')
+  pruefe('Bestand: kein Titel steht mit Bereich und auf der Prüfliste', beides.length === 0)
 }
 
 if (fehler) {

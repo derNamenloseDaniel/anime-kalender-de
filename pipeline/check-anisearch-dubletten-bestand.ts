@@ -5,7 +5,8 @@
  */
 import { readFileSync } from 'node:fs'
 import { todayIso } from '../shared/time.ts'
-import { anisearchZeilenDoppelt, findeAnisearchDubletten, type KatalogKandidat } from './bau/anisearch-dubletten.ts'
+import { anisearchZeilenDoppelt, anisearchZeilenPaare, findeAnisearchDubletten, type KatalogKandidat } from './bau/anisearch-dubletten.ts'
+import { meldeTitel } from './lib/quarantaene.ts'
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
@@ -39,6 +40,10 @@ console.log('\nAusgelieferter Datensatz:')
     doppelt.slice(0, 5),
   )
   const ausgeliefert = anisearchZeilenDoppelt([...titel, ...ohne], eintraege)
+  /* Gemeldet wird die Seite, die nach der Regel weichen soll; der andere Titel des Paars ist in Ordnung. */
+  const bleibt = new Set(u.katalogWeg.values())
+  const weichen = [...u.zeilenWeg.keys(), ...u.katalogWeg.keys(), ...anisearchZeilenPaare([...titel, ...ohne], eintraege).map(([zeile]) => zeile).filter((id) => !bleibt.has(id))]
+  if (!bis) meldeTitel(weichen, 'anisearch-dubletten', 'dasselbe Werk steht als aniSearch-Zeile und als AniList-Titel in der Ausgabe')
   pruefe(`Ausgabe-Invariante auf dem Bestand (Übergang bis ${UEBERGANG_BIS}: ${ausgeliefert.length} Paare; der Bau selbst bricht ohne Übergang ab)`, ausgeliefert.length === 0 || bis, ausgeliefert.slice(0, 3))
 }
 

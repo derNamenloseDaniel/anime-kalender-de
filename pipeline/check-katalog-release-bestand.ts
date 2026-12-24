@@ -6,13 +6,16 @@
 import type { Release } from '../shared/types.ts'
 import { katalogBelegBestandFehler, ladeKatalogBelegEintraege } from './lib/katalog-belege.ts'
 import { readJson } from './lib/util.ts'
-import { zurueckgestellt } from './lib/quarantaene.ts'
+import { meldeTitel, zurueckgestellt } from './lib/quarantaene.ts'
 
 const eintraege = ladeKatalogBelegEintraege()
 const releases = readJson<Release[]>('public/data/releases.json', [])
 // Releases zurückgestellter Titel (Quarantäne) fehlen absichtlich; `meta.quarantaene` nennt sie.
 const zurueck = zurueckgestellt().releases
-const fehler = katalogBelegBestandFehler(eintraege.filter((e) => !zurueck.has(e.slug)), releases)
+const offen = eintraege.filter((e) => !zurueck.has(e.slug))
+const fehler = katalogBelegBestandFehler(offen, releases)
+/* Marke nur, wo es ein Release gibt: Ein Eintrag ohne Release gehört zu keinem Titel im Bestand. */
+if (fehler.length) meldeTitel(releases.filter((r) => katalogBelegBestandFehler(offen.filter((e) => e.slug === r.slug), [r]).length).map((r) => r.titleId), 'katalog-release', 'Handbeleg zum Katalog-Release wirkt am Release nicht')
 console.log('\nHanddatei Katalog-Release gegen den gebauten Bestand:')
 if (releases.length === 0 || eintraege.length === 0) fehler.push('releases.json oder Handdatei leer')
 for (const f of fehler) console.error(`  ✖ ${f}`)

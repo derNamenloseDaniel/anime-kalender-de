@@ -144,7 +144,7 @@ const testsAlle = abschluss(['tests-alle.mjs'], WURZEL)
 assert.ok(testsAlle.includes('arbeiterpool.mjs') && testsAlle.includes('ergebnis-muster.mjs'), `tests-alle: Importgraph unvollständig (${testsAlle.join(' ')})`)
 for (const pfad of ['tools/tests-alle-nicht-gestartet.test.mjs', 'tools/tests-alle-ci-token.test.mjs', 'tools/tests-alle-netz.test.mjs']) assert.deepEqual(fehlende(testsAlle, listeIn(pfad, 'KOPIEN')), [], `KOPIEN in ${pfad}: von tests-alle.mjs erreichte Dateien fehlen`)
 // Alle Tests mit Kulisse in der Konvention (KOPIEN, DATEIEN, KOPIE_MUSTER), nicht nur die oben fest eingetragenen (N-578).
-const kulissen = kulissenLuecken(WURZEL, { 'tools/quellen-pr-pruefung.test.mjs': QUELLEN_PR_AUSNAHMEN, 'tools/quellen-zurueckhalten.test.mjs': QUELLEN_PR_AUSNAHMEN })
+const kulissen = kulissenLuecken(WURZEL, { 'tools/quellen-pr-pruefung.test.mjs': QUELLEN_PR_AUSNAHMEN, 'tools/quellen-zurueckhalten.test.mjs': QUELLEN_PR_AUSNAHMEN, 'tools/bestand-fall-7850.test.mjs': QUELLEN_PR_AUSNAHMEN })
 const kulissenNamen = kulissen.map((k) => k.test)
 assert.ok(kulissen.length >= 10, `Kulissen-Erkennung: nur ${kulissen.length} Tests gefunden`)
 for (const pflicht of ['tools/anker-wache.test.mjs', 'tools/werkzeug-flags.test.mjs', 'tools/diff-mutanten-basis.test.mjs', 'tools/wache-verdrahtung.test.mjs']) assert.ok(kulissenNamen.includes(pflicht), `Kulissen-Erkennung findet ${pflicht} nicht (Konstante KOPIEN, DATEIEN oder KOPIE_MUSTER umbenannt?)`)

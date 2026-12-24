@@ -50,8 +50,9 @@ type Ausgeliefert = { id: number; malId?: number; anisearchId?: number; format?:
  * desselben Werks. Dasselbe Werk heißt hier: der AniList-Titel trägt die aniSearch-Kennung der Zeile, oder `gleichesWerk` trifft eindeutig.
  * Die Regel oben hat sie vorher entfernt; was bleibt, ist ein Fehler der Regel — oder ein Bestand, der nicht neu gebaut wurde.
  * Zeilen mit Deutsch (`d`/`p`/`c`) und `MAL_AUSNAHMEN` sind ausgenommen (Handdatei bzw. begründet). Leer heißt in Ordnung.
+ * Rückgabe: je Paar Zeilenkennung und Titelkennung; `anisearchZeilenDoppelt` nennt dieselben Paare als Text.
  */
-export function anisearchZeilenDoppelt(ausgeliefert: Ausgeliefert[], eintraege: Record<string, Eintrag>): string[] {
+export function anisearchZeilenPaare(ausgeliefert: Ausgeliefert[], eintraege: Record<string, Eintrag>): [zeile: number, titel: number][] {
   const anilist = ausgeliefert.filter((t) => t.id < ANISEARCH_ID_BASIS)
   const gebunden = new Map<number, number>()
   for (const t of anilist) if (t.anisearchId) gebunden.set(t.anisearchId, t.id)
@@ -63,7 +64,12 @@ export function anisearchZeilenDoppelt(ausgeliefert: Ausgeliefert[], eintraege: 
     const partner = gebunden.get(id - ANISEARCH_ID_BASIS)
     if (partner) paare.set(id, partner)
   }
-  return [...paare].map(([zeile, titel]) => `aniSearch-Zeile ${zeile} und AniList-Titel ${titel} sind dasselbe Werk (Kennung oder MAL/Format/Jahr/Folgen) und stehen beide in der Ausgabe`)
+  return [...paare]
+}
+
+/** Die Paare aus `anisearchZeilenPaare` als Fehlerzeilen. */
+export function anisearchZeilenDoppelt(ausgeliefert: Ausgeliefert[], eintraege: Record<string, Eintrag>): string[] {
+  return anisearchZeilenPaare(ausgeliefert, eintraege).map(([zeile, titel]) => `aniSearch-Zeile ${zeile} und AniList-Titel ${titel} sind dasselbe Werk (Kennung oder MAL/Format/Jahr/Folgen) und stehen beide in der Ausgabe`)
 }
 
 export type DublettenUrteil = {

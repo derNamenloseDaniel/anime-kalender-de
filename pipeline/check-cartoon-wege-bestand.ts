@@ -12,6 +12,7 @@ import { jwKennzeichnungFehler } from './lib/jw-seite.ts'
 import { adnShowJeCartoon, adnShowsLesen } from './bau/cartoon-adn.ts'
 import type { CartoonEintrag } from './lib/cartoons.ts'
 import { ohneTote } from './lib/cartoon-aufnahme.ts'
+import { meldeTitel } from './lib/quarantaene.ts'
 import type { StreamLink, Title } from '../shared/types.ts'
 
 let fehler = 0
@@ -22,6 +23,12 @@ function pruefe(name: string, ok: boolean, info = ''): void {
   }
 }
 
+/** Zusicherung „keiner dieser Cartoons“, je betroffenem Titel mit Marke. */
+function keiner(name: string, betroffen: Title[], info = ''): void {
+  meldeTitel(betroffen.map((t) => t.id), 'cartoon-wege', `verletzt: ${name}`)
+  pruefe(name, betroffen.length === 0, info)
+}
+
 /** Echter Bestand (nach einem Bau): Teilbereiche, Häkchen und Prüfliste stimmen zusammen. */
 function pruefeBestand(titelListe: Title[]): void {
   const liste = new Set(readJson<StaffelPruefung[]>(PRUEFLISTE, []).map((p) => p.titleId))
@@ -29,24 +36,24 @@ function pruefeBestand(titelListe: Title[]): void {
   // Handliste + ADN-Folgen mit deutschem Ton (vde) tragen den ADN-Weg ohne Handbeleg (bau/cartoon-adn.ts)
   for (const id of adnShowJeCartoon(ohneTote(readJson<Record<string, CartoonEintrag>>('data/cartoons.json', {})), adnShowsLesen()).keys()) belegt.add(`${id}|adn`)
   const verteilt = titelListe.filter((t) => t.streams.some((s) => s.teilBereich))
-  pruefe('Bestand: Titel auf der Prüfliste behalten ihren ganzen Weg', verteilt.every((t) => !liste.has(t.id)))
+  keiner('Bestand: Titel auf der Prüfliste behalten ihren ganzen Weg', verteilt.filter((t) => liste.has(t.id)))
   for (const t of verteilt) {
     const jeWeg = new Map<string, StreamLink[]>()
     for (const s of t.streams) jeWeg.set(`${s.platform}|${s.url}`, [...(jeWeg.get(`${s.platform}|${s.url}`) ?? []), s])
     for (const [weg, ss] of jeWeg) {
       if (!ss.some((s) => s.teilBereich)) continue
       const ende = ss.reduce((bisher, s) => (s.teilBereich && s.teilBereich.von === bisher + 1 ? s.teilBereich.bis : -1), 0)
-      pruefe('Bestand: Teilbereiche eines Wegs sind lückenlos und ergeben die Staffelsumme', ende === summe(t.staffeln ?? []), `${t.id} ${weg}`)
-      pruefe('Bestand: ein verteilter Weg trägt in mindestens einer Staffel Haken oder JustWatch-Hinweis', ss.some((s) => s.dub === true || s.dubQuelle), `${t.id} ${weg}`)
+      keiner('Bestand: Teilbereiche eines Wegs sind lückenlos und ergeben die Staffelsumme', ende === summe(t.staffeln ?? []) ? [] : [t], `${t.id} ${weg}`)
+      keiner('Bestand: ein verteilter Weg trägt in mindestens einer Staffel Haken oder JustWatch-Hinweis', ss.some((s) => s.dub === true || s.dubQuelle) ? [] : [t], `${t.id} ${weg}`)
     }
   }
   const alleWege = titelListe.flatMap((t) => t.streams.map((s) => ({ t, s })))
   const ohneBeleg = alleWege.filter(({ t, s }) => s.dub === true && !belegt.has(`${t.id}|${s.platform}`))
-  pruefe('Bestand: kein Cartoon-Häkchen ohne Handbeleg', ohneBeleg.length === 0, ohneBeleg.map(({ t }) => t.id).slice(0, 5).join())
-  const teilHaken = alleWege.filter(({ s }) => s.teilBereich && s.dub === true)
-  pruefe('Bestand: Häkchen je Staffel nennt Folgenbereiche, die in der Staffel liegen', teilHaken.every(({ s }) => s.dubRanges?.length && s.dubRanges.every((r) => r.from >= s.teilBereich!.von && r.to <= s.teilBereich!.bis)))
+  keiner('Bestand: kein Cartoon-Häkchen ohne Handbeleg', ohneBeleg.map(({ t }) => t), ohneBeleg.map(({ t }) => t.id).slice(0, 5).join())
+  const hakenFalsch = (s: StreamLink) => s.teilBereich && s.dub === true && !(s.dubRanges?.length && s.dubRanges.every((r) => r.from >= s.teilBereich!.von && r.to <= s.teilBereich!.bis))
+  keiner('Bestand: Häkchen je Staffel nennt Folgenbereiche, die in der Staffel liegen', alleWege.filter(({ s }) => hakenFalsch(s)).map(({ t }) => t))
   const falsch = alleWege.filter(({ t, s }) => jwKennzeichnungFehler(t.staffelnQuelle, s))
-  pruefe('Bestand: JustWatch-Kennzeichnung (Flagge an der Seite, Staffel-Hinweis nur bei JustWatch-Staffeln)', falsch.length === 0, falsch.slice(0, 5).map(({ t, s }) => `${t.id} ${s.platform}: ${jwKennzeichnungFehler(t.staffelnQuelle, s)}`).join('; '))
+  keiner('Bestand: JustWatch-Kennzeichnung (Flagge an der Seite, Staffel-Hinweis nur bei JustWatch-Staffeln)', falsch.map(({ t }) => t), falsch.slice(0, 5).map(({ t, s }) => `${t.id} ${s.platform}: ${jwKennzeichnungFehler(t.staffelnQuelle, s)}`).join('; '))
 }
 
 const OUT = 'public/data/cartoons.json'

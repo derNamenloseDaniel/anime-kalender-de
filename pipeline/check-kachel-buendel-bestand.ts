@@ -4,10 +4,13 @@
  * PR-Ketten wurden daran rot, 12.10.2026). Die Einheitenprüfungen ohne Dateizugriff stehen in `check-kachel-buendel.ts`.
  */
 import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import type { Release, ReleaseEvent } from '../shared/types.ts'
 import { buendeleKacheln } from '../web/src/lib/buendel.ts'
 import { istStaffelstart } from '../web/src/lib/staffelstart.ts'
 import { todayIso } from '../shared/time.ts'
+import { ROOT } from './lib/util.ts'
+import { meldeTitel } from './lib/quarantaene.ts'
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
@@ -25,7 +28,7 @@ function kacheln(stream: ReleaseEvent[], data: Daten): ReleaseEvent[][] {
 
 function bestandspruefung(): void {
   console.log('\nEchter Bestand: je Titel + Weg + Tag höchstens eine Kachel:')
-  const lies = <T>(pfad: string): T => JSON.parse(readFileSync(new URL(`../public/data/${pfad}`, import.meta.url), 'utf8')) as T
+  const lies = <T>(pfad: string): T => JSON.parse(readFileSync(resolve(ROOT, 'public/data', pfad), 'utf8')) as T
   const daten: Daten = { releaseBySlug: new Map(lies<Release[]>('releases.json').map((r) => [r.slug, r])) }
   const nachTag = new Map<string, ReleaseEvent[]>()
   for (const e of lies<ReleaseEvent[]>('events.json')) {
@@ -33,7 +36,7 @@ function bestandspruefung(): void {
     nachTag.set(e.date, [...(nachTag.get(e.date) ?? []), e])
   }
   const schluessel = (e: ReleaseEvent) => `${e.titleId}|${e.platform}|${e.sender ?? ''}`
-  const doppelt: string[] = []
+  const doppelt: { titleId: number; text: string }[] = []
   let mitZusatz = 0
   for (const [tag, stream] of nachTag) {
     const gruppen = kacheln(stream, daten)
@@ -41,10 +44,11 @@ function bestandspruefung(): void {
       if (g[0]!.verpasst || g[0]!.premiere) continue
       if (g.length > 1) mitZusatz++
       const uebrige = gruppen.filter((h) => h !== g && schluessel(h[0]!) === schluessel(g[0]!))
-      if (uebrige.some((h) => !h[0]!.verpasst && !h[0]!.premiere)) doppelt.push(`${tag} ${g[0]!.name}`)
+      if (uebrige.some((h) => !h[0]!.verpasst && !h[0]!.premiere)) doppelt.push({ titleId: g[0]!.titleId, text: `${tag} ${g[0]!.name}` })
     }
   }
-  pruefe('keine zweite Kachel desselben Titels beim selben Anbieter am selben Tag', doppelt.length === 0, doppelt.slice(0, 10))
+  meldeTitel(doppelt.map((d) => d.titleId), 'kachel-buendel', 'zwei Kacheln beim selben Anbieter am selben Tag')
+  pruefe('keine zweite Kachel desselben Titels beim selben Anbieter am selben Tag', doppelt.length === 0, doppelt.slice(0, 10).map((d) => d.text))
   console.log(`  Info: ${mitZusatz} Kacheln tragen Zusatzfolgen (Stand ${todayIso()}).`)
 }
 

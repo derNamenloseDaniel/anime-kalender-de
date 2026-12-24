@@ -29,6 +29,7 @@ export const ARBEITSDATEIEN = [
   'data/amazon-gti-belegt.json',
   'data/meldungs-auffaelligkeiten.json',
   'data/meldungen-uebernahme.json',
+  'data/meldungen-liegen.json',
   'daniel-zum-abarbeiten/listen/11-meldungen-ohne-zuordnung.md',
 ]
 export const HOECHSTENS_VERSUCHE = 40

@@ -127,6 +127,55 @@ assert.deepEqual(versetzt({ breite: 43, hoehe: 93, links: 0.5 }, [43, 93]), [[43
 assert.deepEqual(versetzt({ breite: 93, hoehe: 20, oben: 0.75 }, [93, 43]), [[93, 43]], 'Erweiterung auf 43 bei gebrochener Position: gemeldet')
 assert.deepEqual(versetzt({ breite: 93, hoehe: 20, oben: 0.75 }, [93, 44]), [], 'Erweiterung auf 44 bei gebrochener Position: ok')
 
+/* `::after` mit eigenen Rändern (Kopfzeile am Tablet: Box 39 px bei y 14,5, Fläche 12–56): Der Rest kommt aus der Fläche, nicht aus der Box. */
+const mitFlaeche = (mehr, after, sichtbar) => {
+  const e = el('BUTTON', mehr)
+  globalThis.document = { querySelectorAll: () => [e], elementFromPoint: (x, y) => (sichtbar(x, y) ? e : null) }
+  globalThis.getComputedStyle = (k, pseudo) => (pseudo ? { content: '""', position: 'absolute', transform: 'none', left: '0px', top: '0px', ...after } : { ...stilVon(k), borderLeftWidth: '0px', borderTopWidth: '0px' })
+  return tippzieleImRahmen(MIN_TIPPZIEL).map((f) => [f.w, f.h])
+}
+const zeilen44 = (x, y) => y + 1 > 12 && y < 56
+assert.deepEqual(mitFlaeche({ breite: 93, hoehe: 39, oben: 14.5 }, { top: '-2.5px', width: '93px', height: '44px' }, zeilen44), [], 'Fläche 44 px über halbem Pixel: ok')
+assert.deepEqual(mitFlaeche({ breite: 93, hoehe: 39, oben: 14.5 }, { top: '-2.5px', width: '93px', height: '43px' }, (x, y) => y + 1 > 12 && y < 55), [[93, 43]], 'Fläche 43 px: gemeldet')
+assert.deepEqual(mitFlaeche({ breite: 39, hoehe: 93, links: 14.5 }, { left: '-2.5px', width: '44px', height: '93px' }, (x) => x + 1 > 12 && x < 56), [], 'dasselbe in der Breite: ok')
+const rahmen = (k, pseudo) => (pseudo ? { content: '""', position: 'absolute', transform: 'none', left: '-0.5px', top: '-3px', width: '93px', height: '44px' } : { ...stilVon(k), borderLeftWidth: '0.5px', borderTopWidth: '0.5px' })
+const mitRand = el('BUTTON', { breite: 93, hoehe: 39, oben: 14.5 })
+globalThis.document = { querySelectorAll: () => [mitRand], elementFromPoint: (x, y) => (zeilen44(x, y) ? mitRand : null) }
+globalThis.getComputedStyle = rahmen
+assert.deepEqual(tippzieleImRahmen(MIN_TIPPZIEL), [], '`top` zählt ab der Innenkante (halber Pixel Rand)')
+/* Ein `::after` ohne Inhalt erzeugt keine Fläche; seine Maße dürfen den Rest nicht verschieben. */
+assert.deepEqual(mitFlaeche({ breite: 93, hoehe: 39, oben: 14.5 }, { content: 'none', top: '-2.5px', width: '93px', height: '44px' }, zeilen44), [[93, 43]], '`content: none`: gerechnet wird die Box')
+
+/* Hinter einem offenen Dialog wird nicht gemessen; ein unsichtbarer Dialog zählt nicht. */
+const imDialog = el('BUTTON', { breite: 20, hoehe: 20, text: 'drin' })
+const dahinter = el('BUTTON', { breite: 20, hoehe: 20, text: 'dahinter' })
+const dialoge = (liste) => {
+  globalThis.document = { querySelector: () => liste[0] ?? null, querySelectorAll: (s) => (s.includes('aria-modal') ? liste : [dahinter]), elementFromPoint: () => null }
+  globalThis.getComputedStyle = (k) => ({ ...stilVon(k), visibility: k.versteckt ? 'hidden' : 'visible' })
+  return tippzieleImRahmen(MIN_TIPPZIEL).map((f) => f.schluessel)
+}
+const dialog = (mehr) => ({ ...el('DIV', mehr), querySelectorAll: () => [imDialog] })
+assert.deepEqual(dialoge([dialog()]), ['button „drin“'], 'offener Dialog: nur sein Inhalt')
+assert.deepEqual(dialoge([dialog({ breite: 0 })]), ['button „dahinter“'], 'Dialog ohne Breite: die Seite')
+assert.deepEqual(dialoge([dialog({ versteckt: true })]), ['button „dahinter“'], 'versteckter Dialog: die Seite')
+assert.deepEqual(dialoge([]), ['button „dahinter“'], 'kein Dialog')
+
+/* Die begründeten Kleinmaße werden benannt. */
+const artVon = (mehr, breite = 320) => {
+  globalThis.innerWidth = breite
+  const e = el('BUTTON', { breite: 20, hoehe: 20 })
+  e.matches = (s) => mehr.matches === s
+  e.closest = (s) => (mehr.closest === s ? e : null)
+  return tippziele([e])[0].art
+}
+assert.equal(artVon({ matches: '[data-monatscover]' }), 'monatscover')
+assert.equal(artVon({ matches: '.ak-tz-chip' }), 'chip')
+assert.equal(artVon({ closest: '.ak-tz-spalte' }), 'spalte')
+assert.equal(artVon({ closest: '.ak-tz-reihe' }), 'reihe')
+assert.equal(artVon({ matches: '.ak-tz-aktionen > :first-child' }, 363), 'aktion-eng')
+assert.equal(artVon({ matches: '.ak-tz-aktionen > :first-child' }, 364), undefined, 'ab 364 px gelten 44')
+assert.equal(artVon({}), undefined)
+
 // Kontrast
 assert.equal(kontrast([text({ farbe: SCHWACH })]).length, 1, 'schwacher Text wird gemeldet')
 assert.equal(kontrast([text()]).length, 0, 'schwarz auf weiß ist ok')

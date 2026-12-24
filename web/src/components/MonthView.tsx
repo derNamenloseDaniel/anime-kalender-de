@@ -128,7 +128,7 @@ function ZelleGross({ tag, stream, tv, p, heute, t }: ZellProps) {
         type="button"
         onClick={() => p.onPickDay(tag.date)}
         aria-label={t('kal.tagOeffnen', { datum: formatDate(tag.date) })}
-        className="flex cursor-pointer items-baseline gap-1.5 self-start rounded-md text-left hover:underline"
+        className="ak-tz-tag flex cursor-pointer items-baseline gap-1.5 self-start rounded-md text-left hover:underline"
       >
         <TagesZahl tag={tag} heute={heute} />
         {heute && <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-ak-akzent-text">{t('week.today')}</span>}
@@ -143,7 +143,7 @@ function ZelleGross({ tag, stream, tv, p, heute, t }: ZellProps) {
         <Schwebe art="beides" breite={340} label={t('kal.tvAmTag', { datum: formatDate(tag.date) })} className="mt-auto block" inhalt={<TvInhalt tag={tag} p={p} />}>
           <button
             type="button"
-            className={`flex cursor-pointer items-center gap-1.5 rounded-md text-xs font-bold text-ak-tv hover:underline ${TREFFER_24_HOCH}`}
+            className={`ak-tz-tvzeile flex cursor-pointer items-center gap-1.5 rounded-md text-xs font-bold text-ak-tv hover:underline ${TREFFER_24_HOCH}`}
             aria-label={t('kal.tvAmTag', { datum: formatDate(tag.date) })}
           >
             <FernsehZeichen groesse={14} />
@@ -255,6 +255,7 @@ export function CoverKnopf({ ev, p }: { ev: ReleaseEvent; p: MonatProps }) {
     <Schwebe art="zeigen" breite={300} inhalt={<TerminZeile ev={ev} p={p} gross />}>
       <button
         type="button"
+        data-monatscover
         onClick={() => p.onOpen(ev.releaseSlug, ev.date)}
         aria-label={`${ev.name} — ${(p.mehrere?.get(ev.id) ?? [p.buendel?.get(ev.id) ?? [ev]]).map((b) => anbieterUndFolge(b[0]!, t, b)).join('; ')}`}
         className={[
@@ -278,6 +279,7 @@ function MehrKnopf({ tag, stream, tv, mehr, p }: { tag: Tag; stream: ReleaseEven
     <Schwebe art="klick" breite={360} label={t('kal.alleAmTag', { datum })} inhalt={<TagesListe tag={tag} stream={stream} tv={tv} p={p} />}>
       <button
         type="button"
+        data-monatscover
         aria-label={t('kal.mehrLabel', { n: stream.length, datum })}
         className="flex h-8 w-[22px] cursor-pointer items-center justify-center rounded-[5px] bg-ak-flaeche-2 text-[11px] font-extrabold text-ak-text transition hover:bg-ak-flaeche-3 sm:h-14 sm:w-[38px] sm:rounded-md sm:text-[13px]"
       >

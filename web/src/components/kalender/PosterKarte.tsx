@@ -204,7 +204,7 @@ function CoverAktionen(p: PosterKarteProps & { saal: boolean }) {
         </span>
       )}
       {desktop && (
-        <span className={`absolute ${p.saal ? SAAL_KNOEPFE : 'right-1.5 bottom-2.5'} flex items-center gap-1`} onClick={(e) => e.stopPropagation()}>
+        <span className={`ak-tz-reihe absolute ${p.saal ? SAAL_KNOEPFE : 'right-1.5 bottom-2.5'} flex items-center gap-1`} onClick={(e) => e.stopPropagation()}>
           <span className={`${KNOPF_GRUND} ${ERST_BEIM_ZEIGEN}`}>
             {ziel && <ShareIcon onShare={() => void share(ziel, p.event.name)} copied={copiedSlug === ziel} size="sm" />}
             {p.onToggleHidden && <HideEye hidden={false} onToggle={p.onToggleHidden} size="sm" />}

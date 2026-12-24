@@ -1,0 +1,912 @@
+[
+  {
+    "name": "web/src/tippziele.css:153 Tageszahl oben knapp",
+    "aenderungen": [
+      {
+        "datei": "web/src/tippziele.css",
+        "suche": "top: -10px;",
+        "ersetze": "top: -4px;",
+        "zeile": 153
+      }
+    ],
+    "tests": [
+      "node tools/treffer-44.test.mjs"
+    ]
+  },
+  {
+    "name": "web/src/tippziele.css:154 Tageszahl unten knapp",
+    "aenderungen": [
+      {
+        "datei": "web/src/tippziele.css",
+        "suche": "bottom: -8px;",
+        "ersetze": "bottom: -1px;",
+        "zeile": 154
+      }
+    ],
+    "tests": [
+      "node tools/treffer-44.test.mjs"
+    ]
+  },
+  {
+    "name": "web/src/tippziele.css:155 Tageszahl links ohne Rand",
+    "aenderungen": [
+      {
+        "datei": "web/src/tippziele.css",
+        "suche": "left: -10px;",
+        "ersetze": "left: 0;",
+        "zeile": 155
+      }
+    ],
+    "tests": [
+      "node tools/treffer-44.test.mjs"
+    ]
+  },
+  {
+    "name": "web/src/tippziele.css:156 Tageszahl ohne Mindestbreite",
+    "aenderungen": [
+      {
+        "datei": "web/src/tippziele.css",
+        "suche": "width: max(44px, calc(100% + 10px));",
+        "ersetze": "width: calc(100% + 10px);",
+        "zeile": 156
+      }
+    ],
+    "tests": [
+      "node tools/treffer-44.test.mjs"
+    ]
+  },
+  {
+    "name": "web/src/tippziele.css:160 TV-Zeile nicht hoeher",
+    "aenderungen": [
+      {
+        "datei": "web/src/tippziele.css",
+        "suche": "min-height: 28px;",
+        "ersetze": "min-height: 0;",
+        "zeile": 160
+      }
+    ],
+    "tests": [
+      "node tools/treffer-44.test.mjs"
+    ]
+  },
+  {
+    "name": "web/src/tippziele.css:163 TV-Zeile oben knapp",
+    "aenderungen": [
+      {
+        "datei": "web/src/tippziele.css",
+        "suche": "top: -8px;",
+        "ersetze": "top: -1px;",
+        "zeile": 163
+      }
+    ],
+    "tests": [
+      "node tools/treffer-44.test.mjs"
+    ]
+  },
+  {
+    "name": "web/src/tippziele.css:164 TV-Zeile unten knapp",
+    "aenderungen": [
+      {
+        "datei": "web/src/tippziele.css",
+        "suche": "bottom: -10px;",
+        "ersetze": "bottom: -1px;",
+        "zeile": 164
+      }
+    ],
+    "tests": [
+      "node tools/treffer-44.test.mjs"
+    ]
+  },
+  {
+    "name": "web/src/tippziele.css:166 TV-Zeile schmal",
+    "aenderungen": [
+      {
+        "datei": "web/src/tippziele.css",
+        "suche": "width: max(100%, 44px);",
+        "ersetze": "width: 20px;",
+        "zeile": 166
+      }
+    ],
+    "tests": [
+      "node tools/treffer-44.test.mjs"
+    ]
+  },
+  {
+    "name": "web/src/tippziele.css:170 Sortierwahl niedrig",
+    "aenderungen": [
+      {
+        "datei": "web/src/tippziele.css",
+        "suche": "inset: -8px 0;",
+        "ersetze": "inset: -2px 0;",
+        "zeile": 170
+      }
+    ],
+    "tests": [
+      "node tools/treffer-44.test.mjs"
+    ]
+  },
+  {
+    "name": "web/src/tippziele.css:175 Stern am Handy niedrig",
+    "aenderungen": [
+      {
+        "datei": "web/src/tippziele.css",
+        "suche": "bottom: -10px;",
+        "ersetze": "bottom: -2px;",
+        "zeile": 175
+      }
+    ],
+    "tests": [
+      "node tools/treffer-44.test.mjs"
+    ]
+  },
+  {
+    "name": "web/src/tippziele.css:176 Kartenspalte schmal",
+    "aenderungen": [
+      {
+        "datei": "web/src/tippziele.css",
+        "suche": "left: -10px;",
+        "ersetze": "left: 0;",
+        "zeile": 176
+      }
+    ],
+    "tests": [
+      "node tools/treffer-44.test.mjs"
+    ]
+  },
+  {
+    "name": "web/src/tippziele.css:177 Kartenspalte rechts schmal",
+    "aenderungen": [
+      {
+        "datei": "web/src/tippziele.css",
+        "suche": "right: -6px;",
+        "ersetze": "right: 0;",
+        "zeile": 177
+      }
+    ],
+    "tests": [
+      "node tools/treffer-44.test.mjs"
+    ]
+  },
+  {
+    "name": "web/src/tippziele.css:197 Stern ueberlappt Ausblenden",
+    "aenderungen": [
+      {
+        "datei": "web/src/tippziele.css",
+        "suche": "bottom: -3px;",
+        "ersetze": "bottom: -10px;",
+        "zeile": 197
+      }
+    ],
+    "tests": [
+      "node tools/treffer-44.test.mjs"
+    ]
+  },
+  {
+    "name": "web/src/tippziele.css:200 Ausblenden niedrig",
+    "aenderungen": [
+      {
+        "datei": "web/src/tippziele.css",
+        "suche": "top: -5px;\n      bottom: 0;",
+        "ersetze": "top: 0;\n      bottom: 0;",
+        "zeile": 200
+      }
+    ],
+    "tests": [
+      "node tools/treffer-44.test.mjs"
+    ]
+  },
+  {
+    "name": "web/src/tippziele.css:204 Teilen ueberlappt Ausblenden",
+    "aenderungen": [
+      {
+        "datei": "web/src/tippziele.css",
+        "suche": "top: 0;\n      bottom: -16px;",
+        "ersetze": "top: -8px;\n      bottom: -16px;",
+        "zeile": 204
+      }
+    ],
+    "tests": [
+      "node tools/treffer-44.test.mjs"
+    ]
+  },
+  {
+    "name": "web/src/tippziele.css:205 Teilen niedrig",
+    "aenderungen": [
+      {
+        "datei": "web/src/tippziele.css",
+        "suche": "bottom: -16px;",
+        "ersetze": "bottom: 0;",
+        "zeile": 205
+      }
+    ],
+    "tests": [
+      "node tools/treffer-44.test.mjs"
+    ]
+  },
+  {
+    "name": "web/src/tippziele.css:181 Kachelknoepfe niedrig",
+    "aenderungen": [
+      {
+        "datei": "web/src/tippziele.css",
+        "suche": "top: -15px;",
+        "ersetze": "top: -5px;",
+        "zeile": 181
+      }
+    ],
+    "tests": [
+      "node tools/treffer-44.test.mjs"
+    ]
+  },
+  {
+    "name": "web/src/tippziele.css:182 Kachelknoepfe unten knapp",
+    "aenderungen": [
+      {
+        "datei": "web/src/tippziele.css",
+        "suche": "bottom: -10px;",
+        "ersetze": "bottom: -2px;",
+        "zeile": 182
+      }
+    ],
+    "tests": [
+      "node tools/treffer-44.test.mjs"
+    ]
+  },
+  {
+    "name": "web/src/tippziele.css:184 Stern der Kachel schmal",
+    "aenderungen": [
+      {
+        "datei": "web/src/tippziele.css",
+        "suche": "right: -8px;",
+        "ersetze": "right: 0;",
+        "zeile": 184
+      }
+    ],
+    "tests": [
+      "node tools/treffer-44.test.mjs"
+    ]
+  },
+  {
+    "name": "web/src/tippziele.css:187 Teilen der Kachel schmal",
+    "aenderungen": [
+      {
+        "datei": "web/src/tippziele.css",
+        "suche": "left: -23px;",
+        "ersetze": "left: -10px;",
+        "zeile": 187
+      }
+    ],
+    "tests": [
+      "node tools/treffer-44.test.mjs"
+    ]
+  },
+  {
+    "name": "web/src/tippziele.css:191 Ausblenden ueberlappt Teilen",
+    "aenderungen": [
+      {
+        "datei": "web/src/tippziele.css",
+        "suche": "left: -1px;\n    right: -4px;",
+        "ersetze": "left: -12px;\n    right: -4px;",
+        "zeile": 191
+      }
+    ],
+    "tests": [
+      "node tools/treffer-44.test.mjs"
+    ]
+  },
+  {
+    "name": "web/src/tippziele.css:191 Ausblenden der Kachel schmal",
+    "aenderungen": [
+      {
+        "datei": "web/src/tippziele.css",
+        "suche": "left: -1px;\n    right: -4px;",
+        "ersetze": "left: -1px;\n    right: 0;",
+        "zeile": 191
+      }
+    ],
+    "tests": [
+      "node tools/treffer-44.test.mjs"
+    ]
+  },
+  {
+    "name": "web/src/tippziele.css:211 Schalter niedrig",
+    "aenderungen": [
+      {
+        "datei": "web/src/tippziele.css",
+        "suche": "inset: -12px 0;",
+        "ersetze": "inset: -2px 0;",
+        "zeile": 211
+      }
+    ],
+    "tests": [
+      "node tools/treffer-44.test.mjs"
+    ]
+  },
+  {
+    "name": "web/src/tippziele.css:194 Grenze sm der Kartenspalte verschoben",
+    "aenderungen": [
+      {
+        "datei": "web/src/tippziele.css",
+        "suche": "@media (min-width: 640px) {\n    /* Ab `sm`",
+        "ersetze": "@media (min-width: 900px) {\n    /* Ab `sm`",
+        "zeile": 194
+      }
+    ],
+    "tests": [
+      "node tools/treffer-44.test.mjs"
+    ]
+  },
+  {
+    "name": "web/src/tippziele.css:133 nur Maus statt Touch",
+    "aenderungen": [
+      {
+        "datei": "web/src/tippziele.css",
+        "suche": "@media (pointer: coarse) {",
+        "ersetze": "@media (pointer: fine) {",
+        "zeile": 133
+      }
+    ],
+    "tests": [
+      "node tools/treffer-44.test.mjs"
+    ]
+  },
+  {
+    "name": "web/src/tippziele.css:138 Grundregel ueberstimmt Masze",
+    "aenderungen": [
+      {
+        "datei": "web/src/tippziele.css",
+        "suche": ":where(.ak-tz-tag",
+        "ersetze": ":is(.ak-tz-tag",
+        "zeile": 138
+      }
+    ],
+    "tests": [
+      "node tools/treffer-44.test.mjs"
+    ]
+  },
+  {
+    "name": "web/src/tippziele.css:25 Fuszlink ohne Flaeche",
+    "aenderungen": [
+      {
+        "datei": "web/src/tippziele.css",
+        "suche": "footer p a::after {\n  content: '';",
+        "ersetze": "footer p a::after {\n  content: none;",
+        "zeile": 25
+      }
+    ],
+    "tests": [
+      "node tools/treffer-44.test.mjs"
+    ]
+  },
+  {
+    "name": "web/src/components/MonthView.tsx:131 Tageszahl ohne Klasse",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/MonthView.tsx",
+        "suche": "\"ak-tz-tag flex",
+        "ersetze": "\"flex",
+        "zeile": 131
+      }
+    ],
+    "tests": [
+      "node tools/treffer-44.test.mjs"
+    ]
+  },
+  {
+    "name": "web/src/components/MonthView.tsx:146 TV-Zeile ohne Klasse",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/MonthView.tsx",
+        "suche": "`ak-tz-tvzeile flex",
+        "ersetze": "`flex",
+        "zeile": 146
+      }
+    ],
+    "tests": [
+      "node tools/treffer-44.test.mjs"
+    ]
+  },
+  {
+    "name": "web/src/components/MonthView.tsx:258 Cover ohne Marke",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/MonthView.tsx",
+        "suche": "        data-monatscover\n        onClick",
+        "ersetze": "        onClick",
+        "zeile": 258
+      }
+    ],
+    "tests": [
+      "node tools/treffer-44.test.mjs"
+    ]
+  },
+  {
+    "name": "web/src/components/MonthView.tsx:282 Mehr-Knopf ohne Marke",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/MonthView.tsx",
+        "suche": "        data-monatscover\n        aria-label",
+        "ersetze": "        aria-label",
+        "zeile": 282
+      }
+    ],
+    "tests": [
+      "node tools/treffer-44.test.mjs"
+    ]
+  },
+  {
+    "name": "web/src/components/kalender/KalenderKopf.tsx:203 Woche/Monat ohne Klasse",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/kalender/KalenderKopf.tsx",
+        "suche": "'ak-tz h-10",
+        "ersetze": "'h-10",
+        "zeile": 203
+      }
+    ],
+    "tests": [
+      "node tools/treffer-44.test.mjs"
+    ]
+  },
+  {
+    "name": "web/src/components/db-bedienung.tsx:105 Weitere-anzeigen ohne Klasse",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/db-bedienung.tsx",
+        "suche": "ak-tz mx-auto",
+        "ersetze": "mx-auto",
+        "zeile": 105
+      }
+    ],
+    "tests": [
+      "node tools/treffer-44.test.mjs"
+    ]
+  },
+  {
+    "name": "web/src/components/db-bedienung.tsx:59 Sortierwahl ohne Klasse",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/db-bedienung.tsx",
+        "suche": "ak-tz-feld ml-auto",
+        "ersetze": "ml-auto",
+        "zeile": 59
+      }
+    ],
+    "tests": [
+      "node tools/treffer-44.test.mjs"
+    ]
+  },
+  {
+    "name": "web/src/components/db-karte-teile.tsx:229 Kartenspalte ohne Klasse",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/db-karte-teile.tsx",
+        "suche": "ak-tz-spalte absolute",
+        "ersetze": "absolute",
+        "zeile": 229
+      }
+    ],
+    "tests": [
+      "node tools/treffer-44.test.mjs"
+    ]
+  },
+  {
+    "name": "web/src/components/kalender/PosterKarte.tsx:207 Kachelreihe ohne Klasse",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/kalender/PosterKarte.tsx",
+        "suche": "ak-tz-reihe absolute",
+        "ersetze": "absolute",
+        "zeile": 207
+      }
+    ],
+    "tests": [
+      "node tools/treffer-44.test.mjs"
+    ]
+  },
+  {
+    "name": "web/src/components/ui.tsx:508 Schalter ohne Klasse",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/ui.tsx",
+        "suche": "'ak-tz-schalter max-sm:min-h-11'",
+        "ersetze": "'max-sm:min-h-11'",
+        "zeile": 508
+      }
+    ],
+    "tests": [
+      "node tools/treffer-44.test.mjs"
+    ]
+  },
+  {
+    "name": "web/src/components/db-kopfzeile.tsx:27 Schalterreihe schneidet ab",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/db-kopfzeile.tsx",
+        "suche": " sm:pointer-coarse:overflow-visible",
+        "ersetze": "",
+        "zeile": 27
+      }
+    ],
+    "tests": [
+      "node tools/treffer-44.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/buehne-messung.mjs:26 Flaeche ohne content zaehlt",
+    "aenderungen": [
+      {
+        "datei": "tools/buehne-messung.mjs",
+        "suche": "if (a.content !== '\"\"' || a.position !== 'absolute') return [von, bis]",
+        "ersetze": "if (a.position !== 'absolute') return [von, bis]",
+        "zeile": 26
+      }
+    ],
+    "tests": [
+      "node tools/buehne-messung.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/buehne-messung.mjs:26 Flaeche ignoriert",
+    "aenderungen": [
+      {
+        "datei": "tools/buehne-messung.mjs",
+        "suche": "if (a.content !== '\"\"' || a.position !== 'absolute') return [von, bis]",
+        "ersetze": "return [von, bis]",
+        "zeile": 26
+      }
+    ],
+    "tests": [
+      "node tools/buehne-messung.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/buehne-messung.mjs:29 Rand nicht mitgezaehlt",
+    "aenderungen": [
+      {
+        "datei": "tools/buehne-messung.mjs",
+        "suche": "parseFloat(quer ? rand.borderLeftWidth : rand.borderTopWidth)",
+        "ersetze": "0",
+        "zeile": 29
+      }
+    ],
+    "tests": [
+      "node tools/buehne-messung.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/buehne-messung.mjs:54 kein Rest",
+    "aenderungen": [
+      {
+        "datei": "tools/buehne-messung.mjs",
+        "suche": "const rest = Math.ceil(bis) - Math.floor(von) - (bis - von)",
+        "ersetze": "const rest = 0",
+        "zeile": 54
+      }
+    ],
+    "tests": [
+      "node tools/buehne-messung.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/buehne-messung.mjs:37 kein Einrollen",
+    "aenderungen": [
+      {
+        "datei": "tools/buehne-messung.mjs",
+        "suche": "traeger.scrollIntoView?.({ block: 'center', inline: 'nearest', behavior: 'instant' })",
+        "ersetze": "",
+        "zeile": 37
+      }
+    ],
+    "tests": [
+      "node tools/buehne-messung.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/buehne-messung.mjs:62 Dialog ohne Breite zaehlt",
+    "aenderungen": [
+      {
+        "datei": "tools/buehne-messung.mjs",
+        "suche": ".filter((d) => d.getBoundingClientRect().width > 0 && getComputedStyle(d).visibility !== 'hidden')",
+        "ersetze": ".filter((d) => getComputedStyle(d).visibility !== 'hidden')",
+        "zeile": 62
+      }
+    ],
+    "tests": [
+      "node tools/buehne-messung.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/buehne-messung.mjs:62 versteckter Dialog zaehlt",
+    "aenderungen": [
+      {
+        "datei": "tools/buehne-messung.mjs",
+        "suche": ".filter((d) => d.getBoundingClientRect().width > 0 && getComputedStyle(d).visibility !== 'hidden')",
+        "ersetze": ".filter((d) => d.getBoundingClientRect().width > 0)",
+        "zeile": 62
+      }
+    ],
+    "tests": [
+      "node tools/buehne-messung.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/buehne-messung.mjs:73 Dialog ignoriert",
+    "aenderungen": [
+      {
+        "datei": "tools/buehne-messung.mjs",
+        "suche": "(dialog ?? document).querySelectorAll(ZIELE)",
+        "ersetze": "document.querySelectorAll(ZIELE)",
+        "zeile": 73
+      }
+    ],
+    "tests": [
+      "node tools/buehne-messung.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/buehne-messung.mjs:65 Art monatscover falsch",
+    "aenderungen": [
+      {
+        "datei": "tools/buehne-messung.mjs",
+        "suche": "return 'monatscover'",
+        "ersetze": "return 'x'",
+        "zeile": 65
+      }
+    ],
+    "tests": [
+      "node tools/buehne-messung.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/buehne-messung.mjs:66 Art chip falsch",
+    "aenderungen": [
+      {
+        "datei": "tools/buehne-messung.mjs",
+        "suche": "return 'chip'",
+        "ersetze": "return 'x'",
+        "zeile": 66
+      }
+    ],
+    "tests": [
+      "node tools/buehne-messung.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/buehne-messung.mjs:68 Art spalte falsch",
+    "aenderungen": [
+      {
+        "datei": "tools/buehne-messung.mjs",
+        "suche": "return 'spalte'",
+        "ersetze": "return 'x'",
+        "zeile": 68
+      }
+    ],
+    "tests": [
+      "node tools/buehne-messung.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/buehne-messung.mjs:69 Art reihe falsch",
+    "aenderungen": [
+      {
+        "datei": "tools/buehne-messung.mjs",
+        "suche": "return 'reihe'",
+        "ersetze": "return 'x'",
+        "zeile": 69
+      }
+    ],
+    "tests": [
+      "node tools/buehne-messung.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/buehne-messung.mjs:70 Grenze 364",
+    "aenderungen": [
+      {
+        "datei": "tools/buehne-messung.mjs",
+        "suche": "innerWidth < 364",
+        "ersetze": "innerWidth <= 364",
+        "zeile": 70
+      }
+    ],
+    "tests": [
+      "node tools/buehne-messung.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/buehne-messung.mjs:84 Art fehlt im Fund",
+    "aenderungen": [
+      {
+        "datei": "tools/buehne-messung.mjs",
+        "suche": "...(art(el) && { art: art(el) }), ",
+        "ersetze": "",
+        "zeile": 84
+      }
+    ],
+    "tests": [
+      "node tools/buehne-messung.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/seiten-bedienung/layout.mjs:65 Chip Breite",
+    "aenderungen": [
+      {
+        "datei": "tools/seiten-bedienung/layout.mjs",
+        "suche": "if (art === 'chip') return w >= 44 && h >= 32",
+        "ersetze": "if (art === 'chip') return w >= 43 && h >= 32",
+        "zeile": 65
+      }
+    ],
+    "tests": [
+      "node tools/seiten-bedienung.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/seiten-bedienung/layout.mjs:65 Chip Hoehe",
+    "aenderungen": [
+      {
+        "datei": "tools/seiten-bedienung/layout.mjs",
+        "suche": "if (art === 'chip') return w >= 44 && h >= 32",
+        "ersetze": "if (art === 'chip') return w >= 44 && h >= 31",
+        "zeile": 65
+      }
+    ],
+    "tests": [
+      "node tools/seiten-bedienung.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/seiten-bedienung/layout.mjs:66 Spalte Breite",
+    "aenderungen": [
+      {
+        "datei": "tools/seiten-bedienung/layout.mjs",
+        "suche": "if (art === 'spalte') return w >= 44 && h >= 32",
+        "ersetze": "if (art === 'spalte') return w >= 43 && h >= 32",
+        "zeile": 66
+      }
+    ],
+    "tests": [
+      "node tools/seiten-bedienung.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/seiten-bedienung/layout.mjs:66 Spalte Hoehe",
+    "aenderungen": [
+      {
+        "datei": "tools/seiten-bedienung/layout.mjs",
+        "suche": "if (art === 'spalte') return w >= 44 && h >= 32",
+        "ersetze": "if (art === 'spalte') return w >= 44 && h >= 31",
+        "zeile": 66
+      }
+    ],
+    "tests": [
+      "node tools/seiten-bedienung.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/seiten-bedienung/layout.mjs:67 Reihe Breite",
+    "aenderungen": [
+      {
+        "datei": "tools/seiten-bedienung/layout.mjs",
+        "suche": "if (art === 'reihe') return w >= 22 && h >= 44",
+        "ersetze": "if (art === 'reihe') return w >= 21 && h >= 44",
+        "zeile": 67
+      }
+    ],
+    "tests": [
+      "node tools/seiten-bedienung.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/seiten-bedienung/layout.mjs:67 Reihe Hoehe",
+    "aenderungen": [
+      {
+        "datei": "tools/seiten-bedienung/layout.mjs",
+        "suche": "if (art === 'reihe') return w >= 22 && h >= 44",
+        "ersetze": "if (art === 'reihe') return w >= 22 && h >= 43",
+        "zeile": 67
+      }
+    ],
+    "tests": [
+      "node tools/seiten-bedienung.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/seiten-bedienung/layout.mjs:68 Aktion Breite",
+    "aenderungen": [
+      {
+        "datei": "tools/seiten-bedienung/layout.mjs",
+        "suche": "if (art === 'aktion-eng') return w >= 44 && h >= 38",
+        "ersetze": "if (art === 'aktion-eng') return w >= 43 && h >= 38",
+        "zeile": 68
+      }
+    ],
+    "tests": [
+      "node tools/seiten-bedienung.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/seiten-bedienung/layout.mjs:68 Aktion Hoehe",
+    "aenderungen": [
+      {
+        "datei": "tools/seiten-bedienung/layout.mjs",
+        "suche": "if (art === 'aktion-eng') return w >= 44 && h >= 38",
+        "ersetze": "if (art === 'aktion-eng') return w >= 44 && h >= 37",
+        "zeile": 68
+      }
+    ],
+    "tests": [
+      "node tools/seiten-bedienung.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/seiten-bedienung/layout.mjs:69 Monatscover nicht ausgenommen",
+    "aenderungen": [
+      {
+        "datei": "tools/seiten-bedienung/layout.mjs",
+        "suche": "art === 'monatscover' ||",
+        "ersetze": "",
+        "zeile": 69
+      }
+    ],
+    "tests": [
+      "node tools/seiten-bedienung.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/seiten-bedienung/layout.mjs:69 Cover Breite",
+    "aenderungen": [
+      {
+        "datei": "tools/seiten-bedienung/layout.mjs",
+        "suche": "&& w >= 36 && h >= 44",
+        "ersetze": "&& w >= 35 && h >= 44",
+        "zeile": 69
+      }
+    ],
+    "tests": [
+      "node tools/seiten-bedienung.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/seiten-bedienung/layout.mjs:69 Cover Hoehe",
+    "aenderungen": [
+      {
+        "datei": "tools/seiten-bedienung/layout.mjs",
+        "suche": "&& w >= 36 && h >= 44",
+        "ersetze": "&& w >= 36 && h >= 43",
+        "zeile": 69
+      }
+    ],
+    "tests": [
+      "node tools/seiten-bedienung.test.mjs"
+    ]
+  },
+  {
+    "name": "web/src/tippziele.css:147 Kopfzeile ohne Mindestbreite",
+    "aenderungen": [
+      {
+        "datei": "web/src/tippziele.css",
+        "suche": ".ak-tz-kopfnav {\n    min-width: 44px;",
+        "ersetze": ".ak-tz-kopfnav {",
+        "zeile": 147
+      }
+    ],
+    "tests": [
+      "node tools/treffer-44.test.mjs"
+    ]
+  },
+  {
+    "name": "web/src/components/KopfNavigation.tsx:42 Kopfzeile ohne Klasse",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/KopfNavigation.tsx",
+        "suche": "ak-tz ak-tz-kopfnav",
+        "ersetze": "ak-tz",
+        "zeile": 42
+      }
+    ],
+    "tests": [
+      "node tools/treffer-44.test.mjs"
+    ]
+  }
+]

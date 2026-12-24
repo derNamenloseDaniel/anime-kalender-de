@@ -9,7 +9,7 @@
 /** Mindestseite eines Tippziels; 43,5 wie in `kopf-pruefen.mjs` (Rundung der Layoutmaße). */
 export const MIN_TIPPZIEL = 43.5
 
-/** Alles Anklickbare, das sichtbar und kein Fließtext-Link ist. Gibt `{ schluessel, w, h }` je zu kleinem Ziel zurück. */
+/** Alles Anklickbare, das sichtbar und kein Fließtext-Link ist. Gibt `{ schluessel, w, h, art? }` je zu kleinem Ziel zurück. */
 export function tippzieleImRahmen(minimum) {
   const ZIELE = 'a[href], button, [role="button"], [role="tab"], [role="link"], [role="switch"], input:not([type="hidden"]), select, textarea, summary'
   const beschreibung = (el) => {
@@ -17,15 +17,25 @@ export function tippzieleImRahmen(minimum) {
     return `${el.tagName.toLowerCase()} „${text}“`
   }
   /* Wirksame Trefferfläche statt Elementbox: Ein Knopf mit unsichtbarer Erweiterung (`::after`, `ak-tz`) wird dort getroffen, wo der Daumen landet.
-     Außerhalb des Fensters trifft `elementFromPoint` nichts: Dann erst ins Bild rollen. */
+     Außerhalb des Fensters trifft `elementFromPoint` nichts. */
+  /* Ausdehnung auf einer Achse samt `::after`: Dessen Ränder liegen oft nicht auf den halben Pixeln der Box (Kopfzeile: Box 39 px bei y 14,5, Fläche 12–56). */
+  const ausdehnung = (traeger, r, achse) => {
+    const quer = achse === 'w'
+    const [von, bis] = quer ? [r.left, r.right] : [r.top, r.bottom]
+    const a = getComputedStyle(traeger, '::after')
+    if (a.content !== '""' || a.position !== 'absolute') return [von, bis]
+    const rand = getComputedStyle(traeger)
+    const schub = a.transform === 'none' ? null : new globalThis.DOMMatrix(a.transform)
+    const anfang = von + parseFloat(quer ? rand.borderLeftWidth : rand.borderTopWidth) + parseFloat(quer ? a.left : a.top) + ((quer ? schub?.m41 : schub?.m42) ?? 0)
+    return [Math.min(von, anfang), Math.max(bis, anfang + parseFloat(quer ? a.width : a.height))]
+  }
   const wirksam = (ziel, traeger, achse) => {
     let r = traeger.getBoundingClientRect()
     const laenge = achse === 'w' ? r.width : r.height
     if (laenge >= minimum) return laenge
-    if (!document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)) {
-      traeger.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' })
-      r = traeger.getBoundingClientRect()
-    }
+    /* Immer in die Mitte rollen: Unter einer festen Leiste oder einem klebenden Kopf träfe der Hit-Test diese und meldete die bloße Box. */
+    traeger.scrollIntoView?.({ block: 'center', inline: 'nearest', behavior: 'instant' })
+    r = traeger.getBoundingClientRect()
     /* `p` ist eine ganze Pixelzeile bzw. -spalte: Chromium trifft für y alles, was [y, y+1) schneidet; an halben Koordinaten zählte es 1 px zu viel. */
     const trifft = (p) => {
       const t = document.elementFromPoint(achse === 'w' ? p : r.left + r.width / 2, achse === 'w' ? r.top + r.height / 2 : p)
@@ -40,15 +50,27 @@ export function tippzieleImRahmen(minimum) {
       return n
     }
     /* Auf gebrochener Position berührt das Ziel eine Pixelzeile mehr, als es lang ist; dieser Rest zählt nicht (43 px gingen sonst als 44 durch). */
-    const [von, bis] = achse === 'w' ? [r.left, r.right] : [r.top, r.bottom]
-    const rest = Math.ceil(bis) - Math.floor(von) - laenge
+    const [von, bis] = ausdehnung(traeger, r, achse)
+    const rest = Math.ceil(bis) - Math.floor(von) - (bis - von)
     const genug = minimum + rest
     const vor = weit(-1, genug)
     const strecke = vor + weit(1, genug - vor) - rest
     return strecke >= minimum ? minimum : Math.max(laenge, strecke)
   }
+  /* Hinter einem offenen Dialog ist nichts bedienbar; dort träfe der Hit-Test nur die Abdunkelung und meldete die bloße Box. */
+  const DIALOG = '[aria-modal="true"], [role="dialog"][data-panel]'
+  const dialog = [...(document.querySelector?.(DIALOG) ? document.querySelectorAll(DIALOG) : [])].filter((d) => d.getBoundingClientRect().width > 0 && getComputedStyle(d).visibility !== 'hidden').at(-1)
+  /* Begründete Kleinmaße (`ausgenommen` in `seiten-bedienung/layout.mjs`); die Sollwerte stehen in `treffer-44.test.mjs`. */
+  const art = (el) => {
+    if (el.matches?.('[data-monatscover]')) return 'monatscover'
+    if (el.matches?.('.ak-tz-chip')) return 'chip'
+    /* Kartenknöpfe mit engen Nachbarn (`tippziele.css`): Spalte auf der Datenbank-Karte, Reihe auf der Wochen-Kachel. */
+    if (el.closest?.('.ak-tz-spalte')) return 'spalte'
+    if (el.closest?.('.ak-tz-reihe')) return 'reihe'
+    return el.matches?.('.ak-tz-aktionen > :first-child') && innerWidth < 364 ? 'aktion-eng' : undefined
+  }
   const fehler = []
-  for (const el of document.querySelectorAll(ZIELE)) {
+  for (const el of (dialog ?? document).querySelectorAll(ZIELE)) {
     const stil = getComputedStyle(el)
     /* Ein unsichtbar gemachtes Eingabefeld (sr-only) in einem Etikett: das Etikett ist das Tippziel. */
     const traeger = el.closest('label') ?? el
@@ -59,7 +81,7 @@ export function tippzieleImRahmen(minimum) {
     if (el.closest('[aria-disabled="true"]')) continue
     const w = wirksam(el, traeger, 'w')
     const h = wirksam(el, traeger, 'h')
-    if (w < minimum || h < minimum) fehler.push({ schluessel: beschreibung(el), w: Math.round(w), h: Math.round(h), ...(globalThis.__akMitKlasse && { klasse: `${el.tagName.toLowerCase()}.${el.getAttribute('class') ?? ''}` }) })
+    if (w < minimum || h < minimum) fehler.push({ schluessel: beschreibung(el), w: Math.round(w), h: Math.round(h), ...(art(el) && { art: art(el) }), ...(globalThis.__akMitKlasse && { klasse: `${el.tagName.toLowerCase()}.${el.getAttribute('class') ?? ''}` }) })
   }
   return fehler
 }

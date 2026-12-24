@@ -18,6 +18,19 @@ html[data-tippziele='gross'] .ak-tz::after {
 html[data-tippziele='gross'] footer p a {
   padding-block: 14px;
 }
+/* „Quellen“ ist nur 43 px breit; zwischen zwei Links sind 12 px frei. */
+html[data-tippziele='gross'] footer p a {
+  position: relative;
+}
+html[data-tippziele='gross'] footer p a::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: max(100%, 44px);
+  transform: translateX(-50%);
+}
 html[data-tippziele='gross'] footer p.flex {
   row-gap: 0;
 }
@@ -108,6 +121,94 @@ html[data-tippziele='gross'] .ak-tz-gleich::after {
   html[data-tippziele='gross'] .ak-tz-handynav > [data-nav='saison']::after {
     z-index: 1;
     left: 0;
-    width: calc(max(100%, 44px) + 4px);
+    width: calc(max(100%, 44px) + 5px);
+  }
+}
+
+/*
+ * Nur Touch (`pointer: coarse`), mit der Maus bleibt alles wie es ist. Monatsraster, Karten und Formularfelder (Tablet, 820 px):
+ * Die Fläche wächst nur in freien Raum; wo Nachbarn enger stehen, bleibt es kleiner (Sollwerte in `tools/treffer-44.test.mjs`).
+ * `translate: none` hebt die Zentrierung der Tailwind-Klassen (`TREFFER_24`, `TIPPFLAECHE`) auf.
+ */
+@media (pointer: coarse) {
+  html[data-tippziele='gross'] :is(.ak-tz-tag, .ak-tz-tvzeile, .ak-tz-feld, .ak-tz-schalter, .ak-tz-spalte button, .ak-tz-reihe button) {
+    position: relative;
+  }
+  /* `:where`: Die Grundregel darf die Maße der Regeln darunter nicht überstimmen. */
+  html[data-tippziele='gross'] :where(.ak-tz-tag, .ak-tz-tvzeile, .ak-tz-feld, .ak-tz-spalte button, .ak-tz-reihe button)::after {
+    content: '';
+    position: absolute;
+    width: auto;
+    height: auto;
+    translate: none;
+    transform: none;
+  }
+  /* Kopfzeile: „News“ ist je nach Schrift schmaler als 44 px, die Lücke zum Nachbarn aber nur 4 px. */
+  html[data-tippziele='gross'] .ak-tz-kopfnav {
+    min-width: 44px;
+    text-align: center;
+  }
+  /* Monatszelle: 10 px Innenrand links und oben, 8 px Abstand zu den Covern. */
+  html[data-tippziele='gross'] .ak-tz-tag::after {
+    top: -10px;
+    bottom: -8px;
+    left: -10px;
+    width: max(44px, calc(100% + 10px));
+  }
+  /* TV-Zeile: 8 px Abstand darüber, 10 px Innenrand darunter; dafür 28 statt 16 px hoch. */
+  html[data-tippziele='gross'] .ak-tz-tvzeile {
+    min-height: 28px;
+  }
+  html[data-tippziele='gross'] .ak-tz-tvzeile::after {
+    top: -8px;
+    bottom: -10px;
+    left: 0;
+    width: max(100%, 44px);
+  }
+  /* Sortierwahl (29 px). */
+  html[data-tippziele='gross'] .ak-tz-feld::after {
+    inset: -8px 0;
+  }
+  /* Datenbank-Karte: Der Kartenrand schneidet oben und rechts 6 px ab. Unter `sm` steht nur der Stern dort. */
+  html[data-tippziele='gross'] .ak-tz-spalte button::after {
+    top: -6px;
+    bottom: -10px;
+    left: -10px;
+    right: -6px;
+  }
+  /* Wochen-Kachel: Teilen, Ausblenden, Stern nebeneinander; der Kachelrand liegt 10 px unter den Knöpfen. */
+  html[data-tippziele='gross'] .ak-tz-reihe button::after {
+    top: -15px;
+    bottom: -10px;
+    left: -4px;
+    right: -8px;
+  }
+  html[data-tippziele='gross'] .ak-tz-reihe > :first-child > :first-child button::after {
+    left: -23px;
+    right: -1px;
+  }
+  html[data-tippziele='gross'] .ak-tz-reihe > :first-child > :last-child:not(:first-child) button::after {
+    left: -1px;
+    right: -4px;
+  }
+  @media (min-width: 640px) {
+    /* Ab `sm` liegen Ausblenden und Teilen darunter (8 px nach dem Stern, sie selbst ohne Lücke). */
+    html[data-tippziele='gross'] .ak-tz-spalte > :first-child button::after {
+      bottom: -3px;
+    }
+    html[data-tippziele='gross'] .ak-tz-spalte > :last-child:not(:first-child) > :first-child button::after {
+      top: -5px;
+      bottom: 0;
+    }
+    html[data-tippziele='gross'] .ak-tz-spalte > :last-child:not(:first-child) > :last-child:not(:first-child) button::after {
+      top: 0;
+      bottom: -16px;
+    }
+    /* Schalter über dem Raster (20 px); unter `sm` sind sie 44 px hoch. */
+    html[data-tippziele='gross'] .ak-tz-schalter::after {
+      content: '';
+      position: absolute;
+      inset: -12px 0;
+    }
   }
 }

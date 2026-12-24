@@ -152,13 +152,13 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:31 Argumente getauscht document.elementFromPoint",
+  "name": "tools/buehne-messung.mjs:41 Argumente getauscht document.elementFromPoint",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
     "suche": "document.elementFromPoint(achse === 'w' ? p : r.left + r.width / 2, achse === 'w' ? r.top + r.height / 2 : p)",
     "ersetze": "document.elementFromPoint(achse === 'w' ? r.top + r.height / 2 : p, achse === 'w' ? p : r.left + r.width / 2)",
-    "zeile": 31
+    "zeile": 41
    }
   ],
   "tests": [
@@ -166,13 +166,13 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:31 Parameter am Aufrufort entfernt document.elementFromPoint (1. von 2)",
+  "name": "tools/buehne-messung.mjs:41 Parameter am Aufrufort entfernt document.elementFromPoint (1. von 2)",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
     "suche": "document.elementFromPoint(achse === 'w' ? p : r.left + r.width / 2, achse === 'w' ? r.top + r.height / 2 : p)",
     "ersetze": "document.elementFromPoint(achse === 'w' ? r.top + r.height / 2 : p)",
-    "zeile": 31
+    "zeile": 41
    }
   ],
   "tests": [
@@ -180,13 +180,13 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:31 Parameter am Aufrufort entfernt document.elementFromPoint (2. von 2)",
+  "name": "tools/buehne-messung.mjs:41 Parameter am Aufrufort entfernt document.elementFromPoint (2. von 2)",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
     "suche": "document.elementFromPoint(achse === 'w' ? p : r.left + r.width / 2, achse === 'w' ? r.top + r.height / 2 : p)",
     "ersetze": "document.elementFromPoint(achse === 'w' ? p : r.left + r.width / 2)",
-    "zeile": 31
+    "zeile": 41
    }
   ],
   "tests": [
@@ -194,13 +194,13 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:31 Argument → Nachbar document.elementFromPoint (1. durch 2.)",
+  "name": "tools/buehne-messung.mjs:41 Argument → Nachbar document.elementFromPoint (1. durch 2.)",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
     "suche": "document.elementFromPoint(achse === 'w' ? p : r.left + r.width / 2, achse === 'w' ? r.top + r.height / 2 : p)",
     "ersetze": "document.elementFromPoint(achse === 'w' ? r.top + r.height / 2 : p, achse === 'w' ? r.top + r.height / 2 : p)",
-    "zeile": 31
+    "zeile": 41
    }
   ],
   "tests": [
@@ -208,13 +208,13 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:31 Argument → Nachbar document.elementFromPoint (2. durch 1.)",
+  "name": "tools/buehne-messung.mjs:41 Argument → Nachbar document.elementFromPoint (2. durch 1.)",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
     "suche": "document.elementFromPoint(achse === 'w' ? p : r.left + r.width / 2, achse === 'w' ? r.top + r.height / 2 : p)",
     "ersetze": "document.elementFromPoint(achse === 'w' ? p : r.left + r.width / 2, achse === 'w' ? p : r.left + r.width / 2)",
-    "zeile": 31
+    "zeile": 41
    }
   ],
   "tests": [
@@ -222,13 +222,13 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:31 ?: Zweige vertauscht",
+  "name": "tools/buehne-messung.mjs:41 ?: Zweige vertauscht",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
     "suche": "achse === 'w' ? p : r.left + r.width / 2",
     "ersetze": "achse === 'w' ? r.left + r.width / 2 : p",
-    "zeile": 31
+    "zeile": 41
    }
   ],
   "tests": [
@@ -236,13 +236,13 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:31 === → !==",
+  "name": "tools/buehne-messung.mjs:41 === → !==",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
     "suche": "achse === 'w'",
     "ersetze": "achse !== 'w'",
-    "zeile": 31,
+    "zeile": 41,
     "nr": 1
    }
   ],
@@ -251,13 +251,13 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:31 Zahl 2 → 0",
+  "name": "tools/buehne-messung.mjs:41 Zahl 2 → 0",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
     "suche": "2",
     "ersetze": "0",
-    "zeile": 31,
+    "zeile": 41,
     "nr": 1
    }
   ],
@@ -266,13 +266,13 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:31 ?: Zweige vertauscht",
+  "name": "tools/buehne-messung.mjs:41 ?: Zweige vertauscht",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
     "suche": "achse === 'w' ? r.top + r.height / 2 : p",
     "ersetze": "achse === 'w' ? p : r.top + r.height / 2",
-    "zeile": 31
+    "zeile": 41
    }
   ],
   "tests": [
@@ -280,13 +280,13 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:31 === → !==",
+  "name": "tools/buehne-messung.mjs:41 === → !==",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
     "suche": "achse === 'w'",
     "ersetze": "achse !== 'w'",
-    "zeile": 31,
+    "zeile": 41,
     "nr": 2
    }
   ],
@@ -295,13 +295,13 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:31 Zahl 2 → 0",
+  "name": "tools/buehne-messung.mjs:41 Zahl 2 → 0",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
     "suche": "2",
     "ersetze": "0",
-    "zeile": 31,
+    "zeile": 41,
     "nr": 2
    }
   ],
@@ -310,13 +310,13 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:34 Parameter am Aufrufort entfernt Math.floor (1. von 1)",
+  "name": "tools/buehne-messung.mjs:44 Parameter am Aufrufort entfernt Math.floor (1. von 1)",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
     "suche": "Math.floor(achse === 'w' ? r.left + r.width / 2 : r.top + r.height / 2)",
     "ersetze": "Math.floor()",
-    "zeile": 34
+    "zeile": 44
    }
   ],
   "tests": [
@@ -324,13 +324,13 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:34 ?: Zweige vertauscht",
+  "name": "tools/buehne-messung.mjs:44 ?: Zweige vertauscht",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
     "suche": "achse === 'w' ? r.left + r.width / 2 : r.top + r.height / 2",
     "ersetze": "achse === 'w' ? r.top + r.height / 2 : r.left + r.width / 2",
-    "zeile": 34
+    "zeile": 44
    }
   ],
   "tests": [
@@ -338,13 +338,13 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:34 === → !==",
+  "name": "tools/buehne-messung.mjs:44 === → !==",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
     "suche": "achse === 'w'",
     "ersetze": "achse !== 'w'",
-    "zeile": 34
+    "zeile": 44
    }
   ],
   "tests": [
@@ -352,13 +352,13 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:34 Zahl 2 → 0",
+  "name": "tools/buehne-messung.mjs:44 Zahl 2 → 0",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
     "suche": "2",
     "ersetze": "0",
-    "zeile": 34,
+    "zeile": 44,
     "nr": 1
    }
   ],
@@ -367,13 +367,13 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:34 Zahl 2 → 0",
+  "name": "tools/buehne-messung.mjs:44 Zahl 2 → 0",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
     "suche": "2",
     "ersetze": "0",
-    "zeile": 34,
+    "zeile": 44,
     "nr": 2
    }
   ],
@@ -382,13 +382,13 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:38 Zahl 0 → 1",
+  "name": "tools/buehne-messung.mjs:48 Zahl 0 → 1",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
     "suche": "0",
     "ersetze": "1",
-    "zeile": 38
+    "zeile": 48
    }
   ],
   "tests": [
@@ -396,13 +396,13 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:39 Zahl 4 → 0",
+  "name": "tools/buehne-messung.mjs:49 Zahl 4 → 0",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
     "suche": "4",
     "ersetze": "0",
-    "zeile": 39
+    "zeile": 49
    }
   ],
   "tests": [
@@ -410,13 +410,13 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:39 Zahl 1 → 0",
+  "name": "tools/buehne-messung.mjs:49 Zahl 1 → 0",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
     "suche": "1",
     "ersetze": "0",
-    "zeile": 39,
+    "zeile": 49,
     "nr": 1
    }
   ],
@@ -425,13 +425,13 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:39 && → ||",
+  "name": "tools/buehne-messung.mjs:49 && → ||",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
     "suche": "n < hoechstens && trifft(richtung < 0 ? mitte - n - schritt : mitte + n + schritt - 1)",
     "ersetze": "n < hoechstens || trifft(richtung < 0 ? mitte - n - schritt : mitte + n + schritt - 1)",
-    "zeile": 39
+    "zeile": 49
    }
   ],
   "tests": [
@@ -439,13 +439,13 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:39 < → <=",
+  "name": "tools/buehne-messung.mjs:49 < → <=",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
     "suche": "n < hoechstens",
     "ersetze": "n <= hoechstens",
-    "zeile": 39
+    "zeile": 49
    }
   ],
   "tests": [
@@ -454,13 +454,13 @@
   "gleichwertig": "richtung ist nur -1 oder 1 (Tausch der Richtungen ändert nichts), ein Schritt mehr ändert das Urteil nicht"
  },
  {
-  "name": "tools/buehne-messung.mjs:39 < → >=",
+  "name": "tools/buehne-messung.mjs:49 < → >=",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
     "suche": "n < hoechstens",
     "ersetze": "n >= rest",
-    "zeile": 39
+    "zeile": 49
    }
   ],
   "tests": [
@@ -468,13 +468,13 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:39 Parameter am Aufrufort entfernt trifft (1. von 1)",
+  "name": "tools/buehne-messung.mjs:49 Parameter am Aufrufort entfernt trifft (1. von 1)",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
     "suche": "trifft(richtung < 0 ? mitte - n - schritt : mitte + n + schritt - 1)",
     "ersetze": "trifft()",
-    "zeile": 39
+    "zeile": 49
    }
   ],
   "tests": [
@@ -482,13 +482,13 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:39 ?: Zweige vertauscht",
+  "name": "tools/buehne-messung.mjs:49 ?: Zweige vertauscht",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
     "suche": "richtung < 0 ? mitte - n - schritt : mitte + n + schritt - 1",
     "ersetze": "richtung < 0 ? mitte + n + schritt - 1 : mitte - n - schritt",
-    "zeile": 39
+    "zeile": 49
    }
   ],
   "tests": [
@@ -497,13 +497,13 @@
   "gleichwertig": "richtung ist nur -1 oder 1 (Tausch der Richtungen ändert nichts), ein Schritt mehr ändert das Urteil nicht"
  },
  {
-  "name": "tools/buehne-messung.mjs:39 < → <=",
+  "name": "tools/buehne-messung.mjs:49 < → <=",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
     "suche": "richtung < 0",
     "ersetze": "richtung <= 0",
-    "zeile": 39
+    "zeile": 49
    }
   ],
   "tests": [
@@ -512,13 +512,13 @@
   "gleichwertig": "richtung ist nur -1 oder 1 (Tausch der Richtungen ändert nichts), ein Schritt mehr ändert das Urteil nicht"
  },
  {
-  "name": "tools/buehne-messung.mjs:39 < → >=",
+  "name": "tools/buehne-messung.mjs:49 < → >=",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
     "suche": "richtung < 0",
     "ersetze": "richtung >= 0",
-    "zeile": 39
+    "zeile": 49
    }
   ],
   "tests": [
@@ -527,13 +527,13 @@
   "gleichwertig": "richtung ist nur -1 oder 1 (Tausch der Richtungen ändert nichts), ein Schritt mehr ändert das Urteil nicht"
  },
  {
-  "name": "tools/buehne-messung.mjs:39 Zahl 0 → 1",
+  "name": "tools/buehne-messung.mjs:49 Zahl 0 → 1",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
     "suche": "0",
     "ersetze": "1",
-    "zeile": 39
+    "zeile": 49
    }
   ],
   "tests": [
@@ -542,13 +542,13 @@
   "gleichwertig": "richtung ist nur -1 oder 1 (Tausch der Richtungen ändert nichts), ein Schritt mehr ändert das Urteil nicht"
  },
  {
-  "name": "tools/buehne-messung.mjs:39 Zahl 1 → 0",
+  "name": "tools/buehne-messung.mjs:49 Zahl 1 → 0",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
     "suche": "1",
     "ersetze": "0",
-    "zeile": 39,
+    "zeile": 49,
     "nr": 2
    }
   ],
@@ -557,13 +557,13 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:40 Anweisung → if (false)",
+  "name": "tools/buehne-messung.mjs:50 Anweisung → if (false)",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
     "suche": "return n",
     "ersetze": "{ if (false) return n }",
-    "zeile": 40
+    "zeile": 50
    }
   ],
   "tests": [
@@ -571,13 +571,13 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:46 Argumente getauscht weit",
+  "name": "tools/buehne-messung.mjs:56 Argumente getauscht weit",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
     "suche": "weit(-1, genug)",
     "ersetze": "weit(genug, -1)",
-    "zeile": 46
+    "zeile": 56
    }
   ],
   "tests": [
@@ -585,13 +585,13 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:46 Parameter am Aufrufort entfernt weit (1. von 2)",
+  "name": "tools/buehne-messung.mjs:56 Parameter am Aufrufort entfernt weit (1. von 2)",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
     "suche": "weit(-1, genug)",
     "ersetze": "weit(genug)",
-    "zeile": 46
+    "zeile": 56
    }
   ],
   "tests": [
@@ -599,13 +599,13 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:46 Parameter am Aufrufort entfernt weit (2. von 2)",
+  "name": "tools/buehne-messung.mjs:56 Parameter am Aufrufort entfernt weit (2. von 2)",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
     "suche": "weit(-1, genug)",
     "ersetze": "weit(-1)",
-    "zeile": 46
+    "zeile": 56
    }
   ],
   "tests": [
@@ -613,13 +613,13 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:46 Argument → Nachbar weit (1. durch 2.)",
+  "name": "tools/buehne-messung.mjs:56 Argument → Nachbar weit (1. durch 2.)",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
     "suche": "weit(-1, genug)",
     "ersetze": "weit(genug, genug)",
-    "zeile": 46
+    "zeile": 56
    }
   ],
   "tests": [
@@ -627,13 +627,13 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:46 Argument → Nachbar weit (2. durch 1.)",
+  "name": "tools/buehne-messung.mjs:56 Argument → Nachbar weit (2. durch 1.)",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
     "suche": "weit(-1, genug)",
     "ersetze": "weit(-1, -1)",
-    "zeile": 46
+    "zeile": 56
    }
   ],
   "tests": [
@@ -641,13 +641,13 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:46 Zahl 1 → 0",
+  "name": "tools/buehne-messung.mjs:56 Zahl 1 → 0",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
     "suche": "1",
     "ersetze": "0",
-    "zeile": 46
+    "zeile": 56
    }
   ],
   "tests": [
@@ -655,13 +655,13 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:47 Argumente getauscht weit",
+  "name": "tools/buehne-messung.mjs:57 Argumente getauscht weit",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
     "suche": "weit(1, genug - vor)",
     "ersetze": "weit(genug - vor, 1)",
-    "zeile": 47
+    "zeile": 57
    }
   ],
   "tests": [
@@ -669,13 +669,13 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:47 Parameter am Aufrufort entfernt weit (1. von 2)",
+  "name": "tools/buehne-messung.mjs:57 Parameter am Aufrufort entfernt weit (1. von 2)",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
     "suche": "weit(1, genug - vor)",
     "ersetze": "weit(genug - vor)",
-    "zeile": 47
+    "zeile": 57
    }
   ],
   "tests": [
@@ -683,13 +683,13 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:47 Parameter am Aufrufort entfernt weit (2. von 2)",
+  "name": "tools/buehne-messung.mjs:57 Parameter am Aufrufort entfernt weit (2. von 2)",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
     "suche": "weit(1, genug - vor)",
     "ersetze": "weit(1)",
-    "zeile": 47
+    "zeile": 57
    }
   ],
   "tests": [
@@ -697,13 +697,13 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:47 Zahl 1 → 0",
+  "name": "tools/buehne-messung.mjs:57 Zahl 1 → 0",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
     "suche": "1",
     "ersetze": "0",
-    "zeile": 47
+    "zeile": 57
    }
   ],
   "tests": [
@@ -712,13 +712,13 @@
   "gleichwertig": "weit() liest von der Richtung nur das Vorzeichen; 0 und 1 laufen gleich"
  },
  {
-  "name": "tools/buehne-messung.mjs:48 Anweisung → if (false)",
+  "name": "tools/buehne-messung.mjs:58 Anweisung → if (false)",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
     "suche": "return strecke >= minimum ? minimum : Math.max(laenge, strecke)",
     "ersetze": "{ if (false) return strecke >= minimum ? minimum : Math.max(laenge, strecke) }",
-    "zeile": 48
+    "zeile": 58
    }
   ],
   "tests": [
@@ -726,13 +726,13 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:48 ?: Zweige vertauscht",
+  "name": "tools/buehne-messung.mjs:58 ?: Zweige vertauscht",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
     "suche": "strecke >= minimum ? minimum : Math.max(laenge, strecke)",
     "ersetze": "strecke >= minimum ? Math.max(laenge, strecke) : minimum",
-    "zeile": 48
+    "zeile": 58
    }
   ],
   "tests": [
@@ -740,13 +740,13 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:48 >= → >",
+  "name": "tools/buehne-messung.mjs:58 >= → >",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
     "suche": "strecke >= minimum",
     "ersetze": "strecke > minimum",
-    "zeile": 48
+    "zeile": 58
    }
   ],
   "tests": [
@@ -755,13 +755,13 @@
   "gleichwertig": "bei Gleichheit liefern beide Zweige die Grenze; Math.max ist symmetrisch"
  },
  {
-  "name": "tools/buehne-messung.mjs:48 >= → <",
+  "name": "tools/buehne-messung.mjs:58 >= → <",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
     "suche": "strecke >= minimum",
     "ersetze": "strecke < minimum",
-    "zeile": 48
+    "zeile": 58
    }
   ],
   "tests": [
@@ -769,13 +769,13 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:48 Argumente getauscht Math.max",
+  "name": "tools/buehne-messung.mjs:58 Argumente getauscht Math.max",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
     "suche": "Math.max(laenge, strecke)",
     "ersetze": "Math.max(strecke, laenge)",
-    "zeile": 48
+    "zeile": 58
    }
   ],
   "tests": [
@@ -784,13 +784,13 @@
   "gleichwertig": "bei Gleichheit liefern beide Zweige die Grenze; Math.max ist symmetrisch"
  },
  {
-  "name": "tools/buehne-messung.mjs:48 Parameter am Aufrufort entfernt Math.max (1. von 2)",
+  "name": "tools/buehne-messung.mjs:58 Parameter am Aufrufort entfernt Math.max (1. von 2)",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
     "suche": "Math.max(laenge, strecke)",
     "ersetze": "Math.max(strecke)",
-    "zeile": 48
+    "zeile": 58
    }
   ],
   "tests": [
@@ -798,13 +798,13 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:48 Parameter am Aufrufort entfernt Math.max (2. von 2)",
+  "name": "tools/buehne-messung.mjs:58 Parameter am Aufrufort entfernt Math.max (2. von 2)",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
     "suche": "Math.max(laenge, strecke)",
     "ersetze": "Math.max(laenge)",
-    "zeile": 48
+    "zeile": 58
    }
   ],
   "tests": [
@@ -812,13 +812,13 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:48 Argument → Nachbar Math.max (1. durch 2.)",
+  "name": "tools/buehne-messung.mjs:58 Argument → Nachbar Math.max (1. durch 2.)",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
     "suche": "Math.max(laenge, strecke)",
     "ersetze": "Math.max(strecke, strecke)",
-    "zeile": 48
+    "zeile": 58
    }
   ],
   "tests": [
@@ -826,13 +826,13 @@
   ]
  },
  {
-  "name": "tools/buehne-messung.mjs:48 Argument → Nachbar Math.max (2. durch 1.)",
+  "name": "tools/buehne-messung.mjs:58 Argument → Nachbar Math.max (2. durch 1.)",
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
     "suche": "Math.max(laenge, strecke)",
     "ersetze": "Math.max(laenge, laenge)",
-    "zeile": 48
+    "zeile": 58
    }
   ],
   "tests": [
@@ -1544,8 +1544,8 @@
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
-    "suche": "- Math.floor(von) - laenge",
-    "ersetze": "- von - laenge"
+    "suche": "- Math.floor(von) - (bis - von)",
+    "ersetze": "- von - (bis - von)"
    }
   ],
   "tests": [
@@ -1570,8 +1570,8 @@
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
-    "suche": "achse === 'w' ? [r.left, r.right] : [r.top, r.bottom]",
-    "ersetze": "achse === 'w' ? [r.top, r.bottom] : [r.left, r.right]"
+    "suche": "quer ? [r.left, r.right] : [r.top, r.bottom]",
+    "ersetze": "quer ? [r.top, r.bottom] : [r.left, r.right]"
    }
   ],
   "tests": [

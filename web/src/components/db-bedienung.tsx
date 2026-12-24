@@ -56,7 +56,7 @@ export function DbGruppenKopf({ art, zahl }: { art: RelevanzArt; zahl: number })
 export function DbSortWahl({ sort, onChange, suche, kompakt }: { sort: DbSort; onChange: (next: DbSort) => void; suche: boolean; kompakt?: boolean }) {
   const { t } = useLang()
   return (
-    <label className="ml-auto flex cursor-pointer items-center gap-2">
+    <label className="ak-tz-feld ml-auto flex cursor-pointer items-center gap-2">
       <span className="hidden sm:inline">{t('db.sort')}</span>
       <select
         value={sort}
@@ -102,7 +102,7 @@ export function MehrKnopf({ schritt, rest, onClick }: { schritt: number; rest: n
     <button
       type="button"
       onClick={onClick}
-      className="mx-auto cursor-pointer rounded-lg border border-ak-rand px-4 py-2 text-sm font-medium text-ak-leise transition hover:bg-ak-flaeche-2"
+      className="ak-tz mx-auto cursor-pointer rounded-lg border border-ak-rand px-4 py-2 text-sm font-medium text-ak-leise transition hover:bg-ak-flaeche-2"
     >
       {t('db.more', { count: Math.min(schritt, rest) })}
       <span className="ml-2 text-xs text-ak-leise">{t('db.remaining', { count: rest })}</span>

@@ -6,6 +6,14 @@
   url: https://www.disneyplus.com/de-de/browse/entity-cfb90125-8678-4327-a1b8-e608f293eccd
   grund: 'Disney+-Seite gehört dem Cartoon Heidi (2015), nicht dem Anime von 1974 (#2263)'
   entferntAm: '2026-10-28'
+- anilistId: 21364
+  url: https://www.amazon.de/gp/video/detail/B0DNDCFJ4N
+  grund: 'Seite der Schwesterstaffel; der Beleg wurde auf B0DNDD5YX2 gemessen (Seitenadresse laut Notiz, auch bei aniSearch), Issue 8049 G'
+  entferntAm: '2026-12-24'
+- anilistId: 4765
+  url: https://www.amazon.de/gp/video/detail/B0C8WS43WW
+  grund: 'Seite der Schwesterstaffel; der Beleg wurde auf B0G1KJL6FL gemessen (Seitenadresse laut Notiz, auch bei aniSearch), Issue 8049 G'
+  entferntAm: '2026-12-24'
 - anilistId: 97986
   url: https://www.amazon.de/gp/video/detail/B0CWLSM344
   grund: 'Amazon-Seite gehört Made in Abyss: Die Goldene Stadt der sengenden Sonne (114745), nicht der ersten Staffel (#2257)'

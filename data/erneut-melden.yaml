@@ -558,3 +558,5 @@
 - { anilistId: 209872, platform: netflix, seit: '2026-12-24', grund: "Lücke am 24.12.: weitere Folgen ohne gemessenen deutschen Ton" }
 - { anilistId: 195600, platform: netflix, seit: '2026-12-24', grund: "Lücke am 24.12.: weitere Folgen ohne gemessenen deutschen Ton" }
 - { anilistId: 178083, platform: disneyplus, seit: '2026-12-24', grund: "Lücke am 24.12.: weitere Folgen ohne gemessenen deutschen Ton" }
+- { anilistId: 2225, platform: primevideo, seit: '2026-12-24', grund: "Issue 8049 G: Beleg liegt auf der Seite einer anderen Staffel bzw. eines Films, eigene Seite nicht eindeutig" }
+- { anilistId: 21518, platform: primevideo, seit: '2026-12-24', grund: "Issue 8049 G: Beleg liegt auf der Seite einer anderen Staffel bzw. eines Films, eigene Seite nicht eindeutig" }

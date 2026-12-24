@@ -1,0 +1,5 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["npx tsx pipeline/check-prime-seite-je-staffel.ts"] },
+  { "name": "belegFuer: ein einziger Weg wird nicht berichtigt", "datei": "pipeline/bau/09-1-1-beleg-index.ts", "suche": "return belegOhneGenaueAdresse(liste, anzahlWege, kanalWissen(alleChecks), titleId, url)", "ersetze": "return undefined", "tests": ["npx tsx pipeline/check-prime-seite-je-staffel.ts"] },
+  { "name": "belegOhneGenaueAdresse: kein Ersatzbeleg", "datei": "pipeline/lib/kanal-titel.ts", "suche": ": liste[0]", "ersetze": ": undefined", "tests": ["npx tsx pipeline/check-prime-seite-je-staffel.ts"] }
+]

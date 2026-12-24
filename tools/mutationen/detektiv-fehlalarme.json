@@ -158,7 +158,7 @@
     "datei": "tools/buehne-messung.mjs",
     "suche": "document.elementFromPoint(achse === 'w' ? p : r.left + r.width / 2, achse === 'w' ? r.top + r.height / 2 : p)",
     "ersetze": "document.elementFromPoint(achse === 'w' ? r.top + r.height / 2 : p, achse === 'w' ? p : r.left + r.width / 2)",
-    "zeile": 31
+    "zeile": 41
    }
   ],
   "tests": [
@@ -172,7 +172,7 @@
     "datei": "tools/buehne-messung.mjs",
     "suche": "document.elementFromPoint(achse === 'w' ? p : r.left + r.width / 2, achse === 'w' ? r.top + r.height / 2 : p)",
     "ersetze": "document.elementFromPoint(achse === 'w' ? r.top + r.height / 2 : p)",
-    "zeile": 31
+    "zeile": 41
    }
   ],
   "tests": [
@@ -186,7 +186,7 @@
     "datei": "tools/buehne-messung.mjs",
     "suche": "document.elementFromPoint(achse === 'w' ? p : r.left + r.width / 2, achse === 'w' ? r.top + r.height / 2 : p)",
     "ersetze": "document.elementFromPoint(achse === 'w' ? p : r.left + r.width / 2)",
-    "zeile": 31
+    "zeile": 41
    }
   ],
   "tests": [
@@ -200,7 +200,7 @@
     "datei": "tools/buehne-messung.mjs",
     "suche": "document.elementFromPoint(achse === 'w' ? p : r.left + r.width / 2, achse === 'w' ? r.top + r.height / 2 : p)",
     "ersetze": "document.elementFromPoint(achse === 'w' ? r.top + r.height / 2 : p, achse === 'w' ? r.top + r.height / 2 : p)",
-    "zeile": 31
+    "zeile": 41
    }
   ],
   "tests": [
@@ -214,7 +214,7 @@
     "datei": "tools/buehne-messung.mjs",
     "suche": "document.elementFromPoint(achse === 'w' ? p : r.left + r.width / 2, achse === 'w' ? r.top + r.height / 2 : p)",
     "ersetze": "document.elementFromPoint(achse === 'w' ? p : r.left + r.width / 2, achse === 'w' ? p : r.left + r.width / 2)",
-    "zeile": 31
+    "zeile": 41
    }
   ],
   "tests": [
@@ -228,7 +228,7 @@
     "datei": "tools/buehne-messung.mjs",
     "suche": "achse === 'w' ? p : r.left + r.width / 2",
     "ersetze": "achse === 'w' ? r.left + r.width / 2 : p",
-    "zeile": 31
+    "zeile": 41
    }
   ],
   "tests": [
@@ -242,7 +242,7 @@
     "datei": "tools/buehne-messung.mjs",
     "suche": "achse === 'w'",
     "ersetze": "achse !== 'w'",
-    "zeile": 31,
+    "zeile": 41,
     "nr": 1
    }
   ],
@@ -257,7 +257,7 @@
     "datei": "tools/buehne-messung.mjs",
     "suche": "2",
     "ersetze": "0",
-    "zeile": 31,
+    "zeile": 41,
     "nr": 1
    }
   ],
@@ -272,7 +272,7 @@
     "datei": "tools/buehne-messung.mjs",
     "suche": "achse === 'w' ? r.top + r.height / 2 : p",
     "ersetze": "achse === 'w' ? p : r.top + r.height / 2",
-    "zeile": 31
+    "zeile": 41
    }
   ],
   "tests": [
@@ -286,7 +286,7 @@
     "datei": "tools/buehne-messung.mjs",
     "suche": "achse === 'w'",
     "ersetze": "achse !== 'w'",
-    "zeile": 31,
+    "zeile": 41,
     "nr": 2
    }
   ],
@@ -301,7 +301,7 @@
     "datei": "tools/buehne-messung.mjs",
     "suche": "2",
     "ersetze": "0",
-    "zeile": 31,
+    "zeile": 41,
     "nr": 2
    }
   ],
@@ -316,7 +316,7 @@
     "datei": "tools/buehne-messung.mjs",
     "suche": "Math.floor(achse === 'w' ? r.left + r.width / 2 : r.top + r.height / 2)",
     "ersetze": "Math.floor()",
-    "zeile": 34
+    "zeile": 44
    }
   ],
   "tests": [
@@ -330,7 +330,7 @@
     "datei": "tools/buehne-messung.mjs",
     "suche": "achse === 'w' ? r.left + r.width / 2 : r.top + r.height / 2",
     "ersetze": "achse === 'w' ? r.top + r.height / 2 : r.left + r.width / 2",
-    "zeile": 34
+    "zeile": 44
    }
   ],
   "tests": [
@@ -344,7 +344,7 @@
     "datei": "tools/buehne-messung.mjs",
     "suche": "achse === 'w'",
     "ersetze": "achse !== 'w'",
-    "zeile": 34
+    "zeile": 44
    }
   ],
   "tests": [
@@ -358,7 +358,7 @@
     "datei": "tools/buehne-messung.mjs",
     "suche": "2",
     "ersetze": "0",
-    "zeile": 34,
+    "zeile": 44,
     "nr": 1
    }
   ],
@@ -373,7 +373,7 @@
     "datei": "tools/buehne-messung.mjs",
     "suche": "2",
     "ersetze": "0",
-    "zeile": 34,
+    "zeile": 44,
     "nr": 2
    }
   ],
@@ -388,7 +388,7 @@
     "datei": "tools/buehne-messung.mjs",
     "suche": "0",
     "ersetze": "1",
-    "zeile": 38
+    "zeile": 48
    }
   ],
   "tests": [
@@ -402,7 +402,7 @@
     "datei": "tools/buehne-messung.mjs",
     "suche": "4",
     "ersetze": "0",
-    "zeile": 39
+    "zeile": 49
    }
   ],
   "tests": [
@@ -416,7 +416,7 @@
     "datei": "tools/buehne-messung.mjs",
     "suche": "1",
     "ersetze": "0",
-    "zeile": 39,
+    "zeile": 49,
     "nr": 1
    }
   ],
@@ -431,7 +431,7 @@
     "datei": "tools/buehne-messung.mjs",
     "suche": "n < hoechstens && trifft(richtung < 0 ? mitte - n - schritt : mitte + n + schritt - 1)",
     "ersetze": "n < hoechstens || trifft(richtung < 0 ? mitte - n - schritt : mitte + n + schritt - 1)",
-    "zeile": 39
+    "zeile": 49
    }
   ],
   "tests": [
@@ -445,7 +445,7 @@
     "datei": "tools/buehne-messung.mjs",
     "suche": "n < hoechstens",
     "ersetze": "n <= hoechstens",
-    "zeile": 39
+    "zeile": 49
    }
   ],
   "tests": [
@@ -460,7 +460,7 @@
     "datei": "tools/buehne-messung.mjs",
     "suche": "n < hoechstens",
     "ersetze": "n >= rest",
-    "zeile": 39
+    "zeile": 49
    }
   ],
   "tests": [
@@ -474,7 +474,7 @@
     "datei": "tools/buehne-messung.mjs",
     "suche": "trifft(richtung < 0 ? mitte - n - schritt : mitte + n + schritt - 1)",
     "ersetze": "trifft()",
-    "zeile": 39
+    "zeile": 49
    }
   ],
   "tests": [
@@ -488,7 +488,7 @@
     "datei": "tools/buehne-messung.mjs",
     "suche": "richtung < 0 ? mitte - n - schritt : mitte + n + schritt - 1",
     "ersetze": "richtung < 0 ? mitte + n + schritt - 1 : mitte - n - schritt",
-    "zeile": 39
+    "zeile": 49
    }
   ],
   "tests": [
@@ -503,7 +503,7 @@
     "datei": "tools/buehne-messung.mjs",
     "suche": "richtung < 0",
     "ersetze": "richtung <= 0",
-    "zeile": 39
+    "zeile": 49
    }
   ],
   "tests": [
@@ -518,7 +518,7 @@
     "datei": "tools/buehne-messung.mjs",
     "suche": "richtung < 0",
     "ersetze": "richtung >= 0",
-    "zeile": 39
+    "zeile": 49
    }
   ],
   "tests": [
@@ -533,7 +533,7 @@
     "datei": "tools/buehne-messung.mjs",
     "suche": "0",
     "ersetze": "1",
-    "zeile": 39
+    "zeile": 49
    }
   ],
   "tests": [
@@ -548,7 +548,7 @@
     "datei": "tools/buehne-messung.mjs",
     "suche": "1",
     "ersetze": "0",
-    "zeile": 39,
+    "zeile": 49,
     "nr": 2
    }
   ],
@@ -563,7 +563,7 @@
     "datei": "tools/buehne-messung.mjs",
     "suche": "return n",
     "ersetze": "{ if (false) return n }",
-    "zeile": 40
+    "zeile": 50
    }
   ],
   "tests": [
@@ -577,7 +577,7 @@
     "datei": "tools/buehne-messung.mjs",
     "suche": "weit(-1, genug)",
     "ersetze": "weit(genug, -1)",
-    "zeile": 46
+    "zeile": 56
    }
   ],
   "tests": [
@@ -591,7 +591,7 @@
     "datei": "tools/buehne-messung.mjs",
     "suche": "weit(-1, genug)",
     "ersetze": "weit(genug)",
-    "zeile": 46
+    "zeile": 56
    }
   ],
   "tests": [
@@ -605,7 +605,7 @@
     "datei": "tools/buehne-messung.mjs",
     "suche": "weit(-1, genug)",
     "ersetze": "weit(-1)",
-    "zeile": 46
+    "zeile": 56
    }
   ],
   "tests": [
@@ -619,7 +619,7 @@
     "datei": "tools/buehne-messung.mjs",
     "suche": "weit(-1, genug)",
     "ersetze": "weit(genug, genug)",
-    "zeile": 46
+    "zeile": 56
    }
   ],
   "tests": [
@@ -633,7 +633,7 @@
     "datei": "tools/buehne-messung.mjs",
     "suche": "weit(-1, genug)",
     "ersetze": "weit(-1, -1)",
-    "zeile": 46
+    "zeile": 56
    }
   ],
   "tests": [
@@ -647,7 +647,7 @@
     "datei": "tools/buehne-messung.mjs",
     "suche": "1",
     "ersetze": "0",
-    "zeile": 46
+    "zeile": 56
    }
   ],
   "tests": [
@@ -661,7 +661,7 @@
     "datei": "tools/buehne-messung.mjs",
     "suche": "weit(1, genug - vor)",
     "ersetze": "weit(genug - vor, 1)",
-    "zeile": 47
+    "zeile": 57
    }
   ],
   "tests": [
@@ -675,7 +675,7 @@
     "datei": "tools/buehne-messung.mjs",
     "suche": "weit(1, genug - vor)",
     "ersetze": "weit(genug - vor)",
-    "zeile": 47
+    "zeile": 57
    }
   ],
   "tests": [
@@ -689,7 +689,7 @@
     "datei": "tools/buehne-messung.mjs",
     "suche": "weit(1, genug - vor)",
     "ersetze": "weit(1)",
-    "zeile": 47
+    "zeile": 57
    }
   ],
   "tests": [
@@ -703,7 +703,7 @@
     "datei": "tools/buehne-messung.mjs",
     "suche": "1",
     "ersetze": "0",
-    "zeile": 47
+    "zeile": 57
    }
   ],
   "tests": [
@@ -718,7 +718,7 @@
     "datei": "tools/buehne-messung.mjs",
     "suche": "return strecke >= minimum ? minimum : Math.max(laenge, strecke)",
     "ersetze": "{ if (false) return strecke >= minimum ? minimum : Math.max(laenge, strecke) }",
-    "zeile": 48
+    "zeile": 58
    }
   ],
   "tests": [
@@ -732,7 +732,7 @@
     "datei": "tools/buehne-messung.mjs",
     "suche": "strecke >= minimum ? minimum : Math.max(laenge, strecke)",
     "ersetze": "strecke >= minimum ? Math.max(laenge, strecke) : minimum",
-    "zeile": 48
+    "zeile": 58
    }
   ],
   "tests": [
@@ -746,7 +746,7 @@
     "datei": "tools/buehne-messung.mjs",
     "suche": "strecke >= minimum",
     "ersetze": "strecke > minimum",
-    "zeile": 48
+    "zeile": 58
    }
   ],
   "tests": [
@@ -761,7 +761,7 @@
     "datei": "tools/buehne-messung.mjs",
     "suche": "strecke >= minimum",
     "ersetze": "strecke < minimum",
-    "zeile": 48
+    "zeile": 58
    }
   ],
   "tests": [
@@ -775,7 +775,7 @@
     "datei": "tools/buehne-messung.mjs",
     "suche": "Math.max(laenge, strecke)",
     "ersetze": "Math.max(strecke, laenge)",
-    "zeile": 48
+    "zeile": 58
    }
   ],
   "tests": [
@@ -790,7 +790,7 @@
     "datei": "tools/buehne-messung.mjs",
     "suche": "Math.max(laenge, strecke)",
     "ersetze": "Math.max(strecke)",
-    "zeile": 48
+    "zeile": 58
    }
   ],
   "tests": [
@@ -804,7 +804,7 @@
     "datei": "tools/buehne-messung.mjs",
     "suche": "Math.max(laenge, strecke)",
     "ersetze": "Math.max(laenge)",
-    "zeile": 48
+    "zeile": 58
    }
   ],
   "tests": [
@@ -818,7 +818,7 @@
     "datei": "tools/buehne-messung.mjs",
     "suche": "Math.max(laenge, strecke)",
     "ersetze": "Math.max(strecke, strecke)",
-    "zeile": 48
+    "zeile": 58
    }
   ],
   "tests": [
@@ -832,7 +832,7 @@
     "datei": "tools/buehne-messung.mjs",
     "suche": "Math.max(laenge, strecke)",
     "ersetze": "Math.max(laenge, laenge)",
-    "zeile": 48
+    "zeile": 58
    }
   ],
   "tests": [
@@ -1544,8 +1544,8 @@
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
-    "suche": "- Math.floor(von) - laenge",
-    "ersetze": "- von - laenge"
+    "suche": "- Math.floor(von) - (bis - von)",
+    "ersetze": "- von - (bis - von)"
    }
   ],
   "tests": [
@@ -1570,8 +1570,8 @@
   "aenderungen": [
    {
     "datei": "tools/buehne-messung.mjs",
-    "suche": "achse === 'w' ? [r.left, r.right] : [r.top, r.bottom]",
-    "ersetze": "achse === 'w' ? [r.top, r.bottom] : [r.left, r.right]"
+    "suche": "quer ? [r.left, r.right] : [r.top, r.bottom]",
+    "ersetze": "quer ? [r.top, r.bottom] : [r.left, r.right]"
    }
   ],
   "tests": [

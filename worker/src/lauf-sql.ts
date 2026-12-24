@@ -57,6 +57,7 @@ export const LAUF_ARTEN = [
   'Wache — Datenbankverbrauch',
   'Seiten-Detektiv',
   'D1-Migrationen einspielen',
+  'Newsletter-Programm ausliefern',
   'Wache — Wecker',
   'Fund nachliefern',
   'ADN — laufende Serien',

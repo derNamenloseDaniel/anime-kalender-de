@@ -9,7 +9,7 @@ on:
     # jeder Commit an der Browser-Erweiterung den Website-Bau anstieß (Daniel:
     # „wieso seh ich eigentlich so viele deploy im status app?"). Die
     # Erweiterung wird nicht ausgeliefert, sie wird von Hand in Chrome geladen;
-    # der Worker hat seinen eigenen Weg über `wrangler deploy`.
+    # der Worker hat seinen eigenen Weg (`newsletter-ausliefern.yml`).
     #
     # **Wirkt nur, wenn ein Commit ausschließlich solche Pfade anfasst.** Wer
     # Erweiterung und Web-Quelltext zusammen ändert, bekommt weiterhin einen

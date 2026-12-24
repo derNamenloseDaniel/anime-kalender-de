@@ -1,5 +1,5 @@
 [
   { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["npx tsx pipeline/check-bakugan-seite.ts"] },
-  { "name": "5337 wieder auf der Sammeladresse (alte Zeile)", "datei": "data/dub-confirmed.yaml", "suche": "url: https://www.amazon.de/gp/video/detail/B09BYF9TS2", "ersetze": "url: https://www.amazon.de/gp/video/detail/B09B5JH5FM", "tests": ["npx tsx pipeline/check-bakugan-seite.ts"] },
-  { "name": "7334 wieder auf der Sammeladresse (alte Zeile)", "datei": "data/dub-confirmed.yaml", "suche": "url: https://www.amazon.de/gp/video/detail/B09C148HDL", "ersetze": "url: https://www.amazon.de/gp/video/detail/B09B5JH5FM", "tests": ["npx tsx pipeline/check-bakugan-seite.ts"] }
+  { "name": "belegFuer: die gleiche Adresse gewinnt nicht", "datei": "pipeline/bau/09-1-1-beleg-index.ts", "suche": "if (genau) return genau", "ersetze": "if (false) return genau", "tests": ["npx tsx pipeline/check-bakugan-seite.ts"] },
+  { "name": "belegFuer: ein einziger Weg wird nicht korrigiert", "datei": "pipeline/bau/09-1-1-beleg-index.ts", "suche": "return belegOhneGenaueAdresse(liste, anzahlWege, kanalWissen(alleChecks), titleId, url)", "ersetze": "return undefined", "tests": ["npx tsx pipeline/check-bakugan-seite.ts"] }
 ]

@@ -6,7 +6,15 @@
  * `quelle` (muss in `sources` stehen), `vorher` disc|kino samt `vorherDatum` vor dem Start. Nie aus
  * Abwesenheit oder „im Angebot seit“ ableiten. Prüfung und Bau: `pipeline/lib/premiere.ts`.
  */
+import { formatDate } from './time.ts'
 import type { PlatformId, Release } from './types.ts'
+
+declare module './types.ts' {
+  interface ReleaseEvent {
+    /** Tag der früheren Disc- oder Kino-Ausgabe zu `premiereVorher`. */
+    premiereVorherDatum?: string
+  }
+}
 
 /** Der Weg, auf dem eine deutsche Fassung schon vor der Premiere erschienen war. */
 export type PremiereVorher = 'disc' | 'kino'
@@ -27,10 +35,10 @@ export function premiereLabel(vorher?: PremiereVorher): string {
   return vorher ? 'Premiere*' : 'Premiere'
 }
 
-/** Tooltip: „Erstmals im Streaming auf Deutsch. Vorher nur auf Disc.“ (ohne `vorher` nur der erste Satz). */
-export function premiereHinweis(platform: PlatformId, vorher?: PremiereVorher): string {
+/** Tooltip: „Erstmals im Streaming auf Deutsch. Vorher nur auf Disc (seit 19.05.2023).“ (ohne `vorher` nur der erste Satz, ohne Datum ohne Klammer). */
+export function premiereHinweis(platform: PlatformId, vorher?: PremiereVorher, vorherDatum?: string): string {
   const erstmals = `Erstmals ${platform === 'tv' ? 'im TV' : 'im Streaming'} auf Deutsch.`
-  return vorher ? `${erstmals} Vorher nur ${VORHER[vorher]}.` : erstmals
+  return vorher ? `${erstmals} Vorher nur ${VORHER[vorher]}${vorherDatum ? ` (seit ${formatDate(vorherDatum)})` : ''}.` : erstmals
 }
 
 /** Belegt der Mensch, dass dieses Fernseh-Release die erste deutsche Ausstrahlung ist? */

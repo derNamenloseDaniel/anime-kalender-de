@@ -1,6 +1,6 @@
 ## Seiten-Bedienung (23.12.2026, Issue 7883)
 
-`npx vite build && node tools/seiten-bedienung.mjs [--nur <Ansicht>] [--json <datei>]` — bedient die gebaute Seite (320/390/820/1280, hell/dunkel) ohne Server über `page.route` und gibt nur Verstöße aus; rund 4 min, Budget 285 s. Teile: `tools/seiten-bedienung/`, Kulisse: `tools/seiten-bedienung.test.mjs`.
+`npx vite build && node tools/seiten-bedienung.mjs [--nur <Ansicht>] [--json <datei>]` — bedient die gebaute Seite (320/390/820/1280, hell/dunkel) ohne Server über `page.route` und gibt nur Verstöße aus; rund 4 min, Budget 285 s; reicht es nicht, läuft zuerst die Scheibe des Tages (jeder siebte Auftrag, in einer Woche alle), und die Ausgabe nennt das Ausgelassene. Teile: `tools/seiten-bedienung/`, Kulisse: `tools/seiten-bedienung.test.mjs`.
 
 Fallen beim Bauen, jede hat Fehlalarme erzeugt:
 

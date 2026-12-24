@@ -5,6 +5,7 @@ import { todayIso } from '../../shared/time.ts'
 import { eindeutschenStaffel } from '../../shared/titles.ts'
 import { type CrDubData } from '../lib/crunchyroll-dub.ts'
 import { setzeCrBereiche } from './09-7-cr-bereiche.ts'
+import { hebeHandbelegeAufMessung } from './09-7-handbeleg-gegen-messung.ts'
 import { setzeTeilseiten } from './09-7-teilseiten.ts'
 import { rtlplusWochentermine, type RtlFolge } from '../lib/rtlplus-folgen.ts'
 import { type EntfernterVerweis } from './grundlagen.ts'
@@ -147,7 +148,8 @@ function setzeKinoheldAdressen(releases: Release[]): void {
   }
 }
 
-function setzeBelegtBis(releases: Release[], titles: Map<number, Title>, belegFuer: SynchroAbschlussEingabe['belegFuer']): void {
+/** `messtag`: Wege, deren Bereich eine Messung nach dem Handbeleg angehoben hat. Dort gilt ihr Tag, sonst stünde Folge 12 als am Prüftag der Folge 1 belegt. */
+function setzeBelegtBis(releases: Release[], titles: Map<number, Title>, belegFuer: SynchroAbschlussEingabe['belegFuer'], messtag: ReadonlyMap<StreamLink, string>): void {
   let belegtBisGesetzt = 0
   for (const release of releases) {
     if (release.releaseType !== 'weekly') continue
@@ -155,7 +157,7 @@ function setzeBelegtBis(releases: Release[], titles: Map<number, Title>, belegFu
     const stream = title?.streams.find((s) => s.platform === release.platform && s.dub === true)
     const bis = Math.max(0, ...(stream?.dubRanges ?? []).filter((r) => r.dub).map((r) => r.to))
     if (!title || !stream || !bis) continue
-    const am = belegFuer(title.id, stream.platform, stream.url)?.checkedAt?.slice(0, 10)
+    const am = messtag.get(stream) ?? belegFuer(title.id, stream.platform, stream.url)?.checkedAt?.slice(0, 10)
     if (!am) continue
     release.schedule.belegtBis = { folge: bis, am }
     belegtBisGesetzt++
@@ -198,9 +200,10 @@ export function schliesseSynchroAb({ titles, verweiseEntfernt, releases, crDub, 
     sagt, bis zu welcher Folge der Anbieter liefert, und ihr Prüftag, bis wann das stand.
     Genau das braucht `expandEvents()` — siehe `schedule.belegtBis`.
   */
+  const messtag = hebeHandbelegeAufMessung(titles, crDub, belegFuer)
   setzeCrBereiche(titles, crDub)
   setzeTeilseiten(titles, crDub, schreibWurzel)
   ergaenzeRtlWochentermine(titles, releases)
   setzeKinoheldAdressen(releases)
-  setzeBelegtBis(releases, titles, belegFuer)
+  setzeBelegtBis(releases, titles, belegFuer, messtag)
 }

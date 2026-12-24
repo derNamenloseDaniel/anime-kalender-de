@@ -8,6 +8,7 @@
  * setzt PR_TEXT (Text des Aufrufs bzw. Beschreibung des offenen PR), deshalb ist der Text dort nie leer. Einzeln ohne alle drei Angaben meldet das Werkzeug „PR-Text ist leer“
  * (Stand 06.12.2026: kein Lesen von stdin oder Datei, kein Rückgriff auf Commit-Betreffe); einzeln also `--text "<Text>"` oder `PR_TEXT=…` angeben.
  * Berührt der Diff eine Kettendatei, fährt sie auch den Bot-Pfade-Wächter (pr-vorpruefung-bot-pfade.mjs).
+ * Für geänderte Code-Dateien fährt sie den Lint der Kette (aus package.json) und `test-netz-wache.mjs --dateien` (pr-vorpruefung-lint.mjs, seit 24.12.2026).
  * Berührt der Diff eine Datei, die eine Mutationsliste ankert, rechnet sie den Bestand „verrutschte Anker nur sinkend“ wie die Kette nach (pr-vorpruefung-anker-zeilen.mjs, seit 16.12.2026).
  * Seit 22.12.2026 nach Auswertung von 215 Urteilen „aendern“ (docs/wissen/betrieb/vorpruefung-haeufigste-auflagen-22-12-2026.md): Rot-Beleg neuer Tests und Verdrahtung
  * (pr-vorpruefung-rotbeleg.mjs), Ankerziele (pr-vorpruefung-ankerziel.mjs), Diff-Größe (pr-vorpruefung-diffgroesse.mjs) und betroffene Prüfungen in der Restzeit (pr-vorpruefung-betroffen.mjs).
@@ -34,6 +35,7 @@ import { heuteBerlin } from './patchnotes-stempel-alter.mjs'
 import { BOT_PFADE_TEST, botPfadeRot } from './pr-vorpruefung-bot-pfade.mjs'
 import { kindFristRot } from './pr-vorpruefung-kind-frist.mjs'
 import { lastRot } from './pr-vorpruefung-last.mjs'
+import { lintNetzRot } from './pr-vorpruefung-lint.mjs'
 import { rotBeleg, verdrahtungHinweise } from './pr-vorpruefung-rotbeleg.mjs'
 import { leckschutzRot } from './pr-leckschutz-privat.mjs'
 import { UEBERHOLT } from './wissen-pfade.mjs'
@@ -277,7 +279,7 @@ function main() {
   }
   const beleg = rotBeleg({ nameStatus, diff: diffNull, text, lies })
   const ankerZiel = ankerZielRot({ nameStatus, diff: diffNull, text, lies, liesBasis })
-  const rot = [...urteil.rot, ...listenRot(lies), ...werkzeug, ...umfangRot(), ...(uhrBetroffen(dateien) ? uhrRot(dateien) : []), ...botPfade, ...kindFrist, ...zeilenAnker, ...lastRot(dateien, (s, n, m) => waechterRot(s, n, m.length ? ['--dateien', ...m] : [])), ...versionRot(basisRef), ...leerraum, ...leck, ...prtextRot(nameStatus), ...beleg.rot, ...ankerZiel, ...diffGroesse(basisRef)]
+  const rot = [...urteil.rot, ...listenRot(lies), ...werkzeug, ...umfangRot(), ...(uhrBetroffen(dateien) ? uhrRot(dateien) : []), ...botPfade, ...kindFrist, ...zeilenAnker, ...lintNetzRot(dateien, process.cwd(), waechterRot), ...lastRot(dateien, (s, n, m) => waechterRot(s, n, m.length ? ['--dateien', ...m] : [])), ...versionRot(basisRef), ...leerraum, ...leck, ...prtextRot(nameStatus), ...beleg.rot, ...ankerZiel, ...diffGroesse(basisRef)]
   const pruefungen = betroffen(basisRef)
   rot.push(...pruefungen.rot)
   const hinweise = [...hinweiseVon({ gelb: urteil.gelb, dateien, nameStatus, text, lies, liesBasis }), ...beleg.gelb, ...verdrahtungHinweise({ nameStatus, diff: diffNull }), ...pruefungen.gelb]

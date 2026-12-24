@@ -135,6 +135,7 @@ pipeline/check-antwort-jetzt.ts
 pipeline/check-antwort-vorstart.ts
 pipeline/check-antwort-wiederholung.ts
 pipeline/check-wiederholung-start.ts
+pipeline/check-wieder-bei.ts
 pipeline/check-auf-deutsch-vorstart.ts
 pipeline/check-ausbleiben-messen.ts
 pipeline/check-ausgeblieben-text.ts
@@ -421,6 +422,7 @@ pipeline/check-handbeleg-anbieter-zaehlung.ts
 pipeline/check-handbeleg-fast-doppel-ratsche.ts
 pipeline/check-handbeleg-fast-doppel.ts
 pipeline/check-handbeleg-fremde-adresse.ts
+pipeline/check-handbeleg-gegen-messung.ts
 pipeline/check-handbeleg-hinter-toggle.ts
 pipeline/check-handbeleg-invariante-lauf.ts
 pipeline/check-handbeleg-note-asin-lauf.ts
@@ -1258,6 +1260,8 @@ tools/daten-detektiv-regeln-meldungen.test.ts
 tools/daten-detektiv-regeln-zeit.test.ts
 tools/daten-detektiv-regeln-verpasst.test.ts
 tools/daten-detektiv-regeln-faellig.test.ts
+tools/daten-detektiv-regeln-ungemessen.test.ts
+tools/daten-detektiv-regeln-vollmeldung.test.ts
 tools/daten-detektiv-seite-laden.test.ts
 tools/daten-detektiv-entschieden.test.ts
 pipeline/check-gesehen-bis-stapel.ts

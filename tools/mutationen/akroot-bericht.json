@@ -1,0 +1,24 @@
+[
+  { "name": "Kontrolle", "aenderungen": [], "tests": ["node tools/akroot-bericht.test.mjs"] },
+  {
+    "name": "Bericht wird immer geschrieben",
+    "datei": "pipeline/check-motn.ts",
+    "suche": "if (schreiben) writeText(",
+    "ersetze": "writeText(",
+    "tests": ["node tools/akroot-bericht.test.mjs"]
+  },
+  {
+    "name": "Schalter wird nie erkannt",
+    "datei": "pipeline/check-motn.ts",
+    "suche": "process.argv.includes('--schreiben')",
+    "ersetze": "false",
+    "tests": ["node tools/akroot-bericht.test.mjs"]
+  },
+  {
+    "name": "npm-Skript ohne Schalter",
+    "datei": "package.json",
+    "suche": "pipeline/check-motn.ts --schreiben",
+    "ersetze": "pipeline/check-motn.ts",
+    "tests": ["node tools/akroot-bericht.test.mjs"]
+  }
+]

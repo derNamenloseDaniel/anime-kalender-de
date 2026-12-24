@@ -1,0 +1,10 @@
+[
+  {"name":"Kontrolle unmutiert","tests":["node tools/netflix-stand-staffel-seit.test.mjs"],"aenderungen":[]},
+  {"name":"pruefstand.mjs:54 geschlossene Staffel zählt mit","tests":["node tools/netflix-stand-staffel-seit.test.mjs"],"aenderungen":[{"datei":"tools/pruefstand.mjs","zeile":54,"suche":"st.offen && st.seit","ersetze":"st.seit"}]},
+  {"name":"pruefstand.mjs:55 früheste statt späteste Fälligkeit","tests":["node tools/netflix-stand-staffel-seit.test.mjs"],"aenderungen":[{"datei":"tools/pruefstand.mjs","zeile":55,"suche":"jeStaffel.sort().at(-1)","ersetze":"jeStaffel.sort().at(0)"}]},
+  {"name":"pruefstand.mjs:55 Fälligkeit je Staffel fehlt","tests":["node tools/netflix-stand-staffel-seit.test.mjs"],"aenderungen":[{"datei":"tools/pruefstand.mjs","zeile":55,"suche":"wert?.seit ?? jeStaffel.sort().at(-1)","ersetze":"wert?.seit"}]},
+  {"name":"pruefstand.mjs:65 seit geht nicht mit","tests":["node tools/netflix-stand-staffel-seit.test.mjs"],"aenderungen":[{"datei":"tools/pruefstand.mjs","zeile":65,"suche":"...(seit ? { seit } : {}),","ersetze":""}]},
+  {"name":"pruefstand.mjs:204 gelesene Netflix-Zählung ohne Staffeln","tests":["node tools/netflix-stand-staffel-seit.test.mjs"],"aenderungen":[{"datei":"tools/pruefstand.mjs","zeile":204,"suche":"new Set(['anbieter', 'anbieter-gerechnet'])","ersetze":"new Set(['anbieter-gerechnet'])"}]},
+  {"name":"pruefstand.mjs:204 gerechnete Netflix-Zählung ohne Staffeln","tests":["node tools/netflix-stand-staffel-seit.test.mjs"],"aenderungen":[{"datei":"tools/pruefstand.mjs","zeile":204,"suche":"new Set(['anbieter', 'anbieter-gerechnet'])","ersetze":"new Set(['anbieter'])"}]},
+  {"name":"pruefstand.mjs:220 eigene Zählung geht mit","tests":["node tools/netflix-stand-staffel-seit.test.mjs"],"aenderungen":[{"datei":"tools/pruefstand.mjs","zeile":220,"suche":"NETFLIX_ZAEHLUNG.has(wert?.laut)","ersetze":"true"}]}
+]

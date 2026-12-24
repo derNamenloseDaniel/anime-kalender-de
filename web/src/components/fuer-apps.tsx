@@ -19,6 +19,7 @@ export function FuerApps() {
           <li>Ruf den Feed höchstens einmal pro Stunde ab.</li>
           <li>„(Synchro offen)“ im Titel: Eine deutsche Synchro ist nicht bestätigt, bitte nie als Synchro anzeigen.</li>
           <li>„(neu bei …)“ im Titel: neu bei diesem Anbieter, nicht der erste Tag der deutschen Fassung.</li>
+          <li>„(wieder bei …)“: war dort schon einmal im Angebot.</li>
           <li>Fehlt bei einem TV-Termin „Erstmals im TV auf Deutsch.“ in der Beschreibung, ist es eine Wiederholung oder nicht geklärt.</li>
           <li>
             Cover und Staffel: In <a className={link} href="https://anime-kalender.de/data/titles.json">titles.json</a> steht bei jedem Anime unter seiner Titel-ID (der Zahl im Details-Link) im Feld <code>al</code> die AniList-ID. Die Datei ist gepackt knapp 1 MB groß, einmal am Tag abrufen reicht.

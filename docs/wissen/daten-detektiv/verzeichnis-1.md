@@ -30,5 +30,6 @@ Teile von `docs/wissen/daten-detektiv.md` in der Reihenfolge der Quelle (ungefä
 - [Seiten-Bedienung: die gebaute Seite anfassen (23.12.2026)](seiten-bedienung.md)
 - [DD-50: „Verpasst?“ verliert einen Titel, obwohl noch Folgen offen sind (23.12.2026)](seiten-detektiv-verpasst.md)
 - [„Staffelstart“ trotz früherer deutscher Fassung: DD-51 (23.12.2026)](seiten-detektiv-wiederholung.md)
+- [„Neu bei …“ trotz Rückkehr: DD-55 (23.12.2026)](seiten-detektiv-rueckkehr.md)
 - [DD-52: fällige Termine mit „≈“ oder „offen“ (23.12.2026)](seiten-detektiv-faellig.md)
 - [DD-02: Termin mit mehr Folgen als der Titel, 9 → 5 (24.12.2026)](dd-02-folgen-ueber-der-titelzahl-24-12-2026.md)

@@ -19,7 +19,7 @@ export function PremiereFaehnchen({ release }: { release: Release }) {
   const vorher = release.premiere?.vorher
   return (
     <span className="inline-flex shrink-0">
-      <Tooltip text={tv && !vorher ? t('tv.premiereHinweis') : premiereHinweis(release.platform, vorher)} seite="oben">
+      <Tooltip text={tv && !vorher ? t('tv.premiereHinweis') : premiereHinweis(release.platform, vorher, release.premiere?.vorherDatum)} seite="oben">
         <span className="block rounded-md bg-ak-akzent px-1.5 py-px text-t5 font-bold uppercase tracking-[.08em] text-ak-auf-akzent shadow-[0_0_8px_rgba(255,90,54,.6)]">
           ✦ {premiereLabel(vorher)}
         </span>

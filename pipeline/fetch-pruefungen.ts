@@ -39,6 +39,7 @@ import { istUnbekannteSeite, katalogTreffer, neuerZaehler, urteileUnbekannt, wid
 import { reiheJeTitel, staffelNummern, type Reiheneintrag } from './lib/staffel-nummern.ts'
 import { verteileMeldungen } from './lib/meldungen-verteilen.ts'
 import { liegenGeblieben, schreibeMeldungenListe, type OhneZuordnung } from './lib/meldungen-liste.ts'
+import { gruendeJeMeldung, GRUND_UMLEITUNG, GRUND_WEG, schreibeLiegen, type Verworfen, wegNirgends } from './lib/meldungen-liegen.ts'
 import { seiteFremd } from './lib/meldung-seite.ts'
 import { ladePruefTitel } from './lib/pruef-titel.ts'
 import { OFFEN, PRUEFUNGEN_ABHAKEN, quittiereGemerkte } from './lib/spaeter-quittieren.ts'
@@ -101,7 +102,7 @@ if (!antwort.ok) {
   }
   process.exit(1)
 }
-const { pruefungen, gesperrt } = sperreAufPruefungen(((await antwort.json()) as { pruefungen: Pruefung[] }).pruefungen)
+const { pruefungen, gesperrt, zurueckgestellt } = sperreAufPruefungen(((await antwort.json()) as { pruefungen: Pruefung[] }).pruefungen)
 
 /*
   **Welche gti trägt die gemeldete Amazon-Seite?** (gti-Brücke, 17.09.2026)
@@ -217,6 +218,9 @@ const ohneZuordnung: OhneZuordnung[] = []
 const besitz = ladeBesitz(ROOT, liste)
 /** Kennungen der Meldungen, die wirklich eingetragen wurden. */
 const erledigteIds = new Set<number>(gesperrt)
+/** Endgültig verworfen und je Gruppe der Beginn ihrer Gründe in der Arbeitsliste (`lib/meldungen-liegen.ts`). */
+const verworfen: Verworfen[] = []
+const abschnitte: { gruppe: Pruefung[]; ab: number }[] = []
 
 /**
  * Meldungen zur selben Adresse gehören zusammen.
@@ -265,6 +269,7 @@ let ueberFolgentitel = 0
 /** Die Reihe je Titel, aus dem gebauten Datensatz. */
 const reiheVon = reiheJeTitel(JSON.parse(readFileSync(resolve(ROOT, 'public/data/franchises.json'), 'utf8')) as Record<string, Reiheneintrag[]>)
 for (const gruppe of jeAdresse.values()) {
+  abschnitte.push({ gruppe, ab: ohneZuordnung.length })
   const p = gruppe[gruppe.length - 1]!
   /**
    * **Die Meldung sagt selbst, für welches Werk sie gemeldet wurde.**
@@ -322,6 +327,12 @@ for (const gruppe of jeAdresse.values()) {
       ids = eindeutig
       selbstZugeordnet++
       if (unbekannt) unbekanntZaehler.eindeutig++
+    } else if (wegNirgends(gruppe, unbekannt)) {
+      for (const x of gruppe) {
+        erledigteIds.add(x.id)
+        verworfen.push({ id: x.id, url: x.url, plattform: x.plattform, grund: GRUND_WEG, am: heute })
+      }
+      continue
     } else {
       // Kasten „Nicht auf der Prüfliste": Grund und Zähler statt der Standardzeile (`urteileUnbekannt`).
       const urteil = unbekannt ? urteileUnbekannt(eindeutig, katalogTreffer(ROOT, name), widerspruch) : null
@@ -728,6 +739,7 @@ for (const gruppe of jeAdresse.values()) {
 if (!TROCKEN) haengeBelegeAn({ datei: resolve(ROOT, 'data/dub-confirmed.yaml'), zeilen, meldungen: pruefungen, heute, log, warn })
 
 if (!TROCKEN) schreibeMeldungenListe(ohneZuordnung, liste, heute)
+if (!TROCKEN) schreibeLiegen(new Map([...gruendeJeMeldung(abschnitte, ohneZuordnung, erledigteIds), ...zurueckgestellt.map((id) => [id, GRUND_UMLEITUNG] as const)]), verworfen)
 
 if (Object.keys(anbieterStruktur).length && !TROCKEN) {
   writeFileSync(

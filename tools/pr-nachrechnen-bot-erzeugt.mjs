@@ -82,6 +82,7 @@ export const ERZEUGTE_DATEIEN = [
   'luecken-titel.json',
   'maengel.json',
   'meldungen-an-claude.jsonl',
+  'meldungen-liegen.json',
   'meldungen-uebernahme.json',
   'meldungen-zurueckgestellt.json',
   'meldungs-auffaelligkeiten.json',

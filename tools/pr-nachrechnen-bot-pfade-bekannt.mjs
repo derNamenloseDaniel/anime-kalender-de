@@ -5,7 +5,7 @@
 const WEGWERF_WURZEL = {
   'tools/akroot-schreibziel.test.mjs': ['daniel-zum-abarbeiten/listen/22-belege-ohne-fundstelle.md', 'daniel-zum-abarbeiten/listen/23-nur-originalton.md'],
   'tools/bestand-handbelege-schritt.test.mjs': ['data/meldungen-uebernahme.json', 'data/meldungen-zurueckgestellt.json'],
-  'tools/briefkasten-wache.test.mjs': ['daniel-zum-abarbeiten/listen/11-meldungen-ohne-zuordnung.md', 'data/meldungen-uebernahme.json', 'data/meldungen-zurueckgestellt.json'],
+  'tools/briefkasten-wache.test.mjs': ['daniel-zum-abarbeiten/listen/11-meldungen-ohne-zuordnung.md', 'data/meldungen-liegen.json', 'data/meldungen-uebernahme.json', 'data/meldungen-zurueckgestellt.json'],
   'tools/briefkasten-wache-lauf.test.mjs': ['daniel-zum-abarbeiten/listen/11-meldungen-ohne-zuordnung.md', 'data/meldungen-zurueckgestellt.json'],
   'tools/fund-schonen.test.mjs': ['data/source-health.json'],
   'tools/link-check-ende.test.ts': ['data/source-health.json'],
@@ -26,6 +26,7 @@ const WEGWERF_WURZEL = {
   'pipeline/check-cartoon-reihen-lauf.ts': ['data/source-health.json'],
   'pipeline/check-cover-liste.ts': ['daniel-zum-abarbeiten/listen/cover-ohne-tmdb.md'],
   'pipeline/check-meldungen-liste.ts': ['daniel-zum-abarbeiten/listen/11-meldungen-ohne-zuordnung.md'],
+  'pipeline/check-meldungen-liegen.ts': ['daniel-zum-abarbeiten/listen/11-meldungen-ohne-zuordnung.md', 'data/meldungen-liegen.json'],
   'pipeline/check-nur-originalton-liste.ts': ['daniel-zum-abarbeiten/listen/23-nur-originalton.md'],
   'pipeline/check-lib-direkt-p.ts': ['daniel-zum-abarbeiten/listen/22-belege-ohne-fundstelle.md'],
   'pipeline/check-og-schaetz.ts': ['public/og/fassung.txt', 'public/og/schaetz.txt'],

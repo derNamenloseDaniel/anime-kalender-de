@@ -359,6 +359,7 @@ pipeline/check-fetch-pruefungen-bausteine.ts
 pipeline/check-fetch-pruefungen-seite.ts
 pipeline/check-fetch-pruefungen-staffelzahl.ts
 pipeline/check-fetch-pruefungen-unbekannt.ts
+pipeline/check-meldungen-liegen.ts
 pipeline/check-film-ohne-weg.ts
 pipeline/check-film-serie-filter.ts
 pipeline/check-filter-ebenen.ts

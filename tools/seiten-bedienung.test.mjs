@@ -64,7 +64,7 @@ const rotation = async () => {
   assert.deepEqual(reihenfolge(liste, '1970-01-01').map((a) => a.breite), [0, 7, 1, 8, 2, 9, 3, 4, 5, 6])
   assert.deepEqual(reihenfolge(liste, '1970-01-02').map((a) => a.breite), [1, 8, 2, 9, 3, 4, 5, 6, 0, 7])
   const offen = [{ ansicht: 'Woche', breite: 1280 }, { ansicht: 'Titelpanel', breite: 390 }, { ansicht: 'Titelpanel', breite: 390 }].map((a) => ({ ...a, lauf: async () => assert.fail('nach dem Ende begonnen') }))
-  const ausgelassen = await abarbeiten(offen, Date.now() - 1, sammler())
+  const ausgelassen = await abarbeiten(offen, 0, sammler())
   assert.equal(nenne(ausgelassen), 'Woche 1280, Titelpanel 390 ×2')
   assert.equal(zeitAus(14, ausgelassen, []), 'Zeit aus: 3 von 14 Aufträgen nicht begonnen (Woche 1280, Titelpanel 390 ×2); offen: –')
   assert.match(zeitAus(3, ausgelassen, ['Abo 390: 2 Elemente']), /offen: Abo 390: 2 Elemente; Tagesscheibe unvollständig$/)

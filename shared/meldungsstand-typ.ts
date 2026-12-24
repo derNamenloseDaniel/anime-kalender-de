@@ -2,6 +2,8 @@
 export interface Meldungsstand {
   /** Name des Magazins, solange nur es den Anbieter nennt; der Bau leitet es ab. */
   gemeldet?: string
+  /** Die Messung am Weg liegt vor der Rückkehr ins Angebot (`rueckkehr-nachmessen.ts`): keine Folgenangabe, kein „alle“. */
+  nachzumessen?: true
 }
 
 export interface MeldungsstandRelease extends Meldungsstand {

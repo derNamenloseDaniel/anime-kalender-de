@@ -194,7 +194,6 @@ export interface StreamLink extends Meldungsstand {
    * Umgerechnet wird beim Einlesen der Prüfungen, nicht hier.
    */
   dubRanges?: Array<{ from: number; to: number; dub: boolean }>
-  nachzumessen?: true // Messung vor der Rückkehr ins Angebot (`rueckkehr-nachmessen.ts`): keine Folgenangabe, kein „alle“
   nummernLuecke?: Array<[number, number]> // Nummern `[fehlt, bis]`, die der Anbieter nicht vergibt (Black Clover [[103, 103]]), keine Folge fehlt (`shared/nummernluecke.ts`)
   /** Was es kostet — siehe `shared/zugangsart.ts`. */
   zugang?: Zugangsart

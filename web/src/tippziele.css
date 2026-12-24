@@ -143,6 +143,11 @@ html[data-tippziele='gross'] .ak-tz-gleich::after {
     translate: none;
     transform: none;
   }
+  /* Kopfzeile: „News“ ist je nach Schrift schmaler als 44 px, die Lücke zum Nachbarn aber nur 4 px. */
+  html[data-tippziele='gross'] .ak-tz-kopfnav {
+    min-width: 44px;
+    text-align: center;
+  }
   /* Monatszelle: 10 px Innenrand links und oben, 8 px Abstand zu den Covern. */
   html[data-tippziele='gross'] .ak-tz-tag::after {
     top: -10px;

@@ -44,7 +44,8 @@ const karte = (kind, breite) => h('div', { className: 'group relative overflow-h
 
 export const tablet = () => ({
   monat: renderToStaticMarkup(h('div', { className: 'px-4' }, h(MonthView, { data: bestand, events: termine, anchorDate: '2026-06-01', hidden: new Set(), favorites: new Set(), onOpen: nichts, onPickDay: nichts }))),
-  kopf: renderToStaticMarkup(h('div', { className: 'flex flex-col items-start gap-16 px-6' },
+  /* Enge Schrift: „News“ soll auf jedem Gerät schmaler als 44 px sein, nicht nur mit der Windows-Schrift. */
+  kopf: '<style>nav a { letter-spacing: -0.1em }</style>' + renderToStaticMarkup(h('div', { className: 'flex flex-col items-start gap-16 px-6' },
     h(KopfNavigation, { view: 'woche', aktiv: 'kalender', onView: nichts, hrefFuer: () => '#' }),
     h('div', { className: 'flex items-center gap-2' }, h(SteuerElemente, { view: 'monat', date: '2026-06-01', filterOffen: false, filterAnzahl: 0, termine: { alle: [], sichtbar: [] }, onFilter: nichts, onDate: nichts, onWoche: nichts, onMonat: nichts })),
   )),

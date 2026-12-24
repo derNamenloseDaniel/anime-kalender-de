@@ -1,12 +1,12 @@
 [
   {
-    "name": "web/src/tippziele.css:148 Tageszahl oben knapp",
+    "name": "web/src/tippziele.css:153 Tageszahl oben knapp",
     "aenderungen": [
       {
         "datei": "web/src/tippziele.css",
         "suche": "top: -10px;",
         "ersetze": "top: -4px;",
-        "zeile": 148
+        "zeile": 153
       }
     ],
     "tests": [
@@ -14,13 +14,13 @@
     ]
   },
   {
-    "name": "web/src/tippziele.css:149 Tageszahl unten knapp",
+    "name": "web/src/tippziele.css:154 Tageszahl unten knapp",
     "aenderungen": [
       {
         "datei": "web/src/tippziele.css",
         "suche": "bottom: -8px;",
         "ersetze": "bottom: -1px;",
-        "zeile": 149
+        "zeile": 154
       }
     ],
     "tests": [
@@ -28,40 +28,12 @@
     ]
   },
   {
-    "name": "web/src/tippziele.css:150 Tageszahl links ohne Rand",
+    "name": "web/src/tippziele.css:155 Tageszahl links ohne Rand",
     "aenderungen": [
       {
         "datei": "web/src/tippziele.css",
         "suche": "left: -10px;",
         "ersetze": "left: 0;",
-        "zeile": 150
-      }
-    ],
-    "tests": [
-      "node tools/treffer-44.test.mjs"
-    ]
-  },
-  {
-    "name": "web/src/tippziele.css:151 Tageszahl ohne Mindestbreite",
-    "aenderungen": [
-      {
-        "datei": "web/src/tippziele.css",
-        "suche": "width: max(44px, calc(100% + 10px));",
-        "ersetze": "width: calc(100% + 10px);",
-        "zeile": 151
-      }
-    ],
-    "tests": [
-      "node tools/treffer-44.test.mjs"
-    ]
-  },
-  {
-    "name": "web/src/tippziele.css:155 TV-Zeile nicht hoeher",
-    "aenderungen": [
-      {
-        "datei": "web/src/tippziele.css",
-        "suche": "min-height: 28px;",
-        "ersetze": "min-height: 0;",
         "zeile": 155
       }
     ],
@@ -70,13 +42,41 @@
     ]
   },
   {
-    "name": "web/src/tippziele.css:158 TV-Zeile oben knapp",
+    "name": "web/src/tippziele.css:156 Tageszahl ohne Mindestbreite",
+    "aenderungen": [
+      {
+        "datei": "web/src/tippziele.css",
+        "suche": "width: max(44px, calc(100% + 10px));",
+        "ersetze": "width: calc(100% + 10px);",
+        "zeile": 156
+      }
+    ],
+    "tests": [
+      "node tools/treffer-44.test.mjs"
+    ]
+  },
+  {
+    "name": "web/src/tippziele.css:160 TV-Zeile nicht hoeher",
+    "aenderungen": [
+      {
+        "datei": "web/src/tippziele.css",
+        "suche": "min-height: 28px;",
+        "ersetze": "min-height: 0;",
+        "zeile": 160
+      }
+    ],
+    "tests": [
+      "node tools/treffer-44.test.mjs"
+    ]
+  },
+  {
+    "name": "web/src/tippziele.css:163 TV-Zeile oben knapp",
     "aenderungen": [
       {
         "datei": "web/src/tippziele.css",
         "suche": "top: -8px;",
         "ersetze": "top: -1px;",
-        "zeile": 158
+        "zeile": 163
       }
     ],
     "tests": [
@@ -84,13 +84,13 @@
     ]
   },
   {
-    "name": "web/src/tippziele.css:159 TV-Zeile unten knapp",
+    "name": "web/src/tippziele.css:164 TV-Zeile unten knapp",
     "aenderungen": [
       {
         "datei": "web/src/tippziele.css",
         "suche": "bottom: -10px;",
         "ersetze": "bottom: -1px;",
-        "zeile": 159
+        "zeile": 164
       }
     ],
     "tests": [
@@ -98,13 +98,13 @@
     ]
   },
   {
-    "name": "web/src/tippziele.css:161 TV-Zeile schmal",
+    "name": "web/src/tippziele.css:166 TV-Zeile schmal",
     "aenderungen": [
       {
         "datei": "web/src/tippziele.css",
         "suche": "width: max(100%, 44px);",
         "ersetze": "width: 20px;",
-        "zeile": 161
+        "zeile": 166
       }
     ],
     "tests": [
@@ -112,26 +112,12 @@
     ]
   },
   {
-    "name": "web/src/tippziele.css:165 Sortierwahl niedrig",
+    "name": "web/src/tippziele.css:170 Sortierwahl niedrig",
     "aenderungen": [
       {
         "datei": "web/src/tippziele.css",
         "suche": "inset: -8px 0;",
         "ersetze": "inset: -2px 0;",
-        "zeile": 165
-      }
-    ],
-    "tests": [
-      "node tools/treffer-44.test.mjs"
-    ]
-  },
-  {
-    "name": "web/src/tippziele.css:170 Stern am Handy niedrig",
-    "aenderungen": [
-      {
-        "datei": "web/src/tippziele.css",
-        "suche": "bottom: -10px;",
-        "ersetze": "bottom: -2px;",
         "zeile": 170
       }
     ],
@@ -140,96 +126,26 @@
     ]
   },
   {
-    "name": "web/src/tippziele.css:171 Kartenspalte schmal",
+    "name": "web/src/tippziele.css:175 Stern am Handy niedrig",
+    "aenderungen": [
+      {
+        "datei": "web/src/tippziele.css",
+        "suche": "bottom: -10px;",
+        "ersetze": "bottom: -2px;",
+        "zeile": 175
+      }
+    ],
+    "tests": [
+      "node tools/treffer-44.test.mjs"
+    ]
+  },
+  {
+    "name": "web/src/tippziele.css:176 Kartenspalte schmal",
     "aenderungen": [
       {
         "datei": "web/src/tippziele.css",
         "suche": "left: -10px;",
         "ersetze": "left: 0;",
-        "zeile": 171
-      }
-    ],
-    "tests": [
-      "node tools/treffer-44.test.mjs"
-    ]
-  },
-  {
-    "name": "web/src/tippziele.css:172 Kartenspalte rechts schmal",
-    "aenderungen": [
-      {
-        "datei": "web/src/tippziele.css",
-        "suche": "right: -6px;",
-        "ersetze": "right: 0;",
-        "zeile": 172
-      }
-    ],
-    "tests": [
-      "node tools/treffer-44.test.mjs"
-    ]
-  },
-  {
-    "name": "web/src/tippziele.css:192 Stern ueberlappt Ausblenden",
-    "aenderungen": [
-      {
-        "datei": "web/src/tippziele.css",
-        "suche": "bottom: -3px;",
-        "ersetze": "bottom: -10px;",
-        "zeile": 192
-      }
-    ],
-    "tests": [
-      "node tools/treffer-44.test.mjs"
-    ]
-  },
-  {
-    "name": "web/src/tippziele.css:195 Ausblenden niedrig",
-    "aenderungen": [
-      {
-        "datei": "web/src/tippziele.css",
-        "suche": "top: -5px;\n      bottom: 0;",
-        "ersetze": "top: 0;\n      bottom: 0;",
-        "zeile": 195
-      }
-    ],
-    "tests": [
-      "node tools/treffer-44.test.mjs"
-    ]
-  },
-  {
-    "name": "web/src/tippziele.css:199 Teilen ueberlappt Ausblenden",
-    "aenderungen": [
-      {
-        "datei": "web/src/tippziele.css",
-        "suche": "top: 0;\n      bottom: -16px;",
-        "ersetze": "top: -8px;\n      bottom: -16px;",
-        "zeile": 199
-      }
-    ],
-    "tests": [
-      "node tools/treffer-44.test.mjs"
-    ]
-  },
-  {
-    "name": "web/src/tippziele.css:200 Teilen niedrig",
-    "aenderungen": [
-      {
-        "datei": "web/src/tippziele.css",
-        "suche": "bottom: -16px;",
-        "ersetze": "bottom: 0;",
-        "zeile": 200
-      }
-    ],
-    "tests": [
-      "node tools/treffer-44.test.mjs"
-    ]
-  },
-  {
-    "name": "web/src/tippziele.css:176 Kachelknoepfe niedrig",
-    "aenderungen": [
-      {
-        "datei": "web/src/tippziele.css",
-        "suche": "top: -15px;",
-        "ersetze": "top: -5px;",
         "zeile": 176
       }
     ],
@@ -238,12 +154,12 @@
     ]
   },
   {
-    "name": "web/src/tippziele.css:177 Kachelknoepfe unten knapp",
+    "name": "web/src/tippziele.css:177 Kartenspalte rechts schmal",
     "aenderungen": [
       {
         "datei": "web/src/tippziele.css",
-        "suche": "bottom: -10px;",
-        "ersetze": "bottom: -2px;",
+        "suche": "right: -6px;",
+        "ersetze": "right: 0;",
         "zeile": 177
       }
     ],
@@ -252,13 +168,13 @@
     ]
   },
   {
-    "name": "web/src/tippziele.css:179 Stern der Kachel schmal",
+    "name": "web/src/tippziele.css:197 Stern ueberlappt Ausblenden",
     "aenderungen": [
       {
         "datei": "web/src/tippziele.css",
-        "suche": "right: -8px;",
-        "ersetze": "right: 0;",
-        "zeile": 179
+        "suche": "bottom: -3px;",
+        "ersetze": "bottom: -10px;",
+        "zeile": 197
       }
     ],
     "tests": [
@@ -266,12 +182,68 @@
     ]
   },
   {
-    "name": "web/src/tippziele.css:182 Teilen der Kachel schmal",
+    "name": "web/src/tippziele.css:200 Ausblenden niedrig",
     "aenderungen": [
       {
         "datei": "web/src/tippziele.css",
-        "suche": "left: -23px;",
-        "ersetze": "left: -10px;",
+        "suche": "top: -5px;\n      bottom: 0;",
+        "ersetze": "top: 0;\n      bottom: 0;",
+        "zeile": 200
+      }
+    ],
+    "tests": [
+      "node tools/treffer-44.test.mjs"
+    ]
+  },
+  {
+    "name": "web/src/tippziele.css:204 Teilen ueberlappt Ausblenden",
+    "aenderungen": [
+      {
+        "datei": "web/src/tippziele.css",
+        "suche": "top: 0;\n      bottom: -16px;",
+        "ersetze": "top: -8px;\n      bottom: -16px;",
+        "zeile": 204
+      }
+    ],
+    "tests": [
+      "node tools/treffer-44.test.mjs"
+    ]
+  },
+  {
+    "name": "web/src/tippziele.css:205 Teilen niedrig",
+    "aenderungen": [
+      {
+        "datei": "web/src/tippziele.css",
+        "suche": "bottom: -16px;",
+        "ersetze": "bottom: 0;",
+        "zeile": 205
+      }
+    ],
+    "tests": [
+      "node tools/treffer-44.test.mjs"
+    ]
+  },
+  {
+    "name": "web/src/tippziele.css:181 Kachelknoepfe niedrig",
+    "aenderungen": [
+      {
+        "datei": "web/src/tippziele.css",
+        "suche": "top: -15px;",
+        "ersetze": "top: -5px;",
+        "zeile": 181
+      }
+    ],
+    "tests": [
+      "node tools/treffer-44.test.mjs"
+    ]
+  },
+  {
+    "name": "web/src/tippziele.css:182 Kachelknoepfe unten knapp",
+    "aenderungen": [
+      {
+        "datei": "web/src/tippziele.css",
+        "suche": "bottom: -10px;",
+        "ersetze": "bottom: -2px;",
         "zeile": 182
       }
     ],
@@ -280,13 +252,41 @@
     ]
   },
   {
-    "name": "web/src/tippziele.css:186 Ausblenden ueberlappt Teilen",
+    "name": "web/src/tippziele.css:184 Stern der Kachel schmal",
+    "aenderungen": [
+      {
+        "datei": "web/src/tippziele.css",
+        "suche": "right: -8px;",
+        "ersetze": "right: 0;",
+        "zeile": 184
+      }
+    ],
+    "tests": [
+      "node tools/treffer-44.test.mjs"
+    ]
+  },
+  {
+    "name": "web/src/tippziele.css:187 Teilen der Kachel schmal",
+    "aenderungen": [
+      {
+        "datei": "web/src/tippziele.css",
+        "suche": "left: -23px;",
+        "ersetze": "left: -10px;",
+        "zeile": 187
+      }
+    ],
+    "tests": [
+      "node tools/treffer-44.test.mjs"
+    ]
+  },
+  {
+    "name": "web/src/tippziele.css:191 Ausblenden ueberlappt Teilen",
     "aenderungen": [
       {
         "datei": "web/src/tippziele.css",
         "suche": "left: -1px;\n    right: -4px;",
         "ersetze": "left: -12px;\n    right: -4px;",
-        "zeile": 186
+        "zeile": 191
       }
     ],
     "tests": [
@@ -294,13 +294,13 @@
     ]
   },
   {
-    "name": "web/src/tippziele.css:186 Ausblenden der Kachel schmal",
+    "name": "web/src/tippziele.css:191 Ausblenden der Kachel schmal",
     "aenderungen": [
       {
         "datei": "web/src/tippziele.css",
         "suche": "left: -1px;\n    right: -4px;",
         "ersetze": "left: -1px;\n    right: 0;",
-        "zeile": 186
+        "zeile": 191
       }
     ],
     "tests": [
@@ -308,13 +308,13 @@
     ]
   },
   {
-    "name": "web/src/tippziele.css:206 Schalter niedrig",
+    "name": "web/src/tippziele.css:211 Schalter niedrig",
     "aenderungen": [
       {
         "datei": "web/src/tippziele.css",
         "suche": "inset: -12px 0;",
         "ersetze": "inset: -2px 0;",
-        "zeile": 206
+        "zeile": 211
       }
     ],
     "tests": [
@@ -322,13 +322,13 @@
     ]
   },
   {
-    "name": "web/src/tippziele.css:189 Grenze sm der Kartenspalte verschoben",
+    "name": "web/src/tippziele.css:194 Grenze sm der Kartenspalte verschoben",
     "aenderungen": [
       {
         "datei": "web/src/tippziele.css",
         "suche": "@media (min-width: 640px) {\n    /* Ab `sm`",
         "ersetze": "@media (min-width: 900px) {\n    /* Ab `sm`",
-        "zeile": 189
+        "zeile": 194
       }
     ],
     "tests": [
@@ -879,6 +879,34 @@
     ],
     "tests": [
       "node tools/seiten-bedienung.test.mjs"
+    ]
+  },
+  {
+    "name": "web/src/tippziele.css:147 Kopfzeile ohne Mindestbreite",
+    "aenderungen": [
+      {
+        "datei": "web/src/tippziele.css",
+        "suche": ".ak-tz-kopfnav {\n    min-width: 44px;",
+        "ersetze": ".ak-tz-kopfnav {",
+        "zeile": 147
+      }
+    ],
+    "tests": [
+      "node tools/treffer-44.test.mjs"
+    ]
+  },
+  {
+    "name": "web/src/components/KopfNavigation.tsx:42 Kopfzeile ohne Klasse",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/KopfNavigation.tsx",
+        "suche": "ak-tz ak-tz-kopfnav",
+        "ersetze": "ak-tz",
+        "zeile": 42
+      }
+    ],
+    "tests": [
+      "node tools/treffer-44.test.mjs"
     ]
   }
 ]

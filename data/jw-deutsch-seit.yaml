@@ -1,0 +1,23 @@
+# Seit wann JustWatch bei diesen Titeln durchgehend deutschen Ton im Abo nennt (Nachtrag vom 24.12.2026).
+# Quelle: die Git-Geschichte von data/justwatch-audio.json, 75 Stände vom 07.09. bis 22.12.2026. Es sind alle Titel, bei denen
+# unser Beleg an diesem Tag „kein Deutsch“ sagte und JustWatch Deutsch nannte.
+# Neue Einträge schreibt der Abruf selbst (Feld deutschSeit in data/justwatch-audio.json, pipeline/lib/jw-deutsch-seit.ts).
+# Entfernen, sobald jeder Titel hier das Feld dort trägt.
+- { id: 161476, platform: disneyplus, seit: '2026-09-17' }
+- { id: -65016, platform: disneyplus, seit: '2026-09-16' }
+- { id: -133903, platform: disneyplus, seit: '2026-09-16' }
+- { id: -331999, platform: disneyplus, seit: '2026-11-23' }
+- { id: 158898, platform: disneyplus, seit: '2026-11-27' }
+- { id: 15583, platform: primevideo, seit: '2026-09-17' }
+- { id: 102093, platform: primevideo, seit: '2026-09-07' }
+- { id: 5042, platform: primevideo, seit: '2026-09-17' }
+- { id: 310, platform: primevideo, seit: '2026-10-05' }
+- { id: 21258, platform: primevideo, seit: '2026-11-23' }
+- { id: 101165, platform: primevideo, seit: '2026-11-19' }
+- { id: 10719, platform: primevideo, seit: '2026-09-17' }
+- { id: -64198, platform: primevideo, seit: '2026-09-16' }
+- { id: -61751, platform: primevideo, seit: '2026-09-16' }
+- { id: -109330, platform: primevideo, seit: '2026-09-16' }
+- { id: -33765, platform: primevideo, seit: '2026-09-16' }
+- { id: -72376, platform: primevideo, seit: '2026-11-03' }
+- { id: 20719, platform: primevideo, seit: '2026-11-19' }

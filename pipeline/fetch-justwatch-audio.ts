@@ -38,7 +38,7 @@
  *
  *     npx tsx pipeline/fetch-justwatch-audio.ts [--limit 50] [--alter 20]
  */
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import yaml from 'js-yaml'
 import { fetchJson, log, readJson, sleep, warn, writeJson } from './lib/util.ts'
 import { recordSource } from './lib/health.ts'
@@ -49,6 +49,7 @@ import { todayIso } from '../shared/time.ts'
 import type { Title } from '../shared/types.ts'
 import { STAFFELN_ABFRAGE, staffelnVon, type StaffelRoh } from './lib/jw-staffeln.ts'
 import type { JwDateiAngebot as Angebot, JwDateiEintrag as Befund } from './lib/jw-eintrag.ts'
+import { mitDeutschSeit, trageDeutschSeitNach, type DeutschSeitNachtrag } from './lib/jw-deutsch-seit.ts'
 import { warteschlange } from './lib/jw-schlange.ts'
 import { darfNachfragen, knotenZuPfad, nachfrageUeberPfad, zaehltAlsLeer } from './lib/jw-nachfrage.ts'
 import { handNachTitel, ladeHandzuordnung, type HandZuordnung } from './lib/jw-handzuordnung.ts'
@@ -66,6 +67,8 @@ const PAUSE_MS = 1000
 /** So viele Titel hintereinander gesperrt (nach Backoff) — dann ist die Sperre keine Laune mehr. */
 const SPERREN_BIS_ABBRUCH = 3
 const DATEI = 'data/justwatch-audio.json'
+/** Belegter Beginn der deutschen Auskunft aus der Geschichte der Datei, bis der Abruf ihn selbst führt. */
+const DEUTSCH_SEIT = 'data/jw-deutsch-seit.yaml'
 /** Titel ohne TMDB-Kennung kommen im Tageslauf nach 21 Tagen wieder dran (7 Tage Luft); der Bau liest Befunde nur bis 28 Tage (`BEFUND_MAX_TAGE`). */
 const NAMEN_ALTER_TAGE = 21
 
@@ -207,7 +210,7 @@ function verbucheFehlschlag(bestand: Record<string, Befund>, schluessel: string,
   /* Ein Befund mit fremder TMDB-Kennung (Magister Negi Magi: 16950 statt 8859) gehört einem anderen Titel und bleibt nicht stehen. */
   const kennungFremd = jahrAbgewiesen !== undefined || (erwartet !== undefined && vorher?.tmdbId !== undefined && Number(vorher.tmdbId) !== erwartet)
   if (vorher && !vorher.ohneTreffer && vorher.jwId && !kennungFremd) {
-    bestand[schluessel] = { ...vorher, geprueftAm: todayIso(), verfehltAm: todayIso() }
+    bestand[schluessel] = mitDeutschSeit(vorher, { ...vorher, geprueftAm: todayIso(), verfehltAm: todayIso() }, todayIso())
     return true
   }
   /*
@@ -257,12 +260,13 @@ function ladeEingaben(nurCartoons: boolean): { titles: Title[]; cartoons: Title[
     : [...readJson<Title[]>('public/data/titles.json', []), ...cartoons, ...ausDemToggle]
   const tmdb = readJson<Record<string, { tmdbId?: number }>>('data/tmdb-titles.json', {})
   const bestand = readJson<Record<string, Befund>>(DATEI, {})
+  if (existsSync(DEUTSCH_SEIT)) trageDeutschSeitNach(bestand, yaml.load(readFileSync(DEUTSCH_SEIT, 'utf8')) as DeutschSeitNachtrag[] | null)
   return { titles, cartoons, tmdb, bestand }
 }
 
 /** Der Befund eines über den Namen gefundenen Titels; die TMDB-Kennung ist die von JustWatch (nicht unsere), `ueberName` kennzeichnet den Weg. */
 function befundVonNamenstreffer(vorher: Befund | undefined, treffer: JwKnoten, tmdbId: number | undefined): Befund {
-  return {
+  const befund = {
     geprueftAm: todayIso(),
     ...(vorher && !vorher.ohneTreffer && !vorher.erstAm ? {} : { erstAm: vorher?.erstAm ?? todayIso() }),
     jwId: treffer.id,
@@ -274,6 +278,7 @@ function befundVonNamenstreffer(vorher: Befund | undefined, treffer: JwKnoten, t
     angebote: angeboteVon(treffer.offers),
     ueberName: true,
   }
+  return mitDeutschSeit(vorher, befund, todayIso())
 }
 
 /**
@@ -375,7 +380,7 @@ async function frageOffene(offen: Title[], limit: number, tmdb: Record<string, {
       }
       const angebote = angeboteVon(treffer.offers)
       if (zaehltAlsLeer(vorher, angebote.length)) z.leer++
-      bestand[String(t.id)] = {
+      const befund = {
         geprueftAm: todayIso(),
         /* Eine Antwort vor dem Umbau gilt als bewährt und bekommt kein Datum. */
         ...(vorher && !vorher.ohneTreffer && !vorher.erstAm ? {} : { erstAm: vorher?.erstAm ?? todayIso() }),
@@ -387,6 +392,7 @@ async function frageOffene(offen: Title[], limit: number, tmdb: Record<string, {
         staffeln: staffelnVon(treffer.seasons),
         angebote,
       }
+      bestand[String(t.id)] = mitDeutschSeit(vorher, befund, todayIso())
       z.getroffen++
       if (angebote.some((a) => a.audio.includes('de'))) z.mitDeutsch++
     } catch (e) {

@@ -10,14 +10,20 @@
  * eine offene Wiedervorlage `seit` über dem alten Datum hat und das neue Datum sie erreicht. Sonst bliebe jede Wiederholmeldung
  * eine Datumsänderung in der Datei und ein Daten-PR ohne Aussage.
  *
+ * Dasselbe gilt für die Fälle, die `verdacht.mjs` aus den Belegen selbst ableitet: JustWatch nennt Deutsch gegen unser Nein, und eine
+ * Synchro, die noch läuft (24.12.2026, Descendants: viermal gleich gemeldet, der Beleg blieb auf dem 11.10. stehen).
+ *
  * Ein jüngerer Beleg mit anderem Urteil (`dub`, `available`, Folgenbereiche) darf durch eine Datumsänderung nicht wieder obenauf
  * liegen; ein jüngerer mit gleichem Urteil hindert nicht. Bis 07.12.2026 rückte nur der jüngste Beleg des Titels vor: Call of the Night
  * hat zwei Adressen derselben Seite (12.10. und 13.10., beide Deutsch), eine Meldung an der älteren schloss den Verdacht nie.
  */
 import { readFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
 import yaml from 'js-yaml'
+import { ladeJwAuskunft, laufendeSynchro, widerspruchInDaten } from '../../tools/verdacht.mjs'
+import { todayIso } from '../../shared/time.ts'
 import { belegSchluessel } from './dub-confirmed.ts'
+import { JW_ABO_PLATTFORMEN } from './jw-deutsch-seit.ts'
 import { anfaenge, lies } from './nein-datum-erneuern.ts'
 
 type Beleg = Record<string, unknown>
@@ -30,7 +36,28 @@ const tag = (b: Beleg) => String(b.checkedAt ?? '').slice(0, 10)
 const urteil = (b: Beleg) => JSON.stringify([b.dub ?? null, b.available ?? null, b.dubRanges ?? null])
 const paar = (id: unknown, plattform: unknown) => `${id}|${plattform}`
 
-/** `seit` der offenen Wiedervorlagen aus `erneut-melden.yaml` und `tonspur-verdacht.json` im Datenordner; ohne Dateien leer. */
+/** Liest eine Eingabe; fehlt sie oder ist sie kaputt, fehlt nur ihre Quelle. */
+function oder<T>(lies: () => T, sonst: T): T {
+  try {
+    return lies()
+  } catch {
+    return sonst
+  }
+}
+
+/** Die Fälle, die `verdacht.mjs` aus Belegen, JustWatch und Titeln ableitet; jede Datei wird einmal gelesen. */
+function abgeleiteteFaelle(datenOrdner: string): { id: number; plattform: string; seit: string }[] {
+  const belege = oder(() => yaml.load(readFileSync(join(datenOrdner, 'dub-confirmed.yaml'), 'utf8')) as Beleg[] | null, null)
+  if (!belege?.length) return []
+  const jw = oder(() => ladeJwAuskunft(datenOrdner), {})
+  const titel = oder(() => JSON.parse(readFileSync(join(dirname(datenOrdner), 'public', 'data', 'titles.json'), 'utf8')) as Beleg[] | Record<string, Beleg>, [])
+  const liste = Array.isArray(titel) ? titel : Object.values(titel)
+  return JW_ABO_PLATTFORMEN.flatMap((plattform) =>
+    [...widerspruchInDaten(belege, jw, plattform), ...laufendeSynchro(belege, liste, plattform, todayIso())].map(([id, fall]) => ({ id, plattform, seit: fall.seit })),
+  )
+}
+
+/** `seit` der offenen Wiedervorlagen im Datenordner: `erneut-melden.yaml`, `tonspur-verdacht.json` und die abgeleiteten Fälle; ohne Dateien leer. */
 export function ladeWiedervorlageSeit(datenOrdner: string): Map<string, string> {
   const raus = new Map<string, string>()
   const merke = (k: string, seit: unknown) => {
@@ -48,6 +75,7 @@ export function ladeWiedervorlageSeit(datenOrdner: string): Map<string, string> 
   } catch {
     /* Ohne Datei kein Verdacht. */
   }
+  for (const f of abgeleiteteFaelle(datenOrdner)) merke(paar(f.id, f.plattform), f.seit)
   return raus
 }
 

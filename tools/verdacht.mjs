@@ -22,13 +22,14 @@
  * (`dub === undefined`). Ein Verdachtsfall hat eines, es ist nur womöglich
  * überholt. Deshalb dieser Umweg statt einer Änderung am Grundfilter.
  */
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import yaml from 'js-yaml'
 import { regeln } from './pruef-bestand.mjs'
 import { ladeNeinFaelle } from '../pipeline/lib/nein-wiedervorlage-lesen.ts'
 import { hoechsteEchteFolge } from '../pipeline/lib/dub-confirmed.ts'
 import { endetOhneDeutsch } from '../pipeline/bau/13-0-stand-vor-hinweis.ts'
+import { jwDeutschSeit, trageDeutschSeitNach } from '../pipeline/lib/jw-deutsch-seit.ts'
 import { todayIso } from '../shared/time.ts'
 
 /**
@@ -185,9 +186,6 @@ export function verdachtsfaelleBisher(wurzel, plattform) {
   return raus
 }
 
-/** JustWatchs Anbietername → unsere Plattform; nur Abo-Angebote zählen. */
-const JW_PLATTFORM = { 'Disney Plus': 'disneyplus', Netflix: 'netflix', 'Amazon Prime Video': 'primevideo' }
-
 /**
  * **Ein altes Nein, dem eine neuere Quelle widerspricht, gehört zurück auf die Prüfliste.**
  *
@@ -198,17 +196,35 @@ const JW_PLATTFORM = { 'Disney Plus': 'disneyplus', Netflix: 'netflix', 'Amazon 
  * Hier wird nicht entschieden, wer recht hat — der Titel kommt auf die Liste, und die nächste
  * Meldung entscheidet.
  *
+ * **„Neuer" heißt: neu gesagt, nicht neu abgerufen** (`jw-deutsch-seit.ts`, 24.12.2026). Bis dahin zählte das Datum des Abrufs,
+ * und Descendants kam alle vier Wochen mit derselben, längst beantworteten Auskunft zurück.
+ *
  * @returns {Map<number, {gegenauskunft: string, seit: string}>}
  */
 export function justwatchWiderspruch(wurzel, plattform) {
   try {
     const belege = yaml.load(readFileSync(resolve(wurzel, 'data/dub-confirmed.yaml'), 'utf8')) ?? []
-    const jw = JSON.parse(readFileSync(resolve(wurzel, 'data/justwatch-audio.json'), 'utf8'))
-    return widerspruchInDaten(belege, jw, plattform)
+    return widerspruchInDaten(belege, ladeJwAuskunft(resolve(wurzel, 'data')), plattform)
   } catch {
     /* Ohne Belege oder JustWatch-Befunde gibt es nichts zu vergleichen. */
     return new Map()
   }
+}
+
+/** `justwatch-audio.json` samt dem belegten Beginn aus `jw-deutsch-seit.yaml` (fehlt die Datei, gilt das Abrufdatum). */
+export function ladeJwAuskunft(datenOrdner) {
+  const jw = JSON.parse(readFileSync(resolve(datenOrdner, 'justwatch-audio.json'), 'utf8'))
+  const nachtrag = resolve(datenOrdner, 'jw-deutsch-seit.yaml')
+  if (existsSync(nachtrag)) trageDeutschSeitNach(jw, yaml.load(readFileSync(nachtrag, 'utf8')))
+  return jw
+}
+
+/** Was unser Beleg sagt, für den Satz in der Erweiterung: nicht verfügbar, kein Deutsch, oder ab welcher Folge es fehlt. */
+function neinStand(b) {
+  if (b.available === false) return 'nicht verfügbar'
+  const letzter = [...(b.dubRanges ?? [])].sort((x, y) => y.to - x.to)[0]
+  if (!letzter) return 'kein Deutsch'
+  return letzter.from === letzter.to ? `Folge ${letzter.to} ohne Deutsch` : `Folge ${letzter.from}–${letzter.to} ohne Deutsch`
 }
 
 /** Der Vergleich von `justwatchWiderspruch` an schon gelesenen Daten. */
@@ -223,12 +239,8 @@ export function widerspruchInDaten(belege, jw, plattform) {
     const juengster = liste.reduce((a, b) => (String(b.checkedAt ?? '') >= String(a.checkedAt ?? '') ? b : a))
     /* Ein Stand mit Bereichsende Nein („Folgen 1-154 ja, 155-170 nein“) ist ein Nein wie `dub: false`: Black Clover hat `dub: true` und endet ohne Deutsch (N-828). */
     if (!endetOhneDeutsch(juengster) && juengster.available !== false) continue
-    const befund = jw[String(id)]
-    const deutsch = (befund?.angebote ?? []).some(
-      (a) => JW_PLATTFORM[a.anbieter] === plattform && a.art === 'FLATRATE' && (a.audio ?? []).includes('de'),
-    )
-    const seit = String(befund?.geprueftAm ?? '')
-    if (deutsch && seit > String(juengster.checkedAt ?? '')) raus.set(id, { gegenauskunft: 'JustWatch', seit })
+    const seit = jwDeutschSeit(jw[String(id)], plattform)
+    if (seit && seit > String(juengster.checkedAt ?? '')) raus.set(id, { gegenauskunft: 'JustWatch', seit, stand: neinStand(juengster) })
   }
   return raus
 }
@@ -362,7 +374,7 @@ export function verdachtHinweis(v) {
       ? `Wiedervorlage: Das „nein“ (zuerst ${messAm}, zuletzt ${zuletztAm}) ist ${zuletztTage} Tage alt — bitte erneut melden`
       : `Wiedervorlage: Das „nein“ vom ${messAm} ist ${alterTage} Tage alt — bitte erneut melden`
   }
-  if (v.gegenauskunft) return `Wiedervorlage: Unser Beleg sagt „nicht da", ${v.gegenauskunft} nennt hier seit ${v.seit} deutschen Ton — bitte erneut melden`
+  if (v.gegenauskunft) return `Wiedervorlage: Unser Beleg sagt „${v.stand ?? 'nicht da'}“, ${v.gegenauskunft} nennt hier seit ${v.seit} deutschen Ton — bitte erneut melden`
   if (v.kanalWiderspruch) {
     return (
       `Wiedervorlage: Die Meldung sagt „kein Deutsch", ${v.kanalWiderspruch} findet deutschen Ton — ` +

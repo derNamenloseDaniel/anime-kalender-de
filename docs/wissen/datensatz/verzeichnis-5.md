@@ -19,3 +19,4 @@ Teile von `docs/wissen/datensatz.md` in der Reihenfolge der Quelle (ungefähr al
 - [Handbeleg „Folge 1–N“ gegen eine jüngere Messung (Overgeared, 24.12.2026)](handbeleg-spanne-gegen-juengere-messung-24-12-2026.md)
 - [Frisch als vertont geführt: sofort in den Bestand (24.12.2026, Titel 202282)](frisch-vertont-aus-dem-katalog-24-12-2026.md)
 - [Prime nennt den Tag jeder Folge (24.12.2026)](prime-nennt-den-tag-jeder-folge-24-12-2026.md)
+- [Volle deutsche Staffel gilt als belegt erschienen (24.12.2026, Thunder 3)](volle-deutsche-staffel-gilt-als-belegt-erschienen-24-12-2026.md)

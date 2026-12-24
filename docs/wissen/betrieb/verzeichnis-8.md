@@ -35,3 +35,4 @@ Teile von `docs/wissen/betrieb.md` in der Reihenfolge der Quelle (ungefähr alt 
 - [Lighthouse: Saison, Entdecken, News, Abo, Verpasst täglich live, Grenzen nachschärfen (23.12.2026)](lighthouse-reiter-live-23-12-2026.md)
 - [Rücknahme trifft nur den Sammler-Lauf, der `main` rot macht (24.12.2026)](zuruecknahme-je-sammler-lauf-24-12-2026.md)
 - [Vorprüfung fährt den Lint der Kette und die Netz-Wache (24.12.2026)](vorpruefung-lint-netz-24-12-2026.md)
+- [Der Newsletter-Worker liefert sich selbst aus (F193, 24.12.2026)](newsletter-worker-liefert-sich-selbst-aus-24-12-2026.md)

@@ -330,7 +330,7 @@ export function verschmelze(a0: DubCheck, b0: DubCheck): DubCheck {
  * Die gemessenen Bereiche einer Zeile. Sind alle Folgen der Seite deutsch, schreibt die Erweiterung kein `dubRanges`, nur die Notiz „Folgen 1–24 mit
  * deutschem Ton“; neben einer Teilmeldung „Folge 12“ blieb sonst allein die Folge 12 stehen (Durarara!! bei ADN, 23.12.2026).
  */
-function gemesseneBereiche(c: DubCheck): DubBereich[] | undefined {
+export function gemesseneBereiche(c: DubCheck): DubBereich[] | undefined {
   if (c.dubRanges?.length) return c.dubRanges
   const bis = c.dub === true ? /^Folgen 1–(\d+) mit deutschem Ton(?: —|$)/.exec(c.note ?? '')?.[1] : undefined
   return bis ? [{ from: 1, to: Number(bis), dub: true }] : undefined

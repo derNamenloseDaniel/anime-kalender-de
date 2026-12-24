@@ -1,11 +1,12 @@
 {
-  "scrapedAt": "2026-12-24T11:02:01.857Z",
+  "scrapedAt": "2026-12-24T13:02:14.703Z",
   "verworfen": {
-    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 8,
+    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 7,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 17,
-    "schon in einem Rubrik-Feed gelesen": 4,
+    "schon in einem Rubrik-Feed gelesen": 5,
+    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 16,
     "Sprachhinweis älter als 45 Tage": 5
   },
   "proposals": [
@@ -53,6 +54,38 @@
         {
           "iso": "2027-01-03",
           "context": "he Princess Knight« umfasst demnach insgesamt 13 Episoden, die ab dem 3. Januar 2027 im japanischen Fernsehen ausgestrahlt und hierzulande b"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Netflix zeigt »Falsche Engel, wahre Liebe?« im Simulcast + Teaser",
+      "articleUrl": "https://www.anime2you.de/news/1089285/netflix-zeigt-falsche-engel-wahre-liebe/",
+      "publishedAt": "2026-12-24",
+      "category": "streaming",
+      "platforms": [
+        "netflix"
+      ],
+      "dates": [
+        {
+          "month": "2027-04",
+          "context": "in Love, You False Angels«) gesichert hat. Wir fassen zusammen. Start im April 2027 Die Romance-Comedy-Serie startet im April 2027 im japani"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Start von »The Demons Are Planning Something Good« + Teaser",
+      "articleUrl": "https://www.anime2you.de/news/1089302/start-von-the-demons-are-planning-something-good/",
+      "publishedAt": "2026-12-24",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "month": "2027-04",
+          "context": "Ma no Monotachi wa Kuwadateru«) wurde heute verkündet, dass die Serie im April 2027 im japanischen Fernsehen startet. Einen Teaser findet ih"
         }
       ],
       "dub": "unklar",

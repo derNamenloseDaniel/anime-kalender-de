@@ -3,11 +3,13 @@
  * wird aufgelistet (Anlass 06.10.2026: vier KSM-Ultimate-Editions am 22.10. fehlten). Nur Auskunft, Exit 0 — übernommen wird von Hand, nach Prüfung von
  * Titel und Staffel.
  *
- * Aufruf: npx tsx pipeline/check-disc-uebersicht.ts [--holen]   (--holen liest die Übersichten live, sonst aus data/proposals/anime2you.json)
+ * Aufruf: npx tsx pipeline/check-disc-uebersicht.ts [--holen]   (--holen liest die Übersichten live, sonst aus data/proposals/anime2you.json;
+ * fehlt dort eine Zeilenliste, ruft es nur mit --abrufen, --holen oder in GitHub Actions ab)
  */
 import { readJson } from './lib/util.ts'
 import { DISC_UEBERSICHT, discAbgleich, leseDiscUebersicht, type DiscZeile } from './lib/disc-uebersicht.ts'
 import { todayIso } from '../shared/time.ts'
+import { verlangeAbruf } from './lib/abruf-sperre.ts'
 
 interface Vorschlag {
   articleUrl: string
@@ -17,6 +19,7 @@ interface Vorschlag {
 
 async function zeilenHolen(v: Vorschlag, live: boolean): Promise<DiscZeile[]> {
   if (!live && v.discZeilen?.length) return v.discZeilen
+  verlangeAbruf('npm run check:disc-uebersicht -- --abrufen', ['--abrufen', '--holen'])
   const res = await fetch(v.articleUrl, { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; anime-kalender.de/1.0; +https://anime-kalender.de)' } })
   return res.ok ? leseDiscUebersicht(await res.text()) : []
 }

@@ -102,12 +102,24 @@ export function filmOhneMehrereFolgen(releases: Release[], titles: Map<number, T
     .map((r) => `"${r.slug}": Film mit ${r.schedule.episodeCount} Folgen`)
 }
 
+/**
+ * Liegt der Termin in einem Jahr vor dem japanischen Start? `jpYear` ist bei AniList das Saisonjahr: Ein Start im Dezember zählt zur Wintersaison des
+ * Folgejahrs (Twisted-Wonderland Staffel 2: Start 23.12.2026, Saisonjahr 2027, Bauabbruch am 24.12.2026). Kennt der Bau den Starttag, zählt dessen Jahr;
+ * sonst belegt ein Dezember-Termin im Jahr davor keinen Widerspruch.
+ */
+export function vorJapanStart(r: Pick<Release, 'year' | 'schedule'>, t: Pick<Title, 'jpYear' | 'jpStartTag'>): boolean {
+  if (!t.jpYear) return false
+  if (t.jpStartTag) return r.year < Math.min(t.jpYear, Number(t.jpStartTag.slice(0, 4)))
+  const dezemberDavor = r.year === t.jpYear - 1 && r.schedule.firstEpisodeDate?.slice(5, 7) === '12'
+  return r.year < t.jpYear && !dezemberDavor
+}
+
 /** DD-14: Die deutsche Fassung erscheint nicht vor der japanischen Erstausstrahlung (westliche Serien und Titel ohne Jahr ausgenommen). */
 export function deutschNichtVorJapan(releases: Release[], titles: Map<number, Title>): string[] {
   const fehler: string[] = []
   for (const r of releases) {
     const t = titles.get(r.titleId)
-    if (t?.jpYear && !t.westlich && r.titleId >= 0 && r.year < t.jpYear) fehler.push(`"${r.slug}": deutsch ${r.schedule.firstEpisodeDate}, Japan erst ${t.jpYear}`)
+    if (t && !t.westlich && r.titleId >= 0 && vorJapanStart(r, t)) fehler.push(`"${r.slug}": deutsch ${r.schedule.firstEpisodeDate}, Japan erst ${t.jpYear}`)
   }
   return fehler
 }

@@ -72,6 +72,7 @@ if (process.argv.includes('--slurp')) process.stdout.write(fs.readFileSync(proce
   schreibe('package.json', { name: 'w', scripts: { 'data:build': 'node bau.cjs' } })
   schreibe('bau.cjs', `const fs = require('node:fs')
 if (process.env.BAU_FEHLT) process.exit(3)
+if (process.env.BASIS_WIDERSPRUCH && process.env.BAU_VERGLEICH !== '1') process.exit(5)
 if (!fs.existsSync('node_modules/probe.txt') || !fs.existsSync('data/cache/anilist-media.json')) process.exit(4)
 fs.mkdirSync('public/data', { recursive: true })
 fs.writeFileSync('public/data/titles.json', fs.readFileSync('bau-ausgabe.json'))
@@ -153,6 +154,10 @@ fs.writeFileSync('public/data/releases.json', '[]')
   assert.equal(bauFehler.status, 1, bauFehler.aus)
   assert.ok(bauFehler.aus.includes('data:build auf der Basis HEAD^1 ist gescheitert'), bauFehler.aus)
   assert.equal(git('worktree', 'list').split('\n').length, 1, 'Worktree nach gescheitertem Bau entfernt')
+  // 4d2. Widerspruch in der Basis (PR 7990: der PR behebt ihn gerade): Die Basis baut im Vergleichsmodus, die Bilanz steht
+  const widerspruch = lauf(['--basis-ref', 'HEAD^1', '--text', join(wurzel, 'pr-text.md'), '--basis-bau'], { umgebung: { BASIS_WIDERSPRUCH: '1', BAU_VERGLEICH: '' } })
+  assert.equal(widerspruch.status, 0, widerspruch.aus)
+  assert.ok(widerspruch.aus.includes('frischer Bau der Basis') && widerspruch.aus.includes('unerklärt 0'), widerspruch.aus)
 
   // 4e. Fahrt-Probe (Zug-Halt 20.12.2026): PR-Sicht grün (2 = gemessen 2), Fahrt-Sicht Summe 3 ≠ 2 → rot mit Fehlerzeile und Bericht; Beschreibung mit Zeile → grün
   const nachtraege = [{ id: 2, body: 'Bilanz: 2 Titel verlieren Händler-Weg', user: { login: 'autor' } }, { id: 3, body: 'Bilanz: 1 Titel verlieren Händler-Weg', user: { login: 'autor' } }]

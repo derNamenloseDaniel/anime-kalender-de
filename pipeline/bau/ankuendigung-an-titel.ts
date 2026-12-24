@@ -1,7 +1,7 @@
 import type { Title } from '../../shared/types.ts'
 import { ankuendigungenLaden } from '../lib/ankuendigungen.ts'
 import { ladeKatalogEintraege } from '../lib/katalog-eingefroren.ts'
-import { titelAusKatalogEintrag } from './katalog-titel.ts'
+import { legeKatalogTitelAn } from './katalog-titel.ts'
 import { log } from '../lib/util.ts'
 
 /**
@@ -17,11 +17,7 @@ export function haengeAnkuendigungAn(titles: Map<number, Title>, jpStart: Map<nu
   for (const [id] of fehlen) {
     const e = katalog.get(id)
     if (!e) continue
-    titles.set(id, { ...titelAusKatalogEintrag(e), ...(e.mal ? { malId: e.mal } : {}) })
-    if (e.start) {
-      jpStart.set(id, e.start)
-      jpStartAnzeige.set(id, e.start)
-    }
+    legeKatalogTitelAn({ titles, jpStart, jpStartAnzeige }, e)
     log(`  Titel mit angekündigter Synchro aus dem Katalog ergänzt: ${id} (${e.t[0] ?? e.t[1]})`)
   }
   for (const [id, a] of ankuendigungen) {

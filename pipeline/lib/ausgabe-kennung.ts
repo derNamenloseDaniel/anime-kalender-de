@@ -131,6 +131,7 @@ export function uebersetzeDatei(name: string, daten: unknown, ak: AkVon): unknow
       return schluessel(daten, ak, (v) => ({ ...(v as object), f: num((v as { f: number }).f, ak) }))
     case 'synonyme.json':
     case 'kino-zuletzt.json':
+    case 'geschichte.json':
     case 'ohne-weg.json':
     case 'folgen/zaehlung.json':
       return schluessel(daten, ak)

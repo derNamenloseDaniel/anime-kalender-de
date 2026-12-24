@@ -83,7 +83,7 @@ const BERICHTIGT: ReadonlyMap<string, readonly string[]> = new Map([
 ])
 
 /** Bestandswächter: Felder, die eine bestehende Meldung gegenüber dem Vorstand (`vorher`) ändert (mit `weiterer`); handgepflegte Arten zählen nicht. */
-export function felderAenderungen(vorher: NewsEintrag[], jetzt: NewsEintrag[]): string[] {
+export function felderAenderungen(vorher: NewsEintrag[], jetzt: NewsEintrag[], entfallen: (e: NewsEintrag, m: NewsMeldung) => boolean = () => false): string[] {
   const alt = new Map<string, NewsMeldung>()
   for (const e of vorher) for (const m of e.meldungen ?? []) alt.set(meldungsKennung(e.am, m.teilId ?? e.titelId, m), m)
   const zeilen: string[] = []
@@ -93,6 +93,8 @@ export function felderAenderungen(vorher: NewsEintrag[], jetzt: NewsEintrag[]): 
       if (!a || !FESTE_ARTEN.has(m.art)) continue
       for (const f of [...FESTE_FELDER, 'weiterer' as const]) {
         if (f === 'hinweis' && m.art === 'angekuendigt') continue
+        /* Ein belegter früherer Stream nimmt „Nach N Jahren“ und die Disc-Dauer weg (Issue 7938); nur das Wegfallen zählt nicht. */
+        if (m[f] === undefined && (f === 'jahre' || f === 'discSeitText') && entfallen(e, m)) continue
         if (BERICHTIGT.get(`${m.art}:${m.release}:${m.datum}`)?.includes(f)) continue
         if (JSON.stringify(a[f]) !== JSON.stringify(m[f])) zeilen.push(`${e.am} ${e.titel} [${m.art} ${m.release ?? m.platform ?? ''}] ${f}: ${JSON.stringify(a[f])} -> ${JSON.stringify(m[f])}`)
       }

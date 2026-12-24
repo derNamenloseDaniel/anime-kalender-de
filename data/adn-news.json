@@ -1,6 +1,41 @@
 {
-  "geholtAm": "2026-12-23T02:03:50.393Z",
+  "geholtAm": "2026-12-24T02:04:53.538Z",
   "artikel": [
+    {
+      "titel": "Reincarnated as a Sword: Staffel 3 offiziell angekündigt!",
+      "url": "https://news.animationdigitalnetwork.com/de/2026/12/23/reincarnated-as-a-sword-staffel-3/",
+      "datum": "2026-12-23",
+      "showIds": [
+        970
+      ]
+    },
+    {
+      "titel": "Nia Liston: The Merciless Maiden enthüllt neues Visual für Teil 2",
+      "url": "https://news.animationdigitalnetwork.com/de/2026/12/23/nia-liston-teil-2-neues-visual-januar-2027/",
+      "datum": "2026-12-23",
+      "showIds": [
+        1431
+      ]
+    },
+    {
+      "titel": "Suikoden: Teil 2 startet am 5. Januar 2027!",
+      "url": "https://news.animationdigitalnetwork.com/de/2026/12/23/suikoden-teil-2-januar-2027-trailer/",
+      "datum": "2026-12-23",
+      "showIds": [
+        1433
+      ]
+    },
+    {
+      "titel": "BLEACH: Neuer Spin-off-Manga für Frühjahr 2027 angekündigt!",
+      "url": "https://news.animationdigitalnetwork.com/de/2026/12/23/bleach-dont-bleach-my-fist-manga-fruehjahr-2027/",
+      "datum": "2026-12-23",
+      "showIds": [
+        197,
+        198,
+        352,
+        361
+      ]
+    },
     {
       "titel": "Dark Gathering Staffel 2: Start im Juli 2027 und erster Teaser!",
       "url": "https://news.animationdigitalnetwork.com/de/2026/12/22/dark-gathering-staffel-2-juli-2027-teaser/",
@@ -530,46 +565,6 @@
       "datum": "2026-07-21",
       "showIds": [
         1351
-      ]
-    },
-    {
-      "titel": "Sci-Fi-Donghua Ringing Fate kommt zu ADN",
-      "url": "https://news.animationdigitalnetwork.com/de/2026/07/20/sci-fi-donghua-ringing-fate-kommt-zu-adn/",
-      "datum": "2026-07-20",
-      "showIds": [
-        1402
-      ]
-    },
-    {
-      "titel": "Entdecke When I Woke Up I Became a Bagel Girl im Stream bei ADN",
-      "url": "https://news.animationdigitalnetwork.com/de/2026/07/13/entdecke-when-i-woke-up-i-became-a-bagel-girl-im-stream-bei-adn/",
-      "datum": "2026-07-13",
-      "showIds": [
-        1337
-      ]
-    },
-    {
-      "titel": "Hyakko: Ein weiterer Anime-Klassiker im Stream bei ADN",
-      "url": "https://news.animationdigitalnetwork.com/de/2026/07/10/hyakko-ein-weiterer-anime-klassiker-im-stream-bei-adn/",
-      "datum": "2026-07-10",
-      "showIds": [
-        1408
-      ]
-    },
-    {
-      "titel": "Entdecke After the Rain ab sofort im Stream bei ADN",
-      "url": "https://news.animationdigitalnetwork.com/de/2026/07/06/entdecke-after-the-rain-ab-sofort-im-stream-bei-adn/",
-      "datum": "2026-07-06",
-      "showIds": [
-        707
-      ]
-    },
-    {
-      "titel": "The Forsaken Saintess: Start des kulinarischen Isekai-Roadtrips",
-      "url": "https://news.animationdigitalnetwork.com/de/2026/07/04/the-forsaken-saintess-start-des-kulinarischen-isekai-roadtrips/",
-      "datum": "2026-07-04",
-      "showIds": [
-        1399
       ]
     }
   ]

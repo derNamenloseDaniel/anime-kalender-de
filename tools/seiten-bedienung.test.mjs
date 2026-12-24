@@ -13,7 +13,7 @@ import { auswahl, bedieneAnsicht, linkUrteil } from './seiten-bedienung/bedienen
 import { ausgenommen, pruefeLayout } from './seiten-bedienung/layout.mjs'
 import { browserPfad, laden, neueSeite, starteBrowser } from './seiten-bedienung/seite.mjs'
 import { gruppen, waehle } from './seiten-bedienung/titel.mjs'
-import { ansichtVon, icsTage } from './seiten-bedienung/verhalten.mjs'
+import { ansichtVon, icsTage, pruefeKalenderZeichen } from './seiten-bedienung/verhalten.mjs'
 import { abarbeiten, bericht, ergebnisDatei, nenne, reihenfolge, sammler } from './seiten-bedienung.mjs'
 
 const reine = () => {
@@ -67,8 +67,7 @@ const rotation = async () => {
   const ausgelassen = await abarbeiten(offen, Date.now() - 1, sammler())
   assert.equal(nenne(ausgelassen), 'Woche 1280, Titelpanel 390 ×2')
   const datei = ergebnisDatei(sammler(), { titel: [], ausgelassen, offen: [], sekunden: 1 })
-  assert.equal(datei.ausgelassen, 3)
-  assert.equal(datei.ausgelassenWas, 'Woche 1280, Titelpanel 390 ×2')
+  assert.deepEqual(datei, { funde: [], zaehler: {}, titel: [], ausgelassen: 3, ausgelassenWas: 'Woche 1280, Titelpanel 390 ×2', offen: [], sekunden: 1 })
 }
 
 const KULISSE = `<!doctype html><html lang="de"><meta name="viewport" content="width=device-width"><body style="margin:0">
@@ -83,6 +82,23 @@ const KULISSE = `<!doctype html><html lang="de"><meta name="viewport" content="w
 <div style="width:700px;height:10px;background:red">Balken</div>
 <div style="position:relative;width:120px;height:60px"><button class="c" id="unten">Unten</button><div style="position:absolute;inset:0"><button style="width:120px;height:60px" onclick="this.after('o')">Oben</button></div></div>
 </body></html>`
+
+/* Zwei Kalender-Knöpfe: eine Ladung je Knopf, keine nach dem letzten. */
+const KALENDER = `<!doctype html><div data-panel="titel"><button aria-label="In den Kalender: A">A</button><button aria-label="In den Kalender: B">B</button><button>Kalenderdatei (.ics)</button></div>
+<script>document.querySelector('div').lastElementChild.onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['DTSTART:20990101'])); a.download = 'x.ics'; a.click() }</script>`
+
+async function kalender(browser, dist) {
+  writeFileSync(join(dist, 'kalender.html'), KALENDER)
+  const { seite } = await neueSeite(browser, { dist, breite: 390 })
+  let ladungen = 0
+  const goto = seite.goto.bind(seite)
+  seite.goto = (adresse, ...rest) => {
+    if (adresse !== 'about:blank') ladungen += 1
+    return goto(adresse, ...rest)
+  }
+  assert.deepEqual(await pruefeKalenderZeichen(seite, 'kalender.html', '2026-12-24'), [])
+  assert.equal(ladungen, 2)
+}
 
 async function kulisse() {
   if (!browserDa('seiten-bedienung.test', { executablePath: () => browserPfad() ?? chromium.executablePath() })) return
@@ -112,6 +128,7 @@ async function kulisse() {
     assert.match(je, /ohne Wirkung a „Tot“/)
     assert.match(je, /nicht klickbar button „Unten“/)
     assert.doesNotMatch(je, /Wirkt|Aus|„An“|Außen|Haken|input|„k“|Oben/)
+    await kalender(browser, dist)
   } finally {
     await browser.close()
     rmSync(dist, { recursive: true, force: true })

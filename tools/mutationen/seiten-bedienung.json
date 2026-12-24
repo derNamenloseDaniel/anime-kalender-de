@@ -1,11 +1,12 @@
 [
   {"name":"Kontrolle (unmutiert)","aenderungen":[],"tests":["node tools/seiten-bedienung.test.mjs","node tools/seiten-bedienung-issue.test.mjs"]},
   {"name":"Rotation: Tag zählt nicht","aenderungen":[{"datei":"tools/seiten-bedienung.mjs","suche":"(tag + v) % SCHEIBEN","ersetze":"v % SCHEIBEN"}],"tests":["node tools/seiten-bedienung.test.mjs"]},
-  {"name":"Rotation: zwei Scheiben","aenderungen":[{"datei":"tools/seiten-bedienung.mjs","suche":"export const SCHEIBEN = 3","ersetze":"export const SCHEIBEN = 2"}],"tests":["node tools/seiten-bedienung.test.mjs"]},
+  {"name":"Rotation: sechs Scheiben","aenderungen":[{"datei":"tools/seiten-bedienung.mjs","suche":"export const SCHEIBEN = 7","ersetze":"export const SCHEIBEN = 6"}],"tests":["node tools/seiten-bedienung.test.mjs"]},
   {"name":"Ausgelassen: nicht gesammelt","aenderungen":[{"datei":"tools/seiten-bedienung.mjs","suche":"ausgelassen.push(a); continue","ersetze":"continue"}],"tests":["node tools/seiten-bedienung.test.mjs"]},
   {"name":"Ausgelassen: Anzahl fehlt","aenderungen":[{"datei":"tools/seiten-bedienung.mjs","suche":"(n > 1 ? `${k} ×${n}` : k)","ersetze":"k"}],"tests":["node tools/seiten-bedienung.test.mjs"]},
   {"name":"Ergebnisdatei: ohne Namen","aenderungen":[{"datei":"tools/seiten-bedienung.mjs","suche":"ausgelassenWas: nenne(ausgelassen)","ersetze":"ausgelassenWas: ''"}],"tests":["node tools/seiten-bedienung.test.mjs"]},
   {"name":"Issue: Ausgelassenes fehlt","aenderungen":[{"datei":"tools/seiten-bedienung/issue.mjs","suche":"(lauf.ausgelassenWas ? [","ersetze":"(false ? ["}],"tests":["node tools/seiten-bedienung-issue.test.mjs"]},
+  {"name":"Tagesscheibe: Grenze","aenderungen":[{"datei":"tools/seiten-bedienung.mjs","suche":"ausgelassen.length < Math.ceil","ersetze":"ausgelassen.length <= Math.ceil"}],"tests":["node tools/seiten-bedienung.test.mjs"]},
   {"name":"Klick: kein Neuladen","aenderungen":[{"datei":"tools/seiten-bedienung/bedienen.mjs","suche":"    frisch = false\n","ersetze":""}],"tests":["node tools/seiten-bedienung.test.mjs"]},
   {"name":"Klick: immer neu laden","aenderungen":[{"datei":"tools/seiten-bedienung/bedienen.mjs","suche":"if (!frisch) await start()","ersetze":"await start()"}],"tests":["node tools/seiten-bedienung.test.mjs"]}
 ]

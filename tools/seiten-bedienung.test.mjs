@@ -14,7 +14,7 @@ import { ausgenommen, pruefeLayout } from './seiten-bedienung/layout.mjs'
 import { browserPfad, laden, neueSeite, starteBrowser } from './seiten-bedienung/seite.mjs'
 import { gruppen, waehle } from './seiten-bedienung/titel.mjs'
 import { ansichtVon, icsTage, pruefeKalenderZeichen } from './seiten-bedienung/verhalten.mjs'
-import { abarbeiten, bericht, ergebnisDatei, nenne, reihenfolge, sammler } from './seiten-bedienung.mjs'
+import { abarbeiten, bericht, ergebnisDatei, nenne, reihenfolge, sammler, zeitAus } from './seiten-bedienung.mjs'
 
 const reine = () => {
   const zeilen = Array.from({ length: 9 }, (_, n) => ({ n, art: 'karte' }))
@@ -50,22 +50,26 @@ const berichtOhneDoppel = () => {
   assert.deepEqual(bericht(s), ['ohne Wirkung: y — News 390', 'Tippziel: x — Woche 320, News 390'])
 }
 
-/* Zeit reicht nur für ein Drittel: Über drei Tage kommt trotzdem jeder Auftrag dran, und das Ausgelassene wird benannt. */
+/* Zeit reicht nur für ein Siebtel: Über eine Woche kommt trotzdem jeder Auftrag dran, und das Ausgelassene wird benannt. */
 const rotation = async () => {
   const gelaufen = new Set()
   const liste = Array.from({ length: 10 }, (_, n) => ({ ansicht: 'A', breite: n, lauf: async () => gelaufen.add(n) }))
-  const tage = ['2026-12-24', '2026-12-25', '2026-12-26']
+  const tage = ['24', '25', '26', '27', '28', '29', '30'].map((t) => `2026-12-${t}`)
   for (const tag of tage) {
     const heute = reihenfolge(liste, tag)
     assert.equal(new Set(heute).size, 10)
-    for (const a of heute.slice(0, 4)) await a.lauf()
+    for (const a of heute.slice(0, 2)) await a.lauf()
   }
   assert.equal(gelaufen.size, 10)
-  assert.deepEqual(reihenfolge(liste, '1970-01-01').map((a) => a.breite), [0, 3, 6, 9, 1, 4, 7, 2, 5, 8])
-  assert.deepEqual(reihenfolge(liste, '1970-01-02').map((a) => a.breite), [1, 4, 7, 2, 5, 8, 0, 3, 6, 9])
+  assert.deepEqual(reihenfolge(liste, '1970-01-01').map((a) => a.breite), [0, 7, 1, 8, 2, 9, 3, 4, 5, 6])
+  assert.deepEqual(reihenfolge(liste, '1970-01-02').map((a) => a.breite), [1, 8, 2, 9, 3, 4, 5, 6, 0, 7])
   const offen = [{ ansicht: 'Woche', breite: 1280 }, { ansicht: 'Titelpanel', breite: 390 }, { ansicht: 'Titelpanel', breite: 390 }].map((a) => ({ ...a, lauf: async () => assert.fail('nach dem Ende begonnen') }))
   const ausgelassen = await abarbeiten(offen, Date.now() - 1, sammler())
   assert.equal(nenne(ausgelassen), 'Woche 1280, Titelpanel 390 ×2')
+  assert.equal(zeitAus(14, ausgelassen, []), 'Zeit aus: 3 von 14 Aufträgen nicht begonnen (Woche 1280, Titelpanel 390 ×2); offen: –')
+  assert.match(zeitAus(3, ausgelassen, ['Abo 390: 2 Elemente']), /offen: Abo 390: 2 Elemente; Tagesscheibe unvollständig$/)
+  /* Genau ein Siebtel begonnen reicht. */
+  assert.doesNotMatch(zeitAus(4, ausgelassen, []), /unvollständig/)
   const datei = ergebnisDatei(sammler(), { titel: [], ausgelassen, offen: [], sekunden: 1 })
   assert.deepEqual(datei, { funde: [], zaehler: {}, titel: [], ausgelassen: 3, ausgelassenWas: 'Woche 1280, Titelpanel 390 ×2', offen: [], sekunden: 1 })
 }

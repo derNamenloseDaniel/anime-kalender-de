@@ -37,9 +37,9 @@ for (const [art, e] of Object.entries(gut)) {
   pruefe(`${art}: vollständig ist in Ordnung`, fehlerAm(e).length === 0)
   pruefe(`${art}: ohne sources ein Fehler`, fehlerAm({ ...e, sources: [] }).some((f) => f.startsWith('sources')))
 }
-pruefe('unbekannte Art', fehlerAm(roh('neu')).some((f) => f.startsWith('unbekannte art')))
+pruefe('unbekannte Art', fehlerAm(roh('neu')).join() === 'unbekannte art neu')
 pruefe('kein Tag', fehlerAm(roh('lief', { am: '2023-02' })).length === 1)
-pruefe('unbekannte Plattform', fehlerAm(roh('lief', { platform: 'xy' })).length === 1)
+pruefe('unbekannte Plattform', fehlerAm(roh('lief', { platform: 'xy' })).join() === 'unbekannte platform xy')
 pruefe('ohne platform', fehlerAm(roh('lief', { platform: undefined })).length === 1)
 pruefe('disc ohne ausgabe', fehlerAm({ ...gut.disc, ausgabe: undefined }).length === 1)
 pruefe('Magazin ohne Zitat', fehlerAm(roh('abgang', { zitat: undefined })).length === 1)
@@ -73,16 +73,22 @@ pruefe('Reihenfolge: neuestes zuerst, Messung unter ihrem Eintrag', liste.map((g
 pruefe('Beleg trägt Adresse, Name, Veröffentlichung', liste[3]!.beleg.url === URL_A && liste[3]!.beleg.name === 'anime2you.de' && liste[3]!.beleg.veroeffentlichtAm === '2023-01-25')
 pruefe('ordneGeschichte ordnet jede Eingabefolge gleich', ordneGeschichte([...liste].reverse()).map((g) => g.art).join() === 'rueckkehr,messung,disc,lief')
 pruefe('fruehereStreams: nur vor dem Tag, ohne Disc', fruehereStreams(geschichten, 7, '2023-02-10').length === 1 && fruehereStreams(geschichten, 7, '2023-02-09').length === 0)
-let wirft = false
-try {
-  leseGeschichten("- anilistId: 7\n  eintraege:\n    - { art: lief, am: '2023-02-09', platform: primevideo }\n")
-} catch {
-  wirft = true
+const abbruch = (yaml: string): string => {
+  try {
+    return `gelesen: ${JSON.stringify(leseGeschichten(yaml))}`
+  } catch (e) {
+    return (e as Error).message
+  }
 }
-pruefe('ein Eintrag ohne sources bricht ab', wirft)
+pruefe('ein Eintrag ohne sources bricht ab und nennt Titel, Tag und Mangel', abbruch("- anilistId: 7\n  eintraege:\n    - { art: lief, am: '2023-02-09', platform: primevideo }\n") === 'data/titel-geschichte.yaml: 7 2023-02-09: sources fehlt; 7 2023-02-09: zitat oder veroeffentlichtAm fehlt')
+pruefe('ein Titel ohne anilistId bricht ab, gekürzt genannt', abbruch(`- titel: ${'x'.repeat(100)}\n`) === `data/titel-geschichte.yaml: anilistId fehlt: {"titel":"${'x'.repeat(70)}`)
+pruefe('ein Tag ohne Anführungszeichen bleibt Text', leseGeschichten(`- anilistId: 7\n  eintraege:\n    - { art: disc, am: 2023-05-19, ausgabe: DVD, sources: ['${URL_A}'] }\n`)[7]![0]!.am === '2023-05-19')
 pruefe('Kennung wird in die Ausgabe-Kennung übersetzt', Object.keys(uebersetzeDatei('geschichte.json', { 7: [] }, (id) => id + 1000) as object).join() === '1007')
 const ausYaml = leseGeschichten(`- anilistId: 7\n  eintraege:\n    - { art: abgang, am: '2026-03-03', etwa: true, platform: primevideo, sources: ['${URL_A}'], zitat: auf Deutsch, veroeffentlichtAm: '2026-02-01' }\n`)[7]!
 pruefe('etwa kommt in der Ausgabe an', ausYaml[0]!.etwa === true && liste.every((g) => g.etwa === undefined))
+const bemerkt = leseGeschichten(`- anilistId: 7\n  eintraege:\n    - { art: abgang, am: '2026-09-20', spaetestens: true, platform: netflix, sources: ['${URL_A}'], zitat: weg, veroeffentlichtAm: '2026-09-20' }\n`)[7]!
+pruefe('spaetestens kommt in der Ausgabe an', bemerkt[0]!.spaetestens === true && liste.every((g) => g.spaetestens === undefined))
+pruefe('der Messtag steht nur am Beleg der Messung', liste.map((g) => g.beleg.gemessenAm ?? '-').join() === '-,2026-12-23,-,-')
 
 console.log('\nMeldungen: „erstmals“ und „Nach N Jahren“ entfallen')
 const meldung = (m: Partial<NewsMeldung>): NewsMeldung => ({ art: 'angekuendigt', platform: 'primevideo', datum: '2026-12-21', ...m })
@@ -93,6 +99,12 @@ const mitJahren = meldung({ jahre: 12, discSeitText: '3 Jahren', weiterer: true 
 pruefe('„Nach N Jahren“ und Disc-Dauer weg, weiterer bleibt', nach(mitJahren).jahre === undefined && nach(mitJahren).discSeitText === undefined && nach(mitJahren).weiterer === true)
 pruefe('der Satz sagt kein „endlich“ mehr', !newsSatz(nach(mitJahren)).includes('endlich') && newsSatz(mitJahren).includes('endlich'))
 pruefe('anderer Titel bleibt', nach(mitJahren, geschichten, 8).jahre === 12)
+const teil = { ...mitJahren, teilId: 7 }
+pruefe('die Staffel der Meldung zählt, nicht der Titel des Eintrags', nach(teil, geschichten, 8).jahre === undefined && nach({ ...mitJahren, teilId: 8 }).jahre === 12)
+const berichtigt = ohneWiderlegteErstmaligkeit([eintrag(mitJahren)], geschichten)[0]!
+pruefe('der Eintrag selbst bleibt', berichtigt.titelId === 7 && berichtigt.am === '2026-12-21' && berichtigt.slug === 't')
+const belegt = fruehererStreamBelegt(geschichten)
+pruefe('Urteil: Ankündigung nach ihrem Termin, neu nach dem Tag des Eintrags', !belegt(eintrag(mitJahren), meldung({ datum: '2023-02-09' })) && belegt(eintrag(mitJahren), meldung({ art: 'neu', datum: '2023-02-09' })) && !belegt(eintrag(mitJahren, 7, '2023-02-09'), meldung({ art: 'neu' })))
 pruefe('Stream erst nach dem Tag: bleibt', nach(meldung({ jahre: 12, datum: '2023-02-09' })).jahre === 12)
 const nurDisc = { 7: liste.filter((g) => g.art === 'disc') }
 pruefe('eine Disc ist kein früherer Stream', nach(mitJahren, nurDisc).jahre === 12)
@@ -111,6 +123,8 @@ const vorher = [eintrag(meldung({ jahre: 12 }))]
 const jetzt = [eintrag(meldung({}))]
 pruefe('Wächter: belegtes Wegfallen ist kein Fehler', felderAenderungen(vorher, jetzt, fruehererStreamBelegt(geschichten)).length === 0)
 pruefe('Wächter: ohne Geschichte rot', felderAenderungen(vorher, jetzt).length === 1)
+pruefe('Wächter: auch die Disc-Dauer darf wegfallen, „auch bei“ nicht', felderAenderungen([eintrag(meldung({ discSeitText: '3 Jahren' }))], jetzt, belegt).length === 0 && felderAenderungen([eintrag(meldung({ weiterer: true }))], jetzt, belegt).length === 1)
+pruefe('Wächter: die Staffel der Meldung zählt', felderAenderungen([eintrag(teil, 8)], [eintrag({ ...teil, jahre: undefined, discSeitText: undefined }, 8)], belegt).length === 0)
 pruefe('Wächter: andere Zahl bleibt rot', felderAenderungen(vorher, [eintrag(meldung({ jahre: 11 }))], fruehererStreamBelegt(geschichten)).length === 1)
 
 console.log('\nPanel')
@@ -128,10 +142,12 @@ const voll = html(liste)
 const saetze = ['Laut anime2you.de zurück bei Prime Video, auf Deutsch', 'Prime Video führt nur Japanisch', 'Auf Blu-ray erschienen', 'Laut anime2you.de auf Deutsch bei Prime Video (Aniverse)']
 pruefe('alle vier stehen offen, in Reihenfolge', saetze.every((s, i) => voll.indexOf(s) > (i ? voll.indexOf(saetze[i - 1]!) : 0)))
 pruefe('Marken je Art', ['Rückkehr', 'Nachgeprüft', 'Disc', 'Start'].every((m) => voll.includes(`>${m}</span>`)))
+const FARBEN = { lief: 'gut', abgang: 'leise', rueckkehr: 'info', disc: 'favorit', messung: 'warnung' }
+const abgang: GeschichteEintrag = { art: 'abgang', am: '2026-09-20', platform: 'netflix', beleg: { url: URL_A, name: 'anime2you.de' } }
+for (const g of [...liste, abgang]) pruefe(`Farbe je Art: ${g.art}`, new RegExp(`<span[^>]*rounded-full[^>]*bg-ak-${FARBEN[g.art]}[" -]`).test(html([g])) && new RegExp(`<span[^>]*font-semibold[^>]*text-ak-${FARBEN[g.art]}[" -]`).test(html([g])))
 pruefe('Erstausgabe nicht doppelt', !voll.includes('Verlag X'))
 pruefe('Erstausgabe auch bei kurzer Geschichte nicht doppelt', !html(liste.filter((g) => g.art === 'disc')).includes('Verlag X'))
 pruefe('ohne Disc in der Geschichte bleibt die Erstausgabe', html(liste.filter((g) => g.art !== 'disc')).includes('Verlag X'))
-const abgang: GeschichteEintrag = { art: 'abgang', am: '2026-09-20', platform: 'netflix', beleg: { url: URL_A, name: 'anime2you.de' } }
 pruefe('Abgang mit Tag', html([abgang]).includes('Laut anime2you.de nicht mehr bei Netflix'))
 pruefe('Abgang ohne genauen Tag', html([{ ...abgang, spaetestens: true }]).includes('Seit spätestens 20.09.2026 nicht mehr bei Netflix'))
 const sechs = html([...liste, { ...abgang, am: '2021-01-01' }, { ...abgang, am: '2020-01-01', platform: 'disneyplus' }])
@@ -146,6 +162,8 @@ console.log('\nSeiten-Detektiv DD-56')
 const bestandVon = (m: NewsMeldung, g = geschichten) => ({ titles: [{ id: 7, slug: 't-7', titleDe: 'Sieben' }], news: [eintrag(m)], geschichten: g }) as never
 const fund = erstmalsTrotzGeschichte(bestandVon(mitJahren))
 pruefe('„Nach N Jahren“ trotz früherem Stream ist ein Fund', fund.id === 'DD-56' && fund.geprueft === 1 && fund.treffer.length === 1 && fund.treffer[0]!.ort === '/t/t-7/' && fund.treffer[0]!.text.startsWith('Sieben'))
+pruefe('Fund nennt Schlüssel, Regel und Folge', fund.treffer[0]!.schluessel === '7|2026-12-21|angekuendigt' && fund.name === 'Meldung sagt „neu“ trotz früherem deutschem Stream' && fund.folge === 'Besucher liest „erstmals“ oder „endlich“ zu etwas, das es schon gab')
+pruefe('die Staffel der Meldung zählt', erstmalsTrotzGeschichte(bestandVon({ ...mitJahren, teilId: 8 })).treffer.length === 0)
 pruefe('ohne Geschichte kein Fund', erstmalsTrotzGeschichte(bestandVon(mitJahren, {})).treffer.length === 0)
 pruefe('berichtigte Meldung zählt nicht', erstmalsTrotzGeschichte(bestandVon(nach(mitJahren))).geprueft === 0)
 

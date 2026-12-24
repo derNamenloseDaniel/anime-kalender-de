@@ -76,7 +76,7 @@ pruefe('Bau: Folgenlisten aus folgenListen(titles) an alle drei Aufrufer', bauFe
 const mutanten: [string, string, string][] = [
   ['leere Titelkarte', 'folgenListen(titles)', 'folgenListen(new Map())'],
   ['Bindung umbenannt', 'const tvFolgenListen = ', 'const tvFolgen = '],
-  ['Argument fehlt bei sendungNeuZuordnen', 'sendungNeuZuordnen(tvGehalten, titles, tvFolgenListen)', 'sendungNeuZuordnen(tvGehalten, titles)'],
+  ['Argument fehlt bei sendungenZuordnen', 'sendungenZuordnen(tvGehalten, titles, releases, tvFolgenListen)', 'sendungenZuordnen(tvGehalten, titles, releases)'],
   ['Argument fehlt bei sendungenHalten', 'todayIso(), tvFolgenListen)', 'todayIso())'],
   ['Argument fehlt bei releasesAusTvProgramm', 'releases, tvFolgenListen)', 'releases)'],
   ['falsches Argument bei sendungenAnhaengen', 'addDays(todayIso(), -1), tvFolgenListen)', 'addDays(todayIso(), -1), tvZugeordnet)'],

@@ -25,6 +25,7 @@ import { folgenKern } from '../../shared/folgen-zuordnung.ts'
 import { warn } from './util.ts'
 import { ersatzNummerGilt } from './tv-folgen-ersatz.ts'
 import { doppelfolgeNummer } from './tv-doppelfolge.ts'
+import { sendungenZuordnen } from './tv-staffelwechsel.ts'
 
 /**
  * Folgenlisten je Titel. Ohne `url` ist `seite` eine Wikipedia-Seite; mit `url` stammt die
@@ -49,7 +50,7 @@ export type WikiListen = Record<string, {
  * `relativ`: gezählt ab der ersten Folge der Liste (Wikipedia-Seiten zählen teils
  * franchiseweit); eine RTL+-Liste zählt schon selbst ab Staffel 1 Folge 1.
  */
-function nummernNachTitel(folgen: WikiFolge[], relativ: boolean): Map<string, number> {
+export function nummernNachTitel(folgen: WikiFolge[], relativ: boolean): Map<string, number> {
   const erste = relativ ? Math.min(...folgen.map((f) => f.nr)) : 1
   const aus = new Map<string, number>()
   const doppelt = new Set<string>()
@@ -213,7 +214,7 @@ export function sendungenAnhaengen(
         const ersatz = ersatzNr !== undefined && ersatzNummerGilt(eigene!.ersatz!, ersatzNr, s.folge!) ? ersatzNr : undefined
         const vorspannOhne = s.nummernAus !== undefined && s.folge ? s.folge.replace(VORSPANN, '') : s.folge
         const adn = s.folge ? adnNummer(eigene?.adn, s.folge) : undefined
-        const nr = vorspannOhne ? (nummerFuer(nummern, vorspannOhne) ?? ersatz ?? adn ?? nummerAusMutter(wiki[String(s.nummernAus)], vorspannOhne)) : undefined
+        const nr = s.staffelFolge ?? (vorspannOhne ? (nummerFuer(nummern, vorspannOhne) ?? ersatz ?? adn ?? nummerAusMutter(wiki[String(s.nummernAus)], vorspannOhne)) : undefined)
         // Doppelfolge „A / B“: Nummer der ersten Hälfte, aber nach der Nummer der ganzen Folge (`tv-doppelfolge.ts`).
         const doppel = vorspannOhne ? doppelfolgeNummer(vorspannOhne, (h) => nummerFuer(nummern, h)) : undefined
         /*
@@ -454,7 +455,7 @@ function nummeriereGruppe(
   const erste = liste[0]!
   let title = titles.get(erste.titleId)!
   const nummern = wikiListe?.folgen.length ? nummernNachTitel(wikiListe.folgen, !wikiListe.url) : undefined
-  const direkt = liste.map((s) => (s.folge ? nummerFuer(nummern, s.folge) : undefined))
+  const direkt = liste.map((s) => s.staffelFolge ?? (s.folge ? nummerFuer(nummern, s.folge) : undefined))
   /* Teilzuordnung (04.12.2026): Treffer behalten ihre Folge. Ein von Hand gepflegter Termin verlangt weiter jede Sendung (`nurVollstaendig`, `belegeHandTermine`). */
   /* Mindestens jede zweite Sendung muss treffen: darunter fehlt die Gegenkontrolle der Gesamtzuordnung, und es gingen viele Sichtungen verloren (Super Wings 16 von 85, Dororo 10 von 24; gemessen 04.12.2026). */
   const genuegt = (z: (number | undefined)[]): boolean => {
@@ -572,13 +573,14 @@ export function releasesAusTvProgramm(
   wiki: WikiListen = {},
   nurVollstaendig = false,
 ): Release[] {
-  sendungen = einzelsendungenBeiSerien(sendungNeuZuordnen(sendungen, titles, wiki), titles, wiki).behalten
+  sendungen = einzelsendungenBeiSerien(sendungenZuordnen(sendungen, titles, vorhanden, wiki), titles, wiki).behalten
   const belegt = handStart(vorhanden)
   const gruppen = gruppiereSendungen(sendungen, titles, belegt)
   const aus: Release[] = []
   for (const liste of gruppen.values()) {
     liste.sort((a, b) => a.start.localeCompare(b.start))
-    const wikiListe = wiki[String(liste[0]!.titleId)]
+    /* Nach dem Staffelwechsel zählt die Liste des gemeldeten Titels, sie steht auch als Quelle am Termin (`tv-staffelwechsel.ts`). */
+    const wikiListe = wiki[String(liste.find((s) => s.staffelFolge)?.nummernAus ?? liste[0]!.titleId)]
     aus.push(tvReleaseAusGruppe(liste, nummeriereGruppe(liste, titles, belegt, gruppen, wikiListe, nurVollstaendig), wikiListe))
   }
   return einzigeJeSlug(aus)

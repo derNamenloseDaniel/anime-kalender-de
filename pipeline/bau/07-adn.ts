@@ -9,6 +9,7 @@ import {
   ordneBloeckeZuStaffeln,
   alsEinBlock,
   blockPasstInTitel,
+  istZwischenfolge,
 } from '../lib/adn.ts'
 import { readJson, log, warn, ROOT } from '../lib/util.ts'
 import { ausreisserAusArchiv, ohneAusreisser } from '../lib/adn-ausreisser.ts'
@@ -16,6 +17,7 @@ import { normalizeTitle } from '../lib/crunchyroll.ts'
 import { adnSlug, adnBlockName, fskFromAdnAge, adnHinweis, werkTitel } from './titel-hilfen.ts'
 import { ADN_CALENDAR_URL, adnKatalogUrl } from './grundlagen.ts'
 import { todayIso } from '../../shared/time.ts'
+import { zuordnungUeberGeteilteSeite } from './adn-geteilte-seite.ts'
 import { artikelJeShow, type AdnNews } from '../lib/adn-news.ts'
 import { terminSpanne } from '../lib/adn-spanne.ts'
 import { ergaenzeTeilnamen } from './adn-teilnamen.ts'
@@ -197,6 +199,11 @@ function bloeckeUndZuordnungen(show: AdnData['shows'][number], serienTitel: Titl
     bloecke = [alsEinBlock(show)]
     zuordnungen = ordneBloeckeZuStaffeln(bloecke, staffeln)
   }
+  /* Eine nur ungefähr passende Staffel (`unscharf`) ist schwächer als die Summe, die auf der gemeinsamen Seite genau aufgeht. */
+  if (bloecke.length === 1 && (!zuordnungen[0]!.teile.length || zuordnungen[0]!.unscharf)) {
+    const geteilt = zuordnungUeberGeteilteSeite(show, bloecke[0]!, serienTitel, titles)
+    if (geteilt) zuordnungen = [geteilt]
+  }
   return { bloecke, zuordnungen }
 }
 
@@ -239,7 +246,7 @@ export function adnRelease(a: {
   const { lauf, show, block, abschnitt, zuordnung, folgen, first, letzte } = a
   const { teile, unscharf } = zuordnung
   const title = abschnitt.title
-  const anzahl = new Set(folgen.map((e) => e.episode ?? e.url)).size
+  const anzahl = new Set(folgen.filter((e) => !istZwischenfolge(e)).map((e) => e.episode ?? e.url)).size
   /* Lesbarer Artikel, falls ADN einen zur Serie veröffentlicht hat. */
   const artikel = lauf.artikelProShow.get(show.showId)
   return {
@@ -317,7 +324,8 @@ function verarbeiteAbschnitt(lauf: AdnLauf, show: AdnShow, zuordnung: Blockzuord
   if (title) lauf.belegteTitel.add(title.id)
   // Nur wenn es bei einem einzigen Block bleibt, behält das Release seinen
   // alten Slug — geteilte Links und Merklisten sollen nicht ins Leere laufen.
-  const slug = adnSlug(show.showId, block, teile.length > 1 ? title?.id : undefined, bloecke.length === 1)
+  const alteAdresse = teile.length < 2 || (zuordnung.geteilteSeite && abschnitt === teile[0])
+  const slug = adnSlug(show.showId, block, alteAdresse ? undefined : title?.id, bloecke.length === 1)
   if (lauf.seenSlugs.has(slug)) return
   lauf.seenSlugs.add(slug)
 

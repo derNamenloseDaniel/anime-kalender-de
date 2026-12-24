@@ -1,0 +1,11 @@
+[
+  {"name":"Kappung: Nein hinter der Folgenzahl bleibt","aenderungen":[{"datei":"pipeline/lib/folgenbereiche.ts","suche":"(summenseite || !b.dub)","ersetze":"summenseite"}],"tests":["npx tsx pipeline/check-fetch-pruefungen-staffelzahl.ts"]},
+  {"name":"Kappung: auch ein Ja knapp dahinter fällt","aenderungen":[{"datei":"pipeline/lib/folgenbereiche.ts","suche":"(summenseite || !b.dub)","ersetze":"true"}],"tests":["npx tsx pipeline/check-logic.ts"]},
+  {"name":"Kappung: nur noch das Nein, Summenseite vergessen","aenderungen":[{"datei":"pipeline/lib/folgenbereiche.ts","suche":"(summenseite || !b.dub)","ersetze":"!b.dub"}],"tests":["npx tsx pipeline/check-logic.ts"]},
+  {"name":"Kappung: Ja statt Nein","aenderungen":[{"datei":"pipeline/lib/folgenbereiche.ts","suche":"(summenseite || !b.dub)","ersetze":"(summenseite || b.dub)"}],"tests":["npx tsx pipeline/check-logic.ts"]},
+  {"name":"Kappung: letzte Folge zählt schon als dahinter","aenderungen":[{"datei":"pipeline/lib/folgenbereiche.ts","suche":"b.bis > folgen && (","ersetze":"b.bis >= folgen && ("}],"tests":["npx tsx pipeline/check-logic.ts"]},
+  {"name":"Kappung: Ja hinter der Folgenzahl weggefiltert","aenderungen":[{"datei":"pipeline/lib/folgenbereiche.ts","suche":".filter((b) => b.von <= folgen || !kappen(b))","ersetze":".filter((b) => b.von <= folgen)"}],"tests":["npx tsx pipeline/check-logic.ts"]},
+  {"name":"Kappung: Bereich dahinter bleibt stehen","aenderungen":[{"datei":"pipeline/lib/folgenbereiche.ts","suche":".filter((b) => b.von <= folgen || !kappen(b))","ersetze":".filter(() => true)"}],"tests":["npx tsx pipeline/check-logic.ts"]},
+  {"name":"Handzeilen: Quarantäne unbeachtet","aenderungen":[{"datei":"pipeline/lib/tmdb-hand-bestand.ts","suche":"JSON.parse(lies('public/data/meta.json')) as Partial<DataMeta>","ersetze":"{}"}],"tests":["npx tsx pipeline/check-tmdb-reihenfremd.ts"]},
+  {"name":"Handzeilen: fehlender Titel fällt nicht auf","aenderungen":[{"datei":"pipeline/lib/tmdb-hand-bestand.ts","suche":"ohneTitel.length === 0","ersetze":"true"}],"tests":["npx tsx pipeline/check-tmdb-reihenfremd.ts"]}
+]

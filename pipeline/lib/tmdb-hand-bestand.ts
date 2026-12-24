@@ -3,7 +3,8 @@
  * (`lies` liefert den Text einer Datei relativ zum Repo), damit ein Test die Verdrahtung samt Warnzeile mit Fixtures fahren kann.
  */
 import yaml from 'js-yaml'
-import type { Title } from '../../shared/types.ts'
+import type { DataMeta, Title } from '../../shared/types.ts'
+import { mitZurueckgestellten } from './quarantaene.ts'
 import { uebernimmVonHand, type HandCacheEintrag } from './tmdb-von-hand.ts'
 import { geteilteFilmeWarnzeile, geteilteFilmGruppen, reihenfremdImBestand } from './tmdb-eindeutig.ts'
 
@@ -49,11 +50,10 @@ export function pruefeTmdbHandBestand(lies: (datei: string) => string, pruefeEin
   // Neue geteilte Filmteile (Kitaro-Kandidaten) warnen nur: die Beteiligten verlieren ihre TMDB-Angaben ohnehin, eine falsche Aussage kommt nicht live.
   const filmWarnung = geteilteFilmeWarnzeile(geteilteFilmGruppen(tmdbCache, (id) => bestand.has(Number(id))))
   if (filmWarnung) ausgabe(filmWarnung)
-  pruefe(
-    'jede AniList-Kennung steht im Bestand',
-    eintraege.every((e) => bestand.has(e.anilistId)),
-    eintraege.filter((e) => !bestand.has(e.anilistId)).map((e) => e.anilistId),
-  )
+  // Zurückgestellt ist nicht verloren: Sonst macht ein einziger zurückgestellter Titel mit Handzeile den ganzen Bau rot (21258, 24.12.2026).
+  const bekannt = mitZurueckgestellten(new Set(bestand.keys()), JSON.parse(lies('public/data/meta.json')) as Partial<DataMeta>)
+  const ohneTitel = eintraege.filter((e) => !bekannt.has(e.anilistId)).map((e) => e.anilistId)
+  pruefe('jede AniList-Kennung steht im Bestand', ohneTitel.length === 0, ohneTitel)
   // Ein Titel ohne eigenen TMDB-Eintrag trägt kein Plakat (Kitaro 10019697: es war das des Originals); die Handzeile räumt es ab, die Plakatläufe sparen ihn aus.
   const plakate = JSON.parse(lies('data/tmdb-poster.json')) as Record<string, unknown>
   const ohneMitPlakat = eintraege.filter((e) => e.ohne && e.anilistId in plakate).map((e) => e.anilistId)

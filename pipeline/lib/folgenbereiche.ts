@@ -74,14 +74,18 @@ export const KAPPUNG_AB_UEBERSCHREITUNG = 3
 /**
  * Kappt Bereiche auf die Folgenzahl des Titels, wenn sie sie um `KAPPUNG_AB_UEBERSCHREITUNG` oder mehr überschreiten: Eine Summenseite
  * (Haikyu!! Staffel 4, 27 Folgen) zählt durch, für einen Titel allein wäre „Folge 14–25" bei 13 Folgen eine Aussage über fremde Folgen.
+ * Ein Nein hinter der Folgenzahl fällt immer weg: Prime führt eine Zusatzfolge als letzte Nummer der Staffel („OVA (OmU)“ als Folge 13 von
+ * 12, Die rothaarige Schneeprinzessin 2, 24.12.2026), und ohne Deutsch sagt sie nichts über den Titel. Ein Ja bleibt stehen (oben).
  * Ohne bekannte Folgenzahl bleibt alles stehen.
  */
 export function begrenzeAufFolgenzahl(bereiche: Folgenbereich[], folgen: number | null | undefined): Folgenbereich[] {
   if (!folgen || folgen < 1) return bereiche
-  if (!bereiche.some((b) => b.bis >= folgen + KAPPUNG_AB_UEBERSCHREITUNG)) return bereiche
+  const summenseite = bereiche.some((b) => b.bis >= folgen + KAPPUNG_AB_UEBERSCHREITUNG)
+  const kappen = (b: Folgenbereich) => b.bis > folgen && (summenseite || !b.dub)
+  if (!bereiche.some(kappen)) return bereiche
   return bereiche
-    .filter((b) => b.von <= folgen)
-    .map((b) => (b.bis <= folgen ? b : { ...b, bis: folgen, belegt: b.belegt.filter((f) => f <= folgen) }))
+    .filter((b) => b.von <= folgen || !kappen(b))
+    .map((b) => (kappen(b) ? { ...b, bis: folgen, belegt: b.belegt.filter((f) => f <= folgen) } : b))
 }
 
 /**

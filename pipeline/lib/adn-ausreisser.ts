@@ -13,6 +13,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
 import { resolve } from 'node:path'
+import { ladeUngeklaerteFolgen } from './adn-ungeklaert.ts'
 
 export interface AusreisserVideo {
   id?: number
@@ -67,10 +68,10 @@ export function videoIdAusAdresse(url: string): number | undefined {
   return treffer ? Number(treffer[1]) : undefined
 }
 
-/** Alle Ausreißer-Videos des Archivs `data/adn-raw` unter `wurzel` (ohne Abruf; fehlt der Ordner, gibt es keine). */
+/** Alle Videos, die keinen Termin setzen: Ausreißer des Archivs `data/adn-raw` und Folgen aus einem vde-Sprung (`adn-ungeklaert.ts`). */
 export function ausreisserAusArchiv(wurzel: string): Set<number> {
   const ordner = resolve(wurzel, 'data/adn-raw')
-  const alle = new Set<number>()
+  const alle = new Set<number>(ladeUngeklaerteFolgen(wurzel).entfaellt)
   if (!existsSync(ordner)) return alle
   for (const datei of readdirSync(ordner)) {
     if (!datei.endsWith('.json.gz')) continue

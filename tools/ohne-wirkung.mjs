@@ -22,11 +22,13 @@ const ORDNERGANG = /\breaddir|\bglob|\bls-files\b/
 
 /** Der Code ohne Typen und Kommentare in einheitlicher Schreibweise, null = der Parser liest ihn nicht (auch: es gibt die Datei dort nicht, oder diese Node-Fassung kann es nicht: ab 26 fehlt `transform`). */
 export function codeKern(text) {
+  let kern = null
   try {
-    return modul.stripTypeScriptTypes(text, { mode: 'transform' })
+    kern = modul.stripTypeScriptTypes(text, { mode: 'transform' })
   } catch {
-    return null
+    // Nicht lesbar zählt als Änderung mit Wirkung; kann es diese Node-Fassung gar nicht, warnt das Tor (`auswahlZeilen`)
   }
+  return kern
 }
 
 /** Unterscheidet sich `neu` von `alt` nur durch `export ` vor Deklarationen auf oberster Ebene? Beide aus `codeKern`: dort beginnt jede in einer eigenen Zeile. */

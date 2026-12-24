@@ -116,6 +116,7 @@ pruefe('neu beim selben Anbieter: „wieder“', nach(neu).frueher === 'gleich' 
 pruefe('neu bei anderem Anbieter: nicht „erstmals“, nicht „wieder“', nach({ ...neu, platform: 'crunchyroll' }).frueher === 'anderer' && newsSatz(nach({ ...neu, platform: 'crunchyroll' })).startsWith('Jetzt mit'))
 pruefe('der Newsletter sagt denselben Satz wie die Seite', [neu, nach(neu), nach({ ...neu, platform: 'crunchyroll' }), nach({ ...neu, weiterer: true })].every((m) => mailSatz(m) === newsSatz(m)) && mailSatz(nach(neu)) === 'Wieder mit deutscher Synchro bei Prime Video' && mailSatz(nach({ ...neu, platform: 'crunchyroll' })) === 'Jetzt mit deutscher Synchro bei Crunchyroll')
 pruefe('Art-Marke sagt nicht mehr „Neu“', artLabel(nach(neu)) === 'Wieder auf Deutsch' && artLabel(neu) === 'Neu auf Deutsch')
+pruefe('Art-Marke der Ankündigung bleibt', artLabel(meldung({})) === 'Angekündigt' && artLabel(meldung({ weiterer: true })) === 'Angekündigt' && artLabel({ ...neu, weiterer: true }) === 'Neu auf Deutsch')
 pruefe('neu zählt nach dem Tag des Eintrags', nach({ ...neu, datum: '2030-01-01' }, geschichten, 7, '2023-01-01').frueher === undefined)
 pruefe('„auch bei“ bleibt „auch bei“', nach({ ...neu, weiterer: true }).frueher === undefined)
 pruefe('„auch bei“ mit Jahren: Jahre weg, kein „wieder“', nach({ ...neu, weiterer: true, jahre: 9 }).jahre === undefined && nach({ ...neu, weiterer: true, jahre: 9 }).frueher === undefined)
@@ -133,6 +134,8 @@ console.log('\nPanel')
 const zeile = (am: string, quelle: string): Zeile => ({ am, teilId: 7, m: { art: 'folgen', platform: 'primevideo', von: 1, quelle } })
 const posten = mitGeschichte([zeile('2027-01-01', 'https://x.de/neu'), zeile('2026-12-21', 'https://www.anime2you.de/news/2/'), zeile('2024-01-01', 'https://x.de/alt'), zeile('2020-01-01', 'https://x.de/uralt')], liste)
 pruefe('Meldung und Geschichte nach Tag, gleiche Quelle einmal', posten.map((p) => p.eintrag?.art ?? p.am).join() === '2027-01-01,rueckkehr,messung,2024-01-01,disc,lief,2020-01-01')
+pruefe('jeder Posten trägt seinen Tag und seine Meldung', posten.every((p) => p.am === (p.eintrag ?? p.meldung)?.am))
+pruefe('am selben Tag steht die Geschichte vor der Meldung', mitGeschichte([zeile('2023-05-19', 'https://x.de/tag')], liste).map((p) => p.eintrag?.art ?? 'meldung').join() === 'rueckkehr,messung,disc,meldung,lief')
 pruefe('gleiche Adresse im Beleg zählt auch', mitGeschichte([{ ...zeile('2026-12-21', ''), m: { art: 'folgen', belege: [{ url: URL_A, name: 'a' }] } }], liste).length === liste.length)
 const allein = mitGeschichte([zeile('2026-12-22', 'https://x.de/n')], liste.filter((g) => g.art === 'messung'))
 pruefe('die Messung steht am Platz des widerlegten Tags, auch ohne ihn', allein[0]!.meldung?.am === '2026-12-22' && allein[1]!.eintrag?.art === 'messung')
@@ -146,7 +149,15 @@ pruefe('alle vier stehen offen, in Reihenfolge', saetze.every((s, i) => voll.ind
 pruefe('Marken je Art', ['Rückkehr', 'Nachgeprüft', 'Disc', 'Start'].every((m) => voll.includes(`>${m}</span>`)))
 const FARBEN = { lief: 'gut', abgang: 'leise', rueckkehr: 'info', disc: 'favorit', messung: 'warnung' }
 const abgang: GeschichteEintrag = { art: 'abgang', am: '2026-09-20', platform: 'netflix', beleg: { url: URL_A, name: 'anime2you.de' } }
-for (const g of [...liste, abgang]) pruefe(`Farbe je Art: ${g.art}`, new RegExp(`<span[^>]*rounded-full[^>]*bg-ak-${FARBEN[g.art]}[" -]`).test(html([g])) && new RegExp(`<span[^>]*font-semibold[^>]*text-ak-${FARBEN[g.art]}[" -]`).test(html([g])))
+/* Ohne Erstausgabe: ihre Zeile trägt dieselbe Farbe wie `lief`. */
+const nurEintrag = (g: GeschichteEintrag) => renderToStaticMarkup(h(NeuigkeitenKarte, { data, zeilen: [], geschichte: [g] }))
+for (const g of [...liste, abgang]) pruefe(`Farbe je Art: ${g.art}`, new RegExp(`<span[^>]*rounded-full[^>]*bg-ak-${FARBEN[g.art]}[" -]`).test(nurEintrag(g)) && new RegExp(`<span[^>]*font-semibold[^>]*text-ak-${FARBEN[g.art]}[" -]`).test(nurEintrag(g)))
+pruefe('Marke Abgang', nurEintrag(abgang).includes('>Abgang</span>'))
+const ohneDisc = liste.filter((g) => g.art !== 'disc')
+const zaehler = (seite: string): string | undefined => /tabular-nums[^>]*>([0-9]+)</.exec(seite)?.[1]
+pruefe('Überschrift und Zähler: vier Einträge; ohne Disc drei und die Erstausgabe', voll.includes('Neuigkeiten') && zaehler(voll) === '4' && zaehler(html(ohneDisc)) === '4')
+const fuenf = html([...ohneDisc, abgang, { ...abgang, am: '2021-01-01' }])
+pruefe('genau fünf: kein Knopf, keine sechste Zeile', !fuenf.includes('Alle 5 Meldungen') && !fuenf.includes('Verlag X') && zaehler(fuenf) === '6')
 pruefe('Erstausgabe nicht doppelt', !voll.includes('Verlag X'))
 pruefe('Erstausgabe auch bei kurzer Geschichte nicht doppelt', !html(liste.filter((g) => g.art === 'disc')).includes('Verlag X'))
 pruefe('ohne Disc in der Geschichte bleibt die Erstausgabe', html(liste.filter((g) => g.art !== 'disc')).includes('Verlag X'))
@@ -155,7 +166,7 @@ pruefe('Abgang ohne genauen Tag', html([{ ...abgang, spaetestens: true }]).inclu
 const sechs = html([...liste, { ...abgang, am: '2021-01-01' }, { ...abgang, am: '2020-01-01', platform: 'disneyplus' }])
 pruefe('fünf stehen offen, der sechste hinter „mehr“', sechs.includes('nicht mehr bei Netflix') && !sechs.includes('nicht mehr bei Disney+') && sechs.includes('Alle 6 Meldungen'))
 const frist: GeschichteEintrag = { art: 'abgang', am: '2026-03-03', etwa: true, platform: 'primevideo', beleg: { url: URL_A, name: 'anime2you.de' } }
-pruefe('ungefährer Abgang: kein genauer Tag, Prime ohne Aufpreis', html([frist]).includes('Laut anime2you.de bis etwa Anfang März 2026 in Prime enthalten, auf Deutsch') && html([frist]).includes('≈ 03.2026') && !html([frist]).includes('03.03.2026'))
+pruefe('ungefährer Abgang: kein genauer Tag, Prime ohne Aufpreis', html([frist]).includes('Laut anime2you.de bis etwa Anfang März 2026 in Prime enthalten, auf Deutsch') && html([frist]).includes('>≈ 03.2026<') && !html([frist]).includes('03.03.2026'))
 pruefe('ungefährer Abgang im Kanal nennt den Kanal', html([{ ...frist, kanal: 'Aniverse' }]).includes('bei Prime Video (Aniverse), auf Deutsch'))
 pruefe('ungefährer Abgang bei anderem Anbieter', html([{ ...frist, platform: 'netflix' }]).includes('bis etwa Anfang März 2026 bei Netflix, auf Deutsch'))
 pruefe('Anfang, Mitte, Ende', ['2026-03-10', '2026-03-11', '2026-03-20', '2026-03-21'].map(ungefaehrText).join() === 'Anfang März 2026,Mitte März 2026,Mitte März 2026,Ende März 2026')

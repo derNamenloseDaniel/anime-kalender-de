@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Dateiliste gilt über den Lauf hinaus",
+    "aenderungen": [
+      {
+        "datei": "tools/uhr-in-tests.mjs",
+        "suche": "  listeDesLaufs = new Map()\n",
+        "ersetze": "  listeDesLaufs ??= new Map()\n"
+      },
+      {
+        "datei": "tools/uhr-in-tests.mjs",
+        "suche": "    listeDesLaufs = null\n",
+        "ersetze": ""
+      }
+    ],
+    "tests": [
+      "node tools/uhr-in-tests.test.mjs"
+    ]
+  }
+]

@@ -20,6 +20,7 @@ tools/ansicht-filterfenster.mjs
 tools/ansicht-filterknopf-escape.mjs
 tools/ansicht-filterknopf.mjs
 tools/ansicht-fortsetzen.mjs
+tools/ansicht-gemeldet.mjs
 tools/ansicht-hover-cover-zeilen.mjs
 tools/ansicht-hover-cover.mjs
 tools/ansicht-hover-weitere.mjs

@@ -122,6 +122,26 @@ try {
   assert.deepEqual(verweiseFuerErsatzCache({ id: 9 }, entfernte), [], 'Titel ohne Streams und ohne entfernte Wege')
   assert.deepEqual(verweiseFuerErsatzCache({ id: 8 }, entfernte).map((v) => v.site), ['adn'], 'Titel ganz ohne Streams bekommt nur seinen Weg')
 
+  // Adressen aus späteren Bauschritten (`germanizeUrl` änderte sie noch) sind kein AniList-Verweis; die deutschen Fassungen bleiben, in ihrer Folge.
+  const gemischt = [
+    ['crunchyroll', 'https://www.crunchyroll.com/de/series/A/eins'],
+    ['crunchyroll', 'https://www.crunchyroll.com/detektiv-conan-movies/film-2-810165'],
+    ['crunchyroll', 'https://www.crunchyroll.com/watch/B/'],
+    ['disneyplus', 'https://www.disneyplus.com/de-de/series/c'],
+    ['disneyplus', 'https://www.disneyplus.com/browse/entity-d'],
+    ['netflix', 'https://www.netflix.com/title/1'],
+    ['adn', 'https://animationdigitalnetwork.com/de/video/2'],
+  ].map(([platform, url]) => ({ platform, url }))
+  assert.deepEqual(verweiseFuerErsatzCache({ id: 900001, streams: gemischt }, []).map((v) => v.url), [
+    'https://www.crunchyroll.com/de/series/A/eins',
+    'https://www.disneyplus.com/de-de/series/c',
+    'https://www.netflix.com/title/1',
+    'https://animationdigitalnetwork.com/de/video/2',
+  ])
+  // Entfernte Verweise kommen wortgleich zurück, auch ohne Sprachkennung (sie stehen so in verweise-entfernt.json).
+  const alt = [{ titleId: 900002, plattform: 'crunchyroll', url: 'http://www.crunchyroll.com/eins' }]
+  assert.deepEqual(verweiseFuerErsatzCache({ id: 900002, streams: [] }, alt).map((v) => v.url), ['http://www.crunchyroll.com/eins'])
+
   // Verhalten des ganzen Ersatz-Caches: Kennung und MAL-ID, entfernte Wege, Reihen, Katalog-Schalter.
   const titelListe = [
     { id: 7, malId: 70, titleEn: 'Sieben', dubConfidence: 'high', streams: [{ platform: 'netflix', url: 'https://nf.example/da' }] },

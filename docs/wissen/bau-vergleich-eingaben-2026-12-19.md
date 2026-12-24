@@ -18,4 +18,13 @@ Anlass: N-697 (TV-Folgennummern) schrieb ein eigenes Messskript, weil `node tool
 
 - Ein Umbau an einem Schreiber (`pipeline/fetch-*.ts`) ändert den Bau nicht, solange `data/` gleich bleibt: der Bau-Vergleich baut, er holt nichts.
 - Eine Bedingung im Bau kann eine neue Liste wirkungslos machen. Beispiel Super Wings (Kennung 10012621): N-697 hängt TMDB-Folgen an die Wikipedia-Liste (275 statt 144 Einträge). Die Sendungen treffen dann Nummern bis über 264, aber `spaetereStaffel` (`pipeline/lib/tv-termine.ts`) lässt eine Nummernspanne nur zu, wenn sie in eine einzelne Staffel passt; sonst fällt der Titel auf das Durchzählen zurück (`mitWiki` falsch; gemessen mit einer Probezeile in `nummeriereGruppe`: 53 von 105 Sendungen treffen, `mitWiki` ist vor der Prüfung gegen `title.episodes` (52) wahr, danach falsch). Die TV-Zeile zeigt das ehrlich: keine Änderung. Ein eigenes Messskript, das `folgenListen` und die Zuordnung ohne diese Prüfung fährt, zeigt dagegen mehr Nummern, als im ausgelieferten Bestand ankommen (Bestand 19.12.2026: höchste Super-Wings-TV-Nummer 95, alle durchgezählt).
-- Der Ersatz-Cache ist eine Nachbildung des Bestands (`description` leer, Dauer 24 min): Felder, die nur aus echten AniList-Antworten kommen, misst er nicht.
+- Der Ersatz-Cache ist eine Nachbildung des Bestands (`description` leer, Dauer 24 min): Felder, die nur aus echten AniList-Antworten kommen, misst er nicht. Zu den Adressen siehe unten.
+
+## Adressen im Ersatz-Cache (23.12.2026)
+
+Anlass: PR 7856. Der erste PR-Datenbau nannte 15 Titel unerklärt, der Vergleichsbau zeigte sie nicht. Im Ersatz-Cache fehlte keine Adresse des Bestands, er trug zu viele: Adressen, die erst der Bau setzt, kamen als AniList-Verweis zurück. Der Bauschritt lief dann nicht, die 14 Filme von Detektiv Conan hatten schon im Basisbau kein Deutsch.
+
+- **Regel** (`verweiseFuerErsatzCache`): Ein Stream, dessen Adresse `germanizeUrl` noch ändert, fehlt im Ersatz-Cache. `mapStreams` (`pipeline/bau/titel-hilfen.ts`) schreibt jeden AniList-Verweis durch diese Funktion.
+- **Gemessen** (Basis `03e0ad6a`, Titel mit anderen Wegen als der Bestand, nach Anbieter, Deutsch und Bereichen oder Adresse): vorher 138, danach 58; 80 Titel stimmen jetzt, keiner neu falsch. Die 14 Conan-Filme zeigen im Vergleich ihren Folgenbereich 1–1.
+- **Nicht herstellbar:** Verweise, die der Bau ersetzt hat. 104174 (Steins;Gate 0, OVA) brauchte den AniList-Verweis `/de/steinsgate-0`; im Bestand steht nur die Folgenseite. Der Basisbau trifft den Bestand dort trotzdem, der Titel steht also auch nicht in der Zeile unten: Dieser eine der 15 bleibt unsichtbar.
+- **Zeile „nicht mitgemessen: N Titel, …“** (`tools/bau-vergleich-treue.mjs`): nennt die Titel, deren Wege schon der Basisbau anders schreibt als `public/data/titles.json` der Basis. Steht ein Titel der eigenen Änderung darunter, ist der Vergleich dort kein Beleg. Die Zahl ist eine Untergrenze.

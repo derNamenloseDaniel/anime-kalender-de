@@ -69,6 +69,8 @@ export interface Vorschlag {
   woechentlich?: boolean
   /** Der Prime-Zusatzkanal, den der Artikel nennt (z. B. Aniverse). */
   kanal?: string
+  /** Die im Sammelartikel verlinkte Amazon-Seite dieses Titels (`Release.meldungSeite`). */
+  seite?: string
   /** Die gelesenen Einträge, wenn der Vorschlag selbst ein Sammelartikel ist. */
   sammel?: SammelEintrag[]
 }
@@ -488,6 +490,7 @@ function releaseAusMeldung(v: Vorschlag, treffer: Title, platform: string, tag: 
     name: art === 'disc' ? name + bandZusatz(name, v.dates?.find((d) => d.iso === tag)?.context ?? '') + shopZusatz(v.dates, tag) : name,
     platform: platform as Release['platform'],
     ...(v.kanal && platform === 'primevideo' ? { kanal: v.kanal } : {}),
+    ...(v.seite && platform === 'primevideo' ? { meldungSeite: v.seite } : {}),
     ...zeitplanGeschaetzt(zeitplanAusVorschlag(v, art, tag, treffer, platform), v.dates?.some((d) => d.iso === tag && d.geschaetzt)), ...sprachHinweis(sprache, platform),
     year: Number(tag.slice(0, 4)),
     herkunft: `Automatisch übernommen aus „${v.articleTitle}".`,

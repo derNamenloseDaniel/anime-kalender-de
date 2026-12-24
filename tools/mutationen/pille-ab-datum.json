@@ -494,88 +494,12 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-kopf.tsx:107 && → ||",
+    "name": "web/src/components/detail/antwort-kopf.tsx:108 && → ||",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "ohneSprachbeleg && (antwort.art === 'fertig' || antwort.art === 'film')",
         "ersetze": "ohneSprachbeleg || (antwort.art === 'fertig' || antwort.art === 'film')",
-        "zeile": 107
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-ab-blase.ts",
-      "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
-      "npx tsx pipeline/check-panel-chips.ts",
-      "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
-    ]
-  },
-  {
-    "name": "web/src/components/detail/antwort-kopf.tsx:107 || → &&",
-    "aenderungen": [
-      {
-        "datei": "web/src/components/detail/antwort-kopf.tsx",
-        "suche": "antwort.art === 'fertig' || antwort.art === 'film'",
-        "ersetze": "antwort.art === 'fertig' && antwort.art === 'film'",
-        "zeile": 107
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-ab-blase.ts",
-      "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
-      "npx tsx pipeline/check-panel-chips.ts",
-      "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
-    ]
-  },
-  {
-    "name": "web/src/components/detail/antwort-kopf.tsx:107 === → !==",
-    "aenderungen": [
-      {
-        "datei": "web/src/components/detail/antwort-kopf.tsx",
-        "suche": "antwort.art === 'fertig'",
-        "ersetze": "antwort.art !== 'fertig'",
-        "zeile": 107
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-ab-blase.ts",
-      "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
-      "npx tsx pipeline/check-panel-chips.ts",
-      "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts",
-      "npx tsx pipeline/check-antwort-vorstart.ts",
-      "npx tsx pipeline/check-pille-ab-luecken.ts"
-    ]
-  },
-  {
-    "name": "web/src/components/detail/antwort-kopf.tsx:107 === → !==",
-    "aenderungen": [
-      {
-        "datei": "web/src/components/detail/antwort-kopf.tsx",
-        "suche": "antwort.art === 'film'",
-        "ersetze": "antwort.art !== 'film'",
-        "zeile": 107
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-ab-blase.ts",
-      "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
-      "npx tsx pipeline/check-panel-chips.ts",
-      "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts",
-      "npx tsx pipeline/check-antwort-vorstart.ts",
-      "npx tsx pipeline/check-pille-ab-luecken.ts"
-    ]
-  },
-  {
-    "name": "web/src/components/detail/antwort-kopf.tsx:108 ?: Zweige vertauscht",
-    "aenderungen": [
-      {
-        "datei": "web/src/components/detail/antwort-kopf.tsx",
-        "suche": "ohneSprachbeleg === true && eingabe.today ? streamAbDiscDeutsch(eingabe.title, eingabe.releases, eingabe.today, T) : undefined",
-        "ersetze": "ohneSprachbeleg === true && eingabe.today ? undefined : streamAbDiscDeutsch(eingabe.title, eingabe.releases, eingabe.today, T)",
         "zeile": 108
       }
     ],
@@ -588,12 +512,12 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-kopf.tsx:108 && → ||",
+    "name": "web/src/components/detail/antwort-kopf.tsx:108 || → &&",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
-        "suche": "ohneSprachbeleg === true && eingabe.today",
-        "ersetze": "ohneSprachbeleg === true || eingabe.today",
+        "suche": "antwort.art === 'fertig' || antwort.art === 'film'",
+        "ersetze": "antwort.art === 'fertig' && antwort.art === 'film'",
         "zeile": 108
       }
     ],
@@ -610,9 +534,49 @@
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
-        "suche": "ohneSprachbeleg === true",
-        "ersetze": "ohneSprachbeleg !== true",
+        "suche": "antwort.art === 'fertig'",
+        "ersetze": "antwort.art !== 'fertig'",
         "zeile": 108
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-ab-blase.ts",
+      "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
+      "npx tsx pipeline/check-panel-chips.ts",
+      "npx tsx pipeline/check-termin-pille.ts",
+      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts",
+      "npx tsx pipeline/check-antwort-vorstart.ts",
+      "npx tsx pipeline/check-pille-ab-luecken.ts"
+    ]
+  },
+  {
+    "name": "web/src/components/detail/antwort-kopf.tsx:108 === → !==",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/antwort-kopf.tsx",
+        "suche": "antwort.art === 'film'",
+        "ersetze": "antwort.art !== 'film'",
+        "zeile": 108
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-ab-blase.ts",
+      "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
+      "npx tsx pipeline/check-panel-chips.ts",
+      "npx tsx pipeline/check-termin-pille.ts",
+      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts",
+      "npx tsx pipeline/check-antwort-vorstart.ts",
+      "npx tsx pipeline/check-pille-ab-luecken.ts"
+    ]
+  },
+  {
+    "name": "web/src/components/detail/antwort-kopf.tsx:109 ?: Zweige vertauscht",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/antwort-kopf.tsx",
+        "suche": "ohneSprachbeleg === true && eingabe.today ? streamAbDiscDeutsch(eingabe.title, eingabe.releases, eingabe.today, T) : undefined",
+        "ersetze": "ohneSprachbeleg === true && eingabe.today ? undefined : streamAbDiscDeutsch(eingabe.title, eingabe.releases, eingabe.today, T)",
+        "zeile": 109
       }
     ],
     "tests": [
@@ -624,13 +588,49 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-kopf.tsx:108 Argumente getauscht streamAbDiscDeutsch",
+    "name": "web/src/components/detail/antwort-kopf.tsx:109 && → ||",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/antwort-kopf.tsx",
+        "suche": "ohneSprachbeleg === true && eingabe.today",
+        "ersetze": "ohneSprachbeleg === true || eingabe.today",
+        "zeile": 109
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-ab-blase.ts",
+      "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
+      "npx tsx pipeline/check-panel-chips.ts",
+      "npx tsx pipeline/check-termin-pille.ts",
+      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
+    ]
+  },
+  {
+    "name": "web/src/components/detail/antwort-kopf.tsx:109 === → !==",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/antwort-kopf.tsx",
+        "suche": "ohneSprachbeleg === true",
+        "ersetze": "ohneSprachbeleg !== true",
+        "zeile": 109
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-ab-blase.ts",
+      "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
+      "npx tsx pipeline/check-panel-chips.ts",
+      "npx tsx pipeline/check-termin-pille.ts",
+      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
+    ]
+  },
+  {
+    "name": "web/src/components/detail/antwort-kopf.tsx:109 Argumente getauscht streamAbDiscDeutsch",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "streamAbDiscDeutsch(eingabe.title, eingabe.releases, eingabe.today, T)",
         "ersetze": "streamAbDiscDeutsch(eingabe.releases, eingabe.title, eingabe.today, T)",
-        "zeile": 108
+        "zeile": 109
       }
     ],
     "tests": [
@@ -642,13 +642,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-kopf.tsx:108 Parameter am Aufrufort entfernt streamAbDiscDeutsch (1. von 4)",
+    "name": "web/src/components/detail/antwort-kopf.tsx:109 Parameter am Aufrufort entfernt streamAbDiscDeutsch (1. von 4)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "streamAbDiscDeutsch(eingabe.title, eingabe.releases, eingabe.today, T)",
         "ersetze": "streamAbDiscDeutsch(eingabe.releases, eingabe.today, T)",
-        "zeile": 108
+        "zeile": 109
       }
     ],
     "tests": [
@@ -660,13 +660,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-kopf.tsx:108 Parameter am Aufrufort entfernt streamAbDiscDeutsch (2. von 4)",
+    "name": "web/src/components/detail/antwort-kopf.tsx:109 Parameter am Aufrufort entfernt streamAbDiscDeutsch (2. von 4)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "streamAbDiscDeutsch(eingabe.title, eingabe.releases, eingabe.today, T)",
         "ersetze": "streamAbDiscDeutsch(eingabe.title, eingabe.today, T)",
-        "zeile": 108
+        "zeile": 109
       }
     ],
     "tests": [
@@ -678,13 +678,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-kopf.tsx:108 Parameter am Aufrufort entfernt streamAbDiscDeutsch (3. von 4)",
+    "name": "web/src/components/detail/antwort-kopf.tsx:109 Parameter am Aufrufort entfernt streamAbDiscDeutsch (3. von 4)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "streamAbDiscDeutsch(eingabe.title, eingabe.releases, eingabe.today, T)",
         "ersetze": "streamAbDiscDeutsch(eingabe.title, eingabe.releases, T)",
-        "zeile": 108
+        "zeile": 109
       }
     ],
     "tests": [
@@ -696,13 +696,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-kopf.tsx:108 Parameter am Aufrufort entfernt streamAbDiscDeutsch (4. von 4)",
+    "name": "web/src/components/detail/antwort-kopf.tsx:109 Parameter am Aufrufort entfernt streamAbDiscDeutsch (4. von 4)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "streamAbDiscDeutsch(eingabe.title, eingabe.releases, eingabe.today, T)",
         "ersetze": "streamAbDiscDeutsch(eingabe.title, eingabe.releases, eingabe.today)",
-        "zeile": 108
+        "zeile": 109
       }
     ],
     "tests": [
@@ -714,13 +714,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-kopf.tsx:108 Argument → Nachbar streamAbDiscDeutsch (1. durch 2.)",
+    "name": "web/src/components/detail/antwort-kopf.tsx:109 Argument → Nachbar streamAbDiscDeutsch (1. durch 2.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "streamAbDiscDeutsch(eingabe.title, eingabe.releases, eingabe.today, T)",
         "ersetze": "streamAbDiscDeutsch(eingabe.releases, eingabe.releases, eingabe.today, T)",
-        "zeile": 108
+        "zeile": 109
       }
     ],
     "tests": [
@@ -732,13 +732,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-kopf.tsx:108 Argument → Nachbar streamAbDiscDeutsch (2. durch 1.)",
+    "name": "web/src/components/detail/antwort-kopf.tsx:109 Argument → Nachbar streamAbDiscDeutsch (2. durch 1.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "streamAbDiscDeutsch(eingabe.title, eingabe.releases, eingabe.today, T)",
         "ersetze": "streamAbDiscDeutsch(eingabe.title, eingabe.title, eingabe.today, T)",
-        "zeile": 108
+        "zeile": 109
       }
     ],
     "tests": [
@@ -750,13 +750,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-kopf.tsx:108 Argument → Nachbar streamAbDiscDeutsch (2. durch 3.)",
+    "name": "web/src/components/detail/antwort-kopf.tsx:109 Argument → Nachbar streamAbDiscDeutsch (2. durch 3.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "streamAbDiscDeutsch(eingabe.title, eingabe.releases, eingabe.today, T)",
         "ersetze": "streamAbDiscDeutsch(eingabe.title, eingabe.today, eingabe.today, T)",
-        "zeile": 108
+        "zeile": 109
       }
     ],
     "tests": [
@@ -768,13 +768,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-kopf.tsx:108 Argument → Nachbar streamAbDiscDeutsch (3. durch 2.)",
+    "name": "web/src/components/detail/antwort-kopf.tsx:109 Argument → Nachbar streamAbDiscDeutsch (3. durch 2.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "streamAbDiscDeutsch(eingabe.title, eingabe.releases, eingabe.today, T)",
         "ersetze": "streamAbDiscDeutsch(eingabe.title, eingabe.releases, eingabe.releases, T)",
-        "zeile": 108
+        "zeile": 109
       }
     ],
     "tests": [
@@ -786,13 +786,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-kopf.tsx:108 Argument → Nachbar streamAbDiscDeutsch (3. durch 4.)",
+    "name": "web/src/components/detail/antwort-kopf.tsx:109 Argument → Nachbar streamAbDiscDeutsch (3. durch 4.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "streamAbDiscDeutsch(eingabe.title, eingabe.releases, eingabe.today, T)",
         "ersetze": "streamAbDiscDeutsch(eingabe.title, eingabe.releases, T, T)",
-        "zeile": 108
+        "zeile": 109
       }
     ],
     "tests": [
@@ -804,13 +804,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-kopf.tsx:108 Argument → Nachbar streamAbDiscDeutsch (4. durch 3.)",
+    "name": "web/src/components/detail/antwort-kopf.tsx:109 Argument → Nachbar streamAbDiscDeutsch (4. durch 3.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "streamAbDiscDeutsch(eingabe.title, eingabe.releases, eingabe.today, T)",
         "ersetze": "streamAbDiscDeutsch(eingabe.title, eingabe.releases, eingabe.today, eingabe.today)",
-        "zeile": 108
+        "zeile": 109
       }
     ],
     "tests": [
@@ -822,13 +822,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-kopf.tsx:109 Anweisung → if (false)",
+    "name": "web/src/components/detail/antwort-kopf.tsx:110 Anweisung → if (false)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "teile.haupt = beides ?? T(kopfSchluesselOhneBeleg(ohneSprachbeleg))",
         "ersetze": "{ if (false) teile.haupt = beides ?? T(kopfSchluesselOhneBeleg(ohneSprachbeleg)) }",
-        "zeile": 109
+        "zeile": 110
       }
     ],
     "tests": [
@@ -840,13 +840,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-kopf.tsx:109 Parameter am Aufrufort entfernt T (1. von 1)",
+    "name": "web/src/components/detail/antwort-kopf.tsx:110 Parameter am Aufrufort entfernt T (1. von 1)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "T(kopfSchluesselOhneBeleg(ohneSprachbeleg))",
         "ersetze": "T()",
-        "zeile": 109
+        "zeile": 110
       }
     ],
     "tests": [
@@ -858,13 +858,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-kopf.tsx:109 Parameter am Aufrufort entfernt kopfSchluesselOhneBeleg (1. von 1)",
+    "name": "web/src/components/detail/antwort-kopf.tsx:110 Parameter am Aufrufort entfernt kopfSchluesselOhneBeleg (1. von 1)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "kopfSchluesselOhneBeleg(ohneSprachbeleg)",
         "ersetze": "kopfSchluesselOhneBeleg()",
-        "zeile": 109
+        "zeile": 110
       }
     ],
     "tests": [

@@ -10,6 +10,7 @@ import {
   type AnisearchTermin,
 } from '../lib/anisearch-termine.ts'
 import { japanStartTag, istNahAmJapanStart } from '../lib/nah-am-japan-start.ts'
+import { ERSTE_WOCHEN_SYNCHRO } from '../lib/crunchyroll-termine.ts'
 import { type Release, type Title } from '../../shared/types.ts'
 import { anisearchFelderAnwenden } from '../lib/anisearch-felder.ts'
 import { ladeErstausgabeVonHand, handErstausgabe } from '../lib/erstausgabe-von-hand.ts'
@@ -78,6 +79,15 @@ const tagAus = (s?: string) => {
 }
 
 /**
+ * Spricht ein heutiger deutscher Stream beim Verlags-Dienst dafür, dass der Tag der Synchro gilt? Bei Crunchyroll nicht für Tage vor dem
+ * ersten Express-Dub: Dort ist es das japanische Sendedatum (Akashic Records, 04.04.2017; Issue 8049 D, wie `istJapanischesSubDatum`).
+ */
+function streamBelegtDenTag(title: Title, dienst: string, deTag: number): boolean {
+  if (dienst === 'crunchyroll' && deTag < Date.parse(ERSTE_WOCHEN_SYNCHRO)) return false
+  return (title.streams ?? []).some((s) => s.dub === true && s.platform === dienst)
+}
+
+/**
  * Setzt `deErstausgabe` für einen Titel, dessen aniSearch-Termin feststeht und nicht vor Japan liegt. Drei Pfade:
  * früheste Disc statt Simulcast-/Nah-am-Start-Datum (ohne Tag, wenn der Liste Band 1 fehlt), Simulcast ohne Datum (nur ein Disc-Verlag bleibt),
  * sonst der Termin selbst.
@@ -99,7 +109,7 @@ function setzeErstausgabe(title: Title, termin: AnisearchTermin, asDe: Anisearch
   const simulcast =
     deTag !== undefined && jpTag !== undefined && Math.abs(deTag - jpTag) <= 7 * 864e5 &&
     verlage.length > 0 && verlagAlsDienst(verlage[0]!) !== undefined &&
-    !(title.streams ?? []).some((s) => s.dub === true && s.platform === verlagAlsDienst(verlage[0]!))
+    !streamBelegtDenTag(title, verlagAlsDienst(verlage[0]!)!, deTag)
   /*
     **Und ein Datum dicht am japanischen Start ist Simulcast, wenn die Discs erst später kamen.**
     „Undefeated Bahamut Chronicle": deutscher Block 20.01.–02.04.2016 (neun Tage nach dem

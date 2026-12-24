@@ -536,7 +536,7 @@ function keinVerlauf(t: CrTermin, titel: Title): string | undefined {
  * Der Tag, vor dem es bei Crunchyroll keine deutsche Synchro im Wochentakt gab: der Start des Express-Dubs (netzwelt.de, Tokyo Revengers,
  * 29.05.2021). Davor führt der Katalog Synchros nur nachträglich, und ihr `premium_available_date` trägt dann das Datum des Sub-Simulcasts.
  */
-const ERSTE_WOCHEN_SYNCHRO = '2021-05-29'
+export const ERSTE_WOCHEN_SYNCHRO = '2021-05-29'
 
 /**
  * **Ist der „deutsche“ Wochentermin in Wahrheit das japanische Sendedatum?** (N-696, 19.12.2026) Ja, wenn ein Wochenblock vor

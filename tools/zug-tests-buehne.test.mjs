@@ -52,6 +52,10 @@ try {
   assert.deepEqual([...texte].sort(), [['.gitattributes', A['.gitattributes']], ['package.json', paket('b')], ['shared/leer.ts', ''], ['shared/z.ts', 'z2\n'], ['shared/ä.ts', A['shared/ä.ts']]].sort(), 'gelesen werden Quellen und Listen, byte-genau, auch leer und mit Umlauten')
   assert.equal(alle.has('data/neu.json') && alle.has('data/x.json') && alle.size === 8, true, 'alle Pfade beider Seiten')
 
+  const gefragt = ['shared/leer.ts', 'gibt/es/nicht.ts', 'shared/ä.ts', 'shared', 'shared/z.ts']
+  assert.deepEqual([...buehne.inhalte(eins, gefragt)], [['shared/leer.ts', ''], ['gibt/es/nicht.ts', null], ['shared/ä.ts', A['shared/ä.ts']], ['shared', null], ['shared/z.ts', 'z\n']], 'Inhalte am Stand; Fehlendes und ein Ordner dazwischen verschieben nichts')
+  assert.deepEqual([...buehne.inhalte(eins, [])], [], 'keine Dateien gefragt')
+
   assert.deepEqual(buehne.commit(drei), { eltern: [eins], zeitMs: 1_796_000_000_000 }, 'Eltern und Zeit nur aus dem Kopf des Commits, nicht aus dem Text')
   assert.deepEqual(buehne.commit(sha).eltern, [zwei, nebenan], 'erster Elter ist zug')
 
@@ -71,6 +75,7 @@ try {
   const luecke = commit(eins, { 'shared/luecke.ts': 'nur hier\n' })
   const blob = git(['rev-parse', `${luecke}:shared/luecke.ts`]).trim()
   rmSync(join(quelle, '.git', 'objects', blob.slice(0, 2), blob.slice(2)), { force: true })
+  assert.throws(() => buehne.lese(luecke), /^Error: Inhalt von shared\/luecke\.ts fehlt$/, 'auch beim Lesen, mit Namen')
   assert.throws(() => buehne.stelle(luecke), /^Error: (Stand unvollständig ausgecheckt|git checkout Exit)/, 'ein fehlender Inhalt fällt auf')
 
   // Pakete: gleiche Fassung verlinkt, andere installiert; der Wechsel löst den Verweis, ohne seinen Inhalt zu löschen

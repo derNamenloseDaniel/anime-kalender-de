@@ -18,12 +18,13 @@ import { mkdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { rueckwaerts } from './abhaengigkeits-graph.mjs'
-import { POOLGROESSE } from './arbeiterpool.mjs'
+import { bleibende, codeKern, wirksame } from './ohne-wirkung.mjs'
 import { gitLokal, prPfadeSeit, zugAbstandVon, zugPfadeSeit } from './pr-nachrechnen-zug.mjs'
 import { tempLauf } from './temp-lauf.mjs'
 import { unionPfade } from './union-pfade.mjs'
 import { neueBuehne, testUmgebung } from './zug-tests-buehne.mjs'
 import { neueKapsel } from './zug-tests-kapsel.mjs'
+import { PLAETZE } from './zug-tests-lauf.mjs'
 import { betroffene, planen, pruefungen } from './zug-tests-wahl.mjs'
 import { ZUG } from './zug-aktiv.mjs'
 
@@ -84,17 +85,31 @@ function gegenprobe({ buehne, werk }, zugSha, rote, fahre, zeilen) {
   return wieder.filter((p) => !schonRot.includes(p))
 }
 
+/** Was die Auswahl wegließ, für das Protokoll: höchstens eine Zeile, dazu eine Warnung, wenn diese Node-Fassung nicht vergleichen kann. */
+function auswahlZeilen(entfallen, pr, zug) {
+  const warnung = codeKern('') === null ? [`⚠ WARNUNG: Node ${process.versions.node} vergleicht keine Quelltexte (tools/ohne-wirkung.mjs), jede geänderte Datei zählt`] : []
+  if (entfallen === 0) return warnung
+  return [...warnung, `${entfallen} Prüfungen entfallen: sie hängen nur über Dateien ohne Wirkung zusammen (Kommentar, Typ oder „export“ dazu): ${[...pr, ...zug].join(', ')}`]
+}
+
 /**
- * Auswahl auf dem gemergten Stand: { plan, rest } (siehe `planen`). Union-Listen (`.gitattributes`) zählen nicht als geändert: fast jeder PR ergänzt
+ * Auswahl auf dem gemergten Stand: { plan, rest, zeilen } (siehe `planen`). Dateien, deren Änderung für andere nichts ändert, verbinden nicht (`ohne-wirkung.mjs`). Union-Listen (`.gitattributes`) zählen nicht als geändert: fast jeder PR ergänzt
  * `check-logic-liste.txt`, daran hingen im Fall 7788/7795 47 von 99 Prüfungen, und zwei neue Zeilen stören sich dort nicht.
  */
-function waehle(buehne, sha, prPfade, zugPfade, plaetze) {
+function waehle(buehne, { sha, basis, kopf, zugSha }, prPfade, zugPfade, plaetze) {
   const { alle, texte } = buehne.lese(sha)
   const ohneListen = (pfade) => {
     const union = new Set(unionPfade(texte.get('.gitattributes') ?? '', pfade))
     return pfade.filter((p) => !union.has(p))
   }
-  return planen(betroffene(pruefungen(texte), rueckwaerts(texte, alle), ohneListen(prPfade), ohneListen(zugPfade)), TESTS_FRIST_MS / 1000, plaetze)
+  const [liste, zurueck] = [pruefungen(texte), rueckwaerts(texte, alle)]
+  const [vomPr, vomZug] = [ohneListen(prPfade), ohneListen(zugPfade)]
+  const gewaehlt = betroffene(liste, zurueck, vomPr, vomZug)
+  if (gewaehlt.length === 0) return { plan: [], rest: [], zeilen: [] }
+  const seite = (pfade, stand) => wirksame(pfade, { alt: buehne.inhalte(basis, pfade), neu: buehne.inhalte(stand, pfade), texte, pruefungen: new Set(liste.map((p) => p.pfad)) })
+  const [pr, zug] = [seite(vomPr, kopf), seite(vomZug, zugSha)]
+  const bleibt = bleibende(gewaehlt, betroffene(liste, zurueck, pr.start, zug.start), texte)
+  return { ...planen(bleibt, TESTS_FRIST_MS / 1000, plaetze), zeilen: auswahlZeilen(gewaehlt.length - bleibt.length, pr.ohne, zug.ohne) }
 }
 
 /** Fährt den Plan und urteilt; `rest` = Prüfungen, für die die Frist schon nach der Planung nicht reicht. */
@@ -120,11 +135,12 @@ function urteil(lage, { buehne, werk, git, gh, repoPfad, fahre, plaetze, jetzt }
   const { sha, konflikt } = buehne.zusammen(basis, zugSha, kopf)
   if (konflikt !== undefined) return { art: 'nachziehen', grund: `Konflikt mit ${ZUG} in ${konflikt.join(', ')}`, zeilen: [] }
   lage.frisch = istFrisch(buehne.commit(kopf), basis, jetzt())
-  const { plan, rest } = waehle(buehne, sha, prPfade, zugPfade, plaetze)
-  if (plan.length + rest.length === 0) return { art: 'frei', zeilen: [`keine Prüfung hängt am PR und an ${zugPfade.length} auf ${ZUG} geänderten Dateien`] }
+  const { plan, rest, zeilen } = waehle(buehne, { sha, basis, kopf, zugSha }, prPfade, zugPfade, plaetze)
+  if (plan.length + rest.length === 0) return { art: 'frei', zeilen: [...zeilen, `keine Prüfung hängt am PR und an ${zugPfade.length} auf ${ZUG} geänderten Dateien`] }
   const zuViele = (offen) => `Frist ${TESTS_FRIST_MS / 1000} s reicht nicht für ${offen.length} von ${plan.length + rest.length} Prüfungen (${namen(offen)})`
-  if (rest.length > 0 && !lage.frisch) return { art: 'nachziehen', grund: zuViele(rest), zeilen: [] }
+  if (rest.length > 0 && !lage.frisch) return { art: 'nachziehen', grund: zuViele(rest), zeilen }
   const m = messeStand({ buehne, werk }, { sha, zugSha, plan, rest }, fahre)
+  m.zeilen.unshift(...zeilen)
   if (m.rot.length > 0) return { art: 'rot', grund: `auf ${ZUG} + PR rot, auf ${ZUG} allein grün: ${namen(m.rot)}`, zeilen: m.zeilen }
   if (m.offen.length === 0) return { art: 'frei', zeilen: m.zeilen }
   if (!lage.frisch) return { art: 'nachziehen', grund: zuViele(m.offen), zeilen: m.zeilen }
@@ -154,7 +170,7 @@ function richteEin({ git, getrennt, buehne }) {
  * Das Tor als Funktion `(kopf, { fremd }) -> Urteil`; Bühne und Pakete bleiben über mehrere PRs eines Laufs stehen. Ein unlesbarer `compare` wirft (wie im Tor davor),
  * jeder andere Fehler wird zum Urteil. `getrennt: false` fährt PR-Code ohne Kapsel. `fahre`, `buehne`, `plaetze`, `jetzt` sind für Tests einspeisbar.
  */
-export function zugTestsTor({ gh, repoPfad = '{owner}/{repo}', git = gitLokal, getrennt = true, buehne, fahre = fahreImKind, plaetze = POOLGROESSE, jetzt = Date.now }) {
+export function zugTestsTor({ gh, repoPfad = '{owner}/{repo}', git = gitLokal, getrennt = true, buehne, fahre = fahreImKind, plaetze = PLAETZE, jetzt = Date.now }) {
   let platz = null
   return (kopf, { fremd = false } = {}) => {
     const { hinter, basis } = zugAbstandVon(gh, repoPfad, kopf)

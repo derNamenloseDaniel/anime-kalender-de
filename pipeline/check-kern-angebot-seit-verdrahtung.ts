@@ -60,6 +60,7 @@ try {
     tmdbTitles: {},
     mitStimmen: new Set(),
     verschoben: [],
+    ohneAngebot: [],
     verweiseEntfernt: [],
     titles: new Map(alle.map((t) => [t.id, t])),
     jpStartAnzeige: new Map(),

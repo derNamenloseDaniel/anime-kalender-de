@@ -5,6 +5,8 @@
  */
 import { filmZurShow } from './bau/adn-show-titel.ts'
 import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { ROOT } from './lib/util.ts'
 import type { Title } from '../shared/types.ts'
 
 let verletzt = 0
@@ -19,7 +21,7 @@ const folgen = (type: string) => [{ type, date: '2026-10-12', time: '09:00', url
 console.log('\nHöhere Filmnummern treffen nie den ersten Film (Prüfer-Befund PR 910), am Bestand:')
 {
   /* Kollisionsliste über alle Filme in public/data: „<Name> Movie N" (N ab 2) darf nie genau diesen Film treffen. */
-  const alle = JSON.parse(readFileSync(new URL('../public/data/titles.json', import.meta.url), 'utf8')) as Title[]
+  const alle = JSON.parse(readFileSync(resolve(ROOT, 'public/data/titles.json'), 'utf8')) as Title[]
   const filme = alle.filter((t) => t.format === 'MOVIE')
   const kollisionen: string[] = []
   for (const t of filme) {

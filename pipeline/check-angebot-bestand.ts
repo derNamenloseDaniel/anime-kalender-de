@@ -5,11 +5,13 @@
  * Läuft in `check:bestand`, nicht in `check:logic` (der Bestand liegt hinter neueren Rohdaten zurück).
  */
 import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import type { Release, ReleaseEvent, Title } from '../shared/types.ts'
 import { STICHTAG_AB } from './bau/angebot-stichtag.ts'
 import { releasesOhneQuelle } from './lib/release-ohne-quelle.ts'
 import { erstausgabeBeimAnbieterBis } from '../shared/verlag-anbieter.ts'
 import { istNurUntertitel } from '../shared/nur-deutsch.ts'
+import { ROOT } from './lib/util.ts'
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
@@ -17,7 +19,7 @@ function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
   verletzt++
   console.error(`  ✖ ${name}${gefunden === undefined ? '' : ` — gefunden: ${JSON.stringify(gefunden)}`}`)
 }
-const lies = <T>(datei: string): T => JSON.parse(readFileSync(new URL(`../public/data/${datei}`, import.meta.url), 'utf8')) as T
+const lies = <T>(datei: string): T => JSON.parse(readFileSync(resolve(ROOT, 'public/data', datei), 'utf8')) as T
 
 console.log('\n„Im Angebot seit“ im Bestand:')
 {

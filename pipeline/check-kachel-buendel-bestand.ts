@@ -4,10 +4,12 @@
  * PR-Ketten wurden daran rot, 12.10.2026). Die Einheitenprüfungen ohne Dateizugriff stehen in `check-kachel-buendel.ts`.
  */
 import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import type { Release, ReleaseEvent } from '../shared/types.ts'
 import { buendeleKacheln } from '../web/src/lib/buendel.ts'
 import { istStaffelstart } from '../web/src/lib/staffelstart.ts'
 import { todayIso } from '../shared/time.ts'
+import { ROOT } from './lib/util.ts'
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
@@ -25,7 +27,7 @@ function kacheln(stream: ReleaseEvent[], data: Daten): ReleaseEvent[][] {
 
 function bestandspruefung(): void {
   console.log('\nEchter Bestand: je Titel + Weg + Tag höchstens eine Kachel:')
-  const lies = <T>(pfad: string): T => JSON.parse(readFileSync(new URL(`../public/data/${pfad}`, import.meta.url), 'utf8')) as T
+  const lies = <T>(pfad: string): T => JSON.parse(readFileSync(resolve(ROOT, 'public/data', pfad), 'utf8')) as T
   const daten: Daten = { releaseBySlug: new Map(lies<Release[]>('releases.json').map((r) => [r.slug, r])) }
   const nachTag = new Map<string, ReleaseEvent[]>()
   for (const e of lies<ReleaseEvent[]>('events.json')) {

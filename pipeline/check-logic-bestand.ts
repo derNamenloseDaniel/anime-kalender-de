@@ -6,6 +6,7 @@
 import { ladeAkVon, uebersetzeDatei } from './lib/ausgabe-kennung.ts'
 import { istFolgenDatei } from './lib/folgen-dateiname.ts'
 import { readdirSync, readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import yaml from 'js-yaml'
 import { loadCurated } from './lib/curated.ts'
 import { belegeUeberFolgenzahl } from './lib/dub-confirmed.ts'
@@ -17,6 +18,7 @@ import { ohneSynchroVonHand } from './bau/ohne-beleg.ts'
 import { keinAnisearchSuchlink } from './lib/invarianten-auslieferung.ts'
 import { TV_NAMEN } from './fetch-tv-programm.ts'
 import { pruefeTmdbHandBestand } from './lib/tmdb-hand-bestand.ts'
+import { ROOT } from './lib/util.ts'
 
 let fehler = 0
 function pruefe(name: string, bedingung: boolean, gefunden?: unknown): void {
@@ -30,7 +32,7 @@ function pruefe(name: string, bedingung: boolean, gefunden?: unknown): void {
 
 console.log('\nTMDB-Kennungen von Hand (gegen den Bestand)')
 {
-  const vomBand = (datei: string) => readFileSync(new URL('../' + datei, import.meta.url), 'utf8')
+  const vomBand = (datei: string) => readFileSync(resolve(ROOT, datei), 'utf8')
   const zusicherungen = pruefeTmdbHandBestand(vomBand, pruefe, console.log)
   pruefe('der TMDB-Block hat 4 Zusicherungen gefahren', zusicherungen === 4, zusicherungen)
 }
@@ -53,7 +55,7 @@ console.log('\nWerktitel gegen Teiltitel')
 {
   /** Direkt von der Platte — diese Datei zieht sonst nichts aus dem Repo. */
   const lies = (p: string) =>
-    JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8')) as unknown
+    JSON.parse(readFileSync(resolve(ROOT, p), 'utf8')) as unknown
   const roh = lies('public/data/titles.json') as Title[] | Record<string, Title>
   const alleTitel = Array.isArray(roh) ? roh : Object.values(roh)
   /*
@@ -187,7 +189,7 @@ console.log('\nWerktitel gegen Teiltitel')
 console.log('\nHandbelege gegen den Bestand')
 /* Vor dem Bau fragt `bestand-bauen.yml` (Schritt „Neue Handbelege prüfen“) diese Zusicherungen zusammen mit `check:logic` ab. */
 {
-  const liste = (yaml.load(readFileSync(new URL('../data/dub-confirmed.yaml', import.meta.url), 'utf8')) as unknown[]) ?? []
+  const liste = (yaml.load(readFileSync(resolve(ROOT, 'data/dub-confirmed.yaml'), 'utf8')) as unknown[]) ?? []
   /*
     **Kein Beleg nennt Folgen, die sein Titel nicht hat** — sonst ist die
     Zählung des Anbieters auf unseren Titel gerutscht. Am 11.09.2026 stand

@@ -41,11 +41,11 @@ export const MAL_UEBERGANG: Record<number, string> = {
 
 type Titel = { id: number; malId?: number }
 
-/** Meldungen zu aniSearch-Titeln, deren MAL-Kennung ein AniList-Titel trägt, ohne dass die Ausnahme es deckt. Leer heißt in Ordnung. */
-export function malDubletten(titel: Titel[], eintraege: Record<string, { mal?: number }>, heute: string): string[] {
+/** aniSearch-Titel, deren MAL-Kennung ein AniList-Titel trägt, ohne dass die Ausnahme es deckt, je mit Meldung. Leer heißt in Ordnung. */
+export function malDublettenFunde(titel: Titel[], eintraege: Record<string, { mal?: number }>, heute: string): { titleId: number; text: string }[] {
   const anilist = new Map<number, number[]>()
   for (const t of titel) if (t.id < ANISEARCH_ID_BASIS && t.malId) anilist.set(t.malId, [...(anilist.get(t.malId) ?? []), t.id])
-  const fehler: string[] = []
+  const funde: { titleId: number; text: string }[] = []
   for (const t of titel) {
     if (t.id < ANISEARCH_ID_BASIS) continue
     const asId = t.id - ANISEARCH_ID_BASIS
@@ -54,7 +54,10 @@ export function malDubletten(titel: Titel[], eintraege: Record<string, { mal?: n
     if (!mal || !partner?.length || MAL_AUSNAHMEN[asId]) continue
     const bis = MAL_UEBERGANG[asId]
     if (bis && heute <= bis) continue
-    fehler.push(`aniSearch ${asId} (Titel ${t.id}) und AniList ${partner.join(', ')} tragen dieselbe MAL-Kennung ${mal}${bis ? ` — Übergang bis ${bis} abgelaufen` : ''}: in data/anisearch-ids-hand.yaml binden oder in MAL_AUSNAHMEN begründen`)
+    funde.push({ titleId: t.id, text: `aniSearch ${asId} (Titel ${t.id}) und AniList ${partner.join(', ')} tragen dieselbe MAL-Kennung ${mal}${bis ? ` — Übergang bis ${bis} abgelaufen` : ''}: in data/anisearch-ids-hand.yaml binden oder in MAL_AUSNAHMEN begründen` })
   }
-  return fehler
+  return funde
 }
+
+/** Nur die Meldungen aus `malDublettenFunde`. */
+export const malDubletten = (...args: Parameters<typeof malDublettenFunde>): string[] => malDublettenFunde(...args).map((f) => f.text)

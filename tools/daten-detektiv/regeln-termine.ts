@@ -162,9 +162,23 @@ export function terminMitCa(b: Bestand): Regel {
   return regel('DD-26', 'Termin der nächsten 14 Tage mit „≈“', 'Karte zeigt „Folge 9/≈12“ oder „≈ Folge 9“, obwohl die Angabe an einer Quelle stehen könnte', geprueft, treffer)
 }
 
+/** DD-54: Seit mehr als 24 Stunden nur gemeldet (kein Anbieter, JustWatch oder Handbeleg). */
+export function gemeldetOhnePruefung(b: Bestand): Regel {
+  const grenze = addDays(b.heute, -1)
+  const gemeldet = b.releases.filter((r) => r.gemeldet)
+  const treffer: Treffer[] = gemeldet.flatMap((r) => {
+    /* Der erste Tag, an dem ein Lauf eine der Quellen sah; ohne Angabe gilt der Fund als alt. */
+    const seit = (r.quellen ?? []).map((q) => q.gesehenAm).sort()[0]
+    if (seit && seit >= grenze) return []
+    return [{ schluessel: r.slug, text: `${r.name} (${r.kanal ?? r.platform}): laut ${r.gemeldet} seit ${seit ?? 'unbekannt'}, nicht geprüft`, ort: r.meldungSeite ?? `/r/${r.slug}/` }]
+  })
+  return regel('DD-54', 'Gemeldeter Termin seit über 24 Stunden ungeprüft', 'Ein Titel steht als neu bei einem Anbieter, der ihn vielleicht nicht führt', gemeldet.length, treffer)
+}
+
 export const regelnTermine = (b: Bestand): Regel[] => [
   datumMonoton(b), vergangenOhneBeobachtung(b), wochentaktAbweichung(b), laeuftOhneLebenszeichen(b),
   filmMitFolgen(b), deutschVorJapan(b), ankuendigungOhneFrischeQuelle(b), eventIdsEindeutig(b), termineWiderlegter(b), terminMitCa(b),
+  gemeldetOhnePruefung(b),
 ]
 
 export type { Release }

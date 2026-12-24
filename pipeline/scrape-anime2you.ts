@@ -26,7 +26,7 @@ import { sendezeiten, type Sendezeit } from './lib/sendezeit.ts'
 import { eingearbeiteteAdressen } from './lib/eingearbeitet.ts'
 import type { PlatformId } from '../shared/types.ts'
 import { addDays, todayIso } from '../shared/time.ts'
-import { ANBIETER_SAMMELARTIKEL, artikelZeilen, leseSammelartikel, zaehleSammelVerwurf, sammelFaellig, type SammelEintrag } from './lib/sammelartikel.ts'
+import { ANBIETER_SAMMELARTIKEL, artikelZeilen, leseSammelartikel, mitPrimeSeiten, zaehleSammelVerwurf, sammelFaellig, type SammelEintrag } from './lib/sammelartikel.ts'
 import { SAMMELARTIKEL, leseVerschiebungstabelle, verschiebungenFaellig, type Verschiebung } from './lib/disc-verschiebungen.ts'
 import { DISC_UEBERSICHT, leseDiscUebersicht, type DiscZeile } from './lib/disc-uebersicht.ts'
 import { deutschlandBezug, dubBefund, type Sprachbefund } from './lib/sprachbefund.ts'
@@ -224,7 +224,7 @@ async function sammelartikelNachholen(alle: Proposal[], heute: string): Promise<
       aus.push(p)
       continue
     }
-    const sammel = leseSammelartikel(artikelZeilen(html), p.publishedAt)
+    const sammel = mitPrimeSeiten(leseSammelartikel(artikelZeilen(html), p.publishedAt), html)
     const anbieter = [...new Set(p.platforms.map((x) => (x === 'aniverse' ? 'primevideo' : x)))]
     log(`Sammelartikel „${p.articleTitle}": ${sammel.length} Titel, ${sammel.filter((e) => e.deutsch).length} mit deutschem Ton, nicht übernommen: ${JSON.stringify(zaehleSammelVerwurf(sammel, anbieter.length === 1 ? anbieter[0] : undefined))}`)
     if (!sammel.length) warn(`Sammelartikel „${p.articleTitle}": 0 Einträge gelesen — Vorlage geändert? ${p.articleUrl}`)

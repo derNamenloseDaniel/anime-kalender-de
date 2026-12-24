@@ -9,7 +9,7 @@
  * dort ohne HTML, damit man die Regeln lesen kann.
  */
 import { titelAdresse } from '../../shared/teilen.ts'
-import { SPRACHE_HINWEIS, SPRACHE_MARKE } from '../../shared/ics.ts'
+import { SPRACHE_HINWEIS, SPRACHE_MARKE, gemeldetHinweis, gemeldetMarke } from '../../shared/ics.ts'
 import { ankuendigungsWort, tagIstAngekuendigt } from '../../shared/news-typen.ts'
 import { toIsoDate } from '../../shared/time.ts'
 import { zeitMitMarke } from '../../shared/zeit-text.ts'
@@ -82,7 +82,13 @@ export function badge(ev: ReleaseEvent): string {
   const sprache = ev.sprache
     ? ` <span title="${escapeHtml(SPRACHE_HINWEIS[ev.sprache])}" style="padding:1px 7px;border:1px solid #9aa5bd;border-radius:999px;color:#9aa5bd;font-size:11px;font-weight:600;">${SPRACHE_MARKE[ev.sprache]}</span>`
     : ''
-  return marke + frei + sprache
+  return marke + frei + sprache + quellenMarke(ev)
+}
+
+/** Nur ein Magazin sagt es: ruhig, ohne Warnfarbe, als Wort. */
+function quellenMarke(ev: ReleaseEvent): string {
+  if (!ev.gemeldet) return ''
+  return ` <span title="${escapeHtml(gemeldetHinweis(ev.gemeldet))}" style="padding:1px 7px;border:1px solid #9aa5bd;border-radius:999px;color:#9aa5bd;font-size:11px;font-weight:600;">${escapeHtml(gemeldetMarke(ev.gemeldet))}</span>`
 }
 
 /** Eine Zeile für die eingeklappte Wiederholungsliste — Titel, Folge, Zeit, Sender. */
@@ -124,6 +130,7 @@ export function newsSatz(m: NewsMeldung): string {
     case 'neu':
       if (m.jahre && anbieter) return m.discSeitText ? `Nach ${m.jahre} Jahren endlich im Stream auf Deutsch bei ${anbieter}! (Auf Disc gibt es die Synchro seit ${m.discSeitText})` : `Nach ${m.jahre} Jahren endlich auf Deutsch: jetzt mit Synchro bei ${anbieter}!`
       if (m.weiterer && anbieter) return `Jetzt auch auf Deutsch bei ${anbieter}`
+      if (m.frueher && anbieter) return `${m.frueher === 'gleich' ? 'Wieder' : 'Jetzt'} mit deutscher Synchro bei ${anbieter}`
       return anbieter ? `Erstmals mit deutscher Synchro bei ${anbieter}` : 'Erstmals mit deutscher Synchro'
     case 'folgen':
       return m.bis && m.bis !== m.von

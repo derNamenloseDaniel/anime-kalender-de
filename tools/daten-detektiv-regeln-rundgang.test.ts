@@ -144,7 +144,7 @@ const bestand = (b: Partial<Bestand>): Bestand => ({ ...leer, heute: HEUTE, jetz
     return b
   }
   const r = sucheFindetNameNicht(nurRohname(bestand({ titles })))
-  assert.equal(r.id, 'DD-36')
+  assert.deepEqual([r.id, r.folge], ['DD-36', 'Besucher sucht den Titel, wie die Seite ihn nennt, und liest „0 Ergebnisse“'])
   assert.deepEqual(keys(r), ['1'], 'die Kachel sagt „Teil 2“, gesucht wird in „Part 2“')
   assert.match(r.treffer[0]!.text, /Suche nach „Orient Teil 2“/)
   assert.equal(r.geprueft, 2)

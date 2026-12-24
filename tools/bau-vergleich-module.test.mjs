@@ -9,7 +9,7 @@
  */
 import assert from 'node:assert/strict'
 import { execFileSync, spawnSync } from 'node:child_process'
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { copyFileSync, cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { findeModule, versorgeModule } from './bau-vergleich-module.mjs'
@@ -87,7 +87,7 @@ try {
       copyFileSync(path.join(hier, f), path.join(haupt, 'tools', f))
     }
     mkdirSync(path.join(haupt, 'shared'), { recursive: true })
-    copyFileSync(path.join(hier, '..', 'shared', 'staffel-titel.ts'), path.join(haupt, 'shared', 'staffel-titel.ts'))
+    cpSync(path.join(hier, '..', 'shared'), path.join(haupt, 'shared'), { recursive: true }) // die Werkzeuge importieren daraus samt Folgeimporten
     schreibe(haupt, 'package.json', '{"name":"w","private":true,"type":"module"}\n')
     schreibe(haupt, '.gitignore', 'node_modules\ndata/cache\n')
     schreibe(haupt, 'public/data/titles.json', '[]\n')

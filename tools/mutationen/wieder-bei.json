@@ -21,6 +21,8 @@
   {"name":"Newsletter sagt „Neu“","aenderungen":[{"datei":"worker/src/templates.ts","suche":"`${angebotsWort(ev)} bei`","ersetze":"'Neu bei'"}],"tests":["npx tsx pipeline/check-wieder-bei.ts"]},
   {"name":"Disc-Tag fehlt im Hinweis","aenderungen":[{"datei":"shared/premiere.ts","suche":"vorherDatum ? ` (seit ${formatDate(vorherDatum)})` : ''","ersetze":"''"}],"tests":["npx tsx pipeline/check-wieder-bei.ts"]},
   {"name":"Disc-Tag fehlt am Termin","aenderungen":[{"datei":"pipeline/lib/premiere.ts","suche":"    if (p.vorher && p.vorherDatum) ev.premiereVorherDatum = p.vorherDatum\n","ersetze":""}],"tests":["npx tsx pipeline/check-wieder-bei.ts"]},
+  {"name":"DD-55: weiter als der Bau (alte Fassung)","aenderungen":[{"datei":"tools/daten-detektiv/regeln-seite-rueckkehr.ts","suche":"\\bentfernt\\b.*\\bwieder verfügbar\\b","ersetze":"wieder (?:verfügbar|im Katalog|im Programm)"}],"tests":["npx tsx pipeline/check-wieder-bei.ts"]},
+  {"name":"DD-55: zweite Form fehlt","aenderungen":[{"datei":"tools/daten-detektiv/regeln-seite-rueckkehr.ts","suche":"\\bentfernt\\b.*\\bwieder verfügbar\\b","ersetze":"gibtesnie"}],"tests":["npx tsx pipeline/check-wieder-bei.ts"]},
   {"name":"DD-55: Zitat egal","aenderungen":[{"datei":"tools/daten-detektiv/regeln-seite-rueckkehr.ts","suche":" || !RUECKKEHR.test(a.zitat ?? '')","ersetze":""}],"tests":["npx tsx pipeline/check-wieder-bei.ts"]},
   {"name":"DD-55: Anbieter egal","aenderungen":[{"datei":"tools/daten-detektiv/regeln-seite-rueckkehr.ts","suche":"`${titelId}|${platform}|${url}`","ersetze":"`${titelId}|${url}`"}],"tests":["npx tsx pipeline/check-wieder-bei.ts"]},
   {"name":"DD-55: Meldung egal","aenderungen":[{"datei":"tools/daten-detektiv/regeln-seite-rueckkehr.ts","suche":"`${titelId}|${platform}|${url}`","ersetze":"`${titelId}|${platform}`"}],"tests":["npx tsx pipeline/check-wieder-bei.ts"]},
@@ -28,5 +30,5 @@
   {"name":"DD-55: auch „Wieder bei“ zählt","aenderungen":[{"datei":"tools/daten-detektiv/regeln-seite-rueckkehr.ts","suche":"!text.includes('Neu bei') || ","ersetze":""}],"tests":["npx tsx pipeline/check-wieder-bei.ts"]},
   {"name":"DD-55: jede Karte zählt als geprüft","aenderungen":[{"datei":"tools/daten-detektiv/regeln-seite-rueckkehr.ts","suche":"    if (kartenArt([e], { releaseBySlug }) !== 'imAngebot') continue\n","ersetze":""}],"tests":["npx tsx pipeline/check-wieder-bei.ts"]},
   {"name":"Handeintrag verliert die Rückkehr","aenderungen":[{"datei":"pipeline/lib/curated.ts","suche":"...(entry.rueckkehr ? { rueckkehr: true as const } : {}),","ersetze":""}],"tests":["npx tsx pipeline/check-wieder-bei.ts"]},
-  {"name":"DD-55: Lader liest keine Aussagen","aenderungen":[{"datei":"tools/daten-detektiv/seite-hilfen.ts","suche":"liesWurzel('data/proposals/aussagen.json') ?? '{}'","ersetze":"'{}'","zeile":67}],"tests":["npx tsx tools/daten-detektiv-seite-laden.test.ts"]}
+  {"name":"DD-55: Lader liest keine Aussagen","aenderungen":[{"datei":"tools/daten-detektiv/seite-hilfen.ts","suche":"liesWurzel('data/proposals/aussagen.json') ?? '{}'","ersetze":"'{}'","zeile":70}],"tests":["npx tsx tools/daten-detektiv-seite-laden.test.ts"]}
 ]

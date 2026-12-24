@@ -13,6 +13,7 @@ try {
   const leer = ladeSeitenBestand(HEUTE)
   assert.deepEqual(leer.discAusgaben, {}, 'ohne Ordner keine Ausgaben')
   assert.equal(leer.synonyme, undefined)
+  assert.equal(leer.geschichten, undefined)
   assert.equal(leer.aboFeed, undefined)
   assert.equal(leer.aussagen, undefined)
   assert.deepEqual(leer.belegZeilen, [])
@@ -26,6 +27,7 @@ try {
   schreibe('disc/liesmich.txt', 'kein JSON')
   schreibe('synonyme.json', JSON.stringify({ 1: ['Anderer Name'] }))
   schreibe('feeds/all.ics', 'BEGIN:VCALENDAR')
+  schreibe('geschichte.json', JSON.stringify({ 9: [{ art: 'lief', am: '2023-02-09' }] }))
   schreibe('folgen/5.json', JSON.stringify({ f: [[1, 'Anfang']], de: [[1, 1]] }))
 
   mkdirSync(join(wurzel, 'data', 'proposals'), { recursive: true })
@@ -41,6 +43,7 @@ try {
   assert.equal(b.discAusgaben?.[34]?.[0]?.[3], '2020-01-01')
   assert.deepEqual(b.synonyme, { 1: ['Anderer Name'] })
   assert.equal(b.aboFeed, 'BEGIN:VCALENDAR')
+  assert.equal(b.geschichten?.[9]?.[0]?.am, '2023-02-09')
   assert.deepEqual(b.folgenListe?.(5)?.de, [[1, 1]])
   assert.equal(b.folgenListe?.(6), undefined, 'Titel ohne Folgenliste')
 } finally {

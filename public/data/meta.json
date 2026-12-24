@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-23T20:13:23.763Z",
+  "generatedAt": "2026-12-24T01:42:08.135Z",
   "titleCount": 2932,
   "belegtCount": 2658,
   "releaseCount": 1042,
-  "eventCount": 4638,
+  "eventCount": 4636,
   "genres": [
     "Action",
     "Adventure",
@@ -208,21 +208,21 @@
     "Seven Entertainment Amazon Channel",
     "Crunchyroll Amazon Channel",
     "Pluto TV",
+    "Crunchyroll",
     "Wow",
     "Arthouse CNMA",
     "Sky Go",
-    "Crunchyroll",
     "filmfriend",
-    "Chili",
     "Anime Digital Network Amazon Channel",
+    "Chili",
     "Kixi Select Amazon Channel",
     "Wow Fiction Amazon Channel",
+    "Aniverse Amazon Channel",
     "Kixi",
     "Hugendubel",
     "Shahid VIP",
     "Amazon Prime (ADN)",
     "Amazon Prime (Pokémon TV)",
-    "Aniverse Amazon Channel",
     "Netzkino",
     "Plex",
     "Rakuten Live",
@@ -232,10 +232,10 @@
     "Zdf Schatzkiste Amazon Channel",
     "Arthouse Cnma Amazon Channel",
     "Buy Zoxs",
+    "Hbo Max",
     "Kino On Demand",
     "Ard Plus Amazon Channel",
     "Flimmerkistetv Amazon Channel",
-    "Hbo Max",
     "Kika",
     "ZDF",
     "ADN",
@@ -244,6 +244,7 @@
     "Amazon (DVD)",
     "Amazon (Trilogie, 3 DVDs)",
     "Amazon Prime (ProSieben Fun)",
+    "Lionsgate+ Amazon Channel",
     "Verleihshop (Leih-DVD)",
     "Videobuster (Leih-Disc)",
     "Amazon",
@@ -252,7 +253,6 @@
     "Hbo Max Amazon Channel",
     "Justwatch Tv Plus",
     "Kinderwelt Amazon Channel",
-    "Lionsgate+ Amazon Channel",
     "Netzkino Select Amazon Channel",
     "Paramount+",
     "Paramount+ Amazon Channel",
@@ -304,7 +304,7 @@
     2008,
     2001
   ],
-  "patchnotesStand": "2026-12-23",
+  "patchnotesStand": "2026-12-24",
   "attribution": [
     "Dub-Daten: MyDubList (https://mydublist.com) — CC BY 4.0",
     "Metadaten: AniList (https://anilist.co)",
@@ -314,5 +314,22 @@
     "Termine: aniSearch, Anime2You — siehe Quellenangabe je Eintrag",
     "Markenzeichen der Anbieter: simple-icons (https://simpleicons.org) — CC0, Wikimedia Commons (https://commons.wikimedia.org) — gemeinfrei, ADN-Wortmarke aus der französischen Wikipedia, maxdome-Zeichen nach „Maxdome Logo (2021)“ von videociety GmbH (CC BY-SA 4.0, zugeschnitten); die Marken gehören ihren Inhabern",
     "Welche Folgen auf Netflix eine deutsche Tonspur haben: Streaming Availability API (https://www.movieofthenight.com/about/api)"
-  ]
+  ],
+  "anbieterStand": {
+    "Anime2You": {
+      "gemeldet": 73,
+      "bestaetigt": 104,
+      "widerlegt": 3
+    },
+    "Manime": {
+      "gemeldet": 0,
+      "bestaetigt": 1,
+      "widerlegt": 0
+    },
+    "aniSearch": {
+      "gemeldet": 1,
+      "bestaetigt": 13,
+      "widerlegt": 0
+    }
+  }
 }

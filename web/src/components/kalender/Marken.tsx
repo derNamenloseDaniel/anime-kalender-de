@@ -134,11 +134,27 @@ export function VerpasstMarke({ event, t }: { event: ReleaseEvent; t: Translate 
  * Termins. Die Erklärung steht im Tooltip und als Notiz im Panel. Nur-Untertitel-Termine gibt es hier nicht (`shared/nur-deutsch.ts`).
  */
 export function SpracheMarke({ event, t }: { event: ReleaseEvent; t: Translate }) {
-  if (!event.sprache) return null
+  if (!event.sprache) return <GemeldetMarke event={event} t={t} />
   return (
+    <>
     <Tooltip text={t(event.sprache === 'erwartet' ? 'kal.synchroErwartetHinweis' : 'kal.synchroOffenHinweis')} seite="oben">
       <span className="rounded bg-ak-flaeche-2 px-1 text-[11px] font-semibold text-ak-leise">
         {t(event.sprache === 'erwartet' ? 'kal.synchroErwartet' : 'kal.synchroOffen')}
+      </span>
+    </Tooltip>
+      <GemeldetMarke event={event} t={t} />
+    </>
+  )
+}
+
+/** **Nur gemeldet:** ruhig, ohne Warnfarbe, und als Wort statt als Farbe. */
+function GemeldetMarke({ event, t }: { event: ReleaseEvent; t: Translate }) {
+  if (!event.gemeldet) return null
+  return (
+    <Tooltip text={t('kal.nichtBestaetigt')} seite="oben">
+      <span data-gemeldet className="rounded border border-ak-rand px-1 text-[11px] text-ak-leise">
+        {t('kal.laut', { quelle: event.gemeldet })}
+        <span className="sr-only">. {t('kal.nichtBestaetigt')}</span>
       </span>
     </Tooltip>
   )

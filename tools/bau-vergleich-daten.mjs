@@ -8,6 +8,7 @@
 import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { germanizeUrl } from '../shared/mappings-anbieter.ts'
 import { istStaffelTitel } from '../shared/staffel-titel.ts'
 
 const DATEN = ['data', ':(exclude)data/cache']
@@ -86,12 +87,16 @@ export const titelFuerErsatzCache = (titel, mitKatalog) =>
 /**
  * Verweise eines Titels für den Ersatz-Cache: seine Streams plus die in `data/verweise-entfernt.json` entfernten.
  * AniList führt sie weiter, der Bau streicht sie erst; ohne sie bliebe jede Änderung an dieser Streichung unsichtbar.
+ * Ein Stream, dessen Adresse `germanizeUrl` noch ändert, fehlt: `mapStreams` schreibt jeden AniList-Verweis durch diese Funktion,
+ * die Adresse stammt also aus einem späteren Bauschritt (etwa dem deutschen Katalog). Zurückgefüttert liefe dieser Schritt
+ * nicht mehr, und der Vergleich sähe seine Änderungen nicht (PR 7856: 14 Filme von Detektiv Conan).
  */
 export function verweiseFuerErsatzCache(titel, entfernte) {
   const verweis = (site, url) => ({ site, url, type: 'STREAMING' })
   const bekannt = new Set((titel.streams ?? []).map((s) => s.url))
   const zurueck = entfernte.filter((e) => e.titleId === titel.id && e.url && !bekannt.has(e.url)).map((e) => verweis(e.plattform, e.url))
-  return [...(titel.streams ?? []).map((s) => verweis(s.platform, s.url)), ...zurueck]
+  const vonAniList = (titel.streams ?? []).filter((s) => germanizeUrl(s.platform, s.url) === s.url)
+  return [...vonAniList.map((s) => verweis(s.platform, s.url)), ...zurueck]
 }
 
 /**

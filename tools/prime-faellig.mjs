@@ -6,6 +6,9 @@
  * dessen Ton seit dem Start niemand gemessen hat und zu dem es auch vorher kein Ja gibt; mit „≈“ auch bei altem Ja, denn nur eine Messung seit dem Start
  * bestätigt ihn (`pipeline/lib/faellig-bestaetigung.ts`). Eine Meldung seit dem Termintag nimmt ihn herunter, gleich wie sie ausfällt.
  *
+ * **Nur gemeldet** (`Release.gemeldet`, `shared/anbieter-stand.ts`): auch mit altem Ja, denn das sagt nichts über Kanal und Seite. Geöffnet
+ * wird die Seite, die der Artikel verlinkt (`meldungSeite`), sonst die am Termin.
+ *
  * **Verdachtsfälle ohne Stream:** `tools/verdacht.mjs` nennt Titel, die trotz Beleg noch einmal drankommen. Die Liste kannte sie nur mit Prime-Weg am
  * Titel; ein Titel, der nur einen Termin mit Seite hat, fiel heraus.
  */
@@ -45,7 +48,7 @@ function ungemesseneStarts(releases, messungen, heute) {
     .filter((r) => {
       const start = r.schedule?.firstEpisodeDate ?? ''
       if (KEIN_STREAM.has(r.releaseType) || r.widerlegt || r.sprache === 'omu') return false
-      return start >= ab && start <= heute && (geschaetzt(r) || !messungen.get(r.titleId)?.ja)
+      return start >= ab && start <= heute && (Boolean(r.gemeldet) || geschaetzt(r) || !messungen.get(r.titleId)?.ja)
     })
     .map((r) => ({
       releaseSlug: r.slug,
@@ -75,7 +78,8 @@ function verdachtOhneStream(liste, releases, verdacht) {
   return neu
 }
 
-function grundVon(e) {
+function grundVon(e, r) {
+  if (r?.gemeldet) return `Seit ${deutsch(e.date)} nur laut ${r.gemeldet}: ${r.kanal ? `${r.kanal} führt den Titel` : 'Titel'} mit deutschem Ton da? Bitte melden`
   if (e.ungemessen) return `Seit ${deutsch(e.date)} als deutsch gemeldet, Ton nie an der Seite geprüft. Bitte melden`
   const folge = e.episode === undefined ? '' : `Folge ${e.episode} `
   return `Fällig seit ${deutsch(e.date)}: ${folge}${e.sprache ? 'mit deutschem Ton?' : 'mit deutschem Ton da? Bitte melden'}`
@@ -99,17 +103,18 @@ export function mitFaelligen(offen, events, releases, heute, belege = [], verdac
     if (e.platform !== 'primevideo' || gesehen.has(e.releaseSlug)) continue
     if ((messungen.get(e.titleId)?.zuletzt ?? '') >= e.date) continue
     gesehen.add(e.releaseSlug)
-    const url = jeSlug.get(e.releaseSlug)?.platformUrl
+    const r = jeSlug.get(e.releaseSlug)
+    const url = r?.meldungSeite ?? r?.platformUrl
     const kennung = url && primeKennung(url)
     if (!kennung) {
       ohneSeite++
       continue
     }
     if (vorn[kennung]) continue
-    const grund = grundVon(e)
+    const grund = grundVon(e, r)
     const da = offen[kennung]
     vorn[kennung] = da
-      ? { ...da, erneut: grund, faellig: e.date }
+      ? { ...da, ...(r?.meldungSeite ? { url } : {}), erneut: grund, faellig: e.date }
       : { titel: e.name, url, erneut: grund, faellig: e.date, eintraege: [{ id: e.titleId, name: e.name, folgen: e.episodeCount ?? null, offen: true }] }
   }
   const liste = { ...vorn, ...Object.fromEntries(Object.entries(offen).filter(([k]) => !vorn[k])) }

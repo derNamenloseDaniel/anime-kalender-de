@@ -129,13 +129,14 @@ export function farbeZuAnbieter(voll: string): string | undefined {
 }
 
 /** Was die Oberfläche je Weg einer Pille braucht. */
-type Eintrag = Pick<WatchLink, 'url' | 'nurFolge' | 'dubRanges' | 'dubAbgeleitet'> & { label?: string }
+type Eintrag = Pick<WatchLink, 'url' | 'nurFolge' | 'dubRanges' | 'dubAbgeleitet' | 'gemeldet'> & { label?: string }
 
 const eintragVon = (l: WatchLink): Eintrag => ({
   url: l.url,
   nurFolge: l.nurFolge,
   dubRanges: l.dubRanges,
   dubAbgeleitet: l.dubAbgeleitet,
+  gemeldet: l.gemeldet,
 })
 
 export function gruppiereKaufwege(links: WatchLink[]): { shop: string; eintraege: Eintrag[] }[] {

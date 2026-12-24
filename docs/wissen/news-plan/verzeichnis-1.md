@@ -23,3 +23,4 @@ Teile von `docs/wissen/news-plan.md` in der Reihenfolge der Quelle (ungefähr al
 - [Netflix-Start ohne belegte Synchro, Titel nur im Katalog (Daniel, 06.12.2026, JoJo Steel Ball Run…](netflix-start-ohne-belegte-synchro-titel-nur-im-katalog.md)
 - [Ausnahme zur Regel „offen gibt keine Meldung“, Panel-Zeile für Katalogtitel (Daniel, 06.12.2026,…](ausnahme-zur-regel-offen-gibt-keine-meldung-panel-zeile.md)
 - [Synchro erwartet: Fortschreibung beim selben Anbieter (Daniel, 06.12.2026 17:34, JoJo Steel Ball…](synchro-erwartet-fortschreibung-beim-selben-anbieter-daniel.md)
+- [Belegte Geschichte je Titel (Issue 7938, 23.12.2026, DRAMAtical Murder)](belegte-geschichte-je-titel-issue-7938-23-12-2026.md)

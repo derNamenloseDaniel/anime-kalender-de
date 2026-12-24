@@ -26,5 +26,5 @@
   {"name":"älteste zuerst","aenderungen":[{"datei":"tools/daten-detektiv/regeln-seite-ungemessen.ts","suche":"start(c).localeCompare(start(a))","ersetze":"start(a).localeCompare(start(c))","zeile":31}],"tests":["npx tsx tools/daten-detektiv-regeln-ungemessen.test.ts"]},
   {"name":"Kanal fehlt im Text","aenderungen":[{"datei":"tools/daten-detektiv/regeln-seite-ungemessen.ts","suche":"r.kanal ? ` (${r.kanal})` : ''","ersetze":"''","zeile":34}],"tests":["npx tsx tools/daten-detektiv-regeln-ungemessen.test.ts"]},
   {"name":"Hinweis zur Titelseite vertauscht","aenderungen":[{"datei":"tools/daten-detektiv/regeln-seite-ungemessen.ts","suche":"r.platformUrl ? '' : ', Titelseite fehlt'","ersetze":"r.platformUrl ? ', Titelseite fehlt' : ''","zeile":34}],"tests":["npx tsx tools/daten-detektiv-regeln-ungemessen.test.ts"]},
-  {"name":"nicht in der Liste","aenderungen":[{"datei":"tools/daten-detektiv/seiten-liste.ts","suche":"startNieGemessen(b), ","ersetze":"","zeile":35}],"tests":["npx tsx tools/daten-detektiv-regeln-meldungen.test.ts"]}
+  {"name":"nicht in der Liste","aenderungen":[{"datei":"tools/daten-detektiv/seiten-liste.ts","suche":"startNieGemessen(b), ","ersetze":"","zeile":36}],"tests":["npx tsx tools/daten-detektiv-regeln-meldungen.test.ts"]}
 ]

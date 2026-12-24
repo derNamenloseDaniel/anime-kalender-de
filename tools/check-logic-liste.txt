@@ -1235,6 +1235,8 @@ tools/wege-anderer-titel-bau.test.ts
 pipeline/check-wege-anderer-titel-abschluss.ts
 pipeline/check-cr-katalog-nein.ts
 pipeline/check-cr-weg-ohne-de.ts
+pipeline/check-anbieter-stand-bau.ts
+pipeline/check-anbieter-stand.ts
 pipeline/check-anbieter-roh.ts
 pipeline/check-prime-roh-ohne-nummer.ts
 pipeline/check-anbieter-umwandeln-luecken.ts
@@ -1274,3 +1276,6 @@ tools/geraet-code-seite.test.ts
 pipeline/check-cr-folge-staffel.ts
 pipeline/check-titelart.ts
 pipeline/check-merken-menue-lage.ts
+pipeline/check-titel-geschichte.ts
+pipeline/check-titel-geschichte-bau.ts
+tools/titel-geschichte-panel.test.tsx

@@ -1,3 +1,4 @@
+import type { Meldungsstand } from './meldungsstand-typ.ts'
 import type { Zugangsart } from './zugangsart.ts'
 
 /** Woher ein angenommenes Ja stammt: Schwester-Shop und Telekom bei Kaufwegen, Joyn pauschal und Prime-Kanal bei Streams und Kanal-Bezugswegen (`bau/joyn-pauschal.ts`, `bau/kanal-erbt-anbieter.ts`; am Bezugsweg ohne kopierte Bereiche). */
@@ -12,7 +13,7 @@ export type DubAbgeleitet = 'schwester-shop' | 'telekom-annahme' | 'joyn-pauscha
  * oder schlicht als DVD bei Amazon. Diese Angebote hier zu verschweigen, nur
  * weil sie nicht in die Liste passen, wäre die schlechtere Antwort.
  */
-export interface WatchLink {
+export interface WatchLink extends Meldungsstand {
   /** Anzeigename, wie ihn ein Mensch erwartet: „Amazon", „Videobuster". */
   name: string
   url: string

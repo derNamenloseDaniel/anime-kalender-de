@@ -4391,6 +4391,32 @@
     "1089236": {
       "am": "2026-12-24",
       "vorschlaege": 1
+    },
+    "1089273": {
+      "am": "2026-12-24",
+      "vorschlaege": 2
+    },
+    "1089278": {
+      "am": "2026-12-24",
+      "vorschlaege": 0,
+      "grund": "Sender-Plattformnews, kein einzelner Anime-Titel"
+    },
+    "1089285": {
+      "am": "2026-12-24",
+      "vorschlaege": 1
+    },
+    "1089302": {
+      "am": "2026-12-24",
+      "vorschlaege": 0,
+      "grund": "nur japanischer TV-Start, kein Deutschlandbezug"
+    },
+    "1089309": {
+      "am": "2026-12-24",
+      "vorschlaege": 1
+    },
+    "1089322": {
+      "am": "2026-12-24",
+      "vorschlaege": 1
     }
   },
   "vorschlaege": [
@@ -32285,6 +32311,96 @@
       "artikelId": "1085945",
       "artikel": "Dritte »Oshi no Ko«-Staffel bei Amazon auf Blu-ray vorbestellbar",
       "quelle": "https://www.anime2you.de/news/1085945/oshi-no-ko-staffel-3-vorbestellbar/",
+      "veroeffentlicht": "2026-12-24",
+      "gelesenAm": "2026-12-24"
+    },
+    {
+      "titel": "Falsche Engel, wahre Liebe?",
+      "zitat": "Die Romance-Comedy-Serie startet im April 2027 im japanischen Fernsehen und erscheint weltweit exklusiv auf Netflix.",
+      "art": "ankuendigung",
+      "sprache": "unklar",
+      "plattform": "netflix",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1089285",
+      "artikel": "Netflix zeigt »Falsche Engel, wahre Liebe?« im Simulcast + Teaser",
+      "quelle": "https://www.anime2you.de/news/1089285/netflix-zeigt-falsche-engel-wahre-liebe/",
+      "veroeffentlicht": "2026-12-24",
+      "gelesenAm": "2026-12-24"
+    },
+    {
+      "titel": "Lord of Mysteries",
+      "zitat": "Auf dem offiziellen X-Account von »Lord of Mysteries« wurde heute verkündet, dass die zweite Staffel am 16. Januar 2027 startet.",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "crunchyroll",
+      "datum": "2027-01-16",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Samstag",
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1089273",
+      "artikel": "Termin der zweiten »Lord of Mysteries«-Staffel auf Crunchyroll + Trailer",
+      "quelle": "https://www.anime2you.de/news/1089273/lord-of-mysteries-staffel-2-termin/",
+      "veroeffentlicht": "2026-12-24",
+      "gelesenAm": "2026-12-24"
+    },
+    {
+      "titel": "Lord of Mysteries",
+      "zitat": "Eine deutsche Synchronfassung wurde ebenfalls angekündigt, hat allerdings noch keinen Termin.",
+      "art": "sprachfassung",
+      "sprache": "deutsch",
+      "plattform": "crunchyroll",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1089273",
+      "artikel": "Termin der zweiten »Lord of Mysteries«-Staffel auf Crunchyroll + Trailer",
+      "quelle": "https://www.anime2you.de/news/1089273/lord-of-mysteries-staffel-2-termin/",
+      "veroeffentlicht": "2026-12-24",
+      "gelesenAm": "2026-12-24"
+    },
+    {
+      "titel": "ARCANADEA",
+      "zitat": "Der Fantasy-Anime startet am 9. Januar 2027 im japanischen Fernsehen und wird hierzulande bei Crunchyroll im Originalton mit deutschen Untertiteln im Simulcast gezeigt.",
+      "art": "start",
+      "sprache": "omu",
+      "plattform": "crunchyroll",
+      "datum": "2027-01-09",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Samstag",
+      "warnungen": [],
+      "artikelId": "1089322",
+      "artikel": "Erster Trailer zum Fantasy-Anime »ARCANADEA« + Visual",
+      "quelle": "https://www.anime2you.de/news/1089322/arcanadea-erster-trailer/",
       "veroeffentlicht": "2026-12-24",
       "gelesenAm": "2026-12-24"
     }

@@ -46,7 +46,7 @@ function vonHandErbetene(wurzel, plattform, raus) {
     for (const w of liste) {
       if (w.platform !== plattform || raus.has(w.anilistId)) continue
       const zu = belege.filter((b) => b.anilistId === w.anilistId && b.platform === plattform)
-      const neuer = zu.some((b) => String(b.checkedAt ?? '') >= w.seit)
+      const neuer = zu.some((b) => gemessenAm(b) >= w.seit)
       if (neuer) continue
       /*
         Ein Kanal-Titel ist über Prime nicht zu klären — 139 der 367 Einträge, sonst eine Schleife (30.09.2026).
@@ -73,7 +73,7 @@ function ausTonspurVerdacht(wurzel, plattform, raus) {
     for (const v of Array.isArray(roh) ? roh : []) {
       if (v.erledigt || v.platform !== plattform) continue
       /* Eine Meldung nach `seit` beantwortet den Verdacht, wie bei der erbetenen Wiedervorlage (06.12.2026): `erledigt` setzt sonst nur eine Quelle, die wieder Deutsch nennt. */
-      if (v.seit && belege.some((b) => b.anilistId === v.titleId && b.platform === plattform && String(b.checkedAt ?? '') >= v.seit)) continue
+      if (v.seit && belege.some((b) => b.anilistId === v.titleId && b.platform === plattform && gemessenAm(b) >= v.seit)) continue
       raus.set(v.titleId, { von: v.von, bis: v.bis, vorherSeit: v.vorherSeit, seit: v.seit })
     }
   } catch {
@@ -219,6 +219,15 @@ export function ladeJwAuskunft(datenOrdner) {
   return jw
 }
 
+/**
+ * Wann zuletzt nachgesehen wurde. Bei Kanal-Titeln ist die erneute Meldung „kein Deutsch“ kein Beleg und setzt nur `nachgemessenAm`
+ * (`pipeline/lib/nein-nachmessung.ts`); die Frage ist damit trotzdem beantwortet (DRAMAtical Murder, 24.12.2026).
+ */
+export function gemessenAm(b) {
+  const [am, nach] = [String(b.checkedAt ?? ''), String(b.nachgemessenAm ?? '')]
+  return nach > am ? nach : am
+}
+
 /** Was unser Beleg sagt, für den Satz in der Erweiterung: nicht verfügbar, kein Deutsch, oder ab welcher Folge es fehlt. */
 function neinStand(b) {
   if (b.available === false) return 'nicht verfügbar'
@@ -240,7 +249,7 @@ export function widerspruchInDaten(belege, jw, plattform) {
     /* Ein Stand mit Bereichsende Nein („Folgen 1-154 ja, 155-170 nein“) ist ein Nein wie `dub: false`: Black Clover hat `dub: true` und endet ohne Deutsch (N-828). */
     if (!endetOhneDeutsch(juengster) && juengster.available !== false) continue
     const seit = jwDeutschSeit(jw[String(id)], plattform)
-    if (seit && seit > String(juengster.checkedAt ?? '')) raus.set(id, { gegenauskunft: 'JustWatch', seit, stand: neinStand(juengster) })
+    if (seit && seit > gemessenAm(juengster)) raus.set(id, { gegenauskunft: 'JustWatch', seit, stand: neinStand(juengster) })
   }
   return raus
 }

@@ -9,9 +9,9 @@
  * Gegenurteil, (b) Call of the Night (Tonspur-Verdacht, gleiche Meldung und ein Beleg ab `seit`), (d) Detektiv Conan (Lücke ohne Folgennummern
  * kommt mit Grund auf die Handliste, nicht in die Prüfliste). (c) Railgun, Kanal-Nachmessung mit zweiter Quelle: `pipeline/check-invarianten-kanal.ts`.
  * (e) Descendants (24.12.2026, viermal gleich gemeldet): JustWatch nennt Deutsch gegen unser Nein; die gleiche Meldung schließt, ein neuer Abruf mit
- * derselben Aussage öffnet nicht wieder, eine neue deutsche Staffel schon. (f) Eine laufende Synchro rückt durch die gleiche Meldung vor.
+ * derselben Aussage öffnet nicht wieder, eine neue deutsche Staffel schon. (g) DRAMAtical Murder: Bei Kanal-Titeln schließt auch `nachgemessenAm`. (f) Eine laufende Synchro rückt durch die gleiche Meldung vor.
  */
-import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import yaml from 'js-yaml'
@@ -143,6 +143,31 @@ writeFileSync(datei('jw-deutsch-seit.yaml'), "- { id: 65016, platform: primevide
 pruefe('(e4) ein Eintrag ohne Feld nimmt den Beginn aus jw-deutsch-seit.yaml', steht() === undefined, steht())
 writeFileSync(datei('jw-deutsch-seit.yaml'), "- { id: 1, platform: primevideo, seit: '2026-09-16' }\n")
 pruefe('(e4) ohne belegten Beginn zählt der Abruf', steht()?.seit === '2026-12-14', steht())
+
+console.log('Bereichsende Nein (e5)')
+const teils = (tag) => block(65017, 'B0000065017', tag, '  dub: true\n  dubRanges:\n    - { from: 1, to: 19, dub: true }\n    - { from: 20, to: 20, dub: false }\n')
+writeFileSync(datei('dub-confirmed.yaml'), teils('2026-10-11'))
+writeFileSync(datei(JW_DATEI), JSON.stringify({ 65017: mitDeutschSeit(undefined, auskunft('2026-11-16'), '2026-11-16') }))
+pruefe('(e5) „Folge 20 ohne Deutsch“ gegen JustWatch kommt auf die Liste', verdachtsfaelle(kulisse, 'primevideo').get(65017)?.stand === 'Folge 20 ohne Deutsch', verdachtsfaelle(kulisse, 'primevideo').get(65017))
+melde(zeilenVon(teils('2026-12-05')))
+pruefe('(e5) die gleiche Meldung nimmt ihn von der Liste', !verdachtsfaelle(kulisse, 'primevideo').has(65017) && datumVon(65017).join() === '2026-12-05', datumVon(65017))
+
+console.log('Kanal-Titel: nachgemessen, wieder kein Deutsch (g)')
+const kanalNein = (nach) => block(20677, 'B0000020677', '2026-12-23', `  dub: false\n${nach ? `  nachgemessenAm: '${nach}'\n` : ''}`)
+writeFileSync(datei('erneut-melden.yaml'), "- { anilistId: 20677, platform: primevideo, seit: '2026-12-24', grund: 'JustWatch nennt Deutsch', kanal: true }\n")
+writeFileSync(datei(JW_DATEI), JSON.stringify({ 20677: mitDeutschSeit(undefined, auskunft('2026-12-24'), '2026-12-24') }))
+const dramatical = (nach) => {
+  writeFileSync(datei('dub-confirmed.yaml'), kanalNein(nach))
+  return verdachtsfaelle(kulisse, 'primevideo').get(20677)
+}
+pruefe('(g) vor der Nachmessung steht der Titel auf der Liste', dramatical('')?.wiedervorlage === 'JustWatch nennt Deutsch', dramatical(''))
+pruefe('(g) die Nachmessung schließt die erbetene Wiedervorlage und den JustWatch-Widerspruch', dramatical('2026-12-24') === undefined, dramatical('2026-12-24'))
+pruefe('(g) eine Nachmessung vor der Bitte schließt nicht', dramatical('2026-12-23')?.seit === '2026-12-24', dramatical('2026-12-23'))
+
+writeFileSync(datei('erneut-melden.yaml'), '[]\n')
+rmSync(datei(JW_DATEI))
+writeFileSync(datei('tonspur-verdacht.json'), JSON.stringify([{ titleId: 20677, platform: 'primevideo', url: 'https://x', von: 1, bis: 12, seit: '2026-12-24' }]))
+pruefe('(g) auch der Tonspur-Verdacht schließt durch die Nachmessung', dramatical('')?.seit === '2026-12-24' && dramatical('2026-12-24') === undefined, dramatical('2026-12-24'))
 
 console.log('Laufende Synchro (f)')
 const laufend = (tag) => block(4242, 'B0000004242', tag, '  dubRanges:\n    - { from: 1, to: 8, dub: true }\n    - { from: 9, to: 12, dub: false }\n')

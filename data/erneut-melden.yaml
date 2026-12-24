@@ -554,3 +554,7 @@
 - { anilistId: -124331, platform: netflix, seit: '2026-11-12', grund: "Folgen ohne Beschreibung, Staffelzuordnung braucht contextualSynopsis (12.11.2026)" }
 - { anilistId: 20677, platform: primevideo, seit: '2026-12-24', grund: "Anime2You und JustWatch nennen Deutsch, die Seite nur Japanisch (23.12.2026)", kanal: true }
 - { anilistId: 152677, platform: primevideo, seit: '2026-12-24', grund: "Deutsch nur vom Crunchyroll-Katalog übernommen, Prime-Seite nie gemessen (23.12.2026)", kanal: true }
+- { anilistId: 213805, platform: netflix, seit: '2026-12-24', grund: "Lücke am 24.12.: weitere Folgen ohne gemessenen deutschen Ton" }
+- { anilistId: 209872, platform: netflix, seit: '2026-12-24', grund: "Lücke am 24.12.: weitere Folgen ohne gemessenen deutschen Ton" }
+- { anilistId: 195600, platform: netflix, seit: '2026-12-24', grund: "Lücke am 24.12.: weitere Folgen ohne gemessenen deutschen Ton" }
+- { anilistId: 178083, platform: disneyplus, seit: '2026-12-24', grund: "Lücke am 24.12.: weitere Folgen ohne gemessenen deutschen Ton" }

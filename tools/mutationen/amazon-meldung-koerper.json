@@ -596,7 +596,7 @@
   "aenderungen": [
    {
     "datei": "extension/prime-meldung-koerper.js",
-    "suche": "|(\\d+)(?:st|nd|rd|th)\\s+Season/i",
+    "suche": "|\\b(\\d{1,2})(?:st|nd|rd|th) Season/i",
     "ersetze": "/i"
    }
   ],

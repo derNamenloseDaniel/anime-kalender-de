@@ -202,7 +202,7 @@
   function auftragsStaffel(eintrag) {
     const namen = [eintrag?.titel, ...(eintrag?.eintraege ?? []).map((e) => e?.name)]
     for (const name of namen) {
-      const n = /(?:Staffel|Season)\s*(\d+)|(\d+)(?:st|nd|rd|th)\s+Season/i.exec(name ?? '')
+      const n = /(?:Staffel|Season)\s*(\d+)|\b(\d{1,2})(?:st|nd|rd|th) Season/i.exec(name ?? '')
       if (n) return Number(n[1] ?? n[2])
     }
     return null

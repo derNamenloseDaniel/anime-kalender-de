@@ -87,6 +87,19 @@ function grundVon(e, r) {
 
 const deutsch = (iso) => `${iso.slice(8)}.${iso.slice(5, 7)}.`
 
+/** Die fälligen und nie gemessenen Prime-Termine, deren Ton seit dem Termintag niemand gemessen hat: jüngste zuerst, je Termin einer. */
+function offeneStarts(events, releases, heute, belege) {
+  const messungen = messungenJeTitel(belege)
+  const gesehen = new Set()
+  return [...faelligeTermine(events, heute), ...ungemesseneStarts(releases, messungen, heute)]
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .filter((e) => {
+      if (e.platform !== 'primevideo' || gesehen.has(e.releaseSlug)) return false
+      if ((messungen.get(e.titleId)?.zuletzt ?? '') >= e.date) return false
+      return Boolean(gesehen.add(e.releaseSlug))
+    })
+}
+
 /**
  * Setzt die fälligen Prime-Termine an den Anfang der Liste (jüngste zuerst); ein vorhandener Eintrag derselben Adresse behält seine Daten und
  * bekommt den Grund. `belege`: die Handbelege; was seit dem Termintag gemessen ist, kommt nicht wieder. Liefert die neue Liste und die Zahl der Termine
@@ -95,14 +108,8 @@ const deutsch = (iso) => `${iso.slice(8)}.${iso.slice(5, 7)}.`
 export function mitFaelligen(offen, events, releases, heute, belege = [], verdacht = new Map()) {
   const jeSlug = new Map(releases.map((r) => [r.slug, r]))
   const vorn = {}
-  const gesehen = new Set()
   let ohneSeite = 0
-  const messungen = messungenJeTitel(belege)
-  const kandidaten = [...faelligeTermine(events, heute), ...ungemesseneStarts(releases, messungen, heute)].sort((a, b) => b.date.localeCompare(a.date))
-  for (const e of kandidaten) {
-    if (e.platform !== 'primevideo' || gesehen.has(e.releaseSlug)) continue
-    if ((messungen.get(e.titleId)?.zuletzt ?? '') >= e.date) continue
-    gesehen.add(e.releaseSlug)
+  for (const e of offeneStarts(events, releases, heute, belege)) {
     const r = jeSlug.get(e.releaseSlug)
     const url = r?.meldungSeite ?? r?.platformUrl
     const kennung = url && primeKennung(url)

@@ -63,6 +63,26 @@ assert.equal(ziele.get(900002).seit, '2026-12-24', 'die späteste Fälligkeit de
 assert.equal(gedeckt(900002, [2, '2026-12-01'], [3, '2026-12-01']), false, 'ältere Meldungen decken die Wiedervorlage nicht')
 assert.equal(gedeckt(900002, [2, '2026-12-24'], [3, '2026-12-24']), true, 'Meldungen ab dem Fälligkeitstag decken sie')
 
+/*
+  Mischfall: Staffel 2 (seit 15.11.) am 01.12. gemeldet, Staffel 3 seit 24.12. fällig. Das Ziel bleibt offen und bleibt nicht hängen:
+  „seit“ steht nur an einer Wiedervorlage („zustandVon“ in tools/extension-offene-liste.mjs), und eine einzige öffnet in der
+  Erweiterung jede Staffel der Reihe („gruppeOffen“). Der Durchgang meldet also auch Staffel 2 neu, danach ist das Ziel gedeckt.
+*/
+const melder = readFileSync(new URL('../extension/melder.js', import.meta.url), 'utf8').replaceAll('\r', '')
+const gruppeOffen = /^function gruppeOffen[^]*?^}/m.exec(melder)[0]
+/** Bietet der Durchgang eine Folge, die am Tag „am“ gemeldet wurde, noch an? */
+const bietetAn = (staffeln, am) =>
+  new Function('offeneTitel', 'MELDUNGEN', 'DURCHLAUF', gruppeOffen + '\nreturn gruppeOffen(900002, [{ videoId: 21 }])')(
+    { 900002: { staffeln } },
+    new Map([['900002', { jeFolge: new Map([['21', { am }]]) }]]),
+    {},
+  )
+const wiedervorlage = paket[900002].staffeln.map((st) => ({ ...st, zustand: 'erneut' }))
+assert.equal(gedeckt(900002, [2, '2026-12-01']), false, 'Mischfall: Staffel 3 fehlt noch')
+assert.equal(bietetAn(wiedervorlage, '2026-12-01'), true, 'Mischfall: Staffel 2 wird trotz Meldung vom 01.12. wieder angeboten')
+assert.equal(bietetAn([staffel(2)], '2026-12-01'), false, 'Gegenprobe: ohne Wiedervorlage ist eine gemeldete Staffel erledigt')
+assert.equal(gedeckt(900002, [2, '2026-12-01'], [2, '2026-12-24'], [3, '2026-12-24']), true, 'Mischfall: nach dem Durchgang gedeckt')
+
 assert.equal(ziele.get(900003).staffeln, undefined, 'unsere eigene Staffelzählung geht nicht mit')
 assert.equal(gedeckt(900003, [1, '2026-11-14']), false, 'eigene Zählung: ältere Meldung deckt nicht')
 assert.equal(gedeckt(900003, [1, '2026-11-15']), true, 'eigene Zählung: jede Staffel ab dem Fälligkeitstag deckt')

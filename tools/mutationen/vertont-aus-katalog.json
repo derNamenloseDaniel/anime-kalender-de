@@ -21,5 +21,7 @@
   {"name":"Start fehlt für die Anzeige","aenderungen":[{"datei":"pipeline/bau/katalog-titel.ts","suche":"  ziel.jpStartAnzeige.set(e.id, e.start)\n","ersetze":""}],"tests":["npx tsx pipeline/check-vertont-aus-katalog.ts"]},
   {"name":"genauer Starttag fehlt am Titel","aenderungen":[{"datei":"pipeline/bau/katalog-titel.ts","suche":"jpStartTag: e.start?.length === TAG_LAENGE ? e.start : undefined, ","ersetze":""}],"tests":["npx tsx pipeline/check-vertont-aus-katalog.ts"]},
   {"name":"auch der bloße Monat gilt als Starttag","aenderungen":[{"datei":"pipeline/bau/katalog-titel.ts","suche":"e.start?.length === TAG_LAENGE ? e.start : undefined","ersetze":"e.start ?? undefined"}],"tests":["npx tsx pipeline/check-vertont-aus-katalog.ts"]},
-  {"name":"Taglänge um eins kleiner","aenderungen":[{"datei":"pipeline/bau/katalog-titel.ts","suche":"const TAG_LAENGE = 10","ersetze":"const TAG_LAENGE = 9"}],"tests":["npx tsx pipeline/check-vertont-aus-katalog.ts"]}
+  {"name":"Taglänge um eins kleiner","aenderungen":[{"datei":"pipeline/bau/katalog-titel.ts","suche":"const TAG_LAENGE = 10","ersetze":"const TAG_LAENGE = 9"}],"tests":["npx tsx pipeline/check-vertont-aus-katalog.ts"]},
+  {"name":"geplanter Träger wird nicht angelegt","aenderungen":[{"datei":"pipeline/bau/anisearch-traeger-geplant.ts","suche":"    legeKatalogTitelAn(","ersetze":"    if (false) legeKatalogTitelAn("}],"tests":["npx tsx pipeline/check-anisearch-traeger-geplant.ts"]},
+  {"name":"angekündigter Titel wird nicht angelegt","aenderungen":[{"datei":"pipeline/bau/ankuendigung-an-titel.ts","suche":"    legeKatalogTitelAn(","ersetze":"    if (false) legeKatalogTitelAn("}],"tests":["npx tsx pipeline/check-ankuendigung-sichtbar.ts"]}
 ]

@@ -24,15 +24,17 @@ const EINRICHTEN_FRIST_S = 30
 const NPM_FRIST_S = 120
 
 /**
- * Läuft als root im eigenen Mount- und PID-Raum: `sh -c AUFBAU kapsel <werk> <quelle> <klon> <pakete|-> <verdeckte Ordner …> -- <Befehl …>`.
- * Reihenfolge zählt: Zuerst kommt das geerbte /proc samt allem, was darunter hängt, ganz weg (auf dem Runner binfmt_misc, beschreibbar) und das des neuen PID-Raums hin.
- * Dann wird jede Einhängung nur lesbar, solange noch keine eine andere verdeckt: eine verdeckte ist unter ihrem Pfad nicht mehr zu fassen. Erst danach kommen eigene dazu.
+ * Läuft als root im eigenen Mount- und PID-Raum: `sh -c AUFBAU kapsel <letzte Prozessnummer> <werk> <quelle> <klon> <pakete|-> <verdeckte Ordner …> -- <Befehl …>`.
+ * Zuerst die Prozessnummern (`PID_SCHRITT`), solange /proc beschreibbar ist; nimmt der Kernel den Wert nicht an, zählt die Kapsel ab 1.
+ * Reihenfolge zählt: Dann kommt das geerbte /proc samt allem, was darunter hängt, ganz weg (auf dem Runner binfmt_misc, beschreibbar) und das des neuen PID-Raums hin.
+ * Danach wird jede Einhängung nur lesbar, solange noch keine eine andere verdeckt: eine verdeckte ist unter ihrem Pfad nicht mehr zu fassen. Erst danach kommen eigene dazu.
  * Die Shell bleibt PID 1; mit ihr endet der Raum.
  */
 const AUFBAU = `set -eu
 umask 022
-werk=$1 quelle=$2 klon=$3 pakete=$4
-shift 4
+echo "$1" > /proc/sys/kernel/ns_last_pid || :
+werk=$2 quelle=$3 klon=$4 pakete=$5
+shift 5
 umount -R -l /proc
 mount -t proc -o ro,nosuid,nodev,noexec proc /proc
 while read -r _ _ _ _ punkt _; do
@@ -76,11 +78,21 @@ exit $ende`
 /** Ordner, die in der Kapsel leer erscheinen: Heimatordner, Checkout des Mergers und was der Runner für den Lauf anlegt. */
 export const verdeckte = (wurzel, env = process.env) => [...new Set(['/home', '/root', homedir(), wurzel, env.GITHUB_WORKSPACE, env.RUNNER_TEMP, env.RUNNER_WORKSPACE].filter(Boolean).map((p) => resolve(p)))]
 
-/** Aufruf `{ befehl, args }`, der `argv` in der Kapsel zu `ort` ({ werk: Ordner mit `stand` und `tmp`, quelle, klon, pakete, verdeckt }) fährt und nach `fristS` samt allen Kindern beendet. */
-export function kapselBefehl(ort, argv, fristS, sudo = 'sudo') {
-  const umgebung = ['env', '-i', `PATH=${dirname(process.execPath)}:/usr/local/bin:/usr/bin:/bin`, 'HOME=/mnt/heim', 'TMPDIR=/tmp', 'LANG=C.UTF-8']
+/**
+ * Abstand der Prozessnummern zwischen gleichzeitigen Kapseln. Jede hat ihren eigenen PID-Raum, aber alle teilen das /tmp des Werks, und dort heißen Dateien nach der
+ * Prozessnummer (`tsx-<uid>/<pid>.pipe`, Zwischendateien der gemeinsamen Speicher). Zählen alle ab 1, treffen sich zwei: „EADDRINUSE“, erst rot, dann grün (23.12.2026).
+ * Sieben Plätze bleiben unter 32768, der üblichen Obergrenze.
+ */
+export const PID_SCHRITT = 4500
+
+/**
+ * Aufruf `{ befehl, args }`, der `argv` in der Kapsel zu `ort` ({ werk: Ordner mit `stand` und `tmp`, quelle, klon, pakete, verdeckt }) fährt und nach `fristS` samt allen Kindern
+ * beendet. `platz` = Nummer unter den gleichzeitigen Kapseln am selben Werk, `zusatz` = Variablen über die leere Umgebung hinaus.
+ */
+export function kapselBefehl(ort, argv, fristS, sudo = 'sudo', { platz = 0, zusatz = {} } = {}) {
+  const umgebung = ['env', '-i', `PATH=${dirname(process.execPath)}:/usr/local/bin:/usr/bin:/bin`, 'HOME=/mnt/heim', 'TMPDIR=/tmp', 'LANG=C.UTF-8', ...Object.entries(zusatz).map(([name, wert]) => `${name}=${wert}`)]
   const raum = ['unshare', '--mount', '--pid', '--ipc', '--fork', '--kill-child', '--propagation', 'private']
-  return { befehl: sudo, args: ['-n', 'timeout', '--signal=KILL', String(Math.ceil(fristS)), ...raum, '/bin/sh', '-c', AUFBAU, 'kapsel', ort.werk, ort.quelle, ort.klon, ort.pakete ?? '-', ...ort.verdeckt, '--', ...umgebung, ...argv] }
+  return { befehl: sudo, args: ['-n', 'timeout', '--signal=KILL', String(Math.ceil(fristS)), ...raum, '/bin/sh', '-c', AUFBAU, 'kapsel', String(platz * PID_SCHRITT + 1), ort.werk, ort.quelle, ort.klon, ort.pakete ?? '-', ...ort.verdeckt, '--', ...umgebung, ...argv] }
 }
 
 /**

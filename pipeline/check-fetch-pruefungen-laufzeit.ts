@@ -97,6 +97,17 @@ function trockenIn(szenario: string, mitAufteilung: boolean) {
     rmSync(wurzelTmp, { recursive: true, force: true })
   }
 }
+/* Ein Cartoon mit je Staffel einem Verweis auf dieselbe Adresse ist EIN Titel: 10 + 10 landen auf 1–20 (Hit-Monkey, 24.12.2026: lag wochenlang im Briefkasten). */
+const MIT_CARTOONS = { PRUEFLISTE_ERWEITERT: '1' }
+const cartoon = lauf('cartoonstaffeln', ['--trocken'], undefined, MIT_CARTOONS).stdout
+if (!belegTitel(cartoon).length || belegTitel(cartoon).some((t) => t !== '-900001') || !cartoon.includes('from: 1\n') || !cartoon.includes('to: 20') || cartoon.includes('to: 40')) fehler.push(`Cartoon mit zwei Staffel-Verweisen: Beleg bis Folge 20 erwartet: ${cartoon.slice(0, 500)}`)
+/* Passt die Summe nicht (20 gegen 40, Halbfolgen), ist offen, welche Folge gemeint ist: kein Beleg, die Meldung liegt mit Grund. */
+const cartoonHalb = lauf('cartoonhalb', ['--trocken'], undefined, MIT_CARTOONS)
+if (belegTitel(cartoonHalb.stdout).length || !`${cartoonHalb.stdout}${cartoonHalb.stderr}`.includes('Der Anbieter führt zusammen 20 Folgen, wir 40')) fehler.push(`Cartoon mit abweichender Summe: kein Beleg, Grund erwartet: ${cartoonHalb.stdout.slice(0, 400)}`)
+/* „weg" für eine der beiden Staffeln streicht nicht den ganzen Weg. */
+const cartoonWeg = lauf('cartoonwegteil', ['--trocken'], undefined, MIT_CARTOONS).stdout
+if (belegTitel(cartoonWeg).join() !== '-900001' || /^  available: false$/m.test(cartoonWeg)) fehler.push(`Cartoon, weg nur für Staffel 1: der Weg muss bleiben: ${cartoonWeg.slice(0, 400)}`)
+
 const VERTEILT = "über Netflix' Staffelaufteilung verteilt"
 const mitAuskunft = trockenIn('ohnezahl', true)
 if (belegTitel(mitAuskunft).join() !== '900001' || !mitAuskunft.includes(VERTEILT) || !mitAuskunft.includes('Netflix-Seite: Staffeltest')) fehler.push(`Staffel 2 ohne Zahl im Namen, Aufteilung bekannt: kein Beleg über die Aufteilung: ${mitAuskunft.slice(0, 300)}`)

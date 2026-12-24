@@ -71,6 +71,32 @@ assert.deepEqual(slugs([ev('genau', '2026-12-22', { time: '12:00' }), ev('knapp'
   assert.match(r.treffer[0]!.text, /^Name 1 .*: Handbeleg vom 2026-08-25 „primevideo auf Deutsch“/)
 }
 
+// ---- DD-53: Kanal-Anbieter ohne eigene Webseite und seit dem Beleg abgegangene Wege ----
+{
+  const prime = (extra: object) => ({ platform: 'primevideo', ...extra })
+  const weg = (entferntAm: string, extra: object = {}) => ({ entfernteStreams: [prime({ entferntAm, ...extra })] })
+  const faelle: [number, string, object, string | undefined][] = [
+    [10, 'aniverse', { streams: [prime({ kanal: 'aniverse' })] }, '2026-08-25'],
+    [11, 'aniverse', { streams: [prime({ kanaele: ['Crunchyroll', 'Aniverse'] })] }, '2026-08-25'],
+    [12, 'aniverse', { streams: [prime({ kanal: 'crunchyroll' })] }, '2026-08-25'],
+    [13, 'aniverse', { streams: [{ platform: 'netflix', kanal: 'aniverse' }] }, '2026-08-25'],
+    [14, 'crunchyroll', { streams: [prime({ kanal: 'Crunchyroll' })] }, '2026-08-25'],
+    [15, 'primevideo', weg('2026-09-28'), '2026-08-25'],
+    [16, 'primevideo', weg('2026-08-25'), '2026-08-25'],
+    [17, 'primevideo', weg('2026-08-24'), '2026-08-25'],
+    [18, 'netflix', weg('2026-09-28'), '2026-08-25'],
+    [19, 'primevideo', weg('2026-09-28'), undefined],
+    [20, 'aniverse', weg('2026-09-28', { kanal: 'aniverse' }), '2026-08-25'],
+    [21, 'aniverse', weg('2026-09-28', { kanal: 'crunchyroll' }), '2026-08-25'],
+    [22, 'primevideo', weg('2026-09-28'), ''],
+  ]
+  const titles = faelle.map(([id, , extra]) => ({ id, slug: `t${id}`, titleDe: `Name ${id}`, streams: [], watchLinks: [], ...extra }))
+  const handbelege = faelle.map(([anilistId, platform, , checkedAt]) => ({ anilistId, platform, dub: true, checkedAt }))
+  const r = handbelegOhneWeg({ titles, handbelege } as unknown as Bestand)
+  assert.deepEqual(r.treffer.map((t) => t.schluessel), ['12|aniverse', '13|aniverse', '14|crunchyroll', '17|primevideo', '18|netflix', '19|primevideo', '21|aniverse', '22|primevideo'])
+  assert.equal(r.geprueft, 13)
+}
+
 assert.ok(EINSTUFUNG['DD-53'])
 assert.ok(EINSTUFUNG['DD-52'] && !MESSUNG.has('DD-52'), 'DD-52 ist eingestuft und kein reiner Messwert')
 console.log('✓ DD-52: fällige Termine')

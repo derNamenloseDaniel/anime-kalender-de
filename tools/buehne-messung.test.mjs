@@ -73,13 +73,13 @@ assert.equal(tippziele([el('BUTTON', { breite: 44, hoehe: 44 })]).length, 0, 'au
 assert.equal(tippziele([el('BUTTON', { breite: 44, hoehe: 43 })]).length, 1, 'ein Pixel zu niedrig: gemeldet')
 assert.equal(tippziele([el('BUTTON', { breite: 30, hoehe: 44 })]).length, 1, 'zu schmal, aber hoch genug: gemeldet')
 assert.equal(tippziele([el('BUTTON', { breite: MIN_TIPPZIEL, hoehe: MIN_TIPPZIEL })]).length, 0, 'genau auf der Grenze: ok')
-/* Wirksame Trefferfläche: Die Erweiterung (`::after`) gehört zum Knopf, ein Nachbar nicht; beide Enden der kurzen Achse müssen treffen. */
+/* Wirksame Trefferfläche: Die Erweiterung (`::after`) gehört zum Knopf, ein Nachbar nicht; gezählt wird die zusammenhängende Strecke durch die Mitte. */
 const knopf20 = el('BUTTON', { breite: 93, hoehe: 20 })
 const nachbar = el('BUTTON', { breite: 93, hoehe: 20 })
 assert.equal(tippziele([knopf20], () => knopf20).length, 0, 'Knopf 20 px mit 44-px-Erweiterung: ok')
-assert.equal(tippziele([knopf20], (x, y) => (y < 10 ? knopf20 : nachbar)).length, 1, 'ein Ende trifft den Nachbarn: gemeldet')
+assert.equal(tippziele([knopf20], (x, y) => (y >= -12 && y < 10 ? knopf20 : nachbar)).length, 1, 'ein Ende trifft den Nachbarn: gemeldet')
 assert.equal(tippziele([knopf20], () => null).length, 1, 'Punkte treffen nichts: gemeldet')
-assert.deepEqual(tippziele([knopf20], (x, y) => (y < 10 ? knopf20 : nachbar)), [{ schluessel: 'button „“', w: 93, h: 20 }], 'gemeldet mit Elementmaß')
+assert.deepEqual(tippziele([knopf20], (x, y) => (y >= -12 && y < 10 ? knopf20 : nachbar)), [{ schluessel: 'button „“', w: 93, h: 22 }], 'gemeldet mit der getroffenen Strecke')
 const schmal = el('BUTTON', { breite: 30, hoehe: 44 })
 assert.equal(tippziele([schmal], () => schmal).length, 0, 'schmal, Erweiterung in der Breite: ok')
 /* Außerhalb des Fensters (Punkt trifft nichts) wird erst ins Bild gerollt und dann gemessen. */
@@ -93,6 +93,29 @@ const flach = el('LABEL', { breite: 120, hoehe: 20 })
 assert.equal(tippziele([kind(flach, el('INPUT', { breite: 1, hoehe: 1 }))]).length, 1, 'zu flaches Etikett: gemeldet')
 assert.equal(tippziele([el('BUTTON', { breite: 16, hoehe: 52, marken: ['[aria-disabled="true"]'] })]).length, 0, 'deaktivierter kleiner Knopf (aria-disabled): nicht gemeldet')
 assert.equal(tippziele([el('BUTTON', { breite: 16, hoehe: 52, marken: [] })]).length, 1, 'gleicher Knopf aktiv: gemeldet')
+
+/* Außermittige Flächen: Box mit Mitte bei y = 10 bzw. x = 15, getroffen wird das halboffene Rechteck [von, bis). */
+const flaeche = (e, [x0, x1], [y0, y1]) => (x, y) => (x >= x0 && x < x1 && y >= y0 && y < y1 ? e : null)
+const tief = el('BUTTON', { breite: 93, hoehe: 20 })
+const hochKurz = (y) => tippziele([tief], flaeche(tief, [0, 93], y)).map((f) => f.h)
+assert.deepEqual(hochKurz([0, 44]), [], 'nur nach unten erweitert auf 44: ok')
+assert.deepEqual(hochKurz([-24, 20]), [], 'nur nach oben erweitert auf 44: ok')
+assert.deepEqual(hochKurz([0, 43]), [43], 'nur nach unten auf 43: gemeldet mit der getroffenen Höhe')
+assert.deepEqual(hochKurz([-23, 20]), [43], 'nur nach oben auf 43: gemeldet')
+assert.deepEqual(hochKurz([5, 17]), [20], 'Mitte teils verdeckt: nie kleiner als die Box gemeldet')
+const luecke = (x, y) => ((y >= -15 && y < 3) || (y >= 8 && y < 35) ? tief : null)
+assert.deepEqual(tippziele([tief], luecke).map((f) => f.h), [27], 'Lücke von 5 px in der Fläche: nur die zusammenhängende Strecke zählt')
+const eng = el('BUTTON', { breite: 30, hoehe: 44 })
+const breit = (x) => tippziele([eng], flaeche(eng, x, [0, 44])).map((f) => f.w)
+assert.deepEqual(breit([0, 44]), [], 'nur nach rechts erweitert auf 44: ok')
+assert.deepEqual(breit([-14, 30]), [], 'nur nach links erweitert auf 44: ok')
+assert.deepEqual(breit([0, 43]), [43], 'nur nach rechts auf 43: gemeldet')
+assert.deepEqual(breit([-13, 30]), [43], 'nur nach links auf 43: gemeldet')
+/* Chromium trifft für y alles, was die Pixelzeile [y, y+1) schneidet: Bei gebrochener Mitte (21 px hoch) darf kein Pixel dazukommen. */
+const krumm = el('BUTTON', { breite: 93, hoehe: 21 })
+const pixel = (bis) => (x, y) => (y + 1 > 0 && y < bis ? krumm : null)
+assert.deepEqual(tippziele([krumm], pixel(43)).map((f) => f.h), [43], 'Pixelmodell, 43 bei gebrochener Mitte: gemeldet')
+assert.deepEqual(tippziele([krumm], pixel(44)), [], 'Pixelmodell, 44: ok')
 
 // Kontrast
 assert.equal(kontrast([text({ farbe: SCHWACH })]).length, 1, 'schwacher Text wird gemeldet')
@@ -122,4 +145,4 @@ assert.deepEqual(reiter([-5, 90, 45, 108], [], [-5, 100, 45, 160]).includes('„
 globalThis.document = { querySelectorAll: () => [] }
 assert.deepEqual(reiterImRahmen(), [], 'ohne Reiter nichts')
 
-console.log('ok  buehne-messung: 14 Tippziel-Fälle, 6 Kontrast-Fälle (inkl. versteckte Felder, deaktivierte Elemente), 6 Reiter-Fälle')
+console.log('ok  buehne-messung: 27 Tippziel-Fälle, 6 Kontrast-Fälle (inkl. versteckte Felder, deaktivierte Elemente), 6 Reiter-Fälle')

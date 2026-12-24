@@ -26,11 +26,22 @@ export function tippzieleImRahmen(minimum) {
       traeger.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' })
       r = traeger.getBoundingClientRect()
     }
-    const trifft = (d) => {
-      const t = document.elementFromPoint(r.left + r.width / 2 + (achse === 'w' ? d : 0), r.top + r.height / 2 + (achse === 'w' ? 0 : d))
+    /* `p` ist eine ganze Pixelzeile bzw. -spalte: Chromium trifft für y alles, was [y, y+1) schneidet; an halben Koordinaten zählte es 1 px zu viel. */
+    const trifft = (p) => {
+      const t = document.elementFromPoint(achse === 'w' ? p : r.left + r.width / 2, achse === 'w' ? r.top + r.height / 2 : p)
       return Boolean(t) && (ziel.contains(t) || (ziel.closest('label')?.contains(t) ?? false))
     }
-    return trifft(-(minimum / 2 - 1)) && trifft(minimum / 2 - 1) ? minimum : laenge
+    const mitte = Math.floor(achse === 'w' ? r.left + r.width / 2 : r.top + r.height / 2)
+    /* Von der Mitte aus beide Richtungen ablaufen, solange das Ziel getroffen wird: Die Erweiterung darf außermittig liegen.
+       Erst in 4-px-Schritten (weniger Hit-Tests; eine Lücke unter 4 px trennt keinen Finger), den Rand dann in 1-px-Schritten. */
+    const weit = (richtung, rest) => {
+      let n = 0
+      for (const schritt of [4, 1]) while (n < rest && trifft(richtung < 0 ? mitte - n - schritt : mitte + n + schritt - 1)) n += schritt
+      return n
+    }
+    const vor = weit(-1, minimum)
+    const strecke = vor + weit(1, minimum - vor)
+    return strecke >= minimum ? minimum : Math.max(laenge, strecke)
   }
   const fehler = []
   for (const el of document.querySelectorAll(ZIELE)) {

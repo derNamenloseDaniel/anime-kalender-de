@@ -25,7 +25,7 @@ function welt({ yaml = zeile(900001), liste = '900001', ziele = [900001], meta =
   datei('public/data/pruefstand.json', JSON.stringify({ anbieter: [{ plattform: 'netflix', ziele: ziele.map((id) => ({ url: seite(id) })) }] }))
   datei('extension/offene-netflix.js', liste)
 }
-const lauf = (skript, ...args) => spawnSync(process.execPath, [join(tools, skript), ...args], { cwd: tmpdir(), env: { ...process.env, AK_ROOT: wurzel }, encoding: 'utf8' })
+const lauf = (skript, ...args) => spawnSync(process.execPath, [join(tools, skript), ...args], { cwd: tmpdir(), env: { ...process.env, AK_ROOT: wurzel }, encoding: 'utf8', timeout: 60000 })
 const streng = () => lauf('wiedervorlage-bestand-pruefen.mjs')
 
 try {

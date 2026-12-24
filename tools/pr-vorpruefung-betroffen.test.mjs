@@ -32,37 +32,43 @@ assert.equal(waehle({ dateien: ['tools/haeufig.mjs'], tests, dauer: () => HOECHS
 // Feste Wächter je Pfad, vor den Tests und nie doppelt
 const waechter = (...dateien) => waehle({ dateien, tests: new Map([['tools/mutantenname-zeile.test.mjs', 'l.json']]), dauer: () => 1 }).auftraege.map((a) => a.skript)
 assert.deepEqual(waechter('tools/mutationen/l.json'), ['tools/wissen-zeilen.mjs', 'tools/mutantenname-zeile.test.mjs'])
-assert.deepEqual(waechter('docs/wissen/a.md'), ['tools/md-groesse.mjs', 'tools/wissen-zeilen.mjs'])
-assert.deepEqual(waechter('CLAUDE.md'), ['tools/md-groesse.mjs', 'tools/wissen-zeilen.mjs', 'tools/wissensbaum-pruefen.mjs', 'tools/wissensbaum-erhalt.test.mjs'])
-assert.deepEqual(waechter('data/patchnotes/a.yaml'), ['tools/wissen-zeilen.mjs', 'pipeline/check-patchnotes-titel.ts'])
+assert.deepEqual(waechter('docs/wissen/a.md'), ['tools/md-groesse.mjs', 'tools/wissen-zeilen.mjs', 'tools/wissen-pfade.mjs'])
+assert.deepEqual(waechter('CLAUDE.md'), ['tools/md-groesse.mjs', 'tools/wissen-zeilen.mjs', 'tools/wissensbaum-pruefen.mjs', 'tools/wissensbaum-erhalt.test.mjs', 'tools/wissen-pfade.mjs'])
+assert.deepEqual(waechter('data/patchnotes/a.yaml'), ['tools/wissen-zeilen.mjs', 'pipeline/check-patchnotes-titel.ts', 'pipeline/check-patchnotes.ts'])
 assert.deepEqual(waechter('data/patchnotes/_ueberarbeitet-bis.txt'), ['tools/wissen-zeilen.mjs'])
-assert.deepEqual(waechter('pipeline/check-x-bestand.ts'), ['tools/wissen-zeilen.mjs', 'tools/bestand-marken.test.mjs', 'tools/check-logic-vollstaendig.mjs', 'tools/stumme-pfade.mjs', 'tools/shared-ungetestet.mjs'])
+assert.deepEqual(waechter('pipeline/check-x-bestand.ts'), ['tools/wissen-zeilen.mjs', 'tools/bestand-marken.test.mjs', 'tools/pr-nur-doku-inventar.test.mjs', 'tools/check-logic-vollstaendig.mjs', 'tools/stumme-pfade.mjs', 'tools/shared-ungetestet.mjs'])
 assert.deepEqual(waechter('tools/check-bestand-liste.txt'), ['tools/wissen-zeilen.mjs', 'tools/bestand-marken.test.mjs', 'tools/check-logic-vollstaendig.mjs'])
 // Abschnitt 21: je Regel des Auftrags ihr Wächter, und nur bei passendem Diff
 const ohneZeilen = (...d) => waechter(...d).filter((s) => s !== 'tools/wissen-zeilen.mjs')
-assert.deepEqual(ohneZeilen('pipeline/check-neu.ts'), ['tools/check-logic-vollstaendig.mjs', 'tools/stumme-pfade.mjs', 'tools/shared-ungetestet.mjs'])
-assert.deepEqual(ohneZeilen('web/src/a/b.tsx'), ['pipeline/check-beleg-href.ts', 'node_modules/eslint/bin/eslint.js'])
+assert.deepEqual(ohneZeilen('pipeline/check-neu.ts'), ['tools/pr-nur-doku-inventar.test.mjs', 'tools/check-logic-vollstaendig.mjs', 'tools/stumme-pfade.mjs', 'tools/shared-ungetestet.mjs'])
+assert.deepEqual(ohneZeilen('web/src/a/b.tsx'), ['pipeline/check-beleg-href.ts'])
 assert.deepEqual(ohneZeilen('web/src/a.css'), [])
 assert.deepEqual(ohneZeilen('shared/neu.ts'), ['tools/stumme-pfade.mjs', 'tools/shared-ungetestet.mjs'])
 assert.deepEqual(ohneZeilen('pipeline/lib/neu.ts'), ['tools/stumme-pfade.mjs', 'tools/shared-ungetestet.mjs'])
 assert.deepEqual(ohneZeilen('.github/workflows/a.yml'), ['tools/stumme-pfade.mjs'])
 assert.deepEqual(ohneZeilen('data/a.yaml'), [])
+assert.deepEqual(ohneZeilen('tools/pr-nur-doku.mjs'), ['tools/pr-nur-doku-inventar.test.mjs', 'tools/stumme-pfade.mjs'])
+assert.deepEqual(ohneZeilen('tools/pr-nur-doku-inventar.mjs'), ['tools/pr-nur-doku-inventar.test.mjs', 'tools/stumme-pfade.mjs'])
+// Gelöschte oder umbenannte Datei: tote Verweise in der Doku, auch ohne geänderte .md
+const geloescht = waehle({ dateien: ['data/weg.json'], tests: new Map(), dauer: () => 1, gibtEs: (p) => p !== 'data/weg.json' }).auftraege
+assert.deepEqual(geloescht.map((a) => [a.skript, a.beiLoeschung]), [['tools/wissen-zeilen.mjs', undefined], ['tools/wissen-pfade.mjs', undefined]])
 // Die Schalter der neuen Wächter: jeder einzelne ändert, was läuft oder was die Meldung nennt
-const schalter = Object.fromEntries(WAECHTER.slice(7).map(({ skript, args, nur, ohneLeer, ganz, liste, tun }) => [skript, { args, nur: Boolean(nur), ohneLeer: Boolean(ohneLeer), ganz: Boolean(ganz), liste: Boolean(liste), tun: tun.split(' ')[0] }]))
-const leer = { args: [], nur: false, ohneLeer: false, ganz: false, liste: false }
+const schalter = Object.fromEntries(WAECHTER.slice(7).map(({ skript, args, nur, liste, beiLoeschung, tun }) => [skript, { args, nur: Boolean(nur), liste: Boolean(liste), beiLoeschung: Boolean(beiLoeschung), tun: tun?.split(' ')[0] }]))
+const leer = { args: [], nur: false, liste: false, beiLoeschung: false }
 assert.deepEqual(schalter, {
+  'tools/wissen-pfade.mjs': { ...leer, beiLoeschung: true, tun: 'Toten' },
+  'tools/pr-nur-doku-inventar.test.mjs': { ...leer, tun: 'Neue' },
+  'pipeline/check-patchnotes.ts': { ...leer, tun: undefined },
   'tools/check-logic-vollstaendig.mjs': { ...leer, tun: 'Neue' },
   'pipeline/check-beleg-href.ts': { ...leer, tun: 'Ziel' },
-  'node_modules/eslint/bin/eslint.js': { ...leer, nur: true, ohneLeer: true, ganz: true, tun: 'eslint-Fehler' },
   'tools/stumme-pfade.mjs': { ...leer, args: ['--dateien'], nur: true, liste: true, tun: 'Im' },
   'tools/shared-ungetestet.mjs': { ...leer, liste: true, tun: 'Für' },
 })
-// Nur vorhandene Dateien werden angehängt; eslint ohne eine läuft nicht (ohne Argument läse es alles)
-const mit = (dateien, da) => waehle({ dateien, tests: new Map(), dauer: () => 1, gibtEs: (p) => p.startsWith('tools/') || p.startsWith('node_modules/') || da.includes(p) }).auftraege
-const eslint = (l) => l.find((a) => a.skript === 'node_modules/eslint/bin/eslint.js')
-assert.deepEqual(eslint(mit(['web/src/a.tsx', 'web/src/weg.ts', 'shared/x.ts'], ['web/src/a.tsx', 'shared/x.ts'])).anhang, ['web/src/a.tsx'])
-assert.equal(eslint(mit(['web/src/weg.ts'], [])), undefined)
-assert.deepEqual(mit(['.github/workflows/a.yml'], []).find((a) => a.skript === 'tools/stumme-pfade.mjs').anhang, [], 'nur Workflows: der Lauf bleibt, ohne Code-Dateien')
+// Nur vorhandene Dateien werden angehängt
+const mit = (dateien, da) => waehle({ dateien, tests: new Map(), dauer: () => 1, gibtEs: (p) => p.startsWith('tools/') || da.includes(p) }).auftraege
+const stumm = (l) => l.find((a) => a.skript === 'tools/stumme-pfade.mjs')
+assert.deepEqual(stumm(mit(['shared/x.ts', 'shared/weg.ts'], ['shared/x.ts'])).anhang, ['shared/x.ts'])
+assert.deepEqual(stumm(mit(['.github/workflows/a.yml'], [])).anhang, [], 'nur Workflows: der Lauf bleibt, ohne Code-Dateien')
 
 // Absturz gegen Fund
 assert.equal(istTechnisch(2, []), true)
@@ -182,10 +188,8 @@ try {
   assert.match(titel.fehler, new RegExp(`Betroffene Prüfung rot: npx tsx pipeline/check-patchnotes-titel\\.ts\n {4}FEHLER: Basis ${git('rev-parse', 'basis').trim()}`))
   assert.doesNotMatch(titel.fehler, /durchgereicht/, 'nur der Wächter bekommt die Basis')
   // Abgestürzter Wächter: rot, auch wenn er auf der Basis ebenso abstürzt. Ein Fund, den auch die Basis hat, bleibt Hinweis; ein eigener nennt Fundstelle und Abhilfe.
-  // eslint läuft echt: die neue Datei gibt es auf der Basis nicht, der Fund darf deshalb nie als „auch auf der Basis rot“ durchgehen.
   git('checkout', '-q', '--detach', 'basis')
   schreibe({
-    'eslint.config.js': readFileSync(resolve(import.meta.dirname, '../eslint.config.js'), 'utf8'),
     'package.json': '{ "type": "module" }',
     'tools/check-logic-vollstaendig.mjs': 'process.exit(1)',
     'pipeline/check-beleg-href.ts': 'process.exit(3)',
@@ -193,7 +197,7 @@ try {
     'tools/shared-ungetestet.mjs': "if (process.argv.includes('--liste')) console.log('tools/neu.mjs: nie zeigen')\nfor (let i = 0; i < 9; i++) console.error('zeile' + i)\nconsole.error('Paket fehlt')\nconsole.error('✖ Folgefehler')\nprocess.exit(2)",
   })
   git('branch', '-f', 'basis', 'HEAD')
-  schreibe({ 'tools/neu.mjs': 'export const n = 1', 'pipeline/lib/x.ts': 'export const x = 1', 'pipeline/check-x.ts': 'export const c = 1', 'web/src/neu.tsx': "import { useState } from 'react'\nexport function C({ x }) {\n  if (x) return null\n  const [a] = useState(0)\n  return a\n}\n" })
+  schreibe({ 'tools/neu.mjs': 'export const n = 1', 'pipeline/lib/x.ts': 'export const x = 1', 'pipeline/check-x.ts': 'export const c = 1', 'web/src/neu.tsx': 'export const c = 1' })
   const waechterLauf = starte()
   assert.equal(waechterLauf.status, 1)
   const befunde = waechterLauf.fehler
@@ -201,12 +205,11 @@ try {
   assert.doesNotMatch(befunde, /zeile2\n|nie zeigen|Tun: Für/, 'höchstens acht Zeilen, ohne Fundstellen und Abhilfe: der Wächter hat nicht geurteilt')
   assert.match(befunde, /Betroffene Prüfung rot: node tools\/stumme-pfade\.mjs --dateien pipeline\/check-x\.ts pipeline\/lib\/x\.ts tools\/neu\.mjs\n {4}✖ Neue stumme catch-Blöcke --dateien pipeline\/check-x\.ts pipeline\/lib\/x\.ts tools\/neu\.mjs\n {4}Fundstelle: tools\/neu\.mjs: 1 no-empty\n {4}Tun: Im neuen catch/)
   assert.doesNotMatch(befunde, /alt\.mjs|danach/)
-  assert.match(befunde, /Betroffene Prüfung rot: node node_modules\/eslint\/bin\/eslint\.js web\/src\/neu\.tsx\n[^]*neu\.tsx\n {4}[^\n]*rules-of-hooks[^]*Tun: eslint-Fehler/)
   assert.match(waechterLauf.aus, /tools\/check-logic-vollstaendig\.mjs ist rot, auf der Basis aber auch/)
   assert.match(waechterLauf.aus, /liefen nicht .*: pipeline\/check-beleg-href\.ts/, 'ohne Netz kein Urteil: gemeldet, nie still')
   // Viele Aufträge, einer rot, auch auf der Basis rot (Issue 7920): es bleibt Zeit für den Vergleich, also nur ein Hinweis
   git('checkout', '-q', '--detach', 'basis')
-  git('rm', '-q', '-r', 'tools', 'eslint.config.js')
+  git('rm', '-q', '-r', 'tools')
   const langsam = Object.fromEntries(Array.from({ length: 20 }, (_, i) => [`tools/s${String(i).padStart(2, '0')}.test.mjs`, "// viel.mjs\nawait new Promise((r) => setTimeout(r, 1000))\n"]))
   schreibe({ ...langsam, 'tools/a-rot.test.mjs': "// viel.mjs\nprocess.exit(1)\n", 'tools/viel.mjs': 'export const v = 1\n' })
   git('branch', '-f', 'basis', 'HEAD')

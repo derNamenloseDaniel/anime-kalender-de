@@ -15,6 +15,7 @@ import { ungefaehrText } from '../web/src/components/detail/geschichte-zeile.tsx
 import { NeuigkeitenKarte } from '../web/src/components/detail/neuigkeiten.tsx'
 import { artLabel, newsSatz } from '../web/src/lib/news-text.ts'
 import type { Dataset } from '../web/src/lib/data.ts'
+import { newsSatz as mailSatz } from '../worker/src/mail-abschnitte.ts'
 
 let fehler = 0
 function pruefe(name: string, ok: boolean): void {
@@ -113,6 +114,7 @@ pruefe('ein Abgang belegt den früheren Stream', nach(mitJahren, nurAbgang).jahr
 const neu = meldung({ art: 'neu', datum: undefined })
 pruefe('neu beim selben Anbieter: „wieder“', nach(neu).frueher === 'gleich' && newsSatz(nach(neu)).startsWith('Wieder'))
 pruefe('neu bei anderem Anbieter: nicht „erstmals“, nicht „wieder“', nach({ ...neu, platform: 'crunchyroll' }).frueher === 'anderer' && newsSatz(nach({ ...neu, platform: 'crunchyroll' })).startsWith('Jetzt mit'))
+pruefe('der Newsletter sagt denselben Satz wie die Seite', [neu, nach(neu), nach({ ...neu, platform: 'crunchyroll' }), nach({ ...neu, weiterer: true })].every((m) => mailSatz(m) === newsSatz(m)) && mailSatz(nach(neu)) === 'Wieder mit deutscher Synchro bei Prime Video' && mailSatz(nach({ ...neu, platform: 'crunchyroll' })) === 'Jetzt mit deutscher Synchro bei Crunchyroll')
 pruefe('Art-Marke sagt nicht mehr „Neu“', artLabel(nach(neu)) === 'Wieder auf Deutsch' && artLabel(neu) === 'Neu auf Deutsch')
 pruefe('neu zählt nach dem Tag des Eintrags', nach({ ...neu, datum: '2030-01-01' }, geschichten, 7, '2023-01-01').frueher === undefined)
 pruefe('„auch bei“ bleibt „auch bei“', nach({ ...neu, weiterer: true }).frueher === undefined)

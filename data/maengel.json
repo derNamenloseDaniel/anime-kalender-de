@@ -20,7 +20,7 @@
     "termin-fehlt-laufend": {"wirkung":3,"wer":"auto:anbieterkalender","offen":0,"neu":0,"behoben":0,"rueckfall":0,"ausnahme":2,"blockiert":0},
     "sprachurteil-offen": {"wirkung":2,"wer":"hand:synchro-belegen","offen":16,"neu":0,"behoben":0,"rueckfall":0,"ausnahme":0,"blockiert":0},
     "synchro-schwach": {"wirkung":2,"wer":"hand:synchro-belegen","offen":53,"neu":0,"behoben":0,"rueckfall":0,"ausnahme":0,"blockiert":0},
-    "erschienen-ohne-weg": {"wirkung":3,"wer":"hand:synchro-belegen","offen":0,"neu":0,"behoben":2,"rueckfall":0,"ausnahme":3,"blockiert":0},
+    "erschienen-ohne-weg": {"wirkung":3,"wer":"hand:synchro-belegen","offen":0,"neu":0,"behoben":0,"rueckfall":0,"ausnahme":3,"blockiert":0},
     "termin-trotz-nein": {"wirkung":3,"wer":"hand:synchro-belegen","offen":0,"neu":0,"behoben":0,"rueckfall":0,"ausnahme":0,"blockiert":0},
     "termin-geschaetzt-ohne-weg": {"wirkung":2,"wer":"hand:synchro-belegen","offen":1,"neu":0,"behoben":0,"rueckfall":0,"ausnahme":0,"blockiert":1},
     "folgenzahl-widerspruch": {"wirkung":2,"wer":"hand:synchro-belegen","offen":2,"neu":0,"behoben":0,"rueckfall":0,"ausnahme":17,"blockiert":0},

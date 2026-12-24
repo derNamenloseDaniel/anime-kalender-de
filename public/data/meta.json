@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T00:11:06.245Z",
+  "generatedAt": "2026-12-24T01:15:14.087Z",
   "titleCount": 2932,
   "belegtCount": 2658,
   "releaseCount": 1042,
@@ -304,7 +304,7 @@
     2008,
     2001
   ],
-  "patchnotesStand": "2026-12-23",
+  "patchnotesStand": "2026-12-24",
   "attribution": [
     "Dub-Daten: MyDubList (https://mydublist.com) — CC BY 4.0",
     "Metadaten: AniList (https://anilist.co)",
@@ -314,5 +314,22 @@
     "Termine: aniSearch, Anime2You — siehe Quellenangabe je Eintrag",
     "Markenzeichen der Anbieter: simple-icons (https://simpleicons.org) — CC0, Wikimedia Commons (https://commons.wikimedia.org) — gemeinfrei, ADN-Wortmarke aus der französischen Wikipedia, maxdome-Zeichen nach „Maxdome Logo (2021)“ von videociety GmbH (CC BY-SA 4.0, zugeschnitten); die Marken gehören ihren Inhabern",
     "Welche Folgen auf Netflix eine deutsche Tonspur haben: Streaming Availability API (https://www.movieofthenight.com/about/api)"
-  ]
+  ],
+  "anbieterStand": {
+    "Anime2You": {
+      "gemeldet": 73,
+      "bestaetigt": 104,
+      "widerlegt": 3
+    },
+    "Manime": {
+      "gemeldet": 0,
+      "bestaetigt": 1,
+      "widerlegt": 0
+    },
+    "aniSearch": {
+      "gemeldet": 1,
+      "bestaetigt": 13,
+      "widerlegt": 0
+    }
+  }
 }

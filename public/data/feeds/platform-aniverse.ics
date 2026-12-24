@@ -12,13 +12,14 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:auto-a2y-3231-aniverse@2026-12-17@anime-kalender-de
-DTSTAMP:20261224T001106Z
+DTSTAMP:20261224T011514Z
 DTSTART;VALUE=DATE:20261217
 DTEND;VALUE=DATE:20261218
-SUMMARY:Gunslinger Girl: Il Teatrino (neu bei Aniverse)
+SUMMARY:Gunslinger Girl: Il Teatrino (neu bei Aniverse) (laut Anime2You)
 DESCRIPTION:Plattform: Aniverse\nRelease-Art: Katalogtitel\nIm Angebot seit
-  diesem Tag – nicht der Erscheinungstag der deutschen Fassung.\nUhrzeit 
- noch nicht bestätigt.\nDetails: https://anime-kalender.de/t/2599/
+  diesem Tag – nicht der Erscheinungstag der deutschen Fassung.\nLaut Ani
+ me2You\, vom Anbieter noch nicht bestätigt.\nUhrzeit noch nicht bestätig
+ t.\nDetails: https://anime-kalender.de/t/2599/
 CATEGORIES:Aniverse
 END:VEVENT
 END:VCALENDAR

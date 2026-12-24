@@ -31,7 +31,7 @@ export function PlatformToggleList({
           type="button"
           onClick={onAll}
           className={[
-            'ak-tz cursor-pointer rounded-full border px-3 py-1 text-xs font-medium transition',
+            'ak-tz-chip cursor-pointer rounded-full border px-3 py-1 text-xs font-medium transition',
             isAll
               ? 'border-ak-gut bg-ak-gut-grund text-ak-text'
               : 'border-ak-rand text-ak-leise',
@@ -48,7 +48,7 @@ export function PlatformToggleList({
             type="button"
             onClick={() => onToggle(p)}
             className={[
-              'ak-tz cursor-pointer rounded-full border px-3 py-1 text-xs font-medium transition',
+              'ak-tz-chip cursor-pointer rounded-full border px-3 py-1 text-xs font-medium transition',
               active
                 ? 'border-ak-gut bg-ak-gut-grund text-ak-text'
                 : 'border-ak-rand text-ak-leise hover:border-ak-leise',

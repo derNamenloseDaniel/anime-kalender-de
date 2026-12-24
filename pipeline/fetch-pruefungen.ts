@@ -43,7 +43,7 @@ import { seiteFremd } from './lib/meldung-seite.ts'
 import { ladePruefTitel } from './lib/pruef-titel.ts'
 import { OFFEN, PRUEFUNGEN_ABHAKEN, quittiereGemerkte } from './lib/spaeter-quittieren.ts'
 import { schalterOderAbbruch } from './lib/schalter.ts'
-import { pruefeFolgenzahl, titelMitName } from './lib/meldungs-auffaelligkeiten.ts'
+import { gemeldeteFolgen, pruefeFolgenzahl, titelMitName } from './lib/meldungs-auffaelligkeiten.ts'
 import { ladeMeldungen, legeAbhakenAb, sperreAufPruefungen } from './lib/meldungen-stapel.ts'
 import { baueNachUrl, summePasstNicht, type WeitereVerweise } from './lib/nach-url.ts'
 import { berlinDatum, ladeBesitz, zieheFremdeBelegeZurueck } from './lib/beleg-fremd-zugeordnet.ts'
@@ -442,7 +442,8 @@ for (const gruppe of jeAdresse.values()) {
         „Staffel 3“ = Battle in Egypt mit 24 geworden. Weicht die gemeldete Zahl um mehr
         als die Hälfte ab, gilt die Nummer nicht — die Meldung bleibt liegen.
       */
-      const gemeldetZahl = Math.max(0, ...gruppe.map((x) => (typeof x.folgen === 'number' ? x.folgen : 0)))
+      /* Prime meldet eine gemischte Staffel je Folge (`folgen: 1`): dann zählen die Zeilen mit Folgennummer (24.12.2026). */
+      const gemeldetZahl = gemeldeteFolgen(gruppe, staffelNr) ?? 0
       const zielFolgen = ziel.map((id) => liste.find((x) => x.id === id)?.episodes ?? 0).reduce((a, b) => a + b, 0)
       if (ziel.length && gemeldetZahl && zielFolgen && (gemeldetZahl > zielFolgen * 1.5 || gemeldetZahl < zielFolgen / 1.5)) {
         liegenGeblieben(offenGeblieben, ohneZuordnung, p, `Staffel ${staffelNr}: ${gemeldetZahl} Folgen gemeldet, Zielstaffel hat ${zielFolgen}`, ids, `Staffel ${staffelNr} prüfen: Folgenzahl passt nicht`)

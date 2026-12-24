@@ -341,7 +341,16 @@ export function laufendeSynchro(belege, titel, plattform, heute) {
 
 /** Die Felder eines Listeneintrags der Prime-Liste: der Satz im Kasten und, wo gesetzt, der Vorrang im Durchgang (1 = zuerst). */
 export function verdachtsFelder(v) {
-  return { erneut: verdachtHinweis(v), ...(v.vorrang ? { vorrang: v.vorrang } : {}) }
+  return { erneut: verdachtHinweis(v), ...antwortAb(v), ...(v.vorrang ? { vorrang: v.vorrang } : {}) }
+}
+
+/**
+ * Ab welchem Tag eine Meldung den Eintrag beantwortet. `tools/briefkasten-wache.mjs` findet damit Titel, die gemeldet sind und trotzdem
+ * auf der Liste stehen. Eine fehlende Folgenzahl hat keinen Beginn: Dort hätte jede Meldung sie füllen müssen.
+ */
+export function antwortAb(v) {
+  if (v.folgenzahlFehlt) return { antwortAb: '2026-01-01' }
+  return v.seit ? { antwortAb: v.seit } : {}
 }
 
 /** Der Satz, der im Kasten der Erweiterung steht. */

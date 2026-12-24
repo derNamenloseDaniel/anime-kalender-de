@@ -27,7 +27,7 @@ import { fileURLToPath } from 'node:url'
 import { blockStand } from './extension-block.mjs'
 import { ergaenzeKommtAm } from './netflix-kommt-am.mjs'
 import { ergaenzeZweiteKennungen, ladeZusatz } from './netflix-zweite-kennung.mjs'
-import { verdachtHinweis, verdachtsfaelle } from './verdacht.mjs'
+import { antwortAb, verdachtHinweis, verdachtsfaelle } from './verdacht.mjs'
 import { termineOhneWeg } from './pruefliste-termin-ohne-weg.mjs'
 import { todayIso } from '../shared/time.ts'
 import { ausgeblendet, brauchtUrteil, eintragsInfo, ladeBestand, ladeCartoons, nachRang, wartet } from './pruef-bestand.mjs'
@@ -218,7 +218,7 @@ for (const [id, eintraege] of nachRang(jeAdresse, 'netflix')) {
     // Der Anbieter hat selbst gesagt, wie er teilt — dann gilt seine Zählung,
     // denn genau die steht im Player und landet später im Vermerk.
     offen[id] = {
-      ...(verdacht ? { wiedervorlage: verdachtHinweis(verdacht) } : {}),
+      ...(verdacht ? { wiedervorlage: verdachtHinweis(verdacht), ...antwortAb(verdacht) } : {}),
       titel: sortiert[0].t.titleDe ?? sortiert[0].t.titleEn ?? sortiert[0].t.titleRomaji ?? '',
       asId: sortiert[0].t.anisearchId ?? null,
       asTitel: sortiert[0].t.id,

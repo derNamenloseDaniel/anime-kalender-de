@@ -8,6 +8,8 @@
  * Fälle: (a) Kabaneri (erbetene Wiedervorlage `kanal: true`, gleiche Meldung), (a2) kein Datum-Vorrücken ohne Wiedervorlage und bei jüngerem
  * Gegenurteil, (b) Call of the Night (Tonspur-Verdacht, gleiche Meldung und ein Beleg ab `seit`), (d) Detektiv Conan (Lücke ohne Folgennummern
  * kommt mit Grund auf die Handliste, nicht in die Prüfliste). (c) Railgun, Kanal-Nachmessung mit zweiter Quelle: `pipeline/check-invarianten-kanal.ts`.
+ * (e) Descendants (24.12.2026, viermal gleich gemeldet): JustWatch nennt Deutsch gegen unser Nein; die gleiche Meldung schließt, ein neuer Abruf mit
+ * derselben Aussage öffnet nicht wieder, eine neue deutsche Staffel schon. (f) Eine laufende Synchro rückt durch die gleiche Meldung vor.
  */
 import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -19,6 +21,7 @@ process.env.AK_ROOT = kulisse
 mkdirSync(join(kulisse, 'data'), { recursive: true })
 const { verdachtsfaelle } = await import('./verdacht.mjs')
 const { haengeBelegeAn } = await import('../pipeline/lib/belege-anhaengen.ts')
+const { mitDeutschSeit } = await import('../pipeline/lib/jw-deutsch-seit.ts')
 const { mitHandGrund } = await import('../pipeline/lib/pillen-luecken-hand.ts')
 
 const fehler = []
@@ -115,6 +118,42 @@ melde(zeilenVon(block(21196, 'B0CHKG67BC', '2026-10-01', '  dub: true\n  kanalMe
 pruefe('(a3) eine ältere Meldung als der Beleg ändert nichts', datumVon(21196).join() === '2026-10-12', datumVon(21196))
 melde(zeilenVon(block(21196, 'B0CHKG67BC', '2026-10-12', '  dub: true\n  kanalMessung: ja\n')), new Map())
 pruefe('(a3) ohne Wiedervorlagen (leere Karte) ändert sich nichts', datumVon(21196).join() === '2026-10-12', datumVon(21196))
+
+console.log('JustWatch gegen unser Nein (e)')
+const JW_DATEI = `justwatch-${'audio'}.json`
+const abo = (audio) => [{ anbieter: 'Amazon Prime Video', art: 'FLATRATE', audio, untertitel: [] }]
+const auskunft = (tag, staffeln = [1]) => ({ geprueftAm: tag, angebote: abo(['de']), staffeln: [1, 2].map((nr) => ({ nr, angebote: abo(staffeln.includes(nr) ? ['de'] : ['en']) })) })
+const schreibeJw = (eintrag) => writeFileSync(datei(JW_DATEI), JSON.stringify({ 65016: eintrag }))
+const nichtDa = (tag) => block(65016, 'B0000065016', tag, '  available: false\n')
+const steht = () => verdachtsfaelle(kulisse, 'primevideo').get(65016)
+writeFileSync(datei('dub-confirmed.yaml'), nichtDa('2026-10-11'))
+const ersteAuskunft = mitDeutschSeit(undefined, auskunft('2026-11-16'), '2026-11-16')
+schreibeJw(ersteAuskunft)
+pruefe('(e) JustWatch nennt nach unserem Nein Deutsch: der Titel kommt auf die Liste', steht()?.seit === '2026-11-16', steht())
+melde(zeilenVon(nichtDa('2026-12-05')))
+pruefe('(e) die gleiche Meldung danach nimmt ihn von der Liste', steht() === undefined && datumVon(65016).join() === '2026-12-05', [steht(), datumVon(65016)])
+schreibeJw(mitDeutschSeit(ersteAuskunft, auskunft('2026-12-14'), '2026-12-14'))
+pruefe('(e2) ein neuer Abruf mit derselben Aussage bringt ihn nicht zurück', steht() === undefined, steht())
+schreibeJw(mitDeutschSeit(ersteAuskunft, auskunft('2026-12-14', [1, 2]), '2026-12-14'))
+pruefe('(e3) eine neue deutsche Staffel bringt ihn zurück', steht()?.seit === '2026-12-14', steht())
+
+console.log('Belegter Beginn aus der Geschichte (e4)')
+schreibeJw(auskunft('2026-12-14'))
+writeFileSync(datei('jw-deutsch-seit.yaml'), "- { id: 65016, platform: primevideo, seit: '2026-09-16' }\n")
+pruefe('(e4) ein Eintrag ohne Feld nimmt den Beginn aus jw-deutsch-seit.yaml', steht() === undefined, steht())
+writeFileSync(datei('jw-deutsch-seit.yaml'), "- { id: 1, platform: primevideo, seit: '2026-09-16' }\n")
+pruefe('(e4) ohne belegten Beginn zählt der Abruf', steht()?.seit === '2026-12-14', steht())
+
+console.log('Laufende Synchro (f)')
+const laufend = (tag) => block(4242, 'B0000004242', tag, '  dubRanges:\n    - { from: 1, to: 8, dub: true }\n    - { from: 9, to: 12, dub: false }\n')
+writeFileSync(datei('dub-confirmed.yaml'), laufend('2026-10-12'))
+mkdirSync(join(kulisse, 'public', 'data'), { recursive: true })
+writeFileSync(join(kulisse, 'public', 'data', 'titles.json'), JSON.stringify([{ id: 4242, jpEnd: null }]))
+pruefe('(f) die laufende Synchro steht auf der Liste', verdachtsfaelle(kulisse, 'primevideo').get(4242)?.seit === '2026-10-19', verdachtsfaelle(kulisse, 'primevideo').get(4242))
+melde(zeilenVon(laufend('2026-10-15')))
+pruefe('(f) eine Meldung vor Ablauf der Woche ändert nichts', datumVon(4242).join() === '2026-10-12', datumVon(4242))
+melde(zeilenVon(laufend('2026-12-05')))
+pruefe('(f) die gleiche Meldung danach rückt das Datum vor', datumVon(4242).join() === '2026-12-05', datumVon(4242))
 
 if (fehler.length) {
   console.error(`✖ ${fehler.length} Fehler`)

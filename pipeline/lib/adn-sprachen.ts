@@ -61,7 +61,8 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
 import { resolve } from 'node:path'
-import { ROOT, warn } from './util.ts'
+import { log, ROOT, warn } from './util.ts'
+import { ladeUngeklaerteFolgen } from './adn-ungeklaert.ts'
 import {
   ergaenzeAusHistorie,
   ladeVdeHistorie,
@@ -73,6 +74,8 @@ const ARCHIV_DIR = resolve(ROOT, 'data/adn-raw')
 
 interface ArchivFolge {
   vde: boolean
+  /** `vde` stammt aus einem Sprung (`adn-ungeklaert.ts`): weder ja noch nein. */
+  ungeklaert?: boolean
   season: string | null
   /** Die Adresse, die ADN selbst zu dieser Folge ausgibt — `…/de/video/<show>-<slug>/<id>-…`. */
   url?: string
@@ -102,6 +105,7 @@ export type AdnBefundArt =
   | 'staffel'
   | 'serie'
   | 'gemischt'
+  | 'ungeklaert'
   | 'folge-fehlt'
   | 'serie-fehlt'
   | 'nicht-zuzuordnen'
@@ -126,13 +130,14 @@ export function leeresArchiv(): AdnArchiv {
 }
 
 /** Nimmt die Folgenliste einer Serie in den Bestand — aus einer Datei oder aus einem Prüffall. */
-export function nimmSerieAuf(archiv: AdnArchiv, showId: string, videos: AdnRohVideo[]): void {
+export function nimmSerieAuf(archiv: AdnArchiv, showId: string, videos: AdnRohVideo[], ungeklaert: ReadonlySet<number> = new Set()): void {
   const serie: ArchivSerie = { showId, folgen: new Map() }
   for (const video of videos) {
     if (video?.id === undefined) continue
     const id = String(video.id)
     serie.folgen.set(id, {
       vde: (video.languages ?? []).includes('vde'),
+      ungeklaert: ungeklaert.has(video.id),
       season: video.season ?? null,
       url: video.url,
     })
@@ -143,7 +148,7 @@ export function nimmSerieAuf(archiv: AdnArchiv, showId: string, videos: AdnRohVi
   archiv.serien.set(showId, serie)
   for (const folge of serie.folgen.values()) {
     archiv.folgenGesamt++
-    if (folge.vde) archiv.folgenMitVde++
+    if (folge.vde && !folge.ungeklaert) archiv.folgenMitVde++
   }
   if (serie.slug) {
     const liste = archiv.slugZuSerie.get(serie.slug) ?? []
@@ -181,6 +186,8 @@ export function ladeAdnArchiv(optionen: { pflegen?: boolean; schreibWurzel?: str
    * ausdrücklich verworfene Rückschluss-Regel stehen in `adn-vde-historie.ts`.
    */
   const historie = ladeVdeHistorie()
+  const sprung = ladeUngeklaerteFolgen(ROOT)
+  const ungeklaert = new Set([...sprung.entfaellt, ...sprung.offen])
   const heute = todayIso()
   let neu = 0
   let wieder = 0
@@ -201,8 +208,9 @@ export function ladeAdnArchiv(optionen: { pflegen?: boolean; schreibWurzel?: str
     const stand = ergaenzeAusHistorie(historie, serienId, videos, heute, optionen.pflegen ?? false)
     neu += stand.neu
     wieder += stand.wiederhergestellt
-    nimmSerieAuf(archiv, serienId, videos)
+    nimmSerieAuf(archiv, serienId, videos, ungeklaert)
   }
+  if (ungeklaert.size) log(`ADN-Archiv: ${ungeklaert.size} Folgen aus einem vde-Sprung zählen als ungeklärt`)
   if (optionen.pflegen) schreibeVdeHistorie(historie, neu, wieder, optionen.schreibWurzel)
   return archiv
 }
@@ -376,6 +384,7 @@ export function beurteileAdnVerweis(url: string, archiv: AdnArchiv): AdnBefund {
   if (adresse.videoId) {
     const folge = serie.folgen.get(adresse.videoId)
     if (!folge) return { art: 'folge-fehlt', showId, grund: `Folge ${adresse.videoId} nicht im Archiv von ${showId}` }
+    if (folge.ungeklaert) return { art: 'ungeklaert', showId, grund: `Folge ${adresse.videoId}: vde stammt aus einem Sprung, ungeklärt` }
     if (folge.vde) return { dub: true, art: 'folge', showId, grund: `Folge ${adresse.videoId} führt vde` }
     const staffel = alle.filter((f) => f.season === folge.season)
     if (staffel.some((f) => f.vde))
@@ -392,11 +401,13 @@ export function beurteileAdnVerweis(url: string, archiv: AdnArchiv): AdnBefund {
   const art: AdnBefundArt = adresse.season ? 'staffel' : 'serie'
   const bezug = adresse.season ? `ADN-Staffel ${adresse.season} von ${showId}` : `Serie ${showId}`
   if (!menge.length) return { art: 'folge-fehlt', showId, grund: `${bezug} ist im Archiv leer` }
-  if (menge.every((f) => f.vde)) return { dub: true, art, showId, grund: `alle ${menge.length} Folgen von ${bezug} führen vde` }
+  const sicher = (f: { vde: boolean; ungeklaert?: boolean }) => f.vde && !f.ungeklaert
+  if (menge.every(sicher)) return { dub: true, art, showId, grund: `alle ${menge.length} Folgen von ${bezug} führen vde` }
   if (menge.every((f) => !f.vde)) return { dub: false, art, showId, grund: `keine der ${menge.length} Folgen von ${bezug} führt vde` }
+  if (menge.some((f) => f.ungeklaert) && !menge.some(sicher)) return { art: 'ungeklaert', showId, grund: `${bezug}: vde stammt aus einem Sprung, ungeklärt` }
   return {
     art: 'gemischt',
     showId,
-    grund: `${bezug} ist gemischt (${menge.filter((f) => f.vde).length} von ${menge.length} mit vde), der Verweis nennt keine Staffel`,
+    grund: `${bezug} ist gemischt (${menge.filter(sicher).length} von ${menge.length} mit vde), der Verweis nennt keine Staffel`,
   }
 }

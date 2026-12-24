@@ -1,5 +1,5 @@
 /**
- * `shared/rueckkehr-nachmessen.ts` (Issue 8043): Eine Messung vor der Rückkehr gilt nicht mehr. Fixtures nach den Titeln aus dem Issue,
+ * `shared/rueckkehr-nachmessen.ts` (Issue 8043, Typen in `verdacht-ungemessene-folgen.d.mts`): Eine Messung vor der Rückkehr gilt nicht mehr. Fixtures nach den Titeln aus dem Issue,
  * Stand 24.12.2026. Der Teil gegen die Prüfliste läuft über `verdachtsfaelle` an einer Wegwerf-Wurzel.
  */
 import assert from 'node:assert/strict'

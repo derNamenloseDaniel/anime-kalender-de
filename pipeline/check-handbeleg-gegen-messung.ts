@@ -21,6 +21,8 @@ interface Fall {
   titel: Partial<Title>
   /** Bereiche des Handbelegs und sein Prüftag. */
   beleg: { spannen: Spanne[]; am: string; platform?: StreamLink['platform'] }
+  /** Prüftag eines jüngeren Handbelegs zu einer anderen Seite desselben Anbieters. */
+  andereSeiteAm?: string
   /** Blöcke des Katalogs und der Tag des Abrufs. */
   messung: { bloecke: Block[]; am?: string; katalog?: string; url?: string }
   weg?: Partial<StreamLink>
@@ -47,7 +49,9 @@ function fahre(faelle: Fall[]): Map<number, { bereiche: string; belegtBis: strin
     const weg = { platform, url, dub: true, dubRanges, ...f.weg } as StreamLink
     titles.set(f.id, titelVon(f.id, { ...f.titel, streams: [weg] }))
     for (const t of f.reihe ?? []) titles.set(t.id!, titelVon(t.id!, t))
-    belege.push({ anilistId: f.id, platform, dub: true, dubRanges: dubRanges.map((r) => ({ ...r })), checkedAt: f.beleg.am } as DubCheck)
+    const beleg = { anilistId: f.id, platform, dub: true, dubRanges: dubRanges.map((r) => ({ ...r })), checkedAt: f.beleg.am } as DubCheck
+    belege.push(f.andereSeiteAm ? { ...beleg, url } : beleg)
+    if (f.andereSeiteAm) belege.push({ ...beleg, url: `${url}-andere`, checkedAt: f.andereSeiteAm })
     releases.push({ slug: `r-${f.id}`, titleId: f.id, name: `Titel ${f.id}`, platform, releaseType: 'weekly', sources: [], schedule: { firstEpisodeDate: '2026-09-27' } } as unknown as Release)
     serien.push({
       url: f.messung.url ?? urlVon(f.id),
@@ -137,6 +141,9 @@ const FAELLE: [string, Fall, string, string][] = [
   ['Messung unter anderer Schreibweise der Adresse: die Serienkennung zählt', wie(900019, { messung: { ...OVERGEARED.messung, url: 'http://www.crunchyroll.com/de/werk' } }), '1-12ja', '12@2026-12-13'],
   ['Weg mit Namensadresse ohne Kennung: der Bestand kennt sie', wie(900028, { weg: { url: 'http://www.crunchyroll.com/de/werk-900028' }, messung: { ...OVERGEARED.messung, url: 'http://www.crunchyroll.com/de/werk-900028' } }), '1-12ja', '12@2026-12-13'],
   ['Weg ohne Bereiche: hier nichts zu heben, die Bereiche setzt wie bisher setzeCrBereiche', wie(900029, { weg: { dubRanges: undefined } }), '1-12ja', '12@2026-10-07'],
+  ['Prüftag kommt vom Beleg dieser Seite, nicht vom jüngeren einer anderen', wie(900030, { beleg: { spannen: [[1, 3, true]], am: '2026-10-07T08:00:00Z', platform: 'netflix' }, andereSeiteAm: '2026-11-07' }), '1-3ja', '3@2026-10-07'],
+  ['Messung nach dem Beleg dieser Seite, vor dem einer anderen: gehoben', wie(900031, { andereSeiteAm: '2026-12-20' }), '1-12ja', '12@2026-12-13'],
+  ['Ohne Folgenzahl des Titels: auch die gemessene Folge 1 hebt kein Nein auf', wie(900032, { titel: { titleEn: 'Werk 900032', episodes: undefined }, beleg: { spannen: [[1, 1, false], [2, 2, true]], am: '2026-10-07' }, messung: { bloecke: [{ name: 'Staffel 1', nummern: [1] }], am: '2026-12-13' } }), '1-1nein 2-2ja', '2@2026-10-07'],
 ]
 
 let fehler = 0

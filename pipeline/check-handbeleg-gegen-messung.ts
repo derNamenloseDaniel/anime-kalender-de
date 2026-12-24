@@ -12,7 +12,7 @@ import type { Release, StreamLink, Title } from '../shared/types.ts'
 import { belegFuerAus, checksNachPlattform } from './bau/09-1-1-beleg-index.ts'
 import { schliesseSynchroAb } from './bau/09-7-abschluss.ts'
 import type { CrDubData } from './lib/crunchyroll-dub.ts'
-import type { DubCheck } from './lib/dub-confirmed.ts'
+import { gemesseneBereiche, type DubCheck } from './lib/dub-confirmed.ts'
 
 type Spanne = [von: number, bis: number, dub: boolean]
 type Block = { name: string; nummern: (number | string)[] }
@@ -20,7 +20,7 @@ interface Fall {
   id: number
   titel: Partial<Title>
   /** Bereiche des Handbelegs und sein Prüftag. */
-  beleg: { spannen: Spanne[]; am: string; platform?: StreamLink['platform'] }
+  beleg: { spannen: Spanne[]; am: string; platform?: StreamLink['platform']; note?: string }
   /** Prüftag eines jüngeren Handbelegs zu einer anderen Seite desselben Anbieters. */
   andereSeiteAm?: string
   /** Blöcke des Katalogs und der Tag des Abrufs. */
@@ -49,7 +49,7 @@ function fahre(faelle: Fall[]): Map<number, { bereiche: string; belegtBis: strin
     const weg = { platform, url, dub: true, dubRanges, ...f.weg } as StreamLink
     titles.set(f.id, titelVon(f.id, { ...f.titel, streams: [weg] }))
     for (const t of f.reihe ?? []) titles.set(t.id!, titelVon(t.id!, t))
-    const beleg = { anilistId: f.id, platform, dub: true, dubRanges: dubRanges.map((r) => ({ ...r })), checkedAt: f.beleg.am } as DubCheck
+    const beleg = { anilistId: f.id, platform, dub: true, dubRanges: dubRanges.map((r) => ({ ...r })), checkedAt: f.beleg.am, note: f.beleg.note } as DubCheck
     belege.push(f.andereSeiteAm ? { ...beleg, url } : beleg)
     if (f.andereSeiteAm) belege.push({ ...beleg, url: `${url}-andere`, checkedAt: f.andereSeiteAm })
     releases.push({ slug: `r-${f.id}`, titleId: f.id, name: `Titel ${f.id}`, platform, releaseType: 'weekly', sources: [], schedule: { firstEpisodeDate: '2026-09-27' } } as unknown as Release)
@@ -162,8 +162,26 @@ for (const [name, f, bereiche, belegtBis] of FAELLE) {
 const ohneBereiche = wie(900020, { beleg: { spannen: [], am: '2026-10-07' }, weg: { dubRanges: [{ from: 1, to: 3, dub: true }] } })
 pruefe('Handbeleg ohne Folgenangabe: keine Obergrenze, nichts zu heben', fahre([ohneBereiche]).get(900020)!.bereiche, '1-3ja')
 
+/** Volles Ja ohne Bereiche: Die Folgen stehen nur in der Notiz (Thunder 3 bei Netflix, Beleg vom 17.11.2026). */
+const NOTIZ = 'Folgen 1–12 mit deutschem Ton — Tonspuren: de|Deutsch, ja|Japanisch [Original]'
+const voll = (id: number, beleg: Partial<Fall['beleg']>, weg?: Partial<StreamLink>): Fall =>
+  wie(id, { beleg: { spannen: [], am: '2026-11-17T09:00:00Z', platform: 'netflix', note: NOTIZ, ...beleg }, weg })
+const VOLL: [string, Fall, string][] = [
+  ['Volles Ja ohne Bereiche: belegt bis zur letzten Folge der Notiz, am Prüftag', voll(900040, {}), '12@2026-11-17'],
+  ['Volles Ja ohne Folgenangabe in der Notiz: nichts belegt', voll(900041, { note: 'Deutsche Tonspur vorhanden' }), ''],
+  ['Weg mit eigenen Bereichen: sie gelten, nicht die Notiz', voll(900042, {}, { dubRanges: [{ from: 1, to: 3, dub: true }] }), '3@2026-11-17'],
+  ['Beleg ohne Prüftag: nichts belegt', voll(900043, { am: '' }), ''],
+]
+/** Die Bereiche eines Belegs: eigene gehen vor, sonst die Notiz eines vollen Ja; ein Nein mit derselben Notiz zählt nicht. */
+const bereicheVon = (c: Partial<DubCheck>): string => JSON.stringify(gemesseneBereiche(c as DubCheck) ?? null)
+pruefe('Bereiche: aus der Notiz', bereicheVon({ dub: true, note: NOTIZ }), '[{"from":1,"to":12,"dub":true}]')
+pruefe('Bereiche: eigene gehen vor', bereicheVon({ dub: true, note: NOTIZ, dubRanges: [{ from: 1, to: 3, dub: true }] }), '[{"from":1,"to":3,"dub":true}]')
+pruefe('Bereiche: ein Nein trägt keine', bereicheVon({ dub: false, note: NOTIZ }), 'null')
+const vollErgebnis = fahre(VOLL.map(([, f]) => f))
+for (const [name, f, soll] of VOLL) pruefe(name, vollErgebnis.get(f.id)!.belegtBis, soll)
+
 if (fehler) {
   console.error(`check-handbeleg-gegen-messung: ${fehler} Fehler`)
   process.exit(1)
 }
-console.log(`check-handbeleg-gegen-messung: ok (${FAELLE.length + 1} Fälle)`)
+console.log(`check-handbeleg-gegen-messung: ok (${FAELLE.length + 4 + VOLL.length} Fälle)`)

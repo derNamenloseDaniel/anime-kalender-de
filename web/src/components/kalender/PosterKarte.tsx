@@ -169,7 +169,7 @@ function PosterCover(p: PosterKarteProps & { breit: boolean; saal: boolean }) {
       <span className={['absolute flex flex-wrap items-center gap-1.5', p.saal ? SAAL_MARKEN : 'top-2 left-2'].join(' ')}>
         {(!p.anbieter || zeitGemeinsam(p.anbieter)) && <ZeitMarke event={p.event} t={t} angabe={p.zeitAngabe} />}
         {p.art && <ArtFahne art={p.art} termine={(p.anbieter ?? [p.buendel ?? [p.event]]).flat()} data={p.data} />}
-        {p.event.premiere && <PremiereMarke platform={p.event.platform} vorher={p.event.premiereVorher} className="px-2 py-0.5" />}
+        {p.event.premiere && <PremiereMarke platform={p.event.platform} vorher={p.event.premiereVorher} vorherDatum={p.event.premiereVorherDatum} className="px-2 py-0.5" />}
       </span>
       <CoverAktionen {...p} saal={p.saal} />
     </div>

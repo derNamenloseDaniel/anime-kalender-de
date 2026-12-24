@@ -60,6 +60,7 @@ export const EINSTUFUNG: Record<string, Einstufung> = {
   'DD-49': { wirkung: 3, sicherheit: 1.0, empfehlung: 'nein', stichprobe: '23.12.2026: Oshi no Ko ab 27.12. (Joyn-Wiederholung), im Browser bestätigt, 3 Funde an 1 Titel (PR 7887)' },
   'DD-50': { wirkung: 3, sicherheit: 1.0, empfehlung: 'nein', stichprobe: '23.12.2026: 0 von 310 Einträgen; ohne den Bereich „Schon im Katalog“ 85 von 310, darunter Black Clover (bei 1 von 170 gesehenen Folgen weg)' },
   'DD-51': { wirkung: 3, sicherheit: 1.0, empfehlung: 'nein', stichprobe: '23.12.2026: 2 Funde vor dem Fix (Oshi no Ko Joyn 26.12., Das Band der Unterwelt Netflix 12.12.), 0 danach' },
+  'DD-55': { wirkung: 2, sicherheit: 1.0, empfehlung: 'nein', stichprobe: '23.12.2026: 2 von 473 Karten, beide echt (Cross Ange bei Prime Video über Aniverse, Detektiv Conan 484–486 bei Crunchyroll), 0 danach' },
   'DD-53': { wirkung: 2, sicherheit: 0.7, empfehlung: 'nein', stichprobe: '23.12.2026: The Irregular (Prime) als Anlass; Zahl im Sammel-Issue' },
   'DD-52': { wirkung: 3, sicherheit: 1.0, empfehlung: 'nein', stichprobe: '23.12.2026: 123 Termine gemessen (public/data, ohne TV); Kennzahl mit Verlauf im Sammel-Issue' },
   'DD-57': { wirkung: 3, sicherheit: 1.0, empfehlung: 'nein', stichprobe: '23.12.2026: 0 von 884 Vergleichen; mit der Zählung vor Issue 7904 am 24.12. The Ramparts of Ice Staffel 2 („von 13“ bei 12)' },

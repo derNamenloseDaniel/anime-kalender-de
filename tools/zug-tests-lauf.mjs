@@ -28,8 +28,8 @@ const LADER = 'tsx/dist/loader.mjs'
 const VORLADER = 'tools/tsx-tempo.cjs'
 /** Der Stand, wie ihn ein Befehl in der Kapsel sieht. */
 const KAPSEL_BAUM = '/mnt/werk'
-/** Einige Prüfungen warten nur (die Wartezeit ist ihr Prüfgegenstand), ihr Kern stünde sonst still. */
-const PLAETZE = Math.min(6, POOLGROESSE + 1)
+/** So viele Prüfungen laufen gleichzeitig, wie in `check:logic`, aus dem die Messdauern stammen: Einige warten nur (die Wartezeit ist ihr Prüfgegenstand), ihr Kern stünde sonst still. */
+export const PLAETZE = Math.min(6, POOLGROESSE + 1)
 
 const FEHLERZEILE = /^\w*Error\b.*: |[✗✖]/
 

@@ -1,8 +1,9 @@
 [
   {"name":"Kontrolle unmutiert","tests":["npx tsx pipeline/check-meldungen-liegen.ts","node tools/briefkasten-wache.test.mjs"],"aenderungen":[]},
-  {"name":"meldungen-liegen.ts: unbekannt=1 wird auch verworfen","tests":["npx tsx pipeline/check-meldungen-liegen.ts"],"aenderungen":[{"datei":"pipeline/lib/meldungen-liegen.ts","suche":"!unbekannt && !gruppe","ersetze":"!gruppe"}]},
+  {"name":"meldungen-liegen.ts: unbekannt=1 wird auch verworfen","tests":["npx tsx pipeline/check-meldungen-liegen.ts"],"aenderungen":[{"datei":"pipeline/lib/meldungen-liegen.ts","suche":"!unbekannt && ","ersetze":""}]},
   {"name":"meldungen-liegen.ts: Suchseite wird auch verworfen","tests":["npx tsx pipeline/check-meldungen-liegen.ts"],"aenderungen":[{"datei":"pipeline/lib/meldungen-liegen.ts","suche":"!gruppe.some((m) => m.url.includes('/s?k=')) &&","ersetze":""}]},
   {"name":"meldungen-liegen.ts: eine weg-Meldung genügt","tests":["npx tsx pipeline/check-meldungen-liegen.ts"],"aenderungen":[{"datei":"pipeline/lib/meldungen-liegen.ts","suche":"gruppe.every((m) => m.befund === 'weg')","ersetze":"gruppe.some((m) => m.befund === 'weg')"}]},
+  {"name":"meldungen-liegen.ts: Namensvorschlag wird auch verworfen","tests":["npx tsx pipeline/check-meldungen-liegen.ts"],"aenderungen":[{"datei":"pipeline/lib/meldungen-liegen.ts","suche":"!vorschlaege.length && ","ersetze":""}]},
   {"name":"meldungen-liegen.ts: Abschnitt reicht bis zum Ende","tests":["npx tsx pipeline/check-meldungen-liegen.ts"],"aenderungen":[{"datei":"pipeline/lib/meldungen-liegen.ts","suche":"abschnitte[i + 1]?.ab ?? liste.length","ersetze":"liste.length"}]},
   {"name":"meldungen-liegen.ts: Abgehaktes bekommt auch einen Grund","tests":["npx tsx pipeline/check-meldungen-liegen.ts"],"aenderungen":[{"datei":"pipeline/lib/meldungen-liegen.ts","suche":"if (!erledigt.has(m.id)) gruende.set","ersetze":"gruende.set"}]},
   {"name":"meldungen-liegen.ts: frühere Vermerke gehen verloren","tests":["npx tsx pipeline/check-meldungen-liegen.ts"],"aenderungen":[{"datei":"pipeline/lib/meldungen-liegen.ts","suche":"[...bisher, ...verworfen.filter((v) => !bekannt.has(v.id))]","ersetze":"[...verworfen]"}]},

@@ -10,6 +10,8 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { gruendeJeMeldung, schreibeLiegen, wegNirgends } from './lib/meldungen-liegen.ts'
+// @ts-expect-error Werkzeug ohne Typen
+import { ohneGrund } from '../tools/briefkasten-wache-logik.mjs'
 
 const wurzel = join(dirname(fileURLToPath(import.meta.url)), '..')
 const tsx = createRequire(join(wurzel, 'package.json')).resolve('tsx/cli')
@@ -18,7 +20,7 @@ const fehler: string[] = []
 const pruefe = (ok: boolean, text: string) => void (ok || fehler.push(text))
 
 const seite = (kennung: string) => `https://www.amazon.de/dp/${kennung}`
-const titel = [{ id: 900011, titleDe: 'Liegeprobe Alpha', format: 'TV', episodes: 12, streams: [{ platform: 'primevideo', url: seite('B0LIEGE001') }] }]
+const titel = [{ id: 900011, titleDe: 'Liegeprobe Alpha', format: 'TV', episodes: 12, streams: [{ platform: 'primevideo', url: seite('B0LIEGE001') }, { platform: 'primevideo', url: seite('B0LIEGE002') }] }]
 
 function zeile(id: number, url: string, befund: string, dazu: object = {}) {
   const weg = befund === 'weg'
@@ -86,6 +88,9 @@ const zeilen = [
   zeile(6, suche, 'weg'),
   zeile(7, seite('B0LIEGE001'), 'dub', { titel: 'Liegeprobe Alpha' }),
   zeile(8, 'https://www.netflix.com/title/81000001', 'weg', { plattform: 'netflix', notiz: 'Vom Durchgang als nicht bei Netflix gemeldet — Umleitung auf Startseite' }),
+  /* „weg“, der Name ähnelt einem Titel (Präfix): ein Vorschlag, also unsicher — bleibt liegen. */
+  zeile(9, seite('B0VORSCHL9'), 'weg', { titel: 'Liegeprobe' }),
+  zeile(10, seite('B0LIEGE002'), 'weg', { titel: 'Liegeprobe Alpha', sprachen: '["Deutsch"]' }),
 ]
 const erg = lauf(zeilen, { liegt: {}, verworfen: [{ id: 999, grund: 'früher' }] })
 const liegt = Object.entries(erg.liegen?.liegt ?? {})
@@ -95,7 +100,7 @@ pruefe(erg.abhaken.includes(1), 'weg zu unbekannter Adresse wird abgehakt')
 pruefe(erg.liegen?.verworfen.some((v) => v.id === 1 && v.grund.includes('nirgends')) === true, 'mit Grund vermerkt')
 pruefe(erg.liegen?.verworfen.some((v) => v.id === 999) === true, 'frühere Vermerke bleiben')
 pruefe(!erg.liste.includes(seite('B0WEGWEG01')), 'verworfen steht nicht in der Arbeitsliste')
-for (const id of [2, 3, 4, 5, 6]) {
+for (const id of [2, 3, 4, 5, 6, 9, 10]) {
   pruefe(!erg.abhaken.includes(id), `Meldung ${id} bleibt offen`)
   pruefe(Boolean(grundVon(id)), `Meldung ${id} hat einen Grund`)
 }
@@ -103,6 +108,9 @@ pruefe(erg.abhaken.includes(7) && !grundVon(7), 'zugeordnete Meldung wird abgeha
 pruefe(!erg.abhaken.includes(8) && grundVon(8)?.includes('Fehltakt') === true, `Fehltakt-Meldung bleibt liegen, mit Grund: ${grundVon(8)}`)
 pruefe(erg.liegen?.verworfen.length === 2, `nur Meldung 1 kommt neu dazu: ${erg.liegen?.verworfen.length}`)
 pruefe(grundVon(4) !== grundVon(8), 'je Gruppe der eigene Grund')
+/* Tag 2 der Wache: nichts, was dieser Lauf offen ließ, ist ohne Grund. */
+const offen = (zeilen as { id: number; url: string; gemeldet_am: string }[]).filter((z) => !erg.abhaken.includes(z.id))
+pruefe(ohneGrund(offen, erg.liegen, new Set(), Date.parse('2026-12-24T12:00:00Z')).length === 0, 'die Wache findet nach dem Lauf nichts ohne Grund')
 
 /* Die Zuordnung der Gründe für sich: eine Gruppe ohne Eintrag erbt nicht den der nächsten, Abgehaktes bekommt keinen. */
 const m = (id: number) => ({ id, url: `u${id}`, plattform: 'primevideo', befund: 'dub' })
@@ -111,8 +119,9 @@ const nur = gruendeJeMeldung([{ gruppe: [m(1)], ab: 0 }, { gruppe: [m(2), m(3)],
 pruefe(JSON.stringify([...nur]) === JSON.stringify([[2, 'zwei'], [4, 'vier']]), `Gründe je Gruppe: ${JSON.stringify([...nur])}`)
 
 const weg = (url: string, befund = 'weg') => ({ ...m(1), url, befund })
-pruefe(wegNirgends([weg('https://x/dp/1')], false) && !wegNirgends([weg('https://x/dp/1')], true), 'weg: unbekannt=1 bleibt')
-pruefe(!wegNirgends([weg('https://x/s?k=1')], false) && !wegNirgends([weg('https://x/dp/1'), weg('https://x/dp/1', 'dub')], false), 'weg: Suche und gemischte Gruppe bleiben')
+pruefe(wegNirgends([weg('https://x/dp/1')], false, []) && !wegNirgends([weg('https://x/dp/1')], true, []), 'weg: unbekannt=1 bleibt')
+pruefe(!wegNirgends([weg('https://x/s?k=1')], false, []) && !wegNirgends([weg('https://x/dp/1'), weg('https://x/dp/1', 'dub')], false, []), 'weg: Suche und gemischte Gruppe bleiben')
+pruefe(!wegNirgends([weg('https://x/dp/1')], false, [7]), 'weg: mit Namensvorschlag bleibt liegen')
 
 /* Zweimal geschrieben: derselbe Vermerk steht einmal, der Grund gebündelt und nach Nummer sortiert. */
 const ordner = mkdtempSync(join(tmpdir(), 'liegen-datei-'))

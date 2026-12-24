@@ -18,9 +18,9 @@ export const GRUND_UMLEITUNG = 'Netflix-Umleitung aus dem Fehltakt, zählt nicht
 type Meldung = { id: number; url: string; plattform: string; befund: string }
 export type Verworfen = { id: number; url: string; plattform: string; grund: string; am: string }
 
-/** Eine Gruppe (eine Adresse ohne Titel) ohne jede Folge: Suchseiten und der Kasten „Nicht auf der Prüfliste“ bleiben liegen. */
-export const wegNirgends = (gruppe: readonly Meldung[], unbekannt: boolean): boolean =>
-  !unbekannt && !gruppe.some((m) => m.url.includes('/s?k=')) && gruppe.every((m) => m.befund === 'weg')
+/** Eine Gruppe (eine Adresse ohne Titel), die nur „weg“ sagt. Ähnelt der Name einem Titel, liegt sie weiter: unsicher ist nicht verworfen. */
+export const wegNirgends = (gruppe: readonly Meldung[], unbekannt: boolean, vorschlaege: readonly number[]): boolean =>
+  !unbekannt && !vorschlaege.length && !gruppe.some((m) => m.url.includes('/s?k=')) && gruppe.every((m) => m.befund === 'weg')
 
 /** Der Grund eines Eintrags der Arbeitsliste: die Handlung, sonst der Name, der den Grund mitträgt. */
 const grundVon = (o: OhneZuordnung): string => o.zuTun ?? `nicht zugeordnet: ${o.name || o.url}`

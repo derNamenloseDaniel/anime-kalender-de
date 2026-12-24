@@ -327,7 +327,7 @@ for (const gruppe of jeAdresse.values()) {
       ids = eindeutig
       selbstZugeordnet++
       if (unbekannt) unbekanntZaehler.eindeutig++
-    } else if (wegNirgends(gruppe, unbekannt)) {
+    } else if (wegNirgends(gruppe, unbekannt, eindeutig)) {
       for (const x of gruppe) {
         erledigteIds.add(x.id)
         verworfen.push({ id: x.id, url: x.url, plattform: x.plattform, grund: GRUND_WEG, am: heute })

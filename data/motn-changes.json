@@ -4,7 +4,7 @@
     "2026-09": 68,
     "2026-10": 99,
     "2026-11": 102,
-    "2026-12": 39
+    "2026-12": 41
   },
   "gesehen": {
     "26341901:netflix": {
@@ -3307,7 +3307,7 @@
       "imdbId": "tt0898266",
       "tmdbId": "tv/1418",
       "dienst": "prime",
-      "am": "2026-11-28",
+      "am": "2026-12-24",
       "deutsch": true,
       "deutschBeiDienst": true
     },
@@ -3866,7 +3866,7 @@
       "imdbId": "tt14014078",
       "tmdbId": "tv/247219",
       "dienst": "prime",
-      "am": "2026-12-08",
+      "am": "2026-12-23",
       "deutsch": false,
       "deutschBeiDienst": false
     },
@@ -6158,8 +6158,9 @@
       "imdbId": "tt0439901",
       "tmdbId": "tv/207208",
       "dienst": "prime",
-      "am": "2026-10-06",
-      "deutsch": true
+      "am": "2026-12-24",
+      "deutsch": true,
+      "deutschBeiDienst": true
     },
     "new:5267:prime": {
       "art": "new",
@@ -11528,7 +11529,7 @@
       "imdbId": "tt27124268",
       "tmdbId": "tv/222559",
       "dienst": "prime",
-      "am": "2026-11-13",
+      "am": "2026-12-22",
       "deutsch": true,
       "deutschBeiDienst": false
     },
@@ -11693,7 +11694,7 @@
       "imdbId": "tt0928093",
       "tmdbId": "tv/34124",
       "dienst": "prime",
-      "am": "2026-11-13",
+      "am": "2026-12-23",
       "deutsch": true,
       "deutschBeiDienst": true
     },
@@ -13420,7 +13421,7 @@
       "imdbId": "tt4607112",
       "tmdbId": "tv/70384",
       "dienst": "prime",
-      "am": "2026-11-21",
+      "am": "2026-12-24",
       "deutsch": false,
       "deutschBeiDienst": false
     },
@@ -19649,7 +19650,326 @@
       "am": "2026-12-15",
       "deutsch": false,
       "deutschBeiDienst": false
+    },
+    "new:25929511:prime": {
+      "art": "new",
+      "titel": "Black Sheep",
+      "originalTitel": "Паршивые овцы",
+      "imdbId": "tt4515754",
+      "tmdbId": "tv/308442",
+      "dienst": "prime",
+      "am": "2026-12-24",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "new:48126:prime": {
+      "art": "new",
+      "titel": "Gingitsune: Messenger Fox of the Gods",
+      "originalTitel": "ぎんぎつね",
+      "imdbId": "tt3196320",
+      "tmdbId": "tv/72911",
+      "dienst": "prime",
+      "am": "2026-12-24",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "new:25871008:prime": {
+      "art": "new",
+      "titel": "Partie de campagne",
+      "originalTitel": "Partie de campagne",
+      "imdbId": "tt36505885",
+      "tmdbId": "tv/230527",
+      "dienst": "prime",
+      "am": "2026-12-24",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "new:15795120:prime": {
+      "art": "new",
+      "titel": "Belfort & Lupin",
+      "originalTitel": "Belfort & Lupin",
+      "imdbId": "tt35671211",
+      "tmdbId": "tv/283834",
+      "dienst": "prime",
+      "am": "2026-12-24",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "new:11300:prime": {
+      "art": "new",
+      "titel": "The Raccoons",
+      "originalTitel": "The Raccoons",
+      "imdbId": "tt0131183",
+      "tmdbId": "tv/4803",
+      "dienst": "prime",
+      "am": "2026-12-24",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "new:19926217:prime": {
+      "art": "new",
+      "titel": "One-Dimensional",
+      "originalTitel": "일차원적 그녀석",
+      "imdbId": "tt33078761",
+      "tmdbId": "tv/261044",
+      "dienst": "prime",
+      "am": "2026-12-24",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "new:2005:prime": {
+      "art": "new",
+      "titel": "The Musketeers",
+      "originalTitel": "The Musketeers",
+      "imdbId": "tt2733252",
+      "tmdbId": "tv/57736",
+      "dienst": "prime",
+      "am": "2026-12-23",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "new:20004934:prime": {
+      "art": "new",
+      "titel": "The Vikings",
+      "originalTitel": "The Vikings",
+      "imdbId": "tt19401686",
+      "tmdbId": "tv/204558",
+      "dienst": "prime",
+      "am": "2026-12-23",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "new:1888126:netflix": {
+      "art": "new",
+      "titel": "Love with a Case",
+      "originalTitel": "初恋の悪魔",
+      "imdbId": "tt22267982",
+      "tmdbId": "tv/204321",
+      "dienst": "netflix",
+      "am": "2026-12-23",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "new:5459602:netflix": {
+      "art": "new",
+      "titel": "Miraculous Brothers",
+      "originalTitel": "기적의 형제",
+      "imdbId": "tt27906926",
+      "tmdbId": "tv/208834",
+      "dienst": "netflix",
+      "am": "2026-12-23",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "new:27779369:disney": {
+      "art": "new",
+      "titel": "Emergency Room 24 Hours",
+      "originalTitel": "救命病棟24時",
+      "imdbId": "tt0989779",
+      "tmdbId": "tv/36409",
+      "dienst": "disney",
+      "am": "2026-12-23",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "new:25370349:disney": {
+      "art": "new",
+      "titel": "Soy Luna: Let's Roll Again",
+      "originalTitel": "Soy Luna: Volver a rodar",
+      "imdbId": "tt41515375",
+      "tmdbId": "tv/324434",
+      "dienst": "disney",
+      "am": "2026-12-23",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "new:3655:prime": {
+      "art": "new",
+      "titel": "You Me Her",
+      "originalTitel": "You Me Her",
+      "imdbId": "tt5179408",
+      "tmdbId": "tv/66008",
+      "dienst": "prime",
+      "am": "2026-12-22",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "removed:1130897:prime": {
+      "art": "removed",
+      "titel": "Animal Control",
+      "originalTitel": "Animal Control",
+      "imdbId": "tt21376524",
+      "tmdbId": "tv/214162",
+      "dienst": "prime",
+      "am": "2026-12-24",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:12422:disney": {
+      "art": "removed",
+      "titel": "Cold Justice",
+      "originalTitel": "Cold Justice",
+      "imdbId": "tt2402569",
+      "tmdbId": "tv/58818",
+      "dienst": "disney",
+      "am": "2026-12-24",
+      "deutsch": true,
+      "deutschBeiDienst": false
+    },
+    "removed:81673:prime": {
+      "art": "removed",
+      "titel": "Der Mondbär",
+      "originalTitel": "Der Mondbär",
+      "imdbId": "tt1289611",
+      "tmdbId": "tv/66091",
+      "dienst": "prime",
+      "am": "2026-12-24",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:13817:netflix": {
+      "art": "removed",
+      "titel": "Cunk on...",
+      "originalTitel": "Cunk on...",
+      "imdbId": "",
+      "tmdbId": "tv/79063",
+      "dienst": "netflix",
+      "am": "2026-12-23",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:14407929:prime": {
+      "art": "removed",
+      "titel": "Amazon Music Live",
+      "originalTitel": "Amazon Music Live",
+      "imdbId": "tt23062300",
+      "tmdbId": "tv/279610",
+      "dienst": "prime",
+      "am": "2026-12-23",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:81571:prime": {
+      "art": "removed",
+      "titel": "An Eye For An Eye",
+      "originalTitel": "เธอเขาเงาแค้น",
+      "imdbId": "tt13662114",
+      "tmdbId": "tv/122553",
+      "dienst": "prime",
+      "am": "2026-12-23",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:15813:prime": {
+      "art": "removed",
+      "titel": "Tomorrow with You",
+      "originalTitel": "내일 그대와",
+      "imdbId": "tt5994346",
+      "tmdbId": "tv/68250",
+      "dienst": "prime",
+      "am": "2026-12-23",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:9609:prime": {
+      "art": "removed",
+      "titel": "The Great Escapists",
+      "originalTitel": "The Great Escapists",
+      "imdbId": "tt10948294",
+      "tmdbId": "tv/116034",
+      "dienst": "prime",
+      "am": "2026-12-22",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:20933366:netflix": {
+      "art": "removed",
+      "titel": "Faro",
+      "originalTitel": "Faro",
+      "imdbId": "tt32014851",
+      "tmdbId": "tv/282769",
+      "dienst": "netflix",
+      "am": "2026-12-22",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:63480:prime": {
+      "art": "removed",
+      "titel": "True Story with",
+      "originalTitel": "True Story Avec",
+      "imdbId": "tt12491408",
+      "tmdbId": "tv/104399",
+      "dienst": "prime",
+      "am": "2026-12-22",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:62728:prime": {
+      "art": "removed",
+      "titel": "T-Rex Ranch",
+      "originalTitel": "T-Rex Ranch",
+      "imdbId": "tt12518484",
+      "tmdbId": "tv/206233",
+      "dienst": "prime",
+      "am": "2026-12-22",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:30069:prime": {
+      "art": "removed",
+      "titel": "News of a Kidnapping",
+      "originalTitel": "Noticia de un Secuestro",
+      "imdbId": "tt10345942",
+      "tmdbId": "tv/206637",
+      "dienst": "prime",
+      "am": "2026-12-22",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:23394449:prime": {
+      "art": "removed",
+      "titel": "Silence",
+      "originalTitel": "Silencio",
+      "imdbId": "tt37538765",
+      "tmdbId": "tv/298651",
+      "dienst": "prime",
+      "am": "2026-12-22",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:26996:prime": {
+      "art": "removed",
+      "titel": "Tampa Baes",
+      "originalTitel": "Tampa Baes",
+      "imdbId": "tt15076878",
+      "tmdbId": "tv/130702",
+      "dienst": "prime",
+      "am": "2026-12-21",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:7656:netflix": {
+      "art": "removed",
+      "titel": "2gether: The Series",
+      "originalTitel": "เพราะเราคู่กัน",
+      "imdbId": "tt12048276",
+      "tmdbId": "tv/99631",
+      "dienst": "netflix",
+      "am": "2026-12-21",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:72479:prime": {
+      "art": "removed",
+      "titel": "Payback: Money and Power",
+      "originalTitel": "법쩐",
+      "imdbId": "tt25403636",
+      "tmdbId": "tv/209751",
+      "dienst": "prime",
+      "am": "2026-12-21",
+      "deutsch": false,
+      "deutschBeiDienst": false
     }
   },
-  "fetchedAt": "2026-12-16T04:11:28.029Z"
+  "fetchedAt": "2026-12-24T04:13:17.768Z"
 }

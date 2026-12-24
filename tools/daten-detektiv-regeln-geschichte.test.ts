@@ -125,6 +125,7 @@ const keys = (r: ReturnType<typeof lauf>) => r.treffer.map((t) => t.schluessel)
 
   const abgang = { 1: [e('abgang', '2026-12-01', 'primevideo', { kanal: 'Aniverse' })] }
   assert.deepEqual(keys(lauf(abgang, { titles: [titel(1, [prime({ kanal: 'aniverse' })])] })), ['1|primevideo'], 'Schreibweise egal')
+  assert.deepEqual(keys(lauf(abgang, { titles: [titel(1, [prime({ kanaele: ['ANIVERSE'] })])] })), ['1|primevideo'], 'auch am Weg')
   assert.deepEqual(keys(lauf(abgang, { titles: [titel(1, [prime({ kanaele: ['ADN', 'aniverse'] })])] })), ['1|primevideo'])
   assert.deepEqual(keys(lauf(abgang, { titles: [titel(1, [prime({ kanal: 'ADN' })])] })), [], 'anderer Kanal')
   assert.deepEqual(keys(lauf(abgang, { titles: [titel(1, [prime({ imPrimeAbo: true })])] })), [], 'das Prime-Abo ist nicht der Kanal')

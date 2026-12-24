@@ -113,6 +113,32 @@ const keys = (r: ReturnType<typeof lauf>) => r.treffer.map((t) => t.schluessel)
   assert.match(weg_.treffer[0]!.text, /^Name 1.*: Die Geschichte sagt „bei Netflix seit 2026-12-01 weg“/)
 }
 
+// ---- dasselbe Angebot: Kanäle ----
+{
+  const prime = (extra: Partial<StreamLink>): StreamLink => ({ ...weg('primevideo', true), ...extra })
+  /* 8277, 13161, 16592: Abgang aus dem Prime-Abo, Deutsch heute nur über Kanäle. */
+  const g = { 8277: [e('abgang', '2023-09-29', 'primevideo', { etwa: true })], 13161: [e('abgang', '2023-09-29', 'primevideo', { etwa: true })], 16592: [e('abgang', '2025-05-04', 'primevideo', { etwa: true })] }
+  const titles = [titel(8277, [prime({ kanaele: ['ADN', 'aniverse'] })]), titel(13161, [prime({ kanaele: ['ADN', 'aniverse'] })]), titel(16592, [prime({ kanal: 'aniverse' })])]
+  assert.deepEqual(keys(lauf(g, { titles })), [])
+  assert.deepEqual(keys(lauf(g, { titles: [titel(8277, [prime({ kanaele: ['ADN'], imPrimeAbo: true })])] })), ['8277|primevideo'], 'auch im Prime-Abo selbst: Widerspruch')
+  assert.deepEqual(keys(lauf(g, { titles: [titel(8277, [prime({ kanaele: [] })])] })), ['8277|primevideo'], 'ohne Kanal')
+
+  const abgang = { 1: [e('abgang', '2026-12-01', 'primevideo', { kanal: 'Aniverse' })] }
+  assert.deepEqual(keys(lauf(abgang, { titles: [titel(1, [prime({ kanal: 'aniverse' })])] })), ['1|primevideo'], 'Schreibweise egal')
+  assert.deepEqual(keys(lauf(abgang, { titles: [titel(1, [prime({ kanaele: ['ANIVERSE'] })])] })), ['1|primevideo'], 'auch am Weg')
+  assert.deepEqual(keys(lauf(abgang, { titles: [titel(1, [prime({ kanaele: ['ADN', 'aniverse'] })])] })), ['1|primevideo'])
+  assert.deepEqual(keys(lauf(abgang, { titles: [titel(1, [prime({ kanal: 'ADN' })])] })), [], 'anderer Kanal')
+  assert.deepEqual(keys(lauf(abgang, { titles: [titel(1, [prime({ imPrimeAbo: true })])] })), [], 'das Prime-Abo ist nicht der Kanal')
+
+  /* 112300: zurück bei aniverse, ein Prime-Weg ohne diesen Kanal belegt das nicht. */
+  const zurueck = { 112300: [e('rueckkehr', '2026-12-10', 'primevideo', { kanal: 'Aniverse' })] }
+  assert.deepEqual(keys(lauf(zurueck, { titles: [titel(112300, [prime({})])] })), ['112300|primevideo'])
+  assert.deepEqual(keys(lauf(zurueck, { titles: [titel(112300, [prime({ kanal: 'aniverse' })])] })), [])
+  /* Ohne Kanal in der Geschichte genügt jeder Weg des Anbieters. */
+  assert.deepEqual(keys(lauf({ 1: [e('rueckkehr', '2026-12-10', 'primevideo')] }, { titles: [titel(1, [prime({ kanal: 'aniverse' })])] })), [])
+  assert.deepEqual(keys(lauf({ 1: [e('lief', '2026-12-10', 'primevideo')] }, { titles: [titel(1, [prime({ kanaele: ['ADN'] })])] })), [])
+}
+
 // ---- läuft im täglichen Lauf ----
 const leer = { heute: HEUTE, titles: [], ohneSynchro: [], cartoons: [], releases: [], events: [], franchises: {}, news: [] }
 assert.ok(regelnSeite(leer as unknown as Bestand).some((r) => r.id === 'DD-61'))

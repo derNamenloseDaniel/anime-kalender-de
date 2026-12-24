@@ -99,15 +99,15 @@ const gleich = (a: string[], b: string[]) => JSON.stringify(a) === JSON.stringif
 mitAufzeichnung()
 
 stumm('starteFaelligeLaeufe:')
-// Montag 04:00 UTC: stündlicher Lauf und Tageslauf (tonspuren-monatlich holt ab dem 2. des Monats nach).
+// Montag 04:00 UTC (gerade Stunde, ohne Anime2You): stündlicher Lauf und Tageslauf (tonspuren-monatlich holt ab dem 2. des Monats nach).
 const MONTAG_VIER = new Date('2026-10-19T04:00:00.000Z')
 pruefe(
-  gleich(await nach(() => starteFaelligeLaeufe(env('t'), MONTAG_VIER)), ['refresh-hourly.yml', 'nacht-merger.yml', 'refresh-data.yml', 'claude-anime2you-extraktion.yml', 'tonspuren-monatlich.yml']),
+  gleich(await nach(() => starteFaelligeLaeufe(env('t'), MONTAG_VIER)), ['refresh-hourly.yml', 'nacht-merger.yml', 'refresh-data.yml', 'tonspuren-monatlich.yml']),
   'Montag 04:00 UTC: stündlicher Lauf, Tageslauf, Monatslauf',
 )
 pruefe(kopfZeilen.every((k) => k === 'Bearer t'), 'der Start trägt das Wecker-Token')
 pruefe(gleich(await nach(() => starteFaelligeLaeufe(env('t'), new Date('2026-10-19T03:59:59.999Z'))), ['refresh-hourly.yml', 'nacht-merger.yml', 'claude-anime2you-extraktion.yml', 'meldungskopie.yml']), 'eine Millisekunde vor 04:00: noch die Stunde 03 (Meldungskopie, kein Tageslauf)')
-pruefe(gleich(await nach(() => starteFaelligeLaeufe(env('t'), new Date('2026-10-19T04:59:59.999Z'))), ['refresh-hourly.yml', 'nacht-merger.yml', 'refresh-data.yml', 'claude-anime2you-extraktion.yml', 'tonspuren-monatlich.yml']), 'eine Millisekunde vor 05:00: noch die Stunde 04')
+pruefe(gleich(await nach(() => starteFaelligeLaeufe(env('t'), new Date('2026-10-19T04:59:59.999Z'))), ['refresh-hourly.yml', 'nacht-merger.yml', 'refresh-data.yml', 'tonspuren-monatlich.yml']), 'eine Millisekunde vor 05:00: noch die Stunde 04')
 pruefe(
   gleich(await nach(() => starteFaelligeLaeufe(env('t'), new Date('2026-10-19T05:00:00.000Z'))), ['refresh-hourly.yml', 'nacht-merger.yml', 'refresh-weekly.yml', 'claude-anime2you-extraktion.yml']),
   'Montag 05:00 UTC: Wochenlauf statt Tageslauf',
@@ -115,7 +115,7 @@ pruefe(
 pruefe((await nach(() => starteFaelligeLaeufe(env(undefined), MONTAG_VIER))).length === 0, 'ohne Token startet nichts')
 // Monatslauf ab dem 2. (UTC): 2.11. 04:00 UTC ist in Los Angeles noch der 1.11., gezählt wird UTC.
 pruefe(
-  gleich(await nach(() => starteFaelligeLaeufe(env('t'), new Date('2026-11-02T04:00:00.000Z'))), ['refresh-hourly.yml', 'nacht-merger.yml', 'refresh-data.yml', 'claude-anime2you-extraktion.yml', 'tonspuren-monatlich.yml']),
+  gleich(await nach(() => starteFaelligeLaeufe(env('t'), new Date('2026-11-02T04:00:00.000Z'))), ['refresh-hourly.yml', 'nacht-merger.yml', 'refresh-data.yml', 'tonspuren-monatlich.yml']),
   '2.11. 04:00 UTC (1.11. in Los Angeles): Monatslauf startet',
 )
 // Monatstag ohne Nachholen: genau der Tag in UTC (2.11. 04:00 UTC = 1.11. in Los Angeles).
@@ -154,9 +154,19 @@ pruefe(faelligeLaeufe(new Date('2026-11-02T04:00:00.000Z'), amErsten).length ===
   pruefe(antwort[0] === fixPlan[0] && antwort.length === 7, 'die Einträge des Plans selbst kommen zurück (gleiche Objekte)')
 }
 // Jahreswechsel: 00:00 UTC am 1.1. ist die Stunde 0 (in Los Angeles noch der 31.12.); kein Tageslauf, nur der stündliche.
-pruefe(gleich(await nach(() => starteFaelligeLaeufe(env('t'), new Date('2027-01-01T00:00:00.000Z'))), ['refresh-hourly.yml', 'nacht-merger.yml', 'claude-anime2you-extraktion.yml']), 'Jahreswechsel 00:00 UTC: nur der stündliche Lauf')
+pruefe(gleich(await nach(() => starteFaelligeLaeufe(env('t'), new Date('2027-01-01T00:00:00.000Z'))), ['refresh-hourly.yml', 'nacht-merger.yml']), 'Jahreswechsel 00:00 UTC: nur der stündliche Lauf')
 // 00:30 Berlin (Sommerzeit) ist 22:30 UTC des Vortags: gezählt wird UTC.
-pruefe(gleich(await nach(() => starteFaelligeLaeufe(env('t'), new Date('2026-10-19T22:30:00.000Z'))), ['refresh-hourly.yml', 'nacht-merger.yml', 'claude-anime2you-extraktion.yml']), '00:30 Berlin = 22:30 UTC: nur der stündliche Lauf')
+pruefe(gleich(await nach(() => starteFaelligeLaeufe(env('t'), new Date('2026-10-19T22:30:00.000Z'))), ['refresh-hourly.yml', 'nacht-merger.yml']), '00:30 Berlin = 22:30 UTC: nur der stündliche Lauf')
+
+// Anime2You-Auswertung nur jede zweite Stunde (24.12.2026, HTTP 403 im Stundentakt): über einen ganzen Tag genau die ungeraden UTC-Stunden, über Mitternacht zwei Stunden Abstand.
+{
+  const starts: number[] = []
+  for (let stunde = 0; stunde < 24; stunde++) {
+    const gestartetJetzt = await nach(() => starteFaelligeLaeufe(env('t'), new Date(Date.UTC(2026, 9, 20, stunde))))
+    if (gestartetJetzt.includes('claude-anime2you-extraktion.yml')) starts.push(stunde)
+  }
+  pruefe(starts.join(',') === '1,3,5,7,9,11,13,15,17,19,21,23', `Anime2You-Auswertung alle zwei Stunden, gestartet um ${starts.join(',')}`)
+}
 
 // Der Mindestabstand (refresh-hourly: 40 min) misst gegen die übergebene Zeit, nicht gegen die Uhr des Aufrufs.
 const lauf = (vor: number) => [{ created_at: new Date(MONTAG_VIER.getTime() - vor * 60_000).toISOString(), status: 'completed', conclusion: 'success' }]
@@ -188,7 +198,7 @@ for (const status of [403, 404]) {
   fremdStatus = status
   fehlerLog.length = 0
   const haupt = await nach(() => starteFaelligeLaeufe(env('t'), MONTAG_VIER))
-  pruefe(gleich(haupt, ['refresh-hourly.yml', 'nacht-merger.yml', 'refresh-data.yml', 'claude-anime2you-extraktion.yml', 'tonspuren-monatlich.yml']), `Nativ-Start ${status}: die Hauptrepo-Läufe starten trotzdem`)
+  pruefe(gleich(haupt, ['refresh-hourly.yml', 'nacht-merger.yml', 'refresh-data.yml', 'tonspuren-monatlich.yml']), `Nativ-Start ${status}: die Hauptrepo-Läufe starten trotzdem`)
   pruefe(fehlerLog.some((z) => z.includes(`derNamenloseDaniel/anime-kalender-nativ/daten.yml: HTTP ${status}`)), `Nativ-Start ${status}: Log nennt Repo, Workflow und Status`)
 }
 fremdStatus = 204
@@ -206,9 +216,9 @@ async function cron(zeit: Date, token: string | undefined): Promise<string[]> {
     await Promise.allSettled(offen)
   })
 }
-pruefe(gleich(await cron(MONTAG_VIER, 'attrappe'), ['refresh-hourly.yml', 'nacht-merger.yml', 'refresh-data.yml', 'claude-anime2you-extraktion.yml', 'tonspuren-monatlich.yml']), 'Cron Montag 04:00 UTC bei Echtzeit Dienstag 10:30: stündlicher Lauf, Tageslauf, Monatslauf')
+pruefe(gleich(await cron(MONTAG_VIER, 'attrappe'), ['refresh-hourly.yml', 'nacht-merger.yml', 'refresh-data.yml', 'tonspuren-monatlich.yml']), 'Cron Montag 04:00 UTC bei Echtzeit Dienstag 10:30: stündlicher Lauf, Tageslauf, Monatslauf')
 pruefe(gleich(await cron(new Date('2026-10-19T05:00:00.000Z'), 'attrappe'), ['refresh-hourly.yml', 'nacht-merger.yml', 'refresh-weekly.yml', 'claude-anime2you-extraktion.yml']), 'Cron Montag 05:00 UTC: Wochenlauf')
-pruefe(gleich(await cron(new Date('2026-10-19T04:00:30.000Z'), 'attrappe'), ['refresh-hourly.yml', 'nacht-merger.yml', 'refresh-data.yml', 'claude-anime2you-extraktion.yml', 'tonspuren-monatlich.yml']), 'Cron 30 Sekunden nach der Stunde: dieselbe Stunde')
+pruefe(gleich(await cron(new Date('2026-10-19T04:00:30.000Z'), 'attrappe'), ['refresh-hourly.yml', 'nacht-merger.yml', 'refresh-data.yml', 'tonspuren-monatlich.yml']), 'Cron 30 Sekunden nach der Stunde: dieselbe Stunde')
 pruefe(gleich(await cron(new Date('2026-10-19T03:59:59.999Z'), 'attrappe'), ['refresh-hourly.yml', 'nacht-merger.yml', 'claude-anime2you-extraktion.yml', 'meldungskopie.yml']), 'Cron eine Millisekunde vor 04:00: Stunde 03')
 pruefe((await cron(MONTAG_VIER, undefined)).length === 0, 'Cron ohne Wecker-Token: nichts gestartet')
 
@@ -315,12 +325,12 @@ console.error = () => {}
 
 stumm('Sammelzug: Einsteigeschluss zu geraden UTC-Stunden, nur mit Fracht (01.12.2026):')
 bisherige = []
-const MIT_ZUG = ['refresh-hourly.yml', 'nacht-merger.yml', 'refresh-data.yml', 'claude-anime2you-extraktion.yml', 'tonspuren-monatlich.yml', 'zug-fahrt.yml']
+const MIT_ZUG = ['refresh-hourly.yml', 'nacht-merger.yml', 'refresh-data.yml', 'tonspuren-monatlich.yml', 'zug-fahrt.yml']
 vergleich = 3
 vergleichAbrufe = 0
 pruefe(gleich(await nach(() => starteFaelligeLaeufe(env('t'), MONTAG_VIER)), MIT_ZUG), '04:00 UTC, Zug 3 Commits vor main: Zug-Fahrt startet')
 pruefe(vergleichAbrufe === 1, `ein Vergleichsabruf je Takt (${vergleichAbrufe})`)
-pruefe(gleich(await nach(() => starteFaelligeLaeufe(env('t'), new Date('2026-10-19T22:00:00.000Z'))), ['refresh-hourly.yml', 'nacht-merger.yml', 'claude-anime2you-extraktion.yml', 'zug-fahrt.yml']), '22:00 UTC (gerade Stunde): Zug-Fahrt startet')
+pruefe(gleich(await nach(() => starteFaelligeLaeufe(env('t'), new Date('2026-10-19T22:00:00.000Z'))), ['refresh-hourly.yml', 'nacht-merger.yml', 'zug-fahrt.yml']), '22:00 UTC (gerade Stunde): Zug-Fahrt startet')
 vergleichAbrufe = 0
 pruefe(!(await nach(() => starteFaelligeLaeufe(env('t'), new Date('2026-10-19T05:00:00.000Z')))).includes('zug-fahrt.yml'), '05:00 UTC (ungerade Stunde): keine Zug-Fahrt')
 pruefe(vergleichAbrufe === 0, 'ungerade Stunde: kein Vergleichsabruf')

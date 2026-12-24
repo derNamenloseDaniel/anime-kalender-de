@@ -148,7 +148,8 @@ try {
     assert.equal(r.status, 1, `--pruefen ${fall}: rot (${r.stdout}${r.stderr})`)
     assert.match(r.stdout, muster, fall)
   }
-  git(haupt, 'checkout', '-q', '--', 'data/erneut-melden.yaml')
+  /* Nicht per Git: unter Windows kämen CRLF zurück. */
+  writeFileSync(yamlDatei, yamlVorher)
 
   /* 1c. Vollauf Rohdaten: ohne `--scharf` Trockenlauf (kein Arbeitsbaum, kein PR), mit `--scharf` ein PR mit Zahlen im Titel. */
   const trocken = lauf(['--vollauf'])

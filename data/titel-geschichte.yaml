@@ -490,13 +490,7 @@
       sources: ['https://www.anime2you.de/news/986346/prime-video-suicide-squad-isekai-und-mehr/']
       veroeffentlichtAm: '2026-03-02'
       zitat: 'Die zweite Staffel von »The Irregular at Magic High School« ist seit Kurzem wieder auf Deutsch und im Originalton mit Untertiteln auf Prime Video zu finden.'
-    - art: rueckkehr
-      am: '2026-12-10'
-      platform: primevideo
-      kanal: Aniverse
-      sources: ['https://www.anime2you.de/news/1083341/aniverse-irregular-magic-high-school-und-mehr/']
-      veroeffentlichtAm: '2026-12-10'
-      zitat: '»The Irregular at Magic High School« – Staffel 2 Episoden: 13 (komplett) Sprache: Deutsch, Japanisch (UT) Hinweis: Rückkehr ins Programm'
+    # Anime2You meldete am 10. und 21.12.2026 „zurück bei aniverse“: widerlegt. Die Prime-Seite (B0CN3Q9DH8) und JustWatch führten am 23.12.2026 keinen Aniverse-Kanal.
 - anilistId: 100182
   titel: 'Sword Art Online: Alicization'
   eintraege:

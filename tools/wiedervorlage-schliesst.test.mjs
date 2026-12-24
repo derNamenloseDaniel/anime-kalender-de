@@ -162,6 +162,8 @@ const dramatical = (nach) => {
 }
 pruefe('(g) vor der Nachmessung steht der Titel auf der Liste', dramatical('')?.wiedervorlage === 'JustWatch nennt Deutsch', dramatical(''))
 pruefe('(g) die Nachmessung schließt die erbetene Wiedervorlage und den JustWatch-Widerspruch', dramatical('2026-12-24') === undefined, dramatical('2026-12-24'))
+writeFileSync(datei('dub-confirmed.yaml'), kanalNein('2026-11-01').replace("checkedAt: '2026-12-23'", "checkedAt: '2026-12-24'"))
+pruefe('(g) eine ältere Nachmessung nimmt dem Beleg nichts weg', !verdachtsfaelle(kulisse, 'primevideo').has(20677))
 pruefe('(g) eine Nachmessung vor der Bitte schließt nicht', dramatical('2026-12-23')?.seit === '2026-12-24', dramatical('2026-12-23'))
 
 writeFileSync(datei('erneut-melden.yaml'), '[]\n')

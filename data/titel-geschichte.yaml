@@ -19,6 +19,12 @@
       am: '2023-05-19'
       ausgabe: Blu-ray
       sources: ['https://www.anisearch.de/article/138041,dramatical-murder-gesamtausgabe-premium-collection-blu-ray']
+    - art: lief
+      am: '2025-08-25'
+      platform: primevideo
+      sources: ['https://www.anime2you.de/news/930001/prime-video-otaku-neet-kunoichi-und-mehr/']
+      veroeffentlichtAm: '2025-08-25'
+      zitat: 'Alle Episoden von »DRAMAtical Murder« sind ab sofort mit deutscher Vertonung sowie im Originalton mit Untertiteln im Katalog von Prime Video zu finden.'
     - art: abgang
       am: '2026-03-03'
       etwa: true
@@ -42,3 +48,589 @@
       sources: ['https://www.amazon.de/gp/video/detail/0UB4SA78D8SYA59JN6RTWUCQ40']
       gemessenAm: '2026-12-23'
       zitat: 'Tonspuren: 日本語'
+- anilistId: 18893
+  titel: 'Arpeggio of Blue Steel: Ars Nova'
+  eintraege:
+    - art: lief
+      am: '2023-03-26'
+      platform: primevideo
+      sources: ['https://www.anime2you.de/news/663796/zwei-prime-video-katalog-neuzgaenge/']
+      veroeffentlichtAm: '2023-03-26'
+      zitat: 'Die zwölfteilige Serie Arpeggio of Blue Steel: Ars Nova steht ab sofort mit deutscher Sprachfassung bei Amazon Prime Video zur Verfügung.'
+    - art: rueckkehr
+      am: '2025-09-10'
+      platform: primevideo
+      sources: ['https://www.anime2you.de/news/934160/prime-video-bloom-into-you-und-mehr/']
+      veroeffentlichtAm: '2025-09-10'
+      zitat: '»Arpeggio of Blue Steel: Ars Nova« steht ab sofort wieder mit deutscher Sprachausgabe bei Prime Video zur Verfügung.'
+- anilistId: 20763
+  titel: 'Arpeggio of Blue Steel: Ars Nova - DC'
+  eintraege:
+    - art: abgang
+      am: '2023-09-29'
+      etwa: true
+      platform: primevideo
+      sources: ['https://www.anime2you.de/news/711722/prime-video-elf-anime-abgaenge/']
+      veroeffentlichtAm: '2023-08-30'
+      zitat: 'Bei den weiteren Prime-Abgängen handelt es sich unter anderem um den Action-Anime »A Chivalry of a Failed Knight« sowie die beiden Anime-Filme »Aura – Koga Maryuin’s Last War« und »Arpeggio of Blue Steel – Ars Nova – DC«. Diese sind nach aktuellem Stand nur noch innerhalb der nächsten 30 Tage ohne Mehrkosten für Prime-Mitglieder in der deutschen Sprachfassung auf Abruf verfügbar.'
+    - art: rueckkehr
+      am: '2023-11-21'
+      platform: primevideo
+      sources: ['https://www.anime2you.de/news/739195/prime-video-drei-anime-wieder-zurueck/']
+      veroeffentlichtAm: '2023-11-21'
+      zitat: 'Der rund 105-minütige Sci-Fi-Film »Arpeggio of Blue Steel: Ars Nova – DC« ist ab sofort wieder mit deutscher Sprachfassung bei Prime Video verfügbar.'
+    - art: rueckkehr
+      am: '2026-01-20'
+      platform: primevideo
+      sources: ['https://www.anime2you.de/news/973365/prime-video-arpeggio-of-blue-steel-und-mehr/']
+      veroeffentlichtAm: '2026-01-20'
+      zitat: 'Der Film »Arpeggio of Blue Steel: Ars Nova DC« ist ab sofort wieder mit deutscher Synchronisation im Programm von Prime Video vorhanden.'
+- anilistId: 101573
+  titel: 'Bloom into You'
+  eintraege:
+    - art: rueckkehr
+      am: '2025-09-10'
+      platform: primevideo
+      sources: ['https://www.anime2you.de/news/934160/prime-video-bloom-into-you-und-mehr/']
+      veroeffentlichtAm: '2025-09-10'
+      zitat: 'Die Romance-Serie »Bloom Into You« ist ab sofort wieder mit deutscher Synchronisation im Programm von Prime Video zu finden.'
+    - art: lief
+      am: '2026-10-01'
+      platform: primevideo
+      sources: ['https://www.anime2you.de/news/1056121/prime-video-demon-slayer-kimetsu-no-yaiba-und-mehr/']
+      veroeffentlichtAm: '2026-10-01'
+      zitat: 'Darüber hinaus sind seit heute die zwölfteilige Mystery-Serie »11eyes« im japanischen Originalton mit Untertiteln sowie der Romance-Anime »Bloom Into You« mit deutscher Sprachfassung auf Abruf verfügbar.'
+- anilistId: 239
+  titel: 'Der Graf von Monte Christo: Gankutsuou'
+  eintraege:
+    - art: lief
+      am: '2024-04-24'
+      platform: primevideo
+      sources: ['https://www.anime2you.de/news/786654/prime-video-zehn-anime-neuzugaenge/']
+      veroeffentlichtAm: '2024-04-24'
+      zitat: 'Alle 24 Episoden von »Der Graf von Monte Christo: Gankutsuou« wurden heute mit deutscher Synchronisation auf Prime Video veröffentlicht.'
+    - art: rueckkehr
+      am: '2025-09-10'
+      platform: primevideo
+      sources: ['https://www.anime2you.de/news/934160/prime-video-bloom-into-you-und-mehr/']
+      veroeffentlichtAm: '2025-09-10'
+      zitat: 'Der Anime-Klassiker »Der Graf von Monte Christo« kann ab sofort wieder mit deutscher Sprachausgabe bei Prime Video angesehen werden.'
+- anilistId: 14131
+  titel: 'Girls & Panzer'
+  eintraege:
+    - art: rueckkehr
+      am: '2025-09-10'
+      platform: primevideo
+      sources: ['https://www.anime2you.de/news/934160/prime-video-bloom-into-you-und-mehr/']
+      veroeffentlichtAm: '2025-09-10'
+      zitat: 'Alle zwölf Episoden von »Girls und Panzer« stehen ab sofort wieder mit deutscher Vertonung bei Prime Video zur Verfügung.'
+- anilistId: 14467
+  titel: 'K'
+  eintraege:
+    - art: rueckkehr
+      am: '2023-08-16'
+      platform: primevideo
+      sources: ['https://www.anime2you.de/news/707410/drei-neuzugaenge-prime-video/']
+      veroeffentlichtAm: '2023-08-16'
+      zitat: 'Darüber hinaus ist die Action-Serie »K-Project«, die vor einigen Monaten den Prime-Katalog verlassen hat, seit Kurzem wieder mit deutscher Vertonung im Prime-Abo enthalten.'
+    - art: rueckkehr
+      am: '2025-09-10'
+      platform: primevideo
+      sources: ['https://www.anime2you.de/news/934160/prime-video-bloom-into-you-und-mehr/']
+      veroeffentlichtAm: '2025-09-10'
+      zitat: 'Die erste Staffel von »K-Project« ist ab sofort erneut mit deutscher Sprachausgabe bei Prime Video verfügbar.'
+- anilistId: 1887
+  titel: 'Lucky Star'
+  eintraege:
+    - art: rueckkehr
+      am: '2025-09-10'
+      platform: primevideo
+      sources: ['https://www.anime2you.de/news/934160/prime-video-bloom-into-you-und-mehr/']
+      veroeffentlichtAm: '2025-09-10'
+      zitat: 'Alle 24 Episoden von »Lucky Star« können ab sofort wieder mit deutscher Synchronisation bei Prime Video gestreamt werden.'
+- anilistId: 3667
+  titel: 'Strike Witches'
+  eintraege:
+    - art: rueckkehr
+      am: '2025-09-10'
+      platform: primevideo
+      sources: ['https://www.anime2you.de/news/934160/prime-video-bloom-into-you-und-mehr/']
+      veroeffentlichtAm: '2025-09-10'
+      zitat: '»Strike Witches« ist vor Kurzem mit deutscher und japanischer Sprachfassung in das Programm von Prime Video zurückgekehrt.'
+- anilistId: 101337
+  titel: 'W’z'
+  eintraege:
+    - art: lief
+      am: '2021-10-01'
+      platform: primevideo
+      kanal: Aniverse
+      sources: ['https://www.anime2you.de/news/513211/aniverse-oktober-2021-neuzugaenge/']
+      veroeffentlichtAm: '2021-09-29'
+      zitat: 'Der zweite Neuzugang ist die Action-Serie »W’z«, die ab dem 1. Oktober 2021 bei aniverse auf Deutsch gestreamt werden kann. KSM Anime brachte diese auf DVD und Blu-ray in den Handel.'
+    - art: lief
+      am: '2022-11-02'
+      platform: primevideo
+      sources: ['https://www.anime2you.de/news/614184/prime-video-zwei-weitere-anime-katalogtitel/']
+      veroeffentlichtAm: '2022-11-02'
+      zitat: 'Die 13-teilige Musik-Serie »W’z« ist ab sofort mit deutscher und japanischer Vertonung ohne Mehrkosten auf Amazon Prime Video verfügbar.'
+    - art: rueckkehr
+      am: '2025-09-10'
+      platform: primevideo
+      sources: ['https://www.anime2you.de/news/934160/prime-video-bloom-into-you-und-mehr/']
+      veroeffentlichtAm: '2025-09-10'
+      zitat: 'Die 13-teilige Actionserie »W’z« befindet sich ab sofort erneut mit deutscher Vertonung im Katalog von Prime Video.'
+- anilistId: 13161
+  titel: 'Aesthetica of a Rogue Hero'
+  eintraege:
+    - art: rueckkehr
+      am: '2021-10-06'
+      platform: primevideo
+      sources: ['https://www.anime2you.de/news/515445/prime-video-holt-acht-anime-zurueck/']
+      veroeffentlichtAm: '2021-10-06'
+      zitat: 'Bei den Rückkehrern handelt es sich um die Serien »Aesthetica of a Rogue Hero«, »Danganronpa«, »Danganronpa 3 – Future & Despair«, »Motto To Love-Ru«, »Samurai Bride« und »Samurai Girls«, die jeweils mit deutscher Sprachausgabe gestreamt werden können.'
+    - art: abgang
+      am: '2023-09-29'
+      etwa: true
+      platform: primevideo
+      sources: ['https://www.anime2you.de/news/711722/prime-video-elf-anime-abgaenge/']
+      veroeffentlichtAm: '2023-08-30'
+      zitat: '»Aesthetica of a Rogue Hero« (Dub) Die Ecchi-Action-Serie »Aesthetica of a Rogue Hero« ist nur noch innerhalb der nächsten 30 Tage mit deutscher Synchronisation auf Prime Video verfügbar.'
+    - art: lief
+      am: '2024-06-06'
+      platform: adn
+      sources: ['https://www.anime2you.de/news/795610/adn-katalogtitel-juni-2024/']
+      veroeffentlichtAm: '2024-05-29'
+      zitat: 'Die zwölfteilige Fantasy-Serie »Aesthetica of a Rogue Hero« ist ab dem 6. Juni 2024 mit deutscher und japanischer Sprachfassung beim Streaming-Anbieter ADN auf Abruf verfügbar.'
+- anilistId: 16592
+  titel: 'Danganronpa'
+  eintraege:
+    - art: rueckkehr
+      am: '2021-10-06'
+      platform: primevideo
+      sources: ['https://www.anime2you.de/news/515445/prime-video-holt-acht-anime-zurueck/']
+      veroeffentlichtAm: '2021-10-06'
+      zitat: 'Bei den Rückkehrern handelt es sich um die Serien »Aesthetica of a Rogue Hero«, »Danganronpa«, »Danganronpa 3 – Future & Despair«, »Motto To Love-Ru«, »Samurai Bride« und »Samurai Girls«, die jeweils mit deutscher Sprachausgabe gestreamt werden können.'
+    - art: abgang
+      am: '2023-09-29'
+      etwa: true
+      platform: primevideo
+      sources: ['https://www.anime2you.de/news/711722/prime-video-elf-anime-abgaenge/']
+      veroeffentlichtAm: '2023-08-30'
+      zitat: '»Danganronpa« (Dub) Die Anime-Adaption von »Danganronpa« kann nur noch innerhalb der nächsten 30 Tage auf Prime Video gestreamt werden. FilmConfect Anime brachte diese auf DVD und Blu-ray in den Handel.'
+    - art: rueckkehr
+      am: '2023-11-21'
+      platform: primevideo
+      sources: ['https://www.anime2you.de/news/739195/prime-video-drei-anime-wieder-zurueck/']
+      veroeffentlichtAm: '2023-11-21'
+      zitat: 'Bei den heutigen Anime-Neuzugängen handelt es sich unter anderem um die Anime-Adaption von »Danganronpa« sowie deren Fortsetzung »Danganronpa 3 – Future & Despair«, die ab sofort mit deutscher Sprachfassung gestreamt werden können. Der Originalton steht nicht zur Auswahl.'
+    - art: abgang
+      am: '2025-05-04'
+      etwa: true
+      platform: primevideo
+      sources: ['https://www.anime2you.de/news/886654/prime-video-vier-anime-titel-bald-entfernt/']
+      veroeffentlichtAm: '2025-04-04'
+      zitat: 'Die Actionserie »Danganronpa« steht nur noch innerhalb der nächsten 30 Tage mit deutscher Sprachfassung bei Prime Video ohne Mehrkosten auf Abruf zur Verfügung.'
+- anilistId: 21509
+  titel: 'Danganronpa 3: Future Arc'
+  eintraege:
+    - art: rueckkehr
+      am: '2021-10-06'
+      platform: primevideo
+      sources: ['https://www.anime2you.de/news/515445/prime-video-holt-acht-anime-zurueck/']
+      veroeffentlichtAm: '2021-10-06'
+      zitat: 'Bei den Rückkehrern handelt es sich um die Serien »Aesthetica of a Rogue Hero«, »Danganronpa«, »Danganronpa 3 – Future & Despair«, »Motto To Love-Ru«, »Samurai Bride« und »Samurai Girls«, die jeweils mit deutscher Sprachausgabe gestreamt werden können.'
+    - art: abgang
+      am: '2023-09-29'
+      etwa: true
+      platform: primevideo
+      sources: ['https://www.anime2you.de/news/711722/prime-video-elf-anime-abgaenge/']
+      veroeffentlichtAm: '2023-08-30'
+      zitat: '»Danganronpa 3 – Future & Despair« steht ebenfalls nur noch innerhalb der nächsten 30 Tage mit deutscher Vertonung bei Prime Video auf Abruf zur Verfügung.'
+    - art: rueckkehr
+      am: '2023-11-21'
+      platform: primevideo
+      sources: ['https://www.anime2you.de/news/739195/prime-video-drei-anime-wieder-zurueck/']
+      veroeffentlichtAm: '2023-11-21'
+      zitat: 'Bei den heutigen Anime-Neuzugängen handelt es sich unter anderem um die Anime-Adaption von »Danganronpa« sowie deren Fortsetzung »Danganronpa 3 – Future & Despair«, die ab sofort mit deutscher Sprachfassung gestreamt werden können. Der Originalton steht nicht zur Auswahl.'
+- anilistId: 21825
+  titel: 'Danganronpa 3: Despair Arc'
+  eintraege:
+    - art: rueckkehr
+      am: '2021-10-06'
+      platform: primevideo
+      sources: ['https://www.anime2you.de/news/515445/prime-video-holt-acht-anime-zurueck/']
+      veroeffentlichtAm: '2021-10-06'
+      zitat: 'Bei den Rückkehrern handelt es sich um die Serien »Aesthetica of a Rogue Hero«, »Danganronpa«, »Danganronpa 3 – Future & Despair«, »Motto To Love-Ru«, »Samurai Bride« und »Samurai Girls«, die jeweils mit deutscher Sprachausgabe gestreamt werden können.'
+    - art: abgang
+      am: '2023-09-29'
+      etwa: true
+      platform: primevideo
+      sources: ['https://www.anime2you.de/news/711722/prime-video-elf-anime-abgaenge/']
+      veroeffentlichtAm: '2023-08-30'
+      zitat: '»Danganronpa 3 – Future & Despair« steht ebenfalls nur noch innerhalb der nächsten 30 Tage mit deutscher Vertonung bei Prime Video auf Abruf zur Verfügung.'
+    - art: rueckkehr
+      am: '2023-11-21'
+      platform: primevideo
+      sources: ['https://www.anime2you.de/news/739195/prime-video-drei-anime-wieder-zurueck/']
+      veroeffentlichtAm: '2023-11-21'
+      zitat: 'Bei den heutigen Anime-Neuzugängen handelt es sich unter anderem um die Anime-Adaption von »Danganronpa« sowie deren Fortsetzung »Danganronpa 3 – Future & Despair«, die ab sofort mit deutscher Sprachfassung gestreamt werden können. Der Originalton steht nicht zur Auswahl.'
+- anilistId: 9181
+  titel: 'Motto To Love-Ru: Trouble'
+  eintraege:
+    - art: rueckkehr
+      am: '2021-10-06'
+      platform: primevideo
+      sources: ['https://www.anime2you.de/news/515445/prime-video-holt-acht-anime-zurueck/']
+      veroeffentlichtAm: '2021-10-06'
+      zitat: 'Bei den Rückkehrern handelt es sich um die Serien »Aesthetica of a Rogue Hero«, »Danganronpa«, »Danganronpa 3 – Future & Despair«, »Motto To Love-Ru«, »Samurai Bride« und »Samurai Girls«, die jeweils mit deutscher Sprachausgabe gestreamt werden können.'
+    - art: lief
+      am: '2023-09-28'
+      platform: primevideo
+      kanal: Aniverse
+      sources: ['https://www.anime2you.de/news/709629/aniverse-september-2023-neuzugaenge/']
+      veroeffentlichtAm: '2023-08-30'
+      zitat: 'Abschließend nimmt aniverse am 28. September 2023 die zwölfteilige zweite Staffel der Ecchi-Serie »To Love-Ru« mit deutscher Sprachfassung in sein Programm auf.'
+    - art: lief
+      am: '2024-09-05'
+      platform: adn
+      sources: ['https://www.anime2you.de/news/823623/adn-katalogtitel-september-2024/']
+      veroeffentlichtAm: '2024-08-31'
+      zitat: 'Die ersten drei Staffeln der Ecchi-Serie »To Love-Ru« sind ab dem 5. September 2024 mit deutscher Sprachfassung sowie im Originalton mit deutschen Untertiteln bei ADN auf Abruf verfügbar.'
+    - art: rueckkehr
+      am: '2026-12-21'
+      platform: primevideo
+      kanal: Aniverse
+      sources: ['https://www.anime2you.de/news/1088372/aniverse-motto-to-love-ru-und-mehr/']
+      veroeffentlichtAm: '2026-12-21'
+      zitat: '»Motto To Love-Ru: Trouble« Episoden: 12 (komplett) Sprache: Deutsch, Japanisch (UT) Hinweis: Rückkehr ins Programm'
+- anilistId: 15377
+  titel: 'Samurai Girls 2: Samurai Bride'
+  eintraege:
+    - art: rueckkehr
+      am: '2021-10-06'
+      platform: primevideo
+      sources: ['https://www.anime2you.de/news/515445/prime-video-holt-acht-anime-zurueck/']
+      veroeffentlichtAm: '2021-10-06'
+      zitat: 'Bei den Rückkehrern handelt es sich um die Serien »Aesthetica of a Rogue Hero«, »Danganronpa«, »Danganronpa 3 – Future & Despair«, »Motto To Love-Ru«, »Samurai Bride« und »Samurai Girls«, die jeweils mit deutscher Sprachausgabe gestreamt werden können.'
+    - art: abgang
+      am: '2023-09-29'
+      etwa: true
+      platform: primevideo
+      sources: ['https://www.anime2you.de/news/711722/prime-video-elf-anime-abgaenge/']
+      veroeffentlichtAm: '2023-08-30'
+      zitat: '»Samurai Bride« (Dub) Der Ecchi-Anime »Samurai Bride« kann nur noch innerhalb der nächsten 30 Tage mit deutscher Sprachausgabe auf Prime Video angesehen werden. Ein Disc-Release erfolgte durch FilmConfect.'
+- anilistId: 8277
+  titel: 'Samurai Girls'
+  eintraege:
+    - art: rueckkehr
+      am: '2021-10-06'
+      platform: primevideo
+      sources: ['https://www.anime2you.de/news/515445/prime-video-holt-acht-anime-zurueck/']
+      veroeffentlichtAm: '2021-10-06'
+      zitat: 'Bei den Rückkehrern handelt es sich um die Serien »Aesthetica of a Rogue Hero«, »Danganronpa«, »Danganronpa 3 – Future & Despair«, »Motto To Love-Ru«, »Samurai Bride« und »Samurai Girls«, die jeweils mit deutscher Sprachausgabe gestreamt werden können.'
+    - art: abgang
+      am: '2023-09-29'
+      etwa: true
+      platform: primevideo
+      sources: ['https://www.anime2you.de/news/711722/prime-video-elf-anime-abgaenge/']
+      veroeffentlichtAm: '2023-08-30'
+      zitat: '»Samurai Girls« (Dub) »Samurai Girls« ist nur noch innerhalb der nächsten 30 Tage auf Prime Video verfügbar. Der Publisher FilmConfect Anime brachte die Serie auf DVD und Blu-ray in den Handel.'
+- anilistId: 958
+  titel: 'Heat Guy J'
+  eintraege:
+    - art: rueckkehr
+      am: '2021-10-06'
+      platform: primevideo
+      sources: ['https://www.anime2you.de/news/515445/prime-video-holt-acht-anime-zurueck/']
+      veroeffentlichtAm: '2021-10-06'
+      zitat: 'Die 25-teilige Anime-Adaption von »Heat Guy J« steht ab sofort im japanischen Originalton mit deutschen Untertiteln sowie mit deutscher Vertonung auf Prime Video zur Verfügung.'
+- anilistId: 21078
+  titel: 'Aoharu × Machinegun'
+  eintraege:
+    - art: rueckkehr
+      am: '2024-08-26'
+      platform: primevideo
+      sources: ['https://www.anime2you.de/news/822381/prime-video-zwei-serien-zurueck-und-film/']
+      veroeffentlichtAm: '2024-08-26'
+      zitat: 'Alle 13 Episoden von »Aoharu x Machinegun« können ab sofort wieder mit deutscher Sprachfassung bei Prime Video gestreamt werden. Der Originalton wird dabei nicht angeboten.'
+    - art: lief
+      am: '2025-11-12'
+      platform: primevideo
+      sources: ['https://www.anime2you.de/news/952843/prime-video-gantz-und-mehr/']
+      veroeffentlichtAm: '2025-11-12'
+      zitat: 'Alle 13 Episoden von »Aoharu x Machinegun« stehen ab sofort mit deutscher Sprachausgabe bei Prime Video zur Verfügung.'
+- anilistId: 5114
+  titel: 'Fullmetal Alchemist: Brotherhood'
+  eintraege:
+    - art: rueckkehr
+      am: '2024-08-26'
+      platform: primevideo
+      sources: ['https://www.anime2you.de/news/822381/prime-video-zwei-serien-zurueck-und-film/']
+      veroeffentlichtAm: '2024-08-26'
+      zitat: 'Der 68-teilige Action-Anime »Fullmetal Alchemist: Brotherhood« ist vor Kurzem mit deutscher Synchronisation in den Katalog von Prime Video zurückgekehrt.'
+    - art: abgang
+      am: '2024-11-20'
+      etwa: true
+      platform: primevideo
+      sources: ['https://www.anime2you.de/news/839238/drei-anime-nicht-mehr-bei-prime-video/']
+      veroeffentlichtAm: '2024-10-21'
+      zitat: '»Fullmetal Alchemist: Brotherhood« kann nur noch innerhalb der nächsten 30 Tage ohne Mehrkosten mit deutscher Sprachfassung bei Prime Video gestreamt werden.'
+- anilistId: 121
+  titel: 'Fullmetal Alchemist'
+  eintraege:
+    - art: rueckkehr
+      am: '2024-12-03'
+      platform: primevideo
+      sources: ['https://www.anime2you.de/news/853625/fullmetal-alchemist-wieder-auf-prime-video/']
+      veroeffentlichtAm: '2024-12-03'
+      zitat: 'Die 51-teilige Action-Serie »Fullmetal Alchemist« kann seit Kurzem wieder ohne Mehrkosten von Amazon-Prime-Mitgliedern mit deutscher Sprachfassung gestreamt werden. Der japanische Originalton wird zum aktuellen Zeitpunkt nicht angeboten.'
+    - art: rueckkehr
+      am: '2026-07-23'
+      platform: primevideo
+      sources: ['https://www.anime2you.de/news/1034255/prime-video-jujutsu-kaisen-staffel-3-und-mehr/']
+      veroeffentlichtAm: '2026-07-23'
+      zitat: '»Fullmetal Alchemist« Episoden: 51 (komplett) Sprache: Deutsch'
+- anilistId: 104562
+  titel: 'The Relative Worlds'
+  eintraege:
+    - art: lief
+      am: '2021-07-01'
+      platform: primevideo
+      kanal: Aniverse
+      sources: ['https://www.anime2you.de/news/489613/aniverse-juli-2021-neuzugaenge/']
+      veroeffentlichtAm: '2021-06-23'
+      zitat: 'Der zweite Neuzugang stammt aus dem Hause KSM Anime: Der Action-Drama-Film »The Relative Worlds« kann ebenfalls ab dem 1. Juli 2021 mit deutscher Sprachfassung bei aniverse angesehen werden. Erst Anfang des Jahres brachte der Publisher diesen auf DVD und Blu-ray in den Handel.'
+    - art: lief
+      am: '2022-10-19'
+      platform: primevideo
+      sources: ['https://www.anime2you.de/news/610789/prime-video-zwei-weitere-anime-filme/']
+      veroeffentlichtAm: '2022-10-19'
+      zitat: 'Der 95-minütige Sci-Fi-Drama-Film »The Relative Worlds« ist ab sofort mit deutscher Sprachfassung ohne Mehrkosten auf Amazon Prime Video verfügbar.'
+    - art: rueckkehr
+      am: '2024-07-26'
+      platform: primevideo
+      sources: ['https://www.anime2you.de/news/812450/zwei-filme-wieder-auf-prime-video/']
+      veroeffentlichtAm: '2024-07-26'
+      zitat: 'Der 95-minütige Sci-Fi-Drama-Film »The Relative Worlds« ist ab sofort wieder mit deutscher Sprachfassung ohne Mehrkosten auf Amazon Prime Video verfügbar.'
+- anilistId: 20994
+  titel: 'Gate'
+  eintraege:
+    - art: rueckkehr
+      am: '2025-07-16'
+      platform: primevideo
+      sources: ['https://www.anime2you.de/news/918387/prime-video-gate-und-mehr/']
+      veroeffentlichtAm: '2025-07-16'
+      zitat: 'Beide Staffeln von »GATE« können seit wenigen Tagen wieder mit deutscher Sprachausgabe bei Prime Video angesehen werden.'
+    - art: rueckkehr
+      am: '2026-01-17'
+      platform: primevideo
+      sources: ['https://www.anime2you.de/news/972629/prime-video-azumanga-daioh-und-mehr/']
+      veroeffentlichtAm: '2026-01-17'
+      zitat: 'Beide Staffeln von »GATE« stehen ab sofort wieder mit deutscher Sprachoption bei Prime Video zur Verfügung.'
+- anilistId: 21364
+  titel: 'Gate – Teil 2'
+  eintraege:
+    - art: rueckkehr
+      am: '2025-07-16'
+      platform: primevideo
+      sources: ['https://www.anime2you.de/news/918387/prime-video-gate-und-mehr/']
+      veroeffentlichtAm: '2025-07-16'
+      zitat: 'Beide Staffeln von »GATE« können seit wenigen Tagen wieder mit deutscher Sprachausgabe bei Prime Video angesehen werden.'
+    - art: rueckkehr
+      am: '2026-01-17'
+      platform: primevideo
+      sources: ['https://www.anime2you.de/news/972629/prime-video-azumanga-daioh-und-mehr/']
+      veroeffentlichtAm: '2026-01-17'
+      zitat: 'Beide Staffeln von »GATE« stehen ab sofort wieder mit deutscher Sprachoption bei Prime Video zur Verfügung.'
+- anilistId: 20806
+  titel: 'Cross Ange: Rondo of Angel and Dragon'
+  eintraege:
+    - art: lief
+      am: '2023-09-14'
+      platform: primevideo
+      kanal: Aniverse
+      sources: ['https://www.anime2you.de/news/709629/aniverse-september-2023-neuzugaenge/']
+      veroeffentlichtAm: '2023-08-30'
+      zitat: 'Ab dem 14. September 2023 steht die Sci-Fi-Serie »Cross Ange: Rondo of Angel and Dragon« in der deutschen Vertonung bei aniverse zur Verfügung.'
+    - art: rueckkehr
+      am: '2025-07-16'
+      platform: primevideo
+      sources: ['https://www.anime2you.de/news/918387/prime-video-gate-und-mehr/']
+      veroeffentlichtAm: '2025-07-16'
+      zitat: 'Die 25-teilige Actionserie »Cross Ange« steht ab sofort wieder mit deutscher Sprachausgabe sowie im Originalton bei Prime Video zur Verfügung.'
+    - art: rueckkehr
+      am: '2026-12-10'
+      platform: primevideo
+      kanal: Aniverse
+      sources: ['https://www.anime2you.de/news/1083341/aniverse-irregular-magic-high-school-und-mehr/']
+      veroeffentlichtAm: '2026-12-10'
+      zitat: '»Cross Ange: Rondo of Angel and Dragon« Episoden: 25 (komplett) Sprache: Deutsch, Japanisch (UT) Hinweis: Rückkehr ins Programm'
+- anilistId: 20458
+  titel: 'The Irregular at Magic High School'
+  eintraege:
+    - art: abgang
+      am: '2026-02-22'
+      etwa: true
+      platform: primevideo
+      sources: ['https://www.anime2you.de/news/974313/prime-video-entfernt-mahouka-und-mehr/']
+      veroeffentlichtAm: '2026-01-23'
+      zitat: 'Die erste Staffel von »The Irregular at Magic High School« ist nur noch innerhalb der nächsten 30 Tage mit deutscher Sprachfassung bei Prime Video verfügbar.'
+    - art: rueckkehr
+      am: '2026-12-16'
+      platform: primevideo
+      sources: ['https://www.anime2you.de/news/1086302/prime-video-kaiju-no-8-und-mehr/']
+      veroeffentlichtAm: '2026-12-16'
+      zitat: 'Darüber hinaus ist die 26-teilige erste Staffel von »The Irregular at Magic High School«, die von April bis September 2014 im japanischen Fernsehen ausgestrahlt wurde, wieder mit deutscher Synchronisation im Prime-Abo verfügbar.'
+- anilistId: 112300
+  titel: 'The Irregular at Magic High School: Visitor Arc'
+  eintraege:
+    - art: rueckkehr
+      am: '2026-03-02'
+      platform: primevideo
+      sources: ['https://www.anime2you.de/news/986346/prime-video-suicide-squad-isekai-und-mehr/']
+      veroeffentlichtAm: '2026-03-02'
+      zitat: 'Die zweite Staffel von »The Irregular at Magic High School« ist seit Kurzem wieder auf Deutsch und im Originalton mit Untertiteln auf Prime Video zu finden.'
+    - art: rueckkehr
+      am: '2026-12-10'
+      platform: primevideo
+      kanal: Aniverse
+      sources: ['https://www.anime2you.de/news/1083341/aniverse-irregular-magic-high-school-und-mehr/']
+      veroeffentlichtAm: '2026-12-10'
+      zitat: '»The Irregular at Magic High School« – Staffel 2 Episoden: 13 (komplett) Sprache: Deutsch, Japanisch (UT) Hinweis: Rückkehr ins Programm'
+- anilistId: 100182
+  titel: 'Sword Art Online: Alicization'
+  eintraege:
+    - art: lief
+      am: '2021-07-01'
+      platform: netflix
+      sources: ['https://www.anime2you.de/news/484561/netflix-acht-anime-neuzugaenge/']
+      veroeffentlichtAm: '2021-06-03'
+      zitat: 'Am 1. Juli 2021 nimmt Netflix die Serien »PERSONA5: The Animation«, »Rascal Does Not Dream of Bunny Girl Senpai«, »Steins;Gate 0« sowie »Sword Art Online -Alicization-« von peppermint anime mit deutscher und japanischer Sprachausgabe in sein Programm auf.'
+    - art: abgang
+      am: '2025-12-31'
+      platform: netflix
+      sources: ['https://www.anime2you.de/news/959511/netflix-entfernt-sword-art-online-und-mehr/']
+      veroeffentlichtAm: '2025-12-02'
+      zitat: 'Alle Episoden von »Sword Art Online: Alicization« und der Fortsetzung »War of Underworld« stehen nur noch bis zum 31. Dezember 2025 mit deutscher und japanischer Vertonung auf Netflix zur Verfügung.'
+    - art: rueckkehr
+      am: '2026-12-18'
+      platform: netflix
+      sources: ['https://www.anime2you.de/news/1087056/netflix-sword-art-online-alicization-und-mehr/']
+      veroeffentlichtAm: '2026-12-18'
+      zitat: '»Sword Art Online: Alicization« Episoden: 24 (komplett) Sprache: Deutsch, Japanisch (UT) Hinweis: Die Staffel war in der Vergangenheit bereits verfügbar und ist nun in das Netflix-Programm zurückgekehrt.'
+- anilistId: 21127
+  titel: 'Steins;Gate 0'
+  eintraege:
+    - art: lief
+      am: '2021-07-01'
+      platform: netflix
+      sources: ['https://www.anime2you.de/news/484561/netflix-acht-anime-neuzugaenge/']
+      veroeffentlichtAm: '2021-06-03'
+      zitat: 'Am 1. Juli 2021 nimmt Netflix die Serien »PERSONA5: The Animation«, »Rascal Does Not Dream of Bunny Girl Senpai«, »Steins;Gate 0« sowie »Sword Art Online -Alicization-« von peppermint anime mit deutscher und japanischer Sprachausgabe in sein Programm auf.'
+    - art: lief
+      am: '2022-09-11'
+      platform: primevideo
+      sources: ['https://www.anime2you.de/news/597290/zwei-weitere-prime-video-neuzugaenge/']
+      veroeffentlichtAm: '2022-09-11'
+      zitat: 'Alle 24 Episoden der Sci-Fi-Serie »Steins;Gate 0« sind ab sofort mit deutscher Vertonung ohne Mehrkosten auf Amazon Prime Video verfügbar.'
+    - art: abgang
+      am: '2024-09-18'
+      etwa: true
+      platform: primevideo
+      sources: ['https://www.anime2you.de/news/820260/drei-serien-prime-video-entfernt/']
+      veroeffentlichtAm: '2024-08-19'
+      zitat: '»Steins;Gate 0« kann nur noch innerhalb der nächsten 30 Tage ohne Mehrkosten mit deutscher Sprachfassung bei Prime Video gestreamt werden.'
+- anilistId: 108759
+  titel: 'Sword Art Online: Alicization - War of Underworld'
+  eintraege:
+    - art: lief
+      am: '2024-01-01'
+      platform: netflix
+      sources: ['https://www.anime2you.de/news/752950/zwei-neue-anime-titel-netflix/']
+      veroeffentlichtAm: '2024-01-01'
+      zitat: '»Sword Art Online: Alicization – War of Underworld« ist ab sofort mit deutscher Vertonung sowie im japanischen Originalton mit deutschen Untertiteln bei Netflix verfügbar.'
+    - art: abgang
+      am: '2025-12-31'
+      platform: netflix
+      sources: ['https://www.anime2you.de/news/959511/netflix-entfernt-sword-art-online-und-mehr/']
+      veroeffentlichtAm: '2025-12-02'
+      zitat: 'Alle Episoden von »Sword Art Online: Alicization« und der Fortsetzung »War of Underworld« stehen nur noch bis zum 31. Dezember 2025 mit deutscher und japanischer Vertonung auf Netflix zur Verfügung.'
+    - art: rueckkehr
+      am: '2026-12-18'
+      platform: netflix
+      sources: ['https://www.anime2you.de/news/1087056/netflix-sword-art-online-alicization-und-mehr/']
+      veroeffentlichtAm: '2026-12-18'
+      zitat: '»Sword Art Online: Alicization – War of Underworld« Episoden: 23 (komplett) Sprache: Deutsch, Japanisch (UT) Hinweis: Die Staffel war in der Vergangenheit bereits verfügbar und ist nun in das Netflix-Programm zurückgekehrt.'
+- anilistId: 114308
+  titel: 'Sword Art Online: Alicization - War of Underworld – Teil 2'
+  eintraege:
+    - art: lief
+      am: '2024-01-01'
+      platform: netflix
+      sources: ['https://www.anime2you.de/news/752950/zwei-neue-anime-titel-netflix/']
+      veroeffentlichtAm: '2024-01-01'
+      zitat: '»Sword Art Online: Alicization – War of Underworld« ist ab sofort mit deutscher Vertonung sowie im japanischen Originalton mit deutschen Untertiteln bei Netflix verfügbar.'
+    - art: abgang
+      am: '2025-12-31'
+      platform: netflix
+      sources: ['https://www.anime2you.de/news/959511/netflix-entfernt-sword-art-online-und-mehr/']
+      veroeffentlichtAm: '2025-12-02'
+      zitat: 'Alle Episoden von »Sword Art Online: Alicization« und der Fortsetzung »War of Underworld« stehen nur noch bis zum 31. Dezember 2025 mit deutscher und japanischer Vertonung auf Netflix zur Verfügung.'
+    - art: rueckkehr
+      am: '2026-12-18'
+      platform: netflix
+      sources: ['https://www.anime2you.de/news/1087056/netflix-sword-art-online-alicization-und-mehr/']
+      veroeffentlichtAm: '2026-12-18'
+      zitat: '»Sword Art Online: Alicization – War of Underworld« Episoden: 23 (komplett) Sprache: Deutsch, Japanisch (UT) Hinweis: Die Staffel war in der Vergangenheit bereits verfügbar und ist nun in das Netflix-Programm zurückgekehrt.'
+- anilistId: 101922
+  titel: 'Demon Slayer: Kimetsu no Yaiba'
+  eintraege:
+    - art: rueckkehr
+      am: '2026-12-22'
+      platform: crunchyroll
+      sources: ['https://www.anime2you.de/news/1088662/crunchyroll-bringt-demon-slayer-synchro-zurueck/']
+      veroeffentlichtAm: '2026-12-22'
+      zitat: 'Bei der 26-teiligen ersten Staffel von »Demon Slayer« lässt sich ab sofort wieder die deutsche Tonspur auswählen. Somit stehen auf Crunchyroll sämtliche Staffeln sowie der erste »Infinity Castle«-Film mit deutscher Vertonung zur Verfügung.'
+- anilistId: 142769
+  titel: 'Tunnel to Summer'
+  eintraege:
+    - art: lief
+      am: '2026-05-24'
+      platform: tv
+      kanal: ZDF
+      sources: ['https://www.anime2you.de/news/1013615/tunnel-to-summer-zdf-heute-tv-premiere/']
+      veroeffentlichtAm: '2026-05-23'
+      zitat: '»Tunnel to Summer« ist am 24. Mai 2026 um 03:05 Uhr mit deutscher Vertonung als deutsche TV-Premiere im ZDF zu sehen. Im Anschluss steht der Streifen für begrenzte Zeit kostenlos in der ZDF-Mediathek auf Abruf zur Verfügung.'
+    - art: rueckkehr
+      am: '2026-09-08'
+      platform: tv
+      kanal: ZDF-Mediathek
+      sources: ['https://www.anime2you.de/news/1047287/tunnel-to-summer-wieder-in-der-zdf-mediathek/']
+      veroeffentlichtAm: '2026-09-08'
+      zitat: 'Nach der Wiederholung des Films am 8. September 2026 um 04:55 Uhr auf ZDFneo ist dieser nun bis zum 10. Oktober 2026 mit deutscher Synchronisation sowie im Originalton mit Untertiteln kostenlos auf Abruf verfügbar.'
+    - art: abgang
+      am: '2026-10-10'
+      platform: tv
+      kanal: ZDF-Mediathek
+      sources: ['https://www.anime2you.de/news/1047287/tunnel-to-summer-wieder-in-der-zdf-mediathek/']
+      veroeffentlichtAm: '2026-09-08'
+      zitat: 'Nach der Wiederholung des Films am 8. September 2026 um 04:55 Uhr auf ZDFneo ist dieser nun bis zum 10. Oktober 2026 mit deutscher Synchronisation sowie im Originalton mit Untertiteln kostenlos auf Abruf verfügbar.'
+- anilistId: 165159
+  titel: 'Beyblade X'
+  eintraege:
+    - art: rueckkehr
+      am: '2024-12-06'
+      platform: tv
+      kanal: TOGGO
+      sources: ['https://www.anime2you.de/news/854821/toggo-holt-beybalde-x-zurueck/']
+      veroeffentlichtAm: '2024-12-08'
+      zitat: 'Bei der Wiederholung, die am 6. Dezember 2024 mit der ersten Episode gestartet ist, kommt erstmals eine neue deutsche Synchronfassung zum Einsatz, in welcher unter anderem Tom Ferenc, Tom Sielemann, Christoph Drobig, Mirko Böttcher, Jessica Rust, Lucas Werner, Julie Bonas, Alex Friedland und Milena Luisa Rybiczka zu hören sind.'
+- anilistId: 5962
+  titel: 'Beyblade: Metal Fusion'
+  eintraege:
+    - art: rueckkehr
+      am: '2026-07-23'
+      platform: primevideo
+      sources: ['https://www.anime2you.de/news/1034255/prime-video-jujutsu-kaisen-staffel-3-und-mehr/']
+      veroeffentlichtAm: '2026-07-23'
+      zitat: '»Beyblade: Metal Fusion« Episoden: 39 (komplett) Sprache: Deutsch'

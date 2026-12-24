@@ -8,7 +8,7 @@ import { readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import vm from 'node:vm'
-import { baueNachUrl } from '../pipeline/lib/nach-url.ts'
+import { baueNachUrl, summePasstNicht } from '../pipeline/lib/nach-url.ts'
 import { schluesselAdresse } from '../pipeline/lib/zuordnung.ts'
 
 const ext = join(dirname(fileURLToPath(import.meta.url)), '..', 'extension')
@@ -52,10 +52,23 @@ const titel = [
   { id: 999, streams: [{ url: 'https://www.disneyplus.com/de-de/series/anderes/zzz' }] },
   { id: 998 },
 ]
-const nachUrl = baueNachUrl(titel)
+const weitere = new Map()
+const nachUrl = baueNachUrl(titel, weitere)
 const ids = nachUrl.get(schluesselAdresse(URL)) ?? []
-assert.deepEqual([...new Set(ids)].sort(), [101, 102, 103], 'alle Titel der Adresse')
+assert.deepEqual(ids, [101, 102, 103], 'alle Titel der Adresse, jeder einmal (102 trägt zwei Staffel-Verweise)')
 assert.ok(ids.length > 0, 'ids.length > 0: keine Meldung ohne Zuordnung')
 assert.deepEqual(nachUrl.get(schluesselAdresse('https://www.disneyplus.com/de-de/series/anderes/zzz')), [999], 'fremde Adresse bleibt getrennt')
 assert.equal(nachUrl.get(schluesselAdresse('https://www.disneyplus.com/de-de/series/unbekannt/qqq')), undefined, 'unbekannte Adresse: keine Zuordnung (bleibt in ohneZuordnung)')
-console.log('weg-zuordnung: 8 Prüfungen bestanden')
+assert.deepEqual([...weitere], [[schluesselAdresse(URL), 1]], 'der zweite Staffel-Verweis wird gezählt, sonst nichts')
+
+/* Summe des Anbieters gegen unsere Folgenzahl, nur bei mehreren Staffel-Verweisen. */
+const anbieter = (...folgen) => folgen.map((n, i) => ({ seq: i + 1, name: '', folgen: n, erste: 1 }))
+assert.equal(summePasstNicht(20, anbieter(10, 10), 1), null, 'Hit-Monkey: 10 + 10 = 20')
+assert.equal(summePasstNicht(20, anbieter(10, 13), 1), null, 'drei Folgen mehr: noch in der Toleranz')
+assert.equal(summePasstNicht(20, anbieter(10, 7), 1), null, 'drei Folgen weniger: noch in der Toleranz')
+assert.match(summePasstNicht(20, anbieter(10, 14), 1) ?? '', /zusammen 24 Folgen, wir 20/, 'vier Folgen mehr: Grund')
+assert.match(summePasstNicht(156, anbieter(26, 26, 26), 2) ?? '', /zusammen 78 Folgen, wir 156/, 'Gigantosaurus: Grund')
+assert.equal(summePasstNicht(156, anbieter(26, 26, 26), 0), null, 'nur ein Verweis: bisheriger Weg')
+assert.equal(summePasstNicht(156, undefined, 2), null, 'ohne Staffelliste des Anbieters: bisheriger Weg')
+assert.equal(summePasstNicht(undefined, anbieter(26, 26), 1), null, 'ohne Folgenzahl: bisheriger Weg')
+console.log('weg-zuordnung: 17 Prüfungen bestanden')

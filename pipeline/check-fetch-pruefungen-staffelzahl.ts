@@ -76,6 +76,11 @@ if (gemischt.ausgabe.includes(GRUND)) fehler.push('Zehn Folgenzeilen: als „1 F
 if (!gemischt.belege.includes('900303')) fehler.push(`Zehn Folgenzeilen: kein Beleg geschrieben: ${gemischt.ausgabe.slice(-600)}`)
 if (!/from: 1\s+to: 7\s+dub: true/.test(gemischt.belege) || !/from: 8\s+to: 10\s+dub: false/.test(gemischt.belege)) fehler.push(`Zehn Folgenzeilen: Bereiche 1–7 deutsch und 8–10 nicht deutsch fehlen:\n${gemischt.belege}`)
 
+/* Die rothaarige Schneeprinzessin 2 (24.12.2026): zwölf deutsche Folgen, dahinter „OVA (OmU)“ als Folge 13. */
+const mitOva = lauf(Array.from({ length: 13 }, (_, i) => ({ ...zeile(i + 1), sprachen: i < 12 ? '["Deutsch"]' : '["日本語"]', befund: i < 12 ? 'dub' : 'kein_dub' })))
+if (!mitOva.belege.includes('900303')) fehler.push(`Staffel mit OVA: kein Beleg geschrieben: ${mitOva.ausgabe.slice(-600)}`)
+if (/(from|to): 13\b/.test(mitOva.belege)) fehler.push(`Staffel mit OVA: Folge 13 steht im Beleg eines Titels mit zwölf Folgen:\n${mitOva.belege}`)
+
 const eine = lauf([zeile(1)])
 if (!eine.ausgabe.includes('1 Folgen gemeldet') || eine.belege.includes('900303')) fehler.push(`Eine Zeile: nicht liegen geblieben: ${eine.ausgabe.slice(-400)}`)
 
@@ -86,4 +91,4 @@ if (fehler.length) {
   console.error(`check-fetch-pruefungen-staffelzahl: ${fehler.join('; ')}`)
   process.exit(1)
 }
-console.log('check-fetch-pruefungen-staffelzahl: Folgenzeilen mit `folgen: 1` zählen als Staffel, einzelne und zu viele bleiben liegen.')
+console.log('check-fetch-pruefungen-staffelzahl: Folgenzeilen mit `folgen: 1` zählen als Staffel, einzelne und zu viele bleiben liegen, eine OVA ohne Deutsch hinter der Staffel fällt weg.')

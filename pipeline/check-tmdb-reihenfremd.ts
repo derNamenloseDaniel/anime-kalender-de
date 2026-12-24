@@ -97,7 +97,7 @@ function lauf(dateien: Record<string, unknown>) {
   return { n, zeilen, rot }
 }
 const titel = [{ id: 1, franchiseId: 1 }, { id: 2, franchiseId: 1 }, { id: 3, franchiseId: 3 }]
-const basis = { 'tmdb-von-hand.yaml': [], 'titles.json': titel, 'ohne-synchro.json': [], 'tmdb-poster.json': {} }
+const basis = { 'tmdb-von-hand.yaml': [], 'titles.json': titel, 'ohne-synchro.json': [], 'tmdb-poster.json': {}, 'meta.json': {} }
 const neuerFilm = lauf({ ...basis, 'tmdb-titles.json': { '1': { tmdbId: 777, kind: 'movie' }, '2': { tmdbId: 777, kind: 'movie' } } })
 pruefe('Lauf: neuer geteilter Film in einer Reihe: genau eine Warnzeile, keine rote Zusicherung', neuerFilm.zeilen.length === 1 && neuerFilm.zeilen[0]!.includes('movie/777') && neuerFilm.zeilen[0]!.includes('[vorher rot]') && neuerFilm.rot.length === 0, neuerFilm)
 pruefe('Lauf: vier Zusicherungen gefahren', neuerFilm.n === 4, neuerFilm.n)
@@ -114,6 +114,12 @@ const fremderFilm = lauf({ ...basis, 'tmdb-titles.json': { '1': { tmdbId: 778, k
 pruefe('Lauf: Film an zwei Reihen bleibt hart rot (Reihenregel), nicht nur Warnung', fremderFilm.rot.join() === 'keine TMDB-Kennung hängt an Titeln verschiedener Reihen', fremderFilm)
 const ausserhalb = lauf({ ...basis, 'tmdb-titles.json': { '1': { tmdbId: 779, kind: 'movie' }, '9': { tmdbId: 779, kind: 'movie' } } })
 pruefe('Lauf: zweiter Titel außerhalb des Bestands bildet keine Gruppe', ausserhalb.zeilen.length === 0, ausserhalb)
+// Bau vom 24.12.2026: 21258 zurückgestellt, die Handzeile blieb, der ganze Bau war rot.
+const handFremd = { ...basis, 'tmdb-titles.json': {}, 'tmdb-von-hand.yaml': [{ anilistId: 1, tmdbId: 5 }, { anilistId: 21258, tmdbId: 63087 }] }
+const zurueck = lauf({ ...handFremd, 'meta.json': { quarantaene: [{ titleId: 21258, pruefung: 'bereich-ueber-folgenzahl', grund: 'x', releases: [] }] } })
+pruefe('Lauf: Handzeile eines zurückgestellten Titels bleibt grün', zurueck.rot.length === 0 && zurueck.n === 4, zurueck)
+const verloren = lauf(handFremd)
+pruefe('Lauf: Handzeile ohne Titel und ohne Quarantäne bleibt rot', verloren.rot.join() === 'jede AniList-Kennung steht im Bestand', verloren)
 
 console.log(`TMDB-Kennung je Reihe: ${verletzt === 0 ? `alle ${gesamt} Fälle grün` : `${verletzt} von ${gesamt} Fällen rot`}`)
 if (verletzt) process.exit(1)

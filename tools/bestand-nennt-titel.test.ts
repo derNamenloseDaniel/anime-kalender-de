@@ -82,6 +82,7 @@ const LOGIK: Fall = {
     'data/tmdb-von-hand.yaml': [],
     'data/tmdb-titles.json': {},
     'data/tmdb-poster.json': {},
+    [`${D}meta.json`]: {},
     'data/dub-confirmed.yaml': [],
     'data/anisearch-eintraege.json': { '900020': { mal: 77 }, '900021': { mal: 78 } },
     'data/kennungen.json': { titel: [] },

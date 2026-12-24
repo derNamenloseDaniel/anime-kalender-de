@@ -3392,6 +3392,18 @@ console.log('\nHandbelege: ein wörtlich vorhandener Beleg wird nicht erneut ang
   pruefe('Kappung: Überschreitung um 1 und um 2 bleibt unverändert', begrenzeAufFolgenzahl(umZwei, 12) === umZwei && begrenzeAufFolgenzahl([bereich(1, 13)], 12)[0]?.bis === 13)
   pruefe('Kappung: Überschreitung um genau 3 wird gekappt', begrenzeAufFolgenzahl([bereich(1, 15)], 12)[0]?.bis === 12)
   pruefe('Kappung: Bereich ab der Folge hinter der Zahl fällt weg, ab der letzten bleibt er', begrenzeAufFolgenzahl([bereich(1, 12), bereich(13, 25)], 12).length === 1 && begrenzeAufFolgenzahl([bereich(12, 25)], 12)[0]?.von === 12)
+  /* Schneeprinzessin 2, 24.12.2026: Prime führt „OVA (OmU)“ als Folge 13 von 12; der Bereich bis 13 stellte den Titel zurück. */
+  const nein = (von: number, bis: number) => ({ ...bereich(von, bis), dub: false })
+  const ova = begrenzeAufFolgenzahl([bereich(1, 12), nein(13, 13)], 12)
+  pruefe('Kappung: ein Nein hinter der Folgenzahl fällt schon ab der ersten Folge weg', ova.length === 1 && ova[0]!.bis === 12 && ova[0]!.dub, ova)
+  const ohneDeutsch = begrenzeAufFolgenzahl([nein(1, 13)], 12)
+  pruefe('Kappung: ein durchgehendes Nein endet bei der Folgenzahl', ohneDeutsch.length === 1 && ohneDeutsch[0]!.bis === 12 && ohneDeutsch[0]!.belegt.at(-1) === 12, ohneDeutsch)
+  const jaDahinter = begrenzeAufFolgenzahl([nein(1, 12), bereich(13, 13)], 12)
+  pruefe('Kappung: ein Ja kurz hinter der Folgenzahl bleibt', jaDahinter.length === 2 && jaDahinter[1]!.bis === 13, jaDahinter)
+  const gemischt = begrenzeAufFolgenzahl([bereich(1, 12), nein(13, 13), bereich(14, 14)], 12)
+  pruefe('Kappung: fällt das Nein dahinter weg, bleibt das Ja dahinter', gemischt.length === 2 && gemischt[1]!.dub && gemischt[1]!.von === 14, gemischt)
+  const neinGenau = [nein(1, 12)]
+  pruefe('Kappung: ein Nein bis genau zur Folgenzahl bleibt unverändert', begrenzeAufFolgenzahl(neinGenau, 12) === neinGenau)
   const genau = bereich(1, 12)
   const genauListe = [genau]
   pruefe('Kappung: bis genau gleich der Folgenzahl bleibt unverändert', begrenzeAufFolgenzahl(genauListe, 12) === genauListe)

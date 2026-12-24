@@ -40,7 +40,7 @@ export function frischAngekuendigt(t: Title, heuteIso: string): boolean {
  * aniSearchs Dub-Liste führt Deutsch als vertont (`d`) oder abgebrochen (`c`, Teilsynchro): Das ist ein Beleg, wie ihn `keineSynchroLautAnisearch` für das Gegenteil gelten lässt.
  * Geplant (`p`) ist eine Ankündigung, kein Beleg. Ohne diesen Beleg wanderte Scott Pilgrim hebt ab (170206) hinter den Toggle (Lauf 37832745133).
  */
-export function deutschLautAnisearch(t: Title): boolean {
+export function deutschLautAnisearch(t: Pick<Title, 'id'>): boolean {
   const k = deutschMarke(t.id)
   return k === 'd' || k === 'c'
 }

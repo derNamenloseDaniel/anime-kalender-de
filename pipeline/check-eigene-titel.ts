@@ -17,7 +17,7 @@ import type { AniListMedia } from './lib/anilist.ts'
 
 const bauOrdner = mkdtempSync(join(tmpdir(), 'eigene-titel-'))
 mkdirSync(join(bauOrdner, 'data', 'curated'), { recursive: true })
-for (const datei of ['ohne-synchro-von-hand.yaml', 'kino-ankuendigungen.yaml', 'fanservice-urteil.yaml']) copyFileSync(join(import.meta.dirname, '..', 'data', datei), join(bauOrdner, 'data', datei))
+for (const datei of ['ohne-synchro-von-hand.yaml', 'kino-ankuendigungen.yaml', 'fanservice-urteil.yaml', 'anisearch-ids-hand.yaml']) copyFileSync(join(import.meta.dirname, '..', 'data', datei), join(bauOrdner, 'data', datei))
 writeFileSync(join(bauOrdner, 'data', 'ankuendigungen.yaml'), 'eintraege: []\n')
 process.env.AK_ROOT = bauOrdner
 const { EIGENE_ID_BASIS, EIGENE_ID_ENDE, istEigenerTitel } = await import('../shared/eigene-titel.ts')

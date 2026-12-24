@@ -59,7 +59,7 @@ export function schreibeKernUndNews({ releases, events, titles, meta, bekannteSe
     `watchLinks` mit eigener Plattform und bleiben unberührt.
   */
   bruecheBeiWiderspruchAb(pruefeInvarianten(releases, events, titles))
-  const bestand = { titles, releases }
+  const bestand = { titles, releases, hinterToggle: () => readJson<Title[]>(`${OUT}/ohne-synchro.json`, []) }
   bruecheBeiWiderspruchAb({ fehler: [...auslieferungsInvarianten(releases), ...releasesAusNurOriginalton(releases, nurOriginaltonAdressen()), ...autoReleaseFehler(releases), ...autoTerminOhneAdresseFehler(releases, titles, ladeRtlKatalog())], warnungen: [] }, bestand)
   bruecheBeiWiderspruchAb({ fehler: deutschNurAusSpracheTermin(releases, titles, handJaSchluessel(ladeHandbelege())), warnungen: [] }, bestand)
   /* Nirgends eine Suchadresse (Daniel, 17.12.2026); jeder Termin ohne Titelseite steht namentlich im Bericht. */

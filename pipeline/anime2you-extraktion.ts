@@ -173,7 +173,7 @@ function uebernehmen(ordner: string): void {
   if (plan.kandidaten.length && ungelesen.length === plan.kandidaten.length) throw new Error('Claude hat keinen einzigen Artikel als gelesen gemeldet')
 }
 
-/** Jede Stunde, auch ohne neuen Artikel: Synchro-Aussagen der letzten Tage, deren Weg inzwischen im Katalog steht, werden Handbeleg (`lib/synchro-beleg-auswahl.ts`). */
+/** Bei jedem Lauf, auch ohne neuen Artikel: Synchro-Aussagen der letzten Tage, deren Weg inzwischen im Katalog steht, werden Handbeleg (`lib/synchro-beleg-auswahl.ts`). */
 function belegeAbgeben(ordner: string, heute: string): void {
   const bestand = readJson<Bestand>(DATEI, { gelesen: {}, vorschlaege: [] })
   const frisch = addDays(heute, -BELEG_FENSTER_TAGE)

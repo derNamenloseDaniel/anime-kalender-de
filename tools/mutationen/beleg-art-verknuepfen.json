@@ -6,7 +6,7 @@
         "datei": "pipeline/bau/beleg-art.ts",
         "suche": "(!c.zweiteQuelle || c.kanalMessung === 'nein')",
         "ersetze": "true",
-        "zeile": 78
+        "zeile": 82
       }
     ],
     "tests": [
@@ -20,7 +20,7 @@
         "datei": "pipeline/bau/beleg-art.ts",
         "suche": " || c.kanalMessung === 'nein')",
         "ersetze": ")",
-        "zeile": 78
+        "zeile": 82
       }
     ],
     "tests": [
@@ -34,7 +34,7 @@
         "datei": "pipeline/bau/beleg-art.ts",
         "suche": "neuester.deutschImAngebot === false ? rohDeutschAm",
         "ersetze": "neuester.deutschImAngebot !== true ? rohDeutschAm",
-        "zeile": 120
+        "zeile": 130
       }
     ],
     "tests": [
@@ -48,7 +48,7 @@
         "datei": "pipeline/bau/beleg-art.ts",
         "suche": " || s.audio_locales?.includes('de-DE')",
         "ersetze": "",
-        "zeile": 106
+        "zeile": 116
       }
     ],
     "tests": [
@@ -76,7 +76,7 @@
         "datei": "pipeline/bau/beleg-art.ts",
         "suche": "if (t.episodes !== 1) continue",
         "ersetze": "",
-        "zeile": 139
+        "zeile": 149
       }
     ],
     "tests": [
@@ -90,7 +90,7 @@
         "datei": "pipeline/bau/beleg-art.ts",
         "suche": "b?.herkunft !== 'video' || !b.dub",
         "ersetze": "!b?.dub",
-        "zeile": 142
+        "zeile": 152
       }
     ],
     "tests": [
@@ -104,7 +104,7 @@
         "datei": "pipeline/bau/beleg-art.ts",
         "suche": "if (seite && !istKanalSeite(m.titleId, seite))",
         "ersetze": "if (seite)",
-        "zeile": 164
+        "zeile": 174
       }
     ],
     "tests": [
@@ -118,7 +118,7 @@
         "datei": "pipeline/bau/beleg-art.ts",
         "suche": "s.platform === 'adn' && q.adn(s.url)",
         "ersetze": "q.adn(s.url)",
-        "zeile": 180
+        "zeile": 192
       }
     ],
     "tests": [
@@ -160,7 +160,7 @@
         "datei": "pipeline/bau/beleg-art-laden.ts",
         "suche": ", (titleId, kern) => kanal.has(`${titleId}|${kern}`)",
         "ersetze": "",
-        "zeile": 47
+        "zeile": 48
       }
     ],
     "tests": [
@@ -174,7 +174,7 @@
         "datei": "pipeline/bau/beleg-art-laden.ts",
         "suche": "?? [], rohSerieDeutschAm)",
         "ersetze": "?? [])",
-        "zeile": 44
+        "zeile": 45
       }
     ],
     "tests": [
@@ -276,6 +276,6 @@
       "npx tsx pipeline/check-beleg-abzeichen.ts"
     ]
   },
-  {"name":"videoQuelle: Video unter anderer Schreibweise wird nicht gefunden (alte Fehlerzeile)","aenderungen":[{"datei":"pipeline/bau/beleg-art.ts","zeile":141,"suche":"offene[s.url] ?? jeSeite.get(crunchyrollKern(s.url))","ersetze":"offene[s.url]"}],"tests":["npx tsx pipeline/check-beleg-art.ts"]},
-  {"name":"videoQuelle: andere Schreibweise geht vor dem genauen Befund","aenderungen":[{"datei":"pipeline/bau/beleg-art.ts","zeile":141,"suche":"offene[s.url] ?? jeSeite.get(crunchyrollKern(s.url))","ersetze":"jeSeite.get(crunchyrollKern(s.url)) ?? offene[s.url]"}],"tests":["npx tsx pipeline/check-beleg-art.ts"]}
+  {"name":"videoQuelle: Video unter anderer Schreibweise wird nicht gefunden (alte Fehlerzeile)","aenderungen":[{"datei":"pipeline/bau/beleg-art.ts","zeile":151,"suche":"offene[s.url] ?? jeSeite.get(crunchyrollKern(s.url))","ersetze":"offene[s.url]"}],"tests":["npx tsx pipeline/check-beleg-art.ts"]},
+  {"name":"videoQuelle: andere Schreibweise geht vor dem genauen Befund","aenderungen":[{"datei":"pipeline/bau/beleg-art.ts","zeile":151,"suche":"offene[s.url] ?? jeSeite.get(crunchyrollKern(s.url))","ersetze":"jeSeite.get(crunchyrollKern(s.url)) ?? offene[s.url]"}],"tests":["npx tsx pipeline/check-beleg-art.ts"]}
 ]

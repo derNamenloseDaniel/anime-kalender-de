@@ -38,6 +38,7 @@ assert.deepEqual(
   const mit = (h: object) => slugs([rel('a', '2026-12-10')], { handbelege: [{ anilistId: 1, platform: 'primevideo', ...h }] })
   assert.deepEqual(mit({ dub: true }), [])
   assert.deepEqual(mit({ kanalMessung: 'ja' }), [])
+  assert.deepEqual(mit({ dub: true, nurArtikel: true }), ['a'], 'ein zitierter Artikel ist keine Messung')
   assert.deepEqual(mit({ dub: false }), ['a'])
   assert.deepEqual(mit({ kanalMessung: 'nein' }), ['a'])
   assert.deepEqual(mit({ dub: true, platform: 'netflix' }), ['a'])
@@ -48,7 +49,7 @@ assert.deepEqual(
 {
   const mit = (dubBeleg?: string, platform = 'primevideo', id = 1) => slugs([rel('a', '2026-12-10')], { titles: [{ id, streams: [{ platform, dubBeleg }] }] })
   for (const ja of ['hand@2026-12-01', 'katalog@2026-12-01', 'adn', 'meldung', 'tonspur']) assert.deepEqual(mit(ja), [], ja)
-  for (const nein of ['anderswo', 'netflix-eigen', undefined]) assert.deepEqual(mit(nein), ['a'], String(nein))
+  for (const nein of ['artikel@2026-12-01', 'anderswo', 'netflix-eigen', undefined]) assert.deepEqual(mit(nein), ['a'], String(nein))
   assert.deepEqual(mit('adn', 'adn'), ['a'], 'Weg bei einem anderen Anbieter')
   assert.deepEqual(mit('adn', 'primevideo', 2), ['a'], 'Weg eines anderen Titels')
   assert.deepEqual(slugs([rel('a', '2026-12-10')], { titles: [{ id: 1 }] }), ['a'], 'Titel ohne Wege')

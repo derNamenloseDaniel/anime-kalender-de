@@ -564,15 +564,15 @@
     ]
   },
   {
-    "name": "shared/anbieter-stand.ts: if (b.dub === false) return false → if (b.dub === false) return tr (n1)",
+    "name": "shared/anbieter-stand.ts: if (b.dub === false || b.nurArtikel) return false → return true (n1)",
     "tests": [
       "npx tsx pipeline/check-anbieter-stand.ts"
     ],
     "aenderungen": [
       {
         "datei": "shared/anbieter-stand.ts",
-        "suche": "if (b.dub === false) return false",
-        "ersetze": "if (b.dub === false) return true"
+        "suche": "if (b.dub === false || b.nurArtikel) return false",
+        "ersetze": "if (b.dub === false || b.nurArtikel) return true"
       }
     ]
   },

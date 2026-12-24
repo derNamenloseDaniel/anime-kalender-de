@@ -4,6 +4,7 @@
  * Fall 1: die jüngste Zeile (`available: true` ohne Adresse) trägt für `loadDubChecks()` keine Aussage und fällt weg: ein verschluckter Beleg, Exit 1.
  * Fall 2: die jüngste Zeile ist ein Ladefehler-Nein (Chaika, 28.09.): kein Fund, Exit 0.
  * Fall 3: dieselbe Zeile, aber ein echtes Nein liegt dazwischen und ist jünger als das Ja: gewählt wird das Nein, Exit 0.
+ * Dazu: ein zitierter Artikel ohne `nurArtikel` gibt eine Warnung und bricht nicht ab (`artikelMarkeFehler`).
  * Geprüft wird auch der Text, damit ein Absturz nicht als Rot zählt.
  */
 import { execFileSync } from 'node:child_process'
@@ -75,6 +76,12 @@ const NETFLIX = (datum: string, note: string): string => `- anilistId: 900201
 `
 const durchgang = lauf(NETFLIX('2026-10-21', 'Aus der Übersicht als toter Verweis gemeldet') + NETFLIX('2026-11-18', 'Vom Durchgang als nicht bei Netflix gemeldet'), false)
 pruefe('jüngere Einzelmeldung des Netflix-Durchgangs: kein „veralteter Beleg“', !durchgang.text.includes('veralteten Beleg'), durchgang)
+
+const ARTIKEL = JA(true).replace(/note: .*/, 'note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1/x/"')
+const ohneMarke = lauf(ARTIKEL)
+pruefe('Artikel ohne nurArtikel: Warnung mit Titel und Anbieter, Exit 0', ohneMarke.status === 0 && /⚠ WARNUNG Handbelege: 1 Zeile\(n\).*900201 primevideo/.test(ohneMarke.text), ohneMarke)
+const mitMarke = lauf(`${ARTIKEL}  nurArtikel: true\n`)
+pruefe('Artikel mit nurArtikel: keine Warnung', mitMarke.status === 0 && !mitMarke.text.includes('⚠ WARNUNG Handbelege') && mitMarke.text.includes('trägt nurArtikel'), mitMarke)
 
 if (fehler) {
   console.error(`FEHL check-handbelege-veraltet-lauf: ${fehler}`)

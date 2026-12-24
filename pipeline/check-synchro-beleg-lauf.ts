@@ -83,7 +83,7 @@ function lauf(vorschlaege: object[] | null, heute = '2999-12-30', katalogDatei =
 
 const treffer = lauf([vorschlag('2999-12-29')])
 pruefe('Treffer: Exit 0, anzahl=1, Kommentardatei da', treffer.status === 0 && treffer.anzahl === 'anzahl=1' && treffer.kommentar, treffer)
-pruefe('Treffer: Beleg 203275 primevideo dub true steht in der Datei, der Handblock davor unverändert', treffer.yaml.startsWith(HAND) && /anilistId: 203275\n {2}title: "Devils’ Crest"\n {2}platform: primevideo\n {2}dub: true\n {2}checkedAt: '2999-12-30'/.test(treffer.yaml), treffer.yaml)
+pruefe('Treffer: Beleg 203275 primevideo dub true steht in der Datei, der Handblock davor unverändert', treffer.yaml.startsWith(HAND) && /anilistId: 203275\n {2}title: "Devils’ Crest"\n {2}platform: primevideo\n {2}dub: true\n {2}nurArtikel: true\n {2}checkedAt: '2999-12-30'/.test(treffer.yaml), treffer.yaml)
 pruefe('Treffer: Log nennt den Auto-Beleg', treffer.aus.includes('Auto-Beleg: Devils’ Crest (203275) bei primevideo, Artikel 1068059'), treffer.aus)
 
 const grenze = lauf([vorschlag('2999-12-23')])

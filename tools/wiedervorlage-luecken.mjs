@@ -53,11 +53,15 @@ export function wiedervorlagePruefung(wurzel, titel) {
   const terminSeiten = (id, plattform) =>
     (existsSync(terminDatei) ? JSON.parse(readFileSync(terminDatei, 'utf8')) : []).filter((r) => r.titleId === id && r.platform === plattform && r.platformUrl).map((r) => r.platformUrl)
 
+  /** Seiten, die der Eintrag selbst nennt (`url`). */
+  const erbeteneSeiten = (id, plattform) =>
+    (yaml.load(lies(YAML)) ?? []).filter((e) => e.anilistId === id && e.platform === plattform && e.url).map((e) => e.url)
+
   /** Steht der Titel in der Prüfliste und im Prüfstand seines Anbieters? Leer heißt: ja. */
   function luecken(id, plattform) {
     const fehlt = []
     const wege = (titel.get(id)?.streams ?? []).filter((s) => s.platform === plattform).flatMap((s) => [s.url, s.seite].filter(Boolean))
-    const urls = wege.length ? wege : terminSeiten(id, plattform)
+    const urls = wege.length ? wege : [...terminSeiten(id, plattform), ...erbeteneSeiten(id, plattform)]
     const liste = lies(ANBIETER[plattform].liste)
     /*
       **Auch unter der Kennung des Anbieters** (24.09.2026). Hat Netflix seine Staffeln einmal

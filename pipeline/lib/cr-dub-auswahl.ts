@@ -3,10 +3,12 @@
  * Aus `main()` des Laufs unverändert herausgelöst: Schalter kommen als Parameter, das Ergebnis als Rückgabe.
  */
 import { log, readJson } from './util.ts'
-import type { Title } from '../../shared/types.ts'
+import type { Release, Title } from '../../shared/types.ts'
 import { addDays, todayIso } from '../../shared/time.ts'
 import type { CrSerie } from './crunchyroll-dub.ts'
 import { crFrisch, neuFolgenJeSerie } from './cr-frisch.ts'
+import { rueckkehrSeitJeSerie } from './cr-rueckkehr.ts'
+import { ladeGeschichten } from './titel-geschichte.ts'
 import { crunchyrollAdressen, crunchyrollNeinAbrufLaden } from './crunchyroll-adressen.ts'
 
 /**
@@ -113,15 +115,15 @@ export interface Auswahl {
  * nichts davon wusste. `fetch-crunchyroll-neu.ts` sieht täglich nach, was
  * hinzugekommen ist; was dort steht, kommt hier sofort wieder dran.
  */
-function neuSeitJeSerie(neuFunde: { serieId?: string; gesehenAm?: string }[], kachelSeit: Map<string, string>): Map<string, string> {
+function neuSeitJeSerie(neuFunde: { serieId?: string; gesehenAm?: string }[], ...anlaesse: Map<string, string>[]): Map<string, string> {
   const neuSeit = new Map<string, string>()
   for (const f of neuFunde) {
     if (!f.serieId || !f.gesehenAm) continue
     const bisher = neuSeit.get(f.serieId)
     if (!bisher || f.gesehenAm > bisher) neuSeit.set(f.serieId, f.gesehenAm)
   }
-  /* Eine Kachel nach dem Messdatum eines Nein macht die Serie sofort fällig (`shared/nein-wiedervorlage.ts`). */
-  for (const [id, am] of kachelSeit) {
+  /* Eine Kachel nach dem Messdatum eines Nein (`shared/nein-wiedervorlage.ts`) oder eine Rückkehr (`cr-rueckkehr.ts`) macht sofort fällig. */
+  for (const [id, am] of anlaesse.flatMap((m) => [...m])) {
     if (am > (neuSeit.get(id) ?? '')) neuSeit.set(id, am)
   }
   return neuSeit
@@ -178,7 +180,9 @@ export function waehleAdressen(titles: Title[], katalogJetzt: string | undefined
   const grenzeFuer = (u: string) => addDays(todayIso(), -(fristen.get(u) ?? o.wiedervorlageTage))
   const neuFunde = readJson<{ folgen?: { serieId?: string; gesehenAm?: string; guid?: string }[] }>('data/crunchyroll-neu.json', {}).folgen ?? []
   const neuFolgen = neuFolgenJeSerie(neuFunde)
-  const neuSeit = neuSeitJeSerie(neuFunde, nein?.kachelSeit ?? new Map())
+  const releases = readJson<Release[]>('public/data/releases.json', [])
+  const zurueck = rueckkehrSeitJeSerie(titles, ladeGeschichten(), releases, bestand, todayIso())
+  const neuSeit = neuSeitJeSerie(neuFunde, nein?.kachelSeit ?? new Map(), zurueck)
   const fehlerGrenze = addDays(todayIso(), -o.fehlerTage)
   /**
    * Gezielt die Seiten erneut prüfen, bei denen der letzte Lauf nichts sagen

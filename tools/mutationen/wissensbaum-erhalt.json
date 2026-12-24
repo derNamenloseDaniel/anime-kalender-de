@@ -3136,5 +3136,145 @@
     "tests": [
       "node tools/wissensbaum-erhalt.test.mjs"
     ]
+  },
+  {
+    "name": "tools/wissensbaum-erhalt.test.mjs:202 satzMengen: Verlust bleibt ungenannt",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.test.mjs",
+        "suche": "[...fehlend].filter((s) => !erlaubt.has(s))",
+        "ersetze": "[]",
+        "zeile": 202
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/wissensbaum-erhalt.test.mjs:202 satzMengen: Ausnahme deckt keinen Satz",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.test.mjs",
+        "suche": "[...fehlend].filter((s) => !erlaubt.has(s))",
+        "ersetze": "[...fehlend]",
+        "zeile": 202
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/wissensbaum-erhalt.test.mjs:202 satzMengen: veraltete Ausnahme ungenannt",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.test.mjs",
+        "suche": "[...erlaubt].filter((s) => !fehlend.has(s))",
+        "ersetze": "[]",
+        "zeile": 202
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/wissensbaum-erhalt.test.mjs:200 satzMengen: Satz muss in jeder Datei stehen",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.test.mjs",
+        "suche": "!neu.some((n) => n.includes(s))",
+        "ersetze": "!neu.every((n) => n.includes(s))",
+        "zeile": 200
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/wissensbaum-erhalt.test.mjs:210 paarDateien: INDEX.md zählt als Blatt",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.test.mjs",
+        "suche": "basename(n) !== 'INDEX.md'",
+        "ersetze": "true",
+        "zeile": 210
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/wissensbaum-erhalt.test.mjs:209 paarDateien: Unterordner nicht gelesen",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.test.mjs",
+        "suche": "pfad('--baum'), { recursive: true }",
+        "ersetze": "pfad('--baum'), {}",
+        "zeile": 209
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/wissensbaum-erhalt.test.mjs:226 pruefePaar: Ausnahmen zählen als erhalten",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.test.mjs",
+        "suche": "liste.filter((s) => !erlaubt.has(s)).length",
+        "ersetze": "liste.length",
+        "zeile": 226
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/wissensbaum-erhalt.test.mjs:362 baueWurzel: alte feste Ordnerliste",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.test.mjs",
+        "suche": "cpSync(join(quelle, '.claude/baum'), join(w, '.claude/baum'), { recursive: true })",
+        "ersetze": "for (const d of WURZEL_ORDNER) cpSync(join(quelle, '.claude/baum', d), join(w, '.claude/baum', d), { recursive: true })",
+        "zeile": 362
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/wissensbaum-erhalt.test.mjs:363 baueWurzel: bauen/regeln entfernt, Bauer-Blätter bleiben",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.test.mjs",
+        "suche": "filter((n) => n !== 'regeln')",
+        "ersetze": "filter((n) => n === 'regeln')",
+        "zeile": 363
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/wissensbaum-erhalt.test.mjs:364 baueWurzel: analyst-Blätter bleiben",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.test.mjs",
+        "suche": "['pruefen', 'analyst', ",
+        "ersetze": "['pruefen', ",
+        "zeile": 364
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs"
+    ]
   }
 ]

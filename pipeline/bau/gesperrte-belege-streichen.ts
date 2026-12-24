@@ -2,7 +2,7 @@ import { resolve } from 'node:path'
 import { ROOT, log } from '../lib/util.ts'
 import { ladeBelegeEntfernt, wegIstGesperrt } from '../lib/belege-entfernt.ts'
 import type { BelegEntfernt } from '../lib/sperr-kern.ts'
-import type { Title } from '../../shared/types.ts'
+import type { Release, ReleaseEvent, Title } from '../../shared/types.ts'
 
 /**
  * **Ein Eintrag in `data/belege-entfernt.yaml` sperrt das Paar (Titel, Seite) für jede Quelle** (18.12.2026).
@@ -35,4 +35,30 @@ export function streicheGesperrteBelegeImBau(titles: Iterable<Title>): number {
   const gestrichen = streicheGesperrteBelege(titles, ladeBelegeEntfernt(resolve(ROOT, 'data/belege-entfernt.yaml')))
   if (gestrichen.length) log(`${gestrichen.length} Sprachangabe(n) an gesperrten Paaren (belege-entfernt.yaml) gestrichen: ${gestrichen.join('; ')}`)
   return gestrichen.length
+}
+
+/**
+ * Einträge mit `wegEntfaellt` (Issue 8049 G, Heidi an einer Filmseite): Der Weg fällt am Titel weg, und Termine desselben Titels
+ * verlieren die Adresse. Der Termin selbst bleibt, er ist eigens belegt.
+ */
+export function entferneGesperrteWege(titles: Iterable<Title>, termine: readonly (Release | ReleaseEvent)[], entfernt: readonly BelegEntfernt[]): string[] {
+  const sperren = entfernt.filter((x) => x.wegEntfaellt)
+  const weg: string[] = []
+  if (!sperren.length) return weg
+  for (const title of titles) {
+    const bleibt = (title.streams ?? []).filter((s) => !wegIstGesperrt(sperren, title.id, s))
+    if (bleibt.length === (title.streams ?? []).length) continue
+    for (const s of title.streams) if (!bleibt.includes(s)) weg.push(`${title.id} ${s.platform} ${s.url}`)
+    title.streams = bleibt
+  }
+  /* Nur Releases tragen `platformUrl`; an einem Ereignis ohne das Feld passiert nichts. */
+  for (const t of termine as Release[]) if (t.platformUrl && wegIstGesperrt(sperren, t.titleId, { url: t.platformUrl })) delete t.platformUrl
+  return weg
+}
+
+/** Der Aufruf im Bau, mit Meldung je Weg. */
+export function entferneGesperrteWegeImBau(titles: Iterable<Title>, termine: readonly (Release | ReleaseEvent)[]): number {
+  const weg = entferneGesperrteWege(titles, termine, ladeBelegeEntfernt(resolve(ROOT, 'data/belege-entfernt.yaml')))
+  if (weg.length) log(`${weg.length} Weg(e) laut belege-entfernt.yaml entfallen: ${weg.join('; ')}`)
+  return weg.length
 }

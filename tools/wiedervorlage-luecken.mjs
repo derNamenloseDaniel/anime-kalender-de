@@ -3,12 +3,43 @@
  */
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import yaml from 'js-yaml'
 import { verdachtsfaelle } from './verdacht.mjs'
 
 export const ANBIETER = {
   netflix: { liste: 'extension/offene-netflix.js', erzeuger: 'tools/extension-offene-liste.mjs' },
   primevideo: { liste: 'extension/offene-amazon.js', erzeuger: 'tools/extension-offene-amazon.mjs' },
   disneyplus: { liste: 'extension/offene-disney.js', erzeuger: 'tools/extension-offene-disney.mjs' },
+}
+
+export const YAML = 'data/erneut-melden.yaml'
+
+const liesJson = (wurzel, pfad, sonst) => (existsSync(resolve(wurzel, pfad)) ? JSON.parse(readFileSync(resolve(wurzel, pfad), 'utf8')) : sonst)
+
+/** Titel und Cartoons (negative Kennungen) nach Kennung. */
+export function ladeTitel(wurzel) {
+  const roh = JSON.parse(readFileSync(resolve(wurzel, 'public/data/titles.json'), 'utf8'))
+  return new Map([...(Array.isArray(roh) ? roh : roh.titles), ...liesJson(wurzel, 'public/data/cartoons.json', [])].map((t) => [t.id, t]))
+}
+
+/** Vom Bau zurückgestellte Titel (`meta.quarantaene`): Sie fehlen im Bestand, ihre Wiedervorlage ist darum kein Fehler. */
+export const zurueckgestellteIds = (wurzel) => new Set((liesJson(wurzel, 'public/data/meta.json', {}).quarantaene ?? []).map((e) => e.titleId))
+
+/** Fehler der YAML selbst. `verdacht.mjs` schluckt eine unlesbare Datei, ohne diese Prüfung wäre sie still grün. */
+export function yamlFehler(wurzel, titel) {
+  let liste
+  try {
+    liste = yaml.load(readFileSync(resolve(wurzel, YAML), 'utf8')) ?? []
+  } catch (e) {
+    return [`${YAML} ist nicht lesbar: ${e.message.split('\n')[0]}`]
+  }
+  if (!Array.isArray(liste)) return [`${YAML} ist keine Liste`]
+  const zurueck = zurueckgestellteIds(wurzel)
+  return liste.flatMap((e) => {
+    if (!Object.hasOwn(ANBIETER, e?.platform)) return [`unbekannter Anbieter „${e?.platform}“ bei Kennung ${e?.anilistId}`]
+    if (!titel.has(e.anilistId) && !zurueck.has(e.anilistId)) return [`unbekannte Kennung ${e.anilistId} (${e.platform})`]
+    return []
+  })
 }
 
 /** @param {string} wurzel @param {Map<number, {streams?: {platform: string, url?: string, seite?: string}[]}>} titel */

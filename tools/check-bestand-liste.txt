@@ -147,3 +147,4 @@ pipeline/check-ohne-jeden-beleg-bestand.ts
 pipeline/check-geteilt-vermerk-bestand.ts
 pipeline/check-cr-fremde-serie-bestand.ts
 pipeline/check-cr-zuordnung-bestand.ts
+tools/wiedervorlage-bestand-pruefen.mjs

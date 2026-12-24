@@ -7,7 +7,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { ausnahmenZeile, fahrtenHeute, fremdeCommits, holeBotStand, istBotPfad, nachzug } from './zug-abfahrt.mjs'
 import { bereiteFahrt, gitIn, main, start, urteil } from './zug-fahrt.mjs'
-import { BAU_DATEIEN, mainGewinnt, nenne } from './zug-bau-dateien.mjs'
+import { BAU_DATEIEN, LISTEN_DATEIEN, mainGewinnt, nenne } from './zug-bau-dateien.mjs'
 
 const fehler = []
 const pruefe = (name, ok, info) => {
@@ -320,7 +320,7 @@ const sauber = (w) => w.git(['status', '--porcelain']).trim() === '' && !existsS
   pruefe('Nachzug: Zeile nennt Kopf und gelöste Dateien, kein Alarm', r.alarm === false && r.zeile === `Nachzug: zug steht auf ${w.ref('refs/heads/zug').slice(0, 9)} (main hineingemergt); Konflikt gelöst, vom Stand main übernommen: ${KOPF}, ${FEED}`, r)
   pruefe('Nachzug: Merge-Betreff bleibt, zwei Eltern', w.gitOrigin(['log', '-1', '--format=%s', 'zug']).trim() === 'Nachzug: main in den Zug' && w.gitOrigin(['rev-list', '--parents', '-n', '1', 'zug']).trim().split(' ').length === 3)
 }
-for (const [name, fremd] of [['Code-Datei', 'web/src/q.ts'], ['Tonspur-Datei (schreibt fetch-voices, nicht der Bau)', 'public/data/voices/1.json'], ['Prüfstand', 'public/data/pruefstand.json']]) {
+for (const [name, fremd] of [['Code-Datei', 'web/src/q.ts'], ['Tonspur-Datei (schreibt fetch-voices, nicht der Bau)', 'public/data/voices/1.json'], ['Sperrliste', 'public/data/blocker.json']]) {
   const w = weltKonflikt([KOPF, fremd])
   const zugVorher = w.ref('refs/heads/zug')
   const r = nachzug(w.git)
@@ -341,14 +341,14 @@ for (const [name, fremd] of [['Code-Datei', 'web/src/q.ts'], ['Tonspur-Datei (sc
   pruefe('Bot-Stand: Merge-Betreff und erster Elternteil wie ohne Konflikt', w.gitOrigin(['log', '-1', '--format=%s', 'main']).trim() === 'Merge: geprüfter Zug-Kopf plus Bot-Stand von main' && w.gitOrigin(['rev-parse', 'main^1']).trim() === kopf)
 }
 {
-  const PRUEFSTAND = 'public/data/pruefstand.json'
-  const w = weltKonflikt([KOPF, PRUEFSTAND], { jetzt: false })
+  const TONSPUR = 'public/data/voices/1.json'
+  const w = weltKonflikt([KOPF, TONSPUR], { jetzt: false })
   start({ gh: ghAttrappe().gh, git: w.git, melde: () => {}, trocken: false, jetzt: new Date('2026-12-01T10:00:00Z') })
   const kopf = w.ref('refs/heads/zug-fahrt')
   w.aendereMain()
   const vorher = w.ref('refs/heads/main')
   const r = holeBotStand(w.git, kopf)
-  pruefe('Bot-Stand: nicht erzeugte Datei im Konflikt → nein, nur sie genannt, main unverändert, Merge abgebrochen', r.art === 'nein' && r.grund === `Konflikt mit dem Bot-Stand in: ${PRUEFSTAND}` && w.ref('refs/heads/main') === vorher && sauber(w), r)
+  pruefe('Bot-Stand: nicht erzeugte Datei im Konflikt → nein, nur sie genannt, main unverändert, Merge abgebrochen', r.art === 'nein' && r.grund === `Konflikt mit dem Bot-Stand in: ${TONSPUR}` && w.ref('refs/heads/main') === vorher && sauber(w), r)
 }
 {
   const w = weltKonflikt([KOPF, FEED], { jetzt: false })
@@ -361,9 +361,47 @@ for (const [name, fremd] of [['Code-Datei', 'web/src/q.ts'], ['Tonspur-Datei (sc
   const soll = `main steht auf ${w.ref('refs/heads/main').slice(0, 9)} (geprüfter Zug-Kopf plus Bot-Stand), Bau und Deploy werden gestartet; Konflikt gelöst, vom Stand main übernommen: ${KOPF}, ${FEED}`
   pruefe('urteil: die Log-Zeile der Fahrt nennt Kopf und gelöste Dateien', exit === 0 && zeilen.some((z) => z.includes('Schritt geschoben') && z.includes(soll)), zeilen)
 }
+console.log('Wiedervorlage-Listen: kollidiert eine, kommen alle acht von main (Zug-Halt 24.12.)')
+const ACHT = [
+  'extension/offene-netflix.js', 'extension/offene-amazon.js', 'extension/offene-amazon-stand.js', 'extension/offene-amazon-suche.js', 'extension/offene-disney.js',
+  'public/data/pruefliste-stand.json', 'public/data/pruefstand.json', 'public/data/prime-suche.json',
+]
+pruefe('die acht Listen', LISTEN_DATEIEN.join() === ACHT.join(), LISTEN_DATEIEN)
+/** Zug ändert `zug`, main ändert `main`; alle Dateien aus `basis` stehen vorher auf beiden. */
+function weltListen({ basis, zug, main }) {
+  const w = welt()
+  for (const d of basis) w.aufMain(d, 'basis\n', `Basis ${d}`)
+  w.git(['checkout', '-q', 'zug'])
+  w.git(['merge', '-q', '--no-edit', 'main'])
+  for (const d of zug) w.schreibe(d, 'zug\n', `feat: ${d} (#101)`)
+  w.git(['push', '-q', 'origin', 'zug'])
+  w.git(['checkout', '-q', 'main'])
+  for (const d of main) w.aufMain(d, 'main\n', `chore(data): ${d}`)
+  return { ...w, inhalt: (d) => w.gitOrigin(['show', `zug:${d}`]) }
+}
+for (const kollision of ACHT) {
+  const nurZug = ACHT.find((d) => d !== kollision)
+  const w = weltListen({ basis: ACHT, zug: [kollision, nurZug], main: [kollision] })
+  const r = nachzug(w.git)
+  pruefe(`Konflikt in ${kollision} → kein Halt, auch ${nurZug} (nur im Zug geändert) steht auf main-Stand`, !r.alarm && w.inhalt(kollision) === 'main\n' && w.inhalt(nurZug) === 'basis\n', r)
+}
 {
-  const ja = [...BAU_DATEIEN.filter((d) => d.endsWith('.json')), 'public/data/feeds/all.ics', 'public/data/folgen/1.json', 'public/data/disc/2.json', 'public/data/synopses/3.json', 'public/data/sprecher/4.json']
-  const nein = ['public/data/voices/1.json', 'public/data/voices/2.json', 'public/data/pruefstand.json', 'public/data/prime-suche.json', 'public/data/pruefliste-stand.json', 'public/data/blocker.json', 'data/curated/a.yaml', 'web/src/x.ts', 'public/data/titles.json.bak', 'public/data/feedsx/a.ics', 'public/data/sprecher.jsonx', 'x/public/data/meta.json', 'public/data/meta.json/x']
+  // Nur ein Teil der acht liegt auf main: die fehlenden stören nicht, eine neue Liste des Zugs bleibt.
+  const [netflix, , , , disney] = ACHT
+  const w = weltListen({ basis: [netflix], zug: [netflix, disney], main: [netflix] })
+  const r = nachzug(w.git)
+  pruefe('Listen fehlen auf main → kein Fehler, neue Liste des Zugs bleibt, genannt wird nur das Geholte', !r.alarm && w.inhalt(netflix) === 'main\n' && w.inhalt(disney) === 'zug\n' && r.zeile.endsWith(`vom Stand main übernommen: ${netflix}`), r)
+}
+{
+  // Ohne Konflikt in einer Liste bleibt die Listenänderung des Zugs stehen.
+  const w = weltListen({ basis: [...ACHT, KOPF], zug: [ACHT[0], KOPF], main: [KOPF] })
+  const r = nachzug(w.git)
+  pruefe('Konflikt nur außerhalb der Listen → Liste des Zugs bleibt', !r.alarm && w.inhalt(ACHT[0]) === 'zug\n' && w.inhalt(KOPF) === 'main\n', r)
+}
+
+{
+  const ja = [...BAU_DATEIEN.filter((d) => d.endsWith('.json')), 'public/data/feeds/all.ics', 'public/data/folgen/1.json', 'public/data/disc/2.json', 'public/data/synopses/3.json', 'public/data/sprecher/4.json', ...LISTEN_DATEIEN]
+  const nein = ['public/data/voices/1.json', 'public/data/voices/2.json', 'public/data/blocker.json', 'extension/amazon.js', 'extension/offene-netflix.js.bak', 'data/curated/a.yaml', 'web/src/x.ts', 'public/data/titles.json.bak', 'public/data/feedsx/a.ics', 'public/data/sprecher.jsonx', 'x/public/data/meta.json', 'public/data/meta.json/x']
   pruefe('erzeugte Dateien: main gewinnt', ja.filter((d) => !mainGewinnt(d)).length === 0, ja.filter((d) => !mainGewinnt(d)))
   pruefe('andere Schreiber, Handpflege, ähnliche Namen: main gewinnt nicht', nein.filter(mainGewinnt).length === 0, nein.filter(mainGewinnt))
   const namen = Array.from({ length: 22 }, (_, i) => `d${i + 1}`)

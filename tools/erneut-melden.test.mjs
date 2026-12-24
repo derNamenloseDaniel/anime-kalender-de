@@ -36,15 +36,17 @@ copyFileSync(join(tools, 'erneut-melden.mjs'), join(haupt, 'tools', 'erneut-meld
 copyFileSync(join(tools, 'erneut-melden-worktree.mjs'), join(haupt, 'tools', 'erneut-melden-worktree.mjs'))
 copyFileSync(join(tools, 'erneut-melden-vollauf.mjs'), join(haupt, 'tools', 'erneut-melden-vollauf.mjs'))
 copyFileSync(join(tools, 'wiedervorlage-luecken.mjs'), join(haupt, 'tools', 'wiedervorlage-luecken.mjs'))
+copyFileSync(join(tools, 'zug-bau-dateien.mjs'), join(haupt, 'tools', 'zug-bau-dateien.mjs'))
+copyFileSync(join(tools, 'pr-nachrechnen-bot-pfade.mjs'), join(haupt, 'tools', 'pr-nachrechnen-bot-pfade.mjs'))
 /* `AK_VERDACHT`: eine offene Wiedervorlage bei Prime (für `--pruefen`). */
 datei('tools/verdacht.mjs', "export const verdachtsfaelle = (_w, p) => (process.env.AK_VERDACHT && p === 'primevideo' ? [[Number(process.env.AK_VERDACHT), { wiedervorlage: 'x' }]] : [])\n")
 /* Der Netflix-Erzeuger übernimmt die YAML in die Liste; `AK_LEER` lässt ihn nichts eintragen (Weg „FEHL“). */
 datei('tools/extension-offene-liste.mjs', `import { readFileSync, writeFileSync } from 'node:fs'\nwriteFileSync('extension/offene-netflix.js', process.env.AK_LEER ? '' : 'liste ' + readFileSync('data/erneut-melden.yaml', 'utf8'))\n`)
-datei('tools/extension-offene-amazon.mjs', '')
+datei('tools/extension-offene-amazon.mjs', `import { writeFileSync } from 'node:fs'\nwriteFileSync('public/data/prime-suche.json', '{"neu":1}')\n`)
 datei('tools/extension-offene-disney.mjs', '')
 datei('tools/pruefstand.mjs', `import { appendFileSync } from 'node:fs'\nappendFileSync(process.env.AK_SONDE + '/pruefstand.txt', process.cwd() + '\\n')\n`)
-datei('tools/vor-commit-attrappe.mjs', `import { appendFileSync } from 'node:fs'\nappendFileSync(process.env.AK_SONDE + '/vorcommit.txt', process.cwd() + '\\n')\nprocess.exit(process.env.AK_VC_ROT ? 1 : 0)\n`)
-datei('tools/pr-attrappe.mjs', `import { execFileSync } from 'node:child_process'\nimport { writeFileSync } from 'node:fs'\nwriteFileSync(process.env.AK_SONDE + '/pr-text.txt', process.argv[3] ?? '')\nconst g = (...a) => execFileSync('git', a, { encoding: 'utf8' }).trim()\nwriteFileSync(process.env.AK_SONDE + '/yaml.txt', g('show', 'HEAD:data/erneut-melden.yaml'))\nwriteFileSync(process.env.AK_SONDE + '/pr.txt', [process.cwd(), g('rev-parse', '--abbrev-ref', 'HEAD'), process.argv[2], g('show', '--name-only', '--format=', 'HEAD')].join('\\n'))\nif (process.env.AK_PR_FEHL) {\n  g('push', '-q', 'origin', 'HEAD:refs/heads/' + g('rev-parse', '--abbrev-ref', 'HEAD'))\n  process.exit(3)\n}\n`)
+datei('tools/vor-commit-attrappe.mjs', `import { execFileSync } from 'node:child_process'\nimport { appendFileSync } from 'node:fs'\nappendFileSync(process.env.AK_SONDE + '/vorcommit.txt', process.cwd() + '\\n')\nif (process.env.AK_FREMD) execFileSync('bash', ['-c', process.env.AK_FREMD])\nprocess.exit(process.env.AK_VC_ROT ? 1 : 0)\n`)
+datei('tools/pr-attrappe.mjs', `import { execFileSync } from 'node:child_process'\nimport { writeFileSync } from 'node:fs'\nwriteFileSync(process.env.AK_SONDE + '/pr-text.txt', process.argv[3] ?? '')\nconst g = (...a) => execFileSync('git', a, { encoding: 'utf8' }).trim()\nwriteFileSync(process.env.AK_SONDE + '/yaml.txt', g('show', 'HEAD:data/erneut-melden.yaml'))\nwriteFileSync(process.env.AK_SONDE + '/status.txt', g('status', '--porcelain'))\nwriteFileSync(process.env.AK_SONDE + '/pr.txt', [process.cwd(), g('rev-parse', '--abbrev-ref', 'HEAD'), process.argv[2], g('show', '--name-only', '--format=', 'HEAD')].join('\\n'))\nif (process.env.AK_PR_FEHL) {\n  g('push', '-q', 'origin', 'HEAD:refs/heads/' + g('rev-parse', '--abbrev-ref', 'HEAD'))\n  process.exit(3)\n}\n`)
 datei('tools/pr-einreichen.sh', '#!/usr/bin/env bash\nexec node tools/pr-attrappe.mjs "$@"\n')
 datei('package.json', JSON.stringify({ name: 'kulisse', private: true, scripts: { 'check:vor-commit': 'node tools/vor-commit-attrappe.mjs' } }))
 datei('public/data/titles.json', JSON.stringify([{ id: 900001, titleDe: 'Testtitel', streams: [{ platform: 'netflix', url: 'https://www.netflix.com/title/900001' }] }]))
@@ -55,7 +57,8 @@ datei('public/data/releases.json', JSON.stringify([primeTermin(900003, 'eins'), 
 datei('public/data/pruefliste-stand.json', '{}')
 datei('data/erneut-melden.yaml', '[]\n')
 datei('data/dub-confirmed.yaml', '[]\n')
-for (const d of ['offene-netflix.js', 'offene-amazon-stand.js', 'offene-disney.js']) datei(`extension/${d}`, '')
+for (const d of ['offene-netflix.js', 'offene-amazon-stand.js', 'offene-amazon-suche.js', 'offene-disney.js']) datei(`extension/${d}`, '')
+datei('public/data/prime-suche.json', '{}')
 datei('extension/offene-amazon.js', '900001 900003')
 datei('.gitignore', 'node_modules\n')
 git(haupt, 'add', '-A')
@@ -100,7 +103,8 @@ try {
   imArbeitsbaum(readFileSync(join(sonde, 'pruefstand.txt'), 'utf8'), 'Erfolg (pruefstand)')
   assert.match(pr[1], /^data\/erneut-melden-\d{14}$/, 'Erfolg: Zweig data/erneut-melden-<Stempel>')
   assert.match(pr[2], /^Prüfliste: Testtitel \(netflix\) erneut melden$/, 'Erfolg: PR-Titel')
-  assert.deepEqual(pr.slice(3).sort(), ['data/erneut-melden.yaml', 'extension/offene-netflix.js'], 'Erfolg: Commit enthält YAML und Liste')
+  assert.deepEqual(pr.slice(3), ['data/erneut-melden.yaml'], 'Erfolg: Commit enthält nur die YAML')
+  assert.equal(readFileSync(join(sonde, 'status.txt'), 'utf8'), '', 'Erfolg: erzeugte Listen sind zurückgesetzt')
   const prText = readFileSync(join(sonde, 'pr-text.txt'), 'utf8')
   for (const d of pr.slice(3)) assert.ok(prText.includes(d), `Erfolg: PR-Text nennt ${d} (sonst Vorprüfung rot)`)
   hauptUnberuehrt('Erfolg')
@@ -111,7 +115,7 @@ try {
   assert.equal(cartoon.status, 0, `Cartoon: Erfolg (${cartoon.stdout}${cartoon.stderr})`)
   const prC = readFileSync(join(sonde, 'pr.txt'), 'utf8').split('\n')
   assert.match(prC[2], /^Prüfliste: Testcartoon \(netflix\) erneut melden$/, 'Cartoon: PR-Titel nennt den Cartoon')
-  assert.deepEqual(prC.slice(3).sort(), ['data/erneut-melden.yaml', 'extension/offene-netflix.js'], 'Cartoon: Commit enthält YAML und Liste')
+  assert.deepEqual(prC.slice(3), ['data/erneut-melden.yaml'], 'Cartoon: Commit enthält nur die YAML')
   hauptUnberuehrt('Cartoon')
   aufgeraeumt('Cartoon')
   const fremd = lauf(['-900003:netflix'])
@@ -120,13 +124,29 @@ try {
   assert.ok(!existsSync(join(sonde, 'pr.txt')), 'unbekannte Kennung: kein PR')
   aufgeraeumt('unbekannte Kennung')
 
-  /* 1d. --pruefen: Eine Wiedervorlage ohne Weg am Titel gilt mit der Seite ihres Termins als nachgezogen, nie mit der eines anderen Titels oder Anbieters. */
+  /* 1d. --pruefen: Ein fehlender Listeneintrag ist nur ein Hinweis; ohne Weg am Titel gilt die Seite seines Termins, nie die eines anderen Titels oder Anbieters. */
   const pruefen = (id) => lauf(['--pruefen'], { AK_VERDACHT: String(id) })
-  assert.equal(pruefen(900003).status, 0, 'Seite nur am Termin, im Prüfstand: nachgezogen')
-  assert.equal(pruefen(900001).status, 1, 'Seite am Termin fehlt im Prüfstand (der Joyn-Termin zählt nicht)')
-  assert.match(pruefen(900001).stdout, /fehlt in: public\/data\/pruefstand\.json$/m)
-  assert.match(pruefen(900004).stdout, /fehlt in: extension\/offene-amazon\.js$/m, 'nicht auf der Liste')
+  const da = pruefen(900003)
+  assert.equal(da.status, 0, 'Seite nur am Termin, im Prüfstand: nachgezogen')
+  assert.doesNotMatch(da.stdout, /Hinweis/, 'nachgezogen: kein Hinweis')
+  assert.equal(pruefen(900001).status, 0, 'fehlender Eintrag: nicht rot')
+  assert.match(pruefen(900001).stdout, /Hinweis: .*noch nicht in: public\/data\/pruefstand\.json$/m, 'Seite am Termin fehlt im Prüfstand (der Joyn-Termin zählt nicht)')
+  assert.match(pruefen(900004).stdout, /noch nicht in: extension\/offene-amazon\.js$/m, 'nicht auf der Liste')
   assert.match(pruefen(900005).stdout, /offene-amazon\.js, public\/data\/pruefstand\.json$/m, 'ohne Weg und ohne Termin fehlt beides')
+
+  /* 1e. --pruefen ist rot bei Fehlern der YAML, die `verdacht.mjs` verschlucken würde. */
+  const yamlDatei = join(haupt, 'data', 'erneut-melden.yaml')
+  for (const [fall, inhalt, muster] of [
+    ['unlesbar', '- { anilistId: 900001\n', /FEHL data\/erneut-melden\.yaml ist nicht lesbar/],
+    ['unbekannte Kennung', "- { anilistId: 900009, platform: netflix, seit: '2026-10-01' }\n", /FEHL unbekannte Kennung 900009/],
+    ['unbekannter Anbieter', "- { anilistId: 900001, platform: netflx, seit: '2026-10-01' }\n", /FEHL unbekannter Anbieter „netflx“/],
+  ]) {
+    writeFileSync(yamlDatei, inhalt)
+    const r = lauf(['--pruefen'])
+    assert.equal(r.status, 1, `--pruefen ${fall}: rot (${r.stdout}${r.stderr})`)
+    assert.match(r.stdout, muster, fall)
+  }
+  git(haupt, 'checkout', '-q', '--', 'data/erneut-melden.yaml')
 
   /* 1c. Vollauf Rohdaten: ohne `--scharf` Trockenlauf (kein Arbeitsbaum, kein PR), mit `--scharf` ein PR mit Zahlen im Titel. */
   const trocken = lauf(['--vollauf'])
@@ -229,6 +249,25 @@ try {
   assert.ok(!existsSync(join(sonde, 'pr.txt')), 'vor-commit rot: kein PR')
   hauptUnberuehrt('vor-commit rot')
   aufgeraeumt('vor-commit rot')
+
+  /* 4a. Inzwischen ändert main dieselbe YAML-Zeile: Rebase scheitert, Exit 1 mit Hinweis, kein PR. Listen auf main stören nicht. */
+  const fremdArbeit = join(wurzel, 'fremd')
+  git(wurzel, 'clone', '-q', ursprung, fremdArbeit)
+  const fremderCommit = (rel) => `cd '${fremdArbeit}' && git pull -q && echo '# fremd' > '${rel}' && git -c user.name=t -c user.email=t@t commit -qam fremd && git push -q origin HEAD:main`
+  const nurListe = lauf(['900001'], { AK_FREMD: fremderCommit('extension/offene-netflix.js') })
+  assert.equal(nurListe.status, 0, `Bot änderte eine Liste: Lauf grün (${nurListe.stdout}${nurListe.stderr})`)
+  const konflikt = lauf(['900001'], { AK_FREMD: fremderCommit('data/erneut-melden.yaml') })
+  assert.equal(konflikt.status, 1, `Konflikt in der YAML: Exit 1 (${konflikt.stdout}${konflikt.stderr})`)
+  assert.match(konflikt.stderr, /Rebase auf main gescheitert/, 'Konflikt in der YAML: Hinweis')
+  assert.ok(!existsSync(join(sonde, 'pr.txt')), 'Konflikt in der YAML: kein PR')
+  aufgeraeumt('Konflikt in der YAML')
+  git(haupt, 'fetch', '-q', 'origin', 'main')
+  git(haupt, 'reset', '-q', '--hard', 'origin/main')
+  writeFileSync(join(haupt, 'data', 'erneut-melden.yaml'), yamlVorher)
+  git(haupt, 'add', '-A')
+  git(haupt, ...persoenlich, 'commit', '-q', '-m', 'YAML zurück')
+  git(haupt, 'push', '-q', 'origin', 'HEAD:main')
+  kopf = git(haupt, 'rev-parse', 'HEAD')
 
   /* 4b. PR-Skript scheitert nach dem Push: Exit-Code bleibt, Restzweig wird gemeldet, bleibt auf origin (nie gelöscht), lokal aufgeräumt. */
   const pushFehl = lauf(['900001'], { AK_PR_FEHL: '1' })

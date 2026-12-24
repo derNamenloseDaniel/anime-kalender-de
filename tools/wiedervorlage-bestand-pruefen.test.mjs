@@ -1,0 +1,66 @@
+/**
+ * `wiedervorlage-bestand-pruefen.mjs` (streng) und `erneut-melden.mjs --pruefen` (Hinweis) als Prozess gegen eine Wegwerf-Wurzel mit dem echten `verdacht.mjs`.
+ */
+import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { dirname, join } from 'node:path'
+
+const tools = import.meta.dirname
+const wurzel = mkdtempSync(join(tmpdir(), 'wiedervorlage-'))
+const datei = (rel, inhalt) => {
+  mkdirSync(dirname(join(wurzel, rel)), { recursive: true })
+  writeFileSync(join(wurzel, rel), inhalt)
+}
+const zeile = (id, plattform = 'netflix') => `- { anilistId: ${id}, platform: ${plattform}, seit: '2026-10-01', grund: 'Probe' }\n`
+const seite = (id) => `https://www.netflix.com/title/${id}`
+const titel = (id, titleDe) => ({ id, titleDe, streams: [{ platform: 'netflix', url: seite(id) }] })
+function welt({ yaml = zeile(900001), liste = '900001', ziele = [900001], meta = {} } = {}) {
+  datei('data/erneut-melden.yaml', yaml)
+  datei('data/dub-confirmed.yaml', '[]\n')
+  datei('public/data/titles.json', JSON.stringify([titel(900001, 'Erster'), titel(900002, 'Zweiter')]))
+  datei('public/data/cartoons.json', JSON.stringify([titel(-900003, 'Trickfilm')]))
+  datei('public/data/meta.json', JSON.stringify(meta))
+  datei('public/data/pruefstand.json', JSON.stringify({ anbieter: [{ plattform: 'netflix', ziele: ziele.map((id) => ({ url: seite(id) })) }] }))
+  datei('extension/offene-netflix.js', liste)
+}
+const lauf = (skript, ...args) => spawnSync(process.execPath, [join(tools, skript), ...args], { env: { ...process.env, AK_ROOT: wurzel }, encoding: 'utf8' })
+const streng = () => lauf('wiedervorlage-bestand-pruefen.mjs')
+
+try {
+  welt()
+  assert.equal(streng().status, 0, `alles da: grün (${streng().stdout}${streng().stderr})`)
+
+  welt({ liste: '', ziele: [] })
+  const fehlt = streng()
+  assert.equal(fehlt.status, 1, 'fehlender Listeneintrag: rot')
+  assert.match(fehlt.stdout, /^✖ Erster \(900001, netflix\) .*fehlt in: extension\/offene-netflix\.js, public\/data\/pruefstand\.json$/m)
+
+  welt({ liste: '', ziele: [], meta: { quarantaene: [{ titleId: 900001, releases: [] }] } })
+  assert.equal(streng().status, 0, 'zurückgestellter Titel: seine Wiedervorlage zählt nicht')
+  welt({ yaml: zeile(900009), meta: { quarantaene: [{ titleId: 900009, releases: [] }] } })
+  assert.equal(streng().status, 0, 'zurückgestellt und nicht im Bestand: keine unbekannte Kennung')
+
+  welt({ yaml: zeile(-900003), liste: '-900003', ziele: [-900003] })
+  assert.equal(streng().status, 0, 'Cartoon-Kennung aus cartoons.json ist bekannt')
+
+  for (const [fall, yaml, muster] of [
+    ['unlesbare YAML', '- { anilistId: 900001, platform: netflix\n', /erneut-melden\.yaml ist nicht lesbar/],
+    ['keine Liste', 'anilistId: 900001\n', /ist keine Liste/],
+    ['unbekannte Kennung', zeile(900009), /unbekannte Kennung 900009 \(netflix\)/],
+    ['unbekannter Anbieter', zeile(900001, 'netflx'), /unbekannter Anbieter „netflx“ bei Kennung 900001/],
+    ['Anbieter aus dem Prototyp', zeile(900001, 'constructor'), /unbekannter Anbieter „constructor“/],
+    ['leerer Eintrag', '- null\n', /unbekannter Anbieter/],
+  ]) {
+    welt({ yaml })
+    const s = streng()
+    assert.equal(s.status, 1, `${fall}: streng rot`)
+    assert.match(s.stdout, muster, fall)
+  }
+  welt({ yaml: '# nur Kommentar\n' })
+  assert.equal(streng().status, 0, 'leere Datei ist gültig')
+} finally {
+  rmSync(wurzel, { recursive: true, force: true })
+}
+console.log('wiedervorlage-bestand-pruefen: alle Fälle grün')

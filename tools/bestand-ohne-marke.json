@@ -114,5 +114,9 @@
   {
     "datei": "tools/pruefliste-asid-bestand.mjs",
     "grund": "Prüft die erzeugten Listen der Erweiterung; die Abweichung liegt an der Liste und bliebe ohne den Titel bestehen."
+  },
+  {
+    "datei": "tools/wiedervorlage-bestand-pruefen.mjs",
+    "grund": "Prüft die Prüflisten der Erweiterung; Zurückstellen nähme den Titel von der Seite, ohne die Liste zu heilen."
   }
 ]

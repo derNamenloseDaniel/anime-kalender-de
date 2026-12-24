@@ -15,12 +15,12 @@
  * Glieder, und wer sie von Hand fährt, vergisst eins:
  *
  *   data/erneut-melden.yaml → extension/offene-{netflix,amazon,disney}.js (+ Standdateien)
- *     → public/data/pruefstand.json (Status-App) → Commit, Pull Request, Deploy
+ *     → public/data/pruefstand.json (Status-App) → Bau, Deploy
  *
- * Das Skript fährt alle vier, prüft danach, dass jeder neue Eintrag in seiner Liste **und** im
- * Prüfstand steht, und reicht einen Pull Request ein (seit 11.10.2026; gemergt wird von Hand nach `pr-nachrechnen.mjs`). `--pruefen` hält dieselbe Kette in `check:vor-commit` fest: Wer
- * die YAML-Datei von Hand ändert und die Listen vergisst, bekommt einen roten Lauf statt einer
- * stillen Lücke.
+ * Das Skript erzeugt die Listen zur Probe, prüft, dass jeder neue Eintrag in seiner Liste **und** im
+ * Prüfstand steht, und reicht einen Pull Request **nur mit der YAML** ein (gemergt wird von Hand nach `pr-nachrechnen.mjs`);
+ * die Listen erzeugt der Bau, sonst kollidieren sie im Sammelzug mit den Bot-Läufen (24.12.2026).
+ * `--pruefen` (`check:vor-commit`) ist rot bei Fehlern der YAML; streng auf die Listen prüft `wiedervorlage-bestand-pruefen.mjs`.
  */
 import { readFileSync, appendFileSync, existsSync } from 'node:fs'
 import { execFileSync, execSync } from 'node:child_process'
@@ -29,7 +29,8 @@ import { fileURLToPath } from 'node:url'
 import yaml from 'js-yaml'
 import { legeWorktreeAn, restzweigHinweis } from './erneut-melden-worktree.mjs'
 import { VOLLAUF_GRUND, vollaufAnbieter, vollaufBericht, vollaufTrennen, vollaufZiele, zurueckgestelltZeile } from './erneut-melden-vollauf.mjs'
-import { ANBIETER, offeneWiedervorlagen, wiedervorlagePruefung } from './wiedervorlage-luecken.mjs'
+import { ANBIETER, YAML, ladeTitel, offeneWiedervorlagen, wiedervorlagePruefung, yamlFehler } from './wiedervorlage-luecken.mjs'
+import { LISTEN_DATEIEN } from './zug-bau-dateien.mjs'
 
 const haupt = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const args = process.argv.slice(2)
@@ -46,24 +47,12 @@ const einreichen = !args.includes('--pruefen') && !ohnePush && !nurNeu && (kennu
 const arbeitsbaum = einreichen ? legeWorktreeAn(haupt, new Date().toISOString().replace(/[-:TZ.]/g, '').slice(0, 14)) : null
 if (arbeitsbaum) process.on('exit', arbeitsbaum.aufraeumen)
 const wurzel = arbeitsbaum ? arbeitsbaum.pfad : haupt
-const YAML = 'data/erneut-melden.yaml'
-/* Alles, was die Kette schreibt — zusammen committet, sonst reißt sie (CLAUDE.md, vierter Fall). */
-const DATEIEN = [
-  YAML,
-  'extension/offene-netflix.js',
-  'extension/offene-amazon.js',
-  'extension/offene-amazon-stand.js',
-  'extension/offene-disney.js',
-  'public/data/pruefliste-stand.json',
-  'public/data/pruefstand.json',
-]
+/* Was die Kette anfasst (Rücknahme bei FEHL). Committet wird nur die YAML, die Listen erzeugt der nächste Bau. */
+const DATEIEN = [YAML, ...LISTEN_DATEIEN]
 
 const lies = (p) => readFileSync(resolve(wurzel, p), 'utf8')
 const lauf = (befehl) => execSync(befehl, { cwd: wurzel, stdio: 'inherit' })
-const roh = JSON.parse(lies('public/data/titles.json'))
-/* Cartoons tragen negative Kennungen (cartoons.json); die Erzeuger der Prüflisten lesen sie ohnehin mit. */
-const cartoons = existsSync(resolve(wurzel, 'public/data/cartoons.json')) ? JSON.parse(lies('public/data/cartoons.json')) : []
-const titel = new Map([...(Array.isArray(roh) ? roh : roh.titles), ...cartoons].map((t) => [t.id, t]))
+const titel = ladeTitel(wurzel)
 const name = (id) => titel.get(id)?.titleDe ?? titel.get(id)?.titleEn ?? `#${id}`
 
 /* Vollauf ohne `--scharf`: nur zählen und sagen, was passieren würde — nichts schreiben, kein Arbeitsbaum. */
@@ -82,20 +71,19 @@ if (zurueckgestelltText) console.log(zurueckgestelltText)
 
 const { luecken } = wiedervorlagePruefung(wurzel, titel)
 
+/* `--pruefen`: rot nur bei Fehlern der YAML. Ein fehlender Listeneintrag ist ein Hinweis (der nächste Bau erzeugt die Listen), streng prüft `wiedervorlage-bestand-pruefen.mjs`. */
 if (process.argv.includes('--pruefen')) {
-  let fehler = 0
+  const falsch = yamlFehler(wurzel, titel)
+  for (const f of falsch) console.log(`  FEHL ${f}`)
+  if (falsch.length) process.exit(1)
+  let offen = 0
   for (const { id, plattform } of offeneWiedervorlagen(wurzel)) {
     const fehlt = luecken(id, plattform)
-    if (fehlt.length) {
-      fehler++
-      console.log(`  FEHL ${name(id)} (${id}, ${plattform}) steht in ${YAML}, fehlt in: ${fehlt.join(', ')}`)
-    }
+    if (!fehlt.length) continue
+    offen++
+    console.log(`  Hinweis: ${name(id)} (${id}, ${plattform}) steht in ${YAML}, noch nicht in: ${fehlt.join(', ')}`)
   }
-  if (fehler) {
-    console.log(`\n${fehler} Wiedervorlage(n) nicht nachgezogen — node tools/erneut-melden.mjs --neu-erzeugen`)
-    process.exit(1)
-  }
-  console.log('Wiedervorlagen: alle offenen stehen in Prüfliste und Prüfstand')
+  console.log(offen ? `${offen} Wiedervorlage(n) erst nach dem nächsten Bau auf der Prüfliste` : 'Wiedervorlagen: alle offenen stehen in Prüfliste und Prüfstand')
   process.exit(0)
 }
 
@@ -166,41 +154,28 @@ if (ohnePush) process.exit(0)
 lauf('npm run check:vor-commit')
 if (nurNeu) {
   /* `--neu-erzeugen` arbeitet im aktuellen Ordner und bleibt auf dem aktuellen Zweig: kein eigener Zweig, kein eigener PR. */
-  console.log('Neu erzeugt und geprüft — Änderungen liegen im aktuellen Ordner, bitte alles stagen und auf dem PR-Zweig committen.')
+  console.log('Neu erzeugt und geprüft — Änderungen liegen im aktuellen Ordner; auf den PR-Zweig gehört nur die YAML, die Listen erzeugt der Bau.')
   process.exit(0)
 }
 /* Direkt nach main geht seit dem 11.10.2026 nichts mehr (Ruleset `main-pruefweg`): eigener Zweig (im Arbeitsbaum angelegt), Pull Request (ohne Auto-Merge). */
-lauf(`git add ${DATEIEN.join(' ')}`)
+lauf(`git add ${YAML}`)
 /* Ein Vollauf nennt Zahlen statt tausend Titel (die Commit-Nachricht bliebe sonst ungelesen). */
 const titelListe = vollauf
   ? `Vollauf (${neu.length} Einträge: ${Object.entries(Object.groupBy(neu, (n) => n.plattform)).map(([p, l]) => `${p} ${l.length}`).join(', ')}${vollaufGetrennt.zurueckgestellt.length ? `; ${vollaufGetrennt.zurueckgestellt.length} zurückgestellt` : ''})`
   : neu.map((n) => `${name(n.id)} (${n.plattform})`).join(', ')
-const nachricht = `Prüfliste: ${titelListe} erneut melden\n\nGrund: ${grund}. Erzeugt von tools/erneut-melden.mjs.`
+const nachricht = `Prüfliste: ${titelListe} erneut melden\n\nGrund: ${grund}. Eingetragen von tools/erneut-melden.mjs, die Prüflisten erzeugt der nächste Bau.`
 execSync('git commit -q -F -', { cwd: wurzel, input: nachricht, stdio: ['pipe', 'inherit', 'inherit'] })
-/*
-  **Ein Bestandslauf dazwischen ist kein Abbruchgrund** (24.09.2026). Zwischen Erzeugen und Push
-  committete ein Lauf neue Listen; das Rebase blieb mit Konflikten in `offene-netflix.js` und
-  `pruefstand.json` stehen. Beides ist erzeugt: den Stand des Laufs nehmen, auf ihm neu erzeugen,
-  weiter. Nur ein Konflikt in der YAML selbst braucht einen Menschen.
-*/
+/* Die erzeugten Listen bleiben draußen (Zug-Halt 24.12.); der Arbeitsbaum ist wegwerfbar. */
+execSync(`git checkout -q -- ${LISTEN_DATEIEN.join(' ')}`, { cwd: wurzel })
 try {
   execSync('git pull -q --rebase --autostash origin main', { cwd: wurzel, stdio: 'inherit' })
 } catch {
-  const konflikte = execSync('git diff --name-only --diff-filter=U', { cwd: wurzel, encoding: 'utf8' }).split('\n').filter(Boolean)
-  if (!konflikte.length || konflikte.includes(YAML) || konflikte.some((d) => !DATEIEN.includes(d))) {
-    console.error(`Rebase mit Konflikten in: ${konflikte.join(', ') || '(unbekannt)'} — bitte von Hand lösen.`)
-    process.exit(1)
-  }
-  /* Im Rebase ist „ours" der Stand, auf den gesetzt wird — der des Bestandslaufs. */
-  execSync(`git checkout --ours -- ${konflikte.join(' ')}`, { cwd: wurzel })
-  erzeugen()
-  execSync(`git add ${DATEIEN.join(' ')}`, { cwd: wurzel })
-  execSync('git rebase --continue', { cwd: wurzel, stdio: 'inherit', env: { ...process.env, GIT_EDITOR: 'true' } })
-  console.log(`Konflikt mit einem Bestandslauf gelöst: ${konflikte.join(', ')} neu erzeugt.`)
+  console.error(`Rebase auf main gescheitert (Konflikt in ${YAML}?) — bitte von Hand lösen.`)
+  process.exit(1)
 }
 /* Die Vorprüfung verlangt, dass der PR-Text jede geänderte Datei nennt. */
 const geaendert = execSync('git diff --name-only origin/main...HEAD', { cwd: wurzel, encoding: 'utf8' }).split('\n').filter(Boolean)
-const prText = `${nachricht}\n\nGeänderte Dateien (erzeugt): ${geaendert.map((d) => `\`${d}\``).join(', ')}.`
+const prText = `${nachricht}\n\nGeänderte Dateien: ${geaendert.map((d) => `\`${d}\``).join(', ')}.`
 try {
   execFileSync('bash', ['tools/pr-einreichen.sh', nachricht.split('\n')[0], prText], { cwd: wurzel, stdio: 'inherit' })
 } catch (e) {
@@ -209,4 +184,4 @@ try {
   if (hinweis) console.error(hinweis)
   process.exit(e.status || 1)
 }
-console.log('Als Pull Request eingereicht — Merge nach Freigabe und `node tools/pr-nachrechnen.mjs <PR>` von Hand, danach zeigt die Status-App die Titel.')
+console.log('Als Pull Request eingereicht — Merge nach Freigabe und `node tools/pr-nachrechnen.mjs <PR>` von Hand, die Status-App zeigt die Titel nach dem nächsten Bau.')

@@ -5,9 +5,9 @@ name: D1-Migrationen einspielen
 # Bis dahin spielte der Dirigent Migrationen lokal ein und brauchte dafür jedes Mal Daniels „ja“. Jetzt laufen Prüfung und Freigabe über
 # PR, Prüfer und Zug (die PR-Kette warnt bei nicht additiven Migrationen, `tools/d1-migration-tor.mjs pr`); eingespielt wird hier, nach dem Merge.
 #
-# **Reihenfolge:** Migration landet über die Fahrt auf `main` → dieser Workflow spielt sie ein → der Dirigent deployt den Worker.
-# Der Worker-Deploy gehört NICHT hierher (`deploy.yml`/Dirigent bleiben, wie sie sind): Ein Worker, der eine Spalte liest, die es noch
-# nicht gibt, ist schlimmer als eine Spalte, die noch niemand liest.
+# **Reihenfolge:** Migration landet über die Fahrt auf `main` → dieser Workflow spielt sie ein → `newsletter-ausliefern.yml` liefert den Worker aus.
+# Der Worker-Deploy gehört NICHT hierher: Ein Worker, der eine Spalte liest, die es noch nicht gibt, ist schlimmer als eine Spalte, die noch
+# niemand liest. `newsletter-ausliefern.yml` wartet deshalb, bis keine Migration mehr offen ist.
 #
 # **Auslöser nur `push` auf `main` mit Pfad** — kein PR (ein PR-Lauf hätte Schreibzugriff auf die echte D1), kein `workflow_dispatch`
 # (freies SQL oder ein freier Dateiname wäre ein Schreibzugriff ohne Prüfung). Die Tore (Urteilsstelle: `tools/d1-migration-tor.mjs`):

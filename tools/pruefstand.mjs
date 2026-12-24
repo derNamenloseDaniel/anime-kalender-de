@@ -48,14 +48,21 @@ function listeLesen(datei, global) {
   }
 }
 
+/** Ab wann eine Meldung zählt: am Eintrag (Prime, Disney+) oder die späteste Fälligkeit seiner offenen Staffeln (Netflix, 24.12.2026). */
+function faelligSeit(wert) {
+  const jeStaffel = (wert?.staffeln ?? []).filter((st) => st.offen && st.seit).map((st) => String(st.seit))
+  return wert?.seit ?? jeStaffel.sort().at(-1)
+}
+
 /** Ein Ziel der Prüfliste; die Warnung bei unklaren Staffeln reist mit (Statusanzeige, Erweiterung). */
 function zielVon(url, wert, staffeln) {
+  const seit = faelligSeit(wert)
   return {
     url,
     titel: wert?.titel ?? null,
     ...(wert?.hinweis ? { hinweis: wert.hinweis } : {}),
     /* Wiedervorlage: erst eine Meldung nach `seit` erledigt sie — der Worker rechnet damit wie die Erweiterung. */
-    ...(wert?.seit ? { seit: wert.seit } : {}),
+    ...(seit ? { seit } : {}),
     /* Der Grund einer Wiedervorlage reist mit: kennt das Paket der Erweiterung den Eintrag noch nicht, stand er ohne Grund da (07.12.2026). */
     ...(wert?.erneut ? { erneut: wert.erneut } : {}),
     ...(staffeln.length ? { staffeln } : {}),
@@ -188,6 +195,9 @@ function zaehleStreams(a) {
   return { gesamt, ohneSeite }
 }
 
+/** Listen, deren Staffelnummern die des Players sind: von Netflix gelesen oder von uns darauf umgerechnet. */
+const NETFLIX_ZAEHLUNG = new Set(['anbieter', 'anbieter-gerechnet'])
+
 /** Die Prüfziele eines Anbieters aus seiner sortierten Liste. */
 function zieleVon(a, liste) {
   return unterscheideGleicheTitel(liste
@@ -197,11 +207,12 @@ function zieleVon(a, liste) {
       /*
         **Die offenen Staffeln gehören ans Ziel** (22.09.2026). Der Worker strich ein Ziel, sobald
         unter seiner Adresse irgendetwas gemeldet war — Dr. STONE verschwand nach Staffel 1 aus der
-        Prüfliste, obwohl Staffel 2 offen war. Nur Listen in Netflix-Zählung: Dort ist `nr` dieselbe
-        Zahl, die der Player als `staffel` meldet.
+        Prüfliste, obwohl Staffel 2 offen war. Nur Listen in Netflix-Zählung (`laut`): Dort ist `nr`
+        dieselbe Zahl, die der Player als `staffel` meldet. Bis 24.12.2026 fehlte `laut: 'anbieter'`, und
+        Blue Box galt mit der Meldung zu Staffel 1 als erledigt.
       */
       const staffeln =
-        wert?.laut === 'anbieter-gerechnet'
+        NETFLIX_ZAEHLUNG.has(wert?.laut)
           ? [...new Set((wert.staffeln ?? []).filter((st) => st.offen && !st.film).map((st) => Number(st.nr)))].filter(Number.isFinite)
           : []
       return zielVon(a.ziel(schluessel, wert), wert, staffeln)

@@ -135,6 +135,8 @@ const FAELLE: [string, Fall, string, string][] = [
   ['Anderer Anbieter: die Crunchyroll-Messung hebt keinen Netflix-Beleg', wie(900017, { beleg: { spannen: [[1, 1, true]], am: '2026-10-07', platform: 'netflix' }, messung: { ...OVERGEARED.messung, url: 'https://example.org/netflix/900017' } }), '1-1ja', '1@2026-10-07'],
   ['Weg ohne Ja bleibt unberührt', wie(900018, { weg: { dub: undefined } }), '1-1ja', ''],
   ['Messung unter anderer Schreibweise der Adresse: die Serienkennung zählt', wie(900019, { messung: { ...OVERGEARED.messung, url: 'http://www.crunchyroll.com/de/werk' } }), '1-12ja', '12@2026-12-13'],
+  ['Weg mit Namensadresse ohne Kennung: der Bestand kennt sie', wie(900028, { weg: { url: 'http://www.crunchyroll.com/de/werk-900028' }, messung: { ...OVERGEARED.messung, url: 'http://www.crunchyroll.com/de/werk-900028' } }), '1-12ja', '12@2026-12-13'],
+  ['Weg ohne Bereiche: hier nichts zu heben, die Bereiche setzt wie bisher setzeCrBereiche', wie(900029, { weg: { dubRanges: undefined } }), '1-12ja', '12@2026-10-07'],
 ]
 
 let fehler = 0

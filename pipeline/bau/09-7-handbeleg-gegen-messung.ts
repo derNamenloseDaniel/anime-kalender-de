@@ -32,7 +32,7 @@ function blockGehoert(block: CrStaffel, title: Title, titles: Map<number, Title>
   const namen = [title.titleDe, title.titleEn, title.titleRomaji].filter((n): n is string => Boolean(n))
   if (namen.some((n) => gleicherBlock(n, block.name))) return true
   const { nr, kern } = zerlege(block.name)
-  return kern === '' && nr !== null && nr === eigeneStaffel(title, titles)
+  return kern === '' && nr === eigeneStaffel(title, titles)
 }
 
 /**

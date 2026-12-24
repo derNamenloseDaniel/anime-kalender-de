@@ -193,7 +193,7 @@ try {
     'package.json': '{ "type": "module" }',
     'tools/check-logic-vollstaendig.mjs': 'process.exit(1)',
     'pipeline/check-beleg-href.ts': 'process.exit(3)',
-    'tools/stumme-pfade.mjs': "import { existsSync } from 'node:fs'\nif (process.argv.includes('--liste')) {\n  console.log(['tools/neu.mjs: 1 no-empty', 'tools/alt.mjs: 2 no-empty', ...Array.from({ length: 12 }, (_, i) => 'fuell' + i)].join(String.fromCharCode(10)))\n  process.exit(0)\n}\nif (existsSync('tools/neu.mjs')) {\n  console.error('✖ Neue stumme catch-Blöcke ' + process.argv.slice(2).join(' '))\n  for (let i = 0; i < 12; i++) console.error('danach ' + i)\n  process.exit(1)\n}",
+    'tools/stumme-pfade.mjs': "import { existsSync } from 'node:fs'\nif (process.argv.includes('--liste')) {\n  console.log(['tools/neu.mjs: 1 no-empty', 'tools/alt.mjs: 2 no-empty', ...Array.from({ length: 12 }, (_, i) => 'fuell' + i)].join(String.fromCharCode(10)))\n  process.exit(0)\n}\nif (process.argv.slice(3).some((f) => !existsSync(f))) process.exit(1)\nif (existsSync('tools/neu.mjs')) {\n  console.error('✖ Neue stumme catch-Blöcke ' + process.argv.slice(2).join(' '))\n  for (let i = 0; i < 12; i++) console.error('danach ' + i)\n  process.exit(1)\n}",
     'tools/shared-ungetestet.mjs': "if (process.argv.includes('--liste')) console.log('tools/neu.mjs: nie zeigen')\nfor (let i = 0; i < 9; i++) console.error('zeile' + i)\nconsole.error('Paket fehlt')\nconsole.error('✖ Folgefehler')\nprocess.exit(2)",
   })
   git('branch', '-f', 'basis', 'HEAD')

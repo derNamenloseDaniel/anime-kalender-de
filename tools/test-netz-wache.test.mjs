@@ -92,7 +92,8 @@ try {
   assert.equal(benannt('tools/schlecht.mjs').status, 1)
   assert.equal(benannt('tools/gut.mjs').status, 0, 'eine abgesicherte Datei: grün, trotz veralteter Ausnahme')
   assert.equal(benannt('pipeline/ohne-browser.ts').status, 0, 'keine Datei mit Browser: grün')
-  assert.equal(pruefe(join(wurzel, 'gibt-es-nicht'), {}).browser, 0, 'fehlende Bereiche zählen leer')
+  const leer = pruefe(join(wurzel, 'gibt-es-nicht'))
+  assert.deepEqual([leer.browser, leer.veraltet], [0, Object.keys(AUSNAHMEN)], 'fehlende Bereiche zählen leer; ohne Angabe gelten die eigenen Ausnahmen')
 
   for (const p of ['tools/schlecht.mjs', 'pipeline/online.ts', 'extension/lader.cjs', 'web/src/lade.tsx']) rmSync(join(wurzel, p))
   const gruen = lauf(wurzel)

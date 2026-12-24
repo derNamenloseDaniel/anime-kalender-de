@@ -32,6 +32,10 @@ assert.deepEqual(args(['web/src/a.tsx', 'tools/b.test.mjs', 'pipeline/c.mjs', 'e
 assert.deepEqual(args(['web/srcx/a.ts', 'shared/b.ts', 'extension/unter/c.js', 'tools/d.json', 'docs/e.md']), [])
 assert.equal(lintLaeufe(befehle, ['tools/a.mjs'])[0].name, 'eslint -c eslint.mjs-skripte.config.js pipeline tools')
 
+// Ziel mit Schrägstrich am Ende und mit Punkt im Namen
+const ziele = lintLaeufe([{ optionen: [], ziele: ['tools/', 'x/a.js'] }], ['tools/a.mjs', 'x/a.js', 'x/abjs.js'])
+assert.deepEqual(ziele[0].args, ['--no-warn-ignored', 'tools/a.mjs', 'x/a.js'])
+
 // Netz-Wächter: nur Code-Dateien; ändert sich er selbst oder seine Ausnahmenliste, alle Dateien
 const netz = (geaendert, vorhanden = geaendert) => netzLaeufe(geaendert, vorhanden).map((l) => l.args)
 assert.deepEqual(netz(['tools/a.test.mjs', 'docs/b.md', 'web/src/c.tsx']), [['--dateien', 'tools/a.test.mjs', 'web/src/c.tsx']])

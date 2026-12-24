@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
-import { PLATFORMS, type NewsEintrag, type Release, type Title } from '@shared/types.ts'
-import { loadNews, type Dataset } from '../../lib/data.ts'
+import { PLATFORMS, type GeschichteEintrag, type NewsEintrag, type Release, type Title } from '@shared/types.ts'
+import { loadGeschichte, loadNews, type Dataset } from '../../lib/data.ts'
 import { useLang } from '../../lib/i18n.tsx'
 import { artLabel, datumKurz, newsSatz } from '../../lib/news-text.ts'
 import { NEWS_FARBE, NEWS_PUNKT } from '../news-farben.ts'
@@ -9,14 +9,16 @@ import { QuellenKnopf } from '../beleg-dialog.tsx'
 import { Klapptext } from '../klapptext.tsx'
 import { NachtragText } from '../news-nachtrag.tsx'
 import { todayIso } from '@shared/time.ts'
-import { laeuftFuerSlug, meldungenImPanel, trenneUeberholte, type Zeile } from './neuigkeiten-regeln.ts'
+import { laeuftFuerSlug, meldungenImPanel, mitGeschichte, trenneUeberholte, type Zeile } from './neuigkeiten-regeln.ts'
+import { GeschichteZeile } from './geschichte-zeile.tsx'
 import { hostVon, istLink } from '@shared/quelle.ts'
 import { GlockeZeichen, PanelKarte } from './panel-karte.tsx'
 import { ErstausgabeZeile } from './erstausgabe-zeile.tsx'
 import { erstausgabeNeuigkeitTitel } from './antwort-regeln.ts'
 
-/** Wie viele Meldungen ohne Aufklappen zu sehen sind. */
+/** Wie viele Meldungen ohne Aufklappen zu sehen sind; mit belegter Geschichte fünf (Start, Disc, Abgang, Rückkehr, Messung gehören zusammen). */
 const SICHTBAR = 3
+const SICHTBAR_MIT_GESCHICHTE = 5
 
 const KNOPF = 'mt-2 min-h-11 cursor-pointer rounded-full border border-ak-rand bg-ak-flaeche-2 px-4 text-t3 font-bold text-ak-text transition hover:border-ak-leise'
 const ZEITLEISTE = 'relative flex flex-col gap-3.5 pl-4 before:absolute before:bottom-1 before:left-[3px] before:top-1.5 before:w-px before:bg-ak-rand'
@@ -27,6 +29,7 @@ const ZEITLEISTE = 'relative flex flex-col gap-3.5 pl-4 before:absolute before:b
  */
 export function Neuigkeiten({ data, titelId }: { data: Dataset; titelId: number }) {
   const [liste, setListe] = useState<NewsEintrag[] | null>(null)
+  const geschichte = useGeschichte(titelId)
   useEffect(() => {
     let aktiv = true
     void loadNews().then((l) => aktiv && setListe(l))
@@ -39,31 +42,53 @@ export function Neuigkeiten({ data, titelId }: { data: Dataset; titelId: number 
     [liste, titelId, data],
   )
   const erst = erstausgabeNeuigkeitTitel(data, titelId, todayIso())
-  return <NeuigkeitenKarte data={data} zeilen={zeilen} erst={erst} />
+  return <NeuigkeitenKarte data={data} zeilen={zeilen} erst={erst} geschichte={geschichte} />
+}
+
+/** Die belegte Geschichte des Titels; beim Titelwechsel zuerst leer, eine verspätete Antwort des alten Titels zählt nicht. */
+function useGeschichte(titelId: number): GeschichteEintrag[] {
+  const [geschichte, setGeschichte] = useState<GeschichteEintrag[]>([])
+  useEffect(() => {
+    let aktiv = true
+    setGeschichte([])
+    void loadGeschichte(titelId).then((g) => aktiv && setGeschichte(g))
+    return () => {
+      aktiv = false
+    }
+  }, [titelId])
+  return geschichte
 }
 
 /** Geltende Meldungen stehen offen, zurückgezogene und ersetzte hinter einem Aufklapper am Ende. */
-export function NeuigkeitenKarte({ data, zeilen, erst }: { data: Dataset; zeilen: Zeile[]; erst?: Title }) {
+export function NeuigkeitenKarte({ data, zeilen, erst: erstausgabe, geschichte = [] }: { data: Dataset; zeilen: Zeile[]; erst?: Title; geschichte?: GeschichteEintrag[] }) {
   const { t } = useLang()
   const [alle, setAlle] = useState(false)
   const [alt, setAlt] = useState(false)
-  if (!zeilen.length && !erst) return null
+  /* Die Disc steht schon in der Geschichte: die Zeile zur Erstausgabe wäre dieselbe Auskunft. */
+  const erst = geschichte.some((g) => g.art === 'disc') ? undefined : erstausgabe
+  if (!zeilen.length && !erst && !geschichte.length) return null
   const { gueltig, ueberholt } = trenneUeberholte(zeilen)
-  const gezeigt = alle ? gueltig : gueltig.slice(0, SICHTBAR)
+  const posten = mitGeschichte(gueltig, geschichte)
+  const sichtbar = geschichte.length ? SICHTBAR_MIT_GESCHICHTE : SICHTBAR
+  const gezeigt = alle ? posten : posten.slice(0, sichtbar)
   return (
-    <PanelKarte symbol={<GlockeZeichen />} titel={t('detail.neuigkeiten')} zaehler={gueltig.length + (erst ? 1 : 0)} akzent="info">
+    <PanelKarte symbol={<GlockeZeichen />} titel={t('detail.neuigkeiten')} zaehler={posten.length + (erst ? 1 : 0)} akzent="info">
       {/* Zeitleiste: ein senkrechter Strich, je Meldung ein farbiger Punkt in der Farbe ihrer Art. */}
       {(gezeigt.length > 0 || erst) && (
         <ul className={ZEITLEISTE}>
-          {gezeigt.map((z, i) => (
-            <NeuigkeitZeile key={`${z.am}-${z.m.art}-${i}`} z={z} data={data} />
-          ))}
-          {erst && (alle || gueltig.length < SICHTBAR) && <ErstausgabeZeile title={erst} />}
+          {gezeigt.map((p, i) =>
+            p.eintrag ? (
+              <GeschichteZeile key={`${p.am}-${p.eintrag.art}-${i}`} e={p.eintrag} />
+            ) : (
+              <NeuigkeitZeile key={`${p.am}-${p.meldung.m.art}-${i}`} z={p.meldung} data={data} />
+            ),
+          )}
+          {erst && (alle || posten.length < sichtbar) && <ErstausgabeZeile title={erst} />}
         </ul>
       )}
-      {gueltig.length > SICHTBAR && (
+      {posten.length > sichtbar && (
         <button type="button" onClick={() => setAlle(!alle)} aria-expanded={alle} className={KNOPF}>
-          {alle ? t('filter.showLess') : t('detail.neuigkeitenAlle', { n: gueltig.length })}
+          {alle ? t('filter.showLess') : t('detail.neuigkeitenAlle', { n: posten.length })}
         </button>
       )}
       {ueberholt.length > 0 && (

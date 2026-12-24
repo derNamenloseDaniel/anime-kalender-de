@@ -4,7 +4,7 @@ import { resolve } from 'node:path'
 import { ladeHandbelege, type DubCheck } from '../../pipeline/lib/dub-confirmed.ts'
 import { ladeKatalogBelegEintraege, type KatalogBelegEintrag } from '../../pipeline/lib/katalog-belege.ts'
 import { berlinToUtc, toIsoDate, todayIso, utcZeitInBerlin } from '../../shared/time.ts'
-import type { DiscAusgabe } from '../../shared/types.ts'
+import type { DiscAusgabe, Geschichten } from '../../shared/types.ts'
 import { ladeBestand, WURZEL, type Bestand } from './laden.ts'
 
 /** Die Folgenliste eines Titels (`public/data/folgen/<id>.json`), soweit die Staffel-Reiter sie lesen. */
@@ -22,6 +22,8 @@ export interface SeitenBestand extends Bestand {
   folgenListe?: (titelId: number) => FolgenListeKurz | undefined
   /** Disc-Ausgaben je Titel (`public/data/disc/*.json`), wie der Disc-Reiter sie lädt. */
   discAusgaben?: Record<number, DiscAusgabe[]>
+  /** Belegte Geschichte je Titel (`public/data/geschichte.json`), wie das Panel sie lädt. */
+  geschichten?: Geschichten
   /** Weitere Namen je Titel, die die Suche kennt (`public/data/synonyme.json`). */
   synonyme?: Record<number, string[]>
   /** Der Sammelfeed des Kalender-Abos (`public/data/feeds/all.ics`). */
@@ -51,6 +53,7 @@ export function ladeSeitenBestand(heute = todayIso()): SeitenBestand {
     handbelege: ladeHandbelege(),
     folgenListe: (id) => liesJson<FolgenListeKurz>(`folgen/${id}.json`),
     discAusgaben: ladeDiscAusgaben(),
+    geschichten: liesJson('geschichte.json'),
     synonyme: liesJson('synonyme.json'),
     aboFeed: liesText('feeds/all.ics'),
   }

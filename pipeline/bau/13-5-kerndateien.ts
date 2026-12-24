@@ -21,6 +21,7 @@ import { alsMeldung } from '../lib/anime2you-uebernahme.ts'
 import type { GespeicherterVorschlag } from '../lib/anime2you-bestand.ts'
 import { baueNews, type NewsHistorie } from '../lib/news.ts'
 import { traegeAltbestandEin, vorigeWatchAdressen } from '../lib/news-altbestand.ts'
+import { ladeGeschichten, ohneWiderlegteErstmaligkeit } from '../lib/titel-geschichte.ts'
 import { omuTitelAusKatalog, ohneUntertitelMeldungen } from '../lib/news-omu.ts'
 import { belegeFuerAlle, type BelegGedaechtnis } from '../lib/beleg-lesung.ts'
 import { entdoppeleUndMelde } from '../lib/beleg-anbieter.ts'
@@ -91,7 +92,9 @@ export function schreibeKernUndNews({ releases, events, titles, meta, bekannteSe
       /* Das zuvor ausgelieferte `news.json` speist beim ersten Lauf den Verlauf. */
       ladeVorstand<NewsEintrag[]>(`${OUT}/news.json`), omuTitelAusKatalog(OUT), nurOriginaltonAdressen(),
     ), readJson<BelegGedaechtnis>('data/beleg-lesungen.json', {}))))
-    const sichtbar = ohneUntertitelMeldungen(meldungen)
+    const geschichten = ladeGeschichten()
+    writeJson(`${OUT}/geschichte.json`, geschichten)
+    const sichtbar = ohneWiderlegteErstmaligkeit(ohneUntertitelMeldungen(meldungen), geschichten)
     writeJson(`${OUT}/news.json`, sichtbar)
     newsFuerRss = sichtbar
     setzeVerlaufEin(newsHistorie, gehalten)

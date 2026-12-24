@@ -8,6 +8,33 @@ import type { PlatformId } from './types.ts'
 import type { TaktArt } from './takt.ts'
 export type NewsArt = 'neu' | 'folgen' | 'angekuendigt' | 'disc' | 'kino' | 'verspaetet' | 'nachgereicht' | 'nachgetragen' | 'rhythmus' | 'takt' | 'offiziell' | 'aktion'
 
+/**
+ * **Vergangenes eines Titels** (Issue 7938): nur im Panel des Titels. Eigene Arten statt `NewsArt`, damit nichts davon in News-Liste,
+ * Newsletter, Push oder ICS geraten kann: Altes ist dort keine Neuigkeit. Quelle `data/titel-geschichte.yaml`, Ausgabe `geschichte.json`.
+ */
+export type GeschichteArt = 'lief' | 'abgang' | 'rueckkehr' | 'disc' | 'messung'
+
+export interface GeschichteEintrag {
+  art: GeschichteArt
+  /** Ereignistag (bei `spaetestens` der Tag, an dem wir es bemerkt haben). */
+  am: string
+  spaetestens?: true
+  /** Bei `abgang`: die Quelle nennt nur eine Frist; `am` ist gerechnet und wird nur ungefähr gezeigt. */
+  etwa?: true
+  platform?: PlatformId
+  kanal?: string
+  /** Bei `disc`: das Medium („Blu-ray“). */
+  ausgabe?: string
+  /** Bei `messung`: die einzige Tonspur, die die Anbieterseite führt („Japanisch“). */
+  ton?: string
+  /** Bei `messung`: Ereignistag des Eintrags, den sie widerlegt; sie steht darunter. */
+  widerlegt?: string
+  beleg: NewsBeleg
+}
+
+/** `geschichte.json`: Titelkennung → Einträge in Anzeigereihenfolge. */
+export type Geschichten = Record<number, GeschichteEintrag[]>
+
 /** Worum es einer freigegebenen Meldung der offiziellen Website geht (Art `offiziell`). */
 export type OffiziellKategorie = 'staffel' | 'film' | 'synchro' | 'termin'
 
@@ -58,6 +85,8 @@ export interface NewsMeldung {
   kanal?: string
   /** Bei `neu`: ein weiterer Anbieter, nicht die erste Synchro des Titels (18.09.2026). */
   weiterer?: boolean
+  /** Bei `neu`: die Geschichte belegt einen früheren deutschen Stream, beim selben Anbieter (`gleich`) oder einem anderen; dann nie „erstmals“. */
+  frueher?: 'gleich' | 'anderer'
   /** Bei `neu` und `angekuendigt` (Streaming): Jahre seit dem japanischen Start (ab fünf) — „Nach 14 Jahren endlich …"; `discSeitText`: so lange gibt es die deutsche Fassung schon auf Disc („4 Monaten"). */
   jahre?: number; discSeitText?: string
   /** Bei `angekuendigt` mit `kanal`: der Anbieter führt den Titel schon zum Kauf/zur Leihe, der Kanal-Start ist ein neuer Weg (Abo), kein Erststart (`shared/kanal-start.ts`, 03.11.2026). */

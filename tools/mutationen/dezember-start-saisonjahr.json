@@ -1,5 +1,5 @@
 [
-  {"name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["npx tsx pipeline/check-invarianten.ts", "npx tsx tools/daten-detektiv-regeln-termine-b.test.mjs"]},
+  {"name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["npx tsx pipeline/check-invarianten.ts", "npx tsx tools/daten-detektiv-regeln-termine-b.test.mjs", "node tools/pr-datenbilanz-prozess.test.mjs"]},
   {"name": "Starttag nicht gelesen", "aenderungen": [{"datei": "pipeline/lib/invarianten.ts", "suche": "if (t.jpStartTag) return r.year", "ersetze": "if (false) return r.year"}], "tests": ["npx tsx pipeline/check-invarianten.ts"]},
   {"name": "Starttag: Saisonjahr zählt", "aenderungen": [{"datei": "pipeline/lib/invarianten.ts", "suche": "Math.min(t.jpYear, Number(t.jpStartTag.slice(0, 4)))", "ersetze": "t.jpYear"}], "tests": ["npx tsx pipeline/check-invarianten.ts"]},
   {"name": "Starttag: verschärft über das Saisonjahr", "aenderungen": [{"datei": "pipeline/lib/invarianten.ts", "suche": "Math.min(t.jpYear, Number(t.jpStartTag.slice(0, 4)))", "ersetze": "Number(t.jpStartTag.slice(0, 4))"}], "tests": ["npx tsx pipeline/check-invarianten.ts"]},
@@ -11,5 +11,6 @@
   {"name": "Ohne Japanjahr gemeldet", "aenderungen": [{"datei": "pipeline/lib/invarianten.ts", "suche": "if (!t.jpYear) return false", "ersetze": "if (!t.jpYear) return true"}], "tests": ["npx tsx pipeline/check-invarianten.ts"]},
   {"name": "Bau ruft die Regel nicht", "aenderungen": [{"datei": "pipeline/lib/invarianten.ts", "suche": "r.titleId >= 0 && vorJapanStart(r, t)", "ersetze": "r.titleId >= 0 && false"}], "tests": ["npx tsx pipeline/check-invarianten.ts"]},
   {"name": "Bau nimmt westliche mit", "aenderungen": [{"datei": "pipeline/lib/invarianten.ts", "suche": "if (t && !t.westlich && r.titleId >= 0 && vorJapanStart", "ersetze": "if (t && r.titleId >= 0 && vorJapanStart"}], "tests": ["npx tsx pipeline/check-invarianten.ts"]},
-  {"name": "Detektiv vergleicht nur das Jahr", "aenderungen": [{"datei": "tools/daten-detektiv/regeln-termine.ts", "suche": "if (vorJapanStart(r, t)) treffer", "ersetze": "if (r.year < t.jpYear) treffer"}], "tests": ["npx tsx tools/daten-detektiv-regeln-termine-b.test.mjs"]}
+  {"name": "Detektiv vergleicht nur das Jahr", "aenderungen": [{"datei": "tools/daten-detektiv/regeln-termine.ts", "suche": "if (vorJapanStart(r, t)) treffer", "ersetze": "if (r.year < t.jpYear) treffer"}], "tests": ["npx tsx tools/daten-detektiv-regeln-termine-b.test.mjs"]},
+  {"name": "Datenbilanz: Basis baut streng", "aenderungen": [{"datei": "tools/pr-datenbilanz.mjs", "suche": ", env: { ...process.env, BAU_VERGLEICH: '1' }", "ersetze": ""}], "tests": ["node tools/pr-datenbilanz-prozess.test.mjs"]}
 ]

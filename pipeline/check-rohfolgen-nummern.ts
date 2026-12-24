@@ -11,7 +11,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { bearbeiteGruppe, type ZuordnerKontext } from './lib/rohfolgen-ordnen.ts'
-import { nummernLageAus, zuordnungNachNummer, type NummernLage } from './lib/rohfolgen-nummern.ts'
+import { mitNummernRueckfall, nummernLageAus, zuordnungNachNummer, type NummernLage } from './lib/rohfolgen-nummern.ts'
 import { anbieterFolgeAus } from './lib/folgen-datum.ts'
 import { sammleAnker } from '../shared/folgen-anker.ts'
 import type { AsFolgeRoh } from '../shared/folgen-zuordnung.ts'
@@ -153,6 +153,17 @@ const direkt = (lage: NummernLage) => zuordnungNachNummer(zehn(), zehn().map(anb
 gleich('Lage passt', direkt({ staffel: 3, seiten: 1 })?.length, 10)
 gleich('keine Seite bekannt', direkt({ staffel: 3, seiten: 0 }), OFFEN)
 gleich('Staffel unbekannt', zuordnungNachNummer(zehn(() => ({ staffel_nr: undefined as never })), zehn().map(anbieterFolgeAus), TITEL[2]!, [], { staffel: undefined, seiten: 1 }), OFFEN)
+
+
+/* Der Rückfall ersetzt nur ein „offen“; jeder andere Entscheid bleibt, wie er ist. */
+const gruppe = { liste: zehn(), anbieter: zehn().map(anbieterFolgeAus), titel: TITEL[2]!, ak: { listen: [] } }
+const passend = () => ({ staffel: 3, seiten: 1 })
+const offen = { art: 'offen' as const, grund: 'x' }
+const titelBeleg = { art: 'titel' as const }
+gleich('offen wird zu Folgen über die Nummer', mitNummernRueckfall(offen, gruppe, passend).art, 'folgen')
+gleich('Titelbeleg bleibt', mitNummernRueckfall(titelBeleg, gruppe, passend), titelBeleg)
+gleich('ohne Lage bleibt es offen', mitNummernRueckfall(offen, gruppe, undefined), offen)
+gleich('Bedingung verfehlt: bleibt offen', mitNummernRueckfall(offen, gruppe, () => ({ staffel: 3, seiten: 2 })), offen)
 
 if (fehler) process.exit(1)
 console.log('check-rohfolgen-nummern: Anlassfall über die Nummer zugeordnet, Gegenfälle bleiben offen.')

@@ -5,7 +5,7 @@
 import assert from 'node:assert/strict'
 import type { Quelle, Release, Title } from '../shared/types.ts'
 import { baueNews } from './lib/news.ts'
-import { belegZumTermin, vorneweg } from './lib/news-beleg-termin.ts'
+import { belegeNachTermin, belegZumTermin, vorneweg } from './lib/news-beleg-termin.ts'
 
 const HEUTE = '2026-12-23'
 const TAG = '2027-02-12'
@@ -54,6 +54,10 @@ fall('andere Arten bleiben bei der bisherigen Wahl', () => meldung([alt, neu(B, 
 
 fall('ohne Termin gibt es keinen Beleg zum Termin', () => belegZumTermin({ releaseType: 'disc', schedule: {}, sources: [], quellen: [q(B, {})] } as unknown as Release), undefined)
 fall('vorneweg reiht nur um', () => vorneweg([{ url: A }, { url: B }, { url: C }], C).map((x) => x.url), [C, A, B])
+fall('belegeNachTermin: nur Discs mit Beleg, Schlüssel aus Slug und Tag', () => [...belegeNachTermin([
+  { slug: 'a', releaseType: 'disc', schedule: { firstEpisodeDate: TAG }, sources: [B], quellen: [neu(B, '2026-12-19')] },
+  { slug: 'b', releaseType: 'disc', schedule: { firstEpisodeDate: TAG }, sources: [A], quellen: [alt] },
+] as unknown as Release[])], [[`a|${TAG}`, B]])
 
 console.log(fehler ? `${fehler} Fälle rot` : `Beleg zum Termin: alle Fälle grün (Stand ${HEUTE})`)
 process.exit(fehler ? 1 : 0)

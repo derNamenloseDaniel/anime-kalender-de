@@ -13,6 +13,9 @@
  * Dasselbe gilt für die Fälle, die `verdacht.mjs` aus den Belegen selbst ableitet: JustWatch nennt Deutsch gegen unser Nein, und eine
  * Synchro, die noch läuft (24.12.2026, Descendants: viermal gleich gemeldet, der Beleg blieb auf dem 11.10. stehen).
  *
+ * **Jeder Grund der Prime-Prüfliste zählt** (Issue 8047, Heidi und Wickie): fällige oder nur gemeldete Termine (`prime-faellig.mjs`) und alle
+ * Verdachtsfälle von `verdacht.mjs` ab deren Antworttag. Bis dahin verwarf der Lauf die gleiche Meldung, und der Titel blieb stehen.
+ *
  * Ein jüngerer Beleg mit anderem Urteil (`dub`, `available`, Folgenbereiche) darf durch eine Datumsänderung nicht wieder obenauf
  * liegen; ein jüngerer mit gleichem Urteil hindert nicht. Bis 07.12.2026 rückte nur der jüngste Beleg des Titels vor: Call of the Night
  * hat zwei Adressen derselben Seite (12.10. und 13.10., beide Deutsch), eine Meldung an der älteren schloss den Verdacht nie.
@@ -20,7 +23,8 @@
 import { readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import yaml from 'js-yaml'
-import { ladeJwAuskunft, laufendeSynchro, widerspruchInDaten } from '../../tools/verdacht.mjs'
+import { antwortAb, ladeJwAuskunft, laufendeSynchro, verdachtsfaelle, widerspruchInDaten } from '../../tools/verdacht.mjs'
+import { primeFaelligSeit } from '../../tools/prime-faellig.mjs'
 import { todayIso } from '../../shared/time.ts'
 import { belegSchluessel } from './dub-confirmed.ts'
 import { JW_ABO_PLATTFORMEN } from './jw-deutsch-seit.ts'
@@ -57,6 +61,16 @@ function abgeleiteteFaelle(datenOrdner: string): { id: number; plattform: string
   )
 }
 
+/** Alles, was die Prime-Prüfliste vorlegt, je Titel mit dem Tag, ab dem eine Meldung es beantwortet; eine fehlende Datei nimmt nur ihre Quelle weg. */
+function primeListenFaelle(datenOrdner: string): { id: number; seit: unknown }[] {
+  const wurzel = dirname(datenOrdner)
+  const bau = (name: string) => oder(() => JSON.parse(readFileSync(join(wurzel, 'public', 'data', name), 'utf8')), [])
+  const belege = oder(() => (yaml.load(readFileSync(join(datenOrdner, 'dub-confirmed.yaml'), 'utf8')) ?? []) as Parameters<typeof primeFaelligSeit>[3], [])
+  const faellig = oder(() => [...primeFaelligSeit(bau('events.json'), bau('releases.json'), todayIso(), belege)], [])
+  const verdacht = oder(() => [...verdachtsfaelle(wurzel, 'primevideo')], [])
+  return [...faellig.map(([id, seit]) => ({ id, seit })), ...verdacht.map(([id, fall]) => ({ id, seit: antwortAb(fall).antwortAb }))]
+}
+
 /** `seit` der offenen Wiedervorlagen im Datenordner: `erneut-melden.yaml`, `tonspur-verdacht.json` und die abgeleiteten Fälle; ohne Dateien leer. */
 export function ladeWiedervorlageSeit(datenOrdner: string): Map<string, string> {
   const raus = new Map<string, string>()
@@ -76,6 +90,7 @@ export function ladeWiedervorlageSeit(datenOrdner: string): Map<string, string> 
     /* Ohne Datei kein Verdacht. */
   }
   for (const f of abgeleiteteFaelle(datenOrdner)) merke(paar(f.id, f.plattform), f.seit)
+  for (const f of primeListenFaelle(datenOrdner)) merke(paar(f.id, 'primevideo'), f.seit)
   return raus
 }
 

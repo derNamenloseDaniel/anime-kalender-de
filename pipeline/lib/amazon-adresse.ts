@@ -111,6 +111,9 @@ const KANAL_NAMEN: Record<string, string> = {
   maxde: 'HBO Max',
 }
 
+/** Der Kanalname, wie ihn ein Artikel schreibt („Aniverse“, „RTL+“); unbekannt = `undefined`. */
+export const kanalNameAusText = (text: string): string | undefined => Object.values(KANAL_NAMEN).find((n) => n.toLowerCase() === text.trim().toLowerCase())
+
 /** Anzeigename eines Kanals zu seiner Kennung („rtlde“ → „RTL+“); unbekannt = `undefined`. */
 export const kanalNameVon = (kennung: string): string | undefined => (Object.hasOwn(KANAL_NAMEN, kennung) ? KANAL_NAMEN[kennung] : undefined)
 

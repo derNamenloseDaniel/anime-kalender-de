@@ -67,20 +67,21 @@ export function erneutVorgelegte(text, adresse) {
   const liste = JSON.parse(text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1))
   return Object.entries(liste)
     .filter(([, x]) => x.wiedervorlage || x.erneut)
-    .map(([k, x]) => ({ url: adresse(k, x), titel: x.titel, grund: x.wiedervorlage ?? x.erneut, ab: x.antwortAb ?? x.seit ?? x.faellig }))
+    .map(([k, x]) => ({ url: adresse(k, x), titel: x.titel, grund: x.wiedervorlage ?? x.erneut, ab: x.antwortAb ?? x.seit ?? x.faellig, ...(x.auch ? { auch: x.auch } : {}) }))
     .filter((e) => e.url)
 }
 
 /**
  * **Gemeldet, aber wieder auf der Liste** (24.12.2026): Descendants kam viermal zurück, obwohl jede Meldung ankam. Kein Lauf wurde rot,
  * gefunden hat es Daniel. Befund ist ein Eintrag, zu dem seit dem Tag, ab dem eine Meldung ihn beantwortet, eine Meldung vorliegt, die älter
- * als `stunden` ist: Der Bestandslauf hatte Zeit, sie zu übernehmen. `antworten`: Adresse → Antwort von `?gemeldet-liste=`.
+ * als `stunden` ist: Der Bestandslauf hatte Zeit, sie zu übernehmen. `antworten`: Adresse → Antwort von `?gemeldet-liste=`. Gezählt wird auch
+ * jede andere Adresse derselben Seite (`auch`, Issue 8047): Die Meldung kommt nicht immer unter der Adresse der Liste an.
  */
 export function gemeldetUndTrotzdemOffen(eintraege, antworten, jetzt, stunden) {
   const grenze = new Date(jetzt - stunden * 36e5).toISOString()
   return eintraege.flatMap((e) => {
     if (!e.ab) return []
-    const am = (antworten[e.url]?.paare ?? []).map((p) => p.am).filter((t) => t && t.slice(0, 10) >= e.ab && t < grenze).sort().at(-1)
+    const am = [e.url, ...(e.auch ?? [])].flatMap((u) => antworten[u]?.paare ?? []).map((p) => p.am).filter((t) => t && t.slice(0, 10) >= e.ab && t < grenze).sort().at(-1)
     return am ? [{ ...e, am }] : []
   })
 }

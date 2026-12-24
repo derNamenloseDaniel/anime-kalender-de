@@ -163,6 +163,10 @@ for (const [mehr, tage] of [
   [{ antwortAb: undefined, faellig: '2026-12-01' }, [vorStunden(48)]],
 ]) assert.equal(lauf({ zaehlen: ruhig, prueflisten: { disney: { a: vorlage(mehr) } }, gemeldet: { 'https://d/1': tage } }).status, 1, JSON.stringify(mehr))
 
+// Die Meldung liegt unter einer anderen Adresse derselben Seite (`auch`, Issue 8047): Die Wache fragt sie mit.
+const schwester = lauf({ zaehlen: ruhig, prueflisten: { amazon: { B0: vorlage({ url: 'https://a/1', auch: ['https://a/2'] }) } }, gemeldet: { 'https://a/2': [vorStunden(48)] } })
+assert.equal(schwester.status, 1, schwester.stdout + schwester.stderr)
+
 // Mehr als eine Anfrage (41 Titel): auch der letzte wird gefragt. Auskunft gestört: rot mit Zahl, nicht still grün.
 const vieleVorlagen = Object.fromEntries(Array.from({ length: 41 }, (_, i) => [i, vorlage({ titel: `T${i}`, url: `https://d/${i}` })]))
 const letzter = lauf({ zaehlen: ruhig, prueflisten: { disney: vieleVorlagen }, gemeldet: { 'https://d/40': [vorStunden(48)] } })

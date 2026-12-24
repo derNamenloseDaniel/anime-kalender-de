@@ -15,6 +15,8 @@ import type { Release, Title } from '../shared/types.ts'
 import { todayIso } from '../shared/time.ts'
 import { loadDubChecks } from './lib/dub-confirmed.ts'
 import { mitHandGrund } from './lib/pillen-luecken-hand.ts'
+import { leseZugeordnet } from './lib/prime-meldung-riegel.ts'
+import { schwesterSeiten } from '../tools/prime-schwester-seiten.mjs'
 
 const ANBIETER = ['netflix', 'primevideo', 'disneyplus']
 const heute = todayIso()
@@ -51,6 +53,7 @@ const je = releasesJeTitel()
 const alle = mitHandGrund(
   titel.flatMap((t) => luecken(t, je.get(t.id) ?? [])),
   loadDubChecks(),
+  schwesterSeiten(leseZugeordnet<{ titleId: number; seite?: string | null; asin?: string | null }>()),
 )
 writeJson('data/pillen-luecken.json', alle)
 log(`${alle.filter((l) => l.handGrund).length} davon auf der Handliste (eine Meldung ohne Folgennummern schließt sie nie)`)

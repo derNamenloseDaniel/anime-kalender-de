@@ -1,0 +1,10 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["node tools/klick-wenn-ruhig.test.mjs"] },
+  { "name": "klick: sofort beim ersten Messwert (alte Fehlerzeile)", "datei": "tools/klick-wenn-ruhig.mjs", "suche": "p?.oben && vorher?.oben && p.x === vorher.x && p.y === vorher.y", "ersetze": "p?.oben", "tests": ["node tools/klick-wenn-ruhig.test.mjs"] },
+  { "name": "klick: Überlagerung egal", "datei": "tools/klick-wenn-ruhig.mjs", "suche": "p?.oben && vorher?.oben &&", "ersetze": "p && vorher &&", "tests": ["node tools/klick-wenn-ruhig.test.mjs"] },
+  { "name": "klick: waagerechte Bewegung egal", "datei": "tools/klick-wenn-ruhig.mjs", "suche": "p.x === vorher.x &&", "ersetze": "true &&", "tests": ["node tools/klick-wenn-ruhig.test.mjs"] },
+  { "name": "klick: senkrechte Bewegung egal", "datei": "tools/klick-wenn-ruhig.mjs", "suche": "&& p.y === vorher.y)", "ersetze": "&& true)", "tests": ["node tools/klick-wenn-ruhig.test.mjs"] },
+  { "name": "klick: keine Frist, erster Fehlschlag zählt", "datei": "tools/klick-wenn-ruhig.mjs", "suche": "Date.now() >= ende", "ersetze": "vorher !== null", "tests": ["node tools/klick-wenn-ruhig.test.mjs"] },
+  { "name": "klick: fehlender Knopf ohne eigene Meldung", "datei": "tools/klick-wenn-ruhig.mjs", "suche": "assert.ok(p, `", "ersetze": "assert.ok(true, `", "tests": ["node tools/klick-wenn-ruhig.test.mjs"] },
+  { "name": "klick: Überlagerung ohne eigene Meldung", "datei": "tools/klick-wenn-ruhig.mjs", "suche": "assert.ok(p.oben,", "ersetze": "assert.ok(true,", "tests": ["node tools/klick-wenn-ruhig.test.mjs"] }
+]

@@ -164,8 +164,9 @@ const JE_ANFRAGE = 40
 const vorgelegt = PRUEFLISTEN.flatMap(({ datei, adresse }) => (existsSync(datei) ? erneutVorgelegte(readFileSync(datei, 'utf8'), adresse) : []))
 const antworten = {}
 let unbeantwortet = 0
-for (let i = 0; i < vorgelegt.length; i += JE_ANFRAGE) {
-  const teil = vorgelegt.slice(i, i + JE_ANFRAGE).map((e) => e.url)
+const zuFragen = [...new Set(vorgelegt.flatMap((e) => [e.url, ...(e.auch ?? [])]))]
+for (let i = 0; i < zuFragen.length; i += JE_ANFRAGE) {
+  const teil = zuFragen.slice(i, i + JE_ANFRAGE)
   const r = await fetch(`${WORKER}/pruefung?gemeldet-liste=${encodeURIComponent(teil.join(','))}`)
   if (r.ok) Object.assign(antworten, (await r.json()).adressen)
   else unbeantwortet += teil.length

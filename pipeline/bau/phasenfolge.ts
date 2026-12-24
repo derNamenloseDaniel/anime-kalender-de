@@ -39,6 +39,7 @@ export type Phasenergebnis = {
   jpStartAnzeige: ReturnType<typeof baueTitelGemessen>['jpStartAnzeige']
   releases: ReturnType<typeof baueReleases>['releases']
   events: ReturnType<typeof rolleTermineAusMitKomplettabwurf>['events']
+  ohneAngebot: ReturnType<typeof rolleTermineAusMitKomplettabwurf>['ohneAngebot']
   /** Beide Quellen von „tot“ (Handbeleg und Linkprüfung) für Runden nach dem Abschluss. */
   istTot: IstTot
 }
@@ -97,7 +98,7 @@ export function bauePhasenfolge(quellen: ReturnType<typeof ladeQuellen>): Phasen
   })
   haltePunkt('09-synchro', titles)
 
-  const { events, mitStimmen, verschoben } = rolleTermineAusMitKomplettabwurf({ releases, titles, jpStart })
+  const { events, mitStimmen, verschoben, ohneAngebot } = rolleTermineAusMitKomplettabwurf({ releases, titles, jpStart })
   entferneVomKalender(releases, events)
   meldeBilanz({ phase: '10-komplettabwurf', titel: titles.size, releases: releases.length, events: events.length, kuratiert: curated.length })
   haltePunkt('10-komplettabwurf', titles)
@@ -114,6 +115,7 @@ export function bauePhasenfolge(quellen: ReturnType<typeof ladeQuellen>): Phasen
     tmdbTitles,
     mitStimmen,
     verschoben,
+    ohneAngebot,
     verweiseEntfernt,
     titles,
     jpStartAnzeige,

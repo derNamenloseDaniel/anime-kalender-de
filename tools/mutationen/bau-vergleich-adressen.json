@@ -1,0 +1,7 @@
+[
+  {"name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["node tools/bau-vergleich-daten.test.mjs"]},
+  {"name": "daten.mjs:98 Adressen aus Bauschritten zurückgefüttert (alte Zeile)", "aenderungen": [{"datei": "tools/bau-vergleich-daten.mjs", "suche": "germanizeUrl(s.platform, s.url) === s.url", "ersetze": "true", "zeile": 98}], "tests": ["node tools/bau-vergleich-daten.test.mjs"]},
+  {"name": "daten.mjs:98 Filter umgekehrt", "aenderungen": [{"datei": "tools/bau-vergleich-daten.mjs", "suche": "germanizeUrl(s.platform, s.url) === s.url", "ersetze": "germanizeUrl(s.platform, s.url) !== s.url", "zeile": 98}], "tests": ["node tools/bau-vergleich-daten.test.mjs"]},
+  {"name": "daten.mjs:98 nur Crunchyroll gefiltert", "aenderungen": [{"datei": "tools/bau-vergleich-daten.mjs", "suche": "germanizeUrl(s.platform, s.url) === s.url", "ersetze": "(s.platform !== 'crunchyroll' || germanizeUrl(s.platform, s.url) === s.url)", "zeile": 98}], "tests": ["node tools/bau-vergleich-daten.test.mjs"]},
+  {"name": "daten.mjs:99 entfernte Verweise fallen weg", "aenderungen": [{"datei": "tools/bau-vergleich-daten.mjs", "suche": "...vonAniList.map((s) => verweis(s.platform, s.url)), ...zurueck", "ersetze": "...vonAniList.map((s) => verweis(s.platform, s.url))", "zeile": 99}], "tests": ["node tools/bau-vergleich-daten.test.mjs"]}
+]

@@ -152,7 +152,7 @@ const wegSchluessel = (name: string): string | undefined => {
 }
 
 /** Widerlegt heißt auch: keine Pille für den Kanal, weder als Bezugsweg noch als Kanalname am Prime-Weg. */
-function entferneKanalWege(titles: ReadonlyMap<number, Title>, widerlegt: readonly Release[], bleiben: readonly Release[]): void {
+export function entferneKanalWege(titles: ReadonlyMap<number, Title>, widerlegt: readonly Release[], bleiben: readonly Release[]): void {
   for (const r of widerlegt) {
     const titel = titles.get(r.titleId)
     /* Trägt ein anderer Release denselben Titel im selben Kanal, bleiben die Wege. */
@@ -165,7 +165,10 @@ function entferneKanalWege(titles: ReadonlyMap<number, Title>, widerlegt: readon
   }
 }
 
-/** Trägt `gemeldet` an Releases, Terminen und den Wegen, für die es nichts Bestätigtes gibt; `widerlegt` zählt in der Kennzahl mit. */
+/**
+ * Trägt `gemeldet` an Releases, Terminen und den Wegen, für die es nichts Bestätigtes gibt; `widerlegt` zählt in der Kennzahl mit.
+ * Erst aufrufen, wenn Terminadressen und `dubBeleg` stehen: Beide entscheiden über „bestätigt“ (24.12.2026, 29 von 73 Marken waren falsch).
+ */
 export function kennzeichneGemeldet(
   { releases, events, titles, widerlegt = [] }: { releases: Release[]; events: ReleaseEvent[]; titles: ReadonlyMap<number, Title>; widerlegt?: readonly Release[] },
   belege: readonly StandBeleg[],
@@ -176,7 +179,6 @@ export function kennzeichneGemeldet(
     for (const quelle of magazineVon(r.sources)) (kennzahl[quelle] ??= { gemeldet: 0, bestaetigt: 0, widerlegt: 0 })[stand]++
   }
   for (const r of widerlegt) zaehle(r, 'widerlegt')
-  entferneKanalWege(titles, widerlegt, releases)
   const quelleJeSlug = new Map<string, string>()
   const offenJeTitel = new Map<number, Map<string, string>>()
   const bestaetigtJeTitel = new Map<number, Set<string>>()

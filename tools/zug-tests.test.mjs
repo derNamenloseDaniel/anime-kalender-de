@@ -8,6 +8,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { neueBuehne, testUmgebung } from './zug-tests-buehne.mjs'
+import { PLAETZE } from './zug-tests-lauf.mjs'
 import { FRISCH_MS, GEGENPROBE_MS, TESTS_FRIST_MS, fahreImKind, istFrisch, zugTestsTor } from './zug-tests.mjs'
 
 let fehler = 0
@@ -131,7 +132,7 @@ const text = (u) => u.zeilen.join('\n')
 
 // --- Frei ------------------------------------------------------------------------------------------------------------------------------------
 {
-  const harmlos = commit(quelle, basis, 'harmlos', { 'shared/pille.ts': "export const startTag = (): string => 'stream' // gleich\n" })
+  const harmlos = commit(quelle, basis, 'harmlos', { 'shared/pille.ts': "export const startTag = (): string => 'str' + 'eam'\n" })
   const { tor, laeufe, buehne } = aufbau(pr7788, harmlos)
   const u = tor(harmlos)
   pruefe('verträglicher PR an derselben Datei: frei nach einem Durchgang', u.art === 'frei' && laeufe.length === 1 && u.zeilen.join() === '2 von 2 Prüfungen auf zug + PR grün', { u, laeufe })
@@ -149,6 +150,52 @@ const text = (u) => u.zeilen.join('\n')
   pruefe('Kopf enthält die zug-Spitze: frei, git wird nicht gefragt', JSON.stringify(tor(pr7795)) === '{"art":"frei","zeilen":[]}' && gelesen.length === 0, gelesen)
 }
 
+// --- Dateien, deren Änderung für andere nichts ändert (PR 7918: ein `export` in shared/logic.ts) ------------------------------------------------
+{
+  // zug bringt die zwei Prüfungen aus 7788 und eine, die den Text der Pille liest
+  const zug = commit(quelle, pr7788, 'mit-text', { [LISTE]: `${WIE_7788[LISTE]}tools/text.test.ts\n`, 'tools/text.test.ts': "import './sicht.ts'\nimport { readFileSync } from 'node:fs'\nif (readFileSync('shared/pille.ts', 'utf8').includes('verboten')) throw new Error('verboten steht im Text')\n" })
+  const nurText = commit(quelle, basis, 'nur-text', { 'shared/pille.ts': "// verboten\nexport const startTag = (): string => 'stream'\n" })
+  const { tor, laeufe } = aufbau(zug, nurText)
+  const u = tor(nurText)
+  const zeile = '2 Prüfungen entfallen: sie hängen nur über Dateien ohne Wirkung zusammen (Kommentar, Typ oder „export“ dazu): shared/pille.ts'
+  pruefe('nur ein Kommentar: es läuft genau die Prüfung, die den Text liest, und sie ist rot', u.art === 'rot' && u.grund.endsWith(': tools/text.test.ts') && laeufe[0].pfade.join() === 'tools/text.test.ts', { u, laeufe })
+  pruefe('was entfiel und wegen welcher Datei, steht vor der Zählzeile', u.zeilen[0] === zeile && u.zeilen[1] === '0 von 1 Prüfungen auf zug + PR grün', u.zeilen)
+
+  const export1 = commit(quelle, basis, 'export-1', { 'shared/pille.ts': "const ART = 'stream'\nexport const startTag = (): string => ART\n" })
+  const export2 = commit(quelle, export1, 'export-2', { 'shared/pille.ts': "export const ART = 'stream'\nexport const startTag = (): string => ART\n" })
+  const zug2 = commit(quelle, export1, 'zug-2', WIE_7788)
+  const nur = aufbau(zug2, export2)
+  const v = nur.tor(export2)
+  pruefe('nur ein `export` dazu: keine Prüfung läuft, die Zeile sagt es', v.art === 'frei' && nur.laeufe.length === 0 && v.zeilen.join('|') === `${zeile}|keine Prüfung hängt am PR und an 3 auf zug geänderten Dateien`, v)
+  const auchZweit = commit(quelle, export2, 'export-und-zweit', { 'shared/zweit.ts': "export const zweiter = (): string => 'b'\n" })
+  const mitZweit = aufbau(zug2, auchZweit)
+  const w = mitZweit.tor(auchZweit)
+  pruefe('daneben eine echte Änderung: ihre Prüfung läuft und ist rot, die andere entfällt', w.art === 'rot' && w.grund.endsWith(': tools/zweite.test.ts') && mitZweit.laeufe[0].pfade.join() === 'tools/zweite.test.ts' && w.zeilen[0].startsWith('1 Prüfungen entfallen'), { w, laeufe: mitZweit.laeufe })
+  // Dieselbe Datei auf der Seite von zug: der PR bringt die Prüfungen, zug nur das `export`
+  const kopf = commit(quelle, export1, 'kopf-2', WIE_7788)
+  const andersrum = aufbau(export2, kopf)
+  pruefe('ebenso, wenn die wirkungslose Änderung auf zug liegt', andersrum.tor(kopf).zeilen[0] === zeile && andersrum.laeufe.length === 0, andersrum.laeufe)
+  // Auf jeder Seite eine wirkungslose Datei: beide stehen da
+  const zugKommentar = commit(quelle, pr7788, 'zug-kommentar', { 'tools/sicht.ts': `// zug\n${BASIS['tools/sicht.ts']}` })
+  const beide = aufbau(zugKommentar, nurText).tor(nurText)
+  pruefe('wirkungslose Dateien beider Seiten stehen in der Zeile', beide.zeilen[0].endsWith('dazu): shared/pille.ts, tools/sicht.ts'), beide)
+  const pruefungKommentiert = commit(quelle, basis, 'pruefung-kommentiert', { 'tools/alt.test.ts': `${BASIS['tools/alt.test.ts']}// neu\n` })
+  const selbst = aufbau(pr7795, pruefungKommentiert)
+  pruefe('eine Prüfung, die der PR selbst ändert, läuft auch bei nur einem Kommentar', selbst.tor(pruefungKommentiert).art === 'frei' && selbst.laeufe[0]?.pfade.join() === 'tools/alt.test.ts', selbst.laeufe)
+  const mitGang = commit(quelle, pr7788, 'mit-gang', { [LISTE]: `${WIE_7788[LISTE]}tools/gang.test.ts\n`, 'tools/gang.test.ts': "import './sicht.ts'\nimport { readdirSync } from 'node:fs'\nif (readdirSync('shared').length !== 2) throw new Error('Zahl')\n" })
+  const gang = aufbau(mitGang, nurText)
+  pruefe('eine Prüfung, die Ordner durchgeht, entfällt nicht', gang.tor(nurText).art === 'frei' && gang.laeufe[0]?.pfade.join() === 'tools/gang.test.ts', gang.laeufe)
+  const zuViel = aufbau(zug2, auchZweit, { plaetze: 0 }).tor(auchZweit)
+  pruefe('reicht die Frist nicht, steht die Zeile auch beim Nachziehen', zuViel.art === 'nachziehen' && zuViel.zeilen.join().startsWith('1 Prüfungen entfallen'), zuViel)
+}
+{
+  // Je Platz passt genau eine Prüfung von 102 s (85 % der Frist) in den Plan; eine mehr als Plätze bleibt offen
+  const namen = Array.from({ length: PLAETZE + 1 }, (_, i) => `last-${i}.test.mjs`)
+  const last = commit(quelle, basis, 'last', { 'tools/pruef-dauern.json': JSON.stringify({ tests: Object.fromEntries(namen.map((n) => [n, 102])) }), ...Object.fromEntries(namen.map((n) => [`tools/${n}`, "import './sicht.ts'\n"])) })
+  const pille = commit(quelle, basis, 'pille', { 'shared/pille.ts': WIE_7795['shared/pille.ts'] })
+  const u = aufbau(last, pille).ohneBuehne(pille)
+  pruefe('geplant wird mit den Plätzen des Läufers', u.art === 'nachziehen' && u.grund.startsWith(`Frist 120 s reicht nicht für 1 von ${PLAETZE + 1} Prüfungen`), u)
+}
 {
   const daten = commit(quelle, basis, 'daten', { 'tools/daten.json': '{"a":1}' })
   const sicht = commit(quelle, basis, 'nur-sicht', { 'tools/sicht.ts': `${BASIS['tools/sicht.ts']}export const mehr = 2\n` })

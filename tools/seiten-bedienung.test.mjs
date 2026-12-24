@@ -13,8 +13,8 @@ import { auswahl, bedieneAnsicht, linkUrteil } from './seiten-bedienung/bedienen
 import { ausgenommen, pruefeLayout } from './seiten-bedienung/layout.mjs'
 import { browserPfad, laden, neueSeite, starteBrowser } from './seiten-bedienung/seite.mjs'
 import { gruppen, waehle } from './seiten-bedienung/titel.mjs'
-import { ansichtVon, icsTage } from './seiten-bedienung/verhalten.mjs'
-import { bericht, sammler } from './seiten-bedienung.mjs'
+import { ansichtVon, icsTage, pruefeKalenderZeichen } from './seiten-bedienung/verhalten.mjs'
+import { abarbeiten, bericht, ergebnisDatei, nenne, reihenfolge, sammler, zeitAus } from './seiten-bedienung.mjs'
 
 const reine = () => {
   const zeilen = Array.from({ length: 9 }, (_, n) => ({ n, art: 'karte' }))
@@ -50,6 +50,30 @@ const berichtOhneDoppel = () => {
   assert.deepEqual(bericht(s), ['ohne Wirkung: y — News 390', 'Tippziel: x — Woche 320, News 390'])
 }
 
+/* Zeit reicht nur für ein Siebtel: Über eine Woche kommt trotzdem jeder Auftrag dran, und das Ausgelassene wird benannt. */
+const rotation = async () => {
+  const gelaufen = new Set()
+  const liste = Array.from({ length: 10 }, (_, n) => ({ ansicht: 'A', breite: n, lauf: async () => gelaufen.add(n) }))
+  const tage = ['24', '25', '26', '27', '28', '29', '30'].map((t) => `2026-12-${t}`)
+  for (const tag of tage) {
+    const heute = reihenfolge(liste, tag)
+    assert.equal(new Set(heute).size, 10)
+    for (const a of heute.slice(0, 2)) await a.lauf()
+  }
+  assert.equal(gelaufen.size, 10)
+  assert.deepEqual(reihenfolge(liste, '1970-01-01').map((a) => a.breite), [0, 7, 1, 2, 3, 4, 5, 6, 8, 9])
+  assert.deepEqual(reihenfolge(liste, '1970-01-02').map((a) => a.breite), [1, 8, 0, 2, 3, 4, 5, 6, 7, 9])
+  const offen = [{ ansicht: 'Woche', breite: 1280 }, { ansicht: 'Titelpanel', breite: 390 }, { ansicht: 'Titelpanel', breite: 390 }].map((a) => ({ ...a, lauf: async () => assert.fail('nach dem Ende begonnen') }))
+  const ausgelassen = await abarbeiten(offen, 0, sammler())
+  assert.equal(nenne(ausgelassen), 'Woche 1280, Titelpanel 390 ×2')
+  assert.equal(zeitAus(14, ausgelassen, []), 'Zeit aus: 3 von 14 Aufträgen nicht begonnen (Woche 1280, Titelpanel 390 ×2); offen: –')
+  assert.match(zeitAus(3, ausgelassen, ['Abo 390: 2 Elemente']), /offen: Abo 390: 2 Elemente; Tagesscheibe unvollständig$/)
+  /* Genau ein Siebtel begonnen reicht. */
+  assert.doesNotMatch(zeitAus(4, ausgelassen, []), /unvollständig/)
+  const datei = ergebnisDatei(sammler(), { titel: [], ausgelassen, offen: [], sekunden: 1 })
+  assert.deepEqual(datei, { funde: [], zaehler: {}, titel: [], ausgelassen: 3, ausgelassenWas: 'Woche 1280, Titelpanel 390 ×2', offen: [], sekunden: 1 })
+}
+
 const KULISSE = `<!doctype html><html lang="de"><meta name="viewport" content="width=device-width"><body style="margin:0">
 <style>button,a{min-width:48px;min-height:48px;display:inline-block;margin:4px}</style>
 <button class="a" id="stumm">Stumm</button>
@@ -62,6 +86,23 @@ const KULISSE = `<!doctype html><html lang="de"><meta name="viewport" content="w
 <div style="width:700px;height:10px;background:red">Balken</div>
 <div style="position:relative;width:120px;height:60px"><button class="c" id="unten">Unten</button><div style="position:absolute;inset:0"><button style="width:120px;height:60px" onclick="this.after('o')">Oben</button></div></div>
 </body></html>`
+
+/* Zwei Kalender-Knöpfe: eine Ladung je Knopf, keine nach dem letzten. */
+const KALENDER = `<!doctype html><div data-panel="titel"><button aria-label="In den Kalender: A">A</button><button aria-label="In den Kalender: B">B</button><button>Kalenderdatei (.ics)</button></div>
+<script>document.querySelector('div').lastElementChild.onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['DTSTART:20990101'])); a.download = 'x.ics'; a.click() }</script>`
+
+async function kalender(browser, dist) {
+  writeFileSync(join(dist, 'kalender.html'), KALENDER)
+  const { seite } = await neueSeite(browser, { dist, breite: 390 })
+  let ladungen = 0
+  const goto = seite.goto.bind(seite)
+  seite.goto = (adresse, ...rest) => {
+    if (adresse !== 'about:blank') ladungen += 1
+    return goto(adresse, ...rest)
+  }
+  assert.deepEqual(await pruefeKalenderZeichen(seite, 'kalender.html', '2026-12-24'), [])
+  assert.equal(ladungen, 2)
+}
 
 async function kulisse() {
   if (!browserDa('seiten-bedienung.test', { executablePath: () => browserPfad() ?? chromium.executablePath() })) return
@@ -77,12 +118,21 @@ async function kulisse() {
     assert.match(texte('Tippziel'), /„k“ nur 20×20/)
     assert.doesNotMatch(texte('Tippziel'), /Wirkt/)
     assert.match(texte('verdeckt'), /„Unten“ liegt unter button „Oben“/)
+    let ladungen = 0
+    const goto = seite.goto.bind(seite)
+    seite.goto = (adresse, ...rest) => {
+      if (adresse !== 'about:blank') ladungen += 1
+      return goto(adresse, ...rest)
+    }
     const { funde } = await bedieneAnsicht(seite, '')
+    /* Sieben Klicks (Stumm, k, Wirkt, Aus, Haken, Unten, Oben): je Klick eine frische Seite, keine Ladung nach dem letzten. */
+    assert.equal(ladungen, 7)
     const je = funde.map((f) => `${f.art} ${f.text}`).join('\n')
     assert.match(je, /ohne Wirkung button „Stumm“/)
     assert.match(je, /ohne Wirkung a „Tot“/)
     assert.match(je, /nicht klickbar button „Unten“/)
     assert.doesNotMatch(je, /Wirkt|Aus|„An“|Außen|Haken|input|„k“|Oben/)
+    await kalender(browser, dist)
   } finally {
     await browser.close()
     rmSync(dist, { recursive: true, force: true })
@@ -92,5 +142,6 @@ async function kulisse() {
 reine()
 titelGruppen()
 berichtOhneDoppel()
+await rotation()
 await kulisse()
 console.log('ok seiten-bedienung')

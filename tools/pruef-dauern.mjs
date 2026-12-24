@@ -2,6 +2,8 @@
  * Messdauern für die Teilung von `tests-alle` und `check:logic` (17.12.2026, `tools/tests-teil.mjs`): liest die Logs der Teiljobs Logik 1/2 und Workflows 1/2
  * aus den letzten grünen Läufen der PR-Prüfkette und schreibt den Median je Name nach `tools/pruef-dauern.json` (nur Werte ab 1 s; kürzere gelten als 1 s).
  * Eine veraltete Tabelle verschiebt nur die Gewichte der Teile, nie ihre Vollständigkeit; auffrischen, wenn ein Teiljob deutlich länger läuft als sein Partner.
+ * Auch das Zug-Tor plant danach (`zug-tests-wahl.mjs`): Zu hohe Werte lassen es absagen, ohne etwas zu fahren (23.12.2026). Darum auffrischen, sobald sich ändert, wie
+ * die Prüfungen starten.
  *
  *   node tools/pruef-dauern.mjs [läufe]     Standard 6 Läufe; braucht `gh` mit Lesezugriff auf Actions.
  *

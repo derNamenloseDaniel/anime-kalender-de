@@ -57,6 +57,7 @@ export async function pruefeKalenderZeichen(seite, adresse, heute) {
   const knoepfe = seite.locator(`${PANEL} button[aria-label^="In den Kalender"]:visible`)
   const zahl = Math.min(await knoepfe.count(), 2)
   for (let i = 0; i < zahl; i += 1) {
+    if (i > 0) await laden(seite, adresse)
     const wo = `${await knoepfe.nth(i).getAttribute('aria-label')} (${adresse.replace('#/datenbank?t=', 'Titel ')})`
     try {
       await knoepfe.nth(i).click()
@@ -68,7 +69,6 @@ export async function pruefeKalenderZeichen(seite, adresse, heute) {
     } catch (e) {
       funde.push({ art: 'Kalender-Zeichen', text: `${wo} liefert keine Kalenderdatei: ${e.message.split('\n')[0]}` })
     }
-    await laden(seite, adresse)
   }
   return funde
 }

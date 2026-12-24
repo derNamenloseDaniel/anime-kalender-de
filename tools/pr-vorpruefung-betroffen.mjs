@@ -37,14 +37,14 @@ export const AUS = 'VORPRUEFUNG_TESTS'
 /** Eingaben von pr-einreichen.sh: gelten der Vorprüfung, nie den Tests (mit PR_BASIS=zug war extension-version.test falsch rot, 22.12.2026). */
 const EINGABEN = ['PR_BASIS', 'PR_TEXT', 'PR_ZIEL']
 
-const WEB_CODE = /^web\/src\/.*\.tsx?$/
 const STUMM_CODE = /^(?:pipeline|tools|worker|shared)\/.*\.(?:[cm]?js|ts|tsx)$/
 
 /**
  * Feste Wächter: laufen, sobald eine Datei des Diffs auf `wenn` passt (gemessen 23.12.2026: je unter 6 s).
  * `basisAls`: Umgebungsvariable, in der nur dieser Wächter die Basis bekommt. `nur`: die passenden Dateien des Diffs werden angehängt
- * (`ohneLeer`: ohne solche Datei kein Lauf). `liste`: bei Rot nennt ein Lauf mit `--liste` die Fundstellen in Dateien des Diffs.
- * `ganz`: Meldung mit den letzten Zeilen statt nur den Fehlerzeilen. `tun`: was zu tun ist.
+ * `liste`: bei Rot nennt ein Lauf mit `--liste` die Fundstellen in Dateien des Diffs.
+ * `beiLoeschung`: auch wenn der Diff eine Datei löscht oder umbenennt. `tun`: was zu tun ist.
+ * Lint und Netz-Wächter stehen nicht hier: sie laufen immer und ohne Basisvergleich (pr-vorpruefung-lint.mjs).
  */
 export const WAECHTER = [
   { skript: 'tools/md-groesse.mjs', args: ['--pruefen'], wenn: /\.md$/ },
@@ -54,9 +54,12 @@ export const WAECHTER = [
   { skript: 'tools/bestand-marken.test.mjs', args: [], wenn: /^(?:tools\/check-bestand-liste\.txt|tools\/bestand-ohne-marke\.json|pipeline\/check-.*-bestand\.ts)$/ },
   { skript: 'tools/mutantenname-zeile.test.mjs', args: [], wenn: /^tools\/mutationen\// },
   { skript: 'pipeline/check-patchnotes-titel.ts', args: [], basisAls: 'PATCHNOTES_BASIS', wenn: /^data\/patchnotes\/[^/]+\.yaml$/ },
+  { skript: 'tools/wissen-pfade.mjs', args: [], wenn: /\.md$/, beiLoeschung: true, tun: 'Toten Verweis auf den heutigen Ort umschreiben oder in derselben Zeile als entfernt vermerken.' },
+  { skript: 'tools/pr-nur-doku-inventar.test.mjs', args: [], wenn: /^(?:pipeline|tools)\/(?:check-[^/]+\.(?:ts|mjs)|[^/]+\.test\.(?:mjs|ts)|pr-nur-doku(?:-inventar)?\.mjs)$/, tun: 'Neue Doku-Prüfung in DOKU_PRUEFUNGEN oder DOKU_AUSNAHMEN (tools/pr-nur-doku.mjs) eintragen.' },
+  { skript: 'tools/browser-weiche.test.mjs', args: [], wenn: /^tools\/[^/]+\.test\.mjs$/, tun: 'Browser-Test über browserDa aus tools/browser-weiche.mjs starten.' },
+  { skript: 'pipeline/check-patchnotes.ts', args: [], wenn: /^data\/patchnotes\/[^/]+\.yaml$/ },
   { skript: 'tools/check-logic-vollstaendig.mjs', args: [], wenn: /^(?:pipeline|tools)\/(?:check-[^/]+\.(?:ts|mjs)|[^/]+\.test\.(?:mjs|ts))$|^tools\/check-(?:logic|bestand)-liste[^/]*\.txt$|^package\.json$/, tun: 'Neue Prüfdatei in tools/check-logic-liste.txt eintragen (oder mit Grund in tools/check-logic-liste-ausnahmen.txt).' },
   { skript: 'pipeline/check-beleg-href.ts', args: [], wenn: /^web\/src\/.*\.tsx?$|^pipeline\/(?:check-beleg-href|lib\/href-scan)\.ts$/, tun: 'Ziel über belegLink/istLink führen oder den href mit Grund in ERLAUBT (pipeline/check-beleg-href.ts) eintragen.' },
-  { skript: 'node_modules/eslint/bin/eslint.js', args: [], nur: WEB_CODE, ohneLeer: true, ganz: true, wenn: WEB_CODE, tun: 'eslint-Fehler in der genannten Datei beheben (eslint.config.js).' },
   { skript: 'tools/stumme-pfade.mjs', args: ['--dateien'], nur: STUMM_CODE, liste: true, wenn: /^(?:pipeline|tools|worker|shared)\/.*\.(?:[cm]?js|ts|tsx)$|^\.github\/(?:workflows|actions)\/|^tools\/stumme-pfade-grenzen\.json$/, tun: 'Im neuen catch loggen oder werfen; neues „|| true“ mit „# stumm: <Grund>“.' },
   { skript: 'tools/shared-ungetestet.mjs', args: [], liste: true, wenn: /^(?:shared|pipeline\/lib)\/|\.test\.[^/]+$|^pipeline\/check-[^/]+\.(?:ts|mjs)$|^tools\/shared-ungetestet-grenzen\.json$/, tun: 'Für die neue exportierte Funktion einen Test schreiben, der sie beim Namen nennt.' },
 ]
@@ -69,9 +72,10 @@ export function nenntDatei(text, name) {
 
 /** Auswahl in Startreihenfolge: `{ auftraege: [{ skript, args }], zuLang: [skript], nurLinux: [skript] }`. `tests` = Map Pfad → Quelltext, `dauer(pfad)` in Sekunden. */
 export function waehle({ dateien, tests, dauer, gibtEs = () => true, plattform = process.platform }) {
-  const fest = WAECHTER.filter((w) => dateien.some((d) => w.wenn.test(d)) && gibtEs(w.skript)).flatMap(({ wenn, nur, ...auftrag }) => {
+  const trifft = (w) => dateien.some((d) => w.wenn.test(d)) || (w.beiLoeschung && dateien.some((d) => !gibtEs(d)))
+  const fest = WAECHTER.filter((w) => trifft(w) && gibtEs(w.skript)).map(({ wenn, beiLoeschung, nur, ...auftrag }) => {
     const anhang = nur ? dateien.filter((d) => nur.test(d) && gibtEs(d)) : []
-    return auftrag.ohneLeer && !anhang.length ? [] : [{ ...auftrag, fest: true, ...(nur && { anhang }) }]
+    return { ...auftrag, fest: true, ...(nur && { anhang }) }
   })
   const schon = new Set(fest.map((w) => w.skript))
   const rang = new Map() // Test → kleinste Zahl von Tests, die dieselbe geänderte Datei nennen (0 = selbst geändert)
@@ -124,10 +128,8 @@ export const fundstellen = (zeilen, dateien) => zeilen.filter((z) => z.split(/[\
 
 /** Startet einen Auftrag in `ordner`; `offen`, wenn die Zeit nicht reichte oder das Netz fehlte. `diff` = Dateien des PR (für die Fundstellen). */
 async function starte(auftrag, ordner, basisSha, umgebung, restS, diff = []) {
-  const { skript, args, basisAls, fest, anhang, ohneLeer, liste, ganz } = auftrag
-  // In der Basis fehlen neue Dateien; ohne eine einzige wäre der Aufruf ein anderer (eslint ohne Datei liest alles)
-  const da = (anhang ?? []).filter((d) => existsSync(join(ordner, d)))
-  if (ohneLeer && !da.length) return { ...auftrag, rot: false, offen: false, ende: [] }
+  const { skript, args, basisAls, fest, anhang, liste } = auftrag
+  const da = (anhang ?? []).filter((d) => existsSync(join(ordner, d))) // in der Basis fehlen neue Dateien
   const env = basisAls ? { ...umgebung, [basisAls]: basisSha } : umgebung
   const tsx = /\.tsx?$/.test(skript) ? [createRequire(join(ordner, 'package.json')).resolve('tsx/cli')] : []
   const lauf = async (mehr, anzahl) => {
@@ -138,7 +140,7 @@ async function starte(auftrag, ordner, basisSha, umgebung, restS, diff = []) {
   const offen = e.status === NETZ_EXIT || (e.status !== 0 && (e.sekunden ?? 0) >= restS)
   const rot = e.status !== 0 && !offen
   const technisch = Boolean(fest) && rot && istTechnisch(e.status, zeilen)
-  let ende = ganz || technisch ? zeilen.filter((z) => z.trim()).slice(-8) : fehlerZeilen(zeilen)
+  let ende = technisch ? zeilen.filter((z) => z.trim()).slice(-8) : fehlerZeilen(zeilen)
   if (rot && !technisch && liste) ende = [...ende, ...fundstellen((await lauf(['--liste'], 100_000)).zeilen, diff).map((z) => `Fundstelle: ${z}`)]
   return { ...auftrag, rot, offen, technisch, ende }
 }

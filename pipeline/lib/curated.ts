@@ -36,6 +36,8 @@ export interface CuratedEntry {
   sprache?: Release['sprache']
   /** Siehe `Release.premiere`. */
   premiere?: Release['premiere']
+  /** Siehe `Release.rueckkehr` (`shared/im-angebot.ts`): die Quelle nennt die Rückkehr ins Angebot. */
+  rueckkehr?: true
   /** Siehe `Release.nachtrag`. */
   nachtrag?: { kurz: string; abschnitte: { art: string; text: string }[] }
   /** Siehe `Release.rhythmus`. */
@@ -79,6 +81,7 @@ export function kuratierteZusaetze(entry: CuratedEntry): Partial<Release> {
     ...(entry.sprache ? { sprache: entry.sprache } : {}),
     ...(entry.schnitt ? { schnitt: entry.schnitt } : {}),
     ...(entry.premiere ? { premiere: entry.premiere } : {}),
+    ...(entry.rueckkehr ? { rueckkehr: true as const } : {}),
   }
 }
 

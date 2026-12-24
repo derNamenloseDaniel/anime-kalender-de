@@ -26,6 +26,7 @@ export function schreibePremiere(events: ReleaseEvent[], releases: Release[]): {
     if (!gilt) continue
     if (p.weg === 'stream') ev.premiere = true
     if (p.vorher) ev.premiereVorher = p.vorher
+    if (p.vorher && p.vorherDatum) ev.premiereVorherDatum = p.vorherDatum
     anzahl++
   }
   return { anzahl, widersprueche }

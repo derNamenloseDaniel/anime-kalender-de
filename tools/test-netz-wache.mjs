@@ -9,9 +9,10 @@
  * Newsletter-Worker senden, rund 320 je Kettenlauf (78.189 von 100.000 Tageslimit).
  * Nicht gedeckt: Node-Tests der Erweiterung (`extension/*.test.cjs`) laufen in `vm` mit eigenem `fetch`, kein Browser.
  *
- * Aufruf: `node tools/test-netz-wache.mjs [--wurzel <ordner>] [--ausnahmen <json>]` (Exit 1 bei Verstoß; die Optionen sind für den Test).
+ * Aufruf: `node tools/test-netz-wache.mjs [--wurzel <ordner>] [--ausnahmen <json>] [--dateien <pfad> …]` (Exit 1 bei Verstoß; die ersten Optionen sind für den Test).
+ * `--dateien` (zuletzt, für die Vorprüfung): nur diese Dateien, ohne die Prüfung auf veraltete Ausnahmen.
  */
-import { readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join, relative, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import ts from 'typescript'
@@ -119,36 +120,35 @@ function dateien(ordner, liste = []) {
   return liste
 }
 
+/** Alle Code-Dateien der Bereiche; mit `nur` (Repo-Pfade) davon die, die auch der Gesamtlauf läse. */
+function kandidaten(wurzel, nur) {
+  const imLauf = (rel) => ENDUNGEN.test(rel) && BEREICHE.some((b) => rel.startsWith(`${b}/`)) && !rel.split('/').some((t) => AUSGELASSEN.has(t))
+  if (nur) return nur.filter(imLauf).map((rel) => join(wurzel, rel))
+  return BEREICHE.map((b) => join(wurzel, b)).filter((o) => existsSync(o)).flatMap((o) => dateien(o))
+}
+
 /** Verstöße (ohne Absicherung, ohne Ausnahme) und Zähler. */
-export function pruefe(wurzel, ausnahmen = AUSNAHMEN) {
+export function pruefe(wurzel, ausnahmen = AUSNAHMEN, nur = undefined) {
   let browser = 0
   let abgesichert = 0
   let ausgenommen = 0
   const verstoesse = []
   const gesehen = new Set()
-  for (const b of BEREICHE) {
-    let liste = []
-    try {
-      liste = dateien(join(wurzel, b))
-    } catch {
-      continue
-    }
-    for (const datei of liste) {
-      const rel = relative(wurzel, datei).split('\\').join('/')
-      const text = readFileSync(datei, 'utf8')
-      // Ohne den Namen eines Starters im Text kann keiner gerufen werden.
-      if (!kannEnthalten(text, [...STARTER])) continue
-      const u = untersuche(text, rel)
-      if (!u.startet) continue
-      browser++
-      if (rel in ausnahmen) {
-        gesehen.add(rel)
-        ausgenommen++
-      } else if (u.abgesichert) abgesichert++
-      else verstoesse.push(rel)
-    }
+  for (const datei of kandidaten(wurzel, nur)) {
+    const rel = relative(wurzel, datei).split('\\').join('/')
+    const text = readFileSync(datei, 'utf8')
+    // Ohne den Namen eines Starters im Text kann keiner gerufen werden.
+    if (!kannEnthalten(text, [...STARTER])) continue
+    const u = untersuche(text, rel)
+    if (!u.startet) continue
+    browser++
+    if (rel in ausnahmen) {
+      gesehen.add(rel)
+      ausgenommen++
+    } else if (u.abgesichert) abgesichert++
+    else verstoesse.push(rel)
   }
-  const veraltet = Object.keys(ausnahmen).filter((a) => !gesehen.has(a))
+  const veraltet = nur ? [] : Object.keys(ausnahmen).filter((a) => !gesehen.has(a))
   return { browser, abgesichert, ausgenommen, verstoesse, veraltet }
 }
 
@@ -156,10 +156,12 @@ function main() {
   const i = process.argv.indexOf('--wurzel')
   const wurzel = i > 0 ? resolve(process.argv[i + 1]) : resolve(import.meta.dirname, '..')
   const a = process.argv.indexOf('--ausnahmen')
-  const e = pruefe(wurzel, a > 0 ? JSON.parse(readFileSync(process.argv[a + 1], 'utf8')) : AUSNAHMEN)
+  const d = process.argv.indexOf('--dateien')
+  const nur = d > 0 ? process.argv.slice(d + 1) : undefined
+  const e = pruefe(wurzel, a > 0 ? JSON.parse(readFileSync(process.argv[a + 1], 'utf8')) : AUSNAHMEN, nur)
   for (const v of e.verstoesse) console.error(`✖ ${v}: startet einen Browser ohne Catch-all-route`)
   for (const v of e.veraltet) console.error(`✖ ${v}: Ausnahme ohne Browserstart — aus AUSNAHMEN streichen`)
-  const ok = e.verstoesse.length === 0 && e.veraltet.length === 0 && e.browser > 0
+  const ok = e.verstoesse.length === 0 && e.veraltet.length === 0 && (nur !== undefined || e.browser > 0)
   console.log(`test-netz-wache: ${e.browser} Dateien mit Browser, ${e.abgesichert} abgesichert, ${e.ausgenommen} Ausnahmen, ${e.verstoesse.length} Verstöße`)
   return ok ? 0 : 1
 }

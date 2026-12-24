@@ -10,6 +10,7 @@ import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { todayIso } from '../shared/time.ts'
 
 const wurzel = join(dirname(fileURLToPath(import.meta.url)), '..')
 const tsx = createRequire(join(wurzel, 'package.json')).resolve('tsx/cli')
@@ -17,8 +18,8 @@ const mock = pathToFileURL(join(wurzel, 'tools/vorfaelle-ablauf-mock.mjs')).href
 const MERKER = 'data/cache/quittung-offen/vorfaelle-loeschen.json'
 const FREI = 'data/cache/quittung-frei/vorfaelle-loeschen.json'
 
-/* Der Zähler behält nur 14 Tage, die Kulisse meldet deshalb heute (UTC). */
-const heute = new Date().toISOString().slice(0, 10) // uhr-echt: der Abruf läuft als eigener Prozess mit echter Uhr
+/* Der Zähler behält nur 14 Tage, die Kulisse meldet deshalb heute. */
+const heute = todayIso() // uhr-echt: der Abruf läuft als eigener Prozess mit echter Uhr
 const vorfall = (id: number, art: string) => ({
   id,
   plattform: 'netflix',

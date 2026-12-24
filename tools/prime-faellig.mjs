@@ -100,6 +100,13 @@ function offeneStarts(events, releases, heute, belege) {
     })
 }
 
+/** Je Titel der jüngste Termintag, der auf eine Messung wartet; `beleg-datum-vorruecken.ts` rückt damit das Datum einer gleichen Meldung vor. */
+export function primeFaelligSeit(events, releases, heute, belege = []) {
+  const seit = new Map()
+  for (const e of offeneStarts(events, releases, heute, belege)) if (!seit.has(e.titleId)) seit.set(e.titleId, e.date)
+  return seit
+}
+
 /**
  * Setzt die fälligen Prime-Termine an den Anfang der Liste (jüngste zuerst); ein vorhandener Eintrag derselben Adresse behält seine Daten und
  * bekommt den Grund. `belege`: die Handbelege; was seit dem Termintag gemessen ist, kommt nicht wieder. Liefert die neue Liste und die Zahl der Termine
@@ -120,8 +127,10 @@ export function mitFaelligen(offen, events, releases, heute, belege = [], verdac
     if (vorn[kennung]) continue
     const grund = grundVon(e, r)
     const da = offen[kennung]
+    /* Die Wache zählt ab `antwortAb`, sonst ab `faellig`: Ein älterer Verdachtstag am Eintrag zählte Meldungen, die diesen Termin nicht beantworten. */
+    const antwortAb = da?.antwortAb && da.antwortAb < e.date ? { antwortAb: e.date } : {}
     vorn[kennung] = da
-      ? { ...da, ...(r?.meldungSeite ? { url } : {}), erneut: grund, faellig: e.date }
+      ? { ...da, ...(r?.meldungSeite ? { url } : {}), erneut: grund, faellig: e.date, ...antwortAb }
       : { titel: e.name, url, erneut: grund, faellig: e.date, eintraege: [{ id: e.titleId, name: e.name, folgen: e.episodeCount ?? null, offen: true }] }
   }
   const liste = { ...vorn, ...Object.fromEntries(Object.entries(offen).filter(([k]) => !vorn[k])) }

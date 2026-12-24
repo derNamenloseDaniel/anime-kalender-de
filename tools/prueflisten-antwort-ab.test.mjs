@@ -67,6 +67,8 @@ try {
   for (const d of ['link-check', 'anisearch', 'justwatch-audio']) schreibe(`data/${d}.json`, {})
   schreibe('data/pruefliste-regeln.json', { erweitert: true })
   schreibe('data/dub-confirmed.yaml', '[]\n')
+  /* Titel 31: Die Meldung kommt auch unter der Schwester-Kennung an; die Liste nennt sie für die Wache. */
+  schreibe(`data/prime-${'zugeordnet'}.json`, { [`${seite.primevideo(1)}#1`]: { titleId: 31, seite: 'B0SCHWESTER', asin: 'B0PROBE001', folgen: [] } })
   schreibe('data/erneut-melden.yaml', erbeten.join(''))
   schreibe('extension/leer', '')
 
@@ -87,6 +89,8 @@ try {
     assert.equal(erneutVorgelegte(readFileSync(join(wurzel, datei), 'utf8'), adresse).length, erwartet.length, `${datei}: die Wache sieht sie`)
     assert.ok(eintraege.length > mit.length, `${datei}: der Titel ohne Wiedervorlage steht auch auf der Liste`)
   }
+  const prime = JSON.parse(readFileSync(join(wurzel, 'extension/offene-amazon.js'), 'utf8').replace(/^[^{]*=\s*/, ''))
+  assert.deepEqual(Object.values(prime).find((e) => e.titel === 'Titel 31').auch, ['https://www.amazon.de/gp/video/detail/B0SCHWESTER'])
   console.log('prueflisten-antwort-ab: ok')
 } finally {
   rmSync(wurzel, { recursive: true, force: true })

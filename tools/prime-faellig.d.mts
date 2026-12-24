@@ -5,6 +5,7 @@ export interface PrimeAuftrag {
   url?: string
   erneut?: string
   faellig?: string
+  antwortAb?: string
   eintraege?: { id: number | null; name: string; folgen: number | null; offen: boolean }[]
 }
 
@@ -20,4 +21,5 @@ export interface PrimeMessung {
 }
 
 export const UNGEMESSEN_TAGE: number
+export function primeFaelligSeit(events: readonly ReleaseEvent[], releases: readonly Release[], heute: string, belege?: readonly PrimeMessung[]): Map<number, string>
 export function mitFaelligen(offen: Record<string, PrimeAuftrag>, events: readonly ReleaseEvent[], releases: readonly Release[], heute: string, belege?: readonly PrimeMessung[], verdacht?: ReadonlyMap<number, Partial<PrimeAuftrag>>): { liste: Record<string, PrimeAuftrag>; ohneSeite: number }

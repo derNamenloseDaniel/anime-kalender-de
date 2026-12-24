@@ -16,13 +16,14 @@ const vorStunden = (h) => new Date(JETZT - h * 36e5).toISOString()
 const adr = (n) => `https://x/a${String(n).padStart(2, '0')}`
 
 /** `zaehlen`/`liste`: Antwortkörper (Objekt) oder Zahl = HTTP-Status; `listeText`: null = Datei fehlt. `prueflisten`: Anbieter → Liste, `gemeldet`: Adresse → Meldetage oder HTTP-Status. */
-function lauf({ zaehlen, liste = { pruefungen: [] }, listeText = '', token = 'geheim', zurueck, prueflisten = {}, gemeldet = {} } = {}) {
+function lauf({ zaehlen, liste = { pruefungen: [] }, listeText = '', token = 'geheim', zurueck, prueflisten = {}, gemeldet = {}, vorfaelle } = {}) {
   const ort = mkdtempSync(join(tmpdir(), 'briefkasten-lauf-'))
   try {
     mkdirSync(join(ort, 'daniel-zum-abarbeiten/listen'), { recursive: true })
     mkdirSync(join(ort, 'data'))
     if (listeText !== null) writeFileSync(join(ort, LISTE), listeText)
     if (zurueck) writeFileSync(join(ort, 'data/meldungen-zurueckgestellt.json'), JSON.stringify(zurueck))
+    if (vorfaelle) writeFileSync(join(ort, 'data/vorfall-zaehler.json'), JSON.stringify({ letzteId: 9, tage: vorfaelle }))
     mkdirSync(join(ort, 'extension'))
     for (const [a, l] of Object.entries(prueflisten)) writeFileSync(join(ort, `extension/offene-${a}.js`), `globalThis.AK_${a} = ${JSON.stringify(l)}\n`)
     const antwort = (k) => (typeof k === 'number' ? `new Response("",{status:${k}})` : `new Response(${JSON.stringify(JSON.stringify(k))})`)
@@ -170,5 +171,25 @@ assert.match(letzter.stdout, /^ {3}T40 /m)
 const gestoert = lauf({ zaehlen: ruhig, prueflisten: { disney: vieleVorlagen }, gemeldet: 503 })
 assert.equal(gestoert.status, 1)
 assert.match(gestoert.stdout, /^⚠ {2}41 davon nicht prüfbar/m)
+
+// Gehäufte Vorfälle: gestern und heute zusammen ab 3 je Art und Anbieter; ältere Tage, andere Anbieter und reine Zählarten nicht.
+const tonspur = 'ohne_tonspur|primevideo'
+const haeufung = (vorfaelle) => lauf({ zaehlen: ruhig, vorfaelle })
+const gehaeuft = haeufung({ '2026-12-12': { [tonspur]: 2, 'stoerung|netflix': 5 }, '2026-12-13': { [tonspur]: 1 } })
+assert.equal(gehaeuft.status, 1, gehaeuft.stdout + gehaeuft.stderr)
+assert.match(gehaeuft.stdout, /^Vorfälle der Erweiterung: 2 Häufungen seit gestern\n⚠ {2}5× stoerung bei netflix\n⚠ {2}3× ohne_tonspur bei primevideo$/m)
+for (const [name, tage] of [
+  ['zwei', { '2026-12-13': { [tonspur]: 2 } }],
+  ['vorgestern', { '2026-12-11': { [tonspur]: 9 }, '2026-12-13': { [tonspur]: 2 } }],
+  ['auf zwei Anbieter verteilt', { '2026-12-13': { [tonspur]: 2, 'ohne_tonspur|netflix': 2 } }],
+  ['Zählarten', { '2026-12-13': { 'wochenprogramm|crunchyroll': 24, 'durchgang-zaehlung|netflix': 4 } }],
+]) {
+  const r = haeufung(tage)
+  assert.equal(r.status, 0, `${name}: ${r.stdout}${r.stderr}`)
+  assert.match(r.stdout, /^Vorfälle der Erweiterung: 0 Häufungen seit gestern$/m)
+}
+const ohneZaehler = lauf({ zaehlen: ruhig })
+assert.equal(ohneZaehler.status, 0)
+assert.match(ohneZaehler.stdout, /^Vorfälle der Erweiterung: data\/vorfall-zaehler\.json fehlt$/m)
 
 console.log('briefkasten-wache-lauf.test: Token, zwei HTTP-Fehler, Zählung, Listenlesen, Grenze 24 h, Kürzung 10 (Befund und Zurückgestellte), gemeldet und trotzdem auf der Liste grün')

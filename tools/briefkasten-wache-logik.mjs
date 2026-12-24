@@ -37,6 +37,24 @@ export function uebernahmeStau(zuletzt, fehlend, meldungen, jetzt, stunden) {
   return wartend.length ? { stunden: Math.floor((jetzt - Date.parse(zuletzt)) / 36e5), wartend: wartend.length } : null
 }
 
+/** Arten, die nur mitzählen oder einen Kalenderhinweis tragen, sind kein Fehler der Erweiterung. */
+const KEIN_FEHLER = new Set(['wochenprogramm', 'durchgang-zaehlung'])
+export const HAEUFUNG_AB = 3
+
+/**
+ * Gehäufte Vorfälle der Erweiterung (24.12.2026): gleiche Art beim gleichen Anbieter, gestern und heute zusammen mindestens `HAEUFUNG_AB`-mal.
+ * `tage` aus `data/vorfall-zaehler.json` (`pipeline/lib/vorfall-zaehler.ts`). Einzelne Vorfälle sind normal.
+ */
+export function vorfallHaeufungen(tage, jetzt) {
+  const summe = new Map()
+  for (const tag of [jetzt - 864e5, jetzt].map((t) => new Date(t).toISOString().slice(0, 10)))
+    for (const [k, n] of Object.entries(tage[tag] ?? {})) summe.set(k, (summe.get(k) ?? 0) + n)
+  return [...summe]
+    .map(([k, anzahl]) => ({ art: k.split('|')[0], anbieter: k.split('|')[1], anzahl }))
+    .filter((h) => h.anzahl >= HAEUFUNG_AB && !KEIN_FEHLER.has(h.art))
+    .sort((a, b) => b.anzahl - a.anzahl)
+}
+
 /** Anbieterlisten der Erweiterung; Netflix führt statt der Adresse die Titelnummer als Schlüssel. */
 export const PRUEFLISTEN = [
   { datei: 'extension/offene-disney.js', adresse: (_, x) => x.url },

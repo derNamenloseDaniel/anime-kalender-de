@@ -17,6 +17,8 @@ const mock = pathToFileURL(join(wurzel, 'tools/vorfaelle-ablauf-mock.mjs')).href
 const MERKER = 'data/cache/quittung-offen/vorfaelle-loeschen.json'
 const FREI = 'data/cache/quittung-frei/vorfaelle-loeschen.json'
 
+/* Der Zähler behält nur 14 Tage, die Kulisse meldet deshalb heute (UTC). */
+const heute = new Date().toISOString().slice(0, 10) // uhr-echt: der Abruf läuft als eigener Prozess mit echter Uhr
 const vorfall = (id: number, art: string) => ({
   id,
   plattform: 'netflix',
@@ -27,10 +29,12 @@ const vorfall = (id: number, art: string) => ({
   staffel: 1,
   text: `Kulisse ${id}`,
   version: '4.31.7',
-  gemeldet_am: '2026-10-16T19:30:00Z',
+  gemeldet_am: `${heute}T09:30:00Z`,
 })
 
 const kulisse = mkdtempSync(join(tmpdir(), 'vorfaelle-ablauf-'))
+mkdirSync(join(kulisse, 'data'))
+writeFileSync(join(kulisse, 'data/vorfall-zaehler.json'), JSON.stringify({ letzteId: 5, tage: { [heute]: { 'stoerung|netflix': 4 } } }))
 writeFileSync(join(kulisse, 'vorfaelle.json'), JSON.stringify({ vorfaelle: [vorfall(11, 'ohne_tonspur'), vorfall(12, 'stoerung'), vorfall(13, 'ohne_tonspur')] }))
 
 const lauf = (argumente: string[], status = 200) =>
@@ -47,6 +51,11 @@ try {
   const abruf = lauf([])
   if (abruf.status !== 0) fehler.push(`Abruf endete mit ${abruf.status}: ${abruf.stderr.slice(-300)}`)
   if (!da('daniel-zum-abarbeiten/listen/17-vorfaelle.md')) fehler.push('kein Bericht geschrieben')
+  const zaehler = JSON.stringify(lies('data/vorfall-zaehler.json'))
+  const erwartet = JSON.stringify({ letzteId: 13, tage: { [heute]: { 'stoerung|netflix': 5, 'ohne_tonspur|netflix': 2 } } })
+  if (zaehler !== erwartet) fehler.push(`Zähler: ${zaehler}, erwartet ${erwartet}`)
+  lauf([])
+  if (JSON.stringify(lies('data/vorfall-zaehler.json')) !== erwartet) fehler.push('ein zweiter Abruf vor dem Löschen zählt doppelt')
   if (da('delete.json')) fehler.push('der Abruf hat selbst gelöscht — das darf erst nach dem Commit geschehen')
   if (JSON.stringify(lies(MERKER)) !== '[11,12,13]') fehler.push(`gemerkt: ${JSON.stringify(lies(MERKER))}, erwartet [11,12,13]`)
   const vorher = lauf(['--nur-loeschen'])

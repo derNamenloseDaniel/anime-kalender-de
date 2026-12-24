@@ -280,7 +280,13 @@ assert.deepEqual([20.5, 33, 39, 40, 41, Infinity].map(szn.commitMinuten), [1, 13
   const nachher = path.join(cwd, 'nachher.txt').replaceAll('\\', '/')
   assert.equal(szn.lauf('exit 0', process.env, 1), true)
   assert.equal(szn.lauf('exit 3', process.env, 1), false)
-  assert.equal(szn.lauf(`bash -c 'sleep 2; echo x > "${nachher}"'; true`, process.env, 1 / 60), false)
+  const zeilen = []
+  const drucke = console.log
+  console.log = (z) => zeilen.push(z)
+  const ok = szn.lauf(`bash -c 'sleep 2; echo x > "${nachher}"'; true`, process.env, 1 / 60)
+  console.log = drucke
+  assert.equal(ok, false)
+  assert.match(zeilen[1], /^Sammler-Zurücknahme: nach 0 min abgebrochen: bash -c 'sleep 2;/)
   execFileSync('bash', ['-c', 'sleep 2'], { windowsHide: true, timeout: 10000 })
   assert.equal(fs.existsSync(nachher), false)
 }

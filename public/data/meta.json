@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-24T01:42:08.135Z",
+  "generatedAt": "2026-12-24T04:47:19.237Z",
   "titleCount": 2932,
   "belegtCount": 2658,
   "releaseCount": 1042,
-  "eventCount": 4636,
+  "eventCount": 4634,
   "genres": [
     "Action",
     "Adventure",
@@ -193,8 +193,8 @@
     "Ausgabe bei aniSearch",
     "Akibapass",
     "Amazon Video",
-    "Amazon (DVD / Blu-ray)",
     "Rakuten TV",
+    "Amazon (DVD / Blu-ray)",
     "Sky Store",
     "Videobuster",
     "Rtl+",
@@ -219,7 +219,6 @@
     "Wow Fiction Amazon Channel",
     "Aniverse Amazon Channel",
     "Kixi",
-    "Hugendubel",
     "Shahid VIP",
     "Amazon Prime (ADN)",
     "Amazon Prime (Pokémon TV)",
@@ -227,6 +226,7 @@
     "Plex",
     "Rakuten Live",
     "Cinemix+ Amazon Channel",
+    "Hugendubel",
     "Jpc",
     "Midnight Factory Amazon Channel",
     "Zdf Schatzkiste Amazon Channel",
@@ -317,8 +317,8 @@
   ],
   "anbieterStand": {
     "Anime2You": {
-      "gemeldet": 73,
-      "bestaetigt": 104,
+      "gemeldet": 29,
+      "bestaetigt": 148,
       "widerlegt": 3
     },
     "Manime": {
@@ -327,8 +327,8 @@
       "widerlegt": 0
     },
     "aniSearch": {
-      "gemeldet": 1,
-      "bestaetigt": 13,
+      "gemeldet": 0,
+      "bestaetigt": 14,
       "widerlegt": 0
     }
   }

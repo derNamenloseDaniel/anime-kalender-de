@@ -1,8 +1,8 @@
 {
   "format": 1,
   "hinweis": "Schattenprotokoll der Leser-Aussagen gegen Claude (scharf: disc; ANIME2YOU_LESER_SCHARF=0 schaltet ab). Quote = abweichend / verglichen (Paare mit Gegenstück bei Claude); Abnahme: Quote < 3 % an 14 Tagen in Folge bei mindestens 20 Paaren. Ein Lauf je Tag, der letzte des Tages gilt.",
-  "tageUnterGrenze": 20,
-  "abnahmeErfuellt": true,
+  "tageUnterGrenze": 0,
+  "abnahmeErfuellt": false,
   "laeufe": [
     {
       "am": "2026-12-05",
@@ -7400,31 +7400,26 @@
     },
     {
       "am": "2026-12-24",
-      "leser": 344,
-      "verglichen": 219,
-      "gleich": 216,
-      "abweichend": 3,
-      "nurLeser": 125,
-      "nurClaude": 45,
-      "quote": 0.0137,
-      "belastbar": 112,
+      "leser": 478,
+      "verglichen": 277,
+      "gleich": 266,
+      "abweichend": 11,
+      "nurLeser": 201,
+      "nurClaude": 71,
+      "quote": 0.0397,
+      "belastbar": 154,
       "widerspruch": 1,
-      "deutschJa": 187,
+      "deutschJa": 229,
       "ausgelassen": {
-        "Tag nicht genannt (tag-der-meldung)": 111,
-        "kein genauer Tag": 54,
-        "Anbieter nicht eindeutig": 19,
-        "Tag nicht genannt (abgeleitet-kw)": 34,
-        "Art omu-start ist kein Termin": 12,
-        "Art synchro-angekuendigt ist kein Termin": 2
+        "Tag nicht genannt (tag-der-meldung)": 130,
+        "Anbieter nicht eindeutig": 31,
+        "kein genauer Tag": 60,
+        "Tag nicht genannt (abgeleitet-kw)": 45,
+        "Art omu-start ist kein Termin": 31,
+        "Art synchro-angekuendigt ist kein Termin": 5,
+        "Art disc-verschoben ist kein Termin": 22
       },
       "faelle": [
-        {
-          "art": "nurLeser",
-          "titel": "Dreamland",
-          "artikel": "1062283",
-          "tag": "2026-10-19"
-        },
         {
           "art": "nurLeser",
           "titel": "M.A.S.K.",
@@ -7785,9 +7780,14 @@
           "titel": "Hanasaku Iroha: Home Sweet Home",
           "artikel": "1082461",
           "tag": "2026-12-08"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "I Got A Cheat Skill",
+          "artikel": "1081668"
         }
       ],
-      "faelleGekappt": 113
+      "faelleGekappt": 223
     }
   ]
 }

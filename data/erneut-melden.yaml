@@ -264,7 +264,6 @@
 - { anilistId: 21851, platform: primevideo, seit: '2026-09-27', grund: "Alter Beleg „deutsch“ ohne Folgenangabe, Rohdaten fehlen — Folgen einzeln melden (Stufe 4)" }
 - { anilistId: 21855, platform: primevideo, seit: '2026-09-27', grund: "Alter Beleg „deutsch“ ohne Folgenangabe, Rohdaten fehlen — Folgen einzeln melden (Stufe 4)" }
 - { anilistId: 21856, platform: disneyplus, seit: '2026-09-27', grund: "Alter Beleg „deutsch“ ohne Folgenangabe, Rohdaten fehlen — Folgen einzeln melden (Stufe 4)" }
-- { anilistId: 2225, platform: primevideo, seit: '2026-09-27', grund: "Alter Beleg „deutsch“ ohne Folgenangabe, Rohdaten fehlen — Folgen einzeln melden (Stufe 4)" }
 - { anilistId: 226, platform: primevideo, seit: '2026-09-27', grund: "Alter Beleg „deutsch“ ohne Folgenangabe, Rohdaten fehlen — Folgen einzeln melden (Stufe 4)" }
 - { anilistId: 2361, platform: primevideo, seit: '2026-09-27', grund: "Alter Beleg „deutsch“ ohne Folgenangabe, Rohdaten fehlen — Folgen einzeln melden (Stufe 4)" }
 - { anilistId: 2476, platform: primevideo, seit: '2026-09-27', grund: "Alter Beleg „deutsch“ ohne Folgenangabe, Rohdaten fehlen — Folgen einzeln melden (Stufe 4)" }
@@ -561,3 +560,6 @@
 # 24.12.2026 (Issue 8043): Anime2You 973365 (20.01.2026) nennt den Film auf Deutsch bei Prime Video und verlinkt diese Titelseite; der Bestand hat keinen
 # Prime-Weg und keinen Termin, die Seite ist nie gemessen. `url` gilt nur ohne Prime-Weg.
 - { anilistId: 20763, platform: primevideo, seit: '2026-12-24', grund: "Anime2You nennt den Film auf Deutsch bei Prime, der Bestand hat keinen Weg (20.01.2026)", url: 'https://www.amazon.de/dp/B0FWYJSVV5' }
+- { anilistId: 21518, platform: primevideo, seit: '2026-12-24', grund: "Bisher Seite der ersten Staffel: Läuft hier Staffel 2 auf Deutsch?", url: 'https://www.amazon.de/dp/B0CGZYFTW2' }
+- { anilistId: 112300, platform: primevideo, seit: '2026-12-24', grund: "Kein Anbieter im Bestand; Seite galt am 21.09. als in der Region nicht verfügbar, Anime2You nannte sie am 02.03. wieder auf Deutsch", url: 'https://www.amazon.de/dp/B0CH5BXKFX' }
+- { anilistId: 4765, platform: primevideo, seit: '2026-12-24', grund: "Seite von Staffel 1 oder 2? Läuft die OVA dort auf Deutsch?" }

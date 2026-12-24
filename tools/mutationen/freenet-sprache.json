@@ -4640,13 +4640,13 @@
   ]
  },
  {
-  "name": "tools/wache-fristen.mjs:41 Objekt-Eigenschaft entfernt 'freenet-sprache.yml'",
+  "name": "tools/wache-fristen.mjs:42 Objekt-Eigenschaft entfernt 'freenet-sprache.yml'",
   "aenderungen": [
    {
     "datei": "tools/wache-fristen.mjs",
     "suche": "'freenet-sprache.yml': 252",
     "ersetze": "...{}",
-    "zeile": 41
+    "zeile": 42
    }
   ],
   "tests": [
@@ -4654,13 +4654,13 @@
   ]
  },
  {
-  "name": "tools/wache-fristen.mjs:41 Zahl 252 → 0",
+  "name": "tools/wache-fristen.mjs:42 Zahl 252 → 0",
   "aenderungen": [
    {
     "datei": "tools/wache-fristen.mjs",
     "suche": "252",
     "ersetze": "0",
-    "zeile": 41
+    "zeile": 42
    }
   ],
   "tests": [

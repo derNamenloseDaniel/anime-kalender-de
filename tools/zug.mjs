@@ -393,7 +393,7 @@ export const DATEN_APP_DATEIEN = new Set([
     'cover-luecken.json', 'cr-teilseiten-pruefliste.json', 'crunchyroll-dub.json', 'crunchyroll-neu.json', 'crunchyroll-offene.json', 'crunchyroll-series-ids.json',
     'crunchyroll-woche-belege.json', 'crunchyroll-woche.json', 'disc-ausgaben.json', 'folgen-zuordnung.json', 'freenet-sprache.json', 'imdb-ids.json',
     'justwatch-audio.json', 'kanal-widerspruch.json', 'kennungen.json', 'kitsu-folgen.json', 'link-check.json', 'luecken-titel.json', 'maengel.json',
-    'meldungen-an-claude.jsonl', 'meldungen-uebernahme.json', 'meldungs-auffaelligkeiten.json', 'motn-changes.json', 'motn-links.json', 'motn-tonspur.json',
+    'meldungen-an-claude.jsonl', 'meldungen-liegen.json', 'meldungen-uebernahme.json', 'meldungs-auffaelligkeiten.json', 'motn-changes.json', 'motn-links.json', 'motn-tonspur.json',
     'motn.json', 'news-historie.json', 'pillen-luecken.json', 'prime-teilseiten-pruefliste.json', 'prime-unzugeordnet.json', 'prime-zugeordnet.json',
     'qualitaet-verlauf.json', 'quellen-historie.json', 'rtlplus-folgen.json', 'rtlplus-katalog.json', 'sammelartikel-stand.json', 'source-health.json',
     'sprecher-quellen.json', 'suchadressen-offen.json', 'synchro-historie.json', 'termine-ausgelassen.json', 'termine-verpasst.json', 'tmdb-banner.json',

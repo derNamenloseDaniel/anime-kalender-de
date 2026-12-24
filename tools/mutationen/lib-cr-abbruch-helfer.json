@@ -2295,154 +2295,154 @@
   ]
  },
  {
-  "name": "sperr-kern.ts:13 adressKern nicht benutzt",
+  "name": "sperr-kern.ts:15 adressKern nicht benutzt",
   "tests": [
    "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
   ],
   "aenderungen": [
    {
     "datei": "pipeline/lib/sperr-kern.ts",
-    "zeile": 13,
+    "zeile": 15,
     "suche": "adressKern(url).replace",
     "ersetze": "url.replace"
    }
   ]
  },
  {
-  "name": "sperr-kern.ts:13 Anker am Anfang fehlt",
+  "name": "sperr-kern.ts:15 Anker am Anfang fehlt",
   "tests": [
    "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
   ],
   "aenderungen": [
    {
     "datei": "pipeline/lib/sperr-kern.ts",
-    "zeile": 13,
+    "zeile": 15,
     "suche": "/^(disneyplus",
     "ersetze": "/(disneyplus"
    }
   ]
  },
  {
-  "name": "sperr-kern.ts:13 Disney+ nicht mehr dabei",
+  "name": "sperr-kern.ts:15 Disney+ nicht mehr dabei",
   "tests": [
    "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
   ],
   "aenderungen": [
    {
     "datei": "pipeline/lib/sperr-kern.ts",
-    "zeile": 13,
+    "zeile": 15,
     "suche": "(disneyplus\\.com|",
     "ersetze": "("
    }
   ]
  },
  {
-  "name": "sperr-kern.ts:13 Netflix nicht mehr dabei",
+  "name": "sperr-kern.ts:15 Netflix nicht mehr dabei",
   "tests": [
    "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
   ],
   "aenderungen": [
    {
     "datei": "pipeline/lib/sperr-kern.ts",
-    "zeile": 13,
+    "zeile": 15,
     "suche": "|netflix\\.com|",
     "ersetze": "|"
    }
   ]
  },
  {
-  "name": "sperr-kern.ts:13 Crunchyroll nicht mehr dabei",
+  "name": "sperr-kern.ts:15 Crunchyroll nicht mehr dabei",
   "tests": [
    "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
   ],
   "aenderungen": [
    {
     "datei": "pipeline/lib/sperr-kern.ts",
-    "zeile": 13,
+    "zeile": 15,
     "suche": "|crunchyroll\\.com)",
     "ersetze": ")"
    }
   ]
  },
  {
-  "name": "sperr-kern.ts:13 Sprache mit drei Buchstaben",
+  "name": "sperr-kern.ts:15 Sprache mit drei Buchstaben",
   "tests": [
    "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
   ],
   "aenderungen": [
    {
     "datei": "pipeline/lib/sperr-kern.ts",
-    "zeile": 13,
+    "zeile": 15,
     "suche": "[a-z]{2}(?:",
     "ersetze": "[a-z]{3}(?:"
    }
   ]
  },
  {
-  "name": "sperr-kern.ts:13 Region bis 4 Zeichen",
+  "name": "sperr-kern.ts:15 Region bis 4 Zeichen",
   "tests": [
    "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
   ],
   "aenderungen": [
    {
     "datei": "pipeline/lib/sperr-kern.ts",
-    "zeile": 13,
+    "zeile": 15,
     "suche": "{2,3}",
     "ersetze": "{2,4}"
    }
   ]
  },
  {
-  "name": "sperr-kern.ts:13 Region ab 1 Zeichen",
+  "name": "sperr-kern.ts:15 Region ab 1 Zeichen",
   "tests": [
    "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
   ],
   "aenderungen": [
    {
     "datei": "pipeline/lib/sperr-kern.ts",
-    "zeile": 13,
+    "zeile": 15,
     "suche": "{2,3}",
     "ersetze": "{1,3}"
    }
   ]
  },
  {
-  "name": "sperr-kern.ts:13 Region Pflicht",
+  "name": "sperr-kern.ts:15 Region Pflicht",
   "tests": [
    "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
   ],
   "aenderungen": [
    {
     "datei": "pipeline/lib/sperr-kern.ts",
-    "zeile": 13,
+    "zeile": 15,
     "suche": "{2,3})?\\/)+",
     "ersetze": "{2,3})\\/)+"
    }
   ]
  },
  {
-  "name": "sperr-kern.ts:13 nur ein Segment",
+  "name": "sperr-kern.ts:15 nur ein Segment",
   "tests": [
    "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
   ],
   "aenderungen": [
    {
     "datei": "pipeline/lib/sperr-kern.ts",
-    "zeile": 13,
+    "zeile": 15,
     "suche": ")?\\/)+",
     "ersetze": ")?\\/)"
    }
   ]
  },
  {
-  "name": "sperr-kern.ts:13 Host ohne Schrägstrich",
+  "name": "sperr-kern.ts:15 Host ohne Schrägstrich",
   "tests": [
    "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
   ],
   "aenderungen": [
    {
     "datei": "pipeline/lib/sperr-kern.ts",
-    "zeile": 13,
+    "zeile": 15,
     "suche": "'$1/')",
     "ersetze": "'$1')"
    }

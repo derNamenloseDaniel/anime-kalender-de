@@ -838,3 +838,23 @@
   publisher: 'Crunchyroll'
   sources:
     - https://www.crunchyroll.com/de/series/GRE50KV36
+
+# Zwei Dezember-Starts, deren Synchro vor der ersten Disc im Stream lief (Abruf 24.12.2026, V-N28). aniSearch führt am Deutschblock den Start der Untertitel, die allgemeine Regel
+# nähme deshalb den Disc-Tag (03.02.2022 bzw. 21.03.2025).
+# Attack on Titan: Final Season: Anime2You 19.02.2021: Wakanim „bietet die ersten vier Folgen der Simuldub-Fassung […] ab sofort für VIP-Mitglieder auf Abruf an“; am 20.01.2021 mit demselben Tag angekündigt.
+- anilistId: 110277
+  title: 'Attack on Titan: Final Season'
+  von: '2021-02-19'
+  publisher: 'Wakanim'
+  sources:
+    - https://www.anime2you.de/news/460179/attack-on-titan-final-season-simuldub/
+    - https://www.anime2you.de/news/452865/wakanim-drei-simuldubs-winter21/
+# Demon Slayer: Entertainment District Arc (Abruf 24.12.2026, V-N28): Anime2You 28.08.2023 (Montag): „Die erste Episode von »Demon Slayer: Entertainment District Arc« ist ab sofort auf Deutsch bei Crunchyroll verfügbar.“
+# Tag: laut Anime2You 05.08.2023 kommen ab Sonntag, 06.08.2023 jeden Sonntag zwei Folgen der zweiten Staffel; sieben davon gehören dem Mugen Train Arc, die achte liegt damit am 27.08.2023.
+- anilistId: 142329
+  title: 'Demon Slayer: Entertainment District Arc'
+  von: '2023-08-27'
+  publisher: 'Crunchyroll'
+  sources:
+    - https://www.anime2you.de/news/710745/crunchyroll-drei-dub-zwei-sub-upgrades/
+    - https://www.anime2you.de/news/704377/demon-slayer-staffel-2-und-3-synchro-termin/

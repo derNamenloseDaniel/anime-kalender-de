@@ -46,7 +46,7 @@ try {
 
   const erzeuger = ['extension-offene-liste.mjs', 'extension-offene-disney.mjs', 'extension-offene-amazon.mjs']
   for (const skript of erzeuger) {
-    const lauf = spawnSync(process.execPath, [resolve(import.meta.dirname, skript)], { env: { ...process.env, AK_ROOT: wurzel }, encoding: 'utf8' })
+    const lauf = spawnSync(process.execPath, [resolve(import.meta.dirname, skript)], { env: { ...process.env, AK_ROOT: wurzel }, encoding: 'utf8', timeout: 60_000 })
     assert.equal(lauf.status, 0, `${skript}: ${lauf.stderr}`)
   }
   assert.equal(PRUEFLISTEN.length, 3)

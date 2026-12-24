@@ -9,6 +9,7 @@ import { loeseFolgenzahlAnnahmen, loeseStarttagVermutungen, vermutungenMitBeleg 
 import { schreibeCoursHinweise } from '../lib/cours.ts'
 import { bestaetigeFaellige, widerlegeDurchZweiteQuelle } from '../lib/faellig-bestaetigung.ts'
 import { ladeHandbelege } from '../lib/dub-confirmed.ts'
+import { FOLGENTAGE_DATEI, setzeFolgentage } from '../lib/prime-folgentage.ts'
 import { befundeJeStaffel } from './faellig-befunde.ts'
 import { log, readJson, warn } from '../lib/util.ts'
 import { pruefeErgebnis } from '../lib/pruefung.ts'
@@ -131,6 +132,8 @@ export function rolleTermineAus({ releases, titles, jpStart }: {
   if (jetztWiderlegt.length) log(`${jetztWiderlegt.length} Neuzugang/-zugänge durch die zweite Quelle widerlegt: ${jetztWiderlegt.join(', ')}`)
   const joynAusTv = leiteJoynAusTv(releases)
   if (joynAusTv.length) log(`${joynAusTv.length} Joyn-Termin(e) aus dem belegten TV-Sendeplan abgeleitet: ${joynAusTv.join(', ')}`)
+  const mitFolgentagen = setzeFolgentage(releases, readJson(FOLGENTAGE_DATEI, {}))
+  if (mitFolgentagen.length) log(`${mitFolgentagen.length} Prime-Wochenserie(n) mit gemessenen Folgentagen: ${mitFolgentagen.join(', ')}`)
   const folgenzahlBelegt = loeseFolgenzahlAnnahmen(releases)
   if (folgenzahlBelegt.length) log(`${folgenzahlBelegt.length} Folgenzahl(en) nicht mehr angenommen (letzte Folge beobachtet): ${folgenzahlBelegt.join(', ')}`)
   const starttagBelegt = loeseStarttagVermutungen(releases, katalogBeobachtungen(ladeKatalogBelegEintraege()))

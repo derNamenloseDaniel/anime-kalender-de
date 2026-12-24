@@ -20,7 +20,7 @@
  * Aufruf: `npx tsx pipeline/fetch-rohfolgen.ts`
  */
 import { resolve } from 'node:path'
-import { log, readJson, ROOT, warn } from './lib/util.ts'
+import { log, readJson, ROOT, warn, writeJson } from './lib/util.ts'
 import { recordSource } from './lib/health.ts'
 import { schliesseRohfolgenAb, type Offen, type Zugeordnet } from './lib/rohfolgen-abschluss.ts'
 import { sortiereKanalGruppenAus, type ZugeordneteSeiten } from './lib/kanal-aussortieren.ts'
@@ -39,6 +39,7 @@ import {
 import { baueFolgenKarten, baueSuchZuTitel } from './lib/rohfolgen-titelwahl.ts'
 import { bearbeiteAlle } from './lib/rohfolgen-ordnen.ts'
 import type { Rohfolge, TmdbEintrag } from './lib/rohfolgen-zeile.ts'
+import { FOLGENTAGE_DATEI, merkeFolgentage } from './lib/prime-folgentage.ts'
 import { readFileSync } from 'node:fs'
 import yaml from 'js-yaml'
 import { gruppiereNachAusgabe, type AsFolgeRoh } from '../shared/folgen-zuordnung.ts'
@@ -105,6 +106,7 @@ async function holeRohfolgen(): Promise<Rohfolge[] | null> {
 async function main(): Promise<void> {
   let folgen = await holeRohfolgen()
   if (!folgen) return
+  writeJson(FOLGENTAGE_DATEI, merkeFolgentage(readJson(FOLGENTAGE_DATEI, {}), folgen), true)
 
   const titles = readJson<Title[]>('public/data/titles.json', [])
   const tmdbFolgen = readJson<Record<string, TmdbEintrag>>('data/tmdb-folgen.json', {})

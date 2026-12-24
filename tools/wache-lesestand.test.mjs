@@ -38,8 +38,8 @@ try {
   const pfad = join(wo, 'data', NAME)
   mkdirSync(join(wo, 'data'), { recursive: true })
   assert.match(lesestandZeilen(wo, jetzt)[0], /^ALARM\? .* nicht lesbar: ENOENT/)
-  writeFileSync(pfad, '{kaputt')
-  assert.match(lesestandZeilen(wo, jetzt)[0], /^ALARM\? .* nicht lesbar: /)
+  writeFileSync(pfad, 'kaputt\nzweite Zeile')
+  assert.match(lesestandZeilen(wo, jetzt)[0], /^ALARM\? [^\n]* nicht lesbar: [^\n]+$/)
   writeFileSync(pfad, JSON.stringify(LAG))
 
   // Verdrahtung: Die Wachphase druckt die Zeile (der Stand von 2026 ist für jede echte Uhr zu alt).

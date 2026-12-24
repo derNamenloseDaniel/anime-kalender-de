@@ -82,7 +82,7 @@ export interface Verluste {
   /** Verschwundene Titel, je einer Gruppe. */
   titel: { id: number; name: string; art: 'ohne-synchro' | 'zuAk' | 'weg' }[]
   /** Titel im Bestand (oder in `ohne-synchro`), die ihr letztes Ja verloren haben; `rot`, wenn ein Weg davon unbelegt ist. */
-  ohneJa: { id: number; rot: boolean }[]
+  ohneJa: { rot: boolean }[]
   /** Wege, deren belegtes Nein jetzt offen ist (Adresse steht noch). */
   neinOffen: { id: number; name: string; anbieter: string; url: string }[]
 }
@@ -228,7 +228,7 @@ export function klassifiziereVerluste(vorher: readonly Bestand[], jetzt: readonl
     const art = nun ? undefined : abgangsart(t.id, q)
     if (art) aus.titel.push({ id: t.id, name: anzeigeName(t), art })
     const hatNochJa = (nun?.streams ?? []).some((s) => s.dub === true)
-    if (wege.length && !hatNochJa && (nun || art === 'ohne-synchro')) aus.ohneJa.push({ id: t.id, rot: wege.some((w) => w.klasse === 'unbelegt') })
+    if (wege.length && !hatNochJa && (nun || art === 'ohne-synchro')) aus.ohneJa.push({ rot: wege.some((w) => w.klasse === 'unbelegt') })
   }
   return aus
 }

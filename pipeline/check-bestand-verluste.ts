@@ -99,6 +99,7 @@ erwarte('neueBelege: nur was die vorige Zeile nicht kannte; ohne Feld nichts', [
 erwarte('derselbe Weg doppelt am Titel zählt einmal', lauf([saber(alt, alt)], [saber()]).klassen, ['2361 unbelegt'])
 const nein = lauf([saber({ ...alt, dub: false }, { ...neu, dub: false })], [saber({ ...alt, dub: undefined })])
 erwarte('Nein jetzt offen: rot; Nein-Weg ganz weg: kein Befund', nein.rot, [`1 Nein-Urteile jetzt offen: primevideo Saber Rider und die Star Sheriffs (2361): ${alt.url}`])
+erwarte('Nein jetzt offen bleibt gemeldet, wenn eine andere Seite Ja trägt', lauf([saber({ ...alt, dub: false }, neu)], [saber({ ...alt, dub: undefined }, neu)]).v.neinOffen.length, 1)
 erwarte('Nein wird Ja oder bleibt Nein: kein Befund', lauf([saber({ ...alt, dub: false }, { ...neu, dub: false })], [saber(alt, { ...neu, dub: false })]).rot, [])
 
 console.log('Verschoben, Handbeleg, Entzug, Link')
@@ -107,6 +108,10 @@ const land = (...s: Weg[]) => titel(111790, 'Haikyu!! An Land vs. In der Luft', 
 const serie = (...s: Weg[]) => titel(20464, 'Haikyu!!', ...s)
 const v1 = lauf([land(haikyu), serie(haikyu)], [land({ ...haikyu, dub: undefined }), serie(haikyu)])
 erwarte('Weg mit Ja an anderem Titel: verschoben, mit altem Besitzer und Rest', [v1.klassen, v1.v.wege[0]!.grund], [['111790 verschoben'], 'jetzt bei Haikyu!! (20464), führte ihn schon vorher, hier offen'])
+const film = (...s: Weg[]) => titel(900020, 'Haikyu!! Film', ...s)
+erwarte('verschoben: neuer Besitzer ohne Zusatz', lauf([land(haikyu), serie()], [land(), serie(haikyu)]).v.wege[0]!.grund, 'jetzt bei Haikyu!! (20464)')
+erwarte('verschoben: von mehreren Besitzern der erste im Bestand, mit seinem eigenen Vorleben', lauf([land(haikyu), serie(), film(haikyu)], [land(), serie(haikyu), film(haikyu)]).v.wege.map((w) => w.grund), ['jetzt bei Haikyu!! (20464)'])
+erwarte('verschoben: Zahl und Weg stehen da', v1.erklaert, ['1 Titel ohne Synchro-Beleg, jeder Weg erklärt', `1 Synchro-Wege: an einen anderen Titel verschoben – crunchyroll Haikyu!! An Land vs. In der Luft (111790): ${haikyu.url} (jetzt bei Haikyu!! (20464), führte ihn schon vorher, hier offen)`])
 erwarte('anderer Titel hält ihn offen: rot', lauf([land(haikyu), serie()], [land(), serie({ ...haikyu, dub: undefined })]).klassen, ['111790 unbelegt'])
 const nur = (url: string, grund: string) => (_id: number, a: string, b?: string) => ((b ?? a) === url ? grund : undefined)
 const zwei = [saber(alt, zweiAlt)]
@@ -146,7 +151,7 @@ erwarte('Eintrag vom Tag der vorigen Zeile: erklärt', p(eintrag({ geprueftAm: '
 erwarte('Eintrag eines anderen Titels beim selben Anbieter: rot', p(eintrag({ titleId: 208 })).klassen, ['207 unbelegt'])
 erwarte('Eintrag zu einer anderen Adresse desselben Titels: rot', p(eintrag({ url: `${CR}/de/lodoss-ova` })).klassen, ['207 unbelegt'])
 erwarte('Eintrag eines anderen Anbieters: rot', p(eintrag({ plattform: 'netflix' })).klassen, ['207 unbelegt'])
-erwarte('ein alter und ein frischer Eintrag: der frische zählt', p(eintrag({ geprueftAm: '2026-08-22' }), eintrag()).klassen, ['207 protokolliert'])
+erwarte('ein alter und ein frischer Eintrag: der frische zählt, in jeder Reihenfolge', [p(eintrag({ geprueftAm: '2026-08-22' }), eintrag()), p(eintrag(), eintrag({ geprueftAm: '2026-08-22' }))].map((l) => l.klassen[0]), ['207 protokolliert', '207 protokolliert'])
 
 console.log('Titelabgang')
 const drama = titel(109002, 'Code Geass Picture Drama', weg('crunchyroll', `${CR}/de/series/GY2P9ED0Y/code-geass`))
@@ -155,6 +160,8 @@ erwarte('nach ohne-synchro: Titel erklärt, sein Ja-Weg trotzdem rot', [o.rot, o
 const z = lauf([drama, grisaia, neuling, lodoss], [lodoss], { ohneSynchro: () => new Set([109002]), umgeleitet: () => new Set([109002, 900003]) })
 erwarte('drei Titel weg: ohne-synchro, zuAk und einer ohne Grund', z.v.titel.map((t) => `${t.id} ${t.art}`), ['109002 ohne-synchro', '120892 weg', '900003 zuAk'])
 erwarte('nur der ohne Grund ist „weniger“', [z.rot[0], z.erklaert.at(-1)], ['1 Titel weniger', '1 Titel zusammengelegt (zuAk): Neu im Bestand'])
+const je2 = lauf([titel(1, 'A'), titel(2, 'B'), titel(3, 'C'), titel(4, 'D')], [], { ohneSynchro: () => new Set([1, 2]), umgeleitet: () => new Set([3, 4]) })
+erwarte('je zwei Titel: alle Namen stehen da', je2.erklaert, ['2 Titel verschoben nach ohne-synchro: A, B', '2 Titel zusammengelegt (zuAk): C, D'])
 const ganz = lauf([lodoss], [])
 erwarte('Titel mit Ja ganz weg: Titel und Weg rot, nicht zusätzlich „ohne Synchro-Beleg“', ganz.rot, ['1 Titel weniger', 'crunchyroll: 1 Synchro-Belege verloren'])
 erwarte('zweites Ja bleibt: kein Titel ohne Beleg', lauf([saber(alt, neu)], [saber(neu)]).rot, ['primevideo: 1 Synchro-Belege verloren'])

@@ -156,6 +156,9 @@ try {
   assert.deepEqual([vergleichsstand(flach, { ...vorzeile, stand: summe }).passt, vergleichsstand(flach, { ...vorzeile, stand: summe }).bestand.length], [false, 17], 'HEAD passt nicht zur Zeile: Ersatzstand, nicht als Vergleich')
   git(flach, 'remote', 'add', 'origin', repo)
   assert.equal(objektDa(flach, summe, false), false, 'ohne Nachladen nicht da')
+  const ersterCommit = git(repo, 'rev-parse', 'HEAD~2')
+  assert.equal(vergleichsstand(flach, { ...vorzeile, basis: ersterCommit }).passt, false, 'ein fehlender Commit wird nicht nachgeladen (das wäre der ganze Baum)')
+  assert.equal(objektDa(flach, ersterCommit, false), false)
   const geholt = vergleichsstand(flach, { ...vorzeile, stand: summe })
   assert.deepEqual([geholt.passt, geholt.bestand.length], [true, 19], 'nachgeladen und passend')
   for (const falsch of [undefined, 123, 'HEAD', summe.slice(0, 12), `${summe} --upload-pack=x`]) assert.equal(objektDa(flach, falsch, true), false, `kein ganzer Hash: ${falsch}`)
@@ -182,9 +185,13 @@ assert.deepEqual(befund([zeile(5), rot, zeile(7, { zurueck: [A, B], titel: 9 })]
 
 // Nach einem Pendeln zählt die Wache netto; ein im Pendeln verlorener Weg bleibt trotzdem stehen.
 const pendeln = [zeile(1), zeile(2, { mitUrteil: 60 }), zeile(3, { verloren: [A] }), zeile(4, { mitUrteil: 60, verloren: [B] }), zeile(5, { zurueck: [B] }), zeile(6, { mitUrteil: 60 }), zeile(7, { mitUrteil: 90 })]
-const nachPendeln = (zeilen) => ereignisse([zeile(0, { mitUrteil: 40 }), ...zeilen]).at(-1)
-assert.equal(nachPendeln(pendeln).netto, true, 'Kulisse: die letzte Zeile folgt auf ein Pendeln')
+// Die Zeile davor und die danach melden ihre eigenen Verluste selbst.
+const D = '4|joyn|d|'
+const nachPendeln = (zeilen) => ereignisse([zeile(0, { mitUrteil: 40, verloren: [C] }), ...zeilen, zeile(8, { mitUrteil: 90, verloren: [D] })]).findLast((e) => e.netto)
+assert.equal(nachPendeln(pendeln).zeile.zeitpunkt, '2026-12-22T07:00:00.000Z', 'Kulisse: die Zeile um 7 Uhr folgt auf ein Pendeln')
 assert.deepEqual(nachPendeln(pendeln).auffaellig, [`1 seit dem Pendeln verlorene Wege oder Titel nicht zurück: ${A}`])
+const ohneRueckkehr = pendeln.map((z) => ({ ...z, zurueck: undefined }))
+assert.deepEqual(nachPendeln(ohneRueckkehr).auffaellig, [`2 seit dem Pendeln verlorene Wege oder Titel nicht zurück: ${A}; ${B}`])
 assert.deepEqual(nachPendeln(pendeln).erklaert, ['Pendeln: Wege nicht einzeln verglichen, nur Zähler gegen den Stand davor'])
 assert.deepEqual(nachPendeln(pendeln.map((z) => ({ ...z, verloren: undefined }))).auffaellig, [], 'Kontrolle: ohne Verlust nicht rot')
 

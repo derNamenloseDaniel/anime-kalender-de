@@ -91,6 +91,7 @@ const titelJetzt = einmal((): Title[] => {
   const roh = lies<Title[] | Record<string, Title>>('public/data/titles.json', [])
   return Array.isArray(roh) ? roh : Object.values(roh)
 })
+const summeJetzt = einmal(() => bestandsSumme(ROOT))
 const handbelege = einmal(ladeHandbelege)
 const gewollteWege = einmal(() => ladeGewollteWege(DATEI_GEWOLLT))
 /** Beide Listen gewollter Entzüge: `belege-entfernt.yaml` sperrt den Beleg, `wege-gewollt-entfernt.yaml` erklärt nur. */
@@ -138,8 +139,9 @@ function verlustQuellen(jetzt: Kennzahlen, vorher: Kennzahlen & { zeitpunkt: str
   }
 }
 
-/** Die Verluste seit der vorigen Zeile, Weg für Weg; `passt` heißt, der Vergleichsstand trägt genau deren Zahlen. */
-function verlusteSeit(jetzt: Kennzahlen, vorher: Kennzahlen & { zeitpunkt: string }): { verluste: Verluste; passt: boolean } {
+/** Die Verluste seit der vorigen Zeile, Weg für Weg; `passt` heißt, der Vergleichsstand trägt genau deren Zahlen. Dieselbe Titeldatei wie zuletzt (die meisten Läufe) hat keine. */
+function verlusteSeit(jetzt: Kennzahlen, vorher: Kennzahlen & { zeitpunkt: string; stand?: unknown }): { verluste: Verluste; passt: boolean } {
+  if (vorher.stand && vorher.stand === summeJetzt()) return { verluste: { wege: [], titel: [], ohneJa: [], neinOffen: [] }, passt: true }
   const { bestand, passt } = vergleichsstand(ROOT, vorher)
   return { verluste: klassifiziereVerluste(bestand, titelJetzt(), verlustQuellen(jetzt, vorher)), passt }
 }
@@ -219,7 +221,7 @@ if (!args.includes('--verwerfen')) {
     lauf: laufName,
     laufId,
     basis: kopfCommit(ROOT),
-    stand: bestandsSumme(ROOT),
+    stand: summeJetzt(),
     ...jetzt,
     delta: vorher
       ? {

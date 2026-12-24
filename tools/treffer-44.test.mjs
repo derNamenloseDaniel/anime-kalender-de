@@ -50,7 +50,8 @@ export const tablet = () => ({
   )),
   datenbank: renderToStaticMarkup(karte(h(KartenCover, { main: titel, keinDub: false, members: [titel], t: (k) => k, today: '2026-06-01', favorite: true, onToggleFavorite: nichts, onToggleHidden: nichts, teilbar: 'x', share: nichts, copiedSlug: undefined, grouped: false }), 180)),
   wochenkachel: renderToStaticMarkup(h('div', { style: { width: 150, margin: 40 } }, h(PosterKarte, { event: termine[0], title: titel, favorite: true, hidden: false, onToggleFavorite: nichts, onToggleHidden: nichts, onOpen: nichts }))),
-  fuss: renderToStaticMarkup(h('footer', { className: 'px-4 text-xs' }, h('p', { className: 'flex flex-wrap gap-x-3' }, h('a', { href: '#' }, 'Quellen'), h('a', { href: '#' }, 'Impressum')))),
+  /* 40 px fest: Ob „Quellen“ von selbst auf 43,5 px kommt, hängt an der Schrift des Rechners. */
+  fuss: renderToStaticMarkup(h('footer', { className: 'px-4 text-xs' }, h('p', { className: 'flex flex-wrap gap-x-3' }, h('a', { href: '#', style: { width: 40 } }, 'Quellen'), h('a', { href: '#', style: { width: 40 } }, 'AGB')))),
   formular: renderToStaticMarkup(h('div', { className: 'flex flex-col gap-8 px-4' },
     h(DbSchalter, { ohneSynchro: false, onOhneSynchroChange: nichts, laedt: false, grouped: true, onGroupedChange: nichts }),
     h('div', { className: 'flex' }, h(DbSortWahl, { sort: 'relevanz', onChange: nichts, suche: false })),

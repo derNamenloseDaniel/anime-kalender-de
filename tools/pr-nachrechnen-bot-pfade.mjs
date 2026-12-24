@@ -48,6 +48,7 @@ export const BOT_DATEIEN_OHNE_LESER = [
   'data/folgen-zuordnung.json',
   'data/imdb-ids.json',
   'data/kanal-widerspruch.json',
+  'data/meldungen-liegen.json',
   'data/meldungen-uebernahme.json',
   'data/meldungen-zurueckgestellt.json',
   'data/meldungs-auffaelligkeiten.json',

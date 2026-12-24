@@ -15,6 +15,7 @@ import { type Release, type Title } from '../../shared/types.ts'
 import { anisearchFelderAnwenden } from '../lib/anisearch-felder.ts'
 import { ladeErstausgabeVonHand, handErstausgabe, echterStartGehtVor } from '../lib/erstausgabe-von-hand.ts'
 import { discBeginn, discReihen, vorgaengerReichtHeran, type DiscAusgabe } from '../lib/disc-beginn.ts'
+import { vorJapanStart } from '../lib/invarianten.ts'
 
 export function ergaenzeErstausgabeAusWikiUndHand({ titles }: {
   titles: Map<number, Title>
@@ -196,9 +197,9 @@ export function uebernehmeAnisearchErstausgabe({ releases, titles }: {
       **Eine deutsche Fassung gibt es nicht vor dem Original.** Sechs Einträge
       scheitern daran — meist eine Verwechslung mit einem Vorgänger im
       aniSearch-Datensatz. Sie wären in der Anzeige nicht als falsch zu
-      erkennen, also bleiben sie draußen.
+      erkennen, also bleiben sie draußen. Ein Start im Dezember zählt bei AniList zum Folgejahr (Attack on Titan: Final Season, 24.12.2026).
     */
-    if (termin.start && title.jpYear && Number(termin.start.slice(0, 4)) < title.jpYear) {
+    if (termin.start && vorJapanStart({ year: Number(termin.start.slice(0, 4)), schedule: { firstEpisodeDate: termin.start } }, title)) {
       z.vorJp++
       continue
     }

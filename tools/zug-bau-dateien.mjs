@@ -24,10 +24,19 @@ export const BAU_DATEIEN = [
   'sprecher.json', 'synonyme.json', 'synopses', 'titles-core.json', 'titles.json', 'woche-kacheln.json', 'woche.json', 'worker-termine.json',
 ].map((name) => `public/data/${name}`)
 
+/**
+ * Erzeugte Listen der Wiedervorlage (Erzeuger `tools/extension-offene-*.mjs`, `tools/pruefstand.mjs`). Sie zählen gegenseitig aufeinander: Kollidiert eine,
+ * kommen alle von main, der nächste Bau erzeugt sie neu (Zug-Halt 24.12.: Wiedervorlagen per Zug-PR neben einem Bot-Lauf).
+ */
+export const LISTEN_DATEIEN = [
+  'extension/offene-netflix.js', 'extension/offene-amazon.js', 'extension/offene-amazon-stand.js', 'extension/offene-amazon-suche.js', 'extension/offene-disney.js',
+  'public/data/pruefliste-stand.json', 'public/data/pruefstand.json', 'public/data/prime-suche.json',
+]
+
 const istBauDatei = (datei) => BAU_DATEIEN.some((p) => datei === p || (!p.endsWith('.json') && datei.startsWith(`${p}/`)))
 
 /** Zählt die Datei bei einem Konflikt als „main gewinnt“? */
-export const mainGewinnt = (datei) => ZUG_BOT_DATEIEN.includes(datei) || istBauDatei(datei) || istBotDatei(datei)
+export const mainGewinnt = (datei) => ZUG_BOT_DATEIEN.includes(datei) || LISTEN_DATEIEN.includes(datei) || istBauDatei(datei) || istBotDatei(datei)
 
 const NENNEN_HOECHSTENS = 20
 
@@ -50,6 +59,13 @@ function nimmMain(git, dateien) {
   }
 }
 
+/** Konfliktdateien, bei einer Liste darunter samt allen Listen, die es auf main gibt (nur dort fehlende bleiben, wie der Zug sie hat). */
+function mitAllenListen(git, konflikte) {
+  if (!konflikte.some((d) => LISTEN_DATEIEN.includes(d))) return konflikte
+  const aufMain = git(['ls-tree', '-r', '--name-only', 'origin/main', '--', ...LISTEN_DATEIEN]).split('\n')
+  return [...new Set([...konflikte, ...LISTEN_DATEIEN.filter((d) => aufMain.includes(d))])]
+}
+
 /**
  * Nach einem gescheiterten `git merge origin/main`: Liegen alle Konflikte in Dateien, in denen main gewinnt, werden sie so gelöst und der Merge
  * committet → { botDateien }. Sonst (eine andere Datei im Konflikt oder gar keine erkennbar) wird abgebrochen, nichts bleibt halb stehen
@@ -62,7 +78,8 @@ export function loeseMergeKonflikt(git) {
     git(['merge', '--abort'])
     return { dateien }
   }
-  nimmMain(git, alle)
+  const botDateien = mitAllenListen(git, alle)
+  nimmMain(git, botDateien)
   git(['commit', '-q', '--no-edit'])
-  return { botDateien: alle }
+  return { botDateien }
 }

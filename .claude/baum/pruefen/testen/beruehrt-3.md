@@ -15,5 +15,6 @@ Detail zu `.claude/agents/bauer.md`, Phase 3. Wortlaut von vor dem Umbau (02.12.
 | eigene Handlungstexte | `node tools/handlung-ueberschneidung.mjs <id>` |
 | Wachphase-Werkzeug (`tools/laeufe-aufraeumen.mjs` …) | Laufzeit vorher/nachher (3 Läufe, Median; > +5 s braucht Zwischenspeicher) |
 | Handbeleg entfernt/umgehängt | `node tools/erneut-melden.mjs --pruefen`, bei FEHL `--neu-erzeugen` und alles stagen |
+| `--pruefen` meldet „Hinweis“ oder ein FEHL der YAML | Hinweis: nichts stagen, die Listen erzeugt der Bau; FEHL: die YAML richten |
 | vor jedem Push | `node tools/diff-mutanten.mjs --liste` (Ungetestet-Zeilen auf stderr lesen) + Probe remote (K1), nach main-Merge `node tools/umfang-pruefen.mjs`, `node tools/skript-aufrufer-wache.mjs`, `node tools/merge-verlust-probe.mjs` |
 | `tools/check-logic-liste.txt` | Regel der CI (`tools/liste-pruefen.mjs`: nur Dubletten, Reihenfolge egal), soll `[]` ausgeben: `node --input-type=module -e "import {listenEintraege,listenFehler} from './tools/liste-pruefen.mjs';import {readFileSync} from 'node:fs';console.log(JSON.stringify(listenFehler(listenEintraege(readFileSync('tools/check-logic-liste.txt','utf8')),'x')))"` |

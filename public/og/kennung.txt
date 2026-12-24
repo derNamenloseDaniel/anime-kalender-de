@@ -38,6 +38,7 @@ adn-1141-s1-20240510 883855e7e8
 adn-1141-s2-20240510 cb789531b2
 adn-1142 87625ab5e0
 adn-1143 ac6617f1ff
+adn-1143-s1-20240816-1023 c11dd6c17b
 adn-1144 55a3d9f5bc
 adn-1145 5fdf7479e0
 adn-1146 2a04bbb6c9
@@ -217,6 +218,7 @@ auto-128207-primevideo 81149b4040
 auto-128400-primevideo 24ae42333b
 auto-128893-tv-prosieben-fun 9a1de9b39c
 auto-129188-primevideo ad1325b7e3
+auto-131264-tv-prosieben-maxx eac051959a
 auto-1313-disc a0a9dee10f
 auto-13161-primevideo 92df14905d
 auto-132405-disc 16aaa0c148
@@ -430,6 +432,7 @@ code-geass-lelouch-of-the-rebellion-crunchyroll-de-2023-09-19 8f910e7f1c
 code-geass-lelouch-of-the-rebellion-r2-2026-09-18 0b33fd409d
 code-geass-lelouch-of-the-rebellion-r2-crunchyroll-de-2023-09-19 c76ffa7804
 concrete-revolutio-primevideo 051ac2a9b5
+concrete-revolutio-the-last-song-primevideo 284ff01c41
 coppelion-crunchyroll-de-2022-09-22 97e160ffb4
 cr-G24H1N334 9418c1e7ea
 cr-G24H1NWKE d63b2ec745

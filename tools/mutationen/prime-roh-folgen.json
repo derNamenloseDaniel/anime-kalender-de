@@ -7,11 +7,11 @@
     ]
   },
   {
-    "name": "extension/prime-meldung-koerper.js:297 Rohliste: schon Aufgenommene statt der fehlenden übernehmen",
+    "name": "extension/prime-meldung-koerper.js:338 Rohliste: schon Aufgenommene statt der fehlenden übernehmen",
     "aenderungen": [
       {
         "datei": "extension/prime-meldung-koerper.js",
-        "zeile": 297,
+        "zeile": 338,
         "suche": ".filter((f) => !(f.kennung && bekannt.has(f.kennung)))",
         "ersetze": ".filter((f) => (f.kennung && bekannt.has(f.kennung)))"
       }
@@ -21,11 +21,11 @@
     ]
   },
   {
-    "name": "extension/prime-meldung-koerper.js:298 Rohliste: verfuegbar false ja ↔ nein vertauscht",
+    "name": "extension/prime-meldung-koerper.js:339 Rohliste: verfuegbar false ja ↔ nein vertauscht",
     "aenderungen": [
       {
         "datei": "extension/prime-meldung-koerper.js",
-        "zeile": 298,
+        "zeile": 339,
         "suche": "f.verfuegbar === false ? 'nein' : 'ja'",
         "ersetze": "f.verfuegbar === false ? 'ja' : 'nein'"
       }
@@ -35,11 +35,11 @@
     ]
   },
   {
-    "name": "extension/prime-meldung-koerper.js:279 Nummer gilt nie als gemessen",
+    "name": "extension/prime-meldung-koerper.js:320 Nummer gilt nie als gemessen",
     "aenderungen": [
       {
         "datei": "extension/prime-meldung-koerper.js",
-        "zeile": 279,
+        "zeile": 320,
         "suche": "nummer: f.nummer != null,",
         "ersetze": "nummer: false,"
       }
@@ -49,11 +49,11 @@
     ]
   },
   {
-    "name": "extension/prime-meldung-koerper.js:279 Nummer gilt immer als gemessen",
+    "name": "extension/prime-meldung-koerper.js:320 Nummer gilt immer als gemessen",
     "aenderungen": [
       {
         "datei": "extension/prime-meldung-koerper.js",
-        "zeile": 279,
+        "zeile": 320,
         "suche": "nummer: f.nummer != null,",
         "ersetze": "nummer: true,"
       }

@@ -1,0 +1,3 @@
+## gti-Auftrag: Titel-Kennung nur an die eigene Staffel (24.12.2026)
+
+Bei Aufträgen unter `watch.amazon.de/detail?gti=…` ist `kennungAus(url)` leer; bis dahin trug jede Staffel, die der Durchgang besuchte, `titelId` des Auftrags (The Detective Is Already Dead S2, Bakugan Mechtanium Surge, Sonic X Metarex). `titelId()` in `extension/prime-meldung-koerper.js` sendet die Kennung jetzt nur, wenn die Staffelnummer aus dem Auftragsnamen zur Seite passt; nennt Name oder Seite keine, nur auf der Seite, auf der die Weiterleitung ankam (`ak-prime-gti-landung:<gti>` im `sessionStorage`). Die gti der Seite taugt nicht: sie ist eine andere als die des Auftrags. Sonst `null`, dann entscheidet der Bau.

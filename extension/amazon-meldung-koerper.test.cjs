@@ -167,7 +167,7 @@ function element(tag) {
   return el
 }
 
-function dokument(html, angehaengt) {
+function dokument(html, angehaengt, serienTitel = 'Kill Blue') {
   const body = element('body')
   body.appendChild = (kind) => {
     angehaengt.push(kind)
@@ -176,7 +176,7 @@ function dokument(html, angehaengt) {
   return {
     documentElement: { innerHTML: html, classList: { add() {}, remove() {}, toggle() {}, contains: () => false } },
     body,
-    title: 'Amazon.de: Kill Blue ansehen | Prime Video',
+    title: `Amazon.de: ${serienTitel} ansehen | Prime Video`,
     createElement: (tag) => element(tag),
     querySelector: () => null,
     querySelectorAll: () => [],
@@ -190,14 +190,14 @@ function sandkasten(szenario, angehaengt, gemeldet, takte) {
   const sk = {
     globalThis: null,
     URLSearchParams,
-    sessionStorage: { getItem: () => null, setItem() {} },
+    sessionStorage: szenario.speicher ? speicherAus(szenario.speicher) : { getItem: () => null, setItem() {} },
     AK_OFFENE_AMAZON: listeMit(szenario.liste, szenario.schluessel),
-    location: { pathname: szenario.pfad ?? `/gp/video/detail/${ASIN}`, search: '' },
-    document: dokument(quelltext(szenario.gesamt || 1, szenario.zusatz, szenario.htmlAsin), angehaengt),
+    location: { pathname: szenario.pfad ?? `/gp/video/detail/${ASIN}`, search: szenario.search ?? '' },
+    document: dokument(quelltext(szenario.gesamt || 1, szenario.zusatz, szenario.htmlAsin).replace('Kill Blue', szenario.serienTitel ?? 'Kill Blue'), angehaengt, szenario.serienTitel),
     chrome: {
       runtime: { id: 'test-erweiterung' },
       storage: {
-        local: { get: (k, cb) => cb({}), set: (v, cb) => cb && cb() },
+        local: { get: (k, cb) => (szenario.erledigt ? Promise.resolve({ amazonErledigt: szenario.erledigt }) : cb({})), set: (v, cb) => cb && cb() },
         sync: { get: () => Promise.resolve({ token: 'test-token' }) },
       },
     },
@@ -229,6 +229,8 @@ function sandkasten(szenario, angehaengt, gemeldet, takte) {
   return sk
 }
 
+const speicherAus = (karte) => ({ getItem: (k) => karte.get(k) ?? null, setItem: (k, v) => karte.set(k, String(v)), removeItem: (k) => karte.delete(k) })
+
 const warteEinmal = () => new Promise((fertig) => setImmediate(fertig))
 
 /** Speist die gelesenen Folgen ein, so wie `amazon-leser.js` sie als Nachricht schickt. */
@@ -241,7 +243,7 @@ function folgenEinspeisen(sk, szenario) {
       fuerAdresse: sk.location.pathname,
       gesamt: szenario.gesamt,
       ersetzt: true,
-      asin: ASIN,
+      asin: szenario.gelesenAsin ?? ASIN,
       funde: szenario.funde,
       seite: szenario.seite,
     },
@@ -259,9 +261,16 @@ async function lauf(szenario) {
     for (let i = 0; i < 14; i++) for (const t of takte) t()
   }
   takten()
+  if (szenario.erledigt) for (let i = 0; i < 5; i++) await warteEinmal()
   folgenEinspeisen(sk, szenario)
   takten()
   if (szenario.pfadNachLaden) sk.location.pathname = szenario.pfadNachLaden
+  if (szenario.wechsel) {
+    Object.assign(sk.location, { pathname: szenario.wechsel.pfad, search: '' })
+    takten()
+    folgenEinspeisen(sk, { ...szenario, gelesenAsin: szenario.wechsel.pfad.split('/').pop(), seite: szenario.wechsel.seite })
+    takten()
+  }
   const knopf = angehaengt.find((e) => (e.className || '').includes('ak-amazon-knopf'))
   if (szenario.tot) knopf.dataset.tot = 'true'
   knopf?.hoerer?.click?.()
@@ -273,6 +282,52 @@ async function sammle() {
   const ergebnis = {}
   for (const s of SZENARIEN) ergebnis[s.name] = await lauf(s)
   return ergebnis
+}
+
+/*
+  Aufträge unter einer gti-Adresse (The Detective Is Already Dead, 24.12.2026): Die Weiterleitung landet auf der
+  Seite einer Staffel, der Durchgang besucht danach die übrigen (Staffelwechsel im Dokument oder eigener Frame).
+*/
+const GTI = 'amzn1.dv.gti.631f1feb-57c1-4149-acb4-5cd5e5444f9b'
+const [LANDUNG, FREMD] = ['B0HKK838BT', 'B0CNDC469M']
+const gtiEintrag = (name) => ({ titel: name, url: `https://watch.amazon.de/detail?gti=${GTI}`, eintraege: [{ id: 152677, name }] })
+const sprungSpeicher = () => new Map([['ak-prime-gti-sprung', JSON.stringify({ kennung: GTI, zeit: JETZT })]])
+const SERIE = 'The Detective Is Already Dead'
+const MIT_NUMMER = 'The Detective Is Already Dead: Staffel 2 (The Detective Is Already Dead Season 2)'
+
+async function kennungAuf({ name, pfad, staffel, speicher = sprungSpeicher(), search = '', wechsel, erledigt }) {
+  const eintrag = gtiEintrag(name)
+  const szenario = { ...fall('gti', 12, ALLE_DE, eintrag), schluessel: GTI, pfad: `/gp/video/detail/${pfad}`, search, speicher, serienTitel: SERIE, gelesenAsin: pfad, seite: { staffel }, wechsel, erledigt }
+  return (await lauf(szenario)).koerper[0]?.titelId
+}
+
+async function gtiAuftraege() {
+  const landen = (name, staffel, extra) => kennungAuf({ name, pfad: LANDUNG, staffel, search: '?ref_=atv_dl_rdr', ...extra })
+  const zu = (pfad, staffel) => ({ pfad: `/gp/video/detail/${pfad}`, seite: { staffel } })
+  const pruefeKennung = async (name, soll, ist) => {
+    const gefunden = await ist
+    pruefe(`gti-Auftrag, ${name}`, gefunden === soll, gefunden)
+  }
+  await pruefeKennung('richtige Staffel behält die Kennung', 152677, landen(MIT_NUMMER, 2))
+  await pruefeKennung('nach Wechsel auf Staffel 1 keine Kennung', null, landen(MIT_NUMMER, 2, { wechsel: zu(FREMD, 1) }))
+  await pruefeKennung('Landung auf der falschen Staffel: keine Kennung', null, landen(MIT_NUMMER, 1))
+
+  const speicher = sprungSpeicher()
+  await landen(MIT_NUMMER, 2, { speicher })
+  const serie = { serie: SERIE }
+  const frame = (pfad, staffel, name = MIT_NUMMER) => kennungAuf({ name, pfad, staffel, speicher, erledigt: { [GTI]: serie } })
+  await pruefeKennung('eigener Frame der Staffel 1: keine Kennung', null, frame(FREMD, 1))
+  await pruefeKennung('eigener Frame der Staffel 2: Kennung', 152677, frame('B0ZWEITE00', 2))
+  await pruefeKennung('„2nd Season“ zählt als Staffel 2', 152677, frame('B0ZWEITE00', 2, `${SERIE} 2nd Season`))
+
+  const ohne = sprungSpeicher()
+  await pruefeKennung('Name ohne Nummer: Landeseite behält die Kennung', 152677, landen(SERIE, 1, { speicher: ohne }))
+  await pruefeKennung('Name ohne Nummer: andere Seite ohne Kennung', null, frame(FREMD, 2, SERIE))
+  ohne.set(`ak-prime-gti-landung:${GTI}`, LANDUNG)
+  await pruefeKennung('Name ohne Nummer: gemerkte Landeseite ohne ref behält sie', 152677, kennungAuf({ name: SERIE, pfad: LANDUNG, staffel: 1, speicher: ohne, erledigt: { [GTI]: serie } }))
+  await pruefeKennung('Name ohne Nummer, nie gelandet: keine Kennung', null, kennungAuf({ name: SERIE, pfad: LANDUNG, staffel: 1, speicher: new Map(), erledigt: { [GTI]: serie } }))
+  const alt = new Map([['ak-prime-gti-sprung', JSON.stringify({ kennung: GTI, zeit: JETZT - 130000 })]])
+  await pruefeKennung('Name ohne Nummer: abgelaufener Sprung merkt nichts', null, landen(SERIE, 1, { speicher: alt, erledigt: { [GTI]: serie } }))
 }
 
 /** Vom Fixture unabhängige Eckwerte: je Zustand, was ankommen muss. */
@@ -315,6 +370,7 @@ async function haupt() {
   const leer = SZENARIEN.filter((s) => !ist[s.name].koerper.length).map((s) => s.name)
   pruefe('jeder Zustand schickt mindestens einen Körper', leer.length === 0, leer)
   eckwerte(ist)
+  await gtiAuftraege()
   if (fehler.length) {
     console.error(`\n${fehler.length} Zusicherung(en) rot.`)
     process.exit(1)

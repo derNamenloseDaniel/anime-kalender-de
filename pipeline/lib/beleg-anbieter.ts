@@ -63,7 +63,9 @@ const istSynchroAussage = (m: NewsMeldung): boolean => m.art === 'neu' || m.art 
 const nachweise = (b: NewsBeleg): number => [b.markierung, b.bild, b.veroeffentlichtAm, b.ausgabeAm, b.messung ?? b.gemessenAm].filter(Boolean).length
 
 /** Negativ, wenn `a` der stärkere Beleg ist. */
-function vergleiche(a: NewsBeleg, b: NewsBeleg, namen: string[], synchro: boolean): number {
+function vergleiche(a: NewsBeleg, b: NewsBeleg, namen: string[], synchro: boolean, zumTermin?: string): number {
+  const termin = Number(b.url === zumTermin) - Number(a.url === zumTermin)
+  if (termin) return termin
   const widmung = Number(gewidmet(b.url, namen)) - Number(gewidmet(a.url, namen))
   if (widmung) return widmung
   const sprache = synchro ? Number(nenntSynchro(b.url)) - Number(nenntSynchro(a.url)) : 0
@@ -75,13 +77,13 @@ function vergleiche(a: NewsBeleg, b: NewsBeleg, namen: string[], synchro: boolea
   return da < db ? -1 : da > db ? 1 : 0
 }
 
-/** Der stärkste Beleg je Anbieter und Typ; die Reihenfolge der Behaltenen bleibt die der Meldung. */
-export function staerksteJeAnbieter(belege: NewsBeleg[], namen: string[], synchro = false): { behalten: NewsBeleg[]; entfallen: [NewsBeleg, NewsBeleg][] } {
+/** Der stärkste Beleg je Anbieter und Typ (`zumTermin` schlägt alle); die Reihenfolge der Behaltenen bleibt die der Meldung. */
+export function staerksteJeAnbieter(belege: NewsBeleg[], namen: string[], synchro = false, zumTermin?: string): { behalten: NewsBeleg[]; entfallen: [NewsBeleg, NewsBeleg][] } {
   const sieger = new Map<string, NewsBeleg>()
   for (const b of belege) {
     const schluessel = `${anbieterVon(b.url)}|${belegTyp(b.url)}`
     const bisher = sieger.get(schluessel)
-    if (!bisher || vergleiche(b, bisher, namen, synchro) < 0) sieger.set(schluessel, b)
+    if (!bisher || vergleiche(b, bisher, namen, synchro, zumTermin) < 0) sieger.set(schluessel, b)
   }
   const behalten = belege.filter((b) => sieger.get(`${anbieterVon(b.url)}|${belegTyp(b.url)}`) === b)
   const entfallen = belege.filter((b) => !behalten.includes(b)).map((b): [NewsBeleg, NewsBeleg] => [b, sieger.get(`${anbieterVon(b.url)}|${belegTyp(b.url)}`)!])
@@ -97,7 +99,7 @@ function quelleNachEntfall(quelle: string | undefined, entfallen: [NewsBeleg, Ne
   return ersatz ? { quelle: ersatz[1].url } : {}
 }
 
-export function entdoppeleBelege(eintraege: NewsEintrag[]): { eintraege: NewsEintrag[]; entfallen: Entfallen[]; vorher: number } {
+export function entdoppeleBelege(eintraege: NewsEintrag[], zumTermin: ReadonlyMap<string, string> = new Map()): { eintraege: NewsEintrag[]; entfallen: Entfallen[]; vorher: number } {
   const entfallen: Entfallen[] = []
   let vorher = 0
   const neu = eintraege.map((e) => {
@@ -107,7 +109,7 @@ export function entdoppeleBelege(eintraege: NewsEintrag[]): { eintraege: NewsEin
       meldungen: e.meldungen.map((m) => {
         if (!m.belege?.length) return m
         vorher += m.belege.length
-        const r = staerksteJeAnbieter(m.belege, namen, istSynchroAussage(m))
+        const r = staerksteJeAnbieter(m.belege, namen, istSynchroAussage(m), zumTermin.get(`${m.release}|${m.datum}`))
         for (const [weg, bleibt] of r.entfallen) entfallen.push({ titel: e.titel, am: e.am, behalten: bleibt.url, entfallen: weg.url })
         return r.entfallen.length ? { ...m, belege: r.behalten, ...quelleNachEntfall(m.quelle, r.entfallen) } : m
       }),
@@ -141,8 +143,8 @@ export function belegFehler(vorher: NewsEintrag[], r: ReturnType<typeof entdoppe
 }
 
 /** Der Bau-Schritt: entdoppeln, Zahl und Beispiele ins Protokoll, bei verletzter Zusicherung abbrechen. */
-export function entdoppeleUndMelde(eintraege: NewsEintrag[]): NewsEintrag[] {
-  const r = entdoppeleBelege(eintraege)
+export function entdoppeleUndMelde(eintraege: NewsEintrag[], zumTermin?: ReadonlyMap<string, string>): NewsEintrag[] {
+  const r = entdoppeleBelege(eintraege, zumTermin)
   log(`Belege je Anbieter: ${r.entfallen.length} von ${r.vorher} entfallen (stärkster je Anbieter und Typ bleibt)`)
   for (const x of r.entfallen.slice(0, 5)) log(`  ${x.titel} (${x.am}): bleibt ${x.behalten}, entfällt ${x.entfallen}`)
   const ohneSlug = eintraegeOhneSlug(eintraege)

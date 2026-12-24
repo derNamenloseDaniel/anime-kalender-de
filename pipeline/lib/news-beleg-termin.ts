@@ -18,6 +18,16 @@ export function belegZumTermin(r: Release): string | undefined {
   return (r.quellen ?? []).filter(nennt).sort((a, b) => alter(b).localeCompare(alter(a)) || platz(b) - platz(a))[0]?.url
 }
 
+/** Der Beleg zum Termin je Disc-Release, Schlüssel `slug|Tag`: die Entdoppelung je Anbieter behält ihn (8049). */
+export function belegeNachTermin(releases: Release[]): Map<string, string> {
+  const raus = new Map<string, string>()
+  for (const r of releases) {
+    const url = belegZumTermin(r)
+    if (url) raus.set(`${r.slug}|${r.schedule!.firstEpisodeDate}`, url)
+  }
+  return raus
+}
+
 /** Die Belege mit diesem Dokument an erster Stelle; keines fällt weg. */
 export function vorneweg<T extends { url: string }>(belege: T[], url: string | undefined): T[] {
   return [...belege.filter((b) => b.url === url), ...belege.filter((b) => b.url !== url)]

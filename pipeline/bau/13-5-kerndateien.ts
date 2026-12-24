@@ -25,6 +25,7 @@ import { ladeGeschichten, ohneWiderlegteErstmaligkeit } from '../lib/titel-gesch
 import { omuTitelAusKatalog, ohneUntertitelMeldungen } from '../lib/news-omu.ts'
 import { belegeFuerAlle, type BelegGedaechtnis } from '../lib/beleg-lesung.ts'
 import { entdoppeleUndMelde } from '../lib/beleg-anbieter.ts'
+import { belegeNachTermin } from '../lib/news-beleg-termin.ts'
 import { messungenFuerFolgen } from '../lib/news-messung.ts'
 import { nimmVerlaufHeraus, setzeVerlaufEin, zurueckgestellt } from '../lib/quarantaene.ts'
 import { nurOriginaltonMeldungen, type Vorschlag } from '../lib/meldungen.ts'
@@ -91,7 +92,7 @@ export function schreibeKernUndNews({ releases, events, titles, meta, bekannteSe
       newsHistorie,
       /* Das zuvor ausgelieferte `news.json` speist beim ersten Lauf den Verlauf. */
       ladeVorstand<NewsEintrag[]>(`${OUT}/news.json`), omuTitelAusKatalog(OUT), nurOriginaltonAdressen(),
-    ), readJson<BelegGedaechtnis>('data/beleg-lesungen.json', {}))))
+    ), readJson<BelegGedaechtnis>('data/beleg-lesungen.json', {}))), belegeNachTermin(releases))
     const geschichten = ladeGeschichten()
     writeJson(`${OUT}/geschichte.json`, geschichten)
     const sichtbar = ohneWiderlegteErstmaligkeit(ohneUntertitelMeldungen(meldungen), geschichten)

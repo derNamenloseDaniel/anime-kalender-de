@@ -2,8 +2,8 @@
  * Test: Auf der Netflix-Profilauswahl reagiert jeder Knopf des Kastens auf einen echten Mausklick, auch wenn die Seite `click`
  * per Capture-Listener am Dokument stoppt (Daniel, 04.11.2026: Toggle ging, Prüfliste-Knopf und Debug-Knöpfe nicht).
  * Die Erweiterung läuft echt in Chromium: alle Netflix-Inhaltsskripte aus `manifest.json` (ohne MAIN-Welt) in Manifest-Reihenfolge,
- * `chrome` ist eine Attrappe, die Seite kommt über `route`. Geklickt wird mit der Maus an der Mitte des Knopfs; `elementFromPoint`
- * belegt, dass nichts darüberliegt. Fall A ohne Seitenstopp (Kontrolle), Fall B mit Stopp.
+ * `chrome` ist eine Attrappe, die Seite kommt über `route`. Geklickt wird mit der Maus an der Mitte des Knopfs, sobald er ruhig
+ * oben liegt (`klick-wenn-ruhig.mjs`). Fall A ohne Seitenstopp (Kontrolle), Fall B mit Stopp.
  * Aufruf: node tools/netflix-kasten-klick.test.mjs
  */
 import assert from 'node:assert/strict'
@@ -11,6 +11,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { chromium } from 'playwright'
 import { browserDa } from './browser-weiche.mjs'
+import { klick } from './klick-wenn-ruhig.mjs'
 
 const EXT = resolve(import.meta.dirname, '..', 'extension')
 const manifest = JSON.parse(readFileSync(resolve(EXT, 'manifest.json'), 'utf8'))
@@ -30,19 +31,6 @@ function attrappe() {
       onChanged: { addListener() {} },
     },
   }
-}
-
-/** Mitte des Knopfs und ob dort wirklich er liegt. */
-const lage = (selektor) =>
-  `(() => { const e = document.querySelector(${JSON.stringify(selektor)}); if (!e) return null
-    const r = e.getBoundingClientRect(); const x = r.x + r.width / 2; const y = r.y + r.height / 2
-    return { x, y, oben: document.elementFromPoint(x, y) === e || e.contains(document.elementFromPoint(x, y)) } })()`
-
-async function klick(seite, selektor, name) {
-  const p = await seite.evaluate(lage(selektor))
-  assert.ok(p, `${name}: Knopf ${selektor} fehlt`)
-  assert.ok(p.oben, `${name}: ${selektor} liegt nicht oben (Überlagerung)`)
-  await seite.mouse.click(p.x, p.y)
 }
 
 async function fall(browser, seitenStopp) {
@@ -70,8 +58,6 @@ async function fall(browser, seitenStopp) {
 
   await klick(seite, '.ak-icon', `${wo}: Toggle`)
   await seite.waitForFunction(() => document.querySelector('.ak-icon').ariaExpanded === 'true')
-  /* Die Einblendung (0,2 s) verschiebt den Kasten; erst danach stimmen die Koordinaten. */
-  await seite.waitForFunction(() => getComputedStyle(document.querySelector('.ak-box')).transform === 'none')
   const ereignisse = () => seite.evaluate(() => window.__ereignisse)
   await klick(seite, '.ak-debugknopf', `${wo}: Ruhemodus`)
   assert.equal((await ereignisse()).ruhig, 1, `${wo}: Ruhemodus-Knopf löst nichts aus`)

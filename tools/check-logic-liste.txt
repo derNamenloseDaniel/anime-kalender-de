@@ -1271,6 +1271,7 @@ tools/daten-detektiv-regeln-meldungen.test.ts
 tools/daten-detektiv-regeln-zeit.test.ts
 tools/daten-detektiv-regeln-verpasst.test.ts
 tools/daten-detektiv-regeln-faellig.test.ts
+tools/rueckkehr-nachmessen.test.ts
 tools/daten-detektiv-regeln-geschichte.test.ts
 tools/daten-detektiv-regeln-ungemessen.test.ts
 tools/daten-detektiv-regeln-vollmeldung.test.ts

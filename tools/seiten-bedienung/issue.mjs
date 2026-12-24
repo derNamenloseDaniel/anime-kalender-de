@@ -47,6 +47,7 @@ export function abschnitt(lauf, alterBody) {
   const text = [
     '### Seite bedienen',
     `${gruppen.length} Art(en) von Funden, ${lauf.funde.length} insgesamt. ${alt ? `Neu seit dem letzten Lauf: +${neu.length} −${weg}.` : 'Erster Lauf, noch kein Vergleich.'}${unvollstaendig ? ' Lauf unvollständig (Zeit aus).' : ''}`,
+    ...(lauf.ausgelassenWas ? [`Heute nicht begonnen: ${lauf.ausgelassenWas}.`] : []),
     '',
     ...zeilen,
     ...(gruppen.length > JE_ISSUE ? [`- … und ${gruppen.length - JE_ISSUE} weitere Arten`] : []),

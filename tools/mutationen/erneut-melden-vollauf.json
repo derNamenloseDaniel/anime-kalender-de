@@ -30,13 +30,13 @@
     "tests": ["node tools/erneut-melden-vollauf.test.mjs"]
   },
   {
-    "name": "tools/erneut-melden.mjs:108 Vollauf nimmt auch die Zurückgestellten auf",
-    "aenderungen": [{ "datei": "tools/erneut-melden.mjs", "zeile": 108, "suche": "...vollaufGetrennt.aufnehmen", "ersetze": "...vollaufZielListe.ziele" }],
+    "name": "tools/erneut-melden.mjs:96 Vollauf nimmt auch die Zurückgestellten auf",
+    "aenderungen": [{ "datei": "tools/erneut-melden.mjs", "zeile": 96, "suche": "...vollaufGetrennt.aufnehmen", "ersetze": "...vollaufZielListe.ziele" }],
     "tests": ["node tools/erneut-melden.test.mjs"]
   },
   {
-    "name": "tools/erneut-melden.mjs:121 alles zurückgestellt: Lauf endet nicht mit Exit 0",
-    "aenderungen": [{ "datei": "tools/erneut-melden.mjs", "zeile": 121, "suche": "if (vollauf && !neu.length && !nurNeu && !kennungen.length) {", "ersetze": "if (false) {" }],
+    "name": "tools/erneut-melden.mjs:109 alles zurückgestellt: Lauf endet nicht mit Exit 0",
+    "aenderungen": [{ "datei": "tools/erneut-melden.mjs", "zeile": 109, "suche": "if (vollauf && !neu.length && !nurNeu && !kennungen.length) {", "ersetze": "if (false) {" }],
     "tests": ["node tools/erneut-melden.test.mjs"]
   }
 ]

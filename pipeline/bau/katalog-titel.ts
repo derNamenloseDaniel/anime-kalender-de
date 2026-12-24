@@ -25,12 +25,15 @@ export function titelAusKatalogEintrag(e: KatalogEintrag): Title {
   }
 }
 
+/** „JJJJ-MM-TT“; kürzer kennt der Katalog nur Monat oder Jahr. Wie `titleFromMedia`: `jpStartTag` nur auf den Tag genau. */
+const TAG_LAENGE = 10
+
 /**
  * Legt den Katalogeintrag als Titel des Hauptbestands an, samt MAL-Kennung und japanischem Start (so genau, wie der Katalog ihn kennt).
  * So steht er da, bis der nächste `data:fetch` den vollen AniList-Eintrag holt; wer hereinkommt, entscheidet der Aufrufer.
  */
 export function legeKatalogTitelAn(ziel: { titles: Map<number, Title>; jpStart: Map<number, string>; jpStartAnzeige: Map<number, string> }, e: KatalogEintrag, felder: Partial<Title> = {}): void {
-  ziel.titles.set(e.id, { ...titelAusKatalogEintrag(e), ...felder, ...(e.mal ? { malId: e.mal } : {}) })
+  ziel.titles.set(e.id, { ...titelAusKatalogEintrag(e), jpStartTag: e.start?.length === TAG_LAENGE ? e.start : undefined, ...felder, ...(e.mal ? { malId: e.mal } : {}) })
   if (!e.start) return
   ziel.jpStart.set(e.id, e.start)
   ziel.jpStartAnzeige.set(e.id, e.start)

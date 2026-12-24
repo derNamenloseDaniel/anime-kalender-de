@@ -7,6 +7,7 @@ import { anisearchCoverAusCache } from '../lib/anisearch-cover.ts'
 import { entferneSammeltitel, freizugebendeSeiten } from './mal-teilung.ts'
 import { haengeAnkuendigungAn } from './ankuendigung-an-titel.ts'
 import { holeTraegerGeplanterSynchro } from './anisearch-traeger-geplant.ts'
+import { holeVertonteAusKatalog } from './vertont-aus-katalog.ts'
 import { ROOT } from '../lib/util.ts'
 
 export function baueTitel({ byMal, confidenceRaw, byAniId }: {
@@ -50,6 +51,7 @@ export function baueTitel({ byMal, confidenceRaw, byAniId }: {
   }
   holeTraegerGeplanterSynchro(titles, jpStart, jpStartAnzeige)
   ergaenzeAnisearchTitel(titles, jpStart, jpStartAnzeige, freizugebendeSeiten(titles))
+  holeVertonteAusKatalog(titles, jpStart, jpStartAnzeige, Object.values(byMal).filter((m) => m?.id))
   ergaenzeEigeneTitel(titles)
   entferneSammeltitel(titles, jpStart, jpStartAnzeige)
   /* Ein aniSearch-Titel ohne Plakat bekommt das AniList-Cover seiner MAL-Kennung (Kennung des Titels bleibt). */

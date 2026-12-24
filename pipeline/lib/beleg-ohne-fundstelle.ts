@@ -11,7 +11,7 @@ import type { Gruppe } from './beleg-suche.ts'
 import { BILD_FASSUNG } from './beleg-bild.ts'
 import { ladeHandPruefungen, standNachschlag, standSumme, standZusatz } from './beleg-geprueft.ts'
 
-const DATEI = 'daniel-zum-abarbeiten/listen/22-belege-ohne-fundstelle.md'
+export const DATEI = 'daniel-zum-abarbeiten/listen/22-belege-ohne-fundstelle.md'
 
 const ANISEARCH_KURZ = /^(https?:\/\/www\.anisearch\.de\/article\/\d+)$/
 

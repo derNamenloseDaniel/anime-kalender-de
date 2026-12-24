@@ -11,7 +11,7 @@ import type { Gruppe } from './lib/beleg-suche.ts'
 const wurzel = mkdtempSync(join(tmpdir(), 'ak-beleg-geprueft-'))
 process.env.AK_ROOT = wurzel
 const { ladeHandPruefungen, pruefeHandEintraege, standNachschlag, standSumme, standZusatz } = await import('./lib/beleg-geprueft.ts')
-const { schreibeOhneFundstelle } = await import('./lib/beleg-ohne-fundstelle.ts')
+const { schreibeOhneFundstelle, DATEI } = await import('./lib/beleg-ohne-fundstelle.ts')
 
 let fehler = 0
 const gleich = (name: string, ist: unknown, soll: unknown): void => {
@@ -81,7 +81,7 @@ gleich('ohne Datei: keine Handprüfungen', ladeHandPruefungen(), [])
 mkdirSync(join(wurzel, 'data'))
 writeFileSync(join(wurzel, 'data/belege-geprueft.yaml'), `- url: ${u('offen')}\n  titel: [2]\n  stand: belegt\n  am: 2026-12-24\n  grund: gelesen\n`)
 schreibeOhneFundstelle(gedaechtnis, new Map([[u('offen'), [g(1, T1), g(2, T1), g(9, T1)]], [u('marke'), [g(1, T1)]]]))
-const liste = readFileSync(join(wurzel, 'daniel-zum-abarbeiten/listen/22-belege-ohne-fundstelle.md'), 'utf8')
+const liste = readFileSync(join(wurzel, DATEI), 'utf8')
 gleich('Liste: Stand hinter jedem Titel', liste.split('\n').find((z) => z.startsWith('- ')), `- ${u('offen')} (gelesen 2026-12-01) — Titel 1 (1) [anderswo markiert], Titel 2 (2) [belegt 2026-12-24: gelesen], Titel 9 (9)`)
 gleich('Liste: Summe steht im Kopfabsatz', liste.split('\n\n')[1]?.split('\n')[1], 'Stand je Titel (3): 1 durch eine andere Adresse mit demselben Tag markiert, 1 von Hand belegt, 0 unsicher, 1 ungeprüft.')
 

@@ -9,7 +9,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { gruendeJeMeldung } from './lib/meldungen-liegen.ts'
+import { gruendeJeMeldung, schreibeLiegen, wegNirgends } from './lib/meldungen-liegen.ts'
 
 const wurzel = join(dirname(fileURLToPath(import.meta.url)), '..')
 const tsx = createRequire(join(wurzel, 'package.json')).resolve('tsx/cli')
@@ -109,6 +109,20 @@ const m = (id: number) => ({ id, url: `u${id}`, plattform: 'primevideo', befund:
 const eintrag = (zuTun: string) => ({ url: 'u', name: 'n', plattform: 'primevideo', befund: 'dub', vorschlag: [], zuTun })
 const nur = gruendeJeMeldung([{ gruppe: [m(1)], ab: 0 }, { gruppe: [m(2), m(3)], ab: 0 }, { gruppe: [m(4)], ab: 1 }], [eintrag('zwei'), eintrag('vier')], new Set([3]))
 pruefe(JSON.stringify([...nur]) === JSON.stringify([[2, 'zwei'], [4, 'vier']]), `Gründe je Gruppe: ${JSON.stringify([...nur])}`)
+
+const weg = (url: string, befund = 'weg') => ({ ...m(1), url, befund })
+pruefe(wegNirgends([weg('https://x/dp/1')], false) && !wegNirgends([weg('https://x/dp/1')], true), 'weg: unbekannt=1 bleibt')
+pruefe(!wegNirgends([weg('https://x/s?k=1')], false) && !wegNirgends([weg('https://x/dp/1'), weg('https://x/dp/1', 'dub')], false), 'weg: Suche und gemischte Gruppe bleiben')
+
+/* Zweimal geschrieben: derselbe Vermerk steht einmal, der Grund gebündelt und nach Nummer sortiert. */
+const ordner = mkdtempSync(join(tmpdir(), 'liegen-datei-'))
+const datei = join(ordner, 'liegen.json')
+const vermerk = { id: 5, url: 'u', plattform: 'primevideo', grund: 'g', am: '2026-12-24' }
+schreibeLiegen(new Map([[2, 'x'], [1, 'x']]), [vermerk], datei)
+schreibeLiegen(new Map(), [vermerk], datei)
+schreibeLiegen(new Map([[2, 'x'], [1, 'x']]), [], datei)
+pruefe(readFileSync(datei, 'utf8') === JSON.stringify({ liegt: { x: [1, 2] }, verworfen: [vermerk] }, null, 1) + '\n', `Datei: ${readFileSync(datei, 'utf8')}`)
+rmSync(ordner, { recursive: true, force: true })
 
 if (fehler.length) {
   console.error(`check-meldungen-liegen: ${fehler.join('; ')}`)

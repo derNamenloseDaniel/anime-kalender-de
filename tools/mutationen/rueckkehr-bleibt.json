@@ -1,0 +1,12 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["npx tsx pipeline/check-rueckkehr-bleibt.ts"] },
+  { "name": "Phase 10: Marke wird nicht gesetzt (alte Lücke)", "datei": "pipeline/bau/10-komplettabwurf.ts", "suche": "markiereRueckkehr(args.releases,", "ersetze": "markiereRueckkehr([],", "tests": ["npx tsx pipeline/check-rueckkehr-bleibt.ts"] },
+  { "name": "13-7: späte Termine ohne Marke", "datei": "pipeline/bau/13-7-angebot-termine.ts", "suche": "markiereRueckkehr(neue, geschichten)", "ersetze": "markiereRueckkehr([], geschichten)", "tests": ["npx tsx pipeline/check-rueckkehr-bleibt.ts"] },
+  { "name": "Anbieter egal", "datei": "pipeline/bau/rueckkehr-markieren.ts", "suche": "g.platform === r.platform &&", "ersetze": "true &&", "tests": ["npx tsx pipeline/check-rueckkehr-bleibt.ts"] },
+  { "name": "Kanal egal", "datei": "pipeline/bau/rueckkehr-markieren.ts", "suche": "(g.kanal ?? '') === (r.kanal ?? '')", "ersetze": "true", "tests": ["npx tsx pipeline/check-rueckkehr-bleibt.ts"] },
+  { "name": "jede Art zählt", "datei": "pipeline/bau/rueckkehr-markieren.ts", "suche": "g.art === 'rueckkehr' && ", "ersetze": "", "tests": ["npx tsx pipeline/check-rueckkehr-bleibt.ts"] },
+  { "name": "Tag egal", "datei": "pipeline/bau/rueckkehr-markieren.ts", "suche": "&& g.am === tag)", "ersetze": ")", "tests": ["npx tsx pipeline/check-rueckkehr-bleibt.ts"] },
+  { "name": "Widerlegung übergangen", "datei": "pipeline/bau/rueckkehr-markieren.ts", "suche": "&& !passend.some((g) => g.widerlegt === tag)", "ersetze": "", "tests": ["npx tsx pipeline/check-rueckkehr-bleibt.ts"] },
+  { "name": "vorhandene Marke zählt erneut", "datei": "pipeline/bau/rueckkehr-markieren.ts", "suche": "!r.rueckkehr && ", "ersetze": "", "tests": ["npx tsx pipeline/check-rueckkehr-bleibt.ts"] },
+  { "name": "Marke nicht gesetzt", "datei": "pipeline/bau/rueckkehr-markieren.ts", "suche": "r.rueckkehr = true", "ersetze": "void r", "tests": ["npx tsx pipeline/check-rueckkehr-bleibt.ts"] }
+]

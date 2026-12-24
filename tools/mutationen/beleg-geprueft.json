@@ -9,6 +9,9 @@
   { "name": "Sammelartikel: irgendeine Marke zählt", "datei": "pipeline/lib/beleg-geprueft.ts", "suche": "gruppen.length > 1 ?", "ersetze": "gruppen.length > 99 ?", "tests": ["npx tsx pipeline/check-beleg-geprueft.ts"] },
   { "name": "unvollständiger Eintrag geht durch", "datei": "pipeline/lib/beleg-geprueft.ts", "suche": "if (!ok) throw", "ersetze": "if (!ok && false) throw", "tests": ["npx tsx pipeline/check-beleg-geprueft.ts"] },
   { "name": "Liste ohne Zusatz je Titel", "datei": "pipeline/lib/beleg-ohne-fundstelle.ts", "suche": "t + standZusatz(staende[i]![k]!)", "ersetze": "t", "tests": ["npx tsx pipeline/check-beleg-geprueft.ts"] },
-  { "name": "Liste ohne Summe", "datei": "pipeline/lib/beleg-ohne-fundstelle.ts", "suche": "${KOPF}${summe}", "ersetze": "${KOPF}", "tests": ["npx tsx pipeline/check-beleg-geprueft.ts"] },
-  { "name": "Handprüfungen werden nicht geladen", "datei": "pipeline/lib/beleg-ohne-fundstelle.ts", "suche": "standNachschlag(gedaechtnis, gruppen, ladeHandPruefungen())", "ersetze": "standNachschlag(gedaechtnis, gruppen, [])", "tests": ["npx tsx pipeline/check-beleg-geprueft.ts"] }
+  { "name": "Liste ohne Summe", "datei": "pipeline/lib/beleg-ohne-fundstelle.ts", "suche": "${KOPF}${summe}${verwaist}", "ersetze": "${KOPF}${verwaist}", "tests": ["npx tsx pipeline/check-beleg-geprueft.ts"] },
+  { "name": "Handprüfungen werden nicht geladen", "datei": "pipeline/lib/beleg-ohne-fundstelle.ts", "suche": "const hand = ladeHandPruefungen()", "ersetze": "const hand: ReturnType<typeof ladeHandPruefungen> = []", "tests": ["npx tsx pipeline/check-beleg-geprueft.ts"] },
+  { "name": "data:validate liest die Handdatei nicht", "datei": "pipeline/validate.ts", "suche": "errors.push(...handPruefungFehler())", "ersetze": "", "tests": ["npx tsx pipeline/check-beleg-geprueft.ts"] },
+  { "name": "wirkungsloser Handeintrag wird nicht gezählt", "datei": "pipeline/lib/beleg-ohne-fundstelle.ts", "suche": "ohneGruppe(gruppen, hand)", "ersetze": "[] as string[]", "tests": ["npx tsx pipeline/check-beleg-geprueft.ts"] },
+  { "name": "Titel als Text geht durch", "datei": "pipeline/lib/beleg-geprueft.ts", "suche": " && e.titel.every((t) => Number.isInteger(t))", "ersetze": "", "tests": ["npx tsx pipeline/check-beleg-geprueft.ts"] }
 ]

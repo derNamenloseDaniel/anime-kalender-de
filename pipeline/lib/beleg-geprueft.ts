@@ -12,6 +12,7 @@ import type { BelegGedaechtnis } from './beleg-lesung.ts'
 import type { Gruppe } from './beleg-suche.ts'
 
 const DATEI = 'data/belege-geprueft.yaml'
+const ISO_TAG = /^\d{4}-\d{2}-\d{2}$/
 const STAENDE = ['belegt', 'unsicher'] as const
 
 export interface HandPruefung {
@@ -27,7 +28,8 @@ export function pruefeHandEintraege(roh: unknown): HandPruefung[] {
   if (roh === undefined || roh === null) return []
   if (!Array.isArray(roh)) throw new Error(`${DATEI}: erwartet eine Liste`)
   return roh.map((e: Partial<HandPruefung>, i) => {
-    const ok = typeof e?.url === 'string' && Array.isArray(e.titel) && e.titel.length > 0 && STAENDE.includes(e.stand!) && typeof e.am === 'string' && typeof e.grund === 'string'
+    const titelOk = Array.isArray(e?.titel) && e.titel.length > 0 && e.titel.every((t) => Number.isInteger(t))
+    const ok = /^https?:\/\//.test(e?.url ?? '') && titelOk && STAENDE.includes(e.stand!) && ISO_TAG.test(e.am ?? '') && Boolean(e.grund?.trim())
     if (!ok) throw new Error(`${DATEI}: Eintrag ${i + 1} unvollständig (url, titel, stand ${STAENDE.join('|')}, am, grund)`)
     return e as HandPruefung
   })
@@ -36,6 +38,22 @@ export function pruefeHandEintraege(roh: unknown): HandPruefung[] {
 export function ladeHandPruefungen(): HandPruefung[] {
   const pfad = resolve(ROOT, DATEI)
   return existsSync(pfad) ? pruefeHandEintraege(yaml.load(readFileSync(pfad, 'utf8'), { schema: yaml.JSON_SCHEMA })) : []
+}
+
+/** Formfehler der Handdatei für `data:validate`; ohne dieses Tor fiele ein kaputter Eintrag erst im Beleg-Lauf auf. */
+export function handPruefungFehler(): string[] {
+  try {
+    ladeHandPruefungen()
+    return []
+  } catch (err) {
+    const text = (err as Error).message.split('\n')[0]!
+    return [text.startsWith(DATEI) ? text : `${DATEI}: ${text}`]
+  }
+}
+
+/** Handeinträge, deren Adresse den Titel nicht (mehr) belegt: Tippfehler oder entfernter Beleg, sie wirken nicht. */
+export function ohneGruppe(gruppen: Map<string, Gruppe[]>, hand: HandPruefung[]): string[] {
+  return hand.flatMap((h) => h.titel.filter((id) => !gruppen.get(h.url)?.some((g) => g.id === id)).map((id) => `${h.url} (${id})`))
 }
 
 /** Ob die jüngste gültige Lesung die Stelle des Titels kennt (markiert oder nur außerhalb des Ausschnitts). */

@@ -9,7 +9,7 @@ import { ROOT, writeText } from './util.ts'
 import type { BelegGedaechtnis } from './beleg-lesung.ts'
 import type { Gruppe } from './beleg-suche.ts'
 import { BILD_FASSUNG } from './beleg-bild.ts'
-import { ladeHandPruefungen, standNachschlag, standSumme, standZusatz } from './beleg-geprueft.ts'
+import { ladeHandPruefungen, ohneGruppe, standNachschlag, standSumme, standZusatz } from './beleg-geprueft.ts'
 
 export const DATEI = 'daniel-zum-abarbeiten/listen/22-belege-ohne-fundstelle.md'
 
@@ -51,11 +51,14 @@ const KOPF = 'Je Adresse die Titel, für die die letzte Lesung keine Zeile mit T
 
 export function schreibeOhneFundstelle(gedaechtnis: BelegGedaechtnis, gruppen: Map<string, Gruppe[]>): void {
   const liste = ohneFundstelle(gedaechtnis, gruppen)
-  const stand = standNachschlag(gedaechtnis, gruppen, ladeHandPruefungen())
+  const hand = ladeHandPruefungen()
+  const stand = standNachschlag(gedaechtnis, gruppen, hand)
   const staende = liste.map((x) => x.ids.map((id) => stand(x.url, id)))
   const zeilen = liste.map((x, i) => `- ${x.url} (gelesen ${x.am}) — ${x.titel.map((t, k) => t + standZusatz(staende[i]![k]!)).join(', ')}`)
   const summe = liste.length ? `\n${standSumme(staende.flat())}` : ''
-  const neu = `# Belege ohne Fundstelle (${liste.length})\n\n${KOPF}${summe}\n\n${zeilen.join('\n') || 'Keine.'}\n`
+  const wirkungslos = ohneGruppe(gruppen, hand)
+  const verwaist = wirkungslos.length ? `\nHandeinträge ohne Wirkung, Adresse belegt den Titel nicht (${wirkungslos.length}): ${wirkungslos.join(', ')}.` : ''
+  const neu = `# Belege ohne Fundstelle (${liste.length})\n\n${KOPF}${summe}${verwaist}\n\n${zeilen.join('\n') || 'Keine.'}\n`
   const geaendert = !existsSync(resolve(ROOT, DATEI)) || readFileSync(resolve(ROOT, DATEI), 'utf8') !== neu
   writeText(DATEI, neu)
   if (liste.length && geaendert) meldeAnClaude('beleg-lesen', 'hinweis', `${liste.length} Belege ohne Fundstelle — von Hand prüfen`, DATEI)

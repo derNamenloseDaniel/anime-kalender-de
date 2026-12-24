@@ -38,7 +38,7 @@ import { jwNeinAnSeite } from './kanal-erbt-anbieter.ts'
 import { tonDerKanalWege } from './deutsch-nicht-gegen-sprach-termin.ts'
 import { kennzeichneBelegeAusDateien } from './beleg-art-laden.ts'
 import { schliesseSpaeteLuecken } from './urteil-schliesst-luecken.ts'
-import { streicheGesperrteBelegeImBau } from './gesperrte-belege-streichen.ts'
+import { entferneGesperrteWegeImBau, streicheGesperrteBelegeImBau } from './gesperrte-belege-streichen.ts'
 import { uebernehmeSpaeteBefunde } from './offene-befunde-spaet.ts'
 import { log } from '../lib/util.ts'
 import { loadDubChecks } from '../lib/dub-confirmed.ts'
@@ -109,6 +109,7 @@ export function schreibeDatensatz({
   tonDerKanalWege(allTitles, releases, jwNeinAnSeite())
   kennzeichneBelegeAusDateien(allTitles, motnTon, releases)
   streicheGesperrteBelegeImBau(allTitles)
+  entferneGesperrteWegeImBau(allTitles, [...releases, ...events])
   streicheKuenftigeErstausgabeImBau(allTitles)
   entferneUeberholteHinweise(allTitles)
   markiereNummernspruengeImBau(allTitles)

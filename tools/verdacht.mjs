@@ -54,7 +54,8 @@ function vonHandErbetene(wurzel, plattform, raus) {
         Ausnahme `kanal: true` (Nachmessung 12.10.2026): Die Meldung schreibt jetzt `kanalMessung`, auch als Nein, und beendet die Wiedervorlage.
       */
       if (!w.kanal && zu.length && zu.every((b) => /Kanal-Titel|kein Beleg/i.test(String(b.note ?? '')))) continue
-      raus.set(w.anilistId, { wiedervorlage: w.grund, seit: w.seit, ...(w.vorrang ? { vorrang: w.vorrang } : {}) })
+      /* `url`: eine belegte Titelseite, für einen Titel ohne Weg und ohne Termin beim Anbieter (20763, Issue 8043). */
+      raus.set(w.anilistId, { wiedervorlage: w.grund, seit: w.seit, ...(w.vorrang ? { vorrang: w.vorrang } : {}), ...(w.url ? { url: w.url } : {}) })
     }
   } catch {
     /* Ohne Datei keine Wiedervorlage. */

@@ -1,14 +1,15 @@
 {
- "erzeugtAm": "2026-12-24T20:26:56.436Z",
+ "erzeugtAm": "2026-12-24T22:30:45.261Z",
  "anbieter": [
   {
    "name": "Amazon",
    "plattform": "primevideo",
-   "gemeldet": 1047,
+   "gemeldet": 1046,
    "gesamt": 1073,
-   "offen": 26,
-   "ohneSeite": 2,
+   "offen": 27,
+   "ohneSeite": 3,
    "suchAdressen": [
+    "https://www.amazon.de/s?k=Motto%20To%20Love-Ru%3A%20Trouble&i=instant-video",
     "https://www.amazon.de/s?k=The%20Birth%20Of%20Kitaro%20-%20Das%20Geheimnis%20von%20Gegege&i=instant-video",
     "https://www.amazon.de/s?k=Black%20Butler&i=instant-video"
    ],
@@ -17,57 +18,86 @@
     {
      "url": "https://www.amazon.de/gp/video/detail/B0D84DKFSH",
      "titel": "2.5 Dimensional Seduction (2.5-jigen no Ririsa 2nd Season)",
+     "seit": "2026-10-25",
      "erneut": "Wiedervorlage: Das „nein“ vom 2026-09-09 stammt aus der Zeit vor Version 4.32.1, bitte einmal nachmessen"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0H7YCRTJN",
      "titel": "Trapped in a Dating Sim: The World of Otome Games Is Tough for Mobs Staffel 2 (Trapped in a Dating Sim: The World of Otome Games is Tough for Mobs Season 2)",
+     "seit": "2026-10-22",
      "erneut": "Synchro läuft noch: am 2026-10-15 deutsch bis Folge 11 — bitte erneut melden"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0GDGLLYLS",
      "titel": "Meine Wiedergeburt als Schleim in einer anderen Welt: Staffel 4 (That Time I Got Reincarnated as a Slime Season 4)",
+     "seit": "2026-10-18",
      "erneut": "Synchro läuft noch: am 2026-10-11 deutsch bis Folge 23 — bitte erneut melden"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0HJ82WR5Z",
      "titel": "As a Reincarnated Aristocrat, I’ll Use My Appraisal Skill to Rise in the World: Staffel 3 (As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World Season 3)",
+     "seit": "2026-12-11",
      "erneut": "Synchro läuft noch: am 2026-12-04 deutsch bis Folge 7 — bitte erneut melden"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0HJK2XKR3",
      "titel": "A Wild Last Boss Appeared! Staffel 2 (A Wild Last Boss Appeared! Season 2) · …K2XKR3",
+     "seit": "2026-12-11",
      "erneut": "Synchro läuft noch: am 2026-12-04 deutsch bis Folge 7 — bitte erneut melden"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/0OPTCDPN7UYNAUNUCD1KACDL6P",
      "titel": "A Wild Last Boss Appeared! Staffel 2 (A Wild Last Boss Appeared! Season 2) · …ACDL6P",
+     "seit": "2026-12-11",
      "erneut": "Synchro läuft noch: am 2026-12-04 deutsch bis Folge 7 — bitte erneut melden"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0CJYLSY3D",
      "titel": "Golden Kamuy 4 (Golden Kamuy Season 4)",
+     "seit": "2026-10-13",
      "erneut": "Wiedervorlage: Kanal-Nachmessung: altes Ja nur aus Amazons Kanal-Angabe, ohne Gegenprobe mit Deutsch (12.10.2026) — bitte erneut melden"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0CHP5RVPL",
      "titel": "Beyblade Burst",
+     "seit": "2026-10-25",
      "erneut": "Wiedervorlage: Das „nein“ vom 2026-10-24 stammt aus der Zeit vor Version 4.32.1, bitte einmal nachmessen"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0B6R47YQ3",
      "titel": "Kuroko’s Basketball: 3rd Season (Kuroko's Basketball 3)",
+     "seit": "2026-10-13",
      "erneut": "Wiedervorlage: Kanal-Nachmessung: altes Ja nur aus Amazons Kanal-Angabe, ohne Gegenprobe mit Deutsch (12.10.2026) — bitte erneut melden"
+    },
+    {
+     "url": "https://www.amazon.de/dp/B0FWYJSVV5",
+     "titel": "Arpeggio of Blue Steel: Ars Nova - DC (Arpeggio of Blue Steel - DC)",
+     "seit": "2026-12-24",
+     "erneut": "Wiedervorlage: Anime2You nennt den Film auf Deutsch bei Prime, der Bestand hat keinen Weg (20.01.2026) — bitte erneut melden"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0CVFNLP9D",
      "titel": "A Certain Scientific Railgun S",
+     "seit": "2026-10-13",
      "erneut": "Wiedervorlage: Kanal-Nachmessung: altes Ja nur aus Amazons Kanal-Angabe, ohne Gegenprobe mit Deutsch (12.10.2026) — bitte erneut melden"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B09ZJW8HGH",
      "titel": "Kuroko’s Basketball: 2nd Season (Kuroko's Basketball 2)",
+     "seit": "2026-10-13",
      "erneut": "Wiedervorlage: Kanal-Nachmessung: altes Ja nur aus Amazons Kanal-Angabe, ohne Gegenprobe mit Deutsch (12.10.2026) — bitte erneut melden"
+    },
+    {
+     "url": "https://www.amazon.de/gp/video/detail/B0CBD6QYVQ",
+     "titel": "Motto To Love-Ru: Trouble (Motto To Love Ru) · …D6QYVQ",
+     "seit": "2026-12-21",
+     "erneut": "Zurück seit 2026-12-21, die letzte Messung ist vom 2026-10-13 — bitte alle Folgen neu melden"
+    },
+    {
+     "url": "https://www.amazon.de/gp/video/detail/0Q0397G70ZXQRCUP0YKTJQJFIG",
+     "titel": "Motto To Love-Ru: Trouble (Motto To Love Ru) · …JQJFIG",
+     "seit": "2026-12-21",
+     "erneut": "Zurück seit 2026-12-21, die letzte Messung ist vom 2026-10-13 — bitte alle Folgen neu melden"
     },
     {
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.6aad68c8-1e46-46e9-be1e-3d4de43488a5",
@@ -84,22 +114,14 @@
     {
      "url": "https://www.amazon.de/gp/video/detail/B0GYDLTDD8",
      "titel": "Cardcaptor Sakura",
+     "seit": "2026-10-25",
      "erneut": "Wiedervorlage: Das „nein“ vom 2026-09-09 stammt aus der Zeit vor Version 4.32.1, bitte einmal nachmessen"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0F3GCF61R",
      "titel": "Future Boy Conan",
+     "seit": "2026-10-25",
      "erneut": "Wiedervorlage: Das „nein“ vom 2026-10-13 stammt aus der Zeit vor Version 4.32.1, bitte einmal nachmessen"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0F6Y9H5Q4",
-     "titel": "Heidi",
-     "erneut": "Seit 15.12. nur laut Anime2You: Titel mit deutschem Ton da? Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0GY2FJ8ZT",
-     "titel": "Wickie und die starken Männer",
-     "erneut": "Seit 15.12. nur laut Anime2You: Titel mit deutschem Ton da? Bitte melden"
     },
     {
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.44b69da7-d905-017f-c691-54059237c2a9",
@@ -300,42 +322,69 @@
   {
    "name": "Netflix",
    "plattform": "netflix",
-   "gemeldet": 787,
+   "gemeldet": 786,
    "gesamt": 924,
-   "offen": 137,
+   "offen": 138,
    "ohneSeite": 13,
    "ziel": "https://www.netflix.com/title/81608820",
    "ziele": [
     {
      "url": "https://www.netflix.com/title/81608820",
-     "titel": "Cosmo & Wanda – Ein neuer Wunsch"
+     "titel": "Cosmo & Wanda – Ein neuer Wunsch",
+     "staffeln": [
+      1,
+      2
+     ]
     },
     {
      "url": "https://www.netflix.com/title/81272431",
-     "titel": "Numberblocks"
+     "titel": "Numberblocks",
+     "staffeln": [
+      1
+     ]
     },
     {
      "url": "https://www.netflix.com/title/81663323",
-     "titel": "Blue Box"
+     "titel": "Blue Box",
+     "seit": "2026-11-15",
+     "staffeln": [
+      2
+     ]
     },
     {
      "url": "https://www.netflix.com/title/82031882",
-     "titel": "The Ramparts of Ice"
+     "titel": "The Ramparts of Ice",
+     "seit": "2026-12-24",
+     "staffeln": [
+      2
+     ]
     },
     {
      "url": "https://www.netflix.com/title/80107103",
-     "titel": "One Piece"
+     "titel": "One Piece",
+     "seit": "2026-09-30",
+     "staffeln": [
+      1,
+      2,
+      3,
+      4,
+      38,
+      39,
+      40
+     ]
     },
     {
      "url": "https://www.netflix.com/title/81054853",
      "titel": "Cyberpunk: Edgerunners",
+     "seit": "2026-11-07",
      "staffeln": [
       1
      ]
     },
     {
      "url": "https://www.netflix.com/title/81684733",
-     "titel": "Oshi no Ko: Mein Star"
+     "titel": "Oshi no Ko: Mein Star",
+     "seit": "2026-08-22"
     },
     {
      "url": "https://www.netflix.com/title/81969861",
@@ -344,28 +393,44 @@
     {
      "url": "https://www.netflix.com/title/82036361",
      "titel": "My Hero Academia: Vigilantes",
+     "seit": "2026-10-31",
      "staffeln": [
       1
      ]
     },
     {
      "url": "https://www.netflix.com/title/82719204",
-     "titel": "Das Band der Unterwelt"
+     "titel": "Das Band der Unterwelt",
+     "seit": "2026-12-24",
+     "staffeln": [
+      1
+     ]
     },
     {
      "url": "https://www.netflix.com/title/82746480",
      "titel": "Snowball Earth",
+     "seit": "2026-10-10",
      "staffeln": [
       1
      ]
     },
     {
      "url": "https://www.netflix.com/title/80135674",
-     "titel": "My Hero Academia"
+     "titel": "My Hero Academia",
+     "seit": "2026-09-29",
+     "staffeln": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8
+     ]
     },
     {
      "url": "https://www.netflix.com/title/81642888",
      "titel": "Urusei Yatsura",
+     "seit": "2026-10-15",
      "staffeln": [
       1,
       2
@@ -374,36 +439,48 @@
     {
      "url": "https://www.netflix.com/title/81943491",
      "titel": "Dragon Ball Daima",
+     "seit": "2026-10-21",
      "staffeln": [
       1
      ]
     },
     {
      "url": "https://www.netflix.com/title/81717895",
-     "titel": "The Quintessential Quintuplets Movie"
+     "titel": "The Quintessential Quintuplets Movie",
+     "seit": "2026-10-21"
     },
     {
      "url": "https://www.netflix.com/title/70302573",
-     "titel": "Sword Art Online"
+     "titel": "Sword Art Online",
+     "seit": "2026-12-18",
+     "staffeln": [
+      3,
+      4,
+      5
+     ]
     },
     {
      "url": "https://www.netflix.com/title/80175351",
      "titel": "Kakegurui: Das Leben ist ein Spiel",
+     "seit": "2026-10-25",
      "staffeln": [
       2
      ]
     },
     {
      "url": "https://www.netflix.com/title/80186475",
-     "titel": "Pokémon: Die TV-Serie - Sonne & Mond"
+     "titel": "Pokémon: Die TV-Serie - Sonne & Mond",
+     "seit": "2026-10-21"
     },
     {
      "url": "https://www.netflix.com/title/80075178",
-     "titel": "AnoHana: Die Blume, die wir an jenem Tag sahen"
+     "titel": "AnoHana: Die Blume, die wir an jenem Tag sahen",
+     "seit": "2026-10-21"
     },
     {
      "url": "https://www.netflix.com/title/70205010",
      "titel": "Nana",
+     "seit": "2026-08-22",
      "staffeln": [
       1
      ]
@@ -411,17 +488,20 @@
     {
      "url": "https://www.netflix.com/title/80193421",
      "titel": "Kino’s Journey",
+     "seit": "2026-08-22",
      "staffeln": [
       1
      ]
     },
     {
      "url": "https://www.netflix.com/title/70177034",
-     "titel": "Yu-Gi-Oh!"
+     "titel": "Yu-Gi-Oh!",
+     "seit": "2026-10-21"
     },
     {
      "url": "https://www.netflix.com/title/80243876",
      "titel": "Berserk",
+     "seit": "2026-09-06",
      "staffeln": [
       1
      ]
@@ -435,7 +515,10 @@
     },
     {
      "url": "https://www.netflix.com/title/81936702",
-     "titel": "Die Abenteuer der Teenage Mutant Ninja Turtles"
+     "titel": "Die Abenteuer der Teenage Mutant Ninja Turtles",
+     "staffeln": [
+      1
+     ]
     },
     {
      "url": "https://www.netflix.com/title/81936142",
@@ -453,15 +536,26 @@
     },
     {
      "url": "https://www.netflix.com/title/80993597",
-     "titel": "Action Pack"
+     "titel": "Action Pack",
+     "staffeln": [
+      1,
+      2
+     ]
     },
     {
      "url": "https://www.netflix.com/title/81112503",
-     "titel": "Transformers: BotBots"
+     "titel": "Transformers: BotBots",
+     "staffeln": [
+      1
+     ]
     },
     {
      "url": "https://www.netflix.com/title/81245457",
-     "titel": "Bee and PuppyCat"
+     "titel": "Bee and PuppyCat",
+     "staffeln": [
+      1,
+      2
+     ]
     },
     {
      "url": "https://www.netflix.com/title/81593310",
@@ -493,11 +587,18 @@
     },
     {
      "url": "https://www.netflix.com/title/81154899",
-     "titel": "Die Oktonauten auf dem Festland"
+     "titel": "Die Oktonauten auf dem Festland",
+     "staffeln": [
+      1,
+      2
+     ]
     },
     {
      "url": "https://www.netflix.com/title/81691739",
-     "titel": "Lukas, die Spinne"
+     "titel": "Lukas, die Spinne",
+     "staffeln": [
+      2
+     ]
     },
     {
      "url": "https://www.netflix.com/title/81035124",
@@ -515,7 +616,12 @@
     },
     {
      "url": "https://www.netflix.com/title/81397437",
-     "titel": "Rainbow High"
+     "titel": "Rainbow High",
+     "seit": "2026-11-12",
+     "staffeln": [
+      2,
+      3
+     ]
     },
     {
      "url": "https://www.netflix.com/title/81056491",
@@ -526,7 +632,11 @@
     },
     {
      "url": "https://www.netflix.com/title/80152350",
-     "titel": "Neo Yokio"
+     "titel": "Neo Yokio",
+     "staffeln": [
+      1,
+      2
+     ]
     },
     {
      "url": "https://www.netflix.com/title/81186971",
@@ -545,135 +655,275 @@
     },
     {
      "url": "https://www.netflix.com/title/70234440",
-     "titel": "My Little Pony - Freundschaft ist Magie"
+     "titel": "My Little Pony - Freundschaft ist Magie",
+     "staffeln": [
+      2,
+      3,
+      4
+     ]
     },
     {
      "url": "https://www.netflix.com/title/70243420",
-     "titel": "Die fantastische Welt von Gumball"
+     "titel": "Die fantastische Welt von Gumball",
+     "staffeln": [
+      2
+     ]
     },
     {
      "url": "https://www.netflix.com/title/70252973",
-     "titel": "LEGO Ninjago: Meister des Spinjitzu"
+     "titel": "LEGO Ninjago: Meister des Spinjitzu",
+     "staffeln": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
     },
     {
      "url": "https://www.netflix.com/title/70254353",
-     "titel": "Kleine Prinzessin"
+     "titel": "Kleine Prinzessin",
+     "staffeln": [
+      2
+     ]
     },
     {
      "url": "https://www.netflix.com/title/80014749",
-     "titel": "Rick and Morty"
+     "titel": "Rick and Morty",
+     "staffeln": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
     },
     {
      "url": "https://www.netflix.com/title/80044965",
-     "titel": "Oonas und Babas Insel"
+     "titel": "Oonas und Babas Insel",
+     "staffeln": [
+      2
+     ]
     },
     {
      "url": "https://www.netflix.com/title/80045820",
-     "titel": "Danger Mouse"
+     "titel": "Danger Mouse",
+     "staffeln": [
+      2
+     ]
     },
     {
      "url": "https://www.netflix.com/title/80049870",
-     "titel": "Wir sind die Croods!"
+     "titel": "Wir sind die Croods!",
+     "staffeln": [
+      2,
+      3,
+      4
+     ]
     },
     {
      "url": "https://www.netflix.com/title/80057171",
-     "titel": "Luna Petunia"
+     "titel": "Luna Petunia",
+     "staffeln": [
+      2,
+      3
+     ]
     },
     {
      "url": "https://www.netflix.com/title/80057609",
-     "titel": "Kazoops!"
+     "titel": "Kazoops!",
+     "staffeln": [
+      2,
+      3
+     ]
     },
     {
      "url": "https://www.netflix.com/title/80108159",
-     "titel": "Fragestunde mit den StoryBots"
+     "titel": "Fragestunde mit den StoryBots",
+     "staffeln": [
+      2
+     ]
     },
     {
      "url": "https://www.netflix.com/title/80115338",
-     "titel": "Lama Lama"
+     "titel": "Lama Lama",
+     "staffeln": [
+      2
+     ]
     },
     {
      "url": "https://www.netflix.com/title/80117560",
-     "titel": "Trolls - Die Party geht weiter!"
+     "titel": "Trolls - Die Party geht weiter!",
+     "staffeln": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
     },
     {
      "url": "https://www.netflix.com/title/80124711",
-     "titel": "Die Supermonster"
+     "titel": "Die Supermonster",
+     "staffeln": [
+      2,
+      3
+     ]
     },
     {
      "url": "https://www.netflix.com/title/80174608",
-     "titel": "Love, Death & Robots"
+     "titel": "Love, Death & Robots",
+     "staffeln": [
+      2,
+      1
+     ]
     },
     {
      "url": "https://www.netflix.com/title/80189632",
-     "titel": "Charlie's Colorforms City"
+     "titel": "Charlie's Colorforms City",
+     "staffeln": [
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
     },
     {
      "url": "https://www.netflix.com/title/80198459",
-     "titel": "Cupcake und Dino: Dienste aller Art"
+     "titel": "Cupcake und Dino: Dienste aller Art",
+     "staffeln": [
+      2
+     ]
     },
     {
      "url": "https://www.netflix.com/title/80202146",
-     "titel": "Luna Petunia: Return to Amazia"
+     "titel": "Luna Petunia: Return to Amazia",
+     "staffeln": [
+      2
+     ]
     },
     {
      "url": "https://www.netflix.com/title/80213643",
-     "titel": "Chips und Toffel"
+     "titel": "Chips und Toffel",
+     "staffeln": [
+      2,
+      3,
+      4
+     ]
     },
     {
      "url": "https://www.netflix.com/title/80237347",
-     "titel": "Go! Go! Cory Carson"
+     "titel": "Go! Go! Cory Carson",
+     "staffeln": [
+      3,
+      6
+     ]
     },
     {
      "url": "https://www.netflix.com/title/81033141",
-     "titel": "Mighty Express"
+     "titel": "Mighty Express",
+     "staffeln": [
+      4,
+      5,
+      6,
+      7
+     ]
     },
     {
      "url": "https://www.netflix.com/title/81047300",
-     "titel": "Ein Lustiges Hundeleben"
+     "titel": "Ein Lustiges Hundeleben",
+     "staffeln": [
+      2,
+      3,
+      4
+     ]
     },
     {
      "url": "https://www.netflix.com/title/81050118",
-     "titel": "LEGO Friends - Freundinnen auf Mission"
+     "titel": "LEGO Friends - Freundinnen auf Mission",
+     "staffeln": [
+      2
+     ]
     },
     {
      "url": "https://www.netflix.com/title/81092963",
-     "titel": "Human Resources"
+     "titel": "Human Resources",
+     "staffeln": [
+      2
+     ]
     },
     {
      "url": "https://www.netflix.com/title/81099976",
-     "titel": "Titipo: Der kleine Zug"
+     "titel": "Titipo: Der kleine Zug",
+     "staffeln": [
+      2
+     ]
     },
     {
      "url": "https://www.netflix.com/title/81171925",
-     "titel": "Ranma 1/2 (2024)"
+     "titel": "Ranma 1/2 (2024)",
+     "seit": "2026-12-24",
+     "staffeln": [
+      3
+     ]
     },
     {
      "url": "https://www.netflix.com/title/81516765",
-     "titel": "Karmas Welt"
+     "titel": "Karmas Welt",
+     "staffeln": [
+      2
+     ]
     },
     {
      "url": "https://www.netflix.com/title/81572564",
-     "titel": "Barbie Mysteries"
+     "titel": "Barbie Mysteries",
+     "staffeln": [
+      2
+     ]
     },
     {
      "url": "https://www.netflix.com/title/81580433",
-     "titel": "Emily Erdbeer"
+     "titel": "Emily Erdbeer",
+     "staffeln": [
+      1,
+      2
+     ]
     },
     {
      "url": "https://www.netflix.com/title/81700960",
-     "titel": "LEGO Friends: Das nächste Kapitel"
+     "titel": "LEGO Friends: Das nächste Kapitel",
+     "staffeln": [
+      3
+     ]
     },
     {
      "url": "https://www.netflix.com/title/81728020",
-     "titel": "Monster High"
+     "titel": "Monster High",
+     "staffeln": [
+      2,
+      3
+     ]
     },
     {
      "url": "https://www.netflix.com/title/81937398",
-     "titel": "Pantheon"
+     "titel": "Pantheon",
+     "staffeln": [
+      1
+     ]
     },
     {
      "url": "https://www.netflix.com/title/82116553",
-     "titel": "Steel Ball Run: Jojo’s Bizarre Adventure - Phase 1"
+     "titel": "Steel Ball Run: Jojo’s Bizarre Adventure - Phase 1",
+     "seit": "2026-10-09",
+     "staffeln": [
+      2
+     ]
     }
    ],
    "naechster": "Cosmo & Wanda – Ein neuer Wunsch",
@@ -881,20 +1131,24 @@
    "name": "Suchadressen",
    "plattform": "suchadressen",
    "gemeldet": 0,
-   "gesamt": 1,
-   "offen": 1,
+   "gesamt": 2,
+   "offen": 2,
    "titel": 0,
-   "ohneSeite": 1,
+   "ohneSeite": 2,
    "ziel": "https://crunchyroll.com",
    "ziele": [
     {
      "url": "https://crunchyroll.com",
      "titel": "Magical Buffs: The Support Caster Is Stronger Than He Realized!"
+    },
+    {
+     "url": "https://www.amazon.de/s?k=Motto%20To%20Love-Ru%3A%20Trouble&i=instant-video",
+     "titel": "Motto To Love-Ru: Trouble"
     }
    ],
    "naechster": "Magical Buffs: The Support Caster Is Stronger Than He Realized!",
    "hinweis": "Suchadressen ohne Titelseite: den richtigen Treffer beim Anbieter heraussuchen",
-   "ungeklaert": 10
+   "ungeklaert": 12
   }
  ]
 }

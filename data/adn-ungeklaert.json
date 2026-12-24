@@ -1,0 +1,2372 @@
+{
+ "hinweis": "Folgen, die bei ADN nachträglich auf vde wechselten. Schreibt der ADN-Abruf; das Urteil fällt beim Bau — siehe pipeline/lib/adn-ungeklaert.ts.",
+ "tage": {
+  "2026-08-24": {
+   "561": {
+    "vorher": true,
+    "folgen": {
+     "23955": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     }
+    }
+   },
+   "1383": {
+    "vorher": false,
+    "folgen": {
+     "31434": {
+      "am": "2026-04-11",
+      "staffel": "1"
+     },
+     "31435": {
+      "am": "2026-04-18",
+      "staffel": "1"
+     },
+     "31436": {
+      "am": "2026-04-25",
+      "staffel": "1"
+     },
+     "31437": {
+      "am": "2026-05-02",
+      "staffel": "1"
+     }
+    }
+   }
+  },
+  "2026-08-25": {
+   "427": {
+    "vorher": true,
+    "folgen": {
+     "30149": {
+      "am": "2025-11-26",
+      "staffel": "2"
+     }
+    }
+   }
+  },
+  "2026-08-28": {
+   "1383": {
+    "vorher": true,
+    "folgen": {
+     "31438": {
+      "am": "2026-05-09",
+      "staffel": "1"
+     },
+     "31439": {
+      "am": "2026-05-16",
+      "staffel": "1"
+     }
+    }
+   }
+  },
+  "2026-08-29": {
+   "307": {
+    "vorher": false,
+    "folgen": {
+     "4822": {
+      "am": "2024-09-12",
+      "staffel": "1"
+     }
+    }
+   },
+   "1355": {
+    "vorher": false,
+    "folgen": {
+     "30605": {
+      "am": "2026-01-23",
+      "staffel": "1"
+     },
+     "30606": {
+      "am": "2026-01-23",
+      "staffel": "1"
+     },
+     "30607": {
+      "am": "2026-01-23",
+      "staffel": "1"
+     },
+     "30608": {
+      "am": "2026-01-23",
+      "staffel": "1"
+     },
+     "30609": {
+      "am": "2026-01-23",
+      "staffel": "1"
+     },
+     "30610": {
+      "am": "2026-01-23",
+      "staffel": "1"
+     },
+     "30611": {
+      "am": "2026-01-23",
+      "staffel": "1"
+     },
+     "30612": {
+      "am": "2026-01-23",
+      "staffel": "1"
+     },
+     "30613": {
+      "am": "2026-01-23",
+      "staffel": "1"
+     },
+     "30614": {
+      "am": "2026-01-23",
+      "staffel": "1"
+     },
+     "30615": {
+      "am": "2026-01-23",
+      "staffel": "1"
+     },
+     "30616": {
+      "am": "2026-01-23",
+      "staffel": "1"
+     }
+    }
+   }
+  },
+  "2026-09-07": {
+   "1383": {
+    "vorher": true,
+    "folgen": {
+     "31440": {
+      "am": "2026-05-23",
+      "staffel": "1"
+     },
+     "31441": {
+      "am": "2026-05-30",
+      "staffel": "1"
+     }
+    }
+   }
+  },
+  "2026-09-11": {
+   "1383": {
+    "vorher": true,
+    "folgen": {
+     "31442": {
+      "am": "2026-06-06",
+      "staffel": "1"
+     },
+     "31443": {
+      "am": "2026-06-13",
+      "staffel": "1"
+     }
+    }
+   }
+  },
+  "2026-09-18": {
+   "1383": {
+    "vorher": true,
+    "folgen": {
+     "31444": {
+      "am": "2026-06-20",
+      "staffel": "1"
+     },
+     "31445": {
+      "am": "2026-06-27",
+      "staffel": "1"
+     }
+    }
+   }
+  },
+  "2026-10-26": {
+   "1347": {
+    "vorher": false,
+    "folgen": {
+     "30321": {
+      "am": "2026-01-10",
+      "staffel": "1"
+     },
+     "30322": {
+      "am": "2026-01-17",
+      "staffel": "1"
+     },
+     "30323": {
+      "am": "2026-01-24",
+      "staffel": "1"
+     },
+     "30324": {
+      "am": "2026-01-31",
+      "staffel": "1"
+     },
+     "30325": {
+      "am": "2026-02-07",
+      "staffel": "1"
+     },
+     "30326": {
+      "am": "2026-02-14",
+      "staffel": "1"
+     },
+     "30327": {
+      "am": "2026-02-21",
+      "staffel": "1"
+     },
+     "30328": {
+      "am": "2026-02-28",
+      "staffel": "1"
+     },
+     "30329": {
+      "am": "2026-03-07",
+      "staffel": "1"
+     },
+     "30330": {
+      "am": "2026-03-14",
+      "staffel": "1"
+     },
+     "30331": {
+      "am": "2026-03-21",
+      "staffel": "1"
+     },
+     "30332": {
+      "am": "2026-03-28",
+      "staffel": "1"
+     }
+    }
+   }
+  },
+  "2026-11-05": {
+   "1207": {
+    "vorher": false,
+    "folgen": {
+     "26154": {
+      "am": "2024-07-04",
+      "staffel": "1"
+     },
+     "26155": {
+      "am": "2024-07-11",
+      "staffel": "1"
+     },
+     "26156": {
+      "am": "2024-07-18",
+      "staffel": "1"
+     },
+     "26157": {
+      "am": "2024-07-25",
+      "staffel": "1"
+     },
+     "26158": {
+      "am": "2024-08-01",
+      "staffel": "1"
+     },
+     "26159": {
+      "am": "2024-08-08",
+      "staffel": "1"
+     },
+     "26160": {
+      "am": "2024-08-15",
+      "staffel": "1"
+     },
+     "26161": {
+      "am": "2024-08-22",
+      "staffel": "1"
+     },
+     "26162": {
+      "am": "2024-08-29",
+      "staffel": "1"
+     },
+     "26163": {
+      "am": "2024-09-05",
+      "staffel": "1"
+     },
+     "26164": {
+      "am": "2024-09-12",
+      "staffel": "1"
+     },
+     "26165": {
+      "am": "2024-09-19",
+      "staffel": "1"
+     }
+    }
+   }
+  },
+  "2026-12-03": {
+   "340": {
+    "vorher": true,
+    "folgen": {
+     "7217": {
+      "am": "2025-08-21",
+      "staffel": "2"
+     },
+     "7243": {
+      "am": "2025-08-21",
+      "staffel": "2"
+     },
+     "7244": {
+      "am": "2025-08-21",
+      "staffel": "2"
+     },
+     "7245": {
+      "am": "2025-08-21",
+      "staffel": "2"
+     },
+     "7246": {
+      "am": "2025-08-21",
+      "staffel": "2"
+     },
+     "7247": {
+      "am": "2025-08-21",
+      "staffel": "2"
+     },
+     "7248": {
+      "am": "2025-08-21",
+      "staffel": "2"
+     },
+     "7249": {
+      "am": "2025-08-21",
+      "staffel": "2"
+     },
+     "7250": {
+      "am": "2025-08-21",
+      "staffel": "2"
+     },
+     "7251": {
+      "am": "2025-08-21",
+      "staffel": "2"
+     },
+     "7252": {
+      "am": "2025-08-21",
+      "staffel": "2"
+     },
+     "7253": {
+      "am": "2025-08-21",
+      "staffel": "2"
+     },
+     "7254": {
+      "am": "2025-08-21",
+      "staffel": "2"
+     }
+    }
+   },
+   "347": {
+    "vorher": true,
+    "folgen": {
+     "10865": {
+      "am": "2025-10-15",
+      "staffel": "1"
+     }
+    }
+   },
+   "444": {
+    "vorher": true,
+    "folgen": {
+     "9271": {
+      "am": "2025-08-12",
+      "staffel": "4"
+     },
+     "9272": {
+      "am": "2025-08-12",
+      "staffel": "4"
+     },
+     "9273": {
+      "am": "2025-08-12",
+      "staffel": "4"
+     },
+     "9274": {
+      "am": "2025-08-12",
+      "staffel": "4"
+     },
+     "9275": {
+      "am": "2025-08-12",
+      "staffel": "4"
+     },
+     "9276": {
+      "am": "2025-08-12",
+      "staffel": "4"
+     },
+     "9277": {
+      "am": "2025-08-12",
+      "staffel": "4"
+     },
+     "9278": {
+      "am": "2025-08-12",
+      "staffel": "4"
+     },
+     "9279": {
+      "am": "2025-08-12",
+      "staffel": "4"
+     },
+     "9280": {
+      "am": "2025-08-12",
+      "staffel": "4"
+     },
+     "9281": {
+      "am": "2025-08-12",
+      "staffel": "4"
+     },
+     "9282": {
+      "am": "2025-08-12",
+      "staffel": "4"
+     },
+     "9283": {
+      "am": "2025-08-12",
+      "staffel": "4"
+     },
+     "9284": {
+      "am": "2025-08-12",
+      "staffel": "4"
+     },
+     "9285": {
+      "am": "2025-08-12",
+      "staffel": "4"
+     },
+     "9286": {
+      "am": "2025-08-12",
+      "staffel": "4"
+     },
+     "9287": {
+      "am": "2025-08-12",
+      "staffel": "4"
+     },
+     "9288": {
+      "am": "2025-08-12",
+      "staffel": "4"
+     },
+     "9289": {
+      "am": "2025-08-12",
+      "staffel": "4"
+     },
+     "9290": {
+      "am": "2025-08-12",
+      "staffel": "4"
+     },
+     "9291": {
+      "am": "2025-08-12",
+      "staffel": "4"
+     },
+     "9292": {
+      "am": "2025-08-12",
+      "staffel": "4"
+     },
+     "9293": {
+      "am": "2025-08-12",
+      "staffel": "4"
+     },
+     "9294": {
+      "am": "2025-08-12",
+      "staffel": "4"
+     },
+     "9295": {
+      "am": "2025-08-12",
+      "staffel": "4"
+     },
+     "9296": {
+      "am": "2025-08-12",
+      "staffel": "4"
+     },
+     "9297": {
+      "am": "2025-08-12",
+      "staffel": "4"
+     },
+     "9298": {
+      "am": "2025-08-12",
+      "staffel": "4"
+     },
+     "9299": {
+      "am": "2025-08-12",
+      "staffel": "4"
+     },
+     "9301": {
+      "am": "2025-08-12",
+      "staffel": "4"
+     },
+     "9302": {
+      "am": "2025-08-12",
+      "staffel": "4"
+     },
+     "9303": {
+      "am": "2025-08-12",
+      "staffel": "4"
+     },
+     "9304": {
+      "am": "2025-08-12",
+      "staffel": "4"
+     },
+     "9305": {
+      "am": "2025-08-12",
+      "staffel": "4"
+     },
+     "9306": {
+      "am": "2025-08-12",
+      "staffel": "4"
+     },
+     "9307": {
+      "am": "2025-08-12",
+      "staffel": "4"
+     },
+     "9308": {
+      "am": "2025-08-12",
+      "staffel": "4"
+     },
+     "9309": {
+      "am": "2025-08-12",
+      "staffel": "4"
+     },
+     "9310": {
+      "am": "2025-08-12",
+      "staffel": "4"
+     }
+    }
+   },
+   "561": {
+    "vorher": true,
+    "folgen": {
+     "9148": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "9149": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "9150": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "9151": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "9152": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "9153": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "9154": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "9155": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "9156": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "9157": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "9219": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "9220": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "9221": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "9222": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "9223": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "9224": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "9225": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "9226": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "9227": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "9228": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "9229": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "9230": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "9231": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "9232": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "9233": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "9519": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "9520": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "9521": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "9522": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "9523": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "9524": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "9525": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "9526": {
+      "am": "2024-09-19",
+      "staffel": "Saga 13 : Reverie"
+     },
+     "9527": {
+      "am": "2024-09-19",
+      "staffel": "Saga 13 : Reverie"
+     },
+     "9528": {
+      "am": "2024-09-19",
+      "staffel": "Saga 13 : Reverie"
+     },
+     "9529": {
+      "am": "2024-09-19",
+      "staffel": "Saga 13 : Reverie"
+     },
+     "9766": {
+      "am": "2024-09-19",
+      "staffel": "Saga 13 : Reverie"
+     },
+     "9767": {
+      "am": "2024-09-19",
+      "staffel": "Saga 13 : Reverie"
+     },
+     "9768": {
+      "am": "2024-09-19",
+      "staffel": "Saga 13 : Reverie"
+     },
+     "9769": {
+      "am": "2024-09-19",
+      "staffel": "Saga 13 : Reverie"
+     },
+     "9770": {
+      "am": "2024-09-19",
+      "staffel": "Saga 13 : Reverie"
+     },
+     "10007": {
+      "am": "2024-09-19",
+      "staffel": "Saga 13 : Reverie"
+     },
+     "10008": {
+      "am": "2024-09-19",
+      "staffel": "Saga 13 : Reverie"
+     },
+     "10009": {
+      "am": "2024-09-19",
+      "staffel": "Saga 13 : Reverie"
+     },
+     "10010": {
+      "am": "2024-09-19",
+      "staffel": "Saga 13 : Reverie"
+     },
+     "10011": {
+      "am": "2024-09-19",
+      "staffel": "Saga 13 : Reverie"
+     },
+     "10012": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "10013": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "10014": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "10015": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "10016": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "10017": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "10018": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "10019": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "10020": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "10100": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "10101": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "10102": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "10103": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "10104": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "10312": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "10313": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "10372": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "10373": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "10374": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "10375": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "10376": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "10377": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "10378": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "10379": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "10380": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "10381": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "10559": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "10560": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "10561": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "10716": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "10717": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "10718": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "10719": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "10843": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "10844": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "10845": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "11055": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "11056": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "11057": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "11723": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "11724": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "11725": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "11726": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "11997": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "11998": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "11999": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "12000": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "12001": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "12002": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "12368": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "12369": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "12370": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "12712": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "12713": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "12714": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "12715": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "12716": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "12982": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "12983": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "12984": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "12985": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "12986": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "13304": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "13305": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "13306": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "13307": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "13781": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "13782": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "13783": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "13784": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "13785": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "13786": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "13787": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "14200": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "14201": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "14202": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "14477": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "14478": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "14479": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "14480": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "14481": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "14482": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "14483": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "14484": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "14485": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "14486": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "15866": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "15867": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "15868": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "16417": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "16519": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "16614": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "16723": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "16850": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16851": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16852": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16853": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16854": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16855": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16856": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16857": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16858": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16859": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16860": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16861": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16862": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16863": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16864": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16865": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16866": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16867": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16868": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16869": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16870": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16880": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "16933": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16934": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16935": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16936": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16937": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16938": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16939": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16940": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16941": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16942": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16943": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16944": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16945": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16946": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16947": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16948": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16949": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16950": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16951": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16952": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16953": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16954": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16955": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16956": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16957": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16958": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16959": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16960": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16961": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16962": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16963": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16964": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16965": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16966": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16967": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16968": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16969": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16970": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16971": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16972": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16973": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16974": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16975": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16976": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "16977": {
+      "am": "2024-09-19",
+      "staffel": "Saga 12 : Whole Cake Island"
+     },
+     "17059": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "17131": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "17180": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "17477": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "17480": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "17568": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "17583": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "17584": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "17585": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "17586": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "17587": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "17588": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "17756": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "17888": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "17889": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "17890": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "17891": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "17892": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "17893": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "17894": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "18223": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "18239": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "18240": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "18241": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "18242": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "18243": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "18244": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "18521": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "18522": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "18523": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "18524": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "18525": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "19228": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "19229": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "19230": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "19231": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "19232": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "19233": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "19234": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "19235": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "19236": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "19237": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "19238": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "19239": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "19240": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "19778": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "19779": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "19780": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "20165": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "20166": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "20167": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "20168": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "20169": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "20170": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "20171": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "20482": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "20626": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "20637": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "20638": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "20639": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "20640": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "20641": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "20642": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "20643": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "20644": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "20645": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "20646": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "22258": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "22259": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "22349": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "22350": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "22351": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "22352": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "22353": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "22354": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "22355": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "22356": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "22357": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "22358": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "22359": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "22360": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "22361": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "22362": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "22832": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "22833": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "22835": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "22916": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "22917": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "22918": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "22919": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "22920": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "22921": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "22923": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "22924": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "22925": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "22926": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "22927": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "23306": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "23499": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "23500": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "23524": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "23525": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "23644": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "23645": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "23646": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "23647": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "23785": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "23786": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "23814": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "23853": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "23953": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "23954": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "23956": {
+      "am": "2024-09-19",
+      "staffel": "Saga 14 : Wano Kuni"
+     },
+     "23962": {
+      "am": "2024-01-07",
+      "staffel": "Saga 15 : Egghead"
+     },
+     "23963": {
+      "am": "2024-01-14",
+      "staffel": "Saga 15 : Egghead"
+     },
+     "23964": {
+      "am": "2024-01-21",
+      "staffel": "Saga 15 : Egghead"
+     },
+     "23965": {
+      "am": "2024-01-28",
+      "staffel": "Saga 15 : Egghead"
+     },
+     "23966": {
+      "am": "2024-02-04",
+      "staffel": "Saga 15 : Egghead"
+     },
+     "23967": {
+      "am": "2024-02-11",
+      "staffel": "Saga 15 : Egghead"
+     },
+     "23968": {
+      "am": "2024-02-18",
+      "staffel": "Saga 15 : Egghead"
+     },
+     "23969": {
+      "am": "2024-02-25",
+      "staffel": "Saga 15 : Egghead"
+     },
+     "23970": {
+      "am": "2024-03-03",
+      "staffel": "Saga 15 : Egghead"
+     },
+     "23971": {
+      "am": "2024-03-17",
+      "staffel": "Saga 15 : Egghead"
+     },
+     "23972": {
+      "am": "2024-03-24",
+      "staffel": "Saga 15 : Egghead"
+     },
+     "24685": {
+      "am": "2024-03-31",
+      "staffel": "Saga 15 : Egghead"
+     },
+     "24686": {
+      "am": "2024-04-07",
+      "staffel": "Saga 15 : Egghead"
+     },
+     "24687": {
+      "am": "2024-04-14",
+      "staffel": "Saga 15 : Egghead"
+     },
+     "24688": {
+      "am": "2024-04-21",
+      "staffel": "Saga 15 : Egghead"
+     },
+     "24689": {
+      "am": "2024-04-28",
+      "staffel": "Saga 15 : Egghead"
+     },
+     "24690": {
+      "am": "2024-05-05",
+      "staffel": "Saga 15 : Egghead"
+     },
+     "24691": {
+      "am": "2024-05-12",
+      "staffel": "Saga 15 : Egghead"
+     },
+     "24692": {
+      "am": "2024-05-19",
+      "staffel": "Saga 15 : Egghead"
+     },
+     "24693": {
+      "am": "2024-05-26",
+      "staffel": "Saga 15 : Egghead"
+     },
+     "24694": {
+      "am": "2024-06-02",
+      "staffel": "Saga 15 : Egghead"
+     },
+     "24695": {
+      "am": "2024-06-09",
+      "staffel": "Saga 15 : Egghead"
+     },
+     "24696": {
+      "am": "2024-06-16",
+      "staffel": "Saga 15 : Egghead"
+     },
+     "25940": {
+      "am": "2024-06-23",
+      "staffel": "Saga 15 : Egghead"
+     },
+     "26557": {
+      "am": "2025-04-05",
+      "staffel": "Saga 15 : Egghead"
+     },
+     "29041": {
+      "am": "2025-05-04",
+      "staffel": "Saga 15 : Egghead"
+     },
+     "29042": {
+      "am": "2025-05-11",
+      "staffel": "Saga 15 : Egghead"
+     },
+     "29043": {
+      "am": "2025-05-18",
+      "staffel": "Saga 15 : Egghead"
+     },
+     "29044": {
+      "am": "2025-05-25",
+      "staffel": "Saga 15 : Egghead"
+     },
+     "29045": {
+      "am": "2025-06-01",
+      "staffel": "Saga 15 : Egghead"
+     },
+     "29046": {
+      "am": "2025-06-08",
+      "staffel": "Saga 15 : Egghead"
+     },
+     "29047": {
+      "am": "2025-06-15",
+      "staffel": "Saga 15 : Egghead"
+     },
+     "29048": {
+      "am": "2025-06-22",
+      "staffel": "Saga 15 : Egghead"
+     },
+     "29405": {
+      "am": "2025-06-29",
+      "staffel": "Saga 15 : Egghead"
+     },
+     "29406": {
+      "am": "2025-07-06",
+      "staffel": "Saga 15 : Egghead"
+     },
+     "29407": {
+      "am": "2025-07-13",
+      "staffel": "Saga 15 : Egghead"
+     },
+     "29408": {
+      "am": "2025-07-27",
+      "staffel": "Saga 15 : Egghead"
+     },
+     "29409": {
+      "am": "2025-08-03",
+      "staffel": "Saga 15 : Egghead"
+     },
+     "29410": {
+      "am": "2025-08-10",
+      "staffel": "Saga 15 : Egghead"
+     },
+     "29411": {
+      "am": "2025-08-17",
+      "staffel": "Saga 15 : Egghead"
+     },
+     "29853": {
+      "am": "2025-08-24",
+      "staffel": "Saga 15 : Egghead"
+     },
+     "29854": {
+      "am": "2025-09-07",
+      "staffel": "Saga 15 : Egghead"
+     },
+     "29855": {
+      "am": "2025-09-14",
+      "staffel": "Saga 15 : Egghead"
+     },
+     "29856": {
+      "am": "2025-09-21",
+      "staffel": "Saga 15 : Egghead"
+     },
+     "29857": {
+      "am": "2025-09-28",
+      "staffel": "Saga 15 : Egghead"
+     },
+     "29858": {
+      "am": "2025-08-31",
+      "staffel": "Saga 15 : Egghead"
+     },
+     "30030": {
+      "am": "2025-10-19",
+      "staffel": "Saga 15 : Egghead"
+     },
+     "30031": {
+      "am": "2025-10-26",
+      "staffel": "Saga 15 : Egghead"
+     },
+     "30032": {
+      "am": "2025-11-02",
+      "staffel": "Saga 15 : Egghead"
+     },
+     "30033": {
+      "am": "2025-11-09",
+      "staffel": "Saga 15 : Egghead"
+     },
+     "30034": {
+      "am": "2025-11-16",
+      "staffel": "Saga 15 : Egghead"
+     },
+     "30035": {
+      "am": "2025-10-12",
+      "staffel": "Saga 15 : Egghead"
+     },
+     "30211": {
+      "am": "2025-11-23",
+      "staffel": "Saga 15 : Egghead"
+     },
+     "30212": {
+      "am": "2025-11-30",
+      "staffel": "Saga 15 : Egghead"
+     },
+     "30213": {
+      "am": "2025-12-07",
+      "staffel": "Saga 15 : Egghead"
+     },
+     "30214": {
+      "am": "2025-12-14",
+      "staffel": "Saga 15 : Egghead"
+     },
+     "30308": {
+      "am": "2025-12-21",
+      "staffel": "Saga 15 : Egghead"
+     },
+     "30309": {
+      "am": "2025-12-28",
+      "staffel": "Saga 15 : Egghead"
+     },
+     "31469": {
+      "am": "2026-04-05",
+      "staffel": "Saga 16 : Elbaph"
+     },
+     "31470": {
+      "am": "2026-04-12",
+      "staffel": "Saga 16 : Elbaph"
+     },
+     "31471": {
+      "am": "2026-04-19",
+      "staffel": "Saga 16 : Elbaph"
+     },
+     "31472": {
+      "am": "2026-04-26",
+      "staffel": "Saga 16 : Elbaph"
+     },
+     "31473": {
+      "am": "2026-05-03",
+      "staffel": "Saga 16 : Elbaph"
+     },
+     "31474": {
+      "am": "2026-05-10",
+      "staffel": "Saga 16 : Elbaph"
+     },
+     "31475": {
+      "am": "2026-05-17",
+      "staffel": "Saga 16 : Elbaph"
+     },
+     "31476": {
+      "am": "2026-05-24",
+      "staffel": "Saga 16 : Elbaph"
+     },
+     "31477": {
+      "am": "2026-05-31",
+      "staffel": "Saga 16 : Elbaph"
+     },
+     "31478": {
+      "am": "2026-06-07",
+      "staffel": "Saga 16 : Elbaph"
+     },
+     "31492": {
+      "am": "2026-06-14",
+      "staffel": "Saga 16 : Elbaph"
+     },
+     "31493": {
+      "am": "2026-06-21",
+      "staffel": "Saga 16 : Elbaph"
+     },
+     "31494": {
+      "am": "2026-06-28",
+      "staffel": "Saga 16 : Elbaph"
+     },
+     "31495": {
+      "am": "2026-07-12",
+      "staffel": "Saga 16 : Elbaph"
+     },
+     "31496": {
+      "am": "2026-07-19",
+      "staffel": "Saga 16 : Elbaph"
+     },
+     "31497": {
+      "am": "2026-07-26",
+      "staffel": "Saga 16 : Elbaph"
+     },
+     "31498": {
+      "am": "2026-08-02",
+      "staffel": "Saga 16 : Elbaph"
+     },
+     "31499": {
+      "am": "2026-08-09",
+      "staffel": "Saga 16 : Elbaph"
+     },
+     "31500": {
+      "am": "2026-08-16",
+      "staffel": "Saga 16 : Elbaph"
+     },
+     "31501": {
+      "am": "2026-08-23",
+      "staffel": "Saga 16 : Elbaph"
+     },
+     "32608": {
+      "am": "2026-08-30",
+      "staffel": "Saga 16 : Elbaph"
+     },
+     "32609": {
+      "am": "2026-09-06",
+      "staffel": "Saga 16 : Elbaph"
+     },
+     "32630": {
+      "am": "2026-09-13",
+      "staffel": "Saga 16 : Elbaph"
+     },
+     "32719": {
+      "am": "2026-09-20",
+      "staffel": "Saga 16 : Elbaph"
+     },
+     "32731": {
+      "am": "2026-09-27",
+      "staffel": "Saga 16 : Elbaph"
+     }
+    }
+   },
+   "731": {
+    "vorher": true,
+    "folgen": {
+     "15297": {
+      "am": "2025-05-05",
+      "staffel": "1"
+     },
+     "15305": {
+      "am": "2025-05-05",
+      "staffel": "1"
+     }
+    }
+   },
+   "732": {
+    "vorher": true,
+    "folgen": {
+     "15430": {
+      "am": "2021-06-16",
+      "staffel": "2"
+     }
+    }
+   },
+   "1160": {
+    "vorher": true,
+    "folgen": {
+     "26870": {
+      "am": "2024-09-25",
+      "staffel": "1"
+     }
+    }
+   },
+   "1311": {
+    "vorher": true,
+    "folgen": {
+     "32922": {
+      "am": "2026-10-02",
+      "staffel": "2"
+     },
+     "32923": {
+      "am": "2026-10-09",
+      "staffel": "2"
+     },
+     "32924": {
+      "am": "2026-10-16",
+      "staffel": "2"
+     },
+     "32925": {
+      "am": "2026-10-23",
+      "staffel": "2"
+     },
+     "32926": {
+      "am": "2026-10-30",
+      "staffel": "2"
+     },
+     "32927": {
+      "am": "2026-11-06",
+      "staffel": "2"
+     },
+     "32928": {
+      "am": "2026-11-13",
+      "staffel": "2"
+     },
+     "32929": {
+      "am": "2026-11-20",
+      "staffel": "2"
+     },
+     "32930": {
+      "am": "2026-11-27",
+      "staffel": "2"
+     },
+     "33046": {
+      "am": "2026-09-30",
+      "staffel": "2"
+     },
+     "33047": {
+      "am": "2026-10-01",
+      "staffel": "2"
+     }
+    }
+   },
+   "1375": {
+    "vorher": true,
+    "folgen": {
+     "31263": {
+      "am": "2026-03-07",
+      "staffel": "1"
+     },
+     "31264": {
+      "am": "2026-03-16",
+      "staffel": "1"
+     },
+     "31265": {
+      "am": "2026-03-16",
+      "staffel": "1"
+     },
+     "31266": {
+      "am": "2026-03-16",
+      "staffel": "1"
+     },
+     "31267": {
+      "am": "2026-03-16",
+      "staffel": "1"
+     },
+     "31268": {
+      "am": "2026-03-16",
+      "staffel": "1"
+     },
+     "31269": {
+      "am": "2026-03-16",
+      "staffel": "1"
+     },
+     "31270": {
+      "am": "2026-03-16",
+      "staffel": "1"
+     },
+     "31271": {
+      "am": "2026-03-16",
+      "staffel": "1"
+     },
+     "31272": {
+      "am": "2026-03-16",
+      "staffel": "1"
+     },
+     "31273": {
+      "am": "2026-03-16",
+      "staffel": "1"
+     },
+     "31274": {
+      "am": "2026-03-16",
+      "staffel": "1"
+     },
+     "31275": {
+      "am": "2026-03-16",
+      "staffel": "1"
+     }
+    }
+   }
+  },
+  "2026-12-04": {
+   "729": {
+    "vorher": true,
+    "folgen": {
+     "15182": {
+      "am": "2021-06-16",
+      "staffel": "1"
+     },
+     "15183": {
+      "am": "2021-06-16",
+      "staffel": "1"
+     },
+     "15184": {
+      "am": "2021-06-16",
+      "staffel": "1"
+     },
+     "15185": {
+      "am": "2021-06-16",
+      "staffel": "1"
+     },
+     "15186": {
+      "am": "2021-06-16",
+      "staffel": "1"
+     },
+     "15187": {
+      "am": "2021-06-16",
+      "staffel": "1"
+     },
+     "15188": {
+      "am": "2021-06-16",
+      "staffel": "1"
+     },
+     "15189": {
+      "am": "2021-06-16",
+      "staffel": "1"
+     },
+     "15190": {
+      "am": "2021-06-16",
+      "staffel": "1"
+     },
+     "15191": {
+      "am": "2021-06-16",
+      "staffel": "1"
+     },
+     "15192": {
+      "am": "2021-06-16",
+      "staffel": "1"
+     },
+     "15193": {
+      "am": "2021-06-16",
+      "staffel": "1"
+     },
+     "15194": {
+      "am": "2021-06-16",
+      "staffel": "1"
+     },
+     "15195": {
+      "am": "2021-06-16",
+      "staffel": "1"
+     },
+     "15196": {
+      "am": "2021-06-16",
+      "staffel": "1"
+     },
+     "15197": {
+      "am": "2021-06-16",
+      "staffel": "1"
+     },
+     "15198": {
+      "am": "2021-06-16",
+      "staffel": "1"
+     },
+     "15199": {
+      "am": "2021-06-16",
+      "staffel": "1"
+     },
+     "15200": {
+      "am": "2021-06-16",
+      "staffel": "1"
+     },
+     "15201": {
+      "am": "2021-06-16",
+      "staffel": "1"
+     },
+     "15202": {
+      "am": "2021-06-16",
+      "staffel": "1"
+     },
+     "15203": {
+      "am": "2021-06-16",
+      "staffel": "1"
+     },
+     "15204": {
+      "am": "2021-06-16",
+      "staffel": "1"
+     },
+     "15205": {
+      "am": "2021-06-16",
+      "staffel": "1"
+     },
+     "15206": {
+      "am": "2021-06-16",
+      "staffel": "1"
+     },
+     "15207": {
+      "am": "2021-06-16",
+      "staffel": "1"
+     }
+    }
+   }
+  }
+ }
+}

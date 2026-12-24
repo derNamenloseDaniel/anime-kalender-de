@@ -12,7 +12,8 @@ import {
   istZwischenfolge,
 } from '../lib/adn.ts'
 import { readJson, log, warn, ROOT } from '../lib/util.ts'
-import { ausreisserAusArchiv, ohneAusreisser } from '../lib/adn-ausreisser.ts'
+import { ausreisserAusArchiv, ohneAusreisser, videoIdAusAdresse } from '../lib/adn-ausreisser.ts'
+import { ladeUngeklaerteFolgen } from '../lib/adn-ungeklaert.ts'
 import { normalizeTitle } from '../lib/crunchyroll.ts'
 import { adnSlug, adnBlockName, fskFromAdnAge, adnHinweis, werkTitel } from './titel-hilfen.ts'
 import { ADN_CALENDAR_URL, adnKatalogUrl } from './grundlagen.ts'
@@ -50,7 +51,8 @@ export function ergaenzeAdnTitel(eingabe: AdnEingabe) {
   const ausreisser = ausreisserAusArchiv(ROOT)
   const ergebnis = ergaenzeAdnTitelAusDaten({ ...eingabe, cartoonJeAdn, ausreisser })
   const alleShows = adnShowsAusKalenderUndKatalog(readJson<AdnData>('data/adn.json', LEER_ADN), ergebnis.adnKatalog)
-  const shows = ohneAusreisser(alleShows, ausreisser)
+  /* Eine laufende Staffel aus einem vde-Sprung behält ihren Termin, belegt aber keine Synchro (`lib/adn-ungeklaert.ts`). */
+  const shows = ohneAusreisser(alleShows, new Set([...ausreisser, ...ladeUngeklaerteFolgen(ROOT).offen]))
   const belegt = belegeTonKuratierterAdnTermine(eingabe.releases, eingabe.titles, shows, todayIso())
   if (belegt) log(`${belegt} kuratierte ADN-Termine mit deutscher Synchro belegt (vde am Starttag laut ADN)`)
   const aufgegangen = verschmelzeAdnMitKuratiertem(eingabe.releases)
@@ -99,6 +101,8 @@ interface AdnLauf {
   artikelProShow: ReturnType<typeof artikelJeShow>
   /* Ein Termin ab diesem Tag gilt als verfügbar — davor ist er angekündigt. */
   heute: string
+  /** Folgen mit „Synchro offen“ (vde-Sprung in einer laufenden Staffel). */
+  offeneFolgen?: ReadonlySet<number>
   /** ADN-Verweise, die aus einem ADN-Termin entstehen (der Termin belegt die Synchro). */
   adnVerweiseErgaenzt: number
   adnAdded: number
@@ -249,7 +253,9 @@ export function adnRelease(a: {
   const anzahl = new Set(folgen.filter((e) => !istZwischenfolge(e)).map((e) => e.episode ?? e.url)).size
   /* Lesbarer Artikel, falls ADN einen zur Serie veröffentlicht hat. */
   const artikel = lauf.artikelProShow.get(show.showId)
+  const offen = folgen.some((e) => lauf.offeneFolgen?.has(videoIdAusAdresse(e.url) ?? -1))
   return {
+    ...(offen ? { sprache: 'offen' as const } : {}),
     slug: a.slug,
     titleId: title?.id ?? -1,
     name: a.anzeigename,
@@ -282,7 +288,7 @@ export function adnRelease(a: {
 }
 
 /** Verweis und deutscher Titel, die ein ADN-Termin dem Titel mitgibt. */
-function ergaenzeTitelAusTermin(lauf: AdnLauf, title: Title | undefined, show: AdnShow, first: AdnEpisode) {
+function ergaenzeTitelAusTermin(lauf: AdnLauf, title: Title | undefined, show: AdnShow, first: AdnEpisode, offen: boolean) {
   /*
     **Ein ADN-Termin belegt die Synchro — also gehört ein ADN-Verweis dazu.** Der Termin
     entsteht nur aus Folgen mit `vde`. „Undefeated Bahamut Chronicle" hatte trotzdem keinen
@@ -292,7 +298,7 @@ function ergaenzeTitelAusTermin(lauf: AdnLauf, title: Title | undefined, show: A
     anderen Verweis.
   */
   /* Ein angekündigter Termin ist keine verfügbare Fassung (86: Eighty Six, 01.10.2026). */
-  if (title && first.date <= lauf.heute && !title.streams.some((s) => s.platform === 'adn')) {
+  if (title && !offen && first.date <= lauf.heute && !title.streams.some((s) => s.platform === 'adn')) {
     title.streams.push({ platform: 'adn', url: first.url.replace(/(\/video\/[^/]+)\/\d+-[^/]*$/, '$1'), dub: true })
     lauf.adnVerweiseErgaenzt++
   }
@@ -344,8 +350,9 @@ function verarbeiteAbschnitt(lauf: AdnLauf, show: AdnShow, zuordnung: Blockzuord
   )
   if (!folgen.length) return
   const { fruehste: first, spaetste: letzte } = terminSpanne(folgen, `ADN ${show.showId} (${show.title})`)
-  lauf.releases.push(adnRelease({ lauf, show, block, abschnitt, zuordnung, folgen, first, letzte, slug, anzeigename }))
-  ergaenzeTitelAusTermin(lauf, title, show, first)
+  const release = adnRelease({ lauf, show, block, abschnitt, zuordnung, folgen, first, letzte, slug, anzeigename })
+  lauf.releases.push(release)
+  ergaenzeTitelAusTermin(lauf, title, show, first, release.sprache === 'offen')
   lauf.adnAdded++
 }
 
@@ -398,6 +405,7 @@ function ergaenzeAdnTitelAusDaten({ titles, releases, titleByName, seenSlugs, ca
     starkerAnspruch: starkeAnsprueche(adn.shows, titles),
     artikelProShow,
     heute: todayIso(),
+    offeneFolgen: ladeUngeklaerteFolgen(ROOT).offen,
     adnVerweiseErgaenzt: 0,
     adnAdded: 0,
     adnBloecke: 0,

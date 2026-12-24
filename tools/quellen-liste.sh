@@ -109,6 +109,8 @@ QUELLEN=(
   data/adn-raw
   # Messreihe: wann ein `vde` (deutsche Fassung) bei ADN zum ersten Mal gesehen wurde. Fehlte hier und im ADN-Lauf — seit dem 10.09.2026 ging jede Beobachtung verloren.
   data/adn-vde-historie.json
+  # Folgen, die bei ADN nachträglich auf `vde` wechselten (Sprung-Wache, `pipeline/lib/adn-ungeklaert.ts`); ohne die Zeile vergäße jeder Lauf den Befund.
+  data/adn-ungeklaert.json
   # Wann die Serien des ADN-Katalogs zuletzt gefragt wurden — ohne sie wäre die Warteschlange nach einem Checkout wieder dieselbe (05.10.2026).
   data/adn-katalog-stand.json
   # Läufe in Folge mit leerer Antwort je Katalogserie: die zweite streicht sie (Ablauffrist, 11.11.2026).

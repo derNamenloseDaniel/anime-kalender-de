@@ -86,10 +86,10 @@ html[data-tippziele='gross'] .ak-tz-gleich::after {
   bottom: -11px;
 }
 /*
- * Handy-Navigation unter 390 px: „News“ und „Saison“ sind schmaler als 44 px, die Knöpfe stoßen aneinander. Die Fläche reicht in
+ * Handy-Navigation: „News“ und „Saison“ sind je nach Systemschrift schmaler als 44 px (bis 390 px Breite gemessen), die Knöpfe stoßen aneinander. Die Fläche reicht in
  * den Rand der breiteren Nachbarn; „Saison“ beginnt hinter der Fläche von „News“ und reicht dafür 4 px weiter nach rechts.
  */
-@media (max-width: 389.98px) {
+@media (max-width: 767.98px) {
   html[data-tippziele='gross'] .ak-tz-handynav > :is([data-nav='news'], [data-nav='saison']) {
     position: relative;
   }

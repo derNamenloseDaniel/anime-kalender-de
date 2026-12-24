@@ -93,6 +93,9 @@ function ueberlappungen(ziele) {
   return ziele.flatMap((a, i) => ziele.slice(i + 1).filter((b) => schnitt(a.flaeche, b.flaeche)).map((b) => `${a.name} / ${b.name}`))
 }
 
+/* Jedes Gerät hat seine eigene Systemschrift: Auf den Linux-Runnern der Kette ist „News“ bei 390 px nur 42 px breit, weil die langen Nachbarn mehr Platz nehmen. Der zweite Lauf stellt das mit breiterer Schrift nach. */
+const BREITE_SCHRIFT = '<style>nav button span { letter-spacing: 0.1em }</style>'
+
 /* Sollhöhen als Zahl: 44, wo Platz ist; die Chips stehen 32 px auseinander; über der umgebrochenen Abo-Reihe sind unter 364 px nur 38 frei. */
 const SOLL = [
   { seite: 'abo', auswahl: 'button.rounded-full', zahl: 13, h: () => 32 },
@@ -113,10 +116,10 @@ async function pruefe(seite, name, breite, verstoesse) {
     })
     for (const p of ueberlappungen(ziele)) verstoesse.push(`${breite} ${name}: Flächen überlappen: ${p}`)
   }
-  if (name !== 'nav') return
+  if (!name.startsWith('nav')) return
   const nav = await seite.evaluate(messen, 'nav button')
   assert.equal(nav.length, 6)
-  for (const z of nav) if (z.w < 43.5) verstoesse.push(`${breite} nav „${z.name}“: nur ${z.w} px breit`)
+  for (const z of nav) if (z.w < 43.5) verstoesse.push(`${breite} ${name} „${z.name}“: nur ${z.w} px breit`)
 }
 
 async function main() {
@@ -126,13 +129,13 @@ async function main() {
   const browser = await starteBrowser()
   const verstoesse = []
   try {
-    for (const breite of [320, 360, 390, 820]) {
+    for (const breite of [320, 360, 390, 430, 820]) {
       const kontext = await browser.newContext({ viewport: { width: breite, height: 844 }, isMobile: breite < 600, hasTouch: true })
       const seite = await kontext.newPage()
       await seite.route('**/*', (r) => r.abort())
-      for (const [name, html] of Object.entries(seiten)) {
+      for (const [name, html] of Object.entries({ ...seiten, 'nav breite Schrift': `${BREITE_SCHRIFT}${seiten.nav}` })) {
         /* `md:hidden` nimmt die Handy-Navigation ab 768 px weg. */
-        if (name === 'nav' && breite >= 768) continue
+        if (name.startsWith('nav') && breite >= 768) continue
         await seite.setContent(`<!doctype html><html lang="de" data-tippziele="gross"><meta name="viewport" content="width=device-width"><style>${css}</style><body style="margin:0;padding:40px 0">${html}</body></html>`)
         /* Ohne Datei steht unter den Saison-Reitern der Ladeplatz; geprüft wird der geladene Zustand (Textzeile mit `mt-3`). */
         if (name === 'saison')

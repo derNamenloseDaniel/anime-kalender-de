@@ -104,7 +104,8 @@ export function istErstausgabe(
   if (release.rueckkehr) return false
   if (release.dateMeaning !== 'available-from' || release.platform === 'disc' || release.platform === 'tv') return false
   const erst = title?.deErstausgabe
-  if (!title || !erst?.synchro || erst.von !== release.schedule.firstEpisodeDate) return false
+  /* „Spätestens seit“ nennt keinen ersten Tag. */
+  if (!title || !erst?.synchro || erst.spaetestens || erst.von !== release.schedule.firstEpisodeDate) return false
   if (wegVerneint(handNein, release.titleId, release.platform, release.platformUrl)) return false
   return !fruehererAnbieter(release, geschwister) && synchroAnDiesemTagBelegt(release, title, pruefungen)
 }

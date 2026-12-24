@@ -4,12 +4,13 @@
  *
  * DD-61 (Issue 8043): Der jüngste Eintrag der Geschichte je Titel und Anbieter widerspricht den Wegen des Bestands. Zurück oder gestartet,
  * aber kein Weg mit deutschem Ton (höchstens `FRISCH_TAGE` alt, Älteres wird nur gezählt); oder abgegangen, der Bestand zeigt weiter Deutsch.
+ * Verglichen wird dasselbe Angebot: Ein Kanal-Eintrag braucht einen Weg, der den Kanal nennt; ein Abgang ohne Kanal widerspricht Kanal-Wegen nicht.
  */
 import { fruehererStreamBelegt, sagtErstmals } from '../../pipeline/lib/titel-geschichte.ts'
 import { titelName } from './laden.ts'
 import { regel, type Regel, type Treffer } from './regel.ts'
 import type { SeitenBestand as Bestand } from './seite-hilfen.ts'
-import { PLATFORMS, type GeschichteEintrag, type Title } from '../../shared/types.ts'
+import { PLATFORMS, type GeschichteEintrag, type StreamLink, type Title } from '../../shared/types.ts'
 
 export function erstmalsTrotzGeschichte(b: Bestand): Regel {
   const belegt = fruehererStreamBelegt(b.geschichten ?? {})
@@ -49,6 +50,17 @@ function juengsteJeAnbieter(eintraege: GeschichteEintrag[]): GeschichteEintrag[]
 const istWiderlegt = (eintraege: GeschichteEintrag[], e: GeschichteEintrag): boolean =>
   eintraege.some((m) => m.art === 'messung' && m.platform === e.platform && m.widerlegt === e.am)
 
+/**
+ * Gehört der Weg zum selben Angebot wie der Eintrag? Mit Kanal nur ein Weg, der ihn nennt (ohne Groß- und Kleinschreibung). Ein Abgang ohne
+ * Kanal meint das Angebot des Anbieters selbst: Ein Weg nur über Kanäle gehört nicht dazu.
+ */
+function selbesAngebot(s: StreamLink, e: GeschichteEintrag): boolean {
+  if (s.platform !== e.platform) return false
+  const kanaele = [s.kanal, ...(s.kanaele ?? [])].filter(Boolean).map((k) => k!.toLowerCase())
+  if (e.kanal) return kanaele.includes(e.kanal.toLowerCase())
+  return e.art !== 'abgang' || !kanaele.length || Boolean(s.imPrimeAbo)
+}
+
 const tageSeit = (am: string, heute: string): number => Math.round((Date.parse(heute) - Date.parse(am)) / 864e5)
 
 /** DD-61: Geschichte und Bestand widersprechen sich je Titel und Anbieter. */
@@ -64,7 +76,7 @@ export function geschichteGegenBestand(b: Bestand): Regel {
       /* Ein Tag in der Zukunft ist nur angekündigt: Noch kann nichts widersprechen. */
       if (e.am > b.heute || istWiderlegt(eintraege, e)) continue
       geprueft++
-      const deutsch = (t.streams ?? []).some((s) => s.platform === e.platform && s.dub === true)
+      const deutsch = (t.streams ?? []).some((s) => s.dub === true && selbesAngebot(s, e))
       const weg = e.art === 'abgang'
       /* Am Tag des Abgangs selbst läuft der Titel noch. */
       if (weg ? !deutsch || e.am === b.heute : deutsch) continue

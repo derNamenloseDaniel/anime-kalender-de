@@ -1,0 +1,11 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["npx tsx pipeline/check-news-disc-quelle-bau.ts", "npx tsx pipeline/check-beleg-anbieter.ts"] },
+  { "name": "13-5: Vorrang nicht durchgereicht (alte Fehlerzeile)", "datei": "pipeline/bau/13-5-kerndateien.ts", "suche": ", belegeNachTermin(releases))", "ersetze": ")", "tests": ["npx tsx pipeline/check-news-disc-quelle-bau.ts"] },
+  { "name": "belegeNachTermin: leer", "datei": "pipeline/lib/news-beleg-termin.ts", "suche": "if (url) raus.set(", "ersetze": "if (false) raus.set(", "tests": ["npx tsx pipeline/check-news-disc-quelle-bau.ts"] },
+  { "name": "belegeNachTermin: Schlüssel ohne Tag", "datei": "pipeline/lib/news-beleg-termin.ts", "suche": "`${r.slug}|${r.schedule!.firstEpisodeDate}`", "ersetze": "r.slug", "tests": ["npx tsx pipeline/check-news-disc-quelle-bau.ts"] },
+  { "name": "vergleiche: Vorrang übergangen", "datei": "pipeline/lib/beleg-anbieter.ts", "suche": "if (termin) return termin", "ersetze": "if (false) return termin", "tests": ["npx tsx pipeline/check-news-disc-quelle-bau.ts"] },
+  { "name": "vergleiche: Vorrang verkehrt herum", "datei": "pipeline/lib/beleg-anbieter.ts", "suche": "Number(b.url === zumTermin) - Number(a.url === zumTermin)", "ersetze": "Number(a.url === zumTermin) - Number(b.url === zumTermin)", "tests": ["npx tsx pipeline/check-news-disc-quelle-bau.ts"] },
+  { "name": "staerksteJeAnbieter: Vorrang nicht weitergegeben", "datei": "pipeline/lib/beleg-anbieter.ts", "suche": "namen, synchro, zumTermin) < 0", "ersetze": "namen, synchro) < 0", "tests": ["npx tsx pipeline/check-news-disc-quelle-bau.ts"] },
+  { "name": "entdoppeleBelege: Schlüssel ohne Datum der Meldung", "datei": "pipeline/lib/beleg-anbieter.ts", "suche": "zumTermin.get(`${m.release}|${m.datum}`)", "ersetze": "zumTermin.get(String(m.release))", "tests": ["npx tsx pipeline/check-news-disc-quelle-bau.ts"] },
+  { "name": "entdoppeleUndMelde: Vorrang fällt weg", "datei": "pipeline/lib/beleg-anbieter.ts", "suche": "entdoppeleBelege(eintraege, zumTermin)", "ersetze": "entdoppeleBelege(eintraege)", "tests": ["npx tsx pipeline/check-news-disc-quelle-bau.ts"] }
+]

@@ -25,6 +25,10 @@ export interface GespeicherterVorschlag extends GepruefterVorschlag {
   gelesenAm: string
   /** Gesetzt, wo der Vorschlag aus einer Leser-Aussage (`anime2you-leser.ts`) stammt, nicht aus Claudes Lesung. */
   leser?: true
+  /** Der Prime-Link des Artikels führt auf einen Kanal: dessen Anbieter, aus der Stream-Zeile gelesen (`anime2you-prime-kanal.ts`), nie vom Modell. */
+  kanal?: string
+  /** Kanal-Link ohne eindeutigen Anbieter daneben: kein Kanal geraten. */
+  kanalUnklar?: true
 }
 
 export interface Bestand {

@@ -3,8 +3,8 @@
  *
  * Nennt ein Artikel die deutsche Synchro wörtlich, trägt der Termin vier Felder:
  * `dub: true`, `dubQuelle` (eine der `sources`), `dubZitat` (der Satz, wörtlich) und
- * `dubGeprueftAm` (ISO-Datum der Lesung). Daraus wird derselbe Beleg wie aus einer
- * Handprüfung — Haken an der Pille, Verweis auch bei Cartoons. Ein Handbeleg zum selben
+ * `dubGeprueftAm` (ISO-Datum der Lesung). Daraus wird ein Beleg wie aus einer Handprüfung —
+ * Haken an der Pille, Verweis auch bei Cartoons —, gekennzeichnet als Aussage eines Artikels (`nurArtikel`). Ein Handbeleg zum selben
  * Anbieter hat Vorrang (Projektregel); fehlt eines der Felder oder passt der Wortlaut nicht,
  * gilt der Termin als nicht belegt, `data:validate` meldet es.
  *
@@ -59,6 +59,7 @@ export function dubChecksAusTerminen(termine: CuratedEntry[], vorhanden: DubChec
       dub: true,
       ...(e.platformUrl ? { url: e.platformUrl } : {}),
       checkedAt: String(e.dubGeprueftAm),
+      nurArtikel: true,
       note: `Aus dem Termin ${e.slug}: ${e.dubQuelle} — „${e.dubZitat}“`,
     })
   }

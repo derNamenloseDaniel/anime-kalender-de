@@ -233,6 +233,7 @@ export function belegZeilen(b: AutoBeleg, heute: string): string[] {
     `  platform: ${b.plattform}`,
     '  dub: true',
     ...(b.bereich ? ['  dubRanges:', `    - from: ${b.bereich.von}`, `      to: ${b.bereich.bis}`, '      dub: true'] : []),
+    '  nurArtikel: true',
     `  checkedAt: '${heute}'`,
     `  note: ${JSON.stringify(note)}`,
   ]

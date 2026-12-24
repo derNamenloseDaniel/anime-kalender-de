@@ -31,10 +31,13 @@ export interface StandBeleg {
   available?: boolean
   checkedAt?: string
   note?: string
+  /** Das Ja zitiert nur einen Artikel (`DubCheck.nurArtikel`): Er bestätigt keine Meldung eines Magazins, er ist selbst eine. */
+  nurArtikel?: true
 }
 
-/** Ein eigenes Ja zu Deutsch: an Wegen nie das abgeleitete, Handbelege kennen keine Ableitung. */
-const eigenesJa = (x: { dub?: boolean; dubAbgeleitet?: unknown }): boolean => x.dub === true && !x.dubAbgeleitet
+/** Ein eigenes Ja zu Deutsch: an Wegen nie das abgeleitete, an beiden nie die Aussage eines Artikels. */
+const eigenesJa = (x: { dub?: boolean; dubAbgeleitet?: unknown; nurArtikel?: true; dubBeleg?: string }): boolean =>
+  x.dub === true && !x.dubAbgeleitet && !x.nurArtikel && !x.dubBeleg?.startsWith('artikel@')
 
 const wirt = (url: string): string => /^https?:\/\/(?:www\.)?([^/]+)/.exec(url)?.[1] ?? ''
 
@@ -65,7 +68,7 @@ const seiteDer = (url: string | undefined): string | undefined => (url ? primeKe
 
 /** Ein Ja am Anbieter. Bei Prime nur seit dem Starttag an genau der Seite des Termins; ohne Seite ist keiner zuzuordnen. */
 function bestaetigt(r: Release, b: StandBeleg, nachStart: boolean): boolean {
-  if (b.dub === false) return false
+  if (b.dub === false || b.nurArtikel) return false
   if (r.platform !== 'primevideo') return true
   const seite = seiteDer(r.meldungSeite ?? r.platformUrl)
   return nachStart && Boolean(seite) && seitenDesBelegs(b).includes(seite!)

@@ -29,6 +29,8 @@ export function anbieterJaTrotzOffen(r: Release, title: Title, belege: DubCheck[
 
 /** Beginn des `sagt`-Texts der Quelle, die einen Handbeleg am Termin sichtbar macht (`quelleAusHandbeleg`). */
 export const HANDBELEG_SAGT = 'Deutscher Ton am Anbieter gemessen'
+/** Dasselbe für einen Handbeleg, der nur einen Artikel zitiert (`DubCheck.nurArtikel`). */
+export const ARTIKEL_SAGT = 'Deutsche Synchro laut Artikel'
 
 /** Ein Handbeleg (`data/dub-confirmed.yaml`, keine abgeleitete Spur) für Titel und Anbieter des Termins; ohne Adresse am Termin oder am Beleg genügt der Anbieter. */
 export function handbelegFuer(r: Release, belege: DubCheck[]): DubCheck | undefined {
@@ -37,14 +39,15 @@ export function handbelegFuer(r: Release, belege: DubCheck[]): DubCheck | undefi
   )
 }
 
-/** Die Quelle am Termin: Anbieter-Adresse, was gemessen wurde, Tag der Messung. */
+/** Die Quelle am Termin: Anbieter-Adresse, was gemessen wurde, Tag der Messung; zitiert der Beleg nur einen Artikel, dessen Adresse. */
 export function quelleAusHandbeleg(r: Release, b: DubCheck): Quelle {
-  const url = b.url ?? r.platformUrl ?? ''
-  return { url, name: quellenName(url), gesehenAm: b.checkedAt, stand: 'aktuell', sagt: `${HANDBELEG_SAGT} (${b.checkedAt})` }
+  const artikel = b.nurArtikel ? /https?:\/\/[^\s)“]+/.exec(b.note ?? '')?.[0] : undefined
+  const url = artikel ?? b.url ?? r.platformUrl ?? ''
+  return { url, name: quellenName(url), gesehenAm: b.checkedAt, stand: 'aktuell', sagt: `${b.nurArtikel ? ARTIKEL_SAGT : HANDBELEG_SAGT} (${b.checkedAt})` }
 }
 
 /** Trägt der Termin schon die Quelle eines Handbelegs? */
-export const hatHandbelegQuelle = (r: Release): boolean => !!r.quellen?.some((q) => q.sagt?.startsWith(HANDBELEG_SAGT))
+export const hatHandbelegQuelle = (r: Release): boolean => !!r.quellen?.some((q) => q.sagt?.startsWith(HANDBELEG_SAGT) || q.sagt?.startsWith(ARTIKEL_SAGT))
 
 /** Eine Netflix-Eigenproduktion mit deutscher Synchro-Marke am Titel (aniSearch): Netflix liefert sie mit deutschem Ton. */
 export const netflixOriginalMitSynchro = (r: Release, title: Title): boolean => r.platform === 'netflix' && r.netflixOriginal === true && title.deErstausgabe?.synchro === true

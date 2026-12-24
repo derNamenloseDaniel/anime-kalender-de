@@ -22,7 +22,7 @@ export const HOECHSTENS_TAGE = 120
 /** Der jüngste Tag bis heute, an dem jemand den Titel bei diesem Anbieter gemessen oder eine Folge gesehen hat. */
 function zuletztGemessen(release, belege, heute) {
   const s = release.schedule
-  const ausBelegen = belege.filter((b) => b.anilistId === release.titleId && b.platform === release.platform).flatMap((b) => [b.checkedAt, b.nachgemessenAm])
+  const ausBelegen = belege.filter((b) => b.anilistId === release.titleId && b.platform === release.platform).flatMap((b) => [b.nurArtikel ? undefined : b.checkedAt, b.nachgemessenAm])
   return [s.belegtBis?.am, ...Object.values(s.observed ?? {}), ...ausBelegen]
     .filter(Boolean)
     .map((t) => String(t).slice(0, 10))

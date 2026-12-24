@@ -69,7 +69,8 @@ function main(): void {
     const id = /anilistId:\s*(\d+)/.exec(block)?.[1]
     const plattform = /platform:\s*(\S+)/.exec(block)?.[1]
     const datum = /checkedAt:\s*'?(\d{4}-\d{2}-\d{2})/.exec(block)?.[1]
-    if (!id || !plattform || !datum) continue
+    /* Ein zitierter Artikel ist keine Prüfung, die veralten kann. */
+    if (!id || !plattform || !datum || /^  nurArtikel: true$/m.test(block)) continue
     const schluessel = `${id}|${plattform}`
     const alt = geprueft.get(schluessel)
     if (!alt || alt < datum) geprueft.set(schluessel, datum)

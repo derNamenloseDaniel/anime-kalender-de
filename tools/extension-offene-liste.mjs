@@ -135,7 +135,7 @@ const belegtAm = (() => {
     const raus = new Map()
     for (const b of liste) {
       if (b?.platform !== 'netflix' || !b.checkedAt) continue
-      if (b.dub === undefined && b.available === undefined) continue
+      if ((b.dub === undefined && b.available === undefined) || b.nurArtikel) continue // ein Artikel ist kein Prüftag
       const alt = raus.get(b.anilistId)
       if (!alt || String(b.checkedAt) > alt) raus.set(b.anilistId, String(b.checkedAt))
     }

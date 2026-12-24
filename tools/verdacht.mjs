@@ -223,10 +223,10 @@ export function ladeJwAuskunft(datenOrdner) {
 
 /**
  * Wann zuletzt nachgesehen wurde. Bei Kanal-Titeln ist die erneute Meldung „kein Deutsch“ kein Beleg und setzt nur `nachgemessenAm`
- * (`pipeline/lib/nein-nachmessung.ts`); die Frage ist damit trotzdem beantwortet (DRAMAtical Murder, 24.12.2026).
+ * (`pipeline/lib/nein-nachmessung.ts`); die Frage ist damit trotzdem beantwortet (DRAMAtical Murder, 24.12.2026). Der Tag eines Artikels zählt nicht (`nurArtikel`).
  */
 export function gemessenAm(b) {
-  const [am, nach] = [String(b.checkedAt ?? ''), String(b.nachgemessenAm ?? '')]
+  const [am, nach] = [b.nurArtikel ? '' : String(b.checkedAt ?? ''), String(b.nachgemessenAm ?? '')]
   return nach > am ? nach : am
 }
 

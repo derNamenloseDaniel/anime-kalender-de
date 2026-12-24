@@ -11,7 +11,7 @@ import { log, readJson, ROOT, warn } from '../lib/util.ts'
 import { leseZugeordnet } from '../lib/prime-meldung-riegel.ts'
 import { netflixOriginalMitSynchro } from '../lib/deutsch-belegt.ts'
 import { ladeRoh } from '../lib/anbieter-roh-datei.ts'
-import { anderswoQuelle, handQuelle, katalogQuelle, kennzeichneBelege, meldungQuelle, netflixMessungQuelle, rohStaffelDeutschAm, videoQuelle, type CrRohserie } from './beleg-art.ts'
+import { anderswoQuelle, artikelQuelle, handQuelle, katalogQuelle, kennzeichneBelege, meldungQuelle, netflixMessungQuelle, rohStaffelDeutschAm, videoQuelle, type CrRohserie } from './beleg-art.ts'
 import { urteilJaJeWeg } from './urteil-schliesst-luecken.ts'
 
 /** Der Abruftag, an dem die gespeicherte Rohantwort zur Crunchyroll-Serie eine deutsche Staffel führt; ohne lesbare Datei keiner. */
@@ -41,6 +41,7 @@ export function kennzeichneBelegeAusDateien(titel: Title[], motnTon: ReadonlySet
   const kanal = kanalAdressenOhneBeleg(kanalWissen(checks))
   const n = kennzeichneBelege(titel, {
     hand: handQuelle(checks),
+    artikel: artikelQuelle(checks),
     katalog: katalogQuelle(readJson<{ serien?: never[] }>('data/crunchyroll-dub.json', {}).serien ?? [], rohSerieDeutschAm),
     video: videoQuelle(titel, readJson('data/crunchyroll-offene.json', {})),
     adn: adnFuehrtDeutsch(),

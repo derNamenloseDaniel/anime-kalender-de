@@ -4,12 +4,14 @@
  * Der Bau setzt `dub: true` an über dreißig Stellen und hält nicht fest, welche es war. Dieser Nachlauf schreibt deshalb nicht die Ursache,
  * sondern die Belege, die für den Weg in den Quelldateien stehen — jeder davon ist für sich eine überprüfbare Aussage:
  *
- * - `hand@JJJJ-MM-TT`   Handbeleg (`data/dub-confirmed.yaml`) oder Zitat am kuratierten Termin, mit Prüfdatum; gilt je Adresse, sonst je Anbieter des Titels
+ * - `hand@JJJJ-MM-TT`   Handbeleg (`data/dub-confirmed.yaml`), mit Prüfdatum; gilt je Adresse, sonst je Anbieter des Titels
  * - `katalog@JJJJ-MM-TT` Crunchyroll-Katalog nennt Deutsch für die Serie (`data/crunchyroll-dub.json`) oder für das eine Video des Titels (`data/crunchyroll-offene.json`), mit Abrufdatum
  * - `adn`               ADN nennt an jeder Folge des Wegs den Sprachcode `vde` (`data/adn-raw`, `beurteileAdnVerweis`); ohne Datum, das Archiv führt keines je Folge
  * - `meldung`           Sprachangabe der Anbieterseite, von einer angemeldeten Sitzung gelesen (`data/prime-zugeordnet.json`, auch Disney+ und Netflix);
  *                       bei Netflix auch die gemessene Staffelliste (`data/anbieter-roh.json`) samt gemessenem Urteil des Titels
  * - `tonspur`           Tonspur laut Streaming-Availability-API (`motnTon`)
+ * - `artikel@JJJJ-MM-TT` ein Artikel nennt die deutsche Synchro bei diesem Anbieter, dessen Seite hat niemand gelesen (`nurArtikel` am Handbeleg,
+ *                       Zitat am kuratierten Termin), mit Eintragsdatum; schwächer als jede gelesene Angabe und keine Messung (24.12.2026)
  *
  * Wo keiner davon steht, kennzeichnet der Eintrag das Ja als **nicht an dieser Seite geprüft** (kein Beleg, 23.12.2026, DD-30):
  * - `netflix-eigen`     Netflix-Eigenproduktion, deren deutsche Synchro die Erstausgabe nennt (`netflixOriginalMitSynchro`)
@@ -28,8 +30,10 @@ import { gruppiereJeKennung } from '../lib/je-kennung.ts'
 import { befundJeSeite } from './offene-befunde-spaet.ts'
 
 export interface BelegQuellen {
-  /** `titel|adressKern` oder `titel|anbieter` → jüngstes Prüfdatum eines Handbelegs mit Deutsch. */
+  /** `titel|adressKern` oder `titel|anbieter` → jüngstes Prüfdatum eines Handbelegs mit Deutsch, der an der Seite nachgesehen ist. */
   hand: ReadonlyMap<string, string>
+  /** Wie `hand`, für Handbelege, die nur ein Artikel trägt (`artikelQuelle`). */
+  artikel: ReadonlyMap<string, string>
   /** Adresskern und Serienkennung der Crunchyroll-Serien mit Deutsch im Katalog → Abrufdatum. */
   katalog: ReadonlyMap<string, string>
   /** `titel|adressKern` → Prüfdatum: das Video hinter der Adresse ist der ganze Titel und führt Deutsch (`videoQuelle`). */
@@ -77,16 +81,22 @@ const juenger = (a: string | undefined, b: string): string => (a && a > b ? a : 
  */
 const nurKanalAngabe = (c: DubCheck): boolean => Boolean(c.kanalOhneBeleg) && (!c.zweiteQuelle || c.kanalMessung === 'nein')
 
-/** Die Handbelege mit Deutsch als Nachschlagetabelle. */
-export function handQuelle(checks: readonly DubCheck[]): Map<string, string> {
-  const hand = new Map<string, string>()
+/** Die Handbelege mit Deutsch als Nachschlagetabelle, je Schlüssel der jüngste Prüftag. */
+function jaBelege(checks: readonly DubCheck[], zaehlt: (c: DubCheck) => boolean): Map<string, string> {
+  const ja = new Map<string, string>()
   for (const c of checks) {
-    if (c.dub !== true || nurKanalAngabe(c)) continue
+    if (c.dub !== true || nurKanalAngabe(c) || !zaehlt(c)) continue
     const schluessel = c.url ? `${c.anilistId}|${adressKern(c.url)}` : `${c.anilistId}|${c.platform}`
-    hand.set(schluessel, juenger(hand.get(schluessel), c.checkedAt))
+    ja.set(schluessel, juenger(ja.get(schluessel), c.checkedAt))
   }
-  return hand
+  return ja
 }
+
+/** Die Handbelege, zu denen jemand an der Seite nachgesehen hat. */
+export const handQuelle = (checks: readonly DubCheck[]): Map<string, string> => jaBelege(checks, (c) => !c.nurArtikel)
+
+/** Die Handbelege, die nur ein Artikel trägt. */
+export const artikelQuelle = (checks: readonly DubCheck[]): Map<string, string> => jaBelege(checks, (c) => c.nurArtikel === true)
 
 type KatalogSerie = { url: string; seriesId?: string; geprueftAm?: string; deutschImAngebot?: boolean }
 
@@ -170,7 +180,9 @@ export function meldungQuelle(meldungen: Readonly<Record<string, SeitenMeldung>>
 export function belegArtenVon(titleId: number, s: StreamLink, q: BelegQuellen): string[] {
   if (s.dub !== true || s.dubAbgeleitet) return []
   const kerne = [adressKern(s.url), adressKern(s.seite)].filter(Boolean)
-  const handDatum = [...kerne.map((k) => q.hand.get(`${titleId}|${k}`)), q.hand.get(`${titleId}|${s.platform}`)].filter(Boolean).sort().pop()
+  const juengster = (belege: ReadonlyMap<string, string>) => [...kerne.map((k) => belege.get(`${titleId}|${k}`)), belege.get(`${titleId}|${s.platform}`)].filter(Boolean).sort().pop()
+  const handDatum = juengster(q.hand)
+  const artikelDatum = juengster(q.artikel)
   const serie = /\/series\/([a-z0-9]+)/i.exec(s.url)?.[1]?.toLowerCase()
   const crKerne = [crunchyrollKern(s.url), crunchyrollKern(s.seite)].filter(Boolean)
   const katalogDatum = s.platform === 'crunchyroll' ? [...crKerne.map((k) => q.katalog.get(k)), serie ? q.katalog.get(`serie:${serie}`) : undefined, ...kerne.map((k) => q.video.get(`${titleId}|${k}`))].filter(Boolean).sort().pop() : undefined
@@ -180,6 +192,7 @@ export function belegArtenVon(titleId: number, s: StreamLink, q: BelegQuellen): 
     s.platform === 'adn' && q.adn(s.url) ? 'adn' : '',
     kerne.some((k) => q.meldung.has(`${titleId}|${s.platform}|${k}`)) || (s.platform === 'netflix' && q.netflixGemessen(titleId, s.url)) ? 'meldung' : '',
     q.motnTon.has(motnTonSchluessel(titleId, s.url)) ? 'tonspur' : '',
+    artikelDatum ? `artikel@${artikelDatum}` : '',
   ].filter(Boolean)
   return belege.length ? belege : ohneBelegKennzeichen(titleId, s, kerne, q)
 }
@@ -191,7 +204,7 @@ function ohneBelegKennzeichen(titleId: number, s: StreamLink, kerne: readonly st
   return !hier && q.anderswo.beiAnbieter.has(`${titleId}|${s.platform}`) ? ['anderswo'] : []
 }
 
-/** Ist der Eintrag am Weg (`dubBeleg`) ein Beleg? Die Kennzeichen „an dieser Seite nicht geprüft“ sind keiner. */
+/** Ist der Eintrag am Weg (`dubBeleg`) ein Beleg? Die Kennzeichen „an dieser Seite nicht geprüft“ sind keiner; ein Artikel ist einer, aber keine Messung. */
 export const istBeleg = (dubBeleg: string | undefined): boolean => Boolean(dubBeleg) && dubBeleg !== 'anderswo' && dubBeleg !== 'netflix-eigen'
 
 /** Schreibt den stärksten Beleg (sonst das Kennzeichen) als `dubBeleg` an jeden Weg, der einen hat (das Panel liest nur diesen); gibt die Zahl der Wege mit **Beleg** zurück. */

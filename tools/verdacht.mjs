@@ -201,28 +201,34 @@ const JW_PLATTFORM = { 'Disney Plus': 'disneyplus', Netflix: 'netflix', 'Amazon 
  * @returns {Map<number, {gegenauskunft: string, seit: string}>}
  */
 export function justwatchWiderspruch(wurzel, plattform) {
-  const raus = new Map()
   try {
     const belege = yaml.load(readFileSync(resolve(wurzel, 'data/dub-confirmed.yaml'), 'utf8')) ?? []
     const jw = JSON.parse(readFileSync(resolve(wurzel, 'data/justwatch-audio.json'), 'utf8'))
-    const jeTitel = new Map()
-    for (const b of belege) {
-      if (b.platform !== plattform || (b.dub === undefined && b.available === undefined)) continue
-      jeTitel.set(b.anilistId, [...(jeTitel.get(b.anilistId) ?? []), b])
-    }
-    for (const [id, liste] of jeTitel) {
-      const juengster = liste.reduce((a, b) => (String(b.checkedAt ?? '') >= String(a.checkedAt ?? '') ? b : a))
-      /* Ein Stand mit Bereichsende Nein („Folgen 1-154 ja, 155-170 nein“) ist ein Nein wie `dub: false`: Black Clover hat `dub: true` und endet ohne Deutsch (N-828). */
-      if (!endetOhneDeutsch(juengster) && juengster.available !== false) continue
-      const befund = jw[String(id)]
-      const deutsch = (befund?.angebote ?? []).some(
-        (a) => JW_PLATTFORM[a.anbieter] === plattform && a.art === 'FLATRATE' && (a.audio ?? []).includes('de'),
-      )
-      const seit = String(befund?.geprueftAm ?? '')
-      if (deutsch && seit > String(juengster.checkedAt ?? '')) raus.set(id, { gegenauskunft: 'JustWatch', seit })
-    }
+    return widerspruchInDaten(belege, jw, plattform)
   } catch {
     /* Ohne Belege oder JustWatch-Befunde gibt es nichts zu vergleichen. */
+    return new Map()
+  }
+}
+
+/** Der Vergleich von `justwatchWiderspruch` an schon gelesenen Daten. */
+export function widerspruchInDaten(belege, jw, plattform) {
+  const raus = new Map()
+  const jeTitel = new Map()
+  for (const b of belege) {
+    if (b.platform !== plattform || (b.dub === undefined && b.available === undefined)) continue
+    jeTitel.set(b.anilistId, [...(jeTitel.get(b.anilistId) ?? []), b])
+  }
+  for (const [id, liste] of jeTitel) {
+    const juengster = liste.reduce((a, b) => (String(b.checkedAt ?? '') >= String(a.checkedAt ?? '') ? b : a))
+    /* Ein Stand mit Bereichsende Nein („Folgen 1-154 ja, 155-170 nein“) ist ein Nein wie `dub: false`: Black Clover hat `dub: true` und endet ohne Deutsch (N-828). */
+    if (!endetOhneDeutsch(juengster) && juengster.available !== false) continue
+    const befund = jw[String(id)]
+    const deutsch = (befund?.angebote ?? []).some(
+      (a) => JW_PLATTFORM[a.anbieter] === plattform && a.art === 'FLATRATE' && (a.audio ?? []).includes('de'),
+    )
+    const seit = String(befund?.geprueftAm ?? '')
+    if (deutsch && seit > String(juengster.checkedAt ?? '')) raus.set(id, { gegenauskunft: 'JustWatch', seit })
   }
   return raus
 }

@@ -102,12 +102,22 @@ export function filmOhneMehrereFolgen(releases: Release[], titles: Map<number, T
     .map((r) => `"${r.slug}": Film mit ${r.schedule.episodeCount} Folgen`)
 }
 
+/**
+ * Liegt der Termin vor dem Jahr der japanischen Erstausstrahlung? AniList führt einen Dezember-Start unter der Winter-Saison des Folgejahres
+ * (`jpYear` = Saison-Jahr: „Episode of Savanaclaw", Start 23.12.2026, steht als 2027; Bau-Abbruch vom 24.12.2026). Ein Dezember-Termin im
+ * Vorjahr von `jpYear` zählt deshalb nicht als zu früh; jeder frühere Monat und jedes frühere Jahr schon.
+ */
+export function liegtVorJapanJahr(r: Pick<Release, 'year' | 'schedule'>, jpYear: number): boolean {
+  if (r.year >= jpYear) return false
+  return !(r.year === jpYear - 1 && r.schedule.firstEpisodeDate.slice(5, 7) === '12')
+}
+
 /** DD-14: Die deutsche Fassung erscheint nicht vor der japanischen Erstausstrahlung (westliche Serien und Titel ohne Jahr ausgenommen). */
 export function deutschNichtVorJapan(releases: Release[], titles: Map<number, Title>): string[] {
   const fehler: string[] = []
   for (const r of releases) {
     const t = titles.get(r.titleId)
-    if (t?.jpYear && !t.westlich && r.titleId >= 0 && r.year < t.jpYear) fehler.push(`"${r.slug}": deutsch ${r.schedule.firstEpisodeDate}, Japan erst ${t.jpYear}`)
+    if (t?.jpYear && !t.westlich && r.titleId >= 0 && liegtVorJapanJahr(r, t.jpYear)) fehler.push(`"${r.slug}": deutsch ${r.schedule.firstEpisodeDate}, Japan erst ${t.jpYear}`)
   }
   return fehler
 }

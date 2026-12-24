@@ -7,7 +7,7 @@ import { join } from 'node:path'
 import yaml from 'js-yaml'
 import type { Release, ReleaseEvent, Title } from '../shared/types.ts'
 import {
-  DATUM_VOM_ANBIETER, anbieterEintragProbleme, deutschNichtVorJapan, discTerminIstDisc, filmOhneMehrereFolgen, folgenDatumSteigt, folgennummernEindeutig, pruefeInvarianten, slugsEindeutig,
+  DATUM_VOM_ANBIETER, anbieterEintragProbleme, deutschNichtVorJapan, liegtVorJapanJahr, discTerminIstDisc, filmOhneMehrereFolgen, folgenDatumSteigt, folgennummernEindeutig, pruefeInvarianten, slugsEindeutig,
   terminKennungenEindeutig, verweiseAufgeloest, widerlegteOhneTermine, zaehlworteStimmen,
 } from './lib/invarianten.ts'
 import { artDerMeldung } from './lib/meldungen.ts'
@@ -125,6 +125,11 @@ console.log('\nHarte Regeln des Daten-Detektivs:')
   const jp = new Map<number, Title>([[1, titelMit({ id: 1, jpYear: 2021 })], [2, titelMit({ id: 2, jpYear: 2021, westlich: true })]])
   pruefe('DD-14: deutsch vor Japan wird gemeldet', deutschNichtVorJapan([{ ...release('a'), year: 2019 } as Release], jp).length === 1)
   pruefe('DD-14: westliche Serie und gleiches Jahr gehen durch', deutschNichtVorJapan([{ ...release('b', 2), year: 2019 } as Release, { ...release('c'), year: 2021 } as Release], jp).length === 0)
+  const dez = (tag: string): Release => ({ ...release('d'), year: Number(tag.slice(0, 4)), schedule: { firstEpisodeDate: tag } }) as Release
+  const winter = new Map<number, Title>([[1, titelMit({ id: 1, jpYear: 2027 })]])
+  pruefe('DD-14: Dezember-Start im Vorjahr der Winter-Saison geht durch (Savanaclaw 23.12.2026, AniList 2027)', deutschNichtVorJapan([dez('2026-12-23')], winter).length === 0)
+  pruefe('DD-14: November im Vorjahr und Dezember zwei Jahre davor werden weiter gemeldet', deutschNichtVorJapan([dez('2026-11-30')], winter).length === 1 && deutschNichtVorJapan([dez('2025-12-23')], winter).length === 1)
+  pruefe('DD-14: liegtVorJapanJahr — gleiches Jahr nie, Dezember nur im Vorjahr', !liegtVorJapanJahr(dez('2027-01-05'), 2027) && !liegtVorJapanJahr(dez('2026-12-01'), 2027) && liegtVorJapanJahr(dez('2026-12-01'), 2028))
   pruefe('DD-21: doppelte Termin-Kennung wird gemeldet', terminKennungenEindeutig([termin('a', 1, '2026-09-01'), termin('a', 1, '2026-09-01')]).length === 1)
   pruefe('DD-21: verschiedene Kennungen gehen durch', terminKennungenEindeutig([termin('a', 1, '2026-09-01'), termin('a', 2, '2026-09-08')]).length === 0)
   const widerlegt = { ...release('w'), widerlegt: { am: '2026-10-01', grund: 'x', gemeldet: true } } as Release

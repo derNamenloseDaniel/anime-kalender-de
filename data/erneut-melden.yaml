@@ -558,3 +558,6 @@
 - { anilistId: 209872, platform: netflix, seit: '2026-12-24', grund: "Lücke am 24.12.: weitere Folgen ohne gemessenen deutschen Ton" }
 - { anilistId: 195600, platform: netflix, seit: '2026-12-24', grund: "Lücke am 24.12.: weitere Folgen ohne gemessenen deutschen Ton" }
 - { anilistId: 178083, platform: disneyplus, seit: '2026-12-24', grund: "Lücke am 24.12.: weitere Folgen ohne gemessenen deutschen Ton" }
+# 24.12.2026 (Issue 8043): Anime2You 973365 (20.01.2026) nennt den Film auf Deutsch bei Prime Video und verlinkt diese Titelseite; der Bestand hat keinen
+# Prime-Weg und keinen Termin, die Seite ist nie gemessen. `url` gilt nur ohne Prime-Weg.
+- { anilistId: 20763, platform: primevideo, seit: '2026-12-24', grund: "Anime2You nennt den Film auf Deutsch bei Prime, der Bestand hat keinen Weg (20.01.2026)", url: 'https://www.amazon.de/dp/B0FWYJSVV5' }

@@ -29,6 +29,8 @@ const serie = (url: string, seriesId: string, geprueftAm: string, block: string,
 const serien = [
   serie('https://www.crunchyroll.com/de/steinsgate', 'GATE', '2026-08-22', 'Steins;Gate 0', 'NULL1'),
   serie(CR('NULL1'), 'GATE', '2026-11-30', 'OVA', 'OVA1'),
+  /* Ein passender Block allein genügt nicht: der Befund zu OHNE1 nennt keine Serienkennung. */
+  serie(CR('OHNE2'), 'OHNE', '2026-11-30', 'Steins;Gate 0', 'OHNE1'),
   serie('https://www.crunchyroll.com/de/takagi', 'TAKA', '2026-12-14', 'Takagi-san Season 1', 'EINS1'),
   /* Die Reihe zuletzt nicht verfügbar; der ältere gute Abruf davor zählt nicht, der jüngere aus dem US-Katalog auch nicht. */
   serie('https://www.crunchyroll.com/de/weg', 'WEG', '2026-10-01', 'Weg', 'WEG1'),

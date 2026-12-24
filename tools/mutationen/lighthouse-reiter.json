@@ -1,0 +1,13 @@
+[
+ { "name": "SEITEN_JE_PROFIL: live ohne Reiter (Stand zug)", "datei": "tools/lighthouse-grenzen.mjs", "suche": "live: { ...SEITEN, ...SEITEN_NUR_LIVE }", "ersetze": "live: SEITEN", "tests": ["node tools/lighthouse-urteil.test.mjs", "node tools/lighthouse-messen.test.mjs"] },
+ { "name": "SEITEN_JE_PROFIL: Reiter auch in der PR-Kette", "datei": "tools/lighthouse-grenzen.mjs", "suche": "{ pr: SEITEN, live:", "ersetze": "{ pr: { ...SEITEN, ...SEITEN_NUR_LIVE }, live:", "tests": ["node tools/lighthouse-urteil.test.mjs", "node tools/lighthouse-messen.test.mjs"] },
+ { "name": "Verpasst als Raute statt Seitenadresse", "datei": "tools/lighthouse-grenzen.mjs", "suche": "Verpasst: 'verpasst/'", "ersetze": "Verpasst: '#/verpasst'", "tests": ["node tools/lighthouse-urteil.test.mjs"] },
+ { "name": "GRENZEN live ohne Reiter-Grenzen", "datei": "tools/lighthouse-grenzen.mjs", "suche": ", ...BASIS_REITER }", "ersetze": " }", "tests": ["node tools/lighthouse-urteil.test.mjs", "node tools/lighthouse-messen.test.mjs"] },
+ { "name": "SEO der Reiter 100 (noindex übersehen)", "datei": "tools/lighthouse-grenzen.mjs", "suche": "seo: 69 })", "ersetze": "seo: 100 })", "tests": ["node tools/lighthouse-urteil.test.mjs"] },
+ { "name": "News LCP 12000 -> 13000", "datei": "tools/lighthouse-grenzen.mjs", "suche": "News: reiter(12000,", "ersetze": "News: reiter(13000,", "tests": ["node tools/lighthouse-urteil.test.mjs"] },
+ { "name": "Abo Bytes 1000000 -> 500000", "datei": "tools/lighthouse-grenzen.mjs", "suche": "reiter(5500, 1000000)", "ersetze": "reiter(5500, 500000)", "tests": ["node tools/lighthouse-urteil.test.mjs"] },
+ { "name": "Reiter mit Bändern des Titels", "datei": "tools/lighthouse-grenzen.mjs", "suche": "cls: 0.1, ...BAND_DATENBANK, bytes, accessibility", "ersetze": "cls: 0.1, ...BAND_TITEL, bytes, accessibility", "tests": ["node tools/lighthouse-urteil.test.mjs"] },
+ { "name": "messen: immer die PR-Seiten", "datei": "tools/lighthouse-messen.mjs", "suche": "SEITEN_JE_PROFIL[profil]", "ersetze": "SEITEN_JE_PROFIL.pr", "tests": ["node tools/lighthouse-messen.test.mjs"] },
+ { "name": "messen: unbekanntes Profil nicht abgewiesen", "datei": "tools/lighthouse-messen.mjs", "suche": "if (!seiten) throw", "ersetze": "if (false) throw", "tests": ["node tools/lighthouse-messen.test.mjs"] },
+ { "name": "Kontrolle", "aenderungen": [], "tests": ["node tools/lighthouse-urteil.test.mjs", "node tools/lighthouse-messen.test.mjs"] }
+]

@@ -12,7 +12,7 @@ import type { Release, StreamLink, Title } from '../shared/types.ts'
 import { belegFuerAus, checksNachPlattform } from './bau/09-1-1-beleg-index.ts'
 import { schliesseSynchroAb } from './bau/09-7-abschluss.ts'
 import type { CrDubData } from './lib/crunchyroll-dub.ts'
-import type { DubCheck } from './lib/dub-confirmed.ts'
+import { gemesseneBereiche, type DubCheck } from './lib/dub-confirmed.ts'
 
 type Spanne = [von: number, bis: number, dub: boolean]
 type Block = { name: string; nummern: (number | string)[] }
@@ -172,6 +172,11 @@ const VOLL: [string, Fall, string][] = [
   ['Weg mit eigenen Bereichen: sie gelten, nicht die Notiz', voll(900042, {}, { dubRanges: [{ from: 1, to: 3, dub: true }] }), '3@2026-11-17'],
   ['Beleg ohne Prüftag: nichts belegt', voll(900043, { am: '' }), ''],
 ]
+/** Die Bereiche eines Belegs: eigene gehen vor, sonst die Notiz eines vollen Ja; ein Nein mit derselben Notiz zählt nicht. */
+const bereicheVon = (c: Partial<DubCheck>): string => JSON.stringify(gemesseneBereiche(c as DubCheck) ?? null)
+pruefe('Bereiche: aus der Notiz', bereicheVon({ dub: true, note: NOTIZ }), '[{"from":1,"to":12,"dub":true}]')
+pruefe('Bereiche: eigene gehen vor', bereicheVon({ dub: true, note: NOTIZ, dubRanges: [{ from: 1, to: 3, dub: true }] }), '[{"from":1,"to":3,"dub":true}]')
+pruefe('Bereiche: ein Nein trägt keine', bereicheVon({ dub: false, note: NOTIZ }), 'null')
 const vollErgebnis = fahre(VOLL.map(([, f]) => f))
 for (const [name, f, soll] of VOLL) pruefe(name, vollErgebnis.get(f.id)!.belegtBis, soll)
 
@@ -179,4 +184,4 @@ if (fehler) {
   console.error(`check-handbeleg-gegen-messung: ${fehler} Fehler`)
   process.exit(1)
 }
-console.log(`check-handbeleg-gegen-messung: ok (${FAELLE.length + 1 + VOLL.length} Fälle)`)
+console.log(`check-handbeleg-gegen-messung: ok (${FAELLE.length + 4 + VOLL.length} Fälle)`)

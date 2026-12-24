@@ -42,6 +42,15 @@ const marken = liesMarken(widerspruchMarken(['"auto-9-tv": kaputt', 'Struktur ka
 pruefe('je Fehler mit Titel eine Marke, der Fehler ohne Titel bekommt keine', marken.length === 2 && marken.every((m) => m.titleId === 9 && m.pruefung === 'bau-widerspruch'), marken)
 pruefe('die Marke trägt Grund, Adressen und Namen', JSON.stringify(marken[0]) === JSON.stringify({ titleId: 9, pruefung: 'bau-widerspruch', grund: '"auto-9-tv": kaputt', adressen: { 'https://a.example/9': 0, 'https://b.example/9': 0 }, namen: ['Neun'] }), marken[0])
 
+/* Hinter dem Schalter (24.12.2026, PR 7985): die echte DD-06-Zeile; `ohne-synchro.json` führt Wege nur bei Nachgetragenen. */
+const DD06 = 'Titel 202282 (Disney Twisted-Wonderland: THE ANIMATION - Season 2: EPISODE of SAVANACLAW): hinter dem Toggle, aber aniSearch-Dub-Liste und aniSearch-Kennung „d"'
+const hinterToggle = () => [{ id: 7, titleRomaji: 'Sieben' }, { id: 202282, titleRomaji: 'Savanaclaw' }, { id: 9, titleRomaji: 'Neun alt' }] as unknown as Title[]
+const zeilen = [DD06, 'Titel 7: gleicher Weg wie Titel 202282', 'Titel 9: gleicher Weg wie Titel 7', 'Titel 12345: unbekannt', 'releases.json fehlt', 'Anime 9: auch']
+const dahinter = liesMarken(widerspruchMarken(zeilen, { titles, releases, hinterToggle }).join('\n'))
+pruefe('Titel hinter dem Schalter: eine Marke für 202282, keine bei zwei Titeln, unbekannter Kennung oder Struktur', JSON.stringify(dahinter.map((m) => m.titleId)) === '[202282,9]', dahinter)
+pruefe('die Marke trägt seinen Namen; der Hauptbestand geht vor', JSON.stringify(dahinter.map((m) => m.namen)) === '[["Savanaclaw"],["Neun"]]', dahinter)
+pruefe('ohne die Titel hinter dem Schalter bleibt die Zeile ohne Marke', widerspruchMarken([DD06], { titles, releases }).length === 0)
+
 /** Der Abbruch als eigener Prozess: Exit 1 mit und ohne Bestand, die Marke nur mit. */
 function abbruch(bestand: string): { status: number | null; marken: number } {
   const code = `import { brichAbBeiWiderspruch } from './pipeline/lib/bau-widerspruch.ts'; brichAbBeiWiderspruch(['Titel 9: kaputt'], 'x'${bestand}); console.log('lief weiter')`

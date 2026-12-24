@@ -600,6 +600,7 @@ pipeline/check-maengel-ausnahmen.ts
 pipeline/check-maengel-bau-lauf.ts
 pipeline/check-maengel-gesperrt.ts
 pipeline/check-maengel-regeln.ts
+pipeline/check-marke-hinter-toggle-bau.ts
 pipeline/check-maengel-register.ts
 pipeline/check-maengel-staffel.ts
 pipeline/check-maengel-stillstand.ts

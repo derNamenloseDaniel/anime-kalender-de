@@ -12,6 +12,8 @@ export const PRUEFUNG = 'bau-widerspruch'
 export interface MarkenBestand {
   titles: ReadonlyMap<number, Title>
   releases: Release[]
+  /** Titel hinter dem Schalter (`ohne-synchro.json`): DD-06 nennt nur solche (24.12.2026, 202282 blieb ohne Marke). Gelesen erst beim Abbruch. */
+  hinterToggle?: () => Title[]
 }
 
 /**
@@ -28,10 +30,11 @@ export function titelDesFehlers(zeile: string, slugs: ReadonlyMap<string, number
 }
 
 /** Eine Marke je Fehlerzeile mit eindeutigem Titel. Weniger Marken als Fehler heißt für den Leser: nicht zurückhalten. */
-export function widerspruchMarken(fehler: string[], { titles, releases }: MarkenBestand): string[] {
+export function widerspruchMarken(fehler: string[], { titles, releases, hinterToggle }: MarkenBestand): string[] {
   const slugs = new Map(releases.map((r) => [r.slug, r.titleId]))
+  const alle = new Map([...(hinterToggle?.() ?? []).map((t) => [t.id, t] as const), ...titles])
   return fehler.flatMap((f) => {
-    const id = titelDesFehlers(f, slugs, (x) => titles.has(x))
-    return id === undefined ? [] : [markenZeile(id, PRUEFUNG, f, kennzeichenDesTitels(id, titles.values(), releases))]
+    const id = titelDesFehlers(f, slugs, (x) => alle.has(x))
+    return id === undefined ? [] : [markenZeile(id, PRUEFUNG, f, kennzeichenDesTitels(id, alle.values(), releases))]
   })
 }

@@ -377,6 +377,7 @@ function terminBasis(release: Release, s: Plan) {
     ...uhrzeitAusPlan(s),
     releaseType: release.releaseType,
     platform: release.platform,
+    ...(release.gemeldet ? { gemeldet: release.gemeldet } : {}),
     ...(release.sender ? { sender: release.sender } : {}), ...(release.sprache === 'offen' || release.sprache === 'erwartet' ? { sprache: release.sprache } : {}),
     ...(release.tvLetzteSichtung && !release.folgenBelegt ? { sichtung: true } : {}), ...(s.episodeCountAssumed ? { episodeCountAssumed: true } : {}),
     ...(s.zahlHinweis ? { zahlHinweis: s.zahlHinweis } : {}),

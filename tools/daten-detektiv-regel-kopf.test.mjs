@@ -71,7 +71,7 @@ for (const [f, id, name, folge, nenner] of koepfe) {
 
 /** Die Sammlungen liefern ihre Regeln in dieser Reihenfolge (Bericht und Wache lesen sie so). */
 const ids = (liste) => liste.map((r) => r.id)
-assert.deepEqual(ids(termine.regelnTermine(leer)), ['DD-01', 'DD-04', 'DD-09', 'DD-10', 'DD-13', 'DD-14', 'DD-20', 'DD-21', 'DD-23', 'DD-26'])
+assert.deepEqual(ids(termine.regelnTermine(leer)), ['DD-01', 'DD-04', 'DD-09', 'DD-10', 'DD-13', 'DD-14', 'DD-20', 'DD-21', 'DD-23', 'DD-26', 'DD-54'])
 assert.deepEqual(ids(quellen.regelnQuellen(leer)), ['DD-03', 'DD-06', 'DD-11', 'DD-12', 'DD-16', 'DD-17', 'DD-19'])
 assert.deepEqual(ids(titel.regelnTitel(leer)), ['DD-02', 'DD-05', 'DD-07', 'DD-08', 'DD-15', 'DD-18', 'DD-22', 'DD-24', 'DD-25'])
 

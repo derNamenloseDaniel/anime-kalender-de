@@ -19,6 +19,8 @@ export interface DataMeta {
   providers: string[]
   years: number[]; patchnotesStand?: string // Letzteres: jüngster Patch-Notes-Tag (Ungelesen-Punkt)
   attribution: string[]
+  /** Releases je Magazin: gemeldet, bestätigt, widerlegt (`shared/anbieter-stand.ts`); Kennzahl für den Detektiv (DD-54). */
+  anbieterStand?: Record<string, { gemeldet: number; bestaetigt: number; widerlegt: number }>
   /** Vom Bestandsbau zurückgestellte Titel samt ihren Releases (`tools/quarantaene.mjs`); fehlt ohne Quarantäne. */
   quarantaene?: ZurueckgestellterTitel[]
 }

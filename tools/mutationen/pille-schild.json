@@ -237,13 +237,13 @@
     ]
   },
   {
-    "name": "wege-zeilen.tsx:182 Teilweise zählt für den Kopf als voll",
+    "name": "wege-zeilen.tsx:183 Teilweise zählt für den Kopf als voll",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "vollDeutsch={istVollDeutsch(art) && !ab && !teil}",
         "ersetze": "vollDeutsch={istVollDeutsch(art) && !ab}",
-        "zeile": 182
+        "zeile": 183
       }
     ],
     "tests": [
@@ -251,13 +251,13 @@
     ]
   },
   {
-    "name": "wege-zeilen.tsx:149 Teilbereich nur an Nicht-Deutsch",
+    "name": "wege-zeilen.tsx:150 Teilbereich nur an Nicht-Deutsch",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "const teil = istVollDeutsch(art) ? teilweiseBereich(",
         "ersetze": "const teil = !istVollDeutsch(art) ? teilweiseBereich(",
-        "zeile": 149
+        "zeile": 150
       }
     ],
     "tests": [
@@ -265,13 +265,13 @@
     ]
   },
   {
-    "name": "wege-zeilen.tsx:233 Ausgabe ohne Deutsch ohne Schild",
+    "name": "wege-zeilen.tsx:234 Ausgabe ohne Deutsch ohne Schild",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "status={<DubStatus art=\"nurOmu\" />}",
         "ersetze": "status={undefined}",
-        "zeile": 233
+        "zeile": 234
       }
     ],
     "tests": [
@@ -292,13 +292,13 @@
     ]
   },
   {
-    "name": "wege-zeilen.tsx:151 Aufruf ohne Staffelangabe",
+    "name": "wege-zeilen.tsx:152 Aufruf ohne Staffelangabe",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "today, t, staffelAngabe: staffelText })",
         "ersetze": "today, t, staffelAngabe: undefined })",
-        "zeile": 151
+        "zeile": 152
       }
     ],
     "tests": [
@@ -306,13 +306,13 @@
     ]
   },
   {
-    "name": "wege-zeilen.tsx:151 Aufruf ohne Termine",
+    "name": "wege-zeilen.tsx:152 Aufruf ohne Termine",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "pillenAngabenMitFolge({ title, s, releases, folgenAngabe: teil",
         "ersetze": "pillenAngabenMitFolge({ title, s, releases: [], folgenAngabe: teil",
-        "zeile": 151
+        "zeile": 152
       }
     ],
     "tests": [
@@ -325,40 +325,12 @@
     ]
   },
   {
-    "name": "wege-zeilen.tsx:355 Kaufweg: teilweise zählt als voll deutsch",
+    "name": "wege-zeilen.tsx:356 Kaufweg: teilweise zählt als voll deutsch",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "vollDeutsch={deutsch && !teil}",
         "ersetze": "vollDeutsch={deutsch}",
-        "zeile": 355
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-schild.ts"
-    ]
-  },
-  {
-    "name": "wege-zeilen.tsx:351 Kaufweg: Bereich doppelt in der zweiten Zeile",
-    "aenderungen": [
-      {
-        "datei": "web/src/components/detail/wege-zeilen.tsx",
-        "suche": "ranges?.length && !teil",
-        "ersetze": "ranges?.length",
-        "zeile": 351
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-schild.ts"
-    ]
-  },
-  {
-    "name": "wege-zeilen.tsx:356 Kaufweg: Schild ohne Bereich",
-    "aenderungen": [
-      {
-        "datei": "web/src/components/detail/wege-zeilen.tsx",
-        "suche": "<DubStatus art=\"belegt\" teilweise={teil} />",
-        "ersetze": "<DubStatus art=\"belegt\" />",
         "zeile": 356
       }
     ],
@@ -367,13 +339,13 @@
     ]
   },
   {
-    "name": "wege-zeilen.tsx:342 Kaufweg: Teilbereich nie",
+    "name": "wege-zeilen.tsx:352 Kaufweg: Bereich doppelt in der zweiten Zeile",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
-        "suche": "const teil = deutsch ? teilweiseBereich(ranges, undefined, false) : undefined",
-        "ersetze": "const teil = undefined as string | undefined",
-        "zeile": 342
+        "suche": "ranges?.length && !teil",
+        "ersetze": "ranges?.length",
+        "zeile": 352
       }
     ],
     "tests": [
@@ -381,13 +353,41 @@
     ]
   },
   {
-    "name": "wege-zeilen.tsx:151 Aufruf ohne Tag (Doppelung)",
+    "name": "wege-zeilen.tsx:357 Kaufweg: Schild ohne Bereich",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/wege-zeilen.tsx",
+        "suche": "<DubStatus art=\"belegt\" teilweise={teil} />",
+        "ersetze": "<DubStatus art=\"belegt\" />",
+        "zeile": 357
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-schild.ts"
+    ]
+  },
+  {
+    "name": "wege-zeilen.tsx:343 Kaufweg: Teilbereich nie",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/wege-zeilen.tsx",
+        "suche": "const teil = deutsch ? teilweiseBereich(ranges, undefined, false) : undefined",
+        "ersetze": "const teil = undefined as string | undefined",
+        "zeile": 343
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-schild.ts"
+    ]
+  },
+  {
+    "name": "wege-zeilen.tsx:152 Aufruf ohne Tag (Doppelung)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "folgenAngabe: teil ? '' : folgenAngabe, today, t,",
         "ersetze": "folgenAngabe: teil ? '' : folgenAngabe, t,",
-        "zeile": 151
+        "zeile": 152
       }
     ],
     "tests": [
@@ -400,13 +400,13 @@
     ]
   },
   {
-    "name": "wege-zeilen.tsx:151 Folgenangabe fehlt auch bei voll deutsch",
+    "name": "wege-zeilen.tsx:152 Folgenangabe fehlt auch bei voll deutsch",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "folgenAngabe: teil ? '' : folgenAngabe",
         "ersetze": "folgenAngabe: ''",
-        "zeile": 151
+        "zeile": 152
       }
     ],
     "tests": [
@@ -414,13 +414,13 @@
     ]
   },
   {
-    "name": "wege-zeilen.tsx:151 zweite Zeile wiederholt den Bereich (einfache Bedingung)",
+    "name": "wege-zeilen.tsx:152 zweite Zeile wiederholt den Bereich (einfache Bedingung)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "folgenAngabe: teil ? '' : folgenAngabe",
         "ersetze": "folgenAngabe",
-        "zeile": 151
+        "zeile": 152
       }
     ],
     "tests": [

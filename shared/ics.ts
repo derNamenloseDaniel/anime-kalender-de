@@ -76,6 +76,10 @@ export const SPRACHE_HINWEIS = {
   erwartet: 'Synchro erwartet: Der Termin ist belegt, eine deutsche Synchro nicht; die Vorstaffel lief beim selben Anbieter auf Deutsch.',
 } as const
 
+/** Kennzeichnung eines Termins, den nur ein Magazin meldet (`ReleaseEvent.gemeldet`); gilt für ICS, Abo und Newsletter. */
+export const gemeldetMarke = (quelle: string): string => `laut ${quelle}`
+export const gemeldetHinweis = (quelle: string): string => `Laut ${quelle}, vom Anbieter noch nicht bestätigt.`
+
 /** Ein Katalogdatum sagt, seit wann der Anbieter den Titel führt, nicht wann die deutsche Fassung erschien. */
 export const RUECKKEHR_HINWEIS = 'War schon einmal im Angebot und ist jetzt zurück.'
 export const IM_ANGEBOT_FILM_HINWEIS = 'Der Film ist ab diesem Tag im Angebot.'
@@ -97,7 +101,8 @@ export const streamingVorherHinweis = (s: StreamingVorher): string =>
 /** `bis`: die letzte Folge, wenn der Eintrag mehrere Folgen desselben Tages trägt („Folge 13–14/14“). */
 export function eventSummary(ev: ReleaseEvent, bis?: number): string {
   const text = summaryOhneMarke(ev, bis)
-  return ev.sprache ? `${text} (${SPRACHE_MARKE[ev.sprache]})` : text
+  const marken = [ev.sprache && SPRACHE_MARKE[ev.sprache], ev.gemeldet && gemeldetMarke(ev.gemeldet)].filter(Boolean)
+  return marken.length ? `${text} (${marken.join(', ')})` : text
 }
 
 /** Bei „Im Angebot seit“ sagt der Titel schon „neu bei <Anbieter>“, dort entfällt die zweite Nennung. */
@@ -134,6 +139,7 @@ export function eventDescription(ev: ReleaseEvent, opts: IcsOptions = {}): strin
   else if (ev.imAngebot) lines.push(ev.releaseType === 'movie' ? IM_ANGEBOT_FILM_HINWEIS : IM_ANGEBOT_HINWEIS)
   if (ev.erstausgabe) lines.push(ERSTAUSGABE_HINWEIS)
   if (ev.sprache) lines.push(SPRACHE_HINWEIS[ev.sprache])
+  if (ev.gemeldet) lines.push(gemeldetHinweis(ev.gemeldet))
   if (ev.zweitanbieter) lines.push(zweitanbieterHinweis(ev.zweitanbieter))
   if (ev.streamingVorher) lines.push(streamingVorherHinweis(ev.streamingVorher))
   if (ev.premiere || ev.tvPremiere) lines.push(premiereHinweis(ev.platform, ev.premiereVorher, ev.premiereVorherDatum))

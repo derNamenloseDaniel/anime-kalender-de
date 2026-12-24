@@ -15,12 +15,11 @@ import { deutschLautAnisearch } from './ohne-beleg.ts'
  * der Titel zieht dann mit dem nächsten Abruf um, wie bisher. Termin oder Weg entstehen hier nicht; steht der japanische Start noch aus, legt ihn
  * `verschiebeHinterToggle` zurück.
  * @param abgerufen die AniList-Einträge aus dem Abruf-Cache, auch die nicht übernommenen (Erwachsenentitel): Die holt der Katalog nicht zurück
- * @returns die geholten AniList-Kennungen
  */
-export function holeVertonteAusKatalog(titles: Map<number, Title>, jpStart: Map<number, string>, jpStartAnzeige: Map<number, string>, abgerufen: { id: number }[]): number[] {
+export function holeVertonteAusKatalog(titles: Map<number, Title>, jpStart: Map<number, string>, jpStartAnzeige: Map<number, string>, abgerufen: { id: number }[]): void {
   const fehlen = ausAnisearchDubs(abgerufen).filter((id) => !titles.has(id) && deutschLautAnisearch({ id }))
   /* Der Regelfall: nichts fehlt, dann bleiben Brücke und Katalog ungelesen. */
-  if (!fehlen.length) return []
+  if (!fehlen.length) return
   const seite = anisearchBruecke()
   const katalog = new Map(ladeKatalogEintraege().map((e) => [e.id, e]))
   const geholt: number[] = []
@@ -31,5 +30,4 @@ export function holeVertonteAusKatalog(titles: Map<number, Title>, jpStart: Map<
     geholt.push(id)
   }
   if (geholt.length) log(`Vertont laut aniSearch, noch ohne AniList-Abruf: ${geholt.length} Titel aus dem Katalog geholt (${geholt.join(', ')})`)
-  return geholt
 }

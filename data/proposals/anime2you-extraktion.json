@@ -2296,6 +2296,16 @@
       "am": "2026-11-24",
       "vorschlaege": 1
     },
+    "1075222": {
+      "am": "2026-12-24",
+      "vorschlaege": 0,
+      "grund": "Merchandise-Figur, kein Deutschland-Bezug"
+    },
+    "1075333": {
+      "am": "2026-12-24",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
     "1075475": {
       "am": "2026-11-24",
       "vorschlaege": 0
@@ -3784,6 +3794,10 @@
       "am": "2026-12-16",
       "vorschlaege": 6
     },
+    "1085945": {
+      "am": "2026-12-24",
+      "vorschlaege": 2
+    },
     "1085961": {
       "am": "2026-12-16",
       "vorschlaege": 2
@@ -4342,6 +4356,10 @@
       "am": "2026-12-23",
       "vorschlaege": 1
     },
+    "1089018": {
+      "am": "2026-12-24",
+      "vorschlaege": 1
+    },
     "1089055": {
       "am": "2026-12-23",
       "vorschlaege": 2
@@ -4364,6 +4382,15 @@
       "am": "2026-12-23",
       "vorschlaege": 0,
       "grund": "Crossover-Visual, keine neue Terminangabe"
+    },
+    "1089225": {
+      "am": "2026-12-24",
+      "vorschlaege": 0,
+      "grund": "Illustration ohne Deutschland-Bezug"
+    },
+    "1089236": {
+      "am": "2026-12-24",
+      "vorschlaege": 1
     }
   },
   "vorschlaege": [
@@ -32172,6 +32199,94 @@
       "quelle": "https://www.anime2you.de/news/1089186/a-returners-magic-should-be-special-staffel-3-angekuendigt/",
       "veroeffentlicht": "2026-12-23",
       "gelesenAm": "2026-12-23"
+    },
+    {
+      "titel": "The Detective is Already Dead",
+      "zitat": "Hierzulande zeigt der Streaming-Dienst Crunchyroll die neuen Episoden seit dem 7. Oktober 2026 in der japanischen Originalfassung mit deutschen Untertiteln im Simulcast und bietet zudem eine deutsche Synchronisation an.",
+      "art": "sprachfassung",
+      "sprache": "deutsch+omu",
+      "plattform": "crunchyroll",
+      "datum": "2026-10-07",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Mittwoch",
+      "warnungen": [],
+      "artikelId": "1089236",
+      "artikel": "»The Detective is Already Dead« erhält einstündiges Staffelfinale",
+      "quelle": "https://www.anime2you.de/news/1089236/detective-is-already-dead-einstuendiges-staffelfinale/",
+      "veroeffentlicht": "2026-12-24",
+      "gelesenAm": "2026-12-24"
+    },
+    {
+      "titel": "The Kept Man of the Princess Knight",
+      "zitat": "»The Kept Man of the Princess Knight« umfasst demnach insgesamt 13 Episoden, die ab dem 3. Januar 2027 im japanischen Fernsehen ausgestrahlt und hierzulande bei Crunchyroll im Originalton mit deutschen Untertiteln im Simulcast gezeigt werden.",
+      "art": "start",
+      "sprache": "omu",
+      "plattform": "crunchyroll",
+      "datum": "2027-01-03",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "13",
+      "unsicher": null,
+      "wochentag": "Sonntag",
+      "warnungen": [],
+      "artikelId": "1089018",
+      "artikel": "Episodenanzahl von »The Kept Man of the Princess Knight« steht fest",
+      "quelle": "https://www.anime2you.de/news/1089018/the-kept-man-of-the-princess-knight-episodenanzahl/",
+      "veroeffentlicht": "2026-12-24",
+      "gelesenAm": "2026-12-24"
+    },
+    {
+      "titel": "Oshi no Ko",
+      "zitat": "Das erste Volume der dritten Staffel von »Oshi no Ko« mit den Episoden 25 bis 30 erscheint nach aktueller Planung am 16. April 2027 als Blu-ray, bevor das zweite Volume mit den Episoden 31 bis 35 am 18. Juni 2027 in den Handel kommt.",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2027-04-16",
+      "uhrzeit": null,
+      "anbieter": "peppermint anime",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "25–30",
+      "unsicher": "Termin laut Artikel vorläufig (\"nach aktueller Planung\").",
+      "wochentag": "Freitag",
+      "warnungen": [
+        "anbieter „peppermint anime“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1085945",
+      "artikel": "Dritte »Oshi no Ko«-Staffel bei Amazon auf Blu-ray vorbestellbar",
+      "quelle": "https://www.anime2you.de/news/1085945/oshi-no-ko-staffel-3-vorbestellbar/",
+      "veroeffentlicht": "2026-12-24",
+      "gelesenAm": "2026-12-24"
+    },
+    {
+      "titel": "Oshi no Ko",
+      "zitat": "Das erste Volume der dritten Staffel von »Oshi no Ko« mit den Episoden 25 bis 30 erscheint nach aktueller Planung am 16. April 2027 als Blu-ray, bevor das zweite Volume mit den Episoden 31 bis 35 am 18. Juni 2027 in den Handel kommt.",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2027-06-18",
+      "uhrzeit": null,
+      "anbieter": "peppermint anime",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "31–35",
+      "unsicher": "Termin laut Artikel vorläufig (\"nach aktueller Planung\").",
+      "wochentag": "Freitag",
+      "warnungen": [
+        "anbieter „peppermint anime“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1085945",
+      "artikel": "Dritte »Oshi no Ko«-Staffel bei Amazon auf Blu-ray vorbestellbar",
+      "quelle": "https://www.anime2you.de/news/1085945/oshi-no-ko-staffel-3-vorbestellbar/",
+      "veroeffentlicht": "2026-12-24",
+      "gelesenAm": "2026-12-24"
     }
   ]
 }

@@ -101,6 +101,9 @@ const ausnahmen = dd14(
 assert.deepEqual(schluessel(ausnahmen), ['echt', 'echt2'], 'westliche Titel, fehlendes Japanjahr, unbekannter Titel und negative Kennung werden nicht geprüft')
 assert.equal(ausnahmen.geprueft, 2, 'Nenner zählt nur geprüfte Releases')
 
+const dezember = { ...rel('dezember', 1, 2019), schedule: { firstEpisodeDate: '2019-12-23' } }
+assert.deepEqual(schluessel(dd14([titel(1)], [dezember])), [], 'Dezember vor dem Saisonjahr (Wintersaison) ist kein Fund')
+
 /* ---------- DD-21 ---------- */
 const ev = (id, slug = 'x') => ({ id, releaseSlug: slug, episode: 1, date: '2026-12-05' })
 const dd21 = (events) => eventIdsEindeutig({ heute: HEUTE, releases: [], titles: [], events })

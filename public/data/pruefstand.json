@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-12-24T02:25:56.837Z",
+ "erzeugtAm": "2026-12-24T04:48:18.984Z",
  "anbieter": [
   {
    "name": "Amazon",
@@ -18,12 +18,6 @@
      "url": "https://www.amazon.de/gp/video/detail/B0D79ZPZTL",
      "titel": "Blaze und die Monster-Maschinen (Blaze and the Monster Machines)",
      "hinweis": "Staffeln unklar: TMDB zählt 179 Folgen insgesamt, der Anbieter kann sie anders schneiden",
-     "erneut": "Wiedervorlage: Unser Beleg sagt „nicht da\", JustWatch nennt hier seit 2026-12-14 deutschen Ton — bitte erneut melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CWZF962L",
-     "titel": "King Julien (All Hail King Julien)",
-     "hinweis": "Staffeln unklar: TMDB zählt 65 Folgen insgesamt, der Anbieter kann sie anders schneiden",
      "erneut": "Wiedervorlage: Unser Beleg sagt „nicht da\", JustWatch nennt hier seit 2026-12-14 deutschen Ton — bitte erneut melden"
     },
     {
@@ -111,6 +105,10 @@
      "titel": "Black Butler"
     },
     {
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.a91edae6-6d15-43a2-b5cc-a9a417105282",
+     "titel": "Ikki Tousen: Dragon Girls (Battle Vixens: Ikki Tousen)"
+    },
+    {
      "url": "https://www.amazon.de/gp/video/detail/B0GYDLTDD8",
      "titel": "Cardcaptor Sakura",
      "erneut": "Wiedervorlage: Das „nein“ vom 2026-09-09 stammt aus der Zeit vor Version 4.32.1, bitte einmal nachmessen"
@@ -131,27 +129,20 @@
      "erneut": "Seit 15.12. nur laut Anime2You: Titel mit deutschem Ton da? Bitte melden"
     },
     {
-     "url": "https://www.amazon.de/gp/video/detail/B0D7NMNK24",
-     "titel": "Madagascar – Die kleine Wildnis (Madagascar: A Little Wild)",
-     "hinweis": "Staffeln unklar: TMDB zählt 52 Folgen insgesamt, der Anbieter kann sie anders schneiden",
-     "erneut": "Wiedervorlage: Unser Beleg sagt „nicht da\", JustWatch nennt hier seit 2026-12-14 deutschen Ton — bitte erneut melden"
-    },
-    {
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.44b69da7-d905-017f-c691-54059237c2a9",
      "titel": "Sylvanian Families",
      "hinweis": "Staffeln unklar: TMDB zählt 62 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0DMHTQ6JD",
-     "titel": "Bobby und Bill (Boule & Bill)",
-     "hinweis": "Staffeln unklar: TMDB zählt 104 Folgen insgesamt, der Anbieter kann sie anders schneiden",
-     "erneut": "Wiedervorlage: Unser Beleg sagt „nicht da\", JustWatch nennt hier seit 2026-12-22 deutschen Ton — bitte erneut melden"
     },
     {
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.94a9f6d9-5665-d8c6-5364-5222c3b2847e",
      "titel": "My Little Pony - Freundschaft ist Magie (My Little Pony: Friendship Is Magic)",
      "hinweis": "Staffeln unklar: TMDB zählt 221 Folgen insgesamt, der Anbieter kann sie anders schneiden",
      "erneut": "Wiedervorlage: Unser Beleg sagt „nicht da\", JustWatch nennt hier seit 2026-12-14 deutschen Ton — bitte erneut melden"
+    },
+    {
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.68b6854e-52f6-4cae-ad0a-0ec2cdb7115c",
+     "titel": "Der Kater mit Hut (The Cat in the Hat Knows a Lot About That!)",
+     "hinweis": "Staffeln unklar: TMDB zählt 160 Folgen insgesamt, der Anbieter kann sie anders schneiden"
     }
    ],
    "naechster": "Blaze und die Monster-Maschinen (Blaze and the Monster Machines)",
@@ -341,9 +332,9 @@
   {
    "name": "Netflix",
    "plattform": "netflix",
-   "gemeldet": 783,
-   "gesamt": 924,
-   "offen": 141,
+   "gemeldet": 789,
+   "gesamt": 922,
+   "offen": 133,
    "ohneSeite": 13,
    "ziel": "https://www.netflix.com/title/81608820",
    "ziele": [
@@ -558,11 +549,6 @@
      ]
     },
     {
-     "url": "https://www.netflix.com/title/80178943",
-     "titel": "The Boss Baby: wieder im Geschäft",
-     "hinweis": "Staffeln unklar: TMDB zählt 49 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
      "url": "https://www.netflix.com/title/80152350",
      "titel": "Neo Yokio"
     },
@@ -574,7 +560,7 @@
     {
      "url": "https://www.netflix.com/title/80026226",
      "titel": "Paw Patrol: Helfer auf vier Pfoten",
-     "hinweis": "Staffeln unklar: TMDB zählt 578 Folgen insgesamt, der Anbieter kann sie anders schneiden"
+     "hinweis": "Staffeln unklar: TMDB zählt 581 Folgen insgesamt, der Anbieter kann sie anders schneiden"
     },
     {
      "url": "https://www.netflix.com/title/70171947",
@@ -658,10 +644,6 @@
      "titel": "Chips und Toffel"
     },
     {
-     "url": "https://www.netflix.com/title/80222411",
-     "titel": "Princess Power"
-    },
-    {
      "url": "https://www.netflix.com/title/80237347",
      "titel": "Go! Go! Cory Carson"
     },
@@ -686,16 +668,8 @@
      "titel": "Titipo: Der kleine Zug"
     },
     {
-     "url": "https://www.netflix.com/title/81227574",
-     "titel": "Kung Fu Panda: Der Drachenritter"
-    },
-    {
      "url": "https://www.netflix.com/title/81516765",
      "titel": "Karmas Welt"
-    },
-    {
-     "url": "https://www.netflix.com/title/81519765",
-     "titel": "LEGO Ninjago: Aufstieg der Drachen"
     },
     {
      "url": "https://www.netflix.com/title/81572564",
@@ -704,10 +678,6 @@
     {
      "url": "https://www.netflix.com/title/81580433",
      "titel": "Emily Erdbeer"
-    },
-    {
-     "url": "https://www.netflix.com/title/81687176",
-     "titel": "Hier kommen die Batwheels"
     },
     {
      "url": "https://www.netflix.com/title/81700960",
@@ -782,22 +752,12 @@
   {
    "name": "Disney+",
    "plattform": "disneyplus",
-   "gemeldet": 186,
-   "gesamt": 347,
-   "offen": 161,
-   "ohneSeite": 12,
-   "ziel": "https://www.disneyplus.com/browse/entity-faa35b37-3287-4a7c-9d42-a3a5f9ad9185",
+   "gemeldet": 207,
+   "gesamt": 263,
+   "offen": 56,
+   "ohneSeite": 13,
+   "ziel": "https://www.disneyplus.com/browse/entity-27cceaed-30a3-4922-8a7e-36393f00658a",
    "ziele": [
-    {
-     "url": "https://www.disneyplus.com/browse/entity-faa35b37-3287-4a7c-9d42-a3a5f9ad9185",
-     "titel": "Star Wars: Die Abenteuer der jungen Jedi",
-     "hinweis": "Staffeln unklar: TMDB zählt 55 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-4249e544-b4cd-4f3d-bb68-31967428ce13",
-     "titel": "Willkommen im Haus der Eulen",
-     "hinweis": "Staffeln unklar: TMDB zählt 43 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
     {
      "url": "https://www.disneyplus.com/browse/entity-27cceaed-30a3-4922-8a7e-36393f00658a",
      "titel": "Goldie & Bear",
@@ -807,16 +767,6 @@
      "url": "https://www.disneyplus.com/browse/entity-b7115365-988a-4ffc-b4d3-8f4d9f4ea616",
      "titel": "Randy Cunningham - Der Ninja aus der 9. Klasse",
      "hinweis": "Staffeln unklar: TMDB zählt 100 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-446f4941-466c-428e-931c-9a385165bfd4",
-     "titel": "The Super Hero Squad Show",
-     "hinweis": "Staffeln unklar: TMDB zählt 52 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-f1bf2db1-d201-4c1f-8b4b-3e8cc79a85f6",
-     "titel": "The Cleveland Show",
-     "hinweis": "Staffeln unklar: TMDB zählt 88 Folgen insgesamt, der Anbieter kann sie anders schneiden"
     },
     {
      "url": "https://www.disneyplus.com/browse/entity-6037d617-2654-40c0-8d8c-3ac8384ca4cd",
@@ -835,55 +785,10 @@
      "hinweis": "Staffeln unklar: TMDB zählt 100 Folgen insgesamt, der Anbieter kann sie anders schneiden"
     },
     {
-     "url": "https://www.disneyplus.com/browse/entity-b1417e49-48ad-4827-bfd6-94580ecbecd7",
-     "titel": "Der freundliche Spider-Man aus der Nachbarschaft",
-     "hinweis": "Staffeln unklar: TMDB zählt 11 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-8dc91ed4-cdca-4fab-9723-d3d42f382d34",
-     "titel": "X-Men '97",
-     "hinweis": "Staffeln unklar: TMDB zählt 19 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-ca11edde-47ff-4740-898e-f3913afb88db",
-     "titel": "Moon Girl und Devil Dinosaur",
-     "hinweis": "Staffeln unklar: TMDB zählt 40 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-38f451b9-22df-4784-b580-4e4db4b92dba",
-     "titel": "Ich bin Groot",
-     "hinweis": "Staffeln unklar: TMDB zählt 10 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-c5f0d043-062c-4a79-bc26-146bfc76de95",
-     "titel": "Little Angel",
-     "hinweis": "Staffeln unklar: TMDB zählt 24 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-72e27eeb-100d-47eb-b1dd-82f4b7ebfeaf",
-     "titel": "Me & Mickey",
-     "hinweis": "Staffeln unklar: TMDB zählt 120 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
      "url": "https://www.disneyplus.com/browse/entity-939e4a8f-e1f7-48e5-9426-1f34e0bab1e1",
      "titel": "Hit-Monkey",
      "hinweis": "Staffeln unklar: TMDB zählt 20 Folgen insgesamt, der Anbieter kann sie anders schneiden",
      "seit": "2026-12-14"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-c93113fb-94ec-43b6-9d38-308825f7cd94",
-     "titel": "Star Wars: The Bad Batch",
-     "hinweis": "Staffeln unklar: TMDB zählt 47 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-fc588cfe-ff2b-4a44-abbd-d76359ce778f",
-     "titel": "What If...?",
-     "hinweis": "Staffeln unklar: TMDB zählt 26 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-99ba6f50-493c-4033-940f-5d1f0d5b4f86",
-     "titel": "Monster bei der Arbeit",
-     "hinweis": "Staffeln unklar: TMDB zählt 20 Folgen insgesamt, der Anbieter kann sie anders schneiden"
     },
     {
      "url": "https://www.disneyplus.com/browse/entity-daa19b2a-6232-4b2e-a703-784dd0d3e408",
@@ -901,11 +806,6 @@
      "hinweis": "Staffeln unklar: TMDB zählt 232 Folgen insgesamt, der Anbieter kann sie anders schneiden"
     },
     {
-     "url": "https://www.disneyplus.com/browse/entity-3c3e5e4a-38dd-4125-a478-d16c406022bd",
-     "titel": "Vampirina: Ghoul Girls Rock!",
-     "hinweis": "Staffeln unklar: TMDB zählt 15 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
      "url": "https://www.disneyplus.com/browse/entity-76df5563-b3fe-488d-89f9-09808373a01b",
      "titel": "Fancy Nancy Clancy",
      "hinweis": "Staffeln unklar: TMDB zählt 123 Folgen insgesamt, der Anbieter kann sie anders schneiden"
@@ -914,11 +814,6 @@
      "url": "https://www.disneyplus.com/browse/entity-37f02ccf-ad68-4ee1-b5a1-4dc153a39560",
      "titel": "Muppet Babies",
      "hinweis": "Staffeln unklar: TMDB zählt 141 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-a5caa1c4-9182-4a84-aaa6-b762c4c30122",
-     "titel": "Marvel Superhelden Abenteuer",
-     "hinweis": "Staffeln unklar: TMDB zählt 40 Folgen insgesamt, der Anbieter kann sie anders schneiden"
     },
     {
      "url": "https://www.disneyplus.com/browse/entity-87e682e6-e581-4971-a19b-a1486a36831f",
@@ -952,19 +847,9 @@
      "hinweis": "Staffeln unklar: TMDB zählt 140 Folgen insgesamt, der Anbieter kann sie anders schneiden"
     },
     {
-     "url": "https://www.disneyplus.com/browse/entity-2ea0b596-0c9a-4fa6-b13c-bdb2357994f8",
-     "titel": "Lassie",
-     "hinweis": "Staffeln unklar: TMDB zählt 52 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
      "url": "https://www.disneyplus.com/browse/entity-29a8b74d-bc37-4a10-842e-420e8eb764ec",
      "titel": "Sheriff Callie's Wilder Westen",
      "hinweis": "Staffeln unklar: TMDB zählt 90 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-8bdb64a0-4ca5-4092-ad51-362157105bfb",
-     "titel": "Hulk und das Team S.M.A.S.H.",
-     "hinweis": "Staffeln unklar: TMDB zählt 52 Folgen insgesamt, der Anbieter kann sie anders schneiden"
     },
     {
      "url": "https://www.disneyplus.com/browse/entity-ed27c1b6-937b-48d8-a086-d7eebf509384",
@@ -982,34 +867,9 @@
      "hinweis": "Staffeln unklar: TMDB zählt 214 Folgen insgesamt, der Anbieter kann sie anders schneiden"
     },
     {
-     "url": "https://www.disneyplus.com/browse/entity-fdeb1018-4472-442f-ba94-fb087cdea069",
-     "titel": "Bob's Burgers",
-     "hinweis": "Staffeln unklar: TMDB zählt 313 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-25a19936-8fef-462f-9bb8-4119b752c980",
-     "titel": "Das Dschungelbuch",
-     "hinweis": "Staffeln unklar: TMDB zählt 156 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-10324f91-223b-4d68-a1b5-168eada6e574",
-     "titel": "Die Avengers - Die mächtigsten Helden der Welt",
-     "hinweis": "Staffeln unklar: TMDB zählt 52 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-314f14b4-b70a-4ec6-b634-2559f0b1f77e",
-     "titel": "Star Wars: The Clone Wars",
-     "hinweis": "Staffeln unklar: TMDB zählt 133 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
      "url": "https://www.disneyplus.com/browse/entity-8eb7e28e-c013-4c11-b355-b8b297d78cb4",
      "titel": "Star Wars - Clone Wars",
      "hinweis": "Staffeln unklar: TMDB zählt 25 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-5da26547-07dc-43a8-abef-2d821c073b13",
-     "titel": "Disney's Lilo & Stitch",
-     "hinweis": "Staffeln unklar: TMDB zählt 67 Folgen insgesamt, der Anbieter kann sie anders schneiden"
     },
     {
      "url": "https://www.disneyplus.com/browse/entity-91862331-d76b-4255-9765-66b58f732226",
@@ -1017,7 +877,7 @@
      "hinweis": "Staffeln unklar: TMDB zählt 106 Folgen insgesamt, der Anbieter kann sie anders schneiden"
     }
    ],
-   "naechster": "Star Wars: Die Abenteuer der jungen Jedi",
+   "naechster": "Goldie & Bear",
    "bekannt": {
     "bc2dae95-23e6-45dc-8177-066425b10fa0": 57,
     "6g48QKlgQdWK": 51,

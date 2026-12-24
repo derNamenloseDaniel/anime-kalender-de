@@ -6,7 +6,7 @@ import { spawnSync } from 'node:child_process'
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { bestandsFehler, jaOhneAnbieterWeg, jaOhneWeg, ueberholteAusnahmen, type JaBeleg, type WegEintrag, type WegTitel } from './lib/ja-hat-weg.ts'
+import { bestandsFehler, jaOhneAnbieterWeg, jaOhneWeg, ueberholteAusnahmen, verstossTitel, type JaBeleg, type WegEintrag, type WegTitel } from './lib/ja-hat-weg.ts'
 
 let verletzt = 0
 function erwarte(name: string, ist: unknown, soll: unknown): void {
@@ -77,6 +77,9 @@ erwarte('Cartoon: Ja bei zwei Anbietern, einer ohne Weg: eine Zeile mit dem Anbi
 erwarte('Cartoon: durch Nein derselben Adresse aufgehobenes Ja verlangt nichts', anbieterOffen([], [...imKanal, jaPrime(-7, 'B0JAJAJAJA', { dub: false })]), [])
 erwarte('Cartoon: Ausnahme mit Grund nimmt den Titel aus', anbieterOffen([], imKanal, new Map([[-7, 'Grund']])), [])
 erwarte('Cartoon: Titel ohne Ja verlangt nichts', jaOhneAnbieterWeg([titel(-8)], imKanal), [])
+erwarte('Kennungen der Verstöße: Anime und Cartoon', verstossTitel([titel(-2)], [titel(-7)], [...hazbin, ...imKanal]), [-2, -7])
+erwarte('Kennungen der Verstöße: Ausnahme beim Anime', verstossTitel([titel(-2)], [titel(-7)], [...hazbin, ...imKanal], new Map([[-2, 'Grund']])), [-7])
+erwarte('Kennungen der Verstöße: Ausnahme beim Cartoon', verstossTitel([titel(-2)], [titel(-7)], [...hazbin, ...imKanal], new Map([[-7, 'Grund']])), [-2])
 erwarte('Cartoon: Ausnahme bei bestehendem Cartoon-Verstoß ist nicht überholt', ueberholteAusnahmen([], [titel(-7)], imKanal, new Map([[-7, 'Grund']])), [])
 erwarte('Cartoon: Ja ohne Adresse, Weg eines anderen Anbieters genügt nicht', anbieterOffen([{ platform: 'netflix', url: 'https://www.netflix.com/title/1', dub: true }], [jaPrime(-7, undefined)]), ['-7 Titel -7 (primevideo)'])
 erwarte('Bestandsmeldung: Cartoon-Ausnahme mit Grund ist grün, nicht überholt', bestandsFehler([], [titel(-7)], imKanal, new Map([[-7, 'Grund']])), [])

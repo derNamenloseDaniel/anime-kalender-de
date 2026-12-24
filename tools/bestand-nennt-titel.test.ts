@@ -4,7 +4,7 @@
  * 135 neue Aussagen und der Lesestand wegen eines Cartoons.
  *
  * Jede Prüfung läuft als eigener Prozess gegen eine Kulisse (`AK_ROOT`, Wegwerf-Ordner) mit guten Titeln und fehlerhaften dazwischen; verlangt sind Exit 1
- * und genau die Kennungen der fehlerhaften. Dass jede neue Prüfung überhaupt eine Marke druckt, verlangt `tools/bestand-marken.test.mjs` am Syntaxbaum.
+ * und genau die Kennungen der fehlerhaften, je mit Namen der Prüfung und lesbarem Grund (beides steht im Text des Sammel-PR). Dass jede neue Prüfung überhaupt eine Marke druckt, verlangt `tools/bestand-marken.test.mjs` am Syntaxbaum.
  */
 import { spawn } from 'node:child_process'
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
@@ -341,6 +341,9 @@ const ANIME: Fall[] = [
 
 const FAELLE = [ANGEBOT, LOGIK, ...CARTOONS, ...ANIME]
 
+/** Name der Prüfung, wie ihn der Sammel-PR hinter dem Titel nennt. */
+const nameVon = (pruefung: string): string => (pruefung.includes('check-logic-') ? 'logic-bestand' : /(?:check-|tools\/)(.+?)-bestand/.exec(pruefung)![1]!)
+
 /** Fährt eine Prüfung in ihrer Kulisse; `null` bei grün, sonst der Unterschied als Text. */
 function fahre({ pruefung, dateien, marken, args = [] }: Fall): Promise<string | null> {
   const wo = mkdtempSync(join(tmpdir(), 'bestand-nennt-titel-'))
@@ -357,9 +360,11 @@ function fahre({ pruefung, dateien, marken, args = [] }: Fall): Promise<string |
   return new Promise((fertig) => {
     kind.on('close', (code) => {
       rmSync(wo, { recursive: true, force: true })
-      const ist = [...new Set(liesMarken(aus).map((m) => m.titleId))].sort((a, b) => a - b)
+      const gelesen = liesMarken(aus)
+      const ist = [...new Set(gelesen.map((m) => m.titleId))].sort((a, b) => a - b)
+      const lesbar = gelesen.every((m) => m.pruefung === nameVon(pruefung) && m.grund.includes(' '))
       const soll = [...marken].sort((a, b) => a - b)
-      fertig(code === 1 && ist.join() === soll.join() ? null : `Exit ${code}, genannt [${ist.join(', ')}], erwartet [${soll.join(', ')}]\n${aus.slice(-2500)}`)
+      fertig(code === 1 && lesbar && ist.join() === soll.join() ? null : `Exit ${code}, Name und Grund ${lesbar ? 'stimmen' : 'falsch'}, genannt [${ist.join(', ')}], erwartet [${soll.join(', ')}]\n${aus.slice(-2500)}`)
     })
   })
 }

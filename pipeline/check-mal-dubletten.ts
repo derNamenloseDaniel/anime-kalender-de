@@ -8,6 +8,7 @@
 import { DUBLETTEN as dubletten } from './lib/kulisse-mal-dubletten.ts'
 import type { Title } from '../shared/types.ts'
 import { anisearchUmgezogen, ergaenzeAnisearchTitel } from './bau/anisearch-titel.ts'
+import { malDublettenFunde } from './lib/mal-dubletten.ts'
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
@@ -31,6 +32,18 @@ console.log('\nMAL-Dubletten (Kulisse):')
   pruefe('die Handbindung zählt als Umzug (Verlust-Riegel des Baus)', kette.has(10_021_084))
   /* Hyouken II (aniSearch: Dub geplant): weder die aniSearch-Zeile noch der AniList-Titel trägt seit 11.10.2026 eine deutsche Erstausgabe aus dem Block (Psyren ist oben geprüft). */
   pruefe('Hyouken II übernimmt keine Erstausgabe aus dem Block mit Marke Geplant', !ohne.get(10_021_575)?.deErstausgabe && !mit.get(212503)!.deErstausgabe)
+}
+
+console.log('\nMAL-Dubletten: Fund mit Kennung und Meldung')
+{
+  const titel = [{ id: 900001, malId: 77 }, { id: 900002, malId: 77 }, { id: 10_900_003 }, { id: 10_021_084 }]
+  const funde = malDublettenFunde(titel, { '900003': { mal: 77 }, '21084': { mal: 77 } }, '2026-10-16')
+  const binden = 'in data/anisearch-ids-hand.yaml binden oder in MAL_AUSNAHMEN begründen'
+  const soll = [
+    { titleId: 10_900_003, text: `aniSearch 900003 (Titel 10900003) und AniList 900001, 900002 tragen dieselbe MAL-Kennung 77: ${binden}` },
+    { titleId: 10_021_084, text: `aniSearch 21084 (Titel 10021084) und AniList 900001, 900002 tragen dieselbe MAL-Kennung 77 — Übergang bis 2026-10-15 abgelaufen: ${binden}` },
+  ]
+  pruefe('je Fund die Titelkennung und die Meldung, der abgelaufene Übergang steht dabei', JSON.stringify(funde) === JSON.stringify(soll), funde)
 }
 
 if (verletzt) {

@@ -50,7 +50,8 @@ assert.equal(hatMarke(''), false)
   const liste = [
     { datei: 'gut-1', grund: satz(1) },
     { datei: 'fehlt' },
-    { datei: 'kurz', grund: 'Kein Titelbezug, nur eine Datei' },
+    { datei: 'kurz', grund: 'k'.repeat(39) },
+    { datei: 'lang-genug', grund: 'g'.repeat(40) },
     { datei: 'gleich-1', grund: satz(2) },
     { datei: 'gut-2', grund: satz(3) },
     { datei: 'gleich-2', grund: satz(2) },

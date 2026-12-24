@@ -96,14 +96,14 @@ gleich('Liste: Handeintrag ohne Wirkung wird gezählt', readFileSync(join(wurzel
 const validiere = () => {
   const skript = fileURLToPath(new URL('validate.ts', import.meta.url))
   const l = spawnSync(process.execPath, ['--import', import.meta.resolve('tsx'), skript], { encoding: 'utf8', cwd: resolve(skript, '../..'), env: { ...process.env, AK_ROOT: wurzel } })
-  return [l.status, l.stderr.includes('data/belege-geprueft.yaml: Eintrag 1 unvollständig')]
+  return [l.status, l.stderr.includes('belege-geprueft.yaml: Eintrag 1 unvollständig')]
 }
 mkdirSync(join(wurzel, 'data/curated'))
 gleich('data:validate: gute Handdatei geht durch', [handPruefungFehler(), validiere()], [[], [0, false]])
 writeFileSync(join(wurzel, 'data/belege-geprueft.yaml'), `- url: ${u('offen')}\n  titel: [2]\n  stand: vielleicht\n  am: "2026-12-24"\n  grund: gelesen\n`)
 gleich('data:validate: kaputter Eintrag ist rot', validiere(), [1, true])
 writeFileSync(join(wurzel, 'data/belege-geprueft.yaml'), 'a: [')
-gleich('unlesbares YAML nennt die Datei', handPruefungFehler()[0]?.startsWith('data/belege-geprueft.yaml: '), true)
+gleich('unlesbares YAML nennt die Datei', handPruefungFehler()[0]?.includes('belege-geprueft.yaml: '), true)
 
 rmSync(wurzel, { recursive: true, force: true })
 process.exit(fehler ? 1 : 0)

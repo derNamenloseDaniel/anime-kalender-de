@@ -667,6 +667,7 @@ pipeline/check-neue-quellen-lauf.ts
 pipeline/check-neue-quellen-lib.ts
 pipeline/check-neuigkeiten-panel.ts
 pipeline/check-news-altbestand.ts
+pipeline/check-bakugan-seite.ts
 pipeline/check-news-beleg-termin.ts
 pipeline/check-rueckkehr-bleibt.ts
 pipeline/check-news-disc-quelle-bau.ts
@@ -1272,6 +1273,7 @@ tools/daten-detektiv-regeln-meldungen.test.ts
 tools/daten-detektiv-regeln-zeit.test.ts
 tools/daten-detektiv-regeln-verpasst.test.ts
 tools/daten-detektiv-regeln-faellig.test.ts
+tools/rueckkehr-nachmessen.test.ts
 tools/daten-detektiv-regeln-geschichte.test.ts
 tools/daten-detektiv-regeln-ungemessen.test.ts
 tools/daten-detektiv-regeln-vollmeldung.test.ts

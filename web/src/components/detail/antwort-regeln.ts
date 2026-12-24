@@ -329,6 +329,7 @@ export function teilweiseHaupt(
   antwort: Extract<Antwort, { art: 'teilweise' }>,
   T: (k: string, v?: Record<string, string | number>) => string,
 ): string {
+  if (antwort.zurueck) return T('antwort.zurueckUngemessen', { quelle: antwort.zurueck })
   if (antwort.raus === undefined) return T('antwort.teilweiseOhneZahl')
   return antwort.gesamtBelegt ? T('antwort.teilweiseZahl', { raus: antwort.raus, gesamt: antwort.gesamt }) : T('detail.dubKopf', { n: antwort.raus })
 }
@@ -339,7 +340,7 @@ export function teilweiseNeben(
   T: (k: string, v?: Record<string, string | number>) => string,
 ): string {
   if (antwort.deFolgen) return T('antwort.deFolgenQuelle', { quelle: antwort.deFolgen.quelle.name, zitat: antwort.deFolgen.zitat })
-  return antwort.restBelegt ? '' : T('antwort.teilweiseNeben')
+  return antwort.restBelegt || antwort.zurueck ? '' : T('antwort.teilweiseNeben')
 }
 
 /**

@@ -511,6 +511,7 @@
   platform: netflix
   releaseType: batch
   dateMeaning: available-from
+  rueckkehr: true # Artikel: „war in der Vergangenheit bereits verfügbar und ist nun in das Netflix-Programm zurückgekehrt“
   schedule: { firstEpisodeDate: "2026-12-18", episodeCount: 24 }
   platformUrl: https://www.netflix.com/title/70302573
   hinweis: "Zurück im Netflix-Angebot (24 Episoden laut Anime2You); früher schon verfügbar."
@@ -521,6 +522,7 @@
   platform: netflix
   releaseType: batch
   dateMeaning: available-from
+  rueckkehr: true # Artikel: „war in der Vergangenheit bereits verfügbar und ist nun in das Netflix-Programm zurückgekehrt“
   schedule: { firstEpisodeDate: "2026-12-18", episodeCount: 12 }
   platformUrl: https://www.netflix.com/title/70302573
   hinweis: "Zurück im Netflix-Angebot; Netflix führt War of Underworld und Part 2 in einer Staffel mit 23 Episoden laut Anime2You (12 plus 11), dieser Teil hat 12."
@@ -531,6 +533,7 @@
   platform: netflix
   releaseType: batch
   dateMeaning: available-from
+  rueckkehr: true # Artikel: „war in der Vergangenheit bereits verfügbar und ist nun in das Netflix-Programm zurückgekehrt“
   schedule: { firstEpisodeDate: "2026-12-18", episodeCount: 11 }
   platformUrl: https://www.netflix.com/title/70302573
   hinweis: "Zurück im Netflix-Angebot; Teil der Netflix-Staffel „Alicization – War of Underworld“ mit 23 Episoden laut Anime2You (12 plus 11), dieser Teil hat 11."

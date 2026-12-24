@@ -52,7 +52,7 @@ export function terminPillen(rs: Release[], title: Title, releases: Release[], t
 
 type Sortiert = ReturnType<typeof sortiereNachZugang>
 type StreamWeg = Sortiert[number]['streamWege'][number]
-type FolgenAngabeFuer = (s: { platform?: string; url?: string; nurFolge?: number; dubRanges?: StreamLink['dubRanges']; dub?: boolean; fenster?: StreamLink['fenster'] } | undefined) => string
+type FolgenAngabeFuer = (s: { platform?: string; url?: string; nurFolge?: number; dubRanges?: StreamLink['dubRanges']; dub?: boolean; nachzumessen?: true; fenster?: StreamLink['fenster'] } | undefined) => string
 
 /** Die Zeilen unter „Stream" im Antwortkasten (Anbieter, Ausgaben ohne Deutsch, Bezugswege, Termine, TV). */
 export function streamZeilen({ sortiertNachZugang, title, t, today, folgenAngabeFuer, dubZeilen, streamReleases, releases, tvVorbei, staffeln, jetzt }: {

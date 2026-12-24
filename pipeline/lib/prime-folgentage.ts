@@ -66,13 +66,16 @@ function abstand(belegt: Record<number, string>, tage: Record<number, string>): 
   return ([0, -1] as const).find((v) => paare.every(([n, tag]) => addDays(tage[Number(n)]!, v) === tag))
 }
 
-/** Trägt die gemessenen Tage als beobachtet ein (`schedule.observed`); schon Beobachtetes bleibt. Liefert je geändertem Release eine Logzeile. */
-export function setzeFolgentage(releases: Release[], folgentage: Folgentage): string[] {
+/**
+ * Trägt die gemessenen Tage als beobachtet ein (`schedule.observed`); schon Beobachtetes bleibt. Liefert je geändertem Release eine Logzeile.
+ * `adresse`: Ein automatischer Termin trägt im Bau noch keine eigene Adresse (die kommt erst beim Schreiben), dann zählt die des Weges.
+ */
+export function setzeFolgentage(releases: Release[], folgentage: Folgentage, adresse: (r: Release) => string | undefined = (r) => r.platformUrl): string[] {
   const gesetzt: string[] = []
   for (const r of releases) {
     if (r.platform !== 'primevideo' || r.releaseType !== 'weekly') continue
     const s = r.schedule
-    const seite = folgentage[seitenAsin(r.platformUrl) ?? '']
+    const seite = folgentage[seitenAsin(adresse(r)) ?? '']
     if (!seite || !s.firstEpisodeDate) continue
     const versatz = abstand({ [s.firstEpisodeNumber ?? 1]: s.firstEpisodeDate, ...s.observed }, seite.tage)
     if (versatz === undefined) continue

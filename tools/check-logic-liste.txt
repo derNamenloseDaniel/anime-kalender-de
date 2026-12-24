@@ -1292,4 +1292,5 @@ tools/titel-geschichte-panel.test.tsx
 tools/bestand-nennt-titel.test.ts
 pipeline/check-sprache-offen.ts
 pipeline/check-prime-folgentage.ts
+pipeline/check-prime-folgentage-bau.ts
 pipeline/check-adn-ungeklaert.ts

@@ -57,7 +57,7 @@ export function sammlerAuswahl(commits) {
 export const sammlerDateien = (commits) => sammlerAuswahl(commits).dateien
 
 /** Jeder Sammler-Lauf stempelt diese Datei: sie bindet keine Läufe aneinander und bleibt stehen, wenn nur einzelne zurückgehen. */
-const STEMPEL = 'data/source-health.json'
+export const STEMPEL = 'data/source-health.json'
 
 /** Die Commits (neueste zuerst) nach der letzten Rücknahme: Davor ist keine Ursache mehr zu suchen, die Rücknahme ging nur mit grünem Bau hinaus. */
 const seitRuecknahme = (commits) => {

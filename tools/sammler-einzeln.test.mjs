@@ -17,7 +17,7 @@ const wurzel = fs.mkdtempSync(path.join(os.tmpdir(), 'szn-einzeln-'))
 const git = (cwd, ...a) => execFileSync('git', ['-c', 'commit.gpgsign=false', '-c', 'maintenance.auto=false', ...a], { cwd, encoding: 'utf8', windowsHide: true, timeout: 30000 }).trim()
 const lies = (cwd, datei) => (fs.existsSync(path.join(cwd, datei)) ? fs.readFileSync(path.join(cwd, datei), 'utf8') : 'fehlt')
 
-const STEMPEL = ['data', 'source-health.json'].join('/')
+const { STEMPEL } = szn
 const MARKEN = 'data/marken.json'
 const FUNDE = 'data/funde.json'
 const LESESTAND = 'data/lesestand.json'

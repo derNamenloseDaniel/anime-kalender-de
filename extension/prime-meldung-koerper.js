@@ -191,6 +191,46 @@
    * das abgleichen lässt.
    */
   /*
+    **Ein gti-Auftrag nennt keine Seite** (24.12.2026, The Detective Is Already Dead): `kennungAus` ist dort leer,
+    und jede Staffel, die der Durchgang besuchte, trug die Kennung des Auftrags. Verglichen wird die Staffelnummer
+    aus dem Auftragsnamen mit der der Seite; nennt Seite oder Name keine, gilt nur die Seite, auf der die
+    Weiterleitung ankam. Die gti der Seite taugt nicht: Sie ist eine andere als die des Auftrags.
+  */
+  const GTI_AUFTRAG = /[?&]gti=(amzn1\.dv\.gti\.[a-z0-9-]+)/
+  const GTI_LANDUNG = 'ak-prime-gti-landung:'
+
+  function auftragsStaffel(eintrag) {
+    const namen = [eintrag?.titel, ...(eintrag?.eintraege ?? []).map((e) => e?.name)]
+    for (const name of namen) {
+      const n = /(?:Staffel|Season)\s*(\d+)|\b(\d{1,2})(?:st|nd|rd|th) Season/i.exec(name ?? '')
+      if (n) return Number(n[1] ?? n[2])
+    }
+    return null
+  }
+
+  function fremdeStaffelBeiGti(eintrag, hierKennung, staffelNummer) {
+    const gti = GTI_AUFTRAG.exec(eintrag?.url ?? '')?.[1]
+    if (!gti) return false
+    const soll = auftragsStaffel(eintrag)
+    const ist = staffelNummer()
+    if (soll !== null && Number.isFinite(ist)) return soll !== ist
+    return !hierKennung || sessionStorage.getItem(GTI_LANDUNG + gti) !== hierKennung
+  }
+
+  /* Läuft beim Laden: `amazon.js` hat vor dem Sprung die gti gemerkt, hier steht, wo er ankam. */
+  function gtiLandungMerken() {
+    try {
+      if (!/[?&]ref_=atv_dl_rdr\b/.test(location.search)) return
+      const sprung = JSON.parse(sessionStorage.getItem('ak-prime-gti-sprung') ?? 'null')
+      const seite = /\/(?:dp|detail)\/([A-Z0-9]{10,32})/.exec(location.pathname)?.[1]
+      if (seite && sprung && Date.now() - sprung.zeit < 120000) sessionStorage.setItem(GTI_LANDUNG + sprung.kennung, seite)
+    } catch {
+      /* Ohne Speicher bleibt nur die Staffelnummer. */
+    }
+  }
+  gtiLandungMerken()
+
+  /*
     **Unsere Titel-Kennung geht mit — sie loest die Zuordnung.**
 
     Gemessen am 28.08.2026: Von 67 gemeldeten Adressen liess sich
@@ -213,7 +253,7 @@
     Werke an derselben Adresse, entscheidet nicht der erste Treffer,
     sondern der Bau über die Folgentitel.
   */
-  function titelId({ eintrag, asin, kennungAus, suchauftrag }) {
+  function titelId({ eintrag, asin, kennungAus, suchauftrag, staffelNummer }) {
     try {
       /*
         **Nach einem Staffelwechsel gilt die Kennung des Auftrags nicht mehr**
@@ -224,6 +264,7 @@
       const hierKennung = String(asin() ?? '')
       const auftragsSeite = kennungAus(eintrag?.url ?? '') ?? suchauftrag()?.zielAsin ?? null
       if (hierKennung && auftragsSeite && auftragsSeite !== hierKennung) return null
+      if (fremdeStaffelBeiGti(eintrag, hierKennung, staffelNummer)) return null
       if (eintrag?.id != null) return eintrag.id
       const ids = [...new Set((eintrag?.eintraege ?? []).map((e) => e?.id).filter((x) => x != null))]
       if (ids.length === 1) return ids[0]

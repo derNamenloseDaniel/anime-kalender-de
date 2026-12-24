@@ -1,0 +1,126 @@
+name: Newsletter-Programm ausliefern
+
+# **Der Newsletter-Worker kommt ohne Daniel auf den Server** (24.12.2026; Anlass: Daniel „F193 ja - permanent lösen“).
+#
+# Bis dahin lieferte der Dirigent ihn lokal mit `wrangler deploy` aus. Der Auto-Modus sperrte den Befehl, die Mails hingen der Seite hinterher.
+# Jetzt laufen Prüfung und Freigabe über PR, Prüfer und Zug; ausgeliefert wird hier, nach dem Merge. Es geht dabei keine Mail raus.
+#
+# **Auslöser nur `push` auf `main` mit Pfad**: Quelltext und Konfiguration des Workers und `shared/`, aus dem er sich bedient. Kein PR und kein
+# `workflow_dispatch` (beides lieferte ungeprüften Code aus). `worker/migrations/**` fehlt mit Absicht: dafür gibt es `d1-migrationen.yml`.
+#
+# **Reihenfolge der Tore** (Urteilsstelle: `tools/newsletter-ausliefern.mjs`):
+#   1. Veraltet? Hat `main` inzwischen neueren Worker-Code, liefert dieser Lauf nichts aus; der jüngere Push bringt den neuen Stand.
+#   2. `check:worker` auf genau diesem Stand.
+#   3. Keine offene D1-Migration. Ein Worker, der eine fehlende Spalte liest, ist schlimmer als ein später Worker: Kommt die Migration im selben
+#      Push, spielt `d1-migrationen.yml` sie nebenher ein; hier wird bis zu 12 Minuten gewartet, danach ist der Lauf rot und nichts ausgeliefert.
+#   4. Ausliefern, dann Probe an `/health`. Antwortet der Dienst nicht, geht es auf die vorige Fassung zurück, und der Lauf ist rot:
+#      Im Worker laufen auch der Wecker und die Annahme der Meldungen.
+# Rot zeigt sich in der Statusanzeige (Schritt „Befund melden“, wie `d1-migrationen.yml`).
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'worker/src/**'
+      - 'worker/wrangler.toml'
+      - 'worker/tsconfig.json'
+      - 'shared/**'
+
+permissions:
+  contents: read
+
+# Wartet schon ein Lauf, ersetzt ihn der jüngere: der bringt den neueren Stand mit. Ein laufender wird nie abgebrochen.
+concurrency:
+  group: newsletter-ausliefern
+  cancel-in-progress: false
+
+jobs:
+  ausliefern:
+    runs-on: ubuntu-latest
+    # Mehr als die Summe der Schrittfristen: Ein Abbruch durch diese Frist gilt nicht als `failure()`, der Befund bliebe aus.
+    timeout-minutes: 50
+    env:
+      # `CI=true`: `wrangler` fragt sonst interaktiv nach.
+      CI: 'true'
+    steps:
+      # Voller Verlauf: „Veraltet?“ vergleicht diesen Stand mit dem jüngsten `main`.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Veraltet?
+        id: veraltet
+        shell: bash
+        run: |
+          git fetch --quiet origin main
+          git diff --name-only "$GITHUB_SHA" origin/main -- worker/src worker/wrangler.toml worker/tsconfig.json shared > neuer.txt
+          node tools/newsletter-ausliefern.mjs veraltet neuer.txt | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ -s neuer.txt ]; then echo "veraltet=ja" >> "$GITHUB_OUTPUT"; else echo "veraltet=nein" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Abhängigkeiten
+        if: steps.veraltet.outputs.veraltet == 'nein'
+        timeout-minutes: 5
+        run: npm ci --ignore-scripts
+
+      - name: Prüfungen des Workers
+        if: steps.veraltet.outputs.veraltet == 'nein'
+        timeout-minutes: 8
+        run: npm run check:worker
+
+      # Der Token „anime-kalender-deploy“ trägt D1 und Workers Scripts (wie `d1-migrationen.yml` und `deploy.yml`); die Konto-Kennung ist kein Geheimnis.
+      - name: Keine offene Migration
+        if: steps.veraltet.outputs.veraltet == 'nein'
+        timeout-minutes: 15
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 567f5e28368c5bbcfeffad3e674b02ab
+        run: node tools/newsletter-ausliefern.mjs migrationen
+
+      - name: Ausliefern
+        if: steps.veraltet.outputs.veraltet == 'nein'
+        timeout-minutes: 5
+        shell: bash
+        working-directory: worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 567f5e28368c5bbcfeffad3e674b02ab
+        run: npx wrangler deploy --config wrangler.toml --message "main ${GITHUB_SHA::10}"
+
+      - name: Probe (Dienst antwortet)
+        id: probe
+        if: steps.veraltet.outputs.veraltet == 'nein'
+        timeout-minutes: 4
+        run: node tools/newsletter-ausliefern.mjs probe
+
+      - name: Zurück auf die vorige Fassung
+        if: failure() && steps.probe.outcome == 'failure'
+        timeout-minutes: 5
+        shell: bash
+        working-directory: worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 567f5e28368c5bbcfeffad3e674b02ab
+        run: |
+          npx wrangler rollback --config wrangler.toml --yes --message "Probe nach ${GITHUB_SHA::10} gescheitert"
+          node ../tools/newsletter-ausliefern.mjs probe
+
+      # Wie `d1-migrationen.yml`: der Befund gehört in die Statusanzeige.
+      - name: Befund melden
+        if: failure()
+        shell: bash
+        env:
+          LAUF_TOKEN: ${{ secrets.LAUF_TOKEN }}
+        run: |
+          if [ -n "$LAUF_TOKEN" ]; then
+            jq -n --arg id "$GITHUB_RUN_ID" --arg repo "$GITHUB_REPOSITORY" --arg wf "$GITHUB_WORKFLOW" \
+              --arg url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+              '{lauf_id:$id,repo:$repo,workflow:$wf,zustand:"fehler",url:$url,zweck:"Bringt neuen Code des Newsletter-Programms nach dem Merge auf den Server",ziel:"Programm auf dem Stand von main, Dienst antwortet",notiz:"Nicht ausgeliefert oder zurückgenommen — Einzelheiten im Protokoll"}' > /tmp/befund.json
+            curl -sS --max-time 10 -X POST "https://newsletter.animekalender.workers.dev/lauf" \
+              -H "Content-Type: application/json" -H "X-Lauf-Token: $LAUF_TOKEN" \
+              --data-binary @/tmp/befund.json > /dev/null \
+              || echo "Meldung an die Statusanzeige fehlgeschlagen — der rote Lauf bleibt trotzdem sichtbar." # stumm: Die Meldung ist Zugabe, der rote Lauf bleibt in Actions sichtbar
+          fi

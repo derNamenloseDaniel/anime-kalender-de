@@ -105,6 +105,7 @@
         "delta-wache.yml",
         "deploy.yml",
         "meldungskopie.yml",
+        "newsletter-ausliefern.yml",
         "refresh-data.yml",
         "refresh-hourly.yml",
         "refresh-weekly.yml",
@@ -386,12 +387,13 @@
     {
       "id": "CLOUDFLARE_API_TOKEN",
       "ort": "github-secret",
-      "wofuer": "Cloudflare-API-Token „anime-kalender-deploy“ (D1, Workers Scripts, Account Settings) für die Verbrauchswache und den D1-Export der Meldungskopie (der Export braucht D1-Schreibrecht).",
+      "wofuer": "Cloudflare-API-Token „anime-kalender-deploy“ (D1, Workers Scripts, Account Settings) für die Verbrauchswache, das Ausliefern des Newsletter-Workers und den D1-Export der Meldungskopie (der Export braucht D1-Schreibrecht).",
       "workflows": [
         "d1-migrationen.yml",
         "d1-verbrauch.yml",
         "deploy.yml",
-        "meldungskopie.yml"
+        "meldungskopie.yml",
+        "newsletter-ausliefern.yml"
       ],
       "gueltig": {
         "text": "Kein Ablaufdatum: Das Token „anime-kalender-deploy“ hat im Cloudflare-Dashboard keine Ablaufspalte gefüllt, Status aktiv (abgelesen von Daniel am 09.10.2026)",
@@ -402,7 +404,7 @@
         "art": "handgriff",
         "text": "Im Cloudflare-Dashboard Roll, danach alle Stellen nachziehen (Wert in my_secrets.md)"
       },
-      "folge": "Verbrauchswache der Datenbank wird rot; der Newsletter-Worker bleibt unberührt; die Auslieferung des Web-Workers im Deploy meldet FEHLER (Pages bleibt live)."
+      "folge": "Verbrauchswache der Datenbank wird rot; der Newsletter-Worker läuft weiter, bekommt aber keinen neuen Code; die Auslieferung des Web-Workers im Deploy meldet FEHLER (Pages bleibt live)."
     },
     {
       "id": "CLOUDFLARE_ANALYTICS_TOKEN",

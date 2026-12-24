@@ -2,11 +2,12 @@
  * Wächter zum Betreff der Digest-Mail (N-37/N-59, 10.12.2026): `digestBetreff()` entscheidet, was Nutzer im Postfach
  * als Erstes lesen. Vorher waren nur „jetzt auch bei“ (ein Anbieter), Finale und die Tagesfassung getestet; hier ist
  * jeder Zweig und die Reihenfolge der Vorrangregel festgenagelt: Neuzugang vor weiterem Anbieter vor Finale vor
- * TV-Premiere vor Favoriten-Folgen vor Sammelzeile. Feste Fixtures, kein echter Titel, kein Datum. Läuft in `check:logic`.
+ * TV-Premiere vor Favoriten-Folgen vor Sammelzeile. Unbelegtes (`sprache`) zählt nicht als Synchro und ist in der Textfassung gekennzeichnet. Feste Fixtures, kein echter Titel, kein Datum. Läuft in `check:logic`.
  */
 import type { ReleaseEvent } from '../shared/types.ts'
 import { digestBetreff } from '../worker/src/digest-kopf.ts'
-import type { NeuMitSynchro } from '../worker/src/templates.ts'
+import { digestMail, type NeuMitSynchro } from '../worker/src/templates.ts'
+import { wiederholungsText } from '../worker/src/mail-abschnitte.ts'
 
 let fehler = 0
 function gleich(name: string, ist: string, soll: string): void {
@@ -17,7 +18,7 @@ function gleich(name: string, ist: string, soll: string): void {
 
 const neuer = (id: number, name: string): NeuMitSynchro => ({ id, name, slug: `t${id}`, seit: '2026-12-01' }) as NeuMitSynchro
 const ev = (id: string, name: string, extra: Partial<ReleaseEvent> = {}): ReleaseEvent =>
-  ({ id, releaseSlug: `r-${id}`, titleId: 1, name, date: '2026-12-10', releaseType: 'stream', platform: 'crunchyroll', ...extra }) as ReleaseEvent
+  ({ id, releaseSlug: `r-${id}`, titleId: 1, name, date: '2026-12-10', releaseType: 'weekly', platform: 'crunchyroll', ...extra }) as ReleaseEvent
 
 type Eingabe = Parameters<typeof digestBetreff>[0]
 const leer: Eingabe = { neu: [], neuGemerkt: [], neuAusReihe: [], auchBei: [], mine: [], rest: [], meine: [], events: [], frequency: 'daily' }
@@ -93,6 +94,27 @@ gleich('wöchentlich, drei Releases', betreff({ frequency: 'weekly', events: [fo
 gleich('wöchentlich, kein Release: Mehrzahl', betreff({ frequency: 'weekly' }), 'Diese Woche mit deutscher Synchro: 0 Releases')
 gleich('täglich, kein Release: Mehrzahl', betreff({}), 'Heute mit deutscher Synchro: 0 Releases')
 gleich('wöchentlich mit Favoriten-Folge: Favoriten-Zeile, nicht Wochenzeile', betreff({ frequency: 'weekly', mine: [folge1], meine: [folge1], events: [folge1] }), '1 Folge deiner Favoriten')
+
+// 7. Nur belegte Termine zählen als Synchro; `sprache` (offen, erwartet) ist unbelegt
+const offen = ev('o1', 'Offene Serie', { sprache: 'offen' })
+const erwartet = ev('e1', 'Erwartete Serie', { sprache: 'erwartet' })
+gleich('täglich: offen und erwartet zählen nicht mit', betreff({ events: [folge1, offen, folge2, erwartet] }), 'Heute mit deutscher Synchro: 2 Releases')
+gleich('wöchentlich: ein belegter neben einem offenen', betreff({ frequency: 'weekly', events: [offen, folge1] }), 'Diese Woche mit deutscher Synchro: 1 Release')
+gleich('täglich: nur ein offener, kein Wort von Synchro', betreff({ events: [offen] }), 'Heute im Kalender: 1 Release')
+gleich('wöchentlich: nur unbelegte, kein Wort von Synchro', betreff({ frequency: 'weekly', events: [offen, erwartet] }), 'Diese Woche im Kalender: 2 Releases')
+
+// 8. Textfassung und TV-Wiederholungen kennzeichnen Unbelegtes wie die HTML-Zeile
+const textZeile = (e: ReleaseEvent) =>
+  digestMail([e], 'daily', 'https://anime-kalender.de/', 'https://x/u', {}).text.split('\n').find((z) => z.startsWith('  - ')) ?? ''
+gleich('Text: offen', textZeile(offen), '  - Offene Serie, Crunchyroll — Synchro offen')
+gleich('Text: erwartet', textZeile(erwartet), '  - Erwartete Serie, Crunchyroll — Synchro erwartet')
+gleich('Text: belegt ohne Zusatz', textZeile(folge1), '  - Folge Eins, Crunchyroll')
+const wdh = wiederholungsText([
+  ev('w1', 'Alte Serie', { platform: 'tv', sender: 'Sender A', sprache: 'offen' }),
+  ev('w2', 'Belegte Serie', { platform: 'tv', sender: 'Sender B' }),
+]).split('\n')
+gleich('TV-Wiederholung: offen gekennzeichnet', String(wdh.find((z) => z.includes('Alte Serie'))?.includes('Sender A · Synchro offen')), 'true')
+gleich('TV-Wiederholung: belegt ohne Zusatz', String(wdh.find((z) => z.includes('Belegte Serie'))?.includes('Synchro')), 'false')
 
 if (fehler) {
   console.error(`${fehler} Fehler`)

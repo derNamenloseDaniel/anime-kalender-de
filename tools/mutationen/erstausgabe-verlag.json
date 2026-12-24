@@ -1595,13 +1595,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:120 || → &&",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:121 || → &&",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "r.erstausgabe || !istErstausgabe(r, titles.get(r.titleId), jeTitel.get(r.titleId) ?? [], handNein, pruefungen)",
         "ersetze": "r.erstausgabe && !istErstausgabe(r, titles.get(r.titleId), jeTitel.get(r.titleId) ?? [], handNein, pruefungen)",
-        "zeile": 120
+        "zeile": 121
       }
     ],
     "tests": [
@@ -1609,13 +1609,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:120 Argumente getauscht istErstausgabe",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:121 Argumente getauscht istErstausgabe",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "istErstausgabe(r, titles.get(r.titleId), jeTitel.get(r.titleId) ?? [], handNein, pruefungen)",
         "ersetze": "istErstausgabe(titles.get(r.titleId), r, jeTitel.get(r.titleId) ?? [], handNein, pruefungen)",
-        "zeile": 120
+        "zeile": 121
       }
     ],
     "tests": [
@@ -1623,13 +1623,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:120 Parameter am Aufrufort entfernt istErstausgabe (1. von 5)",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:121 Parameter am Aufrufort entfernt istErstausgabe (1. von 5)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "istErstausgabe(r, titles.get(r.titleId), jeTitel.get(r.titleId) ?? [], handNein, pruefungen)",
         "ersetze": "istErstausgabe(titles.get(r.titleId), jeTitel.get(r.titleId) ?? [], handNein, pruefungen)",
-        "zeile": 120
+        "zeile": 121
       }
     ],
     "tests": [
@@ -1637,13 +1637,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:120 Parameter am Aufrufort entfernt istErstausgabe (2. von 5)",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:121 Parameter am Aufrufort entfernt istErstausgabe (2. von 5)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "istErstausgabe(r, titles.get(r.titleId), jeTitel.get(r.titleId) ?? [], handNein, pruefungen)",
         "ersetze": "istErstausgabe(r, jeTitel.get(r.titleId) ?? [], handNein, pruefungen)",
-        "zeile": 120
+        "zeile": 121
       }
     ],
     "tests": [
@@ -1651,13 +1651,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:120 Parameter am Aufrufort entfernt istErstausgabe (3. von 5)",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:121 Parameter am Aufrufort entfernt istErstausgabe (3. von 5)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "istErstausgabe(r, titles.get(r.titleId), jeTitel.get(r.titleId) ?? [], handNein, pruefungen)",
         "ersetze": "istErstausgabe(r, titles.get(r.titleId), handNein, pruefungen)",
-        "zeile": 120
+        "zeile": 121
       }
     ],
     "tests": [
@@ -1665,13 +1665,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:120 Parameter am Aufrufort entfernt istErstausgabe (4. von 5)",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:121 Parameter am Aufrufort entfernt istErstausgabe (4. von 5)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "istErstausgabe(r, titles.get(r.titleId), jeTitel.get(r.titleId) ?? [], handNein, pruefungen)",
         "ersetze": "istErstausgabe(r, titles.get(r.titleId), jeTitel.get(r.titleId) ?? [], pruefungen)",
-        "zeile": 120
+        "zeile": 121
       }
     ],
     "tests": [
@@ -1679,13 +1679,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:120 Parameter am Aufrufort entfernt istErstausgabe (5. von 5)",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:121 Parameter am Aufrufort entfernt istErstausgabe (5. von 5)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "istErstausgabe(r, titles.get(r.titleId), jeTitel.get(r.titleId) ?? [], handNein, pruefungen)",
         "ersetze": "istErstausgabe(r, titles.get(r.titleId), jeTitel.get(r.titleId) ?? [], handNein)",
-        "zeile": 120
+        "zeile": 121
       }
     ],
     "tests": [
@@ -1693,13 +1693,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:120 Parameter am Aufrufort entfernt titles.get (1. von 1)",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:121 Parameter am Aufrufort entfernt titles.get (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "titles.get(r.titleId)",
         "ersetze": "titles.get()",
-        "zeile": 120
+        "zeile": 121
       }
     ],
     "tests": [
@@ -1707,13 +1707,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:120 Parameter am Aufrufort entfernt jeTitel.get (1. von 1)",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:121 Parameter am Aufrufort entfernt jeTitel.get (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "jeTitel.get(r.titleId)",
         "ersetze": "jeTitel.get()",
-        "zeile": 120
+        "zeile": 121
       }
     ],
     "tests": [

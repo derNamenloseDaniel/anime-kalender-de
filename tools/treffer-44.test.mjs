@@ -80,7 +80,7 @@ function messen(auswahl) {
     let flaeche = { x: r.left, y: r.top + scrollY, w: r.width, h: r.height }
     if (eigene) {
       const rahmen = getComputedStyle(traeger)
-      const m = s.transform === 'none' ? { m41: 0, m42: 0 } : new DOMMatrix(s.transform)
+      const m = s.transform === 'none' ? { m41: 0, m42: 0 } : new globalThis.DOMMatrix(s.transform)
       flaeche = { x: r.left + parseFloat(rahmen.borderLeftWidth) + parseFloat(s.left) + m.m41, y: r.top + scrollY + parseFloat(rahmen.borderTopWidth) + parseFloat(s.top) + m.m42, w: parseFloat(s.width), h: parseFloat(s.height) }
     }
     return { name: (el.getAttribute('aria-label') || el.textContent).trim().slice(0, 30), h: lauf(0, -1) + lauf(0, 1), w: lauf(-1, 0) + lauf(1, 0), flaeche }

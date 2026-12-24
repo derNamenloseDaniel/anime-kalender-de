@@ -135,7 +135,8 @@ const CARTOONS: Fall[] = [
     pruefung: 'pipeline/check-cartoon-wege-bestand.ts',
     dateien: {
       'data/cartoons.json': {},
-      'data/dub-confirmed.yaml': [],
+      /* 7 ist belegt; sein Bereich reicht aber über die Staffel hinaus. */
+      'data/dub-confirmed.yaml': [{ anilistId: -900007, platform: 'disneyplus', url: 'https://disneyplus.example/serie', dub: true, checkedAt: '2026-11-01' }],
       'data/cartoon-staffeln-pruefliste.json': [{ titleId: -900002 }],
       [`${D}cartoons.json`]: [
         titel(-900001, { staffeln, staffelnQuelle: 'justwatch', streams: [weg('disneyplus', { teilBereich: { von: 1, bis: 11 }, ...JUSTWATCH }), weg('disneyplus', { teilBereich: { von: 12, bis: 21 } })] }),
@@ -144,10 +145,11 @@ const CARTOONS: Fall[] = [
         titel(-900004, { staffeln, staffelnQuelle: 'justwatch', streams: [weg('disneyplus', { teilBereich: { von: 1, bis: 21 } })] }),
         titel(-900005, { streams: [weg('netflix', { dub: true })] }),
         titel(-900006, { streams: [weg('netflix', { dubQuelle: 'justwatch', dubStand: 'gestern', dubHintOnly: true })] }),
-        titel(-900007, { streams: [weg('netflix')] }),
+        titel(-900007, { staffeln, streams: [weg('disneyplus', { teilBereich: { von: 1, bis: 21 }, dub: true, dubRanges: [deutsch(1, 22)] })] }),
+        titel(-900008, { streams: [weg('netflix')] }),
       ],
     },
-    marken: [-900002, -900003, -900004, -900005, -900006],
+    marken: [-900002, -900003, -900004, -900005, -900006, -900007],
   },
   {
     pruefung: 'pipeline/check-cartoon-wege-falten-bestand.ts',

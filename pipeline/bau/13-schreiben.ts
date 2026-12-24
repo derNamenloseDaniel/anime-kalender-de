@@ -37,6 +37,7 @@ import { ergaenzeDeutscheFolgenzahl } from './deutsche-folgenzahl-einbinden.ts'
 import { jwNeinAnSeite } from './kanal-erbt-anbieter.ts'
 import { tonDerKanalWege } from './deutsch-nicht-gegen-sprach-termin.ts'
 import { kennzeichneBelegeAusDateien } from './beleg-art-laden.ts'
+import { bereinigeCrFolgenwege } from '../lib/cr-folgenweg.ts'
 import { schliesseSpaeteLuecken } from './urteil-schliesst-luecken.ts'
 import { streicheGesperrteBelegeImBau } from './gesperrte-belege-streichen.ts'
 import { uebernehmeSpaeteBefunde } from './offene-befunde-spaet.ts'
@@ -115,6 +116,7 @@ export function schreibeDatensatz({
 
   tonDerKanalWege(allTitles, releases, jwNeinAnSeite())
   kennzeichneBelegeAusDateien(allTitles, motnTon, releases)
+  bereinigeCrFolgenwege(allTitles, verweiseEntfernt) // erst hier stehen dub und dubBeleg
   streicheGesperrteBelegeImBau(allTitles)
   streicheKuenftigeErstausgabeImBau(allTitles)
   setzeSpaetestensSeit(allTitles, roheHandbelege())

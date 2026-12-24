@@ -62,7 +62,7 @@ assert.equal(verdachtHinweis({ ungemessen: { folgen: 3 } }), 'Läuft noch: 3 Fol
 assert.deepEqual(antwortAb(fall(serie(), [beleg('2026-10-24')])), { antwortAb: '2026-11-14' })
 
 /* Kreislauf über die echte Kette, mit heutigem Tag: steht auf der Liste, eine Meldung von heute nimmt ihn herunter. */
-const heute = todayIso()
+const heute = todayIso() // uhr-echt: verdachtsfaelle liest selbst den heutigen Tag
 /* Je Aufruf ein frischer Ordner: `regeln()` merkt sich die Regeldatei je Wurzel. */
 function liste(checkedAt, erweitert, erbeten = []) {
   const wurzel = mkdtempSync(join(tmpdir(), 'ungemessen-'))

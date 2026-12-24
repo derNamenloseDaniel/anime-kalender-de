@@ -1,12 +1,13 @@
 // Test für tools/wissensbaum-erhalt.mjs: Inventur, Satzabgleich je Datei samt Ausnahmen, Verweisgrammatik und
 // Erreichbarkeit, Prozessfälle; dazu die echten Paare (alte bauer.md bzw. pruefer.md gegen Kern plus Blätter) in einer
 // Wegwerf-Kopie mit den Mutanten des Prüfers aus Runde 1 (PR 5721). Größen prüft `tools/wissensbaum-pruefen.mjs`.
+// Das Soll der echten Paare sind Mengen aus den Vorher-Zeilen, keine gepflegten Zahlen (Issue 5773).
 import assert from 'node:assert/strict'
-import { cpSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, mkdtempSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { basename, join } from 'node:path'
 import { spawnSync } from 'node:child_process'
-import { erreichbarkeit, inventur, saetze, vergleiche, verweise } from './wissensbaum-erhalt.mjs'
+import { erreichbarkeit, inventur, normalisiere, saetze, vergleiche, verweise } from './wissensbaum-erhalt.mjs'
 
 const WERKZEUG = join(import.meta.dirname, 'wissensbaum-erhalt.mjs')
 const REPO = join(import.meta.dirname, '..')
@@ -192,19 +193,67 @@ function prozessFaelle() {
   }
 }
 
+/** Sollmenge = Sätze der Vorher-Datei: fehlt ohne Ausnahme (`verloren`), Ausnahme ohne Lücke (`veraltet`). */
+function satzMengen(vorher, texte, ausnahmen) {
+  const neu = texte.map(normalisiere)
+  const soll = saetze(vorher).liste
+  const fehlend = new Set(soll.filter((s) => !neu.some((n) => n.includes(s))))
+  const erlaubt = new Set(ausnahmen.map((a) => normalisiere(a.satz).trim()))
+  return { verloren: [...fehlend].filter((s) => !erlaubt.has(s)), veraltet: [...erlaubt].filter((s) => !fehlend.has(s)) }
+}
+
+/** Dateien eines Paars unter `w`: Vorher-Text, Kern, Blätter (ohne INDEX.md) und Ausnahmen laut Aufrufargumenten. */
+function paarDateien(w, args) {
+  const pfad = (name) => join(w, args[args.indexOf(name) + 1])
+  const lies = (p) => readFileSync(p, 'utf8')
+  const blaetter = readdirSync(pfad('--baum'), { recursive: true })
+    .filter((n) => n.endsWith('.md') && basename(n) !== 'INDEX.md')
+    .map((n) => lies(join(pfad('--baum'), n)))
+  return { vorher: lies(pfad('--vorher')), texte: [lies(pfad('--kern')), ...blaetter], blaetter: blaetter.length, ausnahmen: JSON.parse(lies(pfad('--ausnahmen'))) }
+}
+
+/** Grünes Paar: keine Zeile verloren (jede fehlende steht mit Namen im Fund), Schlusszeile aus den Quellen abgeleitet. */
+function pruefePaar(w, args, r) {
+  const { vorher, texte, blaetter, ausnahmen } = paarDateien(w, args)
+  assert.deepEqual(satzMengen(vorher, texte, ausnahmen), { verloren: [], veraltet: [] }, 'Sätze der Vorher-Datei')
+  assert.equal(r.status, 0, r.stdout + r.stderr)
+  const { liste, kurz } = saetze(vorher)
+  const erlaubt = new Set(ausnahmen.map((a) => normalisiere(a.satz).trim()))
+  const inv = inventur(vorher)
+  const voll = (n) => `${n}/${n}`
+  assert.ok(liste.length && blaetter && inv.pfade.size, `${args[1]}: Vorher-Datei oder Baum leer gelesen`)
+  const zeile =
+    `Erhalt: Sätze ${liste.filter((s) => !erlaubt.has(s)).length}/${liste.length} (${ausnahmen.length} Ausnahmen, ${kurz} kurz), ` +
+    `K ${voll(inv.k.size)}, Lehre ${voll(inv.lehre.size)}, Pfade ${voll(inv.pfade.size)}; Blätter ${voll(blaetter)} verwiesen; Kern ${texte[0].length} Zeichen`
+  assert.equal(r.stdout.trimEnd(), zeile)
+}
+
+/** Menge statt Zahl: ein Verlust fällt auch auf, wenn gleich viele Sätze dazukommen; je Rolle zwei Glieder. */
+function mengenFaelle() {
+  const [a, b, c, d] = ['eins', 'zwei', 'drei', 'vier'].map((n) => `Der Satz ${n} ist lang genug für die Grenze.`)
+  const vorher = [a, b, c, d].join('\n')
+  const ersatz = 'Ein neuer Satz füllt die Lücke der Zahl auf.'
+  assert.deepEqual(satzMengen(vorher, [`${a}\n${ersatz}`, `**${c}**\n${ersatz}`], []), { verloren: [b, d], veraltet: [] }, 'beide Verluste mit Namen')
+  assert.deepEqual(satzMengen(vorher, [a, c], [{ satz: b }, { satz: `**${d}**` }]), { verloren: [], veraltet: [] }, 'Ausnahmen decken genau die Lücken')
+  assert.deepEqual(satzMengen(vorher, [a, b, c], [{ satz: a }, { satz: ersatz }, { satz: d }]), { verloren: [], veraltet: [a, ersatz] })
+  assert.deepEqual(satzMengen(vorher, [a, b], [{ satz: c }]), { verloren: [d], veraltet: [] }, 'eine Ausnahme deckt nur ihren Satz')
+}
+
 const WURZEL_ORDNER = ['kommunikation', 'dirigent', 'lernen', 'werkzeuge', 'betrieb', 'daten', 'bauen/regeln']
 const ECHT = ['--vorher', 'tools/wissensbaum/bauer-vorher.txt', '--kern', '.claude/agents/bauer.md', '--baum', '.claude/baum']
 const AUSNAHMEN = ['--ausnahmen', 'tools/wissensbaum/bauer-ausnahmen.json']
 
-/** Echtes Paar in eine Wegwerf-Wurzel kopieren, `aendern` darauf anwenden, Werkzeug dort fahren. */
-function echtLauf(aendern = () => {}) {
+/** Echtes Paar in eine Wegwerf-Wurzel kopieren, `aendern` darauf anwenden, Werkzeug dort fahren, `danach` vor dem Löschen. */
+function echtLauf(aendern = () => {}, danach = () => {}) {
   const w = mkdtempSync(join(tmpdir(), 'wb-echt-'))
   try {
     for (const p of ['tools/wissensbaum', '.claude/agents/bauer.md', '.claude/baum']) cpSync(join(REPO, p), join(w, p), { recursive: true })
     // Blätter des Prüfers und der Wurzel (S4) gehören zu ihren Paaren, sonst zählen sie hier als Waisen.
     for (const d of ['pruefen/pruefer', 'analyst', ...WURZEL_ORDNER]) rmSync(join(w, '.claude/baum', d), { recursive: true, force: true })
     aendern(w)
-    return lauf(w, ...ECHT, ...AUSNAHMEN)
+    const r = lauf(w, ...ECHT, ...AUSNAHMEN)
+    danach(w, r)
+    return r
   } finally {
     rmSync(w, { recursive: true, force: true })
   }
@@ -217,12 +266,8 @@ function ersetze(w, pfad, alt, neu) {
 }
 
 function echtesPaar() {
-  const gruen = echtLauf()
-  assert.equal(gruen.status, 0, gruen.stdout + gruen.stderr)
-  const m = /^Erhalt: Sätze 610\/615 \(5 Ausnahmen, 110 kurz\), K 63\/63, Lehre 24\/24, Pfade 136\/136; Blätter 42\/42 verwiesen; Kern (\d+) Zeichen$/m.exec(gruen.stdout)
-  assert.ok(m, gruen.stdout)
-  const ausnahmen = JSON.parse(readFileSync(join(REPO, 'tools/wissensbaum/bauer-ausnahmen.json'), 'utf8'))
-  assert.equal(ausnahmen.length, 5, 'drei Sätze aus A4 (PR 5721) und zwei aus Q7b (Prüfliste ohne Sortierpflicht) sind geändert')
+  echtLauf(undefined, (w, r) => pruefePaar(w, [...ECHT, ...AUSNAHMEN], r))
+  const lehren = inventur(readFileSync(join(REPO, 'tools/wissensbaum/bauer-vorher.txt'), 'utf8')).lehre.size
   const blattWeg = ['bauen/runden', 'bauen/patchnotes', 'bauen/rolle-und-grenzen', 'pruefen/testen/zusagen']
   for (const b of blattWeg) {
     const r = echtLauf((w) => rmSync(join(w, '.claude/baum', `${b}.md`)))
@@ -239,10 +284,11 @@ function echtesPaar() {
   })
   assert.equal(lehre.status, 1, 'Satz zu Lehre 284 gelöscht (die Inventur allein sieht es nicht: Lehre 284 steht auch anderswo)')
   assert.match(lehre.stdout, /^fehlt Satz: - Fremde Werte aus echter Ausgabe \(Lehre 284, 29\.11\.2026\): Vergleicht/m)
-  assert.match(lehre.stdout, /, Lehre 24\/24, /)
+  assert.ok(lehre.stdout.includes(`, Lehre ${lehren}/${lehren}, `), lehre.stdout)
   const ohneZeilen = echtLauf((w) => ersetze(w, '.claude/agents/bauer.md', '\nBlätter: ', '\nBlaetter: '))
   assert.equal(ohneZeilen.status, 1, 'alle „Blätter:“-Zeilen entfernt')
-  assert.match(ohneZeilen.stdout, /; Blätter 2\/42 verwiesen;/)
+  const [, nurIndex, gesamt] = /; Blätter (\d+)\/(\d+) verwiesen;/.exec(ohneZeilen.stdout).map(Number)
+  assert.ok(nurIndex > 0 && nurIndex < gesamt, ohneZeilen.stdout)
   const ohneAusloeser = echtLauf((w) => ersetze(w, '.claude/agents/bauer.md', 'B runden (nach dem Prüferurteil, vor dem Bericht)', 'B runden'))
   assert.equal(ohneAusloeser.status, 1)
   assert.match(ohneAusloeser.stdout, /^Verweis ohne Auslöser: B runden$/m)
@@ -257,40 +303,49 @@ function echtesPaar() {
   assert.match(ohneIndexZeile.stdout, /^Blatt ohne Verweis: \.claude\/baum\/pruefen\/testen\/beruehrt-1b\.md$/m)
   const ohneIndex = echtLauf((w) => rmSync(join(w, '.claude/baum/pruefen/testen/INDEX.md')))
   assert.equal(ohneIndex.status, 1, 'Index gelöscht')
-  assert.match(ohneIndex.stdout, /; Blätter 40\/42 verwiesen;/, 'ohne Index verweist nur der Kern')
-  return Number(m[1])
+  assert.ok(ohneIndex.stdout.includes(`; Blätter ${gesamt - nurIndex}/${gesamt} verwiesen;`), `ohne Index verweist nur der Kern: ${ohneIndex.stdout}`)
 }
 
 const PRUEFER = ['--vorher', 'tools/wissensbaum/pruefer-vorher.txt', '--kern', '.claude/agents/pruefer.md', '--baum', '.claude/baum/pruefen/pruefer', '--ausnahmen', 'tools/wissensbaum/pruefer-ausnahmen.json']
 
-/** Prüfer-Paar (S3) in einer Wegwerf-Wurzel: grün mit festen Zahlen, dazu drei Mutanten rot. */
+/** Prüfer-Paar (S3) in einer Wegwerf-Wurzel: grün gegen die Sollmenge, dazu drei Mutanten rot. */
 function prueferPaar() {
-  const fahre = (aendern = () => {}) => {
+  const fahre = (aendern = () => {}, danach = () => {}) => {
     const w = mkdtempSync(join(tmpdir(), 'wb-pruefer-'))
     try {
       for (const p of ['tools/wissensbaum', '.claude/agents/pruefer.md', '.claude/baum/pruefen/pruefer']) cpSync(join(REPO, p), join(w, p), { recursive: true })
       aendern(w)
-      return lauf(w, ...PRUEFER)
+      const r = lauf(w, ...PRUEFER)
+      danach(w, r)
+      return r
     } finally {
       rmSync(w, { recursive: true, force: true })
     }
   }
-  const gruen = fahre()
-  assert.equal(gruen.status, 0, gruen.stdout + gruen.stderr)
-  assert.match(gruen.stdout, /^Erhalt: Sätze 355\/356 \(1 Ausnahmen, 86 kurz\), K 61\/61, Lehre 8\/8, Pfade 34\/34; Blätter 20\/20 verwiesen; Kern \d+ Zeichen$/m)
+  fahre(undefined, (w, r) => pruefePaar(w, PRUEFER, r))
   const urteil = fahre((w) => rmSync(join(w, '.claude/baum/pruefen/pruefer/urteil.md')))
   assert.equal(urteil.status, 1, 'Blatt urteil gelöscht')
   assert.match(urteil.stdout, /^Verweis ohne Blatt: \.claude\/baum\/pruefen\/pruefer\/urteil\.md$/m)
   assert.match(urteil.stdout, /^fehlt Satz: /m, 'Wortlaut des Urteilsformats verloren')
-  const satz = fahre((w) => {
-    const datei = join(w, '.claude/baum/pruefen/pruefer/k9o-k13.md')
-    const zeilen = readFileSync(datei, 'utf8').split('\n')
-    const rest = zeilen.filter((z) => !z.startsWith('- **K13 Kommentar-Erkennung:**'))
-    assert.equal(rest.length, zeilen.length - 1)
-    writeFileSync(datei, rest.join('\n'))
-  })
+  // Zeile weg, Ersatzzeile dazu: die Zahl der Zeilen bleibt, die Menge nicht.
+  let verloren
+  const satz = fahre(
+    (w) => {
+      const datei = join(w, '.claude/baum/pruefen/pruefer/k9o-k13.md')
+      const zeilen = readFileSync(datei, 'utf8').split('\n')
+      const rest = zeilen.filter((z) => !z.startsWith('- **K13 Kommentar-Erkennung:**'))
+      assert.equal(rest.length, zeilen.length - 1)
+      writeFileSync(datei, [...rest, '- Ein neuer Regelsatz, der die Lücke in der Zahl füllt.'].join('\n'))
+    },
+    (w) => {
+      const p = paarDateien(w, PRUEFER)
+      verloren = satzMengen(p.vorher, p.texte, p.ausnahmen).verloren
+    },
+  )
   assert.equal(satz.status, 1, 'Satz zu K13 gelöscht')
   assert.match(satz.stdout, /^fehlt Satz: - K13 Kommentar-Erkennung:/m)
+  assert.ok(verloren.length && verloren[0].startsWith('- K13 Kommentar-Erkennung:'), verloren.join(' | '))
+  assert.deepEqual(satz.stdout.split('\n').filter((z) => z.startsWith('fehlt Satz: ')), verloren.map((s) => `fehlt Satz: ${s}`), 'Werkzeug nennt genau die verlorene Menge')
   const ohneZeile = fahre((w) => ersetze(w, '.claude/agents/pruefer.md', '\nBlätter: P ticket-bericht', '\nBlaetter: P ticket-bericht'))
   assert.equal(ohneZeile.status, 1, 'Verweiszeile entfernt')
   assert.match(ohneZeile.stdout, /^Blatt ohne Verweis: \.claude\/baum\/pruefen\/pruefer\/ticket-bericht\.md$/m)
@@ -300,7 +355,7 @@ const WURZEL = ['--vorher', 'tools/wissensbaum/wurzel-vorher.txt', '--kern', 'ke
 
 /** Wurzel-Paar (S4): alte Regeldateien plus CLAUDE.md gegen CLAUDE.md + Wurzel und die S4-Blätter. */
 function wurzelPaar() {
-  const fahre = (aendern = () => {}) => {
+  const fahre = (aendern = () => {}, danach = () => {}) => {
     const w = mkdtempSync(join(tmpdir(), 'wb-wurzel-'))
     try {
       cpSync(join(REPO, 'tools/wissensbaum'), join(w, 'tools/wissensbaum'), { recursive: true })
@@ -308,14 +363,14 @@ function wurzelPaar() {
       const kern = ['CLAUDE.md', '.claude/rules/00-wurzel.md'].map((p) => readFileSync(join(REPO, p), 'utf8')).join('')
       writeFileSync(join(w, 'kern.md'), kern)
       aendern(w)
-      return lauf(w, ...WURZEL)
+      const r = lauf(w, ...WURZEL)
+      danach(w, r)
+      return r
     } finally {
       rmSync(w, { recursive: true, force: true })
     }
   }
-  const gruen = fahre()
-  assert.equal(gruen.status, 0, gruen.stdout + gruen.stderr)
-  assert.match(gruen.stdout, /^Erhalt: Sätze 350\/356 \(6 Ausnahmen, 120 kurz\), K 0\/0, Lehre 1\/1, Pfade 24\/24; Blätter 20\/20 verwiesen; Kern \d+ Zeichen$/m)
+  fahre(undefined, (w, r) => pruefePaar(w, WURZEL, r))
   const fragen = fahre((w) => rmSync(join(w, '.claude/baum/dirigent/fragen.md')))
   assert.equal(fragen.status, 1, 'Blatt fragen gelöscht')
   assert.match(fragen.stdout, /^Verweis ohne Blatt: \.claude\/baum\/dirigent\/fragen\.md$/m)
@@ -332,6 +387,7 @@ inventurFaelle()
 satzFaelle()
 verweisFaelle()
 indexFaelle()
+mengenFaelle()
 prozessFaelle()
 indexProzess()
 echtesPaar()

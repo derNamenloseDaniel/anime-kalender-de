@@ -69,7 +69,7 @@ export function NewsTag({ tag, alle, offen, gleichOffen, schalteGleich, umschalt
           type="button"
           aria-expanded={gleichOffen}
           onClick={schalteGleich}
-          className="mt-1 w-full rounded-lg border border-dashed border-ak-rand py-1.5 text-xs text-ak-leise transition hover:bg-ak-flaeche-2"
+          className="ak-tz-gleich mt-1 w-full rounded-lg border border-dashed border-ak-rand py-1.5 text-xs text-ak-leise transition hover:bg-ak-flaeche-2"
         >
           {gleichOffen ? t('news.gleichZu') : t('news.gleich', { n: gleich.length })}
         </button>

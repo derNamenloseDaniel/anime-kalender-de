@@ -9,6 +9,7 @@ import { pathToFileURL } from 'node:url'
 import { readJson, ROOT } from './lib/util.ts'
 import type { NewsEintrag } from '../shared/news-typen.ts'
 import { felderAenderungen } from './lib/news-felder-fest.ts'
+import { fruehererStreamBelegt, ladeGeschichten } from './lib/titel-geschichte.ts'
 
 const DATEI = 'public/data/news.json'
 const git = (...a: string[]): string => execFileSync(process.env.GIT_EXE ?? 'git', a, { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 28, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] })
@@ -30,7 +31,7 @@ export function main(argv: string[]): number {
     return 1
   }
   const jetzt = readJson<NewsEintrag[]>(DATEI, [])
-  const zeilen = vorstand ? felderAenderungen(vorstand, jetzt) : []
+  const zeilen = vorstand ? felderAenderungen(vorstand, jetzt, fruehererStreamBelegt(ladeGeschichten())) : []
   for (const z of zeilen) console.error(`FEHLER: ${z}`)
   console.log(`check-news-felder-bestand: ${jetzt.length} Einträge gegen ${vorstand ? `${vorstand.length} des Vorstands ${ref}` : `Vorstand ${ref} ohne news.json`}, ${zeilen.length} geänderte Felder`)
   console.log(`VERSTÖSSE: ${zeilen.length}`)

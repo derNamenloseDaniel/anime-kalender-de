@@ -1,4 +1,4 @@
-import type { NewsEintrag, NewsMeldung, Release } from '@shared/types.ts'
+import type { GeschichteEintrag, NewsEintrag, NewsMeldung, Release } from '@shared/types.ts'
 import { ankuendigungFrisch, omuLetzterTag } from '@shared/ankuendigung.ts'
 
 export interface Zeile {
@@ -40,6 +40,27 @@ export function meldungenImPanel(
       zeilen.push({ am: e.am, m, teilId })
     }
   return zeilen.sort((a, b) => b.am.localeCompare(a.am))
+}
+
+/** Eine Zeile der Zeitleiste: eine Meldung oder ein Eintrag der belegten Geschichte (Issue 7938). */
+export type Posten = { am: string; meldung: Zeile; eintrag?: never } | { am: string; eintrag: GeschichteEintrag; meldung?: never }
+
+const belegAdressen = (m: NewsMeldung): string[] => [m.quelle, ...(m.belege ?? []).map((b) => b.url)].filter((u): u is string => Boolean(u))
+
+/**
+ * Meldungen (neueste zuerst) und Geschichte (bereits geordnet, Messung unter ihrem Eintrag) zu einer Zeitleiste.
+ * Eine Meldung, deren Quelle schon ein Eintrag der Geschichte ist, entfällt: dieselbe Auskunft stünde doppelt da.
+ */
+export function mitGeschichte(zeilen: Zeile[], geschichte: GeschichteEintrag[]): Posten[] {
+  const belegt = new Set(geschichte.map((g) => g.beleg.url))
+  const offen = zeilen.filter((z) => !belegAdressen(z.m).some((u) => belegt.has(u)))
+  const posten: Posten[] = []
+  for (const eintrag of geschichte) {
+    const platz = eintrag.widerlegt ?? eintrag.am
+    while (offen.length && offen[0]!.am > platz) posten.push({ am: offen[0]!.am, meldung: offen.shift()! })
+    posten.push({ am: eintrag.am, eintrag })
+  }
+  return [...posten, ...offen.map((meldung) => ({ am: meldung.am, meldung }))]
 }
 
 /** Läuft die Serie des Termins noch (letzte Folge heute oder später)? Dann bleibt der Start samt Quellen stehen (Avatar: Die sieben Häfen, 11.10.2026). */

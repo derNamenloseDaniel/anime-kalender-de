@@ -21,3 +21,93 @@ html[data-tippziele='gross'] footer p a {
 html[data-tippziele='gross'] footer p.flex {
   row-gap: 0;
 }
+
+/*
+ * Knöpfe mit engen Nachbarn (Issue 7883): Die Fläche wächst nur so weit, wie frei ist — keine zwei Flächen überlappen.
+ * `top`/`bottom` zählen ab der Innenkante: Bei 1 px Rand liegt `-7px` also 6 px außerhalb des Knopfs.
+ * Gemessen wird in `tools/treffer-44.test.mjs`.
+ */
+html[data-tippziele='gross'] :is(.ak-tz-chip, .ak-tz-reiter, .ak-tz-gleich, .ak-tz-kopieren > *, .ak-tz-aktionen > *) {
+  position: relative;
+}
+html[data-tippziele='gross'] :is(.ak-tz-chip, .ak-tz-reiter, .ak-tz-gleich, .ak-tz-kopieren > *, .ak-tz-aktionen > *)::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+/* Anbieter-Chips: Zeilenabstand 6 px, mehr als 32 px Höhe geht nicht, ohne die Nachbarzeile zu treffen. */
+html[data-tippziele='gross'] .ak-tz-chip::after {
+  top: -4px;
+  bottom: -4px;
+  left: 50%;
+  right: auto;
+  width: max(100% + 2px, 44px);
+  transform: translateX(-50%);
+}
+/* Abo: Adresse und „kopieren“ (12 px Luft oben und unten). */
+html[data-tippziele='gross'] .ak-tz-kopieren > *::after {
+  top: -8px;
+  bottom: -6px;
+}
+/* Abo: die Knöpfe darunter. Unter 364 px brechen sie um (8 px Zeilenabstand). */
+html[data-tippziele='gross'] .ak-tz-aktionen > *::after {
+  top: -6px;
+  bottom: -10px;
+}
+@media (max-width: 363.98px) {
+  html[data-tippziele='gross'] .ak-tz-aktionen > :first-child::after {
+    bottom: -4px;
+  }
+  html[data-tippziele='gross'] .ak-tz-aktionen > :last-child::after {
+    top: -4px;
+    bottom: -12px;
+  }
+}
+/* Saison-Reiter (bis zu drei Zeilen, 8 px Abstand): Der erste wächst nach oben, der letzte nach unten. */
+html[data-tippziele='gross'] .ak-tz-reiter::after {
+  top: -7px;
+  bottom: -5px;
+}
+/* Unter 398 px steht nur der erste in der oberen Zeile, der zweite wächst dann nach unten. */
+@media (max-width: 397.98px) {
+  html[data-tippziele='gross'] .ak-tz-reiter:not(:first-child)::after {
+    top: -5px;
+    bottom: -7px;
+  }
+}
+html[data-tippziele='gross'] .ak-tz-reiter:last-child::after {
+  top: -3px;
+  bottom: -9px;
+}
+/* News: „auch bei …“ hat oben nur 4 px bis zur letzten Zeile, unten 16 px. */
+html[data-tippziele='gross'] .ak-tz-gleich::after {
+  top: -5px;
+  bottom: -11px;
+}
+/*
+ * Handy-Navigation: „News“ und „Saison“ sind je nach Systemschrift schmaler als 44 px (bis 390 px Breite gemessen), die Knöpfe stoßen aneinander. Die Fläche reicht in
+ * den Rand der breiteren Nachbarn; „Saison“ beginnt hinter der Fläche von „News“ und reicht dafür 4 px weiter nach rechts.
+ */
+@media (max-width: 767.98px) {
+  html[data-tippziele='gross'] .ak-tz-handynav > :is([data-nav='news'], [data-nav='saison']) {
+    position: relative;
+  }
+  html[data-tippziele='gross'] .ak-tz-handynav > :is([data-nav='news'], [data-nav='saison'])::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+  }
+  html[data-tippziele='gross'] .ak-tz-handynav > [data-nav='news']::after {
+    z-index: 2;
+    left: 50%;
+    width: max(100%, 44px);
+    transform: translateX(-50%);
+  }
+  html[data-tippziele='gross'] .ak-tz-handynav > [data-nav='saison']::after {
+    z-index: 1;
+    left: 0;
+    width: calc(max(100%, 44px) + 4px);
+  }
+}

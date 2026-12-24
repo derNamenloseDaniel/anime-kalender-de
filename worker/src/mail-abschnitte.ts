@@ -130,6 +130,7 @@ export function newsSatz(m: NewsMeldung): string {
     case 'neu':
       if (m.jahre && anbieter) return m.discSeitText ? `Nach ${m.jahre} Jahren endlich im Stream auf Deutsch bei ${anbieter}! (Auf Disc gibt es die Synchro seit ${m.discSeitText})` : `Nach ${m.jahre} Jahren endlich auf Deutsch: jetzt mit Synchro bei ${anbieter}!`
       if (m.weiterer && anbieter) return `Jetzt auch auf Deutsch bei ${anbieter}`
+      if (m.frueher && anbieter) return `${m.frueher === 'gleich' ? 'Wieder' : 'Jetzt'} mit deutscher Synchro bei ${anbieter}`
       return anbieter ? `Erstmals mit deutscher Synchro bei ${anbieter}` : 'Erstmals mit deutscher Synchro'
     case 'folgen':
       return m.bis && m.bis !== m.von

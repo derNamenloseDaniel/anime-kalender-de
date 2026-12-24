@@ -67,7 +67,7 @@
   },
   {
     "name": "uhr-in-tests:347 Netzfehler endet mit Exit 1",
-    "aenderungen": [{ "datei": "tools/uhr-in-tests.mjs", "suche": "if (!grenzen) return ratscheExit()", "ersetze": "if (!grenzen) return 1", "zeile": 359 }],
+    "aenderungen": [{ "datei": "tools/uhr-in-tests.mjs", "suche": "if (!grenzen) return ratscheExit()", "ersetze": "if (!grenzen) return 1", "zeile": 377 }],
     "tests": ["node tools/ratsche-main-verdrahtung.test.mjs"]
   },
   {

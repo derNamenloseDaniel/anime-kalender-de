@@ -42,11 +42,22 @@ const GRUND = /uhr-echt:\s*[^\s*/]/
 const GRUND_LAUFZEIT = /laufzeit-echt:\s*[^\s*/]/
 const HINWEIS = 'Nur durch --festschreiben gesenkt, nie von Hand erhöht. Grundstand 19.10.2026; erlaubtIndirekt (todayIso()/nowHhMm()) Grundstand 01.12.2026; erlaubtVorgabe (Uhr-Vorgabe ohne Argument) Grundstand 02.12.2026; erlaubtLaufzeit (performance.now/process.hrtime) Grundstand 10.12.2026; erlaubtPipeline (Uhr-Vorgabe ohne Argument in pipeline/) Grundstand 12.12.2026; erlaubtIntern (Funktion mit Uhr im Rumpf aus pipeline/ gerufen) Grundstand 12.12.2026.'
 
-/** Getrackte Testdateien plus die Einträge der check:logic-Liste (relative Pfade mit `/`). */
-function testdateien(quelle) {
-  const getrackt = execFileSync('git', ['-C', quelle, 'ls-files', '-z'], { encoding: 'utf8', windowsHide: true, maxBuffer: 1 << 28 })
+/** Dateiliste je Lauf von `main()`: Git antwortet einmal statt zwölfmal (24.12.2026: der Test brauchte unter Windows 155 s, 110 davon hier). */
+let listeDesLaufs = null
+
+function getrackteDateien(quelle) {
+  const bekannt = listeDesLaufs?.get(quelle)
+  if (bekannt) return bekannt
+  const dateien = execFileSync('git', ['-C', quelle, 'ls-files', '-z'], { encoding: 'utf8', windowsHide: true, maxBuffer: 1 << 28 })
     .split('\0')
     .filter(Boolean)
+  listeDesLaufs?.set(quelle, dateien)
+  return dateien
+}
+
+/** Getrackte Testdateien plus die Einträge der check:logic-Liste (relative Pfade mit `/`). */
+function testdateien(quelle) {
+  const getrackt = getrackteDateien(quelle)
   const liste = existsSync(join(quelle, LISTE)) ? readFileSync(join(quelle, LISTE), 'utf8').split('\n') : []
   const eintraege = liste.map((z) => z.trim()).filter((z) => z && existsSync(join(quelle, z)))
   return [...new Set([...getrackt.filter((p) => TESTNAME.test(p)), ...eintraege])].sort()
@@ -267,9 +278,7 @@ export function stellenOhneUhrArgument(pfad, text, vorgaben) {
 
 /** Funktionen mit Uhr-Vorgabe in den Nicht-Test-Quellen; Zweideutigkeit wird an allen Definitionen eines Namens geprüft. */
 export function vorgabenImBestand(quelle, tests) {
-  const quellen = execFileSync('git', ['-C', quelle, 'ls-files', '-z'], { encoding: 'utf8', windowsHide: true, maxBuffer: 1 << 28 })
-    .split('\0')
-    .filter((p) => QUELLNAME.test(p) && !tests.includes(p))
+  const quellen = getrackteDateien(quelle).filter((p) => QUELLNAME.test(p) && !tests.includes(p))
   const texte = new Map(quellen.map((p) => [p, readFileSync(join(quelle, p), 'utf8')]))
   const kandidaten = new Set()
   for (const [p, t] of texte) {
@@ -340,6 +349,15 @@ function zahlDa(grenzen, feld) {
 }
 
 export function main() {
+  listeDesLaufs = new Map()
+  try {
+    return pruefe()
+  } finally {
+    listeDesLaufs = null
+  }
+}
+
+function pruefe() {
   const quelle = argument('--quelle', WURZEL)
   const grenzDatei = argument('--grenzen', join(WURZEL, 'tools/uhr-in-tests-grenzen.json'))
   const funde = fundstellen(quelle)
@@ -415,7 +433,7 @@ export function exportierteUhrVorgaben(pfad, text) {
 /** Die Uhr-Vorgaben des Bestands (`vorgabenImBestand`), eingeschränkt auf Namen, die web/src/ oder shared/ mit `export` und Uhr-Vorgabe anbieten. */
 export function pipelineVorgaben(quelle, tests) {
   const alle = vorgabenImBestand(quelle, tests)
-  const git = execFileSync('git', ['-C', quelle, 'ls-files', '-z'], { encoding: 'utf8', windowsHide: true, maxBuffer: 1 << 28 }).split('\0')
+  const git = getrackteDateien(quelle)
   const angeboten = new Set()
   for (const p of git) {
     if (!/^(web\/src|shared)\//.test(p) || !QUELLNAME.test(p) || tests.includes(p) || TESTNAME.test(p)) continue
@@ -428,7 +446,7 @@ export function pipelineVorgaben(quelle, tests) {
 export function fundstellenPipeline(quelle) {
   const tests = testdateien(quelle)
   const vorgaben = pipelineVorgaben(quelle, tests)
-  const git = execFileSync('git', ['-C', quelle, 'ls-files', '-z'], { encoding: 'utf8', windowsHide: true, maxBuffer: 1 << 28 }).split('\0')
+  const git = getrackteDateien(quelle)
   const quellen = git.filter((p) => /^pipeline\//.test(p) && QUELLNAME.test(p) && !tests.includes(p) && !TESTNAME.test(p))
   return quellen.flatMap((p) => stellenOhneUhrArgument(p, readFileSync(join(quelle, p), 'utf8'), vorgaben))
 }
@@ -509,7 +527,7 @@ export function stellenInternAufruf(pfad, text, namen) {
 
 /** Aufrufe aus pipeline/ von Funktionen aus web/src/ oder shared/, die die Uhr im Rumpf lesen (`pfad:zeile`). */
 export function fundstellenIntern(quelle) {
-  const git = execFileSync('git', ['-C', quelle, 'ls-files', '-z'], { encoding: 'utf8', windowsHide: true, maxBuffer: 1 << 28 }).split('\0')
+  const git = getrackteDateien(quelle)
   const quellen = git.filter((p) => QUELLNAME.test(p) && !TESTNAME.test(p))
   const texte = new Map(quellen.map((p) => [p, readFileSync(join(quelle, p), 'utf8')]))
   const lies = ([p, t]) => uhrImRumpf(p, t).map((d) => ({ ...d, pfad: p }))

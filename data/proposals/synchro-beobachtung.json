@@ -1,13 +1,6 @@
 {
-  "stand": "2026-12-24",
+  "stand": "2026-12-25",
   "eintraege": [
-    {
-      "titel": "Nukitashi: Welcome to Love Island!",
-      "id": 174188,
-      "anbieter": "disc",
-      "start": "2026-12-10",
-      "seit": "2026-12-11"
-    },
     {
       "titel": "Die Tagebücher der Apothekerin: The Late Lady’s Treasure",
       "id": 200929,
@@ -577,6 +570,13 @@
     }
   ],
   "abgeloest": [
+    {
+      "titel": "Nukitashi: Welcome to Love Island!",
+      "id": 174188,
+      "anbieter": "disc",
+      "start": "2026-12-10",
+      "seit": "2026-12-11"
+    },
     {
       "titel": "Kubo Won’t Let Me Be Invisible",
       "id": 148969,

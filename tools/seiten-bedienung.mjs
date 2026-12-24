@@ -4,7 +4,7 @@
  * hell und dunkel, und gibt nur Verstöße aus — Knöpfe ohne Wirkung, Überstand, Überdeckung, Tippziele unter 44 px, Konsolenfehler,
  * Zurück, Escape, Merken über Neuladen, Kalender-Zeichen. Teile in `tools/seiten-bedienung/`.
  *
- * Reicht die Zeit nicht für alles, rotiert die Reihenfolge über die Tage (`reihenfolge`), und die Ausgabe nennt das Ausgelassene.
+ * Reicht die Zeit nicht für alles, läuft zuerst die Scheibe des Tages (`reihenfolge`), und die Ausgabe nennt das Ausgelassene.
  *
  * Aufruf: npx vite build && node tools/seiten-bedienung.mjs [--dist <ordner>] [--titel 40] [--json <datei>] [--nur <Ansicht>]
  * Exit 0 ohne Verstöße, 1 mit Verstößen, 2 wenn nichts geprüft werden konnte.
@@ -71,12 +71,13 @@ export function sammler() {
 }
 
 /**
- * Jeder siebte Auftrag bildet eine Scheibe, am Tag Nr. `tag` beginnt Scheibe `tag % SCHEIBEN`: Schafft jeder Lauf mindestens ein Siebtel,
- * ist nach einer Woche jeder Auftrag dran gewesen.
+ * Jeder siebte Auftrag bildet eine Scheibe; die Scheibe des Tages läuft zuerst, danach alles Übrige in der gewohnten Folge.
+ * Schafft jeder Lauf mindestens die Scheibe, ist nach einer Woche jeder Auftrag dran gewesen.
  */
 export function reihenfolge(liste, heute) {
-  const tag = Date.parse(heute) / 86_400_000
-  return Array.from({ length: SCHEIBEN }, (_, v) => liste.filter((_, i) => i % SCHEIBEN === (tag + v) % SCHEIBEN)).flat()
+  const tag = (Date.parse(heute) / 86_400_000) % SCHEIBEN
+  const dran = (_, i) => i % SCHEIBEN === tag
+  return [...liste.filter(dran), ...liste.filter((a, i) => !dran(a, i))]
 }
 
 /** „Woche 1280, Titelpanel 390 ×12“ */

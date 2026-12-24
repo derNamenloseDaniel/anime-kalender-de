@@ -61,8 +61,8 @@ const rotation = async () => {
     for (const a of heute.slice(0, 2)) await a.lauf()
   }
   assert.equal(gelaufen.size, 10)
-  assert.deepEqual(reihenfolge(liste, '1970-01-01').map((a) => a.breite), [0, 7, 1, 8, 2, 9, 3, 4, 5, 6])
-  assert.deepEqual(reihenfolge(liste, '1970-01-02').map((a) => a.breite), [1, 8, 2, 9, 3, 4, 5, 6, 0, 7])
+  assert.deepEqual(reihenfolge(liste, '1970-01-01').map((a) => a.breite), [0, 7, 1, 2, 3, 4, 5, 6, 8, 9])
+  assert.deepEqual(reihenfolge(liste, '1970-01-02').map((a) => a.breite), [1, 8, 0, 2, 3, 4, 5, 6, 7, 9])
   const offen = [{ ansicht: 'Woche', breite: 1280 }, { ansicht: 'Titelpanel', breite: 390 }, { ansicht: 'Titelpanel', breite: 390 }].map((a) => ({ ...a, lauf: async () => assert.fail('nach dem Ende begonnen') }))
   const ausgelassen = await abarbeiten(offen, 0, sammler())
   assert.equal(nenne(ausgelassen), 'Woche 1280, Titelpanel 390 ×2')

@@ -45,7 +45,7 @@ import { OFFEN, PRUEFUNGEN_ABHAKEN, quittiereGemerkte } from './lib/spaeter-quit
 import { schalterOderAbbruch } from './lib/schalter.ts'
 import { pruefeFolgenzahl, titelMitName } from './lib/meldungs-auffaelligkeiten.ts'
 import { ladeMeldungen, legeAbhakenAb, sperreAufPruefungen } from './lib/meldungen-stapel.ts'
-import { baueNachUrl } from './lib/nach-url.ts'
+import { baueNachUrl, summePasstNicht, type WeitereVerweise } from './lib/nach-url.ts'
 import { berlinDatum, ladeBesitz, zieheFremdeBelegeZurueck } from './lib/beleg-fremd-zugeordnet.ts'
 import { type ListenTitel, type Pruefung, ausSuchadresse, gruppenSchluessel, staffelnDerAdresse } from './lib/pruefungen-hilfen.ts'
 import { berichteLauf } from './lib/pruefungen-bericht.ts'
@@ -128,7 +128,8 @@ if (!pruefungen.length && !gesperrt.length) {
  */
 const liste: ListenTitel[] = ladePruefTitel(ROOT)
 
-const nachUrl = baueNachUrl(liste)
+const weitereVerweise: WeitereVerweise = new Map()
+const nachUrl = baueNachUrl(liste, weitereVerweise)
 
 const entferntJeAdresse = ergaenzeUmEntfernte(nachUrl, resolve(ROOT, 'data/verweise-entfernt.json')) // Staffeln ohne deutschen Ton
 
@@ -289,6 +290,8 @@ for (const gruppe of jeAdresse.values()) {
     .map((m) => (m as { titel_id?: number | null }).titel_id)
     .filter((n): n is number => Number.isFinite(n as number))
   let ids = ausMeldung.length ? mitEntfernten(ausMeldung, entferntJeAdresse.get(schluesselAdresse(p.url))) : (nachUrl.get(schluesselAdresse(p.url)) ?? [])
+  /* Weitere Staffel-Verweise desselben Titels an dieser Adresse (`nach-url.ts`); zählt nur, solange die Titel von der Adresse kommen. */
+  const idsDerAdresse = ausMeldung.length ? null : ids
   if (ausMeldung.length) ausMeldungZugeordnet++
   if (!ids.length && p.url.includes('/s?k=')) {
     const ausAdresse = ausSuchadresse(nachTitel, p.url)
@@ -521,7 +524,8 @@ for (const gruppe of jeAdresse.values()) {
     Eine Meldung zu Staffel 1 als letzte hätte den ganzen Prime-Weg entfernt. Die Regel steht
     in `lib/weg-entwerten.ts` und ist dort zugesichert.
   */
-  const weg = wegGiltGanzerAdresse(jueng, ids.length) ? jueng[jueng.length - 1] : undefined
+  const weitere = ids === idsDerAdresse ? (weitereVerweise.get(schluesselAdresse(p.url)) ?? 0) : 0
+  const weg = wegGiltGanzerAdresse(jueng, ids.length + weitere) ? jueng[jueng.length - 1] : undefined
 
   const meldungen = gruppe
     .filter((x) => x.befund !== 'weg' && x.folge_nr != null)
@@ -594,6 +598,12 @@ for (const gruppe of jeAdresse.values()) {
   merkeAnbieterStruktur({ p, anbieterStaffeln, anbieterStruktur, heute, gruppe })
   /* Roh 1:1 festhalten, auch wenn die Zuordnung gleich scheitert: jede Meldung der Gruppe mit der Nummer des Anbieters. */
   for (const x of gruppe) uebernimmRoh(anbieterRoh, x as unknown as RohMeldung)
+
+  const summenGrund = staffeln.length === 1 ? summePasstNicht(staffeln[0]!.folgen, anbieterStaffeln, weitere) : null
+  if (summenGrund && gruppe.some((x) => x.folge_nr != null)) {
+    liegenGeblieben(offenGeblieben, ohneZuordnung, p, summenGrund, ids, 'Folgenzählung klären')
+    continue
+  }
 
   const { zuordnung, nichtGefuehrt } = ordneNachAnbieterStaffeln({ anbieterStaffeln, staffeln })
 

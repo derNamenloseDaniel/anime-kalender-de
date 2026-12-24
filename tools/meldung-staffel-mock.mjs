@@ -30,7 +30,11 @@ const reihe = titles.map((t) => ({ id: t.id, name: t.titleDe, format: t.format, 
 // `summerl3` = wie `summerl2`, aber Staffel 3 trägt richtige Titel in der Notiz (dürfen die Bestätigung von Staffel 2 nicht stellen); `summezwei` = zwei Titel an der Netflix-Adresse.
 const SUMME = ['summe', 'summefalsch', 'summerl', 'summerl2', 'summerl3', 'summezwei'].includes(process.env.AK_SZENARIO)
 const summeTitel = { id: -900001, titleDe: 'Summenreihe', format: 'TV', episodes: 40, streams: stream }
-const attrappe = SUMME ? { titles: [], franchises: {}, cartoons: process.env.AK_SZENARIO === 'summezwei' ? [summeTitel, { ...summeTitel, id: -900002, titleDe: 'Summenreihe Zwei' }] : [summeTitel] } : { titles, franchises: { 7: reihe }, cartoons: [] }
+// `cartoonstaffeln` = Hit-Monkey (24.12.2026): ein Cartoon mit 20 Folgen und je Staffel einem Verweis auf dieselbe Netflix-Adresse, gemeldet 10 + 10 ohne titel_id;
+// `cartoonhalb` = dasselbe, unser Cartoon hat aber 40 Folgen (Halbfolgen): die Meldung bleibt liegen. `cartoonwegteil` = „weg" nur für Staffel 1.
+const CARTOON = ['cartoonstaffeln', 'cartoonhalb', 'cartoonwegteil'].includes(process.env.AK_SZENARIO)
+const cartoonTitel = { ...summeTitel, titleDe: 'Doppelreihe', episodes: process.env.AK_SZENARIO === 'cartoonhalb' ? 40 : 20, streams: [...stream, ...stream] }
+const attrappe = CARTOON ? { titles: [], franchises: {}, cartoons: [cartoonTitel] } : SUMME ? { titles: [], franchises: {}, cartoons: process.env.AK_SZENARIO === 'summezwei' ? [summeTitel, { ...summeTitel, id: -900002, titleDe: 'Summenreihe Zwei' }] : [summeTitel] } : { titles, franchises: { 7: reihe }, cartoons: [] }
 const bestandDatei = /(?:^|[\\/])public[\\/]data[\\/](titles|franchises|cartoons)\.json$/
 
 const echteLesung = fs.readFileSync
@@ -101,10 +105,14 @@ const nahtstellen = {
   vorschlag: [{ ...zeile(0, 1), staffel: null, folge_nr: null, titel_id: null, titel: 'Vorschlagstitel', url: 'https://www.amazon.de/s?k=Vorschlagstitel&i=instant-video', seiten_kennung: null }],
 }
 
+const zehnZehn = JSON.stringify([1, 2].map((seq) => ({ seq, name: '', folgen: 10, erste: 1 })))
+const cartoonMeldungen = [1, 2].flatMap((s) => Array.from({ length: 10 }, (_, i) => ({ ...zeile(s, i + 1), titel_id: null, folgen: 10, staffeln: zehnZehn })))
+
 globalThis.fetch = baueFetchAttrappe(
   (url, opt) => {
     if (!istMeldungsabruf(url, opt)) return undefined
     if (nahtstellen[process.env.AK_SZENARIO]) return meldungsAntwort(nahtstellen[process.env.AK_SZENARIO])
+    if (CARTOON) return meldungsAntwort(process.env.AK_SZENARIO === 'cartoonwegteil' ? [wegMeldung(1)] : cartoonMeldungen)
     if (SUMME) return meldungsAntwort(['summerl2', 'summerl3'].includes(process.env.AK_SZENARIO) ? summeMeldungen2 : summeMeldungen)
     if (process.env.AK_SZENARIO === 'notizen') return meldungsAntwort(durchgezaehlt)
     if (FREMD) return meldungsAntwort(folgen(1))

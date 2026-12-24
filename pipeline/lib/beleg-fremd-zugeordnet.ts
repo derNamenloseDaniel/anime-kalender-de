@@ -98,7 +98,8 @@ function zerlegeBloecke(zeilen: readonly string[]): BelegBlock[] {
     const b = bloecke[bloecke.length - 1]
     if (!b) continue
     b.zeilen.push(z)
-    b.id ||= Number(/^- anilistId: (\d+)$/.exec(z)?.[1] ?? 0)
+    /* Cartoons tragen negative Kennungen; ohne das Vorzeichen galt ihr Beleg als „Titel 0“ und fiel immer aus (24.12.2026). */
+    b.id ||= Number(/^- anilistId: (-?\d+)$/.exec(z)?.[1] ?? 0)
     b.platform ??= /^ {2}platform: (.+)$/.exec(z)?.[1]
     b.url ??= /^ {2}url: (.+)$/.exec(z)?.[1]
     const note = /^ {2}note: ("(?:[^"\\]|\\.)*")$/.exec(z)?.[1] // von `fetch-pruefungen` als JSON-String geschrieben

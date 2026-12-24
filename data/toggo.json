@@ -1,75 +1,12 @@
 {
-  "geholtAm": "2026-12-23T01:13:24.234Z",
+  "geholtAm": "2026-12-24T01:19:02.747Z",
   "katalog": [
-    {
-      "id": "VSE88",
-      "uname": "fragfinn-vse88",
-      "titel": "fragFINN",
-      "figuren": [
-        "fragfinn"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE14",
-      "uname": "chuggington--die-loks-sind-los",
-      "titel": "Chuggington - Die Loks sind los!",
-      "figuren": [
-        "chuggington"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE85",
-      "uname": "moka--cherry--immer-unterwegs",
-      "titel": "Moka & Cherry - Immer unterwegs",
-      "figuren": [
-        "moka--cherry"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE114",
-      "uname": "weihnachtsmann--co-kg-vse114",
-      "titel": "Weihnachtsmann & Co. KG",
-      "figuren": [
-        "weihnachtsmann--co-kg-pty220"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE83",
-      "uname": "go-jetters-vse83",
-      "titel": "Go Jetters",
-      "figuren": [
-        "go-jetters"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE405",
-      "uname": "inside-ninja-academy-vse405",
-      "titel": "Inside Ninja Academy",
-      "figuren": [
-        "ninja-warrior-germany-kids"
-      ],
-      "frei": true
-    },
     {
       "id": "VSE412",
       "uname": "ninja-warrior-germany-kids-academy-vse412",
       "titel": "Ninja Warrior Germany Kids Academy",
       "figuren": [
         "ninja-warrior-germany-kids"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE62",
-      "uname": "bo-flo--co--familie-und-so",
-      "titel": "Bo, Flo & Co. - Familie und so",
-      "figuren": [
-        "bo-flo--co"
       ],
       "frei": true
     },
@@ -101,6 +38,15 @@
       "frei": false
     },
     {
+      "id": "VSE62",
+      "uname": "bo-flo--co--familie-und-so",
+      "titel": "Bo, Flo & Co. - Familie und so",
+      "figuren": [
+        "bo-flo--co"
+      ],
+      "frei": true
+    },
+    {
       "id": "VSE54",
       "uname": "cocomelon-vse54",
       "titel": "CoComelon",
@@ -128,11 +74,47 @@
       "frei": true
     },
     {
+      "id": "VSE47",
+      "uname": "100-wolf--die-legende-des-mondsteins",
+      "titel": "100% Wolf",
+      "figuren": [
+        "100-wolf"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE42",
+      "uname": "kingdom-force-vse42",
+      "titel": "Kingdom Force",
+      "figuren": [
+        "kingdom-force"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE44",
+      "uname": "brave-bunnies--hasenbande-unterwegs",
+      "titel": "Brave Bunnies - Hasenbande unterwegs",
+      "figuren": [
+        "brave-bunnies"
+      ],
+      "frei": true
+    },
+    {
       "id": "VSE28",
       "uname": "pikwik-pack-vse28",
       "titel": "Pikwik Pack",
       "figuren": [
         "pikwik-pack"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE31",
+      "uname": "idefix-und-die-unbeugsamen",
+      "titel": "Idefix und die Unbeugsamen",
+      "figuren": [
+        "idefix"
       ],
       "frei": true
     },
@@ -155,6 +137,15 @@
       "frei": true
     },
     {
+      "id": "VSE114",
+      "uname": "weihnachtsmann--co-kg-vse114",
+      "titel": "Weihnachtsmann & Co. KG",
+      "figuren": [
+        "weihnachtsmann--co-kg-pty220"
+      ],
+      "frei": true
+    },
+    {
       "id": "VSE23",
       "uname": "gustavs-welt-vse23",
       "titel": "Gustavs Welt",
@@ -164,29 +155,65 @@
       "frei": true
     },
     {
-      "id": "VSE25",
-      "uname": "bob-der-baumeister-vse25",
-      "titel": "Bob der Baumeister",
-      "figuren": [
-        "bob-der-baumeister"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE73",
-      "uname": "bob-der-baumeister--kurze-clips",
-      "titel": "Bob der Baumeister - Kurze Clips",
-      "figuren": [
-        "bob-der-baumeister"
-      ],
-      "frei": true
-    },
-    {
       "id": "VSE173",
       "uname": "super-wings-vse173",
       "titel": "Super Wings",
       "figuren": [
         "super-wings"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE43",
+      "uname": "das-okto-lied",
+      "titel": "Das Okto-Lied",
+      "figuren": [
+        "die-oktonauten"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE18",
+      "uname": "die-oktonauten-vse18",
+      "titel": "Die Oktonauten",
+      "figuren": [
+        "die-oktonauten"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE263",
+      "uname": "die-oktonauten-auf-dem-festland-vse263",
+      "titel": "Die Oktonauten auf dem Festland",
+      "figuren": [
+        "die-oktonauten"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE262",
+      "uname": "barbie--ein-verborgener-zauber-vse262",
+      "titel": "Barbie - Ein verborgener Zauber",
+      "figuren": [
+        "barbie"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE207",
+      "uname": "barbie-im-doppelpack--musikclips",
+      "titel": "Barbie - Musikclips",
+      "figuren": [
+        "barbie"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE204",
+      "uname": "barbie-im-doppelpack",
+      "titel": "Barbie im Doppelpack",
+      "figuren": [
+        "barbie"
       ],
       "frei": true
     },
@@ -218,22 +245,13 @@
       "frei": false
     },
     {
-      "id": "VSE3",
-      "uname": "bibi-blocksberg-vse3",
-      "titel": "Bibi Blocksberg",
+      "id": "VSE360",
+      "uname": "friends-das-naechste-kapitel-vse360",
+      "titel": "Friends: Das nächste Kapitel",
       "figuren": [
-        "bibi-blocksberg-pty95"
+        "friends"
       ],
-      "frei": false
-    },
-    {
-      "id": "VSE2",
-      "uname": "bibi-und-tina-vse2",
-      "titel": "Bibi und Tina",
-      "figuren": [
-        "bibi-und-tina-pty94"
-      ],
-      "frei": false
+      "frei": true
     },
     {
       "id": "VSE58",
@@ -243,24 +261,6 @@
         "mascha-und-der-baer-pty92"
       ],
       "frei": false
-    },
-    {
-      "id": "VSE164",
-      "uname": "44-cats-vse164",
-      "titel": "44 Cats",
-      "figuren": [
-        "44-cats"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE106",
-      "uname": "woodiehoo-vse106",
-      "titel": "Woodiehoo",
-      "figuren": [
-        "woodiehoo"
-      ],
-      "frei": true
     },
     {
       "id": "VSE172",
@@ -299,6 +299,24 @@
       "frei": true
     },
     {
+      "id": "VSE164",
+      "uname": "44-cats-vse164",
+      "titel": "44 Cats",
+      "figuren": [
+        "44-cats"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE106",
+      "uname": "woodiehoo-vse106",
+      "titel": "Woodiehoo",
+      "figuren": [
+        "woodiehoo"
+      ],
+      "frei": true
+    },
+    {
       "id": "VSE107",
       "uname": "city--abenteuer-vse107",
       "titel": "City - Abenteuer",
@@ -322,6 +340,15 @@
       "titel": "Camp Sumpfgrund",
       "figuren": [
         "camp-sumpfgrund-pty50"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE99",
+      "uname": "gigantosaurus-vse99",
+      "titel": "Gigantosaurus",
+      "figuren": [
+        "gigantosaurus"
       ],
       "frei": true
     },
@@ -353,11 +380,11 @@
       "frei": true
     },
     {
-      "id": "VSE17",
-      "uname": "barbie--dreamtopia",
-      "titel": "Barbie - Dreamtopia",
+      "id": "VSE378",
+      "uname": "die-abenteuer-der-teenage-mutant-ninja-turtles-vse378",
+      "titel": "Die Abenteuer der Teenage Mutant Ninja Turtles",
       "figuren": [
-        "barbie--dreamtopia-pty622"
+        "teenage-mutant-ninja-turtles-pty612"
       ],
       "frei": true
     },
@@ -376,6 +403,24 @@
       "titel": "Sylvanian Families - Freyas fröhliches Tagebuch",
       "figuren": [
         "sylvanian-families-pty613"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE390",
+      "uname": "lana-longbeard-vse390",
+      "titel": "Lana Longbeard",
+      "figuren": [
+        "lana-longbeard-pty616"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE371",
+      "uname": "dora-vse371",
+      "titel": "Dora",
+      "figuren": [
+        "dora-pty609"
       ],
       "frei": true
     },
@@ -407,15 +452,6 @@
       "frei": false
     },
     {
-      "id": "VSE341",
-      "uname": "die-kleine-prinzessin-vse341",
-      "titel": "Die Kleine Prinzessin",
-      "figuren": [
-        "die-kleine-prinzessin-pty588"
-      ],
-      "frei": false
-    },
-    {
       "id": "VSE345",
       "uname": "wolfblood--verwandlung-bei-vollmond-vse345",
       "titel": "Wolfblood - Verwandlung bei Vollmond",
@@ -434,20 +470,20 @@
       "frei": false
     },
     {
+      "id": "VSE341",
+      "uname": "die-kleine-prinzessin-vse341",
+      "titel": "Die Kleine Prinzessin",
+      "figuren": [
+        "die-kleine-prinzessin-pty588"
+      ],
+      "frei": false
+    },
+    {
       "id": "VSE336",
       "uname": "peter-pan--neue-abenteuer-vse336",
       "titel": "Peter Pan - Neue Abenteuer",
       "figuren": [
         "peter-pan--neue-abenteuer-pty584"
-      ],
-      "frei": false
-    },
-    {
-      "id": "VSE335",
-      "uname": "robin-hood--schlitzohr-von-sherwood-vse335",
-      "titel": "Robin Hood - Schlitzohr von Sherwood",
-      "figuren": [
-        "robin-hood--schlitzohr-von-sherwood-pty583"
       ],
       "frei": false
     },
@@ -470,31 +506,13 @@
       "frei": false
     },
     {
-      "id": "VSE389",
-      "uname": "boruto-naruto-next-generations-vse389",
-      "titel": "Boruto: Naruto Next Generations",
+      "id": "VSE335",
+      "uname": "robin-hood--schlitzohr-von-sherwood-vse335",
+      "titel": "Robin Hood - Schlitzohr von Sherwood",
       "figuren": [
-        "naruto-pty606"
+        "robin-hood--schlitzohr-von-sherwood-pty583"
       ],
-      "frei": true
-    },
-    {
-      "id": "VSE361",
-      "uname": "naruto-vse361",
-      "titel": "Naruto",
-      "figuren": [
-        "naruto-pty606"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE379",
-      "uname": "naruto-shippuden-vse379",
-      "titel": "Naruto Shippuden",
-      "figuren": [
-        "naruto-pty606"
-      ],
-      "frei": true
+      "frei": false
     },
     {
       "id": "VSE326",
@@ -506,40 +524,31 @@
       "frei": false
     },
     {
-      "id": "VSE324",
-      "uname": "dance-academy--tanz-deinen-traum-vse324",
-      "titel": "Dance Academy - Tanz Deinen Traum",
+      "id": "VSE294",
+      "uname": "rubble--crew-vse294",
+      "titel": "Rubble & Crew",
       "figuren": [
-        "dance-academy--tanz-deinen-traum-pty570"
+        "rubble--crew-pty561"
       ],
-      "frei": false
+      "frei": true
     },
     {
-      "id": "VSE328",
-      "uname": "h2o--abenteuer-meerjungfrau-vse328",
-      "titel": "H2O - Abenteuer Meerjungfrau",
+      "id": "VSE305",
+      "uname": "rubble--crew--die-besten-momente-vse305",
+      "titel": "Rubble & Crew - Die besten Momente",
       "figuren": [
-        "h2o-pty573"
+        "rubble--crew-pty561"
       ],
-      "frei": false
+      "frei": true
     },
     {
-      "id": "VSE327",
-      "uname": "h2o--ploetzlich-meerjungfrau-vse327",
-      "titel": "H2O - Plötzlich Meerjungfrau",
+      "id": "VSE413",
+      "uname": "rubble--crew--kurze-clips-vse413",
+      "titel": "Rubble & Crew - Kurze Clips",
       "figuren": [
-        "h2o-pty573"
+        "rubble--crew-pty561"
       ],
-      "frei": false
-    },
-    {
-      "id": "VSE338",
-      "uname": "mako--einfach-meerjungfrau-vse338",
-      "titel": "Mako - Einfach Meerjungfrau",
-      "figuren": [
-        "h2o-pty573"
-      ],
-      "frei": false
+      "frei": true
     },
     {
       "id": "VSE293",
@@ -547,33 +556,6 @@
       "titel": "Billy - Der Cowboy Hamster",
       "figuren": [
         "billy--der-cowboy-hamster-pty559"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE309",
-      "uname": "kurze-geschichten-aus-der-unicorn-academy-vse309",
-      "titel": "Kurze Geschichten aus der Unicorn Academy",
-      "figuren": [
-        "unicorn-academy-pty562"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE387",
-      "uname": "unicorn-academy-songs-vse387",
-      "titel": "Unicorn Academy Songs",
-      "figuren": [
-        "unicorn-academy-pty562"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE457",
-      "uname": "unicorn-academy-wintersonnenwende-vse457",
-      "titel": "Unicorn Academy: Wintersonnenwende",
-      "figuren": [
-        "unicorn-academy-pty562"
       ],
       "frei": true
     },
@@ -614,6 +596,33 @@
       "frei": false
     },
     {
+      "id": "VSE309",
+      "uname": "kurze-geschichten-aus-der-unicorn-academy-vse309",
+      "titel": "Kurze Geschichten aus der Unicorn Academy",
+      "figuren": [
+        "unicorn-academy-pty562"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE387",
+      "uname": "unicorn-academy-songs-vse387",
+      "titel": "Unicorn Academy Songs",
+      "figuren": [
+        "unicorn-academy-pty562"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE457",
+      "uname": "unicorn-academy-wintersonnenwende-vse457",
+      "titel": "Unicorn Academy: Wintersonnenwende",
+      "figuren": [
+        "unicorn-academy-pty562"
+      ],
+      "frei": true
+    },
+    {
       "id": "VSE284",
       "uname": "die-biene-maja-vse284",
       "titel": "Biene Maja",
@@ -632,6 +641,15 @@
       "frei": false
     },
     {
+      "id": "VSE280",
+      "uname": "neue-geschichten-vom-pumuckl-vse280",
+      "titel": "Neue Geschichten vom Pumuckl",
+      "figuren": [
+        "neue-geschichten-vom-pumuckl-pty541"
+      ],
+      "frei": true
+    },
+    {
       "id": "VSE277",
       "uname": "mystic--das-geheimnis-von-kauri-point-vse277",
       "titel": "Mystic - Das Geheimnis von Kauri Point",
@@ -641,11 +659,11 @@
       "frei": false
     },
     {
-      "id": "VSE280",
-      "uname": "neue-geschichten-vom-pumuckl-vse280",
-      "titel": "Neue Geschichten vom Pumuckl",
+      "id": "VSE272",
+      "uname": "batwheels-vse272",
+      "titel": "Batwheels",
       "figuren": [
-        "neue-geschichten-vom-pumuckl-pty541"
+        "batwheels-pty539"
       ],
       "frei": true
     },
@@ -686,6 +704,15 @@
       "frei": false
     },
     {
+      "id": "VSE247",
+      "uname": "petronix-defenders-vse247",
+      "titel": "Petronix Defenders",
+      "figuren": [
+        "petronix-defenders-pty526"
+      ],
+      "frei": true
+    },
+    {
       "id": "VSE246",
       "uname": "kruemelmonsters-foodie-truck-mit-steffen-henssler-vse246",
       "titel": "Krümelmonsters Foodie Truck mit Steffen Henssler",
@@ -704,15 +731,6 @@
       "frei": true
     },
     {
-      "id": "VSE247",
-      "uname": "petronix-defenders-vse247",
-      "titel": "Petronix Defenders",
-      "figuren": [
-        "petronix-defenders-pty526"
-      ],
-      "frei": true
-    },
-    {
       "id": "VSE242",
       "uname": "sesame-streets-mecha-builders-vse242",
       "titel": "Sesame Street's Mecha Builders",
@@ -722,11 +740,29 @@
       "frei": true
     },
     {
-      "id": "DSE5",
-      "uname": "toggo-hypezeit-dse5",
-      "titel": "TOGGO Hypezeit",
+      "id": "VSE237",
+      "uname": "jade-armor-vse237",
+      "titel": "Jade Armor",
       "figuren": [
-        "toggo-hypezeit-pty557"
+        "jade-armor-pty521"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE233",
+      "uname": "oggy-oggy-vse233",
+      "titel": "Oggy Oggy",
+      "figuren": [
+        "oggy-pty519"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE234",
+      "uname": "oggy-oggy-shorts-vse234",
+      "titel": "Oggy Oggy - Kurze Clips",
+      "figuren": [
+        "oggy-pty519"
       ],
       "frei": true
     },
@@ -767,6 +803,60 @@
       "frei": true
     },
     {
+      "id": "VSE367",
+      "uname": "toggo-touchdown--being-a-falcon-vse367",
+      "titel": "Being a Falcon - Eine Saison mit den Cologne Falcons",
+      "figuren": [
+        "toggo-touchdown-pty534"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE365",
+      "uname": "toggo-touchdown-spotlights-vse365",
+      "titel": "TOGGO Touchdown - Das sind die Teams",
+      "figuren": [
+        "toggo-touchdown-pty534"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE264",
+      "uname": "toggo-touchdown-klasse-vse264",
+      "titel": "TOGGO Touchdown Klasse",
+      "figuren": [
+        "toggo-touchdown-pty534"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE384",
+      "uname": "toggo-touchdown-shorts-vse384",
+      "titel": "TOGGO Touchdown Shorts",
+      "figuren": [
+        "toggo-touchdown-pty534"
+      ],
+      "frei": true
+    },
+    {
+      "id": "DSE2",
+      "uname": "toggo-touchdown-fun--more-dse2",
+      "titel": "Inside TOGGO Touchdown",
+      "figuren": [
+        "toggo-touchdown-pty534"
+      ],
+      "frei": true
+    },
+    {
+      "id": "DSE3",
+      "uname": "toggo-touchdown-dse3",
+      "titel": "TOGGO Touchdown",
+      "figuren": [
+        "toggo-touchdown-pty534"
+      ],
+      "frei": true
+    },
+    {
       "id": "VSE200",
       "uname": "geolino-tv-vse200",
       "titel": "GEOLINO TV",
@@ -783,24 +873,6 @@
         "geolino"
       ],
       "frei": true
-    },
-    {
-      "id": "VSE188",
-      "uname": "der-toggo-weihnachtstausch-vse188",
-      "titel": "Der TOGGO Weihnachtstausch",
-      "figuren": [
-        "der-toggo-tausch"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE194",
-      "uname": "der-toggo-wintertausch",
-      "titel": "Der TOGGO Wintertausch",
-      "figuren": [
-        "der-toggo-tausch"
-      ],
-      "frei": false
     },
     {
       "id": "VSE156",
@@ -848,6 +920,15 @@
       "frei": true
     },
     {
+      "id": "VSE446",
+      "uname": "dragon-ball-daima-vse446",
+      "titel": "Dragon Ball DAIMA",
+      "figuren": [
+        "dragon-ball-daima-pty669"
+      ],
+      "frei": true
+    },
+    {
       "id": "VSE444",
       "uname": "grisu--der-kleine-drache-vse444",
       "titel": "Grisu - Der kleine Drache",
@@ -884,20 +965,20 @@
       "frei": true
     },
     {
-      "id": "VSE437",
-      "uname": "avatar--der-herr-der-elemente-vse437",
-      "titel": "Avatar - Der Herr der Elemente",
-      "figuren": [
-        "avatar--der-herr-der-elemente-pty658"
-      ],
-      "frei": false
-    },
-    {
       "id": "VSE435",
       "uname": "captain-tsubasa--die-tollen-fusballstars-vse435",
       "titel": "Captain Tsubasa - Die tollen Fußballstars",
       "figuren": [
         "captain-tsubasa-pty655"
+      ],
+      "frei": false
+    },
+    {
+      "id": "VSE433",
+      "uname": "haikyu-vse433",
+      "titel": "Haikyu!!",
+      "figuren": [
+        "haikyu-pty652"
       ],
       "frei": false
     },
@@ -911,15 +992,6 @@
       "frei": true
     },
     {
-      "id": "VSE433",
-      "uname": "haikyu-vse433",
-      "titel": "Haikyu!!",
-      "figuren": [
-        "haikyu-pty652"
-      ],
-      "frei": false
-    },
-    {
       "id": "VSE416",
       "uname": "the-next-step-vse416",
       "titel": "The Next Step",
@@ -927,6 +999,33 @@
         "the-next-step-pty640"
       ],
       "frei": true
+    },
+    {
+      "id": "VSE439",
+      "uname": "toggo-liga-songs-vse439",
+      "titel": "TOGGO Liga Songs",
+      "figuren": [
+        "toggo-liga-pty632"
+      ],
+      "frei": true
+    },
+    {
+      "id": "DSE19",
+      "uname": "toggo-liga-dse19",
+      "titel": "TOGGO Liga",
+      "figuren": [
+        "toggo-liga-pty632"
+      ],
+      "frei": true
+    },
+    {
+      "id": "DSE18",
+      "uname": "toggo-liga-highlights-at-dse18",
+      "titel": "TOGGO Liga Highlights",
+      "figuren": [
+        "toggo-liga-pty632"
+      ],
+      "frei": false
     },
     {
       "id": "VSE422",
@@ -1010,6 +1109,15 @@
       "frei": true
     },
     {
+      "id": "VSE403",
+      "uname": "gabbys-dollhouse-vse403",
+      "titel": "Gabby's Dollhouse",
+      "figuren": [
+        "gabbys-dollhouse-pty634"
+      ],
+      "frei": true
+    },
+    {
       "id": "VSE123",
       "uname": "mister-maker-vse123",
       "titel": "Mister Maker",
@@ -1028,47 +1136,38 @@
       "frei": true
     },
     {
-      "id": "VSE421",
-      "uname": "fuse-vse421",
-      "titel": "FUSE",
+      "id": "VSE88",
+      "uname": "fragfinn-vse88",
+      "titel": "fragFINN",
       "figuren": [
-        "fuse-pty642"
+        "fragfinn"
       ],
       "frei": true
     },
     {
-      "id": "VSE396",
-      "uname": "die-thundermans-vse396",
-      "titel": "Die Thundermans",
+      "id": "VSE85",
+      "uname": "moka--cherry--immer-unterwegs",
+      "titel": "Moka & Cherry - Immer unterwegs",
       "figuren": [
-        "die-thundermans-pty625"
-      ],
-      "frei": false
-    },
-    {
-      "id": "VSE451",
-      "uname": "die-thundermans-undercover-vse451",
-      "titel": "Die Thundermans: Undercover",
-      "figuren": [
-        "die-thundermans-pty625"
+        "moka--cherry"
       ],
       "frei": true
     },
     {
-      "id": "VSE378",
-      "uname": "die-abenteuer-der-teenage-mutant-ninja-turtles-vse378",
-      "titel": "Die Abenteuer der Teenage Mutant Ninja Turtles",
+      "id": "VSE83",
+      "uname": "go-jetters-vse83",
+      "titel": "Go Jetters",
       "figuren": [
-        "teenage-mutant-ninja-turtles-pty612"
+        "go-jetters"
       ],
       "frei": true
     },
     {
-      "id": "VSE42",
-      "uname": "kingdom-force-vse42",
-      "titel": "Kingdom Force",
+      "id": "VSE405",
+      "uname": "inside-ninja-academy-vse405",
+      "titel": "Inside Ninja Academy",
       "figuren": [
-        "kingdom-force"
+        "ninja-warrior-germany-kids"
       ],
       "frei": true
     },
@@ -1091,364 +1190,112 @@
       "frei": true
     },
     {
-      "id": "VSE360",
-      "uname": "friends-das-naechste-kapitel-vse360",
-      "titel": "Friends: Das nächste Kapitel",
+      "id": "VSE25",
+      "uname": "bob-der-baumeister-vse25",
+      "titel": "Bob der Baumeister",
       "figuren": [
-        "friends"
+        "bob-der-baumeister"
       ],
       "frei": true
     },
     {
-      "id": "VSE390",
-      "uname": "lana-longbeard-vse390",
-      "titel": "Lana Longbeard",
+      "id": "VSE73",
+      "uname": "bob-der-baumeister--kurze-clips",
+      "titel": "Bob der Baumeister - Kurze Clips",
       "figuren": [
-        "lana-longbeard-pty616"
+        "bob-der-baumeister"
       ],
       "frei": true
     },
     {
-      "id": "VSE446",
-      "uname": "dragon-ball-daima-vse446",
-      "titel": "Dragon Ball DAIMA",
+      "id": "VSE3",
+      "uname": "bibi-blocksberg-vse3",
+      "titel": "Bibi Blocksberg",
       "figuren": [
-        "dragon-ball-daima-pty669"
+        "bibi-blocksberg-pty95"
+      ],
+      "frei": false
+    },
+    {
+      "id": "VSE188",
+      "uname": "der-toggo-weihnachtstausch-vse188",
+      "titel": "Der TOGGO Weihnachtstausch",
+      "figuren": [
+        "der-toggo-tausch"
       ],
       "frei": true
     },
     {
-      "id": "VSE367",
-      "uname": "toggo-touchdown--being-a-falcon-vse367",
-      "titel": "Being a Falcon - Eine Saison mit den Cologne Falcons",
+      "id": "VSE194",
+      "uname": "der-toggo-wintertausch",
+      "titel": "Der TOGGO Wintertausch",
       "figuren": [
-        "toggo-touchdown-pty534"
+        "der-toggo-tausch"
+      ],
+      "frei": false
+    },
+    {
+      "id": "VSE328",
+      "uname": "h2o--abenteuer-meerjungfrau-vse328",
+      "titel": "H2O - Abenteuer Meerjungfrau",
+      "figuren": [
+        "h2o-pty573"
+      ],
+      "frei": false
+    },
+    {
+      "id": "VSE327",
+      "uname": "h2o--ploetzlich-meerjungfrau-vse327",
+      "titel": "H2O - Plötzlich Meerjungfrau",
+      "figuren": [
+        "h2o-pty573"
+      ],
+      "frei": false
+    },
+    {
+      "id": "VSE338",
+      "uname": "mako--einfach-meerjungfrau-vse338",
+      "titel": "Mako - Einfach Meerjungfrau",
+      "figuren": [
+        "h2o-pty573"
+      ],
+      "frei": false
+    },
+    {
+      "id": "VSE14",
+      "uname": "chuggington--die-loks-sind-los",
+      "titel": "Chuggington - Die Loks sind los!",
+      "figuren": [
+        "chuggington"
       ],
       "frei": true
     },
     {
-      "id": "VSE365",
-      "uname": "toggo-touchdown-spotlights-vse365",
-      "titel": "TOGGO Touchdown - Das sind die Teams",
+      "id": "VSE17",
+      "uname": "barbie--dreamtopia",
+      "titel": "Barbie - Dreamtopia",
       "figuren": [
-        "toggo-touchdown-pty534"
+        "barbie--dreamtopia-pty622"
       ],
       "frei": true
     },
     {
-      "id": "VSE264",
-      "uname": "toggo-touchdown-klasse-vse264",
-      "titel": "TOGGO Touchdown Klasse",
+      "id": "VSE2",
+      "uname": "bibi-und-tina-vse2",
+      "titel": "Bibi und Tina",
       "figuren": [
-        "toggo-touchdown-pty534"
+        "bibi-und-tina-pty94"
       ],
-      "frei": true
+      "frei": false
     },
     {
-      "id": "VSE384",
-      "uname": "toggo-touchdown-shorts-vse384",
-      "titel": "TOGGO Touchdown Shorts",
+      "id": "VSE324",
+      "uname": "dance-academy--tanz-deinen-traum-vse324",
+      "titel": "Dance Academy - Tanz Deinen Traum",
       "figuren": [
-        "toggo-touchdown-pty534"
+        "dance-academy--tanz-deinen-traum-pty570"
       ],
-      "frei": true
-    },
-    {
-      "id": "DSE2",
-      "uname": "toggo-touchdown-fun--more-dse2",
-      "titel": "Inside TOGGO Touchdown",
-      "figuren": [
-        "toggo-touchdown-pty534"
-      ],
-      "frei": true
-    },
-    {
-      "id": "DSE3",
-      "uname": "toggo-touchdown-dse3",
-      "titel": "TOGGO Touchdown",
-      "figuren": [
-        "toggo-touchdown-pty534"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE403",
-      "uname": "gabbys-dollhouse-vse403",
-      "titel": "Gabby's Dollhouse",
-      "figuren": [
-        "gabbys-dollhouse-pty634"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE237",
-      "uname": "jade-armor-vse237",
-      "titel": "Jade Armor",
-      "figuren": [
-        "jade-armor-pty521"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE460",
-      "uname": "wild-kat-vse460",
-      "titel": "Wild Kat",
-      "figuren": [
-        "wild-kat-pty680"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE362",
-      "uname": "die-patrick-star-show-vse362",
-      "titel": "Die Patrick Star Show",
-      "figuren": [
-        "spongebob-schwammkopf"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE282",
-      "uname": "spongebob-schwammkopf-vse282",
-      "titel": "SpongeBob Schwammkopf",
-      "figuren": [
-        "spongebob-schwammkopf"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE358",
-      "uname": "die-casagrandes-vse358",
-      "titel": "Die Casagrandes",
-      "figuren": [
-        "willkommen-bei-den-louds"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE304",
-      "uname": "willkommen-bei-den-louds-vse304",
-      "titel": "Willkommen bei den Louds",
-      "figuren": [
-        "willkommen-bei-den-louds"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE31",
-      "uname": "idefix-und-die-unbeugsamen",
-      "titel": "Idefix und die Unbeugsamen",
-      "figuren": [
-        "idefix"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE302",
-      "uname": "paw-patrol--helfer-auf-vier-pfoten-vse302",
-      "titel": "PAW Patrol - Helfer auf vier Pfoten",
-      "figuren": [
-        "paw-patrol"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE101",
-      "uname": "paw-patrol--kurze-clips",
-      "titel": "PAW Patrol - Kurze Clips",
-      "figuren": [
-        "paw-patrol"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE260",
-      "uname": "hello-kitty-super-style-vse260",
-      "titel": "Hello Kitty: Super Style!",
-      "figuren": [
-        "hello-kitty-pty531"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE74",
-      "uname": "ninjago--abenteuer-in-neuen-welten",
-      "titel": "Ninjago - Abenteuer in neuen Welten",
-      "figuren": [
-        "ninjago"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE256",
-      "uname": "ninjago--aufstieg-der-drachen-vse256",
-      "titel": "Ninjago - Aufstieg der Drachen",
-      "figuren": [
-        "ninjago"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE136",
-      "uname": "ninjago--das-jahr-der-schlangen",
-      "titel": "Ninjago - Das Jahr der Schlangen",
-      "figuren": [
-        "ninjago"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE139",
-      "uname": "ninjago--die-meister-der-zeit",
-      "titel": "Ninjago - Die Meister der Zeit",
-      "figuren": [
-        "ninjago"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE210",
-      "uname": "ninjago--die-rueckkehr",
-      "titel": "Ninjago - Die Rückkehr",
-      "figuren": [
-        "ninjago"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE135",
-      "uname": "ninjago--ein-neustart",
-      "titel": "Ninjago - Ein Neustart",
-      "figuren": [
-        "ninjago"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE253",
-      "uname": "ninjago--entschluesselt-vse253",
-      "titel": "Ninjago - Entschlüsselt",
-      "figuren": [
-        "ninjago"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE140",
-      "uname": "ninjago--garmadons-motorrad-gang",
-      "titel": "Ninjago - Garmadons Motorrad-Gang",
-      "figuren": [
-        "ninjago"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE59",
-      "uname": "ninjago--geheimnis-der-tiefe",
-      "titel": "Ninjago - Geheimnis der Tiefe",
-      "figuren": [
-        "ninjago"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE168",
-      "uname": "ninjago--im-land-der-drachen",
-      "titel": "Ninjago - Im Land der Drachen",
-      "figuren": [
-        "ninjago"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE383",
-      "uname": "ninjago--kurze-clips-vse383",
-      "titel": "Ninjago - Kurze Clips",
-      "figuren": [
-        "ninjago"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE141",
-      "uname": "ninjago--luftpiraten",
-      "titel": "Ninjago - Luftpiraten",
-      "figuren": [
-        "ninjago"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE143",
-      "uname": "ninjago--morro",
-      "titel": "Ninjago - Morro",
-      "figuren": [
-        "ninjago"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE165",
-      "uname": "ninjago--rueckkehr-der-oni",
-      "titel": "Ninjago - Rückkehr der Oni",
-      "figuren": [
-        "ninjago"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE159",
-      "uname": "ninjago--verbotenes-spinjitzu",
-      "titel": "Ninjago - Verbotenes Spinjitzu",
-      "figuren": [
-        "ninjago"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE152",
-      "uname": "ninjago--wettkampf-der-elemente",
-      "titel": "Ninjago - Wettkampf der Elemente",
-      "figuren": [
-        "ninjago"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE43",
-      "uname": "das-okto-lied",
-      "titel": "Das Okto-Lied",
-      "figuren": [
-        "die-oktonauten"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE18",
-      "uname": "die-oktonauten-vse18",
-      "titel": "Die Oktonauten",
-      "figuren": [
-        "die-oktonauten"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE263",
-      "uname": "die-oktonauten-auf-dem-festland-vse263",
-      "titel": "Die Oktonauten auf dem Festland",
-      "figuren": [
-        "die-oktonauten"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE371",
-      "uname": "dora-vse371",
-      "titel": "Dora",
-      "figuren": [
-        "dora-pty609"
-      ],
-      "frei": true
+      "frei": false
     },
     {
       "id": "VSE275",
@@ -1456,186 +1303,6 @@
       "titel": "Monster High",
       "figuren": [
         "monster-high-pty536"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE314",
-      "uname": "angelo-vse314",
-      "titel": "Angelo!",
-      "figuren": [
-        "angelo"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE458",
-      "uname": "angelos-tipps-vse458",
-      "titel": "Angelos Tipps",
-      "figuren": [
-        "angelo"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE47",
-      "uname": "100-wolf--die-legende-des-mondsteins",
-      "titel": "100% Wolf",
-      "figuren": [
-        "100-wolf"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE450",
-      "uname": "witch-detectives-vse450",
-      "titel": "Witch Detectives",
-      "figuren": [
-        "witch-detectives-pty679"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE67",
-      "uname": "die-supermonster-vse67",
-      "titel": "Die Supermonster",
-      "figuren": [
-        "die-supermonster"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE27",
-      "uname": "die-supermonster--monstertiere",
-      "titel": "Die Supermonster - Monstertiere",
-      "figuren": [
-        "die-supermonster"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE272",
-      "uname": "batwheels-vse272",
-      "titel": "Batwheels",
-      "figuren": [
-        "batwheels-pty539"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE21",
-      "uname": "caillou-vse21",
-      "titel": "Caillou",
-      "figuren": [
-        "caillou"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE370",
-      "uname": "caillou-vse370",
-      "titel": "Caillou",
-      "figuren": [
-        "caillou"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE262",
-      "uname": "barbie--ein-verborgener-zauber-vse262",
-      "titel": "Barbie - Ein verborgener Zauber",
-      "figuren": [
-        "barbie"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE207",
-      "uname": "barbie-im-doppelpack--musikclips",
-      "titel": "Barbie - Musikclips",
-      "figuren": [
-        "barbie"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE204",
-      "uname": "barbie-im-doppelpack",
-      "titel": "Barbie im Doppelpack",
-      "figuren": [
-        "barbie"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE372",
-      "uname": "beyblade-burst-quadstrike-vse372",
-      "titel": "BEYBLADE BURST QUADSTRIKE",
-      "figuren": [
-        "beyblade-x-pty605"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE359",
-      "uname": "beyblade-x-vse359",
-      "titel": "BEYBLADE X",
-      "figuren": [
-        "beyblade-x-pty605"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE449",
-      "uname": "baby-lemminge-vse449",
-      "titel": "Baby Lemminge",
-      "figuren": [
-        "baby-lemminge-pty678"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE461",
-      "uname": "baby-lemminge--kurze-clips-vse461",
-      "titel": "Baby Lemminge - Kurze Clips",
-      "figuren": [
-        "baby-lemminge-pty678"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE448",
-      "uname": "submarine-jim-vse448",
-      "titel": "Submarine Jim",
-      "figuren": [
-        "submarine-jim-pty676"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE452",
-      "uname": "submarine-jim--die-besten-momente-vse452",
-      "titel": "Submarine Jim - Die besten Momente",
-      "figuren": [
-        "submarine-jim-pty676"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE154",
-      "uname": "die-nektons--abenteurer-der-tiefe",
-      "titel": "Die Nektons - Abenteurer der Tiefe",
-      "figuren": [
-        "die-nektons"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE402",
-      "uname": "weasy-family-vse402",
-      "titel": "Weasy Family",
-      "figuren": [
-        "weasy-family-pty633"
       ],
       "frei": true
     },
@@ -1883,65 +1550,38 @@
       "frei": true
     },
     {
-      "id": "VSE294",
-      "uname": "rubble--crew-vse294",
-      "titel": "Rubble & Crew",
+      "id": "VSE21",
+      "uname": "caillou-vse21",
+      "titel": "Caillou",
       "figuren": [
-        "rubble--crew-pty561"
+        "caillou"
       ],
       "frei": true
     },
     {
-      "id": "VSE305",
-      "uname": "rubble--crew--die-besten-momente-vse305",
-      "titel": "Rubble & Crew - Die besten Momente",
+      "id": "VSE370",
+      "uname": "caillou-vse370",
+      "titel": "Caillou",
       "figuren": [
-        "rubble--crew-pty561"
+        "caillou"
       ],
       "frei": true
     },
     {
-      "id": "VSE413",
-      "uname": "rubble--crew--kurze-clips-vse413",
-      "titel": "Rubble & Crew - Kurze Clips",
+      "id": "VSE285",
+      "uname": "agent-203-vse285",
+      "titel": "Agent 203",
       "figuren": [
-        "rubble--crew-pty561"
+        "agent-203-pty550"
       ],
       "frei": true
     },
     {
-      "id": "VSE22",
-      "uname": "peppa-pig-vse22",
-      "titel": "Peppa Pig",
+      "id": "VSE154",
+      "uname": "die-nektons--abenteurer-der-tiefe",
+      "titel": "Die Nektons - Abenteurer der Tiefe",
       "figuren": [
-        "peppa-pig"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE322",
-      "uname": "peppa-pig--kurze-clips-vse322",
-      "titel": "Peppa Pig - Kurze Clips",
-      "figuren": [
-        "peppa-pig"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE233",
-      "uname": "oggy-oggy-vse233",
-      "titel": "Oggy Oggy",
-      "figuren": [
-        "oggy-pty519"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE234",
-      "uname": "oggy-oggy-shorts-vse234",
-      "titel": "Oggy Oggy - Kurze Clips",
-      "figuren": [
-        "oggy-pty519"
+        "die-nektons"
       ],
       "frei": true
     },
@@ -1964,20 +1604,20 @@
       "frei": true
     },
     {
-      "id": "VSE99",
-      "uname": "gigantosaurus-vse99",
-      "titel": "Gigantosaurus",
+      "id": "VSE448",
+      "uname": "submarine-jim-vse448",
+      "titel": "Submarine Jim",
       "figuren": [
-        "gigantosaurus"
+        "submarine-jim-pty676"
       ],
       "frei": true
     },
     {
-      "id": "VSE44",
-      "uname": "brave-bunnies--hasenbande-unterwegs",
-      "titel": "Brave Bunnies - Hasenbande unterwegs",
+      "id": "VSE452",
+      "uname": "submarine-jim--die-besten-momente-vse452",
+      "titel": "Submarine Jim - Die besten Momente",
       "figuren": [
-        "brave-bunnies"
+        "submarine-jim-pty676"
       ],
       "frei": true
     },
@@ -1991,11 +1631,29 @@
       "frei": true
     },
     {
-      "id": "VSE318",
-      "uname": "milo-vse318",
-      "titel": "Milo",
+      "id": "VSE402",
+      "uname": "weasy-family-vse402",
+      "titel": "Weasy Family",
       "figuren": [
-        "milo-pty567"
+        "weasy-family-pty633"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE67",
+      "uname": "die-supermonster-vse67",
+      "titel": "Die Supermonster",
+      "figuren": [
+        "die-supermonster"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE27",
+      "uname": "die-supermonster--monstertiere",
+      "titel": "Die Supermonster - Monstertiere",
+      "figuren": [
+        "die-supermonster"
       ],
       "frei": true
     },
@@ -2018,29 +1676,38 @@
       "frei": true
     },
     {
-      "id": "VSE285",
-      "uname": "agent-203-vse285",
-      "titel": "Agent 203",
+      "id": "VSE22",
+      "uname": "peppa-pig-vse22",
+      "titel": "Peppa Pig",
       "figuren": [
-        "agent-203-pty550"
+        "peppa-pig"
       ],
       "frei": true
     },
     {
-      "id": "VSE320",
-      "uname": "grizzy--die-lemminge-vse320",
-      "titel": "Grizzy & die Lemminge",
+      "id": "VSE322",
+      "uname": "peppa-pig--kurze-clips-vse322",
+      "titel": "Peppa Pig - Kurze Clips",
       "figuren": [
-        "grizzy--die-lemminge"
+        "peppa-pig"
       ],
       "frei": true
     },
     {
-      "id": "VSE231",
-      "uname": "grizzy--die-lemminge--kurze-clips-vse231",
-      "titel": "Grizzy & die Lemminge - Kurze Clips",
+      "id": "VSE358",
+      "uname": "die-casagrandes-vse358",
+      "titel": "Die Casagrandes",
       "figuren": [
-        "grizzy--die-lemminge"
+        "willkommen-bei-den-louds"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE304",
+      "uname": "willkommen-bei-den-louds-vse304",
+      "titel": "Willkommen bei den Louds",
+      "figuren": [
+        "willkommen-bei-den-louds"
       ],
       "frei": true
     },
@@ -2063,6 +1730,240 @@
       "frei": true
     },
     {
+      "id": "VSE450",
+      "uname": "witch-detectives-vse450",
+      "titel": "Witch Detectives",
+      "figuren": [
+        "witch-detectives-pty679"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE260",
+      "uname": "hello-kitty-super-style-vse260",
+      "titel": "Hello Kitty: Super Style!",
+      "figuren": [
+        "hello-kitty-pty531"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE318",
+      "uname": "milo-vse318",
+      "titel": "Milo",
+      "figuren": [
+        "milo-pty567"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE74",
+      "uname": "ninjago--abenteuer-in-neuen-welten",
+      "titel": "Ninjago - Abenteuer in neuen Welten",
+      "figuren": [
+        "ninjago"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE256",
+      "uname": "ninjago--aufstieg-der-drachen-vse256",
+      "titel": "Ninjago - Aufstieg der Drachen",
+      "figuren": [
+        "ninjago"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE136",
+      "uname": "ninjago--das-jahr-der-schlangen",
+      "titel": "Ninjago - Das Jahr der Schlangen",
+      "figuren": [
+        "ninjago"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE139",
+      "uname": "ninjago--die-meister-der-zeit",
+      "titel": "Ninjago - Die Meister der Zeit",
+      "figuren": [
+        "ninjago"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE210",
+      "uname": "ninjago--die-rueckkehr",
+      "titel": "Ninjago - Die Rückkehr",
+      "figuren": [
+        "ninjago"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE135",
+      "uname": "ninjago--ein-neustart",
+      "titel": "Ninjago - Ein Neustart",
+      "figuren": [
+        "ninjago"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE253",
+      "uname": "ninjago--entschluesselt-vse253",
+      "titel": "Ninjago - Entschlüsselt",
+      "figuren": [
+        "ninjago"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE140",
+      "uname": "ninjago--garmadons-motorrad-gang",
+      "titel": "Ninjago - Garmadons Motorrad-Gang",
+      "figuren": [
+        "ninjago"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE59",
+      "uname": "ninjago--geheimnis-der-tiefe",
+      "titel": "Ninjago - Geheimnis der Tiefe",
+      "figuren": [
+        "ninjago"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE168",
+      "uname": "ninjago--im-land-der-drachen",
+      "titel": "Ninjago - Im Land der Drachen",
+      "figuren": [
+        "ninjago"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE383",
+      "uname": "ninjago--kurze-clips-vse383",
+      "titel": "Ninjago - Kurze Clips",
+      "figuren": [
+        "ninjago"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE141",
+      "uname": "ninjago--luftpiraten",
+      "titel": "Ninjago - Luftpiraten",
+      "figuren": [
+        "ninjago"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE143",
+      "uname": "ninjago--morro",
+      "titel": "Ninjago - Morro",
+      "figuren": [
+        "ninjago"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE165",
+      "uname": "ninjago--rueckkehr-der-oni",
+      "titel": "Ninjago - Rückkehr der Oni",
+      "figuren": [
+        "ninjago"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE159",
+      "uname": "ninjago--verbotenes-spinjitzu",
+      "titel": "Ninjago - Verbotenes Spinjitzu",
+      "figuren": [
+        "ninjago"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE152",
+      "uname": "ninjago--wettkampf-der-elemente",
+      "titel": "Ninjago - Wettkampf der Elemente",
+      "figuren": [
+        "ninjago"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE302",
+      "uname": "paw-patrol--helfer-auf-vier-pfoten-vse302",
+      "titel": "PAW Patrol - Helfer auf vier Pfoten",
+      "figuren": [
+        "paw-patrol"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE101",
+      "uname": "paw-patrol--kurze-clips",
+      "titel": "PAW Patrol - Kurze Clips",
+      "figuren": [
+        "paw-patrol"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE362",
+      "uname": "die-patrick-star-show-vse362",
+      "titel": "Die Patrick Star Show",
+      "figuren": [
+        "spongebob-schwammkopf"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE282",
+      "uname": "spongebob-schwammkopf-vse282",
+      "titel": "SpongeBob Schwammkopf",
+      "figuren": [
+        "spongebob-schwammkopf"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE320",
+      "uname": "grizzy--die-lemminge-vse320",
+      "titel": "Grizzy & die Lemminge",
+      "figuren": [
+        "grizzy--die-lemminge"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE231",
+      "uname": "grizzy--die-lemminge--kurze-clips-vse231",
+      "titel": "Grizzy & die Lemminge - Kurze Clips",
+      "figuren": [
+        "grizzy--die-lemminge"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE460",
+      "uname": "wild-kat-vse460",
+      "titel": "Wild Kat",
+      "figuren": [
+        "wild-kat-pty680"
+      ],
+      "frei": true
+    },
+    {
       "id": "VSE271",
       "uname": "monster-loving-maniacs-vse271",
       "titel": "Monster Loving Maniacs",
@@ -2070,33 +1971,6 @@
         "monster-loving-maniacs-pty538"
       ],
       "frei": true
-    },
-    {
-      "id": "VSE439",
-      "uname": "toggo-liga-songs-vse439",
-      "titel": "TOGGO Liga Songs",
-      "figuren": [
-        "toggo-liga-pty632"
-      ],
-      "frei": true
-    },
-    {
-      "id": "DSE19",
-      "uname": "toggo-liga-dse19",
-      "titel": "TOGGO Liga",
-      "figuren": [
-        "toggo-liga-pty632"
-      ],
-      "frei": true
-    },
-    {
-      "id": "DSE18",
-      "uname": "toggo-liga-highlights-at-dse18",
-      "titel": "TOGGO Liga Highlights",
-      "figuren": [
-        "toggo-liga-pty632"
-      ],
-      "frei": false
     },
     {
       "id": "VSE267",
@@ -2216,6 +2090,123 @@
       "frei": true
     },
     {
+      "id": "VSE372",
+      "uname": "beyblade-burst-quadstrike-vse372",
+      "titel": "BEYBLADE BURST QUADSTRIKE",
+      "figuren": [
+        "beyblade-x-pty605"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE359",
+      "uname": "beyblade-x-vse359",
+      "titel": "BEYBLADE X",
+      "figuren": [
+        "beyblade-x-pty605"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE396",
+      "uname": "die-thundermans-vse396",
+      "titel": "Die Thundermans",
+      "figuren": [
+        "die-thundermans-pty625"
+      ],
+      "frei": false
+    },
+    {
+      "id": "VSE451",
+      "uname": "die-thundermans-undercover-vse451",
+      "titel": "Die Thundermans: Undercover",
+      "figuren": [
+        "die-thundermans-pty625"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE437",
+      "uname": "avatar--der-herr-der-elemente-vse437",
+      "titel": "Avatar - Der Herr der Elemente",
+      "figuren": [
+        "avatar--der-herr-der-elemente-pty658"
+      ],
+      "frei": false
+    },
+    {
+      "id": "VSE449",
+      "uname": "baby-lemminge-vse449",
+      "titel": "Baby Lemminge",
+      "figuren": [
+        "baby-lemminge-pty678"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE461",
+      "uname": "baby-lemminge--kurze-clips-vse461",
+      "titel": "Baby Lemminge - Kurze Clips",
+      "figuren": [
+        "baby-lemminge-pty678"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE389",
+      "uname": "boruto-naruto-next-generations-vse389",
+      "titel": "Boruto: Naruto Next Generations",
+      "figuren": [
+        "naruto-pty606"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE361",
+      "uname": "naruto-vse361",
+      "titel": "Naruto",
+      "figuren": [
+        "naruto-pty606"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE379",
+      "uname": "naruto-shippuden-vse379",
+      "titel": "Naruto Shippuden",
+      "figuren": [
+        "naruto-pty606"
+      ],
+      "frei": true
+    },
+    {
+      "id": "DSE5",
+      "uname": "toggo-hypezeit-dse5",
+      "titel": "TOGGO Hypezeit",
+      "figuren": [
+        "toggo-hypezeit-pty557"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE314",
+      "uname": "angelo-vse314",
+      "titel": "Angelo!",
+      "figuren": [
+        "angelo"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE458",
+      "uname": "angelos-tipps-vse458",
+      "titel": "Angelos Tipps",
+      "figuren": [
+        "angelo"
+      ],
+      "frei": true
+    },
+    {
       "id": "VSE249",
       "uname": "10-jahre-woozle-goozle-vse249",
       "titel": "10 Jahre Woozle Goozle",
@@ -2275,6 +2266,15 @@
       "titel": "Woozle Goozle und die Weltentdecker",
       "figuren": [
         "woozle-goozle"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE421",
+      "uname": "fuse-vse421",
+      "titel": "FUSE",
+      "figuren": [
+        "fuse-pty642"
       ],
       "frei": true
     },
@@ -6751,12 +6751,6 @@
         },
         {
           "staffel": 1,
-          "folge": 7,
-          "ab": "2026-12-15T21:37",
-          "bis": "2026-12-22T21:14"
-        },
-        {
-          "staffel": 1,
           "folge": 8,
           "ab": "2026-12-16T21:37",
           "bis": "2026-12-23T21:14"
@@ -6844,13 +6838,7 @@
       "adresse": "https://www.toggo.de/sylvanian-families-pty613/serien/sylvanian-families-vse385",
       "folgen": [
         {
-          "staffel": 4,
-          "folge": 1,
-          "ab": "2026-04-03T00:00",
-          "bis": "2027-03-31T23:59"
-        },
-        {
-          "staffel": 1,
+          "staffel": 2,
           "folge": 1,
           "ab": "2026-04-03T00:00",
           "bis": "2027-03-31T23:59"
@@ -6868,8 +6856,20 @@
           "bis": "2027-03-31T23:59"
         },
         {
-          "staffel": 2,
+          "staffel": 1,
           "folge": 1,
+          "ab": "2026-04-03T00:00",
+          "bis": "2027-03-31T23:59"
+        },
+        {
+          "staffel": 4,
+          "folge": 1,
+          "ab": "2026-04-03T00:00",
+          "bis": "2027-03-31T23:59"
+        },
+        {
+          "staffel": 2,
+          "folge": 2,
           "ab": "2026-04-03T00:00",
           "bis": "2027-03-31T23:59"
         },
@@ -6880,7 +6880,7 @@
           "bis": "2027-03-31T23:59"
         },
         {
-          "staffel": 2,
+          "staffel": 1,
           "folge": 2,
           "ab": "2026-04-03T00:00",
           "bis": "2027-03-31T23:59"
@@ -6894,18 +6894,6 @@
         {
           "staffel": 5,
           "folge": 2,
-          "ab": "2026-04-03T00:00",
-          "bis": "2027-03-31T23:59"
-        },
-        {
-          "staffel": 1,
-          "folge": 2,
-          "ab": "2026-04-03T00:00",
-          "bis": "2027-03-31T23:59"
-        },
-        {
-          "staffel": 3,
-          "folge": 3,
           "ab": "2026-04-03T00:00",
           "bis": "2027-03-31T23:59"
         },
@@ -6928,20 +6916,14 @@
           "bis": "2027-03-31T23:59"
         },
         {
-          "staffel": 2,
+          "staffel": 3,
           "folge": 3,
           "ab": "2026-04-03T00:00",
           "bis": "2027-03-31T23:59"
         },
         {
-          "staffel": 4,
-          "folge": 4,
-          "ab": "2026-04-03T00:00",
-          "bis": "2027-03-31T23:59"
-        },
-        {
-          "staffel": 3,
-          "folge": 4,
+          "staffel": 2,
+          "folge": 3,
           "ab": "2026-04-03T00:00",
           "bis": "2027-03-31T23:59"
         },
@@ -6952,7 +6934,7 @@
           "bis": "2027-03-31T23:59"
         },
         {
-          "staffel": 2,
+          "staffel": 4,
           "folge": 4,
           "ab": "2026-04-03T00:00",
           "bis": "2027-03-31T23:59"
@@ -6965,13 +6947,13 @@
         },
         {
           "staffel": 2,
-          "folge": 5,
+          "folge": 4,
           "ab": "2026-04-03T00:00",
           "bis": "2027-03-31T23:59"
         },
         {
           "staffel": 3,
-          "folge": 5,
+          "folge": 4,
           "ab": "2026-04-03T00:00",
           "bis": "2027-03-31T23:59"
         },
@@ -6995,18 +6977,18 @@
         },
         {
           "staffel": 2,
-          "folge": 6,
+          "folge": 5,
           "ab": "2026-04-03T00:00",
           "bis": "2027-03-31T23:59"
         },
         {
           "staffel": 3,
-          "folge": 6,
+          "folge": 5,
           "ab": "2026-04-03T00:00",
           "bis": "2027-03-31T23:59"
         },
         {
-          "staffel": 1,
+          "staffel": 3,
           "folge": 6,
           "ab": "2026-04-03T00:00",
           "bis": "2027-03-31T23:59"
@@ -7024,20 +7006,14 @@
           "bis": "2027-03-31T23:59"
         },
         {
-          "staffel": 3,
-          "folge": 7,
-          "ab": "2026-04-03T00:00",
-          "bis": "2027-03-31T23:59"
-        },
-        {
-          "staffel": 4,
-          "folge": 7,
+          "staffel": 2,
+          "folge": 6,
           "ab": "2026-04-03T00:00",
           "bis": "2027-03-31T23:59"
         },
         {
           "staffel": 1,
-          "folge": 7,
+          "folge": 6,
           "ab": "2026-04-03T00:00",
           "bis": "2027-03-31T23:59"
         },
@@ -7048,12 +7024,36 @@
           "bis": "2027-03-31T23:59"
         },
         {
+          "staffel": 3,
+          "folge": 7,
+          "ab": "2026-04-03T00:00",
+          "bis": "2027-03-31T23:59"
+        },
+        {
+          "staffel": 4,
+          "folge": 7,
+          "ab": "2026-04-03T00:00",
+          "bis": "2027-03-31T23:59"
+        },
+        {
           "staffel": 5,
           "folge": 7,
           "ab": "2026-04-03T00:00",
           "bis": "2027-03-31T23:59"
         },
         {
+          "staffel": 1,
+          "folge": 7,
+          "ab": "2026-04-03T00:00",
+          "bis": "2027-03-31T23:59"
+        },
+        {
+          "staffel": 1,
+          "folge": 8,
+          "ab": "2026-04-03T00:00",
+          "bis": "2027-03-31T23:59"
+        },
+        {
           "staffel": 2,
           "folge": 8,
           "ab": "2026-04-03T00:00",
@@ -7066,31 +7066,37 @@
           "bis": "2027-03-31T23:59"
         },
         {
+          "staffel": 3,
+          "folge": 8,
+          "ab": "2026-04-03T00:00",
+          "bis": "2027-03-31T23:59"
+        },
+        {
           "staffel": 5,
           "folge": 8,
           "ab": "2026-04-03T00:00",
           "bis": "2027-03-31T23:59"
         },
         {
-          "staffel": 1,
-          "folge": 8,
-          "ab": "2026-04-03T00:00",
-          "bis": "2027-03-31T23:59"
-        },
-        {
-          "staffel": 3,
-          "folge": 8,
-          "ab": "2026-04-03T00:00",
-          "bis": "2027-03-31T23:59"
-        },
-        {
-          "staffel": 1,
+          "staffel": 2,
           "folge": 9,
           "ab": "2026-04-03T00:00",
           "bis": "2027-03-31T23:59"
         },
         {
           "staffel": 3,
+          "folge": 9,
+          "ab": "2026-04-03T00:00",
+          "bis": "2027-03-31T23:59"
+        },
+        {
+          "staffel": 4,
+          "folge": 9,
+          "ab": "2026-04-03T00:00",
+          "bis": "2027-03-31T23:59"
+        },
+        {
+          "staffel": 1,
           "folge": 9,
           "ab": "2026-04-03T00:00",
           "bis": "2027-03-31T23:59"
@@ -7103,13 +7109,13 @@
         },
         {
           "staffel": 4,
-          "folge": 9,
+          "folge": 10,
           "ab": "2026-04-03T00:00",
           "bis": "2027-03-31T23:59"
         },
         {
           "staffel": 2,
-          "folge": 9,
+          "folge": 10,
           "ab": "2026-04-03T00:00",
           "bis": "2027-03-31T23:59"
         },
@@ -7132,14 +7138,8 @@
           "bis": "2027-03-31T23:59"
         },
         {
-          "staffel": 2,
-          "folge": 10,
-          "ab": "2026-04-03T00:00",
-          "bis": "2027-03-31T23:59"
-        },
-        {
-          "staffel": 4,
-          "folge": 10,
+          "staffel": 5,
+          "folge": 11,
           "ab": "2026-04-03T00:00",
           "bis": "2027-03-31T23:59"
         },
@@ -7156,19 +7156,13 @@
           "bis": "2027-03-31T23:59"
         },
         {
-          "staffel": 5,
+          "staffel": 2,
           "folge": 11,
           "ab": "2026-04-03T00:00",
           "bis": "2027-03-31T23:59"
         },
         {
           "staffel": 1,
-          "folge": 11,
-          "ab": "2026-04-03T00:00",
-          "bis": "2027-03-31T23:59"
-        },
-        {
-          "staffel": 2,
           "folge": 11,
           "ab": "2026-04-03T00:00",
           "bis": "2027-03-31T23:59"
@@ -7180,7 +7174,7 @@
           "bis": "2027-03-31T23:59"
         },
         {
-          "staffel": 3,
+          "staffel": 5,
           "folge": 12,
           "ab": "2026-04-03T00:00",
           "bis": "2027-03-31T23:59"
@@ -7192,13 +7186,13 @@
           "bis": "2027-03-31T23:59"
         },
         {
-          "staffel": 2,
+          "staffel": 3,
           "folge": 12,
           "ab": "2026-04-03T00:00",
           "bis": "2027-03-31T23:59"
         },
         {
-          "staffel": 5,
+          "staffel": 2,
           "folge": 12,
           "ab": "2026-04-03T00:00",
           "bis": "2027-03-31T23:59"
@@ -7210,31 +7204,7 @@
       "adresse": "https://www.toggo.de/super-wings/serien/super-wings-vse173",
       "folgen": [
         {
-          "staffel": 9,
-          "folge": 1,
-          "ab": "2026-04-13T00:00",
-          "bis": "2032-03-31T23:59"
-        },
-        {
-          "staffel": 6,
-          "folge": 1,
-          "ab": "2023-03-10T00:00",
-          "bis": "2028-08-11T23:59"
-        },
-        {
           "staffel": 5,
-          "folge": 1,
-          "ab": "2024-01-01T00:00",
-          "bis": "2027-07-02T23:59"
-        },
-        {
-          "staffel": 7,
-          "folge": 1,
-          "ab": "2024-04-05T00:00",
-          "bis": "2029-09-28T23:59"
-        },
-        {
-          "staffel": 3,
           "folge": 1,
           "ab": "2024-01-01T00:00",
           "bis": "2027-07-02T23:59"
@@ -7244,6 +7214,24 @@
           "folge": 1,
           "ab": "2024-01-01T00:00",
           "bis": "2027-07-02T23:59"
+        },
+        {
+          "staffel": 3,
+          "folge": 1,
+          "ab": "2024-01-01T00:00",
+          "bis": "2027-07-02T23:59"
+        },
+        {
+          "staffel": 6,
+          "folge": 1,
+          "ab": "2023-03-10T00:00",
+          "bis": "2028-08-11T23:59"
+        },
+        {
+          "staffel": 7,
+          "folge": 1,
+          "ab": "2024-04-05T00:00",
+          "bis": "2029-09-28T23:59"
         },
         {
           "staffel": 8,
@@ -7252,25 +7240,19 @@
           "bis": "2031-01-19T23:59"
         },
         {
-          "staffel": 7,
-          "folge": 2,
-          "ab": "2024-04-05T00:00",
-          "bis": "2029-09-28T23:59"
+          "staffel": 9,
+          "folge": 1,
+          "ab": "2026-04-13T00:00",
+          "bis": "2032-03-31T23:59"
         },
         {
-          "staffel": 2,
+          "staffel": 5,
           "folge": 2,
           "ab": "2024-01-01T00:00",
           "bis": "2027-07-02T23:59"
         },
         {
-          "staffel": 6,
-          "folge": 2,
-          "ab": "2023-03-10T00:00",
-          "bis": "2028-08-11T23:59"
-        },
-        {
-          "staffel": 3,
+          "staffel": 2,
           "folge": 2,
           "ab": "2024-01-01T00:00",
           "bis": "2027-07-02T23:59"
@@ -7282,10 +7264,22 @@
           "bis": "2027-07-02T23:59"
         },
         {
-          "staffel": 5,
+          "staffel": 3,
           "folge": 2,
           "ab": "2024-01-01T00:00",
           "bis": "2027-07-02T23:59"
+        },
+        {
+          "staffel": 6,
+          "folge": 2,
+          "ab": "2023-03-10T00:00",
+          "bis": "2028-08-11T23:59"
+        },
+        {
+          "staffel": 7,
+          "folge": 2,
+          "ab": "2024-04-05T00:00",
+          "bis": "2029-09-28T23:59"
         },
         {
           "staffel": 9,
@@ -7294,13 +7288,25 @@
           "bis": "2032-03-31T23:59"
         },
         {
+          "staffel": 5,
+          "folge": 3,
+          "ab": "2024-01-01T00:00",
+          "bis": "2027-07-02T23:59"
+        },
+        {
           "staffel": 2,
           "folge": 3,
           "ab": "2024-01-01T00:00",
           "bis": "2027-07-02T23:59"
         },
         {
-          "staffel": 5,
+          "staffel": 4,
+          "folge": 3,
+          "ab": "2024-01-01T00:00",
+          "bis": "2027-07-02T23:59"
+        },
+        {
+          "staffel": 3,
           "folge": 3,
           "ab": "2024-01-01T00:00",
           "bis": "2027-07-02T23:59"
@@ -7316,18 +7322,6 @@
           "folge": 3,
           "ab": "2024-04-05T00:00",
           "bis": "2029-09-28T23:59"
-        },
-        {
-          "staffel": 3,
-          "folge": 3,
-          "ab": "2024-01-01T00:00",
-          "bis": "2027-07-02T23:59"
-        },
-        {
-          "staffel": 4,
-          "folge": 3,
-          "ab": "2024-01-01T00:00",
-          "bis": "2027-07-02T23:59"
         },
         {
           "staffel": 9,
@@ -7342,6 +7336,18 @@
           "bis": "2027-07-02T23:59"
         },
         {
+          "staffel": 4,
+          "folge": 4,
+          "ab": "2024-01-01T00:00",
+          "bis": "2027-07-02T23:59"
+        },
+        {
+          "staffel": 3,
+          "folge": 4,
+          "ab": "2024-01-01T00:00",
+          "bis": "2027-07-02T23:59"
+        },
+        {
           "staffel": 5,
           "folge": 4,
           "ab": "2024-01-01T00:00",
@@ -7358,12 +7364,6 @@
           "folge": 4,
           "ab": "2024-04-05T00:00",
           "bis": "2029-09-28T23:59"
-        },
-        {
-          "staffel": 3,
-          "folge": 4,
-          "ab": "2024-01-01T00:00",
-          "bis": "2027-07-02T23:59"
         },
         {
           "staffel": 9,
@@ -7372,16 +7372,10 @@
           "bis": "2032-03-31T23:59"
         },
         {
-          "staffel": 4,
-          "folge": 4,
+          "staffel": 5,
+          "folge": 5,
           "ab": "2024-01-01T00:00",
           "bis": "2027-07-02T23:59"
-        },
-        {
-          "staffel": 7,
-          "folge": 5,
-          "ab": "2024-04-05T00:00",
-          "bis": "2029-09-28T23:59"
         },
         {
           "staffel": 2,
@@ -7396,10 +7390,22 @@
           "bis": "2027-07-02T23:59"
         },
         {
-          "staffel": 5,
+          "staffel": 4,
           "folge": 5,
           "ab": "2024-01-01T00:00",
           "bis": "2027-07-02T23:59"
+        },
+        {
+          "staffel": 6,
+          "folge": 5,
+          "ab": "2023-03-10T00:00",
+          "bis": "2028-08-11T23:59"
+        },
+        {
+          "staffel": 7,
+          "folge": 5,
+          "ab": "2024-04-05T00:00",
+          "bis": "2029-09-28T23:59"
         },
         {
           "staffel": 9,
@@ -7408,31 +7414,7 @@
           "bis": "2032-03-31T23:59"
         },
         {
-          "staffel": 4,
-          "folge": 5,
-          "ab": "2024-01-01T00:00",
-          "bis": "2027-07-02T23:59"
-        },
-        {
-          "staffel": 6,
-          "folge": 5,
-          "ab": "2023-03-10T00:00",
-          "bis": "2028-08-11T23:59"
-        },
-        {
           "staffel": 2,
-          "folge": 6,
-          "ab": "2024-01-01T00:00",
-          "bis": "2027-07-02T23:59"
-        },
-        {
-          "staffel": 7,
-          "folge": 6,
-          "ab": "2024-04-05T00:00",
-          "bis": "2029-09-28T23:59"
-        },
-        {
-          "staffel": 3,
           "folge": 6,
           "ab": "2024-01-01T00:00",
           "bis": "2027-07-02T23:59"
@@ -7444,10 +7426,10 @@
           "bis": "2027-07-02T23:59"
         },
         {
-          "staffel": 8,
+          "staffel": 3,
           "folge": 6,
-          "ab": "2025-01-17T00:00",
-          "bis": "2031-01-19T23:59"
+          "ab": "2024-01-01T00:00",
+          "bis": "2027-07-02T23:59"
         },
         {
           "staffel": 4,
@@ -7460,6 +7442,18 @@
           "folge": 6,
           "ab": "2023-03-10T00:00",
           "bis": "2028-08-11T23:59"
+        },
+        {
+          "staffel": 7,
+          "folge": 6,
+          "ab": "2024-04-05T00:00",
+          "bis": "2029-09-28T23:59"
+        },
+        {
+          "staffel": 8,
+          "folge": 6,
+          "ab": "2025-01-17T00:00",
+          "bis": "2031-01-19T23:59"
         },
         {
           "staffel": 9,
@@ -7468,6 +7462,12 @@
           "bis": "2032-03-31T23:59"
         },
         {
+          "staffel": 3,
+          "folge": 7,
+          "ab": "2024-01-01T00:00",
+          "bis": "2027-07-02T23:59"
+        },
+        {
           "staffel": 4,
           "folge": 7,
           "ab": "2024-01-01T00:00",
@@ -7480,16 +7480,10 @@
           "bis": "2027-07-02T23:59"
         },
         {
-          "staffel": 3,
+          "staffel": 2,
           "folge": 7,
           "ab": "2024-01-01T00:00",
           "bis": "2027-07-02T23:59"
-        },
-        {
-          "staffel": 7,
-          "folge": 7,
-          "ab": "2024-04-05T00:00",
-          "bis": "2029-09-28T23:59"
         },
         {
           "staffel": 6,
@@ -7498,16 +7492,10 @@
           "bis": "2028-08-11T23:59"
         },
         {
-          "staffel": 9,
+          "staffel": 7,
           "folge": 7,
-          "ab": "2026-04-21T00:00",
-          "bis": "2032-03-31T23:59"
-        },
-        {
-          "staffel": 2,
-          "folge": 7,
-          "ab": "2024-01-01T00:00",
-          "bis": "2027-07-02T23:59"
+          "ab": "2024-04-05T00:00",
+          "bis": "2029-09-28T23:59"
         },
         {
           "staffel": 8,
@@ -7516,13 +7504,13 @@
           "bis": "2031-01-19T23:59"
         },
         {
-          "staffel": 4,
-          "folge": 8,
-          "ab": "2024-01-01T00:00",
-          "bis": "2027-07-02T23:59"
+          "staffel": 9,
+          "folge": 7,
+          "ab": "2026-04-21T00:00",
+          "bis": "2032-03-31T23:59"
         },
         {
-          "staffel": 3,
+          "staffel": 4,
           "folge": 8,
           "ab": "2024-01-01T00:00",
           "bis": "2027-07-02T23:59"
@@ -7535,6 +7523,12 @@
         },
         {
           "staffel": 2,
+          "folge": 8,
+          "ab": "2024-01-01T00:00",
+          "bis": "2027-07-02T23:59"
+        },
+        {
+          "staffel": 3,
           "folge": 8,
           "ab": "2024-01-01T00:00",
           "bis": "2027-07-02T23:59"
@@ -7564,13 +7558,19 @@
           "bis": "2032-03-31T23:59"
         },
         {
-          "staffel": 2,
+          "staffel": 4,
           "folge": 9,
           "ab": "2024-01-01T00:00",
           "bis": "2027-07-02T23:59"
         },
         {
           "staffel": 3,
+          "folge": 9,
+          "ab": "2024-01-01T00:00",
+          "bis": "2027-07-02T23:59"
+        },
+        {
+          "staffel": 2,
           "folge": 9,
           "ab": "2024-01-01T00:00",
           "bis": "2027-07-02T23:59"
@@ -7586,6 +7586,12 @@
           "folge": 9,
           "ab": "2023-03-10T00:00",
           "bis": "2028-08-11T23:59"
+        },
+        {
+          "staffel": 7,
+          "folge": 9,
+          "ab": "2024-04-05T00:00",
+          "bis": "2029-09-28T23:59"
         },
         {
           "staffel": 8,
@@ -7600,16 +7606,10 @@
           "bis": "2032-03-31T23:59"
         },
         {
-          "staffel": 4,
-          "folge": 9,
+          "staffel": 3,
+          "folge": 10,
           "ab": "2024-01-01T00:00",
           "bis": "2027-07-02T23:59"
-        },
-        {
-          "staffel": 7,
-          "folge": 9,
-          "ab": "2024-04-05T00:00",
-          "bis": "2029-09-28T23:59"
         },
         {
           "staffel": 4,
@@ -7624,7 +7624,7 @@
           "bis": "2027-07-02T23:59"
         },
         {
-          "staffel": 3,
+          "staffel": 5,
           "folge": 10,
           "ab": "2024-01-01T00:00",
           "bis": "2027-07-02T23:59"
@@ -7636,10 +7636,10 @@
           "bis": "2028-08-11T23:59"
         },
         {
-          "staffel": 5,
+          "staffel": 7,
           "folge": 10,
-          "ab": "2024-01-01T00:00",
-          "bis": "2027-07-02T23:59"
+          "ab": "2024-04-05T00:00",
+          "bis": "2029-09-28T23:59"
         },
         {
           "staffel": 8,
@@ -7648,16 +7648,16 @@
           "bis": "2031-01-19T23:59"
         },
         {
-          "staffel": 7,
-          "folge": 10,
-          "ab": "2024-04-05T00:00",
-          "bis": "2029-09-28T23:59"
-        },
-        {
           "staffel": 9,
           "folge": 10,
           "ab": "2026-04-24T00:00",
           "bis": "2032-03-31T23:59"
+        },
+        {
+          "staffel": 2,
+          "folge": 11,
+          "ab": "2024-01-01T00:00",
+          "bis": "2027-07-02T23:59"
         },
         {
           "staffel": 3,
@@ -7673,12 +7673,6 @@
         },
         {
           "staffel": 5,
-          "folge": 11,
-          "ab": "2024-01-01T00:00",
-          "bis": "2027-07-02T23:59"
-        },
-        {
-          "staffel": 2,
           "folge": 11,
           "ab": "2024-01-01T00:00",
           "bis": "2027-07-02T23:59"
@@ -7708,18 +7702,6 @@
           "bis": "2032-03-31T23:59"
         },
         {
-          "staffel": 4,
-          "folge": 12,
-          "ab": "2024-01-01T00:00",
-          "bis": "2027-07-02T23:59"
-        },
-        {
-          "staffel": 9,
-          "folge": 12,
-          "ab": "2026-04-28T00:00",
-          "bis": "2032-03-31T23:59"
-        },
-        {
           "staffel": 2,
           "folge": 12,
           "ab": "2024-01-01T00:00",
@@ -7732,16 +7714,22 @@
           "bis": "2027-07-02T23:59"
         },
         {
-          "staffel": 6,
+          "staffel": 4,
           "folge": 12,
-          "ab": "2023-03-10T00:00",
-          "bis": "2028-08-11T23:59"
+          "ab": "2024-01-01T00:00",
+          "bis": "2027-07-02T23:59"
         },
         {
           "staffel": 5,
           "folge": 12,
           "ab": "2024-01-01T00:00",
           "bis": "2027-07-02T23:59"
+        },
+        {
+          "staffel": 6,
+          "folge": 12,
+          "ab": "2023-03-10T00:00",
+          "bis": "2028-08-11T23:59"
         },
         {
           "staffel": 7,
@@ -7756,13 +7744,19 @@
           "bis": "2031-01-19T23:59"
         },
         {
-          "staffel": 3,
+          "staffel": 9,
+          "folge": 12,
+          "ab": "2026-04-28T00:00",
+          "bis": "2032-03-31T23:59"
+        },
+        {
+          "staffel": 2,
           "folge": 13,
           "ab": "2024-01-01T00:00",
           "bis": "2027-07-02T23:59"
         },
         {
-          "staffel": 4,
+          "staffel": 3,
           "folge": 13,
           "ab": "2024-01-01T00:00",
           "bis": "2027-07-02T23:59"
@@ -7774,22 +7768,16 @@
           "bis": "2027-07-02T23:59"
         },
         {
-          "staffel": 2,
+          "staffel": 6,
           "folge": 13,
-          "ab": "2024-01-01T00:00",
-          "bis": "2027-07-02T23:59"
+          "ab": "2023-03-10T00:00",
+          "bis": "2028-08-11T23:59"
         },
         {
           "staffel": 7,
           "folge": 13,
           "ab": "2024-04-05T00:00",
           "bis": "2029-09-28T23:59"
-        },
-        {
-          "staffel": 6,
-          "folge": 13,
-          "ab": "2023-03-10T00:00",
-          "bis": "2028-08-11T23:59"
         },
         {
           "staffel": 8,
@@ -7805,13 +7793,7 @@
         },
         {
           "staffel": 4,
-          "folge": 14,
-          "ab": "2024-01-01T00:00",
-          "bis": "2027-07-02T23:59"
-        },
-        {
-          "staffel": 5,
-          "folge": 14,
+          "folge": 13,
           "ab": "2024-01-01T00:00",
           "bis": "2027-07-02T23:59"
         },
@@ -7828,10 +7810,16 @@
           "bis": "2027-07-02T23:59"
         },
         {
-          "staffel": 8,
+          "staffel": 5,
           "folge": 14,
-          "ab": "2025-01-17T00:00",
-          "bis": "2031-01-19T23:59"
+          "ab": "2024-01-01T00:00",
+          "bis": "2027-07-02T23:59"
+        },
+        {
+          "staffel": 6,
+          "folge": 14,
+          "ab": "2023-03-10T00:00",
+          "bis": "2028-08-11T23:59"
         },
         {
           "staffel": 7,
@@ -7840,10 +7828,10 @@
           "bis": "2029-09-28T23:59"
         },
         {
-          "staffel": 6,
+          "staffel": 8,
           "folge": 14,
-          "ab": "2023-03-10T00:00",
-          "bis": "2028-08-11T23:59"
+          "ab": "2025-01-17T00:00",
+          "bis": "2031-01-19T23:59"
         },
         {
           "staffel": 9,
@@ -7852,13 +7840,19 @@
           "bis": "2032-03-31T23:59"
         },
         {
-          "staffel": 3,
+          "staffel": 4,
+          "folge": 14,
+          "ab": "2024-01-01T00:00",
+          "bis": "2027-07-02T23:59"
+        },
+        {
+          "staffel": 2,
           "folge": 15,
           "ab": "2024-01-01T00:00",
           "bis": "2027-07-02T23:59"
         },
         {
-          "staffel": 4,
+          "staffel": 3,
           "folge": 15,
           "ab": "2024-01-01T00:00",
           "bis": "2027-07-02T23:59"
@@ -7868,6 +7862,18 @@
           "folge": 15,
           "ab": "2024-01-01T00:00",
           "bis": "2027-07-02T23:59"
+        },
+        {
+          "staffel": 6,
+          "folge": 15,
+          "ab": "2023-03-10T00:00",
+          "bis": "2028-08-11T23:59"
+        },
+        {
+          "staffel": 7,
+          "folge": 15,
+          "ab": "2024-04-05T00:00",
+          "bis": "2029-09-28T23:59"
         },
         {
           "staffel": 8,
@@ -7876,34 +7882,46 @@
           "bis": "2031-01-19T23:59"
         },
         {
-          "staffel": 2,
-          "folge": 15,
-          "ab": "2024-01-01T00:00",
-          "bis": "2027-07-02T23:59"
-        },
-        {
-          "staffel": 7,
-          "folge": 15,
-          "ab": "2024-04-05T00:00",
-          "bis": "2029-09-28T23:59"
-        },
-        {
-          "staffel": 6,
-          "folge": 15,
-          "ab": "2023-03-10T00:00",
-          "bis": "2028-08-11T23:59"
-        },
-        {
           "staffel": 9,
           "folge": 15,
           "ab": "2026-05-04T00:00",
           "bis": "2032-03-31T23:59"
         },
         {
+          "staffel": 4,
+          "folge": 15,
+          "ab": "2024-01-01T00:00",
+          "bis": "2027-07-02T23:59"
+        },
+        {
+          "staffel": 2,
+          "folge": 16,
+          "ab": "2024-01-01T00:00",
+          "bis": "2027-07-02T23:59"
+        },
+        {
+          "staffel": 3,
+          "folge": 16,
+          "ab": "2024-01-01T00:00",
+          "bis": "2027-07-02T23:59"
+        },
+        {
           "staffel": 5,
           "folge": 16,
           "ab": "2024-01-01T00:00",
           "bis": "2027-07-02T23:59"
+        },
+        {
+          "staffel": 6,
+          "folge": 16,
+          "ab": "2023-03-10T00:00",
+          "bis": "2028-08-11T23:59"
+        },
+        {
+          "staffel": 7,
+          "folge": 16,
+          "ab": "2024-04-05T00:00",
+          "bis": "2029-09-28T23:59"
         },
         {
           "staffel": 8,
@@ -7918,34 +7936,22 @@
           "bis": "2032-03-31T23:59"
         },
         {
-          "staffel": 2,
-          "folge": 16,
-          "ab": "2024-01-01T00:00",
-          "bis": "2027-07-02T23:59"
-        },
-        {
-          "staffel": 7,
-          "folge": 16,
-          "ab": "2024-04-05T00:00",
-          "bis": "2029-09-28T23:59"
-        },
-        {
           "staffel": 4,
           "folge": 16,
           "ab": "2024-01-01T00:00",
           "bis": "2027-07-02T23:59"
         },
         {
-          "staffel": 3,
-          "folge": 16,
+          "staffel": 2,
+          "folge": 17,
           "ab": "2024-01-01T00:00",
           "bis": "2027-07-02T23:59"
         },
         {
-          "staffel": 6,
-          "folge": 16,
-          "ab": "2023-03-10T00:00",
-          "bis": "2028-08-11T23:59"
+          "staffel": 3,
+          "folge": 17,
+          "ab": "2024-01-01T00:00",
+          "bis": "2027-07-02T23:59"
         },
         {
           "staffel": 4,
@@ -7960,12 +7966,6 @@
           "bis": "2027-07-02T23:59"
         },
         {
-          "staffel": 2,
-          "folge": 17,
-          "ab": "2024-01-01T00:00",
-          "bis": "2027-07-02T23:59"
-        },
-        {
           "staffel": 6,
           "folge": 17,
           "ab": "2023-03-10T00:00",
@@ -7976,12 +7976,6 @@
           "folge": 17,
           "ab": "2024-04-05T00:00",
           "bis": "2029-09-28T23:59"
-        },
-        {
-          "staffel": 3,
-          "folge": 17,
-          "ab": "2024-01-01T00:00",
-          "bis": "2027-07-02T23:59"
         },
         {
           "staffel": 8,
@@ -8002,6 +7996,12 @@
           "bis": "2027-07-02T23:59"
         },
         {
+          "staffel": 3,
+          "folge": 18,
+          "ab": "2024-01-01T00:00",
+          "bis": "2027-07-02T23:59"
+        },
+        {
           "staffel": 4,
           "folge": 18,
           "ab": "2024-01-01T00:00",
@@ -8012,30 +8012,6 @@
           "folge": 18,
           "ab": "2024-01-01T00:00",
           "bis": "2027-07-02T23:59"
-        },
-        {
-          "staffel": 9,
-          "folge": 18,
-          "ab": "2026-05-06T00:00",
-          "bis": "2032-03-31T23:59"
-        },
-        {
-          "staffel": 7,
-          "folge": 18,
-          "ab": "2024-04-05T00:00",
-          "bis": "2029-09-28T23:59"
-        },
-        {
-          "staffel": 3,
-          "folge": 18,
-          "ab": "2024-01-01T00:00",
-          "bis": "2027-07-02T23:59"
-        },
-        {
-          "staffel": 8,
-          "folge": 18,
-          "ab": "2025-01-17T00:00",
-          "bis": "2031-01-19T23:59"
         },
         {
           "staffel": 6,
@@ -8044,7 +8020,37 @@
           "bis": "2028-08-11T23:59"
         },
         {
+          "staffel": 7,
+          "folge": 18,
+          "ab": "2024-04-05T00:00",
+          "bis": "2029-09-28T23:59"
+        },
+        {
+          "staffel": 8,
+          "folge": 18,
+          "ab": "2025-01-17T00:00",
+          "bis": "2031-01-19T23:59"
+        },
+        {
+          "staffel": 9,
+          "folge": 18,
+          "ab": "2026-05-06T00:00",
+          "bis": "2032-03-31T23:59"
+        },
+        {
+          "staffel": 4,
+          "folge": 19,
+          "ab": "2024-01-01T00:00",
+          "bis": "2027-07-02T23:59"
+        },
+        {
           "staffel": 2,
+          "folge": 19,
+          "ab": "2024-01-01T00:00",
+          "bis": "2027-07-02T23:59"
+        },
+        {
+          "staffel": 3,
           "folge": 19,
           "ab": "2024-01-01T00:00",
           "bis": "2027-07-02T23:59"
@@ -8056,16 +8062,22 @@
           "bis": "2027-07-02T23:59"
         },
         {
-          "staffel": 4,
+          "staffel": 6,
           "folge": 19,
-          "ab": "2024-01-01T00:00",
-          "bis": "2027-07-02T23:59"
+          "ab": "2023-03-10T00:00",
+          "bis": "2028-08-11T23:59"
         },
         {
           "staffel": 7,
           "folge": 19,
           "ab": "2024-04-05T00:00",
           "bis": "2029-09-28T23:59"
+        },
+        {
+          "staffel": 8,
+          "folge": 19,
+          "ab": "2025-01-17T00:00",
+          "bis": "2031-01-19T23:59"
         },
         {
           "staffel": 9,
@@ -8075,21 +8087,15 @@
         },
         {
           "staffel": 3,
-          "folge": 19,
+          "folge": 20,
           "ab": "2024-01-01T00:00",
           "bis": "2027-07-02T23:59"
         },
         {
-          "staffel": 8,
-          "folge": 19,
-          "ab": "2025-01-17T00:00",
-          "bis": "2031-01-19T23:59"
-        },
-        {
-          "staffel": 6,
-          "folge": 19,
-          "ab": "2023-03-10T00:00",
-          "bis": "2028-08-11T23:59"
+          "staffel": 4,
+          "folge": 20,
+          "ab": "2024-01-01T00:00",
+          "bis": "2027-07-02T23:59"
         },
         {
           "staffel": 2,
@@ -8104,28 +8110,16 @@
           "bis": "2027-07-02T23:59"
         },
         {
-          "staffel": 7,
-          "folge": 20,
-          "ab": "2024-04-05T00:00",
-          "bis": "2029-09-28T23:59"
-        },
-        {
-          "staffel": 4,
-          "folge": 20,
-          "ab": "2024-01-01T00:00",
-          "bis": "2027-07-02T23:59"
-        },
-        {
-          "staffel": 3,
-          "folge": 20,
-          "ab": "2024-01-01T00:00",
-          "bis": "2027-07-02T23:59"
-        },
-        {
           "staffel": 6,
           "folge": 20,
           "ab": "2023-03-10T00:00",
           "bis": "2028-08-11T23:59"
+        },
+        {
+          "staffel": 7,
+          "folge": 20,
+          "ab": "2024-04-05T00:00",
+          "bis": "2029-09-28T23:59"
         },
         {
           "staffel": 8,
@@ -8140,22 +8134,10 @@
           "bis": "2032-03-31T23:59"
         },
         {
-          "staffel": 5,
-          "folge": 21,
-          "ab": "2024-01-01T00:00",
-          "bis": "2027-07-02T23:59"
-        },
-        {
           "staffel": 2,
           "folge": 21,
           "ab": "2024-01-01T00:00",
           "bis": "2027-07-02T23:59"
-        },
-        {
-          "staffel": 7,
-          "folge": 21,
-          "ab": "2024-10-25T00:00",
-          "bis": "2029-09-28T23:59"
         },
         {
           "staffel": 3,
@@ -8170,10 +8152,22 @@
           "bis": "2027-07-02T23:59"
         },
         {
+          "staffel": 5,
+          "folge": 21,
+          "ab": "2024-01-01T00:00",
+          "bis": "2027-07-02T23:59"
+        },
+        {
           "staffel": 6,
           "folge": 21,
           "ab": "2023-11-10T00:00",
           "bis": "2028-08-11T23:59"
+        },
+        {
+          "staffel": 7,
+          "folge": 21,
+          "ab": "2024-10-25T00:00",
+          "bis": "2029-09-28T23:59"
         },
         {
           "staffel": 8,
@@ -8188,25 +8182,13 @@
           "bis": "2032-03-31T23:59"
         },
         {
-          "staffel": 2,
+          "staffel": 5,
           "folge": 22,
           "ab": "2024-01-01T00:00",
           "bis": "2027-07-02T23:59"
         },
         {
-          "staffel": 7,
-          "folge": 22,
-          "ab": "2024-10-25T00:00",
-          "bis": "2029-09-28T23:59"
-        },
-        {
-          "staffel": 8,
-          "folge": 22,
-          "ab": "2025-08-29T00:00",
-          "bis": "2031-01-19T23:59"
-        },
-        {
-          "staffel": 5,
+          "staffel": 2,
           "folge": 22,
           "ab": "2024-01-01T00:00",
           "bis": "2027-07-02T23:59"
@@ -8230,6 +8212,18 @@
           "bis": "2028-08-11T23:59"
         },
         {
+          "staffel": 7,
+          "folge": 22,
+          "ab": "2024-10-25T00:00",
+          "bis": "2029-09-28T23:59"
+        },
+        {
+          "staffel": 8,
+          "folge": 22,
+          "ab": "2025-08-29T00:00",
+          "bis": "2031-01-19T23:59"
+        },
+        {
           "staffel": 9,
           "folge": 22,
           "ab": "2026-10-16T00:00",
@@ -8242,25 +8236,13 @@
           "bis": "2027-07-02T23:59"
         },
         {
-          "staffel": 2,
+          "staffel": 3,
           "folge": 23,
           "ab": "2024-01-01T00:00",
           "bis": "2027-07-02T23:59"
         },
         {
-          "staffel": 7,
-          "folge": 23,
-          "ab": "2024-10-25T00:00",
-          "bis": "2029-09-28T23:59"
-        },
-        {
-          "staffel": 8,
-          "folge": 23,
-          "ab": "2025-08-29T00:00",
-          "bis": "2031-01-19T23:59"
-        },
-        {
-          "staffel": 3,
+          "staffel": 2,
           "folge": 23,
           "ab": "2024-01-01T00:00",
           "bis": "2027-07-02T23:59"
@@ -8278,10 +8260,34 @@
           "bis": "2028-08-11T23:59"
         },
         {
+          "staffel": 7,
+          "folge": 23,
+          "ab": "2024-10-25T00:00",
+          "bis": "2029-09-28T23:59"
+        },
+        {
+          "staffel": 8,
+          "folge": 23,
+          "ab": "2025-08-29T00:00",
+          "bis": "2031-01-19T23:59"
+        },
+        {
           "staffel": 9,
           "folge": 23,
           "ab": "2026-10-16T00:00",
           "bis": "2032-03-31T23:59"
+        },
+        {
+          "staffel": 2,
+          "folge": 24,
+          "ab": "2024-01-01T00:00",
+          "bis": "2027-07-02T23:59"
+        },
+        {
+          "staffel": 3,
+          "folge": 24,
+          "ab": "2024-01-01T00:00",
+          "bis": "2027-07-02T23:59"
         },
         {
           "staffel": 4,
@@ -8296,10 +8302,10 @@
           "bis": "2027-07-02T23:59"
         },
         {
-          "staffel": 2,
+          "staffel": 6,
           "folge": 24,
-          "ab": "2024-01-01T00:00",
-          "bis": "2027-07-02T23:59"
+          "ab": "2023-11-10T00:00",
+          "bis": "2028-08-11T23:59"
         },
         {
           "staffel": 7,
@@ -8314,56 +8320,8 @@
           "bis": "2031-01-19T23:59"
         },
         {
-          "staffel": 3,
-          "folge": 24,
-          "ab": "2024-01-01T00:00",
-          "bis": "2027-07-02T23:59"
-        },
-        {
-          "staffel": 6,
-          "folge": 24,
-          "ab": "2023-11-10T00:00",
-          "bis": "2028-08-11T23:59"
-        },
-        {
           "staffel": 9,
           "folge": 24,
-          "ab": "2026-10-16T00:00",
-          "bis": "2032-03-31T23:59"
-        },
-        {
-          "staffel": 5,
-          "folge": 25,
-          "ab": "2024-01-01T00:00",
-          "bis": "2027-07-02T23:59"
-        },
-        {
-          "staffel": 2,
-          "folge": 25,
-          "ab": "2024-01-01T00:00",
-          "bis": "2027-07-02T23:59"
-        },
-        {
-          "staffel": 6,
-          "folge": 25,
-          "ab": "2023-11-10T00:00",
-          "bis": "2028-08-11T23:59"
-        },
-        {
-          "staffel": 7,
-          "folge": 25,
-          "ab": "2024-10-25T00:00",
-          "bis": "2029-09-28T23:59"
-        },
-        {
-          "staffel": 3,
-          "folge": 25,
-          "ab": "2024-01-01T00:00",
-          "bis": "2027-07-02T23:59"
-        },
-        {
-          "staffel": 9,
-          "folge": 25,
           "ab": "2026-10-16T00:00",
           "bis": "2032-03-31T23:59"
         },
@@ -8374,19 +8332,49 @@
           "bis": "2027-07-02T23:59"
         },
         {
+          "staffel": 2,
+          "folge": 25,
+          "ab": "2024-01-01T00:00",
+          "bis": "2027-07-02T23:59"
+        },
+        {
+          "staffel": 3,
+          "folge": 25,
+          "ab": "2024-01-01T00:00",
+          "bis": "2027-07-02T23:59"
+        },
+        {
+          "staffel": 5,
+          "folge": 25,
+          "ab": "2024-01-01T00:00",
+          "bis": "2027-07-02T23:59"
+        },
+        {
+          "staffel": 6,
+          "folge": 25,
+          "ab": "2023-11-10T00:00",
+          "bis": "2028-08-11T23:59"
+        },
+        {
+          "staffel": 7,
+          "folge": 25,
+          "ab": "2024-10-25T00:00",
+          "bis": "2029-09-28T23:59"
+        },
+        {
           "staffel": 8,
           "folge": 25,
           "ab": "2025-08-29T00:00",
           "bis": "2031-01-19T23:59"
         },
         {
-          "staffel": 2,
-          "folge": 26,
-          "ab": "2024-01-01T00:00",
-          "bis": "2027-07-02T23:59"
+          "staffel": 9,
+          "folge": 25,
+          "ab": "2026-10-16T00:00",
+          "bis": "2032-03-31T23:59"
         },
         {
-          "staffel": 5,
+          "staffel": 2,
           "folge": 26,
           "ab": "2024-01-01T00:00",
           "bis": "2027-07-02T23:59"
@@ -8398,16 +8386,22 @@
           "bis": "2027-07-02T23:59"
         },
         {
-          "staffel": 6,
-          "folge": 26,
-          "ab": "2023-11-10T00:00",
-          "bis": "2028-08-11T23:59"
-        },
-        {
           "staffel": 3,
           "folge": 26,
           "ab": "2024-01-01T00:00",
           "bis": "2027-07-02T23:59"
+        },
+        {
+          "staffel": 5,
+          "folge": 26,
+          "ab": "2024-01-01T00:00",
+          "bis": "2027-07-02T23:59"
+        },
+        {
+          "staffel": 6,
+          "folge": 26,
+          "ab": "2023-11-10T00:00",
+          "bis": "2028-08-11T23:59"
         },
         {
           "staffel": 7,
@@ -8426,12 +8420,6 @@
           "folge": 26,
           "ab": "2026-10-16T00:00",
           "bis": "2032-03-31T23:59"
-        },
-        {
-          "staffel": 2,
-          "folge": 27,
-          "ab": "2024-01-01T00:00",
-          "bis": "2027-07-02T23:59"
         },
         {
           "staffel": 3,
@@ -8440,13 +8428,13 @@
           "bis": "2027-07-02T23:59"
         },
         {
-          "staffel": 9,
+          "staffel": 4,
           "folge": 27,
-          "ab": "2026-10-16T00:00",
-          "bis": "2032-03-31T23:59"
+          "ab": "2024-01-01T00:00",
+          "bis": "2027-07-02T23:59"
         },
         {
-          "staffel": 4,
+          "staffel": 2,
           "folge": 27,
           "ab": "2024-01-01T00:00",
           "bis": "2027-07-02T23:59"
@@ -8474,6 +8462,12 @@
           "folge": 27,
           "ab": "2025-08-29T00:00",
           "bis": "2031-01-19T23:59"
+        },
+        {
+          "staffel": 9,
+          "folge": 27,
+          "ab": "2026-10-16T00:00",
+          "bis": "2032-03-31T23:59"
         },
         {
           "staffel": 2,
@@ -8512,25 +8506,31 @@
           "bis": "2029-09-28T23:59"
         },
         {
-          "staffel": 9,
-          "folge": 28,
-          "ab": "2026-10-16T00:00",
-          "bis": "2032-03-31T23:59"
-        },
-        {
           "staffel": 8,
           "folge": 28,
           "ab": "2025-08-29T00:00",
           "bis": "2031-01-19T23:59"
         },
         {
+          "staffel": 9,
+          "folge": 28,
+          "ab": "2026-10-16T00:00",
+          "bis": "2032-03-31T23:59"
+        },
+        {
+          "staffel": 4,
+          "folge": 29,
+          "ab": "2024-01-01T00:00",
+          "bis": "2027-07-02T23:59"
+        },
+        {
           "staffel": 2,
           "folge": 29,
           "ab": "2024-01-01T00:00",
           "bis": "2027-07-02T23:59"
         },
         {
-          "staffel": 4,
+          "staffel": 3,
           "folge": 29,
           "ab": "2024-01-01T00:00",
           "bis": "2027-07-02T23:59"
@@ -8540,6 +8540,12 @@
           "folge": 29,
           "ab": "2024-01-01T00:00",
           "bis": "2027-07-02T23:59"
+        },
+        {
+          "staffel": 6,
+          "folge": 29,
+          "ab": "2023-11-10T00:00",
+          "bis": "2028-08-11T23:59"
         },
         {
           "staffel": 7,
@@ -8554,46 +8560,16 @@
           "bis": "2031-01-19T23:59"
         },
         {
-          "staffel": 6,
-          "folge": 29,
-          "ab": "2023-11-10T00:00",
-          "bis": "2028-08-11T23:59"
-        },
-        {
-          "staffel": 3,
-          "folge": 29,
-          "ab": "2024-01-01T00:00",
-          "bis": "2027-07-02T23:59"
-        },
-        {
           "staffel": 9,
           "folge": 29,
           "ab": "2026-10-16T00:00",
           "bis": "2032-03-31T23:59"
         },
         {
-          "staffel": 2,
-          "folge": 30,
-          "ab": "2024-01-01T00:00",
-          "bis": "2027-07-02T23:59"
-        },
-        {
           "staffel": 3,
           "folge": 30,
           "ab": "2024-01-01T00:00",
           "bis": "2027-07-02T23:59"
-        },
-        {
-          "staffel": 5,
-          "folge": 30,
-          "ab": "2024-01-01T00:00",
-          "bis": "2027-07-02T23:59"
-        },
-        {
-          "staffel": 7,
-          "folge": 30,
-          "ab": "2024-10-25T00:00",
-          "bis": "2029-09-28T23:59"
         },
         {
           "staffel": 4,
@@ -8602,46 +8578,40 @@
           "bis": "2027-07-02T23:59"
         },
         {
-          "staffel": 6,
+          "staffel": 2,
           "folge": 30,
-          "ab": "2023-11-10T00:00",
-          "bis": "2028-08-11T23:59"
-        },
-        {
-          "staffel": 8,
-          "folge": 30,
-          "ab": "2025-08-29T00:00",
-          "bis": "2031-01-19T23:59"
-        },
-        {
-          "staffel": 9,
-          "folge": 30,
-          "ab": "2026-10-16T00:00",
-          "bis": "2032-03-31T23:59"
-        },
-        {
-          "staffel": 8,
-          "folge": 31,
-          "ab": "2025-08-29T00:00",
-          "bis": "2031-01-19T23:59"
-        },
-        {
-          "staffel": 9,
-          "folge": 31,
-          "ab": "2026-10-16T00:00",
-          "bis": "2032-03-31T23:59"
+          "ab": "2024-01-01T00:00",
+          "bis": "2027-07-02T23:59"
         },
         {
           "staffel": 5,
-          "folge": 31,
+          "folge": 30,
           "ab": "2024-01-01T00:00",
           "bis": "2027-07-02T23:59"
         },
         {
           "staffel": 6,
-          "folge": 31,
+          "folge": 30,
           "ab": "2023-11-10T00:00",
           "bis": "2028-08-11T23:59"
+        },
+        {
+          "staffel": 7,
+          "folge": 30,
+          "ab": "2024-10-25T00:00",
+          "bis": "2029-09-28T23:59"
+        },
+        {
+          "staffel": 8,
+          "folge": 30,
+          "ab": "2025-08-29T00:00",
+          "bis": "2031-01-19T23:59"
+        },
+        {
+          "staffel": 9,
+          "folge": 30,
+          "ab": "2026-10-16T00:00",
+          "bis": "2032-03-31T23:59"
         },
         {
           "staffel": 2,
@@ -8662,13 +8632,43 @@
           "bis": "2027-07-02T23:59"
         },
         {
+          "staffel": 5,
+          "folge": 31,
+          "ab": "2024-01-01T00:00",
+          "bis": "2027-07-02T23:59"
+        },
+        {
+          "staffel": 6,
+          "folge": 31,
+          "ab": "2023-11-10T00:00",
+          "bis": "2028-08-11T23:59"
+        },
+        {
           "staffel": 7,
           "folge": 31,
           "ab": "2024-10-25T00:00",
           "bis": "2029-09-28T23:59"
         },
         {
+          "staffel": 8,
+          "folge": 31,
+          "ab": "2025-08-29T00:00",
+          "bis": "2031-01-19T23:59"
+        },
+        {
+          "staffel": 9,
+          "folge": 31,
+          "ab": "2026-10-16T00:00",
+          "bis": "2032-03-31T23:59"
+        },
+        {
           "staffel": 2,
+          "folge": 32,
+          "ab": "2024-01-01T00:00",
+          "bis": "2027-07-02T23:59"
+        },
+        {
+          "staffel": 4,
           "folge": 32,
           "ab": "2024-01-01T00:00",
           "bis": "2027-07-02T23:59"
@@ -8686,28 +8686,16 @@
           "bis": "2027-07-02T23:59"
         },
         {
-          "staffel": 4,
-          "folge": 32,
-          "ab": "2024-01-01T00:00",
-          "bis": "2027-07-02T23:59"
-        },
-        {
-          "staffel": 7,
-          "folge": 32,
-          "ab": "2024-10-25T00:00",
-          "bis": "2029-09-28T23:59"
-        },
-        {
           "staffel": 6,
           "folge": 32,
           "ab": "2023-11-10T00:00",
           "bis": "2028-08-11T23:59"
         },
         {
-          "staffel": 9,
+          "staffel": 7,
           "folge": 32,
-          "ab": "2026-10-16T00:00",
-          "bis": "2032-03-31T23:59"
+          "ab": "2024-10-25T00:00",
+          "bis": "2029-09-28T23:59"
         },
         {
           "staffel": 8,
@@ -8716,10 +8704,10 @@
           "bis": "2031-01-19T23:59"
         },
         {
-          "staffel": 4,
-          "folge": 33,
-          "ab": "2024-01-01T00:00",
-          "bis": "2027-07-02T23:59"
+          "staffel": 9,
+          "folge": 32,
+          "ab": "2026-10-16T00:00",
+          "bis": "2032-03-31T23:59"
         },
         {
           "staffel": 2,
@@ -8729,6 +8717,12 @@
         },
         {
           "staffel": 3,
+          "folge": 33,
+          "ab": "2024-01-01T00:00",
+          "bis": "2027-07-02T23:59"
+        },
+        {
+          "staffel": 4,
           "folge": 33,
           "ab": "2024-01-01T00:00",
           "bis": "2027-07-02T23:59"
@@ -8752,22 +8746,52 @@
           "bis": "2029-09-28T23:59"
         },
         {
-          "staffel": 9,
-          "folge": 33,
-          "ab": "2026-10-16T00:00",
-          "bis": "2032-03-31T23:59"
-        },
-        {
           "staffel": 8,
           "folge": 33,
           "ab": "2025-08-29T00:00",
           "bis": "2031-01-19T23:59"
         },
         {
+          "staffel": 9,
+          "folge": 33,
+          "ab": "2026-10-16T00:00",
+          "bis": "2032-03-31T23:59"
+        },
+        {
+          "staffel": 3,
+          "folge": 34,
+          "ab": "2024-01-01T00:00",
+          "bis": "2027-07-02T23:59"
+        },
+        {
+          "staffel": 2,
+          "folge": 34,
+          "ab": "2024-01-01T00:00",
+          "bis": "2027-07-02T23:59"
+        },
+        {
           "staffel": 4,
           "folge": 34,
           "ab": "2024-01-01T00:00",
           "bis": "2027-07-02T23:59"
+        },
+        {
+          "staffel": 5,
+          "folge": 34,
+          "ab": "2024-01-01T00:00",
+          "bis": "2027-07-02T23:59"
+        },
+        {
+          "staffel": 6,
+          "folge": 34,
+          "ab": "2023-11-10T00:00",
+          "bis": "2028-08-11T23:59"
+        },
+        {
+          "staffel": 7,
+          "folge": 34,
+          "ab": "2024-10-25T00:00",
+          "bis": "2029-09-28T23:59"
         },
         {
           "staffel": 8,
@@ -8782,37 +8806,7 @@
           "bis": "2032-03-31T23:59"
         },
         {
-          "staffel": 5,
-          "folge": 34,
-          "ab": "2024-01-01T00:00",
-          "bis": "2027-07-02T23:59"
-        },
-        {
-          "staffel": 3,
-          "folge": 34,
-          "ab": "2024-01-01T00:00",
-          "bis": "2027-07-02T23:59"
-        },
-        {
-          "staffel": 6,
-          "folge": 34,
-          "ab": "2023-11-10T00:00",
-          "bis": "2028-08-11T23:59"
-        },
-        {
           "staffel": 2,
-          "folge": 34,
-          "ab": "2024-01-01T00:00",
-          "bis": "2027-07-02T23:59"
-        },
-        {
-          "staffel": 7,
-          "folge": 34,
-          "ab": "2024-10-25T00:00",
-          "bis": "2029-09-28T23:59"
-        },
-        {
-          "staffel": 3,
           "folge": 35,
           "ab": "2024-01-01T00:00",
           "bis": "2027-07-02T23:59"
@@ -8824,10 +8818,28 @@
           "bis": "2027-07-02T23:59"
         },
         {
+          "staffel": 3,
+          "folge": 35,
+          "ab": "2024-01-01T00:00",
+          "bis": "2027-07-02T23:59"
+        },
+        {
+          "staffel": 5,
+          "folge": 35,
+          "ab": "2024-01-01T00:00",
+          "bis": "2027-07-02T23:59"
+        },
+        {
           "staffel": 6,
           "folge": 35,
           "ab": "2023-11-10T00:00",
           "bis": "2028-08-11T23:59"
+        },
+        {
+          "staffel": 7,
+          "folge": 35,
+          "ab": "2024-10-25T00:00",
+          "bis": "2029-09-28T23:59"
         },
         {
           "staffel": 8,
@@ -8836,28 +8848,16 @@
           "bis": "2031-01-19T23:59"
         },
         {
-          "staffel": 2,
-          "folge": 35,
-          "ab": "2024-01-01T00:00",
-          "bis": "2027-07-02T23:59"
-        },
-        {
-          "staffel": 5,
-          "folge": 35,
-          "ab": "2024-01-01T00:00",
-          "bis": "2027-07-02T23:59"
-        },
-        {
-          "staffel": 7,
-          "folge": 35,
-          "ab": "2024-10-25T00:00",
-          "bis": "2029-09-28T23:59"
-        },
-        {
           "staffel": 9,
           "folge": 35,
           "ab": "2026-10-16T00:00",
           "bis": "2032-03-31T23:59"
+        },
+        {
+          "staffel": 2,
+          "folge": 36,
+          "ab": "2024-01-01T00:00",
+          "bis": "2027-07-02T23:59"
         },
         {
           "staffel": 3,
@@ -8867,6 +8867,12 @@
         },
         {
           "staffel": 4,
+          "folge": 36,
+          "ab": "2024-01-01T00:00",
+          "bis": "2027-07-02T23:59"
+        },
+        {
+          "staffel": 5,
           "folge": 36,
           "ab": "2024-01-01T00:00",
           "bis": "2027-07-02T23:59"
@@ -8878,22 +8884,16 @@
           "bis": "2028-08-11T23:59"
         },
         {
-          "staffel": 2,
-          "folge": 36,
-          "ab": "2024-01-01T00:00",
-          "bis": "2027-07-02T23:59"
-        },
-        {
-          "staffel": 5,
-          "folge": 36,
-          "ab": "2024-01-01T00:00",
-          "bis": "2027-07-02T23:59"
-        },
-        {
           "staffel": 7,
           "folge": 36,
           "ab": "2024-10-25T00:00",
           "bis": "2029-09-28T23:59"
+        },
+        {
+          "staffel": 8,
+          "folge": 36,
+          "ab": "2025-08-29T00:00",
+          "bis": "2031-01-19T23:59"
         },
         {
           "staffel": 9,
@@ -8902,10 +8902,10 @@
           "bis": "2032-03-31T23:59"
         },
         {
-          "staffel": 8,
-          "folge": 36,
-          "ab": "2025-08-29T00:00",
-          "bis": "2031-01-19T23:59"
+          "staffel": 2,
+          "folge": 37,
+          "ab": "2024-01-01T00:00",
+          "bis": "2027-07-02T23:59"
         },
         {
           "staffel": 3,
@@ -8914,19 +8914,7 @@
           "bis": "2027-07-02T23:59"
         },
         {
-          "staffel": 8,
-          "folge": 37,
-          "ab": "2025-08-29T00:00",
-          "bis": "2031-01-19T23:59"
-        },
-        {
           "staffel": 4,
-          "folge": 37,
-          "ab": "2024-01-01T00:00",
-          "bis": "2027-07-02T23:59"
-        },
-        {
-          "staffel": 2,
           "folge": 37,
           "ab": "2024-01-01T00:00",
           "bis": "2027-07-02T23:59"
@@ -8936,18 +8924,6 @@
           "folge": 37,
           "ab": "2024-01-01T00:00",
           "bis": "2027-07-02T23:59"
-        },
-        {
-          "staffel": 7,
-          "folge": 37,
-          "ab": "2024-10-25T00:00",
-          "bis": "2029-09-28T23:59"
-        },
-        {
-          "staffel": 9,
-          "folge": 37,
-          "ab": "2026-10-16T00:00",
-          "bis": "2032-03-31T23:59"
         },
         {
           "staffel": 6,
@@ -8956,7 +8932,25 @@
           "bis": "2028-08-11T23:59"
         },
         {
-          "staffel": 3,
+          "staffel": 7,
+          "folge": 37,
+          "ab": "2024-10-25T00:00",
+          "bis": "2029-09-28T23:59"
+        },
+        {
+          "staffel": 8,
+          "folge": 37,
+          "ab": "2025-08-29T00:00",
+          "bis": "2031-01-19T23:59"
+        },
+        {
+          "staffel": 9,
+          "folge": 37,
+          "ab": "2026-10-16T00:00",
+          "bis": "2032-03-31T23:59"
+        },
+        {
+          "staffel": 2,
           "folge": 38,
           "ab": "2024-01-01T00:00",
           "bis": "2027-07-02T23:59"
@@ -8968,7 +8962,7 @@
           "bis": "2027-07-02T23:59"
         },
         {
-          "staffel": 2,
+          "staffel": 3,
           "folge": 38,
           "ab": "2024-01-01T00:00",
           "bis": "2027-07-02T23:59"
@@ -8978,6 +8972,12 @@
           "folge": 38,
           "ab": "2024-01-01T00:00",
           "bis": "2027-07-02T23:59"
+        },
+        {
+          "staffel": 6,
+          "folge": 38,
+          "ab": "2023-11-10T00:00",
+          "bis": "2028-08-11T23:59"
         },
         {
           "staffel": 7,
@@ -8992,22 +8992,28 @@
           "bis": "2031-01-19T23:59"
         },
         {
-          "staffel": 6,
-          "folge": 38,
-          "ab": "2023-11-10T00:00",
-          "bis": "2028-08-11T23:59"
-        },
-        {
           "staffel": 9,
           "folge": 38,
           "ab": "2026-10-16T00:00",
           "bis": "2032-03-31T23:59"
         },
         {
-          "staffel": 7,
+          "staffel": 2,
           "folge": 39,
-          "ab": "2024-10-25T00:00",
-          "bis": "2029-09-28T23:59"
+          "ab": "2024-01-01T00:00",
+          "bis": "2027-07-02T23:59"
+        },
+        {
+          "staffel": 4,
+          "folge": 39,
+          "ab": "2024-01-01T00:00",
+          "bis": "2027-07-02T23:59"
+        },
+        {
+          "staffel": 3,
+          "folge": 39,
+          "ab": "2024-01-01T00:00",
+          "bis": "2027-07-02T23:59"
         },
         {
           "staffel": 5,
@@ -9022,28 +9028,10 @@
           "bis": "2028-08-11T23:59"
         },
         {
-          "staffel": 2,
+          "staffel": 7,
           "folge": 39,
-          "ab": "2024-01-01T00:00",
-          "bis": "2027-07-02T23:59"
-        },
-        {
-          "staffel": 3,
-          "folge": 39,
-          "ab": "2024-01-01T00:00",
-          "bis": "2027-07-02T23:59"
-        },
-        {
-          "staffel": 4,
-          "folge": 39,
-          "ab": "2024-01-01T00:00",
-          "bis": "2027-07-02T23:59"
-        },
-        {
-          "staffel": 9,
-          "folge": 39,
-          "ab": "2026-10-16T00:00",
-          "bis": "2032-03-31T23:59"
+          "ab": "2024-10-25T00:00",
+          "bis": "2029-09-28T23:59"
         },
         {
           "staffel": 8,
@@ -9052,37 +9040,19 @@
           "bis": "2031-01-19T23:59"
         },
         {
-          "staffel": 4,
+          "staffel": 9,
+          "folge": 39,
+          "ab": "2026-10-16T00:00",
+          "bis": "2032-03-31T23:59"
+        },
+        {
+          "staffel": 3,
           "folge": 40,
           "ab": "2024-01-01T00:00",
           "bis": "2027-07-02T23:59"
         },
         {
-          "staffel": 7,
-          "folge": 40,
-          "ab": "2024-10-25T00:00",
-          "bis": "2029-09-28T23:59"
-        },
-        {
-          "staffel": 8,
-          "folge": 40,
-          "ab": "2025-08-29T00:00",
-          "bis": "2031-01-19T23:59"
-        },
-        {
-          "staffel": 9,
-          "folge": 40,
-          "ab": "2026-10-16T00:00",
-          "bis": "2032-03-31T23:59"
-        },
-        {
-          "staffel": 6,
-          "folge": 40,
-          "ab": "2023-11-10T00:00",
-          "bis": "2028-08-11T23:59"
-        },
-        {
-          "staffel": 3,
+          "staffel": 4,
           "folge": 40,
           "ab": "2024-01-01T00:00",
           "bis": "2027-07-02T23:59"
@@ -9092,6 +9062,30 @@
           "folge": 40,
           "ab": "2024-01-01T00:00",
           "bis": "2027-07-02T23:59"
+        },
+        {
+          "staffel": 6,
+          "folge": 40,
+          "ab": "2023-11-10T00:00",
+          "bis": "2028-08-11T23:59"
+        },
+        {
+          "staffel": 7,
+          "folge": 40,
+          "ab": "2024-10-25T00:00",
+          "bis": "2029-09-28T23:59"
+        },
+        {
+          "staffel": 8,
+          "folge": 40,
+          "ab": "2025-08-29T00:00",
+          "bis": "2031-01-19T23:59"
+        },
+        {
+          "staffel": 9,
+          "folge": 40,
+          "ab": "2026-10-16T00:00",
+          "bis": "2032-03-31T23:59"
         },
         {
           "staffel": 2,

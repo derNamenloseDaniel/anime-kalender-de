@@ -231,7 +231,7 @@ auto-143103-kino 2812d1e911
 auto-14713-primevideo e086f807b7
 auto-148969-disc 53fa530843
 auto-15-tv-prosieben-maxx a905974750
-auto-150672-joyn a9b8112358
+auto-150672-joyn 46bdc3d688
 auto-153288-disc 86e472f344
 auto-15377-primevideo 57962c4771
 auto-154965-netflix 8dd1660bc1

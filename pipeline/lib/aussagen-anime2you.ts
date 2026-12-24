@@ -71,6 +71,8 @@ function deutschAus(b: Block): { deutsch: Deutsch; grund: string } {
   if (deutschTerminOffen(hinweis)) return { deutsch: 'angekuendigt', grund: `Hinweis: ${hinweis}` }
   /* „Sprache: Japanisch (UT), Deutsch (Termin offen)“ (1086054): dieselbe Zusage ohne Tag. */
   if (sprache && deutschTerminOffen(sprache)) return { deutsch: 'angekuendigt', grund: `Sprache: ${sprache}` }
+  /* Kopfzeile nur „(OmU)“: neu ist die Untertitelfassung, „Sprache: Deutsch, …“ meint den schon vorhandenen Ton (Conan, 1070797 und 1082980). */
+  if (/^\s*OmU\s*$/i.test(b.klammer ?? '')) return { deutsch: 'nein', grund: `(${b.klammer}) im Kopf` }
   if (sprache) return /\bDeutsch\b/.test(sprache) ? { deutsch: 'ja', grund: `Sprache: ${sprache}` } : { deutsch: 'nein', grund: `Sprache: ${sprache}` }
   if (b.klammer) {
     if (/\b(Dub|Synchro)\b/i.test(b.klammer)) return { deutsch: 'ja', grund: `(${b.klammer})` }

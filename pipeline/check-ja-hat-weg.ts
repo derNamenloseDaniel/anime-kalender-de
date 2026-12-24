@@ -6,7 +6,7 @@ import { spawnSync } from 'node:child_process'
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { bestandsFehler, jaOhneAnbieterWeg, jaOhneWeg, ueberholteAusnahmen, type JaBeleg, type WegEintrag, type WegTitel } from './lib/ja-hat-weg.ts'
+import { bestandsFehler, jaOhneAnbieterWeg, jaOhneWeg, ueberholteAusnahmen, verstossTitel, type JaBeleg, type WegEintrag, type WegTitel } from './lib/ja-hat-weg.ts'
 
 let verletzt = 0
 function erwarte(name: string, ist: unknown, soll: unknown): void {
@@ -55,7 +55,7 @@ erwarte('Ausnahme für anderen Titel nimmt nichts aus', jaOhneWeg([titel(-2)], h
 erwarte('überholte Ausnahme (Titel hat Weg) wird gemeldet', ueberholteAusnahmen([titel(-2, { streams: weg })], [], hazbin, new Map([[-2, 'Grund']])), [-2])
 erwarte('gültige Ausnahme wird nicht als überholt gemeldet', ueberholteAusnahmen([titel(-2)], [], hazbin, new Map([[-2, 'Grund']])), [])
 erwarte('Bestandsmeldung: grün ist leer', bestandsFehler([titel(-2, { streams: weg })], [], hazbin, new Map()), [])
-erwarte('Bestandsmeldung: Verstoß nennt Zahl und Titel', bestandsFehler([titel(-2)], [], hazbin, new Map()), ['✖ 1 Fälle: gemessenes Ja ohne Weg (Cartoons: ohne deutschen Weg des Anbieters):', '    -2 Titel -2'])
+erwarte('Bestandsmeldung: Verstoß nennt Zahl und Titel', bestandsFehler([titel(-2)], [], hazbin, new Map()), ['1 Fälle: gemessenes Ja ohne Weg (Cartoons: ohne deutschen Weg des Anbieters):', '  ✖ -2 Titel -2'])
 erwarte('Bestandsmeldung: überholte Ausnahme nennt die Kennung', bestandsFehler([titel(-2, { streams: weg })], [], hazbin, new Map([[-2, 'Grund']])), ['✖ Ausnahmen ohne Verstoß (streichen): -2'])
 erwarte('Bestandsmeldung: gültige Ausnahme ist grün', bestandsFehler([titel(-2)], [], hazbin, new Map([[-2, 'Grund']])), [])
 /* Cartoons: Ja ⇒ Weg desselben Anbieters mit Deutsch und der Adresse einer Ja-Zeile (LEGO Friends, Blaze, Kung Fu Panda). */
@@ -77,10 +77,13 @@ erwarte('Cartoon: Ja bei zwei Anbietern, einer ohne Weg: eine Zeile mit dem Anbi
 erwarte('Cartoon: durch Nein derselben Adresse aufgehobenes Ja verlangt nichts', anbieterOffen([], [...imKanal, jaPrime(-7, 'B0JAJAJAJA', { dub: false })]), [])
 erwarte('Cartoon: Ausnahme mit Grund nimmt den Titel aus', anbieterOffen([], imKanal, new Map([[-7, 'Grund']])), [])
 erwarte('Cartoon: Titel ohne Ja verlangt nichts', jaOhneAnbieterWeg([titel(-8)], imKanal), [])
+erwarte('Kennungen der Verstöße: Anime und Cartoon', verstossTitel([titel(-2)], [titel(-7)], [...hazbin, ...imKanal]), [-2, -7])
+erwarte('Kennungen der Verstöße: Ausnahme beim Anime', verstossTitel([titel(-2)], [titel(-7)], [...hazbin, ...imKanal], new Map([[-2, 'Grund']])), [-7])
+erwarte('Kennungen der Verstöße: Ausnahme beim Cartoon', verstossTitel([titel(-2)], [titel(-7)], [...hazbin, ...imKanal], new Map([[-7, 'Grund']])), [-2])
 erwarte('Cartoon: Ausnahme bei bestehendem Cartoon-Verstoß ist nicht überholt', ueberholteAusnahmen([], [titel(-7)], imKanal, new Map([[-7, 'Grund']])), [])
 erwarte('Cartoon: Ja ohne Adresse, Weg eines anderen Anbieters genügt nicht', anbieterOffen([{ platform: 'netflix', url: 'https://www.netflix.com/title/1', dub: true }], [jaPrime(-7, undefined)]), ['-7 Titel -7 (primevideo)'])
 erwarte('Bestandsmeldung: Cartoon-Ausnahme mit Grund ist grün, nicht überholt', bestandsFehler([], [titel(-7)], imKanal, new Map([[-7, 'Grund']])), [])
-erwarte('Bestandsmeldung: Cartoon ohne Weg des Anbieters nennt Titel und Anbieter', bestandsFehler([], [titel(-7)], imKanal, new Map()), ['✖ 1 Fälle: gemessenes Ja ohne Weg (Cartoons: ohne deutschen Weg des Anbieters):', '    -7 Titel -7 (primevideo)'])
+erwarte('Bestandsmeldung: Cartoon ohne Weg des Anbieters nennt Titel und Anbieter', bestandsFehler([], [titel(-7)], imKanal, new Map()), ['1 Fälle: gemessenes Ja ohne Weg (Cartoons: ohne deutschen Weg des Anbieters):', '  ✖ -7 Titel -7 (primevideo)'])
 /* Der Bestandslauf als eigener Prozess: Exit-Code und Ergebniszeile auf einer Kulisse mit dem Hazbin-Fall. */
 const wurzel = mkdtempSync(join(tmpdir(), 'ja-hat-weg-'))
 try {

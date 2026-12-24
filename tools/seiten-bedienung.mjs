@@ -4,6 +4,8 @@
  * hell und dunkel, und gibt nur Verstöße aus — Knöpfe ohne Wirkung, Überstand, Überdeckung, Tippziele unter 44 px, Konsolenfehler,
  * Zurück, Escape, Merken über Neuladen, Kalender-Zeichen. Teile in `tools/seiten-bedienung/`.
  *
+ * Reicht die Zeit nicht für alles, läuft zuerst die Scheibe des Tages (`reihenfolge`), und die Ausgabe nennt das Ausgelassene.
+ *
  * Aufruf: npx vite build && node tools/seiten-bedienung.mjs [--dist <ordner>] [--titel 40] [--json <datei>] [--nur <Ansicht>]
  * Exit 0 ohne Verstöße, 1 mit Verstößen, 2 wenn nichts geprüft werden konnte.
  */
@@ -20,6 +22,7 @@ export const BREITEN = [320, 390, 820, 1280]
 const PARALLEL = 6
 /** Gesamtbudget 5 Minuten; danach beginnt nichts Neues, der Rest wird gemeldet. */
 const BUDGET_MS = 285_000
+export const SCHEIBEN = 7
 
 const einstellungenOeffnen = async (seite) => {
   await seite.getByRole('button', { name: /Menü/ }).filter({ visible: true }).first().click()
@@ -67,14 +70,37 @@ export function sammler() {
   }
 }
 
-/** Arbeitet die Aufträge mit `PARALLEL` Läufern ab; ein gescheiterter Auftrag wird Fund, nicht Abbruch. */
-async function abarbeiten(auftraege, ende, ergebnis) {
+/**
+ * Jeder siebte Auftrag bildet eine Scheibe; die Scheibe des Tages läuft zuerst, danach alles Übrige in der gewohnten Folge.
+ * Schafft jeder Lauf mindestens die Scheibe, ist nach einer Woche jeder Auftrag dran gewesen.
+ */
+export function reihenfolge(liste, heute) {
+  const tag = (Date.parse(heute) / 86_400_000) % SCHEIBEN
+  const dran = (_, i) => i % SCHEIBEN === tag
+  return [...liste.filter(dran), ...liste.filter((a, i) => !dran(a, i))]
+}
+
+/** „Woche 1280, Titelpanel 390 ×12“ */
+export function nenne(auftraege) {
+  const zahl = new Map()
+  for (const a of auftraege) zahl.set(`${a.ansicht} ${a.breite}`, (zahl.get(`${a.ansicht} ${a.breite}`) ?? 0) + 1)
+  return [...zahl].map(([k, n]) => (n > 1 ? `${k} ×${n}` : k)).join(', ')
+}
+
+/** Die Ausgabezeile zum Ausgelassenen; weniger als ein Siebtel begonnen heißt, die Wochen-Zusage hält heute nicht. */
+export function zeitAus(anzahl, ausgelassen, offen) {
+  const zuWenig = anzahl - ausgelassen.length < Math.ceil(anzahl / SCHEIBEN)
+  return `Zeit aus: ${ausgelassen.length} von ${anzahl} Aufträgen nicht begonnen (${nenne(ausgelassen) || '–'}); offen: ${offen.join('; ') || '–'}${zuWenig ? '; Tagesscheibe unvollständig' : ''}`
+}
+
+/** Arbeitet die Aufträge mit `PARALLEL` Läufern ab; ein gescheiterter Auftrag wird Fund, nicht Abbruch. Liefert die nicht begonnenen. */
+export async function abarbeiten(auftraege, ende, ergebnis) {
   let i = 0
-  let ausgelassen = 0
+  const ausgelassen = []
   const laeufer = async () => {
     while (i < auftraege.length) {
       const a = auftraege[i++]
-      if (Date.now() > ende) { ausgelassen += 1; continue }
+      if (Date.now() > ende) { ausgelassen.push(a); continue }
       await a.lauf().catch((e) => ergebnis.melde(a.ansicht, a.breite, [{ art: 'Werkzeug', text: `${a.ansicht}: ${e.message.split('\n')[0]}` }]))
     }
   }
@@ -188,7 +214,8 @@ export function bericht(ergebnis) {
 
 /** Die Ergebnisdatei (`--json`), wie `seiten-bedienung/issue.mjs` sie liest: `offen` nennt Ansichten mit nicht mehr betätigten Elementen. */
 export function ergebnisDatei(ergebnis, { titel, ausgelassen, offen, sekunden }) {
-  return { funde: [...ergebnis.funde.values()].map((f) => ({ ...f, wo: [...f.wo] })), zaehler: Object.fromEntries(ergebnis.zaehler), titel, ausgelassen, offen, sekunden }
+  const funde = [...ergebnis.funde.values()].map((f) => ({ ...f, wo: [...f.wo] }))
+  return { funde, zaehler: Object.fromEntries(ergebnis.zaehler), titel, ausgelassen: ausgelassen.length, ausgelassenWas: nenne(ausgelassen), offen, sekunden }
 }
 
 async function main() {
@@ -204,17 +231,18 @@ async function main() {
   const umfeld = { browser, dist, heute, ende: start + BUDGET_MS, offen: [], erledigt: {}, merkliste: { favorites: JSON.stringify(titel.slice(0, 12).map((t) => t.id)) } }
   const ergebnis = sammler()
   const nur = argument('--nur', '')
-  const ausgelassen = await abarbeiten(auftraege(umfeld, ergebnis, titel, nur), umfeld.ende, ergebnis)
+  const liste = reihenfolge(auftraege(umfeld, ergebnis, titel, nur), heute)
+  const ausgelassen = await abarbeiten(liste, umfeld.ende, ergebnis)
   if (!nur) ergebnis.melde('Verpasst', 390, await pruefeVerpasstGleich(browser, dist, titel.map((t) => t.id)))
   await browser.close()
   const zeilen = bericht(ergebnis)
   console.log(zeilen.join('\n'))
-  if (ausgelassen || umfeld.offen.length) console.log(`Zeit aus: ${ausgelassen} Aufträge nicht begonnen; offen: ${umfeld.offen.join('; ') || '–'}`)
+  if (ausgelassen.length || umfeld.offen.length) console.log(zeitAus(liste.length, ausgelassen, umfeld.offen))
   const json = argument('--json', '')
   if (json) writeFileSync(json, JSON.stringify(ergebnisDatei(ergebnis, { titel, ausgelassen, offen: umfeld.offen, sekunden: Math.round((Date.now() - start) / 1000) }), null, 1))
   console.error(`${zeilen.length} Verstöße, ${titel.length} Titel, ${Math.round((Date.now() - start) / 1000)} s`)
   if (!ergebnis.zaehler.size) process.exit(2)
-  process.exit(zeilen.length || ausgelassen ? 1 : 0)
+  process.exit(zeilen.length || ausgelassen.length ? 1 : 0)
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) await main()

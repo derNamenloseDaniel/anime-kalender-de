@@ -5,6 +5,9 @@
  */
 import { filmZurShow } from './bau/adn-show-titel.ts'
 import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { ROOT } from './lib/util.ts'
+import { meldeTitel } from './lib/quarantaene.ts'
 import type { Title } from '../shared/types.ts'
 
 let verletzt = 0
@@ -19,16 +22,17 @@ const folgen = (type: string) => [{ type, date: '2026-10-12', time: '09:00', url
 console.log('\nHöhere Filmnummern treffen nie den ersten Film (Prüfer-Befund PR 910), am Bestand:')
 {
   /* Kollisionsliste über alle Filme in public/data: „<Name> Movie N" (N ab 2) darf nie genau diesen Film treffen. */
-  const alle = JSON.parse(readFileSync(new URL('../public/data/titles.json', import.meta.url), 'utf8')) as Title[]
+  const alle = JSON.parse(readFileSync(resolve(ROOT, 'public/data/titles.json'), 'utf8')) as Title[]
   const filme = alle.filter((t) => t.format === 'MOVIE')
-  const kollisionen: string[] = []
+  const kollisionen: { id: number; text: string }[] = []
   for (const t of filme) {
     for (const name of [t.titleRomaji, t.titleEn]) {
       if (!name) continue
-      for (const n of [2, 3, 4, 5]) if (filmZurShow({ title: `${name} Movie ${n}`, episodes: folgen('MOV') }, filme)?.id === t.id) kollisionen.push(`${name} Movie ${n} → ${t.id}`)
+      for (const n of [2, 3, 4, 5]) if (filmZurShow({ title: `${name} Movie ${n}`, episodes: folgen('MOV') }, filme)?.id === t.id) kollisionen.push({ id: t.id, text: `${name} Movie ${n} → ${t.id}` })
     }
   }
-  pruefe(`${filme.length} Filme: kein „Movie N" (N ≥ 2) landet beim Film ohne Nummer`, kollisionen.length === 0, kollisionen.slice(0, 5))
+  meldeTitel(kollisionen.map((k) => k.id), 'adn-film', 'eine höhere Filmnummer trifft diesen Film')
+  pruefe(`${filme.length} Filme: kein „Movie N" (N ≥ 2) landet beim Film ohne Nummer`, kollisionen.length === 0, kollisionen.slice(0, 5).map((k) => k.text))
 }
 
 console.log(verletzt ? `\n${verletzt} Zusicherung(en) verletzt.` : '\nAlle Zusicherungen halten.')

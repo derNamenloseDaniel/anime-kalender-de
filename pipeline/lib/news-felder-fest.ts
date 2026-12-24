@@ -19,6 +19,13 @@ const FESTE_ARTEN: ReadonlySet<NewsArt> = new Set<NewsArt>(['neu', 'angekuendigt
 
 export const felderVon = (m: NewsMeldung): FesteFelder => Object.fromEntries(FESTE_FELDER.filter((f) => m[f] !== undefined).map((f) => [f, m[f]]))
 
+/**
+ * `omu` einer Termin-Meldung (mit `release`) sagt, was der Termin sagt (`terminSprachWort`), und wird nicht auf den ersten Bau festgehalten:
+ * sonst bliebe „Start am …“ ohne Vorbehalt stehen (JoJo 07.12.2026), und nach belegter Synchro bliebe der Vorbehalt.
+ */
+const vomTermin = (omu: NewsMeldung['omu']): boolean => omu === 'synchro-offen-reihe' || omu === 'synchro-erwartet'
+const folgtTermin = (m: NewsMeldung, frueher: NewsMeldung['omu']): boolean => Boolean(m.release) && (vomTermin(m.omu) || vomTermin(frueher))
+
 const istAbgeloest = (m: Pick<NewsMeldung, 'ersetzt' | 'zurueckgezogen'>): boolean => !!(m.ersetzt || m.zurueckgezogen)
 
 /** Dieselbe Meldung in `baueNews` und in `news.json`: Tag, Titel (Teil oder Kopf), Art, Anbieter, Release, Termin. */
@@ -61,7 +68,7 @@ export function haltFelderFest(historie: NewsHistorie, meldungen: DatiertNews[],
       if (istAbgeloest(m)) return m
       fest[k] = bisher.get(meldungsKennung(m.am, m.titel.id, m)) ?? felderVon(m)
     }
-    return ohneInterneNotiz(mitFeldern(m, fest[k]!))
+    return ohneInterneNotiz(mitFeldern(m, folgtTermin(m, fest[k]!.omu) ? { ...fest[k]!, omu: m.omu } : fest[k]!))
   })
 }
 
@@ -83,7 +90,7 @@ const BERICHTIGT: ReadonlyMap<string, readonly string[]> = new Map([
 ])
 
 /** Bestandswächter: Felder, die eine bestehende Meldung gegenüber dem Vorstand (`vorher`) ändert (mit `weiterer`); handgepflegte Arten zählen nicht. */
-export function felderAenderungen(vorher: NewsEintrag[], jetzt: NewsEintrag[]): string[] {
+export function felderAenderungen(vorher: NewsEintrag[], jetzt: NewsEintrag[], entfallen: (e: NewsEintrag, m: NewsMeldung) => boolean = () => false): string[] {
   const alt = new Map<string, NewsMeldung>()
   for (const e of vorher) for (const m of e.meldungen ?? []) alt.set(meldungsKennung(e.am, m.teilId ?? e.titelId, m), m)
   const zeilen: string[] = []
@@ -93,6 +100,9 @@ export function felderAenderungen(vorher: NewsEintrag[], jetzt: NewsEintrag[]): 
       if (!a || !FESTE_ARTEN.has(m.art)) continue
       for (const f of [...FESTE_FELDER, 'weiterer' as const]) {
         if (f === 'hinweis' && m.art === 'angekuendigt') continue
+        if (f === 'omu' && folgtTermin(m, a.omu)) continue
+        /* Ein belegter früherer Stream nimmt „Nach N Jahren“ und die Disc-Dauer weg (Issue 7938); nur das Wegfallen zählt nicht. */
+        if (m[f] === undefined && (f === 'jahre' || f === 'discSeitText') && entfallen(e, m)) continue
         if (BERICHTIGT.get(`${m.art}:${m.release}:${m.datum}`)?.includes(f)) continue
         if (JSON.stringify(a[f]) !== JSON.stringify(m[f])) zeilen.push(`${e.am} ${e.titel} [${m.art} ${m.release ?? m.platform ?? ''}] ${f}: ${JSON.stringify(a[f])} -> ${JSON.stringify(m[f])}`)
       }

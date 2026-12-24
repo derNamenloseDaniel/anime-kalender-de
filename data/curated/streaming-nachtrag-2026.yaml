@@ -6,13 +6,23 @@
 
 # ---------------------------------------------------------------- Prime Video
 # Anime2You 1044599 (27.08.2026): „Alle 24 Episoden können ausschließlich mit deutscher Sprachfassung angesehen werden“ — beide Staffeln.
+# Je Staffel ein Termin (23.12.2026): 13 (21249) + 11 (21540, The Last Song) = 24; vorher standen alle 24 am Titel mit 13 Folgen (DD-02).
 - slug: concrete-revolutio-primevideo
   anilistId: 21249
   platform: primevideo
   releaseType: batch
   dateMeaning: available-from
-  schedule: { firstEpisodeDate: "2026-08-27", episodeCount: 24 }
-  hinweis: "Beide Staffeln (Concrete Revolutio und The Last Song), 24 Episoden laut Anime2You; AniList führt die zweite Staffel getrennt."
+  schedule: { firstEpisodeDate: "2026-08-27", episodeCount: 13 }
+  hinweis: "Folgen 1–13 der 24 Episoden laut Anime2You; die übrigen 11 gehören zu The Last Song."
+  sources: [https://www.anime2you.de/news/1044599/prime-video-yu-gi-oh-5ds-und-mehr/]
+
+- slug: concrete-revolutio-the-last-song-primevideo
+  anilistId: 21540
+  platform: primevideo
+  releaseType: batch
+  dateMeaning: available-from
+  schedule: { firstEpisodeDate: "2026-08-27", episodeCount: 11 }
+  hinweis: "Folgen 14–24 der 24 Episoden laut Anime2You."
   sources: [https://www.anime2you.de/news/1044599/prime-video-yu-gi-oh-5ds-und-mehr/]
 
 # 1044599: „mit allen 116 auf Deutsch vorhandenen Episoden“ (von 154), „Der japanische Originalton wird dabei nicht angeboten“.

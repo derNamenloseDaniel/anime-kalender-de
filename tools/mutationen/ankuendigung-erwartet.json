@@ -212,7 +212,7 @@
     "aenderungen": [
       {
         "datei": "shared/ankuendigung.ts",
-        "suche": "a.erwartet ? 'antwort.ankuendigungErwartet' : 'antwort.ankuendigungOffen'",
+        "suche": "a.erwartet && !termine.some((r) => r.platform === a.platform && r.sprache === 'offen') ? 'antwort.ankuendigungErwartet' : 'antwort.ankuendigungOffen'",
         "ersetze": "'antwort.ankuendigungOffen'"
       }
     ],

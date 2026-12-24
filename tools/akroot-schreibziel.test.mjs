@@ -200,6 +200,34 @@ function pruefeSonde() {
 }
 
 /**
+ * `check-motn.ts` heißt wie eine Prüfung, ist aber die Messung mit versioniertem Bericht: nackt gestartet (so fährt man Prüfungen) schreibt sie nichts,
+ * mit den Argumenten aus `data:motn:check` (Workflow) schreibt sie. Gefahren wird gegen eine Kulisse, damit ein Rückfall den Repo-Bericht nicht anfasst.
+ */
+export function pruefeBericht() {
+  const kulisse = mkdtempSync(join(tmpdir(), 'akroot-bericht-'))
+  mkdirSync(join(kulisse, 'data', 'curated'), { recursive: true })
+  mkdirSync(join(kulisse, 'public', 'data'), { recursive: true })
+  writeFileSync(join(kulisse, 'public', 'data', 'titles.json'), '[]')
+  // Zwei Serien: ohne Bestand endet die Messung vor dem Schreiben.
+  writeFileSync(join(kulisse, 'data', 'motn.json'), JSON.stringify({ shows: { tt1: { imdbId: 'tt1', title: 'A', dienste: {} }, tt2: { imdbId: 'tt2', title: 'B', dienste: {} } }, tmdb: {} }))
+  const starte = (args) => spawnSync(process.execPath, [TSX, 'pipeline/check-motn.ts', ...args], { cwd: WURZEL, env: umgebung(kulisse), encoding: 'utf8', timeout: 120000 })
+  const bericht = join(kulisse, 'data', 'motn-messung.md')
+  try {
+    const nackt = starte([])
+    assert.equal(nackt.status, 0, `Bericht: ${nackt.stdout}${nackt.stderr}`)
+    assert.ok(!existsSync(bericht), 'Bericht: ohne --schreiben darf check-motn.ts data/motn-messung.md nicht schreiben')
+    const npm = JSON.parse(readFileSync(join(WURZEL, 'package.json'), 'utf8')).scripts['data:motn:check'].split(' ')
+    assert.deepEqual(npm.slice(0, 2), ['tsx', 'pipeline/check-motn.ts'], 'Bericht: data:motn:check ruft die Messung')
+    const lauf = starte(npm.slice(2))
+    assert.equal(lauf.status, 0, `Bericht: ${lauf.stdout}${lauf.stderr}`)
+    assert.ok(existsSync(bericht), 'Bericht: npm run data:motn:check muss den Bericht schreiben')
+    console.log('akroot-schreibziel: check-motn.ts schreibt den Bericht nur über data:motn:check')
+  } finally {
+    rmSync(kulisse, { recursive: true, force: true })
+  }
+}
+
+/**
  * Teil 3: jede Prüfung, die AK_ROOT nennt oder eine schreibWurzel vorgibt, setzt ihre Kulisse selbst. Der Prozess startet ohne AK_ROOT: sonst verdeckt die Umgebung
  * Module, die vor dem eigenen Setzen laden und die Repo-Wurzel merken. Die Prüfungen sind in zwei Hälften geteilt (`pruefungen-teilen.mjs`), damit jeder Test
  * unter dem Zeitlimit des PR-Jobs bleibt: Hälfte 1 fährt dieser Test, Hälfte 2 `akroot-schreibziel-2.test.mjs`.

@@ -14,6 +14,9 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
+// Diese Prüfung misst die Pause zwischen zwei Abrufen selbst; `check:logic` kürzt sie sonst auf 5 ms (tools/lauf-tempo.mjs).
+delete process.env.AK_PAUSE_HOECHSTENS_MS
+
 const REPO = join(import.meta.dirname, '..')
 const tag = (n: string) => `${n}T12:00:00Z`
 

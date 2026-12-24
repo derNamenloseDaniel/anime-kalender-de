@@ -63,6 +63,8 @@ export function VerpasstKarte({ e, tag, data, jahr, oeffne, gesehen }: {
   /* Die Marke nennt die Anzahl offener Stream-Folgen; Film, Kino, Fernsehen und Handel haben keine Zahl. */
   const anzahl = e.film ? undefined : e.anzahl
   const mitMarke = anzahl !== undefined
+  /* Wie die Kalenderkarte (`SpracheMarke`): Trägt jeder verpasste Termin „Synchro offen“ bzw. „erwartet“, sagt es die Zeile. */
+  const sprache = e.tage.every((x) => x.sprache) ? e.tage.at(-1)?.sprache : undefined
   return (
     <li
       data-tag={tag}
@@ -85,6 +87,7 @@ export function VerpasstKarte({ e, tag, data, jahr, oeffne, gesehen }: {
           {anzahl !== undefined && <VerpasstMarke anzahl={anzahl} gesamt={titel?.episodes} erschienen={e.allesGesehen} />}
           <span className={mitMarke ? 'whitespace-nowrap text-[11px] text-ak-text' : 'text-xs text-ak-text'}>{wasUndWann(e, jahr, t)}</span>
           <span className="flex flex-wrap gap-1 text-xs">
+            {sprache && <span className="rounded bg-ak-flaeche-2 px-1 font-semibold text-ak-leise">{t(sprache === 'erwartet' ? 'kal.synchroErwartet' : 'kal.synchroOffen')}</span>}
             {e.wo.map((w) => (
               <span key={w} className="rounded-md border border-ak-rand px-1.5">{w}</span>
             ))}

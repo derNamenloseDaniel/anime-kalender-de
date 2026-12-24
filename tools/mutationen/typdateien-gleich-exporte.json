@@ -98,7 +98,7 @@
   "aenderungen": [
    {
     "datei": "tools/quarantaene.mjs",
-    "zeile": 33,
+    "zeile": 36,
     "suche": "export function liesMarken",
     "ersetze": "function liesMarken"
    }

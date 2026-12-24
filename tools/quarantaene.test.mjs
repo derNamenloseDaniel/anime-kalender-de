@@ -47,6 +47,10 @@ assert.deepEqual(entscheide([m(11), m(22)], [m(22)]), { sperre: 'die Fehler trag
 assert.deepEqual(entscheide([], [m(11), m(-5), m(22)]), { sperre: 'zurückgestellt werden nur Anime-Titel, nicht -5' })
 assert.deepEqual(entscheide([], [m(0)]), { sperre: 'zurückgestellt werden nur Anime-Titel, nicht 0' })
 assert.deepEqual(entscheide([], [m(1)]), { liste: [m(1)] })
+// Für den Sammel-PR gehen Cartoons mit; Kennung 0 und die Obergrenze bleiben.
+assert.deepEqual(entscheide([], [m(11), m(-5), m(22)], { cartoons: true }), { liste: [m(11), m(-5), m(22)] })
+assert.deepEqual(entscheide([], [m(-5), m(0)], { cartoons: true }), { sperre: 'zurückgestellt werden nur Anime-Titel, nicht 0' })
+assert.deepEqual(entscheide([], [m(-5), m(-6), m(-7), m(-8)], { cartoons: true }), { sperre: '4 Titel betroffen, zurückgestellt werden höchstens 3' })
 // Obergrenze: drei gehen, vier sperren — auf einmal oder über zwei Runden.
 assert.deepEqual(entscheide([], [m(11), m(22), m(33), m(44)]), { sperre: '4 Titel betroffen, zurückgestellt werden höchstens 3' })
 assert.deepEqual(entscheide([m(11), m(22)], [m(33), m(44)]), { sperre: '4 Titel betroffen, zurückgestellt werden höchstens 3' })

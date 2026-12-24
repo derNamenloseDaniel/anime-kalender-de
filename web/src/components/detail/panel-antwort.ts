@@ -62,7 +62,7 @@ function useWegeSichten({ title, releases, nurUntertitel, today }: Pick<PanelAnt
   const alleTermine = useTerminReleases(releases, title, kinoRelease?.slug, today)
   const terminReleases = useMemo(() => sichtbareTermine(alleTermine, sortiertNachZugang), [alleTermine, sortiertNachZugang])
   /* Führt der Titel den Anbieter schon als Link, steht dort dessen Pille; der Termin allein erst vor der ersten Folge. */
-  const streamReleases = useMemo(() => termineOhneWeg(terminReleases, title?.streams ?? [], today), [terminReleases, title, today])
+  const streamReleases = useMemo(() => termineOhneWeg(terminReleases, sortiertNachZugang.flatMap((g) => g.plattformen), today), [terminReleases, sortiertNachZugang, today])
   return { sortiertNachZugang, ohneSprachbeleg, discReleases, releaseJePlattform, kinoRelease, terminReleases, streamReleases }
 }
 

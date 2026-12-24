@@ -1232,9 +1232,9 @@
   "aenderungen": [
    {
     "datei": "shared/ankuendigung.ts",
-    "suche": "a.erwartet ? 'antwort.ankuendigungErwartet'",
-    "ersetze": "!a.erwartet ? 'antwort.ankuendigungErwartet'",
-    "zeile": 123
+    "suche": "a.erwartet && !termine.some((r) => r.platform === a.platform && r.sprache === 'offen') ? 'antwort.ankuendigungErwartet'",
+    "ersetze": "!a.erwartet && !termine.some((r) => r.platform === a.platform && r.sprache === 'offen') ? 'antwort.ankuendigungErwartet'",
+    "zeile": 124
    }
   ]
  },
@@ -1246,9 +1246,9 @@
   "aenderungen": [
    {
     "datei": "shared/ankuendigung.ts",
-    "suche": "a.erwartet ? 'antwort.ankuendigungErwartet'",
+    "suche": "a.erwartet && !termine.some((r) => r.platform === a.platform && r.sprache === 'offen') ? 'antwort.ankuendigungErwartet'",
     "ersetze": "false ? 'antwort.ankuendigungErwartet'",
-    "zeile": 123
+    "zeile": 124
    }
   ]
  },
@@ -1260,9 +1260,9 @@
   "aenderungen": [
    {
     "datei": "shared/ankuendigung.ts",
-    "suche": "PLATFORMS[a.platform]?.name ?? a.platform",
-    "ersetze": "a.platform",
-    "zeile": 123
+    "suche": "anbieter: PLATFORMS[a.platform]?.name ?? a.platform, datum",
+    "ersetze": "anbieter: a.platform, datum",
+    "zeile": 124
    }
   ]
  },
@@ -1274,9 +1274,9 @@
   "aenderungen": [
    {
     "datei": "shared/ankuendigung.ts",
-    "suche": "?? a.platform",
-    "ersetze": "?? ''",
-    "zeile": 123
+    "suche": "?? a.platform, datum",
+    "ersetze": "?? '', datum",
+    "zeile": 124
    }
   ]
  },
@@ -1290,7 +1290,7 @@
     "datei": "shared/ankuendigung.ts",
     "suche": "omuDatumText(a.omuAb)",
     "ersetze": "a.omuAb",
-    "zeile": 123
+    "zeile": 124
    }
   ]
  },

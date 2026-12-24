@@ -9,7 +9,8 @@
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { ladeHandbelege } from './lib/dub-confirmed.ts'
-import { bestandsFehler, type WegTitel } from './lib/ja-hat-weg.ts'
+import { bestandsFehler, verstossTitel, type WegTitel } from './lib/ja-hat-weg.ts'
+import { melde } from './lib/quarantaene.ts'
 import { readJson, ROOT } from './lib/util.ts'
 
 /** Titelkennung → Grund. Nur belegt Unvermeidbares (der Weg ist nachweislich nicht zu führen); Stand 19.10.2026: keine. */
@@ -26,9 +27,11 @@ function main(): number {
   try {
     const cartoons = lies('cartoons.json')
     const titel = ['titles.json', 'ohne-synchro.json'].flatMap(lies)
-    const fehler = bestandsFehler(titel, cartoons, ladeHandbelege(), AUSNAHMEN)
+    const belege = ladeHandbelege()
+    const fehler = bestandsFehler(titel, cartoons, belege, AUSNAHMEN)
     if (fehler.length) {
       for (const zeile of fehler) console.error(zeile)
+      for (const id of verstossTitel(titel, cartoons, belege, AUSNAHMEN)) melde(id, 'ja-hat-weg', 'gemessenes Ja ohne Weg (Cartoons: ohne deutschen Weg des Anbieters)')
       console.log(`VERSTÖSSE: ${fehler.length}`)
       return 1
     }

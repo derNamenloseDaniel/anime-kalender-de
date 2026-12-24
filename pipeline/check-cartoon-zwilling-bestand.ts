@@ -11,6 +11,7 @@ import { umleiteKarte, umleiteListe } from '../web/src/lib/ak-umleiten.ts'
 import { loadDubChecks, neinHandbelege } from './lib/dub-confirmed.ts'
 import { alsTitel, type CartoonEintrag } from './lib/cartoons.ts'
 import { ohneTote } from './lib/cartoon-aufnahme.ts'
+import { meldeTitel } from './lib/quarantaene.ts'
 import { fehlendeAnbieter } from './bau/cartoon-zu-anime.ts'
 
 let verletzt = 0
@@ -20,6 +21,12 @@ function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
   console.error(`  ✖ ${name}${gefunden === undefined ? '' : ` — gefunden: ${JSON.stringify(gefunden)}`}`)
 }
 
+/** Zusicherung „keiner dieser Titel“, je betroffenem Titel mit Marke. */
+function keiner(name: string, ids: number[], gefunden?: unknown): void {
+  meldeTitel(ids, 'cartoon-zwilling', `verletzt: ${name}`)
+  pruefe(name, ids.length === 0, gefunden)
+}
+
 const lies = <T>(pfad: string): T => JSON.parse(readFileSync(pfad, 'utf8')) as T
 
 console.log('\nCartoon oder Anime (ausgelieferter Datensatz):')
@@ -27,11 +34,11 @@ console.log('\nCartoon oder Anime (ausgelieferter Datensatz):')
   const cartoons = lies<Title[]>('public/data/cartoons.json')
   const anime = [...lies<Title[]>('public/data/titles.json'), ...lies<Title[]>('public/data/ohne-synchro.json')]
   const { zwillinge, unsicher } = findeZwillinge(cartoons, anime, tmdbJeAnimeAus(lies('data/tmdb-titles.json')))
-  pruefe('Kein ausgelieferter Cartoon hat einen Anime-Zwilling (AniList, aniSearch, MAL); gefunden = Cartoon- und Anime-Kennung', zwillinge.length === 0, zwillinge.map((z) => [z.cartoonId, z.zwilling]))
+  keiner('Kein ausgelieferter Cartoon hat einen Anime-Zwilling (AniList, aniSearch, MAL); gefunden = Cartoon- und Anime-Kennung', zwillinge.map((z) => z.cartoonId), zwillinge.map((z) => [z.cartoonId, z.zwilling]))
   const mitAnimeKennung = cartoons.filter((c) => c.malId || c.anisearchId || c.id > 0)
-  pruefe('Kein ausgelieferter Cartoon trägt eine AniList- (positive Kennung), MAL- oder aniSearch-Kennung (was dort als Anime geführt wird, ist kein Cartoon)', mitAnimeKennung.length === 0, mitAnimeKennung.map((c) => c.id))
+  keiner('Kein ausgelieferter Cartoon trägt eine AniList- (positive Kennung), MAL- oder aniSearch-Kennung (was dort als Anime geführt wird, ist kein Cartoon)', mitAnimeKennung.map((c) => c.id), mitAnimeKennung.map((c) => c.id))
   const offen = unsicher.filter((u) => !(u.cartoonId in ZWILLING_AUSNAHMEN))
-  pruefe('Jeder Cartoon mit gleichnamigem, aber unpassendem Anime-Eintrag steht begründet in ZWILLING_AUSNAHMEN', offen.length === 0, offen)
+  keiner('Jeder Cartoon mit gleichnamigem, aber unpassendem Anime-Eintrag steht begründet in ZWILLING_AUSNAHMEN', offen.map((u) => u.cartoonId), offen)
   pruefe('Jede Ausnahme nennt ihren Grund', Object.values(ZWILLING_AUSNAHMEN).every((g) => g.length > 20))
   const ids = new Set(cartoons.map((c) => c.id))
   pruefe('Jede Ausnahme gehört zu einem noch ausgelieferten Cartoon (sonst streichen)', Object.keys(ZWILLING_AUSNAHMEN).every((id) => ids.has(Number(id))), Object.keys(ZWILLING_AUSNAHMEN).filter((id) => !ids.has(Number(id))))
@@ -48,9 +55,9 @@ console.log('\nCartoon oder Anime (ausgelieferter Datensatz):')
   const nachId = new Map(anime.map((a) => [a.id, a]))
   const handNein = neinHandbelege(loadDubChecks())
   const fehlend = umzug.flatMap(([c, a]) => (roh[String(c)] && nachId.get(a) ? fehlendeAnbieter(alsTitel(roh[String(c)]!), nachId.get(a)!, handNein).map((s) => [c, a, s.platform]) : []))
-  pruefe('Umzug: kein Anbieter des umgezogenen Cartoons fehlt am Anime-Titel', fehlend.length === 0, fehlend)
-  const uebernommen = anime.flatMap((a) => (a.streams ?? []).filter((s) => s.herkunft === 'tmdb'))
-  pruefe('Umzug: ein übernommener Anbieter trägt keine Sprachangabe und steht am Titel nicht noch einmal', uebernommen.every((s) => s.dub === undefined) && anime.every((a) => (a.streams ?? []).filter((s) => s.herkunft === 'tmdb').every((t) => (a.streams ?? []).filter((s) => s.platform === t.platform).length === 1)))
+  keiner('Umzug: kein Anbieter des umgezogenen Cartoons fehlt am Anime-Titel', fehlend.map(([, a]) => a as number), fehlend)
+  const uebernahmeFalsch = (a: Title) => (a.streams ?? []).some((t) => t.herkunft === 'tmdb' && (t.dub !== undefined || (a.streams ?? []).filter((s) => s.platform === t.platform).length !== 1))
+  keiner('Umzug: ein übernommener Anbieter trägt keine Sprachangabe und steht am Titel nicht noch einmal', anime.filter(uebernahmeFalsch).map((a) => a.id))
   const belege = new Set(loadDubChecks().map((b) => b.anilistId))
   pruefe('Umzug: kein Handbeleg hängt noch an einem umgezogenen Cartoon (sonst auf den Anime-Titel umhängen)', umzug.every(([c]) => !belege.has(c)), umzug.filter(([c]) => belege.has(c)))
   const abbild = new Map(paare)

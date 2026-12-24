@@ -19,7 +19,10 @@ import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
 export const MARKE = 'QUARANTAENE '
-/** Zeile je Titel, den der Bestandsbau nach dem Merge zurückstellen würde (`tools/pr-bestand-vergleich.mjs`); Leser: `tools/sammel-zurueckhalten.mjs`. */
+/**
+ * Zeile je Titel, dessen neuer Stand im Sammel-PR draußen bleiben kann (`tools/pr-bestand-vergleich.mjs`); Leser: `tools/sammel-zurueckhalten.mjs`.
+ * Grün: der Bestandsbau stellte ihn nach dem Merge zurück. Rot: die Prüfung nennt ihn, zurückstellen lässt er sich nicht (Cartoon, Rot aus Rohdaten).
+ */
 export const WAHL = 'QUARANTAENE-WAHL '
 /** Mehr betroffene Titel sind eher ein Fehler im Bau als in den Daten einzelner Titel. */
 export const OBERGRENZE = 3
@@ -45,12 +48,15 @@ export function liesMarken(text, vorsatz = MARKE) {
   return marken
 }
 
-/** Neue Liste aus der bisherigen und den Marken dieses Prüflaufs — oder der Grund, warum gesperrt bleibt. */
-export function entscheide(alt, marken) {
+/**
+ * Neue Liste aus der bisherigen und den Marken dieses Prüflaufs — oder der Grund, warum gesperrt bleibt. `cartoons`: Auch negative Kennungen gehen, für den
+ * Sammel-PR, der Quell-Einträge zurücksetzt; der Bestandsbau nimmt Titel aus dem Datensatz, und das kann er nur bei Anime (`pipeline/bau/11-9-quarantaene.ts`).
+ */
+export function entscheide(alt, marken, { cartoons = false } = {}) {
   const liste = [...alt]
   for (const m of marken) if (!liste.some((e) => e.titleId === m.titleId)) liste.push(m)
   if (liste.length === alt.length) return { sperre: 'die Fehler tragen keine neue Titel-Kennung' }
-  const keinAnime = liste.filter((e) => e.titleId <= 0).map((e) => e.titleId)
+  const keinAnime = liste.filter((e) => (cartoons ? e.titleId === 0 : e.titleId <= 0)).map((e) => e.titleId)
   if (keinAnime.length) return { sperre: `zurückgestellt werden nur Anime-Titel, nicht ${keinAnime.join(', ')}` }
   if (liste.length > OBERGRENZE) return { sperre: `${liste.length} Titel betroffen, zurückgestellt werden höchstens ${OBERGRENZE}` }
   return { liste }

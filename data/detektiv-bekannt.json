@@ -22,50 +22,30 @@
   }
  },
  "DD-02": {
-  "adn-1143": {
-   "grund": "Folgenzahl der Quelle gilt (Anime2You, Handbeleg), AniList zählt anders oder fasst Serien zusammen; Doku 08.10.2026",
-   "geprueft": "2026-12-03",
-   "ablauf": "2027-03-03"
-  },
-  "adn-22": {
-   "grund": "Folgenzahl der Quelle gilt (Anime2You, Handbeleg), AniList zählt anders oder fasst Serien zusammen; Doku 08.10.2026",
-   "geprueft": "2026-12-03",
-   "ablauf": "2027-03-03"
-  },
   "auto-10012621-tv-super-rtl": {
-   "grund": "TV-Folgenzahl aus den im TV-Programm gesichteten Sendungen (episodeCountNurGesichtet, Folgenzahl angenommen, jede Folge per observed belegt); der Titeleintrag zählt weniger Folgen als gesendet werden, das Werk hat mehrere Staffeln",
-   "geprueft": "2026-12-04",
-   "ablauf": "2027-03-04"
+   "grund": "Die 77 ist unsere Zählung verschiedener Folgentitel (episodeCountNurGesichtet), keine Folgenzahl, und wird nirgends als Nummer gezeigt. Gemessen 24.12.2026 an data/tv-programm.json: 95 Folgentitel, 16 davon in Staffel 3, 18 in Staffel 4, 18 in TMDB-Staffel 8 (ohne Titel im Bestand), 43 in keiner Liste. Umhängen an Staffel 3 und 4 sperrt sendungenHalten: die Folgen davor sind unbelegt",
+   "geprueft": "2026-12-24",
+   "ablauf": "2027-03-24"
   },
   "auto-10012621-tv-toggo-plus": {
-   "grund": "TV-Folgenzahl aus den im TV-Programm gesichteten Sendungen (episodeCountNurGesichtet, Folgenzahl angenommen, jede Folge per observed belegt); der Titeleintrag zählt weniger Folgen als gesendet werden, das Werk hat mehrere Staffeln",
-   "geprueft": "2026-12-04",
-   "ablauf": "2027-03-04"
+   "grund": "Die 77 ist unsere Zählung verschiedener Folgentitel (episodeCountNurGesichtet), keine Folgenzahl, und wird nirgends als Nummer gezeigt. Gemessen 24.12.2026 an data/tv-programm.json: 95 Folgentitel, 16 davon in Staffel 3, 18 in Staffel 4, 18 in TMDB-Staffel 8 (ohne Titel im Bestand), 43 in keiner Liste. Umhängen an Staffel 3 und 4 sperrt sendungenHalten: die Folgen davor sind unbelegt",
+   "geprueft": "2026-12-24",
+   "ablauf": "2027-03-24"
   },
   "auto-11499-primevideo": {
-   "grund": "Folgenzahl der Quelle gilt (Anime2You, Handbeleg), AniList zählt anders oder fasst Serien zusammen; Doku 08.10.2026",
-   "geprueft": "2026-12-03",
-   "ablauf": "2027-03-03"
-  },
-  "auto-118399-tv-prosieben-maxx": {
-   "grund": "TV-Folgenzahl aus den im TV-Programm gesichteten Sendungen (episodeCountNurGesichtet, Folgenzahl angenommen, jede Folge per observed belegt); der Titeleintrag zählt weniger Folgen als gesendet werden, das Werk hat mehrere Staffeln",
-   "geprueft": "2026-12-04",
-   "ablauf": "2027-03-04"
+   "grund": "Zahl des Anbieters bleibt: Anime2You nennt 13 Folgen (Aniverse, 01.10.2026), AniList und aniSearch zählen 12. Die Prime-Seite 0G0YSJ2Q2509UK9P59D36SUIB5 zeigte am 18.11.2026 14 Folgen (data/dub-confirmed.yaml), ADN führt als Folge 13 das Special 16694 und als Folge 14 die OVA 13055. Welche Folge Aniverse als dreizehnte zählt, steht nur auf amazon.de",
+   "geprueft": "2026-12-24",
+   "ablauf": "2027-03-24"
   },
   "auto-16592-primevideo": {
-   "grund": "Folgenzahl der Quelle gilt (Anime2You, Handbeleg), AniList zählt anders oder fasst Serien zusammen; Doku 08.10.2026",
-   "geprueft": "2026-12-03",
-   "ablauf": "2027-03-03"
+   "grund": "Zahl des Anbieters bleibt: Anime2You nennt 14 Folgen (Aniverse, 31.08.2026), AniList, aniSearch 8222 und TMDB zählen 13, und die Prime-Seite B0CHK728W1 zeigte am 16.10.2026 13 Folgen (data/dub-confirmed.yaml). TMDB führt dazu drei Specials; welche Folge Aniverse als vierzehnte zählt, steht nur auf amazon.de",
+   "geprueft": "2026-12-24",
+   "ablauf": "2027-03-24"
   },
   "auto-20701-primevideo": {
-   "grund": "Folgenzahl der Quelle gilt: Anime2You (Aniverse-Artikel 03.12.2026) nennt 13 Folgen (komplett), der Artikel vom 28.10.2026 noch 12; AniList zählt 12 (TV) plus eine OVA (Ookami Shoujo to Kuro Ouji: Gishinanki – Happening kiss, AniList 21007, SIDE_STORY, 1 Folge). Vermutung, nicht belegt: Aniverse zählt die OVA mit; die Anbieterseite ist nicht abrufbar",
-   "geprueft": "2026-12-11",
-   "ablauf": "2027-03-11"
-  },
-  "concrete-revolutio-primevideo": {
-   "grund": "Folgenzahl der Quelle gilt (Anime2You, Handbeleg), AniList zählt anders oder fasst Serien zusammen; Doku 08.10.2026",
-   "geprueft": "2026-12-03",
-   "ablauf": "2027-03-03"
+   "grund": "Zahl des Anbieters bleibt: Anime2You (03.12.2026) und JustWatch (19.11.2026, Aniverse) nennen 13 Folgen, AniList und aniSearch 9621 zählen 12, dazu eine OVA mit einer Folge (21007). Dass Aniverse die OVA mitzählt, ist naheliegend, aber nicht belegt; das klärt nur amazon.de",
+   "geprueft": "2026-12-24",
+   "ablauf": "2027-03-24"
   }
  },
  "DD-24": {

@@ -324,7 +324,7 @@ console.log('\nStabile Quelle: dieselbe Kennungsfolge, dieselbe Liste (N-614)')
 console.log('\nVerdrahtung: app-ansicht.ts')
 {
   const quelltext = readFileSync(new URL('../web/src/lib/app-ansicht.ts', import.meta.url), 'utf8')
-  pruefe('die Liste steht mit den Kacheln (geladen und Quelle fallen auf startTitel zurück)', quelltext.includes('geladen: !!(allTitles ?? startTitel)') && quelltext.includes('allTitles ?? startTitel, ohneSynchro'))
+  pruefe('die Liste steht mit den Kacheln (geladen und Quelle fallen auf startTitel zurück)', quelltext.includes('listeSteht.current = !!(allTitles ?? startTitel)') && quelltext.includes('allTitles ?? startTitel, ohneSynchro'))
   pruefe('die Liste der Datenbank läuft durch stabileQuelle (kein zweites Rechnen, wenn die vollen Titel dieselbe Kennungsfolge haben; Suche: neu)', quelltext.includes('stabileQuelle(letzteQuelle.current, neueQuelle, filters.search.trim() !== \'\')') && quelltext.includes('letzteQuelle.current = quelle'))
   pruefe('die Kalendertermine rechnen nur in Woche und Monat (aktiv; sonst stehen die Eingaben des letzten Besuchs still)', quelltext.includes('if (aktiv) letzte.current = [') && quelltext.includes('tvAus: boolean, aktiv: boolean)') && readFileSync(new URL('../web/src/App.tsx', import.meta.url), 'utf8').includes('tvAus, kalenderOffen)'))
   pruefe('der Ablauf startet aus loadDatenbankStart und plant das Nachladen nach den Bildern der Karten', quelltext.includes('start: kopfZuerst ? undefined : () => Promise.all([loadDatenbankStart(data), ladeDatenbankCartoons(data, false)])') && quelltext.includes("planen: (los) => planeNachladen(los, 'main img')"))

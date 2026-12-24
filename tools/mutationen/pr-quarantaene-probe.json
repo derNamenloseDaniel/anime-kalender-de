@@ -1,7 +1,7 @@
 [
   {
     "name": "Probe: Sperre des Gates ignoriert",
-    "aenderungen": [{ "datei": "tools/pr-quarantaene-probe.mjs", "suche": "if (urteil.sperre) return { ok: false, grund: urteil.sperre }", "ersetze": "if (false) return { ok: false, grund: urteil.sperre }" }],
+    "aenderungen": [{ "datei": "tools/pr-quarantaene-probe.mjs", "suche": "if (urteil.sperre) return { ok: false,", "ersetze": "if (false) return { ok: false," }],
     "tests": ["node tools/pr-bestand-vergleich.test.mjs"]
   },
   {

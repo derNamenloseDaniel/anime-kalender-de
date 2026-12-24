@@ -14,14 +14,17 @@ export function ausgabeDerPruefungen(ausgaben, namen) {
 
 /**
  * `ausgabe`: Text der neuen roten Prüfungen des ersten Baus. `bauePruefe(liste)` baut ohne die Titel der Liste und liefert die dann
- * neuen roten Prüfungen als `{ ausgabe, neu }` (`neu` leer = grün). Rückgabe: `{ ok: true, liste }` oder `{ ok: false, grund }`.
+ * neuen roten Prüfungen als `{ ausgabe, neu }` (`neu` leer = grün). Rückgabe: `{ ok: true, liste }` oder `{ ok: false, grund, nurQuelle }`.
+ * `nurQuelle`: alle genannten Titel samt Cartoons, höchstens `OBERGRENZE`, sonst leer. Es bleibt rot; ein Sammel-PR darf aber versuchen, nur deren
+ * Quell-Einträge auf den Stand von main zu setzen, und muss danach selbst grün sein (`tools/quellen-zurueckhalten.sh`, Anlass PR 7850).
  */
 export async function probeQuarantaene(ausgabe, bauePruefe) {
   let liste = []
   let text = ausgabe
   for (;;) {
-    const urteil = entscheide(liste, liesMarken(text))
-    if (urteil.sperre) return { ok: false, grund: urteil.sperre }
+    const marken = liesMarken(text)
+    const urteil = entscheide(liste, marken)
+    if (urteil.sperre) return { ok: false, grund: urteil.sperre, nurQuelle: entscheide([], [...liste, ...marken], { cartoons: true }).liste ?? [] }
     liste = urteil.liste
     const r = await bauePruefe(liste)
     if (r.neu.length === 0) return { ok: true, liste }

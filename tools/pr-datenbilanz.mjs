@@ -63,7 +63,11 @@ export function sammleText(beschreibung, kommentare, autor) {
   return [beschreibung ?? '', ...kommentare.filter(zaehlt).map((k) => k.body ?? '')].join('\n\n')
 }
 
-/** Die Basis einmal bauen (eigener Worktree, Cache und node_modules geteilt) und deren Messdateien laden. */
+/**
+ * Die Basis einmal bauen (eigener Worktree, Cache und node_modules geteilt) und deren Messdateien laden. Der Bau läuft im Vergleichsmodus
+ * (`pipeline/lib/bau-widerspruch.ts`): Ein Widerspruch der Basis warnt nur, sonst sperrte er genau den PR, der ihn behebt (PR 7990, 24.12.2026).
+ * Der Bau des PR selbst lief vorher ohne diesen Modus und bricht an Widersprüchen weiter ab.
+ */
 function ladeAusBasisbau(ref) {
   const ort = mkdtempSync(join(tmpdir(), 'datenbilanz-basis-'))
   gitText(['worktree', 'add', '--detach', ort, ref])
@@ -74,7 +78,7 @@ function ladeAusBasisbau(ref) {
       symlinkSync(resolve(p), join(ort, p), 'junction')
       links.push(join(ort, p))
     }
-    const bau = spawnSync('npm', ['run', 'data:build'], { cwd: ort, encoding: 'utf8', stdio: ['ignore', 'inherit', 'inherit'], shell: process.platform === 'win32' })
+    const bau = spawnSync('npm', ['run', 'data:build'], { cwd: ort, encoding: 'utf8', stdio: ['ignore', 'inherit', 'inherit'], env: { ...process.env, BAU_VERGLEICH: '1' }, shell: process.platform === 'win32' })
     if (bau.status !== 0) throw new Error(`data:build auf der Basis ${ref} ist gescheitert`)
     return ladeAusOrdner(join(ort, 'public/data'))
   } finally {

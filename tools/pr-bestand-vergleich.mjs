@@ -198,7 +198,7 @@ function kennzeichenLeser(wurzel) {
     const pfad = join(wurzel, 'public/data', datei)
     return existsSync(pfad) ? JSON.parse(readFileSync(pfad, 'utf8')) : []
   }
-  const [titles, releases] = [lies('titles.json'), lies('releases.json')]
+  const [titles, releases] = [[...lies('titles.json'), ...lies('cartoons.json')], lies('releases.json')]
   return (id) => kennzeichenDesTitels(id, titles, releases)
 }
 
@@ -223,13 +223,17 @@ async function vergleiche(wurzel, basisRef) {
   if (neu.length === 0) return 0
   for (const k of neu) console.log(`${k}: ${verstoesseText(prRot.get(k))} auf dem PR, ${basisRot.has(k) ? verstoesseText(basisRot.get(k)) : 'grün'} auf der Basis`)
   const kennzeichen = kennzeichenLeser(wurzel)
+  const waehle = (liste) => {
+    for (const e of liste) console.log(WAHL + JSON.stringify({ ...e, ...kennzeichen(e.titleId) }))
+  }
   const q = await probeQuarantaene(ausgabeDerPruefungen(ausgaben, neu), (liste) => ohneTitelPruefen(wurzel, liste, basisRot))
   if (q.ok) {
-    for (const e of q.liste) console.log(WAHL + JSON.stringify({ ...e, ...kennzeichen(e.titleId) }))
+    waehle(q.liste)
     console.log(`::warning::Der Bestandsbau stellt nach dem Merge zurück (Titel-Quarantäne), der Rest des PR geht durch: ${warnText(q.liste)}`)
     return 0
   }
   console.log(`keine Quarantäne: ${q.grund}`)
+  waehle(q.nurQuelle)
   console.log(`::error::Der gebaute Bestand verletzt Zusicherungen, die auf der Basis nicht oder weniger verletzt sind: ${neu.join(', ')}`)
   return 1
 }

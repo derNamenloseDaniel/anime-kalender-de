@@ -9,6 +9,7 @@ import { fremdtitelZahl, istPlatzhalter, type FolgeQuelle } from './bau/folgenti
 import { pruefeLuecken } from './lib/folgentitel-luecke-bestand.ts'
 import { pruefeStaffelQuote } from './lib/folgentitel-staffel-quote-bestand.ts'
 import { istFolgenDatei } from './lib/folgen-dateiname.ts'
+import { melde } from './lib/quarantaene.ts'
 
 const roh = JSON.parse(readFileSync('data/anisearch-folgen.json', 'utf8')) as Record<string, { folgen?: FolgeQuelle[] }>
 const kitsu = JSON.parse(readFileSync('data/kitsu-folgen.json', 'utf8')) as Record<string, { f?: [number, string, number][] }>
@@ -36,6 +37,7 @@ for (const datei of readdirSync('public/data/folgen').filter(istFolgenDatei)) {
   fremd += platzhalter
   if (platzhalter) console.error(`FEHLER: ${id}: ${platzhalter} Platzhalter („Ohne Titel", „Folge N") als Folgentitel`)
   if (zahl) console.error(`FEHLER: ${id}: ${zahl} Folgentitel aus englischer oder japanischer Quelle`)
+  if (zahl + unuebersetzt + platzhalter) melde(Number(id), 'folgentitel-sprache', 'Folgentitel nicht deutsch oder Platzhalter')
 }
 
 /* Untergrenze, sonst ist ein Wächter ohne Daten grün: 1.807 Listen und 36.747 deutsche Titel am 24.10.2026. */

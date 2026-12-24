@@ -46,9 +46,9 @@
     {
       "titel": "Disney Twisted-Wonderland: Die Serie - Episode of Savanaclaw",
       "id": 202282,
-      "anbieter": "unbekannt",
+      "anbieter": "disneyplus",
       "start": "2026-12-23",
-      "seit": "2026-11-23"
+      "seit": "2026-12-24"
     },
     {
       "titel": "Three-Body Animated Anthology: Parallel Realms",
@@ -107,11 +107,25 @@
       "seit": "2026-12-03"
     },
     {
+      "titel": "Shin Oishinbo",
+      "id": 217008,
+      "anbieter": "unbekannt",
+      "start": "2027-01-02",
+      "seit": "2026-12-06"
+    },
+    {
       "titel": "The Kept Man of the Princess Knight",
       "id": 186741,
       "anbieter": "unbekannt",
       "start": "2027-01-03",
       "seit": "2026-12-04"
+    },
+    {
+      "titel": "Red Riding Hood: A Detective Story",
+      "id": 214969,
+      "anbieter": "unbekannt",
+      "start": "2027-01-03",
+      "seit": "2026-12-12"
     },
     {
       "titel": "My Sword Saint Master Is Too Cute to Live With!",
@@ -170,13 +184,6 @@
       "seit": "2026-12-22"
     },
     {
-      "titel": "Shin Oishinbo",
-      "id": 217008,
-      "anbieter": "unbekannt",
-      "start": "2027-01-05",
-      "seit": "2026-12-06"
-    },
-    {
       "titel": "Mera×Death: Shinigami to Boku no Ijou na Koi",
       "id": 217433,
       "anbieter": "unbekannt",
@@ -203,6 +210,13 @@
       "anbieter": "netflix",
       "start": "2027-01-06",
       "seit": "2026-12-22"
+    },
+    {
+      "titel": "Sekiro: No Defeat",
+      "id": 197620,
+      "anbieter": "unbekannt",
+      "start": "2027-01-06",
+      "seit": "2026-12-24"
     },
     {
       "titel": "Multi-mind Mayhem",
@@ -496,13 +510,6 @@
       "id": 220875,
       "anbieter": "unbekannt",
       "start": "2027-01-10",
-      "seit": "2026-12-12"
-    },
-    {
-      "titel": "Red Riding Hood: A Detective Story",
-      "id": 214969,
-      "anbieter": "unbekannt",
-      "start": "2027-01-11",
       "seit": "2026-12-12"
     },
     {

@@ -120,6 +120,7 @@ pipeline/check-anisearch-spalte.ts
 pipeline/check-anisearch-sprachbloecke.ts
 pipeline/check-anisearch-sprecher.ts
 pipeline/check-anisearch-traeger-geplant.ts
+pipeline/check-vertont-aus-katalog.ts
 pipeline/check-anisearch-warteschlange.ts
 pipeline/check-ankuendigung-frist.ts
 pipeline/check-ankuendigung-erwartet.ts
@@ -135,6 +136,7 @@ pipeline/check-antwort-jetzt.ts
 pipeline/check-antwort-vorstart.ts
 pipeline/check-antwort-wiederholung.ts
 pipeline/check-wiederholung-start.ts
+pipeline/check-wieder-bei.ts
 pipeline/check-auf-deutsch-vorstart.ts
 pipeline/check-ausbleiben-messen.ts
 pipeline/check-ausgeblieben-text.ts
@@ -421,6 +423,7 @@ pipeline/check-handbeleg-anbieter-zaehlung.ts
 pipeline/check-handbeleg-fast-doppel-ratsche.ts
 pipeline/check-handbeleg-fast-doppel.ts
 pipeline/check-handbeleg-fremde-adresse.ts
+pipeline/check-handbeleg-gegen-messung.ts
 pipeline/check-handbeleg-hinter-toggle.ts
 pipeline/check-handbeleg-invariante-lauf.ts
 pipeline/check-handbeleg-note-asin-lauf.ts
@@ -597,6 +600,7 @@ pipeline/check-maengel-ausnahmen.ts
 pipeline/check-maengel-bau-lauf.ts
 pipeline/check-maengel-gesperrt.ts
 pipeline/check-maengel-regeln.ts
+pipeline/check-marke-hinter-toggle-bau.ts
 pipeline/check-maengel-register.ts
 pipeline/check-maengel-staffel.ts
 pipeline/check-maengel-stillstand.ts
@@ -1204,6 +1208,7 @@ pipeline/check-datenbank-kacheln.ts
 pipeline/check-datenbank-kopf.ts
 pipeline/check-saison-kopf.ts
 pipeline/check-datenbank-start.ts
+pipeline/check-datenbank-erste-liste.ts
 pipeline/check-release-folgen-regel.ts
 pipeline/check-tv-doppelfolge.ts
 pipeline/check-news-verweise-regel.ts
@@ -1258,6 +1263,8 @@ tools/daten-detektiv-regeln-meldungen.test.ts
 tools/daten-detektiv-regeln-zeit.test.ts
 tools/daten-detektiv-regeln-verpasst.test.ts
 tools/daten-detektiv-regeln-faellig.test.ts
+tools/daten-detektiv-regeln-ungemessen.test.ts
+tools/daten-detektiv-regeln-vollmeldung.test.ts
 tools/daten-detektiv-seite-laden.test.ts
 tools/daten-detektiv-entschieden.test.ts
 pipeline/check-gesehen-bis-stapel.ts
@@ -1273,3 +1280,11 @@ tools/geraet-code-seite.test.ts
 pipeline/check-cr-folge-staffel.ts
 pipeline/check-titelart.ts
 pipeline/check-merken-menue-lage.ts
+pipeline/check-tv-staffelwechsel.ts
+pipeline/check-tv-staffelwechsel-direkt.ts
+pipeline/check-adn-geteilte-seite.ts
+pipeline/check-titel-geschichte.ts
+pipeline/check-titel-geschichte-bau.ts
+tools/titel-geschichte-panel.test.tsx
+tools/bestand-nennt-titel.test.ts
+pipeline/check-sprache-offen.ts

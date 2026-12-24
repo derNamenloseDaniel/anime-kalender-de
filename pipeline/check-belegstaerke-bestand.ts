@@ -8,7 +8,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import yaml from 'js-yaml'
 import { ROOT } from './lib/util.ts'
-import { zurueckgestellt } from './lib/quarantaene.ts'
+import { meldeTitel, zurueckgestellt } from './lib/quarantaene.ts'
 
 let fehler = 0
 function pruefe(name: string, bedingung: boolean, gefunden?: unknown): void {
@@ -29,9 +29,10 @@ console.log('\nBelegstärke: Treffer-Datei gegen den Datensatz')
   const weit = liste.filter((e) => {
     const j = jahr.get(e.anilistId)
     return j && !AUSNAHMEN.has(e.anilistId) && Math.abs(j - Number(e.liste.slice(-4))) > 2
-  }).map((e) => e.liste)
+  })
+  meldeTitel(weit.map((e) => e.anilistId), 'belegstaerke', 'Listenjahr des Forums liegt mehr als 2 Jahre neben dem Jahr des Titels')
   pruefe('jede Kennung der Treffer-Datei steht im Datensatz', fehlend.length === 0, fehlend)
-  pruefe('Listenjahr liegt höchstens 2 Jahre neben dem AniList-Jahr', weit.length === 0, weit)
+  pruefe('Listenjahr liegt höchstens 2 Jahre neben dem AniList-Jahr', weit.length === 0, weit.map((e) => e.liste))
   pruefe('keine Kennung doppelt', new Set(liste.map((e) => e.anilistId)).size === liste.length)
 }
 

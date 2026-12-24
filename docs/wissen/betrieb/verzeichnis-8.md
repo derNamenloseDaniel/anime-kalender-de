@@ -30,5 +30,8 @@ Teile von `docs/wissen/betrieb.md` in der Reihenfolge der Quelle (ungefähr alt 
 - [Vorprüfung ruft die Wächter der Kette, die am Diff nicht auffallen (23.12.2026)](vorpruefung-waechter-vor-dem-push-23-12-2026.md)
 - [Aussehen-Jobs: ein Bau für alle Teile, kurze Teile in einem Job (23.12.2026)](aussehen-jobs-ein-bau-23-12-2026.md)
 - [Zug-Tor: „Frist reicht nicht“ war meist eine Hängepartie (23.12.2026)](zug-tor-frist-und-node-24-23-12-2026.md)
+- [Zug-Tor: gestartet wie in der Kette, ohne Umweg über wirkungslose Dateien (24.12.2026)](zug-tor-startet-wie-check-logic-24-12-2026.md)
 - [Langsamer Paketspiegel riss Prüfungen in die Zeitgrenze (23.12.2026)](apt-frist-23-12-2026.md)
 - [Lighthouse: Saison, Entdecken, News, Abo, Verpasst täglich live, Grenzen nachschärfen (23.12.2026)](lighthouse-reiter-live-23-12-2026.md)
+- [Rücknahme trifft nur den Sammler-Lauf, der `main` rot macht (24.12.2026)](zuruecknahme-je-sammler-lauf-24-12-2026.md)
+- [Vorprüfung fährt den Lint der Kette und die Netz-Wache (24.12.2026)](vorpruefung-lint-netz-24-12-2026.md)

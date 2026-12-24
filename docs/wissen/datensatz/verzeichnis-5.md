@@ -16,3 +16,5 @@ Teile von `docs/wissen/datensatz.md` in der Reihenfolge der Quelle (ungefähr al
 - [Crunchyroll-Weg an der Serie eines anderen Titels (Steins;Gate, 23.12.2026)](crunchyroll-weg-an-der-serie-eines-anderen-titels-23-12-2026.md)
 - [Wege ohne Beleg an der Seite: anderswo, netflix-eigen (DD-30, 23.12.2026)](abo-wege-ohne-beleg-gekennzeichnet-23-12-2026.md)
 - [„Auf Deutsch seit“ aus der Disc-Liste nur mit Band 1 (23.12.2026)](auf-deutsch-seit-nur-mit-band-1-23-12-2026.md)
+- [Handbeleg „Folge 1–N“ gegen eine jüngere Messung (Overgeared, 24.12.2026)](handbeleg-spanne-gegen-juengere-messung-24-12-2026.md)
+- [Frisch als vertont geführt: sofort in den Bestand (24.12.2026, Titel 202282)](frisch-vertont-aus-dem-katalog-24-12-2026.md)

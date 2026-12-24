@@ -19,6 +19,10 @@ function istAnfang(a: number[], b: number[]): boolean {
   return kurz.length >= 2 && kurz.every((n, i) => n === lang[i])
 }
 
+/** Titel, die eine umgeleitete Kennung führen (für die Titelmarke); die übrigen Funde nennen eine Franchise oder Liste, keinen Titel. */
+export const titelMitUmleitung = (titles: TitelMitWegen[]): number[] =>
+  titles.filter((t) => (t.streams ?? []).some((s) => s.platform === 'netflix' && NETFLIX_UMGELEITET[netflixKennungAusAdresse(s.url) ?? ''])).map((t) => t.id)
+
 export function findeDoppelteNetflixKennungen(titles: TitelMitWegen[], listen: StaffelListen): string[] {
   const funde: string[] = []
   for (const alt of Object.keys(NETFLIX_UMGELEITET)) {

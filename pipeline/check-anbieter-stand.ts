@@ -4,7 +4,7 @@
  */
 import assert from 'node:assert/strict'
 import { EMPTY_FILTERS, releaseMatches } from '../web/src/lib/filters.ts'
-import { anbieterStand, entferneWiderlegte, kennzeichneGemeldet, magazineVon, type StandBeleg } from '../shared/anbieter-stand.ts'
+import { anbieterStand, entferneKanalWege, entferneWiderlegte, kennzeichneGemeldet, magazineVon, type StandBeleg } from '../shared/anbieter-stand.ts'
 import { eventDescription, eventSummary, gemeldetHinweis, gemeldetMarke } from '../shared/ics.ts'
 import { badge } from '../worker/src/mail-abschnitte.ts'
 import { expandEvents } from '../shared/logic.ts'
@@ -164,13 +164,13 @@ const nurGemeldet = bezug()
 kennzeichneGemeldet({ releases: [release()], events: [], titles: new Map([[112300, nurGemeldet]]) }, [])
 assert.deepEqual(nurGemeldet.watchLinks!.map((w) => w.gemeldet), ['Anime2You', undefined, undefined])
 const ohne = bezug()
-kennzeichneGemeldet({ releases: [], events: [], titles: new Map([[112300, ohne]]), widerlegt: [release()] }, [])
+entferneKanalWege(new Map([[112300, ohne]]), [release()], [])
 assert.deepEqual(ohne.watchLinks!.map((w) => w.name), ['Amazon Prime (ADN)', 'aniSearch'])
 assert.deepEqual(ohne.streams.map((s) => [s.platform, s.kanaele]), [['primevideo', ['ADN']], ['netflix', undefined]])
 
 /* Bleibt ein anderer Termin im selben Kanal, bleiben die Wege. */
 const beide = bezug()
-kennzeichneGemeldet({ releases: [release()], events: [], titles: new Map([[112300, beide]]), widerlegt: [release({ slug: 'w' })] }, [])
+entferneKanalWege(new Map([[112300, beide]]), [release({ slug: 'w' })], [release()])
 assert.equal(beide.watchLinks!.length, 3)
 
 /* Ein widerlegter Termin daneben zählt nicht als Bestätigung: Der Weg desselben Anbieters bleibt „gemeldet“. */

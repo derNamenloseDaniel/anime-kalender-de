@@ -3,7 +3,7 @@ import type { KatalogEintrag } from '../lib/anilist.ts'
 import { ladeKatalogEintraege } from '../lib/katalog-eingefroren.ts'
 import { alle, traegerJeSeite } from './anisearch-titel.ts'
 import { ohneSynchroVonHand } from './ohne-beleg.ts'
-import { titelAusKatalogEintrag } from './katalog-titel.ts'
+import { legeKatalogTitelAn } from './katalog-titel.ts'
 import { log } from '../lib/util.ts'
 
 type Quellen = {
@@ -43,11 +43,7 @@ export function holeTraegerGeplanterSynchro(titles: Map<number, Title>, jpStart:
       ausgelassen.push(...kennungen.filter((k) => q.katalog.has(k) && q.ausgenommen.has(k)))
       continue
     }
-    titles.set(id, { ...titelAusKatalogEintrag(e), dubConfidence: 'normal', ...(e.mal ? { malId: e.mal } : {}) })
-    if (e.start) {
-      jpStart.set(id, e.start)
-      jpStartAnzeige.set(id, e.start)
-    }
+    legeKatalogTitelAn({ titles, jpStart, jpStartAnzeige }, e, { dubConfidence: 'normal' })
     geholt.push(id)
   }
   log(meldung(geholt, ausgelassen))

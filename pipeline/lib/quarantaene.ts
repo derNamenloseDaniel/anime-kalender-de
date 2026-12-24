@@ -20,6 +20,11 @@ export function meldeVerletzte<T extends { id: number }>(liste: T[], pruefung: s
   return treffer
 }
 
+/** Meldet jede Kennung einmal; für Prüfungen, die ihre Funde erst sammeln und dann in einer Zusicherung nennen. */
+export function meldeTitel(ids: Iterable<number>, pruefung: string, grund: string): void {
+  for (const id of new Set(ids)) melde(id, pruefung, grund)
+}
+
 /** Was der Bau zurückstellen soll: JSON-Liste in der Datei aus `BAU_QUARANTAENE` (setzt nur `tools/commit-data.sh`); ohne Variable nichts. */
 export function ladeQuarantaene(pfad = process.env.BAU_QUARANTAENE): QuarantaeneEintrag[] {
   return pfad ? (JSON.parse(readFileSync(pfad, 'utf8')) as QuarantaeneEintrag[]) : []

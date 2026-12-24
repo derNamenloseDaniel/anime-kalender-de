@@ -1,11 +1,11 @@
 {
-  "scrapedAt": "2026-12-24T01:03:03.562Z",
+  "scrapedAt": "2026-12-24T11:02:01.857Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 8,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
-    "schon in einem Rubrik-Feed gelesen": 5,
     "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 17,
+    "schon in einem Rubrik-Feed gelesen": 4,
     "Sprachhinweis älter als 45 Tage": 5
   },
   "proposals": [
@@ -19,6 +19,40 @@
         {
           "iso": "2026-12-24",
           "context": "reiche Anime-Produkte zu Sonderpreisen an. Die Angebote gelten nur am 24. Dezember 2026. 44 Produkte zu Sonderpreisen Zu den Highlights der"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Dritte »Oshi no Ko«-Staffel bei Amazon auf Blu-ray vorbestellbar",
+      "articleUrl": "https://www.anime2you.de/news/1085945/oshi-no-ko-staffel-3-vorbestellbar/",
+      "publishedAt": "2026-12-24",
+      "category": "disc",
+      "platforms": [
+        "disc"
+      ],
+      "dates": [
+        {
+          "month": "2027-04",
+          "context": "zon vorbestellt werden. Die Details gibt es nachfolgend. Disc-Release ab April 2027 Das erste Volume der dritten Staffel von »Oshi no Ko« mi"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Episodenanzahl von »The Kept Man of the Princess Knight« steht fest",
+      "articleUrl": "https://www.anime2you.de/news/1089018/the-kept-man-of-the-princess-knight-episodenanzahl/",
+      "publishedAt": "2026-12-24",
+      "category": "allgemein",
+      "platforms": [
+        "crunchyroll"
+      ],
+      "dates": [
+        {
+          "iso": "2027-01-03",
+          "context": "he Princess Knight« umfasst demnach insgesamt 13 Episoden, die ab dem 3. Januar 2027 im japanischen Fernsehen ausgestrahlt und hierzulande b"
         }
       ],
       "dub": "unklar",
@@ -446,7 +480,7 @@
       "sammelGelesen": "2026-12-22"
     },
     {
-      "articleTitle": "Isekai-Anime »From Far Away« erhält eine Fortsetzung",
+      "articleTitle": "Isekai-Anime »From Far Away« erhält eine Fortsetzung + Trailer",
       "articleUrl": "https://www.anime2you.de/news/1088361/from-far-away-erhaelt-fortsetzung/",
       "publishedAt": "2026-12-21",
       "category": "allgemein",
@@ -2088,7 +2122,8 @@
           ],
           "folgen": 24,
           "datum": "2026-12-10",
-          "datumGeschaetzt": true
+          "datumGeschaetzt": true,
+          "seite": "https://www.amazon.de/dp/B0CHP5ZSTK"
         },
         {
           "titel": "Cross Ange: Rondo of Angel and Dragon",
@@ -2099,7 +2134,8 @@
           ],
           "folgen": 25,
           "datum": "2026-12-10",
-          "datumGeschaetzt": true
+          "datumGeschaetzt": true,
+          "seite": "https://www.amazon.de/dp/B0CGP55YLW"
         },
         {
           "titel": "The Irregular at Magic High School",
@@ -2111,10 +2147,11 @@
           ],
           "folgen": 13,
           "datum": "2026-12-10",
-          "datumGeschaetzt": true
+          "datumGeschaetzt": true,
+          "seite": "https://www.amazon.de/dp/B0DPZW2L8B"
         }
       ],
-      "sammelGelesen": "2026-12-14"
+      "sammelGelesen": "2026-12-24"
     },
     {
       "articleTitle": "Netflix lizenziert neuen Original-Anime »GROTESQQQUE« + Trailer",
@@ -2199,7 +2236,7 @@
           ]
         }
       ],
-      "sammelGelesen": "2026-12-14"
+      "sammelGelesen": "2026-12-24"
     },
     {
       "articleTitle": "Nur heute: Große Action- und Fantasy-Rabattaktion im AKIBA PASS SHOP",
@@ -2367,13 +2404,14 @@
         {
           "titel": "Detektiv Conan",
           "zusatz": "Episode 151 bis 235",
-          "deutsch": true,
+          "deutsch": false,
           "woechentlich": false,
           "stream": [
             "Crunchyroll",
             "Prime Video"
           ],
-          "datum": "2026-12-09"
+          "datum": "2026-12-09",
+          "seite": "https://www.amazon.de/dp/B0CH87C5MS"
         },
         {
           "titel": "Fafner",
@@ -2385,7 +2423,8 @@
             "Prime Video"
           ],
           "folgen": 1,
-          "datum": "2026-12-09"
+          "datum": "2026-12-09",
+          "seite": "https://www.amazon.de/dp/B0DX1XR11P"
         },
         {
           "titel": "Huo Wang",
@@ -2395,7 +2434,8 @@
             "Crunchyroll",
             "Prime Video"
           ],
-          "datum": "2026-12-09"
+          "datum": "2026-12-09",
+          "seite": "https://www.amazon.de/dp/B0HK7ZPP34"
         },
         {
           "titel": "Spirit Circle",
@@ -2405,7 +2445,7 @@
           "datum": "2026-12-27"
         }
       ],
-      "sammelGelesen": "2026-12-16"
+      "sammelGelesen": "2026-12-24"
     },
     {
       "articleTitle": "Disney TV streicht nächtliches Teleshopping nach fast 13 Jahren",
@@ -2575,7 +2615,8 @@
           ],
           "folgen": 12,
           "datum": "2026-12-08",
-          "datumGeschaetzt": true
+          "datumGeschaetzt": true,
+          "seite": "https://www.amazon.de/dp/B0GTXKW99L"
         },
         {
           "titel": "Hanasaku Iroha: Home Sweet Home",
@@ -2585,10 +2626,11 @@
             "aniverse"
           ],
           "datum": "2026-12-08",
-          "datumGeschaetzt": true
+          "datumGeschaetzt": true,
+          "seite": "https://www.amazon.de/dp/B0C9QB3TQ8"
         }
       ],
-      "sammelGelesen": "2026-12-15"
+      "sammelGelesen": "2026-12-24"
     },
     {
       "articleTitle": "Amazon vergrößert Anime-Rabattaktion mit zahlreichen Crunchyroll-Produkten",
@@ -2747,7 +2789,8 @@
           "stream": [
             "Crunchyroll",
             "Prime Video"
-          ]
+          ],
+          "seite": "https://www.amazon.de/dp/B0CNSDBXHP"
         },
         {
           "titel": "Lord of Mysteries",
@@ -2757,7 +2800,8 @@
           "stream": [
             "Crunchyroll",
             "Prime Video"
-          ]
+          ],
+          "seite": "https://www.amazon.de/dp/B0H52QZGS1"
         },
         {
           "titel": "Make It an Eternity",
@@ -2773,7 +2817,8 @@
           "stream": [
             "Crunchyroll",
             "Prime Video"
-          ]
+          ],
+          "seite": "https://www.amazon.de/dp/B0DQ639YG6"
         },
         {
           "titel": "Tenkaichi: The Greatest Warrior Under the Rising Sun",
@@ -2782,7 +2827,7 @@
           "stream": []
         }
       ],
-      "sammelGelesen": "2026-12-16"
+      "sammelGelesen": "2026-12-24"
     },
     {
       "articleTitle": "Alle Anime-Filme im Dezember 2026 auf ProSieben MAXX",
@@ -2852,7 +2897,7 @@
           ]
         }
       ],
-      "sammelGelesen": "2026-12-15"
+      "sammelGelesen": "2026-12-24"
     },
     {
       "articleTitle": "aniverse entfernt zwölf Anime-Serien und -Filme zum Jahresende",
@@ -3349,10 +3394,6 @@
         "primevideo"
       ],
       "dates": [
-        {
-          "iso": "2026-12-22",
-          "context": "mengefasst. Sechs Anime-Abgänge Während »Oshi no Ko« nur noch bis zum 22. Dezember 2026 ohne Mehrkosten gestreamt werden kann, sind »Kanon«,"
-        },
         {
           "month": "2026-12",
           "context": "ime-Serien aus seinem Programm Der Streaming-Dienst Prime Video nimmt im Dezember 2026 sechs Anime-Serien aus seinem Programm. Welche Titel"

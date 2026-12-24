@@ -9,7 +9,7 @@ import { join } from 'node:path'
 import ts from 'typescript'
 import { liesMarken } from '../tools/quarantaene.mjs'
 import { stelleZurueck, vermerkeQuarantaene } from './bau/11-9-quarantaene.ts'
-import { ladeQuarantaene, meldeVerletzte, mitZurueckgestellten, nimmVerlaufHeraus, ohneZurueckgestellte, setzeVerlaufEin, zurueckgestellt } from './lib/quarantaene.ts'
+import { ladeQuarantaene, meldeTitel, meldeVerletzte, mitZurueckgestellten, nimmVerlaufHeraus, ohneZurueckgestellte, setzeVerlaufEin, zurueckgestellt } from './lib/quarantaene.ts'
 import { meldeNeueTreffer, neueTreffer, type Grenzen, type TrefferJeRegel } from './lib/kalender-plausibilitaet-grenzen.ts'
 import { REGELN } from './lib/kalender-plausibilitaet.ts'
 import { unbedingteAufrufe, type Aufruf } from './lib/unbedingte-aufrufe.ts'
@@ -118,6 +118,12 @@ function mitProtokoll(f: () => void): string {
   pruefe('meldeVerletzte: gibt die verletzten zurück', gleich(rot.map((t) => t.id), [2, 4]), rot)
   const marken = liesMarken(protokoll)
   pruefe('meldeVerletzte: je Titel eine Marke', gleich(marken, [2, 4].map((titleId) => ({ titleId, pruefung: 'probe', grund: 'grund' }))), marken)
+}
+
+// meldeTitel: je Kennung eine Marke mit Prüfung und Grund, doppelte einmal, in der Reihenfolge der Funde.
+{
+  const marken = liesMarken(mitProtokoll(() => meldeTitel([3, -1, 3, 2], 'probe', 'grund')))
+  pruefe('meldeTitel: je Kennung eine Marke', gleich(marken, [3, -1, 2].map((titleId) => ({ titleId, pruefung: 'probe', grund: 'grund' }))), marken)
 }
 
 // Kalender: nur neue Schlüssel von Regeln über ihrer Grenze tragen eine Kennung.

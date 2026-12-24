@@ -8,6 +8,7 @@ import { deutscheAngabe, releasesNachTitel, tonspurBeleg } from './bau/saison-de
 import { zeilenDerSaison, type SaisonDatei } from '../web/src/lib/saison.ts'
 import { saisonVon, versetzt } from '../shared/saison.ts'
 import { todayIso } from '../shared/time.ts'
+import { meldeTitel } from './lib/quarantaene.ts'
 import type { Release, Title } from '../shared/types.ts'
 
 let fehler = 0
@@ -30,8 +31,11 @@ for (const [name, saison] of [['Letzte', versetzt(heute, -1)], ['Aktuelle', heut
   const zeilen = zeilenDerSaison(kern, nachTitel, saison, neu, todayIso())
   const kommt = zeilen.filter((z) => !z.erschienen)
   const beleg = (id: number) => tonspurBeleg(voll.get(id))
-  pruefe(`${name} Saison: kein Titel mit belegter deutscher Folge unter „Kommt noch“`, kommt.every((z) => !beleg(z.id)), kommt.filter((z) => beleg(z.id)).map((z) => z.id))
-  pruefe(`${name} Saison: jeder Titel mit Tonspur-Beleg zählt als deutsch`, zeilen.every((z) => !beleg(z.id) || z.deutsch), zeilen.filter((z) => beleg(z.id) && !z.deutsch).map((z) => z.id))
+  const wartend = kommt.filter((z) => beleg(z.id)).map((z) => z.id)
+  const ungezaehlt = zeilen.filter((z) => beleg(z.id) && !z.deutsch).map((z) => z.id)
+  meldeTitel([...wartend, ...ungezaehlt], 'saison-deutsch', 'Saisonliste widerspricht dem Tonspur-Beleg des Titels')
+  pruefe(`${name} Saison: kein Titel mit belegter deutscher Folge unter „Kommt noch“`, wartend.length === 0, wartend)
+  pruefe(`${name} Saison: jeder Titel mit Tonspur-Beleg zählt als deutsch`, ungezaehlt.length === 0, ungezaehlt)
 }
 
 if (fehler) {

@@ -6742,6 +6742,12 @@
   ],
   "bleach-diamonddust-rebellion-adn": [
     {
+      "url": "https://news.animationdigitalnetwork.com/de/2026/12/23/bleach-dont-bleach-my-fist-manga-fruehjahr-2027/",
+      "name": "news.animationdigitalnetwork.com",
+      "gesehenAm": "2026-12-24",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://gw.api.animationdigitalnetwork.com/video/show/198",
       "name": "ADN API",
       "gesehenAm": "2026-10-29",
@@ -6753,7 +6759,7 @@
       "url": "https://news.animationdigitalnetwork.com/de/2026/10/12/bleach-alle-vier-filme-jetzt-im-stream-bei-adn/",
       "name": "news.animationdigitalnetwork.com",
       "gesehenAm": "2026-10-14",
-      "stand": "aktuell"
+      "stand": "vermutlich-ueberholt"
     },
     {
       "url": "https://gw.api.animationdigitalnetwork.com/video/calendar",
@@ -6772,6 +6778,12 @@
   ],
   "bleach-fade-to-black-adn": [
     {
+      "url": "https://news.animationdigitalnetwork.com/de/2026/12/23/bleach-dont-bleach-my-fist-manga-fruehjahr-2027/",
+      "name": "news.animationdigitalnetwork.com",
+      "gesehenAm": "2026-12-24",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://gw.api.animationdigitalnetwork.com/video/show/352",
       "name": "ADN API",
       "gesehenAm": "2026-10-29",
@@ -6783,7 +6795,7 @@
       "url": "https://news.animationdigitalnetwork.com/de/2026/10/12/bleach-alle-vier-filme-jetzt-im-stream-bei-adn/",
       "name": "news.animationdigitalnetwork.com",
       "gesehenAm": "2026-10-14",
-      "stand": "aktuell"
+      "stand": "vermutlich-ueberholt"
     },
     {
       "url": "https://gw.api.animationdigitalnetwork.com/video/calendar",
@@ -6802,6 +6814,12 @@
   ],
   "bleach-hell-verse-adn": [
     {
+      "url": "https://news.animationdigitalnetwork.com/de/2026/12/23/bleach-dont-bleach-my-fist-manga-fruehjahr-2027/",
+      "name": "news.animationdigitalnetwork.com",
+      "gesehenAm": "2026-12-24",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://gw.api.animationdigitalnetwork.com/video/show/361",
       "name": "ADN API",
       "gesehenAm": "2026-10-29",
@@ -6813,7 +6831,7 @@
       "url": "https://news.animationdigitalnetwork.com/de/2026/10/12/bleach-alle-vier-filme-jetzt-im-stream-bei-adn/",
       "name": "news.animationdigitalnetwork.com",
       "gesehenAm": "2026-10-14",
-      "stand": "aktuell"
+      "stand": "vermutlich-ueberholt"
     },
     {
       "url": "https://gw.api.animationdigitalnetwork.com/video/calendar",
@@ -7122,6 +7140,12 @@
   ],
   "auto-118399-tv-prosieben-maxx": [
     {
+      "url": "https://de.wikipedia.org/wiki/Yashahime:_Princess_Half-Demon",
+      "name": "de.wikipedia.org",
+      "gesehenAm": "2026-12-24",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://tv.de/sendung/r/s,2446019403/",
       "name": "tv.de",
       "gesehenAm": "2026-10-07",
@@ -7205,6 +7229,12 @@
   ],
   "adn-197": [
     {
+      "url": "https://news.animationdigitalnetwork.com/de/2026/12/23/bleach-dont-bleach-my-fist-manga-fruehjahr-2027/",
+      "name": "news.animationdigitalnetwork.com",
+      "gesehenAm": "2026-12-24",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://gw.api.animationdigitalnetwork.com/video/show/197",
       "name": "ADN API",
       "gesehenAm": "2026-10-29",
@@ -7216,7 +7246,7 @@
       "url": "https://news.animationdigitalnetwork.com/de/2026/10/12/bleach-alle-vier-filme-jetzt-im-stream-bei-adn/",
       "name": "news.animationdigitalnetwork.com",
       "gesehenAm": "2026-10-14",
-      "stand": "aktuell"
+      "stand": "vermutlich-ueberholt"
     },
     {
       "url": "https://news.animationdigitalnetwork.com/de/2026/09/28/line-up-zur-herbst-season-2026-neue-anime-bei-adn/",
@@ -11744,6 +11774,47 @@
       "name": "anime2you.de",
       "gesehenAm": "2026-12-23",
       "sagt": "2026-12-31",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-202282-disneyplus": [
+    {
+      "url": "https://www.anime2you.de/news/1065177/disney-twisted-wonderland-staffel-2-starttermin/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-24",
+      "sagt": "2026-12-23",
+      "stand": "aktuell"
+    }
+  ],
+  "concrete-revolutio-the-last-song-primevideo": [
+    {
+      "url": "https://www.anime2you.de/news/1044599/prime-video-yu-gi-oh-5ds-und-mehr/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-24",
+      "stand": "aktuell"
+    }
+  ],
+  "adn-1143-s1-20240816-1023": [
+    {
+      "url": "https://gw.api.animationdigitalnetwork.com/video/show/1143",
+      "name": "ADN API",
+      "gesehenAm": "2026-12-24",
+      "stand": "aktuell",
+      "gelesenAm": "2026-12-22",
+      "bestaetigt": "2024-08-16"
+    }
+  ],
+  "auto-131264-tv-prosieben-maxx": [
+    {
+      "url": "https://tv.de/sendung/r/s,2450050504/",
+      "name": "tv.de",
+      "gesehenAm": "2026-12-24",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://de.wikipedia.org/wiki/Yashahime:_Princess_Half-Demon",
+      "name": "de.wikipedia.org",
+      "gesehenAm": "2026-12-24",
       "stand": "aktuell"
     }
   ]

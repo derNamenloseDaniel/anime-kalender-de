@@ -35,6 +35,7 @@ mkdirSync(join(haupt, 'tools'))
 copyFileSync(join(tools, 'erneut-melden.mjs'), join(haupt, 'tools', 'erneut-melden.mjs'))
 copyFileSync(join(tools, 'erneut-melden-worktree.mjs'), join(haupt, 'tools', 'erneut-melden-worktree.mjs'))
 copyFileSync(join(tools, 'erneut-melden-vollauf.mjs'), join(haupt, 'tools', 'erneut-melden-vollauf.mjs'))
+copyFileSync(join(tools, 'wiedervorlage-luecken.mjs'), join(haupt, 'tools', 'wiedervorlage-luecken.mjs'))
 /* `AK_VERDACHT`: eine offene Wiedervorlage bei Prime (für `--pruefen`). */
 datei('tools/verdacht.mjs', "export const verdachtsfaelle = (_w, p) => (process.env.AK_VERDACHT && p === 'primevideo' ? [[Number(process.env.AK_VERDACHT), { wiedervorlage: 'x' }]] : [])\n")
 /* Der Netflix-Erzeuger übernimmt die YAML in die Liste; `AK_LEER` lässt ihn nichts eintragen (Weg „FEHL“). */

@@ -1,6 +1,6 @@
 [
   {"name":"Kontrolle (unmutiert)","aenderungen":[],"tests":["node tools/erneut-melden.test.mjs"]},
-  {"name":"erneut-melden.mjs:100 Terminseite zählt nie","datei":"tools/erneut-melden.mjs","zeile":100,"suche":"wege.length ? wege : terminSeiten(id, plattform)","ersetze":"wege","tests":["node tools/erneut-melden.test.mjs"]},
-  {"name":"erneut-melden.mjs:94 Termin eines anderen Titels zählt","datei":"tools/erneut-melden.mjs","zeile":94,"suche":"r.titleId === id && r.platform === plattform","ersetze":"r.platform === plattform","tests":["node tools/erneut-melden.test.mjs"]},
-  {"name":"erneut-melden.mjs:94 Termin eines anderen Anbieters zählt","datei":"tools/erneut-melden.mjs","zeile":94,"suche":"r.titleId === id && r.platform === plattform","ersetze":"r.titleId === id","tests":["node tools/erneut-melden.test.mjs"]}
+  {"name":"wiedervorlage-luecken.mjs:29 Terminseite zählt nie","datei":"tools/wiedervorlage-luecken.mjs","zeile":29,"suche":"wege.length ? wege : terminSeiten(id, plattform)","ersetze":"wege","tests":["node tools/erneut-melden.test.mjs"]},
+  {"name":"wiedervorlage-luecken.mjs:23 Termin eines anderen Titels zählt","datei":"tools/wiedervorlage-luecken.mjs","zeile":23,"suche":"r.titleId === id && r.platform === plattform","ersetze":"r.platform === plattform","tests":["node tools/erneut-melden.test.mjs"]},
+  {"name":"wiedervorlage-luecken.mjs:23 Termin eines anderen Anbieters zählt","datei":"tools/wiedervorlage-luecken.mjs","zeile":23,"suche":"r.titleId === id && r.platform === plattform","ersetze":"r.titleId === id","tests":["node tools/erneut-melden.test.mjs"]}
 ]

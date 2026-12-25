@@ -22,6 +22,8 @@ Die 103 Titel ohne Angaben sind Teile gebündelter Filmseiten, alle von Hand geb
 
 Falsch und berichtigt: 197620 → 21997, 129770 → 21250, 213712 → 9309, 12657 → 6682, 194872 → 20712, 18601 ohne Seite (8063 gehört 14631). Dazu war eine Streichung selbst falsch: 172976 ↔ 18807 (Shimajirou), der japanische Name steht unter den Synonymen der chinesischen Seite.
 
+Reporter Blues stand als Sammeltitel 6674 (52 Folgen) neben seinen zwei Seiten 3873 und 8939 (je 26). Die eingefrorenen Stammdaten kannten die MAL-Kennung nicht, die aniSearch auf beiden Seiten nennt; mit ihr greift die [Teilungsregel](eine-mal-kennung-mehrere-anisearch-seiten-messung-und-regel.md).
+
 Nicht entscheidbar, unverändert: 6124 (Toshishun 1981: Format und Datum sprechen für die Fernsehfassung 20026, die MAL-Kennung für die OVA 6196), 177636, 126167, 139182, 129838 (Clips ohne gemeinsame Merkmale), 199375. Im Hauptbestand strittig, von aniSearch selbst genannt: 10947 und 1335 an 4405.
 
 **Regel „gleicher Name und gleicher Starttag“** (`pipeline/bau/werk-doppelt.ts`): sicher, wenn Format, Folgen und Staffelzählung nicht widersprechen. Gemessen an allen Paaren mit Seite: 3.509 Treffer, davon 3.504 die eingetragene Seite, 2 eine zweite aniSearch-Seite desselben Werks, 2 neu (Kuang Wang 2, Sylvanian Families), 1 deckte die falsche Seite 129770 auf.

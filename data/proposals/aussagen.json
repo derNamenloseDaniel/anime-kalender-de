@@ -1,18 +1,14 @@
 {
   "format": 2,
-  "stand": "2026-12-24",
+  "stand": "2026-12-25",
   "hinweis": "Vorschlagsmodus: nur gelesen, nie übernommen — docs/wissen/sammelartikel-poc.md (Abschnitt „Vorschlagslauf\"). Schreiber: pipeline/fetch-sammelartikel.ts",
   "verworfen": {
-    "block-ohne-felder-und-tag": 138,
-    "block-datum-nicht-lesbar": 6,
-    "stream-anbieter-ohne-plattform": 36,
-    "block-feld-nicht-gelesen": 11,
-    "stream-noch-nicht-verfuegbar": 41,
-    "artikel-abgang-uebersprungen": 1,
-    "artikel-mit-einer-aussage-verworfen": 2,
-    "tv-zeile-unlesbar": 4,
-    "tv-doppelt-im-artikel": 1,
-    "disc-jahr-unsicher": 1
+    "block-feld-nicht-gelesen": 4,
+    "stream-anbieter-ohne-plattform": 1,
+    "artikel-mit-einer-aussage-verworfen": 1,
+    "block-ohne-felder-und-tag": 49,
+    "stream-noch-nicht-verfuegbar": 32,
+    "block-datum-nicht-lesbar": 3
   },
   "aussagen": [
     {
@@ -12223,7 +12219,7 @@
     {
       "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|Red Riding Hood: A Detective Story||start|crunchyroll",
       "erstGesehen": "2026-12-16",
-      "fingerabdruck": "e0d61828ff9e",
+      "fingerabdruck": "b1406294a1c4",
       "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
@@ -12248,7 +12244,7 @@
           "anilistId": 214969,
           "name": "Red Riding Hood: A Detective Story",
           "wie": "name-genau",
-          "abstandTage": 0
+          "abstandTage": 8
         },
         "bestand": {
           "status": "neu",
@@ -12260,7 +12256,7 @@
         },
         "inhaltZeichen": 292
       },
-      "geaendert": "2026-12-24"
+      "geaendert": "2026-12-25"
     },
     {
       "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|Reincarnation in the Game World Dan-Katsu||start|crunchyroll",
@@ -12303,7 +12299,7 @@
     {
       "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|Shin Oishinbo||start|crunchyroll",
       "erstGesehen": "2026-12-16",
-      "fingerabdruck": "7dfd28962802",
+      "fingerabdruck": "21ffa3697b12",
       "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
@@ -12328,14 +12324,15 @@
           "anilistId": 217008,
           "name": "Shin Oishinbo",
           "wie": "name-genau",
-          "abstandTage": 1
+          "abstandTage": 2
         },
         "bestand": {
           "status": "neu",
           "hatSynchroBelege": false
         },
         "inhaltZeichen": 297
-      }
+      },
+      "geaendert": "2026-12-25"
     },
     {
       "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|Spice and Wolf: Merchant Meets the Wise Wolf|Staffel 2|start|crunchyroll+primevideo",

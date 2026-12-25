@@ -49,7 +49,7 @@ const belegt = (yaml: string) => [...new Set([...yaml.matchAll(/anilistId: (-?\d
 const p = lauf('fetch-pruefungen.ts')
 pruefe('Meldungen: Lauf', p.aus.startsWith('EXIT0'), p.aus.slice(-900))
 const yaml = p.datei('data/dub-confirmed.yaml')
-pruefe('Meldungen: Folgentitel nach Staffel 1, durchgezählter Einteiler nach seinem Titel', JSON.stringify(belegt(yaml)) === '[7001,7003]', yaml)
+pruefe('Meldungen: Folgentitel nach Staffel 1, durchgezählter Einteiler nach seinem Titel, Staffel 1 nach der Kennung', JSON.stringify(belegt(yaml)) === '[7001,7003,7004]', yaml)
 pruefe('Meldungen: keine Folge ohne Folgentitel bei Staffel 2', !yaml.includes('anilistId: 7002'), yaml)
 pruefe('Meldungen: Zurückgehaltenes mit Titel und Zahl gewarnt', p.aus.includes('Netflix ohne Staffel: Doppelreihe (https://www.netflix.com/title/100): 2 zurückgehalten, 1 über den Folgentitel'), p.aus)
 pruefe('Meldungen: in den Auffälligkeiten und der Statuswarnung', p.datei('data/meldungs-auffaelligkeiten.json').includes('Doppelreihe') && p.datei('github-env').includes('DATEN_WARNUNG='))
@@ -59,7 +59,9 @@ pruefe('Meldungen: Rohbestand hält die Folgennummer des Anbieters', p.datei('da
 
 pruefe('Geerbte Liste: kein available: false', !yaml.includes('available: false'), yaml)
 const listen = p.datei('data/anbieter-staffeln.json')
-pruefe('Geerbte Liste: kein neues Datum', !listen.includes('gemeldetAm'), listen)
+const stand = JSON.parse(listen) as Record<string, { gemeldetAm?: string }>
+pruefe('Geerbte Liste: kein neues Datum', !stand['100']?.gemeldetAm && !stand['300']?.gemeldetAm, listen)
+pruefe('Eigene Liste (Meldung mit Staffel): datiert', !!stand['200']?.gemeldetAm, listen)
 const rohbestand = p.datei('data/anbieter-roh.json')
 pruefe('Geerbte Liste: im Rohbestand nicht datiert', JSON.parse(rohbestand || '{}').netflix?.['100'] !== undefined && !JSON.parse(rohbestand || '{}').netflix['100'].staffelnAm, rohbestand)
 

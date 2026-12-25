@@ -10,6 +10,7 @@
  * Ausnahme: eine durchgezählte Reihe mit genau einem Titel an der Adresse (One Piece) zählt weiter über die Nummer.
  */
 import { netflixTitelAdresse } from './netflix-adresse.ts'
+import { warn } from './util.ts'
 import { folgeUeberTitel } from './folgentitel-anker.ts'
 import { reiheJeTitel, staffelNummern, type Reiheneintrag } from './staffel-nummern.ts'
 import type { StaffelIndex } from './netflix-folgen-staffel.ts'
@@ -54,7 +55,8 @@ function liste(text: string | null | undefined): Staffel[] {
   try {
     const roh = JSON.parse(text) as unknown
     return Array.isArray(roh) ? (roh as Staffel[]).filter((s) => Number.isInteger(s?.seq)) : []
-  } catch {
+  } catch (fehler) {
+    warn(`Netflix ohne Staffel: Staffelliste einer Meldung unlesbar (${String(fehler)})`)
     return []
   }
 }

@@ -110,8 +110,8 @@ const riegel = riegelAufPruefungen(offene, ladeRiegel())
 const pruefungen = riegel.zeilen
 const riegelAdressen = new Set(riegel.jeAdresse.map((a) => a.url))
 meldeRiegel('Meldungen', riegel.jeAdresse)
-/* Adressen mit geerbter Staffelliste: am Eingang bestimmt, der Riegel füllt Staffeln nach. */
-const geerbt = new Set(offene.filter(erbtStaffelliste).map((x) => x.url))
+/* Meldungen mit geerbter Staffelliste: am Eingang bestimmt, der Riegel füllt Staffeln nach. */
+const geerbt = new Set(offene.filter(erbtStaffelliste).map((x) => x.id))
 
 /*
   **Welche gti trägt die gemeldete Amazon-Seite?** (gti-Brücke, 17.09.2026)
@@ -619,7 +619,8 @@ for (const gruppe of jeAdresse.values()) {
    * auf eine Seite, die sie nicht enthält. Das ist Netflix' eigene Auskunft,
    * kein Rückschluss, und wird wie die Tonspuren behandelt.
    */
-  if (!geerbt.has(p.url) || !anbieterStaffeln) merkeAnbieterStruktur({ p, anbieterStaffeln, anbieterStruktur, heute, gruppe })
+  const eigene = leseAnbieterStaffeln(gruppe.filter((x) => !geerbt.has(x.id)))
+  if (eigene || !anbieterStaffeln) merkeAnbieterStruktur({ p, anbieterStaffeln: eigene, anbieterStruktur, heute, gruppe })
   /* Roh 1:1 festhalten, auch wenn die Zuordnung gleich scheitert: jede Meldung der Gruppe mit der Nummer des Anbieters. */
   for (const x of gruppe) if (!riegelAdressen.has(x.url)) uebernimmRoh(anbieterRoh, x as unknown as RohMeldung)
 
@@ -632,7 +633,7 @@ for (const gruppe of jeAdresse.values()) {
   const geordnet = ordneNachAnbieterStaffeln({ anbieterStaffeln, staffeln })
   const { zuordnung } = geordnet
   /* Aus einer geerbten Liste folgt kein „führt er nicht" (`erbtStaffelliste`). */
-  const nichtGefuehrt: typeof geordnet.nichtGefuehrt = geerbt.has(p.url) ? new Set() : geordnet.nichtGefuehrt
+  const nichtGefuehrt: typeof geordnet.nichtGefuehrt = anbieterStaffeln && !eigene ? new Set() : geordnet.nichtGefuehrt
 
   /**
    * Eine Meldung, die niemand zuordnen kann, ist trotzdem Arbeit gewesen.

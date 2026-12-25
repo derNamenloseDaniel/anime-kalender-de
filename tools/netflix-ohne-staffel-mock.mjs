@@ -6,9 +6,12 @@ const URL1 = 'https://www.netflix.com/title/100'
 const URL2 = 'https://www.netflix.com/title/200'
 const stream = (url) => [{ platform: 'netflix', url }]
 const titel = (id, titleDe, url, jpYear, franchiseId) => ({ id, titleDe, format: 'TV', episodes: 12, jpYear, jpStart: `${jpYear}-01-01`, franchiseId, streams: stream(url) })
-const titles = [titel(7001, 'Doppelreihe', URL1, 2020, 7001), titel(7002, 'Doppelreihe 2', URL1, 2021, 7001), titel(7003, 'Einteiler', URL2, 2019, 7003)]
+const URL3 = 'https://www.netflix.com/title/300'
+/* „Kennreihe“: die frühere Meldung der Kennung 5530 nannte Staffel 2, die geerbte Liste kennt nur Staffel 1. */
+const titles = [titel(7004, 'Kennreihe', URL3, 2018, 7004), titel(7005, 'Kennreihe 2', URL3, 2019, 7004), titel(7001, 'Doppelreihe', URL1, 2020, 7001), titel(7002, 'Doppelreihe 2', URL1, 2021, 7001), titel(7003, 'Einteiler', URL2, 2019, 7003)]
 const reihe = (ids) => ids.map((id) => ({ id, name: titles.find((t) => t.id === id).titleDe, format: 'TV', jpStart: titles.find((t) => t.id === id).jpStart }))
 const listen = {
+  300: { staffeln: [{ seq: 1, name: 'St. 1', folgen: 12, erste: 1 }] },
   100: { staffeln: [{ seq: 1, name: 'St. 1', folgen: 12, erste: 1 }, { seq: 2, name: 'St. 2', folgen: 12, erste: 13 }] },
   200: { staffeln: [{ seq: 1, name: 'St. 1', folgen: 12, erste: 1 }, { seq: 2, name: 'St. 2', folgen: 12, erste: 13 }] },
 }
@@ -17,7 +20,7 @@ const STAFFELTEXT = (kennung) => JSON.stringify(kennung === 100 ? listen[kennung
 
 export const KULISSE_DATEIEN = {
   'public/data/titles.json': titles,
-  'public/data/franchises.json': { 7001: reihe([7001, 7002]) },
+  'public/data/franchises.json': { 7001: reihe([7001, 7002]), 7004: reihe([7004, 7005]) },
   'public/data/cartoons.json': [],
   'public/data/ohne-synchro.json': [],
   'data/anbieter-staffeln.json': listen,
@@ -28,7 +31,7 @@ export const KULISSE_DATEIEN = {
   'daniel-zum-abarbeiten/listen/leer.md': '',
   'data/cartoon-folgen.json': {},
   'data/curated/leer.yaml': '[]',
-  'data/netflix-folgen-staffel.json': {},
+  'data/netflix-folgen-staffel.json': { 5530: 2, 5531: 1 },
 }
 
 /* Netflix-Nummern: 2 trägt einen bekannten Folgentitel der Staffel 1, 20 und 21 sind unbekannt, 5500 kommt mit Staffel. */
@@ -46,10 +49,10 @@ const meldung = (f, i) => ({
   sprachen: '["de|Deutsch"]',
   befund: 'dub',
   titel: null,
-  folgen: null,
+  folgen: f.folgen ?? null,
   folge_nr: f.nr,
   staffel: f.staffel,
-  staffeln: STAFFELTEXT(f.url === URL1 ? 100 : 200),
+  staffeln: STAFFELTEXT(Number(f.url.split('/').pop())),
   serientitel: null,
   notiz: `Gemessen — Folge ${f.nr}: ${f.titel}`,
   teil_von: null,
@@ -57,7 +60,7 @@ const meldung = (f, i) => ({
   gemeldet_am: '2026-12-25T11:00:00Z',
   seiten_kennung: null,
   /* Wie bei Sword Art Online ohne Titelkennung: die Zuordnung nimmt dann alle Titel der Adresse. */
-  titel_id: f.url === URL1 ? null : titelId(f.url),
+  titel_id: f.url === URL2 ? titelId(f.url) : null,
   folge: f.gti,
   abos: null,
   vorhanden: 'ja',
@@ -85,7 +88,9 @@ const rohfolge = (f, i) => ({
   ton_de: 'ja',
 })
 const mitStaffel = { url: URL2, nr: 1, titel: 'Unbekannt D', gti: '5500', staffel: 1 }
-const meldungen = [...FOLGEN, mitStaffel].map(meldung)
+const mitKennung = { url: URL3, nr: 13, titel: 'Unbekannt E', gti: '5530', staffel: null, folgen: 12 }
+const mitKennung1 = { url: URL3, nr: 1, titel: 'Unbekannt F', gti: '5531', staffel: null, folgen: 12 }
+const meldungen = [...FOLGEN, mitStaffel, mitKennung, mitKennung1].map(meldung)
 const rohfolgen = FOLGEN.map(rohfolge)
 const json = (body) => new Response(JSON.stringify(body), { status: 200 })
 

@@ -29,6 +29,8 @@
 import { titelAus, type Titelherkunft } from './lib/anisearch-titel.ts'
 import { todayIso } from '../shared/time.ts'
 import { titelFaellig } from './lib/anisearch-faellig.ts'
+import { ohneAbrufAndererSeite } from './lib/anisearch-hand.ts'
+import { geltendeSeiten } from './lib/anisearch-verworfen.ts'
 import { KENNUNG } from './lib/kennung.ts'
 import { log, readJson, sleep, warn, writeJson } from './lib/util.ts'
 
@@ -124,9 +126,9 @@ interface Titeleintrag {
 */
 const PARSER_STAND = 3
 
-const bruecke = readJson<{ anisearch: Record<string, number> }>('data/anime-ids.json', {
+const bruecke = geltendeSeiten(readJson<{ anisearch: Record<string, number> }>('data/anime-ids.json', {
   anisearch: {},
-}).anisearch
+}).anisearch)
 const bestand = readJson<Record<string, Titeleintrag>>('data/anisearch-titel.json', {})
 const ohne = readJson<OhneSynchro[]>('public/data/ohne-synchro.json', [])
 /*
@@ -224,8 +226,10 @@ const ALTER_TAGE = Number(/--alter[= ](\d+)/.exec(process.argv.join(' '))?.[1] ?
 /* Die Regeln (Nichtauskunft nach 30 Tagen, Synonyme seit 12.09.2026) stehen in `lib/anisearch-faellig.ts`. */
 /* Titel mit künftiger Disc-Ausgabe binnen der Frist kommen früher wieder (`lib/titel-termin-frist.ts`). */
 const ausgaben = readJson<Record<string, { datum: string }[]>>('data/disc-ausgaben.json', {})
+/* Ein Name von einer anderen als der geltenden Seite zählt als fehlend. */
+const eigene = ohneAbrufAndererSeite(bestand, new Map(Object.entries(bruecke)))
 const faellig = (t: { id: number }): boolean =>
-  titelFaellig(bestand[String(t.id)], {
+  titelFaellig(eigene[String(t.id)], {
     jetzt: Date.now(),
     alterTage: ALTER_TAGE,
     parserStand: PARSER_STAND,

@@ -17,8 +17,8 @@
   {
     "name": "Panel: Quellenzeile fehlt",
     "datei": "web/src/components/detail/folgen-bereich.tsx",
-    "suche": "{liste?.wp && (",
-    "ersetze": "{false && liste?.wp && (",
+    "suche": "{liste?.wp && <TitelQuelle",
+    "ersetze": "{false && liste?.wp && <TitelQuelle",
     "tests": ["npx tsx pipeline/check-folgentitel-wikipedia.ts"]
   },
   {

@@ -14,6 +14,7 @@ import { createRoot } from 'react-dom/client'
 import { attrappeUhr, ignoriereCss, installiereMiniDom, klicke, type MiniKnoten } from '../tools/mini-dom.ts'
 import { mitWikiTiteln } from './bau/folgentitel-wikipedia.ts'
 ignoriereCss()
+await import('../web/src/lib/i18n-spaet.ts')
 const { FolgenBereich } = await import('../web/src/components/detail/folgen-bereich.tsx')
 
 let verletzt = 0

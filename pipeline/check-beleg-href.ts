@@ -37,7 +37,7 @@ const ERLAUBT: Record<string, Record<string, string>> = {
   'web/src/components/detail/live-link.tsx': {
     url: 'Parameter von LiveLink; einziger Aufrufer übergibt liveAdresse().url (feste Tabelle in lib/live-adresse.ts)',
   },
-  'web/src/components/detail/folgen-bereich.tsx': { 'liste.wp[1]': 'Adresse der Episodenliste bei de.wikipedia, im Bau aus dem Seitennamen gebildet (wikipediaAdresse)' },
+  'web/src/components/detail/folgen-bereich.tsx': { adresse: 'Adresse der Episodenliste bei de.wikipedia, im Bau aus dem Seitennamen gebildet (wikipediaAdresse)' },
   'web/src/components/detail/termin-zeile.tsx': {
     href: 'Parameter von ProgrammLink; einziger Aufrufer übergibt tvLink.href (Eintrag daneben)',
     'tvLink.href': 'aus programmZiel: tvText.programm oder tvQuelle().url',

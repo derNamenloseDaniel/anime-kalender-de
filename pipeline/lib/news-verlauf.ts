@@ -87,6 +87,9 @@ function ausMeldung(m: DatiertNews, name: (t: Title) => string, wurzel: (t: Titl
   }
 }
 
+/** Kennungen, die in diesem Baulauf in einem anderen Termin aufgegangen sind (`bau/doppelter-start.ts`). */
+export const zusammengelegteTermine = new Set<string>()
+
 /** Den Verlauf aus dem zuvor ausgelieferten `news.json` speisen (nur beim ersten Lauf). */
 function seedAusVorherige(
   vorherige: NewsEintrag[],
@@ -147,6 +150,11 @@ export function pflegeTerminverlauf({
   const verlauf = (historie.termine ??= {})
   const vergangen = (historie.vergangen ??= {})
   if (!Object.keys(verlauf).length && vorherige.length) seedAusVorherige(vorherige, nachId, verlauf)
+  /* Zusammengelegt ist weder verschoben noch zurückgezogen: Der Start steht unter der anderen Kennung. */
+  for (const release of zusammengelegteTermine) {
+    delete verlauf[release]
+    delete vergangen[release]
+  }
 
   for (const [release, alte] of Object.entries(verlauf)) {
     const neue = jetztProRelease.get(release) ?? []

@@ -1,0 +1,18 @@
+[
+  {"name":"Kontrolle (unmutiert)","aenderungen":[],"tests":["npx tsx pipeline/check-prime-seite-andere-staffel.ts"]},
+  {"name":"Spiel 1 statt 2","datei":"pipeline/lib/prime-seite-andere-staffel.ts","suche":"const SPIEL = 2","ersetze":"const SPIEL = 1","tests":["npx tsx pipeline/check-prime-seite-andere-staffel.ts"]},
+  {"name":"Spiel 3 statt 2","datei":"pipeline/lib/prime-seite-andere-staffel.ts","suche":"const SPIEL = 2","ersetze":"const SPIEL = 3","tests":["npx tsx pipeline/check-prime-seite-andere-staffel.ts"]},
+  {"name":"blanke Kennung im Feld seite zaehlt nicht","datei":"pipeline/lib/prime-seite-andere-staffel.ts","suche":".test(u ?? '') ? u :","ersetze":".test('') ? u :","tests":["npx tsx pipeline/check-prime-seite-andere-staffel.ts"]},
+  {"name":"Adresse statt Feld seite","datei":"pipeline/lib/prime-seite-andere-staffel.ts","suche":"asinAus(s.seite) ?? asinAus(s.url)","ersetze":"asinAus(s.url)","tests":["npx tsx pipeline/check-prime-seite-andere-staffel.ts"]},
+  {"name":"jeder Anbieter zaehlt","datei":"pipeline/lib/prime-seite-andere-staffel.ts","suche":"s.platform === 'primevideo'","ersetze":"true","tests":["npx tsx pipeline/check-prime-seite-andere-staffel.ts"]},
+  {"name":"aelteste Messung zaehlt","datei":"pipeline/lib/prime-seite-andere-staffel.ts","suche":"am >= (je.get(seite)?.am ?? '')","ersetze":"!je.has(seite)","tests":["npx tsx pipeline/check-prime-seite-andere-staffel.ts"]},
+  {"name":"Seiten nur aus Wegen, nicht aus Belegen","datei":"pipeline/lib/prime-seite-andere-staffel.ts","suche":"if (b.anilistId && seite) merke(b.anilistId, seite)","ersetze":"void seite","tests":["npx tsx pipeline/check-prime-seite-andere-staffel.ts"]},
+  {"name":"geteilte Seiten zaehlen als eigene","datei":"pipeline/lib/prime-seite-andere-staffel.ts","suche":" && (lage.halter.get(s)?.length ?? 1) === 1","ersetze":"","tests":["npx tsx pipeline/check-prime-seite-andere-staffel.ts"]},
+  {"name":"kein Teil-Ausschluss","datei":"pipeline/lib/prime-seite-andere-staffel.ts","suche":"return !teilVon(t, seite, lage)","ersetze":"return true","tests":["npx tsx pipeline/check-prime-seite-andere-staffel.ts"]},
+  {"name":"Sammelseite ist ein Fund","datei":"pipeline/lib/prime-seite-andere-staffel.ts","suche":"if (halter.length > 1 && Math.abs","ersetze":"if (false && Math.abs","tests":["npx tsx pipeline/check-prime-seite-andere-staffel.ts"]},
+  {"name":"geteilte Seite erklaert nichts","datei":"pipeline/lib/prime-seite-andere-staffel.ts","suche":"if (geteilt) return geteilt.id","ersetze":"","tests":["npx tsx pipeline/check-prime-seite-andere-staffel.ts"]},
+  {"name":"weniger Folgen reichen","datei":"pipeline/lib/prime-seite-andere-staffel.ts","suche":"n > t.episodes! + SPIEL ?","ersetze":"true ?","tests":["npx tsx pipeline/check-prime-seite-andere-staffel.ts"]},
+  {"name":"zwei Reihen zaehlen mit","datei":"pipeline/lib/prime-seite-andere-staffel.ts","suche":"if (new Set(halter.map((h) => h.franchiseId)).size === halter.length) return []","ersetze":"","tests":["npx tsx pipeline/check-prime-seite-andere-staffel.ts"]},
+  {"name":"Bestandswache ruft den Hinweis nicht","datei":"pipeline/check-zuordnung-fremd-bestand.ts","suche":"if (staffelHinweis) console.log(staffelHinweis)","ersetze":"void staffelHinweis","tests":["npx tsx pipeline/check-prime-seite-andere-staffel.ts"]},
+  {"name":"Hinweis bleibt leer","datei":"pipeline/lib/prime-seite-andere-staffel.ts","suche":"if (!funde.length) return undefined","ersetze":"return undefined","tests":["npx tsx pipeline/check-prime-seite-andere-staffel.ts"]}
+]

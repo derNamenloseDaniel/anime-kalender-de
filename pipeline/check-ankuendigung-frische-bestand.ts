@@ -24,6 +24,7 @@ function ausgeliefert(): Release[] {
   try {
     return JSON.parse(execFileSync('git', ['-C', ROOT, 'show', 'HEAD:public/data/releases.json'], { encoding: 'utf8', maxBuffer: 1 << 28, windowsHide: true, stdio: ['ignore', 'pipe', 'ignore'] })) as Release[]
   } catch {
+    console.log('  · Ausgelieferter Stand nicht lesbar (kein Git oder keine releases.json in HEAD): auch gealterte Termine zählen als Fehler')
     return []
   }
 }

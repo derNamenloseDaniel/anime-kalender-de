@@ -94,6 +94,7 @@ try {
   const frisch = [{ gesehenAm: '2026-12-01' }]
   const rot = lauf([termin(1, alt), termin(2, frisch), termin(3, undefined)])
   pruefe('Rot: Exit 1, ✖-Zeile mit Slug, Zähler 2, der Nachbar probe-2 bleibt still', rot.status === 1 && rot.ausgabe.includes('VERSTÖSSE: 2') && rot.ausgabe.includes('✖ ankuendigung-frische') && rot.ausgabe.includes('probe-1') && rot.ausgabe.includes('probe-3') && !rot.ausgabe.includes('probe-2'), rot.ausgabe)
+  pruefe('Ohne Git sagt die Wache, dass sie nichts vergleichen kann', rot.ausgabe.includes('Ausgelieferter Stand nicht lesbar'), rot.ausgabe)
   const marken = liesMarken(rot.ausgabe)
   pruefe('Rot: Marke je betroffenem Titel (900001, 900003), keine für den Nachbarn', marken.map((x) => x.titleId).sort().join() === '900001,900003' && marken.every((x) => x.pruefung === 'ankuendigung-frische' && x.grund.includes('2027-02-01')), marken)
   const gruen = lauf([termin(1, frisch), termin(2, [{ stand: 'aktuell', aktualisiertAm: '2026-03-01', gesehenAm: '2026-12-10' }]), termin(3, alt, { schedule: { firstEpisodeDate: '2026-10-01' } })])

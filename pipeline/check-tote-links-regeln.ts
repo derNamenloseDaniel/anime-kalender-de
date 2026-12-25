@@ -7,7 +7,7 @@ import { spawnSync } from 'node:child_process'
 import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { basename, dirname, join } from 'node:path'
-import { internesZiel, toteLinks, verweiseIn } from './lib/tote-links.ts'
+import { DEPLOY_DULDET, haeltAn, internesZiel, toteLinks, verweiseIn } from './lib/tote-links.ts'
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
@@ -76,7 +76,7 @@ for (const [name, html] of [
 
 heil()
 sitemap(`${S}t/1/`, `${S}t/9/`, 'https://fremd.example/t/1/', `${S}t/3/`)
-pruefe('Sitemap: tot, fremd und noindex werden gemeldet', fehler().length === 3 && fehler()[2]!.includes('noindex'), fehler())
+pruefe('Sitemap: tot, fremd und noindex werden gemeldet', fehler().length === 3 && fehler()[0] === `sitemap.xml: ${S}t/9/ gibt es nicht` && fehler()[2]!.includes('noindex'), fehler())
 sitemap()
 pruefe('leere Sitemap ist rot', fehler().join() === 'sitemap.xml ohne Adressen', fehler())
 rmSync(join(dist, 'sitemap.xml'))
@@ -113,13 +113,28 @@ pruefe('kodierte Pfade werden gelesen', internesZiel(`${S}t/h%C3%A4/`, 'index.ht
 pruefe('verweiseIn löst &amp; auf', verweiseIn(a('a?b=1&amp;c=2')).join() === 'a?b=1&c=2')
 
 /* Der echte Aufruf: Exit-Code und Schlusszeile. */
-const lauf = () => spawnSync('node_modules/.bin/tsx', ['pipeline/check-tote-links.ts', dist], { encoding: 'utf8', timeout: 60_000, windowsHide: true })
+const PR = { CI: 'true', GITHUB_EVENT_NAME: 'pull_request' }
+const DEPLOY = { CI: 'true', GITHUB_EVENT_NAME: 'push' }
+const lauf = (env = PR) => spawnSync('node_modules/.bin/tsx', ['pipeline/check-tote-links.ts', dist], { encoding: 'utf8', timeout: 60_000, windowsHide: true, env: { ...process.env, ...env } })
 heil()
 const ok = lauf()
 pruefe('Lauf über heiles dist: Exit 0', ok.status === 0 && ok.stdout.includes(': 0 tot'), ok.stdout + ok.stderr)
 schreibe('t/2/index.html', a(`${S}t/9/`))
 const rot = lauf()
 pruefe('Lauf mit totem Link: Exit 1, Zeile nennt ihn', rot.status === 1 && rot.stderr.includes(`${S}t/9/ gibt es nicht`), rot.stdout + rot.stderr)
+const geduldet = lauf(DEPLOY)
+pruefe('Deploy mit einem toten Link: Exit 0 mit Warnung, Zeile nennt ihn', geduldet.status === 0 && /^::warning title=Tote interne Links::1 .*t\/9\/ gibt es nicht$/m.test(geduldet.stdout) && !ok.stdout.includes('::warning') && !rot.stdout.includes('::warning'), geduldet.stdout + geduldet.stderr)
+rmSync(join(dist, daten('feeds/news.xml')))
+pruefe('Deploy mit fehlendem Feed: Exit 1', lauf(DEPLOY).status === 1)
+
+const mit = (einzelne: number, ganze = 0, seiten = 1) => ({ fehler: Array<string>(einzelne + ganze).fill('x'), einzelne, seiten, verweise: 1, sitemap: 1, feeds: 1 })
+pruefe('Deploy hält erst über der Duldung an', DEPLOY_DULDET === 20 && !haeltAn(mit(20), DEPLOY) && haeltAn(mit(21), DEPLOY) && haeltAn(mit(1, 1), DEPLOY) && haeltAn(mit(0, 0, 0), DEPLOY))
+pruefe('PR und lokaler Bau halten beim ersten Befund an', haeltAn(mit(1), PR) && haeltAn(mit(1), {}) && haeltAn(mit(1), { GITHUB_EVENT_NAME: 'push' }) && !haeltAn(mit(0), PR) && !haeltAn(mit(0), {}))
+heil()
+sitemap(`${S}t/9/`, `${S}t/3/`)
+schreibe('t/2/index.html', a('/x') + a('#/abo?t=9'))
+pruefe('tote Verweise und Sitemap-Adressen zählen einzeln', toteLinks(dist, R).einzelne === 4, toteLinks(dist, R))
+
 rmSync(dist, { recursive: true, force: true })
 mkdirSync(dist)
 schreibe('sitemap.xml', '')

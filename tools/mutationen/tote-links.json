@@ -4718,7 +4718,7 @@
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
-    "suche": "befund.fehler.push(`${seite}: ${verweis} gibt es nicht`)",
+    "suche": "meldeEinzeln(befund, `${seite}: ${verweis} gibt es nicht`)",
     "ersetze": "void 0",
     "zeile": 85
    }
@@ -4732,8 +4732,8 @@
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
-    "suche": "befund.fehler.push(`${seite}: ${verweis} gibt es nicht`)",
-    "ersetze": "befund.fehler.push()",
+    "suche": "meldeEinzeln(befund, `${seite}: ${verweis} gibt es nicht`)",
+    "ersetze": "meldeEinzeln(befund, )",
     "zeile": 85
    }
   ],
@@ -4788,7 +4788,7 @@
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
-    "suche": "befund.fehler.push(`${seite}: ${verweis} nennt eine unbekannte Kennung`)",
+    "suche": "meldeEinzeln(befund, `${seite}: ${verweis} nennt eine unbekannte Kennung`)",
     "ersetze": "void 0",
     "zeile": 86
    }
@@ -4802,8 +4802,8 @@
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
-    "suche": "befund.fehler.push(`${seite}: ${verweis} nennt eine unbekannte Kennung`)",
-    "ersetze": "befund.fehler.push()",
+    "suche": "meldeEinzeln(befund, `${seite}: ${verweis} nennt eine unbekannte Kennung`)",
+    "ersetze": "meldeEinzeln(befund, )",
     "zeile": 86
    }
   ],
@@ -5096,7 +5096,7 @@
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
-    "suche": "befund.fehler.push(`sitemap.xml: ${loc} gibt es nicht`)",
+    "suche": "meldeEinzeln(befund, `sitemap.xml: ${loc} gibt es nicht`)",
     "ersetze": "void 0",
     "zeile": 98
    }
@@ -5110,8 +5110,8 @@
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
-    "suche": "befund.fehler.push(`sitemap.xml: ${loc} gibt es nicht`)",
-    "ersetze": "befund.fehler.push()",
+    "suche": "meldeEinzeln(befund, `sitemap.xml: ${loc} gibt es nicht`)",
+    "ersetze": "meldeEinzeln(befund, )",
     "zeile": 98
    }
   ],
@@ -5236,7 +5236,7 @@
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
-    "suche": "befund.fehler.push(`sitemap.xml: ${loc} steht auf noindex`)",
+    "suche": "meldeEinzeln(befund, `sitemap.xml: ${loc} steht auf noindex`)",
     "ersetze": "void 0",
     "zeile": 99
    }
@@ -5250,8 +5250,8 @@
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
-    "suche": "befund.fehler.push(`sitemap.xml: ${loc} steht auf noindex`)",
-    "ersetze": "befund.fehler.push()",
+    "suche": "meldeEinzeln(befund, `sitemap.xml: ${loc} steht auf noindex`)",
+    "ersetze": "meldeEinzeln(befund, )",
     "zeile": 99
    }
   ],
@@ -6297,5 +6297,257 @@
  {
   "name": "Kontrolle unmutiert",
   "aenderungen": []
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:29 Duldung 21",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "export const DEPLOY_DULDET = 20",
+    "ersetze": "export const DEPLOY_DULDET = 21",
+    "zeile": 29
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:33 leeres dist geduldet",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "if (!b.seiten || b.fehler.length > b.einzelne) return true",
+    "ersetze": "if (b.fehler.length > b.einzelne) return true",
+    "zeile": 33
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:33 Fehler der ganzen Seite geduldet",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "if (!b.seiten || b.fehler.length > b.einzelne) return true",
+    "ersetze": "if (!b.seiten) return true",
+    "zeile": 33
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:33 Vergleich >= statt >",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "if (!b.seiten || b.fehler.length > b.einzelne) return true",
+    "ersetze": "if (!b.seiten || b.fehler.length >= b.einzelne) return true",
+    "zeile": 33
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:34 PR geduldet",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "const deploy = Boolean(env.CI) && env.GITHUB_EVENT_NAME !== 'pull_request'",
+    "ersetze": "const deploy = Boolean(env.CI)",
+    "zeile": 34
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:34 lokaler Bau geduldet",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "const deploy = Boolean(env.CI) && env.GITHUB_EVENT_NAME !== 'pull_request'",
+    "ersetze": "const deploy = env.GITHUB_EVENT_NAME !== 'pull_request'",
+    "zeile": 34
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:35 Grenze einschließlich",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "return b.einzelne > (deploy ? DEPLOY_DULDET : 0)",
+    "ersetze": "return b.einzelne >= (deploy ? DEPLOY_DULDET : 0)",
+    "zeile": 35
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:35 Duldung vertauscht",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "return b.einzelne > (deploy ? DEPLOY_DULDET : 0)",
+    "ersetze": "return b.einzelne > (deploy ? 0 : DEPLOY_DULDET)",
+    "zeile": 35
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:89 einzelne nicht gezählt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "  befund.einzelne++",
+    "ersetze": "  void 0",
+    "zeile": 89
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:88 einzelne Zeile nicht gemeldet",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "  befund.fehler.push(zeile)",
+    "ersetze": "  void 0",
+    "zeile": 88
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:102 toter Verweis zählt als ganze Seite",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "meldeEinzeln(befund, `${seite}: ${verweis} gibt es nicht`)",
+    "ersetze": "befund.fehler.push(`${seite}: ${verweis} gibt es nicht`)",
+    "zeile": 102
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:103 unbekannte Kennung zählt als ganze Seite",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "meldeEinzeln(befund, `${seite}: ${verweis} nennt eine unbekannte Kennung`)",
+    "ersetze": "befund.fehler.push(`${seite}: ${verweis} nennt eine unbekannte Kennung`)",
+    "zeile": 103
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:115 tote Sitemap-Adresse zählt als ganze Seite",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "meldeEinzeln(befund, `sitemap.xml: ${loc} gibt es nicht`)",
+    "ersetze": "befund.fehler.push(`sitemap.xml: ${loc} gibt es nicht`)",
+    "zeile": 115
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:116 noindex zählt als ganze Seite",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "meldeEinzeln(befund, `sitemap.xml: ${loc} steht auf noindex`)",
+    "ersetze": "befund.fehler.push(`sitemap.xml: ${loc} steht auf noindex`)",
+    "zeile": 116
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/check-tote-links.ts:16 Umgebung nicht gereicht",
+  "aenderungen": [
+   {
+    "datei": "pipeline/check-tote-links.ts",
+    "suche": "const rot = haeltAn(b, process.env)",
+    "ersetze": "const rot = haeltAn(b, {})",
+    "zeile": 16
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/check-tote-links.ts:17 Warnung auch ohne Befund",
+  "aenderungen": [
+   {
+    "datei": "pipeline/check-tote-links.ts",
+    "suche": "if (b.fehler.length && !rot)",
+    "ersetze": "if (!rot)",
+    "zeile": 17
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/check-tote-links.ts:17 Warnung auch bei Rot",
+  "aenderungen": [
+   {
+    "datei": "pipeline/check-tote-links.ts",
+    "suche": "if (b.fehler.length && !rot)",
+    "ersetze": "if (b.fehler.length)",
+    "zeile": 17
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/check-tote-links.ts:18 Exit immer 0",
+  "aenderungen": [
+   {
+    "datei": "pipeline/check-tote-links.ts",
+    "suche": "process.exit(rot ? 1 : 0)",
+    "ersetze": "process.exit(0)",
+    "zeile": 18
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
  }
 ]

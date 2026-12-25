@@ -17,10 +17,22 @@ export interface LinkRahmen {
 
 export interface LinkBefund {
   fehler: string[]
+  /** Davon einzelne Adressen; der Rest (fehlende Sitemap, Feeds) betrifft die ganze Seite. */
+  einzelne: number
   seiten: number
   verweise: number
   sitemap: number
   feeds: number
+}
+
+/** So viele einzelne tote Adressen halten den Deploy nicht an: Eine Seite ohne neue Termine schadet mehr als der Link. */
+export const DEPLOY_DULDET = 20
+
+/** Ob der Bau scheitert: am PR und lokal bei jedem Befund, im Deploy erst bei Fehlern der ganzen Seite oder vielen Adressen. */
+export function haeltAn(b: LinkBefund, env: { CI?: string; GITHUB_EVENT_NAME?: string }): boolean {
+  if (!b.seiten || b.fehler.length > b.einzelne) return true
+  const deploy = Boolean(env.CI) && env.GITHUB_EVENT_NAME !== 'pull_request'
+  return b.einzelne > (deploy ? DEPLOY_DULDET : 0)
 }
 
 const VERWEIS = /\s(?:href|src)="([^"]*)"|<meta http-equiv="refresh" content="0; url=([^"]*)"|<meta property="og:url" content="([^"]*)"/g
@@ -72,6 +84,11 @@ function bekannteKennungen(dist: string): Set<number> {
   return new Set(['titles.json', 'ohne-synchro.json', 'cartoons.json'].flatMap(lies).map((t) => t.id))
 }
 
+function meldeEinzeln(befund: LinkBefund, zeile: string): void {
+  befund.fehler.push(zeile)
+  befund.einzelne++
+}
+
 /** Verweise aller Seiten. */
 function pruefeSeiten(dist: string, r: LinkRahmen, befund: LinkBefund): void {
   const kennungen = bekannteKennungen(dist)
@@ -82,8 +99,8 @@ function pruefeSeiten(dist: string, r: LinkRahmen, befund: LinkBefund): void {
       if (!ziel) continue
       befund.verweise++
       const t = /[?&]t=(-?\d+)/.exec(ziel.hash)?.[1]
-      if (!datei(dist, ziel.pfad)) befund.fehler.push(`${seite}: ${verweis} gibt es nicht`)
-      else if (t && !kennungen.has(Number(t))) befund.fehler.push(`${seite}: ${verweis} nennt eine unbekannte Kennung`)
+      if (!datei(dist, ziel.pfad)) meldeEinzeln(befund, `${seite}: ${verweis} gibt es nicht`)
+      else if (t && !kennungen.has(Number(t))) meldeEinzeln(befund, `${seite}: ${verweis} nennt eine unbekannte Kennung`)
     }
   }
 }
@@ -95,8 +112,8 @@ function pruefeSitemap(dist: string, r: LinkRahmen, befund: LinkBefund): void {
   for (const [, loc] of text(pfad).matchAll(/<loc>([^<]*)<\/loc>/g)) {
     befund.sitemap++
     const ziel = loc!.startsWith(r.site) ? internesZiel(loc!, 'sitemap.xml', r) : undefined
-    if (!ziel || !datei(dist, ziel.pfad || './')) befund.fehler.push(`sitemap.xml: ${loc} gibt es nicht`)
-    else if (/<meta name="robots" content="noindex"/.test(text(join(dist, ziel.pfad, 'index.html')))) befund.fehler.push(`sitemap.xml: ${loc} steht auf noindex`)
+    if (!ziel || !datei(dist, ziel.pfad || './')) meldeEinzeln(befund, `sitemap.xml: ${loc} gibt es nicht`)
+    else if (/<meta name="robots" content="noindex"/.test(text(join(dist, ziel.pfad, 'index.html')))) meldeEinzeln(befund, `sitemap.xml: ${loc} steht auf noindex`)
   }
   if (!befund.sitemap) befund.fehler.push('sitemap.xml ohne Adressen')
 }
@@ -115,7 +132,7 @@ function pruefeFeeds(dist: string, befund: LinkBefund): void {
 }
 
 export function toteLinks(dist: string, r: LinkRahmen): LinkBefund {
-  const befund: LinkBefund = { fehler: [], seiten: 0, verweise: 0, sitemap: 0, feeds: 0 }
+  const befund: LinkBefund = { fehler: [], einzelne: 0, seiten: 0, verweise: 0, sitemap: 0, feeds: 0 }
   pruefeSeiten(dist, r, befund)
   pruefeSitemap(dist, r, befund)
   pruefeFeeds(dist, befund)

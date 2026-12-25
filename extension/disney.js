@@ -101,25 +101,8 @@
   /* Folgenlisten für die Anzeige: `disney-anzeige.js`. */
   const nachStaffeln = globalThis.akDisneyNachStaffeln
 
-  /**
-   * Wann der nächste Lauf die Meldungen übernimmt.
-   *
-   * `refresh-hourly.yml` läuft zur Minute 23 und ruft dort `data:pruefungen`
-   * auf — der Schritt, der den Briefkasten leert. Ohne die Uhrzeit ist von
-   * außen nicht zu unterscheiden, ob der Lauf noch aussteht oder seine Arbeit
-   * nicht getan hat. GitHub startet geplante Läufe oft ein paar Minuten später,
-   * deshalb „ab", nicht „um".
-   */
-  function naechsteUebernahme(jetzt = new Date()) {
-    const ziel = new Date(jetzt)
-    ziel.setSeconds(0, 0)
-    ziel.setMinutes(23)
-    if (ziel <= jetzt) ziel.setTime(ziel.getTime() + 3600000)
-    return ziel
-  }
-
-  const uhrzeit = (d) =>
-    `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`
+  /* Übernahme-Uhrzeit für die Anzeige: `disney-anzeige.js`. */
+  const { naechsteUebernahme, uhrzeit } = globalThis.AK_DISNEY_UEBERNAHME
 
   const liste = globalThis.AK_OFFENE_DISNEY ?? {}
 
@@ -360,7 +343,7 @@
   */
   async function briefkastenHolen() {
     try {
-      const [antwort] = await Promise.all([fetch(`${WORKER}?zaehlen=1&nummern=1`, { cache: 'no-store' }), globalThis.akDisneyStandEinarbeiten(liste)])
+      const [antwort] = await Promise.all([fetch(`${WORKER}?zaehlen=1&nummern=1`, { cache: 'no-store' }), globalThis.akDisneyStandEinarbeiten(liste, kennung).then(eintragNachtragen)])
       if (!antwort.ok) return
       const daten = await antwort.json()
       const gesammelt = new Map()
@@ -798,6 +781,18 @@
 
     zeigeUebersicht()
     if (!eintrag) return void vielleichtFehlerseite()
+    eintragKlaeren(jetzt)
+  }
+
+  /** Der Stand des Workers kommt nach dem Seitenaufbau: Kennt erst er den Titel dieser Seite, beginnt die Prüfung jetzt. Gelesene Folgen bleiben. */
+  function eintragNachtragen() {
+    if (eintrag || !seite) return
+    eintrag = zielFuer(seite) ?? liste[seite] ?? null
+    if (eintrag) eintragKlaeren(seite)
+  }
+
+  /** Schon gemeldete Folgen holen und klären, ob der Titel offen ist; dann fragt die Seite nach ihren Folgen. */
+  function eintragKlaeren(jetzt) {
     /* Vorab, nicht erst nach dem Sammeln: So nennt die Anzeige schon beim Sammeln, wie viele Folgen noch anstehen. */
     void gemeldeteHolen(eintrag.url ?? location.href.split('?')[0], eintrag.seit ?? null).then((n) => {
       gemeldeteNummern = n
@@ -864,7 +859,7 @@
   /* Was der Durchgang braucht — dieselben Wege wie beim Klick. */
   globalThis.AK_DISNEY = {
     offene: () => offeneEintraege().filter((e) => !istErledigt(e)),
-    zustand: () => ({ kennung: kennung(location.href), eintragUrl: eintrag?.url ?? null, startseite: /\/home\/?$/.test(location.pathname) }),
+    zustand: (ziel) => ({ kennung: kennung(location.href), amZiel: kennung(location.href) === kennung(ziel ?? ''), eintragUrl: eintrag?.url ?? null, startseite: /\/home\/?$/.test(location.pathname) }),
     melden,
     meldeGebiet: (url) => meldeWeg(offeneEintraege().find((e) => e.url === url) ?? { url }),
     merkeZiel,

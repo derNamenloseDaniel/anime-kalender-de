@@ -264,7 +264,7 @@ function schluss() {
       /const ziel = welt\.meldeZiel\(reihe, f\)/.test(randModul) &&
       /staffel: ziel\.staffel,[\s\S]*titelId: ziel\.titelId/.test(randModul),
   )
-  const zielCode = ['netflixSeqFuerGruppe', 'meldeZiel'].map(schneide).join('\n\n')
+  const zielCode = readFileSync(resolve(__dirname, 'netflix-staffel-sicher.js'), 'utf8') + '\n' + schneide('meldeZiel')
   function ziel({ eigene, staffelnPlayer = null, gespeichert = undefined, folge }) {
     const kontext = {
       offeneTitel: { 1: { staffeln: eigene } },

@@ -240,7 +240,7 @@ function lade(pfad, liste, suchteil = '', start = {}) {
   const { umgebung, body, takte } = baueUmgebung(pfad, suchteil, start)
   const kontext = vm.createContext(umgebung)
   /* `box.js` lädt im Browser vor `melder.js` — hier genauso, sonst fehlt akBox(). */
-  ladeSkripte(kontext, skripteBis('melder.js', { nur: ['kontext.js', 'box.js', 'titel-bindung.js', 'offene-netflix.js', 'netflix-zurueckgestellt.js', 'netflix-liste-ansicht.js', 'netflix-liste-zeile.js', 'netflix-erinnern.js', 'netflix-durchgang-steuerung.js', 'netflix-staffel.js', 'netflix-uebernahme.js', 'netflix-stand.js', 'netflix-seitentreue.js', 'netflix-erledigt-ziel.js', 'netflix-nachricht.js', 'netflix-selbststart.js', 'netflix-stand-laden.js', 'netflix-rand-meldung.js', 'netflix-durchlauf-meldung.js', 'netflix-staffelwahl.js', 'netflix-staffelzaehlung.js', 'netflix-dialog.js', 'netflix-leiste-zeigen.js'] }))
+  ladeSkripte(kontext, skripteBis('melder.js', { nur: ['kontext.js', 'box.js', 'titel-bindung.js', 'offene-netflix.js', 'netflix-zurueckgestellt.js', 'netflix-liste-ansicht.js', 'netflix-liste-zeile.js', 'netflix-erinnern.js', 'netflix-durchgang-steuerung.js', 'netflix-staffel.js', 'netflix-staffel-sicher.js', 'netflix-uebernahme.js', 'netflix-stand.js', 'netflix-seitentreue.js', 'netflix-erledigt-ziel.js', 'netflix-nachricht.js', 'netflix-selbststart.js', 'netflix-stand-laden.js', 'netflix-rand-meldung.js', 'netflix-durchlauf-meldung.js', 'netflix-staffelwahl.js', 'netflix-staffelzaehlung.js', 'netflix-dialog.js', 'netflix-leiste-zeigen.js'] }))
   if (liste) umgebung.AK_OFFENE_TITEL = liste
   let fehler = null
   try {

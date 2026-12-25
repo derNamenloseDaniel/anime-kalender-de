@@ -72,16 +72,16 @@ export function wegIstSuchadresse(b: Bestand): Regel {
   return regel('DD-29', 'Weg führt in eine Suche', 'Pille öffnet die Suche eines Anbieters statt des Titels', adressen.length, treffer)
 }
 
-/** DD-30 (nur Messung, Bestandsliste): Abo-Weg mit „deutsch“, aber ohne Beleg (`dubBeleg`) und ohne ausgewiesene Ableitung (`dubAbgeleitet`). Beleg aus deutscher Quelle: Hand, Meldung, Katalog, Tonspur; die Kennzeichen „an dieser Seite nicht geprüft“ (`anderswo`, `netflix-eigen`) zählen als ausgewiesen. */
-export function aboWegOhneBeleg(b: Bestand): Regel {
+/** DD-30 (nur Messung, Bestandsliste): Weg (Abo, Kauf oder frei) mit „deutsch“, aber ohne Beleg (`dubBeleg`) und ohne ausgewiesene Ableitung (`dubAbgeleitet`). Beleg aus deutscher Quelle: Hand, Meldung, Katalog, Tonspur; die Kennzeichen „an dieser Seite nicht geprüft“ (`anderswo`, `netflix-eigen`) zählen als ausgewiesen. */
+export function wegOhneBeleg(b: Bestand): Regel {
   const treffer: Treffer[] = []
   let geprueft = 0
   for (const t of b.titles) for (const s of t.streams ?? []) {
-    if (s.dub !== true || s.zugang !== 'abo') continue
+    if (s.dub !== true) continue
     geprueft++
-    if (!s.dubBeleg && !s.dubAbgeleitet) treffer.push({ schluessel: `${t.id}|${s.platform}`, text: `${titelName(t)}: ${s.platform}-Abo mit deutschem Ton, aber ohne Beleg und ohne Ableitung`, ort: `/t/${t.slug}/` })
+    if (!s.dubBeleg && !s.dubAbgeleitet) treffer.push({ schluessel: `${t.id}|${s.platform}`, text: `${titelName(t)}: ${s.platform}-Weg mit deutschem Ton, aber ohne Beleg und ohne Ableitung`, ort: `/t/${t.slug}/` })
   }
-  return regel('DD-30', 'Abo-Weg mit „deutsch“ ohne Beleg', 'Seite behauptet deutschen Ton ohne Quelle (Messung, kein Urteil)', geprueft, treffer)
+  return regel('DD-30', 'Weg mit „deutsch“ ohne Beleg', 'Seite behauptet deutschen Ton ohne Quelle (Messung, kein Urteil)', geprueft, treffer)
 }
 
 /**

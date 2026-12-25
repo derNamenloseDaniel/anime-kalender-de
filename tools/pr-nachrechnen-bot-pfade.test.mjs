@@ -46,6 +46,7 @@ const ERWARTET = [
   'daniel-zum-abarbeiten/listen/18-suchadressen.md',
   'daniel-zum-abarbeiten/listen/22-belege-ohne-fundstelle.md',
   'daniel-zum-abarbeiten/listen/23-nur-originalton.md',
+  'daniel-zum-abarbeiten/listen/24-rtlplus-ton.md',
   'daniel-zum-abarbeiten/listen/cover-ohne-tmdb.md',
   'daniel-zum-abarbeiten/listen/tmdb-staffel0-unsicher.md',
   'data/abruf-stempel.json',

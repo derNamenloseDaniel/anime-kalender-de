@@ -19,7 +19,7 @@ function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
 
 const check = (extra: Partial<DubCheck>): DubCheck => ({ anilistId: 1, platform: 'netflix', dub: true, checkedAt: '2026-11-12', ...extra }) as DubCheck
 const weg = (extra: Partial<StreamLink>): StreamLink => ({ platform: 'netflix', url: 'https://www.netflix.com/title/80001305', dub: true, zugang: 'abo', ...extra }) as StreamLink
-const leer: BelegQuellen = { hand: new Map(), artikel: new Map(), katalog: new Map(), video: new Map(), adn: () => false, meldung: new Set(), motnTon: new Set(), netflixGemessen: () => false, netflixEigen: new Set(), anderswo: { beiAnbieter: new Set(), anAdresse: new Set() } }
+const leer: BelegQuellen = { hand: new Map(), artikel: new Map(), katalog: new Map(), video: new Map(), youtube: new Set(), adn: () => false, meldung: new Set(), motnTon: new Set(), netflixGemessen: () => false, netflixEigen: new Set(), anderswo: { beiAnbieter: new Set(), anAdresse: new Set() } }
 const mit = (q: Partial<BelegQuellen>): BelegQuellen => ({ ...leer, ...q })
 
 console.log('\nHandbeleg:')

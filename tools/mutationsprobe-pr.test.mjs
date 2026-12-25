@@ -275,7 +275,7 @@ try {
     const MAIN = 'm'.repeat(40)
     const z = (s) => `2026-12-25T02:58:57.6154570Z ${s}`
     // Format aus dem echten Job-Log (Lauf 51713051583).
-    const log = ({ test = '', timeout = '300', pruef = '300' } = {}) => ['##[group]Run case "$KOPF"', 'env:', `  TIMEOUT: ${pruef}`, '##[endgroup]', '##[group]Run mkdir -p "$RUNNER_TEMP/mutation"', 'env:', '  LISTE: x', ...`  TEST: ${test}`.split('\n'), `  TIMEOUT: ${timeout}`, '  ZWEIG: fix/x', '##[endgroup]'].map(z).join('\n')
+    const log = ({ test = '', timeout = '300', pruef = '300' } = {}) => ['##[group]Run case "$KOPF"', 'env:', `  TIMEOUT: ${pruef}`, '##[endgroup]', '##[group]Run mkdir -p "$RUNNER_TEMP/mutation"', 'env:', '  LISTE: x', `  TEST: ${test}`, `  TIMEOUT: ${timeout}`, '  ZWEIG: fix/x', '##[endgroup]'].map(z).join('\n')
     const ergebnis = (liste, kopf = KOPF) => `## Mutationsprobe für \`fix/x\` (\`${liste}\`)\n\nÜberlebende: 0 von 1\n\nExit 0 (0 = alle Mutanten rot). Kopf: \`${kopf}\`. Lauf: u.\n\n| 1 | a | rot |\n`
     const alt = (i, extra = {}) => lauf(1, `Mutationsprobe ${name(i)} @ ${KOPF}`, { databaseId: 100 + i, url: `alt${i}`, event: 'workflow_dispatch', headBranch: 'main', headSha: MAIN, createdAt: '2026-11-12T09:00:00Z', ...extra })
     let ordnerNr = 0

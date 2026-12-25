@@ -13,6 +13,7 @@
  * Wer die Marke eines Titels braucht, geht durch `deutschMarke`: Der Auszug gilt, und wo er den Titel nicht kennt, die Liste über die Brücke.
  */
 import { readJson } from './util.ts'
+import { ladeHandSeiten } from './anisearch-hand.ts'
 import { anisearchBruecke } from './anisearch-katalog-ids.ts'
 
 let dubs: Record<string, string> | undefined
@@ -21,7 +22,21 @@ let dubIds: Record<string, string> | undefined
 /** aniSearch-Kennung → Marke; nur Einträge mit Deutsch (`data/anisearch-dub-ids.json`). */
 export const dubIdsNachAnisearch = (): Record<string, string> => (dubIds ??= readJson<Record<string, string>>('data/anisearch-dub-ids.json', {}))
 
-/** Titel-Kennung → Marke: der Auszug, ergänzt um die Titel, deren Kennung die Brücke kennt und die Liste mit Deutsch führt. */
+/**
+ * Die Marken der von Hand gebundenen Titel nach ihrer Seite: Der Auszug stammt vom letzten Abruf und kennt eine neue Bindung nicht (Sekiro, 197620: `-` der Filmseite
+ * statt `p` der Serie) oder den Titel gar nicht; ohne `-` stünde er nach dem AniList-Abruf im Hauptbestand. Kennt keine Datei die Seite, bleibt es beim Auszug.
+ */
+function handMarken(): Record<string, string> {
+  const eintraege = readJson<Record<string, { dub?: string }>>('data/anisearch-eintraege.json', {})
+  const raus: Record<string, string> = {}
+  for (const [titel, seite] of ladeHandSeiten()) {
+    const marke = dubIdsNachAnisearch()[String(seite)] ?? eintraege[String(seite)]?.dub
+    if (marke) raus[titel] = marke
+  }
+  return raus
+}
+
+/** Titel-Kennung → Marke: der Auszug, ergänzt um die Titel, deren Kennung die Brücke kennt und die Liste mit Deutsch führt; bei Handbindung gilt die Marke der Seite. */
 export function dubsNachTitel(): Record<string, string> {
   if (dubs) return dubs
   const ergaenzt: Record<string, string> = {}
@@ -29,7 +44,7 @@ export function dubsNachTitel(): Record<string, string> {
     const marke = dubIdsNachAnisearch()[anisearch]
     if (marke) ergaenzt[titel] = marke
   }
-  return (dubs = { ...ergaenzt, ...readJson<Record<string, string>>('data/anisearch-dubs.json', {}) })
+  return (dubs = { ...ergaenzt, ...readJson<Record<string, string>>('data/anisearch-dubs.json', {}), ...handMarken() })
 }
 
 /** Nur für Prüfungen: ersetzt die Marken durch eigene Daten (`undefined` stellt die Sammlerdateien wieder her). */

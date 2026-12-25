@@ -111,6 +111,7 @@ const TAEGLICH = {
   'beleg-lesungen': 4,
   'cartoon-reihen': 4,
   cartoons: 4,
+  animationsfilme: 4,
   trailer: 4,
   'wikipedia-folgen': 4,
   'wikipedia-sprecher': 4,

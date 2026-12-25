@@ -567,6 +567,7 @@ async function pruefeEingabeStand(): Promise<void> {
 // ---------- jw-handpruefung: handpruefungSchreiben ----------
 function pruefeHandpruefung(): void {
   const fall = (titleId: number, rest: Partial<Handpruefung> = {}): Handpruefung => ({ titleId, titel: `Titel ${titleId}`, plattform: 'Amazon', folgerung: `Folgerung ${titleId}`, seit: '2026-12-01', ...rest })
+  schreibe('data/kennungen.json', { titel: [[31, 1, 0]] })
   const vorher = new Set(readdirSync(pfad('data')))
   const dateien = (): string[] => readdirSync(pfad('data')).filter((n) => !vorher.has(n)).sort()
   const liste = (): string => readFileSync(join(pfad('daniel-zum-abarbeiten', 'listen'), readdirSync(pfad('daniel-zum-abarbeiten', 'listen'))[0]!), 'utf8')
@@ -587,13 +588,13 @@ function pruefeHandpruefung(): void {
     '| Titel | Anbieter | Folgerung | Link | JustWatch | seit |',
     '|---|---|---|---|---|---|',
   ])
-  gleich('handpruefungSchreiben: Zeile mit Titellink, Anbieter (Quelle), Link und JustWatch-Adresse', zeilen1[6], '| [Titel 1](https://anime-kalender.de/#/datenbank?t=1) | Amazon (kanal) | Folgerung 1 | [öffnen](https://x.example/1) | [JustWatch](https://www.justwatch.com/de/serie/a) | 2026-12-01 |')
+  gleich('handpruefungSchreiben: Zeile mit Titellink, Anbieter (Quelle), Link und JustWatch-Adresse', zeilen1[6], '| [Titel 1](https://anime-kalender.de/#/datenbank?t=31) | Amazon (kanal) | Folgerung 1 | [öffnen](https://x.example/1) | [JustWatch](https://www.justwatch.com/de/serie/a) | 2026-12-01 |')
   gleich('handpruefungSchreiben: Liste endet mit genau einem Zeilenumbruch', [liste().endsWith('|\n'), liste().endsWith('\n\n')], [true, false])
 
   // Zweite Quelle ersetzt nur sich selbst; fehlende Adresse und JustWatch-Pfad werden zu „—“.
   handpruefungSchreiben('crunchyroll', [fall(2)], true, '2026-12-08')
   gleich('handpruefungSchreiben: andere Quelle bleibt, neue kommt dazu', Object.keys(bestand()), ['kanal', 'crunchyroll'])
-  gleich('handpruefungSchreiben: Zeile ohne Link und JustWatch zeigt Strich', liste().split('\n')[7], '| [Titel 2](https://anime-kalender.de/#/datenbank?t=2) | Amazon (crunchyroll) | Folgerung 2 | — | — | 2026-12-01 |')
+  gleich('handpruefungSchreiben: Zeile ohne Link und JustWatch zeigt Strich', liste().split('\n')[7], '| Titel 2 | Amazon (crunchyroll) | Folgerung 2 | — | — | 2026-12-01 |')
 
   // Ersetzen: der ganze Stand der Quelle wird ersetzt, `seit` des gleichen Falles (Titel + Adresse) bleibt.
   handpruefungSchreiben('kanal', [fall(1, { url: 'https://x.example/1', seit: '2026-12-07' }), fall(3, { seit: '2026-12-07' })], true, '2026-12-08')
@@ -713,7 +714,7 @@ async function pruefeSchreibeLueckenListen(): Promise<void> {
     banner: { 1: { p: '/p', w: 1280, h: 720 } },
     zuordnung: {},
     staffel0: {},
-    ak: new Map([[1, 501]]),
+    ak: new Map([[1, 501], [2, 502]]),
     alle: [voll, leer],
   } as unknown as Kontext
   const ordner = pfad('daniel-zum-abarbeiten', 'listen', 'luecken')
@@ -724,7 +725,7 @@ async function pruefeSchreibeLueckenListen(): Promise<void> {
   gleich('schreibeLueckenListen: Liste A leer und Liste B mit dem leeren Titel beim Feld Cover SD', [e[0]!.a.length, e[0]!.b.map((z) => [z.t.id, z.grund])], [0, [[2, 'kein Cover']]])
   gleich('schreibeLueckenListen: 15 Feldlisten plus Übersicht liegen im Ordner', readdirSync(ordner).length, 16)
   const cover = readFileSync(join(ordner, 'cover-sd.md'), 'utf8')
-  gleich('schreibeLueckenListen: Feldliste nennt Stand, Zahl und die Zeile des Titels (Klammern und Strich entschärft)', [cover.includes('Stand 2026-12-08. Fehlt bei 1 von 2 Titeln des Hauptbestands.'), cover.includes('| [Be/ta x](https://anime-kalender.de/#/woche?t=2) | – | – | 0 | – | kein Cover | – |')], [true, true])
+  gleich('schreibeLueckenListen: Feldliste nennt Stand, Zahl und die Zeile des Titels (Klammern und Strich entschärft)', [cover.includes('Stand 2026-12-08. Fehlt bei 1 von 2 Titeln des Hauptbestands.'), cover.includes('| [Be/ta x](https://anime-kalender.de/#/woche?t=502) | 502 | – | 0 | – | kein Cover | – |')], [true, true])
   const uebersicht = readFileSync(join(ordner, '00-uebersicht.md'), 'utf8')
   gleich('schreibeLueckenListen: Übersicht nennt Hauptbestand und Zeile des Feldes', [uebersicht.includes('Hauptbestand 2 Titel: Liste A 1, Liste B 1.'), uebersicht.includes('| [Cover SD](cover-sd.md) | Pflicht | 2 | 0 | 1 | 1 |')], [true, true])
   gleich('schreibeLueckenListen: Beleg-Feld gilt nur für Titel mit Termin (1 von 2) und ist dort erfüllt', [e[9]!.feld.datei, e[9]!.gilt, e[9]!.a.length + e[9]!.b.length], ['beleg-bild.md', 1, 0])

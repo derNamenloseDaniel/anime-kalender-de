@@ -24,7 +24,8 @@ export function schreibeAboFeeds({ newsFuerRss, events, platforms, allTitles, ge
     Der News-Feed entsteht erst nach dem Leeren des Ordners. Am 18.09.2026 stand er
     davor — der erste Bau schrieb ihn und löschte ihn zwölf Zeilen später wieder.
   */
-  if (newsFuerRss) writeText(`${OUT}/feeds/news.xml`, newsRss(newsFuerRss, process.env.SITE_URL ?? 'https://anime-kalender.de/'))
+  const titelId = ladeAkVon('data/kennungen.json').akVon
+  if (newsFuerRss) writeText(`${OUT}/feeds/news.xml`, newsRss(newsFuerRss, process.env.SITE_URL ?? 'https://anime-kalender.de/', titelId))
   /**
    * Wie viel Vergangenheit ein Abo mitbringt.
    *
@@ -46,7 +47,6 @@ export function schreibeAboFeeds({ newsFuerRss, events, platforms, allTitles, ge
   const aboEvents = events.filter((e) => e.date >= aboGrenze)
 
   const siteUrl = process.env.SITE_URL ?? 'https://anime-kalender.de/'
-  const titelId = ladeAkVon('data/kennungen.json').akVon
   const stempel = new Date(meta.generatedAt)
   writeText(`${OUT}/feeds/all.ics`, buildIcs(aboEvents, { siteUrl, titelId, stempel, abo: true, calendarName: 'Anime-Kalender DE' }))
 

@@ -3,11 +3,18 @@
  * geprüft werden nur die im PR neuen oder geänderten Einträge, gegen `titles.json` und `cartoons.json` der Basis des PR (per `git show`,
  * nie der gebaute Bestand im Arbeitsbaum). Vor dem Push nennt die Vorprüfung die Basis in `PATCHNOTES_BASIS` (tools/pr-vorpruefung-betroffen.mjs). Sonst laufen nur die Gegenproben.
  * Prüft nur Namen, die als englischer/Romaji-Name eines Titels erkennbar sind (keine Heuristik über beliebige Wörter).
+ *
+ * Dazu die Titel-Links aller Einträge (`lib/patchnotes-links.ts`, gegen den Arbeitsbaum): Eine Zahl, die keine eigene Kennung ist, ist
+ * immer rot; „kein Titel“ und „Text nennt ihn nicht“ sind rot bei neuen oder geänderten Einträgen, sonst Warnung (der Bestand bewegt sich).
  */
 import { execFileSync } from 'node:child_process'
+import { readFileSync } from 'node:fs'
 import { ladeBasis } from '../tools/pr-basis.mjs'
+import { lesePatchnotesDateien } from './lib/patchnotes.ts'
+import { linkBefunde, linkEintrag, teileBefunde } from './lib/patchnotes-links.ts'
 import { abweichendeTitel, titelMeldungen, type TitelNamen } from './lib/patchnotes-titel.ts'
 import { basisTitel, geaenderteEintraege, type Git } from './lib/patchnotes-titel-pr.ts'
+import type { KennungsZeile } from './lib/ausgabe-kennung.ts'
 
 let fehler = 0
 function pruefe(name: string, ok: boolean, info: unknown = ''): void {
@@ -72,7 +79,7 @@ function gegenprobenAnzeigename(): void {
 }
 
 /** Die im PR neuen oder geänderten Einträge gegen die Titel der Basis; die Basis kommt aus dem Ereignis der Action und wird bei Bedarf nachgeladen. */
-function pruefeGegenBasis(): void {
+function pruefeGegenBasis(): string[] {
   const git: Git = (...args) => execFileSync('git', args, { encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] })
   const basis = process.env.PATCHNOTES_BASIS || ladeBasis(git)
   const titel = basisTitel(basis, git)
@@ -80,14 +87,28 @@ function pruefeGegenBasis(): void {
   const eintraege = geaenderteEintraege(basis, git)
   const gefunden = titelMeldungen(eintraege, titel)
   pruefe(`Patch-Notes-Titel: ${eintraege.length} neue oder geänderte Einträge gegen ${titel.length} Titel der Basis ${basis.slice(0, 7)}`, gefunden.length === 0, gefunden)
+  return eintraege.map((e) => e.name)
+}
+
+/** Die Links aller Einträge gegen den Stand, den die Seite bauen wird; `neu`: die Einträge dieses PR. */
+function pruefeLinks(neu: Set<string>): void {
+  const lesen = <T>(pfad: string): T => JSON.parse(readFileSync(pfad, 'utf8')) as T
+  const titel = ['titles', 'cartoons', 'ohne-synchro'].flatMap((d) => lesen<TitelNamen[]>(`public/data/${d}.json`))
+  const eintraege = lesePatchnotesDateien().map((d) => linkEintrag(d.name, d.eintrag))
+  const befunde = linkBefunde(eintraege, titel, lesen<{ titel: KennungsZeile[] }>('data/kennungen.json').titel)
+  const { rot, warnung } = teileBefunde(befunde, neu)
+  for (const b of warnung) console.log(`⚠ WARNUNG Patch-Notes-Link: ${b.meldung}`)
+  pruefe(`Patch-Notes-Links: ${eintraege.filter((e) => e.link?.includes('t=')).length} Titel-Links, ${warnung.length} Warnungen`, rot.length === 0, rot.map((b) => b.meldung))
 }
 
 function main(): void {
   gegenproben()
   gegenprobenReihenUndKopf()
   gegenprobenAnzeigename()
-  if (process.env.PATCHNOTES_BASIS || process.env.GITHUB_EVENT_NAME === 'pull_request') pruefeGegenBasis()
+  let neu: string[] = []
+  if (process.env.PATCHNOTES_BASIS || process.env.GITHUB_EVENT_NAME === 'pull_request') neu = pruefeGegenBasis()
   else console.log('  – Patch-Notes-Titel: nur im PR-Ereignis gegen die Basis geprüft (hier nicht).')
+  pruefeLinks(new Set(neu))
   if (fehler > 0) process.exit(1)
 }
 

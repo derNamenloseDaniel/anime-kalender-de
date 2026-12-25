@@ -725,6 +725,7 @@ pipeline/check-panel-titel-nachgeladen.ts
 pipeline/check-paramount.ts
 pipeline/check-patchnotes-fassung.ts
 pipeline/check-patchnotes-historie.ts
+pipeline/check-patchnotes-links.ts
 pipeline/check-patchnotes-render.ts
 pipeline/check-patchnotes-stempel-flach.ts
 pipeline/check-patchnotes-stempel-regel.ts
@@ -991,6 +992,7 @@ pipeline/check-tmdb-poster-ohne-lauf.ts
 pipeline/check-tmdb-reihenfremd.ts
 pipeline/check-tmdb-staffel-wahl.ts
 pipeline/check-tmdb-staffel0-eigene-lauf.ts
+pipeline/check-titel-link.ts
 pipeline/check-tmdb-staffel0-liste.ts
 pipeline/check-tmdb-staffel0.ts
 pipeline/check-tmdb-suche.ts
@@ -1220,6 +1222,7 @@ pipeline/check-prime-uebersicht.ts
 tools/wissen-kopf.mjs
 pipeline/check-weg-adresse-aus-jw.ts
 pipeline/check-verpasst-anteil.ts
+pipeline/check-verpasst-balken.ts
 pipeline/check-verpasst-ohne-uhrzeit.ts
 pipeline/check-og-kennung.ts
 pipeline/check-katalog-ohne-weg.ts

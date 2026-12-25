@@ -15,6 +15,7 @@ import { alleTermineGekennzeichnet } from './pruefung.ts'
 import { urteilDarfBelegen } from './urteil-weg.ts'
 import { wegIstGesperrt, type BelegEntfernt } from './belege-entfernt.ts'
 import { hinweisGegenTermin } from './kalender-hinweis-termin.ts'
+import { akKarte, panelAdresse, type AkKarte } from './titel-link.ts'
 
 export const REGELN = ['erschienenOhneTermin', 'schaetzungNachEnde', 'spracheOffenTrotzMeldung', 'ereignisOhneNews', 'terminOhneBeleg', 'primeOhneTitelseite', 'hinweisGegenTermin'] as const
 export type Regel = (typeof REGELN)[number]
@@ -224,4 +225,4 @@ export function plausibilitaet(b: Bestand): Record<Regel, Treffer[]> {
   return Object.fromEntries(REGELN.map((r) => [r, PRUEFUNG[r](b)])) as Record<Regel, Treffer[]>
 }
 
-export const panelLink = (titleId: number): string => `https://anime-kalender.de/#/datenbank?t=${titleId}`
+export const panelLink = (titleId: number, karte: AkKarte = akKarte()): string => panelAdresse(titleId, karte) ?? `AniList ${titleId} (ohne eigene Kennung)`

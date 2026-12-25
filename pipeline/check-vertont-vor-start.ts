@@ -134,6 +134,21 @@ try {
     const mai = lage('2027-05-01', abgerufen)
     pruefe('nach dem Monat stehen beide im Hauptbestand', gleich(mai.haupt, [900001, 900002, 900003, 900005, 900006, Z2, Z3, Z4, Z5]) && mai.riegel === 'durch', [mai.haupt, mai.riegel])
   }
+  console.log('\nGeplante Synchro am Riegel:')
+  const warnt = (angekuendigt: number[]) => {
+    const zeilen: string[] = []
+    const uhrZurueck = festeUhr('2027-05-01T09:00:00Z')
+    const echt = console.warn
+    console.warn = (...a: unknown[]) => void zeilen.push(a.join(' '))
+    try {
+      anisearchUmgezogenInBestand(new Set([900001, 900002, 900003, 900005, 900006, Z1, Z2, Z3, Z4]), new Set(), new Set(angekuendigt))
+    } finally {
+      console.warn = echt
+      uhrZurueck()
+    }
+    return zeilen.filter((z) => z.includes('geplantem Deutsch') && z.includes('900205')).length
+  }
+  pruefe('fehlt die Seite 900205 nach dem Start im Hauptbestand, warnt der Riegel einmal; mit Ankündigung nicht', warnt([]) === 1 && warnt([Z5]) === 0, [warnt([]), warnt([Z5])])
   console.log('\nNur das Jahr bekannt:')
   pruefe('am vorletzten Tag des Jahres noch hinter dem Toggle, am letzten im Hauptbestand', !lage('2027-12-30', true).haupt.includes(Z1) && lage('2027-12-31', true).haupt.includes(Z1))
 } finally {

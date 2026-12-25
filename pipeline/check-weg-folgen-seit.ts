@@ -64,6 +64,15 @@ pruefe('Weg ohne Bereiche behält den frühesten Tag', Boolean(berserk[0]?.inclu
 const beide = kasten(titel(25, [weg('B0A', { dub: true, dubRanges: [{ from: 1, to: 13, dub: true }] }), spaet]), TERMINE)
 pruefe('alles deutsch: „Fg.“ ohne eigenes „Deutsch“', optionen(beide).length === 2 && optionen(beide).every((o) => !o.includes('Deutsch') && o.includes('Fg.')), optionen(beide))
 pruefe('Weg 1–13 nennt den 01.10., Weg 14–25 den 24.12.', Boolean(optionen(beide)[0]?.includes('01.10.2026') && optionen(beide)[1]?.includes('24.12.2026')), optionen(beide))
+pruefe('die Zeilen nennen ihre Folgen', Boolean(optionen(beide)[0]?.includes('Fg. 1–13') && optionen(beide)[1]?.includes('Fg. 14–25')), optionen(beide))
+
+/* Ein ganz deutscher Weg neben einem offenen: auch er sagt „Deutsch“ selbst. */
+const ganz = optionen(kasten(titel(25, [weg('B0OFFEN', {}), weg('B0GANZ', { dub: true })]), []))
+pruefe('ganz deutsch neben offen: „Deutsch“ an der Zeile', ganz.length === 2 && ganz[1]!.includes('Deutsch'), ganz)
+
+/* Der echte Aufrufer reicht die Folgenzahl durch: Der Anbieter zählt durch (ab 13), der Titel hat 12 Folgen. */
+const durch = optionen(kasten(titel(12, [weg('B0OFFEN', {}), weg('B0S2', { dub: true, dubRanges: [{ from: 1, to: 12, dub: true }] })]), [termin('s2', '2026-05-03', 13, 12)]))
+pruefe('durchgezählte Reihe: die Zeile behält ihr „seit“', Boolean(durch[1]?.includes('seit 03.05.2026')), durch)
 
 const namen = (folgen: number | undefined, von: number, bis: number, termine = TERMINE): string =>
   termineDerFolgen([{ from: von, to: bis, dub: true }], termine, folgen).map((r) => r.slug).join(',')
@@ -73,6 +82,7 @@ pruefe('Folge 14 gehört zu Teil 2', namen(25, 14, 14) === 'teil2', namen(25, 14
 pruefe('Folge 25 gehört zu Teil 2', namen(25, 25, 25) === 'teil2', namen(25, 25, 25))
 pruefe('Folge 26 gehört zu keinem', namen(30, 26, 30) === '', namen(30, 26, 30))
 pruefe('ohne Folgennummer ab 1', namen(25, 1, 1, [termin('a', '2026-10-01', undefined, 13)]) === 'a')
+pruefe('ohne Folgennummer bis zur Folgenzahl', namen(25, 13, 13, [termin('a', '2026-10-01', undefined, 13)]) === 'a')
 pruefe('ohne Folgenzahl nach oben offen', namen(25, 20, 25, [termin('a', '2026-10-01', 14, undefined)]) === 'a')
 pruefe('ohne Bereiche alle', termineDerFolgen(undefined, TERMINE).length === 2 && termineDerFolgen([], TERMINE).length === 2)
 /* Wistoria Staffel 2: der Anbieter zählt durch (13–24), der Titel 1–12. */

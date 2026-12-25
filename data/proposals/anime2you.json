@@ -1,15 +1,50 @@
 {
-  "scrapedAt": "2026-12-24T23:03:41.094Z",
+  "scrapedAt": "2026-12-25T14:03:04.098Z",
   "verworfen": {
-    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 8,
+    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 6,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 15,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
-    "schon in einem Rubrik-Feed gelesen": 6,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 15,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 16,
+    "schon in einem Rubrik-Feed gelesen": 5,
     "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
     "Sprachhinweis älter als 45 Tage": 5
   },
   "proposals": [
+    {
+      "articleTitle": "aniverse kündigt vier neue Simulcasts für Winter 2027 an",
+      "articleUrl": "https://www.anime2you.de/news/1089400/aniverse-vier-neue-winter-2027-simulcasts/",
+      "publishedAt": "2026-12-25",
+      "category": "streaming",
+      "platforms": [
+        "primevideo",
+        "aniverse"
+      ],
+      "dates": [
+        {
+          "month": "2027-01",
+          "context": "igten Titel zusammen. Vier neue Simulcasts Zu den Simulcast-Neustarts im Januar 2027 gehören der Boys-Love-Anime »Aoharu Once More«, der Act"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Disney+ kündigt vier Anime-Neuzugänge für Januar 2027 an",
+      "articleUrl": "https://www.anime2you.de/news/1089249/disney-plus-vier-januar-2027-neuzugaenge/",
+      "publishedAt": "2026-12-25",
+      "category": "streaming",
+      "platforms": [
+        "disneyplus"
+      ],
+      "dates": [
+        {
+          "iso": "2027-01-06",
+          "context": "en wir nachfolgend zusammen. Zwei neue Simulcasts Den Anfang macht am 6. Januar 2027 die sechste Staffel der beliebten Shonen-Serie »Naruto"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
     {
       "articleTitle": "Nur heute: Große »Neue Serien entdecken«-Aktion im AKIBA PASS SHOP",
       "articleUrl": "https://www.anime2you.de/news/1088355/akiba-pass-shop-neue-serien-entdecken-aktion/",
@@ -203,7 +238,8 @@
             "Prime Video"
           ],
           "datum": "2026-12-22",
-          "datumGeschaetzt": true
+          "datumGeschaetzt": true,
+          "seite": "https://www.amazon.de/dp/B0HQZVS8SS"
         },
         {
           "titel": "Durarara!! x2",
@@ -214,7 +250,8 @@
             "Prime Video"
           ],
           "datum": "2026-12-22",
-          "datumGeschaetzt": true
+          "datumGeschaetzt": true,
+          "seite": "https://www.amazon.de/dp/B0HW8TJQ97"
         },
         {
           "titel": "Eromanga Sensei",
@@ -226,10 +263,11 @@
           ],
           "folgen": 12,
           "datum": "2026-12-22",
-          "datumGeschaetzt": true
+          "datumGeschaetzt": true,
+          "seite": "https://www.amazon.de/dp/B0HSCTJDRK"
         }
       ],
-      "sammelGelesen": "2026-12-22"
+      "sammelGelesen": "2026-12-25"
     },
     {
       "articleTitle": "Crunchyroll bringt verschwundene »Demon Slayer«-Synchro zurück",
@@ -465,7 +503,7 @@
           ]
         }
       ],
-      "sammelGelesen": "2026-12-22"
+      "sammelGelesen": "2026-12-25"
     },
     {
       "articleTitle": "Vier Anime-Neuzugänge ab sofort bei aniverse verfügbar",
@@ -488,8 +526,10 @@
             "aniverse"
           ],
           "folgen": 12,
+          "rueckkehr": true,
           "datum": "2026-12-21",
-          "datumGeschaetzt": true
+          "datumGeschaetzt": true,
+          "seite": "https://www.amazon.de/dp/B0FCWMWL9P"
         },
         {
           "titel": "Gunslinger Girl: Il Teatrino",
@@ -499,7 +539,8 @@
             "aniverse"
           ],
           "datum": "2026-12-21",
-          "datumGeschaetzt": true
+          "datumGeschaetzt": true,
+          "seite": "https://www.amazon.de/dp/B0G1KJL6FL"
         },
         {
           "titel": "Motto To Love-Ru: Trouble",
@@ -509,8 +550,10 @@
             "aniverse"
           ],
           "folgen": 12,
+          "rueckkehr": true,
           "datum": "2026-12-21",
-          "datumGeschaetzt": true
+          "datumGeschaetzt": true,
+          "seite": "https://www.amazon.de/dp/B0B8QBQCBZ"
         },
         {
           "titel": "The Irregular at Magic High School",
@@ -521,11 +564,13 @@
             "aniverse"
           ],
           "folgen": 13,
+          "rueckkehr": true,
           "datum": "2026-12-21",
-          "datumGeschaetzt": true
+          "datumGeschaetzt": true,
+          "seite": "https://www.amazon.de/dp/B0DPZW2L8B"
         }
       ],
-      "sammelGelesen": "2026-12-22"
+      "sammelGelesen": "2026-12-25"
     },
     {
       "articleTitle": "Isekai-Anime »From Far Away« erhält eine Fortsetzung + Trailer",
@@ -696,7 +741,8 @@
           "woechentlich": false,
           "stream": [
             "aniverse"
-          ]
+          ],
+          "seite": "https://www.amazon.de/dp/B0DGGZSKRM"
         },
         {
           "titel": "GROTESQQQUE",
@@ -873,7 +919,7 @@
           "stream": []
         }
       ],
-      "sammelGelesen": "2026-12-22"
+      "sammelGelesen": "2026-12-25"
     },
     {
       "articleTitle": "TV-Guide: Anime im deutschen Fernsehen in KW 52/2026",
@@ -1398,7 +1444,8 @@
           "stream": [
             "Crunchyroll",
             "Prime Video"
-          ]
+          ],
+          "seite": "https://www.amazon.de/dp/B0HK7ZPP34"
         },
         {
           "titel": "I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too",
@@ -1410,7 +1457,8 @@
             "Prime Video"
           ],
           "terminOffen": true,
-          "datum": "2027-01-10"
+          "datum": "2027-01-10",
+          "seite": "https://www.amazon.de/dp/B0CNSDBXHP"
         },
         {
           "titel": "I Lost My Adventurer’s License, but It’s Fine Because I Have an Adorable Daughter Now",
@@ -1442,7 +1490,8 @@
             "Crunchyroll",
             "Prime Video"
           ],
-          "terminOffen": true
+          "terminOffen": true,
+          "seite": "https://www.amazon.de/dp/B0FC21BHP2"
         },
         {
           "titel": "Magical Buffs: The Support Caster is Stronger Than He Realized!",
@@ -1462,7 +1511,8 @@
             "Prime Video"
           ],
           "terminOffen": true,
-          "datum": "2027-01-05"
+          "datum": "2027-01-05",
+          "seite": "https://www.amazon.de/dp/B0GVJHHMC9"
         },
         {
           "titel": "Mashle: Magic and Muscles",
@@ -1485,7 +1535,8 @@
             "Crunchyroll",
             "Prime Video"
           ],
-          "datum": "2027-01-05"
+          "datum": "2027-01-05",
+          "seite": "https://www.amazon.de/dp/B0D75VVB81"
         },
         {
           "titel": "Mercedes and the Waning Moon",
@@ -1525,7 +1576,8 @@
             "Prime Video"
           ],
           "terminOffen": true,
-          "datum": "2027-01-09"
+          "datum": "2027-01-09",
+          "seite": "https://www.amazon.de/dp/B0FTGLMFP3"
         },
         {
           "titel": "Otherworldly Munchkin: Let’s Speedrun the Dungeon with Only 1 HP!",
@@ -1565,7 +1617,8 @@
             "Prime Video"
           ],
           "terminOffen": true,
-          "datum": "2027-01-10"
+          "datum": "2027-01-10",
+          "seite": "https://www.amazon.de/dp/B0D8KXPF79"
         },
         {
           "titel": "Shin Oishinbo",
@@ -1584,7 +1637,8 @@
             "Prime Video"
           ],
           "terminOffen": true,
-          "datum": "2027-01-13"
+          "datum": "2027-01-13",
+          "seite": "https://www.amazon.de/dp/B0CY473TH2"
         },
         {
           "titel": "Spirit Circle",
@@ -1624,7 +1678,8 @@
             "Crunchyroll",
             "Prime Video"
           ],
-          "datum": "2027-01-02"
+          "datum": "2027-01-02",
+          "seite": "https://www.amazon.de/dp/B0H5NCNR4Q"
         },
         {
           "titel": "The Diary of a Middle-Aged Sage’s Carefree Life in Another World",
@@ -1686,7 +1741,8 @@
             "Prime Video"
           ],
           "terminOffen": true,
-          "datum": "2027-01-13"
+          "datum": "2027-01-13",
+          "seite": "https://www.amazon.de/dp/B0CGL19393"
         },
         {
           "titel": "Though I Am an Inept Villainess",
@@ -1697,7 +1753,8 @@
             "Crunchyroll",
             "Prime Video"
           ],
-          "datum": "2027-01-10"
+          "datum": "2027-01-10",
+          "seite": "https://www.amazon.de/dp/B0H83722NW"
         },
         {
           "titel": "Welcome to Demon School! Iruma-kun: IruMafia Edition",
@@ -1715,7 +1772,7 @@
           "datum": "2027-01-09"
         }
       ],
-      "sammelGelesen": "2026-12-22"
+      "sammelGelesen": "2026-12-25"
     },
     {
       "articleTitle": "Crunchyroll zeigt 14 Anime-Neustarts im Winter 2027 auf Deutsch",
@@ -1937,7 +1994,7 @@
           ]
         }
       ],
-      "sammelGelesen": "2026-12-22"
+      "sammelGelesen": "2026-12-25"
     },
     {
       "articleTitle": "TV-Guide: Anime im deutschen Fernsehen in KW 51/2026",
@@ -4115,7 +4172,7 @@
           "edition": "limited-edition"
         }
       ],
-      "discGelesen": "2026-12-22"
+      "discGelesen": "2026-12-25"
     },
     {
       "articleTitle": "Fast 500 Produkte: Große 3-für-2-Aktion bei Anime Planet endet bald",

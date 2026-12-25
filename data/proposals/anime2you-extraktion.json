@@ -2678,6 +2678,11 @@
       "am": "2026-11-30",
       "vorschlaege": 0
     },
+    "1078838": {
+      "am": "2026-12-25",
+      "vorschlaege": 0,
+      "grund": "Merchandise ohne Preisaktion, nur Japan-Versand"
+    },
     "1078891": {
       "am": "2026-12-18",
       "vorschlaege": 1
@@ -3465,6 +3470,11 @@
     "1083607": {
       "am": "2026-12-11",
       "vorschlaege": 1
+    },
+    "1083638": {
+      "am": "2026-12-25",
+      "vorschlaege": 0,
+      "grund": "Merchandise ohne Preisaktion, US-Shop"
     },
     "1083682": {
       "am": "2026-12-11",
@@ -4264,6 +4274,11 @@
       "vorschlaege": 0,
       "uebersprungen": "kein Deutschland-Bezug"
     },
+    "1088492": {
+      "am": "2026-12-25",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
     "1088521": {
       "am": "2026-12-22",
       "vorschlaege": 0,
@@ -4366,6 +4381,11 @@
       "vorschlaege": 0,
       "grund": "nur japanischer Sendeplan, kein Deutschland-Termin"
     },
+    "1089008": {
+      "am": "2026-12-25",
+      "vorschlaege": 0,
+      "grund": "Trivia zum japanischen Kinoplakat, kein Deutschland-Bezug"
+    },
     "1089010": {
       "am": "2026-12-23",
       "vorschlaege": 1
@@ -4382,6 +4402,10 @@
       "am": "2026-12-23",
       "vorschlaege": 0,
       "uebersprungen": "kein Deutschland-Bezug"
+    },
+    "1089130": {
+      "am": "2026-12-25",
+      "vorschlaege": 1
     },
     "1089151": {
       "am": "2026-12-23",
@@ -4409,6 +4433,10 @@
     "1089236": {
       "am": "2026-12-24",
       "vorschlaege": 1
+    },
+    "1089249": {
+      "am": "2026-12-25",
+      "vorschlaege": 4
     },
     "1089273": {
       "am": "2026-12-24",
@@ -4438,6 +4466,25 @@
     },
     "1089348": {
       "am": "2026-12-24",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
+    "1089400": {
+      "am": "2026-12-25",
+      "vorschlaege": 4
+    },
+    "1089401": {
+      "am": "2026-12-25",
+      "vorschlaege": 0,
+      "grund": "nur bestehende Verfügbarkeit bei Crunchyroll/Netflix genannt, kein neuer Termin"
+    },
+    "1089405": {
+      "am": "2026-12-25",
+      "vorschlaege": 0,
+      "grund": "nur japanischer Markt (Fast-Food-Aktion)"
+    },
+    "1089433": {
+      "am": "2026-12-25",
       "vorschlaege": 0,
       "uebersprungen": "kein Deutschland-Bezug"
     }
@@ -32450,6 +32497,219 @@
       "quelle": "https://www.anime2you.de/news/1089212/grotesqqque-ab-sofort-auf-netflix/",
       "veroeffentlicht": "2026-12-24",
       "gelesenAm": "2026-12-24"
+    },
+    {
+      "titel": "Akane-banashi",
+      "zitat": "»Akane-banashi« – Staffel 2 Start: 10. Januar 2027 Sprache: Japanisch (UT)",
+      "art": "start",
+      "sprache": "omu",
+      "plattform": "aniverse",
+      "datum": "2027-01-10",
+      "uhrzeit": null,
+      "anbieter": "aniverse",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Sonntag",
+      "warnungen": [
+        "anbieter „aniverse“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „aniverse“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1089400",
+      "artikel": "aniverse kündigt vier neue Simulcasts für Winter 2027 an",
+      "quelle": "https://www.anime2you.de/news/1089400/aniverse-vier-neue-winter-2027-simulcasts/",
+      "veroeffentlicht": "2026-12-25",
+      "gelesenAm": "2026-12-25"
+    },
+    {
+      "titel": "Aoharu Once More",
+      "zitat": "»Aoharu Once More« Start: 7. Januar 2027 Sprache: Japanisch (UT)",
+      "art": "start",
+      "sprache": "omu",
+      "plattform": "aniverse",
+      "datum": "2027-01-07",
+      "uhrzeit": null,
+      "anbieter": "aniverse",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "anbieter „aniverse“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „aniverse“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1089400",
+      "artikel": "aniverse kündigt vier neue Simulcasts für Winter 2027 an",
+      "quelle": "https://www.anime2you.de/news/1089400/aniverse-vier-neue-winter-2027-simulcasts/",
+      "veroeffentlicht": "2026-12-25",
+      "gelesenAm": "2026-12-25"
+    },
+    {
+      "titel": "Giant Ojosama",
+      "zitat": "»Giant Ojosama« Start: 12. Januar 2027 Sprache: Japanisch (UT)",
+      "art": "start",
+      "sprache": "omu",
+      "plattform": "aniverse",
+      "datum": "2027-01-12",
+      "uhrzeit": null,
+      "anbieter": "aniverse",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Dienstag",
+      "warnungen": [
+        "anbieter „aniverse“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „aniverse“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1089400",
+      "artikel": "aniverse kündigt vier neue Simulcasts für Winter 2027 an",
+      "quelle": "https://www.anime2you.de/news/1089400/aniverse-vier-neue-winter-2027-simulcasts/",
+      "veroeffentlicht": "2026-12-25",
+      "gelesenAm": "2026-12-25"
+    },
+    {
+      "titel": "MURCIÉLAGO",
+      "zitat": "»MURCIÉLAGO« Start: 9. Januar 2027 Sprache: Japanisch (UT)",
+      "art": "start",
+      "sprache": "omu",
+      "plattform": "aniverse",
+      "datum": "2027-01-09",
+      "uhrzeit": null,
+      "anbieter": "aniverse",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Samstag",
+      "warnungen": [
+        "anbieter „aniverse“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „aniverse“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1089400",
+      "artikel": "aniverse kündigt vier neue Simulcasts für Winter 2027 an",
+      "quelle": "https://www.anime2you.de/news/1089400/aniverse-vier-neue-winter-2027-simulcasts/",
+      "veroeffentlicht": "2026-12-25",
+      "gelesenAm": "2026-12-25"
+    },
+    {
+      "titel": "Die Tagebücher der Apothekerin: Der Schatz einer verstorbenen Dame",
+      "zitat": "Der Original-Film »Die Tagebücher der Apothekerin: Der Schatz einer verstorbenen Dame« läuft seit dem 11. Dezember 2026 in den japanischen Kinos und kommt am 30. März 2027 mit deutscher Synchronisation sowie im Originalton mit deutschen Untertiteln in die deutschen Lichtspielhäuser.",
+      "art": "kino",
+      "sprache": "deutsch+omu",
+      "plattform": "kino",
+      "datum": "2027-03-30",
+      "uhrzeit": null,
+      "anbieter": null,
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Dienstag",
+      "warnungen": [],
+      "artikelId": "1089130",
+      "artikel": "Titelsong des »Apothekerin«-Films sorgt für historischen Rekord",
+      "quelle": "https://www.anime2you.de/news/1089130/apothekerin-film-titelsong-historischer-rekord/",
+      "veroeffentlicht": "2026-12-25",
+      "gelesenAm": "2026-12-25"
+    },
+    {
+      "titel": "Naruto Shippuden",
+      "zitat": "6. Januar: »Naruto Shippuden« – Staffel 6 Episoden: 65 (Folge 284 bis 348) Sprache: Deutsch, Japanisch (UT)",
+      "art": "start",
+      "sprache": "deutsch+omu",
+      "plattform": "disneyplus",
+      "datum": "2027-01-06",
+      "uhrzeit": null,
+      "anbieter": "Disney+",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "284–348",
+      "unsicher": null,
+      "wochentag": "Mittwoch",
+      "warnungen": [
+        "anbieter „Disney+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „disney+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1089249",
+      "artikel": "Disney+ kündigt vier Anime-Neuzugänge für Januar 2027 an",
+      "quelle": "https://www.anime2you.de/news/1089249/disney-plus-vier-januar-2027-neuzugaenge/",
+      "veroeffentlicht": "2026-12-25",
+      "gelesenAm": "2026-12-25"
+    },
+    {
+      "titel": "Though I Am an Inept Villainess",
+      "zitat": "10. Januar: »Though I Am an Inept Villainess« – Part 2 Episoden: Noch nicht bekannt Sprache: Japanisch (UT)",
+      "art": "start",
+      "sprache": "omu",
+      "plattform": "disneyplus",
+      "datum": "2027-01-10",
+      "uhrzeit": null,
+      "anbieter": "Disney+",
+      "sender": null,
+      "wochentage": "Sonntag",
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Sonntag",
+      "warnungen": [
+        "anbieter „Disney+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „disney+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1089249",
+      "artikel": "Disney+ kündigt vier Anime-Neuzugänge für Januar 2027 an",
+      "quelle": "https://www.anime2you.de/news/1089249/disney-plus-vier-januar-2027-neuzugaenge/",
+      "veroeffentlicht": "2026-12-25",
+      "gelesenAm": "2026-12-25"
+    },
+    {
+      "titel": "Gachiakuta",
+      "zitat": "18. Januar: »Gachiakuta« – Part 2 Episoden: 13 bis 24 (komplett) Sprache: Deutsch, Japanisch (UT)",
+      "art": "start",
+      "sprache": "deutsch+omu",
+      "plattform": "disneyplus",
+      "datum": "2027-01-18",
+      "uhrzeit": null,
+      "anbieter": "Disney+",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "13–24",
+      "unsicher": null,
+      "wochentag": "Montag",
+      "warnungen": [
+        "anbieter „Disney+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „disney+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1089249",
+      "artikel": "Disney+ kündigt vier Anime-Neuzugänge für Januar 2027 an",
+      "quelle": "https://www.anime2you.de/news/1089249/disney-plus-vier-januar-2027-neuzugaenge/",
+      "veroeffentlicht": "2026-12-25",
+      "gelesenAm": "2026-12-25"
+    },
+    {
+      "titel": "The Fable",
+      "zitat": "TBA: »The Fable« – Staffel 2 Episoden: Noch nicht bekannt Sprache: Japanisch (UT) Hinweis: Deutschland-Start am 9. Januar 2027 noch unbestätigt",
+      "art": "start",
+      "sprache": "omu",
+      "plattform": "disneyplus",
+      "datum": "2027-01-09",
+      "uhrzeit": null,
+      "anbieter": "Disney+",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": "Artikel nennt 9. Januar 2027 als Deutschland-Start, aber ausdrücklich als noch unbestätigt.",
+      "wochentag": "Samstag",
+      "warnungen": [
+        "anbieter „Disney+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „disney+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1089249",
+      "artikel": "Disney+ kündigt vier Anime-Neuzugänge für Januar 2027 an",
+      "quelle": "https://www.anime2you.de/news/1089249/disney-plus-vier-januar-2027-neuzugaenge/",
+      "veroeffentlicht": "2026-12-25",
+      "gelesenAm": "2026-12-25"
     }
   ]
 }

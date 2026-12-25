@@ -12,6 +12,10 @@
   { "name": "joyn: kostenlos trotz Abo", "datei": "pipeline/bau/cartoon-joyn.ts", "suche": "angebote.every(kostenlos) &&", "ersetze": "angebote.some(kostenlos) &&", "tests": ["npx tsx pipeline/check-cartoon-kandidaten.ts"] },
   { "name": "lücke: kyrillischer Name deckt", "datei": "pipeline/lib/cartoon-luecke.ts", "suche": "titelSchluessel(n).length > 1 &&", "ersetze": "true &&", "tests": ["npx tsx pipeline/check-cartoon-luecke.ts"] },
   { "name": "lücke: Japanisch nicht ausgeschlossen", "datei": "pipeline/lib/cartoon-luecke.ts", "suche": "return 'Anime-Sprache'", "ersetze": "return undefined", "tests": ["npx tsx pipeline/check-cartoon-luecke.ts"] },
+  { "name": "lücke: ohne Antwort nicht gezählt", "datei": "pipeline/lib/cartoon-luecke.ts", "suche": "if (!daten) ohneAntwort++", "ersetze": "", "tests": ["npx tsx pipeline/check-cartoon-luecke.ts"] },
+  { "name": "lücke: Fund bleibt zugleich ausgeschlossen", "datei": "pipeline/lib/cartoon-luecke.ts", "suche": "for (const id of fehlt.keys()) ausgeschlossen.delete(id)", "ersetze": "", "tests": ["npx tsx pipeline/check-cartoon-luecke.ts"] },
+  { "name": "lücke: nur die erste Seite", "datei": "pipeline/lib/cartoon-luecke.ts", "suche": "if (seite >= (daten.total_pages ?? seite)) break", "ersetze": "break", "tests": ["npx tsx pipeline/check-cartoon-luecke.ts"] },
+  { "name": "lücke: Start heute gilt als gestartet", "datei": "pipeline/lib/cartoon-luecke.ts", "suche": "t.first_air_date < heute", "ersetze": "t.first_air_date <= heute", "tests": ["npx tsx pipeline/check-cartoon-luecke.ts"] },
   { "name": "zwilling: Handzuordnung wirkungslos", "datei": "pipeline/lib/cartoon-zwilling.ts", "suche": "if (hand) {", "ersetze": "if (false) {", "tests": ["npx tsx pipeline/check-cartoon-zwilling.ts"] },
   { "name": "bau: doppelte Ankündigungen nicht entfernt", "datei": "pipeline/bau/nebendateien.ts", "suche": "ohneDoppelteAnkuendigung(Object.values(roh).filter(hatAufnahmeBeleg))", "ersetze": "Object.values(roh).filter(hatAufnahmeBeleg)", "tests": ["npx tsx pipeline/check-cartoon-aufnahme-bau.ts"] }
 ]

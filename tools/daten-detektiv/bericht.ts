@@ -3,20 +3,19 @@
  */
 import { EINSTUFUNG, hebel } from './einstufung.ts'
 import type { Regel } from './regel.ts'
+import { akKarte, animeSlugs, seitenOrt } from '../../pipeline/lib/titel-link.ts'
 
-const SEITE = 'https://anime-kalender.de'
-
-function ortLink(ort?: string): string {
-  if (!ort) return ''
-  const url = ort.startsWith('/') ? `${SEITE}${ort}` : ort
-  return ` [↗](${url})`
+/** Titelseiten heißen auf der Seite nach der eigenen Kennung, die Regeln kennen Name und AniList-Kennung. */
+function echteAdresse(): (ort: string) => string {
+  const anime = animeSlugs()
+  return (ort) => seitenOrt(ort, anime, akKarte())
 }
 
 export function sortiertNachHebel(regeln: Regel[]): Regel[] {
   return [...regeln].sort((a, b) => hebel(b.id) - hebel(a.id) || b.treffer.length - a.treffer.length)
 }
 
-export function markdown(regeln: Regel[], stand: string, heute: string, proRegel = 8): string {
+export function markdown(regeln: Regel[], stand: string, heute: string, proRegel = 8, adresse = echteAdresse()): string {
   const z: string[] = [`# Daten-Detektiv — Funde vom ${heute}`, '', `Datensatz-Stand: ${stand}. Sortiert nach Hebel (Nutzerwirkung × Sicherheit), dann Trefferzahl. Jede Regel: wie viele Einheiten geprüft, wie viele Treffer.`, '']
   z.push('| Regel | Hebel | Empf. | Treffer | geprüft | Was ein Besucher Falsches sähe |', '|---|---|---|---|---|---|')
   for (const r of sortiertNachHebel(regeln)) {
@@ -28,7 +27,7 @@ export function markdown(regeln: Regel[], stand: string, heute: string, proRegel
     if (!r.treffer.length) continue
     z.push(`## ${r.id} ${r.name} — ${r.treffer.length} Treffer`, '')
     if (EINSTUFUNG[r.id]?.stichprobe) z.push(`Stichprobe: ${EINSTUFUNG[r.id].stichprobe}`, '')
-    for (const t of r.treffer.slice(0, proRegel)) z.push(`- ${t.text}${ortLink(t.ort)}`)
+    for (const t of r.treffer.slice(0, proRegel)) z.push(`- ${t.text}${t.ort ? ` [↗](${adresse(t.ort)})` : ''}`)
     if (r.treffer.length > proRegel) z.push(`- … und ${r.treffer.length - proRegel} weitere (vollständig im JSON)`)
     z.push('')
   }

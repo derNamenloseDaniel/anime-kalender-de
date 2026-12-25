@@ -1,24 +1,25 @@
 import { writeText } from './util.ts'
+import { akKarte, titelVerweis, type AkKarte } from './titel-link.ts'
 import type { Staffel0Eintrag, Staffel0Urteil } from './tmdb-staffel0.ts'
 import type { Staffel0Kandidat } from './tmdb-staffel0-kandidaten.ts'
 
 const DATEI = 'daniel-zum-abarbeiten/listen/tmdb-staffel0-unsicher.md'
 const zelle = (s: string): string => s.replace(/\|/g, '/').replace(/\s+/g, ' ')
 
-function zeile(k: Staffel0Kandidat, u: Staffel0Urteil): string {
+function zeile(k: Staffel0Kandidat, u: Staffel0Urteil, karte: AkKarte): string {
   const t = u.treffer!
   const m = t.merkmale
   const name = zelle(k.titel.namen.find(Boolean) ?? String(k.id))
   const tmdb = `[tv/${t.serie}/season/0](https://www.themoviedb.org/tv/${t.serie}/season/0) Folge ${t.e}`
   const werte = `${m.tage >= 0 ? '+' : ''}${m.tage} Tage, Länge ${m.laenge === null ? '–' : `±${m.laenge} min`}, Name ${m.name ? 'gleich' : 'anders'}`
-  return `| [${name}](https://anime-kalender.de/#/woche?t=${k.id}) | ${k.titel.start} | ${tmdb} | ${werte} | ${zelle(u.grund)} |`
+  return `| ${titelVerweis(name, k.id, karte, 'woche')} | ${k.titel.start} | ${tmdb} | ${werte} | ${zelle(u.grund)} |`
 }
 
 /**
  * Die Prüfliste zum Nachsehen von Hand: Titel mit einer nahen, aber nicht tragenden Folge der Staffel 0 (nie automatisch zugeordnet), dazu die, bei denen zwei Titel
  * dieselbe Folge träfen. Titel ganz ohne Folge (`kein`) stehen nicht darin. Lokal, nicht im Repo, wie die übrigen Listen unter `daniel-zum-abarbeiten/listen/`.
  */
-export function staffel0ListeText(kandidaten: Staffel0Kandidat[], offen: Map<number, Staffel0Urteil>, doppelt: Set<string>, eintraege: Record<string, Staffel0Eintrag>): string {
+export function staffel0ListeText(kandidaten: Staffel0Kandidat[], offen: Map<number, Staffel0Urteil>, doppelt: Set<string>, eintraege: Record<string, Staffel0Eintrag>, karte: AkKarte = akKarte()): string {
   const unsicher = kandidaten.filter((k) => offen.get(k.id)?.stufe === 'unsicher')
   return [
     '# TMDB-Staffel 0: unsichere Treffer',
@@ -28,7 +29,7 @@ export function staffel0ListeText(kandidaten: Staffel0Kandidat[], offen: Map<num
     '',
     '| Titel | Start | TMDB | Werte | Grund |',
     '|---|---|---|---|---|',
-    ...unsicher.map((k) => zeile(k, offen.get(k.id)!)),
+    ...unsicher.map((k) => zeile(k, offen.get(k.id)!, karte)),
     '',
   ].join('\n')
 }

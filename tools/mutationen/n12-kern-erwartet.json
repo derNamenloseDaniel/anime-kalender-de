@@ -1,0 +1,7 @@
+[
+  {"name":"alte Lage: Phase 13 gleicht die Erwartung nicht an","aenderungen":[{"datei":"pipeline/bau/13-schreiben.ts","suche":"gleicheKernErwartetAn(ausgeliefert)\n","ersetze":"\n"}],"tests":["npx tsx pipeline/check-kern-erwartet.ts"]},
+  {"name":"Auslieferung ohne Rückgabe der Erwartung (leere Liste)","aenderungen":[{"datei":"pipeline/bau/13-3-listen.ts","suche":"return ausgeliefert as unknown as Title[]","ersetze":"return []"}],"tests":["npx tsx pipeline/check-kern-erwartet.ts"]},
+  {"name":"Zeilen ohne Erwartung verlieren ihre Ankündigung","aenderungen":[{"datei":"pipeline/bau/13-5-kern-erwartet.ts","suche":"if (!ankuendigung) return t\n","ersetze":""}],"tests":["npx tsx pipeline/check-kern-erwartet.ts"]},
+  {"name":"Kern wird nicht geschrieben","aenderungen":[{"datei":"pipeline/bau/13-5-kern-erwartet.ts","suche":"writeJson(`${OUT}/titles-core.json`, kern)","ersetze":""}],"tests":["npx tsx pipeline/check-kern-erwartet.ts"]},
+  {"name":"nur die erste Zeile wird ergänzt","aenderungen":[{"datei":"pipeline/bau/13-5-kern-erwartet.ts","suche":"if (!ankuendigung) return t","ersetze":"if (!ankuendigung || geaendert) return t"}],"tests":["npx tsx pipeline/check-kern-erwartet.ts"]}
+]

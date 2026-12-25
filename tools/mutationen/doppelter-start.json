@@ -26,5 +26,6 @@
   {"name": "Kanalname aus der Kennung", "datei": "pipeline/bau/doppelter-start.ts", "suche": "PLATFORMS[r.platform].name", "ersetze": "r.platform", "tests": ["npx tsx pipeline/check-doppelter-start.ts"]},
   {"name": "Zusammenlegung wird nicht gemerkt", "datei": "pipeline/bau/doppelter-start.ts", "suche": "zusammengelegteTermine.add(r.slug)", "ersetze": "void 0", "tests": ["npx tsx pipeline/check-doppelter-start-ablauf.ts"]},
   {"name": "Verlauf behält die zusammengelegte Kennung", "datei": "pipeline/lib/news-verlauf.ts", "suche": "delete verlauf[release]\n    delete vergangen", "ersetze": "delete vergangen", "tests": ["npx tsx pipeline/check-doppelter-start-ablauf.ts"]},
-  {"name": "abgelöste Fassung der zusammengelegten bleibt", "datei": "pipeline/lib/news-verlauf.ts", "suche": "    delete vergangen[release]\n  }\n\n  for", "ersetze": "  }\n\n  for", "tests": ["npx tsx pipeline/check-doppelter-start-ablauf.ts"]}
+  {"name": "abgelöste Fassung der zusammengelegten bleibt", "datei": "pipeline/lib/news-verlauf.ts", "suche": "    delete vergangen[release]\n  }\n\n  for", "ersetze": "  }\n\n  for", "tests": ["npx tsx pipeline/check-doppelter-start-ablauf.ts"]},
+  { "name": "fehlende Folgennummer zählt nicht als Folge 1", "datei": "pipeline/bau/doppelter-start.ts", "suche": "firstEpisodeNumber ?? 1}", "ersetze": "firstEpisodeNumber ?? 0}", "tests": ["npx tsx pipeline/check-doppelter-start.ts"] }
 ]

@@ -52,6 +52,7 @@ fall('Aniverse ohne Adresse ist der Prime-Kanal Aniverse (vor dem Abschluss)', (
 fall('Aniverse mit eigener Adresse bleibt ein eigener Zugang', () => bleiben(roh({ platformUrl: 'https://example.de/seite' }), geschaetzt()), beide)
 fall('Aniverse ist nicht der Kanal ADN', () => bleiben(roh(), geschaetzt({ kanal: 'ADN' })), beide)
 fall('spätere Folgen sind ein eigener Start', () => bleiben(belegt(), geschaetzt({ schedule: { firstEpisodeDate: '2026-12-21', estimated: true, firstEpisodeNumber: 14 } })), beide)
+fall('ausdrücklich Folge 1 ist derselbe Start', () => bleiben(belegt(), geschaetzt({ schedule: { firstEpisodeDate: '2026-12-21', estimated: true, firstEpisodeNumber: 1 } })), ['belegt'])
 fall('Wochentakt bleibt', () => bleiben(belegt(), geschaetzt({ releaseType: 'weekly' })), beide)
 fall('ein Handtermin mit Schätzung bleibt', () => bleiben(belegt(), geschaetzt({ automatisch: false })), beide)
 fall('belegter Tag nach der Meldung: kein Zwilling', () => bleiben(belegt({}, '2026-12-22'), geschaetzt()), beide)

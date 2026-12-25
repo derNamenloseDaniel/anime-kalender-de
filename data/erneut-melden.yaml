@@ -236,7 +236,6 @@
 - { anilistId: 20938, platform: primevideo, seit: '2026-09-27', grund: "Alter Beleg „deutsch“ ohne Folgenangabe, Rohdaten fehlen — Folgen einzeln melden (Stufe 4)" }
 - { anilistId: 20944, platform: primevideo, seit: '2026-09-27', grund: "Alter Beleg „deutsch“ ohne Folgenangabe, Rohdaten fehlen — Folgen einzeln melden (Stufe 4)" }
 - { anilistId: 20964, platform: primevideo, seit: '2026-09-27', grund: "Alter Beleg „deutsch“ ohne Folgenangabe, Rohdaten fehlen — Folgen einzeln melden (Stufe 4)" }
-- { anilistId: 21003, platform: primevideo, seit: '2026-09-27', grund: "Alter Beleg „deutsch“ ohne Folgenangabe, Rohdaten fehlen — Folgen einzeln melden (Stufe 4)" }
 - { anilistId: 21055, platform: primevideo, seit: '2026-09-27', grund: "Alter Beleg „deutsch“ ohne Folgenangabe, Rohdaten fehlen — Folgen einzeln melden (Stufe 4)" }
 - { anilistId: 21058, platform: primevideo, seit: '2026-09-27', grund: "Alter Beleg „deutsch“ ohne Folgenangabe, Rohdaten fehlen — Folgen einzeln melden (Stufe 4)" }
 - { anilistId: 21078, platform: primevideo, seit: '2026-09-27', grund: "Alter Beleg „deutsch“ ohne Folgenangabe, Rohdaten fehlen — Folgen einzeln melden (Stufe 4)" }
@@ -512,7 +511,6 @@
 - { anilistId: 20725, platform: primevideo, seit: '2026-10-13', grund: "Kanal-Nachmessung: altes Ja nur aus Amazons Kanal-Angabe, ohne Gegenprobe mit Deutsch (12.10.2026)", kanal: true, vorrang: 2 }
 - { anilistId: 20913, platform: primevideo, seit: '2026-10-13', grund: "Kanal-Nachmessung: altes Ja nur aus Amazons Kanal-Angabe, ohne Gegenprobe mit Deutsch (12.10.2026)", kanal: true, vorrang: 2 }
 - { anilistId: 20944, platform: primevideo, seit: '2026-10-13', grund: "Kanal-Nachmessung: altes Ja nur aus Amazons Kanal-Angabe, ohne Gegenprobe mit Deutsch (12.10.2026)", kanal: true, vorrang: 2 }
-- { anilistId: 21003, platform: primevideo, seit: '2026-10-13', grund: "Kanal-Nachmessung: altes Ja nur aus Amazons Kanal-Angabe, ohne Gegenprobe mit Deutsch (12.10.2026)", kanal: true, vorrang: 2 }
 - { anilistId: 21175, platform: primevideo, seit: '2026-10-13', grund: "Kanal-Nachmessung: altes Ja nur aus Amazons Kanal-Angabe, ohne Gegenprobe mit Deutsch (12.10.2026)", kanal: true, vorrang: 2 }
 - { anilistId: 21518, platform: primevideo, seit: '2026-10-13', grund: "Kanal-Nachmessung: altes Ja nur aus Amazons Kanal-Angabe, ohne Gegenprobe mit Deutsch (12.10.2026)", kanal: true, vorrang: 2 }
 - { anilistId: 21699, platform: primevideo, seit: '2026-10-13', grund: "Kanal-Nachmessung: altes Ja nur aus Amazons Kanal-Angabe, ohne Gegenprobe mit Deutsch (12.10.2026)", kanal: true, vorrang: 2 }

@@ -19,7 +19,7 @@ function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
 const roh = (id: number, titleDe: string) => ({ id, titleDe, titleEn: titleDe, genres: [], anbieterDe: [] }) as unknown as CartoonEintrag
 const liste = alteAdressen({
   zusammengefuehrt: [[11, 12], [13, 14]],
-  cartoonsMitTermin: [[-900005, 'mit-termin-900005']],
+  cartoonsMitTermin: [[-900005, 'mit-termin-900005'], [-900006, 'seite-fehlt-900006']],
   cartoonUmzug: [[-900001, 500001], [-900002, 500002], [-900003, 500003], [-900004, 500004]],
   cartoons: { '-900001': roh(-900001, 'Häfen Kampf'), '-900002': roh(-900002, 'Ohne Seite'), '-900003': roh(-900003, 'Kette') },
   fruehere: [[-900001, 'h-fen-kampf-900001'], [-900004, 'nur-frueher-900004']],
@@ -55,7 +55,13 @@ pruefe('umgezogener Cartoon, Anime ohne Seite: Panel', zumPanel('ohne-seite-9000
 pruefe('Anime-Kennung inzwischen zusammengeführt: gleich zum Nachfolger', zumPanel('kette-900003', 14), seite('kette-900003'))
 pruefe('ohne Rohdaten gilt nur die frühere Adresse', zumPanel('nur-frueher-900004', 24), seite('nur-frueher-900004'))
 pruefe('Cartoon mit Termin: Kennung führt zur Seite mit Namen', zurSeite('-900005', 'mit-termin-900005'), seite('-900005'))
-pruefe('Zählung: 4 zur Seite, 4 zum Panel', zahl.seite === 4 && zahl.panel === 4, zahl)
+pruefe('Cartoon mit Termin ohne Seite: Panel mit seiner Kennung', zumPanel('-900006', -900006), seite('-900006'))
+pruefe('Zählung: 4 zur Seite, 5 zum Panel', zahl.seite === 4 && zahl.panel === 5, zahl)
+
+const frisch = mkdtempSync(join(tmpdir(), 'umleitungen-neu-'))
+schreibeUmleitungen(frisch, [{ von: '1', ak: 2, adresse: '2' }], new Set())
+pruefe('ohne Ordner t/: er entsteht', existsSync(join(frisch, 't/1/index.html')))
+rmSync(frisch, { recursive: true, force: true })
 
 const vorher = seite('12')
 const belegt = schreibeUmleitungen(dist, [{ von: '12', ak: 21, adresse: '21' }], seiten)

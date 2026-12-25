@@ -25,7 +25,7 @@ const umfeld = { aehnlichHtml: '', krumenHtml: '', krumenJsonLd: '' } as unknown
 const geschwister = [
   release('probe-netflix', 'Ausgabe Anbieter', 'netflix', { releaseType: 'weekly', platformUrl: 'https://www.netflix.com/title/900001' }),
   release('probe-vol1', 'Ausgabe Shop', 'disc', { buyUrl: 'https://shop.example/vol1?a=1&b=2', platformUrl: 'https://anbieter.example/seite' }),
-  release('probe-vol2', 'Ausgabe ohne Adresse', 'disc'),
+  release('probe-vol2', 'Ausgabe ohne Adresse', 'disc', { edition: 'Sammelbox' }),
   release('probe-suche', 'Ausgabe nur Suche', 'disc', { buyUrl: 'https://shop.example/suche?q=probe' }),
   release('probe-tv', 'Ausgabe im TV', 'tv'),
 ]
@@ -43,6 +43,9 @@ pruefe('ohne Adresse: Text ohne Link', links(zeilen[2]).length === 0 && !!zeilen
 pruefe('eine Suchadresse wird nie verlinkt', links(zeilen[3]).length === 0, zeilen[3])
 pruefe('bei TV führt die Zeile nicht auf die Meldung als „Ausgabe“', links(zeilen[4]).length === 0, zeilen[4])
 pruefe('Ort und Tag stehen in jeder Zeile', zeilen.every((z) => z.includes(' bei ') && z.includes('20.11.2026')), zeilen)
+
+pruefe('die Ausgabe nennt ihre Edition, ohne Edition kein Anhängsel', !!zeilen[2]?.endsWith('20.11.2026 · Sammelbox') && !!zeilen[0]?.endsWith('20.11.2026'), zeilen)
+pruefe('zwischen den Zeilen steht kein Zeichen', !/<\/li>\s*,/.test(liste))
 
 console.log(fehler ? `\n${fehler} Zusicherung(en) verletzt.` : 'Weitere Ausgaben: nur belegte Adressen.')
 process.exit(fehler ? 1 : 0)

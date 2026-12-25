@@ -58,7 +58,7 @@ export function schreibeUmleitungen(dist: string, alte: AlteAdresse[], seiten: R
     const ziel = zurSeite ? `${SITE}${teilenPfad(adresse)}` : `${SITE}#/datenbank?t=${ak}`
     const dir = resolve(dist, teilenPfad(von))
     mkdirSync(dir, { recursive: true })
-    writeFileSync(resolve(dir, 'index.html'), weiterleitung(ziel, zurSeite), 'utf8')
+    writeFileSync(resolve(dir, 'index.html'), weiterleitung(ziel, zurSeite))
     zahl[zurSeite ? 'seite' : 'panel']++
   }
   return zahl

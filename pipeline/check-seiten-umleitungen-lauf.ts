@@ -41,7 +41,8 @@ try {
   schreibe('public/data/releases.json', [release])
   schreibe('public/data/meta.json', { belegtCount: 1, platforms: ['netflix', 'unbekannt'] })
 
-  const lauf = spawnSync(process.execPath, [tsx, join(repo, 'pipeline/build-share-pages.ts')], { env: { ...process.env, AK_ROOT: kulisse, SITE_URL: 'https://anime-kalender.de/' }, encoding: 'utf8', windowsHide: true, timeout: 120_000 })
+  const bauen = () => spawnSync(process.execPath, [tsx, join(repo, 'pipeline/build-share-pages.ts')], { env: { ...process.env, AK_ROOT: kulisse, SITE_URL: 'https://anime-kalender.de/' }, encoding: 'utf8', windowsHide: true, timeout: 120_000 })
+  const lauf = bauen()
   pruefe('Seitenbau läuft durch', lauf.status === 0, lauf.stderr.slice(-600))
   pruefe('Schlusszeilen nennen Kalender und Weiterleitungen', lauf.stdout.includes('16 leere Plattform-Kalender ergänzt'), lauf.stdout)
   pruefe('Weiterleitungen: 4 zur Titelseite, 1 zum Panel', lauf.stdout.includes('Weiterleitungen: 4 zur Titelseite, 1 zum Panel'), lauf.stdout)
@@ -59,6 +60,12 @@ try {
   ]) pruefe(`${name}: /t/${von}/ → ${soll}`, ziel(von!) === soll, ziel(von!))
   pruefe('angebotene Plattform hat ihre Datei', existsSync(join(kulisse, 'dist/data/feeds/platform-unbekannt.ics')))
   pruefe('jede bekannte Plattform hat ihre Datei', ['aniverse', 'netflix', 'wow'].every((p) => existsSync(join(kulisse, 'dist/data/feeds', `platform-${p}.ics`))))
+
+  /* Ohne Umzugsdateien, Rohdaten und meta.json (ein frischer Bestand) baut die Seite trotzdem. */
+  for (const weg of ['data/cartoon-umzug.json', 'data/cartoons.json', 'data/cartoon-alte-adressen.json', 'public/data/meta.json']) rmSync(join(kulisse, weg))
+  schreibe('dist/index.html', '<html><head><!-- social:start --><!-- social:end --></head><body><div id="root"></div></body></html>')
+  const ohne = bauen()
+  pruefe('ohne die Dateien: Seitenbau läuft durch', ohne.status === 0 && ohne.stdout.includes('Weiterleitungen:'), ohne.stderr.slice(-600))
 } finally {
   rmSync(kulisse, { recursive: true, force: true })
 }

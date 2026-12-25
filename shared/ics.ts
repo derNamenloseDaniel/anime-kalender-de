@@ -67,6 +67,8 @@ export interface IcsOptions {
   erinnerung?: boolean
   /** DTSTAMP aller Termine: Erzeugungszeit des Baus (`meta.generatedAt`); ohne Angabe der feste Altwert 01.01.2020. */
   stempel?: Date
+  /** Abo-Kalender: Ohne Termin trägt er die Zeitzone, damit er gültig bleibt. */
+  abo?: boolean
 }
 
 /** Kennzeichnung eines Termins ohne belegte Synchro (10.10.2026, wie `Marken.tsx`); gilt für ICS und Newsletter. */
@@ -232,7 +234,7 @@ const ZEITZONE_BERLIN = [
 export function buildIcs(events: ReleaseEvent[], opts: IcsOptions = {}): string {
   const lines: string[] = []
   for (const { ev, bis } of fasseFolgenZusammen(fuerBesucher(events))) lines.push(...veventBody(ev, opts, bis))
-  if (!lines.length) lines.push(...ZEITZONE_BERLIN)
+  if (opts.abo && !lines.length) lines.push(...ZEITZONE_BERLIN)
   return icsKopf(opts.calendarName) + lines.map((l) => fold(l) + '\r\n').join('') + ICS_FUSS
 }
 

@@ -25,6 +25,8 @@ export interface LinkBefund {
 
 const VERWEIS = /\s(?:href|src)="([^"]*)"|<meta http-equiv="refresh" content="0; url=([^"]*)"|<meta property="og:url" content="([^"]*)"/g
 
+const text = (pfad: string): string => readFileSync(pfad, 'utf8')
+
 /** Die Verweise einer Seite, wie der Browser sie läse (`&amp;` aufgelöst). */
 export function verweiseIn(html: string): string[] {
   return [...html.matchAll(VERWEIS)].map((m) => (m[1] ?? m[2] ?? m[3]!).replaceAll('&amp;', '&'))
@@ -58,35 +60,29 @@ function datei(dist: string, pfad: string): boolean {
   if (pfad.startsWith('..')) return false
   const ziel = join(dist, pfad)
   if (!existsSync(ziel)) return false
-  return statSync(ziel).isDirectory() ? existsSync(join(ziel, 'index.html')) : !pfad.endsWith('/')
+  return !statSync(ziel).isDirectory() || existsSync(join(ziel, 'index.html'))
 }
 
 /** Die Kennungen, zu denen das Panel etwas zeigt (`#/…?t=<ak>`). */
 function bekannteKennungen(dist: string): Set<number> {
   const lies = (name: string): { id: number }[] => {
     const pfad = join(dist, 'data', name)
-    return existsSync(pfad) ? (JSON.parse(readFileSync(pfad, 'utf8')) as { id: number }[]) : []
+    return existsSync(pfad) ? (JSON.parse(text(pfad)) as { id: number }[]) : []
   }
   return new Set(['titles.json', 'ohne-synchro.json', 'cartoons.json'].flatMap(lies).map((t) => t.id))
 }
 
-/** Verweise aller Seiten; gleiche Ziele werden je Lauf einmal nachgesehen. */
+/** Verweise aller Seiten. */
 function pruefeSeiten(dist: string, r: LinkRahmen, befund: LinkBefund): void {
   const kennungen = bekannteKennungen(dist)
-  const gesehen = new Map<string, boolean>()
-  const gibtEs = (pfad: string): boolean => {
-    let da = gesehen.get(pfad)
-    if (da === undefined) gesehen.set(pfad, (da = datei(dist, pfad)))
-    return da
-  }
   for (const seite of seitenIn(dist)) {
     befund.seiten++
-    for (const verweis of verweiseIn(readFileSync(join(dist, seite), 'utf8'))) {
+    for (const verweis of verweiseIn(text(join(dist, seite)))) {
       const ziel = internesZiel(verweis, seite, r)
       if (!ziel) continue
       befund.verweise++
       const t = /[?&]t=(-?\d+)/.exec(ziel.hash)?.[1]
-      if (!gibtEs(ziel.pfad)) befund.fehler.push(`${seite}: ${verweis} gibt es nicht`)
+      if (!datei(dist, ziel.pfad)) befund.fehler.push(`${seite}: ${verweis} gibt es nicht`)
       else if (t && !kennungen.has(Number(t))) befund.fehler.push(`${seite}: ${verweis} nennt eine unbekannte Kennung`)
     }
   }
@@ -96,25 +92,25 @@ function pruefeSeiten(dist: string, r: LinkRahmen, befund: LinkBefund): void {
 function pruefeSitemap(dist: string, r: LinkRahmen, befund: LinkBefund): void {
   const pfad = join(dist, 'sitemap.xml')
   if (!existsSync(pfad)) return void befund.fehler.push('sitemap.xml fehlt')
-  for (const [, loc] of readFileSync(pfad, 'utf8').matchAll(/<loc>([^<]*)<\/loc>/g)) {
+  for (const [, loc] of text(pfad).matchAll(/<loc>([^<]*)<\/loc>/g)) {
     befund.sitemap++
     const ziel = loc!.startsWith(r.site) ? internesZiel(loc!, 'sitemap.xml', r) : undefined
     if (!ziel || !datei(dist, ziel.pfad || './')) befund.fehler.push(`sitemap.xml: ${loc} gibt es nicht`)
-    else if (/<meta name="robots" content="noindex"/.test(readFileSync(join(dist, ziel.pfad, 'index.html'), 'utf8'))) befund.fehler.push(`sitemap.xml: ${loc} steht auf noindex`)
+    else if (/<meta name="robots" content="noindex"/.test(text(join(dist, ziel.pfad, 'index.html')))) befund.fehler.push(`sitemap.xml: ${loc} steht auf noindex`)
   }
   if (!befund.sitemap) befund.fehler.push('sitemap.xml ohne Adressen')
 }
 
 /** Die Kalender, die die Abo-Seite anbietet oder je angeboten hat, samt Sammel- und News-Feed. */
 function pruefeFeeds(dist: string, befund: LinkBefund): void {
-  const meta = join(dist, 'data/meta.json')
-  const angeboten = existsSync(meta) ? ((JSON.parse(readFileSync(meta, 'utf8')) as { platforms?: PlatformId[] }).platforms ?? []) : []
-  if (!angeboten.length) befund.fehler.push('data/meta.json nennt keine Plattformen')
+  const meta = join(dist, 'data', 'meta.json')
+  const angeboten = existsSync(meta) ? ((JSON.parse(text(meta)) as { platforms?: PlatformId[] }).platforms ?? []) : []
+  if (!angeboten.length) befund.fehler.push('meta.json nennt keine Plattformen')
   for (const name of ['all.ics', 'news.xml', ...feedPlattformen(angeboten).map(plattformFeed)]) {
     befund.feeds++
-    const pfad = join(dist, 'data/feeds', name)
-    if (!existsSync(pfad)) befund.fehler.push(`data/feeds/${name} fehlt`)
-    else if (name.endsWith('.ics') && !/^BEGIN:VCALENDAR\r\n[\s\S]*\r\nBEGIN:V(EVENT|TIMEZONE)\r\n[\s\S]*\r\nEND:VCALENDAR\r\n$/.test(readFileSync(pfad, 'utf8'))) befund.fehler.push(`data/feeds/${name} ist kein gültiger Kalender`)
+    const pfad = join(dist, 'data', 'feeds', name)
+    if (!existsSync(pfad)) befund.fehler.push(`Feed ${name} fehlt`)
+    else if (name.endsWith('.ics') && !/^BEGIN:VCALENDAR\r\n[\s\S]*\r\nBEGIN:V(EVENT|TIMEZONE)\r\n[\s\S]*\r\nEND:VCALENDAR\r\n$/.test(text(pfad))) befund.fehler.push(`Feed ${name} ist kein gültiger Kalender`)
   }
 }
 

@@ -48,12 +48,12 @@ export function schreibeAboFeeds({ newsFuerRss, events, platforms, allTitles, ge
   const siteUrl = process.env.SITE_URL ?? 'https://anime-kalender.de/'
   const titelId = ladeAkVon('data/kennungen.json').akVon
   const stempel = new Date(meta.generatedAt)
-  writeText(`${OUT}/feeds/all.ics`, buildIcs(aboEvents, { siteUrl, titelId, stempel, calendarName: 'Anime-Kalender DE' }))
+  writeText(`${OUT}/feeds/all.ics`, buildIcs(aboEvents, { siteUrl, titelId, stempel, abo: true, calendarName: 'Anime-Kalender DE' }))
 
   /* Auch ohne Termin: Ein Abo darf nach ruhigen Wochen nicht ins Leere laufen (`lib/abo-feeds.ts`). */
   for (const platform of feedPlattformen(platforms)) {
     const subset = aboEvents.filter((e) => e.platform === platform)
-    writeText(`${OUT}/feeds/${plattformFeed(platform)}`, buildIcs(subset, { siteUrl, titelId, stempel, calendarName: plattformKalender(platform) }))
+    writeText(`${OUT}/feeds/${plattformFeed(platform)}`, buildIcs(subset, { siteUrl, titelId, stempel, abo: true, calendarName: plattformKalender(platform) }))
   }
 
   const titleById = new Map(allTitles.map((t) => [t.id, t]))

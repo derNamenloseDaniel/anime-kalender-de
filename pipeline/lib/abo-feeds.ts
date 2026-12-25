@@ -22,9 +22,9 @@ export const plattformKalender = (platform: PlatformId): string => `Anime-Kalend
  * leerer Kalender; vorhandene Dateien bleiben unberührt. Liefert die Zahl der neuen Dateien.
  */
 export function ergaenzeFeeds(dist: string, angeboten: readonly PlatformId[]): number {
-  const ordner = join(dist, 'data/feeds')
+  const ordner = join(dist, 'data', 'feeds')
   mkdirSync(ordner, { recursive: true })
   const fehlend = feedPlattformen(angeboten).filter((p) => !existsSync(join(ordner, plattformFeed(p))))
-  for (const p of fehlend) writeFileSync(join(ordner, plattformFeed(p)), buildIcs([], { calendarName: plattformKalender(p) }), 'utf8')
+  for (const p of fehlend) writeFileSync(join(ordner, plattformFeed(p)), buildIcs([], { abo: true, calendarName: plattformKalender(p) }))
   return fehlend.length
 }

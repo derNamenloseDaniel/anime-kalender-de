@@ -18,7 +18,7 @@
   "aenderungen": [
    {
     "datei": "pipeline/bau/14-ics.ts",
-    "suche": "writeText(`${OUT}/feeds/${plattformFeed(platform)}`, buildIcs(subset, { siteUrl, titelId, stempel, calendarName: plattformKalender(platform) }))",
+    "suche": "writeText(`${OUT}/feeds/${plattformFeed(platform)}`, buildIcs(subset, { siteUrl, titelId, stempel, abo: true, calendarName: plattformKalender(platform) }))",
     "ersetze": "void 0",
     "zeile": 56
    }
@@ -32,8 +32,8 @@
   "aenderungen": [
    {
     "datei": "pipeline/bau/14-ics.ts",
-    "suche": "writeText(`${OUT}/feeds/${plattformFeed(platform)}`, buildIcs(subset, { siteUrl, titelId, stempel, calendarName: plattformKalender(platform) }))",
-    "ersetze": "writeText(buildIcs(subset, { siteUrl, titelId, stempel, calendarName: plattformKalender(platform) }), `${OUT}/feeds/${plattformFeed(platform)}`)",
+    "suche": "writeText(`${OUT}/feeds/${plattformFeed(platform)}`, buildIcs(subset, { siteUrl, titelId, stempel, abo: true, calendarName: plattformKalender(platform) }))",
+    "ersetze": "writeText(buildIcs(subset, { siteUrl, titelId, stempel, abo: true, calendarName: plattformKalender(platform) }), `${OUT}/feeds/${plattformFeed(platform)}`)",
     "zeile": 56
    }
   ],
@@ -46,8 +46,8 @@
   "aenderungen": [
    {
     "datei": "pipeline/bau/14-ics.ts",
-    "suche": "writeText(`${OUT}/feeds/${plattformFeed(platform)}`, buildIcs(subset, { siteUrl, titelId, stempel, calendarName: plattformKalender(platform) }))",
-    "ersetze": "writeText(buildIcs(subset, { siteUrl, titelId, stempel, calendarName: plattformKalender(platform) }))",
+    "suche": "writeText(`${OUT}/feeds/${plattformFeed(platform)}`, buildIcs(subset, { siteUrl, titelId, stempel, abo: true, calendarName: plattformKalender(platform) }))",
+    "ersetze": "writeText(buildIcs(subset, { siteUrl, titelId, stempel, abo: true, calendarName: plattformKalender(platform) }))",
     "zeile": 56
    }
   ],
@@ -60,7 +60,7 @@
   "aenderungen": [
    {
     "datei": "pipeline/bau/14-ics.ts",
-    "suche": "writeText(`${OUT}/feeds/${plattformFeed(platform)}`, buildIcs(subset, { siteUrl, titelId, stempel, calendarName: plattformKalender(platform) }))",
+    "suche": "writeText(`${OUT}/feeds/${plattformFeed(platform)}`, buildIcs(subset, { siteUrl, titelId, stempel, abo: true, calendarName: plattformKalender(platform) }))",
     "ersetze": "writeText(`${OUT}/feeds/${plattformFeed(platform)}`)",
     "zeile": 56
    }
@@ -88,8 +88,8 @@
   "aenderungen": [
    {
     "datei": "pipeline/bau/14-ics.ts",
-    "suche": "buildIcs(subset, { siteUrl, titelId, stempel, calendarName: plattformKalender(platform) })",
-    "ersetze": "buildIcs({ siteUrl, titelId, stempel, calendarName: plattformKalender(platform) }, subset)",
+    "suche": "buildIcs(subset, { siteUrl, titelId, stempel, abo: true, calendarName: plattformKalender(platform) })",
+    "ersetze": "buildIcs({ siteUrl, titelId, stempel, abo: true, calendarName: plattformKalender(platform) }, subset)",
     "zeile": 56
    }
   ],
@@ -102,8 +102,8 @@
   "aenderungen": [
    {
     "datei": "pipeline/bau/14-ics.ts",
-    "suche": "buildIcs(subset, { siteUrl, titelId, stempel, calendarName: plattformKalender(platform) })",
-    "ersetze": "buildIcs({ siteUrl, titelId, stempel, calendarName: plattformKalender(platform) })",
+    "suche": "buildIcs(subset, { siteUrl, titelId, stempel, abo: true, calendarName: plattformKalender(platform) })",
+    "ersetze": "buildIcs({ siteUrl, titelId, stempel, abo: true, calendarName: plattformKalender(platform) })",
     "zeile": 56
    }
   ],
@@ -116,7 +116,7 @@
   "aenderungen": [
    {
     "datei": "pipeline/bau/14-ics.ts",
-    "suche": "buildIcs(subset, { siteUrl, titelId, stempel, calendarName: plattformKalender(platform) })",
+    "suche": "buildIcs(subset, { siteUrl, titelId, stempel, abo: true, calendarName: plattformKalender(platform) })",
     "ersetze": "buildIcs(subset)",
     "zeile": 56
    }
@@ -159,6 +159,20 @@
    {
     "datei": "pipeline/bau/14-ics.ts",
     "suche": "stempel",
+    "ersetze": "...{}",
+    "zeile": 56
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-abo-feeds.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/14-ics.ts:56 Objekt-Eigenschaft entfernt abo",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/14-ics.ts",
+    "suche": "abo: true",
     "ersetze": "...{}",
     "zeile": 56
    }
@@ -1068,8 +1082,8 @@
   "aenderungen": [
    {
     "datei": "pipeline/lib/abo-feeds.ts",
-    "suche": "join(dist, 'data/feeds')",
-    "ersetze": "join('data/feeds', dist)",
+    "suche": "join(dist, 'data', 'feeds')",
+    "ersetze": "join('data', dist, 'feeds')",
     "zeile": 25
    }
   ],
@@ -1078,12 +1092,12 @@
   ]
  },
  {
-  "name": "pipeline/lib/abo-feeds.ts:25 Parameter am Aufrufort entfernt join (1. von 2)",
+  "name": "pipeline/lib/abo-feeds.ts:25 Parameter am Aufrufort entfernt join (1. von 3)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/abo-feeds.ts",
-    "suche": "join(dist, 'data/feeds')",
-    "ersetze": "join('data/feeds')",
+    "suche": "join(dist, 'data', 'feeds')",
+    "ersetze": "join('data', 'feeds')",
     "zeile": 25
    }
   ],
@@ -1092,12 +1106,54 @@
   ]
  },
  {
-  "name": "pipeline/lib/abo-feeds.ts:25 Parameter am Aufrufort entfernt join (2. von 2)",
+  "name": "pipeline/lib/abo-feeds.ts:25 Parameter am Aufrufort entfernt join (2. von 3)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/abo-feeds.ts",
-    "suche": "join(dist, 'data/feeds')",
-    "ersetze": "join(dist)",
+    "suche": "join(dist, 'data', 'feeds')",
+    "ersetze": "join(dist, 'feeds')",
+    "zeile": 25
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-abo-feeds.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/abo-feeds.ts:25 Parameter am Aufrufort entfernt join (3. von 3)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/abo-feeds.ts",
+    "suche": "join(dist, 'data', 'feeds')",
+    "ersetze": "join(dist, 'data')",
+    "zeile": 25
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-abo-feeds.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/abo-feeds.ts:25 Argument → Nachbar join (2. durch 3.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/abo-feeds.ts",
+    "suche": "join(dist, 'data', 'feeds')",
+    "ersetze": "join(dist, 'feeds', 'feeds')",
+    "zeile": 25
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-abo-feeds.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/abo-feeds.ts:25 Argument → Nachbar join (3. durch 2.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/abo-feeds.ts",
+    "suche": "join(dist, 'data', 'feeds')",
+    "ersetze": "join(dist, 'data', 'data')",
     "zeile": 25
    }
   ],
@@ -1306,7 +1362,7 @@
   "aenderungen": [
    {
     "datei": "pipeline/lib/abo-feeds.ts",
-    "suche": "writeFileSync(join(ordner, plattformFeed(p)), buildIcs([], { calendarName: plattformKalender(p) }), 'utf8')",
+    "suche": "writeFileSync(join(ordner, plattformFeed(p)), buildIcs([], { abo: true, calendarName: plattformKalender(p) }))",
     "ersetze": "void 0",
     "zeile": 28
    }
@@ -1320,8 +1376,8 @@
   "aenderungen": [
    {
     "datei": "pipeline/lib/abo-feeds.ts",
-    "suche": "writeFileSync(join(ordner, plattformFeed(p)), buildIcs([], { calendarName: plattformKalender(p) }), 'utf8')",
-    "ersetze": "writeFileSync(buildIcs([], { calendarName: plattformKalender(p) }), join(ordner, plattformFeed(p)), 'utf8')",
+    "suche": "writeFileSync(join(ordner, plattformFeed(p)), buildIcs([], { abo: true, calendarName: plattformKalender(p) }))",
+    "ersetze": "writeFileSync(buildIcs([], { abo: true, calendarName: plattformKalender(p) }), join(ordner, plattformFeed(p)))",
     "zeile": 28
    }
   ],
@@ -1330,12 +1386,12 @@
   ]
  },
  {
-  "name": "pipeline/lib/abo-feeds.ts:28 Parameter am Aufrufort entfernt writeFileSync (1. von 3)",
+  "name": "pipeline/lib/abo-feeds.ts:28 Parameter am Aufrufort entfernt writeFileSync (1. von 2)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/abo-feeds.ts",
-    "suche": "writeFileSync(join(ordner, plattformFeed(p)), buildIcs([], { calendarName: plattformKalender(p) }), 'utf8')",
-    "ersetze": "writeFileSync(buildIcs([], { calendarName: plattformKalender(p) }), 'utf8')",
+    "suche": "writeFileSync(join(ordner, plattformFeed(p)), buildIcs([], { abo: true, calendarName: plattformKalender(p) }))",
+    "ersetze": "writeFileSync(buildIcs([], { abo: true, calendarName: plattformKalender(p) }))",
     "zeile": 28
    }
   ],
@@ -1344,26 +1400,12 @@
   ]
  },
  {
-  "name": "pipeline/lib/abo-feeds.ts:28 Parameter am Aufrufort entfernt writeFileSync (2. von 3)",
+  "name": "pipeline/lib/abo-feeds.ts:28 Parameter am Aufrufort entfernt writeFileSync (2. von 2)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/abo-feeds.ts",
-    "suche": "writeFileSync(join(ordner, plattformFeed(p)), buildIcs([], { calendarName: plattformKalender(p) }), 'utf8')",
-    "ersetze": "writeFileSync(join(ordner, plattformFeed(p)), 'utf8')",
-    "zeile": 28
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-abo-feeds.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/abo-feeds.ts:28 Parameter am Aufrufort entfernt writeFileSync (3. von 3)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/abo-feeds.ts",
-    "suche": "writeFileSync(join(ordner, plattformFeed(p)), buildIcs([], { calendarName: plattformKalender(p) }), 'utf8')",
-    "ersetze": "writeFileSync(join(ordner, plattformFeed(p)), buildIcs([], { calendarName: plattformKalender(p) }))",
+    "suche": "writeFileSync(join(ordner, plattformFeed(p)), buildIcs([], { abo: true, calendarName: plattformKalender(p) }))",
+    "ersetze": "writeFileSync(join(ordner, plattformFeed(p)))",
     "zeile": 28
    }
   ],
@@ -1376,8 +1418,8 @@
   "aenderungen": [
    {
     "datei": "pipeline/lib/abo-feeds.ts",
-    "suche": "writeFileSync(join(ordner, plattformFeed(p)), buildIcs([], { calendarName: plattformKalender(p) }), 'utf8')",
-    "ersetze": "writeFileSync(buildIcs([], { calendarName: plattformKalender(p) }), buildIcs([], { calendarName: plattformKalender(p) }), 'utf8')",
+    "suche": "writeFileSync(join(ordner, plattformFeed(p)), buildIcs([], { abo: true, calendarName: plattformKalender(p) }))",
+    "ersetze": "writeFileSync(buildIcs([], { abo: true, calendarName: plattformKalender(p) }), buildIcs([], { abo: true, calendarName: plattformKalender(p) }))",
     "zeile": 28
    }
   ],
@@ -1390,8 +1432,8 @@
   "aenderungen": [
    {
     "datei": "pipeline/lib/abo-feeds.ts",
-    "suche": "writeFileSync(join(ordner, plattformFeed(p)), buildIcs([], { calendarName: plattformKalender(p) }), 'utf8')",
-    "ersetze": "writeFileSync(join(ordner, plattformFeed(p)), join(ordner, plattformFeed(p)), 'utf8')",
+    "suche": "writeFileSync(join(ordner, plattformFeed(p)), buildIcs([], { abo: true, calendarName: plattformKalender(p) }))",
+    "ersetze": "writeFileSync(join(ordner, plattformFeed(p)), join(ordner, plattformFeed(p)))",
     "zeile": 28
    }
   ],
@@ -1488,8 +1530,8 @@
   "aenderungen": [
    {
     "datei": "pipeline/lib/abo-feeds.ts",
-    "suche": "buildIcs([], { calendarName: plattformKalender(p) })",
-    "ersetze": "buildIcs({ calendarName: plattformKalender(p) }, [])",
+    "suche": "buildIcs([], { abo: true, calendarName: plattformKalender(p) })",
+    "ersetze": "buildIcs({ abo: true, calendarName: plattformKalender(p) }, [])",
     "zeile": 28
    }
   ],
@@ -1502,8 +1544,8 @@
   "aenderungen": [
    {
     "datei": "pipeline/lib/abo-feeds.ts",
-    "suche": "buildIcs([], { calendarName: plattformKalender(p) })",
-    "ersetze": "buildIcs({ calendarName: plattformKalender(p) })",
+    "suche": "buildIcs([], { abo: true, calendarName: plattformKalender(p) })",
+    "ersetze": "buildIcs({ abo: true, calendarName: plattformKalender(p) })",
     "zeile": 28
    }
   ],
@@ -1516,8 +1558,22 @@
   "aenderungen": [
    {
     "datei": "pipeline/lib/abo-feeds.ts",
-    "suche": "buildIcs([], { calendarName: plattformKalender(p) })",
+    "suche": "buildIcs([], { abo: true, calendarName: plattformKalender(p) })",
     "ersetze": "buildIcs([])",
+    "zeile": 28
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-abo-feeds.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/abo-feeds.ts:28 Objekt-Eigenschaft entfernt abo",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/abo-feeds.ts",
+    "suche": "abo: true",
+    "ersetze": "...{}",
     "zeile": 28
    }
   ],
@@ -2275,7 +2331,7 @@
   "aenderungen": [
    {
     "datei": "pipeline/lib/seiten-umleitungen.ts",
-    "suche": "writeFileSync(resolve(dir, 'index.html'), weiterleitung(ziel, zurSeite), 'utf8')",
+    "suche": "writeFileSync(resolve(dir, 'index.html'), weiterleitung(ziel, zurSeite))",
     "ersetze": "void 0",
     "zeile": 61
    }
@@ -2289,8 +2345,8 @@
   "aenderungen": [
    {
     "datei": "pipeline/lib/seiten-umleitungen.ts",
-    "suche": "writeFileSync(resolve(dir, 'index.html'), weiterleitung(ziel, zurSeite), 'utf8')",
-    "ersetze": "writeFileSync(weiterleitung(ziel, zurSeite), resolve(dir, 'index.html'), 'utf8')",
+    "suche": "writeFileSync(resolve(dir, 'index.html'), weiterleitung(ziel, zurSeite))",
+    "ersetze": "writeFileSync(weiterleitung(ziel, zurSeite), resolve(dir, 'index.html'))",
     "zeile": 61
    }
   ],
@@ -2299,12 +2355,12 @@
   ]
  },
  {
-  "name": "pipeline/lib/seiten-umleitungen.ts:61 Parameter am Aufrufort entfernt writeFileSync (1. von 3)",
+  "name": "pipeline/lib/seiten-umleitungen.ts:61 Parameter am Aufrufort entfernt writeFileSync (1. von 2)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/seiten-umleitungen.ts",
-    "suche": "writeFileSync(resolve(dir, 'index.html'), weiterleitung(ziel, zurSeite), 'utf8')",
-    "ersetze": "writeFileSync(weiterleitung(ziel, zurSeite), 'utf8')",
+    "suche": "writeFileSync(resolve(dir, 'index.html'), weiterleitung(ziel, zurSeite))",
+    "ersetze": "writeFileSync(weiterleitung(ziel, zurSeite))",
     "zeile": 61
    }
   ],
@@ -2313,26 +2369,12 @@
   ]
  },
  {
-  "name": "pipeline/lib/seiten-umleitungen.ts:61 Parameter am Aufrufort entfernt writeFileSync (2. von 3)",
+  "name": "pipeline/lib/seiten-umleitungen.ts:61 Parameter am Aufrufort entfernt writeFileSync (2. von 2)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/seiten-umleitungen.ts",
-    "suche": "writeFileSync(resolve(dir, 'index.html'), weiterleitung(ziel, zurSeite), 'utf8')",
-    "ersetze": "writeFileSync(resolve(dir, 'index.html'), 'utf8')",
-    "zeile": 61
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-seiten-umleitungen.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/seiten-umleitungen.ts:61 Parameter am Aufrufort entfernt writeFileSync (3. von 3)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/seiten-umleitungen.ts",
-    "suche": "writeFileSync(resolve(dir, 'index.html'), weiterleitung(ziel, zurSeite), 'utf8')",
-    "ersetze": "writeFileSync(resolve(dir, 'index.html'), weiterleitung(ziel, zurSeite))",
+    "suche": "writeFileSync(resolve(dir, 'index.html'), weiterleitung(ziel, zurSeite))",
+    "ersetze": "writeFileSync(resolve(dir, 'index.html'))",
     "zeile": 61
    }
   ],
@@ -2345,8 +2387,8 @@
   "aenderungen": [
    {
     "datei": "pipeline/lib/seiten-umleitungen.ts",
-    "suche": "writeFileSync(resolve(dir, 'index.html'), weiterleitung(ziel, zurSeite), 'utf8')",
-    "ersetze": "writeFileSync(weiterleitung(ziel, zurSeite), weiterleitung(ziel, zurSeite), 'utf8')",
+    "suche": "writeFileSync(resolve(dir, 'index.html'), weiterleitung(ziel, zurSeite))",
+    "ersetze": "writeFileSync(weiterleitung(ziel, zurSeite), weiterleitung(ziel, zurSeite))",
     "zeile": 61
    }
   ],
@@ -2359,8 +2401,8 @@
   "aenderungen": [
    {
     "datei": "pipeline/lib/seiten-umleitungen.ts",
-    "suche": "writeFileSync(resolve(dir, 'index.html'), weiterleitung(ziel, zurSeite), 'utf8')",
-    "ersetze": "writeFileSync(resolve(dir, 'index.html'), resolve(dir, 'index.html'), 'utf8')",
+    "suche": "writeFileSync(resolve(dir, 'index.html'), weiterleitung(ziel, zurSeite))",
+    "ersetze": "writeFileSync(resolve(dir, 'index.html'), resolve(dir, 'index.html'))",
     "zeile": 61
    }
   ],
@@ -2735,13 +2777,55 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:30 Anweisung → if (false)",
+  "name": "pipeline/lib/tote-links.ts:28 Argumente getauscht readFileSync",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "readFileSync(pfad, 'utf8')",
+    "ersetze": "readFileSync('utf8', pfad)",
+    "zeile": 28
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:28 Parameter am Aufrufort entfernt readFileSync (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "readFileSync(pfad, 'utf8')",
+    "ersetze": "readFileSync('utf8')",
+    "zeile": 28
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:28 Parameter am Aufrufort entfernt readFileSync (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "readFileSync(pfad, 'utf8')",
+    "ersetze": "readFileSync(pfad)",
+    "zeile": 28
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:32 Anweisung → if (false)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "return [...html.matchAll(VERWEIS)].map((m) => (m[1] ?? m[2] ?? m[3]!).replaceAll('&amp;', '&'))",
     "ersetze": "{ if (false) return [...html.matchAll(VERWEIS)].map((m) => (m[1] ?? m[2] ?? m[3]!).replaceAll('&amp;', '&')) }",
-    "zeile": 30
+    "zeile": 32
    }
   ],
   "tests": [
@@ -2749,13 +2833,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:30 Parameter am Aufrufort entfernt [...html.matchAll(VERWEIS)].map (1. von 1)",
+  "name": "pipeline/lib/tote-links.ts:32 Parameter am Aufrufort entfernt [...html.matchAll(VERWEIS)].map (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "[...html.matchAll(VERWEIS)].map((m) => (m[1] ?? m[2] ?? m[3]!).replaceAll('&amp;', '&'))",
     "ersetze": "[...html.matchAll(VERWEIS)].map()",
-    "zeile": 30
+    "zeile": 32
    }
   ],
   "tests": [
@@ -2763,13 +2847,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:30 Parameter am Aufrufort entfernt html.matchAll (1. von 1)",
+  "name": "pipeline/lib/tote-links.ts:32 Parameter am Aufrufort entfernt html.matchAll (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "html.matchAll(VERWEIS)",
     "ersetze": "html.matchAll()",
-    "zeile": 30
+    "zeile": 32
    }
   ],
   "tests": [
@@ -2777,13 +2861,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:30 Argumente getauscht (m[1] ?? m[2] ?? m[3]!).replaceAll",
+  "name": "pipeline/lib/tote-links.ts:32 Argumente getauscht (m[1] ?? m[2] ?? m[3]!).replaceAll",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "(m[1] ?? m[2] ?? m[3]!).replaceAll('&amp;', '&')",
     "ersetze": "(m[1] ?? m[2] ?? m[3]!).replaceAll('&', '&amp;')",
-    "zeile": 30
+    "zeile": 32
    }
   ],
   "tests": [
@@ -2791,13 +2875,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:30 Parameter am Aufrufort entfernt (m[1] ?? m[2] ?? m[3]!).replaceAll (1. von 2)",
+  "name": "pipeline/lib/tote-links.ts:32 Parameter am Aufrufort entfernt (m[1] ?? m[2] ?? m[3]!).replaceAll (1. von 2)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "(m[1] ?? m[2] ?? m[3]!).replaceAll('&amp;', '&')",
     "ersetze": "(m[1] ?? m[2] ?? m[3]!).replaceAll('&')",
-    "zeile": 30
+    "zeile": 32
    }
   ],
   "tests": [
@@ -2805,13 +2889,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:30 Parameter am Aufrufort entfernt (m[1] ?? m[2] ?? m[3]!).replaceAll (2. von 2)",
+  "name": "pipeline/lib/tote-links.ts:32 Parameter am Aufrufort entfernt (m[1] ?? m[2] ?? m[3]!).replaceAll (2. von 2)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "(m[1] ?? m[2] ?? m[3]!).replaceAll('&amp;', '&')",
     "ersetze": "(m[1] ?? m[2] ?? m[3]!).replaceAll('&amp;')",
-    "zeile": 30
+    "zeile": 32
    }
   ],
   "tests": [
@@ -2819,13 +2903,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:30 Argument → Nachbar (m[1] ?? m[2] ?? m[3]!).replaceAll (1. durch 2.)",
+  "name": "pipeline/lib/tote-links.ts:32 Argument → Nachbar (m[1] ?? m[2] ?? m[3]!).replaceAll (1. durch 2.)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "(m[1] ?? m[2] ?? m[3]!).replaceAll('&amp;', '&')",
     "ersetze": "(m[1] ?? m[2] ?? m[3]!).replaceAll('&', '&')",
-    "zeile": 30
+    "zeile": 32
    }
   ],
   "tests": [
@@ -2833,13 +2917,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:30 Argument → Nachbar (m[1] ?? m[2] ?? m[3]!).replaceAll (2. durch 1.)",
+  "name": "pipeline/lib/tote-links.ts:32 Argument → Nachbar (m[1] ?? m[2] ?? m[3]!).replaceAll (2. durch 1.)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "(m[1] ?? m[2] ?? m[3]!).replaceAll('&amp;', '&')",
     "ersetze": "(m[1] ?? m[2] ?? m[3]!).replaceAll('&amp;', '&amp;')",
-    "zeile": 30
+    "zeile": 32
    }
   ],
   "tests": [
@@ -2847,13 +2931,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:30 Zahl 1 → 0",
+  "name": "pipeline/lib/tote-links.ts:32 Zahl 1 → 0",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "1",
     "ersetze": "0",
-    "zeile": 30
+    "zeile": 32
    }
   ],
   "tests": [
@@ -2861,13 +2945,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:30 Zahl 2 → 0",
+  "name": "pipeline/lib/tote-links.ts:32 Zahl 2 → 0",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "2",
     "ersetze": "0",
-    "zeile": 30
+    "zeile": 32
    }
   ],
   "tests": [
@@ -2875,83 +2959,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:30 Zahl 3 → 0",
+  "name": "pipeline/lib/tote-links.ts:32 Zahl 3 → 0",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "3",
     "ersetze": "0",
-    "zeile": 30
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:36 Parameter am Aufrufort entfernt verweis.startsWith (1. von 1)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "verweis.startsWith(r.site)",
-    "ersetze": "verweis.startsWith()",
-    "zeile": 36
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:36 Parameter am Aufrufort entfernt verweis.slice (1. von 1)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "verweis.slice(r.site.length)",
-    "ersetze": "verweis.slice()",
-    "zeile": 36
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:37 || → &&",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "verweis.startsWith('//') || /^[a-z][a-z0-9+.-]*:/i.test(verweis)",
-    "ersetze": "verweis.startsWith('//') && /^[a-z][a-z0-9+.-]*:/i.test(verweis)",
-    "zeile": 37
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:37 Parameter am Aufrufort entfernt verweis.startsWith (1. von 1)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "verweis.startsWith('//')",
-    "ersetze": "verweis.startsWith()",
-    "zeile": 37
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:37 Parameter am Aufrufort entfernt /^[a-z][a-z0-9+.-]*:/i.test (1. von 1)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "/^[a-z][a-z0-9+.-]*:/i.test(verweis)",
-    "ersetze": "/^[a-z][a-z0-9+.-]*:/i.test()",
-    "zeile": 37
+    "zeile": 32
    }
   ],
   "tests": [
@@ -2963,7 +2977,7 @@
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
-    "suche": "verweis.startsWith(r.base)",
+    "suche": "verweis.startsWith(r.site)",
     "ersetze": "verweis.startsWith()",
     "zeile": 38
    }
@@ -2977,9 +2991,23 @@
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
-    "suche": "verweis.slice(r.base.length)",
+    "suche": "verweis.slice(r.site.length)",
     "ersetze": "verweis.slice()",
     "zeile": 38
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:39 || → &&",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "verweis.startsWith('//') || /^[a-z][a-z0-9+.-]*:/i.test(verweis)",
+    "ersetze": "verweis.startsWith('//') && /^[a-z][a-z0-9+.-]*:/i.test(verweis)",
+    "zeile": 39
    }
   ],
   "tests": [
@@ -2991,7 +3019,7 @@
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
-    "suche": "verweis.startsWith('/')",
+    "suche": "verweis.startsWith('//')",
     "ersetze": "verweis.startsWith()",
     "zeile": 39
    }
@@ -3001,41 +3029,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:40 ?: Zweige vertauscht",
+  "name": "pipeline/lib/tote-links.ts:39 Parameter am Aufrufort entfernt /^[a-z][a-z0-9+.-]*:/i.test (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
-    "suche": "verweis.startsWith('#') || verweis.startsWith('?') || verweis === '' ? seite + verweis : posix.join(posix.dirname(seite), verweis)",
-    "ersetze": "verweis.startsWith('#') || verweis.startsWith('?') || verweis === '' ? posix.join(posix.dirname(seite), verweis) : seite + verweis",
-    "zeile": 40
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:40 || → &&",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "verweis.startsWith('#') || verweis.startsWith('?') || verweis === ''",
-    "ersetze": "verweis.startsWith('#') || verweis.startsWith('?') && verweis === ''",
-    "zeile": 40
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:40 || → &&",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "verweis.startsWith('#') || verweis.startsWith('?')",
-    "ersetze": "verweis.startsWith('#') && verweis.startsWith('?')",
-    "zeile": 40
+    "suche": "/^[a-z][a-z0-9+.-]*:/i.test(verweis)",
+    "ersetze": "/^[a-z][a-z0-9+.-]*:/i.test()",
+    "zeile": 39
    }
   ],
   "tests": [
@@ -3047,7 +3047,7 @@
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
-    "suche": "verweis.startsWith('#')",
+    "suche": "verweis.startsWith(r.base)",
     "ersetze": "verweis.startsWith()",
     "zeile": 40
    }
@@ -3057,124 +3057,26 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:40 Parameter am Aufrufort entfernt verweis.startsWith (1. von 1)",
+  "name": "pipeline/lib/tote-links.ts:40 Parameter am Aufrufort entfernt verweis.slice (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
-    "suche": "verweis.startsWith('?')",
+    "suche": "verweis.slice(r.base.length)",
+    "ersetze": "verweis.slice()",
+    "zeile": 40
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:41 Parameter am Aufrufort entfernt verweis.startsWith (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "verweis.startsWith('/')",
     "ersetze": "verweis.startsWith()",
-    "zeile": 40
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:40 === → !==",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "verweis === ''",
-    "ersetze": "verweis !== ''",
-    "zeile": 40
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:40 Argumente getauscht posix.join",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "posix.join(posix.dirname(seite), verweis)",
-    "ersetze": "posix.join(verweis, posix.dirname(seite))",
-    "zeile": 40
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:40 Parameter am Aufrufort entfernt posix.join (1. von 2)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "posix.join(posix.dirname(seite), verweis)",
-    "ersetze": "posix.join(verweis)",
-    "zeile": 40
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:40 Parameter am Aufrufort entfernt posix.join (2. von 2)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "posix.join(posix.dirname(seite), verweis)",
-    "ersetze": "posix.join(posix.dirname(seite))",
-    "zeile": 40
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:40 Argument → Nachbar posix.join (1. durch 2.)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "posix.join(posix.dirname(seite), verweis)",
-    "ersetze": "posix.join(verweis, verweis)",
-    "zeile": 40
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:40 Argument → Nachbar posix.join (2. durch 1.)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "posix.join(posix.dirname(seite), verweis)",
-    "ersetze": "posix.join(posix.dirname(seite), posix.dirname(seite))",
-    "zeile": 40
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:40 Parameter am Aufrufort entfernt posix.dirname (1. von 1)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "posix.dirname(seite)",
-    "ersetze": "posix.dirname()",
-    "zeile": 40
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:41 Parameter am Aufrufort entfernt rest.indexOf (1. von 1)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "rest.indexOf('#')",
-    "ersetze": "rest.indexOf()",
     "zeile": 41
    }
   ],
@@ -3187,8 +3089,8 @@
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
-    "suche": "raute < 0 ? '' : rest.slice(raute)",
-    "ersetze": "raute < 0 ? rest.slice(raute) : ''",
+    "suche": "verweis.startsWith('#') || verweis.startsWith('?') || verweis === '' ? seite + verweis : posix.join(posix.dirname(seite), verweis)",
+    "ersetze": "verweis.startsWith('#') || verweis.startsWith('?') || verweis === '' ? posix.join(posix.dirname(seite), verweis) : seite + verweis",
     "zeile": 42
    }
   ],
@@ -3197,13 +3099,195 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:42 < → <=",
+  "name": "pipeline/lib/tote-links.ts:42 || → &&",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "verweis.startsWith('#') || verweis.startsWith('?') || verweis === ''",
+    "ersetze": "verweis.startsWith('#') || verweis.startsWith('?') && verweis === ''",
+    "zeile": 42
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:42 || → &&",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "verweis.startsWith('#') || verweis.startsWith('?')",
+    "ersetze": "verweis.startsWith('#') && verweis.startsWith('?')",
+    "zeile": 42
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:42 Parameter am Aufrufort entfernt verweis.startsWith (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "verweis.startsWith('#')",
+    "ersetze": "verweis.startsWith()",
+    "zeile": 42
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:42 Parameter am Aufrufort entfernt verweis.startsWith (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "verweis.startsWith('?')",
+    "ersetze": "verweis.startsWith()",
+    "zeile": 42
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:42 === → !==",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "verweis === ''",
+    "ersetze": "verweis !== ''",
+    "zeile": 42
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:42 Argumente getauscht posix.join",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "posix.join(posix.dirname(seite), verweis)",
+    "ersetze": "posix.join(verweis, posix.dirname(seite))",
+    "zeile": 42
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:42 Parameter am Aufrufort entfernt posix.join (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "posix.join(posix.dirname(seite), verweis)",
+    "ersetze": "posix.join(verweis)",
+    "zeile": 42
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:42 Parameter am Aufrufort entfernt posix.join (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "posix.join(posix.dirname(seite), verweis)",
+    "ersetze": "posix.join(posix.dirname(seite))",
+    "zeile": 42
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:42 Argument → Nachbar posix.join (1. durch 2.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "posix.join(posix.dirname(seite), verweis)",
+    "ersetze": "posix.join(verweis, verweis)",
+    "zeile": 42
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:42 Argument → Nachbar posix.join (2. durch 1.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "posix.join(posix.dirname(seite), verweis)",
+    "ersetze": "posix.join(posix.dirname(seite), posix.dirname(seite))",
+    "zeile": 42
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:42 Parameter am Aufrufort entfernt posix.dirname (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "posix.dirname(seite)",
+    "ersetze": "posix.dirname()",
+    "zeile": 42
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:43 Parameter am Aufrufort entfernt rest.indexOf (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "rest.indexOf('#')",
+    "ersetze": "rest.indexOf()",
+    "zeile": 43
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:44 ?: Zweige vertauscht",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "raute < 0 ? '' : rest.slice(raute)",
+    "ersetze": "raute < 0 ? rest.slice(raute) : ''",
+    "zeile": 44
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:44 < → <=",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "raute < 0",
     "ersetze": "raute <= 0",
-    "zeile": 42
+    "zeile": 44
    }
   ],
   "tests": [
@@ -3211,13 +3295,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:42 < → >=",
+  "name": "pipeline/lib/tote-links.ts:44 < → >=",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "raute < 0",
     "ersetze": "raute >= 0",
-    "zeile": 42
+    "zeile": 44
    }
   ],
   "tests": [
@@ -3225,13 +3309,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:42 Zahl 0 → 1",
+  "name": "pipeline/lib/tote-links.ts:44 Zahl 0 → 1",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "0",
     "ersetze": "1",
-    "zeile": 42
+    "zeile": 44
    }
   ],
   "tests": [
@@ -3239,13 +3323,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:42 Parameter am Aufrufort entfernt rest.slice (1. von 1)",
+  "name": "pipeline/lib/tote-links.ts:44 Parameter am Aufrufort entfernt rest.slice (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "rest.slice(raute)",
     "ersetze": "rest.slice()",
-    "zeile": 42
+    "zeile": 44
    }
   ],
   "tests": [
@@ -3253,13 +3337,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:43 Parameter am Aufrufort entfernt (raute < 0 ? rest : rest.slice(0, raute)).split (1. von 1)",
+  "name": "pipeline/lib/tote-links.ts:45 Parameter am Aufrufort entfernt (raute < 0 ? rest : rest.slice(0, raute)).split (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "(raute < 0 ? rest : rest.slice(0, raute)).split('?')",
     "ersetze": "(raute < 0 ? rest : rest.slice(0, raute)).split()",
-    "zeile": 43
+    "zeile": 45
    }
   ],
   "tests": [
@@ -3267,13 +3351,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:43 ?: Zweige vertauscht",
+  "name": "pipeline/lib/tote-links.ts:45 ?: Zweige vertauscht",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "raute < 0 ? rest : rest.slice(0, raute)",
     "ersetze": "raute < 0 ? rest.slice(0, raute) : rest",
-    "zeile": 43
+    "zeile": 45
    }
   ],
   "tests": [
@@ -3281,13 +3365,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:43 < → <=",
+  "name": "pipeline/lib/tote-links.ts:45 < → <=",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "raute < 0",
     "ersetze": "raute <= 0",
-    "zeile": 43
+    "zeile": 45
    }
   ],
   "tests": [
@@ -3295,13 +3379,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:43 < → >=",
+  "name": "pipeline/lib/tote-links.ts:45 < → >=",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "raute < 0",
     "ersetze": "raute >= 0",
-    "zeile": 43
+    "zeile": 45
    }
   ],
   "tests": [
@@ -3309,13 +3393,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:43 Zahl 0 → 1",
+  "name": "pipeline/lib/tote-links.ts:45 Zahl 0 → 1",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "0",
     "ersetze": "1",
-    "zeile": 43,
+    "zeile": 45,
     "nr": 1
    }
   ],
@@ -3324,13 +3408,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:43 Argumente getauscht rest.slice",
+  "name": "pipeline/lib/tote-links.ts:45 Argumente getauscht rest.slice",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "rest.slice(0, raute)",
     "ersetze": "rest.slice(raute, 0)",
-    "zeile": 43
+    "zeile": 45
    }
   ],
   "tests": [
@@ -3338,13 +3422,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:43 Parameter am Aufrufort entfernt rest.slice (1. von 2)",
+  "name": "pipeline/lib/tote-links.ts:45 Parameter am Aufrufort entfernt rest.slice (1. von 2)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "rest.slice(0, raute)",
     "ersetze": "rest.slice(raute)",
-    "zeile": 43
+    "zeile": 45
    }
   ],
   "tests": [
@@ -3352,13 +3436,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:43 Parameter am Aufrufort entfernt rest.slice (2. von 2)",
+  "name": "pipeline/lib/tote-links.ts:45 Parameter am Aufrufort entfernt rest.slice (2. von 2)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "rest.slice(0, raute)",
     "ersetze": "rest.slice(0)",
-    "zeile": 43
+    "zeile": 45
    }
   ],
   "tests": [
@@ -3366,13 +3450,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:43 Zahl 0 → 1",
+  "name": "pipeline/lib/tote-links.ts:45 Zahl 0 → 1",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "0",
     "ersetze": "1",
-    "zeile": 43,
+    "zeile": 45,
     "nr": 2
    }
   ],
@@ -3381,13 +3465,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:43 Zahl 0 → 1",
+  "name": "pipeline/lib/tote-links.ts:45 Zahl 0 → 1",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "0",
     "ersetze": "1",
-    "zeile": 43,
+    "zeile": 45,
     "nr": 3
    }
   ],
@@ -3396,13 +3480,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:44 Anweisung → if (false)",
+  "name": "pipeline/lib/tote-links.ts:46 Anweisung → if (false)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "return { pfad: decodeURI(pfad), hash }",
     "ersetze": "{ if (false) return { pfad: decodeURI(pfad), hash } }",
-    "zeile": 44
+    "zeile": 46
    }
   ],
   "tests": [
@@ -3410,13 +3494,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:44 Objekt-Eigenschaft entfernt pfad",
+  "name": "pipeline/lib/tote-links.ts:46 Objekt-Eigenschaft entfernt pfad",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "pfad: decodeURI(pfad)",
     "ersetze": "...{}",
-    "zeile": 44
+    "zeile": 46
    }
   ],
   "tests": [
@@ -3424,13 +3508,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:44 Parameter am Aufrufort entfernt decodeURI (1. von 1)",
+  "name": "pipeline/lib/tote-links.ts:46 Parameter am Aufrufort entfernt decodeURI (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "decodeURI(pfad)",
     "ersetze": "decodeURI()",
-    "zeile": 44
+    "zeile": 46
    }
   ],
   "tests": [
@@ -3438,13 +3522,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:44 Objekt-Eigenschaft entfernt hash",
+  "name": "pipeline/lib/tote-links.ts:46 Objekt-Eigenschaft entfernt hash",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "hash",
     "ersetze": "...{}",
-    "zeile": 44
+    "zeile": 46
    }
   ],
   "tests": [
@@ -3452,180 +3536,12 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:48 Parameter-Vorgabe → 0 ordner",
+  "name": "pipeline/lib/tote-links.ts:50 Parameter-Vorgabe → 0 ordner",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "ordner = ''",
     "ersetze": "ordner = 0",
-    "zeile": 48
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:49 Anweisung → if (false)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "return readdirSync(join(dist, ordner), { withFileTypes: true }).flatMap((e) => {\n    const pfad = ordner ? `${ordner}/${e.name}` : e.name\n    if (e.isDirectory()) return seitenIn(dist, pfad)\n    return e.name.endsWith('.html') ? [pfad] : []\n  })",
-    "ersetze": "{ if (false) return readdirSync(join(dist, ordner), { withFileTypes: true }).flatMap((e) => {\n    const pfad = ordner ? `${ordner}/${e.name}` : e.name\n    if (e.isDirectory()) return seitenIn(dist, pfad)\n    return e.name.endsWith('.html') ? [pfad] : []\n  }) }",
-    "zeile": 49
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:49 Parameter am Aufrufort entfernt readdirSync(join(dist, ordner), { withFileTypes: true }).flatMap (1. von 1)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "readdirSync(join(dist, ordner), { withFileTypes: true }).flatMap((e) => {\n    const pfad = ordner ? `${ordner}/${e.name}` : e.name\n    if (e.isDirectory()) return seitenIn(dist, pfad)\n    return e.name.endsWith('.html') ? [pfad] : []\n  })",
-    "ersetze": "readdirSync(join(dist, ordner), { withFileTypes: true }).flatMap()",
-    "zeile": 49
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:49 Argumente getauscht readdirSync",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "readdirSync(join(dist, ordner), { withFileTypes: true })",
-    "ersetze": "readdirSync({ withFileTypes: true }, join(dist, ordner))",
-    "zeile": 49
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:49 Parameter am Aufrufort entfernt readdirSync (1. von 2)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "readdirSync(join(dist, ordner), { withFileTypes: true })",
-    "ersetze": "readdirSync({ withFileTypes: true })",
-    "zeile": 49
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:49 Parameter am Aufrufort entfernt readdirSync (2. von 2)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "readdirSync(join(dist, ordner), { withFileTypes: true })",
-    "ersetze": "readdirSync(join(dist, ordner))",
-    "zeile": 49
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:49 Argumente getauscht join",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "join(dist, ordner)",
-    "ersetze": "join(ordner, dist)",
-    "zeile": 49
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:49 Parameter am Aufrufort entfernt join (1. von 2)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "join(dist, ordner)",
-    "ersetze": "join(ordner)",
-    "zeile": 49
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:49 Parameter am Aufrufort entfernt join (2. von 2)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "join(dist, ordner)",
-    "ersetze": "join(dist)",
-    "zeile": 49
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:49 Argument → Nachbar join (1. durch 2.)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "join(dist, ordner)",
-    "ersetze": "join(ordner, ordner)",
-    "zeile": 49
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:49 Argument → Nachbar join (2. durch 1.)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "join(dist, ordner)",
-    "ersetze": "join(dist, dist)",
-    "zeile": 49
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:49 Objekt-Eigenschaft entfernt withFileTypes",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "withFileTypes: true",
-    "ersetze": "...{}",
-    "zeile": 49
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:50 ?: Zweige vertauscht",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "ordner ? `${ordner}/${e.name}` : e.name",
-    "ersetze": "ordner ? e.name : `${ordner}/${e.name}`",
     "zeile": 50
    }
   ],
@@ -3634,12 +3550,12 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:51 Argumente getauscht seitenIn",
+  "name": "pipeline/lib/tote-links.ts:51 Anweisung → if (false)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
-    "suche": "seitenIn(dist, pfad)",
-    "ersetze": "seitenIn(pfad, dist)",
+    "suche": "return readdirSync(join(dist, ordner), { withFileTypes: true }).flatMap((e) => {\n    const pfad = ordner ? `${ordner}/${e.name}` : e.name\n    if (e.isDirectory()) return seitenIn(dist, pfad)\n    return e.name.endsWith('.html') ? [pfad] : []\n  })",
+    "ersetze": "{ if (false) return readdirSync(join(dist, ordner), { withFileTypes: true }).flatMap((e) => {\n    const pfad = ordner ? `${ordner}/${e.name}` : e.name\n    if (e.isDirectory()) return seitenIn(dist, pfad)\n    return e.name.endsWith('.html') ? [pfad] : []\n  }) }",
     "zeile": 51
    }
   ],
@@ -3648,12 +3564,12 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:51 Parameter am Aufrufort entfernt seitenIn (1. von 2)",
+  "name": "pipeline/lib/tote-links.ts:51 Parameter am Aufrufort entfernt readdirSync(join(dist, ordner), { withFileTypes: true }).flatMap (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
-    "suche": "seitenIn(dist, pfad)",
-    "ersetze": "seitenIn(pfad)",
+    "suche": "readdirSync(join(dist, ordner), { withFileTypes: true }).flatMap((e) => {\n    const pfad = ordner ? `${ordner}/${e.name}` : e.name\n    if (e.isDirectory()) return seitenIn(dist, pfad)\n    return e.name.endsWith('.html') ? [pfad] : []\n  })",
+    "ersetze": "readdirSync(join(dist, ordner), { withFileTypes: true }).flatMap()",
     "zeile": 51
    }
   ],
@@ -3662,12 +3578,12 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:51 Parameter am Aufrufort entfernt seitenIn (2. von 2)",
+  "name": "pipeline/lib/tote-links.ts:51 Argumente getauscht readdirSync",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
-    "suche": "seitenIn(dist, pfad)",
-    "ersetze": "seitenIn(dist)",
+    "suche": "readdirSync(join(dist, ordner), { withFileTypes: true })",
+    "ersetze": "readdirSync({ withFileTypes: true }, join(dist, ordner))",
     "zeile": 51
    }
   ],
@@ -3676,12 +3592,12 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:51 Argument → Nachbar seitenIn (1. durch 2.)",
+  "name": "pipeline/lib/tote-links.ts:51 Parameter am Aufrufort entfernt readdirSync (1. von 2)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
-    "suche": "seitenIn(dist, pfad)",
-    "ersetze": "seitenIn(pfad, pfad)",
+    "suche": "readdirSync(join(dist, ordner), { withFileTypes: true })",
+    "ersetze": "readdirSync({ withFileTypes: true })",
     "zeile": 51
    }
   ],
@@ -3690,12 +3606,12 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:51 Argument → Nachbar seitenIn (2. durch 1.)",
+  "name": "pipeline/lib/tote-links.ts:51 Parameter am Aufrufort entfernt readdirSync (2. von 2)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
-    "suche": "seitenIn(dist, pfad)",
-    "ersetze": "seitenIn(dist, dist)",
+    "suche": "readdirSync(join(dist, ordner), { withFileTypes: true })",
+    "ersetze": "readdirSync(join(dist, ordner))",
     "zeile": 51
    }
   ],
@@ -3704,13 +3620,83 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:52 Anweisung → if (false)",
+  "name": "pipeline/lib/tote-links.ts:51 Argumente getauscht join",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
-    "suche": "return e.name.endsWith('.html') ? [pfad] : []",
-    "ersetze": "{ if (false) return e.name.endsWith('.html') ? [pfad] : [] }",
-    "zeile": 52
+    "suche": "join(dist, ordner)",
+    "ersetze": "join(ordner, dist)",
+    "zeile": 51
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:51 Parameter am Aufrufort entfernt join (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "join(dist, ordner)",
+    "ersetze": "join(ordner)",
+    "zeile": 51
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:51 Parameter am Aufrufort entfernt join (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "join(dist, ordner)",
+    "ersetze": "join(dist)",
+    "zeile": 51
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:51 Argument → Nachbar join (1. durch 2.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "join(dist, ordner)",
+    "ersetze": "join(ordner, ordner)",
+    "zeile": 51
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:51 Argument → Nachbar join (2. durch 1.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "join(dist, ordner)",
+    "ersetze": "join(dist, dist)",
+    "zeile": 51
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:51 Objekt-Eigenschaft entfernt withFileTypes",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "withFileTypes: true",
+    "ersetze": "...{}",
+    "zeile": 51
    }
   ],
   "tests": [
@@ -3722,8 +3708,8 @@
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
-    "suche": "e.name.endsWith('.html') ? [pfad] : []",
-    "ersetze": "e.name.endsWith('.html') ? [] : [pfad]",
+    "suche": "ordner ? `${ordner}/${e.name}` : e.name",
+    "ersetze": "ordner ? e.name : `${ordner}/${e.name}`",
     "zeile": 52
    }
   ],
@@ -3732,13 +3718,111 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:52 Parameter am Aufrufort entfernt e.name.endsWith (1. von 1)",
+  "name": "pipeline/lib/tote-links.ts:53 Argumente getauscht seitenIn",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "seitenIn(dist, pfad)",
+    "ersetze": "seitenIn(pfad, dist)",
+    "zeile": 53
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:53 Parameter am Aufrufort entfernt seitenIn (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "seitenIn(dist, pfad)",
+    "ersetze": "seitenIn(pfad)",
+    "zeile": 53
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:53 Parameter am Aufrufort entfernt seitenIn (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "seitenIn(dist, pfad)",
+    "ersetze": "seitenIn(dist)",
+    "zeile": 53
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:53 Argument → Nachbar seitenIn (1. durch 2.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "seitenIn(dist, pfad)",
+    "ersetze": "seitenIn(pfad, pfad)",
+    "zeile": 53
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:53 Argument → Nachbar seitenIn (2. durch 1.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "seitenIn(dist, pfad)",
+    "ersetze": "seitenIn(dist, dist)",
+    "zeile": 53
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:54 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "return e.name.endsWith('.html') ? [pfad] : []",
+    "ersetze": "{ if (false) return e.name.endsWith('.html') ? [pfad] : [] }",
+    "zeile": 54
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:54 ?: Zweige vertauscht",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "e.name.endsWith('.html') ? [pfad] : []",
+    "ersetze": "e.name.endsWith('.html') ? [] : [pfad]",
+    "zeile": 54
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:54 Parameter am Aufrufort entfernt e.name.endsWith (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "e.name.endsWith('.html')",
     "ersetze": "e.name.endsWith()",
-    "zeile": 52
+    "zeile": 54
    }
   ],
   "tests": [
@@ -3746,153 +3830,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:58 Parameter am Aufrufort entfernt pfad.startsWith (1. von 1)",
+  "name": "pipeline/lib/tote-links.ts:60 Parameter am Aufrufort entfernt pfad.startsWith (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "pfad.startsWith('..')",
     "ersetze": "pfad.startsWith()",
-    "zeile": 58
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:59 Argumente getauscht join",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "join(dist, pfad)",
-    "ersetze": "join(pfad, dist)",
-    "zeile": 59
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:59 Parameter am Aufrufort entfernt join (1. von 2)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "join(dist, pfad)",
-    "ersetze": "join(pfad)",
-    "zeile": 59
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:59 Parameter am Aufrufort entfernt join (2. von 2)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "join(dist, pfad)",
-    "ersetze": "join(dist)",
-    "zeile": 59
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:59 Argument → Nachbar join (1. durch 2.)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "join(dist, pfad)",
-    "ersetze": "join(pfad, pfad)",
-    "zeile": 59
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:59 Argument → Nachbar join (2. durch 1.)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "join(dist, pfad)",
-    "ersetze": "join(dist, dist)",
-    "zeile": 59
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:60 Parameter am Aufrufort entfernt existsSync (1. von 1)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "existsSync(ziel)",
-    "ersetze": "existsSync()",
     "zeile": 60
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:61 Anweisung → if (false)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "return statSync(ziel).isDirectory() ? existsSync(join(ziel, 'index.html')) : !pfad.endsWith('/')",
-    "ersetze": "{ if (false) return statSync(ziel).isDirectory() ? existsSync(join(ziel, 'index.html')) : !pfad.endsWith('/') }",
-    "zeile": 61
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:61 ?: Zweige vertauscht",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "statSync(ziel).isDirectory() ? existsSync(join(ziel, 'index.html')) : !pfad.endsWith('/')",
-    "ersetze": "statSync(ziel).isDirectory() ? !pfad.endsWith('/') : existsSync(join(ziel, 'index.html'))",
-    "zeile": 61
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:61 Parameter am Aufrufort entfernt statSync (1. von 1)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "statSync(ziel)",
-    "ersetze": "statSync()",
-    "zeile": 61
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:61 Parameter am Aufrufort entfernt existsSync (1. von 1)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "existsSync(join(ziel, 'index.html'))",
-    "ersetze": "existsSync()",
-    "zeile": 61
    }
   ],
   "tests": [
@@ -3904,8 +3848,8 @@
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
-    "suche": "join(ziel, 'index.html')",
-    "ersetze": "join('index.html', ziel)",
+    "suche": "join(dist, pfad)",
+    "ersetze": "join(pfad, dist)",
     "zeile": 61
    }
   ],
@@ -3918,8 +3862,8 @@
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
-    "suche": "join(ziel, 'index.html')",
-    "ersetze": "join('index.html')",
+    "suche": "join(dist, pfad)",
+    "ersetze": "join(pfad)",
     "zeile": 61
    }
   ],
@@ -3932,8 +3876,8 @@
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
-    "suche": "join(ziel, 'index.html')",
-    "ersetze": "join(ziel)",
+    "suche": "join(dist, pfad)",
+    "ersetze": "join(dist)",
     "zeile": 61
    }
   ],
@@ -3942,12 +3886,12 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:61 Parameter am Aufrufort entfernt pfad.endsWith (1. von 1)",
+  "name": "pipeline/lib/tote-links.ts:61 Argument → Nachbar join (1. durch 2.)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
-    "suche": "pfad.endsWith('/')",
-    "ersetze": "pfad.endsWith()",
+    "suche": "join(dist, pfad)",
+    "ersetze": "join(pfad, pfad)",
     "zeile": 61
    }
   ],
@@ -3956,13 +3900,139 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:67 Argumente getauscht join",
+  "name": "pipeline/lib/tote-links.ts:61 Argument → Nachbar join (2. durch 1.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "join(dist, pfad)",
+    "ersetze": "join(dist, dist)",
+    "zeile": 61
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:62 Parameter am Aufrufort entfernt existsSync (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "existsSync(ziel)",
+    "ersetze": "existsSync()",
+    "zeile": 62
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:63 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "return !statSync(ziel).isDirectory() || existsSync(join(ziel, 'index.html'))",
+    "ersetze": "{ if (false) return !statSync(ziel).isDirectory() || existsSync(join(ziel, 'index.html')) }",
+    "zeile": 63
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:63 || → &&",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "!statSync(ziel).isDirectory() || existsSync(join(ziel, 'index.html'))",
+    "ersetze": "!statSync(ziel).isDirectory() && existsSync(join(ziel, 'index.html'))",
+    "zeile": 63
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:63 Parameter am Aufrufort entfernt statSync (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "statSync(ziel)",
+    "ersetze": "statSync()",
+    "zeile": 63
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:63 Parameter am Aufrufort entfernt existsSync (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "existsSync(join(ziel, 'index.html'))",
+    "ersetze": "existsSync()",
+    "zeile": 63
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:63 Argumente getauscht join",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "join(ziel, 'index.html')",
+    "ersetze": "join('index.html', ziel)",
+    "zeile": 63
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:63 Parameter am Aufrufort entfernt join (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "join(ziel, 'index.html')",
+    "ersetze": "join('index.html')",
+    "zeile": 63
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:63 Parameter am Aufrufort entfernt join (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "join(ziel, 'index.html')",
+    "ersetze": "join(ziel)",
+    "zeile": 63
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:69 Argumente getauscht join",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "join(dist, 'data', name)",
     "ersetze": "join('data', dist, name)",
-    "zeile": 67
+    "zeile": 69
    }
   ],
   "tests": [
@@ -3970,13 +4040,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:67 Parameter am Aufrufort entfernt join (1. von 3)",
+  "name": "pipeline/lib/tote-links.ts:69 Parameter am Aufrufort entfernt join (1. von 3)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "join(dist, 'data', name)",
     "ersetze": "join('data', name)",
-    "zeile": 67
+    "zeile": 69
    }
   ],
   "tests": [
@@ -3984,13 +4054,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:67 Parameter am Aufrufort entfernt join (2. von 3)",
+  "name": "pipeline/lib/tote-links.ts:69 Parameter am Aufrufort entfernt join (2. von 3)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "join(dist, 'data', name)",
     "ersetze": "join(dist, name)",
-    "zeile": 67
+    "zeile": 69
    }
   ],
   "tests": [
@@ -3998,111 +4068,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:67 Parameter am Aufrufort entfernt join (3. von 3)",
+  "name": "pipeline/lib/tote-links.ts:69 Parameter am Aufrufort entfernt join (3. von 3)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "join(dist, 'data', name)",
     "ersetze": "join(dist, 'data')",
-    "zeile": 67
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:68 Anweisung → if (false)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "return existsSync(pfad) ? (JSON.parse(readFileSync(pfad, 'utf8')) as { id: number }[]) : []",
-    "ersetze": "{ if (false) return existsSync(pfad) ? (JSON.parse(readFileSync(pfad, 'utf8')) as { id: number }[]) : [] }",
-    "zeile": 68
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:68 ?: Zweige vertauscht",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "existsSync(pfad) ? (JSON.parse(readFileSync(pfad, 'utf8')) as { id: number }[]) : []",
-    "ersetze": "existsSync(pfad) ? [] : (JSON.parse(readFileSync(pfad, 'utf8')) as { id: number }[])",
-    "zeile": 68
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:68 Parameter am Aufrufort entfernt existsSync (1. von 1)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "existsSync(pfad)",
-    "ersetze": "existsSync()",
-    "zeile": 68
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:68 Parameter am Aufrufort entfernt JSON.parse (1. von 1)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "JSON.parse(readFileSync(pfad, 'utf8'))",
-    "ersetze": "JSON.parse()",
-    "zeile": 68
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:68 Argumente getauscht readFileSync",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "readFileSync(pfad, 'utf8')",
-    "ersetze": "readFileSync('utf8', pfad)",
-    "zeile": 68
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:68 Parameter am Aufrufort entfernt readFileSync (1. von 2)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "readFileSync(pfad, 'utf8')",
-    "ersetze": "readFileSync('utf8')",
-    "zeile": 68
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:68 Parameter am Aufrufort entfernt readFileSync (2. von 2)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "readFileSync(pfad, 'utf8')",
-    "ersetze": "readFileSync(pfad)",
-    "zeile": 68
+    "zeile": 69
    }
   ],
   "tests": [
@@ -4114,8 +4086,8 @@
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
-    "suche": "return new Set(['titles.json', 'ohne-synchro.json', 'cartoons.json'].flatMap(lies).map((t) => t.id))",
-    "ersetze": "{ if (false) return new Set(['titles.json', 'ohne-synchro.json', 'cartoons.json'].flatMap(lies).map((t) => t.id)) }",
+    "suche": "return existsSync(pfad) ? (JSON.parse(text(pfad)) as { id: number }[]) : []",
+    "ersetze": "{ if (false) return existsSync(pfad) ? (JSON.parse(text(pfad)) as { id: number }[]) : [] }",
     "zeile": 70
    }
   ],
@@ -4124,13 +4096,83 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:70 Parameter am Aufrufort entfernt Set (1. von 1)",
+  "name": "pipeline/lib/tote-links.ts:70 ?: Zweige vertauscht",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "existsSync(pfad) ? (JSON.parse(text(pfad)) as { id: number }[]) : []",
+    "ersetze": "existsSync(pfad) ? [] : (JSON.parse(text(pfad)) as { id: number }[])",
+    "zeile": 70
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:70 Parameter am Aufrufort entfernt existsSync (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "existsSync(pfad)",
+    "ersetze": "existsSync()",
+    "zeile": 70
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:70 Parameter am Aufrufort entfernt JSON.parse (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "JSON.parse(text(pfad))",
+    "ersetze": "JSON.parse()",
+    "zeile": 70
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:70 Parameter am Aufrufort entfernt text (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "text(pfad)",
+    "ersetze": "text()",
+    "zeile": 70
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:72 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "return new Set(['titles.json', 'ohne-synchro.json', 'cartoons.json'].flatMap(lies).map((t) => t.id))",
+    "ersetze": "{ if (false) return new Set(['titles.json', 'ohne-synchro.json', 'cartoons.json'].flatMap(lies).map((t) => t.id)) }",
+    "zeile": 72
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:72 Parameter am Aufrufort entfernt Set (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "new Set(['titles.json', 'ohne-synchro.json', 'cartoons.json'].flatMap(lies).map((t) => t.id))",
     "ersetze": "new Set()",
-    "zeile": 70
+    "zeile": 72
    }
   ],
   "tests": [
@@ -4138,13 +4180,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:70 Parameter am Aufrufort entfernt ['titles.json', 'ohne-synchro.json', 'cartoons.json'].flatMap(lies).map (1. von 1)",
+  "name": "pipeline/lib/tote-links.ts:72 Parameter am Aufrufort entfernt ['titles.json', 'ohne-synchro.json', 'cartoons.json'].flatMap(lies).map (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "['titles.json', 'ohne-synchro.json', 'cartoons.json'].flatMap(lies).map((t) => t.id)",
     "ersetze": "['titles.json', 'ohne-synchro.json', 'cartoons.json'].flatMap(lies).map()",
-    "zeile": 70
+    "zeile": 72
    }
   ],
   "tests": [
@@ -4152,13 +4194,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:70 Parameter am Aufrufort entfernt ['titles.json', 'ohne-synchro.json', 'cartoons.json'].flatMap (1. von 1)",
+  "name": "pipeline/lib/tote-links.ts:72 Parameter am Aufrufort entfernt ['titles.json', 'ohne-synchro.json', 'cartoons.json'].flatMap (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "['titles.json', 'ohne-synchro.json', 'cartoons.json'].flatMap(lies)",
     "ersetze": "['titles.json', 'ohne-synchro.json', 'cartoons.json'].flatMap()",
-    "zeile": 70
+    "zeile": 72
    }
   ],
   "tests": [
@@ -4166,13 +4208,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:75 Parameter am Aufrufort entfernt bekannteKennungen (1. von 1)",
+  "name": "pipeline/lib/tote-links.ts:77 Parameter am Aufrufort entfernt bekannteKennungen (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "bekannteKennungen(dist)",
     "ersetze": "bekannteKennungen()",
-    "zeile": 75
+    "zeile": 77
    }
   ],
   "tests": [
@@ -4180,12 +4222,12 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:78 Parameter am Aufrufort entfernt gesehen.get (1. von 1)",
+  "name": "pipeline/lib/tote-links.ts:78 Parameter am Aufrufort entfernt seitenIn (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
-    "suche": "gesehen.get(pfad)",
-    "ersetze": "gesehen.get()",
+    "suche": "seitenIn(dist)",
+    "ersetze": "seitenIn()",
     "zeile": 78
    }
   ],
@@ -4194,180 +4236,12 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:79 === → !==",
+  "name": "pipeline/lib/tote-links.ts:80 Parameter am Aufrufort entfernt verweiseIn (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
-    "suche": "da === undefined",
-    "ersetze": "da !== undefined",
-    "zeile": 79
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:79 Aufruf entfernt",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "gesehen.set(pfad, (da = datei(dist, pfad)))",
-    "ersetze": "void 0",
-    "zeile": 79
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:79 Argumente getauscht gesehen.set",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "gesehen.set(pfad, (da = datei(dist, pfad)))",
-    "ersetze": "gesehen.set((da = datei(dist, pfad)), pfad)",
-    "zeile": 79
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:79 Parameter am Aufrufort entfernt gesehen.set (1. von 2)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "gesehen.set(pfad, (da = datei(dist, pfad)))",
-    "ersetze": "gesehen.set((da = datei(dist, pfad)))",
-    "zeile": 79
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:79 Parameter am Aufrufort entfernt gesehen.set (2. von 2)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "gesehen.set(pfad, (da = datei(dist, pfad)))",
-    "ersetze": "gesehen.set(pfad)",
-    "zeile": 79
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:79 Argument → Nachbar gesehen.set (1. durch 2.)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "gesehen.set(pfad, (da = datei(dist, pfad)))",
-    "ersetze": "gesehen.set((da = datei(dist, pfad)), (da = datei(dist, pfad)))",
-    "zeile": 79
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:79 Argument → Nachbar gesehen.set (2. durch 1.)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "gesehen.set(pfad, (da = datei(dist, pfad)))",
-    "ersetze": "gesehen.set(pfad, pfad)",
-    "zeile": 79
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:79 Argumente getauscht datei",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "datei(dist, pfad)",
-    "ersetze": "datei(pfad, dist)",
-    "zeile": 79
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:79 Parameter am Aufrufort entfernt datei (1. von 2)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "datei(dist, pfad)",
-    "ersetze": "datei(pfad)",
-    "zeile": 79
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:79 Parameter am Aufrufort entfernt datei (2. von 2)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "datei(dist, pfad)",
-    "ersetze": "datei(dist)",
-    "zeile": 79
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:79 Argument → Nachbar datei (1. durch 2.)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "datei(dist, pfad)",
-    "ersetze": "datei(pfad, pfad)",
-    "zeile": 79
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:79 Argument → Nachbar datei (2. durch 1.)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "datei(dist, pfad)",
-    "ersetze": "datei(dist, dist)",
-    "zeile": 79
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:80 Anweisung → if (false)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "return da",
-    "ersetze": "{ if (false) return da }",
+    "suche": "verweiseIn(text(join(dist, seite)))",
+    "ersetze": "verweiseIn()",
     "zeile": 80
    }
   ],
@@ -4376,13 +4250,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:82 Parameter am Aufrufort entfernt seitenIn (1. von 1)",
+  "name": "pipeline/lib/tote-links.ts:80 Parameter am Aufrufort entfernt text (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
-    "suche": "seitenIn(dist)",
-    "ersetze": "seitenIn()",
-    "zeile": 82
+    "suche": "text(join(dist, seite))",
+    "ersetze": "text()",
+    "zeile": 80
    }
   ],
   "tests": [
@@ -4390,69 +4264,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:84 Parameter am Aufrufort entfernt verweiseIn (1. von 1)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "verweiseIn(readFileSync(join(dist, seite), 'utf8'))",
-    "ersetze": "verweiseIn()",
-    "zeile": 84
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:84 Argumente getauscht readFileSync",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "readFileSync(join(dist, seite), 'utf8')",
-    "ersetze": "readFileSync('utf8', join(dist, seite))",
-    "zeile": 84
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:84 Parameter am Aufrufort entfernt readFileSync (1. von 2)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "readFileSync(join(dist, seite), 'utf8')",
-    "ersetze": "readFileSync('utf8')",
-    "zeile": 84
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:84 Parameter am Aufrufort entfernt readFileSync (2. von 2)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "readFileSync(join(dist, seite), 'utf8')",
-    "ersetze": "readFileSync(join(dist, seite))",
-    "zeile": 84
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:84 Argumente getauscht join",
+  "name": "pipeline/lib/tote-links.ts:80 Argumente getauscht join",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "join(dist, seite)",
     "ersetze": "join(seite, dist)",
-    "zeile": 84
+    "zeile": 80
    }
   ],
   "tests": [
@@ -4460,13 +4278,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:84 Parameter am Aufrufort entfernt join (1. von 2)",
+  "name": "pipeline/lib/tote-links.ts:80 Parameter am Aufrufort entfernt join (1. von 2)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "join(dist, seite)",
     "ersetze": "join(seite)",
-    "zeile": 84
+    "zeile": 80
    }
   ],
   "tests": [
@@ -4474,13 +4292,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:84 Parameter am Aufrufort entfernt join (2. von 2)",
+  "name": "pipeline/lib/tote-links.ts:80 Parameter am Aufrufort entfernt join (2. von 2)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "join(dist, seite)",
     "ersetze": "join(dist)",
-    "zeile": 84
+    "zeile": 80
    }
   ],
   "tests": [
@@ -4488,13 +4306,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:84 Argument → Nachbar join (1. durch 2.)",
+  "name": "pipeline/lib/tote-links.ts:80 Argument → Nachbar join (1. durch 2.)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "join(dist, seite)",
     "ersetze": "join(seite, seite)",
-    "zeile": 84
+    "zeile": 80
    }
   ],
   "tests": [
@@ -4502,12 +4320,138 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:84 Argument → Nachbar join (2. durch 1.)",
+  "name": "pipeline/lib/tote-links.ts:80 Argument → Nachbar join (2. durch 1.)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "join(dist, seite)",
     "ersetze": "join(dist, dist)",
+    "zeile": 80
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:81 Argumente getauscht internesZiel",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "internesZiel(verweis, seite, r)",
+    "ersetze": "internesZiel(seite, verweis, r)",
+    "zeile": 81
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:81 Parameter am Aufrufort entfernt internesZiel (1. von 3)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "internesZiel(verweis, seite, r)",
+    "ersetze": "internesZiel(seite, r)",
+    "zeile": 81
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:81 Parameter am Aufrufort entfernt internesZiel (2. von 3)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "internesZiel(verweis, seite, r)",
+    "ersetze": "internesZiel(verweis, r)",
+    "zeile": 81
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:81 Parameter am Aufrufort entfernt internesZiel (3. von 3)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "internesZiel(verweis, seite, r)",
+    "ersetze": "internesZiel(verweis, seite)",
+    "zeile": 81
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:81 Argument → Nachbar internesZiel (1. durch 2.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "internesZiel(verweis, seite, r)",
+    "ersetze": "internesZiel(seite, seite, r)",
+    "zeile": 81
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:81 Argument → Nachbar internesZiel (2. durch 1.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "internesZiel(verweis, seite, r)",
+    "ersetze": "internesZiel(verweis, verweis, r)",
+    "zeile": 81
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:81 Argument → Nachbar internesZiel (2. durch 3.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "internesZiel(verweis, seite, r)",
+    "ersetze": "internesZiel(verweis, r, r)",
+    "zeile": 81
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:81 Argument → Nachbar internesZiel (3. durch 2.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "internesZiel(verweis, seite, r)",
+    "ersetze": "internesZiel(verweis, seite, seite)",
+    "zeile": 81
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:84 Parameter am Aufrufort entfernt /[?&]t=(-?\\d+)/.exec (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "/[?&]t=(-?\\d+)/.exec(ziel.hash)",
+    "ersetze": "/[?&]t=(-?\\d+)/.exec()",
     "zeile": 84
    }
   ],
@@ -4516,139 +4460,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:85 Argumente getauscht internesZiel",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "internesZiel(verweis, seite, r)",
-    "ersetze": "internesZiel(seite, verweis, r)",
-    "zeile": 85
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:85 Parameter am Aufrufort entfernt internesZiel (1. von 3)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "internesZiel(verweis, seite, r)",
-    "ersetze": "internesZiel(seite, r)",
-    "zeile": 85
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:85 Parameter am Aufrufort entfernt internesZiel (2. von 3)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "internesZiel(verweis, seite, r)",
-    "ersetze": "internesZiel(verweis, r)",
-    "zeile": 85
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:85 Parameter am Aufrufort entfernt internesZiel (3. von 3)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "internesZiel(verweis, seite, r)",
-    "ersetze": "internesZiel(verweis, seite)",
-    "zeile": 85
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:85 Argument → Nachbar internesZiel (1. durch 2.)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "internesZiel(verweis, seite, r)",
-    "ersetze": "internesZiel(seite, seite, r)",
-    "zeile": 85
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:85 Argument → Nachbar internesZiel (2. durch 1.)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "internesZiel(verweis, seite, r)",
-    "ersetze": "internesZiel(verweis, verweis, r)",
-    "zeile": 85
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:85 Argument → Nachbar internesZiel (2. durch 3.)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "internesZiel(verweis, seite, r)",
-    "ersetze": "internesZiel(verweis, r, r)",
-    "zeile": 85
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:85 Argument → Nachbar internesZiel (3. durch 2.)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "internesZiel(verweis, seite, r)",
-    "ersetze": "internesZiel(verweis, seite, seite)",
-    "zeile": 85
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:88 Parameter am Aufrufort entfernt /[?&]t=(-?\\d+)/.exec (1. von 1)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "/[?&]t=(-?\\d+)/.exec(ziel.hash)",
-    "ersetze": "/[?&]t=(-?\\d+)/.exec()",
-    "zeile": 88
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:88 Zahl 1 → 0",
+  "name": "pipeline/lib/tote-links.ts:84 Zahl 1 → 0",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "1",
     "ersetze": "0",
-    "zeile": 88
+    "zeile": 84
    }
   ],
   "tests": [
@@ -4656,13 +4474,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:89 Parameter am Aufrufort entfernt gibtEs (1. von 1)",
+  "name": "pipeline/lib/tote-links.ts:85 Argumente getauscht datei",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
-    "suche": "gibtEs(ziel.pfad)",
-    "ersetze": "gibtEs()",
-    "zeile": 89
+    "suche": "datei(dist, ziel.pfad)",
+    "ersetze": "datei(ziel.pfad, dist)",
+    "zeile": 85
    }
   ],
   "tests": [
@@ -4670,13 +4488,69 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:89 Aufruf entfernt",
+  "name": "pipeline/lib/tote-links.ts:85 Parameter am Aufrufort entfernt datei (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "datei(dist, ziel.pfad)",
+    "ersetze": "datei(ziel.pfad)",
+    "zeile": 85
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:85 Parameter am Aufrufort entfernt datei (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "datei(dist, ziel.pfad)",
+    "ersetze": "datei(dist)",
+    "zeile": 85
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:85 Argument → Nachbar datei (1. durch 2.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "datei(dist, ziel.pfad)",
+    "ersetze": "datei(ziel.pfad, ziel.pfad)",
+    "zeile": 85
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:85 Argument → Nachbar datei (2. durch 1.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "datei(dist, ziel.pfad)",
+    "ersetze": "datei(dist, dist)",
+    "zeile": 85
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:85 Aufruf entfernt",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "befund.fehler.push(`${seite}: ${verweis} gibt es nicht`)",
     "ersetze": "void 0",
-    "zeile": 89
+    "zeile": 85
    }
   ],
   "tests": [
@@ -4684,13 +4558,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:89 Parameter am Aufrufort entfernt befund.fehler.push (1. von 1)",
+  "name": "pipeline/lib/tote-links.ts:85 Parameter am Aufrufort entfernt befund.fehler.push (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "befund.fehler.push(`${seite}: ${verweis} gibt es nicht`)",
     "ersetze": "befund.fehler.push()",
-    "zeile": 89
+    "zeile": 85
    }
   ],
   "tests": [
@@ -4698,13 +4572,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:90 && → ||",
+  "name": "pipeline/lib/tote-links.ts:86 && → ||",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "t && !kennungen.has(Number(t))",
     "ersetze": "t || !kennungen.has(Number(t))",
-    "zeile": 90
+    "zeile": 86
    }
   ],
   "tests": [
@@ -4712,13 +4586,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:90 Parameter am Aufrufort entfernt kennungen.has (1. von 1)",
+  "name": "pipeline/lib/tote-links.ts:86 Parameter am Aufrufort entfernt kennungen.has (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "kennungen.has(Number(t))",
     "ersetze": "kennungen.has()",
-    "zeile": 90
+    "zeile": 86
    }
   ],
   "tests": [
@@ -4726,13 +4600,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:90 Parameter am Aufrufort entfernt Number (1. von 1)",
+  "name": "pipeline/lib/tote-links.ts:86 Parameter am Aufrufort entfernt Number (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "Number(t)",
     "ersetze": "Number()",
-    "zeile": 90
+    "zeile": 86
    }
   ],
   "tests": [
@@ -4740,13 +4614,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:90 Aufruf entfernt",
+  "name": "pipeline/lib/tote-links.ts:86 Aufruf entfernt",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "befund.fehler.push(`${seite}: ${verweis} nennt eine unbekannte Kennung`)",
     "ersetze": "void 0",
-    "zeile": 90
+    "zeile": 86
    }
   ],
   "tests": [
@@ -4754,13 +4628,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:90 Parameter am Aufrufort entfernt befund.fehler.push (1. von 1)",
+  "name": "pipeline/lib/tote-links.ts:86 Parameter am Aufrufort entfernt befund.fehler.push (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "befund.fehler.push(`${seite}: ${verweis} nennt eine unbekannte Kennung`)",
     "ersetze": "befund.fehler.push()",
-    "zeile": 90
+    "zeile": 86
    }
   ],
   "tests": [
@@ -4768,13 +4642,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:97 Argumente getauscht join",
+  "name": "pipeline/lib/tote-links.ts:93 Argumente getauscht join",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "join(dist, 'sitemap.xml')",
     "ersetze": "join('sitemap.xml', dist)",
-    "zeile": 97
+    "zeile": 93
    }
   ],
   "tests": [
@@ -4782,13 +4656,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:97 Parameter am Aufrufort entfernt join (1. von 2)",
+  "name": "pipeline/lib/tote-links.ts:93 Parameter am Aufrufort entfernt join (1. von 2)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "join(dist, 'sitemap.xml')",
     "ersetze": "join('sitemap.xml')",
-    "zeile": 97
+    "zeile": 93
    }
   ],
   "tests": [
@@ -4796,12 +4670,82 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:97 Parameter am Aufrufort entfernt join (2. von 2)",
+  "name": "pipeline/lib/tote-links.ts:93 Parameter am Aufrufort entfernt join (2. von 2)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "join(dist, 'sitemap.xml')",
     "ersetze": "join(dist)",
+    "zeile": 93
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:94 Parameter am Aufrufort entfernt existsSync (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "existsSync(pfad)",
+    "ersetze": "existsSync()",
+    "zeile": 94
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:94 Parameter am Aufrufort entfernt befund.fehler.push (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "befund.fehler.push('sitemap.xml fehlt')",
+    "ersetze": "befund.fehler.push()",
+    "zeile": 94
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:95 Parameter am Aufrufort entfernt text(pfad).matchAll (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "text(pfad).matchAll(/<loc>([^<]*)<\\/loc>/g)",
+    "ersetze": "text(pfad).matchAll()",
+    "zeile": 95
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:95 Parameter am Aufrufort entfernt text (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "text(pfad)",
+    "ersetze": "text()",
+    "zeile": 95
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:97 ?: Zweige vertauscht",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "loc!.startsWith(r.site) ? internesZiel(loc!, 'sitemap.xml', r) : undefined",
+    "ersetze": "loc!.startsWith(r.site) ? undefined : internesZiel(loc!, 'sitemap.xml', r)",
     "zeile": 97
    }
   ],
@@ -4810,12 +4754,180 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:98 Parameter am Aufrufort entfernt existsSync (1. von 1)",
+  "name": "pipeline/lib/tote-links.ts:97 Parameter am Aufrufort entfernt loc!.startsWith (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
-    "suche": "existsSync(pfad)",
-    "ersetze": "existsSync()",
+    "suche": "loc!.startsWith(r.site)",
+    "ersetze": "loc!.startsWith()",
+    "zeile": 97
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:97 Argumente getauscht internesZiel",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "internesZiel(loc!, 'sitemap.xml', r)",
+    "ersetze": "internesZiel('sitemap.xml', loc!, r)",
+    "zeile": 97
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:97 Parameter am Aufrufort entfernt internesZiel (1. von 3)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "internesZiel(loc!, 'sitemap.xml', r)",
+    "ersetze": "internesZiel('sitemap.xml', r)",
+    "zeile": 97
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:97 Parameter am Aufrufort entfernt internesZiel (2. von 3)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "internesZiel(loc!, 'sitemap.xml', r)",
+    "ersetze": "internesZiel(loc!, r)",
+    "zeile": 97
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:97 Parameter am Aufrufort entfernt internesZiel (3. von 3)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "internesZiel(loc!, 'sitemap.xml', r)",
+    "ersetze": "internesZiel(loc!, 'sitemap.xml')",
+    "zeile": 97
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:98 || → &&",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "!ziel || !datei(dist, ziel.pfad || './')",
+    "ersetze": "!ziel && !datei(dist, ziel.pfad || './')",
+    "zeile": 98
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:98 Argumente getauscht datei",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "datei(dist, ziel.pfad || './')",
+    "ersetze": "datei(ziel.pfad || './', dist)",
+    "zeile": 98
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:98 Parameter am Aufrufort entfernt datei (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "datei(dist, ziel.pfad || './')",
+    "ersetze": "datei(ziel.pfad || './')",
+    "zeile": 98
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:98 Parameter am Aufrufort entfernt datei (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "datei(dist, ziel.pfad || './')",
+    "ersetze": "datei(dist)",
+    "zeile": 98
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:98 Argument → Nachbar datei (1. durch 2.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "datei(dist, ziel.pfad || './')",
+    "ersetze": "datei(ziel.pfad || './', ziel.pfad || './')",
+    "zeile": 98
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:98 Argument → Nachbar datei (2. durch 1.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "datei(dist, ziel.pfad || './')",
+    "ersetze": "datei(dist, dist)",
+    "zeile": 98
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:98 || → &&",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "ziel.pfad || './'",
+    "ersetze": "ziel.pfad && './'",
+    "zeile": 98
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:98 Aufruf entfernt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "befund.fehler.push(`sitemap.xml: ${loc} gibt es nicht`)",
+    "ersetze": "void 0",
     "zeile": 98
    }
   ],
@@ -4828,7 +4940,7 @@
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
-    "suche": "befund.fehler.push('sitemap.xml fehlt')",
+    "suche": "befund.fehler.push(`sitemap.xml: ${loc} gibt es nicht`)",
     "ersetze": "befund.fehler.push()",
     "zeile": 98
    }
@@ -4838,279 +4950,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:99 Parameter am Aufrufort entfernt readFileSync(pfad, 'utf8').matchAll (1. von 1)",
+  "name": "pipeline/lib/tote-links.ts:99 Parameter am Aufrufort entfernt /<meta name=\"robots\" content=\"noindex\"/.test (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
-    "suche": "readFileSync(pfad, 'utf8').matchAll(/<loc>([^<]*)<\\/loc>/g)",
-    "ersetze": "readFileSync(pfad, 'utf8').matchAll()",
-    "zeile": 99
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:99 Argumente getauscht readFileSync",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "readFileSync(pfad, 'utf8')",
-    "ersetze": "readFileSync('utf8', pfad)",
-    "zeile": 99
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:99 Parameter am Aufrufort entfernt readFileSync (1. von 2)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "readFileSync(pfad, 'utf8')",
-    "ersetze": "readFileSync('utf8')",
-    "zeile": 99
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:99 Parameter am Aufrufort entfernt readFileSync (2. von 2)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "readFileSync(pfad, 'utf8')",
-    "ersetze": "readFileSync(pfad)",
-    "zeile": 99
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:101 ?: Zweige vertauscht",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "loc!.startsWith(r.site) ? internesZiel(loc!, 'sitemap.xml', r) : undefined",
-    "ersetze": "loc!.startsWith(r.site) ? undefined : internesZiel(loc!, 'sitemap.xml', r)",
-    "zeile": 101
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:101 Parameter am Aufrufort entfernt loc!.startsWith (1. von 1)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "loc!.startsWith(r.site)",
-    "ersetze": "loc!.startsWith()",
-    "zeile": 101
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:101 Argumente getauscht internesZiel",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "internesZiel(loc!, 'sitemap.xml', r)",
-    "ersetze": "internesZiel('sitemap.xml', loc!, r)",
-    "zeile": 101
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:101 Parameter am Aufrufort entfernt internesZiel (1. von 3)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "internesZiel(loc!, 'sitemap.xml', r)",
-    "ersetze": "internesZiel('sitemap.xml', r)",
-    "zeile": 101
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:101 Parameter am Aufrufort entfernt internesZiel (2. von 3)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "internesZiel(loc!, 'sitemap.xml', r)",
-    "ersetze": "internesZiel(loc!, r)",
-    "zeile": 101
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:101 Parameter am Aufrufort entfernt internesZiel (3. von 3)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "internesZiel(loc!, 'sitemap.xml', r)",
-    "ersetze": "internesZiel(loc!, 'sitemap.xml')",
-    "zeile": 101
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:102 || → &&",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "!ziel || !datei(dist, ziel.pfad || './')",
-    "ersetze": "!ziel && !datei(dist, ziel.pfad || './')",
-    "zeile": 102
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:102 Argumente getauscht datei",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "datei(dist, ziel.pfad || './')",
-    "ersetze": "datei(ziel.pfad || './', dist)",
-    "zeile": 102
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:102 Parameter am Aufrufort entfernt datei (1. von 2)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "datei(dist, ziel.pfad || './')",
-    "ersetze": "datei(ziel.pfad || './')",
-    "zeile": 102
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:102 Parameter am Aufrufort entfernt datei (2. von 2)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "datei(dist, ziel.pfad || './')",
-    "ersetze": "datei(dist)",
-    "zeile": 102
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:102 Argument → Nachbar datei (1. durch 2.)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "datei(dist, ziel.pfad || './')",
-    "ersetze": "datei(ziel.pfad || './', ziel.pfad || './')",
-    "zeile": 102
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:102 Argument → Nachbar datei (2. durch 1.)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "datei(dist, ziel.pfad || './')",
-    "ersetze": "datei(dist, dist)",
-    "zeile": 102
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:102 || → &&",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "ziel.pfad || './'",
-    "ersetze": "ziel.pfad && './'",
-    "zeile": 102
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:102 Aufruf entfernt",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "befund.fehler.push(`sitemap.xml: ${loc} gibt es nicht`)",
-    "ersetze": "void 0",
-    "zeile": 102
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:102 Parameter am Aufrufort entfernt befund.fehler.push (1. von 1)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "befund.fehler.push(`sitemap.xml: ${loc} gibt es nicht`)",
-    "ersetze": "befund.fehler.push()",
-    "zeile": 102
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:103 Parameter am Aufrufort entfernt /<meta name=\"robots\" content=\"noindex\"/.test (1. von 1)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "/<meta name=\"robots\" content=\"noindex\"/.test(readFileSync(join(dist, ziel.pfad, 'index.html'), 'utf8'))",
+    "suche": "/<meta name=\"robots\" content=\"noindex\"/.test(text(join(dist, ziel.pfad, 'index.html')))",
     "ersetze": "/<meta name=\"robots\" content=\"noindex\"/.test()",
-    "zeile": 103
+    "zeile": 99
    }
   ],
   "tests": [
@@ -5118,13 +4964,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:103 Argumente getauscht readFileSync",
+  "name": "pipeline/lib/tote-links.ts:99 Parameter am Aufrufort entfernt text (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
-    "suche": "readFileSync(join(dist, ziel.pfad, 'index.html'), 'utf8')",
-    "ersetze": "readFileSync('utf8', join(dist, ziel.pfad, 'index.html'))",
-    "zeile": 103
+    "suche": "text(join(dist, ziel.pfad, 'index.html'))",
+    "ersetze": "text()",
+    "zeile": 99
    }
   ],
   "tests": [
@@ -5132,41 +4978,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:103 Parameter am Aufrufort entfernt readFileSync (1. von 2)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "readFileSync(join(dist, ziel.pfad, 'index.html'), 'utf8')",
-    "ersetze": "readFileSync('utf8')",
-    "zeile": 103
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:103 Parameter am Aufrufort entfernt readFileSync (2. von 2)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "readFileSync(join(dist, ziel.pfad, 'index.html'), 'utf8')",
-    "ersetze": "readFileSync(join(dist, ziel.pfad, 'index.html'))",
-    "zeile": 103
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:103 Argumente getauscht join",
+  "name": "pipeline/lib/tote-links.ts:99 Argumente getauscht join",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "join(dist, ziel.pfad, 'index.html')",
     "ersetze": "join(ziel.pfad, dist, 'index.html')",
-    "zeile": 103
+    "zeile": 99
    }
   ],
   "tests": [
@@ -5174,13 +4992,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:103 Parameter am Aufrufort entfernt join (1. von 3)",
+  "name": "pipeline/lib/tote-links.ts:99 Parameter am Aufrufort entfernt join (1. von 3)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "join(dist, ziel.pfad, 'index.html')",
     "ersetze": "join(ziel.pfad, 'index.html')",
-    "zeile": 103
+    "zeile": 99
    }
   ],
   "tests": [
@@ -5188,13 +5006,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:103 Parameter am Aufrufort entfernt join (2. von 3)",
+  "name": "pipeline/lib/tote-links.ts:99 Parameter am Aufrufort entfernt join (2. von 3)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "join(dist, ziel.pfad, 'index.html')",
     "ersetze": "join(dist, 'index.html')",
-    "zeile": 103
+    "zeile": 99
    }
   ],
   "tests": [
@@ -5202,13 +5020,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:103 Parameter am Aufrufort entfernt join (3. von 3)",
+  "name": "pipeline/lib/tote-links.ts:99 Parameter am Aufrufort entfernt join (3. von 3)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "join(dist, ziel.pfad, 'index.html')",
     "ersetze": "join(dist, ziel.pfad)",
-    "zeile": 103
+    "zeile": 99
    }
   ],
   "tests": [
@@ -5216,13 +5034,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:103 Argument → Nachbar join (1. durch 2.)",
+  "name": "pipeline/lib/tote-links.ts:99 Argument → Nachbar join (1. durch 2.)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "join(dist, ziel.pfad, 'index.html')",
     "ersetze": "join(ziel.pfad, ziel.pfad, 'index.html')",
-    "zeile": 103
+    "zeile": 99
    }
   ],
   "tests": [
@@ -5230,13 +5048,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:103 Argument → Nachbar join (2. durch 1.)",
+  "name": "pipeline/lib/tote-links.ts:99 Argument → Nachbar join (2. durch 1.)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "join(dist, ziel.pfad, 'index.html')",
     "ersetze": "join(dist, dist, 'index.html')",
-    "zeile": 103
+    "zeile": 99
    }
   ],
   "tests": [
@@ -5244,13 +5062,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:103 Aufruf entfernt",
+  "name": "pipeline/lib/tote-links.ts:99 Aufruf entfernt",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "befund.fehler.push(`sitemap.xml: ${loc} steht auf noindex`)",
     "ersetze": "void 0",
-    "zeile": 103
+    "zeile": 99
    }
   ],
   "tests": [
@@ -5258,13 +5076,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:103 Parameter am Aufrufort entfernt befund.fehler.push (1. von 1)",
+  "name": "pipeline/lib/tote-links.ts:99 Parameter am Aufrufort entfernt befund.fehler.push (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "befund.fehler.push(`sitemap.xml: ${loc} steht auf noindex`)",
     "ersetze": "befund.fehler.push()",
-    "zeile": 103
+    "zeile": 99
    }
   ],
   "tests": [
@@ -5272,13 +5090,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:105 Aufruf entfernt",
+  "name": "pipeline/lib/tote-links.ts:101 Aufruf entfernt",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "befund.fehler.push('sitemap.xml ohne Adressen')",
     "ersetze": "void 0",
-    "zeile": 105
+    "zeile": 101
    }
   ],
   "tests": [
@@ -5286,13 +5104,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:105 Parameter am Aufrufort entfernt befund.fehler.push (1. von 1)",
+  "name": "pipeline/lib/tote-links.ts:101 Parameter am Aufrufort entfernt befund.fehler.push (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "befund.fehler.push('sitemap.xml ohne Adressen')",
     "ersetze": "befund.fehler.push()",
-    "zeile": 105
+    "zeile": 101
    }
   ],
   "tests": [
@@ -5300,13 +5118,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:110 Argumente getauscht join",
+  "name": "pipeline/lib/tote-links.ts:106 Argumente getauscht join",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
-    "suche": "join(dist, 'data/meta.json')",
-    "ersetze": "join('data/meta.json', dist)",
-    "zeile": 110
+    "suche": "join(dist, 'data', 'meta.json')",
+    "ersetze": "join('data', dist, 'meta.json')",
+    "zeile": 106
    }
   ],
   "tests": [
@@ -5314,13 +5132,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:110 Parameter am Aufrufort entfernt join (1. von 2)",
+  "name": "pipeline/lib/tote-links.ts:106 Parameter am Aufrufort entfernt join (1. von 3)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
-    "suche": "join(dist, 'data/meta.json')",
-    "ersetze": "join('data/meta.json')",
-    "zeile": 110
+    "suche": "join(dist, 'data', 'meta.json')",
+    "ersetze": "join('data', 'meta.json')",
+    "zeile": 106
    }
   ],
   "tests": [
@@ -5328,13 +5146,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:110 Parameter am Aufrufort entfernt join (2. von 2)",
+  "name": "pipeline/lib/tote-links.ts:106 Parameter am Aufrufort entfernt join (2. von 3)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
-    "suche": "join(dist, 'data/meta.json')",
-    "ersetze": "join(dist)",
-    "zeile": 110
+    "suche": "join(dist, 'data', 'meta.json')",
+    "ersetze": "join(dist, 'meta.json')",
+    "zeile": 106
    }
   ],
   "tests": [
@@ -5342,13 +5160,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:111 ?: Zweige vertauscht",
+  "name": "pipeline/lib/tote-links.ts:106 Parameter am Aufrufort entfernt join (3. von 3)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
-    "suche": "existsSync(meta) ? ((JSON.parse(readFileSync(meta, 'utf8')) as { platforms?: PlatformId[] }).platforms ?? []) : []",
-    "ersetze": "existsSync(meta) ? [] : ((JSON.parse(readFileSync(meta, 'utf8')) as { platforms?: PlatformId[] }).platforms ?? [])",
-    "zeile": 111
+    "suche": "join(dist, 'data', 'meta.json')",
+    "ersetze": "join(dist, 'data')",
+    "zeile": 106
    }
   ],
   "tests": [
@@ -5356,13 +5174,55 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:111 Parameter am Aufrufort entfernt existsSync (1. von 1)",
+  "name": "pipeline/lib/tote-links.ts:106 Argument → Nachbar join (2. durch 3.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "join(dist, 'data', 'meta.json')",
+    "ersetze": "join(dist, 'meta.json', 'meta.json')",
+    "zeile": 106
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:106 Argument → Nachbar join (3. durch 2.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "join(dist, 'data', 'meta.json')",
+    "ersetze": "join(dist, 'data', 'data')",
+    "zeile": 106
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:107 ?: Zweige vertauscht",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "existsSync(meta) ? ((JSON.parse(text(meta)) as { platforms?: PlatformId[] }).platforms ?? []) : []",
+    "ersetze": "existsSync(meta) ? [] : ((JSON.parse(text(meta)) as { platforms?: PlatformId[] }).platforms ?? [])",
+    "zeile": 107
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:107 Parameter am Aufrufort entfernt existsSync (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "existsSync(meta)",
     "ersetze": "existsSync()",
-    "zeile": 111
+    "zeile": 107
    }
   ],
   "tests": [
@@ -5370,12 +5230,96 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:111 Parameter am Aufrufort entfernt JSON.parse (1. von 1)",
+  "name": "pipeline/lib/tote-links.ts:107 Parameter am Aufrufort entfernt JSON.parse (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
-    "suche": "JSON.parse(readFileSync(meta, 'utf8'))",
+    "suche": "JSON.parse(text(meta))",
     "ersetze": "JSON.parse()",
+    "zeile": 107
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:107 Parameter am Aufrufort entfernt text (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "text(meta)",
+    "ersetze": "text()",
+    "zeile": 107
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:108 Aufruf entfernt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "befund.fehler.push('meta.json nennt keine Plattformen')",
+    "ersetze": "void 0",
+    "zeile": 108
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:108 Parameter am Aufrufort entfernt befund.fehler.push (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "befund.fehler.push('meta.json nennt keine Plattformen')",
+    "ersetze": "befund.fehler.push()",
+    "zeile": 108
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:109 Parameter am Aufrufort entfernt feedPlattformen(angeboten).map (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "feedPlattformen(angeboten).map(plattformFeed)",
+    "ersetze": "feedPlattformen(angeboten).map()",
+    "zeile": 109
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:109 Parameter am Aufrufort entfernt feedPlattformen (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "feedPlattformen(angeboten)",
+    "ersetze": "feedPlattformen()",
+    "zeile": 109
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:111 Argumente getauscht join",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "join(dist, 'data', 'feeds', name)",
+    "ersetze": "join('data', dist, 'feeds', name)",
     "zeile": 111
    }
   ],
@@ -5384,12 +5328,12 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:111 Argumente getauscht readFileSync",
+  "name": "pipeline/lib/tote-links.ts:111 Parameter am Aufrufort entfernt join (1. von 4)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
-    "suche": "readFileSync(meta, 'utf8')",
-    "ersetze": "readFileSync('utf8', meta)",
+    "suche": "join(dist, 'data', 'feeds', name)",
+    "ersetze": "join('data', 'feeds', name)",
     "zeile": 111
    }
   ],
@@ -5398,12 +5342,12 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:111 Parameter am Aufrufort entfernt readFileSync (1. von 2)",
+  "name": "pipeline/lib/tote-links.ts:111 Parameter am Aufrufort entfernt join (2. von 4)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
-    "suche": "readFileSync(meta, 'utf8')",
-    "ersetze": "readFileSync('utf8')",
+    "suche": "join(dist, 'data', 'feeds', name)",
+    "ersetze": "join(dist, 'feeds', name)",
     "zeile": 111
    }
   ],
@@ -5412,13 +5356,69 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:111 Parameter am Aufrufort entfernt readFileSync (2. von 2)",
+  "name": "pipeline/lib/tote-links.ts:111 Parameter am Aufrufort entfernt join (3. von 4)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
-    "suche": "readFileSync(meta, 'utf8')",
-    "ersetze": "readFileSync(meta)",
+    "suche": "join(dist, 'data', 'feeds', name)",
+    "ersetze": "join(dist, 'data', name)",
     "zeile": 111
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:111 Parameter am Aufrufort entfernt join (4. von 4)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "join(dist, 'data', 'feeds', name)",
+    "ersetze": "join(dist, 'data', 'feeds')",
+    "zeile": 111
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:111 Argument → Nachbar join (2. durch 3.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "join(dist, 'data', 'feeds', name)",
+    "ersetze": "join(dist, 'feeds', 'feeds', name)",
+    "zeile": 111
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:111 Argument → Nachbar join (3. durch 2.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "join(dist, 'data', 'feeds', name)",
+    "ersetze": "join(dist, 'data', 'data', name)",
+    "zeile": 111
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tote-links.ts:112 Parameter am Aufrufort entfernt existsSync (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tote-links.ts",
+    "suche": "existsSync(pfad)",
+    "ersetze": "existsSync()",
+    "zeile": 112
    }
   ],
   "tests": [
@@ -5430,7 +5430,7 @@
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
-    "suche": "befund.fehler.push('data/meta.json nennt keine Plattformen')",
+    "suche": "befund.fehler.push(`Feed ${name} fehlt`)",
     "ersetze": "void 0",
     "zeile": 112
    }
@@ -5444,7 +5444,7 @@
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
-    "suche": "befund.fehler.push('data/meta.json nennt keine Plattformen')",
+    "suche": "befund.fehler.push(`Feed ${name} fehlt`)",
     "ersetze": "befund.fehler.push()",
     "zeile": 112
    }
@@ -5454,12 +5454,12 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:113 Parameter am Aufrufort entfernt feedPlattformen(angeboten).map (1. von 1)",
+  "name": "pipeline/lib/tote-links.ts:113 && → ||",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
-    "suche": "feedPlattformen(angeboten).map(plattformFeed)",
-    "ersetze": "feedPlattformen(angeboten).map()",
+    "suche": "name.endsWith('.ics') && !/^BEGIN:VCALENDAR\\r\\n[\\s\\S]*\\r\\nBEGIN:V(EVENT|TIMEZONE)\\r\\n[\\s\\S]*\\r\\nEND:VCALENDAR\\r\\n$/.test(text(pfad))",
+    "ersetze": "name.endsWith('.ics') || !/^BEGIN:VCALENDAR\\r\\n[\\s\\S]*\\r\\nBEGIN:V(EVENT|TIMEZONE)\\r\\n[\\s\\S]*\\r\\nEND:VCALENDAR\\r\\n$/.test(text(pfad))",
     "zeile": 113
    }
   ],
@@ -5468,139 +5468,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:113 Parameter am Aufrufort entfernt feedPlattformen (1. von 1)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "feedPlattformen(angeboten)",
-    "ersetze": "feedPlattformen()",
-    "zeile": 113
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:115 Argumente getauscht join",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "join(dist, 'data/feeds', name)",
-    "ersetze": "join('data/feeds', dist, name)",
-    "zeile": 115
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:115 Parameter am Aufrufort entfernt join (1. von 3)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "join(dist, 'data/feeds', name)",
-    "ersetze": "join('data/feeds', name)",
-    "zeile": 115
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:115 Parameter am Aufrufort entfernt join (2. von 3)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "join(dist, 'data/feeds', name)",
-    "ersetze": "join(dist, name)",
-    "zeile": 115
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:115 Parameter am Aufrufort entfernt join (3. von 3)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "join(dist, 'data/feeds', name)",
-    "ersetze": "join(dist, 'data/feeds')",
-    "zeile": 115
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:116 Parameter am Aufrufort entfernt existsSync (1. von 1)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "existsSync(pfad)",
-    "ersetze": "existsSync()",
-    "zeile": 116
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:116 Aufruf entfernt",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "befund.fehler.push(`data/feeds/${name} fehlt`)",
-    "ersetze": "void 0",
-    "zeile": 116
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:116 Parameter am Aufrufort entfernt befund.fehler.push (1. von 1)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "befund.fehler.push(`data/feeds/${name} fehlt`)",
-    "ersetze": "befund.fehler.push()",
-    "zeile": 116
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:117 && → ||",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "name.endsWith('.ics') && !/^BEGIN:VCALENDAR\\r\\n[\\s\\S]*\\r\\nBEGIN:V(EVENT|TIMEZONE)\\r\\n[\\s\\S]*\\r\\nEND:VCALENDAR\\r\\n$/.test(readFileSync(pfad, 'utf8'))",
-    "ersetze": "name.endsWith('.ics') || !/^BEGIN:VCALENDAR\\r\\n[\\s\\S]*\\r\\nBEGIN:V(EVENT|TIMEZONE)\\r\\n[\\s\\S]*\\r\\nEND:VCALENDAR\\r\\n$/.test(readFileSync(pfad, 'utf8'))",
-    "zeile": 117
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:117 Parameter am Aufrufort entfernt name.endsWith (1. von 1)",
+  "name": "pipeline/lib/tote-links.ts:113 Parameter am Aufrufort entfernt name.endsWith (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "name.endsWith('.ics')",
     "ersetze": "name.endsWith()",
-    "zeile": 117
+    "zeile": 113
    }
   ],
   "tests": [
@@ -5608,13 +5482,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:117 Parameter am Aufrufort entfernt /^BEGIN:VCALENDAR\\r\\n[\\s\\S]*\\r\\nBEGIN:V(EVENT|TIMEZONE)\\r\\n[\\s\\S]*\\r\\nEND:VCALENDAR\\r\\n$/.test (1. von 1)",
+  "name": "pipeline/lib/tote-links.ts:113 Parameter am Aufrufort entfernt /^BEGIN:VCALENDAR\\r\\n[\\s\\S]*\\r\\nBEGIN:V(EVENT|TIMEZONE)\\r\\n[\\s\\S]*\\r\\nEND:VCALENDAR\\r\\n$/.test (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
-    "suche": "/^BEGIN:VCALENDAR\\r\\n[\\s\\S]*\\r\\nBEGIN:V(EVENT|TIMEZONE)\\r\\n[\\s\\S]*\\r\\nEND:VCALENDAR\\r\\n$/.test(readFileSync(pfad, 'utf8'))",
+    "suche": "/^BEGIN:VCALENDAR\\r\\n[\\s\\S]*\\r\\nBEGIN:V(EVENT|TIMEZONE)\\r\\n[\\s\\S]*\\r\\nEND:VCALENDAR\\r\\n$/.test(text(pfad))",
     "ersetze": "/^BEGIN:VCALENDAR\\r\\n[\\s\\S]*\\r\\nBEGIN:V(EVENT|TIMEZONE)\\r\\n[\\s\\S]*\\r\\nEND:VCALENDAR\\r\\n$/.test()",
-    "zeile": 117
+    "zeile": 113
    }
   ],
   "tests": [
@@ -5622,13 +5496,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:117 Argumente getauscht readFileSync",
+  "name": "pipeline/lib/tote-links.ts:113 Parameter am Aufrufort entfernt text (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
-    "suche": "readFileSync(pfad, 'utf8')",
-    "ersetze": "readFileSync('utf8', pfad)",
-    "zeile": 117
+    "suche": "text(pfad)",
+    "ersetze": "text()",
+    "zeile": 113
    }
   ],
   "tests": [
@@ -5636,41 +5510,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:117 Parameter am Aufrufort entfernt readFileSync (1. von 2)",
+  "name": "pipeline/lib/tote-links.ts:113 Aufruf entfernt",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
-    "suche": "readFileSync(pfad, 'utf8')",
-    "ersetze": "readFileSync('utf8')",
-    "zeile": 117
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:117 Parameter am Aufrufort entfernt readFileSync (2. von 2)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "readFileSync(pfad, 'utf8')",
-    "ersetze": "readFileSync(pfad)",
-    "zeile": 117
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tote-links.ts:117 Aufruf entfernt",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tote-links.ts",
-    "suche": "befund.fehler.push(`data/feeds/${name} ist kein gültiger Kalender`)",
+    "suche": "befund.fehler.push(`Feed ${name} ist kein gültiger Kalender`)",
     "ersetze": "void 0",
-    "zeile": 117
+    "zeile": 113
    }
   ],
   "tests": [
@@ -5678,13 +5524,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:117 Parameter am Aufrufort entfernt befund.fehler.push (1. von 1)",
+  "name": "pipeline/lib/tote-links.ts:113 Parameter am Aufrufort entfernt befund.fehler.push (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
-    "suche": "befund.fehler.push(`data/feeds/${name} ist kein gültiger Kalender`)",
+    "suche": "befund.fehler.push(`Feed ${name} ist kein gültiger Kalender`)",
     "ersetze": "befund.fehler.push()",
-    "zeile": 117
+    "zeile": 113
    }
   ],
   "tests": [
@@ -5692,13 +5538,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:122 Objekt-Eigenschaft entfernt fehler",
+  "name": "pipeline/lib/tote-links.ts:118 Objekt-Eigenschaft entfernt fehler",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "fehler: []",
     "ersetze": "...{}",
-    "zeile": 122
+    "zeile": 118
    }
   ],
   "tests": [
@@ -5706,13 +5552,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:122 Objekt-Eigenschaft entfernt seiten",
+  "name": "pipeline/lib/tote-links.ts:118 Objekt-Eigenschaft entfernt seiten",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "seiten: 0",
     "ersetze": "...{}",
-    "zeile": 122
+    "zeile": 118
    }
   ],
   "tests": [
@@ -5720,13 +5566,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:122 Zahl 0 → 1",
+  "name": "pipeline/lib/tote-links.ts:118 Zahl 0 → 1",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "0",
     "ersetze": "1",
-    "zeile": 122,
+    "zeile": 118,
     "nr": 1
    }
   ],
@@ -5735,13 +5581,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:122 Objekt-Eigenschaft entfernt verweise",
+  "name": "pipeline/lib/tote-links.ts:118 Objekt-Eigenschaft entfernt verweise",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "verweise: 0",
     "ersetze": "...{}",
-    "zeile": 122
+    "zeile": 118
    }
   ],
   "tests": [
@@ -5749,13 +5595,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:122 Zahl 0 → 1",
+  "name": "pipeline/lib/tote-links.ts:118 Zahl 0 → 1",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "0",
     "ersetze": "1",
-    "zeile": 122,
+    "zeile": 118,
     "nr": 2
    }
   ],
@@ -5764,13 +5610,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:122 Objekt-Eigenschaft entfernt sitemap",
+  "name": "pipeline/lib/tote-links.ts:118 Objekt-Eigenschaft entfernt sitemap",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "sitemap: 0",
     "ersetze": "...{}",
-    "zeile": 122
+    "zeile": 118
    }
   ],
   "tests": [
@@ -5778,13 +5624,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:122 Zahl 0 → 1",
+  "name": "pipeline/lib/tote-links.ts:118 Zahl 0 → 1",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "0",
     "ersetze": "1",
-    "zeile": 122,
+    "zeile": 118,
     "nr": 3
    }
   ],
@@ -5793,13 +5639,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:122 Objekt-Eigenschaft entfernt feeds",
+  "name": "pipeline/lib/tote-links.ts:118 Objekt-Eigenschaft entfernt feeds",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "feeds: 0",
     "ersetze": "...{}",
-    "zeile": 122
+    "zeile": 118
    }
   ],
   "tests": [
@@ -5807,13 +5653,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:122 Zahl 0 → 1",
+  "name": "pipeline/lib/tote-links.ts:118 Zahl 0 → 1",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "0",
     "ersetze": "1",
-    "zeile": 122,
+    "zeile": 118,
     "nr": 4
    }
   ],
@@ -5822,13 +5668,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:123 Aufruf entfernt",
+  "name": "pipeline/lib/tote-links.ts:119 Aufruf entfernt",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "pruefeSeiten(dist, r, befund)",
     "ersetze": "void 0",
-    "zeile": 123
+    "zeile": 119
    }
   ],
   "tests": [
@@ -5836,13 +5682,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:123 Argumente getauscht pruefeSeiten",
+  "name": "pipeline/lib/tote-links.ts:119 Argumente getauscht pruefeSeiten",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "pruefeSeiten(dist, r, befund)",
     "ersetze": "pruefeSeiten(r, dist, befund)",
-    "zeile": 123
+    "zeile": 119
    }
   ],
   "tests": [
@@ -5850,13 +5696,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:123 Parameter am Aufrufort entfernt pruefeSeiten (1. von 3)",
+  "name": "pipeline/lib/tote-links.ts:119 Parameter am Aufrufort entfernt pruefeSeiten (1. von 3)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "pruefeSeiten(dist, r, befund)",
     "ersetze": "pruefeSeiten(r, befund)",
-    "zeile": 123
+    "zeile": 119
    }
   ],
   "tests": [
@@ -5864,13 +5710,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:123 Parameter am Aufrufort entfernt pruefeSeiten (2. von 3)",
+  "name": "pipeline/lib/tote-links.ts:119 Parameter am Aufrufort entfernt pruefeSeiten (2. von 3)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "pruefeSeiten(dist, r, befund)",
     "ersetze": "pruefeSeiten(dist, befund)",
-    "zeile": 123
+    "zeile": 119
    }
   ],
   "tests": [
@@ -5878,13 +5724,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:123 Parameter am Aufrufort entfernt pruefeSeiten (3. von 3)",
+  "name": "pipeline/lib/tote-links.ts:119 Parameter am Aufrufort entfernt pruefeSeiten (3. von 3)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "pruefeSeiten(dist, r, befund)",
     "ersetze": "pruefeSeiten(dist, r)",
-    "zeile": 123
+    "zeile": 119
    }
   ],
   "tests": [
@@ -5892,13 +5738,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:123 Argument → Nachbar pruefeSeiten (1. durch 2.)",
+  "name": "pipeline/lib/tote-links.ts:119 Argument → Nachbar pruefeSeiten (1. durch 2.)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "pruefeSeiten(dist, r, befund)",
     "ersetze": "pruefeSeiten(r, r, befund)",
-    "zeile": 123
+    "zeile": 119
    }
   ],
   "tests": [
@@ -5906,13 +5752,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:123 Argument → Nachbar pruefeSeiten (2. durch 1.)",
+  "name": "pipeline/lib/tote-links.ts:119 Argument → Nachbar pruefeSeiten (2. durch 1.)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "pruefeSeiten(dist, r, befund)",
     "ersetze": "pruefeSeiten(dist, dist, befund)",
-    "zeile": 123
+    "zeile": 119
    }
   ],
   "tests": [
@@ -5920,13 +5766,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:123 Argument → Nachbar pruefeSeiten (2. durch 3.)",
+  "name": "pipeline/lib/tote-links.ts:119 Argument → Nachbar pruefeSeiten (2. durch 3.)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "pruefeSeiten(dist, r, befund)",
     "ersetze": "pruefeSeiten(dist, befund, befund)",
-    "zeile": 123
+    "zeile": 119
    }
   ],
   "tests": [
@@ -5934,13 +5780,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:123 Argument → Nachbar pruefeSeiten (3. durch 2.)",
+  "name": "pipeline/lib/tote-links.ts:119 Argument → Nachbar pruefeSeiten (3. durch 2.)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "pruefeSeiten(dist, r, befund)",
     "ersetze": "pruefeSeiten(dist, r, r)",
-    "zeile": 123
+    "zeile": 119
    }
   ],
   "tests": [
@@ -5948,13 +5794,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:124 Aufruf entfernt",
+  "name": "pipeline/lib/tote-links.ts:120 Aufruf entfernt",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "pruefeSitemap(dist, r, befund)",
     "ersetze": "void 0",
-    "zeile": 124
+    "zeile": 120
    }
   ],
   "tests": [
@@ -5962,13 +5808,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:124 Argumente getauscht pruefeSitemap",
+  "name": "pipeline/lib/tote-links.ts:120 Argumente getauscht pruefeSitemap",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "pruefeSitemap(dist, r, befund)",
     "ersetze": "pruefeSitemap(r, dist, befund)",
-    "zeile": 124
+    "zeile": 120
    }
   ],
   "tests": [
@@ -5976,13 +5822,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:124 Parameter am Aufrufort entfernt pruefeSitemap (1. von 3)",
+  "name": "pipeline/lib/tote-links.ts:120 Parameter am Aufrufort entfernt pruefeSitemap (1. von 3)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "pruefeSitemap(dist, r, befund)",
     "ersetze": "pruefeSitemap(r, befund)",
-    "zeile": 124
+    "zeile": 120
    }
   ],
   "tests": [
@@ -5990,13 +5836,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:124 Parameter am Aufrufort entfernt pruefeSitemap (2. von 3)",
+  "name": "pipeline/lib/tote-links.ts:120 Parameter am Aufrufort entfernt pruefeSitemap (2. von 3)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "pruefeSitemap(dist, r, befund)",
     "ersetze": "pruefeSitemap(dist, befund)",
-    "zeile": 124
+    "zeile": 120
    }
   ],
   "tests": [
@@ -6004,13 +5850,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:124 Parameter am Aufrufort entfernt pruefeSitemap (3. von 3)",
+  "name": "pipeline/lib/tote-links.ts:120 Parameter am Aufrufort entfernt pruefeSitemap (3. von 3)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "pruefeSitemap(dist, r, befund)",
     "ersetze": "pruefeSitemap(dist, r)",
-    "zeile": 124
+    "zeile": 120
    }
   ],
   "tests": [
@@ -6018,13 +5864,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:124 Argument → Nachbar pruefeSitemap (1. durch 2.)",
+  "name": "pipeline/lib/tote-links.ts:120 Argument → Nachbar pruefeSitemap (1. durch 2.)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "pruefeSitemap(dist, r, befund)",
     "ersetze": "pruefeSitemap(r, r, befund)",
-    "zeile": 124
+    "zeile": 120
    }
   ],
   "tests": [
@@ -6032,13 +5878,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:124 Argument → Nachbar pruefeSitemap (2. durch 1.)",
+  "name": "pipeline/lib/tote-links.ts:120 Argument → Nachbar pruefeSitemap (2. durch 1.)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "pruefeSitemap(dist, r, befund)",
     "ersetze": "pruefeSitemap(dist, dist, befund)",
-    "zeile": 124
+    "zeile": 120
    }
   ],
   "tests": [
@@ -6046,13 +5892,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:124 Argument → Nachbar pruefeSitemap (2. durch 3.)",
+  "name": "pipeline/lib/tote-links.ts:120 Argument → Nachbar pruefeSitemap (2. durch 3.)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "pruefeSitemap(dist, r, befund)",
     "ersetze": "pruefeSitemap(dist, befund, befund)",
-    "zeile": 124
+    "zeile": 120
    }
   ],
   "tests": [
@@ -6060,13 +5906,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:124 Argument → Nachbar pruefeSitemap (3. durch 2.)",
+  "name": "pipeline/lib/tote-links.ts:120 Argument → Nachbar pruefeSitemap (3. durch 2.)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "pruefeSitemap(dist, r, befund)",
     "ersetze": "pruefeSitemap(dist, r, r)",
-    "zeile": 124
+    "zeile": 120
    }
   ],
   "tests": [
@@ -6074,13 +5920,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:125 Aufruf entfernt",
+  "name": "pipeline/lib/tote-links.ts:121 Aufruf entfernt",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "pruefeFeeds(dist, befund)",
     "ersetze": "void 0",
-    "zeile": 125
+    "zeile": 121
    }
   ],
   "tests": [
@@ -6088,13 +5934,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:125 Argumente getauscht pruefeFeeds",
+  "name": "pipeline/lib/tote-links.ts:121 Argumente getauscht pruefeFeeds",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "pruefeFeeds(dist, befund)",
     "ersetze": "pruefeFeeds(befund, dist)",
-    "zeile": 125
+    "zeile": 121
    }
   ],
   "tests": [
@@ -6102,13 +5948,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:125 Parameter am Aufrufort entfernt pruefeFeeds (1. von 2)",
+  "name": "pipeline/lib/tote-links.ts:121 Parameter am Aufrufort entfernt pruefeFeeds (1. von 2)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "pruefeFeeds(dist, befund)",
     "ersetze": "pruefeFeeds(befund)",
-    "zeile": 125
+    "zeile": 121
    }
   ],
   "tests": [
@@ -6116,13 +5962,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:125 Parameter am Aufrufort entfernt pruefeFeeds (2. von 2)",
+  "name": "pipeline/lib/tote-links.ts:121 Parameter am Aufrufort entfernt pruefeFeeds (2. von 2)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "pruefeFeeds(dist, befund)",
     "ersetze": "pruefeFeeds(dist)",
-    "zeile": 125
+    "zeile": 121
    }
   ],
   "tests": [
@@ -6130,13 +5976,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:125 Argument → Nachbar pruefeFeeds (1. durch 2.)",
+  "name": "pipeline/lib/tote-links.ts:121 Argument → Nachbar pruefeFeeds (1. durch 2.)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "pruefeFeeds(dist, befund)",
     "ersetze": "pruefeFeeds(befund, befund)",
-    "zeile": 125
+    "zeile": 121
    }
   ],
   "tests": [
@@ -6144,13 +5990,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:125 Argument → Nachbar pruefeFeeds (2. durch 1.)",
+  "name": "pipeline/lib/tote-links.ts:121 Argument → Nachbar pruefeFeeds (2. durch 1.)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "pruefeFeeds(dist, befund)",
     "ersetze": "pruefeFeeds(dist, dist)",
-    "zeile": 125
+    "zeile": 121
    }
   ],
   "tests": [
@@ -6158,45 +6004,17 @@
   ]
  },
  {
-  "name": "pipeline/lib/tote-links.ts:126 Anweisung → if (false)",
+  "name": "pipeline/lib/tote-links.ts:122 Anweisung → if (false)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tote-links.ts",
     "suche": "return befund",
     "ersetze": "{ if (false) return befund }",
-    "zeile": 126
+    "zeile": 122
    }
   ],
   "tests": [
    "node node_modules/tsx/dist/cli.mjs pipeline/check-tote-links-regeln.ts"
-  ]
- },
- {
-  "name": "shared/ics.ts:235 Aufruf entfernt",
-  "aenderungen": [
-   {
-    "datei": "shared/ics.ts",
-    "suche": "lines.push(...ZEITZONE_BERLIN)",
-    "ersetze": "void 0",
-    "zeile": 235
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-abo-feeds.ts"
-  ]
- },
- {
-  "name": "shared/ics.ts:235 Parameter am Aufrufort entfernt lines.push (1. von 1)",
-  "aenderungen": [
-   {
-    "datei": "shared/ics.ts",
-    "suche": "lines.push(...ZEITZONE_BERLIN)",
-    "ersetze": "lines.push()",
-    "zeile": 235
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-abo-feeds.ts"
   ]
  },
  {

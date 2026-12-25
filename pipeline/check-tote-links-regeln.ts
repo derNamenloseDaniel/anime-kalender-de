@@ -6,7 +6,7 @@
 import { spawnSync } from 'node:child_process'
 import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { dirname, join } from 'node:path'
+import { basename, dirname, join } from 'node:path'
 import { internesZiel, toteLinks, verweiseIn } from './lib/tote-links.ts'
 
 let verletzt = 0
@@ -21,6 +21,8 @@ const ICS = 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nEND:VEVENT\r\nEND
 const PLATTFORMEN = ['adn', 'aniverse', 'crunchyroll', 'disc', 'disneyplus', 'joyn', 'kino', 'netflix', 'paramountplus', 'plutotv', 'primevideo', 'rtlplus', 'tv', 'wow', 'youtube']
 
 const dist = mkdtempSync(join(tmpdir(), 'tote-links-'))
+/** Pfad unter `dist/data/`: als Teile geschrieben, sonst läse `check-workflows` ein Schreibziel im Repo. */
+const daten = (name: string) => join('data', name)
 function schreibe(pfad: string, inhalt: string): void {
   mkdirSync(dirname(join(dist, pfad)), { recursive: true })
   writeFileSync(join(dist, pfad), inhalt)
@@ -36,13 +38,13 @@ function heil(): void {
   schreibe('t/2/index.html', a(`${S}t/1/`))
   schreibe('t/3/index.html', `<meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=${S}t/1/">`)
   schreibe('assets/a.css', '')
-  schreibe('data/titles.json', '[{"id":1}]')
-  schreibe('data/ohne-synchro.json', '[{"id":2}]')
-  schreibe('data/cartoons.json', '[{"id":-900001}]')
-  schreibe('data/meta.json', '{"platforms":["netflix","unbekannt"]}')
-  for (const p of [...PLATTFORMEN, 'unbekannt']) schreibe(`data/feeds/platform-${p}.ics`, ICS)
-  schreibe('data/feeds/all.ics', ICS.replaceAll('VEVENT', 'VTIMEZONE'))
-  schreibe('data/feeds/news.xml', '<rss/>')
+  schreibe(daten('titles.json'), '[{"id":1}]')
+  schreibe(daten('ohne-synchro.json'), '[{"id":2}]')
+  schreibe(daten('cartoons.json'), '[{"id":-900001}]')
+  schreibe(daten('meta.json'), '{"platforms":["netflix","unbekannt"]}')
+  for (const p of [...PLATTFORMEN, 'unbekannt']) schreibe(daten(`feeds/platform-${p}.ics`), ICS)
+  schreibe(daten('feeds/all.ics'), ICS.replaceAll('VEVENT', 'VTIMEZONE'))
+  schreibe(daten('feeds/news.xml'), '<rss/>')
   sitemap(S, `${S}t/1/`, `${S}t/2/`)
 }
 const fehler = () => toteLinks(dist, R).fehler
@@ -81,19 +83,32 @@ rmSync(join(dist, 'sitemap.xml'))
 pruefe('fehlende Sitemap ist rot', fehler().join() === 'sitemap.xml fehlt', fehler())
 
 heil()
-rmSync(join(dist, 'data/feeds/platform-aniverse.ics'))
-rmSync(join(dist, 'data/feeds/platform-unbekannt.ics'))
-rmSync(join(dist, 'data/feeds/news.xml'))
-pruefe('fehlende Feeds: bekannt, angeboten und News', fehler().sort().join() === 'data/feeds/news.xml fehlt,data/feeds/platform-aniverse.ics fehlt,data/feeds/platform-unbekannt.ics fehlt', fehler())
+rmSync(join(dist, daten('feeds/platform-aniverse.ics')))
+rmSync(join(dist, daten('feeds/platform-unbekannt.ics')))
+rmSync(join(dist, daten('feeds/news.xml')))
+pruefe('fehlende Feeds: bekannt, angeboten und News', fehler().sort().join() === 'Feed news.xml fehlt,Feed platform-aniverse.ics fehlt,Feed platform-unbekannt.ics fehlt', fehler())
 heil()
-schreibe('data/feeds/all.ics', 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nEND:VCALENDAR\r\n')
-schreibe('data/feeds/platform-tv.ics', '<!doctype html>')
+schreibe(daten('feeds/all.ics'), 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nEND:VCALENDAR\r\n')
+schreibe(daten('feeds/platform-tv.ics'), '<!doctype html>')
 pruefe('Kalender ohne Komponente und HTML statt Kalender sind rot', fehler().length === 2 && fehler().every((f) => f.endsWith('ist kein gültiger Kalender')), fehler())
 heil()
-rmSync(join(dist, 'data/meta.json'))
-pruefe('ohne Angebotsliste ist der Lauf rot', fehler().join() === 'data/meta.json nennt keine Plattformen', fehler())
+rmSync(join(dist, daten('meta.json')))
+pruefe('ohne Angebotsliste ist der Lauf rot', fehler().join() === 'meta.json nennt keine Plattformen', fehler())
 
 pruefe('Basis-Pfad: Wurzelverweis neben der Basis liegt nicht in dist/', internesZiel('/x', 'index.html', { site: S, base: '/seite/' })?.pfad === '../x' && internesZiel('/seite/x', 'index.html', { site: S, base: '/seite/' })?.pfad === 'x')
+for (const [verweis, pfad, hash] of [['#/abo', 't/1/index.html', '#/abo'], ['?a=1', 't/1/index.html', ''], ['', 't/1/index.html', ''], ['../2/?v=3#/x', 't/2/', '#/x'], [`${S}t/2/#/woche?t=1`, 't/2/', '#/woche?t=1']] as const) {
+  const z = internesZiel(verweis, 't/1/index.html', R)
+  pruefe(`Ziel von „${verweis}“ auf einer Unterseite`, z?.pfad === pfad && z.hash === hash, z)
+}
+pruefe('fremde Adressen haben kein Ziel', ['https://fremd.example/', '//fremd.example/', 'mailto:a@example.org', 'data:text/plain,x'].every((v) => internesZiel(v, 'index.html', R) === undefined))
+
+/* Ein Verweis, der aus dist/ hinausführt, ist tot, auch wenn dort zufällig eine Datei liegt. */
+heil()
+writeFileSync(`${dist}-daneben`, '')
+schreibe('t/2/index.html', a(`../../../${basename(dist)}-daneben`))
+pruefe('Verweis aus dist/ hinaus ist tot', fehler().length === 1, fehler())
+rmSync(`${dist}-daneben`)
+
 pruefe('kodierte Pfade werden gelesen', internesZiel(`${S}t/h%C3%A4/`, 'index.html', R)?.pfad === 't/hä/')
 pruefe('verweiseIn löst &amp; auf', verweiseIn(a('a?b=1&amp;c=2')).join() === 'a?b=1&c=2')
 
@@ -112,7 +127,7 @@ pruefe('leeres dist ist nie grün', lauf().status === 1)
 
 const skripte = (JSON.parse(readFileSync('package.json', 'utf8')) as { scripts: Record<string, string> }).scripts
 for (const name of ['build', 'build:schlank']) {
-  pruefe(`${name}: der Wächter läuft nach dem Seitenbau`, /build-share-pages\.ts .*&& tsx pipeline\/check-tote-links\.ts /.test(skripte[name]!), skripte[name])
+  pruefe(`${name}: der Wächter läuft nach dem Seitenbau`, /build-share-pages\.ts .*&& tsx pipeline\/check-tote-links\.ts(?![\w-])/.test(skripte[name]!), skripte[name])
 }
 
 rmSync(dist, { recursive: true, force: true })

@@ -6,8 +6,8 @@
   { "name": "belegte Tage entfallen auch", "datei": "pipeline/bau/doppelter-start.ts", "suche": "!r.schedule.estimated || ", "ersetze": "", "tests": ["npx tsx pipeline/check-doppelter-start.ts"] },
   { "name": "Wochentakt wird geschätzt gestrichen", "datei": "pipeline/bau/doppelter-start.ts", "suche": "r.releaseType === 'batch' && ", "ersetze": "", "tests": ["npx tsx pipeline/check-doppelter-start.ts"] },
   { "name": "Schätzung gilt als Beleg", "datei": "pipeline/bau/doppelter-start.ts", "suche": "o.schedule.estimated || ", "ersetze": "", "tests": ["npx tsx pipeline/check-doppelter-start.ts"] },
-  { "name": "Titel egal", "datei": "pipeline/bau/doppelter-start.ts", "suche": "`${r.titleId}|${r.platform}", "ersetze": "`x|${r.platform}", "tests": ["npx tsx pipeline/check-doppelter-start.ts"] },
-  { "name": "Anbieter egal", "datei": "pipeline/bau/doppelter-start.ts", "suche": "|${r.platform}|", "ersetze": "|x|", "tests": ["npx tsx pipeline/check-doppelter-start.ts"] },
+  { "name": "Titel egal", "datei": "pipeline/bau/doppelter-start.ts", "suche": "`${r.titleId}|${zugang(r)}", "ersetze": "`x|${zugang(r)}", "tests": ["npx tsx pipeline/check-doppelter-start.ts"] },
+  { "name": "Anbieter egal", "datei": "pipeline/bau/doppelter-start.ts", "suche": "`${r.platform}|${r.kanal", "ersetze": "`x|${r.kanal", "tests": ["npx tsx pipeline/check-doppelter-start.ts"] },
   { "name": "Kanal egal", "datei": "pipeline/bau/doppelter-start.ts", "suche": "${r.kanal ?? ''}", "ersetze": "x", "tests": ["npx tsx pipeline/check-doppelter-start.ts"] },
   { "name": "erste Folge egal", "datei": "pipeline/bau/doppelter-start.ts", "suche": "${r.schedule.firstEpisodeNumber ?? 1}", "ersetze": "1", "tests": ["npx tsx pipeline/check-doppelter-start.ts"] },
   { "name": "belegter Tag danach zählt", "datei": "pipeline/bau/doppelter-start.ts", "suche": "abstand >= 0", "ersetze": "abstand >= -30", "tests": ["npx tsx pipeline/check-doppelter-start.ts"] },
@@ -19,5 +19,12 @@
   { "name": "jüngere Handprüfung fällt weg", "datei": "pipeline/bau/beleg-art.ts", "suche": "geprueft < s.messTag ? undefined", "ersetze": "geprueft !== s.messTag ? undefined", "tests": ["npx tsx pipeline/check-doppelter-start.ts"] },
   { "name": "Messtag kommt nicht als Katalogdatum an", "datei": "pipeline/bau/beleg-art.ts", "suche": "[s.messTag, ", "ersetze": "[", "tests": ["npx tsx pipeline/check-doppelter-start.ts"] },
   { "name": "Bau-Marke wird ausgeliefert", "datei": "pipeline/bau/beleg-art.ts", "suche": "delete s.messTag", "ersetze": "void 0", "tests": ["npx tsx pipeline/check-doppelter-start.ts"] },
-  { "name": "08: Schritt nicht verdrahtet", "datei": "pipeline/bau/08-news-tv.ts", "suche": "stelleGeschaetzteDoppelstartsEin(releases)", "ersetze": "void 0", "tests": ["npx tsx pipeline/check-doppelter-start.ts"] }
+  { "name": "08: Schritt nicht verdrahtet", "datei": "pipeline/bau/08-news-tv.ts", "suche": "stelleGeschaetzteDoppelstartsEin(releases)", "ersetze": "void 0", "tests": ["npx tsx pipeline/check-doppelter-start.ts"] },
+  {"name": "Aniverse vor dem Abschluss nicht erkannt (alte Fehlerzeile)", "datei": "pipeline/bau/doppelter-start.ts", "suche": "hatKeineEigeneSeite(r.platform) && !r.platformUrl ?", "ersetze": "false ?", "tests": ["npx tsx pipeline/check-doppelter-start-ablauf.ts"]},
+  {"name": "eigene Adresse egal", "datei": "pipeline/bau/doppelter-start.ts", "suche": " && !r.platformUrl ?", "ersetze": " ?", "tests": ["npx tsx pipeline/check-doppelter-start.ts"]},
+  {"name": "Aniverse als anderer Anbieter", "datei": "pipeline/bau/doppelter-start.ts", "suche": "`primevideo|${PLATFORMS", "ersetze": "`x|${PLATFORMS", "tests": ["npx tsx pipeline/check-doppelter-start.ts"]},
+  {"name": "Kanalname aus der Kennung", "datei": "pipeline/bau/doppelter-start.ts", "suche": "PLATFORMS[r.platform].name", "ersetze": "r.platform", "tests": ["npx tsx pipeline/check-doppelter-start.ts"]},
+  {"name": "Zusammenlegung wird nicht gemerkt", "datei": "pipeline/bau/doppelter-start.ts", "suche": "zusammengelegteTermine.add(r.slug)", "ersetze": "void 0", "tests": ["npx tsx pipeline/check-doppelter-start-ablauf.ts"]},
+  {"name": "Verlauf behält die zusammengelegte Kennung", "datei": "pipeline/lib/news-verlauf.ts", "suche": "delete verlauf[release]\n    delete vergangen", "ersetze": "delete vergangen", "tests": ["npx tsx pipeline/check-doppelter-start-ablauf.ts"]},
+  {"name": "abgelöste Fassung der zusammengelegten bleibt", "datei": "pipeline/lib/news-verlauf.ts", "suche": "    delete vergangen[release]\n  }\n\n  for", "ersetze": "  }\n\n  for", "tests": ["npx tsx pipeline/check-doppelter-start-ablauf.ts"]}
 ]

@@ -8,6 +8,7 @@ Anlass: „Sekiro: No Defeat“ stand zweimal hinter dem Schalter: 197620 (AniLi
 
 - `pipeline/lib/anisearch-hand.ts`, `anisearch-verworfen.ts`: Ein Abruf einer anderen als der gebundenen Seite zählt nicht (`nurEigeneSeiten`). Die Sammler lesen die Brücke über `geltendeSeiten`.
 - `pipeline/lib/anisearch-marke.ts`: Bei Handbindung gilt die Marke der Seite. Ohne das stünde ein gebundener Titel ohne Deutsch nach dem AniList-Abruf im Hauptbestand, bis der Auszug ihn kennt.
+- `reihenkopfErsetzen` (`pipeline/bau/anisearch-dubletten.ts`): War die aufgegangene Zeile Kopf ihrer Reihe, führt sie der Titel (18 Titel um Shimajirou hingen an 10018807).
 - `pipeline/bau/hand-umleitung.ts`: Die Adresse der aufgegangenen Zeile leitet im selben Bau auf den Titel (`zuAk`), sobald die Ausgabe sie nicht mehr führt. Der Handgriff im Folge-PR entfällt; bei 10021051 (Demons' Crest, 07.11.) war er liegen geblieben.
 
 **Die Klasse, gemessen am Bestand vom 25.12.2026** (Titel mit Seite; Format, Folgen, Jahr oder MAL weicht ab):

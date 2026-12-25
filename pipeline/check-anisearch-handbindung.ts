@@ -95,7 +95,9 @@ try {
   const uhrZurueck = festeUhr('2026-12-25T09:00:00Z')
   const { titles, jpStart } = baueTitel({ byMal: {}, confidenceRaw: {}, byAniId: {} })
   const verschoben = verschiebeHinterToggle({ titles, releases: [], jpStart, mitStimmen: new Set(), heuteIso: '2026-12-25' })
-  schreibeOhneSynchro(new Map([...titles.keys()].map((id) => [id, id])), verschoben)
+  /* Ein Titel, dessen Reihe der Hauptbestand-Schritt nach der Zeile benannt hat, die gleich in 900002 aufgeht. */
+  const geschwister = { ...titles.get(900004)!, id: 900007, titleRomaji: 'Zwei: Nachspiel', franchiseId: BASIS + 910022 }
+  schreibeOhneSynchro(new Map([...titles.keys()].map((id) => [id, id])), [...verschoben, geschwister])
   uhrZurueck()
   const ausgabe = join(wurzel, 'public', 'data', 'ohne-synchro.json')
   const hinten = new Map((JSON.parse(readFileSync(ausgabe, 'utf8')) as Title[]).map((t) => [t.id, t]))
@@ -103,6 +105,7 @@ try {
   pruefe('ohne Laufzeit und Namen der Filmseite', hinten.get(900001)?.runtimeMin === undefined && hinten.get(900001)?.titleDe === undefined, hinten.get(900001))
   pruefe('der Film hat seine eigene Zeile', hinten.get(BASIS + 910001)?.runtimeMin === 107, hinten.get(BASIS + 910001))
   pruefe('gebundener Titel ohne Deutsch bleibt hinter dem Schalter, ohne zweite Zeile', hinten.get(900002)?.anisearchId === 910022 && !hinten.has(BASIS + 910022) && !titles.has(900002))
+  pruefe('war die aufgegangene Zeile Kopf einer Reihe, führt sie jetzt der Titel', hinten.get(900007)?.franchiseId === 900002, hinten.get(900007))
   pruefe('verworfen ohne Ersatz: Titel ohne Seite und Namen, die Seite als eigene Zeile', hinten.has(900003) && hinten.get(900003)?.anisearchId === undefined && hinten.get(900003)?.titleDe === undefined && hinten.has(BASIS + 910003), hinten.get(900003))
   const kennungenPfad = join(wurzel, 'data', 'kennungen.json')
 

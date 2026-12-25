@@ -71,6 +71,7 @@ try {
   const malZuSeite = { 800003: 910004, 800004: 910003 }
   pruefe('Brücke MAL → andere Seite, die eigene kennt nur der Abruf; ihre MAL kommt aus der Brücke', finde([ova], { eintraege: gamma, malZuSeite, ausAbruf: film }) === '900003:910003>910004:mal:Format+MAL', finde([ova], { eintraege: gamma, malZuSeite, ausAbruf: film }))
   pruefe('ein Widerspruch genügt hier (OVA gegen Zugabe, die Seite führt die MAL im Eintrag)', finde([ova], { eintraege: { 910003: e({ ty: 'Bonus', f: 1, y: 1985 }), 910005: e({ ty: 'OVA', f: 1, y: 1985, mal: 800003 }) } }) === '900003:910003>910005:mal:Format')
+  pruefe('ist die eigene Seite selbst die passende, still', finde([ova], { eintraege: { 910003: e({ t: 'Gamma Kiste', ty: 'OVA', f: 1, y: 1985, mal: 800003 }) }, malZuSeite: { 800003: 910003 } }) === '')
   pruefe('widerspricht die eigene Seite in nichts, bleibt sie (zwei Seiten zum selben Werk)', finde([ova], { eintraege: { 910003: e({ ty: 'OVA', f: 1, y: 1985, mal: 800003 }), 910005: e({ ty: 'OVA', f: 1, y: 1985, mal: 800003 }) } }) === '')
   pruefe('widerspricht die andere Seite selbst, still (Film unter der MAL der Webserie)', finde([ova], { eintraege: { 910004: e({ ty: 'Film', f: 1, y: 2025 }) }, malZuSeite, ausAbruf: film }) === '')
   pruefe('kennt niemand die andere Seite, still', finde([ova], { malZuSeite, ausAbruf: film }) === '')
@@ -119,7 +120,7 @@ try {
   lauf([SERIE])
   pruefe('derselbe Fall am nächsten Tag: weiter im Protokoll, kein zweites Mal im Posteingang', warnungen.length === 2 && post().length === 1, { warnungen, post: post() })
   lauf([SERIE, ova])
-  pruefe('kommt ein Fall dazu, nennt der Posteingang nur ihn; die Seite kommt aus dem Abruf', post().length === 2 && post()[1]!.includes('Titel 900003') && !post()[1]!.includes('Titel 900001') && liste().anzahl === 2, { post: post(), liste: liste() })
+  pruefe('kommt ein Fall dazu, nennt der Posteingang nur ihn; die Seite kommt aus dem Abruf', post().length === 2 && post()[1]!.includes('Titel 900003') && !post()[1]!.includes('Titel 900001') && liste().anzahl === 2 && liste().faelle[1]!.weicht.join() === 'Format,MAL', { post: post(), liste: liste() })
   lauf([])
   pruefe('ist alles bereinigt, steht die Liste auf null', liste().anzahl === 0 && liste().faelle.length === 0 && post().length === 2, liste())
 

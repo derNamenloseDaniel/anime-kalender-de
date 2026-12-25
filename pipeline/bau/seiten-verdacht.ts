@@ -71,7 +71,7 @@ export function findeSeitenVerdacht(titel: WerkTitel[], q: VerdachtQuellen): Sei
   for (const t of titel) {
     const eigene = t.anisearchId
     if (!eigene || t.id < 0 || t.id >= ANISEARCH_ID_BASIS || q.hand.has(String(t.id))) continue
-    const passend = (ids: (number | undefined)[]): number | undefined => ids.find((id) => id !== undefined && id !== eigene && !!seite(id) && !widersprueche(t, seite(id)!).length)
+    const passend = (ids: (number | undefined)[]): number | undefined => ids.find((id) => id !== undefined && !!seite(id) && !widersprueche(t, seite(id)!).length)
     const melde = (passt: number | undefined, grund: SeitenVerdacht['grund'], mindestens: number): boolean => {
       if (passt === undefined) return false
       const weicht = widersprueche(t, seite(eigene) ?? { namen: [] })

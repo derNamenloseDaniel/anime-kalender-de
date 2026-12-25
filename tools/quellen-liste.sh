@@ -40,6 +40,8 @@ QUELLEN=(
   data/anisearch-offen.json
   # Dublettenstufe 1 (10.10.2026): Prüfliste der wahrscheinlichen Paare und Lückenliste, beide vom Bau geschrieben.
   data/dubletten-pruefliste.json
+  # Titel, die vermutlich an der falschen aniSearch-Seite hängen (25.12.2026): vom Bau geschrieben, nur bei Änderung.
+  data/anisearch-seiten-verdacht.json
   data/luecken-titel.json
   # Cover-Lückenliste (04.11.2026): vom Bau aus den fertigen Dateien geschrieben (Kennung → Grund).
   data/cover-luecken.json

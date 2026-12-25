@@ -2274,13 +2274,13 @@
     ]
   },
   {
-    "name": "tools/pr-nachrechnen-bot-erzeugt.mjs:165 Objekt-Eigenschaft entfernt 'data/synchro-ankuendigungen.yaml'",
+    "name": "tools/pr-nachrechnen-bot-erzeugt.mjs:166 Objekt-Eigenschaft entfernt 'data/synchro-ankuendigungen.yaml'",
     "aenderungen": [
       {
         "datei": "tools/pr-nachrechnen-bot-erzeugt.mjs",
         "suche": "'data/synchro-ankuendigungen.yaml': 'Anime2You-Lauf schreibt, Korrekturen von Hand wie dub-confirmed.yaml'",
         "ersetze": "...{}",
-        "zeile": 165
+        "zeile": 166
       }
     ],
     "tests": [

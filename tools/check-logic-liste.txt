@@ -109,6 +109,8 @@ pipeline/check-anisearch-handlung.ts
 pipeline/check-anisearch-katalog-abgleich.ts
 pipeline/check-anisearch-kennung-mehrfach.ts
 pipeline/check-anisearch-marke-nachziehen.ts
+pipeline/check-anisearch-handbindung.ts
+pipeline/check-anisearch-handbindung-lauf.ts
 pipeline/check-anisearch-paar-bestand-lauf.ts
 pipeline/check-anisearch-paar-katalog.ts
 pipeline/check-anisearch-paar-quellen.ts
@@ -117,6 +119,7 @@ pipeline/check-anisearch-reihen-rein.ts
 pipeline/check-anisearch-reihen.ts
 pipeline/check-anisearch-rohleser.ts
 pipeline/check-anisearch-spalte.ts
+pipeline/check-anisearch-seiten-verdacht.ts
 pipeline/check-anisearch-sprachbloecke.ts
 pipeline/check-anisearch-sprecher.ts
 pipeline/check-anisearch-traeger-geplant.ts
@@ -756,6 +759,7 @@ pipeline/check-pokemon-staffeln.ts
 pipeline/check-poster-karte-saal.ts
 pipeline/check-premiere.ts
 pipeline/check-prime-gleiche-gti.ts
+pipeline/check-prime-seite-andere-staffel.ts
 pipeline/check-prime-kanal.ts
 pipeline/check-prime-kaufweg-ablauf.ts
 pipeline/check-prime-kaufweg.ts

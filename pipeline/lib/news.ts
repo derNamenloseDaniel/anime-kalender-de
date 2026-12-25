@@ -448,13 +448,13 @@ function weitereAnbieter(titles: Title[], historie: NewsHistorie, grenze: string
 /** 2. Neue deutsche Folgen — je Serie und Tag eine Meldung, nicht je Folge. */
 function neueFolgen(titles: Title[], releases: Release[], crNeu: CrNeueFolge[], grenze: string): RohMeldung[] {
   const roh: RohMeldung[] = []
-  const jeSerieUndTag = new Map<string, { serie: string; tag: string; nummern: number[]; staffeln: Set<number> }>()
+  const jeSerieUndTag = new Map<string, { tag: string; nummern: number[]; staffeln: Set<number> }>()
   for (const f of crNeu) {
     /* Crunchyrolls eigenes Datum als Berliner Tag (00:30 Berlin ist UTC am Vortag), sonst unser Fundtag. */
     const tag = f.verfuegbarAb ? toIsoDate(new Date(f.verfuegbarAb)) : f.gesehenAm.slice(0, 10)
     if (!f.serieId || tag < grenze) continue
     const schluessel = `${f.serieId}|${tag}`
-    const eintrag = jeSerieUndTag.get(schluessel) ?? { serie: f.serie, tag, nummern: [], staffeln: new Set<number>() }
+    const eintrag = jeSerieUndTag.get(schluessel) ?? { tag, nummern: [], staffeln: new Set<number>() }
     eintrag.staffeln.add(staffelDerFolge(f))
     if (typeof f.nummer === 'number') eintrag.nummern.push(f.nummer)
     jeSerieUndTag.set(schluessel, eintrag)

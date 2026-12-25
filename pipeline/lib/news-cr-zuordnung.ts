@@ -49,7 +49,7 @@ export function durchgezaehlteStaffel(kandidaten: readonly Title[], staffel: num
   if (!(staffel >= 2) || !nummern.length) return undefined
   const serien = kandidaten.filter((t) => t.format === 'TV' || t.format === 'ONA').map((t) => ({ t, nr: titelStaffelNr(t) ?? 1 }))
   serien.sort((a, b) => a.nr - b.nr || a.t.id - b.t.id)
-  if (Array.from({ length: staffel - 1 }, (_, i) => i + 1).some((nr) => !serien.some((s) => s.nr === nr))) return undefined
+  if (Array.from({ length: staffel }, (_, i) => i + 1).some((nr) => !serien.some((s) => s.nr === nr))) return undefined
   let versatz = 0
   for (const { t, nr } of serien) {
     if (!t.episodes) return undefined

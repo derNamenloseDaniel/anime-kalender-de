@@ -84,6 +84,10 @@ const weg = lauf(
 for (const r of ['auto-anderer-tag', 'auto-anderer-anbieter', 'auto-anderer-titel', 'auto-ganz-weg', 'auto-verspaetet', 'auto-ohne-anbieter'])
   pruefe(`bleibt zurückgezogen: ${r}`, weg.get(r) === 'zurueckgezogen', weg.get(r))
 
+/* Was vor der Grenze gemeldet wurde, kommt nicht als Rückzug wieder; der Tag der Grenze zählt noch. */
+const alte = lauf({ 'vor-grenze': { ...alt(900017, 'joyn', 'angekuendigt', '2026-11-08'), am: '2026-10-31' }, 'auf-grenze': { ...alt(900018, 'joyn', 'angekuendigt', '2026-11-09'), am: '2026-11-01' } }, [])
+pruefe('nur ab der Grenze', [...alte.keys()].join() === 'auf-grenze', [...alte])
+
 /* Die alte Kennung selbst ist verschoben, eine andere steht am alten Tag: „verschoben auf“ bleibt. */
 const verschoben = lauf(
   { 'disc-vol1': alt(900021, 'disc', 'disc', '2026-12-04') },
@@ -96,8 +100,8 @@ const omuTermin = (slug: string, titleId: number, datum: string, sprache?: 'omu'
   ({ slug, titleId, platform: 'crunchyroll', releaseType: 'weekly', sources: [`https://www.anime2you.de/news/${titleId}/`], schedule: { firstEpisodeDate: datum }, ...(sprache ? { sprache } : {}) }) as unknown as Release
 const bestand = [900031, 900032, 900033].map((id) => ({ id, slug: `t-${id}`, titleDe: `T${id}`, streams: [], keywords: [], genres: [] }) as unknown as Title)
 const termine = (omu?: 'omu') => [omuTermin('omu-a', 900031, '2026-11-12', omu), omuTermin('omu-b', 900032, '2026-12-09', omu), omuTermin('deutsch', 900033, '2026-12-09')]
-const bau = (releases: Release[], historie: NewsHistorie) =>
-  baueNews(bestand, releases, [], [], historie, [], [], new Set(), [], []).flatMap((e) => e.meldungen.map((m) => ({ am: e.am, m })))
+const bau = (releases: Release[], historie: NewsHistorie, nurOriginalton: ReadonlySet<string> = new Set()) =>
+  baueNews(bestand, releases, [], [], historie, [], [], nurOriginalton, [], []).flatMap((e) => e.meldungen.map((m) => ({ am: e.am, m })))
 const ENTFALLEN = 'Der Termin wurde zurückgezogen.'
 const vermerkVon = (liste: ReturnType<typeof bau>) => liste.map(({ am, m }) => `${m.release} ${am} ${m.zurueckgezogen?.grund ?? 'gilt'}`).sort()
 
@@ -116,6 +120,13 @@ pruefe('dritter Bau: dieselbe Ausgabe', JSON.stringify(vermerkVon(bau(termine('o
 const ohneDeutsch = vermerkVon(bau([...termine('omu').slice(0, 2), { ...termine()[2]!, widerlegt: { gemeldet: true } } as unknown as Release], gedaechtnis))
 pruefe('widerlegter deutscher Termin: „zurückgezogen“, nicht „nur Originalton“', ohneDeutsch.includes(`deutsch 2026-12-09 ${ENTFALLEN}`), ohneDeutsch)
 
+
+/* Die Quelle selbst nennt nur Originalton (Vorschlag aus dem Artikel): derselbe Grund auch ohne Sprachfeld am Termin. */
+const widerlegtDeutsch = { ...termine()[2]!, widerlegt: { gemeldet: true } } as unknown as Release
+const ausQuelle: NewsHistorie = { zuerst: {} }
+bau([termine()[2]!], ausQuelle)
+const grund = vermerkVon(bau([widerlegtDeutsch], ausQuelle, new Set(['https://www.anime2you.de/news/900033/'])))
+pruefe('Quelle nennt nur Originalton: dieser Grund', grund.join() === `deutsch 2026-12-09 ${GRUND_NUR_ORIGINALTON}`, grund)
 
 /* „Nachgereicht“ unter alter Kennung neben der gültigen Ankündigung desselben Tages (25.12.2026, Black Clover). Durch `baueNews`, zwei Bauten. */
 const nachgereicht = (slug: string, titleId: number) =>

@@ -82,6 +82,7 @@ erwarte('eine Nummer hinter der Staffel reicht zum Nein', an(clover, [durch(183,
 erwarte('die Reihenfolge folgt der Staffelnummer, nicht der Kennung', an([reihe(9, 1, 170), reihe(2, 2, 13)], [durch(171, 2)]), '2:1-1')
 erwarte('eine Nummer aus der Vorstaffel trifft diese nicht', an(apotheke, [durch(30, 3)]), '7:30-30')
 
+pruefe('ein Fund aus „Staffel 1“ nimmt den normalen Weg: das Release entscheidet', teile([s4], [durch(5, 1)], [reihe(3, 1, 12), reihe(4, 1, 30)])[0]?.teilId === 4)
 const direkt = durchgezaehlteStaffel(apotheke, 3, [50])
 pruefe('durchgezaehlteStaffel: Titel und Versatz', direkt?.titel.id === 7 && direkt.versatz === 48, direkt)
 pruefe('durchgezaehlteStaffel: ohne Nummern nichts', durchgezaehlteStaffel(apotheke, 3, []) === undefined)
@@ -91,6 +92,8 @@ const roh = mkdtempSync(join(tmpdir(), 'n37-'))
 const item = (n: number) => ({ episode_number: n, season_title: 'Staffel 2', versions: [{ audio_locale: 'de-DE', guid: `G${n}` }] })
 writeFileSync(join(roh, `${SERIE}.de.json.gz`), gzipSync(JSON.stringify({ holtAm: gestern, episodes: { s: { items: [item(1), item(171), item(172)] } } })))
 const gemessen = messungenFuerFolgen(belegeFuerAlle(baueNews(clover, [], [], [durch(171, 2), durch(172, 2)], { zuerst: {} }), {}), roh).flatMap((e) => e.meldungen)
+const ungezaehlt = messungenFuerFolgen(belegeFuerAlle(baueNews(clover, [], [], [durch(1, 1)], { zuerst: {} }), {}), roh).flatMap((e) => e.meldungen)
+pruefe('ohne Umrechnung nennt der Messbeleg die Nummer der Meldung', ungezaehlt[0]?.belege?.[0]?.messung?.zeilen.join() === 'Folge 1 · Staffel 2 · deutsche Fassung vorhanden (G1)', ungezaehlt[0]?.belege)
 rmSync(roh, { recursive: true })
 const zeilen = gemessen[0]?.belege?.[0]?.messung?.zeilen ?? gemessen
 pruefe('Messbeleg nennt 171 und 172', JSON.stringify(zeilen) === JSON.stringify(['Folge 171 · Staffel 2 · deutsche Fassung vorhanden (G171)', 'Folge 172 · Staffel 2 · deutsche Fassung vorhanden (G172)']), zeilen)

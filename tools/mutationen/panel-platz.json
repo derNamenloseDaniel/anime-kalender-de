@@ -35,7 +35,7 @@
   {"name":"Tor: der Titel mit dem Kopfsprung fehlt","aenderungen":[{"datei":"tools/cls-detail.mjs","zeile":26,"suche":", '#/datenbank?t=4477']","ersetze":"]"}],"tests":["node tools/cls-detail.test.mjs"]},
   {"name":"Tor: das Ende der Messung wartet nicht auf die Reihen","aenderungen":[{"datei":"tools/cls-detail.mjs","zeile":32,"suche":"['titles.json', 'franchises.json']","ersetze":"['titles.json']"}],"tests":["node tools/cls-detail.test.mjs"]},
   {"name":"Tor: jede Datei beendet die Messung","aenderungen":[{"datei":"tools/cls-detail.mjs","zeile":57,"suche":"if (offen.size === 0) fertig()","ersetze":"fertig()"}],"tests":["node tools/cls-detail.test.mjs"]},
-  {"name":"Tor: Sortierung und Suche werden nicht gemessen","aenderungen":[{"datei":"tools/cls-erstladen.mjs","zeile":19,"suche":"'#/datenbank?sort=titel', '#/datenbank?q=wolf',","ersetze":""}],"tests":["node tools/cls-detail.test.mjs"]},
+  {"name":"Tor: Sortierung und Suche werden nicht gemessen","aenderungen":[{"datei":"tools/cls-erstladen.mjs","zeile":20,"suche":"'#/datenbank?sort=titel', '#/datenbank?q=wolf',","ersetze":""}],"tests":["node tools/cls-detail.test.mjs"]},
   {"name":"Laden: das Folgenverzeichnis kommt erst nach dem Titel","aenderungen":[{"datei":"web/src/components/detail/panel-laden.ts","zeile":38,"suche":"void holeVerzeichnis()","ersetze":"void 0"}],"tests":["npx tsx pipeline/check-panel-platz.ts"]},
   {"name":"Tor: nur die erste Titel-Seite zählt","aenderungen":[{"datei":"tools/cls-detail.mjs","zeile":105,"suche":"for (const seite of seiten) seiteAusgeben(seite, grenze)","ersetze":"seiteAusgeben(seiten[0], grenze)"}],"tests":["node tools/cls-detail.test.mjs"]}
 ]

@@ -55,7 +55,16 @@ export function internesZiel(verweis: string, seite: string, r: LinkRahmen): { p
   const raute = rest.indexOf('#')
   const hash = raute < 0 ? '' : rest.slice(raute)
   const pfad = (raute < 0 ? rest : rest.slice(0, raute)).split('?')[0]!
-  return { pfad: decodeURI(pfad), hash }
+  return { pfad: entschluesselt(pfad), hash }
+}
+
+/** Wie `decodeURI`, aber ein einzelnes `%` in einer Adresse bricht den Lauf (und damit den Deploy) nicht ab. */
+function entschluesselt(pfad: string): string {
+  try {
+    return decodeURI(pfad)
+  } catch {
+    return pfad
+  }
 }
 
 /** Alle `.html`-Dateien unter `dist/`, als Pfade mit `/`. */

@@ -35,7 +35,14 @@ export function alteAdressen(q: {
     const namen = [...(roh ? [alsTitel(roh).slug] : []), ...q.fruehere.filter(([id]) => id === cartoon).map(([, slug]) => slug)]
     return namen.map((von) => ({ von, ak: ziel, adresse: String(ziel) }))
   })
+  /* Cartoons mit früherem Namen, die Cartoon geblieben sind: TMDB hat sie umbenannt, die alte Adresse führt zur neuen. */
+  const alsAnime = new Set(q.cartoonUmzug.map(([cartoon]) => cartoon))
+  const umbenannt = q.fruehere.flatMap(([id, von]) => {
+    const roh = q.cartoons[String(id)]
+    return !alsAnime.has(id) && roh ? [{ von, ak: id, adresse: alsTitel(roh).slug }] : []
+  })
   return [
+    ...umbenannt,
     ...q.zusammengefuehrt.map(([alt, neu]) => ({ von: alt, ak: neu, adresse: String(neu) })),
     ...q.cartoonsMitTermin.map(([id, slug]) => ({ von: id, ak: id, adresse: slug })),
     ...umgezogen,

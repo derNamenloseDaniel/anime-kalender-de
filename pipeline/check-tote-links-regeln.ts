@@ -109,6 +109,7 @@ schreibe('t/2/index.html', a(`../../../${basename(dist)}-daneben`))
 pruefe('Verweis aus dist/ hinaus ist tot', fehler().length === 1, fehler())
 rmSync(`${dist}-daneben`)
 
+pruefe('ein einzelnes % bricht den Lauf nicht ab', internesZiel(`${S}t/100%/`, 'index.html', R)?.pfad === 't/100%/')
 pruefe('kodierte Pfade werden gelesen', internesZiel(`${S}t/h%C3%A4/`, 'index.html', R)?.pfad === 't/hä/')
 pruefe('verweiseIn löst &amp; auf', verweiseIn(a('a?b=1&amp;c=2')).join() === 'a?b=1&c=2')
 

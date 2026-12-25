@@ -8,7 +8,7 @@ import { existsSync, mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { alteAdressen, schreibeUmleitungen } from './lib/seiten-umleitungen.ts'
-import type { CartoonEintrag } from './lib/cartoons.ts'
+import { alsTitel, type CartoonEintrag } from './lib/cartoons.ts'
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
@@ -16,19 +16,19 @@ function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
   if (!ok) verletzt++
 }
 
-const roh = (id: number, titleDe: string) => ({ id, titleDe, titleEn: titleDe, genres: [], anbieterDe: [] }) as unknown as CartoonEintrag
+const roh = (id: number, titleDe: string, mehr: object = {}) => ({ id, titleDe, titleEn: titleDe, genres: [], anbieterDe: [], ...mehr }) as unknown as CartoonEintrag
 const liste = alteAdressen({
   zusammengefuehrt: [[11, 12], [13, 14]],
   cartoonsMitTermin: [[-900005, 'mit-termin-900005'], [-900006, 'seite-fehlt-900006']],
   cartoonUmzug: [[-900001, 500001], [-900002, 500002], [-900003, 500003], [-900004, 500004]],
-  cartoons: { '-900001': roh(-900001, 'Häfen Kampf'), '-900002': roh(-900002, 'Ohne Seite'), '-900003': roh(-900003, 'Kette') },
-  fruehere: [[-900001, 'h-fen-kampf-900001'], [-900004, 'nur-frueher-900004']],
+  cartoons: { '-900007': roh(-900007, 'Neuer Name'), '-900001': roh(-900001, 'Häfen Kampf', { tmdbTot: '2099-01-01' }), '-900002': roh(-900002, 'Ohne Seite'), '-900003': roh(-900003, 'Kette') },
+  fruehere: [[-900001, 'h-fen-kampf-900001'], [-900004, 'nur-frueher-900004'], [-900007, 'alter-titel-900007'], [-900008, 'ohne-rohdaten-900008']],
   akVon: (id) => ({ 500001: 21, 500002: 22, 500003: 13, 500004: 24 })[id]!,
 })
 
 const dist = mkdtempSync(join(tmpdir(), 'umleitungen-'))
 /* Diese Seiten hat der Bau geschrieben; 14, 22 und 24 haben keine. */
-const seiten = new Set(['12', '21', '13b', 'mit-termin-900005', 'haefen-kampf-900001x'])
+const seiten = new Set(['12', '21', '13b', 'mit-termin-900005', 'haefen-kampf-900001x', 'neuer-name-900007'])
 for (const s of seiten) {
   mkdirSync(join(dist, 't', s), { recursive: true })
   writeFileSync(join(dist, 't', s, 'index.html'), `echte Seite ${s}`)
@@ -58,7 +58,10 @@ pruefe('Anime-Kennung inzwischen zusammengeführt: gleich zum Nachfolger', zumPa
 pruefe('ohne Rohdaten gilt nur die frühere Adresse', zumPanel('nur-frueher-900004', 24), seite('nur-frueher-900004'))
 pruefe('Cartoon mit Termin: Kennung führt zur Seite mit Namen', zurSeite('-900005', 'mit-termin-900005'), seite('-900005'))
 pruefe('Cartoon mit Termin ohne Seite: Panel mit seiner Kennung', zumPanel('-900006', -900006), seite('-900006'))
-pruefe('Zählung: 4 zur Seite, 5 zum Panel', zahl.seite === 4 && zahl.panel === 5, zahl)
+pruefe('umbenannter Cartoon: die alte Adresse führt zur neuen', zurSeite('alter-titel-900007', 'neuer-name-900007'), seite('alter-titel-900007'))
+pruefe('ohne Rohdaten keine Weiterleitung für eine Umbenennung', seite('ohne-rohdaten-900008') === '')
+pruefe('Name in fremder Schrift: die Adresse ist nie nur eine Zahl', alsTitel(roh(-19381, 'Πινόκιο')).slug === 'cartoon-19381' && alsTitel(roh(-7, 'Pinocchio')).slug === 'pinocchio-7', alsTitel(roh(-19381, 'Πινόκιο')).slug)
+pruefe('Zählung: 5 zur Seite, 5 zum Panel', zahl.seite === 5 && zahl.panel === 5, zahl)
 
 const frisch = mkdtempSync(join(tmpdir(), 'umleitungen-neu-'))
 schreibeUmleitungen(frisch, [{ von: '1', ak: 2, adresse: '2' }], new Set())

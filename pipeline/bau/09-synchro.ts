@@ -6,7 +6,7 @@ import { type KatalogEintrag } from '../lib/anilist.ts'
 import { hebeFolgenzahlAnnahmeAuf } from '../lib/folgenzahl-belegt.ts'
 import { hebeFolgenzahlDurchAnilistAuf } from '../lib/folgenzahl-anilist.ts'
 import { hebeFolgenzahlAufBeobachtung } from '../lib/folge-ueber-anzahl.ts'
-import { readJson } from '../lib/util.ts'
+import { log, readJson } from '../lib/util.ts'
 import { todayIso } from '../../shared/time.ts'
 import { type EntfernterVerweis } from './grundlagen.ts'
 import { type AnisearchEintrag, type TmdbTitelEintrag } from './01-quellen.ts'
@@ -27,7 +27,20 @@ import { adressenMitSynchroZusage, klaereDeutschBelegteTermine } from './deutsch
 import { ladeHandbelege } from '../lib/dub-confirmed.ts'
 import { baueNeinGilt } from '../lib/maengel-nein.ts'
 import { ohneAbgeloesteAbrufe } from '../lib/cr-abgeloest.ts'
-import { ladeSpaetesteTage, mitSpaetestenTagen } from '../lib/cr-spaetester-termin.ts'
+import { ladeSpaetesteTage, mitSpaetestenTagen, platzhalterBericht } from '../lib/cr-spaetester-termin.ts'
+import { ausgelassen } from '../lib/crunchyroll-termine.ts'
+
+/** Crunchyrolls deutscher Bestand mit den gemerkten Tagen. Was sein Datum für „kein Termin“ behält, steht im Lauf und in `data/termine-ausgelassen.json`. */
+function ladeCrDub(): CrDubData {
+  const abrufe = readJson<CrDubData>('data/crunchyroll-dub.json', { scrapedAt: '', serien: [] })
+  const serien = ohneAbgeloesteAbrufe(abrufe.serien)
+  const gemerkt = ladeSpaetesteTage()
+  const { ersetzt, verworfen } = platzhalterBericht(serien, gemerkt)
+  ausgelassen.push(...verworfen)
+  if (ersetzt.length) log(`${ersetzt.length} Crunchyroll-Blöcke mit dem Datum für „kein Termin“ haben ihren gemerkten Tag: ${ersetzt.join(', ')}`)
+  if (verworfen.length) log(`${verworfen.length} Crunchyroll-Blöcke bleiben ohne Tag: ${verworfen.map((v) => `${v.zahl} (${v.grund})`).join('; ')}`)
+  return { ...abrufe, serien: mitSpaetestenTagen(serien, gemerkt) }
+}
 
 /**
  * Synchro-Verfügbarkeit je Plattform: Ein Stream-Link allein sagt nichts über die Sprache —
@@ -69,8 +82,7 @@ export function pruefeSynchroJePlattform({
   /** Nur für Tests: Handbelege als Fixture statt `data/dub-confirmed.yaml`. */
   handbelege?: ReturnType<typeof ladeHandbelege>
 }) {
-  const abrufe = readJson<CrDubData>('data/crunchyroll-dub.json', { scrapedAt: '', serien: [] })
-  const crDub: CrDubData = { ...abrufe, serien: mitSpaetestenTagen(ohneAbgeloesteAbrufe(abrufe.serien), ladeSpaetesteTage()) }
+  const crDub = ladeCrDub()
   const belege = sammleBelege({ releases, titles, crBySeriesId, tmdbMehrdeutig, tmdbTitles, tvJeTmdb, toteAdressen, crDub })
   const pruefung = werteLinkpruefungAus({ ...belege, titles, vorherTitles })
   uebernehmePrimeUndCrVorschlaege({ ...belege, ...pruefung, titles, tmdbTitles, anisearch })

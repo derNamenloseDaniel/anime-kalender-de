@@ -81,6 +81,8 @@ export interface CrTermin {
   time?: string
   /** Gesetzt, wenn `time` aus dem Wochenprogramm statt aus dem API-Stempel kommt: der Artikel, der sie belegt. */
   zeitQuelle?: string
+  /** Woher die Tage kommen, wenn Crunchyroll heute keine mehr nennt. */
+  tagQuellen?: string[]
   /** `Serienkennung|Tag` der ersetzten Zeit — Schlüssel der Merkliste (`cr-zeit-merkliste.ts`). */
   zeitSchluessel?: string
   episodeCount: number
@@ -307,6 +309,7 @@ function terminAusPaar(serie: CrSerie, titel: Title, block: CrStaffel, jetzt: nu
     beobachtet: beobachtetVon(folgen, mitWerkszahl ? titel.episodes! : folgen.length, laufend ? lueckenlosAb(folgen)! - 1 : 0),
     rhythmus,
     blockName: block.name,
+    tagQuellen: block.tagQuellen,
     datiert: folgen.length,
   }
 }

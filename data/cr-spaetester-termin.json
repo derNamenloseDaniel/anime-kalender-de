@@ -1098,67 +1098,80 @@
     "G8WUND381": {
       "seriesId": "G64G2VDPR",
       "verfuegbarAb": "2020-11-18T20:00:00Z",
-      "fund": "data/crunchyroll-raw/G64G2VDPR.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/G64G2VDPR.de.json.gz@0149395d52",
+      "original": "2020-10-07T13:00:00Z"
     },
     "G9DUEX2EP": {
       "seriesId": "G64G2VDPR",
       "verfuegbarAb": "2020-11-25T20:00:00Z",
-      "fund": "data/crunchyroll-raw/G64G2VDPR.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/G64G2VDPR.de.json.gz@0149395d52",
+      "original": "2020-10-14T13:00:00Z"
     },
     "GVWU0V2VP": {
       "seriesId": "G64G2VDPR",
       "verfuegbarAb": "2020-12-02T20:00:00Z",
-      "fund": "data/crunchyroll-raw/G64G2VDPR.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/G64G2VDPR.de.json.gz@0149395d52",
+      "original": "2020-10-21T13:00:00Z"
     },
     "GQJUGDGWG": {
       "seriesId": "G64G2VDPR",
       "verfuegbarAb": "2020-12-09T20:00:00Z",
-      "fund": "data/crunchyroll-raw/G64G2VDPR.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/G64G2VDPR.de.json.gz@0149395d52",
+      "original": "2020-10-28T13:00:00Z"
     },
     "GJWU2M28K": {
       "seriesId": "G64G2VDPR",
       "verfuegbarAb": "2020-12-16T20:00:00Z",
-      "fund": "data/crunchyroll-raw/G64G2VDPR.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/G64G2VDPR.de.json.gz@0149395d52",
+      "original": "2020-11-04T14:00:00Z"
     },
     "GZ7UV7DKD": {
       "seriesId": "G64G2VDPR",
       "verfuegbarAb": "2020-12-23T20:00:00Z",
-      "fund": "data/crunchyroll-raw/G64G2VDPR.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/G64G2VDPR.de.json.gz@0149395d52",
+      "original": "2020-11-11T14:00:00Z"
     },
     "GD9UVN7VN": {
       "seriesId": "G64G2VDPR",
       "verfuegbarAb": "2020-12-30T20:00:00Z",
-      "fund": "data/crunchyroll-raw/G64G2VDPR.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/G64G2VDPR.de.json.gz@0149395d52",
+      "original": "2020-11-18T14:00:00Z"
     },
     "GPWUKQMDN": {
       "seriesId": "G64G2VDPR",
       "verfuegbarAb": "2021-01-06T20:00:00Z",
-      "fund": "data/crunchyroll-raw/G64G2VDPR.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/G64G2VDPR.de.json.gz@0149395d52",
+      "original": "2020-11-25T14:00:00Z"
     },
     "G50UZ2399": {
       "seriesId": "G64G2VDPR",
       "verfuegbarAb": "2021-01-13T20:00:00Z",
-      "fund": "data/crunchyroll-raw/G64G2VDPR.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/G64G2VDPR.de.json.gz@0149395d52",
+      "original": "2020-12-02T14:00:00Z"
     },
     "GEVUZP58Z": {
       "seriesId": "G64G2VDPR",
       "verfuegbarAb": "2021-01-20T20:00:00Z",
-      "fund": "data/crunchyroll-raw/G64G2VDPR.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/G64G2VDPR.de.json.gz@0149395d52",
+      "original": "2020-12-09T14:00:00Z"
     },
     "G31UXP3Z2": {
       "seriesId": "G64G2VDPR",
       "verfuegbarAb": "2021-01-27T20:00:00Z",
-      "fund": "data/crunchyroll-raw/G64G2VDPR.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/G64G2VDPR.de.json.gz@0149395d52",
+      "original": "2020-12-16T14:00:00Z"
     },
     "GVWU0VE7W": {
       "seriesId": "G64G2VDPR",
       "verfuegbarAb": "2021-02-03T20:00:00Z",
-      "fund": "data/crunchyroll-raw/G64G2VDPR.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/G64G2VDPR.de.json.gz@0149395d52",
+      "original": "2020-12-23T14:00:00Z"
     },
     "GN7UDZ482": {
       "seriesId": "G64G2VDPR",
       "verfuegbarAb": "2021-02-10T20:00:00Z",
-      "fund": "data/crunchyroll-raw/G64G2VDPR.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/G64G2VDPR.de.json.gz@0149395d52",
+      "original": "2020-12-30T14:00:00Z"
     },
     "G0DUN0M94": {
       "seriesId": "G65PV3GK6",
@@ -2493,117 +2506,140 @@
     "GG1U2EK8J": {
       "seriesId": "G79H23W70",
       "verfuegbarAb": "2022-01-06T17:25:00Z",
-      "fund": "data/crunchyroll-raw/G79H23W70.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/G79H23W70.de.json.gz@0149395d52",
+      "original": "2022-01-06T17:25:00Z"
     },
     "G0DUN0V8G": {
       "seriesId": "G79H23W70",
       "verfuegbarAb": "2022-01-06T17:25:00Z",
-      "fund": "data/crunchyroll-raw/G79H23W70.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/G79H23W70.de.json.gz@0149395d52",
+      "original": "2022-01-06T17:25:00Z"
     },
     "GEVUZG1E3": {
       "seriesId": "G79H23W70",
       "verfuegbarAb": "2022-01-06T17:25:00Z",
-      "fund": "data/crunchyroll-raw/G79H23W70.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/G79H23W70.de.json.gz@0149395d52",
+      "original": "2022-01-06T17:25:00Z"
     },
     "G7PU4VG9D": {
       "seriesId": "G79H23W70",
       "verfuegbarAb": "2022-01-06T17:25:00Z",
-      "fund": "data/crunchyroll-raw/G79H23W70.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/G79H23W70.de.json.gz@0149395d52",
+      "original": "2022-01-06T17:25:00Z"
     },
     "G9DUEPK3E": {
       "seriesId": "G79H23W70",
       "verfuegbarAb": "2022-01-06T17:25:00Z",
-      "fund": "data/crunchyroll-raw/G79H23W70.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/G79H23W70.de.json.gz@0149395d52",
+      "original": "2022-01-06T17:25:00Z"
     },
     "GX9UQ7V03": {
       "seriesId": "G79H23W70",
       "verfuegbarAb": "2022-01-06T17:25:00Z",
-      "fund": "data/crunchyroll-raw/G79H23W70.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/G79H23W70.de.json.gz@0149395d52",
+      "original": "2022-01-06T17:25:00Z"
     },
     "G4VUQXG2D": {
       "seriesId": "G79H23W70",
       "verfuegbarAb": "2022-01-06T17:25:00Z",
-      "fund": "data/crunchyroll-raw/G79H23W70.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/G79H23W70.de.json.gz@0149395d52",
+      "original": "2022-01-06T17:25:00Z"
     },
     "G14U4EKMZ": {
       "seriesId": "G79H23W70",
       "verfuegbarAb": "2022-01-06T17:25:00Z",
-      "fund": "data/crunchyroll-raw/G79H23W70.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/G79H23W70.de.json.gz@0149395d52",
+      "original": "2022-01-06T17:25:00Z"
     },
     "GJWU2XPVP": {
       "seriesId": "G79H23W70",
       "verfuegbarAb": "2022-01-06T17:25:00Z",
-      "fund": "data/crunchyroll-raw/G79H23W70.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/G79H23W70.de.json.gz@0149395d52",
+      "original": "2022-01-06T17:25:00Z"
     },
     "GN7UD7845": {
       "seriesId": "G79H23W70",
       "verfuegbarAb": "2022-01-06T17:25:00Z",
-      "fund": "data/crunchyroll-raw/G79H23W70.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/G79H23W70.de.json.gz@0149395d52",
+      "original": "2022-01-06T17:25:00Z"
     },
     "GK9U349XZ": {
       "seriesId": "G79H23W70",
       "verfuegbarAb": "2022-01-06T17:25:00Z",
-      "fund": "data/crunchyroll-raw/G79H23W70.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/G79H23W70.de.json.gz@0149395d52",
+      "original": "2022-01-06T17:25:00Z"
     },
     "G8WUNWD90": {
       "seriesId": "G79H23W70",
       "verfuegbarAb": "2022-01-13T17:25:00Z",
-      "fund": "data/crunchyroll-raw/G79H23W70.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/G79H23W70.de.json.gz@0149395d52",
+      "original": "2022-01-06T17:25:00Z"
     },
     "GZ7UVX7N2": {
       "seriesId": "G79H23W70",
       "verfuegbarAb": "2022-01-13T17:35:00Z",
-      "fund": "data/crunchyroll-raw/G79H23W70.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/G79H23W70.de.json.gz@0149395d52",
+      "original": "2022-01-13T17:35:00Z"
     },
     "G14U4EE21": {
       "seriesId": "G79H23W70",
       "verfuegbarAb": "2022-01-20T17:25:00Z",
-      "fund": "data/crunchyroll-raw/G79H23W70.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/G79H23W70.de.json.gz@0149395d52",
+      "original": "2022-01-20T17:25:00Z"
     },
     "G9DUEP1P2": {
       "seriesId": "G79H23W70",
       "verfuegbarAb": "2022-01-27T17:25:00Z",
-      "fund": "data/crunchyroll-raw/G79H23W70.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/G79H23W70.de.json.gz@0149395d52",
+      "original": "2022-01-27T17:25:00Z"
     },
     "GX9UQ70KN": {
       "seriesId": "G79H23W70",
       "verfuegbarAb": "2022-02-03T17:25:00Z",
-      "fund": "data/crunchyroll-raw/G79H23W70.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/G79H23W70.de.json.gz@0149395d52",
+      "original": "2022-02-03T17:25:00Z"
     },
     "GG1U2ENDM": {
       "seriesId": "G79H23W70",
       "verfuegbarAb": "2022-02-10T17:25:00Z",
-      "fund": "data/crunchyroll-raw/G79H23W70.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/G79H23W70.de.json.gz@0149395d52",
+      "original": "2022-02-10T17:25:00Z"
     },
     "G31UXQXNN": {
       "seriesId": "G79H23W70",
       "verfuegbarAb": "2022-02-17T17:25:00Z",
-      "fund": "data/crunchyroll-raw/G79H23W70.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/G79H23W70.de.json.gz@0149395d52",
+      "original": "2022-02-17T17:25:00Z"
     },
     "GVWU0JJ3J": {
       "seriesId": "G79H23W70",
       "verfuegbarAb": "2022-02-24T17:25:00Z",
-      "fund": "data/crunchyroll-raw/G79H23W70.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/G79H23W70.de.json.gz@0149395d52",
+      "original": "2022-02-24T17:25:00Z"
     },
     "GJWU289V7": {
       "seriesId": "G79H23W70",
       "verfuegbarAb": "2022-03-03T17:25:00Z",
-      "fund": "data/crunchyroll-raw/G79H23W70.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/G79H23W70.de.json.gz@0149395d52",
+      "original": "2022-03-03T17:25:00Z"
     },
     "G2XU0J713": {
       "seriesId": "G79H23W70",
       "verfuegbarAb": "2022-03-10T17:25:00Z",
-      "fund": "data/crunchyroll-raw/G79H23W70.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/G79H23W70.de.json.gz@0149395d52",
+      "original": "2022-03-10T17:25:00Z"
     },
     "GMKUXW1DP": {
       "seriesId": "G79H23W70",
       "verfuegbarAb": "2022-03-17T17:25:00Z",
-      "fund": "data/crunchyroll-raw/G79H23W70.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/G79H23W70.de.json.gz@0149395d52",
+      "original": "2022-03-17T17:25:00Z"
     },
     "GZ7UV0QNV": {
       "seriesId": "G79H23W70",
       "verfuegbarAb": "2022-03-24T17:45:00Z",
-      "fund": "data/crunchyroll-raw/G79H23W70.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/G79H23W70.de.json.gz@0149395d52",
+      "original": "2022-03-24T17:45:00Z"
     },
     "GQJUG9GMQ": {
       "seriesId": "G8DHV722J",
@@ -3148,67 +3184,80 @@
     "G8WUNWN02": {
       "seriesId": "GEXH3W8G1",
       "verfuegbarAb": "2021-11-27T20:00:00Z",
-      "fund": "data/crunchyroll-raw/GEXH3W8G1.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/GEXH3W8G1.de.json.gz@0149395d52",
+      "original": "2021-10-09T14:30:00Z"
     },
     "GZ7UVXDWK": {
       "seriesId": "GEXH3W8G1",
       "verfuegbarAb": "2021-12-04T20:00:00Z",
-      "fund": "data/crunchyroll-raw/GEXH3W8G1.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/GEXH3W8G1.de.json.gz@0149395d52",
+      "original": "2021-10-16T14:30:00Z"
     },
     "GEVUZGWMW": {
       "seriesId": "GEXH3W8G1",
       "verfuegbarAb": "2021-12-11T20:00:00Z",
-      "fund": "data/crunchyroll-raw/GEXH3W8G1.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/GEXH3W8G1.de.json.gz@0149395d52",
+      "original": "2021-10-23T14:30:00Z"
     },
     "G4VUQXDZN": {
       "seriesId": "GEXH3W8G1",
       "verfuegbarAb": "2021-12-18T20:00:00Z",
-      "fund": "data/crunchyroll-raw/GEXH3W8G1.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/GEXH3W8G1.de.json.gz@0149395d52",
+      "original": "2021-10-30T14:30:00Z"
     },
     "GN7UD731Z": {
       "seriesId": "GEXH3W8G1",
       "verfuegbarAb": "2021-12-25T20:00:00Z",
-      "fund": "data/crunchyroll-raw/GEXH3W8G1.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/GEXH3W8G1.de.json.gz@0149395d52",
+      "original": "2021-11-06T14:30:00Z"
     },
     "GMKUX4N33": {
       "seriesId": "GEXH3W8G1",
       "verfuegbarAb": "2022-01-01T20:00:00Z",
-      "fund": "data/crunchyroll-raw/GEXH3W8G1.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/GEXH3W8G1.de.json.gz@0149395d52",
+      "original": "2021-11-13T15:30:00Z"
     },
     "GVWU0ZD22": {
       "seriesId": "GEXH3W8G1",
       "verfuegbarAb": "2022-01-08T20:00:00Z",
-      "fund": "data/crunchyroll-raw/GEXH3W8G1.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/GEXH3W8G1.de.json.gz@0149395d52",
+      "original": "2021-11-20T15:30:00Z"
     },
     "GX9UQ7DKW": {
       "seriesId": "GEXH3W8G1",
       "verfuegbarAb": "2022-01-15T20:00:00Z",
-      "fund": "data/crunchyroll-raw/GEXH3W8G1.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/GEXH3W8G1.de.json.gz@0149395d52",
+      "original": "2021-11-27T15:30:00Z"
     },
     "GWDU8KG44": {
       "seriesId": "GEXH3W8G1",
       "verfuegbarAb": "2022-01-22T20:00:00Z",
-      "fund": "data/crunchyroll-raw/GEXH3W8G1.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/GEXH3W8G1.de.json.gz@0149395d52",
+      "original": "2021-12-04T15:30:00Z"
     },
     "GD9UVWJEW": {
       "seriesId": "GEXH3W8G1",
       "verfuegbarAb": "2022-01-29T20:00:00Z",
-      "fund": "data/crunchyroll-raw/GEXH3W8G1.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/GEXH3W8G1.de.json.gz@0149395d52",
+      "original": "2021-12-11T15:30:00Z"
     },
     "G8WUNWMX2": {
       "seriesId": "GEXH3W8G1",
       "verfuegbarAb": "2022-02-05T20:00:00Z",
-      "fund": "data/crunchyroll-raw/GEXH3W8G1.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/GEXH3W8G1.de.json.gz@0149395d52",
+      "original": "2021-12-18T15:30:00Z"
     },
     "G9DUEPM19": {
       "seriesId": "GEXH3W8G1",
       "verfuegbarAb": "2022-02-12T20:00:00Z",
-      "fund": "data/crunchyroll-raw/GEXH3W8G1.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/GEXH3W8G1.de.json.gz@0149395d52",
+      "original": "2021-12-25T15:30:00Z"
     },
     "G0DUN4EVK": {
       "seriesId": "GEXH3W8G1",
       "verfuegbarAb": "2022-02-19T20:00:00Z",
-      "fund": "data/crunchyroll-raw/GEXH3W8G1.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/GEXH3W8G1.de.json.gz@0149395d52",
+      "original": "2022-01-03T15:30:00Z"
     },
     "G31UX9QXP": {
       "seriesId": "GEXH3WKK0",
@@ -3333,62 +3382,74 @@
     "GG1U2GG9G": {
       "seriesId": "GG5H5X0Z8",
       "verfuegbarAb": "2023-03-07T19:00:00Z",
-      "fund": "data/crunchyroll-raw/GG5H5X0Z8.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/GG5H5X0Z8.de.json.gz@0149395d52",
+      "original": "2022-08-23T17:00:00Z"
     },
     "G0DUN88PJ": {
       "seriesId": "GG5H5X0Z8",
       "verfuegbarAb": "2023-03-07T19:00:00Z",
-      "fund": "data/crunchyroll-raw/GG5H5X0Z8.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/GG5H5X0Z8.de.json.gz@0149395d52",
+      "original": "2022-08-23T17:00:00Z"
     },
     "GEVUZEEMX": {
       "seriesId": "GG5H5X0Z8",
       "verfuegbarAb": "2023-03-07T19:00:00Z",
-      "fund": "data/crunchyroll-raw/GG5H5X0Z8.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/GG5H5X0Z8.de.json.gz@0149395d52",
+      "original": "2022-08-23T17:00:00Z"
     },
     "G7PU499E1": {
       "seriesId": "GG5H5X0Z8",
       "verfuegbarAb": "2023-03-07T19:00:00Z",
-      "fund": "data/crunchyroll-raw/GG5H5X0Z8.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/GG5H5X0Z8.de.json.gz@0149395d52",
+      "original": "2022-08-23T17:00:00Z"
     },
     "G9DUE33J0": {
       "seriesId": "GG5H5X0Z8",
       "verfuegbarAb": "2023-03-07T19:00:00Z",
-      "fund": "data/crunchyroll-raw/GG5H5X0Z8.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/GG5H5X0Z8.de.json.gz@0149395d52",
+      "original": "2022-08-23T17:00:00Z"
     },
     "GX9UQ0051": {
       "seriesId": "GG5H5X0Z8",
       "verfuegbarAb": "2023-03-07T19:00:00Z",
-      "fund": "data/crunchyroll-raw/GG5H5X0Z8.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/GG5H5X0Z8.de.json.gz@0149395d52",
+      "original": "2022-08-23T17:00:00Z"
     },
     "GJWU2VVZ2": {
       "seriesId": "GG5H5X0Z8",
       "verfuegbarAb": "2023-03-07T19:00:00Z",
-      "fund": "data/crunchyroll-raw/GG5H5X0Z8.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/GG5H5X0Z8.de.json.gz@0149395d52",
+      "original": "2022-08-23T17:00:00Z"
     },
     "GN7UD44QN": {
       "seriesId": "GG5H5X0Z8",
       "verfuegbarAb": "2023-03-07T19:00:00Z",
-      "fund": "data/crunchyroll-raw/GG5H5X0Z8.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/GG5H5X0Z8.de.json.gz@0149395d52",
+      "original": "2022-08-23T17:00:00Z"
     },
     "GVWU099K3": {
       "seriesId": "GG5H5X0Z8",
       "verfuegbarAb": "2023-03-07T19:00:00Z",
-      "fund": "data/crunchyroll-raw/GG5H5X0Z8.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/GG5H5X0Z8.de.json.gz@0149395d52",
+      "original": "2022-08-23T17:00:00Z"
     },
     "GPWUKGGPQ": {
       "seriesId": "GG5H5X0Z8",
       "verfuegbarAb": "2023-03-07T19:00:00Z",
-      "fund": "data/crunchyroll-raw/GG5H5X0Z8.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/GG5H5X0Z8.de.json.gz@0149395d52",
+      "original": "2022-08-23T17:00:00Z"
     },
     "G8WUNMMZW": {
       "seriesId": "GG5H5X0Z8",
       "verfuegbarAb": "2023-03-07T19:00:00Z",
-      "fund": "data/crunchyroll-raw/GG5H5X0Z8.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/GG5H5X0Z8.de.json.gz@0149395d52",
+      "original": "2022-08-23T17:00:00Z"
     },
     "GD9UVXX5P": {
       "seriesId": "GG5H5X0Z8",
       "verfuegbarAb": "2023-03-07T19:00:00Z",
-      "fund": "data/crunchyroll-raw/GG5H5X0Z8.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/GG5H5X0Z8.de.json.gz@0149395d52",
+      "original": "2022-08-23T17:00:00Z"
     },
     "GN7UDWVEW": {
       "seriesId": "GG5H5X7JV",
@@ -3573,62 +3634,74 @@
     "GJWU2X23X": {
       "seriesId": "GMEHME55K",
       "verfuegbarAb": "2021-11-24T20:00:00Z",
-      "fund": "data/crunchyroll-raw/GMEHME55K.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/GMEHME55K.de.json.gz@0149395d52",
+      "original": "2021-10-06T14:30:00Z"
     },
     "GEVUZGW3P": {
       "seriesId": "GMEHME55K",
       "verfuegbarAb": "2021-12-01T20:00:00Z",
-      "fund": "data/crunchyroll-raw/GMEHME55K.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/GMEHME55K.de.json.gz@0149395d52",
+      "original": "2021-10-13T14:30:00Z"
     },
     "GN7UD7N71": {
       "seriesId": "GMEHME55K",
       "verfuegbarAb": "2021-12-08T20:00:00Z",
-      "fund": "data/crunchyroll-raw/GMEHME55K.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/GMEHME55K.de.json.gz@0149395d52",
+      "original": "2021-10-20T14:30:00Z"
     },
     "G4VUQXWV5": {
       "seriesId": "GMEHME55K",
       "verfuegbarAb": "2021-12-15T20:00:00Z",
-      "fund": "data/crunchyroll-raw/GMEHME55K.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/GMEHME55K.de.json.gz@0149395d52",
+      "original": "2021-10-27T14:30:00Z"
     },
     "G7PU4VNE0": {
       "seriesId": "GMEHME55K",
       "verfuegbarAb": "2021-12-22T20:00:00Z",
-      "fund": "data/crunchyroll-raw/GMEHME55K.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/GMEHME55K.de.json.gz@0149395d52",
+      "original": "2021-11-03T14:30:00Z"
     },
     "GD9UVW19N": {
       "seriesId": "GMEHME55K",
       "verfuegbarAb": "2021-12-29T20:00:00Z",
-      "fund": "data/crunchyroll-raw/GMEHME55K.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/GMEHME55K.de.json.gz@0149395d52",
+      "original": "2021-11-10T15:30:00Z"
     },
     "GVWU0Z357": {
       "seriesId": "GMEHME55K",
       "verfuegbarAb": "2022-01-05T20:00:00Z",
-      "fund": "data/crunchyroll-raw/GMEHME55K.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/GMEHME55K.de.json.gz@0149395d52",
+      "original": "2021-11-17T15:30:00Z"
     },
     "G14U4E3VG": {
       "seriesId": "GMEHME55K",
       "verfuegbarAb": "2022-01-12T20:00:00Z",
-      "fund": "data/crunchyroll-raw/GMEHME55K.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/GMEHME55K.de.json.gz@0149395d52",
+      "original": "2021-11-24T15:30:00Z"
     },
     "GN7UD77WZ": {
       "seriesId": "GMEHME55K",
       "verfuegbarAb": "2022-01-19T20:00:00Z",
-      "fund": "data/crunchyroll-raw/GMEHME55K.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/GMEHME55K.de.json.gz@0149395d52",
+      "original": "2021-12-01T15:30:00Z"
     },
     "GD9UVWP4V": {
       "seriesId": "GMEHME55K",
       "verfuegbarAb": "2022-01-26T20:00:00Z",
-      "fund": "data/crunchyroll-raw/GMEHME55K.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/GMEHME55K.de.json.gz@0149395d52",
+      "original": "2021-12-08T15:30:00Z"
     },
     "G4VUQXJVG": {
       "seriesId": "GMEHME55K",
       "verfuegbarAb": "2022-02-02T20:00:00Z",
-      "fund": "data/crunchyroll-raw/GMEHME55K.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/GMEHME55K.de.json.gz@0149395d52",
+      "original": "2021-12-15T15:30:00Z"
     },
     "G50UZ41G2": {
       "seriesId": "GMEHME55K",
       "verfuegbarAb": "2022-02-09T20:00:00Z",
-      "fund": "data/crunchyroll-raw/GMEHME55K.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/GMEHME55K.de.json.gz@0149395d52",
+      "original": "2021-12-22T15:30:00Z"
     },
     "GD9UV5DDX": {
       "seriesId": "GMTE00193059",
@@ -3948,62 +4021,74 @@
     "G0DUN4JXG": {
       "seriesId": "GP5HJ85WM",
       "verfuegbarAb": "2022-03-08T17:00:00Z",
-      "fund": "data/crunchyroll-raw/GP5HJ85WM.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/GP5HJ85WM.de.json.gz@0149395d52",
+      "original": "2022-03-08T17:00:00Z"
     },
     "G7PU40JDD": {
       "seriesId": "GP5HJ85WM",
       "verfuegbarAb": "2022-03-08T17:00:00Z",
-      "fund": "data/crunchyroll-raw/GP5HJ85WM.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/GP5HJ85WM.de.json.gz@0149395d52",
+      "original": "2022-03-08T17:00:00Z"
     },
     "GX9UQ9Z43": {
       "seriesId": "GP5HJ85WM",
       "verfuegbarAb": "2022-03-08T17:00:00Z",
-      "fund": "data/crunchyroll-raw/GP5HJ85WM.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/GP5HJ85WM.de.json.gz@0149395d52",
+      "original": "2022-03-08T17:00:00Z"
     },
     "G14U42GPZ": {
       "seriesId": "GP5HJ85WM",
       "verfuegbarAb": "2022-03-08T17:00:00Z",
-      "fund": "data/crunchyroll-raw/GP5HJ85WM.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/GP5HJ85WM.de.json.gz@0149395d52",
+      "original": "2022-03-08T17:00:00Z"
     },
     "GN7UDGVJ5": {
       "seriesId": "GP5HJ85WM",
       "verfuegbarAb": "2022-03-08T17:00:00Z",
-      "fund": "data/crunchyroll-raw/GP5HJ85WM.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/GP5HJ85WM.de.json.gz@0149395d52",
+      "original": "2022-03-08T17:00:00Z"
     },
     "GWDU8GQ3K": {
       "seriesId": "GP5HJ85WM",
       "verfuegbarAb": "2022-03-08T17:00:00Z",
-      "fund": "data/crunchyroll-raw/GP5HJ85WM.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/GP5HJ85WM.de.json.gz@0149395d52",
+      "original": "2022-03-08T17:00:00Z"
     },
     "GEVUZKNQ2": {
       "seriesId": "GP5HJ85WM",
       "verfuegbarAb": "2022-03-08T17:00:00Z",
-      "fund": "data/crunchyroll-raw/GP5HJ85WM.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/GP5HJ85WM.de.json.gz@0149395d52",
+      "original": "2022-03-08T17:00:00Z"
     },
     "GX9UQ9Z40": {
       "seriesId": "GP5HJ85WM",
       "verfuegbarAb": "2022-03-08T17:00:00Z",
-      "fund": "data/crunchyroll-raw/GP5HJ85WM.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/GP5HJ85WM.de.json.gz@0149395d52",
+      "original": "2022-03-08T17:00:00Z"
     },
     "GN7UDGVJM": {
       "seriesId": "GP5HJ85WM",
       "verfuegbarAb": "2022-03-08T17:00:00Z",
-      "fund": "data/crunchyroll-raw/GP5HJ85WM.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/GP5HJ85WM.de.json.gz@0149395d52",
+      "original": "2022-03-08T17:00:00Z"
     },
     "GPWUKEDK8": {
       "seriesId": "GP5HJ85WM",
       "verfuegbarAb": "2022-03-08T17:00:00Z",
-      "fund": "data/crunchyroll-raw/GP5HJ85WM.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/GP5HJ85WM.de.json.gz@0149395d52",
+      "original": "2022-03-08T17:00:00Z"
     },
     "G8WUNE0NQ": {
       "seriesId": "GP5HJ85WM",
       "verfuegbarAb": "2022-03-08T17:00:00Z",
-      "fund": "data/crunchyroll-raw/GP5HJ85WM.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/GP5HJ85WM.de.json.gz@0149395d52",
+      "original": "2022-03-08T17:00:00Z"
     },
     "GQJUG7QGD": {
       "seriesId": "GP5HJ85WM",
       "verfuegbarAb": "2022-03-08T17:00:00Z",
-      "fund": "data/crunchyroll-raw/GP5HJ85WM.de.json.gz@0149395d52"
+      "fund": "data/crunchyroll-raw/GP5HJ85WM.de.json.gz@0149395d52",
+      "original": "2022-03-08T17:00:00Z"
     },
     "G31UX9G2D": {
       "seriesId": "GR09WNG7R",

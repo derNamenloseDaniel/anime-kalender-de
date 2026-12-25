@@ -7,7 +7,7 @@
  * Zahlen und Belege: `docs/wissen/quellen/crunchyroll-datiert-deutsche-folgen-zurueck-25-12-2026.md`.
  */
 import type { CrSerie, CrStaffel } from './crunchyroll-dub.ts'
-import { ERSTE_WOCHEN_SYNCHRO, messeRhythmus, nachBerlin } from './crunchyroll-termine.ts'
+import { ERSTE_WOCHEN_SYNCHRO, messeRhythmus, nachBerlin, type Ausgelassen } from './crunchyroll-termine.ts'
 import { readJson, writeJson } from './util.ts'
 
 export const SPAETESTE_DATEI = 'data/cr-spaetester-termin.json'
@@ -15,8 +15,9 @@ export const SPAETESTE_DATEI = 'data/cr-spaetester-termin.json'
 /** Der jüngste Tag, der gemerkt wird: Bis hier hat der erste Abruf gelesen. Ein Wert dahinter ist eine Neueinstellung, kein Starttag. */
 export const GEDAECHTNIS_BIS = '2026-08-22'
 
-/** Crunchyrolls Datum für „kein Termin“ (`2001-01-02T07:59:00Z`): Ein Block, der so beginnt, hat keinen Tag, der sich berichtigen ließe. */
+/** Crunchyrolls Datum für „kein Termin“ liegt davor (`2001-01-01T20:00:00Z` bis `2001-01-02T07:59:00Z`, 25.12.2026). */
 const ERSTER_ECHTER_TAG = '2001-01-03'
+const istKeinTermin = (iso: string): boolean => iso < ERSTER_ECHTER_TAG
 
 /** Bis zu zwei Tagen Unterschied ist es derselbe Start (Uhrzeit, Zeitzone, Tag ohne Uhrzeit). */
 const GLEICHER_START_MS = 2 * 86_400_000
@@ -26,6 +27,8 @@ export interface SpaetesterTag {
   verfuegbarAb: string
   /** Wo der Wert stand: Datei und Commit, bei neuen Einträgen der Tag der Lesung. */
   fund: string
+  /** Der Tag der japanischen Originalfolge in derselben Antwort. Ohne ihn ersetzt der Eintrag kein Datum für „kein Termin“ (`ersetzePlatzhalter`). */
+  original?: string
 }
 export type SpaetesteTage = Record<string, SpaetesterTag>
 type Folge = NonNullable<CrStaffel['deutscheFolgen']>[number]
@@ -79,7 +82,6 @@ function giltGemerkt(gelesen: string[], spaetere: number): boolean {
   if (spaetere * 2 < gelesen.length) return false
   const tag = (iso: string): string => nachBerlin(iso)?.datum ?? ''
   const erster = tag([...gelesen].sort()[0]!)
-  if (erster < ERSTER_ECHTER_TAG) return false
   /* Den Takt nur messen, wo er entscheidet: `nachBerlin` kostet je Aufruf rund 0,1 ms. */
   return erster < ERSTE_WOCHEN_SYNCHRO || messeRhythmus(gelesen.map(tag)) === 'weekly'
 }
@@ -100,11 +102,51 @@ const mitGemerkten = (block: CrStaffel, gemerkt: SpaetesteTage): CrStaffel => ({
   deutscheFolgen: block.deutscheFolgen!.map((f) => ({ ...f, verfuegbarAb: spaetererTag(f, gemerkt) ?? f.verfuegbarAb })),
 })
 
+/** Die Fundstelle „Datei@Commit“ als Adresse im öffentlichen Repo. */
+const fundAdresse = (fund: string): string[] => {
+  const [, datei, commit] = /^(\S+)@([0-9a-f]{7,40})$/.exec(fund) ?? []
+  return commit ? [`https://github.com/derNamenloseDaniel/anime-kalender-de/blob/${commit}/${datei}`] : []
+}
+
+/**
+ * Ein Block mit Crunchyrolls Datum für „kein Termin“ bekommt die gemerkten Tage, wenn sie die deutsche Fassung belegen: Für jede betroffene Folge ist
+ * einer gemerkt, und er liegt deutlich nach dem Tag des Originals in derselben Antwort. Fällt beides zusammen, ist es der Tag, an dem Crunchyroll die
+ * Serie aufnahm oder im Simulcast zeigte (Ranking of Kings, 06.01.2022: laut Anime2You mit Untertiteln). `undefined`: Der Block trägt kein solches Datum.
+ */
+function ersetzePlatzhalter(block: CrStaffel, gemerkt: SpaetesteTage): { block: CrStaffel } | { grund: string } | undefined {
+  const folgen = datierte(block)
+  if (!folgen.some((f) => istKeinTermin(f.verfuegbarAb!))) return undefined
+  const eintraege = folgen.filter((f) => istKeinTermin(f.verfuegbarAb!) || spaetererTag(f, gemerkt)).map((f) => gemerkt[f.guid])
+  if (eintraege.some((e) => !e)) return { grund: 'kein früherer Tag gemerkt' }
+  if (eintraege.some((e) => !e!.original)) return { grund: 'Tag des Originals nicht gemerkt' }
+  if (!eintraege.every((e) => deutlichSpaeter(e!.verfuegbarAb, e!.original!))) return { grund: 'gemerkter Tag ist der des Originals' }
+  const neu = mitGemerkten(block, gemerkt)
+  if (rueckspruenge(datierte(neu))) return { grund: 'Folgentage laufen rückwärts' }
+  return { block: { ...neu, tagQuellen: [...new Set(eintraege.flatMap((e) => fundAdresse(e!.fund)))] } }
+}
+
+/** Was aus den Blöcken mit einem Datum für „kein Termin“ wurde, je Serie und Block einmal (eine Serie steht oft unter mehreren Adressen). */
+export function platzhalterBericht(serien: CrSerie[], gemerkt: SpaetesteTage): { ersetzt: string[]; verworfen: Ausgelassen[] } {
+  const ersetzt = new Set<string>()
+  const verworfen = new Map<string, Ausgelassen>()
+  for (const s of serien) {
+    for (const st of s.staffeln ?? []) {
+      const ergebnis = ersetzePlatzhalter(st, gemerkt)
+      if (!ergebnis) continue
+      if ('block' in ergebnis) ersetzt.add(st.name)
+      else verworfen.set(`${s.seriesId}|${st.name}`, { grund: `Datum für „kein Termin“, ${ergebnis.grund}`, serie: s.url, zahl: st.name })
+    }
+  }
+  return { ersetzt: [...ersetzt], verworfen: [...verworfen.values()] }
+}
+
 /**
  * Der Block mit den gemerkten Tagen, sonst derselbe. Käme dadurch eine spätere Folge vor eine frühere, fehlt für diese der gemerkte Tag (Lycoris Recoil,
  * Folge 6): Dann bleibt der Block, denn ein Termin mit rückwärts laufenden Folgen bricht den Bau ab.
  */
 function berichtigterBlock(block: CrStaffel, gemerkt: SpaetesteTage): CrStaffel {
+  const ersatz = ersetzePlatzhalter(block, gemerkt)
+  if (ersatz) return 'block' in ersatz ? ersatz.block : block
   const folgen = datierte(block)
   const spaetere = folgen.filter((f) => spaetererTag(f, gemerkt)).length
   if (!spaetere || !giltGemerkt(folgen.map((f) => f.verfuegbarAb!), spaetere)) return block

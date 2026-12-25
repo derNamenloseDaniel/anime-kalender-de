@@ -136,7 +136,7 @@ function ersetzeSammeldatum(vorhanden: Release[], t: CrTermin, anisearch: Record
     observed: beobachtungenZusammenfuehren(t.beobachtet, sammel.schedule?.observed),
   }
   sammel.herkunft = `Deutsche Fassung bei Crunchyroll — ${t.datiert} Folgen mit belegtem Termin (Block „${t.blockName}"), Sammeldatum ersetzt${zeitHinweis(t.zeitQuelle)}`
-  sammel.sources = quellenMitZeit(sammel.sources, t.zeitQuelle)
+  sammel.sources = quellenMitZeit([...sammel.sources, ...(t.tagQuellen ?? [])], t.zeitQuelle)
   return true
 }
 
@@ -181,7 +181,7 @@ function neuesCrRelease(t: CrTermin, title: Title, anisearch: Record<string, Ani
         fsk: title.fsk,
         herkunft: crHerkunft(t.datiert, t.blockName) + zeitHinweis(t.zeitQuelle),
         year: Number(t.firstEpisodeDate.slice(0, 4)),
-        sources: quellenMitZeit([adresse ?? 'https://www.crunchyroll.com/de'], t.zeitQuelle),
+        sources: quellenMitZeit([adresse ?? 'https://www.crunchyroll.com/de', ...(t.tagQuellen ?? [])], t.zeitQuelle),
       }
 }
 

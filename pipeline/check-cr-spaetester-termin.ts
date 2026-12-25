@@ -20,7 +20,7 @@ process.env.AK_ROOT = wurzel
 mkdirSync(join(wurzel, 'data/curated'), { recursive: true })
 for (const leer of ['kino-ankuendigungen.yaml', 'shop-wege-falsches-ziel.yaml', 'dub-confirmed.yaml', 'anisearch-ids-hand.yaml']) writeFileSync(join(wurzel, 'data', leer), '[]\n')
 writeFileSync(join(wurzel, 'data', 'ankuendigungen.yaml'), 'eintraege: []\n')
-const { ladeSpaetesteTage, mitSpaetestenTagen, merkeSpaetereTage, sichereSpaetesteTage } = await import('./lib/cr-spaetester-termin.ts')
+const { ladeSpaetesteTage, mitSpaetestenTagen, merkeSpaetereTage, platzhalterBericht, sichereSpaetesteTage } = await import('./lib/cr-spaetester-termin.ts')
 
 let fehler = 0
 let faelle = 0
@@ -31,8 +31,8 @@ function gleich(name: string, ist: unknown, soll: unknown): void {
   console.error(`  ✖ ${name}: ${JSON.stringify(ist)} statt ${JSON.stringify(soll)}`)
 }
 
-/** Je Folge [gelesen, gemerkt]; ohne gemerkten Tag nur [gelesen]. */
-type Paar = [gelesen: string | undefined, gemerkt?: string]
+/** Je Folge [gelesen, gemerkt, Tag des Originals]; ohne gemerkten Tag nur [gelesen]. */
+type Paar = [gelesen: string | undefined, gemerkt?: string, original?: string]
 const serie = (id: string, tage: (string | undefined)[], geprueftAm = '2026-12-21', mehr: Partial<CrSerie> = {}): CrSerie => ({
   url: `https://www.crunchyroll.com/de/series/${id}/kulisse`,
   seriesId: id,
@@ -42,12 +42,12 @@ const serie = (id: string, tage: (string | undefined)[], geprueftAm = '2026-12-2
   staffeln: [{ name: `Block ${id}`, folgen: tage.length, kacheln: tage.length, deutsch: tage.length, fremd: 0, deutscheFolgen: tage.map((verfuegbarAb, i) => ({ nummer: i + 1, laufend: i + 1, guid: `${id}-${i + 1}`, ...(verfuegbarAb ? { verfuegbarAb } : {}) })) }],
   ...mehr,
 })
-const gedaechtnis = (id: string, paare: Paar[]): SpaetesteTage =>
-  Object.fromEntries(paare.flatMap(([, verfuegbarAb], i) => (verfuegbarAb ? [[`${id}-${i + 1}`, { seriesId: id, verfuegbarAb, fund: 'Kulisse' }]] : [])))
+const gedaechtnis = (id: string, paare: Paar[], fund = 'Kulisse'): SpaetesteTage =>
+  Object.fromEntries(paare.flatMap(([, verfuegbarAb, original], i) => (verfuegbarAb ? [[`${id}-${i + 1}`, { seriesId: id, verfuegbarAb, fund, ...(original ? { original } : {}) }]] : [])))
 const tageVon = (s: CrSerie): (string | undefined)[] => s.staffeln![0]!.deutscheFolgen!.map((f) => f.verfuegbarAb)
 
 /** Alles an der Serie außer den Tagen, als Text. */
-const ohneTage = (s: CrSerie): string => JSON.stringify(s, (k, v) => (k === 'verfuegbarAb' ? undefined : v))
+const ohneTage = (s: CrSerie): string => JSON.stringify(s, (k, v) => (k === 'verfuegbarAb' || k === 'tagQuellen' ? undefined : v))
 
 /** Alle Serien liegen zusammen in einem Bestand, die gesuchte in der Mitte; zurück kommen die Tage der gesuchten und ob sie dasselbe Objekt blieb. */
 function wende(paare: Paar[]): { tage: (string | undefined)[]; unberuehrt: boolean; fremdeUnberuehrt: boolean } {
@@ -69,8 +69,18 @@ spaeter('Love of Kill: Wochentakt ab 13.01.2022 → ab 23.02.2022', [['2022-01-1
 spaeter('She Professed Herself Pupil: Wochentakt der Untertitel ab 25.01.2022 → alles am 07.03.2023', [['2022-01-25T14:00:00Z', '2023-03-07T17:00:00Z'], ['2022-02-01T14:00:00Z', '2023-03-07T17:00:00Z'], ['2022-02-08T14:00:00Z', '2023-03-07T17:00:00Z']])
 bleibt('Peace Maker Kurogane: Abwurf am 21.10.2021 ist richtig, der spätere Tag nicht', Array(4).fill(['2021-10-21T16:00:00Z', '2022-12-24T07:59:00Z']))
 bleibt('Deep Insanity: Abwurf nach dem 29.05.2021 steht als Handeintrag', Array(4).fill(['2022-12-20T18:00:00Z', '2023-03-25T16:00:00Z']))
-bleibt('Ranking of Kings: beginnt mit dem Datum für „kein Termin“', [['2001-01-02T07:59:00Z', '2022-01-06T17:00:00Z'], ['2001-01-02T07:59:00Z', '2022-01-13T17:00:00Z']])
-bleibt('Noblesse: ein Teil der Folgen trägt das Datum für „kein Termin“', [['2020-11-18T17:00:00Z'], ['2001-01-02T07:59:00Z', '2020-11-25T17:00:00Z'], ['2001-01-02T07:59:00Z', '2020-12-02T17:00:00Z']])
+const NIE = '2001-01-02T07:59:00Z'
+spaeter('Noblesse: „kein Termin“, gemerkt sind sechs Wochen nach dem Original', [[NIE, '2020-11-18T20:00:00Z', '2020-10-07T13:00:00Z'], [NIE, '2020-11-25T20:00:00Z', '2020-10-14T13:00:00Z'], [NIE, '2020-12-02T20:00:00Z', '2020-10-21T13:00:00Z']])
+spaeter('Tribe Nine: „kein Termin“ schon am 01.01.2001, Abwurf nach dem 29.05.2021', Array(3).fill(['2001-01-01T23:00:00Z', '2023-03-07T19:00:00Z', '2022-08-23T17:00:00Z']))
+spaeter('The Faraway Paladin: Die Zusammenfassung trägt einen echten Tag, auch er ist der des Originals', [[NIE, '2022-01-08T20:00:00Z', '2021-11-20T15:30:00Z'], ['2021-11-27T14:30:00Z', '2022-01-15T20:00:00Z', '2021-11-27T15:30:00Z'], [NIE, '2022-01-22T20:00:00Z', '2021-12-04T15:30:00Z']])
+spaeter('„kein Termin“ bei einer von drei Folgen: Die Hälfte ist hier nicht verlangt, die anderen Tage bleiben', [['2020-11-18T17:00:00Z'], [NIE, '2020-11-25T17:00:00Z', '2020-10-14T13:00:00Z'], ['2020-12-02T17:00:00Z']])
+bleibt('Ranking of Kings: der gemerkte Tag ist ab Folge 2 der des Originals', [[NIE, '2022-01-13T17:25:00Z', '2022-01-06T17:25:00Z'], [NIE, '2022-01-20T17:25:00Z', '2022-01-20T17:25:00Z'], [NIE, '2022-01-27T17:25:00Z', '2022-01-27T17:25:00Z']])
+bleibt('„kein Termin“: zwei Tage nach dem Original ist derselbe Start', Array(2).fill([NIE, '2022-03-10T17:00:00Z', '2022-03-08T17:00:00Z']))
+spaeter('„kein Termin“: eine Sekunde mehr als zwei Tage nach dem Original ist die deutsche Fassung', Array(2).fill([NIE, '2022-03-10T17:00:01Z', '2022-03-08T17:00:00Z']))
+bleibt('„kein Termin“: bei einer Folge fehlt der Tag des Originals', [[NIE, '2020-11-18T20:00:00Z', '2020-10-07T13:00:00Z'], [NIE, '2020-11-25T20:00:00Z'], [NIE, '2020-12-02T20:00:00Z', '2020-10-21T13:00:00Z']])
+bleibt('„kein Termin“: Auch ein echter Tag wird nur mit dem Tag des Originals ersetzt', [[NIE, '2022-01-08T20:00:00Z', '2021-11-20T15:30:00Z'], ['2021-11-27T14:30:00Z', '2022-01-15T20:00:00Z'], [NIE, '2022-01-22T20:00:00Z', '2021-12-04T15:30:00Z']])
+bleibt('Kaguya-sama: Für die Folge mit „kein Termin“ ist nichts gemerkt', [['2022-07-16T01:00:00Z', '2022-09-16T01:00:00Z', '2022-07-16T01:00:00Z'], ['2022-07-23T01:00:00Z'], [NIE]])
+bleibt('„kein Termin“: Folge 3 käme vor Folge 2', [[NIE, '2022-01-08T20:00:00Z', '2021-11-20T15:30:00Z'], ['2022-01-22T20:00:00Z'], [NIE, '2022-01-15T20:00:00Z', '2021-12-04T15:30:00Z']])
 spaeter('einen Tag nach dem Datum für „kein Termin“ ist es ein Termin', Array(2).fill(['2001-01-03T12:00:00Z', '2021-03-15T17:00:00Z']))
 bleibt('Death March: nichts Späteres gemerkt', Array(3).fill(['2019-09-11T16:00:00Z']))
 bleibt('gemerkter Tag liegt vor dem gelesenen', Array(2).fill(['2020-11-24T17:00:00Z', '2018-01-10T17:00:00Z']))
@@ -88,7 +98,40 @@ bleibt('Lycoris Recoil: Für Folge 3 fehlt der gemerkte Tag, sie käme vor Folge
 spaeter('dieselbe Stunde ist nicht nötig: Folge 2 kam am selben Tag eine Stunde vor Folge 1', [[D02, '2021-03-15T17:00:00Z'], [D02, '2021-03-15T16:00:00Z']])
 spaeter('ein Rücksprung, den es schon gab, stört nicht', [['2017-04-02T14:30:00Z', '2022-02-08T17:00:00Z'], ['2026-06-13T14:30:00Z'], ['2017-04-16T14:30:00Z', '2022-02-08T17:00:00Z']])
 
-const { messeRhythmus } = await import('./lib/crunchyroll-termine.ts')
+const COMMIT = '0149395d52'
+const ADRESSE = `https://github.com/derNamenloseDaniel/anime-kalender-de/blob/${COMMIT}/data/crunchyroll-raw/`
+/** Zwei Folgen „kein Termin“, der gemerkte Tag aus der Rohantwort im genannten Commit. */
+const PLATZ: Paar[] = [[NIE, '2020-11-18T20:00:00Z', '2020-10-07T13:00:00Z'], [NIE, '2020-11-25T20:00:00Z', '2020-10-14T13:00:00Z']]
+const GLEICH: Paar[] = Array(2).fill([NIE, '2022-03-08T17:00:00Z', '2022-03-08T17:00:00Z'])
+const quellenVon = (fund: string[]): unknown => {
+  const gemerkt = gedaechtnis('GKULISSE4', PLATZ)
+  fund.forEach((f, i) => (gemerkt[`GKULISSE4-${i + 1}`]!.fund = f))
+  return mitSpaetestenTagen([serie('GKULISSE4', PLATZ.map(([g]) => g))], gemerkt)[0]!.staffeln![0]!.tagQuellen
+}
+gleich('Fundstelle: dieselbe Datei einmal, zwei Dateien beide, eine Lesung ohne Commit keine', [
+  quellenVon([`data/crunchyroll-raw/A.de.json.gz@${COMMIT}`, `data/crunchyroll-raw/A.de.json.gz@${COMMIT}`]),
+  quellenVon([`data/crunchyroll-raw/A.de.json.gz@${COMMIT}`, `data/crunchyroll-raw/B.de.json.gz@${COMMIT}`]),
+  quellenVon(['gelesen 2026-10-05', 'gelesen 2026-10-05']),
+], [[`${ADRESSE}A.de.json.gz`], [`${ADRESSE}A.de.json.gz`, `${ADRESSE}B.de.json.gz`], []])
+
+{
+  const reihe: [string, Paar[]][] = [['GKULISSEA', PLATZ], ['GKULISSEB', GLEICH], ['GKULISSEC', [[NIE], [D02]]], ['GKULISSED', [[NIE, D02], [NIE, D02]]], ['GKULISSEE', [[NIE, '2022-01-15T20:00:00Z', D02], ['2022-01-08T20:00:00Z']]], ['GKULISSEF', [[D02, '2021-03-15T17:00:00Z']]]]
+  const gemerkt = Object.assign({}, ...reihe.map(([id, p]) => gedaechtnis(id, p))) as SpaetesteTage
+  const alle = reihe.map(([id, p]) => serie(id, p.map(([g]) => g)))
+  const zweite = { ...alle[1]!, url: 'https://www.crunchyroll.com/de/kulisse-b' }
+  const grund = (g: string) => `Datum für „kein Termin“, ${g}`
+  gleich('Bericht: jeder Block mit „kein Termin“ einmal, jeder Verwurf mit seinem Grund', platzhalterBericht([...alle, zweite, { url: 'https://www.crunchyroll.com/de/leer', geprueftAm: '2026-12-21' }], gemerkt), {
+    ersetzt: ['Block GKULISSEA'],
+    verworfen: [
+      { grund: grund('gemerkter Tag ist der des Originals'), serie: zweite.url, zahl: 'Block GKULISSEB' },
+      { grund: grund('kein früherer Tag gemerkt'), serie: alle[2]!.url, zahl: 'Block GKULISSEC' },
+      { grund: grund('Tag des Originals nicht gemerkt'), serie: alle[3]!.url, zahl: 'Block GKULISSED' },
+      { grund: grund('Folgentage laufen rückwärts'), serie: alle[4]!.url, zahl: 'Block GKULISSEE' },
+    ],
+  })
+}
+
+const { ausgelassen, messeRhythmus } = await import('./lib/crunchyroll-termine.ts')
 gleich('der Takt, an dem die Regel hängt: zwei Wochen, ein Tag, zwei Blöcke im Abstand von sechs Wochen', [['2021-10-08', '2021-10-15', '2021-10-22'], ['2021-10-21', '2021-10-21'], ['2021-10-21', '2021-12-02']].map((t) => messeRhythmus(t)), ['weekly', 'batch', 'batch'])
 
 console.log('\nTeil 2: was gemerkt wird')
@@ -131,16 +174,27 @@ async function synchroPhase(): Promise<void> {
   const { pruefeSynchroJePlattform } = await import('./bau/09-synchro.ts')
   const BURN: Paar[] = Array(3).fill([D02, D15])
   const KABANERI: Paar[] = Array(2).fill(['2019-11-01T22:00:00Z', '2022-11-17T17:00:00Z'])
-  const reihe = [['GKULISSE7', BURN], ['GKULISSE8', KABANERI]] as const
+  const reihe = [['GKULISSE7', BURN], ['GKULISSE8', KABANERI], ['GKULISSEP', PLATZ], ['GKULISSEQ', GLEICH]] as const
   gleich('ohne Datei ist das Gedächtnis leer', ladeSpaetesteTage(), {})
   writeFileSync(join(wurzel, 'data/crunchyroll-dub.json'), JSON.stringify({ scrapedAt: '', serien: reihe.map(([id, p]) => serie(id, p.map(([g]) => g))) }))
-  const gemerkt = Object.assign({}, ...reihe.map(([id, p]) => gedaechtnis(id, p))) as SpaetesteTage
+  const gemerkt = Object.assign({}, ...reihe.map(([id, p]) => gedaechtnis(id, p, `data/crunchyroll-raw/${id}.de.json.gz@${COMMIT}`))) as SpaetesteTage
   sichereSpaetesteTage(gemerkt)
   gleich('geschrieben und wieder gelesen ist dasselbe', ladeSpaetesteTage(), gemerkt)
   const titles = new Map(reihe.map(([id, p], i) => [900301 + i, { id: 900301 + i, slug: `kulisse-${id}`, titleEn: `Kulisse ${id}`, format: 'ONA', episodes: p.length, jpYear: 2016, streams: [{ platform: 'crunchyroll', url: `https://www.crunchyroll.com/de/series/${id}/kulisse`, zugang: 'abo', dub: true }], watchLinks: [], keywords: [], genres: [] } as unknown as Title]))
   const releases: Release[] = []
   pruefeSynchroJePlattform({ releases, titles, crBySeriesId: new Map(), tmdbMehrdeutig: new Set(), tmdbTitles: {}, tvJeTmdb: new Set(), toteAdressen: new Set(), anisearch: {}, verweiseEntfernt: [], katalogEintraege: [], adnKatalog: { shows: [] } as never, adnVerweiseErgaenzt: 0, vorherTitles: [], schreibWurzel: wurzel, handbelege: [] as never })
-  gleich('Synchro-Phase des Baus: beide Termine am gemerkten Tag', releases.map((r) => [r.titleId, r.schedule.firstEpisodeDate]), [[900301, '2021-03-15'], [900302, '2022-11-17']])
+  gleich('Synchro-Phase des Baus: drei Termine am gemerkten Tag, der vierte ist der des Originals', releases.map((r) => [r.titleId, r.schedule.firstEpisodeDate]), [[900301, '2021-03-15'], [900302, '2022-11-17'], [900303, '2020-11-18']])
+  gleich('Synchro-Phase: Woher der Tag für „kein Termin“ kommt, steht in den Quellen', releases.map((r) => r.sources.slice(1)), [[], [], [`${ADRESSE}GKULISSEP.de.json.gz`]])
+  gleich('Synchro-Phase: Der verworfene Block steht bei den ausgelassenen Terminen', ausgelassen.filter((a) => a.grund.startsWith('Datum für')).map((a) => a.zahl), ['Block GKULISSEQ'])
+}
+
+/** Ein Sammeldatum, das der gemerkte Wochentakt ablöst, behält seine Quelle und bekommt die Fundstelle dazu. */
+async function sammeldatum(): Promise<void> {
+  const { legeTermineAn } = await import('./bau/09-4-4-termine.ts')
+  const alt = { slug: 'kulisse', titleId: 900501, platform: 'crunchyroll', releaseType: 'batch', schedule: { firstEpisodeDate: '2026-04-04', lastEpisodeDate: '2026-04-04' }, sources: ['https://example.org/alt'] } as unknown as Release
+  const termin = { titleId: 900501, firstEpisodeDate: '2020-11-18', lastEpisodeDate: '2020-11-25', episodeCount: 2, rhythmus: 'weekly' as const, blockName: 'Block', datiert: 2, beobachtet: {}, tagQuellen: [`${ADRESSE}A.de.json.gz`] }
+  legeTermineAn([termin], { titles: new Map([[900501, { id: 900501, streams: [] } as unknown as Title]]), anisearch: {}, releases: [alt] })
+  gleich('Sammeldatum abgelöst: Tag und beide Quellen', [alt.schedule.firstEpisodeDate, alt.sources], ['2020-11-18', ['https://example.org/alt', `${ADRESSE}A.de.json.gz`]])
 }
 
 /** Der ganze Abruf als Prozess: `fetch` antwortet wie Crunchyrolls CMS, geschrieben werden Bestand und Gedächtnis. */
@@ -178,6 +232,7 @@ function abrufLauf(): void {
 
 await adressweg()
 await synchroPhase()
+await sammeldatum()
 abrufLauf()
 rmSync(wurzel, { recursive: true, force: true })
 console.log(fehler ? `\n${fehler} von ${faelle} Fällen verletzt` : `\ncheck-cr-spaetester-termin: ${faelle} Fälle ok`)

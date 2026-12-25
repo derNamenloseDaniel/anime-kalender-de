@@ -301,8 +301,9 @@ try {
         }
         const jobs = /actions\/runs\/(\d+)\/jobs/.exec(alles)
         if (jobs) return `${fall(Number(jobs[1])).job ?? Number(jobs[1]) + 1000}\n`
-        const logs = /actions\/jobs\/(\d+)\/logs/.exec(alles)
-        if (logs) return fall(Number(logs[1]) - 1000).log ?? log()
+        const logs = /actions\/jobs\/([^/]*)\/logs/.exec(alles)
+        // Auch ein Log zu keinem bekannten Job ist hier gut: nur die Prüfung der Job-Kennung hält solche Läufe auf.
+        if (logs) return fall(Number(logs[1]) - 1000)?.log ?? log()
         return basis.gh(args)
       }
       const ordner = path.join(dir, `vorhanden${ordnerNr++}`)
@@ -351,7 +352,7 @@ try {
     await abgelehnt('Ergebnis nennt anderen Kopf', { ergebnis: ergebnis(name(0), ALT) }, { ergebnis: ergebnis(name(1), 'unbekannt') })
     await abgelehnt('Ergebnis nennt andere Liste', { ergebnis: ergebnis(name(1)) }, { ergebnis: '' })
     await abgelehnt('Kopfzeile nur in der Tabelle', { ergebnis: `${ergebnis(name(0), ALT)}| Exit 0. Kopf: \`${KOPF}\`. |\n` }, { ergebnis: `## x (\`${name(1)}\`)\nExit 0. Kopf: \`${KOPF}\`.\n` })
-    await abgelehnt('noch nicht fertig', { lauf: { status: 'in_progress', conclusion: '' } }, { lauf: { status: 'queued', conclusion: '' } })
+    await abgelehnt('noch nicht fertig', { lauf: { status: 'in_progress', conclusion: 'success' } }, { lauf: { status: 'queued', conclusion: 'success' } })
     await abgelehnt('ohne Urteil', { lauf: { conclusion: 'cancelled' } }, { lauf: { conclusion: 'timed_out' } })
     await abgelehnt('anderer Kopf oder andere Liste im Titel', { lauf: { displayTitle: `Mutationsprobe ${name(0)} @ ${ALT}` } }, { lauf: { displayTitle: `Mutationsprobe ${name(0)} @ ${KOPF}` } })
 

@@ -30,6 +30,28 @@ export function geltendeZeilen(text: string): HistorieZeile[] {
     .filter((z): z is HistorieZeile => z !== null && z.verworfen !== true)
 }
 
+const texte = (wert: unknown): string[] => (Array.isArray(wert) ? wert.filter((x): x is string => typeof x === 'string') : [])
+
+/** Unbelegt verlorene Wege und Titel (`verloren`), die seither kein Lauf als zurück gemeldet hat (`zurueck`), in Reihenfolge des Verlusts. */
+export function offeneVerluste(zeilen: readonly HistorieZeile[]): string[] {
+  const offen = new Set<string>()
+  for (const z of zeilen) {
+    for (const k of texte(z.zurueck)) offen.delete(k)
+    for (const k of texte(z.verloren)) offen.add(k)
+  }
+  return [...offen]
+}
+
+/** Die erste Zeile nach `i`, ab der alles wieder da ist, was Zeile `i` verloren hat; ohne `verloren` die nächste, sonst -1. */
+export function zurueckAb(zeilen: readonly HistorieZeile[], i: number): number {
+  const fehlt = new Set(texte(zeilen[i]?.verloren))
+  for (let j = i + 1; j < zeilen.length; j++) {
+    for (const k of texte(zeilen[j]!.zurueck)) fehlt.delete(k)
+    if (!fehlt.size) return j
+  }
+  return -1
+}
+
 /** Der Vorgänger für den nächsten Vergleich: die letzte geltende Zeile. */
 export function letzteGeltende(text: string): HistorieZeile | null {
   return geltendeZeilen(text).at(-1) ?? null

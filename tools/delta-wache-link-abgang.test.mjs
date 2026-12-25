@@ -10,9 +10,9 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { findeAuffaelliges } from '../pipeline/lib/bestand-delta.ts'
-import { bestandAusCommit, linkAbgaenge } from '../pipeline/lib/bestand-link-abgang.ts'
+import { bestandAusCommit, bestandAusObjekt, handBelegFuer, linkAbgaenge, linkLage } from '../pipeline/lib/bestand-link-abgang.ts'
 import { adressKern } from '../pipeline/lib/dub-confirmed.ts'
-import { handStichtGegenLink } from '../pipeline/lib/link-befund.ts'
+import { handStichtGegenLink, juengsteJeKern } from '../pipeline/lib/link-befund.ts'
 
 const wurzel = join(dirname(fileURLToPath(import.meta.url)), '..')
 const NARUTO = 'https://www.amazon.de/gp/video/detail/B084DBMYFX'
@@ -85,6 +85,13 @@ assert.equal(linkAbgaenge(vorher, jetzt, { [NARUTO]: REGION }, hand([beleg('2026
 assert.equal(linkAbgaenge(vorher, jetzt, { [NARUTO]: REGION }, hand([], new Map([[adressKern(NARUTO), '2026-11-04']]))).begruendet.length, 0, 'verweise-von-hand jünger')
 assert.equal(linkAbgaenge(vorher, jetzt, { [NARUTO]: REGION }, hand([], new Map([[adressKern(NARUTO), '2026-11-02']]))).begruendet.length, 1, 'verweise-von-hand älter')
 assert.equal(linkAbgaenge(vorher, jetzt, { [NARUTO]: REGION }, hand([], new Map([[adressKern(NARUTO), '2026-11-03']]))).begruendet.length, 1, 'verweise-von-hand gleicher Tag: Link gilt')
+// Dieselbe Regel je Weg, wie sie die Einordnung einzelner Verluste fragt.
+const kerne = juengsteJeKern({ [NARUTO]: REGION })
+assert.deepEqual(linkLage(kerne, hand([]), 1735, 'primevideo', DP), { b: REGION, sticht: false, tot: true })
+assert.deepEqual(linkLage(kerne, hand([beleg('2026-11-04')]), 1735, 'primevideo', NARUTO), { b: REGION, sticht: true, tot: false })
+assert.deepEqual(linkLage(kerne, hand([]), 1735, 'primevideo', ANDERE), { b: undefined, sticht: false, tot: false })
+assert.equal(handBelegFuer([beleg('2026-11-01'), beleg('2026-11-04', { dub: false }), beleg('2026-11-05', { url: ANDERE })], 1735, 'primevideo', DP).checkedAt, '2026-11-04', 'jüngster Beleg dieser Seite')
+assert.equal(handBelegFuer([beleg('2026-11-04', { dub: undefined })], 1735, 'primevideo', NARUTO), undefined, 'ohne Urteil kein Beleg')
 // Mehrere Belege zur selben Adresse: der jüngste zählt, in jeder Reihenfolge.
 for (const belege of [[beleg('2026-11-04'), beleg('2026-11-01')], [beleg('2026-11-01'), beleg('2026-11-04')]]) {
   assert.equal(linkAbgaenge(vorher, jetzt, { [NARUTO]: REGION }, hand(belege)).begruendet.length, 0, 'jüngster Beleg sticht, egal wo er steht')
@@ -201,10 +208,15 @@ try {
     return repo
   }
   // Kennzahlen des Commit-Stands: Naruto 2 Prime-Ja, Fremder 1 Netflix-Ja.
-  const kzVor = { titel: 2, titelMitVerweis: 2, verweise: 3, mitUrteil: 3, ohneUrteil: 0, titelMitSynchro: 2, entferntProtokolliert: 0, entferntJeAnbieter: {}, releases: 0, termine: 0, jeAnbieter: { primevideo: 2, netflix: 1 }, kanalOhneUrteil: {}, kanalTitelOhneSynchro: 0, entfernteBelege: [] }
+  // `ohneUrteil: 1` passt absichtlich zu keinem Stand: Diese Fälle prüfen die Zählerrechnung (Rückfall); Weg für Weg: delta-wache-verluste.test.mjs.
+  const ohneHinweis = (z) => (z.erklaert ?? []).filter((t) => !t.startsWith('Wege nicht einzeln eingeordnet'))
+  const kzVor = { titel: 2, titelMitVerweis: 2, verweise: 3, mitUrteil: 3, ohneUrteil: 1, titelMitSynchro: 2, entferntProtokolliert: 0, entferntJeAnbieter: {}, releases: 0, termine: 0, jeAnbieter: { primevideo: 2, netflix: 1 }, kanalOhneUrteil: {}, kanalTitelOhneSynchro: 0, entfernteBelege: [] }
   const mitRepo = baue('mit', JSON.stringify({ [NARUTO]: REGION }))
   assert.equal(bestandAusCommit(mitRepo).length, 2)
   assert.equal(bestandAusCommit(mitRepo)[0].streams.length, 2, 'der Stand des Commits, nicht der Arbeitskopie')
+
+  assert.equal(bestandAusObjekt(mitRepo, git(mitRepo, 'rev-parse', 'HEAD:public/data/titles.json').trim()).length, 2, 'auch über die Prüfsumme des Inhalts')
+  assert.deepEqual(bestandAusObjekt(mitRepo, 'HEAD:fehlt.json'), [])
 
   /** Ein Lauf von `bestand-historie.ts` in `repo`; gibt alle Zeilen der Historie zurück. */
   const starte = (repo) => {
@@ -216,22 +228,22 @@ try {
   }
   const zeilen = starte(mitRepo)
   assert.equal(zeilen[1].auffaellig, undefined, 'mit region-Befund keine Auffälligkeit')
-  assert.deepEqual(zeilen[1].erklaert, [`primevideo: Weg durch Linkprüfung entfernt – Naruto Shippuden (1735): ${NARUTO} (link-check: ${JSON.stringify(REGION)})`])
+  assert.deepEqual(ohneHinweis(zeilen[1]), [`primevideo: Weg durch Linkprüfung entfernt – Naruto Shippuden (1735): ${NARUTO} (link-check: ${JSON.stringify(REGION)})`])
   const ohneRepo = starte(baue('ohne', '{}'))
   assert.deepEqual(ohneRepo[1].auffaellig, [...ROT, `primevideo: fehlt Naruto Shippuden (1735): ${NARUTO} (kein link-check-Eintrag)`], 'ohne Befund: Verlust mit Titel und Adresse')
   // A2 im Prozess: ein jüngerer Handbeleg bzw. ein jünger bestätigter Weg macht aus der Erklärung wieder einen Verlust.
   const belegYaml = ['- anilistId: 1735', '  platform: primevideo', '  dub: true', `  url: ${NARUTO}`, "  checkedAt: '2026-11-04'", ''].join('\n')
   const vonHandYaml = ['- anilistId: 1735', '  platform: primevideo', `  url: ${NARUTO}`, "  belegtAm: '2026-11-04'", ''].join('\n')
   const mitBeleg = starte(baue('beleg', JSON.stringify({ [NARUTO]: REGION }), { 'dub-confirmed.yaml': belegYaml }))
-  assert.equal(mitBeleg[1].erklaert, undefined, 'jüngerer Handbeleg: keine Erklärung')
+  assert.deepEqual(ohneHinweis(mitBeleg[1]), [], 'jüngerer Handbeleg: keine Erklärung')
   assert.ok(mitBeleg[1].auffaellig.some((z) => z.includes('jüngere Handprüfung widerspricht')), 'Verlust nennt den Grund')
   const mitStempel = starte(baue('stempel', JSON.stringify({ [NARUTO]: REGION }), { 'verweise-von-hand.yaml': vonHandYaml }))
-  assert.equal(mitStempel[1].erklaert, undefined, 'jünger von Hand bestätigter Weg: keine Erklärung')
+  assert.deepEqual(ohneHinweis(mitStempel[1]), [], 'jünger von Hand bestätigter Weg: keine Erklärung')
   assert.equal(mitStempel[1].auffaellig.length, 3)
   // Zweiter Lauf: der Commit-Stand ist derselbe, die Vorzeile aber schon der neue Stand; nichts Auffälliges.
   const zweiter = starte(mitRepo)
   assert.equal(zweiter[2].auffaellig, undefined)
-  assert.equal(zweiter[2].erklaert, undefined)
+  assert.equal(zweiter[2].erklaert, undefined, 'dieselbe Titeldatei wie zuletzt: nichts verloren, auch ohne Commit des ersten Laufs kein Hinweis')
 } finally {
   rmSync(wegwerf, { recursive: true, force: true })
 }

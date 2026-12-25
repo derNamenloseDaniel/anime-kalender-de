@@ -159,14 +159,16 @@ try {
   const repoMit = wurzelMit('mit', eintragYaml)
   const mit = starte(repoMit)
   assert.equal(mit[1].auffaellig, undefined, 'mit Eintrag keine Auffälligkeit')
-  assert.deepEqual(mit[1].erklaert, ['disneyplus: Beleg gewollt entfernt – Heidi (2225): Disney+-Seite gehört dem Cartoon Heidi (2015)'])
+  // Die Wurzel hat kein Git, also keinen Vergleichsstand: Die Zähler entscheiden, und die Zeile sagt das.
+  const HINWEIS = 'Wege nicht einzeln eingeordnet: kein lesbarer Stand passt zur vorigen Zeile, nur Zähler verglichen'
+  assert.deepEqual(mit[1].erklaert, ['disneyplus: Beleg gewollt entfernt – Heidi (2225): Disney+-Seite gehört dem Cartoon Heidi (2015)', HINWEIS])
   assert.deepEqual(mit[1].entfernteBelege, [SCHLUESSEL])
   const ohne = starte(wurzelMit('ohne', '[]\n'))
   assert.deepEqual(ohne[1].auffaellig, ['1 Urteile verloren', 'disneyplus: 1 Synchro-Belege weniger'], 'ohne Eintrag dieselbe Abnahme als Verlust')
   // Zweiter Lauf in derselben Wurzel: der Eintrag steht schon in der vorigen Zeile, nichts Neues.
   const alle = starte(repoMit)
   assert.equal(alle.length, 3)
-  assert.equal(alle[2].erklaert, undefined)
+  assert.equal(alle[2].erklaert, undefined, 'dieselbe Titeldatei wie zuletzt: auch ohne Git kein Hinweis')
   assert.equal(alle[2].auffaellig, undefined)
 } finally {
   rmSync(wegwerf, { recursive: true, force: true })

@@ -445,6 +445,11 @@ function weitereAnbieter(titles: Title[], historie: NewsHistorie, grenze: string
   return roh
 }
 
+/** Alle Folgennummern, die der Katalog von dieser Serie und Staffel führt. */
+function katalogNummern(crNeu: CrNeueFolge[], serienId: string, staffel: number): number[] {
+  return crNeu.flatMap((f) => (f.serieId === serienId && f.nummer !== undefined && staffelDerFolge(f) === staffel ? [f.nummer] : []))
+}
+
 /** 2. Neue deutsche Folgen — je Serie und Tag eine Meldung, nicht je Folge. */
 function neueFolgen(titles: Title[], releases: Release[], crNeu: CrNeueFolge[], grenze: string): RohMeldung[] {
   const roh: RohMeldung[] = []
@@ -469,7 +474,7 @@ function neueFolgen(titles: Title[], releases: Release[], crNeu: CrNeueFolge[], 
     const serienId = schluessel.split('|')[0]!
     const nummern = [...new Set(eintrag.nummern)].sort((a, b) => a - b)
     const kandidaten = nachSerienId.get(serienId)
-    const durch = eintrag.staffeln.size === 1 ? durchgezaehlteStaffel(kandidaten ?? [], [...eintrag.staffeln][0]!, nummern) : undefined
+    const durch = eintrag.staffeln.size === 1 ? durchgezaehlteStaffel(kandidaten ?? [], [...eintrag.staffeln][0]!, nummern, () => katalogNummern(crNeu, serienId, [...eintrag.staffeln][0]!)) : undefined
     const t = durch?.titel ?? waehleStaffel(kandidaten, releases, serienId, eintrag.tag, nummern)
     if (!t) continue
     const versatz = durch?.versatz ?? 0

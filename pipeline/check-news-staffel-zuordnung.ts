@@ -83,6 +83,24 @@ erwarte('die Reihenfolge folgt der Staffelnummer, nicht der Kennung', an([reihe(
 erwarte('eine Nummer aus der Vorstaffel trifft diese nicht', an(apotheke, [durch(30, 3)]), '7:30-30')
 
 pruefe('ein Fund aus „Staffel 1“ nimmt den normalen Weg: das Release entscheidet', teile([s4], [durch(5, 1)], [reihe(3, 1, 12), reihe(4, 1, 30)])[0]?.teilId === 4)
+/* Mehrdeutig (S1 12, S2 24): 13 bis 24 kann durchgezählt oder je Staffel neu gezählt sein. Umgerechnet wird nur mit Beleg aus dem Katalog. */
+const weit = [reihe(3, 1, 12), reihe(4, 2, 24)]
+const s2 = [crRelease(4, addDays(heute, -30), { episodeCount: 24 })]
+const an2 = (folgen: ReturnType<typeof durch>[]) => teile(s2, folgen, weit).map((m) => `${m.teilId}:${m.von}-${m.bis}`).sort().join()
+const alt = addDays(heute, -5)
+erwarte('mehrdeutige Nummer 14: nicht umgerechnet, das Release entscheidet', an2([durch(14, 2)]), '4:14-14')
+erwarte('untere Grenze 13 ist mehrdeutig', an2([durch(13, 2)]), '4:13-13')
+erwarte('obere Grenze 24 ist mehrdeutig', an2([durch(24, 2)]), '4:24-24')
+erwarte('25 passt nur durchgezählt', an2([durch(25, 2)]), '4:13-13')
+erwarte('gemischt am selben Tag: 25 belegt die Zählung auch für 24', an2([durch(24, 2), durch(25, 2)]), '4:12-13')
+erwarte('eine Folge 25 an anderem Tag belegt die Durchzählung', an2([durch(14, 2), durch(25, 2, alt)]), '4:13-13,4:2-2')
+erwarte('36 (letzte durchgezählte) belegt sie auch', an2([durch(14, 2), durch(36, 2, alt)]), '4:2-2,4:24-24')
+erwarte('37 liegt außerhalb und belegt nichts', an2([durch(14, 2), durch(37, 2, alt)]), '3:37-37,4:14-14')
+erwarte('eine 24 an anderem Tag belegt nichts', an2([durch(14, 2), durch(24, 2, alt)]), '4:14-14,4:24-24')
+erwarte('eine Folge 12 derselben Staffel widerspricht der Durchzählung', an2([durch(14, 2), durch(25, 2, alt), durch(12, 2, addDays(heute, -6))]), '4:12-12,4:13-13,4:14-14')
+erwarte('eine Folge 25 ohne Staffelnamen oder aus Staffel 3 belegt nichts', an2([durch(14, 2), durch(25, 3, alt)]), '3:25-25,4:14-14')
+erwarte('eine Folge 25 einer anderen Serie belegt nichts', an2([durch(14, 2), { ...durch(25, 2, alt), serieId: 'GANDERE' }]), '4:14-14')
+
 const direkt = durchgezaehlteStaffel(apotheke, 3, [50])
 pruefe('durchgezaehlteStaffel: Titel und Versatz', direkt?.titel.id === 7 && direkt.versatz === 48, direkt)
 pruefe('durchgezaehlteStaffel: ohne Nummern nichts', durchgezaehlteStaffel(apotheke, 3, []) === undefined)

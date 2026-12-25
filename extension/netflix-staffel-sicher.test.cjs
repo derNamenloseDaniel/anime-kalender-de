@@ -192,6 +192,8 @@ async function unklareFaelle() {
   const namen = ['', 'Golden Wind', 'Stone Ocean']
   const benannt = await klick(await seite(KAKEGURUI, { name: (n) => namen[n] }))
   pruefe('Staffeln mit Namen statt Nummer: nichts gemeldet', benannt.posts.length === 0 && /Staffel nicht erkannt/.test(knopfText(benannt)), [benannt.posts.length, knopfText(benannt)])
+  const doppelt = await klick(await seite(KAKEGURUI, { name: () => 'Staffel 2' }))
+  pruefe('zwei Menüeinträge mit derselben Nummer: nichts gemeldet', doppelt.posts.length === 0, falsche(doppelt.posts).slice(0, 3))
   const starr = await seite(KAKEGURUI, { menue: { sichtbar: {} } })
   await klick(starr)
   pruefe('Seite zeigt keine Folgentitel: nichts gemeldet', starr.posts.length === 0, starr.posts.length)
@@ -203,6 +205,30 @@ async function unklareFaelle() {
   teil.run(`meldungenMerken('${KAKEGURUI.reihe}', ${JSON.stringify(eins)})`)
   await klick(teil)
   pruefe('eine Staffel bekannt, eine nicht: nur die bekannte gemeldet, der Hinweis bleibt', teil.posts.length === 12 && falsche(teil.posts).length === 0 && /Staffel nicht erkannt/.test(knopfText(teil)), [teil.posts.length, knopfText(teil)])
+}
+
+/** Kein Lauf: Die Zähler des vorigen zählen nicht noch einmal, die Spur nennt, was zu sehen war; ein einzelner Blick genügt nie. */
+async function keinLauf() {
+  const w = await seite(KAKEGURUI, { titel: (_, n) => `Folge ${n}` })
+  w.run('Object.assign(DURCHLAUF, { fertig: 7, gesamt: 9, randprobe: [1] })')
+  w.run(`void staffelKlaeren('${KAKEGURUI.reihe}', DURCHLAUF.alleFolgen)`)
+  await w.vergehen(5000)
+  w.run('netflixStaffelnImMenue()')
+  await w.vergehen(120_000)
+  w.run(`void staffelKlaeren('${KAKEGURUI.reihe}', DURCHLAUF.alleFolgen)`)
+  await w.vergehen(120_000)
+  const zaehler = w.run('JSON.stringify([DURCHLAUF.fertig, DURCHLAUF.gesamt, DURCHLAUF.randprobe])')
+  pruefe('nicht erkannt: Zähler und Stichprobe des vorigen Laufs sind weg', zaehler === '[0,0,null]', zaehler)
+  const spur = w.run(`JSON.stringify(DURCHGANG_SPUR.filter((s) => s.was === 'Staffel nicht erkannt').at(-1) ?? null)`)
+  const letzte = JSON.parse(spur) ?? {}
+  pruefe('… die Spur nennt Reihe, Staffelkennung und Menü', letzte.reihe === KAKEGURUI.reihe && letzte.seasonId === '699' && letzte.menue?.length === 2, spur)
+  const blicke = await w.run(`(() => {
+    const gruppen = new Map([['k', [{ nummer: 1, videoId: 1, seasonId: 'k', titel: 'Das Finale' }]]])
+    const texte = ['Das Finale', '', 'Das Finale', '']
+    const durchlauf = { staffelGesehen: new Map() }
+    return eintragBeobachten({ text: 'Staffel 1', nr: 1, folgen: null }, null, { durchlauf, kontext: () => ({ gruppen, menue: [], durchlauf }), anzeige: () => 'Staffel 1', text: () => texte.shift() ?? '', warte: async () => {} })
+  })()`)
+  pruefe('eine Liste, die nur einen Augenblick zu sehen ist, zählt nicht', blicke === false, blicke)
 }
 
 /** Das Menü zeigt für „Staffel 2" die Folgen der schon bekannten Staffel 1: Sie wird nicht umbenannt. */
@@ -400,6 +426,7 @@ async function alles() {
   await ohneEintrag()
   await listeDesPlayers()
   await unklareFaelle()
+  await keinLauf()
   await falscheListe()
   await verzoegert()
   await abbruch()

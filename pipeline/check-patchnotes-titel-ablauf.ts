@@ -97,7 +97,15 @@ function lauf(eingabe: Fall): { status: number | null; ausgabe: string } {
   }
 }
 
-const bestand = (titel: unknown[] = TITEL): Dateien => ({ 'public/data/titles.json': JSON.stringify(titel), 'public/data/cartoons.json': '[]' })
+/* Kennungen als Paare [ak, AniList]: Titel 1 liegt auf ak 7, ak 8 ist ein zweiter Titel, ak 1 ist ein fremder (die AniList-Zahl als Link). */
+const KENNUNGEN = JSON.stringify({ titel: [[7, 1, 0], [8, 2, 0], [1, 3, 0]] })
+const bestand = (titel: unknown[] = TITEL): Dateien => ({
+  'public/data/titles.json': JSON.stringify(titel),
+  'public/data/cartoons.json': '[]',
+  'public/data/ohne-synchro.json': JSON.stringify([{ id: 2, titleDe: 'Gachiakuta' }, { id: 3, titleDe: 'Fremder Titel' }]),
+  'data/kennungen.json': KENNUNGEN,
+})
+const verlinkt = (name: string, ak: number): Dateien => ({ [pfad(name)]: `${eintrag('bei Overgeared')}link: '#/datenbank?t=${ak}'\n` })
 const pfad = (name: string): string => `${PATCHNOTES_ORDNER}/${name}.yaml`
 const note = (name: string, untertitel: string): Dateien => ({ [pfad(name)]: eintrag(untertitel) })
 
@@ -138,6 +146,22 @@ function faelle(): void {
   pruefe('Außerhalb des PR-Ereignisses: Exit 0, nur Gegenproben', ohnePr.status === 0 && ohnePr.ausgabe.includes('nur im PR-Ereignis'), ohnePr.ausgabe)
 }
 
+/** Titel-Links: neue Einträge rot, unveränderte warnen; eine Zahl ohne eigene Kennung ist immer rot. */
+function faelleLinks(): void {
+  const richtig = lauf({ basis: bestand(), kopf: verlinkt('neu', 7) })
+  pruefe('Link auf den genannten Titel: Exit 0', richtig.status === 0 && richtig.ausgabe.includes('1 Titel-Links, 0 Warnungen'), richtig.ausgabe)
+  const fremd = lauf({ basis: bestand(), kopf: verlinkt('neu', 1) })
+  pruefe('Neuer Link auf einen fremden Titel (gültige Kennung): Exit 1', fremd.status === 1 && fremd.ausgabe.includes('öffnet „Fremder Titel“'), fremd.ausgabe)
+  const ohneKennung = lauf({ basis: { ...bestand(), ...verlinkt('alt', 209499) }, kopf: { 'README.md': 'x' } })
+  pruefe('Unveränderter Link ohne eigene Kennung: Exit 1', ohneKennung.status === 1 && ohneKennung.ausgabe.includes('keine eigene Kennung'), ohneKennung.ausgabe)
+  const altFremd = lauf({ basis: { ...bestand(), ...verlinkt('alt', 8) }, kopf: { 'README.md': 'x' } })
+  pruefe('Unveränderter Link auf fremden Titel: Exit 0 mit Warnung', altFremd.status === 0 && altFremd.ausgabe.includes('WARNUNG Patch-Notes-Link: alt:'), altFremd.ausgabe)
+  const ohnePr = lauf({ basis: bestand(), kopf: verlinkt('neu', 223), event: 'push' })
+  pruefe('Außerhalb des PR-Ereignisses bleibt die falsche Kennung rot', ohnePr.status === 1, ohnePr.ausgabe)
+  const vorPush = lauf({ basis: bestand(), kopf: verlinkt('neu', 8), vorPush: true })
+  pruefe('Vor dem Push, neuer Link auf fremden Titel: Exit 1', vorPush.status === 1, vorPush.ausgabe)
+}
+
 /** Vor dem Push (tools/pr-vorpruefung-betroffen.mjs): ohne PR-Ereignis zählt die Basis aus der Umgebung. */
 function faelleVorPush(): void {
   const alt = { ...bestand(), ...note('alt', 'bei Tempal') }
@@ -149,5 +173,6 @@ function faelleVorPush(): void {
 
 faelle()
 faelleVorPush()
+faelleLinks()
 if (fehler > 0) process.exit(1)
 console.log('  ✓ Patch-Notes-Titel-Ablauf: Kopf gegen Basis, Altlast und Löschung still, Rot trägt den Exit-Code')

@@ -722,6 +722,7 @@ pipeline/check-panel-titel-nachgeladen.ts
 pipeline/check-paramount.ts
 pipeline/check-patchnotes-fassung.ts
 pipeline/check-patchnotes-historie.ts
+pipeline/check-patchnotes-links.ts
 pipeline/check-patchnotes-render.ts
 pipeline/check-patchnotes-stempel-flach.ts
 pipeline/check-patchnotes-stempel-regel.ts

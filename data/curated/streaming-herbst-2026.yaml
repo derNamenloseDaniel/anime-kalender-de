@@ -279,6 +279,16 @@
   sources:
     - https://www.anime2you.de/news/1057649/disney-plus-gachiakuta-und-mehr/
 
+# Anime2You 1089249 (25.12.2026): „18. Januar: »Gachiakuta« – Part 2 · Episoden: 13 bis 24 (komplett) · Sprache: Deutsch, Japanisch (UT) · Stream: Disney+“.
+- slug: gachiakuta-teil2-disneyplus
+  anilistId: 178025
+  platform: disneyplus
+  releaseType: batch
+  dateMeaning: available-from
+  schedule: { firstEpisodeDate: "2027-01-18", firstEpisodeNumber: 13, episodeCount: 12 }
+  sources:
+    - https://www.anime2you.de/news/1089249/disney-plus-vier-januar-2027-neuzugaenge/
+
 - slug: honey-lemon-soda-disneyplus
   anilistId: 175443
   platform: disneyplus

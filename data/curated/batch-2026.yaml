@@ -304,6 +304,21 @@
     estimated: true
   sources: [https://www.anime2you.de/news/1079509/disney-plus-suzume-und-mehr/]
 
+# 25.12.2026 (Meldung „Termin und deutscher Ton ohne Release“): Anime2You 1089249: „6. Januar: »Naruto Shippuden« – Staffel 6 · Episoden: 65 (Folge 284 bis 348) · Sprache: Deutsch,
+# Japanisch (UT) · Stream: Disney+“. Dieselbe Ursache wie bei Staffel 5: Der Titel trägt keine Staffelzahl, der Bau ordnet „Staffel 6“ nicht zu.
+- slug: naruto-shippuden-s6-disneyplus
+  anilistId: 1735
+  search: "Naruto: Shippuuden"
+  titleDe: "Naruto Shippuden – Staffel 6"
+  platform: disneyplus
+  releaseType: batch
+  dateMeaning: available-from
+  schedule:
+    firstEpisodeDate: "2027-01-06"
+    firstEpisodeNumber: 284
+    episodeCount: 65
+  sources: [https://www.anime2you.de/news/1089249/disney-plus-vier-januar-2027-neuzugaenge/]
+
 # 10.12.2026 (Meldung „Termin und deutscher Ton ohne Release“): Anime2You 1075866 (25.11.): „One Punch Man – Staffel 1 und 2 · Episoden: 24 (komplett) · Sprache: Deutsch,
 # Japanisch (UT) · Stream: Disney+“, ab sofort, ohne Tag (Tag = Meldetag, estimated). AniList führt Staffel 1 (21087) und Staffel 2 (97668) mit je 12 Folgen = 24;
 # der Bau verwarf die Zeile als „Staffel unklar“, weil ein Eintrag zwei Staffeln nennt. Je Staffel ein Termin mit ihrer eigenen Folgenzahl; Staffel 3 (153800) steht nicht im Artikel.

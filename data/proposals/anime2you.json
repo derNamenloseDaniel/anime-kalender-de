@@ -1,15 +1,33 @@
 {
-  "scrapedAt": "2026-12-25T04:16:02.278Z",
+  "scrapedAt": "2026-12-25T11:02:09.234Z",
   "verworfen": {
-    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 43,
+    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 7,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 15,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
-    "schon in einem Rubrik-Feed gelesen": 25,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 56,
-    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 4,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 15,
+    "schon in einem Rubrik-Feed gelesen": 6,
+    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
     "Sprachhinweis älter als 45 Tage": 5
   },
   "proposals": [
+    {
+      "articleTitle": "aniverse kündigt vier neue Simulcasts für Winter 2027 an",
+      "articleUrl": "https://www.anime2you.de/news/1089400/aniverse-vier-neue-winter-2027-simulcasts/",
+      "publishedAt": "2026-12-25",
+      "category": "streaming",
+      "platforms": [
+        "primevideo",
+        "aniverse"
+      ],
+      "dates": [
+        {
+          "month": "2027-01",
+          "context": "igten Titel zusammen. Vier neue Simulcasts Zu den Simulcast-Neustarts im Januar 2027 gehören der Boys-Love-Anime »Aoharu Once More«, der Act"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
     {
       "articleTitle": "Nur heute: Große »Neue Serien entdecken«-Aktion im AKIBA PASS SHOP",
       "articleUrl": "https://www.anime2you.de/news/1088355/akiba-pass-shop-neue-serien-entdecken-aktion/",

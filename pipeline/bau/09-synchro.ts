@@ -107,11 +107,15 @@ export function pruefeSynchroJePlattform({
   schliesseSynchroAb({ titles, verweiseEntfernt, releases, crDub, belegFuer: belege.belegFuer, schreibWurzel })
   kennzeichneAdnNeuzugaengeOhneSprache(releases, titles, belege.belegFuer)
   ordneSpracheDerTermine(releases, titles, handbelege ?? ladeHandbelege())
-  /* Erst hier sind alle Crunchyroll-Termine da; vor Phase 10 übernehmen die Ereignisse das Flag. */
+  hebeFolgenzahlen(releases, titles)
+  return synchroErgebnis(belege, pruefung, motnBelege, motnTon)
+}
+
+/** Erst am Ende der Phase sind alle Crunchyroll-Termine da; vor Phase 10 übernehmen die Ereignisse das Flag. */
+function hebeFolgenzahlen(releases: Release[], titles: Map<number, Title>) {
   hebeFolgenzahlAufBeobachtung(releases)
   hebeFolgenzahlAnnahmeAuf(releases)
   hebeFolgenzahlDurchAnilistAuf(releases, titles)
-  return synchroErgebnis(belege, pruefung, motnBelege, motnTon)
 }
 
 /** Widerlegen vor dem Klären: das Klären räumt „offen“ ab, das Widerlegen braucht es. */

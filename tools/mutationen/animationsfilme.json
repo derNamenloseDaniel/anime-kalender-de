@@ -1454,5 +1454,19 @@
     "tests": [
       "npx tsx pipeline/check-animationsfilm.ts"
     ]
+  },
+  {
+    "name": "deutschLautJustwatch zählt jedes Angebot, auch ohne Tonspur de",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm.ts",
+        "suche": ".filter((a) => a.de)",
+        "ersetze": ".filter(() => true)",
+        "zeile": 41
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
   }
 ]

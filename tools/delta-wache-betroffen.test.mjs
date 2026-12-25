@@ -9,13 +9,18 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { betroffenAusgabe, betroffeneZeilen, kuerzeZeilen } from '../pipeline/lib/bestand-betroffen.ts'
+import { betroffenAusgabe, kuerzeZeilen } from '../pipeline/lib/bestand-betroffen.ts'
+import { betroffeneZeilen, klassifiziereVerluste } from '../pipeline/lib/bestand-verluste.ts'
 
 const wurzel = join(dirname(fileURLToPath(import.meta.url)), '..')
 const JETZT = '2026-11-06T08:00:00.000Z'
 const NF = (id) => `https://www.netflix.com/title/${id}`
 const titel = (id, name, ...streams) => ({ id, titleDe: name, streams })
 const s = (platform, url, dub) => ({ platform, url, dub })
+
+/** Quellen, die nichts erklären. */
+const KEINE = { handNein: () => undefined, entzogen: () => undefined, linkTot: () => undefined, kanal: new Set(), protokoll: [], seit: '2026-11-01', ohneSynchro: () => new Set(), umgeleitet: () => new Set() }
+const zeilenVon = (vorher, jetzt, befund) => betroffeneZeilen(klassifiziereVerluste(vorher, jetzt, KEINE), befund)
 
 // --- betroffeneZeilen ---------------------------------------------------------------------------------------------------
 const vorher = [
@@ -34,17 +39,21 @@ const jetzt = [
   titel(25, 'Gekippt', s('crunchyroll', 'https://www.crunchyroll.com/series/X', false), s('adn', 'https://animationdigitalnetwork.de/video/x')),
 ]
 const befund = (url) => (url === NF(1) ? 'link-check: 404 am 2026-10-26' : undefined)
-assert.deepEqual(betroffeneZeilen(vorher, jetzt, befund), [
-  'Naruto Shippuden (20) · netflix · Synchro-Beleg weg (link-check: 404 am 2026-10-26)',
-  'Made in Abyss (21) · netflix · Synchro-Beleg weg',
+assert.deepEqual(zeilenVon(vorher, jetzt, befund), [
   'Ganz weg (24) · Titel entfernt',
-  'Gekippt (25) · crunchyroll · Synchro-Urteil jetzt Nein',
-  'Gekippt (25) · adn · Synchro-Urteil jetzt offen',
+  `Naruto Shippuden (20) · netflix · Synchro-Beleg weg: ${NF(1)} (link-check: 404 am 2026-10-26)`,
+  `Made in Abyss (21) · netflix · Synchro-Beleg weg: ${NF(2)}`,
+  `Ganz weg (24) · netflix · Synchro-Beleg weg: ${NF(5)}`,
+  'Gekippt (25) · crunchyroll · Synchro-Urteil jetzt Nein: https://www.crunchyroll.com/series/X',
+  'Gekippt (25) · adn · Synchro-Urteil jetzt offen: https://animationdigitalnetwork.de/video/x',
 ])
-assert.deepEqual(betroffeneZeilen(vorher, vorher), [], 'nichts verloren: keine Zeile')
-assert.deepEqual(betroffeneZeilen(jetzt, vorher), [], 'Zuwachs ist kein Verlust')
+assert.deepEqual(zeilenVon(vorher, vorher), [], 'nichts verloren: keine Zeile')
+assert.deepEqual(zeilenVon(jetzt, vorher), [], 'Zuwachs ist kein Verlust')
 // Weg ohne Ja (dub false) zählt nicht; gleiche Seite unter anderer Sprachschreibweise bleibt erhalten (sperrKern).
-assert.deepEqual(betroffeneZeilen([titel(1, 'A', s('netflix', 'https://www.netflix.com/de/title/9', true))], [titel(1, 'A', s('netflix', 'https://www.netflix.com/title/9', true))]), [])
+assert.deepEqual(zeilenVon([titel(1, 'A', s('netflix', 'https://www.netflix.com/de/title/9', true))], [titel(1, 'A', s('netflix', 'https://www.netflix.com/title/9', true))]), [])
+// Erklärte Verluste stehen hinter den roten, auch wenn ihr Titel davor kommt.
+const gemischt = betroffeneZeilen(klassifiziereVerluste(vorher.slice(0, 2), [titel(20, 'Naruto Shippuden'), titel(21, 'Made in Abyss')], { ...KEINE, linkTot: (id) => (id === 20 ? 'link-check 404 am 2026-10-26' : undefined) }))
+assert.deepEqual(gemischt.map((z) => z.slice(0, 40)), ['Made in Abyss (21) · netflix · Synchro-B', 'Naruto Shippuden (20) · netflix · erklär', 'Naruto Shippuden (20) · primevideo · erk'])
 
 // --- kuerzeZeilen -------------------------------------------------------------------------------------------------------
 const viele = Array.from({ length: 34 }, (_, i) => `Titel ${i}`)
@@ -124,7 +133,7 @@ const stand = { zeitpunkt: '2026-11-05T05:00:00.000Z', titel: 2, titelMitVerweis
 const zwei = [titel(20, 'Naruto Shippuden', s('netflix', NF(1), true)), titel(21, 'Made in Abyss', s('netflix', NF(2), true))]
 const verlust = schreiber(zwei, [zwei[1], titel(20, 'Naruto Shippuden')], [stand])
 assert.ok(verlust.auffaellig?.length, 'Kulisse ist rot')
-assert.deepEqual(verlust.betroffen, ['Naruto Shippuden (20) · netflix · Synchro-Beleg weg (link-check: 200 am 2026-10-26)'])
+assert.deepEqual(verlust.betroffen, [`Naruto Shippuden (20) · netflix · Synchro-Beleg weg: ${NF(1)} (link-check: 200 am 2026-10-26)`])
 const ruhig = schreiber(zwei, zwei, [{ ...stand }])
 assert.equal(ruhig.auffaellig, undefined)
 assert.equal(ruhig.betroffen, undefined, 'ohne Befund kein Feld')

@@ -18,7 +18,7 @@
   { "name": "Schlüssel: Adresse statt Kern", "datei": "pipeline/lib/bestand-delta.ts", "suche": "|${sperrKern(b.url)}`", "ersetze": "|${b.url}`", "tests": ["node tools/delta-wache-belege-entfernt.test.mjs"] },
   { "name": "belegGruende: Name-Rückfall", "datei": "pipeline/lib/bestand-delta.ts", "suche": "namen.get(b.anilistId) ?? 'Titel'", "ersetze": "namen.get(b.anilistId) ?? ''", "tests": ["node tools/delta-wache-belege-entfernt.test.mjs"] },
   { "name": "belegGruende: Grund weg", "datei": "pipeline/lib/bestand-delta.ts", "suche": "(${b.anilistId}): ${b.grund}`", "ersetze": "(${b.anilistId})`", "tests": ["node tools/delta-wache-belege-entfernt.test.mjs"] },
-  { "name": "historie: Einträge nicht gelesen", "datei": "pipeline/bestand-historie.ts", "suche": "belegeEntfernt: ladeBelegeEntfernt(DATEI_BELEGE_ENTFERNT),", "ersetze": "", "tests": ["node tools/delta-wache-belege-entfernt.test.mjs"] },
-  { "name": "historie: Gründe nicht übergeben", "datei": "pipeline/bestand-historie.ts", "suche": ", belegGruendeAusDateien(), link, abgang.zusammengelegt)", "ersetze": ", {}, link, abgang.zusammengelegt)", "tests": ["node tools/delta-wache-belege-entfernt.test.mjs"] },
+  { "name": "historie: Einträge nicht gelesen", "datei": "pipeline/bestand-historie.ts", "suche": "belegeEntfernt: entzogene(),", "ersetze": "", "tests": ["node tools/delta-wache-belege-entfernt.test.mjs"] },
+  { "name": "historie: Gründe nicht übergeben", "datei": "pipeline/bestand-historie.ts", "suche": ", belegGruendeAusDateien(), link, abgang.zusammengelegt,", "ersetze": ", {}, link, abgang.zusammengelegt,", "tests": ["node tools/delta-wache-belege-entfernt.test.mjs"] },
   { "name": "historie: falsche Datei", "datei": "pipeline/bestand-historie.ts", "suche": "resolve(ROOT, 'data/belege-entfernt.yaml')", "ersetze": "resolve(ROOT, 'data/belege-entfernt.yml')", "tests": ["node tools/delta-wache-belege-entfernt.test.mjs"] }
 ]

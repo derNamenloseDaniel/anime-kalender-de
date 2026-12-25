@@ -31,6 +31,7 @@
  */
 import { ROOT, log, readJson, sleep, warn, writeJson } from './lib/util.ts'
 import { recordSource } from './lib/health.ts'
+import { ANIMATION, kandidatenLaeufe, sammleKandidaten, type DiscoverSeite } from './lib/cartoon-kandidaten.ts'
 import { bestesBild, type Bild } from './lib/cartoons.ts'
 import { adnKennungGeaendert, handlisteLaden, loeseHandliste, mitAdnKennung, mitHandliste, type TmdbSuchtreffer } from './lib/cartoon-handliste.ts'
 import { tmdbStaffeln, type TmdbStaffelRoh } from './lib/cartoon-staffeln.ts'
@@ -48,9 +49,6 @@ const GRENZE = Number(/--limit[= ](\d+)/.exec(process.argv.join(' '))?.[1] ?? 0)
   setzt `--ab`.
 */
 const AB_JAHR = Number(/--ab[= ](\d{4})/.exec(process.argv.join(' '))?.[1] ?? 2000)
-
-/** Das Animations-Genre bei TMDB. */
-const ANIMATION = 16
 
 export interface CartoonEintrag {
   /** Negativ — siehe Kopf. */
@@ -161,40 +159,11 @@ async function pruefeBestandsKennungen(bestand: Record<string, CartoonEintrag>, 
  *   09.10.2026. Genau solche Titel sind der Grund für einen Kalender.
  */
 async function kandidaten(schluessel: string): Promise<number[]> {
-  const ids = new Set<number>()
-  const heute = todayIso()
-
-  const laeufe = [
-    {
-      was: 'in Deutschland verfügbar',
-      basis:
-        `with_genres=${ANIMATION}&with_original_language=en&first_air_date.gte=${AB_JAHR}-01-01` +
-        `&watch_region=DE&with_watch_monetization_types=flatrate|buy|rent`,
-    },
-    {
-      was: 'angekündigt',
-      basis: `with_genres=${ANIMATION}&with_original_language=en&first_air_date.gte=${heute}`,
-    },
-  ]
-
-  for (const lauf of laeufe) {
-    let seite = 1
-    let gesamt = 0
-    /* TMDB gibt höchstens 500 Seiten heraus; darüber antwortet es mit Fehler. */
-    for (; seite <= 500; seite++) {
-      const daten = (await holeJson(
-        `${TMDB}/discover/tv?api_key=${schluessel}&language=de-DE&sort_by=popularity.desc&page=${seite}&${lauf.basis}`,
-      )) as { results?: { id?: number }[]; total_pages?: number } | null
-      if (!daten?.results?.length) break
-      for (const e of daten.results) if (e.id) ids.add(e.id)
-      gesamt = daten.total_pages ?? seite
-      if (seite >= gesamt) break
-      await sleep(60)
-    }
-    log(`  ${lauf.was}: ${seite} Seite(n)`)
+  const holeSeite = async (basis: string, seite: number) => {
+    if (seite > 1) await sleep(60)
+    return (await holeJson(`${TMDB}/discover/tv?api_key=${schluessel}&language=de-DE&sort_by=popularity.desc&page=${seite}&${basis}`)) as DiscoverSeite | null
   }
-
-  return [...ids]
+  return sammleKandidaten(kandidatenLaeufe(todayIso(), AB_JAHR), holeSeite, log)
 }
 
 /** Die Einzelheiten je Titel — Name, Anbieter, Beschreibung. */

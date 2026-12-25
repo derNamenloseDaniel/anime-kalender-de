@@ -3,7 +3,7 @@ import { type PlatformId, type Title } from '../../shared/types.ts'
 import { dubKey, adressGleich, type DubCheck } from '../lib/dub-confirmed.ts'
 import { germanizeUrl } from '../../shared/mappings-anbieter.ts'
 import { amazonAdresseRichten, amazonTitelAdresse } from '../lib/amazon-adresse.ts'
-import { kanalAdresseGemerkt, kanalWissen } from '../lib/kanal-wissen.ts'
+import { kanalAdresseGemerkt, kanalSeiteOhneAussage, kanalWissen } from '../lib/kanal-wissen.ts'
 import { rohDeutsch } from '../lib/kanal-titel.ts'
 import { istSchwaechereSchwester } from '../lib/staerkste-seite.ts'
 import { log } from '../lib/util.ts'
@@ -125,7 +125,7 @@ function verarbeiteMeldung(
   const beleg = checks.get(dubKey(eintrag.titleId, plattform))
   const gemeldeteAdresse = schluessel.split('#')[0]!
   let seite = gemeldeteSeite(plattform, gemeldeteAdresse, eintrag.asin)
-  if (handbelegSperrt(alleChecks, beleg, eintrag, plattform, seite)) return
+  if (!fehltKanalWeg(title, alleChecks, beleg, eintrag, seite) && handbelegSperrt(alleChecks, beleg, eintrag, plattform, seite)) return
   const gewaehlt = waehleSeite(alleChecks, eintrag, plattform, seite)
   if (gewaehlt === 'fremd') {
     zaehler.fremdeAdresse++
@@ -145,6 +145,19 @@ function verarbeiteMeldung(
   } else if (seite) {
     legeVerweisAn({ title, plattform, seite, belegt, belegeDerPlattform: checksJePlattform.get(dubKey(eintrag.titleId, plattform)) ?? [] }, zaehler)
   }
+}
+
+/**
+ * Ausnahme vom Riegel: die am Titel fehlende Kanal-Seite, deren Beleg keine Sprachaussage trägt (25.12.2026).
+ *
+ * Ein solcher Beleg beantwortet nichts und legt neben einem anderen Prime-Weg auch keinen an. Sperrte er seine Seite, hing der Weg daran,
+ * welcher Beleg zufällig der letzte war (Monster Rancher 13201: ohne den Fehlbeleg an B0CVLG57S5 fiel die eigene Seite B0CVKVFXYC heraus).
+ * Die Meldung von genau dieser Seite legt ihn an, ohne Häkchen: `rohDeutsch` verneint die Kanal-Seite.
+ */
+function fehltKanalWeg(title: Title, alleChecks: DubCheck[], beleg: DubCheck | undefined, eintrag: PrimeMeldung, seite: string | null): boolean {
+  if (!eintrag.seite || !seite || (beleg && !beleg.url)) return false
+  if (!adressGleich(seite, amazonTitelAdresse(eintrag.seite)) || title.streams.some((s) => adressGleich(s.url, seite))) return false
+  return kanalSeiteOhneAussage(alleChecks, eintrag.titleId, seite)
 }
 
 /** Der Riegel aus `verarbeiteMeldung`: Hat der letzte Handbeleg (oder die Kanal-Merkliste) diese Seite schon beantwortet? */

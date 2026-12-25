@@ -526,9 +526,7 @@
     )
 
     if (!echte.length) {
-      zeigePruefung(`${eintrag.titel}\nkeine Antwort — ${ergebnisse[0]?.fehler ?? 'unbekannt'}`, {
-        klasse: 'schlecht',
-      })
+      zeigePruefung(`${eintrag.titel}\nkeine Antwort — ${ergebnisse[0]?.fehler ?? 'unbekannt'}`, { klasse: 'schlecht' })
       return signal('geprueft', { url: eintrag.url, zuMelden: 0, fehler: ergebnisse[0]?.fehler ?? 'unbekannt' })
     }
     zeigePruefung(
@@ -538,6 +536,7 @@
       { klasse: mitDeutsch.length ? 'gut' : null, klick: melden },
     )
     signal('geprueft', { url: eintrag.url, zuMelden: echte.length })
+    if (!globalThis.AK_DISNEY_DURCHGANG?.laeuft()) await melden() // ein Klick prüft und meldet; im Durchgang meldet der Durchgang
   }
 
   // --- Melden ---------------------------------------------------------------
@@ -808,6 +807,7 @@
       setze: (b) => (beantwortet = b),
       signal: (d) => signal('geprueft', { url: eintrag.url, ...d }),
       anfrage: () => window.postMessage({ marke: MARKE_STEUER, frageListe: true }, '*'),
+      sofort: () => Boolean(globalThis.AK_DISNEY_DURCHGANG?.laeuft()),
     })
   }
 

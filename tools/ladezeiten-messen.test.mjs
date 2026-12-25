@@ -48,8 +48,10 @@ window.dauer = performance.now() - start</script>`)
   }
 }
 
-/** Änderungszeit eines frischen Baus: immer nach `web/src` (das feste Datum 31.12.2026 hätte den Test ab dem 01.01.2027 dauerhaft rot gemacht). */
-const FRISCH = new Date(Date.now() + 86_400_000)
+/** Feste Änderungszeiten für Quelle und Bau: Mit „jetzt“ an `web/src` wäre der Bau vom 31.12.2026 ab dem 01.01.2027 veraltet und der Test dauerhaft rot gewesen. */
+const ALT = new Date('2026-01-01T00:00:00Z')
+const QUELLE = new Date('2026-06-01T00:00:00Z')
+const FRISCH = new Date('2026-12-31T00:00:00Z')
 
 const wurzel = wegwerfWurzel('ladezeiten-messen-test')
 try {
@@ -88,7 +90,8 @@ try {
   }
   await schreibeSchnelleSeite()
   schreibe(wurzel, 'web/src/a.txt', 'neuer')
-  utimesSync(join(wurzel, 'dist/index.html'), new Date('2026-01-01T00:00:00Z'), new Date('2026-01-01T00:00:00Z'))
+  utimesSync(join(wurzel, 'web/src/a.txt'), QUELLE, QUELLE)
+  utimesSync(join(wurzel, 'dist/index.html'), ALT, ALT)
   const alt = lauf()
   assert.equal(alt.code, 1, alt.aus)
   assert.ok(alt.stderr.includes('dist/ ist älter als web/src'), alt.aus)

@@ -27,6 +27,10 @@ export function digestBetreff({ neu, neuGemerkt, neuAusReihe, auchBei, mine, res
   const finaleHeute = meine.find((e) => e.staffelfinale)
   const premiereHeute =
     meine.find((e) => e.platform === 'tv' && e.tvPremiere) ?? rest.find((e) => e.platform === 'tv' && e.tvPremiere)
+  /* „mit deutscher Synchro“ zählt nur belegte Termine: `sprache` (offen, erwartet) heißt unbelegt. */
+  const belegt = events.filter((e) => !e.sprache).length
+  const zahl = (n: number) => `${n} ${n === 1 ? 'Release' : 'Releases'}`
+  const wann = frequency === 'daily' ? 'Heute' : 'Diese Woche'
   return neu.length > 0
       ? neuGemerkt.length === 0 && neuAusReihe.length === 1
         ? `Neu in deiner Reihe: ${neuAusReihe[0].name}`
@@ -45,9 +49,9 @@ export function digestBetreff({ neu, neuGemerkt, neuAusReihe, auchBei, mine, res
               ? `${mine.length} ${mine.length === 1 ? 'Folge' : 'Folgen'} deiner Favoriten${
                   rest.length ? ` und ${rest.length} weitere Releases` : ''
                 }`
-              : frequency === 'daily'
-                ? `Heute mit deutscher Synchro: ${events.length} ${events.length === 1 ? 'Release' : 'Releases'}`
-                : `Diese Woche mit deutscher Synchro: ${events.length} ${events.length === 1 ? 'Release' : 'Releases'}`
+              : belegt || !events.length
+                ? `${wann} mit deutscher Synchro: ${zahl(belegt)}`
+                : `${wann} im Kalender: ${zahl(events.length)}`
 }
 
 /** Die Kästen ganz oben: neue Synchro, Neues aus Reihen, weitere Anbieter. */

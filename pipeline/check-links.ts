@@ -20,7 +20,7 @@
  * derselbe Grundsatz wie überall hier: gestrichen wird nur, was eine Quelle
  * aktiv widerlegt.
  *
- * Aufruf: npx tsx pipeline/check-links.ts [--alter 30] [--limit 300]
+ * Aufruf: npm run data:links -- [--alter 30] [--limit 300] (ohne `--abrufen` oder GitHub Actions: Abbruch, `lib/abruf-sperre.ts`)
  */
 import { readFileSync } from 'node:fs'
 import type { PlatformId, Title } from '../shared/types.ts'
@@ -35,6 +35,7 @@ import { regionNurInFolgen, seitenKennung } from './lib/region-umfang.ts'
 import { aniSearchAmazon, begrenzeZusatz, ZUSATZ_JE_LAUF } from './lib/anisearch-amazon-adressen.ts'
 import { pruefbare } from './lib/pruefbare-adresse.ts'
 import { todayIso } from '../shared/time.ts'
+import { verlangeAbruf } from './lib/abruf-sperre.ts'
 
 const DATEI = 'data/link-check.json'
 
@@ -547,6 +548,7 @@ async function netflixFilmTonspuren(): Promise<void> {
   }
 }
 
+verlangeAbruf('npm run data:links')
 main().then(netflixFilmTonspuren).catch((err) => {
   console.error(err)
   process.exit(1)

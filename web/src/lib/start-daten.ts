@@ -11,7 +11,7 @@ import { setzeTabTitelQuelle, type AppRoute } from './router.ts'
 import { tabTitelFuerId } from '../components/detail/titelwechsel.ts'
 import { nachladeVorwaermen } from './nachlade-vorwaermen.ts'
 import { brauchtNurMeta, metaDataset } from './routen-daten.ts'
-import { holeTitelStart, meldeVoll, panelDecktAlles, titelLage, titelStartMoeglich, type TitelStart } from './titel-start.ts'
+import { holeTitelStart, meldeVoll, titelLage, titelNachladen, titelStartMoeglich, type Riegel, type TitelStart } from './titel-start.ts'
 
 /** Nach dem Wochen-Start längstens so lange, bis das Nachladen der vollen Daten beginnt (Bilder der ersten Karten haben Vorrang). */
 const NACHLADEN_SPAETESTENS_MS = 6000
@@ -130,8 +130,8 @@ function useNachladen({ teil, dbTeil, metaTeil, saisonTeil, titelTeil }: Startte
     if ((!teil && !dbTeil && !metaTeil) || titelTeil || voll) return
     return planeNachladen(starteVoll, dbTeil ? 'main img' : undefined)
   }, [teil, dbTeil, metaTeil, titelTeil, voll, starteVoll])
-  /* Auf der Titelseite haben die Bilder und die kleinen Dateien des Panels Vorrang, nicht die der Woche dahinter; deckt das Panel alles ab, folgt der Rest erst bei Bedienung. */
-  useEffect(() => (titelTeil && !voll ? planeNachladen(starteVoll, panelDecktAlles() ? null : '[data-panel] img') : undefined), [titelTeil, voll, starteVoll])
+  /* Auf der Titelseite haben die Bilder und die kleinen Dateien des Panels Vorrang, nicht die der Woche dahinter. */
+  useEffect(() => (titelTeil && !voll ? planeNachladen(starteVoll, titelNachladen()) : undefined), [titelTeil, voll, starteVoll])
   useEffect(() => (saisonTeil && !voll ? planeNachladen(starteVoll, 'main img') : undefined), [saisonTeil, voll, starteVoll])
 
   /* Erst wenn der volle Datensatz da ist, liegen die Nachlade-Pakete im Leerlauf bereit. */
@@ -165,13 +165,15 @@ export function useStartdaten(route: AppRoute, heute: string, schalter: DbSchalt
   const geladen = useRef(false)
   const startRoute = useRef(route)
   const startSchalter = useRef(schalter)
+  const riegel = useRef<Riegel | undefined>(undefined)
 
   const starteVoll = useCallback(() => {
     if (geladen.current) return
     geladen.current = true
     loadDataset()
-      .then((d) => {
+      .then(async (d) => {
         meldeVoll(d)
+        await riegel.current?.frei
         startTransition(() => setVoll(d))
       })
       .catch((e: Error) => {
@@ -200,7 +202,7 @@ export function useStartdaten(route: AppRoute, heute: string, schalter: DbSchalt
     /* Der Reiter „Jetzt“ der Saison startet aus ihrer Kopfdatei (`saison-start.ts`). */
     if (saisonStartMoeglich(erste)) return holeKopf(heute, setSaisonTeil, starteVoll, loadSaisonKopfStart, saisonKopfGiltHeute)
     /* Die Titelseite trägt ihren Titel selbst (`titel-start.ts`). */
-    if (titelStartMoeglich(erste)) return holeTitelStart(erste, heute, { setTitel: setTitelTeil, setWoche: setTeil, starteVoll, beiBedienung: (f) => planeNachladen(f, null) })
+    if (titelStartMoeglich(erste)) return holeTitelStart(erste, heute, { setTitel: setTitelTeil, setWoche: setTeil, starteVoll, riegel, beiBedienung: (f) => planeNachladen(f, null) })
     /* Das Skript im Kopf der Seite hat schon entschieden, welche Dateien vorgeladen sind (`tools/vite-vorladen.ts`). */
     if (!wochenStartMoeglich(erste) || (window as { __akWoche?: boolean }).__akWoche === false) return starteVoll()
     loadWochenStart()
@@ -220,7 +222,9 @@ export function useStartdaten(route: AppRoute, heute: string, schalter: DbSchalt
   const wocheReicht = teilGueltig && route.title === undefined
   const verlangtVoll = ((teil !== undefined || titelTeil !== undefined) && !wocheReicht && !titel.gueltig) || (dbTeil !== undefined && (!dbGueltig || route.title !== undefined)) || (metaTeil !== undefined && !metaGueltig) || (saisonTeil !== undefined && !saison.gueltig)
   useEffect(() => {
-    if (verlangtVoll) starteVoll()
+    if (!verlangtVoll) return
+    riegel.current?.auf()
+    starteVoll()
   }, [verlangtVoll, starteVoll])
   useNachladen({ teil, dbTeil, metaTeil, saisonTeil, titelTeil }, voll, starteVoll)
 

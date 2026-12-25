@@ -158,7 +158,7 @@ const klassen = { contains: () => false, add() {}, remove() {}, toggle: () => fa
 Object.assign(document.documentElement, { classList: klassen, dataset: {} })
 Object.assign(Object.getPrototypeOf(dom.wurzel), { classList: klassen, dataset: {}, querySelector: () => null, querySelectorAll: () => [], closest: () => null, getBoundingClientRect: () => ({ top: 0, bottom: 0, left: 0, right: 0, width: 0, height: 0 }), scrollIntoView() {}, scrollTo() {} })
 
-const { holeTitelStart, meldeVoll, panelDecktAlles, titelLage, titelStartMoeglich, TITEL_START_FRIST_MS } = await import('../web/src/lib/titel-start.ts')
+const { holeTitelStart, meldeVoll, neuerRiegel, titelLage, titelNachladen, titelStartMoeglich, TITEL_START_FRIST_MS } = await import('../web/src/lib/titel-start.ts')
 const { ergaenzeTitel, ladeTitelStart, liesTitelStart, titelDataset } = await import('../web/src/lib/titel-start-laden.ts')
 const { baueDataset, ladeTitelBestand } = await import('../web/src/lib/data.ts')
 const { kopfBildFertig } = await import('../web/src/lib/kopf-bild-signal.ts')
@@ -208,7 +208,7 @@ console.log('\nWeiche und Datensatz des Panels')
 console.log('\nWeiche: Frist und Fehler')
 {
   let voll = 0
-  const ziel = { setTitel() {}, setWoche() {}, starteVoll: () => void voll++, beiBedienung() {} }
+  const ziel = { setTitel() {}, setWoche() {}, starteVoll: () => void voll++, riegel: { current: undefined as { frei?: Promise<void>; auf: () => void } | undefined }, beiBedienung() {} }
   pruefe('die Frist ist 8 s', TITEL_START_FRIST_MS === 8000)
   const offenVorher = uhr.offen()
   holeTitelStart(route('woche', 900003), HEUTE, ziel, () => new Promise(() => {}))
@@ -219,6 +219,16 @@ console.log('\nWeiche: Frist und Fehler')
   holeTitelStart(route('woche', 900003), HEUTE, ziel, () => Promise.reject(new Error('Paket fehlt')))
   await kurz()
   pruefe('fehlt das Paket, läuft der volle Weg sofort an, keine Frist bleibt', voll === 2 && uhr.offen() === offenVorher, [voll, uhr.offen()])
+  breite = 24
+  let auf = false
+  holeTitelStart(route('woche', 900003), HEUTE, { ...ziel, starteVoll() {} }, () => new Promise(() => {}))
+  void ziel.riegel.current?.frei?.then(() => (auf = true))
+  await kurz()
+  const zuVorher = !auf
+  await uhr.schiebe(8000, async (f) => f())
+  await kurz()
+  pruefe('am Handy öffnen Frist und Fehler auch den Riegel, sonst bliebe die Seite leer', ziel.riegel.current?.frei !== undefined && zuVorher && auf, [zuVorher, auf])
+  breite = 80
   holeTitelStart(route('woche', 900003), HEUTE, ziel, async () => async () => {})
   await kurz()
   pruefe('gelingt der Start, lädt er nichts Volles und die Frist ist weg', voll === 2 && uhr.offen() === offenVorher, [voll, uhr.offen()])
@@ -233,20 +243,39 @@ console.log('\nWeiche: Frist und Fehler')
 
 console.log('\nLaden: erst das Panel, dann die Woche')
 {
-  let bediene = (): void => {}
-  const lauf = async (r: never, danach = false): Promise<string> => {
+  const lauf = async (r: never, frei?: Promise<void>): Promise<string> => {
     const folge: string[] = []
-    await ladeTitelStart(r, HEUTE, { setTitel: (t) => void folge.push(`titel ${t.id} ${t.hintergrund.titles.length} ${t.data.titleById.size}`), setWoche: (w) => void folge.push(`woche ${w.von}`), starteVoll: () => void folge.push('voll'), beiBedienung: (f) => { folge.push('wartet'); bediene = f } })
-    if (danach) bediene()
+    void ladeTitelStart(r, HEUTE, { setTitel: (t) => void folge.push(`titel ${t.id} ${t.hintergrund.titles.length} ${t.data.titleById.size}`), setWoche: (w) => void folge.push(`woche ${w.von}`), starteVoll: () => void folge.push('voll'), riegel: { current: { frei, auf() {} } }, beiBedienung() {} })
+    await kurz()
+    await kurz()
     return folge.join('; ')
   }
   const TITEL_ZUERST = 'titel 900003 0 4'
   pruefe('Datum in der Woche der Datei: Panel, dann Woche', (await lauf(route('woche', 900003))) === `${TITEL_ZUERST}; woche 2026-12-21`)
   pruefe('Datum außerhalb: nur das Panel', (await lauf(route('woche', 900003, '2027-02-05'))) === TITEL_ZUERST)
+  pruefe('solange der Riegel zu ist, wartet die Woche', (await lauf(route('woche', 900003), new Promise<void>(() => {}))) === TITEL_ZUERST && (await lauf(route('woche', 900003), Promise.resolve())) === `${TITEL_ZUERST}; woche 2026-12-21`)
   breite = 32
-  pruefe('deckt das Panel die ganze Breite ab (bis 32 rem), wartet die Woche auf die erste Bedienung', panelDecktAlles() && (await lauf(route('woche', 900003))) === `${TITEL_ZUERST}; wartet` && (await lauf(route('woche', 900003), true)) === `${TITEL_ZUERST}; wartet; woche 2026-12-21`)
+  let bediene = (): void => {}
+  let offen = false
+  const zu = neuerRiegel((f) => (bediene = f))
+  void zu.frei?.then(() => (offen = true))
+  await kurz()
+  const vorher = offen
+  bediene()
+  await kurz()
+  pruefe('deckt das Panel die ganze Breite ab (bis 32 rem), öffnet erst die Bedienung den Riegel', zu.frei !== undefined && !vorher && offen, [vorher, offen])
+  const vonHand = neuerRiegel(() => {})
+  offen = false
+  void vonHand.frei?.then(() => (offen = true))
+  vonHand.auf()
+  await kurz()
+  pruefe('oder `auf`', offen)
+  pruefe('dort wartet das Nachladen auf die Bedienung, wenn die Woche reicht', titelNachladen() === null)
+  Object.assign(window, { __akWoche: false })
+  pruefe('reicht sie nicht, laden die vollen Dateien nach den Bildern des Panels vor', titelNachladen() === '[data-panel] img')
+  Object.assign(window, { __akWoche: true })
   breite = 33
-  pruefe('ab 33 rem nicht', !panelDecktAlles())
+  pruefe('ab 33 rem kein Riegel, Nachladen nach den Bildern', neuerRiegel(() => {}).frei === undefined && titelNachladen() === '[data-panel] img')
   breite = 80
   Object.assign(window, { __akWoche: false })
   pruefe('das Skript im Kopf hat die Woche nicht vorgeladen: nur das Panel', (await lauf(route('woche', 900003))) === TITEL_ZUERST)
@@ -327,7 +356,41 @@ console.log('\nStartdaten: wann die vollen Dateien folgen')
     await act(async () => freigeben.forEach((f) => f()))
     freigeben = []
     await ruhe()
+    pruefe('Handy: der volle Datensatz steht nach der Bedienung', stand!.voll !== undefined)
     await act(async () => w.unmount())
+
+    /* Termin in einer anderen Woche: Die vollen Dateien liegen bereit, gezeichnet wird erst nach der Bedienung bzw. mit dem Schließen (auch ohne Zeigerereignis). */
+    Object.assign(window, { __akWoche: false })
+    const fern = ort2('woche', 900003, '2027-02-05')
+    let aktuell = fern
+    const Fern = () => { stand = useStartdaten(aktuell, HEUTE); return null }
+    let zweite: ReturnType<typeof createRoot>
+    for (const [name, oeffne] of [
+      ['mit der ersten Bedienung', async () => { await act(async () => hoerer.get('keydown')?.forEach((f) => f())) }],
+      ['mit dem Schließen ohne Zeigerereignis (Vorleser)', async () => { aktuell = ort2('woche', undefined, '2027-02-05'); await act(async () => zweite.render(h(Fern))) }],
+    ] as [string, () => Promise<void>][]) {
+      aktuell = fern
+      zweite = createRoot(dom.wurzel as unknown as Element)
+      gefragt = []
+      takte.length = 0
+      await act(async () => zweite.render(h(Fern)))
+      await ruhe()
+      const lade = window.requestIdleCallback
+      Object.assign(window, { requestIdleCallback: (f: () => void) => { f(); return 0 }, cancelIdleCallback() {} })
+      Object.assign(document, { querySelectorAll: () => [{ complete: true, getBoundingClientRect: () => ({ top: 0, bottom: 10 }) }] })
+      await act(async () => takte.forEach((f) => f()))
+      Object.assign(document, { querySelectorAll: () => [] })
+      Object.assign(window, { requestIdleCallback: lade })
+      await ruhe()
+      await ruhe()
+      pruefe(`Handy, andere Woche: die vollen Dateien sind da, gezeichnet ist noch nichts (${name})`, VOLLE.every((d) => gefragt.includes(d)) && stand!.voll === undefined && stand!.ohneTermine, [gefragt, stand!.voll === undefined])
+      await oeffne()
+      await ruhe()
+      await ruhe()
+      pruefe(`Handy, andere Woche: ${name} steht der volle Datensatz`, stand!.voll !== undefined && !stand!.ohneTermine)
+      await act(async () => zweite.unmount())
+    }
+    Object.assign(window, { __akWoche: true })
     breite = 80
   }
   const spaet = await lauf(ort2('woche', 900003, '2027-02-05'), ort2('woche', undefined, '2027-02-05'))

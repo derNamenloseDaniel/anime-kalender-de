@@ -18,15 +18,38 @@ export interface TitelStartZiel {
   setTitel: (t: TitelStart) => void
   setWoche: (w: WochenStart) => void
   starteVoll: () => void
+  /** Hierhin kommt der Riegel dieses Starts; der volle Datensatz wartet auf ihn (`useStartdaten`). */
+  riegel: { current: Riegel | undefined }
   /** Ruft `f` bei der nächsten Bedienung (`planeNachladen`). */
   beiBedienung: (f: () => void) => void
 }
 
 /**
- * Ob das Panel die ganze Breite einnimmt (`max-w-lg`, 32 rem): Dann ist die Woche dahinter unsichtbar. Sie zeichnet dort erst bei der ersten Bedienung, ebenso
- * laden die vollen Dateien: Vorher kosteten verdeckte Cover rund 400 KB und Rechenzeit, und eines davon galt als größtes Bild der Seite (LCP).
+ * Ob das Panel die ganze Breite einnimmt (`max-w-lg`, 32 rem): Dann ist die Seite dahinter unsichtbar. Sie zeichnet dort erst bei der ersten Bedienung:
+ * Vorher kosteten verdeckte Cover rund 400 KB und Rechenzeit, und eines davon galt als größtes Bild der Seite (LCP).
  */
-export const panelDecktAlles = (): boolean => window.matchMedia('(max-width: 32rem)').matches
+const panelDecktAlles = (): boolean => window.matchMedia('(max-width: 32rem)').matches
+
+/** Hält das Zeichnen hinter dem Panel zurück, bis `auf` gerufen wird. */
+export interface Riegel {
+  frei?: Promise<void>
+  auf: () => void
+}
+
+/** Der Riegel einer Titelseite: am Handy zu bis zur ersten Bedienung (`beiBedienung`), am Rechner von Anfang an offen. */
+export function neuerRiegel(beiBedienung: (f: () => void) => void): Riegel {
+  if (!panelDecktAlles()) return { auf: () => {} }
+  let auf = (): void => {}
+  const frei = new Promise<void>((los) => (auf = los))
+  beiBedienung(auf)
+  return { frei, auf }
+}
+
+/**
+ * Worauf das Nachladen der vollen Dateien wartet (`planeNachladen`): auf die Bilder des Panels; am Handy nur auf die Bedienung (`null`), wenn die Wochen-Datei
+ * für die Seite dahinter reicht. Reicht sie nicht, liegen die vollen Dateien schon bereit, bevor jemand das Panel schließt.
+ */
+export const titelNachladen = (): string | null => (panelDecktAlles() && (window as { __akWoche?: boolean }).__akWoche !== false ? null : '[data-panel] img')
 
 /** Ob die Adresse genau den Titel über der Woche öffnet, den die Seite trägt (Marke im Kopf, `pipeline/lib/titel-start-seite.ts`). */
 export const titelStartMoeglich = (route: Pick<AppRoute, 'view' | 'title'>): boolean =>
@@ -43,13 +66,19 @@ type Lader = typeof import('./titel-start-laden.ts').ladeTitelStart
  */
 const beidePakete = (): Promise<Lader> => Promise.all([import('./titel-start-laden.ts'), import('../components/DetailPanel.tsx')]).then(([m]) => m.ladeTitelStart)
 
-/** Startet aus der Seite; Fehler und Fristablauf: voller Weg. Gibt die Aufräumfunktion zurück. */
+/** Startet aus der Seite; Fehler und Fristablauf: voller Weg, dann ohne Riegel (ein Panel gibt es noch nicht). Gibt die Aufräumfunktion zurück. */
 export function holeTitelStart(route: AppRoute, heute: string, ziel: TitelStartZiel, lader: () => Promise<Lader> = beidePakete): () => void {
-  const frist = window.setTimeout(ziel.starteVoll, TITEL_START_FRIST_MS)
+  const riegel = neuerRiegel(ziel.beiBedienung)
+  ziel.riegel.current = riegel
+  const voll = () => {
+    riegel.auf()
+    ziel.starteVoll()
+  }
+  const frist = window.setTimeout(voll, TITEL_START_FRIST_MS)
   const aus = () => window.clearTimeout(frist)
   lader()
     .then((lade) => lade(route, heute, ziel))
-    .catch(ziel.starteVoll)
+    .catch(voll)
     .finally(aus)
   return aus
 }

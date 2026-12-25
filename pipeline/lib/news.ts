@@ -44,7 +44,8 @@ import { fensterBeginn, offizielleMeldungen, type OffizielleMeldung } from './ne
 import { aktionenLaden, aktionMeldungen } from './preisaktion-laden.ts'
 import type { Preisaktion } from '../../shared/preisaktion.ts'
 import { kappeNews } from './news-obergrenze.ts'
-import { titelNachSerienId, waehleStaffel } from './news-cr-zuordnung.ts'
+import { durchgezaehlteStaffel, titelNachSerienId, waehleStaffel } from './news-cr-zuordnung.ts'
+import { staffelDerFolge } from './verpasst-katalog.ts'
 import { rhythmusMeldung } from './news-rhythmus.ts'
 import { ohneDoppelteTakte, taktMeldungen } from './news-takt.ts'
 import { ankuendigungJahre, neuJahre, neuZeile } from './news-neu-zeile.ts'
@@ -239,6 +240,8 @@ interface CrNeueFolge {
   serieId: string
   serie: string
   nummer?: number
+  /** Crunchyrolls Staffelname („Staffel 2“). */
+  staffel?: string
   /**
    * **Crunchyrolls eigenes Datum für die deutsche Fassung.**
    *
@@ -445,13 +448,14 @@ function weitereAnbieter(titles: Title[], historie: NewsHistorie, grenze: string
 /** 2. Neue deutsche Folgen — je Serie und Tag eine Meldung, nicht je Folge. */
 function neueFolgen(titles: Title[], releases: Release[], crNeu: CrNeueFolge[], grenze: string): RohMeldung[] {
   const roh: RohMeldung[] = []
-  const jeSerieUndTag = new Map<string, { serie: string; tag: string; nummern: number[] }>()
+  const jeSerieUndTag = new Map<string, { serie: string; tag: string; nummern: number[]; staffeln: Set<number> }>()
   for (const f of crNeu) {
     /* Crunchyrolls eigenes Datum als Berliner Tag (00:30 Berlin ist UTC am Vortag), sonst unser Fundtag. */
     const tag = f.verfuegbarAb ? toIsoDate(new Date(f.verfuegbarAb)) : f.gesehenAm.slice(0, 10)
     if (!f.serieId || tag < grenze) continue
     const schluessel = `${f.serieId}|${tag}`
-    const eintrag = jeSerieUndTag.get(schluessel) ?? { serie: f.serie, tag, nummern: [] }
+    const eintrag = jeSerieUndTag.get(schluessel) ?? { serie: f.serie, tag, nummern: [], staffeln: new Set<number>() }
+    eintrag.staffeln.add(staffelDerFolge(f))
     if (typeof f.nummer === 'number') eintrag.nummern.push(f.nummer)
     jeSerieUndTag.set(schluessel, eintrag)
   }
@@ -464,16 +468,21 @@ function neueFolgen(titles: Title[], releases: Release[], crNeu: CrNeueFolge[], 
   for (const [schluessel, eintrag] of jeSerieUndTag) {
     const serienId = schluessel.split('|')[0]!
     const nummern = [...new Set(eintrag.nummern)].sort((a, b) => a - b)
-    const t = waehleStaffel(nachSerienId.get(serienId), releases, serienId, eintrag.tag, nummern)
+    const kandidaten = nachSerienId.get(serienId)
+    const durch = eintrag.staffeln.size === 1 ? durchgezaehlteStaffel(kandidaten ?? [], [...eintrag.staffeln][0]!, nummern) : undefined
+    const t = durch?.titel ?? waehleStaffel(kandidaten, releases, serienId, eintrag.tag, nummern)
     if (!t) continue
+    const versatz = durch?.versatz ?? 0
+    const [von, bis] = [nummern[0], nummern[nummern.length - 1]].map((n) => n && n - versatz)
     roh.push({
       schluessel: `folgen:${schluessel}`,
       fallback: eintrag.tag,
       art: 'folgen',
       ...kopf(t),
       platform: 'crunchyroll',
-      von: nummern[0],
-      bis: nummern[nummern.length - 1],
+      von,
+      bis,
+      ...(versatz ? { versatz } : {}),
       anzahl: nummern.length || undefined,
       /* Die Seite, auf der die deutschen Folgen stehen — dieselbe Adresse, über die zugeordnet wurde. */
       quelle: t.streams.find((s) => s.url.includes(serienId))?.url,

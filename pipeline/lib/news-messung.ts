@@ -36,7 +36,8 @@ export function messungenFuerFolgen(eintraege: NewsEintrag[], verzeichnis = 'dat
   const cache = new Map<string, ReturnType<typeof liesSerie>>()
   return eintraege.map((e) => ({
     ...e,
-    meldungen: e.meldungen.map((m) => {
+    meldungen: e.meldungen.map((roh) => {
+      const { versatz = 0, ...m } = roh
       if (m.art !== 'folgen' || m.platform !== 'crunchyroll' || m.von === undefined) return m
       const url = m.belege?.find((b) => /crunchyroll\.com\/.*series\//.test(b.url))?.url
       const serie = url && /series\/([A-Z0-9]+)/.exec(url)?.[1]
@@ -46,7 +47,7 @@ export function messungenFuerFolgen(eintraege: NewsEintrag[], verzeichnis = 'dat
       if (!daten) return m
       const bis = Math.min(m.bis ?? m.von, m.von + 29)
       const zeilen: string[] = []
-      for (let n = m.von; n <= bis; n++) {
+      for (let n = m.von + versatz; n <= bis + versatz; n++) {
         const f = neuesteStaffel(daten.folgen.filter((x) => x.episode_number === n), e.am)
         const de = f?.versions?.find((v) => v.audio_locale === 'de-DE')
         if (f && de?.guid) zeilen.push(`Folge ${n} · ${f.season_title ?? 'Staffel'} · deutsche Fassung vorhanden (${de.guid})`)

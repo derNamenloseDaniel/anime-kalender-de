@@ -24,6 +24,7 @@ export const ERZEUGTE_DATEIEN = [
   'anbieter-vorschlaege.json',
   'anilist-cover-masse.json',
   'anime-ids.json',
+  'animationsfilme.json',
   'anisearch-abweichungen.json',
   'anisearch-archiv-weg.json',
   'anisearch-artikel.json',

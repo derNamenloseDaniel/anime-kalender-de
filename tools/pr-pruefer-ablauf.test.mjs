@@ -40,7 +40,7 @@ const AUFRUFE = [
   'api repos/o/r/commits/' + 'a'.repeat(40),
   'api repos/o/r/commits/' + 'b'.repeat(40),
   'api repos/o/r/commits/' + KOPF,
-  'pr diff 7',
+  'pr diff 7 --allow-escape-sequences',
   'api repos/o/r/issues/7/comments --paginate -q .[] | select(.body | startswith("<!-- pr-stufe -->")) | .id',
   'pr comment 7 --repo o/r --body-file <datei>',
   'api --paginate --slurp repos/o/r/issues/7/comments',
@@ -141,7 +141,7 @@ const zaehle = (lauf, praefix) => (lauf.aufrufe ?? []).filter((a) => a.startsWit
 const mitLimitEinmal = (pr, name, extra = {}) => laufeBisEingang(wf, { 7: { ...pr, ausfaelle: { [name]: 1 }, ausfallText: limitText, ...extra } })
 const stufeLimit = mitLimitEinmal({ ...prDaten(7, KOPF), diff: dokuDiff }, 'diff')
 pruefe('Rate limit bei `gh pr diff` (pr-stufe): Stufe bleibt 0 (nicht der Rückfall 2), der Abruf kommt zweimal',
-  stufeLimit.ausgaben?.stufe?.stufe === '0' && zaehle(stufeLimit, 'pr diff 7') === 2, { stufe: stufeLimit.ausgaben?.stufe, n: zaehle(stufeLimit, 'pr diff 7'), fehler: stufeLimit.fehler })
+  stufeLimit.ausgaben?.stufe?.stufe === '0' && zaehle(stufeLimit, 'pr diff 7 --allow-escape-sequences') === 2, { stufe: stufeLimit.ausgaben?.stufe, n: zaehle(stufeLimit, 'pr diff 7 --allow-escape-sequences'), fehler: stufeLimit.fehler })
 const stufeKommentar = mitLimitEinmal(prDaten(7, KOPF), 'kommentar')
 pruefe('Rate limit beim Stufen-Kommentar (Prüfstufe): zweiter Versuch, Reset abgefragt, Schritt läuft durch',
   zaehle(stufeKommentar, 'pr comment 7') === 2 && anzahl(stufeKommentar, 'api rate_limit') === 2 && stufeKommentar.ausgaben?.eingang?.zustand === 'ok', { n: zaehle(stufeKommentar, 'pr comment 7'), fehler: stufeKommentar.fehler })
@@ -262,7 +262,7 @@ const mitListe = () => ({
 })
 const ohneZiel = (l) => (l.aufrufe ?? []).map((a) => a.replace(/-D \S+/, '-D <ziel>'))
 const AUFRUFE_PROBE = [
-  'pr diff 7',
+  'pr diff 7 --allow-escape-sequences',
   'api --method GET --paginate repos/o/r/pulls/7/files -f per_page=100 -q [.[] | {filename, status}]',
   `api -H Accept: application/vnd.github.raw repos/o/r/contents/${LISTE}?ref=${KOPF}`,
   `workflow run mutationsprobe.yml --repo o/r --ref main -f zweig=zweig-7 -f kopf=${KOPF} -f liste=${LISTE}`,
@@ -279,7 +279,7 @@ pruefe('Probe-Job: Artefakt mutationsprobe mit genau dieser Datei hochgeladen', 
 pruefe('Probe-Job: starten und abwarten laufen bei Stufe 2', Object.keys(pl.protokoll ?? {}).join() === 'Prüfstufe,Mutationsprobe starten,Mutationsprobe abwarten', pl.protokoll)
 const dokuProbe = laufeProbeJob(wf, { 7: { ...mitListe(), diff: dokuDiff } })
 pruefe('Probe-Job: Prüfstufe 0 -> nichts gestartet, nichts gewartet, nichts hochgeladen',
-  dokuProbe.ausgaben?.stufe?.stufe === '0' && JSON.stringify(ohneZiel(dokuProbe)) === JSON.stringify(['pr diff 7']) && Object.keys(dokuProbe.protokoll).join() === 'Prüfstufe' && dokuProbe.hochgeladen === undefined && dokuProbe.mutationsprobe === null, [dokuProbe.ausgaben, dokuProbe.aufrufe])
+  dokuProbe.ausgaben?.stufe?.stufe === '0' && JSON.stringify(ohneZiel(dokuProbe)) === JSON.stringify(['pr diff 7 --allow-escape-sequences']) && Object.keys(dokuProbe.protokoll).join() === 'Prüfstufe' && dokuProbe.hochgeladen === undefined && dokuProbe.mutationsprobe === null, [dokuProbe.ausgaben, dokuProbe.aufrufe])
 // A7a im Ablauf: ein Aussetzer der Dateiliste wird wiederholt; fällt sie dreimal aus, steht der Fehler in der Datei (nicht „keine Liste“).
 const einAussetzer = laufeProbeJob(wf, { 7: { ...mitListe(), ausfaelle: { liste: 1 } } })
 pruefe('Probe-Job: Dateiliste scheitert einmal -> zweiter Versuch, Dispatch trotzdem', (einAussetzer.aufrufe ?? []).filter((a) => a.includes('/pulls/7/files')).length === 2 && (einAussetzer.aufrufe ?? []).some((a) => a.startsWith('workflow run')), einAussetzer.aufrufe)

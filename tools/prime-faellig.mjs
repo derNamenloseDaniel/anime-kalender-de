@@ -7,7 +7,7 @@
  * bestätigt ihn (`pipeline/lib/faellig-bestaetigung.ts`). Eine Meldung seit dem Termintag nimmt ihn herunter, gleich wie sie ausfällt.
  *
  * **Nur gemeldet** (`Release.gemeldet`, `shared/anbieter-stand.ts`): auch mit altem Ja, denn das sagt nichts über Kanal und Seite. Geöffnet
- * wird die Seite, die der Artikel verlinkt (`meldungSeite`), sonst die am Termin.
+ * wird die Seite, die der Artikel verlinkt (`meldungSeite`), sonst die am Termin. Ist die des Artikels tot, kommt die am Termin dran (`seiteZuPruefen`).
  *
  * **Verdachtsfälle ohne Stream:** `tools/verdacht.mjs` nennt Titel, die trotz Beleg noch einmal drankommen. Die Liste kannte sie nur mit Prime-Weg am
  * Titel; ein Titel, der nur einen Termin mit Seite hat, fiel heraus.
@@ -23,6 +23,24 @@ const KEIN_STREAM = new Set(['disc', 'kino', 'tv'])
 /** Dieselbe Kennung wie `extension/prime-stand-ziele.js`: ASIN, GTI oder JustWatchs `?gti=`. */
 export const primeKennung = (url) =>
   /\/(?:dp|detail)\/([A-Z0-9]{10,32}|amzn1\.dv\.gti\.[a-z0-9-]+)/i.exec(url)?.[1] ?? /[?&]gti=(amzn1\.dv\.gti\.[a-z0-9-]+)/i.exec(url)?.[1]
+
+/**
+ * Welche Seite eines Termins ist zu prüfen? Die des Artikels; ist sie als tot gemeldet und die am Termin eine andere, noch nicht tote, dann diese
+ * (Hanasaku Iroha, 25.12.2026: Der Link im Artikel führt auf eine Fehlerseite, das sagt nichts über den Anbieter).
+ */
+export function seiteZuPruefen(r, belege) {
+  const artikel = r?.meldungSeite && primeKennung(r.meldungSeite)
+  const eigene = r?.platformUrl && primeKennung(r.platformUrl)
+  const tot = (kennung) => belege.some((b) => b.available === false && b.anilistId === r.titleId && b.platform === r.platform && b.url && primeKennung(b.url) === kennung)
+  if (artikel && eigene && eigene !== artikel && tot(artikel) && !tot(eigene)) return r.platformUrl
+  return r?.meldungSeite ?? r?.platformUrl
+}
+
+/** Die Belege ohne die toten Artikelseiten, zu denen die eigene Seite noch zu prüfen ist: Sie beantworten den Termin nicht. */
+export function ohneToteArtikelseiten(belege, releases) {
+  const tot = new Set(releases.filter((r) => r.meldungSeite && seiteZuPruefen(r, belege) !== r.meldungSeite).map((r) => `${r.titleId}|${primeKennung(r.meldungSeite)}`))
+  return tot.size ? belege.filter((b) => !(b.available === false && b.url && tot.has(`${b.anilistId}|${primeKennung(b.url)}`))) : belege
+}
 
 /** Die Messtage der Prime-Seiten je Titel aus den Handbelegen, dazu ob je ein Ja darunter war. */
 function messungenJeTitel(belege) {
@@ -89,7 +107,7 @@ const deutsch = (iso) => `${iso.slice(8)}.${iso.slice(5, 7)}.`
 
 /** Die fälligen und nie gemessenen Prime-Termine, deren Ton seit dem Termintag niemand gemessen hat: jüngste zuerst, je Termin einer. */
 function offeneStarts(events, releases, heute, belege) {
-  const messungen = messungenJeTitel(belege)
+  const messungen = messungenJeTitel(ohneToteArtikelseiten(belege, releases))
   const gesehen = new Set()
   return [...faelligeTermine(events, heute), ...ungemesseneStarts(releases, messungen, heute)]
     .sort((a, b) => b.date.localeCompare(a.date))
@@ -118,7 +136,7 @@ export function mitFaelligen(offen, events, releases, heute, belege = [], verdac
   let ohneSeite = 0
   for (const e of offeneStarts(events, releases, heute, belege)) {
     const r = jeSlug.get(e.releaseSlug)
-    const url = r?.meldungSeite ?? r?.platformUrl
+    const url = seiteZuPruefen(r, belege)
     const kennung = url && primeKennung(url)
     if (!kennung) {
       ohneSeite++
@@ -130,7 +148,7 @@ export function mitFaelligen(offen, events, releases, heute, belege = [], verdac
     /* Die Wache zählt ab `antwortAb`, sonst ab `faellig`: Ein älterer Verdachtstag am Eintrag zählte Meldungen, die diesen Termin nicht beantworten. */
     const antwortAb = da?.antwortAb && da.antwortAb < e.date ? { antwortAb: e.date } : {}
     vorn[kennung] = da
-      ? { ...da, ...(r?.meldungSeite ? { url } : {}), erneut: grund, faellig: e.date, ...antwortAb }
+      ? { ...da, ...(url === r?.meldungSeite ? { url } : {}), erneut: grund, faellig: e.date, ...antwortAb }
       : { titel: e.name, url, erneut: grund, faellig: e.date, eintraege: [{ id: e.titleId, name: e.name, folgen: e.episodeCount ?? null, offen: true }] }
   }
   const liste = { ...vorn, ...Object.fromEntries(Object.entries(offen).filter(([k]) => !vorn[k])) }

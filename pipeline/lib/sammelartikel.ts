@@ -20,7 +20,7 @@ import { addDays, weekdayIndex } from '../../shared/time.ts'
 import { fuegeErsteFolgenAn } from './sammel-erste-folgen.ts'
 import { mitTakt, wochentaktVermerke } from './sammel-takt.ts'
 import { deutschTerminOffen } from './deutsch-termin-offen.ts'
-import { istKalenderTag } from './kalender-tag.ts'
+import { istKalenderTag, jahrOhneAngabe } from './kalender-tag.ts'
 import { folgenbereichDesEintrags } from './folgenbereich-meldung.ts'
 
 export interface SammelEintrag {
@@ -104,11 +104,8 @@ const MONATE: Record<string, number> = {
 const KOPF =
   /^\s*(?:Ab\s+)?(?:(\d{1,2})\.\s*(?:([A-Za-zÄÖÜäöü]+)|(\d{1,2})\.)|(?:Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag|Sonntag)|sofort):\s*»(.+?)«\s*(?:[–-]\s*([^()]+?))?\s*(?:\(([^()]+)\))?\s*$/
 
-/** Jahr zum Monat: Ein Artikel vom Dezember, der Januar nennt, meint das nächste Jahr. */
 function iso(tag: number, monat: number, veroeffentlicht: string): string | undefined {
-  const jahrPub = Number(veroeffentlicht.slice(0, 4))
-  const monatPub = Number(veroeffentlicht.slice(5, 7))
-  const jahr = monat < monatPub - 6 ? jahrPub + 1 : jahrPub
+  const jahr = jahrOhneAngabe(monat, veroeffentlicht)
   if (!istKalenderTag(jahr, monat, tag)) return undefined
   return `${jahr}-${String(monat).padStart(2, '0')}-${String(tag).padStart(2, '0')}`
 }

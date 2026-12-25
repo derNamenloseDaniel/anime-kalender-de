@@ -8,3 +8,9 @@ export function istKalenderTag(jahr: number, monat: number, tag: number): boolea
   /* Jahr und Tag genügen: ein Monat außerhalb 1–12 wechselt das Jahr, ein Tag außerhalb des Monats (0, 31. Feb., 32) wechselt den Tag. */
   return d.getUTCFullYear() === jahr && d.getUTCDate() === tag
 }
+
+/** Jahr zu einem Monat, den ein Artikel ohne Jahr nennt: das der Veröffentlichung; nennt ein Dezember-Artikel den Januar, das nächste. */
+export function jahrOhneAngabe(monat: number, veroeffentlicht: string): number {
+  const jahr = Number(veroeffentlicht.slice(0, 4))
+  return monat < Number(veroeffentlicht.slice(5, 7)) - 6 ? jahr + 1 : jahr
+}

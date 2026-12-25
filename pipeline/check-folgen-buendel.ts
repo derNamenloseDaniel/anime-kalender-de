@@ -66,6 +66,12 @@ neu(900_131, 900_130, 3, 2010, '2010-06-01') // davor, aber die Naht trägt nich
 neu(900_130, 900_130, 2, 2011, '2011-06-01')
 liste(900_130, FUENF, { 3: '2010-05-01', 5: '2011-06-01' })
 
+/* Der zweite Titel nutzt seine Zeilen auch für die Quellen danach: Wikipedia-Versatz und englische Vergleichstitel. */
+neu(900_140, 900_140, 3, 2000, '2000-03-01')
+liste(900_140, [1, 2, 3, 4, 5, 6], NAHT)
+neu(900_141, 900_140, 3, 2001, '2001-03-01')
+titel.at(-1)!.streams = []
+
 const wurzel = mkdtempSync(join(tmpdir(), 'folgen-buendel-'))
 process.env.AK_ROOT = wurzel
 try {
@@ -74,6 +80,9 @@ try {
   mkdirSync(join(wurzel, 'data/curated'), { recursive: true })
   writeFileSync(join(wurzel, 'data/anisearch.json'), JSON.stringify(zuordnung))
   writeFileSync(join(wurzel, 'data/anisearch-folgen.json'), JSON.stringify(roh))
+  const wiki = [4, 5, 6].map((n) => ({ nr: 100 + n, dt: `F${n}`, ead: '2001-01-01' }))
+  writeFileSync(join(wurzel, 'data/wikipedia-folgen.json'), JSON.stringify({ titel: { 900141: { folgen: wiki } } }))
+  writeFileSync(join(wurzel, 'data/tmdb-folgen.json'), JSON.stringify({ 900141: { folgen: [4, 5, 6].map((n) => ({ en: `F${n}` })) } }))
   writeFileSync(join(wurzel, 'data/folgen-hinweise.yaml'), '[]\n')
   writeFileSync(join(wurzel, 'data/kino-ankuendigungen.yaml'), '[]\n') // liest `grundlagen.ts` beim Import
   const { schreibeFolgenDateien } = await import('./bau/folgen-dateien.ts')
@@ -96,6 +105,7 @@ try {
   }
   erwarte('davor: der spätere Titel behält die letzten 2 Folgen, neu gezählt', 900_030, '1F4 2F5|1-2')
   erwarte('davor: der frühere bekommt die ersten 3', 900_031, '1F1 2F2 3F3|1-3')
+  erwarte('der zweite: Wikipedia-Versatz über seine Zeilen belegt, seine Titel gelten nicht als unübersetzt', 900_141, '1F4 2F5 3F6|1-3')
   const gegen: [string, number][] = [
     ['Naht-Datum ist nicht das Ende', 900_040], ['anderer Titel gehört nicht zur Reihe', 900_050], ['Folgenzahl passt nicht', 900_060],
     ['zweiter Titel beginnt früher', 900_070], ['zwei passende Titel', 900_080], ['zweiter hat eigenen Eintrag', 900_090],

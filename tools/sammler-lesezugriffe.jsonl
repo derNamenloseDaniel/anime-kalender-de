@@ -232,6 +232,7 @@
 {"datei":"pipeline/check-cr-zuordnung-bestand.ts","liest":"data/crunchyroll-dub.json","grund":"Bestandsprüfung: Serienliste der Crunchyroll-Dubs als Ganzes, kein fester Schlüssel"}
 {"datei":"pipeline/check-cr-zuordnung-bestand.ts","liest":"data/cr-katalog-de.json","grund":"Bestandsprüfung: alle Katalogeinträge mit deutscher Tonspur als Ganzes, kein fester Schlüssel"}
 {"datei":"pipeline/check-vertont-aus-katalog.ts","liest":"data/anisearch-dubs.json","grund":"liest die Marken der eigenen Kulisse (AK_ROOT), nicht die Datei des Repos"}
+{"datei":"pipeline/check-doppelter-start-ablauf.ts","liest":"data/anisearch-dubs.json","grund":"setzt die Marken selbst (setzeMarkenFuerPruefung) in der eigenen Kulisse (AK_ROOT), nicht aus der Datei des Repos"}
 {"datei":"pipeline/check-vertont-vor-start.ts","liest":"data/anisearch-dubs.json","grund":"liest die Marken der eigenen Kulisse (AK_ROOT), nicht die Datei des Repos"}
 {"datei":"pipeline/check-rohfolgen-nummern.ts","liest":"data/prime-zugeordnet.json","grund":"Kulisse: lese() liest den Wegwerf-Ordner des Tests, nicht das Repo"}
 {"datei":"pipeline/check-rohfolgen-nummern.ts","liest":"data/prime-unzugeordnet.json","grund":"Kulisse: lese() liest den Wegwerf-Ordner des Tests, nicht das Repo"}

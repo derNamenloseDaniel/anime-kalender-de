@@ -24,7 +24,7 @@ for (const id of zurueckgestellt().ids) titel.add(id) // zurückgestellt (Quaran
 const { verwaist, hinweise, versteckt } = bewerteEigeneHandlungen(ladeEigeneHandlungen(), titel, ausgeliefert, hinterToggle)
 
 if (hinweise.length) console.log(bestandWarnzeile('Eigene Handlung', 'überholt (Quelle gewinnt, in data/handlung-eigen.yaml bei Gelegenheit löschen)', hinweise))
-if (versteckt.length) console.log(bestandWarnzeile('Eigene Handlung', 'ohne deutsche Synchro im Katalog (hinter dem Toggle; der Text bleibt stehen, bis der Titel sichtbar ist)', versteckt))
+if (versteckt.length) console.log(bestandWarnzeile('Eigene Handlung', 'ohne deutsche Synchro im Katalog und ohne ausgelieferte Handlung (der Bau liefert eigene Texte auch hinter dem Toggle)', versteckt))
 if (verwaist.length) console.log(herabgestufteWarnzeile('Eigene Handlung', 'ohne Titel im Bestand (nichts davon live; in data/handlung-eigen.yaml löschen)', verwaist))
 console.log(`Eigene Handlung gegen den Bestand: ${hinweise.length} überholt (Hinweis), ${verwaist.length} verwaist (Warnung).`)
 console.log('VERSTÖSSE: 0')

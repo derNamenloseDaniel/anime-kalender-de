@@ -38,6 +38,7 @@ import { ergaenzeDeutscheFolgenzahl } from './deutsche-folgenzahl-einbinden.ts'
 import { jwNeinAnSeite } from './kanal-erbt-anbieter.ts'
 import { tonDerKanalWege } from './deutsch-nicht-gegen-sprach-termin.ts'
 import { kennzeichneBelegeAusDateien } from './beleg-art-laden.ts'
+import { bereinigeCrFolgenwege } from '../lib/cr-folgenweg.ts'
 import { schliesseSpaeteLuecken } from './urteil-schliesst-luecken.ts'
 import { entferneGesperrteWegeImBau, streicheGesperrteBelegeImBau } from './gesperrte-belege-streichen.ts'
 import { uebernehmeSpaeteBefunde } from './offene-befunde-spaet.ts'
@@ -85,6 +86,13 @@ function setzeAnbieterStand({ releases, events, titles, meta, ohneAngebot }: Pic
   log(`Vor der Rückkehr gemessen: ${alt.size} Titel und Anbieter, ${wege} Weg(e) ohne Folgenangabe`)
 }
 
+/** Die Ausgaben neben dem Datensatz: Wochendatei, Termine für den Worker, Patch Notes. */
+function schreibeNebenausgaben(): void {
+  schreibeWochenDatei()
+  schreibeWorkerTermine()
+  schreibePatchnotes()
+}
+
 export function schreibeDatensatz({
   allTitles,
   releases,
@@ -116,6 +124,7 @@ export function schreibeDatensatz({
 
   tonDerKanalWege(allTitles, releases, jwNeinAnSeite())
   kennzeichneBelegeAusDateien(allTitles, motnTon, releases)
+  bereinigeCrFolgenwege(allTitles, verweiseEntfernt) // erst hier stehen dub und dubBeleg
   streicheGesperrteBelegeImBau(allTitles)
   entferneGesperrteWegeImBau(allTitles, [...releases, ...events])
   streicheKuenftigeErstausgabeImBau(allTitles)
@@ -160,8 +169,6 @@ export function schreibeDatensatz({
   gleicheKernErwartetAn(ausgeliefert)
   const { newsFuerRss } = schreibeKernUndNews({ releases, events, titles, meta, bekannteSeiten })
   ergaenzeKennungen(); ergaenzeTitelRang()
-  schreibeWochenDatei()
-  schreibeWorkerTermine()
-  schreibePatchnotes()
+  schreibeNebenausgaben()
   return { newsFuerRss }
 }

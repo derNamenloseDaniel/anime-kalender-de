@@ -72,6 +72,17 @@ liste(900_140, [1, 2, 3, 4, 5, 6], NAHT)
 neu(900_141, 900_140, 3, 2001, '2001-03-01')
 titel.at(-1)!.streams = []
 
+paar(900_150, { jpYear: 2000 }) // der zweite beginnt im selben Jahr, in dem der erste endet
+/* Beide enden am selben Tag: Die Reihenfolge ist nicht belegt. */
+neu(900_160, 900_160, 3, 2000, '2000-03-01')
+liste(900_160, FUENF, { 2: '2000-03-01', 5: '2000-03-01' })
+neu(900_161, 900_160, 2, 1999, '2000-03-01')
+/* Zwei Titel an einem aniSearch-Eintrag: ein Bündel bleibt ohne Liste. */
+neu(900_170, 900_170, 5, 2000, '2000-03-01')
+neu(900_171, 900_170, 5, 2000, '2000-03-01')
+liste(900_170, FUENF, {})
+zuordnung[900_171] = zuordnung[900_170]!
+
 const wurzel = mkdtempSync(join(tmpdir(), 'folgen-buendel-'))
 process.env.AK_ROOT = wurzel
 try {
@@ -106,6 +117,9 @@ try {
   erwarte('davor: der spätere Titel behält die letzten 2 Folgen, neu gezählt', 900_030, '1F4 2F5|1-2')
   erwarte('davor: der frühere bekommt die ersten 3', 900_031, '1F1 2F2 3F3|1-3')
   erwarte('der zweite: Wikipedia-Versatz über seine Zeilen belegt, seine Titel gelten nicht als unübersetzt', 900_141, '1F4 2F5 3F6|1-3')
+  erwarte('Beginn im Jahr des Endes: geteilt', 900_151, '1F4 2F5|1-2')
+  erwarte('bleibt ganz: beide Enden am selben Tag', 900_160, GANZ)
+  for (const id of [900_161, 900_170, 900_171]) erwarte(`${id}: bekommt keine Liste`, id, '–')
   const gegen: [string, number][] = [
     ['Naht-Datum ist nicht das Ende', 900_040], ['anderer Titel gehört nicht zur Reihe', 900_050], ['Folgenzahl passt nicht', 900_060],
     ['zweiter Titel beginnt früher', 900_070], ['zwei passende Titel', 900_080], ['zweiter hat eigenen Eintrag', 900_090],

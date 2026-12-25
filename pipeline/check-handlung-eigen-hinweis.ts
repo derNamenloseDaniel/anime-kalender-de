@@ -1,8 +1,7 @@
 /** Überholte und verwaiste eigene Handlungen sind Warnungen (`check-handlung-eigen-bestand.ts`, verwaist seit 26.10.2026); die Quelle gewinnt im Bau. Läuft in `check:logic`. */
 import { bewerteEigeneHandlungen } from './lib/handlung-eigen-bestand.ts'
-import { eigeneTexteAktiv, ladeEigeneHandlungen, type EigeneHandlung } from './lib/handlung-eigen.ts'
+import { eigeneTexteAktiv, type EigeneHandlung } from './lib/handlung-eigen.ts'
 import { laufeGegenKulisse } from './lib/bestand-kulisse.ts'
-import { ergaenzeEigeneHandlungen, ungenutztWarnung } from './bau/handlung-eigen-einbinden.ts'
 
 let fehler = 0
 function pruefe(name: string, ok: boolean, info = ''): void {
@@ -35,17 +34,9 @@ pruefe('hinter dem Toggle: nur Warnung', versteckt.versteckt.join() === '904' &&
 const sichtbarUndVersteckt = bewerteEigeneHandlungen([eintrag(901)], titel, (id) => bestand[id], new Set([901]))
 pruefe('sichtbar und zugleich hinter dem Toggle: gilt als sichtbar', sichtbarUndVersteckt.versteckt.length === 0 && sichtbarUndVersteckt.hinweise.length === 1, JSON.stringify(sichtbarUndVersteckt))
 
-// Die Bau-Warnung: hinter dem Toggle bleibt der Eintrag stehen, sonst lautet sie weiter "löschen".
-const grund = { id: 5, grund: 'Titel nicht im Bestand' }
-pruefe('Bau-Warnung hinter dem Toggle sagt, dass der Eintrag bleibt', ungenutztWarnung(grund, new Set([5])).includes('hinter dem Toggle') && !ungenutztWarnung(grund, new Set([5])).includes('löschen'))
-pruefe('Bau-Warnung ohne Toggle bleibt "löschen"', ungenutztWarnung(grund, new Set([6])).includes('löschen') && !ungenutztWarnung(grund, new Set([6])).includes('Toggle'))
-const echteId = ladeEigeneHandlungen()[0]!.id
-const warnungen: string[] = []
-const warnAlt = console.warn
-console.warn = (...a: unknown[]) => void warnungen.push(a.join(' '))
-ergaenzeEigeneHandlungen({}, [], [{ id: echteId }])
-console.warn = warnAlt
-pruefe('Bau: ergaenzeEigeneHandlungen gibt die verschobenen Titel an die Warnung weiter', warnungen.some((w) => w.includes(`Eigene Handlung ${echteId} liegt hinter dem Toggle`)), warnungen.join('|'))
+// Hinter dem Toggle und ausgeliefert: kein Befund; der Titel ohne Text bleibt gemeldet.
+const geliefert = bewerteEigeneHandlungen([904, 907].map(eintrag), titel, (id) => (id === 904 ? { de: 'Eigener Text', eigen: {} } : {}), new Set([904, 907]))
+pruefe('hinter dem Toggle mit Text: nur der ohne Text gemeldet', geliefert.versteckt.join() === '907' && geliefert.verwaist.length === 0, JSON.stringify(geliefert))
 
 // Bau-Regel mit festem Fixture (nicht der Live-Datei): liefert eine Quelle für den ersten Eintrag einen Text, gewinnt sie; die anderen bleiben aktiv.
 const fix = [eintrag(911), eintrag(912), eintrag(913)]

@@ -25,11 +25,12 @@ export function VerpasstMarke({ anzahl, gesamt, erschienen }: { anzahl: number; 
         </span>
       </span>
       {bezug && stufe && (
-        <span className="flex items-center gap-1.5" aria-hidden="true">
-          <span className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-ak-flaeche-3">
+        /* Spur in eigener Zeile: Neben dem Bezug bekam sie nur den Rest (5 bis 84 px bei je 100 %). */
+        <span className="flex flex-col gap-0.5" aria-hidden="true">
+          <span className="h-1.5 w-full overflow-hidden rounded-full bg-ak-flaeche-3">
             <span data-anteil={prozent} className={`block h-full rounded-full ${BALKEN[stufe]}`} style={{ width: `${prozent}%` }} />
           </span>
-          <span className="shrink-0 whitespace-nowrap text-[11px] text-ak-leise">{t(bezug.art === 'gesamt' ? 'verpasst.vonGesamt' : 'verpasst.vonErschienen', { n: bezug.zahl })}</span>
+          <span className="whitespace-nowrap text-[11px] text-ak-leise">{t(bezug.art === 'gesamt' ? 'verpasst.vonGesamt' : 'verpasst.vonErschienen', { n: bezug.zahl })}</span>
         </span>
       )}
     </span>

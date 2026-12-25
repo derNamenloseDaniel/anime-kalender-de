@@ -376,5 +376,201 @@
   "tests": [
    "npx tsx pipeline/check-cr-folgenweg.ts"
   ]
+ },
+ {
+  "name": "Artikel-Pfad auch mitten in der Adresse",
+  "aenderungen": [
+   {
+    "datei": "shared/anbieter-stand.ts",
+    "suche": "^https?",
+    "ersetze": "https?",
+    "zeile": 21
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-anbieter-stand.ts"
+  ]
+ },
+ {
+  "name": "jede Seite von fernsehserien.de ist Artikel",
+  "aenderungen": [
+   {
+    "datei": "shared/anbieter-stand.ts",
+    "suche": "news\\/",
+    "ersetze": "",
+    "zeile": 21
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-anbieter-stand.ts"
+  ]
+ },
+ {
+  "name": "fernsehserien-Meldung zählt nicht als Artikel",
+  "aenderungen": [
+   {
+    "datei": "shared/anbieter-stand.ts",
+    "suche": "(ARTIKEL_PFAD.test(url) ? 'fernsehserien.de' : undefined)",
+    "ersetze": "undefined",
+    "zeile": 24
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-anbieter-stand.ts"
+  ]
+ },
+ {
+  "name": "alte Zeile: Bestätigung durch fernsehserien-Meldung",
+  "aenderungen": [
+   {
+    "datei": "shared/anbieter-stand.ts",
+    "suche": "!magazin(u)",
+    "ersetze": "!MAGAZINE[wirt(u)]",
+    "zeile": 127
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-anbieter-stand.ts"
+  ]
+ },
+ {
+  "name": "gemeldet zählt nicht",
+  "aenderungen": [
+   {
+    "datei": "tools/rtlplus-ton-liste.mjs",
+    "suche": "Boolean(s.gemeldet) || ",
+    "ersetze": "",
+    "zeile": 11
+   }
+  ],
+  "tests": [
+   "node tools/rtlplus-ton-liste.test.mjs"
+  ]
+ },
+ {
+  "name": "artikel-Beleg zählt nicht",
+  "aenderungen": [
+   {
+    "datei": "tools/rtlplus-ton-liste.mjs",
+    "suche": "Boolean(s.dubBeleg?.startsWith('artikel@'))",
+    "ersetze": "false",
+    "zeile": 11
+   }
+  ],
+  "tests": [
+   "node tools/rtlplus-ton-liste.test.mjs"
+  ]
+ },
+ {
+  "name": "jeder Prime-Weg ist Kanal",
+  "aenderungen": [
+   {
+    "datei": "tools/rtlplus-ton-liste.mjs",
+    "suche": "&& s.kanal === 'RTL+'",
+    "ersetze": "",
+    "zeile": 13
+   }
+  ],
+  "tests": [
+   "node tools/rtlplus-ton-liste.test.mjs"
+  ]
+ },
+ {
+  "name": "Termin ohne Kanalprüfung",
+  "aenderungen": [
+   {
+    "datei": "tools/rtlplus-ton-liste.mjs",
+    "suche": "(s.platform !== 'primevideo' || x.kanal === 'RTL+')",
+    "ersetze": "true",
+    "zeile": 18
+   }
+  ],
+  "tests": [
+   "node tools/rtlplus-ton-liste.test.mjs"
+  ]
+ },
+ {
+  "name": "Termin eines fremden Anbieters",
+  "aenderungen": [
+   {
+    "datei": "tools/rtlplus-ton-liste.mjs",
+    "suche": "x.platform === s.platform && ",
+    "ersetze": "",
+    "zeile": 18
+   }
+  ],
+  "tests": [
+   "node tools/rtlplus-ton-liste.test.mjs"
+  ]
+ },
+ {
+  "name": "Adresse vom Termin fehlt",
+  "aenderungen": [
+   {
+    "datei": "tools/rtlplus-ton-liste.mjs",
+    "suche": " || r?.platformUrl",
+    "ersetze": "",
+    "zeile": 23
+   }
+  ],
+  "tests": [
+   "node tools/rtlplus-ton-liste.test.mjs"
+  ]
+ },
+ {
+  "name": "Zähler zählt Wege ohne deutsch",
+  "aenderungen": [
+   {
+    "datei": "tools/rtlplus-ton-liste.mjs",
+    "suche": "s.dub === true",
+    "ersetze": "true",
+    "zeile": 33
+   }
+  ],
+  "tests": [
+   "node tools/rtlplus-ton-liste.test.mjs"
+  ]
+ },
+ {
+  "name": "Kanal-Liste leer",
+  "aenderungen": [
+   {
+    "datei": "tools/rtlplus-ton-liste.mjs",
+    "suche": "kanal: kanal.sort(nachTitel)",
+    "ersetze": "kanal: []",
+    "zeile": 38
+   }
+  ],
+  "tests": [
+   "node tools/rtlplus-ton-liste.test.mjs"
+  ]
+ },
+ {
+  "name": "Sortierung nach Kennung",
+  "aenderungen": [
+   {
+    "datei": "tools/rtlplus-ton-liste.mjs",
+    "suche": "a.titel.localeCompare(b.titel, 'de') || ",
+    "ersetze": "",
+    "zeile": 37
+   }
+  ],
+  "tests": [
+   "node tools/rtlplus-ton-liste.test.mjs"
+  ]
+ },
+ {
+  "name": "Strich im Titel bleibt",
+  "aenderungen": [
+   {
+    "datei": "tools/rtlplus-ton-liste.mjs",
+    "suche": "z.titel.replaceAll('|', '/')",
+    "ersetze": "z.titel",
+    "zeile": 47
+   }
+  ],
+  "tests": [
+   "node tools/rtlplus-ton-liste.test.mjs"
+  ]
  }
 ]

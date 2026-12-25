@@ -365,7 +365,7 @@ function schluss() {
     pruefe('… und danach ist der Mehrfachlauf wieder aus', kontext.DURCHLAUF.mehrfach === null)
     const knopf = schneide('alleStaffelnKnopfZeigen')
     pruefe('der Knopf beschriftet „Alle Staffeln" mit 2 × offene Staffeln', /Alle Staffeln · ▶ \$\{offen \* 2\} Folgen prüfen/.test(knopf))
-    pruefe('der Klick startet in dieser Ansicht alle Staffeln', /if \(alleStaffelnAnsicht\(\)\) \{\s*void alleStaffelnPruefen\(\)/.test(quelle))
+    pruefe('der Klick startet in dieser Ansicht alle Staffeln', /if \(alleStaffelnAnsicht\(\)\) \{\s*void globalThis\.akHandlauf\(alleStaffelnPruefen\)/.test(quelle))
   }
   /*
     Offen oder nicht — über die Folgenkennungen (24.09.2026). Meine ganz besondere Hochzeit:

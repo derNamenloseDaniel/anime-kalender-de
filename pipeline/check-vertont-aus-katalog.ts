@@ -25,7 +25,7 @@ const FAELLE: { id: number; marke: string; start?: string }[] = [
   { id: 900004, marke: 'd', start: '2026-12-25' }, // Start morgen
   { id: 900005, marke: 'c', start: '2024-04' }, // abgebrochen, nur der Monat bekannt
   { id: 900006, marke: 'p', start: '2026-12-23' }, // geplant
-  { id: 900007, marke: 'd', start: '2026-12-23' }, // die Seite führt schon eine eigene Zeile
+  { id: 900007, marke: 'd', start: '2026-12-23' }, // die Seite steht in der Eintragsdatei: Der Träger kommt, die Seite bekommt keine eigene Zeile
   { id: 900008, marke: 'd', start: '2026-12-23' }, // schon über AniList abgerufen
   { id: 900009, marke: 'd', start: '2026-12-23' }, // Erwachsenentitel im Abruf
   { id: 900010, marke: 'd' }, // Katalog ohne Start
@@ -71,24 +71,25 @@ try {
   const medium = (id: number, isAdult: boolean) => ({ id, idMal: id - 100_000, episodes: 1, title: {}, isAdult, startDate: { year: 2026, month: 12, day: 23 } }) as never
   const { ergebnis, zeilen } = mitProtokoll(() => baueTitel({ byMal: { 800009: medium(900009, true), 899999: null as never }, confidenceRaw: {}, byAniId: { 900008: medium(900008, false) } }))
   const { titles, jpStart, jpStartAnzeige } = ergebnis
-  const geholt = [900002, 900003, 900004, 900005, 900010, 900011]
+  const geholt = [900002, 900003, 900004, 900005, 900007, 900010, 900011]
 
   console.log('\nAufnahme aus dem Katalog:')
   const imBestand = [...titles.keys()].filter((id) => id < BASIS).sort()
-  pruefe('genau die vertonten ohne Abruf kommen dazu (900008 stammt aus dem Abruf, 900013 vom geplanten Träger)', JSON.stringify(imBestand) === JSON.stringify([...geholt.slice(0, 4), 900008, 900010, 900011, 900013]), imBestand)
+  pruefe('genau die vertonten ohne Abruf kommen dazu (900008 stammt aus dem Abruf, 900013 vom geplanten Träger)', JSON.stringify(imBestand) === JSON.stringify([...geholt.slice(0, 5), 900008, 900010, 900011, 900013]), imBestand)
   const t = titles.get(900002)
   pruefe('der Titel trägt MAL-Kennung, Vertrauen normal und den Starttag', t?.malId === 800002 && t.dubConfidence === 'normal' && jpStart.get(900002) === '2026-12-23' && jpStartAnzeige.get(900002) === '2026-12-23', t)
   pruefe('kein Weg und keine Erstausgabe ohne Quelle', t?.streams.length === 0 && t.deErstausgabe === undefined, t)
-  pruefe('der genaue Starttag steht am Titel, ein bloßer Monat nicht', t?.jpStartTag === '2026-12-23' && titles.get(900005)?.jpStartTag === undefined && jpStart.get(900005) === '2024-04', [t?.jpStartTag, titles.get(900005)?.jpStartTag])
+  pruefe('der genaue Starttag steht am Titel, ein bloßer Monat nicht', t?.jpStartTag === '2026-12-23' && titles.get(900005)?.jpStartTag === undefined, [t?.jpStartTag, titles.get(900005)?.jpStartTag])
+  pruefe('ein bloßer Monat zählt im Bau bis zum letzten Tag, die Anzeige bleibt beim Monat', jpStart.get(900005) === '2024-04-31' && jpStartAnzeige.get(900005) === '2024-04', [jpStart.get(900005), jpStartAnzeige.get(900005)])
   pruefe('ohne Start im Katalog bleibt der Start unbekannt', !jpStart.has(900010) && !jpStartAnzeige.has(900010))
-  pruefe('die Seite mit eigener Zeile behält sie, der Katalogtitel kommt nicht dazu', titles.has(BASIS + seiteVon(900007)) && !titles.has(900007))
+  pruefe('die Seite mit Eintrag bekommt keine eigene Zeile, ihr Träger steht im Bestand', !titles.has(BASIS + seiteVon(900007)) && titles.has(900007))
   pruefe('der abgerufene Titel bleibt unüberschrieben (eine Folge, nicht acht)', titles.get(900008)?.episodes === 1, titles.get(900008)?.episodes)
   const zeile = zeilen.find((z) => z.includes('Vertont laut aniSearch'))
-  pruefe('das Protokoll nennt Zahl und Kennungen', zeile?.includes(`6 Titel aus dem Katalog geholt (${geholt.join(', ')})`) === true, zeile)
+  pruefe('das Protokoll nennt Zahl und Kennungen', zeile?.includes(`7 Titel aus dem Katalog geholt (${geholt.join(', ')})`) === true, zeile)
 
   console.log('\nNach dem Verschieben hinter den Toggle:')
   const { ergebnis: verschoben } = mitProtokoll(() => verschiebeHinterToggle({ titles, releases: [], jpStart, mitStimmen: new Set(), heuteIso: HEUTE }))
-  pruefe('Start gestern, heute und unbekannt sowie die Teilsynchro bleiben im Hauptbestand', [900002, 900003, 900005, 900010, 900013].every((id) => titles.has(id)), [...titles.keys()])
+  pruefe('Start gestern, heute und unbekannt sowie die Teilsynchro bleiben im Hauptbestand', [900002, 900003, 900005, 900007, 900010, 900013].every((id) => titles.has(id)), [...titles.keys()])
   pruefe('Start morgen und Handurteil „keine Synchro“ gehen zurück', JSON.stringify(verschoben.map((v) => v.id).sort()) === '[900004,900011]', verschoben.map((v) => v.id))
   const ohneSynchro = FAELLE.filter((f) => !titles.has(f.id) && f.id !== 900009).map((f) => ({ id: f.id, titleRomaji: `Probe ${f.id}`, anisearchId: seiteVon(f.id), jpStart: f.start }) as unknown as Title)
   const dd06 = synchroHinterToggle({ titles: [...titles.values()], ohneSynchro }, { dubsAnilist: dubsNachTitel(), dubIds: dubIdsNachAnisearch(), handbelegteIds: new Set(), handKeine: new Set([900011]), heute: HEUTE })

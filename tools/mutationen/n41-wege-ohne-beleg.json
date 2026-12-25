@@ -572,5 +572,19 @@
   "tests": [
    "node tools/rtlplus-ton-liste.test.mjs"
   ]
+ },
+ {
+  "name": "Aufruf wegOhneBeleg weg",
+  "aenderungen": [
+   {
+    "datei": "tools/daten-detektiv/seiten-liste.ts",
+    "suche": "wegOhneBeleg(b), ",
+    "ersetze": "",
+    "zeile": 37
+   }
+  ],
+  "tests": [
+   "npx tsx tools/daten-detektiv-regeln-seite.test.ts"
+  ]
  }
 ]

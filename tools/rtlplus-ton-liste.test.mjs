@@ -47,7 +47,7 @@ try {
   mkdirSync(join(wurzel, ZIEL, '..'), { recursive: true })
   writeFileSync(join(wurzel, 'public/data/titles.json'), JSON.stringify(titles))
   writeFileSync(join(wurzel, 'public/data/releases.json'), JSON.stringify(releases))
-  execFileSync(process.execPath, [fileURLToPath(new URL('./rtlplus-ton-liste.mjs', import.meta.url))], { env: { ...process.env, AK_ROOT: wurzel }, windowsHide: true })
+  execFileSync(process.execPath, [fileURLToPath(new URL('./rtlplus-ton-liste.mjs', import.meta.url))], { env: { ...process.env, AK_ROOT: wurzel }, windowsHide: true, timeout: 30_000 })
   assert.equal(readFileSync(join(wurzel, ZIEL), 'utf8'), text)
 } finally {
   rmSync(wurzel, { recursive: true, force: true })

@@ -28,6 +28,7 @@ export interface SpaetesterTag {
   fund: string
 }
 export type SpaetesteTage = Record<string, SpaetesterTag>
+type Folge = NonNullable<CrStaffel['deutscheFolgen']>[number]
 
 export const ladeSpaetesteTage = (): SpaetesteTage => readJson<{ folgen: SpaetesteTage }>(SPAETESTE_DATEI, { folgen: {} }).folgen
 
@@ -84,22 +85,31 @@ function giltGemerkt(gelesen: string[], spaetere: number): boolean {
 }
 
 /** Wie oft eine Folge an einem früheren Tag kam als die vor ihr; die Uhrzeit zählt nicht. */
-const rueckspruenge = (tage: string[]): number => tage.slice(1).filter((tag, i) => tag < tage[i]!.slice(0, 10)).length
+const rueckspruenge = (folgen: Folge[]): number => folgen.slice(1).filter((f, i) => f.verfuegbarAb! < folgen[i]!.verfuegbarAb!.slice(0, 10)).length
+
+/** Der gemerkte Tag einer Folge, wenn er deutlich nach dem gelesenen liegt. */
+function spaetererTag(f: Folge, gemerkt: SpaetesteTage): string | undefined {
+  const tag = gemerkt[f.guid]?.verfuegbarAb
+  return tag && f.verfuegbarAb && deutlichSpaeter(tag, f.verfuegbarAb) ? tag : undefined
+}
+
+const datierte = (block: CrStaffel): Folge[] => (block.deutscheFolgen ?? []).filter((f) => f.verfuegbarAb)
+
+const mitGemerkten = (block: CrStaffel, gemerkt: SpaetesteTage): CrStaffel => ({
+  ...block,
+  deutscheFolgen: block.deutscheFolgen!.map((f) => ({ ...f, verfuegbarAb: spaetererTag(f, gemerkt) ?? f.verfuegbarAb })),
+})
 
 /**
  * Der Block mit den gemerkten Tagen, sonst derselbe. Käme dadurch eine spätere Folge vor eine frühere, fehlt für diese der gemerkte Tag (Lycoris Recoil,
  * Folge 6): Dann bleibt der Block, denn ein Termin mit rückwärts laufenden Folgen bricht den Bau ab.
  */
 function berichtigterBlock(block: CrStaffel, gemerkt: SpaetesteTage): CrStaffel {
-  const spaeterer = (f: { guid: string; verfuegbarAb?: string }): string | undefined => {
-    const tag = gemerkt[f.guid]?.verfuegbarAb
-    return tag && f.verfuegbarAb && deutlichSpaeter(tag, f.verfuegbarAb) ? tag : undefined
-  }
-  const folgen = (block.deutscheFolgen ?? []).filter((f) => f.verfuegbarAb)
-  const spaetere = folgen.filter((f) => spaeterer(f)).length
+  const folgen = datierte(block)
+  const spaetere = folgen.filter((f) => spaetererTag(f, gemerkt)).length
   if (!spaetere || !giltGemerkt(folgen.map((f) => f.verfuegbarAb!), spaetere)) return block
-  if (rueckspruenge(folgen.map((f) => spaeterer(f) ?? f.verfuegbarAb!)) > rueckspruenge(folgen.map((f) => f.verfuegbarAb!))) return block
-  return { ...block, deutscheFolgen: block.deutscheFolgen!.map((f) => ({ ...f, verfuegbarAb: spaeterer(f) ?? f.verfuegbarAb })) }
+  const neu = mitGemerkten(block, gemerkt)
+  return rueckspruenge(datierte(neu)) > rueckspruenge(folgen) ? block : neu
 }
 
 /** Die Serien mit dem spätesten gelesenen Tag je Folge, wo er gilt; alles andere bleibt dasselbe Objekt. */

@@ -399,7 +399,7 @@
   "aenderungen": [
    {
     "datei": "pipeline/lib/meldungen.ts",
-    "zeile": 492,
+    "zeile": 499,
     "suche": "bandZusatz(name, v.dates?.find((d) => d.iso === tag)?.context ?? '')",
     "ersetze": "''"
    }

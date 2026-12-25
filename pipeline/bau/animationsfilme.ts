@@ -3,7 +3,6 @@
  * (Titel ohne Beschreibung), `film-texte/<n>.json` (Beschreibungen, nachgeladen) und je angekündigtem deutschen Kinostart ein Termin.
  * Die Regel, was als Titel zählt, steht in `lib/animationsfilm.ts`.
  */
-import { mkdirSync } from 'node:fs'
 import { hinweisDeutsch, verworfenWeil } from '../lib/animationsfilm.ts'
 import { animeFilmIndex, type AnimeFilme } from '../lib/animationsfilm-zwilling.ts'
 import { FILM_DATEI, type FilmRoh } from '../lib/animationsfilm-roh.ts'
@@ -141,7 +140,6 @@ function schreibeTexte(titel: Title[], filme: FilmRoh[]): void {
   for (const [i, f] of filme.entries()) {
     if (f.beschreibungDe) gruppen[filmTextGruppe(titel[i]!.id)]![String(titel[i]!.id)] = f.beschreibungDe
   }
-  mkdirSync(`${OUT}/film-texte`, { recursive: true })
   for (const [n, inhalt] of gruppen.entries()) writeJson(`${OUT}/film-texte/${n}.json`, inhalt)
 }
 

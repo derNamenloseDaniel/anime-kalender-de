@@ -1408,7 +1408,7 @@
         "datei": "shared/film-kennung.ts",
         "suche": "Number.isInteger(id) && id < -FILM_BASIS",
         "ersetze": "Number.isInteger(id) || id < -FILM_BASIS",
-        "zeile": 12
+        "zeile": 16
       }
     ],
     "tests": [
@@ -1422,7 +1422,7 @@
         "datei": "shared/film-kennung.ts",
         "suche": "Number.isInteger(id)",
         "ersetze": "Number.isInteger()",
-        "zeile": 12
+        "zeile": 16
       }
     ],
     "tests": [
@@ -1436,7 +1436,7 @@
         "datei": "shared/film-kennung.ts",
         "suche": "id < -FILM_BASIS",
         "ersetze": "id <= -FILM_BASIS",
-        "zeile": 12
+        "zeile": 16
       }
     ],
     "tests": [
@@ -1450,7 +1450,7 @@
         "datei": "shared/film-kennung.ts",
         "suche": "id < -FILM_BASIS",
         "ersetze": "id >= -FILM_BASIS",
-        "zeile": 12
+        "zeile": 16
       }
     ],
     "tests": [

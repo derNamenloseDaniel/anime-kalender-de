@@ -238,6 +238,8 @@
 {"datei":"pipeline/check-rohfolgen-nummern.ts","liest":"data/prime-unzugeordnet.json","grund":"Kulisse: lese() liest den Wegwerf-Ordner des Tests, nicht das Repo"}
 {"datei":"pipeline/check-meldungen-liegen.ts","liest":"data/meldungen-liegen.json","grund":"liest die vom Abholer in der Wegwerf-Wurzel (AK_ROOT) geschriebene Datei, nie die echte"}
 {"datei":"pipeline/check-adn-staffel-aus-folge.ts","liest":"data/adn-vde-historie.json","grund":"liest das vom Bauschritt in der Wegwerf-Wurzel (schreibWurzel) geschriebene Gedächtnis, nie die Datei des Repos"}
+{"datei":"pipeline/check-patchnotes-titel-ablauf.ts","liest":"data/kennungen.json","grund":"Kulisse im Temp-Ordner: der Test legt die Datei selbst an, kein Lesen des echten Bestands"}
+{"datei":"pipeline/check-patchnotes-titel.ts","liest":"data/kennungen.json","grund":"Titel-Links der Patch Notes: eigene Kennungen nur anhängend; rot bleibt allein eine Zahl ohne eigene Kennung, der Rest warnt"}
 {"datei":"pipeline/check-netflix-ohne-staffel-lauf.ts","liest":"data/netflix-folgen-staffel.json","grund":"Kulisse im Temp-Ordner (AK_ROOT): der Test legt die Datei selbst an, kein Lesen des echten Bestands"}
 {"datei":"pipeline/check-netflix-ohne-staffel-lauf.ts","liest":"data/meldungs-auffaelligkeiten.json","grund":"Kulisse im Temp-Ordner (AK_ROOT): der Test legt die Datei selbst an, kein Lesen des echten Bestands"}
 {"datei":"pipeline/check-netflix-ohne-staffel-lauf.ts","liest":"data/prime-unzugeordnet.json","grund":"Kulisse im Temp-Ordner (AK_ROOT): der Test legt die Datei selbst an, kein Lesen des echten Bestands"}

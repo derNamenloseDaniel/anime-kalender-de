@@ -101,25 +101,8 @@
   /* Folgenlisten für die Anzeige: `disney-anzeige.js`. */
   const nachStaffeln = globalThis.akDisneyNachStaffeln
 
-  /**
-   * Wann der nächste Lauf die Meldungen übernimmt.
-   *
-   * `refresh-hourly.yml` läuft zur Minute 23 und ruft dort `data:pruefungen`
-   * auf — der Schritt, der den Briefkasten leert. Ohne die Uhrzeit ist von
-   * außen nicht zu unterscheiden, ob der Lauf noch aussteht oder seine Arbeit
-   * nicht getan hat. GitHub startet geplante Läufe oft ein paar Minuten später,
-   * deshalb „ab", nicht „um".
-   */
-  function naechsteUebernahme(jetzt = new Date()) {
-    const ziel = new Date(jetzt)
-    ziel.setSeconds(0, 0)
-    ziel.setMinutes(23)
-    if (ziel <= jetzt) ziel.setTime(ziel.getTime() + 3600000)
-    return ziel
-  }
-
-  const uhrzeit = (d) =>
-    `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`
+  /* Übernahme-Uhrzeit für die Anzeige: `disney-anzeige.js`. */
+  const { naechsteUebernahme, uhrzeit } = globalThis.AK_DISNEY_UEBERNAHME
 
   const liste = globalThis.AK_OFFENE_DISNEY ?? {}
 

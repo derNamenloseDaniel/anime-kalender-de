@@ -52,20 +52,25 @@ function imZug(spur) {
   return passend.filter((p) => nichtAufMain.has(p.mergeCommit?.oid)).map((p) => p.number)
 }
 
-/** `{ prs, grund }`, wenn der Fix schon unterwegs ist, sonst `null`. Scheitert die Suche, arbeitet der Untersucher (sichtbar gewarnt). */
+/** Eine gescheiterte Suche warnt sichtbar und findet nichts; die andere Suche läuft trotzdem. */
+function suche(wo, finde) {
+  try {
+    return finde()
+  } catch (e) {
+    console.log(`::warning::Suche nach einem Fix ${wo} gescheitert: ${e.message.split('\n')[0]}`)
+    return []
+  }
+}
+
+/** `{ prs, grund }`, wenn der Fix schon unterwegs ist, sonst `null` (dann arbeitet der Untersucher). */
 function fixUnterwegs(spur, offene) {
   if (!spur.zeile) return null
-  try {
-    const zug = imZug(spur)
-    const offen = offeneFixPrs(offene(), spur, Date.now())
-    if (!zug.length && !offen.length) return null
-    const wo = [zug.length && `PR #${zug.join(', #')} (auf zug gemergt, noch nicht auf main)`, offen.length && `PR #${offen.join(', #')} (offen)`]
-    const grund = `Kein Untersucher: der Fix ist schon unterwegs, ${wo.filter(Boolean).join(' und ')} zitiert die Fehlerzeile.`
-    return { prs: [...zug, ...offen], grund }
-  } catch (e) {
-    console.log(`::warning::Suche nach einem Fix im Zug gescheitert: ${e.message.split('\n')[0]}`)
-    return null
-  }
+  const zug = suche('im Zug', () => imZug(spur))
+  const offen = suche('in offenen PRs', () => offeneFixPrs(offene(), spur, Date.now()))
+  if (!zug.length && !offen.length) return null
+  const wo = [zug.length && `PR #${zug.join(', #')} (auf zug gemergt, noch nicht auf main)`, offen.length && `PR #${offen.join(', #')} (offen)`]
+  const grund = `Kein Untersucher: der Fix ist schon unterwegs, ${wo.filter(Boolean).join(' und ')} zitiert die Fehlerzeile.`
+  return { prs: [...zug, ...offen], grund }
 }
 
 function verzichte({ prs, grund }, schluessel, issue) {

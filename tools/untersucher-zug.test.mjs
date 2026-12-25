@@ -30,9 +30,19 @@ const testLauf = (meldung) =>
 
 try {
   // (1) Fehlerspur und Treffer-Regel.
-  assert.deepEqual(fehlerSpur(BAU), { zeile: ZEILE, testdatei: '' })
-  assert.deepEqual(fehlerSpur(testLauf('Zahl stimmt nicht')), { zeile: 'Zahl stimmt nicht', testdatei: 'pipeline/check-invarianten.ts' })
-  assert.deepEqual(fehlerSpur(kopf('alles ruhig')), { zeile: '', testdatei: '' })
+  assert.deepEqual(fehlerSpur(BAU), { zeile: ZEILE, testdatei: '', mitDatei: false })
+  assert.deepEqual(fehlerSpur(testLauf('Zahl stimmt nicht')), { zeile: 'Zahl stimmt nicht', testdatei: 'pipeline/check-invarianten.ts', mitDatei: true })
+  assert.deepEqual(fehlerSpur(kopf('alles ruhig')), { zeile: '', testdatei: '', mitDatei: true })
+  assert.equal(fehlerSpur(kopf('AssertionError: Zahl stimmt nicht')).zeile, '', 'Meldung ohne Testdatei im Protokoll ist keine Spur')
+  const standard = [
+    'Expected values to be strictly equal:', 'Expected values to be strictly deep-equal:', 'Expected values to be loosely deep-equal:',
+    'Expected "actual" to be strictly unequal to:', 'The expression evaluated to a falsy value:', 'The input did not match the regular expression /a/. Input:',
+    'The input was expected to not match the regular expression /a/. Input:', 'Input A expected to strictly equal input B:', 'No value argument passed to `assert.ok()`',
+    'Missing expected exception.', 'Got unwanted rejection.', 'ifError got unwanted exception: x', 'Values have same structure but are not reference-equal:',
+    'Values identical but not reference-equal:', 'Failed', 'false == true', '1 !== 2',
+  ]
+  for (const text of standard) assert.equal(fehlerSpur(testLauf(text)).zeile, '', `Standardtext: ${text}`)
+  for (const text of ['Failed to read: Bestand fehlt', 'Zeile 3: a == b erwartet']) assert.equal(fehlerSpur(testLauf(text)).zeile, text, 'eigene Meldung bleibt')
   const spur = { zeile: ZEILE, testdatei: '' }
   assert.equal(traegtFix({ body: TEXT_7990 }, spur), true)
   assert.equal(traegtFix({ body: TEXT_7990.replaceAll(' ', '\n') }, spur), true, 'Umbruch im PR-Text ändert nichts')
@@ -48,6 +58,9 @@ try {
   assert.equal(traegtFix({ body: kurz }, { zeile: kurz, testdatei: 'tools/a.test.mjs' }), false, 'kurz und Testdatei fehlt im Text')
   assert.equal(traegtFix({ body: `${kurz} in \`tools/a.test.mjs\`` }, { zeile: kurz, testdatei: 'tools/a.test.mjs' }), true, 'kurz, aber mit Testdatei')
   assert.equal(traegtFix({ body: 'tools/a.test.mjs' }, { zeile: kurz, testdatei: 'tools/a.test.mjs' }), false, 'die Testdatei allein reicht nicht')
+  const eigene = { zeile: `${kurz}x`, testdatei: 'tools/a.test.mjs', mitDatei: true }
+  assert.equal(traegtFix({ body: `${kurz}x` }, eigene), false, 'Meldung eines Tests zählt auch lang nur mit der Testdatei')
+  assert.equal(traegtFix({ body: `${kurz}x in tools/a.test.mjs` }, eigene), true)
   const offene = [
     { number: 1, body: TEXT_7990, createdAt: vor(PR_FRIST_MS + 60000) },
     { number: 2, body: TEXT_7990, createdAt: vor(1000) },
@@ -57,18 +70,18 @@ try {
 
   // (2) Ablauf gegen die Attrappe.
   let nr = 0
-  function vorab({ protokoll = BAU, issues = [], prs = [], zugPrs = [], zugShas = [], vergleichScheitert = false }) {
+  function vorab({ protokoll = BAU, issues = [], prs = [], zugPrs = [], zugShas = [], vergleichScheitert = false, offeneScheitern = false }) {
     nr++
     const datei = (n) => join(ordner, `${n}-${nr}`)
     writeFileSync(datei('lauf'), protokoll)
-    writeFileSync(datei('antworten'), JSON.stringify({ lauf: '777', protokollDatei: datei('lauf'), issueNr: 500, neuesIssue: 4711, issues, issueAnsicht: { body: '', comments: [] }, prs, zugPrs, zugShas, vergleichScheitert }))
+    writeFileSync(datei('antworten'), JSON.stringify({ lauf: '777', protokollDatei: datei('lauf'), issueNr: 500, neuesIssue: 4711, issues, issueAnsicht: { body: '', comments: [] }, prs, zugPrs, zugShas, vergleichScheitert, offeneScheitern }))
     writeFileSync(datei('gh'), '')
     writeFileSync(datei('out'), '')
     const env = { ...process.env, GH_BIN: `${process.execPath}|${join(tools, 'untersucher-gh-attrappe.mjs')}`, ATTRAPPE_ANTWORTEN: datei('antworten'), ATTRAPPE_PROTOKOLL: datei('gh'), GITHUB_OUTPUT: datei('out'), GITHUB_REPOSITORY: 'derNamenloseDaniel/anime-kalender-de' }
     const r = spawnSync(process.execPath, [join(tools, 'untersucher-vorab.mjs'), '777'], { encoding: 'utf8', env, timeout: 30000 })
     assert.equal(r.status, 0, r.stderr)
     const gh = readFileSync(datei('gh'), 'utf8').trim()
-    assert.ok(vergleichScheitert || !gh.includes('FALSCH'), `Attrappe meldet falschen Aufruf: ${gh}`)
+    assert.ok(vergleichScheitert || offeneScheitern || !gh.includes('FALSCH'), `Attrappe meldet falschen Aufruf: ${gh}`)
     const aus = Object.fromEntries(readFileSync(datei('out'), 'utf8').split('\n').filter(Boolean).map((z) => [z.slice(0, z.indexOf('=')), z.slice(z.indexOf('=') + 1)]))
     return { aus, gh, text: r.stdout }
   }
@@ -109,14 +122,25 @@ try {
   assert.equal(g.aus.claude, 'ja', 'scheitert die Suche, arbeitet der Untersucher')
   assert.match(g.text, /::warning::Suche nach einem Fix im Zug gescheitert/)
 
+  const g2 = vorab({ prs: [offenPr(2, TEXT_7990, 1000)], zugPrs: [fremd, fix], vergleichScheitert: true })
+  assert.equal(g2.aus.claude, 'nein', 'scheitert der Vergleich, zählt der offene PR trotzdem')
+  assert.match(g2.aus.grund, /unterwegs, PR #2 \(offen\)/)
+  const g3 = vorab({ zugPrs: [fremd, fix], zugShas: ['ccc'], offeneScheitern: true })
+  assert.equal(g3.aus.claude, 'nein', 'scheitert die Liste der offenen PRs, zählt der Zug trotzdem')
+  assert.match(g3.text, /::warning::Suche nach einem Fix in offenen PRs gescheitert/)
+
   // (3) Gescheiterter Test ohne Schlüssel: gleiche Regel, kein Issue, Meldung am PR.
   const meldung = 'Dezember vor dem Saisonjahr ist kein Fund'
-  const h = vorab({ protokoll: testLauf(meldung), zugPrs: [fremd, gemergt(7990, `An der Basis rot: ${meldung}`, 'ccc')], zugShas: ['ccc'] })
+  const h = vorab({ protokoll: testLauf(meldung), zugPrs: [fremd, gemergt(7990, `An der Basis rot, pipeline/check-invarianten.ts: ${meldung}`, 'ccc')], zugShas: ['ccc'] })
   assert.equal(h.aus.claude, 'nein')
   assert.equal(h.gh, 'VERGLEICH\nKOMMENTAR pr 7990')
   const i = vorab({ protokoll: testLauf(meldung), zugPrs: [gemergt(7990, 'ändert pipeline/check-invarianten.ts', 'ccc')], zugShas: ['ccc'] })
   assert.equal(i.aus.claude, 'ja', 'die Testdatei allein reicht nicht')
   assert.equal(i.gh, '')
+  const standardText = 'Expected values to be strictly equal:'
+  const j = vorab({ protokoll: testLauf(standardText), zugPrs: [gemergt(7990, `An der Basis rot, pipeline/check-invarianten.ts: AssertionError: ${standardText}`, 'ccc')], zugShas: ['ccc'] })
+  assert.equal(j.aus.claude, 'ja', 'ein Standardtext im fremden PR trifft nicht')
+  assert.equal(j.gh, '')
   console.log(`untersucher-zug.test: ${nr} Läufe grün`)
 } finally {
   rmSync(ordner, { recursive: true, force: true })

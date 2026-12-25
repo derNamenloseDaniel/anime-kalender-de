@@ -45,6 +45,7 @@ if (gruppe === 'run' && aktion === 'view') {
   process.stdout.write(JSON.stringify(liste(antworten.zugPrs ?? [])))
 } else if (gruppe === 'pr' && aktion === 'list') {
   if (nach('--state') !== 'open') falsch('pr list state')
+  if (antworten.offeneScheitern) falsch('offene')
   process.stdout.write(JSON.stringify(liste(antworten.prs)))
 } else if (gruppe === 'issue' && aktion === 'create') {
   protokoll(`ANGELEGT ${nach('--title')}`)

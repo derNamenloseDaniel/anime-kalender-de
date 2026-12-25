@@ -101,24 +101,31 @@ export const ZEILE_EINDEUTIG = 25
 const TEST_RAHMEN = /^\s+at .*?((?:tools|pipeline|worker|shared)\/[\w./-]*?(?:\.test\.(?:mjs|ts)|check-[\w-]+\.ts)):\d+/
 const ZUSICHERUNG = /^(?:\S+ )?AssertionError(?: \[\w+\])?: (.+)$/
 
-/** Woran man denselben Fehler in einem PR-Text erkennt: die Ursachenzeile (sonst die AssertionError-Meldung) und die gescheiterte Testdatei. */
+// Node-Standardtexte nennen keinen Fehler, und PR-Texte zitieren sie routinemäßig.
+const STANDARDTEXT = /^(?:Expected (?:values |"actual")|The (?:expression evaluated|input )|Input |No value argument|Missing expected|Got unwanted|ifError got unwanted|Values (?:have|identical)|Failed$|\S+ [!=]=+ \S+$)/
+
+/**
+ * Woran man denselben Fehler in einem PR-Text erkennt: die Ursachenzeile und die gescheiterte Testdatei. Ohne Ursachenzeile zählt die
+ * AssertionError-Meldung, aber nur zusammen mit der Testdatei (`mitDatei`); ein Standardtext oder eine fehlende Datei ergibt keine Zeile.
+ */
 export function fehlerSpur(protokoll) {
   const zeilen = protokollZeilen(protokoll)
-  const meldung = zeilen.map((z) => ZUSICHERUNG.exec(z)?.[1]).find(Boolean)
-  return {
-    zeile: lesbar(ursachenZeile(zeilen) || (meldung ?? '')),
-    testdatei: zeilen.map((z) => TEST_RAHMEN.exec(z)?.[1]).find(Boolean) ?? '',
-  }
+  const testdatei = zeilen.map((z) => TEST_RAHMEN.exec(z)?.[1]).find(Boolean) ?? ''
+  const ursache = lesbar(ursachenZeile(zeilen))
+  if (ursache) return { zeile: ursache, testdatei, mitDatei: false }
+  const meldung = zeilen.map((z) => ZUSICHERUNG.exec(z)?.[1]).find(Boolean) ?? ''
+  return { zeile: testdatei && !STANDARDTEXT.test(meldung) ? lesbar(meldung) : '', testdatei, mitDatei: true }
 }
 
 const zitat = (text) => text.replaceAll('`', '').replace(/\s+/g, ' ')
 
 /** Nur der PR-Text zählt, nie der Titel: ein bloß ähnlicher Titel belegt keinen Fix. */
-export function traegtFix(pr, { zeile, testdatei }) {
+export function traegtFix(pr, { zeile, testdatei, mitDatei }) {
   if (!zeile) return false
   const text = zitat(pr.body ?? '')
   if (!text.includes(zitat(zeile))) return false
-  return zeile.length >= ZEILE_EINDEUTIG || (testdatei !== '' && text.includes(testdatei))
+  if (!mitDatei && zeile.length >= ZEILE_EINDEUTIG) return true
+  return testdatei !== '' && text.includes(testdatei)
 }
 
 /** Frische offene PRs mit diesem Fehler; liegengebliebene halten den Untersucher nicht auf. */

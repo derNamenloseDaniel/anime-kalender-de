@@ -35,6 +35,7 @@ const NETWORK_TIMEOUT_MS = 3000
  * `dataFirst` legt genau diese Antworten ab. Das Vorladen unter der Adresse ohne Kennung holte dieselben Dateien (≈ 480 KB gzip) in den
  * ersten Sekunden ein zweites Mal und traf nie die spätere Anfrage. Hier kommt weiterhin nichts dazu, was nur eine einzelne Ansicht braucht
  * (Daniel, 13.08.2026: „Nutzer, die den Toggle nicht nutzen, sollen keine unnötigen Sachen laden").
+ * Was die Seite beim ersten Besuch vor der Übernahme geladen hat, trägt `datenNachtragen` aus dem HTTP-Cache nach, ohne Netz.
  */
 
 /** Bildquellen, die wir mitcachen dürfen — sonst bliebe jede Kachel grau. */
@@ -186,6 +187,41 @@ async function cacheFirst(request, cacheName) {
 const DATA_MAX = 80
 
 /**
+ * Legt eine Datendatei ab und räumt andere Fassungen derselben Datei weg: Offline (`ignoreSearch`) gewänne sonst die älteste.
+ * Ein voller Speicher bleibt still, die Seite bekommt ihre Antwort trotzdem.
+ */
+async function ablegenDaten(cache, request, response) {
+  try {
+    await cache.put(request, response)
+    for (const alt of await cache.keys(request, { ignoreSearch: true })) if (alt.url !== request.url) await cache.delete(alt)
+    await trimCache(cache, DATA_MAX, '/data/')
+  } catch {
+    // Kein Platz: dann eben ohne Offline-Kopie.
+  }
+}
+
+/**
+ * Die Daten des ersten Besuchs liefen, bevor der Worker die Seite steuerte. Die App nennt die Adressen (`web/src/lib/sw-daten.ts`),
+ * sie kommen **nur** aus dem HTTP-Cache (`only-if-cached`): kein zweites Übertragen, und nach einem Deploy kein neuer Inhalt
+ * unter alter Kennung. Was dort fehlt, bleibt weg.
+ */
+async function datenNachtragen(adressen) {
+  const cache = await caches.open(DATA)
+  for (const adresse of adressen.slice(0, DATA_MAX)) {
+    try {
+      const url = new URL(adresse, self.location.origin)
+      if (url.origin !== self.location.origin || !url.pathname.startsWith('/data/')) continue
+      const request = new Request(url)
+      if (await cache.match(request)) continue
+      const response = await fetch(request.url, { cache: 'only-if-cached', mode: 'same-origin' })
+      if (response.ok) await ablegenDaten(cache, request, response)
+    } catch {
+      // Nicht (mehr) im HTTP-Cache: nichts abzulegen.
+    }
+  }
+}
+
+/**
  * Daten: Cache zuerst — aber nur bei **gleicher** Datei-Kennung (gleiche Adresse = gleicher Inhalt).
  *
  * Der Kern des Cache-Bustings, und der Grund, warum hartes Neuladen nie wieder
@@ -215,10 +251,7 @@ async function dataFirst(request, cacheName) {
 
   try {
     const response = await fetch(request)
-    if (response.ok) {
-      await cache.put(request, response.clone())
-      await trimCache(cache, DATA_MAX, '/data/')
-    }
+    if (response.ok) await ablegenDaten(cache, request, response.clone())
     return response
   } catch {
     // Kein Netz: irgendeine Fassung ist besser als keine.
@@ -297,7 +330,7 @@ self.addEventListener('fetch', (event) => {
 })
 
 /**
- * Die App meldet, welche Cover offline gebraucht werden.
+ * Die App meldet, welche Cover offline gebraucht werden, und welche Daten sie schon ohne den Worker geladen hat.
  *
  * Warum nicht im Build festlegen: „aktuelle Woche" hängt vom Tag ab, an dem
  * jemand die Seite öffnet, nicht vom Tag des Builds. Eine im Build erzeugte
@@ -305,7 +338,9 @@ self.addEventListener('fetch', (event) => {
  */
 self.addEventListener('message', (event) => {
   const { type, urls } = event.data ?? {}
-  if (type !== 'cache-covers' || !Array.isArray(urls)) return
+  if (!Array.isArray(urls)) return
+  if (type === 'cache-daten') return void event.waitUntil(datenNachtragen(urls))
+  if (type !== 'cache-covers') return
   event.waitUntil(
     caches.open(MEDIA).then(async (cache) => {
       for (const url of urls.slice(0, 120)) {

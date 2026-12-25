@@ -59,6 +59,7 @@ export const ZWILLING_VON_HAND: Record<number, number> = {
   [-65334]: 10011124, // Miraculous: aniSearch führt je Staffel einen Eintrag
   [-72479]: 10015292, // Zombie Dumb: aniSearch führt die erste Staffel
   [-325940]: 169102, // BEAT&MOTION (MAPPA), TMDB noch ohne Datum
+  [-346543]: 221430, // Yoku Aru Reijō Tensei: gleicher Romaji-Titel, TMDB noch ohne Datum
 }
 
 const jahrPasst = (a?: number, b?: number): boolean => a !== undefined && b !== undefined && Math.abs(a - b) <= 1

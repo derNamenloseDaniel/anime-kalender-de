@@ -41,6 +41,11 @@ const adnFolge = (id: number, season: string, languages: string[]) => ({ id, sea
 mkdirSync(join(daten, 'adn-raw'))
 writeFileSync(join(daten, 'adn-raw', '655.json.gz'), gzipSync(JSON.stringify({ showId: 655, videos: [adnFolge(101, '1', ['vde', 'vostde']), adnFolge(102, '1', ['vde']), adnFolge(201, '2', ['vostde'])] })))
 writeFileSync(join(daten, 'adn-raw', '700.json.gz'), gzipSync(JSON.stringify({ showId: 700, videos: [1, 2, 3, 4, 5].map((n) => adnFolge(700 * 100 + n, '1', n === 4 ? ['vde'] : ['vostde'])) })))
+/* ADN 801/802: eine TV-Serie, dazu Trailer und OVA ohne deutschen Ton. ADN 803: zwei gleich lange Staffeln, nur die erste deutsch; die Adresse nennt keine. */
+const beiwerk = (id: number, type: string) => ({ ...adnFolge(id, '1', ['vostde']), type })
+for (const show of [801, 802]) writeFileSync(join(daten, 'adn-raw', `${show}.json.gz`), gzipSync(JSON.stringify({ showId: show, videos: [adnFolge(show * 100 + 1, '1', ['vde']), adnFolge(show * 100 + 2, '1', ['vde']), beiwerk(show * 100 + 3, show === 801 ? 'PV' : 'OAV')] })))
+writeFileSync(join(daten, 'adn-raw', '803.json.gz'), gzipSync(JSON.stringify({ showId: 803, videos: [adnFolge(80301, '1', ['vde']), adnFolge(80302, '1', ['vde']), adnFolge(80303, '2', ['vostde']), adnFolge(80304, '2', ['vostde'])] })))
+schreibe('adn-staffelzuordnung.yaml', { '900001': 1, '900002': 2 })
 schreibe('prime-zugeordnet.json', {
   [PRIME_OFFEN]: { titleId: 2, asin: 'B0AAAAAAAA', folgen: [{ unsere: 1, sprachen: ['Deutsch'] }] },
   'https://www.amazon.de/dp/B0HHHHHHHH#1': { titleId: 9, plattform: 'primevideo', seite: 'B0GGGGGGGG', asin: null, folgen: [{ unsere: 1, sprachen: ['Deutsch'] }] },
@@ -72,6 +77,15 @@ const titel = [
   { id: 13, deErstausgabe: { synchro: true }, streams: [weg({ platform: 'netflix', url: 'https://www.netflix.com/title/13' })] },
   { id: 14, streams: [weg({ platform: 'primevideo', url: 'https://www.amazon.de/dp/B0FFFFFFFF' })] },
   { id: 15, streams: [weg({ platform: 'rtlplus', url: 'https://plus.rtl.de/heidi-p_1' })] },
+  ...([
+    [900010, 'TV', `${ADN}/801?s=1`],
+    [900011, 'MOVIE', `${ADN}/801?s=1`],
+    [900012, 'TV', `${ADN}/802`],
+    [900013, 'OVA', `${ADN}/802`],
+    [900001, 'TV', `${ADN}/803`],
+    [900002, 'TV', `${ADN}/803`],
+    [900003, 'TV', `${ADN}/803`],
+  ] as const).map(([id, format, url]) => ({ id, format, streams: [weg({ platform: 'adn', url })] })),
 ] as unknown as Title[]
 const releases = [{ titleId: 11, platform: 'netflix', netflixOriginal: true }, { titleId: 13, platform: 'netflix' }, { titleId: 99, platform: 'netflix', netflixOriginal: true }] as unknown as Release[]
 const n = kennzeichneBelegeAusDateien(titel, new Set([motnTonSchluessel(4, MOTN_URL)]), releases)
@@ -87,6 +101,12 @@ pruefe('Weg ohne jede Quelle bleibt ohne Beleg', beleg(4) === undefined, beleg(4
 pruefe('ADN-Staffel, in der jede Folge vde trägt: adn', beleg(5) === 'adn', beleg(5))
 pruefe('ADN-Staffel ohne vde und gemischte Serie ohne Staffel: kein Beleg', beleg(5, 1) === undefined && beleg(5, 2) === undefined, [beleg(5, 1), beleg(5, 2)])
 pruefe('einzelne vde-Folge unter lauter Untertiteln (Ausreißer): kein Beleg', beleg(5, 3) === undefined, beleg(5, 3))
+const adnBeleg = (id: number) => titel.find((t) => t.id === id)!.streams[0]!.dubBeleg
+pruefe('Trailer zählt nicht als Folge: TV-Titel und Film tragen adn', adnBeleg(900010) === 'adn' && adnBeleg(900011) === 'adn', [adnBeleg(900010), adnBeleg(900011)])
+pruefe('OVA ohne vde nimmt dem TV-Titel den Beleg nicht', adnBeleg(900012) === 'adn', adnBeleg(900012))
+pruefe('derselbe OVA-Eintrag zählt beim OVA-Titel weiter: kein Beleg', adnBeleg(900013) === undefined, adnBeleg(900013))
+pruefe('Adresse ohne Staffel: die Zuordnung nennt die deutsche Staffel 1', adnBeleg(900001) === 'adn', adnBeleg(900001))
+pruefe('Staffel 2 ohne vde und Titel ohne Zuordnung: kein Beleg', adnBeleg(900002) === undefined && adnBeleg(900003) === undefined, [adnBeleg(900002), adnBeleg(900003)])
 pruefe('Crunchyroll-Urteil „nein“, Rohantwort mit deutscher Staffel: katalog@Abruftag', beleg(6) === 'katalog@2026-09-17', beleg(6))
 pruefe('unlesbare Rohantwort bricht nicht ab und belegt nichts', beleg(6, 1) === undefined, beleg(6, 1))
 pruefe('Crunchyroll-Video eines Films mit Deutsch: katalog@Prüfdatum', beleg(6, 2) === 'katalog@2026-12-14', beleg(6, 2))
@@ -97,7 +117,7 @@ pruefe('Ja an anderer Prime-Seite aus der Handdatei: anderswo', beleg(10) === 'a
 pruefe('Netflix-Termin ohne Eigenproduktion: kein Kennzeichen', beleg(11) === undefined, beleg(11))
 pruefe('Ja allein aus dem Urteil aus Stufe 3: anderswo', beleg(12) === 'anderswo', beleg(12))
 pruefe('Zeile mit nurArtikel aus der Handdatei: artikel@Datum', beleg(13) === 'artikel@2026-12-15', beleg(13))
-pruefe('der Lader zählt die Wege mit Beleg, Kennzeichen zählen nicht', n === 9, n)
+pruefe('der Lader zählt die Wege mit Beleg, Kennzeichen zählen nicht', n === 13, n)
 
 if (verletzt) {
   console.error(`\n✖ ${verletzt} Zusicherung(en) verletzt`)

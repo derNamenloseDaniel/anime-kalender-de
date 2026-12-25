@@ -38,8 +38,8 @@ export interface BelegQuellen {
   katalog: ReadonlyMap<string, string>
   /** `titel|adressKern` → Prüfdatum: das Video hinter der Adresse ist der ganze Titel und führt Deutsch (`videoQuelle`). */
   video: ReadonlyMap<string, string>
-  /** Führt ADN an dieser Adresse jede Folge mit deutschem Ton? */
-  adn: (url: string) => boolean
+  /** Führt ADN an dieser Adresse jede Folge des Titels mit deutschem Ton? */
+  adn: (url: string, titleId: number) => boolean
   /** `titel|anbieter|adressKern` der Anbieterseiten, deren gelesene Sprachangabe Deutsch nennt. */
   meldung: ReadonlySet<string>
   /** Streams, deren Ton nur die Streaming-Availability-API belegt (`motnTonSchluessel`). */
@@ -191,7 +191,7 @@ export function belegArtenVon(titleId: number, s: StreamLink, q: BelegQuellen): 
   const belege = [
     handDatum ? `hand@${handDatum}` : '',
     katalogDatum ? `katalog@${katalogDatum}` : '',
-    s.platform === 'adn' && q.adn(s.url) ? 'adn' : '',
+    s.platform === 'adn' && q.adn(s.url, titleId) ? 'adn' : '',
     kerne.some((k) => q.meldung.has(`${titleId}|${s.platform}|${k}`)) || (s.platform === 'netflix' && q.netflixGemessen(titleId, s.url)) ? 'meldung' : '',
     q.motnTon.has(motnTonSchluessel(titleId, s.url)) ? 'tonspur' : '',
     artikelDatum ? `artikel@${artikelDatum}` : '',

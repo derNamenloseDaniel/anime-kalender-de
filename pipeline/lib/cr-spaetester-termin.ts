@@ -83,8 +83,8 @@ function giltGemerkt(gelesen: string[], spaetere: number): boolean {
   return erster < ERSTE_WOCHEN_SYNCHRO || messeRhythmus(gelesen.map(tag)) === 'weekly'
 }
 
-/** Wie oft eine Folge früher kam als die vor ihr. */
-const rueckspruenge = (tage: string[]): number => tage.slice(1).filter((tag, i) => Date.parse(tag) < Date.parse(tage[i]!)).length
+/** Wie oft eine Folge an einem früheren Tag kam als die vor ihr; die Uhrzeit zählt nicht. */
+const rueckspruenge = (tage: string[]): number => tage.slice(1).filter((tag, i) => tag.slice(0, 10) < tage[i]!.slice(0, 10)).length
 
 /**
  * Der Block mit den gemerkten Tagen, sonst derselbe. Käme dadurch eine spätere Folge vor eine frühere, fehlt für diese der gemerkte Tag (Lycoris Recoil,

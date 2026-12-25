@@ -20,7 +20,7 @@ process.env.AK_ROOT = wurzel
 mkdirSync(join(wurzel, 'data/curated'), { recursive: true })
 for (const leer of ['kino-ankuendigungen.yaml', 'shop-wege-falsches-ziel.yaml', 'dub-confirmed.yaml', 'anisearch-ids-hand.yaml']) writeFileSync(join(wurzel, 'data', leer), '[]\n')
 writeFileSync(join(wurzel, 'data', 'ankuendigungen.yaml'), 'eintraege: []\n')
-const { mitSpaetestenTagen, merkeSpaetereTage } = await import('./lib/cr-spaetester-termin.ts')
+const { ladeSpaetesteTage, mitSpaetestenTagen, merkeSpaetereTage } = await import('./lib/cr-spaetester-termin.ts')
 
 let fehler = 0
 let faelle = 0
@@ -57,11 +57,13 @@ function wende(paare: Paar[]): { tage: (string | undefined)[]; unberuehrt: boole
 const spaeter = (name: string, paare: Paar[]): void => gleich(name, { ...wende(paare), fremdeUnberuehrt: true }, { tage: paare.map(([g, m]) => m ?? g), unberuehrt: false, fremdeUnberuehrt: true })
 const bleibt = (name: string, paare: Paar[]): void => gleich(name, wende(paare), { tage: paare.map(([g]) => g), unberuehrt: true, fremdeUnberuehrt: true })
 
+const D02 = '2020-10-01T16:00:00Z'
 console.log('\nTeil 1: welcher Block den gemerkten Tag bekommt')
 spaeter('Burn the Witch: 02.10.2020 → 15.03.2021, alles an einem Tag', Array(3).fill(['2020-10-01T16:00:00Z', '2021-03-15T17:00:00Z']))
 spaeter('Kabaneri: 01.11.2019 → 17.11.2022', Array(4).fill(['2019-11-01T22:00:00Z', '2022-11-17T17:00:00Z']))
 spaeter('Sakugan: Wochentakt ab 08.10.2021 → ab 18.11.2021', [['2021-10-08T16:00:00Z', '2021-11-18T20:00:00Z'], ['2021-10-15T16:00:00Z', '2021-11-25T20:00:00Z'], ['2021-10-22T16:00:00Z', '2021-12-02T20:00:00Z']])
 spaeter('Love of Kill: Wochentakt ab 13.01.2022 → ab 23.02.2022', [['2022-01-13T13:00:00Z', '2022-02-23T20:30:00Z'], ['2022-01-20T13:00:00Z', '2022-03-02T20:30:00Z'], ['2022-01-27T13:00:00Z', '2022-03-09T20:30:00Z']])
+spaeter('She Professed Herself Pupil: Wochentakt der Untertitel ab 25.01.2022 → alles am 07.03.2023', [['2022-01-25T14:00:00Z', '2023-03-07T17:00:00Z'], ['2022-02-01T14:00:00Z', '2023-03-07T17:00:00Z'], ['2022-02-08T14:00:00Z', '2023-03-07T17:00:00Z']])
 bleibt('Peace Maker Kurogane: Abwurf am 21.10.2021 ist richtig, der spätere Tag nicht', Array(4).fill(['2021-10-21T16:00:00Z', '2022-12-24T07:59:00Z']))
 bleibt('Deep Insanity: Abwurf nach dem 29.05.2021 steht als Handeintrag', Array(4).fill(['2022-12-20T18:00:00Z', '2023-03-25T16:00:00Z']))
 bleibt('Ranking of Kings: beginnt mit dem Datum für „kein Termin“', [['2001-01-02T07:59:00Z', '2022-01-06T17:00:00Z'], ['2001-01-02T07:59:00Z', '2022-01-13T17:00:00Z']])
@@ -80,6 +82,7 @@ bleibt('Detektiv Conan: eine von drei Folgen später eingestellt', [['2021-02-10
 spaeter('Folgen ohne Tag zählen bei der Hälfte nicht mit und bleiben ohne Tag', [['2020-10-01T16:00:00Z', '2021-03-15T17:00:00Z'], [undefined], [undefined]])
 bleibt('Folge ohne gelesenen Tag bekommt keinen gemerkten', [[undefined, '2021-03-15T17:00:00Z'], ['2020-10-01T16:00:00Z']])
 bleibt('Lycoris Recoil: Für Folge 3 fehlt der gemerkte Tag, sie käme vor Folge 2', [['2022-07-17T15:00:00Z', '2022-08-06T15:00:00Z'], ['2022-07-24T15:00:00Z', '2022-08-13T15:00:00Z'], ['2022-07-31T15:00:00Z'], ['2022-08-07T15:00:00Z', '2022-08-27T15:00:00Z']])
+spaeter('dieselbe Stunde ist nicht nötig: Folge 2 kam am selben Tag eine Stunde vor Folge 1', [[D02, '2021-03-15T17:00:00Z'], [D02, '2021-03-15T16:00:00Z']])
 spaeter('ein Rücksprung, den es schon gab, stört nicht', [['2017-04-02T14:30:00Z', '2022-02-08T17:00:00Z'], ['2026-06-13T14:30:00Z'], ['2017-04-16T14:30:00Z', '2022-02-08T17:00:00Z']])
 
 console.log('\nTeil 2: was gemerkt wird')
@@ -91,7 +94,6 @@ function lauf(gemerkt: SpaetesteTage, vorher: (string | undefined)[] | undefined
   return { neu, gemerkt }
 }
 const D15 = '2021-03-15T17:00:00Z'
-const D02 = '2020-10-01T16:00:00Z'
 gleich('zwei Folgen zurückdatiert: beide gemerkt, die unveränderte nicht', lauf({}, [D15, D02, D15], [D02, D02, D02]), { neu: 2, gemerkt: { [A]: eintrag(D15, 'gelesen 2026-10-05'), [C]: eintrag(D15, 'gelesen 2026-10-05') } })
 gleich('Cautious Hero: Tag ohne Uhrzeit gelesen, abgelegt bleibt der alte frühere: der gelesene ist gemerkt', lauf({}, Array(2).fill('2022-03-01T13:00:00Z'), Array(2).fill('2022-06-02T06:59:00Z'), Array(2).fill('2022-03-01T13:00:00Z')).gemerkt, { [A]: eintrag('2022-06-02T06:59:00Z', 'gelesen 2026-10-12'), [B]: eintrag('2022-06-02T06:59:00Z', 'gelesen 2026-10-12') })
 gleich('gemerkter Tag bleibt, wenn die Folge später nur auf einen früheren fällt', lauf({ [A]: eintrag('2022-11-17T17:00:00Z', 'alt') }, [D15, D15], [D02, D15]), { neu: 0, gemerkt: { [A]: eintrag('2022-11-17T17:00:00Z', 'alt') } })
@@ -122,6 +124,7 @@ async function synchroPhase(): Promise<void> {
   const BURN: Paar[] = Array(3).fill([D02, D15])
   const KABANERI: Paar[] = Array(2).fill(['2019-11-01T22:00:00Z', '2022-11-17T17:00:00Z'])
   const reihe = [['GKULISSE7', BURN], ['GKULISSE8', KABANERI]] as const
+  gleich('ohne Datei ist das Gedächtnis leer', ladeSpaetesteTage(), {})
   writeFileSync(join(wurzel, 'data/crunchyroll-dub.json'), JSON.stringify({ scrapedAt: '', serien: reihe.map(([id, p]) => serie(id, p.map(([g]) => g))) }))
   writeFileSync(join(wurzel, 'data/cr-spaetester-termin.json'), JSON.stringify({ folgen: Object.assign({}, ...reihe.map(([id, p]) => gedaechtnis(id, p))) }))
   const titles = new Map(reihe.map(([id, p], i) => [900301 + i, { id: 900301 + i, slug: `kulisse-${id}`, titleEn: `Kulisse ${id}`, format: 'ONA', episodes: p.length, jpYear: 2016, streams: [{ platform: 'crunchyroll', url: `https://www.crunchyroll.com/de/series/${id}/kulisse`, zugang: 'abo', dub: true }], watchLinks: [], keywords: [], genres: [] } as unknown as Title]))

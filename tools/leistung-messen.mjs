@@ -1,5 +1,6 @@
 // Ladeleistung der Live-Seite: Zeit bis zum ersten Termin, LCP, lange Tasks, größte Antworten — Desktop und gedrosseltes Handy. Aufruf: node tools/leistung-messen.mjs (18.09.2026)
 import { chromium } from 'playwright'
+import { messhaken } from './leistung-messen-haken.mjs'
 const b = await chromium.launch()
 for (const [name, opt] of [['Desktop', { viewport: { width: 1280, height: 900 } }], ['Handy 4x CPU', { viewport: { width: 375, height: 812 }, isMobile: true }]]) {
   const ctx = await b.newContext(opt)
@@ -11,12 +12,7 @@ for (const [name, opt] of [['Desktop', { viewport: { width: 1280, height: 900 } 
   }
   const groessen = []
   s.on('response', async (r) => { try { const h = await r.allHeaders(); groessen.push([new URL(r.url()).pathname.slice(0, 50), Number(h['content-length'] ?? 0)]) } catch {} })
-  await s.addInitScript(() => {
-    window.__lange = []
-    new PerformanceObserver((l) => l.getEntries().forEach((e) => window.__lange.push(Math.round(e.duration)))).observe({ type: 'longtask', buffered: true })
-    window.__lcp = 0
-    new PerformanceObserver((l) => { const e = l.getEntries().at(-1); if (e) window.__lcp = Math.round(e.startTime) }).observe({ type: 'largest-contentful-paint', buffered: true })
-  })
+  await s.addInitScript(messhaken)
   const t0 = Date.now()
   await s.goto('https://anime-kalender.de/#/woche', { waitUntil: 'load' })
   await s.waitForSelector('.ak-oeffnen', { timeout: 60000 })

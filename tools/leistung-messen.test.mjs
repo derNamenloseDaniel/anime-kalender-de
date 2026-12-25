@@ -27,6 +27,7 @@ const wurzel = wegwerfWurzel('leistung-messen-test')
 try {
   schreibe(wurzel, 'seite/index.html', SEITE)
   const adresse = `${pathToFileURL(join(wurzel, 'seite/index.html')).href}#/woche`
+  kopiere(wurzel, 'tools/leistung-messen-haken.mjs')
   const skript = kopiere(wurzel, 'tools/leistung-messen.mjs', [["'https://anime-kalender.de/#/woche'", JSON.stringify(adresse)]])
   const muster = /^(Desktop|Handy 4x CPU): erster Termin nach (\d+) ms, LCP (\d+) ms, DCL (\d+) ms, lange Tasks (\d+) \(Summe (\d+) ms, max (\d+) ms\)$/
   const lesen = (r) => {

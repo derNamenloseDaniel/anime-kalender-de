@@ -42,7 +42,6 @@ export const ZWILLING_AUSNAHMEN: Record<number, string> = {
   [-2675]: 'Arielle (1992, 31 Folgen, Disney) ist nicht der Film Ningyohime von 1974 (AniList 117800)',
   [-237268]: 'Sylvanian Families (1987, 26 Folgen, DiC) ist weder die OVA von 2007 (AniList 8644) noch die Kurzreihe von 2017 (187052)',
   [-325553]: 'Journey (angekündigt, Disney+, Higher Ground) ist nicht der Kurzfilm von 2018 (aniSearch 16769)',
-  [-69770]: 'ungeklärt: KIKO (TMDB ohne Datum, 2 Folgen, MNC) und „Kiko“ (2016, 52 Folgen, aniSearch 16773) sind nicht am selben Beleg festzumachen',
   [-204084]: 'ungeklärt: ADN-Handliste (Serie 887) und TMDB 204084 „Dreamland“ (2026, 10 Folgen, Start 2026-10-17); ob AniList 114466 „Dreamland“ dasselbe Werk ist, ist ungeklärt (Klärung offen), deshalb nicht zusammengelegt',
 }
 

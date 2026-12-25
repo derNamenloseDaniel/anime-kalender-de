@@ -7,7 +7,7 @@ import { OUT } from './grundlagen.ts'
  * die Felder des Kerns vor (`loadAllTitles`), deshalb verlor der volle Bestand seine Erwartung: Im Panel fehlte „Vorstaffel bei Netflix auf
  * Deutsch“ (24.12.2026: 2 von 2 Titeln, 204650 und 220622). Hier bekommt jede Kernzeile die Ankündigung mit Erwartung aus der Auslieferung.
  */
-export function gleicheKernErwartetAn(ausgeliefert: Title[]): number {
+export function gleicheKernErwartetAn(ausgeliefert: Title[]): void {
   const erwartet = new Map(ausgeliefert.filter((t) => t.ankuendigung?.erwartet).map((t) => [t.id, t.ankuendigung]))
   let geaendert = 0
   const kern = readJson<Title[]>(`${OUT}/titles-core.json`, []).map((t) => {
@@ -16,8 +16,7 @@ export function gleicheKernErwartetAn(ausgeliefert: Title[]): number {
     geaendert++
     return { ...t, ankuendigung }
   })
-  if (!geaendert) return 0
+  if (!geaendert) return
   writeJson(`${OUT}/titles-core.json`, kern)
   log(`${geaendert} Kernzeile(n) mit erwarteter Synchro aus der Auslieferung ergänzt`)
-  return geaendert
 }

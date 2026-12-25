@@ -254,6 +254,7 @@ pipeline/check-cr-teildeutsch.ts
 pipeline/check-cr-geplante-staffel.ts
 pipeline/check-cr-teilseiten-bestand-kulisse.ts
 pipeline/check-cr-teilseiten.ts
+pipeline/check-cr-spaetester-termin.ts
 pipeline/check-cr-termine-neu.ts
 pipeline/check-cr-termine-laufend.ts
 pipeline/check-cr-us-nein-adresse.ts

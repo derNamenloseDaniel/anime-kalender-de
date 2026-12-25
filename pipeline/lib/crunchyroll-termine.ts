@@ -81,6 +81,8 @@ export interface CrTermin {
   time?: string
   /** Gesetzt, wenn `time` aus dem Wochenprogramm statt aus dem API-Stempel kommt: der Artikel, der sie belegt. */
   zeitQuelle?: string
+  /** Woher die Tage kommen, wenn Crunchyroll heute keine mehr nennt. */
+  tagQuellen?: string[]
   /** `Serienkennung|Tag` der ersetzten Zeit — Schlüssel der Merkliste (`cr-zeit-merkliste.ts`). */
   zeitSchluessel?: string
   episodeCount: number
@@ -151,7 +153,7 @@ function tageDazwischen(a: string, b: string): number {
  * **Eine einzige Folge ist kein Abwurf, solange der Rest der Staffel noch kommt** (`laufend`; Aoashi Staffel 2,
  * 26.10.2026: Folge 1 am 25.10. stand als „Neu bei Crunchyroll, 24 Folgen“). Ein Abwurf braucht mehrere Folgen an einem Tag.
  */
-function messeRhythmus(daten: string[], laufend = false): 'weekly' | 'batch' {
+export function messeRhythmus(daten: string[], laufend = false): 'weekly' | 'batch' {
   const tage = [...new Set(daten)].sort()
   if (tage.length <= 1) return laufend && daten.length === 1 ? 'weekly' : 'batch'
   /* Eine Staffel mittendrin hat Pausen, aber keinen Abwurf: Folgen an mehreren Tagen sind ihr Sendeplan. */
@@ -237,8 +239,20 @@ function verwirfPaar(grund: string, serie: CrSerie, titel: number, zahl: string)
   return null
 }
 
+/**
+ * Der Block ohne seine Zwischenfolgen, wenn genau dann die Folgenzahl des Titels aufgeht. Eine Zusammenfassung trägt bei Crunchyroll keine ganze Nummer
+ * („7.5“) und zählt in unserer Folgenzahl nicht mit (The Faraway Paladin: 13 datiert, 12 laut Bestand, 25.12.2026).
+ */
+function ohneZwischenfolgen(block: CrStaffel, titel: Title): CrStaffel {
+  const folgen = datierte(block)
+  const nummerierte = folgen.filter((f) => f.nummer !== undefined)
+  if (nummerierte.length !== titel.episodes) return block
+  return { ...block, deutsch: block.deutsch - (folgen.length - nummerierte.length), deutscheFolgen: nummerierte }
+}
+
 /** Der Termin für ein Paar aus Titel und Block — `null`, wenn die ganze Serie verworfen wird. */
-function terminAusPaar(serie: CrSerie, titel: Title, block: CrStaffel, jetzt: number): CrTermin | null {
+function terminAusPaar(serie: CrSerie, titel: Title, roherBlock: CrStaffel, jetzt: number): CrTermin | null {
+  const block = ohneZwischenfolgen(roherBlock, titel)
   const folgen = datierte(block)
 
   /*
@@ -307,6 +321,7 @@ function terminAusPaar(serie: CrSerie, titel: Title, block: CrStaffel, jetzt: nu
     beobachtet: beobachtetVon(folgen, mitWerkszahl ? titel.episodes! : folgen.length, laufend ? lueckenlosAb(folgen)! - 1 : 0),
     rhythmus,
     blockName: block.name,
+    tagQuellen: block.tagQuellen,
     datiert: folgen.length,
   }
 }

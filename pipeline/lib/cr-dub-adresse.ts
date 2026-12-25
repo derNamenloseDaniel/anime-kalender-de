@@ -2,11 +2,12 @@
  * Eine Crunchyroll-Adresse im Regelweg des Dub-Abrufs (`scrape-crunchyroll-dub.ts`): Serienkennung finden, Serie lesen, ablegen.
  * Aus der Schleife in `main()` unverändert herausgelöst: Die Zähler kommen je Adresse als Ergebnis zurück.
  */
-import { warn } from './util.ts'
+import { log, warn } from './util.ts'
 import { todayIso } from '../../shared/time.ts'
 import type { CrSerie } from './crunchyroll-dub.ts'
 import { crunchyrollSeriesId } from './crunchyroll.ts'
 import { serieAblegen } from './cr-frisch.ts'
+import { merkeSpaetereTage, type SpaetesteTage } from './cr-spaetester-termin.ts'
 import { serieHinterFolge, serieLesen, summeDeutsch } from './crunchyroll-lesen.ts'
 import type { KennungsDatei } from './cr-dub-kennungen.ts'
 import {
@@ -24,6 +25,8 @@ export interface AdressKontext {
   /** Eine Serie wird je Lauf **einmal** geholt, nicht einmal je Adresse. */
   jeSerie: Map<string, CrSerie>
   neuFolgen: Map<string, string[]>
+  /** Je Folge der späteste gelesene Tag (`cr-spaetester-termin.ts`); `sichern` schreibt ihn mit. */
+  spaeteste: SpaetesteTage
   seitenHolen: () => Promise<CrunchyrollSeiten>
   nurFehler: boolean
   fehlerGrenze: string
@@ -93,7 +96,10 @@ async function leseUndLege(url: string, seriesId: string, k: AdressKontext): Pro
     entfernte den Verweis als „deutscher Katalog führt keine Staffel". Der alte Stand
     bleibt stehen, samt Prüfdatum: So kommt die Serie beim nächsten Lauf gleich wieder dran.
   */
+  const vorher = k.bestand.get(url)
   const behalten = serieAblegen(k.bestand, url, serie, seriesId, k.neuFolgen) === 'behalten'
+  const zurueckdatiert = merkeSpaetereTage(k.spaeteste, seriesId, { vorher, gelesen: serie, abgelegt: k.bestand.get(url)! })
+  if (zurueckdatiert) log(`  ${zurueckdatiert} deutsche Folgen von ${seriesId} stehen jetzt früher, der spätere Tag ist gemerkt`)
   return { serie, behalten }
 }
 

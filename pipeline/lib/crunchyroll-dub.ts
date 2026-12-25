@@ -70,6 +70,8 @@ export interface CrStaffel {
   deutscheFassung?: boolean
   /** Je deutscher Folge die Kennung und der belegte deutsche Termin. */
   deutscheFolgen?: CrDeutscheFolge[]
+  /** Nur im Bau: woher die Tage kommen, wenn Crunchyroll heute keine mehr nennt (`cr-spaetester-termin.ts`). */
+  tagQuellen?: string[]
 }
 
 export interface CrSerie {

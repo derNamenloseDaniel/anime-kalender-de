@@ -4,3 +4,5 @@ Teile von `docs/wissen/quellen.md`, neue Abschnitte. Einstieg: [quellen.md](../q
 
 - [Anime2You: Prime-Link auf einen Kanal (24.12.2026)](anime2you-prime-link-auf-kanal-24-12-2026.md)
 - [Meldung ohne Release: Frist statt Start, Kanal ohne eigene Seite (25.12.2026)](meldung-mit-frist-statt-start-25-12-2026.md)
+- [Crunchyroll datiert deutsche Folgen nachträglich zurück (25.12.2026)](crunchyroll-datiert-deutsche-folgen-zurueck-25-12-2026.md)
+- [Crunchyrolls Datum für „kein Termin“ (25.12.2026)](crunchyroll-datum-kein-termin-25-12-2026.md)

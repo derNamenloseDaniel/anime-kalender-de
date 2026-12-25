@@ -1,5 +1,5 @@
 [
   { "name": "Kontrolle (unmutiert)", "aenderungen": [] },
-  { "name": "Bestand: Kopfdatei im Bestand nie gesucht", "aenderungen": [{ "datei": "pipeline/check-datenbank-kopf-bestand.ts", "zeile": 24, "suche": "const name = `${DB_KOPF_DATEI}.json`", "ersetze": "const name = `${DB_KOPF_DATEI}-alt.json`" }], "tests": ["npx tsx pipeline/check-datenbank-kopf-bestand.ts"] },
-  { "name": "Bestand: Kopfdatei mit falschem Tag gerechnet", "aenderungen": [{ "datei": "pipeline/check-datenbank-kopf-bestand.ts", "zeile": 34, "suche": "cartoons, kern, releases, kopf.stand)", "ersetze": "cartoons, kern, releases, '2020-01-01')" }], "tests": ["npx tsx pipeline/check-datenbank-kopf-bestand.ts"] }
+  { "name": "Bestand: Kopfdatei im Bestand nie gesucht", "aenderungen": [{ "datei": "pipeline/check-datenbank-kopf-bestand.ts", "zeile": 25, "suche": "const name = `${DB_KOPF_DATEI}.json`", "ersetze": "const name = `${DB_KOPF_DATEI}-alt.json`" }], "tests": ["npx tsx pipeline/check-datenbank-kopf-bestand.ts"] },
+  { "name": "Bestand: Kopfdatei mit falschem Tag gerechnet", "aenderungen": [{ "datei": "pipeline/check-datenbank-kopf-bestand.ts", "zeile": 35, "suche": "cartoons, kern, releases, kopf.stand)", "ersetze": "cartoons, kern, releases, '2020-01-01')" }], "tests": ["npx tsx pipeline/check-datenbank-kopf-bestand.ts"] }
 ]

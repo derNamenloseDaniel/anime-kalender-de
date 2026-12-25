@@ -130,8 +130,10 @@ gleich('luckenlosAb: nur offizielle Meldungen, heute', luckenlosAb([meldung('202
 
 // ---------------------------------------------------------------------------------------------------------------------
 // panelLink: Adresse des Datenbank-Panels mit Titelkennung
-gleich('panelLink: Kennung 7', panelLink(7), 'https://anime-kalender.de/#/datenbank?t=7')
-gleich('panelLink: Kennung 12345', panelLink(12345), 'https://anime-kalender.de/#/datenbank?t=12345')
+const karte = new Map([[7, 70], [12345, 9]])
+gleich('panelLink: AniList 7 führt auf die eigene Kennung 70', panelLink(7, karte), 'https://anime-kalender.de/#/datenbank?t=70')
+gleich('panelLink: AniList 12345 führt auf die eigene Kennung 9', panelLink(12345, karte), 'https://anime-kalender.de/#/datenbank?t=9')
+gleich('panelLink: ohne eigene Kennung kein Link', panelLink(8, karte), 'AniList 8 (ohne eigene Kennung)')
 
 // ---------------------------------------------------------------------------------------------------------------------
 // buchstabenListe / buchstabenLeiste / verzeichnisAdressen

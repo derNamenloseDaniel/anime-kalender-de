@@ -108,7 +108,10 @@ function pruefeSchreibeStaffel0Liste(): void {
     [604, { stufe: 'sicher', grund: 'Datum, Name und Länge gleich', treffer: treffer(900, 4, 0, 0, true) }],
   ])
   const eintraege = { '1': { tmdbId: 900, e: 1 }, '2': { tmdbId: 900, e: 2 } } as unknown as Record<string, Staffel0Eintrag>
+  /* Die Liste verlinkt die eigene Kennung (einmal je Prozess gelesen); danach ist die Datei wieder weg. */
+  schreibe(JSON.stringify({ titel: [[6601, 601, 0], [6603, 603, 0], [6503, 503, 0]] }), 'data', 'kennungen.json')
   schreibeStaffel0Liste(kandidaten, offen, new Set(['77']), eintraege)
+  rmSync(pfad('data', 'kennungen.json'))
   const soll = [
     '# TMDB-Staffel 0: unsichere Treffer',
     '',
@@ -117,8 +120,8 @@ function pruefeSchreibeStaffel0Liste(): void {
     '',
     '| Titel | Start | TMDB | Werte | Grund |',
     '|---|---|---|---|---|',
-    '| [Ein/Name Zwei](https://anime-kalender.de/#/woche?t=601) | 2025-02-01 | [tv/900/season/0](https://www.themoviedb.org/tv/900/season/0) Folge 2 | +2 Tage, Länge –, Name gleich | Name gleich / Datum |',
-    '| [603](https://anime-kalender.de/#/woche?t=603) | 2025-03-01 | [tv/901/season/0](https://www.themoviedb.org/tv/901/season/0) Folge 5 | -1 Tage, Länge ±3 min, Name anders | Datum nah |',
+    '| [Ein/Name Zwei](https://anime-kalender.de/#/woche?t=6601) | 2025-02-01 | [tv/900/season/0](https://www.themoviedb.org/tv/900/season/0) Folge 2 | +2 Tage, Länge –, Name gleich | Name gleich / Datum |',
+    '| [603](https://anime-kalender.de/#/woche?t=6603) | 2025-03-01 | [tv/901/season/0](https://www.themoviedb.org/tv/901/season/0) Folge 5 | -1 Tage, Länge ±3 min, Name anders | Datum nah |',
     '',
   ].join('\n')
   gleich('schreibeStaffel0Liste: Datei = Kopf, Zählzeile und nur die unsicheren Zeilen (nicht kein, nicht sicher)', listenText(), soll)
@@ -410,7 +413,7 @@ async function pruefeStaffel0MitTreffer(): Promise<void> {
   pruefe('holeStaffel0: Liste zählt 3 zugeordnet, 1 unsicher', liste.includes(' 3 Titel sind zugeordnet') && liste.includes(', 1 unsicher (diese Liste), 0 ohne Zuordnung'), liste)
   pruefe(
     'holeStaffel0: Liste führt 503 mit Treffer Folge 5',
-    liste.includes('| [Third Odd Special](https://anime-kalender.de/#/woche?t=503) | 2025-09-01 | [tv/900/season/0](https://www.themoviedb.org/tv/900/season/0) Folge 5 | +3 Tage, Länge ±0 min, Name gleich |'),
+    liste.includes('| [Third Odd Special](https://anime-kalender.de/#/woche?t=6503) | 2025-09-01 | [tv/900/season/0](https://www.themoviedb.org/tv/900/season/0) Folge 5 | +3 Tage, Länge ±0 min, Name gleich |'),
     liste,
   )
   // Zweiter Lauf am selben Tag: die Einträge sind frisch; nur der eintraglose 503 wird erneut geprüft (Serie gelesen, keine Bilder).

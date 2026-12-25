@@ -1,6 +1,7 @@
 /**
  * Start-Budget (19.11.2026): Die Texte der nachgeladenen Ansichten liegen in `web/src/lib/i18n-spaet.ts`. Jede Datei, die die App per
  * `import('…')` nachlädt, muss sie importieren (sonst zeigt die Ansicht rohe Schlüssel), und kein Schlüssel steht in beiden Tafeln.
+ * Seit 25.12.2026 (N58) kommen auch die deutschen Schlagwort-Namen (3 KB gzip) erst mit ihnen.
  */
 import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
@@ -48,6 +49,15 @@ pruefe('die späten Texte sind nicht leer', spaet.size > 400, spaet.size)
 pruefe('kein Schlüssel steht in der frühen und der späten Tafel', frueh.every((k) => !spaet.has(k)), frueh.filter((k) => spaet.has(k)))
 pruefe('Fall: Wurzel ohne Import wird erkannt', nachgeladeneWurzeln(new Map([['/x/a.tsx', "x(() => import('./B.tsx'))"]])).join() === resolve('/x/B.tsx'))
 pruefe('Fall: typeof import zählt nicht', nachgeladeneWurzeln(new Map([['/x/a.tsx', "T<typeof import('./B.tsx').B>"]])).length === 0)
+
+{
+  const leser = [...quellen].filter(([, t]) => t.includes('mappings-keywords')).map(([p]) => p.replace(LIB, '')).filter((p) => !p.endsWith('i18n-spaet-ablage.ts'))
+  pruefe('die Schlagwort-Namen liest nur i18n-spaet.ts (sonst lägen sie wieder im Start-Bündel)', leser.join().replace(/\\/g, '/') === '/i18n-spaet.ts', leser)
+  await import('../web/src/lib/i18n-spaet.ts')
+  const { useLang } = await import('../web/src/lib/i18n.tsx')
+  const wort = (n: string): string => useLang().tKeyword(n)
+  pruefe('mit den späten Texten nennt tKeyword den deutschen Namen; ein unbekanntes Schlagwort bleibt, wie es ist', wort('Acrobatics') === 'Akrobatik' && wort('Angels') === 'Engel' && wort('Gibt Es Nicht') === 'Gibt Es Nicht', wort('Acrobatics'))
+}
 
 if (fehler) {
   console.error(`check-start-texte: ${fehler} Zusicherung(en) verletzt.`)

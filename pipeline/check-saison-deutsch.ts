@@ -3,8 +3,9 @@
  * Gerechnet wird wie der Bau (`katalogAusBestand`) auf `titles.json`, nicht auf der erzeugten `saison.json` — die kommt erst mit dem nächsten Bestandsbau. Die Prüfung auf den echten Daten steht in `check-saison-deutsch-bestand.ts`.
  */
 import { deutscheAngabe, tonspurBeleg } from './bau/saison-deutsch.ts'
-import { hatDeutsch } from '../shared/saison.ts'
-import { katalogZeile, stufeVon, type SaisonKatalogTitel } from '../web/src/lib/saison.ts'
+import { deutscherTermin, hatDeutsch } from '../shared/saison.ts'
+import { katalogZeile, stufeVon, zeilenDerSaison, type SaisonKatalogTitel } from '../web/src/lib/saison.ts'
+import { ausblickGruppen } from '../web/src/lib/saison-ausblick.ts'
 import type { Release, Title } from '../shared/types.ts'
 
 let fehler = 0
@@ -62,6 +63,29 @@ const mitFalschemWeg = titel({ streams: [{ platform: 'netflix', url: 'https://y'
 pruefe('Weg mit dub false und dubRanges liefert keinen Tag (deVon)', deutscheAngabe(mitFalschemWeg, [sub('joyn', '2026-07-02')]).deVon === undefined && !tonspurBeleg(mitFalschemWeg))
 pruefe('Weg ohne dub (false oder fehlt) zählt nicht als Deutsch', !hatDeutsch(titel({ streams: [{ platform: 'netflix', url: 'https://x', dub: false }] })) && !hatDeutsch(titel({ streams: [{ platform: 'netflix', url: 'https://x' }] })))
 pruefe('abgeleitet neben einem belegten Weg: bestätigt', hatDeutsch(gemischt) && stufeVon(gemischt, undefined, T0) === 'bestaetigt')
+
+console.log('Ein Termin ohne Sprachangabe ist kein deutscher Termin, solange nichts Deutsch belegt')
+{
+  const serie = (id: number, extra: Partial<Title> = {}) => titel({ id, format: 'ONA', jpSeason: 'FALL', ...extra })
+  const rel = (titleId: number, datum: string, sprache?: 'offen' | 'erwartet'): Release => ({ titleId, platform: 'disneyplus', sprache, schedule: { firstEpisodeDate: datum } }) as Release
+  const bestand = [serie(900011), serie(900012), serie(900013, { streams: mitDub.streams }), serie(900014)]
+  const releases = new Map([
+    [900011, [rel(900011, '2026-10-02', 'offen')]],
+    [900012, [rel(900012, '2026-10-02', 'erwartet'), rel(900012, '2026-10-09')]],
+    [900013, [rel(900013, '2026-10-02', 'offen')]],
+    [900014, [rel(900014, '2026-11-02', 'erwartet')]],
+  ])
+  const jetzt = new Map(zeilenDerSaison(bestand, releases, { jahr: 2026, saison: 'FALL' }, undefined, T0).map((z) => [z.id, z]))
+  const zeige = (id: number) => `${jetzt.get(id)!.stufe}|${jetzt.get(id)!.de ?? '-'}|${jetzt.get(id)!.erschienen}`
+  pruefe('nur „Synchro offen“: offen, kein deutscher Tag, nicht erschienen', zeige(900011) === 'offen|-|false', zeige(900011))
+  pruefe('„erwartet“ vor einem Termin mit Synchro: der deutsche Tag zählt', zeige(900012) === 'auf-deutsch|2026-10-09|true', zeige(900012))
+  pruefe('belegtes Deutsch am Titel: der Termin bleibt', zeige(900013) === 'auf-deutsch|2026-10-02|true', zeige(900013))
+  pruefe('nur „erwartet“ in der Zukunft: offen', zeige(900014) === 'offen|-|false', zeige(900014))
+  const spaeter = bestand.map((t) => ({ ...t, jpYear: 2027, jpSeason: 'WINTER' }) as Title)
+  const aus = ausblickGruppen(spaeter, releases, undefined, undefined, T0).flatMap((g) => g.zeilen).map((z) => `${z.id}:${z.stufe}:${z.de ?? '-'}`).sort().join()
+  pruefe('der Ausblick rechnet gleich', aus === '900011:offen:-,900012:auf-deutsch:2026-10-09,900013:auf-deutsch:2026-10-02,900014:offen:-', aus)
+  pruefe('deutscherTermin: ohne Releases und ohne verwertbaren Termin nichts', deutscherTermin(serie(900011), undefined) === undefined && deutscherTermin(serie(900011), releases.get(900011)) === undefined && deutscherTermin(serie(900012), releases.get(900012))?.datum === '2026-10-09')
+}
 
 if (fehler) {
   console.error(`${fehler} Zusicherung(en) verletzt.`)

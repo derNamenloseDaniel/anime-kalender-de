@@ -181,11 +181,13 @@ export function belegArtenVon(titleId: number, s: StreamLink, q: BelegQuellen): 
   if (s.dub !== true || s.dubAbgeleitet) return []
   const kerne = [adressKern(s.url), adressKern(s.seite)].filter(Boolean)
   const juengster = (belege: ReadonlyMap<string, string>) => [...kerne.map((k) => belege.get(`${titleId}|${k}`)), belege.get(`${titleId}|${s.platform}`)].filter(Boolean).sort().pop()
-  const handDatum = juengster(q.hand)
+  const geprueft = juengster(q.hand)
+  /* Hat eine jüngere Messung den Weg über den Handbeleg hinaus gehoben, gilt ihr Tag, nicht der alte Prüftag (8049 E). */
+  const handDatum = s.messTag && geprueft && geprueft < s.messTag ? undefined : geprueft
   const artikelDatum = juengster(q.artikel)
   const serie = /\/series\/([a-z0-9]+)/i.exec(s.url)?.[1]?.toLowerCase()
   const crKerne = [crunchyrollKern(s.url), crunchyrollKern(s.seite)].filter(Boolean)
-  const katalogDatum = s.platform === 'crunchyroll' ? [...crKerne.map((k) => q.katalog.get(k)), serie ? q.katalog.get(`serie:${serie}`) : undefined, ...kerne.map((k) => q.video.get(`${titleId}|${k}`))].filter(Boolean).sort().pop() : undefined
+  const katalogDatum = s.platform === 'crunchyroll' ? [s.messTag, ...crKerne.map((k) => q.katalog.get(k)), serie ? q.katalog.get(`serie:${serie}`) : undefined, ...kerne.map((k) => q.video.get(`${titleId}|${k}`))].filter(Boolean).sort().pop() : undefined
   const belege = [
     handDatum ? `hand@${handDatum}` : '',
     katalogDatum ? `katalog@${katalogDatum}` : '',
@@ -217,6 +219,7 @@ export function kennzeichneBelege(titel: Iterable<Title>, q: BelegQuellen): numb
         s.dubBeleg = arten[0]
         if (istBeleg(arten[0])) n++
       } else delete s.dubBeleg
+      delete s.messTag
     }
   }
   return n

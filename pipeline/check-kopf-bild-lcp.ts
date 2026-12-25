@@ -23,7 +23,7 @@ ignoriereCss()
 const { bannerBild, PANEL_BILD_SIZES } = await import('../web/src/lib/banner-bild.ts')
 const { KopfGrund } = await import('../web/src/components/detail/kopf-bild.tsx')
 const { KOPF_BILD_FRIST_MS, erwarteGrosse, gibGrosseFrei, kopfBildFertig, nachGrossen, nachKopfBild } = await import('../web/src/lib/kopf-bild-signal.ts')
-const { kopfBildZuerst, kopfListeMoeglich, ladeKopfListe } = await import('../web/src/lib/datenbank-nach-kopf.ts')
+const { kopfBildZuerst, kopfListeMoeglich, ladeKopfListe, planeNachListe } = await import('../web/src/lib/datenbank-nach-kopf.ts')
 const { loadAllTitles, loadFranchisesNachTiteln } = await import('../web/src/lib/data.ts')
 const { EMPTY_FILTERS } = await import('../web/src/lib/filters.ts')
 
@@ -148,25 +148,35 @@ await schiebe(KOPF_BILD_FRIST_MS)
 pruefe('Panel, Vorgabe, Frist erreicht: die Kopfdatei wird angefordert', [...gefragt].sort().join() === 'datenbank-kopf,meta', gefragt)
 await act(async () => frueh.unmount())
 pruefe('Panel geschlossen: der Plan ist abgebrochen, franchises.json wartet nicht mehr', (await zeigt(nachGrossen())) === 'frei')
+/* Die Kopfdatei fehlte (404): Die großen Dateien wurden danach eingeplant und warten noch einmal auf das Kopfbild; ablaufen lassen. */
+await schiebe(KOPF_BILD_FRIST_MS)
+gefragt.length = 0
+/* Sortierung nach Titel: Dahinter kommt keine Liste aus der Kopfdatei, also auch keine Bilder, auf die zu warten wäre (Bilder bleiben hier leer, der Takt wird nie ausgelöst). */
+const ohneListe = await nachladen(vorgabe(21, { sort: 'titel' }), { heute: '2026-12-19', grouped: false })
+pruefe('Panel, andere Sortierung: die großen Dateien warten nur auf das Kopfbild, nicht auf Bilder der Liste', gefragt.length === 0 && uhr.offen() === 2, [gefragt, uhr.offen()])
+await schiebe(KOPF_BILD_FRIST_MS)
+pruefe('Panel, andere Sortierung, Kopfbild fertig: titles.json, synonyme.json, cartoons.json sofort, keine Kopfdatei', [...gefragt].sort().join() === 'cartoons,synonyme,titles', gefragt)
+await act(async () => ohneListe.unmount())
 gefragt.length = 0
 const takt1 = takt.length
 antworten = { titles: [{ id: 900001, genres: [] }], synonyme: {}, cartoons: [{ id: 900002, genres: [] }] }
-const mitPanel = await nachladen(route(21))
-pruefe('Panel offen: nichts angefordert, die großen Dateien warten auf die Bilder der Liste (Plan, kein Zeitgeber; N-640)', gefragt.length === 0 && uhr.offen() === 0 && takt.length === takt1 + 1, [gefragt, uhr.offen(), takt.length])
+const mitPanel = await nachladen(vorgabe(21), { heute: '2026-12-19', grouped: false })
+pruefe('Panel offen: nichts angefordert, die großen Dateien warten auf die Bilder der Liste (Plan; ein Zeitgeber: die Kopfdatei wartet auf das Kopfbild; N-640)', gefragt.length === 0 && uhr.offen() === 1 && takt.length === takt1 + 1, [gefragt, uhr.offen(), takt.length])
 bilder.push(listenBild(false))
 takt[takt1]!()
-pruefe('Panel offen, Bild der Liste noch nicht da: nichts angefordert, kein Leerlauf geplant', gefragt.length === 0 && uhr.offen() === 0, [gefragt, uhr.offen()])
+pruefe('Panel offen, Bild der Liste noch nicht da: nichts angefordert, kein Leerlauf geplant', gefragt.length === 0 && uhr.offen() === 1, [gefragt, uhr.offen()])
 bilder[0]!.complete = true
 takt[takt1]!()
-pruefe('Panel offen, Bilder da: Leerlauf geplant, noch nichts angefordert', gefragt.length === 0 && uhr.offen() === 1, [gefragt, uhr.offen()])
+pruefe('Panel offen, Bilder da: Leerlauf geplant, noch nichts angefordert', gefragt.length === 0 && uhr.offen() === 2, [gefragt, uhr.offen()])
 await schiebe(100)
-pruefe('Panel offen, Plan ausgelöst: titles.json, synonyme.json, cartoons.json warten auf das Kopfbild', gefragt.length === 0 && uhr.offen() === 2, [gefragt, uhr.offen()])
+pruefe('Panel offen, Plan ausgelöst: titles.json, synonyme.json, cartoons.json warten auf das Kopfbild', gefragt.length === 0 && uhr.offen() === 3, [gefragt, uhr.offen()])
 /* Frist als Zahl aus der Absicht (3 s), nicht aus dem Prüfling. */
 pruefe('Frist ist 3000 ms', KOPF_BILD_FRIST_MS === 3000, KOPF_BILD_FRIST_MS)
 await schiebe(2999)
-pruefe('Panel offen, 2999 ms ohne Kopfbild: noch nichts angefordert', gefragt.length === 0, gefragt)
+/* Die Kopfdatei wartet seit dem Öffnen (100 ms länger); hier fehlt sie (404). */
+pruefe('Panel offen, 2999 ms ohne Kopfbild: noch keine der großen Dateien angefordert', [...gefragt].sort().join() === 'datenbank-kopf,meta', gefragt)
 await schiebe(1)
-pruefe('Panel offen, Frist 3000 ms erreicht: alle drei angefordert, kein Zeitgeber übrig', [...gefragt].sort().join() === 'cartoons,synonyme,titles' && uhr.offen() === 0, [gefragt, uhr.offen()])
+pruefe('Panel offen, Frist 3000 ms erreicht: alle drei angefordert, kein Zeitgeber übrig', [...gefragt].sort().join() === 'cartoons,datenbank-kopf,meta,synonyme,titles' && uhr.offen() === 0, [gefragt, uhr.offen()])
 pruefe('Panel offen, nach der Frist: Liste und Cartoons kommen im Zustand an', geladen?.allTitles?.map((t) => t.id).join() === '900001' && geladen.cartoons?.map((t) => t.id).join() === '900002', [geladen?.allTitles, geladen?.cartoons])
 await act(async () => mitPanel.unmount())
 antworten = {}
@@ -225,8 +235,7 @@ pruefe('Titel ohne Synchro eingeblendet: nein', kopfListeMoeglich(vorgabe(21), t
 pruefe('andere Ansicht: nein', kopfListeMoeglich(vorgabe(21, { view: 'woche' }), true, schalter) === false)
 const KOPF = { data: { titles: [{ id: 31 }, { id: 32 }] }, stand: '2026-12-19', gesamt: { ergebnisse: 120, mitSynchro: 100, zahlen: {} } } as unknown as Awaited<ReturnType<typeof ladeKopfListe>> & object
 pruefe('Kopfdatei von heute: kommt', (await ladeKopfListe('2026-12-19', async () => KOPF)) === KOPF)
-pruefe('Kopfdatei von gestern gilt noch (Tag danach)', (await ladeKopfListe('2026-12-20', async () => KOPF)) === KOPF)
-pruefe('Kopfdatei von vorgestern: nichts', (await ladeKopfListe('2026-12-21', async () => KOPF)) === undefined)
+pruefe('Seite von gestern: nichts (ihre Karten rückten beim Nachladen)', (await ladeKopfListe('2026-12-20', async () => KOPF)) === undefined)
 pruefe('Abruf scheitert: nichts, kein Fehler', (await ladeKopfListe('2026-12-19', () => Promise.reject(new Error('404')))) === undefined)
 {
   const meta = { genres: [], stand: 'x' }
@@ -250,6 +259,32 @@ pruefe('Abruf scheitert: nichts, kein Fehler', (await ladeKopfListe('2026-12-19'
   pruefe('danach: die vollen Titel ersetzen die Liste der Kopfdatei', geladen?.allTitles?.map((t) => t.id).join() === '900001', geladen?.allTitles)
   await act(async () => mitKopf.unmount())
   antworten = {}
+}
+{
+  console.log('\nWarten auf die Bilder der Liste nur, wenn eine Liste kommt (planeNachListe):')
+  const plan = async (liste: Promise<unknown> | undefined) => {
+    const lauf = { los: 0, abbau: 0, plan: () => {}, ende: () => {} }
+    lauf.ende = planeNachListe(liste, () => void lauf.los++, (los) => { lauf.plan = los; return () => void lauf.abbau++ })
+    await ruhe()
+    return lauf
+  }
+  const keine = await plan(undefined)
+  const alt = await plan(Promise.resolve(undefined))
+  pruefe('keine Liste (andere Sortierung) und veraltete Kopfdatei: sofort, der Plan ist abgebaut', keine.los === 1 && keine.abbau === 1 && alt.los === 1 && alt.abbau === 1, [keine, alt])
+  alt.plan()
+  pruefe('danach löst der Plan nicht ein zweites Mal aus', alt.los === 1, alt.los)
+  const kommt = await plan(Promise.resolve(KOPF))
+  const haengt = await plan(new Promise(() => {}))
+  pruefe('die Liste kommt oder ihre Datei hängt: es bleibt beim Plan (Bilder, Frist)', kommt.los === 0 && kommt.abbau === 0 && haengt.los === 0 && haengt.abbau === 0, [kommt, haengt])
+  kommt.plan()
+  haengt.plan()
+  pruefe('der Plan löst dann genau einmal aus', kommt.los === 1 && haengt.los === 1, [kommt.los, haengt.los])
+  let melde: (k: undefined) => void = () => {}
+  const zu = await plan(new Promise<undefined>((f) => (melde = f)))
+  zu.ende()
+  melde(undefined)
+  await ruhe()
+  pruefe('Panel geschlossen, bevor die Kopfdatei antwortet: nichts startet mehr, der Plan ist abgebaut', zu.los === 0 && zu.abbau === 1, zu)
 }
 dom.entferne()
 g.setTimeout = echtSetTimeout

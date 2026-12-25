@@ -118,7 +118,7 @@
         "datei": "pipeline/bau/beleg-art.ts",
         "suche": "s.platform === 'adn' && q.adn(s.url)",
         "ersetze": "q.adn(s.url)",
-        "zeile": 192
+        "zeile": 194
       }
     ],
     "tests": [

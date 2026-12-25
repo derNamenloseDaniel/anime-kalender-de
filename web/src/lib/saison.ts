@@ -1,5 +1,5 @@
 import type { PlatformId, Release, Title } from '@shared/types.ts'
-import { ersterTermin, hatDeutsch, istSerie, saisonZeitraum, type SaisonTag } from '@shared/saison.ts'
+import { deutscherTermin, hatDeutsch, istSerie, saisonZeitraum, type SaisonTag } from '@shared/saison.ts'
 import { todayIso } from '@shared/time.ts'
 
 export { anbieterChips, anbieterVon, ersterTermin, hatDeutsch, saisonText, saisonVon, versetzt } from '@shared/saison.ts'
@@ -93,7 +93,7 @@ export function zeilenDerSaison(
   const zeilen: SaisonZeile[] = []
   for (const t of titles) {
     if (!istSerie(t.format)) continue
-    const termin = ersterTermin(releasesByTitle.get(t.id))
+    const termin = deutscherTermin(t, releasesByTitle.get(t.id))
     /* Ein verstrichener, nur abgeleiteter Termin (Simulcast-Tag) ist kein deutscher Erscheinungstag — die Zeile sagt dann „noch kein deutscher Termin“ statt „erschienen am“. */
     const verstrichen = Boolean(termin?.geschaetzt && termin.datum <= heute && !hatDeutsch(t))
     if (t.jpYear === s.jahr && t.jpSeason === s.saison) zeilen.push({ id: t.id, titel: t, deutsch: hatDeutsch(t), stufe: stufeVon(t, termin, heute), erschienen: termin !== undefined && termin.datum <= heute && !verstrichen, jp: datei?.jp[String(t.id)], de: verstrichen ? undefined : termin?.datum, geschaetzt: termin?.geschaetzt })

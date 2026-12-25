@@ -41,37 +41,38 @@ function legeIssueAn(schluessel, ursache) {
   return Number(gh('issue', 'create', '--repo', repo, '--title', titel, '--body', body).trim().split('/').pop())
 }
 
-const protokoll = gh('run', 'view', lauf, '--repo', repo, '--log-failed')
-const treffer = schluesselAusProtokoll(protokoll)
-if (!treffer) {
-  melde({ schluessel: '', issue: '', claude: 'ja', hinweis: '' })
-  process.exit(0)
-}
+function entscheide() {
+  const protokoll = gh('run', 'view', lauf, '--repo', repo, '--log-failed')
+  const treffer = schluesselAusProtokoll(protokoll)
+  if (!treffer) return melde({ schluessel: '', issue: '', claude: 'ja', hinweis: '' })
 
-const { schluessel, lesbar } = treffer
-const issues = ghJson('issue', 'list', '--repo', repo, '--state', 'open', '--limit', '100', '--json', 'number,body')
-const vorhanden = offenesIssue(issues, schluessel)
-if (!vorhanden) {
+  const { schluessel, lesbar } = treffer
+  const issues = ghJson('issue', 'list', '--repo', repo, '--state', 'open', '--limit', '100', '--json', 'number,body')
+  const vorhanden = offenesIssue(issues, schluessel)
+  if (vorhanden) return zuVorhandenem(vorhanden, schluessel)
   const neu = legeIssueAn(schluessel, lesbar) ?? 0
   const hinweis = `Für diesen Fehler steht das Issue #${neu} (Schlüssel ${schluessel}); lege kein weiteres an, schreibe die Ursache als Kommentar in #${neu} und nenne es im Pull Request als „Behebt #${neu}“.`
   melde({ schluessel, issue: neu, claude: 'ja', hinweis })
-  process.exit(0)
 }
 
-const issue = ghJson('issue', 'view', String(vorhanden), '--repo', repo, '--json', 'body,comments')
-const laeufe = laufNummern([issue.body, ...issue.comments.map((c) => c.body)])
-const prs = ghJson('pr', 'list', '--repo', repo, '--state', 'open', '--limit', '100', '--json', 'number,title,body,createdAt')
-const offen = offenePrs(prs, vorhanden, laeufe, Date.now())
-const liegen = liegengebliebenePrs(prs, vorhanden, laeufe, Date.now())
-const kommentar = `Derselbe Fehler (Schlüssel ${schluessel}) im Lauf ${lauf}: ${laufUrl}`
-kommentiere('issue', vorhanden, kommentar)
-for (const pr of [...offen, ...liegen]) kommentiere('pr', pr, kommentar)
+function zuVorhandenem(vorhanden, schluessel) {
+  const issue = ghJson('issue', 'view', String(vorhanden), '--repo', repo, '--json', 'body,comments')
+  const laeufe = laufNummern([issue.body, ...issue.comments.map((c) => c.body)])
+  const prs = ghJson('pr', 'list', '--repo', repo, '--state', 'open', '--limit', '100', '--json', 'number,title,body,createdAt')
+  const offen = offenePrs(prs, vorhanden, laeufe, Date.now())
+  const liegen = liegengebliebenePrs(prs, vorhanden, laeufe, Date.now())
+  const kommentar = `Derselbe Fehler (Schlüssel ${schluessel}) im Lauf ${lauf}: ${laufUrl}`
+  kommentiere('issue', vorhanden, kommentar)
+  for (const pr of [...offen, ...liegen]) kommentiere('pr', pr, kommentar)
 
-if (offen.length) {
-  const grund = `Kein Untersucher: PR #${offen.join(', #')} behandelt den Fehler schon, der Bau ist weiter rot.`
-  melde({ schluessel, issue: vorhanden, claude: 'nein', hinweis: '', grund })
-} else {
-  const alt = liegen.length ? `PR #${liegen.join(', #')} steht seit über ${PR_FRIST_MS / 3600000} Stunden offen und hat den Bau nicht repariert; prüfe, ob er die Ursache trifft, und führe ihn sonst mit eigener Reparatur weiter` : 'kein offener Pull Request'
-  const hinweis = `Für diesen Fehler steht schon das Issue #${vorhanden} (Schlüssel ${schluessel}, ${alt}); lege kein weiteres Issue an, schreibe deinen Befund als Kommentar in #${vorhanden} und nenne es im Pull Request als „Behebt #${vorhanden}“.`
-  melde({ schluessel, issue: vorhanden, claude: 'ja', hinweis })
+  if (offen.length) {
+    const grund = `Kein Untersucher: PR #${offen.join(', #')} behandelt den Fehler schon, der Bau ist weiter rot.`
+    melde({ schluessel, issue: vorhanden, claude: 'nein', hinweis: '', grund })
+  } else {
+    const alt = liegen.length ? `PR #${liegen.join(', #')} steht seit über ${PR_FRIST_MS / 3600000} Stunden offen und hat den Bau nicht repariert; prüfe, ob er die Ursache trifft, und führe ihn sonst mit eigener Reparatur weiter` : 'kein offener Pull Request'
+    const hinweis = `Für diesen Fehler steht schon das Issue #${vorhanden} (Schlüssel ${schluessel}, ${alt}); lege kein weiteres Issue an, schreibe deinen Befund als Kommentar in #${vorhanden} und nenne es im Pull Request als „Behebt #${vorhanden}“.`
+    melde({ schluessel, issue: vorhanden, claude: 'ja', hinweis })
+  }
 }
+
+entscheide()

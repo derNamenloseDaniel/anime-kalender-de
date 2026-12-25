@@ -72,7 +72,7 @@ export function merkeSpaetereTage(
  * - Beginn vor `ERSTE_WOCHEN_SYNCHRO`: ja. Eine deutsche Fassung im Wochentakt gab es davor nicht, der frühere Tag ist der der Untertitel.
  * - Danach nur im Wochentakt: Dort war der frühere Tag in keinem geprüften Fall der deutsche Start. Bei einem Abwurf an einem Tag kann er stimmen
  *   (Peace Maker Kurogane, 21.10.2021), solche Fälle stehen einzeln in `data/curated/`.
- * - Nur, wenn mindestens die Hälfte der Folgen zurückdatiert ist. Einzelne Folgen stellt Crunchyroll neu ein (Detektiv Conan 125, 137 bis 139, 173).
+ * - Nur, wenn mindestens die Hälfte der Folgen zurückdatiert ist. Einzelne Folgen stellt Crunchyroll neu ein oder berichtigt sie (Witch Watch 21).
  */
 function giltGemerkt(gelesen: string[], spaetere: number): boolean {
   if (spaetere * 2 < gelesen.length) return false
@@ -83,6 +83,13 @@ function giltGemerkt(gelesen: string[], spaetere: number): boolean {
   return erster < ERSTE_WOCHEN_SYNCHRO || messeRhythmus(gelesen.map(tag)) === 'weekly'
 }
 
+/** Wie oft eine Folge früher kam als die vor ihr. */
+const rueckspruenge = (tage: string[]): number => tage.slice(1).filter((tag, i) => Date.parse(tag) < Date.parse(tage[i]!)).length
+
+/**
+ * Der Block mit den gemerkten Tagen, sonst derselbe. Käme dadurch eine spätere Folge vor eine frühere, fehlt für diese der gemerkte Tag (Lycoris Recoil,
+ * Folge 6): Dann bleibt der Block, denn ein Termin mit rückwärts laufenden Folgen bricht den Bau ab.
+ */
 function berichtigterBlock(block: CrStaffel, gemerkt: SpaetesteTage): CrStaffel {
   const spaeterer = (f: { guid: string; verfuegbarAb?: string }): string | undefined => {
     const tag = gemerkt[f.guid]?.verfuegbarAb
@@ -91,6 +98,7 @@ function berichtigterBlock(block: CrStaffel, gemerkt: SpaetesteTage): CrStaffel 
   const folgen = (block.deutscheFolgen ?? []).filter((f) => f.verfuegbarAb)
   const spaetere = folgen.filter((f) => spaeterer(f)).length
   if (!spaetere || !giltGemerkt(folgen.map((f) => f.verfuegbarAb!), spaetere)) return block
+  if (rueckspruenge(folgen.map((f) => spaeterer(f) ?? f.verfuegbarAb!)) > rueckspruenge(folgen.map((f) => f.verfuegbarAb!))) return block
   return { ...block, deutscheFolgen: block.deutscheFolgen!.map((f) => ({ ...f, verfuegbarAb: spaeterer(f) ?? f.verfuegbarAb })) }
 }
 

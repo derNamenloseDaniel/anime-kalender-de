@@ -41,6 +41,8 @@ try {
   assert.equal(traegtFix({ body: TEXT_7990.replace('2026-12-23', '2026-12-24') }, spur), false, 'andere Zahl, anderer Fehler')
   assert.equal(traegtFix({ body: null }, spur), false)
   assert.equal(traegtFix({ body: TEXT_7990 }, { zeile: '', testdatei: '' }), false, 'ohne Zeile trifft nichts')
+  assert.equal(traegtFix({ body: 'tools/a.test.mjs' }, { zeile: '', testdatei: 'tools/a.test.mjs' }), false, 'ohne Zeile trifft auch die Testdatei nicht')
+  assert.equal(traegtFix({ body: ZEILE.replace('auto-202282-disneyplus', '`auto-202282-disneyplus`') }, spur), true, 'Backticks mitten im Zitat zählen nicht')
   const kurz = 'k'.repeat(24)
   assert.equal(traegtFix({ body: kurz }, { zeile: kurz, testdatei: '' }), false, '24 Zeichen allein sind zu allgemein')
   assert.equal(traegtFix({ body: `${kurz}x` }, { zeile: `${kurz}x`, testdatei: '' }), true, '25 Zeichen genügen')

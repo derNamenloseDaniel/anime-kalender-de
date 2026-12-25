@@ -54,7 +54,7 @@ const stub = join(tmp, 'fetch-stub.mjs')
 writeFileSync(stub, `globalThis.fetch = async (u) => String(u).includes('netflix') ? new Response('', { status: 404 }) : new Response('<html></html>', { status: 200 })\n`)
 const lauf = spawnSync(
   process.execPath,
-  ['--import', pathToFileURL(join(wurzel, 'node_modules/tsx/dist/esm/index.mjs')).href, '--import', pathToFileURL(stub).href, join(wurzel, 'pipeline/check-links.ts'), '--pause', '1'],
+  ['--import', pathToFileURL(join(wurzel, 'node_modules/tsx/dist/esm/index.mjs')).href, '--import', pathToFileURL(stub).href, join(wurzel, 'pipeline/check-links.ts'), '--abrufen', '--pause', '1'],
   { cwd: tmp, env: { ...process.env, AK_ROOT: tmp }, windowsHide: true, encoding: 'utf8', timeout: 60_000 },
 )
 const ausgabe = `${lauf.stdout}${lauf.stderr}`
@@ -69,7 +69,7 @@ assert.equal(gesundheit['link-check'].gesperrt, true, 'Sperre im Lauf: Zustand f
 /* Budget aufgebraucht (1 ms): es beginnt nichts Neues, alles bleibt fällig. */
 const knapp = spawnSync(
   process.execPath,
-  ['--import', pathToFileURL(join(wurzel, 'node_modules/tsx/dist/esm/index.mjs')).href, '--import', pathToFileURL(stub).href, join(wurzel, 'pipeline/check-links.ts'), '--pause', '1', '--zeitbudget', '0.001'],
+  ['--import', pathToFileURL(join(wurzel, 'node_modules/tsx/dist/esm/index.mjs')).href, '--import', pathToFileURL(stub).href, join(wurzel, 'pipeline/check-links.ts'), '--abrufen', '--pause', '1', '--zeitbudget', '0.001'],
   { cwd: tmp, env: { ...process.env, AK_ROOT: tmp }, windowsHide: true, encoding: 'utf8', timeout: 60_000 },
 )
 assert.ok(`${knapp.stdout}${knapp.stderr}`.includes('Verweise: 0 geprüft'), `Budget leer: nichts geprüft:\n${knapp.stdout}${knapp.stderr}`)
@@ -89,7 +89,7 @@ const stub2 = join(tmp2, 'fetch-stub.mjs')
 writeFileSync(stub2, `globalThis.fetch = async () => new Response('', { status: 404 })\n`)
 spawnSync(
   process.execPath,
-  ['--import', pathToFileURL(join(wurzel, 'node_modules/tsx/dist/esm/index.mjs')).href, '--import', pathToFileURL(stub2).href, join(wurzel, 'pipeline/check-links.ts'), '--pause', '1', '--limit', '2', '--zeitbudget', '0'],
+  ['--import', pathToFileURL(join(wurzel, 'node_modules/tsx/dist/esm/index.mjs')).href, '--import', pathToFileURL(stub2).href, join(wurzel, 'pipeline/check-links.ts'), '--abrufen', '--pause', '1', '--limit', '2', '--zeitbudget', '0'],
   { cwd: tmp2, env: { ...process.env, AK_ROOT: tmp2 }, windowsHide: true, encoding: 'utf8', timeout: 60_000 },
 )
 const nach = JSON.parse(readFileSync(join(tmp2, 'data', 'link-check.json'), 'utf8')) as Record<string, { status: unknown; geprueftAm: string }>
@@ -116,7 +116,7 @@ writeFileSync(stub3, `globalThis.fetch = async (u) => String(u).includes('netfli
 const lauf3 = (): string => {
   const r = spawnSync(
     process.execPath,
-    ['--import', pathToFileURL(join(wurzel, 'node_modules/tsx/dist/esm/index.mjs')).href, '--import', pathToFileURL(stub3).href, join(wurzel, 'pipeline/check-links.ts'), '--pause', '1', '--limit', '70', '--zeitbudget', '0', '--sperrpause', '0.01'],
+    ['--import', pathToFileURL(join(wurzel, 'node_modules/tsx/dist/esm/index.mjs')).href, '--import', pathToFileURL(stub3).href, join(wurzel, 'pipeline/check-links.ts'), '--abrufen', '--pause', '1', '--limit', '70', '--zeitbudget', '0', '--sperrpause', '0.01'],
     { cwd: tmp3, env: { ...process.env, AK_ROOT: tmp3 }, windowsHide: true, encoding: 'utf8', timeout: 60_000 },
   )
   return `${r.stdout}${r.stderr}`

@@ -1,0 +1,23 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["npx tsx pipeline/check-doppelter-start.ts"] },
+  { "name": "nichts entfällt (alte Lücke)", "datei": "pipeline/bau/doppelter-start.ts", "suche": "entfernt.push(...releases.splice(i, 1))", "ersetze": "", "tests": ["npx tsx pipeline/check-doppelter-start.ts"] },
+  { "name": "Quelle des entfallenen geht verloren", "datei": "pipeline/bau/doppelter-start.ts", "suche": "[...bleibt.sources, ...r.sources]", "ersetze": "[...bleibt.sources]", "tests": ["npx tsx pipeline/check-doppelter-start.ts"] },
+  { "name": "Handtermine entfallen auch", "datei": "pipeline/bau/doppelter-start.ts", "suche": "!r.automatisch || ", "ersetze": "", "tests": ["npx tsx pipeline/check-doppelter-start.ts"] },
+  { "name": "belegte Tage entfallen auch", "datei": "pipeline/bau/doppelter-start.ts", "suche": "!r.schedule.estimated || ", "ersetze": "", "tests": ["npx tsx pipeline/check-doppelter-start.ts"] },
+  { "name": "Wochentakt wird geschätzt gestrichen", "datei": "pipeline/bau/doppelter-start.ts", "suche": "r.releaseType === 'batch' && ", "ersetze": "", "tests": ["npx tsx pipeline/check-doppelter-start.ts"] },
+  { "name": "Schätzung gilt als Beleg", "datei": "pipeline/bau/doppelter-start.ts", "suche": "o.schedule.estimated || ", "ersetze": "", "tests": ["npx tsx pipeline/check-doppelter-start.ts"] },
+  { "name": "Titel egal", "datei": "pipeline/bau/doppelter-start.ts", "suche": "`${r.titleId}|${r.platform}", "ersetze": "`x|${r.platform}", "tests": ["npx tsx pipeline/check-doppelter-start.ts"] },
+  { "name": "Anbieter egal", "datei": "pipeline/bau/doppelter-start.ts", "suche": "|${r.platform}|", "ersetze": "|x|", "tests": ["npx tsx pipeline/check-doppelter-start.ts"] },
+  { "name": "Kanal egal", "datei": "pipeline/bau/doppelter-start.ts", "suche": "${r.kanal ?? ''}", "ersetze": "x", "tests": ["npx tsx pipeline/check-doppelter-start.ts"] },
+  { "name": "erste Folge egal", "datei": "pipeline/bau/doppelter-start.ts", "suche": "${r.schedule.firstEpisodeNumber ?? 1}", "ersetze": "1", "tests": ["npx tsx pipeline/check-doppelter-start.ts"] },
+  { "name": "belegter Tag danach zählt", "datei": "pipeline/bau/doppelter-start.ts", "suche": "abstand >= 0", "ersetze": "abstand >= -30", "tests": ["npx tsx pipeline/check-doppelter-start.ts"] },
+  { "name": "derselbe Tag zählt nicht", "datei": "pipeline/bau/doppelter-start.ts", "suche": "abstand >= 0", "ersetze": "abstand > 0", "tests": ["npx tsx pipeline/check-doppelter-start.ts"] },
+  { "name": "Frist 15 Tage", "datei": "pipeline/bau/doppelter-start.ts", "suche": "DOPPELSTART_TAGE = 14", "ersetze": "DOPPELSTART_TAGE = 15", "tests": ["npx tsx pipeline/check-doppelter-start.ts"] },
+  { "name": "Frist 13 Tage", "datei": "pipeline/bau/doppelter-start.ts", "suche": "DOPPELSTART_TAGE = 14", "ersetze": "DOPPELSTART_TAGE = 13", "tests": ["npx tsx pipeline/check-doppelter-start.ts"] },
+  { "name": "Messtag wird nicht gemerkt", "datei": "pipeline/bau/09-7-handbeleg-gegen-messung.ts", "suche": "stream.messTag = serie.geprueftAm", "ersetze": "void 0", "tests": ["npx tsx pipeline/check-doppelter-start.ts"] },
+  { "name": "alter Prüftag bleibt vorn (alte Fehlerzeile)", "datei": "pipeline/bau/beleg-art.ts", "suche": "s.messTag && geprueft && geprueft < s.messTag ? undefined : geprueft", "ersetze": "geprueft", "tests": ["npx tsx pipeline/check-doppelter-start.ts"] },
+  { "name": "jüngere Handprüfung fällt weg", "datei": "pipeline/bau/beleg-art.ts", "suche": "geprueft < s.messTag ? undefined", "ersetze": "geprueft !== s.messTag ? undefined", "tests": ["npx tsx pipeline/check-doppelter-start.ts"] },
+  { "name": "Messtag kommt nicht als Katalogdatum an", "datei": "pipeline/bau/beleg-art.ts", "suche": "[s.messTag, ", "ersetze": "[", "tests": ["npx tsx pipeline/check-doppelter-start.ts"] },
+  { "name": "Bau-Marke wird ausgeliefert", "datei": "pipeline/bau/beleg-art.ts", "suche": "delete s.messTag", "ersetze": "void 0", "tests": ["npx tsx pipeline/check-doppelter-start.ts"] },
+  { "name": "08: Schritt nicht verdrahtet", "datei": "pipeline/bau/08-news-tv.ts", "suche": "stelleGeschaetzteDoppelstartsEin(releases)", "ersetze": "void 0", "tests": ["npx tsx pipeline/check-doppelter-start.ts"] }
+]

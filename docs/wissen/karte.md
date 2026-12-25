@@ -121,7 +121,7 @@ Oberflächenregeln, die man kennt, bevor man Text schreibt: keine Information zw
 | TV (tv.de, plus.rtl.de), TOGGO, RTL+, Joyn(via JW) | `fetch-tv-programm.ts`, `fetch-toggo.ts`, `check-rtlplus.mjs` | stündlich/täglich | Sendungen, Fenster |
 | Kino | `fetch-cinestar.ts`, `fetch-kinoheld.ts`, `fetch-tmdb-kino.ts` | wöchentlich | Kinostarts |
 | Wikipedia/ANN/RTL+ Folgenlisten | `fetch-wikipedia-folgen.ts`, `fetch-ann-*.ts` | Wikipedia täglich/ANN wöchentlich | Folgentitel, Sprecher |
-| ADN-Katalog als letzte Nummernquelle für TV-Sendungen | `data/adn-catalog.json`, gelesen in `folgenListen` (`pipeline/bau/08-news-tv.ts:126`) | mit dem Bau | nur Folgennummer der Sendung |
+| ADN-Katalog als letzte Nummernquelle für TV-Sendungen | `data/adn-catalog.json`, gelesen in `folgenListen` (`pipeline/bau/08-news-tv.ts:129`) | mit dem Bau | nur Folgennummer der Sendung |
 | Erweiterung (Netflix/Prime/Disney+) | `extension/*` → Worker → `fetch-pruefungen.ts` | von Hand | Tonspuren je Folge |
 
 Wache/Überwachung: `check-sources.ts` (Frist je Quelle), `delta-wache.yml` (07:20 UTC, Verluste im Bestand),

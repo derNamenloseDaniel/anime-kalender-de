@@ -62,6 +62,7 @@ export function hebeHandbelegeAufMessung(titles: Map<number, Title>, crDub: CrDu
       if (!neu.length) continue
       stream.dubRanges = vereinigeBereiche(alt, neu.map((n) => ({ from: n, to: n, dub: true })))
       gehoben.set(stream, serie.geprueftAm)
+      stream.messTag = serie.geprueftAm
       log(`  ${title.id}: Crunchyroll-Messung vom ${serie.geprueftAm} ergänzt den Handbeleg vom ${beleg.checkedAt} um ${neu.length} deutsche Folgen`)
     }
   }

@@ -25,7 +25,7 @@
  * Tonspuren eines Videos —, braucht die Data API mit Schlüssel und Kontingent;
  * das ist eine eigene Entscheidung und keine Nebensache dieses Skripts.
  *
- * Aufruf: node pipeline/check-youtube.mjs [--limit N] [--pause MS]
+ * Aufruf: npm run data:youtube:titel -- [--limit N] [--pause MS]
  */
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { resolve, dirname } from 'node:path'
@@ -34,8 +34,11 @@ import { fileURLToPath } from 'node:url'
 // dieselben, und zwei Fassungen liefen garantiert auseinander.
 import { DEUTSCHE_SPUR, ANDERE_FASSUNG } from './lib/titel-muster.mjs'
 import { todayIso } from '../shared/time.ts'
+import { verlangeAbruf } from './lib/abruf-sperre.ts'
 import { youtubeKandidaten } from './lib/youtube-kandidaten.ts'
 import { handYoutubeWege } from './lib/hand-youtube.ts'
+
+verlangeAbruf('npm run data:youtube:titel')
 
 // AK_ROOT: Test-Kulisse (check-youtube-sammler-node.ts); wie fetch-rtlplus-katalog.mjs:52.
 const wurzel = process.env.AK_ROOT ?? resolve(dirname(fileURLToPath(import.meta.url)), '..')

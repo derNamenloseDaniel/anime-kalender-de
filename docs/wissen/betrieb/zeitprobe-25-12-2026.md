@@ -27,6 +27,6 @@ Anlass: Am 25.12. standen zwei Bauabbrüche fest (01.01. und 01.02.2027, [verton
 | 01.01.2027 | Saisonseite fällt mit dem ersten Bau von 63 auf 2 Serien | offen, Entscheidung |
 | 01.02.2027 | DD-24: Sekiro: No Defeat (10021997) ist nur „geplant“; steht es dann noch so, hält es den Bau an | offen |
 
-**Lehre:** Eine Bestandsprüfung darf nicht rot werden, weil ein Tag vergeht. Sie vergleicht mit dem ausgelieferten Stand (`HEAD:public/data`): Rot ist, was der Lauf verschlechtert; was nur altert, meldet die Wochenwache. Wochenprogramm, Artikeljahr und AniList-Jahrgang fand kein Bau, sondern das Lesen der Stellen, die ein Jahr ergänzen (`getFullYear`, `slice(0, 4)`, `jahr + 1`): Sammler laufen in der Probe nicht mit.
+**Lehre:** Eine Bestandsprüfung darf nicht rot werden, weil ein Tag vergeht. Sie vergleicht mit dem ausgelieferten Stand (`pipeline/lib/ausgelieferter-stand.ts`: `HEAD`, im PR dessen Basis): Rot ist, was der Lauf verschlechtert; was nur altert, meldet die Wochenwache. Wochenprogramm, Artikeljahr und AniList-Jahrgang fand kein Bau, sondern das Lesen der Stellen, die ein Jahr ergänzen (`getFullYear`, `slice(0, 4)`, `jahr + 1`): Sammler laufen in der Probe nicht mit.
 
-Prüfungen: `tools/zeitprobe-teile.test.mjs`, `tools/zeitprobe.test.mjs`, `pipeline/check-woche-jahreswechsel.ts`, `pipeline/check-jahr-ohne-angabe.ts`, `pipeline/check-ankuendigung-frische-regel.ts`, `pipeline/check-ohne-jeden-beleg-regel.ts`.
+Prüfungen: `pipeline/check-katalog-jahrgang.ts`, `tools/zeitprobe-teile.test.mjs`, `tools/zeitprobe.test.mjs`, `pipeline/check-woche-jahreswechsel.ts`, `pipeline/check-jahr-ohne-angabe.ts`, `pipeline/check-ankuendigung-frische-regel.ts`, `pipeline/check-ohne-jeden-beleg-regel.ts`.

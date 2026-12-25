@@ -109,6 +109,8 @@ try {
   assert.deepEqual(einer([{ id: B, asin: EIGEN, notiz: ERSTE, art: 'kanal' }]), nurKauf, 'Beleg an der Adresse, gemessen auf einer anderen Seite')
   assert.deepEqual(einer([{ id: B, asin: EIGEN, art: 'kanal' }, { id: B, art: 'nein', am: '2026-10-14' }]), nurKauf, 'jüngerer Beleg ohne Adresse gilt dem Anbieter')
   assert.deepEqual(einer([{ id: B, asin: EIGEN, art: 'ja' }]), nurKauf, 'Beleg mit eigener Aussage')
+  assert.deepEqual(einer([], { seite: ERSTE }, undefined, { merkliste: [{ id: B, asin: EIGEN, art: 'kanal' }] }), nurKauf, 'Merkliste, Meldung von einer anderen Seite')
+  assert.deepEqual(einer([{ id: B, asin: ERSTE, art: 'ja' }]), [dp(KAUF), `+${gp(EIGEN)}`], 'der Beleg einer anderen Seite sperrt diese nicht')
   assert.deepEqual(einer([{ id: B, asin: EIGEN, art: 'kanal' }], {}, [dp(EIGEN)]), [dp(EIGEN)], 'die Seite steht schon da, in der anderen Adressform')
   assert.deepEqual(einer([{ id: B, asin: EIGEN, art: 'kanal' }], {}, [dp(KAUF), dp(ERSTE)]), [dp(KAUF), dp(ERSTE)], 'nie ein dritter Prime-Weg')
 

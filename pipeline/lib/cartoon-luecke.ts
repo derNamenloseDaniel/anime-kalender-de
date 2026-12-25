@@ -80,10 +80,10 @@ export async function meldeLuecken(
   }
   for (const id of fehlt.keys()) ausgeschlossen.delete(id)
   for (const zeile of zaehleGruende(ausgeschlossen)) log(`  Lücken-Stichprobe, ausgeschlossen, ${zeile}`)
-  if (ohneAntwort) warn(`Lücken-Stichprobe: ${ohneAntwort} Abfrage(n) ohne Antwort, insoweit nicht geprüft`)
+  if (ohneAntwort) warn(`WARNUNG: Lücken-Stichprobe: ${ohneAntwort} Abfrage(n) ohne Antwort, insoweit nicht geprüft`)
   if (fehlt.size) {
     const namen = [...fehlt.values()].slice(0, 30).map((t) => `${t.name ?? t.original_name} (TMDB ${t.id})`)
-    warn(`Lücken-Stichprobe: ${fehlt.size} Animationsserie(n) bei TMDB fehlen bei uns ohne Ausschlussgrund: ${namen.join(' · ')}`)
+    warn(`WARNUNG: Lücken-Stichprobe: ${fehlt.size} Animationsserie(n) bei TMDB fehlen bei uns ohne Ausschlussgrund: ${namen.join(' · ')}`)
   } else if (!ohneAntwort) log('  Lücken-Stichprobe: keine Lücke')
   return fehlt.size
 }

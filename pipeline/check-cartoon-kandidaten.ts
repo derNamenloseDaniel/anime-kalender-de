@@ -6,6 +6,7 @@
 import { kandidatenLaeufe, mitDatumslosen, sammleKandidaten, zaehleGruende, type DiscoverSeite } from './lib/cartoon-kandidaten.ts'
 import { alsTitel } from './lib/cartoons.ts'
 import { ergaenzeCartoonJoyn } from './bau/cartoon-joyn.ts'
+import { istOhneBelegteSynchro } from '../web/src/lib/titel-sortierung.ts'
 import { hatAufnahmeBeleg, ohneDoppelteAnkuendigung } from './lib/cartoon-aufnahme.ts'
 
 let verletzt = 0
@@ -77,6 +78,7 @@ const eintrag = { id: -293357, tmdbId: 293357, titleEn: 'Miraculous Stellar Forc
 const titel = alsTitel(eintrag)
 pruefe('Ohne Datum und Anbieter: noch nicht erschienen, kein erfundenes Jahr oder Datum', titel.jpStatus === 'NOT_YET_RELEASED' && titel.jpYear === undefined && titel.jpStart === undefined)
 pruefe('Ohne Datum, aber in Deutschland verfügbar: kein „noch nicht erschienen“', alsTitel({ ...eintrag, anbieterDe: ['Netflix'] }).jpStatus === undefined)
+pruefe('Angekündigt ohne Datum zählt nicht als „mit deutscher Synchro“, ein verfügbarer Cartoon weiter schon', istOhneBelegteSynchro(titel) && !istOhneBelegteSynchro(alsTitel({ ...eintrag, anbieterDe: ['Netflix'] })))
 pruefe('Mit Startdatum: kein Status', alsTitel({ ...eintrag, start: '2027-01-01' }).jpStatus === undefined)
 pruefe('Aus der ADN-Handliste: kein Status', alsTitel({ ...eintrag, adnId: 1 }).jpStatus === undefined)
 

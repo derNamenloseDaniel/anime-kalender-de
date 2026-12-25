@@ -7,7 +7,8 @@
 import { execFileSync } from 'node:child_process'
 import { cpSync, existsSync, mkdirSync, readFileSync, symlinkSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { ANISEARCH_ID_BASIS, schreibeErsatzCache } from './bau-vergleich-daten.mjs'
+import { saisonVon } from '../shared/saison.ts'
+import { ANISEARCH_ID_BASIS, ersatzCacheInhalt, schreibeErsatzCache } from './bau-vergleich-daten.mjs'
 
 const COVER_BASIS = 'https://s4.anilist.co/file/anilistcdn/media/anime/cover/'
 
@@ -38,11 +39,29 @@ export function ersatzKatalog({ ohneSynchro, titel, starts, geholtAm }) {
   return { geholtAm, eintraege: eintraege.filter((e) => vonAniList(e.id)).sort((a, b) => a.id - b.id) }
 }
 
+/**
+ * AniList-Einträge der Titel hinter dem Toggle, die der echte Cache trotzdem führt, weil `pipeline/fetch.ts` sie abruft: aniSearch-Marke `d`, `p` oder `c`.
+ * Ohne sie stünde ein Titel an seinem Starttag ohne Saison im Bestand, und die Probe meldete eine Lücke, die es im echten Bau nicht gibt.
+ */
+export function ersatzAbgerufene(ohneSynchro, marken) {
+  const titel = ohneSynchro.filter((t) => vonAniList(t.id) && 'dpc'.includes(marken[t.id] ?? '-'))
+  const { byId } = ersatzCacheInhalt({ titel, franchises: {}, entfernte: [], mitKatalog: true })
+  for (const t of titel) {
+    const [jahr, monat = null, tag = null] = (t.jpStart ?? '').split('-').map((x) => Number(x) || null)
+    Object.assign(byId[t.id], { status: t.jpStatus ?? null, startDate: { year: jahr ?? t.jpYear ?? null, month: monat, day: tag }, season: monat ? saisonVon(t.jpStart).saison : null })
+  }
+  return byId
+}
+
 function schreibeErsatzKatalog(klon) {
-  const lies = (datei) => JSON.parse(readFileSync(join(klon, 'public/data', datei)))
-  const starts = new Map(Object.values(lies('franchises.json')).flat().map((g) => [g.id, g.jpStart]))
-  const katalog = ersatzKatalog({ ohneSynchro: lies('ohne-synchro.json'), titel: lies('titles.json'), starts, geholtAm: lies('meta.json').generatedAt })
-  writeFileSync(join(klon, 'data/cache/anilist-katalog.json'), JSON.stringify(katalog))
+  const cache = (datei) => join(klon, 'data/cache', datei)
+  const lies = (pfad) => JSON.parse(readFileSync(join(klon, pfad)))
+  const ohneSynchro = lies('public/data/ohne-synchro.json')
+  const starts = new Map(Object.values(lies('public/data/franchises.json')).flat().map((g) => [g.id, g.jpStart]))
+  const katalog = ersatzKatalog({ ohneSynchro, titel: lies('public/data/titles.json'), starts, geholtAm: lies('public/data/meta.json').generatedAt })
+  writeFileSync(cache('anilist-katalog.json'), JSON.stringify(katalog))
+  const abgerufene = ersatzAbgerufene(ohneSynchro, lies('data/anisearch-dubs.json'))
+  writeFileSync(cache('anilist-by-id.json'), JSON.stringify({ ...abgerufene, ...lies('data/cache/anilist-by-id.json') }))
 }
 
 const gitIn = (ordner) => (...args) => execFileSync('git', ['-C', ordner, ...args], { encoding: 'utf8', maxBuffer: 1 << 28, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] })

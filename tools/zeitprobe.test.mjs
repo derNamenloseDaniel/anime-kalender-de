@@ -35,6 +35,8 @@ writeFileSync('public/data/spur', '')
 console.log('CACHE ' + readdirSync('data/cache').sort().join(' ') + ' MODUS ' + process.env.BAU_VERGLEICH)
 const katalog = 'data/cache/anilist-katalog.json'
 if (existsSync(katalog)) console.log('KATALOG ' + JSON.stringify(JSON.parse(readFileSync(katalog)), ['geholtAm', 'eintraege', 'id', 'start']))
+const abgerufen = 'data/cache/anilist-by-id.json'
+if (existsSync(abgerufen)) console.log('ABGERUFEN ' + Object.values(JSON.parse(readFileSync(abgerufen))).map((m) => m.id + ' ' + m.status).join())
 ${zusatz}`)
 schreibe('.gitignore', 'node_modules\ndata/cache\n')
 schreibe('node_modules/tsx/package.json', { name: 'tsx', version: '0.0.0', type: 'module', exports: './leer.mjs' })
@@ -58,6 +60,7 @@ schreibe('public/data/titles.json', [{ id: 900001, titleRomaji: 'A', streams: []
 schreibe('public/data/franchises.json', { a: [{ id: 900001, name: 'A', jpStart: '2020-01-01' }] })
 schreibe('public/data/ohne-synchro.json', [{ id: 900002, titleRomaji: 'B', jpStart: '2027-02' }])
 schreibe('public/data/meta.json', { generatedAt: '2026-12-25T00:00:00.000Z' })
+schreibe('data/anisearch-dubs.json', { 900002: 'p' })
 schreibe('data/verweise-entfernt.json', { verweise: [] })
 schreibe('tools/zeitprobe-gewollt.json', [])
 bau('')
@@ -83,6 +86,7 @@ try {
   assert.match(lies(zeitpunkte[0], 'data-build.log'), /^CACHE anilist-by-id\.json anilist-katalog\.json anilist-media\.json dub-confidence\.json MODUS 1$/m, 'Ersatz-Cache samt Katalog, Bau im Vergleichsmodus')
   const KATALOG = 'KATALOG {"geholtAm":"2026-12-25T00:00:00.000Z","eintraege":[{"id":900001,"start":"2020-01-01"},{"id":900002,"start":"2027-02"}]}'
   for (const z of zeitpunkte) assert.equal(/^KATALOG.*$/m.exec(lies(z, 'data-build.log'))[0], KATALOG, 'der Katalog kommt an jedem Zeitpunkt aus dem Bestand des Klons')
+  assert.match(lies(zeitpunkte[0], 'data-build.log'), /^ABGERUFEN 900001 RELEASING,900002 null$/m, 'dazu die geplanten Titel hinter dem Toggle')
   assert.match(lies(zeitpunkte[0], 'check-frist.log'), /check:frist MODUS undefined TAGE false/, 'der Vergleichsmodus gilt nur dem Bau')
   assert.match(lies(zeitpunkte[1], 'data-arbeitslisten.log'), /TAGE true/, 'auch die Arbeitslisten sehen die gestellte Uhr')
   assert.deepEqual(zeitpunkte.map((z) => existsSync(path.join(ablage, z, 'check-logic.log'))), [true, false, false, true], 'check:logic heute und am letzten Zeitpunkt')
@@ -94,7 +98,7 @@ try {
   assert.equal(existsSync(path.join(repo, 'node_modules/tsx/leer.mjs')), true, 'node_modules ist nur verlinkt')
 
   // Derselbe Befund als gewollt, mit eigenem Cache; gelesen wird nur, was die Probe braucht
-  schreibe('tools/zeitprobe-gewollt.json', [{ pruefung: 'check:frist', muster: 'Titel 900001', grund: 'Wiedervorlage' }])
+  schreibe('tools/zeitprobe-gewollt.json', [{ pruefung: 'check:frist', muster: 'Titel 900001', abTagen: 0, grund: 'Wiedervorlage' }])
   mkdirSync(path.join(ordner, 'cache'))
   writeFileSync(path.join(ordner, 'cache/eigen.json'), '{}')
   rmSync(ablage, { recursive: true })

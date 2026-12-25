@@ -9,7 +9,7 @@ import { join } from 'node:path'
 import { zeitpunkte, kurzform } from './zeitprobe-punkte.mjs'
 import { bericht, urteile } from './zeitprobe-urteil.mjs'
 import { auswerten, befundzeilen, schritte, umgebung } from './zeitprobe-lauf.mjs'
-import { ersatzKatalog } from './zeitprobe-kulisse.mjs'
+import { ersatzAbgerufene, ersatzKatalog } from './zeitprobe-kulisse.mjs'
 import { plan } from './zeitprobe.mjs'
 
 const hier = import.meta.dirname
@@ -45,7 +45,7 @@ const lauf = [
   punkt('2027-02-01', { ...gruen('logik'), ...rot('liste', 'neu.ts', '✖ Titel 7 abgelaufen am 2027-01-15'), ...rot('logik', 'frist.ts', '✖ Frist vorbei'), ...rot('liste', 'stumm.ts') }),
   punkt('2027-01-01', { ...rot('liste', 'alt.ts', '✖ Titel 5 fehlt seit 10 Tagen, Stand 2027-01-01', '✖ Titel 6 fehlt', '✖ Titel 9 fehlt') }),
 ]
-const { fehler, gewollt } = urteile(heute, lauf, [{ pruefung: 'frist.ts', muster: 'Frist', grund: 'Wiedervorlage' }, { pruefung: 'neu.ts', muster: 'Titel 8', grund: 'nie' }])
+const { fehler, gewollt } = urteile(heute, lauf, [{ pruefung: 'frist.ts', muster: 'Frist', abTagen: 38, grund: 'Wiedervorlage' }, { pruefung: 'neu.ts', muster: 'Titel 8', abTagen: 0, grund: 'anderer Titel' }, { pruefung: 'neu.ts', muster: 'Titel 7', abTagen: 39, grund: 'zu nah' }])
 assert.deepEqual(fehler, [
   { pruefung: 'alt.ts', zeile: '✖ Titel 9 fehlt', ab: '2027-01-01T12:00:00.000Z', zuletztGruen: heute.iso },
   { pruefung: 'neu.ts', zeile: '✖ Titel 7 abgelaufen am 2027-01-15', ab: '2027-02-01T12:00:00.000Z', zuletztGruen: '2027-01-01T12:00:00.000Z' },
@@ -126,6 +126,23 @@ assert.deepEqual(katalog, {
 }, 'nach Kennung, ohne aniSearch-Zeilen und Cartoons')
 const kennungen = ersatzKatalog({ ohneSynchro: [0, 1, 9_999_999, 10_000_000].map((id) => ({ id })), titel: [], starts: new Map() }).eintraege
 assert.deepEqual(kennungen.map((e) => [e.id, e.status]), [[1, null], [9_999_999, null]], 'Grenzen der AniList-Kennungen')
+
+const toggle = [
+  { id: 900011, titleRomaji: 'G', jpStart: '2027-04-08', jpStatus: 'NOT_YET_RELEASED', jpYear: 2027 },
+  { id: 900012, titleRomaji: 'H', jpStart: '2026-10', jpStatus: 'RELEASING' },
+  { id: 900013, titleRomaji: 'I', jpStart: '2027' },
+  { id: 900014, titleRomaji: 'J', jpYear: 2028 },
+  { id: 900015, titleRomaji: 'ohne Deutsch' },
+  { id: 900016, titleRomaji: 'ohne Marke' },
+  { id: 10_900_017, titleRomaji: 'aniSearch-Zeile' },
+]
+const abgerufen = ersatzAbgerufene(toggle, { 900011: 'p', 900012: 'd', 900013: 'c', 900014: 'p', 900015: '-', 10900017: 'p' })
+assert.deepEqual(Object.values(abgerufen).map((m) => [m.id, m.title.romaji, m.season, m.status, Object.values(m.startDate)]), [
+  [900011, 'G', 'SPRING', 'NOT_YET_RELEASED', [2027, 4, 8]],
+  [900012, 'H', 'FALL', 'RELEASING', [2026, 10, null]],
+  [900013, 'I', null, null, [2027, null, null]],
+  [900014, 'J', null, null, [2028, null, null]],
+], 'geplante, vertonte und abgebrochene Titel hinter dem Toggle, Datum so genau wie bekannt')
 
 // ---------- Vorlader im Kindprozess ----------
 const kind = (vorlader, code, umwelt = {}, art = '-p') => {

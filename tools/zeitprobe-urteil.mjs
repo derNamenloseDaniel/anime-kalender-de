@@ -10,6 +10,7 @@ const WANDERT = /\d{4}-\d{2}-\d{2}(?:T[\d:.]+Z?)?|\b\d{1,2}\.\d{1,2}\.(?:\d{4})?
 
 const schluessel = (zeile) => zeile.replace(WANDERT, '#')
 
+const TAG_MS = 86_400_000
 const GRUEN = { status: 0, zeilen: [] }
 
 /** Befunde eines Zeitpunkts, die `heute` nicht hat: `[{ pruefung, schritt, schluessel, zeile }]`. Eine neu rote Prüfung ohne eigene Zeile bekommt eine. */
@@ -25,7 +26,8 @@ function neueBefunde(heute, punkt) {
 
 /**
  * Alle Befunde über die Zeitpunkte, je Befund der erste Tag und der letzte Tag davor, an dem dieselbe Prüfung ohne ihn lief
- * (`check:logic` läuft nicht an jedem Zeitpunkt). `gewollt`: `[{ pruefung, muster, grund }]`; ein Treffer bekommt den Grund statt als Fehler zu gelten.
+ * (`check:logic` läuft nicht an jedem Zeitpunkt). `gewollt`: `[{ pruefung, muster, abTagen, grund }]`; ein Treffer bekommt den Grund statt als Fehler zu
+ * gelten, aber erst `abTagen` Tage voraus: Eine Frist, die ein Sammler sonst laufend erneuert, ist nächste Woche fällig ein Fehler, in drei Monaten nicht.
  */
 export function urteile(heute, punkte, gewollt = []) {
   const befunde = new Map()
@@ -37,7 +39,8 @@ export function urteile(heute, punkte, gewollt = []) {
     for (const b of neueBefunde(heute, punkt)) {
       const id = `${b.pruefung}|${b.schluessel}`
       if (befunde.has(id)) continue
-      const grund = gewollt.find((g) => b.pruefung === g.pruefung && new RegExp(g.muster).test(b.zeile))?.grund
+      const voraus = (Date.parse(punkt.iso) - Date.parse(heute.iso)) / TAG_MS
+      const grund = gewollt.find((g) => b.pruefung === g.pruefung && voraus >= g.abTagen && new RegExp(g.muster).test(b.zeile))?.grund
       befunde.set(id, { pruefung: b.pruefung, zeile: b.zeile, ab: punkt.iso, zuletztGruen: gelaufen.get(b.schritt) ?? heute.iso, ...(grund ? { grund } : {}) })
     }
     merke(punkt)

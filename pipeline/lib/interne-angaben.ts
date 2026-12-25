@@ -1,6 +1,7 @@
 /**
  * **Keine Angabe aus der Pflege in veröffentlichten Daten** (26.10.2026): „laut Daniels Sichtung“ stand in einer Notiz und im Panel.
- * Geprüft wird nach Feldern, nicht nach Wörtern: Die Felder der Liste tragen echte Namen; jedes andere Textfeld darf keine Person der Pflege nennen.
+ * Geprüft wird nach Feldern, nicht nach Wörtern: In den Feldern der Liste stehen echte Namen (Sprecher, Figur, Titel, Synopse,
+ * Folgentitel) und sind ausgenommen; jedes andere Textfeld darf keine Person der Pflege nennen.
  */
 export const PFLEGE = /daniel|zaiser/i
 
@@ -33,10 +34,10 @@ function erlaubt(datei: string, feld: string): boolean {
 
 /** Zeilen „datei :: feld :: Ausschnitt“ für jeden Treffer außerhalb der Namensfelder; `datei` relativ zu `public/data`. */
 export function interneAngaben(datei: string, wert: unknown, feld = '(wurzel)'): string[] {
-  if (feld === 'sources' && typeof wert === 'string' && wert.startsWith(REPO_ADRESSE)) return interneAngaben(datei, wert.slice(REPO_ADRESSE.length), feld)
   if (typeof wert === 'string') {
     const m = PFLEGE.exec(wert) ?? (feld === 'hinweis' ? INTERN.exec(wert) : null)
     if (!m || erlaubt(datei, feld)) return []
+    if (feld === 'sources' && wert.startsWith(REPO_ADRESSE)) return interneAngaben(datei, wert.slice(REPO_ADRESSE.length), feld)
     const von = Math.max(0, m.index - 30)
     return [`${datei} :: ${feld} :: …${wert.slice(von, m.index + 40)}…`]
   }

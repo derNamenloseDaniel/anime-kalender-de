@@ -1,0 +1,83 @@
+#!/usr/bin/env node
+/**
+ * **`cls-erstladen` liest die Verschiebungen erst, wenn alle Dateien der Route da sind und die Seite danach ruht** (N42, 25.12.2026): Nach festen 3 s
+ * las ein ausgelasteter Rechner CLS 0, wo 0,0245 stand. Gefahren wird die echte Messung im Browser gegen ein Wegwerf-`dist`, dessen Seite spät lädt und spät springt.
+ */
+import assert from 'node:assert/strict'
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import path from 'node:path'
+import { chromium } from 'playwright'
+import { browserDa } from './browser-weiche.mjs'
+import { dateiName } from './cls-detail.mjs'
+import { aenderungHaken, BELEGT_ANTEIL, DATEIEN_JE_ROUTE, erstladenMessen, FOLGETAG_ROUTEN, ROUTEN, ruheAbwarten, RUHE_NACH_DATEI_MS } from './cls-erstladen.mjs'
+
+// Jede Route hat ihre Liste, keine Liste ohne Route, keine leer
+assert.deepEqual(Object.keys(DATEIEN_JE_ROUTE).sort(), [...ROUTEN].sort())
+assert.ok(Object.values(DATEIEN_JE_ROUTE).every((d) => d.includes('events.json')))
+assert.deepEqual(FOLGETAG_ROUTEN.map((r) => [r.route, r.dateien.at(-1)]), [['#/woche', 'events.json'], ['#/datenbank', 'DatenbankBereich.js'], ['#/saison', 'SeitenAnsicht.js']])
+assert.deepEqual([RUHE_NACH_DATEI_MS, BELEGT_ANTEIL], [1000, 0.5])
+// Jede Route wartet auf ihre letzten Daten und auf das Paket ihrer Ansicht (die Woche steckt im Startskript)
+assert.deepEqual(
+  ROUTEN.map((r) => [r, DATEIEN_JE_ROUTE[r].filter((d) => d.endsWith('.js'))]),
+  [['#/woche', []], ['#/monat', ['MonthView.js']], ['#/datenbank', ['DatenbankBereich.js']], ['#/datenbank?sort=titel', ['DatenbankBereich.js']], ['#/datenbank?q=wolf', ['DatenbankBereich.js']], ['#/news', ['SeitenAnsicht.js']], ['#/saison', ['SeitenAnsicht.js']], ['#/entdecken', ['EmpfehlungView.js']], ['#/abo', ['SeitenAnsicht.js']], ['#/newsletter', ['SeitenAnsicht.js']], ['#/quellen', ['SeitenAnsicht.js']]],
+)
+assert.ok(DATEIEN_JE_ROUTE['#/news'].includes('news.json') && DATEIEN_JE_ROUTE['#/entdecken'].includes('empfehlung.json'))
+// Die Prüfsumme des Baus fällt weg, auch mit Bindestrich darin; Datendateien und Paketnamen mit Bindestrich bleiben
+assert.deepEqual(['assets/MonthView-CB7q9C-T.js', 'assets/i18n-spaet-CzFJNDG7.js', 'data/titles-core.json?v=1', 'data/kino-zuletzt.json'].map((p) => dateiName(`https://x.invalid/${p}`)), ['MonthView.js', 'i18n-spaet.js', 'titles-core.json', 'kino-zuletzt.json'])
+
+if (!browserDa('cls-erstladen-dateien', chromium)) process.exit(process.exitCode ?? 0)
+
+/* #/spaet: die zweite Datei wird erst nach 3,6 s angefragt, der Sprung folgt 0,6 s nach ihr, dazwischen ändert sich nichts.
+ * #/zaeh: beide Dateien kommen sofort, danach baut die Seite 4 s lang in Schritten weiter und springt am Ende.
+ * #/rechnet: beide Dateien kommen sofort, danach rechnet die Seite 3,5 s in kurzen Scheiben ohne jede DOM-Änderung und springt am Ende. */
+const SEITE = `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}#unten{height:300px;background:#333}.neu{height:200px}</style><div id="oben"></div><div id="unten">Text</div>
+<script>
+const springe = () => document.getElementById('oben').insertAdjacentHTML('beforeend', '<div class="neu"></div>')
+const hole = (n) => fetch('data/' + n).then((r) => r.json())
+if (location.hash === '#/spaet') hole('a.json').then(() => setTimeout(() => hole('b.json').then(() => setTimeout(springe, 600)), 3600))
+if (location.hash === '#/zaeh') Promise.all([hole('a.json'), hole('b.json')]).then(() => {
+  let n = 0
+  const uhr = setInterval(() => { document.body.dataset.stand = ++n; if (n === 10) { clearInterval(uhr); springe() } }, 400)
+})
+if (location.hash === '#/rechnet') Promise.all([hole('a.json'), hole('b.json')]).then(() => {
+  const ende = performance.now() + 3500
+  const kanal = new MessageChannel()
+  kanal.port1.onmessage = () => {
+    const scheibe = performance.now() + 8
+    while (performance.now() < scheibe);
+    if (performance.now() < ende) kanal.port2.postMessage(0)
+    else springe()
+  }
+  kanal.port2.postMessage(0)
+})
+</script>`
+
+const dist = mkdtempSync(path.join(tmpdir(), 'cls-dateien-'))
+try {
+  mkdirSync(path.join(dist, 'data'))
+  writeFileSync(path.join(dist, 'index.html'), SEITE)
+  for (const n of ['a.json', 'b.json']) writeFileSync(path.join(dist, 'data', n), '{}')
+  const dateien = ['a.json', 'b.json']
+  const ergebnisse = await erstladenMessen({ dist, profil: 'handy', routen: [{ route: '#/spaet', dateien }, { route: '#/zaeh', dateien }, { route: '#/rechnet', dateien }] })
+  assert.deepEqual(ergebnisse.map((r) => [r.route, r.cls > 0.05]), [['#/spaet', true], ['#/zaeh', true], ['#/rechnet', true]], 'jeder späte Sprung gemessen')
+  await assert.rejects(
+    erstladenMessen({ dist, profil: 'handy', routen: [{ route: '#/spaet', dateien: ['a.json', 'nie.json', 'auch-nie.json'] }], frist: 1500 }),
+    /#\/spaet: nie\.json, auch-nie\.json nach 1500 ms nicht abgerufen/,
+    'kommt eine Datei nie, ist der Lauf rot und nennt genau die fehlenden',
+  )
+  await assert.rejects(erstladenMessen({ dist, profil: 'handy', routen: ['#/unbekannt'] }), /#\/unbekannt ohne Dateiliste/)
+  // Eine Seite, die nie zur Ruhe kommt, ist rot statt halb gemessen
+  const browser = await chromium.launch()
+  try {
+    const seite = await browser.newPage()
+    await seite.setContent('<script>let n = 0; setInterval(() => (document.body.dataset.n = ++n), 100)</script>')
+    await seite.evaluate(aenderungHaken)
+    await assert.rejects(ruheAbwarten(seite, 1000, 2000), /nach 2000 ms nicht in Ruhe/)
+  } finally {
+    await browser.close()
+  }
+} finally {
+  rmSync(dist, { recursive: true, force: true })
+}
+console.log('cls-erstladen-dateien: wartet auf die Dateien der Route und auf Ruhe, fehlende Datei ist rot')

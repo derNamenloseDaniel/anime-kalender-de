@@ -14,28 +14,93 @@ import { distPruefen } from './dist-frisch.mjs'
 import { browserDa } from './browser-weiche.mjs'
 import { GRENZE, clsSumme, shiftHaken } from './cls-wechsel.mjs'
 import { bestandGleichstand } from './bestand-gleichstand.mjs'
-import { GRENZE_DETAIL, detailAusgeben, detailMessen } from './cls-detail.mjs'
+import { GRENZE_DETAIL, dateiZaehler, detailAusgeben, detailMessen } from './cls-detail.mjs'
 
 /** Routen mit nachladendem Inhalt; die Kalender-Ansichten stehen mit drin, damit eine Regression dort auffällt. Sortierung und Suche gehen an der Kopfdatei vorbei (PR 8001: 0,65 und 0,34). */
 export const ROUTEN = ['#/woche', '#/monat', '#/datenbank', '#/datenbank?sort=titel', '#/datenbank?q=wolf', '#/news', '#/saison', '#/entdecken', '#/abo', '#/newsletter', '#/quellen']
 
+/** Datendateien, die jede Ansicht braucht (Termine und Kern der Titel). */
+const KERN_DATEIEN = ['titles-core.json', 'releases.json', 'events.json']
+/** Dazu die große Titeldatei und die Suchwörter, die der Liste der Datenbank zuletzt folgen, samt dem Paket der Ansicht. */
+const DATENBANK_DATEIEN = [...KERN_DATEIEN, 'datenbank-kacheln.json', 'titles.json', 'synonyme.json', 'DatenbankBereich.js']
+/** News, Saison und die Textseiten stecken in einem Paket, das erst nach den Daten angefragt wird. */
+const SEITEN_DATEIEN = [...KERN_DATEIEN, 'SeitenAnsicht.js']
+
+/**
+ * Je Route die Dateien, nach deren Eintreffen die Ansicht noch umbaut, Daten und Paket der Ansicht; erst wenn alle da sind, beginnt die Ruhezeit (N42: nach festen
+ * 3 s las ein ausgelasteter Rechner CLS 0, wo 0,0245 stand). Fehlt eine, ist der Lauf rot; eine neue Route braucht ihre Zeile hier.
+ */
+export const DATEIEN_JE_ROUTE = {
+  '#/woche': KERN_DATEIEN,
+  '#/monat': [...KERN_DATEIEN, 'MonthView.js'],
+  '#/datenbank': DATENBANK_DATEIEN,
+  '#/datenbank?sort=titel': DATENBANK_DATEIEN,
+  '#/datenbank?q=wolf': DATENBANK_DATEIEN,
+  '#/news': [...SEITEN_DATEIEN, 'news.json'],
+  '#/saison': SEITEN_DATEIEN,
+  '#/entdecken': [...KERN_DATEIEN, 'empfehlung.json', 'titles.json', 'EmpfehlungView.js'],
+  '#/abo': SEITEN_DATEIEN,
+  '#/newsletter': SEITEN_DATEIEN,
+  '#/quellen': SEITEN_DATEIEN,
+}
+
 /**
  * Dieselbe Messung mit der Browser-Uhr am Tag nach dem Bau: Zwischen Mitternacht und dem nächsten Bau ist der Bestand von gestern. Bis 25.12.2026 fiel ein Fehler
  * dort nur auf, wenn die Kette zufällig in diesen Stunden lief (Läufe 51683857671 und 51682495216: Datenbank CLS 0,28). Es sind die drei Ansichten mit eigener Kopfdatei.
- * `bis`: die Datei, mit der die vollen Daten die Kopfdatei ablösen. Der Sprung käme erst danach; ohne sie wäre die Messung auf einem ausgelasteten Rechner blind (nach festen 3 s CLS 0 trotz Fehler).
  */
-export const FOLGETAG_ROUTEN = [
-  { route: '#/woche', bis: /\/events\.json/ },
-  { route: '#/datenbank', bis: /\/datenbank-kacheln\.json/ },
-  { route: '#/saison', bis: /\/events\.json/ },
-]
-/** Frist, in der `bis` abgerufen sein muss; sonst bricht die Messung ab, statt nichts zu messen. */
+export const FOLGETAG_ROUTEN = ['#/woche', '#/datenbank', '#/saison'].map((route) => ({ route, dateien: DATEIEN_JE_ROUTE[route] }))
+/** Frist, in der die Dateien einer Route abgerufen sein müssen; sonst bricht die Messung ab, statt nichts zu messen. */
 export const NACHLADE_FRIST_MS = 30000
 /** Wartet auf die Antwort `da` (Versprechen) und wirft nach `frist` ms. */
 export async function aufDatei(da, was, frist = NACHLADE_FRIST_MS) {
   let uhr
-  const ablauf = new Promise((_, wirf) => (uhr = setTimeout(() => wirf(new Error(`cls-erstladen: ${was} nach ${frist} ms nicht abgerufen, die Messung wäre blind`)), frist)))
+  const text = () => (typeof was === 'function' ? was() : was)
+  const ablauf = new Promise((_, wirf) => (uhr = setTimeout(() => wirf(new Error(`cls-erstladen: ${text()} nach ${frist} ms nicht abgerufen, die Messung wäre blind`)), frist)))
   await Promise.race([da, ablauf]).finally(() => clearTimeout(uhr))
+}
+
+/** So lange muss die Seite nach der letzten Datei ohne DOM-Änderung sein und darf kaum rechnen, bis die Verschiebungen gelesen werden. */
+export const RUHE_NACH_DATEI_MS = 1000
+/** Frist, in der die Seite so zur Ruhe kommen muss. */
+export const RUHE_GRENZE_MS = 20000
+/** Ab diesem Anteil eines Takts in Aufgaben gilt der Hauptfaden als beschäftigt (beim Zeichnen gemessen 0,6 bis 1, in Ruhe unter 0,1). */
+export const BELEGT_ANTEIL = 0.5
+const RUHE_TAKT_MS = 250
+
+/** Läuft in der Seite: merkt sich den Zeitpunkt der letzten DOM-Änderung. */
+export function aenderungHaken() {
+  window.__letzte = 0
+  new MutationObserver(() => (window.__letzte = performance.now())).observe(document, { childList: true, subtree: true, attributes: true, characterData: true })
+}
+
+/** Läuft in der Seite: seit `ms` hat sich nichts mehr geändert. */
+export function seiteRuht(ms) {
+  return performance.now() - window.__letzte > ms
+}
+
+/**
+ * Wartet ab jetzt, bis die Seite `ms` lang unverändert ist und der Hauptfaden kaum rechnet. Die DOM-Ruhe allein reicht nicht: Die Ansicht zeichnet nach den Daten in
+ * Zeitscheiben neben dem Dokument (`startTransition`), ausgelastet sekundenlang ohne Änderung und ohne lange Aufgabe (`#/monat` bei CPU 20x), dann erst steht sie.
+ */
+export async function ruheAbwarten(seite, ms = RUHE_NACH_DATEI_MS, frist = RUHE_GRENZE_MS) {
+  const cdp = await seite.context().newCDPSession(seite)
+  await cdp.send('Performance.enable')
+  const stand = async () => {
+    const werte = Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map((m) => [m.name, m.value]))
+    return { rechnet: werte.TaskDuration, zeit: werte.Timestamp }
+  }
+  await seite.evaluate(() => (window.__letzte = performance.now()))
+  const ende = Date.now() + frist
+  let vor = await stand()
+  let ruhigSeit = vor.zeit
+  while (Date.now() < ende) {
+    await seite.waitForTimeout(RUHE_TAKT_MS)
+    const jetzt = await stand()
+    if ((jetzt.rechnet - vor.rechnet) / (jetzt.zeit - vor.zeit) >= BELEGT_ANTEIL) ruhigSeit = jetzt.zeit
+    vor = jetzt
+    if ((jetzt.zeit - ruhigSeit) * 1000 >= ms && (await seite.evaluate(seiteRuht, ms))) return
+  }
+  throw new Error(`cls-erstladen: Seite nach ${frist} ms nicht in Ruhe, die Messung wäre blind`)
 }
 
 /** Mittag (UTC) am Tag nach `stand` (Tag des Baus, `datenbank-kopf.json`); `null` ohne lesbaren Stand. */
@@ -64,13 +129,17 @@ const PROFILE = {
   handy: () => ({ ...devices['Pixel 7'] }),
 }
 
-/** Lädt jede Route einzeln in frischem Kontext und liefert { route, cls, eintraege }; mit `uhr` (ms) geht die Browser-Uhr ab diesem Zeitpunkt, mit `{ route, bis }` beginnt die Ruhezeit erst nach der Datei `bis`. */
-export async function erstladenMessen({ dist, profil, routen = ROUTEN, uhr = null }) {
+/**
+ * Lädt jede Route einzeln in frischem Kontext und liefert { route, cls, eintraege }; mit `uhr` (ms) geht die Browser-Uhr ab diesem Zeitpunkt.
+ * Die Ruhezeit beginnt erst, wenn alle Dateien der Route (`DATEIEN_JE_ROUTE` bzw. `{ route, dateien }`) da sind; nach `frist` ms ohne sie bricht der Lauf ab.
+ */
+export async function erstladenMessen({ dist, profil, routen = ROUTEN, uhr = null, frist = NACHLADE_FRIST_MS }) {
   const browser = await chromium.launch()
   try {
     const ergebnisse = []
     for (const eintrag of routen) {
-      const { route, bis } = typeof eintrag === 'string' ? { route: eintrag } : eintrag
+      const { route, dateien = DATEIEN_JE_ROUTE[route] } = typeof eintrag === 'string' ? { route: eintrag } : eintrag
+      if (!dateien) throw new Error(`cls-erstladen: ${route} ohne Dateiliste (DATEIEN_JE_ROUTE)`)
       const ctx = await browser.newContext({ ...PROFILE[profil](), serviceWorkers: 'block' })
       await ctx.route(/^https?:\/\//, (r) => (`${new URL(r.request().url()).origin}/` === BASIS ? r.fallback() : r.abort()))
       await ausDistLiefern(ctx, dist)
@@ -80,12 +149,14 @@ export async function erstladenMessen({ dist, profil, routen = ROUTEN, uhr = nul
         await r.fallback()
       })
       const seite = await ctx.newPage()
-      const da = bis && new Promise((fertig) => seite.on('requestfinished', (r) => bis.test(r.url()) && fertig()))
+      const zaehler = dateiZaehler(dateien)
+      seite.on('requestfinished', (r) => zaehler.da(r.url()))
       await seite.addInitScript(shiftHaken)
+      await seite.addInitScript(aenderungHaken)
       if (uhr !== null) await seite.addInitScript(uhrVorstellen, uhr - Date.now())
       await seite.goto(`${BASIS}${route}`, { waitUntil: 'load' })
-      if (da) await aufDatei(da, `${route}: ${bis.source}`)
-      await seite.waitForTimeout(3000)
+      await aufDatei(zaehler.alle, () => `${route}: ${zaehler.fehlt().join(', ')}`, frist)
+      await ruheAbwarten(seite)
       const eintraege = await seite.evaluate(() => window.__shifts)
       ergebnisse.push({ route, cls: clsSumme(eintraege), eintraege })
       await ctx.close()

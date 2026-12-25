@@ -1,5 +1,5 @@
 /**
- * Wächter: Kein Leser in `pipeline/` liest `data/anisearch.json`, `data/anisearch-mal.json` oder `data/anisearch-ids-katalog.json` roh, ohne die Streichliste
+ * Wächter: Kein Leser in `pipeline/` liest `data/anisearch.json`, `data/anisearch-titel.json`, `data/anisearch-mal.json` oder `data/anisearch-ids-katalog.json` roh, ohne die Streichliste
  * `data/anisearch-mal-verworfen.json` anzuwenden (Prüfer 2614 R1: drei umgestellte Leser und der Katalogabgleich waren ungedeckt). Die Ausnahmen sind Sammler und
  * Werkzeuge, die den Abruf selbst fortschreiben oder auswerten; ein Eintrag ohne Treffer ist veraltet und rot.
  *
@@ -13,11 +13,11 @@ const SAMMLER = new Set([
   'pipeline/extract-disc-ausgaben.ts',
   'pipeline/extract-disc-dates.ts',
   'pipeline/fetch-anisearch-artikel.ts',
-  'pipeline/fetch-anisearch-eintraege.ts',
   'pipeline/fetch-anisearch-folgen.ts',
   'pipeline/fetch-anisearch-katalog-abgleich.ts',
   'pipeline/fetch-anisearch-slugs.ts',
   'pipeline/fetch-anisearch-sprecher.ts',
+  'pipeline/fetch-anisearch-titel.ts',
   'pipeline/fetch-anisearch-zuordnung.ts',
   'pipeline/fetch-anisearch.ts',
   'pipeline/fetch-crunchyroll-offene.ts',

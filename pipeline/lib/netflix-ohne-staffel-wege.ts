@@ -90,6 +90,7 @@ interface PruefZeile {
   notiz: string | null
   titel_id?: number | null
   folge?: string | null
+  folgen?: number | null
   serientitel?: string | null
   /** Über den Folgentitel an einen Titel gebunden: bildet je Titel eine eigene Gruppe (`gruppenSchluessel`). */
   ankerTitel?: boolean

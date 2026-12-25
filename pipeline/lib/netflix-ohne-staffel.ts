@@ -46,7 +46,11 @@ export type Urteil =
   | { art: 'zurueck' }
 
 type AnbieterListen = Record<string, unknown>
-type Staffel = { seq: number; erste?: number | null }
+type Staffel = {
+  seq: number
+  erste?: number | null
+  folgen?: number
+}
 
 const KEINE_STAFFEL = new Set(['MOVIE', 'SPECIAL', 'MUSIC', 'TV_SHORT', 'OVA'])
 

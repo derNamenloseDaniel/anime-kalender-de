@@ -29,6 +29,24 @@ for (const [roh, soll] of Object.entries(namen)) {
 pruefe('Kontrolle: „Netflix“ bleibt „Netflix“', providerName('Netflix') === 'Netflix')
 pruefe('Kontrolle: „Ads“ im Namen ohne Werbetarif-Endung bleibt', providerName('Ads Plus Tv') === 'Ads Plus Tv', providerName('Ads Plus Tv'))
 
+/* Marken in fester Schreibweise (25.12.2026: „Rtl+“ neben dem Kanal „RTL+“). */
+const marken: Array<[string, string]> = [
+  ['RTL+', 'RTL+'],
+  ['rtl+ max amazon channel', 'RTL+ Max Amazon Channel'],
+  ['HBO Max', 'HBO Max'],
+  ['ard-plus', 'ARD Plus'],
+  ['zdf-select', 'ZDF Select'],
+  ['zdftivi amazon channel', 'ZDFtivi Amazon Channel'],
+  ['prosieben-fun', 'ProSieben Fun'],
+  ['kixi-select', 'KIXI'],
+  ['primevideo-channel-kixi-select', 'Amazon Prime (KIXI)'],
+  ['apple tv amazon channel', 'Apple TV Amazon Channel'],
+  ['wow', 'WOW'],
+  ['wow fiction', 'Wow Fiction'],
+  ['ardent plus', 'Ardent Plus'],
+]
+for (const [roh, soll] of marken) pruefe(`providerName("${roh}") == "${soll}"`, providerName(roh) === soll, providerName(roh))
+
 /** Die Wege, die der Bau aus diesen JustWatch-Einträgen für Titel ohne Weg anlegt: je Titel die Namen. */
 function wegeNamen(jw: Record<string, JwEintrag>, ids: number[]): Map<number, string[]> {
   const titles = new Map<number, Title>(ids.map((id) => [id, { id, streams: [], keywords: [], genres: [] } as unknown as Title]))

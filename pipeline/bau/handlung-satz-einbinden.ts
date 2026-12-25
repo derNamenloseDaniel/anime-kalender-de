@@ -3,7 +3,7 @@ import { ladeSaetze, satzDateiFehler, type SatzDatei } from '../lib/handlung-sat
 import { type SynopsisEintrag } from './13-1-anreichern.ts'
 
 /**
- * **Ein Satz Handlung je Titel** (nach `ergaenzeEigeneHandlungen`): `satz` kommt neben `de`/`en` in die Synopsen-Gruppe, `satzReihe` wenn er die Reihe beschreibt.
+ * **Ein Satz Handlung je Titel** (`ergaenzeEigeneHandlungen` läuft später und behält den Satz): `satz` kommt neben `de`/`en` in die Synopsen-Gruppe, `satzReihe` wenn er die Reihe beschreibt.
  * Eine fehlerhafte Datei bricht den Bau ab; ein Satz zu einem Titel, den der Bestand nicht führt, steht als Warnung im Protokoll.
  */
 export function ergaenzeSaetze(synopses: Record<number, SynopsisEintrag>, bekannt: ReadonlySet<number>, dateien: SatzDatei[] = ladeSaetze()): number {

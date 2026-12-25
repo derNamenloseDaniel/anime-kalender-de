@@ -2284,13 +2284,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:82 || → &&",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:83 || → &&",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "r.cover?.nsfw === 18 || (r.genres?.tags ?? []).includes('Keine Jugendfreigabe')",
         "ersetze": "r.cover?.nsfw === 18 && (r.genres?.tags ?? []).includes('Keine Jugendfreigabe')",
-        "zeile": 82
+        "zeile": 83
       }
     ],
     "tests": [
@@ -2298,13 +2298,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:82 === → !==",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:83 === → !==",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "r.cover?.nsfw === 18",
         "ersetze": "r.cover?.nsfw !== 18",
-        "zeile": 82
+        "zeile": 83
       }
     ],
     "tests": [
@@ -2327,13 +2327,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:82 Parameter am Aufrufort entfernt (r.genres?.tags ?? []).includes (1. von 1)",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:83 Parameter am Aufrufort entfernt (r.genres?.tags ?? []).includes (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "(r.genres?.tags ?? []).includes('Keine Jugendfreigabe')",
         "ersetze": "(r.genres?.tags ?? []).includes()",
-        "zeile": 82
+        "zeile": 83
       }
     ],
     "tests": [
@@ -2341,13 +2341,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:86 Parameter am Aufrufort entfernt istHentaiAniSearch (1. von 1)",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:87 Parameter am Aufrufort entfernt istHentaiAniSearch (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "istHentaiAniSearch(r)",
         "ersetze": "istHentaiAniSearch()",
-        "zeile": 86
+        "zeile": 87
       }
     ],
     "tests": [
@@ -2355,13 +2355,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:88 && → ||",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:89 && → ||",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "mal && anilistHentai.has(mal)",
         "ersetze": "mal || anilistHentai.has(mal)",
-        "zeile": 88
+        "zeile": 89
       }
     ],
     "tests": [
@@ -2369,13 +2369,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:88 Parameter am Aufrufort entfernt anilistHentai.has (1. von 1)",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:89 Parameter am Aufrufort entfernt anilistHentai.has (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "anilistHentai.has(mal)",
         "ersetze": "anilistHentai.has()",
-        "zeile": 88
+        "zeile": 89
       }
     ],
     "tests": [
@@ -2383,13 +2383,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:89 Anweisung → if (false)",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:90 Anweisung → if (false)",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "return istUnnoetig(r) ? 'unnoetig' : undefined",
         "ersetze": "{ if (false) return istUnnoetig(r) ? 'unnoetig' : undefined }",
-        "zeile": 89
+        "zeile": 90
       }
     ],
     "tests": [
@@ -2397,13 +2397,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:89 ?: Zweige vertauscht",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:90 ?: Zweige vertauscht",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "istUnnoetig(r) ? 'unnoetig' : undefined",
         "ersetze": "istUnnoetig(r) ? undefined : 'unnoetig'",
-        "zeile": 89
+        "zeile": 90
       }
     ],
     "tests": [
@@ -2411,13 +2411,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:89 Parameter am Aufrufort entfernt istUnnoetig (1. von 1)",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:90 Parameter am Aufrufort entfernt istUnnoetig (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "istUnnoetig(r)",
         "ersetze": "istUnnoetig()",
-        "zeile": 89
+        "zeile": 90
       }
     ],
     "tests": [
@@ -2425,13 +2425,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:96 Parameter-Vorgabe → 0 holeMedien",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:97 Parameter-Vorgabe → 0 holeMedien",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "holeMedien = mediaByMalIds",
         "ersetze": "holeMedien = 0",
-        "zeile": 96
+        "zeile": 97
       }
     ],
     "tests": [
@@ -2440,13 +2440,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:97 Parameter am Aufrufort entfernt rohe.flatMap (1. von 1)",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:98 Parameter am Aufrufort entfernt rohe.flatMap (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "rohe.flatMap((r) => (r.external_ids?.myanimelist && !istHentaiAniSearch(r) && !istUnnoetig(r) ? [r.external_ids.myanimelist] : []))",
         "ersetze": "rohe.flatMap()",
-        "zeile": 97
+        "zeile": 98
       }
     ],
     "tests": [
@@ -2454,13 +2454,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:97 ?: Zweige vertauscht",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:98 ?: Zweige vertauscht",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "r.external_ids?.myanimelist && !istHentaiAniSearch(r) && !istUnnoetig(r) ? [r.external_ids.myanimelist] : []",
         "ersetze": "r.external_ids?.myanimelist && !istHentaiAniSearch(r) && !istUnnoetig(r) ? [] : [r.external_ids.myanimelist]",
-        "zeile": 97
+        "zeile": 98
       }
     ],
     "tests": [
@@ -2468,13 +2468,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:97 && → ||",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:98 && → ||",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "r.external_ids?.myanimelist && !istHentaiAniSearch(r) && !istUnnoetig(r)",
         "ersetze": "r.external_ids?.myanimelist && !istHentaiAniSearch(r) || !istUnnoetig(r)",
-        "zeile": 97
+        "zeile": 98
       }
     ],
     "tests": [
@@ -2482,13 +2482,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:97 && → ||",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:98 && → ||",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "r.external_ids?.myanimelist && !istHentaiAniSearch(r)",
         "ersetze": "r.external_ids?.myanimelist || !istHentaiAniSearch(r)",
-        "zeile": 97
+        "zeile": 98
       }
     ],
     "tests": [
@@ -2496,13 +2496,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:97 Parameter am Aufrufort entfernt istHentaiAniSearch (1. von 1)",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:98 Parameter am Aufrufort entfernt istHentaiAniSearch (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "istHentaiAniSearch(r)",
         "ersetze": "istHentaiAniSearch()",
-        "zeile": 97
+        "zeile": 98
       }
     ],
     "tests": [
@@ -2510,13 +2510,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:97 Parameter am Aufrufort entfernt istUnnoetig (1. von 1)",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:98 Parameter am Aufrufort entfernt istUnnoetig (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "istUnnoetig(r)",
         "ersetze": "istUnnoetig()",
-        "zeile": 97
+        "zeile": 98
       }
     ],
     "tests": [
@@ -2524,13 +2524,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:99 ?: Zweige vertauscht",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:100 ?: Zweige vertauscht",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "mals.length ? await holeMedien(mals, undefined, true) : []",
         "ersetze": "mals.length ? [] : await holeMedien(mals, undefined, true)",
-        "zeile": 99
+        "zeile": 100
       }
     ],
     "tests": [
@@ -2538,13 +2538,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:99 Argumente getauscht holeMedien",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:100 Argumente getauscht holeMedien",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "holeMedien(mals, undefined, true)",
         "ersetze": "holeMedien(undefined, mals, true)",
-        "zeile": 99
+        "zeile": 100
       }
     ],
     "tests": [
@@ -2552,13 +2552,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:99 Parameter am Aufrufort entfernt holeMedien (1. von 3)",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:100 Parameter am Aufrufort entfernt holeMedien (1. von 3)",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "holeMedien(mals, undefined, true)",
         "ersetze": "holeMedien(undefined, true)",
-        "zeile": 99
+        "zeile": 100
       }
     ],
     "tests": [
@@ -2566,13 +2566,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:99 Parameter am Aufrufort entfernt holeMedien (2. von 3)",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:100 Parameter am Aufrufort entfernt holeMedien (2. von 3)",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "holeMedien(mals, undefined, true)",
         "ersetze": "holeMedien(mals, true)",
-        "zeile": 99
+        "zeile": 100
       }
     ],
     "tests": [
@@ -2580,13 +2580,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:99 Parameter am Aufrufort entfernt holeMedien (3. von 3)",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:100 Parameter am Aufrufort entfernt holeMedien (3. von 3)",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "holeMedien(mals, undefined, true)",
         "ersetze": "holeMedien(mals, undefined)",
-        "zeile": 99
+        "zeile": 100
       }
     ],
     "tests": [
@@ -2594,13 +2594,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:99 Argument → Nachbar holeMedien (1. durch 2.)",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:100 Argument → Nachbar holeMedien (1. durch 2.)",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "holeMedien(mals, undefined, true)",
         "ersetze": "holeMedien(undefined, undefined, true)",
-        "zeile": 99
+        "zeile": 100
       }
     ],
     "tests": [
@@ -2608,13 +2608,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:99 Argument → Nachbar holeMedien (2. durch 1.)",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:100 Argument → Nachbar holeMedien (2. durch 1.)",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "holeMedien(mals, undefined, true)",
         "ersetze": "holeMedien(mals, mals, true)",
-        "zeile": 99
+        "zeile": 100
       }
     ],
     "tests": [
@@ -2622,13 +2622,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:100 Anweisung → if (false)",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:101 Anweisung → if (false)",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "return { hentai: new Set(medien.filter(([, m]) => istHentaiAniList(m)).map(([mal]) => mal)), ab18: new Set(medien.filter(([, m]) => m.isAdult).map(([mal]) => mal)) }",
         "ersetze": "{ if (false) return { hentai: new Set(medien.filter(([, m]) => istHentaiAniList(m)).map(([mal]) => mal)), ab18: new Set(medien.filter(([, m]) => m.isAdult).map(([mal]) => mal)) } }",
-        "zeile": 100
+        "zeile": 101
       }
     ],
     "tests": [
@@ -2636,13 +2636,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:100 Objekt-Eigenschaft entfernt hentai",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:101 Objekt-Eigenschaft entfernt hentai",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "hentai: new Set(medien.filter(([, m]) => istHentaiAniList(m)).map(([mal]) => mal))",
         "ersetze": "...{}",
-        "zeile": 100
+        "zeile": 101
       }
     ],
     "tests": [
@@ -2650,13 +2650,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:100 Parameter am Aufrufort entfernt Set (1. von 1)",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:101 Parameter am Aufrufort entfernt Set (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "new Set(medien.filter(([, m]) => istHentaiAniList(m)).map(([mal]) => mal))",
         "ersetze": "new Set()",
-        "zeile": 100
+        "zeile": 101
       }
     ],
     "tests": [
@@ -2664,13 +2664,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:100 Parameter am Aufrufort entfernt medien.filter(([, m]) => istHentaiAniList(m)).map (1. von 1)",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:101 Parameter am Aufrufort entfernt medien.filter(([, m]) => istHentaiAniList(m)).map (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "medien.filter(([, m]) => istHentaiAniList(m)).map(([mal]) => mal)",
         "ersetze": "medien.filter(([, m]) => istHentaiAniList(m)).map()",
-        "zeile": 100
+        "zeile": 101
       }
     ],
     "tests": [
@@ -2678,13 +2678,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:100 Parameter am Aufrufort entfernt medien.filter (1. von 1)",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:101 Parameter am Aufrufort entfernt medien.filter (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "medien.filter(([, m]) => istHentaiAniList(m))",
         "ersetze": "medien.filter()",
-        "zeile": 100
+        "zeile": 101
       }
     ],
     "tests": [
@@ -2692,13 +2692,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:100 Parameter am Aufrufort entfernt istHentaiAniList (1. von 1)",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:101 Parameter am Aufrufort entfernt istHentaiAniList (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "istHentaiAniList(m)",
         "ersetze": "istHentaiAniList()",
-        "zeile": 100
+        "zeile": 101
       }
     ],
     "tests": [
@@ -2706,13 +2706,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:100 Objekt-Eigenschaft entfernt ab18",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:101 Objekt-Eigenschaft entfernt ab18",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "ab18: new Set(medien.filter(([, m]) => m.isAdult).map(([mal]) => mal))",
         "ersetze": "...{}",
-        "zeile": 100
+        "zeile": 101
       }
     ],
     "tests": [
@@ -2720,13 +2720,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:100 Parameter am Aufrufort entfernt Set (1. von 1)",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:101 Parameter am Aufrufort entfernt Set (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "new Set(medien.filter(([, m]) => m.isAdult).map(([mal]) => mal))",
         "ersetze": "new Set()",
-        "zeile": 100
+        "zeile": 101
       }
     ],
     "tests": [
@@ -2734,13 +2734,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:100 Parameter am Aufrufort entfernt medien.filter(([, m]) => m.isAdult).map (1. von 1)",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:101 Parameter am Aufrufort entfernt medien.filter(([, m]) => m.isAdult).map (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "medien.filter(([, m]) => m.isAdult).map(([mal]) => mal)",
         "ersetze": "medien.filter(([, m]) => m.isAdult).map()",
-        "zeile": 100
+        "zeile": 101
       }
     ],
     "tests": [
@@ -2748,13 +2748,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:100 Parameter am Aufrufort entfernt medien.filter (1. von 1)",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:101 Parameter am Aufrufort entfernt medien.filter (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "medien.filter(([, m]) => m.isAdult)",
         "ersetze": "medien.filter()",
-        "zeile": 100
+        "zeile": 101
       }
     ],
     "tests": [
@@ -2762,13 +2762,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:102 Aufruf entfernt",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:103 Aufruf entfernt",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "warn(`AniList-Gegenprüfung auf Hentai nicht möglich (${(err as Error).message}); Einträge mit MAL-Kennung warten auf den nächsten Lauf`)",
         "ersetze": "void 0",
-        "zeile": 102
+        "zeile": 103
       }
     ],
     "tests": [
@@ -2776,13 +2776,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:102 Parameter am Aufrufort entfernt warn (1. von 1)",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:103 Parameter am Aufrufort entfernt warn (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "warn(`AniList-Gegenprüfung auf Hentai nicht möglich (${(err as Error).message}); Einträge mit MAL-Kennung warten auf den nächsten Lauf`)",
         "ersetze": "warn()",
-        "zeile": 102
+        "zeile": 103
       }
     ],
     "tests": [
@@ -2790,13 +2790,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:103 Anweisung → if (false)",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:104 Anweisung → if (false)",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "return undefined",
         "ersetze": "{ if (false) return undefined }",
-        "zeile": 103
+        "zeile": 104
       }
     ],
     "tests": [
@@ -2806,13 +2806,13 @@
     "gleichwertig": "return undefined ist die letzte Anweisung der async-Funktion anilistUrteilZu: Ohne sie endet der catch-Zweig ebenfalls mit undefined."
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:112 Zahl 0 → 1",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:113 Zahl 0 → 1",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "0",
         "ersetze": "1",
-        "zeile": 112
+        "zeile": 113
       }
     ],
     "tests": [
@@ -2820,13 +2820,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:114 Parameter am Aufrufort entfernt String (1. von 1)",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:115 Parameter am Aufrufort entfernt String (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "String(r.id)",
         "ersetze": "String()",
-        "zeile": 114
+        "zeile": 115
       }
     ],
     "tests": [
@@ -2834,13 +2834,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:116 ?: Zweige vertauscht",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:117 ?: Zweige vertauscht",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "alt ? undefined : auslassGrund(r, anilist?.hentai ?? new Set())",
         "ersetze": "alt ? auslassGrund(r, anilist?.hentai ?? new Set()) : undefined",
-        "zeile": 116
+        "zeile": 117
       }
     ],
     "tests": [
@@ -2848,13 +2848,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:116 Argumente getauscht auslassGrund",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:117 Argumente getauscht auslassGrund",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "auslassGrund(r, anilist?.hentai ?? new Set())",
         "ersetze": "auslassGrund(anilist?.hentai ?? new Set(), r)",
-        "zeile": 116
+        "zeile": 117
       }
     ],
     "tests": [
@@ -2862,13 +2862,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:116 Parameter am Aufrufort entfernt auslassGrund (1. von 2)",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:117 Parameter am Aufrufort entfernt auslassGrund (1. von 2)",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "auslassGrund(r, anilist?.hentai ?? new Set())",
         "ersetze": "auslassGrund(anilist?.hentai ?? new Set())",
-        "zeile": 116
+        "zeile": 117
       }
     ],
     "tests": [
@@ -2876,13 +2876,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:116 Parameter am Aufrufort entfernt auslassGrund (2. von 2)",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:117 Parameter am Aufrufort entfernt auslassGrund (2. von 2)",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "auslassGrund(r, anilist?.hentai ?? new Set())",
         "ersetze": "auslassGrund(r)",
-        "zeile": 116
+        "zeile": 117
       }
     ],
     "tests": [
@@ -2890,13 +2890,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:116 Argument → Nachbar auslassGrund (1. durch 2.)",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:117 Argument → Nachbar auslassGrund (1. durch 2.)",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "auslassGrund(r, anilist?.hentai ?? new Set())",
         "ersetze": "auslassGrund(anilist?.hentai ?? new Set(), anilist?.hentai ?? new Set())",
-        "zeile": 116
+        "zeile": 117
       }
     ],
     "tests": [
@@ -2904,13 +2904,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:116 Argument → Nachbar auslassGrund (2. durch 1.)",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:117 Argument → Nachbar auslassGrund (2. durch 1.)",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "auslassGrund(r, anilist?.hentai ?? new Set())",
         "ersetze": "auslassGrund(r, r)",
-        "zeile": 116
+        "zeile": 117
       }
     ],
     "tests": [
@@ -2918,13 +2918,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:117 && → ||",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:118 && → ||",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "!alt && !grund && !anilist && mal",
         "ersetze": "!alt && !grund && !anilist || mal",
-        "zeile": 117
+        "zeile": 118
       }
     ],
     "tests": [
@@ -2932,13 +2932,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:117 && → ||",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:118 && → ||",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "!alt && !grund && !anilist",
         "ersetze": "!alt && !grund || !anilist",
-        "zeile": 117
+        "zeile": 118
       }
     ],
     "tests": [
@@ -2946,13 +2946,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:117 && → ||",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:118 && → ||",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "!alt && !grund",
         "ersetze": "!alt || !grund",
-        "zeile": 117
+        "zeile": 118
       }
     ],
     "tests": [
@@ -2960,168 +2960,12 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:118 Aufruf entfernt",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:119 Aufruf entfernt",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "Object.assign(alt, { syn: synonyme(r), ...(beziehungen(r) ? { rel: beziehungen(r) } : {}) })",
         "ersetze": "void 0",
-        "zeile": 118
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-ab18.ts"
-    ]
-  },
-  {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:118 Argumente getauscht Object.assign",
-    "aenderungen": [
-      {
-        "datei": "pipeline/fetch-anisearch-eintraege.ts",
-        "suche": "Object.assign(alt, { syn: synonyme(r), ...(beziehungen(r) ? { rel: beziehungen(r) } : {}) })",
-        "ersetze": "Object.assign({ syn: synonyme(r), ...(beziehungen(r) ? { rel: beziehungen(r) } : {}) }, alt)",
-        "zeile": 118
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-ab18.ts"
-    ]
-  },
-  {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:118 Parameter am Aufrufort entfernt Object.assign (1. von 2)",
-    "aenderungen": [
-      {
-        "datei": "pipeline/fetch-anisearch-eintraege.ts",
-        "suche": "Object.assign(alt, { syn: synonyme(r), ...(beziehungen(r) ? { rel: beziehungen(r) } : {}) })",
-        "ersetze": "Object.assign({ syn: synonyme(r), ...(beziehungen(r) ? { rel: beziehungen(r) } : {}) })",
-        "zeile": 118
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-ab18.ts"
-    ]
-  },
-  {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:118 Parameter am Aufrufort entfernt Object.assign (2. von 2)",
-    "aenderungen": [
-      {
-        "datei": "pipeline/fetch-anisearch-eintraege.ts",
-        "suche": "Object.assign(alt, { syn: synonyme(r), ...(beziehungen(r) ? { rel: beziehungen(r) } : {}) })",
-        "ersetze": "Object.assign(alt)",
-        "zeile": 118
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-ab18.ts"
-    ]
-  },
-  {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:118 Objekt-Eigenschaft entfernt syn",
-    "aenderungen": [
-      {
-        "datei": "pipeline/fetch-anisearch-eintraege.ts",
-        "suche": "syn: synonyme(r)",
-        "ersetze": "...{}",
-        "zeile": 118
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-ab18.ts"
-    ]
-  },
-  {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:118 Parameter am Aufrufort entfernt synonyme (1. von 1)",
-    "aenderungen": [
-      {
-        "datei": "pipeline/fetch-anisearch-eintraege.ts",
-        "suche": "synonyme(r)",
-        "ersetze": "synonyme()",
-        "zeile": 118
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-ab18.ts"
-    ]
-  },
-  {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:118 Objekt-Eigenschaft entfernt ...",
-    "aenderungen": [
-      {
-        "datei": "pipeline/fetch-anisearch-eintraege.ts",
-        "suche": "...(beziehungen(r) ? { rel: beziehungen(r) } : {})",
-        "ersetze": "...{}",
-        "zeile": 118
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-ab18.ts"
-    ]
-  },
-  {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:118 ?: Zweige vertauscht",
-    "aenderungen": [
-      {
-        "datei": "pipeline/fetch-anisearch-eintraege.ts",
-        "suche": "beziehungen(r) ? { rel: beziehungen(r) } : {}",
-        "ersetze": "beziehungen(r) ? {} : { rel: beziehungen(r) }",
-        "zeile": 118
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-ab18.ts"
-    ]
-  },
-  {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:118 Parameter am Aufrufort entfernt beziehungen (1. von 1)",
-    "aenderungen": [
-      {
-        "datei": "pipeline/fetch-anisearch-eintraege.ts",
-        "suche": "beziehungen(r)",
-        "ersetze": "beziehungen()",
-        "zeile": 118,
-        "nr": 1
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-ab18.ts"
-    ]
-  },
-  {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:118 Objekt-Eigenschaft entfernt rel",
-    "aenderungen": [
-      {
-        "datei": "pipeline/fetch-anisearch-eintraege.ts",
-        "suche": "rel: beziehungen(r)",
-        "ersetze": "...{}",
-        "zeile": 118
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-ab18.ts"
-    ]
-  },
-  {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:118 Parameter am Aufrufort entfernt beziehungen (1. von 1)",
-    "aenderungen": [
-      {
-        "datei": "pipeline/fetch-anisearch-eintraege.ts",
-        "suche": "beziehungen(r)",
-        "ersetze": "beziehungen()",
-        "zeile": 118,
-        "nr": 2
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-ab18.ts"
-    ]
-  },
-  {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:119 Parameter am Aufrufort entfernt String (1. von 1)",
-    "aenderungen": [
-      {
-        "datei": "pipeline/fetch-anisearch-eintraege.ts",
-        "suche": "String(r.id)",
-        "ersetze": "String()",
         "zeile": 119
       }
     ],
@@ -3130,12 +2974,68 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:119 Objekt-Eigenschaft entfernt g",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:119 Argumente getauscht Object.assign",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
-        "suche": "g: grund",
+        "suche": "Object.assign(alt, { syn: synonyme(r), ...(beziehungen(r) ? { rel: beziehungen(r) } : {}) })",
+        "ersetze": "Object.assign({ syn: synonyme(r), ...(beziehungen(r) ? { rel: beziehungen(r) } : {}) }, alt)",
+        "zeile": 119
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:119 Parameter am Aufrufort entfernt Object.assign (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "Object.assign(alt, { syn: synonyme(r), ...(beziehungen(r) ? { rel: beziehungen(r) } : {}) })",
+        "ersetze": "Object.assign({ syn: synonyme(r), ...(beziehungen(r) ? { rel: beziehungen(r) } : {}) })",
+        "zeile": 119
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:119 Parameter am Aufrufort entfernt Object.assign (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "Object.assign(alt, { syn: synonyme(r), ...(beziehungen(r) ? { rel: beziehungen(r) } : {}) })",
+        "ersetze": "Object.assign(alt)",
+        "zeile": 119
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:119 Objekt-Eigenschaft entfernt syn",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "syn: synonyme(r)",
         "ersetze": "...{}",
+        "zeile": 119
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:119 Parameter am Aufrufort entfernt synonyme (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "synonyme(r)",
+        "ersetze": "synonyme()",
         "zeile": 119
       }
     ],
@@ -3148,7 +3048,7 @@
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
-        "suche": "...(mal ? { mal } : {})",
+        "suche": "...(beziehungen(r) ? { rel: beziehungen(r) } : {})",
         "ersetze": "...{}",
         "zeile": 119
       }
@@ -3162,8 +3062,8 @@
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
-        "suche": "mal ? { mal } : {}",
-        "ersetze": "mal ? {} : { mal }",
+        "suche": "beziehungen(r) ? { rel: beziehungen(r) } : {}",
+        "ersetze": "beziehungen(r) ? {} : { rel: beziehungen(r) }",
         "zeile": 119
       }
     ],
@@ -3172,12 +3072,41 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:119 Objekt-Eigenschaft entfernt mal",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:119 Parameter am Aufrufort entfernt beziehungen (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
-        "suche": "mal",
+        "suche": "beziehungen(r)",
+        "ersetze": "beziehungen()",
+        "zeile": 119,
+        "nr": 1
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:119 Objekt-Eigenschaft entfernt rel",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "rel: beziehungen(r)",
         "ersetze": "...{}",
+        "zeile": 119
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:119 Parameter am Aufrufort entfernt beziehungen (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "beziehungen(r)",
+        "ersetze": "beziehungen()",
         "zeile": 119,
         "nr": 2
       }
@@ -3201,11 +3130,11 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:120 Objekt-Eigenschaft entfernt ...",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:120 Objekt-Eigenschaft entfernt g",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
-        "suche": "...kompakt(r)",
+        "suche": "g: grund",
         "ersetze": "...{}",
         "zeile": 120
       }
@@ -3215,25 +3144,11 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:120 Parameter am Aufrufort entfernt kompakt (1. von 1)",
-    "aenderungen": [
-      {
-        "datei": "pipeline/fetch-anisearch-eintraege.ts",
-        "suche": "kompakt(r)",
-        "ersetze": "kompakt()",
-        "zeile": 120
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-ab18.ts"
-    ]
-  },
-  {
     "name": "pipeline/fetch-anisearch-eintraege.ts:120 Objekt-Eigenschaft entfernt ...",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
-        "suche": "...(mal && anilist?.ab18.has(mal) ? { a18: 1 } : {})",
+        "suche": "...(mal ? { mal } : {})",
         "ersetze": "...{}",
         "zeile": 120
       }
@@ -3247,8 +3162,8 @@
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
-        "suche": "mal && anilist?.ab18.has(mal) ? { a18: 1 } : {}",
-        "ersetze": "mal && anilist?.ab18.has(mal) ? {} : { a18: 1 }",
+        "suche": "mal ? { mal } : {}",
+        "ersetze": "mal ? {} : { mal }",
         "zeile": 120
       }
     ],
@@ -3257,13 +3172,98 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:120 && → ||",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:120 Objekt-Eigenschaft entfernt mal",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "mal",
+        "ersetze": "...{}",
+        "zeile": 120,
+        "nr": 2
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:120 Parameter am Aufrufort entfernt String (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "String(r.id)",
+        "ersetze": "String()",
+        "zeile": 120
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:121 Objekt-Eigenschaft entfernt ...",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "...kompakt(r)",
+        "ersetze": "...{}",
+        "zeile": 121
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:121 Parameter am Aufrufort entfernt kompakt (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "kompakt(r)",
+        "ersetze": "kompakt()",
+        "zeile": 121
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:121 Objekt-Eigenschaft entfernt ...",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "...(mal && anilist?.ab18.has(mal) ? { a18: 1 } : {})",
+        "ersetze": "...{}",
+        "zeile": 121
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:121 ?: Zweige vertauscht",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "mal && anilist?.ab18.has(mal) ? { a18: 1 } : {}",
+        "ersetze": "mal && anilist?.ab18.has(mal) ? {} : { a18: 1 }",
+        "zeile": 121
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:121 && → ||",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "mal && anilist?.ab18.has(mal)",
         "ersetze": "mal || anilist?.ab18.has(mal)",
-        "zeile": 120
+        "zeile": 121
       }
     ],
     "tests": [
@@ -3271,13 +3271,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:120 Parameter am Aufrufort entfernt anilist?.ab18.has (1. von 1)",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:121 Parameter am Aufrufort entfernt anilist?.ab18.has (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "anilist?.ab18.has(mal)",
         "ersetze": "anilist?.ab18.has()",
-        "zeile": 120
+        "zeile": 121
       }
     ],
     "tests": [
@@ -3285,13 +3285,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:120 Objekt-Eigenschaft entfernt a18",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:121 Objekt-Eigenschaft entfernt a18",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "a18: 1",
         "ersetze": "...{}",
-        "zeile": 120
+        "zeile": 121
       }
     ],
     "tests": [
@@ -3299,13 +3299,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:120 Zahl 1 → 0",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:121 Zahl 1 → 0",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "1",
         "ersetze": "0",
-        "zeile": 120,
+        "zeile": 121,
         "nr": 3
       }
     ],
@@ -3314,13 +3314,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:123 Anweisung → if (false)",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:124 Anweisung → if (false)",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "return neu",
         "ersetze": "{ if (false) return neu }",
-        "zeile": 123
+        "zeile": 124
       }
     ],
     "tests": [
@@ -3328,13 +3328,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:129 Parameter am Aufrufort entfernt Object.values (1. von 1)",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:130 Parameter am Aufrufort entfernt Object.values (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "Object.values(ausgelassen)",
         "ersetze": "Object.values()",
-        "zeile": 129
+        "zeile": 130
       }
     ],
     "tests": [
@@ -3342,13 +3342,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:129 Aufruf entfernt",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:130 Aufruf entfernt",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "zahl.set(e.g, (zahl.get(e.g) ?? 0) + 1)",
         "ersetze": "void 0",
-        "zeile": 129
+        "zeile": 130
       }
     ],
     "tests": [
@@ -3356,13 +3356,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:129 Argumente getauscht zahl.set",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:130 Argumente getauscht zahl.set",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "zahl.set(e.g, (zahl.get(e.g) ?? 0) + 1)",
         "ersetze": "zahl.set((zahl.get(e.g) ?? 0) + 1, e.g)",
-        "zeile": 129
+        "zeile": 130
       }
     ],
     "tests": [
@@ -3370,13 +3370,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:129 Parameter am Aufrufort entfernt zahl.set (1. von 2)",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:130 Parameter am Aufrufort entfernt zahl.set (1. von 2)",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "zahl.set(e.g, (zahl.get(e.g) ?? 0) + 1)",
         "ersetze": "zahl.set((zahl.get(e.g) ?? 0) + 1)",
-        "zeile": 129
+        "zeile": 130
       }
     ],
     "tests": [
@@ -3384,13 +3384,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:129 Parameter am Aufrufort entfernt zahl.set (2. von 2)",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:130 Parameter am Aufrufort entfernt zahl.set (2. von 2)",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "zahl.set(e.g, (zahl.get(e.g) ?? 0) + 1)",
         "ersetze": "zahl.set(e.g)",
-        "zeile": 129
+        "zeile": 130
       }
     ],
     "tests": [
@@ -3398,13 +3398,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:129 Argument → Nachbar zahl.set (1. durch 2.)",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:130 Argument → Nachbar zahl.set (1. durch 2.)",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "zahl.set(e.g, (zahl.get(e.g) ?? 0) + 1)",
         "ersetze": "zahl.set((zahl.get(e.g) ?? 0) + 1, (zahl.get(e.g) ?? 0) + 1)",
-        "zeile": 129
+        "zeile": 130
       }
     ],
     "tests": [
@@ -3412,13 +3412,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:129 Argument → Nachbar zahl.set (2. durch 1.)",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:130 Argument → Nachbar zahl.set (2. durch 1.)",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "zahl.set(e.g, (zahl.get(e.g) ?? 0) + 1)",
         "ersetze": "zahl.set(e.g, e.g)",
-        "zeile": 129
+        "zeile": 130
       }
     ],
     "tests": [
@@ -3426,13 +3426,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:129 Parameter am Aufrufort entfernt zahl.get (1. von 1)",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:130 Parameter am Aufrufort entfernt zahl.get (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "zahl.get(e.g)",
         "ersetze": "zahl.get()",
-        "zeile": 129
+        "zeile": 130
       }
     ],
     "tests": [
@@ -3440,13 +3440,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:129 Zahl 0 → 1",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:130 Zahl 0 → 1",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "0",
         "ersetze": "1",
-        "zeile": 129
+        "zeile": 130
       }
     ],
     "tests": [
@@ -3454,13 +3454,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:129 Zahl 1 → 0",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:130 Zahl 1 → 0",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "1",
         "ersetze": "0",
-        "zeile": 129
+        "zeile": 130
       }
     ],
     "tests": [
@@ -3468,13 +3468,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:130 Anweisung → if (false)",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:131 Anweisung → if (false)",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "return [...zahl].sort((a, b) => b[1] - a[1]).map(([g, n]) => `${n} ${g}`).join(', ')",
         "ersetze": "{ if (false) return [...zahl].sort((a, b) => b[1] - a[1]).map(([g, n]) => `${n} ${g}`).join(', ') }",
-        "zeile": 130
+        "zeile": 131
       }
     ],
     "tests": [
@@ -3482,13 +3482,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:130 Parameter am Aufrufort entfernt [...zahl].sort((a, b) => b[1] - a[1]).map(([g, n]) => `${n} ${g}`).join (1. von 1)",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:131 Parameter am Aufrufort entfernt [...zahl].sort((a, b) => b[1] - a[1]).map(([g, n]) => `${n} ${g}`).join (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "[...zahl].sort((a, b) => b[1] - a[1]).map(([g, n]) => `${n} ${g}`).join(', ')",
         "ersetze": "[...zahl].sort((a, b) => b[1] - a[1]).map(([g, n]) => `${n} ${g}`).join()",
-        "zeile": 130
+        "zeile": 131
       }
     ],
     "tests": [
@@ -3496,13 +3496,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:130 Parameter am Aufrufort entfernt [...zahl].sort((a, b) => b[1] - a[1]).map (1. von 1)",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:131 Parameter am Aufrufort entfernt [...zahl].sort((a, b) => b[1] - a[1]).map (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "[...zahl].sort((a, b) => b[1] - a[1]).map(([g, n]) => `${n} ${g}`)",
         "ersetze": "[...zahl].sort((a, b) => b[1] - a[1]).map()",
-        "zeile": 130
+        "zeile": 131
       }
     ],
     "tests": [
@@ -3510,13 +3510,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:130 Parameter am Aufrufort entfernt [...zahl].sort (1. von 1)",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:131 Parameter am Aufrufort entfernt [...zahl].sort (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "[...zahl].sort((a, b) => b[1] - a[1])",
         "ersetze": "[...zahl].sort()",
-        "zeile": 130
+        "zeile": 131
       }
     ],
     "tests": [
@@ -3554,13 +3554,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:151 Objekt-Eigenschaft entfernt ...",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:152 Objekt-Eigenschaft entfernt ...",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "...(istAb18AniSearch(r) ? { a18: 1 } : {})",
         "ersetze": "...{}",
-        "zeile": 151
+        "zeile": 152
       }
     ],
     "tests": [
@@ -3568,13 +3568,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:151 ?: Zweige vertauscht",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:152 ?: Zweige vertauscht",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "istAb18AniSearch(r) ? { a18: 1 } : {}",
         "ersetze": "istAb18AniSearch(r) ? {} : { a18: 1 }",
-        "zeile": 151
+        "zeile": 152
       }
     ],
     "tests": [
@@ -3582,13 +3582,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:151 Parameter am Aufrufort entfernt istAb18AniSearch (1. von 1)",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:152 Parameter am Aufrufort entfernt istAb18AniSearch (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "istAb18AniSearch(r)",
         "ersetze": "istAb18AniSearch()",
-        "zeile": 151
+        "zeile": 152
       }
     ],
     "tests": [
@@ -3596,13 +3596,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:151 Objekt-Eigenschaft entfernt a18",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:152 Objekt-Eigenschaft entfernt a18",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "a18: 1",
         "ersetze": "...{}",
-        "zeile": 151
+        "zeile": 152
       }
     ],
     "tests": [
@@ -3610,13 +3610,13 @@
     ]
   },
   {
-    "name": "pipeline/fetch-anisearch-eintraege.ts:151 Zahl 1 → 0",
+    "name": "pipeline/fetch-anisearch-eintraege.ts:152 Zahl 1 → 0",
     "aenderungen": [
       {
         "datei": "pipeline/fetch-anisearch-eintraege.ts",
         "suche": "1",
         "ersetze": "0",
-        "zeile": 151,
+        "zeile": 152,
         "nr": 3
       }
     ],

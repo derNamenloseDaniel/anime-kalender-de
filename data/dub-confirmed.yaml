@@ -30391,7 +30391,7 @@
   dub: true
   kanalMessung: ja
   checkedAt: '2026-10-13'
-  zweiteQuelle: "JustWatch (Abruf 22.12.2026, data/justwatch-audio.json): Film; Crunchyroll Amazon Channel und RTL+ Max Amazon Channel — Ton de, fr, ja"
+  zweiteQuelle: "JustWatch (Abruf 22.12.2026, data/justwatch-audio.json): Film; Crunchyroll Amazon Channel und RTL+ Max Amazon Channel — Ton de, fr, ja; Crunchyroll-Schnittstelle, deutscher Katalog (data/crunchyroll-dub.json, Stand 29.11.2026): der Film mit deutscher Fassung"
   note: "Tonspuren: Deutsch, 日本語 — Amazon-Seite B0GZ8MVBBW: alle 1 Folge geprüft, Abos: crunchyrollde, rtlde, FVOD, zugang=abo_und_kauf, gti=amzn1.dv.gti.a9458cd7-06b4-49b0-b653-b457310a4122 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
 - anilistId: -195407
   title: "Die tierischen Fälle von Kit und Sam"
@@ -32652,6 +32652,7 @@
   dub: true
   kanalMessung: ja
   checkedAt: '2026-10-13'
+  zweiteQuelle: "JustWatch (Abruf 14.12.2026, data/justwatch-audio.json): Film; Crunchyroll Amazon Channel und RTL+ Max Amazon Channel — Ton u. a. de, ja; Crunchyroll-Schnittstelle, deutscher Katalog (data/crunchyroll-dub.json, Stand 29.11.2026): der Film mit deutscher Fassung"
   note: "Tonspuren: Deutsch, Català, English, Español (España), Español (Latinoamérica), Français, Italiano, Polski, Português (Brasil), Português (Portugal), 中文, 日本語 — Amazon-Seite B0BXRJK131: alle 1 Folge geprüft, Abos: crunchyrollde, rtlde, zugang=abo_und_kauf, gti=amzn1.dv.gti.b7e226ee-ce27-4f7b-bc33-0723bca5ac99 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
 - anilistId: 133898
   title: "Dragon Ball Super: Super Hero"
@@ -32660,7 +32661,7 @@
   dub: true
   kanalMessung: ja
   checkedAt: '2026-10-13'
-  zweiteQuelle: "JustWatch (Abruf 14.12.2026, data/justwatch-audio.json): Film; Crunchyroll Amazon Channel und RTL+ Max Amazon Channel — Ton u. a. de, ja"
+  zweiteQuelle: "JustWatch (Abruf 14.12.2026, data/justwatch-audio.json): Film; Crunchyroll Amazon Channel und RTL+ Max Amazon Channel — Ton u. a. de, ja; Crunchyroll-Schnittstelle, deutscher Katalog (data/crunchyroll-dub.json, Stand 29.11.2026): der Film mit deutscher Fassung"
   note: "Tonspuren: Deutsch, Català, English, Español (España), Español (Latinoamérica), Français, Italiano, Polski, Português (Brasil), Português (Portugal), 中文, 日本語 — Amazon-Seite B0BXRCNFMX: alle 1 Folge geprüft, Abos: crunchyrollde, rtlde, zugang=abo_und_kauf, gti=amzn1.dv.gti.b7e226ee-ce27-4f7b-bc33-0723bca5ac99 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
 - anilistId: 21003
   title: "Encouragement of Climb: Staffel 2 Specials"
@@ -33249,7 +33250,7 @@
   dub: true
   kanalMessung: ja
   checkedAt: '2026-10-13'
-  zweiteQuelle: "Anime2You 2022-09-01 und 2022-09-28: erste und zweite Staffel von »My Teen Romantic Comedy SNAFU« bei aniverse auf Deutsch — https://www.anime2you.de/news/594277/aniverse-september-2022-neuzugaenge/ und https://www.anime2you.de/news/603567/aniverse-oktober-2022-neuzugaenge/"
+  zweiteQuelle: "Anime2You 2022-09-28: Die zweite Staffel von »My Teen Romantic Comedy SNAFU« steht ab dem 13. Oktober 2022 auf Deutsch bei aniverse zur Verfügung. — https://www.anime2you.de/news/603567/aniverse-oktober-2022-neuzugaenge/"
   note: "Tonspuren: Deutsch — Amazon-Seite B0B6TTP1TL: alle 13 Folgen geprüft, Abos: aniversede, crunchyrollde, zugang=abo, gti=amzn1.dv.gti.d423b351-e026-4fa2-9c1b-17073a02fedc — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
 - anilistId: 12979
   title: "Naruto Spin off! Rock Lee & seine Ninja-Kumpels"
@@ -35401,7 +35402,7 @@
   dub: true
   kanalMessung: ja
   checkedAt: '2026-10-16'
-  zweiteQuelle: "JustWatch (Abruf 12.12.2026, data/justwatch-audio.json): Staffel 2; Aniverse, Anime Digital Network und Crunchyroll Amazon Channel — Ton u. a. de, ja"
+  zweiteQuelle: "JustWatch (Abruf 12.12.2026, data/justwatch-audio.json): Staffel 2; Aniverse, Anime Digital Network und Crunchyroll Amazon Channel — Ton u. a. de, ja; Crunchyroll-Schnittstelle, deutscher Katalog (data/crunchyroll-dub.json, Stand 14.12.2026): Season 2, 12 von 12 Folgen de; ADN-Schnittstelle, Serie 1160 (data/adn-raw): Staffel 2, alle 12 Folgen mit vde"
   note: "Tonspuren: Deutsch, 日本語 — Amazon-Seite B0FCB29BTX: alle 12 Folgen geprüft, Abos: animedigitalde, aniversede, crunchyrollde, FVOD, zugang=abo_und_kauf, gti=amzn1.dv.gti.902205db-d275-46cd-8feb-47051172ca41 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
 - anilistId: 16592
   title: "Danganronpa"
@@ -36849,7 +36850,7 @@
   dub: true
   kanalMessung: ja
   checkedAt: '2026-10-18'
-  zweiteQuelle: "ADN-Schnittstelle, Serie 1133 (data/adn-raw, Abruf 25.12.2026): Staffel 1, alle 12 Folgen mit vde"
+  zweiteQuelle: "ADN-Schnittstelle, Serie 1133 (data/adn-raw): Staffel 1, alle 12 Folgen mit vde"
   note: "Tonspuren: Deutsch, 日本語 — Amazon-Seite B08V14MGSB: alle 12 Folgen geprüft, Abos: animedigitalde, crunchyrollde, zugang=abo_und_kauf, gti=amzn1.dv.gti.eca9f77f-fbfe-7372-dc59-c40efcc4745f — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
 - anilistId: 1365
   title: "Detektiv Conan: Das Phantom der Baker Street"
@@ -36967,7 +36968,7 @@
   dub: true
   kanalMessung: ja
   checkedAt: '2026-10-18'
-  zweiteQuelle: "JustWatch (Abruf 14.12.2026, data/justwatch-audio.json): Staffel 2; Anime Digital Network und Crunchyroll Amazon Channel — Ton de, en, ja"
+  zweiteQuelle: "JustWatch (Abruf 14.12.2026, data/justwatch-audio.json): Staffel 2; Anime Digital Network und Crunchyroll Amazon Channel — Ton de, en, ja; ADN-Schnittstelle, Serie 1139 (data/adn-raw): Staffel 2, alle Folgen mit vde"
   note: "Tonspuren: Deutsch, 日本語 — Amazon-Seite B09C53B6BQ: alle 13 Folgen geprüft, Abos: animedigitalde, crunchyrollde, zugang=abo_und_kauf, gti=amzn1.dv.gti.32b9ec99-1675-df83-43fe-db7bbf06d3c2 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
 - anilistId: 2993
   title: "Rosario + Vampire"
@@ -36976,7 +36977,7 @@
   dub: true
   kanalMessung: ja
   checkedAt: '2026-10-18'
-  zweiteQuelle: "JustWatch (Abruf 14.12.2026, data/justwatch-audio.json): Staffel 1; Anime Digital Network und Crunchyroll Amazon Channel — Ton de, en, ja"
+  zweiteQuelle: "JustWatch (Abruf 14.12.2026, data/justwatch-audio.json): Staffel 1; Anime Digital Network und Crunchyroll Amazon Channel — Ton de, en, ja; ADN-Schnittstelle, Serie 1139 (data/adn-raw): Staffel 1, alle Folgen mit vde"
   note: "Tonspuren: Deutsch, 日本語 — Amazon-Seite B08FNPM83G: alle 13 Folgen geprüft, Abos: animedigitalde, crunchyrollde, zugang=abo_und_kauf, gti=amzn1.dv.gti.dab9ef62-772f-967d-f567-efc1f8571e2e — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
 - anilistId: 3712
   title: "The Familiar of Zero 3: “Rondo” of Princesses"
@@ -37443,7 +37444,7 @@
   dub: true
   kanalMessung: ja
   checkedAt: '2026-10-21'
-  zweiteQuelle: "JustWatch (Abruf 14.12.2026, data/justwatch-audio.json): Staffel 1; Crunchyroll, RTL+ Max und Anime Digital Network Amazon Channel — Ton u. a. de, ja"
+  zweiteQuelle: "JustWatch (Abruf 14.12.2026, data/justwatch-audio.json): Staffel 1; Crunchyroll und RTL+ Max Amazon Channel — Ton u. a. de, ja; Crunchyroll-Schnittstelle, deutscher Katalog (data/crunchyroll-dub.json, Stand 21.12.2026): Season 1, 13 von 13 Folgen de"
   note: "Tonspuren: Deutsch, English, Español (España), Español (Latinoamérica), Français, Italiano, Polski, Polski [Opis audio], Português (Brasil), 日本語 — Amazon-Seite B0CH24VZJS: alle 13 Folgen geprüft, Abos: crunchyrollde, rtlde, zugang=abo, gti=amzn1.dv.gti.569f45b9-0529-4b09-af6b-24fe42797b0f — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
 - anilistId: 97634
   title: "Pokémon: Die TV-Serie - Sonne & Mond"
@@ -39465,7 +39466,7 @@
   dub: true
   kanalMessung: ja
   checkedAt: '2026-11-09'
-  zweiteQuelle: "JustWatch (Abruf 22.12.2026, data/justwatch-audio.json): Film; Crunchyroll Amazon Channel und RTL+ Max Amazon Channel — Ton de, ja"
+  zweiteQuelle: "JustWatch (Abruf 22.12.2026, data/justwatch-audio.json): Film; Crunchyroll Amazon Channel und RTL+ Max Amazon Channel — Ton de, ja; Crunchyroll-Schnittstelle, deutscher Katalog (data/crunchyroll-dub.json, Stand 14.12.2026): der Film mit deutscher Fassung"
   note: "Tonspuren: Deutsch, Català, English, Español (España), Español (Latinoamérica), Français, Italiano, Português (Brasil), Русский, 日本語 — Amazon-Seite 0R2120DY6OTE71KD2RQW8AQWXA: alle 1 Folge geprüft, Abos: crunchyrollde, rtlde, zugang=abo_und_kauf, gti=amzn1.dv.gti.c903bcab-b4d5-4bdb-b418-70ab5650132e — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
 - anilistId: 182587
   title: "Oshi no Ko: Mein Star"
@@ -39537,7 +39538,7 @@
   dub: true
   kanalMessung: ja
   checkedAt: '2026-11-09'
-  zweiteQuelle: "JustWatch (Abruf 22.12.2026, data/justwatch-audio.json): Film; Crunchyroll Amazon Channel und RTL+ Max Amazon Channel — Ton de, ja"
+  zweiteQuelle: "JustWatch (Abruf 22.12.2026, data/justwatch-audio.json): Film; Crunchyroll Amazon Channel und RTL+ Max Amazon Channel — Ton de, ja; Crunchyroll-Schnittstelle, deutscher Katalog (data/crunchyroll-dub.json, Stand 02.11.2026): der Film mit deutscher Fassung"
   note: "Tonspuren: Deutsch, English, Español (España), Español (Latinoamérica), Français, Italiano, Polski, Polski [Opis audio], Português (Brasil), 日本語 — Amazon-Seite 0OTOZ2JUZUN2TPF3EIZ6DLPTJA: alle 1 Folge geprüft, Abos: crunchyrollde, rtlde, zugang=abo_und_kauf, gti=amzn1.dv.gti.2e2a0c36-d2b7-4184-9bf2-4f07370017fb — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
 - anilistId: -1570
   title: "Tim & Struppi"
@@ -41662,7 +41663,7 @@
   dub: true
   kanalMessung: ja
   checkedAt: '2026-11-18'
-  zweiteQuelle: "JustWatch (Abruf 14.12.2026, data/justwatch-audio.json): Staffel 1; Aniverse und Anime Digital Network Amazon Channel — Ton de, ja"
+  zweiteQuelle: "JustWatch (Abruf 14.12.2026, data/justwatch-audio.json): Staffel 1; Aniverse und Anime Digital Network Amazon Channel — Ton de, ja; ADN-Schnittstelle, Serie 654 (data/adn-raw): alle 14 Folgen mit vde"
   note: "Tonspuren: Deutsch, 日本語 — Amazon-Seite 0G0YSJ2Q2509UK9P59D36SUIB5: alle 14 Folgen geprüft, Abos: animedigitalde, aniversede, zugang=abo, gti=amzn1.dv.gti.2ab67270-e807-9cf6-1cfb-3672e354d945 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
 - anilistId: -219909
   title: "Talking Tom Shorts"

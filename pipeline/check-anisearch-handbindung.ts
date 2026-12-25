@@ -24,8 +24,8 @@ const schreibe = (name: string, inhalt: unknown) => {
 }
 
 /* 900001: die Serie, die Brücke gab ihr die Filmseite 910001, gebunden ist 910002 (geplante Synchro). 900002: gebunden ohne Deutsch, der Auszug kennt ihn nicht.
-   900003: verworfen, ohne Ersatz. 900004: unberührt, richtige Seite. 900005: gebunden, Seite nirgends geführt. */
-schreibe('anisearch-ids-hand.yaml', '# Kulisse, früher 900002: 910023\n900002: 910022\n900001: 910002  # Serie\n900005: 910055\n')
+   900003: verworfen, ohne Ersatz. 900004: unberührt, richtige Seite. 900005: gebunden, Seite nirgends geführt. 900006: gebunden, der Eintrag hinkt der Liste nach. */
+schreibe('anisearch-ids-hand.yaml', '# Kulisse, früher 900002: 910023\n900002: 910022\n900001: 910002  # Serie\n900005: 910055\n900006: 910066\n')
 const abruf = (anisearchId: number, runtimeMinutes: number) => ({ anisearchId, info: { runtimeMinutes, synonyms: [`Zweitname ${anisearchId}`] } })
 schreibe('anisearch.json', { 900001: abruf(910001, 107), 900003: abruf(910003, 5), 900004: abruf(910004, 24), 900005: abruf(910050, 50) })
 const name = (anisearchId: number) => ({ titel: `Deutscher Name ${anisearchId}`, quelle: 'sprachblock', anisearchId })
@@ -36,9 +36,10 @@ schreibe('anisearch-eintraege.json', {
   910001: eintrag('Probe', { ty: 'Film', y: 2026, f: 1, von: '2026-09-04', min: 107 }),
   910002: eintrag('Probe (2027)', { y: 2027, f: 8, von: '2027-01-00', dub: 'p' }),
   910022: eintrag('Zwei', { y: 2024, f: 26, von: '2024-01-17' }),
+  910066: eintrag('Sechs', { y: 2020 }),
   910003: eintrag('Drei', { ty: 'OVA', y: 2012, f: 17, von: '2012-07-27' }),
 })
-schreibe('anisearch-dub-ids.json', { 910002: 'p', 910004: 'd' })
+schreibe('anisearch-dub-ids.json', { 910002: 'p', 910004: 'd', 910066: 'c' })
 schreibe('anisearch-dubs.json', { 900001: '-', 900004: 'd', 900005: 'c' })
 const katalog = (id: number, t: string, felder: object) => ({ id, mal: id - 100_000, t: [t, null, null], format: 'TV', jahr: 2024, folgen: 8, start: '2024-01-17', status: 'FINISHED', genres: [], score: null, cover: null, rel: [], ...felder })
 schreibe('cache/anilist-katalog.json', {
@@ -74,7 +75,7 @@ try {
   const { setzeHandZuAk, schreibeHandZuAk } = await import('./bau/hand-umleitung.ts')
 
   console.log('\nHanddatei und Abruf:')
-  pruefe('die Handdatei liest Bindungen, keine Kommentare; fehlt sie, bindet nichts', gleich([...ladeHandSeiten()], [['900002', 910022], ['900001', 910002], ['900005', 910055]]) && ladeHandSeiten(join(wurzel, 'gibt-es-nicht')).size === 0, [...ladeHandSeiten()])
+  pruefe('die Handdatei liest Bindungen, keine Kommentare; fehlt sie, bindet nichts', gleich([...ladeHandSeiten()], [['900002', 910022], ['900001', 910002], ['900005', 910055], ['900006', 910066]]) && ladeHandSeiten(join(wurzel, 'gibt-es-nicht')).size === 0, [...ladeHandSeiten()])
   const hand = new Map([['1', 11], ['2', 22]])
   pruefe('Einträge anderer Seiten fallen weg; gebundene Seite, ungebundener Titel und Eintrag ohne Seite bleiben', gleich(Object.keys(ohneAbrufAndererSeite<{ anisearchId?: number }>({ 1: { anisearchId: 10 }, 2: { anisearchId: 22 }, 3: { anisearchId: 10 }, 4: {} }, hand)), ['2', '3', '4']) && 1 in ohneAbrufAndererSeite<{ anisearchId?: number }>({ 1: {} }, hand))
   pruefe('der Bau liest den Abruf ohne fremde Seiten', gleich(Object.keys(ladeAnisearchAbruf()), ['900004']), Object.keys(ladeAnisearchAbruf()))
@@ -87,6 +88,7 @@ try {
   const marken = dubsNachTitel()
   pruefe('gebundener Titel: die Marke der Seite, nicht die des alten Auszugs', marken[900001] === 'p', marken)
   pruefe('gebundener Titel, den der Auszug nicht kennt: „nicht genannt“ aus dem Eintrag', marken[900002] === '-', marken)
+  pruefe('die Liste geht vor dem Eintrag (der hält den Stand seines Abrufs)', marken[900006] === 'c', marken)
   pruefe('kennt keine Datei die gebundene Seite, bleibt der Auszug; ungebundene Titel ebenso', marken[900005] === 'c' && marken[900004] === 'd', marken)
 
   console.log('\nBau: Titel und Zeilen:')

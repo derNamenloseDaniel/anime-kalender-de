@@ -6,6 +6,9 @@ import { baueFilmTitel, filmKinoReleases, filmTitel, kinostartVon, vergibSeiten 
 import { releasesAus, type Vorschlag } from './lib/meldungen.ts'
 import { filmeOhnePlakat, kernOhneCover } from './lib/kern-ohne-cover.ts'
 import { imBau } from '../web/src/lib/daten-adresse.ts'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import type { Title } from '../shared/types.ts'
 import { animeFilmIndex } from './lib/animationsfilm-zwilling.ts'
 import type { FilmRoh } from './lib/animationsfilm-roh.ts'
 import { FILM_TEXT_GRUPPEN, filmKennung, filmTextGruppe } from '../shared/film-kennung.ts'
@@ -97,6 +100,13 @@ globalThis.fetch = (async (adresse: string) => {
 const { loadCartoons } = await import('../web/src/lib/data.ts')
 await loadCartoons({ titleById: new Map() } as unknown as Parameters<typeof loadCartoons>[0])
 pruefe('ohne Filmdatei im Bau kein Abruf danach', abrufe.length === 1 && abrufe[0]!.includes('cartoons.json'))
+
+console.log('Kopf des Panels:')
+const { KopfText } = await import('../web/src/components/detail/kopf-text.tsx')
+const kopfZeile = (titleDe: string, titleEn: string): string =>
+  renderToStaticMarkup(createElement(KopfText, { title: { id: 1, titleDe, titleEn, streams: [] } as unknown as Title, name: titleDe, unter: '', fsk: undefined, meta: '30.06.2027', unterzeileKommt: false }))
+pruefe('ohne weitere Schreibweise endet die Zeile ohne Trennpunkt', !kopfZeile('Shrek 5', 'Shrek 5').includes('30.06.2027 ·'))
+pruefe('mit weiterer Schreibweise trennt der Punkt', kopfZeile('Der Name', 'Another Name').includes('30.06.2027 · '))
 
 console.log('Kern ohne Cover:')
 const ohnePlakat = filmeOhnePlakat({ a: { id: -100000001 }, b: { id: -100000002, cover: '/x.jpg' } })

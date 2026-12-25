@@ -1015,9 +1015,32 @@
      22,
      23,
      24,
-     25
+     25,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63,
+     64,
+     65,
+     66,
+     67,
+     68,
+     69,
+     70,
+     71,
+     72
     ],
-    "text": "Anbieter führt 25 Folgen, wir 49: 24 fehlen dort (Art b); ohne Partner derzeit unsere 1–25"
+    "text": "Anbieter führt 25 Folgen, wir 72: 47 fehlen dort (Art b); ohne Partner derzeit unsere 1–25, 50–72"
    }
   ],
   "70304256": [
@@ -5104,20 +5127,20 @@
    {
     "art": "b",
     "nummern": [
-     13,
-     14,
-     15,
-     16,
-     17,
-     18,
-     19,
-     20,
-     21,
-     22,
-     23,
-     24
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
     ],
-    "text": "Anbieter führt 12 Folgen, wir 24: 12 fehlen dort (Art b); ohne Partner derzeit unsere 13–24"
+    "text": "Anbieter führt 12 Folgen, wir 24: 12 fehlen dort (Art b); ohne Partner derzeit unsere 1–12"
    }
   ],
   "80178943": [
@@ -12343,9 +12366,27 @@
      119,
      120,
      121,
-     122
+     122,
+     123,
+     124,
+     125,
+     126,
+     127,
+     128,
+     129,
+     130,
+     131,
+     132,
+     133,
+     134,
+     135,
+     136,
+     137,
+     138,
+     139,
+     140
     ],
-    "text": "Anbieter führt 45 Folgen, wir 122: 77 fehlen dort (Art b); ohne Partner derzeit unsere 1–122"
+    "text": "Anbieter führt 45 Folgen, wir 140: 95 fehlen dort (Art b); ohne Partner derzeit unsere 1–140"
    }
   ],
   "81698957": [
@@ -13361,6 +13402,15 @@
      12
     ],
     "text": "Anbieter führt 8 Folgen, wir 12: 4 fehlen dort (Art b); ohne Partner derzeit unsere 1–12"
+   }
+  ],
+  "83185761": [
+   {
+    "art": "c-angenommen",
+    "nummern": [
+     2
+    ],
+    "text": "2 nur angenommen, nicht gemessen (Art c)"
    }
   ]
  }

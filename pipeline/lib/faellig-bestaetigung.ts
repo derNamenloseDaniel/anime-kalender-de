@@ -39,6 +39,8 @@ export interface HandbelegKurz {
   url?: string
   note?: string
   kanalMessung?: string
+  /** Nur ein Artikel sagt es (`DubCheck.nurArtikel`): keine zweite Quelle neben der Meldung. */
+  nurArtikel?: true
 }
 
 const STREAMING = new Set(['FLATRATE', 'ADS', 'FREE'])
@@ -103,7 +105,7 @@ function primeSeiteDeutsch(r: Release, befund: JwBefundKurz, belege: readonly Ha
 }
 
 /**
- * Ein Handbeleg am selben Anbieter (ohne Kanal, den er nicht unterscheidet), deutsch, am Starttag oder danach. Eine Kanal-Messung zählt nicht (Amazons
+ * Ein Handbeleg am selben Anbieter (ohne Kanal, den er nicht unterscheidet), deutsch, am Starttag oder danach. Ein Artikel zählt nicht. Eine Kanal-Messung zählt nicht (Amazons
  * Sprachangabe ist dort kein Beleg), und nennen Termin und Beleg eine Adresse, muss es dieselbe Seite sein (eine andere Seite kann eine andere Staffel sein).
  */
 function handbeleg(r: Release, belege: readonly HandbelegKurz[]): HandbelegKurz | undefined {
@@ -113,7 +115,7 @@ function handbeleg(r: Release, belege: readonly HandbelegKurz[]): HandbelegKurz 
   if (r.platform === 'primevideo' && !r.platformUrl) return undefined
   const seite = r.platformUrl ? adressKern(r.platformUrl) : undefined
   return belege.find(
-    (b) => b.anilistId === r.titleId && b.platform === r.platform && b.dub === true && b.kanalMessung === undefined && (b.checkedAt ?? '') >= start && (!seite || !b.url || adressKern(b.url) === seite),
+    (b) => b.anilistId === r.titleId && b.platform === r.platform && b.dub === true && !b.nurArtikel && b.kanalMessung === undefined && (b.checkedAt ?? '') >= start && (!seite || !b.url || adressKern(b.url) === seite),
   )
 }
 

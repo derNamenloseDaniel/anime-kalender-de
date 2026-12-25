@@ -144,6 +144,12 @@ export interface DubCheck {
    * bestehen: `verschmelze` macht daraus `available: false` und löscht die Messwerte der falschen Seite.
    */
   seiteNichtWerk?: true
+  /**
+   * Das Ja ist die Aussage eines Artikels, die Seite des Anbieters hat niemand gelesen (24.12.2026, Heidi bei RTL+ stand als „Von Hand geprüft“ da).
+   * Die Anime2You-Automatik setzt es beim Schreiben (`belegZeilen`), von Hand gesetzt, wo die Notiz dasselbe sagt. Der Weg bleibt deutsch,
+   * zählt aber nirgends als Messung (Leser: `grep -rn nurArtikel`). Eine Messung derselben Seite hebt es auf (`verschmelze`).
+   */
+  nurArtikel?: true
 }
 
 /** Zuhause ist `shared/adresse-kern.ts` (das Panel vergleicht Adressen ebenso); hier bleibt der Name für die Bau-Importe. */
@@ -218,7 +224,7 @@ function eintragGenuegt(item: DubCheck): boolean {
 }
 
 /** Die Zeilen der Datei unverschmolzen: `verschmelze` behält das jüngste Datum, wer den Tag jeder Prüfung braucht (`synchroPruefungen`), verlöre ihn. */
-export function roheHandbelege(): Pick<DubCheck, 'anilistId' | 'platform' | 'dub' | 'checkedAt'>[] {
+export function roheHandbelege(): Pick<DubCheck, 'anilistId' | 'platform' | 'dub' | 'checkedAt' | 'nurArtikel'>[] {
   if (!existsSync(DATEI)) return []
   const raw = ladeYaml(readFileSync(DATEI, 'utf8'))
   return Array.isArray(raw) ? (raw as DubCheck[]) : []
@@ -323,8 +329,13 @@ export function verschmelze(a0: DubCheck, b0: DubCheck): DubCheck {
   // Ein jüngeres Ja hebt das ältere „nicht verfügbar“ auf (Spy × Family, Disney+: sonst fiel der Weg live weg).
   if (urteil === 'ja' && verschmolzen.available === false) delete verschmolzen.available
   if (kanalJaUeberholtNein(alt, neu)) delete verschmolzen.available
+  if (!jaNurAusArtikeln(verschmolzen, [alt, neu])) delete verschmolzen.nurArtikel
   return alt.seiteNichtWerk || neu.seiteNichtWerk ? seiteNichtWerkUrteil(verschmolzen) : verschmolzen
 }
+
+/** Trägt die verschmolzene Zeile ein Ja, das allein aus Artikeln stammt? Eine Zeile mit gelesenem Ja oder ein Nein als Ergebnis macht sie zur Messung. */
+const jaNurAusArtikeln = (ergebnis: DubCheck, zeilen: readonly DubCheck[]): boolean =>
+  ergebnis.dub === true && ergebnis.available !== false && zeilen.every((z) => z.dub !== true || z.nurArtikel === true)
 
 /**
  * Die gemessenen Bereiche einer Zeile. Sind alle Folgen der Seite deutsch, schreibt die Erweiterung kein `dubRanges`, nur die Notiz „Folgen 1–24 mit

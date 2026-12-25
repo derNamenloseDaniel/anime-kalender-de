@@ -66,6 +66,7 @@ import { erstausgabeBilanz } from './lib/erstausgabe-bilanz.ts'
 import { ueberholteNeins } from './bau/11-7-wege-aus-terminen.ts'
 import { todayIso } from '../shared/time.ts'
 import { mitZurueckgestellten } from './lib/quarantaene.ts'
+import { artikelMarkeFehler } from './lib/nur-artikel.ts'
 
 /*
   Seit dem 11.10.2026 verteilt `bau/cartoon-wege.ts` einen Cartoon-Weg auf Staffeln (ein Weg je Staffel, gleiche Adresse).
@@ -374,6 +375,13 @@ log('✓ Jede eindeutige Handprüfung steht so im Datensatz, wie sie geprüft wu
       warn(`   ${k.schluessel}: Folge(n) ${k.folgen.slice(0, 5).join(', ')}${k.folgen.length > 5 ? ` … (${k.folgen.length})` : ''}`)
     }
   }
+}
+
+/* Ein zitierter Artikel ohne `nurArtikel` stünde als „Von Hand geprüft“ da. Nur eine Warnung: Die Automatik schreibt die Datei, ein Lauf darf daran nicht hängen. */
+{
+  const marken = artikelMarkeFehler(rohBelege as DubCheck[])
+  if (marken.length) console.log(`  ⚠ WARNUNG Handbelege: ${marken.length} Zeile(n) mit falschem „nurArtikel“ in data/dub-confirmed.yaml: ${marken.join('; ')}`)
+  else log('✓ Jede Zeile, die nur einen Artikel zitiert, trägt nurArtikel.')
 }
 
 /* Verweise, deren Bereiche aus mehreren Meldungen vereint werden (`verschmelze`): je Verweis eine Zeile mit dem Ergebnis. */

@@ -13,7 +13,7 @@ const TAGE_ZURUECK = 120
 /** So viele Tage nach dem Start muss eine Messung da sein. */
 const FRIST_TAGE = 3
 const KEIN_STREAM = new Set(['disc', 'kino', 'tv'])
-/** Belegarten, hinter denen eine gelesene Sprachangabe des Anbieters steht (`pipeline/bau/beleg-art.ts`); `anderswo` und `netflix-eigen` gehören nicht dazu. */
+/** Belegarten, hinter denen eine gelesene Sprachangabe des Anbieters steht (`pipeline/bau/beleg-art.ts`); `artikel@`, `anderswo` und `netflix-eigen` gehören nicht dazu. */
 const GEMESSEN = /^(hand@|katalog@|adn$|meldung$|tonspur$)/
 
 const wegGemessen = (t: Title | undefined, platform: string): boolean =>
@@ -21,7 +21,7 @@ const wegGemessen = (t: Title | undefined, platform: string): boolean =>
 
 export function startNieGemessen(b: Bestand): Regel {
   const titel = new Map(b.titles.map((t) => [t.id, t]))
-  const vonHand = new Set((b.handbelege ?? []).filter((h) => h.dub === true || h.kanalMessung === 'ja').map((h) => `${h.anilistId}|${h.platform}`))
+  const vonHand = new Set((b.handbelege ?? []).filter((h) => (h.dub === true && !h.nurArtikel) || h.kanalMessung === 'ja').map((h) => `${h.anilistId}|${h.platform}`))
   const start = (r: Release): string => r.schedule.firstEpisodeDate ?? ''
   const ab = addDays(b.heute, -TAGE_ZURUECK)
   const bis = addDays(b.heute, -FRIST_TAGE)

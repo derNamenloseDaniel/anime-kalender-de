@@ -1,82 +1,82 @@
 [
   {
     "name": "Netflix: angenommenes Urteil zählt als gemessen",
-    "aenderungen": [{ "datei": "pipeline/bau/beleg-art.ts", "suche": " && u.art === 'gemessen').map", "ersetze": ").map", "zeile": 56 }],
+    "aenderungen": [{ "datei": "pipeline/bau/beleg-art.ts", "suche": " && u.art === 'gemessen').map", "ersetze": ").map", "zeile": 60 }],
     "tests": ["npx tsx pipeline/check-beleg-art.ts"]
   },
   {
     "name": "Netflix: Urteil eines anderen Anbieters zählt",
-    "aenderungen": [{ "datei": "pipeline/bau/beleg-art.ts", "suche": "k.split('|')[1] === 'netflix' && ", "ersetze": "", "zeile": 56 }],
+    "aenderungen": [{ "datei": "pipeline/bau/beleg-art.ts", "suche": "k.split('|')[1] === 'netflix' && ", "ersetze": "", "zeile": 60 }],
     "tests": ["npx tsx pipeline/check-beleg-art.ts"]
   },
   {
     "name": "Netflix: angenommene Folge zählt als gemessen",
-    "aenderungen": [{ "datei": "pipeline/bau/beleg-art.ts", "suche": "f.ton === 'gemessen' && ", "ersetze": "", "zeile": 59 }],
+    "aenderungen": [{ "datei": "pipeline/bau/beleg-art.ts", "suche": "f.ton === 'gemessen' && ", "ersetze": "", "zeile": 63 }],
     "tests": ["npx tsx pipeline/check-beleg-art.ts"]
   },
   {
     "name": "Netflix: Seite ohne Deutsch zählt",
-    "aenderungen": [{ "datei": "pipeline/bau/beleg-art.ts", "suche": " && f.b === 'dub'", "ersetze": "", "zeile": 59 }],
+    "aenderungen": [{ "datei": "pipeline/bau/beleg-art.ts", "suche": " && f.b === 'dub'", "ersetze": "", "zeile": 63 }],
     "tests": ["npx tsx pipeline/check-beleg-art.ts"]
   },
   {
     "name": "Netflix: Messung der Seite ohne Urteil des Titels",
-    "aenderungen": [{ "datei": "pipeline/bau/beleg-art.ts", "suche": "gemessen.has(titleId) && ", "ersetze": "", "zeile": 59 }],
+    "aenderungen": [{ "datei": "pipeline/bau/beleg-art.ts", "suche": "gemessen.has(titleId) && ", "ersetze": "", "zeile": 63 }],
     "tests": ["npx tsx pipeline/check-beleg-art.ts"]
   },
   {
     "name": "Netflix: Messung gilt auch für andere Anbieter",
-    "aenderungen": [{ "datei": "pipeline/bau/beleg-art.ts", "suche": "(s.platform === 'netflix' && q.netflixGemessen", "ersetze": "(q.netflixGemessen", "zeile": 183 }],
+    "aenderungen": [{ "datei": "pipeline/bau/beleg-art.ts", "suche": "(s.platform === 'netflix' && q.netflixGemessen", "ersetze": "(q.netflixGemessen", "zeile": 195 }],
     "tests": ["npx tsx pipeline/check-beleg-art.ts"]
   },
   {
     "name": "anderswo: ein Nein an anderer Seite zählt als Ja",
-    "aenderungen": [{ "datei": "pipeline/bau/beleg-art.ts", "suche": "checks.filter((c) => c.dub)", "ersetze": "checks", "zeile": 65 }],
+    "aenderungen": [{ "datei": "pipeline/bau/beleg-art.ts", "suche": "checks.filter((c) => c.dub)", "ersetze": "checks", "zeile": 69 }],
     "tests": ["npx tsx pipeline/check-beleg-art.ts"]
   },
   {
     "name": "anderswo: Urteil aus Stufe 3 fehlt",
-    "aenderungen": [{ "datei": "pipeline/bau/beleg-art.ts", "suche": "...urteilJa, ", "ersetze": "", "zeile": 67 }],
+    "aenderungen": [{ "datei": "pipeline/bau/beleg-art.ts", "suche": "...urteilJa, ", "ersetze": "", "zeile": 71 }],
     "tests": ["npx tsx pipeline/check-beleg-art.ts"]
   },
   {
     "name": "anderswo: auch an einer schon belegten Adresse",
-    "aenderungen": [{ "datei": "pipeline/bau/beleg-art.ts", "suche": "!hier && ", "ersetze": "", "zeile": 193 }],
+    "aenderungen": [{ "datei": "pipeline/bau/beleg-art.ts", "suche": "!hier && ", "ersetze": "", "zeile": 206 }],
     "tests": ["npx tsx pipeline/check-beleg-art.ts"]
   },
   {
     "name": "anderswo: Anbieter egal",
-    "aenderungen": [{ "datei": "pipeline/bau/beleg-art.ts", "suche": "q.anderswo.beiAnbieter.has(`${titleId}|${s.platform}`)", "ersetze": "true", "zeile": 193 }],
+    "aenderungen": [{ "datei": "pipeline/bau/beleg-art.ts", "suche": "q.anderswo.beiAnbieter.has(`${titleId}|${s.platform}`)", "ersetze": "true", "zeile": 206 }],
     "tests": ["npx tsx pipeline/check-beleg-art.ts"]
   },
   {
     "name": "netflix-eigen auch an anderen Anbietern",
-    "aenderungen": [{ "datei": "pipeline/bau/beleg-art.ts", "suche": "s.platform === 'netflix' && q.netflixEigen", "ersetze": "q.netflixEigen", "zeile": 191 }],
+    "aenderungen": [{ "datei": "pipeline/bau/beleg-art.ts", "suche": "s.platform === 'netflix' && q.netflixEigen", "ersetze": "q.netflixEigen", "zeile": 204 }],
     "tests": ["npx tsx pipeline/check-beleg-art.ts"]
   },
   {
     "name": "Kennzeichen verdrängt den Beleg",
-    "aenderungen": [{ "datei": "pipeline/bau/beleg-art.ts", "suche": "belege.length ? belege : ", "ersetze": "", "zeile": 186 }],
+    "aenderungen": [{ "datei": "pipeline/bau/beleg-art.ts", "suche": "belege.length ? belege : ", "ersetze": "", "zeile": 199 }],
     "tests": ["npx tsx pipeline/check-beleg-art.ts"]
   },
   {
     "name": "Kennzeichen zählt als Beleg",
-    "aenderungen": [{ "datei": "pipeline/bau/beleg-art.ts", "suche": "if (istBeleg(arten[0])) n++", "ersetze": "n++", "zeile": 207 }],
+    "aenderungen": [{ "datei": "pipeline/bau/beleg-art.ts", "suche": "if (istBeleg(arten[0])) n++", "ersetze": "n++", "zeile": 220 }],
     "tests": ["npx tsx pipeline/check-beleg-art.ts"]
   },
   {
     "name": "Lader: Netflix-Eigenproduktionen fehlen",
-    "aenderungen": [{ "datei": "pipeline/bau/beleg-art-laden.ts", "suche": "    netflixEigen,", "ersetze": "    netflixEigen: new Set<number>(),", "zeile": 50 }],
+    "aenderungen": [{ "datei": "pipeline/bau/beleg-art-laden.ts", "suche": "    netflixEigen,", "ersetze": "    netflixEigen: new Set<number>(),", "zeile": 51 }],
     "tests": ["npx tsx pipeline/check-beleg-art-lader.ts"]
   },
   {
     "name": "Lader: ohne Urteile aus Stufe 3 und Handdatei anderswo",
-    "aenderungen": [{ "datei": "pipeline/bau/beleg-art-laden.ts", "suche": "anderswoQuelle(checks, urteilJaJeWeg())", "ersetze": "anderswoQuelle([], new Set())", "zeile": 51 }],
+    "aenderungen": [{ "datei": "pipeline/bau/beleg-art-laden.ts", "suche": "anderswoQuelle(checks, urteilJaJeWeg())", "ersetze": "anderswoQuelle([], new Set())", "zeile": 52 }],
     "tests": ["npx tsx pipeline/check-beleg-art-lader.ts"]
   },
   {
     "name": "Lader: ohne Netflix-Rohbestand",
-    "aenderungen": [{ "datei": "pipeline/bau/beleg-art-laden.ts", "suche": "ladeRoh().netflix ?? {}", "ersetze": "{}", "zeile": 49 }],
+    "aenderungen": [{ "datei": "pipeline/bau/beleg-art-laden.ts", "suche": "ladeRoh().netflix ?? {}", "ersetze": "{}", "zeile": 50 }],
     "tests": ["npx tsx pipeline/check-beleg-art-lader.ts"]
   },
   {

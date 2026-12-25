@@ -8,8 +8,8 @@ import { addDays } from '../shared/time.ts'
 /** So weit zurück zählt ein Start. */
 export const START_TAGE = 120
 
-/** Sagt ein Handbeleg etwas zum Ton? Zeilen, die nur die Adresse festhalten (Netflix-Staffel von Hand nachgesehen), zählen nicht als Messung. */
-export const sagtEtwasZumTon = (b) => b.dub !== undefined || b.kanalMessung !== undefined || b.available === false || /Tonspuren:/.test(b.note ?? '')
+/** Hat jemand für diesen Handbeleg den Ton gelesen? Zeilen, die nur die Adresse festhalten (Netflix-Staffel von Hand nachgesehen) oder einen Artikel zitieren (`nurArtikel`), zählen nicht als Messung. */
+export const sagtEtwasZumTon = (b) => (b.dub !== undefined && !b.nurArtikel) || b.kanalMessung !== undefined || b.available === false || /Tonspuren:/.test(b.note ?? '')
 
 export function termineOhneWeg({ titel, releases, belege, plattform, heute }) {
   const ab = addDays(heute, -START_TAGE)

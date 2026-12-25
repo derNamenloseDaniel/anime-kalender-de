@@ -12,6 +12,7 @@ const WEGWERF_WURZEL = {
   'tools/link-check-zeitbudget.test.ts': ['data/source-health.json'],
   'tools/meldungen-eingrenzen.test.mjs': ['daniel-zum-abarbeiten/listen/11-meldungen-ohne-zuordnung.md', 'data/meldungen-uebernahme.json', 'data/meldungs-auffaelligkeiten.json'],
   'tools/meldungen-stapel.test.mjs': ['data/meldungen-uebernahme.json'],
+  'tools/nur-artikel.test.mjs': ['data/wiedervorlage.json'],
   'tools/quellen-aufsetzen.test.mjs': ['data/source-health.json'],
   'tools/quellen-gesundheit.test.ts': ['data/source-health.json'],
   'tools/quellen-pr.test.mjs': ['data/source-health.json'],

@@ -8,7 +8,7 @@ import type { DubCheck } from './lib/dub-confirmed.ts'
 import { motnTonSchluessel } from './lib/belegstaerke.ts'
 import { ohneKanalSprache } from './lib/kanal-titel.ts'
 import { verschmelze } from './lib/dub-confirmed.ts'
-import { anderswoQuelle, belegArtenVon, handQuelle, katalogQuelle, kennzeichneBelege, meldungQuelle, netflixMessungQuelle, rohStaffelDeutschAm, videoQuelle, type BelegQuellen } from './bau/beleg-art.ts'
+import { anderswoQuelle, artikelQuelle, belegArtenVon, handQuelle, katalogQuelle, kennzeichneBelege, meldungQuelle, netflixMessungQuelle, rohStaffelDeutschAm, videoQuelle, type BelegQuellen } from './bau/beleg-art.ts'
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
@@ -19,7 +19,7 @@ function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
 
 const check = (extra: Partial<DubCheck>): DubCheck => ({ anilistId: 1, platform: 'netflix', dub: true, checkedAt: '2026-11-12', ...extra }) as DubCheck
 const weg = (extra: Partial<StreamLink>): StreamLink => ({ platform: 'netflix', url: 'https://www.netflix.com/title/80001305', dub: true, zugang: 'abo', ...extra }) as StreamLink
-const leer: BelegQuellen = { hand: new Map(), katalog: new Map(), video: new Map(), adn: () => false, meldung: new Set(), motnTon: new Set(), netflixGemessen: () => false, netflixEigen: new Set(), anderswo: { beiAnbieter: new Set(), anAdresse: new Set() } }
+const leer: BelegQuellen = { hand: new Map(), artikel: new Map(), katalog: new Map(), video: new Map(), adn: () => false, meldung: new Set(), motnTon: new Set(), netflixGemessen: () => false, netflixEigen: new Set(), anderswo: { beiAnbieter: new Set(), anAdresse: new Set() } }
 const mit = (q: Partial<BelegQuellen>): BelegQuellen => ({ ...leer, ...q })
 
 console.log('\nHandbeleg:')
@@ -43,6 +43,16 @@ const gti = weg({
 const handSeite = handQuelle([check({ platform: 'primevideo', url: 'https://www.amazon.de/dp/B0CG8SW2YQ' })])
 pruefe('Beleg an der Seitenadresse (url ist die gti-Adresse): trifft nur über `seite`', belegArtenVon(1, gti, mit({ hand: handSeite })).join() === 'hand@2026-11-12' && belegArtenVon(1, { ...gti, seite: undefined }, mit({ hand: handSeite })).length === 0)
 pruefe('Handbeleg mit Nein oder ohne Kanal-Beleg zählt nicht', belegArtenVon(1, weg({}), mit({ hand: handQuelle([check({ dub: false }), check({ kanalOhneBeleg: true } as Partial<DubCheck>)]) })).length === 0)
+
+/* Ein zitierter Artikel ist keine Handprüfung (Heidi 2225, RTL+, 24.12.2026). */
+const mitArtikel = (belege: DubCheck[], extra: Partial<BelegQuellen> = {}): BelegQuellen => mit({ hand: handQuelle(belege), artikel: artikelQuelle(belege), ...extra })
+const artikel = check({ nurArtikel: true, checkedAt: '2026-12-15' })
+pruefe('Handbeleg nur aus einem Artikel: artikel@Datum, nie hand@', belegArtenVon(1, weg({}), mitArtikel([artikel])).join() === 'artikel@2026-12-15')
+pruefe('eine Messung allein ist kein Artikel', belegArtenVon(1, weg({}), mitArtikel([check({})])).join() === 'hand@2026-11-12')
+pruefe('ältere Messung geht vor dem jüngeren Artikel', belegArtenVon(1, weg({}), mitArtikel([artikel, check({ url: weg({}).url })])).join() === 'hand@2026-11-12,artikel@2026-12-15')
+pruefe('der Artikel steht hinter jeder gelesenen Angabe', belegArtenVon(1, weg({}), mitArtikel([artikel], { motnTon: new Set([motnTonSchluessel(1, weg({}).url)]) })).join() === 'tonspur,artikel@2026-12-15')
+pruefe('der Artikel geht vor dem Kennzeichen „Eigenproduktion“', belegArtenVon(1, weg({}), mitArtikel([artikel], { netflixEigen: new Set([1]) })).join() === 'artikel@2026-12-15')
+pruefe('Artikel zu einer anderen Adresse trägt nicht', belegArtenVon(1, weg({}), mitArtikel([{ ...artikel, url: 'https://www.netflix.com/title/999' }])).length === 0)
 
 /* Die ältere Zeile nennt eine zweite Quelle, die jüngere Kanal-Zeile keine (Touken Ranbu Hanamaru): verschmolzen bleibt der Beleg. */
 const KANAL_URL = 'https://www.amazon.de/gp/video/detail/B0AAAAAAAA'

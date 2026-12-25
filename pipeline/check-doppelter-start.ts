@@ -60,7 +60,7 @@ fall('zwei belegte bleiben (nichts ohne Beleg streichen)', () => bleiben(belegt(
 const url = 'https://www.crunchyroll.com/de/series/GT00384004/overgeared'
 const weg = (): StreamLink => ({ platform: 'crunchyroll', url, dub: true, dubRanges: [{ from: 1, to: 1, dub: true }] }) as StreamLink
 const quellen = (hand: string): BelegQuellen =>
-  ({ hand: new Map([['212888|crunchyroll', hand]]), katalog: new Map(), video: new Map(), adn: () => false, meldung: new Set(), motnTon: new Set(), netflixGemessen: () => false, netflixEigen: new Set(), anderswo: { anAdresse: new Set(), beiAnbieter: new Set() } }) as unknown as BelegQuellen
+  ({ hand: new Map([['212888|crunchyroll', hand]]), artikel: new Map(), katalog: new Map(), video: new Map(), adn: () => false, meldung: new Set(), motnTon: new Set(), netflixGemessen: () => false, netflixEigen: new Set(), anderswo: { anAdresse: new Set(), beiAnbieter: new Set() } }) as unknown as BelegQuellen
 const serie = { url, seriesId: 'GT00384004', titel: 'Overgeared', katalog: 'de', deutschImAngebot: true, geprueftAm: '2026-12-13', staffeln: [{ name: 'Staffel 1', deutscheFolgen: Array.from({ length: 12 }, (_, i) => ({ nummer: String(i + 1) })) }] }
 
 fall('Messung nach dem Handbeleg: der Weg nennt den Messtag und behält keine Bau-Marke', () => {
@@ -73,6 +73,8 @@ fall('Messung nach dem Handbeleg: der Weg nennt den Messtag und behält keine Ba
 const art = (hand: string, messTag?: string) => belegArtenVon(212888, { ...weg(), ...(messTag ? { messTag } : {}) }, quellen(hand))[0]
 fall('ohne Hebung bleibt die Handprüfung', () => art('2026-10-07'), 'hand@2026-10-07')
 fall('eine Handprüfung nach der Messung bleibt vorn', () => art('2026-12-20', '2026-12-13'), 'hand@2026-12-20')
+fall('die Messung überholt die Handprüfung, der Artikel bleibt dahinter stehen', () =>
+  belegArtenVon(212888, { ...weg(), messTag: '2026-12-13' }, { ...quellen('2026-10-07'), artikel: new Map([['212888|crunchyroll', '2026-10-01']]) }), ['katalog@2026-12-13', 'artikel@2026-10-01'])
 
 const phase08 = readFileSync(new URL('./bau/08-news-tv.ts', import.meta.url), 'utf8')
 fall('Phase 08 ruft den Schritt nach den Claude-Lesungen', () => phase08.indexOf('stelleGeschaetzteDoppelstartsEin(releases)') > phase08.indexOf('releases.push(...ausClaude.releases)'), true)

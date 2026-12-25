@@ -41,8 +41,8 @@ export function erneutSeit(eintraege: Array<{ anilistId: number; platform: strin
 }
 
 /**
- * Offene Netflix-Filme: Format MOVIE, Netflix-Titelseite, und kein Sprachurteil als Handbeleg — oder ein
- * Urteil, das älter ist als die Wiedervorlage (`erneut-melden.yaml`, `seit`). Fällig nur, wenn die letzte
+ * Offene Netflix-Filme: Format MOVIE, Netflix-Titelseite, und kein gelesenes Sprachurteil als Handbeleg
+ * (ein Artikel zählt nicht) — oder ein Urteil, das älter ist als die Wiedervorlage (`erneut-melden.yaml`, `seit`). Fällig nur, wenn die letzte
  * Tonspur-Lesung eine Woche zurückliegt (`grenze` = heute minus `WIEDERHOLUNG_TAGE`, ISO-Datum).
  */
 export function waehleNetflixFilme(o: {
@@ -58,7 +58,7 @@ export function waehleNetflixFilme(o: {
     const weg = (t.streams ?? []).find((s) => s.platform === 'netflix' && netflixKennung(s.url))
     if (!weg) continue
     const juengstes = o.checks
-      .filter((c) => c.anilistId === t.id && c.platform === 'netflix' && typeof c.dub === 'boolean')
+      .filter((c) => c.anilistId === t.id && c.platform === 'netflix' && typeof c.dub === 'boolean' && !c.nurArtikel)
       .reduce((m, c) => (c.checkedAt > m ? c.checkedAt : m), '')
     const seit = o.erneut.get(`${t.id}|netflix`)
     const offen = !juengstes || (seit !== undefined && juengstes < seit)

@@ -17,12 +17,12 @@ export interface Pruefung {
 
 const isoTag = (d: unknown): string => (d instanceof Date ? d.toISOString().slice(0, 10) : String(d ?? ''))
 
-/** `pruefungen` sind die dieses Titels. Frühester Tag, an dem ein Stream mit belegtem Deutsch von Hand oder im Katalog deutsch gesehen wurde. */
+/** `pruefungen` sind die dieses Titels. Frühester Tag, an dem ein Stream mit belegtem Deutsch von Hand oder im Katalog deutsch gesehen wurde oder ein Artikel ihn so nannte. */
 function fruehesterBeleg(t: Title, pruefungen: readonly Pruefung[]): string | undefined {
   const streams = (t.streams ?? []).filter((s) => s.dub === true && !s.dubAbgeleitet)
   const anbieter = new Set<string>(streams.map((s) => s.platform))
   const vonHand = pruefungen.filter((p) => p.dub === true && anbieter.has(p.platform)).map((p) => isoTag(p.checkedAt))
-  const ausKatalog = streams.map((s) => /^(?:hand|katalog)@(.+)$/.exec(s.dubBeleg ?? '')?.[1] ?? '')
+  const ausKatalog = streams.map((s) => /^(?:hand|katalog|artikel)@(.+)$/.exec(s.dubBeleg ?? '')?.[1] ?? '')
   return [...vonHand, ...ausKatalog].filter((tag) => TAGESDATUM.test(tag)).sort()[0]
 }
 

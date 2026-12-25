@@ -154,6 +154,7 @@ pipeline/check-beleg-api-web.ts
 pipeline/check-beleg-api.ts
 pipeline/check-beleg-art-lader.ts
 pipeline/check-beleg-art.ts
+pipeline/check-nur-artikel.ts
 pipeline/check-beleg-bis-anker.ts
 pipeline/check-beleg-fremd-zugeordnet.ts
 pipeline/check-beleg-fundstelle-hinweis.ts

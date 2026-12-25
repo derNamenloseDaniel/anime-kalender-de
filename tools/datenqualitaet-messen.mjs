@@ -73,6 +73,7 @@ function folgenKlasse({ titel, s, fn, releases, heute }) {
 }
 
 /* ---------- Herkunft der Sprachangabe (Näherung aus den Rohdateien) ---------- */
+const NUR_ARTIKEL = 'Artikel (Seite des Anbieters nicht gelesen)'
 function ladeHerkunftsquellen() {
   const d = (n) => resolve(WURZEL, 'data', n)
   const yaml = createRequire(import.meta.url)('js-yaml')
@@ -81,10 +82,10 @@ function ladeHerkunftsquellen() {
   for (const e of yaml.load(readFileSync(d('dub-confirmed.yaml'), 'utf8')) ?? []) {
     if (e.dub !== true) continue
     const n = String(e.note ?? '')
-    const art = /Tonspuren|mit deutschem Ton/.test(n) ? 'Handbeleg: Tonspurliste am Ort (Erweiterung/Daniel)' : /rein deutsch/.test(n) ? 'Handbeleg: Anbieter rein deutsch (Daniel-Regel)' : 'Handbeleg: Sichtprüfung/sonstige'
+    const art = e.nurArtikel ? NUR_ARTIKEL : /Tonspuren|mit deutschem Ton/.test(n) ? 'Handbeleg: Tonspurliste am Ort (Erweiterung/Daniel)' : /rein deutsch/.test(n) ? 'Handbeleg: Anbieter rein deutsch (Daniel-Regel)' : 'Handbeleg: Sichtprüfung/sonstige'
     const kk = `${e.anilistId}|${e.platform}`
-    if (!hand.has(kk) || art.includes('Tonspurliste')) hand.set(kk, art)
-    if (String(e.checkedAt) > (handTag.get(kk) ?? '')) handTag.set(kk, String(e.checkedAt))
+    if (!hand.has(kk) || hand.get(kk) === NUR_ARTIKEL || art.includes('Tonspurliste')) hand.set(kk, art)
+    if (!e.nurArtikel && String(e.checkedAt) > (handTag.get(kk) ?? '')) handTag.set(kk, String(e.checkedAt))
   }
   const urteile = new Map()
   for (const [k, v] of Object.entries(lies(d('urteile.json')))) {

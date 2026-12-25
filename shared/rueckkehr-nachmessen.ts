@@ -59,7 +59,8 @@ export function rueckkehren(geschichten: Geschichten, releases: readonly Release
 function zuletztGemessen(belege: readonly RueckkehrBeleg[]): Map<string, string> {
   const je = new Map<string, string>()
   for (const b of belege) {
-    /* Ein Eintrag nur mit Adresse ist keine Messung. */
+    /* Ein Eintrag nur mit Adresse ist keine Messung, ein Artikel auch nicht. */
+    if (b.nurArtikel) continue
     if (b.dub === undefined && b.available === undefined && !b.dubRanges?.length) continue
     const [am, nach] = [String(b.checkedAt ?? '').slice(0, 10), String(b.nachgemessenAm ?? '').slice(0, 10)]
     const tag = nach > am ? nach : am
@@ -85,8 +86,8 @@ export function vorRueckkehrGemessen(
   return raus
 }
 
-/** Der Tag eines Belegs am Weg (`hand@2026-08-22`, `katalog@…`). */
-const belegTag = (dubBeleg: string | undefined): string => /@(\d{4}-\d\d-\d\d)$/.exec(dubBeleg ?? '')?.[1] ?? ''
+/** Der Tag einer Messung am Weg (`hand@2026-08-22`, `katalog@…`); `artikel@…` ist keine. */
+const belegTag = (dubBeleg: string | undefined): string => /^(?:hand|katalog)@(\d{4}-\d\d-\d\d)$/.exec(dubBeleg ?? '')?.[1] ?? ''
 
 /**
  * Nimmt den betroffenen Wegen die Folgenangabe und kennzeichnet sie samt den Terminen ab der Rückkehr. Ein Weg mit eigenem Beleg seit der

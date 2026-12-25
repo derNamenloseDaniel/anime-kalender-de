@@ -29,7 +29,7 @@
  * gedacht: Mit einer kurzen Frist lässt sich sehen, dass der Mechanismus greift,
  * ohne ein halbes Jahr zu warten.
  */
-import { readFileSync } from 'node:fs'
+import { roheHandbelege } from './lib/dub-confirmed.ts'
 import { log, readJson, writeJson } from './lib/util.ts'
 import { titleStatus } from '../shared/logic.ts'
 import { fristFuer } from './lib/wiedervorlage-frist.ts'
@@ -50,7 +50,6 @@ interface Fällig {
 function main(): void {
   const titles = readJson<Title[]>('public/data/titles.json', [])
   const releases = readJson<Release[]>('public/data/releases.json', [])
-  const yaml = readFileSync('data/dub-confirmed.yaml', 'utf8')
 
   const jeTitel = new Map<number, Release[]>()
   for (const r of releases) {
@@ -59,18 +58,12 @@ function main(): void {
     else jeTitel.set(r.titleId, [r])
   }
 
-  /*
-    Aus der YAML wird je Titel und Plattform das jüngste Prüfdatum gelesen.
-    Ein eigener Parser genügt: Die Datei ist maschinell geschrieben, ein Block
-    beginnt immer mit `- anilistId:`.
-  */
+  /* Je Titel und Plattform das jüngste Prüfdatum der Handbelege. Ein zitierter Artikel ist keine Prüfung, die veralten kann. */
   const geprueft = new Map<string, string>()
-  for (const block of yaml.split(/\n(?=- anilistId:)/)) {
-    const id = /anilistId:\s*(\d+)/.exec(block)?.[1]
-    const plattform = /platform:\s*(\S+)/.exec(block)?.[1]
-    const datum = /checkedAt:\s*'?(\d{4}-\d{2}-\d{2})/.exec(block)?.[1]
-    if (!id || !plattform || !datum) continue
-    const schluessel = `${id}|${plattform}`
+  for (const b of roheHandbelege()) {
+    if (!b.checkedAt || b.nurArtikel) continue
+    const datum = new Date(b.checkedAt).toISOString().slice(0, 10)
+    const schluessel = `${b.anilistId}|${b.platform}`
     const alt = geprueft.get(schluessel)
     if (!alt || alt < datum) geprueft.set(schluessel, datum)
   }

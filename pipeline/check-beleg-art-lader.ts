@@ -28,6 +28,7 @@ schreibe('dub-confirmed.yaml', [
   { anilistId: 1, platform: 'netflix', dub: true, checkedAt: '2026-11-12' },
   { anilistId: 9, platform: 'primevideo', url: 'https://www.amazon.de/dp/B0GGGGGGGG', dub: true, checkedAt: '2026-09-28', note: 'ACHTUNG: Kanal-Titel' },
   { anilistId: 12, platform: 'primevideo', url: 'https://www.amazon.de/dp/B0EEEEEEEE', dub: true, checkedAt: '2026-09-28' },
+  { anilistId: 15, platform: 'rtlplus', dub: true, nurArtikel: true, checkedAt: '2026-12-15' },
 ])
 schreibe('crunchyroll-dub.json', { scrapedAt: '2026-11-23T00:00:00Z', serien: [{ url: 'http://www.crunchyroll.com/de/x', seriesId: 'SER1', geprueftAm: '2026-11-23', deutschImAngebot: true }, { url: 'https://www.crunchyroll.com/series/SER2/y', seriesId: 'SER2', geprueftAm: '2026-09-18', deutschImAngebot: false }, { url: 'https://www.crunchyroll.com/series/SER3/z', seriesId: 'SER3', geprueftAm: '2026-09-18', deutschImAngebot: false }] })
 const VIDEO = 'https://www.crunchyroll.com/watch/VID1'
@@ -70,6 +71,7 @@ const titel = [
   { id: 12, streams: [weg({ platform: 'primevideo', url: 'https://www.amazon.de/dp/B0DDDDDDDD' })] },
   { id: 13, deErstausgabe: { synchro: true }, streams: [weg({ platform: 'netflix', url: 'https://www.netflix.com/title/13' })] },
   { id: 14, streams: [weg({ platform: 'primevideo', url: 'https://www.amazon.de/dp/B0FFFFFFFF' })] },
+  { id: 15, streams: [weg({ platform: 'rtlplus', url: 'https://plus.rtl.de/heidi-p_1' })] },
 ] as unknown as Title[]
 const releases = [{ titleId: 11, platform: 'netflix', netflixOriginal: true }, { titleId: 13, platform: 'netflix' }, { titleId: 99, platform: 'netflix', netflixOriginal: true }] as unknown as Release[]
 const n = kennzeichneBelegeAusDateien(titel, new Set([motnTonSchluessel(4, MOTN_URL)]), releases)
@@ -94,7 +96,8 @@ pruefe('Netflix-Eigenproduktion aus den Terminen: netflix-eigen', beleg(9) === '
 pruefe('Ja an anderer Prime-Seite aus der Handdatei: anderswo', beleg(10) === 'anderswo', beleg(10))
 pruefe('Netflix-Termin ohne Eigenproduktion: kein Kennzeichen', beleg(11) === undefined, beleg(11))
 pruefe('Ja allein aus dem Urteil aus Stufe 3: anderswo', beleg(12) === 'anderswo', beleg(12))
-pruefe('der Lader zählt die Wege mit Beleg, Kennzeichen zählen nicht', n === 8, n)
+pruefe('Zeile mit nurArtikel aus der Handdatei: artikel@Datum', beleg(13) === 'artikel@2026-12-15', beleg(13))
+pruefe('der Lader zählt die Wege mit Beleg, Kennzeichen zählen nicht', n === 9, n)
 
 if (verletzt) {
   console.error(`\n✖ ${verletzt} Zusicherung(en) verletzt`)

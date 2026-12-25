@@ -40,8 +40,9 @@ export const ladeNeinBelege = (checks: readonly DubCheck[] = loadDubChecks()): S
 const TAG = /^\d{4}-\d{2}-\d{2}$/
 const https = (url: string | undefined): url is string => typeof url === 'string' && /^https:\/\//.test(url)
 
-/** Der Tag, an dem der Beleg geprüft wurde: aus `dubBeleg` („hand@2026-09-25“), sonst keiner. */
+/** Der Tag, an dem der Beleg geprüft wurde: aus `dubBeleg` („hand@2026-09-25“), sonst keiner; ein Artikel („artikel@…“) ist keine Prüfung. */
 const belegTag = (dubBeleg: string | undefined): string | undefined => {
+  if (dubBeleg?.startsWith('artikel@')) return undefined
   const tag = dubBeleg?.split('@')[1]
   return tag && TAG.test(tag) ? tag : undefined
 }

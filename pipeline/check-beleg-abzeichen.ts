@@ -32,6 +32,7 @@ pruefe('Beleg katalog@Datum: Crunchyroll-Katalog mit Datum', mit('katalog@2026-1
 pruefe('Beleg meldung: Sprachangabe der Anbieterseite', mit('meldung') === 'Die Seite des Anbieters nennt Deutsch als Sprache.', mit('meldung'))
 pruefe('Beleg adn: ADN mit deutschem Ton', mit('adn') === 'ADN führt diese Folgen mit deutschem Ton.', mit('adn'))
 pruefe('Beleg tonspur: Streaming-Datenbank', mit('tonspur').includes('Streaming-Datenbank'), mit('tonspur'))
+pruefe('Beleg artikel@Datum: der Artikel und die ungeprüfte Seite, nie „von Hand“', mit('artikel@2026-12-15') === 'Deutsch laut einem Artikel, beim Anbieter nicht geprüft.', mit('artikel@2026-12-15'))
 pruefe('Kennzeichen anderswo: sagt, dass diese Seite nicht geprüft ist, nicht „belegt“', mit('anderswo') === 'An dieser Seite nicht geprüft: Deutsch stammt von einer anderen Seite dieses Anbieters.', mit('anderswo'))
 pruefe('Kennzeichen netflix-eigen: Eigenproduktion, an dieser Seite nicht geprüft', mit('netflix-eigen') === 'Netflix-Eigenproduktion mit deutscher Synchro, an dieser Seite nicht geprüft.', mit('netflix-eigen'))
 pruefe('JustWatch-Stand steht nicht im Satz eines anderen Belegs', belegText('belegt', { stand: '2026-11-20', beleg: 'hand@2026-11-12' }, t) === 'Von Hand geprüft, Stand 12.11.2026.')
@@ -70,7 +71,7 @@ const mitBeleg = (s: StreamLink, art: string): boolean => zeilen(s).includes(`da
 pruefe('Stream mit Handbeleg-Herkunft: Abzeichen trägt data-beleg=handbeleg', mitBeleg(weg({ dub: true, herkunft: 'handbeleg' }), 'handbeleg'))
 pruefe('gemessener Stream ohne Herkunft: data-beleg=allgemein', mitBeleg(weg({ dub: true }), 'allgemein'))
 pruefe('Ton nur laut JustWatch: data-beleg=justwatch', mitBeleg(weg({ dubQuelle: 'justwatch', dubStand: '2026-11-20' }), 'justwatch'))
-for (const art of ['hand@2026-11-12', 'katalog@2026-11-23', 'adn', 'meldung', 'tonspur', 'netflix-eigen', 'anderswo']) {
+for (const art of ['hand@2026-11-12', 'katalog@2026-11-23', 'adn', 'meldung', 'tonspur', 'artikel@2026-12-15', 'netflix-eigen', 'anderswo']) {
   pruefe(`Stream mit dubBeleg ${art}: Abzeichen trägt data-beleg=${art.split('@')[0]}`, mitBeleg(weg({ dub: true, dubBeleg: art }), art.split('@')[0]!))
 }
 const GRUPPEN = ['frei', 'abo', 'kauf', 'tv', 'unbekannt'] as const

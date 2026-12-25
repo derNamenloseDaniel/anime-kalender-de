@@ -10,12 +10,12 @@ export interface BelegAngabe {
   beleg?: string
 }
 
-export type BelegArt = 'justwatch' | 'hand' | 'katalog' | 'adn' | 'meldung' | 'tonspur' | 'netflix-eigen' | 'anderswo' | 'handbeleg' | 'allgemein'
+export type BelegArt = 'justwatch' | 'hand' | 'katalog' | 'adn' | 'meldung' | 'tonspur' | 'artikel' | 'netflix-eigen' | 'anderswo' | 'handbeleg' | 'allgemein'
 
 /** Der Beleg des Baus als Art und Datum (`hand@2026-11-12` → hand, 2026-11-12); unbekannte Arten zählen nicht. */
 function zerlegeBeleg(beleg: string | undefined): { art: BelegArt; datum: string } | undefined {
   const [art, datum = ''] = (beleg ?? '').split('@')
-  return art === 'hand' || art === 'katalog' || art === 'adn' || art === 'meldung' || art === 'tonspur' || art === 'netflix-eigen' || art === 'anderswo' ? { art, datum } : undefined
+  return art === 'hand' || art === 'katalog' || art === 'adn' || art === 'meldung' || art === 'tonspur' || art === 'artikel' || art === 'netflix-eigen' || art === 'anderswo' ? { art, datum } : undefined
 }
 
 /** Welcher Beleg-Hinweis gilt; steht als `data-beleg` am Abzeichen, damit Wächter die Verdrahtung sehen. */
@@ -33,6 +33,7 @@ const SCHLUESSEL: Record<BelegArt, Parameters<Translate>[0]> = {
   adn: 'detail.belegAdn',
   meldung: 'detail.belegMeldung',
   tonspur: 'detail.belegTonspur',
+  artikel: 'detail.belegArtikel',
   'netflix-eigen': 'detail.belegNetflixEigen',
   anderswo: 'detail.belegAnderswo',
   handbeleg: 'detail.belegHandbeleg',

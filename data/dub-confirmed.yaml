@@ -39,6 +39,9 @@
 #   dub        true/false, oder `available: false` statt dessen.
 #   checkedAt  Pflicht — Datum der Prüfung, ISO, in Anführungszeichen.
 #   note       Optional — was genau gesehen wurde.
+#   nurArtikel true, wenn das Ja nur ein Artikel nennt und niemand die Seite des
+#              Anbieters gelesen hat. Der Weg bleibt deutsch, zählt aber nicht
+#              als geprüft. Die Anime2You-Automatik setzt es selbst.
 
 # ---------------------------------------------------------------------------
 # Prüfung vom 12.08.2026 (Batch 1)
@@ -37709,6 +37712,7 @@
   platform: joyn
   url: https://www.joyn.de/serien/dororo
   dub: true
+  nurArtikel: true
   dubRanges:
     - from: 1
       to: 24
@@ -37720,6 +37724,7 @@
   platform: joyn
   url: https://www.joyn.de/serien/hells-paradise
   dub: true
+  nurArtikel: true
   dubRanges:
     - from: 1
       to: 13
@@ -38464,6 +38469,7 @@
   platform: primevideo
   url: https://www.amazon.de/dp/B0HKLZZ54Y
   dub: true
+  nurArtikel: true
   checkedAt: '2026-11-06'
   note: "Anime2You 1068059 (06.11.2026): „Neue Folgen werden fortan jeden Freitag mit deutscher Sprachausgabe sowie im japanischen Originalton mit Untertiteln veröffentlicht“, Block „Sprache: Deutsch, Japanisch (UT)“, „Episoden: 2 verfügbar“. Aussage des Artikels, Amazon-Seite nicht geprüft; aniSearch 21051 führt Deutsch als synchronisiert (Publisher Amazon)."
 # --- Aus dem Browser gemeldet, abgeholt am 2026-11-07 ---
@@ -38493,54 +38499,63 @@
   title: "Akame ga Kill: Schwerter der Assassinen"
   platform: joyn
   dub: true
+  nurArtikel: true
   checkedAt: '2026-11-08'
   note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1066831/joyn-25-anime-neuzugaenge/ (2026-11-03): „»Akame ga KILL!« Episoden: 24 (komplett) Sprache: Deutsch“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
 - anilistId: 2167
   title: "Clannad"
   platform: joyn
   dub: true
+  nurArtikel: true
   checkedAt: '2026-11-08'
   note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1066831/joyn-25-anime-neuzugaenge/ (2026-11-03): „»Clannad« Episoden: 49 (komplett) Sprache: Deutsch“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
 - anilistId: 1723
   title: "Clannad: Der Film"
   platform: joyn
   dub: true
+  nurArtikel: true
   checkedAt: '2026-11-08'
   note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1066831/joyn-25-anime-neuzugaenge/ (2026-11-03): „»Clannad: Der Film« Laufzeit: 93 Minuten Sprache: Deutsch“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
 - anilistId: 8142
   title: "Colorful"
   platform: joyn
   dub: true
+  nurArtikel: true
   checkedAt: '2026-11-08'
   note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1066831/joyn-25-anime-neuzugaenge/ (2026-11-03): „»Colorful« Laufzeit: 126 Minuten Sprache: Deutsch“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
 - anilistId: 99938
   title: "Girls und Panzer - Das Finale: Teil 1"
   platform: joyn
   dub: true
+  nurArtikel: true
   checkedAt: '2026-11-08'
   note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1066831/joyn-25-anime-neuzugaenge/ (2026-11-03): „»Girls und Panzer: Das Finale – Teil 1« Laufzeit: 48 Minuten Sprache: Deutsch“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
 - anilistId: 107208
   title: "Girls und Panzer - Das Finale: Teil 2"
   platform: joyn
   dub: true
+  nurArtikel: true
   checkedAt: '2026-11-08'
   note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1066831/joyn-25-anime-neuzugaenge/ (2026-11-03): „»Girls und Panzer: Das Finale – Teil 2« Laufzeit: 55 Minuten Sprache: Deutsch“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
 - anilistId: 124115
   title: "Girls und Panzer - Das Finale: Teil 3"
   platform: joyn
   dub: true
+  nurArtikel: true
   checkedAt: '2026-11-08'
   note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1066831/joyn-25-anime-neuzugaenge/ (2026-11-03): „»Girls und Panzer: Das Finale – Teil 3« Laufzeit: 48 Minuten Sprache: Deutsch“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
 - anilistId: 8425
   title: "Gosick"
   platform: joyn
   dub: true
+  nurArtikel: true
   checkedAt: '2026-11-08'
   note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1066831/joyn-25-anime-neuzugaenge/ (2026-11-03): „»Gosick« Episoden: 24 (komplett) Sprache: Deutsch“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
 - anilistId: 12189
   title: "Hyouka"
   platform: joyn
   dub: true
+  nurArtikel: true
   checkedAt: '2026-11-08'
   note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1066831/joyn-25-anime-neuzugaenge/ (2026-11-03): „»Hyouka« Episoden: 23 (komplett) Sprache: Deutsch“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
 - anilistId: 141821
@@ -39890,6 +39905,7 @@
   title: "Akira"
   platform: joyn
   dub: true
+  nurArtikel: true
   checkedAt: '2026-11-12'
   note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1069021/joyn-yaiba-samurai-legend-und-mehr/ (2026-11-08): „Der Science-Fiction-Klassiker »Akira« aus dem Jahr 1988 kann ab sofort mit deutscher Synchronisation im kostenpflichtigen Plus-Abo von Joyn gestreamt werden.“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
 - anilistId: 146493
@@ -40146,6 +40162,7 @@
   title: "Dragon Ball Daima"
   platform: rtlplus
   dub: true
+  nurArtikel: true
   checkedAt: '2026-11-16'
   note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1072212/toggo-plus-dragon-ball-daima-erneute-wiederholung/ (2026-11-16): „Bereits seit dem 25. September 2026 sind alle Folgensowohl in der TOGGO-App als auch bei RTL+ mit deutscher Sprachfassung verfügbar.“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
 - anilistId: 21
@@ -41508,18 +41525,21 @@
   title: "Star Wars: Visionen präsentiert - Die neunte Jedi"
   platform: disneyplus
   dub: true
+  nurArtikel: true
   checkedAt: '2026-11-18'
   note: "Anime2You-Artikel https://www.anime2you.de/news/1036663/disney-plus-sechs-anime-neuzugaenge-august-2026/ (2026-08-01): „»Star Wars: Visionen – Die neunte Jedi« Episoden: 8 (komplett) Sprache: Deutsch, Japanisch (UT) Stream: Disney+“. Aussage des Artikels; Seite des Anbieters nicht geprüft."
 - anilistId: 178788
   title: "Demon Slayer: Kimetsu no Yaiba - Infinity Castle"
   platform: disneyplus
   dub: true
+  nurArtikel: true
   checkedAt: '2026-11-18'
   note: "Anime2You-Artikel https://www.anime2you.de/news/1054501/disney-plus-demon-slayer-infinity-castle-und-mehr/ (2026-09-28): „»Demon Slayer: Kimetsu no Yaiba – Infinity Castle I« Laufzeit: 155 Minuten Sprache: Deutsch, Japanisch (UT) Stream: Disney+“. Aussage des Artikels; Seite des Anbieters nicht geprüft."
 - anilistId: 131573
   title: "Jujutsu Kaisen 0"
   platform: disneyplus
   dub: true
+  nurArtikel: true
   checkedAt: '2026-11-18'
   note: "Anime2You-Artikel https://www.anime2you.de/news/1054501/disney-plus-demon-slayer-infinity-castle-und-mehr/ (2026-09-28): „»Jujutsu Kaisen 0« Laufzeit: 104 Minuten Sprache: Deutsch, Japanisch (UT) Stream: Disney+“. Aussage des Artikels, Wortlaut in data/proposals/aussagen.json. Seite des Anbieters nicht geprüft."
 # --- Aus dem Browser gemeldet, abgeholt am 2026-11-18 ---
@@ -41874,6 +41894,7 @@
   platform: netflix
   url: https://www.netflix.com/title/82662122
   dub: true
+  nurArtikel: true
   dubRanges:
     - from: 1
       to: 12
@@ -41885,6 +41906,7 @@
   platform: joyn
   url: https://www.joyn.de/filme/z-wie-zorro-der-film
   dub: true
+  nurArtikel: true
   checkedAt: '2026-11-23'
   note: "Anime2You 03.11.2026 (anime2you.de/news/1066831/joyn-25-anime-neuzugaenge/): „Sprache: Deutsch Stream: Joyn, Prime Video“, Überschrift „ab sofort auf Joyn verfügbar“; die Joyn-Adresse stammt aus der Websuche (Titel „Z wie Zorro - Der Film“, aniverse TV), joyn.de aus der Cloud nicht abrufbar."
 - anilistId: 5000002
@@ -41892,6 +41914,7 @@
   platform: joyn
   url: https://www.joyn.de/mediatheken/aniverse
   dub: true
+  nurArtikel: true
   checkedAt: '2026-11-23'
   note: "Anime2You 03.11.2026 (anime2you.de/news/1066831/joyn-25-anime-neuzugaenge/): „Zorros Geheimnis Laufzeit: 88 Minuten Sprache: Deutsch Stream: Joyn, Prime Video“; Einzelseite nicht gefunden, die Websuche führt den Film in der Joyn-Mediathek aniverse (Adresse ist die Mediathek, nicht der Film)."
 # --- Aus dem Browser gemeldet, abgeholt am 2026-11-26 ---
@@ -42511,18 +42534,21 @@
   title: "Suzume"
   platform: disneyplus
   dub: true
+  nurArtikel: true
   checkedAt: '2026-12-06'
   note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1079509/disney-plus-suzume-und-mehr/ (2026-12-01): „»Suzume« Laufzeit: 121 Minuten Sprache: Deutsch, Japanisch (UT)“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
 - anilistId: 133845
   title: "Overlord: The Sacred Kingdom"
   platform: aniverse
   dub: true
+  nurArtikel: true
   checkedAt: '2026-12-06'
   note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1080180/aniverse-overlord-film-und-mehr/ (2026-12-03): „»Overlord: The Sacred Kingdom« Laufzeit: 135 Minuten Sprache: Deutsch, Japanisch (UT)“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
 - anilistId: 20701
   title: "Wolf Girl & Black Prince"
   platform: aniverse
   dub: true
+  nurArtikel: true
   checkedAt: '2026-12-06'
   note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1080180/aniverse-overlord-film-und-mehr/ (2026-12-03): „»Wolf Girl and Black Prince« Episoden: 13 (komplett) Sprache: Deutsch, Japanisch (UT)“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
 # --- Anime2You-Automatik, 2026-12-10: Synchro-Aussage im Artikel, Titel und Weg eindeutig ---
@@ -42531,12 +42557,14 @@
   title: "Rascal Does Not Dream of Bunny Girl Senpai"
   platform: adn
   dub: true
+  nurArtikel: true
   checkedAt: '2026-12-10'
   note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1083361/adn-angel-beats-und-mehr/ (2026-12-10): „»Rascal Does Not Dream of Bunny Girl Senpai« Episoden: 13 (komplett) Sprache: Deutsch, Japanisch (UT) Stream: ADN“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
 - anilistId: 6547
   title: "Angel Beats!"
   platform: adn
   dub: true
+  nurArtikel: true
   checkedAt: '2026-12-10'
   note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1083361/adn-angel-beats-und-mehr/ (2026-12-10): „»Angel Beats!« Episoden: 13 (komplett) Sprache: Deutsch, Japanisch (UT) Stream: ADN“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
 # --- Anime2You-Automatik, 2026-12-11: Synchro-Aussage im Artikel, Titel und Weg eindeutig ---
@@ -42545,6 +42573,7 @@
   title: "Chrono Crusade"
   platform: aniverse
   dub: true
+  nurArtikel: true
   checkedAt: '2026-12-11'
   note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1083341/aniverse-irregular-magic-high-school-und-mehr/ (2026-12-10): „»Chrono Crusade« Episoden: 24 (komplett) Sprache: Deutsch, Japanisch (UT) Stream: aniverse“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
 # --- Handbeleg 12.12.2026 (N-218): Synchro-Aussage eines Anime2You-Artikels, Titel und Weg eindeutig ---
@@ -42553,6 +42582,7 @@
   title: "Grimgar, Ashes and Illusions"
   platform: crunchyroll
   dub: true
+  nurArtikel: true
   checkedAt: '2026-12-12'
   note: "Anime2You 11.05.2022 (anime2you.de/news/566696/crunchyroll-sechs-neue-katalogtitel-verfuegbar/): „Alle zwölf Episoden der Isekai-Serie »Grimgar, Ashes & Illusions« sind ab sofort mit deutscher und japanischer Vertonung bei Crunchyroll verfügbar.“ Steckbrief „(Dub + Sub)“; Abruf 12.12.2026. Aussage des Artikels, Seite des Anbieters nicht geprüft; die deutsche Fassung ist zusätzlich durch die Free-TV-Ausstrahlung auf ProSieben MAXX ab 12.05.2023 belegt (Anime2You 667673)."
 # --- Aus dem Browser gemeldet, abgeholt am 2026-12-13 ---
@@ -42878,6 +42908,7 @@
   platform: primevideo
   url: https://watch.amazon.de/detail?gti=amzn1.dv.gti.00e37ad7-6950-46d2-9a65-0b493cf3d26c
   dub: true
+  nurArtikel: true
   checkedAt: '2026-12-14'
   note: "Anime2You 08.12.2026 (anime2you.de/news/1082461/aniverse-blood-c-und-mehr/): „»Hanasaku Iroha: Home Sweet Home« Laufzeit: 67 Minuten Sprache: Deutsch Stream: aniverse“; Adresse siehe data/verweise-von-hand.yaml, Amazon-Seite selbst nicht abgerufen. Die deutsche Fassung ist zusätzlich durch die Erstausgabe (Anime House, 03.02.2022) belegt."
 - anilistId: 20806
@@ -42885,6 +42916,7 @@
   platform: primevideo
   url: https://watch.amazon.de/detail?gti=amzn1.dv.gti.b9619842-326d-424d-9ae8-71621c28bfed
   dub: true
+  nurArtikel: true
   checkedAt: '2026-12-14'
   note: "Anime2You 10.12.2026 (anime2you.de/news/1083341/aniverse-irregular-magic-high-school-und-mehr/): „»Cross Ange: Rondo of Angel and Dragon« Sprache: Deutsch, Japanisch (UT)“, Aussage des Artikels für den Aniverse-Kanal bei Prime; Adresse siehe data/verweise-von-hand.yaml, Amazon-Seite selbst nicht abgerufen."
 - anilistId: 21087
@@ -42892,6 +42924,7 @@
   platform: disneyplus
   url: https://www.disneyplus.com/browse/entity-d00ee2ba-ca47-49d8-a543-d88c44c15bbb
   dub: true
+  nurArtikel: true
   dubRanges:
     - from: 1
       to: 12
@@ -42917,6 +42950,7 @@
   platform: crunchyroll
   url: https://www.crunchyroll.com/de/watch/GWDU8ED5Q/attack-on-titan-final-season-the-final-chapters-special-2
   dub: true
+  nurArtikel: true
   checkedAt: '2026-12-14'
   note: "Anime2You 08.01.2024 (anime2you.de/news/754200/attack-on-titan-finale-deutsch/): Crunchyroll gab bekannt, dass das Finale „ab sofort auch auf Deutsch zur Verfügung steht“; das 85-Minuten-TV-Special vom 4. November 2023 sei „in der deutschen Sprachfassung“ bei Crunchyroll abrufbar, Synchro VSI Synchron Berlin. Vorankündigung Anime2You 08.12.2023 (anime2you.de/news/746006/attack-on-titan-finale-synchro-termin/): „Final Chapters Special 2“ ab 8. Januar 2024 mit deutscher Synchronisation auf Crunchyroll. Anime2You 14.08.2026 (anime2you.de/news/1041492/attack-on-titan-finale-heute-auf-prosieben-maxx/): alle weiteren Staffeln bei Crunchyroll; deutsche Free-TV-Ausstrahlung auf ProSieben MAXX am 14.08.2026. Aussage der Artikel, die Seite des Anbieters selbst nicht geprüft (Abruf 14.12.2026)."
 # --- Kanal-Meldungen mit zweiter Quelle belegt, 2026-12-14 ---
@@ -42942,18 +42976,21 @@
   title: "Heidi"
   platform: rtlplus
   dub: true
+  nurArtikel: true
   checkedAt: '2026-12-15'
   note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1084799/streaming-guide-51-2026/ (2026-12-13): „15. Dezember: »Heidi« Episoden: 52 (komplett) Sprache: Deutsch Stream: RTL+“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
 - anilistId: 2836
   title: "Wickie und die starken Männer"
   platform: rtlplus
   dub: true
+  nurArtikel: true
   checkedAt: '2026-12-15'
   note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1084799/streaming-guide-51-2026/ (2026-12-13): „15. Dezember: »Wickie und die starken Männer« Episoden: 78 (komplett) Sprache: Deutsch Stream: RTL+“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
 - anilistId: 21685
   title: "Eromanga Sensei"
   platform: adn
   dub: true
+  nurArtikel: true
   checkedAt: '2026-12-15'
   note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1084799/streaming-guide-51-2026/ (2026-12-13): „15. Dezember: »Eromanga Sensei« Episoden: 12 (komplett) Sprache: Deutsch, Japanisch (UT) Stream: ADN“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
 # Sprachurteile offen, Lauf N-411 (16.12.2026): Crunchyroll-Schnittstelle (deutscher Katalog, gespeicherter Abruf) und JustWatch-Tonspuren.
@@ -43009,6 +43046,7 @@
   platform: primevideo
   url: https://www.amazon.de/gp/video/detail/B0DVB75FLS
   dub: true
+  nurArtikel: true
   checkedAt: '2026-12-19'
   note: "Anime2You 15.06.2025 (anime2you.de/news/907830/): „Alle Episoden von »Strike Witches: Road to Berlin« (Staffel 3) wurden mit deutscher Synchronisation sowie im Originalton mit Untertiteln auf Prime Video veröffentlicht“; Anime2You 11.12.2025 (anime2you.de/news/962132/): „ab sofort mit deutscher und japanischer Sprachausgabe im Katalog von Prime Video“. Zwei Artikel zum Prime-Katalog, die Amazon-Seite selbst ist nicht gemessen (Abruf 19.12.2026)."
 - anilistId: 131096
@@ -43035,12 +43073,14 @@
   title: "The Irregular at Magic High School"
   platform: primevideo
   dub: true
+  nurArtikel: true
   checkedAt: '2026-12-19'
   note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1086302/prime-video-kaiju-no-8-und-mehr/ (2026-12-16): „»The Irregular at Magic High School« – Staffel 1 Episoden: 26 (komplett) Sprache: Deutsch“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
 - anilistId: 108553
   title: "My Hero Academia: The Movie - Heroes Rising"
   platform: joyn
   dub: true
+  nurArtikel: true
   checkedAt: '2026-12-19'
   note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1087682/joyn-chainsaw-man-und-mehr/ (2026-12-19): „»My Hero Academia: Heroes Rising« Laufzeit: 100 Minuten Sprache: Deutsch Stream: Joyn (kostenlos)“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
 # --- Sprachurteile offen, Lauf 19.12.2026 (Crunchyroll und Disney+): Wege ohne Sprachbeleg an der Quelle geklärt ---
@@ -43194,24 +43234,28 @@
   title: "Evangelion: 1.11 - You Are (Not) Alone."
   platform: netflix
   dub: true
+  nurArtikel: true
   checkedAt: '2026-12-20'
   note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1087056/netflix-sword-art-online-alicization-und-mehr/ (2026-12-18): „»Evangelion: 1.11 – You Are (Not) Alone.« Laufzeit: 100 Minuten Sprache: Deutsch, Japanisch (UT)“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
 - anilistId: 3784
   title: "Evangelion: 2.22 - You Can (Not) Advance."
   platform: netflix
   dub: true
+  nurArtikel: true
   checkedAt: '2026-12-20'
   note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1087056/netflix-sword-art-online-alicization-und-mehr/ (2026-12-18): „»Evangelion: 2.22 – You Can (Not) Advance.« Laufzeit: 112 Minuten Sprache: Deutsch, Japanisch (UT)“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
 - anilistId: 3785
   title: "Evangelion: 3.33 - You Can (Not) Redo."
   platform: netflix
   dub: true
+  nurArtikel: true
   checkedAt: '2026-12-20'
   note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1087056/netflix-sword-art-online-alicization-und-mehr/ (2026-12-18): „»Evangelion: 3.33 – You Can (Not) Redo.« Laufzeit: 95 Minuten Sprache: Deutsch, Japanisch (UT)“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
 - anilistId: 3786
   title: "Evangelion: 3.0+1.01 Thrice upon a Time"
   platform: netflix
   dub: true
+  nurArtikel: true
   checkedAt: '2026-12-20'
   note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1087056/netflix-sword-art-online-alicization-und-mehr/ (2026-12-18): „»Evangelion: 3.0+1.01 – Thrice Upon a Time« Laufzeit: 155 Minuten Sprache: Deutsch, Japanisch (UT)“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
 # --- Aus dem Browser gemeldet, abgeholt am 2026-12-20 ---

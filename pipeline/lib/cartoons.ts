@@ -46,6 +46,8 @@ export interface CartoonEintrag {
   staffeln?: CartoonStaffel[]
   adnId?: number
   stand?: number
+  /** Letzte Ausstrahlung laut TMDB, nur bei Titeln ohne Startdatum. */
+  gesendet?: string
   /** Tag, an dem TMDB die Kennung mit 404 beantwortete und keine neue eindeutig zu finden war; der Eintrag erscheint dann nicht. */
   tmdbTot?: string
   geholtAm: string

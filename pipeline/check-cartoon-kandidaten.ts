@@ -3,9 +3,10 @@
  * Startdatum, IMDb tt37230918) und alle anderen Animationsserien, die nicht japanisch, chinesisch oder koreanisch sind, werden erfragt.
  * Die Attrappe wertet die `discover`-Parameter aus, wie TMDB es tut; der Treffer 293357 trägt die am 25.12.2026 gemessenen Felder.
  */
-import { kandidatenLaeufe, sammleKandidaten, zaehleGruende, type DiscoverSeite } from './lib/cartoon-kandidaten.ts'
+import { kandidatenLaeufe, mitDatumslosen, sammleKandidaten, zaehleGruende, type DiscoverSeite } from './lib/cartoon-kandidaten.ts'
 import { alsTitel } from './lib/cartoons.ts'
 import { ergaenzeCartoonJoyn } from './bau/cartoon-joyn.ts'
+import { hatAufnahmeBeleg, ohneDoppelteAnkuendigung } from './lib/cartoon-aufnahme.ts'
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean): void {
@@ -89,6 +90,21 @@ const zugangJoyn = (arten: string[]): string | undefined => {
 }
 pruefe('Joyn aus TMDB, JustWatch nur werbefinanziert: kostenlos', zugangJoyn(['ADS']) === 'kostenlos')
 pruefe('Joyn aus TMDB, JustWatch auch mit Abo: nicht als kostenlos behauptet', zugangJoyn(['FLATRATE', 'FREE']) === undefined)
+
+const bestandsEintrag = (tmdbId: number, o: { start?: string; anbieterDe?: string[]; tmdbTot?: string; netzwerk?: string; episodes?: number } = {}) => ({ tmdbId, titleEn: 'Clash of Clans', anbieterDe: [] as string[], ...o })
+const wieder = mitDatumslosen([1], [bestandsEintrag(1), bestandsEintrag(2), bestandsEintrag(3, { start: '2027-01-01' }), bestandsEintrag(4, { anbieterDe: ['Netflix'] }), bestandsEintrag(5, { tmdbTot: HEUTE })])
+pruefe('Nur die datumslosen Bestandstitel ohne Anbieter werden wieder gefragt, jeder einmal', wieder.join() === '1,2')
+const kiko = { anbieterDe: [], netzwerk: 'RCTI', gesendet: '2016-02-14' }
+pruefe('Schon gesendet, ohne Startdatum, nicht in Deutschland: nicht aufgenommen', !hatAufnahmeBeleg(kiko))
+pruefe('Dasselbe mit deutschem Anbieter: aufgenommen', hatAufnahmeBeleg({ ...kiko, anbieterDe: ['Netflix'] }))
+pruefe('Dasselbe ungesendet: aufgenommen', hatAufnahmeBeleg({ ...kiko, gesendet: undefined }))
+const doppelt = [
+  bestandsEintrag(291977, { netzwerk: 'Netflix' }),
+  bestandsEintrag(292014, { netzwerk: 'Netflix', episodes: 1 }),
+  bestandsEintrag(7, { netzwerk: 'Netflix', start: '2027-01-01' }),
+  bestandsEintrag(8, { netzwerk: 'TF1' }),
+]
+pruefe('Doppelte Ankündigung beim selben Sender: eine bleibt, die mit Folgen; datiert und anderer Sender bleiben', ohneDoppelteAnkuendigung(doppelt).map((e) => e.tmdbId).join() === '292014,7,8')
 
 console.log(verletzt ? `\n${verletzt} Zusicherung(en) verletzt.` : '\nAlle Zusicherungen halten.')
 if (verletzt) process.exit(1)

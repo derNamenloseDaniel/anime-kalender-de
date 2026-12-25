@@ -6,7 +6,7 @@ import { ladeAnisearchAbruf } from '../lib/anisearch-verworfen.ts'
 import { namensIndex } from './ohne-synchro-namen.ts'
 import { STAND_ZEILE, writeTextStand } from '../lib/stand-halten.ts'
 import { plattformAusAdresse } from '../../shared/adresse-passt.ts'
-import { hatAufnahmeBeleg } from '../lib/cartoon-aufnahme.ts'
+import { hatAufnahmeBeleg, ohneDoppelteAnkuendigung } from '../lib/cartoon-aufnahme.ts'
 import { type CartoonEintrag, type JwAngebotTon, alsTitel, jwTonAnbieter, plattformVon, tonAnbieterNamen } from '../lib/cartoons.ts'
 import { loadDubChecks } from '../lib/dub-confirmed.ts'
 import { type Title, type Release, type Quelle } from '../../shared/types.ts'
@@ -157,7 +157,7 @@ export function schreibeSuchadressen(offen: { id: number; titel: string; plattfo
  */
 export function schreibeCartoons(): void {
   const roh = readJson<Record<string, CartoonEintrag>>('data/cartoons.json', {})
-  const eintraege = Object.values(roh).filter(hatAufnahmeBeleg)
+  const eintraege = ohneDoppelteAnkuendigung(Object.values(roh).filter(hatAufnahmeBeleg))
   if (!eintraege.length) {
     warn('Keine data/cartoons.json — cartoons.json bleibt auf dem letzten Stand. Holen mit "npm run data:cartoons".')
     return

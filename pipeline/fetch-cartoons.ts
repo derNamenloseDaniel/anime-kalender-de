@@ -31,7 +31,7 @@
  */
 import { ROOT, log, readJson, sleep, warn, writeJson } from './lib/util.ts'
 import { recordSource } from './lib/health.ts'
-import { ANBIETERARTEN, ANIMATION, kandidatenLaeufe, sammleKandidaten, zaehleGruende, type DiscoverSeite } from './lib/cartoon-kandidaten.ts'
+import { ANBIETERARTEN, ANIMATION, kandidatenLaeufe, mitDatumslosen, sammleKandidaten, zaehleGruende, type DiscoverSeite } from './lib/cartoon-kandidaten.ts'
 import { hatAufnahmeBeleg } from './lib/cartoon-aufnahme.ts'
 import { meldeLuecken, type LueckenTreffer } from './lib/cartoon-luecke.ts'
 import { titelSchluessel } from './lib/zuordnung.ts'
@@ -82,6 +82,8 @@ export interface CartoonEintrag {
   adnId?: number
   /** Stand des Abrufs; ältere Einträge werden neu geholt (siehe `STAND`). */
   stand?: number
+  /** Letzte Ausstrahlung laut TMDB, nur bei Titeln ohne Startdatum. */
+  gesendet?: string
   /** Siehe `lib/cartoon-tote.ts`. */
   tmdbTot?: string
   geholtAm: string
@@ -177,6 +179,7 @@ async function einzelheiten(tmdbId: number, schluessel: string): Promise<Cartoon
         name?: string
         original_name?: string
         first_air_date?: string
+        last_air_date?: string
         number_of_episodes?: number
         seasons?: TmdbStaffelRoh[]
         genres?: { id?: number; name?: string }[]
@@ -215,6 +218,7 @@ async function einzelheiten(tmdbId: number, schluessel: string): Promise<Cartoon
     titleEn: j.original_name ?? j.name ?? `#${j.id}`,
     jahr: j.first_air_date ? Number(j.first_air_date.slice(0, 4)) : undefined,
     start: j.first_air_date || undefined,
+    gesendet: (!j.first_air_date && j.last_air_date) || undefined,
     episodes: j.number_of_episodes || undefined,
     genres: (j.genres ?? []).map((g) => g.name).filter((n): n is string => Boolean(n)),
     cover: bestesBild(j.images?.posters, j.poster_path),
@@ -285,6 +289,7 @@ async function main(): Promise<void> {
   const nichtGefragt = new Map<number, string>()
   const ids = mitHandliste(await kandidaten(schluessel, nichtGefragt), adnJeTmdb)
   log(`${ids.length} Kandidaten`)
+  const faelligeListe = mitDatumslosen(ids, Object.values(bestand))
   for (const zeile of zaehleGruende(nichtGefragt)) log(`  nicht genommen, ${zeile}`)
 
   /*
@@ -293,7 +298,7 @@ async function main(): Promise<void> {
     Anbieter — ein Bestand, der nur wächst, behauptet alte Stände für immer.
   */
   const grenze = new Date(Date.now() - 21 * 864e5).toISOString().slice(0, 10)
-  const faellig = ids.filter((id) => {
+  const faellig = faelligeListe.filter((id) => {
     const e = bestand[String(-id)]
     return !e || (e.stand ?? 1) < STAND || e.geholtAm < grenze || adnKennungGeaendert(e, adnJeTmdb.get(id))
   })

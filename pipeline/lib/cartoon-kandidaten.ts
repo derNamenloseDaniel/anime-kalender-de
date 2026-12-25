@@ -100,3 +100,10 @@ export function zaehleGruende(verworfen: Map<number, string>): string[] {
   for (const grund of verworfen.values()) je.set(grund, (je.get(grund) ?? 0) + 1)
   return [...je].sort((a, b) => b[1] - a[1]).map(([grund, zahl]) => `${grund}: ${zahl}`)
 }
+
+/**
+ * Angekündigte ohne Datum fallen aus den Läufen, sobald TMDB ihren Status ändert; ohne erneuten Abruf blieben sie für immer „geplant“.
+ */
+export function mitDatumslosen(ids: number[], bestand: { tmdbId: number; start?: string; anbieterDe: string[]; tmdbTot?: string }[]): number[] {
+  return [...new Set([...ids, ...bestand.filter((e) => !e.start && !e.anbieterDe.length && !e.tmdbTot).map((e) => e.tmdbId)])]
+}

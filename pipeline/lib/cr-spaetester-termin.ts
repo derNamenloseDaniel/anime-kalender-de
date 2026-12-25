@@ -84,7 +84,7 @@ function giltGemerkt(gelesen: string[], spaetere: number): boolean {
 }
 
 /** Wie oft eine Folge an einem früheren Tag kam als die vor ihr; die Uhrzeit zählt nicht. */
-const rueckspruenge = (tage: string[]): number => tage.slice(1).filter((tag, i) => tag.slice(0, 10) < tage[i]!.slice(0, 10)).length
+const rueckspruenge = (tage: string[]): number => tage.slice(1).filter((tag, i) => tag < tage[i]!.slice(0, 10)).length
 
 /**
  * Der Block mit den gemerkten Tagen, sonst derselbe. Käme dadurch eine spätere Folge vor eine frühere, fehlt für diese der gemerkte Tag (Lycoris Recoil,

@@ -46,15 +46,18 @@ const gedaechtnis = (id: string, paare: Paar[]): SpaetesteTage =>
   Object.fromEntries(paare.flatMap(([, verfuegbarAb], i) => (verfuegbarAb ? [[`${id}-${i + 1}`, { seriesId: id, verfuegbarAb, fund: 'Kulisse' }]] : [])))
 const tageVon = (s: CrSerie): (string | undefined)[] => s.staffeln![0]!.deutscheFolgen!.map((f) => f.verfuegbarAb)
 
+/** Alles an der Serie außer den Tagen, als Text. */
+const ohneTage = (s: CrSerie): string => JSON.stringify(s, (k, v) => (k === 'verfuegbarAb' ? undefined : v))
+
 /** Alle Serien liegen zusammen in einem Bestand, die gesuchte in der Mitte; zurück kommen die Tage der gesuchten und ob sie dasselbe Objekt blieb. */
 function wende(paare: Paar[]): { tage: (string | undefined)[]; unberuehrt: boolean; fremdeUnberuehrt: boolean } {
   const vor = serie('GKULISSE1', ['2019-01-01T10:00:00Z', '2019-01-08T10:00:00Z'])
   const nach = serie('GKULISSE3', ['2019-02-01T10:00:00Z'])
   const pruef = serie('GKULISSE2', paare.map(([g]) => g))
   const raus = mitSpaetestenTagen([vor, pruef, nach, { url: 'https://www.crunchyroll.com/de/ohne-staffeln', geprueftAm: '2026-12-21' }], gedaechtnis('GKULISSE2', paare))
-  return { tage: tageVon(raus[1]!), unberuehrt: raus[1] === pruef, fremdeUnberuehrt: raus[0] === vor && raus[2] === nach && raus.length === 4 }
+  return { tage: tageVon(raus[1]!), unberuehrt: raus[1] === pruef, fremdeUnberuehrt: raus[0] === vor && raus[2] === nach && raus.length === 4 && ohneTage(raus[1]!) === ohneTage(pruef) }
 }
-const spaeter = (name: string, paare: Paar[]): void => gleich(name, { ...wende(paare), fremdeUnberuehrt: true }, { tage: paare.map(([g, m]) => m ?? g), unberuehrt: false, fremdeUnberuehrt: true })
+const spaeter = (name: string, paare: Paar[]): void => gleich(name, wende(paare), { tage: paare.map(([g, m]) => m ?? g), unberuehrt: false, fremdeUnberuehrt: true })
 const bleibt = (name: string, paare: Paar[]): void => gleich(name, wende(paare), { tage: paare.map(([g]) => g), unberuehrt: true, fremdeUnberuehrt: true })
 
 const D02 = '2020-10-01T16:00:00Z'
@@ -118,6 +121,8 @@ async function adressweg(): Promise<void> {
   }
   const vorher = serie('GKULISSE6', [D15, D15], '2026-10-05')
   gleich('Adressweg des Abrufs merkt beide zurückdatierten Folgen', Object.values(await fahre(serie('GKULISSE6', [D02, D02]), vorher)).map((e) => [e.seriesId, e.verfuegbarAb, e.fund]), Array(2).fill(['GKULISSE6', D15, 'gelesen 2026-10-05']))
+  const ohneUhrzeit = '2022-06-02T06:59:00Z'
+  gleich('Adressweg: Hält die Ablage den alten Tag gegen einen ohne Uhrzeit, ist der neue gemerkt', Object.values(await fahre(serie('GKULISSE6', [ohneUhrzeit, ohneUhrzeit]), vorher)).map((e) => [e.verfuegbarAb, e.fund]), Array(2).fill([ohneUhrzeit, 'gelesen 2026-12-21']))
   gleich('Fehlersatz: der gute Stand bleibt, nichts zu merken', await fahre({ url: vorher.url, geprueftAm: '2026-12-21', fehler: 'stumm' }, vorher), {})
 }
 
@@ -163,6 +168,9 @@ function abrufLauf(): void {
   const r = spawnSync(process.execPath, ['--import', 'tsx', '--import', pathToFileURL(attrappe).href, skript, '--pause', '0'], { encoding: 'utf8', timeout: 15_000, windowsHide: true, env: { ...process.env, AK_ROOT: ordner, CR_ZUGANG: zugang } })
   gleich('Abruflauf: endet mit 0', r.status, 0)
   if (r.status) console.error(r.stdout + r.stderr)
+  gleich('Abruflauf: das Protokoll nennt die zurückdatierten Folgen', r.stdout.includes('2 deutsche Folgen von GKULISSE9 stehen jetzt früher'), true)
+  const roh = readFileSync(join(ordner, 'data', 'cr-spaetester-termin.json'), 'utf8')
+  gleich('Abruflauf: ein Feld je Zeile, sonst ändert jeder neue Fund die ganze Datei', roh, JSON.stringify(JSON.parse(roh), null, 2))
   gleich('Abruflauf: der Bestand trägt, was Crunchyroll heute sagt', tageVon(lies('crunchyroll-dub.json').serien[0]), [D02, D02])
   gleich('Abruflauf: das Gedächtnis trägt beide Folgen und behält den Eintrag, der schon da war', lies('cr-spaetester-termin.json'), { folgen: { 'GFREMD-1': fremd, ...Object.fromEntries([1, 2].map((n) => [`GKULISSE9-${n}`, { seriesId: 'GKULISSE9', verfuegbarAb: D15, fund: 'gelesen 2026-01-05' }])) } })
   rmSync(ordner, { recursive: true, force: true })

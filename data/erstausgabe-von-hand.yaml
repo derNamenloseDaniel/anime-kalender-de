@@ -1492,3 +1492,26 @@
   publisher: 'ADN'
   sources:
     - https://www.anime2you.de/news/861897/adn-neuzugaenge-im-januar-2025/
+
+# Schwarzesmarken und Yamada-kun & the 7 Witches (Abruf 25.12.2026) — Anime2You 187098 (02.01.2018): „Seit einiger Zeit bietet Crunchyroll die Anime-Serien »Rokka: Braves of the Six Flowers«, »Schwarzes Marken« und »Yamada-kun and the Seven Witches« mit deutscher Sprachfassung auf Abruf an.“
+- anilistId: 21201
+  title: 'Schwarzesmarken'
+  von: '2018-01-02'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/187098/crunchyroll-kompletter-sprechercast-zu-allen-drei-dub-titeln/
+# Yamada-kun & the 7 Witches (Abruf 25.12.2026) — derselbe Artikel.
+- anilistId: 20966
+  title: 'Yamada-kun & the 7 Witches'
+  von: '2018-01-02'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/187098/crunchyroll-kompletter-sprechercast-zu-allen-drei-dub-titeln/
+
+# Die Schleim-Tagebücher (Abruf 25.12.2026) — Anime2You 501409 (17.08.2021, angekündigt): „Der Spin-off-Anime »The Slime Diaries« […] erscheint ab dem 17. September 2021 wöchentlich auf Deutsch.“
+- anilistId: 116741
+  title: 'Die Schleim-Tagebücher'
+  von: '2021-09-17'
+  publisher: 'Crunchyroll'
+  sources:
+    - https://www.anime2you.de/news/501409/crunchyroll-sommer-2021-express-dubs-termine/

@@ -378,14 +378,14 @@
   ]
  },
  {
-  "name": "anime2you-uebernahme.ts:179 Claude-Name ohne Band",
+  "name": "anime2you-uebernahme.ts:177 Claude-Name ohne Band",
   "tests": [
    "npx tsx pipeline/check-disc-band-im-namen.ts"
   ],
   "aenderungen": [
    {
     "datei": "pipeline/lib/anime2you-uebernahme.ts",
-    "zeile": 179,
+    "zeile": 177,
     "suche": "(platform === 'disc' ? bandZusatz(v.titel, v.zitat) : '')",
     "ersetze": "''"
    }

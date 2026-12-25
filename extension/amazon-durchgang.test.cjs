@@ -843,12 +843,13 @@ for (const [text, teil, ort] of [
   const w = welt()
   const k = w.kontext
   k.kennungAus = (url) => /\/(?:dp|detail)\/([A-Z0-9]+)/.exec(url)?.[1] ?? null
-  const gemeldet = new Set()
+  const gemeldet = new Set(['ERLEDIGT'])
   k.fertig = (a) => gemeldet.has(a)
   k.listenId = 'B0C9QB3TQ8'
   k.liste = {
     B0FWYJSVV5: { titel: 'Arpeggio DC', url: 'https://www.amazon.de/dp/B0FWYJSVV5' },
     DISC: { titel: 'Ohne Seite', url: 'https://www.amazon.de/stores/page/1' },
+    ERLEDIGT: { titel: 'Schon gemeldet', url: 'https://www.amazon.de/stores/page/2' },
     B0C9QB3TQ8: { titel: 'Hanasaku Iroha', url: 'https://www.amazon.de/dp/B0C9QB3TQ8' },
     SUCHE: { titel: 'Anonymous Noise', url: 'https://www.amazon.de/s?k=Anonymous+Noise&i=instant-video' },
   }
@@ -860,7 +861,7 @@ for (const [text, teil, ort] of [
     w.ergebnis(w.offen()[0], { hier: 'x', staffeln: [] })
   }
   pruefe('/dp/: beide Titel werden als Detailseite besucht', besucht.join() === 'https://www.amazon.de/gp/video/detail/B0C9QB3TQ8,https://www.amazon.de/gp/video/detail/B0FWYJSVV5', besucht)
-  pruefe('offener Titel ohne Titelseite steht im Endbericht, die Suche nicht', w.ende().uebersprungen.join() === 'Ohne Seite – nicht besucht, die Adresse führt auf keine Titelseite → https://www.amazon.de/stores/page/1', w.ende().uebersprungen)
+  pruefe('offener Titel ohne Titelseite steht im Endbericht, die Suche und der gemeldete nicht', w.ende().uebersprungen.join() === 'Ohne Seite – nicht besucht, die Adresse führt auf keine Titelseite → https://www.amazon.de/stores/page/1', w.ende().uebersprungen)
   const u = k.akPrimeListenAdresse
   pruefe('Listenlink: /dp/ öffnet die Übersicht statt des Players', u('https://www.amazon.de/dp/B0FWYJSVV5') === 'https://www.amazon.de/gp/video/detail/B0FWYJSVV5?autoplay=0', u('https://www.amazon.de/dp/B0FWYJSVV5'))
   pruefe('Listenlink: Detailseite bekommt autoplay=0, gti und Suche bleiben', [u('https://www.amazon.de/gp/video/detail/B0FWYJSVV5'), u('https://watch.amazon.de/detail?gti=amzn1.dv.gti.1'), u('https://www.amazon.de/s?k=x')].join() === 'https://www.amazon.de/gp/video/detail/B0FWYJSVV5?autoplay=0,https://watch.amazon.de/detail?gti=amzn1.dv.gti.1,https://www.amazon.de/s?k=x')

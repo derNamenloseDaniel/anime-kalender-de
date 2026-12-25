@@ -238,6 +238,10 @@ assert.deepEqual(listeAus(mitEigener, [artikelTot, beleg({ url: EIGENE, note: un
 assert.deepEqual(listeAus({ ...mitEigener, platformUrl: 'https://www.amazon.de/gp/video/detail/B0DPZW2L8B' }, [artikelTot]), {})
 assert.deepEqual(listeAus({ ...mitEigener, platformUrl: undefined }, [artikelTot]), {})
 assert.deepEqual(Object.values(listeAus(mitEigener, [{ ...artikelTot, anilistId: 1 }])).map((e) => e.url), [SEITE])
+/* Nur die tote Seite aus dem Artikel fällt weg: Ein anderer Termin, dessen einzige Seite tot ist, bleibt beantwortet. */
+const andererTermin = release({ slug: 'z', titleId: 7, kanal: undefined, meldungSeite: undefined, platformUrl: 'https://www.amazon.de/dp/B0GZDK1NTM' })
+const andererTot = beleg({ anilistId: 7, available: false, dub: undefined, url: 'https://www.amazon.de/dp/B0GZDK1NTM', note: undefined })
+assert.deepEqual(Object.keys(mitFaelligen({}, [], [mitEigener, andererTermin], '2026-12-23', [artikelTot, andererTot]).liste), [GTI])
 const daEigene = mitFaelligen({ [GTI]: { url: 'alt', titel: 'T' } }, [], [mitEigener], '2026-12-23', [artikelTot]).liste as Record<string, { url: string }>
 assert.equal(daEigene[GTI]!.url, 'alt')
 const kanalWeg: StreamLink = { platform: 'primevideo', kanal: 'aniverse', url: EIGENE }

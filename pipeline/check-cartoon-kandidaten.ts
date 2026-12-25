@@ -3,7 +3,8 @@
  * Startdatum, IMDb tt37230918) und alle anderen Animationsserien, die nicht japanisch, chinesisch oder koreanisch sind, werden erfragt.
  * Die Attrappe wertet die `discover`-Parameter aus, wie TMDB es tut; der Treffer 293357 trägt die am 25.12.2026 gemessenen Felder.
  */
-import { kandidatenLaeufe, sammleKandidaten, type DiscoverSeite } from './lib/cartoon-kandidaten.ts'
+import { kandidatenLaeufe, sammleKandidaten, zaehleGruende, type DiscoverSeite } from './lib/cartoon-kandidaten.ts'
+import { alsTitel } from './lib/cartoons.ts'
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean): void {
@@ -57,6 +58,25 @@ pruefe('Alte Serie mit Produktionsstatus, nicht in Deutschland: nicht als angek�
 pruefe('Angekündigt in einer Sprache ohne übliche deutsche Fassung: nicht', !ids.has(9))
 pruefe('Jeder Verworfene trägt einen Grund', [4, 5, 7, 8, 9].every((id) => verworfen.has(id)))
 pruefe('Ein Kandidat steht nicht unter den Verworfenen', [...ids].every((id) => !verworfen.has(id)))
+
+const meldungen: string[] = []
+let abfragen = 0
+const zuViele = await sammleKandidaten(
+  [{ was: 'x', basis: '', grund: () => undefined }],
+  async (_, seite) => (abfragen++, { results: [{ id: seite }], total_pages: 501 }),
+  (text) => meldungen.push(text),
+)
+pruefe('Nach Seite 500 ist Schluss und der Rest wird als Warnung genannt', abfragen === 500 && zuViele.length === 500 && meldungen.some((m) => m.includes('WARNUNG')))
+const gruende = zaehleGruende(new Map([[1, 'a'], [2, 'b'], [3, 'b']]))
+pruefe('Gründe werden je Grund gezählt, häufigster zuerst', gruende.join('|') === 'b: 2|a: 1')
+
+/* Die Titelform: ohne Datum und ohne Anbieter ist der Titel „noch nicht erschienen“, sonst nicht. */
+const eintrag = { id: -293357, tmdbId: 293357, titleEn: 'Miraculous Stellar Force', genres: ['Animation'], anbieterDe: [] as string[], land: ['FR'], geholtAm: HEUTE }
+const titel = alsTitel(eintrag)
+pruefe('Ohne Datum und Anbieter: noch nicht erschienen, kein erfundenes Jahr oder Datum', titel.jpStatus === 'NOT_YET_RELEASED' && titel.jpYear === undefined && titel.jpStart === undefined)
+pruefe('Ohne Datum, aber in Deutschland verfügbar: kein „noch nicht erschienen“', alsTitel({ ...eintrag, anbieterDe: ['Netflix'] }).jpStatus === undefined)
+pruefe('Mit Startdatum: kein Status', alsTitel({ ...eintrag, start: '2027-01-01' }).jpStatus === undefined)
+pruefe('Aus der ADN-Handliste: kein Status', alsTitel({ ...eintrag, adnId: 1 }).jpStatus === undefined)
 
 console.log(verletzt ? `\n${verletzt} Zusicherung(en) verletzt.` : '\nAlle Zusicherungen halten.')
 if (verletzt) process.exit(1)

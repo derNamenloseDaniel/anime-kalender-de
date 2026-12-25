@@ -239,8 +239,20 @@ function verwirfPaar(grund: string, serie: CrSerie, titel: number, zahl: string)
   return null
 }
 
+/**
+ * Der Block ohne seine Zwischenfolgen, wenn genau dann die Folgenzahl des Titels aufgeht. Eine Zusammenfassung trägt bei Crunchyroll keine ganze Nummer
+ * („7.5“) und zählt in unserer Folgenzahl nicht mit (The Faraway Paladin: 13 datiert, 12 laut Bestand, 25.12.2026).
+ */
+function ohneZwischenfolgen(block: CrStaffel, titel: Title): CrStaffel {
+  const folgen = datierte(block)
+  const nummerierte = folgen.filter((f) => f.nummer !== undefined)
+  if (nummerierte.length !== titel.episodes) return block
+  return { ...block, deutsch: block.deutsch - (folgen.length - nummerierte.length), deutscheFolgen: nummerierte }
+}
+
 /** Der Termin für ein Paar aus Titel und Block — `null`, wenn die ganze Serie verworfen wird. */
-function terminAusPaar(serie: CrSerie, titel: Title, block: CrStaffel, jetzt: number): CrTermin | null {
+function terminAusPaar(serie: CrSerie, titel: Title, roherBlock: CrStaffel, jetzt: number): CrTermin | null {
+  const block = ohneZwischenfolgen(roherBlock, titel)
   const folgen = datierte(block)
 
   /*

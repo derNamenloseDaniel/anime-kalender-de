@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-25T12:32:17.377Z",
+  "stand": "2026-12-25T13:20:18.630Z",
   "verweise": [
     {
       "titleId": 99629,
@@ -9188,28 +9188,6 @@
     }
   ],
   "belegWege": [
-    {
-      "titleId": 108759,
-      "titel": "Sword Art Online: Alicization - War of Underworld",
-      "plattform": "netflix",
-      "url": "https://www.netflix.com/title/70302573",
-      "seriesId": null,
-      "grund": "Handbeleg available: false (2026-12-25): Der Anbieter führt unter dieser Adresse nur 2 Staffel(n); diese ist nicht darunter",
-      "geprueftAm": "2026-12-25",
-      "entferntAm": "2026-12-25",
-      "letzterWeg": false
-    },
-    {
-      "titleId": 114308,
-      "titel": "Sword Art Online: Alicization - War of Underworld – Teil 2",
-      "plattform": "netflix",
-      "url": "https://www.netflix.com/title/70302573",
-      "seriesId": null,
-      "grund": "Handbeleg available: false (2026-12-25): Der Anbieter führt unter dieser Adresse nur 2 Staffel(n); diese ist nicht darunter",
-      "geprueftAm": "2026-12-25",
-      "entferntAm": "2026-12-25",
-      "letzterWeg": false
-    },
     {
       "titleId": 129610,
       "titel": "Sonic X: The Metarex Saga",

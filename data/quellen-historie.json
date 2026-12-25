@@ -1141,19 +1141,19 @@
   ],
   "please-put-them-on-takamine-vol2": [
     {
-      "url": "https://www.anime2you.de/news/1087082/22-animoon-ksm-polyband-disc-termine-verschoben/",
-      "name": "anime2you.de",
-      "gesehenAm": "2026-12-20",
-      "sagt": "2027-02-19",
-      "stand": "aktuell"
-    },
-    {
       "url": "https://www.anisearch.de/article/191370,bitte-zieh-dich-an-takamine-vol-2-3-limited-edition-blu-ray",
       "name": "anisearch.de",
       "gesehenAm": "2026-12-06",
       "sagt": "2027-03-19",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1087082/22-animoon-ksm-polyband-disc-termine-verschoben/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-20",
+      "sagt": "2027-02-19",
       "stand": "ueberholt",
-      "grund": "Termin verschoben auf: 2027-02-19"
+      "grund": "Termin laut aniSearch: 2027-03-19"
     },
     {
       "url": "https://www.anime2you.de/news/1068595/28-blu-ray-verschiebungen/",
@@ -1161,7 +1161,7 @@
       "gesehenAm": "2026-11-07",
       "sagt": "2027-01-15",
       "stand": "ueberholt",
-      "grund": "Termin verschoben auf: 2027-02-19"
+      "grund": "Termin laut aniSearch: 2027-03-19"
     },
     {
       "url": "https://www.anime2you.de/news/1056385/22-verschiebungen-animoon-crunchyroll-peppermint/",
@@ -1169,7 +1169,7 @@
       "gesehenAm": "2026-10-03",
       "sagt": "2026-12-18",
       "stand": "ueberholt",
-      "grund": "Termin verschoben auf: 2027-02-19"
+      "grund": "Termin laut aniSearch: 2027-03-19"
     },
     {
       "url": "https://www.anime2you.de/news/1045437/30-crunchyroll-animoon-termine-verschoben/",
@@ -1177,7 +1177,7 @@
       "gesehenAm": "2026-10-01",
       "sagt": "2026-11-06",
       "stand": "ueberholt",
-      "grund": "Termin verschoben auf: 2027-02-19"
+      "grund": "Termin laut aniSearch: 2027-03-19"
     },
     {
       "url": "https://www.anime2you.de/news/1035909/24-blu-ray-termine-verschoben/",
@@ -1185,7 +1185,7 @@
       "gesehenAm": "2026-10-01",
       "sagt": "2026-10-16",
       "stand": "ueberholt",
-      "grund": "Termin verschoben auf: 2027-02-19"
+      "grund": "Termin laut aniSearch: 2027-03-19"
     }
   ],
   "im-standing-on-a-million-lives-s2-box": [
@@ -9816,11 +9816,19 @@
   ],
   "virgin-road-vol2": [
     {
+      "url": "https://www.anisearch.de/article/198025,virgin-road-die-henkerin-und-ihre-art-zu-leben-vol-2-3-limited-mediabook-edition-blu-ray",
+      "name": "anisearch.de",
+      "gesehenAm": "2026-11-25",
+      "sagt": "2027-01-15",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1087082/22-animoon-ksm-polyband-disc-termine-verschoben/",
       "name": "anime2you.de",
       "gesehenAm": "2026-12-20",
       "sagt": "2027-01-08",
-      "stand": "aktuell"
+      "stand": "ueberholt",
+      "grund": "Termin laut aniSearch: 2027-01-15"
     },
     {
       "url": "https://www.anime2you.de/news/1061001/neun-animoon-crunchyroll-hardball-disc-verschiebungen/",
@@ -9828,15 +9836,7 @@
       "gesehenAm": "2026-12-20",
       "sagt": "2026-12-04",
       "stand": "ueberholt",
-      "grund": "Termin verschoben auf: 2027-01-08"
-    },
-    {
-      "url": "https://www.anisearch.de/article/198025,virgin-road-die-henkerin-und-ihre-art-zu-leben-vol-2-3-limited-mediabook-edition-blu-ray",
-      "name": "anisearch.de",
-      "gesehenAm": "2026-11-25",
-      "sagt": "2027-01-15",
-      "stand": "ueberholt",
-      "grund": "Termin verschoben auf: 2027-01-08"
+      "grund": "Termin laut aniSearch: 2027-01-15"
     },
     {
       "url": "https://www.anime2you.de/news/1068595/28-blu-ray-verschiebungen/",
@@ -9844,7 +9844,7 @@
       "gesehenAm": "2026-11-18",
       "sagt": "2026-12-17",
       "stand": "ueberholt",
-      "grund": "Termin verschoben auf: 2027-01-08"
+      "grund": "Termin laut aniSearch: 2027-01-15"
     }
   ],
   "virgin-road-vol3": [

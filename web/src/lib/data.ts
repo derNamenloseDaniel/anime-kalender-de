@@ -15,7 +15,7 @@ import type { SaisonTag } from '@shared/saison.ts'
 import { KACHEL_DATEI } from '@shared/wochen-kacheln.ts'
 import { entpackeKachel } from '@shared/wochen-packen.ts'
 import { fuerBesucher, istNurUntertitel } from '@shared/nur-deutsch.ts'
-import type { DataMeta, Franchises, Meldung, NewsEintrag, Release, ReleaseEvent, Title } from '@shared/types.ts'
+import type { DataMeta, FranchiseMember, Franchises, Meldung, NewsEintrag, Release, ReleaseEvent, Title } from '@shared/types.ts'
 
 export interface Dataset {
   titles: Title[]
@@ -30,6 +30,10 @@ export interface Dataset {
   meta: DataMeta
   /** Nur die Serien der laufenden Saison (Kopfdatei, `shared/saison-kopf.ts`): Ansichten, die mehr lesen, warten auf den vollen Datensatz. */
   teil?: true
+  /** Nur im Ausschnitt einer Titelseite (`titel-start-laden.ts`): holt einen Titel, den er nicht kennt. */
+  ladeTitel?: (id: number) => Promise<void>
+  /** Reihen, die schon mit einer Titelseite kamen; für sie holt das Panel `franchises.json` nicht. */
+  reihen?: Franchises
 }
 
 /**
@@ -126,7 +130,7 @@ export function loadSaisonKopfStart(): Promise<SaisonStart> {
   })))
 }
 
-function baueDataset(alleTitel: Title[], releasesRoh: Release[], eventsRoh: ReleaseEvent[], meta: DataMeta): Dataset {
+export function baueDataset(alleTitel: Title[], releasesRoh: Release[], eventsRoh: ReleaseEvent[], meta: DataMeta): Dataset {
   /* Nur deutsche Fassungen sind sichtbar (`shared/nur-deutsch.ts`); die Releases mit Untertiteln allein bleiben als `nurUntertitelByTitle` für die Wege. */
   const alleReleases = fuerBesucher(releasesRoh)
   const alleEvents = fuerBesucher(eventsRoh)
@@ -210,6 +214,7 @@ export function loadDatenbankStart(data: Dataset): Promise<Title[]> {
  * nur, wenn der Titel dort noch fehlt. Vorher holte jeder Titel außerhalb des Kalenders beide (Stand 08.10.2026).
  */
 export async function ladeTitelBestand(data: Dataset, id: number): Promise<void> {
+  if (data.ladeTitel) return data.ladeTitel(id)
   await loadAllTitles(data)
   if (!data.titleById.has(id)) await loadOhneSynchro(data)
 }
@@ -295,6 +300,12 @@ export function loadCartoons(data: Dataset): Promise<Title[]> {
 type OhneSynchroRoh = Omit<Title, 'slug' | 'keywords' | 'streams'>
 
 
+/** Der Adressvorsatz der Cover fehlt in der Datei — hier kommt er zurück, an genau einer Stelle. Siehe ANILIST_COVER_BASIS. */
+export function ergaenzeReihenCover(reihe: FranchiseMember[]): FranchiseMember[] {
+  for (const m of reihe) if (m.cover && !m.cover.startsWith('http')) m.cover = ANILIST_COVER_BASIS + m.cover
+  return reihe
+}
+
 /**
  * Welche Staffeln, Filme und Specials zu einer Reihe gehören.
  *
@@ -307,13 +318,7 @@ type OhneSynchroRoh = Omit<Title, 'slug' | 'keywords' | 'streams'>
 export function loadFranchises(): Promise<Franchises> {
   return gemerkt('franchises', () => loadJson<Franchises>('franchises.json')
     .then((reihen) => {
-      // Der Adressvorsatz der Cover fehlt in der Datei — hier kommt er zurück,
-      // an genau einer Stelle. Siehe ANILIST_COVER_BASIS.
-      for (const mitglieder of Object.values(reihen)) {
-        for (const m of mitglieder) {
-          if (m.cover && !m.cover.startsWith('http')) m.cover = ANILIST_COVER_BASIS + m.cover
-        }
-      }
+      Object.values(reihen).forEach(ergaenzeReihenCover)
       return reihen
     })
     , () => ({}) as Franchises)

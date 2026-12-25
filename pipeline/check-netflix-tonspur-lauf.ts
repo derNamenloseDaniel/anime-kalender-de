@@ -72,7 +72,7 @@ globalThis.fetch = async (url) => {
     for (let i = 0; i < anzahl; i++) {
       r = spawnSync(
         process.execPath,
-        ['--import', pathToFileURL(join(wurzel, 'node_modules/tsx/dist/esm/index.mjs')).href, '--import', pathToFileURL(stub).href, join(wurzel, 'pipeline/check-links.ts'), '--pause', '1', '--alter', '0'],
+        ['--import', pathToFileURL(join(wurzel, 'node_modules/tsx/dist/esm/index.mjs')).href, '--import', pathToFileURL(stub).href, join(wurzel, 'pipeline/check-links.ts'), '--abrufen', '--pause', '1', '--alter', '0'],
         { cwd: tmp, env: { ...process.env, AK_ROOT: tmp }, windowsHide: true, encoding: 'utf8', timeout: 60_000 },
       )
       if (r.status !== 0) break

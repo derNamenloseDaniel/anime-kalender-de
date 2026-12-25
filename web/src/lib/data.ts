@@ -8,7 +8,8 @@ import type { DiscAusgabe, GeschichteEintrag, Geschichten } from '@shared/types.
 import { gruppeVon } from '@shared/synopsis-gruppe.ts'
 import type { WochenDatei } from '@shared/wochen-datei.ts'
 import { DB_KACHEL_DATEI } from '@shared/datenbank-kacheln.ts'
-import { DB_KOPF_DATEI, type DatenbankKopf, type KopfZahlen } from '@shared/datenbank-kopf.ts'
+import { DB_KOPF_DATEI, kopfSeite, type DatenbankKopf, type KopfZahlen } from '@shared/datenbank-kopf.ts'
+import { todayIso } from '@shared/time.ts'
 import { SAISON_KOPF_DATEI, type SaisonKopf } from '@shared/saison-kopf.ts'
 import type { SaisonTag } from '@shared/saison.ts'
 import { KACHEL_DATEI } from '@shared/wochen-kacheln.ts'
@@ -96,17 +97,17 @@ export function loadWochenStart(): Promise<WochenStart> {
 /** Der Start der Datenbank: die ersten Karten der Vorgabe als kleiner Datensatz (`shared/datenbank-kopf.ts`) samt den Zahlen der ganzen Liste. */
 export interface DatenbankStart {
   data: Dataset
+  /** Der Tag, für den die Karten geordnet sind (`kopfSeite`): Bautag oder Folgetag. */
   stand: string
   gesamt: KopfZahlen
 }
 
 /** `datenbank-kopf.json` + `meta.json` statt der drei vollen Dateien, der Kachel-Datei und der Cartoons — für den Erstaufruf der Datenbank in der Vorgabe. */
 export function loadDatenbankKopfStart(): Promise<DatenbankStart> {
-  return gemerkt('dbKopfStart', () => Promise.all([loadJson<DatenbankKopf>(`${DB_KOPF_DATEI}.json`), loadMeta()]).then(([k, meta]) => ({
-    data: baueDataset(k.titles, k.releases, [], meta),
-    stand: k.stand,
-    gesamt: k.gesamt,
-  })))
+  return gemerkt('dbKopfStart', () => Promise.all([loadJson<DatenbankKopf>(`${DB_KOPF_DATEI}.json`), loadMeta()]).then(([k, meta]) => {
+    const seite = kopfSeite(k, todayIso())
+    return { data: baueDataset(seite.titles, k.releases, [], meta), stand: seite.stand, gesamt: seite.gesamt }
+  }))
 }
 
 /** Der Start der Saison: die Serien der laufenden Saison als kleiner Datensatz (`shared/saison-kopf.ts`); `data.teil` markiert ihn als Ausschnitt. */

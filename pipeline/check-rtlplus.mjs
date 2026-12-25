@@ -23,14 +23,18 @@
  * `robots.txt` erlaubt alles (`Allow: /`, geprüft am 23.08.2026); RTL+ bietet
  * sogar eigene Sitemaps an.
  *
- * Aufruf: node pipeline/check-rtlplus.mjs [--limit N] [--pause MS]
+ * Aufruf: npm run data:rtlplus -- [--limit N] [--pause MS]
  */
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { todayIso } from '../shared/time.ts'
+import { verlangeAbruf } from './lib/abruf-sperre.ts'
 
-const wurzel = resolve(dirname(fileURLToPath(import.meta.url)), '..')
+verlangeAbruf('npm run data:rtlplus')
+
+// AK_ROOT: Test-Kulisse (check-abruf-sperre.ts).
+const wurzel = process.env.AK_ROOT ?? resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const args = process.argv.slice(2)
 const zahl = (n, s) => {
   const i = args.indexOf(n)

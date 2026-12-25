@@ -55,7 +55,7 @@
  {
   "name": "K7 Sammler fragt ohne Handwege",
   "datei": "pipeline/check-youtube.mjs",
-  "zeile": 58,
+  "zeile": 61,
   "suche": "youtubeKandidaten(liste, handYoutubeWege(), bestand)",
   "ersetze": "youtubeKandidaten(liste, [], bestand)",
   "tests": ["npx tsx pipeline/check-youtube-kandidaten.ts",
@@ -80,7 +80,7 @@
  {
   "name": "K10 Sammler importiert youtube-kandidaten mit falscher Endung (lädt unter node nicht)",
   "datei": "pipeline/check-youtube.mjs",
-  "zeile": 37,
+  "zeile": 38,
   "suche": "from './lib/youtube-kandidaten.ts'",
   "ersetze": "from './lib/youtube-kandidaten.js'",
   "tests": ["npx tsx pipeline/check-youtube-sammler-node.ts"]
@@ -88,7 +88,7 @@
  {
   "name": "K11 Sammler importiert hand-youtube aus falscher Datei (lädt unter node nicht)",
   "datei": "pipeline/check-youtube.mjs",
-  "zeile": 38,
+  "zeile": 39,
   "suche": "from './lib/hand-youtube.ts'",
   "ersetze": "from './lib/hand-youtube-alt.ts'",
   "tests": ["npx tsx pipeline/check-youtube-sammler-node.ts"]
@@ -96,7 +96,7 @@
  {
   "name": "K12 Sammler ruft youtubeKandidaten nicht mehr auf (offen leer)",
   "datei": "pipeline/check-youtube.mjs",
-  "zeile": 58,
+  "zeile": 61,
   "suche": "const offen = youtubeKandidaten(liste, handYoutubeWege(), bestand)",
   "ersetze": "const offen = []",
   "tests": ["npx tsx pipeline/check-youtube-sammler-node.ts"]

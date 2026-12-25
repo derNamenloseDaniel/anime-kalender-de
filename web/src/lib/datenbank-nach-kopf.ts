@@ -25,6 +25,30 @@ export function ladeDatenbankCartoons(data: Dataset, kopfZuerst: boolean): Promi
   return (kopfZuerst ? nachKopfBild() : Promise.resolve()).then(() => loadCartoons(data))
 }
 
+/**
+ * Plant die großen Dateien bei offenem Panel: nach den Bildern der Liste, solange `liste` (die erste Seite aus der Kopfdatei) kommt. Kommt keine (andere Sortierung,
+ * Suche, veraltete Kopfdatei), gibt es keine Bilder, auf die zu warten wäre: Dann geht es sofort los. Vorher verstrich die ganze Frist von `plane` (6 s), die Liste
+ * kam nach der Ladefrist des Platzhalters (8 s), und der inzwischen gezeigte Fuß sprang (CLS 0,27). Hängt die Kopfdatei, bleibt es bei der Frist von `plane`.
+ */
+export function planeNachListe(liste: Promise<unknown> | undefined, los: () => void, plane: (los: () => void) => () => void): () => void {
+  let fertig = false
+  const einmal = (): void => {
+    if (fertig) return
+    fertig = true
+    los()
+  }
+  const abbau = plane(einmal)
+  void (liste ?? Promise.resolve()).then((k) => {
+    if (k || fertig) return
+    abbau()
+    einmal()
+  })
+  return () => {
+    fertig = true
+    abbau()
+  }
+}
+
 /** Die beiden Schalter der Datenbank, die ihre Vorgabe mitbestimmen (wie `DbSchalterLage` in `start-daten.ts`). */
 interface KopfListeSchalter {
   grouped: boolean

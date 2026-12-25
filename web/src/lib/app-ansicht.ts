@@ -6,7 +6,7 @@ import { loadDatenbankStart, loadOhneSynchro, type DatenbankStart, type Dataset 
 import { starteDatenbankLaden } from './datenbank-laden.ts'
 import { istVorgabe } from './datenbank-kopf-start.ts'
 import { ecchiZeigen } from './ecchi.ts'
-import { kopfBildZuerst, kopfListeMoeglich, ladeDatenbankCartoons, ladeDatenbankTitel, ladeKopfListe } from './datenbank-nach-kopf.ts'
+import { kopfBildZuerst, kopfListeMoeglich, ladeDatenbankCartoons, ladeDatenbankTitel, ladeKopfListe, planeNachListe } from './datenbank-nach-kopf.ts'
 import { erwarteGrosse } from './kopf-bild-signal.ts'
 import { planeNachladen } from './start-daten.ts'
 import { eventsFuerAnsichtGen, titelFuerAnsichtGen, type FilterState } from './filters.ts'
@@ -49,6 +49,10 @@ export function useNachladeTitel(data: Dataset | undefined, voll: Dataset | unde
   /* Steht die Datenbank erst aus der Kopfdatei (`data` ist ihr kleiner Datensatz), zeigt die Liste deren Karten, bis die Kachel-Datei da ist; nachgeladen wird erst,
      wenn der volle Datensatz steht (`start-daten.ts` plant das nach den Bildern der ersten Karten). */
   const nurKopf = !!dbStart && !voll && data === dbStart.data
+  /* Offenes Panel (`kopfZuerst`), Liste in der Vorgabe: Die erste Seite der Liste kommt aus der Kopfdatei statt aus `titles.json`; ihre Kachelbilder sind dann nicht mehr das,
+     was am Ende der großen Dateien hängt (N-640). `titles.json` folgt nach diesen Bildern und ersetzt die Liste (`starteDatenbankLaden`). */
+  const heute = kopfLage?.heute
+  const kopfListe = !!kopfLage && kopfListeMoeglich(route, kopfZuerst, { grouped: kopfLage.grouped, zeigeOhneSynchro })
   if (nurKopf && kopfMerk !== dbStart) setKopfMerk(dbStart)
   /* Die Datenbank startet aus der Kachel-Datei (`datenbank-laden.ts`); `titles.json`, Synonyme und Cartoons folgen, sobald die ersten Bilder da sind. Der Kalender führt nur die Titel mit Termin.
      Liegt ein Panel über der Liste (`kopfZuerst`), warten die großen Dateien zusätzlich auf dessen Kopfbild (N-442). */
@@ -60,11 +64,17 @@ export function useNachladeTitel(data: Dataset | undefined, voll: Dataset | unde
        `starteDatenbankLaden`); die Liste steht bis dahin aus der Kopfdatei (`kopfListe`, N-640), und `franchises.json` wartet mit (`erwarteGrosse`). */
     let cartoonsZumStart: Title[] | undefined
     const grosseFrei = kopfZuerst ? erwarteGrosse() : undefined
+    let aus = false
+    const liste = kopfListe && heute ? ladeKopfListe(heute) : undefined
+    void liste?.then((k) => {
+      if (!aus && k) setKopfMerk(k)
+    })
+    const nachBildern = (los: () => void) => planeNachladen(los, 'main img')
     const abbruch = starteDatenbankLaden({
       start: kopfZuerst ? undefined : () => Promise.all([loadDatenbankStart(data), ladeDatenbankCartoons(data, false)]).then(([kacheln, c]) => { cartoonsZumStart = c; return kacheln }),
       /* Die Synonyme kommen mit — erst danach gilt die volle Liste, damit die Suche sie kennt. */
       voll: () => ladeDatenbankTitel(data, kopfZuerst).catch(() => data.titles),
-      planen: (los) => planeNachladen(los, 'main img'),
+      planen: (los) => (kopfZuerst ? planeNachListe(liste, los, nachBildern) : nachBildern(los)),
       zeigeStart: (kacheln) => {
         if (cartoonsZumStart) setCartoons(cartoonsZumStart)
         setStartTitel(kacheln)
@@ -73,25 +83,11 @@ export function useNachladeTitel(data: Dataset | undefined, voll: Dataset | unde
       nachladenFrei: () => setNachladenFrei(true),
     })
     return () => {
+      aus = true
       abbruch()
       grosseFrei?.()
     }
-  }, [data, allTitles, route.view, kopfZuerst, nurKopf])
-
-  /* Offenes Panel (`kopfZuerst`), Liste in der Vorgabe: Die erste Seite der Liste kommt aus der Kopfdatei statt aus `titles.json`; ihre Kachelbilder sind dann nicht mehr das,
-     was am Ende der großen Dateien hängt (N-640). `titles.json` folgt nach diesen Bildern und ersetzt die Liste (`starteDatenbankLaden`). */
-  const heute = kopfLage?.heute
-  const kopfListe = !!kopfLage && kopfListeMoeglich(route, kopfZuerst, { grouped: kopfLage.grouped, zeigeOhneSynchro })
-  useEffect(() => {
-    if (!kopfListe || !heute || allTitles) return
-    let aus = false
-    ladeKopfListe(heute).then((k) => {
-      if (!aus && k) setKopfMerk(k)
-    })
-    return () => {
-      aus = true
-    }
-  }, [kopfListe, heute, allTitles])
+  }, [data, allTitles, route.view, kopfZuerst, nurKopf, kopfListe, heute])
 
   // Die Titel ohne Synchro kommen erst, wenn jemand sie sehen will — und dann genau einmal.
   useEffect(() => {

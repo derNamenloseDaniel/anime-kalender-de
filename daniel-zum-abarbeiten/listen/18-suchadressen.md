@@ -1,6 +1,6 @@
 # Suchadressen — welcher Titel steckt dahinter?
 
-_Stand 2026-12-24 · 11 offen_
+_Stand 2026-12-24 · 14 offen_
 
 Diese Verweise führten auf eine **Suche** statt auf eine Titelseite und sind
 deshalb von der Seite verschwunden. Was hier steht, ist die Frage danach, wo
@@ -23,11 +23,25 @@ hinter einem /dp/ kann eine DVD liegen.
 - aniSearch nennt: <https://www.amazon.de/dp/B0GYJGQQY5?tag=anisearch.de-21> — passt das?
 - **Antwort:** 
 
+## Die Biene Maja
+
+- Anbieter: **primevideo** · unser Titel 2571
+- war verlinkt als: <https://www.amazon.de/s?k=Die%20Biene%20Maja&i=instant-video>
+- aniSearch nennt: <https://www.amazon.de/exec/obidos/ASIN/B013PQII9K/anisearch.de-21/> — passt das?
+- **Antwort:** 
+
 ## Gunslinger Girl
 
 - Anbieter: **primevideo** · unser Titel 134
 - war verlinkt als: <https://www.amazon.de/s?k=Gunslinger%20Girl&i=instant-video>
 - aniSearch nennt: <https://www.amazon.de/dp/B0C8WS43WW?tag=anisearch.de-21> — passt das?
+- **Antwort:** 
+
+## Heidi
+
+- Anbieter: **primevideo** · unser Titel 2225
+- war verlinkt als: <https://www.amazon.de/s?k=Heidi&i=instant-video>
+- aniSearch nennt: <http://www.amazon.de/exec/obidos/ASIN/B00VQTD9DO/anisearch.de-21/> — passt das?
 - **Antwort:** 
 
 ## Motto To Love-Ru: Trouble
@@ -63,6 +77,14 @@ hinter einem /dp/ kann eine DVD liegen.
 - war verlinkt als: <https://www.amazon.de/s?k=Trinity%20Seven%3A%20Heavens%20Library%20%26%20Crimson%20Lord&i=instant-video>
 - aniSearch nennt: <https://www.amazon.de/dp/B0HFKQ7R7T?tag=anisearch.de-21> — passt das?
 - aniSearch nennt: <https://www.amazon.de/dp/B0CJQFN9QQ?tag=anisearch.de-21> — passt das?
+- **Antwort:** 
+
+## Wickie und die starken Männer
+
+- Anbieter: **primevideo** · unser Titel 2836
+- war verlinkt als: <https://www.amazon.de/s?k=Wickie%20und%20die%20starken%20M%C3%A4nner&i=instant-video>
+- aniSearch nennt: <https://www.amazon.de/exec/obidos/ASIN/B00WDK41O6/anisearch.de-21/> — passt das?
+- aniSearch nennt: <http://www.amazon.de/exec/obidos/ASIN/B00OL2YMHA/anisearch.de-21/> — passt das?
 - **Antwort:** 
 
 ## Wolf Girl & Black Prince

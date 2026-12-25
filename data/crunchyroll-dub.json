@@ -1,5 +1,5 @@
 {
-  "scrapedAt": "2026-12-24T17:01:50.441Z",
+  "scrapedAt": "2026-12-24T23:03:20.872Z",
   "serien": [
     {
       "url": "http://www.crunchyroll.com/de/a-place-further-than-the-universe",
@@ -21540,7 +21540,7 @@
       "seriesId": "GY5P48XEY",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-21",
+      "geprueftAm": "2026-12-25",
       "deutschImAngebot": true,
       "staffeln": [
         {
@@ -21548,9 +21548,167 @@
           "staffelId": "GRW4JP20Y",
           "folgen": 26,
           "kacheln": 26,
-          "deutsch": 0,
-          "fremd": 26,
-          "deutscheFassung": false
+          "deutsch": 26,
+          "fremd": 0,
+          "deutscheFassung": true,
+          "deutscheFolgen": [
+            {
+              "nummer": 1,
+              "guid": "GEVUZ4XW2",
+              "laufend": 1,
+              "verfuegbarAb": "2019-04-07T04:30:00Z"
+            },
+            {
+              "nummer": 2,
+              "guid": "G7PU4XM3E",
+              "laufend": 2,
+              "verfuegbarAb": "2019-04-14T04:30:00Z"
+            },
+            {
+              "nummer": 3,
+              "guid": "G9DUE1598",
+              "laufend": 3,
+              "verfuegbarAb": "2019-04-21T04:30:00Z"
+            },
+            {
+              "nummer": 4,
+              "guid": "G14U4W9V9",
+              "laufend": 4,
+              "verfuegbarAb": "2019-04-28T04:30:00Z"
+            },
+            {
+              "nummer": 5,
+              "guid": "GJWU259Q0",
+              "laufend": 5,
+              "verfuegbarAb": "2019-05-05T04:30:00Z"
+            },
+            {
+              "nummer": 6,
+              "guid": "GK9U35MWV",
+              "laufend": 6,
+              "verfuegbarAb": "2019-05-12T04:30:00Z"
+            },
+            {
+              "nummer": 7,
+              "guid": "GVWU0QW12",
+              "laufend": 7,
+              "verfuegbarAb": "2019-05-19T04:30:00Z"
+            },
+            {
+              "nummer": 8,
+              "guid": "G2XU08499",
+              "laufend": 8,
+              "verfuegbarAb": "2019-05-26T04:30:00Z"
+            },
+            {
+              "nummer": 9,
+              "guid": "GZ7UV029W",
+              "laufend": 9,
+              "verfuegbarAb": "2019-06-02T04:30:00Z"
+            },
+            {
+              "nummer": 10,
+              "guid": "GQJUGPVWD",
+              "laufend": 10,
+              "verfuegbarAb": "2019-06-09T04:30:00Z"
+            },
+            {
+              "nummer": 11,
+              "guid": "GWDU85E0K",
+              "laufend": 11,
+              "verfuegbarAb": "2019-06-16T04:30:00Z"
+            },
+            {
+              "nummer": 12,
+              "guid": "GG1U23410",
+              "laufend": 12,
+              "verfuegbarAb": "2019-06-23T04:30:00Z"
+            },
+            {
+              "nummer": 13,
+              "guid": "G7PU4XM8E",
+              "laufend": 13,
+              "verfuegbarAb": "2019-06-30T04:30:00Z"
+            },
+            {
+              "nummer": 14,
+              "guid": "GX9UQPJ20",
+              "laufend": 14,
+              "verfuegbarAb": "2019-07-07T04:30:00Z"
+            },
+            {
+              "nummer": 15,
+              "guid": "G14U4W959",
+              "laufend": 15,
+              "verfuegbarAb": "2019-07-14T04:30:00Z"
+            },
+            {
+              "nummer": 16,
+              "guid": "GN7UDP20M",
+              "laufend": 16,
+              "verfuegbarAb": "2019-07-21T04:30:00Z"
+            },
+            {
+              "nummer": 17,
+              "guid": "G50UZ7X3N",
+              "laufend": 17,
+              "verfuegbarAb": "2019-07-28T04:30:00Z"
+            },
+            {
+              "nummer": 18,
+              "guid": "GG1U234P2",
+              "laufend": 18,
+              "verfuegbarAb": "2019-08-04T04:30:00Z"
+            },
+            {
+              "nummer": 19,
+              "guid": "GEVUZ4XV0",
+              "laufend": 19,
+              "verfuegbarAb": "2019-08-11T04:30:00Z"
+            },
+            {
+              "nummer": 20,
+              "guid": "G9DUE15VK",
+              "laufend": 20,
+              "verfuegbarAb": "2019-08-18T04:30:00Z"
+            },
+            {
+              "nummer": 21,
+              "guid": "G4VUQE143",
+              "laufend": 21,
+              "verfuegbarAb": "2019-08-25T04:30:00Z"
+            },
+            {
+              "nummer": 22,
+              "guid": "GJWU259DX",
+              "laufend": 22,
+              "verfuegbarAb": "2019-09-01T04:30:00Z"
+            },
+            {
+              "nummer": 23,
+              "guid": "GK9U35MP5",
+              "laufend": 23,
+              "verfuegbarAb": "2019-09-08T04:30:00Z"
+            },
+            {
+              "nummer": 24,
+              "guid": "G31UX0WJG",
+              "laufend": 24,
+              "verfuegbarAb": "2019-09-15T04:30:00Z"
+            },
+            {
+              "nummer": 25,
+              "guid": "G2XU084PD",
+              "laufend": 25,
+              "verfuegbarAb": "2019-09-22T04:30:00Z"
+            },
+            {
+              "nummer": 26,
+              "guid": "G8WUN4GQG",
+              "laufend": 26,
+              "verfuegbarAb": "2019-09-29T04:30:00Z"
+            }
+          ]
         },
         {
           "name": "Demon Slayer: Kimetsu no Yaiba Mugen Train Arc",
@@ -26242,7 +26400,7 @@
       "seriesId": "GY5P48XEY",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-21",
+      "geprueftAm": "2026-12-25",
       "deutschImAngebot": true,
       "staffeln": [
         {
@@ -26250,9 +26408,167 @@
           "staffelId": "GRW4JP20Y",
           "folgen": 26,
           "kacheln": 26,
-          "deutsch": 0,
-          "fremd": 26,
-          "deutscheFassung": false
+          "deutsch": 26,
+          "fremd": 0,
+          "deutscheFassung": true,
+          "deutscheFolgen": [
+            {
+              "nummer": 1,
+              "guid": "GEVUZ4XW2",
+              "laufend": 1,
+              "verfuegbarAb": "2019-04-07T04:30:00Z"
+            },
+            {
+              "nummer": 2,
+              "guid": "G7PU4XM3E",
+              "laufend": 2,
+              "verfuegbarAb": "2019-04-14T04:30:00Z"
+            },
+            {
+              "nummer": 3,
+              "guid": "G9DUE1598",
+              "laufend": 3,
+              "verfuegbarAb": "2019-04-21T04:30:00Z"
+            },
+            {
+              "nummer": 4,
+              "guid": "G14U4W9V9",
+              "laufend": 4,
+              "verfuegbarAb": "2019-04-28T04:30:00Z"
+            },
+            {
+              "nummer": 5,
+              "guid": "GJWU259Q0",
+              "laufend": 5,
+              "verfuegbarAb": "2019-05-05T04:30:00Z"
+            },
+            {
+              "nummer": 6,
+              "guid": "GK9U35MWV",
+              "laufend": 6,
+              "verfuegbarAb": "2019-05-12T04:30:00Z"
+            },
+            {
+              "nummer": 7,
+              "guid": "GVWU0QW12",
+              "laufend": 7,
+              "verfuegbarAb": "2019-05-19T04:30:00Z"
+            },
+            {
+              "nummer": 8,
+              "guid": "G2XU08499",
+              "laufend": 8,
+              "verfuegbarAb": "2019-05-26T04:30:00Z"
+            },
+            {
+              "nummer": 9,
+              "guid": "GZ7UV029W",
+              "laufend": 9,
+              "verfuegbarAb": "2019-06-02T04:30:00Z"
+            },
+            {
+              "nummer": 10,
+              "guid": "GQJUGPVWD",
+              "laufend": 10,
+              "verfuegbarAb": "2019-06-09T04:30:00Z"
+            },
+            {
+              "nummer": 11,
+              "guid": "GWDU85E0K",
+              "laufend": 11,
+              "verfuegbarAb": "2019-06-16T04:30:00Z"
+            },
+            {
+              "nummer": 12,
+              "guid": "GG1U23410",
+              "laufend": 12,
+              "verfuegbarAb": "2019-06-23T04:30:00Z"
+            },
+            {
+              "nummer": 13,
+              "guid": "G7PU4XM8E",
+              "laufend": 13,
+              "verfuegbarAb": "2019-06-30T04:30:00Z"
+            },
+            {
+              "nummer": 14,
+              "guid": "GX9UQPJ20",
+              "laufend": 14,
+              "verfuegbarAb": "2019-07-07T04:30:00Z"
+            },
+            {
+              "nummer": 15,
+              "guid": "G14U4W959",
+              "laufend": 15,
+              "verfuegbarAb": "2019-07-14T04:30:00Z"
+            },
+            {
+              "nummer": 16,
+              "guid": "GN7UDP20M",
+              "laufend": 16,
+              "verfuegbarAb": "2019-07-21T04:30:00Z"
+            },
+            {
+              "nummer": 17,
+              "guid": "G50UZ7X3N",
+              "laufend": 17,
+              "verfuegbarAb": "2019-07-28T04:30:00Z"
+            },
+            {
+              "nummer": 18,
+              "guid": "GG1U234P2",
+              "laufend": 18,
+              "verfuegbarAb": "2019-08-04T04:30:00Z"
+            },
+            {
+              "nummer": 19,
+              "guid": "GEVUZ4XV0",
+              "laufend": 19,
+              "verfuegbarAb": "2019-08-11T04:30:00Z"
+            },
+            {
+              "nummer": 20,
+              "guid": "G9DUE15VK",
+              "laufend": 20,
+              "verfuegbarAb": "2019-08-18T04:30:00Z"
+            },
+            {
+              "nummer": 21,
+              "guid": "G4VUQE143",
+              "laufend": 21,
+              "verfuegbarAb": "2019-08-25T04:30:00Z"
+            },
+            {
+              "nummer": 22,
+              "guid": "GJWU259DX",
+              "laufend": 22,
+              "verfuegbarAb": "2019-09-01T04:30:00Z"
+            },
+            {
+              "nummer": 23,
+              "guid": "GK9U35MP5",
+              "laufend": 23,
+              "verfuegbarAb": "2019-09-08T04:30:00Z"
+            },
+            {
+              "nummer": 24,
+              "guid": "G31UX0WJG",
+              "laufend": 24,
+              "verfuegbarAb": "2019-09-15T04:30:00Z"
+            },
+            {
+              "nummer": 25,
+              "guid": "G2XU084PD",
+              "laufend": 25,
+              "verfuegbarAb": "2019-09-22T04:30:00Z"
+            },
+            {
+              "nummer": 26,
+              "guid": "G8WUN4GQG",
+              "laufend": 26,
+              "verfuegbarAb": "2019-09-29T04:30:00Z"
+            }
+          ]
         },
         {
           "name": "Demon Slayer: Kimetsu no Yaiba Mugen Train Arc",
@@ -76322,7 +76638,7 @@
       "seriesId": "GY5P48XEY",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-21",
+      "geprueftAm": "2026-12-25",
       "deutschImAngebot": true,
       "staffeln": [
         {
@@ -76330,9 +76646,167 @@
           "staffelId": "GRW4JP20Y",
           "folgen": 26,
           "kacheln": 26,
-          "deutsch": 0,
-          "fremd": 26,
-          "deutscheFassung": false
+          "deutsch": 26,
+          "fremd": 0,
+          "deutscheFassung": true,
+          "deutscheFolgen": [
+            {
+              "nummer": 1,
+              "guid": "GEVUZ4XW2",
+              "laufend": 1,
+              "verfuegbarAb": "2019-04-07T04:30:00Z"
+            },
+            {
+              "nummer": 2,
+              "guid": "G7PU4XM3E",
+              "laufend": 2,
+              "verfuegbarAb": "2019-04-14T04:30:00Z"
+            },
+            {
+              "nummer": 3,
+              "guid": "G9DUE1598",
+              "laufend": 3,
+              "verfuegbarAb": "2019-04-21T04:30:00Z"
+            },
+            {
+              "nummer": 4,
+              "guid": "G14U4W9V9",
+              "laufend": 4,
+              "verfuegbarAb": "2019-04-28T04:30:00Z"
+            },
+            {
+              "nummer": 5,
+              "guid": "GJWU259Q0",
+              "laufend": 5,
+              "verfuegbarAb": "2019-05-05T04:30:00Z"
+            },
+            {
+              "nummer": 6,
+              "guid": "GK9U35MWV",
+              "laufend": 6,
+              "verfuegbarAb": "2019-05-12T04:30:00Z"
+            },
+            {
+              "nummer": 7,
+              "guid": "GVWU0QW12",
+              "laufend": 7,
+              "verfuegbarAb": "2019-05-19T04:30:00Z"
+            },
+            {
+              "nummer": 8,
+              "guid": "G2XU08499",
+              "laufend": 8,
+              "verfuegbarAb": "2019-05-26T04:30:00Z"
+            },
+            {
+              "nummer": 9,
+              "guid": "GZ7UV029W",
+              "laufend": 9,
+              "verfuegbarAb": "2019-06-02T04:30:00Z"
+            },
+            {
+              "nummer": 10,
+              "guid": "GQJUGPVWD",
+              "laufend": 10,
+              "verfuegbarAb": "2019-06-09T04:30:00Z"
+            },
+            {
+              "nummer": 11,
+              "guid": "GWDU85E0K",
+              "laufend": 11,
+              "verfuegbarAb": "2019-06-16T04:30:00Z"
+            },
+            {
+              "nummer": 12,
+              "guid": "GG1U23410",
+              "laufend": 12,
+              "verfuegbarAb": "2019-06-23T04:30:00Z"
+            },
+            {
+              "nummer": 13,
+              "guid": "G7PU4XM8E",
+              "laufend": 13,
+              "verfuegbarAb": "2019-06-30T04:30:00Z"
+            },
+            {
+              "nummer": 14,
+              "guid": "GX9UQPJ20",
+              "laufend": 14,
+              "verfuegbarAb": "2019-07-07T04:30:00Z"
+            },
+            {
+              "nummer": 15,
+              "guid": "G14U4W959",
+              "laufend": 15,
+              "verfuegbarAb": "2019-07-14T04:30:00Z"
+            },
+            {
+              "nummer": 16,
+              "guid": "GN7UDP20M",
+              "laufend": 16,
+              "verfuegbarAb": "2019-07-21T04:30:00Z"
+            },
+            {
+              "nummer": 17,
+              "guid": "G50UZ7X3N",
+              "laufend": 17,
+              "verfuegbarAb": "2019-07-28T04:30:00Z"
+            },
+            {
+              "nummer": 18,
+              "guid": "GG1U234P2",
+              "laufend": 18,
+              "verfuegbarAb": "2019-08-04T04:30:00Z"
+            },
+            {
+              "nummer": 19,
+              "guid": "GEVUZ4XV0",
+              "laufend": 19,
+              "verfuegbarAb": "2019-08-11T04:30:00Z"
+            },
+            {
+              "nummer": 20,
+              "guid": "G9DUE15VK",
+              "laufend": 20,
+              "verfuegbarAb": "2019-08-18T04:30:00Z"
+            },
+            {
+              "nummer": 21,
+              "guid": "G4VUQE143",
+              "laufend": 21,
+              "verfuegbarAb": "2019-08-25T04:30:00Z"
+            },
+            {
+              "nummer": 22,
+              "guid": "GJWU259DX",
+              "laufend": 22,
+              "verfuegbarAb": "2019-09-01T04:30:00Z"
+            },
+            {
+              "nummer": 23,
+              "guid": "GK9U35MP5",
+              "laufend": 23,
+              "verfuegbarAb": "2019-09-08T04:30:00Z"
+            },
+            {
+              "nummer": 24,
+              "guid": "G31UX0WJG",
+              "laufend": 24,
+              "verfuegbarAb": "2019-09-15T04:30:00Z"
+            },
+            {
+              "nummer": 25,
+              "guid": "G2XU084PD",
+              "laufend": 25,
+              "verfuegbarAb": "2019-09-22T04:30:00Z"
+            },
+            {
+              "nummer": 26,
+              "guid": "G8WUN4GQG",
+              "laufend": 26,
+              "verfuegbarAb": "2019-09-29T04:30:00Z"
+            }
+          ]
         },
         {
           "name": "Demon Slayer: Kimetsu no Yaiba Mugen Train Arc",

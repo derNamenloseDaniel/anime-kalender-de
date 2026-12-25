@@ -4434,6 +4434,10 @@
       "am": "2026-12-24",
       "vorschlaege": 1
     },
+    "1089249": {
+      "am": "2026-12-25",
+      "vorschlaege": 4
+    },
     "1089273": {
       "am": "2026-12-24",
       "vorschlaege": 2
@@ -4473,6 +4477,16 @@
       "am": "2026-12-25",
       "vorschlaege": 0,
       "grund": "nur bestehende Verfügbarkeit bei Crunchyroll/Netflix genannt, kein neuer Termin"
+    },
+    "1089405": {
+      "am": "2026-12-25",
+      "vorschlaege": 0,
+      "grund": "nur japanischer Markt (Fast-Food-Aktion)"
+    },
+    "1089433": {
+      "am": "2026-12-25",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
     }
   },
   "vorschlaege": [
@@ -32598,6 +32612,102 @@
       "artikelId": "1089130",
       "artikel": "Titelsong des »Apothekerin«-Films sorgt für historischen Rekord",
       "quelle": "https://www.anime2you.de/news/1089130/apothekerin-film-titelsong-historischer-rekord/",
+      "veroeffentlicht": "2026-12-25",
+      "gelesenAm": "2026-12-25"
+    },
+    {
+      "titel": "Naruto Shippuden",
+      "zitat": "6. Januar: »Naruto Shippuden« – Staffel 6 Episoden: 65 (Folge 284 bis 348) Sprache: Deutsch, Japanisch (UT)",
+      "art": "start",
+      "sprache": "deutsch+omu",
+      "plattform": "disneyplus",
+      "datum": "2027-01-06",
+      "uhrzeit": null,
+      "anbieter": "Disney+",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "284–348",
+      "unsicher": null,
+      "wochentag": "Mittwoch",
+      "warnungen": [
+        "anbieter „Disney+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „disney+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1089249",
+      "artikel": "Disney+ kündigt vier Anime-Neuzugänge für Januar 2027 an",
+      "quelle": "https://www.anime2you.de/news/1089249/disney-plus-vier-januar-2027-neuzugaenge/",
+      "veroeffentlicht": "2026-12-25",
+      "gelesenAm": "2026-12-25"
+    },
+    {
+      "titel": "Though I Am an Inept Villainess",
+      "zitat": "10. Januar: »Though I Am an Inept Villainess« – Part 2 Episoden: Noch nicht bekannt Sprache: Japanisch (UT)",
+      "art": "start",
+      "sprache": "omu",
+      "plattform": "disneyplus",
+      "datum": "2027-01-10",
+      "uhrzeit": null,
+      "anbieter": "Disney+",
+      "sender": null,
+      "wochentage": "Sonntag",
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Sonntag",
+      "warnungen": [
+        "anbieter „Disney+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „disney+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1089249",
+      "artikel": "Disney+ kündigt vier Anime-Neuzugänge für Januar 2027 an",
+      "quelle": "https://www.anime2you.de/news/1089249/disney-plus-vier-januar-2027-neuzugaenge/",
+      "veroeffentlicht": "2026-12-25",
+      "gelesenAm": "2026-12-25"
+    },
+    {
+      "titel": "Gachiakuta",
+      "zitat": "18. Januar: »Gachiakuta« – Part 2 Episoden: 13 bis 24 (komplett) Sprache: Deutsch, Japanisch (UT)",
+      "art": "start",
+      "sprache": "deutsch+omu",
+      "plattform": "disneyplus",
+      "datum": "2027-01-18",
+      "uhrzeit": null,
+      "anbieter": "Disney+",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "13–24",
+      "unsicher": null,
+      "wochentag": "Montag",
+      "warnungen": [
+        "anbieter „Disney+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „disney+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1089249",
+      "artikel": "Disney+ kündigt vier Anime-Neuzugänge für Januar 2027 an",
+      "quelle": "https://www.anime2you.de/news/1089249/disney-plus-vier-januar-2027-neuzugaenge/",
+      "veroeffentlicht": "2026-12-25",
+      "gelesenAm": "2026-12-25"
+    },
+    {
+      "titel": "The Fable",
+      "zitat": "TBA: »The Fable« – Staffel 2 Episoden: Noch nicht bekannt Sprache: Japanisch (UT) Hinweis: Deutschland-Start am 9. Januar 2027 noch unbestätigt",
+      "art": "start",
+      "sprache": "omu",
+      "plattform": "disneyplus",
+      "datum": "2027-01-09",
+      "uhrzeit": null,
+      "anbieter": "Disney+",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": "Artikel nennt 9. Januar 2027 als Deutschland-Start, aber ausdrücklich als noch unbestätigt.",
+      "wochentag": "Samstag",
+      "warnungen": [
+        "anbieter „Disney+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „disney+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1089249",
+      "artikel": "Disney+ kündigt vier Anime-Neuzugänge für Januar 2027 an",
+      "quelle": "https://www.anime2you.de/news/1089249/disney-plus-vier-januar-2027-neuzugaenge/",
       "veroeffentlicht": "2026-12-25",
       "gelesenAm": "2026-12-25"
     }

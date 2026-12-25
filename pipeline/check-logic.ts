@@ -5072,11 +5072,11 @@ console.log('\nPrime: ein Handbeleg gilt seiner Adresse:')
     pruefe('tv.de: dieselbe Sendung mit dem alten Markup „tw-flex" wird weiter erkannt', tvDeSendungen(alt, '2026-10-09').length === 1)
   }
   pruefe('Wochenprogramm: der neueste Artikel gilt nach Datum in der Adresse, nicht nach Text (Sommer 7/6 vor Herbst 10/5)', neuesterWochenartikel(['https://x/2026/7/6/crunchyroll-wochenprogramm-sommer-2026', 'https://x/2026/10/5/crunchyroll-wochenprogramm-herbst-2026', 'https://x/ohne-datum']) === 'https://x/2026/10/5/crunchyroll-wochenprogramm-herbst-2026' && neuesterWochenartikel([]) === undefined)
-  pruefe('Wochenprogramm: Monat ausgeschrieben', wocheAus(ueberschrift('vom 21. bis 27. September'), 2026) === '2026-09-21')
-  pruefe('Wochenprogramm: kurze Zahlen', wocheAus(ueberschrift('vom 28.9. bis 4.10.'), 2026) === '2026-09-28')
-  pruefe('Wochenprogramm: gemischt', wocheAus(ueberschrift('vom 28. September bis 4.10.'), 2026) === '2026-09-28')
-  pruefe('Wochenprogramm: Jahreswechsel', wocheAus(ueberschrift('vom 29. Dezember bis 4. Januar'), 2026) === '2025-12-29')
-  pruefe('Wochenprogramm: unlesbar bleibt unlesbar', wocheAus('Wochenprogramm ohne Datum', 2026) === null)
+  pruefe('Wochenprogramm: Monat ausgeschrieben', wocheAus(ueberschrift('vom 21. bis 27. September'), 2026, '2026-09-28') === '2026-09-21')
+  pruefe('Wochenprogramm: kurze Zahlen', wocheAus(ueberschrift('vom 28.9. bis 4.10.'), 2026, '2026-09-28') === '2026-09-28')
+  pruefe('Wochenprogramm: gemischt', wocheAus(ueberschrift('vom 28. September bis 4.10.'), 2026, '2026-09-28') === '2026-09-28')
+  pruefe('Wochenprogramm: Jahreswechsel', wocheAus(ueberschrift('vom 29. Dezember bis 4. Januar'), 2026, '2026-01-02') === '2025-12-29')
+  pruefe('Wochenprogramm: unlesbar bleibt unlesbar', wocheAus('Wochenprogramm ohne Datum', 2026, '2026-09-28') === null)
 }
 /* Crunchyroll-Folgendaten ergänzen einen Wochentermin nur über einen eindeutig passenden Block (16.09.2026). */
 {

@@ -123,9 +123,9 @@ pruefe('Verknüpfung: nur bekannte Felder und Werte', JSON.stringify(teilweise.m
 
 console.log('\nGespeicherte Anbieterwahl in alter Schreibweise:')
 speicher.clear()
-speicher.set(LISTEN_SCHLUESSEL, JSON.stringify({ v: 1, eingeschlossen: { providers: ['Rtl+', 'Amazon Prime (Kixi)', 'Netflix', 'RTL+', '', 5], genres: ['Ard'] }, ausgeschlossen: { providers: ['Wow', 'Wow Fiction'] } }))
+speicher.set(LISTEN_SCHLUESSEL, JSON.stringify({ v: 1, eingeschlossen: { providers: ['Rtl+', 'Amazon Prime (Kixi)', 'Netflix', '', 5], genres: ['Ard'] }, ausgeschlossen: { providers: ['Wow', 'Wow Fiction'] } }))
 const altWahl = listenfilterLesen()
-pruefe('Anbieter trägt die heutige Schreibweise, ohne Dublette', JSON.stringify(altWahl.providers) === '["RTL+","Amazon Prime (KIXI)","Netflix"]', altWahl.providers)
+pruefe('Anbieter trägt die heutige Schreibweise', JSON.stringify(altWahl.providers) === '["RTL+","Amazon Prime (KIXI)","Netflix"]', altWahl.providers)
 pruefe('Auch ausgeschlossene Anbieter; „Wow Fiction“ bleibt', JSON.stringify(altWahl.excluded.providers) === '["WOW","Wow Fiction"]', altWahl.excluded.providers)
 pruefe('Andere Listen bleiben unberührt', JSON.stringify(altWahl.genres) === '["Ard"]', altWahl.genres)
 

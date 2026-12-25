@@ -1,15 +1,14 @@
 {
- "erzeugtAm": "2026-12-25T15:33:33.340Z",
+ "erzeugtAm": "2026-12-25T18:01:40.144Z",
  "anbieter": [
   {
    "name": "Amazon",
    "plattform": "primevideo",
-   "gemeldet": 1054,
-   "gesamt": 1069,
-   "offen": 15,
-   "ohneSeite": 3,
+   "gemeldet": 1055,
+   "gesamt": 1071,
+   "offen": 16,
+   "ohneSeite": 2,
    "suchAdressen": [
-    "https://www.amazon.de/s?k=Heidi%2C%20Girl%20of%20the%20Alps&i=instant-video",
     "https://www.amazon.de/s?k=The%20Birth%20Of%20Kitaro%20-%20Das%20Geheimnis%20von%20Gegege&i=instant-video",
     "https://www.amazon.de/s?k=Black%20Butler&i=instant-video"
    ],
@@ -74,6 +73,10 @@
     {
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.a91edae6-6d15-43a2-b5cc-a9a417105282",
      "titel": "Ikki Tousen: Dragon Girls (Battle Vixens: Ikki Tousen)"
+    },
+    {
+     "url": "https://www.amazon.de/gp/video/detail/B0HTX8ZDM6",
+     "titel": "Heidi (Heidi, Girl of the Alps)"
     },
     {
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.44b69da7-d905-017f-c691-54059237c2a9",
@@ -274,9 +277,9 @@
   {
    "name": "Netflix",
    "plattform": "netflix",
-   "gemeldet": 798,
-   "gesamt": 925,
-   "offen": 127,
+   "gemeldet": 796,
+   "gesamt": 920,
+   "offen": 124,
    "ohneSeite": 13,
    "ziel": "https://www.netflix.com/title/81608820",
    "ziele": [
@@ -296,10 +299,11 @@
      ]
     },
     {
-     "url": "https://www.netflix.com/title/81663323",
-     "titel": "Blue Box",
+     "url": "https://www.netflix.com/title/81054853",
+     "titel": "Cyberpunk: Edgerunners",
+     "seit": "2026-11-07",
      "staffeln": [
-      2
+      1
      ]
     },
     {
@@ -325,23 +329,6 @@
      "seit": "2026-10-10",
      "staffeln": [
       1
-     ]
-    },
-    {
-     "url": "https://www.netflix.com/title/83185761",
-     "titel": "Grotesqqque"
-    },
-    {
-     "url": "https://www.netflix.com/title/80135674",
-     "titel": "My Hero Academia",
-     "seit": "2026-09-29",
-     "staffeln": [
-      2,
-      3,
-      4,
-      5,
-      6,
-      8
      ]
     },
     {
@@ -372,14 +359,6 @@
      "staffeln": [
       3,
       4
-     ]
-    },
-    {
-     "url": "https://www.netflix.com/title/80175351",
-     "titel": "Kakegurui: Das Leben ist ein Spiel",
-     "seit": "2026-10-25",
-     "staffeln": [
-      2
      ]
     },
     {
@@ -691,6 +670,18 @@
      ]
     },
     {
+     "url": "https://www.netflix.com/title/80135674",
+     "titel": "My Hero Academia",
+     "seit": "2026-08-22",
+     "staffeln": [
+      2,
+      4,
+      5,
+      6,
+      7
+     ]
+    },
+    {
      "url": "https://www.netflix.com/title/80174608",
      "titel": "Love, Death & Robots",
      "staffeln": [
@@ -893,17 +884,12 @@
   {
    "name": "Disney+",
    "plattform": "disneyplus",
-   "gemeldet": 211,
+   "gemeldet": 214,
    "gesamt": 265,
-   "offen": 54,
+   "offen": 51,
    "ohneSeite": 12,
-   "ziel": "https://www.disneyplus.com/browse/entity-133d6369-075f-44ab-ae24-d4781a291d3b",
+   "ziel": "https://www.disneyplus.com/browse/entity-27cceaed-30a3-4922-8a7e-36393f00658a",
    "ziele": [
-    {
-     "url": "https://www.disneyplus.com/browse/entity-133d6369-075f-44ab-ae24-d4781a291d3b",
-     "titel": "Marvel's Spider-Man' Origin Short",
-     "hinweis": "Staffeln unklar: TMDB zählt 6 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
     {
      "url": "https://www.disneyplus.com/browse/entity-27cceaed-30a3-4922-8a7e-36393f00658a",
      "titel": "Goldie & Bear",
@@ -913,15 +899,6 @@
      "url": "https://www.disneyplus.com/browse/entity-b7115365-988a-4ffc-b4d3-8f4d9f4ea616",
      "titel": "Randy Cunningham - Der Ninja aus der 9. Klasse",
      "hinweis": "Staffeln unklar: TMDB zählt 100 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/de-de/browse/entity-f81ee1cb-3794-4631-a8ff-adcf2c10e1f5",
-     "titel": "Disney Twisted-Wonderland: Die Serie - Episode of Savanaclaw"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-d45b72d4-3c8d-4961-960a-c0c182890189",
-     "titel": "Tokyo Revengers: War of the Three Titans",
-     "seit": "2026-12-24"
     },
     {
      "url": "https://www.disneyplus.com/browse/entity-dc471806-a107-436c-9bec-0e4455c7249c",
@@ -1009,7 +986,7 @@
      "hinweis": "Staffeln unklar: TMDB zählt 106 Folgen insgesamt, der Anbieter kann sie anders schneiden"
     }
    ],
-   "naechster": "Marvel's Spider-Man' Origin Short",
+   "naechster": "Goldie & Bear",
    "bekannt": {
     "bc2dae95-23e6-45dc-8177-066425b10fa0": 57,
     "6g48QKlgQdWK": 51,
@@ -1028,12 +1005,12 @@
     "7I31jGPKAwz5": 13,
     "6985037f-9614-48e7-91f3-ca8a4d7428bb": 12,
     "14f5d468-38b2-4d4b-97ed-649e6c3ba4c8": 12,
-    "d45b72d4-3c8d-4961-960a-c0c182890189": 2,
     "eb5b776f-8162-491a-9aca-c1e9b56729e5": 12,
     "8019edc8-5f73-4c70-88eb-02ea35f724d4": 12,
     "0113d236-c3a2-4098-a663-bdb5979bfb74": 12,
     "38cebadb-e808-47aa-8223-181fc1416ec1": 9,
     "21240dd9-5fb4-4334-be13-687a6bd230f7": 12,
+    "f81ee1cb-3794-4631-a8ff-adcf2c10e1f5": 1,
     "79a3e335-2acc-408e-a942-1b0bac47d952": 11,
     "4LgC0zEd5JEx": 9,
     "8cc06990-0faf-4a7e-ac1f-fb74cb4b9286": 23,
@@ -1044,24 +1021,20 @@
    "name": "Suchadressen",
    "plattform": "suchadressen",
    "gemeldet": 0,
-   "gesamt": 2,
-   "offen": 2,
+   "gesamt": 1,
+   "offen": 1,
    "titel": 0,
-   "ohneSeite": 2,
+   "ohneSeite": 1,
    "ziel": "https://crunchyroll.com",
    "ziele": [
     {
      "url": "https://crunchyroll.com",
      "titel": "Magical Buffs: The Support Caster Is Stronger Than He Realized!"
-    },
-    {
-     "url": "https://www.amazon.de/s?k=Heidi%2C%20Girl%20of%20the%20Alps&i=instant-video",
-     "titel": "Heidi"
     }
    ],
    "naechster": "Magical Buffs: The Support Caster Is Stronger Than He Realized!",
    "hinweis": "Suchadressen ohne Titelseite: den richtigen Treffer beim Anbieter heraussuchen",
-   "ungeklaert": 11
+   "ungeklaert": 12
   }
  ]
 }

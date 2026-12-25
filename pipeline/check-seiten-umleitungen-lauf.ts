@@ -62,10 +62,15 @@ try {
   pruefe('jede bekannte Plattform hat ihre Datei', ['aniverse', 'netflix', 'wow'].every((p) => existsSync(join(kulisse, 'dist/data/feeds', `platform-${p}.ics`))))
 
   /* Ohne Umzugsdateien, Rohdaten und meta.json (ein frischer Bestand) baut die Seite trotzdem. */
-  for (const weg of ['data/cartoon-umzug.json', 'data/cartoons.json', 'data/cartoon-alte-adressen.json', 'public/data/meta.json']) rmSync(join(kulisse, weg))
-  schreibe('dist/index.html', '<html><head><!-- social:start --><!-- social:end --></head><body><div id="root"></div></body></html>')
-  const ohne = bauen()
-  pruefe('ohne die Dateien: Seitenbau läuft durch', ohne.status === 0 && ohne.stdout.includes('Weiterleitungen:'), ohne.stderr.slice(-600))
+  for (const [name, fehlend] of [
+    ['Rohdaten, frühere Adressen und meta.json', ['data/cartoons.json', 'data/cartoon-alte-adressen.json', 'public/data/meta.json']],
+    ['Umzugsliste', ['data/cartoon-umzug.json']],
+  ] as const) {
+    for (const weg of fehlend) rmSync(join(kulisse, weg))
+    schreibe('dist/index.html', '<html><head><!-- social:start --><!-- social:end --></head><body><div id="root"></div></body></html>')
+    const ohne = bauen()
+    pruefe(`ohne ${name}: Seitenbau läuft durch`, ohne.status === 0 && ohne.stdout.includes('Weiterleitungen:'), ohne.stderr.slice(-600))
+  }
 } finally {
   rmSync(kulisse, { recursive: true, force: true })
 }

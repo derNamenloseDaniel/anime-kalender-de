@@ -56,6 +56,9 @@ const flach = cr.replaceAll('\r\n ', '')
 pruefe('Plattform-Feed: Stempel des Baus und Link mit der eigenen Kennung', flach.includes('DTSTAMP:20990101T000000Z') && flach.includes('Details: https://anime-kalender.de/t/1/'), flach)
 pruefe('Feed mit Termin bleibt ohne Zeitzone', zeilen(cr, 'BEGIN:VEVENT') === 1 && zeilen(cr, 'BEGIN:VTIMEZONE') === 0, cr)
 
+const alle = lies(feeds, 'all.ics').replaceAll('\r\n ', '')
+pruefe('all.ics: Name, Stempel des Baus und Link mit der eigenen Kennung', alle.includes('X-WR-CALNAME:Anime-Kalender DE\r\n') && alle.includes('DTSTAMP:20990101T000000Z') && alle.includes('Details: https://anime-kalender.de/t/1/'), alle)
+
 baue([ev], ['unbekannt'])
 pruefe('eine angebotene Plattform bekommt immer ihre Datei', gueltig(lies(feeds, 'platform-unbekannt.ics')))
 

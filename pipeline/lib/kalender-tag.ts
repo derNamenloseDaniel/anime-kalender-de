@@ -8,3 +8,18 @@ export function istKalenderTag(jahr: number, monat: number, tag: number): boolea
   /* Jahr und Tag genügen: ein Monat außerhalb 1–12 wechselt das Jahr, ein Tag außerhalb des Monats (0, 31. Feb., 32) wechselt den Tag. */
   return d.getUTCFullYear() === jahr && d.getUTCDate() === tag
 }
+
+/** Liegt ein genannter Monat weiter als so viele Monate nach dem Artikel, ist er schon vorbei: nur Januar (November, Dezember) und Februar (Dezember). */
+const VORAUS_MONATE = 9
+
+/**
+ * Jahr zu einem Monat, den ein Artikel ohne Jahr nennt: das der Veröffentlichung; nennt ein Dezember-Artikel den Januar, das nächste. Nennt ein
+ * Januar-Artikel den Dezember („Start: 28. Dezember“, „ab sofort verfügbar“), das vorige; bis zum 25.12.2026 wurde daraus ein Termin elf Monate voraus.
+ * `frist`: Das Datum ist ein Ende („Verfügbar bis 31. Dezember“) und liegt nie vor dem Artikel.
+ */
+export function jahrOhneAngabe(monat: number, veroeffentlicht: string, frist = false): number {
+  const jahr = Number(veroeffentlicht.slice(0, 4))
+  const voraus = monat - Number(veroeffentlicht.slice(5, 7))
+  if (voraus < -6) return jahr + 1
+  return voraus > VORAUS_MONATE && !frist ? jahr - 1 : jahr
+}

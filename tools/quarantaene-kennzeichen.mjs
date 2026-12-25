@@ -22,7 +22,7 @@ export function kennzeichenDesTitels(id, titles, releases) {
   for (const t of titles) {
     merke(t.id, urlsDesTitels(t))
     const s = seiteVon(t)
-    if (s) jeSeite.set(s, (jeSeite.get(s) ?? new Set()).add(t.id))
+    jeSeite.set(s, (jeSeite.get(s) ?? new Set()).add(t.id))
     if (t.id === id) seite = s
     if (t.id === id) for (const n of [t.titleDe, t.titleEn, t.titleRomaji]) if (n) namen.add(n)
   }

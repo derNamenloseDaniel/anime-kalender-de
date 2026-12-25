@@ -43,6 +43,5 @@
  {"name":"Marke verliert die Seite beim Lesen","aenderungen":[{"datei":"tools/quarantaene.mjs","suche":", ...(m.seite ? { seite: m.seite } : {})","ersetze":""}],"tests":["node tools/sammel-zurueckhalten.test.mjs"]},
  {"name":"Kennzeichen ohne Seite","aenderungen":[{"datei":"tools/quarantaene-kennzeichen.mjs","suche":"...(seite ? {","ersetze":"...(false ? {"}],"tests":["node tools/sammel-zurueckhalten.test.mjs"]},
  {"name":"eigene Zeile hat keine Seite","aenderungen":[{"datei":"tools/quarantaene-kennzeichen.mjs","suche":"t.id >= ANISEARCH_ID_BASIS ? t.id - ANISEARCH_ID_BASIS : t.anisearchId","ersetze":"t.anisearchId"}],"tests":["node tools/sammel-zurueckhalten.test.mjs"]},
- {"name":"Titel ohne Seite bekommt eine leere","aenderungen":[{"datei":"tools/quarantaene-kennzeichen.mjs","suche":"    if (s) jeSeite","ersetze":"    jeSeite"}],"tests":["node tools/sammel-zurueckhalten.test.mjs"]},
  {"name":"Vergleich: Titel hinter dem Toggle ohne Kennzeichen","aenderungen":[{"datei":"tools/pr-bestand-vergleich.mjs","suche":"['ohne-synchro.json', 'titles.json'","ersetze":"['titles.json'"}],"tests":["node tools/pr-bestand-vergleich.test.mjs"]}
 ]

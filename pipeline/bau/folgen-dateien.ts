@@ -116,14 +116,14 @@ export function ohneUnuebersetzte(t: Title, f: Folge[] | undefined, asFolgen: Fo
 }
 
 /** Titel ohne Folgenliste, deren Staffeln belegte Termine nennen (Cartoons): Datei nur mit `de` und `s`, ohne `zaehlung.json`-Zeile (der Kopf zählt weiter wie bisher). */
-function schreibeAbgeleiteteStaffeln(ordner: string, titel: Title[], releasesJeTitel: Map<number, Release[]>, heute: string, index: number[]): void {
+function schreibeAbgeleiteteStaffeln(ordner: string, titel: Title[], releasesJeTitel: Map<number, Release[]>, { heute, uhr }: { heute: string; uhr: Date }, index: number[]): void {
   const mitDatei = new Set(index)
   for (const t of titel) {
     const rs = releasesJeTitel.get(t.id) ?? []
     const s = mitDatei.has(t.id) ? undefined : staffelnAusReleases(t, rs)
     if (!s) continue
     /* Deutsch höchstens bis zum Ende von Staffel 1: die abgeleiteten Staffeln sind angekündigt, ein Weg ohne Bereiche belegt sie nicht. */
-    writeJson(`${ordner}/${t.id}.json`, { f: [], de: deutscheFolgen(t, undefined, heute, s[0]![2]!, hoechsteFolgeJeAnbieter(rs, heute)), s })
+    writeJson(`${ordner}/${t.id}.json`, { f: [], de: deutscheFolgen(t, undefined, heute, s[0]![2]!, hoechsteFolgeJeAnbieter(rs, heute, uhr)), s })
     index.push(t.id)
   }
 }
@@ -135,7 +135,7 @@ export function schreibeFolgenDateien(nachSchnitt: Title[], releasesNachSchnitt:
   const roh = readJson<Record<string, { folgen?: Folge[] }>>('data/anisearch-folgen.json', {})
   const zuordnung = ladeAnisearchAbruf<{ anisearchId?: number }>()
   const wiki = readJson<WikiListe>('data/wikipedia-folgen.json', {}).titel ?? {}
-  const heute = todayIso()
+  const [heute, uhr] = [todayIso(), new Date()]
   /* Quellen der Folgentitel, wo aniSearch keine hat (`folgentitel-stufen.ts`). */
   const quellen = ladeTitelQuellen()
   const hinweise = (yaml.load(readFileSync(resolve(ROOT, 'data/folgen-hinweise.yaml'), 'utf8')) ?? []) as { anilistId: number; folge: number; art: string; text: string }[]
@@ -176,7 +176,7 @@ export function schreibeFolgenDateien(nachSchnitt: Title[], releasesNachSchnitt:
     if (!f || f.length < 2) continue
     const minuten = new Set(f.map((x) => x.minuten).filter(Boolean))
     const einheitlich = minuten.size === 1 ? [...minuten][0] : minuten.size === 0 ? t.runtimeMin : undefined
-    const deWege = deutscheFolgen(t, wikiFolgen, heute, Math.max(...f.map((x) => x.nr)), hoechsteFolgeJeAnbieter(releasesJeTitel.get(t.id) ?? [], heute), versetzt)
+    const deWege = deutscheFolgen(t, wikiFolgen, heute, Math.max(...f.map((x) => x.nr)), hoechsteFolgeJeAnbieter(releasesJeTitel.get(t.id) ?? [], heute, uhr), versetzt)
     /* Titel mit Staffelgrenzen: erschienene Stapel-Termine mit Folgennummer zählen deutsch (Horizonte Staffel 4). */
     const de = letzte.has(t.id) ? mitStapelFolgen(deWege, releasesJeTitel.get(t.id) ?? [], heute) : deWege
     const z = zaehleFolgen(f.map((x) => x.nr), de, letzte.get(t.id))
@@ -195,7 +195,7 @@ export function schreibeFolgenDateien(nachSchnitt: Title[], releasesNachSchnitt:
     schreibeFolgenEintrag(ordner, t.id, datei, offen.has(t.id) ? [...z, 1] : z, sammelJeId.get(t.id), { index, zaehlung })
     folgenGesamt += f.length
   }
-  schreibeAbgeleiteteStaffeln(ordner, [...titel, ...ohneListe], releasesJeTitel, heute, index)
+  schreibeAbgeleiteteStaffeln(ordner, [...titel, ...ohneListe], releasesJeTitel, { heute, uhr }, index)
   writeJson(`${ordner}/index.json`, index.sort((a, b) => a - b))
   writeJson(`${ordner}/zaehlung.json`, zaehlung)
   log(`${index.length} Folgenlisten geschrieben (${folgenGesamt} Folgen, ${verschmolzen} doppelte Nummern aus aniSearch zusammengeführt)`)

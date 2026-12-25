@@ -9,10 +9,10 @@ import { expandEvents, zaehltAlsDa } from '../../shared/logic.ts'
  * Rolle: belegt ist, was er ausgespielt hat (`jpEnd` taugt nicht, Beyblade X trägt das Ende der ersten Staffel).
  *
  * Gezählt wird wie in Kasten und Pille (`zaehltAlsDa`) zur Uhr des Baus, höchstens bis zum Ende von `heute` (25.12.2026,
- * Devils’ Crest: ein Termin ohne Uhrzeit zählte um 05:12 schon mit, „Fg. 1–9“ neben „Fg. 1–8“).
+ * Devils’ Crest: ein Termin ohne Uhrzeit zählte um 05:12 schon mit, „Fg. 1–9“ neben „Fg. 1–8“). `uhr` ist ein Zeitpunkt je Lauf, für alle Titel derselbe.
  */
-export function hoechsteFolgeJeAnbieter(releases: Release[], heute: string): Map<string, number> {
-  const jetzt = new Date(Math.min(Date.now(), berlinToUtc(heute, '23:59').getTime()))
+export function hoechsteFolgeJeAnbieter(releases: Release[], heute: string, uhr: Date): Map<string, number> {
+  const jetzt = new Date(Math.min(uhr.getTime(), berlinToUtc(heute, '23:59').getTime()))
   const hoechste = new Map<string, number>()
   for (const r of releases) {
     if (r.releaseType !== 'weekly') continue

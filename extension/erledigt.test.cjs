@@ -406,7 +406,7 @@ for (const name of ['durchlaufMelden', 'randMelden']) {
   /* Die Auswahl selbst: Was abgehakt ist, wird uebersprungen. */
   const wahl = quelle.slice(quelle.indexOf('function naechsterAuftrag()'))
   /* 21.09.2026: Knopf statt Schalter — ein Lauf endet von selbst. */
-  pruefe('im Lauf bricht ein Klick ab, statt verworfen zu werden', /if \(DURCHLAUF\.laeuft\) \{\s*DURCHLAUF\.abbruch = true/.test(quelle))
+  pruefe('im Lauf bricht ein Klick ab, statt verworfen zu werden', /if \(DURCHLAUF\.laeuft \|\| DURCHLAUF\.lernt\) \{\s*DURCHLAUF\.abbruch = true/.test(quelle))
   pruefe('auf der Titelseite gilt die Adresse vor dem alten Player-Stand', /const hierTitel = !imPlayer\(\) \? titelDerAdresse\(\) : null/.test(quelle))
   /* Seit 24.09.2026 fragt jeder Anlauf selbst, ob hier noch etwas offen ist oder die nächste Staffel dran ist. */
   pruefe('nach einem Lauf fragt die Automatik auf der Seite erneut', /if \(selbstRundenHier < SELBST_RUNDEN_JE_TITEL\) \{/.test(quelle))

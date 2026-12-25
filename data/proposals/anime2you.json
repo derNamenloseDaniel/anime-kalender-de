@@ -1,11 +1,11 @@
 {
-  "scrapedAt": "2026-12-24T17:02:07.474Z",
+  "scrapedAt": "2026-12-24T23:03:41.094Z",
   "verworfen": {
-    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 7,
-    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
+    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 8,
+    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 15,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
+    "schon in einem Rubrik-Feed gelesen": 6,
     "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 15,
-    "schon in einem Rubrik-Feed gelesen": 5,
     "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
     "Sprachhinweis älter als 45 Tage": 5
   },
@@ -3619,21 +3619,6 @@
       ],
       "dub": "unklar",
       "alreadyCurated": false
-    },
-    {
-      "articleTitle": "ProSieben MAXX kündigt sechs Anime-Filmpremieren an",
-      "articleUrl": "https://www.anime2you.de/news/1078075/prosieben-maxx-sechs-anime-filmpremieren/",
-      "publishedAt": "2026-11-29",
-      "category": "allgemein",
-      "platforms": [],
-      "dates": [
-        {
-          "iso": "2026-12-24",
-          "context": "ündigt – darunter auch sechs Filmpremieren. Sechs neue Anime-Filme Am 24. Dezember 2026 stehen bei ProSieben MAXX von 09:10 Uhr bis 22:25 Uh"
-        }
-      ],
-      "dub": "unklar",
-      "alreadyCurated": true
     },
     {
       "articleTitle": "Start des Original-Anime »LONA« steht fest + Visual",

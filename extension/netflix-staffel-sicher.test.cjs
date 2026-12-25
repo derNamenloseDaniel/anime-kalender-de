@@ -197,8 +197,8 @@ async function abbruch() {
   pruefe('ein zweiter Klick bricht die Suche ab: nichts gemeldet, kein Hinweis', w.posts.length === 0 && !w.run('DURCHLAUF.lernt') && !/nicht erkannt/.test(knopfText(w)), [w.posts.length, knopfText(w)])
 }
 
-/** 4. Die Regeln an festen Ständen. */
-async function regeln() {
+/** Eine Seite ohne Lauf, dazu drei Gruppen und `ziel(o)`: das Urteil über `o.folge` bei genau diesem Stand. */
+async function festerStand() {
   const w = await zweiWelten({ reihe: KAKEGURUI.reihe, titel: KAKEGURUI.eintrag, ton: {} })
   const gruppe = (kennung, von, bis, ab) => [kennung, Array.from({ length: bis - von + 1 }, (_, i) => ({ nummer: von + i, videoId: ab + i, seasonId: kennung, titel: `${kennung} ${von + i}` }))]
   const A = gruppe('a', 1, 12, 901000)
@@ -218,8 +218,12 @@ async function regeln() {
     w.umgebung.folge = (o.folge ?? B)[1][0]
     return w.run('akNetflixMeldeZiel(folge, fall)')
   }
-  const alsStaffel = (g, nr, n = g[1].length) => g[1].slice(0, n).map((f) => [String(f.videoId), { staffel: nr, am: '' }])
+  return { w, ziel, A, B, C, MENUE }
+}
 
+/** 4a. Die Nummer: frühere Meldung, Widerspruch, eine eigene Staffel. */
+function nummerRegeln({ ziel, A, B, C, MENUE }) {
+  const alsStaffel = (g, nr, n = g[1].length) => g[1].slice(0, n).map((f) => [String(f.videoId), { staffel: nr, am: '' }])
   pruefe('ohne jedes Zeichen: keine Staffel, unklar', ziel({}).staffel === null && ziel({}).unklar === true, ziel({}))
   pruefe('frühere Meldung einer Folge der Gruppe: ihre Staffel', ziel({ gemeldet: alsStaffel(B, 2, 1) }).staffel === 2)
   pruefe('frühere Meldung ohne Staffel zählt nicht', ziel({ gemeldet: alsStaffel(B, null) }).staffel === null)
@@ -241,7 +245,10 @@ async function regeln() {
   pruefe('… nicht, wenn das Feld „Staffel 1“ nennt', erste.staffel === 1 && erste.titelId === 5, erste)
   const fremd = ziel({ eintrag: null, gruppen: [A], folge: A, menue: [] })
   pruefe('Titel ohne Eintrag und ohne Staffelauswahl: Meldung ohne Staffel erlaubt', fremd.staffel === null && fremd.unklar === false && fremd.titelId === null, fremd)
+}
 
+/** 4b. Die Kennung des Titels, der Menüeintrag und die Staffelliste. */
+function kennungRegeln({ w, ziel, MENUE }) {
   const kennung = (ids, laut, nummer = 2) => ziel({ eintrag: { laut, staffeln: ids.map(([nr, id]) => ({ nr, id, folgen: 12 })) }, gesehen: [['b', nummer]] }).titelId
   pruefe('Kennung: alle Staffeln tragen dieselbe', kennung([[1, 7], [2, 7]], undefined) === 7)
   pruefe('Kennung: eine Staffel ohne Kennung genügt, dann entscheidet die Nummer', kennung([[1, null], [2, 7]], 'anbieter') === 7 && kennung([[1, null], [2, 7]], 'anbieter', 1) === null)
@@ -250,6 +257,15 @@ async function regeln() {
   pruefe('Kennung: Netflix-Staffel länger als unser Eintrag (OVA dabei): keine, gleich lang oder kürzer schon', lang2(11) === null && lang2(12) === 7 && lang2(13) === 7, [lang2(11), lang2(12), lang2(13)])
   pruefe('Kennung: zwei Einträge in einer Netflix-Staffel (OVA) entscheiden nichts', kennung([[2, 6], [2, 7]], 'anbieter-gerechnet') === null)
 
+  const passt = (nr, gruppe, folgen = 12) => {
+    ziel({ gesehen: [['a', 1]] })
+    Object.assign(w.umgebung, { eintragE: { nr, folgen }, gruppeG: gruppe })
+    return w.run('eintragPasst(eintragE, gruppeG, { kontext: () => fall })')
+  }
+  pruefe('Menüeintrag: passt zur freien Gruppe und noch einmal zur selben', passt(2, 'b') === true && passt(1, 'a') === true)
+  pruefe('Menüeintrag: nicht für eine Gruppe mit anderer Nummer, nicht zweimal vergeben', passt(2, 'a') === false && passt(1, 'b') === false)
+  pruefe('Menüeintrag: nicht bei anderer Länge, ohne Folgenzahl schon', passt(2, 'b', 13) === false && passt(2, 'b', null) === true)
+
   const liste = (o) => ziel({ gesehen: [['a', 1], ['b', 2]], ...o }).staffeln
   pruefe('Liste: nur vollständig', liste({}).length === 2 && liste({ gesehen: [['b', 2]] }) === null)
   pruefe('Liste: nicht mit einem Eintrag ohne Nummer', liste({ menue: [...MENUE, { text: 'Extras', nr: null, folgen: 2 }] }) === null)
@@ -257,7 +273,10 @@ async function regeln() {
   const GESPEICHERT = [{ seq: 1, folgen: 12, ids: [901000] }, { seq: 2, folgen: 12, ids: [902000] }]
   const kurz = GESPEICHERT.slice(1)
   pruefe('Liste: die gespeicherte des Players, wenn sie zum Menü passt', liste({ gespeichert: GESPEICHERT }) === GESPEICHERT && liste({ gespeichert: kurz }) !== kurz)
+}
 
+/** 4c. Welche Gruppe auf der Seite zu sehen ist. */
+function sichtRegeln({ w, A, B }) {
   const sichtbar = (text, gruppen = [A, B]) => {
     w.umgebung.fall = { text, gruppen: new Map(gruppen) }
     return w.run('akNetflixSichtbareGruppe(fall.gruppen, fall.text)')
@@ -294,7 +313,10 @@ async function alles() {
   await verzoegert()
   await abbruch()
   await sammeldurchgang()
-  await regeln()
+  const stand = await festerStand()
+  nummerRegeln(stand)
+  kennungRegeln(stand)
+  sichtRegeln(stand)
   if (fehler.length) {
     console.error(`\n${fehler.length} Zusicherung(en) gerissen.`)
     process.exit(1)

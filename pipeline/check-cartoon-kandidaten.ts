@@ -8,6 +8,7 @@ import { alsTitel } from './lib/cartoons.ts'
 import { ergaenzeCartoonJoyn } from './bau/cartoon-joyn.ts'
 import { istOhneBelegteSynchro } from '../web/src/lib/titel-sortierung.ts'
 import { hatAufnahmeBeleg, ohneDoppelteAnkuendigung } from './lib/cartoon-aufnahme.ts'
+import { braucheNamen, istLateinlos } from './lib/cartoon-namen.ts'
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean): void {
@@ -107,6 +108,13 @@ const doppelt = [
   bestandsEintrag(8, { netzwerk: 'TF1' }),
 ]
 pruefe('Doppelte Ankündigung beim selben Sender: eine bleibt, die mit Folgen; datiert und anderer Sender bleiben', ohneDoppelteAnkuendigung(doppelt).map((e) => e.tmdbId).join() === '292014,7,8')
+
+/* Namen in fremder Schrift (`lib/cartoon-namen.ts`): ein einziger lateinischer Buchstabe genügt, Ziffern allein sind keine fremde Schrift. */
+pruefe('Kyrillisch, griechisch und arabisch sind lateinlos', ['Фиксики', 'Πινόκιο', 'إنه رسول الله'].every(istLateinlos))
+pruefe('Ein lateinischer Buchstabe genügt, auch mit Akzent', !istLateinlos('Фиксики HD') && !istLateinlos('Écureuil') && !istLateinlos('Bluey'))
+pruefe('Ziffern und leerer Name sind nicht lateinlos', !istLateinlos('1001') && !istLateinlos(''))
+pruefe('Fremde Schrift ohne gemerkten Originalnamen: Name fehlt noch', braucheNamen({ titleEn: 'Фиксики' }))
+pruefe('Originalname schon gemerkt oder Name lateinisch: nichts zu holen', !braucheNamen({ titleEn: 'Кошечки', titleNative: 'Кошечки' }) && !braucheNamen({ titleEn: 'Bluey' }))
 
 console.log(verletzt ? `\n${verletzt} Zusicherung(en) verletzt.` : '\nAlle Zusicherungen halten.')
 if (verletzt) process.exit(1)

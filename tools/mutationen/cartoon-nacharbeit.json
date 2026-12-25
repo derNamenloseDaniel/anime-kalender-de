@@ -6,6 +6,8 @@
   { "name": "namen: englischer Name ignoriert", "datei": "pipeline/lib/cartoon-namen.ts", "suche": "englischerName(uebersetzungen) ?? original", "ersetze": "original", "tests": ["npx tsx pipeline/check-cartoon-lauf.ts"] },
   { "name": "namen: deutsche Übersetzung statt englischer", "datei": "pipeline/lib/cartoon-namen.ts", "suche": "u.iso_639_1 === 'en'", "ersetze": "u.iso_639_1 === 'de'", "tests": ["npx tsx pipeline/check-cartoon-lauf.ts"] },
   { "name": "namen: leerer englischer Name zählt", "datei": "pipeline/lib/cartoon-namen.ts", "suche": "n && !istLateinlos(n)", "ersetze": "n !== undefined", "tests": ["npx tsx pipeline/check-cartoon-lauf.ts"] },
+  { "name": "namen: Ziffern gelten als fremde Schrift", "datei": "pipeline/lib/cartoon-namen.ts", "suche": "/\\p{L}/u.test(name) && ", "ersetze": "", "tests": ["npx tsx pipeline/check-cartoon-kandidaten.ts"] },
+  { "name": "namen: gemerkter Originalname wird nicht beachtet", "datei": "pipeline/lib/cartoon-namen.ts", "suche": " && !e.titleNative", "ersetze": "", "tests": ["npx tsx pipeline/check-cartoon-kandidaten.ts"] },
   { "name": "namen: Originalname nicht vermerkt", "datei": "pipeline/lib/cartoon-namen.ts", "suche": "titleNative: original }", "ersetze": "}", "tests": ["npx tsx pipeline/check-cartoon-lauf.ts"] },
   { "name": "cartoons: Originalname nicht am Titel", "datei": "pipeline/lib/cartoons.ts", "suche": "titleNative: e.titleNative !== anzeige ? e.titleNative : undefined,", "ersetze": "", "tests": ["npx tsx pipeline/check-cartoon-lauf.ts"] },
   { "name": "cartoons: Originalname doppelt am Titel", "datei": "pipeline/lib/cartoons.ts", "suche": "e.titleNative !== anzeige ?", "ersetze": "true ?", "tests": ["npx tsx pipeline/check-cartoon-lauf.ts"] },

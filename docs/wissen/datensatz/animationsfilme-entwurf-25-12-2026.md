@@ -8,9 +8,9 @@ Auftrag: „finde weitere titel die bei uns fehlen und füg alle hinzu“. Kein 
 
 **Kandidaten:** TMDB (in DE verfügbar, angekündigt, deutscher Kinostart seit einem Jahr) und der Animationsfilm-Katalog von JustWatch (45 Abrufe).
 
-**Aufnahme (25.12.2026, 4492 Filme roh, 2417 aufgenommen):** japanisch 732, Anime-Zwilling 89, kurz (unter 40 Min. und unter 100 Stimmen oder TMDB-„Video“) 1151, ohne Beleg 19, erschienen ohne deutschen Bezug 83, erwachsene 1. Zwilling: TMDB-Filmkennung, sonst Name, Jahr (±1) und Laufzeit (±10), nie der Name allein.
+**Aufnahme (25.12.2026, 4780 Filme roh, 2417 aufgenommen):** kein Animationsfilm bei TMDB 222, tot 66, japanisch 732, Anime-Zwilling 89, kurz (unter 40 Min. und unter 100 Stimmen oder TMDB-„Video“) 1151, ohne Beleg 19, erschienen ohne deutschen Bezug 83, erwachsene 1. Zwilling: TMDB-Filmkennung, sonst Name, Jahr (±1) und Laufzeit (±10), nie der Name allein.
 
-**Deutscher Ton:** Originalsprache `de` oder JustWatch-Tonspur `de`; 1425 von 2417. Gegenprobe an Anime-Filmen mit belegter deutscher Fassung: JustWatch meldet `de` bei 395 von 537 (74 %), ein fehlendes `de` belegt also nichts (Klaus: Netflix meldet keine Spur). Falsch-positiv war nur an 3 Filmen ohne Synchro prüfbar (0). Deshalb wie bei den Serien: Hinweis „laut JustWatch“ am Titel, nie `dub` am Verweis; ohne Beleg „ungeprüft“.
+**Deutscher Ton:** Originalsprache `de` oder JustWatch-Tonspur `de`; 1425 von 2417. Das ist ein Hinweis, kein Beleg: An 293 Anbieter-Wegen von Anime-Filmen meldet JustWatch bei belegt deutschen nur 165 von 268 (62 %) `de`, ein fehlendes `de` heißt also nichts (Klaus: Netflix ohne Tonspur). Falsch-positive sind **nicht messbar**: Kein Weg mit belegtem „nicht deutsch“ hat ein JustWatch-Angebot. Deshalb wie bei den Serien: Hinweis „laut JustWatch“ am Titel, nie `dub` am Verweis.
 
 **Kinostart:** nur TMDB Region DE, Typ 3 (`kinoDe`); er belegt keine Synchronfassung.
 
@@ -23,3 +23,5 @@ Auftrag: „finde weitere titel die bei uns fehlen und füg alle hinzu“. Kein 
 - `titel-bloecke.ts` (`id < 0` liest Serien-Folgen), `autoKennung`, `build-share-pages.ts`, `bau/cartoon-kern.ts`.
 - `seiten-titel.ts` und `antwort.westlichJwNeben` sagen „Serie“.
 - Tägliche Invariante: beliebter Animationsfilm ohne ausgelieferten Eintrag.
+- `tools/sammel-eintraege.mjs`: Film-Kennungen erst anmelden, wenn sie ausgeliefert werden.
+- Ein `kinoDe` am 01.01. (Das Neinhorn, 2027) kann ein Platzhalter sein: vor einem Termin prüfen.

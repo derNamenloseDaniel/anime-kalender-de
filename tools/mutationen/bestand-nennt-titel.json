@@ -83,5 +83,5 @@
  {"name":"Zurückhalten: ja-hat-weg zählt nicht","aenderungen":[{"datei":"tools/sammel-zurueckhalten.mjs","zeile":30,"suche":"'bau-widerspruch', 'ja-hat-weg'","ersetze":"'bau-widerspruch'"}],"tests":["node tools/sammel-zurueckhalten.test.mjs"]},
  {"name":"Zurückhalten: Cartoons beim Anwenden abgelehnt","aenderungen":[{"datei":"tools/sammel-zurueckhalten.mjs","zeile":103,"suche":"{ cartoons: true }","ersetze":"{}"}],"tests":["node tools/bestand-fall-7850.test.mjs"]},
  {"name":"Einträge: cartoons.json unbekannt","aenderungen":[{"datei":"tools/sammel-eintraege.mjs","zeile":17,"suche":"  { datei: 'data/cartoons.json', schluessel: true },","ersetze":""}],"tests":["node tools/bestand-fall-7850.test.mjs"]},
- {"name":"Einträge: cartoon-folgen.json unbekannt","aenderungen":[{"datei":"tools/sammel-eintraege.mjs","zeile":19,"suche":"  { datei: 'data/cartoon-folgen.json', schluessel: true },","ersetze":""}],"tests":["node tools/sammel-zurueckhalten.test.mjs"]}
+ {"name":"Einträge: cartoon-folgen.json unbekannt","aenderungen":[{"datei":"tools/sammel-eintraege.mjs","zeile":18,"suche":"  { datei: 'data/cartoon-folgen.json', schluessel: true },","ersetze":""}],"tests":["node tools/sammel-zurueckhalten.test.mjs"]}
 ]

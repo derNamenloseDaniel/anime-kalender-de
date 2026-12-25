@@ -14,7 +14,7 @@ export const BEKANNT_AB = 100
 /** Darunter belegt eine Bewertung ohne Studio, Anbieter und Kinostart nichts. */
 const EINZELSTIMMEN_UNTER = 5
 
-export type Grund = 'japanisch' | 'anime' | 'tot' | 'erwachsene' | 'kurz' | 'ohne-beleg' | 'ohne-deutschen-bezug'
+export type Grund = 'japanisch' | 'anime' | 'tot' | 'keine-animation' | 'erwachsene' | 'kurz' | 'ohne-beleg' | 'ohne-deutschen-bezug'
 
 export const hatDeutschenAnbieter = (f: FilmRoh): boolean => Boolean(f.anbieterDe.length || f.jw?.length)
 
@@ -23,9 +23,10 @@ const angekuendigt = (f: FilmRoh, heute: string): boolean => !f.start || f.start
 
 /** `undefined` = wird aufgenommen. */
 export function verworfenWeil(f: FilmRoh, anime: AnimeFilme, heute: string): Grund | undefined {
+  if (f.tmdbTot) return 'tot'
+  if (f.keineAnimation) return 'keine-animation'
   if (f.sprache === 'ja') return 'japanisch'
   if (istAnimeZwilling(f, anime)) return 'anime'
-  if (f.tmdbTot) return 'tot'
   if (f.erwachsene) return 'erwachsene'
   const stimmen = f.stimmen ?? 0
   if (f.laufzeit && f.laufzeit < KURZ_UNTER && (f.video || stimmen < BEKANNT_AB)) return 'kurz'
@@ -40,5 +41,8 @@ export function deutschLautJustwatch(f: FilmRoh): string[] {
   return [...new Set((f.jw ?? []).filter((a) => a.de).map((a) => a.anbieter))]
 }
 
-/** Deutsche Fassung belegt: deutsches Original oder JustWatch-Tonspur. */
-export const deutschBelegt = (f: FilmRoh): boolean => f.sprache === 'de' || deutschLautJustwatch(f).length > 0
+/**
+ * Hinweis auf eine deutsche Fassung: deutsches Original oder die Angabe von JustWatch. Für JustWatch eine Fremdangabe, nur als „laut JustWatch“
+ * am Titel zeigen, nie als `dub` an einem Weg.
+ */
+export const hinweisDeutsch = (f: FilmRoh): boolean => f.sprache === 'de' || deutschLautJustwatch(f).length > 0

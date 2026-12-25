@@ -12,9 +12,8 @@
  */
 import { fetchJson, log, readJson, sleep, warn, writeJson } from './lib/util.ts'
 import { recordSource } from './lib/health.ts'
-import { eintragAus, faelligeFilme, FILM_DATEI, mitAngeboten, type FilmAntwort, type FilmRoh } from './lib/animationsfilm-roh.ts'
+import { faelligeFilme, FILM_DATEI, mitAngeboten, uebernimm, type FilmAntwort, type FilmRoh } from './lib/animationsfilm-roh.ts'
 import { holeFilmkatalog, type FilmAngebot } from './lib/jw-filmkatalog.ts'
-import { filmKennung } from '../shared/film-kennung.ts'
 import { todayIso } from '../shared/time.ts'
 
 const TMDB = 'https://api.themoviedb.org/3'
@@ -72,17 +71,9 @@ async function holeFilme(ids: number[], bestand: Record<string, FilmRoh>, schlue
     const paket = ids.slice(i, i + GLEICHZEITIG)
     const antworten = await Promise.all(paket.map((id) => einzeln(id, schluessel)))
     for (const [n, antwort] of antworten.entries()) {
-      const schluesselId = String(filmKennung(paket[n]!))
-      const alt = bestand[schluesselId]
-      if (antwort === undefined) ohneAuskunft++
-      else if (antwort === null) {
-        if (alt) bestand[schluesselId] = { ...alt, tmdbTot: alt.tmdbTot ?? todayIso(), geholtAm: todayIso() }
-      } else {
-        const e = eintragAus(antwort, todayIso())
-        if (!e) continue
-        if (!alt) neu++
-        bestand[schluesselId] = { ...e, ...(alt?.jw ? { jw: alt.jw } : {}) }
-      }
+      const ergebnis = uebernimm(bestand, paket[n]!, antwort, todayIso())
+      if (ergebnis === 'neu') neu++
+      if (ergebnis === 'ohne-auskunft') ohneAuskunft++
     }
     if (i % 600 === 0 && i) log(`  … ${i} von ${ids.length}`)
   }

@@ -15,7 +15,7 @@ const UA = 'Mozilla/5.0 (compatible; anime-kalender.de/1.0; +https://anime-kalen
 
 const FRAGE = `query Filme($country: Country!, $language: Language!, $after: String, $filter: TitleFilter) {
   popularTitles(country: $country, first: 100, after: $after, filter: $filter) {
-    pageInfo { endCursor hasNextPage }
+    totalCount pageInfo { endCursor hasNextPage }
     edges { node { objectType content(country: $country, language: $language) { externalIds { tmdbId } }
       offers(country: $country, platform: WEB) { monetizationType audioLanguages standardWebURL package { clearName } } } } } }`
 
@@ -35,7 +35,7 @@ interface Knoten {
 
 interface Seite {
   errors?: { message: string }[]
-  data?: { popularTitles?: { pageInfo: { endCursor: string; hasNextPage: boolean }; edges: { node: Knoten }[] } }
+  data?: { popularTitles?: { totalCount?: number; pageInfo: { endCursor: string; hasNextPage: boolean }; edges: { node: Knoten }[] } }
 }
 
 const ZEITRAEUME: [number, number][] = [
@@ -78,6 +78,8 @@ export async function holeFilmkatalog(w: Welt = { abruf: fetchJson, pause: () =>
   const alle: Knoten[] = []
   for (const [min, max] of ZEITRAEUME) {
     let after: string | undefined
+    const vorher = alle.length
+    let soll = 0
     do {
       const j = await w.abruf<Seite>(ENDPUNKT, {
         method: 'POST',
@@ -87,9 +89,12 @@ export async function holeFilmkatalog(w: Welt = { abruf: fetchJson, pause: () =>
       const p = j.data?.popularTitles
       if (j.errors?.length || !p) throw new Error(`JustWatch-Filmkatalog: ${j.errors?.[0]?.message ?? 'Antwort ohne Titel'}`)
       alle.push(...p.edges.map((e) => e.node))
+      soll = p.totalCount ?? 0
       after = p.pageInfo.hasNextPage ? p.pageInfo.endCursor : undefined
       await w.pause()
     } while (after)
+    /* Ein abgeschnittener Zeitraum sähe sonst wie ein vollständiger aus; 2 % Spiel, weil sich der Katalog während des Blätterns ändert. */
+    if (alle.length - vorher < soll * 0.98) throw new Error(`JustWatch-Filmkatalog: ${min}–${max} liefert ${alle.length - vorher} von ${soll}`)
   }
   return jeTmdbKennung(alle)
 }

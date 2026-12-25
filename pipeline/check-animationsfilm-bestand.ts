@@ -3,6 +3,7 @@
  * und kein bekannter Film in Deutschland (ab 1000 Stimmen, mit Anbieter) fällt durch die Aufnahme-Regel.
  */
 import { readJson } from './lib/util.ts'
+import { meldeTitel } from './lib/quarantaene.ts'
 import { hatDeutschenAnbieter, verworfenWeil } from './lib/animationsfilm.ts'
 import { animeFilmIndex } from './lib/animationsfilm-zwilling.ts'
 import { FILM_DATEI, type FilmRoh } from './lib/animationsfilm-roh.ts'
@@ -20,6 +21,7 @@ const titel = [...readJson<Title[]>('public/data/titles.json', []), ...readJson<
 const anime = animeFilmIndex(titel, readJson('data/tmdb-titles.json', {}))
 
 const fehler: string[] = []
+const betroffen: number[] = []
 if (!filme.length) fehler.push(`${FILM_DATEI} ist leer`)
 for (const [k, f] of filme) {
   if (!istFilmKennung(f.id) || f.id !== filmKennung(f.tmdbId) || k !== String(f.id)) fehler.push(`Kennung ${k} passt nicht zu Film ${f.tmdbId}`)
@@ -32,9 +34,12 @@ const heute = todayIso()
 for (const [, f] of filme) {
   if ((f.stimmen ?? 0) < BELIEBT_AB || !hatDeutschenAnbieter(f)) continue
   const grund = verworfenWeil(f, anime, heute)
-  if (grund && grund !== 'anime' && grund !== 'japanisch') fehler.push(`Beliebter Film ohne Eintrag: ${f.titleDe ?? f.titleOrig} (${f.tmdbId}, ${grund})`)
+  if (!grund || grund === 'anime' || grund === 'japanisch') continue
+  betroffen.push(f.id)
+  fehler.push(`Beliebter Film ohne Eintrag: ${f.titleDe ?? f.titleOrig} (${f.tmdbId}, ${grund})`)
 }
 
+meldeTitel(betroffen, 'animationsfilm', 'beliebter Film ohne Eintrag')
 if (fehler.length) {
   for (const f of fehler.slice(0, 20)) console.error(`  ✖ ${f}`)
   console.log(`VERSTÖSSE: ${fehler.length}`)

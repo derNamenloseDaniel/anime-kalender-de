@@ -41,6 +41,8 @@ export interface FilmRoh {
   reihe?: { id: number; name: string }
   /** Angebote laut JustWatch mit Adresse und Tonspur. */
   jw?: FilmAngebot[]
+  /** TMDB führt den Film nicht unter „Animation“ (nur JustWatch); Stummel gegen täglichen Neuabruf. */
+  keineAnimation?: true
   /** Tag, an dem TMDB die Kennung mit 404 beantwortete. */
   tmdbTot?: string
   geholtAm: string
@@ -138,6 +140,24 @@ export function faelligeFilme(ids: number[], bestand: Record<string, FilmRoh>, h
     .sort((a, b) => a.geholtAm.localeCompare(b.geholtAm) || a.tmdbId - b.tmdbId)
     .map((e) => e.tmdbId)
   return [...neu, ...alt]
+}
+
+const stummel = (tmdbId: number, heute: string): FilmRoh => ({ id: filmKennung(tmdbId), tmdbId, titleOrig: `#${tmdbId}`, genres: [], anbieterDe: [], land: [], geholtAm: heute })
+
+/**
+ * Eine Einzelantwort in den Bestand: `undefined` = keine Auskunft (nichts ändern), `null` = 404. Auch was kein Titel wird, hinterlässt
+ * einen Eintrag, sonst gilt es täglich wieder als neu.
+ */
+export function uebernimm(bestand: Record<string, FilmRoh>, tmdbId: number, antwort: FilmAntwort | null | undefined, heute: string): 'neu' | 'bekannt' | 'ohne-auskunft' {
+  if (antwort === undefined) return 'ohne-auskunft'
+  const schluessel = String(filmKennung(tmdbId))
+  const alt = bestand[schluessel]
+  if (antwort === null) bestand[schluessel] = { ...(alt ?? stummel(tmdbId, heute)), tmdbTot: alt?.tmdbTot ?? heute, geholtAm: heute }
+  else {
+    const e = eintragAus(antwort, heute)
+    bestand[schluessel] = e ? { ...e, ...(alt?.jw ? { jw: alt.jw } : {}) } : { ...stummel(tmdbId, heute), keineAnimation: true }
+  }
+  return alt ? 'bekannt' : 'neu'
 }
 
 /** Die Angebote des JustWatch-Katalogs ersetzen den alten Stand je Film. */

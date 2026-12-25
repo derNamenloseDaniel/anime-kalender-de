@@ -2,10 +2,10 @@
  * Westliche Animationsfilme: Kennungsbereich, Umformung der TMDB-Antwort, Aufnahme-Regel, Zwilling, JustWatch-Zuordnung.
  * Eingaben sind erfunden, kein Bestand, kein echtes Datum. Der Bestandsteil steht in `check-animationsfilm-bestand.ts`.
  */
-import { eintragAus, faelligeFilme, mitAngeboten, type FilmRoh } from './lib/animationsfilm-roh.ts'
-import { deutschBelegt, verworfenWeil } from './lib/animationsfilm.ts'
+import { eintragAus, faelligeFilme, mitAngeboten, uebernimm, type FilmRoh } from './lib/animationsfilm-roh.ts'
+import { hinweisDeutsch, verworfenWeil } from './lib/animationsfilm.ts'
 import { animeFilmIndex, istAnimeZwilling } from './lib/animationsfilm-zwilling.ts'
-import { angeboteVon, jeTmdbKennung } from './lib/jw-filmkatalog.ts'
+import { angeboteVon, holeFilmkatalog, jeTmdbKennung } from './lib/jw-filmkatalog.ts'
 import { filmKennung, istFilmKennung } from '../shared/film-kennung.ts'
 import type { Title } from '../shared/types.ts'
 
@@ -57,6 +57,18 @@ pruefe('Ohne Genre Animation kein Eintrag', eintragAus({ ...antwort, genres: [{ 
 const japanisch = eintragAus({ ...antwort, original_language: 'ja' }, '2026-12-25')!
 pruefe('Japanisches Original bleibt ein Stummel ohne Anbieter', japanisch.anbieterDe.length === 0 && japanisch.sprache === 'ja' && japanisch.kinoDe === undefined)
 
+console.log('Übernahme:')
+const lager: Record<string, FilmRoh> = {}
+pruefe('Ohne Auskunft bleibt der Bestand unberührt', uebernimm(lager, 900001, undefined, '2026-12-25') === 'ohne-auskunft' && Object.keys(lager).length === 0)
+pruefe('Ein neuer Film zählt als neu', uebernimm(lager, 900001, antwort, '2026-12-25') === 'neu' && lager['-100900001']?.laufzeit === 90)
+uebernimm(lager, 900009, { ...antwort, id: 900009, genres: [] }, '2026-12-25')
+pruefe('Kein Animationsfilm hinterlässt einen Stummel, sonst gälte er täglich als neu', lager['-100900009']?.keineAnimation === true && faelligeFilme([900009], lager, '2026-12-25').length === 0)
+pruefe('404 ohne Vorgänger hinterlässt einen toten Stummel', uebernimm(lager, 900010, null, '2026-12-25') === 'neu' && lager['-100900010']?.tmdbTot === '2026-12-25')
+lager['-100900001']!.jw = [{ anbieter: 'WOW', art: 'FLATRATE' }]
+pruefe('Ein Neuabruf behält die JustWatch-Angebote', uebernimm(lager, 900001, antwort, '2027-01-20') === 'bekannt' && lager['-100900001']?.jw?.length === 1)
+uebernimm(lager, 900001, null, '2027-02-01')
+pruefe('404 auf Bekanntes markiert, behält aber den Namen', lager['-100900001']?.tmdbTot === '2027-02-01' && lager['-100900001']?.titleOrig === 'Original')
+
 console.log('Aufnahme:')
 const film = (o: Partial<FilmRoh>): FilmRoh => ({ id: -100900000, tmdbId: 900000, titleOrig: 'Erfunden', sprache: 'en', jahr: 2010, start: '2010-05-01', laufzeit: 90, genres: [], anbieterDe: ['Netflix'], studios: ['Studio'], land: [], geholtAm: '2026-12-25', ...o })
 const ohne = animeFilmIndex([], {})
@@ -69,6 +81,7 @@ pruefe('Kurzes TMDB-„Video“ bleibt auch mit vielen Stimmen draußen', urteil
 pruefe('Langes TMDB-„Video“ (Direktveröffentlichung): aufgenommen', urteil({ laufzeit: 70, video: true }) === undefined)
 pruefe('Erwachsenenfilm: draußen', urteil({ erwachsene: true }) === 'erwachsene')
 pruefe('Tote Kennung: draußen', urteil({ tmdbTot: '2026-12-01' }) === 'tot')
+pruefe('Bei TMDB kein Animationsfilm: draußen', urteil({ keineAnimation: true }) === 'keine-animation')
 pruefe('Japanisches Original: draußen', urteil({ sprache: 'ja' }) === 'japanisch')
 const nackt = { anbieterDe: [], studios: [], stimmen: 4 }
 pruefe('Ohne Anbieter, Studio, Kino und mit 4 Stimmen: kein Beleg', urteil({ ...nackt, start: '2027-01-01' }) === 'ohne-beleg')
@@ -81,9 +94,9 @@ pruefe('Deutscher Kinostart allein genügt', urteil({ anbieterDe: [], studios: [
 pruefe('Angebot nur bei JustWatch genügt', urteil({ anbieterDe: [], studios: [], jw: [{ anbieter: 'MagentaTV', art: 'RENT' }] }) === undefined)
 
 console.log('Tonbeleg:')
-pruefe('Anbieter allein belegt keinen deutschen Ton', !deutschBelegt(film({ anbieterDe: ['Netflix'], jw: [{ anbieter: 'Netflix', art: 'FLATRATE' }] })))
-pruefe('JustWatch-Tonspur de belegt', deutschBelegt(film({ jw: [{ anbieter: 'Netflix', art: 'FLATRATE', de: true }] })))
-pruefe('Originalsprache Deutsch belegt', deutschBelegt(film({ sprache: 'de' })))
+pruefe('Anbieter allein belegt keinen deutschen Ton', !hinweisDeutsch(film({ anbieterDe: ['Netflix'], jw: [{ anbieter: 'Netflix', art: 'FLATRATE' }] })))
+pruefe('JustWatch-Tonspur de belegt', hinweisDeutsch(film({ jw: [{ anbieter: 'Netflix', art: 'FLATRATE', de: true }] })))
+pruefe('Originalsprache Deutsch belegt', hinweisDeutsch(film({ sprache: 'de' })))
 
 console.log('Zwilling:')
 const anime = [{ id: 1, format: 'MOVIE', titleRomaji: 'Robin Hood', jpYear: 1990, runtimeMin: 52 }, { id: 2, format: 'TV', titleEn: 'Serienname', jpYear: 2010 }] as Title[]
@@ -111,6 +124,22 @@ const karte = jeTmdbKennung([
   { objectType: 'MOVIE', content: { externalIds: { tmdbId: '900008' } }, offers },
 ])
 pruefe('Eine Serie mit gleicher Kennung wird dem Film nicht zugeordnet', !karte.has(900007) && karte.has(900008))
+
+const seiten = (liefert: number, soll: number, weitere = false) => {
+  let n = 0
+  return {
+    abruf: (async () => {
+      n++
+      const edges = Array.from({ length: liefert }, (_, i) => ({ node: { objectType: 'MOVIE', content: { externalIds: { tmdbId: n * 1000 + i } }, offers: [] } }))
+      return { data: { popularTitles: { totalCount: soll, pageInfo: { endCursor: 'x', hasNextPage: weitere && n === 1 }, edges } } }
+    }) as never,
+    pause: async () => {},
+  }
+}
+const scheitert = async (w: ReturnType<typeof seiten>) => holeFilmkatalog(w).then(() => false, () => true)
+pruefe('Der Katalog blättert über alle Seiten und Zeiträume', (await holeFilmkatalog(seiten(2, 2, true))).size === 32)
+pruefe('Ein abgeschnittener Zeitraum lässt den Lauf scheitern', await scheitert(seiten(2, 9)))
+pruefe('Eine Fehlerantwort lässt den Lauf scheitern', await scheitert({ abruf: (async () => ({ errors: [{ message: 'nein' }] })) as never, pause: async () => {} }))
 
 console.log('Wiedervorlage:')
 const bestand = { '-100000001': film({ tmdbId: 1, geholtAm: '2026-12-04' }), '-100000002': film({ tmdbId: 2, geholtAm: '2026-12-03' }) }

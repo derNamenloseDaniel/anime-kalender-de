@@ -15,7 +15,6 @@ import { HERKUNFT } from './sammler-herkunft.mjs'
 /* Gemessen 22.12.2026 gegen titles.json, ohne-synchro.json und cartoons.json: 100 % der Schlüssel sind Titelkennungen. Die Cartoon-Dateien (24.12.2026, 987 und 368 Schlüssel) führen nur Cartoons. */
 const NACH_KENNUNG = [
   { datei: 'data/cartoons.json', schluessel: true },
-  { datei: 'data/animationsfilme.json', schluessel: true },
   { datei: 'data/cartoon-folgen.json', schluessel: true },
   { datei: 'data/tmdb-poster.json', schluessel: true },
   { datei: 'data/tmdb-poster-grund.json', schluessel: true },

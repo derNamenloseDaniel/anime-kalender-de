@@ -40,7 +40,7 @@ try {
   for (const ordner of ['data/cache', 'data/curated', 'public/data']) mkdirSync(join(wurzel, ordner), { recursive: true })
   writeFileSync(join(wurzel, 'data/kino-ankuendigungen.yaml'), '[]\n') // liest `grundlagen.ts` beim Import
   writeFileSync(join(wurzel, 'data/folgen-hinweise.yaml'), '[]\n')
-  writeFileSync(join(wurzel, 'data/handlung-eigen.yaml'), JSON.stringify([...SICHTBAR, ...MIT_QUELLE, ...HINTER, UNBEKANNT].map(eintrag))) // JSON ist gültiges YAML
+  writeFileSync(join(wurzel, 'data', 'handlung-eigen.yaml'), JSON.stringify([...SICHTBAR, ...MIT_QUELLE, ...HINTER, UNBEKANNT].map(eintrag))) // JSON ist gültiges YAML
   const hinter = [{ id: HINTER[0], titleRomaji: 'A' }, { id: HINTER[1], titleRomaji: 'B', anisearchId: 4711 }, { id: OHNE_EIGENEN, titleRomaji: 'C' }]
   writeFileSync(join(wurzel, 'public/data/ohne-synchro.json'), JSON.stringify(hinter))
 

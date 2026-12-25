@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import vm from 'node:vm'
 import { clsSumme, GRENZE } from './cls-wechsel.mjs'
-import { AUFBAU_FRIST_MS, auswarten, DATEN_VERZOEGERUNG_MS, freiErreicht, folgetagMittag, folgetagUhr, FOLGETAG_ROUTEN, fussUrteil, HINWEIS_FRIST_MS, LADEFAELLE, platzSteht, uhrVorstellen, wartePlan } from './cls-erstladen.mjs'
+import { aufDatei, AUFBAU_FRIST_MS, auswarten, DATEN_VERZOEGERUNG_MS, freiErreicht, folgetagMittag, folgetagUhr, FOLGETAG_ROUTEN, fussUrteil, HINWEIS_FRIST_MS, LADEFAELLE, platzSteht, uhrVorstellen, wartePlan } from './cls-erstladen.mjs'
 
 // Summe der Verschiebungen, Eingaben ausgenommen (Werte wie vom Messlauf auf main: Fuß 0,2491)
 assert.equal(clsSumme([]), 0)
@@ -116,7 +116,9 @@ assert.ok(gemeldet.every((z) => z.includes('Wartepunkt verfehlt (News ')) && gem
 console.log('cls-erstladen: fussUrteil, Ladefälle, Wartepunkte und Mindest-Verzögerung in Ordnung')
 
 // Folgetag (25.12.2026): dieselbe Messung mit der Browser-Uhr am Tag nach dem Bau
-assert.deepEqual(FOLGETAG_ROUTEN, ['#/woche', '#/datenbank', '#/saison'], 'die Ansichten mit eigener Kopfdatei')
+assert.deepEqual(FOLGETAG_ROUTEN.map((r) => [r.route, r.bis.source]), [['#/woche', '\\/events\\.json'], ['#/datenbank', '\\/datenbank-kacheln\\.json'], ['#/saison', '\\/events\\.json']], 'die Ansichten mit eigener Kopfdatei, je mit der Datei, die sie ablöst')
+await aufDatei(Promise.resolve(), 'kommt', 1000)
+await assert.rejects(aufDatei(new Promise(() => {}), '#/datenbank: kacheln', 5), /#\/datenbank: kacheln nach 5 ms nicht abgerufen, die Messung wäre blind/, 'kommt die Datei nie, bricht die Messung ab')
 assert.equal(new Date(folgetagMittag('2026-12-24')).toISOString(), '2026-12-25T12:00:00.000Z')
 assert.equal(new Date(folgetagMittag('2026-12-31')).toISOString(), '2027-01-01T12:00:00.000Z')
 assert.equal(folgetagMittag(undefined), null)
@@ -132,16 +134,17 @@ assert.equal(folgetagMittag('gestern'), null)
   rmSync(dist, { recursive: true })
 }
 {
-  // Die Uhr der Seite: vorgestellt, läuft weiter, Angaben mit Argumenten bleiben
-  const seite = vm.createContext({ console })
-  vm.runInContext(`globalThis.window = globalThis; (${uhrVorstellen.toString()})(86400000)`, seite)
+  // Die Uhr der Seite: vorgestellt, läuft weiter, Angaben mit Argumenten bleiben. Statt der echten Uhr zählt eine Attrappe je Lesen 1 ms weiter.
+  const seite = vm.createContext({ gelesen: 0 })
+  vm.runInContext(`Date.now = () => 1000 + gelesen++; globalThis.window = globalThis; (${uhrVorstellen.toString()})(86400000)`, seite)
   const [jetzt, neu, fest] = vm.runInContext('[Date.now(), new Date().getTime(), new Date(2026, 0, 5).getDate()]', seite)
-  assert.ok(Math.abs(jetzt - Date.now() - 86_400_000) < 5000 && Math.abs(neu - jetzt) < 5000, 'einen Tag voraus, now() und new Date() gleich')
+  assert.deepEqual([jetzt, neu], [86_401_000, 86_401_001], 'einen Tag voraus, now() und new Date() laufen gemeinsam weiter')
   assert.equal(fest, 5)
 }
 {
   const quelle = readFileSync(new URL('./cls-erstladen.mjs', import.meta.url), 'utf8')
   assert.match(quelle, /erstladenMessen\(\{ dist, profil, routen: FOLGETAG_ROUTEN, uhr: folgetagUhr\(dist\) \}\)/, 'der Lauf misst den Folgetag mit')
   assert.match(quelle, /if \(uhr !== null\) await seite\.addInitScript\(uhrVorstellen, uhr - Date\.now\(\)\)/, 'die Uhr geht in jede Seite')
+  assert.match(quelle, /if \(da\) await aufDatei\(da, .*\)\n\s+await seite\.waitForTimeout\(3000\)/, 'die Ruhezeit beginnt nach der Datei')
 }
 console.log('cls-erstladen: Folgetag (Uhr, Stand, Verdrahtung) in Ordnung')

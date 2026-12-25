@@ -22,8 +22,21 @@ export const ROUTEN = ['#/woche', '#/monat', '#/datenbank', '#/news', '#/saison'
 /**
  * Dieselbe Messung mit der Browser-Uhr am Tag nach dem Bau: Zwischen Mitternacht und dem nächsten Bau ist der Bestand von gestern. Bis 25.12.2026 fiel ein Fehler
  * dort nur auf, wenn die Kette zufällig in diesen Stunden lief (Läufe 51683857671 und 51682495216: Datenbank CLS 0,28). Es sind die drei Ansichten mit eigener Kopfdatei.
+ * `bis`: die Datei, mit der die vollen Daten die Kopfdatei ablösen. Der Sprung käme erst danach; ohne sie wäre die Messung auf einem ausgelasteten Rechner blind (nach festen 3 s CLS 0 trotz Fehler).
  */
-export const FOLGETAG_ROUTEN = ['#/woche', '#/datenbank', '#/saison']
+export const FOLGETAG_ROUTEN = [
+  { route: '#/woche', bis: /\/events\.json/ },
+  { route: '#/datenbank', bis: /\/datenbank-kacheln\.json/ },
+  { route: '#/saison', bis: /\/events\.json/ },
+]
+/** Frist, in der `bis` abgerufen sein muss; sonst bricht die Messung ab, statt nichts zu messen. */
+export const NACHLADE_FRIST_MS = 30000
+/** Wartet auf die Antwort `da` (Versprechen) und wirft nach `frist` ms. */
+export async function aufDatei(da, was, frist = NACHLADE_FRIST_MS) {
+  let uhr
+  const ablauf = new Promise((_, wirf) => (uhr = setTimeout(() => wirf(new Error(`cls-erstladen: ${was} nach ${frist} ms nicht abgerufen, die Messung wäre blind`)), frist)))
+  await Promise.race([da, ablauf]).finally(() => clearTimeout(uhr))
+}
 
 /** Mittag (UTC) am Tag nach `stand` (Tag des Baus, `datenbank-kopf.json`); `null` ohne lesbaren Stand. */
 export function folgetagMittag(stand) {
@@ -51,12 +64,13 @@ const PROFILE = {
   handy: () => ({ ...devices['Pixel 7'] }),
 }
 
-/** Lädt jede Route einzeln in frischem Kontext und liefert { route, cls, eintraege }; mit `uhr` (ms) geht die Browser-Uhr ab diesem Zeitpunkt. */
+/** Lädt jede Route einzeln in frischem Kontext und liefert { route, cls, eintraege }; mit `uhr` (ms) geht die Browser-Uhr ab diesem Zeitpunkt, mit `{ route, bis }` beginnt die Ruhezeit erst nach der Datei `bis`. */
 export async function erstladenMessen({ dist, profil, routen = ROUTEN, uhr = null }) {
   const browser = await chromium.launch()
   try {
     const ergebnisse = []
-    for (const route of routen) {
+    for (const eintrag of routen) {
+      const { route, bis } = typeof eintrag === 'string' ? { route: eintrag } : eintrag
       const ctx = await browser.newContext({ ...PROFILE[profil](), serviceWorkers: 'block' })
       await ctx.route(/^https?:\/\//, (r) => (`${new URL(r.request().url()).origin}/` === BASIS ? r.fallback() : r.abort()))
       await ausDistLiefern(ctx, dist)
@@ -66,9 +80,11 @@ export async function erstladenMessen({ dist, profil, routen = ROUTEN, uhr = nul
         await r.fallback()
       })
       const seite = await ctx.newPage()
+      const da = bis && new Promise((fertig) => seite.on('requestfinished', (r) => bis.test(r.url()) && fertig()))
       await seite.addInitScript(shiftHaken)
       if (uhr !== null) await seite.addInitScript(uhrVorstellen, uhr - Date.now())
       await seite.goto(`${BASIS}${route}`, { waitUntil: 'load' })
+      if (da) await aufDatei(da, `${route}: ${bis.source}`)
       await seite.waitForTimeout(3000)
       const eintraege = await seite.evaluate(() => window.__shifts)
       ergebnisse.push({ route, cls: clsSumme(eintraege), eintraege })

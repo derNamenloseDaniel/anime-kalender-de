@@ -21,6 +21,7 @@ export interface RiegelTitel {
   titleEn?: string
   titleRomaji?: string
   format?: string
+  episodes?: number | null
   franchiseId?: number
   streams?: Array<{ url: string; seite?: string }>
 }
@@ -83,6 +84,11 @@ export interface RiegelDaten {
   anker?: (titel: string | null | undefined, ids: number[]) => { id: number; nr: number } | null
 }
 
+/** Die Ausnahme gilt nur, wenn der eine Titel alle Folgen der Netflix-Liste tragen kann (Vigilantes: 13 gegen 13 + 13). */
+function fasst(titel: RiegelTitel, netflix: Staffel[]): boolean {
+  return !titel.episodes || netflix.reduce((summe, s) => summe + (s.folgen ?? 0), 0) <= titel.episodes
+}
+
 export function baueRiegel({ titles, anbieter, reihen, index, anker = folgeUeberTitel }: RiegelDaten): Riegel {
   const jeAdresse = new Map<string, RiegelTitel[]>()
   const jeReihe = new Map<number, RiegelTitel[]>()
@@ -116,7 +122,7 @@ export function baueRiegel({ titles, anbieter, reihen, index, anker = folgeUeber
       const bekannt = (kennung ? (anbieter[kennung] as { staffeln?: Staffel[] } | undefined)?.staffeln : undefined) ?? []
       const netflix = [...new Map([...bekannt, ...liste(z.staffeln)].map((s) => [s.seq, s])).values()]
       if (netflix.length <= 1 && kandidaten.size <= 1) return { art: 'frei' }
-      if (an.length === 1 && zaehltDurch(netflix)) return { art: 'frei' }
+      if (an.length === 1 && zaehltDurch(netflix) && fasst(an[0]!, netflix)) return { art: 'frei' }
 
       const frueher = z.gti ? index[z.gti] : undefined
       const treffer = anker(z.folgentitel, [...kandidaten.keys()])

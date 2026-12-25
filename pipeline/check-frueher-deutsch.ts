@@ -182,7 +182,7 @@ try {
   pruefe('dasselbe Jahr: der eigene Termin gewinnt', jahr('2026'), true)
   pruefe('Jahre von bis, beide vorher (Evangelion, „1998 - 2000“): die Angabe bleibt', jahr('1998 - 2000'), false)
   pruefe('Jahre bis ins Jahr des Termins: der eigene Termin gewinnt', jahr('2025 - 2026'), true)
-  pruefe('Monatsangabe (Log Horizon 2, Viewsters Simulcast): der eigene Termin gewinnt', [jahr('11.2014 - 08.04.2015', 'Viewster AG'), jahr('11.2014')], [true, true])
+  pruefe('Monatsangabe (Log Horizon 2, Viewsters Simulcast): der eigene Termin gewinnt', [jahr('11.2014 - 08.04.2015', 'Viewster AG'), jahr('11.2014'), jahr('2014 - 03.2015')], [true, true, true])
   pruefe('nur das Jahr, Verlag ist ein Streamingdienst: der eigene Termin gewinnt', jahr('1986', 'Crunchyroll'), true)
   pruefe('weder Tag noch Jahr: der eigene Termin gewinnt', [jahr(undefined), jahr('unbekannt')], [true, true])
   const { ersteAusstrahlung } = await import('./lib/frueher-deutsch.ts')

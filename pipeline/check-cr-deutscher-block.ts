@@ -97,6 +97,7 @@ gleich('vorherDeutsch: Serie ohne Eintrag', vorherDeutsch(bestand, 'GNEU'), 0)
     kennungen: { adressen: { [URL_]: { seriesId: SERIE, geprueftAm: '2026-08-21' } } },
     jeSerie: new Map(),
     neuFolgen: new Map(),
+    spaeteste: {},
     seitenHolen: () => Promise.reject(new Error('kein Seitenaufruf')),
     nurFehler: false,
     fehlerGrenze: '2026-12-01',

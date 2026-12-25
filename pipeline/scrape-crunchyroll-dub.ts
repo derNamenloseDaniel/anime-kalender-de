@@ -71,6 +71,7 @@ import { offenMelden } from './lib/cr-offen.ts'
 import { waehleAdressen, type AuswahlSchalter } from './lib/cr-dub-auswahl.ts'
 import { ladeKennungen, kennungenSichern } from './lib/cr-dub-kennungen.ts'
 import { bearbeiteAdresse, type AdressErgebnis, type AdressKontext } from './lib/cr-dub-adresse.ts'
+import { ladeSpaetesteTage, sichereSpaetesteTage, type SpaetesteTage } from './lib/cr-spaetester-termin.ts'
 import { leseAlleSeitenanzeige } from './lib/cr-dub-seitenanzeige.ts'
 import {
   CrunchyrollApi,
@@ -481,6 +482,7 @@ interface LaufStand {
   adressen: string[]
   bestand: Map<string, CrSerie>
   neuFolgen: Map<string, string[]>
+  spaeteste: SpaetesteTage
   fehlerGrenze: string
   melden: (i: number, kurz: string, serie: CrSerie) => void
   melde: (jetzt: number, text?: string) => void
@@ -618,10 +620,13 @@ async function main(): Promise<void> {
    */
   const browserHalter = browserHolerMit(() => chromium.launch(), log)
   /** Schreibt den Stand — alles Bekannte plus alles gerade Gelesene. */
-  const sichern = () =>
+  const spaeteste = ladeSpaetesteTage()
+  const sichern = () => {
     writeJson('data/crunchyroll-dub.json', { scrapedAt: new Date().toISOString(), serien: [...bestand.values()] }, true)
+    sichereSpaetesteTage(spaeteste)
+  }
   const melden = (i: number, kurz: string, serie: CrSerie) => log(serienZeile(i, adressen.length, kurz, serie))
-  const stand = { adressen, bestand, neuFolgen, fehlerGrenze, melden, melde, sichern }
+  const stand = { adressen, bestand, neuFolgen, spaeteste, fehlerGrenze, melden, melde, sichern }
   if (SEITENANZEIGE) await leseSeitenanzeige(browserHalter, stand)
   else await leseRegelweg(zugang, browserHalter, stand)
 }

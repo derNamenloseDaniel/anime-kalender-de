@@ -7,6 +7,7 @@ import path from 'node:path'
 import { legeGhAttrappe } from './gh-attrappe.mjs'
 import { spawnMitLimit } from './kind-mit-limit.mjs'
 import { baueBericht, findeLauf, geaenderteListen, starte, urteilListe, warte, zustandText } from './mutationsprobe-pr.mjs'
+import { neuesterFertiger } from './mutationsprobe-vorhanden.mjs'
 
 const KOPF = 'c'.repeat(40)
 const ALT = 'd'.repeat(40)
@@ -36,6 +37,14 @@ assert.equal(findeLauf([lauf(1, `Mutationsprobe ${L1} @ ${KOPF}`), lauf(3, `Muta
 assert.equal(findeLauf([lauf(1, `Mutationsprobe ${L1} @ ${ALT}`)], KOPF, L1, 0), null, 'anderer Kopf zählt nicht')
 assert.equal(findeLauf([lauf(1, `Mutationsprobe ${L2} @ ${KOPF}`)], KOPF, L1, 0), null, 'andere Liste zählt nicht')
 assert.equal(findeLauf([lauf(1, `Mutationsprobe ${L2} @ ${KOPF}`)], KOPF, L2, 0).databaseId, 1, 'die zweite Liste wird gefunden')
+
+// Übernommen wird nur der neueste fertige Lauf mit Urteil: kein Aussuchen eines älteren grünen, kein laufender, kein abgebrochener.
+{
+  const zuL1 = (id, extra) => lauf(id, `Mutationsprobe ${L1} @ ${KOPF}`, extra)
+  const laeufe = [zuL1(1), zuL1(3, { conclusion: 'failure' }), zuL1(2), zuL1(5, { status: 'in_progress', conclusion: '' }), zuL1(4, { conclusion: 'cancelled' }), lauf(6, `Mutationsprobe ${L2} @ ${KOPF}`), lauf(7, `Mutationsprobe ${L1} @ ${ALT}`)]
+  assert.equal(neuesterFertiger(laeufe, KOPF, L1).databaseId, 3, 'der neueste mit Urteil, auch wenn er rot ist')
+  assert.equal(neuesterFertiger(laeufe, ALT, L2), null)
+}
 
 // A3: ein alter, fertiger Lauf mit gleichem Titel (Rerun, zweiter Prüferlauf) ist keine Antwort auf den Dispatch von jetzt.
 {

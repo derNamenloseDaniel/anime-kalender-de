@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-25T04:12:23.485Z",
-  "titleCount": 2933,
+  "generatedAt": "2026-12-25T14:27:17.885Z",
+  "titleCount": 2934,
   "belegtCount": 2658,
   "releaseCount": 1047,
-  "eventCount": 4656,
+  "eventCount": 4657,
   "genres": [
     "Action",
     "Adventure",
@@ -193,8 +193,8 @@
     "Ausgabe bei aniSearch",
     "Akibapass",
     "Amazon Video",
-    "Rakuten TV",
     "Amazon (DVD / Blu-ray)",
+    "Rakuten TV",
     "Sky Store",
     "Videobuster",
     "Rtl+",
@@ -224,8 +224,8 @@
     "Amazon Prime (Pokémon TV)",
     "Netzkino",
     "Plex",
-    "Rakuten Live",
     "Cinemix+ Amazon Channel",
+    "Rakuten Live",
     "Hugendubel",
     "Jpc",
     "Midnight Factory Amazon Channel",
@@ -317,13 +317,13 @@
   ],
   "anbieterStand": {
     "Anime2You": {
-      "gemeldet": 32,
-      "bestaetigt": 147,
+      "gemeldet": 51,
+      "bestaetigt": 129,
       "widerlegt": 3
     },
     "Manime": {
-      "gemeldet": 0,
-      "bestaetigt": 1,
+      "gemeldet": 1,
+      "bestaetigt": 0,
       "widerlegt": 0
     },
     "aniSearch": {

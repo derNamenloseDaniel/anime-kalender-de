@@ -71,7 +71,7 @@ function sortiere<T extends { url: string; serientitel?: string | null }>(
 /** Eine Zeile je Adresse: Titel, Anzahl zurückgehalten und wie der Rest zugeordnet wurde. */
 export function berichtZeilen(jeAdresse: readonly AdressZahl[]): string[] {
   return jeAdresse.map(
-    (a) => `Netflix ohne Staffel: ${a.name} (${a.url}): ${a.zurueck} zurückgehalten, ${a.folgentitel} über den Folgentitel, ${a.kennung} über die Folgenkennung`,
+    (a) => `Netflix ohne Staffel: ${a.name} (${a.url}): ${a.zurueck} zurückgehalten, ${a.folgentitel} über den Folgentitel, ${a.kennung} mit Staffel aus der Folgenkennung`,
   )
 }
 
@@ -114,7 +114,7 @@ export function riegelAufPruefungen<T extends PruefZeile>(zeilen: readonly T[], 
       u.art === 'folgentitel'
         ? { ...p, titel_id: u.id, folge_nr: u.nr, staffel: null, staffeln: null, ankerTitel: true }
         : p.staffeln
-          ? { ...p, titel_id: null, staffel: u.staffel }
+          ? { ...p, titel_id: null, staffel: u.staffel, folgen: u.folgen ?? p.folgen }
           : /* Ohne Staffelliste zählte der Einleser wieder über die Nummer. */ null,
   )
 }

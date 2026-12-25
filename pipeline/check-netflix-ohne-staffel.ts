@@ -69,7 +69,7 @@ pruefe('unlesbare Liste zählt nicht', art(zeile(400, { staffeln: '{' })), 'frei
 pruefe('unbekannte Adresse: die gemeldete Kennung nennt die Reihe', art(zeile(999, { titelId: 31 })), 'zurueck')
 pruefe('umgeleitete und Sprach-Adresse gilt wie die Kennung', art(zeile(100, { url: 'https://www.netflix.com/de/title/100' })), 'zurueck')
 pruefe('Folgentitel ordnet zu', riegel.beurteile(zeile(100, { folgentitel: 'Treffer', titelId: 11 })), { art: 'folgentitel', id: 12, nr: 3 })
-pruefe('Folgenkennung nennt die Staffel', riegel.beurteile(zeile(100, { gti: '9001' })), { art: 'kennung', staffel: 2 })
+pruefe('Folgenkennung nennt die Staffel', riegel.beurteile(zeile(100, { gti: '9001' })), { art: 'kennung', staffel: 2, folgen: 12 })
 pruefe('widersprüchliche Folgenkennung: zurück', art(zeile(100, { gti: '9002' })), 'zurueck')
 const reihen = { '1': [{ id: 11, name: 'Titel', format: 'TV', jpStart: '2020-01-01' }, { id: 12, name: 'Titel 2', format: 'TV', jpStart: '2021-01-01' }] }
 pruefe('Folgentitel und Kennung einig', baueRiegel({ ...daten, reihen }).beurteile(zeile(100, { folgentitel: 'Treffer', gti: '9001' })).art, 'folgentitel')
@@ -83,10 +83,11 @@ const p = riegelAufPruefungen(
   riegel,
 )
 pruefe('Meldungen: was weitergeht', p.zeilen.map((z) => [z.id, z.titel_id, z.staffel, z.folge_nr, z.staffeln === null]), [[2, 12, null, 3, true], [3, null, 2, 20, false], [5, 11, null, 20, false]])
+pruefe('Meldungen: Kennungszeile trägt die Staffelgröße', (p.zeilen.find((z) => z.id === 3) as { folgen?: number } | undefined)?.folgen, 12)
 pruefe('Meldungen: zurück', p.zurueck.map((z) => z.id), [1, 4])
 pruefe('Meldungen: Originale der Zugeordneten', p.zugeordnet.map((z) => [z.id, z.folge_nr]), [[2, 20], [3, 20]])
 pruefe('Meldungen: Zahlen je Adresse', p.jeAdresse, [{ url: url(100), name: 'Titel 11', zurueck: 2, folgentitel: 1, kennung: 1 }])
-pruefe('Bericht', berichtZeilen(p.jeAdresse), [`Netflix ohne Staffel: Titel 11 (${url(100)}): 2 zurückgehalten, 1 über den Folgentitel, 1 über die Folgenkennung`])
+pruefe('Bericht', berichtZeilen(p.jeAdresse), [`Netflix ohne Staffel: Titel 11 (${url(100)}): 2 zurückgehalten, 1 über den Folgentitel, 1 mit Staffel aus der Folgenkennung`])
 pruefe('Seriennamen der Meldung gehen vor', riegelAufPruefungen([meldung(9, { serientitel: 'Serie' })], riegel).jeAdresse[0]!.name, 'Serie')
 pruefe('Folgentitel-Gruppe je Titel', gruppenSchluessel(p.zeilen[0]!) === gruppenSchluessel({ ...p.zeilen[0]!, titel_id: 11 }), false)
 

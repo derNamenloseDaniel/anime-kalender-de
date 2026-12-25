@@ -40,7 +40,8 @@ export interface RiegelZeile {
 export type Urteil =
   | { art: 'frei' }
   | { art: 'folgentitel'; id: number; nr: number }
-  | { art: 'kennung'; staffel: number }
+  /* `folgen`: wie viele Folgen Netflix' Liste in dieser Staffel führt; der Folgenzahl-Wächter braucht sie. */
+  | { art: 'kennung'; staffel: number; folgen?: number }
   | { art: 'zurueck' }
 
 type AnbieterListen = Record<string, unknown>
@@ -124,7 +125,7 @@ export function baueRiegel({ titles, anbieter, reihen, index, anker = folgeUeber
         const nr = staffelVon(treffer.id)
         return frueher && nr !== undefined && nr !== frueher ? { art: 'zurueck' } : { art: 'folgentitel', ...treffer }
       }
-      return frueher ? { art: 'kennung', staffel: frueher } : { art: 'zurueck' }
+      return frueher ? { art: 'kennung', staffel: frueher, folgen: netflix.find((s) => s.seq === frueher)?.folgen } : { art: 'zurueck' }
     },
   }
 }

@@ -11,12 +11,12 @@ const URL3 = 'https://www.netflix.com/title/300'
 const titles = [titel(7004, 'Kennreihe', URL3, 2018, 7004), titel(7005, 'Kennreihe 2', URL3, 2019, 7004), titel(7001, 'Doppelreihe', URL1, 2020, 7001), titel(7002, 'Doppelreihe 2', URL1, 2021, 7001), titel(7003, 'Einteiler', URL2, 2019, 7003)]
 const reihe = (ids) => ids.map((id) => ({ id, name: titles.find((t) => t.id === id).titleDe, format: 'TV', jpStart: titles.find((t) => t.id === id).jpStart }))
 const listen = {
-  300: { staffeln: [{ seq: 1, name: 'St. 1', folgen: 12, erste: 1 }] },
+  300: { staffeln: [{ seq: 1, name: 'St. 1', folgen: 12, erste: 1 }, { seq: 2, name: 'St. 2', folgen: 12, erste: 13 }] },
   100: { staffeln: [{ seq: 1, name: 'St. 1', folgen: 12, erste: 1 }, { seq: 2, name: 'St. 2', folgen: 12, erste: 13 }] },
   200: { staffeln: [{ seq: 1, name: 'St. 1', folgen: 12, erste: 1 }, { seq: 2, name: 'St. 2', folgen: 12, erste: 13 }] },
 }
 /* Die geerbte Liste der Doppelreihe nennt nur Staffel 1: An der Basis wird Staffel 2 damit `available: false`. */
-const STAFFELTEXT = (kennung) => JSON.stringify(kennung === 100 ? listen[kennung].staffeln.slice(0, 1) : listen[kennung].staffeln)
+const STAFFELTEXT = (kennung) => JSON.stringify(kennung !== 200 ? listen[kennung].staffeln.slice(0, 1) : listen[kennung].staffeln)
 
 export const KULISSE_DATEIEN = {
   'public/data/titles.json': titles,
@@ -49,7 +49,7 @@ const meldung = (f, i) => ({
   sprachen: '["de|Deutsch"]',
   befund: 'dub',
   titel: null,
-  folgen: f.folgen ?? null,
+  folgen: null,
   folge_nr: f.nr,
   staffel: f.staffel,
   staffeln: STAFFELTEXT(Number(f.url.split('/').pop())),
@@ -88,8 +88,8 @@ const rohfolge = (f, i) => ({
   ton_de: 'ja',
 })
 const mitStaffel = { url: URL2, nr: 1, titel: 'Unbekannt D', gti: '5500', staffel: 1 }
-const mitKennung = { url: URL3, nr: 13, titel: 'Unbekannt E', gti: '5530', staffel: null, folgen: 12 }
-const mitKennung1 = { url: URL3, nr: 1, titel: 'Unbekannt F', gti: '5531', staffel: null, folgen: 12 }
+const mitKennung = { url: URL3, nr: 13, titel: 'Unbekannt E', gti: '5530', staffel: null }
+const mitKennung1 = { url: URL3, nr: 1, titel: 'Unbekannt F', gti: '5531', staffel: null }
 const meldungen = [...FOLGEN, mitStaffel, mitKennung, mitKennung1].map(meldung)
 const rohfolgen = FOLGEN.map(rohfolge)
 const json = (body) => new Response(JSON.stringify(body), { status: 200 })

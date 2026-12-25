@@ -596,7 +596,9 @@ for (const gruppe of jeAdresse.values()) {
    * Online fängt jede Staffel wieder bei 1 an. Wer das umrechnet statt es zu
    * lesen, schreibt Befunde an die falsche Staffel.
    */
-  const anbieterStaffeln = leseAnbieterStaffeln(gruppe)
+  /* Eine eigene Liste geht der geerbten vor (`erbtStaffelliste`). */
+  const eigene = leseAnbieterStaffeln(gruppe.filter((x) => !geerbt.has(x.id)))
+  const anbieterStaffeln = eigene ?? leseAnbieterStaffeln(gruppe)
   staffeln = staffelnMitAdresse(anbieterStaffeln, staffeln, staffelnDerAdresse(liste, nachUrl.get(schluesselAdresse(p.url)) ?? []))
   /* Beginnt die Liste nicht bei Staffel 1, ordnet die Staffelsumme zu, wenn Folgentitel sie bestätigen (F100). */
   const summe = summeFuerGruppe(gruppe, anbieterStaffeln, staffeln)
@@ -619,7 +621,6 @@ for (const gruppe of jeAdresse.values()) {
    * auf eine Seite, die sie nicht enthält. Das ist Netflix' eigene Auskunft,
    * kein Rückschluss, und wird wie die Tonspuren behandelt.
    */
-  const eigene = leseAnbieterStaffeln(gruppe.filter((x) => !geerbt.has(x.id)))
   if (eigene || !anbieterStaffeln) merkeAnbieterStruktur({ p, anbieterStaffeln: eigene, anbieterStruktur, heute, gruppe })
   /* Roh 1:1 festhalten, auch wenn die Zuordnung gleich scheitert: jede Meldung der Gruppe mit der Nummer des Anbieters. */
   for (const x of gruppe) if (!riegelAdressen.has(x.url)) uebernimmRoh(anbieterRoh, x as unknown as RohMeldung)

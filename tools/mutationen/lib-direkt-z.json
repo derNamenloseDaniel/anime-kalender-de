@@ -142,7 +142,7 @@
     "datei": "pipeline/lib/synchro-widerspruch.ts",
     "suche": "t.anisearchId ? b",
     "ersetze": "true ? b",
-    "zeile": 30
+    "zeile": 35
    }
   ]
  },
@@ -156,7 +156,7 @@
     "datei": "pipeline/lib/synchro-widerspruch.ts",
     "suche": "b.nachTitel[String(t.id)] ?? ",
     "ersetze": "",
-    "zeile": 30
+    "zeile": 35
    }
   ]
  },
@@ -170,7 +170,7 @@
     "datei": "pipeline/lib/synchro-widerspruch.ts",
     "suche": "b.nachAnisearch[String(t.anisearchId)]",
     "ersetze": "undefined",
-    "zeile": 30
+    "zeile": 35
    }
   ]
  },
@@ -184,7 +184,7 @@
     "datei": "pipeline/lib/synchro-widerspruch.ts",
     "suche": " && DEUTSCH_MARKEN.has(marke)",
     "ersetze": "",
-    "zeile": 31
+    "zeile": 36
    }
   ]
  },
@@ -198,7 +198,7 @@
     "datei": "pipeline/lib/synchro-widerspruch.ts",
     "suche": "b.handJa.has(t.id)",
     "ersetze": "!b.handJa.has(t.id)",
-    "zeile": 32
+    "zeile": 37
    }
   ]
  },
@@ -212,7 +212,7 @@
     "datei": "pipeline/lib/synchro-widerspruch.ts",
     "suche": "['d', 'c']",
     "ersetze": "['d']",
-    "zeile": 4
+    "zeile": 5
    }
   ]
  },
@@ -226,7 +226,7 @@
     "datei": "pipeline/lib/synchro-widerspruch.ts",
     "suche": "['d', 'c']",
     "ersetze": "['d', 'c', 'p']",
-    "zeile": 4
+    "zeile": 5
    }
   ]
  },
@@ -240,7 +240,7 @@
     "datei": "pipeline/lib/synchro-widerspruch.ts",
     "suche": "['d', 'c']",
     "ersetze": "['c']",
-    "zeile": 4
+    "zeile": 5
    }
   ]
  },
@@ -254,7 +254,7 @@
     "datei": "pipeline/lib/synchro-widerspruch.ts",
     "suche": "'Handbeleg dub: true'",
     "ersetze": "'Handbeleg'",
-    "zeile": 32
+    "zeile": 37
    }
   ]
  },
@@ -268,7 +268,7 @@
     "datei": "pipeline/lib/synchro-widerspruch.ts",
     "suche": "aniSearch-Marke",
     "ersetze": "Marke",
-    "zeile": 31
+    "zeile": 36
    }
   ]
  },

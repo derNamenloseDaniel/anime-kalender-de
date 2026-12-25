@@ -16,4 +16,5 @@
   tmdb: true
 - id: 174188 # Nukitashi (stand schon mit TMDB-Bild auf der Seite)
   tmdb: true
-- id: 1342 # Violence Jack: Evil Town
+- id: 1342 # Violence Jack: Evil Town (TMDB-Banner angesehen)
+  tmdb: true

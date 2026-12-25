@@ -25,7 +25,7 @@ const schreibe = (name: string, inhalt: unknown) => {
 
 /* 900001: die Serie, die Brücke gab ihr die Filmseite 910001, gebunden ist 910002 (geplante Synchro). 900002: gebunden ohne Deutsch, der Auszug kennt ihn nicht.
    900003: verworfen, ohne Ersatz. 900004: unberührt, richtige Seite. 900005: gebunden, Seite nirgends geführt. 900006: gebunden, der Eintrag hinkt der Liste nach. */
-schreibe('anisearch-ids-hand.yaml', '# Kulisse, früher 900002: 910023\n900002: 910022\n900001: 910002  # Serie\n900005: 910055\n900006: 910066\n')
+schreibe('anisearch-ids-hand.yaml', '# Kulisse, früher 900004: 910024\n900002: 910022\n900001: 910002  # Serie\n900005: 910055\n900006: 910066\n')
 const abruf = (anisearchId: number, runtimeMinutes: number) => ({ anisearchId, info: { runtimeMinutes, synonyms: [`Zweitname ${anisearchId}`] } })
 schreibe('anisearch.json', { 900001: abruf(910001, 107), 900003: abruf(910003, 5), 900004: abruf(910004, 24), 900005: abruf(910050, 50) })
 const name = (anisearchId: number) => ({ titel: `Deutscher Name ${anisearchId}`, quelle: 'sprachblock', anisearchId })

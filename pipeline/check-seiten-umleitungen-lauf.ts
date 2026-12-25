@@ -41,7 +41,7 @@ try {
   schreibe('public/data/releases.json', [release])
   schreibe('public/data/meta.json', { belegtCount: 1, platforms: ['netflix', 'unbekannt'] })
 
-  const bauen = () => spawnSync(process.execPath, [tsx, join(repo, 'pipeline/build-share-pages.ts')], { env: { ...process.env, AK_ROOT: kulisse, SITE_URL: 'https://anime-kalender.de/' }, encoding: 'utf8', windowsHide: true, timeout: 120_000 })
+  const bauen = () => spawnSync(process.execPath, [tsx, join(repo, 'pipeline/build-share-pages.ts')], { env: { ...process.env, AK_ROOT: kulisse, SITE_URL: 'https://anime-kalender.de/' }, cwd: kulisse, encoding: 'utf8', windowsHide: true, timeout: 120_000 })
   const lauf = bauen()
   pruefe('Seitenbau läuft durch', lauf.status === 0, lauf.stderr.slice(-600))
   pruefe('Schlusszeilen nennen Kalender und Weiterleitungen', lauf.stdout.includes('16 leere Plattform-Kalender ergänzt'), lauf.stdout)

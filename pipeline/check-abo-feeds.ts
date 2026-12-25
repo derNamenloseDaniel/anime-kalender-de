@@ -17,7 +17,6 @@ mkdirSync(process.env.AK_ROOT, { recursive: true })
 symlinkSync(join(process.cwd(), 'data'), join(process.env.AK_ROOT, 'data'))
 mkdirSync(join(wurzel, 'data'), { recursive: true })
 writeFileSync(join(wurzel, 'data', 'kennungen.json'), JSON.stringify({ titel: [[1, 101]] }))
-const repo = process.cwd()
 const { schreibeAboFeeds } = await import('./bau/14-ics.ts')
 process.chdir(wurzel)
 
@@ -67,7 +66,7 @@ pruefe('all.ics ohne jeden Termin ist gültig', gueltig(lies(feeds, 'all.ics')),
 pruefe('buildIcs: nur der Abo-Kalender ohne Termine trägt die Zeitzone', gueltig(buildIcs([], { abo: true })) && !buildIcs([]).includes('VTIMEZONE') && !buildIcs([ev], { abo: true }).includes('VTIMEZONE'))
 
 /* Seitenbau: Daten aus einem früheren Bau kennen die leeren Feeds nicht; `dist/` bekommt sie trotzdem. */
-process.chdir(repo)
+/* Der Arbeitsordner bleibt die Wegwerf-Wurzel: Ein Fehler mit relativem Pfad schriebe sonst ins Repo. */
 const { ergaenzeFeeds, feedPlattformen, plattformFeed, plattformKalender } = await import('./lib/abo-feeds.ts')
 pruefe('die Liste nennt Angebotenes einmal und dazu', feedPlattformen(['netflix', 'unbekannt']).join() === [...feedPlattformen([]), 'unbekannt'].join() && feedPlattformen([]).length === 15, feedPlattformen(['netflix', 'unbekannt']))
 pruefe('Dateiname und Kalendername', plattformFeed('tv') === 'platform-tv.ics' && plattformKalender('tv') === 'Anime-Kalender DE – tv')

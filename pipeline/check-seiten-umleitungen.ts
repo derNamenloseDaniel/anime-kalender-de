@@ -33,6 +33,8 @@ for (const s of seiten) {
   mkdirSync(join(dist, 't', s), { recursive: true })
   writeFileSync(join(dist, 't', s, 'index.html'), `echte Seite ${s}`)
 }
+/* Arbeitsordner im Wegwerf-Ordner: Ein Fehler mit relativem Pfad schriebe sonst ins Repo. */
+process.chdir(dist)
 const zahl = schreibeUmleitungen(dist, liste, seiten)
 
 const seite = (s: string) => (existsSync(join(dist, 't', s, 'index.html')) ? readFileSync(join(dist, 't', s, 'index.html'), 'utf8') : '')
@@ -67,6 +69,7 @@ const vorher = seite('12')
 const belegt = schreibeUmleitungen(dist, [{ von: '12', ak: 21, adresse: '21' }], seiten)
 pruefe('eine echte Titelseite wird nie überschrieben', seite('12') === vorher && belegt.seite === 0 && belegt.panel === 0, seite('12'))
 
+process.chdir(tmpdir())
 rmSync(dist, { recursive: true, force: true })
 console.log(verletzt ? `\n${verletzt} Zusicherung(en) verletzt.` : 'Weiterleitungen: jedes Ziel passt.')
 process.exit(verletzt ? 1 : 0)

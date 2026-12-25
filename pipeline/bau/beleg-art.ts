@@ -8,7 +8,8 @@
  * - `katalog@JJJJ-MM-TT` Crunchyroll-Katalog nennt Deutsch für die Serie (`data/crunchyroll-dub.json`) oder für das eine Video des Titels (`data/crunchyroll-offene.json`), mit Abrufdatum
  * - `adn`               ADN nennt an jeder Folge des Wegs den Sprachcode `vde` (`data/adn-raw`, `beurteileAdnVerweis`); ohne Datum, das Archiv führt keines je Folge
  * - `meldung`           Sprachangabe der Anbieterseite, von einer angemeldeten Sitzung gelesen (`data/prime-zugeordnet.json`, auch Disney+ und Netflix);
- *                       bei Netflix auch die gemessene Staffelliste (`data/anbieter-roh.json`) samt gemessenem Urteil des Titels
+ *                       bei Netflix auch die gemessene Staffelliste (`data/anbieter-roh.json`) samt gemessenem Urteil des Titels,
+ *                       bei YouTube die Tonangabe der Videoseite („Audio: Deutsch“, `data/youtube-befunde.json`)
  * - `tonspur`           Tonspur laut Streaming-Availability-API (`motnTon`)
  * - `artikel@JJJJ-MM-TT` ein Artikel nennt die deutsche Synchro bei diesem Anbieter, dessen Seite hat niemand gelesen (`nurArtikel` am Handbeleg,
  *                       Zitat am kuratierten Termin), mit Eintragsdatum; schwächer als jede gelesene Angabe und keine Messung (24.12.2026)
@@ -42,6 +43,8 @@ export interface BelegQuellen {
   adn: (url: string, titleId: number) => boolean
   /** `titel|anbieter|adressKern` der Anbieterseiten, deren gelesene Sprachangabe Deutsch nennt. */
   meldung: ReadonlySet<string>
+  /** Adresskerne der YouTube-Videos, deren Seite Deutsch als Ton nennt (`youtubeAudioQuelle`). */
+  youtube: ReadonlySet<string>
   /** Streams, deren Ton nur die Streaming-Availability-API belegt (`motnTonSchluessel`). */
   motnTon: ReadonlySet<string>
   /** Misst die Netflix-Staffelliste an dieser Seite Deutsch, und steht ein gemessenes Urteil des Titels dazu (`netflixMessungQuelle`)? */
@@ -176,6 +179,14 @@ export function meldungQuelle(meldungen: Readonly<Record<string, SeitenMeldung>>
   return da
 }
 
+type YoutubeSeite = { audioDeutsch?: boolean; andereFassung?: boolean; kategorie?: string }
+
+/** YouTube-Videos, deren Seite „Audio: Deutsch“ nennt; ein Trailer oder eine fremde Fassung belegt den Weg nicht. */
+export function youtubeAudioQuelle(befunde: Readonly<Record<string, YoutubeSeite>>): Set<string> {
+  const da = Object.entries(befunde).filter(([, b]) => b.audioDeutsch === true && !b.andereFassung && b.kategorie !== 'Trailers')
+  return new Set(da.map(([url]) => adressKern(url)))
+}
+
 /** Die Belege eines Wegs in fester Reihenfolge (Stärke); leer, wo keine der Quellen ihn nennt. */
 export function belegArtenVon(titleId: number, s: StreamLink, q: BelegQuellen): string[] {
   if (s.dub !== true || s.dubAbgeleitet) return []
@@ -192,7 +203,7 @@ export function belegArtenVon(titleId: number, s: StreamLink, q: BelegQuellen): 
     handDatum ? `hand@${handDatum}` : '',
     katalogDatum ? `katalog@${katalogDatum}` : '',
     s.platform === 'adn' && q.adn(s.url, titleId) ? 'adn' : '',
-    kerne.some((k) => q.meldung.has(`${titleId}|${s.platform}|${k}`)) || (s.platform === 'netflix' && q.netflixGemessen(titleId, s.url)) ? 'meldung' : '',
+    kerne.some((k) => q.meldung.has(`${titleId}|${s.platform}|${k}`)) || (s.platform === 'netflix' && q.netflixGemessen(titleId, s.url)) || (s.platform === 'youtube' && kerne.some((k) => q.youtube.has(k))) ? 'meldung' : '',
     q.motnTon.has(motnTonSchluessel(titleId, s.url)) ? 'tonspur' : '',
     artikelDatum ? `artikel@${artikelDatum}` : '',
   ].filter(Boolean)

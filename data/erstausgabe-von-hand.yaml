@@ -358,6 +358,79 @@
   publisher: 'ProSieben MAXX'
   sources:
     - https://www.anime2you.de/news/956062/one-piece-fan-letter-auf-prosieben-maxx/
+# ---- „Spätestens seit“ (`spaetestens: true`, 25.12.2026): An dem Tag lief die deutsche Fassung schon, der Beginn ist nicht belegt.
+# Attack on Titan Final Season Part 2 (Abruf 25.12.2026): Anime2You 563230 vom 27.04.2022: „Die Episoden 60 bis 82 … sind ab sofort mit deutscher Vertonung verfügbar.“
+- anilistId: 131681
+  title: 'Attack on Titan: Final Season Part 2'
+  von: '2022-04-27'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/563230/attack-on-titan-final-season-deutsch-crunchyroll/
+
+# Miss Nagatoro (Abruf 25.12.2026): Anime2You 538869 vom 12.01.2022: „Seit Kurzem steht diese auf Abruf zur Verfügung.“
+- anilistId: 120697
+  title: 'Ijiranaide, Nagatoro-san'
+  von: '2022-01-12'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/538869/miss-nagatoro-auf-deutsch/
+
+# Re:ZERO Staffel 2 (Abruf 25.12.2026): Anime2You 627110 vom 09.12.2022: „mit deutscher Vertonung auf der Plattform gestartet ist“
+- anilistId: 108632
+  title: 'Re:ZERO Season 2'
+  von: '2022-12-09'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/627110/crunchyroll-re-zero-staffel-2-deutsch/
+
+# The Dangers in My Heart (Abruf 25.12.2026): Anime2You 777782 vom 22.03.2024: „Alle zwölf Episoden … können ab sofort mit deutscher Sprachausgabe“ (Prime Video)
+- anilistId: 153152
+  title: 'The Dangers in My Heart'
+  von: '2024-03-22'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/777782/prime-video-dangers-in-my-heart-deutsch/
+
+# TSUKIMICHI Staffel 2 (Abruf 25.12.2026): Anime2You 830969 vom 23.09.2024: „Die ersten zwölf Episoden … zusätzlich auch mit deutscher Synchronisation auf Crunchyroll“
+- anilistId: 139518
+  title: 'TSUKIMICHI: Moonlit Fantasy Staffel 2'
+  von: '2024-09-23'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/830969/tsukimichi-staffel-2-deutsch/
+
+# Dr. STONE: Science Future Part 1 (Abruf 25.12.2026): Anime2You 863756 vom 09.01.2025: „Die erste Folge … steht ab sofort … sowie mit deutscher Vertonung“
+- anilistId: 172019
+  title: 'Dr. STONE: SCIENCE FUTURE'
+  von: '2025-01-09'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/863756/dr-stone-staffel-4-same-day-dub/
+
+# Failure Frame (Abruf 25.12.2026): Anime2You 870537 vom 04.02.2025: „die ab sofort vollständig auf Deutsch gestreamt werden kann“
+- anilistId: 173694
+  title: 'Failure Frame'
+  von: '2025-02-04'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/870537/crunchyroll-zwei-neue-synchro-titel/
+
+# Rent-A-Girlfriend Staffel 4 (Abruf 25.12.2026): Anime2You 920881 vom 24.07.2025: „Die erste Episode … ist ab sofort auf Deutsch im Crunchyroll-Katalog“
+- anilistId: 179344
+  title: 'Rent-A-Girlfriend Staffel 4'
+  von: '2025-07-24'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/920881/crunchyroll-new-saga-synchro-und-mehr/
+
+# Shield Hero Staffel 4 (Abruf 25.12.2026): Anime2You 923009 vom 31.07.2025: „Die erste Episode … ist ab sofort auf Deutsch im Crunchyroll-Portfolio“
+- anilistId: 173780
+  title: 'The Rising of the Shield Hero Staffel 4'
+  von: '2025-07-31'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/923009/crunchyroll-shield-hero-synchro-und-mehr/
+
 # Cardcaptor Sakura: fernsehserien "German TV premiere ... April 5, 2003 on Fox Kids" (Pay-TV); de.wikipedia: "initially broadcast on Fox Kids (Premiere)", Pro7 erst 11.10.2003.
 - anilistId: 232
   title: 'Cardcaptor Sakura'

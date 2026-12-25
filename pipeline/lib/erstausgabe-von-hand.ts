@@ -27,6 +27,8 @@ export interface ErstausgabeVonHand {
   von?: string
   /** Wortlaut der Quelle, wo sie nur einen Zeitraum ohne Tag nennt („Februar 2024“); statt `von`, nie beides. */
   zeitraum?: string
+  /** An `von` lief die deutsche Fassung schon, der Beginn ist unbekannt („spätestens seit“); ohne `publisher`. */
+  spaetestens?: true
   publisher?: string
   sources?: string[]
   deFolgen?: DeFolgenHand
@@ -65,14 +67,22 @@ export function datumFehler(eintraege: ErstausgabeVonHand[]): string[] {
     const at = `Erstausgabe von Hand ${e.anilistId} (${e.title ?? '?'})`
     if (e.von && e.zeitraum) return [`${at}: von und zeitraum zugleich`]
     if (!e.von && !e.zeitraum?.trim()) return [`${at}: weder von noch zeitraum`]
+    if (e.spaetestens !== undefined && (e.spaetestens !== true || !e.von || e.publisher)) return [`${at}: spaetestens nur als true, mit Tag (von) und ohne publisher`]
     return e.sources?.length ? [] : [`${at}: Quelle fehlt`]
   })
+}
+
+/** Ein echter Starttag, der nicht nach dem „spätestens“-Tag des Eintrags liegt, bleibt stehen: Er sagt mehr. */
+export function echterStartGehtVor(e: ErstausgabeVonHand, alt: Title['deErstausgabe']): boolean {
+  if (!e.spaetestens || !alt?.von || alt.spaetestens) return false
+  return Boolean(alt.synchro || alt.quelle === 'wikipedia') && /^\d{4}-\d{2}-\d{2}$/.test(alt.von) && alt.von <= e.von!
 }
 
 /** `deErstausgabe` aus einem Handeintrag; `teil`, wenn die deutsche Fassung kürzer ist als das Werk (der Panel-Kasten sagt dann nicht „alle“). */
 export function handErstausgabe(e: ErstausgabeVonHand, title: Title): NonNullable<Title['deErstausgabe']> {
   return {
     ...(e.von ? { von: e.von } : { zeitraum: e.zeitraum }),
+    ...(e.spaetestens ? { spaetestens: true as const, quelle: 'beleg' as const } : {}),
     ...(e.publisher ? { publisher: e.publisher } : {}),
     synchro: true,
     ...(deFolgenGilt(e.deFolgen, title.episodes) ? { teil: true } : {}),

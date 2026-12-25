@@ -3,3 +3,4 @@
 Teile von `docs/wissen/quellen.md`, neue Abschnitte. Einstieg: [quellen.md](../quellen.md).
 
 - [Anime2You: Prime-Link auf einen Kanal (24.12.2026)](anime2you-prime-link-auf-kanal-24-12-2026.md)
+- [Anime2You: „Staffel 6 (Folge 284 bis 348)“ an einem durchzählenden Titel (25.12.2026)](anime2you-staffel-mit-folgenbereich-25-12-2026.md)

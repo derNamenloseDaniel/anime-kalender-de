@@ -1,8 +1,28 @@
 /*
-  **Welche Staffel und welchen Titel eine Netflix-Meldung nennen darf** (aus `melder.js` gezogen, Umbau ohne
-  Verhaltensänderung; `melder.js` liegt über der Zeilengrenze). Lädt laut Manifest vor `melder.js`; der Zustand bleibt dort
-  und kommt als `w` herein.
+  **Welche Staffel und welchen Titel eine Netflix-Meldung nennen darf** (`melder.js` liegt über der Zeilengrenze). Lädt laut
+  Manifest vor `melder.js`; der Zustand bleibt dort und kommt als `w` herein.
+
+  Bis Ende Oktober 2026 nannte der Player je Staffel die Kennungen ihrer Folgen. Seither fehlt diese Liste: Am 25.12.2026
+  kamen 547 von 571 Folgen ohne Staffel an, und Staffel 2 überschrieb Staffel 1. Sicher ist eine Staffelnummer nur aus
+  1. einer Liste mit Folgenkennungen (Player oder gespeichert),
+  2. einer früheren Meldung derselben Folgenkennung,
+  3. dem Staffelmenü, wenn das Auswahlfeld den Eintrag nennt und nur die Folgen genau dieser Gruppe zu sehen sind.
+  Folgenzahl und Ladereihenfolge entscheiden nie. Bleibt die Nummer bei mehreren Staffeln offen, wird nichts gemeldet.
 */
+
+/** Prüflisten, deren `nr` Netflix' eigene Staffelnummer ist (`tools/extension-offene-liste.mjs`). */
+const NETFLIX_ZAEHLT = ['anbieter', 'anbieter-gerechnet']
+/** So oft schaut die Erweiterung nach der Wahl eines Menüeintrags auf die Seite, und so lange wartet sie dazwischen. */
+const STAFFEL_BLICKE = 12
+const STAFFEL_PAUSE_MS = 400
+/** So viele Folgentitel einer Gruppe müssen zu sehen sein (bei kürzeren Staffeln alle). */
+const STAFFEL_TITEL = 3
+
+const kennungDerGruppe = (folge) => String(folge?.seasonId ?? '')
+const nummernSpanne = (gruppe) => {
+  const nummern = gruppe.map((f) => Number(f.nummer))
+  return [Math.min(...nummern), Math.max(...nummern)]
+}
 
 /**
  * **Netflix' Staffelnummer einer Gruppe — über die Folgenkennungen, nicht über die Folgenzahl**
@@ -21,32 +41,250 @@ function akNetflixSeqAusListen(listen, gruppe) {
   return null
 }
 
+/** Die Staffeln, die frühere Meldungen den Folgen einer Gruppe geben; je Aufruf einmal gerechnet (One Piece: 38 Gruppen, 1.140 Folgen). */
+function akNetflixGemeldeteStaffeln(gruppe, w) {
+  w.gemeldetJe ??= new Map()
+  let staffeln = w.gemeldetJe.get(gruppe)
+  if (!staffeln) {
+    staffeln = new Set(gruppe.map((f) => w.jeFolge?.get(String(f.videoId))?.staffel).filter((nr) => Number.isFinite(nr)))
+    w.gemeldetJe.set(gruppe, staffeln)
+  }
+  return staffeln
+}
+
 /**
- * **Was eine Netflix-Meldung als Staffel und Titel mitgibt — nur, was sicher ist** (24.09.2026).
+ * Die Staffel aus früheren Meldungen derselben Folgen. `null` auch bei Widerspruch: Die Meldungen sind uneins, eine andere
+ * geladene Gruppe trägt dieselbe Nummer, oder das Menü nennt für sie eine andere Folgenzahl (Meldungen vom September 2026
+ * trugen die Ladereihenfolge als Staffel).
+ */
+function akNetflixSeqAusMeldungen(gruppe, w) {
+  const hier = akNetflixGemeldeteStaffeln(gruppe, w)
+  if (hier.size !== 1) return null
+  const [nr] = hier
+  for (const [kennung, andere] of w.gruppen) {
+    if (kennung !== kennungDerGruppe(gruppe[0]) && akNetflixGemeldeteStaffeln(andere, w).has(nr)) return null
+  }
+  const eintrag = w.menue.find((e) => e.nr === nr)
+  return eintrag && eintrag.folgen !== null && eintrag.folgen !== gruppe.length ? null : nr
+}
+
+/** Netflix' Nummer der Gruppe aus den drei sicheren Zeichen, sonst `null`; frühere Meldung und Menü dürfen sich nicht widersprechen. */
+function akNetflixSichereNummer(gruppe, w) {
+  const ausListe = akNetflixSeqAusListen([w.gespeichert, w.vomPlayer], gruppe)
+  if (ausListe !== null) return ausListe
+  const gemeldet = akNetflixSeqAusMeldungen(gruppe, w)
+  const gesehen = w.durchlauf.staffelGesehen?.get(kennungDerGruppe(gruppe[0])) ?? null
+  if (gemeldet !== null && gesehen !== null && gemeldet !== gesehen) return null
+  return gemeldet ?? gesehen
+}
+
+/**
+ * Führen wir an der Adresse genau eine Staffel, gilt deren Nummer für jede Netflix-Gruppe, die nur weiterzählt (Naruto).
+ * Fängt eine andere geladene Gruppe wieder bei denselben Nummern an oder nennt das Auswahlfeld eine spätere Staffel, die
+ * vorn beginnt, ist es nicht dieselbe Staffel.
+ */
+function akNetflixEinzigeGilt(eigene, gruppe, w) {
+  if (eigene.length !== 1) return false
+  const [von, bis] = nummernSpanne(gruppe)
+  for (const [kennung, andere] of w.gruppen) {
+    const [a, b] = nummernSpanne(andere)
+    if (kennung !== kennungDerGruppe(gruppe[0]) && a <= bis && von <= b) return false
+  }
+  return !(w.menue.length > 1 && globalThis.akNetflixStaffelNr(w.durchlauf.staffelLabel) > 1 && von === (eigene[0].erste ?? 1))
+}
+
+/**
+ * Die Kennung unseres Titels: nur, wenn jede eigene Staffel dieselbe trägt oder genau ein Eintrag zu Netflix' Nummer gehört.
+ * Eine einzelne Kennung unter mehreren Staffeln genügt nicht: 80135674 führt Staffel 1 bis 7 ohne Kennung und Staffel 8 mit
+ * 163139, und alle 163 Folgen gingen als 163139 hinaus (25.12.2026).
+ */
+function akNetflixSichereKennung({ eigene, einzige, nummer, laut }) {
+  const erste = eigene[0]?.id ?? null
+  if (erste !== null && (einzige || eigene.length > 1) && eigene.every((st) => st.id === erste)) return erste
+  const hier = NETFLIX_ZAEHLT.includes(laut) ? eigene.filter((st) => Number(st.nr) === nummer) : []
+  return hier.length === 1 ? (hier[0].id ?? null) : null
+}
+
+/**
+ * Netflix' ganze Staffelliste für die Meldung, wie der Player sie früher nannte: Ohne sie liest der Zuordner die Staffel in
+ * unserer Zählung. Nur vollständig: Jeder Menüeintrag hat eine Nummer und genau eine geladene Gruppe passender Länge.
+ */
+function akNetflixStaffelListe(w) {
+  const { menue, gespeichert } = w
+  if (Array.isArray(gespeichert) && gespeichert.some((st) => st?.ids?.length) && (menue.length < 2 || menue.length === gespeichert.length)) return gespeichert
+  if (menue.length < 2) return null
+  const jeNummer = new Map([...w.gruppen.values()].map((gruppe) => [akNetflixSichereNummer(gruppe, w), gruppe]))
+  const liste = menue.map((e) => {
+    const gruppe = e.nr === null ? null : jeNummer.get(e.nr)
+    if (!gruppe || (e.folgen !== null && e.folgen !== gruppe.length)) return null
+    return {
+      seq: e.nr,
+      name: e.text,
+      folgen: gruppe.length,
+      erste: nummernSpanne(gruppe)[0],
+    }
+  })
+  return liste.includes(null) || new Set(liste.map((st) => st.seq)).size !== liste.length ? null : liste
+}
+
+/**
+ * **Was eine Netflix-Meldung als Staffel und Titel mitgibt — nur, was sicher ist** (24.09.2026, ohne Player-Liste 25.12.2026).
  *
- * - `staffel`: Trägt die Meldung Netflix' Staffelliste, liest der Zuordner die Zahl in Netflix'
- *   Zählung (`ordneMeldungZu`). Dann gilt nur Netflix' Nummer aus den Folgenkennungen. Ohne Liste
- *   geht unsere Nummer nur mit, wenn wir an der Adresse genau eine Staffel führen.
- * - `titelId`: Eine Kennung legt fest, unter welchen Titeln der Zuordner sucht. Sicher ist sie nur
- *   bei genau einem Titel an der Adresse — alles andere entscheidet er über den Folgentitel. Die
- *   Zuordnung über die Folgenzahl gab bei Meine ganz besondere Hochzeit Netflix-Staffel 1 (13
- *   Folgen) die Kennung unserer Staffel 2 (13 Folgen).
+ * - `staffel`: Netflix' Nummer (`ausKennung`), oder unsere, wo wir an der Adresse genau eine Staffel führen.
+ * - `unklar`: mehrere Staffeln, aber keine sichere Nummer: nicht melden.
+ * - `titelId`: legt fest, unter welchen Titeln der Zuordner sucht (`akNetflixSichereKennung`); sonst entscheidet er über den
+ *   Folgentitel. Die Zuordnung über die Folgenzahl gab bei Meine ganz besondere Hochzeit Netflix-Staffel 1 (13 Folgen) die
+ *   Kennung unserer Staffel 2 (13 Folgen).
+ * - `staffeln`: Netflix' Liste zur Nummer, wo sie vollständig ist.
  */
 globalThis.akNetflixMeldeZiel = (folge, w) => {
   /* Filme nur, wo der Titel nichts anderes hat — wie in gruppeOffen() (Steel Ball Run). */
   const alle = w.eintrag?.staffeln ?? []
   const serien = alle.filter((st) => !st.film)
   const eigene = serien.length ? serien : alle
-  const ids = [...new Set(eigene.map((st) => st.id).filter((x) => x != null))]
-  const titelId = ids.length === 1 ? ids[0] : null
-  const gruppe = (w.durchlauf.alleFolgen ?? w.durchlauf.folgen).filter(
-    (f) => String(f.seasonId ?? '') === String(folge?.seasonId ?? ''),
-  )
+  const gruppe = w.gruppen.get(kennungDerGruppe(folge)) ?? [folge]
   const mitListe = Array.isArray(w.vomPlayer) && w.vomPlayer.length > 0
-  const staffel = mitListe
-    ? akNetflixSeqAusListen([w.gespeichert, w.vomPlayer], gruppe.length ? gruppe : [folge])
-    : eigene.length === 1
-      ? Number(eigene[0].nr)
-      : null
-  return { staffel, titelId, folgen: gruppe.length, ausKennung: mitListe }
+  const einzige = akNetflixEinzigeGilt(eigene, gruppe, w)
+  const nummer = einzige && !mitListe ? null : akNetflixSichereNummer(gruppe, w)
+  const staffel = einzige && !mitListe ? Number(eigene[0].nr) : nummer
+  return {
+    staffel,
+    titelId: akNetflixSichereKennung({ eigene, einzige, nummer, laut: w.eintrag?.laut }),
+    folgen: gruppe.length,
+    ausKennung: mitListe || nummer !== null,
+    unklar: staffel === null && (eigene.length > 1 || w.gruppen.size > 1 || w.menue.length > 1),
+    /* Erst beim Bau der Meldung gerechnet: Suche und Anzeige brauchen sie nicht. */
+    get staffeln() {
+      return nummer === null ? null : akNetflixStaffelListe(w)
+    },
+  }
 }
+
+/** Steht `titel` als eigenes Stück im Text? „Karte 1" zählt nicht in „Karte 13". */
+function stehtDa(text, titel) {
+  const rand = (zeichen) => zeichen === undefined || !/[\p{L}\p{N}]/u.test(zeichen)
+  for (let i = text.indexOf(titel); i >= 0; i = text.indexOf(titel, i + 1)) {
+    if (rand(text[i - 1]) && rand(text[i + titel.length])) return true
+  }
+  return false
+}
+
+/**
+ * Die Kennung der einen Gruppe, deren Folgentitel auf der Seite stehen; `null`, wenn keine oder mehrere zu sehen sind
+ * („Alle Folgen anzeigen") oder die Titel nichts unterscheiden („Folge 1" in jeder Staffel).
+ */
+globalThis.akNetflixSichtbareGruppe = (gruppen, text) => {
+  const titelJe = [...gruppen].map(([kennung, gruppe]) => [kennung, new Set(gruppe.map((f) => f.titel).filter((t) => typeof t === 'string' && t.length > 3))])
+  const eigen = (kennung, titel) => titelJe.every(([k, menge]) => k === kennung || !menge.has(titel))
+  const sichtbar = titelJe
+    .map(([kennung, menge]) => {
+      const titel = [...menge].filter((t) => eigen(kennung, t))
+      return { kennung, moeglich: titel.length, da: titel.filter((t) => stehtDa(text, t)).length }
+    })
+    .filter((g) => g.da > 0)
+  if (sichtbar.length !== 1) return null
+  const [g] = sichtbar
+  return g.da >= Math.min(STAFFEL_TITEL, g.moeglich) ? g.kennung : null
+}
+
+/** Nennt das Auswahlfeld (`anzeige`) diesen Menüeintrag? Mit Nummer zählt die Nummer, sonst der Wortlaut ohne Folgenzahl. */
+const zeigtEintrag = (anzeige, text) => {
+  const nr = globalThis.akNetflixStaffelNr(anzeige)
+  return nr === null ? Boolean(anzeige) && text.startsWith(anzeige) : nr === globalThis.akNetflixStaffelNr(text)
+}
+
+/** Passt Menüeintrag `e` zur Gruppe `kennung`: gleiche Länge, und weder Nummer noch Gruppe sind schon anders vergeben. */
+function eintragPasst(e, kennung, w) {
+  const kontext = w.kontext()
+  if (e.folgen !== null && e.folgen !== kontext.gruppen.get(kennung).length) return false
+  return [...kontext.gruppen].every(([k, gruppe]) => {
+    const nr = globalThis.akNetflixMeldeZiel(gruppe[0], kontext).staffel
+    return k === kennung ? nr === null || nr === e.nr : nr !== e.nr
+  })
+}
+
+/**
+ * Schaut, bis die Seite zweimal nacheinander denselben Zustand zeigt: Das Auswahlfeld nennt `e`, zu sehen ist genau eine
+ * Gruppe, und sie passt. `davor` ist die Gruppe von vor dem Klick: Netflix wechselt die Beschriftung vor der Liste.
+ */
+async function eintragBeobachten(e, davor, w) {
+  let zuletzt = null
+  for (let i = 0; i < STAFFEL_BLICKE && !w.durchlauf.abbruch; i++) {
+    const kennung = zeigtEintrag(w.anzeige(), e.text) ? globalThis.akNetflixSichtbareGruppe(w.kontext().gruppen, w.text()) : null
+    const gilt = kennung !== null && kennung !== davor && eintragPasst(e, kennung, w)
+    if (gilt && kennung === zuletzt) {
+      w.durchlauf.staffelGesehen.set(kennung, e.nr)
+      return true
+    }
+    zuletzt = gilt ? kennung : null
+    await w.warte(STAFFEL_PAUSE_MS)
+  }
+  return false
+}
+
+/** Wählt `e` im Menü und beobachtet. War seine Gruppe schon vorher allein zu sehen, geht es einmal über einen anderen Eintrag. */
+async function eintragWaehlen(e, w) {
+  const davor = globalThis.akNetflixSichtbareGruppe(w.kontext().gruppen, w.text())
+  if (!(await w.waehlen(e.text))) return
+  if ((await eintragBeobachten(e, davor, w)) || davor === null || w.durchlauf.abbruch) return
+  const umweg = w.kontext().menue.find((x) => x !== e)
+  if (!umweg || !(await w.waehlen(umweg.text))) return
+  for (let i = 0; i < STAFFEL_BLICKE && globalThis.akNetflixSichtbareGruppe(w.kontext().gruppen, w.text()) === davor; i++) await w.warte(STAFFEL_PAUSE_MS)
+  const jetzt = globalThis.akNetflixSichtbareGruppe(w.kontext().gruppen, w.text())
+  if (jetzt !== davor && (await w.waehlen(e.text))) await eintragBeobachten(e, jetzt, w)
+}
+
+const staffelUnklar = (folge, w) => globalThis.akNetflixMeldeZiel(folge, w.kontext()).unklar
+
+/** Bestimmt die Nummer der Gruppe von `folge` über das Staffelmenü und stellt die Auswahl danach wieder her. */
+async function staffelLernen(folge, w) {
+  const gruppen = () => w.kontext().gruppen
+  const menue = w.kontext().menue.filter((e, _, alle) => e.nr !== null && alle.filter((x) => x.nr === e.nr).length === 1)
+  const anfang = w.anzeige()
+  const gezeigt = menue.find((e) => zeigtEintrag(anfang, e.text))
+  if (gezeigt) await eintragBeobachten(gezeigt, null, w)
+  const laenge = gruppen().get(kennungDerGruppe(folge))?.length
+  for (const e of menue.filter((x) => x.folgen === null || x.folgen === laenge)) {
+    if (!staffelUnklar(folge, w) || w.durchlauf.abbruch) break
+    if (![...w.durchlauf.staffelGesehen].some(([k, nr]) => nr === e.nr && gruppen().has(k))) await eintragWaehlen(e, w)
+  }
+  if (anfang && w.anzeige() !== anfang) await w.waehlen((text) => zeigtEintrag(anfang, text))
+}
+
+/**
+ * **Vor dem ersten Öffnen: Ist die Staffel der Folgen sicher?** Sonst wird sie über das Menü bestimmt; gelingt das nicht, startet
+ * der Lauf nicht (`false`), und `akNetflixStaffelUnklar` nennt den Grund. `w`: `{ durchlauf, reihe, kontext() (für
+ * `akNetflixMeldeZiel`), anzeige(), text(), waehlen(text | Prüffunktion), warte(ms), zeigen(), spur(was, dazu) }`.
+ */
+globalThis.akNetflixStaffelKlaeren = async (folgen, w) => {
+  const unklar = (f) => staffelUnklar(f, w)
+  const D = w.durchlauf
+  D.staffelGesehen ??= new Map()
+  if (D.staffelUnklar?.reihe !== w.reihe) D.staffelUnklar = { reihe: w.reihe, gruppen: new Set() }
+  const jeGruppe = new Map(folgen.map((f) => [kennungDerGruppe(f), f]))
+  const offen = () => [...jeGruppe.values()].find(unklar)
+  D.abbruch = false
+  if (offen()) {
+    D.lernt = true
+    w.zeigen()
+    try {
+      for (const f of jeGruppe.values()) if (unklar(f)) await staffelLernen(f, w)
+    } finally {
+      D.lernt = false
+    }
+  }
+  const rest = offen()
+  if (!D.abbruch) {
+    for (const f of jeGruppe.values()) D.staffelUnklar.gruppen[unklar(f) ? 'add' : 'delete'](kennungDerGruppe(f))
+    if (!rest) return true
+    w.spur('Staffel nicht erkannt', { reihe: w.reihe, seasonId: kennungDerGruppe(rest), menue: w.kontext().menue.map((e) => e.text) })
+  }
+  /* Kein Lauf: Die Zähler des vorigen dürfen nicht noch einmal zählen. */
+  Object.assign(D, { fertig: 0, gesamt: 0, randprobe: null })
+  w.zeigen()
+  return false
+}
+
+/** Der Grund, wenn an dieser Adresse eine Staffel nicht bestimmbar war, sonst `null` (Leiste und zurückgestellter Titel). */
+globalThis.akNetflixStaffelUnklar = (durchlauf, reihe) =>
+  durchlauf.staffelUnklar?.reihe === String(reihe) && durchlauf.staffelUnklar.gruppen.size > 0 ? 'Staffel nicht erkannt, nicht gemeldet' : null

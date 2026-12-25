@@ -176,10 +176,24 @@ function ladeSeite(pfad) {
   return umgebung
 }
 
-/** Das Auswahlfeld der Titelseite: Knopf mit dem Kopftext, dazu die Einträge des Menüs. */
-function auswahlfeld(env, fx, kopf) {
+/**
+ * Das Auswahlfeld der Titelseite: Knopf mit dem Kopftext, dazu die Einträge des Menüs. Ein Klick zeigt den Eintrag und die Titel
+ * seiner Folgen; der N-te Eintrag ist die Netflix-Staffel mit der Kennung N, „Alle Folgen anzeigen“ zeigt alle.
+ */
+function auswahlfeld(env, fx, kopf, folgen = []) {
+  const ohneZahl = (text) => text.replace(/\s*\(\d+ Folgen\)$/, '')
+  const zeige = (text) => {
+    const stelle = fx.menue.findIndex((e) => ohneZahl(e) === ohneZahl(text ?? '')) + 1
+    const alle = /^Alle Folgen/.test(text ?? '')
+    env.document.body.innerText = folgen.filter((f) => alle || f.seasonId === String(stelle)).map((f) => f.titel).join('\n')
+  }
   const knopf = { textContent: kopf, getAttribute: () => 'false', click() {} }
-  const eintraege = fx.menue.map((text) => ({ textContent: text, click() {} }))
+  const klick = (text) => {
+    knopf.textContent = ohneZahl(text)
+    zeige(text)
+  }
+  zeige(kopf)
+  const eintraege = fx.menue.map((text) => ({ textContent: text, click: () => klick(text) }))
   const doc = env.document
   const original = doc.querySelector.bind(doc)
   doc.querySelector = (sel) => (/dropdown-toggle/.test(sel) ? (kopf == null ? null : knopf) : original(sel))
@@ -188,7 +202,7 @@ function auswahlfeld(env, fx, kopf) {
 
 /** `n` Folgen einer Netflix-Staffel; die Nummer zählt je Staffel neu, `ab` verschiebt nur den Titel. */
 const staffelFolgen = (seasonId, n, ab = 1) =>
-  Array.from({ length: n }, (_, i) => ({ nummer: i + 1, videoId: Number(seasonId) * 100 + i, seasonId: String(seasonId), titel: `Karte ${ab + i}` }))
+  Array.from({ length: n }, (_, i) => ({ nummer: i + 1, videoId: Number(seasonId) * 100 + i, seasonId: String(seasonId), titel: `Staffel ${seasonId}, Karte ${ab + i}` }))
 
 /** Läuft den Durchlauf über `gruppe` und gibt alle Rohfolgen zurück, die beim Worker ankommen. */
 async function gemeldet({ fx, kopf, gruppe, alle, vorlauf = '', einzel = false, davor = null }) {
@@ -212,13 +226,14 @@ async function gemeldet({ fx, kopf, gruppe, alle, vorlauf = '', einzel = false, 
     run(`stand.reihe = '${davor.fx.reihe}'`)
     await run('netflixStaffelnImMenue()')
   }
-  auswahlfeld(env, fx, kopf)
+  auswahlfeld(env, fx, kopf, alle ?? gruppe)
   run(`DURCHLAUF.folgen = ${JSON.stringify(gruppe)}; DURCHLAUF.alleFolgen = ${JSON.stringify(alle ?? gruppe)}`)
   if (vorlauf) run(vorlauf)
   run(`stand.reihe = '${fx.reihe}'`)
   if (einzel) {
     await run('netflixStaffelnImMenue()')
     run(`DURCHLAUF.staffelLabel = ${JSON.stringify(kopf)}`)
+    await run(`staffelKlaeren('${fx.reihe}', [DURCHLAUF.folgen[3]])`)
     await run('durchlaufMelden(DURCHLAUF.folgen[3], [{ code: "de", name: "Deutsch" }], true)')
   } else await run('durchlaufStarten()')
   for (let i = 0; i < 6; i++) await new Promise((r) => setImmediate(r))
@@ -265,7 +280,7 @@ async function meldungsFaelle() {
   pruefe('… alle mit Staffelnummer 2', eindeutig(roh, 'staffelNr').join() === '2', eindeutig(roh, 'staffelNr'))
   pruefe('… und dem Menütext samt Folgenzahl', eindeutig(roh, 'staffelText').join() === 'Staffel 2 (13 Folgen) · von 2', eindeutig(roh, 'staffelText'))
   pruefe('… die Nummer innerhalb der Staffel beginnt bei 1', Math.min(...roh.map((r) => r.nummer)) === 1, roh.map((r) => r.nummer))
-  pruefe('… und der Folgentitel geht mit', roh.every((r) => /^Karte \d+$/.test(r.titel ?? '')), roh.map((r) => r.titel))
+  pruefe('… und der Folgentitel geht mit', roh.every((r) => /^Staffel 2, Karte \d+$/.test(r.titel ?? '')), roh.map((r) => r.titel))
 
   const s1 = await gemeldet({ fx: d, kopf: 'Staffel 1', gruppe: staffelFolgen(1, 12), alle: [...staffelFolgen(1, 12), ...staffelFolgen(2, 13, 13)] })
   pruefe('Dangers Staffel 1 (Treffer vorn): Nummer 1, „Staffel 1 (12 Folgen)“', eindeutig(s1, 'staffelNr').join() === '1' && eindeutig(s1, 'staffelText').join() === 'Staffel 1 (12 Folgen) · von 2', [eindeutig(s1, 'staffelNr'), eindeutig(s1, 'staffelText')])
@@ -291,7 +306,7 @@ async function vinlandFaelle() {
   const zwei = await gemeldet({ fx: vi, kopf: vi.kopf, gruppe: staffelFolgen(2, 24), alle: gleich })
   pruefe('Vinland, zwei Staffeln zu 24, Feld zeigt „Staffel 2“: Nummer 2', eindeutig(zwei, 'staffelNr').join() === '2', eindeutig(zwei, 'staffelNr'))
   const ratlos = await gemeldet({ fx: vi, kopf: 'Alle Folgen anzeigen', gruppe: staffelFolgen(2, 24), alle: gleich })
-  pruefe('Vinland, Feld zeigt „Alle Folgen anzeigen“: keine geratene Nummer', eindeutig(ratlos, 'staffelNr').join() === '', eindeutig(ratlos, 'staffelNr'))
+  pruefe('Vinland, Feld zeigt „Alle Folgen anzeigen“: im Menü gewählt und gesehen, Nummer 2', eindeutig(ratlos, 'staffelNr').join() === '2', eindeutig(ratlos, 'staffelNr'))
 
   const u = FX.unicorn
   const kapitel = await gemeldet({ fx: u, kopf: u.kopf, gruppe: staffelFolgen(2, 12), alle: [...staffelFolgen(1, 8), ...staffelFolgen(2, 12)] })
@@ -337,16 +352,16 @@ async function einstaffelFaelle() {
 
   /* Zwei Einträge im Bestand, kein Menü: unsere Nummer 1 wäre geraten. */
   const zwei2 = await gemeldet({ fx: e, kopf: e.kopf, gruppe: staffelFolgen(7, 15), vorlauf: `offeneTitel['${e.reihe}'] = { staffeln: [{ id: 5, nr: 1 }, { id: 6, nr: 2 }] }` })
-  pruefe('zwei Einträge im Bestand ohne Menü: keine Nummer', eindeutig(zwei2, 'staffelNr').join() === '', eindeutig(zwei2, 'staffelNr'))
+  pruefe('zwei Einträge im Bestand ohne Menü: Staffel unbekannt, nichts gemeldet', zwei2.length === 0, zwei2.length)
 
   /* Nummer aus den Kennungen ohne Menüeintrag: Nummer ja, aber kein Menütext einer anderen Staffel. */
   const luecke = await gemeldet({ fx: d, kopf: 'Alle Folgen anzeigen', gruppe: staffelFolgen(5, 13), alle: [...staffelFolgen(1, 12), ...staffelFolgen(5, 13)], vorlauf: `stand.staffeln = [{ seq: 5, ids: ${JSON.stringify(staffelFolgen(5, 13).map((f) => f.videoId))} }]` })
   pruefe('Kennungen nennen Staffel 5, das Menü hat nur 1 und 2: Nummer 5, Text ohne Folgenzahl', eindeutig(luecke, 'staffelNr').join() === '5' && !/Folgen/.test(eindeutig(luecke, 'staffelText').join()), [eindeutig(luecke, 'staffelNr'), eindeutig(luecke, 'staffelText')])
 
-  /* Das Feld zeigt „Staffel 3“, die Gruppe hat 24 Folgen, Staffel 3 hat 10: die Anzeige gilt nicht. */
+  /* Das Feld zeigt „Staffel 3“, die Gruppe hat 24 Folgen, Staffel 3 hat 10: die Anzeige gilt nicht, gewählt wird Staffel 2. */
   const u2 = FX.ungleich
   const falsch = await gemeldet({ fx: u2, kopf: 'Staffel 3', gruppe: staffelFolgen(2, 24), alle: [...staffelFolgen(1, 24), ...staffelFolgen(2, 24), ...staffelFolgen(3, 10)] })
-  pruefe('Anzeige „Staffel 3“, Gruppe mit 24 Folgen: keine Nummer geraten', eindeutig(falsch, 'staffelNr').join() === '', eindeutig(falsch, 'staffelNr'))
+  pruefe('Anzeige „Staffel 3“, Gruppe mit 24 Folgen aus Staffel 2: Nummer 2', eindeutig(falsch, 'staffelNr').join() === '2', eindeutig(falsch, 'staffelNr'))
 }
 
 /** Der Worker liest nur, was in `rohZeile` steht; ein Feld, das er nicht liest, ginge verloren. */

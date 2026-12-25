@@ -2438,13 +2438,36 @@ function angezeigterNetflixName() {
   return (knopf?.textContent ?? '').trim() || null
 }
 
-/** Staffel und Titel einer Meldung, nur was sicher ist (`netflix-staffel-sicher.js`). */
-function meldeZiel(reihe, folge) {
-  return akNetflixMeldeZiel(folge, {
+/** Womit `netflix-staffel-sicher.js` Staffel und Titel einer Reihe bestimmt: der Stand von jetzt. */
+function zielKontext(reihe) {
+  return {
     eintrag: offeneTitel[String(reihe)],
     durchlauf: DURCHLAUF,
     vomPlayer: stand.staffeln,
     gespeichert: anbieterStaffeln[String(reihe)],
+    jeFolge: MELDUNGEN.get(String(reihe))?.jeFolge,
+    gruppen: folgenJeStaffel(DURCHLAUF.alleFolgen ?? DURCHLAUF.folgen),
+    menue: akNetflixMenue(letztesMenue, reihe),
+  }
+}
+
+/** Staffel und Titel einer Meldung, nur was sicher ist; für viele Folgen einmal `kontext` bilden. */
+function meldeZiel(reihe, folge, kontext = zielKontext(reihe)) {
+  return akNetflixMeldeZiel(folge, kontext)
+}
+
+/** Vor dem Lauf die Staffel sichern, notfalls über das Staffelmenü; `false`: nicht erkannt, der Lauf startet nicht. */
+function staffelKlaeren(reihe, folgen) {
+  return akNetflixStaffelKlaeren(folgen, {
+    durchlauf: DURCHLAUF,
+    reihe: String(reihe),
+    kontext: () => zielKontext(reihe),
+    anzeige: angezeigterNetflixName,
+    text: () => document.body?.innerText ?? '',
+    waehlen: netflixStaffelWaehlen,
+    warte: (ms) => new Promise((r) => setTimeout(r, ms)),
+    zeigen: durchlaufKnopfZeigen,
+    spur,
   })
 }
 
@@ -2692,7 +2715,9 @@ async function selbstStartenSchritt() {
   }
   DURCHLAUF.mehrfach = null
   const { nochOffen, versuche } = await akNetflixTitelBilanz(reihe, selbstStartHelfer)
-  if (nochOffen && versuche < SELBST_VERSUCHE) {
+  /* Ein zweiter Anlauf findet die Staffel nicht eher und spielte die übrigen noch einmal ab. */
+  const unklar = akNetflixStaffelUnklar(DURCHLAUF, reihe)
+  if (nochOffen && !unklar && versuche < SELBST_VERSUCHE) {
     /* Die Staffeln dieses Titels wieder öffnen — der nächste Takt kommt zurück. */
     for (const s of [...selbstStaffelnGeprueft]) if (s.startsWith(`${reihe}:g:`)) selbstStaffelnGeprueft.delete(s)
     selbstVersucht = null
@@ -2700,7 +2725,7 @@ async function selbstStartenSchritt() {
     return
   }
   fertigeTitel.add(String(reihe))
-  selbstUebersprungen.set(String(reihe), nochOffen ? akNetflixGrundOffen(versuche) : 'fertig')
+  selbstUebersprungen.set(String(reihe), nochOffen ? (unklar ?? akNetflixGrundOffen(versuche)) : 'fertig')
   selbstWeiter()
 }
 
@@ -3159,7 +3184,7 @@ function angezeigteFolgenSetzen() {
     noch auf den Worker. In dieser Pause schrieb eine Leser-Nachricht die sichtbare Staffel darüber:
     Bei Meine ganz besondere Hochzeit meldete der Lauf „Staffel 2" die Folgen von Staffel 1.
   */
-  if (DURCHLAUF.laeuft || DURCHLAUF.selbst || DURCHLAUF.mehrfach || !alle.length) return false
+  if (DURCHLAUF.laeuft || DURCHLAUF.lernt || DURCHLAUF.selbst || DURCHLAUF.mehrfach || !alle.length) return false
   const gruppen = folgenJeStaffel(alle)
   let wahl = alle
   if (gruppen.size > 1) {
@@ -3419,14 +3444,14 @@ document.addEventListener(
  * zurück, damit dieselben Folgen erneut prüfbar werden.
  */
 async function durchlaufStarten() {
-  if (DURCHLAUF.laeuft) {
+  if (DURCHLAUF.laeuft || DURCHLAUF.lernt) {
     DURCHLAUF.abbruch = true
     return
   }
   const titelseite = location.pathname
   const reihe = gemeinteReihe()
   const offen = await durchlaufAuswaehlen(reihe)
-  if (!offen.length) return
+  if (!offen.length || !(await staffelKlaeren(reihe, DURCHLAUF.randprobe ?? offen))) return
   /* Wirft ab hier etwas, bliebe `laeuft` auf `true` stehen, und der Knopf wäre tot (er weist einen zweiten Start ab). */
   durchlaufZuruecksetzen(offen)
   /* Die erste Folge kommt zuletzt, damit die Staffel bekannt ist: der Player liefert die Metadaten erst beim ersten Öffnen. */
@@ -3594,11 +3619,12 @@ async function folgeMelden(f, echte, deutsch, staffelJetzt, reihe) {
     DURCHLAUF.gemeldet.add(f.videoId)
     /* Kein Stand-Abruf je Folge — der Takt holt ihn; bis dahin überbrückt dieser Vermerk. */
     frischGemeldetNetflix.add(String(reihe))
+    const { staffel } = meldeZiel(reihe, f)
     meldungenMerken(reihe, [
       {
         nummer: f.nummer,
-        staffel: stand.staffel,
-        staffelBekannt: stand.staffel != null,
+        staffel,
+        staffelBekannt: staffel != null,
         folge: f.videoId,
         am: new Date().toISOString(),
       },
@@ -3780,8 +3806,9 @@ async function randMelden(folgen, befund, bisNummer, gemessenNr = [befund.folge?
   /* Welche Folgen wirklich abgespielt wurden; nur die gehen als `gemessen` raus. */
   const gemessen = new Set(gemessenNr.map(Number))
   const { token } = (await globalThis.akKontext.lesen('token', 'sync')) ?? {}
-  if (!token || !akNetflixSeitentreu(DURCHLAUF, titelDerAdresse(), folgen)) return 0
   const reihe = gemeinteReihe()
+  const kontext = zielKontext(reihe)
+  if (!token || !akNetflixSeitentreu(DURCHLAUF, titelDerAdresse(), folgen) || folgen.some((f) => meldeZiel(reihe, f, kontext).unklar)) return 0
   let gemeldet = 0
   /*
     **Zehn Folgen je Anfrage statt einer**. Bis 4.22.3
@@ -3800,7 +3827,7 @@ async function randMelden(folgen, befund, bisNummer, gemessenNr = [befund.folge?
     frischGemeldet: frischGemeldetNetflix,
     staffelFuerFolge,
     staffelGeprueft,
-    meldeZiel,
+    meldeZiel: (r, f) => meldeZiel(r, f, kontext),
     beobachtung,
     ohneKennungen,
     meldungenMerken,
@@ -3820,10 +3847,10 @@ async function randMelden(folgen, befund, bisNummer, gemessenNr = [befund.folge?
         break
       }
       const { ergebnisse = [] } = await antwort.json()
-      teil.forEach(({ f, staffelDerFolge }, i) => {
+      teil.forEach((m, i) => {
         if (!ergebnisse[i]?.ok) return
         gemeldet++
-        akNetflixRandVerbuchen({ f, staffelDerFolge }, abhaken, welt)
+        akNetflixRandVerbuchen(m, abhaken, welt)
       })
     } catch {
       /* Ein verlorener Stapel hält die übrigen nicht auf. */
@@ -3837,7 +3864,7 @@ async function randMelden(folgen, befund, bisNummer, gemessenNr = [befund.folge?
 
 async function durchlaufMelden(folge, echte, deutsch) {
   const { token } = (await globalThis.akKontext.lesen('token', 'sync')) ?? {}
-  if (!token || !akNetflixSeitentreu(DURCHLAUF, titelDerAdresse(), [folge])) return false
+  if (!token || !akNetflixSeitentreu(DURCHLAUF, titelDerAdresse(), [folge]) || meldeZiel(gemeinteReihe(), folge).unklar) return false
   /*
     **Die Staffel der Folge schlaegt die des Players — und sie gilt fuer beides.**
 
@@ -3852,9 +3879,9 @@ async function durchlaufMelden(folge, echte, deutsch) {
     der Folge war die Ladereihenfolge; Haikyu!! Staffel 3 ging deshalb als S2
     raus (11.09.2026). Siehe staffelFuerFolge().
   */
-  const staffelRoh = staffelFuerFolge(gemeinteReihe(), folge)
+  const ziel = meldeZiel(gemeinteReihe(), folge)
   /* Eine Nummer, die in diese Staffel nicht passt, geht nicht als solche raus. */
-  const staffelDerFolge = staffelGeprueft(gemeinteReihe(), folge?.nummer, staffelRoh)
+  const staffelDerFolge = ziel.ausKennung ? ziel.staffel : staffelGeprueft(gemeinteReihe(), folge?.nummer, staffelFuerFolge(gemeinteReihe(), folge))
   try {
     const antwort = await fetch(WORKER, {
       method: 'POST',

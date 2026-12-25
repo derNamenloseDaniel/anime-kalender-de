@@ -73,24 +73,38 @@ function player(ort, uhr, ton) {
   return { appContext: { state: { playerApp: { getAPI: () => ({ videoPlayer }) } } } }
 }
 
-/** Die Antworten des Workers: Meldungen landen in `posts`, der Stand ist leer. */
-const workerFetch = (posts) => async (url, opt) => {
-  if (opt?.method !== 'POST') return { ok: true, status: 200, json: async () => ({ anbieter: [{ plattform: 'netflix', ziele: [] }] }), text: async () => '' }
+/** Die Antworten des Workers: Meldungen landen in `posts`, der Stand nennt die Aufträge `ziele`. */
+const workerFetch = (posts, ziele) => async (url, opt) => {
+  if (opt?.method !== 'POST') return { ok: true, status: 200, json: async () => ({ anbieter: [{ plattform: 'netflix', ziele }] }), text: async () => '' }
   const rumpf = JSON.parse(opt.body)
   const teile = rumpf.stapel ?? [rumpf]
-  if (!String(url).endsWith('/vorfall')) posts.push(...teile)
+  if (String(url).endsWith('/pruefung')) posts.push(...teile)
   return { ok: true, status: 200, json: async () => ({ ergebnisse: teile.map(() => ({ ok: true })) }) }
 }
 
-/** `<html>`, wie beide Welten es sehen: `dataset` und Klassen sind dasselbe Objekt. `menue`: Kopf und Einträge der Staffelauswahl. */
-function seiteBauen(dokument, hoerer, menue) {
+/**
+ * Die Staffelauswahl: Ein Klick auf einen Eintrag ändert sofort die Beschriftung und `verzug` ms später die Folgentitel auf der
+ * Seite (`sichtbar`: Menütext → Titel; ohne Angabe bleibt die Seite leer). `gewaehlt` sammelt die Klicks.
+ */
+function auswahlBauen(dokument, uhr, { kopf, eintraege, sichtbar = {}, verzug = 0, gewaehlt = [] }) {
+  const ohneZahl = (text) => text.replace(/\s*\(\d+ Folgen\)$/, '')
+  const titel = (text) => (sichtbar[eintraege.find((e) => ohneZahl(e) === ohneZahl(text))] ?? []).join('\n')
+  const knopf = { textContent: kopf, getAttribute: () => 'false', click() {} }
+  dokument.body.innerText = titel(kopf)
+  const klick = (text) => {
+    gewaehlt.push(text)
+    knopf.textContent = ohneZahl(text)
+    uhr.griffe.setTimeout(() => (dokument.body.innerText = titel(text)), verzug)
+  }
+  const original = dokument.querySelector.bind(dokument)
+  dokument.querySelector = (sel) => (/dropdown-toggle/.test(sel) ? knopf : original(sel))
+  dokument.querySelectorAll = (sel) => (/dropdown-menu/.test(sel) ? eintraege.map((textContent) => ({ textContent, click: () => klick(textContent) })) : [])
+}
+
+/** `<html>`, wie beide Welten es sehen: `dataset` und Klassen sind dasselbe Objekt. */
+function seiteBauen(dokument, hoerer) {
   dokument.hidden = false
   dokument.addEventListener = hoerer.an
-  if (!menue) return
-  const original = dokument.querySelector.bind(dokument)
-  const knopf = { textContent: menue.kopf, getAttribute: () => 'false', click() {} }
-  dokument.querySelector = (sel) => (/dropdown-toggle/.test(sel) ? knopf : original(sel))
-  dokument.querySelectorAll = (sel) => (/dropdown-menu/.test(sel) ? menue.eintraege.map((textContent) => ({ textContent, click() {} })) : [])
 }
 
 /** Die Seitenwelt mit `leser.js`; `senden` stellt ihre Nachrichten beiden Welten zu. */
@@ -147,7 +161,7 @@ const STILL = { ...console, ...Object.fromEntries(['log', 'info', 'warn', 'table
 
 /**
  * Baut die Seite. `reihe`: Kennung der Titelseite, `titel`: ihr Eintrag der Prüfliste, `ton`: `{ Kennung: ['de', 'ja'] }`,
- * `menue`: Staffelauswahl, `umleitung`: `{ '/watch/1': '/watch/2' }` (Netflix öffnet eine andere Folge). Zurück kommt der Griff: `run` (Ausdruck in der Isolated World), `vergehen`, `verdecken`, `posts`
+ * `menue`: Staffelauswahl (`auswahlBauen`), `umleitung`: `{ '/watch/1': '/watch/2' }` (Netflix öffnet eine andere Folge). Zurück kommt der Griff: `run` (Ausdruck in der Isolated World), `vergehen`, `verdecken`, `posts`
  * (jede Meldung an den Worker), `gesendet` (Zeitpunkte der `ak-spuren`-Nachrichten), `leserStumm` (Nachrichten verschlucken).
  */
 async function zweiWelten({ reihe, titel, ton, menue = null, umleitung = {} }) {
@@ -158,8 +172,9 @@ async function zweiWelten({ reihe, titel, ton, menue = null, umleitung = {} }) {
   const merker = new Map()
   const sessionStorage = { getItem: (s) => merker.get(s) ?? null, setItem: (s, w) => merker.set(s, String(w)), removeItem: (s) => merker.delete(s) }
   const [seitenHoerer, dokumentHoerer, leserHoerer] = [hoererListe(), hoererListe(), hoererListe()]
-  seiteBauen(umgebung.document, dokumentHoerer, menue)
-  const griff = { posts: [], gesendet: [], leserStumm: false, merker, ort, dokument: umgebung.document }
+  seiteBauen(umgebung.document, dokumentHoerer)
+  if (menue) auswahlBauen(umgebung.document, uhr, menue)
+  const griff = { posts: [], ziele: [], gesendet: [], leserStumm: false, merker, ort, dokument: umgebung.document }
   let leser = null
   const senden = (data) => {
     const vomLeser = data?.marke === 'ak-spuren'
@@ -178,7 +193,7 @@ async function zweiWelten({ reihe, titel, ton, menue = null, umleitung = {} }) {
     ...uhr.griffe,
     addEventListener: seitenHoerer.an,
     postMessage: senden,
-    fetch: workerFetch(griff.posts),
+    fetch: workerFetch(griff.posts, griff.ziele),
     PopStateEvent: Seitenereignis,
   })
   umgebung.dispatchEvent = (e) => {
@@ -197,12 +212,13 @@ async function zweiWelten({ reihe, titel, ton, menue = null, umleitung = {} }) {
   const skripte = skripteBis('melder.js')
   ladeSkripte(kontext, skripte.filter((d) => d !== 'melder.js'))
   umgebung.AK_OFFENE_TITEL = { [reihe]: titel }
-  ladeSkripte(kontext, ['melder.js'])
+  ladeSkripte(kontext, skripteBis('netflix-protokoll.js').slice(skripte.indexOf('melder.js')))
   await uhr.vergehen(1500)
   return Object.assign(griff, {
     run: (code) => vm.runInContext(code, kontext),
     vergehen: uhr.vergehen,
     jetzt: uhr.jetzt,
+    umgebung,
     verdecken(verdeckt) {
       umgebung.document.hidden = verdeckt
       dokumentHoerer.rufe('visibilitychange', {})

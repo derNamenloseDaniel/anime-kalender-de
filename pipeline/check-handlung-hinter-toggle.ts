@@ -49,6 +49,10 @@ try {
   const { plotVon } = await import('../web/src/components/detail/plot.ts')
   const slim = [...SICHTBAR, ...MIT_QUELLE].map((id) => ({ id, titleRomaji: `T ${id}`, streams: [] }) as unknown as Title)
   const synopses = Object.fromEntries(MIT_QUELLE.map((id) => [id, { de: `Quelltext ${id}`, deSource: { name: 'themoviedb.org', url: `https://www.themoviedb.org/tv/${id}` } }]))
+  /* Was vor dem Schritt schon am Eintrag steht (Ein-Satz-Handlung, deutsche Folgenzahl, Englisch, Plakat, aniSearch-Seite): bleibt. */
+  const vorhanden = { en: 'English', satz: 'Ein Satz.', satzReihe: true, deFolgen: { n: 3, quelle: { name: 'Q', url: 'https://example.invalid/' }, zitat: 'Z' }, cg: ['/p.jpg', 700, 1000], asUrl: 'https://www.anisearch.de/anime/1' }
+  const MIT_VORHANDENEM = [SICHTBAR[0]!, HINTER[1]!]
+  for (const id of MIT_VORHANDENEM) Object.assign(synopses, { [id]: structuredClone(vorhanden) })
   const warnungen: string[] = []
   const warnAlt = console.warn
   console.warn = (...a: unknown[]) => void warnungen.push(a.join(' '))
@@ -66,6 +70,12 @@ try {
   for (const id of MIT_QUELLE) pruefe(`sichtbar mit Quelltext ${id}: die Quelle gewinnt`, lies(id)?.de === `Quelltext ${id}` && lies(id)?.eigen === undefined, lies(id))
   for (const id of HINTER) pruefe(`hinter dem Schalter ${id}: eigener Text samt Quellen`, lies(id)?.de === `Eigener Text ${id}` && lies(id)?.eigen !== undefined && lies(id)?.deSource?.url === `https://de.wikipedia.org/wiki/${id}`, lies(id))
   pruefe('aniSearch-Seite nur mit Kennung', lies(HINTER[0]!)?.asUrl === undefined && /anisearch\.de\/anime\/4711\b/.test(lies(HINTER[1]!)?.asUrl ?? ''), [lies(HINTER[0]!)?.asUrl, lies(HINTER[1]!)?.asUrl])
+  for (const id of MIT_VORHANDENEM) {
+    const e = (lies(id) ?? {}) as Record<string, unknown>
+    const verloren = (['en', 'satz', 'satzReihe', 'deFolgen', 'cg'] as const).filter((f) => JSON.stringify(e[f]) !== JSON.stringify(vorhanden[f]))
+    pruefe(`${id}: Vorhandenes bleibt neben dem eigenen Text`, verloren.length === 0 && e.de === `Eigener Text ${id}` && e.eigen !== undefined, { verloren, e })
+  }
+  pruefe('ohne aniSearch-Kennung bleibt die vorhandene aniSearch-Seite', lies(SICHTBAR[0]!)?.asUrl === vorhanden.asUrl, lies(SICHTBAR[0]!)?.asUrl)
   pruefe('hinter dem Schalter ohne eigenen Text: kein Eintrag', lies(OHNE_EIGENEN) === undefined, lies(OHNE_EIGENEN))
   pruefe('Titel in keiner Liste: kein Eintrag', lies(UNBEKANNT) === undefined, lies(UNBEKANNT))
 

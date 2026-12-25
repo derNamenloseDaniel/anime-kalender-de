@@ -1,3 +1,4 @@
+import { markenSchreibweise } from '@shared/marken.ts'
 import { EMPTY_FILTERS, LIST_KEYS, emptyLists, type FilterLists, type FilterState, type ListKey, type ModusFeld } from './filters.ts'
 
 /**
@@ -18,6 +19,8 @@ const istObjekt = (x: unknown): x is Record<string, unknown> => typeof x === 'ob
 
 function listeLesen(roh: unknown, schluessel: ListKey): string[] | number[] {
   if (!Array.isArray(roh)) return []
+  /* Gespeicherte Anbieter aus der Zeit vor „RTL+“ träfen sonst keinen Weg mehr. */
+  if (schluessel === 'providers') return [...new Set(roh.filter((x): x is string => typeof x === 'string' && x !== '').map(markenSchreibweise))]
   return (ZAHLENLISTEN.includes(schluessel)
     ? roh.filter((x) => typeof x === 'number' && Number.isFinite(x))
     : roh.filter((x) => typeof x === 'string' && x !== '')) as string[] | number[]

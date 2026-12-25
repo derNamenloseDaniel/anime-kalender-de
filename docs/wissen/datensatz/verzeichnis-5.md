@@ -22,5 +22,6 @@ Teile von `docs/wissen/datensatz.md` in der Reihenfolge der Quelle (ungefähr al
 - [Volle deutsche Staffel gilt als belegt erschienen (24.12.2026, Thunder 3)](volle-deutsche-staffel-gilt-als-belegt-erschienen-24-12-2026.md)
 - [Ein zitierter Artikel ist keine Messung: nurArtikel, artikel@ (24.12.2026, Heidi)](artikel-ist-keine-messung-24-12-2026.md)
 - [Kern gleich Bestand: jede Kernzeile sagt dasselbe wie `titles.json` (25.12.2026)](kern-gleich-bestand-25-12-2026.md)
+- [Netflix-Meldung ohne Staffel: kein Raten, geerbte Liste belegt nichts (25.12.2026)](netflix-meldung-ohne-staffel-25-12-2026.md)
 - [Vertont gemeldet, Start steht aus: ein Titel, keine zweite Zeile (25.12.2026, Titel 213131)](vertont-vor-dem-start-25-12-2026.md)
 - [Titel an der falschen aniSearch-Seite (25.12.2026, Sekiro: No Defeat)](titel-an-der-falschen-anisearch-seite-25-12-2026.md)

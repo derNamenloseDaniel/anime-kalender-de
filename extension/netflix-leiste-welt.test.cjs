@@ -17,7 +17,7 @@ const vm = require('node:vm')
 const { Linter } = require('eslint')
 
 /* Browser-Namen und Namen aus `box.js` / `netflix-durchgang-steuerung.js`, die die Leiste ohne Welt erreicht. */
-const OHNE_WELT = ['document', 'akKlick', 'akNetflixKnopfZahl']
+const OHNE_WELT = ['document', 'akKlick', 'akNetflixKnopfZahl', 'akNetflixStaffelUnklar']
 const WELT = 'AK_LEISTE_WELT'
 
 /** Meldet jeden Eintrag des Objektliterals, das in die Welt geschrieben wird, als `welt:<art>:<name>`. */
@@ -112,7 +112,7 @@ pruefe('Fall: Zuweisung an einen Namen ohne Setter -> rot', mitZuweisung !== lei
 
 /* Die Datei läuft über die Welt: Getter werden bei jedem Aufruf gelesen (live, nie als Kopie). */
 function sandkasten(welt) {
-  const kontext = { document: { createElement: () => ({}) }, akNetflixKnopfZahl: () => null, akKlick: () => {} }
+  const kontext = { document: { createElement: () => ({}) }, akNetflixKnopfZahl: () => null, akNetflixStaffelUnklar: () => null, akKlick: () => {} }
   kontext.globalThis = kontext
   vm.createContext(kontext)
   /* Wie im Browser: erst legt die Datei die leere Welt an, danach füllt `melder.js` sie. */

@@ -136,6 +136,7 @@ QUELLEN=(
   data/anbieter-staffeln.json
   # Rohbestand je Anbieter (20.12.2026): was der Anbieter zeigt, 1:1 (Staffeln, Nummern, Titel, Ton).
   data/anbieter-roh.json
+  data/netflix-folgen-staffel.json
   # Lückenliste je Anbieter (20.12.2026), aus dem Rohbestand berechnet.
   data/anbieter-luecken.json
   # Stempel der jüngsten Übernahme (18.10.2026), liest tools/briefkasten-wache.mjs.
@@ -230,6 +231,8 @@ QUELLEN=(
   # Ergebnis des Crunchyroll-Synchro-Laufs. Steht hier vorsorglich: Läuft er
   # eines Tages in der CI, wären 918 Seitenabrufe sonst nach einem Reset weg.
   data/crunchyroll-dub.json
+  # Je deutscher Folge der späteste gelesene Tag (25.12.2026): Crunchyroll datiert zurück, ohne dieses Gedächtnis gälte der Tag der Untertitelfassung.
+  data/cr-spaetester-termin.json
   # Adresse → Serienkennung. Ein Gedächtnis, kein Zwischenspeicher: Die alte
   # Slug-Form `/de/<slug>` trägt keine Kennung, und sie herauszufinden kostet
   # einen vollen Seitenaufruf je Adresse. Würfe der Reset die Datei weg, zahlte

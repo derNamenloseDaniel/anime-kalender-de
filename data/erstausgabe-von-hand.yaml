@@ -1211,12 +1211,14 @@
   sources:
     - https://www.anime2you.de/news/340188/rezero-ab-sofort-bei-anime-on-demand/
 
-# Kabaneri of the Iron Fortress (Abruf 25.12.2026) — Anime2You 340184 (27.11.2019): „ab sofort die erste Episode mit deutscher Synchronisation auf Abruf an“
+# Kabaneri of the Iron Fortress (Abruf 25.12.2026) — Anime2You 340170 (25.11.2019), Programm am Mittwoch, 27.11.: „16:00 Uhr: Kabaneri of the Iron Fortress (Dub-Premiere!)“;
+# 340184 (27.11.2019): „bietet der VoD-Anbieter Anime on Demand ab sofort die erste Episode mit deutscher Synchronisation auf Abruf an“
 - anilistId: 21196
   title: 'Kabaneri of the Iron Fortress'
   von: '2019-11-27'
-  spaetestens: true
+  publisher: 'Anime on Demand'
   sources:
+    - https://www.anime2you.de/news/340170/aod-programm-das-erwartet-euch-vom-25-november-bis-1-dezember/
     - https://www.anime2you.de/news/340184/kabaneri-of-the-iron-fortress-ab-sofort-bei-anime-on-demand/
 
 # Persona 5 the Animation (Abruf 25.12.2026) — Anime2You 334408 (07.11.2019): „Ab sofort bietet der VoD-Anbieter die ersten sieben Episoden … mit deutscher Synchronisation auf Abruf an.“
@@ -1475,3 +1477,41 @@
   sources:
     - https://www.anime2you.de/news/261198/crunchyroll-drei-serien-ab-sofort-auf-deutsch-verfuegbar/
 
+# Mushoku Tensei: Jobless Reincarnation Staffel 2 (Abruf 25.12.2026) — Anime2You 710745 (28.08.2023): „Die jeweils ersten Folgen von »Demon Slayer: Entertainment District Arc« und der zweiten Staffel von »Mushoku Tensei« sind ab sofort auf Deutsch bei Crunchyroll verfügbar.“
+- anilistId: 146065
+  title: 'Mushoku Tensei: Jobless Reincarnation'
+  von: '2023-08-28'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/710745/crunchyroll-drei-dub-zwei-sub-upgrades/
+
+# My Instant Death Ability Is So Overpowered (Abruf 25.12.2026) — Anime2You 861897 (01.01.2025, angekündigt, ADN): „Die Fantasy-Serie »My Instant Death Ability is Overpowered« wird am 24. Januar 2025 um die deutsche Synchronisation bei ADN erweitert.“
+- anilistId: 158028
+  title: 'My Instant Death Ability Is So Overpowered, No One in This Other World Stands a Chance Against Me!'
+  von: '2025-01-24'
+  publisher: 'ADN'
+  sources:
+    - https://www.anime2you.de/news/861897/adn-neuzugaenge-im-januar-2025/
+
+# Schwarzesmarken und Yamada-kun & the 7 Witches (Abruf 25.12.2026) — Anime2You 187098 (02.01.2018): „Seit einiger Zeit bietet Crunchyroll die Anime-Serien »Rokka: Braves of the Six Flowers«, »Schwarzes Marken« und »Yamada-kun and the Seven Witches« mit deutscher Sprachfassung auf Abruf an.“
+- anilistId: 21201
+  title: 'Schwarzesmarken'
+  von: '2018-01-02'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/187098/crunchyroll-kompletter-sprechercast-zu-allen-drei-dub-titeln/
+# Yamada-kun & the 7 Witches (Abruf 25.12.2026) — derselbe Artikel.
+- anilistId: 20966
+  title: 'Yamada-kun & the 7 Witches'
+  von: '2018-01-02'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/187098/crunchyroll-kompletter-sprechercast-zu-allen-drei-dub-titeln/
+
+# Die Schleim-Tagebücher (Abruf 25.12.2026) — Anime2You 501409 (17.08.2021, angekündigt): „Der Spin-off-Anime »The Slime Diaries« […] erscheint ab dem 17. September 2021 wöchentlich auf Deutsch.“
+- anilistId: 116741
+  title: 'Die Schleim-Tagebücher'
+  von: '2021-09-17'
+  publisher: 'Crunchyroll'
+  sources:
+    - https://www.anime2you.de/news/501409/crunchyroll-sommer-2021-express-dubs-termine/

@@ -12,130 +12,110 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:tokyo-revengers-s3-disneyplus@2026-12-18@anime-kalender-de
-DTSTAMP:20261225T142717Z
+DTSTAMP:20261225T181556Z
 DTSTART:20261218T170000Z
 DTEND:20261218T173000Z
 SUMMARY:Tokyo Revengers: War of the Three Titans – Folge 12/13
-DESCRIPTION:Plattform: Disney+\nRelease-Art: Wöchentlich (Simuldub)\nGesch
- ätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhythmus ode
- r Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/t/15957
- /
+DESCRIPTION:Plattform: Disney+\nRelease-Art: Wöchentlich (Simuldub)\nDetai
+ ls: https://anime-kalender.de/t/15957/
 CATEGORIES:Disney+
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-202282-disneyplus@2026-12-23@anime-kalender-de
-DTSTAMP:20261225T142717Z
+DTSTAMP:20261225T181556Z
 DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20261224
 SUMMARY:Disney Twisted-Wonderland: Die Serie - Episode of Savanaclaw – Fo
- lge 1/8 (Synchro offen\, laut Anime2You)
-DESCRIPTION:Plattform: Disney+\nRelease-Art: Wöchentlich\nSynchro offen: D
- er Termin ist belegt\, eine deutsche Synchro nicht.\nLaut Anime2You\, vom 
- Anbieter noch nicht bestätigt.\nUhrzeit noch nicht bestätigt.\nDetails: 
- https://anime-kalender.de/t/17182/
+ lge 1/8
+DESCRIPTION:Plattform: Disney+\nRelease-Art: Wöchentlich (Simuldub)\nUhrze
+ it noch nicht bestätigt.\nDetails: https://anime-kalender.de/t/17182/
 CATEGORIES:Disney+
 END:VEVENT
 BEGIN:VEVENT
 UID:tokyo-revengers-s3-disneyplus@2026-12-25@anime-kalender-de
-DTSTAMP:20261225T142717Z
+DTSTAMP:20261225T181556Z
 DTSTART:20261225T170000Z
 DTEND:20261225T173000Z
 SUMMARY:Tokyo Revengers: War of the Three Titans – Folge 13/13
-DESCRIPTION:Plattform: Disney+\nRelease-Art: Wöchentlich (Simuldub)\nGesch
- ätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhythmus ode
- r Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/t/15957
- /
+DESCRIPTION:Plattform: Disney+\nRelease-Art: Wöchentlich (Simuldub)\nDetai
+ ls: https://anime-kalender.de/t/15957/
 CATEGORIES:Disney+
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-202282-disneyplus@2026-12-30@anime-kalender-de
-DTSTAMP:20261225T142717Z
+DTSTAMP:20261225T181556Z
 DTSTART;VALUE=DATE:20261230
 DTEND;VALUE=DATE:20261231
 SUMMARY:Disney Twisted-Wonderland: Die Serie - Episode of Savanaclaw – Fo
- lge 2/8 (Synchro offen\, laut Anime2You)
-DESCRIPTION:Plattform: Disney+\nRelease-Art: Wöchentlich\nSynchro offen: D
- er Termin ist belegt\, eine deutsche Synchro nicht.\nLaut Anime2You\, vom 
- Anbieter noch nicht bestätigt.\nUhrzeit noch nicht bestätigt.\nDetails: 
- https://anime-kalender.de/t/17182/
+ lge 2/8
+DESCRIPTION:Plattform: Disney+\nRelease-Art: Wöchentlich (Simuldub)\nUhrze
+ it noch nicht bestätigt.\nDetails: https://anime-kalender.de/t/17182/
 CATEGORIES:Disney+
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-202282-disneyplus@2027-01-06@anime-kalender-de
-DTSTAMP:20261225T142717Z
+DTSTAMP:20261225T181556Z
 DTSTART;VALUE=DATE:20270106
 DTEND;VALUE=DATE:20270107
 SUMMARY:Disney Twisted-Wonderland: Die Serie - Episode of Savanaclaw – Fo
- lge 3/8 (Synchro offen\, laut Anime2You)
-DESCRIPTION:Plattform: Disney+\nRelease-Art: Wöchentlich\nSynchro offen: D
- er Termin ist belegt\, eine deutsche Synchro nicht.\nLaut Anime2You\, vom 
- Anbieter noch nicht bestätigt.\nUhrzeit noch nicht bestätigt.\nDetails: 
- https://anime-kalender.de/t/17182/
+ lge 3/8
+DESCRIPTION:Plattform: Disney+\nRelease-Art: Wöchentlich (Simuldub)\nUhrze
+ it noch nicht bestätigt.\nDetails: https://anime-kalender.de/t/17182/
 CATEGORIES:Disney+
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-202282-disneyplus@2027-01-13@anime-kalender-de
-DTSTAMP:20261225T142717Z
+DTSTAMP:20261225T181556Z
 DTSTART;VALUE=DATE:20270113
 DTEND;VALUE=DATE:20270114
 SUMMARY:Disney Twisted-Wonderland: Die Serie - Episode of Savanaclaw – Fo
- lge 4/8 (Synchro offen\, laut Anime2You)
-DESCRIPTION:Plattform: Disney+\nRelease-Art: Wöchentlich\nSynchro offen: D
- er Termin ist belegt\, eine deutsche Synchro nicht.\nLaut Anime2You\, vom 
- Anbieter noch nicht bestätigt.\nUhrzeit noch nicht bestätigt.\nDetails: 
- https://anime-kalender.de/t/17182/
+ lge 4/8
+DESCRIPTION:Plattform: Disney+\nRelease-Art: Wöchentlich (Simuldub)\nUhrze
+ it noch nicht bestätigt.\nDetails: https://anime-kalender.de/t/17182/
 CATEGORIES:Disney+
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-202282-disneyplus@2027-01-20@anime-kalender-de
-DTSTAMP:20261225T142717Z
+DTSTAMP:20261225T181556Z
 DTSTART;VALUE=DATE:20270120
 DTEND;VALUE=DATE:20270121
 SUMMARY:Disney Twisted-Wonderland: Die Serie - Episode of Savanaclaw – Fo
- lge 5/8 (Synchro offen\, laut Anime2You)
-DESCRIPTION:Plattform: Disney+\nRelease-Art: Wöchentlich\nSynchro offen: D
- er Termin ist belegt\, eine deutsche Synchro nicht.\nLaut Anime2You\, vom 
- Anbieter noch nicht bestätigt.\nUhrzeit noch nicht bestätigt.\nDetails: 
- https://anime-kalender.de/t/17182/
+ lge 5/8
+DESCRIPTION:Plattform: Disney+\nRelease-Art: Wöchentlich (Simuldub)\nUhrze
+ it noch nicht bestätigt.\nDetails: https://anime-kalender.de/t/17182/
 CATEGORIES:Disney+
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-202282-disneyplus@2027-01-27@anime-kalender-de
-DTSTAMP:20261225T142717Z
+DTSTAMP:20261225T181556Z
 DTSTART;VALUE=DATE:20270127
 DTEND;VALUE=DATE:20270128
 SUMMARY:Disney Twisted-Wonderland: Die Serie - Episode of Savanaclaw – Fo
- lge 6/8 (Synchro offen\, laut Anime2You)
-DESCRIPTION:Plattform: Disney+\nRelease-Art: Wöchentlich\nSynchro offen: D
- er Termin ist belegt\, eine deutsche Synchro nicht.\nLaut Anime2You\, vom 
- Anbieter noch nicht bestätigt.\nUhrzeit noch nicht bestätigt.\nDetails: 
- https://anime-kalender.de/t/17182/
+ lge 6/8
+DESCRIPTION:Plattform: Disney+\nRelease-Art: Wöchentlich (Simuldub)\nUhrze
+ it noch nicht bestätigt.\nDetails: https://anime-kalender.de/t/17182/
 CATEGORIES:Disney+
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-202282-disneyplus@2027-02-03@anime-kalender-de
-DTSTAMP:20261225T142717Z
+DTSTAMP:20261225T181556Z
 DTSTART;VALUE=DATE:20270203
 DTEND;VALUE=DATE:20270204
 SUMMARY:Disney Twisted-Wonderland: Die Serie - Episode of Savanaclaw – Fo
- lge 7/8 (Synchro offen\, laut Anime2You)
-DESCRIPTION:Plattform: Disney+\nRelease-Art: Wöchentlich\nSynchro offen: D
- er Termin ist belegt\, eine deutsche Synchro nicht.\nLaut Anime2You\, vom 
- Anbieter noch nicht bestätigt.\nUhrzeit noch nicht bestätigt.\nDetails: 
- https://anime-kalender.de/t/17182/
+ lge 7/8
+DESCRIPTION:Plattform: Disney+\nRelease-Art: Wöchentlich (Simuldub)\nUhrze
+ it noch nicht bestätigt.\nDetails: https://anime-kalender.de/t/17182/
 CATEGORIES:Disney+
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-202282-disneyplus@2027-02-10@anime-kalender-de
-DTSTAMP:20261225T142717Z
+DTSTAMP:20261225T181556Z
 DTSTART;VALUE=DATE:20270210
 DTEND;VALUE=DATE:20270211
 SUMMARY:Disney Twisted-Wonderland: Die Serie - Episode of Savanaclaw – Fo
- lge 8/8 (Synchro offen\, laut Anime2You)
-DESCRIPTION:Plattform: Disney+\nRelease-Art: Wöchentlich\nSynchro offen: D
- er Termin ist belegt\, eine deutsche Synchro nicht.\nLaut Anime2You\, vom 
- Anbieter noch nicht bestätigt.\nUhrzeit noch nicht bestätigt.\nDetails: 
- https://anime-kalender.de/t/17182/
+ lge 8/8
+DESCRIPTION:Plattform: Disney+\nRelease-Art: Wöchentlich (Simuldub)\nUhrze
+ it noch nicht bestätigt.\nDetails: https://anime-kalender.de/t/17182/
 CATEGORIES:Disney+
 END:VEVENT
 END:VCALENDAR

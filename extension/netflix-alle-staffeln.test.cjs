@@ -55,7 +55,7 @@ pruefe(
 )
 
 /* 2. Der Knopf selbst, mit den echten Funktionen aus melder.js. */
-const code = ['durchlaufKnopfZeigen', 'durchlaufLeisteUmhaengen', 'alleStaffelnKnopfZeigen', 'offeneGruppen', 'gruppeOffen', 'folgenJeStaffel'].map(schneide)
+const code = ['durchlaufKnopfZeigen', 'durchlaufLeisteUmhaengen', 'alleStaffelnKnopfZeigen', 'staffelHinweisZeigen', 'offeneGruppen', 'gruppeOffen', 'folgenJeStaffel'].map(schneide)
 pruefe('Funktionen des Knopfes auffindbar', code.every(Boolean))
 
 function knopfText({ offeneStaffeln, gemeldet, imLauf = [], vier = false, alleFrei = null }) {
@@ -81,6 +81,7 @@ function knopfText({ offeneStaffeln, gemeldet, imLauf = [], vier = false, alleFr
   vm.createContext(kontext)
   vm.runInContext(modul, kontext)
   vm.runInContext(readFileSync(resolve(__dirname, 'netflix-durchgang-steuerung.js'), 'utf8'), kontext)
+  vm.runInContext(readFileSync(resolve(__dirname, 'netflix-staffel-sicher.js'), 'utf8'), kontext)
   vm.runInContext(`${code.join('\n\n')}\ndurchlaufKnopfZeigen()`, kontext)
   return knopf
 }

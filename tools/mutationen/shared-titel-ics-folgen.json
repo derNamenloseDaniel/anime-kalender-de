@@ -522,13 +522,13 @@
     ]
   },
   {
-    "name": "shared/titles.ts:611 Wort „Season“ nicht mehr erkannt",
+    "name": "shared/titles.ts:615 Wort „Season“ nicht mehr erkannt",
     "aenderungen": [
       {
         "datei": "shared/titles.ts",
         "suche": "(Staffel|Season)",
         "ersetze": "(Staffel)",
-        "zeile": 611
+        "zeile": 615
       }
     ],
     "tests": [
@@ -536,13 +536,13 @@
     ]
   },
   {
-    "name": "shared/titles.ts:611 schließende Klammer nicht mehr erlaubt",
+    "name": "shared/titles.ts:615 schließende Klammer nicht mehr erlaubt",
     "aenderungen": [
       {
         "datei": "shared/titles.ts",
         "suche": "1\\)?\\s*$",
         "ersetze": "1\\s*$",
-        "zeile": 611
+        "zeile": 615
       }
     ],
     "tests": [
@@ -550,13 +550,13 @@
     ]
   },
   {
-    "name": "shared/titles.ts:611 öffnende Klammer nicht mehr erlaubt",
+    "name": "shared/titles.ts:615 öffnende Klammer nicht mehr erlaubt",
     "aenderungen": [
       {
         "datei": "shared/titles.ts",
         "suche": "\\(?(Staffel",
         "ersetze": "(Staffel",
-        "zeile": 611
+        "zeile": 615
       }
     ],
     "tests": [
@@ -564,13 +564,13 @@
     ]
   },
   {
-    "name": "shared/titles.ts:611 Strich nicht mehr erlaubt",
+    "name": "shared/titles.ts:615 Strich nicht mehr erlaubt",
     "aenderungen": [
       {
         "datei": "shared/titles.ts",
         "suche": "(?:[–—-]\\s*)?",
         "ersetze": "(?:[–—]\\s*)?",
-        "zeile": 611
+        "zeile": 615
       }
     ],
     "tests": [
@@ -578,13 +578,13 @@
     ]
   },
   {
-    "name": "shared/titles.ts:611 Ende nicht mehr verankert („Season 10“)",
+    "name": "shared/titles.ts:615 Ende nicht mehr verankert („Season 10“)",
     "aenderungen": [
       {
         "datei": "shared/titles.ts",
         "suche": "1\\)?\\s*$",
         "ersetze": "1\\)?\\s*",
-        "zeile": 611
+        "zeile": 615
       }
     ],
     "tests": [
@@ -592,13 +592,13 @@
     ]
   },
   {
-    "name": "shared/titles.ts:611 Staffel 1 → Staffel 2 entfernt",
+    "name": "shared/titles.ts:615 Staffel 1 → Staffel 2 entfernt",
     "aenderungen": [
       {
         "datei": "shared/titles.ts",
         "suche": "Season)\\s*1",
         "ersetze": "Season)\\s*2",
-        "zeile": 611
+        "zeile": 615
       }
     ],
     "tests": [

@@ -130,6 +130,9 @@ pruefe('langer Name: voller Name im Text lesbar', langMarkup.includes('Staffel 4
 const kurzMarkup = renderToStaticMarkup(createElement(() => ReihenCover(kartenProps(teil(900003, 'Kurz')))))
 pruefe('kurzer Name: keine Tooltip-Hülle', !kurzMarkup.includes(MARKE_TOOLTIP))
 pruefe('ohne Merken kein Stern', !kurzMarkup.includes('★'))
+/* „Kurzserie · 1998 · 48 Fg.“ ist 126 px in einer 120-px-Karte (25.12.2026): die Angaben brechen um. */
+const angabenKlassen = /<span class="([^"]*)">2020 · 12 Fg\.<\/span>/.exec(kurzMarkup)?.[1] ?? ''
+pruefe('Angaben brechen um, statt abzuschneiden', angabenKlassen.includes('line-clamp-2') && !angabenKlassen.includes('truncate'), angabenKlassen)
 const gemerktMarkup = renderToStaticMarkup(createElement(() => ReihenCover(kartenProps(teil(900003, 'Kurz'), { gemerkt: true }))))
 pruefe('gemerkt: Stern', gemerktMarkup.includes('★'))
 

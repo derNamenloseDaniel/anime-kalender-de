@@ -29,6 +29,7 @@ import { ladeHandbelege } from './lib/dub-confirmed.ts'
 import { kanalWissen } from './lib/kanal-wissen.ts'
 import { bereinigeAltbestand } from './lib/rohfolgen-staffelmisch.ts'
 import { ladeFremdeMeldungen } from './lib/netflix-fremde-meldung.ts'
+import { ladeRiegel, meldeRiegel, riegelAufRohfolgen, teileNachAnker } from './lib/netflix-ohne-staffel-wege.ts'
 import { teileNachNetflixStaffel } from './lib/netflix-staffeln.ts'
 import {
   animeZugehoerigkeit,
@@ -127,8 +128,11 @@ async function main(): Promise<void> {
     folgen = entdoppelt.folgen
   }
 
+  /* Netflix ohne Staffel: nur der Folgentitel ordnet zu, der Rest bleibt offen (nicht abgehakt). */
+  const riegel = riegelAufRohfolgen(folgen, ladeRiegel())
+  meldeRiegel('Rohfolgen', riegel.jeAdresse)
   /* Die Regel, welche Folgen zusammengehören, steht in `shared/folgen-zuordnung.ts`. */
-  const jeUrl = gruppiereNachAusgabe(folgen)
+  const jeUrl = teileNachAnker(gruppiereNachAusgabe(riegel.zeilen))
 
   const offen: Offen[] = []
   /**
@@ -164,6 +168,7 @@ async function main(): Promise<void> {
   )
   Object.assign(zugeordnet, cartoonLauf.zugeordnet)
   offen.push(...cartoonLauf.offen)
+  offen.push(...riegel.jeAdresse.filter((a) => a.zurueck).map((a) => ({ url: a.url, titel: a.name, grund: 'Netflix ohne Staffel: zurückgehalten', folgen: a.zurueck })))
   erledigt.push(...cartoonLauf.erledigt)
   log(`${Object.keys(cartoonLauf.zugeordnet).length} Cartoon-Adressen zugeordnet, ${cartoonLauf.offen.length} offen`)
   const anime = bearbeiteAlle(teileNachNetflixStaffel(cartoonLauf.uebrig, titles, readJson('data/anbieter-staffeln.json', {})), kontext)

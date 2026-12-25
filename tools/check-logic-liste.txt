@@ -655,6 +655,8 @@ pipeline/check-nein-wiedervorlage-lesen.ts
 pipeline/check-nein-wiedervorlage.ts
 pipeline/check-netflix-404-gate.ts
 pipeline/check-netflix-fremde-meldung-lauf.ts
+pipeline/check-netflix-ohne-staffel-lauf.ts
+pipeline/check-netflix-ohne-staffel.ts
 pipeline/check-netflix-fremde-meldung.ts
 pipeline/check-netflix-quellen.ts
 pipeline/check-netflix-staffel-ablauf.ts

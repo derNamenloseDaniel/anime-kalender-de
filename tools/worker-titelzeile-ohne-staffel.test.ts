@@ -127,6 +127,15 @@ console.log('Die Regel an festen Einträgen')
   pruefe(namen(mit) === '2/900002 1/900003', `mit Staffel zählen Staffel und Nummer (${namen(mit)})`)
   pruefe(mit.f[0]![FASSUNG] === 1 && mit.f[1]![FASSUNG] === 0, 'mit Staffel zählt die Fassung wie bisher')
 
+  const verlauf = [e(null, 1, '900001'), e(null, 1, '900002'), e(null, 1, '900001', '900001', 'nein'), e(null, 1, '900001'), e(null, 1, '900002', '900002', 'nein')]
+  const vergeben: number[] = []
+  let stand = leereDaten()
+  for (const x of verlauf) {
+    stand = setzeEin(stand, x, kopf).daten
+    vergeben.push(eintragsId(1, stand.f.at(-1)!)!)
+  }
+  pruefe(new Set(vergeben).size === 5, `keine Id kommt an einer Stelle zweimal vor, auch nicht bei der anderen Folge (${vergeben.map((n) => n % 1e10).join()})`)
+
   const viele = baue(...Array.from({ length: 100 }, (_, i) => e(null, 1, String(900100 + i))))
   pruefe(new Set(viele.f.map((x) => eintragsId(1, x))).size === 100, 'hundert Folgen an einer Stelle: hundert Ids')
   let wurf = ''

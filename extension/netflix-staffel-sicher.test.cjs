@@ -141,12 +141,26 @@ async function unklareFaelle() {
   const starr = await seite(KAKEGURUI, { menue: { sichtbar: {} } })
   await klick(starr)
   pruefe('Seite zeigt keine Folgentitel: nichts gemeldet', starr.posts.length === 0, starr.posts.length)
+  const stehen = await klick(await seite(KAKEGURUI, { menue: { starr: true } }))
+  pruefe('das Auswahlfeld nennt den gewählten Eintrag nicht: nichts gemeldet', stehen.posts.length === 0, stehen.posts.length)
   /* Staffel 1 ist aus einer früheren Meldung bekannt, Staffel 2 nicht bestimmbar: Staffel 1 geht trotzdem raus. */
   const teil = await seite(KAKEGURUI, { titel: (_, n) => `Folge ${n}` })
   const eins = teil.folgen.filter((f) => staffelDer(f.videoId) === 1).map((f) => ({ nummer: f.nummer, staffel: 1, staffelBekannt: true, folge: String(f.videoId), am: '2026-10-01T10:00:00Z' }))
   teil.run(`meldungenMerken('${KAKEGURUI.reihe}', ${JSON.stringify(eins)})`)
   await klick(teil)
   pruefe('eine Staffel bekannt, eine nicht: nur die bekannte gemeldet, der Hinweis bleibt', teil.posts.length === 12 && falsche(teil.posts).length === 0 && /Staffel nicht erkannt/.test(knopfText(teil)), [teil.posts.length, knopfText(teil)])
+}
+
+/** Das Menü zeigt für „Staffel 2" die Folgen der schon bekannten Staffel 1: Sie wird nicht umbenannt. */
+async function falscheListe() {
+  const teil1 = folgenVon(KAKEGURUI, [1])
+  const titel1 = teil1.map((f) => f.titel)
+  const sichtbar = { [menueText(KAKEGURUI, 1)]: titel1, [menueText(KAKEGURUI, 2)]: titel1 }
+  const w = await seite(KAKEGURUI, { menue: { sichtbar } })
+  const bekannt = teil1.map((f) => ({ nummer: f.nummer, staffel: 1, staffelBekannt: true, folge: String(f.videoId), am: '2026-10-01T10:00:00Z' }))
+  w.run(`meldungenMerken('${KAKEGURUI.reihe}', ${JSON.stringify(bekannt)})`)
+  await klick(w)
+  pruefe('Menü zeigt unter „Staffel 2“ die bekannte Staffel 1: nur Staffel 1 gemeldet, mit Nummer 1', w.posts.length === 12 && falsche(w.posts).length === 0, [w.posts.length, falsche(w.posts).slice(0, 3)])
 }
 
 /** 3. Die Beschriftung wechselt sofort, die Liste erst später. */
@@ -160,6 +174,11 @@ async function verzoegert() {
     await klick(w)
     pruefe(`Liste wechselt ${verzug / 1000} s nach der Beschriftung: Staffel 1 und 2 richtig`, nur === 12 && w.posts.length === 24 && falsche(w.posts).length === 0, [nur, w.posts.length, falsche(w.posts).slice(0, 3)])
   }
+  /* Zu sehen ist „Extras“ (ohne Nummer), gesucht Staffel 2 gleicher Länge: Die alte Liste unter der neuen Beschriftung zählt nicht. */
+  const extras = await seite(KAKEGURUI, { kopf: 'Extras', name: (n) => (n === 1 ? 'Extras' : `Staffel ${n}`), menue: { verzug: 1500 } })
+  extras.run(`DURCHLAUF.folgen = DURCHLAUF.alleFolgen.filter((f) => f.seasonId === '698')`)
+  await klick(extras)
+  pruefe('vorher „Extras“ zu sehen: Staffel 2 bekommt trotzdem ihre eigenen Folgen', extras.posts.length === 12 && falsche(extras.posts).length === 0, [extras.posts.length, falsche(extras.posts).slice(0, 3)])
   /* Zu langsam für die Geduld der Erweiterung: lieber nichts als die Staffel von vorher. */
   const lahm = await seite(KAKEGURUI, { kopf: 'Staffel 1', menue: { verzug: 60_000 } })
   lahm.run(`DURCHLAUF.folgen = DURCHLAUF.alleFolgen.filter((f) => f.seasonId === '698')`)
@@ -227,6 +246,8 @@ async function regeln() {
   pruefe('Kennung: alle Staffeln tragen dieselbe', kennung([[1, 7], [2, 7]], undefined) === 7)
   pruefe('Kennung: eine Staffel ohne Kennung genügt, dann entscheidet die Nummer', kennung([[1, null], [2, 7]], 'anbieter') === 7 && kennung([[1, null], [2, 7]], 'anbieter', 1) === null)
   pruefe('Kennung: zählt die Liste nicht wie Netflix, trifft die Nummer nichts', kennung([[1, 6], [2, 7]], undefined) === null)
+  const lang2 = (folgen) => ziel({ eintrag: { laut: 'anbieter', staffeln: [{ nr: 1, id: 6, folgen: 12 }, { nr: 2, id: 7, folgen }] }, gesehen: [['b', 2]] }).titelId
+  pruefe('Kennung: Netflix-Staffel länger als unser Eintrag (OVA dabei): keine, gleich lang oder kürzer schon', lang2(11) === null && lang2(12) === 7 && lang2(13) === 7, [lang2(11), lang2(12), lang2(13)])
   pruefe('Kennung: zwei Einträge in einer Netflix-Staffel (OVA) entscheiden nichts', kennung([[2, 6], [2, 7]], 'anbieter-gerechnet') === null)
 
   const liste = (o) => ziel({ gesehen: [['a', 1], ['b', 2]], ...o }).staffeln
@@ -234,7 +255,8 @@ async function regeln() {
   pruefe('Liste: nicht mit einem Eintrag ohne Nummer', liste({ menue: [...MENUE, { text: 'Extras', nr: null, folgen: 2 }] }) === null)
   pruefe('Liste: nicht, wenn eine Gruppe noch nicht ganz geladen ist', liste({ menue: [{ text: 'Staffel 1', nr: 1, folgen: 13 }, MENUE[1]] }) === null)
   const GESPEICHERT = [{ seq: 1, folgen: 12, ids: [901000] }, { seq: 2, folgen: 12, ids: [902000] }]
-  pruefe('Liste: die gespeicherte des Players, wenn sie zum Menü passt', liste({ gespeichert: GESPEICHERT }) === GESPEICHERT && liste({ gespeichert: GESPEICHERT.slice(1) }) !== GESPEICHERT.slice(1))
+  const kurz = GESPEICHERT.slice(1)
+  pruefe('Liste: die gespeicherte des Players, wenn sie zum Menü passt', liste({ gespeichert: GESPEICHERT }) === GESPEICHERT && liste({ gespeichert: kurz }) !== kurz)
 
   const sichtbar = (text, gruppen = [A, B]) => {
     w.umgebung.fall = { text, gruppen: new Map(gruppen) }
@@ -246,6 +268,8 @@ async function regeln() {
   const G = [lang('x'), lang('y')]
   pruefe('zu sehen: genau eine Gruppe', sichtbar('Kapitel x1\nKapitel x2\nKapitel x3', G) === 'x' && sichtbar('Kapitel x1\nKapitel x2', G) === null)
   pruefe('zu sehen: zwei Gruppen, auch nur mit einem Titel, entscheiden nichts', sichtbar('Kapitel x1\nKapitel x2\nKapitel x3\nKapitel y1', G) === null)
+  const mitProlog = G.map(([kennungG, folgenG]) => [kennungG, [...folgenG, { titel: 'Prolog' }]])
+  pruefe('zu sehen: ein Titel, den beide Staffeln haben, zählt nicht mit', sichtbar('Prolog\nKapitel x1\nKapitel x2\nKapitel x3', mitProlog) === 'x')
   pruefe('zu sehen: „x1“ steht nicht in „x13“', sichtbar('Kapitel x13\nKapitel x13\nKapitel x2', G) === null)
   pruefe('zu sehen: eine kurze Gruppe braucht alle ihre Titel', sichtbar('Das Finale', [['k', [{ titel: 'Das Finale' }]], lang('y')]) === 'k')
 }
@@ -266,6 +290,7 @@ async function alles() {
   await auftragsFaelle()
   await gezeigteStaffel()
   await unklareFaelle()
+  await falscheListe()
   await verzoegert()
   await abbruch()
   await sammeldurchgang()

@@ -96,13 +96,14 @@ function akNetflixEinzigeGilt(eigene, gruppe, w) {
 /**
  * Die Kennung unseres Titels: nur, wenn jede eigene Staffel dieselbe trägt oder genau ein Eintrag zu Netflix' Nummer gehört.
  * Eine einzelne Kennung unter mehreren Staffeln genügt nicht: 80135674 führt Staffel 1 bis 7 ohne Kennung und Staffel 8 mit
- * 163139, und alle 163 Folgen gingen als 163139 hinaus (25.12.2026).
+ * 163139, und alle 163 Folgen gingen als 163139 hinaus (25.12.2026). Ist die Netflix-Staffel länger als unser Eintrag, steckt
+ * noch etwas anderes darin (Haikyu!!: 25 Folgen und eine OVA): keine Kennung.
  */
-function akNetflixSichereKennung({ eigene, einzige, nummer, laut }) {
+function akNetflixSichereKennung({ eigene, einzige, nummer, laut, laenge }) {
   const erste = eigene[0]?.id ?? null
   if (erste !== null && (einzige || eigene.length > 1) && eigene.every((st) => st.id === erste)) return erste
   const hier = NETFLIX_ZAEHLT.includes(laut) ? eigene.filter((st) => Number(st.nr) === nummer) : []
-  return hier.length === 1 ? (hier[0].id ?? null) : null
+  return hier.length === 1 && !(laenge > hier[0].folgen) ? (hier[0].id ?? null) : null
 }
 
 /**
@@ -149,7 +150,7 @@ globalThis.akNetflixMeldeZiel = (folge, w) => {
   const staffel = einzige && !mitListe ? Number(eigene[0].nr) : nummer
   return {
     staffel,
-    titelId: akNetflixSichereKennung({ eigene, einzige, nummer, laut: w.eintrag?.laut }),
+    titelId: akNetflixSichereKennung({ eigene, einzige, nummer, laut: w.eintrag?.laut, laenge: gruppe.length }),
     folgen: gruppe.length,
     ausKennung: mitListe || nummer !== null,
     unklar: staffel === null && (eigene.length > 1 || w.gruppen.size > 1 || w.menue.length > 1),

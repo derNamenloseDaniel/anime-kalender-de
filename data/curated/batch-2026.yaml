@@ -193,7 +193,7 @@
   netflixOriginal: true
   platformUrl: https://www.netflix.com/title/82116553
   releaseType: weekly
-  hinweis: "Die Auftaktfolge („1st STAGE“, eigener Titel 190327) lief bereits am 19.03.2026."
+  hinweis: "Die Auftaktfolge „1st STAGE“ lief schon am 19.03.2026."
   schedule:
     firstEpisodeDate: "2026-09-25"
     # Netflix zählt die Reihe durch: 25.09. ist Folge 2, 27.11. Folge 11, 04.12. Folge 12 = Finale (jojowiki, Daniel-Sichtung 26.11.2026).
@@ -234,7 +234,7 @@
   platform: netflix
   releaseType: weekly
   sprache: offen
-  hinweis: "Die Stages 1 bis 3 sind eigene Titel (190327, 210482)."
+  hinweis: "Die Stages 1 bis 3 sind eigene Einträge."
   schedule:
     firstEpisodeDate: "2027-06-25"
     episodeCount: 12

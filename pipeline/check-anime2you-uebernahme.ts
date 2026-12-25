@@ -6,6 +6,7 @@
 import type { Release, Title } from '../shared/types.ts'
 import { alsMeldung, HOECHSTENS_JE_LAUF, unbelastbar, uebernahmeAus, uebernahmeZeile, type UebernahmeEingabe } from './lib/anime2you-uebernahme.ts'
 import { istClaudeLesung } from './lib/claude-lesung.ts'
+import { meintTeil, teilbereich, teilZahlen } from './lib/anime2you-teil.ts'
 import { unbelastbarGrund } from './lib/anime2you-entwurf.ts'
 import { autoKennung } from './lib/meldungen.ts'
 import { ladeBelegsignale } from './lib/belegstaerke.ts'
@@ -296,6 +297,49 @@ const boxZwei = lauf([discVon('Dragon Ball Z', { zitat: 'Dragon Ball Z Box 4 und
 pruefe('Zitat mit zwei verschiedenen Nummern: kein Hinweis', hinweisJeTag(boxZwei) === '2027-02-12=-', hinweisJeTag(boxZwei))
 const tvMitBox = lauf([{ ...basis, zitat: '24. Dezember um 19:55 Uhr: »Prinzessin Mononoke« Box 3' }], { titel: [titel(164, 'Prinzessin Mononoke', { format: 'MOVIE' })] })
 pruefe('kein Disc-Termin: kein Hinweis, auch wenn das Zitat „Box 3“ nennt', tvMitBox.releases.length === 1 && hinweisJeTag(tvMitBox) === '2026-12-24=-', hinweisJeTag(tvMitBox))
+
+console.log('\nÜbernahme: Staffel mit Folgenbereich an einem Titel, der durchzählt (Artikel 1089249, 25.12.2026)')
+const naruto: GespeicherterVorschlag = { ...basis, titel: 'Naruto Shippuden', zitat: '6. Januar: »Naruto Shippuden« – Staffel 6 Episoden: 65 (Folge 284 bis 348) Sprache: Deutsch, Japanisch (UT)', sprache: 'deutsch+omu', plattform: 'disneyplus', datum: '2027-01-06', uhrzeit: null, sender: null, folgen: '284–348', warnungen: [], artikelId: '1089249', quelle: 'https://www.anime2you.de/news/1089249/disney-plus-vier-januar-2027-neuzugaenge/', veroeffentlicht: '2026-12-25' }
+const gachi: GespeicherterVorschlag = { ...naruto, titel: 'Gachiakuta', zitat: '18. Januar: »Gachiakuta« – Part 2 Episoden: 13 bis 24 (komplett) Sprache: Deutsch, Japanisch (UT)', datum: '2027-01-18', folgen: '13–24' }
+const shippuden = titel(1735, 'Naruto Shippuden', { format: 'TV', episodes: 500, jpYear: 2007 })
+const gachiakuta = titel(178025, 'Gachiakuta', { format: 'TV', episodes: 24, jpYear: 2025 })
+const beiDisney = (id: number, name: string, schedule: Release['schedule'], extra: Partial<Release> = {}): Release => ({ slug: `hand-${name}`, titleId: id, name, platform: 'disneyplus', releaseType: 'batch', schedule, sources: ['https://x.de/a/'], ...extra }) as Release
+const s4und5 = [beiDisney(1735, 'Naruto Shippuden – Staffel 4', { firstEpisodeDate: '2026-11-04', episodeCount: 52 }), beiDisney(1735, 'Naruto Shippuden – Staffel 5', { firstEpisodeDate: '2026-12-01' })]
+const teilLauf = (v: GespeicherterVorschlag, t: Title[], vorhanden: Release[] = []) => lauf([v], { titel: t, vorhanden, heute: '2026-12-25' })
+const grundVon = (l: ReturnType<typeof lauf>): string | undefined => (l.releases.length ? 'Termin' : (l.verluste[0]?.grund ?? Object.keys(l.gezaehlt).find((k) => k !== 'gelesen' && k !== 'uebernommen')))
+const n6 = teilLauf(naruto, [shippuden], s4und5).releases[0]
+pruefe('Naruto Shippuden Staffel 6 neben Staffel 4 und 5: Termin mit Bereich, Name und eigenem Slug', JSON.stringify([n6?.name, n6?.schedule, n6?.dateMeaning, n6?.slug]) === JSON.stringify(['Naruto Shippuden – Staffel 6', { firstEpisodeDate: '2027-01-06', episodeCount: 65, firstEpisodeNumber: 284 }, 'available-from', 'auto-a2y-1735-disneyplus-folge-284-348']), [n6?.name, n6?.schedule, n6?.dateMeaning, n6?.slug])
+const g2 = teilLauf(gachi, [gachiakuta], [beiDisney(178025, 'Gachiakuta', { firstEpisodeDate: '2026-10-05', episodeCount: 12 })]).releases[0]
+pruefe('Gachiakuta Part 2 neben Teil 1 (Folgen 1–12): Termin „– Teil 2“ ab Folge 13', g2?.name === 'Gachiakuta – Teil 2' && g2.schedule.firstEpisodeNumber === 13 && g2.schedule.episodeCount === 12, g2)
+pruefe('beide Vorschläge zusammen: zwei Termine', lauf([naruto, gachi], { titel: [shippuden, gachiakuta], vorhanden: s4und5 }).releases.length === 2)
+const s6und7 = lauf([naruto, { ...naruto, zitat: '3. Februar: »Naruto Shippuden« – Staffel 7 (Folge 349 bis 361) Sprache: Deutsch', datum: '2027-02-03', folgen: '349–361' }], { titel: [shippuden] })
+pruefe('zwei Staffeln desselben Titels sind zwei Termine, nicht „doppelt“', s6und7.releases.length === 2, s6und7.gezaehlt)
+const faelle: [string, string | undefined, string][] = [
+  ['Handtermin „Staffel 6“ an einem anderen Tag gewinnt', grundVon(teilLauf(naruto, [shippuden], [beiDisney(1735, 'Naruto Shippuden – Staffel 6', { firstEpisodeDate: '2027-01-07' })])), 'handGewinnt'],
+  ['Handtermin mit denselben Folgen ohne Nummer im Namen gewinnt', grundVon(teilLauf(naruto, [shippuden], [beiDisney(1735, 'Naruto Shippuden', { firstEpisodeDate: '2027-01-07', firstEpisodeNumber: 348, episodeCount: 10 })])), 'handGewinnt'],
+  ['Handtermin am selben Tag: schon belegt', grundVon(teilLauf(naruto, [shippuden], [beiDisney(1735, 'Naruto Shippuden', { firstEpisodeDate: '2027-01-06' })])), 'schonBelegt'],
+  ['Bereich über der Folgenzahl des Titels', grundVon(teilLauf(naruto, [{ ...shippuden, episodes: 347 }])), 'ohneTeil'],
+  ['Bereich genau bis zur letzten Folge', grundVon(teilLauf(naruto, [{ ...shippuden, episodes: 348 }])), 'Termin'],
+  ['Staffel ohne Folgenbereich', grundVon(teilLauf({ ...naruto, folgen: '65' }, [shippuden])), 'ohneTeil'],
+  ['Bereich ab Folge 1 (die Staffel zählt selbst)', grundVon(teilLauf({ ...gachi, folgen: '1–12', zitat: '»Gachiakuta« – Staffel 2 Episoden: 1 bis 12 Sprache: Deutsch' }, [gachiakuta])), 'ohneTeil'],
+  ['Staffel 2 ist ein eigener Titel („Gachiakuta 2“), der Bereich gehört nicht zur ersten', grundVon(teilLauf({ ...gachi, folgen: '13–24' }, [gachiakuta, titel(9, 'Gachiakuta 2', { format: 'TV', episodes: 12 })])), 'ohneTeil'],
+  ['eigener Titel „Staffel 2“ mit Wort', grundVon(teilLauf(gachi, [gachiakuta, titel(9, 'Gachiakuta Staffel 2: Finale', { format: 'TV', episodes: 12 })])), 'ohneTeil'],
+  ['ein Film „Gachiakuta 2“ ist keine Staffel', grundVon(teilLauf(gachi, [gachiakuta, titel(9, 'Gachiakuta 2')])), 'Termin'],
+  ['eigener Titel einer anderen Staffel stört nicht', grundVon(teilLauf(gachi, [gachiakuta, titel(9, 'Gachiakuta 3', { format: 'TV' })])), 'Termin'],
+  ['fremder Titel mit „2“ stört nicht', grundVon(teilLauf(gachi, [gachiakuta, titel(9, 'Dorohedoro 2', { format: 'TV' })])), 'Termin'],
+  ['erste Folge steht nicht im Zitat', grundVon(teilLauf({ ...gachi, folgen: '12–24' }, [gachiakuta])), 'ohneTeil'],
+  ['letzte Folge steht nicht im Zitat', grundVon(teilLauf({ ...gachi, folgen: '13–23' }, [gachiakuta])), 'ohneTeil'],
+  ['zwei Nummern im Zitat', grundVon(teilLauf({ ...gachi, zitat: `${gachi.zitat} Staffel 3` }, [gachiakuta])), 'ohneTeil'],
+  ['Disc', grundVon(teilLauf({ ...gachi, plattform: 'disc' }, [gachiakuta])), 'ohneTeil'],
+  ['Fernsehen', grundVon(teilLauf({ ...gachi, plattform: 'tv', sender: 'ProSieben MAXX' }, [gachiakuta])), 'ohneTeil'],
+]
+for (const [name, ist, soll] of faelle) pruefe(`${name}: ${soll}`, ist === soll, ist)
+const s6 = teilbereich(naruto, shippuden, [shippuden])!
+pruefe('teilbereich: Staffel 6 mit Folge 284 bis 348; Part 2 heißt „Teil“', JSON.stringify([s6, teilbereich(gachi, gachiakuta, [gachiakuta])]) === JSON.stringify([{ von: 284, bis: 348, teil: 6, wort: 'Staffel' }, { von: 13, bis: 24, teil: 2, wort: 'Teil' }]), s6)
+const meint = (schedule: Release['schedule'], name = 'Naruto Shippuden'): boolean => meintTeil(beiDisney(1735, name, schedule), s6, '2027-01-06')
+pruefe('meintTeil: letzte und erste gemeinsame Folge zählen, die Folge daneben nicht', meint({ firstEpisodeDate: '2026-01-01', firstEpisodeNumber: 348, episodeCount: 1 }) && meint({ firstEpisodeDate: '2026-01-01', firstEpisodeNumber: 280, episodeCount: 5 }) && !meint({ firstEpisodeDate: '2026-01-01', firstEpisodeNumber: 349, episodeCount: 5 }) && !meint({ firstEpisodeDate: '2026-01-01', firstEpisodeNumber: 280, episodeCount: 4 }))
+pruefe('meintTeil: ohne Folgenzahl entscheiden Tag oder Nummer im Namen', meint({ firstEpisodeDate: '2027-01-06' }) && meint({ firstEpisodeDate: '2026-01-01' }, 'Naruto Shippuden – Staffel 6') && !meint({ firstEpisodeDate: '2026-01-01' }, 'Naruto Shippuden – Staffel 5'))
+pruefe('teilZahlen liest Ziffer, Ordnungszahl und Zahlwort, nicht Vol. und Box', teilZahlen('Staffel 2, 3. Staffel, 4th Season, fünfte Staffel, Part 6, Vol. 7, Box 8').join() === '2,3,4,5,6')
 
 if (fehler) {
   console.error(`\n${fehler} Zusicherung(en) verletzt.`)

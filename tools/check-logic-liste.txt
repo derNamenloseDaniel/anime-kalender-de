@@ -254,6 +254,7 @@ pipeline/check-cr-teildeutsch.ts
 pipeline/check-cr-geplante-staffel.ts
 pipeline/check-cr-teilseiten-bestand-kulisse.ts
 pipeline/check-cr-teilseiten.ts
+pipeline/check-cr-spaetester-termin.ts
 pipeline/check-cr-termine-neu.ts
 pipeline/check-cr-termine-laufend.ts
 pipeline/check-cr-us-nein-adresse.ts
@@ -654,6 +655,8 @@ pipeline/check-nein-wiedervorlage-lesen.ts
 pipeline/check-nein-wiedervorlage.ts
 pipeline/check-netflix-404-gate.ts
 pipeline/check-netflix-fremde-meldung-lauf.ts
+pipeline/check-netflix-ohne-staffel-lauf.ts
+pipeline/check-netflix-ohne-staffel.ts
 pipeline/check-netflix-fremde-meldung.ts
 pipeline/check-netflix-quellen.ts
 pipeline/check-netflix-staffel-ablauf.ts
@@ -1323,4 +1326,6 @@ pipeline/check-bestand-verluste.ts
 pipeline/check-wege-gewollt-entfernt.ts
 pipeline/check-abruf-sperre.ts
 pipeline/check-beleg-geprueft.ts
+pipeline/check-weg-folgen-seit.ts
+pipeline/check-news-karte-zurueckgezogen.ts
 pipeline/check-folgentitel-wikipedia.ts

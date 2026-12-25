@@ -117,6 +117,7 @@ function adressKontext(o: KontextOptionen = {}): { k: AdressKontext; ruf: Aufruf
     bestand: new Map(o.bestand ?? []),
     jeSerie: new Map(o.jeSerie ?? []),
     neuFolgen: new Map(),
+    spaeteste: {},
     seitenHolen: async () => seiten,
     nurFehler: o.nurFehler ?? false,
     fehlerGrenze: '2026-12-01',

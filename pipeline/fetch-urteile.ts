@@ -11,6 +11,7 @@
  *
  * Aufruf: LAUF_TOKEN=… npx tsx pipeline/fetch-urteile.ts   (höchstens alle 6 Stunden, `--voll` erzwingt: `lib/abruf-stempel.ts`)
  */
+import { ladeRiegel, meldeRiegel, riegelAufUrteilsMeldungen } from './lib/netflix-ohne-staffel-wege.ts'
 import { log, readJson, ROOT, warn, writeJson } from './lib/util.ts'
 import { fremdeAdressen } from './lib/fremde-adressen.ts'
 import { abrufMitStempel } from './lib/abruf-stempel.ts'
@@ -159,7 +160,9 @@ async function main() {
   const beobachtungen = beobachtungenAusRohfolgen(rohfolgen, zuordnung, kanalAdresse, fremdNach(nachAdresse))
   const verworfen: Record<string, number> = {}
   /* Eine Meldung ohne die Felder aus Migration 034 trägt nur `befund`. */
-  for (const roh of meldungen) {
+  const riegel = riegelAufUrteilsMeldungen(meldungen, ladeRiegel())
+  meldeRiegel('Urteile', riegel.jeAdresse)
+  for (const roh of riegel.zeilen) {
     const m = { ...roh, titel_id: titelDerMeldung(roh, nachAdresse, staffelKandidaten, nachName, reiheVon) }
     if (!m.titel_id) zaehleOhneTitel(roh, nachAdresse)
     const vorhanden = m.vorhanden ?? (m.befund === 'weg' ? 'nein' : m.befund ? 'ja' : null)

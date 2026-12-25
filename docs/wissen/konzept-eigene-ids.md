@@ -112,3 +112,10 @@ Befund: `#/datenbank?t=20464` (AniList-Kennung von Haikyu!!) zeigte „keine Met
 - **`tools/testlink.mjs <Titel> [--ansicht …] [--datum …]`** baut den Link mit `ak` und gibt ihn nur aus, wenn das Panel den Titel zeigt.
 - **`check:ansichten`** öffnet je 3 gleichmäßig gewählte Titel aus Kern, Hauptbestand, Cartoons und Katalog ohne Synchro (`tools/ansicht-adressen.mjs`) und verlangt ein Panel mit einem Namen des Titels.
 - **Alte Adressen mit AniList-Kennung** (vor dem 05.10.2026 geteilte `#/…?t=<AniList>`) sind nicht eindeutig umzuschreiben (Wertebereiche überlappen) und bleiben unberührt.
+
+## Alte Adressen, die weiterleiten (25.12.2026)
+
+`pipeline/lib/seiten-umleitungen.ts` schreibt `/t/<alt>/` für zusammengeführte Kennungen (`zuAk`) und für Cartoons, die als Anime geführt werden
+(`data/cartoon-umzug.json`; alter Name aus `data/cartoons.json`, abweichende frühere Schreibweisen in `data/cartoon-alte-adressen.json`).
+Ziel ist die Titelseite, ohne Titelseite das Panel. `pipeline/check-tote-links.ts` bricht den Bau ab, wenn ein interner Link, eine
+Sitemap-Adresse oder ein Kalender-Feed fehlt.

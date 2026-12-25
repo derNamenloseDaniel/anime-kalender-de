@@ -10,6 +10,7 @@ import { verspaetungsMeldungen } from './lib/news-verspaetung.ts'
 import { behalteEintrag } from './lib/news-obergrenze.ts'
 import { baueNews } from './lib/news.ts'
 import { messungenFuerFolgen } from './lib/news-messung.ts'
+import { durchgezaehlteStaffel } from './lib/news-cr-zuordnung.ts'
 import { belegeFuerAlle } from './lib/beleg-lesung.ts'
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -80,6 +81,10 @@ erwarte('zwei Staffelnamen am selben Tag, beide Nummern passend: keine Umrechnun
 erwarte('eine Nummer hinter der Staffel reicht zum Nein', an(clover, [durch(183, 2), durch(184, 2)]), '3:183-184')
 erwarte('die Reihenfolge folgt der Staffelnummer, nicht der Kennung', an([reihe(9, 1, 170), reihe(2, 2, 13)], [durch(171, 2)]), '2:1-1')
 erwarte('eine Nummer aus der Vorstaffel trifft diese nicht', an(apotheke, [durch(30, 3)]), '7:30-30')
+
+const direkt = durchgezaehlteStaffel(apotheke, 3, [50])
+pruefe('durchgezaehlteStaffel: Titel und Versatz', direkt?.titel.id === 7 && direkt.versatz === 48, direkt)
+pruefe('durchgezaehlteStaffel: ohne Nummern nichts', durchgezaehlteStaffel(apotheke, 3, []) === undefined)
 
 /* Der Messbeleg liest weiter Crunchyrolls Nummer; `versatz` erreicht die Ausgabe nicht. */
 const roh = mkdtempSync(join(tmpdir(), 'n37-'))

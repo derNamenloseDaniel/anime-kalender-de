@@ -49,7 +49,13 @@ try {
   const { plotVon } = await import('../web/src/components/detail/plot.ts')
   const slim = [...SICHTBAR, ...MIT_QUELLE].map((id) => ({ id, titleRomaji: `T ${id}`, streams: [] }) as unknown as Title)
   const synopses = Object.fromEntries(MIT_QUELLE.map((id) => [id, { de: `Quelltext ${id}`, deSource: { name: 'themoviedb.org', url: `https://www.themoviedb.org/tv/${id}` } }]))
+  const warnungen: string[] = []
+  const warnAlt = console.warn
+  console.warn = (...a: unknown[]) => void warnungen.push(a.join(' '))
   schreibeZusatzdateien({ titles: new Map(slim.map((t) => [t.id, t])), anisearch: {}, slim: slim as never, verschoben: [], releases: [], synopses, jpStartAnzeige: new Map() })
+  console.warn = warnAlt
+  const ungenutzt = warnungen.flatMap((w) => /Eigene Handlung (\d+) ungenutzt/.exec(w)?.[1] ?? []).map(Number)
+  pruefe('Warnung „ungenutzt“ nur für Quelltext-Titel und unbekannte Kennung, nie für hinter dem Schalter', ungenutzt.join() === [...MIT_QUELLE, UNBEKANNT].join(), ungenutzt)
 
   type S = { de?: string; asUrl?: string; eigen?: unknown; deSource?: { url: string } }
   const lies = (id: number): S | undefined => {

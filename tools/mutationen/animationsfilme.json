@@ -1,0 +1,1458 @@
+[
+  {
+    "name": "pipeline/lib/animationsfilm-zwilling.ts:10 Zahl 10 → 0",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm-zwilling.ts",
+        "suche": "10",
+        "ersetze": "0",
+        "zeile": 10
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm-zwilling.ts:17 Parameter am Aufrufort entfernt Set (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm-zwilling.ts",
+        "suche": "new Set(namen.map((n) => titelSchluessel(n ?? '')).filter((s) => s.length >= 2))",
+        "ersetze": "new Set()",
+        "zeile": 17
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm-zwilling.ts:17 Parameter am Aufrufort entfernt namen.map((n) => titelSchluessel(n ?? '')).filter (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm-zwilling.ts",
+        "suche": "namen.map((n) => titelSchluessel(n ?? '')).filter((s) => s.length >= 2)",
+        "ersetze": "namen.map((n) => titelSchluessel(n ?? '')).filter()",
+        "zeile": 17
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm-zwilling.ts:17 Parameter am Aufrufort entfernt namen.map (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm-zwilling.ts",
+        "suche": "namen.map((n) => titelSchluessel(n ?? ''))",
+        "ersetze": "namen.map()",
+        "zeile": 17
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm-zwilling.ts:17 Parameter am Aufrufort entfernt titelSchluessel (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm-zwilling.ts",
+        "suche": "titelSchluessel(n ?? '')",
+        "ersetze": "titelSchluessel()",
+        "zeile": 17
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm-zwilling.ts:17 >= → >",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm-zwilling.ts",
+        "suche": "s.length >= 2",
+        "ersetze": "s.length > 2",
+        "zeile": 17
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm-zwilling.ts:17 >= → <",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm-zwilling.ts",
+        "suche": "s.length >= 2",
+        "ersetze": "s.length < 2",
+        "zeile": 17
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm-zwilling.ts:17 Zahl 2 → 0",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm-zwilling.ts",
+        "suche": "2",
+        "ersetze": "0",
+        "zeile": 17
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm-zwilling.ts:21 Parameter am Aufrufort entfernt Set (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm-zwilling.ts",
+        "suche": "new Set(Object.values(tmdbTitles).flatMap((e) => (e.kind === 'movie' && e.tmdbId ? [e.tmdbId] : [])))",
+        "ersetze": "new Set()",
+        "zeile": 21
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm-zwilling.ts:21 Parameter am Aufrufort entfernt Object.values(tmdbTitles).flatMap (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm-zwilling.ts",
+        "suche": "Object.values(tmdbTitles).flatMap((e) => (e.kind === 'movie' && e.tmdbId ? [e.tmdbId] : []))",
+        "ersetze": "Object.values(tmdbTitles).flatMap()",
+        "zeile": 21
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm-zwilling.ts:21 Parameter am Aufrufort entfernt Object.values (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm-zwilling.ts",
+        "suche": "Object.values(tmdbTitles)",
+        "ersetze": "Object.values()",
+        "zeile": 21
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm-zwilling.ts:21 ?: Zweige vertauscht",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm-zwilling.ts",
+        "suche": "e.kind === 'movie' && e.tmdbId ? [e.tmdbId] : []",
+        "ersetze": "e.kind === 'movie' && e.tmdbId ? [] : [e.tmdbId]",
+        "zeile": 21
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm-zwilling.ts:21 && → ||",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm-zwilling.ts",
+        "suche": "e.kind === 'movie' && e.tmdbId",
+        "ersetze": "e.kind === 'movie' || e.tmdbId",
+        "zeile": 21
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm-zwilling.ts:21 === → !==",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm-zwilling.ts",
+        "suche": "e.kind === 'movie'",
+        "ersetze": "e.kind !== 'movie'",
+        "zeile": 21
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm-zwilling.ts:23 Parameter am Aufrufort entfernt schluessel (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm-zwilling.ts",
+        "suche": "schluessel([t.titleRomaji, t.titleEn, t.titleDe])",
+        "ersetze": "schluessel()",
+        "zeile": 23
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm-zwilling.ts:23 Aufruf entfernt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm-zwilling.ts",
+        "suche": "nachName.set(s, [...(nachName.get(s) ?? []), t])",
+        "ersetze": "void 0",
+        "zeile": 23
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm-zwilling.ts:23 Argumente getauscht nachName.set",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm-zwilling.ts",
+        "suche": "nachName.set(s, [...(nachName.get(s) ?? []), t])",
+        "ersetze": "nachName.set([...(nachName.get(s) ?? []), t], s)",
+        "zeile": 23
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm-zwilling.ts:23 Parameter am Aufrufort entfernt nachName.set (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm-zwilling.ts",
+        "suche": "nachName.set(s, [...(nachName.get(s) ?? []), t])",
+        "ersetze": "nachName.set([...(nachName.get(s) ?? []), t])",
+        "zeile": 23
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm-zwilling.ts:23 Parameter am Aufrufort entfernt nachName.set (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm-zwilling.ts",
+        "suche": "nachName.set(s, [...(nachName.get(s) ?? []), t])",
+        "ersetze": "nachName.set(s)",
+        "zeile": 23
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm-zwilling.ts:23 Parameter am Aufrufort entfernt nachName.get (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm-zwilling.ts",
+        "suche": "nachName.get(s)",
+        "ersetze": "nachName.get()",
+        "zeile": 23
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm-zwilling.ts:24 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm-zwilling.ts",
+        "suche": "return { tmdbIds, nachName }",
+        "ersetze": "{ if (false) return { tmdbIds, nachName } }",
+        "zeile": 24
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm-zwilling.ts:24 Objekt-Eigenschaft entfernt tmdbIds",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm-zwilling.ts",
+        "suche": "tmdbIds",
+        "ersetze": "...{}",
+        "zeile": 24
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm-zwilling.ts:24 Objekt-Eigenschaft entfernt nachName",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm-zwilling.ts",
+        "suche": "nachName",
+        "ersetze": "...{}",
+        "zeile": 24
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm-zwilling.ts:29 || → &&",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm-zwilling.ts",
+        "suche": "film.jahr === undefined || t.jpYear === undefined || Math.abs(film.jahr - t.jpYear) > 1",
+        "ersetze": "film.jahr === undefined || t.jpYear === undefined && Math.abs(film.jahr - t.jpYear) > 1",
+        "zeile": 29
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm-zwilling.ts:29 || → &&",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm-zwilling.ts",
+        "suche": "film.jahr === undefined || t.jpYear === undefined",
+        "ersetze": "film.jahr === undefined && t.jpYear === undefined",
+        "zeile": 29
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm-zwilling.ts:29 === → !==",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm-zwilling.ts",
+        "suche": "film.jahr === undefined",
+        "ersetze": "film.jahr !== undefined",
+        "zeile": 29
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm-zwilling.ts:29 === → !==",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm-zwilling.ts",
+        "suche": "t.jpYear === undefined",
+        "ersetze": "t.jpYear !== undefined",
+        "zeile": 29
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm-zwilling.ts:29 > → >=",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm-zwilling.ts",
+        "suche": "Math.abs(film.jahr - t.jpYear) > 1",
+        "ersetze": "Math.abs(film.jahr - t.jpYear) >= 1",
+        "zeile": 29
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm-zwilling.ts:29 > → <=",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm-zwilling.ts",
+        "suche": "Math.abs(film.jahr - t.jpYear) > 1",
+        "ersetze": "Math.abs(film.jahr - t.jpYear) <= 1",
+        "zeile": 29
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm-zwilling.ts:29 Parameter am Aufrufort entfernt Math.abs (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm-zwilling.ts",
+        "suche": "Math.abs(film.jahr - t.jpYear)",
+        "ersetze": "Math.abs()",
+        "zeile": 29
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm-zwilling.ts:29 Zahl 1 → 0",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm-zwilling.ts",
+        "suche": "1",
+        "ersetze": "0",
+        "zeile": 29
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm-zwilling.ts:30 && → ||",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm-zwilling.ts",
+        "suche": "film.laufzeit && t.runtimeMin",
+        "ersetze": "film.laufzeit || t.runtimeMin",
+        "zeile": 30
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm-zwilling.ts:30 <= → <",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm-zwilling.ts",
+        "suche": "Math.abs(film.laufzeit - t.runtimeMin) <= LAUFZEIT_SPIEL",
+        "ersetze": "Math.abs(film.laufzeit - t.runtimeMin) < LAUFZEIT_SPIEL",
+        "zeile": 30
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm-zwilling.ts:30 <= → >",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm-zwilling.ts",
+        "suche": "Math.abs(film.laufzeit - t.runtimeMin) <= LAUFZEIT_SPIEL",
+        "ersetze": "Math.abs(film.laufzeit - t.runtimeMin) > LAUFZEIT_SPIEL",
+        "zeile": 30
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm-zwilling.ts:30 Parameter am Aufrufort entfernt Math.abs (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm-zwilling.ts",
+        "suche": "Math.abs(film.laufzeit - t.runtimeMin)",
+        "ersetze": "Math.abs()",
+        "zeile": 30
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm-zwilling.ts:31 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm-zwilling.ts",
+        "suche": "return t.format === 'MOVIE'",
+        "ersetze": "{ if (false) return t.format === 'MOVIE' }",
+        "zeile": 31
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm-zwilling.ts:31 === → !==",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm-zwilling.ts",
+        "suche": "t.format === 'MOVIE'",
+        "ersetze": "t.format !== 'MOVIE'",
+        "zeile": 31
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm-zwilling.ts:35 Parameter am Aufrufort entfernt anime.tmdbIds.has (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm-zwilling.ts",
+        "suche": "anime.tmdbIds.has(film.tmdbId)",
+        "ersetze": "anime.tmdbIds.has()",
+        "zeile": 35
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm-zwilling.ts:36 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm-zwilling.ts",
+        "suche": "return schluessel([film.titleOrig, film.titleDe]).some((s) => (anime.nachName.get(s) ?? []).some((t) => passt(film, t)))",
+        "ersetze": "{ if (false) return schluessel([film.titleOrig, film.titleDe]).some((s) => (anime.nachName.get(s) ?? []).some((t) => passt(film, t))) }",
+        "zeile": 36
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm-zwilling.ts:36 Parameter am Aufrufort entfernt schluessel([film.titleOrig, film.titleDe]).some (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm-zwilling.ts",
+        "suche": "schluessel([film.titleOrig, film.titleDe]).some((s) => (anime.nachName.get(s) ?? []).some((t) => passt(film, t)))",
+        "ersetze": "schluessel([film.titleOrig, film.titleDe]).some()",
+        "zeile": 36
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm-zwilling.ts:36 Parameter am Aufrufort entfernt schluessel (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm-zwilling.ts",
+        "suche": "schluessel([film.titleOrig, film.titleDe])",
+        "ersetze": "schluessel()",
+        "zeile": 36
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm-zwilling.ts:36 Parameter am Aufrufort entfernt (anime.nachName.get(s) ?? []).some (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm-zwilling.ts",
+        "suche": "(anime.nachName.get(s) ?? []).some((t) => passt(film, t))",
+        "ersetze": "(anime.nachName.get(s) ?? []).some()",
+        "zeile": 36
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm-zwilling.ts:36 Parameter am Aufrufort entfernt anime.nachName.get (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm-zwilling.ts",
+        "suche": "anime.nachName.get(s)",
+        "ersetze": "anime.nachName.get()",
+        "zeile": 36
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm-zwilling.ts:36 Argumente getauscht passt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm-zwilling.ts",
+        "suche": "passt(film, t)",
+        "ersetze": "passt(t, film)",
+        "zeile": 36
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm-zwilling.ts:36 Parameter am Aufrufort entfernt passt (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm-zwilling.ts",
+        "suche": "passt(film, t)",
+        "ersetze": "passt(t)",
+        "zeile": 36
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm-zwilling.ts:36 Parameter am Aufrufort entfernt passt (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm-zwilling.ts",
+        "suche": "passt(film, t)",
+        "ersetze": "passt(film)",
+        "zeile": 36
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm-zwilling.ts:36 Argument → Nachbar passt (1. durch 2.)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm-zwilling.ts",
+        "suche": "passt(film, t)",
+        "ersetze": "passt(t, t)",
+        "zeile": 36
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm-zwilling.ts:36 Argument → Nachbar passt (2. durch 1.)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm-zwilling.ts",
+        "suche": "passt(film, t)",
+        "ersetze": "passt(film, film)",
+        "zeile": 36
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm.ts:11 Zahl 40 → 0",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm.ts",
+        "suche": "40",
+        "ersetze": "0",
+        "zeile": 11
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm.ts:13 Zahl 100 → 0",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm.ts",
+        "suche": "100",
+        "ersetze": "0",
+        "zeile": 13
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm.ts:15 Zahl 5 → 0",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm.ts",
+        "suche": "5",
+        "ersetze": "0",
+        "zeile": 15
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm.ts:19 Parameter am Aufrufort entfernt Boolean (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm.ts",
+        "suche": "Boolean(f.anbieterDe.length || f.jw?.length)",
+        "ersetze": "Boolean()",
+        "zeile": 19
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm.ts:19 || → &&",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm.ts",
+        "suche": "f.anbieterDe.length || f.jw?.length",
+        "ersetze": "f.anbieterDe.length && f.jw?.length",
+        "zeile": 19
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm.ts:22 || → &&",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm.ts",
+        "suche": "!f.start || f.start >= heute",
+        "ersetze": "!f.start && f.start >= heute",
+        "zeile": 22
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm.ts:22 >= → >",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm.ts",
+        "suche": "f.start >= heute",
+        "ersetze": "f.start > heute",
+        "zeile": 22
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm.ts:22 >= → <",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm.ts",
+        "suche": "f.start >= heute",
+        "ersetze": "f.start < heute",
+        "zeile": 22
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm.ts:28 === → !==",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm.ts",
+        "suche": "f.sprache === 'ja'",
+        "ersetze": "f.sprache !== 'ja'",
+        "zeile": 28
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm.ts:29 Argumente getauscht istAnimeZwilling",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm.ts",
+        "suche": "istAnimeZwilling(f, anime)",
+        "ersetze": "istAnimeZwilling(anime, f)",
+        "zeile": 29
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm.ts:29 Parameter am Aufrufort entfernt istAnimeZwilling (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm.ts",
+        "suche": "istAnimeZwilling(f, anime)",
+        "ersetze": "istAnimeZwilling(anime)",
+        "zeile": 29
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm.ts:29 Parameter am Aufrufort entfernt istAnimeZwilling (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm.ts",
+        "suche": "istAnimeZwilling(f, anime)",
+        "ersetze": "istAnimeZwilling(f)",
+        "zeile": 29
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm.ts:29 Argument → Nachbar istAnimeZwilling (1. durch 2.)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm.ts",
+        "suche": "istAnimeZwilling(f, anime)",
+        "ersetze": "istAnimeZwilling(anime, anime)",
+        "zeile": 29
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm.ts:29 Argument → Nachbar istAnimeZwilling (2. durch 1.)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm.ts",
+        "suche": "istAnimeZwilling(f, anime)",
+        "ersetze": "istAnimeZwilling(f, f)",
+        "zeile": 29
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm.ts:31 Zahl 0 → 1",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm.ts",
+        "suche": "0",
+        "ersetze": "1",
+        "zeile": 31
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm.ts:32 && → ||",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm.ts",
+        "suche": "f.laufzeit && f.laufzeit < KURZ_UNTER && (f.video || stimmen < BEKANNT_AB)",
+        "ersetze": "f.laufzeit && f.laufzeit < KURZ_UNTER || (f.video || stimmen < BEKANNT_AB)",
+        "zeile": 32
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm.ts:32 && → ||",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm.ts",
+        "suche": "f.laufzeit && f.laufzeit < KURZ_UNTER",
+        "ersetze": "f.laufzeit || f.laufzeit < KURZ_UNTER",
+        "zeile": 32
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm.ts:32 < → <=",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm.ts",
+        "suche": "f.laufzeit < KURZ_UNTER",
+        "ersetze": "f.laufzeit <= KURZ_UNTER",
+        "zeile": 32
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm.ts:32 < → >=",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm.ts",
+        "suche": "f.laufzeit < KURZ_UNTER",
+        "ersetze": "f.laufzeit >= KURZ_UNTER",
+        "zeile": 32
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm.ts:32 || → &&",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm.ts",
+        "suche": "f.video || stimmen < BEKANNT_AB",
+        "ersetze": "f.video && stimmen < BEKANNT_AB",
+        "zeile": 32
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm.ts:32 < → <=",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm.ts",
+        "suche": "stimmen < BEKANNT_AB",
+        "ersetze": "stimmen <= BEKANNT_AB",
+        "zeile": 32
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm.ts:32 < → >=",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm.ts",
+        "suche": "stimmen < BEKANNT_AB",
+        "ersetze": "stimmen >= BEKANNT_AB",
+        "zeile": 32
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm.ts:33 || → &&",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm.ts",
+        "suche": "hatDeutschenAnbieter(f) || Boolean(f.kinoDe?.length)",
+        "ersetze": "hatDeutschenAnbieter(f) && Boolean(f.kinoDe?.length)",
+        "zeile": 33
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm.ts:33 Parameter am Aufrufort entfernt hatDeutschenAnbieter (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm.ts",
+        "suche": "hatDeutschenAnbieter(f)",
+        "ersetze": "hatDeutschenAnbieter()",
+        "zeile": 33
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm.ts:33 Parameter am Aufrufort entfernt Boolean (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm.ts",
+        "suche": "Boolean(f.kinoDe?.length)",
+        "ersetze": "Boolean()",
+        "zeile": 33
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm.ts:34 && → ||",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm.ts",
+        "suche": "!ortDe && !f.studios?.length && stimmen < EINZELSTIMMEN_UNTER",
+        "ersetze": "!ortDe && !f.studios?.length || stimmen < EINZELSTIMMEN_UNTER",
+        "zeile": 34
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm.ts:34 && → ||",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm.ts",
+        "suche": "!ortDe && !f.studios?.length",
+        "ersetze": "!ortDe || !f.studios?.length",
+        "zeile": 34
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm.ts:34 < → <=",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm.ts",
+        "suche": "stimmen < EINZELSTIMMEN_UNTER",
+        "ersetze": "stimmen <= EINZELSTIMMEN_UNTER",
+        "zeile": 34
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm.ts:34 < → >=",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm.ts",
+        "suche": "stimmen < EINZELSTIMMEN_UNTER",
+        "ersetze": "stimmen >= EINZELSTIMMEN_UNTER",
+        "zeile": 34
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm.ts:35 && → ||",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm.ts",
+        "suche": "!ortDe && !angekuendigt(f, heute) && f.sprache !== 'de' && stimmen < BEKANNT_AB",
+        "ersetze": "!ortDe && !angekuendigt(f, heute) && f.sprache !== 'de' || stimmen < BEKANNT_AB",
+        "zeile": 35
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm.ts:35 && → ||",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm.ts",
+        "suche": "!ortDe && !angekuendigt(f, heute) && f.sprache !== 'de'",
+        "ersetze": "!ortDe && !angekuendigt(f, heute) || f.sprache !== 'de'",
+        "zeile": 35
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm.ts:35 && → ||",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm.ts",
+        "suche": "!ortDe && !angekuendigt(f, heute)",
+        "ersetze": "!ortDe || !angekuendigt(f, heute)",
+        "zeile": 35
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm.ts:35 Argumente getauscht angekuendigt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm.ts",
+        "suche": "angekuendigt(f, heute)",
+        "ersetze": "angekuendigt(heute, f)",
+        "zeile": 35
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm.ts:35 Parameter am Aufrufort entfernt angekuendigt (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm.ts",
+        "suche": "angekuendigt(f, heute)",
+        "ersetze": "angekuendigt(heute)",
+        "zeile": 35
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm.ts:35 Parameter am Aufrufort entfernt angekuendigt (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm.ts",
+        "suche": "angekuendigt(f, heute)",
+        "ersetze": "angekuendigt(f)",
+        "zeile": 35
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm.ts:35 Argument → Nachbar angekuendigt (1. durch 2.)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm.ts",
+        "suche": "angekuendigt(f, heute)",
+        "ersetze": "angekuendigt(heute, heute)",
+        "zeile": 35
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm.ts:35 Argument → Nachbar angekuendigt (2. durch 1.)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm.ts",
+        "suche": "angekuendigt(f, heute)",
+        "ersetze": "angekuendigt(f, f)",
+        "zeile": 35
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm.ts:35 !== → ===",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm.ts",
+        "suche": "f.sprache !== 'de'",
+        "ersetze": "f.sprache === 'de'",
+        "zeile": 35
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm.ts:35 < → <=",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm.ts",
+        "suche": "stimmen < BEKANNT_AB",
+        "ersetze": "stimmen <= BEKANNT_AB",
+        "zeile": 35
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm.ts:35 < → >=",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm.ts",
+        "suche": "stimmen < BEKANNT_AB",
+        "ersetze": "stimmen >= BEKANNT_AB",
+        "zeile": 35
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm.ts:36 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm.ts",
+        "suche": "return undefined",
+        "ersetze": "{ if (false) return undefined }",
+        "zeile": 36
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm.ts:41 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm.ts",
+        "suche": "return [...new Set((f.jw ?? []).filter((a) => a.de).map((a) => a.anbieter))]",
+        "ersetze": "{ if (false) return [...new Set((f.jw ?? []).filter((a) => a.de).map((a) => a.anbieter))] }",
+        "zeile": 41
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm.ts:41 Parameter am Aufrufort entfernt Set (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm.ts",
+        "suche": "new Set((f.jw ?? []).filter((a) => a.de).map((a) => a.anbieter))",
+        "ersetze": "new Set()",
+        "zeile": 41
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm.ts:41 Parameter am Aufrufort entfernt (f.jw ?? []).filter((a) => a.de).map (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm.ts",
+        "suche": "(f.jw ?? []).filter((a) => a.de).map((a) => a.anbieter)",
+        "ersetze": "(f.jw ?? []).filter((a) => a.de).map()",
+        "zeile": 41
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm.ts:41 Parameter am Aufrufort entfernt (f.jw ?? []).filter (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm.ts",
+        "suche": "(f.jw ?? []).filter((a) => a.de)",
+        "ersetze": "(f.jw ?? []).filter()",
+        "zeile": 41
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm.ts:48 || → &&",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm.ts",
+        "suche": "f.sprache === 'de' || deutschLautJustwatch(f).length > 0",
+        "ersetze": "f.sprache === 'de' && deutschLautJustwatch(f).length > 0",
+        "zeile": 48
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm.ts:48 === → !==",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm.ts",
+        "suche": "f.sprache === 'de'",
+        "ersetze": "f.sprache !== 'de'",
+        "zeile": 48
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm.ts:48 > → >=",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm.ts",
+        "suche": "deutschLautJustwatch(f).length > 0",
+        "ersetze": "deutschLautJustwatch(f).length >= 0",
+        "zeile": 48
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm.ts:48 > → <=",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm.ts",
+        "suche": "deutschLautJustwatch(f).length > 0",
+        "ersetze": "deutschLautJustwatch(f).length <= 0",
+        "zeile": 48
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm.ts:48 Parameter am Aufrufort entfernt deutschLautJustwatch (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm.ts",
+        "suche": "deutschLautJustwatch(f)",
+        "ersetze": "deutschLautJustwatch()",
+        "zeile": 48
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/animationsfilm.ts:48 Zahl 0 → 1",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm.ts",
+        "suche": "0",
+        "ersetze": "1",
+        "zeile": 48
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "shared/film-kennung.ts:8 Zahl 100000000 → 0",
+    "aenderungen": [
+      {
+        "datei": "shared/film-kennung.ts",
+        "suche": "100_000_000",
+        "ersetze": "0",
+        "zeile": 8
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "shared/film-kennung.ts:12 && → ||",
+    "aenderungen": [
+      {
+        "datei": "shared/film-kennung.ts",
+        "suche": "Number.isInteger(id) && id < -FILM_BASIS",
+        "ersetze": "Number.isInteger(id) || id < -FILM_BASIS",
+        "zeile": 12
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "shared/film-kennung.ts:12 Parameter am Aufrufort entfernt Number.isInteger (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "shared/film-kennung.ts",
+        "suche": "Number.isInteger(id)",
+        "ersetze": "Number.isInteger()",
+        "zeile": 12
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "shared/film-kennung.ts:12 < → <=",
+    "aenderungen": [
+      {
+        "datei": "shared/film-kennung.ts",
+        "suche": "id < -FILM_BASIS",
+        "ersetze": "id <= -FILM_BASIS",
+        "zeile": 12
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "shared/film-kennung.ts:12 < → >=",
+    "aenderungen": [
+      {
+        "datei": "shared/film-kennung.ts",
+        "suche": "id < -FILM_BASIS",
+        "ersetze": "id >= -FILM_BASIS",
+        "zeile": 12
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  }
+]

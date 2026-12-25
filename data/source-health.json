@@ -6,8 +6,9 @@
   },
   "anime2you": {
     "lastOk": "2026-12-25T22:03:54.222Z",
-    "lastRun": "2026-12-25T22:03:54.222Z",
-    "lastCount": 43
+    "lastRun": "2026-12-25T23:01:52.862Z",
+    "lastCount": 0,
+    "lastError": "Abruf gescheitert (alle Feeds): https://www.anime2you.de/streaming-news/feed/: HTTP 403"
   },
   "anisearch": {
     "lastOk": "2026-12-25T17:18:22.206Z",
@@ -118,8 +119,8 @@
     "leerSeit": "2026-12-25T18:38:24.591Z"
   },
   "crunchyroll-neu": {
-    "lastOk": "2026-12-25T22:03:22.167Z",
-    "lastRun": "2026-12-25T22:03:22.167Z",
+    "lastOk": "2026-12-25T23:01:40.995Z",
+    "lastRun": "2026-12-25T23:01:40.995Z",
     "lastCount": 262
   },
   "cartoons": {
@@ -138,13 +139,13 @@
     "lastCount": 2
   },
   "tv-programm": {
-    "lastOk": "2026-12-25T22:03:58.010Z",
-    "lastRun": "2026-12-25T22:03:58.010Z",
+    "lastOk": "2026-12-25T23:01:56.753Z",
+    "lastRun": "2026-12-25T23:01:56.753Z",
     "lastCount": 229
   },
   "tv-de": {
     "lastOk": "2026-11-05T23:04:13.126Z",
-    "lastRun": "2026-12-24T23:03:45.615Z",
+    "lastRun": "2026-12-25T23:01:56.754Z",
     "lastCount": 0,
     "lastError": "gesperrt (HTTP 403)"
   },
@@ -174,8 +175,8 @@
     "lastCount": 3
   },
   "crunchyroll-woche": {
-    "lastOk": "2026-12-25T22:03:20.705Z",
-    "lastRun": "2026-12-25T22:03:20.705Z",
+    "lastOk": "2026-12-25T23:01:38.765Z",
+    "lastRun": "2026-12-25T23:01:38.765Z",
     "lastCount": 46
   },
   "adn-news": {
@@ -184,8 +185,8 @@
     "lastCount": 55
   },
   "messbelege": {
-    "lastOk": "2026-12-25T22:03:56.920Z",
-    "lastRun": "2026-12-25T22:03:56.920Z",
+    "lastOk": "2026-12-25T23:01:55.309Z",
+    "lastRun": "2026-12-25T23:01:55.309Z",
     "lastCount": 0,
     "leerSeit": "2026-11-06T18:01:33.610Z"
   },

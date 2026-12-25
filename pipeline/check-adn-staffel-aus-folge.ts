@@ -25,7 +25,7 @@ function pruefe(name: string, ist: unknown, soll: unknown): void {
 }
 
 /* 9935 steht nur im Archiv, nicht im Katalog. 9931: beide Staffeln unter einer Kennung. 9932: zwei Kennungen. 9933: Staffeln mit Namen, durchgezählt, ein Titel. 9934: Folgen nicht im Archiv. */
-const [EINS, ZWEI, FILM_REIHE, GETRENNT_1, GETRENNT_2, SAGA, FEHLT_1, FEHLT_2, NUR_WEG] = [900401, 900402, 900403, 900411, 900412, 900421, 900431, 900432, 900441]
+const [EINS, ZWEI, FILM_REIHE, GETRENNT_1, GETRENNT_2, SAGA, FEHLT_1, FEHLT_2, NUR_WEG, GANZ] = [900401, 900402, 900403, 900411, 900412, 900421, 900431, 900432, 900441, 900451]
 const titel = (id: number, reihe: number, name: string, episodes: number, jpYear: number, format = 'TV'): Title =>
   ({ id, titleRomaji: name, format, episodes, jpYear, franchiseId: reihe, keywords: [], genres: [], streams: [] }) as unknown as Title
 const adresse = (show: number, nr: number): string => `https://animationdigitalnetwork.com/de/video/${show}-kulisse/${show * 100 + nr}-folge-${nr}`
@@ -44,6 +44,7 @@ const shows = [
   serie(9931, 'Kulisse Eins', [...folgen(9931, 1, 6, '1', 'eins_tv'), ...folgen(9931, 7, 12, '2', 'eins_tv')]),
   serie(9932, 'Kulisse Getrennt', [...folgen(9932, 1, 6, '1', 'getrennt_tv1'), ...folgen(9932, 7, 13, '2', 'getrennt_tv2')]),
   serie(9933, 'Kulisse Saga', [...folgen(9933, 1, 5, 'Saga 1 : Anfang', 'saga_tv'), ...folgen(9933, 6, 10, 'Saga 2 : Ende', 'saga_tv')]),
+  serie(9936, 'Kulisse Ganz', [...folgen(9936, 1, 6, '1', 'ganz_tv'), ...folgen(9936, 7, 12, '2', 'ganz_tv')]),
   serie(9934, 'Kulisse Fehlt', [...folgen(9934, 1, 6, '1', 'fehlt_tv'), ...folgen(9934, 7, 12, '2', 'fehlt_tv')]),
 ]
 const nurArchiv = serie(9935, 'Kulisse Nur Weg', folgen(9935, 1, 6, '1', 'weg_tv'))
@@ -63,6 +64,7 @@ const alle = [
   titel(EINS, EINS, 'Kulisse Eins', 6, 2024), titel(ZWEI, EINS, 'Kulisse Eins 2', 6, 2025), titel(FILM_REIHE, EINS, 'Kulisse Eins Film', 1, 2025, 'MOVIE'),
   titel(GETRENNT_1, GETRENNT_1, 'Kulisse Getrennt', 6, 2024), titel(GETRENNT_2, GETRENNT_1, 'Kulisse Getrennt 2', 7, 2025),
   titel(SAGA, SAGA, 'Kulisse Saga', 10, 2024),
+  titel(GANZ, GANZ, 'Kulisse Ganz', 12, 2024),
   titel(FEHLT_1, FEHLT_1, 'Kulisse Fehlt', 6, 2024), titel(FEHLT_2, FEHLT_1, 'Kulisse Fehlt 2', 6, 2025),
   { ...titel(NUR_WEG, NUR_WEG, 'Kulisse Nur Weg', 6, 2024), streams: [{ platform: 'adn', url: 'https://animationdigitalnetwork.com/de/video/9935-kulisse' }] } as Title,
 ]
@@ -95,11 +97,12 @@ try {
   console.log('\nWas sich nicht ändern darf')
   pruefe('getrennte Kennungen: wie bisher', [GETRENNT_1, GETRENNT_2].map(weg), [['9932-kulisse?s=1'], ['9932-kulisse?s=2']])
   pruefe('Staffeln mit Namen an einem Titel: der Weg nennt keine', weg(SAGA), ['9933-kulisse'])
+  pruefe('zwei ADN-Staffeln an einem Titel (Eyeshield 21): der Weg nennt keine', weg(GANZ), ['9936-kulisse'])
   pruefe('Folge nicht im Archiv: die Staffel aus dem Slug bleibt', weg(FEHLT_2), ['9934-kulisse?s=1'])
 
   pruefe('das Archiv belegt Deutsch an einem Weg ohne Termin', titles.get(NUR_WEG)!.streams.map((s) => s.dub), [true])
   const gedaechtnis = JSON.parse(readFileSync(join(schreibWurzel, 'data', 'adn-vde-historie.json'), 'utf8')) as { serien: object }
-  pruefe('das Gedächtnis landet in der Schreibwurzel', Object.keys(gedaechtnis.serien), ['9931', '9932', '9933', '9935'])
+  pruefe('das Gedächtnis landet in der Schreibwurzel', Object.keys(gedaechtnis.serien), ['9931', '9932', '9933', '9935', '9936'])
   pruefe('der Lauf nennt die Wege aus Terminen', meldungen.some((m) => m.endsWith(' 7 ADN-Verweise aus ADN-Terminen angelegt')), true)
 
   const { adnHinweis } = await import('./bau/titel-hilfen.ts')

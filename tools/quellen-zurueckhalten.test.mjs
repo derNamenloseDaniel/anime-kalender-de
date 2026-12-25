@@ -14,6 +14,8 @@ import { zustandsPfad } from './sammel-zurueckhalten.mjs'
 const wurzel = join(dirname(fileURLToPath(import.meta.url)), '..')
 const KOPIEN = ['quellen-liste.sh', 'quellen-aufsetzen.sh', 'quellen-pr.sh', 'quellen-pruefen.sh', 'quellen-bauprobe.sh', 'quellen-zurueckhalten.sh', 'sammel-zurueckhalten.mjs', 'sammel-eintraege.mjs', 'sammler-herkunft.mjs', 'quarantaene.mjs', 'health-vereinen.mjs', 'dub-belege-vereinen.mjs', 'rote-sammler-prs.mjs', 'kind-mit-limit.mjs', 'fund-paket.mjs', 'stempel-nur.mjs']
 const DATEI = 'data/justwatch-audio.json'
+const DUB_SEITEN = 'data/anisearch-dub-ids.json'
+const DUB_TITEL = 'data/anisearch-dubs.json'
 const SCHLUESSEL = 'Sammler Test/sammeln/chore(data): Test'
 const ZUSTAND = zustandsPfad(SCHLUESSEL)
 const FRIST = 120_000
@@ -28,6 +30,11 @@ const mit = (art) => Object.keys(d).filter((k) => d[k][art]).map(Number)
 const marke = (vorsatz, id, pruefung) => console.log(vorsatz + JSON.stringify({ titleId: id, pruefung, grund: 'Titel ' + id + ' kaputt', adressen: {}, namen: [] }))
 let rot = mit('boese').length ? mit('boese') : mit('spaet')
 if (d['900050']?.markeFuer) rot = [d['900050'].markeFuer]
+if (readFileSync('${DUB_SEITEN}', 'utf8').includes('"800002":"d"')) {
+  console.error('  ✖ Titel 10800002 kaputt')
+  console.log('QUARANTAENE ' + JSON.stringify({ titleId: 10800002, pruefung: 'bau-widerspruch', grund: 'hinter dem Toggle', adressen: {}, namen: [], seite: { id: 800002, titel: [900002, 10800002] } }))
+  process.exit(1)
+}
 for (const id of rot) { console.error('  ✖ Titel ' + id + ' kaputt'); marke('QUARANTAENE ', id, 'bau-widerspruch') }
 const ohne = [...mit('ohneMarke'), ...mit('immer')]
 for (const id of ohne) console.error('  ✖ Struktur kaputt')
@@ -56,8 +63,11 @@ function lauf(cwd, befehl, env = {}) {
 }
 
 const alt = (n) => ({ stand: n })
-/** `fund`: Titel → neuer Wert; auf main stehen 900001 bis 900004 mit Stand 0. `vorher`: Zustandsdatei auf main; `schreibe`: Schreibweise der Datei. */
-async function szenario({ fund, vorher, logik = 'true', schreibe = JSON.stringify }) {
+/**
+ * `fund`: Titel → neuer Wert; auf main stehen 900001 bis 900004 mit Stand 0. `vorher`: Zustandsdatei auf main; `schreibe`: Schreibweise der Datei.
+ * `seiten`: aniSearch-Seiten 80000N, die der Fund auf „vertont“ setzt (an der Seite und am Titel 90000N); auf main nennt aniSearch dort kein Deutsch.
+ */
+async function szenario({ fund, vorher, logik = 'true', schreibe = JSON.stringify, seiten = [] }) {
   const dir = mkdtempSync(join(tmpdir(), 'quellen-zurueckhalten-'))
   try {
     const git = (cwd, ...args) => {
@@ -76,12 +86,18 @@ async function szenario({ fund, vorher, logik = 'true', schreibe = JSON.stringif
     copyFileSync(join(wurzel, 'shared/time.ts'), join(repo, 'shared/time.ts'))
     const basis = Object.fromEntries([900001, 900002, 900003, 900004].map((id) => [id, alt(0)]))
     writeFileSync(join(repo, DATEI), schreibe(basis))
+    const marken = (vertont) => {
+      writeFileSync(join(repo, DUB_SEITEN), JSON.stringify(Object.fromEntries(vertont.map((n) => [800000 + n, 'd']))))
+      writeFileSync(join(repo, DUB_TITEL), JSON.stringify(Object.fromEntries([1, 2, 3].map((n) => [900000 + n, vertont.includes(n) ? 'd' : '-']))))
+    }
+    marken([])
     if (vorher) writeFileSync(join(repo, ZUSTAND), JSON.stringify(vorher))
     git(repo, 'checkout', '-q', '-b', 'main')
     git(repo, 'add', '-A')
     git(repo, 'commit', '-q', '-m', 'start')
     git(repo, 'push', '-q', 'origin', 'main')
     writeFileSync(join(repo, DATEI), schreibe({ ...basis, ...fund }))
+    marken(seiten)
     const probe = `node ${join(dir, 'probebau.mjs')}`
     const r = await lauf(repo, 'bash tools/quellen-pr.sh "chore(data): Test"', {
       PATH: `${join(dir, 'bin')}:${process.env.PATH}`,
@@ -107,6 +123,7 @@ async function szenario({ fund, vorher, logik = 'true', schreibe = JSON.stringif
       text: create[create.indexOf('--body') + 1],
       gemergt: readFileSync(join(dir, 'aufrufe.txt'), 'utf8').includes('pr merge'),
       daten: JSON.parse(git(bare, 'show', `${zweig}:${DATEI}`)),
+      marken: [DUB_SEITEN, DUB_TITEL].map((d) => JSON.parse(git(bare, 'show', `${zweig}:${d}`))),
       zustand: zustand && JSON.parse(zustand),
       kopfIstZweig: git(repo, 'rev-parse', 'HEAD') === git(bare, 'rev-parse', zweig),
       commits: git(bare, 'rev-list', '--count', `main..${zweig}`).trim(),
@@ -140,7 +157,7 @@ const immer = { 900001: neu({ immer: true }), 900002: neu() }
 const zweiRunden = { 900001: neu({ spaet: true }), 900002: neu({ boese: true }), 900003: neu() }
 const wahl = { 900001: neu(), 900002: neu({ wahl: true }), 900003: neu() }
 const logikRotOhne = `if grep -q '"900002":{"stand":0}' ${DATEI} && grep -q '"900001":{"stand":1}' ${DATEI}; then echo "  - pipeline/x.ts"; exit 1; fi`
-const [einer, alarm, dreiTitel, vierTitel, teilOhne, ohneEintrag, struktur, runden, wieder, bestandsbau, logik, eigeneForm] = await Promise.all([
+const [einer, alarm, dreiTitel, vierTitel, teilOhne, ohneEintrag, struktur, runden, wieder, bestandsbau, logik, eigeneForm, seite] = await Promise.all([
   szenario({ fund: gutUndBoese }),
   szenario({ fund: gutUndBoese, vorher: eintrag(1) }),
   szenario({ fund: { ...drei, 900004: neu() } }),
@@ -153,6 +170,7 @@ const [einer, alarm, dreiTitel, vierTitel, teilOhne, ohneEintrag, struktur, rund
   szenario({ fund: wahl }),
   szenario({ fund: gutUndBoese, logik: logikRotOhne }),
   szenario({ fund: gutUndBoese, schreibe: (w) => JSON.stringify(w).replace('{', '{ ') }),
+  szenario({ fund: { 900001: neu() }, seiten: [1, 2, 3] }),
 ])
 
 // Ein Titel strittig: sein alter Stand gilt, der Rest geht durch, der PR nennt und zählt ihn.
@@ -201,5 +219,11 @@ assert.equal(bestandsbau.gemergt, true, bestandsbau.out)
 assert.deepEqual(bestandsbau.daten[900002], alt(0))
 assert.deepEqual(bestandsbau.daten[900003], neu())
 assert.match(bestandsbau.text, /900002 \(probe\), erster Lauf/)
+
+// PR 8107: Nur eine aniSearch-Marke ist strittig, der Befund nennt die Zeile der Seite. Sie geht an der Seite und am Titel zurück, die beiden Nachbarn bleiben neu.
+assert.equal(seite.gemergt, true, seite.out)
+assert.deepEqual(seite.marken, [{ 800001: 'd', 800003: 'd' }, { 900001: 'd', 900002: '-', 900003: 'd' }])
+assert.deepEqual(seite.daten[900001], neu())
+assert.match(seite.text, /10800002 \(bau-widerspruch\), erster Lauf: hinter dem Toggle — alter Stand in data\/anisearch-dub-ids\.json, data\/anisearch-dubs\.json/)
 
 console.log('quellen-zurueckhalten: alle Zusicherungen gehalten.')

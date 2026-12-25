@@ -65,14 +65,27 @@ try {
   assert.equal(kontrolle.betroffen, undefined, 'Kontrolle ohne basis: HEAD trägt die Änderung schon, keine Titelzeile (der Fehler vom 10.11.)')
   assert.equal(kontrolle.basis, zweiter, 'die neue Zeile trägt den Commit ihrer Messung')
 
-  const z = starte({ basis: erster })
+  // Rückfall auf die Zähler (die Vorzeile passt absichtlich zu keinem Stand): aufgeschlüsselt wird gegen basis, nicht gegen HEAD.
+  const z = starte({ basis: erster, ohneUrteil: 1 })
   assert.ok(z.auffaellig.includes('adn: 2 Synchro-Belege weniger'), 'mit basis: weiter rot')
+  assert.deepEqual(z.erklaert, ['Wege nicht einzeln eingeordnet: kein lesbarer Stand passt zur vorigen Zeile, nur Zähler verglichen (gegen den Ersatzstand fehlen 3 ohne Beleg)'])
+  assert.equal(z.verloren, undefined, 'ohne passenden Stand wird kein Verlust als einzeln belegt gespeichert')
   assert.ok(z.betroffen?.some((t) => t.includes('Sailor Moon S (532)')) && z.betroffen.some((t) => t.includes('(21462)')), JSON.stringify(z.betroffen))
   assert.equal(z.basis, zweiter, 'die neue Zeile trägt wieder ihren eigenen Commit, nicht den der vorigen')
   assert.deepEqual(z.titelWeg, [7], 'Titelabgang kommt aus der Basis')
   assert.equal(kontrolle.titelWeg, undefined, 'Kontrolle ohne basis: HEAD kennt den Titel schon nicht mehr')
   assert.ok(z.auffaellig.some((t) => t.startsWith('adn: fehlt Sailor Moon S (532)')), 'Wege aus der Basis: ' + JSON.stringify(z.auffaellig))
   assert.equal(kontrolle.auffaellig.some((t) => t.startsWith('adn: fehlt')), false, 'Kontrolle ohne basis: keine Wege')
+
+  // Passt der Stand der basis zur Vorzeile, zählt jeder Weg einzeln, gegen die Prüfsumme des Inhalts ebenso.
+  const summe = git(repo, 'rev-parse', `${erster}:public/data/titles.json`)
+  for (const [name, vorige] of [['basis', { basis: erster }], ['stand', { stand: summe }], ['stand vor basis', { stand: summe, basis: zweiter }]]) {
+    const e = starte(vorige)
+    assert.deepEqual(e.auffaellig, ['1 Titel weniger', '2 Titel ohne Synchro-Beleg', 'adn: 2 Synchro-Belege verloren'], name)
+    assert.equal(e.erklaert, undefined, name)
+    assert.deepEqual(e.verloren, ['7|titel', '21462|adn|animationdigitalnetwork.com/de/video/427-sailor-moon|s=3', '532|adn|animationdigitalnetwork.com/de/video/427-sailor-moon|s=3'], name)
+    assert.equal(e.stand, git(repo, 'rev-parse', `${zweiter}:public/data/titles.json`), 'die neue Zeile trägt die Prüfsumme der gemessenen Titeldatei')
+  }
 
   const unbekannt = starte({ basis: 'deadbeefdeadbeefdeadbeefdeadbeefdeadbeef' })
   assert.equal(unbekannt.betroffen, undefined, 'unbekannte basis fällt auf HEAD zurück, kein Absturz')

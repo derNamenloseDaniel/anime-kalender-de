@@ -121,6 +121,7 @@ pipeline/check-anisearch-sprachbloecke.ts
 pipeline/check-anisearch-sprecher.ts
 pipeline/check-anisearch-traeger-geplant.ts
 pipeline/check-vertont-aus-katalog.ts
+pipeline/check-vertont-vor-start.ts
 pipeline/check-anisearch-warteschlange.ts
 pipeline/check-ankuendigung-frist.ts
 pipeline/check-ankuendigung-erwartet.ts
@@ -1312,5 +1313,7 @@ pipeline/check-prime-folgentage.ts
 pipeline/check-prime-folgentage-bau.ts
 pipeline/check-adn-ungeklaert.ts
 pipeline/check-anime2you-prime-kanal.ts
+pipeline/check-bestand-verluste.ts
+pipeline/check-wege-gewollt-entfernt.ts
 pipeline/check-abruf-sperre.ts
 pipeline/check-beleg-geprueft.ts

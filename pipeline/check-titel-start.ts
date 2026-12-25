@@ -128,8 +128,10 @@ class Beobachter {
 }
 Object.assign(globalThis, { IntersectionObserver: Beobachter, ResizeObserver: Beobachter, history: { replaceState() {}, pushState() {}, state: null }, location: ort, localStorage: lager, sessionStorage: lager, fetch: netz, cancelAnimationFrame() {}, requestAnimationFrame: () => 0 })
 /* Vite setzt `import.meta.env`, Node nicht. */
+const module: string[] = []
 registerHooks({
   load: (url, kontext, weiter) => {
+    module.push(url)
     const r = weiter(url, kontext)
     return url.includes('/web/src/') && r.source ? { ...r, source: `import.meta.env ??= { BASE_URL: '/' };${r.source}` } : r
   },
@@ -216,6 +218,11 @@ console.log('\nWeiche: Frist und Fehler')
   holeTitelStart(route('woche', 900003), HEUTE, ziel, async () => async () => {})
   await kurz()
   pruefe('gelingt der Start, lädt er nichts Volles und die Frist ist weg', voll === 2 && uhr.offen() === offenVorher, [voll, uhr.offen()])
+  const panelDa = () => module.some((u) => u.includes('/components/DetailPanel.tsx'))
+  const vorher = panelDa()
+  holeTitelStart(route('woche', 900003), HEUTE, ziel)()
+  for (let i = 0; i < 400 && !panelDa(); i++) await kurz()
+  pruefe('der Start holt das Paket des Panels selbst, nicht erst das Zeichnen', !vorher && panelDa(), [vorher, panelDa()])
   holeTitelStart(route('woche', 900003), HEUTE, ziel, () => new Promise(() => {}))()
   pruefe('Aufräumen nimmt die Frist weg', uhr.offen() === offenVorher)
 }

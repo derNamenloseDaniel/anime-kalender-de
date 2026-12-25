@@ -4,7 +4,7 @@ import type { AppRoute } from './router.ts'
 /**
  * **Die Titelseite öffnet ihr Panel aus der Seite selbst** (`shared/titel-start.ts`): Das HTML trägt den Titel samt Reihe, das Panel wartet nur auf sein Paket und
  * `meta.json`. Dahinter steht die Woche aus der Wochen-Datei, wenn sie für die Adresse reicht, sonst das Wochen-Skelett, bis der volle Datensatz da ist.
- * Hier liegt nur die Weiche; Lesen und Bauen stehen in `titel-start-laden.ts`, das mit dem Panel kommt (Start-Budget).
+ * Hier liegt nur die Weiche; Lesen und Bauen stehen in `titel-start-laden.ts` (Start-Budget).
  */
 export interface TitelStart {
   id: number
@@ -29,8 +29,14 @@ export const TITEL_START_FRIST_MS = 8000
 
 type Lader = typeof import('./titel-start-laden.ts').ladeTitelStart
 
+/**
+ * Beide Pakete in einem Zug. Ein bloßer `import` des Panels in `titel-start-laden.ts` reicht nicht: Der Bau wirft ihn weg (keine Nebenwirkung), und das Panel
+ * lädt dann erst, wenn es gezeichnet werden soll.
+ */
+const beidePakete = (): Promise<Lader> => Promise.all([import('./titel-start-laden.ts'), import('../components/DetailPanel.tsx')]).then(([m]) => m.ladeTitelStart)
+
 /** Startet aus der Seite; Fehler und Fristablauf: voller Weg. Gibt die Aufräumfunktion zurück. */
-export function holeTitelStart(route: AppRoute, heute: string, ziel: TitelStartZiel, lader: () => Promise<Lader> = () => import('./titel-start-laden.ts').then((m) => m.ladeTitelStart)): () => void {
+export function holeTitelStart(route: AppRoute, heute: string, ziel: TitelStartZiel, lader: () => Promise<Lader> = beidePakete): () => void {
   const frist = window.setTimeout(ziel.starteVoll, TITEL_START_FRIST_MS)
   const aus = () => window.clearTimeout(frist)
   lader()

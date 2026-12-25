@@ -1,5 +1,4 @@
 import './i18n-spaet.ts' // Texte der nachgeladenen Ansichten
-import '../components/DetailPanel.tsx' // Das Panel kommt mit: Der Start aus der Seite ist erst mit ihm fertig.
 import { startTransition } from 'react'
 import type { DataMeta } from '@shared/types.ts'
 import { reihenWurzel, TITEL_START_ELEMENT, type TitelStartDaten } from '@shared/titel-start.ts'

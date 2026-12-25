@@ -36,3 +36,4 @@ Teile von `docs/wissen/betrieb.md` in der Reihenfolge der Quelle (ungefähr alt 
 - [Rücknahme trifft nur den Sammler-Lauf, der `main` rot macht (24.12.2026)](zuruecknahme-je-sammler-lauf-24-12-2026.md)
 - [Vorprüfung fährt den Lint der Kette und die Netz-Wache (24.12.2026)](vorpruefung-lint-netz-24-12-2026.md)
 - [Der Newsletter-Worker liefert sich selbst aus (F193, 24.12.2026)](newsletter-worker-liefert-sich-selbst-aus-24-12-2026.md)
+- [Titelseite: Das Panel startet aus den Daten der Seite (25.12.2026)](titelseite-startet-aus-der-seite-25-12-2026.md)

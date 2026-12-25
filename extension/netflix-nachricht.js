@@ -61,6 +61,7 @@ globalThis.akNetflixListeAblegen = (durchlauf, neu, hier, jetzt) => {
 /** `ak-spuren`: was der Player über die laufende Folge meldet, als `stand` der Seite. */
 globalThis.akNetflixStandAusSpuren = (daten) => ({
   spuren: daten.spuren,
+  spurenFuer: daten.spurenFuer,
   reihe: daten.reihe,
   folge: daten.folge,
   folgeNr: daten.folge_nr ?? daten.folgeNr ?? null,
@@ -71,3 +72,17 @@ globalThis.akNetflixStandAusSpuren = (daten) => ({
   folgeRoh: daten.folgeRoh ?? null,
   reiheRoh: daten.reiheRoh ?? null,
 })
+
+/**
+ * Die Tonspuren zu genau dieser Folge, sonst `null` („ohne Tonspur"). Der Stand kann von der vorigen Folge sein: Schweigt der
+ * Leser (verdeckter Tab, hängender Player), galt ihr „Deutsch" sonst für alle folgenden (25.12.2026).
+ * Ein Film trägt die Kennung der Titelseite, Netflix darf sie umleiten; er ist die einzige Folge seines Laufs, und
+ * `akNetflixSpurenLeeren` hat den Stand von vorher schon verworfen.
+ */
+globalThis.akNetflixSpurenZu = (stand, folge) => {
+  if (!stand.spuren?.length) return null
+  return folge.film || String(stand.spurenFuer) === String(folge.videoId) ? stand.spuren : null
+}
+
+/** Der Stand vor dem Öffnen einer Folge: ohne Tonspuren, der Rest (Reihe, Staffeln) bleibt. */
+globalThis.akNetflixSpurenLeeren = (stand) => ({ ...stand, spuren: null })

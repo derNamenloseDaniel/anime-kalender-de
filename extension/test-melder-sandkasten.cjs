@@ -80,6 +80,7 @@ function macheElement(tag) {
       return this.kinder.some((x) => x === k || (typeof x.contains === 'function' && x.contains(k)))
     },
     remove() {},
+    after() {},
     addEventListener() {},
     removeEventListener() {},
     /*
@@ -279,4 +280,20 @@ function alleElemente(el, alle = []) {
   return alle
 }
 
-module.exports = { baueUmgebung, lade, suche, alleElemente, zeilenKlassen }
+/** Deutsch und Japanisch, wie der Leser sie schickt. */
+const DEUTSCH_JAPANISCH = [{ code: 'de', name: 'Deutsch' }, { code: 'ja', name: 'Japanisch' }]
+
+/**
+ * `history` einer Kulisse ohne Leser: Der Sprung nach `/watch/<Kennung>` stellt sofort die Tonspuren `spuren(kennung)` bereit,
+ * mit der Folgenkennung, wie sie der Leser schickt. `run` führt Code im Kontext von `melder.js` aus.
+ */
+function historyMitSpuren(run, spuren = () => DEUTSCH_JAPANISCH) {
+  return {
+    pushState(_zustand, _titel, pfad) {
+      const kennung = /\/watch\/(\d+)/.exec(String(pfad))?.[1]
+      if (kennung) run(`stand.spuren = ${JSON.stringify(spuren(kennung))}; stand.spurenFuer = '${kennung}'`)
+    },
+  }
+}
+
+module.exports = { baueUmgebung, lade, suche, alleElemente, zeilenKlassen, historyMitSpuren }

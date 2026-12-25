@@ -121,6 +121,7 @@ pipeline/check-anisearch-sprachbloecke.ts
 pipeline/check-anisearch-sprecher.ts
 pipeline/check-anisearch-traeger-geplant.ts
 pipeline/check-vertont-aus-katalog.ts
+pipeline/check-vertont-vor-start.ts
 pipeline/check-anisearch-warteschlange.ts
 pipeline/check-ankuendigung-frist.ts
 pipeline/check-ankuendigung-erwartet.ts

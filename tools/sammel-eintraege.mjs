@@ -4,6 +4,8 @@
  * Welche Datei ihre Einträge wonach führt, steht hier fest; eine Datei, die fehlt, wird nie angefasst: Trägt sie die Schuld, bleibt der Probebau rot
  * und der PR liegen. Nach Titelkennung gilt `HERKUNFT` (`tools/sammler-herkunft.mjs`) plus `NACH_KENNUNG`, nach Adresse `NACH_ADRESSE` — dort zählt nur die
  * ganze Adresse. Eine Adresse kann mehreren Titeln gehören (Serienseite, Sammelartikel); wie vielen, steht am Ergebnis (`weitere`).
+ * Nach aniSearch-Seite (`NACH_SEITE`) und nach den Titeln, die sie tragen (`NACH_TRAEGER`): Dieselbe Marke „Deutsch“ steht in drei Dateien, teils unter der Seite,
+ * teils unter dem AniList-Titel; zurück geht sie nur überall zugleich, sonst stünde der Titel halb im alten Stand.
  *
  * Ein Sammelartikel nennt viele Titel (`teile`): Zurückgesetzt werden nur die Teile mit dem Namen des Titels, der übrige Artikel geht durch. Trägt kein Teil
  * seinen Namen, bleibt der ganze Artikel draußen, und `weitere` zählt seine anderen Teile.
@@ -30,14 +32,32 @@ const NACH_ADRESSE = [
   { datei: 'data/proposals/anime2you.json', unter: 'proposals', feld: 'articleUrl', teile: 'sammel' },
   { datei: 'data/proposals/anime2you-extraktion.json', unter: 'vorschlaege', feld: 'quelle' },
 ]
-export const FORMEN = [...[...HERKUNFT, ...NACH_KENNUNG].map((f) => ({ ...f, nach: 'kennung' })), ...NACH_ADRESSE.map((f) => ({ ...f, nach: 'adresse' }))]
+/* 25.12.2026, PR 8107: Der Tagesfund blieb an einem Titel liegen, dessen einzige Änderung in diesen Dateien stand. */
+const NACH_SEITE = [
+  { datei: 'data/anisearch-dub-ids.json', schluessel: true },
+  { datei: 'data/anisearch-eintraege.json', schluessel: true },
+]
+const NACH_TRAEGER = [
+  { datei: 'data/anisearch-dubs.json', schluessel: true },
+  { datei: 'data/anisearch.json', schluessel: true },
+]
+const mitNach = (formen, nach) => formen.map((f) => ({ ...f, nach }))
+export const FORMEN = [...mitNach([...HERKUNFT, ...NACH_KENNUNG], 'kennung'), ...mitNach(NACH_ADRESSE, 'adresse'), ...mitNach(NACH_SEITE, 'seite'), ...mitNach(NACH_TRAEGER, 'traeger')]
 
 const gleich = (a, b) => JSON.stringify(a) === JSON.stringify(b)
 const feldwert = (eintrag, pfad) => pfad.split('.').reduce((w, teil) => w?.[teil], eintrag)
 
+/** Je Art der Zuordnung: Gehört der Wert `w` (Schlüssel oder Feld) zum Titel? */
+const PASST = {
+  kennung: ({ titleId }) => (w) => String(w) === String(titleId),
+  adresse: ({ adressen = {} }) => (w) => Object.hasOwn(adressen, String(w)),
+  seite: ({ seite }) => (w) => String(w) === String(seite?.id),
+  traeger: ({ titleId, seite }) => (w) => [titleId, ...(seite?.titel ?? [])].some((id) => String(w) === String(id)),
+}
+
 /** Prüft je Eintrag (Schlüssel, Wert), ob er dem Titel gehört. */
-function gehoertZu(form, { titleId, adressen = {} }) {
-  const passt = form.nach === 'kennung' ? (w) => String(w) === String(titleId) : (w) => Object.hasOwn(adressen, String(w))
+function gehoertZu(form, titel) {
+  const passt = PASST[form.nach](titel)
   return (k, v) => passt(form.schluessel ? k : feldwert(v, form.feld))
 }
 

@@ -3481,14 +3481,14 @@ async function durchlaufStarten() {
   durchlaufAbschliessen()
 }
 
-/** Eine Folge öffnen, Tonspuren lesen, auswerten und zur Titelseite zurück; danach eine Sekunde Ruhe. */
+/** Eine Folge öffnen, Tonspuren lesen, auswerten und zur Titelseite zurück; danach eine Sekunde Ruhe (ein Mensch klickt auch nicht schneller). */
 async function folgeMessen(f, reihe, titelseite) {
   videoAbdrehen(false)
+  stand = akNetflixSpurenLeeren(stand)
   gehe(`/watch/${f.videoId}`)
   await folgeAuswerten(f, await spurenAbwarten(f), reihe)
   durchlaufKnopfZeigen()
   gehe(titelseite)
-  /* Eine Sekunde Ruhe zwischen zwei Folgen — ein Mensch klickt auch nicht schneller. */
   await new Promise((r) => setTimeout(r, 1000))
 }
 
@@ -3548,7 +3548,7 @@ async function spurenAbwarten(f) {
   let spuren = null
   for (let i = 0; i < 100 && !spuren && !DURCHLAUF.abbruch; i++) {
     await new Promise((r) => setTimeout(r, 200))
-    spuren = stand.spuren?.length ? stand.spuren : null
+    spuren = akNetflixSpurenZu(stand, f)
     /*
       Eine Störung beendet den Durchlauf sofort. Erst nach zwei Sekunden
       nachsehen: Beim Aufbau steht kurz alles Mögliche auf der Seite.
@@ -4183,7 +4183,7 @@ function durchlaufKnopfKlick(e) {
   }
   /* „Alle Folgen anzeigen": alle offenen Staffeln nacheinander (24.09.2026). */
   if (alleStaffelnAnsicht()) {
-    void alleStaffelnPruefen()
+    void globalThis.akHandlauf(alleStaffelnPruefen)
     return
   }
   /* Ist alles gemeldet, tut ein Klick nichts — der Rechtsklick bleibt. */
@@ -4193,7 +4193,7 @@ function durchlaufKnopfKlick(e) {
   }
   console.log('[Anime-Kalender] Durchlauf startet:', zustand)
   /* `durchlaufStarten()` liest den Auftrag aus der Prüfliste und fällt sonst auf erste und letzte offene Folge zurück; einen vollen Lauf von Hand gibt es nicht. */
-  void durchlaufStarten()
+  void globalThis.akHandlauf(durchlaufStarten)
 }
 
 /**
@@ -4541,7 +4541,7 @@ function pfadPruefen() {
   durchlaufKnopfZeigen()
 }
 window.addEventListener('popstate', pfadPruefen)
-globalThis.akSichtbarerTakt(pfadPruefen, 1000, { auchVerdeckt: () => selbstAn }) // ruht verdeckt, außer der Durchgang ist an (er springt auch dort)
+globalThis.akSichtbarerTakt(pfadPruefen, 1000, { auchVerdeckt: () => selbstAn || globalThis.akHandlaufDa() }) // ruht verdeckt, außer Durchgang oder Handlauf springt auch dort
 
 /**
  * **Der Melde-Knopf gehört in den Takt, nicht nur an eine Nachricht.**

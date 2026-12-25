@@ -16,7 +16,8 @@
  * (`data/folgen-hinweise.yaml`, z. B. „nie in Deutschland ausgestrahlt"). `zaehlung.json` führt je Titel `[alle, deutsche]`
  * für die Überschrift des Antwortkastens, wo AniList keine Folgenzahl kennt (One Piece); eine dritte Stelle `1` heißt „letzte
  * Staffel offen“, dann ist `alle` keine Gesamtzahl. `s` sind die deutschen Staffelgrenzen
- * innerhalb des Titels, `[[Staffel, von, bis], …]` (nur Pokémon, `data/curated/pokemon-staffeln.yaml`).
+ * innerhalb des Titels, `[[Staffel, von, bis], …]` (nur Pokémon, `data/curated/pokemon-staffeln.yaml`). `wp` ist `[Seite, Adresse]`
+ * der de.wikipedia-Episodenliste, wenn Titel von dort stammen (`folgentitel-wikipedia.ts`).
  */
 import type { Release, Title } from '../../shared/types.ts'
 import { todayIso } from '../../shared/time.ts'
@@ -32,6 +33,8 @@ import { englischeTitel, ohneEnglischeTitel } from './folgentitel-englisch.ts'
 import { folgenZeilen } from './folgentitel-zeilen.ts'
 import { eineZeileJeNummer, ohneKeineFolge } from './folgen-nummern.ts'
 import { ohneWikiVersatz } from './folgen-wiki-versatz.ts'
+import { mitWikiTiteln } from './folgentitel-wikipedia.ts'
+import { wikipediaAdresse } from '../lib/wikipedia-sprecher-seite.ts'
 import { staffelnAusReleases } from './folgen-staffeln-aus-releases.ts'
 import { sammelSicht, schreibeFolgenEintrag } from './staffel-folgen-schreiben.ts'
 import type { StaffelSammel } from './staffel-titel.ts'
@@ -48,7 +51,7 @@ interface Folge {
   datum?: string
 }
 
-type WikiListe = { titel?: Record<string, { folgen: { nr: number; ead?: string }[] }> }
+type WikiListe = { titel?: Record<string, { seite: string; folgen: { nr: number; dt?: string; ead?: string }[] }> }
 
 /**
  * Nur Folgen, die schon erschienen sind. aniSearch führt auch Ankündigungen (One Piece: 1.200 Einträge, Folge 1.174 bis
@@ -161,7 +164,8 @@ export function schreibeFolgenDateien(nachSchnitt: Title[], releasesNachSchnitt:
     const erschienen = asId && jeAsId.get(asId) === 1 ? erschieneneFolgen(roh[String(asId)]?.folgen ?? [], wikiFolgen?.length ? Math.max(...wikiFolgen.map((w) => w.nr)) : 0, heute, endeNummer(t, heute)) : undefined
     const ausAs = erschienen && eineZeileJeNummer(ohneKeineFolge(t.id, erschienen))
     verschmolzen += ausAs?.verschmolzen ?? 0
-    const f = ohneUnuebersetzte(t, mitFremdTiteln(t, ausAs?.folgen, quellen), roh[String(asId)]?.folgen ?? [], quellen)
+    const fremd = ohneUnuebersetzte(t, mitFremdTiteln(t, ausAs?.folgen, quellen), roh[String(asId)]?.folgen ?? [], quellen)
+    const { folgen: f, ergaenzt } = mitWikiTiteln(fremd, wikiFolgen, t.episodes, heute)
     if (!f || f.length < 2) continue
     const minuten = new Set(f.map((x) => x.minuten).filter(Boolean))
     const einheitlich = minuten.size === 1 ? [...minuten][0] : minuten.size === 0 ? t.runtimeMin : undefined
@@ -174,6 +178,8 @@ export function schreibeFolgenDateien(nachSchnitt: Title[], releasesNachSchnitt:
       de,
       ...(einheitlich ? { min: einheitlich } : {}),
       ...staffelFeld(staffeln, t.id),
+      /* CC BY-SA 4.0: Wo Titel aus der Episodenliste stammen, nennt die Folgenliste die Seite. */
+      ...(ergaenzt ? { wp: [wiki[String(t.id)]!.seite, wikipediaAdresse(wiki[String(t.id)]!.seite)] } : {}),
       ...coursFeld(coursTatsachen(), staffeln, t.id),
       ...staffelNamenFeld(namen, t.id),
       ...toggoStaffelFeld(toggoSeiten, t.id),

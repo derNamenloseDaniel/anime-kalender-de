@@ -63,7 +63,8 @@ async function seite(vermerke, stand) {
   /* Alles im Gedächtnis: `frischGemeldet` ruft `holen` (und damit `akGemeldetSeit`) nie. */
   k.AK_DISNEY_NETZ = { frischGemeldet: async () => new Set() }
   const quelle = lies('disney.js')
-  vm.runInContext(`${schneide(quelle, 'istErledigt')}\n${schneide(quelle, 'offeneEintraege')}\n${schneide(quelle, 'briefkastenHolen')}`, k)
+  k.eintragNachtragen = () => {}
+  vm.runInContext(`${schneide(quelle, 'kennung')}\n${schneide(quelle, 'istErledigt')}\n${schneide(quelle, 'offeneEintraege')}\n${schneide(quelle, 'briefkastenHolen')}`, k)
   /* `AK_DISNEY_WEG` der Seite rechnet mit der festen Uhr dieser Probe. */
   k.AK_DISNEY_WEG = k.akDisneyWeg({ dauer: k.localStorage, jetzt: () => JETZT })
   return { k, abrufe, offen: () => vm.runInContext('offeneEintraege().filter((e) => !istErledigt(e)).map((e) => e.url)', k) }

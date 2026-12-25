@@ -16,3 +16,5 @@ Teile von `docs/wissen/folgentitel-quellen.md` in der Reihenfolge der Quelle (un
 - [Was TMDB an den 273 offenen Folgentiteln schließen kann (09.12.2026)](was-tmdb-an-den-273-offenen-folgentiteln-schliessen-kann-09.md)
 - [Welche TMDB-Folgentitel den Abgleich bestehen — und welche nicht (09.12.2026, Prüferrunde 2 zu PR…](welche-tmdb-folgentitel-den-abgleich-bestehen-und-welche.md) (weiter: [2](welche-tmdb-folgentitel-den-abgleich-bestehen-und-welche-teil-2.md), [3](welche-tmdb-folgentitel-den-abgleich-bestehen-und-welche-teil-3.md))
 - [Cloud-Lauf ohne Wikipedia und TMDB: 27 Mangeltitel geprüft, am 10.12. nichts belegbar (10.12.2026,…](cloud-lauf-ohne-wikipedia-und-tmdb-27-mangeltitel-geprueft.md)
+- [Wikipedia-Titel im Bau (25.12.2026): nur Pokémon Horizonte, 51 Folgen](wikipedia-liste-im-bau.md)
+- [Weitere Wikipedia-Episodenlisten geprüft (25.12.2026): keine bringt neue Titel](wikipedia-seiten-geprueft-25-12-2026.md)

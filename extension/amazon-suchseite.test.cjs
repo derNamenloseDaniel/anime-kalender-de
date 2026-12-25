@@ -85,7 +85,7 @@ function element() {
 }
 
 /** Lädt amazon.js einmal für die angegebene Adresse und gibt zurück, was ankam. */
-function lauf(pfad, suche, { auftrag = null, liste = {}, suchStand = {}, briefkasten = {} } = {}) {
+function lauf(pfad, suche, { auftrag = null, liste = {}, suchStand = {}, briefkasten = {}, kasten = null } = {}) {
   const angehaengt = []
   const speicher = auftrag ? { 'ak-prime-suchauftrag': JSON.stringify(auftrag) } : {}
   const sandkasten = {
@@ -113,7 +113,8 @@ function lauf(pfad, suche, { auftrag = null, liste = {}, suchStand = {}, briefka
       body: { ...element(), appendChild(k) { angehaengt.push(k); return k } },
       title: 'Amazon.de',
       createElement: () => element(),
-      querySelector: () => null,
+      /* `kasten`: Es steht schon ein gefüllter Hinweiskasten auf der Seite. */
+      querySelector: (sel) => (sel === '.ak-amazon-suchhinweis:not(.ak-nur-huelle)' ? kasten : null),
       querySelectorAll: () => [],
       addEventListener() {},
       head: element(),
@@ -1199,7 +1200,32 @@ console.log('\nBestätigte Auswahl:')
   pruefe('Umlaut auf der Karte, ohne im Titel: derselbe Kern', umlaut.befund.art === 'genau', umlaut.befund)
 }
 
-if (fehler.length) {
-  console.error(`\n${fehler.length} Zusicherung(en) rot.`)
-  process.exit(1)
+// --- Die Suche steht erst in der nachgeladenen Liste (25.12.2026) ---------
+
+/*
+  Daniel am 25.12.2026 an „Motto To Love Ru Trouble“: Das Paket war älter als die Liste, der Kasten zeigte nur
+  Prüfliste und Ruhemodus. Die frische Liste kommt nach dem Aufbau; der Hinweis muss dann noch entstehen.
+*/
+async function nachgeladen() {
+  const neu = { 'https://www.amazon.de/s?k=Nachgeladen%3A%20Titel&i=instant-video': { titel: 'Nachgeladen: Titel', suchbegriff: 'Nachgeladen Titel', folgen: 12 } }
+  const adresse = '?k=Nachgeladen+Titel&i=instant-video&tr=de'
+  const warten = () => new Promise((r) => setTimeout(r, 20))
+
+  const spaet = lauf('/s', adresse, { briefkasten: neu })
+  const steht = () => spaet.angehaengt.some((e) => /Nachgeladen: Titel · 12 Folgen/.test(kastenText(e)))
+  pruefe('vor dem Nachladen kennt die Seite die Suche nicht', !steht())
+  await warten()
+  pruefe('nach dem Nachladen erscheint der Hinweis mit Titel und Folgenzahl', steht(), spaet.angehaengt.map(kastenText))
+  pruefe('und der Auftrag ist hinterlegt', /Nachgeladen/.test(spaet.speicher['ak-prime-suchauftrag'] ?? ''), spaet.speicher)
+
+  const belegt = lauf('/s', adresse, { briefkasten: neu, kasten: element() })
+  await warten()
+  pruefe('ein schon gefüllter Kasten bleibt stehen (sonst käme ein weggelegter Titel zurück)', !belegt.speicher['ak-prime-suchauftrag'], belegt.speicher)
 }
+
+void nachgeladen().then(() => {
+  if (fehler.length) {
+    console.error(`\n${fehler.length} Zusicherung(en) rot.`)
+    process.exit(1)
+  }
+})

@@ -133,8 +133,8 @@ export function alsTitel(e: CartoonEintrag): Title {
     format: 'TV',
     jpYear: e.jahr,
     jpStart: e.start,
-    /* Ohne Datum und ohne Anbieter kommt der Titel aus „geplant/in Produktion“: noch nicht erschienen. */
-    ...(!e.start && !e.anbieterDe.length && !e.adnId ? { jpStatus: 'NOT_YET_RELEASED' as const } : {}),
+    /* Ohne Datum und ohne Anbieter kommt der Titel aus „geplant/in Produktion“: noch nicht erschienen, also auch keine deutsche Fassung (`os`, wie `bau/titel-rang.ts`). */
+    ...(!e.start && !e.anbieterDe.length && !e.adnId ? { jpStatus: 'NOT_YET_RELEASED' as const, os: true } : {}),
     episodes: e.episodes,
     genres: e.genres,
     coverImage: e.cover ? `https://image.tmdb.org/t/p/w342${e.cover}` : undefined,

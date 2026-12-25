@@ -5,8 +5,7 @@ import type { Title } from '@shared/types.ts'
 const KOLLATOR = new Intl.Collator('de')
 
 /** Ein Titel ohne belegte deutsche Fassung — Merkmal `os` (angekündigt, vom Bau) oder `ohneSynchro` (Eintrag aus ohne-synchro.json): gehört hinter den Schalter „ohne deutsche Synchro“. */
-/** Angekündigte Cartoons ohne Datum (`NOT_YET_RELEASED`) haben noch keine Fassung: keine Flagge in der Zählung, auf der Kachel „geplant“. */
-export const istOhneBelegteSynchro = (t: Title): boolean => Boolean((t as Title & { os?: boolean }).os || t.ohneSynchro || (t.westlich && t.jpStatus === 'NOT_YET_RELEASED'))
+export const istOhneBelegteSynchro = (t: Title): boolean => Boolean((t as Title & { os?: boolean }).os || t.ohneSynchro)
 
 /** Ein Titel mit seinem vom Bau gerechneten Platz in der Sortierung. */
 type MitRang = Title & { tr?: number }

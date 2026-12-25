@@ -84,7 +84,7 @@ const lauf = (t: SeitenTitel[], b: SeitenBeleg[]): string => {
 try {
   mkdirSync(join(wurzel, 'public/data'), { recursive: true })
   mkdirSync(join(wurzel, 'data'))
-  writeFileSync(join(wurzel, 'data/zuordnung-fremd-bekannt.json'), '[]')
+  writeFileSync(join(wurzel, 'data', 'zuordnung-fremd-bekannt.json'), '[]')
   const fund = lauf(tougen, [beleg(900010, 'B0TOUGEN01', 24)])
   assert.match(fund, /⚠ WARNUNG Prime-Seiten: 1 Titel .*900011 B0TOUGEN01 \(24 Folgen, Titel 12, eher 900010\).*: 900011/)
   const still = lauf(tougen.slice(0, 1), [beleg(900010, 'B0TOUGEN01', 24)])

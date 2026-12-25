@@ -55,6 +55,6 @@
   entferntAm: '2026-12-23'
 - anilistId: 21003
   url: https://www.amazon.de/gp/video/detail/B0GKC63VC9
-  grund: 'Seite mit 24 Folgen gehört zu Staffel 2 (20485), nicht zu den 2 Specials'
-  beleg: 'data/anisearch.json führt B0GKC63VC9 an Staffel 2; Messung 13.10.2026: alle 24 Folgen'
+  grund: 'Seite mit 24 Folgen (gemessen 13.10.2026) gehört laut aniSearch zu Staffel 2 (20485), nicht zu den 2 Specials'
+  beleg: '#8173'
   entferntAm: '2026-12-25'

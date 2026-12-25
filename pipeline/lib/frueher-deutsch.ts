@@ -49,7 +49,7 @@ function crunchyrollStand(serien: CrSerie[], titles: Iterable<Title>, japanStart
   const kennungen = new Map(serien.flatMap((s) => (s.seriesId ? [[s.url, s.seriesId] as const] : [])))
   const starts = new Map<string, number[]>()
   for (const t of titles) {
-    const start = (t.episodes ?? 0) >= MINDEST_FOLGEN && crWege(t).length ? japanStart(t) : undefined
+    const start = (t.episodes ?? 0) >= MINDEST_FOLGEN ? japanStart(t) : undefined
     if (start === undefined) continue
     for (const k of new Set(crWege(t).flatMap((s) => kennungen.get(s.url) ?? []))) starts.set(k, [...(starts.get(k) ?? []), start])
   }
@@ -57,24 +57,23 @@ function crunchyrollStand(serien: CrSerie[], titles: Iterable<Title>, japanStart
 }
 
 /**
- * Ein Tag vor `grenze`, an dem Crunchyroll diesen Titel auf Deutsch führt. Nennt ein Block der Serie den Titel oder seine Staffel, zählt nur der (How Not
- * to Summon a Demon Lord Ω: Staffel 1 kam erst nach dem japanischen Start von Staffel 2 auf Deutsch). Sonst der, der nach dem japanischen Start des
- * Titels und vor dem der nächsten Staffel beginnt. Tage vor `ERSTE_WOCHEN_SYNCHRO` zählen nicht: Dort steht das Datum der Untertitelfassung.
+ * Der früheste Tag, an dem Crunchyroll diesen Titel auf Deutsch führt. Nennt ein Block der Serie den Titel oder seine Staffel, zählt nur der (How Not to
+ * Summon a Demon Lord Ω: Staffel 1 kam erst nach dem japanischen Start von Staffel 2 auf Deutsch). Sonst der, der nach dem japanischen Start des Titels
+ * und vor dem der nächsten Staffel beginnt. Tage vor `ERSTE_WOCHEN_SYNCHRO` zählen nicht: Dort steht das Datum der Untertitelfassung.
  */
-function crunchyrollVor(t: Title, start: number | undefined, grenze: string, stand: CrunchyrollStand): string | undefined {
+function crunchyrollSeit(t: Title, start: number | undefined, stand: CrunchyrollStand): string | undefined {
   const folgen = t.episodes ?? 0
   if (start === undefined || folgen < MINDEST_FOLGEN) return undefined
   const ab = [isoTag(start), ERSTE_WOCHEN_SYNCHRO].sort()[1]!
-  for (const weg of crWege(t)) {
+  const tage = crWege(t).flatMap((weg) => {
     const kennung = weg.dub === true && !weg.dubAbgeleitet ? stand.kennungen.get(weg.url) : undefined
-    const bloecke = (kennung && stand.serien.get(kennung)?.staffeln) || []
+    if (!kennung) return []
+    const bloecke = stand.serien.get(kennung)?.staffeln ?? []
     const genannt = bloecke.filter((b) => nenntTitel(b, t))
-    const naechste = Math.min(...(stand.starts.get(kennung ?? '') ?? []).filter((s) => s > start))
-    const bis = genannt.length || naechste === Infinity ? grenze : [grenze, isoTag(naechste)].sort()[0]!
-    const treffer = (genannt.length ? genannt : bloecke).map((b) => blockStart(b, folgen, t.jpEnd)).find((tag) => tag && tag >= ab && tag < bis)
-    if (treffer) return treffer
-  }
-  return undefined
+    const naechste = genannt.length ? Infinity : Math.min(...stand.starts.get(kennung)!.filter((s) => s > start))
+    return (genannt.length ? genannt : bloecke).flatMap((b) => blockStart(b, folgen, t.jpEnd) ?? []).filter((tag) => tag >= ab && Date.parse(tag) < naechste)
+  })
+  return tage.sort()[0]
 }
 
 /** Früheste deutsche Ausstrahlung aus der Wikipedia-Episodenliste. */
@@ -103,7 +102,7 @@ export function vorherDeutsch({ releases, titles, crSerien, wiki, japanStart }: 
   const starts = deutscheStartTage(releases)
   const stand = crunchyrollStand(crSerien, titles, japanStart)
   return (t, tag) => {
-    const belege = [starts.get(t.id), ersteAusstrahlung(wiki[t.id]), crunchyrollVor(t, japanStart(t), tag, stand)]
+    const belege = [starts.get(t.id), ersteAusstrahlung(wiki[t.id]), crunchyrollSeit(t, japanStart(t), stand)]
     return belege.some((d) => d !== undefined && d < tag)
   }
 }

@@ -31,10 +31,12 @@ type Fall = {
   jpEnd?: string
   /** Japanischer Start der nächsten Staffel derselben Crunchyroll-Serie. */
   naechste?: string
+  /** Folgen dieser nächsten Staffel; sonst so viele wie der Titel. */
+  naechsteFolgen?: number
   titel?: string
   weg?: Record<string, unknown>
   discs?: Disc[]
-  termin?: { tag: string; sprache?: string }
+  termine?: { tag: string; sprache?: string }[]
   wiki?: string
 }
 const EIGEN: Block = { name: 'Season 1', ab: '2022-10-22', n: 12 }
@@ -55,6 +57,8 @@ const FAELLE: Fall[] = [
   { name: 'ab dem 29.05.2021 schon: kein Tag', von: undefined, japan: '2020-10-01', jpEnd: '2020-12-20', bloecke: [{ ...EIGEN, ab: '2021-05-29' }] },
   { name: 'nur die nächste Staffel ist vor der Disc deutsch: der Disc-Tag bleibt', von: DISC, naechste: '2023-10-01', bloecke: [{ name: 'Season 2', ab: '2023-10-21', n: 12 }] },
   { name: 'der eigene Block neben dem der nächsten Staffel: kein Tag', von: undefined, naechste: '2023-10-01', bloecke: [{ name: 'Season 2', ab: '2023-10-21', n: 12 }, EIGEN, { name: 'OVAs', ab: '2023-01-05', n: 2 }] },
+  { name: 'dazwischen kam nur ein Special: es begrenzt nichts, kein Tag', von: undefined, naechste: '2022-10-15', naechsteFolgen: 1, bloecke: [EIGEN] },
+  { name: 'der Block beginnt am japanischen Starttag der nächsten Staffel: der Disc-Tag bleibt', von: DISC, naechste: '2022-10-22', bloecke: [EIGEN] },
   { name: 'nur ein Block mit dem Namen der Serie, erst nach dem Start der nächsten Staffel (Tsukimichi): kein Tag', von: undefined, naechste: '2023-10-01', titel: 'Kulisse: Mondlicht', bloecke: [{ name: 'KULISSE -Mondlicht-', ab: '2023-12-01', n: 12 }] },
   { name: 'die Staffelnummer passt, Beginn nach dem Start der nächsten Staffel: kein Tag', von: undefined, naechste: '2023-10-01', titel: 'Kulisse Staffel 2', bloecke: [{ name: 'Season 2', ab: '2023-12-01', n: 12 }] },
   { name: 'der eigene Block kam nach der Disc, Staffel 1 davor (Demon Lord Ω): der Disc-Tag bleibt', von: DISC, titel: 'Kulisse Omega', bloecke: [{ name: 'Kulisse', ab: '2023-10-21', n: 12 }, { name: 'Kulisse Omega', ab: '2024-11-21', n: 12 }] },
@@ -67,9 +71,11 @@ const FAELLE: Fall[] = [
   { name: 'vier Folgen: kein Tag', von: undefined, episodes: 4, bloecke: [{ ...EIGEN, n: 4 }] },
   { name: 'Crunchyrolls Deutsch ist nur abgeleitet: der Disc-Tag bleibt', von: DISC, weg: { dub: true, dubAbgeleitet: 'kanal-erbt' }, bloecke: [EIGEN] },
   { name: 'Crunchyrolls Weg ohne belegtes Deutsch: der Disc-Tag bleibt', von: DISC, weg: {}, bloecke: [EIGEN] },
-  { name: 'eigener deutscher Termin vor der Disc (ADN): kein Tag', von: undefined, termin: { tag: '2023-02-01' } },
-  { name: 'eigener Termin am Tag der Disc: der Disc-Tag bleibt', von: DISC, termin: { tag: DISC } },
-  { name: 'eigener Termin nur mit Untertiteln: der Disc-Tag bleibt', von: DISC, termin: { tag: '2023-02-01', sprache: 'omu' } },
+  { name: 'eigener deutscher Termin vor der Disc (ADN): kein Tag', von: undefined, termine: [{ tag: '2023-02-01' }] },
+  { name: 'mehrere eigene Termine, der früheste vorn: kein Tag', von: undefined, termine: [{ tag: '2023-02-01' }, { tag: '2024-06-01' }] },
+  { name: 'mehrere eigene Termine, der früheste hinten: kein Tag', von: undefined, termine: [{ tag: '2024-06-01' }, { tag: '2023-02-01' }] },
+  { name: 'eigener Termin am Tag der Disc: der Disc-Tag bleibt', von: DISC, termine: [{ tag: DISC }] },
+  { name: 'eigener Termin nur mit Untertiteln: der Disc-Tag bleibt', von: DISC, termine: [{ tag: '2023-02-01', sprache: 'omu' }] },
   { name: 'Wikipedia nennt eine frühere deutsche Ausstrahlung (My Hero Academia): deren Tag gilt', von: '2024-02-14', wiki: '2024-02-14' },
   { name: 'Wikipedia nennt eine spätere: der Disc-Tag bleibt', von: DISC, wiki: '2024-04-14' },
   { name: 'nur eine Ausgabe ohne deutsche Untertitel (SAC_2045): kein Tag', von: undefined, discs: [{ edition: 'Kulisse - Collector’s Edition (OwS) [Blu-ray]', datum: DISC }] },
@@ -140,11 +146,11 @@ function baueWelt(): Welt {
   })
   const titles = FAELLE.flatMap((f, i) => [
     titel(kennung(i), i, f, f.jpEnd === '' ? {} : { jpEnd: f.jpEnd ?? '2022-12-17' }),
-    ...(f.naechste ? [titel(kennung(i) + 200, i, { ...f, titel: 'Kulisse Staffel 9' }, {})] : []),
+    ...(f.naechste ? [titel(kennung(i) + 200, i, { ...f, titel: 'Kulisse Staffel 9', episodes: f.naechsteFolgen ?? f.episodes }, {})] : []),
   ])
-  const releases = FAELLE.flatMap((f, i) => (f.termin
-    ? [{ slug: `k-${i}`, titleId: kennung(i), platform: 'adn', releaseType: 'batch', sources: [], schedule: { firstEpisodeDate: f.termin.tag }, ...(f.termin.sprache ? { sprache: f.termin.sprache } : {}) }]
-    : []))
+  const termin = (id: number, { tag, sprache }: { tag: string; sprache?: string }) =>
+    ({ slug: `k-${id}-${tag}`, titleId: id, platform: 'adn', releaseType: 'batch', sources: [], schedule: { firstEpisodeDate: tag }, ...(sprache ? { sprache } : {}) })
+  const releases = FAELLE.flatMap((f, i) => (f.termine ?? []).map((t) => termin(kennung(i), t)))
   return { titles: new Map(titles.map((t) => [t.id, t])) as Welt['titles'], releases }
 }
 

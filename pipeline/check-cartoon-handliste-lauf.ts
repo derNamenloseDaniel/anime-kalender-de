@@ -62,8 +62,10 @@ function lauf(): { status: number; out: string; err: string } {
 const gespeichert = () => JSON.parse(readFileSync(join(wurzel, 'data', 'cartoons.json'), 'utf8')) as Record<string, { adnId?: number; tmdbId: number }>
 const protokoll = () => readFileSync(anfragen, 'utf8').split('\n').filter(Boolean)
 
-/* Dreamland steht schon im Bestand, aber ohne ADN-Kennung (Altstand, geholt in ferner Zukunft: nicht fällig): die Kennung allein löst den neuen Abruf aus. */
-writeFileSync(join(wurzel, 'data', 'cartoons.json'), JSON.stringify({ '-900887': { id: -900887, tmdbId: 900887, titleEn: 'Dreamland', genres: ['Animation'], anbieterDe: [], land: [], stand: 3, geholtAm: '2999-12-31' } }))
+/* Dreamland steht schon im Bestand, aber ohne ADN-Kennung. Aktueller Stand, Startdatum und Abruf in ferner Zukunft: kein anderer Grund für einen Abruf als die Kennung. */
+const stand = Number(/^const STAND = ([0-9]+)$/m.exec(readFileSync(skript, 'utf8'))?.[1])
+pruefe('der Stand des Abrufs ist aus fetch-cartoons.ts gelesen', stand > 0, stand)
+writeFileSync(join(wurzel, 'data', 'cartoons.json'), JSON.stringify({ '-900887': { id: -900887, tmdbId: 900887, titleEn: 'Dreamland', genres: ['Animation'], anbieterDe: [], land: [], start: '2026-10-17', stand, geholtAm: '2999-12-31' } }))
 try {
   const eins = lauf()
   pruefe('erster Lauf endet mit Exit 0 und nennt die Bilanz', eins.status === 0 && /0 neu/.test(eins.out), eins)

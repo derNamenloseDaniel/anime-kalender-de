@@ -48,11 +48,11 @@ globalThis.fetch = async (_adresse, anfrage) => {
 }
 `
 
-/** Ein Wochenlauf am Mittag dieses Tages: die abgefragten Jahrgänge, je Seite einmal, und die danach abgehakten. */
-function wochenlauf(tag: string): { gefragt: number[]; fertig: number[] } {
+/** Ein Lauf am Mittag dieses Tages (ohne `args` der Wochenlauf): die abgefragten Jahrgänge, je Seite einmal, und die danach abgehakten. */
+function lauf(tag: string, ...args: string[]): { gefragt: number[]; fertig: number[]; relFassung?: string } {
   writeFileSync(protokoll, '')
   const versatz = Date.parse(`${tag}T12:00:00Z`) - Date.now() // uhr-echt: der Versatz des Kindes zählt ab dem echten Jetzt
-  const r = spawnSync(process.execPath, ['--require', join(repo, 'tools/uhr-versatz.cjs'), '--require', join(wurzel, 'attrappe.cjs'), '--import', 'tsx', join(repo, 'pipeline/fetch-anilist-katalog.ts')], {
+  const r = spawnSync(process.execPath, ['--require', join(repo, 'tools/uhr-versatz.cjs'), '--require', join(wurzel, 'attrappe.cjs'), '--import', 'tsx', join(repo, 'pipeline/fetch-anilist-katalog.ts'), ...args], {
     cwd: repo,
     encoding: 'utf8',
     timeout: 120_000,
@@ -61,14 +61,16 @@ function wochenlauf(tag: string): { gefragt: number[]; fertig: number[] } {
   })
   assert.equal(r.status, 0, `Lauf am ${tag}: ${r.stdout}${r.stderr}`)
   const abfragen = readFileSync(protokoll, 'utf8').trim().split('\n').map((z) => JSON.parse(z) as { bis?: number })
-  const { fertigeJahre } = JSON.parse(readFileSync(join(wurzel, 'data/cache/anilist-katalog.json'), 'utf8')) as { fertigeJahre: number[] }
-  return { gefragt: abfragen.flatMap((v) => (v.bis === undefined ? [] : [v.bis / 10_000 - 1])), fertig: fertigeJahre }
+  const { fertigeJahre, relFassung } = JSON.parse(readFileSync(join(wurzel, 'data/cache/anilist-katalog.json'), 'utf8')) as { fertigeJahre: number[]; relFassung?: string }
+  return { gefragt: abfragen.flatMap((v) => (v.bis === undefined ? [] : [v.bis / 10_000 - 1])), fertig: fertigeJahre, relFassung }
 }
 
 const jeZweiSeiten = (...jahre: number[]): number[] => jahre.flatMap((j) => [j, j])
 try {
   writeFileSync(join(wurzel, 'attrappe.cjs'), ATTRAPPE)
-  assert.equal(wochenlauf('2026-12-21').fertig.at(-1), 2025, 'erster Lauf: alles bis 2025 geholt und abgehakt')
+  const erster = lauf('2026-12-21')
+  assert.equal(erster.fertig.at(-1), 2025, 'erster Lauf: alles bis 2025 geholt und abgehakt')
+  assert.ok(erster.relFassung, 'der Fingerabdruck steht im Cache')
   const FOLGE: [string, number[], number][] = [
     ['2026-12-28', jeZweiSeiten(2026, 2027, 2028, 2029), 2025],
     ['2027-01-04', jeZweiSeiten(2026, 2027, 2028, 2029, 2030), 2025],
@@ -77,9 +79,11 @@ try {
     ['2027-03-08', jeZweiSeiten(2027, 2028, 2029, 2030), 2026],
   ]
   for (const [tag, jahre, fertigBis] of FOLGE) {
-    const { gefragt, fertig } = wochenlauf(tag)
+    const { gefragt, fertig } = lauf(tag)
     assert.deepEqual([gefragt, fertig.at(-1)], [jahre, fertigBis], `Wochenlauf am ${tag}`)
   }
+  assert.deepEqual(lauf('2027-03-09', '--frisch').gefragt, jeZweiSeiten(2027, 2028, 2029, 2030), 'der tägliche Frischlauf fragt nie das Vorjahr')
+  assert.deepEqual(lauf('2027-01-05', '--frisch').gefragt, jeZweiSeiten(2027, 2028, 2029, 2030), 'auch im Januar nicht')
 } finally {
   rmSync(wurzel, { recursive: true, force: true })
 }

@@ -212,6 +212,12 @@ function titelOhneBeleg(titelWeg: number, kanalTitel: number, belegAbzug: number
   return befund
 }
 
+/** Die Zeilen, die das Urteil bilden: `kopf` (Titel, Urteile) steht vor den Rahmenzahlen, `je` (je Anbieter) danach. */
+export interface Teilbefunde {
+  kopf: Befund
+  je: Befund
+}
+
 /** Verschwundene Titel: verschoben (hinter den Toggle) oder gewollt zusammengelegt (`zuAk`) ist begründet, der Rest ist „Titel weniger“; die Namen stehen in der Zeile. */
 function titelAbgang(weg: number, verschoben: string[], zusammengelegt: string[]): Befund {
   const befund: Befund = { auffaellig: [], erklaert: [] }
@@ -223,24 +229,24 @@ function titelAbgang(weg: number, verschoben: string[], zusammengelegt: string[]
   return befund
 }
 
+/** Unterschied einer Zählkennzahl zur vorigen Zeile. */
+const differenz = (jetzt: Kennzahlen, vorher: Kennzahlen) => (feld: keyof Kennzahlen) => (jetzt[feld] as number) - (vorher[feld] as number)
+
 /**
- * Was auffällt, steht im Klartext dabei.
- *
- * Die Schwellen sind bewusst niedrig: Lieber eine Zeile zu viel in der Historie
- * als ein stiller Verlust. Wer sie liest, entscheidet — die Datei urteilt nicht.
+ * Titel, Urteile und Anbieter aus den Zählern: Rückgang minus so viele Erklärungen, wie bekannt sind. Nur der Rückfall, wenn die Wege
+ * nicht einzeln vergleichbar sind (Pendeln, kein passender Vergleichsstand): Summen verschweigen Verluste, die ein Gewinn ausgleicht.
  */
-export function findeAuffaelliges(
+function zaehlerBefunde(
   jetzt: Kennzahlen,
-  vorher: Kennzahlen | null,
-  verschoben: string[] = [],
-  gruende: Record<string, string> = {},
-  link: LinkAbgaenge = { begruendet: [], unerklaert: [] },
-  zusammengelegt: string[] = [],
-): Befund {
+  vorher: Kennzahlen,
+  verschoben: string[],
+  gruende: Record<string, string>,
+  link: LinkAbgaenge,
+  zusammengelegt: string[],
+): Teilbefunde {
   const auffaellig: string[] = []
   const erklaert: string[] = []
-  if (!vorher) return { auffaellig, erklaert }
-  const d = (feld: keyof Kennzahlen) => (jetzt[feld] as number) - (vorher[feld] as number)
+  const d = differenz(jetzt, vorher)
   const kanal = kanalZuwachs(jetzt, vorher)
   /* Je Anbieter zuerst: Nur was ein Anbieter selbst an Kanal-Titeln zugelegt hat, erklärt auch Urteile (Prime-Kanäle erklären keine Netflix-Abnahme). */
   const je: Befund = { auffaellig: [], erklaert: [] }
@@ -271,6 +277,30 @@ export function findeAuffaelliges(
   const ohneBeleg = titelOhneBeleg(titelWeg, kanal.titel, anbieter.beleg + anbieter.link, anbieter.verschoben)
   auffaellig.push(...ohneBeleg.auffaellig)
   erklaert.push(...ohneBeleg.erklaert)
+  return { kopf: { auffaellig, erklaert }, je }
+}
+
+/**
+ * Was auffällt, steht im Klartext dabei.
+ *
+ * Die Schwellen sind bewusst niedrig: Lieber eine Zeile zu viel in der Historie
+ * als ein stiller Verlust. Wer sie liest, entscheidet — die Datei urteilt nicht.
+ *
+ * `einzeln` sind die Zeilen aus den einzeln eingeordneten Verlusten (`verlustBefunde`, `bestand-verluste.ts`); fehlen sie, zählt `zaehlerBefunde`.
+ */
+export function findeAuffaelliges(
+  jetzt: Kennzahlen,
+  vorher: Kennzahlen | null,
+  verschoben: string[] = [],
+  gruende: Record<string, string> = {},
+  link: LinkAbgaenge = { begruendet: [], unerklaert: [] },
+  zusammengelegt: string[] = [],
+  einzeln?: Teilbefunde,
+): Befund {
+  if (!vorher) return { auffaellig: [], erklaert: [] }
+  const d = differenz(jetzt, vorher)
+  const { kopf, je } = einzeln ?? zaehlerBefunde(jetzt, vorher, verschoben, gruende, link, zusammengelegt)
+  const auffaellig = [...kopf.auffaellig]
   if (d('termine') < -20) auffaellig.push(`${-d('termine')} Termine weniger`)
   /*
     Ein Verweis, der verschwindet, ist oft richtig — tote Adressen und belegte
@@ -292,8 +322,7 @@ export function findeAuffaelliges(
   }
   auffaellig.push(...je.auffaellig)
   auffaellig.push(...massenabgang(jetzt, vorher))
-  erklaert.push(...je.erklaert)
-  return { auffaellig, erklaert }
+  return { auffaellig, erklaert: [...kopf.erklaert, ...je.erklaert] }
 }
 
 /** Ab so vielen in einem Lauf entfernten Wegen eines Anbieters ist die Entfernung auffällig, auch mit Grund (gemessen: 51 tote Verweise aller Anbieter im Bau vom 17.11.2026). */
@@ -381,7 +410,7 @@ function verschobenErklaerung(anbieter: string, rest: number, link: LinkAbgaenge
 }
 
 /** Schlüssel der Belege, die `data/belege-entfernt.yaml` seit der vorigen Zeile neu entzieht; ohne das Feld in einer der Zeilen nichts. */
-function neueBelege(jetzt: Kennzahlen, vorher: Kennzahlen): string[] {
+export function neueBelege(jetzt: Kennzahlen, vorher: Kennzahlen): string[] {
   if (!vorher.entfernteBelege || !jetzt.entfernteBelege) return []
   const alt = new Set(vorher.entfernteBelege)
   return jetzt.entfernteBelege.filter((k) => !alt.has(k))

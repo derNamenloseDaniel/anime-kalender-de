@@ -60,8 +60,8 @@
   "aenderungen": [
    {
     "datei": "pipeline/bau/folgen-buendel.ts",
-    "suche": "t.jpEnd && f[n - 1]!.datum === t.jpEnd && (s.jpYear ?? 0) >= Number(t.jpEnd.slice(0, 4))",
-    "ersetze": "t.jpEnd && f[n - 1]!.datum === t.jpEnd || (s.jpYear ?? 0) >= Number(t.jpEnd.slice(0, 4))",
+    "suche": "t.jpEnd && f[n - 1]!.datum === t.jpEnd && s.jpYear! >= Number(t.jpEnd.slice(0, 4))",
+    "ersetze": "t.jpEnd && f[n - 1]!.datum === t.jpEnd || s.jpYear! >= Number(t.jpEnd.slice(0, 4))",
     "zeile": 22
    }
   ],
@@ -116,8 +116,8 @@
   "aenderungen": [
    {
     "datei": "pipeline/bau/folgen-buendel.ts",
-    "suche": "(s.jpYear ?? 0) >= Number(t.jpEnd.slice(0, 4))",
-    "ersetze": "(s.jpYear ?? 0) > Number(t.jpEnd.slice(0, 4))",
+    "suche": "s.jpYear! >= Number(t.jpEnd.slice(0, 4))",
+    "ersetze": "s.jpYear! > Number(t.jpEnd.slice(0, 4))",
     "zeile": 22
    }
   ],
@@ -130,24 +130,9 @@
   "aenderungen": [
    {
     "datei": "pipeline/bau/folgen-buendel.ts",
-    "suche": "(s.jpYear ?? 0) >= Number(t.jpEnd.slice(0, 4))",
-    "ersetze": "(s.jpYear ?? 0) < Number(t.jpEnd.slice(0, 4))",
+    "suche": "s.jpYear! >= Number(t.jpEnd.slice(0, 4))",
+    "ersetze": "s.jpYear! < Number(t.jpEnd.slice(0, 4))",
     "zeile": 22
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-buendel.ts"
-  ]
- },
- {
-  "name": "pipeline/bau/folgen-buendel.ts:22 Zahl 0 → 1",
-  "aenderungen": [
-   {
-    "datei": "pipeline/bau/folgen-buendel.ts",
-    "suche": "0",
-    "ersetze": "1",
-    "zeile": 22,
-    "nr": 1
    }
   ],
   "tests": [
@@ -246,7 +231,7 @@
     "suche": "0",
     "ersetze": "1",
     "zeile": 22,
-    "nr": 2
+    "nr": 1
    }
   ],
   "tests": [
@@ -317,7 +302,7 @@
     "suche": "0",
     "ersetze": "1",
     "zeile": 22,
-    "nr": 3
+    "nr": 2
    }
   ],
   "tests": [
@@ -593,27 +578,13 @@
   ]
  },
  {
-  "name": "pipeline/bau/folgen-buendel.ts:26 Anweisung → if (false)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/bau/folgen-buendel.ts",
-    "suche": "return undefined",
-    "ersetze": "{ if (false) return undefined }",
-    "zeile": 26
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-buendel.ts"
-  ]
- },
- {
-  "name": "pipeline/bau/folgen-buendel.ts:31 Parameter am Aufrufort entfernt titel.filter (1. von 1)",
+  "name": "pipeline/bau/folgen-buendel.ts:30 Parameter am Aufrufort entfernt titel.filter (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/bau/folgen-buendel.ts",
     "suche": "titel.filter((t) => t.franchiseId && t.episodes && !hatEintrag(t.id))",
     "ersetze": "titel.filter()",
-    "zeile": 31
+    "zeile": 30
    }
   ],
   "tests": [
@@ -621,13 +592,13 @@
   ]
  },
  {
-  "name": "pipeline/bau/folgen-buendel.ts:31 && → ||",
+  "name": "pipeline/bau/folgen-buendel.ts:30 && → ||",
   "aenderungen": [
    {
     "datei": "pipeline/bau/folgen-buendel.ts",
     "suche": "t.franchiseId && t.episodes && !hatEintrag(t.id)",
     "ersetze": "t.franchiseId && t.episodes || !hatEintrag(t.id)",
-    "zeile": 31
+    "zeile": 30
    }
   ],
   "tests": [
@@ -635,13 +606,13 @@
   ]
  },
  {
-  "name": "pipeline/bau/folgen-buendel.ts:31 && → ||",
+  "name": "pipeline/bau/folgen-buendel.ts:30 && → ||",
   "aenderungen": [
    {
     "datei": "pipeline/bau/folgen-buendel.ts",
     "suche": "t.franchiseId && t.episodes",
     "ersetze": "t.franchiseId || t.episodes",
-    "zeile": 31
+    "zeile": 30
    }
   ],
   "tests": [
@@ -649,12 +620,26 @@
   ]
  },
  {
-  "name": "pipeline/bau/folgen-buendel.ts:31 Parameter am Aufrufort entfernt hatEintrag (1. von 1)",
+  "name": "pipeline/bau/folgen-buendel.ts:30 Parameter am Aufrufort entfernt hatEintrag (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/bau/folgen-buendel.ts",
     "suche": "hatEintrag(t.id)",
     "ersetze": "hatEintrag()",
+    "zeile": 30
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-buendel.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/folgen-buendel.ts:31 Parameter am Aufrufort entfernt titel.flatMap (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/folgen-buendel.ts",
+    "suche": "titel.flatMap((t) => {\n    const f = eigen(t)\n    if (!f || f.length <= t.episodes! || f.some((x, i) => x.nr !== i + 1)) return []\n    const treffer = ohneEintrag.flatMap((s) => {\n      const a = s.franchiseId === t.franchiseId && s.episodes === f.length - t.episodes! ? anteile(t, s, f) : undefined\n      return a ? [{ t, s, a }] : []\n    })\n    return treffer.length === 1 ? treffer : []\n  })",
+    "ersetze": "titel.flatMap()",
     "zeile": 31
    }
   ],
@@ -663,12 +648,12 @@
   ]
  },
  {
-  "name": "pipeline/bau/folgen-buendel.ts:32 Parameter am Aufrufort entfernt titel.flatMap (1. von 1)",
+  "name": "pipeline/bau/folgen-buendel.ts:32 Parameter am Aufrufort entfernt eigen (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/bau/folgen-buendel.ts",
-    "suche": "titel.flatMap((t) => {\n    const f = t.franchiseId && t.episodes ? eigen(t) : undefined\n    if (!f || f.length <= t.episodes! || f.some((x, i) => x.nr !== i + 1)) return []\n    const treffer = ohneEintrag.flatMap((s) => {\n      const a = s.franchiseId === t.franchiseId && s.episodes === f.length - t.episodes! ? anteile(t, s, f) : undefined\n      return a ? [{ t, s, a }] : []\n    })\n    return treffer.length === 1 ? treffer : []\n  })",
-    "ersetze": "titel.flatMap()",
+    "suche": "eigen(t)",
+    "ersetze": "eigen()",
     "zeile": 32
    }
   ],
@@ -677,55 +662,13 @@
   ]
  },
  {
-  "name": "pipeline/bau/folgen-buendel.ts:33 ?: Zweige vertauscht",
-  "aenderungen": [
-   {
-    "datei": "pipeline/bau/folgen-buendel.ts",
-    "suche": "t.franchiseId && t.episodes ? eigen(t) : undefined",
-    "ersetze": "t.franchiseId && t.episodes ? undefined : eigen(t)",
-    "zeile": 33
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-buendel.ts"
-  ]
- },
- {
-  "name": "pipeline/bau/folgen-buendel.ts:33 && → ||",
-  "aenderungen": [
-   {
-    "datei": "pipeline/bau/folgen-buendel.ts",
-    "suche": "t.franchiseId && t.episodes",
-    "ersetze": "t.franchiseId || t.episodes",
-    "zeile": 33
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-buendel.ts"
-  ]
- },
- {
-  "name": "pipeline/bau/folgen-buendel.ts:33 Parameter am Aufrufort entfernt eigen (1. von 1)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/bau/folgen-buendel.ts",
-    "suche": "eigen(t)",
-    "ersetze": "eigen()",
-    "zeile": 33
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-buendel.ts"
-  ]
- },
- {
-  "name": "pipeline/bau/folgen-buendel.ts:34 || → &&",
+  "name": "pipeline/bau/folgen-buendel.ts:33 || → &&",
   "aenderungen": [
    {
     "datei": "pipeline/bau/folgen-buendel.ts",
     "suche": "!f || f.length <= t.episodes! || f.some((x, i) => x.nr !== i + 1)",
     "ersetze": "!f || f.length <= t.episodes! && f.some((x, i) => x.nr !== i + 1)",
-    "zeile": 34
+    "zeile": 33
    }
   ],
   "tests": [
@@ -733,13 +676,13 @@
   ]
  },
  {
-  "name": "pipeline/bau/folgen-buendel.ts:34 || → &&",
+  "name": "pipeline/bau/folgen-buendel.ts:33 || → &&",
   "aenderungen": [
    {
     "datei": "pipeline/bau/folgen-buendel.ts",
     "suche": "!f || f.length <= t.episodes!",
     "ersetze": "!f && f.length <= t.episodes!",
-    "zeile": 34
+    "zeile": 33
    }
   ],
   "tests": [
@@ -747,27 +690,28 @@
   ]
  },
  {
-  "name": "pipeline/bau/folgen-buendel.ts:34 <= → <",
+  "name": "pipeline/bau/folgen-buendel.ts:33 <= → <",
   "aenderungen": [
    {
     "datei": "pipeline/bau/folgen-buendel.ts",
     "suche": "f.length <= t.episodes!",
     "ersetze": "f.length < t.episodes!",
-    "zeile": 34
+    "zeile": 33
    }
   ],
   "tests": [
    "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-buendel.ts"
-  ]
+  ],
+  "gleichwertig": "Bei gleicher Länge sucht die Zeile einen Titel mit 0 Folgen; die Vorauswahl verlangt eine Folgenzahl, es findet sich keiner."
  },
  {
-  "name": "pipeline/bau/folgen-buendel.ts:34 <= → >",
+  "name": "pipeline/bau/folgen-buendel.ts:33 <= → >",
   "aenderungen": [
    {
     "datei": "pipeline/bau/folgen-buendel.ts",
     "suche": "f.length <= t.episodes!",
     "ersetze": "f.length > t.episodes!",
-    "zeile": 34
+    "zeile": 33
    }
   ],
   "tests": [
@@ -775,13 +719,13 @@
   ]
  },
  {
-  "name": "pipeline/bau/folgen-buendel.ts:34 Parameter am Aufrufort entfernt f.some (1. von 1)",
+  "name": "pipeline/bau/folgen-buendel.ts:33 Parameter am Aufrufort entfernt f.some (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/bau/folgen-buendel.ts",
     "suche": "f.some((x, i) => x.nr !== i + 1)",
     "ersetze": "f.some()",
-    "zeile": 34
+    "zeile": 33
    }
   ],
   "tests": [
@@ -789,13 +733,13 @@
   ]
  },
  {
-  "name": "pipeline/bau/folgen-buendel.ts:34 !== → ===",
+  "name": "pipeline/bau/folgen-buendel.ts:33 !== → ===",
   "aenderungen": [
    {
     "datei": "pipeline/bau/folgen-buendel.ts",
     "suche": "x.nr !== i + 1",
     "ersetze": "x.nr === i + 1",
-    "zeile": 34
+    "zeile": 33
    }
   ],
   "tests": [
@@ -803,12 +747,26 @@
   ]
  },
  {
-  "name": "pipeline/bau/folgen-buendel.ts:34 Zahl 1 → 0",
+  "name": "pipeline/bau/folgen-buendel.ts:33 Zahl 1 → 0",
   "aenderungen": [
    {
     "datei": "pipeline/bau/folgen-buendel.ts",
     "suche": "1",
     "ersetze": "0",
+    "zeile": 33
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-buendel.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/folgen-buendel.ts:34 Parameter am Aufrufort entfernt ohneEintrag.flatMap (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/folgen-buendel.ts",
+    "suche": "ohneEintrag.flatMap((s) => {\n      const a = s.franchiseId === t.franchiseId && s.episodes === f.length - t.episodes! ? anteile(t, s, f) : undefined\n      return a ? [{ t, s, a }] : []\n    })",
+    "ersetze": "ohneEintrag.flatMap()",
     "zeile": 34
    }
   ],
@@ -817,13 +775,181 @@
   ]
  },
  {
-  "name": "pipeline/bau/folgen-buendel.ts:35 Parameter am Aufrufort entfernt ohneEintrag.flatMap (1. von 1)",
+  "name": "pipeline/bau/folgen-buendel.ts:35 ?: Zweige vertauscht",
   "aenderungen": [
    {
     "datei": "pipeline/bau/folgen-buendel.ts",
-    "suche": "ohneEintrag.flatMap((s) => {\n      const a = s.franchiseId === t.franchiseId && s.episodes === f.length - t.episodes! ? anteile(t, s, f) : undefined\n      return a ? [{ t, s, a }] : []\n    })",
-    "ersetze": "ohneEintrag.flatMap()",
+    "suche": "s.franchiseId === t.franchiseId && s.episodes === f.length - t.episodes! ? anteile(t, s, f) : undefined",
+    "ersetze": "s.franchiseId === t.franchiseId && s.episodes === f.length - t.episodes! ? undefined : anteile(t, s, f)",
     "zeile": 35
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-buendel.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/folgen-buendel.ts:35 && → ||",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/folgen-buendel.ts",
+    "suche": "s.franchiseId === t.franchiseId && s.episodes === f.length - t.episodes!",
+    "ersetze": "s.franchiseId === t.franchiseId || s.episodes === f.length - t.episodes!",
+    "zeile": 35
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-buendel.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/folgen-buendel.ts:35 === → !==",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/folgen-buendel.ts",
+    "suche": "s.franchiseId === t.franchiseId",
+    "ersetze": "s.franchiseId !== t.franchiseId",
+    "zeile": 35
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-buendel.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/folgen-buendel.ts:35 === → !==",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/folgen-buendel.ts",
+    "suche": "s.episodes === f.length - t.episodes!",
+    "ersetze": "s.episodes !== f.length - t.episodes!",
+    "zeile": 35
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-buendel.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/folgen-buendel.ts:35 Argumente getauscht anteile",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/folgen-buendel.ts",
+    "suche": "anteile(t, s, f)",
+    "ersetze": "anteile(s, t, f)",
+    "zeile": 35
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-buendel.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/folgen-buendel.ts:35 Parameter am Aufrufort entfernt anteile (1. von 3)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/folgen-buendel.ts",
+    "suche": "anteile(t, s, f)",
+    "ersetze": "anteile(s, f)",
+    "zeile": 35
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-buendel.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/folgen-buendel.ts:35 Parameter am Aufrufort entfernt anteile (2. von 3)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/folgen-buendel.ts",
+    "suche": "anteile(t, s, f)",
+    "ersetze": "anteile(t, f)",
+    "zeile": 35
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-buendel.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/folgen-buendel.ts:35 Parameter am Aufrufort entfernt anteile (3. von 3)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/folgen-buendel.ts",
+    "suche": "anteile(t, s, f)",
+    "ersetze": "anteile(t, s)",
+    "zeile": 35
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-buendel.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/folgen-buendel.ts:35 Argument → Nachbar anteile (1. durch 2.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/folgen-buendel.ts",
+    "suche": "anteile(t, s, f)",
+    "ersetze": "anteile(s, s, f)",
+    "zeile": 35
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-buendel.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/folgen-buendel.ts:35 Argument → Nachbar anteile (2. durch 1.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/folgen-buendel.ts",
+    "suche": "anteile(t, s, f)",
+    "ersetze": "anteile(t, t, f)",
+    "zeile": 35
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-buendel.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/folgen-buendel.ts:35 Argument → Nachbar anteile (2. durch 3.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/folgen-buendel.ts",
+    "suche": "anteile(t, s, f)",
+    "ersetze": "anteile(t, f, f)",
+    "zeile": 35
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-buendel.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/folgen-buendel.ts:35 Argument → Nachbar anteile (3. durch 2.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/folgen-buendel.ts",
+    "suche": "anteile(t, s, f)",
+    "ersetze": "anteile(t, s, s)",
+    "zeile": 35
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-buendel.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/folgen-buendel.ts:36 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/folgen-buendel.ts",
+    "suche": "return a ? [{ t, s, a }] : []",
+    "ersetze": "{ if (false) return a ? [{ t, s, a }] : [] }",
+    "zeile": 36
    }
   ],
   "tests": [
@@ -835,191 +961,9 @@
   "aenderungen": [
    {
     "datei": "pipeline/bau/folgen-buendel.ts",
-    "suche": "s.franchiseId === t.franchiseId && s.episodes === f.length - t.episodes! ? anteile(t, s, f) : undefined",
-    "ersetze": "s.franchiseId === t.franchiseId && s.episodes === f.length - t.episodes! ? undefined : anteile(t, s, f)",
-    "zeile": 36
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-buendel.ts"
-  ]
- },
- {
-  "name": "pipeline/bau/folgen-buendel.ts:36 && → ||",
-  "aenderungen": [
-   {
-    "datei": "pipeline/bau/folgen-buendel.ts",
-    "suche": "s.franchiseId === t.franchiseId && s.episodes === f.length - t.episodes!",
-    "ersetze": "s.franchiseId === t.franchiseId || s.episodes === f.length - t.episodes!",
-    "zeile": 36
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-buendel.ts"
-  ]
- },
- {
-  "name": "pipeline/bau/folgen-buendel.ts:36 === → !==",
-  "aenderungen": [
-   {
-    "datei": "pipeline/bau/folgen-buendel.ts",
-    "suche": "s.franchiseId === t.franchiseId",
-    "ersetze": "s.franchiseId !== t.franchiseId",
-    "zeile": 36
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-buendel.ts"
-  ]
- },
- {
-  "name": "pipeline/bau/folgen-buendel.ts:36 === → !==",
-  "aenderungen": [
-   {
-    "datei": "pipeline/bau/folgen-buendel.ts",
-    "suche": "s.episodes === f.length - t.episodes!",
-    "ersetze": "s.episodes !== f.length - t.episodes!",
-    "zeile": 36
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-buendel.ts"
-  ]
- },
- {
-  "name": "pipeline/bau/folgen-buendel.ts:36 Argumente getauscht anteile",
-  "aenderungen": [
-   {
-    "datei": "pipeline/bau/folgen-buendel.ts",
-    "suche": "anteile(t, s, f)",
-    "ersetze": "anteile(s, t, f)",
-    "zeile": 36
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-buendel.ts"
-  ]
- },
- {
-  "name": "pipeline/bau/folgen-buendel.ts:36 Parameter am Aufrufort entfernt anteile (1. von 3)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/bau/folgen-buendel.ts",
-    "suche": "anteile(t, s, f)",
-    "ersetze": "anteile(s, f)",
-    "zeile": 36
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-buendel.ts"
-  ]
- },
- {
-  "name": "pipeline/bau/folgen-buendel.ts:36 Parameter am Aufrufort entfernt anteile (2. von 3)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/bau/folgen-buendel.ts",
-    "suche": "anteile(t, s, f)",
-    "ersetze": "anteile(t, f)",
-    "zeile": 36
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-buendel.ts"
-  ]
- },
- {
-  "name": "pipeline/bau/folgen-buendel.ts:36 Parameter am Aufrufort entfernt anteile (3. von 3)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/bau/folgen-buendel.ts",
-    "suche": "anteile(t, s, f)",
-    "ersetze": "anteile(t, s)",
-    "zeile": 36
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-buendel.ts"
-  ]
- },
- {
-  "name": "pipeline/bau/folgen-buendel.ts:36 Argument → Nachbar anteile (1. durch 2.)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/bau/folgen-buendel.ts",
-    "suche": "anteile(t, s, f)",
-    "ersetze": "anteile(s, s, f)",
-    "zeile": 36
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-buendel.ts"
-  ]
- },
- {
-  "name": "pipeline/bau/folgen-buendel.ts:36 Argument → Nachbar anteile (2. durch 1.)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/bau/folgen-buendel.ts",
-    "suche": "anteile(t, s, f)",
-    "ersetze": "anteile(t, t, f)",
-    "zeile": 36
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-buendel.ts"
-  ]
- },
- {
-  "name": "pipeline/bau/folgen-buendel.ts:36 Argument → Nachbar anteile (2. durch 3.)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/bau/folgen-buendel.ts",
-    "suche": "anteile(t, s, f)",
-    "ersetze": "anteile(t, f, f)",
-    "zeile": 36
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-buendel.ts"
-  ]
- },
- {
-  "name": "pipeline/bau/folgen-buendel.ts:36 Argument → Nachbar anteile (3. durch 2.)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/bau/folgen-buendel.ts",
-    "suche": "anteile(t, s, f)",
-    "ersetze": "anteile(t, s, s)",
-    "zeile": 36
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-buendel.ts"
-  ]
- },
- {
-  "name": "pipeline/bau/folgen-buendel.ts:37 Anweisung → if (false)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/bau/folgen-buendel.ts",
-    "suche": "return a ? [{ t, s, a }] : []",
-    "ersetze": "{ if (false) return a ? [{ t, s, a }] : [] }",
-    "zeile": 37
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-buendel.ts"
-  ]
- },
- {
-  "name": "pipeline/bau/folgen-buendel.ts:37 ?: Zweige vertauscht",
-  "aenderungen": [
-   {
-    "datei": "pipeline/bau/folgen-buendel.ts",
     "suche": "a ? [{ t, s, a }] : []",
     "ersetze": "a ? [] : [{ t, s, a }]",
-    "zeile": 37
+    "zeile": 36
    }
   ],
   "tests": [
@@ -1027,13 +971,13 @@
   ]
  },
  {
-  "name": "pipeline/bau/folgen-buendel.ts:37 Objekt-Eigenschaft entfernt t",
+  "name": "pipeline/bau/folgen-buendel.ts:36 Objekt-Eigenschaft entfernt t",
   "aenderungen": [
    {
     "datei": "pipeline/bau/folgen-buendel.ts",
     "suche": "t",
     "ersetze": "...{}",
-    "zeile": 37,
+    "zeile": 36,
     "nr": 2
    }
   ],
@@ -1042,13 +986,13 @@
   ]
  },
  {
-  "name": "pipeline/bau/folgen-buendel.ts:37 Objekt-Eigenschaft entfernt s",
+  "name": "pipeline/bau/folgen-buendel.ts:36 Objekt-Eigenschaft entfernt s",
   "aenderungen": [
    {
     "datei": "pipeline/bau/folgen-buendel.ts",
     "suche": "s",
     "ersetze": "...{}",
-    "zeile": 37
+    "zeile": 36
    }
   ],
   "tests": [
@@ -1056,13 +1000,13 @@
   ]
  },
  {
-  "name": "pipeline/bau/folgen-buendel.ts:37 Objekt-Eigenschaft entfernt a",
+  "name": "pipeline/bau/folgen-buendel.ts:36 Objekt-Eigenschaft entfernt a",
   "aenderungen": [
    {
     "datei": "pipeline/bau/folgen-buendel.ts",
     "suche": "a",
     "ersetze": "...{}",
-    "zeile": 37,
+    "zeile": 36,
     "nr": 2
    }
   ],
@@ -1071,13 +1015,13 @@
   ]
  },
  {
-  "name": "pipeline/bau/folgen-buendel.ts:39 Anweisung → if (false)",
+  "name": "pipeline/bau/folgen-buendel.ts:38 Anweisung → if (false)",
   "aenderungen": [
    {
     "datei": "pipeline/bau/folgen-buendel.ts",
     "suche": "return treffer.length === 1 ? treffer : []",
     "ersetze": "{ if (false) return treffer.length === 1 ? treffer : [] }",
-    "zeile": 39
+    "zeile": 38
    }
   ],
   "tests": [
@@ -1085,13 +1029,13 @@
   ]
  },
  {
-  "name": "pipeline/bau/folgen-buendel.ts:39 ?: Zweige vertauscht",
+  "name": "pipeline/bau/folgen-buendel.ts:38 ?: Zweige vertauscht",
   "aenderungen": [
    {
     "datei": "pipeline/bau/folgen-buendel.ts",
     "suche": "treffer.length === 1 ? treffer : []",
     "ersetze": "treffer.length === 1 ? [] : treffer",
-    "zeile": 39
+    "zeile": 38
    }
   ],
   "tests": [
@@ -1099,13 +1043,13 @@
   ]
  },
  {
-  "name": "pipeline/bau/folgen-buendel.ts:39 === → !==",
+  "name": "pipeline/bau/folgen-buendel.ts:38 === → !==",
   "aenderungen": [
    {
     "datei": "pipeline/bau/folgen-buendel.ts",
     "suche": "treffer.length === 1",
     "ersetze": "treffer.length !== 1",
-    "zeile": 39
+    "zeile": 38
    }
   ],
   "tests": [
@@ -1113,13 +1057,13 @@
   ]
  },
  {
-  "name": "pipeline/bau/folgen-buendel.ts:39 Zahl 1 → 0",
+  "name": "pipeline/bau/folgen-buendel.ts:38 Zahl 1 → 0",
   "aenderungen": [
    {
     "datei": "pipeline/bau/folgen-buendel.ts",
     "suche": "1",
     "ersetze": "0",
-    "zeile": 39
+    "zeile": 38
    }
   ],
   "tests": [
@@ -1127,13 +1071,13 @@
   ]
  },
  {
-  "name": "pipeline/bau/folgen-buendel.ts:42 Parameter am Aufrufort entfernt funde.filter (1. von 1)",
+  "name": "pipeline/bau/folgen-buendel.ts:41 Parameter am Aufrufort entfernt funde.filter (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/bau/folgen-buendel.ts",
     "suche": "funde.filter((x) => funde.filter((y) => y.s.id === x.s.id).length === 1)",
     "ersetze": "funde.filter()",
-    "zeile": 42
+    "zeile": 41
    }
   ],
   "tests": [
@@ -1141,13 +1085,13 @@
   ]
  },
  {
-  "name": "pipeline/bau/folgen-buendel.ts:42 === → !==",
+  "name": "pipeline/bau/folgen-buendel.ts:41 === → !==",
   "aenderungen": [
    {
     "datei": "pipeline/bau/folgen-buendel.ts",
     "suche": "funde.filter((y) => y.s.id === x.s.id).length === 1",
     "ersetze": "funde.filter((y) => y.s.id === x.s.id).length !== 1",
-    "zeile": 42
+    "zeile": 41
    }
   ],
   "tests": [
@@ -1155,12 +1099,54 @@
   ]
  },
  {
-  "name": "pipeline/bau/folgen-buendel.ts:42 Parameter am Aufrufort entfernt funde.filter (1. von 1)",
+  "name": "pipeline/bau/folgen-buendel.ts:41 Parameter am Aufrufort entfernt funde.filter (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/bau/folgen-buendel.ts",
     "suche": "funde.filter((y) => y.s.id === x.s.id)",
     "ersetze": "funde.filter()",
+    "zeile": 41
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-buendel.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/folgen-buendel.ts:41 === → !==",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/folgen-buendel.ts",
+    "suche": "y.s.id === x.s.id",
+    "ersetze": "y.s.id !== x.s.id",
+    "zeile": 41
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-buendel.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/folgen-buendel.ts:41 Zahl 1 → 0",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/folgen-buendel.ts",
+    "suche": "1",
+    "ersetze": "0",
+    "zeile": 41
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-buendel.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/folgen-buendel.ts:42 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/folgen-buendel.ts",
+    "suche": "return new Map(einmalig.flatMap(({ t, s, a }): [number, F[]][] => [[t.id, a[0]], [s.id, a[1]]]))",
+    "ersetze": "{ if (false) return new Map(einmalig.flatMap(({ t, s, a }): [number, F[]][] => [[t.id, a[0]], [s.id, a[1]]])) }",
     "zeile": 42
    }
   ],
@@ -1169,12 +1155,40 @@
   ]
  },
  {
-  "name": "pipeline/bau/folgen-buendel.ts:42 === → !==",
+  "name": "pipeline/bau/folgen-buendel.ts:42 Parameter am Aufrufort entfernt Map (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/bau/folgen-buendel.ts",
-    "suche": "y.s.id === x.s.id",
-    "ersetze": "y.s.id !== x.s.id",
+    "suche": "new Map(einmalig.flatMap(({ t, s, a }): [number, F[]][] => [[t.id, a[0]], [s.id, a[1]]]))",
+    "ersetze": "new Map()",
+    "zeile": 42
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-buendel.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/folgen-buendel.ts:42 Parameter am Aufrufort entfernt einmalig.flatMap (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/folgen-buendel.ts",
+    "suche": "einmalig.flatMap(({ t, s, a }): [number, F[]][] => [[t.id, a[0]], [s.id, a[1]]])",
+    "ersetze": "einmalig.flatMap()",
+    "zeile": 42
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-buendel.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/folgen-buendel.ts:42 Zahl 0 → 1",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/folgen-buendel.ts",
+    "suche": "0",
+    "ersetze": "1",
     "zeile": 42
    }
   ],
@@ -1190,76 +1204,6 @@
     "suche": "1",
     "ersetze": "0",
     "zeile": 42
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-buendel.ts"
-  ]
- },
- {
-  "name": "pipeline/bau/folgen-buendel.ts:43 Anweisung → if (false)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/bau/folgen-buendel.ts",
-    "suche": "return new Map(einmalig.flatMap(({ t, s, a }): [number, F[]][] => [[t.id, a[0]], [s.id, a[1]]]))",
-    "ersetze": "{ if (false) return new Map(einmalig.flatMap(({ t, s, a }): [number, F[]][] => [[t.id, a[0]], [s.id, a[1]]])) }",
-    "zeile": 43
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-buendel.ts"
-  ]
- },
- {
-  "name": "pipeline/bau/folgen-buendel.ts:43 Parameter am Aufrufort entfernt Map (1. von 1)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/bau/folgen-buendel.ts",
-    "suche": "new Map(einmalig.flatMap(({ t, s, a }): [number, F[]][] => [[t.id, a[0]], [s.id, a[1]]]))",
-    "ersetze": "new Map()",
-    "zeile": 43
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-buendel.ts"
-  ]
- },
- {
-  "name": "pipeline/bau/folgen-buendel.ts:43 Parameter am Aufrufort entfernt einmalig.flatMap (1. von 1)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/bau/folgen-buendel.ts",
-    "suche": "einmalig.flatMap(({ t, s, a }): [number, F[]][] => [[t.id, a[0]], [s.id, a[1]]])",
-    "ersetze": "einmalig.flatMap()",
-    "zeile": 43
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-buendel.ts"
-  ]
- },
- {
-  "name": "pipeline/bau/folgen-buendel.ts:43 Zahl 0 → 1",
-  "aenderungen": [
-   {
-    "datei": "pipeline/bau/folgen-buendel.ts",
-    "suche": "0",
-    "ersetze": "1",
-    "zeile": 43
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-buendel.ts"
-  ]
- },
- {
-  "name": "pipeline/bau/folgen-buendel.ts:43 Zahl 1 → 0",
-  "aenderungen": [
-   {
-    "datei": "pipeline/bau/folgen-buendel.ts",
-    "suche": "1",
-    "ersetze": "0",
-    "zeile": 43
    }
   ],
   "tests": [
@@ -1292,7 +1236,8 @@
   ],
   "tests": [
    "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-erschienen-je-weg.ts"
-  ]
+  ],
+  "gleichwertig": "Math.min ist vertauschbar, beide Reihenfolgen liefern denselben Wert."
  },
  {
   "name": "pipeline/bau/folgen-erschienen-je-weg.ts:15 Parameter am Aufrufort entfernt Math.min (1. von 2)",

@@ -11,6 +11,8 @@ import { anisearchKatalogPaare } from '../lib/anisearch-katalog-ids.ts'
 import { slugify } from '../lib/util.ts'
 import { aufgenommeneSeiten } from '../lib/anisearch-aufgenommen.ts'
 import { genreLueckenText, genresAusAnisearch } from '../lib/anisearch-genres.ts'
+import { ohneUnbekanntes, spaetesterTag } from '../lib/start-tag.ts'
+import { startAussteht } from '../lib/synchro-widerspruch.ts'
 
 /**
  * **Titel, die nur bei aniSearch stehen** (Daniel, 06.10.2026: „wir nehmen alle Kennungen von aniSearch und tragen alle Titel so ein, wie
@@ -101,7 +103,7 @@ export function dubNurHinterToggle(hauptbestand: Set<number>, heute: string, aus
   for (const [seite, titel] of Object.entries(aufgenommen)) anilistIds.set(Number(seite), [...(anilistIds.get(Number(seite)) ?? []), titel])
   return Object.entries(eintraege)
     .filter(([schluessel, e]) => {
-      if (!mitDeutsch(e.dub) || (e.von && e.von > heute)) return false
+      if (!mitDeutsch(e.dub) || (e.von && spaetesterTag(e.von) > heute)) return false
       const kennungen = [ANISEARCH_ID_BASIS + Number(schluessel), ...(anilistIds.get(Number(schluessel)) ?? [])]
       /* Geplanter Dub (`p`) bei einem Titel, dessen Ankündigung oder japanischer Start noch aussteht, ist der dokumentierte Grund (AniList-Start und aniSearch-Start weichen um Tage ab). */
       return !kennungen.some((id) => hauptbestand.has(id) || ausgenommen.has(id) || (e.dub === 'p' && angekuendigt.has(id)))
@@ -112,13 +114,16 @@ export function dubNurHinterToggle(hauptbestand: Set<number>, heute: string, aus
 /**
  * Für den Verlust-Riegel des Baus: die umgezogenen Eigenkennungen (Lauf 37730481739, 37735573290: acht Titel mit abgebrochenem Dub, 2908 → 2930). Nachfolger hinter dem Toggle
  * zählt auch der AniList-Katalog. **Bricht ab**, wenn ein Eintrag mit vertontem oder abgebrochenem Deutsch (d/c) weder im Hauptbestand steht
- * noch einen dokumentierten Grund hat (noch nicht gestartet, Handurteil „keine Synchro"). Ein geplanter Dub (p) ohne Grund (auch `angekuendigt` zählt) wird gemeldet,
+ * noch einen dokumentierten Grund hat (noch nicht gestartet, laut aniSearch oder laut AniList am Träger, Handurteil „keine Synchro"). Ein geplanter Dub (p) ohne Grund (auch `angekuendigt` zählt) wird gemeldet,
  * nicht hart geprüft: Er kann seit Jahren offen sein (Servamp-Film 2018).
  */
 export function anisearchUmgezogenInBestand(hauptbestand: Set<number>, hinterToggle: Set<number>, angekuendigt: Set<number> = new Set(), zurueck: number[] = ladeQuarantaene().map((e) => e.titleId), eintraege: Record<string, Eintrag> = alle(), zuordnung: Zuordnung = zuordnungen()): Set<number> {
   const katalog = ladeKatalogEintraege()
+  const heute = todayIso()
+  /* aniSearch kennt oft nur Jahr oder Monat, AniList den Tag (18939: „2027-02-00“ gegen 04.02.2027): Es gilt, was den Träger hinter den Toggle legt. */
+  const vorStart = katalog.filter((e) => hinterToggle.has(e.id) && startAussteht({ jpStart: e.start ?? undefined, jpStatus: e.status ?? undefined }, heute)).map((e) => e.id)
   /* Ein zurückgestellter Titel (Quarantäne) fehlt mit Grund im Hauptbestand; sonst bräche jeder Neubau ab, dessen Titel eine aniSearch-Seite mit Deutsch trägt (Lauf 48669247112: Titel 199112 ↔ Seite 20905). */
-  const abseits = dubNurHinterToggle(hauptbestand, todayIso(), new Set([...ohneSynchroVonHand(), ...zurueck]), zuordnung, eintraege, angekuendigt)
+  const abseits = dubNurHinterToggle(hauptbestand, heute, new Set([...ohneSynchroVonHand(), ...zurueck, ...vorStart]), zuordnung, eintraege, angekuendigt)
   const hart = abseits.filter((id) => eintraege[id]?.dub !== 'p')
   if (hart.length) throw new Error(`${hart.length} aniSearch-Einträge mit vertontem oder abgebrochenem Deutsch (d/c) stehen nicht im Hauptbestand und haben keinen Grund: ${hart.slice(0, 10).join(', ')}`)
   if (abseits.length > hart.length) warn(`${abseits.length - hart.length} aniSearch-Einträge mit geplantem Deutsch (p) stehen nicht im Hauptbestand: ${abseits.filter((id) => !hart.includes(id)).slice(0, 10).join(', ')}`)
@@ -209,7 +214,7 @@ export function ergaenzeAnisearchTitel(titles: Map<number, Title>, jpStart: Map<
       ...(e.dub !== '-' && e.dub !== 'p' ? { deErstausgabe: erstausgabeAus(e) } : {}),
     } as Title)
     if (e.von) {
-      jpStart.set(id, e.von)
+      jpStart.set(id, spaetesterTag(e.von))
       jpStartAnzeige.set(id, e.von)
     }
     neu++
@@ -217,6 +222,16 @@ export function ergaenzeAnisearchTitel(titles: Map<number, Title>, jpStart: Map<
   erstausgabeUebernehmen(titles)
   if (neu) log(`${neu} Titel nur bei aniSearch ergänzt (${anisearchNurKatalog().size} davon ohne Deutsch, nur im Katalog); ${[...vergeben].filter((a) => String(a) in alle()).length} Einträge entfallen, weil ein AniList-Titel ihre Kennung trägt; ${genreLueckenText(genreLuecken)}`)
   return neu
+}
+
+/**
+ * Der noch ausstehende japanische Start einer eigenen Zeile mit vertontem oder abgebrochenem Deutsch, so genau wie aniSearch ihn nennt; sonst leer. Ihn trägt die Zeile
+ * hinter dem Toggle (`schreibeOhneSynchro`), sonst hielten DD-06 und die Bestandswache den Start für erfolgt (`startAussteht`).
+ */
+export function ausstehenderStart(id: number, heute: string): Pick<Title, 'jpStart'> {
+  const e = alle()[String(id - ANISEARCH_ID_BASIS)]
+  if (!e?.von || (e.dub !== 'd' && e.dub !== 'c') || spaetesterTag(e.von) <= heute) return {}
+  return { jpStart: ohneUnbekanntes(e.von) }
 }
 
 /** Reihen-Kanten: Ein aniSearch-Titel gehört zur Reihe des Titels, der seine MAL-Kennung trägt. */

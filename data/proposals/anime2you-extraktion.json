@@ -4483,7 +4483,16 @@
       "vorschlaege": 0,
       "grund": "nur japanischer Markt (Fast-Food-Aktion)"
     },
+    "1089414": {
+      "am": "2026-12-25",
+      "vorschlaege": 1
+    },
     "1089433": {
+      "am": "2026-12-25",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
+    "1089557": {
       "am": "2026-12-25",
       "vorschlaege": 0,
       "uebersprungen": "kein Deutschland-Bezug"
@@ -32708,6 +32717,27 @@
       "artikelId": "1089249",
       "artikel": "Disney+ kündigt vier Anime-Neuzugänge für Januar 2027 an",
       "quelle": "https://www.anime2you.de/news/1089249/disney-plus-vier-januar-2027-neuzugaenge/",
+      "veroeffentlicht": "2026-12-25",
+      "gelesenAm": "2026-12-25"
+    },
+    {
+      "titel": "Das letzte Einhorn",
+      "zitat": "Der rund 90-minütige Fantasy-Film »Das letzte Einhorn«, der an Heiligabend um 18:25 Uhr sowie am heutigen Morgen um 06:45 Uhr auf RTL ZWEI zu sehen war, steht ab sofort bei RTL+ auf Abruf zur Verfügung.",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "rtlplus",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "RTL+",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1089414",
+      "artikel": "Weihnachtsklassiker »Das letzte Einhorn« ab sofort auf RTL+ verfügbar",
+      "quelle": "https://www.anime2you.de/news/1089414/das-letzte-einhorn-auf-rtl-plus/",
       "veroeffentlicht": "2026-12-25",
       "gelesenAm": "2026-12-25"
     }

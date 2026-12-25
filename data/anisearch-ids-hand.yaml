@@ -214,13 +214,15 @@
 194872: 20712
 # Dangerous Jii-san Ja (OVA), MAL 14631 = 8063, gleicher Start 27.07.2012; die Seite hing an der Fernsehfassung 18601 (dort verworfen).
 14631: 8063
-# Shimajirou: Miracle-jima no Nanairo Carnation, MAL 54268 = 18807; aniSearch führt den japanischen Titel als Synonym der chinesischen Fassung (Start China 2021, Japan 2024).
+# Shimajirou: Miracle-jima no Nanairo Carnation, MAL 54268 = 18807; aniSearch führt den japanischen Titel als Synonym der chinesischen Fassung (Start China 24.07.2021, Japan 08.03.2024: die Jahre sind die zweier Länder, nicht die zweier Filme).
 172976: 18807
 
 # Dubletten (25.12.2026): gleicher Originaltitel und gleicher Start; die aniSearch-Zeile stand als zweiter Titel daneben.
-# Pero Pero Sparkles (10.01.2027; aniSearch nennt noch kein Datum)
-219505: 21937
 # Kuang Wang 2 (08.10.2026)
 219034: 22008
 # Sylvanian Families: Freya no Colorful Everyday (01.10.2026, 12 Folgen)
 218942: 22016
+
+# Dublette ohne belegten Start: aniSearch nennt zu 21937 kein Jahr und kein Datum (AniList: 10.01.2027).
+# Beleg ist der zeichengleiche Originaltitel „ペロペロ★スパ～クルズ“ (Seite 12 Folgen, TV); eine andere Seite mit diesem Titel gibt es nicht.
+219505: 21937

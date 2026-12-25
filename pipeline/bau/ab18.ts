@@ -33,7 +33,8 @@ export function ab18Kennungen(medien: Medium[], eintraege: Record<string, Eintra
 
 /** Vor den aniSearch-Zeilen: meldet die Paare und die Bildsperre an. */
 export function bereiteAb18Vor(medien: (AniListMedia | undefined)[]): void {
-  const echte = medien.filter((m): m is AniListMedia => Boolean(m?.id))
+  /* MyDubList und by-id überschneiden sich: jede Kennung nur einmal paaren. */
+  const echte = [...new Map(medien.flatMap((m) => (m?.id ? [[m.id, m] as const] : []))).values()]
   const paare = ab18Paare(echte, alle())
   setzeZusatzPaare(paare)
   const gesperrt = setzeAb18Sperre(ab18Kennungen(echte, alle(), ladeKatalogEintraege()))

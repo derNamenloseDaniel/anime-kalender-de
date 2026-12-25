@@ -25,5 +25,5 @@
   {"name":"07-adn.ts:301 offener Termin legt dub-Weg an","aenderungen":[{"datei":"pipeline/bau/07-adn.ts","zeile":301,"suche":"if (title && !offen && first.date","ersetze":"if (title && first.date"}],"tests":["npx tsx pipeline/check-adn-ungeklaert.ts"]},
   {"name":"fetch-adn.ts:150 Abruf merkt nichts","aenderungen":[{"datei":"pipeline/fetch-adn.ts","zeile":150,"suche":"const sprung = wechsel ? merkeWechsel(showId, wechsel, ROOT) : []","ersetze":"const sprung: number[] = []"}],"tests":["npx tsx pipeline/check-adn-ungeklaert.ts"]},
   {"name":"fetch-adn.ts:153 Sprung bleibt grün","aenderungen":[{"datei":"pipeline/fetch-adn.ts","zeile":153,"suche":"    process.exitCode = 1\n  }\n  return true","ersetze":"  }\n  return true"}],"tests":["npx tsx pipeline/check-adn-ungeklaert.ts"]},
-  {"name":"quellen-liste.sh:113 Datei nicht geliefert","aenderungen":[{"datei":"tools/quellen-liste.sh","zeile":113,"suche":"  data/adn-ungeklaert.json\n","ersetze":""}],"tests":["npx tsx pipeline/check-adn-ungeklaert.ts"]}
+  {"name":"quellen-liste.sh:115 Datei nicht geliefert","aenderungen":[{"datei":"tools/quellen-liste.sh","zeile":115,"suche":"  data/adn-ungeklaert.json\n","ersetze":""}],"tests":["npx tsx pipeline/check-adn-ungeklaert.ts"]}
 ]

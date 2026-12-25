@@ -19,6 +19,7 @@ function pruefe(name: string, ist: unknown, soll: unknown): void {
 }
 
 const DISC = '2024-03-01'
+const UEBERNAECHSTE = '2026-01-10'
 /** Wochentakt: `n` Folgen ab `ab`; `zugabe` ist der Tag einer Sonderfolge danach. */
 type Block = { name: string; ab: string; n: number; zugabe?: string }
 type Disc = { edition: string; datum: string; ton?: string[] }
@@ -29,7 +30,7 @@ type Fall = {
   episodes?: number
   japan?: string
   jpEnd?: string
-  /** Japanischer Start der nächsten Staffel derselben Crunchyroll-Serie. */
+  /** Japanischer Start der nächsten Staffel derselben Crunchyroll-Serie; eine übernächste (`UEBERNAECHSTE`) kommt immer dazu. */
   naechste?: string
   /** Folgen dieser nächsten Staffel; sonst so viele wie der Titel. */
   naechsteFolgen?: number
@@ -63,6 +64,7 @@ const FAELLE: Fall[] = [
   { name: 'die Staffelnummer passt, Beginn nach dem Start der nächsten Staffel: kein Tag', von: undefined, naechste: '2023-10-01', titel: 'Kulisse Staffel 2', bloecke: [{ name: 'Season 2', ab: '2023-12-01', n: 12 }] },
   { name: 'der eigene Block kam nach der Disc, Staffel 1 davor (Demon Lord Ω): der Disc-Tag bleibt', von: DISC, titel: 'Kulisse Omega', bloecke: [{ name: 'Kulisse', ab: '2023-10-21', n: 12 }, { name: 'Kulisse Omega', ab: '2024-11-21', n: 12 }] },
   { name: 'der Block trägt eine andere Staffelnummer als der Titel, dessen Block kam nach der Disc: der Disc-Tag bleibt', von: DISC, titel: 'Kulisse Staffel 2', bloecke: [{ name: 'Season 1', ab: '2023-10-21', n: 12 }, { name: 'Season 2', ab: '2024-11-21', n: 12 }] },
+  { name: 'der Block ohne Nummer heißt wie die Reihe, der eigene kam nach der Disc: der Disc-Tag bleibt', von: DISC, titel: 'Kulisse Staffel 2', bloecke: [{ name: 'Kulisse', ab: '2023-10-21', n: 12 }, { name: 'Season 2', ab: '2024-11-21', n: 12 }] },
   { name: 'eine Folge zu wenig: der Disc-Tag bleibt', von: DISC, bloecke: [{ ...EIGEN, n: 11 }] },
   { name: 'zwei Cours und eine Sonderfolge in einem Block (25): kein Tag', von: undefined, bloecke: [{ ...EIGEN, n: 25 }] },
   { name: 'mehr als zwei Cours und eine Folge (26): anderer Block, der Disc-Tag bleibt', von: DISC, bloecke: [{ ...EIGEN, n: 26 }] },
@@ -118,7 +120,7 @@ function schreibeKulisse(): void {
       { language: 'Japanisch', released: deutschTag(f.japan ?? '2022-10-01') },
       { language: 'Deutsch', released: `${deutschTag(f.japan ?? '2022-10-01')} - 17.12.2022`, publisher: ['Crunchyroll', 'KSM Anime'], dubbed: true },
     ] } })),
-    ...Object.fromEntries(FAELLE.flatMap((f, i) => (f.naechste ? [[kennung(i) + 200, blockJapan(f.naechste)]] : []))),
+    ...Object.fromEntries(FAELLE.flatMap((f, i) => (f.naechste ? [[kennung(i) + 200, blockJapan(f.naechste)], [kennung(i) + 400, blockJapan(UEBERNAECHSTE)]] : []))),
   })
   const discs = (f: Fall): Disc[] => f.discs ?? [{ edition: 'Kulisse - Vol. 2/2', datum: '2024-05-01' }, { edition: 'Kulisse - Vol. 1/2', datum: DISC }]
   const nummer = (i: number, k: number): number => 5000 + i * 10 + k
@@ -146,7 +148,7 @@ function baueWelt(): Welt {
   })
   const titles = FAELLE.flatMap((f, i) => [
     titel(kennung(i), i, f, f.jpEnd === '' ? {} : { jpEnd: f.jpEnd ?? '2022-12-17' }),
-    ...(f.naechste ? [titel(kennung(i) + 200, i, { ...f, titel: 'Kulisse Staffel 9', episodes: f.naechsteFolgen ?? f.episodes }, {})] : []),
+    ...(f.naechste ? [titel(kennung(i) + 200, i, { ...f, titel: 'Kulisse Staffel 9', episodes: f.naechsteFolgen ?? f.episodes }, {}), titel(kennung(i) + 400, i, { ...f, titel: 'Kulisse Staffel 10' }, {})] : []),
   ])
   const termin = (id: number, { tag, sprache }: { tag: string; sprache?: string }) =>
     ({ slug: `k-${id}-${tag}`, titleId: id, platform: 'adn', releaseType: 'batch', sources: [], schedule: { firstEpisodeDate: tag }, ...(sprache ? { sprache } : {}) })
@@ -180,7 +182,7 @@ try {
   console.log('\nDie Synchro-Phase reicht Crunchyrolls Folgentage durch')
   const { pruefeSynchroJePlattform } = await import('./bau/09-synchro.ts')
   const phase = baueWelt()
-  pruefeSynchroJePlattform({
+  const ergebnis = pruefeSynchroJePlattform({
     ...phase,
     crBySeriesId: new Map(),
     tmdbMehrdeutig: new Set(),
@@ -196,6 +198,7 @@ try {
     schreibWurzel: wurzel,
   } as never)
   /* Der eigene Block steht hier zwischen zwei anderen, die Terminableitung verwirft die Serie („Blöcke und Titel verschieden viele“). */
+  pruefe('die Phase gibt Belege, Linkprüfung und Tonspuren weiter', [ergebnis.motnBelege, ergebnis.motnTon instanceof Set, ergebnis.checksJePlattform instanceof Map, typeof ergebnis.lautPruefungTot], [0, true, true, 'function'])
   const mitte = FAELLE.findIndex((f) => f.name.startsWith('der eigene Block neben'))
   pruefe('verworfene Serie: kein Disc-Tag', phase.titles.get(kennung(mitte))?.deErstausgabe?.von, undefined)
   pruefe('ohne Folgentage: der Disc-Tag', phase.titles.get(kennung(1))?.deErstausgabe?.von, DISC)

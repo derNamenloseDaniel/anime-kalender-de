@@ -18,7 +18,7 @@ const fehlt = (t: LueckenTreffer, angekuendigt: boolean, bekannt = leer): boolea
 
 console.log('Cartoon-Lücke:')
 pruefe('293357 ohne Bestandseintrag wird gemeldet', fehlt(miraculous, true))
-pruefe('Mit Eintrag in data/cartoons.json nicht mehr', !fehlt(miraculous, true, { tmdbIds: new Set([293357]), namen: new Set() }))
+pruefe('Mit Eintrag im Cartoon-Bestand nicht mehr', !fehlt(miraculous, true, { tmdbIds: new Set([293357]), namen: new Set() }))
 pruefe('Ein gleichnamiger Anime-Titel deckt den Treffer', !fehlt(miraculous, true, { tmdbIds: new Set(), namen: new Set(['miraculous stellar force']) }))
 pruefe('Ein kyrillischer Name wird nicht durch einen leeren Schlüssel gedeckt', fehlt({ id: 1, original_language: 'ru', name: 'Смешарики', first_air_date: '2004-01-01' }, false, { tmdbIds: new Set(), namen: new Set(['']) }))
 pruefe('Japanisch ist benannt ausgeschlossen', !fehlt({ id: 2, original_language: 'ja' }, false))

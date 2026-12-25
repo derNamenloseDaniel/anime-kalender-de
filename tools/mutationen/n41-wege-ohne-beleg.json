@@ -1,0 +1,380 @@
+[
+ {
+  "name": "Trailer zählt als Folge",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-sprachen.ts",
+    "suche": "keineFolge(video) ? 'vorschau'",
+    "ersetze": "false ? 'vorschau'",
+    "zeile": 144
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-beleg-art-lader.ts"
+  ]
+ },
+ {
+  "name": "OVA-Art verdreht",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-sprachen.ts",
+    "suche": "video.type !== 'EPS'",
+    "ersetze": "video.type === 'EPS'",
+    "zeile": 144
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-beleg-art-lader.ts"
+  ]
+ },
+ {
+  "name": "Eingrenzung zaehlt ignoriert",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-sprachen.ts",
+    "suche": ".filter(eng.zaehlt ?? (() => true))",
+    "ersetze": "",
+    "zeile": 396
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-beleg-art-lader.ts"
+  ]
+ },
+ {
+  "name": "Staffel aus der Zuordnung ignoriert",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-sprachen.ts",
+    "suche": " ?? eng.staffel",
+    "ersetze": "",
+    "zeile": 397
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-beleg-art-lader.ts"
+  ]
+ },
+ {
+  "name": "TV-Titel nicht als Serie erkannt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/beleg-art-laden.ts",
+    "suche": "startsWith('TV')",
+    "ersetze": "startsWith('OVA')",
+    "zeile": 39
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-beleg-art-lader.ts"
+  ]
+ },
+ {
+  "name": "Trailer zaehlen beim Film mit",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/beleg-art-laden.ts",
+    "suche": "f.beiwerk !== 'vorschau' && ",
+    "ersetze": "",
+    "zeile": 40
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-beleg-art-lader.ts"
+  ]
+ },
+ {
+  "name": "OVA fällt auch beim OVA-Titel weg",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/beleg-art-laden.ts",
+    "suche": "!(serie && f.beiwerk)",
+    "ersetze": "!f.beiwerk",
+    "zeile": 40
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-beleg-art-lader.ts"
+  ]
+ },
+ {
+  "name": "Lader reicht keine Staffel durch",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/beleg-art-laden.ts",
+    "suche": "staffel: staffeln[titleId]",
+    "ersetze": "staffel: undefined",
+    "zeile": 40
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-beleg-art-lader.ts"
+  ]
+ },
+ {
+  "name": "YouTube ohne deutschen Ton zählt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/beleg-art.ts",
+    "suche": "b.audioDeutsch === true && ",
+    "ersetze": "",
+    "zeile": 186
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-beleg-art-lader.ts"
+  ]
+ },
+ {
+  "name": "fremde Fassung zählt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/beleg-art.ts",
+    "suche": "!b.andereFassung && ",
+    "ersetze": "",
+    "zeile": 186
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-beleg-art-lader.ts"
+  ]
+ },
+ {
+  "name": "Trailer zählt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/beleg-art.ts",
+    "suche": "b.kategorie !== 'Trailers'",
+    "ersetze": "true",
+    "zeile": 186
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-beleg-art-lader.ts"
+  ]
+ },
+ {
+  "name": "YouTube nicht als Meldung",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/beleg-art.ts",
+    "suche": "s.platform === 'youtube' && ",
+    "ersetze": "false && ",
+    "zeile": 206
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-beleg-art-lader.ts"
+  ]
+ },
+ {
+  "name": "Verdrahtung: ohne Rohantworten",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-folgenweg.ts",
+    "suche": "rohReihenDerFolgen(bezugsFolgen(alle))",
+    "ersetze": "new Map()",
+    "zeile": 90
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-folgenweg.ts"
+  ]
+ },
+ {
+  "name": "Verdrahtung: Ersetzungen nicht im Protokoll",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-folgenweg.ts",
+    "suche": "e.ersetzt.push(...bezug.ersetzt)",
+    "ersetze": "",
+    "zeile": 91
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-folgenweg.ts"
+  ]
+ },
+ {
+  "name": "Verdrahtung: Entfernungen nicht gemerkt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-folgenweg.ts",
+    "suche": "e.entfernt.push(...bezug.entfernt)",
+    "ersetze": "",
+    "zeile": 92
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-folgenweg.ts"
+  ]
+ },
+ {
+  "name": "Fassungs-Kennung nicht gelesen",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-folgenweg-bezug.ts",
+    "suche": "...(f.versions ?? []).map((v) => v.guid)",
+    "ersetze": "",
+    "zeile": 49
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-folgenweg.ts"
+  ]
+ },
+ {
+  "name": "data[] nicht gelesen",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-folgenweg-bezug.ts",
+    "suche": "?? liste.data ",
+    "ersetze": "",
+    "zeile": 48
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-folgenweg.ts"
+  ]
+ },
+ {
+  "name": "Staffelnamen aus data[] nicht gelesen",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-folgenweg-bezug.ts",
+    "suche": "?? staffeln?.data ",
+    "ersetze": "",
+    "zeile": 59
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-folgenweg.ts"
+  ]
+ },
+ {
+  "name": "nur der deutsche Abruf für Staffelnamen",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-folgenweg-bezug.ts",
+    "suche": "d.split('.')[0] === reihe.seriesId",
+    "ersetze": "d === `${reihe.seriesId}.de.json.gz`",
+    "zeile": 57
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-folgenweg.ts"
+  ]
+ },
+ {
+  "name": "Regel auch an Film und Einzelfolge",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-folgenweg-bezug.ts",
+    "suche": "if (!mehrereFolgen(t)) continue",
+    "ersetze": "",
+    "zeile": 86
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-folgenweg.ts"
+  ]
+ },
+ {
+  "name": "tot bleibt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-folgenweg-bezug.ts",
+    "suche": "b?.herkunft === 'tot'",
+    "ersetze": "false",
+    "zeile": 93
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-folgenweg.ts"
+  ]
+ },
+ {
+  "name": "letzter Weg ohne Blick auf Streams",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-folgenweg-bezug.ts",
+    "suche": "!t.watchLinks!.length && !t.streams?.length",
+    "ersetze": "!t.watchLinks!.length",
+    "zeile": 95
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-folgenweg.ts"
+  ]
+ },
+ {
+  "name": "Stream-Reihe zählt nicht als schon da",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-folgenweg-bezug.ts",
+    "suche": "[...(t.streams ?? []), ...t.watchLinks!]",
+    "ersetze": "[...t.watchLinks!]",
+    "zeile": 101
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-folgenweg.ts"
+  ]
+ },
+ {
+  "name": "Dublette bleibt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-folgenweg-bezug.ts",
+    "suche": "if (schonDa) ohne()",
+    "ersetze": "if (false) ohne()",
+    "zeile": 103
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-folgenweg.ts"
+  ]
+ },
+ {
+  "name": "leere Liste bleibt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-folgenweg-bezug.ts",
+    "suche": "delete t.watchLinks",
+    "ersetze": "void 0",
+    "zeile": 107
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-folgenweg.ts"
+  ]
+ },
+ {
+  "name": "DD-30 wieder nur Abo",
+  "aenderungen": [
+   {
+    "datei": "tools/daten-detektiv/regeln-seite.ts",
+    "suche": "s.dub !== true",
+    "ersetze": "s.dub !== true || s.zugang !== 'abo'",
+    "zeile": 80
+   }
+  ],
+  "tests": [
+   "npx tsx tools/daten-detektiv-regeln-seite.test.ts"
+  ]
+ },
+ {
+  "name": "schon leere Liste wird gelöscht",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-folgenweg-bezug.ts",
+    "suche": "vorher && ",
+    "ersetze": "",
+    "zeile": 107
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-folgenweg.ts"
+  ]
+ }
+]

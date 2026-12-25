@@ -125,7 +125,7 @@ function verarbeiteMeldung(
   const beleg = checks.get(dubKey(eintrag.titleId, plattform))
   const gemeldeteAdresse = schluessel.split('#')[0]!
   let seite = gemeldeteSeite(plattform, gemeldeteAdresse, eintrag.asin)
-  if (beleg ? !beleg.url || adressGleich(beleg.url, seite ?? undefined) : kanalAdresseGemerkt(alleChecks, eintrag.titleId, plattform, seite)) return
+  if (handbelegSperrt(alleChecks, beleg, eintrag, plattform, seite)) return
   const gewaehlt = waehleSeite(alleChecks, eintrag, plattform, seite)
   if (gewaehlt === 'fremd') {
     zaehler.fremdeAdresse++
@@ -145,6 +145,11 @@ function verarbeiteMeldung(
   } else if (seite) {
     legeVerweisAn({ title, plattform, seite, belegt, belegeDerPlattform: checksJePlattform.get(dubKey(eintrag.titleId, plattform)) ?? [] }, zaehler)
   }
+}
+
+/** Der Riegel aus `verarbeiteMeldung`: Hat der letzte Handbeleg (oder die Kanal-Merkliste) diese Seite schon beantwortet? */
+function handbelegSperrt(alleChecks: DubCheck[], beleg: DubCheck | undefined, eintrag: PrimeMeldung, plattform: PlatformId, seite: string | null): boolean {
+  return beleg ? !beleg.url || adressGleich(beleg.url, seite ?? undefined) : kanalAdresseGemerkt(alleChecks, eintrag.titleId, plattform, seite)
 }
 
 /*

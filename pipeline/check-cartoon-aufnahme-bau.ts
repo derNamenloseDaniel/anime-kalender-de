@@ -22,6 +22,8 @@ const roh = Object.fromEntries([
   eintrag(4, { studios: ['Beispielstudio'] }),
   eintrag(6, { studios: ['Independent'] }),
   eintrag(5, { anbieterDe: ['Netflix'], netzwerk: 'YouTube' }),
+  eintrag(7, { titleEn: 'Doppelt', netzwerk: 'Netflix' }),
+  eintrag(8, { titleEn: 'Doppelt', netzwerk: 'Netflix', episodes: 1 }),
 ])
 writeFileSync(join(wurzel, 'data', 'cartoons.json'), JSON.stringify(roh))
 /* Beim Laden liest `bau/grundlagen.ts` diese Handdatei; leer genügt. */
@@ -32,12 +34,12 @@ try {
   const { schreibeCartoons } = await import('./bau/nebendateien.ts')
   schreibeCartoons()
   const ids = (JSON.parse(readFileSync(join(wurzel, 'public', 'data', 'cartoons.json'), 'utf8')) as { id: number }[]).map((t) => t.id).sort((a, b) => b - a)
-  const soll = [-3, -4, -5]
+  const soll = [-3, -4, -5, -8]
   if (JSON.stringify(ids) !== JSON.stringify(soll)) {
     verletzt++
     console.error(`  ✖ Bau schreibt nur Cartoons mit Aufnahmebeleg — erwartet ${soll}, gefunden ${ids}`)
   } else {
-    console.log('  ✓ Bau schreibt nur Cartoons mit Aufnahmebeleg (ohne Beleg und Webkanal fehlen)')
+    console.log('  ✓ Bau schreibt nur Cartoons mit Aufnahmebeleg (ohne Beleg, Webkanal und die doppelte Ankündigung fehlen)')
   }
 } finally {
   rmSync(wurzel, { recursive: true, force: true })

@@ -1,4 +1,5 @@
 import type { Release, Title } from '../../shared/types.ts'
+import { istEigenerTitel } from '../../shared/eigene-titel.ts'
 import { kanalStartBeiKaufweg } from '../../shared/kanal-start.ts'
 
 /**
@@ -36,8 +37,11 @@ export function neuZeile(t: Pick<Title, 'jpStartTag'>, r: Pick<Release, 'release
  * **„Nach 14 Jahren endlich …"** (Daniel, 06.10.2026, an Kamisama Kiss): Liegt der japanische Start mindestens fünf Jahre zurück, nennt die
  * Meldung die Jahre und freut sich mit. Gab es die deutsche Fassung schon vorher auf Disc oder im TV (aniSearch, `deErstausgabe` mit
  * Synchro, mindestens drei Monate früher), heißt es „endlich im Stream" und die Dauer steht dabei.
+ * Eigene Titel (`data/eigene-titel.yaml`) bekommen den Satz nicht: aniSearch kennt sie nicht, „endlich auf Deutsch“ wäre geraten („Das letzte
+ * Einhorn“ läuft seit 1983 auf Deutsch, 25.12.2026; derselbe Grund wie bei `ohneEigene`).
  */
-export function neuJahre(t: Pick<Title, 'jpYear' | 'deErstausgabe'>, tag: string): { jahre?: number; discSeitText?: string } {
+export function neuJahre(t: Pick<Title, 'id' | 'jpYear' | 'deErstausgabe'>, tag: string): { jahre?: number; discSeitText?: string } {
+  if (istEigenerTitel(t.id)) return {}
   const jahre = t.jpYear ? Number(tag.slice(0, 4)) - t.jpYear : 0
   if (jahre < 5) return {}
   const von = t.deErstausgabe?.synchro && !t.deErstausgabe.spaetestens && t.deErstausgabe.von
@@ -51,6 +55,6 @@ export function neuJahre(t: Pick<Title, 'jpYear' | 'deErstausgabe'>, tag: string
  * Die Felder der Ankündigung zu „endlich …“: Startet ein Prime-Kanal bei einem Titel, den der Anbieter schon zum Kauf/zur Leihe führt, ist es
  * kein „endlich im Stream“ (Angel's Egg, 03.11.2026), sondern ein neuer Weg: `schonKaufbar` statt Jahre und Disc-Dauer.
  */
-export function ankuendigungJahre(t: Pick<Title, 'streams' | 'jpYear' | 'deErstausgabe'>, r: Pick<Release, 'platform' | 'kanal' | 'releaseType' | 'sprache'>, tag: string): { schonKaufbar: true } | ReturnType<typeof neuJahre> {
+export function ankuendigungJahre(t: Pick<Title, 'id' | 'streams' | 'jpYear' | 'deErstausgabe'>, r: Pick<Release, 'platform' | 'kanal' | 'releaseType' | 'sprache'>, tag: string): { schonKaufbar: true } | ReturnType<typeof neuJahre> {
   return kanalStartBeiKaufweg(t.streams, r) ? { schonKaufbar: true } : neuJahre(t, tag)
 }

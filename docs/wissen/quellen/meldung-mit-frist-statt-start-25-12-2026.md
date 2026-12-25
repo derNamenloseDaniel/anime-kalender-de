@@ -9,3 +9,5 @@ Anlass: drei Meldungen auf der Warnzeile „Meldung mit Termin und deutschem Ton
 Die zehn Filme stehen einzeln in `data/curated/streaming-nachtrag-2026.yaml`: geschätzter Tag (Meldetag), das Ende im Hinweis; ein Feld für das Ende eines Angebots gibt es nicht.
 
 Prüfung: `pipeline/check-frist-datum.ts`, `pipeline/check-meldungen-ohne-release.ts`, Mutanten `tools/mutationen/n62-frist-und-kanal.json`.
+
+**Zwei Folgen der nachgetragenen Termine**, im Bauvergleich gefunden: Nennt aniSearch nur ein Jahr („1986“ bei Nausicaä), warf der neue Termin die deutsche Erstausgabe weg; `eigenerTerminVerdraengt` lässt sie jetzt stehen, wenn das Jahr vor dem Termin liegt und der Verlag kein Streamingdienst ist. Und ein eigener Titel (`data/eigene-titel.yaml`) bekam „Nach 44 Jahren endlich auf Deutsch“, obwohl „Das letzte Einhorn“ seit 1983 auf Deutsch läuft: `neuJahre` lässt den Satz bei eigenen Titeln weg.

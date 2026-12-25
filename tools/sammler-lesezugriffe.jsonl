@@ -236,3 +236,4 @@
 {"datei":"pipeline/check-rohfolgen-nummern.ts","liest":"data/prime-zugeordnet.json","grund":"Kulisse: lese() liest den Wegwerf-Ordner des Tests, nicht das Repo"}
 {"datei":"pipeline/check-rohfolgen-nummern.ts","liest":"data/prime-unzugeordnet.json","grund":"Kulisse: lese() liest den Wegwerf-Ordner des Tests, nicht das Repo"}
 {"datei":"pipeline/check-meldungen-liegen.ts","liest":"data/meldungen-liegen.json","grund":"liest die vom Abholer in der Wegwerf-Wurzel (AK_ROOT) geschriebene Datei, nie die echte"}
+{"datei":"pipeline/check-anisearch-handbindung.ts","liest":"data/anisearch-dubs.json","grund":"Kulisse (AK_ROOT, Wegwerf-Ordner unter os.tmpdir()): schreibt und liest eigene Marken, nie den Bestand"}

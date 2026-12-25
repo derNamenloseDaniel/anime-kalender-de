@@ -66,6 +66,23 @@ try {
   const roh = readFileSync(join(wurzel, 'extension/offene-netflix.js'), 'utf8')
   const liste = JSON.parse(roh.slice(roh.indexOf('{'), roh.indexOf('\n')).replace(/;$/, ''))
   assert.deepEqual(liste['70302573'].staffeln.map((s) => [s.id, s.zustand, s.am ?? null]), [[900001, 'belegt', null], [900002, 'belegt', '2026-12-15'], [900003, 'melden', null]])
+
+  /* Veraltete Prüfungen: der echte Erzeuger liest das Feld aus dem geparsten YAML, gleich wie es geschrieben ist; der Artikel verdeckt die ältere Messung nicht. */
+  const prime = (id) => ({ id, titleDe: `Titel ${id}`, streams: [{ platform: 'primevideo', url: `${URL}${id}`, dub: true }] })
+  schreibe('public/data/titles.json', [900001, 900002, 900003, 900004, 900005].map(prime))
+  const block = (id, tag, felder = '') => `- anilistId: ${id}\n  platform: primevideo\n  dub: true\n  checkedAt: '${tag}'\n${felder}`
+  const yamlText = [
+    block(900001, '2026-02-01', '  nurArtikel: true\n'),
+    block(900002, '2026-02-01', '  nurArtikel: true # Anime2You\n'),
+    block(900003, '2026-02-01', '  nurArtikel:   true\n').replace(/^ {2}/gm, '    ').replace('- anilistId', '-   anilistId'),
+    block(900004, '2026-02-01', '  nurArtikel: false\n'),
+    block(900005, '2026-01-01') + block(900005, '2026-02-01', '  nurArtikel: true # Anime2You\n'),
+  ]
+  writeFileSync(join(wurzel, 'data/dub-confirmed.yaml'), yamlText.join(''))
+  const w = spawnSync(process.execPath, [resolve(import.meta.dirname, '../pipeline/wiedervorlage.ts'), '--frist', '1'], { cwd: wurzel, encoding: 'utf8', timeout: 60_000, windowsHide: true, env: { ...process.env, AK_ROOT: wurzel } })
+  assert.equal(w.status, 0, w.stderr)
+  const faellig = JSON.parse(readFileSync(join(wurzel, 'data/wiedervorlage.json'), 'utf8')).map((f) => [f.id, f.geprueftAm])
+  assert.deepEqual(faellig, [[900005, '2026-01-01'], [900004, '2026-02-01']], 'veraltet sind nur Messungen')
 } finally {
   rmSync(wurzel, { recursive: true, force: true })
 }

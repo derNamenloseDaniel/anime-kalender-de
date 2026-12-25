@@ -224,7 +224,7 @@ function eintragGenuegt(item: DubCheck): boolean {
 }
 
 /** Die Zeilen der Datei unverschmolzen: `verschmelze` behält das jüngste Datum, wer den Tag jeder Prüfung braucht (`synchroPruefungen`), verlöre ihn. */
-export function roheHandbelege(): Pick<DubCheck, 'anilistId' | 'platform' | 'dub' | 'checkedAt'>[] {
+export function roheHandbelege(): Pick<DubCheck, 'anilistId' | 'platform' | 'dub' | 'checkedAt' | 'nurArtikel'>[] {
   if (!existsSync(DATEI)) return []
   const raw = ladeYaml(readFileSync(DATEI, 'utf8'))
   return Array.isArray(raw) ? (raw as DubCheck[]) : []

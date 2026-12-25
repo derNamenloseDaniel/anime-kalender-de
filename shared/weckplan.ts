@@ -34,8 +34,9 @@ export const WECKPLAN: Weckplan[] = [
   { workflow: 'freenet-sprache.yml', stunden: [22], wochentag: 6, abstandMin: 4320 },
   { workflow: 'adn-laufende.yml', stunden: [2, 8, 14, 20], abstandMin: 240 },
   { workflow: 'claude-verpasst-recherche.yml', stunden: [11], abstandMin: 600 },
-  // Stündlich ab 07.11.2026 (vorher täglich 12 Uhr): Ein Artikel von 14:45 UTC wartete ~21 h, Devils' Crest stand so live ohne Synchro. Ohne neue Artikel endet der Lauf nach dem Feed-Abruf ohne Claude.
-  { workflow: 'claude-anime2you-extraktion.yml', abstandMin: 50 },
+  // Alle zwei Stunden ab 24.12.2026 (vorher stündlich seit 07.11.): anime2you.de wies den Feed-Abruf oft mit HTTP 403 ab. Ungerade Stunden, damit der Abruf nicht in den Tageslauf (04) fällt, der anime2you.de voll liest.
+  // Der Feed reicht weit darüber hinaus (50 Artikel, gemessen höchstens 38 in 24 h). Ohne neue Artikel endet der Lauf nach dem Feed-Abruf ohne Claude.
+  { workflow: 'claude-anime2you-extraktion.yml', stunden: [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23], abstandMin: 50 },
   { workflow: 'claude-wache-urteil.yml', stunden: [9], abstandMin: 600 },
   { workflow: 'anisearch-katalog.yml', stunden: [6], abstandMin: 600 },
   // Ladezeiten am Handy auf dem GitHub-Rechner (ab 12.10.2026, Eichung der Grenzen); 16 Uhr, zu der Stunde läuft kein anderer Tageslauf.
@@ -44,7 +45,7 @@ export const WECKPLAN: Weckplan[] = [
   { workflow: 'nacht-pruefung.yml', stunden: [1], abstandMin: 600 },
   // Seiten-Detektiv (ab 22.12.2026): 07 Uhr, nach Tageslauf (04) und aniSearch-Katalog (06). Am ersten Tag kam GitHubs Zeitplan (08:50) bis 13:55 UTC nicht.
   { workflow: 'seiten-detektiv.yml', stunden: [7], abstandMin: 600 },
-  // Meldungen offizieller Anime-Websites (ab 13.10.2026): 13 Uhr, nach Tageslauf (04), aniSearch-Katalog (06) und Anime2You-Auswertung (12, seit 07.11.2026 stündlich), vor den Ladezeiten (16).
+  // Meldungen offizieller Anime-Websites (ab 13.10.2026): 13 Uhr, nach Tageslauf (04), aniSearch-Katalog (06) und Anime2You-Auswertung (11, alle zwei Stunden), vor den Ladezeiten (16).
   { workflow: 'offizielle-news.yml', stunden: [13], abstandMin: 600 },
   // Meldungskopie (ab 14.10.2026): D1-Export der drei Meldungstabellen, 03 Uhr (kein anderer Tageslauf; ein Export blockiert die D1 kurz). Spätestens nach 33 h nachgeholt (wecker-wache), Grenze 36 h. Abstand 13 h: ein Handlauf um 12 Uhr (15 h vor 03 Uhr) darf den nächsten Wecker-Start nicht sperren (16.10.2026 fehlte er so).
   { workflow: 'meldungskopie.yml', stunden: [3], abstandMin: 780 },

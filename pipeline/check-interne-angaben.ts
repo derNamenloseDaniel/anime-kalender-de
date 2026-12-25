@@ -39,6 +39,11 @@ pruefe('Dasselbe Feld in einer anderen Datei schlägt an (actor in news.json)', 
 pruefe('Zahlenschlüssel erben das Feld des Elternteils', interneAngaben('releases.json', { note: { 0: 'Daniel' } }).length === 1 && interneAngaben('voices/1.json', { actor: { 0: 'Daniel Axt' } }).length === 0)
 pruefe('Schreibweisen: Daniels, DANIEL, Zaiser', interneAngaben('releases.json', [{ note: 'Daniels' }, { note: 'DANIEL' }, { note: 'Zaiser' }]).length === 3)
 pruefe('Zwei Treffer in einer Datei werden beide gezählt', interneAngaben('releases.json', [{ note: 'Daniel' }, { source: 'Daniel' }]).length === 2)
+/* Die Fundstelle der gemerkten Crunchyroll-Tage steht als Adresse im eigenen Repo in `sources` (`fundAdresse`, lib/cr-spaetester-termin.ts). */
+const FUND = 'https://github.com/derNamenloseDaniel/anime-kalender-de/blob/0149395d52/data/crunchyroll-raw/G64G2VDPR.de.json.gz'
+pruefe('sources: Adresse im eigenen Repo ist erlaubt', interneAngaben('releases.json', [{ sources: [FUND, 'https://www.anime2you.de/news/431233/'] }]).length === 0)
+pruefe('sources: Name hinter der Repo-Adresse, fremde Adresse, nur im Text genannt: Verstoß', [`${FUND}?laut=Daniel`, 'https://github.com/daniel/x', `siehe ${FUND}`].every((s) => interneAngaben('releases.json', [{ sources: [s] }]).length === 1))
+pruefe('Repo-Adresse in einem anderen Feld: Verstoß', interneAngaben('releases.json', [{ hinweis: FUND }]).length === 1)
 pruefe('Feld note ohne Namen: Verstoß in releases, woche, woche-kacheln', ['releases.json', 'woche.json', 'woche-kacheln.json'].every((d) => interneAngaben(d, [{ note: 'x' }]).length === 1))
 pruefe('Feld hinweis in releases.json ohne Namen: kein Verstoß (Besucherhinweis wird ausgeliefert)', interneAngaben('releases.json', [{ hinweis: 'Erhielt in Deutschland keine FSK-Freigabe.' }]).length === 0)
 pruefe('Feld hinweis in releases.json mit Namen: Verstoß, auch in woche.json', ['releases.json', 'woche.json'].every((d) => interneAngaben(d, [{ hinweis: 'Folge 1 laut Daniels Sichtung' }]).length === 1))

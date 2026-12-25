@@ -98,6 +98,7 @@ function wiederholungsTeile(ev: ReleaseEvent): string[] {
   if (ev.time) teile.push(`${zeitMitMarke(ev, 'ca. ')} Uhr`)
   const wer = ev.sender || PLATFORMS[ev.platform]?.name
   if (wer) teile.push(wer)
+  if (ev.sprache) teile.push(SPRACHE_MARKE[ev.sprache])
   return teile
 }
 

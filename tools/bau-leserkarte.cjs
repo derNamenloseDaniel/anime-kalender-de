@@ -6,6 +6,7 @@
  */
 const fs = require('node:fs')
 const path = require('node:path')
+const { fileURLToPath } = require('node:url')
 
 const log = process.env.BAU_LESERKARTE_LOG
 const ordner = process.env.BAU_LESERKARTE_ORDNER
@@ -22,8 +23,8 @@ if (log && ordner) {
     return m ? m[1] : '?'
   }
   const melde = (art, p, schreibt) => {
-    if (typeof p !== 'string' && !(p instanceof URL)) return
-    const rel = relativ(p instanceof URL ? p.pathname.replace(/^\//, '') : p)
+    if (typeof p !== 'string' && !(p instanceof URL && p.protocol === 'file:')) return
+    const rel = relativ(p instanceof URL ? fileURLToPath(p) : p)
     if (rel !== ordner && !rel.startsWith(`${ordner}/`)) return
     const vorGeschrieben = geschrieben.has(rel)
     if (schreibt) geschrieben.add(rel)

@@ -175,6 +175,18 @@ try {
   pruefe('die Baumeldung zählt und nennt die Titel', entfallen, ['15', String(kennung(0)), String(kennung(4))])
   pruefe('mit dem Tag entfällt der Disc-Verlag, die Synchro bleibt', erster, { synchro: true })
   pruefe('gilt der Disc-Tag, steht der Verlag dabei', welt.titles.get(kennung(1))?.deErstausgabe, { von: DISC, publisher: 'KSM Anime', synchro: true })
+  /* Yaiba: Samurai Legend (25.12.2026): Joyn lief ab 05.11., die Disc kam am 04.12. Ohne Disc-Tag fand der spätere Schritt nichts, „spätestens seit“ ging verloren. */
+  const { entfalleneDiscTage, setzeSpaetestensSeit } = await import('./bau/erstausgabe-spaetestens.ts')
+  const adn = FAELLE.findIndex((f) => f.name.startsWith('eigener deutscher Termin vor der Disc'))
+  const mitBeleg = (checkedAt: string) => {
+    const t = { ...welt.titles.get(kennung(adn))! }
+    setzeSpaetestensSeit([t] as never, [{ anilistId: kennung(adn), platform: 'crunchyroll', dub: true, checkedAt }])
+    return t.deErstausgabe
+  }
+  pruefe('gestrichener Disc-Tag, Beleg davor: „spätestens seit“ dem Beleg', mitBeleg('2023-02-15'), { von: '2023-02-15', spaetestens: true, quelle: 'beleg', synchro: true })
+  pruefe('gestrichener Disc-Tag, Beleg erst danach: kein Tag', mitBeleg('2024-03-02'), { synchro: true })
+  uebernehmeAnisearchErstausgabe({ releases: [], titles: new Map() } as never)
+  pruefe('jede Übernahme beginnt ohne gestrichene Tage', entfalleneDiscTage.size, 0)
   const { eigenerTerminVerdraengt } = await import('./lib/anisearch-termine.ts')
   const jahr = (zeitraum: string | undefined, publisher: string | undefined = 'LEONINE Anime') => eigenerTerminVerdraengt('2026-12-22', { zeitraum, publisher, zitat: '' })
   pruefe('nur das Jahr 1986, Termin 2026 (Nausicaä): die Angabe bleibt', jahr('1986'), false)

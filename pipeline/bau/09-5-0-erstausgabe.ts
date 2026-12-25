@@ -20,6 +20,7 @@ import { ersteAusstrahlung, vorherDeutsch, type WikipediaFolgen } from '../lib/f
 import type { Artikel } from '../lib/anisearch-artikel.ts'
 import type { CrSerie } from '../lib/crunchyroll-dub.ts'
 import { vorJapanStart } from '../lib/invarianten.ts'
+import { entfalleneDiscTage } from './erstausgabe-spaetestens.ts'
 
 const ladeWikipediaFolgen = (): WikipediaFolgen =>
   readJson<{ titel?: WikipediaFolgen }>('data/wikipedia-folgen.json', {}).titel ?? {}
@@ -73,8 +74,6 @@ interface ErstausgabeZaehler {
   simulcast: number
   disc: number
   ohneBand1: number
-  /** Kennungen, deren Disc-Tag entfällt, weil die deutsche Fassung vorher lief. */
-  liefVorher: number[]
 }
 
 /**
@@ -143,7 +142,7 @@ function setzeErstausgabe(title: Title, termin: AnisearchTermin, asDe: Anisearch
     const disc = verlage.find((v) => verlagAlsDienst(v) === undefined)
     const liefVorher = beginn.belegt && beginn.liefVor(beginn.tag)
     title.deErstausgabe = { ...(beginn.belegt && !liefVorher ? { von: beginn.tag } : {}), ...(disc && !liefVorher ? { publisher: disc } : {}), ...(termin.synchro ? { synchro: true } : {}), ...(termin.teil ? { teil: true } : {}) }
-    if (liefVorher) z.liefVorher.push(title.id)
+    if (liefVorher) entfalleneDiscTage.set(title.id, beginn.tag)
     else if (beginn.belegt) z.disc++
     else z.ohneBand1++
     z.neu++
@@ -175,7 +174,7 @@ function meldeErstausgaben(z: ErstausgabeZaehler): void {
       `${z.simulcast} Simulcast-Daten ohne Dub-Stream nicht als Synchro-Datum, ` +
       `${z.disc} durch das früheste Disc-Datum ersetzt, ${z.ohneBand1} ohne Tag, weil der Disc-Liste Band 1 fehlt)`,
   )
-  if (z.liefVorher.length) log(`${z.liefVorher.length} Disc-Tage entfallen, die deutsche Fassung lief vorher: ${z.liefVorher.join(', ')}`)
+  if (entfalleneDiscTage.size) log(`${entfalleneDiscTage.size} Disc-Tage entfallen, die deutsche Fassung lief vorher: ${[...entfalleneDiscTage.keys()].join(', ')}`)
 }
 
 /**
@@ -204,7 +203,8 @@ export function uebernehmeAnisearchErstausgabe({ releases, titles, crSerien = []
 }) {
   const asRoh = ladeAnisearchAbruf<{ info?: { languages?: unknown[] } }>()
   const eigenerStart = eigeneStartTage(releases)
-  const z: ErstausgabeZaehler = { neu: 0, vorJp: 0, simulcast: 0, disc: 0, ohneBand1: 0, liefVorher: [] }
+  const z: ErstausgabeZaehler = { neu: 0, vorJp: 0, simulcast: 0, disc: 0, ohneBand1: 0 }
+  entfalleneDiscTage.clear()
   const discFuerErstausgabe = readJson<Record<string, DiscAusgabe[]>>('data/disc-ausgaben.json', {})
   const artikel = readJson<Record<string, Artikel>>('data/anisearch-artikel.json', {})
   const reihen = discReihen(discFuerErstausgabe)

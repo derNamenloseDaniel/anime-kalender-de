@@ -845,7 +845,7 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 <!-- cartoons:start -->
 ## Cartoons
 
-Flagge „Deutsch“: 2 Wege, nur Hinweis: 0.
+Flagge „Deutsch“: 3 Wege, nur Hinweis: 0.
 
 JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine Flagge): mehrere Staffeln 137, Mehrteiler 1.
 
@@ -859,7 +859,7 @@ JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine
 | Titel | Anbieter | Adresse | JustWatch | Gemessen |
 |---|---|---|---|---|
 
-### Kandidaten für neue Wege (72)
+### Kandidaten für neue Wege (71)
 
 JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „Weg ohne Kennung“: ein Weg zum Anbieter steht, seine Adresse trägt aber keine Seitenkennung.
 
@@ -903,7 +903,6 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Kingdom Force (-114771) | RTL+ Max Amazon Channel | amazon:amzn1.dv.gti.fe9bc35c-5c3b-43b8-b7c4-2dc953153f8e | nein |
 | Kingdom Force (-114771) | Amazon Video | amazon:amzn1.dv.gti.a75e2168-5776-427e-a9d6-f278e781cb44 | nein |
 | Steven Universe Future (-94280) | HBO Max Amazon Channel | amazon:amzn1.dv.gti.c9b04bfe-d640-470a-a1b7-3e701be51fc6 | nein |
-| Little Baby Bum Classic (-219002) | Amazon Prime Video | amazon:amzn1.dv.gti.2c76e0e4-848e-4469-a8b7-7fd156d716e3 | nein |
 | Hatchimals: Adventures in Hatchtopia (-124648) | Kidjo TV Amazon Channel | amazon:amzn1.dv.gti.187f8e83-6b2c-4cba-ae2d-63d7b0185b51 | nein |
 | Die Abenteuer von Kid Danger (-76534) | Paramount+ Amazon Channel | amazon:amzn1.dv.gti.bc9ee3b8-36ff-4e0a-aa48-cba3593b0e03 | nein |
 | Barbie: Dreamtopia (-78839) | RTL+ Max Amazon Channel | amazon:amzn1.dv.gti.f792f85e-0684-40f0-8c17-66c1a0eb879c | nein |

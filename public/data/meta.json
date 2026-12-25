@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T21:42:04.235Z",
+  "generatedAt": "2026-12-25T22:25:00.699Z",
   "titleCount": 2933,
   "belegtCount": 2660,
   "releaseCount": 1076,
@@ -330,8 +330,8 @@
   ],
   "anbieterStand": {
     "Anime2You": {
-      "gemeldet": 48,
-      "bestaetigt": 139,
+      "gemeldet": 49,
+      "bestaetigt": 138,
       "widerlegt": 3
     },
     "Manime": {
@@ -342,6 +342,11 @@
     "aniSearch": {
       "gemeldet": 0,
       "bestaetigt": 14,
+      "widerlegt": 0
+    },
+    "fernsehserien.de": {
+      "gemeldet": 1,
+      "bestaetigt": 0,
       "widerlegt": 0
     }
   }

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { CPU_DROSSEL, DETAIL_ROUTEN, FENSTER, GRENZE_DETAIL, LAEUFE, VERZOEGERUNG, dateiZaehler, detailUrteil, verzoegerungFuer } from './cls-detail.mjs'
+import { CPU_DROSSEL, DETAIL_ROUTEN, FENSTER, GRENZE_DETAIL, LAEUFE, VERZOEGERUNG, dateiZaehler, detailAusgeben, detailUrteil, verzoegerungFuer } from './cls-detail.mjs'
 import { ROUTEN } from './cls-erstladen.mjs'
 
 // Grenze: der Sprung aus PR 7361 (0,067, im CI-Lighthouse 0,111) muss rot sein, der Rest nach dem Fix (0,0024) grün
@@ -47,5 +47,27 @@ assert.deepEqual(ROUTEN.filter((r) => r.startsWith('#/datenbank')), ['#/datenban
 
 // Verdrahtung: cls-erstladen (Tor im Job PR-Aussehen) fährt die Probe mit, sonst bliebe sie ohne Workflow-Änderung stumm
 const erstladen = readFileSync(new URL('./cls-erstladen.mjs', import.meta.url), 'utf8')
-assert.match(erstladen, /for \(const route of DETAIL_ROUTEN\) detailAusgeben\(await detailMessen\(\{[^}]*\broute \}\)/, 'cls-erstladen ruft die Detail-Probe für jede Titel-Seite')
+assert.match(erstladen, /detailAusgeben\(await detailMessen\(/, 'cls-erstladen ruft die Detail-Probe')
+
+// Urteil je Titel-Seite: die zweite zählt wie die erste, und ein blinder Lauf ist rot
+{
+  const seite = (route, cls, voll = true) => ({ route, laeufe: [{ cls, voll, eintraege: [] }], urteil: detailUrteil([cls]) })
+  const echt = console.log
+  const code = (seiten) => {
+    const zeilen = []
+    console.log = (z) => void zeilen.push(z)
+    process.exitCode = 0
+    detailAusgeben(seiten, GRENZE_DETAIL)
+    const [rot, text] = [process.exitCode, zeilen.join('\n')]
+    process.exitCode = 0
+    console.log = echt
+    return [rot, text]
+  }
+  assert.equal(code([seite('#/a', 0.01), seite('#/b', 0.02)])[0], 0)
+  assert.equal(code([seite('#/a', 0.01), seite('#/b', 0.19)])[0], 1, 'der Sprung der zweiten Seite macht das Tor rot')
+  assert.equal(code([seite('#/a', 0.19), seite('#/b', 0.01)])[0], 1)
+  assert.match(code([seite('#/a', 0.01), seite('#/b', 0.02)])[1], /cls-detail #\/a .*\n.*\ncls-detail #\/b /, 'jede Seite steht im Protokoll')
+  const blind = code([seite('#/a', 0.01), seite('#/b', 0, false)])
+  assert.ok(blind[0] === 1 && blind[1].includes('NIE ABGERUFEN'), 'ohne Reihen oder volle Titel ist der Lauf rot')
+}
 console.log('cls-detail: Urteil (Maximum, Grenze 0,05), Verzögerungen, Fenster und Verdrahtung in Ordnung')

@@ -84,20 +84,28 @@ async function einLauf(browser, dist, route) {
   }
 }
 
-/** Misst `n` Läufe einer Titel-Seite; liefert { route, laeufe, urteil }. */
-export async function detailMessen({ dist, route, n = LAEUFE, grenze = GRENZE_DETAIL }) {
+/** Misst `n` Läufe je Titel-Seite; liefert je Seite { route, laeufe, urteil }. */
+export async function detailMessen({ dist, routen = DETAIL_ROUTEN, n = LAEUFE, grenze = GRENZE_DETAIL }) {
   const browser = await chromium.launch()
   try {
-    const laeufe = []
-    for (let i = 0; i < n; i++) laeufe.push(await einLauf(browser, dist, route))
-    return { route, laeufe, urteil: detailUrteil(laeufe.map((l) => l.cls), grenze) }
+    const seiten = []
+    for (const route of routen) {
+      const laeufe = []
+      for (let i = 0; i < n; i++) laeufe.push(await einLauf(browser, dist, route))
+      seiten.push({ route, laeufe, urteil: detailUrteil(laeufe.map((l) => l.cls), grenze) })
+    }
+    return seiten
   } finally {
     await browser.close()
   }
 }
 
 /** Schreibt das Ergebnis und setzt Exit 1 bei Überschreitung oder blinder Messung (volle Titeldatei oder Reihen nie abgerufen). */
-export function detailAusgeben({ route, laeufe, urteil }, grenze) {
+export function detailAusgeben(seiten, grenze) {
+  for (const seite of seiten) seiteAusgeben(seite, grenze)
+}
+
+function seiteAusgeben({ route, laeufe, urteil }, grenze) {
   console.log(`cls-detail ${route} (${FENSTER.width}x${FENSTER.height}, CPU ${CPU_DROSSEL}x): ${laeufe.length} Läufe, Grenze ${grenze}, Maximum ${urteil.max}`)
   laeufe.forEach((l, i) => {
     console.log(`  Lauf ${i + 1}: CLS ${l.cls}${l.voll ? '' : '  VOLLE TITELDATEI ODER REIHEN NIE ABGERUFEN'}`)
@@ -112,7 +120,7 @@ async function main() {
   const wurzel = path.resolve(import.meta.dirname, '..')
   if (!distPruefen(wurzel)) return
   const grenze = Number(arg('grenze', GRENZE_DETAIL))
-  for (const route of DETAIL_ROUTEN) detailAusgeben(await detailMessen({ dist: path.join(wurzel, 'dist'), route, n: Number(arg('n', LAEUFE)), grenze }), grenze)
+  detailAusgeben(await detailMessen({ dist: path.join(wurzel, 'dist'), n: Number(arg('n', LAEUFE)), grenze }), grenze)
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {

@@ -13,7 +13,7 @@ import { distPruefen } from './dist-frisch.mjs'
 import { browserDa } from './browser-weiche.mjs'
 import { GRENZE, clsSumme, shiftHaken } from './cls-wechsel.mjs'
 import { bestandGleichstand } from './bestand-gleichstand.mjs'
-import { DETAIL_ROUTEN, GRENZE_DETAIL, detailAusgeben, detailMessen } from './cls-detail.mjs'
+import { GRENZE_DETAIL, detailAusgeben, detailMessen } from './cls-detail.mjs'
 
 /** Routen mit nachladendem Inhalt; die Kalender-Ansichten stehen mit drin, damit eine Regression dort auffällt. Sortierung und Suche gehen an der Kopfdatei vorbei (PR 8001: 0,65 und 0,34). */
 export const ROUTEN = ['#/woche', '#/monat', '#/datenbank', '#/datenbank?sort=titel', '#/datenbank?q=wolf', '#/news', '#/saison', '#/entdecken', '#/abo', '#/newsletter', '#/quellen']
@@ -207,7 +207,7 @@ async function main() {
     if (!f.ok) process.exitCode = 1
   }
   // Titel-Seiten am Handy, gedrosselt, Maximum aus mehreren Läufen (PR 7361): Lighthouse trifft den Sprung nur zufällig.
-  for (const route of DETAIL_ROUTEN) detailAusgeben(await detailMessen({ dist: path.join(wurzel, 'dist'), route }), GRENZE_DETAIL)
+  detailAusgeben(await detailMessen({ dist: path.join(wurzel, 'dist') }), GRENZE_DETAIL)
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {

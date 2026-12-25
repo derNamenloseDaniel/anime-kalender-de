@@ -5,7 +5,7 @@
   {"name":"auch Streams","aenderungen":[{"datei":"pipeline/lib/news-verlauf.ts","suche":"alt.platform === 'disc' && ","ersetze":"","zeile":232}],"tests":["npx tsx pipeline/check-news-verschoben.ts"]},
   {"name":"auch Verspätung","aenderungen":[{"datei":"pipeline/lib/news-verlauf.ts","suche":" && istTermin(alt.art) ?","ersetze":" ?","zeile":232}],"tests":["npx tsx pipeline/check-news-verschoben.ts"]},
   {"name":"Termine werden nicht durchgereicht","aenderungen":[{"datei":"pipeline/lib/news-verlauf.ts","suche":"verschobeneDiscs(releases ?? [])","ersetze":"verschobeneDiscs([])","zeile":172}],"tests":["npx tsx pipeline/check-news-verschoben.ts"]},
-  {"name":"news.ts reicht die Termine nicht weiter","aenderungen":[{"datei":"pipeline/lib/news.ts","suche":"heute, nurOriginalton, releases }))","ersetze":"heute, nurOriginalton }))","zeile":601}],"tests":["npx tsx pipeline/check-news-verschoben.ts"]},
+  {"name":"news.ts reicht die Termine nicht weiter","aenderungen":[{"datei":"pipeline/lib/news.ts","suche":"heute, nurOriginalton, releases }))","ersetze":"heute, nurOriginalton }))","zeile":606}],"tests":["npx tsx pipeline/check-news-verschoben.ts"]},
   {"name":"aniSearch zählt","aenderungen":[{"datei":"pipeline/lib/news-verschoben.ts","suche":"!q.url.includes","ersetze":"true || !q.url.includes","zeile":18}],"tests":["npx tsx pipeline/check-news-verschoben.ts"]},
   {"name":"alter Tag egal","aenderungen":[{"datei":"pipeline/lib/news-verschoben.ts","suche":"q.sagt === alt && ","ersetze":"","zeile":25}],"tests":["npx tsx pipeline/check-news-verschoben.ts"]},
   {"name":"Stand egal","aenderungen":[{"datei":"pipeline/lib/news-verschoben.ts","suche":" && q.stand === 'ueberholt'","ersetze":"","zeile":25}],"tests":["npx tsx pipeline/check-news-verschoben.ts"]},

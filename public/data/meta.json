@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-25T20:18:03.886Z",
-  "titleCount": 2934,
+  "generatedAt": "2026-12-25T21:42:04.235Z",
+  "titleCount": 2933,
   "belegtCount": 2660,
-  "releaseCount": 1046,
-  "eventCount": 4656,
+  "releaseCount": 1076,
+  "eventCount": 4719,
   "genres": [
     "Action",
     "Adventure",
@@ -315,10 +315,23 @@
     "Markenzeichen der Anbieter: simple-icons (https://simpleicons.org) — CC0, Wikimedia Commons (https://commons.wikimedia.org) — gemeinfrei, ADN-Wortmarke aus der französischen Wikipedia, maxdome-Zeichen nach „Maxdome Logo (2021)“ von videociety GmbH (CC BY-SA 4.0, zugeschnitten); die Marken gehören ihren Inhabern",
     "Welche Folgen auf Netflix eine deutsche Tonspur haben: Streaming Availability API (https://www.movieofthenight.com/about/api)"
   ],
+  "quarantaene": [
+    {
+      "titleId": 129193,
+      "pruefung": "disc-ohne-produktseite",
+      "grund": "Disc auto-a2y-129193-disc-2027-01-08: kein Kaufweg statt Produktseite",
+      "releases": [
+        "virgin-road-vol1",
+        "virgin-road-vol2",
+        "virgin-road-vol3",
+        "auto-a2y-129193-disc-2027-01-08"
+      ]
+    }
+  ],
   "anbieterStand": {
     "Anime2You": {
       "gemeldet": 48,
-      "bestaetigt": 131,
+      "bestaetigt": 139,
       "widerlegt": 3
     },
     "Manime": {

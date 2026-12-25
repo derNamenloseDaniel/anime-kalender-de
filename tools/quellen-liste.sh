@@ -387,6 +387,9 @@ QUELLEN=(
   # 12.09.2026. Ohne diese Zeile wirft der Reset im CI-Lauf weg, was der
   # Abruf geholt hat, und die Seite verliert 906 Titel.
   data/cartoons.json
+  # Westliche Animationsfilme (25.12.2026): Rohbestand aus TMDB und JustWatch. Die Zeile steht vor der Datei (PR 8149): Der Prüfer kürzt neue Datendateien
+  # nur nach der Liste auf main.
+  data/animationsfilme.json
   # Wikidata-Aussagen zu den Cartoons (Reihen) und die Handreihen daneben (09.10.2026). Ohne diese Zeilen wirft der Reset im CI-Lauf den Abruf weg.
   data/cartoon-reihen.json
   data/cartoon-reihen-von-hand.yaml

@@ -4,6 +4,7 @@ import { type MotnDaten, LEER as MOTN_LEER } from '../lib/motn.ts'
 import { werteMotnAus } from './09-5-1-motn-uebernahme.ts'
 import { todayIso } from '../../shared/time.ts'
 import type { AdnData } from '../lib/adn.ts'
+import { type CrSerie } from '../lib/crunchyroll-dub.ts'
 import { type AdnArchiv, adnAdresseSchaerfen, adnFolgenAdresse, ladeAdnArchiv } from '../lib/adn-sprachen.ts'
 import { type Release, type Title } from '../../shared/types.ts'
 import { type EntfernterVerweis } from './grundlagen.ts'
@@ -23,6 +24,7 @@ interface WeitereQuellenEingabe {
   adnKatalog: AdnData
   adnVerweiseErgaenzt: number
   verweiseEntfernt: EntfernterVerweis[]
+  crSerien?: CrSerie[]
 }
 
 type AdnAdressen = ReturnType<typeof schaerfeAdnAdressen>
@@ -121,7 +123,7 @@ function baueAdnStreamSchaerfer({ ausRelease, adnAdressen, katalogKennung, adnSt
   }
 }
 
-function belegeAdnAusGedaechtnis({ titles, schreibWurzel }: Pick<WeitereQuellenEingabe, 'titles' | 'schreibWurzel'>): AdnArchiv {
+function belegeAdnAusGedaechtnis({ titles, adnArchiv }: Pick<WeitereQuellenEingabe, 'titles'> & { adnArchiv: AdnArchiv }): void {
   /**
    * Was ADN uns längst gesagt hat — nachgelesen im eigenen Archiv.
    *
@@ -140,13 +142,10 @@ function belegeAdnAusGedaechtnis({ titles, schreibWurzel }: Pick<WeitereQuellenE
    * dem 24.08.2026, während das Archiv vom 21.08. zu Recht zwölf Folgen ohne
    * `vde` führt. Beide Angaben stimmen; die jüngere gewinnt.
    */
-  // Das Gedächtnis schreibt nur der Bau; Checks geben eine Kulisse als `schreibWurzel` vor.
-  const adnArchiv = ladeAdnArchiv({ pflegen: true, schreibWurzel })
   stelleAdnFolgenverweiseUm({ titles, adnArchiv })
   belegeAdnAusArchiv({ adnArchiv, titles })
 
   belegeAdnUeberKatalog({ titles })
-  return adnArchiv
 }
 
 function entferneVerweiseOhneDeutsch({ titles, verweiseEntfernt }: Pick<WeitereQuellenEingabe, 'titles' | 'verweiseEntfernt'>): void {
@@ -175,14 +174,16 @@ function entferneVerweiseOhneDeutsch({ titles, verweiseEntfernt }: Pick<WeitereQ
   if (ohneDeutsch) log(`${ohneDeutsch} Verweise ohne deutsche Synchro entfernt`)
 }
 
-export function werteWeitereQuellenAus({ releases, titles, adnKatalog, adnVerweiseErgaenzt, verweiseEntfernt, schreibWurzel }: WeitereQuellenEingabe): WeitereQuellenErgebnis {
-  uebernehmeAnisearchErstausgabe({ releases, titles })
+export function werteWeitereQuellenAus({ releases, titles, adnKatalog, adnVerweiseErgaenzt, verweiseEntfernt, schreibWurzel, crSerien }: WeitereQuellenEingabe): WeitereQuellenErgebnis {
+  uebernehmeAnisearchErstausgabe({ releases, titles, crSerien })
   ergaenzeErstausgabeAusWikiUndHand({ titles })
   const { motnBelege, motnTon } = uebernehmeMotnTon({ releases, titles })
   setzeJoynPauschal(titles)
-  const adnAdressen = schaerfeAdnAdressen({ adnKatalog, releases, titles, adnVerweiseErgaenzt })
+  // Das Gedächtnis schreibt nur der Bau; Checks geben eine Kulisse als `schreibWurzel` vor.
+  const adnArchiv = ladeAdnArchiv({ pflegen: true, schreibWurzel })
+  const adnAdressen = schaerfeAdnAdressen({ adnKatalog, adnArchiv, releases, titles, adnVerweiseErgaenzt })
   stelleRtlAdressenUm({ titles })
-  const adnArchiv = belegeAdnAusGedaechtnis({ titles, schreibWurzel })
+  belegeAdnAusGedaechtnis({ titles, adnArchiv })
   const adnStreamSchaerfen = baueAdnStreamSchaerfer({ ...adnAdressen, adnArchiv })
   entferneVerweiseOhneDeutsch({ titles, verweiseEntfernt })
   const akibapass = setzeAkibapassSprache(titles.values(), readJson<AkibapassDatei>('data/akibapass-sprache.json', { seiten: {} }))

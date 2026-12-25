@@ -37,6 +37,7 @@ export function interneAngaben(datei: string, wert: unknown, feld = '(wurzel)'):
   if (typeof wert === 'string') {
     const m = PFLEGE.exec(wert) ?? (feld === 'hinweis' ? INTERN.exec(wert) : null)
     if (!m || erlaubt(datei, feld)) return []
+    if (feld === 'sources' && wert.startsWith(REPO_ADRESSE)) return interneAngaben(datei, wert.slice(REPO_ADRESSE.length), feld)
     const von = Math.max(0, m.index - 30)
     return [`${datei} :: ${feld} :: …${wert.slice(von, m.index + 40)}…`]
   }
@@ -49,3 +50,6 @@ export function interneAngaben(datei: string, wert: unknown, feld = '(wurzel)'):
   }
   return []
 }
+
+/** Das eigene Repo als Fundstelle in `sources` (öffentlich, steht auch im Seitenfuß): Der Kontoname in der Adresse ist keine Angabe aus der Pflege. */
+const REPO_ADRESSE = 'https://github.com/derNamenloseDaniel/anime-kalender-de/'

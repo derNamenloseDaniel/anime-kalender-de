@@ -51,6 +51,18 @@ fall('Prüfung eines Anbieters ohne deutschen Weg', () => nach(titel(), [ja({ pl
 fall('der Weg ohne Deutsch zählt nicht', () => nach(titel({ streams: [{ platform: 'crunchyroll', dub: false, dubBeleg: 'hand@2026-08-12' }] }), [ja()]), unveraendert)
 fall('ein abgeleitetes Ja zählt nicht', () => nach(titel({ streams: [{ platform: 'crunchyroll', dub: true, dubAbgeleitet: true }] }), [ja()]), unveraendert)
 fall('ein Zeitraum ohne Tag bleibt', () => nach(titel({ deErstausgabe: { zeitraum: '2027' } }), [ja()]), { zeitraum: '2027' })
+/* Den Disc-Tag hat die Übernahme schon gestrichen (`entfalleneDiscTage`). */
+const gestrichen = (tag: string, o: Record<string, unknown> = { deErstausgabe: { synchro: true } }, p = [ja()]) => {
+  const t = titel(o)
+  setzeSpaetestensSeit([t], p, new Map([[900001, tag]]))
+  return t.deErstausgabe
+}
+fall('gestrichener Disc-Tag, Beleg davor: „spätestens“', () => gestrichen(DISC), spaetestens('2026-08-12'))
+fall('gestrichener Disc-Tag am Tag des Belegs: nichts', () => gestrichen('2026-08-12'), { synchro: true })
+fall('gestrichener Disc-Tag in der Zukunft: nichts', () => gestrichen('2999-01-01'), { synchro: true })
+fall('ein eigener Tag geht dem gestrichenen vor', () => gestrichen(DISC, { deErstausgabe: { von: '2026-08-01', synchro: true } }), { von: '2026-08-01', synchro: true })
+fall('ein Zeitraum geht dem gestrichenen Tag vor', () => gestrichen(DISC, { deErstausgabe: { zeitraum: '1986' } }), { zeitraum: '1986' })
+fall('ohne Erstausgabe entsteht keine', () => gestrichen(DISC, { deErstausgabe: undefined }), undefined)
 fall('ohne Prüftag zählt nichts', () => nach(titel(), [ja({ checkedAt: undefined })]), unveraendert)
 
 /* Der echte Fall: I’m Standing on a Million Lives mit den echten Handbelegen. */

@@ -58,6 +58,7 @@ import { limitNachBudget, WOCHEN_BUDGET_MINUTEN } from './lib/jw-takt.ts'
 import { ladeFrische } from './lib/jw-frische.ts'
 import { faelligeTitel } from './lib/faellige-termine.ts'
 import { ANBIETERLISTEN, listenVorrangAbrufen, seiteVonJustWatch } from './lib/jw-anbieterliste.ts'
+import { akKarte, titelVerweis } from './lib/titel-link.ts'
 import { bekannteTmdbKennungen, geschwisterKennungen, namensSchlange, suchNamen, waehleKnoten } from './lib/jw-namenssuche.ts'
 
 const ENDPUNKT = 'https://apis.justwatch.com/graphql'
@@ -528,7 +529,7 @@ function tonspurZeilen(titles: Title[], bestand: Record<string, Befund>): string
           ? 'nur Untertitel deutsch'
           : 'kein Deutsch'
       zeilen.push(
-        `| [${t.titleDe ?? t.titleRomaji}](https://anime-kalender.de/#/datenbank?t=${t.id}) | ${s.platform} | ${urteil} | \`${audio.join(', ')}\` | [JustWatch](https://www.justwatch.com${b.jwPfad}) |`,
+        `| ${titelVerweis(String(t.titleDe ?? t.titleRomaji), t.id, akKarte())} | ${s.platform} | ${urteil} | \`${audio.join(', ')}\` | [JustWatch](https://www.justwatch.com${b.jwPfad}) |`,
       )
     }
   }
@@ -556,7 +557,7 @@ function ohneWegZeilen(titles: Title[], bestand: Record<string, Befund>): string
     const beste = b.angebote.filter((a) => a.url && !/^justwatch/i.test(a.anbieter)).slice(0, 4)
     if (!beste.length) continue
     ohneWeg.push(
-      `| [${t.titleDe ?? t.titleRomaji}](https://anime-kalender.de/#/datenbank?t=${t.id}) | ${beste
+      `| ${titelVerweis(String(t.titleDe ?? t.titleRomaji), t.id, akKarte())} | ${beste
         .map((a) => `[${a.anbieter}](${a.url})${a.audio.includes('de') ? ' 🇩🇪' : ''}`)
         .join(', ')} |`,
     )

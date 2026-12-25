@@ -24,6 +24,11 @@ const roh = Object.fromEntries([
   eintrag(5, { anbieterDe: ['Netflix'], netzwerk: 'YouTube' }),
   eintrag(7, { titleEn: 'Doppelt', netzwerk: 'Netflix' }),
   eintrag(8, { titleEn: 'Doppelt', netzwerk: 'Netflix', episodes: 1 }),
+  /* „Rubble & Crew“: zweimal bei TMDB, gleicher Name, Starttag und Studio. 11 teilt nur Name und Tag, 12 nur Name und Studio. */
+  eintrag(9, { titleEn: 'Bautrupp', start: '2023-02-03', studios: ['Spin Master'], anbieterDe: ['Netflix'] }),
+  eintrag(10, { titleEn: 'Bautrupp', start: '2023-02-03', studios: ['Spin Master'], anbieterDe: ['WOW'], stimmen: 31 }),
+  eintrag(11, { titleEn: 'Bautrupp', start: '2023-02-03', studios: ['Anderes Studio'], anbieterDe: ['WOW'] }),
+  eintrag(12, { titleEn: 'Bautrupp', start: '2024-02-03', studios: ['Spin Master'], anbieterDe: ['WOW'] }),
 ])
 writeFileSync(join(wurzel, 'data', 'cartoons.json'), JSON.stringify(roh))
 /* Beim Laden liest `bau/grundlagen.ts` diese Handdatei; leer genügt. */
@@ -33,13 +38,19 @@ let verletzt = 0
 try {
   const { schreibeCartoons } = await import('./bau/nebendateien.ts')
   schreibeCartoons()
-  const ids = (JSON.parse(readFileSync(join(wurzel, 'public', 'data', 'cartoons.json'), 'utf8')) as { id: number }[]).map((t) => t.id).sort((a, b) => b - a)
-  const soll = [-3, -4, -5, -8]
+  const titel = JSON.parse(readFileSync(join(wurzel, 'public', 'data', 'cartoons.json'), 'utf8')) as { id: number; streams: { platform: string }[] }[]
+  const ids = titel.map((t) => t.id).sort((a, b) => b - a)
+  const soll = [-3, -4, -5, -8, -10, -11, -12]
+  const wege = titel.find((t) => t.id === -10)?.streams.map((s) => s.platform).sort().join()
+  if (wege !== 'netflix,wow') {
+    verletzt++
+    console.error(`  ✖ die doppelte Serie behält beide Anbieter — gefunden ${wege}`)
+  }
   if (JSON.stringify(ids) !== JSON.stringify(soll)) {
     verletzt++
     console.error(`  ✖ Bau schreibt nur Cartoons mit Aufnahmebeleg — erwartet ${soll}, gefunden ${ids}`)
   } else {
-    console.log('  ✓ Bau schreibt nur Cartoons mit Aufnahmebeleg (ohne Beleg, Webkanal und die doppelte Ankündigung fehlen)')
+    console.log('  ✓ Bau schreibt nur Cartoons mit Aufnahmebeleg (ohne Beleg, Webkanal, die doppelte Ankündigung und die doppelte Serie fehlen)')
   }
 } finally {
   rmSync(wurzel, { recursive: true, force: true })

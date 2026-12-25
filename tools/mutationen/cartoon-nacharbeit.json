@@ -1,0 +1,17 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [] },
+  { "name": "fetch-cartoons: Lücken-Stichprobe nicht gerufen", "datei": "pipeline/fetch-cartoons.ts", "suche": "await pruefeLuecken(bestand, schluessel)", "ersetze": "void pruefeLuecken", "tests": ["npx tsx pipeline/check-cartoon-lauf.ts"] },
+  { "name": "fetch-cartoons: fehlende Namen machen nicht fällig", "datei": "pipeline/fetch-cartoons.ts", "suche": "|| braucheNamen(e) ", "ersetze": "", "tests": ["npx tsx pipeline/check-cartoon-lauf.ts"] },
+  { "name": "namen: lateinische Namen gelten als fremd", "datei": "pipeline/lib/cartoon-namen.ts", "suche": "if (!istLateinlos(original)) return", "ersetze": "if (false) return", "tests": ["npx tsx pipeline/check-cartoon-lauf.ts"] },
+  { "name": "namen: englischer Name ignoriert", "datei": "pipeline/lib/cartoon-namen.ts", "suche": "englischerName(uebersetzungen) ?? original", "ersetze": "original", "tests": ["npx tsx pipeline/check-cartoon-lauf.ts"] },
+  { "name": "namen: deutsche Übersetzung statt englischer", "datei": "pipeline/lib/cartoon-namen.ts", "suche": "u.iso_639_1 === 'en'", "ersetze": "u.iso_639_1 === 'de'", "tests": ["npx tsx pipeline/check-cartoon-lauf.ts"] },
+  { "name": "namen: leerer englischer Name zählt", "datei": "pipeline/lib/cartoon-namen.ts", "suche": "n && !istLateinlos(n)", "ersetze": "n !== undefined", "tests": ["npx tsx pipeline/check-cartoon-lauf.ts"] },
+  { "name": "namen: Originalname nicht vermerkt", "datei": "pipeline/lib/cartoon-namen.ts", "suche": "titleNative: original }", "ersetze": "}", "tests": ["npx tsx pipeline/check-cartoon-lauf.ts"] },
+  { "name": "cartoons: Originalname nicht am Titel", "datei": "pipeline/lib/cartoons.ts", "suche": "titleNative: e.titleNative !== anzeige ? e.titleNative : undefined,", "ersetze": "", "tests": ["npx tsx pipeline/check-cartoon-lauf.ts"] },
+  { "name": "cartoons: Originalname doppelt am Titel", "datei": "pipeline/lib/cartoons.ts", "suche": "e.titleNative !== anzeige ?", "ersetze": "true ?", "tests": ["npx tsx pipeline/check-cartoon-lauf.ts"] },
+  { "name": "aufnahme: doppelte Serie ohne Studiovergleich", "datei": "pipeline/lib/cartoon-aufnahme.ts", "suche": "(b.studios ?? []).some((s) => (e.studios ?? []).includes(s))", "ersetze": "true", "tests": ["npx tsx pipeline/check-cartoon-aufnahme-bau.ts"] },
+  { "name": "aufnahme: doppelte Serie ohne Starttag", "datei": "pipeline/lib/cartoon-aufnahme.ts", "suche": "`${name}|${e.start}`", "ersetze": "name", "tests": ["npx tsx pipeline/check-cartoon-aufnahme-bau.ts"] },
+  { "name": "aufnahme: Anbieter der Doppelten verloren", "datei": "pipeline/lib/cartoon-aufnahme.ts", "suche": "[...jetzt.anbieterDe, ...e.anbieterDe]", "ersetze": "jetzt.anbieterDe", "tests": ["npx tsx pipeline/check-cartoon-aufnahme-bau.ts"] },
+  { "name": "aufnahme: weniger Stimmen gewinnt", "datei": "pipeline/lib/cartoon-aufnahme.ts", "suche": "(b.stimmen ?? 0) - (a.stimmen ?? 0)", "ersetze": "(a.stimmen ?? 0) - (b.stimmen ?? 0)", "tests": ["npx tsx pipeline/check-cartoon-aufnahme-bau.ts"] },
+  { "name": "nebendateien: doppelte Serie bleibt", "datei": "pipeline/bau/nebendateien.ts", "suche": "ohneDoppelteSerie(ohneDoppelteAnkuendigung(Object.values(roh).filter(hatAufnahmeBeleg)))", "ersetze": "ohneDoppelteAnkuendigung(Object.values(roh).filter(hatAufnahmeBeleg))", "tests": ["npx tsx pipeline/check-cartoon-aufnahme-bau.ts"] }
+]

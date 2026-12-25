@@ -450,6 +450,7 @@ pipeline/check-handbelege-nein-ueberholt-lauf.ts
 pipeline/check-handbelege-veraltet-lauf.ts
 pipeline/check-handlung-eigen-hinweis.ts
 pipeline/check-handlung-eigen.ts
+pipeline/check-handlung-hinter-toggle.ts
 pipeline/check-handlung-quelle-panel.ts
 pipeline/check-handlung-quelle-zeile.ts
 pipeline/check-handlung-quelle.ts
@@ -1322,3 +1323,4 @@ pipeline/check-bestand-verluste.ts
 pipeline/check-wege-gewollt-entfernt.ts
 pipeline/check-abruf-sperre.ts
 pipeline/check-beleg-geprueft.ts
+pipeline/check-folgentitel-wikipedia.ts

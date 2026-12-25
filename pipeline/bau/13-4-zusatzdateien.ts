@@ -18,6 +18,7 @@ import { type AnisearchEintrag } from './01-quellen.ts'
 import { type SynopsisEintrag } from './13-1-anreichern.ts'
 import { type SlimTitel } from './13-2-auslieferung.ts'
 import { ergaenzeCoverGross } from './cover-gross.ts'
+import { ergaenzeEigeneHandlungen } from './handlung-eigen-einbinden.ts'
 import { ausgelieferteCartoons, riegelHandlungQuellen } from '../lib/handlung-quellen.ts'
 import { ohneBelegteSynchro } from './synchro-belegt.ts'
 import { schreibeSaisonDatei } from './saison-datei.ts'
@@ -384,6 +385,9 @@ export function schreibeZusatzdateien({ titles, anisearch, slim, verschoben, rel
   ergaenzeCoverGross(synopses, slim)
   schreibeSaisonDatei(titles, releases)
   schreibeAnisearchOffen(slim)
+  /* Erst hier steht `ohne-synchro.json`: Eigene Texte gelten auch für die Titel hinter dem Schalter. */
+  const ausKatalog = readJson<(Title & { anisearchId?: number })[]>(`${OUT}/ohne-synchro.json`, [])
+  ergaenzeEigeneHandlungen(synopses, slim, ausKatalog)
   riegelHandlungQuellen(synopses, ausgelieferteCartoons(readJson<Title[]>(`${OUT}/cartoons.json`, []), readJson<Title[]>(`${OUT}/titles-core.json`, [])))
   schreibeSynopsenGruppen(synopses)
   schreibeDiscGruppen(titles)
@@ -414,7 +418,6 @@ export function schreibeZusatzdateien({ titles, anisearch, slim, verschoben, rel
     Gefragt ist „seit wann gibt es das hier", nicht „auf welchem Weg".
   */
   const deStart = fruehesterDeutscherStart(releases)
-  const ausKatalog = readJson<Title[]>(`${OUT}/ohne-synchro.json`, [])
   meldeSeitenVerdacht([...slim, ...ausKatalog], anisearch)
   const cartoons = cartoonsMitReihe()
   const imBestand = new Set([...slim, ...cartoons].map((t) => t.id))

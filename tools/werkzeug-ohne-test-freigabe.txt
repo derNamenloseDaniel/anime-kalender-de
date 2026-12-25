@@ -21,3 +21,4 @@ tools/prime-faellig.d.mts # reine Typdeklaration zu prime-faellig.mjs, ohne Lauf
 tools/verdacht.d.mts # reine Typdeklaration zu verdacht.mjs, ohne Laufzeitcode; die Passung prüft tsc über check-jw-deutsch-seit.ts, die Funktionen testet wiedervorlage-schliesst.test.mjs
 tools/verdacht-ungemessene-folgen.d.mts # reine Typdeklaration zu verdacht-ungemessene-folgen.mjs, ohne Laufzeitcode; die Passung prüft tsc über rueckkehr-nachmessen.test.ts, die Funktionen testet dieselbe Datei
 tools/prime-schwester-seiten.d.mts # reine Typdeklaration zu prime-schwester-seiten.mjs, ohne Laufzeitcode; die Passung prüft tsc über pillen-luecken.ts, die Funktionen testet amazon-liste-schliesst.test.mjs
+tools/netflix-ohne-staffel-mock.d.mts # reine Typdeklaration zu netflix-ohne-staffel-mock.mjs, ohne Laufzeitcode; die Passung prüft tsc über check-netflix-ohne-staffel-lauf.ts, die Kulisse fährt derselbe Test

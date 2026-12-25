@@ -19,6 +19,7 @@ const wurzel = mkdtempSync(join(tmpdir(), 'cr-spaetester-'))
 process.env.AK_ROOT = wurzel
 mkdirSync(join(wurzel, 'data/curated'), { recursive: true })
 for (const leer of ['kino-ankuendigungen.yaml', 'shop-wege-falsches-ziel.yaml', 'dub-confirmed.yaml', 'anisearch-ids-hand.yaml']) writeFileSync(join(wurzel, 'data', leer), '[]\n')
+writeFileSync(join(wurzel, 'data', 'ankuendigungen.yaml'), 'eintraege: []\n')
 const { mitSpaetestenTagen, merkeSpaetereTage } = await import('./lib/cr-spaetester-termin.ts')
 
 let fehler = 0

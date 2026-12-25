@@ -23,24 +23,30 @@ export interface KatalogPlan {
   /** Fertige Jahre, die der Lauf als erledigt kennt. */
   fertig: number[]
   /**
-   * Letzter Jahrgang, den der Lauf danach als fertig abhakt: das vorletzte Jahr. Serien aus dem Herbst laufen über Neujahr; hakte der erste Wochenlauf im
-   * Januar das Vorjahr ab (bis 25.12.2026 die Regel, fällig am 04.01.2027), bliebe ihr Stand für immer „läuft“ und ein verschobener Start ungelesen.
+   * Letzter Jahrgang, den der Lauf danach als fertig abhakt: das Vorjahr, im Januar und Februar erst das vorletzte. Serien aus dem Herbst laufen über Neujahr;
+   * hakte der erste Wochenlauf im Januar das Vorjahr ab (bis 25.12.2026 die Regel, fällig am 04.01.2027), bliebe ihr Stand für immer „läuft“ und ein
+   * verschobener Start ungelesen. Der erste Wochenlauf ab März holt das Vorjahr ein letztes Mal ganz und hakt es ab.
    */
   fertigBis: number
   /** Fingerabdruck, der in die Datei geschrieben wird. */
   relFassung: string | undefined
 }
 
+/** Bis zu diesem Monat bleibt das Vorjahr offen. */
+const VORJAHR_OFFEN_BIS_MONAT = 2
+
 export function planeKatalogLauf(args: {
   vorhanden: KatalogStand | undefined
   frischGewuenscht: boolean
   relFassung: string
-  jahr: number
+  /** Tag des Laufs, `JJJJ-MM-TT`. */
+  heute: string
   abJahr: number
   frischSeiten: number
 }): KatalogPlan {
-  const { vorhanden, frischGewuenscht, relFassung, jahr, abJahr, frischSeiten } = args
-  const fertigBis = jahr - 2
+  const { vorhanden, frischGewuenscht, relFassung, heute, abJahr, frischSeiten } = args
+  const jahr = Number(heute.slice(0, 4))
+  const fertigBis = Number(heute.slice(5, 7)) <= VORJAHR_OFFEN_BIS_MONAT ? jahr - 2 : jahr - 1
   const veraltet = Boolean(vorhanden) && vorhanden?.relFassung !== relFassung
   if (frischGewuenscht) {
     return {

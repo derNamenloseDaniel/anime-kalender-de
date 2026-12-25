@@ -21,7 +21,7 @@ Anlass: Am 25.12. standen zwei Bauabbrüche fest (01.01. und 01.02.2027, [verton
 | 28.12.2026 | Crunchyroll-Wochenprogramm „28. Dezember bis 3. Januar“ hieß 2025, alle deutschen Folgen der Woche verworfen | behoben (`wocheAus`) |
 | 31.12.2026 | DD-20: Quelle über 90 Tage alt; erst drei Titel in Quarantäne, ab 01.01. fünf und damit jeder Bestandsbau rot | behoben (`trenneGealtert`) |
 | 01.01.2027 | Artikel ohne Jahr: „Start: 28. Dezember“ wurde ein Termin im Dezember 2027 | behoben (`jahrOhneAngabe`) |
-| 04.01.2027 | Wochenlauf hakt den AniList-Jahrgang 2026 für immer ab | behoben (`fertigBis`) |
+| 04.01.2027 | Wochenlauf hakt den AniList-Jahrgang 2026 für immer ab | behoben: das Vorjahr bleibt bis Ende Februar offen (`fertigBis`) |
 | 05.01.2027 | DD-24: angekündigte Synchro ohne Tag war kein Beleg, Bau rot am Tag des japanischen Starts (213752) | behoben |
 | 19.01.2027 | `check:logic` in jedem PR rot: zwei Blöcke mit `baueNews` lasen die echte Uhr bei festen Herbsttagen | behoben (`festeUhr`) |
 | 01.01.2027 | Saisonseite fällt mit dem ersten Bau von 63 auf 2 Serien | offen, Entscheidung |

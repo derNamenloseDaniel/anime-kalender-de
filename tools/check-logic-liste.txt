@@ -550,6 +550,7 @@ pipeline/check-kapitel-katalog.ts
 pipeline/check-kapitel-shop-wege.ts
 pipeline/check-kasten-hinweis.ts
 pipeline/check-katalog-eingefroren.ts
+pipeline/check-katalog-jahrgang.ts
 pipeline/check-katalog-release.ts
 pipeline/check-katalogstart-kasten.ts
 pipeline/check-katalogstart-tag.ts

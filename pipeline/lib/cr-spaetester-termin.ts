@@ -1,9 +1,7 @@
 /**
  * **Crunchyroll datiert deutsche Folgen nachträglich zurück** (25.12.2026, Burn the Witch).
- *
  * `premium_available_date` des deutschen Folgenobjekts sagte bis zum 07.09.2026 den 15.03.2021, seit dem 12.10.2026 den 02.10.2020: den Tag der
- * Untertitelfassung. Gelesen wird beide Male derselbe deutsche Katalog, eine andere Region oder ein anderes Feld hilft also nicht. Darum merkt sich
- * `data/cr-spaetester-termin.json` je Folgenkennung den spätesten je gelesenen Tag; `data/crunchyroll-dub.json` bleibt, wie Crunchyroll antwortet.
+ * Untertitelfassung, aus demselben deutschen Katalog. Darum merkt sich `data/cr-spaetester-termin.json` je Folgenkennung den spätesten je gelesenen Tag.
  * Zahlen und Belege: `docs/wissen/quellen/crunchyroll-datiert-deutsche-folgen-zurueck-25-12-2026.md`.
  */
 import type { CrSerie, CrStaffel } from './crunchyroll-dub.ts'
@@ -19,21 +17,17 @@ export const GEDAECHTNIS_BIS = '2026-08-22'
 
 /** Crunchyrolls Datum für „kein Termin“ liegt davor (`2001-01-01T20:00:00Z` bis `2001-01-02T07:59:00Z`, 25.12.2026). */
 const ERSTER_ECHTER_TAG = '2001-01-03'
-const istKeinTermin = (iso: string): boolean => iso < ERSTER_ECHTER_TAG
 
 /** Bis zu zwei Tagen Unterschied ist es derselbe Start (Uhrzeit, Zeitzone, Tag ohne Uhrzeit). */
 const GLEICHER_START_MS = 2 * 86_400_000
 
-export interface SpaetesterTag {
+export interface SpaetesterTag extends MitOriginal {
   seriesId: string
   verfuegbarAb: string
   /** Wo der Wert stand: Datei und Commit, bei neuen Einträgen der Tag der Lesung. */
   fund: string
-  /** Der Tag der japanischen Originalfolge in derselben Antwort. Ohne ihn ersetzt der Eintrag kein Datum für „kein Termin“ (`ersetzePlatzhalter`). */
-  original?: string
 }
 export type SpaetesteTage = Record<string, SpaetesterTag>
-type Folge = NonNullable<CrStaffel['deutscheFolgen']>[number]
 
 export const ladeSpaetesteTage = (): SpaetesteTage => readJson<{ folgen: SpaetesteTage }>(SPAETESTE_DATEI, { folgen: {} }).folgen
 
@@ -84,12 +78,46 @@ function giltGemerkt(gelesen: string[], spaetere: number): boolean {
   if (spaetere * 2 < gelesen.length) return false
   const tag = (iso: string): string => nachBerlin(iso)?.datum ?? ''
   const erster = tag([...gelesen].sort()[0]!)
+  /* Ein Block mit dem Datum für „kein Termin“ kommt nicht bis hier (`berichtigterBlock`). */
   /* Den Takt nur messen, wo er entscheidet: `nachBerlin` kostet je Aufruf rund 0,1 ms. */
   return erster < ERSTE_WOCHEN_SYNCHRO || messeRhythmus(gelesen.map(tag)) === 'weekly'
 }
 
 /** Wie oft eine Folge an einem früheren Tag kam als die vor ihr; die Uhrzeit zählt nicht. */
 const rueckspruenge = (folgen: Folge[]): number => folgen.slice(1).filter((f, i) => f.verfuegbarAb! < folgen[i]!.verfuegbarAb!.slice(0, 10)).length
+
+/**
+ * Der Block mit den gemerkten Tagen, sonst derselbe. Käme dadurch eine spätere Folge vor eine frühere, fehlt für diese der gemerkte Tag (Lycoris Recoil,
+ * Folge 6): Dann bleibt der Block, denn ein Termin mit rückwärts laufenden Folgen bricht den Bau ab.
+ */
+function berichtigterBlock(block: CrStaffel, gemerkt: SpaetesteTage): CrStaffel {
+  const ersatz = ersetzePlatzhalter(block, gemerkt)
+  if (ersatz) return 'block' in ersatz ? ersatz.block : block
+  const folgen = datierte(block)
+  const spaetere = folgen.filter((f) => spaetererTag(f, gemerkt)).length
+  if (!spaetere || !giltGemerkt(folgen.map((f) => f.verfuegbarAb!), spaetere)) return block
+  const neu = mitGemerkten(block, gemerkt)
+  return rueckspruenge(datierte(neu)) > rueckspruenge(folgen) ? block : neu
+}
+
+/** Die Serien mit dem spätesten gelesenen Tag je Folge, wo er gilt; alles andere bleibt dasselbe Objekt. */
+export function mitSpaetestenTagen(serien: CrSerie[], gemerkt: SpaetesteTage): CrSerie[] {
+  return serien.map((s) => {
+    const staffeln = s.staffeln?.map((st) => berichtigterBlock(st, gemerkt))
+    return staffeln?.some((st, i) => st !== s.staffeln![i]) ? { ...s, staffeln } : s
+  })
+}
+
+type Folge = NonNullable<CrStaffel['deutscheFolgen']>[number]
+
+interface MitOriginal {
+  /** Der Tag der japanischen Originalfolge in derselben Antwort. Ohne ihn ersetzt der Eintrag kein Datum für „kein Termin“ (`ersetzePlatzhalter`). */
+  original?: string
+}
+
+function istKeinTermin(iso: string): boolean {
+  return iso < ERSTER_ECHTER_TAG
+}
 
 /** Der gemerkte Tag einer Folge, wenn er deutlich nach dem gelesenen liegt. */
 function spaetererTag(f: Folge, gemerkt: SpaetesteTage): string | undefined {
@@ -141,26 +169,4 @@ export function platzhalterBericht(serien: CrSerie[], gemerkt: SpaetesteTage): {
     }
   }
   return { ersetzt, verworfen }
-}
-
-/**
- * Der Block mit den gemerkten Tagen, sonst derselbe. Käme dadurch eine spätere Folge vor eine frühere, fehlt für diese der gemerkte Tag (Lycoris Recoil,
- * Folge 6): Dann bleibt der Block, denn ein Termin mit rückwärts laufenden Folgen bricht den Bau ab.
- */
-function berichtigterBlock(block: CrStaffel, gemerkt: SpaetesteTage): CrStaffel {
-  const ersatz = ersetzePlatzhalter(block, gemerkt)
-  if (ersatz) return 'block' in ersatz ? ersatz.block : block
-  const folgen = datierte(block)
-  const spaetere = folgen.filter((f) => spaetererTag(f, gemerkt)).length
-  if (!spaetere || !giltGemerkt(folgen.map((f) => f.verfuegbarAb!), spaetere)) return block
-  const neu = mitGemerkten(block, gemerkt)
-  return rueckspruenge(datierte(neu)) > rueckspruenge(folgen) ? block : neu
-}
-
-/** Die Serien mit dem spätesten gelesenen Tag je Folge, wo er gilt; alles andere bleibt dasselbe Objekt. */
-export function mitSpaetestenTagen(serien: CrSerie[], gemerkt: SpaetesteTage): CrSerie[] {
-  return serien.map((s) => {
-    const staffeln = s.staffeln?.map((st) => berichtigterBlock(st, gemerkt))
-    return staffeln?.some((st, i) => st !== s.staffeln![i]) ? { ...s, staffeln } : s
-  })
 }

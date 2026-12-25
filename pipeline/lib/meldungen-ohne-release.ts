@@ -45,10 +45,11 @@ const kernName = (titel: string): string => glatt(titel.split(/\s[–-]\s/)[0]!)
 
 /**
  * **Steht die Meldung schon als Termin im Kalender?** Die Claude-Lesung zählt eine Meldung als Verlust, wenn sie den Staffelzusatz keinem Titel
- * zuordnet; der Termin steht oft trotzdem da (Shaman King – Staffel 4, Berserk – Part 2: Handeintrag mit diesem Artikel; Goblin Slayer Staffel 2:
- * anderer Artikel, selber Tag). Belegt heißt: Ein Name des Termins oder seines Titels beginnt mit dem Kern der Meldung, und der Termin nennt den
- * Artikel als Beleg oder startet am gemeldeten Tag beim gemeldeten Anbieter. Ein Einzelartikel trägt statt eines Titels die Überschrift („RTL+ nimmt
- * drei beliebte Anime-Klassiker …“): ihn belegt jeder Termin mit dem Artikel; was fehlt, steht mit eigenem Titel auf der Liste (Die Biene Maja).
+ * zuordnet; der Termin steht oft trotzdem da (Shaman King – Staffel 4, Berserk – Part 2: Handeintrag mit diesem Artikel als Beleg; Goblin Slayer
+ * Staffel 2: Termin aus einem anderen Artikel am selben Tag). Belegt heißt: ein Name des Termins oder seines Titels beginnt mit dem Kern der
+ * Meldung, und der Termin nennt den Artikel als Beleg oder startet am gemeldeten Tag beim gemeldeten Anbieter. Ein Einzelartikel trägt statt
+ * eines Titels die Überschrift („RTL+ nimmt drei beliebte Anime-Klassiker …“): ihn belegt jeder Termin mit dem Artikel als Beleg; was davon
+ * fehlt, steht mit eigenem Titel aus der Claude-Lesung auf der Liste (Die Biene Maja).
  */
 export function belegtDurchTermin(e: NichtZugeordnet, termine: KalenderTermin[]): boolean {
   if (e.quelle === 'Einzelartikel' && termine.some((t) => t.sources.includes(e.artikel))) return true

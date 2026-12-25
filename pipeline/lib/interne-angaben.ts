@@ -1,7 +1,6 @@
 /**
  * **Keine Angabe aus der Pflege in veröffentlichten Daten** (26.10.2026): „laut Daniels Sichtung“ stand in einer Notiz und im Panel.
- * Geprüft wird nach Feldern, nicht nach Wörtern: In den Feldern der Liste stehen echte Namen (Sprecher, Figur, Titel, Synopse,
- * Folgentitel) und sind ausgenommen; jedes andere Textfeld darf keine Person der Pflege nennen.
+ * Geprüft wird nach Feldern, nicht nach Wörtern: Die Felder der Liste tragen echte Namen; jedes andere Textfeld darf keine Person der Pflege nennen.
  */
 export const PFLEGE = /daniel|zaiser/i
 
@@ -32,9 +31,6 @@ function erlaubt(datei: string, feld: string): boolean {
   return NAMEN_AUSNAHMEN.some((a) => a.datei.test(datei) && (a.felder.includes('*') || a.felder.includes(feld)))
 }
 
-/** Das eigene Repo als Fundstelle in `sources` (öffentlich, steht auch im Seitenfuß): Der Kontoname in der Adresse ist keine Angabe aus der Pflege. */
-const REPO_ADRESSE = 'https://github.com/derNamenloseDaniel/anime-kalender-de/'
-
 /** Zeilen „datei :: feld :: Ausschnitt“ für jeden Treffer außerhalb der Namensfelder; `datei` relativ zu `public/data`. */
 export function interneAngaben(datei: string, wert: unknown, feld = '(wurzel)'): string[] {
   if (feld === 'sources' && typeof wert === 'string' && wert.startsWith(REPO_ADRESSE)) return interneAngaben(datei, wert.slice(REPO_ADRESSE.length), feld)
@@ -53,3 +49,6 @@ export function interneAngaben(datei: string, wert: unknown, feld = '(wurzel)'):
   }
   return []
 }
+
+/** Das eigene Repo als Fundstelle in `sources` (öffentlich, steht auch im Seitenfuß): Der Kontoname in der Adresse ist keine Angabe aus der Pflege. */
+const REPO_ADRESSE = 'https://github.com/derNamenloseDaniel/anime-kalender-de/'

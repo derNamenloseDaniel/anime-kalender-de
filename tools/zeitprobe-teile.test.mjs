@@ -158,6 +158,7 @@ for (const jetzt of ['Date.now()', 'new Date().getTime()', 'Date.parse(Date())',
 const FORMAT = 'const f = new Intl.DateTimeFormat("sv-SE"); const soll = new Date().toISOString().slice(0, 10);'
 assert.equal(uhr(`${FORMAT} f.format() === soll && f.formatToParts().map((p) => p.value).join("") === soll`), 'true', 'Intl ohne Zeitpunkt')
 assert.equal(uhr(`${FORMAT} f.format(0) + f.formatToParts(0)[0].value`), '1970-01-011970', 'Intl mit Zeitpunkt')
+assert.equal(uhr('class U extends Date {}; new U() instanceof U'), 'true', 'eine Unterklasse bleibt sie selbst')
 assert.equal(uhr('new Date(0).toISOString() + new Date(2026, 0, 2).getDate() + Date.UTC(1970, 0, 2) + (structuredClone(new Date(0)) instanceof Date)'), '1970-01-01T00:00:00.000Z286400000true', 'mit Argumenten wie das Original')
 assert.equal(uhr(ABSTAND('Date.now()'), ''), '0', 'ohne Variable geht die Uhr richtig')
 assert.equal(uhr(ABSTAND('Date.now()'), '0'), '0')

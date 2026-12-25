@@ -4,7 +4,7 @@
  * (N59, 25.12.2026). Darum hat jede bekannte Plattform immer eine Datei, notfalls ohne Termin, dazu jede, die die
  * Abo-Seite anbietet (`meta.platforms`).
  */
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { buildIcs } from '../../shared/ics.ts'
 import { PLATFORMS, type PlatformId } from '../../shared/types.ts'
@@ -18,11 +18,14 @@ export const plattformFeed = (platform: PlatformId): string => `platform-${platf
 export const plattformKalender = (platform: PlatformId): string => `Anime-Kalender DE – ${platform}`
 
 /**
- * Seitenbau: Die ausgelieferten Daten können älter sein als die Regel oben. Was in `dist/data/feeds/` fehlt, entsteht als
- * leerer Kalender; vorhandene Dateien bleiben unberührt. Liefert die Zahl der neuen Dateien.
+ * Seitenbau: Die ausgelieferten Daten können älter sein als die Regel oben. Was in `<datenOrdner>/feeds/` fehlt, entsteht als
+ * leerer Kalender; vorhandene Dateien bleiben unberührt. Muss vor den Inhalts-Kennungen laufen (`tools/vite-kennungen.ts`),
+ * sonst nennt `meta.json` für `feeds/` eine andere Kennung als die ausgelieferten Dateien. Liefert die Zahl der neuen Dateien.
  */
-export function ergaenzeFeeds(dist: string, angeboten: readonly PlatformId[]): number {
-  const ordner = join(dist, 'data', 'feeds')
+export function ergaenzeFeeds(datenOrdner: string): number {
+  const meta = join(datenOrdner, 'meta.json')
+  const angeboten = existsSync(meta) ? ((JSON.parse(readFileSync(meta, 'utf8')) as { platforms?: PlatformId[] }).platforms ?? []) : []
+  const ordner = join(datenOrdner, 'feeds')
   mkdirSync(ordner, { recursive: true })
   const fehlend = feedPlattformen(angeboten).filter((p) => !existsSync(join(ordner, plattformFeed(p))))
   for (const p of fehlend) writeFileSync(join(ordner, plattformFeed(p)), buildIcs([], { abo: true, calendarName: plattformKalender(p) }))

@@ -1,7 +1,5 @@
 /**
- * Zusicherung: Der echte Seitenbau (`build-share-pages.ts`) schreibt die Weiterleitungen alter Adressen und ergänzt fehlende
- * Kalender (N59, 25.12.2026). Läuft als Prozess gegen eine Wegwerf-Wurzel (`AK_ROOT`) mit festen Daten, danach prüft der
- * Link-Wächter das entstandene `dist/`. Aufruf: `npx tsx pipeline/check-seiten-umleitungen-lauf.ts`
+ * Zusicherung: Der echte Seitenbau (`build-share-pages.ts`) schreibt die Weiterleitungen alter Adressen (N59, 25.12.2026). Läuft als Prozess gegen eine Wegwerf-Wurzel (`AK_ROOT`) mit festen Daten. Aufruf: `npx tsx pipeline/check-seiten-umleitungen-lauf.ts`
  */
 import { spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
@@ -44,7 +42,6 @@ try {
   const bauen = () => spawnSync(process.execPath, [tsx, join(repo, 'pipeline/build-share-pages.ts')], { env: { ...process.env, AK_ROOT: kulisse, SITE_URL: 'https://anime-kalender.de/' }, cwd: kulisse, encoding: 'utf8', windowsHide: true, timeout: 120_000 })
   const lauf = bauen()
   pruefe('Seitenbau läuft durch', lauf.status === 0, lauf.stderr.slice(-600))
-  pruefe('Schlusszeilen nennen Kalender und Weiterleitungen', lauf.stdout.includes('16 leere Plattform-Kalender ergänzt'), lauf.stdout)
   pruefe('Weiterleitungen: 4 zur Titelseite, 1 zum Panel', lauf.stdout.includes('Weiterleitungen: 4 zur Titelseite, 1 zum Panel'), lauf.stdout)
 
   const ziel = (von: string): string => {
@@ -58,9 +55,6 @@ try {
     ['früher veröffentlichte Schreibweise', 'al-er-name-900001', 't/1/'],
     ['Cartoon mit Termin', '-900009', 't/mit-termin-900009/'],
   ]) pruefe(`${name}: /t/${von}/ → ${soll}`, ziel(von!) === soll, ziel(von!))
-  pruefe('angebotene Plattform hat ihre Datei', existsSync(join(kulisse, 'dist/data/feeds/platform-unbekannt.ics')))
-  pruefe('jede bekannte Plattform hat ihre Datei', ['aniverse', 'netflix', 'wow'].every((p) => existsSync(join(kulisse, 'dist/data/feeds', `platform-${p}.ics`))))
-
   /* Ohne Umzugsdateien, Rohdaten und meta.json (ein frischer Bestand) baut die Seite trotzdem. */
   for (const [name, fehlend] of [
     ['Rohdaten, frühere Adressen und meta.json', ['data/cartoons.json', 'data/cartoon-alte-adressen.json', 'public/data/meta.json']],
@@ -74,5 +68,5 @@ try {
 } finally {
   rmSync(kulisse, { recursive: true, force: true })
 }
-console.log(verletzt ? `\n${verletzt} Zusicherung(en) verletzt.` : 'Seitenbau: alte Adressen leiten weiter, Kalender vollständig.')
+console.log(verletzt ? `\n${verletzt} Zusicherung(en) verletzt.` : 'Seitenbau: alte Adressen leiten weiter.')
 process.exit(verletzt ? 1 : 0)

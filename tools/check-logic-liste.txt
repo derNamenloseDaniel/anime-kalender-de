@@ -553,6 +553,7 @@ pipeline/check-kein-weg-trotz-quelle.ts
 pipeline/check-kern-angebot-seit-lauf.ts
 pipeline/check-kern-angebot-seit-verdrahtung.ts
 pipeline/check-kern-angebot-seit.ts
+pipeline/check-kern-erwartet.ts
 pipeline/check-kino-zuletzt.ts
 pipeline/check-kopf-bild-lcp.ts
 pipeline/check-kopf-menue.ts

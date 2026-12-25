@@ -53,7 +53,8 @@ export function NewsTag({ tag, alle, offen, gleichOffen, schalteGleich, umschalt
                 umschalten={umschalten}
                 e={e}
                 auf={offen.has(schluesselVon(e))}
-                erste={sortiert[0]!}
+                /* Die Kurzform nennt eine geltende Meldung, solange es eine gibt. */
+                erste={sortiert.find((m) => !m.zurueckgezogen) ?? sortiert[0]!}
                 t={t}
                 arten={arten}
                 sortiert={sortiert}

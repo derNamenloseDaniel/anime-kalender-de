@@ -63,7 +63,13 @@ const weg = { platform: 'rtlplus', dub: true, dubRanges: rtl.dubRanges } as Stre
 const mit = pilleUnten({ title: titel, s: weg, releases: [s4], folgenAngabe: 'detail.folgenBereich:{"bereich":"1–136"}', today: '2026-11-21', t: T, staffelAngabe: angabe(horizonte, weg, [s4]) })
 pruefe('Pille Horizonte RTL+: Staffeln, ohne „seit 20.11.2026“', mit === `${S13} · ${S4F1}`, mit)
 const ohne = pilleUnten({ title: titel, s: weg, releases: [s4], folgenAngabe: 'detail.folgenBereich:{"bereich":"1–136"}', today: '2026-11-21', t: T })
-pruefe('Gegenfall ohne Staffeln: Bereich und „seit“ wie bisher', ohne === 'detail.folgenBereich:{"bereich":"1–136"} · detail.seitDatum:{"d":"20.11.2026"}', ohne)
+pruefe('Ohne Staffeln, Weg nur bis 136: kein „seit“ vom Termin der Folge 137', ohne === 'detail.folgenBereich:{"bereich":"1–136"}', ohne)
+/* Führt der Weg die Folge 137, unterscheidet nur noch die Staffelangabe: mit ihr kein „seit“ mitten im Titel. */
+const bis137 = { ...weg, dubRanges: [{ from: 1, to: 137, dub: true }] } as StreamLink
+const teil137 = { title: titel, s: bis137, releases: [s4], folgenAngabe: 'x', today: '2026-11-21', t: T }
+pruefe('Gegenfall ohne Staffeln: „seit“ wie bisher', pilleUnten(teil137) === 'x · detail.seitDatum:{"d":"20.11.2026"}', pilleUnten(teil137))
+const mit137 = pilleUnten({ ...teil137, staffelAngabe: 'S' })
+pruefe('Staffelangabe: kein „seit“ vom Termin mitten im Titel', mit137 === 'S', mit137)
 const abEins = pilleUnten({ title: titel, s: weg, releases: [rel({ firstEpisodeNumber: 1, episodeCount: 136 })], folgenAngabe: '', today: '2026-11-21', t: T, staffelAngabe: S13 })
 pruefe('Termin ab Folge 1 bleibt „seit“ auch mit Staffeln', abEins === `${S13} · detail.seitDatum:{"d":"20.11.2026"}`, abEins)
 

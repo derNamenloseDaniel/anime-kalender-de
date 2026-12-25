@@ -64,6 +64,23 @@ console.log('\nWerbung (PV, CM, Trailer) ist weder Vertreter noch Staffel:')
   pruefe('Auch ein Titel mit englischem Namen genügt (Title-Form)', istWerbeEintrag({ titleEn: 'Anime XY PV' }) && !istWerbeEintrag({ titleEn: 'Anime XY' }))
 }
 
+console.log('\nBeiwerk vertritt keinen eigenständigen Film:')
+{
+  const clip = { id: 900116, name: 'GREEN DA KA RA × Bakemono no Ko', format: 'ONA', jpYear: 2015, beiwerk: true }
+  const pv = { id: 900117, name: 'Reihe PV', format: 'MOVIE', jpYear: 2015 }
+  const extraFilm = { id: 900118, name: 'Extrafilm', format: 'MOVIE', jpYear: 2016, beiwerk: true }
+  const film = { id: 900119, name: 'Der Junge und das Biest', format: 'MOVIE', jpYear: 2017 }
+  const serie = { id: 900120, name: 'Serie', format: 'TV', jpYear: 2018 }
+  const ova = { id: 900121, name: 'OVA', format: 'OVA', jpYear: 2014 }
+  const wahl = (...teile: Array<typeof clip | typeof pv>): number => reihenVertreter(teile).id
+  pruefe('Clip am Film: der Film vertritt die Reihe, nicht Werbung und nicht der Extrafilm', wahl(clip, pv, extraFilm, film) === film.id, wahl(clip, pv, extraFilm, film))
+  pruefe('Mit eigenständiger Serie bleibt die erste Serie Vertreter', wahl(clip, film, serie) === clip.id, wahl(clip, film, serie))
+  pruefe('Ohne eigenständigen Film bleibt die Serie', wahl(clip, ova, extraFilm) === clip.id, wahl(clip, ova, extraFilm))
+  pruefe('Ein eigenständiger Vertreter bleibt, auch wenn später ein Film folgt', wahl(ova, film) === ova.id, wahl(ova, film))
+  pruefe('Auch ein Beiwerk, das keine Serie ist, weicht dem Film', wahl({ ...ova, beiwerk: true }, film) === film.id)
+  pruefe('Eine eigenständige Serie bleibt vor einem früheren Film', wahl(ova, film, serie) === serie.id)
+}
+
 if (verletzt) {
   console.error(`\n${verletzt} Zusicherung(en) verletzt.`)
   process.exit(1)

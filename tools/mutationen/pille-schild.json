@@ -168,13 +168,13 @@
     ]
   },
   {
-    "name": "pille.tsx:184 Teilbereich auch an abgeleitetem Deutsch",
+    "name": "pille.tsx:185 Teilbereich auch an abgeleitetem Deutsch",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "const schild: SchildArt = teilweise && istVollDeutsch(art) ? 'teilweise' : art",
         "ersetze": "const schild: SchildArt = teilweise ? 'teilweise' : art",
-        "zeile": 184
+        "zeile": 185
       }
     ],
     "tests": [
@@ -182,13 +182,13 @@
     ]
   },
   {
-    "name": "pille.tsx:184 Teilbereich wird nie gezeigt",
+    "name": "pille.tsx:185 Teilbereich wird nie gezeigt",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "const schild: SchildArt = teilweise && istVollDeutsch(art) ? 'teilweise' : art",
         "ersetze": "const schild: SchildArt = art",
-        "zeile": 184
+        "zeile": 185
       }
     ],
     "tests": [
@@ -196,13 +196,13 @@
     ]
   },
   {
-    "name": "pille.tsx:187 kein Vorlesetext bei voll deutsch",
+    "name": "pille.tsx:188 kein Vorlesetext bei voll deutsch",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "return istVollDeutsch(art) ? <span data-beleg={belegAttr} className=\"sr-only\">",
         "ersetze": "return false ? <span data-beleg={belegAttr} className=\"sr-only\">",
-        "zeile": 187
+        "zeile": 188
       }
     ],
     "tests": [

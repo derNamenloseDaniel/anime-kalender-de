@@ -5,3 +5,4 @@ Fortsetzung der Teile von `docs/wissen/betrieb.md`. Einstieg: [betrieb.md](../be
 - [Meldungen ohne Übernahme tragen einen Grund (24.12.2026)](meldungen-ohne-uebernahme-24-12-2026.md)
 - [Sprünge im Detail-Panel bei direkt geöffneten Titeln (25.12.2026)](panel-spruenge-25-12-2026.md)
 - [Neue große Datendatei: erst die Zeile, dann die Datei (25.12.2026)](neue-datendatei-erst-in-die-quellen-liste-25-12-2026.md)
+- [Zeitprobe: was allein durch Zeitablauf rot wird (25.12.2026)](zeitprobe-25-12-2026.md)

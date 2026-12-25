@@ -1217,6 +1217,7 @@ pipeline/check-prime-uebersicht.ts
 tools/wissen-kopf.mjs
 pipeline/check-weg-adresse-aus-jw.ts
 pipeline/check-verpasst-anteil.ts
+pipeline/check-verpasst-balken.ts
 pipeline/check-verpasst-ohne-uhrzeit.ts
 pipeline/check-og-kennung.ts
 pipeline/check-katalog-ohne-weg.ts

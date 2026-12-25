@@ -82,7 +82,7 @@ export function VerpasstKarte({ e, tag, data, jahr, oeffne, gesehen }: {
         ) : (
           <span className="h-[85px] w-[60px] shrink-0 rounded-md bg-ak-flaeche-2" />
         )}
-        <span className="flex min-w-0 flex-col gap-1.5">
+        <span className="flex min-w-0 flex-1 flex-col gap-1.5">
           <b className="line-clamp-2 text-sm leading-snug" {...kuerzungsHinweis(name)}>{name}</b>
           {anzahl !== undefined && <VerpasstMarke anzahl={anzahl} gesamt={titel?.episodes} erschienen={e.allesGesehen} />}
           <span className={mitMarke ? 'whitespace-nowrap text-[11px] text-ak-text' : 'text-xs text-ak-text'}>{wasUndWann(e, jahr, t)}</span>

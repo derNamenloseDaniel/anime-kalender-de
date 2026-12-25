@@ -61,7 +61,7 @@ export async function setze(listenbauAm: () => Promise<string | null>, alt: Tite
   const r = setzeEin(alt, eintrag, kopf)
   if (r.art !== 'gleich') return { daten: r.daten, art: r.art }
   const frisch = r.vorher && (await auffrischen(r.vorher, listenbauAm))
-  if (frisch) return { daten: { ...r.daten, f: r.daten.f.map((e) => (e[0] === frisch[0] && e[1] === frisch[1] ? frisch : e)) }, art: r.art }
+  if (frisch) return { daten: { ...r.daten, f: r.daten.f.map((e) => (e === r.vorher ? frisch : e)) }, art: r.art }
   return { daten: r.kopfNeu ? r.daten : null, art: r.art }
 }
 

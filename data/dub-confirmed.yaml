@@ -13520,6 +13520,7 @@
   url: https://www.amazon.de/dp/B0D84DKFSH
   dub: false
   checkedAt: '2026-09-09'
+  nachgemessenAm: '2026-12-25'
   zweiteQuelle: 'Crunchyroll-Katalog DE 07.09.2026: GP5HJ845X nur ja-JP'
   note: "Kein deutscher Ton — zwei unabhängige Quellen: Prime meldet für alle 24 Folgen nur 日本語 (Meldung 4319, Kanal-Titel ADN/Crunchyroll, für sich kein Beleg), und der deutsche Crunchyroll-Katalog führt GP5HJ845X am 07.09.2026 ausschließlich mit ja-JP."
 # --- Crunchyroll-Filmsuche, gemessen am 09.09.2026 ---
@@ -13681,6 +13682,7 @@
   url: https://www.amazon.de/dp/B0GYDLTDD8
   dub: false
   checkedAt: '2026-09-09'
+  nachgemessenAm: '2026-12-25'
   zweiteQuelle: "JustWatch 2026-09-07: Anime Digital Network Amazon Channel — Ton ja, Deutsch nur als Untertitel"
   note: "Zwei Quellen ohne deutschen Ton: die Kanal-Meldung aus der Erweiterung (für sich kein Beleg, siehe CLAUDE.md) und JustWatch mit 1 Angebot(en), deren Tonspuren belegt sind und Deutsch nicht enthalten."
 - anilistId: 5081
@@ -37558,14 +37560,14 @@
   platform: primevideo
   url: https://www.amazon.de/gp/video/detail/B0CHP5RVPL
   dub: false
-  checkedAt: '2026-10-24'
+  checkedAt: '2026-12-25'
   note: "Amazon-Seite B0CHP5RVPL: alle 27 Folgen geprüft, 24 in der Region gesperrt, Abos: keine Angabe, gti=amzn1.dv.gti.4662220d-e1d8-4272-963b-a82bedf3aba2, regionsperre=laut Seite nicht mehr im Abo"
 - anilistId: 98289
   title: "Beyblade Burst: Evolution"
   platform: primevideo
   url: https://www.amazon.de/gp/video/detail/B0CHP5RVPL
   dub: false
-  checkedAt: '2026-10-24'
+  checkedAt: '2026-12-25'
   note: "Amazon-Seite B0CHP5RVPL: alle 27 Folgen geprüft, 24 in der Region gesperrt, Abos: keine Angabe, gti=amzn1.dv.gti.4662220d-e1d8-4272-963b-a82bedf3aba2, regionsperre=laut Seite nicht mehr im Abo"
 - anilistId: 111790
   title: "Haikyu!! An Land vs. In der Luft / Der ”Weg” des Balls"
@@ -44076,3 +44078,443 @@
   kanalMessung: ja
   checkedAt: '2026-12-24'
   note: "Folgen 1–9 mit deutschem Ton, Folgen 10–12 ohne deutschen Ton — Tonspuren: 日本語 — Amazon-Seite B0HKK838BT: alle 12 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.bccb7dd6-2815-41e9-9053-5c7f5deb3382 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+# --- Aus dem Browser gemeldet, abgeholt am 2026-12-25 ---
+
+# Sword Art Online (70302573): Die Meldungen vom 25.12.2026 trugen keine Staffel. Gemessen wurde nur Alicization (Folge 1 „Underworld“). Der Bau legte
+# Folgen davon auch auf Staffel 1 und leitete aus einer Staffelliste vom 24.10.2026 „nur 2 Staffeln“ ab. Drei Einträge entfernt; für War of Underworld
+# (108759, 114308) gilt weiter der Beleg vom 19.12.2026.
+- anilistId: 100182
+  title: "Sword Art Online: Alicization"
+  platform: netflix
+  url: https://www.netflix.com/title/70302573
+  dub: true
+  checkedAt: '2026-12-25'
+  note: "Folgen 1–24 mit deutschem Ton — Tonspuren: de|Deutsch, ja|Japanisch [Original], it|Italienisch, fr|Französisch, es-ES|Spanisch (Spanien), en|Englisch, zh|Mandarin, pt-BR|Portugiesisch (Brasilien), es|Spanisch (Lateinamerika), th|Thailändisch — Gemessen in der Randprobe — gemessen: Folge 1 und 24, dazwischen nicht geprüft — Folge 24: Mein Held"
+- anilistId: 142343
+  title: "Golden Kamuy 4"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CJYLSY3D
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-25'
+  note: "Tonspuren: Deutsch, English, 日本語 — Amazon-Seite B0CJYLSY3D: alle 13 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.8de72dbb-866d-4b99-b300-32c819845398 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 21
+  title: "One Piece"
+  platform: netflix
+  url: https://www.netflix.com/title/80107103
+  dub: true
+  dubRanges:
+    - from: 1
+      to: 130
+      dub: true
+      checked: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130]
+    - from: 1089
+      to: 1180
+      dub: false
+      checked: [1089, 1090, 1091, 1092, 1093, 1094, 1095, 1096, 1097, 1098, 1099, 1100, 1101, 1102, 1103, 1104, 1105, 1106, 1107, 1108, 1109, 1110, 1111, 1112, 1113, 1114, 1115, 1116, 1117, 1118, 1119, 1120, 1121, 1122, 1123, 1124, 1125, 1126, 1127, 1128, 1129, 1130, 1131, 1132, 1133, 1134, 1135, 1136, 1137, 1138, 1139, 1140, 1141, 1142, 1143, 1144, 1145, 1146, 1147, 1148, 1149, 1150, 1151, 1152, 1153, 1154, 1155, 1156, 1157, 1158, 1159, 1160, 1161, 1162, 1163, 1164, 1165, 1166, 1167, 1168, 1169, 1170, 1171, 1172, 1173, 1174, 1175, 1176, 1177, 1178, 1179, 1180]
+  checkedAt: '2026-12-25'
+  note: "Folgen 1–130 mit deutschem Ton, 131–1088 ungeprüft, Folgen 1089–1180 ohne deutschen Ton — Tonspuren: ja|Japanisch [Original] — Gemessen in der Randprobe — gemessen: Folge 1156 und 1180, dazwischen nicht geprüft — Folge 1180: Folge 1180 — Netflix: Elbaph Arc"
+- anilistId: 166521
+  title: "Golden Kamuy: Final Season"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0GKFJXSLT
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-25'
+  note: "Tonspuren: Deutsch, Deutsch [Audiobeschreibung], English, English [Audio Description], Русский, Русский [Тифлокомментарий], 日本語 — Amazon-Seite B0GKFJXSLT: alle 13 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.154db1db-df3e-44dc-a009-961f716d4197 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 204389
+  title: "A Wild Last Boss Appeared! Staffel 2"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0HJK2XKR3
+  dub: true
+  dubRanges:
+    - from: 1
+      to: 10
+      dub: true
+      checked: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    - from: 11
+      to: 12
+      dub: false
+      checked: [11, 12]
+  kanalMessung: ja
+  checkedAt: '2026-12-25'
+  note: "Folgen 1–10 mit deutschem Ton, Folgen 11–12 ohne deutschen Ton — Tonspuren: 日本語 — Amazon-Seite B0HJK2XKR3: alle 12 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.a1805407-c758-4c6b-8796-de94a8b02081 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 185756
+  title: "As a Reincarnated Aristocrat, I’ll Use My Appraisal Skill to Rise in the World: Staffel 3"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0HJ82WR5Z
+  dub: true
+  dubRanges:
+    - from: 1
+      to: 10
+      dub: true
+      checked: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    - from: 11
+      to: 12
+      dub: false
+      checked: [11, 12]
+  kanalMessung: ja
+  checkedAt: '2026-12-25'
+  note: "Folgen 1–10 mit deutschem Ton, Folgen 11–12 ohne deutschen Ton — Tonspuren: 日本語 — Amazon-Seite B0HJ82WR5Z: alle 12 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.8953ff37-b057-417a-b8c7-b8f2103752d8 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: -32896
+  title: "Der Kater mit Hut"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/0LCS6NLO5LHU5KNR8RE4YQ5VMK
+  dub: true
+  checkedAt: '2026-12-25'
+  note: "Tonspuren: Deutsch — Amazon-Seite 0LCS6NLO5LHU5KNR8RE4YQ5VMK: alle 40 Folgen geprüft, Abos: Prime, flimmerkistetvde, kixi, zdftivi, diebienede, zdfselect, zugang=abo_und_kauf, gti=amzn1.dv.gti.848e6eb9-c528-4a20-abe6-3476b9e4b614"
+- anilistId: -32896
+  title: "Der Kater mit Hut"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0GTMVKP44
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-25'
+  note: "Tonspuren: Deutsch — Amazon-Seite B0GTMVKP44: alle 40 Folgen geprüft, Abos: flimmerkistetvde, kixi, zdftivi, diebienede, zdfselect, zugang=abo_und_kauf, gti=amzn1.dv.gti.6555773b-9442-4b16-83dd-12cdb4d786ff — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: -32896
+  title: "Der Kater mit Hut"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0GKQR86TF
+  dub: true
+  checkedAt: '2026-12-25'
+  note: "Tonspuren: Deutsch — Amazon-Seite B0GKQR86TF: alle 40 Folgen geprüft, Abos: Prime, flimmerkistetvde, kixi, zdftivi, diebienede, zdfselect, zugang=abo_und_kauf, gti=amzn1.dv.gti.848e6eb9-c528-4a20-abe6-3476b9e4b614"
+- anilistId: 203275
+  title: "Devils’ Crest"
+  platform: primevideo
+  url: https://www.amazon.de/dp/B0HKLZZ54Y
+  dub: true
+  checkedAt: '2026-12-25'
+  note: "Tonspuren: Deutsch, English, Español (España), Español (Latinoamérica), Français, Italiano, Polski, Português (Brasil), Türkçe, हिन्दी, ไทย, 日本語, 日本語 [音声による説明] — Amazon-Seite B0HKLZZ54Y: alle 8 Folgen geprüft, Abos: Prime, FVOD — Staffel nicht im Bestand, Titel von der Seite gelesen, unbekannt=1, zugang=abo, gti=amzn1.dv.gti.42690aac-0b0b-4637-b8a6-70e3d1fc121c"
+- anilistId: 21518
+  title: "Food Wars! The Second Plate"
+  platform: primevideo
+  url: https://www.amazon.de/dp/B0CHH61FPJ
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-25'
+  note: "Tonspuren: Deutsch, Русский, 日本語 — Amazon-Seite B0CHH61FPJ: alle 13 Folgen geprüft, Abos: crunchyrollde — Staffel nicht im Bestand, Titel von der Seite gelesen, unbekannt=1, zugang=abo, gti=amzn1.dv.gti.21d11489-1c69-43e5-b33d-5ebaa3615095 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 21518
+  title: "Food Wars! The Second Plate"
+  platform: primevideo
+  url: https://www.amazon.de/dp/B0GRJ77R15
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-25'
+  note: "Tonspuren: Deutsch, Français — Amazon-Seite B0GRJ77R15: alle 13 Folgen geprüft, Abos: crunchyrollde — Staffel nicht im Bestand, Titel von der Seite gelesen, unbekannt=1, zugang=abo, gti=amzn1.dv.gti.39fc1006-9bc0-4d38-b37b-9d876d816563 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 302
+  title: "Future Boy Conan"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0F3GCF61R
+  available: false
+  checkedAt: '2026-12-25'
+  note: "Amazon-Seite B0F3GCF61R: alle 0 Folgen geprüft, 6 in der Region gesperrt, Abos: keine Angabe, gti=amzn1.dv.gti.00557719-d231-4594-a5bf-5ee25217bef1, regionsperre=laut Seite nicht mehr im Abo"
+- anilistId: 302
+  title: "Future Boy Conan"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0B7B459P7
+  available: false
+  checkedAt: '2026-12-25'
+  note: "Amazon-Seite B0B7B459P7: alle 0 Folgen geprüft, 7 in der Region gesperrt, Abos: keine Angabe, gti=amzn1.dv.gti.ca0b6f91-d86e-45ad-9711-245830d3e01a, regionsperre=laut Seite nicht mehr im Abo"
+- anilistId: 182205
+  title: "Meine Wiedergeburt als Schleim in einer anderen Welt: Staffel 4"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0GDGLLYLS
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-25'
+  note: "Tonspuren: Deutsch, Deutsch [Audiobeschreibung], English, English [Audio Description], Español (España), Español (España) [descripción de audio], Español (Latinoamérica), Español (Latinoamérica) [descripción de audio], Français, Français [Audiodescription], Italiano, Italiano [descrizione audio], Português (Brasil), Português (Brasil) [Descrição do áudio], 日本語 — Amazon-Seite B0GDGLLYLS: alle 24 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.798adf98-a23c-4df0-b321-476e264cad43 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 9181
+  title: "Motto To Love-Ru: Trouble"
+  platform: primevideo
+  url: https://www.amazon.de/dp/B0CBD6QYVQ
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-25'
+  note: "Tonspuren: Deutsch, 日本語 — Amazon-Seite B0CBD6QYVQ: alle 12 Folgen geprüft, Abos: animedigitalde, aniversede — Staffel nicht im Bestand, Titel von der Seite gelesen, unbekannt=1, zugang=abo, gti=amzn1.dv.gti.693d2a38-bdce-4863-a707-e71163c6f93d — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 159309
+  title: "Trapped in a Dating Sim: The World of Otome Games Is Tough for Mobs Staffel 2"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0H7YCRTJN
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-25'
+  note: "Tonspuren: Deutsch, Deutsch [Audiobeschreibung], English, English [Audio Description], Español (Latinoamérica), Español (Latinoamérica) [descripción de audio], Français, Français [Audiodescription], Português (Brasil), Português (Brasil) [Descrição do áudio], 日本語 — Amazon-Seite B0H7YCRTJN: alle 12 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.1daa61bd-1417-4f22-b943-95d333fd275e — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 98314
+  title: "Kakegurui: Das Leben ist ein Spiel"
+  platform: netflix
+  url: https://www.netflix.com/title/80175351
+  dub: true
+  checkedAt: '2026-12-25'
+  note: "Folgen 1–12 mit deutschem Ton — Tonspuren: de|Deutsch, ja|Japanisch [Original], it|Italienisch, fr|Französisch, es-ES|Spanisch (Spanien), en|Englisch, id|Indonesisch, pl|Polnisch, pt-BR|Portugiesisch (Brasilien), es|Spanisch (Lateinamerika), th|Thailändisch — Gemessen in der Randprobe — gemessen: Folge 1 und 12, dazwischen nicht geprüft — Folge 12: Eine triebhafte Spielerin"
+- anilistId: 195539
+  title: "Cyberpunk: Edgerunners 2"
+  platform: netflix
+  url: https://www.netflix.com/title/81054853
+  dub: true
+  checkedAt: '2026-12-25'
+  note: "Folgen 1–10 mit deutschem Ton — Tonspuren: de|Deutsch, ja|Japanisch [Original], it|Italienisch, fr|Französisch, es-ES|Spanisch (Spanien), en|Englisch, pl|Polnisch, pt-BR|Portugiesisch (Brasilien), es|Spanisch (Lateinamerika), th|Thailändisch, cs|Tschechisch, hu|Ungarisch — Gemessen in der Randprobe — gemessen: Folge 1 und 10, dazwischen nicht geprüft — Folge 10: Then Everyone Went Home"
+- anilistId: 178533
+  title: "Ranma 1/2 (2024)"
+  platform: netflix
+  url: https://www.netflix.com/title/81171925
+  dub: true
+  checkedAt: '2026-12-25'
+  note: "Folgen 1–12 mit deutschem Ton — Tonspuren: de|Deutsch, ja|Japanisch [Original], it|Italienisch, fr|Französisch, es-ES|Spanisch (Spanien), en|Englisch, hi|Hindi, id|Indonesisch, pt-BR|Portugiesisch (Brasilien), es|Spanisch (Lateinamerika), th|Thailändisch, hu|Ungarisch — Gemessen in der Randprobe — gemessen: Folge 1 und 12, dazwischen nicht geprüft — Folge 12: Shampoo macht sauber"
+- anilistId: 185731
+  title: "Ranma 1/2: Staffel 2"
+  platform: netflix
+  url: https://www.netflix.com/title/81171925
+  dub: true
+  checkedAt: '2026-12-25'
+  note: "Folgen 1–12 mit deutschem Ton — Tonspuren: de|Deutsch, ja|Japanisch [Original], it|Italienisch, fr|Französisch, es-ES|Spanisch (Spanien), en|Englisch, hi|Hindi, id|Indonesisch, pt-BR|Portugiesisch (Brasilien), es|Spanisch (Lateinamerika), th|Thailändisch, hu|Ungarisch — Gemessen in der Randprobe — gemessen: Folge 13 und 24, dazwischen nicht geprüft — Folge 24: Viel Glück, Mousse!"
+- anilistId: 209872
+  title: "Ranma 1/2: Staffel 3"
+  platform: netflix
+  url: https://www.netflix.com/title/81171925
+  dub: true
+  checkedAt: '2026-12-25'
+  note: "Folgen 1–12 mit deutschem Ton — Tonspuren: de|Deutsch, ja|Japanisch [Original], it|Italienisch, fr|Französisch, es-ES|Spanisch (Spanien), en|Englisch, hi|Hindi, id|Indonesisch, pt-BR|Portugiesisch (Brasilien), es|Spanisch (Lateinamerika), th|Thailändisch, hu|Ungarisch — Gemessen in der Randprobe — gemessen: Folge 25 und 36, dazwischen nicht geprüft — Folge 36: Halt Mich Fest!"
+- anilistId: 189123
+  title: "Blue Box: Staffel 2"
+  platform: netflix
+  url: https://www.netflix.com/title/81663323
+  dub: true
+  dubRanges:
+    - from: 1
+      to: 11
+      dub: true
+      checked: [1, 11]
+  checkedAt: '2026-12-25'
+  note: "Folgen 1–11 mit deutschem Ton — Tonspuren: de|Deutsch, ja|Japanisch [Original], it|Italienisch, fr|Französisch, es-ES|Spanisch (Spanien), en|Englisch, ar|Arabisch, fil|Filipino, hi|Hindi, id|Indonesisch, ko|Koreanisch, pt-BR|Portugiesisch (Brasilien), es|Spanisch (Lateinamerika), ta|Tamil, te|Telugu, th|Thailändisch — Gemessen in der Randprobe — gemessen: Folge 26 und 36 bei Netflix (Folge 1 und 11 dieser Staffel), dazwischen nicht geprüft — Folge 36: Mit der Zeit — Folge 12 führte Netflix am 25.12.2026 noch nicht"
+- anilistId: 213805
+  title: "The Ramparts of Ice: Staffel 2"
+  platform: netflix
+  url: https://www.netflix.com/title/82031882
+  dub: true
+  dubRanges:
+    - from: 1
+      to: 13
+      dub: true
+      checked: [1, 13]
+  checkedAt: '2026-12-25'
+  note: "Folgen 1–13 mit deutschem Ton — Tonspuren: de|Deutsch, ja|Japanisch [Original], it|Italienisch, fr|Französisch, es-ES|Spanisch (Spanien), en|Englisch, ar|Arabisch, fil|Filipino, hi|Hindi, id|Indonesisch, ko|Koreanisch, pl|Polnisch, pt-BR|Portugiesisch (Brasilien), es|Spanisch (Lateinamerika), ta|Tamil, te|Telugu, th|Thailändisch, hu|Ungarisch — Gemessen in der Randprobe — gemessen: Folge 15 und 27 bei Netflix (Folge 1 und 13 dieser Staffel), dazwischen nicht geprüft — Folge 27: Tauwetter — Netflix: Staffel 2"
+- anilistId: 195600
+  title: "Das Band der Unterwelt"
+  platform: netflix
+  url: https://www.netflix.com/title/82719204
+  dub: true
+  checkedAt: '2026-12-25'
+  note: "Folgen 1–24 mit deutschem Ton — Tonspuren: de|Deutsch, ja|Japanisch [Original], it|Italienisch, fr|Französisch, es-ES|Spanisch (Spanien), en|Englisch, ar|Arabisch, hi|Hindi, pt-BR|Portugiesisch (Brasilien), es|Spanisch (Lateinamerika), ta|Tamil, te|Telugu, th|Thailändisch — Gemessen in der Randprobe — gemessen: Folge 1 und 24, dazwischen nicht geprüft — Folge 24: Higashimura und Nishinomura"
+
+# --- Aus dem Browser gemeldet, abgeholt am 2026-12-25 ---
+
+- anilistId: 20458
+  title: "The Irregular at Magic High School"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CN3Q9DH8
+  dub: true
+  checkedAt: '2026-12-25'
+  note: "Tonspuren: Deutsch, Deutsch Dialogue Boost: Medium, Deutsch Dialogue Boost: High, 日本語 — Amazon-Seite B0CN3Q9DH8: alle 13 Folgen geprüft, Abos: Prime, crunchyrollde, zugang=abo_und_kauf, gti=amzn1.dv.gti.dd5b9096-5998-48e3-8b47-466e1f55d7d5"
+
+- anilistId: 112300
+  title: "The Irregular at Magic High School: Visitor Arc"
+  platform: primevideo
+  url: https://www.amazon.de/dp/B0DPZW2L8B
+  dub: true
+  checkedAt: '2026-12-25'
+  note: "Tonspuren: Deutsch, Deutsch Dialogue Boost: Medium, Deutsch Dialogue Boost: High, 日本語 — Amazon-Seite B0DPZW2L8B: alle 13 Folgen geprüft, Abos: Prime, crunchyrollde — Staffel nicht im Bestand, Titel von der Seite gelesen, unbekannt=1, zugang=abo_und_kauf, gti=amzn1.dv.gti.dd5b9096-5998-48e3-8b47-466e1f55d7d5"
+
+# --- Aus dem Browser gemeldet, abgeholt am 2026-12-25 ---
+
+- anilistId: 21459
+  title: "My Hero Academia"
+  platform: netflix
+  url: https://www.netflix.com/title/80135674
+  dub: true
+  dubRanges:
+    - from: 1
+      to: 9
+      dub: true
+      checked: [1, 8, 9]
+  checkedAt: '2026-12-25'
+  note: "Folgen 1–9 mit deutschem Ton — Tonspuren: de|Deutsch, ja|Japanisch [Original], it|Italienisch, fr|Französisch, es-ES|Spanisch (Spanien), en|Englisch, zh|Mandarin, pl|Polnisch, pt-BR|Portugiesisch (Brasilien), pt|Portugiesisch (Portugal), es|Spanisch (Lateinamerika), hu|Ungarisch — ANGENOMMEN aus Randprobe — gemessen: Folge 1 und 13, dazwischen nicht geprüft — Folge 9: Gut so, gib alles, Tenya! — Netflix: Staffel 1"
+
+- anilistId: 21459
+  title: "My Hero Academia"
+  platform: netflix
+  url: https://www.netflix.com/title/80135674
+  dub: true
+  dubRanges:
+    - from: 2
+      to: 13
+      dub: true
+      checked: [2, 3, 4, 5, 6, 7, 10, 11, 12, 13]
+  checkedAt: '2026-12-25'
+  note: "Folgen 2–13 mit deutschem Ton — Tonspuren: de|Deutsch, ja|Japanisch [Original], it|Italienisch, fr|Französisch, es-ES|Spanisch (Spanien), en|Englisch, zh|Mandarin, pl|Polnisch, pt-BR|Portugiesisch (Brasilien), pt|Portugiesisch (Portugal), es|Spanisch (Lateinamerika), hu|Ungarisch — Gemessen in der Randprobe — gemessen: Folge 1 und 13, dazwischen nicht geprüft — Folge 13: In eines jeden Herzen — Netflix: Staffel 1"
+
+- anilistId: 21856
+  title: "My Hero Academia 2"
+  platform: netflix
+  url: https://www.netflix.com/title/80135674
+  dub: false
+  dubRanges:
+    - from: 2
+      to: 25
+      dub: false
+      checked: [2, 3, 4, 5, 6, 7, 8, 10, 13, 14, 16, 17, 19, 20, 21, 23, 24, 25]
+  checkedAt: '2026-12-25'
+  note: "Folgen 2–25 ohne deutschen Ton — Tonspuren: ja|Japanisch [Original], pl|Polnisch, it|Italienisch, fr|Französisch, es-ES|Spanisch (Spanien), en|Englisch, zh|Mandarin, pt-BR|Portugiesisch (Brasilien), pt|Portugiesisch (Portugal), es|Spanisch (Lateinamerika), th|Thailändisch, hu|Ungarisch — Gemessen in der Randprobe — gemessen: Folge 15 und 39, dazwischen nicht geprüft — Folge 39: Encounter"
+
+- anilistId: 100166
+  title: "My Hero Academia 3"
+  platform: netflix
+  url: https://www.netflix.com/title/80135674
+  dub: false
+  checkedAt: '2026-12-25'
+  note: "Folgen 1–25 ohne deutschen Ton — Tonspuren: ja|Japanisch [Original], fr|Französisch, es|Spanisch (Lateinamerika), en|Englisch, zh|Mandarin, pt-BR|Portugiesisch (Brasilien), th|Thailändisch — Gemessen in der Randprobe — gemessen: Folge 41 und 65, dazwischen nicht geprüft — Folge 65: Unbesiegbar"
+
+- anilistId: 100166
+  title: "My Hero Academia 3"
+  platform: netflix
+  url: https://www.netflix.com/title/80135674
+  dub: false
+  dubRanges:
+    - from: 21
+      to: 23
+      dub: false
+      checked: [21, 23]
+  checkedAt: '2026-12-25'
+  note: "Folgen 21–23 ohne deutschen Ton — Tonspuren: ja|Japanisch [Original], fr|Französisch, es|Spanisch (Lateinamerika), en|Englisch, zh|Mandarin, pt-BR|Portugiesisch (Brasilien), th|Thailändisch — ANGENOMMEN aus Randprobe — gemessen: Folge 41 und 65, dazwischen nicht geprüft — Folge 63: Deku vs. Kacchan 2"
+
+- anilistId: 104276
+  title: "My Hero Academia 4"
+  platform: netflix
+  url: https://www.netflix.com/title/80135674
+  dub: false
+  dubRanges:
+    - from: 2
+      to: 23
+      dub: false
+      checked: [2, 3, 4, 5, 6, 8, 9, 11, 13, 14, 15, 17, 18, 19, 21, 23]
+  checkedAt: '2026-12-25'
+  note: "Folgen 2–23 ohne deutschen Ton — Tonspuren: ja|Japanisch [Original], fr|Französisch, es|Spanisch (Lateinamerika), en|Englisch, zh-TW|Mandarin (Guoyu), pt-BR|Portugiesisch (Brasilien), th|Thailändisch — ANGENOMMEN aus Randprobe — gemessen: Folge 66 und 90, dazwischen nicht geprüft — Folge 88: Lass es laufen! Das Schulfest!"
+
+- anilistId: 117193
+  title: "My Hero Academia 5"
+  platform: netflix
+  url: https://www.netflix.com/title/80135674
+  dub: false
+  checkedAt: '2026-12-25'
+  note: "Folgen 1–25 ohne deutschen Ton — Tonspuren: ja|Japanisch [Original], fr|Französisch, es-ES|Spanisch (Spanien), en|Englisch, pt-BR|Portugiesisch (Brasilien), es|Spanisch (Lateinamerika), th|Thailändisch — Gemessen in der Randprobe — gemessen: Folge 93 und 117, dazwischen nicht geprüft — Folge 117: Der Himmel, weit und kobaltblau"
+
+- anilistId: 139630
+  title: "My Hero Academia Staffel 6"
+  platform: netflix
+  url: https://www.netflix.com/title/80135674
+  dub: true
+  checkedAt: '2026-12-25'
+  note: "Folgen 1–25 mit deutschem Ton — Tonspuren: de|Deutsch, ja|Japanisch [Original], it|Italienisch, fr|Französisch, es-ES|Spanisch (Spanien), en|Englisch, pt-BR|Portugiesisch (Brasilien), es|Spanisch (Lateinamerika) — Gemessen in der Randprobe — gemessen: Folge 120 und 144, dazwischen nicht geprüft — Folge 144: Verbinden und verbinden"
+
+- anilistId: 139630
+  title: "My Hero Academia Staffel 6"
+  platform: netflix
+  url: https://www.netflix.com/title/80135674
+  dub: true
+  dubRanges:
+    - from: 15
+      to: 17
+      dub: true
+      checked: [15, 17]
+  checkedAt: '2026-12-25'
+  note: "Folgen 15–17 mit deutschem Ton — Tonspuren: de|Deutsch, ja|Japanisch [Original], it|Italienisch, fr|Französisch, es-ES|Spanisch (Spanien), en|Englisch, pt-BR|Portugiesisch (Brasilien), es|Spanisch (Lateinamerika) — ANGENOMMEN aus Randprobe — gemessen: Folge 120 und 144, dazwischen nicht geprüft — Folge 136: Wie man ein Feuer nicht löscht"
+
+- anilistId: 163139
+  title: "My Hero Academia: Season 7"
+  platform: netflix
+  url: https://www.netflix.com/title/80135674
+  dub: false
+  dubRanges:
+    - from: 1
+      to: 4
+      dub: false
+      checked: [1, 2, 3, 4]
+  checkedAt: '2026-12-25'
+  note: "Folgen 1–4 ohne deutschen Ton — Tonspuren: ja|Japanisch [Original], th|Thailändisch — ANGENOMMEN aus Randprobe — gemessen: Folge 146 und 170, dazwischen nicht geprüft — Folge 149: Tomura Shigaraki: Destruction"
+
+- anilistId: 163139
+  title: "My Hero Academia: Season 7"
+  platform: netflix
+  url: https://www.netflix.com/title/80135674
+  dub: false
+  checkedAt: '2026-12-25'
+  note: "Folgen 1–21 ohne deutschen Ton — Tonspuren: ja|Japanisch [Original], th|Thailändisch — Gemessen in der Randprobe — gemessen: Folge 146 und 170, dazwischen nicht geprüft — Folge 170: Ein Kampf ohne Spezialitäten"
+
+- anilistId: 100876
+  title: "Kakegurui ××"
+  platform: netflix
+  url: https://www.netflix.com/title/80175351
+  dub: true
+  checkedAt: '2026-12-25'
+  note: "Folgen 1–12 mit deutschem Ton — Tonspuren: de|Deutsch, ja|Japanisch [Original], it|Italienisch, fr|Französisch, es-ES|Spanisch (Spanien), en|Englisch, id|Indonesisch, pl|Polnisch, pt-BR|Portugiesisch (Brasilien), es|Spanisch (Lateinamerika), th|Thailändisch, hu|Ungarisch — Gemessen in der Randprobe — gemessen: Folge 1 und 12, dazwischen nicht geprüft — Folge 12: Das Null-Mädchen"
+
+- anilistId: 178972
+  title: "Grotesqqque"
+  platform: netflix
+  url: https://www.netflix.com/title/83185761
+  dub: true
+  checkedAt: '2026-12-25'
+  note: "Folgen 1–3 mit deutschem Ton — Tonspuren: de|Deutsch, ja|Japanisch [Original], it|Italienisch, fr|Französisch, es-ES|Spanisch (Spanien), en|Englisch, fil|Filipino, hi|Hindi, pt-BR|Portugiesisch (Brasilien), es|Spanisch (Lateinamerika), ta|Tamil, te|Telugu, th|Thailändisch — Gemessen in der Randprobe — gemessen: Folge 1 und 3, dazwischen nicht geprüft — Folge 3: Nocturne: In dieser grotesken Nacht"
+
+- anilistId: 202282
+  title: "Disney Twisted-Wonderland: Die Serie - Episode of Savanaclaw"
+  platform: disneyplus
+  url: https://www.disneyplus.com/de-de/browse/entity-f81ee1cb-3794-4631-a8ff-adcf2c10e1f5
+  dub: true
+  dubRanges:
+    - from: 1
+      to: 1
+      dub: true
+      checked: [1]
+  checkedAt: '2026-12-25'
+  note: "Folge 1 mit deutschem Ton — Tonspuren: de, en, es-419, es-ES, fr-FR, it, ja, pt-BR"
+
+- anilistId: -314498
+  title: "Marvel's Spider-Man' Origin Short"
+  platform: disneyplus
+  url: https://www.disneyplus.com/browse/entity-133d6369-075f-44ab-ae24-d4781a291d3b
+  dub: true
+  checkedAt: '2026-12-25'
+  note: "Folgen 1–6 mit deutschem Ton — Tonspuren: ar, ar-EG, cmn-TW, cs, de, el, en, es-419, es-ES, fr-FR, he, hu, id, it, ja, ms, nl, pl, pt-BR, pt-PT, ro, th, tr, yue"
+
+- anilistId: 178083
+  title: "Tokyo Revengers: War of the Three Titans"
+  platform: disneyplus
+  url: https://www.disneyplus.com/browse/entity-d45b72d4-3c8d-4961-960a-c0c182890189
+  dub: true
+  checkedAt: '2026-12-25'
+  note: "Folgen 1–13 mit deutschem Ton — Tonspuren: de, en, es-419, es-ES, fr-FR, it, ja, pt-BR"
+
+- anilistId: 2225
+  title: "Heidi"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0HVDXCSMT
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-25'
+  note: "Tonspuren: Deutsch — Amazon-Seite B0HVDXCSMT: alle 52 Folgen geprüft, Abos: rtlde, zugang=abo, gti=amzn1.dv.gti.fe74e255-680a-4bbf-9646-2d757bed88ff — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+
+- anilistId: 2225
+  title: "Heidi"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0HN92VV1G
+  dub: true
+  checkedAt: '2026-12-25'
+  note: "Tonspuren: Deutsch, Deutsch Dialogue Boost: Medium, Deutsch Dialogue Boost: High — Amazon-Seite B0HN92VV1G: alle 26 Folgen geprüft, Abos: keine Angabe, zugang=kauf, gti=amzn1.dv.gti.bea9f6d0-d2c3-73d0-6e7a-e8f5a7524b11"
+
+- anilistId: 2225
+  title: "Heidi"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B00VQTD740
+  dub: true
+  checkedAt: '2026-12-25'
+  note: "Tonspuren: Deutsch, Deutsch Dialogue Boost: Medium, Deutsch Dialogue Boost: High — Amazon-Seite B00VQTD740: alle 26 Folgen geprüft, Abos: keine Angabe, zugang=kauf, gti=amzn1.dv.gti.bea9f6d0-d2c3-73d0-6e7a-e8f5a7524b11"

@@ -18,7 +18,7 @@ export interface LinkEintrag {
 
 export interface LinkBefund {
   name: string
-  /** `kennung`: keine eigene Kennung (bleibt für immer falsch); `bestand`/`titel`: hängt am Bestand von heute. */
+  /** `kennung`: keine eigene Kennung (ohne Titel entscheidbar); `bestand`/`titel`: braucht die Titel. */
   art: 'kennung' | 'bestand' | 'titel'
   meldung: string
 }
@@ -102,8 +102,7 @@ export function linkBefunde(eintraege: LinkEintrag[], titel: TitelNamen[], kennu
   return eintraege.flatMap((e) => befund(e, n) ?? [])
 }
 
-/** Rot: eine falsche Kennung immer, Befunde am Bestand nur bei neuen oder geänderten Einträgen (`neu`); der Rest wird gewarnt. */
+/** Rot nur bei neuen oder geänderten Einträgen (`neu`): Ein Altfall darf keinen Lauf anhalten, der ihn nicht angefasst hat. */
 export function teileBefunde(befunde: LinkBefund[], neu: Set<string>): { rot: LinkBefund[]; warnung: LinkBefund[] } {
-  const istRot = (b: LinkBefund): boolean => b.art === 'kennung' || neu.has(b.name)
-  return { rot: befunde.filter(istRot), warnung: befunde.filter((b) => !istRot(b)) }
+  return { rot: befunde.filter((b) => neu.has(b.name)), warnung: befunde.filter((b) => !neu.has(b.name)) }
 }

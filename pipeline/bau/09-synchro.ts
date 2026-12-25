@@ -27,6 +27,7 @@ import { adressenMitSynchroZusage, klaereDeutschBelegteTermine } from './deutsch
 import { ladeHandbelege } from '../lib/dub-confirmed.ts'
 import { baueNeinGilt } from '../lib/maengel-nein.ts'
 import { ohneAbgeloesteAbrufe } from '../lib/cr-abgeloest.ts'
+import { ladeSpaetesteTage, mitSpaetestenTagen } from '../lib/cr-spaetester-termin.ts'
 
 /**
  * Synchro-Verfügbarkeit je Plattform: Ein Stream-Link allein sagt nichts über die Sprache —
@@ -69,7 +70,7 @@ export function pruefeSynchroJePlattform({
   handbelege?: ReturnType<typeof ladeHandbelege>
 }) {
   const abrufe = readJson<CrDubData>('data/crunchyroll-dub.json', { scrapedAt: '', serien: [] })
-  const crDub: CrDubData = { ...abrufe, serien: ohneAbgeloesteAbrufe(abrufe.serien) }
+  const crDub: CrDubData = { ...abrufe, serien: mitSpaetestenTagen(ohneAbgeloesteAbrufe(abrufe.serien), ladeSpaetesteTage()) }
   const belege = sammleBelege({ releases, titles, crBySeriesId, tmdbMehrdeutig, tmdbTitles, tvJeTmdb, toteAdressen, crDub })
   const pruefung = werteLinkpruefungAus({ ...belege, titles, vorherTitles })
   uebernehmePrimeUndCrVorschlaege({ ...belege, ...pruefung, titles, tmdbTitles, anisearch })

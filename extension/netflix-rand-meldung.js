@@ -16,14 +16,13 @@ globalThis.akNetflixRandMeldung = (f, { folgen, befund, bisNummer, gemessen, gre
     Player sie gemeldet hat, nicht die des Anbieters (31.08.2026). Seit 4.9.0
     traegt jede Folge ihre eigene Staffel; die schlaegt beide Rueckfaelle.
   */
-  /* Aus der Zuordnung der Folge, nicht aus der Ladereihenfolge — siehe staffelFuerFolge(). */
-  const staffelRoh = welt.staffelFuerFolge(reihe, f)
-  /* Eine Nummer, die in diese Staffel nicht passt, geht nicht als solche raus. */
-  const staffelDerFolge = welt.staffelGeprueft(reihe, f.nummer, staffelRoh)
   const ziel = welt.meldeZiel(reihe, f)
+  /* Aus der Zuordnung der Folge, nicht aus der Ladereihenfolge; eine Nummer, die in diese Staffel nicht passt, zählt nicht. */
+  const staffelDerFolge = ziel.ausKennung ? ziel.staffel : welt.staffelGeprueft(reihe, f.nummer, welt.staffelFuerFolge(reihe, f))
   return {
     f,
     staffelDerFolge,
+    gemeldeteStaffel: ziel.staffel,
     daten: {
       plattform: 'netflix',
       url: `https://www.netflix.com/title/${reihe}`,
@@ -34,7 +33,7 @@ globalThis.akNetflixRandMeldung = (f, { folgen, befund, bisNummer, gemessen, gre
       folge_nr: f.nummer,
       staffel: ziel.staffel,
       titelId: ziel.titelId,
-      staffeln: stand.reihe && String(stand.reihe) === String(reihe) ? welt.ohneKennungen(stand.staffeln) : null,
+      staffeln: welt.ohneKennungen((stand.reihe && String(stand.reihe) === String(reihe) ? stand.staffeln : null) ?? ziel.staffeln),
       serientitel: stand.reihe && String(stand.reihe) === String(reihe) ? (stand.serientitel ?? null) : null,
       notiz:
         /*
@@ -66,16 +65,16 @@ globalThis.akNetflixRandMeldung = (f, { folgen, befund, bisNummer, gemessen, gre
 }
 
 /* Eine bestätigte Folge: im Durchlauf zählen, vormerken und für die Abhakliste sammeln. */
-globalThis.akNetflixRandVerbuchen = ({ f, staffelDerFolge }, abhaken, welt) => {
+globalThis.akNetflixRandVerbuchen = ({ f, staffelDerFolge, gemeldeteStaffel }, abhaken, welt) => {
   const { reihe, durchlauf } = welt
   durchlauf.gemeldet.add(f.videoId)
   welt.frischGemeldet.add(String(reihe))
-  /* Abgeleitet zählt wie gemessen — mit demselben Datum. */
+  /* Abgeleitet zählt wie gemessen — mit demselben Datum. Gemerkt wird die gemeldete Staffel: eine geschätzte gälte sonst als Beleg. */
   welt.meldungenMerken(reihe, [
     {
       nummer: f.nummer,
-      staffel: staffelDerFolge,
-      staffelBekannt: staffelDerFolge != null,
+      staffel: gemeldeteStaffel,
+      staffelBekannt: gemeldeteStaffel != null,
       folge: f.videoId,
       am: new Date().toISOString(),
     },

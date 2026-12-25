@@ -86,5 +86,18 @@ pruefe('Kasten Ankündigung ohne Tag: „angekündigt“, Termin offen mit Grund
 const a6 = offen({ ...ohneAnk, westlich: true, synchroAnkuendigung: ohneTag } as unknown as Title, [widerlegt])
 pruefe('… nicht bei westlicher Animation', a6.widerlegt && a6.terminOffen === false, JSON.stringify(a6))
 
+/* Still und nur laut JustWatch (25.12.2026): kein Kasten; laut Wochenprogramm oder gemeldet bleibt er. */
+const still = (gemeldet: boolean, quelle: string): Release =>
+  release('bc-still', 'primevideo', {}, { widerlegt: { am: '2026-10-03', grund: 'x', gemeldet, quelle } })
+const jw = 'https://www.justwatch.com/de/Serie/x'
+const cr = 'https://www.crunchyroll.com/de/news/x'
+pruefe('still laut JustWatch: kein widerlegter Termin', widerlegterTermin([still(false, jw)], 0) === undefined)
+pruefe('gemeldet mit JustWatch-Quelle: bleibt', widerlegterTermin([still(true, jw)], 0) !== undefined)
+pruefe('still laut Wochenprogramm: bleibt', widerlegterTermin([still(false, cr)], 0) !== undefined)
+pruefe('still ohne Quelle: bleibt', widerlegterTermin([widerlegt, still(false, jw)], 0)?.am === '2026-10-03' && widerlegterTermin([release('o', 'crunchyroll', {}, { widerlegt: { am: '2026-10-03', grund: 'x', gemeldet: false } })], 0) !== undefined)
+pruefe('neben der stillen zählt die andere', widerlegterTermin([still(false, jw), widerlegt], 0)?.grund === 'nur OmU')
+const s1 = offen(mitAnk, [still(false, jw)])
+pruefe('Kasten bei stiller JustWatch-Widerlegung: nicht „widerlegt“', !s1.widerlegt, JSON.stringify(s1))
+
 if (fehler) process.exit(1)
-console.log('check-synchro-termin-offen: 12 Fälle ok')
+console.log('check-synchro-termin-offen: 18 Fälle ok')

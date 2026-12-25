@@ -13,7 +13,6 @@ import { leiteAb } from '../worker/src/pruefung-ableiten.ts'
 import {
   AM,
   eintragAusMeldung,
-  gleicheFolge,
   kopfAusMeldung,
   lies,
   MELDUNG_UEBERNOMMEN,
@@ -21,6 +20,7 @@ import {
   ROHFOLGE_UEBERNOMMEN,
   setzeEin,
   STAFFEL,
+  vorgaenger,
   zaehleOffene,
   type Eintrag,
   type TitelDaten,
@@ -216,7 +216,7 @@ export function fuehreZusammen(vorhanden: Vorhanden, gebaut: Gebaut): TitelDaten
   let stand = lies(vorhanden.daten)
   let geaendert = false
   for (const e of gebaut.daten.f) {
-    const alt = stand.f.find((x) => gleicheFolge(x, e))
+    const alt = vorgaenger(stand.f, e)
     if (alt && alt[AM] >= e[AM]) continue
     const r = setzeEin(stand, [...e] as Eintrag, kopf)
     if (r.art === 'gleich' && !r.kopfNeu) continue

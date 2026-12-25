@@ -395,7 +395,7 @@
     "datei": "pipeline/bau/09-synchro.ts",
     "suche": "  kennzeichneKanalVorSynchro(releases)",
     "ersetze": "",
-    "zeile": 124
+    "zeile": 125
    }
   ]
  }

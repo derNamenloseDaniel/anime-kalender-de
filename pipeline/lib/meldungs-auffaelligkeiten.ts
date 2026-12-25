@@ -101,7 +101,8 @@ export function trifftNochZu(
 
 /** Momentaufnahme: offene Befunde bleiben samt Datum, neue kommen mit `heute` dazu, erledigte fallen weg. */
 export function momentaufnahme(neu: string[], bisher: Auffaelligkeit[], heute: string, offen: (text: string) => boolean): Auffaelligkeit[] {
-  const bleibt = bisher.filter((x) => offen(x.text))
+  /* Ein Befund, den dieser Lauf wieder meldet, behält sein Datum und warnt nicht erneut. */
+  const bleibt = bisher.filter((x) => offen(x.text) || neu.includes(x.text))
   const bekannt = new Set(bleibt.map((x) => x.text))
   return [...bleibt, ...[...new Set(neu)].filter((text) => !bekannt.has(text)).map((text) => ({ am: heute, text }))]
 }

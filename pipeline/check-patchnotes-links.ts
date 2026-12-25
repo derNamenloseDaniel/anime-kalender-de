@@ -101,8 +101,8 @@ function auswahl(): void {
   pruefe('linkEintrag: fehlende und fremde Feldtypen', leer.text === ' | ' && leer.link === undefined && leer.linkGrund === undefined, leer)
   const befunde = linkBefunde([eintrag('x', 223, 'falsch-alt'), eintrag('x', 193, 'titel-alt'), eintrag('x', 193, 'titel-neu'), eintrag('x', 500, 'bestand-alt')], TITEL, KENNUNGEN)
   const { rot, warnung } = teileBefunde(befunde, new Set(['titel-neu']))
-  pruefe('Rot: falsche Kennung immer, Titel nur bei neuem Eintrag', rot.map((b) => b.name).join() === 'falsch-alt,titel-neu', rot)
-  pruefe('Warnung: der Rest der Bestandsbefunde', warnung.map((b) => b.name).join() === 'titel-alt,bestand-alt', warnung)
+  pruefe('Rot nur beim neuen Eintrag', rot.map((b) => b.name).join() === 'titel-neu', rot)
+  pruefe('Warnung: jeder Altfall, auch die falsche Kennung', warnung.map((b) => b.name).join() === 'falsch-alt,titel-alt,bestand-alt', warnung)
 }
 
 kennungen()

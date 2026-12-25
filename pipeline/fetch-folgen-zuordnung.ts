@@ -21,6 +21,7 @@ import { abrufMitStempel } from './lib/abruf-stempel.ts'
 import { mitAbbruchMeldung } from './lib/abbruch.ts'
 import { leseZugeordnet } from './lib/prime-meldung-riegel.ts'
 import { namensAnfang } from './lib/folgen-namen.ts'
+import { ladeRiegel, meldeRiegel, riegelAufRohfolgen } from './lib/netflix-ohne-staffel-wege.ts'
 import { adressIndex, ankerAdresse, type Beobachtung, type FolgenZuordnung } from './lib/folgen-je-folge.ts'
 import { namenIndex, namensKern, titelZuordnen } from './fetch-tv-programm.ts'
 import type { AsFolgeRoh, TmdbFolge } from '../shared/folgen-zuordnung.ts'
@@ -92,8 +93,11 @@ async function main() {
     if (b.anilistId && b.url) frueher.push([b.url, b.anilistId])
   }
   const bisher = readJson<Record<string, FolgenZuordnung>>(ZIEL, {})
+  /* Netflix ohne Staffel: zurückgehaltene Beobachtungen lassen eine frühere Zuordnung stehen. */
+  const riegel = riegelAufRohfolgen(beobachtungen, ladeRiegel())
+  meldeRiegel('Folgenzuordnung', riegel.jeAdresse)
   const { ergebnis, verworfen } = ordneFolgenOhneFremde(
-    beobachtungen,
+    riegel.zeilen,
     {
       titel,
       tmdb: readJson<Record<string, { folgen: TmdbFolge[] }>>('data/tmdb-folgen.json', {}),

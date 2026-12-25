@@ -33,6 +33,9 @@ import { ROOT, log, readJson, sleep, warn, writeJson } from './lib/util.ts'
 import { recordSource } from './lib/health.ts'
 import { ANBIETERARTEN, ANIMATION, kandidatenLaeufe, sammleKandidaten, zaehleGruende, type DiscoverSeite } from './lib/cartoon-kandidaten.ts'
 import { hatAufnahmeBeleg } from './lib/cartoon-aufnahme.ts'
+import { meldeLuecken, type LueckenTreffer } from './lib/cartoon-luecke.ts'
+import { titelSchluessel } from './lib/zuordnung.ts'
+import type { Title } from '../shared/types.ts'
 import { bestesBild, type Bild } from './lib/cartoons.ts'
 import { adnKennungGeaendert, handlisteLaden, loeseHandliste, mitAdnKennung, mitHandliste, type TmdbSuchtreffer } from './lib/cartoon-handliste.ts'
 import { tmdbStaffeln, type TmdbStaffelRoh } from './lib/cartoon-staffeln.ts'
@@ -248,6 +251,25 @@ async function handlisteTmdb(schluessel: string, bestand: Record<string, Cartoon
   return new Map([...aufgeloest].map(([adn, tmdb]) => [tmdb, adn]))
 }
 
+/** Die tägliche Gegenprobe (`lib/cartoon-luecke.ts`): Was TMDB kennt und bei uns in keiner Bestandsdatei steht. */
+async function pruefeLuecken(bestand: Record<string, CartoonEintrag>, schluessel: string): Promise<void> {
+  const anime = [...readJson<Title[]>('public/data/titles.json', []), ...readJson<Title[]>('public/data/ohne-synchro.json', [])]
+  const zugeordnet = Object.values(readJson<Record<string, { tmdbId?: number; kind?: string }>>('data/tmdb-titles.json', {})).filter((e) => e.kind === 'tv')
+  const bekannt = {
+    tmdbIds: new Set([...Object.values(bestand), ...zugeordnet].flatMap((e) => (e.tmdbId ? [e.tmdbId] : []))),
+    namen: new Set(anime.flatMap((t) => [t.titleDe, t.titleEn, t.titleRomaji]).map((n) => titelSchluessel(n ?? ''))),
+  }
+  await meldeLuecken(
+    async (basis, seite) => {
+      await sleep(60)
+      return (await holeJson(`${TMDB}/discover/tv?api_key=${schluessel}&language=de-DE&sort_by=popularity.desc&page=${seite}&${basis}`)) as { results?: LueckenTreffer[]; total_pages?: number } | null
+    },
+    bekannt,
+    todayIso(),
+    { log, warn },
+  )
+}
+
 async function main(): Promise<void> {
   const schluessel = process.env.TMDB_API_KEY
   if (!schluessel) {
@@ -302,6 +324,7 @@ async function main(): Promise<void> {
     `${neu} neu, ${verworfen} ohne Animations-Genre verworfen · ` +
       `${Object.keys(bestand).length} Titel, davon ${mitAnbieter} mit Anbieter in Deutschland`,
   )
+  await pruefeLuecken(bestand, schluessel)
 }
 
 await main()

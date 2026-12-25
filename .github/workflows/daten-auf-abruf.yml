@@ -81,6 +81,7 @@ on:
           - data:katalog
           - data:trailer
           - data:cartoons
+          - data:animationsfilme
           - data:cartoon-reihen
           - data:youtube:kauf
           # Abrufbarkeit der YouTube-Verweise in Deutschland. Läuft sonst nur im

@@ -161,6 +161,12 @@ jobs:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
         run: bash tools/schritt.sh --zeit 15m "Westliche Animationsserien" -- npm run data:cartoons
 
+      # Westliche Animationsfilme (25.12.2026): TMDB (nur neue oder über 21 Tage alte Einträge) und der JustWatch-Filmkatalog (rund 45 Abrufe).
+      - name: Westliche Animationsfilme
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        run: bash tools/schritt.sh --zeit 15m "Westliche Animationsfilme" -- npm run data:animationsfilme
+
       # Reihen der Cartoons aus Wikidata (09.10.2026): nur neue oder über 30 Tage alte Einträge, im Normalfall wenige Abrufe; ohne Antwort bleibt der alte Stand.
       - name: Reihen der westlichen Animationsserien
         env:

@@ -388,7 +388,7 @@ export const DATEN_APP_DATEIEN = new Set([
     'anilist-cover-masse.json', 'anime-ids.json', 'anisearch-abweichungen.json', 'anisearch-artikel.json', 'anisearch-cover.json', 'anisearch-dub-ids.json',
     'anisearch-dubs.json', 'anisearch-eintraege.json', 'anisearch-folgen.json', 'anisearch-mal.json', 'anisearch-offen.json', 'anisearch-reihen-abweichungen.json',
     'anisearch-reihen-rein-pruefliste.json', 'anisearch-slugs.json', 'anisearch-sprecher.json', 'anisearch-titel.json', 'anisearch.json', 'ann-holstand.json',
-    'ann-ids.json', 'beleg-fehlschlaege.json', 'beleg-lesungen.json', 'bestand-historie.jsonl', 'cartoon-cover-masse.json', 'cartoon-folgen.json',
+    'animationsfilme.json', 'ann-ids.json', 'beleg-fehlschlaege.json', 'beleg-lesungen.json', 'bestand-historie.jsonl', 'cartoon-cover-masse.json', 'cartoon-folgen.json',
     'cartoon-reihen.json', 'cartoon-staffeln-pruefliste.json', 'cartoon-umzug.json', 'cartoons.json', 'cinestar.json', 'cover-eigen-masse.json', 'cover-klein.json',
     'cover-luecken.json', 'cr-teilseiten-pruefliste.json', 'crunchyroll-dub.json', 'crunchyroll-neu.json', 'crunchyroll-offene.json', 'crunchyroll-series-ids.json',
     'crunchyroll-woche-belege.json', 'crunchyroll-woche.json', 'disc-ausgaben.json', 'folgen-zuordnung.json', 'freenet-sprache.json', 'imdb-ids.json',

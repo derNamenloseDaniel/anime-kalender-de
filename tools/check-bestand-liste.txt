@@ -15,6 +15,7 @@ pipeline/check-anisearch-katalog-abgleich-bestand.ts
 pipeline/check-anisearch-paar-bestand.ts
 pipeline/check-ankuendigung-versteckt-bestand.ts
 pipeline/check-belegstaerke-bestand.ts
+pipeline/check-animationsfilm-bestand.ts
 pipeline/check-cartoon-aufnahme-bestand.ts
 pipeline/check-cartoon-news.ts
 pipeline/check-cartoon-staffeln-bestand.ts

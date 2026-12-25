@@ -50,6 +50,7 @@ pruefe('baueNews: Teil „Reihe: Staffel 2“ ohne weiteren Doppelpunkt wird gek
 const rss = newsRss(
   [{ am: '2026-11-20', titelId: 527, titel: 'Pokémon', slug: 'p', meldungen: [{ art: 'neu', platform: 'rtlplus', teil: 'Pokémon Horizonte: Die Serie', teilId: 158871 }] }] as unknown as Parameters<typeof newsRss>[0],
   'https://anime-kalender.de/',
+  (id) => id,
 )
 const titel = rss.match(/<title>([^<]*)<\/title>/g)?.[1] ?? ''
 pruefe('Feed-Titel ohne doppelten Doppelpunkt', titel.startsWith('<title>Pokémon Horizonte: Die Serie – ') && (titel.match(/: /g) ?? []).length === 1, titel)

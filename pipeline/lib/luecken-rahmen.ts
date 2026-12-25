@@ -84,7 +84,9 @@ function zeileText(z: Zeile, k: Kontext): string {
   const name = zelle(z.t.titleDe ?? z.t.titleEn ?? z.t.titleRomaji ?? String(z.t.id))
   const termin = z.imFenster ? 'ja' : '–'
   const ak = k.ak.get(z.t.id) ?? '–'
-  return `| [${name}](${TITEL_LINK}${z.t.id}) | ${ak} | ${z.t.jpYear || '–'} | ${z.stimmen} | ${termin} | ${z.grund} | ${z.hinweis} |`
+  /* Die Liste führt die eigene Kennung in der Spalte daneben; dieselbe öffnet den Titel. */
+  const verweis = ak === '–' ? name : `[${name}](${TITEL_LINK}${ak})`
+  return `| ${verweis} | ${ak} | ${z.t.jpYear || '–'} | ${z.stimmen} | ${termin} | ${z.grund} | ${z.hinweis} |`
 }
 
 function abschnitt(titel: string, zeilen: Zeile[], k: Kontext): string[] {

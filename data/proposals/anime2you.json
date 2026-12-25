@@ -1,12 +1,12 @@
 {
-  "scrapedAt": "2026-12-25T14:03:04.098Z",
+  "scrapedAt": "2026-12-25T21:04:02.769Z",
   "verworfen": {
-    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 6,
-    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 15,
+    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 7,
+    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 16,
-    "schon in einem Rubrik-Feed gelesen": 5,
-    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
+    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 3,
+    "schon in einem Rubrik-Feed gelesen": 7,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 12,
     "Sprachhinweis älter als 45 Tage": 5
   },
   "proposals": [
@@ -43,6 +43,57 @@
         }
       ],
       "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Anime-Neuheiten im Januar 2027 auf DVD und Blu-ray",
+      "articleUrl": "https://www.anime2you.de/news/1086157/disc-neuheiten-januar-2027/",
+      "publishedAt": "2026-12-25",
+      "category": "disc",
+      "platforms": [
+        "disc"
+      ],
+      "dates": [
+        {
+          "month": "2027-01",
+          "context": "Anime-Neuheiten im Januar 2027 auf DVD und Blu-ray Auch im Januar 2027 bringen die deu"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Manga-Neuheiten im Januar 2027 im Überblick",
+      "articleUrl": "https://www.anime2you.de/news/1086190/manga-neuheiten-januar-2027/",
+      "publishedAt": "2026-12-25",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "month": "2027-01",
+          "context": "Manga-Neuheiten im Januar 2027 im Überblick Zum Start ins neue Jahr erwartet euch wied"
+        }
+      ],
+      "dub": "ja",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Alle Anime-Filme im Januar 2027 auf ProSieben MAXX",
+      "articleUrl": "https://www.anime2you.de/news/1088431/prosieben-maxx-filme-januar-2027/",
+      "publishedAt": "2026-12-25",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "iso": "2027-01-08",
+          "context": "einen Überblick. Vier Anime-Filme im Januar 2027 Den Anfang macht am 8. Januar 2027 der Actionfilm »Black Fox« aus dem Jahr 2019, bevor ein"
+        },
+        {
+          "month": "2027-01",
+          "context": "Alle Anime-Filme im Januar 2027 auf ProSieben MAXX Der Free-TV-Sender ProSieben MAXX ze"
+        }
+      ],
+      "dub": "ja",
       "alreadyCurated": false
     },
     {

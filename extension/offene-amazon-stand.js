@@ -1,2 +1,2 @@
-globalThis.AK_OFFENE_AMAZON_STAND = "4dd83ec9a9496fff"
+globalThis.AK_OFFENE_AMAZON_STAND = "a8a0040aaaf7bc04"
 globalThis.AK_OFFENE_AMAZON_ERZEUGT = "2026-12-25"

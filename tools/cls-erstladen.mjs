@@ -5,6 +5,7 @@
  * Exit 1, wenn eine Route die Grenze reißt. Liefert je Route die Summe und die verschobenen Elemente.
  * Anlass: Datenbank, News und Saison sprangen am Desktop um 0,2 bis 0,3, weil der Fuß neben dem Platzhalter im Bild stand; `cls-wechsel` misst nur Woche <-> Monat.
  */
+import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { chromium, devices } from 'playwright'
@@ -18,6 +19,30 @@ import { GRENZE_DETAIL, detailAusgeben, detailMessen } from './cls-detail.mjs'
 /** Routen mit nachladendem Inhalt; die Kalender-Ansichten stehen mit drin, damit eine Regression dort auffällt. */
 export const ROUTEN = ['#/woche', '#/monat', '#/datenbank', '#/news', '#/saison', '#/entdecken', '#/abo', '#/newsletter', '#/quellen']
 
+/**
+ * Dieselbe Messung mit der Browser-Uhr am Tag nach dem Bau: Zwischen Mitternacht und dem nächsten Bau ist der Bestand von gestern. Bis 25.12.2026 fiel ein Fehler
+ * dort nur auf, wenn die Kette zufällig in diesen Stunden lief (Läufe 51683857671 und 51682495216: Datenbank CLS 0,28). Es sind die drei Ansichten mit eigener Kopfdatei.
+ */
+export const FOLGETAG_ROUTEN = ['#/woche', '#/datenbank', '#/saison']
+
+/** Mittag (UTC) am Tag nach `stand` (Tag des Baus, `datenbank-kopf.json`); `null` ohne lesbaren Stand. */
+export function folgetagMittag(stand) {
+  return /^\d{4}-\d\d-\d\d$/.test(stand ?? '') ? Date.parse(`${stand}T12:00:00Z`) + 86_400_000 : null
+}
+
+/** Läuft in der Seite: stellt die Uhr um `versatz` ms vor; sie geht normal weiter, Zeitgeber bleiben unberührt. */
+export function uhrVorstellen(versatz) {
+  const Echt = Date
+  window.Date = class extends Echt {
+    constructor(...a) {
+      super(...(a.length ? a : [Echt.now() + versatz]))
+    }
+    static now() {
+      return Echt.now() + versatz
+    }
+  }
+}
+
 /** Zeit, die eine Datendatei im Netz braucht; `cls-wechsel.test.mjs` verlangt mindestens 200 ms, sonst wird die Messung blind. */
 export const DATEN_VERZOEGERUNG_MS = 400
 
@@ -26,8 +51,8 @@ const PROFILE = {
   handy: () => ({ ...devices['Pixel 7'] }),
 }
 
-/** Lädt jede Route einzeln in frischem Kontext und liefert { route, cls, eintraege }. */
-export async function erstladenMessen({ dist, profil, routen = ROUTEN }) {
+/** Lädt jede Route einzeln in frischem Kontext und liefert { route, cls, eintraege }; mit `uhr` (ms) geht die Browser-Uhr ab diesem Zeitpunkt. */
+export async function erstladenMessen({ dist, profil, routen = ROUTEN, uhr = null }) {
   const browser = await chromium.launch()
   try {
     const ergebnisse = []
@@ -42,6 +67,7 @@ export async function erstladenMessen({ dist, profil, routen = ROUTEN }) {
       })
       const seite = await ctx.newPage()
       await seite.addInitScript(shiftHaken)
+      if (uhr !== null) await seite.addInitScript(uhrVorstellen, uhr - Date.now())
       await seite.goto(`${BASIS}${route}`, { waitUntil: 'load' })
       await seite.waitForTimeout(3000)
       const eintraege = await seite.evaluate(() => window.__shifts)
@@ -180,6 +206,13 @@ export function bestandHinweis(wurzel, rot) {
   return gemischt ? `HINWEIS: ${gemischt.text}` : null
 }
 
+/** Mittag des Folgetags aus der ausgelieferten Kopfdatei; ohne lesbaren Stand bricht die Messung ab, statt still mit der heutigen Uhr zu messen. */
+export function folgetagUhr(dist) {
+  const uhr = folgetagMittag(JSON.parse(readFileSync(path.join(dist, 'data', 'datenbank-kopf.json'), 'utf8')).stand)
+  if (uhr === null) throw new Error('cls-erstladen: datenbank-kopf.json ohne lesbaren Stand, der Folgetag lässt sich nicht messen')
+  return uhr
+}
+
 async function main() {
   const arg = (name, vorgabe) => (process.argv.includes(`--${name}`) ? process.argv[process.argv.indexOf(`--${name}`) + 1] : vorgabe)
   if (!browserDa('cls-erstladen', chromium)) return
@@ -188,11 +221,13 @@ async function main() {
   const grenze = Number(arg('grenze', GRENZE))
   const gewaehlt = Object.keys(PROFILE).filter((p) => process.argv.includes(`--${p}`))
   for (const profil of gewaehlt.length ? gewaehlt : Object.keys(PROFILE)) {
-    const ergebnisse = await erstladenMessen({ dist: path.join(wurzel, 'dist'), profil })
+    const dist = path.join(wurzel, 'dist')
+    const folgetag = await erstladenMessen({ dist, profil, routen: FOLGETAG_ROUTEN, uhr: folgetagUhr(dist) })
+    const ergebnisse = [...await erstladenMessen({ dist, profil }), ...folgetag.map((r) => ({ ...r, route: `${r.route} +1 Tag` }))]
     console.log(`cls-erstladen ${profil}: ${ergebnisse.length} Routen, Grenze ${grenze}`)
     for (const r of ergebnisse) {
       const zu = r.cls >= grenze
-      console.log(`${profil.padEnd(8)} ${r.route.padEnd(13)} CLS ${r.cls}${zu ? '  ZU HOCH' : ''}`)
+      console.log(`${profil.padEnd(8)} ${r.route.padEnd(19)} CLS ${r.cls}${zu ? '  ZU HOCH' : ''}`)
       if (zu) for (const e of r.eintraege) for (const q of e.quellen) console.log(`           ${e.value.toFixed(4)} ${q.knoten} y ${q.von} -> ${q.nach}`)
       if (zu) process.exitCode = 1
     }

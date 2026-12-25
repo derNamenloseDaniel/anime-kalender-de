@@ -6,10 +6,11 @@
  */
 import { existsSync, readFileSync } from 'node:fs'
 import type { Release, Title } from '../shared/types.ts'
-import { DB_KOPF_DATEI, DB_SEITE, pruefeDatenbankKopf, type DatenbankKopf } from '../shared/datenbank-kopf.ts'
+import { DB_KOPF_DATEI, DB_SEITE, kopfSeite, pruefeDatenbankKopf, type DatenbankKopf } from '../shared/datenbank-kopf.ts'
 import { DB_KACHEL_DATEI } from '../shared/datenbank-kacheln.ts'
 import { vorgabeListe } from '../web/src/lib/datenbank-vorgabe.ts'
 import { ladeAkVon, uebersetzeDatei } from './lib/ausgabe-kennung.ts'
+import { addDays } from '../shared/time.ts'
 import { bestandGleichstand } from '../tools/bestand-gleichstand.mjs'
 
 let verletzt = 0
@@ -31,9 +32,11 @@ else {
   const [kacheln, cartoons, kern, releases] = [lies<Title[]>(`${DB_KACHEL_DATEI}.json`), lies<Title[]>('cartoons.json'), lies<Title[]>('titles-core.json'), lies<Release[]>('releases.json')]
   /* Mit dem Tag des Baus gerechnet, nicht mit heute: Die Datei darf einen Tag alt sein, solange die Dateien daneben von demselben Bau stammen. */
   const { liste, gesamt } = vorgabeListe(kacheln, cartoons, kern, releases, kopf.stand)
-  const fehler = pruefeDatenbankKopf(kopf, liste, releases, gesamt, kopf.stand)
+  /* Übergang (25.12.2026): Dateien aus Bauten davor tragen den Folgetag nicht und gelten nur am Bautag. Der Bau selbst verlangt ihn (`13-14-1-datenbank-kopf.ts`). */
+  const morgen = kopf.morgen && vorgabeListe(kacheln, cartoons, kern, releases, addDays(kopf.stand, 1))
+  const fehler = pruefeDatenbankKopf(kopf, liste, releases, gesamt, kopf.stand, morgen)
   pruefe(`Bestand: ${name} ist der Anfang der Liste aus Kachel-Datei, Cartoons, Kern und Releases (Titel, Reihenfolge, Inhalt, Releases, Zahlen)`, fehler.length === 0, fehler.slice(0, 3))
-  pruefe(`Bestand: ${name} trägt eine volle erste Seite (${DB_SEITE} Karten) und die Zahlen der ganzen Liste`, kopf.titles.length === DB_SEITE && kopf.gesamt.ergebnisse > DB_SEITE, [kopf.titles.length, kopf.gesamt])
+  pruefe(`Bestand: ${name} trägt eine volle erste Seite (${DB_SEITE} Karten) und die Zahlen der ganzen Liste`, kopfSeite(kopf, kopf.stand).titles.length === DB_SEITE && kopf.gesamt.ergebnisse > DB_SEITE, [kopf.titles.length, kopf.gesamt])
   pruefe(`Bestand: die Kopfdatei ist klein genug für den ersten Blick (höchstens 300 KB roh)`, readFileSync(`public/data/${name}`).length <= 300 * 1024)
 
   const { akVon } = ladeAkVon('data/kennungen.json')

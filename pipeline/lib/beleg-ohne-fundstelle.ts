@@ -9,8 +9,9 @@ import { ROOT, writeText } from './util.ts'
 import type { BelegGedaechtnis } from './beleg-lesung.ts'
 import type { Gruppe } from './beleg-suche.ts'
 import { BILD_FASSUNG } from './beleg-bild.ts'
+import { ladeHandPruefungen, ohneGruppe, standNachschlag, standSumme, standZusatz } from './beleg-geprueft.ts'
 
-const DATEI = 'daniel-zum-abarbeiten/listen/22-belege-ohne-fundstelle.md'
+export const DATEI = 'daniel-zum-abarbeiten/listen/22-belege-ohne-fundstelle.md'
 
 const ANISEARCH_KURZ = /^(https?:\/\/www\.anisearch\.de\/article\/\d+)$/
 
@@ -21,8 +22,8 @@ function hatSlugForm(url: string, alle: string[]): boolean {
 }
 
 /** Je Artikel-Adresse die Titel, deren Fundstelle im letzten gültigen Bild fehlt. */
-export function ohneFundstelle(gedaechtnis: BelegGedaechtnis, gruppen: Map<string, Gruppe[]>): { url: string; am: string; titel: string[] }[] {
-  const raus: { url: string; am: string; titel: string[] }[] = []
+export function ohneFundstelle(gedaechtnis: BelegGedaechtnis, gruppen: Map<string, Gruppe[]>): { url: string; am: string; titel: string[]; ids: number[] }[] {
+  const raus: { url: string; am: string; titel: string[]; ids: number[] }[] = []
   for (const [url, e] of Object.entries(gedaechtnis)) {
     if (hatSlugForm(url, Object.keys(gedaechtnis))) continue
     const l = e.lesungen.filter((x) => x.qs === 'ok' && x.bild).at(-1)
@@ -33,7 +34,7 @@ export function ohneFundstelle(gedaechtnis: BelegGedaechtnis, gruppen: Map<strin
     const fehlt = g.length > 1 ? g.filter((x) => !l.markierungen?.[x.id] && l.ohneMarke?.[x.id] !== 'ausserhalb') : l.markierung ? [] : g.slice(0, 1)
     /* Abgelöste Belege (überholte Quelle, heutiger Tag belegt anderswo) sind nichts zu prüfen. */
     const offen = fehlt.filter((x) => !x.abgeloest)
-    if (offen.length) raus.push({ url, am: l.am, titel: offen.map((x) => `${x.suchen[0] ?? x.id} (${x.id})`) })
+    if (offen.length) raus.push({ url, am: l.am, titel: offen.map((x) => `${x.suchen[0] ?? x.id} (${x.id})`), ids: offen.map((x) => x.id) })
   }
   return raus
 }
@@ -50,8 +51,14 @@ const KOPF = 'Je Adresse die Titel, für die die letzte Lesung keine Zeile mit T
 
 export function schreibeOhneFundstelle(gedaechtnis: BelegGedaechtnis, gruppen: Map<string, Gruppe[]>): void {
   const liste = ohneFundstelle(gedaechtnis, gruppen)
-  const zeilen = liste.map((x) => `- ${x.url} (gelesen ${x.am}) — ${x.titel.join(', ')}`)
-  const neu = `# Belege ohne Fundstelle (${liste.length})\n\n${KOPF}\n\n${zeilen.join('\n') || 'Keine.'}\n`
+  const hand = ladeHandPruefungen()
+  const stand = standNachschlag(gedaechtnis, gruppen, hand)
+  const staende = liste.map((x) => x.ids.map((id) => stand(x.url, id)))
+  const zeilen = liste.map((x, i) => `- ${x.url} (gelesen ${x.am}) — ${x.titel.map((t, k) => t + standZusatz(staende[i]![k]!)).join(', ')}`)
+  const summe = liste.length ? `\n${standSumme(staende.flat())}` : ''
+  const wirkungslos = ohneGruppe(gruppen, hand)
+  const verwaist = wirkungslos.length ? `\nHandeinträge ohne Wirkung, Adresse belegt den Titel nicht (${wirkungslos.length}): ${wirkungslos.join(', ')}.` : ''
+  const neu = `# Belege ohne Fundstelle (${liste.length})\n\n${KOPF}${summe}${verwaist}\n\n${zeilen.join('\n') || 'Keine.'}\n`
   const geaendert = !existsSync(resolve(ROOT, DATEI)) || readFileSync(resolve(ROOT, DATEI), 'utf8') !== neu
   writeText(DATEI, neu)
   if (liste.length && geaendert) meldeAnClaude('beleg-lesen', 'hinweis', `${liste.length} Belege ohne Fundstelle — von Hand prüfen`, DATEI)

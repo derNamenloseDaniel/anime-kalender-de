@@ -1,0 +1,17 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["npx tsx pipeline/check-beleg-geprueft.ts"] },
+  { "name": "Handeintrag geht nicht mehr vor", "datei": "pipeline/lib/beleg-geprueft.ts", "suche": "if (h) return { art: h.stand", "ersetze": "if (h && false) return { art: h.stand", "tests": ["npx tsx pipeline/check-beleg-geprueft.ts"] },
+  { "name": "Handeintrag gilt für jede Adresse", "datei": "pipeline/lib/beleg-geprueft.ts", "suche": "const h = vonHand.get(`${id} ${url}`)", "ersetze": "const h = hand.find((e) => e.titel.includes(id))", "tests": ["npx tsx pipeline/check-beleg-geprueft.ts"] },
+  { "name": "anderswo ohne Tagvergleich", "datei": "pipeline/lib/beleg-geprueft.ts", "suche": "return tage.some((t) => gedeckt.get(id)?.has(t))", "ersetze": "return gedeckt.has(id)", "tests": ["npx tsx pipeline/check-beleg-geprueft.ts"] },
+  { "name": "alte Bildfassung deckt", "datei": "pipeline/lib/beleg-geprueft.ts", "suche": "(l.bildfassung ?? 1) < BILD_FASSUNG", "ersetze": "false", "tests": ["npx tsx pipeline/check-beleg-geprueft.ts"] },
+  { "name": "Wand-Lesung deckt", "datei": "pipeline/lib/beleg-geprueft.ts", "suche": "x.qs === 'ok' && x.bild", "ersetze": "x.bild", "tests": ["npx tsx pipeline/check-beleg-geprueft.ts"] },
+  { "name": "ausserhalb deckt nicht", "datei": "pipeline/lib/beleg-geprueft.ts", "suche": "|| l.ohneMarke?.[id] === 'ausserhalb'", "ersetze": "", "tests": ["npx tsx pipeline/check-beleg-geprueft.ts"] },
+  { "name": "Sammelartikel: irgendeine Marke zählt", "datei": "pipeline/lib/beleg-geprueft.ts", "suche": "gruppen.length > 1 ?", "ersetze": "gruppen.length > 99 ?", "tests": ["npx tsx pipeline/check-beleg-geprueft.ts"] },
+  { "name": "unvollständiger Eintrag geht durch", "datei": "pipeline/lib/beleg-geprueft.ts", "suche": "if (!ok) throw", "ersetze": "if (!ok && false) throw", "tests": ["npx tsx pipeline/check-beleg-geprueft.ts"] },
+  { "name": "Liste ohne Zusatz je Titel", "datei": "pipeline/lib/beleg-ohne-fundstelle.ts", "suche": "t + standZusatz(staende[i]![k]!)", "ersetze": "t", "tests": ["npx tsx pipeline/check-beleg-geprueft.ts"] },
+  { "name": "Liste ohne Summe", "datei": "pipeline/lib/beleg-ohne-fundstelle.ts", "suche": "${KOPF}${summe}${verwaist}", "ersetze": "${KOPF}${verwaist}", "tests": ["npx tsx pipeline/check-beleg-geprueft.ts"] },
+  { "name": "Handprüfungen werden nicht geladen", "datei": "pipeline/lib/beleg-ohne-fundstelle.ts", "suche": "const hand = ladeHandPruefungen()", "ersetze": "const hand: ReturnType<typeof ladeHandPruefungen> = []", "tests": ["npx tsx pipeline/check-beleg-geprueft.ts"] },
+  { "name": "data:validate liest die Handdatei nicht", "datei": "pipeline/validate.ts", "suche": "errors.push(...handPruefungFehler())", "ersetze": "", "tests": ["npx tsx pipeline/check-beleg-geprueft.ts"] },
+  { "name": "wirkungsloser Handeintrag wird nicht gezählt", "datei": "pipeline/lib/beleg-ohne-fundstelle.ts", "suche": "ohneGruppe(gruppen, hand)", "ersetze": "[] as string[]", "tests": ["npx tsx pipeline/check-beleg-geprueft.ts"] },
+  { "name": "Titel als Text geht durch", "datei": "pipeline/lib/beleg-geprueft.ts", "suche": " && e.titel.every((t) => Number.isInteger(t))", "ersetze": "", "tests": ["npx tsx pipeline/check-beleg-geprueft.ts"] }
+]

@@ -2274,13 +2274,13 @@
     ]
   },
   {
-    "name": "tools/pr-nachrechnen-bot-erzeugt.mjs:161 Objekt-Eigenschaft entfernt 'data/synchro-ankuendigungen.yaml'",
+    "name": "tools/pr-nachrechnen-bot-erzeugt.mjs:162 Objekt-Eigenschaft entfernt 'data/synchro-ankuendigungen.yaml'",
     "aenderungen": [
       {
         "datei": "tools/pr-nachrechnen-bot-erzeugt.mjs",
         "suche": "'data/synchro-ankuendigungen.yaml': 'Anime2You-Lauf schreibt, Korrekturen von Hand wie dub-confirmed.yaml'",
         "ersetze": "...{}",
-        "zeile": 161
+        "zeile": 162
       }
     ],
     "tests": [
@@ -3028,13 +3028,13 @@
     ]
   },
   {
-    "name": "worker/src/mail-abschnitte.ts:140 && → ||",
+    "name": "worker/src/mail-abschnitte.ts:141 && → ||",
     "aenderungen": [
       {
         "datei": "worker/src/mail-abschnitte.ts",
         "suche": "m.omu && !m.datum",
         "ersetze": "m.omu || !m.datum",
-        "zeile": 140
+        "zeile": 141
       }
     ],
     "tests": [
@@ -3042,13 +3042,13 @@
     ]
   },
   {
-    "name": "worker/src/mail-abschnitte.ts:140 Parameter am Aufrufort entfernt synchroOhneTagWas (1. von 1)",
+    "name": "worker/src/mail-abschnitte.ts:141 Parameter am Aufrufort entfernt synchroOhneTagWas (1. von 1)",
     "aenderungen": [
       {
         "datei": "worker/src/mail-abschnitte.ts",
         "suche": "synchroOhneTagWas(m)",
         "ersetze": "synchroOhneTagWas()",
-        "zeile": 140
+        "zeile": 141
       }
     ],
     "tests": [

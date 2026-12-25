@@ -360,6 +360,7 @@ pipeline/check-fetch-pruefungen-bausteine.ts
 pipeline/check-fetch-pruefungen-seite.ts
 pipeline/check-fetch-pruefungen-staffelzahl.ts
 pipeline/check-fetch-pruefungen-unbekannt.ts
+pipeline/check-meldungen-liegen.ts
 pipeline/check-film-ohne-weg.ts
 pipeline/check-film-serie-filter.ts
 pipeline/check-filter-ebenen.ts
@@ -669,6 +670,7 @@ pipeline/check-news-altbestand.ts
 pipeline/check-doppelter-start.ts
 pipeline/check-prime-seite-je-staffel.ts
 pipeline/check-erstausgabe-spaetestens.ts
+pipeline/check-erstausgabe-dezember-start.ts
 pipeline/check-bakugan-seite.ts
 pipeline/check-news-beleg-termin.ts
 pipeline/check-rueckkehr-bleibt.ts
@@ -1292,6 +1294,7 @@ pipeline/check-widerspruch-marken.ts
 pipeline/check-cr-fremde-serie.ts
 tools/geraet-code-seite.test.ts
 pipeline/check-cr-folge-staffel.ts
+pipeline/check-cr-folgenweg.ts
 pipeline/check-titelart.ts
 pipeline/check-merken-menue-lage.ts
 pipeline/check-tv-staffelwechsel.ts
@@ -1306,3 +1309,4 @@ pipeline/check-prime-folgentage.ts
 pipeline/check-prime-folgentage-bau.ts
 pipeline/check-adn-ungeklaert.ts
 pipeline/check-anime2you-prime-kanal.ts
+pipeline/check-beleg-geprueft.ts

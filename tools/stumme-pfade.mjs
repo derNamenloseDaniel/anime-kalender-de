@@ -6,6 +6,8 @@
  *    `# stumm: <Grund>` in derselben oder der Vorzeile
  * Die Zahl je Datei darf nur sinken, eine Datei ohne Eintrag erlaubt 0 (Grenzen: tools/stumme-pfade-grenzen.json).
  * Die Grenzdatei selbst wird gegen ihren Stand auf origin/main (Merge-Basis) verglichen: ein höherer oder neuer Eintrag ist rot.
+ * Dazu aus demselben ESLint-Lauf: `.pathname` einer file:-Adresse als Dateipfad (tools/eslint-datei-url-pfad.mjs) ist immer rot, ohne Ratsche,
+ * auch in extension/ und .claude/hooks/ (dort nur Dateien, deren Text nach einer file:-Adresse aussieht).
  *
  *   node tools/stumme-pfade.mjs                  prüfen (Exit 1 bei Überschreitung)
  *   node tools/stumme-pfade.mjs --liste          Fundstellen
@@ -17,6 +19,7 @@ import { spawnSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, relative, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
+import { REGEL as PFAD_REGEL } from './eslint-datei-url-pfad.mjs'
 import { ratscheExit, wirksamOderNull } from './ratsche-main.mjs'
 
 const REPO = resolve(import.meta.dirname, '..')
@@ -35,6 +38,21 @@ function existiert(wurzel, ordner) {
 }
 
 const CODE_ORDNER = ['pipeline', 'tools', 'worker', 'shared']
+// Außerhalb davon läuft nur die Pfad-Regel, und nur über Dateien, deren Text nach einer file:-Adresse samt `.pathname` aussieht.
+const PFAD_ORDNER = ['extension', '.claude/hooks']
+const DATEI_URL_SPUR = /import\.meta|pathToFileURL|file:|instanceof URL/
+
+function pfadKandidaten(wurzel) {
+  return PFAD_ORDNER.filter((o) => existsSync(join(wurzel, o))).flatMap((o) =>
+    readdirSync(join(wurzel, o), { recursive: true })
+      .map((n) => `${o}/${n}`.replaceAll('\\', '/'))
+      .filter((p) => /\.[mc]?js$/.test(p) && !p.includes('node_modules/'))
+      .filter((p) => {
+        const text = readFileSync(join(wurzel, p), 'utf8')
+        return text.includes('pathname') && DATEI_URL_SPUR.test(text)
+      }),
+  )
+}
 
 /** Werte hinter `--dateien` bis zum nächsten Schalter; ohne den Schalter null (= der ganze Bestand). */
 export function dateienVon(argv) {
@@ -50,7 +68,7 @@ export function codeFunde(wurzel, konfig = join(REPO, 'eslint.stumm.config.js'),
   const eslint = join(REPO, 'node_modules/eslint/bin/eslint.js')
   const ordner = dateien
     ? dateien.filter((d) => existsSync(join(wurzel, d)))
-    : CODE_ORDNER.filter((o) => existiert(wurzel, o))
+    : [...CODE_ORDNER.filter((o) => existiert(wurzel, o)), ...pfadKandidaten(wurzel)]
   if (!ordner.length) return {}
   const lauf = spawnSync(process.execPath, [eslint, '-c', konfig, '-f', 'json', ...ordner], {
     cwd: wurzel,
@@ -68,6 +86,18 @@ export function codeFunde(wurzel, konfig = join(REPO, 'eslint.stumm.config.js'),
     }
   }
   return funde
+}
+
+/** Nimmt die Funde der Pfad-Regel aus den Ratschen-Funden heraus und liefert sie als `datei:zeile`. */
+export function pfadFunde(code) {
+  const aus = []
+  for (const [pfad, liste] of Object.entries(code)) {
+    const rest = liste.filter((f) => !f.endsWith(` ${PFAD_REGEL}`))
+    aus.push(...liste.filter((f) => !rest.includes(f)).map((f) => `${pfad}:${f.split(' ')[0]}`))
+    if (rest.length) code[pfad] = rest
+    else delete code[pfad]
+  }
+  return aus
 }
 
 /** Zeilen mit `|| true`/`|| echo`/`|| :`/`|| exit 0` ohne `# stumm: Grund` in derselben oder der Vorzeile, je Workflow-Datei. */
@@ -150,7 +180,9 @@ function argument(name, vorgabe) {
   return i >= 0 ? resolve(process.argv[i + 1]) : vorgabe
 }
 
-function melden(zuhoch, hoch) {
+function melden(zuhoch, hoch, pfade) {
+  if (pfade.length)
+    console.error(`✖ .pathname einer file:-Adresse als Dateipfad (unter Windows ungültig, Leerzeichen bleiben %20):\n  ${pfade.join('\n  ')}\n  fileURLToPath(…) nehmen oder die Adresse direkt lesen.`)
   if (hoch.length) console.error(`✖ Grenzdatei von Hand angehoben:\n  ${hoch.join('\n  ')}`)
   if (zuhoch.code.length)
     console.error(`✖ Neue stumme catch-Blöcke (leer oder nur Leerwert-return):\n  ${zuhoch.code.join('\n  ')}\n  Loggen oder werfen. Ein Kommentar im Block genügt nur beim leeren catch; ein catch mit bloßem return {}/null/[] bleibt auch mit Kommentar stumm.`)
@@ -179,10 +211,12 @@ function main() {
     return 1
   }
   const funde = { code: codeFunde(wurzel, argument('--konfig', undefined), dateien), workflows: workflowFunde(wurzel) }
+  const pfade = pfadFunde(funde.code)
   const ist = { code: zahlen(funde.code), workflows: zahlen(funde.workflows) }
 
   if (process.argv.includes('--liste')) {
     for (const art of Object.keys(funde)) for (const [p, l] of Object.entries(funde[art])) console.log(`${p}: ${l.join(', ')}`)
+    for (const p of pfade) console.log(`${p} ${PFAD_REGEL}`)
     return 0
   }
   if (process.argv.includes('--ausgangswerte')) {
@@ -196,11 +230,11 @@ function main() {
   if (!wirksam) return ratscheExit()
   const zuhoch = { code: zuViel(ist.code, wirksam.code ?? {}), workflows: zuViel(ist.workflows, wirksam.workflows ?? {}) }
   const hoch = angehobeneGrenzen(erlaubt)
-  const ueber = hoch.length || zuhoch.code.length || zuhoch.workflows.length
+  const ueber = hoch.length || zuhoch.code.length || zuhoch.workflows.length || pfade.length
 
   if (process.argv.includes('--festschreiben')) {
     if (ueber) {
-      melden(zuhoch, hoch)
+      melden(zuhoch, hoch, pfade)
       return 1
     }
     const neu = { _hinweis: HINWEIS, code: gesenkt(ist.code, erlaubt.code ?? {}), workflows: gesenkt(ist.workflows, erlaubt.workflows ?? {}) }
@@ -209,7 +243,7 @@ function main() {
     return 0
   }
   if (ueber) {
-    melden(zuhoch, hoch)
+    melden(zuhoch, hoch, pfade)
     return 1
   }
   console.log(`Stumme Fehlerpfade in Ordnung (Altfälle: Code ${summe(ist.code)}, Workflows ${summe(ist.workflows)}).`)

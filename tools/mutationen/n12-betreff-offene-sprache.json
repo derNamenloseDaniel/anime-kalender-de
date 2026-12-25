@@ -1,0 +1,8 @@
+[
+  {"name":"alte Zeile: Betreff zählt alle Termine","aenderungen":[{"datei":"worker/src/digest-kopf.ts","suche":"events.filter((e) => !e.sprache).length","ersetze":"events.length"}],"tests":["npx tsx pipeline/check-digest-betreff.ts"]},
+  {"name":"nur offene zählen nicht als unbelegt (erwartet zählt mit)","aenderungen":[{"datei":"worker/src/digest-kopf.ts","suche":"events.filter((e) => !e.sprache).length","ersetze":"events.filter((e) => e.sprache !== 'offen').length"}],"tests":["npx tsx pipeline/check-digest-betreff.ts"]},
+  {"name":"nur Unbelegtes spricht trotzdem von Synchro","aenderungen":[{"datei":"worker/src/digest-kopf.ts","suche":": belegt || !events.length","ersetze":": true"}],"tests":["npx tsx pipeline/check-digest-betreff.ts"]},
+  {"name":"leere Terminliste verliert die Synchro-Zeile","aenderungen":[{"datei":"worker/src/digest-kopf.ts","suche":": belegt || !events.length","ersetze":": belegt"}],"tests":["npx tsx pipeline/check-digest-betreff.ts"]},
+  {"name":"Textfassung ohne Kennzeichnung","aenderungen":[{"datei":"worker/src/templates.ts","suche":"${ev.sprache ? ` — ${SPRACHE_MARKE[ev.sprache]}` : ''}","ersetze":""}],"tests":["npx tsx pipeline/check-digest-betreff.ts"]},
+  {"name":"TV-Wiederholung ohne Kennzeichnung","aenderungen":[{"datei":"worker/src/mail-abschnitte.ts","suche":"if (ev.sprache) teile.push(SPRACHE_MARKE[ev.sprache])","ersetze":""}],"tests":["npx tsx pipeline/check-digest-betreff.ts"]}
+]

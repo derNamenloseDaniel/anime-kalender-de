@@ -17,5 +17,5 @@
   {"name":"Wache: häufigste nicht zuerst","aenderungen":[{"datei":"tools/briefkasten-wache-logik.mjs","suche":"b.anzahl - a.anzahl","ersetze":"a.anzahl - b.anzahl"}],"tests":["node tools/briefkasten-wache-lauf.test.mjs"]},
   {"name":"Abruf: bisheriger Stand wird nicht gelesen","aenderungen":[{"datei":"pipeline/fetch-vorfaelle.ts","suche":"existsSync(zaehler) ? JSON.parse(readFileSync(zaehler, 'utf8')) : null","ersetze":"null"}],"tests":["npx tsx pipeline/check-vorfaelle-ablauf.ts"]},
   {"name":"Kontrolle unmutiert (Verdrahtung in der Wache)","tests":["node tools/briefkasten-wache-lauf.test.mjs"],"aenderungen":[]},
-  {"name":"briefkasten-wache.mjs:188 Aufruf weg","tests":["node tools/briefkasten-wache-lauf.test.mjs"],"aenderungen":[{"datei":"tools/briefkasten-wache.mjs","zeile":188,"suche":"existsSync(VORFAELLE) ? vorfallHaeufungen(JSON.parse(readFileSync(VORFAELLE, 'utf8')).tage, Date.now()) : null","ersetze":"null"}]}
+  {"name":"briefkasten-wache.mjs:198 Aufruf weg","tests":["node tools/briefkasten-wache-lauf.test.mjs"],"aenderungen":[{"datei":"tools/briefkasten-wache.mjs","zeile":198,"suche":"existsSync(VORFAELLE) ? vorfallHaeufungen(JSON.parse(readFileSync(VORFAELLE, 'utf8')).tage, Date.now()) : null","ersetze":"null"}]}
 ]

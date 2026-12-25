@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { CPU_DROSSEL, DETAIL_ROUTE, FENSTER, GRENZE_DETAIL, LAEUFE, VERZOEGERUNG, detailUrteil, verzoegerungFuer } from './cls-detail.mjs'
+import { CPU_DROSSEL, DETAIL_ROUTEN, FENSTER, GRENZE_DETAIL, LAEUFE, VERZOEGERUNG, dateiZaehler, detailUrteil, verzoegerungFuer } from './cls-detail.mjs'
+import { ROUTEN } from './cls-erstladen.mjs'
 
 // Grenze: der Sprung aus PR 7361 (0,067, im CI-Lighthouse 0,111) muss rot sein, der Rest nach dem Fix (0,0024) grün
 assert.equal(GRENZE_DETAIL, 0.05)
@@ -26,9 +27,25 @@ assert.ok(VERZOEGERUNG.kern < VERZOEGERUNG.sonst && VERZOEGERUNG.sonst < VERZOEG
 // Handy-Fenster und Drosselung wie im Befund (412x823, CPU 4x), Titel-Seite statt Liste
 assert.deepEqual(FENSTER, { width: 412, height: 823 })
 assert.equal(CPU_DROSSEL, 4)
-assert.match(DETAIL_ROUTE, /^#\/datenbank\?t=\d+$/)
+assert.deepEqual(DETAIL_ROUTEN, ['#/datenbank?t=21', '#/datenbank?t=4477'], 'der Titel aus PR 7361 und einer, dessen Kopf sich mit der Reihe ändert')
+assert.deepEqual(ROUTEN.filter((r) => r.startsWith('#/datenbank')), ['#/datenbank', '#/datenbank?sort=titel', '#/datenbank?q=wolf'], 'Vorgabe, Sortierung und Suche')
+
+// Ende der Messung: erst wenn volle Titel und Reihen da waren, sonst ist der Lauf blind
+{
+  const z = dateiZaehler()
+  let fertig = false
+  void z.alle.then(() => (fertig = true))
+  z.da('https://anime-kalender.de/data/titles-core.json')
+  z.da('https://anime-kalender.de/data/titles.json?v=abc')
+  await null
+  assert.deepEqual([z.voll(), fertig], [false, false], 'ohne Reihen noch nicht fertig')
+  z.da('https://anime-kalender.de/data/franchises.json?v=abc')
+  await null
+  await null
+  assert.deepEqual([z.voll(), fertig], [true, true])
+}
 
 // Verdrahtung: cls-erstladen (Tor im Job PR-Aussehen) fährt die Probe mit, sonst bliebe sie ohne Workflow-Änderung stumm
 const erstladen = readFileSync(new URL('./cls-erstladen.mjs', import.meta.url), 'utf8')
-assert.match(erstladen, /detailAusgeben\(await detailMessen\(/, 'cls-erstladen ruft die Detail-Probe')
+assert.match(erstladen, /for \(const route of DETAIL_ROUTEN\) detailAusgeben\(await detailMessen\(\{[^}]*\broute \}\)/, 'cls-erstladen ruft die Detail-Probe für jede Titel-Seite')
 console.log('cls-detail: Urteil (Maximum, Grenze 0,05), Verzögerungen, Fenster und Verdrahtung in Ordnung')

@@ -13,10 +13,10 @@ import { distPruefen } from './dist-frisch.mjs'
 import { browserDa } from './browser-weiche.mjs'
 import { GRENZE, clsSumme, shiftHaken } from './cls-wechsel.mjs'
 import { bestandGleichstand } from './bestand-gleichstand.mjs'
-import { GRENZE_DETAIL, detailAusgeben, detailMessen } from './cls-detail.mjs'
+import { DETAIL_ROUTEN, GRENZE_DETAIL, detailAusgeben, detailMessen } from './cls-detail.mjs'
 
-/** Routen mit nachladendem Inhalt; die Kalender-Ansichten stehen mit drin, damit eine Regression dort auffällt. */
-export const ROUTEN = ['#/woche', '#/monat', '#/datenbank', '#/news', '#/saison', '#/entdecken', '#/abo', '#/newsletter', '#/quellen']
+/** Routen mit nachladendem Inhalt; die Kalender-Ansichten stehen mit drin, damit eine Regression dort auffällt. Sortierung und Suche gehen an der Kopfdatei vorbei (PR 8001: 0,65 und 0,34). */
+export const ROUTEN = ['#/woche', '#/monat', '#/datenbank', '#/datenbank?sort=titel', '#/datenbank?q=wolf', '#/news', '#/saison', '#/entdecken', '#/abo', '#/newsletter', '#/quellen']
 
 /** Zeit, die eine Datendatei im Netz braucht; `cls-wechsel.test.mjs` verlangt mindestens 200 ms, sonst wird die Messung blind. */
 export const DATEN_VERZOEGERUNG_MS = 400
@@ -206,8 +206,8 @@ async function main() {
     console.log(`${f.name.padEnd(22)} Platzhalter ${f.platz}, Hinweis ${f.hinweis}, Fuß ${f.fuss}${f.ok ? '' : '  FUSS FALSCH'}`)
     if (!f.ok) process.exitCode = 1
   }
-  // Titel-Seite am Handy, gedrosselt, Maximum aus mehreren Läufen (PR 7361): Lighthouse trifft den Sprung nur zufällig.
-  detailAusgeben(await detailMessen({ dist: path.join(wurzel, 'dist') }), GRENZE_DETAIL)
+  // Titel-Seiten am Handy, gedrosselt, Maximum aus mehreren Läufen (PR 7361): Lighthouse trifft den Sprung nur zufällig.
+  for (const route of DETAIL_ROUTEN) detailAusgeben(await detailMessen({ dist: path.join(wurzel, 'dist'), route }), GRENZE_DETAIL)
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {

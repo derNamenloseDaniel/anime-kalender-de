@@ -221,13 +221,19 @@ console.log('\nWeiche: Frist und Fehler')
   pruefe('fehlt das Paket, läuft der volle Weg sofort an, keine Frist bleibt', voll === 2 && uhr.offen() === offenVorher, [voll, uhr.offen()])
   breite = 24
   let auf = false
+  ziel.riegel.current = undefined
   holeTitelStart(route('woche', 900003), HEUTE, { ...ziel, starteVoll() {} }, () => new Promise(() => {}))
-  void ziel.riegel.current?.frei?.then(() => (auf = true))
+  const gesetzt = () => ziel.riegel.current as { frei?: Promise<void> } | undefined
+  void gesetzt()?.frei?.then(() => (auf = true))
   await kurz()
   const zuVorher = !auf
   await uhr.schiebe(8000, async (f) => f())
   await kurz()
-  pruefe('am Handy öffnen Frist und Fehler auch den Riegel, sonst bliebe die Seite leer', ziel.riegel.current?.frei !== undefined && zuVorher && auf, [zuVorher, auf])
+  pruefe('am Handy öffnen Frist und Fehler auch den Riegel, sonst bliebe die Seite leer', gesetzt()?.frei !== undefined && zuVorher && auf, [zuVorher, auf])
+  const alter = ziel.riegel.current
+  holeTitelStart(route('woche', 900003), HEUTE, ziel, () => new Promise(() => {}))()
+  pruefe('ein zweiter Start (Tageswechsel) behält den offenen Riegel', ziel.riegel.current === alter)
+  ziel.riegel.current = undefined
   breite = 80
   holeTitelStart(route('woche', 900003), HEUTE, ziel, async () => async () => {})
   await kurz()
@@ -270,6 +276,12 @@ console.log('\nLaden: erst das Panel, dann die Woche')
   vonHand.auf()
   await kurz()
   pruefe('oder `auf`', offen)
+  const vorgelesen = neuerRiegel(() => {})
+  offen = false
+  void vorgelesen.frei?.then(() => (offen = true))
+  hoerer.get('focusin')?.forEach((f) => f())
+  await kurz()
+  pruefe('oder der wandernde Fokus einer Vorlesehilfe', offen)
   pruefe('dort wartet das Nachladen auf die Bedienung, wenn die Woche reicht', titelNachladen() === null)
   Object.assign(window, { __akWoche: false })
   pruefe('reicht sie nicht, laden die vollen Dateien nach den Bildern des Panels vor', titelNachladen() === '[data-panel] img')
@@ -390,8 +402,29 @@ console.log('\nStartdaten: wann die vollen Dateien folgen')
       pruefe(`Handy, andere Woche: ${name} steht der volle Datensatz`, stand!.voll !== undefined && !stand!.ohneTermine)
       await act(async () => zweite.unmount())
     }
-    Object.assign(window, { __akWoche: true })
+    /* Netz weg: Die vollen Dateien scheitern (404 statt Neuversuchen). Das Panel bleibt, danach steht die Fehleranzeige statt eines ewigen Skeletts. */
     breite = 80
+    aktuell = fern
+    const kern = INHALT['titles-core.json']
+    delete INHALT['titles-core.json']
+    zweite = createRoot(dom.wurzel as unknown as Element)
+    await act(async () => zweite.render(h(Fern)))
+    await ruhe()
+    await act(async () => hoerer.get('pointerdown')?.forEach((f) => f()))
+    await ruhe()
+    await ruhe()
+    pruefe('Fehler der vollen Dateien: das offene Panel und sein Hintergrund bleiben', stand!.error !== undefined && stand!.data !== undefined && stand!.ohneTermine && stand!.panel !== undefined, stand!.error)
+    aktuell = ort2('woche', undefined, '2027-02-05')
+    await act(async () => zweite.render(h(Fern)))
+    await ruhe()
+    pruefe('Panel zu: kein Datensatz mehr, die App zeigt „Erneut versuchen“', stand!.error !== undefined && stand!.data === undefined && !stand!.ohneTermine && stand!.panel === undefined)
+    INHALT['titles-core.json'] = kern
+    await act(async () => stand!.neuLaden())
+    await ruhe()
+    await ruhe()
+    pruefe('„Erneut versuchen“ bringt die Daten', stand!.voll !== undefined && stand!.error === undefined)
+    await act(async () => zweite.unmount())
+    Object.assign(window, { __akWoche: true })
   }
   const spaet = await lauf(ort2('woche', 900003, '2027-02-05'), ort2('woche', undefined, '2027-02-05'))
   pruefe('Termin in einer anderen Woche: dahinter nur `meta`, gemeldet als ohne Termine', spaet.start.data?.titles.length === 0 && spaet.start.data.meta.titleCount === 1 && spaet.start.ohneTermine, spaet.start.ohneTermine)

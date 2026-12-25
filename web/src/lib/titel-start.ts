@@ -36,12 +36,16 @@ export interface Riegel {
   auf: () => void
 }
 
-/** Der Riegel einer Titelseite: am Handy zu bis zur ersten Bedienung (`beiBedienung`), am Rechner von Anfang an offen. */
+/**
+ * Der Riegel einer Titelseite: am Handy zu bis zur ersten Bedienung (`beiBedienung`), am Rechner von Anfang an offen.
+ * Vorlesehilfen wischen ohne Zeiger- und Tastenereignis weiter; dort öffnet der wandernde Fokus.
+ */
 export function neuerRiegel(beiBedienung: (f: () => void) => void): Riegel {
   if (!panelDecktAlles()) return { auf: () => {} }
   let auf = (): void => {}
   const frei = new Promise<void>((los) => (auf = los))
   beiBedienung(auf)
+  window.addEventListener('focusin', auf, { once: true })
   return { frei, auf }
 }
 
@@ -68,7 +72,8 @@ const beidePakete = (): Promise<Lader> => Promise.all([import('./titel-start-lad
 
 /** Startet aus der Seite; Fehler und Fristablauf: voller Weg, dann ohne Riegel (ein Panel gibt es noch nicht). Gibt die Aufräumfunktion zurück. */
 export function holeTitelStart(route: AppRoute, heute: string, ziel: TitelStartZiel, lader: () => Promise<Lader> = beidePakete): () => void {
-  const riegel = neuerRiegel(ziel.beiBedienung)
+  /* Um Mitternacht startet der Hook neu: Was schon offen ist, bleibt offen. */
+  const riegel = ziel.riegel.current ?? neuerRiegel(ziel.beiBedienung)
   ziel.riegel.current = riegel
   const voll = () => {
     riegel.auf()
@@ -89,8 +94,13 @@ let empfaenger: ((voll: Dataset) => void) | undefined
 export const beiVoll = (f: (voll: Dataset) => void): void => void (empfaenger = f)
 export const meldeVoll = (voll: Dataset): void => empfaenger?.(voll)
 
-/** Was der Start aus der Seite der App gibt: den Hintergrund der Woche und ob die Adresse noch genau diesen Titel öffnet (`gueltig`). */
-export function titelLage(teil: TitelStart | undefined, route: Pick<AppRoute, 'view' | 'title'>): { hintergrund?: Dataset; gueltig: boolean } {
+/**
+ * Was der Start aus der Seite der App gibt: ob die Adresse noch genau diesen Titel öffnet (`gueltig`), den Datensatz des Panels und den Hintergrund der Woche.
+ * Sind die vollen Dateien gescheitert (`fehler`), trägt der Start nur noch den eigenen Titel: Danach zeigt die App ihre Fehleranzeige statt eines ewigen Skeletts.
+ */
+export function titelLage(teil: TitelStart | undefined, route: Pick<AppRoute, 'view' | 'title'>, fehler = false): { gueltig: boolean; panel?: Dataset; hintergrund?: Dataset } {
   const woche = teil !== undefined && route.view === 'woche'
-  return { hintergrund: woche ? teil.hintergrund : undefined, gueltig: woche && route.title === teil.id }
+  const gueltig = woche && route.title === teil.id
+  if (fehler && !gueltig) return { gueltig }
+  return { gueltig, panel: teil?.data, hintergrund: woche ? teil.hintergrund : undefined }
 }

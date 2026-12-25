@@ -218,7 +218,7 @@ export function useStartdaten(route: AppRoute, heute: string, schalter: DbSchalt
   /* Die Ansicht aus `meta.json` reicht nur, solange die Adresse nicht mehr verlangt (Ansichtswechsel, Panel). */
   const metaGueltig = metaTeil !== undefined && brauchtNurMeta(route)
   const saison = saisonLage(saisonTeil, route, heute)
-  const titel = titelLage(titelTeil, route)
+  const titel = titelLage(titelTeil, route, error !== undefined)
   const wocheReicht = teilGueltig && route.title === undefined
   const verlangtVoll = ((teil !== undefined || titelTeil !== undefined) && !wocheReicht && !titel.gueltig) || (dbTeil !== undefined && (!dbGueltig || route.title !== undefined)) || (metaTeil !== undefined && !metaGueltig) || (saisonTeil !== undefined && !saison.gueltig)
   useEffect(() => {
@@ -232,5 +232,5 @@ export function useStartdaten(route: AppRoute, heute: string, schalter: DbSchalt
   const data = voll ?? (teilGueltig ? teil.data : dbAnsicht ? dbTeil.data : undefined) ?? metaAnsicht ?? saison.data ?? titel.hintergrund
   useTabTitelQuelle(data)
 
-  return { data, voll, dbStart: dbTeil, panel: titel.gueltig ? titelTeil?.data : voll ?? titelTeil?.data, ohneTermine: data !== undefined && data === titel.hintergrund, error, neuLaden }
+  return { data, voll, dbStart: dbTeil, panel: titel.gueltig ? titel.panel : voll ?? titel.panel, ohneTermine: data !== undefined && data === titel.hintergrund, error, neuLaden }
 }

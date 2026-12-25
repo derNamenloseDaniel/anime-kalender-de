@@ -8,6 +8,8 @@
  */
 import type { CrSerie, CrStaffel } from './crunchyroll-dub.ts'
 import { ERSTE_WOCHEN_SYNCHRO, messeRhythmus, nachBerlin, type Ausgelassen } from './crunchyroll-termine.ts'
+import { juengsterAbruf } from './cr-sammelblock.ts'
+import { gruppiereJeKennung } from './je-kennung.ts'
 import { readJson, writeJson } from './util.ts'
 
 export const SPAETESTE_DATEI = 'data/cr-spaetester-termin.json'
@@ -125,19 +127,20 @@ function ersetzePlatzhalter(block: CrStaffel, gemerkt: SpaetesteTage): { block: 
   return { block: { ...neu, tagQuellen: [...new Set(eintraege.flatMap((e) => fundAdresse(e!.fund)))] } }
 }
 
-/** Was aus den Blöcken mit einem Datum für „kein Termin“ wurde, je Serie und Block einmal (eine Serie steht oft unter mehreren Adressen). */
+/** Was aus den Blöcken mit einem Datum für „kein Termin“ wurde, je Serie nach ihrem jüngsten Abruf (sie steht oft unter mehreren Adressen). */
 export function platzhalterBericht(serien: CrSerie[], gemerkt: SpaetesteTage): { ersetzt: string[]; verworfen: Ausgelassen[] } {
-  const ersetzt = new Set<string>()
-  const verworfen = new Map<string, Ausgelassen>()
-  for (const s of serien) {
+  const ersetzt: string[] = []
+  const verworfen: Ausgelassen[] = []
+  for (const eintraege of gruppiereJeKennung(serien, (s) => s.seriesId).values()) {
+    const s = juengsterAbruf(eintraege)!
     for (const st of s.staffeln ?? []) {
       const ergebnis = ersetzePlatzhalter(st, gemerkt)
       if (!ergebnis) continue
-      if ('block' in ergebnis) ersetzt.add(st.name)
-      else verworfen.set(`${s.seriesId}|${st.name}`, { grund: `Datum für „kein Termin“, ${ergebnis.grund}`, serie: s.url, zahl: st.name })
+      if ('block' in ergebnis) ersetzt.push(st.name)
+      else verworfen.push({ grund: `Datum für „kein Termin“, ${ergebnis.grund}`, serie: s.url, zahl: st.name })
     }
   }
-  return { ersetzt: [...ersetzt], verworfen: [...verworfen.values()] }
+  return { ersetzt, verworfen }
 }
 
 /**

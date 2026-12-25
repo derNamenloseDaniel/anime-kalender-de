@@ -118,12 +118,13 @@ gleich('Fundstelle: dieselbe Datei einmal, zwei Dateien beide, eine Lesung ohne 
   const reihe: [string, Paar[]][] = [['GKULISSEA', PLATZ], ['GKULISSEB', GLEICH], ['GKULISSEC', [[NIE], [D02]]], ['GKULISSED', [[NIE, D02, '2020-01-01T16:00:00Z'], [NIE, D02]]], ['GKULISSEE', [[NIE, '2022-01-15T20:00:00Z', D02], ['2022-01-08T20:00:00Z']]], ['GKULISSEF', [[D02, '2021-03-15T17:00:00Z']]]]
   const gemerkt = Object.assign({}, ...reihe.map(([id, p]) => gedaechtnis(id, p))) as SpaetesteTage
   const alle = reihe.map(([id, p]) => serie(id, p.map(([g]) => g)))
-  const zweite = { ...alle[1]!, url: 'https://www.crunchyroll.com/de/kulisse-b' }
+  /* Zwei ältere Abrufe unter zweiter Adresse: B mit demselben Befund, F noch mit „kein Termin“. Es gilt der jüngste Abruf, ob er vorn oder hinten steht. */
+  const [bAlt, fAlt] = [alle[1]!, serie('GKULISSEF', [NIE])].map((s) => ({ ...s, url: `${s.url}-alt`, geprueftAm: '2026-09-07' }))
   const grund = (g: string) => `Datum für „kein Termin“, ${g}`
-  gleich('Bericht: jeder Block mit „kein Termin“ einmal, jeder Verwurf mit seinem Grund', platzhalterBericht([...alle, zweite, { url: 'https://www.crunchyroll.com/de/leer', geprueftAm: '2026-12-21' }], gemerkt), {
+  gleich('Bericht: jeder Block mit „kein Termin“ einmal, jeder Verwurf mit seinem Grund', platzhalterBericht([fAlt!, ...alle, bAlt!, { url: 'https://www.crunchyroll.com/de/leer', seriesId: 'GKULISSEG', geprueftAm: '2026-12-21' }], gemerkt), {
     ersetzt: ['Block GKULISSEA'],
     verworfen: [
-      { grund: grund('gemerkter Tag ist der des Originals'), serie: zweite.url, zahl: 'Block GKULISSEB' },
+      { grund: grund('gemerkter Tag ist der des Originals'), serie: alle[1]!.url, zahl: 'Block GKULISSEB' },
       { grund: grund('kein früherer Tag gemerkt'), serie: alle[2]!.url, zahl: 'Block GKULISSEC' },
       { grund: grund('Tag des Originals nicht gemerkt'), serie: alle[3]!.url, zahl: 'Block GKULISSED' },
       { grund: grund('Folgentage laufen rückwärts'), serie: alle[4]!.url, zahl: 'Block GKULISSEE' },

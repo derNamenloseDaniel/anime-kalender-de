@@ -121,7 +121,7 @@ function aussageAus(b: Block, artikel: ArtikelInfo, z?: Verwerfungen): Aussage {
     datumBedeutung = 'tag-der-meldung'
   }
   const bisText = feld(b, 'Verfügbar bis')
-  const bis = bisText ? datumAus(bisText, artikel.veroeffentlicht) : undefined
+  const bis = bisText ? datumAus(bisText, artikel.veroeffentlicht, true) : undefined
   if (bisText && !bis) zaehle(z, 'verfuegbar-bis-nicht-lesbar')
   const stream = streamAus(b, artikel, z)
   const simulcast = feld(b, 'Simulcast')

@@ -101,6 +101,9 @@ erwarte('eine Folge 12 derselben Staffel widerspricht der Durchzählung', an2([d
 erwarte('eine Folge 25 ohne Staffelnamen oder aus Staffel 3 belegt nichts', an2([durch(14, 2), durch(25, 3, alt)]), '3:25-25,4:14-14')
 erwarte('eine Folge 25 einer anderen Serie belegt nichts', an2([durch(14, 2), { ...durch(25, 2, alt), serieId: 'GANDERE' }]), '4:14-14')
 
+erwarte('gemischt: die Nummer über der Folgenzahl rechnet die Gruppe um, auch neben einer Folge 12', an2([durch(24, 2), durch(25, 2), durch(12, 2, alt)]), '4:12-12,4:12-13')
+erwarte('zweiter Teil der Staffel 1: nie umgerechnet, auch nicht über seiner Folgenzahl', an([reihe(3, 1, 12), reihe(4, 1, 30)], [durch(35, 1)]), '3:35-35')
+
 const direkt = durchgezaehlteStaffel(apotheke, 3, [50])
 pruefe('durchgezaehlteStaffel: Titel und Versatz', direkt?.titel.id === 7 && direkt.versatz === 48, direkt)
 pruefe('durchgezaehlteStaffel: ohne Nummern nichts', durchgezaehlteStaffel(apotheke, 3, []) === undefined)

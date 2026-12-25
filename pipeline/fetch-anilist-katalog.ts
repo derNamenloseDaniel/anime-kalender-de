@@ -35,7 +35,7 @@
  */
 import { FRANCHISE_RELATIONS } from '../shared/mappings.ts'
 import { katalogSeite, type KatalogEintrag } from './lib/anilist.ts'
-import { planeKatalogLauf, undatierteKennungen } from './lib/katalog-plan.ts'
+import { offeneJahrgaenge, planeKatalogLauf, undatierteKennungen } from './lib/katalog-plan.ts'
 import { log, readJson, warn, writeJson } from './lib/util.ts'
 
 interface Katalog {
@@ -112,10 +112,9 @@ async function main(): Promise<void> {
   const bisJahr = new Date().getFullYear() + 3
   let abfragen = 0
 
-  for (let jahr = plan.ersteJahr; jahr <= bisJahr; jahr++) {
+  for (const jahr of offeneJahrgaenge(plan, bisJahr)) {
     // Das laufende, die kommenden und das vergangene Jahr nie als „fertig" abhaken (`fertigBis`).
     const dauerhaftFertig = jahr <= plan.fertigBis
-    if (dauerhaftFertig && fertig.has(jahr)) continue
 
     let seite = 1
     let imJahr = 0

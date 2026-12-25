@@ -66,6 +66,13 @@ export function planeKatalogLauf(args: {
   }
 }
 
+/** Die Jahrgänge, die ein Lauf bis `bis` abfragt: alle ab dem ersten, ohne die abgehakten bis `fertigBis`. */
+export function offeneJahrgaenge(plan: Pick<KatalogPlan, 'ersteJahr' | 'fertig' | 'fertigBis'>, bis: number): number[] {
+  const fertig = new Set(plan.fertig)
+  const alle = Array.from({ length: bis - plan.ersteJahr + 1 }, (_, i) => plan.ersteJahr + i)
+  return alle.filter((jahr) => jahr > plan.fertigBis || !fertig.has(jahr))
+}
+
 /**
  * Welche bekannten Katalogeinträge ein Lauf nach Kennung auffrischt: die **ohne Startdatum**. Kein Jahrgang erreicht sie, und der Nachlauf
  * sieht nur die jüngsten Kennungen — „The Boxer" (Kennung 163794, angekündigt ohne Datum) blieb so mit dem Stand vom Anlegen stehen (Platzhalter-Cover, falsches

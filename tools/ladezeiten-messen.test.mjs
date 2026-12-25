@@ -38,6 +38,7 @@ async function arbeitFuer(ms) {
   const browser = await chromium.launch()
   try {
     const seite = await browser.newPage()
+    await seite.route('**/*', (route) => route.abort())
     await seite.setContent(`<script>let summe = 0; const start = performance.now()
 for (let i = 0; i < ${PROBE}; i++) summe += Math.sqrt(i)
 window.dauer = performance.now() - start</script>`)

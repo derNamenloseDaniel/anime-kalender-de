@@ -8,6 +8,7 @@
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { gzipSync } from 'node:zlib'
 import type { Title } from '../shared/types.ts'
 import type { CrSerie } from './lib/crunchyroll-dub.ts'
 import type { EntfernterVerweis } from './bau/grundlagen.ts'
@@ -151,6 +152,53 @@ try {
   erwarte('Bau: Entfernungen im Gedächtnis, Vorhandenes bleibt', gemerkt.map((g) => g.titleId), [1, 900031, 900032])
   erwarte('Bau: Entfernt-Tag ist ein Datum (die Sperrfrist hängt daran)', /^\d{4}-\d{2}-\d{2}$/.test(String(gemerkt[1]?.entferntAm)), true)
   erwarte('Bau: Zahlen und jeder Fall im Protokoll', [zeilen.some((z) => z.includes('1 durch die Reihe ersetzt, 2 entfernt')), [900030, 900031, 900032].every((id) => zeilen.some((z) => z.includes(`${id}: `)))], [true, true])
+
+  /* Bezugswege (watchLinks): die Reihe zur Folge nennt die Rohantwort, die Staffelnamen beide Dateien. */
+  const roh = join(kulisse, 'data', 'crunchyroll-raw')
+  mkdirSync(roh)
+  const lege = (datei: string, inhalt: unknown) => writeFileSync(join(roh, datei), gzipSync(JSON.stringify(inhalt)))
+  lege('EXILE.de.json.gz', { seriesId: 'EXILE', seasons: { items: [{ title: 'Exile -Fam-' }] }, episodes: { s2: { items: [{ id: 'FAMJA', versions: [{ guid: 'FAMJA' }, { guid: 'FAMEN' }] }] } } })
+  lege('EXILE.json.gz', { seriesId: 'EXILE', seasons: { data: [{ title: 'Exile' }] }, episodes: {} })
+  lege('OSEI.json.gz', { seriesId: 'OSEI', seasons: { data: [{ title: 'Osei' }] }, episodes: { s1: { data: [{ id: 'OSEI1' }] } } })
+  lege('FILM.de.json.gz', { seriesId: 'FREMDE', seasons: { items: [{ title: 'Ganz anders' }] }, episodes: { s1: { items: [{ id: 'ANDERS1' }] } } })
+  writeFileSync(join(roh, 'KAPUTT.json.gz'), 'kein gzip')
+  const bezug = (url: string) => ({ name: 'Crunchyroll', url, kind: 'stream', zugang: 'abo' })
+  const amazon = bezug('https://www.amazon.de/dp/B000000000')
+  const mit = (id: number, name: string, links: object[], mehr: object = {}) => titel(id, name, [], { watchLinks: links, ...mehr })
+  const jw = [
+    mit(900040, 'Exile', [bezug(CR('FAMEN')), amazon]),
+    mit(900041, 'Osei', [bezug(CR('OSEI1'))]),
+    mit(900042, 'Osei', [bezug(CR('OSEI1'))], { streams: [weg('https://www.crunchyroll.com/de/series/OSEI')] }),
+    mit(900043, 'Anderes Werk', [bezug(CR('ANDERS1'))]),
+    mit(900044, 'Orange', [bezug(CR('UNBEKANNT1'))]),
+    mit(900045, 'Grimgar', [bezug(CR('TOT1'))]),
+    mit(900046, 'Osei', [bezug(CR('OSEI1'))], { format: 'MOVIE' }),
+    mit(900047, 'Osei', [bezug(CR('OSEI1'))], { episodes: 1 }),
+    mit(900048, 'Grimgar', [bezug(CR('TOT1')), amazon], { streams: [weg(REIHE, 'adn')] }),
+    titel(900049, 'Grimgar', []),
+  ]
+  const vorherFilm = JSON.stringify([jw[6]!.watchLinks, jw[7]!.watchLinks])
+  const jwGemerkt: EntfernterVerweis[] = []
+  const jwZeilen: string[] = []
+  const altWarn = console.warn
+  console.warn = (...a: unknown[]) => void jwZeilen.push(a.join(' '))
+  console.log = (...a: unknown[]) => void jwZeilen.push(a.join(' '))
+  bereinigeCrFolgenwege(jw, jwGemerkt)
+  console.log = altLog
+  console.warn = altWarn
+  const links = (t: Title) => t.watchLinks?.map((w) => w.url)
+  const EXILE = 'https://www.crunchyroll.com/de/series/EXILE'
+  const OSEI = 'https://www.crunchyroll.com/de/series/OSEI'
+  erwarte('Bezugsweg: englische Folge der zweiten Staffel wird die Reihe (Staffelname aus der zweiten Datei), Amazon bleibt', jw[0]!.watchLinks, [bezug(EXILE), amazon])
+  erwarte('Bezugsweg: zweiter Titel, Rohantwort mit data[]', links(jw[1]!), [OSEI])
+  erwarte('Bezugsweg: Reihe schon als Stream da, der Folgenlink fällt samt leerer Liste', ['watchLinks' in jw[2]!, urls(jw[2]!)], [false, [OSEI]])
+  erwarte('Bezugsweg: keine Staffel der Reihe passt, der Link bleibt', links(jw[3]!), [CR('ANDERS1')])
+  erwarte('Bezugsweg: ohne Rohantwort bleibt der Link', links(jw[4]!), [CR('UNBEKANNT1')])
+  erwarte('Bezugsweg: tot wird entfernt', ['watchLinks' in jw[5]!, links(jw[8]!)], [false, [amazon.url]])
+  erwarte('Bezugsweg: Film und Einzelfolge bleiben', JSON.stringify([jw[6]!.watchLinks, jw[7]!.watchLinks]), vorherFilm)
+  erwarte('Bezugsweg: Entfernungen im Gedächtnis, letzter Weg nur ohne Rest', jwGemerkt.map((g) => [g.titleId, g.letzterWeg]), [[900045, true], [900048, false]])
+  erwarte('Bezugsweg: unlesbare Rohdatei bricht nicht ab', jwZeilen.some((z) => z.includes('KAPUTT.json.gz')), true)
+  erwarte('Bezugsweg: die Fälle stehen im Protokoll', [900040, 900041, 900042, 900045].every((id) => jwZeilen.some((z) => z.includes(`${id}: `))), true)
 
   /* Verdrahtung: unbedingt, nach der Belegart (dub und dubBeleg stehen) und vor der Auslieferung. */
   const aufrufe = unbedingteAufrufe(readFileSync(new URL('./bau/13-schreiben.ts', import.meta.url), 'utf8'), 'schreibeDatensatz')

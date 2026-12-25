@@ -5,7 +5,7 @@
  */
 import { EXIT_PRUEFER_ABRUF, EXIT_PRUEFER_LAEUFT, ablauf } from './pr-mergen.mjs'
 import { PRUEFER_ABRUF, pruefLaeufeLesen, pruefLaufAmKopf } from './pruefer-laeuft.mjs'
-import { lauf } from './nacht-merger.mjs'
+import { exitCode, lauf } from './nacht-merger.mjs'
 
 let fehler = 0
 let anzahl = 0
@@ -97,19 +97,19 @@ const pr = {
   fremd: false,
   kommentare: [{ login: 'github-actions[bot]', assoc: 'NONE', at: '2026-12-18T11:00:00Z', body: `**Prüfer-Review** für ${KOPF.slice(0, 9)} - Urteil: **ok**\n\nProtokoll` }],
 }
-function merger(prueferLaeufe) {
+function merger(prueferLaeufe, { prs = [pr], status = () => 'CLEAN' } = {}) {
   const log = { zeilen: [], gemergt: [], abrufe: 0, nachgerechnet: 0 }
   const welt = {
     log,
     zeile: (t) => log.zeilen.push(t),
-    offene: () => [pr],
+    offene: () => prs,
     details: (p) => p,
     leicht: (p) => p,
     jetzt: () => 1000,
     warte: () => {},
-    kopfVon: () => KOPF,
+    kopfVon: (n) => prs.find((p) => p.nummer === n).kopf,
     nachrechnen: () => { log.nachgerechnet++; return { exit: 0, text: 'Exit 0' } },
-    mergeStatus: () => 'CLEAN',
+    mergeStatus: status,
     ankerRot: () => ({ unklar: null, fehler: [] }),
     bauCommittet: () => false,
     bestandRot: () => false,
@@ -121,7 +121,7 @@ function merger(prueferLaeufe) {
     uebernahmeAnstossen: () => {},
     markiere: () => {},
   }
-  try { lauf(welt, { trocken: false, hoechstens: 1, budgetMs: 600000 }) } catch (e) { log.wirft = String(e.message) }
+  try { log.ergebnis = lauf(welt, { trocken: false, hoechstens: 1, budgetMs: 600000 }) } catch (e) { log.wirft = String(e.message) }
   return log
 }
 {
@@ -133,6 +133,15 @@ function merger(prueferLaeufe) {
   pruefe('Nacht-Merger: Lauf auf altem Kopf -> Merge', a.gemergt.join() === '7246', a)
   const x = merger(() => { throw new Error('HTTP 403: API rate limit exceeded\nZweite Zeile') })
   pruefe('Nacht-Merger: Abruffehler -> kein Merge, Zeile „Abruf fehlgeschlagen“', x.gemergt.length === 0 && x.zeilen.some((z) => /ÜBERSPRUNGEN #7246: Abruf fehlgeschlagen/.test(z)), x)
+}
+{
+  // 19.12.2026 (Lauf 50436509118): Warten auf den Prüfer ist kein technischer Stillstand, der Lauf bleibt grün.
+  const zwei = [pr, { ...pr, nummer: 7247, erstellt: '2026-12-18T10:05:00Z' }]
+  const beide = () => [lauft('PR-Prüfer #7246 502bd6981', 'queued'), lauft('PR-Prüfer #7247 502bd6981')]
+  const w = merger(beide, { prs: zwei })
+  pruefe('Nacht-Merger: zwei PR warten auf den Prüfer -> kein Stillstand, Exit 0, keine Warnung', w.gemergt.length === 0 && w.ergebnis.stillstand === false && exitCode(w.ergebnis) === 0 && w.zeilen.filter((z) => z.includes('warte auf Prüfer')).length === 2 && w.zeilen.every((z) => !z.startsWith('::warning')), w)
+  const g = merger(() => [lauft('PR-Prüfer #7246 502bd6981')], { prs: zwei, status: () => 'UNKNOWN' })
+  pruefe('Nacht-Merger: daneben bleibt ein echtes UNKNOWN ein Stillstand, die Warnung nennt nur diesen PR', g.ergebnis.stillstand === true && exitCode(g.ergebnis) === 1 && g.zeilen.includes('::warning::Nacht-Merger: 0 Merges, 1 PR technisch nicht entschieden (#7247)'), g)
 }
 
 console.log(fehler === 0 ? `pruefer-laeuft.test: ${anzahl} Fälle grün` : `pruefer-laeuft.test: ${fehler} von ${anzahl} rot`)

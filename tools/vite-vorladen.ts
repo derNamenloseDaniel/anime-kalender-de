@@ -22,10 +22,11 @@ const SAISON = ['meta', SAISON_KOPF_DATEI]
 const SAISON_DAZU = ['saison']
 
 type Fenster = { von: string; bis: string }
-type VorladeOptionen = { base: string; kennungen: Record<string, string>; ersatz: string; woche?: Fenster; datenbank?: Fenster; saison?: Fenster; bilder?: { src: string; srcSet?: string; sizes?: string }[] }
+type Bild = { src: string; srcSet?: string; sizes?: string }
+type VorladeOptionen = { base: string; kennungen: Record<string, string>; ersatz: string; woche?: Fenster; datenbank?: Fenster; saison?: Fenster; bilder?: Bild[]; bilderMorgen?: Bild[] }
 
 export function vorladeSkript(opt: VorladeOptionen): string {
-  const { base, kennungen, ersatz, woche, datenbank, saison, bilder = [] } = opt
+  const { base, kennungen, ersatz, woche, datenbank, saison, bilder = [], bilderMorgen = [] } = opt
   const adressen = Object.fromEntries([...VOLL, ...WOCHE, ...DATENBANK, ...SAISON, ...SAISON_DAZU, UMLEITUNG].map((n) => [n, datenAdresse(base, `${n}.json`, kennungen, ersatz)]))
   if (saison === undefined) delete adressen[SAISON_KOPF_DATEI] // nicht eingecheckt, ohne `schreibeSaisonKopf` keine Kennung: der Ersatz-Stempel fiele in `daten-adressen-pruefen` auf (PR 7442)
   return `<script>
@@ -45,7 +46,7 @@ export function vorladeSkript(opt: VorladeOptionen): string {
         window.__akSaison = nimm === sa;
         var uk = /\\/t\\/\\d+\\/?$/.test(location.pathname) || /[?&]t=-?\\d+/.test(location.hash);
         try { uk = uk || ${JSON.stringify(UMLEITUNG_SPEICHER)}.some(function (k) { return localStorage.getItem(k) !== null; }); } catch (e) {}
-${bilderSkript(bilder)}        (uk ? [${JSON.stringify(UMLEITUNG)}].concat(nimm) : nimm).forEach(function (n) {
+${bilderSkript(bilder, bilderMorgen)}        (uk ? [${JSON.stringify(UMLEITUNG)}].concat(nimm) : nimm).forEach(function (n) {
           var l = document.createElement('link');
           l.rel = 'preload'; l.as = 'fetch'; l.crossOrigin = 'anonymous'; l.href = A[n];
           document.head.appendChild(l);
@@ -67,10 +68,12 @@ const UMLEITUNG_SPEICHER = ['favorites', 'hidden', 'favorites:seit', 'gesehenBis
  * „Request is discoverable in initial document: false“), das Bild kam eine Kette später als nötig. Wählt das Skript die Kopfdatei der Datenbank (`nimm === db`), holt es
  * die ersten Kachelbilder gleich mit, mit hohem Vorrang und mit demselben `srcset` und `sizes` wie die Kachel (`kopfBilder`), sonst lädt der Browser das Bild doppelt.
  * Nicht bei Titel in der Adresse oder gemerkten Listen (`uk`): dann kann die erste Karte eine andere sein (versteckte Titel). Leer ohne Bilder.
+ * `morgen`: die Bilder der ersten Karten am Folgetag des Baus; sie stehen nur im Skript, wenn sie andere sind.
  */
-function bilderSkript(bilder: { src: string; srcSet?: string; sizes?: string }[]): string {
+function bilderSkript(bilder: Bild[], morgen: Bild[]): string {
   if (bilder.length === 0) return ''
-  const daten = JSON.stringify(bilder).replace(/</g, '\\u003c')
+  const text = (b: Bild[]): string => JSON.stringify(b).replace(/</g, '\\u003c')
+  const daten = morgen.length === 0 || text(morgen) === text(bilder) ? text(bilder) : `(heute === K.von ? ${text(bilder)} : ${text(morgen)})`
   return `        if (nimm === db && !uk) ${daten}.forEach(function (b) {
           var l = document.createElement('link');
           l.rel = 'preload'; l.as = 'image'; l.href = b.src; l.setAttribute('fetchpriority', 'high');

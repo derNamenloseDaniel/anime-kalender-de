@@ -1,0 +1,18 @@
+[
+  {"name":"Kontrolle unmutiert","aenderungen":[],"tests":["node tools/leistung-messen-haken.test.mjs","node tools/leistung-messen.test.mjs"]},
+  {"name":"haken: Puffer wird nicht geleert (takeRecords fehlt)","aenderungen":[{"datei":"tools/leistung-messen-haken.mjs","suche":"beobachter.takeRecords().forEach(nimm)","ersetze":"undefined","zeile":14}],"tests":["node tools/leistung-messen-haken.test.mjs"]},
+  {"name":"haken: ohne frühere Einträge (buffered false)","aenderungen":[{"datei":"tools/leistung-messen-haken.mjs","suche":"buffered: true","ersetze":"buffered: false","zeile":13}],"tests":["node tools/leistung-messen-haken.test.mjs"]},
+  {"name":"haken: kein Beobachter für lange Tasks","aenderungen":[{"datei":"tools/leistung-messen-haken.mjs","suche":"beobachte('longtask'","ersetze":"beobachte('mark'","zeile":16}],"tests":["node tools/leistung-messen-haken.test.mjs"]},
+  {"name":"haken: kein Beobachter für lange Tasks (im Browser)","aenderungen":[{"datei":"tools/leistung-messen-haken.mjs","suche":"beobachte('longtask'","ersetze":"beobachte('mark'","zeile":16}],"tests":["node tools/leistung-messen.test.mjs"]},
+  {"name":"haken: Ende ist der zuletzt gelieferte Task","aenderungen":[{"datei":"tools/leistung-messen-haken.mjs","suche":"Math.max(m.ende, e.startTime + e.duration)","ersetze":"e.startTime + e.duration","zeile":18}],"tests":["node tools/leistung-messen-haken.test.mjs"]},
+  {"name":"haken: abholen ohne Tasks","aenderungen":[{"datei":"tools/leistung-messen-haken.mjs","suche":"    tasks()","ersetze":"    void 0","zeile":22}],"tests":["node tools/leistung-messen-haken.test.mjs"]},
+  {"name":"haken: abholen ohne LCP","aenderungen":[{"datei":"tools/leistung-messen-haken.mjs","suche":"    lcp()","ersetze":"    void 0","zeile":23}],"tests":["node tools/leistung-messen-haken.test.mjs"]},
+  {"name":"ruhig: genau ruheMs reicht","aenderungen":[{"datei":"tools/leistung-messen-haken.mjs","suche":"> ruheMs","ersetze":">= ruheMs","zeile":36}],"tests":["node tools/leistung-messen-haken.test.mjs"]},
+  {"name":"ruhig: Ende des letzten Tasks zählt nicht","aenderungen":[{"datei":"tools/leistung-messen-haken.mjs","suche":"Math.max(ab, m.ende)","ersetze":"ab","zeile":36}],"tests":["node tools/leistung-messen-haken.test.mjs"]},
+  {"name":"ruhig: ab zählt nicht","aenderungen":[{"datei":"tools/leistung-messen-haken.mjs","suche":"Math.max(ab, m.ende)","ersetze":"m.ende","zeile":36}],"tests":["node tools/leistung-messen-haken.test.mjs"]},
+  {"name":"ruhig: Frist schon bei Gleichstand","aenderungen":[{"datei":"tools/leistung-messen-haken.mjs","suche":"<= hoechstensMs","ersetze":"< hoechstensMs","zeile":37}],"tests":["node tools/leistung-messen-haken.test.mjs"]},
+  {"name":"ruhig: Ruhe beendet das Warten nicht","aenderungen":[{"datei":"tools/leistung-messen-haken.mjs","suche":"!still && ","ersetze":"","zeile":37}],"tests":["node tools/leistung-messen-haken.test.mjs"]},
+  {"name":"ruhig: Stand vertauscht","aenderungen":[{"datei":"tools/leistung-messen-haken.mjs","suche":"still ? 'ruhe' : 'frist'","ersetze":"still ? 'frist' : 'ruhe'","zeile":39}],"tests":["node tools/leistung-messen-haken.test.mjs"]},
+  {"name":"messen: nicht auf Ruhe warten","aenderungen":[{"datei":"tools/leistung-messen.mjs","suche":"const RUHE_MS = 1500","ersetze":"const RUHE_MS = 0","zeile":5}],"tests":["node tools/leistung-messen.test.mjs"]},
+  {"name":"ruhig: liest ohne abzuholen","aenderungen":[{"datei":"tools/leistung-messen-haken.mjs","suche":"m.abholen()","ersetze":"void 0","zeile":34}],"tests":["node tools/leistung-messen-haken.test.mjs"]}
+]

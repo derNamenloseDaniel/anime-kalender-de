@@ -46,7 +46,7 @@ try {
   writeFileSync(join(kulisse, 'data', 'youtube-befunde.json'), bestand)
 
   // Reines node: kein tsx, keine Lade-Optionen für .ts (Typen entfernt Node selbst).
-  const r = spawnSync(process.execPath, ['--import', KEIN_NETZ, join(process.cwd(), 'pipeline', 'check-youtube.mjs'), '--pause', '0'], {
+  const r = spawnSync(process.execPath, ['--import', KEIN_NETZ, join(process.cwd(), 'pipeline', 'check-youtube.mjs'), '--pause', '0', '--abrufen'], {
     encoding: 'utf8',
     windowsHide: true,
     timeout: 60000,

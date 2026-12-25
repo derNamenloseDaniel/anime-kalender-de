@@ -1,0 +1,85 @@
+/**
+ * Ein Start je Titel, Anbieter und Kanal, und der Tag am Weg ist der der jüngeren Messung (Issue 8049 E). Ohne Netz.
+ *
+ *   npx tsx pipeline/check-doppelter-start.ts
+ */
+import assert from 'node:assert/strict'
+import { readFileSync, readdirSync } from 'node:fs'
+import type { Release, StreamLink, Title } from '../shared/types.ts'
+import { stelleGeschaetzteDoppelstartsEin } from './bau/doppelter-start.ts'
+import { belegArtenVon, kennzeichneBelege, type BelegQuellen } from './bau/beleg-art.ts'
+import { hebeHandbelegeAufMessung } from './bau/09-7-handbeleg-gegen-messung.ts'
+
+let fehler = 0
+function fall(name: string, ist: () => unknown, soll: unknown): void {
+  try {
+    assert.deepEqual(ist(), soll)
+    console.log(`ok   ${name}`)
+  } catch (e) {
+    fehler++
+    console.log(`FEHL ${name}: ${(e as Error).message}`)
+  }
+}
+
+const start = (slug: string, tag: string, o: Record<string, unknown> = {}, plan: Record<string, unknown> = {}): Release =>
+  ({
+    slug,
+    titleId: 3231,
+    platform: 'primevideo',
+    kanal: 'Aniverse',
+    releaseType: 'batch',
+    automatisch: true,
+    schedule: { firstEpisodeDate: tag, ...plan },
+    sources: [`https://example.de/${slug}`],
+    ...o,
+  }) as unknown as Release
+const belegt = (o: Record<string, unknown> = {}, tag = '2026-12-17') => start('belegt', tag, o)
+const geschaetzt = (o: Record<string, unknown> = {}, tag = '2026-12-21') => start('geschaetzt', tag, o, { estimated: true })
+const bleiben = (...r: Release[]) => (stelleGeschaetzteDoppelstartsEin(r), r.map((x) => x.slug))
+
+fall('der geschätzte Tag entfällt, der belegte bleibt, in beiden Reihenfolgen', () => [bleiben(geschaetzt(), belegt()), bleiben(belegt(), geschaetzt())], [['belegt'], ['belegt']])
+fall('der Artikel des entfallenen bleibt als Quelle', () => {
+  const r = [geschaetzt(), belegt()]
+  stelleGeschaetzteDoppelstartsEin(r)
+  return r[0]!.sources
+}, ['https://example.de/belegt', 'https://example.de/geschaetzt'])
+const beide = ['belegt', 'geschaetzt']
+fall('anderer Titel', () => bleiben(belegt({ titleId: 1 }), geschaetzt()), beide)
+fall('anderer Anbieter', () => bleiben(belegt({ platform: 'netflix' }), geschaetzt()), beide)
+fall('anderer Kanal', () => bleiben(belegt({ kanal: 'ADN' }), geschaetzt()), beide)
+fall('spätere Folgen sind ein eigener Start', () => bleiben(belegt(), geschaetzt({ schedule: { firstEpisodeDate: '2026-12-21', estimated: true, firstEpisodeNumber: 14 } })), beide)
+fall('Wochentakt bleibt', () => bleiben(belegt(), geschaetzt({ releaseType: 'weekly' })), beide)
+fall('ein Handtermin mit Schätzung bleibt', () => bleiben(belegt(), geschaetzt({ automatisch: false })), beide)
+fall('belegter Tag nach der Meldung: kein Zwilling', () => bleiben(belegt({}, '2026-12-22'), geschaetzt()), beide)
+fall('derselbe Tag zählt', () => bleiben(belegt({}, '2026-12-21'), geschaetzt()), ['belegt'])
+fall('14 Tage zählen, 15 nicht', () => [bleiben(belegt({}, '2026-12-07'), geschaetzt()), bleiben(belegt({}, '2026-12-06'), geschaetzt())], [['belegt'], beide])
+fall('zwei geschätzte: keiner gilt als Beleg', () => bleiben(start('a', '2026-12-17', {}, { estimated: true }), geschaetzt()), ['a', 'geschaetzt'])
+fall('zwei belegte bleiben (nichts ohne Beleg streichen)', () => bleiben(belegt(), start('zweiter', '2026-12-21')), ['belegt', 'zweiter'])
+
+/* Der Tag am Weg: Handbeleg 07.10., Katalogmessung 13.12. hebt Folge 2–12. */
+const url = 'https://www.crunchyroll.com/de/series/GT00384004/overgeared'
+const weg = (): StreamLink => ({ platform: 'crunchyroll', url, dub: true, dubRanges: [{ from: 1, to: 1, dub: true }] }) as StreamLink
+const quellen = (hand: string): BelegQuellen =>
+  ({ hand: new Map([['212888|crunchyroll', hand]]), katalog: new Map(), video: new Map(), adn: () => false, meldung: new Set(), motnTon: new Set(), netflixGemessen: () => false, netflixEigen: new Set(), anderswo: { anAdresse: new Set(), beiAnbieter: new Set() } }) as unknown as BelegQuellen
+const serie = { url, seriesId: 'GT00384004', titel: 'Overgeared', katalog: 'de', deutschImAngebot: true, geprueftAm: '2026-12-13', staffeln: [{ name: 'Staffel 1', deutscheFolgen: Array.from({ length: 12 }, (_, i) => ({ nummer: String(i + 1) })) }] }
+
+fall('Messung nach dem Handbeleg: der Weg nennt den Messtag und behält keine Bau-Marke', () => {
+  const stream = weg()
+  const t = { id: 212888, titleDe: 'Overgeared', episodes: 12, streams: [stream] } as unknown as Title
+  hebeHandbelegeAufMessung(new Map([[t.id, t]]), { serien: [serie] } as never, () => ({ checkedAt: '2026-10-07', dubRanges: [{ from: 1, to: 1, dub: true }] }) as never)
+  kennzeichneBelege([t], quellen('2026-10-07'))
+  return [stream.dubBeleg, 'messTag' in stream]
+}, ['katalog@2026-12-13', false])
+const art = (hand: string, messTag?: string) => belegArtenVon(212888, { ...weg(), ...(messTag ? { messTag } : {}) }, quellen(hand))[0]
+fall('ohne Hebung bleibt die Handprüfung', () => art('2026-10-07'), 'hand@2026-10-07')
+fall('eine Handprüfung nach der Messung bleibt vorn', () => art('2026-12-20', '2026-12-13'), 'hand@2026-12-20')
+
+const phase08 = readFileSync(new URL('./bau/08-news-tv.ts', import.meta.url), 'utf8')
+fall('Phase 08 ruft den Schritt nach den Claude-Lesungen', () => phase08.indexOf('stelleGeschaetzteDoppelstartsEin(releases)') > phase08.indexOf('releases.push(...ausClaude.releases)'), true)
+
+/* Daten: keine Suchadresse als Quelle. */
+const kuratiert = readdirSync(new URL('../data/curated/', import.meta.url)).filter((f) => f.endsWith('.yaml')).map((f) => readFileSync(new URL(`../data/curated/${f}`, import.meta.url), 'utf8')).join('\n')
+fall('keine Amazon-Suche als Quelle in data/curated', () => kuratiert.match(/^\s*- https:\/\/www\.amazon\.de\/s\?.*$/gm), null)
+
+console.log(fehler ? `${fehler} Fälle rot` : 'Doppelter Start und Messtag: alle Fälle grün')
+process.exit(fehler ? 1 : 0)

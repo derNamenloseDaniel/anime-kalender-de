@@ -931,3 +931,547 @@
   sources:
     - https://www.anime2you.de/news/710745/crunchyroll-drei-dub-zwei-sub-upgrades/
     - https://www.anime2you.de/news/704377/demon-slayer-staffel-2-und-3-synchro-termin/
+# Demon Slayer: Kimetsu no Yaiba (Abruf 25.12.2026) — Anime2You 394110 (02.07.2020): „Die erste Episode ist bereits mit deutscher Sprachfassung auf Abruf verfügbar.“
+- anilistId: 101922
+  title: 'Demon Slayer: Kimetsu no Yaiba'
+  von: '2020-07-02'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/394110/demon-slayer-ab-sofort-auf-deutsch-bei-animax/
+
+# Magical Girl Spec Ops Asuka (Abruf 25.12.2026) — Anime2You 389322 (04.06.2020): „sind die ersten beiden Episoden ab sofort mit deutscher Synchronisation bei ANIMAX verfügbar“
+- anilistId: 103222
+  title: 'Magical Girl Spec Ops Asuka'
+  von: '2020-06-04'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/389322/magical-girl-spec-ops-asuka-ab-sofort-bei-animax/
+
+# Haikyu!! To the Top (Abruf 25.12.2026) — Anime2You 466182 (18.03.2021, angekündigt): „erscheinen am 1. April 2021 mit deutscher Synchronisation“
+- anilistId: 106625
+  title: 'Haikyu!! To the Top'
+  von: '2021-04-01'
+  publisher: 'ANIMAX'
+  sources:
+    - https://www.anime2you.de/news/466182/haikyu-staffel-4-animax/
+
+# Haikyu!! An Land vs. In der Luft / Der ”Weg” des Balls (Abruf 25.12.2026) — Anime2You 466182 (18.03.2021, angekündigt): „sowie die OVAs »An Land vs. In der Luft« … erscheinen am 1. April 2021 mit deutscher Synchronisation“
+- anilistId: 111790
+  title: 'Haikyu!! An Land vs. In der Luft / Der ”Weg” des Balls'
+  von: '2021-04-01'
+  publisher: 'ANIMAX'
+  sources:
+    - https://www.anime2you.de/news/466182/haikyu-staffel-4-animax/
+
+# My Hero Academia 2 (Abruf 25.12.2026) — Anime2You 281929 (16.05.2019): „ab sofort die Möglichkeit, sich die erste Episode … mit deutscher Synchronisation bei Anime on Demand anzuschauen“
+- anilistId: 21856
+  title: 'My Hero Academia 2'
+  von: '2019-05-16'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/281929/my-hero-academia-2-ab-sofort-auf-deutsch-bei-anime-on-demand/
+
+# Mob Psycho 100 (Abruf 25.12.2026) — Anime2You 233162 (04.08.2018): „bietet ab sofort die komplette Anime-Serie »Mob Psycho 100« auch mit deutscher Synchronisation auf Abruf an“
+- anilistId: 21507
+  title: 'Mob Psycho 100'
+  von: '2018-08-04'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/233162/crunchyroll-mob-psycho-100-ab-sofort-mit-deutscher-synchronisation-verfuegbar/
+
+# Mob Psycho 100 II (Abruf 25.12.2026) — Anime2You 329238 (16.10.2019): „alle 13 Episoden sowie die dazugehörige OVA mit deutscher Sprachausgabe auf Abruf verfügbar“
+- anilistId: 101338
+  title: 'Mob Psycho 100 II'
+  von: '2019-10-16'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/329238/crunchyroll-mob-psycho-100-ii-ab-sofort-auf-deutsch/
+
+# Mob Psycho 100 Reigen: Der Unbekannte Typ mit Kräften (Abruf 25.12.2026) — Anime2You 319312 (28.08.2019): „steht diese ab sofort auf Deutsch zur Verfügung“
+- anilistId: 100353
+  title: 'Mob Psycho 100 Reigen: Der Unbekannte Typ mit Kräften'
+  von: '2019-08-28'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/319312/mob-psycho-100-reigen-ova-ab-sofort-auf-deutsch-bei-crunchyroll/
+
+# The Promised Neverland (Abruf 25.12.2026) — Anime2You 349283 (12.01.2020): „stehen die ersten beiden Episoden ab sofort mit deutscher Synchronisation auf Abruf zur Verfügung“
+- anilistId: 101759
+  title: 'The Promised Neverland'
+  von: '2020-01-12'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/349283/the-promised-neverland-ab-sofort-bei-animax/
+
+# Rascal Does Not Dream of Bunny Girl Senpai (Abruf 25.12.2026) — Anime2You 315284 (01.08.2019): „Ab sofort steht die erste Episode auf Abruf zur Verfügung. … jeweils eine neue Episode mit deutscher Synchronisation“
+- anilistId: 101291
+  title: 'Rascal Does Not Dream of Bunny Girl Senpai'
+  von: '2019-08-01'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/315284/rascal-does-not-dream-of-bunny-girl-senpai-ab-sofort-bei-animax/
+
+# Sword Art Online: Alicization (Abruf 25.12.2026) — Anime2You 314091 (25.07.2019): „Ab sofort steht die erste Episode auf Abruf zur Verfügung. … jeweils eine neue Episode mit deutscher Synchronisation“
+- anilistId: 100182
+  title: 'Sword Art Online: Alicization'
+  von: '2019-07-25'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/314091/sword-art-online-alicization-ab-sofort-bei-animax/
+
+# Sword Art Online: Alicization - War of Underworld (Abruf 25.12.2026) — Anime2You 396634 (16.07.2020): „Die erste Episode ist bereits mit deutscher Synchronisation auf Abruf verfügbar.“
+- anilistId: 108759
+  title: 'Sword Art Online: Alicization - War of Underworld'
+  von: '2020-07-16'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/396634/sao-alicization-war-of-underworld-ab-sofort-bei-animax/
+
+# Sword Art Online: Alicization - War of Underworld – Teil 2 (Abruf 25.12.2026) — Anime2You 476759 (29.04.2021, angekündigt): „mit deutscher Synchronisation auf Abruf anbieten wird. … erscheinen demnach ab dem 3. Juni 2021 wöchentlich bei ANIMAX“
+- anilistId: 114308
+  title: 'Sword Art Online: Alicization - War of Underworld – Teil 2'
+  von: '2021-06-03'
+  publisher: 'ANIMAX'
+  sources:
+    - https://www.anime2you.de/news/476759/animax-sao-war-of-underworld-teil-2/
+
+# Fire Force (Abruf 25.12.2026) — Anime2You 386869 (20.05.2020, angekündigt): „bereits ab morgen mit deutscher Synchronisation auf Abruf anbieten wird“
+- anilistId: 105310
+  title: 'Fire Force'
+  von: '2020-05-21'
+  publisher: 'ANIMAX'
+  sources:
+    - https://www.anime2you.de/news/386869/animax-zeigt-fire-force-vor-disc-release-auf-deutsch/
+
+# Dr. Stone (Abruf 25.12.2026) — Anime2You 449408 (06.01.2021): „Die erste Staffel ist bereits vollständig mit deutscher Synchronisation verfügbar.“
+- anilistId: 105333
+  title: 'Dr. Stone'
+  von: '2021-01-06'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/449408/crunchyroll-vier-neue-express-dubs-im-winter-2021/
+
+# Dr. Stone: Stone Wars (Abruf 25.12.2026) — Anime2You 461685 (26.02.2021): „Seit gestern Abend ist die erste Episode mit deutscher Synchronisation bei Crunchyroll“
+- anilistId: 113936
+  title: 'Dr. Stone: Stone Wars'
+  von: '2021-02-25'
+  publisher: 'Crunchyroll'
+  sources:
+    - https://www.anime2you.de/news/461685/dr-stone-staffel2-dub-stream/
+
+# Dr. Stone: New World (Cour 2) (Abruf 25.12.2026) — Anime2You 726972 (13.10.2023): „steht ab sofort in der deutschen Vertonung auf der Streaming-Plattform Crunchyroll zur Verfügung“
+- anilistId: 162670
+  title: 'Dr. Stone: New World (Cour 2)'
+  von: '2023-10-13'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/726972/crunchyroll-ergaenzt-zwei-dub-upgrades/
+
+# Jujutsu Kaisen (Abruf 25.12.2026) — Anime2You 431233 (11.11.2020, angekündigt): „erscheint ab dem 20. November 2020 auch mit deutscher Sprachfassung auf der Plattform“
+- anilistId: 113415
+  title: 'Jujutsu Kaisen'
+  von: '2020-11-20'
+  publisher: 'Crunchyroll'
+  sources:
+    - https://www.anime2you.de/news/431233/crunchyroll-vier-herbst-anime-erscheinen-auf-deutsch/
+
+# Noblesse (Abruf 25.12.2026) — Anime2You 431233 (11.11.2020, angekündigt): „erscheint ab dem 18. November 2020 auf Deutsch“
+- anilistId: 116005
+  title: 'Noblesse'
+  von: '2020-11-18'
+  publisher: 'Crunchyroll'
+  sources:
+    - https://www.anime2you.de/news/431233/crunchyroll-vier-herbst-anime-erscheinen-auf-deutsch/
+
+# I’m Standing on a Million Lives (Abruf 25.12.2026) — Anime2You 431233 (11.11.2020, angekündigt): „ist ab dem 13. November 2020 auch mit deutscher Synchronisation verfügbar“
+- anilistId: 116242
+  title: 'I’m Standing on a Million Lives'
+  von: '2020-11-13'
+  publisher: 'Crunchyroll'
+  sources:
+    - https://www.anime2you.de/news/431233/crunchyroll-vier-herbst-anime-erscheinen-auf-deutsch/
+
+# Tonikawa: Over the Moon for You (Abruf 25.12.2026) — Anime2You 431233 (11.11.2020, angekündigt): „erscheint ab dem 20. November 2020 auf Deutsch“
+- anilistId: 116267
+  title: 'Tonikawa: Over the Moon for You'
+  von: '2020-11-20'
+  publisher: 'Crunchyroll'
+  sources:
+    - https://www.anime2you.de/news/431233/crunchyroll-vier-herbst-anime-erscheinen-auf-deutsch/
+
+# Tokyo Revengers (Abruf 25.12.2026) — Anime2You 483465 (30.05.2021): „Nun steht die erste Episode von »Tokyo Revengers« mit deutscher Vertonung auf Abruf zur Verfügung.“
+- anilistId: 120120
+  title: 'Tokyo Revengers'
+  von: '2021-05-30'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/483465/tokyo-revengers-express-dub-start/
+
+# Horimiya (Abruf 25.12.2026) — Anime2You 491287 (29.06.2021): „stehen die ersten sechs Episoden für Premium-Mitglieder ab sofort auf Deutsch“
+- anilistId: 124080
+  title: 'Horimiya'
+  von: '2021-06-29'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/491287/horimiya-auf-deutsch-sprechercast/
+
+# 86: Eighty Six (Abruf 25.12.2026) — Anime2You 489156 (19.06.2021): „Die deutsche Synchronfassung von »86 EIGHTY-SIX« … ist fortan jeden Samstag ab 21:30 Uhr exklusiv für Premium-Nutzer von Crunchyroll verfügbar.“
+- anilistId: 116589
+  title: '86: Eighty Six'
+  von: '2021-06-19'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/489156/86-eighty-six-express-dub-start/
+
+# Mushoku Tensei: Jobless Reincarnation (Abruf 25.12.2026) — Anime2You 451860 (15.01.2021, angekündigt): „Die deutsche Fassung von »Mushoku Tensei: Jobless Reincarnation« startet am 24. Januar 2021 mit der ersten Episode.“
+- anilistId: 108465
+  title: 'Mushoku Tensei: Jobless Reincarnation'
+  von: '2021-01-24'
+  publisher: 'WAKANIM'
+  sources:
+    - https://www.anime2you.de/news/451860/simuldub-zu-mushoku-tensei-angekuendigt/
+
+# Mushoku Tensei: Jobless Reincarnation Cour 2 (Abruf 25.12.2026) — Anime2You 520249 (25.10.2021): „zweite Hälfte von »Mushoku Tensei: Jobless Reincarnation« … seit dem 17. Oktober 2021 auch mit deutscher Synchronisation“
+- anilistId: 127720
+  title: 'Mushoku Tensei: Jobless Reincarnation Cour 2'
+  von: '2021-10-17'
+  publisher: 'WAKANIM'
+  sources:
+    - https://www.anime2you.de/news/520249/wakanim-simuldubs-herbst-2021/
+
+# Mushoku Tensei: Jobless Reincarnation - Staffel 2 Cour 2 (Abruf 25.12.2026) — Anime2You 787847 (29.04.2024): „Die erste Folge des zweiten Parts der zweiten … ist ab sofort mit deutscher Synchronisation bei Crunchyroll verfügbar.“
+- anilistId: 166873
+  title: 'Mushoku Tensei: Jobless Reincarnation - Staffel 2 Cour 2'
+  von: '2024-04-29'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/787847/crunchyroll-drei-neue-synchro-updates/
+
+# Ich bin eine Spinne, na und? (Abruf 25.12.2026) — Anime2You 460016 (19.02.2021): „Ab sofort zeigt der Streaming-Anbieter diese auch mit deutscher Synchronisation“
+- anilistId: 103632
+  title: 'Ich bin eine Spinne, na und?'
+  von: '2021-02-19'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/460016/spider-express-dub-stream/
+
+# I’ve Been Killing Slimes for 300 Years and Maxed Out My Level (Abruf 25.12.2026) — Anime2You 483381 (29.05.2021): „ab sofort auf Deutsch verfügbar“
+- anilistId: 112608
+  title: 'I’ve Been Killing Slimes for 300 Years and Maxed Out My Level'
+  von: '2021-05-29'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/483381/slime-300-years-express-dub-start/
+
+# To Your Eternity (Abruf 25.12.2026) — Anime2You 483710 (31.05.2021): „ist diese ab sofort auch mit deutscher Synchronisation verfügbar“
+- anilistId: 114535
+  title: 'To Your Eternity'
+  von: '2021-05-31'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/483710/to-your-eternity-express-dub-start/
+
+# Saga of Tanya the Evil (Abruf 25.12.2026) — Anime2You 242329 (26.09.2018): „auf Deutsch vertonen lässt, stehen ab sofort alle Episoden auf Abruf bereit“
+- anilistId: 21613
+  title: 'Saga of Tanya the Evil'
+  von: '2018-09-26'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/242329/crunchyroll-saga-of-tanya-the-evil-ab-sofort-auf-deutsch/
+
+# Darling in the Franxx (Abruf 25.12.2026) — Anime2You 321664 (11.09.2019): „auf Deutsch vertonen lässt, stehen ab sofort alle synchronisierten Episoden auf Abruf bereit“
+- anilistId: 99423
+  title: 'Darling in the Franxx'
+  von: '2019-09-11'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/321664/darling-in-the-franxx-ab-sofort-auf-deutsch-bei-crunchyroll/
+
+# Miss Kobayashi’s Dragon Maid (Abruf 25.12.2026) — Anime2You 235245 (22.08.2018): „auf Deutsch vertonen lässt, stehen ab sofort alle Episoden auf Abruf bereit“
+- anilistId: 21776
+  title: 'Miss Kobayashi’s Dragon Maid'
+  von: '2018-08-22'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/235245/crunchyroll-miss-kobayashis-dragon-maid-ab-sofort-auf-deutsch/
+
+# Tokyo Ghoul:re (Abruf 25.12.2026) — Anime2You 223068 (08.06.2018): „die ersten sechs Episoden heute um 18:00 Uhr auch mit deutscher Sprachfassung veröffentlichen wird“
+- anilistId: 100240
+  title: 'Tokyo Ghoul:re'
+  von: '2018-06-08'
+  publisher: 'Anime on Demand'
+  sources:
+    - https://www.anime2you.de/news/223068/tokyo-ghoulre-ab-heute-auf-deutsch-bei-anime-on-demand/
+
+# Re:Zero - Starting Life in Another World (Abruf 25.12.2026) — Anime2You 340188 (29.11.2019): „ab sofort die erste Episode kostenlos mit deutscher Synchronisation auf Abruf an“
+- anilistId: 21355
+  title: 'Re:Zero - Starting Life in Another World'
+  von: '2019-11-29'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/340188/rezero-ab-sofort-bei-anime-on-demand/
+
+# Kabaneri of the Iron Fortress (Abruf 25.12.2026) — Anime2You 340184 (27.11.2019): „ab sofort die erste Episode mit deutscher Synchronisation auf Abruf an“
+- anilistId: 21196
+  title: 'Kabaneri of the Iron Fortress'
+  von: '2019-11-27'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/340184/kabaneri-of-the-iron-fortress-ab-sofort-bei-anime-on-demand/
+
+# Persona 5 the Animation (Abruf 25.12.2026) — Anime2You 334408 (07.11.2019): „Ab sofort bietet der VoD-Anbieter die ersten sieben Episoden … mit deutscher Synchronisation auf Abruf an.“
+- anilistId: 99693
+  title: 'Persona 5 the Animation'
+  von: '2019-11-07'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/334408/persona5-the-animation-ab-sofort-bei-animax/
+
+# Food Wars! The Third Plate (Abruf 25.12.2026) — Anime2You 308535 (18.06.2019): „ab sofort die Möglichkeit, sich die erste Episode mit deutscher Synchronisation bei Anime on Demand anzuschauen“
+- anilistId: 99255
+  title: 'Food Wars! The Third Plate'
+  von: '2019-06-18'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/308535/food-wars-the-third-plate-ab-sofort-bei-anime-on-demand/
+
+# Steins;Gate 0 (Abruf 25.12.2026) — Anime2You 327030 (11.10.2019): „die ersten sechs Episoden von »Steins;Gate 0« noch vor dem Disc-Release mit deutscher Synchronisation auf Abruf an“
+- anilistId: 21127
+  title: 'Steins;Gate 0'
+  von: '2019-10-11'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/327030/steinsgate-0-ab-sofort-bei-animax/
+
+# Free! Dive to the Future (Abruf 25.12.2026) — Anime2You 306241 (06.06.2019): „ab sofort mit deutscher Synchronisation und in HD auf Abruf bereitstellt“
+- anilistId: 101117
+  title: 'Free! Dive to the Future'
+  von: '2019-06-06'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/306241/free-dive-to-the-future-ab-sofort-bei-animax/
+
+# Kaguya-sama: Love Is War (Abruf 25.12.2026) — Anime2You 402959 (16.08.2020): „nahm der Streaming-Anbieter Anime on Demand vor Kurzem die erste Episode mit deutscher Synchronisation ins Programm auf“
+- anilistId: 101921
+  title: 'Kaguya-sama: Love Is War'
+  von: '2020-08-16'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/402959/kaguya-sama-love-is-war-auf-deutsch-bei-anime-on-demand/
+
+# Ghost in the Shell: SAC_2045 (Abruf 25.12.2026) — Anime2You 390253 (10.06.2020): „Ab sofort sind alle zwölf Folgen auch mit deutscher Sprachfassung verfügbar.“
+- anilistId: 106154
+  title: 'Ghost in the Shell: SAC_2045'
+  von: '2020-06-10'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/390253/netflix-ghost-in-the-shell-sac_2045-ab-sofort-auf-deutsch/
+
+# Resident Evil: Infinite Darkness (Abruf 25.12.2026) — Anime2You 493291 (08.07.2021): „kann ab sofort mit deutscher und japanischer Sprachausgabe auf Abruf angesehen werden“
+- anilistId: 124494
+  title: 'Resident Evil: Infinite Darkness'
+  von: '2021-07-08'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/493291/resident-evil-infinite-darkness-auf-netflix/
+
+# Love Stage!! (Abruf 25.12.2026) — Anime2You 498837 (06.08.2021): „ist ab sofort mit deutscher Sprachfassung als Online-Premiere auf Abruf verfügbar“
+- anilistId: 20520
+  title: 'Love Stage!!'
+  von: '2021-08-06'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/498837/love-stage-bei-animax/
+
+# Classroom of the Elite (Abruf 25.12.2026) — Anime2You 586922 (03.08.2022): „nahm heute die deutsche Synchronfassung der zwölfteiligen ersten Staffel“
+- anilistId: 98659
+  title: 'Classroom of the Elite'
+  von: '2022-08-03'
+  publisher: 'Crunchyroll'
+  sources:
+    - https://www.anime2you.de/news/586922/classroom-of-the-elite-auf-deutsch/
+
+# Classroom of the Elite: Staffel 2 (Abruf 25.12.2026) — Anime2You 586922 (03.08.2022): „die erste Episode der zweiten Staffel können ab sofort … mit deutscher Sprachausgabe angesehen werden“
+- anilistId: 145545
+  title: 'Classroom of the Elite: Staffel 2'
+  von: '2022-08-03'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/586922/classroom-of-the-elite-auf-deutsch/
+
+# Classroom of the Elite: Staffel 3 (Abruf 25.12.2026) — Anime2You 758585 (24.01.2024): „Die erste Episode der dritten »Classroom of the Elite«-Staffel ist ab sofort mit deutscher Vertonung bei Crunchyroll verfügbar.“
+- anilistId: 146066
+  title: 'Classroom of the Elite: Staffel 3'
+  von: '2024-01-24'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/758585/crunchyroll-ein-katalogtitel-synchro/
+
+# Bleach: Thousand-Year Blood War (Abruf 25.12.2026) — Anime2You 714697 (07.09.2023): „kann seit gestern mit deutscher Synchronisation auf Disney+ gestreamt werden“
+- anilistId: 159322
+  title: 'Bleach: Thousand-Year Blood War'
+  von: '2023-09-06'
+  publisher: 'Disney+'
+  sources:
+    - https://www.anime2you.de/news/714697/bleach-tybw-part-2-dub-disney-plus/
+
+# Blue Lock: Staffel 2 (Abruf 25.12.2026) — Anime2You 841311 (27.10.2024): „Die erste Episode der zweiten Staffel von »Blue Lock« steht ab sofort mit deutscher Synchronisation bei Crunchyroll zur Verfügung.“
+- anilistId: 163146
+  title: 'Blue Lock: Staffel 2'
+  von: '2024-10-27'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/841311/zwei-weitere-herbst-synchros-crunchyroll/
+
+# Skeleton Knight in Another World (Abruf 25.12.2026) — Anime2You 559991 (11.04.2022, angekündigt): „Die deutsche Vertonung von »Skeleton Knight in Another World« startet am 21. April 2022 bei Crunchyroll.“
+- anilistId: 132474
+  title: 'Skeleton Knight in Another World'
+  von: '2022-04-21'
+  publisher: 'Crunchyroll'
+  sources:
+    - https://www.anime2you.de/news/559991/crunchyroll-simuldubs-fruehjahr-2022/
+
+# Trapped in a Dating Sim: The World of Otome Games Is Tough for Mobs (Abruf 25.12.2026) — Anime2You 559991 (11.04.2022, angekündigt): „ab dem 17. April 2022 mit deutscher Vertonung im SimulDub“
+- anilistId: 142074
+  title: 'Trapped in a Dating Sim: The World of Otome Games Is Tough for Mobs'
+  von: '2022-04-17'
+  publisher: 'Crunchyroll'
+  sources:
+    - https://www.anime2you.de/news/559991/crunchyroll-simuldubs-fruehjahr-2022/
+
+# The Rising of the Shield Hero: Staffel 2 (Abruf 25.12.2026) — Anime2You 559991 (11.04.2022, angekündigt): „startet am 11. Mai 2022 mit deutscher Synchronisation bei Crunchyroll im SimulDub“
+- anilistId: 111321
+  title: 'The Rising of the Shield Hero: Staffel 2'
+  von: '2022-05-11'
+  publisher: 'Crunchyroll'
+  sources:
+    - https://www.anime2you.de/news/559991/crunchyroll-simuldubs-fruehjahr-2022/
+
+# The Rising of the Shield Hero: Staffel 3 (Abruf 25.12.2026) — Anime2You 734094 (05.11.2023): „Die erste Episode der dritten »The Rising of the Shield Hero«-Staffel ist ab sofort mit deutscher Sprachfassung bei Crunchyroll verfügbar.“
+- anilistId: 111322
+  title: 'The Rising of the Shield Hero: Staffel 3'
+  von: '2023-11-05'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/734094/crunchyroll-drei-synchros-zwei-katalogtitel/
+
+# The Faraway Paladin: The Lord of Rust Mountains (Abruf 25.12.2026) — Anime2You 734094 (05.11.2023): „Die ersten beiden Episoden der zweiten »The Faraway Paladin«-Staffel können ab sofort auf Deutsch bei Crunchyroll gestreamt werden.“
+- anilistId: 143085
+  title: 'The Faraway Paladin: The Lord of Rust Mountains'
+  von: '2023-11-05'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/734094/crunchyroll-drei-synchros-zwei-katalogtitel/
+
+# Tower of God: Staffel 2 (Abruf 25.12.2026) — Anime2You 812527 (29.07.2024): „Die erste Episode der Fortsetzung von »Tower of God« steht ab sofort mit deutscher Synchronisation bei Crunchyroll zur Verfügung.“
+- anilistId: 153406
+  title: 'Tower of God: Staffel 2'
+  von: '2024-07-29'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/812527/crunchyroll-drei-synchros-eine-katalogserie/
+
+# Mashle: Magic and Muscles - The Divine Visionary Candidate Exam Arc (Abruf 25.12.2026) — Anime2You 761151 (28.01.2024): „Die erste Episode der zweiten »Mashle: Magic and Muscles«-Staffel kann ab sofort auf Deutsch bei Crunchyroll gestreamt werden.“
+- anilistId: 166610
+  title: 'Mashle: Magic and Muscles - The Divine Visionary Candidate Exam Arc'
+  von: '2024-01-28'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/761151/drei-synchros-gestartet-crunchyroll/
+
+# The Case Study of Vanitas (Abruf 25.12.2026) — Anime2You 494637 (14.07.2021, angekündigt): „»The Case Study of Vanitas« und »The Detective Is Already Dead«, welche am 16. beziehungsweise am 18. Juli 2021 mit der ersten deutschen Episode bei WAKANIM starten“
+- anilistId: 131646
+  title: 'The Case Study of Vanitas'
+  von: '2021-07-16'
+  publisher: 'WAKANIM'
+  sources:
+    - https://www.anime2you.de/news/494637/wakanim-simuldubs-sommer-2021/
+
+# Ranking of Kings (Abruf 25.12.2026) — Anime2You 520249 (25.10.2021): „eine deutsche Synchronisation spendieren wird. … die Simuldubs von »Mushoku Tensei: Jobless Reincarnation« und »Ranking of Kings« bereits gestartet sind“
+- anilistId: 113717
+  title: 'Ranking of Kings'
+  von: '2021-10-25'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/520249/wakanim-simuldubs-herbst-2021/
+
+# Rent-a-Girlfriend (Abruf 25.12.2026) — Anime2You 701783 (28.07.2023): „Die erste Episode der dritten »Rent-A-Girlfriend«-Staffel steht ab sofort mit deutscher Sprachfassung bei Crunchyroll auf Abruf zur Verfügung.“
+- anilistId: 154745
+  title: 'Rent-a-Girlfriend'
+  von: '2023-07-28'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/701783/drei-weitere-synchro-upgrades-crunchyroll/
+
+# Yashahime: Princess Half-Demon (Abruf 25.12.2026) — Anime2You 776828 (19.03.2024): „kann ab sofort von Premium-Mitgliedern in der deutschen Sprachfassung gestreamt werden“
+- anilistId: 131264
+  title: 'Yashahime: Princess Half-Demon'
+  von: '2024-03-19'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/776828/yashahime-part-2-synchro/
+
+# Masamune-kun’s Revenge R (Abruf 25.12.2026) — Anime2You 693753 (04.07.2023): „steht ab sofort sowohl auf Japanisch mit deutschen Untertiteln als auch auf Deutsch bei Crunchyroll zur Verfügung“
+- anilistId: 146953
+  title: 'Masamune-kun’s Revenge R'
+  von: '2023-07-04'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/693753/masamune-kun-staffel-2-same-day-dub/
+
+# Campfire Cooking in Another World with My Absurd Skill (Abruf 25.12.2026) — Anime2You 889134 (11.04.2025): „können ab sofort mit deutscher Sprachfassung auf Crunchyroll gestreamt werden“
+- anilistId: 156067
+  title: 'Campfire Cooking in Another World with My Absurd Skill'
+  von: '2025-04-11'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/889134/crunchyroll-anime-film-synchro-upgrade/
+
+# Log Horizon: Destruction of the Round Table (Abruf 25.12.2026) — Anime2You 916563 (11.07.2025): „ist ab sofort nicht mehr nur im Originalton, sondern auch mit deutscher Sprachfassung bei Crunchyroll verfügbar“
+- anilistId: 114862
+  title: 'Log Horizon: Destruction of the Round Table'
+  von: '2025-07-11'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/916563/crunchyroll-log-horizon-synchro-und-mehr/
+
+# Sword Art Online Alternative: Gun Gale Online II (Abruf 25.12.2026) — Anime2You 841031 (26.10.2024): „ist ab sofort mit deutscher Synchronisation bei Crunchyroll verfügbar“
+- anilistId: 167141
+  title: 'Sword Art Online Alternative: Gun Gale Online II'
+  von: '2024-10-26'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/841031/crunchyroll-zwei-dub-upgrades-film/
+
+# Meisterdetektiv Ron Kamonohashi (Abruf 25.12.2026) — Anime2You 767466 (14.02.2024): „Die erste Folge der Mystery-Serie »Meisterdetektiv Ron Kamonohashi« steht ab sofort auf Deutsch bei Crunchyroll zur Verfügung.“
+- anilistId: 158926
+  title: 'Meisterdetektiv Ron Kamonohashi'
+  von: '2024-02-14'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/767466/crunchyroll-neue-doku-zwei-synchros/
+
+# Don’t Toy with Me, Miss Nagatoro 2nd Attack (Abruf 25.12.2026) — Anime2You 643790 (29.01.2023): „ist ab sofort mit deutscher Synchronisation bei Crunchyroll verfügbar“
+- anilistId: 140596
+  title: 'Don’t Toy with Me, Miss Nagatoro 2nd Attack'
+  von: '2023-01-29'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/643790/crunchyroll-ein-neuzugang-und-ein-upgrade/
+
+# Seirei Gensouki: Spirit Chronicles (Abruf 25.12.2026) — Anime2You 835254 (07.10.2024): „kann ab sofort auf Deutsch bei Crunchyroll gestreamt werden“
+- anilistId: 141182
+  title: 'Seirei Gensouki: Spirit Chronicles'
+  von: '2024-10-07'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/835254/crunchyroll-zwei-herbst-synchros-gestartet/
+
+# Recovery of an MMO Junkie (Abruf 25.12.2026) — Anime2You 261198 (15.01.2019): „Mittlerweile sind alle drei Serien mit deutscher Sprachfassung verfügbar.“
+- anilistId: 99726
+  title: 'Recovery of an MMO Junkie'
+  von: '2019-01-15'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/261198/crunchyroll-drei-serien-ab-sofort-auf-deutsch-verfuegbar/
+

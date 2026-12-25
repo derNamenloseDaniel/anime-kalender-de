@@ -8,7 +8,7 @@
 import assert from 'node:assert/strict'
 import { ersterGelungener } from './zeit-wiederholung.mjs'
 import { readFileSync } from 'node:fs'
-import { laufGelungen, desktopBelastet, DESKTOP_BELASTET_AB, langeTasksOk, verhaeltnisOk, messeLeistung, ohneTrace, PAUSE_MS, langsameNamen, nurDieseLangsam, MIN_TASK_MS } from './leistung-messen-urteil.mjs'
+import { laufGelungen, desktopBelastet, DESKTOP_BELASTET_AB, langeTasksOk, verhaeltnisOk, messeLeistung, versucheText, PAUSE_MS, langsameNamen, nurDieseLangsam, MIN_TASK_MS } from './leistung-messen-urteil.mjs'
 
 const muster = /^(Desktop|Handy 4x CPU): erster Termin nach (\d+) ms, LCP (\d+) ms, DCL (\d+) ms, lange Tasks (\d+) \(Summe (\d+) ms, max (\d+) ms\)$/
 const zeile = (name, anzahl, summe, max) => muster.exec(`${name}: erster Termin nach 320 ms, LCP 120 ms, DCL 40 ms, lange Tasks ${anzahl} (Summe ${summe} ms, max ${max} ms)`)
@@ -86,17 +86,17 @@ assert.deepEqual([r.gelungen, r.ergebnis === GUT, f.aufrufe], [true, true, 2])
 f = folge([NUR_DESKTOP_LEER, GUT])
 r = messeLeistung(f.messe)
 assert.deepEqual([r.gelungen, r.ergebnis === GUT, f.aufrufe], [true, true, 2])
-// Immer ohne Tasks: drei Versuche, nicht gelungen, aber „nicht messbar“ (Messausfall, kein Befund über die Seite).
+// Immer ohne Tasks (kein Beobachter, keine Arbeit): drei Versuche, nicht gelungen und rot, nicht „nicht messbar“ (25.12.2026).
 f = folge([OHNE])
 r = messeLeistung(f.messe, 0)
-assert.deepEqual([r.gelungen, f.aufrufe, r.nichtMessbar], [false, 3, true])
-// Desktop 0 Tasks, Handy ok, in allen Versuchen: zählt nie als gelungen, ist nicht messbar.
+assert.deepEqual([r.gelungen, f.aufrufe, r.nichtMessbar], [false, 3, false])
+// Desktop 0 Tasks, Handy ok, in allen Versuchen: ebenso rot.
 r = messeLeistung(folge([NUR_DESKTOP_LEER]).messe, 0)
-assert.deepEqual([r.gelungen, r.nichtMessbar], [false, true])
+assert.deepEqual([r.gelungen, r.nichtMessbar], [false, false])
 // Verhältnis unter 2 bei vorhandenen Tasks bleibt rot (nicht „nicht messbar“).
 r = messeLeistung(folge([LANGSAM_VERHAELTNIS]).messe, 0)
 assert.deepEqual([r.gelungen, r.nichtMessbar], [false, false])
-// Gemischt (ein Versuch ohne Trace, einer mit zu kleinem Verhältnis): echter Befund, rot.
+// Gemischt (ohne Tasks und zu kleines Verhältnis): echter Befund, rot.
 r = messeLeistung(folge([OHNE, LANGSAM_VERHAELTNIS, OHNE]).messe, 0)
 assert.deepEqual([r.gelungen, r.nichtMessbar], [false, false])
 // Gestreckter Desktop (Lauf 50287354511: Handy 64 ms gegen Desktop 323 ms) in allen Versuchen: nicht messbar, nicht rot.
@@ -106,17 +106,19 @@ assert.deepEqual([desktopBelastet(GESTRECKT), desktopBelastet(lauf([1, 230, 230]
 assert.equal(desktopBelastet(lauf([1, 323, 323], [1, 64, 64], 1)), false, 'Exit-Code ≠ 0 ist eine Panne')
 r = messeLeistung(folge([GESTRECKT]).messe, 0)
 assert.deepEqual([r.gelungen, r.nichtMessbar], [false, true])
-// Gemischt gestreckt und ohne Trace: weiter nicht messbar; gestreckt neben echtem Befund (Verhältnis falsch, Desktop normal): rot.
-assert.equal(messeLeistung(folge([GESTRECKT, OHNE, GESTRECKT]).messe, 0).nichtMessbar, true)
+// Gestreckt neben einem Lauf ohne Tasks oder neben echtem Befund (Verhältnis falsch, Desktop normal): rot.
+assert.equal(messeLeistung(folge([GESTRECKT, OHNE, GESTRECKT]).messe, 0).nichtMessbar, false)
 assert.equal(messeLeistung(folge([GESTRECKT, LANGSAM_VERHAELTNIS, GESTRECKT]).messe, 0).nichtMessbar, false)
 // Wirkungslose Drossel bei normalem Desktop (Handy ≈ Desktop ≈ 140 ms): rot.
 r = messeLeistung(folge([lauf([1, 140, 140], [1, 145, 145])]).messe, 0)
 assert.deepEqual([r.gelungen, r.nichtMessbar], [false, false])
 // Gelungen ist nie „nicht messbar“.
 assert.equal(messeLeistung(folge([OHNE, GUT]).messe, 0).nichtMessbar, false)
-// Ein Exit-Code ≠ 0 ist eine Panne, kein Messausfall.
-assert.equal(ohneTrace(lauf([0, 0, 0], [0, 0, 0], 1)), false)
-assert.equal(ohneTrace(OHNE) && !ohneTrace(GUT), true)
+// Alle Versuche fürs Log: je Versuch eine Zeile mit Nummer, Exit-Code und beiden Messzeilen.
+assert.equal(
+  versucheText([{ r: { code: 0, aus: 'Desktop: a\n  Antworten: b\nHandy: c\n' } }, { r: { code: 1, aus: 'Fehler' } }]),
+  'Versuch 1/2: Exit 0 · Desktop: a ¦   Antworten: b ¦ Handy: c\nVersuch 2/2: Exit 1 · Fehler',
+)
 // Die Pause liegt zwischen den Versuchen (zwei Pausen bei drei Versuchen), Standard PAUSE_MS.
 const pausen = []
 messeLeistung(folge([OHNE]).messe, undefined, (ms) => pausen.push(ms))
@@ -147,7 +149,8 @@ const ohneKommentare = (q) => q.split('\n').filter((z) => !z.trim().startsWith('
 /** leistung-messen.test.mjs: Import von messeLeistung aus der Urteilsdatei, Aufruf mit der Messung, kein direktes ersterGelungener/Prädikat. */
 function leistungVerdrahtet(q) {
   q = ohneKommentare(q)
-  return /import \{ messeLeistung \} from '\.\/leistung-messen-urteil\.mjs'/.test(q) && /= messeLeistung\(\(\) => lesen\(/.test(q) && !q.includes('ersterGelungener')
+  return /import \{ messeLeistung, versucheText \} from '\.\/leistung-messen-urteil\.mjs'/.test(q) && /= messeLeistung\(\(\) => lesen\(/.test(q) && !q.includes('ersterGelungener')
+    && /if \(!gemessen\.gelungen\) console\.log\(versucheText\(gemessen\.alle\)\)/.test(q)
 }
 /** leistung-messen.test.mjs: „nicht messbar“ lockert genau zwei Zusicherungen (lange Tasks, Verhältnis) und warnt; nichts sonst (Prüfer-Befund 1, PR 6923). */
 function nichtMessbarVerdrahtet(q) {
@@ -176,7 +179,8 @@ assert.equal(nichtMessbarVerdrahtet(LEISTUNG.replace('gemessen.gelungen || gemes
 assert.equal(nichtMessbarVerdrahtet(LEISTUNG.replace('gemessen.gelungen || gemessen.nichtMessbar,', 'gemessen.gelungen,')), false, 'Verhältnis-Lockerung fehlt')
 assert.equal(nichtMessbarVerdrahtet(LEISTUNG.replace('if (gemessen.nichtMessbar) console.log', 'if (false) console.log')), false, 'Warnzeile abgeschaltet')
 assert.equal(leistungVerdrahtet(LEISTUNG.replace('messeLeistung(() => lesen(', 'ersterGelungener(() => lesen(')), false, 'Aufruf ohne messeLeistung')
-assert.equal(leistungVerdrahtet(LEISTUNG.replace("import { messeLeistung } from", "import { laufGelungen } from")), false, 'Import fehlt')
+assert.equal(leistungVerdrahtet(LEISTUNG.replace("import { messeLeistung, versucheText } from", "import { laufGelungen } from")), false, 'Import fehlt')
+assert.equal(leistungVerdrahtet(LEISTUNG.replace('console.log(versucheText(gemessen.alle))', 'console.log()')), false, 'Versuche nicht im Log')
 assert.equal(ladezeitenVerdrahtet(LADEZEITEN.replace('nurDieseLangsam(l, tabelle(l.stdout), 1,', 'nurDieseLangsam(l, tabelle(l.stdout), 0,')), false, 'Code 1 -> 0')
 assert.equal(ladezeitenVerdrahtet(LADEZEITEN.replace('ersterGelungener(() => lauf(), nurSichtbar)', 'ersterGelungener(() => lauf(), () => true)')), false, 'Aufruf ohne Prädikat')
 assert.equal(ladezeitenVerdrahtet(LADEZEITEN.replace('nurGelungen = (l) => nurDieseLangsam(l, tabelle(l.stdout), 0,', 'nurGelungen = (l) => nurDieseLangsam(l, tabelle(l.stdout), 1,')), false, 'Code 0 -> 1')

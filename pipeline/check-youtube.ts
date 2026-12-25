@@ -18,7 +18,7 @@
  * Tageskontingent sind 10.000. Ein voller Durchgang über rund 510 Adressen
  * braucht etwa 1.100.
  *
- * Aufruf: npx tsx pipeline/check-youtube.ts [--alter 30] [--limit 200]
+ * Aufruf: npm run data:youtube -- [--alter 30] [--limit 200]
  */
 import { readFileSync } from 'node:fs'
 import { riegelGreift } from './lib/youtube-riegel.ts'
@@ -26,6 +26,7 @@ import type { Title } from '../shared/types.ts'
 import { log, readJson, sleep, warn, writeJson } from './lib/util.ts'
 import { recordSource } from './lib/health.ts'
 import { todayIso } from '../shared/time.ts'
+import { verlangeAbruf } from './lib/abruf-sperre.ts'
 
 const KEY = process.env.YOUTUBE_API_KEY ?? ''
 const API = 'https://www.googleapis.com/youtube/v3'
@@ -324,6 +325,7 @@ async function main(): Promise<void> {
   schreibeErgebnis(bestand, z)
 }
 
+verlangeAbruf('npm run data:youtube')
 main().catch((err) => {
   console.error(err)
   process.exit(1)

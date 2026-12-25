@@ -1,6 +1,7 @@
 import type { Release, Title } from '@shared/types.ts'
 import { istSerie, saisonVon, saisonZeitraum, type SaisonTag } from '@shared/saison.ts'
-import { ersterTermin, hatDeutsch, stufeVon, type SaisonDatei, type SaisonKatalogTitel, type SaisonZeile } from './saison.ts'
+import { hatDeutsch, stufeVon, type SaisonDatei, type SaisonKatalogTitel, type SaisonZeile } from './saison.ts'
+import { deutscherTermin } from '@shared/saison.ts'
 
 /** Eine Gruppe des Ausblicks: eine Saison, ein Jahr ohne bekannte Saison oder „ohne Termin". */
 export interface AusblickGruppe {
@@ -53,7 +54,7 @@ export function ausblickGruppen(
     if (!istSerie(t.format) || !t.jpYear) continue
     const saison = t.jpSeason ? ({ jahr: t.jpYear, saison: t.jpSeason } as SaisonTag) : undefined
     if (saison ? saisonZeitraum(saison)[0] <= nach : t.jpYear < jetzt.jahr) continue
-    const termin = ersterTermin(releasesByTitle.get(t.id))
+    const termin = deutscherTermin(t, releasesByTitle.get(t.id))
     bekannt.add(t.id)
     const jp = datei?.jp[String(t.id)]
     ablegen({ id: t.id, titel: t, deutsch: hatDeutsch(t), stufe: stufeVon(t, termin, heute), erschienen: false, jp, genau: jp ? 'tag' : saison ? 'saison' : 'jahr', de: termin?.datum, geschaetzt: termin?.geschaetzt }, saison, t.jpYear)

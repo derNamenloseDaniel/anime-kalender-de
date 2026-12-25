@@ -117,6 +117,8 @@ export interface NewsMeldung {
   /** Letzte betroffene Folge. */
   bis?: number
   anzahl?: number
+  /** Nur im Bau (`folgen`): Crunchyrolls durchgezählte Nummer = `von` + `versatz`; `messungenFuerFolgen` nimmt das Feld wieder heraus. */
+  versatz?: number
   /** Bei `nachgereicht`: die angekündigten Tage der nachgereichten Folgen. */
   erwartet?: string[]; planmaessig?: number[] // planmäßige Folgen, die am selben Tag mit erschienen
   /** Bei `verspaetet`/`nachgereicht`: der Tag wurde genannt (`tagIstAngekuendigt`). Sonst ist er errechnet. */

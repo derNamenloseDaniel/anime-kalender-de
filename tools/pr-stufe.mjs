@@ -207,7 +207,7 @@ export function bestimmeStufe(dateien, keineKette = null) {
 
 function diffAusQuelle(args) {
   const r = args.length === 1
-    ? laufMitLimit(['pr', 'diff', args[0]])
+    ? laufMitLimit(['pr', 'diff', args[0], '--allow-escape-sequences'])
     : spawnSync('git', ['diff', `${args[0]}...${args[1]}`], { encoding: 'utf8', maxBuffer: 1 << 28 })
   if (r.status !== 0) throw new Error(`Diff nicht abrufbar: ${r.stderr}`)
   return r.stdout

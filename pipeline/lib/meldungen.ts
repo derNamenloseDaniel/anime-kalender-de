@@ -4,8 +4,7 @@
  * Der Bruch mit dem bisherigen Vorgehen: Bis zum 14.08.2026 landete jeder Fund
  * aus `scrape-anime2you.ts` in `data/proposals/` und wartete darauf, dass ein
  * Mensch ihn liest, bewertet und von Hand in `data/curated/*.yaml` überträgt.
- * Was nie übertragen wurde, war für Besucher nicht vorhanden — obwohl die
- * Information da war.
+ * Was nie übertragen wurde, fehlte Besuchern, obwohl die Information da war.
  *
  * Die Messung (14.08.2026, 29 Vorschläge) teilt sie in zwei Hälften, und beide
  * brauchen einen eigenen Weg:
@@ -29,6 +28,7 @@ import type { Meldung, Quelle, Release, ReleaseType, Title } from '../../shared/
 import { quelleAnzeigeName } from '../../shared/quelle.ts'
 import { nachJahrUndId } from '../../shared/titles.ts'
 import { teilHinweis } from './teil-hinweis.ts'
+import { istFristTag } from './frist-datum.ts'
 import type { Verschiebung } from './disc-verschiebungen.ts'
 import type { SammelEintrag } from './sammelartikel.ts'
 import { folgenzahlUeberWerk } from './pruefung.ts'
@@ -267,10 +267,10 @@ const TV_UMFELD = /TV-Premiere|Free-TV|im (?:deutschen )?Fernsehen|TV-Ausstrahlu
 /**
  * Der Tag, den eine Meldung für den Termin nennt — ohne Fernsehumfeld. **Eine Verschiebung nennt
  * alten und neuen Tag, der neue ist der spätere** („nicht wie geplant am 2. Oktober, sondern erst am
- * 20. November": Gantz stand bis 27.09.2026 auf dem alten).
+ * 20. November": Gantz stand bis 27.09.2026 auf dem alten). Ein Tag, bis zu dem etwas läuft, ist keiner (`frist-datum.ts`).
  */
 export function terminDerMeldung(v: Pick<Vorschlag, 'dates' | 'pause'>): string | undefined {
-  const tage = (v.dates ?? []).filter((d) => d.iso && !TV_UMFELD.test(d.context ?? '')).map((d) => d.iso!)
+  const tage = (v.dates ?? []).filter((d) => d.iso && !TV_UMFELD.test(d.context ?? '') && !istFristTag(d)).map((d) => d.iso!)
   return v.pause === 'verschoben' ? tage.sort().at(-1) : tage[0]
 }
 

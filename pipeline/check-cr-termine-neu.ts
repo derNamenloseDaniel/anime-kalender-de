@@ -265,6 +265,23 @@ pruefe('Psyren-Form mit Lücke in den Nummern (1, 3): nicht laufend, Ende gesetz
 const psyZwei = lauf(serie(PSY, [['Staffel 1', 2, 4, [[1, '2026-10-26T14:30:00Z'], [2, '2026-11-02T15:30:00Z']]]]), psyTitel, Date.parse('2026-11-03T05:00:00Z')).raus[0]
 pruefe('Psyren nach der zweiten Woche: weiter wöchentlich, Folgen 1 und 2, Ende offen', psyZwei?.rhythmus === 'weekly' && psyZwei?.zahlOffen === true && psyZwei?.lastEpisodeDate === undefined && JSON.stringify(psyZwei?.beobachtet) === '{"1":"2026-10-26","2":"2026-11-02"}', psyZwei)
 
+/* --- The Faraway Paladin (GEXH3W8G1, 25.12.2026): Die Zusammenfassung „7.5“ steht ohne Nummer im Block, unsere Folgenzahl kennt sie nicht --- */
+const FP = 'https://www.crunchyroll.com/de/series/GEXH3W8G1/the-faraway-paladin'
+const ohneNummer = (tag: string): Folge => [undefined as unknown as number, tag]
+const fpEins: Folge[] = [...wochen('2021-11-27T20:00:00Z', 7), ohneNummer('2022-01-15T20:00:00Z'), ...wochen('2022-01-22T20:00:00Z', 5, 8)]
+const fpZwei: Block = ['The Faraway Paladin The Lord Of The Rust Mountains', 12, 12, wochen('2023-11-05T02:00:00Z', 12)]
+const fpTitel = (folgen: number) => [titel(132473, 'The Faraway Paladin', 2021, FP, true, folgen), titel(143085, 'The Faraway Paladin: The Lord of Rust Mountains', 2023, FP, true, 12)]
+const fp = lauf(serie(FP, [['The Faraway Paladin', 13, 13, fpEins], fpZwei]), fpTitel(12))
+pruefe('The Faraway Paladin: 12 Folgen ab 27.11.2021 bis 19.02.2022 im Wochentakt, die Zusammenfassung zählt nicht', fp.raus[0]?.firstEpisodeDate === '2021-11-27' && fp.raus[0]?.lastEpisodeDate === '2022-02-19' && fp.raus[0]?.episodeCount === 12 && fp.raus[0]?.rhythmus === 'weekly', fp)
+pruefe('The Faraway Paladin: Folge 7 am 08.01., Folge 8 am 22.01.2022', fp.raus[0]?.beobachtet[7] === '2022-01-08' && fp.raus[0]?.beobachtet[8] === '2022-01-22', fp.raus[0]?.beobachtet)
+pruefe('The Faraway Paladin: Die zweite Staffel derselben Serie fällt nicht mehr mit', fp.raus[1]?.titleId === 143085 && fp.raus[1]?.firstEpisodeDate === '2023-11-05' && fp.verworfen.length === 0, fp)
+const fpMitgezaehlt = lauf(serie(FP, [['The Faraway Paladin', 13, 13, fpEins], fpZwei]), fpTitel(13))
+pruefe('zählt unsere Folgenzahl die Zusammenfassung mit (13), bleiben alle 13', fpMitgezaehlt.raus[0]?.episodeCount === 13, fpMitgezaehlt)
+const fpFremd = lauf(serie(FP, [['The Faraway Paladin', 13, 13, fpEins], fpZwei]), fpTitel(11))
+pruefe('geht die Zahl auch ohne sie nicht auf (12 gegen 11): verworfen, gezählt mit allen 13', fpFremd.raus.length === 0 && fpFremd.verworfen[0]?.zahl === '13 datiert, 11 laut Bestand', fpFremd)
+const fpUndatiert = lauf(serie(FP, [['The Faraway Paladin', 14, 14, fpEins], fpZwei]), fpTitel(12))
+pruefe('eine weitere deutsche Folge ohne Tag (14 deutsch): Ende bleibt offen', fpUndatiert.raus[0]?.episodeCount === 12 && fpUndatiert.raus[0]?.lastEpisodeDate === undefined, fpUndatiert)
+
 /* --- Katalogdatum = japanisches Sendedatum (N-696): Plastic Memories und Akashic Records tragen bei Crunchyroll die Sub-Tage von 2015 und 2017 --- */
 const subTitel = (id: number, titleEn: string, jpYear: number, jpEnd: string, url: string, episodes: number): Title =>
   ({ ...titel(id, titleEn, jpYear, url, true, episodes), jpEnd }) as Title

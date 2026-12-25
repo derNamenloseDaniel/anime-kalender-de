@@ -9,7 +9,7 @@
  * Bei Prime bestätigt nur die Messung genau der Seite seit dem Starttag, weder JustWatch noch ein Weg (wie `faellig-bestaetigung.ts`);
  * ein Zusatzkanal muss in der Messung genannt sein: „bei Prime“ sagt nichts über Aniverse.
  */
-import { primeKennung } from '../tools/prime-faellig.mjs'
+import { ohneToteArtikelseiten, primeKennung } from '../tools/prime-faellig.mjs'
 import type { Release, ReleaseEvent, StreamLink, Title } from './types.ts'
 
 export type AnbieterStand = 'gemeldet' | 'bestaetigt' | 'widerlegt'
@@ -120,6 +120,17 @@ function anderswoDa(r: Release, belege: readonly StandBeleg[], ab: string): bool
   )
 }
 
+/**
+ * Die Belege, die für diesen Termin zählen: Ist nur der Link des Artikels tot und kennt der Titel beim selben Anbieter eine andere Seite,
+ * sagt das „nicht da“ nichts, bis auch diese gemessen ist (`seiteZuPruefen`). Wege aus dem Termin selbst zählen nicht als andere Seite.
+ */
+function zaehlendeBelege(r: Release, belege: readonly StandBeleg[], streams: readonly StreamLink[]): readonly StandBeleg[] {
+  if (!r.meldungSeite) return belege
+  const kanal = r.kanal?.toLowerCase()
+  const andere = streams.filter((s) => s.platform === r.platform && s.herkunft !== 'termin' && (!kanal || s.kanal?.toLowerCase() === kanal))
+  return ohneToteArtikelseiten(belege, andere.map((s) => ({ ...r, platformUrl: s.url })))
+}
+
 /** Der Zustand eines Releases; `undefined`, wenn er für diese Art Termin nicht gilt (`mitZustand`). */
 export function anbieterStand(r: Release, belege: readonly StandBeleg[], streams?: readonly StreamLink[]): AnbieterStand | undefined {
   if (!mitZustand(r)) return undefined
@@ -127,7 +138,7 @@ export function anbieterStand(r: Release, belege: readonly StandBeleg[], streams
   if (r.sources.some((u) => !magazin(u))) return 'bestaetigt'
   if (Object.keys(r.schedule.observed ?? {}).length) return 'bestaetigt'
   /* Widersprechen sich Belege, gilt der jüngste; am selben Tag das Ja. */
-  const urteile = belege.flatMap((b) => {
+  const urteile = zaehlendeBelege(r, belege, streams ?? []).flatMap((b) => {
     const urteil = urteilDesBelegs(r, b)
     return urteil ? [{ urteil, am: b.checkedAt! }] : []
   })
@@ -138,10 +149,10 @@ export function anbieterStand(r: Release, belege: readonly StandBeleg[], streams
   return wegBestaetigt(r, streams) ? 'bestaetigt' : 'gemeldet'
 }
 
-/** Nimmt widerlegte Releases aus der Liste (vor dem Auffalten: kein Termin, kein Weg, keine Meldung) und liefert sie. */
-export function entferneWiderlegte(releases: Release[], belege: readonly StandBeleg[]): Release[] {
+/** Nimmt widerlegte Releases aus der Liste (vor dem Auffalten: kein Termin, kein Weg, keine Meldung) und liefert sie; `titles` für die Wege. */
+export function entferneWiderlegte(releases: Release[], belege: readonly StandBeleg[], titles?: ReadonlyMap<number, Title>): Release[] {
   /* Was der Bau schon widerlegt hat, bleibt mit Grund im Datensatz (`Release.widerlegt`, ohne Kalendertermin). */
-  const weg = new Set(releases.filter((r) => !r.widerlegt && anbieterStand(r, belege) === 'widerlegt'))
+  const weg = new Set(releases.filter((r) => !r.widerlegt && anbieterStand(r, belege, titles?.get(r.titleId)?.streams) === 'widerlegt'))
   if (!weg.size) return []
   releases.splice(0, releases.length, ...releases.filter((r) => !weg.has(r)))
   return [...weg]

@@ -44550,3 +44550,13 @@
   dub: true
   checkedAt: '2026-12-25'
   note: "Tonspuren: Deutsch, Deutsch Dialogue Boost: Medium, Deutsch Dialogue Boost: High — Amazon-Seite B00VQTD740: alle 26 Folgen geprüft, Abos: keine Angabe, zugang=kauf, gti=amzn1.dv.gti.bea9f6d0-d2c3-73d0-6e7a-e8f5a7524b11"
+
+# --- Anime2You-Automatik, 2026-12-25: Synchro-Aussage im Artikel, Titel und Weg eindeutig ---
+
+- anilistId: 512
+  title: "Kikis kleiner Lieferservice"
+  platform: joyn
+  dub: true
+  nurArtikel: true
+  checkedAt: '2026-12-25'
+  note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1088700/13-anime-filme-auf-joyn/ (2026-12-25): „»Kikis kleiner Lieferservice« Laufzeit: 99 Minuten Sprache: Deutsch Stream: Joyn“ Aussage des Artikels; Seite des Anbieters nicht geprüft."

@@ -8,10 +8,11 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { befundSchluessel, gegenBekannte, ueberfaelligOhneRelease, type KalenderTermin } from './lib/meldungen-ohne-release.ts'
+import { befundSchluessel, gegenBekannte, kalenderTermine, ueberfaelligOhneRelease, type KalenderTermin } from './lib/meldungen-ohne-release.ts'
 import { zeilenOhneRelease } from './lib/meldungen-ohne-release-zeilen.ts'
 import { BEKANNT_OHNE_RELEASE } from './lib/meldungen-ohne-release-bekannt.ts'
 import type { NichtZugeordnet } from './lib/sammel-unzugeordnet.ts'
+import type { Release, Title } from '../shared/types.ts'
 
 const hier = dirname(fileURLToPath(import.meta.url))
 let fehler = 0
@@ -107,6 +108,25 @@ function nachBehebung(): void {
   pruefe('ohne die neuen Termine zählen beide Meldungen wieder', zaehlt(belegt, termine.slice(0, 1)).length === 2)
 }
 
+/**
+ * Anlass 25.12.2026: Der Streaming-Guide 52/2026 meldet „Berserk – Part 2“ bei aniverse, der Termin aus einem anderen Artikel steht am selben Tag als Prime
+ * Video mit Kanal Aniverse im Kalender. Die Termine entstehen hier wie im Wächter aus Releases und Titeln (`kalenderTermine`).
+ */
+function kanalOhneEigeneSeite(): void {
+  const r = (titleId: number, platform: string, tag: string, kanal?: string) =>
+    ({ titleId, name: `Termin ${titleId}`, platform, kanal, schedule: { firstEpisodeDate: tag }, sources: ['https://a2y/anderer'] }) as unknown as Release
+  const titel = [[1, 'Berserk'], [2, 'Peter Pan'], [3, 'Heidi'], [4, 'Wickie'], [5, 'Conan']].map(([id, titleDe]) => ({ id, titleDe }) as unknown as Title)
+  const termine = kalenderTermine([r(2, 'primevideo', '2026-12-24'), r(1, 'primevideo', '2026-12-24', 'Aniverse'), r(3, 'primevideo', '2026-12-24', 'RTL+'), r(4, 'netflix', '2026-12-24', 'Aniverse'), r(5, 'primevideo', '2026-12-24', 'Crunchyroll')], titel)
+  const z = (name: string, anbieter: string, tag = '2026-12-24') => zaehlt([v('https://a2y/guide-52', name, [anbieter], tag)], termine).length
+  pruefe('aniverse gemeldet, Termin im Prime-Kanal Aniverse am selben Tag: belegt', z('Berserk – Part 2', 'aniverse') === 0)
+  pruefe('anderer Tag: zählt', z('Berserk – Part 2', 'aniverse', '2026-12-25') === 1)
+  pruefe('Prime Video ohne Kanal belegt aniverse nicht', z('Peter Pan', 'aniverse') === 1)
+  pruefe('ein anderer Kanal belegt aniverse nicht', z('Heidi', 'aniverse') === 1)
+  pruefe('Kanalname an einer anderen Plattform belegt nichts', z('Wickie', 'aniverse') === 1)
+  pruefe('Anbieter mit eigener Seite (Crunchyroll) zählt nicht als Kanal', z('Conan', 'crunchyroll') === 1)
+  pruefe('Prime Video gemeldet: der Kanal-Termin belegt wie bisher', z('Berserk – Part 2', 'primevideo') === 0)
+}
+
 function vergleich(): void {
   const x = alt('u1', 'X')
   const y = alt('u1', 'Y')
@@ -175,6 +195,7 @@ function main(): number {
   nurStreaming()
   belegtImKalender()
   nachBehebung()
+  kanalOhneEigeneSeite()
   vergleich()
   prozess()
   console.log(fehler ? `✖ ${fehler} Fehler` : '✓ check-meldungen-ohne-release (Überfälligkeit, Vergleich mit der Liste, Zeilen, Prozess gegen Wegwerf-Ordner)')

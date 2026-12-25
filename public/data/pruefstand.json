@@ -1,19 +1,25 @@
 {
- "erzeugtAm": "2026-12-25T22:26:30.142Z",
+ "erzeugtAm": "2026-12-25T23:17:25.066Z",
  "anbieter": [
   {
    "name": "Amazon",
    "plattform": "primevideo",
-   "gemeldet": 1055,
+   "gemeldet": 1054,
    "gesamt": 1071,
-   "offen": 16,
+   "offen": 17,
    "ohneSeite": 2,
    "suchAdressen": [
     "https://www.amazon.de/s?k=The%20Birth%20Of%20Kitaro%20-%20Das%20Geheimnis%20von%20Gegege&i=instant-video",
     "https://www.amazon.de/s?k=Black%20Butler&i=instant-video"
    ],
-   "ziel": "https://www.amazon.de/gp/video/detail/B0HJK2XKR3",
+   "ziel": "https://www.amazon.de/gp/video/detail/B0HG69RT1Y",
    "ziele": [
+    {
+     "url": "https://www.amazon.de/gp/video/detail/B0HG69RT1Y",
+     "titel": "Die sieben Ritter des Königreichs der Marronniers",
+     "seit": "2026-12-26",
+     "erneut": "Fällig seit 26.12.: Folge 12 mit deutschem Ton da? Bitte melden"
+    },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0HJK2XKR3",
      "titel": "A Wild Last Boss Appeared! Staffel 2 (A Wild Last Boss Appeared! Season 2) · …K2XKR3",
@@ -84,7 +90,7 @@
      "hinweis": "Staffeln unklar: TMDB zählt 62 Folgen insgesamt, der Anbieter kann sie anders schneiden"
     }
    ],
-   "naechster": "A Wild Last Boss Appeared! Staffel 2 (A Wild Last Boss Appeared! Season 2)",
+   "naechster": "Die sieben Ritter des Königreichs der Marronniers",
    "bekannt": {
     "B0DGGZSKRM": 13,
     "B0FKZM9J6V": 25,
@@ -884,9 +890,9 @@
   {
    "name": "Disney+",
    "plattform": "disneyplus",
-   "gemeldet": 214,
+   "gemeldet": 213,
    "gesamt": 265,
-   "offen": 51,
+   "offen": 52,
    "ohneSeite": 52,
    "ziel": "https://www.disneyplus.com/browse/entity-27cceaed-30a3-4922-8a7e-36393f00658a",
    "ziele": [
@@ -899,6 +905,10 @@
      "url": "https://www.disneyplus.com/browse/entity-b7115365-988a-4ffc-b4d3-8f4d9f4ea616",
      "titel": "Randy Cunningham - Der Ninja aus der 9. Klasse",
      "hinweis": "Staffeln unklar: TMDB zählt 100 Folgen insgesamt, der Anbieter kann sie anders schneiden"
+    },
+    {
+     "url": "https://www.disneyplus.com/browse/entity-d45b72d4-3c8d-4961-960a-c0c182890189",
+     "titel": "Tokyo Revengers: War of the Three Titans"
     },
     {
      "url": "https://www.disneyplus.com/browse/entity-dc471806-a107-436c-9bec-0e4455c7249c",

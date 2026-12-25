@@ -4,6 +4,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
+import { legeGhAttrappe } from './gh-attrappe.mjs'
 import { spawnMitLimit } from './kind-mit-limit.mjs'
 import { baueBericht, findeLauf, geaenderteListen, starte, urteilListe, warte, zustandText } from './mutationsprobe-pr.mjs'
 
@@ -370,10 +371,14 @@ try {
     // Ohne eigene `hole`-Funktion (so ruft main auf) kommt das Ergebnis aus dem Artefakt des Laufs, je Lauf in eigenem Ordner.
     {
       const basis = baueGh({ listen: dateien([[name(0), 'added'], [name(1), 'added']]), inhalte: { [name(0)]: mit, [name(1)]: mit } })
+      const downloads = []
       const gh = (args) => {
         const alles = args.join(' ')
-        if (args[1] === 'list') return JSON.stringify([alt(0), alt(1)])
+        // Jeder Aufruf der Übernahme geht an das geprüfte Repo.
+        if (args[1] === 'list') { assert.equal(args[args.indexOf('--repo') + 1], 'o/r'); return JSON.stringify([alt(0), alt(1)]) }
+        if (alles.includes('mutationsprobe.yml') && args[1] === '--method') assert.ok(alles.includes(' repos/o/r/contents/'), alles)
         if (args[1] === 'download') {
+          downloads.push(args.slice(2))
           const ziel = args[args.indexOf('-D') + 1]
           fs.mkdirSync(ziel)
           fs.writeFileSync(path.join(ziel, 'ergebnis.md'), ergebnis(name(Number(args[2]) - 100)))
@@ -387,6 +392,7 @@ try {
       const ordner = path.join(dir, 'vorhanden-artefakt')
       fs.mkdirSync(ordner)
       assert.deepEqual(starte({ ...stuetz, ordner, gh }).vorhanden.map((v) => v.liste), [name(0), name(1)])
+      assert.deepEqual(downloads, [100, 101].map((id) => [String(id), '--repo', 'o/r', '-n', 'mutation-ergebnis', '-D', path.join(ordner, `mutation-${id}`)]))
     }
 
     // API-Aussetzer bei der Suche: nichts übernommen, Probe läuft wie bisher.
@@ -413,6 +419,17 @@ try {
   const kaputt = lauf2(['warte', path.join(dir, 'p4')])
   assert.equal(kaputt.status, 0)
   assert.match(kaputt.stdout, /^mutationsprobe-pr: Fehler /)
+  // `start` als Prozess mit Ersatz-gh: eine Antwort über 1 MB (so groß kann ein Job-Log sein) kommt an, und die Schlusszeile zählt.
+  {
+    const bin = fs.mkdtempSync(path.join(dir, 'bin-'))
+    const antwort = path.join(bin, 'antwort.json')
+    fs.writeFileSync(antwort, JSON.stringify(Array.from({ length: 3000 }, (_, i) => ({ filename: `web/${'x'.repeat(400)}${i}.ts`, status: 'modified' }))))
+    const env = legeGhAttrappe(bin, { befehl: 'api --method GET --paginate repos/o/r/pulls/12/files -f per_page=100 -q [.[] | {filename, status}]', antwortDatei: antwort })
+    const gross = lauf2(['start', '12', KOPF, 'fix/x', path.join(dir, 'p5')], env)
+    assert.equal(gross.stdout, 'mutationsprobe-pr: 0 gestartet, 0 übernommen, 0 übersprungen\n', gross.stderr)
+    const fehlt = lauf2(['start', '13', KOPF, 'fix/x', path.join(dir, 'p6')], { ...env, MUTATIONSPROBE_PAUSE_MS: '0' })
+    assert.match(fehlt.stdout, /^mutationsprobe-pr: 0 gestartet, 0 übernommen, 0 übersprungen, Dateiliste nicht lesbar \(.+\)\n$/)
+  }
   const keinStand = lauf2(['warte', path.join(dir, 'p3')])
   assert.equal(keinStand.status, 0)
   assert.match(keinStand.stdout, /kein Start-Stand/)

@@ -21,7 +21,7 @@ const kontext = {
   banner: {},
   zuordnung: {},
   staffel0: {},
-  ak: new Map([[3, 77]]),
+  ak: new Map([[2, 76], [3, 77]]),
   alle,
 }
 const feld = { datei: 'cover-sd.md', name: 'Cover SD', pflicht: true, fehlt: (t) => (t.coverImage ? undefined : 'kein Cover') }
@@ -40,7 +40,7 @@ assert.equal(nurTermin.a.length + nurTermin.b.length, 3)
 
 const md = feldMarkdown(e, kontext)
 assert.ok(md.indexOf('## Liste A') < md.indexOf('## Liste B'), 'A steht vor B')
-assert.ok(md.includes('https://anime-kalender.de/#/woche?t=3)'), 'Link ins Detail-Panel')
+assert.ok(md.includes('https://anime-kalender.de/#/woche?t=77)'), 'Link ins Detail-Panel mit der eigenen Kennung')
 assert.ok(uebersichtMarkdown([e], kontext).includes('Stand 2026-10-14'), 'Übersicht trägt das Datum')
 
 const tage = sammleTage(

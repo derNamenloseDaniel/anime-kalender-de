@@ -42,7 +42,8 @@ export const MAX_HIGHLIGHTS_JE_TAG = 2
 /** Mehr Tage zeigt der Dialog nicht (die Zähler der Filter zählen nur diese). */
 export const MAX_TAGE = 30
 
-const FELDER = new Set(['datum', 'kategorie', 'text', 'highlight', 'untertitel', 'symbol', 'link'])
+/* `linkGrund` liest nur der Wächter der Titel-Links (`pipeline/lib/patchnotes-links.ts`); ausgeliefert wird es nicht. */
+const FELDER = new Set(['datum', 'kategorie', 'text', 'highlight', 'untertitel', 'symbol', 'link', 'linkGrund'])
 /** Nichts, was ein Besucher nicht sehen darf oder nicht versteht (Debug, Pipeline, Prüfungen, Erweiterung, versteckte Einstellungen). */
 export const VERBOTENE_WOERTER = /debug|pipeline|prüf|\bwache|wächter|worker|erweiterung|\bintern|geheim|zusicherung|invariante|workflow|datensatz/i
 const woerter = (s: string): number => s.trim().split(/\s+/).filter(Boolean).length
@@ -77,6 +78,7 @@ export function pruefePatchnotes(roh: unknown, namen: string[] = []): string[] {
     if (e.untertitel !== undefined && (typeof e.untertitel !== 'string' || woerter(e.untertitel) > 10)) fehler.push(`${wo}: untertitel ungültig oder länger als 10 Wörter`)
     if (e.symbol !== undefined && !PATCH_SYMBOLE.includes(e.symbol as PatchSymbol)) fehler.push(`${wo}: symbol „${String(e.symbol)}“ ungültig`)
     if (e.link !== undefined && (typeof e.link !== 'string' || !e.link.startsWith('#/'))) fehler.push(`${wo}: link muss eine Hash-Adresse („#/…“) sein`)
+    if (e.linkGrund !== undefined && (typeof e.linkGrund !== 'string' || !e.linkGrund.trim() || e.link === undefined)) fehler.push(`${wo}: linkGrund nur als Text zu einem link`)
     if (e.highlight !== undefined && e.highlight !== true) fehler.push(`${wo}: highlight nur als true`)
     if (gesehen.has(String(e.text))) fehler.push(`${wo}: doppelt („${String(e.text)}“)`)
     gesehen.add(String(e.text))

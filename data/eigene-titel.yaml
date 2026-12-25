@@ -68,3 +68,15 @@
   datenQuelle: https://de.wikipedia.org/wiki/M.A.S.K. # Infobox (Länge 22, Genre Actionserie/Science-Fiction, 1985–1986), „produziert von DiC Entertainment“, abgelesen 21.11.2026
   sources: [https://www.anime2you.de/news/1065078/aniverse-november-2026-neuzugaenge/]
   zitat: "Der Prime Video Channel aniverse stockt sein Programm auch im November 2026 mit mehreren neuen Anime-Titeln auf. … 1. November: »M.A.S.K.« Episoden: 73 (komplett) Sprache: Deutsch Stream: Noch nicht verfügbar"
+
+- nr: 4
+  name: Das letzte Einhorn
+  format: MOVIE
+  anbieter: [rtlplus]
+  tag: 2026-12-24
+  tmdb: movie/10150 # TMDB „The Last Unicorn“ (1982-11-19, Animation; Alternativtitel „Das letzte Einhorn“), abgelesen 25.12.2026
+  runtimeMin: 93
+  jpYear: 1982
+  datenQuelle: https://www.anime2you.de/news/1088208/streaming-guide-52-2026/ # „Laufzeit: 93 Minuten“, abgelesen 25.12.2026; Jahr 1982: TMDB movie/10150
+  sources: [https://www.anime2you.de/news/1088208/streaming-guide-52-2026/]
+  zitat: "24. Dezember: »Das letzte Einhorn« Laufzeit: 93 Minuten Sprache: Deutsch Stream: RTL+ (nach der TV-Ausstrahlung auf RTL ZWEI)"

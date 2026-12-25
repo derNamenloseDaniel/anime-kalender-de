@@ -22,6 +22,8 @@ Teile von `docs/wissen/datensatz.md` in der Reihenfolge der Quelle (ungefähr al
 - [Volle deutsche Staffel gilt als belegt erschienen (24.12.2026, Thunder 3)](volle-deutsche-staffel-gilt-als-belegt-erschienen-24-12-2026.md)
 - [Ein zitierter Artikel ist keine Messung: nurArtikel, artikel@ (24.12.2026, Heidi)](artikel-ist-keine-messung-24-12-2026.md)
 - [Kern gleich Bestand: jede Kernzeile sagt dasselbe wie `titles.json` (25.12.2026)](kern-gleich-bestand-25-12-2026.md)
+- [ADN: Die Staffel kommt aus der Folge, nicht aus dem Slug (25.12.2026, Dan Da Dan Staffel 2)](adn-staffel-aus-der-folge-25-12-2026.md)
+- [„Auf Deutsch seit“: kein Disc-Tag, wenn die deutsche Fassung vorher lief (25.12.2026, Kaiju No. 8)](auf-deutsch-seit-nicht-aus-spaeterer-disc-25-12-2026.md)
 - [Netflix-Meldung ohne Staffel: kein Raten, geerbte Liste belegt nichts (25.12.2026)](netflix-meldung-ohne-staffel-25-12-2026.md)
 - [Vertont gemeldet, Start steht aus: ein Titel, keine zweite Zeile (25.12.2026, Titel 213131)](vertont-vor-dem-start-25-12-2026.md)
 - [Westliche Animationsfilme: eigener Bestand (25.12.2026)](animationsfilme-entwurf-25-12-2026.md)

@@ -31,7 +31,7 @@ import { ladeSpaetesteTage, mitSpaetestenTagen, platzhalterBericht } from '../li
 import { ausgelassen } from '../lib/crunchyroll-termine.ts'
 
 /** Crunchyrolls deutscher Bestand mit den gemerkten Tagen. Was sein Datum für „kein Termin“ behält, steht im Lauf und in `data/termine-ausgelassen.json`. */
-function ladeCrDub(): CrDubData {
+export function ladeCrDub(): CrDubData {
   const abrufe = readJson<CrDubData>('data/crunchyroll-dub.json', { scrapedAt: '', serien: [] })
   const serien = ohneAbgeloesteAbrufe(abrufe.serien)
   const gemerkt = ladeSpaetesteTage()

@@ -172,30 +172,43 @@ async function adressweg(): Promise<void> {
 
 /** Die Synchro-Phase liest Bestand und Gedächtnis aus der Kulisse; der Termin entsteht am gemerkten Tag. */
 async function synchroPhase(): Promise<void> {
-  const { pruefeSynchroJePlattform } = await import('./bau/09-synchro.ts')
+  const { ladeCrDub, pruefeSynchroJePlattform } = await import('./bau/09-synchro.ts')
   const BURN: Paar[] = Array(3).fill([D02, D15])
   const KABANERI: Paar[] = Array(2).fill(['2019-11-01T22:00:00Z', '2022-11-17T17:00:00Z'])
-  const reihe = [['GKULISSE7', BURN], ['GKULISSE8', KABANERI], ['GKULISSEP', PLATZ], ['GKULISSEQ', GLEICH]] as const
+  const reihe = [['GKULISSE7', BURN], ['GKULISSE8', KABANERI], ['GKULISSEP', PLATZ], ['GKULISSEQ', GLEICH], ['GKULISSER', PLATZ], ['GKULISSES', [[NIE], [D02]] as Paar[]]] as const
   gleich('ohne Datei ist das Gedächtnis leer', ladeSpaetesteTage(), {})
-  writeFileSync(join(wurzel, 'data/crunchyroll-dub.json'), JSON.stringify({ scrapedAt: '', serien: reihe.map(([id, p]) => serie(id, p.map(([g]) => g))) }))
+  gleich('ohne Bestand von Crunchyroll läuft der Bau mit einem leeren', ladeCrDub(), { scrapedAt: '', serien: [] })
+  writeFileSync(join(wurzel, 'data/crunchyroll-dub.json'), JSON.stringify({ scrapedAt: '2026-12-21T05:00:00Z', serien: reihe.map(([id, p]) => serie(id, p.map(([g]) => g))) }))
   const gemerkt = Object.assign({}, ...reihe.map(([id, p]) => gedaechtnis(id, p, `data/crunchyroll-raw/${id}.de.json.gz@${COMMIT}`))) as SpaetesteTage
   sichereSpaetesteTage(gemerkt)
   gleich('geschrieben und wieder gelesen ist dasselbe', ladeSpaetesteTage(), gemerkt)
   const titles = new Map(reihe.map(([id, p], i) => [900301 + i, { id: 900301 + i, slug: `kulisse-${id}`, titleEn: `Kulisse ${id}`, format: 'ONA', episodes: p.length, jpYear: 2016, streams: [{ platform: 'crunchyroll', url: `https://www.crunchyroll.com/de/series/${id}/kulisse`, zugang: 'abo', dub: true }], watchLinks: [], keywords: [], genres: [] } as unknown as Title]))
   const releases: Release[] = []
+  const zeilen: string[] = []
+  const echtesLog = console.log
+  console.log = (...teile: unknown[]) => void zeilen.push(teile.join(' '))
   pruefeSynchroJePlattform({ releases, titles, crBySeriesId: new Map(), tmdbMehrdeutig: new Set(), tmdbTitles: {}, tvJeTmdb: new Set(), toteAdressen: new Set(), anisearch: {}, verweiseEntfernt: [], katalogEintraege: [], adnKatalog: { shows: [] } as never, adnVerweiseErgaenzt: 0, vorherTitles: [], schreibWurzel: wurzel, handbelege: [] as never })
-  gleich('Synchro-Phase des Baus: drei Termine am gemerkten Tag, der vierte ist der des Originals', releases.map((r) => [r.titleId, r.schedule.firstEpisodeDate]), [[900301, '2021-03-15'], [900302, '2022-11-17'], [900303, '2020-11-18']])
-  gleich('Synchro-Phase: Woher der Tag für „kein Termin“ kommt, steht in den Quellen', releases.map((r) => r.sources.slice(1)), [[], [], [`${ADRESSE}GKULISSEP.de.json.gz`]])
-  gleich('Synchro-Phase: Der verworfene Block steht bei den ausgelassenen Terminen', ausgelassen.filter((a) => a.grund.startsWith('Datum für')).map((a) => a.zahl), ['Block GKULISSEQ'])
+  console.log = echtesLog
+  gleich('Synchro-Phase: Der Lauf nennt ersetzte und verworfene Blöcke mit Zahl, Name und Grund', zeilen.filter((z) => z.includes('Crunchyroll-Blöcke')), [
+    '[pipeline] 2 Crunchyroll-Blöcke mit dem Datum für „kein Termin“ haben ihren gemerkten Tag: Block GKULISSEP, Block GKULISSER',
+    '[pipeline] 2 Crunchyroll-Blöcke bleiben ohne Tag: Block GKULISSEQ (Datum für „kein Termin“, gemerkter Tag ist der des Originals); Block GKULISSES (Datum für „kein Termin“, kein früherer Tag gemerkt)',
+  ])
+  gleich('Synchro-Phase des Baus: Termine am gemerkten Tag, keiner für den Tag des Originals', releases.map((r) => [r.titleId, r.schedule.firstEpisodeDate]), [[900301, '2021-03-15'], [900302, '2022-11-17'], [900303, '2020-11-18'], [900305, '2020-11-18']])
+  gleich('Synchro-Phase: Woher der Tag für „kein Termin“ kommt, steht in den Quellen', releases.map((r) => r.sources.slice(1)), [[], [], [`${ADRESSE}GKULISSEP.de.json.gz`], [`${ADRESSE}GKULISSER.de.json.gz`]])
+  gleich('Synchro-Phase: Die verworfenen Blöcke stehen bei den ausgelassenen Terminen', ausgelassen.filter((a) => a.grund.startsWith('Datum für')).map((a) => a.zahl), ['Block GKULISSEQ', 'Block GKULISSES'])
+  gleich('der Tag des Abrufs bleibt am Bestand', ladeCrDub().scrapedAt, '2026-12-21T05:00:00Z')
 }
 
-/** Ein Sammeldatum, das der gemerkte Wochentakt ablöst, behält seine Quelle und bekommt die Fundstelle dazu. */
+/** Ein Sammeldatum, das der gemerkte Wochentakt ablöst, behält seine Quelle und bekommt die Fundstelle dazu; der Beleg der Uhrzeit steht dahinter. */
 async function sammeldatum(): Promise<void> {
   const { legeTermineAn } = await import('./bau/09-4-4-termine.ts')
   const alt = { slug: 'kulisse', titleId: 900501, platform: 'crunchyroll', releaseType: 'batch', schedule: { firstEpisodeDate: '2026-04-04', lastEpisodeDate: '2026-04-04' }, sources: ['https://example.org/alt'] } as unknown as Release
-  const termin = { titleId: 900501, firstEpisodeDate: '2020-11-18', lastEpisodeDate: '2020-11-25', episodeCount: 2, rhythmus: 'weekly' as const, blockName: 'Block', datiert: 2, beobachtet: {}, tagQuellen: [`${ADRESSE}A.de.json.gz`] }
-  legeTermineAn([termin], { titles: new Map([[900501, { id: 900501, streams: [] } as unknown as Title]]), anisearch: {}, releases: [alt] })
-  gleich('Sammeldatum abgelöst: Tag und beide Quellen', [alt.schedule.firstEpisodeDate, alt.sources], ['2020-11-18', ['https://example.org/alt', `${ADRESSE}A.de.json.gz`]])
+  const termin = { titleId: 900501, firstEpisodeDate: '2020-11-18', lastEpisodeDate: '2020-11-25', episodeCount: 2, rhythmus: 'weekly' as const, blockName: 'Block', datiert: 2, beobachtet: {}, tagQuellen: [`${ADRESSE}A.de.json.gz`], zeitQuelle: 'https://example.org/woche' }
+  const releases = [alt]
+  const titles = new Map([900501, 900502].map((id) => [id, { id, titleEn: 'Kulisse', streams: [{ platform: 'crunchyroll', url: 'https://example.org/serie' }] } as unknown as Title]))
+  legeTermineAn([termin, { ...termin, titleId: 900502 }], { titles, anisearch: {}, releases })
+  gleich('Sammeldatum abgelöst: Tag, alte Quelle, Fundstelle, Beleg der Uhrzeit', [alt.schedule.firstEpisodeDate, alt.sources], ['2020-11-18', ['https://example.org/alt', `${ADRESSE}A.de.json.gz`, 'https://example.org/woche']])
+  gleich('neuer Termin: Seite, Fundstelle, Beleg der Uhrzeit', releases[1]?.sources, ['https://example.org/serie', `${ADRESSE}A.de.json.gz`, 'https://example.org/woche'])
 }
 
 /** Der ganze Abruf als Prozess: `fetch` antwortet wie Crunchyrolls CMS, geschrieben werden Bestand und Gedächtnis. */

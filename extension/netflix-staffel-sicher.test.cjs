@@ -233,6 +233,11 @@ async function verzoegert() {
   extras.run(`DURCHLAUF.folgen = DURCHLAUF.alleFolgen.filter((f) => f.seasonId === '698')`)
   await klick(extras)
   pruefe('vorher „Extras“ zu sehen: Staffel 2 bekommt trotzdem ihre eigenen Folgen', extras.posts.length === 12 && falsche(extras.posts).length === 0, [extras.posts.length, falsche(extras.posts).slice(0, 3)])
+  /* „Alle Folgen" zeigt erst nur Staffel 1 (der Rest lädt beim Scrollen): Ihre Liste ändert sich beim Wählen nicht, der Umweg klärt es. */
+  const eins = folgenVon(KAKEGURUI, [1]).map((f) => f.titel)
+  const zwei = folgenVon(KAKEGURUI, [2]).map((f) => f.titel)
+  const nurOben = await klick(await seite(KAKEGURUI, { menue: { verzug: 800, sichtbar: { [ALLE]: eins, [menueText(KAKEGURUI, 1)]: eins, [menueText(KAKEGURUI, 2)]: zwei } } }))
+  pruefe('„Alle Folgen anzeigen“ zeigt nur Staffel 1: beide Staffeln richtig, über einen Umweg', nurOben.posts.length === 24 && falsche(nurOben.posts).length === 0, [nurOben.posts.length, nurOben.gewaehlt])
   /* Zu langsam für die Geduld der Erweiterung: lieber nichts als die Staffel von vorher. */
   const lahm = await seite(KAKEGURUI, { kopf: 'Staffel 1', menue: { verzug: 60_000 } })
   lahm.run(`DURCHLAUF.folgen = DURCHLAUF.alleFolgen.filter((f) => f.seasonId === '698')`)
@@ -307,7 +312,15 @@ function nummerRegeln({ ziel, gruppe, A, B, C, MENUE }) {
   const erste = ziel({ eintrag: eine, gruppen: [A], folge: A, label: 'Staffel 1' })
   pruefe('… nicht, wenn das Feld „Staffel 1“ nennt', erste.staffel === 1 && erste.titelId === 5, erste)
   const fremd = ziel({ eintrag: null, gruppen: [A], folge: A, menue: [] })
-  pruefe('Titel ohne Eintrag und ohne Staffelauswahl: Meldung ohne Staffel erlaubt', fremd.staffel === null && fremd.unklar === false && fremd.titelId === null, fremd)
+  pruefe('Titel ohne Eintrag und ohne Staffelauswahl: Meldung ohne Staffel erlaubt', fremd.staffel === null && fremd.unklar === false && fremd.titelId === null && fremd.folgen === 12, fremd)
+  pruefe('… ebenso mit nur einem Menüeintrag, nicht mit zweien', ziel({ eintrag: null, gruppen: [A], folge: A, menue: [MENUE[0]] }).unklar === false && ziel({ eintrag: null, gruppen: [A], folge: A }).unklar === true)
+  const mitFilm = { titel: 'X', staffeln: [{ nr: 9, id: 8, folgen: 1, film: true }, { nr: 1, id: 5, folgen: 24, erste: 1 }] }
+  const nurFilm = { titel: 'X', staffeln: [mitFilm.staffeln[0]] }
+  const [neben, allen] = [mitFilm, nurFilm].map((e) => ziel({ eintrag: e, gruppen: [A], folge: A, menue: [] }))
+  pruefe('ein Film neben der Serie zählt nicht als Staffel, allein schon', neben.staffel === 1 && neben.titelId === 5 && allen.staffel === 9 && allen.titelId === 8, [neben, allen])
+  const PLAYER = [{ seq: 4, ids: [901000] }]
+  const vomPlayer = [[], PLAYER].map((liste) => ziel({ eintrag: eine, gruppen: [A], folge: A, menue: [], vomPlayer: liste }))
+  pruefe('eine eigene Staffel: nennt der Player seine Liste, gilt deren Nummer, eine leere Liste zählt nicht', vomPlayer[0].staffel === 1 && vomPlayer[0].ausKennung === false && vomPlayer[1].staffel === 4 && vomPlayer[1].ausKennung === true, vomPlayer)
 }
 
 /** 4b. Die Kennung des Titels, der Menüeintrag und die Staffelliste. */
@@ -330,12 +343,13 @@ function kennungRegeln({ w, ziel, MENUE }) {
   pruefe('Menüeintrag: nicht bei anderer Länge, ohne Folgenzahl schon', passt(2, 'b', 13) === false && passt(2, 'b', null) === true)
 
   const liste = (o) => ziel({ gesehen: [['a', 1], ['b', 2]], ...o }).staffeln
-  pruefe('Liste: nur vollständig', liste({}).length === 2 && liste({ gesehen: [['b', 2]] }) === null)
+  pruefe('Liste: nur vollständig, mit dem Namen aus dem Menü', liste({}).map((st) => st.name).join() === 'Staffel 1 (12 Folgen),Staffel 2 (12 Folgen)' && liste({ gesehen: [['b', 2]] }) === null)
+  pruefe('Liste: ohne Menü keine', liste({ menue: [] }) === null && liste({ menue: [MENUE[0]] }) === null)
   pruefe('Liste: nicht mit einem Eintrag ohne Nummer', liste({ menue: [...MENUE, { text: 'Extras', nr: null, folgen: 2 }] }) === null)
   pruefe('Liste: nicht, wenn eine Gruppe noch nicht ganz geladen ist', liste({ menue: [{ text: 'Staffel 1', nr: 1, folgen: 13 }, MENUE[1]] }) === null)
   const GESPEICHERT = [{ seq: 1, folgen: 12, ids: [901000] }, { seq: 2, folgen: 12, ids: [902000] }]
   const kurz = GESPEICHERT.slice(1)
-  pruefe('Liste: die gespeicherte des Players, wenn sie zum Menü passt', liste({ gespeichert: GESPEICHERT }) === GESPEICHERT && liste({ gespeichert: kurz }) !== kurz)
+  pruefe('Liste: die gespeicherte des Players, wenn sie zum Menü passt', liste({ gespeichert: GESPEICHERT }) === GESPEICHERT && liste({ gespeichert: kurz }) !== kurz && liste({ gespeichert: GESPEICHERT, menue: [] }) === GESPEICHERT)
 }
 
 /** 4c. Welche Gruppe auf der Seite zu sehen ist. */
@@ -346,12 +360,16 @@ function sichtRegeln({ w, A, B }) {
   }
   pruefe('zu sehen: drei Titel einer Gruppe genügen, zwei nicht', sichtbar('b 10, b 11, b 12') === 'b' && sichtbar('b 10, b 11') === null)
   pruefe('zu sehen: nichts, solange kein Titel dasteht', sichtbar('') === null && sichtbar('Staffel 2') === null)
-  const lang = (k) => [k, [1, 2, 3, 13].map((n) => ({ titel: `Kapitel ${k}${n}` }))]
+  const lang = (k) => [k, [{ titel: null }, ...[1, 2, 3, 13].map((n) => ({ titel: `Kapitel ${k}${n}` }))]]
   const G = [lang('x'), lang('y')]
   pruefe('zu sehen: genau eine Gruppe', sichtbar('Kapitel x1\nKapitel x2\nKapitel x3', G) === 'x' && sichtbar('Kapitel x1\nKapitel x2', G) === null)
   pruefe('zu sehen: zwei Gruppen, auch nur mit einem Titel, entscheiden nichts', sichtbar('Kapitel x1\nKapitel x2\nKapitel x3\nKapitel y1', G) === null)
   const mitProlog = G.map(([kennungG, folgenG]) => [kennungG, [...folgenG, { titel: 'Prolog' }]])
   pruefe('zu sehen: ein Titel, den beide Staffeln haben, zählt nicht mit', sichtbar('Prolog\nKapitel x1\nKapitel x2\nKapitel x3', mitProlog) === 'x')
+  pruefe('zu sehen: Titel bis drei Zeichen zählen nicht', sichtbar('Eis Tor Rad', [['k', ['Eis', 'Tor', 'Rad'].map((t) => ({ titel: t }))]]) === null)
+  const zeigt = (anzeige, text) => w.run(`zeigtEintrag(${JSON.stringify(anzeige)}, ${JSON.stringify(text)})`)
+  pruefe('Auswahlfeld: „Staffel 1“ nennt nicht „Staffel 12“', zeigt('Staffel 1', 'Staffel 1 (12 Folgen)') === true && zeigt('Staffel 1', 'Staffel 12 (9 Folgen)') === false)
+  pruefe('Auswahlfeld: benannte Staffel über den Wortlaut, leer nennt nichts', zeigt('Golden Wind', 'Golden Wind(39 Folgen)') === true && zeigt('Golden Wind', 'Stone Ocean (38 Folgen)') === false && zeigt('', 'Golden Wind(39 Folgen)') === false && zeigt(null, 'Golden Wind(39 Folgen)') === false)
   pruefe('zu sehen: „x1“ steht nicht in „x13“', sichtbar('Kapitel x13\nKapitel x13\nKapitel x2', G) === null)
   pruefe('zu sehen: eine kurze Gruppe braucht alle ihre Titel', sichtbar('Das Finale', [['k', [{ titel: 'Das Finale' }]], lang('y')]) === 'k')
 }

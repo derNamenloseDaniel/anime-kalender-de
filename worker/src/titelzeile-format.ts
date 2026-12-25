@@ -14,6 +14,8 @@ export const TITEL_ID_AB = 2_000_000_000
 const JE_TITEL = 10_000_000_000
 const JE_FASSUNG = 100_000_000
 const JE_STAFFEL = 100_000
+/** So viele Fassungen haben in der Id Platz (0..99). */
+const FASSUNGEN = JE_TITEL / JE_FASSUNG
 
 /**
  * Eine Folge: [staffel, nummer, folgentitel, gti, sprachen, vorhanden, ton_de, art, titel_id, gemeldet_am,
@@ -47,6 +49,8 @@ export type Eintrag = [
 /** Stellen im Eintrag, wo mehr als eine Zahl gelesen wird. */
 export const STAFFEL = 0
 export const NUMMER = 1
+const FOLGE = 2
+const GTI = 3
 export const AM = 9
 export const MELDUNG_UEBERNOMMEN = 10
 export const ROHFOLGE_UEBERNOMMEN = 11
@@ -78,8 +82,41 @@ export function ausId(id: number): { nr: number; fassung: number; staffel: numbe
   return { nr: Math.floor(rest / JE_TITEL), fassung: Math.floor(imTitel / JE_FASSUNG), staffel: Math.floor((imTitel % JE_FASSUNG) / JE_STAFFEL), nummer: imTitel % JE_STAFFEL }
 }
 
-/** Zwei Folgen sind dieselbe, wenn Staffel und Nummer gleich sind (beide auch leer). */
-export const gleicheFolge = (a: Eintrag, b: Eintrag) => a[STAFFEL] === b[STAFFEL] && a[NUMMER] === b[NUMMER]
+/** Gleiche Staffel und Nummer (beide auch leer). Ohne Staffel können das verschiedene Folgen sein, siehe `vorgaenger`. */
+const gleicheStelle = (a: Eintrag, b: Eintrag) => a[STAFFEL] === b[STAFFEL] && a[NUMMER] === b[NUMMER]
+
+/** Die Folgenkennung des Anbieters: `gti` der Rohfolge, sonst `folge`, wo sie eine reine Zahl ist (Netflix). */
+const kennungVon = (e: Eintrag): string | null => e[GTI] ?? (/^\d+$/.test(e[FOLGE] ?? '') ? e[FOLGE] : null)
+
+/**
+ * Der Eintrag, den `e` ersetzt; `undefined`: `e` ist eine weitere Folge. Mit Staffel entscheidet die Stelle. **Ohne Staffel
+ * dürfen sich zwei Folgen mit verschiedener Kennung nicht ersetzen** (25.12.2026: Netflix nannte keine Staffel mehr, und Staffel 2
+ * überschrieb Staffel 1 von „Kakegurui“). Fehlt eine der Kennungen, gilt die Folge als dieselbe wie bisher, außer es stehen
+ * schon mehrere da: Dann ist offen, welche gemeint ist, und keine wird ersetzt.
+ */
+export function vorgaenger(folgen: Eintrag[], e: Eintrag): Eintrag | undefined {
+  const gleiche = folgen.filter((x) => gleicheStelle(x, e))
+  if (e[STAFFEL] !== null) return gleiche[0]
+  const kennung = kennungVon(e)
+  const genau = gleiche.find((x) => kennungVon(x) === kennung)
+  if (genau) return genau
+  if (kennung === null) return gleiche.length === 1 ? gleiche[0] : undefined
+  return gleiche.find((x) => kennungVon(x) === null)
+}
+
+/**
+ * Die Fassung eines neuen oder geänderten Eintrags. Folgen ohne Staffel mit gleicher Nummer teilen sich die Stelle in der Id;
+ * nur die Fassung hält sie auseinander. Sie zählt deshalb über alle Einträge der Stelle weiter: Auch eine alte Id trifft so nie
+ * eine andere Folge. Hundert Einträge an einer Stelle passen nicht in die Id: lieber ein Fehler als zwei Folgen mit einer Id.
+ */
+function naechsteFassung(folgen: Eintrag[], e: Eintrag): number {
+  const belegt = folgen.filter((x) => gleicheStelle(x, e)).map((x) => x[FASSUNG])
+  if (!belegt.length) return 0
+  if (belegt.length >= FASSUNGEN) throw new Error('Titelzeile: zu viele Folgen ohne Staffel mit derselben Nummer')
+  let fassung = (Math.max(...belegt) + 1) % FASSUNGEN
+  while (belegt.includes(fassung)) fassung = (fassung + 1) % FASSUNGEN
+  return fassung
+}
 
 /** Gleicher Inhalt: alles bis auf Zeitpunkt, Abhak-Marken und Fassung. */
 export function gleicherInhalt(a: Eintrag, b: Eintrag): boolean {
@@ -176,12 +213,12 @@ export function setzeEin(
   eintrag: Eintrag,
   kopf: Pick<TitelDaten, 's' | 't' | 'st'>,
 ): { daten: TitelDaten; art: Aenderung; kopfNeu: boolean; vorher: Eintrag | undefined } {
-  const vorher = alt.f.find((e) => gleicheFolge(e, eintrag))
+  const vorher = vorgaenger(alt.f, eintrag)
   /* Eine Meldung ohne Staffelstruktur oder Titel (Gebietssperre) lässt den bekannten Kopf stehen. */
   const neuerKopf = { s: kopf.s ?? alt.s, t: kopf.t ?? alt.t, st: kopf.st ?? alt.st }
   const kopfNeu = JSON.stringify([alt.s, alt.t, alt.st]) !== JSON.stringify([neuerKopf.s, neuerKopf.t, neuerKopf.st])
   const art: Aenderung = !vorher ? 'neu' : gleicherInhalt(vorher, eintrag) ? 'gleich' : 'geaendert'
-  if (vorher && art === 'geaendert') eintrag[FASSUNG] = (vorher[FASSUNG] + 1) % 100
-  const f = art === 'gleich' ? alt.f : [...alt.f.filter((e) => !gleicheFolge(e, eintrag)), eintrag]
+  if (art !== 'gleich') eintrag[FASSUNG] = naechsteFassung(alt.f, eintrag)
+  const f = art === 'gleich' ? alt.f : [...alt.f.filter((e) => e !== vorher), eintrag]
   return { daten: { ...neuerKopf, f }, art, kopfNeu, vorher }
 }

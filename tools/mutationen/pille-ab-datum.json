@@ -3326,13 +3326,13 @@
     ]
   },
     {
-    "name": "web/src/components/detail/pille.tsx:185 ?: Zweige vertauscht",
+    "name": "web/src/components/detail/pille.tsx:186 ?: Zweige vertauscht",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "art === 'belegt' || art === 'jwDeutsch' ? belegArt(art, beleg) : undefined",
         "ersetze": "art === 'belegt' || art === 'jwDeutsch' ? undefined : belegArt(art, beleg)",
-        "zeile": 185
+        "zeile": 186
       }
     ],
     "tests": [
@@ -3346,13 +3346,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille.tsx:185 || → &&",
+    "name": "web/src/components/detail/pille.tsx:186 || → &&",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "art === 'belegt' || art === 'jwDeutsch'",
         "ersetze": "art === 'belegt' && art === 'jwDeutsch'",
-        "zeile": 185
+        "zeile": 186
       }
     ],
     "tests": [
@@ -3366,13 +3366,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille.tsx:185 === → !==",
+    "name": "web/src/components/detail/pille.tsx:186 === → !==",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "art === 'belegt'",
         "ersetze": "art !== 'belegt'",
-        "zeile": 185
+        "zeile": 186
       }
     ],
     "tests": [
@@ -3386,13 +3386,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille.tsx:185 === → !==",
+    "name": "web/src/components/detail/pille.tsx:186 === → !==",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "art === 'jwDeutsch'",
         "ersetze": "art !== 'jwDeutsch'",
-        "zeile": 185
+        "zeile": 186
       }
     ],
     "tests": [
@@ -3406,13 +3406,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille.tsx:185 Argumente getauscht belegArt",
+    "name": "web/src/components/detail/pille.tsx:186 Argumente getauscht belegArt",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "belegArt(art, beleg)",
         "ersetze": "belegArt(beleg, art)",
-        "zeile": 185
+        "zeile": 186
       }
     ],
     "tests": [
@@ -3426,13 +3426,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille.tsx:185 Parameter am Aufrufort entfernt belegArt (1. von 2)",
+    "name": "web/src/components/detail/pille.tsx:186 Parameter am Aufrufort entfernt belegArt (1. von 2)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "belegArt(art, beleg)",
         "ersetze": "belegArt(beleg)",
-        "zeile": 185
+        "zeile": 186
       }
     ],
     "tests": [
@@ -3446,13 +3446,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille.tsx:185 Parameter am Aufrufort entfernt belegArt (2. von 2)",
+    "name": "web/src/components/detail/pille.tsx:186 Parameter am Aufrufort entfernt belegArt (2. von 2)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "belegArt(art, beleg)",
         "ersetze": "belegArt(art)",
-        "zeile": 185
+        "zeile": 186
       }
     ],
     "tests": [
@@ -3466,13 +3466,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille.tsx:185 Argument → Nachbar belegArt (1. durch 2.)",
+    "name": "web/src/components/detail/pille.tsx:186 Argument → Nachbar belegArt (1. durch 2.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "belegArt(art, beleg)",
         "ersetze": "belegArt(beleg, beleg)",
-        "zeile": 185
+        "zeile": 186
       }
     ],
     "tests": [
@@ -3486,13 +3486,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille.tsx:185 Argument → Nachbar belegArt (2. durch 1.)",
+    "name": "web/src/components/detail/pille.tsx:186 Argument → Nachbar belegArt (2. durch 1.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "belegArt(art, beleg)",
         "ersetze": "belegArt(art, art)",
-        "zeile": 185
+        "zeile": 186
       }
     ],
     "tests": [
@@ -5642,13 +5642,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille.tsx:229 Legendensatz entfernt",
+    "name": "web/src/components/detail/pille.tsx:230 Legendensatz entfernt",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "ohneAngabe ? t('detail.legendeOhneAngabe') : ''",
         "ersetze": "''",
-        "zeile": 229
+        "zeile": 230
       }
     ],
     "tests": [

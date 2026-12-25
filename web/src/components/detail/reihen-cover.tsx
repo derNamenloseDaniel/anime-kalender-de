@@ -136,7 +136,7 @@ export function ReihenCover(p: CoverProps) {
       ) : (
         beschriftung
       )}
-      <span className="truncate text-t5 text-ak-leise">{p.angaben}</span>
+      <span className="line-clamp-2 text-t5 text-ak-leise">{p.angaben}</span>
     </button>
   )
 }

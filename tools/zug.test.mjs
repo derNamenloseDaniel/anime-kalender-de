@@ -423,7 +423,7 @@ for (const p of ['public/data/titles.json', 'public/og/x.png', 'daniel-zum-abarb
 for (const p of ['web/src/x.ts', 'tools/zug.mjs', 'pipeline/build.ts', '.github/workflows/zug-fahrt.yml', 'tools/umfang-grenzen.json', 'tools/design-klassen-grenzen.json', 'extension/manifest.json', 'extension/offene-amazon.js', 'data/dub-confirmed.yaml', 'data/synchro-ankuendigungen.yaml', 'data/curated/a.yaml', 'data/patchnotes/a.yaml', 'data/kanal-seiten.json', 'data/curated-ids.json', 'data/justwatch-handpruefung.json', 'data/youtube-kauf.json.bak', 'data/adn-raw.json', 'data/neu-sammler.json', 'xdata/youtube-kauf.json', 'daniel-zum-abarbeiten/stand.md', 'public/data', 'data/x-raw', 'pipeline/data/x-raw/a.ts']) {
   pruefe(`istDatenAppPfad: ${p} → nein`, istDatenAppPfad(p) === false)
 }
-pruefe('DATEN_APP_DATEIEN: 109 Dateien unter data/ und 3 Wache-Dateien, keine außerhalb', DATEN_APP_DATEIEN.size === 112 && [...DATEN_APP_DATEIEN].filter((d) => d.startsWith('data/')).length === 109 && [...DATEN_APP_DATEIEN].every((d) => /^(data\/[a-z0-9-]+\.jsonl?|daniel-zum-abarbeiten\/00-[A-Za-z-]+\.md)$/.test(d)), DATEN_APP_DATEIEN.size)
+pruefe('DATEN_APP_DATEIEN: 110 Dateien unter data/ und 3 Wache-Dateien, keine außerhalb', DATEN_APP_DATEIEN.size === 113 && [...DATEN_APP_DATEIEN].filter((d) => d.startsWith('data/')).length === 110 && [...DATEN_APP_DATEIEN].every((d) => /^(data\/[a-z0-9-]+\.jsonl?|daniel-zum-abarbeiten\/00-[A-Za-z-]+\.md)$/.test(d)), DATEN_APP_DATEIEN.size)
 pruefe('DATEN_APP_ORDNER: genau die fünf Ordner', gleich(DATEN_APP_ORDNER, ['public/data/', 'public/og/', 'daniel-zum-abarbeiten/listen/', ['daniel-zum-abarbeiten', 'archiv', 'wache-auswertung/'].join('/'), 'data/proposals/']))
 
 const KOPF = 'k'.repeat(40)

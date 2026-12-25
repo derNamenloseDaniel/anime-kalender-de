@@ -32,7 +32,7 @@ pruefe(
 )
 pruefe(
   'und bei der Staffelstruktur ebenso',
-  quelle.includes('staffeln: stand.reihe && String(stand.reihe) === String(reihe) ? welt.ohneKennungen(stand.staffeln) : null'),
+  quelle.includes('staffeln: welt.ohneKennungen((stand.reihe && String(stand.reihe) === String(reihe) ? stand.staffeln : null) ?? ziel.staffeln)'),
 )
 
 /* Der Durchgang: dieselbe Frage gegen die gemeinte Reihe, die aus der Adresse kommt. */
@@ -41,7 +41,7 @@ pruefe(
   'der Durchgang vergleicht mit `gemeinteReihe()`',
   quelle.includes('akNetflixDurchlaufDaten(folge, echte, deutsch, { reihe: gemeinteReihe(),') &&
     durchlaufModul.includes('const standGilt = stand.reihe && String(stand.reihe) === String(reihe)') &&
-    durchlaufModul.includes('staffeln: standGilt ? welt.ohneKennungen(stand.staffeln) : null'),
+    durchlaufModul.includes('staffeln: welt.ohneKennungen((standGilt ? stand.staffeln : null) ?? ziel.staffeln)'),
 )
 pruefe(
   'und meldet den Titel nur aus dem eigenen Stand',

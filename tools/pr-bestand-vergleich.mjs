@@ -192,13 +192,13 @@ async function ohneTitelPruefen(wurzel, liste, basisRot) {
   }
 }
 
-/** Adressen und Namen je Titel aus dem ersten Bau: gelesen, bevor der Neubau ohne die Titel `public/data` überschreibt. */
+/** Adressen, Namen und aniSearch-Seite je Titel aus dem ersten Bau (auch der hinter dem Toggle): gelesen, bevor der Neubau ohne die Titel `public/data` überschreibt. */
 function kennzeichenLeser(wurzel) {
   const lies = (datei) => {
     const pfad = join(wurzel, 'public/data', datei)
     return existsSync(pfad) ? JSON.parse(readFileSync(pfad, 'utf8')) : []
   }
-  const [titles, releases] = [[...lies('titles.json'), ...lies('cartoons.json')], lies('releases.json')]
+  const [titles, releases] = [['ohne-synchro.json', 'titles.json', 'cartoons.json'].flatMap(lies), lies('releases.json')]
   return (id) => kennzeichenDesTitels(id, titles, releases)
 }
 

@@ -879,7 +879,8 @@
     ],
     "tests": [
       "npx tsx pipeline/check-animationsfilm.ts"
-    ]
+    ],
+    "gleichwertig": "Die Stimmenzahl wird nur gegen 5 und 100 verglichen; 0 und 1 liegen unter beiden Grenzen."
   },
   {
     "name": "pipeline/lib/animationsfilm.ts:32 && → ||",
@@ -1243,7 +1244,8 @@
     ],
     "tests": [
       "npx tsx pipeline/check-animationsfilm.ts"
-    ]
+    ],
+    "gleichwertig": "Ohne die Zeile endet die Funktion ebenfalls mit undefined."
   },
   {
     "name": "pipeline/lib/animationsfilm.ts:41 Anweisung → if (false)",

@@ -4,6 +4,8 @@
  */
 import { readJson } from './lib/util.ts'
 import { meldeTitel } from './lib/quarantaene.ts'
+import { ohneTote } from './lib/cartoon-aufnahme.ts'
+import type { CartoonEintrag } from './lib/cartoons.ts'
 import { hatDeutschenAnbieter, verworfenWeil } from './lib/animationsfilm.ts'
 import { animeFilmIndex } from './lib/animationsfilm-zwilling.ts'
 import { FILM_DATEI, type FilmRoh } from './lib/animationsfilm-roh.ts'
@@ -16,7 +18,7 @@ const BELIEBT_AB = 1000
 
 const roh = readJson<Record<string, FilmRoh>>(FILM_DATEI, {})
 const filme = Object.entries(roh)
-const serien = new Set(Object.keys(readJson<Record<string, unknown>>('data/cartoons.json', {})))
+const serien = new Set(Object.keys(ohneTote(readJson<Record<string, CartoonEintrag>>('data/cartoons.json', {}))))
 const titel = [...readJson<Title[]>('public/data/titles.json', []), ...readJson<Title[]>('public/data/ohne-synchro.json', [])]
 const anime = animeFilmIndex(titel, readJson('data/tmdb-titles.json', {}))
 

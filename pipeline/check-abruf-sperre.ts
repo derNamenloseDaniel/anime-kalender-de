@@ -5,7 +5,7 @@
  * Ohne Schalter und außerhalb von GitHub Actions: Exit ungleich 0, kein Abruf, der Satz nennt den richtigen Aufruf.
  * Mit Schalter oder in Actions: es wird abgerufen. Die npm-Skripte setzen den Schalter.
  */
-import { spawnSync } from 'node:child_process'
+import { spawn } from 'node:child_process'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
@@ -48,7 +48,7 @@ const FAELLE: Fall[] = [
 ]
 
 /** Ein Start in frischer Kulisse; `actions` setzt GITHUB_ACTIONS (undefined: nicht gesetzt). */
-function starte(fall: Fall, extra: string[], actions?: string): { status: number | null; aus: string; abrufe: number } {
+async function starte(fall: Fall, extra: string[], actions?: string): Promise<{ status: number | null; aus: string; abrufe: number }> {
   const tmp = mkdtempSync(join(tmpdir(), 'abruf-sperre-'))
   try {
     mkdirSync(join(tmp, 'data'), { recursive: true })
@@ -72,15 +72,18 @@ globalThis.fetch = async (url) => {
     if (actions !== undefined) env.GITHUB_ACTIONS = actions
     const tsx = pathToFileURL(join(wurzel, 'node_modules/tsx/dist/esm/index.mjs')).href
     const lader = fall.skript.endsWith('.ts') ? ['--import', tsx] : []
-    const r = spawnSync(process.execPath, [...lader, '--import', pathToFileURL(stub).href, join(wurzel, 'pipeline', fall.skript), ...(fall.args ?? []), ...extra], {
+    const kind = spawn(process.execPath, [...lader, '--import', pathToFileURL(stub).href, join(wurzel, 'pipeline', fall.skript), ...(fall.args ?? []), ...extra], {
       cwd: tmp,
       env,
-      encoding: 'utf8',
       windowsHide: true,
       timeout: 60_000,
     })
+    let ausgabe = ''
+    kind.stdout.on('data', (d) => (ausgabe += d))
+    kind.stderr.on('data', (d) => (ausgabe += d))
+    const status = await new Promise<number | null>((fertig) => kind.on('close', fertig))
     const abrufe = existsSync(protokoll) ? readFileSync(protokoll, 'utf8').split('\n').filter(Boolean).length : 0
-    return { status: r.status, aus: `${r.stdout}${r.stderr}`.slice(-600), abrufe }
+    return { status, aus: ausgabe.slice(-600), abrufe }
   } finally {
     rmSync(tmp, { recursive: true, force: true })
   }
@@ -88,21 +91,24 @@ globalThis.fetch = async (url) => {
 
 const npmSkripte = (JSON.parse(readFileSync(join(wurzel, 'package.json'), 'utf8')) as { scripts: Record<string, string> }).scripts
 
-for (const fall of FAELLE) {
-  for (const [wie, actions] of [['ohne alles', undefined], ['GITHUB_ACTIONS=false', 'false']] as const) {
-    const zu = starte(fall, [], actions)
-    pruefe(`${fall.skript} ${wie}: kein Abruf`, zu.abrufe === 0, `${zu.abrufe} Abrufe`)
-    pruefe(`${fall.skript} ${wie}: Exit ungleich 0`, zu.status !== 0 && zu.status !== null, `Status ${zu.status}`)
-    pruefe(`${fall.skript} ${wie}: nennt den Aufruf`, zu.aus.includes(`"${fall.aufruf}"`), zu.aus)
-  }
-  const schalter = starte(fall, ['--abrufen'])
+/** Die Starts sind unabhängig (je eigene Kulisse): je Fall gleichzeitig, das hält den Lauf kurz. */
+async function pruefeFall(fall: Fall): Promise<void> {
+  const gesperrt = [['ohne alles', undefined], ['GITHUB_ACTIONS=false', 'false']] as const
+  const [schalter, actions, ...zu] = await Promise.all([starte(fall, ['--abrufen']), starte(fall, [], 'true'), ...gesperrt.map(([, a]) => starte(fall, [], a))])
+  zu.forEach((z, i) => {
+    const wie = gesperrt[i]![0]
+    pruefe(`${fall.skript} ${wie}: kein Abruf`, z.abrufe === 0, `${z.abrufe} Abrufe`)
+    pruefe(`${fall.skript} ${wie}: Exit ungleich 0`, z.status !== 0 && z.status !== null, `Status ${z.status}`)
+    pruefe(`${fall.skript} ${wie}: nennt den Aufruf`, z.aus.includes(`"${fall.aufruf}"`), z.aus)
+  })
   pruefe(`${fall.skript} mit --abrufen: ruft ab`, schalter.abrufe > 0, schalter.aus)
-  const actions = starte(fall, [], 'true')
   pruefe(`${fall.skript} in GitHub Actions: ruft ab`, actions.abrufe > 0, actions.aus)
   if (fall.npm) pruefe(`package.json ${fall.npm} setzt --abrufen`, new RegExp(`pipeline/${fall.skript.replace('.', '\\.')} --abrufen$`).test(npmSkripte[fall.npm] ?? ''), npmSkripte[fall.npm])
 }
+
+for (const fall of FAELLE) await pruefeFall(fall)
 /* Bei der Disc-Übersicht ist auch --holen ein ausdrücklicher Schalter. */
-const holen = starte(FAELLE[4]!, ['--holen'])
+const holen = await starte(FAELLE[4]!, ['--holen'])
 pruefe('check-disc-uebersicht.ts mit --holen: ruft ab', holen.abrufe > 0, holen.aus)
 
 if (fehler.length) {

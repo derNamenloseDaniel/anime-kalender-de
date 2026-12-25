@@ -551,10 +551,10 @@ pipeline/check-katalog-release.ts
 pipeline/check-katalogstart-kasten.ts
 pipeline/check-katalogstart-tag.ts
 pipeline/check-kein-weg-trotz-quelle.ts
-pipeline/check-kern-angebot-seit-lauf.ts
 pipeline/check-kern-angebot-seit-verdrahtung.ts
-pipeline/check-kern-angebot-seit.ts
 pipeline/check-kern-erwartet.ts
+pipeline/check-kern-gleich.ts
+pipeline/check-kern-gleich-bau.ts
 pipeline/check-kino-zuletzt.ts
 pipeline/check-kopf-bild-lcp.ts
 pipeline/check-kopf-menue.ts
@@ -717,6 +717,7 @@ pipeline/check-panel-disc-doppel.ts
 pipeline/check-panel-eigenes-werk.ts
 pipeline/check-panel-reihe-abruf.ts
 pipeline/check-panel-reihenfolge.ts
+pipeline/check-panel-platz.ts
 pipeline/check-panel-titel-nachgeladen.ts
 pipeline/check-paramount.ts
 pipeline/check-patchnotes-fassung.ts

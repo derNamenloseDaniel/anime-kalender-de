@@ -1,6 +1,6 @@
 import { type Title } from '@shared/types.ts'
 import { AufklappKopf } from './aufklapp-kopf.tsx'
-import { useLang } from '../../lib/i18n.tsx'
+import { useLang, type Translate } from '../../lib/i18n.tsx'
 import { kuerzungsHinweis } from '../../lib/titel-bei-kuerzung.ts'
 import { useState, Fragment, useEffect, useRef, useMemo } from 'react'
 import { eindeutschenStaffel, anzeigeName } from '@shared/titles.ts'
@@ -26,16 +26,7 @@ import { Tooltip } from '../ui.tsx'
 export function WeitereTitel({ title }: { title: Title }) {
   const { t } = useLang()
   const [offen, setOffen] = useState(false)
-
-  const gezeigt = title.titleDe ?? title.titleEn ?? title.titleRomaji
-  const weitere: { label: string; wert: string }[] = []
-  if (title.titleRomaji && title.titleRomaji !== gezeigt) {
-    weitere.push({ label: t('detail.titleRomaji'), wert: eindeutschenStaffel(title.titleRomaji) })
-  }
-  if (title.titleEn && title.titleEn !== gezeigt) {
-    weitere.push({ label: t('detail.titleEn'), wert: title.titleEn })
-  }
-  if (title.titleNative) weitere.push({ label: t('detail.titleNative'), wert: title.titleNative })
+  const weitere = weitereSchreibweisen(title, t)
   if (!weitere.length) return null
 
   return (
@@ -59,6 +50,20 @@ export function WeitereTitel({ title }: { title: Title }) {
       )}
     </>
   )
+}
+
+/** Die weiteren Schreibweisen (Umschrift, Englisch, Original), ohne die im Kopf gezeigte. */
+export function weitereSchreibweisen(title: Title, t: Translate): { label: string; wert: string }[] {
+  const gezeigt = title.titleDe ?? title.titleEn ?? title.titleRomaji
+  const weitere: { label: string; wert: string }[] = []
+  if (title.titleRomaji && title.titleRomaji !== gezeigt) {
+    weitere.push({ label: t('detail.titleRomaji'), wert: eindeutschenStaffel(title.titleRomaji) })
+  }
+  if (title.titleEn && title.titleEn !== gezeigt) {
+    weitere.push({ label: t('detail.titleEn'), wert: title.titleEn })
+  }
+  if (title.titleNative) weitere.push({ label: t('detail.titleNative'), wert: title.titleNative })
+  return weitere
 }
 
 /**

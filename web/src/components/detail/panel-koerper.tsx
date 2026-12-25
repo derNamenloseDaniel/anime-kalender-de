@@ -16,6 +16,8 @@ import type { useReiheZustand } from './panel-reihe-zustand.ts'
 import type { useReihenWechsel, useDiscAusgaben } from './panel-laden.ts'
 import type { usePanelSynopse } from './panel-synopse.ts'
 import { KEYWORD_PREVIEW } from './hilfen.tsx'
+import { fragtKinoZuletzt } from './kino-zuletzt.ts'
+import { ruheKlasse, usePanelRuhe } from './panel-ruhe.ts'
 import type { DetailPanelProps } from './panel-props.ts'
 
 interface PanelKoerperProps extends Pick<DetailPanelProps, 'data' | 'favorites' | 'onToggleFavorite' | 'onFilterBy' | 'onOpenTitle'> {
@@ -45,9 +47,9 @@ function legendeVon(p: PanelKoerperProps, t: Translate): string | undefined {
 
 /** Alles unter der Bühne des Detail-Panels: Antwortkasten, Handlung, Reihe, Termine, Eckdaten, Quellen. */
 export function PanelKoerper(p: PanelKoerperProps) {
-  const { t, tGenre, tKeyword } = useLang()
-  const { title, today, jetzt, releases, favorites, verbindung, onToggleFavorite, onFilterBy, a, s } = p
-  const keywords = s.allKeywords ? title.keywords : title.keywords.slice(0, KEYWORD_PREVIEW)
+  const { t } = useLang()
+  const ruhe = usePanelRuhe(p.title, fragtKinoZuletzt(p.a.antwort))
+  const { title, today, jetzt, releases, favorites, verbindung, onToggleFavorite, a, s } = p
   return (
     <div className="relative flex flex-col gap-3 px-4 pb-8">
       {/* Antwortzeile: erster Block nach der Bühne; der Kino-Banner trägt die Auskunft, dann schweigt der Kasten (design-regeln/detail-panel-reihenfolge-der-abschnitte-und-ihre-gruende-23.md, „Detail-Panel“). */}
@@ -82,6 +84,7 @@ export function PanelKoerper(p: PanelKoerperProps) {
         title={title}
         antwort={a.antwort}
         favorites={favorites}
+        ruhe={ruhe}
         handlung={<HandlungAbschnitt plot={p.plot} t={t} plotOffen={s.plotOffen} setPlotOffen={s.setPlotOffen} />}
         reihe={
           <ReihenListe
@@ -99,6 +102,20 @@ export function PanelKoerper(p: PanelKoerperProps) {
         }
       />
       {/* Reihenfolge der Abschnitte und ihre Gründe (Bedingungsblöcke sichtbar schließen, Termine nur bei Bevorstehendem): design-regeln/detail-panel-reihenfolge-der-abschnitte-und-ihre-gruende-23.md, „Detail-Panel“. */}
+      <div className={ruheKlasse(ruhe, 'alles')}>
+        <UnterDerReihe {...p} />
+      </div>
+    </div>
+  )
+}
+
+/** Die Abschnitte unter der Reihe: Meldungen, Eckdaten, Stimmen, Schlagworte, Ähnliche, Quellen. */
+function UnterDerReihe(p: PanelKoerperProps) {
+  const { t, tGenre, tKeyword } = useLang()
+  const { title, releases, onFilterBy, s } = p
+  const keywords = s.allKeywords ? title.keywords : title.keywords.slice(0, KEYWORD_PREVIEW)
+  return (
+    <>
       <TermineAbschnitt releases={releases} title={title} />
       <EckdatenAbschnitt
         title={title}
@@ -120,6 +137,6 @@ export function PanelKoerper(p: PanelKoerperProps) {
       />
       <AehnlicheTitel title={title} data={p.data} onOpenTitle={p.onOpenTitle} />
       <Quellenuebersicht title={title} releases={releases} asZiel={p.asZiel} legende={legendeVon(p, t)} />
-    </div>
+    </>
   )
 }

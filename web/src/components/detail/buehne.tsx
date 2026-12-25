@@ -3,8 +3,8 @@ import { anzeigeName } from '@shared/titles.ts'
 import { titelartVon } from '@shared/titelart.ts'
 import { TrailerKino } from './kino.tsx'
 import { fskAngabeVon, metaVon, unterzeileVon } from './kopf-texte.ts'
-import { Tooltip } from '../ui.tsx'
-import { WeitereTitel } from './weitere.tsx'
+import { teilnameKommt } from './kopf-platz.tsx'
+import { KopfText } from './kopf-text.tsx'
 import { Flaggen } from './flaggen.tsx'
 import type { Verweis } from './verweise.ts'
 import { PanelAktionen } from './aktionen.tsx'
@@ -17,7 +17,7 @@ import type { Translate } from '../../lib/i18n.tsx'
  * unscharfe Cover), darauf ✕ und die Flaggen; darunter das ganze Poster als Karte, die in das Banner ragt, und der Name daneben.
  * Merken, Teilen, Ausblenden stehen als Reihe darunter. Ein Klick aufs Banner öffnet das Banner, einer aufs Poster das Cover groß.
  */
-export function PanelBuehne({ reihenName, teilName, reihenTeile, buehnenBild, grossBild, title, onToggleHidden, favorites, onToggleFavorite, onClose, t, folgenImKasten, eigenerTeil, kinoRelease, asZiel, weitereVerweise }: {
+export function PanelBuehne({ reihenName, teilName, reihenTeile, buehnenBild, grossBild, title, onToggleHidden, favorites, onToggleFavorite, onClose, t, folgenImKasten, eigenerTeil, kinoRelease, asZiel, weitereVerweise, reiheGeladen = false }: {
   reihenName: string
   teilName: string
   reihenTeile: FranchiseMember[]
@@ -35,6 +35,8 @@ export function PanelBuehne({ reihenName, teilName, reihenTeile, buehnenBild, gr
   asZiel?: string
   /** aniSearch-Absprünge der anderen Teile einer Anbieter-Staffel (`weitereAnisearchVerweise`). */
   weitereVerweise?: Verweis[]
+  /** Die Reihe aus `franchises.json` ist da (vorher kennt `reihenTeile` nur, was der Kalender geladen hat). */
+  reiheGeladen?: boolean
 }) {
   const teil = reihenTeile.length > 1 && teilName !== reihenName ? teilName : undefined
   const unter = unterzeileVon(title, teil, folgenImKasten, t)
@@ -56,25 +58,7 @@ export function PanelBuehne({ reihenName, teilName, reihenTeile, buehnenBild, gr
       <CoverMaximieren bild={buehnenBild} banner={title.bannerImage} gross={grossBild} titel={anzeigeName(title)} />
       <div data-kopfblock className="pointer-events-none relative z-10 -mt-[72px] grid shrink-0 grid-cols-[120px_1fr] gap-3 px-4 pb-3 min-[512px]:-mt-[84px] min-[512px]:grid-cols-[140px_1fr]">
         <Posterkarte bild={buehnenBild} art={titelartVon(title)} onClick={beiCoverKlick} />
-        <div className="min-w-0 pt-[80px] min-[512px]:pt-[92px] [&>*]:pointer-events-auto">
-          <Tooltip text={reihenName} seite="unten" fuellend ohneTabHalt>
-            <h2 className="line-clamp-2 min-w-0 text-t1 font-bold text-ak-text">
-              {reihenName}
-            </h2>
-          </Tooltip>
-          {(unter || fsk) && (
-            <p className="mt-1 text-t3 text-ak-leise">
-              {unter}
-              {unter && fsk ? ' · ' : ''}
-              {/* Wirksame Fläche 24 px (WCAG 2.5.8): darunter steht erst die Metazeile, kein anderes Ziel im 24-px-Kreis. */}
-              {fsk && (fsk.hinweis ? <Tooltip text={fsk.hinweis} unterstrichen>{fsk.text}</Tooltip> : fsk.text)}
-            </p>
-          )}
-          <div className="mt-1 text-t4 text-ak-leise">
-            {meta ? `${meta} · ` : ''}
-            <WeitereTitel title={title} />
-          </div>
-        </div>
+        <KopfText title={title} name={reihenName} unter={unter} fsk={fsk} meta={meta} unterzeileKommt={teilnameKommt(title, reiheGeladen)} />
       </div>
       <PanelAktionen
         title={title}

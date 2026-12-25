@@ -8,8 +8,8 @@
  * geschrieben vom Dub-Schritt), dann der Rest in aufsteigender Kennung (`/v1/anime/titles`). Zehn Kennungen je Abruf, alle 5 Sekunden, **nur mit Token**; `--limit` begrenzt die Zahl der Kennungen je Lauf (Standard 400).
  *
  * **Musikvideos, Werbespots und Sonstiges ohne Synchro und ohne deutschen Anbieter bleiben ebenfalls draußen** (`istUnnoetig`).
- * **Hentai bleibt draußen** (Kennzeichen 18+ am Cover, Hauptgenre Hentai oder das Schlagwort „Keine Jugendfreigabe"); die Kennungen stehen in
- * `data/anisearch-eintraege-ausgelassen.json`, damit sie nicht wieder geholt werden. Cover und Bild-Adressen übernehmen wir nicht
+ * **Hentai bleibt draußen** (`lib/hentai.ts`: aniSearch Hauptgenre oder Schlagwort „Hentai", oder AniList-Genre „Hentai" zur selben MAL-Kennung). Alles Ausgelassene steht
+ * mit Grund in `data/anisearch-eintraege-ausgelassen.json`, damit es nicht wieder geholt wird. „Keine Jugendfreigabe" sperrt nicht mehr, sie setzt nur den Vermerk `a18`. Cover und Bild-Adressen übernehmen wir nicht
  * (nicht zur Weitergabe freigegeben).
  *
  * Aufruf: `npx tsx pipeline/fetch-anisearch-eintraege.ts [--limit N]`
@@ -18,7 +18,8 @@ import { existsSync, readFileSync } from 'node:fs'
 import { log, readJson, sleep, warn, writeJson } from './lib/util.ts'
 import { recordSource } from './lib/health.ts'
 import { ANISEARCH_ID_BASIS } from './bau/anisearch-titel.ts'
-import { istHentaiAniSearch } from './lib/hentai.ts'
+import { AUSGELASSEN, istHentaiAniList, istHentaiAniSearch, type Ausgelassen, type AuslassGrund } from './lib/hentai.ts'
+import { mediaByMalIds } from './lib/anilist.ts'
 
 const LIMIT = Number(process.argv[process.argv.indexOf('--limit') + 1]) || 400
 const GEHEIM = 'C:/code/ai/ai helper files/my_secrets.md'
@@ -77,6 +78,58 @@ export function beziehungen(r: Pick<Roh, 'related'>): Record<string, string> | u
   return Object.keys(raus).length ? raus : undefined
 }
 
+/** „Keine Jugendfreigabe" bzw. 18er-Kennzeichen am Cover: kein Ausschluss, aber das Bild wird erst angesehen (`lib/ab18-bild.ts`). */
+export const istAb18AniSearch = (r: Pick<Roh, 'cover' | 'genres'>): boolean => r.cover?.nsfw === 18 || (r.genres?.tags ?? []).includes('Keine Jugendfreigabe')
+
+/** Warum ein neuer Eintrag draußen bleibt; `undefined`: er wird geführt. `anilistHentai` sind die MAL-Kennungen mit AniList-Genre „Hentai". */
+export function auslassGrund(r: Roh, anilistHentai: ReadonlySet<number>): AuslassGrund | undefined {
+  if (istHentaiAniSearch(r)) return 'hentai'
+  const mal = r.external_ids?.myanimelist
+  if (mal && anilistHentai.has(mal)) return 'hentai-anilist'
+  return istUnnoetig(r) ? 'unnoetig' : undefined
+}
+
+/** Was AniList zu MAL-Kennungen sagt: welche es als Hentai führt und welche als `isAdult`. */
+export type AnilistUrteil = { hentai: Set<number>; ab18: Set<number> }
+
+/** AniList zu den MAL-Kennungen der Antwort; `undefined`, wenn AniList nicht antwortet (Nichtauskunft ist kein Befund). */
+export async function anilistUrteilZu(rohe: Roh[], holeMedien = mediaByMalIds): Promise<AnilistUrteil | undefined> {
+  const mals = rohe.flatMap((r) => (r.external_ids?.myanimelist && !istHentaiAniSearch(r) && !istUnnoetig(r) ? [r.external_ids.myanimelist] : []))
+  try {
+    const medien = [...(mals.length ? await holeMedien(mals, undefined, true) : [])]
+    return { hentai: new Set(medien.filter(([, m]) => istHentaiAniList(m)).map(([mal]) => mal)), ab18: new Set(medien.filter(([, m]) => m.isAdult).map(([mal]) => mal)) }
+  } catch (err) {
+    warn(`AniList-Gegenprüfung auf Hentai nicht möglich (${(err as Error).message}); Einträge mit MAL-Kennung warten auf den nächsten Lauf`)
+    return undefined
+  }
+}
+
+/**
+ * Sortiert die Antworten ein: neue Einträge in `eintraege` oder mit Grund in `ausgelassen`; ein vorhandener bekommt nur Synonyme und Beziehungen.
+ * Ohne AniList-Auskunft bleibt ein Eintrag mit MAL-Kennung liegen (weder geführt noch ausgelassen): der nächste Lauf fragt wieder. Gibt die Zahl der verarbeiteten Antworten zurück.
+ */
+export function sortiereEin(rohe: Roh[], eintraege: Record<string, Record<string, unknown>>, ausgelassen: Ausgelassen, anilist: AnilistUrteil | undefined): number {
+  let neu = 0
+  for (const r of rohe) {
+    const alt = eintraege[String(r.id)]
+    const mal = r.external_ids?.myanimelist
+    const grund = alt ? undefined : auslassGrund(r, anilist?.hentai ?? new Set())
+    if (!alt && !grund && !anilist && mal) continue
+    if (alt) Object.assign(alt, { syn: synonyme(r), ...(beziehungen(r) ? { rel: beziehungen(r) } : {}) })
+    else if (grund) ausgelassen[String(r.id)] = { g: grund, ...(mal ? { mal } : {}) }
+    else eintraege[String(r.id)] = { ...kompakt(r), ...(mal && anilist?.ab18.has(mal) ? { a18: 1 } : {}) }
+    neu++
+  }
+  return neu
+}
+
+/** „207 hentai, 5 hentai-anilist, …" für das Protokoll. */
+export function gruendeText(ausgelassen: Ausgelassen): string {
+  const zahl = new Map<string, number>()
+  for (const e of Object.values(ausgelassen)) zahl.set(e.g, (zahl.get(e.g) ?? 0) + 1)
+  return [...zahl].sort((a, b) => b[1] - a[1]).map(([g, n]) => `${n} ${g}`).join(', ')
+}
+
 export function kompakt(r: Roh): Record<string, unknown> {
   const de = r.releases?.de
   const frei = <T>(w: T | null | undefined): T | undefined => w ?? undefined
@@ -95,6 +148,7 @@ export function kompakt(r: Roh): Record<string, unknown> {
     /* Hauptgenres: der Bau macht daraus die Genres der aniSearch-Zeile (`anisearch-genres.ts`). */
     g: r.genres?.main,
     dub: dubKennzeichen(r),
+    ...(istAb18AniSearch(r) ? { a18: 1 } : {}),
     en: frei(r.releases?.en?.title),
     pub: de?.publishers?.map((p) => p.name),
     dvon: frei(de?.published_from),
@@ -130,17 +184,6 @@ export function durchAnilistBekannt(zuordnung: Record<string, { anisearchId?: nu
     .map(([, e]) => String(e.anisearchId))
 }
 
-/** Sortiert die Antworten ein; ein vorhandener Eintrag bekommt nur Synonyme und Beziehungen dazu. Gibt die Zahl der Antworten zurück. */
-export function sortiereEin(rohe: Roh[], eintraege: Record<string, Record<string, unknown>>, ausgelassen: Set<string>): number {
-  for (const r of rohe) {
-    const alt = eintraege[String(r.id)]
-    if (alt) Object.assign(alt, { syn: synonyme(r), ...(beziehungen(r) ? { rel: beziehungen(r) } : {}) })
-    else if (istHentaiAniSearch(r) || istUnnoetig(r)) ausgelassen.add(String(r.id))
-    else eintraege[String(r.id)] = kompakt(r)
-  }
-  return rohe.length
-}
-
 async function main(): Promise<void> {
   const t = token()
   /* Ohne Token antwortet `/v1/anime/<Kennungen>` mit 403 (gemessen im Lauf 37629092125, 07.10.2026) — in Actions braucht es das Secret `ANISEARCH_TOKEN`. */
@@ -151,8 +194,8 @@ async function main(): Promise<void> {
   }
   const pause = 5_500
   const eintraege = readJson<Record<string, Record<string, unknown>>>('data/anisearch-eintraege.json', {})
-  const ausgelassen = new Set(readJson<number[]>('data/anisearch-eintraege-ausgelassen.json', []).map(String))
-  const bekannt = new Set<string>([...Object.keys(eintraege), ...ausgelassen])
+  const ausgelassen = readJson<Ausgelassen>(AUSGELASSEN, {})
+  const bekannt = new Set<string>([...Object.keys(eintraege), ...Object.keys(ausgelassen)])
   const dubIds = readJson<Record<string, string>>('data/anisearch-dub-ids.json', {})
   const hauptIds = new Set(readJson<{ id: number }[]>('public/data/titles.json', []).map((x) => x.id))
   for (const id of durchAnilistBekannt(readJson('data/anisearch.json', {}), dubIds, hauptIds)) bekannt.add(id)
@@ -176,12 +219,13 @@ async function main(): Promise<void> {
       if (++fehler > 3) break
       continue
     }
-    neu += sortiereEin(antwort.results ?? [], eintraege, ausgelassen)
+    const rohe = antwort.results ?? []
+    neu += sortiereEin(rohe, eintraege, ausgelassen, await anilistUrteilZu(rohe.filter((r) => !eintraege[String(r.id)])))
     writeJson('data/anisearch-eintraege.json', eintraege)
-    writeJson('data/anisearch-eintraege-ausgelassen.json', [...ausgelassen].map(Number).sort((a, b) => a - b))
+    writeJson(AUSGELASSEN, ausgelassen)
     await sleep(pause)
   }
-  log(`${neu} Einträge neu, ${Object.keys(eintraege).length} insgesamt, ${ausgelassen.size} ausgelassen (Hentai, Musikvideo, CM, Sonstiges)`)
+  log(`${neu} Einträge neu, ${Object.keys(eintraege).length} insgesamt, ${Object.keys(ausgelassen).length} ausgelassen (${gruendeText(ausgelassen)})`)
   /* Nichts offen ist Erfolg; lauter Fehlschläge (403 ohne gültiges Token) sind keiner und tragen ihre Ursache in `lastError`. */
   recordSource('anisearch-eintraege', neu, fehler > 0 ? `${fehler} Abrufe fehlgeschlagen (HTTP-Fehler, Token prüfen)` : undefined, undefined, ziel.length === 0)
 }

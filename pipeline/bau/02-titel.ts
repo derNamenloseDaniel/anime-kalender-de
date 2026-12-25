@@ -8,7 +8,26 @@ import { entferneSammeltitel, freizugebendeSeiten } from './mal-teilung.ts'
 import { haengeAnkuendigungAn } from './ankuendigung-an-titel.ts'
 import { holeTraegerGeplanterSynchro } from './anisearch-traeger-geplant.ts'
 import { holeVertonteAusKatalog } from './vertont-aus-katalog.ts'
-import { ROOT } from '../lib/util.ts'
+import { log, ROOT } from '../lib/util.ts'
+import { hentaiGrund, hentaiLautAniSearch } from '../lib/hentai.ts'
+import { anisearchBruecke } from '../lib/anisearch-katalog-ids.ts'
+import { bereiteAb18Vor } from './ab18.ts'
+import { malAlsZeile } from '../lib/ab18-bild.ts'
+import { alle as anisearchEintraege } from './anisearch-titel.ts'
+
+/** Die AniList-Kennungen, die eine Quelle als Hentai führt (`lib/hentai.ts`), mit Zählung je Quelle im Protokoll. */
+function sammleHentai(medien: (AniListMedia | undefined)[]): Set<number> {
+  const laut = hentaiLautAniSearch()
+  const bruecke = anisearchBruecke()
+  const gruende = new Map<number, 'AniList' | 'aniSearch'>()
+  for (const m of medien) {
+    const grund = m?.id ? hentaiGrund(m, laut, Number(bruecke.get(String(m.id))) || undefined) : undefined
+    if (grund) gruende.set(m!.id, grund)
+  }
+  const nach = (g: string) => [...gruende.values()].filter((x) => x === g).length
+  log(`Hentai ausgelassen: ${gruende.size} AniList-Titel (${nach('AniList')} nach AniList-Genre, ${nach('aniSearch')} nur nach aniSearch)`)
+  return new Set(gruende.keys())
+}
 
 export function baueTitel({ byMal, confidenceRaw, byAniId }: {
   byMal: Record<string, AniListMedia>
@@ -28,9 +47,14 @@ export function baueTitel({ byMal, confidenceRaw, byAniId }: {
   /** Dasselbe, aber nur so genau wie die Quelle — für die Reihenliste im Panel (siehe `isoDatumGenau`). */
   const jpStartAnzeige = new Map<number, string>()
 
+  const hentai = sammleHentai([...Object.values(byMal), ...Object.values(byAniId)])
+
+  const zeilen = malAlsZeile(anisearchEintraege())
+  /* Ab 18 und schon als aniSearch-Zeile da: die Zeile bleibt das Werk (`malAlsZeile`). */
+  const alsZeile = new Set(Object.values(byMal).flatMap((m) => (m?.isAdult && m.idMal && zeilen.has(m.idMal) && !byAniId[m.id] ? [m.id] : [])))
+
   for (const [malId, media] of Object.entries(byMal)) {
-    if (!media?.id) continue
-    if (media.isAdult) continue
+    if (!media?.id || hentai.has(media.id) || alsZeile.has(media.id)) continue
     const confidence = confidenceRaw[malId] ?? 'low'
     titles.set(media.id, titleFromMedia(media, confidence))
     const start = isoDate(media.startDate)
@@ -41,7 +65,7 @@ export function baueTitel({ byMal, confidenceRaw, byAniId }: {
 
   // Kuratierte Titel können auf AniList-Einträge zeigen, die nicht über MyDubList kamen.
   for (const media of Object.values(byAniId)) {
-    if (!media?.id || titles.has(media.id)) continue
+    if (!media?.id || titles.has(media.id) || hentai.has(media.id)) continue
     const confidence = media.idMal ? (confidenceRaw[media.idMal] ?? 'normal') : 'normal'
     titles.set(media.id, titleFromMedia(media, confidence))
     const start = isoDate(media.startDate)
@@ -49,6 +73,7 @@ export function baueTitel({ byMal, confidenceRaw, byAniId }: {
     const genau = isoDatumGenau(media.startDate)
     if (genau) jpStartAnzeige.set(media.id, genau)
   }
+  bereiteAb18Vor([...Object.values(byMal), ...Object.values(byAniId)].filter((m) => !hentai.has(m?.id ?? 0) && !alsZeile.has(m?.id ?? 0)))
   holeTraegerGeplanterSynchro(titles, jpStart, jpStartAnzeige)
   /* Beide Träger-Schritte vor den eigenen aniSearch-Zeilen: Eine Seite, deren Träger im Bestand steht, bekommt keine. */
   holeVertonteAusKatalog(titles, jpStart, jpStartAnzeige, Object.values(byMal).filter((m) => m?.id))

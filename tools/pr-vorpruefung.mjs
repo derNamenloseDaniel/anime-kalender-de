@@ -25,11 +25,11 @@ import { anhebungRot } from './extension-version.mjs'
 import { listenEintraege, listenFehler } from './liste-pruefen.mjs'
 import { leerraumRot } from './lib/leerraum-diff.mjs'
 import { ankerRot } from './mutationsanker.mjs'
-import { gitInhaltRunner, ladeQuellen } from './pr-diff-bauen.mjs'
+import { gitInhaltRunner } from './pr-diff-bauen.mjs'
 import { zeilenAnkerRot } from './pr-vorpruefung-anker-zeilen.mjs'
 import { ankerZielRot } from './pr-vorpruefung-ankerziel.mjs'
 import { AUS } from './pr-vorpruefung-betroffen.mjs'
-import { diffGroesseRot } from './pr-vorpruefung-diffgroesse.mjs'
+import { diffGroesseRot, quellenDesPruefers } from './pr-vorpruefung-diffgroesse.mjs'
 import { mutantenOhneTestsHinweise, neuerTestBasisHinweise, stempelHinweise } from './pr-vorpruefung-hinweise.mjs'
 import { heuteBerlin } from './patchnotes-stempel-alter.mjs'
 import { BOT_PFADE_TEST, botPfadeRot } from './pr-vorpruefung-bot-pfade.mjs'
@@ -184,16 +184,18 @@ function waechterRot(skript, name, args = []) {
   }
 }
 
+/** Text eines Git-Objekts (`ref:pfad`) oder null. */
+function lies(objekt) {
+  try {
+    return git('show', objekt)
+  } catch {
+    return null
+  }
+}
+
 /** Der PR darf die Version der Erweiterung nicht selbst anheben (zählt nach dem Merge der Workflow). */
 function versionRot(basisRef) {
   const pfad = 'extension/manifest.json'
-  const lies = (quelle) => {
-    try {
-      return git('show', quelle)
-    } catch {
-      return null
-    }
-  }
   const basis = git('merge-base', basisRef, 'HEAD').trim()
   const rot = anhebungRot(lies(`${basis}:${pfad}`), lies(`HEAD:${pfad}`), lies(`origin/main:${pfad}`))
   return rot === null ? [] : [rot]
@@ -231,10 +233,10 @@ function betroffen(basisRef) {
 
 /** Diff mit Umbenennungen, wie ihn der Prüfer bekommt, gegen dessen Größengrenze. */
 function diffGroesse(basisRef) {
-  const quellen = 'tools/quellen-liste.sh'
-  if (!existsSync(quellen)) return []
+  const quellen = quellenDesPruefers(lies)
+  if (quellen === null) return []
   const diff = git('-c', 'core.quotepath=false', 'diff', '--no-color', '--no-ext-diff', '-M', `${basisRef}...HEAD`)
-  return diffGroesseRot(diff, ladeQuellen(readFileSync(quellen, 'utf8')), gitInhaltRunner(git('rev-parse', 'HEAD').trim()))
+  return diffGroesseRot(diff, quellen, gitInhaltRunner(git('rev-parse', 'HEAD').trim()))
 }
 
 /** Basiszweig wie in pr-einreichen.sh: gesetztes PR_BASIS gewinnt, sonst `zug` bei gelegtem Sammelzug-Schalter, sonst main. */

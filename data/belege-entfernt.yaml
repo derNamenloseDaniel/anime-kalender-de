@@ -1071,11 +1071,6 @@
   url: https://www.amazon.de/gp/video/detail/B09B5JH5FM
   grund: 'Sammeladresse der ersten Bakugan-Staffel; der Beleg wurde auf B09C148HDL gemessen (Seitenadresse laut Notiz, Staffel 9; auch bei aniSearch), Issue 8049 C'
   entferntAm: '2026-12-24'
-- anilistId: 13201
-  url: https://www.amazon.de/gp/video/detail/B0CVLG57S5
-  grund: 'Seite hat 22 Folgen und ist die zweite Hälfte von 1469 (26 + 22 = 48); 13201 hat 25 Folgen auf B0CVKVFXYC'
-  entferntAm: '2026-12-25'
-  wegEntfaellt: true
 - anilistId: 204650
   url: https://www.amazon.de/gp/video/detail/B0FCM73RXD
   grund: 'Seite hat 24 Folgen und ist Staffel 1 (177474); diese Staffel hat 12'

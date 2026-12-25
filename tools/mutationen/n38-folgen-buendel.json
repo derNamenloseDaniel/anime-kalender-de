@@ -1436,13 +1436,13 @@
   ]
  },
  {
-  "name": "pipeline/bau/folgen-dateien.ts:147 nur eigene Kennung: geteilte ausgeschlossen",
+  "name": "pipeline/bau/folgen-dateien.ts:150 nur eigene Kennung: geteilte ausgeschlossen",
   "aenderungen": [
    {
     "datei": "pipeline/bau/folgen-dateien.ts",
     "suche": "jeAsId.get(a) === 1",
     "ersetze": "jeAsId.get(a) !== 0",
-    "zeile": 147
+    "zeile": 150
    }
   ],
   "tests": [
@@ -1450,13 +1450,13 @@
   ]
  },
  {
-  "name": "pipeline/bau/folgen-dateien.ts:149 hatEintrag immer falsch",
+  "name": "pipeline/bau/folgen-dateien.ts:152 hatEintrag immer falsch",
   "aenderungen": [
    {
     "datei": "pipeline/bau/folgen-dateien.ts",
     "suche": "(id) => Boolean(zuordnung[String(id)]?.anisearchId)",
     "ersetze": "(id) => false",
-    "zeile": 149
+    "zeile": 152
    }
   ],
   "tests": [
@@ -1464,13 +1464,13 @@
   ]
  },
  {
-  "name": "pipeline/bau/folgen-dateien.ts:149 Teilung aus",
+  "name": "pipeline/bau/folgen-dateien.ts:152 Teilung aus",
   "aenderungen": [
    {
     "datei": "pipeline/bau/folgen-dateien.ts",
     "suche": "const geteilt = teileBuendel(",
     "ersetze": "const geteilt = new Map() ?? teileBuendel(",
-    "zeile": 149
+    "zeile": 152
    }
   ],
   "tests": [
@@ -1478,13 +1478,13 @@
   ]
  },
  {
-  "name": "pipeline/bau/folgen-dateien.ts:166 asFolgen ohne Teilung",
+  "name": "pipeline/bau/folgen-dateien.ts:169 asFolgen ohne Teilung",
   "aenderungen": [
    {
     "datei": "pipeline/bau/folgen-dateien.ts",
     "suche": "geteilt.get(t.id) ?? roh",
     "ersetze": "roh",
-    "zeile": 166
+    "zeile": 169
    }
   ],
   "tests": [
@@ -1492,13 +1492,13 @@
   ]
  },
  {
-  "name": "pipeline/bau/folgen-dateien.ts:168 erschienen ohne Teilung",
+  "name": "pipeline/bau/folgen-dateien.ts:171 erschienen ohne Teilung",
   "aenderungen": [
    {
     "datei": "pipeline/bau/folgen-dateien.ts",
     "suche": "geteilt.has(t.id) || alleinAsId(t)",
     "ersetze": "alleinAsId(t)",
-    "zeile": 168
+    "zeile": 171
    }
   ],
   "tests": [
@@ -1506,13 +1506,13 @@
   ]
  },
  {
-  "name": "pipeline/bau/folgen-dateien.ts:168 erschienen ohne eigene Kennung",
+  "name": "pipeline/bau/folgen-dateien.ts:171 erschienen ohne eigene Kennung",
   "aenderungen": [
    {
     "datei": "pipeline/bau/folgen-dateien.ts",
     "suche": "geteilt.has(t.id) || alleinAsId(t)",
     "ersetze": "geteilt.has(t.id)",
-    "zeile": 168
+    "zeile": 171
    }
   ],
   "tests": [
@@ -1520,13 +1520,13 @@
   ]
  },
  {
-  "name": "pipeline/bau/folgen-dateien.ts:167 Wiki-Versatz aus Rohliste",
+  "name": "pipeline/bau/folgen-dateien.ts:170 Wiki-Versatz aus Rohliste",
   "aenderungen": [
    {
     "datei": "pipeline/bau/folgen-dateien.ts",
     "suche": "wiki[String(t.id)]?.folgen, asFolgen)",
     "ersetze": "wiki[String(t.id)]?.folgen, roh[String(zuordnung[String(t.id)]?.anisearchId)]?.folgen)",
-    "zeile": 167
+    "zeile": 170
    }
   ],
   "tests": [
@@ -1534,13 +1534,13 @@
   ]
  },
  {
-  "name": "pipeline/bau/folgen-dateien.ts:171 englische Titel gegen Rohliste",
+  "name": "pipeline/bau/folgen-dateien.ts:174 englische Titel gegen Rohliste",
   "aenderungen": [
    {
     "datei": "pipeline/bau/folgen-dateien.ts",
     "suche": "asFolgen ?? [], quellen)",
     "ersetze": "roh[String(zuordnung[String(t.id)]?.anisearchId)]?.folgen ?? [], quellen)",
-    "zeile": 171
+    "zeile": 174
    }
   ],
   "tests": [

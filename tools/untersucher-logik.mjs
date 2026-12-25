@@ -94,3 +94,34 @@ export function offenePrs(prs, issueNr, laeufe, jetzt) {
 export function liegengebliebenePrs(prs, issueNr, laeufe, jetzt) {
   return prs.filter((p) => betrifft(p, issueNr, laeufe) && liegtLange(p, jetzt)).map((p) => p.number)
 }
+
+/** Kürzere Zeilen sind zu allgemein, um allein denselben Fehler zu belegen; sie zählen nur zusammen mit der Testdatei. */
+export const ZEILE_EINDEUTIG = 25
+
+const TEST_RAHMEN = /^\s+at .*?((?:tools|pipeline|worker|shared)\/[\w./-]*?(?:\.test\.(?:mjs|ts)|check-[\w-]+\.ts)):\d+/
+const ZUSICHERUNG = /^(?:\S+ )?AssertionError(?: \[\w+\])?: (.+)$/
+
+/** Woran man denselben Fehler in einem PR-Text erkennt: die Ursachenzeile (sonst die AssertionError-Meldung) und die gescheiterte Testdatei. */
+export function fehlerSpur(protokoll) {
+  const zeilen = protokollZeilen(protokoll)
+  const meldung = zeilen.map((z) => ZUSICHERUNG.exec(z)?.[1]).find(Boolean)
+  return {
+    zeile: lesbar(ursachenZeile(zeilen) || (meldung ?? '')),
+    testdatei: zeilen.map((z) => TEST_RAHMEN.exec(z)?.[1]).find(Boolean) ?? '',
+  }
+}
+
+const zitat = (text) => text.replaceAll('`', '').replace(/\s+/g, ' ')
+
+/** Nur der PR-Text zählt, nie der Titel: ein bloß ähnlicher Titel belegt keinen Fix. */
+export function traegtFix(pr, { zeile, testdatei }) {
+  if (!zeile) return false
+  const text = zitat(pr.body ?? '')
+  if (!text.includes(zitat(zeile))) return false
+  return zeile.length >= ZEILE_EINDEUTIG || (testdatei !== '' && text.includes(testdatei))
+}
+
+/** Frische offene PRs mit diesem Fehler; liegengebliebene halten den Untersucher nicht auf. */
+export function offeneFixPrs(prs, spur, jetzt) {
+  return prs.filter((p) => traegtFix(p, spur) && !liegtLange(p, jetzt)).map((p) => p.number)
+}

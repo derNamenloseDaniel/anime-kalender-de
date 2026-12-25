@@ -930,6 +930,7 @@ pipeline/check-suchhinweis-bereich.ts
 pipeline/check-suchhinweis-lauf.ts
 pipeline/check-suchhinweis-namen.ts
 pipeline/check-sw-cache-regeln.ts
+pipeline/check-sw-daten-nachtragen.ts
 pipeline/check-sw-install-spaet.ts
 pipeline/check-synchro-beleg-auswahl.ts
 pipeline/check-synchro-beleg-folgen.ts

@@ -37712,6 +37712,7 @@
   platform: joyn
   url: https://www.joyn.de/serien/dororo
   dub: true
+  nurArtikel: true
   dubRanges:
     - from: 1
       to: 24
@@ -37723,6 +37724,7 @@
   platform: joyn
   url: https://www.joyn.de/serien/hells-paradise
   dub: true
+  nurArtikel: true
   dubRanges:
     - from: 1
       to: 13
@@ -41892,6 +41894,7 @@
   platform: netflix
   url: https://www.netflix.com/title/82662122
   dub: true
+  nurArtikel: true
   dubRanges:
     - from: 1
       to: 12
@@ -41903,6 +41906,7 @@
   platform: joyn
   url: https://www.joyn.de/filme/z-wie-zorro-der-film
   dub: true
+  nurArtikel: true
   checkedAt: '2026-11-23'
   note: "Anime2You 03.11.2026 (anime2you.de/news/1066831/joyn-25-anime-neuzugaenge/): „Sprache: Deutsch Stream: Joyn, Prime Video“, Überschrift „ab sofort auf Joyn verfügbar“; die Joyn-Adresse stammt aus der Websuche (Titel „Z wie Zorro - Der Film“, aniverse TV), joyn.de aus der Cloud nicht abrufbar."
 - anilistId: 5000002
@@ -41910,6 +41914,7 @@
   platform: joyn
   url: https://www.joyn.de/mediatheken/aniverse
   dub: true
+  nurArtikel: true
   checkedAt: '2026-11-23'
   note: "Anime2You 03.11.2026 (anime2you.de/news/1066831/joyn-25-anime-neuzugaenge/): „Zorros Geheimnis Laufzeit: 88 Minuten Sprache: Deutsch Stream: Joyn, Prime Video“; Einzelseite nicht gefunden, die Websuche führt den Film in der Joyn-Mediathek aniverse (Adresse ist die Mediathek, nicht der Film)."
 # --- Aus dem Browser gemeldet, abgeholt am 2026-11-26 ---
@@ -42903,6 +42908,7 @@
   platform: primevideo
   url: https://watch.amazon.de/detail?gti=amzn1.dv.gti.00e37ad7-6950-46d2-9a65-0b493cf3d26c
   dub: true
+  nurArtikel: true
   checkedAt: '2026-12-14'
   note: "Anime2You 08.12.2026 (anime2you.de/news/1082461/aniverse-blood-c-und-mehr/): „»Hanasaku Iroha: Home Sweet Home« Laufzeit: 67 Minuten Sprache: Deutsch Stream: aniverse“; Adresse siehe data/verweise-von-hand.yaml, Amazon-Seite selbst nicht abgerufen. Die deutsche Fassung ist zusätzlich durch die Erstausgabe (Anime House, 03.02.2022) belegt."
 - anilistId: 20806
@@ -42918,6 +42924,7 @@
   platform: disneyplus
   url: https://www.disneyplus.com/browse/entity-d00ee2ba-ca47-49d8-a543-d88c44c15bbb
   dub: true
+  nurArtikel: true
   dubRanges:
     - from: 1
       to: 12
@@ -43039,6 +43046,7 @@
   platform: primevideo
   url: https://www.amazon.de/gp/video/detail/B0DVB75FLS
   dub: true
+  nurArtikel: true
   checkedAt: '2026-12-19'
   note: "Anime2You 15.06.2025 (anime2you.de/news/907830/): „Alle Episoden von »Strike Witches: Road to Berlin« (Staffel 3) wurden mit deutscher Synchronisation sowie im Originalton mit Untertiteln auf Prime Video veröffentlicht“; Anime2You 11.12.2025 (anime2you.de/news/962132/): „ab sofort mit deutscher und japanischer Sprachausgabe im Katalog von Prime Video“. Zwei Artikel zum Prime-Katalog, die Amazon-Seite selbst ist nicht gemessen (Abruf 19.12.2026)."
 - anilistId: 131096

@@ -2,6 +2,7 @@
  * Westliche Animationsfilme: Kennungsbereich, Umformung der TMDB-Antwort, Aufnahme-Regel, Zwilling, JustWatch-Zuordnung.
  * Eingaben sind erfunden, kein Bestand, kein echtes Datum. Der Bestandsteil steht in `check-animationsfilm-bestand.ts`.
  */
+import { isDeepStrictEqual } from 'node:util'
 import { eintragAus, faelligeFilme, mitAngeboten, uebernimm, type FilmRoh } from './lib/animationsfilm-roh.ts'
 import { deutschLautJustwatch, hinweisDeutsch, verworfenWeil } from './lib/animationsfilm.ts'
 import { animeFilmIndex, istAnimeZwilling } from './lib/animationsfilm-zwilling.ts'
@@ -14,6 +15,11 @@ function pruefe(name: string, ok: boolean): void {
   if (ok) return void console.log(`  ✓ ${name}`)
   verletzt++
   console.error(`  ✖ ${name}`)
+}
+
+function gleich(name: string, ist: unknown, soll: unknown): void {
+  pruefe(name, isDeepStrictEqual(ist, soll))
+  if (!isDeepStrictEqual(ist, soll)) console.error(`    ist ${JSON.stringify(ist)}\n    soll ${JSON.stringify(soll)}`)
 }
 
 console.log('Kennungen:')
@@ -59,6 +65,65 @@ pruefe('Ohne Genre Animation kein Eintrag', eintragAus({ ...antwort, genres: [{ 
 const japanisch = eintragAus({ ...antwort, original_language: 'ja' }, '2026-12-25')!
 pruefe('Japanisches Original bleibt ein Stummel ohne Anbieter', japanisch.anbieterDe.length === 0 && japanisch.sprache === 'ja' && japanisch.kinoDe === undefined)
 
+const voll = {
+  ...antwort,
+  poster_path: '/ersatz.jpg',
+  backdrop_path: '/ersatz-breit.jpg',
+  images: { posters: [{ file_path: '/plakat.jpg', iso_639_1: 'de', vote_average: 5 }], backdrops: [{ file_path: '/breit.jpg', iso_639_1: null, vote_average: 5 }] },
+  overview: 'Eine Handlung.',
+  production_countries: [{ iso_3166_1: 'FR' }, {}, { iso_3166_1: 'BE' }],
+  production_companies: [{ name: 'Studio Eins' }, {}, { name: 'Studio Zwei' }],
+  vote_average: 7.4,
+  vote_count: 12,
+  popularity: 3.14159,
+  video: true,
+  softcore: true,
+  imdb_id: 'tt0900001',
+  belongs_to_collection: { id: 77, name: 'Die Reihe', poster_path: '/weg.jpg' },
+}
+gleich('Alle Felder der Antwort landen am richtigen Platz', eintragAus(voll, '2026-12-25'), {
+  id: -100900001,
+  tmdbId: 900001,
+  titleDe: 'Deutscher Name',
+  titleOrig: 'Original',
+  sprache: 'en',
+  jahr: 2027,
+  start: '2027-03-01',
+  laufzeit: 90,
+  cover: '/plakat.jpg',
+  banner: '/breit.jpg',
+  kinoDe: ['2027-03-04'],
+  beschreibungDe: 'Eine Handlung.',
+  studios: ['Studio Eins', 'Studio Zwei'],
+  bewertung: 7.4,
+  stimmen: 12,
+  beliebtheit: 3.1,
+  video: true,
+  erwachsene: true,
+  imdb: 'tt0900001',
+  reihe: { id: 77, name: 'Die Reihe' },
+  geholtAm: '2026-12-25',
+  genres: ['Animation'],
+  anbieterDe: ['Netflix', 'Apple TV'],
+  land: ['FR', 'BE'],
+})
+const ohneBilder = eintragAus({ ...voll, images: undefined }, '2026-12-25')
+gleich('Ohne Bilderliste gelten Plakat und Banner der Antwort', [ohneBilder?.cover, ohneBilder?.banner], ['/ersatz.jpg', '/ersatz-breit.jpg'])
+gleich('Eine karge Antwort hinterlässt keine leeren Felder', eintragAus({ id: 900002, genres: [{ id: 16, name: 'Animation' }], release_date: '', overview: '', imdb_id: '', runtime: 0, vote_average: 0, vote_count: 0, popularity: 0 }, '2026-12-25'), {
+  id: -100900002,
+  tmdbId: 900002,
+  titleOrig: '#900002',
+  geholtAm: '2026-12-25',
+  genres: ['Animation'],
+  anbieterDe: [],
+  land: [],
+})
+pruefe('Gleicher deutscher und Originaltitel: kein deutscher Titel', eintragAus({ ...antwort, title: 'Original' }, '2026-12-25')?.titleDe === undefined)
+pruefe('Fehlt der Originaltitel, gilt der deutsche Name', eintragAus({ ...antwort, original_title: undefined }, '2026-12-25')?.titleOrig === 'Deutscher Name')
+pruefe('Kennzeichen „adult“ allein genügt', eintragAus({ ...antwort, adult: true }, '2026-12-25')?.erwachsene === true)
+gleich('Ohne Kennzeichen weder Video noch Erwachsenenfilm', [eintrag.video, eintrag.erwachsene], [undefined, undefined])
+gleich('Stummel eines japanischen Originals', japanisch, { id: -100900001, tmdbId: 900001, titleOrig: 'Original', sprache: 'ja', genres: [], anbieterDe: [], land: [], geholtAm: '2026-12-25' })
+
 console.log('Übernahme:')
 const lager: Record<string, FilmRoh> = {}
 pruefe('Ohne Auskunft bleibt der Bestand unberührt', uebernimm(lager, 900001, undefined, '2026-12-25') === 'ohne-auskunft' && Object.keys(lager).length === 0)
@@ -66,10 +131,15 @@ pruefe('Ein neuer Film zählt als neu', uebernimm(lager, 900001, antwort, '2026-
 uebernimm(lager, 900009, { ...antwort, id: 900009, genres: [] }, '2026-12-25')
 pruefe('Kein Animationsfilm hinterlässt einen Stummel, sonst gälte er täglich als neu', lager['-100900009']?.keineAnimation === true && faelligeFilme([900009], lager, '2026-12-25').length === 0)
 pruefe('404 ohne Vorgänger hinterlässt einen toten Stummel', uebernimm(lager, 900010, null, '2026-12-25') === 'neu' && lager['-100900010']?.tmdbTot === '2026-12-25')
+gleich('Der tote Stummel ist vollständig', lager['-100900010'], { id: -100900010, tmdbId: 900010, titleOrig: '#900010', genres: [], anbieterDe: [], land: [], geholtAm: '2026-12-25', tmdbTot: '2026-12-25' })
+gleich('Der Stummel ohne Genre Animation ist vollständig', lager['-100900009'], { id: -100900009, tmdbId: 900009, titleOrig: '#900009', genres: [], anbieterDe: [], land: [], geholtAm: '2026-12-25', keineAnimation: true })
 lager['-100900001']!.jw = [{ anbieter: 'WOW', art: 'FLATRATE' }]
 pruefe('Ein Neuabruf behält die JustWatch-Angebote', uebernimm(lager, 900001, antwort, '2027-01-20') === 'bekannt' && lager['-100900001']?.jw?.length === 1)
+pruefe('Ein Neuabruf rückt den Abruftag vor', lager['-100900001']?.geholtAm === '2027-01-20')
 uebernimm(lager, 900001, null, '2027-02-01')
 pruefe('404 auf Bekanntes markiert, behält aber den Namen', lager['-100900001']?.tmdbTot === '2027-02-01' && lager['-100900001']?.titleOrig === 'Original')
+uebernimm(lager, 900001, null, '2027-03-01')
+gleich('Zweites 404: der erste Tag bleibt, der Abruf rückt vor', [lager['-100900001']?.tmdbTot, lager['-100900001']?.geholtAm], ['2027-02-01', '2027-03-01'])
 
 console.log('Aufnahme:')
 const film = (o: Partial<FilmRoh>): FilmRoh => ({ id: -100900000, tmdbId: 900000, titleOrig: 'Erfunden', sprache: 'en', jahr: 2010, start: '2010-05-01', laufzeit: 90, genres: [], anbieterDe: ['Netflix'], studios: ['Studio'], land: [], geholtAm: '2026-12-25', ...o })
@@ -177,9 +247,36 @@ pruefe('Der Katalog blättert über alle Seiten und Zeiträume', (await holeFilm
 pruefe('Ein abgeschnittener Zeitraum lässt den Lauf scheitern', await scheitert(seiten(2, 9)))
 pruefe('Eine Fehlerantwort lässt den Lauf scheitern', await scheitert({ abruf: (async () => ({ errors: [{ message: 'nein' }] })) as never, pause: async () => {} }))
 
+const anfragen: { url: string; opt: { method?: string; headers?: Record<string, string>; body?: string } }[] = []
+const leereSeite = { data: { popularTitles: { totalCount: 0, pageInfo: { endCursor: 'weiter', hasNextPage: true }, edges: [] } } }
+let pausen = 0
+await holeFilmkatalog({
+  abruf: (async (url: string, opt: (typeof anfragen)[number]['opt']) => {
+    anfragen.push({ url, opt })
+    return { data: { popularTitles: { ...leereSeite.data.popularTitles, pageInfo: { endCursor: 'weiter', hasNextPage: anfragen.length === 1 } } } }
+  }) as never,
+  pause: async () => { pausen++ },
+})
+const koerper = anfragen.map((a) => JSON.parse(a.opt.body ?? '{}') as { query: string; variables: { after?: string; filter: { releaseYear: { min: number; max: number } } } })
+gleich('Der Abruf geht als JSON an JustWatch', [anfragen[0]?.url, anfragen[0]?.opt.method, anfragen[0]?.opt.headers?.['content-type'], /anime-kalender\.de/.test(anfragen[0]?.opt.headers?.['user-agent'] ?? '')], ['https://apis.justwatch.com/graphql', 'POST', 'application/json', true])
+gleich('Gefragt wird nach Animationsfilmen in Deutschland', { ...koerper[0]?.variables, frage: koerper[0]?.query.includes('popularTitles') }, { country: 'DE', language: 'de', filter: { objectTypes: ['MOVIE'], genres: ['ani'], releaseYear: { min: 1890, max: 1969 } }, frage: true })
+gleich('Die zweite Seite fragt mit dem Zeiger der ersten, der nächste Zeitraum beginnt vorn', koerper.slice(0, 3).map((k) => k.variables.after ?? null), [null, 'weiter', null])
+const jahre = koerper.slice(1).map((k) => k.variables.filter.releaseYear)
+pruefe('Die Zeiträume schließen lückenlos an, von 1890 bis 2040', jahre[0]?.min === 1890 && jahre.at(-1)?.max === 2040 && jahre.every((j, i) => j.max >= j.min && (i === 0 || j.min === jahre[i - 1]!.max + 1)))
+pruefe('Nach jedem Abruf eine Pause', pausen === anfragen.length)
+const meldung = async (antwortJw: unknown): Promise<string> => holeFilmkatalog({ abruf: (async () => antwortJw) as never, pause: async () => {} }).then(() => 'kein Fehler', (e: Error) => e.message)
+gleich('Der Fehler nennt die Ursache von JustWatch', await meldung({ ...leereSeite, errors: [{ message: 'nein' }] }), 'JustWatch-Filmkatalog: nein')
+gleich('Eine Antwort ohne Titel ist ein Fehler', await meldung({ data: {} }), 'JustWatch-Filmkatalog: Antwort ohne Titel')
+gleich('Ohne Gesamtzahl gibt es keine Vollständigkeitsprüfung', await meldung({ data: { popularTitles: { pageInfo: { endCursor: '', hasNextPage: false }, edges: [] } } }), 'kein Fehler')
+gleich('Der Fehler nennt den abgeschnittenen Zeitraum', await meldung({ data: { popularTitles: { totalCount: 5, pageInfo: { endCursor: '', hasNextPage: false }, edges: [] } } }), 'JustWatch-Filmkatalog: 1890–1969 liefert 0 von 5')
+const knoten = (tmdbId: number, objectType = 'MOVIE') => ({ objectType, content: { externalIds: { tmdbId } }, offers: [{ monetizationType: 'RENT', package: { clearName: 'WOW' } }, { monetizationType: 'FLATRATE', package: { clearName: 'WOW' } }] })
+gleich('Kennung 1 zählt, 0 nicht; Angebote stehen sortiert daran', [...jeTmdbKennung([knoten(1), knoten(0), knoten(2, 'SHOW')])], [[1, [{ anbieter: 'WOW', art: 'FLATRATE' }, { anbieter: 'WOW', art: 'RENT' }]]])
+
 console.log('Wiedervorlage:')
 const bestand = { '-100000001': film({ tmdbId: 1, geholtAm: '2026-12-04' }), '-100000002': film({ tmdbId: 2, geholtAm: '2026-12-03' }) }
 pruefe('Neue zuerst, dann älter als 21 Tage', JSON.stringify(faelligeFilme([1, 2, 3], bestand, '2026-12-25')) === '[3,2]')
+const alte = { a: film({ tmdbId: 9, geholtAm: '2026-11-02' }), b: film({ tmdbId: 8, geholtAm: '2026-11-02' }), c: film({ tmdbId: 7, geholtAm: '2026-11-03' }), d: film({ tmdbId: 6, geholtAm: '2026-11-01' }) }
+gleich('Älteste Stände zuerst, bei gleichem Tag nach Kennung', faelligeFilme([], alte, '2026-12-25'), [6, 8, 9, 7])
 const jw = { a: film({ tmdbId: 5, jw: [{ anbieter: 'Netflix', art: 'FLATRATE' }] }), b: film({ tmdbId: 6 }) }
 mitAngeboten(jw, new Map([[6, [{ anbieter: 'WOW', art: 'FLATRATE' }]]]))
 pruefe('Der Katalog ersetzt die Angebote je Film, verschwundene fallen weg', jw.a.jw === undefined && jw.b.jw?.[0]?.anbieter === 'WOW')

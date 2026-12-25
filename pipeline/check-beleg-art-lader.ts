@@ -134,6 +134,9 @@ pruefe('ohne Zuordnung bleibt es die gemischte Serie', ohneStaffel.art === 'gemi
 const ganz = beurteileAdnVerweis(`${ADN}/801`, archiv, { zaehlt: (f) => f.beiwerk === undefined })
 pruefe('Serie ohne Staffel: Art serie', ganz.art === 'serie' && ganz.grund.includes('Serie 801'), ganz)
 
+const { keineFolge } = await import('./lib/adn-ausreisser.ts')
+pruefe('keineFolge: Trailer und (NC) ja, Folge und OVA nein', keineFolge({ type: 'PV' }) && keineFolge({ number: 'Trailer 1' }) && keineFolge({ shortNumber: '1 (NC)' }) && !keineFolge({ type: 'EPS', shortNumber: '1' }) && !keineFolge({ type: 'OAV' }))
+
 if (verletzt) {
   console.error(`\n✖ ${verletzt} Zusicherung(en) verletzt`)
   process.exit(1)

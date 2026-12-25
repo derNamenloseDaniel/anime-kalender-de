@@ -204,12 +204,13 @@ try {
   const tot900045 = jwGemerkt[0]!
   erwarte('Bezugsweg: der Eintrag zum toten Link ist vollständig', { ...tot900045, entferntAm: /^\d{4}-\d{2}-\d{2}$/.test(tot900045.entferntAm!) }, { titleId: 900045, titel: 'Grimgar', plattform: 'crunchyroll', url: CR('TOT1'), seriesId: null, grund: 'Videokennung TOT1 gibt es nicht mehr', geprueftAm: '2026-11-30', entferntAm: true, letzterWeg: true })
   erwarte('Bezugsweg: das Protokoll nennt alte und neue Adresse', jwZeilen.some((z) => z.includes(`900041: ${CR('OSEI1')} → ${OSEI}`)), true)
-  const { rohReihenDerFolgen, crFolgenwegeBezug } = await import('./lib/cr-folgenweg-bezug.ts')
+  const { rohReihenDerFolgen, crFolgenwegeBezug, bezugsFolgen } = await import('./lib/cr-folgenweg-bezug.ts')
   console.warn = () => {}
   const gefunden = rohReihenDerFolgen(new Set(['OSEI1', 'FAMEN']), roh)
   console.warn = altWarn
   erwarte('Rohantworten: nur die gefragten Kennungen', [...gefunden.keys()].sort(), ['FAMEN', 'OSEI1'])
   erwarte('Rohantworten: fehlender Ordner ergibt nichts', rohReihenDerFolgen(new Set(['OSEI1']), join(kulisse, 'gibt-es-nicht')).size, 0)
+  erwarte('bezugsFolgen: nur /watch/-Kennungen von Serien, je einmal', [...bezugsFolgen([mit(1, 'A', [bezug(CR('K1')), amazon]), mit(2, 'B', [bezug(CR('K1')), bezug(CR('K2'))]), mit(3, 'C', [bezug(CR('K3'))], { format: 'MOVIE' })])], ['K1', 'K2'])
   const nurTot = [mit(900052, 'Grimgar', [bezug(CR('TOT2'))])]
   const totBezug = crFolgenwegeBezug(nurTot, new Map(), offene, serien, '2026-12-24').entfernt[0]!
   erwarte('Bezugsweg tot ohne Grund: Serienkennung, Ersatzwortlaut, kein Prüftag, Tag des Laufs', [totBezug.seriesId, totBezug.grund, totBezug.geprueftAm, totBezug.entferntAm], ['GRIM', 'Adresse führt ins Leere (fetch-crunchyroll-offene)', null, '2026-12-24'])
@@ -217,6 +218,13 @@ try {
   erwarte('Bezugsweg ohne jeden Namen nennt die Kennung', crFolgenwegeBezug(namenlosJw, new Map(), offene, serien, '2026-12-24').entfernt[0]?.titel, '900053')
   erwarte('Bezugsweg: unlesbare Rohdatei bricht nicht ab', jwZeilen.some((z) => z.includes('KAPUTT.json.gz')), true)
   erwarte('Bezugsweg: die Fälle stehen im Protokoll', [900040, 900041, 900042, 900045].every((id) => jwZeilen.some((z) => z.includes(`${id}: `))), true)
+
+  /* Die Helfer, die Stream- und Bezugsweg-Regel teilen. */
+  const { folgenKennung, mehrereFolgen, namenVon, reihenAdresse } = await import('./lib/cr-folgenweg.ts')
+  erwarte('folgenKennung: nur /watch/-Adressen, auch mit /de/', [folgenKennung(CR('ABC1')), folgenKennung('https://www.crunchyroll.com/de/watch/ABC2/slug'), folgenKennung(REIHE)], ['ABC1', 'ABC2', undefined])
+  erwarte('mehrereFolgen: Serie ja, Film und Einzelfolge nein', [mehrereFolgen(titel(1, 'A', [])), mehrereFolgen(titel(2, 'A', [], { format: 'MOVIE' })), mehrereFolgen(titel(3, 'A', [], { episodes: 1 }))], [true, false, false])
+  erwarte('namenVon: deutsch, englisch, Romaji, ohne Lücken', namenVon(titel(4, 'A', [], { titleEn: 'B', titleRomaji: 'C' })), ['A', 'B', 'C'])
+  erwarte('reihenAdresse: passender Block gibt die Reihe, fremder keine', [reihenAdresse(titel(5, 'Da', []), 'DA', new Set(['Da']), []), reihenAdresse(titel(6, 'Da', []), 'DA', new Set(['Nein']), [])], ['https://www.crunchyroll.com/de/series/DA', undefined])
 
   /* Verdrahtung: unbedingt, nach der Belegart (dub und dubBeleg stehen) und vor der Auslieferung. */
   const aufrufe = unbedingteAufrufe(readFileSync(new URL('./bau/13-schreiben.ts', import.meta.url), 'utf8'), 'schreibeDatensatz')

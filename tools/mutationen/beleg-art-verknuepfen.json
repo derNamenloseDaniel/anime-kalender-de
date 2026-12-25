@@ -116,9 +116,9 @@
     "aenderungen": [
       {
         "datei": "pipeline/bau/beleg-art.ts",
-        "suche": "s.platform === 'adn' && q.adn(s.url)",
-        "ersetze": "q.adn(s.url)",
-        "zeile": 194
+        "suche": "s.platform === 'adn' && q.adn(s.url, titleId)",
+        "ersetze": "q.adn(s.url, titleId)",
+        "zeile": 205
       }
     ],
     "tests": [
@@ -144,9 +144,9 @@
     "aenderungen": [
       {
         "datei": "pipeline/bau/beleg-art-laden.ts",
-        "suche": "archiv).dub ?? false",
-        "ersetze": "archiv).dub ?? true",
-        "zeile": 33
+        "suche": "eng).dub ?? false",
+        "ersetze": "eng).dub ?? true",
+        "zeile": 41
       }
     ],
     "tests": [

@@ -6,6 +6,7 @@
  * Aufruf: npm run check:logic (steckt darin) oder `tsx pipeline/check-werbetarif-weg.ts`
  */
 import { providerName } from '../shared/mappings-anbieter.ts'
+import { markenSchreibweise } from '../shared/marken.ts'
 import type { Title } from '../shared/types.ts'
 import { ergaenzeWegeOhneWeg, type JwEintrag } from './bau/11-2-2-wege-ohne-weg.ts'
 import { readJson } from './lib/util.ts'
@@ -47,6 +48,7 @@ const marken: Array<[string, string]> = [
   ['ardent plus', 'Ardent Plus'],
 ]
 for (const [roh, soll] of marken) pruefe(`providerName("${roh}") == "${soll}"`, providerName(roh) === soll, providerName(roh))
+pruefe('die Seite gleicht gespeicherte Namen an, ohne Klammern zu verlieren', markenSchreibweise('Amazon Prime (Rtl+ Max)') === 'Amazon Prime (RTL+ Max)')
 
 /** Die Wege, die der Bau aus diesen JustWatch-Einträgen für Titel ohne Weg anlegt: je Titel die Namen. */
 function wegeNamen(jw: Record<string, JwEintrag>, ids: number[]): Map<number, string[]> {

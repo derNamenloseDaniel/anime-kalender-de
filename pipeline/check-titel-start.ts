@@ -136,8 +136,10 @@ registerHooks({
 })
 ignoriereCss()
 const uhr = attrappeUhr()
+/** Die Takte von `planeNachladen`; der Test löst sie von Hand aus. */
+const takte: (() => void)[] = []
 const hoerer = new Map<string, Set<() => void>>()
-const dom = installiereMiniDom({ ...uhr, matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }), location: ort, localStorage: lager, history: { replaceState() {}, pushState() {}, state: null }, scrollTo() {}, navigator: { userAgent: 'mini-dom' }, innerWidth: 400, innerHeight: 800, getComputedStyle: () => ({}), setInterval: () => 0, clearInterval() {} } as never, () => ({}))
+const dom = installiereMiniDom({ ...uhr, matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }), location: ort, localStorage: lager, history: { replaceState() {}, pushState() {}, state: null }, scrollTo() {}, navigator: { userAgent: 'mini-dom' }, innerWidth: 400, innerHeight: 800, getComputedStyle: () => ({}), setInterval: (f: () => void) => takte.push(f), clearInterval() {} } as never, () => ({}))
 Object.assign(window, {
   addEventListener: (art: string, f: () => void) => void hoerer.set(art, (hoerer.get(art) ?? new Set()).add(f)),
   removeEventListener: (art: string, f: () => void) => void hoerer.get(art)?.delete(f),
@@ -234,6 +236,45 @@ console.log('\nLaden: erst das Panel, dann die Woche')
   const voll = baueDataset(structuredClone(KERN), RELEASES, EVENTS, META as never)
   meldeVoll(voll)
   pruefe('kommt der volle Datensatz, kennt er danach auch die Teile der Seite', voll.titleById.has(900003) && voll.titleById.has(900004))
+}
+
+console.log('\nStartdaten: wann die vollen Dateien folgen')
+{
+  const { useStartdaten } = await import('../web/src/lib/start-daten.ts')
+  const { EMPTY_FILTERS } = await import('../web/src/lib/filters.ts')
+  const ort2 = (view: string, title?: number, date = HEUTE) => ({ view, title, date, filters: { ...EMPTY_FILTERS } }) as never
+  const lauf = async (erst: never, dann: never) => {
+    gefragt = []
+    takte.length = 0
+    let stand: ReturnType<typeof useStartdaten> | undefined
+    let aktuell = erst
+    const Probe = () => { stand = useStartdaten(aktuell, HEUTE); return null }
+    const w = createRoot(dom.wurzel as unknown as Element)
+    const zeige = () => act(async () => { w.render(h(Probe)); await kurz(); await kurz() })
+    await zeige()
+    const start = stand!
+    const vorher = VOLLE.some((d) => gefragt.includes(d))
+    const gesucht: string[] = []
+    Object.assign(document, { querySelectorAll: (s: string) => { gesucht.push(s); return [] } })
+    takte.forEach((f) => f())
+    Object.assign(document, { querySelectorAll: () => [] })
+    aktuell = dann
+    await zeige()
+    const nachher = VOLLE.every((d) => gefragt.includes(d))
+    await act(async () => w.unmount())
+    return { start, gesucht: gesucht.join(), voll: `${vorher}/${nachher}` }
+  }
+  const eigen = ort2('woche', 900003)
+  const zu = await lauf(eigen, ort2('woche'))
+  pruefe('Titel über der Woche: dahinter die Wochen-Datei, im Panel die Reihe der Seite', zu.start.data?.titles.length === 1 && !zu.start.ohneTermine && zu.start.voll === undefined && zu.start.panel?.titleById.has(900003) === true, zu.start.data?.titles.length)
+  pruefe('das Nachladen wartet auf die Bilder des Panels, nicht auf die der Woche dahinter', zu.gesucht === '[data-panel] img', zu.gesucht)
+  pruefe('Panel zu: die Woche reicht, nichts lädt deswegen', zu.voll === 'false/false', zu.voll)
+  pruefe('ein anderer Titel verlangt die vollen Dateien', (await lauf(eigen, ort2('woche', 900010))).voll === 'false/true')
+  pruefe('eine andere Ansicht auch', (await lauf(eigen, ort2('monat', 900003))).voll === 'false/true')
+  pruefe('eine andere Woche auch', (await lauf(eigen, ort2('woche', undefined, '2027-01-08'))).voll === 'false/true')
+  const spaet = await lauf(ort2('woche', 900003, '2027-02-05'), ort2('woche', undefined, '2027-02-05'))
+  pruefe('Termin in einer anderen Woche: dahinter nur `meta`, gemeldet als ohne Termine', spaet.start.data?.titles.length === 0 && spaet.start.data.meta.titleCount === 1 && spaet.start.ohneTermine, spaet.start.ohneTermine)
+  pruefe('dort verlangt schon das Schließen des Panels die vollen Dateien', spaet.voll === 'false/true', spaet.voll)
 }
 
 console.log('\nEchte App: Panel aus der Seite, volle Dateien danach')

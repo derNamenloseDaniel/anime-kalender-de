@@ -36,8 +36,8 @@ export const JSON_STEMPEL = {
 }
 export const GESUNDHEIT_PFAD = 'data/source-health.json'
 export const VERPASSTE_PFAD = 'daniel-zum-abarbeiten/listen/12-verpasste-termine.md'
-/** Felder einer Verlaufszeile, die bei jedem Lauf anders sind, ohne dass sich der Bestand geändert hat. */
-export const HISTORIE_STEMPEL = ['zeitpunkt', 'laufId', 'basis', 'delta']
+/** Felder einer Verlaufszeile, die bei jedem Lauf anders sind, ohne dass sich der Bestand geändert hat; `stand` ist die Prüfsumme der Titeldatei, die selbst verglichen wird. */
+export const HISTORIE_STEMPEL = ['zeitpunkt', 'laufId', 'basis', 'stand', 'delta']
 export const HISTORIE_PFAD = 'data/bestand-historie.jsonl'
 export const VORFAELLE_PFAD = 'daniel-zum-abarbeiten/listen/17-vorfaelle.md'
 

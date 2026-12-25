@@ -18,7 +18,15 @@ export interface TitelStartZiel {
   setTitel: (t: TitelStart) => void
   setWoche: (w: WochenStart) => void
   starteVoll: () => void
+  /** Ruft `f` bei der nächsten Bedienung (`planeNachladen`). */
+  beiBedienung: (f: () => void) => void
 }
+
+/**
+ * Ob das Panel die ganze Breite einnimmt (`max-w-lg`, 32 rem): Dann ist die Woche dahinter unsichtbar. Sie zeichnet dort erst bei der ersten Bedienung, ebenso
+ * laden die vollen Dateien: Vorher kosteten verdeckte Cover rund 400 KB und Rechenzeit, und eines davon galt als größtes Bild der Seite (LCP).
+ */
+export const panelDecktAlles = (): boolean => window.matchMedia('(max-width: 32rem)').matches
 
 /** Ob die Adresse genau den Titel über der Woche öffnet, den die Seite trägt (Marke im Kopf, `pipeline/lib/titel-start-seite.ts`). */
 export const titelStartMoeglich = (route: Pick<AppRoute, 'view' | 'title'>): boolean =>

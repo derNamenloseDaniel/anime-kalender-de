@@ -11,7 +11,7 @@ import { setzeTabTitelQuelle, type AppRoute } from './router.ts'
 import { tabTitelFuerId } from '../components/detail/titelwechsel.ts'
 import { nachladeVorwaermen } from './nachlade-vorwaermen.ts'
 import { brauchtNurMeta, metaDataset } from './routen-daten.ts'
-import { holeTitelStart, meldeVoll, titelLage, titelStartMoeglich, type TitelStart } from './titel-start.ts'
+import { holeTitelStart, meldeVoll, panelDecktAlles, titelLage, titelStartMoeglich, type TitelStart } from './titel-start.ts'
 
 /** Nach dem Wochen-Start längstens so lange, bis das Nachladen der vollen Daten beginnt (Bilder der ersten Karten haben Vorrang). */
 const NACHLADEN_SPAETESTENS_MS = 6000
@@ -77,9 +77,9 @@ function sichtbareBilderFertig(bilder: string): boolean {
 
 /**
  * Plant das Nachladen der vollen Daten: sobald die sichtbaren Karten ihr Bild haben (spätestens nach 6 s), im Leerlauf — oder sofort,
- * wenn jemand die Seite bedient (Tippen, Scrollen, Taste). Gibt die Aufräumfunktion zurück.
+ * wenn jemand die Seite bedient (Tippen, Scrollen, Taste). `bilder === null`: nur bei Bedienung. Gibt die Aufräumfunktion zurück.
  */
-export function planeNachladen(starte: () => void, bilder = 'article img'): () => void {
+export function planeNachladen(starte: () => void, bilder: string | null = 'article img'): () => void {
   const abbau: (() => void)[] = []
   const los = () => {
     abbau.forEach((a) => a())
@@ -89,6 +89,7 @@ export function planeNachladen(starte: () => void, bilder = 'article img'): () =
     window.addEventListener(ereignis, los, { passive: true })
     abbau.push(() => window.removeEventListener(ereignis, los))
   }
+  if (bilder === null) return () => abbau.forEach((a) => a())
   const begonnen = Date.now()
   const takt = window.setInterval(() => {
     if (!sichtbareBilderFertig(bilder) && Date.now() - begonnen < NACHLADEN_SPAETESTENS_MS) return
@@ -129,8 +130,8 @@ function useNachladen({ teil, dbTeil, metaTeil, saisonTeil, titelTeil }: Startte
     if ((!teil && !dbTeil && !metaTeil) || titelTeil || voll) return
     return planeNachladen(starteVoll, dbTeil ? 'main img' : undefined)
   }, [teil, dbTeil, metaTeil, titelTeil, voll, starteVoll])
-  /* Auf der Titelseite haben die Bilder und die kleinen Dateien des Panels Vorrang, nicht die der Woche dahinter. */
-  useEffect(() => (titelTeil && !voll ? planeNachladen(starteVoll, '[data-panel] img') : undefined), [titelTeil, voll, starteVoll])
+  /* Auf der Titelseite haben die Bilder und die kleinen Dateien des Panels Vorrang, nicht die der Woche dahinter; deckt das Panel alles ab, folgt der Rest erst bei Bedienung. */
+  useEffect(() => (titelTeil && !voll ? planeNachladen(starteVoll, panelDecktAlles() ? null : '[data-panel] img') : undefined), [titelTeil, voll, starteVoll])
   useEffect(() => (saisonTeil && !voll ? planeNachladen(starteVoll, 'main img') : undefined), [saisonTeil, voll, starteVoll])
 
   /* Erst wenn der volle Datensatz da ist, liegen die Nachlade-Pakete im Leerlauf bereit. */
@@ -199,7 +200,7 @@ export function useStartdaten(route: AppRoute, heute: string, schalter: DbSchalt
     /* Der Reiter „Jetzt“ der Saison startet aus ihrer Kopfdatei (`saison-start.ts`). */
     if (saisonStartMoeglich(erste)) return holeKopf(heute, setSaisonTeil, starteVoll, loadSaisonKopfStart, saisonKopfGiltHeute)
     /* Die Titelseite trägt ihren Titel selbst (`titel-start.ts`). */
-    if (titelStartMoeglich(erste)) return holeTitelStart(erste, heute, { setTitel: setTitelTeil, setWoche: setTeil, starteVoll })
+    if (titelStartMoeglich(erste)) return holeTitelStart(erste, heute, { setTitel: setTitelTeil, setWoche: setTeil, starteVoll, beiBedienung: (f) => planeNachladen(f, null) })
     /* Das Skript im Kopf der Seite hat schon entschieden, welche Dateien vorgeladen sind (`tools/vite-vorladen.ts`). */
     if (!wochenStartMoeglich(erste) || (window as { __akWoche?: boolean }).__akWoche === false) return starteVoll()
     loadWochenStart()

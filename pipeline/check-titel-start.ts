@@ -141,7 +141,10 @@ const uhr = attrappeUhr()
 /** Die Takte von `planeNachladen`; der Test löst sie von Hand aus. */
 const takte: (() => void)[] = []
 const hoerer = new Map<string, Set<() => void>>()
-const dom = installiereMiniDom({ ...uhr, matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }), location: ort, localStorage: lager, history: { replaceState() {}, pushState() {}, state: null }, scrollTo() {}, navigator: { userAgent: 'mini-dom' }, innerWidth: 400, innerHeight: 800, getComputedStyle: () => ({}), setInterval: (f: () => void) => takte.push(f), clearInterval() {} } as never, () => ({}))
+/** Fensterbreite in rem: am Rechner 80, am Handy 24 (`panelDecktAlles` fragt nach höchstens 32). */
+let breite = 80
+const passt = (abfrage: string): boolean => { const m = /^\(max-width: (\d+)rem\)$/.exec(abfrage); return m !== null && breite <= Number(m[1]) }
+const dom = installiereMiniDom({ ...uhr, matchMedia: (abfrage: string) => ({ matches: passt(abfrage), addEventListener() {}, removeEventListener() {} }), location: ort, localStorage: lager, history: { replaceState() {}, pushState() {}, state: null }, scrollTo() {}, navigator: { userAgent: 'mini-dom' }, innerWidth: 400, innerHeight: 800, getComputedStyle: () => ({}), setInterval: (f: () => void) => takte.push(f), clearInterval() {} } as never, () => ({}))
 Object.assign(window, {
   addEventListener: (art: string, f: () => void) => void hoerer.set(art, (hoerer.get(art) ?? new Set()).add(f)),
   removeEventListener: (art: string, f: () => void) => void hoerer.get(art)?.delete(f),
@@ -154,7 +157,7 @@ const klassen = { contains: () => false, add() {}, remove() {}, toggle: () => fa
 Object.assign(document.documentElement, { classList: klassen, dataset: {} })
 Object.assign(Object.getPrototypeOf(dom.wurzel), { classList: klassen, dataset: {}, querySelector: () => null, querySelectorAll: () => [], closest: () => null, getBoundingClientRect: () => ({ top: 0, bottom: 0, left: 0, right: 0, width: 0, height: 0 }), scrollIntoView() {}, scrollTo() {} })
 
-const { holeTitelStart, meldeVoll, titelLage, titelStartMoeglich, TITEL_START_FRIST_MS } = await import('../web/src/lib/titel-start.ts')
+const { holeTitelStart, meldeVoll, panelDecktAlles, titelLage, titelStartMoeglich, TITEL_START_FRIST_MS } = await import('../web/src/lib/titel-start.ts')
 const { ergaenzeTitel, ladeTitelStart, liesTitelStart, titelDataset } = await import('../web/src/lib/titel-start-laden.ts')
 const { baueDataset } = await import('../web/src/lib/data.ts')
 type Datensatz = ReturnType<typeof baueDataset>
@@ -204,7 +207,7 @@ console.log('\nWeiche und Datensatz des Panels')
 console.log('\nWeiche: Frist und Fehler')
 {
   let voll = 0
-  const ziel = { setTitel() {}, setWoche() {}, starteVoll: () => void voll++ }
+  const ziel = { setTitel() {}, setWoche() {}, starteVoll: () => void voll++, beiBedienung() {} }
   pruefe('die Frist ist 8 s', TITEL_START_FRIST_MS === 8000)
   const offenVorher = uhr.offen()
   holeTitelStart(route('woche', 900003), HEUTE, ziel, () => new Promise(() => {}))
@@ -229,14 +232,21 @@ console.log('\nWeiche: Frist und Fehler')
 
 console.log('\nLaden: erst das Panel, dann die Woche')
 {
-  const lauf = async (r: never): Promise<string> => {
+  let bediene = (): void => {}
+  const lauf = async (r: never, danach = false): Promise<string> => {
     const folge: string[] = []
-    await ladeTitelStart(r, HEUTE, { setTitel: (t) => void folge.push(`titel ${t.id} ${t.hintergrund.titles.length} ${t.data.titleById.size}`), setWoche: (w) => void folge.push(`woche ${w.von}`), starteVoll: () => void folge.push('voll') })
+    await ladeTitelStart(r, HEUTE, { setTitel: (t) => void folge.push(`titel ${t.id} ${t.hintergrund.titles.length} ${t.data.titleById.size}`), setWoche: (w) => void folge.push(`woche ${w.von}`), starteVoll: () => void folge.push('voll'), beiBedienung: (f) => { folge.push('wartet'); bediene = f } })
+    if (danach) bediene()
     return folge.join('; ')
   }
   const TITEL_ZUERST = 'titel 900003 0 4'
   pruefe('Datum in der Woche der Datei: Panel, dann Woche', (await lauf(route('woche', 900003))) === `${TITEL_ZUERST}; woche 2026-12-21`)
   pruefe('Datum außerhalb: nur das Panel', (await lauf(route('woche', 900003, '2027-02-05'))) === TITEL_ZUERST)
+  breite = 32
+  pruefe('deckt das Panel die ganze Breite ab (bis 32 rem), wartet die Woche auf die erste Bedienung', panelDecktAlles() && (await lauf(route('woche', 900003))) === `${TITEL_ZUERST}; wartet` && (await lauf(route('woche', 900003), true)) === `${TITEL_ZUERST}; wartet; woche 2026-12-21`)
+  breite = 33
+  pruefe('ab 33 rem nicht', !panelDecktAlles())
+  breite = 80
   Object.assign(window, { __akWoche: false })
   pruefe('das Skript im Kopf hat die Woche nicht vorgeladen: nur das Panel', (await lauf(route('woche', 900003))) === TITEL_ZUERST)
   Object.assign(window, { __akWoche: true })
@@ -295,6 +305,29 @@ console.log('\nStartdaten: wann die vollen Dateien folgen')
     await ruhe()
     pruefe('der eigene Titel behält seinen Datensatz, wenn der volle kommt (kein zweites Rechnen)', stand!.voll !== undefined && vor !== undefined && stand!.panel === vor)
     await act(async () => w.unmount())
+  }
+  {
+    breite = 24
+    gefragt = []
+    takte.length = 0
+    let stand: ReturnType<typeof useStartdaten> | undefined
+    const Probe = () => { stand = useStartdaten(eigen, HEUTE); return null }
+    const w = createRoot(dom.wurzel as unknown as Element)
+    const ruhe = () => act(async () => void (await kurz()))
+    await act(async () => w.render(h(Probe)))
+    await ruhe()
+    await ruhe()
+    pruefe('Handy: hinter dem Panel nur `meta`, kein Takt, keine vollen Dateien', stand!.panel?.titleById.has(900003) === true && stand!.ohneTermine && takte.length === 0 && VOLLE.every((d) => !gefragt.includes(d)), [stand!.ohneTermine, takte.length, gefragt])
+    gesperrt = [...VOLLE]
+    await act(async () => hoerer.get('touchstart')?.forEach((f) => f()))
+    await ruhe()
+    pruefe('Handy: die erste Bedienung bringt die Woche und holt die vollen Dateien', stand!.data?.titles.length === 1 && !stand!.ohneTermine && VOLLE.every((d) => gefragt.includes(d)), [stand!.data?.titles.length, gefragt])
+    gesperrt = []
+    await act(async () => freigeben.forEach((f) => f()))
+    freigeben = []
+    await ruhe()
+    await act(async () => w.unmount())
+    breite = 80
   }
   const spaet = await lauf(ort2('woche', 900003, '2027-02-05'), ort2('woche', undefined, '2027-02-05'))
   pruefe('Termin in einer anderen Woche: dahinter nur `meta`, gemeldet als ohne Termine', spaet.start.data?.titles.length === 0 && spaet.start.data.meta.titleCount === 1 && spaet.start.ohneTermine, spaet.start.ohneTermine)

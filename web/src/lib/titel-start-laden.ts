@@ -6,7 +6,7 @@ import { wocheDeckt } from '@shared/wochen-datei.ts'
 import { baueDataset, ergaenzeReihenCover, ladeTitelBestand, loadMeta, loadWochenStart, type Dataset, type WochenStart } from './data.ts'
 import { metaDataset } from './routen-daten.ts'
 import type { AppRoute } from './router.ts'
-import { beiVoll, type TitelStartZiel } from './titel-start.ts'
+import { beiVoll, panelDecktAlles, type TitelStartZiel } from './titel-start.ts'
 
 /** Die eingebetteten Daten der Seite; wirft, wenn sie fehlen oder unlesbar sind (dann startet die Seite aus den vollen Dateien). */
 export function liesTitelStart(seite: Pick<Document, 'getElementById'>, id: number): TitelStartDaten {
@@ -49,7 +49,7 @@ async function ladeWoche(datum: string, heute: string): Promise<WochenStart | un
 
 /**
  * Baut den Start aus der Seite. Das Panel zeichnet zuerst, die Woche dahinter als Übergang danach: In einem Zug hielte sie das Panel auf.
- * Ohne Woche bleibt das Wochen-Skelett, bis die vollen Dateien da sind.
+ * Deckt das Panel alles ab, wartet die Woche auf die erste Bedienung. Ohne Woche bleibt das Wochen-Skelett, bis die vollen Dateien da sind.
  */
 export async function ladeTitelStart(route: AppRoute, heute: string, ziel: TitelStartZiel): Promise<void> {
   const d = liesTitelStart(document, route.title!)
@@ -63,5 +63,8 @@ export async function ladeTitelStart(route: AppRoute, heute: string, ziel: Titel
   )
   ziel.setTitel({ id: d.id, data: titelDataset(d, meta, voll), hintergrund: metaDataset(meta) })
   const w = await woche
-  if (w) startTransition(() => ziel.setWoche(w))
+  if (!w) return
+  const zeige = () => startTransition(() => ziel.setWoche(w))
+  if (panelDecktAlles()) ziel.beiBedienung(zeige)
+  else zeige()
 }

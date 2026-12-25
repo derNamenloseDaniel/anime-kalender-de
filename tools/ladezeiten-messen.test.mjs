@@ -48,6 +48,9 @@ window.dauer = performance.now() - start</script>`)
   }
 }
 
+/** Änderungszeit eines frischen Baus: immer nach `web/src` (das feste Datum 31.12.2026 hätte den Test ab dem 01.01.2027 dauerhaft rot gemacht). */
+const FRISCH = new Date(Date.now() + 86_400_000)
+
 const wurzel = wegwerfWurzel('ladezeiten-messen-test')
 try {
   const BAUSTEINE = ['ladezeiten-messen', 'dist-frisch', 'tempo-kern', 'ladezeiten-lauf', 'ladezeiten-grenzen', 'ladezeiten-ausgabe']
@@ -81,7 +84,7 @@ try {
   // Rechenarbeit von rund 0,4 s bleibt mit `--drossel 1` unter der Grenze (1344 ms), mit der Vorgabe 4 darüber (1,6 s).
   const schreibeSchnelleSeite = async () => {
     schreibe(wurzel, 'dist/index.html', kalenderSeite({ arbeit: await arbeitFuer(400) }))
-    utimesSync(join(wurzel, 'dist/index.html'), new Date('2026-12-31T00:00:00Z'), new Date('2026-12-31T00:00:00Z'))
+    utimesSync(join(wurzel, 'dist/index.html'), FRISCH, FRISCH)
   }
   await schreibeSchnelleSeite()
   schreibe(wurzel, 'web/src/a.txt', 'neuer')
@@ -120,7 +123,7 @@ try {
 
   // Termin erst nach 1500 ms: nur „Kalender sichtbar“ reißt die Grenze, Exit 1.
   schreibe(wurzel, 'dist/index.html', kalenderSeite({ verzoegerungMs: 1500 }))
-  utimesSync(join(wurzel, 'dist/index.html'), new Date('2026-12-31T00:00:00Z'), new Date('2026-12-31T00:00:00Z'))
+  utimesSync(join(wurzel, 'dist/index.html'), FRISCH, FRISCH)
   // Auch hier kann Last eine andere Zeile über ihre Grenze schieben; erwartet wird der Lauf, in dem es allein „Kalender sichtbar“ ist.
   const nurSichtbar = (l) => nurDieseLangsam(l, tabelle(l.stdout), 1, 'Kalender sichtbar')
   const langsam = ersterGelungener(() => lauf(), nurSichtbar).ergebnis

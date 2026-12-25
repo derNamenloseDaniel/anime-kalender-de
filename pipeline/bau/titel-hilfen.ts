@@ -316,9 +316,10 @@ export function adnHinweis(
 ): string | undefined {
   const saetze: string[] = []
   if (teileAnzahl > 1) {
-    saetze.push(
-      `ADN führt diese Staffel als Folgen ${abschnitt.adnVon}–${abschnitt.adnBis} der ADN-Staffel ${block.season ?? '?'}.`,
-    )
+    /* Ein Block kann zwei ADN-Staffeln umfassen (Dan Da Dan, beide `dandadan_tv`): Es zählt die der Folgen dieses Abschnitts. */
+    const imAbschnitt = block.episodes.filter((e) => e.season && e.episode! >= abschnitt.adnVon && e.episode! <= abschnitt.adnBis)
+    const staffel = [...new Set(imAbschnitt.map((e) => e.season))].join(' und ') || '?'
+    saetze.push(`ADN führt diese Staffel als Folgen ${abschnitt.adnVon}–${abschnitt.adnBis} der ADN-Staffel ${staffel}.`)
   }
   if (unscharf && title?.episodes && title.episodes !== folgenzahl) {
     saetze.push(

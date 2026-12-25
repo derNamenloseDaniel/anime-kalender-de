@@ -179,7 +179,7 @@ export function werteWeitereQuellenAus({ releases, titles, adnKatalog, adnVerwei
   setzeJoynPauschal(titles)
   // Das Gedächtnis schreibt nur der Bau; Checks geben eine Kulisse als `schreibWurzel` vor.
   const adnArchiv = ladeAdnArchiv({ pflegen: true, schreibWurzel })
-  const adnAdressen = schaerfeAdnAdressen({ adnKatalog, releases, titles, adnVerweiseErgaenzt })
+  const adnAdressen = schaerfeAdnAdressen({ adnKatalog, adnArchiv, releases, titles, adnVerweiseErgaenzt })
   stelleRtlAdressenUm({ titles })
   belegeAdnAusGedaechtnis({ titles, adnArchiv })
   const adnStreamSchaerfen = baueAdnStreamSchaerfer({ ...adnAdressen, adnArchiv })

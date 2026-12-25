@@ -5,7 +5,7 @@
  * ausdrücklich sagt. Alles andere braucht ein Auge — und einen kurzen Blick ins
  * Video, den kein Skript ersetzt.
  *
- * Aufruf: node pipeline/report-youtube.mjs
+ * Aufruf: npm run data:youtube:report
  */
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { resolve, dirname } from 'node:path'
@@ -16,7 +16,7 @@ import { todayIso } from '../shared/time.ts'
 const wurzel = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const quelle = resolve(wurzel, 'data/youtube-befunde.json')
 if (!existsSync(quelle)) {
-  console.error('Erst `node pipeline/check-youtube.mjs` laufen lassen.')
+  console.error('Erst `npm run data:youtube:titel` laufen lassen.')
   process.exit(1)
 }
 const befunde = JSON.parse(readFileSync(quelle, 'utf8'))

@@ -116,9 +116,10 @@ assert.ok(gemeldet.every((z) => z.includes('Wartepunkt verfehlt (News ')) && gem
 console.log('cls-erstladen: fussUrteil, Ladefälle, Wartepunkte und Mindest-Verzögerung in Ordnung')
 
 // Folgetag (25.12.2026): dieselbe Messung mit der Browser-Uhr am Tag nach dem Bau
-assert.deepEqual(FOLGETAG_ROUTEN.map((r) => [r.route, r.bis.source]), [['#/woche', '\\/events\\.json'], ['#/datenbank', '\\/datenbank-kacheln\\.json'], ['#/saison', '\\/events\\.json']], 'die Ansichten mit eigener Kopfdatei, je mit der Datei, die sie ablöst')
+assert.deepEqual(FOLGETAG_ROUTEN.map((r) => r.route), ['#/woche', '#/datenbank', '#/saison'], 'die Ansichten mit eigener Kopfdatei')
 await aufDatei(Promise.resolve(), 'kommt', 1000)
 await assert.rejects(aufDatei(new Promise(() => {}), '#/datenbank: kacheln', 5), /#\/datenbank: kacheln nach 5 ms nicht abgerufen, die Messung wäre blind/, 'kommt die Datei nie, bricht die Messung ab')
+await assert.rejects(aufDatei(new Promise(() => {}), () => '#/news: news.json', 5), /#\/news: news\.json nach 5 ms/, 'der Text darf erst beim Ablauf entstehen')
 assert.equal(new Date(folgetagMittag('2026-12-24')).toISOString(), '2026-12-25T12:00:00.000Z')
 assert.equal(new Date(folgetagMittag('2026-12-31')).toISOString(), '2027-01-01T12:00:00.000Z')
 assert.equal(folgetagMittag(undefined), null)
@@ -145,6 +146,6 @@ assert.equal(folgetagMittag('gestern'), null)
   const quelle = readFileSync(new URL('./cls-erstladen.mjs', import.meta.url), 'utf8')
   assert.match(quelle, /erstladenMessen\(\{ dist, profil, routen: FOLGETAG_ROUTEN, uhr: folgetagUhr\(dist\) \}\)/, 'der Lauf misst den Folgetag mit')
   assert.match(quelle, /if \(uhr !== null\) await seite\.addInitScript\(uhrVorstellen, uhr - Date\.now\(\)\)/, 'die Uhr geht in jede Seite')
-  assert.match(quelle, /if \(da\) await aufDatei\(da, .*\)\n\s+await seite\.waitForTimeout\(3000\)/, 'die Ruhezeit beginnt nach der Datei')
+  assert.match(quelle, /await aufDatei\(zaehler\.alle, .*\n\s+await ruheAbwarten\(seite\)/, 'die Ruhezeit beginnt nach den Dateien')
 }
 console.log('cls-erstladen: Folgetag (Uhr, Stand, Verdrahtung) in Ordnung')

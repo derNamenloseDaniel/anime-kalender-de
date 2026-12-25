@@ -1,0 +1,249 @@
+# Von Hand geprüfte Belege ohne Fundstelle (Liste daniel-zum-abarbeiten/listen/22-belege-ohne-fundstelle.md; Leser: pipeline/lib/beleg-geprueft.ts).
+# stand: belegt  = an dem Tag gelesen, die Stelle nennt Titel und gezeigten Termin (grund: was dort steht).
+# stand: unsicher = Seite nennt Termin oder Sender nicht, einen überholten Termin, oder sie ließ sich nicht lesen (grund).
+# Ein Eintrag entfernt keinen Beleg und ändert keinen Termin.
+- url: "https://www.anime2you.de/news/1044447/miss-kobayashis-dragon-maid-steelbook-edition/"
+  titel: [107717]
+  stand: unsicher
+  am: "2026-12-24"
+  grund: "Staffel 2 Steelbook mit deutscher Sprache; der Termin 6.11. dort ist überholt (heute 4.12.)"
+- url: "https://www.anime2you.de/news/1045437/30-crunchyroll-animoon-termine-verschoben/"
+  titel: [532, 1239, 996]
+  stand: belegt
+  am: "2026-12-24"
+  grund: "Tabelle: Staffel 3 auf 18.12., Staffel 4 auf 15.01., Staffel 5 auf 19.02."
+- url: "https://www.anime2you.de/news/1056789/akiba-pass-shop-sailor-moon-und-mehr/"
+  titel: [740, 1239, 996]
+  stand: belegt
+  am: "2026-12-24"
+  grund: "Staffel 2 20.11., Staffel 4 15.01., Staffel 5 19.02."
+- url: "https://www.anime2you.de/news/1068595/28-blu-ray-verschiebungen/"
+  titel: [740, 178754]
+  stand: belegt
+  am: "2026-12-24"
+  grund: "Sailor Moon Staffel 2 auf 20.11., Kaiju No. 8 Staffel 2 Komplettbox auf 5.3."
+- url: "https://www.anime2you.de/news/1044367/kaiju-no-8-staffel-2-disc-release/"
+  titel: [178754]
+  stand: unsicher
+  am: "2026-12-24"
+  grund: "Komplettbox mit deutscher Synchro; der Termin 4.12. dort ist überholt (heute 5.3.)"
+- url: "https://www.anime2you.de/news/1052189/die-koenigin-der-1000-jahre-blu-ray-komplettbox/"
+  titel: [1548]
+  stand: unsicher
+  am: "2026-12-24"
+  grund: "Komplettbox angekündigt; der Termin 10.12. dort ist überholt, Tonspur nicht genannt"
+- url: "https://www.anime2you.de/news/1076668/ksm-animoon-vier-disc-verschiebungen/"
+  titel: [1548]
+  stand: belegt
+  am: "2026-12-24"
+  grund: "Komplettbox vom 17.12. auf den 28.01. verschoben"
+- url: "https://www.anime2you.de/news/1052708/netflix-anime-neu-im-oktober-2026/"
+  titel: [190054]
+  stand: belegt
+  am: "2026-12-24"
+  grund: "25. Oktober: „My Happy Marriage“ Sonderfolgen, Sprache Deutsch"
+- url: "https://www.anime2you.de/news/1066144/netflix-held-ohne-klasse-und-mehr/"
+  titel: [190054]
+  stand: unsicher
+  am: "2026-12-24"
+  grund: "Special-Episoden auf Deutsch verfügbar; kein Datum genannt"
+- url: "https://www.anime2you.de/news/1054490/netflix-demon-slayer-infinity-castle-und-mehr/"
+  titel: [9513]
+  stand: unsicher
+  am: "2026-12-24"
+  grund: "Folgen 49 bis 60 auf Deutsch (28.09.); den Start 25.07. nennt er nicht"
+- url: "https://www.anime2you.de/news/1044599/prime-video-yu-gi-oh-5ds-und-mehr/"
+  titel: [21540]
+  stand: belegt
+  am: "2026-12-24"
+  grund: "beide Staffeln „Concrete Revolutio“ bei Prime Video, ausschließlich deutsch (27.08.)"
+- url: "https://www.anime2you.de/news/1073600/netflix-anime-neu-im-dezember-2026/"
+  titel: [210482]
+  stand: unsicher
+  am: "2026-12-24"
+  grund: "Finale am 4.12. auf Deutsch; den Start 25.09. nennt er nicht"
+- url: "https://www.anime2you.de/news/1073600/netflix-anime-neu-im-dezember-2026/"
+  titel: [209872]
+  stand: unsicher
+  am: "2026-12-24"
+  grund: "Staffel 3 wöchentlich auf Deutsch; den Start 10.10. nennt er nicht"
+- url: "https://www.anime2you.de/news/1063615/crunchyroll-apotheke-staffel-3-synchro-und-mehr/"
+  titel: [204389]
+  stand: unsicher
+  am: "2026-12-24"
+  grund: "Staffel 2 auf Deutsch bei Crunchyroll und Prime Video; kein Starttag genannt"
+- url: "https://www.anime2you.de/news/1037106/ksm-30-neue-lizenzen-und-disc-titel/"
+  titel: [202390]
+  stand: belegt
+  am: "2026-12-24"
+  grund: "Girls & Panzer das Finale Part 5: Disc 1. Halbjahr 2027, Synchronstudio G&G"
+- url: "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/"
+  titel: [177704]
+  stand: unsicher
+  am: "2026-12-24"
+  grund: "dort als „Mashle“ Staffel 3: Start 9.1.2027, Deutsch mit offenem Termin"
+- url: "https://www.anisearch.de/news/anime/58458,simulcast-uebersicht-sommer-2026"
+  titel: [209669, 135865, 188139, 184356, 159309, 210031]
+  stand: unsicher
+  am: "2026-12-24"
+  grund: "statt aniSearch (kein Abruf) gelesen: Anime2You 1022385 nennt Simulcaststart und Synchro ohne Termin"
+- url: "https://www.anisearch.de/news/anime/58458,simulcast-uebersicht-sommer-2026"
+  titel: [178789]
+  stand: unsicher
+  am: "2026-12-24"
+  grund: "statt aniSearch (kein Abruf) gelesen: Anime2You 1022385 nennt Simulcaststart und Synchro ohne Termin"
+- url: "https://de.wikipedia.org/wiki/Detektiv_Conan/Episodenliste"
+  titel: [235]
+  stand: unsicher
+  am: "2026-12-24"
+  grund: "nennt keine ProSieben-MAXX-Ausstrahlung 2026; der Termin stammt aus tv.de"
+- url: "https://de.wikipedia.org/wiki/Dragon_Ball/Episodenliste"
+  titel: [223]
+  stand: unsicher
+  am: "2026-12-24"
+  grund: "nennt weder ProSieben MAXX noch 2026; der Termin stammt aus tv.de"
+- url: "https://de.wikipedia.org/wiki/My_Hero_Academia/Episodenliste"
+  titel: [139630]
+  stand: unsicher
+  am: "2026-12-24"
+  grund: "nennt weder ProSieben MAXX noch den 18.11.2026; der Termin stammt aus tv.de"
+- url: "https://de.wikipedia.org/wiki/Pok%C3%A9mon_(Anime)/Horizonte"
+  titel: [158871]
+  stand: unsicher
+  am: "2026-12-24"
+  grund: "nennt 20.11.2026 für Staffel 4, den TV-Start 16.09. nicht"
+- url: "https://de.wikipedia.org/wiki/Super_Wings"
+  titel: [10012621]
+  stand: unsicher
+  am: "2026-12-24"
+  grund: "nennt weder den 7.10.2026 noch Toggo plus"
+- url: "https://de.wikipedia.org/wiki/The_Mighty_Nein"
+  titel: [-219080]
+  stand: unsicher
+  am: "2026-12-24"
+  grund: "deutsche Synchro genannt, den 24.03.2027 nicht (nur „2026“)"
+- url: "https://de.wikipedia.org/wiki/Shaolin_Wuzang"
+  titel: [102501]
+  stand: unsicher
+  am: "2026-12-24"
+  grund: "deutsche Fassung genannt, die DVD vom 21.10.2016 nicht"
+- url: "https://www.anisearch.de/article/185053,gods-games-we-play-gesamtausgabe-blu-ray"
+  titel: [144176]
+  stand: unsicher
+  am: "2026-12-24"
+  grund: "einzige Quelle, kein Abruf erlaubt; der Termin trägt schon „≈“"
+- url: "https://press.disneyplus.com/news/next-on-disney-plus-october-2026"
+  titel: [178083]
+  stand: unsicher
+  am: "2026-12-24"
+  grund: "Seite in dieser Sitzung nicht erreichbar"
+- url: "https://www.anisearch.de/article/156743,to-love-ru-darkness-2nd-komplettset"
+  titel: [21852]
+  stand: unsicher
+  am: "2026-12-24"
+  grund: "aniSearch ohne Abruf, die zweite Quelle (Anime News Network) nicht erreichbar"
+- url: "https://www.kinoheld.de/film/your-name-gestern-heute-und-fuer-immer"
+  titel: [21519]
+  stand: unsicher
+  am: "2026-12-24"
+  grund: "Kinoheld nicht abgerufen; zweite Quelle CineStar nicht nachgelesen"
+- url: "https://news.animationdigitalnetwork.com/de/2026/05/22/adn-animagic-live-synchro-mit-mayumi-tanaka/"
+  titel: [171018, 185660]
+  stand: unsicher
+  am: "2026-12-24"
+  grund: "ADN wird nicht abgerufen; Zeile mit Titel und Termin nicht nachgelesen"
+- url: "https://news.animationdigitalnetwork.com/de/2026/09/30/tougen-anki-start-von-staffel-2-im-simulcast-bei-adn/"
+  titel: [177474]
+  stand: unsicher
+  am: "2026-12-24"
+  grund: "ADN wird nicht abgerufen; Zeile mit Titel und Termin nicht nachgelesen"
+- url: "https://news.animationdigitalnetwork.com/de/2026/06/01/sailor-moon-sailor-stars-staffel-5-im-stream-bei-adn/"
+  titel: [530, 740, 532, 1239]
+  stand: unsicher
+  am: "2026-12-24"
+  grund: "ADN wird nicht abgerufen; Zeile mit Titel und Termin nicht nachgelesen"
+- url: "https://news.animationdigitalnetwork.com/de/2026/09/28/line-up-zur-herbst-season-2026-neue-anime-bei-adn/"
+  titel: [18679]
+  stand: unsicher
+  am: "2026-12-24"
+  grund: "ADN wird nicht abgerufen; Zeile mit Titel und Termin nicht nachgelesen"
+- url: "https://news.animationdigitalnetwork.com/de/2026/10/26/die-1-euro-aktion-ist-zurueck-streame-anime-fuer-1e-bei-adn/"
+  titel: [16498]
+  stand: unsicher
+  am: "2026-12-24"
+  grund: "ADN wird nicht abgerufen; Zeile mit Titel und Termin nicht nachgelesen"
+- url: "https://news.animationdigitalnetwork.com/de/2026/10/15/reincarnated-as-a-dragon-hatchling-cast-alle-infos-zur-deutschen-synchro/"
+  titel: [187941]
+  stand: unsicher
+  am: "2026-12-24"
+  grund: "ADN wird nicht abgerufen; Zeile mit Titel und Termin nicht nachgelesen"
+- url: "https://news.animationdigitalnetwork.com/de/2026/11/03/adn-bringt-tv-app-heraus-streame-anime-auf-fernseher-und-konsole/"
+  titel: [16498]
+  stand: unsicher
+  am: "2026-12-24"
+  grund: "ADN wird nicht abgerufen; Zeile mit Titel und Termin nicht nachgelesen"
+- url: "https://www.joyn.de/serien/clannad-dpp0mkvw37d3"
+  titel: [2167, 4181]
+  stand: unsicher
+  am: "2026-12-24"
+  grund: "Joyn wird nicht abgerufen; einzige Quelle der Meldung"
+- url: "https://news.animationdigitalnetwork.com/de/2026/11/02/i-parry-everything-jetzt-auf-deutsch-im-stream-bei-adn/"
+  titel: [170695]
+  stand: unsicher
+  am: "2026-12-24"
+  grund: "ADN wird nicht abgerufen; Zeile mit Titel und Termin nicht nachgelesen"
+- url: "https://www.joyn.de/serien/to-love-ru-darkness"
+  titel: [20995, 13663]
+  stand: unsicher
+  am: "2026-12-24"
+  grund: "Joyn wird nicht abgerufen; einzige Quelle der Meldung"
+- url: "https://www.joyn.de/filme/akira"
+  titel: [47]
+  stand: unsicher
+  am: "2026-12-24"
+  grund: "Joyn wird nicht abgerufen; einzige Quelle der Meldung"
+- url: "https://news.animationdigitalnetwork.com/de/2026/11/10/adn-erscheint-mit-app-auf-fire-tv-und-ps4/"
+  titel: [530, 740, 532, 1239, 171018, 185660, 16498]
+  stand: unsicher
+  am: "2026-12-24"
+  grund: "ADN wird nicht abgerufen; Zeile mit Titel und Termin nicht nachgelesen"
+- url: "https://news.animationdigitalnetwork.com/de/2026/11/16/witch-watch-staffel-2-ausstrahlung-in-2027-manga-beendet/"
+  titel: [180367]
+  stand: unsicher
+  am: "2026-12-24"
+  grund: "ADN wird nicht abgerufen; Zeile mit Titel und Termin nicht nachgelesen"
+- url: "https://www.joyn.de/serien/the-eminence-in-shadow"
+  titel: [130298, 161964]
+  stand: unsicher
+  am: "2026-12-24"
+  grund: "Joyn wird nicht abgerufen; einzige Quelle der Meldung"
+- url: "https://www.joyn.de/serien/fairy-fails"
+  titel: [6702]
+  stand: unsicher
+  am: "2026-12-24"
+  grund: "Joyn wird nicht abgerufen; einzige Quelle der Meldung"
+- url: "https://news.animationdigitalnetwork.com/de/2026/12/21/one-piece-film-god-valley-starttermin-teaser/"
+  titel: [4155, 459]
+  stand: unsicher
+  am: "2026-12-24"
+  grund: "ADN wird nicht abgerufen; Zeile mit Titel und Termin nicht nachgelesen"
+- url: "https://news.animationdigitalnetwork.com/de/2026/12/22/witch-watch-staffel-2-oktober-2027-teaser/"
+  titel: [180367]
+  stand: unsicher
+  am: "2026-12-24"
+  grund: "ADN wird nicht abgerufen; Zeile mit Titel und Termin nicht nachgelesen"
+- url: "https://news.animationdigitalnetwork.com/de/2026/12/21/dan-da-dan-staffel-3-juli-2027-film-2028/"
+  titel: [171018, 185660]
+  stand: unsicher
+  am: "2026-12-24"
+  grund: "ADN wird nicht abgerufen; Zeile mit Titel und Termin nicht nachgelesen"
+- url: "https://news.animationdigitalnetwork.com/de/2026/12/21/my-hero-academia-neuer-film/"
+  titel: [21459, 21856]
+  stand: unsicher
+  am: "2026-12-24"
+  grund: "ADN wird nicht abgerufen; Zeile mit Titel und Termin nicht nachgelesen"
+- url: "https://www.joyn.de/filme/nausicaae-prinzessin-aus-dem-tal-der-winde"
+  titel: [572]
+  stand: unsicher
+  am: "2026-12-24"
+  grund: "Joyn wird nicht abgerufen; einzige Quelle der Meldung"

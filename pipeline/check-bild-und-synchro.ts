@@ -16,7 +16,7 @@ import { waehleStaffel } from './lib/tmdb-staffel.ts'
 import { berechneAntwort } from '../web/src/components/detail/antwort-berechnen.ts'
 import { mitDubKennzeichen, terminAusEintrag } from './lib/anisearch-termine.ts'
 import { dubIdsNachAnisearch, deutschMarke, setzeMarkenFuerPruefung } from './lib/anisearch-marke.ts'
-import { ladeHandSeiten } from './lib/anisearch-hand.ts'
+import { pruefeMarkenstand } from './lib/anisearch-marke-stand.ts'
 import { anisearchBruecke } from './lib/anisearch-katalog-ids.ts'
 import { erstausgabeAlsNeuigkeit } from '../web/src/components/detail/antwort-regeln.ts'
 import { stufeVon } from '../web/src/lib/saison.ts'
@@ -111,13 +111,8 @@ const eintraegeDatei = JSON.parse(readFileSync('data/anisearch-eintraege.json', 
 const markeAbweichend = Object.entries(eintraegeDatei).filter(([id, e]) => (dubIds[id] ?? '-') !== e.dub).map(([id]) => id)
 pruefe('Eintragsdatei und Dub-Liste führen für jede aniSearch-Kennung dieselbe Marke', markeAbweichend.length === 0, markeAbweichend.slice(0, 10))
 const bruecke = anisearchBruecke()
-const auszug = JSON.parse(readFileSync('data/anisearch-dubs.json', 'utf8')) as Record<string, string>
-/* Eine neue Handbindung kennt der Auszug erst nach dem nächsten Abruf; bis dahin gilt die Marke der gebundenen Seite (`handMarken`, 25.12.2026). */
-const hand = ladeHandSeiten()
-const auszugAbweichend = Object.entries(auszug).filter(([titel, k]) => bruecke.has(titel) && !hand.has(titel) && (dubIds[bruecke.get(titel)!] ?? '-') !== k).map(([titel]) => titel)
-pruefe('Der Auszug je Titel stimmt über die Brücke mit der Dub-Liste überein', auszugAbweichend.length === 0, auszugAbweichend.slice(0, 10))
-const zuVielDeutsch = [...hand].filter(([titel, seite]) => !dubIds[String(seite)] && 'dpc'.includes(deutschMarke(Number(titel)) ?? '-')).map(([titel]) => titel)
-pruefe('Kein von Hand gebundener Titel trägt eine Marke mit Deutsch, die seine Seite nicht hat', zuVielDeutsch.length === 0, zuVielDeutsch.slice(0, 10))
+/* Der Auszug gegen die Liste, von Hand gebundene Titel gegen ihre Seite; Fixtures und der Test dieses Aufrufs stehen in `check-anisearch-handbindung.ts`. */
+pruefeMarkenstand(pruefe)
 const ohneMarke = [...bruecke].filter(([titel, anisearch]) => dubIds[anisearch] && deutschMarke(Number(titel)) !== dubIds[anisearch]).map(([titel]) => titel)
 pruefe('Jeder Titel der Brücke, dessen aniSearch-Eintrag Deutsch führt, trägt die Marke (auch wo der Auszug älter ist)', ohneMarke.length === 0, ohneMarke.slice(0, 10))
 pruefe('Psyren und Hyouken II (per Hand gebunden) stehen in der Brücke und tragen die Marke der Liste', [204011, 212503].every((id) => bruecke.has(String(id)) && deutschMarke(id) === dubIds[bruecke.get(String(id))!]))

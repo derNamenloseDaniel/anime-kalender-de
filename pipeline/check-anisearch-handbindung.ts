@@ -29,6 +29,7 @@ schreibe('anisearch-ids-hand.yaml', '# Kulisse, früher 900004: 910024\n900002: 
 const abruf = (anisearchId: number, runtimeMinutes: number) => ({ anisearchId, info: { runtimeMinutes, synonyms: [`Zweitname ${anisearchId}`] } })
 schreibe('anisearch.json', { 900001: abruf(910001, 107), 900003: abruf(910003, 5), 900004: abruf(910004, 24), 900005: abruf(910050, 50) })
 const name = (anisearchId: number) => ({ titel: `Deutscher Name ${anisearchId}`, quelle: 'sprachblock', anisearchId })
+schreibe('anisearch-ids-katalog.json', { 900001: 910009, 900006: 910060 })
 schreibe('anisearch-titel.json', { 900001: name(910001), 900003: name(910003), 900004: name(910004) })
 schreibe('anisearch-mal-verworfen.json', { 800003: { anisearch: 910003, anilist: 900003, grund: 'Probe' } })
 const eintrag = (t: string, felder: object) => ({ t, ty: 'TV-Serie', dub: '-', ...felder })
@@ -68,6 +69,7 @@ try {
   const { ladeHandSeiten, ohneAbrufAndererSeite } = await import('./lib/anisearch-hand.ts')
   const { geltendeSeiten, ladeAnisearchAbruf } = await import('./lib/anisearch-verworfen.ts')
   const { dubsNachTitel } = await import('./lib/anisearch-marke.ts')
+  const { ladeMarkenstand, pruefeMarkenstand, veralteterAuszug, zuVielDeutsch } = await import('./lib/anisearch-marke-stand.ts')
   const { ladeAnisearchTitel } = await import('./bau/katalog-namen.ts')
   const { baueTitel } = await import('./bau/02-titel.ts')
   const { verschiebeHinterToggle } = await import('./bau/hinter-toggle.ts')
@@ -90,6 +92,35 @@ try {
   pruefe('gebundener Titel, den der Auszug nicht kennt: „nicht genannt“ aus dem Eintrag', marken[900002] === '-', marken)
   pruefe('die Liste geht vor dem Eintrag (der hält den Stand seines Abrufs)', marken[900006] === 'c', marken)
   pruefe('kennt keine Datei die gebundene Seite, bleibt der Auszug; ungebundene Titel ebenso', marken[900005] === 'c' && marken[900004] === 'd', marken)
+
+  console.log('\nAuszug gegen Liste (die Regeln in check-bild-und-synchro):')
+  /* 1 frisch gebunden (Abruf nennt Seite 10). 2 gebunden und abgerufen. 3 gebunden, nie abgerufen. 4 ungebunden. 5 ohne Seite. 6 frisch gebunden, der Auszug passt auch zur alten
+     Seite 60 nicht. 7 stimmt. 8 gebunden an eine Seite ohne Deutsch, trägt aber eine Marke. 9 ebenso, trägt keine. */
+  const seiten = { 1: 11, 2: 22, 3: 33, 4: 44, 6: 66, 7: 77, 8: 88, 9: 99 }
+  const probe: ReturnType<typeof ladeMarkenstand> = {
+    auszug: { 1: '-', 2: '-', 3: '-', 4: '-', 5: 'd', 6: 'c', 7: 'd' },
+    liste: { 11: 'p', 22: 'p', 33: 'p', 44: 'p', 60: 'd', 66: 'p', 77: 'd' },
+    bruecke: new Map(Object.entries(seiten).map(([t, s]) => [t, String(s)])),
+    hand: new Map(Object.entries(seiten).filter(([t]) => t !== '4')),
+    ohneHand: (t) => ({ 1: 10, 2: 22, 4: 40, 6: 60 })[t],
+    marke: (t) => ({ 1: 'p', 8: 'c', 9: '-' })[t],
+  }
+  const veraltet = veralteterAuszug(probe)
+  pruefe('frisch gebunden, der Auszug trägt noch die Marke der alten Seite: ausgenommen', !veraltet.includes('1'), veraltet)
+  pruefe('gebunden und abgerufen, Auszug veraltet: rot', veraltet.includes('2'), veraltet)
+  pruefe('gebunden, aber keine andere Seite belegt: rot', veraltet.includes('3'), veraltet)
+  pruefe('ungebunden, veraltet: rot, auch wenn der Abruf eine andere Seite nennt', veraltet.includes('4'), veraltet)
+  pruefe('frisch gebunden, der Auszug passt zu keiner der beiden Seiten: rot', veraltet.includes('6'), veraltet)
+  pruefe('sonst nichts: Titel ohne Seite und stimmende Marke bleiben still', veraltet.length === 4, veraltet)
+  pruefe('Seite ohne Deutsch, Titel mit Marke: rot; Seite mit Deutsch, „nicht genannt“ und Titel ohne Marke nicht', gleich(zuVielDeutsch(probe), ['8']), zuVielDeutsch(probe))
+  /* Am Stand der Kulisse über den echten Lader: 900001 ist frisch gebunden, 900005 trägt `c`, das weder die alte (910050) noch die gebundene Seite hat. */
+  const urteile: [boolean, unknown][] = []
+  pruefeMarkenstand((_, ok, gefunden) => void urteile.push([ok, gefunden]))
+  pruefe('mit echten Dateien werden beide Regeln rot und nennen den Titel', gleich(urteile, [[false, ['900005']], [false, ['900005']]]), urteile)
+  pruefe('die Seite ohne Handdatei: die abgerufene vor der des Katalogabgleichs', ladeMarkenstand().ohneHand('900001') === 910001 && ladeMarkenstand().ohneHand('900006') === 910060, ladeMarkenstand().ohneHand('900006'))
+  const sauber: boolean[] = []
+  pruefeMarkenstand((_, ok) => void sauber.push(ok), { ...probe, auszug: { 1: '-', 7: 'd' }, marke: () => '-' })
+  pruefe('ohne Fund sind beide grün', gleich(sauber, [true, true]), sauber)
 
   console.log('\nBau: Titel und Zeilen:')
   const uhrZurueck = festeUhr('2026-12-25T09:00:00Z')
@@ -144,6 +175,8 @@ try {
   console.log('\nVerdrahtung:')
   const schritt = unbedingteAufrufe(readFileSync(new URL('./bau/13-6-kennungen.ts', import.meta.url), 'utf8'), 'ergaenzeKennungen')
   pruefe('der Bau setzt die Weiterleitungen, nachdem neue Kennungen vergeben sind', schritt.map((a) => a.name).join() === 'execFileSync,schreibeEigeneZuAk,schreibeHandZuAk' && schritt[2]!.args.length === 0, schritt)
+  const bestand = unbedingteAufrufe(readFileSync(new URL('./check-bild-und-synchro.ts', import.meta.url), 'utf8'), null).filter((a) => a.name === 'pruefeMarkenstand')
+  pruefe('check-bild-und-synchro prüft die Sammlerdateien mit beiden Regeln und zählt mit', gleich(bestand.map((a) => a.args), [['pruefe']]), bestand)
 } finally {
   rmSync(wurzel, { recursive: true, force: true })
 }

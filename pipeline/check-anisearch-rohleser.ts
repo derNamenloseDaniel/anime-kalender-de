@@ -24,6 +24,7 @@ const SAMMLER = new Set([
   'pipeline/fetch-folgen-zuordnung.ts',
   'pipeline/fetch-offizielle-news.ts',
   'pipeline/fetch-rohfolgen.ts',
+  'pipeline/lib/anisearch-marke-stand.ts',
   'pipeline/reparse-anisearch.ts',
   'pipeline/report-dub-checks.ts',
 ])

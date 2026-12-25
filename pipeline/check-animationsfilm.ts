@@ -90,6 +90,7 @@ const anime = [{ id: 1, format: 'MOVIE', titleRomaji: 'Robin Hood', jpYear: 1990
 const index = animeFilmIndex(anime, { '7': { tmdbId: 900005, kind: 'movie' }, '8': { tmdbId: 900006, kind: 'tv' } })
 const zwilling = (o: Partial<FilmRoh>) => istAnimeZwilling(film(o), index)
 pruefe('Gleiche TMDB-Filmkennung: Anime', zwilling({ tmdbId: 900005 }))
+pruefe('Die Aufnahme-Regel verwirft den Zwilling als Anime', verworfenWeil(film({ tmdbId: 900005 }), index, '2026-12-25') === 'anime')
 pruefe('Serienkennung zählt nicht als Filmkennung', !zwilling({ tmdbId: 900006 }))
 pruefe('Gleicher Name, anderes Jahr (Robin Hood 1973): kein Zwilling', !zwilling({ titleOrig: 'Robin Hood', jahr: 1973, laufzeit: 83 }))
 pruefe('Gleicher Name und Jahr, andere Laufzeit: kein Zwilling', !zwilling({ titleOrig: 'Robin Hood', jahr: 1990, laufzeit: 83 }))

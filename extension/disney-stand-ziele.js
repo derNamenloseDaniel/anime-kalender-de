@@ -9,11 +9,13 @@
   - Ziel ohne Paket-Eintrag: Eintrag mit Titel, Adresse und `seit` des Workers und **einer offenen Staffel ohne Folgenzahl und
     ohne Kennung** — er zählt mit; gemeldet wird ohne `titelId` (`titelIdFuer` liefert ohne Kennung `null`, nie eine falsche).
   - Paket-Eintrag, dessen Offen-Zustand vom Worker abweicht (Paket offen, Worker kein Ziel — oder umgekehrt): der Worker gilt.
+  Der Schlüssel ist die Kennung wie im Paket: `disney.js` sucht den Eintrag der Seite darüber. Unter der Adresse abgelegt, fand
+  die Seite ihn nie, und der Durchgang endete beim ersten solchen Titel mit „von Hand übernommen“ (Daniel, 25.12.2026).
   Ohne Auskunft des Workers (Netz, HTTP-Fehler, Anbieter fehlt) bleibt die Liste, wie sie ist. Mehrfaches Aufrufen ändert nichts.
 */
 
-/** Gleicht `liste` mit den Zielen des Workers ab; ohne Auskunft bleibt sie unverändert. */
-globalThis.akDisneyStandEinarbeiten = async (liste) => {
+/** Gleicht `liste` mit den Zielen des Workers ab; ohne Auskunft bleibt sie unverändert. `kennungVon`: Adresse → Schlüssel der Liste. */
+globalThis.akDisneyStandEinarbeiten = async (liste, kennungVon) => {
   /* Setzt `akPruefstandAm` für die Vermerke (siehe `akVermerkGilt`) und holt den Stand einmal je Seite. */
   await globalThis.akGemeldetSeit(null)
   const stand = await globalThis.akPruefstand()
@@ -30,6 +32,6 @@ globalThis.akDisneyStandEinarbeiten = async (liste) => {
     if (!z.titel || bekannt.has(z.url)) continue
     const eintrag = { titel: z.titel, url: z.url, staffeln: [{ nr: 1, folgen: null, film: false, offen: true }] }
     if (z.seit) eintrag.seit = z.seit
-    liste[z.url] = eintrag
+    liste[kennungVon(z.url) ?? z.url] = eintrag
   }
 }

@@ -45,7 +45,7 @@ function welt(offen, dauerMap = new Map()) {
         return w.gebietAntwort
       },
       ende: (info) => (w.ende = info),
-      zustand: () => w.zustand,
+      zustand: (ziel) => ({ ...w.zustand, gefragtNach: (w.gefragtNach = ziel) }),
     })
   }
   w.seite(Infinity)
@@ -134,6 +134,20 @@ function startseite() {
   w.lauf.takt()
   pruefe('Andere Titelseite → der Lauf endet „von Hand übernommen"', w.ende?.grund === 'von Hand übernommen' && !w.lauf.laeuft(), w.ende)
   pruefe('Der Titel steht mit Grund unter „übersprungen"', w.ende.uebersprungen[0]?.url === A.url && w.ende.uebersprungen[0].grund === 'nicht verfügbar (Startseite)', w.ende)
+}
+
+/** 25.12.2026: Die Zielseite ohne Eintrag (nur der Stand des Workers kennt sie) ist keine fremde Seite; der Lauf überspringt sie, statt zu enden. */
+function zielOhneEintrag() {
+  const w = welt([A, B])
+  w.lauf.starten()
+  w.zustand = { startseite: false, kennung: 'a', amZiel: true, eintragUrl: null }
+  w.uhr += 20_000
+  w.lauf.takt()
+  pruefe('Zielseite ohne Eintrag → der Lauf wartet, statt „von Hand übernommen" zu enden', w.ende === null && w.lauf.laeuft(), w.ende)
+  pruefe('Gefragt wird nach der Adresse des laufenden Titels', w.gefragtNach === A.url, w.gefragtNach)
+  w.uhr += 3 * 60 * 1000
+  w.lauf.takt()
+  pruefe('… nach drei Minuten geht es mit dem nächsten Titel weiter', w.geoeffnet.at(-1) === B.url && w.lauf.laeuft(), w.geoeffnet)
 }
 
 /* 13.10.2026: Dialog „nicht in deinem Gebiet verfügbar" auf /de-de/home — sofort weiter, nicht erst nach der Schonzeit der Startseite. */
@@ -357,6 +371,7 @@ const tick = () => new Promise((fertig) => setImmediate(fertig))
 async function haupt() {
   verdrahtung()
   startseite()
+  zielOhneEintrag()
   await gebiet()
   zurueckgestellt()
   await alteSeite()

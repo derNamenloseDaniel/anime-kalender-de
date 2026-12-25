@@ -104,7 +104,7 @@ const ankuendigung = {
   releaseType: 'series',
   automatisch: true,
   note: ANLASS,
-  sprache: 'omu',
+  sprache: 'offen',
   schedule: { firstEpisodeDate: '2099-01-01', estimated: true },
   sources: ['https://example.org/1'],
 } as unknown as Release

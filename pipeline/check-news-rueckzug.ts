@@ -112,4 +112,17 @@ pruefe(
 )
 pruefe('dritter Bau: dieselbe Ausgabe', JSON.stringify(vermerkVon(bau(termine('omu'), gedaechtnis))) === JSON.stringify(zurueck))
 
+
+/* „Nachgereicht“ unter alter Kennung neben der gültigen Ankündigung desselben Tages (25.12.2026, Black Clover). Durch `baueNews`, zwei Bauten. */
+const nachgereicht = (slug: string, titleId: number) =>
+  ({ ...omuTermin(slug, titleId, '2026-10-03'), schedule: { firstEpisodeDate: '2026-10-03', verpasst: { 1: { erwartetAm: '2026-11-06T16:00:00.000Z', erschienenAm: '2026-11-07T16:00:00.000Z' } } } }) as unknown as Release
+const alteTermine = [nachgereicht('alt-a', 900031), nachgereicht('alt-b', 900032), nachgereicht('bleibt', 900033)]
+const spaet = (liste: ReturnType<typeof bau>) => liste.filter(({ m }) => m.art === 'nachgereicht').map(({ m }) => `${m.release} ${m.zurueckgezogen ? 'zurueck' : m.ersetzt ? 'ersetzt' : 'gilt'}`).sort()
+const verlaufSpaet: NewsHistorie = { zuerst: {} }
+pruefe('Ausgangslage: drei „nachgereicht“', spaet(bau(alteTermine, verlaufSpaet)).length === 3)
+/* a und b stehen unter neuer Kennung am selben Tag da (b an anderem Tag: bleibt zurückgezogen); „bleibt“ verliert nur seinen Vermerk. */
+const neueTermine = [omuTermin('neu-a', 900031, '2026-11-07'), omuTermin('neu-b', 900032, '2026-11-14'), omuTermin('bleibt', 900033, '2026-11-07')]
+const nach = spaet(bau(neueTermine, verlaufSpaet))
+pruefe('neue Kennung am selben Tag: kein Vermerk; anderer Tag oder dieselbe Kennung: zurückgezogen', JSON.stringify(nach) === JSON.stringify(['alt-b zurueck', 'bleibt zurueck']), nach)
+
 if (fehler) process.exit(1)

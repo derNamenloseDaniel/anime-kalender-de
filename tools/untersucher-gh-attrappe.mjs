@@ -23,8 +23,8 @@ function liste(eintraege) {
   return eintraege.slice(0, limit).map((e) => Object.fromEntries(felder.filter((f) => f in e).map((f) => [f, e[f]])))
 }
 
-if (nach('--repo') !== 'derNamenloseDaniel/anime-kalender-de') falsch('repo')
 const [gruppe, aktion] = args
+if (gruppe !== 'api' && nach('--repo') !== 'derNamenloseDaniel/anime-kalender-de') falsch('repo')
 
 if (gruppe === 'run' && aktion === 'view') {
   if (args[2] !== antworten.lauf || !args.includes('--log-failed')) falsch('run view')
@@ -35,8 +35,17 @@ if (gruppe === 'run' && aktion === 'view') {
 } else if (gruppe === 'issue' && aktion === 'view') {
   if (args[2] !== String(antworten.issueNr)) falsch('issue view nr')
   process.stdout.write(JSON.stringify(antworten.issueAnsicht))
+} else if (gruppe === 'api') {
+  if (args[1] !== '--paginate' || args[2] !== 'repos/derNamenloseDaniel/anime-kalender-de/compare/main...zug?per_page=100' || nach('--jq') !== '.commits[].sha') falsch('api')
+  if (antworten.vergleichScheitert) falsch('vergleich')
+  protokoll('VERGLEICH')
+  process.stdout.write((antworten.zugShas ?? []).map((s) => `${s}\n`).join(''))
+} else if (gruppe === 'pr' && aktion === 'list' && nach('--state') === 'merged') {
+  if (nach('--base') !== 'zug') falsch('pr list base')
+  process.stdout.write(JSON.stringify(liste(antworten.zugPrs ?? [])))
 } else if (gruppe === 'pr' && aktion === 'list') {
   if (nach('--state') !== 'open') falsch('pr list state')
+  if (antworten.offeneScheitern) falsch('offene')
   process.stdout.write(JSON.stringify(liste(antworten.prs)))
 } else if (gruppe === 'issue' && aktion === 'create') {
   protokoll(`ANGELEGT ${nach('--title')}`)

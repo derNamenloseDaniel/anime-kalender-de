@@ -1,0 +1,429 @@
+[
+  {
+    "name": "Kontrolle unmutiert",
+    "aenderungen": [],
+    "tests": [
+      "node tools/untersucher-zug.test.mjs"
+    ]
+  },
+  {
+    "name": "Testrahmen: node_modules zählt mit",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-logik.mjs",
+        "suche": "const TEST_RAHMEN = /^\\s+at .*?((?:tools|",
+        "ersetze": "const TEST_RAHMEN = /^\\s+at .*?((?:node_modules\\/y|tools|",
+        "zeile": 101
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-zug.test.mjs"
+    ]
+  },
+  {
+    "name": "Zitat: Backticks bleiben",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-logik.mjs",
+        "suche": ".replaceAll('`', '')",
+        "ersetze": "",
+        "zeile": 120
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-zug.test.mjs"
+    ]
+  },
+  {
+    "name": "Zitat: Umbrüche bleiben",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-logik.mjs",
+        "suche": "text.replaceAll('`', '').replace(/\\s+/g, ' ')",
+        "ersetze": "text.replaceAll('`', '')",
+        "zeile": 120
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-zug.test.mjs"
+    ]
+  },
+  {
+    "name": "Treffer: leere Zeile trifft",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-logik.mjs",
+        "suche": "if (!zeile) return false",
+        "ersetze": "if (false) return false",
+        "zeile": 124
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-zug.test.mjs"
+    ]
+  },
+  {
+    "name": "Treffer: der Titel zählt mit",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-logik.mjs",
+        "suche": "zitat(pr.body ?? '')",
+        "ersetze": "zitat(`${pr.title} ${pr.body ?? ''}`)",
+        "zeile": 125
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-zug.test.mjs"
+    ]
+  },
+  {
+    "name": "Treffer: Zeile muss nicht im Text stehen",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-logik.mjs",
+        "suche": "if (!text.includes(zitat(zeile))) return false",
+        "ersetze": "if (false) return false",
+        "zeile": 126
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-zug.test.mjs"
+    ]
+  },
+  {
+    "name": "Grenze 25 -> 24",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-logik.mjs",
+        "suche": "ZEILE_EINDEUTIG = 25",
+        "ersetze": "ZEILE_EINDEUTIG = 24",
+        "zeile": 99
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-zug.test.mjs"
+    ]
+  },
+  {
+    "name": "Grenze 25 -> 26",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-logik.mjs",
+        "suche": "ZEILE_EINDEUTIG = 25",
+        "ersetze": "ZEILE_EINDEUTIG = 26",
+        "zeile": 99
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-zug.test.mjs"
+    ]
+  },
+  {
+    "name": "Offene: liegengebliebene halten auf",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-logik.mjs",
+        "suche": "traegtFix(p, spur) && !liegtLange(p, jetzt)",
+        "ersetze": "traegtFix(p, spur)",
+        "zeile": 133
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-zug.test.mjs"
+    ]
+  },
+  {
+    "name": "Zug: jeder gemergte zählt",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-vorab.mjs",
+        "suche": "const passend = gemergt.filter((p) => traegtFix(p, spur))",
+        "ersetze": "const passend = gemergt",
+        "zeile": 49
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-zug.test.mjs"
+    ]
+  },
+  {
+    "name": "Zug: auch schon auf main",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-vorab.mjs",
+        "suche": "return passend.filter((p) => nichtAufMain.has(p.mergeCommit?.oid)).map",
+        "ersetze": "return passend.map",
+        "zeile": 52
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-zug.test.mjs"
+    ]
+  },
+  {
+    "name": "Zug: Vergleich immer",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-vorab.mjs",
+        "suche": "if (!passend.length) return []",
+        "ersetze": "if (false) return []",
+        "zeile": 50
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-zug.test.mjs"
+    ]
+  },
+  {
+    "name": "Verzicht: PR bekommt keinen Grund",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-vorab.mjs",
+        "suche": "for (const pr of prs) kommentiere('pr', pr,",
+        "ersetze": "for (const pr of []) kommentiere('pr', pr,",
+        "zeile": 77
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-zug.test.mjs"
+    ]
+  },
+  {
+    "name": "Verzicht: claude=ja",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-vorab.mjs",
+        "suche": "melde({ schluessel, issue, claude: 'nein', hinweis: '', grund })",
+        "ersetze": "melde({ schluessel, issue, claude: 'ja', hinweis: '', grund })",
+        "zeile": 78
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-zug.test.mjs"
+    ]
+  },
+  {
+    "name": "Vorhandenes Issue: Grund fehlt",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-vorab.mjs",
+        "suche": "kommentiere('issue', vorhanden, unterwegs.grund)",
+        "ersetze": "void 0",
+        "zeile": 97
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-zug.test.mjs"
+    ]
+  },
+  {
+    "name": "Ohne Schlüssel: keine Suche",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-vorab.mjs",
+        "suche": "return unterwegs ? verzichte(unterwegs, '', '')",
+        "ersetze": "return false ? verzichte(unterwegs, '', '')",
+        "zeile": 113
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-zug.test.mjs"
+    ]
+  },
+  {
+    "name": "Neues Issue: Grund fehlt, Untersucher läuft",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-vorab.mjs",
+        "suche": "if (unterwegs) return verzichte(unterwegs, schluessel, neu)",
+        "ersetze": "if (false) return verzichte(unterwegs, schluessel, neu)",
+        "zeile": 122
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-zug.test.mjs"
+    ]
+  },
+  {
+    "name": "Spur: AssertionError-Meldung fällt weg",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-logik.mjs",
+        "suche": "ZUSICHERUNG.exec(z)?.[1]).find(Boolean) ?? ''",
+        "ersetze": "ZUSICHERUNG.exec(z)?.[1]).find(() => false) ?? ''",
+        "zeile": 116
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-zug.test.mjs"
+    ]
+  },
+  {
+    "name": "Spur: keine Testdatei",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-logik.mjs",
+        "suche": "TEST_RAHMEN.exec(z)?.[1]).find(Boolean) ?? ''",
+        "ersetze": "TEST_RAHMEN.exec(z)?.[1]).find(() => false) ?? ''",
+        "zeile": 113
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-zug.test.mjs"
+    ]
+  },
+  {
+    "name": "Spur: Standardtext zählt als Zeile",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-logik.mjs",
+        "suche": "!STANDARDTEXT.test(meldung)",
+        "ersetze": "true",
+        "zeile": 117
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-zug.test.mjs"
+    ]
+  },
+  {
+    "name": "Spur: Meldung ohne Testdatei zählt",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-logik.mjs",
+        "suche": "zeile: testdatei && !STANDARDTEXT",
+        "ersetze": "zeile: !STANDARDTEXT",
+        "zeile": 117
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-zug.test.mjs"
+    ]
+  },
+  {
+    "name": "Standardtext: Vergleichsform == fehlt",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-logik.mjs",
+        "suche": "|\\S+ [!=]=+ \\S+$)/",
+        "ersetze": ")/",
+        "zeile": 105
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-zug.test.mjs"
+    ]
+  },
+  {
+    "name": "Standardtext: falsy-Ausdruck fehlt",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-logik.mjs",
+        "suche": "(?:expression evaluated|input )",
+        "ersetze": "(?:input )",
+        "zeile": 105
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-zug.test.mjs"
+    ]
+  },
+  {
+    "name": "Spur: Ursachenzeile braucht die Testdatei",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-logik.mjs",
+        "suche": "return { zeile: ursache, testdatei, mitDatei: false }",
+        "ersetze": "return { zeile: ursache, testdatei, mitDatei: true }",
+        "zeile": 115
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-zug.test.mjs"
+    ]
+  },
+  {
+    "name": "Treffer: Testmeldung zählt ohne Testdatei",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-logik.mjs",
+        "suche": "if (!mitDatei && zeile.length >= ZEILE_EINDEUTIG) return true",
+        "ersetze": "if (zeile.length >= ZEILE_EINDEUTIG) return true",
+        "zeile": 127
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-zug.test.mjs"
+    ]
+  },
+  {
+    "name": "Kurze Zeile: ohne Testdatei genügt",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-logik.mjs",
+        "suche": "return testdatei !== '' && text.includes(testdatei)",
+        "ersetze": "return true",
+        "zeile": 128
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-zug.test.mjs"
+    ]
+  },
+  {
+    "name": "Kurze Zeile: leere Testdatei trifft",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-logik.mjs",
+        "suche": "return testdatei !== '' && text.includes(testdatei)",
+        "ersetze": "return text.includes(testdatei)",
+        "zeile": 128
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-zug.test.mjs"
+    ]
+  },
+  {
+    "name": "Unterwegs: offene PRs nicht gesucht",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-vorab.mjs",
+        "suche": "offeneFixPrs(offene(), spur, Date.now()))",
+        "ersetze": "[])",
+        "zeile": 69
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-zug.test.mjs"
+    ]
+  },
+  {
+    "name": "Unterwegs: Zug nicht gesucht",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-vorab.mjs",
+        "suche": "suche('im Zug', () => imZug(spur))",
+        "ersetze": "suche('im Zug', () => [])",
+        "zeile": 68
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-zug.test.mjs"
+    ]
+  },
+  {
+    "name": "Unterwegs: Fehler reißt den Lauf ab",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-vorab.mjs",
+        "suche": "console.log(`::warning::Suche nach einem Fix ${wo} gescheitert: ${e.message.split('\\n')[0]}`)",
+        "ersetze": "throw e",
+        "zeile": 60
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-zug.test.mjs"
+    ]
+  }
+]

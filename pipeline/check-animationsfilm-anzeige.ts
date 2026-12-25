@@ -4,6 +4,8 @@
  */
 import { baueFilmTitel, filmKinoReleases, filmTitel, kinostartVon, vergibSeiten } from './bau/animationsfilme.ts'
 import { releasesAus, type Vorschlag } from './lib/meldungen.ts'
+import { filmeOhnePlakat, kernOhneCover } from './lib/kern-ohne-cover.ts'
+import { imBau } from '../web/src/lib/daten-adresse.ts'
 import { animeFilmIndex } from './lib/animationsfilm-zwilling.ts'
 import type { FilmRoh } from './lib/animationsfilm-roh.ts'
 import { FILM_TEXT_GRUPPEN, filmKennung, filmTextGruppe } from '../shared/film-kennung.ts'
@@ -82,6 +84,23 @@ pruefe('Zwei gleichnamige alte Filme: kein Termin', ohneTermin(['Der Testfilm', 
 
 console.log('Beschreibungsdateien:')
 pruefe('Gruppe liegt im Bereich und hängt an der TMDB-Kennung', filmTextGruppe(filmKennung(65)) === 65 % FILM_TEXT_GRUPPEN && filmTextGruppe(filmKennung(FILM_TEXT_GRUPPEN)) === 0)
+
+console.log('Datei fehlt im Bau:')
+pruefe('nur eine bekannte Datei, ohne Tabelle jede', imBau('a.json', { 'a.json': '1' }) && !imBau('b.json', { 'a.json': '1' }) && imBau('b.json', {}))
+/* Ein Bau ohne Filmdatei: Die Tabelle steht, bevor data.ts sie liest. */
+Object.assign(globalThis, { __DATEI_KENNUNGEN__: { 'cartoons.json': '1' } })
+const abrufe: string[] = []
+globalThis.fetch = (async (adresse: string) => {
+  abrufe.push(String(adresse))
+  return new Response('[]')
+}) as typeof fetch
+const { loadCartoons } = await import('../web/src/lib/data.ts')
+await loadCartoons({ titleById: new Map() } as unknown as Parameters<typeof loadCartoons>[0])
+pruefe('ohne Filmdatei im Bau kein Abruf danach', abrufe.length === 1 && abrufe[0]!.includes('cartoons.json'))
+
+console.log('Kern ohne Cover:')
+const ohnePlakat = filmeOhnePlakat({ a: { id: -100000001 }, b: { id: -100000002, cover: '/x.jpg' } })
+pruefe('nur ein Film ohne Plakat bei TMDB ist kein Fehler', kernOhneCover([{ id: -100000001 }, { id: -100000002 }], ohnePlakat).join() === '-100000002')
 
 if (verletzt) {
   console.log(`VERSTÖSSE: ${verletzt}`)

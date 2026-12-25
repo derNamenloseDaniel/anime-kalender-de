@@ -1,5 +1,5 @@
 import { ANILIST_COVER_BASIS } from '@shared/mappings.ts'
-import { datenAdresse } from './daten-adresse.ts'
+import { datenAdresse, imBau } from './daten-adresse.ts'
 import { gemerkt, holeMitNeuversuch, zusageVon, type NeuversuchOptionen } from './lade-neuversuch.ts'
 import { gibGrosseFrei, nachGrossen, nachKopfBild } from './kopf-bild-signal.ts'
 import { ecchiZeigen, istEcchi, ohneEcchi } from './ecchi.ts'
@@ -285,7 +285,7 @@ export function loadOhneSynchroNamen(): Promise<Title[]> {
  */
 export function loadCartoons(data: Dataset): Promise<Title[]> {
   const eine = (merker: string, datei: string) => gemerkt(merker, () => loadJson<Title[]>(datei), () => [])
-  return Promise.all([eine('cartoons', 'cartoons.json'), eine('filme', 'animationsfilme.json')]).then(([serien, filme]) => {
+  return Promise.all([eine('cartoons', 'cartoons.json'), imBau('animationsfilme.json', KENNUNGEN) ? eine('filme', 'animationsfilme.json') : []]).then(([serien, filme]) => {
     const titles = [...serien, ...filme]
     for (const t of titles) data.titleById.set(t.id, data.titleById.get(t.id) ?? t)
     return titles

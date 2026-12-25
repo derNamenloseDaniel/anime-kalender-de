@@ -209,6 +209,35 @@ try {
     rmSync(nur, { recursive: true, force: true })
   }
 
+  // `.pathname` einer file:-Adresse als Pfad: in den vier Ordnern, extension/ und .claude/hooks rot, ohne Ratsche.
+  const url = mkdtempSync(join(tmpdir(), 'datei url pfad-'))
+  try {
+    const schreibe = (datei, text) => {
+      mkdirSync(dirname(join(url, datei)), { recursive: true })
+      writeFileSync(join(url, datei), text)
+    }
+    const pruefe = (...optionen) => lauf(url, join(url, 'g.json'), ...optionen)
+    writeFileSync(join(url, 'g.json'), JSON.stringify({ code: { 'pipeline/a.ts': 5 }, workflows: {} }))
+    schreibe('pipeline/sauber.ts', 'export const p = location.pathname\n')
+    // Skript mit `with` (wie die Erweiterung): muss lesbar sein.
+    schreibe('extension/netz.js', "with (self) { const u = location.pathname; const f = 'file:' }\n")
+    assert.equal(pruefe().status, 0, 'nur Web-Adressen: grün')
+
+    schreibe('pipeline/a.ts', "export const p = new URL('..', import.meta.url).pathname\n")
+    schreibe('extension/b.test.cjs', "const { pathToFileURL } = require('node:url')\nmodule.exports = pathToFileURL(__filename).pathname\n")
+    schreibe('.claude/hooks/c.mjs', '\nexport const p = new URL(import.meta.url).pathname\n')
+    const rot = pruefe()
+    assert.equal(rot.status, 1, rot.stdout)
+    for (const stelle of ['pipeline/a.ts:1', 'extension/b.test.cjs:2', '.claude/hooks/c.mjs:2']) assert.ok(rot.stderr.includes(`  ${stelle}\n`), `${stelle}: ${rot.stderr}`)
+    assert.match(rot.stderr, /fileURLToPath/)
+    assert.doesNotMatch(rot.stderr, /stumme catch/, 'kein Ratschen-Fund daraus')
+    assert.match(pruefe('--liste').stdout, /^pipeline\/a\.ts:1 pfad\/datei-url-pathname$/m)
+    assert.equal(pruefe('--festschreiben').status, 1, 'Festschreiben bleibt rot')
+    assert.equal(pruefe('--dateien', 'pipeline/a.ts').status, 1, 'Vorprüfung sieht den Fund')
+  } finally {
+    rmSync(url, { recursive: true, force: true })
+  }
+
   // Kette: der Wächter hängt in check:logic (dort läuft er gegen den echten Bestand).
   const liste = readFileSync(join(tools, 'check-logic-liste.txt'), 'utf8').split('\n')
   assert.ok(liste.includes('tools/stumme-pfade.mjs'), 'Wächter steht in check-logic-liste.txt')

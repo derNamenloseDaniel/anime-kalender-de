@@ -1,0 +1,30 @@
+/**
+ * Welche Plattform-Kalender es gibt: eine Quelle für den Datenbau (`bau/14-ics.ts`), den Seitenbau und den Link-Wächter.
+ * Ein Abo lebt monatelang; eine Datei, die nach einer ruhigen Woche verschwindet, wirft manches Kalender-Programm hinaus
+ * (N59, 25.12.2026). Darum hat jede bekannte Plattform immer eine Datei, notfalls ohne Termin, dazu jede, die die
+ * Abo-Seite anbietet (`meta.platforms`).
+ */
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { buildIcs } from '../../shared/ics.ts'
+import { PLATFORMS, type PlatformId } from '../../shared/types.ts'
+
+export function feedPlattformen(angeboten: readonly PlatformId[]): PlatformId[] {
+  const bekannt = (Object.keys(PLATFORMS) as PlatformId[]).filter((p) => p !== 'unbekannt')
+  return [...new Set([...bekannt, ...angeboten])]
+}
+
+export const plattformFeed = (platform: PlatformId): string => `platform-${platform}.ics`
+export const plattformKalender = (platform: PlatformId): string => `Anime-Kalender DE – ${platform}`
+
+/**
+ * Seitenbau: Die ausgelieferten Daten können älter sein als die Regel oben. Was in `dist/data/feeds/` fehlt, entsteht als
+ * leerer Kalender; vorhandene Dateien bleiben unberührt. Liefert die Zahl der neuen Dateien.
+ */
+export function ergaenzeFeeds(dist: string, angeboten: readonly PlatformId[]): number {
+  const ordner = join(dist, 'data/feeds')
+  mkdirSync(ordner, { recursive: true })
+  const fehlend = feedPlattformen(angeboten).filter((p) => !existsSync(join(ordner, plattformFeed(p))))
+  for (const p of fehlend) writeFileSync(join(ordner, plattformFeed(p)), buildIcs([], { calendarName: plattformKalender(p) }), 'utf8')
+  return fehlend.length
+}

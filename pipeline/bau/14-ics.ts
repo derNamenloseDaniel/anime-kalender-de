@@ -4,6 +4,7 @@ import { newsRss } from '../lib/news-rss.ts'
 import { addDays, todayIso } from '../../shared/time.ts'
 import { buildIcs } from '../../shared/ics.ts'
 import { ladeAkVon } from '../lib/ausgabe-kennung.ts'
+import { feedPlattformen, plattformFeed, plattformKalender } from '../lib/abo-feeds.ts'
 import { type ReleaseEvent, type PlatformId, type Title, type DataMeta } from '../../shared/types.ts'
 import type { NewsEintrag } from '../../shared/types.ts'
 
@@ -49,13 +50,10 @@ export function schreibeAboFeeds({ newsFuerRss, events, platforms, allTitles, ge
   const stempel = new Date(meta.generatedAt)
   writeText(`${OUT}/feeds/all.ics`, buildIcs(aboEvents, { siteUrl, titelId, stempel, calendarName: 'Anime-Kalender DE' }))
 
-  for (const platform of platforms) {
+  /* Auch ohne Termin: Ein Abo darf nach ruhigen Wochen nicht ins Leere laufen (`lib/abo-feeds.ts`). */
+  for (const platform of feedPlattformen(platforms)) {
     const subset = aboEvents.filter((e) => e.platform === platform)
-    if (!subset.length) continue
-    writeText(
-      `${OUT}/feeds/platform-${platform}.ics`,
-      buildIcs(subset, { siteUrl, titelId, stempel, calendarName: `Anime-Kalender DE – ${platform}` }),
-    )
+    writeText(`${OUT}/feeds/${plattformFeed(platform)}`, buildIcs(subset, { siteUrl, titelId, stempel, calendarName: plattformKalender(platform) }))
   }
 
   const titleById = new Map(allTitles.map((t) => [t.id, t]))

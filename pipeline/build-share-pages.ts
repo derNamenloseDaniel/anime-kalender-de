@@ -20,10 +20,11 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { SYNOPSIS_GROUPS, anbieterName, type Release, type Title } from '../shared/types.ts'
+import { SYNOPSIS_GROUPS, anbieterName, type PlatformId, type Release, type Title } from '../shared/types.ts'
 import { todayIso } from '../shared/time.ts'
 import { ROOT, log, readJson } from './lib/util.ts'
 import { hauptRelease } from './lib/haupt-release.ts'
+import { ergaenzeFeeds } from './lib/abo-feeds.ts'
 import { ladeStaffelGrenzen, staffelListen } from './lib/pokemon-staffeln.ts'
 import { ARTIKEL_STIL as STIL, SITE, esc, titelName, titelInhalt, titelKopf } from './lib/titel-seite.ts'
 import { startseiteInhalt, startseiteJsonLd } from './lib/startseite.ts'
@@ -63,6 +64,7 @@ function main(): void {
   const after = template.slice(end + '<!-- social:end -->'.length)
 
   const standardKennung = ladeStandardKennung()
+  log(`Abo-Feeds: ${ergaenzeFeeds(DIST, readJson<{ platforms?: PlatformId[] }>('public/data/meta.json', {}).platforms ?? [])} leere Plattform-Kalender ergänzt`)
   const releases = fuerBesucher(readJson<Release[]>('public/data/releases.json', []))
   const titles = readJson<Title[]>('public/data/titles-core.json', [])
   const titleById = new Map(titles.map((t) => [t.id, t]))

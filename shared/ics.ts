@@ -208,9 +208,31 @@ export function icsKopf(calendarName = 'Anime-Kalender DE'): string {
 
 export const ICS_FUSS = 'END:VCALENDAR\r\n'
 
+/** Die Zeitzone als einzige Komponente eines Kalenders ohne Termin: RFC 5545 §3.6 verlangt mindestens eine, Termine dürfen es null sein. */
+const ZEITZONE_BERLIN = [
+  'BEGIN:VTIMEZONE',
+  'TZID:Europe/Berlin',
+  'BEGIN:DAYLIGHT',
+  'TZOFFSETFROM:+0100',
+  'TZOFFSETTO:+0200',
+  'TZNAME:CEST',
+  'DTSTART:19700329T020000',
+  'RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU',
+  'END:DAYLIGHT',
+  'BEGIN:STANDARD',
+  'TZOFFSETFROM:+0200',
+  'TZOFFSETTO:+0100',
+  'TZNAME:CET',
+  'DTSTART:19701025T030000',
+  'RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU',
+  'END:STANDARD',
+  'END:VTIMEZONE',
+]
+
 export function buildIcs(events: ReleaseEvent[], opts: IcsOptions = {}): string {
   const lines: string[] = []
   for (const { ev, bis } of fasseFolgenZusammen(fuerBesucher(events))) lines.push(...veventBody(ev, opts, bis))
+  if (!lines.length) lines.push(...ZEITZONE_BERLIN)
   return icsKopf(opts.calendarName) + lines.map((l) => fold(l) + '\r\n').join('') + ICS_FUSS
 }
 

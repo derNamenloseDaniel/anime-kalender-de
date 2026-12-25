@@ -34,6 +34,7 @@ import { quellenHistorieLaden, quellenPflegen } from './nebendateien.ts'
 import { type Title, type Release } from '../../shared/types.ts'
 import { juengereMeldungImBau } from '../lib/disc-juengere-meldung.ts'
 import { claudeDiscDoppelteEntfernen, schreibeLeserSchatten, termineAusClaude } from './claude-termine.ts'
+import { stelleGeschaetzteDoppelstartsEin } from './doppelter-start.ts'
 
 export function ergaenzeTermineAusNewsUndTv({ titles, releases }: {
   titles: Map<number, Title>
@@ -81,6 +82,7 @@ export function ergaenzeTermineAusNewsUndTv({ titles, releases }: {
   juengereMeldungImBau(releases, rohVorschlaege.proposals ?? [])
   const claudeDoppelt = claudeDiscDoppelteEntfernen(releases)
   if (claudeDoppelt.length) log(`${claudeDoppelt.length} Disc-Termine aus Claude-Lesungen entfallen, weil ein anderer Eintrag desselben Titels den Tag führt: ${claudeDoppelt.map((r) => `${r.name} (${r.schedule.firstEpisodeDate})`).join(', ')}`)
+  stelleGeschaetzteDoppelstartsEin(releases)
   if (ausMeldungen.length)
     log(
       `${ausMeldungen.length} Termine automatisch aus Anime2You übernommen: ` +

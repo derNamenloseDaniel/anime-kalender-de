@@ -477,6 +477,7 @@ pipeline/check-interne-angaben.ts
 pipeline/check-invarianten-bestand-lauf.ts
 pipeline/check-invarianten.ts
 pipeline/check-ja-hat-weg.ts
+pipeline/check-jahr-ohne-angabe.ts
 pipeline/check-joyn-ablauf.ts
 pipeline/check-joyn-block-wache.ts
 pipeline/check-joyn-danach.ts
@@ -551,6 +552,7 @@ pipeline/check-kapitel-katalog.ts
 pipeline/check-kapitel-shop-wege.ts
 pipeline/check-kasten-hinweis.ts
 pipeline/check-katalog-eingefroren.ts
+pipeline/check-katalog-jahrgang.ts
 pipeline/check-katalog-release.ts
 pipeline/check-katalogstart-kasten.ts
 pipeline/check-katalogstart-tag.ts
@@ -1079,6 +1081,7 @@ pipeline/check-wikipedia-sprecher-sammeln.ts
 pipeline/check-wikipedia-sprecher.ts
 pipeline/check-woche-beleg.ts
 pipeline/check-woche-groesse.ts
+pipeline/check-woche-jahreswechsel.ts
 pipeline/check-woche-neue-serien.ts
 pipeline/check-woche-vorfaelle.ts
 pipeline/check-wochen-datei.ts

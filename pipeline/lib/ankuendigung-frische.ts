@@ -40,3 +40,24 @@ export function ankuendigungOhneFrischeQuelle(releases: readonly Release[], heut
   }
   return { geprueft, treffer }
 }
+
+/** Letzter Tag, an dem eine Quelle den Termin trug: ihr jüngstes Datum oder die Sichtung einer „aktuellen“; leer ohne Quellen. */
+function zuletztBestaetigt(r: Release): string {
+  const tage = (r.quellen ?? []).flatMap((q) => [q.aktualisiertAm ?? q.veroeffentlichtAm ?? q.gesehenAm, ...(q.stand === 'aktuell' ? [q.gesehenAm] : [])])
+  return tage.sort().at(-1) ?? ''
+}
+
+/**
+ * Trennt die Treffer: `gealtert` hat gegen den ausgelieferten Stand `vorher` keine Bestätigung verloren, nur die 90 Tage sind um. Das passiert jeder
+ * Ankündigung mit fernem Termin und ist kein Fehler des Laufs: Am 31.12.2026 hätte die Quarantäne drei Titel samt Terminen aus dem Bestand genommen, ab
+ * dem 01.01.2027 (fünf Titel, höchstens drei gehen) wäre jeder Bestandsbau stehen geblieben. `verloren` bleibt rot: neu ohne frische Quelle, oder die frischere Quelle ist weg.
+ */
+export function trenneGealtert(treffer: FrischeTreffer[], jetzt: readonly Release[], vorher: readonly Release[]): { gealtert: FrischeTreffer[]; verloren: FrischeTreffer[] } {
+  const stand = (liste: readonly Release[]) => new Map(liste.map((r) => [r.slug, zuletztBestaetigt(r)]))
+  const [neu, alt] = [stand(jetzt), stand(vorher)]
+  const nurAlter = (t: FrischeTreffer): boolean => {
+    const damals = alt.get(t.slug)
+    return Boolean(damals) && damals! <= neu.get(t.slug)!
+  }
+  return { gealtert: treffer.filter(nurAlter), verloren: treffer.filter((t) => !nurAlter(t)) }
+}

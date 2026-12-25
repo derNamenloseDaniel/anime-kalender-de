@@ -151,7 +151,7 @@ function tageDazwischen(a: string, b: string): number {
  * **Eine einzige Folge ist kein Abwurf, solange der Rest der Staffel noch kommt** (`laufend`; Aoashi Staffel 2,
  * 26.10.2026: Folge 1 am 25.10. stand als „Neu bei Crunchyroll, 24 Folgen“). Ein Abwurf braucht mehrere Folgen an einem Tag.
  */
-function messeRhythmus(daten: string[], laufend = false): 'weekly' | 'batch' {
+export function messeRhythmus(daten: string[], laufend = false): 'weekly' | 'batch' {
   const tage = [...new Set(daten)].sort()
   if (tage.length <= 1) return laufend && daten.length === 1 ? 'weekly' : 'batch'
   /* Eine Staffel mittendrin hat Pausen, aber keinen Abwurf: Folgen an mehreren Tagen sind ihr Sendeplan. */

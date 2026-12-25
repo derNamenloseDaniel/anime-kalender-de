@@ -53,6 +53,10 @@ console.log('\nRegel: bleibt still')
   pruefe('Grün F: Weg (`watchLinks`)', ids(bestand([titel(6, { watchLinks: [{ platform: 'prime', url: 'https://example.invalid/w' }] })])).length === 0)
   pruefe('Grün G: ein leeres `watchLinks` ist keiner', ids(bestand([titel(7, { watchLinks: [] })])).join() === 'probe-7')
   pruefe('Grün H: Ankündigung', ids(bestand([titel(8, { ankuendigung: { synchro: 'angekuendigt' } })])).length === 0)
+  const angekuendigt = { synchroAnkuendigung: { quelle: 'https://example.invalid/liste', stand: '2026-12-15', anbieter: 'Crunchyroll' } }
+  const geplant = { '900015': 'p', '900016': 'p', '900017': 'p' }
+  const p = ids(bestand([titel(15, angekuendigt), titel(16), titel(17, angekuendigt)], { anisearchDubs: geplant }))
+  pruefe('Grün N: Synchro angekündigt ohne Tag, aniSearch „geplant“; der nur geplante Nachbar schlägt an', p.join() === 'probe-16', p)
   pruefe('Grün I: westliche Herkunft', ids(bestand([titel(9, { westlich: true })])).length === 0)
   pruefe('Grün J: Handbeleg (synchro-von-hand)', ids(bestand([titel(10)], { synchroVonHand: new Set([900010]) })).length === 0)
   pruefe('Grün K: aniSearch `d` (vertont) über die AniList-Kennung', ids(bestand([titel(11)], { anisearchDubs: { '900011': 'd' } })).length === 0)

@@ -207,9 +207,9 @@
     ]
   },
   {
-    "name": "check-ankuendigung-frische-bestand.ts:19 Bestand: nur der erste Termin gelesen",
+    "name": "check-ankuendigung-frische-bestand.ts:35 Bestand: nur der erste Termin gelesen",
     "datei": "pipeline/check-ankuendigung-frische-bestand.ts",
-    "zeile": 19,
+    "zeile": 35,
     "suche": "'releases.json'), 'utf8')) as Release[]",
     "ersetze": "'releases.json'), 'utf8')).slice(0, 1) as Release[]",
     "tests": [
@@ -217,9 +217,9 @@
     ]
   },
   {
-    "name": "check-ankuendigung-frische-bestand.ts:20 Leerlauf: leere Terminliste gilt als grün",
+    "name": "check-ankuendigung-frische-bestand.ts:36 Leerlauf: leere Terminliste gilt als grün",
     "datei": "pipeline/check-ankuendigung-frische-bestand.ts",
-    "zeile": 20,
+    "zeile": 36,
     "suche": "!releases.length",
     "ersetze": "false",
     "tests": [
@@ -227,9 +227,9 @@
     ]
   },
   {
-    "name": "check-ankuendigung-frische-bestand.ts:25 Argument: --heute wird nicht gelesen",
+    "name": "check-ankuendigung-frische-bestand.ts:41 Argument: --heute wird nicht gelesen",
     "datei": "pipeline/check-ankuendigung-frische-bestand.ts",
-    "zeile": 25,
+    "zeile": 41,
     "suche": "process.argv.indexOf('--heute')",
     "ersetze": "-1",
     "tests": [
@@ -237,9 +237,9 @@
     ]
   },
   {
-    "name": "check-ankuendigung-frische-bestand.ts:26 Argument: Wert wird um eins verschoben",
+    "name": "check-ankuendigung-frische-bestand.ts:42 Argument: Wert wird um eins verschoben",
     "datei": "pipeline/check-ankuendigung-frische-bestand.ts",
-    "zeile": 26,
+    "zeile": 42,
     "suche": "process.argv[nachHeute + 1]",
     "ersetze": "process.argv[nachHeute + 2]",
     "tests": [
@@ -247,9 +247,9 @@
     ]
   },
   {
-    "name": "check-ankuendigung-frische-bestand.ts:26 Standard: heute ist ein fester alter Tag",
+    "name": "check-ankuendigung-frische-bestand.ts:42 Standard: heute ist ein fester alter Tag",
     "datei": "pipeline/check-ankuendigung-frische-bestand.ts",
-    "zeile": 26,
+    "zeile": 42,
     "suche": ": todayIso()",
     "ersetze": ": '2020-01-01'",
     "tests": [
@@ -257,9 +257,9 @@
     ]
   },
   {
-    "name": "check-ankuendigung-frische-bestand.ts:26 Standard: heute ist ein ferner Tag",
+    "name": "check-ankuendigung-frische-bestand.ts:42 Standard: heute ist ein ferner Tag",
     "datei": "pipeline/check-ankuendigung-frische-bestand.ts",
-    "zeile": 26,
+    "zeile": 42,
     "suche": ": todayIso()",
     "ersetze": ": '2200-01-01'",
     "tests": [
@@ -267,9 +267,9 @@
     ]
   },
   {
-    "name": "check-ankuendigung-frische-bestand.ts:27 Argument: unlesbares Datum bleibt unbemerkt",
+    "name": "check-ankuendigung-frische-bestand.ts:43 Argument: unlesbares Datum bleibt unbemerkt",
     "datei": "pipeline/check-ankuendigung-frische-bestand.ts",
-    "zeile": 27,
+    "zeile": 43,
     "suche": "!/^\\d{4}-\\d{2}-\\d{2}$/.test(heute)",
     "ersetze": "false",
     "tests": [
@@ -277,9 +277,9 @@
     ]
   },
   {
-    "name": "check-ankuendigung-frische-bestand.ts:33 Blindheit: Prüfung ohne künftige Termine bleibt grün",
+    "name": "check-ankuendigung-frische-bestand.ts:49 Blindheit: Prüfung ohne künftige Termine bleibt grün",
     "datei": "pipeline/check-ankuendigung-frische-bestand.ts",
-    "zeile": 33,
+    "zeile": 49,
     "suche": "!geprueft",
     "ersetze": "false",
     "tests": [
@@ -287,9 +287,9 @@
     ]
   },
   {
-    "name": "check-ankuendigung-frische-bestand.ts:39 Meldung: ✖-Zeile ohne Slug",
+    "name": "check-ankuendigung-frische-bestand.ts:58 Meldung: ✖-Zeile ohne Slug",
     "datei": "pipeline/check-ankuendigung-frische-bestand.ts",
-    "zeile": 39,
+    "zeile": 58,
     "suche": "${t.platform}, ${t.slug})",
     "ersetze": "${t.platform})",
     "tests": [
@@ -297,9 +297,9 @@
     ]
   },
   {
-    "name": "check-ankuendigung-frische-bestand.ts:39 Meldung: ✖-Zeile ohne jüngste Quelle",
+    "name": "check-ankuendigung-frische-bestand.ts:58 Meldung: ✖-Zeile ohne jüngste Quelle",
     "datei": "pipeline/check-ankuendigung-frische-bestand.ts",
-    "zeile": 39,
+    "zeile": 58,
     "suche": "${t.juengste ?? 'ohne Datum'} (${t.quellen}",
     "ersetze": "(${t.quellen}",
     "tests": [
@@ -307,9 +307,9 @@
     ]
   },
   {
-    "name": "check-ankuendigung-frische-bestand.ts:41 Marke: Slug-Kennung falsch zugeordnet",
+    "name": "check-ankuendigung-frische-bestand.ts:60 Marke: Slug-Kennung falsch zugeordnet",
     "datei": "pipeline/check-ankuendigung-frische-bestand.ts",
-    "zeile": 41,
+    "zeile": 60,
     "suche": "r.slug, r.titleId",
     "ersetze": "r.name, r.titleId",
     "tests": [
@@ -317,9 +317,9 @@
     ]
   },
   {
-    "name": "check-ankuendigung-frische-bestand.ts:44 Marke: Aufruf von melde entfällt",
+    "name": "check-ankuendigung-frische-bestand.ts:63 Marke: Aufruf von melde entfällt",
     "datei": "pipeline/check-ankuendigung-frische-bestand.ts",
-    "zeile": 44,
+    "zeile": 63,
     "suche": "melde(id, 'ankuendigung-frische', ",
     "ersetze": "void (",
     "tests": [
@@ -327,9 +327,9 @@
     ]
   },
   {
-    "name": "check-ankuendigung-frische-bestand.ts:44 Marke: Prüfname geändert",
+    "name": "check-ankuendigung-frische-bestand.ts:63 Marke: Prüfname geändert",
     "datei": "pipeline/check-ankuendigung-frische-bestand.ts",
-    "zeile": 44,
+    "zeile": 63,
     "suche": "'ankuendigung-frische'",
     "ersetze": "'anderes'",
     "tests": [
@@ -337,9 +337,9 @@
     ]
   },
   {
-    "name": "check-ankuendigung-frische-bestand.ts:44 Marke: Grund ohne Termin",
+    "name": "check-ankuendigung-frische-bestand.ts:63 Marke: Grund ohne Termin",
     "datei": "pipeline/check-ankuendigung-frische-bestand.ts",
-    "zeile": 44,
+    "zeile": 63,
     "suche": "Termin ${t.slug} (${t.termin}): ",
     "ersetze": "",
     "tests": [
@@ -347,9 +347,9 @@
     ]
   },
   {
-    "name": "check-ankuendigung-frische-bestand.ts:44 Marke: Kennung falsch",
+    "name": "check-ankuendigung-frische-bestand.ts:63 Marke: Kennung falsch",
     "datei": "pipeline/check-ankuendigung-frische-bestand.ts",
-    "zeile": 44,
+    "zeile": 63,
     "suche": "melde(id,",
     "ersetze": "melde(id + 1,",
     "tests": [
@@ -357,9 +357,9 @@
     ]
   },
   {
-    "name": "check-ankuendigung-frische-bestand.ts:46 Ausgang: Treffer-Bedingung verneint",
+    "name": "check-ankuendigung-frische-bestand.ts:65 Ausgang: Treffer-Bedingung verneint",
     "datei": "pipeline/check-ankuendigung-frische-bestand.ts",
-    "zeile": 46,
+    "zeile": 65,
     "suche": "if (treffer.length)",
     "ersetze": "if (!treffer.length)",
     "tests": [
@@ -367,9 +367,9 @@
     ]
   },
   {
-    "name": "check-ankuendigung-frische-bestand.ts:48 Ausgang: Treffer bleiben ohne Exit 1",
+    "name": "check-ankuendigung-frische-bestand.ts:67 Ausgang: Treffer bleiben ohne Exit 1",
     "datei": "pipeline/check-ankuendigung-frische-bestand.ts",
-    "zeile": 48,
+    "zeile": 67,
     "suche": "process.exit(1)",
     "ersetze": "process.exit(0)",
     "tests": [

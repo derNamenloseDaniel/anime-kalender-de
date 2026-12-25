@@ -46,7 +46,7 @@ const lauf = [
   punkt('2027-02-01', { ...gruen('logik'), ...rot('liste', 'neu.ts', '✖ Titel 7 abgelaufen am 2027-01-15'), ...rot('logik', 'frist.ts', '✖ Frist vorbei'), ...rot('liste', 'stumm.ts') }),
   punkt('2027-01-01', { ...rot('liste', 'alt.ts', '✖ Titel 5 fehlt seit 10 Tagen, Stand 2027-01-01', '✖ Titel 6 fehlt', '✖ Titel 9 fehlt') }),
 ]
-const { fehler, gewollt } = urteile(heute, lauf, [{ pruefung: 'frist.ts', muster: 'Frist', abTagen: 38, grund: 'Wiedervorlage' }, { pruefung: 'neu.ts', muster: 'Titel 8', abTagen: 0, grund: 'anderer Titel' }, { pruefung: 'neu.ts', muster: 'Titel 7', abTagen: 39, grund: 'zu nah' }])
+const { fehler, gewollt } = urteile(heute, lauf, [{ pruefung: 'frist.ts', muster: 'Frist', abTagen: 38, grund: 'Wiedervorlage' }, { pruefung: 'frist.ts', muster: 'Titel 9', abTagen: 0, grund: 'andere Prüfung' }, { pruefung: 'neu.ts', muster: 'Titel 8', abTagen: 0, grund: 'anderer Titel' }, { pruefung: 'neu.ts', muster: 'Titel 7', abTagen: 39, grund: 'zu nah' }])
 assert.deepEqual(fehler, [
   { pruefung: 'alt.ts', zeile: '✖ Titel 9 fehlt', ab: '2027-01-01T12:00:00.000Z', zuletztGruen: heute.iso },
   { pruefung: 'neu.ts', zeile: '✖ Titel 7 abgelaufen am 2027-01-15', ab: '2027-02-01T12:00:00.000Z', zuletztGruen: '2027-01-01T12:00:00.000Z' },

@@ -5,7 +5,7 @@ import type { FranchiseMember, Franchises, Release, ReleaseEvent, Title } from '
  *
  * Wer über einen geteilten Link oder die Suche kommt, will genau einen Titel sehen. Das Panel wartete dafür auf den vollen Datensatz (Kern, Veröffentlichungen,
  * Termine: 488 KB gzip) und bei vier von fünf Titeln (ohne Termin) zusätzlich auf `titles.json` (878 KB). Die Seite trägt jetzt, was das Panel aus dem Datensatz
- * liest (Median 1,3 KB gzip); der volle Datensatz folgt danach. Die Reihe aus `franchises.json` (250 KB) liegt mit dabei: Kam sie erst nach dem Öffnen, schob sie
+ * liest (Median 1,2 KB gzip); der volle Datensatz folgt danach. Die Reihe aus `franchises.json` (250 KB) liegt mit dabei: Kam sie erst nach dem Öffnen, schob sie
  * Kopf und Reiter ein (CLS 0,24 bei Titeln, die ihre Reihe anführen).
  *
  * Der Ausschnitt entspricht genau dem, was die App ohne ihn geladen hätte, damit das Panel dasselbe zeigt: Ein Titel aus dem Kern (`titles-core.json`) kennt von

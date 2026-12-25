@@ -29,11 +29,11 @@ function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
 const HEUTE = '2026-12-25'
 festeUhr(`${HEUTE}T12:00:00Z`)
 
-/* Reihe 900001: 900001 und 900002 im Kern, 900003 und 900004 nur in `titles.json`. Reihe 900010: ein Teil im Kern, einer nicht. Cartoons: -900020 (Reihe mit -900021). */
+/* Reihe 900001: 900001 und 900002 im Kern, 900003 und 900004 nur in `titles.json`, 900005 (ohne Synchro) nur in der Reihendatei. Reihe 900010: ein Teil im Kern, einer nicht. Cartoons: -900020 (Reihe mit -900021). */
 const titel = (id: number, wurzel: number, mehr: object = {}): Title =>
   ({ id, slug: String(id), titleDe: `Titel ${id}`, format: 'TV', jpYear: 2020, genres: ['Action'], keywords: ['Schule'], streams: [], dubConfidence: 'high', franchiseId: wurzel, ...mehr }) as unknown as Title
 const KERN = [titel(900001, 900001, { ausKern: 'eins' }), titel(900010, 900010), titel(900002, 900001, { ausKern: 'zwei' })]
-const TITEL = [titel(900001, 900001, { nurVoll: 1 }), titel(900003, 900001), titel(900010, 900010), titel(900002, 900001, { nurVoll: 2 }), titel(900004, 900001), titel(900011, 900010)]
+const TITEL = [titel(900001, 900001, { nurVoll: 1 }), titel(900003, 900001), titel(900010, 900010), titel(900002, 900001, { nurVoll: 2, titleDe: 'Alter Name' }), titel(900004, 900001), titel(900011, 900010)]
 const CARTOONS = [titel(-900020, -900020, { westlich: true }), titel(-900021, -900020, { westlich: true })]
 const release = (titleId: number, nr: number, mehr: object = {}): Release =>
   ({ slug: `r-${titleId}-${nr}`, titleId, name: `Titel ${titleId}`, platform: 'netflix', releaseType: 'weekly', sources: [], schedule: { firstEpisodeDate: '2026-11-01', episodeCount: 12 }, ...mehr }) as unknown as Release
@@ -42,7 +42,7 @@ const termin = (titleId: number, date: string): ReleaseEvent =>
   ({ id: `r-${titleId}-1@${date}`, releaseSlug: `r-${titleId}-1`, titleId, date, name: `Titel ${titleId}`, platform: 'netflix', releaseType: 'weekly', episode: 1 }) as unknown as ReleaseEvent
 const EVENTS = [termin(900002, '2026-12-01'), termin(900001, '2026-12-02'), termin(900010, '2026-12-23'), termin(900001, '2026-12-09')]
 const glied = (id: number, cover: string) => ({ id, name: `Titel ${id}`, format: 'TV', jpYear: 2020, cover })
-const REIHEN = { 900001: [glied(900001, 'eins.jpg'), glied(900003, 'https://example.invalid/drei.jpg'), glied(900004, 'vier.jpg')], 900010: [glied(900010, 'zehn.jpg'), glied(900011, 'elf.jpg')] }
+const REIHEN = { 900001: [glied(900001, 'eins.jpg'), glied(900003, 'https://example.invalid/drei.jpg'), glied(900004, 'vier.jpg'), glied(900005, 'fuenf.jpg')], 900010: [glied(900010, 'zehn.jpg'), glied(900011, 'elf.jpg')] }
 const bauer = titelStartBauer({ kern: KERN, titles: TITEL, cartoons: CARTOONS, reihen: structuredClone(REIHEN) as never, releases: RELEASES, events: EVENTS })
 const ids = (l: { id: number }[]): string => l.map((t) => t.id).sort((a, b) => a - b).join()
 
@@ -75,6 +75,7 @@ const heikel: TitelStartDaten = { ...drei, titles: drei.titles.map((t) => ({ ...
   pruefe('eine gute Seite hat keinen Mangel', titelStartMangel(html, 900003) === undefined, titelStartMangel(html, 900003))
   pruefe('fehlt das Element, fällt es auf', titelStartMangel('<body></body>', 900003) === 'ohne Startdaten des Titels')
   pruefe('fremder Titel fällt auf', titelStartMangel(seite(eins), 900003) === 'Startdaten von Titel 900001 statt 900003')
+  pruefe('eine falsche Kennung fällt auf, auch wenn der Titel in der Reihe steht', titelStartMangel(seite({ ...drei, id: 900001 }), 900003) === 'Startdaten von Titel 900001 statt 900003')
   pruefe('Daten ohne den Titel selbst fallen auf', titelStartMangel(seite({ ...drei, titles: drei.titles.filter((t) => t.id !== 900003) }), 900003) !== undefined)
   pruefe('fehlende Marke fällt auf', titelStartMangel(seite(drei, ''), 900003) === 'Marke der Startdaten nennt nicht 900003')
   pruefe('ohne Daten: weder Element noch Marke', titelStartElement(undefined) === '' && titelStartMarke(undefined) === '' && trenneTitelStart('<p>').daten === undefined && trenneTitelStart('<p>').seite === '<p>')
@@ -159,7 +160,8 @@ Object.assign(Object.getPrototypeOf(dom.wurzel), { classList: klassen, dataset: 
 
 const { holeTitelStart, meldeVoll, panelDecktAlles, titelLage, titelStartMoeglich, TITEL_START_FRIST_MS } = await import('../web/src/lib/titel-start.ts')
 const { ergaenzeTitel, ladeTitelStart, liesTitelStart, titelDataset } = await import('../web/src/lib/titel-start-laden.ts')
-const { baueDataset } = await import('../web/src/lib/data.ts')
+const { baueDataset, ladeTitelBestand } = await import('../web/src/lib/data.ts')
+const { kopfBildFertig } = await import('../web/src/lib/kopf-bild-signal.ts')
 type Datensatz = ReturnType<typeof baueDataset>
 const kurz = () => new Promise<void>((f) => setTimeout(f, 10))
 const route = (view: string, title?: number, date = HEUTE) => ({ view, title, date }) as never
@@ -173,7 +175,7 @@ console.log('\nWeiche und Datensatz des Panels')
   const wirft = (f: () => unknown): boolean => { try { f(); return false } catch { return true } }
   const mit = (textContent: string | null) => ({ getElementById: () => (textContent === null ? null : { textContent }) }) as never
   pruefe('fehlendes, leeres, unlesbares oder fremdes Element wirft (dann laden die vollen Dateien)', wirft(() => liesTitelStart(mit(null), 900003)) && wirft(() => liesTitelStart(mit(''), 900003)) && wirft(() => liesTitelStart(mit('{'), 900003)) && wirft(() => liesTitelStart(mit(JSON.stringify(eins)), 900003)) && liesTitelStart(mit(JSON.stringify(eins)), 900001).id === 900001)
-  pruefe('die Cover der Reihe bekommen ihren Adressvorsatz zurück, vollständige Adressen bleiben', liesTitelStart(mit(JSON.stringify(drei)), 900003).reihe.map((m) => m.cover).join() === 'https://s4.anilist.co/file/anilistcdn/media/anime/cover/eins.jpg,https://example.invalid/drei.jpg,https://s4.anilist.co/file/anilistcdn/media/anime/cover/vier.jpg')
+  pruefe('die Cover der Reihe bekommen ihren Adressvorsatz zurück, vollständige Adressen bleiben', liesTitelStart(mit(JSON.stringify(drei)), 900003).reihe.map((m) => m.cover).join() === 'https://s4.anilist.co/file/anilistcdn/media/anime/cover/eins.jpg,https://example.invalid/drei.jpg,https://s4.anilist.co/file/anilistcdn/media/anime/cover/vier.jpg,https://s4.anilist.co/file/anilistcdn/media/anime/cover/fuenf.jpg')
 
   let daVoll = (_: Datensatz): void => {}
   const d = titelDataset(drei, META as never, new Promise((f) => (daVoll = f)))
@@ -182,14 +184,13 @@ console.log('\nWeiche und Datensatz des Panels')
   const voll = baueDataset(structuredClone(KERN), RELEASES, EVENTS, META as never)
   gefragt = []
   let fertig = 0
-  const zehn = d.ladeTitel!(900010).then(() => void fertig++)
-  const elf = d.ladeTitel!(900011).then(() => void fertig++)
+  const zehn = ladeTitelBestand(d, 900010).then(() => void fertig++)
   await kurz()
   pruefe('ein anderer Titel wartet auf den vollen Datensatz und fragt nichts ab', fertig === 0 && gefragt.length === 0, gefragt)
   daVoll(voll)
   await zehn
-  pruefe('kennt ihn der Kern, kommt er samt Releases ohne weiteren Abruf', d.titleById.get(900010) === voll.titleById.get(900010) && d.releasesByTitle.get(900010)!.length === 1)
-  await elf
+  pruefe('kennt ihn der Kern, kommt er samt Releases ohne weiteren Abruf', d.titleById.get(900010) === voll.titleById.get(900010) && d.releasesByTitle.get(900010)!.length === 1 && gefragt.length === 0, gefragt)
+  await ladeTitelBestand(d, 900011)
   pruefe('kennt ihn der Kern nicht, holt der volle Datensatz `titles.json` (einmal)', d.titleById.get(900011)?.titleDe === 'Titel 900011' && gefragt.join() === 'titles.json' && d.releasesByTitle.get(900011)!.length === 0, gefragt)
 
   const neu = baueDataset(structuredClone(KERN), RELEASES, EVENTS, META as never)
@@ -342,6 +343,8 @@ console.log('\nEchte App: Panel aus der Seite, volle Dateien danach')
   const panel = (): MiniKnoten | undefined => dom.wurzel.finde((k) => k.getAttribute('data-panel') !== null)[0]
   const karten = (): boolean => dom.wurzel.finde((k) => k.tagName === 'ARTICLE').length > 0
   const skelett = (): boolean => dom.wurzel.finde((k) => k.getAttribute('role') === 'status' && (k.getAttribute('class') ?? '').includes('animate-pulse')).length > 0
+  /* Die Reihendatei wartet sonst auf das Kopfbild, das es hier nicht gibt: Ein überflüssiger Abruf fiele nicht auf. */
+  kopfBildFertig()
   /* Die Karte des zweiten Titels steht in der Woche vom 21.12.; die Adresse nennt den 05.02.: dahinter steht das Skelett. */
   Object.assign(ort, { hash: '#/woche?d=2027-02-05' })
   gefragt = []
@@ -349,7 +352,7 @@ console.log('\nEchte App: Panel aus der Seite, volle Dateien danach')
   await act(async () => wurzel.render(h(App)))
   await ruhig()
   const erstes = panel()
-  pruefe('die Reiter der Reihe stehen von Anfang an (vier Staffeln: drei aus der Reihendatei, eine nur aus den Titeln)', dom.wurzel.finde((k) => k.getAttribute('role') === 'tab').map((k) => k.textContent).join() === '1,2,3,4', dom.wurzel.finde((k) => k.getAttribute('role') === 'tab').map((k) => k.textContent))
+  pruefe('die Reiter der Reihe stehen von Anfang an (fünf Staffeln: eine nur aus der Reihendatei, eine nur aus den Titeln)', dom.wurzel.finde((k) => k.getAttribute('role') === 'tab').map((k) => k.textContent).join() === '1,2,3,4,5', dom.wurzel.finde((k) => k.getAttribute('role') === 'tab').map((k) => k.textContent))
   pruefe('das Panel steht mit dem Titel der Seite', erstes !== undefined && erstes.textContent.includes('Titel 900003'), erstes?.textContent.slice(0, 120))
   pruefe('ohne eine der vollen Dateien, ohne `titles.json` und ohne die Reihendatei', [...VOLLE, 'titles.json', 'franchises.json'].every((d) => !gefragt.includes(d)), gefragt)
   pruefe('dahinter steht das Wochen-Skelett, keine leere Woche', skelett() && !karten())

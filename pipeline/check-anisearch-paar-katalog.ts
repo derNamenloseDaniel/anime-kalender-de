@@ -1,5 +1,5 @@
 /**
- * Zusicherung zu `check-anisearch-rohleser.ts` und zur Streichliste (Prüfer 2614 R1, A1–A3): (1) der Syntaxbaum-Leser `rohLeser` meldet rohe Leser der drei
+ * Zusicherung zu `check-anisearch-rohleser.ts` und zur Streichliste (Prüfer 2614 R1, A1–A3): (1) der Syntaxbaum-Leser `rohLeser` meldet rohe Leser der vier
  * Zuordnungsdateien und lässt gefilterte durch; (2) der Katalogabgleich ordnet ein verworfenes MAL-Paar nicht zu, `anisearchKatalogPaare()` und
  * `baueFesteKennungen` binden keine verworfene Seite. Läuft gegen eine Wegwerf-Wurzel (`AK_ROOT`).
  *
@@ -20,13 +20,14 @@ function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
 }
 
 const lesen = (datei: string, kopf = 'const x = (): unknown => '): number[] => rohLeser(`${kopf}readJson('${datei}', {})`)
-for (const d of ['anisearch', 'anisearch-mal', 'anisearch-ids-katalog']) {
+for (const d of ['anisearch', 'anisearch-mal', 'anisearch-ids-katalog', 'anisearch-titel']) {
   pruefe(`Scanner: roher Leser von ${d}.json wird gemeldet`, lesen(`data/${d}.json`).join() === '1')
 }
 pruefe('Scanner: Vorlagen-Zeichenkette ohne Platzhalter wird gemeldet', rohLeser('const x = readJson(`data/anisearch.json`, {})').join() === '1')
 pruefe('Scanner: andere Datei bleibt frei', lesen(['data', 'anisearch-folgen.json'].join('/')).length === 0)
 pruefe('Scanner: Kommentar zählt nicht', rohLeser('// data/anisearch.json\nconst y = 1').length === 0)
 pruefe('Scanner: unmittelbar umhüllt von ohneVerworfeneSeiten bleibt frei', rohLeser("const x = ohneVerworfeneSeiten(readJson('data/anisearch.json', {}), v)").length === 0)
+pruefe('Scanner: unmittelbar umhüllt von nurEigeneSeiten bleibt frei', rohLeser("const x = nurEigeneSeiten(readJson('data/anisearch-titel.json', {}))").length === 0)
 pruefe('Scanner: Funktion, die ladeVerworfene aufruft, bleibt frei', rohLeser("function f() { const v = ladeVerworfene(); return readJson('data/anisearch-mal.json', {}) }").length === 0)
 pruefe('Scanner: Filter in einer anderen Funktion schützt nicht', rohLeser("function a() { ladeVerworfene() }\nfunction b() { return readJson('data/anisearch.json', {}) }").join() === '2')
 pruefe('Scanner: Filter auf Dateiebene schützt keinen Leser in einer Funktion', rohLeser("ladeVerworfene()\nconst b = () => readJson('data/anisearch.json', {})").join() === '2')

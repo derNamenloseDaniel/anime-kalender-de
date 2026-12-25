@@ -57,6 +57,12 @@ try {
   pruefe('Katalog bindet die verworfene Seite: genau eine Katalog-Warnung', katalogBindet.status === 0 && (katalogBindet.ausgabe.match(/aniSearch-Katalog bindet/g) ?? []).length === 1, katalogBindet.ausgabe)
   const katalogAnders = lauf({ 700001: { anisearch: 9_000_001, anilist: 900002, grund: 'Probe' } })
   pruefe('Katalog führt den Titel nicht mit dieser Seite: keine Katalog-Warnung', katalogAnders.status === 0 && !katalogAnders.ausgabe.includes('aniSearch-Katalog bindet'), katalogAnders.ausgabe)
+  const ueberfluessig = lauf({ 700001: { anisearch: 9_000_001, grund: 'Probe' }, 700002: { anisearch: 9_000_002, grund: 'Probe' } })
+  pruefe('eine Streichung ohne Widerspruch wird gemeldet, die begründete nicht', ueberfluessig.status === 0 && (ueberfluessig.ausgabe.match(/Streichung ohne Widerspruch/g) ?? []).length === 1 && /Streichung ohne Widerspruch.*MAL 700002/.test(ueberfluessig.ausgabe) && ueberfluessig.ausgabe.includes('0 offener Widerspruch'), ueberfluessig.ausgabe)
+  /* Shimajirou Miracle-jima (MAL 54268): Der japanische Name stand nur unter den Synonymen der chinesischen Seite. */
+  schreibe('data/anisearch-eintraege.json', { 9000001: { t: 'Ccc Ddd', y: 2020, f: 10, syn: ['Eee Fff', 'Aaa Bbb: Der Film'] }, 9000002: { t: 'Honekami', y: 2023, f: 1 } })
+  const synonym = lauf({})
+  pruefe('ein Synonym der Seite nennt den Titel: kein Widerspruch', synonym.status === 0 && !synonym.ausgabe.includes('⚠ WARNUNG'), synonym.ausgabe)
 } finally {
   rmSync(wurzel, { recursive: true, force: true })
 }
@@ -65,4 +71,4 @@ if (verletzt) {
   console.error(`\n${verletzt} Zusicherung(en) verletzt.`)
   process.exit(1)
 }
-console.log('\nOK — 6 Fälle')
+console.log('\nOK — 8 Fälle')

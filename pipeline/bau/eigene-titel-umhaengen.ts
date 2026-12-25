@@ -48,14 +48,17 @@ export function setzeEigeneZuAk(zeilen: KennungsZeile[], eintraege: EigenerEintr
   return geaendert
 }
 
-/** Nach `tools/kennungen-erzeugen.mjs`: schreibt `zuAk` in `kennungen.json` (Format wie dort). */
-export function schreibeEigeneZuAk(wurzel: string = ROOT, eintraege: EigenerEintrag[] = ladeEigeneTitel(wurzel)): number {
+/** Nach `tools/kennungen-erzeugen.mjs`: schreibt, was `setze` an den Zeilen von `kennungen.json` ändert (Format wie dort). Gibt die Zahl der geänderten Zeilen zurück. */
+export function aendereKennungen(wurzel: string, setze: (zeilen: KennungsZeile[]) => KennungsZeile[], was: string): number {
   const datei = resolve(wurzel, 'data/kennungen.json')
   if (!existsSync(datei)) return 0
   const roh = JSON.parse(readFileSync(datei, 'utf8')) as { naechste: number; titel: KennungsZeile[] }
-  const geaendert = setzeEigeneZuAk(roh.titel, eintraege)
+  const geaendert = setze(roh.titel)
   if (!geaendert.length) return 0
   writeFileSync(datei, `{"naechste":${roh.naechste},"titel":[\n${roh.titel.map((z) => `[${z.join(',')}]`).join(',\n')}\n]}\n`)
-  log(`${geaendert.length} eigene Kennungen leiten auf den Katalogtitel um (zuAk)`)
+  log(`${geaendert.length} ${was}`)
   return geaendert.length
 }
+
+export const schreibeEigeneZuAk = (wurzel: string = ROOT, eintraege: EigenerEintrag[] = ladeEigeneTitel(wurzel)): number =>
+  aendereKennungen(wurzel, (zeilen) => setzeEigeneZuAk(zeilen, eintraege), 'eigene Kennungen leiten auf den Katalogtitel um (zuAk)')

@@ -95,8 +95,8 @@ try {
 
   console.log('\nAuszug gegen Liste (die Regeln in check-bild-und-synchro):')
   /* 1 frisch gebunden (Abruf nennt Seite 10). 2 gebunden und abgerufen. 3 gebunden, nie abgerufen. 4 ungebunden. 5 ohne Seite. 6 frisch gebunden, der Auszug passt auch zur alten
-     Seite 60 nicht. 7 stimmt. 8 gebunden an eine Seite ohne Deutsch, trägt aber eine Marke. 9 ebenso, trägt keine. */
-  const seiten = { 1: 11, 2: 22, 3: 33, 4: 44, 6: 66, 7: 77, 8: 88, 9: 99 }
+     Seite 60 nicht. 7 stimmt. 8 gebunden an eine Seite ohne Deutsch, trägt aber eine Marke. 9 und 10 ebenso, tragen keine. */
+  const seiten = { 1: 11, 2: 22, 3: 33, 4: 44, 6: 66, 7: 77, 8: 88, 9: 99, 10: 100 }
   const probe: ReturnType<typeof ladeMarkenstand> = {
     auszug: { 1: '-', 2: '-', 3: '-', 4: '-', 5: 'd', 6: 'c', 7: 'd' },
     liste: { 11: 'p', 22: 'p', 33: 'p', 44: 'p', 60: 'd', 66: 'p', 77: 'd' },
@@ -112,7 +112,7 @@ try {
   pruefe('ungebunden, veraltet: rot, auch wenn der Abruf eine andere Seite nennt', veraltet.includes('4'), veraltet)
   pruefe('frisch gebunden, der Auszug passt zu keiner der beiden Seiten: rot', veraltet.includes('6'), veraltet)
   pruefe('sonst nichts: Titel ohne Seite und stimmende Marke bleiben still', veraltet.length === 4, veraltet)
-  pruefe('Seite ohne Deutsch, Titel mit Marke: rot; Seite mit Deutsch, „nicht genannt“ und Titel ohne Marke nicht', gleich(zuVielDeutsch(probe), ['8']), zuVielDeutsch(probe))
+  pruefe('Seite ohne Deutsch, Titel mit Marke: rot; Seite mit Deutsch, „nicht genannt“ und ganz unbekannte Marke nicht', gleich(zuVielDeutsch(probe), ['8']), zuVielDeutsch(probe))
   /* Am Stand der Kulisse über den echten Lader: 900001 ist frisch gebunden, 900005 trägt `c`, das weder die alte (910050) noch die gebundene Seite hat. */
   const urteile: [boolean, unknown][] = []
   pruefeMarkenstand((_, ok, gefunden) => void urteile.push([ok, gefunden]))

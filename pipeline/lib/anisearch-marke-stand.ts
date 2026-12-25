@@ -23,13 +23,14 @@ export type Markenstand = {
 
 /**
  * Titel, deren Auszug der Liste widerspricht. Ausgenommen ist nur die frische Handbindung: Der Titel hing beim Abruf nachweislich an einer anderen Seite, und der Auszug trägt noch
- * deren Marke (197620, 25.12.2026: `-` der Filmseite 20850 statt `p` der Serie 21997). Nennt der Abruf schon die gebundene Seite oder gar keine, ist der Auszug veraltet.
+ * deren Marke (197620, 25.12.2026: `-` der Filmseite 20850 statt `p` der Serie 21997). Nennt der Abruf schon die gebundene Seite, hat sie eine andere Marke als der Auszug; der ist dann veraltet, ebenso, wenn keine
+ * andere Seite belegt ist (109 von 164 Handbindungen, 25.12.2026).
  */
 export function veralteterAuszug({ auszug, liste, bruecke, hand, ohneHand }: Markenstand): string[] {
   const markeDer = (seite: number | string): string => liste[String(seite)] ?? '-'
   const frischGebunden = (titel: string): boolean => {
     const alt = ohneHand(titel)
-    return hand.has(titel) && alt !== undefined && alt !== hand.get(titel) && auszug[titel] === markeDer(alt)
+    return hand.has(titel) && alt !== undefined && auszug[titel] === markeDer(alt)
   }
   return Object.keys(auszug).filter((titel) => bruecke.has(titel) && markeDer(bruecke.get(titel)!) !== auszug[titel] && !frischGebunden(titel))
 }

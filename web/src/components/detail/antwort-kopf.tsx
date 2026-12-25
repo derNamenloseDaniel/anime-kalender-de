@@ -403,6 +403,11 @@ function kopfFilm({ antwort, T, deSeitNeben, title }: Omit<KopfEingabe, 'antwort
   gedaempft = !antwort.hatSynchro && !antwort.kinoKommt
   zaehl = ''
   nebenTitel = antwort.hatSynchro && title.deErstausgabe ? T(deSeitQuelleSchluessel(title.deErstausgabe.quelle)) : undefined
+  /* Bei westlichen Filmen ist „noch keine deutsche Fassung“ eine Behauptung, die niemand geprüft hat: wie bei den Serien. */
+  if (title.westlich && !antwort.hatSynchro) {
+    haupt = T(title.dubHinweis ? 'antwort.westlichJw' : 'antwort.synchroOffen')
+    if (title.dubHinweis) neben = T('antwort.filmJwNeben', { anbieter: title.dubHinweis.anbieter.join(', ') })
+  }
   /* Ohne Synchro, aber vom Verlag mit Zeitraum angekündigt (Girls & Panzer das Finale 5): dieselbe Antwort wie bei Serien. */
   const ohneTag = antwort.hatSynchro ? undefined : ohneTagVon(title)
   if (ohneTag) {

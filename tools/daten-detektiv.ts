@@ -22,6 +22,7 @@ import type { Regel } from './daten-detektiv/regel.ts'
 import { regelnQuellen } from './daten-detektiv/regeln-quellen.ts'
 import { regelnTermine } from './daten-detektiv/regeln-termine.ts'
 import { regelnTitel } from './daten-detektiv/regeln-titel.ts'
+import { beliebterFilmFehlt } from './daten-detektiv/regeln-filme.ts'
 import { BEKANNT_PFAD, ladeOffen } from './daten-detektiv/wache.ts'
 import { wacheLauf } from './daten-detektiv/wache-lauf.ts'
 import { datenstand, juengsteHanddaten } from './daten-detektiv/datenstand.ts'
@@ -37,7 +38,7 @@ function main(): void {
   const ziel = resolve(WURZEL, argument('--aus') ?? 'daniel-zum-abarbeiten/listen')
   const nur = argument('--nur')?.split(',')
   const b = ladeBestand(heute)
-  let regeln: Regel[] = [...regelnTermine(b), ...regelnTitel(b), ...regelnQuellen(b)]
+  let regeln: Regel[] = [...regelnTermine(b), ...regelnTitel(b), beliebterFilmFehlt(b), ...regelnQuellen(b)]
   if (nur) regeln = regeln.filter((r) => nur.includes(r.id))
   const stand = datenstand(b.meta.generatedAt, juengsteHanddaten(WURZEL))
   if (process.argv.includes('--wache') || process.argv.includes('--bekannt-schreiben')) return wacheLauf(regeln, heute, process.argv, BEKANNT_PFAD, console.log, stand, ladeOffen())

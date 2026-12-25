@@ -43,6 +43,7 @@ export const ERZEUGTE_DATEIEN = [
   'anisearch-sprecher-weg.json',
   'anisearch-sprecher.json',
   'anisearch-titel.json',
+  'anisearch-seiten-verdacht.json',
   'anisearch.json',
   'ann-holstand.json',
   'ann-ids.json',

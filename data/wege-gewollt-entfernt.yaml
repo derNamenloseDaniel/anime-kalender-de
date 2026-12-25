@@ -53,3 +53,8 @@
   grund: 'Die Adresse ist Folge 1 der ersten Staffel, ihr Deutsch gehört nicht zu Staffel 2'
   beleg: '#7869'
   entferntAm: '2026-12-23'
+- anilistId: 21003
+  url: https://www.amazon.de/gp/video/detail/B0GKC63VC9
+  grund: 'Seite mit 24 Folgen (gemessen 13.10.2026) gehört laut aniSearch zu Staffel 2 (20485), nicht zu den 2 Specials'
+  beleg: '#8173'
+  entferntAm: '2026-12-25'

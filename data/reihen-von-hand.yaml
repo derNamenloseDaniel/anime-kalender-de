@@ -345,3 +345,9 @@
 # Adresse netflix.com/title/82116553, 12 Folgen ab 25.06.2027. Folgen 1 + 11 + 12 stehen gegen die Netflix-Liste vom 25.09.2026 (St. 1 und St. 2 je 1 Folge): `liste-veraltet`, Ausnahme.
 - ids: [190327, 210482, 220622]
   grund: 'Steel Ball Run (Netflix 82116553): 1st STAGE, 2nd & 3rd STAGE und 4th–6th STAGE sind eine Netflix-Serie; Netflix Tudum nennt für 1st–3rd und 4th–6th dieselbe Adresse'
+
+# --- Titel, der mit seiner aniSearch-Seite die AniList-Kante verlor (N56, 25.12.2026) ---
+# 218942 (Freya no Colorful Everyday, 2026) hängt seit der Handbindung an aniSearch 22016; diese Seite führt keine Beziehung, und AniList-Kanten gelten nur für Titel ohne Seite.
+# AniList (Katalogabruf im Repo-Cache) nennt 182157 (Piece of Secret, 2024) als Nachbar, wie bei 198921 (Wonder Days, 2025).
+- ids: [182157, 218942]
+  grund: 'Sylvanian Families: Freya no Colorful Everyday ist die Fortsetzung von Piece of Secret und Wonder Days (AniList-Beziehung zu 182157); die aniSearch-Seite 22016 nennt noch keine Beziehung'

@@ -17,6 +17,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { log, readJson, sleep, warn, writeJson } from './lib/util.ts'
 import { recordSource } from './lib/health.ts'
+import { ladeAnisearchAbruf } from './lib/anisearch-verworfen.ts'
 import { ANISEARCH_ID_BASIS } from './bau/anisearch-titel.ts'
 import { AUSGELASSEN, istHentaiAniList, istHentaiAniSearch, type Ausgelassen, type AuslassGrund } from './lib/hentai.ts'
 import { mediaByMalIds } from './lib/anilist.ts'
@@ -174,7 +175,7 @@ async function holen<T>(url: string, t: string | undefined): Promise<T | undefin
 }
 
 /**
- * aniSearch-Kennungen, die ein AniList-Titel trägt (`data/anisearch.json`) und die deshalb keinen eigenen Eintrag brauchen. **Nicht, wenn aniSearch Deutsch führt (d/p/c)
+ * aniSearch-Kennungen, die ein AniList-Titel trägt (`data/anisearch.json`, ohne die Seiten, die von Hand als fremd gelten: Die brauchen ihren eigenen Eintrag) und die deshalb keinen eigenen Eintrag brauchen. **Nicht, wenn aniSearch Deutsch führt (d/p/c)
  * und der AniList-Titel nicht im Hauptbestand steht**: Er läge sonst nur im Katalog hinter dem Toggle, und der Eintrag, aus dem der Hauptbestand-Titel entsteht, würde nie geholt
  * (Scott Pilgrim hebt ab, 08.10.2026: aniSearch „vertont", im Hauptbestand fehlend).
  */
@@ -204,7 +205,7 @@ async function main(): Promise<void> {
   const bekannt = new Set<string>([...Object.keys(eintraege), ...Object.keys(ausgelassen)])
   const dubIds = readJson<Record<string, string>>('data/anisearch-dub-ids.json', {})
   const hauptIds = new Set(readJson<{ id: number }[]>('public/data/titles.json', []).map((x) => x.id))
-  for (const id of durchAnilistBekannt(readJson('data/anisearch.json', {}), dubIds, hauptIds)) bekannt.add(id)
+  for (const id of durchAnilistBekannt(ladeAnisearchAbruf<{ anisearchId?: number }>(), dubIds, hauptIds)) bekannt.add(id)
   for (const m of readFileSync('data/anisearch-ids-hand.yaml', 'utf8').matchAll(/^(\d+):\s*(\d+)/gm)) bekannt.add(m[2]!)
   const deutsch = Object.keys(dubIds).filter((id) => !bekannt.has(id))
   const titelListe = await holen<Record<string, unknown>>('https://api.anisearch.com/v1/anime/titles', t)

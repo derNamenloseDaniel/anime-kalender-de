@@ -1,5 +1,6 @@
 import { ANISEARCH_ID_BASIS, FORMAT } from './anisearch-titel.ts'
 import { MAL_AUSNAHMEN } from '../lib/mal-dubletten.ts'
+import { ohneUnbekanntes } from '../lib/start-tag.ts'
 
 /**
  * **Dasselbe Werk unter zwei Kennungen, auch wenn keine MAL-Kennung es verbindet** (Daniel, 10.10.2026: „Fokus auf keine doppelten Einträge mehr"). Der Anlass:
@@ -7,10 +8,11 @@ import { MAL_AUSNAHMEN } from '../lib/mal-dubletten.ts'
  *
  * Eine aniSearch-Zeile ohne Deutsch (`dub: '-'`) und ein AniList-Titel sind **sicher** dasselbe Werk, wenn Format, Jahr (±1), Folgen und Staffelzählung nicht
  * widersprechen **und** aniSearch selbst es bestätigt: ein Synonym der Zeile ist ein Name des Titels (oder der Reihenname mit seiner Staffelnummer: „Das Band der Unterwelt:
- * Staffel 2"), oder die Zeile hängt als Prequel/Sequel an einem Teil derselben Reihe und trägt dieselbe Staffelnummer. **Wahrscheinlich** ist ein Paar, das nur gleiche
+ * Staffel 2"), oder die Zeile hängt als Prequel/Sequel an einem Teil derselben Reihe und trägt dieselbe Staffelnummer. Ebenso sicher ist derselbe Name mit demselben
+ * Starttag (25.12.2026, „Kuang Wang 2“: an 3.509 Paaren gemessen, 0 mit einem anderen Werk). **Wahrscheinlich** ist ein Paar, das nur gleiche
  * Namen hat (Native oder voller Name): das versteckt nichts, es steht in der Prüfliste. Mehrdeutig (mehr als ein Partner) ist nie sicher.
  */
-export type WerkEintrag = { t?: string; n?: string; en?: string; de?: string; mal?: number; ty: string; y?: number; f?: number; dub: string; syn?: string[]; rel?: Record<string, string> }
+export type WerkEintrag = { t?: string; n?: string; en?: string; de?: string; mal?: number; ty: string; y?: number; f?: number; von?: string; dub: string; syn?: string[]; rel?: Record<string, string> }
 export type WerkTitel = {
   id: number
   titleRomaji?: string
@@ -19,6 +21,8 @@ export type WerkTitel = {
   titleNative?: string
   format?: string | null
   jpYear?: number | null
+  /** Japanischer Start, so genau wie AniList ihn kennt; der Hauptbestand trägt ihn nicht. */
+  jpStart?: string
   episodes?: number | null
   malId?: number
   anisearchId?: number
@@ -26,7 +30,7 @@ export type WerkTitel = {
 }
 /** Obergrenze der wahrscheinlichen Paare in der Ausgabe (von Hand gepflegt, darf nur sinken); gelesen in `werk-doppelt-bau.ts`. */
 export const GRENZE = 'data/dubletten-grenze.json'
-export type WerkPaar = { zeile: number; titel: number; grund: 'synonym' | 'beziehung' | 'name' }
+export type WerkPaar = { zeile: number; titel: number; grund: 'synonym' | 'beziehung' | 'start' | 'name' }
 export type WerkUrteil = { sicher: WerkPaar[]; wahrscheinlich: WerkPaar[] }
 
 /** Namensschlüssel: Kleinschreibung, nur Buchstaben und Ziffern. */
@@ -72,7 +76,8 @@ function staffelBasis(k: string): { basis: string; n: number } | undefined {
   return treffer ? { basis: treffer[1]!, n: Number(treffer[2]) } : undefined
 }
 
-const klasse = (format: string | null | undefined) => (format === 'TV_SHORT' || format === 'ONA' ? 'TV' : format ?? '?')
+/** AniList kennt `TV_SHORT` und `ONA`, wo aniSearch „TV-Serie“ sagt: eine Klasse. */
+export const klasse = (format: string | null | undefined) => (format === 'TV_SHORT' || format === 'ONA' ? 'TV' : format ?? '?')
 const namenVon = (t: WerkTitel): string[] => [t.titleRomaji, t.titleEn, t.titleDe].filter((n): n is string => Boolean(n)).map(schluessel).filter(belastbar)
 const nativeVon = (n: string | null | undefined): string | undefined => {
   const k = n ? schluessel(n) : ''
@@ -122,7 +127,10 @@ function vertraeglich(e: WerkEintrag, asId: number, nummern: Set<number>, k: Wer
   return !widerspruch(nummern, nummernVon(k))
 }
 
-/** Ein Beleg von aniSearch (Synonym, Beziehung) schlägt den bloßen Namen. */
+/** Nennen beide denselben Tag (nicht nur Monat oder Jahr) als Start? */
+const gleicherStarttag = (von: string | undefined, jpStart: string | undefined): boolean => !!von && ohneUnbekanntes(von).length === 10 && von === jpStart
+
+/** Ein Beleg von aniSearch (Synonym, Beziehung, Starttag) schlägt den bloßen Namen. */
 function merke(treffer: Map<WerkTitel, WerkPaar['grund']>, k: WerkTitel, grund: WerkPaar['grund']): void {
   if (!treffer.has(k) || grund !== 'name') treffer.set(k, grund)
 }
@@ -134,7 +142,7 @@ function kandidaten(e: WerkEintrag, asId: number, idx: Index): Map<WerkTitel, We
   const eigene = [e.t, e.en, e.de].filter((n): n is string => Boolean(n)).map(schluessel).filter(belastbar)
   const nat = nativeVon(e.n)
   const gueltig = (k: WerkTitel) => k.id < ANISEARCH_ID_BASIS && vertraeglich(e, asId, nummern, k)
-  for (const k of [...(nat ? idx.nachNative.get(nat) ?? [] : []), ...eigene.flatMap((n) => idx.nachName.get(n) ?? [])]) if (gueltig(k)) merke(treffer, k, 'name')
+  for (const k of [...(nat ? idx.nachNative.get(nat) ?? [] : []), ...eigene.flatMap((n) => idx.nachName.get(n) ?? [])]) if (gueltig(k)) merke(treffer, k, gleicherStarttag(e.von, k.jpStart) ? 'start' : 'name')
   for (const syn of (e.syn ?? []).map(schluessel)) {
     for (const k of idx.nachName.get(syn) ?? []) if (gueltig(k)) merke(treffer, k, 'synonym')
     const zerlegt = staffelBasis(syn)

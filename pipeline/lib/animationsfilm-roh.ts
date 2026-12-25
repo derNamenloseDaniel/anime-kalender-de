@@ -92,8 +92,14 @@ function regulaereKinostarts(antwort: ReleaseDatesAntwort | undefined): string[]
 
 const ohneLeeres = <T extends object>(o: T): T => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && v !== '' && !(Array.isArray(v) && !v.length))) as T
 
+/** TMDB-Texte tragen vereinzelt unsichtbare Steuerzeichen (U+0085 am Ende einer Handlung, 25.12.2026); `gh` verweigert damit den ganzen PR-Diff. Tab und Umbruch bleiben. */
+// eslint-disable-next-line no-control-regex -- Steuerzeichen sind genau der Gegenstand
+const STEUERZEICHEN = /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f]+/g
+const ohneSteuerzeichen = <T>(daten: T): T => JSON.parse(JSON.stringify(daten), (_, wert: unknown) => (typeof wert === 'string' ? wert.replace(STEUERZEICHEN, ' ').trim() : wert)) as T
+
 /** `null`, wenn TMDB den Eintrag nicht als Animation führt. */
-export function eintragAus(j: FilmAntwort, heute: string): FilmRoh | null {
+export function eintragAus(antwort: FilmAntwort, heute: string): FilmRoh | null {
+  const j = ohneSteuerzeichen(antwort)
   if (!j.id || !(j.genres ?? []).some((g) => g.id === 16)) return null
   /* Japanische Originale gehören dem Anime-Bestand: nur ein Stummel, damit der Lauf sie nicht täglich neu holt. */
   if (j.original_language === 'ja') return { id: filmKennung(j.id), tmdbId: j.id, titleOrig: j.original_title ?? `#${j.id}`, sprache: 'ja', genres: [], anbieterDe: [], land: [], geholtAm: heute }

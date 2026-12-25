@@ -53,6 +53,8 @@ const eintrag = eintragAus(antwort, '2026-12-25')!
 pruefe('Kennung liegt im Filmbereich', eintrag.id === -100900001)
 pruefe('Deutscher Kinostart nur aus Region DE, Typ 3', JSON.stringify(eintrag.kinoDe) === '["2027-03-04"]')
 pruefe('Anbieter nur aus Region DE, auch Leihe', JSON.stringify(eintrag.anbieterDe) === '["Netflix","Apple TV"]')
+const mitSteuerzeichen = eintragAus({ ...antwort, title: 'Ein\u0007Titel', overview: 'Erster Satz.\n\u009bZweiter\tSatz. \u0085' }, '2026-12-25')!
+pruefe('Steuerzeichen fallen aus Titel und Handlung, Umbruch und Tab bleiben', mitSteuerzeichen.titleDe === 'Ein Titel' && mitSteuerzeichen.beschreibungDe === 'Erster Satz.\n Zweiter\tSatz.')
 pruefe('Ohne Genre Animation kein Eintrag', eintragAus({ ...antwort, genres: [{ id: 35, name: 'Komödie' }] }, '2026-12-25') === null)
 const japanisch = eintragAus({ ...antwort, original_language: 'ja' }, '2026-12-25')!
 pruefe('Japanisches Original bleibt ein Stummel ohne Anbieter', japanisch.anbieterDe.length === 0 && japanisch.sprache === 'ja' && japanisch.kinoDe === undefined)

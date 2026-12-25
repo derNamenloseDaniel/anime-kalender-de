@@ -59,6 +59,7 @@ export const ERZEUGTE_DATEIEN = [
   'cover-eigen.json',
   'cover-klein.json',
   'cover-luecken.json',
+  'cr-spaetester-termin.json',
   'cr-teilseiten-pruefliste.json',
   'crunchyroll-dub.json',
   'crunchyroll-neu.json',

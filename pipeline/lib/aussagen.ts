@@ -7,7 +7,7 @@
  * (`aussagen-zuordnung.ts`) — getrennt, damit eine falsche Zuordnung nie die Lesung verfälscht.
  */
 
-import { istKalenderTag } from './kalender-tag.ts'
+import { istKalenderTag, jahrOhneAngabe } from './kalender-tag.ts'
 
 /** Was der Artikel zur deutschen Fassung sagt. `nein` = ausdrücklich nur Untertitel. */
 export type Deutsch = 'ja' | 'nein' | 'angekuendigt' | 'unklar'
@@ -86,18 +86,16 @@ export const MONATE: Record<string, number> = {
 
 /**
  * „7. Oktober", „30. September 2026", „12.10.", „01.10.2026" → ISO. Ohne Jahr gilt das Jahr der
- * Veröffentlichung; nennt ein Dezember-Artikel den Januar, ist das nächste Jahr gemeint.
+ * Veröffentlichung, um Neujahr das davor oder danach (`jahrOhneAngabe`, dort auch `frist`).
  */
-export function datumAus(text: string, veroeffentlicht: string): string | undefined {
+export function datumAus(text: string, veroeffentlicht: string, frist = false): string | undefined {
   const m = /(\d{1,2})\.\s*(?:([A-Za-zÄÖÜäöü]+)|(\d{1,2})\.)\s*(\d{4})?/.exec(text)
   if (!m) return undefined
   const monat = m[2] ? MONATE[m[2].toLowerCase()] : Number(m[3])
   if (!monat || monat > 12) return undefined
   const tag = Number(m[1])
   if (tag < 1 || tag > 31) return undefined
-  const jahrPub = Number(veroeffentlicht.slice(0, 4))
-  const monatPub = Number(veroeffentlicht.slice(5, 7))
-  const jahr = m[4] ? Number(m[4]) : monat < monatPub - 6 ? jahrPub + 1 : jahrPub
+  const jahr = m[4] ? Number(m[4]) : jahrOhneAngabe(monat, veroeffentlicht, frist)
   if (!istKalenderTag(jahr, monat, tag)) return undefined
   return `${jahr}-${String(monat).padStart(2, '0')}-${String(tag).padStart(2, '0')}`
 }
@@ -110,9 +108,7 @@ export function monatAus(text: string, veroeffentlicht: string): string | undefi
   while ((w = m.exec(text))) {
     const monat = MONATE[w[1]!.toLowerCase()]
     if (!monat) continue
-    const jahrPub = Number(veroeffentlicht.slice(0, 4))
-    const jahr = monat < Number(veroeffentlicht.slice(5, 7)) - 6 ? jahrPub + 1 : jahrPub
-    return `${jahr}-${String(monat).padStart(2, '0')}`
+    return `${jahrOhneAngabe(monat, veroeffentlicht)}-${String(monat).padStart(2, '0')}`
   }
   return undefined
 }

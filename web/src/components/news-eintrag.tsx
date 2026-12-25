@@ -74,12 +74,7 @@ function NewsEintragKopf({ umschalten, e, auf, erste, t, arten }: Pick<NewsEintr
         )}
         {/* Zeile 3: die Arten als Chips, mit Teil davor die Kurzform. */}
         <span className="flex min-w-0 items-center gap-1">
-          {arten.map(([a, n]) => (
-            <span key={a} className={`shrink-0 rounded px-1.5 py-px text-[11px] ${NEWS_FARBE[a]}`}>
-              {t(`news.art.${a}`)}
-              {n > 1 && <span className="ml-1 tabular-nums">{n}</span>}
-            </span>
-          ))}
+          <ArtChips arten={arten} t={t} />
           {erste.teil && erste.teil !== e.titel && (
             <KurzForm klasse="min-w-0 truncate text-xs text-ak-leise" e={e} erste={erste} t={t} />
           )}
@@ -94,6 +89,20 @@ function NewsEintragKopf({ umschalten, e, auf, erste, t, arten }: Pick<NewsEintr
         ›
       </span>
     </button>
+  )
+}
+
+/** Ein Chip je Art, mit Zähler ab zwei. */
+function ArtChips({ arten, t }: Pick<NewsEintragInhaltProps, 'arten' | 't'>) {
+  return (
+    <>
+      {arten.map(([a, n]) => (
+        <span key={a} className={`shrink-0 rounded px-1.5 py-px text-[11px] ${NEWS_FARBE[a]}`}>
+          {t(`news.art.${a}`)}
+          {n > 1 && <span className="ml-1 tabular-nums">{n}</span>}
+        </span>
+      ))}
+    </>
   )
 }
 

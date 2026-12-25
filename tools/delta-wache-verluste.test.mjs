@@ -192,6 +192,8 @@ assert.equal(nachPendeln(pendeln).zeile.zeitpunkt, '2026-12-22T07:00:00.000Z', '
 assert.deepEqual(nachPendeln(pendeln).auffaellig, [`1 seit dem Pendeln verlorene Wege oder Titel nicht zurück: ${A}`])
 const ohneRueckkehr = pendeln.map((z) => ({ ...z, zurueck: undefined }))
 assert.deepEqual(nachPendeln(ohneRueckkehr).auffaellig, [`2 seit dem Pendeln verlorene Wege oder Titel nicht zurück: ${A}; ${B}`])
+const selbst = pendeln.map((z, i) => (i === 6 ? { ...z, verloren: [D] } : z))
+assert.deepEqual(nachPendeln(selbst).auffaellig, [`2 seit dem Pendeln verlorene Wege oder Titel nicht zurück: ${A}; ${D}`], 'auch der Verlust der Zeile selbst')
 assert.deepEqual(nachPendeln(pendeln).erklaert, ['Pendeln: Wege nicht einzeln verglichen, nur Zähler gegen den Stand davor'])
 assert.deepEqual(nachPendeln(pendeln.map((z) => ({ ...z, verloren: undefined }))).auffaellig, [], 'Kontrolle: ohne Verlust nicht rot')
 

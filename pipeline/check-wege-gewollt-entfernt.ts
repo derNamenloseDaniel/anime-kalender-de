@@ -32,6 +32,7 @@ for (const [feld, wert, text] of [
   ['entferntAm', new Date('2026-12-23'), 'Eintrag 1 (900001): entferntAm fehlt (JJJJ-MM-TT in Anführungszeichen)'],
 ] as const) erwarte(`${feld} = ${String(wert)}`, maengel({ [feld]: wert }), [text])
 erwarte('derselbe Weg zweimal: der zweite ist ein Mangel', pruefeGewollteWege([gut, { ...gut, url: 'https://crunchyroll.com/probe' }]).maengel, ['Eintrag 2 (900001): doppelt'])
+erwarte('zwei Seiten desselben Titels sind nicht doppelt', pruefeGewollteWege([gut, { ...gut, url: 'https://www.crunchyroll.com/de/probe-zwei' }]).maengel, [])
 erwarte('andere Staffel im Parameter ist nicht doppelt', pruefeGewollteWege([1, 3].map((s) => ({ ...gut, url: `https://animationdigitalnetwork.com/de/video/427?s=${s}` }))).maengel, [])
 erwarte('ein kaputter Eintrag nimmt den guten nicht mit', pruefeGewollteWege([null, gut]), { gueltig: [gut], maengel: ['Eintrag 1 (?): kein Eintrag mit Feldern'] })
 erwarte('keine Liste: genannt', pruefeGewollteWege({ a: 1 }), { gueltig: [], maengel: ['Datei ist keine Liste'] })

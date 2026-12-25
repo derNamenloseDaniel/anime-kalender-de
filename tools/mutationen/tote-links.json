@@ -1,5 +1,173 @@
 [
  {
+  "name": "pipeline/bau/14-ics.ts:51 Aufruf entfernt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/14-ics.ts",
+    "suche": "writeText(`${OUT}/feeds/all.ics`, buildIcs(aboEvents, { siteUrl, titelId, stempel, abo: true, calendarName: 'Anime-Kalender DE' }))",
+    "ersetze": "void 0",
+    "zeile": 51
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-abo-feeds.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/14-ics.ts:51 Argumente getauscht writeText",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/14-ics.ts",
+    "suche": "writeText(`${OUT}/feeds/all.ics`, buildIcs(aboEvents, { siteUrl, titelId, stempel, abo: true, calendarName: 'Anime-Kalender DE' }))",
+    "ersetze": "writeText(buildIcs(aboEvents, { siteUrl, titelId, stempel, abo: true, calendarName: 'Anime-Kalender DE' }), `${OUT}/feeds/all.ics`)",
+    "zeile": 51
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-abo-feeds.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/14-ics.ts:51 Parameter am Aufrufort entfernt writeText (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/14-ics.ts",
+    "suche": "writeText(`${OUT}/feeds/all.ics`, buildIcs(aboEvents, { siteUrl, titelId, stempel, abo: true, calendarName: 'Anime-Kalender DE' }))",
+    "ersetze": "writeText(buildIcs(aboEvents, { siteUrl, titelId, stempel, abo: true, calendarName: 'Anime-Kalender DE' }))",
+    "zeile": 51
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-abo-feeds.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/14-ics.ts:51 Parameter am Aufrufort entfernt writeText (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/14-ics.ts",
+    "suche": "writeText(`${OUT}/feeds/all.ics`, buildIcs(aboEvents, { siteUrl, titelId, stempel, abo: true, calendarName: 'Anime-Kalender DE' }))",
+    "ersetze": "writeText(`${OUT}/feeds/all.ics`)",
+    "zeile": 51
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-abo-feeds.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/14-ics.ts:51 Argumente getauscht buildIcs",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/14-ics.ts",
+    "suche": "buildIcs(aboEvents, { siteUrl, titelId, stempel, abo: true, calendarName: 'Anime-Kalender DE' })",
+    "ersetze": "buildIcs({ siteUrl, titelId, stempel, abo: true, calendarName: 'Anime-Kalender DE' }, aboEvents)",
+    "zeile": 51
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-abo-feeds.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/14-ics.ts:51 Parameter am Aufrufort entfernt buildIcs (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/14-ics.ts",
+    "suche": "buildIcs(aboEvents, { siteUrl, titelId, stempel, abo: true, calendarName: 'Anime-Kalender DE' })",
+    "ersetze": "buildIcs({ siteUrl, titelId, stempel, abo: true, calendarName: 'Anime-Kalender DE' })",
+    "zeile": 51
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-abo-feeds.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/14-ics.ts:51 Parameter am Aufrufort entfernt buildIcs (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/14-ics.ts",
+    "suche": "buildIcs(aboEvents, { siteUrl, titelId, stempel, abo: true, calendarName: 'Anime-Kalender DE' })",
+    "ersetze": "buildIcs(aboEvents)",
+    "zeile": 51
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-abo-feeds.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/14-ics.ts:51 Objekt-Eigenschaft entfernt siteUrl",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/14-ics.ts",
+    "suche": "siteUrl",
+    "ersetze": "...{}",
+    "zeile": 51
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-abo-feeds.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/14-ics.ts:51 Objekt-Eigenschaft entfernt titelId",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/14-ics.ts",
+    "suche": "titelId",
+    "ersetze": "...{}",
+    "zeile": 51
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-abo-feeds.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/14-ics.ts:51 Objekt-Eigenschaft entfernt stempel",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/14-ics.ts",
+    "suche": "stempel",
+    "ersetze": "...{}",
+    "zeile": 51
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-abo-feeds.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/14-ics.ts:51 Objekt-Eigenschaft entfernt abo",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/14-ics.ts",
+    "suche": "abo: true",
+    "ersetze": "...{}",
+    "zeile": 51
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-abo-feeds.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/14-ics.ts:51 Objekt-Eigenschaft entfernt calendarName",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/14-ics.ts",
+    "suche": "calendarName: 'Anime-Kalender DE'",
+    "ersetze": "...{}",
+    "zeile": 51
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-abo-feeds.ts"
+  ]
+ },
+ {
   "name": "pipeline/bau/14-ics.ts:54 Parameter am Aufrufort entfernt feedPlattformen (1. von 1)",
   "aenderungen": [
    {
@@ -2632,7 +2800,8 @@
   ],
   "tests": [
    "node node_modules/tsx/dist/cli.mjs pipeline/check-weitere-ausgaben.ts"
-  ]
+  ],
+  "gleichwertig": "Ohne Quellen ist die Plattform für die Pille ohne Wirkung: tv und kino ohne Quelle haben so oder so kein Ziel."
  },
  {
   "name": "pipeline/lib/termin-seite.ts:65 Objekt-Eigenschaft entfernt url",
@@ -6018,6 +6187,48 @@
   ]
  },
  {
+  "name": "shared/ics.ts:237 && → ||",
+  "aenderungen": [
+   {
+    "datei": "shared/ics.ts",
+    "suche": "opts.abo && !lines.length",
+    "ersetze": "opts.abo || !lines.length",
+    "zeile": 237
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-abo-feeds.ts"
+  ]
+ },
+ {
+  "name": "shared/ics.ts:237 Aufruf entfernt",
+  "aenderungen": [
+   {
+    "datei": "shared/ics.ts",
+    "suche": "lines.push(...ZEITZONE_BERLIN)",
+    "ersetze": "void 0",
+    "zeile": 237
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-abo-feeds.ts"
+  ]
+ },
+ {
+  "name": "shared/ics.ts:237 Parameter am Aufrufort entfernt lines.push (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "shared/ics.ts",
+    "suche": "lines.push(...ZEITZONE_BERLIN)",
+    "ersetze": "lines.push()",
+    "zeile": 237
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-abo-feeds.ts"
+  ]
+ },
+ {
   "name": "alte Fehlerzeile: Ausgabe verlinkt /r/",
   "aenderungen": [
    {
@@ -6048,7 +6259,7 @@
   "aenderungen": [
    {
     "datei": "shared/ics.ts",
-    "suche": "  if (!lines.length) lines.push(...ZEITZONE_BERLIN)\n",
+    "suche": "  if (opts.abo && !lines.length) lines.push(...ZEITZONE_BERLIN)\n",
     "ersetze": ""
    }
   ],

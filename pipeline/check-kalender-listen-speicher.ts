@@ -121,6 +121,14 @@ for (const schlecht of ['50', -5, null, true]) {
 pruefe('Ungültige Stufe und Wertung: Standard', teilweise.minConfidence === 'low' && teilweise.minScore === 0 && !teilweise.ohneWertungAus, [teilweise.minConfidence, teilweise.minScore])
 pruefe('Verknüpfung: nur bekannte Felder und Werte', JSON.stringify(teilweise.modus) === '{"genres":"oder"}', teilweise.modus)
 
+console.log('\nGespeicherte Anbieterwahl in alter Schreibweise:')
+speicher.clear()
+speicher.set(LISTEN_SCHLUESSEL, JSON.stringify({ v: 1, eingeschlossen: { providers: ['Rtl+', 'Amazon Prime (Kixi)', 'Netflix', '', 5], genres: ['Ard'] }, ausgeschlossen: { providers: ['Wow', 'Wow Fiction'] } }))
+const altWahl = listenfilterLesen()
+pruefe('Anbieter trägt die heutige Schreibweise', JSON.stringify(altWahl.providers) === '["RTL+","Amazon Prime (KIXI)","Netflix"]', altWahl.providers)
+pruefe('Auch ausgeschlossene Anbieter; „Wow Fiction“ bleibt', JSON.stringify(altWahl.excluded.providers) === '["WOW","Wow Fiction"]', altWahl.excluded.providers)
+pruefe('Andere Listen bleiben unberührt', JSON.stringify(altWahl.genres) === '["Ard"]', altWahl.genres)
+
 console.log('\nGesperrter Speicher:')
 Object.defineProperty(globalThis, 'localStorage', {
   configurable: true,

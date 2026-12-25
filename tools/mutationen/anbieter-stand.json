@@ -143,14 +143,14 @@
     ]
   },
   {
-    "name": "shared/anbieter-stand.ts: if (r.sources.some((u) => !MAGAZINE[wirt(u)])) return 'bestaetigt' → entfernt (17)",
+    "name": "shared/anbieter-stand.ts: if (r.sources.some((u) => !magazin(u))) return 'bestaetigt' → entfernt (17)",
     "tests": [
       "npx tsx pipeline/check-anbieter-stand.ts"
     ],
     "aenderungen": [
       {
         "datei": "shared/anbieter-stand.ts",
-        "suche": "if (r.sources.some((u) => !MAGAZINE[wirt(u)])) return 'bestaetigt'",
+        "suche": "if (r.sources.some((u) => !magazin(u))) return 'bestaetigt'",
         "ersetze": ""
       }
     ]
@@ -442,27 +442,27 @@
     ]
   },
   {
-    "name": "pipeline/bau/10-termine.ts: const ohneAngebot = entferneWiderlegte(releases, loadDubChecks()) → const ohneAngebot: typeof rele (46)",
+    "name": "pipeline/bau/10-termine.ts: const ohneAngebot = entferneWiderlegte(releases, loadDubChecks(), titles) → const ohneAngebot: typeof rele (46)",
     "tests": [
       "npx tsx pipeline/check-anbieter-stand-bau.ts"
     ],
     "aenderungen": [
       {
         "datei": "pipeline/bau/10-termine.ts",
-        "suche": "const ohneAngebot = entferneWiderlegte(releases, loadDubChecks())",
+        "suche": "const ohneAngebot = entferneWiderlegte(releases, loadDubChecks(), titles)",
         "ersetze": "const ohneAngebot: typeof releases = []"
       }
     ]
   },
   {
-    "name": "pipeline/bau/10-termine.ts: entferneWiderlegte(releases, loadDubChecks()) → entferneWiderlegte(releases, [ (47)",
+    "name": "pipeline/bau/10-termine.ts: entferneWiderlegte(releases, loadDubChecks(), titles) → entferneWiderlegte(releases, [ (47)",
     "tests": [
       "npx tsx pipeline/check-anbieter-stand-bau.ts"
     ],
     "aenderungen": [
       {
         "datei": "pipeline/bau/10-termine.ts",
-        "suche": "entferneWiderlegte(releases, loadDubChecks())",
+        "suche": "entferneWiderlegte(releases, loadDubChecks(), titles)",
         "ersetze": "entferneWiderlegte(releases, [])"
       }
     ]
@@ -779,20 +779,20 @@
     "aenderungen": [
       {
         "datei": "tools/prime-faellig.mjs",
-        "suche": "r?.meldungSeite ?? r?.platformUrl",
-        "ersetze": "r?.platformUrl"
+        "suche": "return r?.meldungSeite ?? r?.platformUrl",
+        "ersetze": "return r?.platformUrl"
       }
     ]
   },
   {
-    "name": "tools/prime-faellig.mjs: ...(r?.meldungSeite ? { url } : {}), → entfernt (n21)",
+    "name": "tools/prime-faellig.mjs: ...(url === r?.meldungSeite ? { url } : {}), → entfernt (n21)",
     "tests": [
       "npx tsx pipeline/check-anbieter-stand.ts"
     ],
     "aenderungen": [
       {
         "datei": "tools/prime-faellig.mjs",
-        "suche": "...(r?.meldungSeite ? { url } : {}), ",
+        "suche": "...(url === r?.meldungSeite ? { url } : {}), ",
         "ersetze": ""
       }
     ]

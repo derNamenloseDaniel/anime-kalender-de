@@ -9,13 +9,13 @@ import { baueFetchAttrappe, istMeldungsabruf, meldungsAntwort } from './fetch-at
 // `fremdeseite` = 12 Meldungen Staffel 1 unter der Bestandsadresse, gelesen wurde aber die Seite B0TESTFREMD (Higurashi Kai, 02.11.2026).
 const FREMD = process.env.AK_SZENARIO === 'fremdeseite'
 const WEG = ['wegalt', 'wegganz', 'wegfolge', 'keindub', 'keindubweg', 'datumvorid', 'datumvorid2', 'letztesurteil', 'nurweg', 'wegdeutsch', 'wegdeutschnf', 'wegdeutschteil', 'wegdeutschalt'].includes(process.env.AK_SZENARIO)
-const PRIME = process.env.AK_SZENARIO === 'primegemischt' || process.env.AK_SZENARIO === 'kanalnein' || ['gti', 'vorschlag'].includes(process.env.AK_SZENARIO) || FREMD // `kanalnein`: Kanal-Meldung „kein Deutsch“ ohne Folgenbefund (Railgun S, 05.12.2026)
+const PRIME = ['primegemischt', 'notizen', 'wegfolge'].includes(process.env.AK_SZENARIO) || process.env.AK_SZENARIO === 'kanalnein' || ['gti', 'vorschlag'].includes(process.env.AK_SZENARIO) || FREMD // `kanalnein`: Kanal-Meldung „kein Deutsch“ ohne Folgenbefund (Railgun S, 05.12.2026)
 const PLATTFORM = PRIME ? 'primevideo' : 'netflix'
 const NETFLIX = PRIME ? 'https://www.amazon.de/gp/video/detail/B0TESTSTAFF' : 'https://www.netflix.com/title/81152346'
 const stream = [{ platform: PLATTFORM, url: NETFLIX }]
 const titel = (id, titleDe, format, jpStart, episodes) => ({ id, titleDe, format, jpStart, episodes, franchiseId: 7, streams: stream })
 // `ohnezahl` = Staffel 2 gemeldet, aber unser zweiter Titel trägt keine Zahl im Namen (Haikyu!! TO THE TOP, 22.09.2026).
-// `notizen` = 24 durchgezählte Meldungen EINER Gruppe (Folge 1–24, ohne Staffelnummer) mit Netflix' Aufteilung 1–12 / 13–24, Notiz je Folge:
+// `notizen` = 24 durchgezählte Meldungen EINER Gruppe (Folge 1–24, ohne Staffelnummer) mit Aufteilung 1–12 / 13–24, Notiz je Folge (als Prime: Netflix ohne Staffel hält seit 25.12.2026 der Riegel zurück):
 // der Beleg trägt die Notiz der letzten Meldung seiner Staffel (Folge 12), nicht die der Gruppe (22.09.2026).
 const OHNE_ZAHL = process.env.AK_SZENARIO === 'ohnezahl'
 const titles = [

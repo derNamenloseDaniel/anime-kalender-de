@@ -70,6 +70,13 @@ export interface RohMeldung {
   folge?: string | null
 }
 
+/**
+ * **Eine Netflix-Folge ohne Staffel trägt eine geerbte Staffelliste** (25.12.2026): Die Titelzeile behält die Liste einer früheren
+ * Meldung. Aus ihr wird weder ein neues Datum noch „diese Staffel führt Netflix nicht“ abgeleitet.
+ */
+export const erbtStaffelliste = (m: { plattform: string; staffel: number | null; folge_nr: number | null }): boolean =>
+  m.plattform === 'netflix' && !m.staffel && m.folge_nr != null
+
 /** Die Seitenkennung des Anbieters: bei Netflix die Titelkennung aus der Adresse, sonst die gemeldete Seitenkennung. */
 export function seitenKennung(m: Pick<RohMeldung, 'plattform' | 'url' | 'seiten_kennung'>): string | null {
   if (m.plattform === 'netflix') return /\/title\/(\d+)/.exec(netflixTitelAdresse(m.url))?.[1] ?? null
@@ -117,7 +124,7 @@ export function uebernimmRoh(bestand: RohBestand, m: RohMeldung): boolean {
   const am = m.gemeldet_am.slice(0, 10)
   let geaendert = false
 
-  const staffeln = leseStaffeln(m.staffeln)
+  const staffeln = erbtStaffelliste(m) ? null : leseStaffeln(m.staffeln)
   if (staffeln && (!seite.staffelnAm || am >= seite.staffelnAm)) {
     if (JSON.stringify(seite.staffeln) !== JSON.stringify(staffeln) || seite.staffelnAm !== am) geaendert = true
     seite.staffeln = staffeln

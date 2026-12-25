@@ -105,8 +105,9 @@ export function alleDeutsch(pillen: ReactNode[]): boolean {
   })
 }
 
-/** Ein Teil auf Deutsch, ein Teil offen: Dann sagt es der Kopf nicht für alle, und die deutschen Wege tragen ihr Schild selbst. */
-export const teilsDeutsch = (pillen: ReactNode[]): boolean => !alleDeutsch(pillen) && pillen.flatMap(wegeDarin).some(pilleIstVollDeutsch)
+/** Ein Teil auf Deutsch, ein Teil offen: Dann sagt es der Kopf nicht für alle, und die deutschen Wege (auch mit nur einem Teil der Folgen) tragen ihr Schild selbst. */
+export const teilsDeutsch = (pillen: ReactNode[]): boolean =>
+  !alleDeutsch(pillen) && pillen.flatMap(wegeDarin).some((k) => pilleIstVollDeutsch(k) || Boolean(angaben(k).deutschTeil))
 
 /** Die Wege je Seite, in der Reihenfolge der ersten Nennung; ein Weg ohne Adresse steht für sich. „In Prime enthalten“ kommt zuerst. */
 function jeSeite(wege: ReactNode[]): ReactNode[][] {

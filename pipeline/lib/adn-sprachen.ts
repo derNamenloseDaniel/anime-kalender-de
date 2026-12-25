@@ -62,6 +62,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
 import { resolve } from 'node:path'
 import { log, ROOT, warn } from './util.ts'
+import { keineFolge } from './adn-ausreisser.ts'
 import { ladeUngeklaerteFolgen } from './adn-ungeklaert.ts'
 import {
   ergaenzeAusHistorie,
@@ -76,6 +77,8 @@ interface ArchivFolge {
   vde: boolean
   /** `vde` stammt aus einem Sprung (`adn-ungeklaert.ts`): weder ja noch nein. */
   ungeklaert?: boolean
+  /** Kein Eintrag der Folgenzählung: Trailer und Vorschau (`vorschau`) oder OVA, Film und Ähnliches (`extra`). */
+  beiwerk?: 'vorschau' | 'extra'
   season: string | null
   /** Die Adresse, die ADN selbst zu dieser Folge ausgibt — `…/de/video/<show>-<slug>/<id>-…`. */
   url?: string
@@ -138,6 +141,7 @@ export function nimmSerieAuf(archiv: AdnArchiv, showId: string, videos: AdnRohVi
     serie.folgen.set(id, {
       vde: (video.languages ?? []).includes('vde'),
       ungeklaert: ungeklaert.has(video.id),
+      beiwerk: keineFolge(video) ? 'vorschau' : video.type && video.type !== 'EPS' ? 'extra' : undefined,
       season: video.season ?? null,
       url: video.url,
     })
@@ -220,6 +224,9 @@ export interface AdnRohVideo {
   url?: string
   languages?: string[]
   season?: string | null
+  number?: string
+  shortNumber?: string
+  type?: string
   show?: { url?: string }
 }
 
@@ -354,6 +361,13 @@ export function adnFolgenAdresse(url: string, archiv: AdnArchiv): string | undef
   return neu && neu !== url ? neu : undefined
 }
 
+/** Was ein Aufrufer über die Adresse hinaus weiß: die ADN-Staffel des Titels und welche Einträge als Folge zählen. */
+export interface AdnEingrenzung {
+  /** Gilt nur, wo die Adresse selbst keine Staffel nennt. */
+  staffel?: string
+  zaehlt?: (folge: ArchivFolge) => boolean
+}
+
 /**
  * Was das Archiv zu diesem einen Verweis sagt.
  *
@@ -362,7 +376,7 @@ export function adnFolgenAdresse(url: string, archiv: AdnArchiv): string | undef
  * vorliegt. Fehlt die Folge oder die Serie im Archiv, ist die Antwort
  * „unbekannt" und nicht „nein".
  */
-export function beurteileAdnVerweis(url: string, archiv: AdnArchiv): AdnBefund {
+export function beurteileAdnVerweis(url: string, archiv: AdnArchiv, eng: AdnEingrenzung = {}): AdnBefund {
   const adresse = zerlegeAdnAdresse(url)
 
   let showId = adresse.showId && archiv.serien.has(adresse.showId) ? adresse.showId : undefined
@@ -379,7 +393,8 @@ export function beurteileAdnVerweis(url: string, archiv: AdnArchiv): AdnBefund {
   }
 
   const serie = archiv.serien.get(showId)!
-  const alle = [...serie.folgen.values()]
+  const alle = [...serie.folgen.values()].filter(eng.zaehlt ?? (() => true))
+  const season = adresse.season ?? eng.staffel
 
   if (adresse.videoId) {
     const folge = serie.folgen.get(adresse.videoId)
@@ -397,9 +412,9 @@ export function beurteileAdnVerweis(url: string, archiv: AdnArchiv): AdnBefund {
     }
   }
 
-  const menge = adresse.season ? alle.filter((f) => f.season === adresse.season) : alle
-  const art: AdnBefundArt = adresse.season ? 'staffel' : 'serie'
-  const bezug = adresse.season ? `ADN-Staffel ${adresse.season} von ${showId}` : `Serie ${showId}`
+  const menge = season ? alle.filter((f) => f.season === season) : alle
+  const art: AdnBefundArt = season ? 'staffel' : 'serie'
+  const bezug = season ? `ADN-Staffel ${season} von ${showId}` : `Serie ${showId}`
   if (!menge.length) return { art: 'folge-fehlt', showId, grund: `${bezug} ist im Archiv leer` }
   const sicher = (f: { vde: boolean; ungeklaert?: boolean }) => f.vde && !f.ungeklaert
   if (menge.every(sicher)) return { dub: true, art, showId, grund: `alle ${menge.length} Folgen von ${bezug} führen vde` }
@@ -410,4 +425,12 @@ export function beurteileAdnVerweis(url: string, archiv: AdnArchiv): AdnBefund {
     showId,
     grund: `${bezug} ist gemischt (${menge.filter(sicher).length} von ${menge.length} mit vde), der Verweis nennt keine Staffel`,
   }
+}
+
+/** ADNs Staffelnummer der Folge, auf die die Adresse führt; `undefined` ohne Folge im Archiv und bei Staffeln mit Namen („Saga 1 : East Blue“). */
+export function staffelDerFolge(archiv: AdnArchiv, url: string | undefined): string | undefined {
+  const { videoId } = zerlegeAdnAdresse(url ?? '')
+  const serie = videoId ? archiv.serien.get(archiv.folgeZuSerie.get(videoId) ?? '') : undefined
+  const staffel = serie?.folgen.get(videoId!)?.season
+  return staffel && /^\d+$/.test(staffel) ? staffel : undefined
 }

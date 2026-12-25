@@ -34,6 +34,7 @@ const WEGWERF_WURZEL = {
   'pipeline/check-og-kennung.ts': ['public/og/fassung.txt'],
   'pipeline/check-kanal-aussortieren.ts': ['data/prime-kanal-aussortiert.json'],
   'pipeline/check-folgen-fremde-adressen-lauf.ts': ['data/folgen-zuordnung.json'],
+  'pipeline/check-netflix-ohne-staffel-lauf.ts': ['data/folgen-zuordnung.json', 'data/meldungen-liegen.json', 'data/meldungs-auffaelligkeiten.json'],
   'pipeline/check-stumme-quellen.ts': ['data/source-health.json'],
   'pipeline/check-sammelartikel.ts': ['data/sammelartikel-stand.json'],
   'tools/bestand-rot-alarm.test.mjs': ['data/sammelartikel-stand.json'],

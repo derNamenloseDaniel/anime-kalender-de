@@ -24,3 +24,5 @@ Teile von `docs/wissen/erweiterung.md` in der Reihenfolge der Quelle (ungefähr 
 - [Amazon-Prüfliste: alte Meldungen verdecken fällige Seiten (24.12.2026)](amazon-alte-meldungen-verdecken-24-12-2026.md)
 - [Titel, die nur der Live-Stand kennt (25.12.2026)](titel-nur-im-live-stand-25-12-2026.md)
 - [Netflix: Eine Tonspur zählt nur für ihre eigene Folge (25.12.2026)](netflix-tonspur-gehoert-zur-folge-25-12-2026.md)
+- [Netflix: Staffel ohne die Liste des Players (25.12.2026)](netflix-staffel-ohne-player-liste-25-12-2026.md)
+- [Prime-Durchgang: `/dp/`-Adressen und tote Artikellinks (25.12.2026)](prime-durchgang-dp-adressen-25-12-2026.md)

@@ -1,5 +1,5 @@
 /** Bausteine der News-Seite: Eintragszeile mit aufklappbaren Meldungen und die Filterknöpfe je Art. */
-import type { Dispatch, SetStateAction } from 'react'
+import { Fragment, type Dispatch, type SetStateAction } from 'react'
 import { type NewsArt, type NewsEintrag, type NewsMeldung } from '@shared/types.ts'
 import { istLink, hostVon } from '@shared/quelle.ts'
 import { QuellenKnopf } from './beleg-dialog.tsx'
@@ -28,13 +28,13 @@ interface NewsEintragInhaltProps {
 export function NewsEintragInhalt({ umschalten, e, auf, erste, t, arten, sortiert, oeffne, verlaeufe }: NewsEintragInhaltProps) {
   return (
     <>
-      <NewsEintragKopf umschalten={umschalten} e={e} auf={auf} erste={erste} t={t} arten={arten} />
+      <NewsEintragKopf umschalten={umschalten} e={e} auf={auf} erste={erste} t={t} arten={arten} sortiert={sortiert} />
       {auf && <NewsMeldungsListe e={e} sortiert={sortiert} oeffne={oeffne} verlaeufe={verlaeufe} />}
     </>
   )
 }
 
-function NewsEintragKopf({ umschalten, e, auf, erste, t, arten }: Pick<NewsEintragInhaltProps, 'umschalten' | 'e' | 'auf' | 'erste' | 't' | 'arten'>) {
+function NewsEintragKopf({ umschalten, e, auf, erste, t, arten, sortiert }: Pick<NewsEintragInhaltProps, 'umschalten' | 'e' | 'auf' | 'erste' | 't' | 'arten' | 'sortiert'>) {
   return (
     <button
       type="button"
@@ -74,12 +74,7 @@ function NewsEintragKopf({ umschalten, e, auf, erste, t, arten }: Pick<NewsEintr
         )}
         {/* Zeile 3: die Arten als Chips, mit Teil davor die Kurzform. */}
         <span className="flex min-w-0 items-center gap-1">
-          {arten.map(([a, n]) => (
-            <span key={a} className={`shrink-0 rounded px-1.5 py-px text-[11px] ${NEWS_FARBE[a]}`}>
-              {t(`news.art.${a}`)}
-              {n > 1 && <span className="ml-1 tabular-nums">{n}</span>}
-            </span>
-          ))}
+          <ArtChips arten={arten} sortiert={sortiert} t={t} />
           {erste.teil && erste.teil !== e.titel && (
             <KurzForm klasse="min-w-0 truncate text-xs text-ak-leise" e={e} erste={erste} t={t} />
           )}
@@ -97,10 +92,30 @@ function NewsEintragKopf({ umschalten, e, auf, erste, t, arten }: Pick<NewsEintr
   )
 }
 
+/** Ein Chip je Art, mit Zähler ab zwei. Sind alle Meldungen der Art zurückgezogen, ist er gestrichen und die Karte sagt es. */
+function ArtChips({ arten, sortiert, t }: Pick<NewsEintragInhaltProps, 'arten' | 'sortiert' | 't'>) {
+  return (
+    <>
+      {arten.map(([a, n]) => {
+        const weg = sortiert.every((m) => m.art !== a || m.zurueckgezogen)
+        return (
+          <Fragment key={a}>
+            <span className={`shrink-0 rounded px-1.5 py-px text-[11px] ${weg ? 'bg-ak-flaeche-2 text-ak-leise line-through' : NEWS_FARBE[a]}`}>
+              {t(`news.art.${a}`)}
+              {n > 1 && <span className="ml-1 tabular-nums">{n}</span>}
+            </span>
+            {weg && <span className="shrink-0 text-[11px] text-ak-fehler-text">{t('news.zurueckgezogen')}</span>}
+          </Fragment>
+        )
+      })}
+    </>
+  )
+}
+
 function KurzForm({ klasse, e, erste, t }: { klasse: string; e: NewsEintrag; erste: NewsMeldung; t: Translate }) {
   return (
     <span className={klasse}>
-      {newsKurz(erste)}
+      <span className={erste.zurueckgezogen ? 'line-through' : undefined}>{newsKurz(erste)}</span>
       {e.meldungen.length > 1 && <span> · {t('news.weitere', { n: e.meldungen.length - 1 })}</span>}
     </span>
   )

@@ -48,7 +48,7 @@ function listeDateien(text) {
 }
 
 /** Rote Prüfungen aus der Ausgabe von `check-logic-alle.mjs --alle`: „N von M Prüfungen rot:“, darunter je Zeile „  - <datei>“ (bei Netzfehler mit Zusatz), danach endet der Lauf. */
-function roteAusListe(ausgabe) {
+export function roteAusListe(ausgabe) {
   const zeilen = ausgabe.split(/\r?\n/)
   const kopf = zeilen.findIndex((z) => / Prüfungen rot:$/.test(z))
   if (kopf < 0) return []

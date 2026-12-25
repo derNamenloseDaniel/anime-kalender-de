@@ -51,7 +51,7 @@ if ((pr = treffer(`pr view (\\d+) --repo ${daten.repo} --json title,body,headRef
   ausfall(pr, 'view')
   ende(pr.view + '\n')
 }
-if ((pr = treffer(`pr diff (\\d+)`)) && pr.diff !== undefined) {
+if ((pr = treffer(`pr diff (\\d+) --allow-escape-sequences`)) && pr.diff !== undefined) {
   ausfall(pr, 'diff')
   ende(pr.diff)
 }

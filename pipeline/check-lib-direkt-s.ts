@@ -112,7 +112,7 @@ const KANAL_START = {
 } as const
 function pruefeAnkuendigungJahre(): void {
   const tag = '2026-11-05'
-  const alt = { jpYear: 2010 }
+  const alt = { id: 1, jpYear: 2010 }
   gleich('ankuendigungJahre: Kanalstart bei Kaufweg → nur schonKaufbar, keine Jahre', ankuendigungJahre({ streams: [KAUFWEG], ...alt }, KANAL_START, tag), { schonKaufbar: true })
   gleich('ankuendigungJahre: Kaufweg ohne Kanal-Start im Release → Jahre', ankuendigungJahre({ streams: [KAUFWEG], ...alt }, { ...KANAL_START, kanal: undefined }, tag), { jahre: 16 })
   gleich('ankuendigungJahre: keine Wege → Jahre', ankuendigungJahre({ streams: [], ...alt }, KANAL_START, tag), { jahre: 16 })
@@ -122,14 +122,16 @@ function pruefeAnkuendigungJahre(): void {
   gleich('ankuendigungJahre: Abo-Weg statt Kauf → Jahre', ankuendigungJahre({ streams: [{ ...KAUFWEG, zugang: 'abo' }], ...alt }, KANAL_START, tag), { jahre: 16 })
   gleich('ankuendigungJahre: Disc-Release ist nie ein Kanalstart', ankuendigungJahre({ streams: [KAUFWEG], ...alt }, { ...KANAL_START, releaseType: 'disc' }, tag), { jahre: 16 })
   gleich('ankuendigungJahre: OmU-Release ist nie ein Kanalstart', ankuendigungJahre({ streams: [KAUFWEG], ...alt }, { ...KANAL_START, sprache: 'omu' }, tag), { jahre: 16 })
-  gleich('ankuendigungJahre: unter fünf Jahren (4) → leer', ankuendigungJahre({ streams: [], jpYear: 2022 }, KANAL_START, tag), {})
-  gleich('ankuendigungJahre: genau fünf Jahre → Jahre', ankuendigungJahre({ streams: [], jpYear: 2021 }, KANAL_START, tag), { jahre: 5 })
+  gleich('ankuendigungJahre: unter fünf Jahren (4) → leer', ankuendigungJahre({ streams: [], id: 1, jpYear: 2022 }, KANAL_START, tag), {})
+  gleich('ankuendigungJahre: genau fünf Jahre → Jahre', ankuendigungJahre({ streams: [], id: 1, jpYear: 2021 }, KANAL_START, tag), { jahre: 5 })
   gleich('ankuendigungJahre: Disc-Erstausgabe 89 Tage vorher → nur Jahre', ankuendigungJahre({ streams: [], ...alt, deErstausgabe: { von: '2026-08-08', synchro: true } }, KANAL_START, tag), { jahre: 16 })
   gleich('ankuendigungJahre: Disc-Erstausgabe 90 Tage vorher → 3 Monaten', ankuendigungJahre({ streams: [], ...alt, deErstausgabe: { von: '2026-08-07', synchro: true } }, KANAL_START, tag), { jahre: 16, discSeitText: '3 Monaten' })
   gleich('ankuendigungJahre: Erstausgabe ohne Synchro zählt nicht', ankuendigungJahre({ streams: [], ...alt, deErstausgabe: { von: '2026-01-01', synchro: false } }, KANAL_START, tag), { jahre: 16 })
   gleich('ankuendigungJahre: 714 Tage → noch Monate (23)', ankuendigungJahre({ streams: [], ...alt, deErstausgabe: { von: '2024-11-21', synchro: true } }, KANAL_START, tag), { jahre: 16, discSeitText: '23 Monaten' })
   gleich('ankuendigungJahre: 715 Tage → 24 Monate sind 2 Jahren', ankuendigungJahre({ streams: [], ...alt, deErstausgabe: { von: '2024-11-20', synchro: true } }, KANAL_START, tag), { jahre: 16, discSeitText: '2 Jahren' })
   gleich('ankuendigungJahre: 14 Jahre Abstand → 14 Jahren', ankuendigungJahre({ streams: [], ...alt, deErstausgabe: { von: '2012-01-01', synchro: true } }, KANAL_START, tag), { jahre: 16, discSeitText: '14 Jahren' })
+  gleich('ankuendigungJahre: eigener Titel (Das letzte Einhorn) → kein „endlich auf Deutsch“', ankuendigungJahre({ streams: [], ...alt, id: 5_000_004 }, KANAL_START, tag), {})
+  gleich('ankuendigungJahre: eigener Titel mit Erstausgabe → auch keine Disc-Dauer', ankuendigungJahre({ streams: [], ...alt, id: 5_000_004, deErstausgabe: { von: '1983-10-21', synchro: true } }, KANAL_START, tag), {})
 }
 
 // ---------- news-offiziell-freigabe: kategorienText ----------

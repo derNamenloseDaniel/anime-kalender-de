@@ -1,0 +1,20 @@
+[
+  {
+    "pruefung": "pipeline/check-disc-termin-frische-bestand.ts",
+    "muster": "Titelseite seit \\d+ Tagen nicht gelesen",
+    "abTagen": 30,
+    "grund": "Grenze 60 Tage; der aniSearch-Sammler liest die Titelseiten laufend neu, in der Probe steht er still"
+  },
+  {
+    "pruefung": "pipeline/check-tmdb-ablauf-bestand.ts",
+    "muster": "älter als 180 Tage",
+    "abTagen": 30,
+    "grund": "Grenze 180 Tage aus den TMDB-Bedingungen; der Sammler erneuert vorher, in der Probe steht er still"
+  },
+  {
+    "pruefung": "pipeline/check-kalender-plausibilitaet-bestand.ts",
+    "muster": "ereignisOhneNews",
+    "abTagen": 60,
+    "grund": "Die News reichen 120 Tage zurück; ohne neue Meldungen ist die Liste kürzer als ihre Obergrenze, und die Prüfung hält sie für lückenlos bis zur ältesten Ankündigung"
+  }
+]

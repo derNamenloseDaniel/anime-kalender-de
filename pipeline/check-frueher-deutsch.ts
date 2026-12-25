@@ -158,11 +158,23 @@ try {
   schreibeKulisse()
   const { uebernehmeAnisearchErstausgabe, ergaenzeErstausgabeAusWikiUndHand } = await import('./bau/09-5-0-erstausgabe.ts')
   const welt = baueWelt()
-  uebernehmeAnisearchErstausgabe({ ...welt, crSerien } as never)
+  const meldungen: string[] = []
+  const echt = console.log
+  console.log = (...t: unknown[]) => void meldungen.push(t.join(' '))
+  try {
+    uebernehmeAnisearchErstausgabe({ ...welt, crSerien } as never)
+  } finally {
+    console.log = echt
+  }
   ergaenzeErstausgabeAusWikiUndHand({ titles: welt.titles } as never)
   FAELLE.forEach((f, i) => pruefe(f.name, welt.titles.get(kennung(i))?.deErstausgabe?.von, f.von))
   const erster = welt.titles.get(kennung(0))?.deErstausgabe
-  pruefe('ohne Tag bleiben Synchro und Disc-Verlag', erster, { publisher: 'KSM Anime', synchro: true })
+  const entfallen = /(\d+) Disc-Tage entfallen, die deutsche Fassung lief vorher: (\d+), (\d+)/.exec(meldungen.join('\n'))?.slice(1)
+  pruefe('die Baumeldung zählt und nennt die Titel', entfallen, ['15', String(kennung(0)), String(kennung(4))])
+  pruefe('mit dem Tag entfällt der Disc-Verlag, die Synchro bleibt', erster, { synchro: true })
+  pruefe('gilt der Disc-Tag, steht der Verlag dabei', welt.titles.get(kennung(1))?.deErstausgabe, { von: DISC, publisher: 'KSM Anime', synchro: true })
+  const { ersteAusstrahlung } = await import('./lib/frueher-deutsch.ts')
+  pruefe('ersteAusstrahlung: früheste vor späterer, ohne Liste keine', [ersteAusstrahlung({ folgen: [{ ead: '2020-02-01' }, {}, { ead: '2020-01-01' }] }), ersteAusstrahlung(undefined)], ['2020-01-01', undefined])
   pruefe('der Wikipedia-Tag nennt seine Quelle', welt.titles.get(kennung(FAELLE.findIndex((f) => f.wiki)))?.deErstausgabe, { von: '2024-02-14', quelle: 'wikipedia', synchro: true })
 
   console.log('\nDie Synchro-Phase reicht Crunchyrolls Folgentage durch')

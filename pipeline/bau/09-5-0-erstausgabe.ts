@@ -21,7 +21,8 @@ import type { Artikel } from '../lib/anisearch-artikel.ts'
 import type { CrSerie } from '../lib/crunchyroll-dub.ts'
 import { vorJapanStart } from '../lib/invarianten.ts'
 
-const ladeWikipediaFolgen = (): WikipediaFolgen => readJson<{ titel?: WikipediaFolgen }>('data/wikipedia-folgen.json', {}).titel ?? {}
+const ladeWikipediaFolgen = (): WikipediaFolgen =>
+  readJson<{ titel?: WikipediaFolgen }>('data/wikipedia-folgen.json', {}).titel ?? {}
 
 export function ergaenzeErstausgabeAusWikiUndHand({ titles }: {
   titles: Map<number, Title>
@@ -105,7 +106,7 @@ function streamBelegtDenTag(title: Title, dienst: string, deTag: number): boolea
 
 /**
  * Setzt `deErstausgabe` für einen Titel, dessen aniSearch-Termin feststeht und nicht vor Japan liegt. Drei Pfade:
- * früheste Disc statt Simulcast-/Nah-am-Start-Datum (ohne Tag, wenn der Liste Band 1 fehlt oder die deutsche Fassung laut `liefVor` vorher lief),
+ * früheste Disc statt Simulcast-/Nah-am-Start-Datum (ohne Tag, wenn der Liste Band 1 fehlt oder die deutsche Fassung laut `liefVor` vorher lief; dann auch ohne den Disc-Verlag),
  * Simulcast ohne Datum (nur ein Disc-Verlag bleibt), sonst der Termin selbst.
  */
 function setzeErstausgabe(title: Title, termin: AnisearchTermin, asDe: AnisearchSprache[], beginn: DiscBeginn | undefined, z: ErstausgabeZaehler): void {
@@ -141,7 +142,7 @@ function setzeErstausgabe(title: Title, termin: AnisearchTermin, asDe: Anisearch
   if (discDatumGilt) {
     const disc = verlage.find((v) => verlagAlsDienst(v) === undefined)
     const liefVorher = beginn.belegt && beginn.liefVor(beginn.tag)
-    title.deErstausgabe = { ...(beginn.belegt && !liefVorher ? { von: beginn.tag } : {}), ...(disc ? { publisher: disc } : {}), ...(termin.synchro ? { synchro: true } : {}), ...(termin.teil ? { teil: true } : {}) }
+    title.deErstausgabe = { ...(beginn.belegt && !liefVorher ? { von: beginn.tag } : {}), ...(disc && !liefVorher ? { publisher: disc } : {}), ...(termin.synchro ? { synchro: true } : {}), ...(termin.teil ? { teil: true } : {}) }
     if (liefVorher) z.liefVorher.push(title.id)
     else if (beginn.belegt) z.disc++
     else z.ohneBand1++

@@ -2,7 +2,7 @@
 
 Anlass: Kaiju No. 8 zeigte den 03.04.2026 (Vol. 1/2), Crunchyroll führt alle zwölf Folgen auf Deutsch mit Tagen ab April 2024.
 
-Nennt aniSearch nur den Simulcast, nimmt `setzeErstausgabe` (`pipeline/bau/09-5-0-erstausgabe.ts`) den frühesten Disc-Tag. Er entfällt jetzt, wenn im Repo ein früherer deutscher Start steht (`vorherDeutsch`, `pipeline/lib/frueher-deutsch.ts`):
+Nennt aniSearch nur den Simulcast, nimmt `setzeErstausgabe` (`pipeline/bau/09-5-0-erstausgabe.ts`) den frühesten Disc-Tag. Er entfällt jetzt samt Disc-Verlag, wenn im Repo ein früherer deutscher Start steht (`vorherDeutsch`, `pipeline/lib/frueher-deutsch.ts`):
 
 - **eigener Termin** ohne `sprache` vor der Disc (158028: ADN 24.01.2025, Disc 22.05.2025);
 - **Wikipedia-Episodenliste** mit früherer deutscher Ausstrahlung: Deren Tag gilt dann (21459 My Hero Academia: 14.03.2018 statt 30.03.2018);

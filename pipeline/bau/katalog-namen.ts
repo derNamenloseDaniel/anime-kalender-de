@@ -1,4 +1,5 @@
 import { readJson } from '../lib/util.ts'
+import { nurEigeneSeiten } from '../lib/anisearch-verworfen.ts'
 import { type KatalogEintrag } from '../lib/anilist.ts'
 import { englischAusSynonymen } from '../lib/anisearch-titel.ts'
 import { deutschAusSynonymen } from './titel-hilfen.ts'
@@ -38,7 +39,7 @@ export type AnisearchTitel = { titel?: string; quelle?: string; anisearchId?: nu
   `fetch-anisearch-titel.ts` holt ihn erneut, und danach entscheidet die
   Herkunft.
 */
-export const ladeAnisearchTitel = (): Record<string, AnisearchTitel> => readJson<Record<string, AnisearchTitel>>('data/anisearch-titel.json', {})
+export const ladeAnisearchTitel = (): Record<string, AnisearchTitel> => nurEigeneSeiten(readJson<Record<string, AnisearchTitel>>('data/anisearch-titel.json', {}))
 
 /** Die Namen eines Katalogtitels, wie `ohne-synchro.json` sie ausliefert; `reihenName`: der deutsche Name seiner Reihe. */
 export function katalogNamen(e: KatalogEintrag, eintrag: AnisearchTitel | undefined, reihenName: string | undefined): { titleRomaji?: string; titleEn?: string; titleDe?: string } {

@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs'
 import { paarWiderspricht } from './lib/anisearch-paar-widerspruch.ts'
 
 type Zeile = { id: number; malId?: number; titleRomaji?: string; titleEn?: string; titleNative?: string; titleDe?: string; jpYear?: number; episodes?: number }
-type Seite = { t?: string; en?: string; n?: string; de?: string; y?: number; f?: number }
+type Seite = { t?: string; en?: string; n?: string; de?: string; syn?: string[]; y?: number; f?: number }
 
 const lies = <T>(pfad: string): T => JSON.parse(readFileSync(pfad, 'utf8')) as T
 
@@ -19,19 +19,23 @@ const nachMal = new Map<number, Zeile>()
 for (const z of [...lies<Zeile[]>('public/data/titles.json'), ...lies<Zeile[]>('public/data/ohne-synchro.json')]) if (z.malId) nachMal.set(z.malId, z)
 
 const offen: string[] = []
+const hinfaellig: string[] = []
 let geprueft = 0
 for (const [mal, anisearch] of Object.entries(bruecke)) {
   const z = nachMal.get(Number(mal))
   const s = eintraege[anisearch]
   if (!z || !s) continue
   geprueft++
-  if (verworfen[mal]?.anisearch === anisearch) continue
-  if (paarWiderspricht({ names: [z.titleRomaji, z.titleEn, z.titleNative, z.titleDe], jahr: z.jpYear, folgen: z.episodes }, { names: [s.t, s.en, s.n, s.de], jahr: s.y, folgen: s.f })) {
-    offen.push(`MAL ${mal} ↔ aniSearch ${anisearch}: ${z.titleRomaji} (${z.jpYear}, ${z.episodes}) gegen ${s.t} (${s.y}, ${s.f})`)
-  }
+  const widerspricht = paarWiderspricht({ names: [z.titleRomaji, z.titleEn, z.titleNative, z.titleDe], jahr: z.jpYear, folgen: z.episodes }, { names: [s.t, s.en, s.n, s.de, ...(s.syn ?? [])], jahr: s.y, folgen: s.f })
+  const paar = `MAL ${mal} ↔ aniSearch ${anisearch}: ${z.titleRomaji} (${z.jpYear}, ${z.episodes}) gegen ${s.t} (${s.y}, ${s.f})`
+  if (verworfen[mal]?.anisearch === anisearch) {
+    if (!widerspricht) hinfaellig.push(paar)
+  } else if (widerspricht) offen.push(paar)
 }
 console.log(`aniSearch-Brücke: ${geprueft} Paare mit Titel und Seiteneintrag geprüft, ${Object.keys(verworfen).length} verworfen, ${offen.length} offener Widerspruch`)
 for (const o of offen.slice(0, 10)) console.log(`  ⚠ WARNUNG aniSearch-Brücke, Widerspruch (in data/anisearch-mal-verworfen.json eintragen, wenn es zwei Werke sind): ${o}`)
+/* Synonyme kommen nach: Shimajirou Miracle-jima (MAL 54268) galt vom 01.11. bis 25.12.2026 als anderes Werk und stand doppelt da, obwohl die Seite den japanischen Namen führt. */
+for (const h of hinfaellig) console.log(`  ⚠ WARNUNG aniSearch-Brücke, Streichung ohne Widerspruch (Eintrag in data/anisearch-mal-verworfen.json prüfen): ${h}`)
 for (const [mal, v] of Object.entries(verworfen)) {
   if (v.anilist !== undefined && katalog[v.anilist] === v.anisearch) console.log(`  ⚠ WARNUNG aniSearch-Katalog bindet die verworfene Seite ${v.anisearch} an AniList ${v.anilist} (MAL ${mal}): Zeile aus data/anisearch-ids-katalog.json streichen`)
 }

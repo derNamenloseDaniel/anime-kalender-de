@@ -74,7 +74,7 @@ const quota = `async () => new Response(JSON.stringify({ error: { message: 'quot
 const video = (n: number) => `https://www.youtube.com/watch?v=VID${String(n).padStart(8, '0')}`
 const ytTitel = (urls: string[]) => [{ id: 900001, streams: urls.map((url) => ({ platform: 'youtube', url })) }]
 const gut = { art: 'video', gesamt: 1, inDE: 1, geprueftAm: ALT }
-const YT_ARGS = ['--limit', '0']
+const YT_ARGS = ['--limit', '0', '--abrufen']
 const YT_ENV = { YOUTUBE_API_KEY: 'test' }
 
 const yt1 = lauf('check-youtube.ts', { 'public/data/titles.json': ytTitel([video(1), video(2)]), 'data/youtube-check.json': { [video(1)]: gut } }, quota, YT_ARGS, YT_ENV)

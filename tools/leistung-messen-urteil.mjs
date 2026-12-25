@@ -31,11 +31,6 @@ export function laufGelungen(m) {
 /** Pause zwischen den Versuchen (N-324): eine Lastspitze auf dem CI-Rechner soll abklingen, bevor neu gemessen wird. */
 export const PAUSE_MS = 3000
 
-/** Lauf ohne Trace-Ereignisse: Werkzeug endete mit 0, beide Zeilen da, aber mindestens eine meldet keinen einzigen langen Task. */
-export function ohneTrace(m) {
-  return Boolean(m.r.code === 0 && m.desktop && m.handy && (Number(m.desktop[5]) === 0 || Number(m.handy[5]) === 0))
-}
-
 /**
  * Desktop-Summe der Fixture-Aufgabe in leistung-messen.test.mjs liegt unbelastet bei 126-152 ms; deutlich darüber (Lauf 50287354511: 323 ms bei
  * Handy 64 ms) hat der Runner den Lauf gestreckt: kein Befund über die Drosselung. 230 ms = 1,5 × die gemessene Obergrenze; eine wirkungslose
@@ -50,13 +45,13 @@ export function desktopBelastet(m) {
 
 /**
  * Wiederholt die Messung `messe` (bis VERSUCHE-mal, mit Pause), bis `laufGelungen` zutrifft; der Aufrufer in tools/leistung-messen.test.mjs ruft nur diese Funktion.
- * `nichtMessbar`: nicht gelungen, aber JEDER Versuch ohne Trace-Ereignisse (Messausfall des Runners, Läufe 49071269314, 49468394170): kein Befund über die Seite.
- * Ebenso „nicht messbar“, wenn jeder Versuch ohne Trace ODER mit gestrecktem Desktop (`desktopBelastet`, Lauf 50287354511) war.
- * Ein Verhältnis unter 2 bei vorhandenen Tasks bleibt nicht gelungen und nicht „nicht messbar“ (rot).
+ * `nichtMessbar`: nicht gelungen, aber JEDER Versuch mit gestrecktem Desktop (`desktopBelastet`, Lauf 50287354511): kein Befund über die Seite.
+ * „lange Tasks 0“ ist kein Messausfall mehr (25.12.2026): das Werkzeug holt die Einträge selbst ab; null Tasks in allen Versuchen heißt
+ * kein Beobachter oder keine Arbeit und bleibt rot. Ein Verhältnis unter 2 bleibt ebenfalls rot.
  */
 export function messeLeistung(messe, pauseMs = PAUSE_MS, schlafe) {
   const e = ersterGelungener(messe, laufGelungen, undefined, pauseMs, schlafe)
-  return { ...e, nichtMessbar: !e.gelungen && e.alle.every((m) => ohneTrace(m) || desktopBelastet(m)) }
+  return { ...e, nichtMessbar: !e.gelungen && e.alle.every(desktopBelastet) }
 }
 
 /**
@@ -70,4 +65,9 @@ export function langsameNamen(zeilen) {
 /** Lauf gelungen, wenn das Werkzeug mit `code` endet und allein die Zeile `name` zu langsam ist (Last kann eine zweite Zeile über ihre Grenze schieben). */
 export function nurDieseLangsam(l, zeilen, code, name) {
   return l.code === code && langsameNamen(zeilen).join() === name
+}
+
+/** Alle Versuche als Text, eine Zeile je Versuch, für das Log eines roten Laufs: Exit-Code und beide Messzeilen bzw. die ganze Ausgabe. */
+export function versucheText(alle) {
+  return alle.map((m, i) => `Versuch ${i + 1}/${alle.length}: Exit ${m.r.code} · ${String(m.r.aus ?? '').trim().split('\n').join(' ¦ ')}`).join('\n')
 }

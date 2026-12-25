@@ -87,7 +87,7 @@ globalThis.fetch = async (url) => {
   appendFileSync(anfragen, '')
   const r = spawnSync(
     process.execPath,
-    ['--import', pathToFileURL(join(wurzel, 'node_modules/tsx/dist/esm/index.mjs')).href, '--import', pathToFileURL(stub).href, join(wurzel, 'pipeline/check-links.ts'), '--pause', '1'],
+    ['--import', pathToFileURL(join(wurzel, 'node_modules/tsx/dist/esm/index.mjs')).href, '--import', pathToFileURL(stub).href, join(wurzel, 'pipeline/check-links.ts'), '--abrufen', '--pause', '1'],
     { cwd: tmp, env: { ...process.env, AK_ROOT: tmp }, windowsHide: true, encoding: 'utf8', timeout: 60_000 },
   )
   pruefe('Lauf endet mit 0', r.status === 0, `${r.stdout}${r.stderr}`.slice(-400))
@@ -146,7 +146,7 @@ globalThis.fetch = async (url) => {
   appendFileSync(anfragen2, '')
   const r2 = spawnSync(
     process.execPath,
-    ['--import', pathToFileURL(join(wurzel, 'node_modules/tsx/dist/esm/index.mjs')).href, '--import', pathToFileURL(stub2).href, join(wurzel, 'pipeline/check-links.ts'), '--pause', '1', '--limit', '3'],
+    ['--import', pathToFileURL(join(wurzel, 'node_modules/tsx/dist/esm/index.mjs')).href, '--import', pathToFileURL(stub2).href, join(wurzel, 'pipeline/check-links.ts'), '--abrufen', '--pause', '1', '--limit', '3'],
     { cwd: tmp2, env: { ...process.env, AK_ROOT: tmp2 }, windowsHide: true, encoding: 'utf8', timeout: 60_000 },
   )
   pruefe('Limit-Lauf endet mit 0', r2.status === 0, `${r2.stdout}${r2.stderr}`.slice(-400))

@@ -4,16 +4,18 @@
  *    mit dem Kern verschmolzen, ohne Titel ohne Synchro und ohne Ecchi; dazu ihre Releases (auch die nur mit Untertiteln) und die Zahlen der ganzen Liste.
  * 2. Gleiche erste Seite: Die Seite rechnet aus der Kopfdatei allein dieselbe Liste wie aus Kachel-Datei, Cartoons und vollen Releases (Fixture: acht Anime,
  *    drei Cartoons, ein Titel ohne Synchro, ein Ecchi-Titel; die Kopfdatei trägt zehn Karten, darunter zwei Cartoons).
- * 3. Prüfung: Widersprüche zwischen Kopfdatei und Liste fallen auf. Gültigkeit: nur am Tag des Baus und am Tag danach; die Vorgabe der Datenbank.
+ * 3. Prüfung: Widersprüche zwischen Kopfdatei und Liste fallen auf. Gültigkeit: nur an dem Tag, für den die Seite geordnet ist; die Vorgabe der Datenbank.
+ *    Folgetag: Die Datei trägt auch die erste Seite des Tags nach dem Bau (Fixture: ein Titel läuft aus, zwei starten über Nacht).
  * 4. Verdrahtung: Bau, Übersetzung der Kennungen, Vorladen im Kopf der Seite, Start der App.
  * Aufruf: `npm run check:logic` (steckt darin) oder `tsx pipeline/check-datenbank-kopf.ts`.
  */
 import { readFileSync } from 'node:fs'
 import type { Release, Title } from '../shared/types.ts'
-import { DB_KOPF_DATEI, DB_SEITE, baueDatenbankKopf, kopfGiltHeute, pruefeDatenbankKopf } from '../shared/datenbank-kopf.ts'
+import { DB_KOPF_DATEI, DB_SEITE, baueDatenbankKopf, kopfGiltHeute, kopfSeite, pruefeDatenbankKopf, type DatenbankKopf } from '../shared/datenbank-kopf.ts'
 import { uebersetzeDatei } from './lib/ausgabe-kennung.ts'
 import { unbedingteAufrufe } from './lib/unbedingte-aufrufe.ts'
 import { vorladeSkript } from '../tools/vite-vorladen.ts'
+import { festeUhr } from '../tools/feste-uhr.ts'
 
 const g = globalThis as Record<string, unknown>
 const speicher = new Map<string, string>()
@@ -80,14 +82,14 @@ pruefe('ohne Angabe schneidet baueDatenbankKopf die erste Seite (60)', baueDaten
 pruefe('eine kurze Liste bleibt ganz', baueDatenbankKopf(liste.slice(0, 3), RELEASES, gesamt, HEUTE).titles.length === 3)
 
 /* Die Seite aus der Kopfdatei allein (kleiner Datensatz, nur ihre Releases) und aus allem (Kachel-Datei, Cartoons, volle Releases). */
-function seite(quelle: Title[], releases: Release[]): string {
+function seite(quelle: Title[], releases: Release[], tag = HEUTE): string {
   const releasesByTitle = new Map<number, Release[]>()
   for (const r of releases.filter((x) => (x as { sprache?: string }).sprache !== 'omu')) releasesByTitle.set(r.titleId, [...(releasesByTitle.get(r.titleId) ?? []), r])
   const data = { releasesByTitle } as never
-  const lauf = titelFuerAnsichtGen(quelle, data, EMPTY_FILTERS, HEUTE, new Set(), false)
+  const lauf = titelFuerAnsichtGen(quelle, data, EMPTY_FILTERS, tag, new Set(), false)
   let schritt = lauf.next()
   while (!schritt.done) schritt = lauf.next()
-  const o = ordneListe(schritt.value.liste.map((t) => ({ main: t, members: [t] })), 'relevanz', '', releasesByTitle, HEUTE)
+  const o = ordneListe(schritt.value.liste.map((t) => ({ main: t, members: [t] })), 'relevanz', '', releasesByTitle, tag)
   return JSON.stringify(o.liste.map((e) => [e.main.id, e.art, e.titelId, e.ab]))
 }
 const ausKopf = JSON.parse(seite(titelQuelle([], kopf.titles, undefined, false, undefined), kopf.releases)) as unknown[][]
@@ -116,11 +118,43 @@ pruefe('falsche Zahlen fallen auf', mit((k) => void (k.gesamt.ergebnisse = 5)).s
 pruefe('ein anderer Stand fällt auf', mit((k) => void (k.stand = '2026-12-17')).some((f) => f.includes('Stand')))
 pruefe('zu viele Titel in der Liste: die Kopfdatei trägt genau die erste Seite', pruefeDatenbankKopf(baueDatenbankKopf(liste, RELEASES, gesamt, HEUTE, 3), liste, RELEASES, gesamt, HEUTE).length > 0)
 
-console.log('\nGültigkeit: Tag des Baus und Tag danach, nur die Vorgabe')
-pruefe('am Tag des Baus gilt sie', kopfGiltHeute({ stand: '2026-12-18' }, '2026-12-18'))
-pruefe('am Tag danach gilt sie (bis der nächste Bau läuft)', kopfGiltHeute({ stand: '2026-12-18' }, '2026-12-19'))
-pruefe('zwei Tage danach nicht mehr, ein Tag davor nicht', !kopfGiltHeute({ stand: '2026-12-18' }, '2026-12-20') && !kopfGiltHeute({ stand: '2026-12-18' }, '2026-12-17'))
-pruefe('über den Monatswechsel', kopfGiltHeute({ stand: '2026-12-31' }, '2027-01-01'))
+console.log('\nGültigkeit: der Tag, für den die Seite geordnet ist, nur die Vorgabe')
+pruefe('am eigenen Tag gilt sie', kopfGiltHeute({ stand: '2026-12-18' }, '2026-12-18'))
+pruefe('eine Seite von gestern gilt nicht (ihre erste Karte kann heute eine andere sein), eine von morgen auch nicht', !kopfGiltHeute({ stand: '2026-12-18' }, '2026-12-19') && !kopfGiltHeute({ stand: '2026-12-18' }, '2026-12-17'))
+
+/* Über Nacht: 31 läuft am Bautag aus, 34 und 37 starten am Folgetag. Erste Seite mit drei Karten: am Bautag 33, 31, 32, am Folgetag 34, 37, 33. */
+const MORGEN = '2026-12-19'
+const spanne = (id: number, von: string, bis?: string): Title => ({ ...anime(0), id, slug: `t-${id}`, titleRomaji: `Titel ${id}`, deErstausgabe: { von, ...(bis ? { bis } : {}), synchro: true } }) as unknown as Title
+const NACHT = [spanne(31, '2026-12-01', '2026-12-18'), spanne(32, '2026-12-01', '2027-01-01'), spanne(33, '2026-12-02', '2027-01-01'), spanne(34, MORGEN, '2027-02-01'), spanne(35, '2027-03-01'), spanne(36, '2020-01-01', '2020-06-01'), spanne(37, MORGEN, '2027-02-01')]
+const NACHT_RELEASES = [31, 32, 33, 34, 35, 37].map((id) => release(id, { schedule: { episodeCount: 12 } }))
+const amTag = (tag: string) => vorgabeListe(NACHT, [], [], NACHT_RELEASES, tag)
+const [bautag, folgetag] = [amTag(HEUTE), amTag(MORGEN)]
+const nacht = baueDatenbankKopf(bautag.liste, NACHT_RELEASES, bautag.gesamt, HEUTE, 3, folgetag)
+{
+  console.log('\nFolgetag: die erste Seite des Tags nach dem Bau')
+  pruefe('Fixture: über Nacht stehen zwei Titel neu vorn, einer fällt zurück', ids(bautag.liste) === '33,31,32,34,37,35,36' && ids(folgetag.liste) === '34,37,33,32,35,31,36', [ids(bautag.liste), ids(folgetag.liste)])
+  pruefe('die Datei trägt die drei Karten des Bautags, dahinter die zwei neuen, keine doppelt', ids(nacht.titles) === '33,31,32,34,37', ids(nacht.titles))
+  pruefe('der Folgetag nennt Tag, Plätze (keine Kennungen) und eigene Zahlen', JSON.stringify(nacht.morgen) === '{"tag":"2026-12-19","folge":[3,4,0],"gesamt":{"ergebnisse":7,"mitSynchro":7,"zahlen":{"laeuft":4,"bald":1,"offen":1,"erschienen":2}}}', nacht.morgen)
+  pruefe('die Releases der neuen Titel stehen dabei, fremde nicht', nacht.releases.map((r) => r.titleId).join() === '31,32,33,34,37', nacht.releases.map((r) => r.titleId))
+  pruefe('am Bautag zeigt die Seite nur die Karten des Bautags mit deren Zahlen', ids(kopfSeite(nacht, HEUTE).titles) === '33,31,32' && kopfSeite(nacht, HEUTE).stand === HEUTE && kopfSeite(nacht, HEUTE).gesamt.zahlen.laeuft === 3, kopfSeite(nacht, HEUTE).stand)
+  const s = kopfSeite(nacht, MORGEN)
+  pruefe('am Folgetag zeigt sie dessen Karten mit dessen Zahlen und gilt', ids(s.titles) === '34,37,33' && s.gesamt.zahlen.laeuft === 4 && kopfGiltHeute(s, MORGEN), [ids(s.titles), s.stand])
+  pruefe('zwei Tage danach und am Tag davor gilt keine der beiden Seiten', !kopfGiltHeute(kopfSeite(nacht, '2026-12-20'), '2026-12-20') && !kopfGiltHeute(kopfSeite(nacht, '2026-12-17'), '2026-12-17'))
+  pruefe('eine Datei ohne Folgetag (Bau von vor dem 25.12.2026) gilt nur am Bautag', kopfGiltHeute(kopfSeite(kopf, HEUTE), HEUTE) && ids(kopfSeite(kopf, HEUTE).titles) === ids(kopf.titles) && !kopfGiltHeute(kopfSeite(kopf, MORGEN), MORGEN))
+  pruefe('über den Jahreswechsel', baueDatenbankKopf(bautag.liste, [], gesamt, '2026-12-31', 3, folgetag).morgen?.tag === '2027-01-01')
+  const vorn = (tag: string) => JSON.stringify((JSON.parse(seite(NACHT, NACHT_RELEASES, tag)) as unknown[]).slice(0, 3))
+  pruefe('an beiden Tagen ordnet die Seite die Karten der Kopfdatei wie den Anfang der vollen Liste (keine Karte rückt beim Nachladen)', [HEUTE, MORGEN].every((tag) => seite(kopfSeite(nacht, tag).titles, nacht.releases, tag) === vorn(tag)))
+
+  const pruefung = (f: (k: DatenbankKopf) => void): string[] => {
+    const k = JSON.parse(JSON.stringify(nacht)) as DatenbankKopf
+    f(k)
+    return pruefeDatenbankKopf(k, bautag.liste.slice(0, 3), NACHT_RELEASES, bautag.gesamt, HEUTE, { ...folgetag, liste: folgetag.liste.slice(0, 3) })
+  }
+  pruefe('Prüfung: die gebaute Datei besteht', pruefung(() => {}).length === 0, pruefung(() => {}))
+  pruefe('Prüfung: ein fehlender Folgetag fällt auf', pruefung((k) => void delete k.morgen).join() === 'Kopfdatei: die erste Seite des Folgetags weicht von der Liste ab', pruefung((k) => void delete k.morgen))
+  pruefe('Prüfung: eine andere Folge und andere Zahlen des Folgetags fallen auf', pruefung((k) => void k.morgen!.folge.reverse()).length === 1 && pruefung((k) => void (k.morgen!.gesamt.ergebnisse = 5)).length === 1)
+  pruefe('Prüfung: ein fehlender Titel des Folgetags fällt auf', pruefung((k) => void k.titles.pop()).some((f) => f.includes('4 Titel statt 5')))
+}
 const lage = { view: 'datenbank', filters: EMPTY_FILTERS, grouped: false, zeigeOhneSynchro: false, ecchiZeigen: false } as const
 pruefe('die Vorgabe: Datenbank, kein Filter, Relevanz (auch ausdrücklich), Staffeln einzeln, ohne Synchro-Lose, Ecchi aus', istVorgabe(lage) && istVorgabe({ ...lage, sort: 'relevanz' }))
 pruefe('eine andere Sortierung ist keine Vorgabe', !istVorgabe({ ...lage, sort: 'titel' }) && !istVorgabe({ ...lage, sort: 'jahr' }) && !istVorgabe({ ...lage, sort: 'score' }))
@@ -163,7 +197,7 @@ console.log('\nHolen: Kopfdatei mit Frist')
   const gilt = await lauf(async () => start(HEUTE))
   pruefe('eine heutige Kopfdatei wird gesetzt, der volle Weg startet nicht, die Frist ist weg', gilt.ereignis.join() === 'setze' && gilt.zeitgeber.length === 1 && gilt.zeitgeber[0]!.ms === 4000 && gilt.zeitgeber[0]!.weg, [gilt.ereignis, gilt.zeitgeber])
   const gestern = await lauf(async () => start('2026-12-17'))
-  pruefe('eine Kopfdatei vom Vortag gilt noch', gestern.ereignis.join() === 'setze', gestern.ereignis)
+  pruefe('eine Seite vom Vortag wird nicht gesetzt, der volle Weg startet', gestern.ereignis.join() === 'voll', gestern.ereignis)
   const alt = await lauf(async () => start('2026-12-10'))
   pruefe('eine alte Kopfdatei wird nicht gesetzt, der volle Weg startet', alt.ereignis.join() === 'voll', alt.ereignis)
   const fehler = await lauf(async () => Promise.reject(new Error('404')))
@@ -177,9 +211,12 @@ console.log('\nHolen: Kopfdatei mit Frist')
   pruefe('die Aufräumfunktion nimmt die Frist zurück', abgebaut.zeitgeber[0]!.weg === true)
 }
 
-console.log('\nLaden: nur die Kopfdatei und meta.json')
+console.log('\nLaden: nur die Kopfdatei und meta.json, die Seite für den Berliner Tag')
 {
-  const dateien: Record<string, unknown> = { [`${DB_KOPF_DATEI}.json`]: kopf, 'meta.json': { genres: ['Action'], titleCount: 11 } }
+  /* 00:30 Uhr in Berlin am Folgetag des Baus, in UTC noch der Bautag. */
+  const uhrZurueck = festeUhr('2026-12-18T23:30:00Z')
+  const mitUntertiteln = { ...nacht, releases: [...nacht.releases, release(34, { slug: 'r-34-omu', sprache: 'omu' })] }
+  const dateien: Record<string, unknown> = { [`${DB_KOPF_DATEI}.json`]: mitUntertiteln, 'meta.json': { genres: ['Action'], titleCount: 11 } }
   const gefragt: string[] = []
   g.fetch = async (url: string) => {
     const datei = String(url).split('?')[0]!.split('/').pop() ?? ''
@@ -189,12 +226,13 @@ console.log('\nLaden: nur die Kopfdatei und meta.json')
   }
   const start = await loadDatenbankKopfStart()
   pruefe('gefragt werden nur die Kopfdatei und meta.json', [...gefragt].sort().join() === 'datenbank-kopf.json,meta.json', gefragt)
-  pruefe('der Datensatz trägt die Karten in der Reihenfolge der Datei, ihre Releases (ohne die mit Untertiteln allein) und keine Termine', ids(start.data.titles) === ids(kopf.titles) && start.data.releases.length === 3 && start.data.events.length === 0, [ids(start.data.titles), start.data.releases.length])
-  pruefe('Stand und Zahlen reisen mit', start.stand === HEUTE && JSON.stringify(start.gesamt) === JSON.stringify(gesamt))
-  pruefe('die Kopf-Titel stehen im Index (Karten, Panel nach dem vollen Datensatz)', start.data.titleById.has(-2) && start.data.titleById.has(1))
+  pruefe('der Datensatz trägt die Karten des Folgetags in seiner Reihenfolge, die Releases (ohne die mit Untertiteln allein) und keine Termine', ids(start.data.titles) === '34,37,33' && start.data.releases.length === 5 && start.data.events.length === 0, [ids(start.data.titles), start.data.releases.length])
+  pruefe('Stand und Zahlen des Folgetags reisen mit', start.stand === MORGEN && JSON.stringify(start.gesamt) === JSON.stringify(folgetag.gesamt), [start.stand, start.gesamt])
+  pruefe('die Kopf-Titel stehen im Index (Karten, Panel nach dem vollen Datensatz)', start.data.titleById.has(34) && start.data.titleById.has(33))
   gefragt.length = 0
   await loadDatenbankKopfStart()
   pruefe('ein zweiter Aufruf fragt nicht noch einmal', gefragt.length === 0, gefragt)
+  uhrZurueck()
 }
 
 console.log('\nVerdrahtung')
@@ -206,7 +244,8 @@ console.log('\nVerdrahtung')
   const inner = unbedingteAufrufe(schritt, 'schreibeDatenbankKopf')
   const namen = inner.map((a) => a.name)
   pruefe('der Schritt prüft vor dem Schreiben und bricht bei Widerspruch ab', namen.indexOf('brichAbBeiWiderspruch') >= 0 && namen.indexOf('brichAbBeiWiderspruch') < namen.indexOf('writeJson'), namen)
-  pruefe('der Abbruch hängt an der Prüfung der Kopfdatei gegen die Liste', inner.find((a) => a.name === 'brichAbBeiWiderspruch')?.args[0] === 'pruefeDatenbankKopf(kopf, liste, releases, gesamt, heute)')
+  pruefe('der Abbruch hängt an der Prüfung der Kopfdatei gegen die Liste', inner.find((a) => a.name === 'brichAbBeiWiderspruch')?.args[0] === 'pruefeDatenbankKopf(kopf, liste, releases, gesamt, heute, morgen)')
+  pruefe('der Schritt rechnet den Folgetag mit derselben Liste und gibt ihn in die Datei', schritt.includes('const morgen = vorgabeListe(kacheln, cartoons, kern, releases, addDays(heute, 1))') && schritt.includes('baueDatenbankKopf(liste, releases, gesamt, heute, DB_SEITE, morgen)'))
   pruefe('geschrieben wird die Kopfdatei, nicht die Kachel-Datei', inner.find((a) => a.name === 'writeJson')?.args[1] === 'kopf')
   pruefe('der Schritt liest Kachel-Datei, Cartoons, Kern und Releases und schreibt die Kopfdatei', ['${OUT}/${DB_KACHEL_DATEI}.json', '${OUT}/cartoons.json', '${OUT}/titles-core.json', '${OUT}/releases.json', '${OUT}/${DB_KOPF_DATEI}.json'].every((s) => schritt.includes(s)))
   pruefe('der Bau rechnet mit dem Tag aus shared/time.ts (Berliner Tag)', schritt.includes('const heute = todayIso()'))
@@ -255,8 +294,8 @@ console.log('\nVerdrahtung')
   pruefe('Bilder: TMDB w500 wird zu w342 mit vier Stufen, AniList large zu medium', bilder[0]!.src.includes('/w342/a.jpg') && bilder[0]!.srcSet?.split(', ').length === 4 && bilder[1]!.src.includes('/cover/medium/'), bilder)
   pruefe('Bilder: ein Titel ohne Cover zählt nicht mit, ohne Titel keine Bilder', kopfBilder([{}, { coverImage: tmdb('b') }]).length === 1 && kopfBilder([]).length === 0)
 
-  const lauf = (bilderOpt: typeof bilder | undefined, hash: string, ls: Record<string, string> = {}): string[] => {
-    const skript = vorladeSkript({ base: '/', kennungen: { 'meta.json': 'bbbbbbbb', [`${DB_KOPF_DATEI}.json`]: 'kkkkkkkk' }, ersatz: 'ersatz', datenbank: { von: '0000-01-01', bis: '9999-12-31' }, ...(bilderOpt ? { bilder: bilderOpt } : {}) })
+  const lauf = (bilderOpt: typeof bilder | undefined, hash: string, ls: Record<string, string> = {}, tage: Partial<Parameters<typeof vorladeSkript>[0]> = {}): string[] => {
+    const skript = vorladeSkript({ base: '/', kennungen: { 'meta.json': 'bbbbbbbb', [`${DB_KOPF_DATEI}.json`]: 'kkkkkkkk' }, ersatz: 'ersatz', datenbank: { von: '0000-01-01', bis: '9999-12-31' }, ...(bilderOpt ? { bilder: bilderOpt } : {}), ...tage })
     const links: string[] = []
     const knoten = () => { const a: Record<string, string> = {}; return { setAttribute: (k: string, v: string) => { a[k] = v }, a, set rel(v: string) { a.rel = v }, set as(v: string) { a.as = v }, set href(v: string) { a.href = v }, set crossOrigin(v: string) { a.crossOrigin = v } } }
     const el: ReturnType<typeof knoten>[] = []
@@ -268,6 +307,18 @@ console.log('\nVerdrahtung')
   const bildLinks = (l: string[]) => l.filter((x) => x.startsWith('image|'))
   const mit = bildLinks(lauf(bilder, '#/datenbank'))
   pruefe('Vorladen: die Datenbank in der Vorgabe holt die Bilder mit hohem Vorrang, mit srcset und sizes der Kachel', mit.length === KACHEL_BILD_HOCH && mit[0] === `image|${bilder[0]!.src}|${bilder[0]!.srcSet}|${bilder[0]!.sizes}|high`, mit)
+  {
+    const zwei = { datenbank: { von: HEUTE, bis: MORGEN }, bilderMorgen: kopfBilder([{ coverImage: tmdb('m') }, { coverImage: tmdb('a') }]) }
+    const am = (iso: string, tage = {}) => {
+      const zurueck = festeUhr(iso)
+      const l = lauf(bilder, '#/datenbank', {}, { ...zwei, ...tage })
+      zurueck()
+      return [bildLinks(l).length, l.some((x) => x.includes('datenbank-kopf')), bildLinks(l).map((x) => /\/([^/|]+)\.jpg\|/.exec(x)?.[1]).join()] as const
+    }
+    pruefe('Vorladen: am Bautag die Bilder des Bautags, am Folgetag (00:30 Berlin) die des Folgetags', am('2026-12-18T12:00:00Z').join() === '2,true,a,bx1-a' && am('2026-12-18T23:30:00Z').join() === '2,true,m,a', [am('2026-12-18T12:00:00Z'), am('2026-12-18T23:30:00Z')])
+    pruefe('Vorladen: zwei Tage danach weder Kopfdatei noch Bilder', am('2026-12-20T12:00:00Z').join() === '0,false,', am('2026-12-20T12:00:00Z'))
+    pruefe('Vorladen: gleiche Bilder an beiden Tagen stehen nur einmal im Skript', am('2026-12-18T23:30:00Z', { bilderMorgen: bilder })[2] === 'a,bx1-a' && vorladeSkript({ base: '/', kennungen: {}, ersatz: 'e', bilder, bilderMorgen: bilder }) === vorladeSkript({ base: '/', kennungen: {}, ersatz: 'e', bilder }))
+  }
   pruefe('Vorladen: dazu weiter die Kopfdatei und meta.json (die Bilder ersetzen nichts)', lauf(bilder, '#/datenbank').filter((x) => x.startsWith('fetch|')).length === 2)
   pruefe('Vorladen: ohne Bilder im Bau kein Bild-Link und das Skript bleibt gültig', bildLinks(lauf(undefined, '#/datenbank')).length === 0 && lauf(undefined, '#/datenbank').length === 2)
   pruefe('Vorladen: der Kalender holt keine Datenbank-Bilder', bildLinks(lauf(bilder, '')).length === 0 && bildLinks(lauf(bilder, '#/woche')).length === 0)
@@ -276,7 +327,8 @@ console.log('\nVerdrahtung')
   pruefe('Vorladen: Staffeln zusammengefasst oder Ecchi an (nicht die Vorgabe) holen keine Bilder', bildLinks(lauf(bilder, '#/datenbank', { groupSeasons: '1' })).length === 0 && bildLinks(lauf(bilder, '#/datenbank', { ecchiZeigen: '1' })).length === 0)
   pruefe('Vorladen: ein `<` in einer Bildadresse bricht das Skript nicht aus (als \\u003c)', !vorladeSkript({ base: '/', kennungen: {}, ersatz: 'e', bilder: [{ src: 'https://x/</script>.jpg' }] }).slice(8, -9).includes('</script>'))
   const bau = readFileSync(new URL('../vite.config.ts', import.meta.url), 'utf8')
-  pruefe('Verdrahtung: der Bau gibt die ersten Titel der Kopfdatei als Bilder ins Skript', bau.includes('bilder = kopfBilder(k.titles)') && bau.includes('woche, datenbank, saison, bilder })'))
+  pruefe('Verdrahtung: der Bau gibt die ersten Titel der Kopfdatei als Bilder ins Skript', bau.includes('bilder = kopfBilder(k.titles)') && bau.includes('woche, datenbank, saison, bilder, bilderMorgen })'))
+  pruefe('Verdrahtung: der Folgetag zählt nur, wenn die Datei ihn trägt, und bringt seine eigenen Bilder mit', bau.includes('datenbank = { von: k.stand, bis: k.morgen?.tag ?? k.stand }') && bau.includes('if (k?.morgen) bilderMorgen = kopfBilder(kopfSeite(k, k.morgen.tag).titles)'))
 }
 
 if (verletzt) {

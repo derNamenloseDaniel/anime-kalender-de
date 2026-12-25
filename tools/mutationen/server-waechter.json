@@ -1,0 +1,1179 @@
+[
+  {
+    "name": "worker/src/index.ts:250 Parameter am Aufrufort entfernt pruefeMitNachpruefung (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "worker/src/index.ts",
+        "suche": "pruefeMitNachpruefung(env)",
+        "ersetze": "pruefeMitNachpruefung()",
+        "zeile": 250
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor-lauf.ts:39 Parameter am Aufrufort entfernt checkAllSites (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor-lauf.ts",
+        "suche": "checkAllSites(env)",
+        "ersetze": "checkAllSites()",
+        "zeile": 39
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor-lauf.ts:40 Argumente getauscht confirmOutages",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor-lauf.ts",
+        "suche": "confirmOutages(ersterLauf.filter((r) => !r.ok), env)",
+        "ersetze": "confirmOutages(env, ersterLauf.filter((r) => !r.ok))",
+        "zeile": 40
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor-lauf.ts:40 Parameter am Aufrufort entfernt confirmOutages (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor-lauf.ts",
+        "suche": "confirmOutages(ersterLauf.filter((r) => !r.ok), env)",
+        "ersetze": "confirmOutages(env)",
+        "zeile": 40
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor-lauf.ts:40 Parameter am Aufrufort entfernt confirmOutages (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor-lauf.ts",
+        "suche": "confirmOutages(ersterLauf.filter((r) => !r.ok), env)",
+        "ersetze": "confirmOutages(ersterLauf.filter((r) => !r.ok))",
+        "zeile": 40
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor-lauf.ts:40 Argument → Nachbar confirmOutages (1. durch 2.)",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor-lauf.ts",
+        "suche": "confirmOutages(ersterLauf.filter((r) => !r.ok), env)",
+        "ersetze": "confirmOutages(env, env)",
+        "zeile": 40
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor-lauf.ts:40 Argument → Nachbar confirmOutages (2. durch 1.)",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor-lauf.ts",
+        "suche": "confirmOutages(ersterLauf.filter((r) => !r.ok), env)",
+        "ersetze": "confirmOutages(ersterLauf.filter((r) => !r.ok), ersterLauf.filter((r) => !r.ok))",
+        "zeile": 40
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor-lauf.ts:40 Parameter am Aufrufort entfernt ersterLauf.filter (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor-lauf.ts",
+        "suche": "ersterLauf.filter((r) => !r.ok)",
+        "ersetze": "ersterLauf.filter()",
+        "zeile": 40
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:58 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "zeit = Date.parse((JSON.parse(body) as { zeit?: string }).zeit ?? '')",
+        "ersetze": "{ if (false) zeit = Date.parse((JSON.parse(body) as { zeit?: string }).zeit ?? '') }",
+        "zeile": 58
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:58 Parameter am Aufrufort entfernt Date.parse (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "Date.parse((JSON.parse(body) as { zeit?: string }).zeit ?? '')",
+        "ersetze": "Date.parse()",
+        "zeile": 58
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:58 Parameter am Aufrufort entfernt JSON.parse (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "JSON.parse(body)",
+        "ersetze": "JSON.parse()",
+        "zeile": 58
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:62 Parameter am Aufrufort entfernt Number.isNaN (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "Number.isNaN(zeit)",
+        "ersetze": "Number.isNaN()",
+        "zeile": 62
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:63 Parameter am Aufrufort entfernt Math.floor (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "Math.floor((jetzt - zeit) / 60_000)",
+        "ersetze": "Math.floor()",
+        "zeile": 63
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:63 Zahl 60000 → 0",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "60_000",
+        "ersetze": "0",
+        "zeile": 63
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:64 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "return minuten > hoechstens ? `Server antwortet, sein letzter Lauf ist aber ${minuten} min her` : undefined",
+        "ersetze": "{ if (false) return minuten > hoechstens ? `Server antwortet, sein letzter Lauf ist aber ${minuten} min her` : undefined }",
+        "zeile": 64
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:64 ?: Zweige vertauscht",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "minuten > hoechstens ? `Server antwortet, sein letzter Lauf ist aber ${minuten} min her` : undefined",
+        "ersetze": "minuten > hoechstens ? undefined : `Server antwortet, sein letzter Lauf ist aber ${minuten} min her`",
+        "zeile": 64
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:64 > → >=",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "minuten > hoechstens",
+        "ersetze": "minuten >= hoechstens",
+        "zeile": 64
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:64 > → <=",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "minuten > hoechstens",
+        "ersetze": "minuten <= hoechstens",
+        "zeile": 64
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:71 Argumente getauscht fetch",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "fetch(adresse, { redirect: 'error', signal: AbortSignal.timeout(TIMEOUT_MS) })",
+        "ersetze": "fetch({ redirect: 'error', signal: AbortSignal.timeout(TIMEOUT_MS) }, adresse)",
+        "zeile": 71
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:71 Parameter am Aufrufort entfernt fetch (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "fetch(adresse, { redirect: 'error', signal: AbortSignal.timeout(TIMEOUT_MS) })",
+        "ersetze": "fetch({ redirect: 'error', signal: AbortSignal.timeout(TIMEOUT_MS) })",
+        "zeile": 71
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:71 Parameter am Aufrufort entfernt fetch (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "fetch(adresse, { redirect: 'error', signal: AbortSignal.timeout(TIMEOUT_MS) })",
+        "ersetze": "fetch(adresse)",
+        "zeile": 71
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:71 Objekt-Eigenschaft entfernt redirect",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "redirect: 'error'",
+        "ersetze": "...{}",
+        "zeile": 71
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:71 Objekt-Eigenschaft entfernt signal",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "signal: AbortSignal.timeout(TIMEOUT_MS)",
+        "ersetze": "...{}",
+        "zeile": 71
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:71 Parameter am Aufrufort entfernt AbortSignal.timeout (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "AbortSignal.timeout(TIMEOUT_MS)",
+        "ersetze": "AbortSignal.timeout()",
+        "zeile": 71
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:73 Parameter am Aufrufort entfernt leseAnfang (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "leseAnfang(res)",
+        "ersetze": "leseAnfang()",
+        "zeile": 73
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:74 ?: Zweige vertauscht",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "res.status === 200 ? zuAlt(body, site.hoechstensMinutenAlt ?? 60, Date.now()) : `Server: HTTP ${res.status}`",
+        "ersetze": "res.status === 200 ? `Server: HTTP ${res.status}` : zuAlt(body, site.hoechstensMinutenAlt ?? 60, Date.now())",
+        "zeile": 74
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:74 === → !==",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "res.status === 200",
+        "ersetze": "res.status !== 200",
+        "zeile": 74
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:74 Zahl 200 → 0",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "200",
+        "ersetze": "0",
+        "zeile": 74
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:74 Argumente getauscht zuAlt",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "zuAlt(body, site.hoechstensMinutenAlt ?? 60, Date.now())",
+        "ersetze": "zuAlt(site.hoechstensMinutenAlt ?? 60, body, Date.now())",
+        "zeile": 74
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:74 Parameter am Aufrufort entfernt zuAlt (1. von 3)",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "zuAlt(body, site.hoechstensMinutenAlt ?? 60, Date.now())",
+        "ersetze": "zuAlt(site.hoechstensMinutenAlt ?? 60, Date.now())",
+        "zeile": 74
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:74 Parameter am Aufrufort entfernt zuAlt (2. von 3)",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "zuAlt(body, site.hoechstensMinutenAlt ?? 60, Date.now())",
+        "ersetze": "zuAlt(body, Date.now())",
+        "zeile": 74
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:74 Parameter am Aufrufort entfernt zuAlt (3. von 3)",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "zuAlt(body, site.hoechstensMinutenAlt ?? 60, Date.now())",
+        "ersetze": "zuAlt(body, site.hoechstensMinutenAlt ?? 60)",
+        "zeile": 74
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:74 Argument → Nachbar zuAlt (1. durch 2.)",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "zuAlt(body, site.hoechstensMinutenAlt ?? 60, Date.now())",
+        "ersetze": "zuAlt(site.hoechstensMinutenAlt ?? 60, site.hoechstensMinutenAlt ?? 60, Date.now())",
+        "zeile": 74
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:74 Argument → Nachbar zuAlt (2. durch 1.)",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "zuAlt(body, site.hoechstensMinutenAlt ?? 60, Date.now())",
+        "ersetze": "zuAlt(body, body, Date.now())",
+        "zeile": 74
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:74 Argument → Nachbar zuAlt (2. durch 3.)",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "zuAlt(body, site.hoechstensMinutenAlt ?? 60, Date.now())",
+        "ersetze": "zuAlt(body, Date.now(), Date.now())",
+        "zeile": 74
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:74 Argument → Nachbar zuAlt (3. durch 2.)",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "zuAlt(body, site.hoechstensMinutenAlt ?? 60, Date.now())",
+        "ersetze": "zuAlt(body, site.hoechstensMinutenAlt ?? 60, site.hoechstensMinutenAlt ?? 60)",
+        "zeile": 74
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:74 Zahl 60 → 0",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "60",
+        "ersetze": "0",
+        "zeile": 74
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:75 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "return { site, ok: !reason, status: res.status, ms, reason }",
+        "ersetze": "{ if (false) return { site, ok: !reason, status: res.status, ms, reason } }",
+        "zeile": 75
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:75 Objekt-Eigenschaft entfernt site",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "site",
+        "ersetze": "...{}",
+        "zeile": 75
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:75 Objekt-Eigenschaft entfernt ok",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "ok: !reason",
+        "ersetze": "...{}",
+        "zeile": 75
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:75 Objekt-Eigenschaft entfernt status",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "status: res.status",
+        "ersetze": "...{}",
+        "zeile": 75
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:75 Objekt-Eigenschaft entfernt ms",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "ms",
+        "ersetze": "...{}",
+        "zeile": 75
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:75 Objekt-Eigenschaft entfernt reason",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "reason",
+        "ersetze": "...{}",
+        "zeile": 75,
+        "nr": 2
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:77 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "return { site, ok: false, status: 0, ms: Date.now() - started, reason: 'Server antwortet nicht' }",
+        "ersetze": "{ if (false) return { site, ok: false, status: 0, ms: Date.now() - started, reason: 'Server antwortet nicht' } }",
+        "zeile": 77
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:77 Objekt-Eigenschaft entfernt site",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "site",
+        "ersetze": "...{}",
+        "zeile": 77
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:77 Objekt-Eigenschaft entfernt ok",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "ok: false",
+        "ersetze": "...{}",
+        "zeile": 77
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:77 Objekt-Eigenschaft entfernt status",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "status: 0",
+        "ersetze": "...{}",
+        "zeile": 77
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:77 Zahl 0 → 1",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "0",
+        "ersetze": "1",
+        "zeile": 77
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:77 Objekt-Eigenschaft entfernt ms",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "ms: Date.now() - started",
+        "ersetze": "...{}",
+        "zeile": 77
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:77 Objekt-Eigenschaft entfernt reason",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "reason: 'Server antwortet nicht'",
+        "ersetze": "...{}",
+        "zeile": 77
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:82 && → ||",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "site.geheimeAdresse && adressen[site.geheimeAdresse]",
+        "ersetze": "site.geheimeAdresse || adressen[site.geheimeAdresse]",
+        "zeile": 82
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:83 Argumente getauscht checkServer",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "checkServer(site, geheim)",
+        "ersetze": "checkServer(geheim, site)",
+        "zeile": 83
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:83 Parameter am Aufrufort entfernt checkServer (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "checkServer(site, geheim)",
+        "ersetze": "checkServer(geheim)",
+        "zeile": 83
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:83 Parameter am Aufrufort entfernt checkServer (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "checkServer(site, geheim)",
+        "ersetze": "checkServer(site)",
+        "zeile": 83
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:83 Argument → Nachbar checkServer (1. durch 2.)",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "checkServer(site, geheim)",
+        "ersetze": "checkServer(geheim, geheim)",
+        "zeile": 83
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:83 Argument → Nachbar checkServer (2. durch 1.)",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "checkServer(site, geheim)",
+        "ersetze": "checkServer(site, site)",
+        "zeile": 83
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:129 Aufruf entfernt",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "results.push(...(await Promise.all(SITES.slice(i, i + BATCH).map((s) => checkOne(s, adressen)))))",
+        "ersetze": "void 0",
+        "zeile": 129
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:129 Parameter am Aufrufort entfernt results.push (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "results.push(...(await Promise.all(SITES.slice(i, i + BATCH).map((s) => checkOne(s, adressen)))))",
+        "ersetze": "results.push()",
+        "zeile": 129
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:129 Parameter am Aufrufort entfernt Promise.all (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "Promise.all(SITES.slice(i, i + BATCH).map((s) => checkOne(s, adressen)))",
+        "ersetze": "Promise.all()",
+        "zeile": 129
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:129 Parameter am Aufrufort entfernt SITES.slice(i, i + BATCH).map (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "SITES.slice(i, i + BATCH).map((s) => checkOne(s, adressen))",
+        "ersetze": "SITES.slice(i, i + BATCH).map()",
+        "zeile": 129
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:129 Argumente getauscht SITES.slice",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "SITES.slice(i, i + BATCH)",
+        "ersetze": "SITES.slice(i + BATCH, i)",
+        "zeile": 129
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:129 Parameter am Aufrufort entfernt SITES.slice (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "SITES.slice(i, i + BATCH)",
+        "ersetze": "SITES.slice(i + BATCH)",
+        "zeile": 129
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:129 Parameter am Aufrufort entfernt SITES.slice (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "SITES.slice(i, i + BATCH)",
+        "ersetze": "SITES.slice(i)",
+        "zeile": 129
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:129 Argument → Nachbar SITES.slice (1. durch 2.)",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "SITES.slice(i, i + BATCH)",
+        "ersetze": "SITES.slice(i + BATCH, i + BATCH)",
+        "zeile": 129
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:129 Argument → Nachbar SITES.slice (2. durch 1.)",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "SITES.slice(i, i + BATCH)",
+        "ersetze": "SITES.slice(i, i)",
+        "zeile": 129
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:129 Argumente getauscht checkOne",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "checkOne(s, adressen)",
+        "ersetze": "checkOne(adressen, s)",
+        "zeile": 129
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:129 Parameter am Aufrufort entfernt checkOne (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "checkOne(s, adressen)",
+        "ersetze": "checkOne(adressen)",
+        "zeile": 129
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:129 Parameter am Aufrufort entfernt checkOne (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "checkOne(s, adressen)",
+        "ersetze": "checkOne(s)",
+        "zeile": 129
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:129 Argument → Nachbar checkOne (1. durch 2.)",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "checkOne(s, adressen)",
+        "ersetze": "checkOne(adressen, adressen)",
+        "zeile": 129
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:129 Argument → Nachbar checkOne (2. durch 1.)",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "checkOne(s, adressen)",
+        "ersetze": "checkOne(s, s)",
+        "zeile": 129
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:168 Parameter am Aufrufort entfernt Promise.all (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "Promise.all(verdaechtig.map((r) => checkOne(r.site, adressen)))",
+        "ersetze": "Promise.all()",
+        "zeile": 168
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:168 Parameter am Aufrufort entfernt verdaechtig.map (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "verdaechtig.map((r) => checkOne(r.site, adressen))",
+        "ersetze": "verdaechtig.map()",
+        "zeile": 168
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:168 Argumente getauscht checkOne",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "checkOne(r.site, adressen)",
+        "ersetze": "checkOne(adressen, r.site)",
+        "zeile": 168
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:168 Parameter am Aufrufort entfernt checkOne (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "checkOne(r.site, adressen)",
+        "ersetze": "checkOne(adressen)",
+        "zeile": 168
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:168 Parameter am Aufrufort entfernt checkOne (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "checkOne(r.site, adressen)",
+        "ersetze": "checkOne(r.site)",
+        "zeile": 168
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:168 Argument → Nachbar checkOne (1. durch 2.)",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "checkOne(r.site, adressen)",
+        "ersetze": "checkOne(adressen, adressen)",
+        "zeile": 168
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/monitor.ts:168 Argument → Nachbar checkOne (2. durch 1.)",
+    "aenderungen": [
+      {
+        "datei": "worker/src/monitor.ts",
+        "suche": "checkOne(r.site, adressen)",
+        "ersetze": "checkOne(r.site, r.site)",
+        "zeile": 168
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/sites.ts:66 Objekt-Eigenschaft entfernt name",
+    "aenderungen": [
+      {
+        "datei": "worker/src/sites.ts",
+        "suche": "name: 'Homestream'",
+        "ersetze": "...{}",
+        "zeile": 66
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/sites.ts:66 Objekt-Eigenschaft entfernt url",
+    "aenderungen": [
+      {
+        "datei": "worker/src/sites.ts",
+        "suche": "url: `${GH}/homestream/`",
+        "ersetze": "...{}",
+        "zeile": 66
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/sites.ts:66 Objekt-Eigenschaft entfernt minBytes",
+    "aenderungen": [
+      {
+        "datei": "worker/src/sites.ts",
+        "suche": "minBytes: 2000",
+        "ersetze": "...{}",
+        "zeile": 66
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/sites.ts:66 Zahl 2000 → 0",
+    "aenderungen": [
+      {
+        "datei": "worker/src/sites.ts",
+        "suche": "2000",
+        "ersetze": "0",
+        "zeile": 66
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/sites.ts:66 Objekt-Eigenschaft entfernt geheimeAdresse",
+    "aenderungen": [
+      {
+        "datei": "worker/src/sites.ts",
+        "suche": "geheimeAdresse: 'SERVER_STATUS_URL'",
+        "ersetze": "...{}",
+        "zeile": 66
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/sites.ts:66 Objekt-Eigenschaft entfernt hoechstensMinutenAlt",
+    "aenderungen": [
+      {
+        "datei": "worker/src/sites.ts",
+        "suche": "hoechstensMinutenAlt: 60",
+        "ersetze": "...{}",
+        "zeile": 66
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/sites.ts:66 Zahl 60 → 0",
+    "aenderungen": [
+      {
+        "datei": "worker/src/sites.ts",
+        "suche": "60",
+        "ersetze": "0",
+        "zeile": 66
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-server-waechter.test.ts"
+    ]
+  }
+]

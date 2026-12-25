@@ -4274,6 +4274,11 @@
       "vorschlaege": 0,
       "uebersprungen": "kein Deutschland-Bezug"
     },
+    "1088492": {
+      "am": "2026-12-25",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
     "1088521": {
       "am": "2026-12-22",
       "vorschlaege": 0,
@@ -4376,6 +4381,11 @@
       "vorschlaege": 0,
       "grund": "nur japanischer Sendeplan, kein Deutschland-Termin"
     },
+    "1089008": {
+      "am": "2026-12-25",
+      "vorschlaege": 0,
+      "grund": "Trivia zum japanischen Kinoplakat, kein Deutschland-Bezug"
+    },
     "1089010": {
       "am": "2026-12-23",
       "vorschlaege": 1
@@ -4392,6 +4402,10 @@
       "am": "2026-12-23",
       "vorschlaege": 0,
       "uebersprungen": "kein Deutschland-Bezug"
+    },
+    "1089130": {
+      "am": "2026-12-25",
+      "vorschlaege": 1
     },
     "1089151": {
       "am": "2026-12-23",
@@ -4450,6 +4464,15 @@
       "am": "2026-12-24",
       "vorschlaege": 0,
       "uebersprungen": "kein Deutschland-Bezug"
+    },
+    "1089400": {
+      "am": "2026-12-25",
+      "vorschlaege": 4
+    },
+    "1089401": {
+      "am": "2026-12-25",
+      "vorschlaege": 0,
+      "grund": "nur bestehende Verfügbarkeit bei Crunchyroll/Netflix genannt, kein neuer Termin"
     }
   },
   "vorschlaege": [
@@ -32460,6 +32483,123 @@
       "quelle": "https://www.anime2you.de/news/1089212/grotesqqque-ab-sofort-auf-netflix/",
       "veroeffentlicht": "2026-12-24",
       "gelesenAm": "2026-12-24"
+    },
+    {
+      "titel": "Akane-banashi",
+      "zitat": "»Akane-banashi« – Staffel 2 Start: 10. Januar 2027 Sprache: Japanisch (UT)",
+      "art": "start",
+      "sprache": "omu",
+      "plattform": "aniverse",
+      "datum": "2027-01-10",
+      "uhrzeit": null,
+      "anbieter": "aniverse",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Sonntag",
+      "warnungen": [
+        "anbieter „aniverse“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „aniverse“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1089400",
+      "artikel": "aniverse kündigt vier neue Simulcasts für Winter 2027 an",
+      "quelle": "https://www.anime2you.de/news/1089400/aniverse-vier-neue-winter-2027-simulcasts/",
+      "veroeffentlicht": "2026-12-25",
+      "gelesenAm": "2026-12-25"
+    },
+    {
+      "titel": "Aoharu Once More",
+      "zitat": "»Aoharu Once More« Start: 7. Januar 2027 Sprache: Japanisch (UT)",
+      "art": "start",
+      "sprache": "omu",
+      "plattform": "aniverse",
+      "datum": "2027-01-07",
+      "uhrzeit": null,
+      "anbieter": "aniverse",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "anbieter „aniverse“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „aniverse“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1089400",
+      "artikel": "aniverse kündigt vier neue Simulcasts für Winter 2027 an",
+      "quelle": "https://www.anime2you.de/news/1089400/aniverse-vier-neue-winter-2027-simulcasts/",
+      "veroeffentlicht": "2026-12-25",
+      "gelesenAm": "2026-12-25"
+    },
+    {
+      "titel": "Giant Ojosama",
+      "zitat": "»Giant Ojosama« Start: 12. Januar 2027 Sprache: Japanisch (UT)",
+      "art": "start",
+      "sprache": "omu",
+      "plattform": "aniverse",
+      "datum": "2027-01-12",
+      "uhrzeit": null,
+      "anbieter": "aniverse",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Dienstag",
+      "warnungen": [
+        "anbieter „aniverse“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „aniverse“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1089400",
+      "artikel": "aniverse kündigt vier neue Simulcasts für Winter 2027 an",
+      "quelle": "https://www.anime2you.de/news/1089400/aniverse-vier-neue-winter-2027-simulcasts/",
+      "veroeffentlicht": "2026-12-25",
+      "gelesenAm": "2026-12-25"
+    },
+    {
+      "titel": "MURCIÉLAGO",
+      "zitat": "»MURCIÉLAGO« Start: 9. Januar 2027 Sprache: Japanisch (UT)",
+      "art": "start",
+      "sprache": "omu",
+      "plattform": "aniverse",
+      "datum": "2027-01-09",
+      "uhrzeit": null,
+      "anbieter": "aniverse",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Samstag",
+      "warnungen": [
+        "anbieter „aniverse“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „aniverse“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1089400",
+      "artikel": "aniverse kündigt vier neue Simulcasts für Winter 2027 an",
+      "quelle": "https://www.anime2you.de/news/1089400/aniverse-vier-neue-winter-2027-simulcasts/",
+      "veroeffentlicht": "2026-12-25",
+      "gelesenAm": "2026-12-25"
+    },
+    {
+      "titel": "Die Tagebücher der Apothekerin: Der Schatz einer verstorbenen Dame",
+      "zitat": "Der Original-Film »Die Tagebücher der Apothekerin: Der Schatz einer verstorbenen Dame« läuft seit dem 11. Dezember 2026 in den japanischen Kinos und kommt am 30. März 2027 mit deutscher Synchronisation sowie im Originalton mit deutschen Untertiteln in die deutschen Lichtspielhäuser.",
+      "art": "kino",
+      "sprache": "deutsch+omu",
+      "plattform": "kino",
+      "datum": "2027-03-30",
+      "uhrzeit": null,
+      "anbieter": null,
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Dienstag",
+      "warnungen": [],
+      "artikelId": "1089130",
+      "artikel": "Titelsong des »Apothekerin«-Films sorgt für historischen Rekord",
+      "quelle": "https://www.anime2you.de/news/1089130/apothekerin-film-titelsong-historischer-rekord/",
+      "veroeffentlicht": "2026-12-25",
+      "gelesenAm": "2026-12-25"
     }
   ]
 }

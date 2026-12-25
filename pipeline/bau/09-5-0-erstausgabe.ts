@@ -13,7 +13,7 @@ import { japanStartTag, istNahAmJapanStart } from '../lib/nah-am-japan-start.ts'
 import { ERSTE_WOCHEN_SYNCHRO } from '../lib/crunchyroll-termine.ts'
 import { type Release, type Title } from '../../shared/types.ts'
 import { anisearchFelderAnwenden } from '../lib/anisearch-felder.ts'
-import { ladeErstausgabeVonHand, handErstausgabe } from '../lib/erstausgabe-von-hand.ts'
+import { ladeErstausgabeVonHand, handErstausgabe, echterStartGehtVor } from '../lib/erstausgabe-von-hand.ts'
 import { discBeginn, discReihen, vorgaengerReichtHeran, type DiscAusgabe } from '../lib/disc-beginn.ts'
 import { vorJapanStart } from '../lib/invarianten.ts'
 
@@ -45,6 +45,7 @@ export function ergaenzeErstausgabeAusWikiUndHand({ titles }: {
     for (const e of ladeErstausgabeVonHand()) {
       const title = e.anilistId ? titles.get(e.anilistId) : undefined
       if (!title || !(e.von || e.zeitraum) || !e.sources?.length) continue
+      if (echterStartGehtVor(e, title.deErstausgabe)) continue
       title.deErstausgabe = handErstausgabe(e, title)
     }
   }

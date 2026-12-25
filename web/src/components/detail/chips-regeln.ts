@@ -44,6 +44,21 @@ export function seitDatumVon(platform: string, releases: Release[], kanal?: stri
 }
 
 /**
+ * Die Termine, deren Folgen der Weg führt (Berserk: der Weg mit Folgen 14–25 beginnt am 24.12., nicht mit Teil 1 am 01.10.). Ohne
+ * belegte Bereiche zählen alle; ein Termin ohne Folgenzahl ist nach oben offen. Beginnt ein Termin hinter der Folgenzahl des Titels,
+ * zählt der Anbieter die Reihe durch (Wistoria Staffel 2 ab Folge 13): nicht vergleichbar, er bleibt.
+ */
+export function termineDerFolgen(bereiche: StreamLink['dubRanges'], releases: Release[], folgen?: number): Release[] {
+  if (!bereiche?.length) return releases
+  return releases.filter((r) => {
+    const von = r.schedule?.firstEpisodeNumber ?? 1
+    if (folgen && von > folgen) return true
+    const bis = r.schedule?.episodeCount ? von + r.schedule.episodeCount - 1 : Infinity
+    return bereiche.some((b) => von <= b.to && bis >= b.from)
+  })
+}
+
+/**
  * Nennt der Kasten über den Pillen dasselbe Datum für denselben Anbieter schon? „Bei Prime Video im Angebot seit X“ (`angebotSeit`)
  * oder „Auf Deutsch seit X · <Verlag>“ (`deErstausgabe`, der Verlag ist der Anbieter: `verlagIstAnbieter`). Keine Information zweimal.
  */

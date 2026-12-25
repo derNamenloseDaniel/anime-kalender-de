@@ -1,3 +1,4 @@
+import { markenSchreibweise } from './marken.ts'
 import { type PlatformId } from './types.ts'
 
 /** Macht aus einer globalen Streaming-URL die deutsche Variante. */
@@ -256,8 +257,7 @@ export function anisearchPlatform(provider: string): PlatformId | undefined {
 export function providerName(provider: string): string {
   const key = canonicalProvider(provider.replace(/(^|[^\s-])[\s-]+(standard[\s-]+)?(free[\s-]+)?with[\s-]+ads$/i, '$1'))
   const treffer = PROVIDER_NAMES[key] ?? PROVIDER_NAMES[provider]
-  if (treffer !== undefined) return treffer
-  return key.replace(/[-_]/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
+  return markenSchreibweise(treffer ?? key.replace(/[-_]/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()))
 }
 
 export function providerKind(provider: string): 'stream' | 'buy' {

@@ -165,6 +165,11 @@ const ohneManga = seiteGiven(['Given - Komplettbox'])
 pruefe('Seite mit Manga-Band: die Komplettbox fällt heraus', mitManga.eigene.length === 0 && mitManga.verworfen === 2, mitManga)
 pruefe('Seite ohne Manga-Band: die Komplettbox bleibt', ohneManga.eigene.length === 1 && ohneManga.eigene[0]!.art === 'gesamt' && ohneManga.eigene[0]!.format === 'DVD', ohneManga)
 
+/* HTML-Zeichen der Seite stehen als Text in Bezeichnung und Kurzform (25.12.2026, „Collector&#039;s“ im Disc-Reiter). */
+const zeichen = seiteGiven(['  Lady Oscar - Gesamtausgabe: Collector&#039;s &quot;Box&quot; &amp; Mehr [Blu-ray] ', 'Lady Oscar - Komplettset [DVD]']).eigene
+pruefe('HTML-Zeichen aufgelöst', zeichen[0]!.edition === 'Lady Oscar - Gesamtausgabe: Collector\'s "Box" & Mehr [Blu-ray]', zeichen[0])
+pruefe('… auch in der Kurzform', zeichen[0]!.kurz === 'Gesamtausgabe: Collector\'s "Box" & Mehr', zeichen[0]!.kurz)
+
 /* --- Prozess: main() über die ganze Kette gegen eine Kulisse --- */
 const wurzel = join(dirname(fileURLToPath(import.meta.url)), '..')
 const tsx = createRequire(join(wurzel, 'package.json')).resolve('tsx/cli')

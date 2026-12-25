@@ -3,7 +3,7 @@
  * Eingaben sind erfunden, kein Bestand, kein echtes Datum. Der Bestandsteil steht in `check-animationsfilm-bestand.ts`.
  */
 import { eintragAus, faelligeFilme, mitAngeboten, uebernimm, type FilmRoh } from './lib/animationsfilm-roh.ts'
-import { hinweisDeutsch, verworfenWeil } from './lib/animationsfilm.ts'
+import { deutschLautJustwatch, hinweisDeutsch, verworfenWeil } from './lib/animationsfilm.ts'
 import { animeFilmIndex, istAnimeZwilling } from './lib/animationsfilm-zwilling.ts'
 import { angeboteVon, holeFilmkatalog, jeTmdbKennung } from './lib/jw-filmkatalog.ts'
 import { filmKennung, istFilmKennung } from '../shared/film-kennung.ts'
@@ -97,6 +97,17 @@ console.log('Tonbeleg:')
 pruefe('Anbieter allein belegt keinen deutschen Ton', !hinweisDeutsch(film({ anbieterDe: ['Netflix'], jw: [{ anbieter: 'Netflix', art: 'FLATRATE' }] })))
 pruefe('JustWatch-Tonspur de belegt', hinweisDeutsch(film({ jw: [{ anbieter: 'Netflix', art: 'FLATRATE', de: true }] })))
 pruefe('Originalsprache Deutsch belegt', hinweisDeutsch(film({ sprache: 'de' })))
+const spuren = film({
+  jw: [
+    { anbieter: 'Netflix', art: 'FLATRATE', de: true },
+    { anbieter: 'Netflix', art: 'BUY', de: true },
+    { anbieter: 'MagentaTV', art: 'RENT' },
+    { anbieter: 'Joyn', art: 'FREE', de: true },
+  ],
+})
+pruefe('JustWatch: nur Anbieter mit Tonspur de, jeder einmal', JSON.stringify(deutschLautJustwatch(spuren)) === '["Netflix","Joyn"]')
+pruefe('JustWatch: nur andere Sprachen ergibt nichts', deutschLautJustwatch(film({ jw: [{ anbieter: 'MagentaTV', art: 'RENT' }] })).length === 0)
+pruefe('JustWatch: ohne Angabe ergibt nichts', deutschLautJustwatch(film({ jw: undefined })).length === 0)
 
 console.log('Zwilling:')
 const anime = [{ id: 1, format: 'MOVIE', titleRomaji: 'Robin Hood', jpYear: 1990, runtimeMin: 52 }, { id: 2, format: 'TV', titleEn: 'Serienname', jpYear: 2010 }] as Title[]

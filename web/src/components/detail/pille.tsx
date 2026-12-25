@@ -179,8 +179,9 @@ export function DubStatus({ art, beleg, teilweise, nurLuecke }: { art: DubStatus
   const alsOption = useContext(AlsOption)
   const kopfOffen = useContext(KopfSagtOffen)
   const zeigeDeutsch = useContext(DeutschZeigen)
-  /* Neben den anderen Optionen desselben Anbieters ist der Teilbereich keine Abweichung: die Folgen stehen schlicht da. */
-  if (alsOption && teilweise && nurLuecke && istVollDeutsch(art)) return <b className="font-semibold text-ak-text">{t('detail.folgenBereich', { bereich: teilweise })}</b>
+  /* Neben den anderen Optionen desselben Anbieters ist der Teilbereich keine Abweichung: die Folgen stehen schlicht da — außer der
+     Kopf sagt „Deutsch“ nicht für den Bereich (`teilsDeutsch`, Berserk neben „Sprache offen“). */
+  if (alsOption && teilweise && nurLuecke && !zeigeDeutsch && istVollDeutsch(art)) return <b className="font-semibold text-ak-text">{t('detail.folgenBereich', { bereich: teilweise })}</b>
   const schild: SchildArt = teilweise && istVollDeutsch(art) ? 'teilweise' : art
   const belegAttr = art === 'belegt' || art === 'jwDeutsch' ? belegArt(art, beleg) : undefined
   if (!schildSichtbar(schild, kopfOffen) && !(zeigeDeutsch && istVollDeutsch(art))) {

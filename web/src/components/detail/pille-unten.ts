@@ -1,7 +1,7 @@
 import type { Release, StreamLink, Title } from '@shared/types.ts'
 import { formatDate } from '@shared/time.ts'
 import type { Translate } from '../../lib/i18n.tsx'
-import { seitDatumFuerPille } from './chips-regeln.ts'
+import { seitDatumFuerPille, termineDerFolgen } from './chips-regeln.ts'
 import { streamStatus } from './legende-zeilen.ts'
 import { abBlasenAngabe, seitAbText } from './seit-datum.ts'
 import type { AbAngabe } from './pille.tsx'
@@ -27,7 +27,7 @@ export type PilleEingabe = {
 /** Seit wann der Anbieter den Weg führt (belegter Termin), sofern weder Kasten noch Folgenangabe den Tag schon nennen. */
 function seitDerPille({ title, s, releases, folgenAngabe, today, staffelAngabe, abzeichen }: PilleEingabe): string | undefined {
   const seitReleases = staffelAngabe ? releases.filter((r) => (r.schedule?.firstEpisodeNumber ?? 1) <= 1) : releases
-  return seitOhneDoppelung(seitDatumFuerPille(title, s.platform, seitReleases, s.kanal), `${staffelAngabe ?? folgenAngabe} ${(abzeichen ?? '').replace('≈ ', '')}`, today)
+  return seitOhneDoppelung(seitDatumFuerPille(title, s.platform, termineDerFolgen(s.dubRanges, seitReleases, title.episodes), s.kanal), `${staffelAngabe ?? folgenAngabe} ${(abzeichen ?? '').replace('≈ ', '')}`, today)
 }
 
 /** Ein Weg ohne deutsche Fassung mit künftigem Beginn trägt „ab …“ als Abzeichen oben rechts statt in der Zeile (`AbBlase`). Termine nur im Originalton liefern kein Datum (`seitDatumVon`), darum ändert der Termine-Parameter von `streamStatus` hier die Ausgabe nie. */

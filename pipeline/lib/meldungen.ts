@@ -25,6 +25,7 @@
  * Anime2You ist für Netflix, Disney+, Prime Video, WOW, Joyn, RTL+, Kino und
  * Disc die **einzige** Quelle — ohne diesen Weg bleiben diese Anbieter leer.
  */
+import { istFristTag } from './frist-datum.ts'
 import type { Meldung, Quelle, Release, ReleaseType, Title } from '../../shared/types.ts'
 import { quelleAnzeigeName } from '../../shared/quelle.ts'
 import { nachJahrUndId } from '../../shared/titles.ts'
@@ -267,10 +268,10 @@ const TV_UMFELD = /TV-Premiere|Free-TV|im (?:deutschen )?Fernsehen|TV-Ausstrahlu
 /**
  * Der Tag, den eine Meldung für den Termin nennt — ohne Fernsehumfeld. **Eine Verschiebung nennt
  * alten und neuen Tag, der neue ist der spätere** („nicht wie geplant am 2. Oktober, sondern erst am
- * 20. November": Gantz stand bis 27.09.2026 auf dem alten).
+ * 20. November": Gantz stand bis 27.09.2026 auf dem alten). Ein Tag, bis zu dem etwas läuft, ist keiner (`frist-datum.ts`).
  */
 export function terminDerMeldung(v: Pick<Vorschlag, 'dates' | 'pause'>): string | undefined {
-  const tage = (v.dates ?? []).filter((d) => d.iso && !TV_UMFELD.test(d.context ?? '')).map((d) => d.iso!)
+  const tage = (v.dates ?? []).filter((d) => d.iso && !TV_UMFELD.test(d.context ?? '') && !istFristTag(d)).map((d) => d.iso!)
   return v.pause === 'verschoben' ? tage.sort().at(-1) : tage[0]
 }
 

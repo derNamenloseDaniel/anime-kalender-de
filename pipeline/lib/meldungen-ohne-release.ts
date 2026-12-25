@@ -1,5 +1,6 @@
 import { addDays } from '../../shared/time.ts'
-import type { Release, Title } from '../../shared/types.ts'
+import { hatKeineEigeneSeite } from '../../shared/kanal-anbieter.ts'
+import type { PlatformId, Release, Title } from '../../shared/types.ts'
 import type { NichtZugeordnet } from './sammel-unzugeordnet.ts'
 
 /** Ab wie vielen Tagen nach der Meldung ein Termin mit deutschem Ton im Kalender stehen muss. */
@@ -24,6 +25,8 @@ export const istStreamingMeldung = (e: NichtZugeordnet): boolean => e.anbieter.l
 export interface KalenderTermin {
   namen: string[]
   platform: string
+  /** Prime-Zusatzkanal des Termins („Aniverse“). */
+  kanal?: string
   tag?: string
   sources: string[]
 }
@@ -34,6 +37,7 @@ export function kalenderTermine(releases: Release[], titel: Title[]): KalenderTe
   return releases.map((r) => ({
     namen: [r.name, ...(jeId.get(r.titleId) ?? [])].filter((n): n is string => Boolean(n)),
     platform: r.platform,
+    kanal: r.kanal,
     tag: r.schedule?.firstEpisodeDate,
     sources: r.sources ?? [],
   }))
@@ -42,6 +46,13 @@ export function kalenderTermine(releases: Release[], titel: Title[]): KalenderTe
 const glatt = (s: string): string => s.toLowerCase().replace(/[^\p{L}\d]+/gu, '')
 /** Kern des gemeldeten Namens ohne Staffel- oder Teilzusatz hinter einem Gedankenstrich („Berserk – Part 2“ → „berserk“). */
 const kernName = (titel: string): string => glatt(titel.split(/\s[–-]\s/)[0]!)
+
+/**
+ * Ist der gemeldete Anbieter der des Termins? Ein Anbieter ohne eigene Seite (Aniverse) steht im Kalender als Kanal von Prime Video: Der Streaming-Guide
+ * meldete „Berserk – Part 2“ bei aniverse, der Termin am selben Tag stand als Prime Video mit Kanal Aniverse da und galt trotzdem als fehlend (25.12.2026).
+ */
+const gleicherAnbieter = (gemeldet: string, t: KalenderTermin): boolean =>
+  gemeldet === t.platform || (hatKeineEigeneSeite(gemeldet as PlatformId) && t.platform === 'primevideo' && glatt(t.kanal ?? '') === gemeldet)
 
 /**
  * **Steht die Meldung schon als Termin im Kalender?** Die Claude-Lesung zählt eine Meldung als Verlust, wenn sie den Staffelzusatz keinem Titel
@@ -55,7 +66,7 @@ export function belegtDurchTermin(e: NichtZugeordnet, termine: KalenderTermin[])
   if (e.quelle === 'Einzelartikel' && termine.some((t) => t.sources.includes(e.artikel))) return true
   const kern = kernName(e.titel)
   if (kern.length < 3) return false
-  return termine.some((t) => t.namen.some((n) => glatt(n).startsWith(kern)) && (t.sources.includes(e.artikel) || (t.tag === e.tag && e.anbieter.includes(t.platform))))
+  return termine.some((t) => t.namen.some((n) => glatt(n).startsWith(kern)) && (t.sources.includes(e.artikel) || (t.tag === e.tag && e.anbieter.some((a) => gleicherAnbieter(a, t)))))
 }
 
 /**

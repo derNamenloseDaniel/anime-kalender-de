@@ -1320,3 +1320,4 @@ pipeline/check-abruf-sperre.ts
 pipeline/check-beleg-geprueft.ts
 pipeline/check-adn-staffel-aus-folge.ts
 pipeline/check-frueher-deutsch.ts
+pipeline/check-frist-datum.ts

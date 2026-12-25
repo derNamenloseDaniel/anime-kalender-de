@@ -33,6 +33,7 @@ import { folgenZeilen } from './folgentitel-zeilen.ts'
 import { eineZeileJeNummer, ohneKeineFolge } from './folgen-nummern.ts'
 import { ohneWikiVersatz } from './folgen-wiki-versatz.ts'
 import { staffelnAusReleases } from './folgen-staffeln-aus-releases.ts'
+import { teileBuendel } from './folgen-buendel.ts'
 import { sammelSicht, schreibeFolgenEintrag } from './staffel-folgen-schreiben.ts'
 import type { StaffelSammel } from './staffel-titel.ts'
 import { coursFeld, coursTatsachen } from '../lib/cours.ts'
@@ -140,6 +141,12 @@ export function schreibeFolgenDateien(nachSchnitt: Title[], releasesNachSchnitt:
     const a = zuordnung[String(t.id)]?.anisearchId
     if (a) jeAsId.set(a, (jeAsId.get(a) ?? 0) + 1)
   }
+  /* Die aniSearch-Kennung, die nur diesem Titel gehört; ein geteilter Eintrag ist ein Bündel ohne Liste. */
+  const alleinAsId = (t: Title): number | undefined => {
+    const a = zuordnung[String(t.id)]?.anisearchId
+    return a && jeAsId.get(a) === 1 ? a : undefined
+  }
+  const geteilt = teileBuendel(titel, (id) => Boolean(zuordnung[String(id)]?.anisearchId), (t) => roh[String(alleinAsId(t))]?.folgen)
   /* Deutsche Staffelgrenzen innerhalb des Titels (`data/curated/pokemon-staffeln.yaml`, `horizonte-staffeln.yaml`). */
   const grenzen = ladeStaffelGrenzen()
   const staffeln = staffelListen(grenzen)
@@ -156,12 +163,12 @@ export function schreibeFolgenDateien(nachSchnitt: Title[], releasesNachSchnitt:
   let folgenGesamt = 0
   let verschmolzen = 0
   for (const t of titel) {
-    const asId = zuordnung[String(t.id)]?.anisearchId
-    const { folgen: wikiFolgen, versetzt } = ohneWikiVersatz(wiki[String(t.id)]?.folgen, roh[String(asId)]?.folgen)
-    const erschienen = asId && jeAsId.get(asId) === 1 ? erschieneneFolgen(roh[String(asId)]?.folgen ?? [], wikiFolgen?.length ? Math.max(...wikiFolgen.map((w) => w.nr)) : 0, heute, endeNummer(t, heute)) : undefined
+    const asFolgen = geteilt.get(t.id) ?? roh[String(zuordnung[String(t.id)]?.anisearchId)]?.folgen
+    const { folgen: wikiFolgen, versetzt } = ohneWikiVersatz(wiki[String(t.id)]?.folgen, asFolgen)
+    const erschienen = geteilt.has(t.id) || alleinAsId(t) ? erschieneneFolgen(asFolgen ?? [], wikiFolgen?.length ? Math.max(...wikiFolgen.map((w) => w.nr)) : 0, heute, endeNummer(t, heute)) : undefined
     const ausAs = erschienen && eineZeileJeNummer(ohneKeineFolge(t.id, erschienen))
     verschmolzen += ausAs?.verschmolzen ?? 0
-    const f = ohneUnuebersetzte(t, mitFremdTiteln(t, ausAs?.folgen, quellen), roh[String(asId)]?.folgen ?? [], quellen)
+    const f = ohneUnuebersetzte(t, mitFremdTiteln(t, ausAs?.folgen, quellen), asFolgen ?? [], quellen)
     if (!f || f.length < 2) continue
     const minuten = new Set(f.map((x) => x.minuten).filter(Boolean))
     const einheitlich = minuten.size === 1 ? [...minuten][0] : minuten.size === 0 ? t.runtimeMin : undefined

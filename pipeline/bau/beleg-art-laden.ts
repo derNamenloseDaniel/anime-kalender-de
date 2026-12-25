@@ -4,6 +4,7 @@ import { gunzipSync } from 'node:zlib'
 import type { Release, Title } from '../../shared/types.ts'
 import { ausreisserAusArchiv, videoIdAusAdresse } from '../lib/adn-ausreisser.ts'
 import { beurteileAdnVerweis, ladeAdnArchiv } from '../lib/adn-sprachen.ts'
+import { ladeAdnStaffelzuordnung } from '../lib/adn-staffelzuordnung.ts'
 import { loadDubChecks } from '../lib/dub-confirmed.ts'
 import { kanalAdressenOhneBeleg } from '../lib/kanal-titel.ts'
 import { kanalWissen } from '../lib/kanal-wissen.ts'
@@ -11,7 +12,7 @@ import { log, readJson, ROOT, warn } from '../lib/util.ts'
 import { leseZugeordnet } from '../lib/prime-meldung-riegel.ts'
 import { netflixOriginalMitSynchro } from '../lib/deutsch-belegt.ts'
 import { ladeRoh } from '../lib/anbieter-roh-datei.ts'
-import { anderswoQuelle, artikelQuelle, handQuelle, katalogQuelle, kennzeichneBelege, meldungQuelle, netflixMessungQuelle, rohStaffelDeutschAm, videoQuelle, type CrRohserie } from './beleg-art.ts'
+import { anderswoQuelle, artikelQuelle, handQuelle, katalogQuelle, kennzeichneBelege, meldungQuelle, netflixMessungQuelle, rohStaffelDeutschAm, videoQuelle, youtubeAudioQuelle, type CrRohserie } from './beleg-art.ts'
 import { urteilJaJeWeg } from './urteil-schliesst-luecken.ts'
 
 /** Der Abruftag, an dem die gespeicherte Rohantwort zur Crunchyroll-Serie eine deutsche Staffel führt; ohne lesbare Datei keiner. */
@@ -26,11 +27,19 @@ function rohSerieDeutschAm(seriesId: string): string | undefined {
   }
 }
 
-/** Führt ADN jede Folge hinter der Adresse mit `vde`? Eine einzelne Fehlangabe unter lauter Untertitel-Folgen (`adn-ausreisser.ts`) zählt nicht. */
-function adnFuehrtDeutsch(): (url: string) => boolean {
+/**
+ * Führt ADN jede Folge **des Titels** hinter der Adresse mit `vde`? Trailer zählen nie mit, OVAs und Ähnliches nicht bei TV-Titeln; eine Adresse
+ * ohne Staffel meint die Staffel aus `data/adn-staffelzuordnung.yaml`. Eine einzelne Fehlangabe unter lauter Untertitel-Folgen (`adn-ausreisser.ts`) zählt nicht.
+ */
+function adnFuehrtDeutsch(titel: ReadonlyMap<number, Title>): (url: string, titleId: number) => boolean {
   const archiv = ladeAdnArchiv()
   const ausreisser = ausreisserAusArchiv(ROOT)
-  return (url) => !ausreisser.has(videoIdAusAdresse(url) ?? -1) && (beurteileAdnVerweis(url, archiv).dub ?? false)
+  const staffeln = ladeAdnStaffelzuordnung()
+  return (url, titleId) => {
+    const serie = titel.get(titleId)?.format?.startsWith('TV')
+    const eng = { staffel: staffeln[titleId], zaehlt: (f: { beiwerk?: string }) => f.beiwerk !== 'vorschau' && !(serie && f.beiwerk) }
+    return !ausreisser.has(videoIdAusAdresse(url) ?? -1) && (beurteileAdnVerweis(url, archiv, eng).dub ?? false)
+  }
 }
 
 /** Liest die Quelldateien und schreibt `dubBeleg` an die Wege (`beleg-art.ts`); läuft im Bau vor der Auslieferung, wenn `dub` feststeht. */
@@ -44,8 +53,9 @@ export function kennzeichneBelegeAusDateien(titel: Title[], motnTon: ReadonlySet
     artikel: artikelQuelle(checks),
     katalog: katalogQuelle(readJson<{ serien?: never[] }>('data/crunchyroll-dub.json', {}).serien ?? [], rohSerieDeutschAm),
     video: videoQuelle(titel, readJson('data/crunchyroll-offene.json', {})),
-    adn: adnFuehrtDeutsch(),
+    adn: adnFuehrtDeutsch(jeTitel),
     meldung: meldungQuelle(leseZugeordnet(), (titleId, kern) => kanal.has(`${titleId}|${kern}`)),
+    youtube: youtubeAudioQuelle(readJson('data/youtube-befunde.json', {})),
     motnTon,
     netflixGemessen: netflixMessungQuelle(readJson('data/urteile.json', {}), ladeRoh().netflix ?? {}),
     netflixEigen,

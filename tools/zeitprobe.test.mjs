@@ -1,7 +1,7 @@
 /**
  * Prozesstest der Zeitprobe (`tools/zeitprobe.mjs`) an einem Wegwerf-Repo: Bau, Arbeitslisten und Prüfungen sind Attrappen, die ihre Uhr und die Dateien
  * des Klons lesen. Fälle: Befund ab einem Tag (Exit 1), gewollter Befund (Exit 0), Bau an einem künftigen Tag rot, Bau heute rot (Exit 2), Ersatz-Cache
- * und mitgegebener Cache, das Repo bleibt unberührt. Der Tag im Test ist relativ zum Bau von heute, keine echte Uhrzeit steht als Soll.
+ * und mitgegebener Cache, eine nur einmal rote Prüfung zählt nicht, das Repo bleibt unberührt. Der Tag im Test ist relativ zum Bau von heute, keine echte Uhrzeit steht als Soll.
  */
 import assert from 'node:assert/strict'
 import { execFileSync, spawnSync } from 'node:child_process'
@@ -22,10 +22,10 @@ const schreibe = (pfad, text) => {
   writeFileSync(path.join(repo, pfad), typeof text === 'string' ? text : JSON.stringify(text))
 }
 
-// Tage seit dem Bau von heute: `ERSTER` legt der erste Lauf im Klon-Elternordner ab.
+// `tage`: 0 mit der Uhr von heute, 1 an jedem Zeitpunkt danach; den Beginn legt der erste Lauf neben den Klon.
 const TAGE = `import { existsSync, readFileSync, writeFileSync, readdirSync } from 'node:fs'
 if (!existsSync('../erster')) writeFileSync('../erster', String(Date.now()))
-const tage = Math.round((Date.now() - Number(readFileSync('../erster', 'utf8'))) / 86400000)
+const tage = Date.now() - Number(readFileSync('../erster', 'utf8')) > 3600000 ? 1 : 0
 `
 // Der Pfad im Text wäre für den Abhängigkeitsgraphen eine Kante zum echten Bau, darum zusammengesetzt.
 const BAU = ['pipeline', 'build.ts'].join('/')
@@ -41,15 +41,17 @@ schreibe('tools/pruefe.mjs', `${TAGE}
 const [name] = process.argv.slice(2)
 console.log(name + ' MODUS ' + process.env.BAU_VERGLEICH + ' TAGE ' + (tage > 0))
 if (name === 'check:frist' && tage >= 1) { console.log('✖ Titel 900001: Frist seit ' + tage + ' Tagen abgelaufen'); process.exit(1) }
+if (name === 'check:wackelt' && !existsSync('../wackelt' + tage)) { writeFileSync('../wackelt' + tage, ''); console.log('✖ Titel 900005: Frist gerissen'); process.exit(1) }
 if (name === 'check:immer') { console.log('✖ Titel 900002 fehlt'); process.exit(1) }
 `)
 schreibe('tools/check-logic-alle.mjs', `const [liste, name] = process.argv.slice(2)
 if (Date.now() > 0 && name === 'check:logic') { console.log('[check:logic 1/1] pipeline/check-x.ts\\n✖ Titel 900003\\ncheck:logic: 1 von 1 Prüfungen rot:\\n  - pipeline/check-x.ts'); process.exit(1) }
 console.log(liste)
 `)
+schreibe('pipeline/check-x.ts', "console.log('✖ Titel 900003')\nprocess.exit(1)\n")
 const skript = (name) => `node tools/pruefe.mjs ${name}`
-const SKRIPTE = ['data:arbeitslisten', 'data:validate', 'check:qualitaet', 'check:cr-termine', 'check:wiedervorlage', 'check:extension', 'check:frist', 'check:immer']
-schreibe('package.json', { type: 'module', scripts: { ...Object.fromEntries(SKRIPTE.map((s) => [s, skript(s)])), 'check:bestand': 'npm run check:frist && npm run check:immer && npm run check:bestand-liste' } })
+const SKRIPTE = ['data:arbeitslisten', 'data:validate', 'check:qualitaet', 'check:cr-termine', 'check:wiedervorlage', 'check:extension', 'check:frist', 'check:wackelt', 'check:immer']
+schreibe('package.json', { type: 'module', scripts: { ...Object.fromEntries(SKRIPTE.map((s) => [s, skript(s)])), 'check:bestand': 'npm run check:frist && npm run check:wackelt && npm run check:immer && npm run check:bestand-liste' } })
 schreibe('public/data/titles.json', [{ id: 900001, titleRomaji: 'A', streams: [] }])
 schreibe('public/data/franchises.json', { a: [{ id: 900001, name: 'A', jpStart: '2020-01-01' }] })
 schreibe('public/data/ohne-synchro.json', [{ id: 900002, titleRomaji: 'B' }])
@@ -73,14 +75,16 @@ try {
   const erst = laufe('--ablage', ablage)
   assert.equal(erst.status, 1, erst.text)
   assert.match(erst.text, /Zeitprobe: 1 Befunde kommen allein durch Zeitablauf:\n {2}check:frist\n {4}ab \S+ 12:00 UTC \(grün [^)]+\): ✖ Titel 900001: Frist seit 1 Tagen abgelaufen\n$/, erst.text)
-  assert.doesNotMatch(erst.text, /90000[23]/, 'was heute schon rot ist, bleibt draußen')
+  assert.doesNotMatch(erst.text, /90000[235]/, 'was heute schon rot ist und was allein gefahren grün wird, bleibt draußen')
   const zeitpunkte = readdirSync(ablage).sort()
   assert.equal(zeitpunkte.length, 4, 'heute und drei Zeitpunkte morgen')
   assert.match(lies(zeitpunkte[0], 'data-build.log'), /^CACHE anilist-by-id\.json anilist-katalog\.json anilist-media\.json dub-confidence\.json MODUS 1$/m, 'Ersatz-Cache samt Katalog, Bau im Vergleichsmodus')
   assert.match(lies(zeitpunkte[0], 'check-frist.log'), /check:frist MODUS undefined TAGE false/, 'der Vergleichsmodus gilt nur dem Bau')
   assert.match(lies(zeitpunkte[1], 'data-arbeitslisten.log'), /TAGE true/, 'auch die Arbeitslisten sehen die gestellte Uhr')
   assert.deepEqual(zeitpunkte.map((z) => existsSync(path.join(ablage, z, 'check-logic.log'))), [true, false, false, true], 'check:logic heute und am letzten Zeitpunkt')
-  assert.match(erst.text, /check:frist: Exit 1, \d+ s/)
+  assert.equal(erst.text.match(/check:wackelt: Exit 1, \d+ s/g).length, 2, 'heute und morgen je einmal rot')
+  assert.equal(erst.text.match(/pipeline\/check-x\.ts: Exit 1/g).length, 1, 'eine heute schon rote Prüfung läuft später nicht noch einmal')
+  assert.match(lies(zeitpunkte[0], 'pipeline-check-x.ts.log'), /900003/)
   assert.deepEqual(readdirSync(temp).filter((f) => f.startsWith('zeitprobe-')), [], 'der Klon ist weg')
   assert.equal(git('status', '--porcelain'), '', 'das Repo bleibt unberührt')
   assert.equal(existsSync(path.join(repo, 'node_modules/tsx/leer.mjs')), true, 'node_modules ist nur verlinkt')

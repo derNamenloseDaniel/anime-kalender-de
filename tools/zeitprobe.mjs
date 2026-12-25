@@ -48,13 +48,13 @@ export function plan(heute, { tage, punkt, 'ohne-logik': ohneLogik }) {
   return punkte.map((p, i) => ({ ...p, alles: !ohneLogik && (i === punkte.length - 1 || p.iso.endsWith('12-31T23:30:00.000Z')) }))
 }
 
-/** Fährt heute und die Zeitpunkte nacheinander; `fahre(punkt)` liefert `erg`. `null`, wenn der Bau schon mit der Uhr von heute scheitert. */
+/** Fährt heute und die Zeitpunkte nacheinander; `fahre(punkt, heute)` liefert `erg`, `heute` ist das Ergebnis des ersten Laufs. `null`, wenn der Bau schon mit der Uhr von heute scheitert. */
 export async function probe(jetztIso, punkte, fahre) {
   const heute = { name: 'heute', iso: jetztIso, alles: punkte.some((p) => p.alles) }
-  heute.erg = await fahre(heute)
+  heute.erg = await fahre(heute, {})
   if (heute.erg['data:build'].status !== 0) return null
   const fertig = []
-  for (const p of punkte) fertig.push({ ...p, erg: await fahre(p) })
+  for (const p of punkte) fertig.push({ ...p, erg: await fahre(p, heute.erg) })
   return { heute, punkte: fertig }
 }
 
@@ -72,10 +72,10 @@ async function main(argv) {
     // Eigene Kopie: Die Vorlader laufen in jedem Kindprozess, ein Zweigwechsel im Arbeitsbaum darf sie nicht wegnehmen.
     for (const datei of VORLADER) copyFileSync(join(WURZEL, 'tools', datei), join(arbeit, datei))
     console.log(`Zeitprobe: ${sha.slice(0, 12)}, ${punkte.length} Zeitpunkte`)
-    const lauf = await probe(jetzt.toISOString(), punkte, (p) => {
+    const lauf = await probe(jetzt.toISOString(), punkte, (p, heute) => {
       console.log(`${p.name}: ${p.iso}`)
       setzeZurueck(klon, o.cache ?? join(o.repo, 'data/cache'))
-      return fahrePunkt(klon, { env: umgebung(Date.parse(p.iso) - Date.now(), arbeit), alles: p.alles, ablage: join(ablage, kurzform(p.iso)), melde: console.log })
+      return fahrePunkt(klon, { env: umgebung(Date.parse(p.iso) - Date.now(), arbeit), alles: p.alles, ablage: join(ablage, kurzform(p.iso)), melde: console.log, heute })
     })
     if (!lauf) throw new Error(`der Bau scheitert schon mit der Uhr von heute${o.ablage ? `: ${ablage}` : ' (Ausgaben mit --ablage)'}`)
     const urteil = urteile(lauf.heute, lauf.punkte, JSON.parse(readFileSync(join(o.repo, 'tools/zeitprobe-gewollt.json'), 'utf8')))

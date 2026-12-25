@@ -1,8 +1,8 @@
 /**
  * Vorlader (`--require`) für `tools/zeitprobe.mjs`: Die Uhr eines Prozesses geht um `UHR_VERSATZ_MS` Millisekunden vor und läuft normal weiter.
  * Anders als `tools/feste-uhr.ts` (steht, gilt im eigenen Prozess) erreicht er über `NODE_OPTIONS` jeden Kindprozess und lässt Warteschleifen enden.
- * Gestellt sind `Date.now()`, `new Date()`, `Date()` und ein `Intl.DateTimeFormat`, dem kein Zeitpunkt gegeben wird. Nicht gestellt: `performance.now`,
- * Zeitstempel von Dateien, `git` und `date`. Ohne die Variable (oder mit 0) ändert er nichts.
+ * Gestellt sind `Date.now()`, `new Date()`, `Date()`, `performance.timeOrigin` und ein `Intl.DateTimeFormat`, dem kein Zeitpunkt gegeben wird. Nicht
+ * gestellt: Dauern (`performance.now`), Zeitstempel von Dateien, `git`, `date` und ein eigener `vm`-Kontext. Ohne die Variable (oder mit 0) ändert er nichts.
  */
 'use strict'
 
@@ -46,6 +46,7 @@ function stelleIntl(DateTimeFormat, jetzt) {
 const versatz = versatzAus(process.env.UHR_VERSATZ_MS)
 if (versatz) {
   globalThis.Date = verschobenesDate(globalThis.Date, versatz)
+  Object.defineProperty(performance, 'timeOrigin', { value: performance.timeOrigin + versatz })
   stelleIntl(Intl.DateTimeFormat, () => globalThis.Date.now())
 }
 

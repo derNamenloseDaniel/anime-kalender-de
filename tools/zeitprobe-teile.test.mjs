@@ -132,10 +132,10 @@ const kind = (vorlader, code, umwelt = {}, art = '-p') => {
   return r.status === 0 ? r.stdout.trim() : `Exit ${r.status}: ${/\w*Error: .*/.exec(r.stderr)?.[0]}`
 }
 const WOCHE = String(7 * 86_400_000)
-// Der Abstand zur ungestellten Uhr des Kinds selbst (`performance`), damit der Test an keiner echten Uhrzeit hängt.
-const ABSTAND = (jetzt) => `Math.round((${jetzt} - performance.timeOrigin - performance.now()) / 60000) + 0`
+// Der Abstand zur ungestellten Uhr des Kinds selbst (ein eigener Kontext hat sein eigenes Date), damit der Test an keiner echten Uhrzeit hängt.
+const ABSTAND = (jetzt) => `Math.round((${jetzt} - require("node:vm").runInNewContext("Date.now()")) / 60000) + 0`
 const uhr = (code, ms = WOCHE) => kind('uhr-versatz.cjs', code, { UHR_VERSATZ_MS: ms })
-for (const jetzt of ['Date.now()', 'new Date().getTime()', 'Date.parse(Date())', 'new (class extends Date {})().getTime()']) assert.equal(uhr(ABSTAND(jetzt)), '10080', jetzt)
+for (const jetzt of ['Date.now()', 'new Date().getTime()', 'Date.parse(Date())', 'new (class extends Date {})().getTime()', 'performance.timeOrigin + performance.now()']) assert.equal(uhr(ABSTAND(jetzt)), '10080', jetzt)
 const FORMAT = 'const f = new Intl.DateTimeFormat("sv-SE"); const soll = new Date().toISOString().slice(0, 10);'
 assert.equal(uhr(`${FORMAT} f.format() === soll && f.formatToParts().map((p) => p.value).join("") === soll`), 'true', 'Intl ohne Zeitpunkt')
 assert.equal(uhr(`${FORMAT} f.format(0) + f.formatToParts(0)[0].value`), '1970-01-011970', 'Intl mit Zeitpunkt')

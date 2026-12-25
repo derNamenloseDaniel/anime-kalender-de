@@ -3,7 +3,7 @@
  * (`.github/workflows/bestand-bauen.yml`). Kein Schritt bricht den Lauf ab. Ergebnis: je Prüfung ihr Schritt, Exit-Code und Befundzeilen.
  */
 import { spawn } from 'node:child_process'
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { closeSync, mkdirSync, openSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { ohneBauVariablen, ohneCiToken, ohneGeheimnisse } from './bau-umgebung.mjs'
 import { roteAusListe, restSkripte } from './pr-bestand-vergleich.mjs'
@@ -68,25 +68,44 @@ export function umgebung(versatz, vorlader, basis = process.env) {
   return { ...sauber, NODE_OPTIONS: `${basis.NODE_OPTIONS ?? ''} ${laden}`.trim(), UHR_VERSATZ_MS: String(versatz), NETZ_WIEDERHOLEN_PAUSE_S: '0', TZ: 'UTC' }
 }
 
-function starte([programm, ...args], cwd, env) {
-  return new Promise((fertig) => {
+/** Beide Kanäle gehen in dieselbe Datei: Nur so stehen die Zeilen einer Listenprüfung unter ihrer Kopfzeile. */
+async function starte([programm, ...args], cwd, env, log) {
+  const ziel = openSync(log, 'w')
+  const status = await new Promise((fertig) => {
     const shell = programm === 'npm' && process.platform === 'win32'
-    const kind = spawn(programm === 'node' ? process.execPath : programm, args, { cwd, env, shell, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] })
-    let text = ''
-    for (const strom of [kind.stdout, kind.stderr]) strom.setEncoding('utf8').on('data', (d) => (text += d))
-    kind.on('close', (status) => fertig({ status: status ?? 1, text }))
+    spawn(programm === 'node' ? process.execPath : programm, args, { cwd, env, shell, windowsHide: true, stdio: ['ignore', ziel, ziel] }).on('close', fertig)
   })
+  closeSync(ziel)
+  return { status: status ?? 1, text: readFileSync(log, 'utf8') }
 }
 
-/** Fährt alle Schritte im Klon `ort` mit der Umgebung `env` (`umgebung`) und legt die vollen Ausgaben unter `ablage` ab. */
-export async function fahrePunkt(ort, { env, alles, ablage, melde }) {
+/**
+ * Fährt jede Prüfung, die rot ist und es mit der Uhr von heute nicht war, noch einmal allein: Unter Last reißt manche Prüfung ihre Frist, und das wäre
+ * kein Befund der Uhr. Es gilt der zweite Lauf. Beim ersten Durchgang (`heute` leer) trifft das jede rote: Ein Ausrutscher dort verdeckte den Befund später.
+ */
+async function wiederholeNeuRote(ergebnis, alle, heute, fahre) {
+  for (const [name, e] of Object.entries(ergebnis)) {
+    if (e.status === 0 || heute[name]?.status > 0) continue
+    const schritt = alle.find((s) => s.name === name) ?? { name, befehl: ['node', '--import', 'tsx', name] }
+    if (schritt.schreibt || schritt.liste) continue
+    delete ergebnis[name]
+    await fahre(schritt)
+    ergebnis[name].schritt = e.schritt
+  }
+}
+
+/**
+ * Fährt alle Schritte im Klon `ort` mit der Umgebung `env` (`umgebung`) und legt die vollen Ausgaben unter `ablage` ab. `heute` ist das Ergebnis mit der
+ * Uhr von heute, beim ersten Lauf leer.
+ */
+export async function fahrePunkt(ort, { env, alles, ablage, melde, heute = {} }) {
   const alle = schritte(JSON.parse(readFileSync(join(ort, 'package.json'), 'utf8')), alles)
   const ergebnis = {}
   mkdirSync(ablage, { recursive: true })
   const fahre = async (schritt) => {
     const beginn = performance.now()
-    const { status, text } = await starte(schritt.befehl, ort, schritt.bau ? { ...env, BAU_VERGLEICH: '1' } : env)
-    writeFileSync(join(ablage, `${schritt.name.replaceAll(':', '-')}.log`), text)
+    const log = join(ablage, `${schritt.name.replaceAll(/[:/]/g, '-')}.log`)
+    const { status, text } = await starte(schritt.befehl, ort, schritt.bau ? { ...env, BAU_VERGLEICH: '1' } : env, log)
     Object.assign(ergebnis, auswerten(schritt, status, text))
     melde(`  ${schritt.name}: Exit ${status}, ${((performance.now() - beginn) / 1000).toFixed(0)} s`)
   }
@@ -99,5 +118,6 @@ export async function fahrePunkt(ort, { env, alles, ablage, melde }) {
     while (einzeln.length) await fahre(einzeln.shift())
   }))
   for (const schritt of alle.filter((s) => s.liste)) await fahre(schritt)
+  await wiederholeNeuRote(ergebnis, alle, heute, fahre)
   return ergebnis
 }

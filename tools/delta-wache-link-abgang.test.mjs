@@ -243,8 +243,7 @@ try {
   // Zweiter Lauf: der Commit-Stand ist derselbe, die Vorzeile aber schon der neue Stand; nichts Auffälliges.
   const zweiter = starte(mitRepo)
   assert.equal(zweiter[2].auffaellig, undefined)
-  assert.deepEqual(ohneHinweis(zweiter[2]), [])
-  assert.equal(zweiter[2].erklaert.length, 1, 'der gemessene Stand des ersten Laufs wurde nie committet: der Hinweis steht da')
+  assert.equal(zweiter[2].erklaert, undefined, 'dieselbe Titeldatei wie zuletzt: nichts verloren, auch ohne Commit des ersten Laufs kein Hinweis')
 } finally {
   rmSync(wegwerf, { recursive: true, force: true })
 }

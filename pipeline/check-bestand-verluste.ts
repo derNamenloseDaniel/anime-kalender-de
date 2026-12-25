@@ -7,7 +7,7 @@
  */
 import { derselbeWeg, staffelParameter, wegKern } from './lib/bestand-betroffen.ts'
 import { neueBelege, type Kennzahlen } from './lib/bestand-delta.ts'
-import { klassifiziereVerluste, verlorenAus, verlustBefunde, wiederDa, type Bestand, type ProtokollEintrag, type Quellen } from './lib/bestand-verluste.ts'
+import { betroffeneZeilen, klassifiziereVerluste, verlorenAus, verlustBefunde, wiederDa, type Bestand, type ProtokollEintrag, type Quellen } from './lib/bestand-verluste.ts'
 
 const fehler: string[] = []
 let faelle = 0
@@ -170,6 +170,17 @@ console.log('Anzeige und Rückkehr')
 const viele = Array.from({ length: 23 }, (_, i) => titel(930000 + i, `T${i}`, weg('netflix', `https://www.netflix.com/title/${930000 + i}`)))
 const tot = lauf(viele, ohneWege(viele), { linkTot: () => 'link-check 404 am 2026-12-21' })
 erwarte('23 erklärte Wege: volle Zahl, Aufzählung gekürzt', [tot.erklaert[1]!.startsWith('23 Synchro-Wege: Link tot – netflix T0 (930000)'), tot.erklaert[1]!.endsWith('; … und 3 weitere')], [true, true])
+const anzeige = lauf([grisaia, saber(alt), kon], [saber({ ...alt, dub: undefined }), titel(5680, 'K-On!')], { handNein: nur(alt.url, 'Grund H') })
+erwarte('Titelzeilen: Titel und rote Wege mit Adresse und Linkbefund zuerst, erklärte danach', betroffeneZeilen(anzeige.v, (url) => (url.includes('crunchyroll') ? 'link-check: 200' : undefined)), [
+  'Grisaia: Phantom Trigger THE ANIMATION - Stargazer (120892) · Titel entfernt',
+  `K-On! (5680) · crunchyroll · Synchro-Beleg weg: ${CR}/de/series/GXJHM3N2E/k-on (link-check: 200)`,
+  `Saber Rider und die Star Sheriffs (2361) · primevideo · erklärt (hand-nein): ${alt.url} (Grund H)`,
+])
+const lod = p(eintrag({ geprueftAm: null }))
+erwarte('Titelzeile: abgelehntes Protokoll und Linkbefund stehen zusammen, ohne beides keine Klammer', [betroffeneZeilen(lod.v, () => 'link-check: 200')[0], betroffeneZeilen(lauf([saber(alt)], [saber({ ...alt, dub: false })]).v)[0]], [
+  `Record of Lodoss War (207) · crunchyroll · Synchro-Beleg weg: ${CR}/de/record-of-lodoss-war (Protokoll „keine Staffel im Katalog“ zählt nicht: ohne Prüfdatum; link-check: 200)`,
+  `Saber Rider und die Star Sheriffs (2361) · primevideo · Synchro-Urteil jetzt Nein: ${alt.url}`,
+])
 const schluessel = [...verlorenAus(k.v), ...verlorenAus(g.v)]
 erwarte('Rückkehr nur für Wege mit Ja und vorhandene Titel', wiederDa(schluessel, [kon, titel(7791, 'K-On!!', weg('crunchyroll', `${CR}/k-on`, { dub: undefined })), grisaia]), ['5680|crunchyroll|crunchyroll.com/series/gxjhm3n2e/k-on|', '120892|titel'])
 erwarte('Rückkehr: dieselbe Seite ohne Staffel zählt, eine andere Staffel nicht', [DP, `${DP}?s=2`].map((url) => wiederDa(['20931|adn|animationdigitalnetwork.com/de/video/347-death-parade|s=1'], [parade(url)]).length), [1, 0])

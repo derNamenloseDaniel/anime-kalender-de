@@ -168,7 +168,7 @@ try {
   // Zweiter Lauf in derselben Wurzel: der Eintrag steht schon in der vorigen Zeile, nichts Neues.
   const alle = starte(repoMit)
   assert.equal(alle.length, 3)
-  assert.deepEqual(alle[2].erklaert, [HINWEIS])
+  assert.equal(alle[2].erklaert, undefined, 'dieselbe Titeldatei wie zuletzt: auch ohne Git kein Hinweis')
   assert.equal(alle[2].auffaellig, undefined)
 } finally {
   rmSync(wegwerf, { recursive: true, force: true })

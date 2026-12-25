@@ -98,6 +98,7 @@ const bestand = [900031, 900032, 900033].map((id) => ({ id, slug: `t-${id}`, tit
 const termine = (omu?: 'omu') => [omuTermin('omu-a', 900031, '2026-11-12', omu), omuTermin('omu-b', 900032, '2026-12-09', omu), omuTermin('deutsch', 900033, '2026-12-09')]
 const bau = (releases: Release[], historie: NewsHistorie) =>
   baueNews(bestand, releases, [], [], historie, [], [], new Set(), [], []).flatMap((e) => e.meldungen.map((m) => ({ am: e.am, m })))
+const ENTFALLEN = 'Der Termin wurde zurückgezogen.'
 const vermerkVon = (liste: ReturnType<typeof bau>) => liste.map(({ am, m }) => `${m.release} ${am} ${m.zurueckgezogen?.grund ?? 'gilt'}`).sort()
 
 const frisch = vermerkVon(bau(termine('omu'), { zuerst: {} }))
@@ -111,6 +112,9 @@ pruefe(
   zurueck,
 )
 pruefe('dritter Bau: dieselbe Ausgabe', JSON.stringify(vermerkVon(bau(termine('omu'), gedaechtnis))) === JSON.stringify(zurueck))
+/* Ein widerlegter deutscher Termin behält seinen Grund, auch neben OmU-Terminen. */
+const ohneDeutsch = vermerkVon(bau([...termine('omu').slice(0, 2), { ...termine()[2]!, widerlegt: { gemeldet: true } } as unknown as Release], gedaechtnis))
+pruefe('widerlegter deutscher Termin: „zurückgezogen“, nicht „nur Originalton“', ohneDeutsch.includes(`deutsch 2026-12-09 ${ENTFALLEN}`), ohneDeutsch)
 
 
 /* „Nachgereicht“ unter alter Kennung neben der gültigen Ankündigung desselben Tages (25.12.2026, Black Clover). Durch `baueNews`, zwei Bauten. */

@@ -76,6 +76,11 @@ erwarte('Vorstaffel fehlt: keine Umrechnung', an([reihe(3, 1, 24), reihe(5, 3, 1
 erwarte('Vorstaffel ohne Folgenzahl: keine Umrechnung', an([reihe(3, 1, undefined), reihe(4, 2, 13)], [durch(15, 2)]), '3:15-15')
 erwarte('nur die Staffelnummer des Katalogs zählt, keine spätere', an([reihe(3, 1, 10), reihe(4, 2, 2), reihe(5, 3, 10)], [durch(14, 2)]), '3:14-14')
 
+erwarte('zwei Staffelnamen am selben Tag, beide Nummern passend: keine Umrechnung', an(clover, [durch(171, 2), durch(172, 1)]), '3:171-172')
+erwarte('eine Nummer hinter der Staffel reicht zum Nein', an(clover, [durch(183, 2), durch(184, 2)]), '3:183-184')
+erwarte('die Reihenfolge folgt der Staffelnummer, nicht der Kennung', an([reihe(9, 1, 170), reihe(2, 2, 13)], [durch(171, 2)]), '2:1-1')
+erwarte('eine Nummer aus der Vorstaffel trifft diese nicht', an(apotheke, [durch(30, 3)]), '7:30-30')
+
 /* Der Messbeleg liest weiter Crunchyrolls Nummer; `versatz` erreicht die Ausgabe nicht. */
 const roh = mkdtempSync(join(tmpdir(), 'n37-'))
 const item = (n: number) => ({ episode_number: n, season_title: 'Staffel 2', versions: [{ audio_locale: 'de-DE', guid: `G${n}` }] })

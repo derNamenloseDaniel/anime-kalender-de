@@ -52,7 +52,7 @@ export function durchgezaehlteStaffel(kandidaten: readonly Title[], staffel: num
   if (Array.from({ length: staffel - 1 }, (_, i) => i + 1).some((nr) => !serien.some((s) => s.nr === nr))) return undefined
   let versatz = 0
   for (const { t, nr } of serien) {
-    if (!t.episodes || nr > staffel) return undefined
+    if (!t.episodes) return undefined
     if (nr === staffel && nummern.every((n) => n > versatz && n <= versatz + t.episodes!)) return { titel: t, versatz }
     versatz += t.episodes
   }

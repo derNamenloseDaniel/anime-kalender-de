@@ -33,7 +33,7 @@ const QUELLEN_PR_AUSNAHMEN = ['daten-pr-mergen.sh']
 
 // `if node tools/<x>.mjs --festschreiben` in commit-data.sh ist ein Ratschen-Aufruf, der im Wegwerf-Repo bewusst ins Leere läuft;
 // kopiert, würde er dort Grenzdateien festschreiben. umfang-ketten.mjs kommt nur über umfang-pruefen.mjs (umfang-basis.mjs auch über shared-ungetestet.mjs, darum kopiert).
-const COMMIT_AUSNAHMEN = ['design-klassen.mjs', 'heute-utc.mjs', 'uhr-in-tests.mjs', 'umfang-pruefen.mjs', 'umfang-ketten.mjs', 'stumme-pfade.mjs']
+const COMMIT_AUSNAHMEN = ['design-klassen.mjs', 'heute-utc.mjs', 'uhr-in-tests.mjs', 'umfang-pruefen.mjs', 'umfang-ketten.mjs', 'stumme-pfade.mjs', 'eslint-datei-url-pfad.mjs'] // die Regel kommt nur über stumme-pfade.mjs
 
 // Kulissen-Konvention (N-578, PR 7237: anker-wache.test und werkzeug-flags.test kopierten die neu importierte Datei nicht mit, Kette zweimal rot):
 // Jeder Test, der Werkzeuge in ein Wegwerf-Verzeichnis kopiert, führt die Kopierliste als `const KOPIEN = [...]` oder `const DATEIEN = [...]` (Namen

@@ -1211,12 +1211,14 @@
   sources:
     - https://www.anime2you.de/news/340188/rezero-ab-sofort-bei-anime-on-demand/
 
-# Kabaneri of the Iron Fortress (Abruf 25.12.2026) — Anime2You 340184 (27.11.2019): „ab sofort die erste Episode mit deutscher Synchronisation auf Abruf an“
+# Kabaneri of the Iron Fortress (Abruf 25.12.2026) — Anime2You 340170 (25.11.2019), Programm am Mittwoch, 27.11.: „16:00 Uhr: Kabaneri of the Iron Fortress (Dub-Premiere!)“;
+# 340184 (27.11.2019): „bietet der VoD-Anbieter Anime on Demand ab sofort die erste Episode mit deutscher Synchronisation auf Abruf an“
 - anilistId: 21196
   title: 'Kabaneri of the Iron Fortress'
   von: '2019-11-27'
-  spaetestens: true
+  publisher: 'Anime on Demand'
   sources:
+    - https://www.anime2you.de/news/340170/aod-programm-das-erwartet-euch-vom-25-november-bis-1-dezember/
     - https://www.anime2you.de/news/340184/kabaneri-of-the-iron-fortress-ab-sofort-bei-anime-on-demand/
 
 # Persona 5 the Animation (Abruf 25.12.2026) — Anime2You 334408 (07.11.2019): „Ab sofort bietet der VoD-Anbieter die ersten sieben Episoden … mit deutscher Synchronisation auf Abruf an.“
@@ -1475,3 +1477,131 @@
   sources:
     - https://www.anime2you.de/news/261198/crunchyroll-drei-serien-ab-sofort-auf-deutsch-verfuegbar/
 
+# ---- Disc-Listen ohne Band 1 (25.12.2026): frühere deutsche Fassung bei Anime2You belegt.
+# Boruto (Abruf 25.12.2026) — Anime2You 338366 (21.11.2019): „KSM Anime brachte das erste DVD- und Blu-ray-Volume am 7. November in den Handel. Dieses beinhaltet die ersten 15 Episoden mit deutscher und japanischer Sprachausgabe.“
+- anilistId: 97938
+  title: 'Boruto: Naruto Next Generations'
+  von: '2019-11-07'
+  publisher: 'KSM Anime'
+  sources:
+    - https://www.anime2you.de/news/338366/boruto-naruto-next-generations-details-zum-naechsten-ending/
+
+# Black Clover (Abruf 25.12.2026) — Anime2You 281017 (10.05.2019): „Ende des Monats setzt KAZÉ den deutschen Disc-Release von »Black Clover« mit dem zweiten Volume fort.“
+# Der Tag ist der der Meldung, nicht der von Band 1: Band 1 war da schon erschienen.
+- anilistId: 97940
+  title: 'Black Clover'
+  von: '2019-05-10'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/281017/black-clover-cover-des-dritten-volume-enthuellt/
+
+# The Case Study of Vanitas Teil 2 (Abruf 25.12.2026) — Anime2You 540949 (20.01.2022, angekündigt, WAKANIM): „Der Simuldub startet am 28. Januar 2022 um 17:30 Uhr.“
+- anilistId: 135136
+  title: 'The Case Study of Vanitas – Teil 2'
+  von: '2022-01-28'
+  publisher: 'WAKANIM'
+  sources:
+    - https://www.anime2you.de/news/540949/wakanim-simuldubs-winter-2022/
+
+# Spy × Family Cour 2 (Abruf 25.12.2026) — Anime2You 717366 (14.09.2023): „Die erste »Spy x Family«-Staffel umfasst 24 Episoden, die in zwei Parts von April bis Dezember 2022 in Japan zu sehen waren. Der Streaming-Dienst Crunchyroll bietet diese mit deutscher Synchronisation“
+- anilistId: 142838
+  title: 'Spy × Family (Cour 2)'
+  von: '2023-09-14'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/717366/spy-x-family-staffel-2-termin/
+
+# Dead Mount Death Play Cour 2 (Abruf 25.12.2026) — Anime2You 732737 (31.10.2023): „Bei den neuen Dub-Upgrades handelt es sich um die jeweils erste Episode der Harem-Serie »The 100 Girlfriends Who Really, Really, Really, Really, Really Love You«, des zweiten Parts von »Dead Mount Death Play«“
+- anilistId: 162803
+  title: 'Dead Mount Death Play (Cour 2)'
+  von: '2023-10-31'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/732737/sieben-dub-upgrades-crunchyroll/
+
+# The Ancient Magus’ Bride Staffel 2 Cour 2 (Abruf 25.12.2026) — Anime2You 732737 (31.10.2023): „»The Ancient Magus‘ Bride Season 2 Part 2« – Episode 1 (Dub)“
+- anilistId: 166452
+  title: 'The Ancient Magus’ Bride Staffel 2 (Cour 2)'
+  von: '2023-10-31'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/732737/sieben-dub-upgrades-crunchyroll/
+
+# KonoSuba 3 Bonus Stage (Abruf 25.12.2026) — Anime2You 881366 (14.03.2025, angekündigt, Kino): „Ein deutscher Kinostart der OVA zur dritten Staffel, welche den Titel »KonoSuba 3: Bonus Stage« trägt, ist für den 22. und 23. März 2025 mit deutscher Synchronisation geplant.“
+- anilistId: 181244
+  title: 'KonoSuba: God’s Blessing on This Wonderful World! 3 - Bonus Stage'
+  von: '2025-03-22'
+  publisher: 'AniMoon Publishing GmbH'
+  sources:
+    - https://www.anime2you.de/news/881366/konosuba-erhaelt-anime-fortsetzung/
+
+# Sakamoto Days Teil 2 (Abruf 25.12.2026) — Anime2You 918248 (15.07.2025, Netflix): „Die erste Episode (#13) des zweiten Parts von »Sakamoto Days« steht ab sofort mit deutscher Vertonung sowie auf Japanisch mit Untertiteln bei Netflix auf Abruf zur Verfügung.“
+- anilistId: 184237
+  title: 'Sakamoto Days: Teil 2'
+  von: '2025-07-15'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/918248/netflix-weathering-with-you-und-mehr/
+
+# Dr. Stone: Science Future Cour 2 (Abruf 25.12.2026) — Anime2You 916563 (11.07.2025, Crunchyroll): „Die erste Episode des zweiten Parts von »Dr. STONE: Science Future« (Episode 13) kann ab sofort mit deutscher Synchronisation bei Crunchyroll gestreamt werden.“
+- anilistId: 189117
+  title: 'Dr. Stone: Science Future - Cour 2'
+  von: '2025-07-11'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/916563/crunchyroll-log-horizon-synchro-und-mehr/
+
+# The Dungeon of Black Company (Abruf 25.12.2026) — Anime2You 496375 (Freitag, 23.07.2021): „steht die erste Episode ab sofort für Abonnenten auf Deutsch zur Verfügung. … erscheint fortan jeden Freitag um 16:00 Uhr für VIP-Mitglieder auf WAKANIM.“
+- anilistId: 120608
+  title: 'The Dungeon of Black Company'
+  von: '2021-07-23'
+  publisher: 'WAKANIM'
+  sources:
+    - https://www.anime2you.de/news/496375/dungeon-of-black-company-auf-deutsch/
+
+# Das letzte Einhorn (Abruf 25.12.2026) — Wikipedia, „Das letzte Einhorn (Zeichentrickfilm)“: „Erstaufführung in Deutschland war der 21. Oktober 1983.“
+# Synchronisation: Berliner Synchron, Dialogregie Joachim Kunzendorf. Eigener Titel (data/eigene-titel.yaml, nr 4), aniSearch führt ihn nicht.
+- anilistId: 5000004
+  title: 'Das letzte Einhorn'
+  von: '1983-10-21'
+  sources:
+    - https://de.wikipedia.org/wiki/Das_letzte_Einhorn_(Zeichentrickfilm)
+
+# Mushoku Tensei: Jobless Reincarnation Staffel 2 (Abruf 25.12.2026) — Anime2You 710745 (28.08.2023): „Die jeweils ersten Folgen von »Demon Slayer: Entertainment District Arc« und der zweiten Staffel von »Mushoku Tensei« sind ab sofort auf Deutsch bei Crunchyroll verfügbar.“
+- anilistId: 146065
+  title: 'Mushoku Tensei: Jobless Reincarnation'
+  von: '2023-08-28'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/710745/crunchyroll-drei-dub-zwei-sub-upgrades/
+
+# My Instant Death Ability Is So Overpowered (Abruf 25.12.2026) — Anime2You 861897 (01.01.2025, angekündigt, ADN): „Die Fantasy-Serie »My Instant Death Ability is Overpowered« wird am 24. Januar 2025 um die deutsche Synchronisation bei ADN erweitert.“
+- anilistId: 158028
+  title: 'My Instant Death Ability Is So Overpowered, No One in This Other World Stands a Chance Against Me!'
+  von: '2025-01-24'
+  publisher: 'ADN'
+  sources:
+    - https://www.anime2you.de/news/861897/adn-neuzugaenge-im-januar-2025/
+
+# Schwarzesmarken und Yamada-kun & the 7 Witches (Abruf 25.12.2026) — Anime2You 187098 (02.01.2018): „Seit einiger Zeit bietet Crunchyroll die Anime-Serien »Rokka: Braves of the Six Flowers«, »Schwarzes Marken« und »Yamada-kun and the Seven Witches« mit deutscher Sprachfassung auf Abruf an.“
+- anilistId: 21201
+  title: 'Schwarzesmarken'
+  von: '2018-01-02'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/187098/crunchyroll-kompletter-sprechercast-zu-allen-drei-dub-titeln/
+# Yamada-kun & the 7 Witches (Abruf 25.12.2026) — derselbe Artikel.
+- anilistId: 20966
+  title: 'Yamada-kun & the 7 Witches'
+  von: '2018-01-02'
+  spaetestens: true
+  sources:
+    - https://www.anime2you.de/news/187098/crunchyroll-kompletter-sprechercast-zu-allen-drei-dub-titeln/
+
+# Die Schleim-Tagebücher (Abruf 25.12.2026) — Anime2You 501409 (17.08.2021, angekündigt): „Der Spin-off-Anime »The Slime Diaries« […] erscheint ab dem 17. September 2021 wöchentlich auf Deutsch.“
+- anilistId: 116741
+  title: 'Die Schleim-Tagebücher'
+  von: '2021-09-17'
+  publisher: 'Crunchyroll'
+  sources:
+    - https://www.anime2you.de/news/501409/crunchyroll-sommer-2021-express-dubs-termine/

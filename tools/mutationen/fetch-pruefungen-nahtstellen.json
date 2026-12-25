@@ -27,7 +27,7 @@
   },
   {
     "name": "Abholer: Anbieterstruktur nicht gemerkt",
-    "aenderungen": [{ "datei": "pipeline/fetch-pruefungen.ts", "suche": "merkeAnbieterStruktur({ p, anbieterStaffeln, anbieterStruktur, heute, gruppe })", "ersetze": "void 0" }],
+    "aenderungen": [{ "datei": "pipeline/fetch-pruefungen.ts", "suche": "merkeAnbieterStruktur({ p, anbieterStaffeln: eigene, anbieterStruktur, heute, gruppe })", "ersetze": "void 0" }],
     "tests": ["npx tsx pipeline/check-fetch-pruefungen-nahtstellen.ts", "npx tsx pipeline/check-fetch-pruefungen-bausteine.ts"]
   },
   {

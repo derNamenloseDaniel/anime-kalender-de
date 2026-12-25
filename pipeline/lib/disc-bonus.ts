@@ -105,3 +105,15 @@ export function discBonusAnwenden(titles: Map<number, Title>): { belegt: number;
   }
   return { belegt: n, nebenbei: verworfen.flatMap((aid) => nachAid.get(aid)?.id ?? []) }
 }
+
+/** aniSearchs Zusätze an Ausgaben ohne deutschen Ton: Original mit Untertiteln, Original ohne Untertitel, australische Ausgabe. */
+const OHNE_DEUTSCH = /\((?:OmU|OwS|AU)\)/
+
+/**
+ * Trägt die Ausgabe deutschen Ton? Die Artikelseite nennt die Tonspuren; kennt das Archiv sie nicht, entscheidet der Zusatz im Namen (Ghost in the
+ * Shell: SAC_2045 Staffel 2: „Collector’s Edition (OwS)“ vom 04.08.2025 galt als deutscher Start, Netflix hat sie seit 2022 auf Deutsch).
+ */
+export function hatDeutschenTon(a: { edition: string; url?: string }, artikel: Readonly<Record<string, Pick<Artikel, 'audio'>>>): boolean {
+  const ton = artikel[/\/article\/(\d+)/.exec(a.url ?? '')?.[1] ?? '']?.audio
+  return ton?.length ? hatDeutscheTonspur(ton) : !OHNE_DEUTSCH.test(a.edition)
+}

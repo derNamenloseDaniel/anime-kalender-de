@@ -30,13 +30,15 @@ export const dubMarke = (b: Pick<BelegBestand, 'anisearchDubs' | 'anisearchDubId
 
 /**
  * DD-24 des Daten-Detektivs (B-01): ein Titel im Hauptbestand, für den nichts eine deutsche Synchro belegt. Ein Beleg ist ein Stream mit
- * `dub: true`, ein Termin, eine Erstausgabe, ein Weg (`watchLinks`), eine Ankündigung, eine westliche Herkunft, ein Handbeleg oder
- * aniSearchs Marke `d` (vertont) und `c` (abgebrochen); `p` (geplant) ist keiner.
+ * `dub: true`, ein Termin, eine Erstausgabe, ein Weg (`watchLinks`), eine Ankündigung (auch `synchroAnkuendigung`: Der Anbieter nennt die Synchro, aber
+ * keinen Tag), eine westliche Herkunft, ein Handbeleg oder aniSearchs Marke `d` (vertont) und `c` (abgebrochen); `p` (geplant) ist keiner.
+ * Bis 25.12.2026 fehlte `synchroAnkuendigung`: Ein solcher Titel verlässt den Toggle am Tag seines japanischen Starts, und die Bestandswache hätte ab dem
+ * 05.01.2027 jeden Bau angehalten (MARRIAGETOXIN Staffel 2, bis zum 14.01. vier weitere aus Crunchyrolls Winterliste).
  */
 export function ohneJedenBeleg(b: BelegBestand): BelegMessung {
   const mitRelease = new Set(b.releases.map((r) => r.titleId))
   const treffer = b.titles
-    .filter((t) => !t.streams.some((s) => s.dub === true) && !mitRelease.has(t.id) && !t.deErstausgabe && !t.watchLinks?.length && !t.ankuendigung && !t.westlich && !b.synchroVonHand.has(t.id) && !['d', 'c'].includes(dubMarke(b, t) ?? ''))
+    .filter((t) => !t.streams.some((s) => s.dub === true) && !mitRelease.has(t.id) && !t.deErstausgabe && !t.watchLinks?.length && !t.ankuendigung && !t.synchroAnkuendigung && !t.westlich && !b.synchroVonHand.has(t.id) && !['d', 'c'].includes(dubMarke(b, t) ?? ''))
     .map((t) => ({ titel: t, marke: dubMarke(b, t) }))
   return { geprueft: b.titles.length, treffer }
 }

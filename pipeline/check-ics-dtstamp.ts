@@ -1,6 +1,6 @@
 /**
  * Zusicherung: DTSTAMP der Abo-Feeds folgt der Erzeugungszeit des Baus (`meta.generatedAt`), nicht einem festen Datum
- * (B7, 03.12.2026). Der echte Aufrufer `schreibeAboFeeds` läuft gegen eine Wegwerf-Wurzel (AK_ROOT); keine echte Uhr.
+ * (B7, 03.12.2026). Dazu die Titel-Links des News-Feeds (25.12.2026): eigene Kennung wie in den Abo-Feeds. Der echte Aufrufer `schreibeAboFeeds` läuft gegen eine Wegwerf-Wurzel (AK_ROOT); keine echte Uhr.
  * Aufruf: `npx tsx pipeline/check-ics-dtstamp.ts`
  */
 import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync, symlinkSync } from 'node:fs'
@@ -44,6 +44,13 @@ pruefe('Plattform-Feeds (Crunchyroll 2, Netflix 1) tragen ihn auch', traegt(a.cr
 pruefe('Genre-Feed trägt ihn auch', traegt(a.genre, 3, '20990101T083015Z'), a.genre)
 const b = baue('2099-01-02T19:45:00.000Z')
 pruefe('späterer Bau: DTSTAMP folgt in allen Feeds mit', [b.all, b.cr, b.nf, b.genre].every((z) => z!.every((s) => s === 'DTSTAMP:20990102T194500Z')), b)
+
+const meldung = (titelId: number) => ({ am: '2099-01-01', titelId, titel: 'Titel', slug: 't', meldungen: [{ art: 'kino', platform: 'kino', datum: '2099-02-01' }] })
+schreibeAboFeeds({ newsFuerRss: [meldung(101), meldung(103)] as never, events: [], platforms: [], allTitles: [], genres: [], meta: { generatedAt: '2099-01-01T00:00:00.000Z' } as unknown as DataMeta, keywords: [] })
+const rss = readFileSync(join(process.env.AK_ROOT!, 'public/data/feeds/news.xml'), 'utf8')
+const links = [...rss.matchAll(/<link>[^<]*[?]t=(\d+)<\/link>/g)].map((m) => Number(m[1]))
+pruefe('news.xml: die Links nennen die eigene Kennung (101 → 1, 103 → 3)', links.join() === '1,3', links)
+pruefe('news.xml: die guid bleibt (sonst zeigen Feedreader alles neu)', rss.includes('>2099-01-01-101</guid>') && rss.includes('>2099-01-01-103</guid>'), rss.match(/<guid[^<]*<\/guid>/g))
 
 rmSync(wurzel, { recursive: true, force: true })
 console.log(verletzt ? `\n${verletzt} Zusicherung(en) verletzt.` : 'ICS-DTSTAMP: folgt dem Bauzeitpunkt.')

@@ -10,6 +10,7 @@ import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import type { Release, StreamLink, Title } from '../shared/types.ts'
+import { festeUhr } from '../tools/feste-uhr.ts'
 import { deutscheFolgen } from './bau/folgen-dateien.ts'
 import { hoechsteFolgeJeAnbieter } from './bau/folgen-erschienen-je-weg.ts'
 
@@ -23,7 +24,7 @@ function pruefe(name: string, ok: boolean, ist?: unknown): void {
 const text = (b: [number, number][]) => b.map(([a, c]) => `${a}-${c}`).join(',')
 const titel = (streams: StreamLink[], extra: Partial<Title> = {}) => ({ id: 900001, jpYear: 2026, streams, ...extra }) as unknown as Title
 const rtl: StreamLink = { platform: 'rtlplus', url: 'https://plus.rtl.de/beyblade-x-p_9519', dub: true, zugang: 'abo' }
-const weg = (releases: Release[], heute: string) => hoechsteFolgeJeAnbieter(releases, heute)
+const weg = (releases: Release[], heute: string, uhr = new Date(`${heute}T23:59:59Z`)) => hoechsteFolgeJeAnbieter(releases, heute, uhr)
 
 // Wörtlich aus public/data/releases.json (Stand 26.10.2026), ohne Quellen: Folge 102 fehlt in `observed`, Folge 122 am 23.10.
 const observed: Record<string, string> = {}
@@ -89,9 +90,43 @@ pruefe('Zwei Pläne, der ältere höher: der höhere zählt', weg([wochen('netfl
 pruefe('Zwei Anbieter im selben Titel: Komplettdrop deckt voll, Plan nur sein Stück', text(deutscheFolgen(titel([netflix, rtl]), undefined, '2026-10-26', 12, weg([wochen('rtlplus', '2026-10-04', 12)], '2026-10-26'))) === '1-12')
 pruefe('Kein nicht-TV-Plan, nur Disc: nichts', weg([{ ...drop, releaseType: 'disc' } as Release], '2026-10-26').size === 0)
 
+console.log('\nDeutsche Folgen: ein Termin von heute zählt erst, wenn auch Kasten und Pille ihn zählen')
+/** Stand der Pläne zur Uhr `uhr` mit Bautag `tag` — die Uhr ist gestellt, sonst hinge der Fall am Lauftag. */
+const zurUhr = (releases: Release[], uhr: string, tag = uhr.slice(0, 10)) => {
+  const zurueck = festeUhr(uhr)
+  try {
+    return weg(releases, tag, new Date(uhr))
+  } finally {
+    zurueck()
+  }
+}
+/* Devils’ Crest (25.12.2026): Folge 9 am 25.12. ohne Uhrzeit, gebaut um 05:12 Berlin; der zweite Plan mit 17:00 Uhr. */
+const ohneUhr = wochen('primevideo', '2026-10-30', 24)
+const mitUhr = wochen('netflix', '2026-10-30', 24, { time: '17:00' })
+const frueh = zurUhr([ohneUhr, mitUhr], '2026-12-25T05:12:00+01:00')
+pruefe('ohne Uhrzeit, früh am Sendetag: 8 statt 9', frueh.get('primevideo') === 8, frueh.get('primevideo'))
+pruefe('mit Uhrzeit 17:00, früh am Sendetag: 8', frueh.get('netflix') === 8, frueh.get('netflix'))
+const abend = zurUhr([ohneUhr, mitUhr], '2026-12-25T17:00:00+01:00')
+pruefe('ohne Uhrzeit, 17:00: noch 8', abend.get('primevideo') === 8, abend.get('primevideo'))
+pruefe('mit Uhrzeit, ab 17:00: 9', abend.get('netflix') === 9, abend.get('netflix'))
+pruefe('ohne Uhrzeit ab 23:59: 9', zurUhr([ohneUhr], '2026-12-25T23:59:00+01:00').get('primevideo') === 9)
+pruefe('Uhr nach dem Bautag: der Bautag bleibt die Grenze (18.12.: 8)', zurUhr([ohneUhr], '2026-12-30T12:00:00+01:00', '2026-12-18').get('primevideo') === 8)
+/* Ein Zeitpunkt je Lauf: Es zählt der übergebene, nicht die Uhr beim Rechnen des Titels. */
+const spaeter = festeUhr('2026-12-25T17:05:00+01:00')
+const uebergeben = weg([mitUhr], '2026-12-25', new Date('2026-12-25T16:55:00+01:00')).get('netflix')
+spaeter()
+pruefe('übergebene Uhr 16:55, inzwischen 17:05: 8', uebergeben === 8, uebergeben)
+/* Verlässlicher Takt ohne Sichtung: Kasten und Pille zählen die fällige Folge mit (`zaehltAlsDa`), die Liste auch. */
+const takt = wochen('crunchyroll', '2026-10-30', 12, { time: '17:00', estimated: false, observed: { 1: '2026-10-30', 2: '2026-11-06', 3: '2026-11-13', 4: '2026-11-20' } })
+const faellig = zurUhr([takt], '2026-11-27T18:00:00+01:00')
+pruefe('fällige Folge 5 bei verlässlichem Takt zählt mit', faellig.get('crunchyroll') === 5, faellig.get('crunchyroll'))
+const unsicher = wochen('crunchyroll', '2026-10-30', 12, { time: '17:00', observed: { 1: '2026-10-30' } })
+const offen = zurUhr([unsicher], '2026-11-06T18:00:00+01:00')
+pruefe('fällige Folge 2 ohne verlässlichen Takt zählt nicht', offen.get('crunchyroll') === 1, offen.get('crunchyroll'))
+
 console.log('\nDeutsche Folgen: der Bau reicht die Pläne durch (Kulisse)')
 /** Startet den Lauf in der Kulisse (`AK_ROOT`) und liest die `de`-Zeile; ein Fehlschlag des Kindprozesses ist ein Fehler des Falls. */
-function lauf(wurzel: string, art: 'mit' | 'ohne' | 'zukunft' | 'mehrere' | 'zusatz'): string {
+function lauf(wurzel: string, art: 'mit' | 'ohne' | 'zukunft' | 'mehrere' | 'zusatz' | 'uhr'): string {
   const wurzelRepo = join(import.meta.dirname, '..')
   const tsx = createRequire(join(wurzelRepo, 'package.json')).resolve('tsx/cli')
   const r = spawnSync(process.execPath, [tsx, join(wurzelRepo, 'pipeline/lib/kulisse-folgen-erschienen.ts'), art], {
@@ -108,8 +143,8 @@ function kulisse(): void {
   try {
     for (const d of ['data', 'data/cache', 'public/data']) mkdirSync(join(wurzel, d), { recursive: true })
     const folgen = Array.from({ length: 40 }, (_, i) => ({ nr: i + 1, de: `Folge ${i + 1}`, datum: '2020-01-01' }))
-    writeFileSync(join(wurzel, 'data/anisearch-folgen.json'), JSON.stringify({ 777: { folgen } }))
-    writeFileSync(join(wurzel, 'data/anisearch.json'), JSON.stringify({ 900001: { anisearchId: 777 } }))
+    writeFileSync(join(wurzel, 'data/anisearch-folgen.json'), JSON.stringify(Object.fromEntries(Array.from({ length: 30 }, (_, i) => [777 + i, { folgen }]))))
+    writeFileSync(join(wurzel, 'data/anisearch.json'), JSON.stringify(Object.fromEntries(Array.from({ length: 30 }, (_, i) => [900001 + i, { anisearchId: 777 + i }]))))
     writeFileSync(join(wurzel, 'data/folgen-hinweise.yaml'), '[]\n')
     /* Beim Laden liest `bau/grundlagen.ts` diese Handdatei; leer genügt. */
     writeFileSync(join(wurzel, 'data/kino-ankuendigungen.yaml'), '[]\n')
@@ -121,6 +156,8 @@ function kulisse(): void {
     pruefe('Bau: Plan startet erst 2999 — noch nichts deutsch', zukunft === '[]', zukunft)
     const mehrere = lauf(wurzel, 'mehrere')
     pruefe('Bau: Pläne zweier Anbieter am selben Titel — Netflix-Plan zählt trotz Crunchyroll-Plan danach', mehrere === '[[1,20]]', mehrere)
+    const uhr = lauf(wurzel, 'uhr')
+    pruefe('Bau: Folge 9 läuft während des Laufs an — alle 30 Titel zählen zum selben Zeitpunkt', uhr === '[[[1,8]]]', uhr)
     const zusatz = lauf(wurzel, 'zusatz')
     pruefe('Bau: `schreibeZusatzdateien` reicht die Releases an die Folgendatei durch — deutsch 1-20', zusatz === '[[1,20]]', zusatz)
   } finally {

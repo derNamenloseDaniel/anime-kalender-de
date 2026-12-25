@@ -188,6 +188,9 @@ pipeline/check-cartoon-belege-bau.ts
 pipeline/check-cartoon-handliste-lauf.ts
 pipeline/check-cartoon-handliste.ts
 pipeline/check-cartoon-jw-wege-bau.ts
+pipeline/check-cartoon-kandidaten.ts
+pipeline/check-cartoon-lauf.ts
+pipeline/check-cartoon-luecke.ts
 pipeline/check-cartoon-pruefregeln.ts
 pipeline/check-cartoon-reihen-lauf.ts
 pipeline/check-cartoon-reihen.ts
@@ -254,6 +257,7 @@ pipeline/check-cr-teildeutsch.ts
 pipeline/check-cr-geplante-staffel.ts
 pipeline/check-cr-teilseiten-bestand-kulisse.ts
 pipeline/check-cr-teilseiten.ts
+pipeline/check-cr-spaetester-termin.ts
 pipeline/check-cr-termine-neu.ts
 pipeline/check-cr-termine-laufend.ts
 pipeline/check-cr-us-nein-adresse.ts
@@ -377,6 +381,7 @@ pipeline/check-folge-ueber-titel.ts
 pipeline/check-folge-zwoelf-hinweis.ts
 pipeline/check-folgenzahl-anilist-bau.ts
 pipeline/check-folgen-beim-anbieter.ts
+pipeline/check-folgen-buendel.ts
 pipeline/check-folgen-datum.ts
 pipeline/check-folgen-erschienen-je-weg.ts
 pipeline/check-folgen-fremde-adressen-lauf.ts
@@ -475,6 +480,7 @@ pipeline/check-interne-angaben.ts
 pipeline/check-invarianten-bestand-lauf.ts
 pipeline/check-invarianten.ts
 pipeline/check-ja-hat-weg.ts
+pipeline/check-jahr-ohne-angabe.ts
 pipeline/check-joyn-ablauf.ts
 pipeline/check-joyn-block-wache.ts
 pipeline/check-joyn-danach.ts
@@ -549,6 +555,7 @@ pipeline/check-kapitel-katalog.ts
 pipeline/check-kapitel-shop-wege.ts
 pipeline/check-kasten-hinweis.ts
 pipeline/check-katalog-eingefroren.ts
+pipeline/check-katalog-jahrgang.ts
 pipeline/check-katalog-release.ts
 pipeline/check-katalogstart-kasten.ts
 pipeline/check-katalogstart-tag.ts
@@ -654,6 +661,8 @@ pipeline/check-nein-wiedervorlage-lesen.ts
 pipeline/check-nein-wiedervorlage.ts
 pipeline/check-netflix-404-gate.ts
 pipeline/check-netflix-fremde-meldung-lauf.ts
+pipeline/check-netflix-ohne-staffel-lauf.ts
+pipeline/check-netflix-ohne-staffel.ts
 pipeline/check-netflix-fremde-meldung.ts
 pipeline/check-netflix-quellen.ts
 pipeline/check-netflix-staffel-ablauf.ts
@@ -725,6 +734,7 @@ pipeline/check-panel-titel-nachgeladen.ts
 pipeline/check-paramount.ts
 pipeline/check-patchnotes-fassung.ts
 pipeline/check-patchnotes-historie.ts
+pipeline/check-patchnotes-links.ts
 pipeline/check-patchnotes-render.ts
 pipeline/check-patchnotes-stempel-flach.ts
 pipeline/check-patchnotes-stempel-regel.ts
@@ -990,6 +1000,7 @@ pipeline/check-tmdb-poster-ohne-lauf.ts
 pipeline/check-tmdb-reihenfremd.ts
 pipeline/check-tmdb-staffel-wahl.ts
 pipeline/check-tmdb-staffel0-eigene-lauf.ts
+pipeline/check-titel-link.ts
 pipeline/check-tmdb-staffel0-liste.ts
 pipeline/check-tmdb-staffel0.ts
 pipeline/check-tmdb-suche.ts
@@ -1075,6 +1086,7 @@ pipeline/check-wikipedia-sprecher-sammeln.ts
 pipeline/check-wikipedia-sprecher.ts
 pipeline/check-woche-beleg.ts
 pipeline/check-woche-groesse.ts
+pipeline/check-woche-jahreswechsel.ts
 pipeline/check-woche-neue-serien.ts
 pipeline/check-woche-vorfaelle.ts
 pipeline/check-wochen-datei.ts
@@ -1219,6 +1231,7 @@ pipeline/check-prime-uebersicht.ts
 tools/wissen-kopf.mjs
 pipeline/check-weg-adresse-aus-jw.ts
 pipeline/check-verpasst-anteil.ts
+pipeline/check-verpasst-balken.ts
 pipeline/check-verpasst-ohne-uhrzeit.ts
 pipeline/check-og-kennung.ts
 pipeline/check-katalog-ohne-weg.ts
@@ -1320,4 +1333,9 @@ pipeline/check-bestand-verluste.ts
 pipeline/check-wege-gewollt-entfernt.ts
 pipeline/check-abruf-sperre.ts
 pipeline/check-beleg-geprueft.ts
+pipeline/check-adn-staffel-aus-folge.ts
+pipeline/check-frueher-deutsch.ts
+pipeline/check-frist-datum.ts
+pipeline/check-weg-folgen-seit.ts
+pipeline/check-news-karte-zurueckgezogen.ts
 pipeline/check-folgentitel-wikipedia.ts

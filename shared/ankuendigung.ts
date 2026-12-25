@@ -92,11 +92,11 @@ export const synchroOhneTagZeile = (a: SynchroAnkuendigung): string => [a.anbiet
 export const synchroOhneTagWas = (a: { anbieter?: string; zeitraum?: string }): string => [`bei ${a.anbieter}`, a.zeitraum].filter(Boolean).join(', ')
 
 /**
- * Der widerlegte deutsche Termin eines Titels: ein widerlegter Release und kein einziges Ereignis (Wochenprogramm führt nur die
- * Originalfassung). Widerlegt ist der Termin, nicht die Synchro-Ankündigung — Panel und Kachel fragen hier.
+ * Der widerlegte deutsche Termin: widerlegter Release, kein Ereignis. Widerlegt ist der Termin, nicht die Synchro-Ankündigung; Panel
+ * und Kachel fragen hier. Eine stille JustWatch-Widerlegung zählt nicht (25.12.2026, Irregular): der Anbieter hat nichts widerlegt.
  */
 export const widerlegterTermin = (releases: Release[], anzahlEreignisse: number): NonNullable<Release['widerlegt']> | undefined =>
-  anzahlEreignisse > 0 ? undefined : releases.find((r) => r.widerlegt)?.widerlegt
+  anzahlEreignisse > 0 ? undefined : releases.find((r) => r.widerlegt && !stillLautJustWatch(r.widerlegt))?.widerlegt
 
 /**
  * Die Ankündigung, die im Panel die Karte „Termin offen“ trägt (statt Nebenzeile des Kastens und Anbieter-Pille): Simulcast mit angekündigter
@@ -129,4 +129,9 @@ export function ankuendigungZeile(a: Ankuendigung, T: Uebersetze): string {
     PLATFORMS[a.platform]?.name ?? a.platform,
     T(a.synchro === 'angekuendigt' ? 'antwort.synchroTerminOffen' : 'antwort.synchroOffen'),
   ].join(' · ')
+}
+
+/** Die zweite Quelle (JustWatch) hat still widersprochen, gemeldet war nichts (`faellig-bestaetigung.ts`). */
+function stillLautJustWatch(w: NonNullable<Release['widerlegt']>): boolean {
+  return !w.gemeldet && Boolean(w.quelle?.startsWith('https://www.justwatch.com/'))
 }

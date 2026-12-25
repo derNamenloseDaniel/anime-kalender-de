@@ -2,13 +2,14 @@ import yaml from 'js-yaml'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { ladeAdnStaffelzuordnung } from '../lib/adn-staffelzuordnung.ts'
-import { adnAdresseSchaerfen } from '../lib/adn-sprachen.ts'
+import { type AdnArchiv, adnAdresseSchaerfen, staffelDerFolge } from '../lib/adn-sprachen.ts'
 import { log, ROOT, warn } from '../lib/util.ts'
 import { type AdnData } from '../lib/adn.ts'
 import { type Release, type Title } from '../../shared/types.ts'
 
-export function staffelnAusAdnSlugs({ releases }: {
+export function staffelnAusAdnSlugs({ releases, adnArchiv }: {
   releases: Release[]
+  adnArchiv: AdnArchiv
 }) {
   /**
    * **Die Staffel steht im Release-Slug — und sie entscheidet das Urteil.**
@@ -26,13 +27,17 @@ export function staffelnAusAdnSlugs({ releases }: {
    * Gemessen am 06.09.2026: 25 weitere Verweise bekommen so ein Ja. Übrig
    * bleiben acht, deren Serie gemischt ist und zu denen kein ADN-Release
    * existiert — dort sagt niemand, welche Staffel gemeint ist.
+   *
+   * **Die Staffel der verlinkten Folge schlägt den Slug** (25.12.2026, Dan Da Dan Staffel 2): ADN führt beide Staffeln unter einer Kennung
+   * (`dandadan_tv`), der Block umfasst sie also beide und trägt die Nummer der ersten. Der Slug `adn-1160-s1-20241003-185660` bleibt, er ist
+   * eine Adresse; der Verweis führte damit aber auf `?s=1`.
    */
   const ausRelease = new Map<number, { show: number; staffel?: string } | null>()
   for (const release of releases) {
     if (release.platform !== 'adn') continue
     const teile = /^adn-(\d+)(?:-s(\d+))?/.exec(release.slug)
     if (!teile) continue
-    const jetzt = { show: Number(teile[1]), staffel: teile[2] }
+    const jetzt = { show: Number(teile[1]), staffel: teile[2] && (staffelDerFolge(adnArchiv, release.platformUrl) ?? teile[2]) }
     const bisher = ausRelease.get(release.titleId)
     if (bisher === undefined) ausRelease.set(release.titleId, jetzt)
     else if (bisher && (bisher.show !== jetzt.show || bisher.staffel !== jetzt.staffel)) {
@@ -69,8 +74,9 @@ export function ladeAdnAdressen() {
   return { adnAdressen }
 }
 
-export function schaerfeAdnAdressen({ adnKatalog, releases, titles, adnVerweiseErgaenzt }: {
+export function schaerfeAdnAdressen({ adnKatalog, adnArchiv, releases, titles, adnVerweiseErgaenzt }: {
   adnKatalog: AdnData
+  adnArchiv: AdnArchiv
   releases: Release[]
   titles: Map<number, Title>
   adnVerweiseErgaenzt: number
@@ -124,7 +130,7 @@ export function schaerfeAdnAdressen({ adnKatalog, releases, titles, adnVerweiseE
     for (const s of adnKatalog.shows) {
       if (s.titleId && !katalogKennung.has(s.titleId)) katalogKennung.set(s.titleId, s.showId)
     }
-    const { ausRelease } = staffelnAusAdnSlugs({ releases })
+    const { ausRelease } = staffelnAusAdnSlugs({ releases, adnArchiv })
     let berichtigt = 0
     for (const title of titles.values()) {
       for (const stream of title.streams) {

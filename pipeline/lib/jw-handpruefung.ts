@@ -17,6 +17,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { ROOT } from './util.ts'
+import { akKarte, titelVerweis } from './titel-link.ts'
 
 export const FRISCH_TAGE = 28
 /** Ab diesem Tag fragt der Lauf alle Titel; Einträge davor tragen kein `erstAm`. */
@@ -77,10 +78,11 @@ export function handpruefungSchreiben(
     '| Titel | Anbieter | Folgerung | Link | JustWatch | seit |',
     '|---|---|---|---|---|---|',
   ]
+  const karte = akKarte()
   for (const [q, liste] of Object.entries(bisher)) {
     for (const f of liste) {
       zeilen.push(
-        `| [${f.titel}](https://anime-kalender.de/#/datenbank?t=${f.titleId}) | ${f.plattform} (${q}) | ${f.folgerung} | ${f.url ? `[öffnen](${f.url})` : '—'} | ${f.jwPfad ? `[JustWatch](https://www.justwatch.com${f.jwPfad})` : '—'} | ${f.seit} |`,
+        `| ${titelVerweis(f.titel, f.titleId, karte)} | ${f.plattform} (${q}) | ${f.folgerung} | ${f.url ? `[öffnen](${f.url})` : '—'} | ${f.jwPfad ? `[JustWatch](https://www.justwatch.com${f.jwPfad})` : '—'} | ${f.seit} |`,
       )
     }
   }

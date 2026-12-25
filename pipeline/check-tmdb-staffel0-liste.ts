@@ -31,14 +31,14 @@ const offen = new Map<number, Staffel0Urteil>([
   [4, urteil('unsicher', 0, 0, false)],
 ])
 const eintraege = { '3': {} as Staffel0Eintrag, '9': {} as Staffel0Eintrag }
-const text = staffel0ListeText(kandidaten, offen, new Set(['a', 'b', 'c']), eintraege)
+const text = staffel0ListeText(kandidaten, offen, new Set(['a', 'b', 'c']), eintraege, new Map([[1, 11], [2, 12], [4, 14]]))
 const zeilen = text.split('\n')
 
 pruefe('Zählzeile', zeilen.find((z) => z.startsWith('Erzeugt von'))?.includes('2 Titel sind zugeordnet (`data/tmdb-staffel0.json`), 3 unsicher (diese Liste), 3 ohne Zuordnung'), true)
 pruefe('nur unsichere Urteile, Reihenfolge der Kandidaten', zeilen.filter((z) => z.startsWith('| [')), [
-  '| [Film A / Teil 1](https://anime-kalender.de/#/woche?t=1) | 2024-04-01 | [tv/777/season/0](https://www.themoviedb.org/tv/777/season/0) Folge 3 | +2 Tage, Länge ±3 min, Name gleich | Name gleich, aber Datum / Länge |',
-  '| [Romaji B](https://anime-kalender.de/#/woche?t=2) | 2024-04-01 | [tv/777/season/0](https://www.themoviedb.org/tv/777/season/0) Folge 3 | -5 Tage, Länge –, Name anders | Datum nah, aber Name oder Länge tragen nicht |',
-  '| [4](https://anime-kalender.de/#/woche?t=4) | 2024-04-01 | [tv/777/season/0](https://www.themoviedb.org/tv/777/season/0) Folge 3 | +0 Tage, Länge ±0 min, Name anders | Datum nah, aber Name oder Länge tragen nicht |',
+  '| [Film A / Teil 1](https://anime-kalender.de/#/woche?t=11) | 2024-04-01 | [tv/777/season/0](https://www.themoviedb.org/tv/777/season/0) Folge 3 | +2 Tage, Länge ±3 min, Name gleich | Name gleich, aber Datum / Länge |',
+  '| [Romaji B](https://anime-kalender.de/#/woche?t=12) | 2024-04-01 | [tv/777/season/0](https://www.themoviedb.org/tv/777/season/0) Folge 3 | -5 Tage, Länge –, Name anders | Datum nah, aber Name oder Länge tragen nicht |',
+  '| [4](https://anime-kalender.de/#/woche?t=14) | 2024-04-01 | [tv/777/season/0](https://www.themoviedb.org/tv/777/season/0) Folge 3 | +0 Tage, Länge ±0 min, Name anders | Datum nah, aber Name oder Länge tragen nicht |',
 ])
 pruefe('endet mit Leerzeile', text.endsWith('|\n'), true)
 const leer = staffel0ListeText([], new Map(), new Set(), {}).split('\n')

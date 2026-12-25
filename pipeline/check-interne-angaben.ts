@@ -39,6 +39,11 @@ pruefe('Dasselbe Feld in einer anderen Datei schlägt an (actor in news.json)', 
 pruefe('Zahlenschlüssel erben das Feld des Elternteils', interneAngaben('releases.json', { note: { 0: 'Daniel' } }).length === 1 && interneAngaben('voices/1.json', { actor: { 0: 'Daniel Axt' } }).length === 0)
 pruefe('Schreibweisen: Daniels, DANIEL, Zaiser', interneAngaben('releases.json', [{ note: 'Daniels' }, { note: 'DANIEL' }, { note: 'Zaiser' }]).length === 3)
 pruefe('Zwei Treffer in einer Datei werden beide gezählt', interneAngaben('releases.json', [{ note: 'Daniel' }, { source: 'Daniel' }]).length === 2)
+/* Die Fundstelle der gemerkten Crunchyroll-Tage steht als Adresse im eigenen Repo in `sources` (`fundAdresse`, lib/cr-spaetester-termin.ts). */
+const FUND = 'https://github.com/derNamenloseDaniel/anime-kalender-de/blob/0149395d52/data/crunchyroll-raw/G64G2VDPR.de.json.gz'
+pruefe('sources: Adresse im eigenen Repo ist erlaubt', interneAngaben('releases.json', [{ sources: [FUND, 'https://www.anime2you.de/news/431233/'] }]).length === 0)
+pruefe('sources: Name hinter der Repo-Adresse, fremde Adresse, nur im Text genannt: Verstoß', [`${FUND}?laut=Daniel`, 'https://github.com/daniel/x', `siehe ${FUND}`].every((s) => interneAngaben('releases.json', [{ sources: [s] }]).length === 1))
+pruefe('Repo-Adresse in einem anderen Feld: Verstoß', interneAngaben('releases.json', [{ hinweis: FUND }]).length === 1)
 pruefe('Feld note ohne Namen: Verstoß in releases, woche, woche-kacheln', ['releases.json', 'woche.json', 'woche-kacheln.json'].every((d) => interneAngaben(d, [{ note: 'x' }]).length === 1))
 pruefe('Feld hinweis in releases.json ohne Namen: kein Verstoß (Besucherhinweis wird ausgeliefert)', interneAngaben('releases.json', [{ hinweis: 'Erhielt in Deutschland keine FSK-Freigabe.' }]).length === 0)
 pruefe('Feld hinweis in releases.json mit Namen: Verstoß, auch in woche.json', ['releases.json', 'woche.json'].every((d) => interneAngaben(d, [{ hinweis: 'Folge 1 laut Daniels Sichtung' }]).length === 1))
@@ -46,6 +51,20 @@ pruefe('Feld note in anderer Datei (news.json) ohne Namen: kein Verstoß', inter
 pruefe('Zwei Felder in einem Objekt: das zweite schlägt an', interneAngaben('releases.json', { a: 'ok', note: 'Daniel' }).length === 1)
 pruefe('Namensfeld der einen Datei ist in der anderen kein Namensfeld', interneAngaben('voices/1.json', [{ note: 'Daniel Fehlow' }]).length === 1 && interneAngaben('sprecher.json', [{ actor: 'Daniel Axt' }]).length === 1)
 pruefe('Ohne Namen, Zahlen, null, leer: kein Treffer', interneAngaben('releases.json', [{ text: 'Netflix, 24 Minuten.', n: 1, x: null }, {}, []]).length === 0)
+
+/* 1b. Kennungen und Pfade im Besuchertext: die drei Anlass-Texte vom 25.12.2026, je ein Muster allein, und was stehen bleiben darf. */
+const hinweisTreffer = (hinweis: string): number => interneAngaben('releases.json', [{ hinweis }]).length
+for (const [name, text] of [
+  ['Titel-Kennungen in Klammern', 'Die Stages 1 bis 3 sind eigene Titel (190327, 210482).'],
+  ['„Titel“ mit Kennung', 'Die Auftaktfolge („1st STAGE“, eigener Titel 190327) lief bereits.'],
+  ['eine Kennung allein in Klammern', 'Eigener Eintrag (190327).'],
+  ['Kennung nach „Titel“, vierstellig', 'Steht beim Titel 1409.'],
+  ['aniSearch-Seitennummer', 'Tag laut aniSearch-Seiten 13343 und 14752.'],
+  ['Pfad einer Repo-Datei', 'Stand aus data/anisearch-eintraege.json.'],
+  ['Arbeitsumgebung', 'Seiten aus der Cloud nicht abrufbar.'],
+] as const) pruefe(`Besuchertext: ${name}`, hinweisTreffer(text) === 1, text)
+pruefe('Besuchertext: Jahre, Datum, Folgenzahlen und Minuten bleiben erlaubt', hinweisTreffer('Folgen 1–1250 (1.250 Minuten); beim Titel von 1982 (1982), seit dem 18.02.2021 (aniSearch).') === 0)
+pruefe('Besuchertext: auch in news.json, nicht in anderen Feldern', interneAngaben('news.json', [{ hinweis: 'Titel 190327' }]).length === 1 && interneAngaben('releases.json', [{ herkunft: 'Aus data/eigene-titel.yaml (Zeile 1)' }]).length === 0)
 
 /* 2. Der Auslieferungsweg: releases.json ohne note, alles andere unverändert, Eingabe nicht verändert. */
 const rel = { titleId: 1, slug: 'r-1', platform: 'netflix', note: ANLASS, sources: ['https://example.org/1'], schedule: { firstEpisodeDate: '2099-01-01' } } as unknown as Release

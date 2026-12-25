@@ -65,7 +65,7 @@ fall('zwei belegte bleiben (nichts ohne Beleg streichen)', () => bleiben(belegt(
 const url = 'https://www.crunchyroll.com/de/series/GT00384004/overgeared'
 const weg = (): StreamLink => ({ platform: 'crunchyroll', url, dub: true, dubRanges: [{ from: 1, to: 1, dub: true }] }) as StreamLink
 const quellen = (hand: string): BelegQuellen =>
-  ({ hand: new Map([['212888|crunchyroll', hand]]), artikel: new Map(), katalog: new Map(), video: new Map(), adn: () => false, meldung: new Set(), motnTon: new Set(), netflixGemessen: () => false, netflixEigen: new Set(), anderswo: { anAdresse: new Set(), beiAnbieter: new Set() } }) as unknown as BelegQuellen
+  ({ hand: new Map([['212888|crunchyroll', hand]]), artikel: new Map(), katalog: new Map(), video: new Map(), youtube: new Set(), adn: () => false, meldung: new Set(), motnTon: new Set(), netflixGemessen: () => false, netflixEigen: new Set(), anderswo: { anAdresse: new Set(), beiAnbieter: new Set() } }) as unknown as BelegQuellen
 const serie = { url, seriesId: 'GT00384004', titel: 'Overgeared', katalog: 'de', deutschImAngebot: true, geprueftAm: '2026-12-13', staffeln: [{ name: 'Staffel 1', deutscheFolgen: Array.from({ length: 12 }, (_, i) => ({ nummer: String(i + 1) })) }] }
 
 fall('Messung nach dem Handbeleg: der Weg nennt den Messtag und behält keine Bau-Marke', () => {

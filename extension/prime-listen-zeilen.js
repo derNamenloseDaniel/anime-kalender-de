@@ -85,7 +85,7 @@
 
     const verweis = document.createElement('a')
     verweis.className = 'ak-titel'
-    verweis.href = e.url
+    verweis.href = globalThis.akPrimeListenAdresse(e.url)
     verweis.textContent = e.titel
     if (asinEintrag === listenIdJetzt) verweis.textContent = `▸ ${e.titel}`
     if (String(asinEintrag).startsWith('amzn1.dv.gti.')) {

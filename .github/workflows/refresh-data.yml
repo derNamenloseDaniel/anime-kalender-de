@@ -155,7 +155,7 @@ jobs:
       - name: Was angekündigt ist und noch fehlt
         run: bash tools/schritt.sh --zeit 5m "Was angekündigt ist und noch fehlt" -- bash -c 'npm run data:report >> "$GITHUB_STEP_SUMMARY"'
 
-      # Westliche Animationsserien: nur, was älter als 21 Tage ist — im Normalfall wenige Dutzend Abrufe.
+      # Westliche Animationsserien: rund 300 Listenseiten je Tag, Einzelabrufe nur für Neues und über 21 Tage Altes (Vollabruf 6 min, 25.12.2026).
       - name: Westliche Animationsserien
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}

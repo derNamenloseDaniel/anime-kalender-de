@@ -10,6 +10,7 @@ import { todayIso } from '../../shared/time.ts'
 import { blockNamenJeFolge, folgeAusAndererStaffel } from './cr-folge-staffel.ts'
 import { type OffenerBefund, gleicherBlock, serienNachKennung } from './cr-nein-ueberholt.ts'
 import type { CrSerie } from './crunchyroll-dub.ts'
+import { bezugsFolgen, crFolgenwegeBezug, rohReihenDerFolgen } from './cr-folgenweg-bezug.ts'
 import { log, readJson } from './util.ts'
 
 type Befund = OffenerBefund & { grund?: string }
@@ -19,14 +20,14 @@ export interface FolgenwegeErgebnis {
   entfernt: EntfernterVerweis[]
 }
 
-const folgenKennung = (url: string): string | undefined => /crunchyroll\.com\/(?:[a-z-]+\/)?watch\/([A-Z0-9]+)/.exec(url)?.[1]
+export const folgenKennung = (url: string): string | undefined => /crunchyroll\.com\/(?:[a-z-]+\/)?watch\/([A-Z0-9]+)/.exec(url)?.[1]
 
-const namenVon = (t: Title) => [t.titleDe, t.titleEn, t.titleRomaji].filter((n): n is string => Boolean(n))
+export const namenVon = (t: Title) => [t.titleDe, t.titleEn, t.titleRomaji].filter((n): n is string => Boolean(n))
 
-const mehrereFolgen = (t: Title): boolean => t.format !== 'MOVIE' && Number(t.episodes) > 1
+export const mehrereFolgen = (t: Title): boolean => t.format !== 'MOVIE' && Number(t.episodes) > 1
 
 /** Die Reihenadresse zur Folge, wenn ein Block der Folge zum Titel passt und die Reihenseite nach dem jüngsten deutschen Abruf erreichbar ist. */
-function reihenAdresse(t: Title, seriesId: string | undefined, bloecke: ReadonlySet<string>, abrufe: readonly CrSerie[]): string | undefined {
+export function reihenAdresse(t: Title, seriesId: string | undefined, bloecke: ReadonlySet<string>, abrufe: readonly CrSerie[]): string | undefined {
   if (!seriesId || ![...bloecke].some((b) => namenVon(t).some((n) => gleicherBlock(b, n)))) return undefined
   const juengster = abrufe.filter((s) => s.katalog === 'de').sort((a, b) => b.geprueftAm.localeCompare(a.geprueftAm))[0]
   if (juengster?.nichtVerfuegbar) return undefined
@@ -84,7 +85,11 @@ export function crFolgenwege(titel: Iterable<Title>, offene: Readonly<Record<str
 export function bereinigeCrFolgenwege(titel: Iterable<Title>, verweiseEntfernt: EntfernterVerweis[]): void {
   const offene = readJson<Record<string, Befund>>('data/crunchyroll-offene.json', {})
   const serien = readJson<{ serien?: CrSerie[] }>('data/crunchyroll-dub.json', {}).serien ?? []
-  const e = crFolgenwege(titel, offene, serien, todayIso())
+  const alle = [...titel]
+  const e = crFolgenwege(alle, offene, serien, todayIso())
+  const bezug = crFolgenwegeBezug(alle, rohReihenDerFolgen(bezugsFolgen(alle)), offene, serien, todayIso())
+  e.ersetzt.push(...bezug.ersetzt)
+  e.entfernt.push(...bezug.entfernt)
   verweiseEntfernt.push(...e.entfernt)
   log(`Crunchyroll-Wege auf eine einzelne Folge: ${e.ersetzt.length} durch die Reihe ersetzt, ${e.entfernt.length} entfernt`)
   for (const x of e.ersetzt) log(`  ${x.titleId}: ${x.von} → ${x.nach}`)

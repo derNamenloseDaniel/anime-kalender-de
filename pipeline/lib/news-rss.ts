@@ -21,7 +21,8 @@ export function newsZeile(name: string, satz: string): string {
   return `${name}${name.includes(': ') ? ' –' : ':'} ${satz}`
 }
 
-export function newsRss(eintraege: NewsEintrag[], siteUrl: string, max = 60): string {
+/** `titelId`: eigene Kennung je AniList-Kennung. Die XML-Datei übersetzt der Seitenbau nicht (er fasst nur `.json` an). */
+export function newsRss(eintraege: NewsEintrag[], siteUrl: string, titelId: (anilist: number) => number, max = 60): string {
   const basis = siteUrl.endsWith('/') ? siteUrl : `${siteUrl}/`
   /*
     **Abgelöste Meldungen gehören nicht in den Feed.** Auf der Seite stehen sie
@@ -36,7 +37,7 @@ export function newsRss(eintraege: NewsEintrag[], siteUrl: string, max = 60): st
     const saetze = e.meldungen.map((m) => (m.teil ? newsZeile(newsName(e.titel, m.teil), newsSatz(m, tag)) : newsSatz(m, tag)))
     const ersterSatz = newsSatz(e.meldungen[0]!, tag)
     const titel = newsZeile(newsName(e.titel, e.meldungen[0]!.teil), ersterSatz)
-    const link = `${basis}#/news?t=${e.titelId}`
+    const link = `${basis}#/news?t=${titelId(e.titelId)}`
     /* 12 Uhr Berliner Zeit: Die Meldungen tragen nur einen Tag, keine Uhrzeit. */
     const datum = new Date(`${e.am.slice(0, 10)}T10:00:00Z`).toUTCString()
     return [

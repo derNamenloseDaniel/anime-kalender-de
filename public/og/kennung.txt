@@ -343,9 +343,11 @@ auto-a2y-133845-aniverse 4114579a3d
 auto-a2y-151801-disc-2027-02-05 9ee4dfa625
 auto-a2y-164-tv-prosieben-maxx 28433a6792
 auto-a2y-170695-primevideo 296dcbb2d4
+auto-a2y-1735-disneyplus-folge-284-348 d3e65c1a95
 auto-a2y-176276-disc-2027-05-21 d8356f7943
 auto-a2y-176298-disc-2027-03-05 9bfb70db87
 auto-a2y-176301-disc-2027-03-05 9de6465e25
+auto-a2y-178025-disneyplus-folge-13-24 c1f98af90e
 auto-a2y-178869-disc-2027-02-05 ae320a3652
 auto-a2y-179054-disc-2026-12-04 9860a62f50
 auto-a2y-180746-disc-2027-01-29 d3ba8e7abc

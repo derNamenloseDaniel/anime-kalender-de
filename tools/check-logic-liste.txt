@@ -1293,6 +1293,7 @@ pipeline/check-widerspruch-marken.ts
 pipeline/check-cr-fremde-serie.ts
 tools/geraet-code-seite.test.ts
 pipeline/check-cr-folge-staffel.ts
+pipeline/check-cr-folgenweg.ts
 pipeline/check-titelart.ts
 pipeline/check-merken-menue-lage.ts
 pipeline/check-tv-staffelwechsel.ts

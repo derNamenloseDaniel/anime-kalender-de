@@ -1,7 +1,7 @@
 [
   {"name":"Kontrolle (unmutiert)","aenderungen":[],"tests":["npx tsx pipeline/check-erstausgabe-trotz-deutsch.ts"]},
   {"name":"Alte Fehlerzeile: nichts wird gestrichen","aenderungen":[{"datei":"pipeline/bau/erstausgabe-trotz-deutsch.ts","suche":"t.deErstausgabe = fassung","ersetze":"void 0","zeile":25}],"tests":["npx tsx pipeline/check-erstausgabe-trotz-deutsch.ts"]},
-  {"name":"Aufruf im Bau entfernt","aenderungen":[{"datei":"pipeline/bau/13-schreiben.ts","suche":"  streicheKuenftigeErstausgabeImBau(allTitles)","ersetze":"","zeile":120}],"tests":["npx tsx pipeline/check-erstausgabe-trotz-deutsch.ts"]},
+  {"name":"Aufruf im Bau entfernt","aenderungen":[{"datei":"pipeline/bau/13-schreiben.ts","suche":"  streicheKuenftigeErstausgabeImBau(allTitles)","ersetze":"","zeile":129}],"tests":["npx tsx pipeline/check-erstausgabe-trotz-deutsch.ts"]},
   {"name":"auch vergangene Tage","aenderungen":[{"datei":"pipeline/bau/erstausgabe-trotz-deutsch.ts","suche":"|| von <= heute","ersetze":"","zeile":21}],"tests":["npx tsx pipeline/check-erstausgabe-trotz-deutsch.ts"]},
   {"name":"heute zählt als künftig","aenderungen":[{"datei":"pipeline/bau/erstausgabe-trotz-deutsch.ts","suche":"von <= heute","ersetze":"von < heute","zeile":21}],"tests":["npx tsx pipeline/check-erstausgabe-trotz-deutsch.ts"]},
   {"name":"Handbeleg zählt nicht","aenderungen":[{"datei":"pipeline/bau/erstausgabe-trotz-deutsch.ts","suche":"!handJa.has(t.id) && ","ersetze":"","zeile":22}],"tests":["npx tsx pipeline/check-erstausgabe-trotz-deutsch.ts"]},

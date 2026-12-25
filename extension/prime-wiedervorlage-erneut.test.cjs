@@ -149,6 +149,7 @@ function knopfText(k) {
   const dok = { createElement: (tag) => (tag === 'div' ? zeile : element()) }
   const l = vm.createContext({ document: dok, globalThis: {} })
   l.globalThis = l
+  vm.runInContext(lies('prime-titelseite.js'), l)
   vm.runInContext(lies('prime-listen-zeilen.js'), l)
   const welt = {
     fertig: () => false,
@@ -161,6 +162,8 @@ function knopfText(k) {
   }
   l.akPrimeListenZeilen(welt).listenZeileBauen(ID, { titel: 'A Certain Scientific Railgun S', url: URL_RAILGUN, eintraege: [{ offen: true }] }, ID)
   const texte = zeile.children.map((c) => c.textContent).filter(Boolean)
+  const link = zeile.children.find((c) => c.className === 'ak-titel')?.href
+  pruefe('der Titellink der Zeile öffnet die Übersicht (autoplay=0), nicht den Player (25.12.2026)', link === l.akPrimeUebersicht(URL_RAILGUN) && /[?&]autoplay=0/.test(link), link)
   const pille = texte.find((t) => /offen:|gemeldet/.test(t)) ?? ''
   pruefe('(c) die Zeile zeigt „offen“ mit dem Grund', /^offen: Kanal-Nachmessung/.test(pille), texte)
   pruefe('(c) die Pille sagt nirgends „gemeldet“', !texte.some((t) => /gemeldet/.test(t) && !/erneut melden/.test(t)), texte)

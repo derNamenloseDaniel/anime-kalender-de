@@ -38,7 +38,7 @@ function gruppe(v: AusreisserVideo): string {
 }
 
 /** Trailer, Vorschauen und „(NC)“-Fassungen sind keine Folgen (wie `zeile` in der Erweiterung). */
-const keineFolge = (v: AusreisserVideo) => v.type === 'PV' || /trailer|bande-annonce|\(NC\)/i.test(`${v.number ?? ''} ${v.shortNumber ?? ''}`)
+export const keineFolge = (v: AusreisserVideo) => v.type === 'PV' || /trailer|bande-annonce|\(NC\)/i.test(`${v.number ?? ''} ${v.shortNumber ?? ''}`)
 
 /** Die Kennungen der Videos, die als Ausreißer gelten: je Staffel höchstens eines. */
 export function vdeAusreisser(videos: readonly AusreisserVideo[]): Set<number> {

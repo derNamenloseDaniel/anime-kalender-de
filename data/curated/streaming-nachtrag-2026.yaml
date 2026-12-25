@@ -333,6 +333,7 @@
   sources:
     - https://www.anime2you.de/news/1074092/aniverse-dezember-2026-neuzugaenge/
     - https://www.anisearch.de/news/anime/60167,aniverse-monatsuebersicht-dezember-2026
+    - https://www.anime2you.de/news/1088208/streaming-guide-52-2026/
 
 # Anime2You 1056322 (aniverse Oktober 2026): „1. Oktober: »Berserk« – Part 1 · Episoden: 13 · Sprache: Deutsch · aniverse“ (gelesen aus data/proposals/anime2you.json, Sammelzeile).
 - slug: berserk-1997-part1-primevideo
@@ -566,3 +567,216 @@
   sources:
     - https://www.crunchyroll.com/de/series/GY4PD7Z06/the-quintessential-quintuplets
     - https://www.crunchyroll.com/de/simulcastcalendar
+
+# ---------------------------------------------------------------- Prime-Kanäle ProSieben FUN und Seven Entertainment (Anime2You 1088709, 22.12.2026, Abruf 25.12.2026)
+# „Noch bis zum 4. Januar 2027 könnt ihr alle zehn Anime-Filme … mit deutscher Synchronisation streamen. … Für den Abruf benötigt ihr ein kostenpflichtiges Abonnement für einen der beiden
+# Prime Video Channels ProSieben FUN oder Seven Entertainment.“, je Film „Sprache: Deutsch · Stream: Prime Video“. Den ersten Tag nennt der Artikel nicht („Ab sofort verfügbar“ = Tag der
+# Meldung), daher estimated. `kanal` nennt den einen, der Hinweis beide. Bei Prime Video selbst sind die Filme Kauf- oder Leihtitel (dub-confirmed.yaml).
+- slug: arrietty-prosieben-fun-2026-12
+  anilistId: 7711
+  platform: primevideo
+  kanal: ProSieben FUN
+  releaseType: movie
+  dateMeaning: available-from
+  schedule: { firstEpisodeDate: "2026-12-22", estimated: true }
+  hinweis: "Bis 04.01.2027 in den Prime-Kanälen ProSieben FUN und Seven Entertainment (Abo), spätestens seit 22.12.2026."
+  sources:
+    - https://www.anime2you.de/news/1088709/zehn-anime-klassiker-prime-video-channels/
+- slug: das-schloss-im-himmel-prosieben-fun-2026-12
+  anilistId: 513
+  platform: primevideo
+  kanal: ProSieben FUN
+  releaseType: movie
+  dateMeaning: available-from
+  schedule: { firstEpisodeDate: "2026-12-22", estimated: true }
+  hinweis: "Bis 04.01.2027 in den Prime-Kanälen ProSieben FUN und Seven Entertainment (Abo), spätestens seit 22.12.2026."
+  sources:
+    - https://www.anime2you.de/news/1088709/zehn-anime-klassiker-prime-video-channels/
+- slug: das-wandelnde-schloss-prosieben-fun-2026-12
+  anilistId: 431
+  platform: primevideo
+  kanal: ProSieben FUN
+  releaseType: movie
+  dateMeaning: available-from
+  schedule: { firstEpisodeDate: "2026-12-22", estimated: true }
+  hinweis: "Bis 04.01.2027 in den Prime-Kanälen ProSieben FUN und Seven Entertainment (Abo), spätestens seit 22.12.2026."
+  sources:
+    - https://www.anime2you.de/news/1088709/zehn-anime-klassiker-prime-video-channels/
+- slug: der-mohnblumenberg-prosieben-fun-2026-12
+  anilistId: 10029
+  platform: primevideo
+  kanal: ProSieben FUN
+  releaseType: movie
+  dateMeaning: available-from
+  schedule: { firstEpisodeDate: "2026-12-22", estimated: true }
+  hinweis: "Bis 04.01.2027 in den Prime-Kanälen ProSieben FUN und Seven Entertainment (Abo), spätestens seit 22.12.2026."
+  sources:
+    - https://www.anime2you.de/news/1088709/zehn-anime-klassiker-prime-video-channels/
+- slug: kikis-kleiner-lieferservice-prosieben-fun-2026-12
+  anilistId: 512
+  platform: primevideo
+  kanal: ProSieben FUN
+  releaseType: movie
+  dateMeaning: available-from
+  schedule: { firstEpisodeDate: "2026-12-22", estimated: true }
+  hinweis: "Bis 04.01.2027 in den Prime-Kanälen ProSieben FUN und Seven Entertainment (Abo), spätestens seit 22.12.2026."
+  sources:
+    - https://www.anime2you.de/news/1088709/zehn-anime-klassiker-prime-video-channels/
+- slug: nausicaae-prosieben-fun-2026-12
+  anilistId: 572
+  platform: primevideo
+  kanal: ProSieben FUN
+  releaseType: movie
+  dateMeaning: available-from
+  schedule: { firstEpisodeDate: "2026-12-22", estimated: true }
+  hinweis: "Bis 04.01.2027 in den Prime-Kanälen ProSieben FUN und Seven Entertainment (Abo), spätestens seit 22.12.2026."
+  sources:
+    - https://www.anime2you.de/news/1088709/zehn-anime-klassiker-prime-video-channels/
+- slug: pom-poko-prosieben-fun-2026-12
+  anilistId: 1030
+  platform: primevideo
+  kanal: ProSieben FUN
+  releaseType: movie
+  dateMeaning: available-from
+  schedule: { firstEpisodeDate: "2026-12-22", estimated: true }
+  hinweis: "Bis 04.01.2027 in den Prime-Kanälen ProSieben FUN und Seven Entertainment (Abo), spätestens seit 22.12.2026."
+  sources:
+    - https://www.anime2you.de/news/1088709/zehn-anime-klassiker-prime-video-channels/
+- slug: stimme-des-herzens-prosieben-fun-2026-12
+  anilistId: 585
+  platform: primevideo
+  kanal: ProSieben FUN
+  releaseType: movie
+  dateMeaning: available-from
+  schedule: { firstEpisodeDate: "2026-12-22", estimated: true }
+  hinweis: "Bis 04.01.2027 in den Prime-Kanälen ProSieben FUN und Seven Entertainment (Abo), spätestens seit 22.12.2026."
+  sources:
+    - https://www.anime2you.de/news/1088709/zehn-anime-klassiker-prime-video-channels/
+- slug: traenen-der-erinnerung-prosieben-fun-2026-12
+  anilistId: 1029
+  platform: primevideo
+  kanal: ProSieben FUN
+  releaseType: movie
+  dateMeaning: available-from
+  schedule: { firstEpisodeDate: "2026-12-22", estimated: true }
+  hinweis: "Bis 04.01.2027 in den Prime-Kanälen ProSieben FUN und Seven Entertainment (Abo), spätestens seit 22.12.2026."
+  sources:
+    - https://www.anime2you.de/news/1088709/zehn-anime-klassiker-prime-video-channels/
+- slug: wie-der-wind-sich-hebt-prosieben-fun-2026-12
+  anilistId: 16662
+  platform: primevideo
+  kanal: ProSieben FUN
+  releaseType: movie
+  dateMeaning: available-from
+  schedule: { firstEpisodeDate: "2026-12-22", estimated: true }
+  hinweis: "Bis 04.01.2027 in den Prime-Kanälen ProSieben FUN und Seven Entertainment (Abo), spätestens seit 22.12.2026."
+  sources:
+    - https://www.anime2you.de/news/1088709/zehn-anime-klassiker-prime-video-channels/
+
+# ---------------------------------------------------------------- Crunchyroll: zurückdatierte Folgen (25.12.2026)
+# Crunchyrolls Katalog nennt für diese Folgen inzwischen den Tag der Untertitelfassung (docs/wissen/quellen/crunchyroll-datiert-deutsche-folgen-zurueck-25-12-2026.md).
+# Alles an einem Tag: Hier greift die Regel in pipeline/lib/cr-spaetester-termin.ts nicht, darum einzeln mit Artikel. Peace Maker Kurogane (161) steht richtig.
+
+# Anime2You 663586 (25.03.2023): „stehen alle zwölf Episoden der Action-Serie »Deep Insanity: The Lost Child« ab sofort mit deutscher Vertonung bei Crunchyroll auf Abruf zur Verfügung.“
+- slug: deep-insanity-the-lost-child-crunchyroll-de-2023-03-25
+  anilistId: 136947
+  titleDe: "Deep Insanity: The Lost Child"
+  platform: crunchyroll
+  platformUrl: https://www.crunchyroll.com/de/deep-insanity-the-lost-child
+  releaseType: batch
+  dateMeaning: available-from
+  schedule: { firstEpisodeDate: "2023-03-25", episodeCount: 12 }
+  sources:
+    - https://www.anime2you.de/news/663586/zwei-weitere-dub-upgrades-crunchyroll/
+    - https://www.crunchyroll.com/de/deep-insanity-the-lost-child
+
+# Anime2You 571204 (02.06.2022): „Alle zwölf Episoden der Isekai-Serie »Cautious Hero: The Hero Is Overpowered but Overly Cautious« stehen ab sofort mit deutscher Vertonung bei Crunchyroll zur Verfügung.“
+# Der Tag ist Crunchyrolls eigener bis 12.10.2026 (01.06.2022, 13:00 Uhr), derselbe wie bei King’s Game und Magical Girl Spec Ops Asuka aus demselben Artikel.
+- slug: cautious-hero-crunchyroll-de-2022-06-01
+  anilistId: 105156
+  titleDe: "Cautious Hero: The Hero Is Overpowered but Overly Cautious"
+  platform: crunchyroll
+  platformUrl: https://www.crunchyroll.com/de/cautious-hero-the-hero-is-overpowered-but-overly-cautious
+  releaseType: batch
+  dateMeaning: available-from
+  schedule: { firstEpisodeDate: "2022-06-01", episodeCount: 12 }
+  sources:
+    - https://www.anime2you.de/news/571204/crunchyroll-15-neue-katalogtitel/
+    - https://www.crunchyroll.com/de/cautious-hero-the-hero-is-overpowered-but-overly-cautious
+
+# Anime2You 739416 (21.11.2023): „Das Musik-Drama »Sing a Bit of Harmony« kann ab sofort mit deutscher Vertonung sowie im Originalton mit deutschen Untertiteln bei Crunchyroll gestreamt werden.“
+- slug: sing-a-bit-of-harmony-crunchyroll-de-2023-11-21
+  anilistId: 123899
+  titleDe: "Sing a Bit of Harmony"
+  platform: crunchyroll
+  platformUrl: https://www.crunchyroll.com/de/sing-a-bit-of-harmony
+  releaseType: batch
+  dateMeaning: available-from
+  schedule: { firstEpisodeDate: "2023-11-21", episodeCount: 1 }
+  sources:
+    - https://www.anime2you.de/news/739416/crunchyroll-drei-filme-zwei-synchros/
+    - https://www.crunchyroll.com/de/sing-a-bit-of-harmony
+
+# K-On! Extrafolge (Folge 14 der ersten Staffel): Crunchyroll führt sie im Block der zweiten Staffel mit deren Tag (17.03.2021).
+# Anime2You 459481 (17.02.2021): „Die 13-teilige erste Staffel der Slice-of-Life-Serie »K-ON!« […] steht ab heute um 18:00 Uhr inklusive OVA ebenfalls auf Deutsch und Japanisch zur Verfügung.“
+- slug: k-on-extrafolge-livemusik-klub-crunchyroll-de-2021-02-17
+  anilistId: 6862
+  titleDe: "K-On! Extrafolge: Livemusik-Klub!"
+  platform: crunchyroll
+  platformUrl: https://www.crunchyroll.com/k-on/episode-14-807608?ssid=394401
+  releaseType: batch
+  dateMeaning: available-from
+  schedule: { firstEpisodeDate: "2021-02-17", time: "18:00", episodeCount: 1 }
+  sources:
+    - https://www.anime2you.de/news/459481/crunchyroll-acht-neue-kaze-anime/
+
+# Starttag geschätzt: Der frühere Tag ist widerlegt (nur Untertitel), der spätere stand bis September 2026 in Crunchyrolls Katalog, kein Artikel nennt ihn.
+# Anime2You 611818 (26.10.2022): „Die ersten drei Episoden des Short-Anime »Play it Cool, Guys« können ab sofort im Originalton mit deutschen Untertiteln auf Crunchyroll gestreamt werden. […] Ein SimulDub wurde ebenfalls angekündigt.“
+- slug: play-it-cool-guys-crunchyroll-de-2022-12-19
+  anilistId: 147885
+  titleDe: "Play It Cool, Guys"
+  platform: crunchyroll
+  platformUrl: https://www.crunchyroll.com/de/series/G9VHN912P/play-it-cool-guys
+  releaseType: weekly
+  schedule: { firstEpisodeDate: "2022-12-19", lastEpisodeDate: "2023-05-29", episodeCount: 24, estimated: true }
+  sources:
+    - https://www.anime2you.de/news/611818/crunchyroll-vier-katalog-neuzugaenge/
+    - https://www.crunchyroll.com/de/series/G9VHN912P/play-it-cool-guys
+
+# Anime2You 601738 (21.09.2022): „wird ab dem 4. Oktober 2022 im japanischen Fernsehen ausgestrahlt sowie bei Crunchyroll im Simulcast gezeigt. Ein Termin für den SimulDub steht noch aus.“
+- slug: shinobi-no-ittoki-crunchyroll-de-2022-10-25
+  anilistId: 145604
+  titleDe: "Shinobi no Ittoki"
+  platform: crunchyroll
+  platformUrl: https://crunchyroll.com/de/series/G5PHNM7KG
+  releaseType: weekly
+  schedule: { firstEpisodeDate: "2022-10-25", lastEpisodeDate: "2023-01-10", episodeCount: 12, estimated: true }
+  sources:
+    - https://www.anime2you.de/news/601738/crunchyroll-simuldubs-herbst-2022/
+    - https://crunchyroll.com/de/series/G5PHNM7KG
+
+# Anime2You 580746 (11.07.2022): „Weiterhin erhalten die beiden Neustarts »The Maid I Hired Recently is Mysterious« und »Lycoris Recoil« zeitnah eine deutsche Vertonung.“
+- slug: lycoris-recoil-crunchyroll-de-2022-07-23
+  anilistId: 143270
+  titleDe: "Lycoris Recoil"
+  platform: crunchyroll
+  platformUrl: https://www.crunchyroll.com/de/lycoris-recoil
+  releaseType: weekly
+  schedule: { firstEpisodeDate: "2022-07-23", lastEpisodeDate: "2022-10-15", episodeCount: 13, estimated: true }
+  sources:
+    - https://www.anime2you.de/news/580746/parallel-world-pharmacy-erhaelt-simuldub/
+    - https://www.crunchyroll.com/de/lycoris-recoil
+
+# Orient Cour 2: Crunchyrolls Tage bis September 2026 waren 19.09. (Folge 13), 03.10. bis 24.10. und 31.10.2022 (Folge 19 bis 24), also kein Wochentakt.
+# Anime2You 576051 (22.06.2022): „Der zweite Cour von »ORIENT« […] feiert am 11. Juli 2022 seine Simulcast-Premiere auf Crunchyroll. Ein konkreter Termin für den SimulDub steht noch aus.“
+- slug: orient-cour-2-crunchyroll-de-2022-09-19
+  anilistId: 146637
+  titleDe: "Orient Cour 2"
+  platform: crunchyroll
+  platformUrl: https://www.crunchyroll.com/de/series/GVDHX8PMM/orient
+  releaseType: batch
+  dateMeaning: available-from
+  schedule: { firstEpisodeDate: "2022-09-19", episodeCount: 12, estimated: true }
+  sources:
+    - https://www.anime2you.de/news/576051/crunchyroll-fuenf-sommer-simuldubs-2022/
+    - https://www.crunchyroll.com/de/series/GVDHX8PMM/orient

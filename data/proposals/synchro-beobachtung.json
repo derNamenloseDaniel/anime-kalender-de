@@ -37,25 +37,11 @@
       "seit": "2026-11-08"
     },
     {
-      "titel": "Disney Twisted-Wonderland: Die Serie - Episode of Savanaclaw",
-      "id": 202282,
-      "anbieter": "disneyplus",
-      "start": "2026-12-23",
-      "seit": "2026-12-24"
-    },
-    {
       "titel": "Three-Body Animated Anthology: Parallel Realms",
       "id": 220211,
       "anbieter": "unbekannt",
       "start": "2026-12-23",
       "seit": "2026-11-24"
-    },
-    {
-      "titel": "Grotesqqque",
-      "id": 178972,
-      "anbieter": "netflix",
-      "start": "2026-12-24",
-      "seit": "2026-12-25"
     },
     {
       "titel": "The Great Ruler 3",
@@ -641,6 +627,20 @@
       "seit": "2026-12-06",
       "beleg": "2026-12-17",
       "tage": 11
+    },
+    {
+      "id": 202282,
+      "titel": "Disney Twisted-Wonderland: Die Serie - Episode of Savanaclaw",
+      "seit": "2026-12-24",
+      "beleg": "2026-12-24",
+      "tage": 0
+    },
+    {
+      "id": 178972,
+      "titel": "Grotesqqque",
+      "seit": "2026-12-25",
+      "beleg": "2026-12-25",
+      "tage": 0
     }
   ]
 }

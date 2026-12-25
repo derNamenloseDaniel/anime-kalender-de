@@ -8,7 +8,7 @@
  */
 import type { Ausgabe } from '../extract-disc-ausgaben.ts'
 
-export type DiscAusgabe = Pick<Ausgabe, 'edition' | 'datum' | 'kurz'>
+export type DiscAusgabe = Pick<Ausgabe, 'edition' | 'datum' | 'kurz' | 'url'>
 
 const BAND = /\b(?:Vol|Volume|Band|Box|Part|Teil)\.?\s*(\d+)(\s*[-–+]\s*\d+)?/gi
 const BRUCH = /\b(\d+)\s*\/\s*\d+\b/

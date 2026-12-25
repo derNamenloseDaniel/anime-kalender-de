@@ -68,6 +68,7 @@ import { pushText, pushZiel } from '../worker/src/push-text.ts'
 import { loescheAbgelaufenes, SQL_RATE_LIMIT_LOESCHEN, SQL_UNBESTAETIGT_LOESCHEN } from '../worker/src/loeschfristen.ts'
 import { toggoAngabe } from '../web/src/lib/toggo.ts'
 import { planeKatalogLauf } from './lib/katalog-plan.ts'
+import { festeUhr } from '../tools/feste-uhr.ts'
 import { ohneEingeordnete, verlaeufeAus } from '../web/src/lib/news-verlauf.ts'
 import { deutschAbgeschlossen, erschieneneFuerFolgenliste } from '../web/src/components/detail/antwort-regeln.ts'
 import { ohneDeutscheSynchro } from '../web/src/components/detail/reihen-teil.ts'
@@ -5072,11 +5073,11 @@ console.log('\nPrime: ein Handbeleg gilt seiner Adresse:')
     pruefe('tv.de: dieselbe Sendung mit dem alten Markup „tw-flex" wird weiter erkannt', tvDeSendungen(alt, '2026-10-09').length === 1)
   }
   pruefe('Wochenprogramm: der neueste Artikel gilt nach Datum in der Adresse, nicht nach Text (Sommer 7/6 vor Herbst 10/5)', neuesterWochenartikel(['https://x/2026/7/6/crunchyroll-wochenprogramm-sommer-2026', 'https://x/2026/10/5/crunchyroll-wochenprogramm-herbst-2026', 'https://x/ohne-datum']) === 'https://x/2026/10/5/crunchyroll-wochenprogramm-herbst-2026' && neuesterWochenartikel([]) === undefined)
-  pruefe('Wochenprogramm: Monat ausgeschrieben', wocheAus(ueberschrift('vom 21. bis 27. September'), 2026) === '2026-09-21')
-  pruefe('Wochenprogramm: kurze Zahlen', wocheAus(ueberschrift('vom 28.9. bis 4.10.'), 2026) === '2026-09-28')
-  pruefe('Wochenprogramm: gemischt', wocheAus(ueberschrift('vom 28. September bis 4.10.'), 2026) === '2026-09-28')
-  pruefe('Wochenprogramm: Jahreswechsel', wocheAus(ueberschrift('vom 29. Dezember bis 4. Januar'), 2026) === '2025-12-29')
-  pruefe('Wochenprogramm: unlesbar bleibt unlesbar', wocheAus('Wochenprogramm ohne Datum', 2026) === null)
+  pruefe('Wochenprogramm: Monat ausgeschrieben', wocheAus(ueberschrift('vom 21. bis 27. September'), 2026, '2026-09-28') === '2026-09-21')
+  pruefe('Wochenprogramm: kurze Zahlen', wocheAus(ueberschrift('vom 28.9. bis 4.10.'), 2026, '2026-09-28') === '2026-09-28')
+  pruefe('Wochenprogramm: gemischt', wocheAus(ueberschrift('vom 28. September bis 4.10.'), 2026, '2026-09-28') === '2026-09-28')
+  pruefe('Wochenprogramm: Jahreswechsel', wocheAus(ueberschrift('vom 29. Dezember bis 4. Januar'), 2026, '2026-01-02') === '2025-12-29')
+  pruefe('Wochenprogramm: unlesbar bleibt unlesbar', wocheAus('Wochenprogramm ohne Datum', 2026, '2026-09-28') === null)
 }
 /* Crunchyroll-Folgendaten ergänzen einen Wochentermin nur über einen eindeutig passenden Block (16.09.2026). */
 {
@@ -5665,6 +5666,7 @@ pruefe(
   const rss = newsRss(
     [{ am: '2026-09-17', titelId: 1, titel: 'A & B <C>', slug: 'a', meldungen: [{ art: 'kino', platform: 'kino', datum: '2026-09-29' }] }] as unknown as Parameters<typeof newsRss>[0],
     'https://anime-kalender.de/',
+    (id) => id,
   )
   pruefe(
     'der News-Feed maskiert Titel und nennt den Satz der Seite',
@@ -5797,6 +5799,8 @@ pruefe(
     }) as unknown as Release
   const leer: NewsHistorie = { zuerst: {} }
 
+  /* `baueNews` hält 120 Tage: Ohne feste Uhr wäre die Folge vom 20.09. ab dem 19.01.2027 herausgefallen und `check:logic` in jedem PR rot. */
+  const echteUhr = festeUhr('2026-10-05T12:00:00Z')
   const mitTermin = baueNews(
     [titel(1)],
     [
@@ -5839,6 +5843,7 @@ pruefe(
     [{ serieId: 'G6VQ0GQ8R', serie: 'X', nummer: 5, gesehenAm: '2026-09-20' }],
     { zuerst: {} },
   )
+  echteUhr()
   pruefe(
     'neue deutsche Folgen tragen die Seite, über die sie zugeordnet wurden',
     folgen[0]?.meldungen[0]?.quelle === 'https://www.crunchyroll.com/de/series/G6VQ0GQ8R/x',
@@ -7739,6 +7744,7 @@ pruefe(
       ...(widerlegt ? { widerlegt } : {}),
     }) as unknown as Release
   const h1: NewsHistorie = { zuerst: {} }
+  const echteUhr = festeUhr('2026-10-05T12:00:00Z') // 120 Tage nach dem Termin fiele die Meldung heraus
   baueNews([ohneStreams(1)], [basis(1)], [], [], h1)
   const behauptet = baueNews(
     [ohneStreams(1)],
@@ -7757,6 +7763,7 @@ pruefe(
     [],
     h2,
   ).flatMap((e) => e.meldungen)
+  echteUhr()
   pruefe(
     'News: eine widerlegte Schätzung verschwindet still (keine Zurückziehung)',
     !still.some((m) => m.zurueckgezogen) && still.some((m) => m.art === 'angekuendigt'),
@@ -8638,7 +8645,7 @@ pruefe('TV-Beleg springt zur Stunde der Sendung (Boruto, ProSieben MAXX)', tvdeS
   pruefe('Umleitung (Worker): gespeicherte Liste mit ak: wird auf den Nachfolger umgeschrieben, eine fremde Zahl bleibt', [...leseFavoriten(`ak:${altAk},7`, { umleitung: abbild })].join() === `${neuAk},7` && [...leseFavoriten(`ak:${altAk},7`)].join() === `${altAk},7`)
   pruefe('Umleitung (Worker): eine Liste ohne Vorsatz gilt als ak-Kennungen und wird ebenfalls umgeleitet', [...leseFavoriten(`${altAk},7`, { umleitung: abbild })].join() === `${neuAk},7` && [...leseFavoriten(`${altAk},7`)].join() === `${altAk},7`)
   /* AniList-Katalog: der Frischlauf holt nie mehr als die frischen Jahre, auch bei geändertem Fingerabdruck (Tageslauf 09.10.2026: zehn Minuten ab 1907). */
-  const katalogArgs = { relFassung: 'neu', jahr: 2026, abJahr: 1907, frischSeiten: 10 }
+  const katalogArgs = { relFassung: 'neu', heute: '2026-10-09', abJahr: 1907, frischSeiten: 10 }
   const altStand = { relFassung: 'alt', fertigeJahre: [1907, 1908] }
   const frischAlt = planeKatalogLauf({ ...katalogArgs, vorhanden: altStand, frischGewuenscht: true })
   const wochenAlt = planeKatalogLauf({ ...katalogArgs, vorhanden: altStand, frischGewuenscht: false })

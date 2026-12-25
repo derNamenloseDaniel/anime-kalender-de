@@ -16,7 +16,7 @@ const titel = lies(new URL('titles.json', DATEN)) as Title[]
 const roh = lies(new URL('releases.json', DATEN))
 const releases: Release[] = roh.releases ?? roh
 const wiki = lies(new URL('../data/wikipedia-folgen.json', import.meta.url)).titel ?? {}
-const heute = todayIso()
+const [heute, uhr] = [todayIso(), new Date()]
 const jeTitel = new Map<number, Release[]>()
 for (const r of releases) jeTitel.set(r.titleId, [...(jeTitel.get(r.titleId) ?? []), r])
 
@@ -27,7 +27,7 @@ for (const t of titel) {
   if (!existsSync(datei) || wiki[String(t.id)]?.folgen?.length) continue
   const dubWege = (t.streams ?? []).filter((s) => s.dub === true)
   const ohneBereiche = dubWege.filter((s) => !s.dubRanges?.length)
-  const plan = hoechsteFolgeJeAnbieter(jeTitel.get(t.id) ?? [], heute)
+  const plan = hoechsteFolgeJeAnbieter(jeTitel.get(t.id) ?? [], heute, uhr)
   if (!ohneBereiche.length || ohneBereiche.some((s) => !plan.has(s.platform))) continue
   /* Obergrenze: Ende der belegten Bereiche der anderen Wege, Stand der Wochenpläne bei den Wegen ohne Bereiche. */
   const grenze = Math.max(...dubWege.map((s) => (s.dubRanges?.length ? Math.max(...s.dubRanges.map((r) => r.to)) : plan.get(s.platform)!)))

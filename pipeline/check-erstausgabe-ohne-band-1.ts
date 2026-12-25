@@ -44,7 +44,7 @@ const FAELLE: Fall[] = [
   { name: 'aniSearch nennt denselben Tag wie der späte Band: aniSearchs Angabe gilt', deutsch: '10.04.2017', verlage: ['KSM Anime'], discs: [disc('Vol. 3/4', '2017-04-10')], von: '2017-04-10' },
   { name: 'Wikipedia nennt die deutsche TV-Premiere: die gilt', discs: [disc('Vol. 09', '2023-04-20')], wiki: '2018-10-01', wikiGilt: true, publisher: undefined, von: '2018-10-01' },
   { name: 'dasselbe mit abgebrochener Synchro: die Marke „nur ein Teil“ bleibt', discs: [disc('Vol. 09', '2023-04-20')], wiki: '2018-10-01', wikiGilt: true, teil: true, publisher: undefined, von: '2018-10-01' },
-  { name: 'belegter Band 1: Wikipedia überschreibt ihn nicht', discs: [disc('Vol. 01', '2019-04-01')], wiki: '2018-10-01', von: '2019-04-01' },
+  { name: 'belegter Band 1: eine spätere Wikipedia-Premiere überschreibt ihn nicht', discs: [disc('Vol. 01', '2018-04-01')], wiki: '2018-10-01', von: '2018-04-01' },
   { name: 'aniSearch nennt nur ein Jahr: Wikipedia überschreibt es nicht', deutsch: '2018', verlage: ['KSM Anime'], discs: [], wiki: '2018-10-01', von: undefined },
   /* Durchgezählte Bände (Auflage vom 23.12.2026): `vor` ist der Vorgänger, ohne `japan` lief er am 05.04.2016. */
   { name: 'Vorgänger führt Vol. 1–2, dieser ab Vol. 3 (Haikyu!! Cour 2): der Tag bleibt', discs: [disc('Vol. 4/4', '2021-12-02', 'A'), disc('Vol. 3/4', '2021-10-21', 'A')], vor: { discs: [disc('Vol. 1/4', '2021-04-15', 'A'), disc('Vol. 2/4', '2021-06-17', 'A')] }, von: '2021-10-21' },

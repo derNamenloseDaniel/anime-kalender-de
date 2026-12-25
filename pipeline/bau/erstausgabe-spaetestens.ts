@@ -5,8 +5,15 @@
  */
 import { type Title } from '../../shared/types.ts'
 import { log } from '../lib/util.ts'
+import { todayIso } from '../../shared/time.ts'
 
 const TAGESDATUM = /^\d{4}-\d{2}-\d{2}$/
+
+/**
+ * Disc-Tage, die `uebernehmeAnisearchErstausgabe` in diesem Lauf gestrichen hat, weil die deutsche Fassung vorher lief. Liegt ein Beleg davor, gilt
+ * „spätestens seit“ trotzdem (Yaiba: Samurai Legend, 25.12.2026: Joyn ab 05.11.2026, Disc 04.12.2026); ohne dieses Gedächtnis ging die Angabe verloren.
+ */
+export const entfalleneDiscTage = new Map<number, string>()
 
 export interface Pruefung {
   anilistId: number
@@ -27,15 +34,20 @@ function fruehesterBeleg(t: Title, pruefungen: readonly Pruefung[]): string | un
 }
 
 /** Ersetzt widerlegte Erstausgabe-Tage durch „spätestens seit“; liefert deren Zahl. Der Verlag der Disc entfällt mit dem Tag. */
-export function setzeSpaetestensSeit(titel: Iterable<Title>, pruefungen: readonly Pruefung[]): number {
+export function setzeSpaetestensSeit(titel: Iterable<Title>, pruefungen: readonly Pruefung[], entfallen: ReadonlyMap<number, string> = entfalleneDiscTage): number {
+  const heute = todayIso()
   const jeTitel = new Map<number, Pruefung[]>()
   for (const p of pruefungen) jeTitel.set(p.anilistId, [...(jeTitel.get(p.anilistId) ?? []), p])
   const betroffen: number[] = []
   for (const t of titel) {
     const erst = t.deErstausgabe
-    if (!erst?.von || !TAGESDATUM.test(erst.von)) continue
+    if (!erst || erst.zeitraum) continue
+    /* Ein künftiger Disc-Tag war nie eine Erstausgabe (`streicheKuenftigeErstausgabe`), auch kein gestrichener. */
+    const gestrichen = entfallen.get(t.id)
+    const tag = erst.von ?? (gestrichen && gestrichen <= heute ? gestrichen : undefined)
+    if (!tag || !TAGESDATUM.test(tag)) continue
     const beleg = fruehesterBeleg(t, jeTitel.get(t.id) ?? [])
-    if (!beleg || beleg >= erst.von) continue
+    if (!beleg || beleg >= tag) continue
     t.deErstausgabe = { von: beleg, spaetestens: true, quelle: 'beleg', ...(erst.synchro ? { synchro: true } : {}), ...(erst.teil ? { teil: true } : {}) }
     betroffen.push(t.id)
   }

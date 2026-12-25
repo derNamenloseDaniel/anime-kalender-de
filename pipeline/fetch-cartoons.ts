@@ -31,6 +31,12 @@
  */
 import { ROOT, log, readJson, sleep, warn, writeJson } from './lib/util.ts'
 import { recordSource } from './lib/health.ts'
+import { ANBIETERARTEN, ANIMATION, kandidatenLaeufe, mitDatumslosen, sammleKandidaten, zaehleGruende, type DiscoverSeite } from './lib/cartoon-kandidaten.ts'
+import { hatAufnahmeBeleg } from './lib/cartoon-aufnahme.ts'
+import { meldeLuecken, type LueckenTreffer } from './lib/cartoon-luecke.ts'
+import { braucheNamen, tmdbNamen, type Uebersetzung } from './lib/cartoon-namen.ts'
+import { titelSchluessel } from './lib/zuordnung.ts'
+import type { Title } from '../shared/types.ts'
 import { bestesBild, type Bild } from './lib/cartoons.ts'
 import { adnKennungGeaendert, handlisteLaden, loeseHandliste, mitAdnKennung, mitHandliste, type TmdbSuchtreffer } from './lib/cartoon-handliste.ts'
 import { tmdbStaffeln, type TmdbStaffelRoh } from './lib/cartoon-staffeln.ts'
@@ -41,16 +47,8 @@ import { pruefeTote, zaehlzeileTote, zusatzzeileTote, type TmdbStatus } from './
 const TMDB = 'https://api.themoviedb.org/3'
 const UA = 'anime-kalender.de/1.0 (+https://anime-kalender.de)'
 const GRENZE = Number(/--limit[= ](\d+)/.exec(process.argv.join(' '))?.[1] ?? 0)
-/*
-  **Ab 2000, und das ist eine Entscheidung.** Davor gibt es reichlich
-  US-Zeichentrick, aber kaum etwas davon hat einen Termin, den jemand vorher
-  wissen will — und genau dafür ist diese Seite da. Wer weiter zurück will,
-  setzt `--ab`.
-*/
-const AB_JAHR = Number(/--ab[= ](\d{4})/.exec(process.argv.join(' '))?.[1] ?? 2000)
-
-/** Das Animations-Genre bei TMDB. */
-const ANIMATION = 16
+/* Ohne `--ab` alle Jahre: Daniels „alle“ (25.12.2026) hebt die frühere Grenze 2000 auf. */
+const AB_JAHR = Number(/--ab[= ](\d{4})/.exec(process.argv.join(' '))?.[1] ?? 0) || undefined
 
 export interface CartoonEintrag {
   /** Negativ — siehe Kopf. */
@@ -58,6 +56,8 @@ export interface CartoonEintrag {
   tmdbId: number
   titleDe?: string
   titleEn: string
+  /** Originalname in fremder Schrift (`lib/cartoon-namen.ts`). */
+  titleNative?: string
   jahr?: number
   /** Erstausstrahlung laut TMDB, so genau wie dort angegeben. */
   start?: string
@@ -85,6 +85,8 @@ export interface CartoonEintrag {
   adnId?: number
   /** Stand des Abrufs; ältere Einträge werden neu geholt (siehe `STAND`). */
   stand?: number
+  /** Letzte Ausstrahlung laut TMDB, nur bei Titeln ohne Startdatum. */
+  gesendet?: string
   /** Siehe `lib/cartoon-tote.ts`. */
   tmdbTot?: string
   geholtAm: string
@@ -97,8 +99,10 @@ export interface CartoonEintrag {
  * TMDBs schwarzer Platzhalter. Einträge mit älterem Stand sind sofort fällig.
  *
  * **Stand 3 (11.10.2026)**: Staffeln mit Folgenzahl (`seasons[]` aus demselben Abruf, bisher verworfen).
+ *
+ * **Stand 4 (25.12.2026)**: Anbieter auch aus kostenlosen und werbefinanzierten Angeboten und aus der Leihe (`ANBIETERARTEN`).
  */
-const STAND = 3
+const STAND = 4
 
 async function holeJson(url: string): Promise<unknown> {
   const antwort = await fetch(url, { headers: { 'User-Agent': UA } })
@@ -152,7 +156,7 @@ async function pruefeBestandsKennungen(bestand: Record<string, CartoonEintrag>, 
 /**
  * **Wen wir überhaupt fragen.**
  *
- * Zwei Mengen, und beide werden gebraucht:
+ * Zwei Mengen, und beide werden gebraucht (die Abfragen: `lib/cartoon-kandidaten.ts`):
  *
  * - Was in Deutschland **zu sehen** ist (`watch_region=DE`) — der Bestand, den
  *   jemand heute sucht.
@@ -160,41 +164,12 @@ async function pruefeBestandsKennungen(bestand: Record<string, CartoonEintrag>, 
  *   12.09.2026 keinen deutschen Anbietereintrag, aber einen Starttermin am
  *   09.10.2026. Genau solche Titel sind der Grund für einen Kalender.
  */
-async function kandidaten(schluessel: string): Promise<number[]> {
-  const ids = new Set<number>()
-  const heute = todayIso()
-
-  const laeufe = [
-    {
-      was: 'in Deutschland verfügbar',
-      basis:
-        `with_genres=${ANIMATION}&with_original_language=en&first_air_date.gte=${AB_JAHR}-01-01` +
-        `&watch_region=DE&with_watch_monetization_types=flatrate|buy|rent`,
-    },
-    {
-      was: 'angekündigt',
-      basis: `with_genres=${ANIMATION}&with_original_language=en&first_air_date.gte=${heute}`,
-    },
-  ]
-
-  for (const lauf of laeufe) {
-    let seite = 1
-    let gesamt = 0
-    /* TMDB gibt höchstens 500 Seiten heraus; darüber antwortet es mit Fehler. */
-    for (; seite <= 500; seite++) {
-      const daten = (await holeJson(
-        `${TMDB}/discover/tv?api_key=${schluessel}&language=de-DE&sort_by=popularity.desc&page=${seite}&${lauf.basis}`,
-      )) as { results?: { id?: number }[]; total_pages?: number } | null
-      if (!daten?.results?.length) break
-      for (const e of daten.results) if (e.id) ids.add(e.id)
-      gesamt = daten.total_pages ?? seite
-      if (seite >= gesamt) break
-      await sleep(60)
-    }
-    log(`  ${lauf.was}: ${seite} Seite(n)`)
+async function kandidaten(schluessel: string, verworfen: Map<number, string>): Promise<number[]> {
+  const holeSeite = async (basis: string, seite: number) => {
+    if (seite > 1) await sleep(60)
+    return (await holeJson(`${TMDB}/discover/tv?api_key=${schluessel}&language=de-DE&sort_by=popularity.desc&page=${seite}&${basis}`)) as DiscoverSeite | null
   }
-
-  return [...ids]
+  return sammleKandidaten(kandidatenLaeufe(todayIso(), AB_JAHR), holeSeite, log, verworfen)
 }
 
 /** Die Einzelheiten je Titel — Name, Anbieter, Beschreibung. */
@@ -207,6 +182,7 @@ async function einzelheiten(tmdbId: number, schluessel: string): Promise<Cartoon
         name?: string
         original_name?: string
         first_air_date?: string
+        last_air_date?: string
         number_of_episodes?: number
         seasons?: TmdbStaffelRoh[]
         genres?: { id?: number; name?: string }[]
@@ -220,7 +196,7 @@ async function einzelheiten(tmdbId: number, schluessel: string): Promise<Cartoon
         backdrop_path?: string
         images?: { posters?: Bild[]; backdrops?: Bild[] }
         keywords?: { results?: { name?: string }[] }
-        'watch/providers'?: { results?: Record<string, { flatrate?: { provider_name?: string }[]; buy?: { provider_name?: string }[] }> }
+        'watch/providers'?: { results?: Record<string, Partial<Record<(typeof ANBIETERARTEN)[number], { provider_name?: string }[]>>> }
       }
     | null
   if (!j?.id) return null
@@ -231,20 +207,24 @@ async function einzelheiten(tmdbId: number, schluessel: string): Promise<Cartoon
     beim nächsten Lauf weiter im Bestand, weil er schon drin ist.
   */
   if (!(j.genres ?? []).some((g) => g.id === ANIMATION)) return null
+  const namen = await tmdbNamen(j, async () => {
+    await sleep(60)
+    const t = (await holeJson(`${TMDB}/tv/${j.id}/translations?api_key=${schluessel}`)) as { translations?: Uebersetzung[] } | null
+    return t?.translations ?? null
+  })
 
   const de = j['watch/providers']?.results?.DE
-  const anbieter = [...(de?.flatrate ?? []), ...(de?.buy ?? [])]
+  const anbieter = ANBIETERARTEN.flatMap((art) => de?.[art] ?? [])
     .map((p) => p.provider_name)
     .filter((n): n is string => Boolean(n))
 
   return {
     id: -j.id,
     tmdbId: j.id,
-    /* Nur, wenn er wirklich etwas anderes sagt — sonst steht dieselbe Zeichenkette zweimal. */
-    titleDe: j.name && j.name !== j.original_name ? j.name : undefined,
-    titleEn: j.original_name ?? j.name ?? `#${j.id}`,
+    ...namen,
     jahr: j.first_air_date ? Number(j.first_air_date.slice(0, 4)) : undefined,
     start: j.first_air_date || undefined,
+    gesendet: (!j.first_air_date && j.last_air_date) || undefined,
     episodes: j.number_of_episodes || undefined,
     genres: (j.genres ?? []).map((g) => g.name).filter((n): n is string => Boolean(n)),
     cover: bestesBild(j.images?.posters, j.poster_path),
@@ -281,6 +261,25 @@ async function handlisteTmdb(schluessel: string, bestand: Record<string, Cartoon
   return new Map([...aufgeloest].map(([adn, tmdb]) => [tmdb, adn]))
 }
 
+/** Die tägliche Gegenprobe (`lib/cartoon-luecke.ts`): Was TMDB kennt und bei uns in keiner Bestandsdatei steht. */
+async function pruefeLuecken(bestand: Record<string, CartoonEintrag>, schluessel: string): Promise<void> {
+  const anime = [...readJson<Title[]>('public/data/titles.json', []), ...readJson<Title[]>('public/data/ohne-synchro.json', [])]
+  const zugeordnet = Object.values(readJson<Record<string, { tmdbId?: number; kind?: string }>>('data/tmdb-titles.json', {})).filter((e) => e.kind === 'tv')
+  const bekannt = {
+    tmdbIds: new Set([...Object.values(bestand), ...zugeordnet].flatMap((e) => (e.tmdbId ? [e.tmdbId] : []))),
+    namen: new Set(anime.flatMap((t) => [t.titleDe, t.titleEn, t.titleRomaji]).map((n) => titelSchluessel(n ?? ''))),
+  }
+  await meldeLuecken(
+    async (basis, seite) => {
+      await sleep(60)
+      return (await holeJson(`${TMDB}/discover/tv?api_key=${schluessel}&language=de-DE&sort_by=popularity.desc&page=${seite}&${basis}`)) as { results?: LueckenTreffer[]; total_pages?: number } | null
+    },
+    bekannt,
+    todayIso(),
+    { log, warn },
+  )
+}
+
 async function main(): Promise<void> {
   const schluessel = process.env.TMDB_API_KEY
   if (!schluessel) {
@@ -290,11 +289,14 @@ async function main(): Promise<void> {
   }
 
   const bestand = readJson<Record<string, CartoonEintrag>>('data/cartoons.json', {})
-  log(`Bestand: ${Object.keys(bestand).length} Titel · suche Kandidaten ab ${AB_JAHR}`)
+  log(`Bestand: ${Object.keys(bestand).length} Titel · suche Kandidaten ab ${AB_JAHR ?? 'ohne Jahresgrenze'}`)
 
   const adnJeTmdb = await handlisteTmdb(schluessel, bestand)
-  const ids = mitHandliste(await kandidaten(schluessel), adnJeTmdb)
+  const nichtGefragt = new Map<number, string>()
+  const ids = mitHandliste(await kandidaten(schluessel, nichtGefragt), adnJeTmdb)
   log(`${ids.length} Kandidaten`)
+  const faelligeListe = mitDatumslosen(ids, Object.values(bestand))
+  for (const zeile of zaehleGruende(nichtGefragt)) log(`  nicht genommen, ${zeile}`)
 
   /*
     **Wiedervorlage nach Alter, nicht nach „schon geholt".** Anbieter wechseln,
@@ -302,9 +304,9 @@ async function main(): Promise<void> {
     Anbieter — ein Bestand, der nur wächst, behauptet alte Stände für immer.
   */
   const grenze = new Date(Date.now() - 21 * 864e5).toISOString().slice(0, 10)
-  const faellig = ids.filter((id) => {
+  const faellig = faelligeListe.filter((id) => {
     const e = bestand[String(-id)]
-    return !e || (e.stand ?? 1) < STAND || e.geholtAm < grenze || adnKennungGeaendert(e, adnJeTmdb.get(id))
+    return !e || (e.stand ?? 1) < STAND || e.geholtAm < grenze || braucheNamen(e) || adnKennungGeaendert(e, adnJeTmdb.get(id))
   })
   const dran = GRENZE > 0 ? faellig.slice(0, GRENZE) : faellig
   log(`${dran.length} fällig (älter als 21 Tage oder neu)`)
@@ -325,12 +327,15 @@ async function main(): Promise<void> {
   await pruefeBestandsKennungen(bestand, schluessel)
 
   writeJson('data/cartoons.json', bestand)
+  const ohneBeleg = Object.values(bestand).filter((e) => !hatAufnahmeBeleg(e)).length
+  log(`${ohneBeleg} Titel ohne Aufnahme-Beleg (kein Anbieter, Sender oder Studio; bleiben gespeichert, erscheinen nicht)`)
   const mitAnbieter = Object.values(bestand).filter((e) => e.anbieterDe.length).length
   recordSource('cartoons', dran.length - verworfen, undefined, dran.length, true)
   log(
     `${neu} neu, ${verworfen} ohne Animations-Genre verworfen · ` +
       `${Object.keys(bestand).length} Titel, davon ${mitAnbieter} mit Anbieter in Deutschland`,
   )
+  await pruefeLuecken(bestand, schluessel)
 }
 
 await main()

@@ -22,19 +22,31 @@ export interface KatalogPlan {
   nachlaufSeiten: number
   /** Fertige Jahre, die der Lauf als erledigt kennt. */
   fertig: number[]
+  /**
+   * Letzter Jahrgang, den der Lauf danach als fertig abhakt: das Vorjahr, im Januar und Februar erst das vorletzte. Serien aus dem Herbst laufen über Neujahr;
+   * hakte der erste Wochenlauf im Januar das Vorjahr ab (bis 25.12.2026 die Regel, fällig am 04.01.2027), bliebe ihr Stand für immer „läuft“ und ein
+   * verschobener Start ungelesen. Der erste Wochenlauf ab März holt das Vorjahr ein letztes Mal ganz und hakt es ab.
+   */
+  fertigBis: number
   /** Fingerabdruck, der in die Datei geschrieben wird. */
   relFassung: string | undefined
 }
+
+/** Bis zu diesem Monat bleibt das Vorjahr offen. */
+const VORJAHR_OFFEN_BIS_MONAT = 2
 
 export function planeKatalogLauf(args: {
   vorhanden: KatalogStand | undefined
   frischGewuenscht: boolean
   relFassung: string
-  jahr: number
+  /** Tag des Laufs, `JJJJ-MM-TT`. */
+  heute: string
   abJahr: number
   frischSeiten: number
 }): KatalogPlan {
-  const { vorhanden, frischGewuenscht, relFassung, jahr, abJahr, frischSeiten } = args
+  const { vorhanden, frischGewuenscht, relFassung, heute, abJahr, frischSeiten } = args
+  const jahr = Number(heute.slice(0, 4))
+  const fertigBis = Number(heute.slice(5, 7)) <= VORJAHR_OFFEN_BIS_MONAT ? jahr - 2 : jahr - 1
   const veraltet = Boolean(vorhanden) && vorhanden?.relFassung !== relFassung
   if (frischGewuenscht) {
     return {
@@ -44,6 +56,7 @@ export function planeKatalogLauf(args: {
       ersteJahr: jahr,
       nachlaufSeiten: frischSeiten,
       fertig: vorhanden?.fertigeJahre ?? [],
+      fertigBis,
       relFassung: vorhanden?.relFassung,
     }
   }
@@ -54,8 +67,16 @@ export function planeKatalogLauf(args: {
     ersteJahr: abJahr,
     nachlaufSeiten: 100,
     fertig: veraltet ? [] : (vorhanden?.fertigeJahre ?? []),
+    fertigBis,
     relFassung,
   }
+}
+
+/** Die Jahrgänge, die ein Lauf bis `bis` abfragt: alle ab dem ersten, ohne die abgehakten bis `fertigBis`. */
+export function offeneJahrgaenge(plan: Pick<KatalogPlan, 'ersteJahr' | 'fertig' | 'fertigBis'>, bis: number): number[] {
+  const fertig = new Set(plan.fertig)
+  const alle = Array.from({ length: bis - plan.ersteJahr + 1 }, (_, i) => plan.ersteJahr + i)
+  return alle.filter((jahr) => jahr > plan.fertigBis || !fertig.has(jahr))
 }
 
 /**

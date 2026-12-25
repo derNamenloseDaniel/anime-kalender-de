@@ -1,125 +1,125 @@
 [
  {
-  "name": "disc-verschiebungen.ts:88 vorgezogen nie",
+  "name": "disc-verschiebungen.ts:90 vorgezogen nie",
   "tests": [
    "npx tsx pipeline/check-anime2you-sammel-tabelle.ts"
   ],
   "aenderungen": [
    {
     "datei": "pipeline/lib/disc-verschiebungen.ts",
-    "zeile": 88,
+    "zeile": 90,
     "suche": "? { alt, neu } : v\n",
     "ersetze": "? v : v\n"
    }
   ]
  },
  {
-  "name": "disc-verschiebungen.ts:84 alter Tag nie ins Folgejahr",
+  "name": "disc-verschiebungen.ts:86 alter Tag nie ins Folgejahr",
   "tests": [
    "npx tsx pipeline/check-anime2you-sammel-tabelle.ts"
   ],
   "aenderungen": [
    {
     "datei": "pipeline/lib/disc-verschiebungen.ts",
-    "zeile": 84,
+    "zeile": 86,
     "suche": "(v.alt < am ? 1 : 0)",
     "ersetze": "0"
    }
   ]
  },
  {
-  "name": "disc-verschiebungen.ts:84 alter Tag immer ins Folgejahr",
+  "name": "disc-verschiebungen.ts:86 alter Tag immer ins Folgejahr",
   "tests": [
    "npx tsx pipeline/check-anime2you-sammel-tabelle.ts"
   ],
   "aenderungen": [
    {
     "datei": "pipeline/lib/disc-verschiebungen.ts",
-    "zeile": 84,
+    "zeile": 86,
     "suche": "(v.alt < am ? 1 : 0)",
     "ersetze": "1"
    }
   ]
  },
  {
-  "name": "disc-verschiebungen.ts:88 neuer Tag vor dem Artikel erlaubt",
+  "name": "disc-verschiebungen.ts:90 neuer Tag vor dem Artikel erlaubt",
   "tests": [
    "npx tsx pipeline/check-anime2you-sammel-tabelle.ts"
   ],
   "aenderungen": [
    {
     "datei": "pipeline/lib/disc-verschiebungen.ts",
-    "zeile": 88,
+    "zeile": 90,
     "suche": "&& neu >= am &&",
     "ersetze": "&&"
    }
   ]
  },
  {
-  "name": "disc-verschiebungen.ts:88 neuer Tag am Artikeltag gilt nicht",
+  "name": "disc-verschiebungen.ts:90 neuer Tag am Artikeltag gilt nicht",
   "tests": [
    "npx tsx pipeline/check-anime2you-sammel-tabelle.ts"
   ],
   "aenderungen": [
    {
     "datei": "pipeline/lib/disc-verschiebungen.ts",
-    "zeile": 88,
+    "zeile": 90,
     "suche": "neu >= am &&",
     "ersetze": "neu > am &&"
    }
   ]
  },
  {
-  "name": "disc-verschiebungen.ts:76 Frist 91 Tage",
+  "name": "disc-verschiebungen.ts:78 Frist 91 Tage",
   "tests": [
    "npx tsx pipeline/check-anime2you-sammel-tabelle.ts"
   ],
   "aenderungen": [
    {
     "datei": "pipeline/lib/disc-verschiebungen.ts",
-    "zeile": 76,
+    "zeile": 78,
     "suche": "const VORGEZOGEN_TAGE = 92",
     "ersetze": "const VORGEZOGEN_TAGE = 91"
    }
   ]
  },
  {
-  "name": "disc-verschiebungen.ts:76 Frist 93 Tage",
+  "name": "disc-verschiebungen.ts:78 Frist 93 Tage",
   "tests": [
    "npx tsx pipeline/check-anime2you-sammel-tabelle.ts"
   ],
   "aenderungen": [
    {
     "datei": "pipeline/lib/disc-verschiebungen.ts",
-    "zeile": 76,
+    "zeile": 78,
     "suche": "const VORGEZOGEN_TAGE = 92",
     "ersetze": "const VORGEZOGEN_TAGE = 93"
    }
   ]
  },
  {
-  "name": "disc-verschiebungen.ts:111 No.8 nicht angeglichen",
+  "name": "disc-verschiebungen.ts:113 No.8 nicht angeglichen",
   "tests": [
    "npx tsx pipeline/check-anime2you-sammel-tabelle.ts"
   ],
   "aenderungen": [
    {
     "datei": "pipeline/lib/disc-verschiebungen.ts",
-    "zeile": 111,
+    "zeile": 113,
     "suche": ".replace(/\\bno\\.(?=\\d)/g, 'no. ')",
     "ersetze": ""
    }
   ]
  },
  {
-  "name": "disc-verschiebungen.ts:160 zurueckverlegt wird nicht erkannt",
+  "name": "disc-verschiebungen.ts:162 zurueckverlegt wird nicht erkannt",
   "tests": [
    "npx tsx pipeline/check-anime2you-sammel-tabelle.ts"
   ],
   "aenderungen": [
    {
     "datei": "pipeline/lib/disc-verschiebungen.ts",
-    "zeile": 160,
+    "zeile": 162,
     "suche": "if (erster.alt === ziel) return undefined",
     "ersetze": "if (false) return undefined"
    }
@@ -378,14 +378,14 @@
   ]
  },
  {
-  "name": "anime2you-uebernahme.ts:179 Claude-Name ohne Band",
+  "name": "anime2you-uebernahme.ts:177 Claude-Name ohne Band",
   "tests": [
    "npx tsx pipeline/check-disc-band-im-namen.ts"
   ],
   "aenderungen": [
    {
     "datei": "pipeline/lib/anime2you-uebernahme.ts",
-    "zeile": 179,
+    "zeile": 177,
     "suche": "(platform === 'disc' ? bandZusatz(v.titel, v.zitat) : '')",
     "ersetze": "''"
    }

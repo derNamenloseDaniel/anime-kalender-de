@@ -76,6 +76,9 @@ const meldung = { articleTitle: '»Der Testfilm«', articleUrl: 'https://example
 const alt = filmTitel(film({ jahr: 1982 }), HEUTE)
 const termine = releasesAus([meldung], [], [], HEUTE, [], [], [alt])
 pruefe('Ein alter Film wird über den genauen Namen gefunden', termine[0]?.titleId === alt.id)
+const ohneTermin = (titelDe: string[]): boolean => releasesAus([meldung], [], [], HEUTE, [], [], titelDe.map((titleDe, i) => ({ ...alt, id: alt.id - i, titleDe, titleEn: undefined }))).length === 0
+pruefe('Nur ein Namensanfang trifft keinen alten Film', ohneTermin(['Der Testfilm und die Fortsetzung']))
+pruefe('Zwei gleichnamige alte Filme: kein Termin', ohneTermin(['Der Testfilm', 'Der Testfilm']))
 
 console.log('Beschreibungsdateien:')
 pruefe('Gruppe liegt im Bereich und hängt an der TMDB-Kennung', filmTextGruppe(filmKennung(65)) === 65 % FILM_TEXT_GRUPPEN && filmTextGruppe(filmKennung(FILM_TEXT_GRUPPEN)) === 0)

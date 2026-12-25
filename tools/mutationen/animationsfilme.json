@@ -1402,7 +1402,7 @@
     ]
   },
   {
-    "name": "shared/film-kennung.ts:12 && → ||",
+    "name": "shared/film-kennung.ts:16 && → ||",
     "aenderungen": [
       {
         "datei": "shared/film-kennung.ts",
@@ -1416,7 +1416,7 @@
     ]
   },
   {
-    "name": "shared/film-kennung.ts:12 Parameter am Aufrufort entfernt Number.isInteger (1. von 1)",
+    "name": "shared/film-kennung.ts:16 Parameter am Aufrufort entfernt Number.isInteger (1. von 1)",
     "aenderungen": [
       {
         "datei": "shared/film-kennung.ts",
@@ -1430,7 +1430,7 @@
     ]
   },
   {
-    "name": "shared/film-kennung.ts:12 < → <=",
+    "name": "shared/film-kennung.ts:16 < → <=",
     "aenderungen": [
       {
         "datei": "shared/film-kennung.ts",
@@ -1444,7 +1444,7 @@
     ]
   },
   {
-    "name": "shared/film-kennung.ts:12 < → >=",
+    "name": "shared/film-kennung.ts:16 < → >=",
     "aenderungen": [
       {
         "datei": "shared/film-kennung.ts",

@@ -8,7 +8,7 @@
   ]
  },
  {
-  "name": "pipeline/bau/08-news-tv.ts:165 Argumente getauscht mitAnisearchErsatz",
+  "name": "pipeline/bau/08-news-tv.ts:167 Argumente getauscht mitAnisearchErsatz",
   "aenderungen": [
    {
     "datei": "pipeline/bau/08-news-tv.ts",
@@ -23,7 +23,7 @@
   ]
  },
  {
-  "name": "pipeline/bau/08-news-tv.ts:165 Parameter am Aufrufort entfernt mitAnisearchErsatz (1. von 2)",
+  "name": "pipeline/bau/08-news-tv.ts:167 Parameter am Aufrufort entfernt mitAnisearchErsatz (1. von 2)",
   "aenderungen": [
    {
     "datei": "pipeline/bau/08-news-tv.ts",
@@ -38,7 +38,7 @@
   ]
  },
  {
-  "name": "pipeline/bau/08-news-tv.ts:165 Parameter am Aufrufort entfernt mitAnisearchErsatz (2. von 2)",
+  "name": "pipeline/bau/08-news-tv.ts:167 Parameter am Aufrufort entfernt mitAnisearchErsatz (2. von 2)",
   "aenderungen": [
    {
     "datei": "pipeline/bau/08-news-tv.ts",
@@ -53,7 +53,7 @@
   ]
  },
  {
-  "name": "pipeline/bau/08-news-tv.ts:167 Argumente getauscht lies",
+  "name": "pipeline/bau/08-news-tv.ts:169 Argumente getauscht lies",
   "aenderungen": [
    {
     "datei": "pipeline/bau/08-news-tv.ts",
@@ -68,7 +68,7 @@
   ]
  },
  {
-  "name": "pipeline/bau/08-news-tv.ts:167 Parameter am Aufrufort entfernt lies (1. von 2)",
+  "name": "pipeline/bau/08-news-tv.ts:169 Parameter am Aufrufort entfernt lies (1. von 2)",
   "aenderungen": [
    {
     "datei": "pipeline/bau/08-news-tv.ts",
@@ -83,7 +83,7 @@
   ]
  },
  {
-  "name": "pipeline/bau/08-news-tv.ts:167 Parameter am Aufrufort entfernt lies (2. von 2)",
+  "name": "pipeline/bau/08-news-tv.ts:169 Parameter am Aufrufort entfernt lies (2. von 2)",
   "aenderungen": [
    {
     "datei": "pipeline/bau/08-news-tv.ts",
@@ -98,7 +98,7 @@
   ]
  },
  {
-  "name": "pipeline/bau/08-news-tv.ts:167 Objekt-Eigenschaft entfernt shows",
+  "name": "pipeline/bau/08-news-tv.ts:169 Objekt-Eigenschaft entfernt shows",
   "aenderungen": [
    {
     "datei": "pipeline/bau/08-news-tv.ts",
@@ -113,7 +113,7 @@
   ]
  },
  {
-  "name": "pipeline/bau/08-news-tv.ts:169 Aufruf entfernt",
+  "name": "pipeline/bau/08-news-tv.ts:171 Aufruf entfernt",
   "aenderungen": [
    {
     "datei": "pipeline/bau/08-news-tv.ts",
@@ -128,7 +128,7 @@
   ]
  },
  {
-  "name": "pipeline/bau/08-news-tv.ts:169 Argumente getauscht adnZuordnen",
+  "name": "pipeline/bau/08-news-tv.ts:171 Argumente getauscht adnZuordnen",
   "aenderungen": [
    {
     "datei": "pipeline/bau/08-news-tv.ts",
@@ -143,7 +143,7 @@
   ]
  },
  {
-  "name": "pipeline/bau/08-news-tv.ts:169 Parameter am Aufrufort entfernt adnZuordnen (1. von 3)",
+  "name": "pipeline/bau/08-news-tv.ts:171 Parameter am Aufrufort entfernt adnZuordnen (1. von 3)",
   "aenderungen": [
    {
     "datei": "pipeline/bau/08-news-tv.ts",
@@ -158,7 +158,7 @@
   ]
  },
  {
-  "name": "pipeline/bau/08-news-tv.ts:169 Parameter am Aufrufort entfernt adnZuordnen (2. von 3)",
+  "name": "pipeline/bau/08-news-tv.ts:171 Parameter am Aufrufort entfernt adnZuordnen (2. von 3)",
   "aenderungen": [
    {
     "datei": "pipeline/bau/08-news-tv.ts",
@@ -173,7 +173,7 @@
   ]
  },
  {
-  "name": "pipeline/bau/08-news-tv.ts:169 Parameter am Aufrufort entfernt adnZuordnen (3. von 3)",
+  "name": "pipeline/bau/08-news-tv.ts:171 Parameter am Aufrufort entfernt adnZuordnen (3. von 3)",
   "aenderungen": [
    {
     "datei": "pipeline/bau/08-news-tv.ts",
@@ -188,7 +188,7 @@
   ]
  },
  {
-  "name": "pipeline/bau/08-news-tv.ts:170 Anweisung → if (false)",
+  "name": "pipeline/bau/08-news-tv.ts:172 Anweisung → if (false)",
   "aenderungen": [
    {
     "datei": "pipeline/bau/08-news-tv.ts",
@@ -203,7 +203,7 @@
   ]
  },
  {
-  "name": "pipeline/bau/08-news-tv.ts:170 Argumente getauscht mitAdnFolgen",
+  "name": "pipeline/bau/08-news-tv.ts:172 Argumente getauscht mitAdnFolgen",
   "aenderungen": [
    {
     "datei": "pipeline/bau/08-news-tv.ts",
@@ -218,7 +218,7 @@
   ]
  },
  {
-  "name": "pipeline/bau/08-news-tv.ts:170 Parameter am Aufrufort entfernt mitAdnFolgen (1. von 2)",
+  "name": "pipeline/bau/08-news-tv.ts:172 Parameter am Aufrufort entfernt mitAdnFolgen (1. von 2)",
   "aenderungen": [
    {
     "datei": "pipeline/bau/08-news-tv.ts",
@@ -233,7 +233,7 @@
   ]
  },
  {
-  "name": "pipeline/bau/08-news-tv.ts:170 Parameter am Aufrufort entfernt mitAdnFolgen (2. von 2)",
+  "name": "pipeline/bau/08-news-tv.ts:172 Parameter am Aufrufort entfernt mitAdnFolgen (2. von 2)",
   "aenderungen": [
    {
     "datei": "pipeline/bau/08-news-tv.ts",
@@ -248,7 +248,7 @@
   ]
  },
  {
-  "name": "pipeline/bau/08-news-tv.ts:170 Argumente getauscht adnFolgenListe",
+  "name": "pipeline/bau/08-news-tv.ts:172 Argumente getauscht adnFolgenListe",
   "aenderungen": [
    {
     "datei": "pipeline/bau/08-news-tv.ts",
@@ -263,7 +263,7 @@
   ]
  },
  {
-  "name": "pipeline/bau/08-news-tv.ts:170 Parameter am Aufrufort entfernt adnFolgenListe (1. von 3)",
+  "name": "pipeline/bau/08-news-tv.ts:172 Parameter am Aufrufort entfernt adnFolgenListe (1. von 3)",
   "aenderungen": [
    {
     "datei": "pipeline/bau/08-news-tv.ts",
@@ -278,7 +278,7 @@
   ]
  },
  {
-  "name": "pipeline/bau/08-news-tv.ts:170 Parameter am Aufrufort entfernt adnFolgenListe (2. von 3)",
+  "name": "pipeline/bau/08-news-tv.ts:172 Parameter am Aufrufort entfernt adnFolgenListe (2. von 3)",
   "aenderungen": [
    {
     "datei": "pipeline/bau/08-news-tv.ts",
@@ -293,7 +293,7 @@
   ]
  },
  {
-  "name": "pipeline/bau/08-news-tv.ts:170 Parameter am Aufrufort entfernt adnFolgenListe (3. von 3)",
+  "name": "pipeline/bau/08-news-tv.ts:172 Parameter am Aufrufort entfernt adnFolgenListe (3. von 3)",
   "aenderungen": [
    {
     "datei": "pipeline/bau/08-news-tv.ts",

@@ -472,7 +472,7 @@ function basisDerMeldung(v: Vorschlag, titel: Title[], cartoons: Title[], tag: s
 
 /** Ein Animationsfilm kommt auch Jahrzehnte nach dem Start neu zu einem Anbieter („Das letzte Einhorn“, 1982): nur der genaue Name zählt. */
 function alterFilm(v: Vorschlag, cartoons: Title[]): Basis {
-  const treffer = findeTitel(v.articleTitle, cartoons.filter((c) => c.format === 'MOVIE'), v.category)
+  const treffer = findeTitel(v.articleTitle, cartoons.filter((c) => c.format === 'MOVIE'))
   return treffer && !('mehrdeutig' in treffer) && treffer.genau ? { titel: treffer.titel } : undefined
 }
 

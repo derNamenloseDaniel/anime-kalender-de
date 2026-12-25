@@ -215,6 +215,8 @@ function pruefeRegel(): void {
   })
   schreibeDatei('public/data/animationsfilme.json', [{ id: id(900010) }])
   pruefe('ausgeliefert: kein Fund', beliebterFilmFehlt(bestand).treffer, [])
+  const rand = { a: film({ tmdbId: 21, stimmen: 499 }), b: film({ tmdbId: 23, stimmen: 900, anbieterDe: [] }) }
+  pruefe('beliebt ab 500 Stimmen und nur mit deutschem Anbieter', beliebterFilmFehlt(bestand, rand, [], {}).geprueft, 0)
 }
 
 try {

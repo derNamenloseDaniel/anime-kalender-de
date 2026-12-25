@@ -11,7 +11,7 @@
  */
 import type { Quelle, Release, Title } from '../../shared/types.ts'
 import { addDays } from '../../shared/time.ts'
-import { istKalenderTag } from './kalender-tag.ts'
+import { istKalenderTag, jahrOhneAngabe } from './kalender-tag.ts'
 import { quellenName } from './meldungen.ts'
 import { reihenIndex, staffelKette, teilKette } from './disc-verschiebungen-staffel.ts'
 import { titelnamenKetten } from './disc-verschiebungen-titelname.ts'
@@ -48,12 +48,14 @@ function klartext(html: string): string {
 /**
  * „dd.mm." zum ISO-Tag. Die Tabellen nennen kein Jahr: Ein alter Tag liegt höchstens ein halbes Jahr
  * (`spielraum` Tage) vor dem Artikel, sonst im Folgejahr; den neuen Tag bestimmt `neuerTag` vom alten aus.
+ * „18.12.“ in einem Januar-Artikel ist der vergangene Dezember (`jahrOhneAngabe`), sonst fände die Verschiebung ihren Termin nicht.
  */
 function tagZuIso(ddmm: string, am: string, spielraum: number): string | undefined {
   const m = /^(\d\d)\.(\d\d)\.$/.exec(ddmm)
   if (!m) return undefined
-  const iso = `${am.slice(0, 4)}-${m[2]}-${m[1]}`
-  const tag = iso < addDays(am, -spielraum) ? `${Number(am.slice(0, 4)) + 1}${iso.slice(4)}` : iso
+  const jahr = Math.min(Number(am.slice(0, 4)), jahrOhneAngabe(Number(m[2]), am))
+  const iso = `${jahr}-${m[2]}-${m[1]}`
+  const tag = iso < addDays(am, -spielraum) ? `${jahr + 1}${iso.slice(4)}` : iso
   /* Erst nach dem Jahreswechsel prüfen: Ein 29.02. gilt im Folgejahr oder gar nicht. */
   return istKalenderTag(Number(tag.slice(0, 4)), Number(m[2]), Number(m[1])) ? tag : undefined
 }

@@ -474,6 +474,7 @@ pipeline/check-interne-angaben.ts
 pipeline/check-invarianten-bestand-lauf.ts
 pipeline/check-invarianten.ts
 pipeline/check-ja-hat-weg.ts
+pipeline/check-jahr-ohne-angabe.ts
 pipeline/check-joyn-ablauf.ts
 pipeline/check-joyn-block-wache.ts
 pipeline/check-joyn-danach.ts

@@ -86,16 +86,16 @@ export const MONATE: Record<string, number> = {
 
 /**
  * „7. Oktober", „30. September 2026", „12.10.", „01.10.2026" → ISO. Ohne Jahr gilt das Jahr der
- * Veröffentlichung; nennt ein Dezember-Artikel den Januar, ist das nächste Jahr gemeint.
+ * Veröffentlichung, um Neujahr das davor oder danach (`jahrOhneAngabe`, dort auch `frist`).
  */
-export function datumAus(text: string, veroeffentlicht: string): string | undefined {
+export function datumAus(text: string, veroeffentlicht: string, frist = false): string | undefined {
   const m = /(\d{1,2})\.\s*(?:([A-Za-zÄÖÜäöü]+)|(\d{1,2})\.)\s*(\d{4})?/.exec(text)
   if (!m) return undefined
   const monat = m[2] ? MONATE[m[2].toLowerCase()] : Number(m[3])
   if (!monat || monat > 12) return undefined
   const tag = Number(m[1])
   if (tag < 1 || tag > 31) return undefined
-  const jahr = m[4] ? Number(m[4]) : jahrOhneAngabe(monat, veroeffentlicht)
+  const jahr = m[4] ? Number(m[4]) : jahrOhneAngabe(monat, veroeffentlicht, frist)
   if (!istKalenderTag(jahr, monat, tag)) return undefined
   return `${jahr}-${String(monat).padStart(2, '0')}-${String(tag).padStart(2, '0')}`
 }

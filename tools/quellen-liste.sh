@@ -134,6 +134,7 @@ QUELLEN=(
   data/anbieter-staffeln.json
   # Rohbestand je Anbieter (20.12.2026): was der Anbieter zeigt, 1:1 (Staffeln, Nummern, Titel, Ton).
   data/anbieter-roh.json
+  data/netflix-folgen-staffel.json
   # Lückenliste je Anbieter (20.12.2026), aus dem Rohbestand berechnet.
   data/anbieter-luecken.json
   # Stempel der jüngsten Übernahme (18.10.2026), liest tools/briefkasten-wache.mjs.

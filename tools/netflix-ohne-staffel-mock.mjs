@@ -1,0 +1,97 @@
+// Kulisse und fetch-Attrappe für `pipeline/check-netflix-ohne-staffel-lauf.ts`: „Doppelreihe“ (Staffel 1 = 7001, Staffel 2 = 7002) unter
+// Netflix 100, Netflix zählt durch (1–12, 13–24); „Einteiler“ (7003) unter Netflix 200. Alle Zeilen ohne Staffel und mit der Kennung 7002.
+import { baueFetchAttrappe, istMeldungsabruf, meldungsAntwort } from './fetch-attrappe.mjs'
+
+const URL1 = 'https://www.netflix.com/title/100'
+const URL2 = 'https://www.netflix.com/title/200'
+const stream = (url) => [{ platform: 'netflix', url }]
+const titel = (id, titleDe, url, jpYear, franchiseId) => ({ id, titleDe, format: 'TV', episodes: 12, jpYear, jpStart: `${jpYear}-01-01`, franchiseId, streams: stream(url) })
+const titles = [titel(7001, 'Doppelreihe', URL1, 2020, 7001), titel(7002, 'Doppelreihe 2', URL1, 2021, 7001), titel(7003, 'Einteiler', URL2, 2019, 7003)]
+const reihe = (ids) => ids.map((id) => ({ id, name: titles.find((t) => t.id === id).titleDe, format: 'TV', jpStart: titles.find((t) => t.id === id).jpStart }))
+const listen = {
+  100: { staffeln: [{ seq: 1, name: 'St. 1', folgen: 12, erste: 1 }, { seq: 2, name: 'St. 2', folgen: 12, erste: 13 }] },
+  200: { staffeln: [{ seq: 1, name: 'St. 1', folgen: 12, erste: 1 }, { seq: 2, name: 'St. 2', folgen: 12, erste: 13 }] },
+}
+/* Die geerbte Liste der Doppelreihe nennt nur Staffel 1: An der Basis wird Staffel 2 damit `available: false`. */
+const STAFFELTEXT = (kennung) => JSON.stringify(kennung === 100 ? listen[kennung].staffeln.slice(0, 1) : listen[kennung].staffeln)
+
+export const KULISSE_DATEIEN = {
+  'public/data/titles.json': titles,
+  'public/data/franchises.json': { 7001: reihe([7001, 7002]) },
+  'public/data/cartoons.json': [],
+  'public/data/ohne-synchro.json': [],
+  'data/anbieter-staffeln.json': listen,
+  'data/anisearch.json': { 7001: { anisearchId: 1 }, 7002: { anisearchId: 2 } },
+  'data/anisearch-folgen.json': { 1: { folgen: [{ nr: 2, de: 'Der Aufbruch' }] }, 2: { folgen: [{ nr: 1, de: 'Die Heimkehr' }] } },
+  /* Ein Altbeleg, damit die Datei eine Liste ist; die Prüfung rechnet ihn heraus. */
+  'data/dub-confirmed.yaml': '- anilistId: 8888\n  platform: netflix\n  url: https://www.netflix.com/title/999\n  dub: true\n  checkedAt: "2026-12-01"\n',
+  'daniel-zum-abarbeiten/listen/leer.md': '',
+  'data/cartoon-folgen.json': {},
+  'data/curated/leer.yaml': '[]',
+  'data/netflix-folgen-staffel.json': {},
+}
+
+/* Netflix-Nummern: 2 trägt einen bekannten Folgentitel der Staffel 1, 20 und 21 sind unbekannt, 5500 kommt mit Staffel. */
+const FOLGEN = [
+  { url: URL1, nr: 2, titel: 'Der Aufbruch', gti: '5502', staffel: null },
+  { url: URL1, nr: 20, titel: 'Unbekannt A', gti: '5520', staffel: null },
+  { url: URL1, nr: 21, titel: 'Unbekannt B', gti: '5521', staffel: null },
+  { url: URL2, nr: 14, titel: 'Unbekannt C', gti: '6614', staffel: null },
+]
+const titelId = (url) => (url === URL1 ? 7002 : 7003)
+const meldung = (f, i) => ({
+  id: 940000 + i,
+  plattform: 'netflix',
+  url: f.url,
+  sprachen: '["de|Deutsch"]',
+  befund: 'dub',
+  titel: null,
+  folgen: null,
+  folge_nr: f.nr,
+  staffel: f.staffel,
+  staffeln: STAFFELTEXT(f.url === URL1 ? 100 : 200),
+  serientitel: null,
+  notiz: `Gemessen — Folge ${f.nr}: ${f.titel}`,
+  teil_von: null,
+  teil_bis: null,
+  gemeldet_am: '2026-12-25T11:00:00Z',
+  seiten_kennung: null,
+  /* Wie bei Sword Art Online ohne Titelkennung: die Zuordnung nimmt dann alle Titel der Adresse. */
+  titel_id: f.url === URL1 ? null : titelId(f.url),
+  folge: f.gti,
+  abos: null,
+  vorhanden: 'ja',
+  ton_de: 'ja',
+  art: 'gemessen',
+})
+const rohfolge = (f, i) => ({
+  id: 950000 + i,
+  url: f.url,
+  asin: null,
+  gti: f.gti,
+  nummer: f.nr,
+  titel: f.titel,
+  erschienen: null,
+  dauer_sek: null,
+  sprachen: '["de|Deutsch"]',
+  untertitel: null,
+  staffel_text: null,
+  staffel_nr: f.staffel,
+  gemeldet_am: '2026-12-25T11:00:00Z',
+  titel_id: titelId(f.url),
+  plattform: 'netflix',
+  seiten_kennung: null,
+  vorhanden: 'ja',
+  ton_de: 'ja',
+})
+const mitStaffel = { url: URL2, nr: 1, titel: 'Unbekannt D', gti: '5500', staffel: 1 }
+const meldungen = [...FOLGEN, mitStaffel].map(meldung)
+const rohfolgen = FOLGEN.map(rohfolge)
+const json = (body) => new Response(JSON.stringify(body), { status: 200 })
+
+globalThis.fetch = baueFetchAttrappe((adresse, opt) => {
+  const u = new URL(String(adresse))
+  if (u.searchParams.get('rohfolgen') === '1') return u.searchParams.get('namen') === '1' ? json({ namen: [] }) : json({ folgen: rohfolgen, weiter: null })
+  if (u.searchParams.get('alle') === '1') return json({ pruefungen: meldungen, weiter: null })
+  return istMeldungsabruf(adresse, opt) ? meldungsAntwort(meldungen) : undefined
+})

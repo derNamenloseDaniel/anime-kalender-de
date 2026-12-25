@@ -15,3 +15,5 @@ Welcher Crunchyroll-Block zählt: der, der den Titel oder seine Staffelnummer ne
 **Offen:** Nicht prüfbar sind Titel, deren Crunchyroll-Tage vor dem 29.05.2021 liegen oder dem japanischen Ende gleichen. Dort bleibt der Disc-Tag, bis ein Artikel den früheren Start belegt (`data/erstausgabe-von-hand.yaml`).
 
 Prüfung: `pipeline/check-frueher-deutsch.ts`, Mutanten: `tools/mutationen/n50-erstausgabe-adn-staffel.json`.
+
+- Falle (PR 8167): `setzeSpaetestensSeit` läuft später und machte aus dem Disc-Tag „spätestens seit“, wenn ein Beleg davor liegt. Ist der Disc-Tag schon gestrichen, fehlt ihm die Vorlage (Yaiba: Samurai Legend, 177476). Darum merkt sich `entfalleneDiscTage` die gestrichenen Tage des Laufs.

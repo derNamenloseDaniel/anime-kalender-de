@@ -10,9 +10,8 @@
  * saubere Einteilung liefern Netflix und Prime Video, und unsere eigene kommt
  * von AniList. Die bleibt maßgeblich.
  *
- * Daraus folgt die Reihenfolge der Fälle unten: Erst wird versucht, **ohne**
- * jede Zuordnung auszukommen. Nur wenn das nicht geht, wird gerechnet — und
- * wenn die Rechnung nicht exakt aufgeht, bleibt der Eintrag ungeklärt.
+ * Daraus folgt die Reihenfolge der Fälle unten: Erst wird versucht, **ohne** jede Zuordnung auszukommen. Nur wenn das nicht geht, wird
+ * gerechnet; geht die Rechnung nicht exakt auf, bleibt der Eintrag ungeklärt.
  */
 import type { Title } from '../../shared/types.ts'
 import { vollstaendigDeutsch } from './crunchyroll-vollstaendig.ts'
@@ -21,7 +20,6 @@ import { ohneJapanischeZwillinge } from './cr-zwillingsblock.ts'
 
 /**
  * Eine Folge, für die die Content-API eine deutsche Fassung führt.
- *
  * `verfuegbarAb` ist das `premium_available_date` **des deutschen Objekts**,
  * nicht das der Folge in der Staffelliste. Der Unterschied ist der ganze Punkt:
  * `/seasons/<id>/episodes` liefert immer die Episoden der Originalstaffel, und

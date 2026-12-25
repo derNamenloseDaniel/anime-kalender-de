@@ -13,20 +13,17 @@ export interface OhneReleaseBefund {
 }
 
 /**
- * Wege der Claude-Lesung, die kein Streaming sind: ihr Verlust ist kein fehlender Streaming-Termin (Disc, Fernsehen, Kino; `quellen.md`, 04.11.2026).
- * Anlass 09.12.2026: 54 der 64 neuen Einträge waren Disc- und Fernsehmeldungen aus `bau/claude-termine.ts`, das jeden Verlust mit seinem Weg schreibt.
+ * Wege der Claude-Lesung, die kein Streaming sind (`quellen.md`, 04.11.2026). Am 09.12.2026 waren 54 der 64 neuen Einträge Disc- und Fernsehmeldungen.
  */
 const KEIN_STREAMING = new Set(['disc', 'tv', 'kino'])
 
 /** Streaming-Meldung? Ein Eintrag ohne Anbieter oder mit einem Anbieter außerhalb von Disc, Fernsehen und Kino zählt (fail closed). */
 export const istStreamingMeldung = (e: NichtZugeordnet): boolean => e.anbieter.length === 0 || e.anbieter.some((a) => !KEIN_STREAMING.has(a))
 
-/** Ein Termin des gebauten Kalenders, so weit der Wächter ihn braucht: Namen (Termin und Titel), Plattform, Starttag, Belege. */
-export interface KalenderTermin {
+/** Ein Termin des gebauten Kalenders, so weit der Wächter ihn braucht: Namen (Termin und Titel), Plattform, Prime-Kanal, Starttag, Belege. */
+export interface KalenderTermin extends Pick<Release, 'kanal'> {
   namen: string[]
   platform: string
-  /** Prime-Zusatzkanal des Termins („Aniverse“). */
-  kanal?: string
   tag?: string
   sources: string[]
 }
@@ -42,25 +39,16 @@ export function kalenderTermine(releases: Release[], titel: Title[]): KalenderTe
     sources: r.sources ?? [],
   }))
 }
-
 const glatt = (s: string): string => s.toLowerCase().replace(/[^\p{L}\d]+/gu, '')
 /** Kern des gemeldeten Namens ohne Staffel- oder Teilzusatz hinter einem Gedankenstrich („Berserk – Part 2“ → „berserk“). */
 const kernName = (titel: string): string => glatt(titel.split(/\s[–-]\s/)[0]!)
 
 /**
- * Ist der gemeldete Anbieter der des Termins? Ein Anbieter ohne eigene Seite (Aniverse) steht im Kalender als Kanal von Prime Video: Der Streaming-Guide
- * meldete „Berserk – Part 2“ bei aniverse, der Termin am selben Tag stand als Prime Video mit Kanal Aniverse da und galt trotzdem als fehlend (25.12.2026).
- */
-const gleicherAnbieter = (gemeldet: string, t: KalenderTermin): boolean =>
-  gemeldet === t.platform || (hatKeineEigeneSeite(gemeldet as PlatformId) && t.platform === 'primevideo' && glatt(t.kanal ?? '') === gemeldet)
-
-/**
  * **Steht die Meldung schon als Termin im Kalender?** Die Claude-Lesung zählt eine Meldung als Verlust, wenn sie den Staffelzusatz keinem Titel
- * zuordnet; der Termin steht oft trotzdem da (Shaman King – Staffel 4, Berserk – Part 2: Handeintrag mit diesem Artikel als Beleg; Goblin Slayer
- * Staffel 2: Termin aus einem anderen Artikel am selben Tag). Belegt heißt: ein Name des Termins oder seines Titels beginnt mit dem Kern der
- * Meldung, und der Termin nennt den Artikel als Beleg oder startet am gemeldeten Tag beim gemeldeten Anbieter. Ein Einzelartikel trägt statt
- * eines Titels die Überschrift („RTL+ nimmt drei beliebte Anime-Klassiker …“): ihn belegt jeder Termin mit dem Artikel als Beleg; was davon
- * fehlt, steht mit eigenem Titel aus der Claude-Lesung auf der Liste (Die Biene Maja).
+ * zuordnet; der Termin steht oft trotzdem da (Shaman King – Staffel 4, Berserk – Part 2: Handeintrag mit diesem Artikel; Goblin Slayer Staffel 2:
+ * anderer Artikel, selber Tag). Belegt heißt: Ein Name des Termins oder seines Titels beginnt mit dem Kern der Meldung, und der Termin nennt den
+ * Artikel als Beleg oder startet am gemeldeten Tag beim gemeldeten Anbieter. Ein Einzelartikel trägt statt eines Titels die Überschrift („RTL+ nimmt
+ * drei beliebte Anime-Klassiker …“): ihn belegt jeder Termin mit dem Artikel; was fehlt, steht mit eigenem Titel auf der Liste (Die Biene Maja).
  */
 export function belegtDurchTermin(e: NichtZugeordnet, termine: KalenderTermin[]): boolean {
   if (e.quelle === 'Einzelartikel' && termine.some((t) => t.sources.includes(e.artikel))) return true
@@ -90,4 +78,12 @@ export const befundSchluessel = (b: OhneReleaseBefund): string => `${b.eintrag.a
 export function gegenBekannte(befunde: OhneReleaseBefund[], bekannt: readonly string[]): { neu: string[]; erledigt: string[] } {
   const aktuell = new Set(befunde.map(befundSchluessel))
   return { neu: [...aktuell].filter((k) => !bekannt.includes(k)), erledigt: bekannt.filter((k) => !aktuell.has(k)) }
+}
+
+/**
+ * Ist der gemeldete Anbieter der des Termins? Ein Anbieter ohne eigene Seite (Aniverse) steht im Kalender als Kanal von Prime Video: Der Streaming-Guide
+ * meldete „Berserk – Part 2“ bei aniverse, der Termin am selben Tag stand als Prime Video mit Kanal Aniverse da und galt trotzdem als fehlend (25.12.2026).
+ */
+function gleicherAnbieter(gemeldet: string, t: KalenderTermin): boolean {
+  return gemeldet === t.platform || (hatKeineEigeneSeite(gemeldet as PlatformId) && t.platform === 'primevideo' && glatt(t.kanal ?? '') === gemeldet)
 }

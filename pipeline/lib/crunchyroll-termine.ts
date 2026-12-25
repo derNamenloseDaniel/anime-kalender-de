@@ -19,9 +19,7 @@
  * Synchro, die nur einen Disc-Termin hatten** — bei jedem einzelnen behauptete
  * die Seite einen Termin, der etwas ganz anderes meint.
  *
- * Das ist derselbe Fehler wie am 15.08.2026 („In der Ferne gesucht, was im
- * Haus lag") — nur teurer, weil er nicht eine Recherche verdoppelt, sondern
- * den Kalender falsch macht.
+ * Derselbe Fehler wie am 15.08.2026 („In der Ferne gesucht, was im Haus lag"), nur teurer: Er macht den Kalender falsch.
  *
  * ## Warum es ein eigenes Modul ist
  *
@@ -54,7 +52,6 @@
  * Gepaart wird chronologisch: unsere Staffeln nach japanischem Jahr,
  * Crunchyrolls Blöcke nach ihrem ersten deutschen Termin. Eine Fortsetzung
  * erscheint später als ihr Vorgänger, in Japan wie hier.
- *
  * **Der erste Anlauf war strenger und traf den Anlass nicht.** Er verlangte
  * 1:1 — ein Titel, ein Block — und leitete 169 Termine ab, unter denen die
  * Apothekerin fehlte: Sie hängt mit zwei Staffeln an einer Adresse. Die
@@ -239,17 +236,6 @@ function verwirfPaar(grund: string, serie: CrSerie, titel: number, zahl: string)
   return null
 }
 
-/**
- * Der Block ohne seine Zwischenfolgen, wenn genau dann die Folgenzahl des Titels aufgeht. Eine Zusammenfassung trägt bei Crunchyroll keine ganze Nummer
- * („7.5“) und zählt in unserer Folgenzahl nicht mit (The Faraway Paladin: 13 datiert, 12 laut Bestand, 25.12.2026).
- */
-function ohneZwischenfolgen(block: CrStaffel, titel: Title): CrStaffel {
-  const folgen = datierte(block)
-  const nummerierte = folgen.filter((f) => f.nummer !== undefined)
-  if (nummerierte.length !== titel.episodes) return block
-  return { ...block, deutsch: block.deutsch - (folgen.length - nummerierte.length), deutscheFolgen: nummerierte }
-}
-
 /** Der Termin für ein Paar aus Titel und Block — `null`, wenn die ganze Serie verworfen wird. */
 function terminAusPaar(serie: CrSerie, titel: Title, roherBlock: CrStaffel, jetzt: number): CrTermin | null {
   const block = ohneZwischenfolgen(roherBlock, titel)
@@ -315,8 +301,7 @@ function terminAusPaar(serie: CrSerie, titel: Title, roherBlock: CrStaffel, jetz
       die ganze Reihe durch (Staffel 2 beginnt bei 13), unser Release zählt ab 1. Ungeprüft
       übernommen, ergaben sich Beobachtungen hinter dem Staffelende — acht Zusicherungen
       brachen den Bau ab (20.09.2026, Lauf 35507532910: „letzter Termin liegt vor der
-      frühesten belegten Beobachtung"). Gesetzt wird deshalb nur, was bei 1 anfängt und die
-      Folgenzahl nicht überschreitet.
+      frühesten belegten Beobachtung"). Gesetzt wird nur, was bei 1 anfängt und nicht über die Folgenzahl geht.
     */
     beobachtet: beobachtetVon(folgen, mitWerkszahl ? titel.episodes! : folgen.length, laufend ? lueckenlosAb(folgen)! - 1 : 0),
     rhythmus,
@@ -667,4 +652,15 @@ function passtZaehlung(st: CrStaffel, art: (typeof ZAEHLUNGEN)[number], gesehen:
   const tage = new Map(datierte(st).filter((f) => f[art]).map((f) => [String(f[art]), nachBerlin(f.verfuegbarAb!)?.datum]))
   const gemeinsam = gesehen.filter(([n]) => tage.has(n))
   return gemeinsam.length > 0 && gemeinsam.every(([n, d]) => tage.get(n) === d)
+}
+
+/**
+ * Der Block ohne seine Zwischenfolgen, wenn genau dann die Folgenzahl des Titels aufgeht. Eine Zusammenfassung trägt bei Crunchyroll keine ganze Nummer
+ * („7.5“) und zählt in unserer Folgenzahl nicht mit (The Faraway Paladin: 13 datiert, 12 laut Bestand, 25.12.2026).
+ */
+function ohneZwischenfolgen(block: CrStaffel, titel: Title): CrStaffel {
+  const folgen = datierte(block)
+  const nummerierte = folgen.filter((f) => f.nummer !== undefined)
+  if (nummerierte.length !== titel.episodes) return block
+  return { ...block, deutsch: block.deutsch - (folgen.length - nummerierte.length), deutscheFolgen: nummerierte }
 }

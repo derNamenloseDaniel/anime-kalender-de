@@ -5665,6 +5665,7 @@ pruefe(
   const rss = newsRss(
     [{ am: '2026-09-17', titelId: 1, titel: 'A & B <C>', slug: 'a', meldungen: [{ art: 'kino', platform: 'kino', datum: '2026-09-29' }] }] as unknown as Parameters<typeof newsRss>[0],
     'https://anime-kalender.de/',
+    (id) => id,
   )
   pruefe(
     'der News-Feed maskiert Titel und nennt den Satz der Seite',

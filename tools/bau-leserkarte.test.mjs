@@ -24,12 +24,13 @@ assert.deepEqual(
   ['x/a.json ← pipeline/a.ts:1 (lesen)'],
 )
 
-const wurzel = mkdtempSync(join(tmpdir(), 'leserkarte-test-'))
+const wurzel = mkdtempSync(join(tmpdir(), 'leserkarte test ü-'))
 try {
   mkdirSync(join(wurzel, ordner, 'voices'), { recursive: true })
   mkdirSync(join(wurzel, 'pipeline'), { recursive: true })
   writeFileSync(join(wurzel, ordner, 'alt.json'), '[]')
   writeFileSync(join(wurzel, ordner, 'neu.json'), '[]')
+  writeFileSync(join(wurzel, ordner, 'per url.json'), '[]')
   writeFileSync(
     join(wurzel, 'pipeline', 'probe.cjs'),
     [
@@ -41,6 +42,8 @@ try {
       "fs.readdirSync(d + '/voices')",
       "fs.existsSync(d + '/fehlt.json')",
       "fs.readFileSync(process.argv[1], 'utf8')",
+      // Lesen über eine file:-Adresse (wie `readFileSync(new URL(…))`) zählt wie der Pfad, auch mit Leerzeichen und Umlaut im Ordner.
+      "fs.readFileSync(require('node:url').pathToFileURL(d + '/per url.json'), 'utf8')",
     ].join('\n'),
   )
   const log = join(wurzel, 'zugriffe.jsonl')
@@ -56,6 +59,7 @@ try {
   assert.deepEqual(karte, [
     `${ordner}/alt.json ← pipeline/probe.cjs:3 (lesen)`,
     `${ordner}/fehlt.json ← pipeline/probe.cjs:7 (existiert)`,
+    `${ordner}/per url.json ← pipeline/probe.cjs:9 (lesen)`,
     `${ordner}/voices ← pipeline/probe.cjs:6 (verzeichnis)`,
   ])
   // Ohne die beiden Variablen tut die Sonde nichts: kein Log.
@@ -70,4 +74,4 @@ try {
 } finally {
   rmSync(wurzel, { recursive: true, force: true })
 }
-console.log('✓ bau-leserkarte: Auswertung, Sonde (lesen, existiert, Verzeichnis, schreiben), Aus-Schalter')
+console.log('✓ bau-leserkarte: Auswertung, Sonde (lesen, existiert, Verzeichnis, schreiben, file:-Adresse), Aus-Schalter')

@@ -115,7 +115,7 @@ gleich('Fundstelle: dieselbe Datei einmal, zwei Dateien beide, eine Lesung ohne 
 ], [[`${ADRESSE}A.de.json.gz`], [`${ADRESSE}A.de.json.gz`, `${ADRESSE}B.de.json.gz`], []])
 
 {
-  const reihe: [string, Paar[]][] = [['GKULISSEA', PLATZ], ['GKULISSEB', GLEICH], ['GKULISSEC', [[NIE], [D02]]], ['GKULISSED', [[NIE, D02], [NIE, D02]]], ['GKULISSEE', [[NIE, '2022-01-15T20:00:00Z', D02], ['2022-01-08T20:00:00Z']]], ['GKULISSEF', [[D02, '2021-03-15T17:00:00Z']]]]
+  const reihe: [string, Paar[]][] = [['GKULISSEA', PLATZ], ['GKULISSEB', GLEICH], ['GKULISSEC', [[NIE], [D02]]], ['GKULISSED', [[NIE, D02, '2020-01-01T16:00:00Z'], [NIE, D02]]], ['GKULISSEE', [[NIE, '2022-01-15T20:00:00Z', D02], ['2022-01-08T20:00:00Z']]], ['GKULISSEF', [[D02, '2021-03-15T17:00:00Z']]]]
   const gemerkt = Object.assign({}, ...reihe.map(([id, p]) => gedaechtnis(id, p))) as SpaetesteTage
   const alle = reihe.map(([id, p]) => serie(id, p.map(([g]) => g)))
   const zweite = { ...alle[1]!, url: 'https://www.crunchyroll.com/de/kulisse-b' }

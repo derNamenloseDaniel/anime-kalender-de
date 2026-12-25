@@ -184,6 +184,12 @@ export function durchAnilistBekannt(zuordnung: Record<string, { anisearchId?: nu
     .map(([, e]) => String(e.anisearchId))
 }
 
+/** Was `lastError` nennt, wenn ein Lauf nichts verarbeitet hat; ohne die zweite Ursache stünde ein Ausfall von AniList ohne Grund da. */
+function ursache(fehler: number, wartend: number): string | undefined {
+  if (fehler > 0) return `${fehler} Abrufe fehlgeschlagen (HTTP-Fehler, Token prüfen)`
+  return wartend > 0 ? `AniList ohne Antwort, ${wartend} Einträge mit MAL-Kennung warten` : undefined
+}
+
 async function main(): Promise<void> {
   const t = token()
   /* Ohne Token antwortet `/v1/anime/<Kennungen>` mit 403 (gemessen im Lauf 37629092125, 07.10.2026) — in Actions braucht es das Secret `ANISEARCH_TOKEN`. */
@@ -212,6 +218,7 @@ async function main(): Promise<void> {
   log(`aniSearch-Einträge: ${deutsch.length} mit Deutsch offen, ${rest.length} weitere offen, ${nachtragen.length} ohne Synonyme, ${ziel.length} in diesem Lauf`)
   let neu = 0
   let fehler = 0
+  let wartend = 0
   for (let k = 0; k < ziel.length; k += 10) {
     const teil = ziel.slice(k, k + 10)
     const antwort = await holen<{ results?: Roh[] }>(`https://api.anisearch.com/v1/anime/${teil.join(',')}?lang=de`, t)
@@ -220,14 +227,16 @@ async function main(): Promise<void> {
       continue
     }
     const rohe = antwort.results ?? []
-    neu += sortiereEin(rohe, eintraege, ausgelassen, await anilistUrteilZu(rohe.filter((r) => !eintraege[String(r.id)])))
+    const verarbeitet = sortiereEin(rohe, eintraege, ausgelassen, await anilistUrteilZu(rohe.filter((r) => !eintraege[String(r.id)])))
+    neu += verarbeitet
+    wartend += rohe.length - verarbeitet
     writeJson('data/anisearch-eintraege.json', eintraege)
     writeJson(AUSGELASSEN, ausgelassen)
     await sleep(pause)
   }
   log(`${neu} Einträge neu, ${Object.keys(eintraege).length} insgesamt, ${Object.keys(ausgelassen).length} ausgelassen (${gruendeText(ausgelassen)})`)
   /* Nichts offen ist Erfolg; lauter Fehlschläge (403 ohne gültiges Token) sind keiner und tragen ihre Ursache in `lastError`. */
-  recordSource('anisearch-eintraege', neu, fehler > 0 ? `${fehler} Abrufe fehlgeschlagen (HTTP-Fehler, Token prüfen)` : undefined, undefined, ziel.length === 0)
+  recordSource('anisearch-eintraege', neu, ursache(fehler, wartend), undefined, ziel.length === 0)
 }
 
 if (process.argv[1]?.endsWith('fetch-anisearch-eintraege.ts')) await main()

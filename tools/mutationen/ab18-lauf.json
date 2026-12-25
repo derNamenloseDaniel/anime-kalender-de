@@ -1,0 +1,198 @@
+[
+  {
+    "name": "Sammler: AniList-Urteil nicht übergeben",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "await anilistUrteilZu(rohe.filter((r) => !eintraege[String(r.id)])))",
+        "ersetze": "undefined)",
+        "zeile": 230
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18-lauf.ts"
+    ]
+  },
+  {
+    "name": "Sammler: AniList-Urteil als leer angenommen",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "await anilistUrteilZu(rohe.filter((r) => !eintraege[String(r.id)])))",
+        "ersetze": "{ hentai: new Set(), ab18: new Set() })",
+        "zeile": 230
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18-lauf.ts"
+    ]
+  },
+  {
+    "name": "Sammler: AniList auch zum Altbestand gefragt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "anilistUrteilZu(rohe.filter((r) => !eintraege[String(r.id)]))",
+        "ersetze": "anilistUrteilZu(rohe)",
+        "zeile": 230
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18-lauf.ts"
+    ]
+  },
+  {
+    "name": "Sammler: Ausgelassene nicht geschrieben",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "writeJson(AUSGELASSEN, ausgelassen)",
+        "ersetze": "void ausgelassen",
+        "zeile": 234
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18-lauf.ts"
+    ]
+  },
+  {
+    "name": "Sammler: Ausgelassene als Liste geschrieben",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "writeJson(AUSGELASSEN, ausgelassen)",
+        "ersetze": "writeJson(AUSGELASSEN, Object.keys(ausgelassen))",
+        "zeile": 234
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18-lauf.ts"
+    ]
+  },
+  {
+    "name": "Sammler: frühere Ausgelassene nicht gelesen",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "const ausgelassen = readJson<Ausgelassen>(AUSGELASSEN, {})",
+        "ersetze": "const ausgelassen: Ausgelassen = {}",
+        "zeile": 203
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18-lauf.ts"
+    ]
+  },
+  {
+    "name": "Sammler: Ausgelassene gelten nicht als bekannt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "[...Object.keys(eintraege), ...Object.keys(ausgelassen)]",
+        "ersetze": "[...Object.keys(eintraege)]",
+        "zeile": 204
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18-lauf.ts"
+    ]
+  },
+  {
+    "name": "Sammler: Verarbeitete nicht gezählt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "neu += verarbeitet",
+        "ersetze": "neu += 0",
+        "zeile": 231
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18-lauf.ts"
+    ]
+  },
+  {
+    "name": "Sammler: Wartende nicht gezählt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "wartend += rohe.length - verarbeitet",
+        "ersetze": "wartend += 0",
+        "zeile": 232
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18-lauf.ts"
+    ]
+  },
+  {
+    "name": "Sammler: Ursache AniList nicht genannt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "ursache(fehler, wartend)",
+        "ersetze": "ursache(fehler, 0)",
+        "zeile": 239
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18-lauf.ts"
+    ]
+  },
+  {
+    "name": "AniList: strenger Abruf aus, Ausfall gilt als leere Antwort",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "holeMedien(mals, undefined, true)",
+        "ersetze": "holeMedien(mals, undefined, false)",
+        "zeile": 99
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18-lauf.ts"
+    ]
+  },
+  {
+    "name": "Katalogabfrage: Hentai nicht ausgeschlossen",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/anilist.ts",
+        "suche": "genre_not_in: [\"Hentai\"], ",
+        "ersetze": "",
+        "zeile": 297
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18-lauf.ts"
+    ]
+  },
+  {
+    "name": "Katalogabfrage: ab 18 wieder gesperrt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/anilist.ts",
+        "suche": "genre_not_in: [\"Hentai\"], ",
+        "ersetze": "genre_not_in: [\"Hentai\"], isAdult: false, ",
+        "zeile": 297
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18-lauf.ts"
+    ]
+  },
+  {
+    "name": "Katalogabfrage: Vermerk nicht abgefragt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/anilist.ts",
+        "suche": "id idMal isAdult",
+        "ersetze": "id idMal",
+        "zeile": 298
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18-lauf.ts"
+    ]
+  }
+]

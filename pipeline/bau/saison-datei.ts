@@ -2,6 +2,7 @@ import { log, readJson, writeJson } from '../lib/util.ts'
 import type { Release, Title } from '../../shared/types.ts'
 import { istSerie, saisonVon, saisonZeitraum, versetzt, type SaisonTag } from '../../shared/saison.ts'
 import { todayIso } from '../../shared/time.ts'
+import { spaetesterTag } from '../lib/start-tag.ts'
 import { OUT, mitAnkuendigung } from './grundlagen.ts'
 import { katalogAusBestand, releasesNachTitel } from './saison-deutsch.ts'
 
@@ -30,9 +31,6 @@ export function schreibeSaisonDatei(titles: Map<number, Title>, releases: Releas
   log(`saison.json: ${Object.keys(jp).length} Serien mit Japan-Start, ${katalog.length} angekündigte Katalogtitel der nächsten Saison`)
   schreibeAusblickDatei(heute, new Set([...katalog, ...ausBestand].map((k) => k.id)), [...titles.values()].filter((t) => !kern.has(t.id)))
 }
-
-/** Der späteste Tag, den ein Japan-Start (`JJJJ`, `JJJJ-MM`, `JJJJ-MM-TT`) noch haben kann. */
-const spaetesterTag = (jpStart: string): string => (jpStart.length === 4 ? `${jpStart}-12-31` : jpStart.length === 7 ? `${jpStart}-31` : jpStart)
 
 /**
  * **`saison-ausblick.json`** (Daniel, 09.10.2026): alle Serien ohne Synchro, die nach der laufenden Saison starten — mit Japan-Start so genau, wie AniList ihn kennt

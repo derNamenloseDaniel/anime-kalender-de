@@ -306,6 +306,7 @@ function schreiber(vorher, modus, env = {}, { titel = EIN_TITEL, belege = '' } =
   assert.deepEqual(kanal[1].erklaert, [
     '1 Titel ohne Synchro-Beleg, weil ihr Ja nur Amazons Sprachangabe auf einem Kanal-Titel war',
     'primevideo: 1 Synchro-Belege herabgestuft (Kanal-Titel, Amazons Sprachangabe)',
+    'Wege nicht einzeln eingeordnet: kein lesbarer Stand passt zur vorigen Zeile, nur Zähler verglichen',
   ])
   const ohneBeleg = schreiber([vorKanal], [], {}, { titel: [prime(900001, false), prime(900002, true)] })
   assert.ok(ohneBeleg[1].auffaellig?.length, 'ohne den Kanal-Beleg steht dieselbe Abnahme als Verlust da')

@@ -1,6 +1,7 @@
 /**
  * Zusicherung: Trägt eine aniSearch-Seite `p` (Deutsch geplant) und liegt ihr Träger-AniList-Titel nur im Katalog, kommt der AniList-Titel in den Bestand
- * und die Seite bekommt keine zweite Kennung (PR 3528: aniSearch 20905 / AniList 199112, MAL-Dublette im Bestandsbau). Marke `-` ändert nichts.
+ * und die Seite bekommt keine zweite Kennung (PR 3528: aniSearch 20905 / AniList 199112, MAL-Dublette im Bestandsbau). Marke `-` ändert nichts; `d` und `c`
+ * holt danach `holeVertonteAusKatalog` (25.12.2026, PR 8107: aniSearch 21731 / AniList 213131), mit demselben Ergebnis.
  * Der Bau läuft wirklich (`baueTitel`) gegen eine Kulisse unter `AK_ROOT` mit erfundenen Kennungen ab 900000.
  */
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
@@ -72,9 +73,9 @@ try {
   pruefe('Handurteil „keine Synchro“: die Seite bleibt wie bisher eine Zeile', titles.has(BASIS + 900103))
   pruefe('Träger steht schon im Bestand: kein zweiter Titel, keine Seitenzeile', titles.has(900004) && !titles.has(BASIS + 900104))
   pruefe('Träger im Bestand: der Titel aus dem Medium bleibt unüberschrieben (Folgen 1, nicht 5 aus dem Katalog)', titles.get(900004)?.episodes === 1, titles.get(900004)?.episodes)
-  pruefe('Marke „d“: der Träger 900005 bleibt im Katalog', !titles.has(900005))
-  pruefe('Marke „c“: der Träger 900006 bleibt im Katalog', !titles.has(900006))
-  pruefe('nur 900001 kommt dazu, 900004 aus dem Medium', ids.filter((i) => i < BASIS).sort().join(',') === '900001,900004', ids)
+  pruefe('Marke „d“: der Träger 900005 steht im Bestand, seine Seite hat keine Zeile', titles.has(900005) && !titles.has(BASIS + 900105))
+  pruefe('Marke „c“: der Träger 900006 steht im Bestand, seine Seite hat keine Zeile', titles.has(900006) && !titles.has(BASIS + 900106))
+  pruefe('900001, 900005 und 900006 kommen dazu, 900004 aus dem Medium', ids.filter((i) => i < BASIS).sort().join(',') === '900001,900004,900005,900006', ids)
   const logZeile = zeilen.find((z) => z.includes('Geplante Synchro (p)'))
   pruefe('Log nennt geholte und durch Handurteil ausgelassene Kennungen', logZeile?.includes('1 Träger aus dem Katalog geholt (900001), 1 durch Handurteil ausgelassen (900003)') === true, logZeile)
 } finally {

@@ -198,6 +198,8 @@ pruefe('ein zweiter Abruf derselben Staffel verdoppelt nichts', folgen.size === 
       offeneEintraege: () => [],
       globalThis: { akDisneyStandEinarbeiten: async () => null, AK_DISNEY_NETZ: { frischGemeldet: async () => new Set() }, AK_DISNEY_WEG: wegKontext.AK_DISNEY_WEG, akDisneyAntwortet: wegKontext.akDisneyAntwortet, akDisneyStaffelnGemeldet: wegKontext.akDisneyStaffelnGemeldet, akDisneyStaffelNeinSchluessel: wegKontext.akDisneyStaffelNeinSchluessel, akDisneyMerkend: wegKontext.akDisneyMerkend },
       liste: {},
+      kennung: () => null,
+      eintragNachtragen() {},
       WORKER: 'w',
       fetch: async () => ({ ok: true, json: async () => antwort }),
       gemeldeteHolen: async () => new Set(),
@@ -235,6 +237,8 @@ pruefe('ein zweiter Abruf derselben Staffel verdoppelt nichts', folgen.size === 
       liste: { a: eintrag('https://x/frisch'), b: eintrag('https://x/leer'), c: eintrag('https://x/netz') },
       WORKER: 'w',
       fetch: async () => ({ ok: true, json: async () => ({ gemeldet: [], adressen: [], eintraege: [] }) }),
+      kennung: () => null,
+      eintragNachtragen() {},
       gemeldeteHolen: async (u) => {
         anfragen.push(u)
         if (u.endsWith('/netz')) return new Set() // Netzfehler: gemeldeteHolen antwortet leer

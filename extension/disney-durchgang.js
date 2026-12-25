@@ -116,13 +116,13 @@
   function taktPruefen({ lauf, seitenStart, jetzt, zustand, meldeGebiet, lesen, schreiben, zurueck, nichtDa, abhaken, beenden }) {
     const seit = jetzt() - lauf.seiteSeit
     /* Eine Seite, die vor dem Öffnen des Ziels geladen wurde, läuft bis zum Seitenwechsel weiter: ihr Zustand gehört dem Titel davor. */
-    const z = seitenStart >= lauf.seiteSeit ? zustand() : {}
+    const z = seitenStart >= lauf.seiteSeit ? zustand(lauf.aktuell) : {}
     /* Disney+ sagt es selbst („nicht in deinem Gebiet verfügbar", Dialog mit „OK"): kein Warten auf die Schonzeit der Startseite. */
     if (z.gebiet && seit > 1000 && !lauf.meldet) return gebietMelden({ lauf, meldeGebiet, lesen, schreiben, zurueck, nichtDa, abhaken })
     /* Disney+ leitet einen nicht verfügbaren Titel auf die Startseite um (Dialog „Je nach Standort …"). */
     if (z.startseite && seit > ANKOMMEN_MS) return nichtDa(lauf, 'nicht verfügbar (Startseite)')
-    /* Eine andere Titelseite heißt: Daniel hat übernommen — der Lauf zieht ihm den Tab nicht weg. */
-    if (z.kennung && z.eintragUrl !== lauf.aktuell && seit > ANKOMMEN_MS) return beenden(lauf, 'von Hand übernommen')
+    /* Eine andere Titelseite heißt: Daniel hat übernommen — der Lauf zieht ihm den Tab nicht weg. Die Zielseite selbst ist keine andere, auch wenn ihr Eintrag fehlt. */
+    if (z.kennung && !z.amZiel && z.eintragUrl !== lauf.aktuell && seit > ANKOMMEN_MS) return beenden(lauf, 'von Hand übernommen')
     if (seit > SEITE_HOECHSTENS_MS) abhaken(lauf, 'kein Ergebnis nach 3 Minuten')
   }
 
@@ -296,7 +296,7 @@
     melde: () => void seite()?.melden(),
     meldeGebiet: (url) => seite()?.meldeGebiet(url),
     ende: (info) => seite()?.zeigeEnde(info),
-    zustand: () => ({ ...seite()?.zustand(), gebiet: gebietGesperrt(document.body?.innerText) }),
+    zustand: (ziel) => ({ ...seite()?.zustand(ziel), gebiet: gebietGesperrt(document.body?.innerText) }),
     limit: () => globalThis.AK_TAGESLIMIT?.text() ?? null,
   })
   globalThis.AK_DISNEY_DURCHGANG = lauf

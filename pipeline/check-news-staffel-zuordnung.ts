@@ -9,6 +9,13 @@ import { ergaenzeVerpasstAnReleases } from './bau/verpasst-am-termin.ts'
 import { verspaetungsMeldungen } from './lib/news-verspaetung.ts'
 import { behalteEintrag } from './lib/news-obergrenze.ts'
 import { baueNews } from './lib/news.ts'
+import { messungenFuerFolgen } from './lib/news-messung.ts'
+import { durchgezaehlteStaffel } from './lib/news-cr-zuordnung.ts'
+import { belegeFuerAlle } from './lib/beleg-lesung.ts'
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { gzipSync } from 'node:zlib'
 
 let fehler = 0
 function pruefe(name: string, ok: boolean, ist?: unknown): void {
@@ -48,6 +55,70 @@ pruefe('ein jüngeres Release von Staffel 3 bei Amazon oder unter anderer Kennun
 const obere = teile([crRelease(3, addDays(heute, -300), { episodeCount: 16 })], [folge(40, gestern)], [titel(4), titel(3)])
 pruefe('Folge 40 liegt über Staffel 3 (16 Folgen): kein Treffer, erster Titel', obere.length === 1 && obere[0]!.teilId === 4, obere.map((m) => m.teilId))
 pruefe('ein einziger Titel an der Kennung: wie bisher', teile([], [folge(1, gestern)], [titel(9)])[0]?.teilId === 9)
+
+/* 1b. Crunchyroll zählt Folgestaffeln durch (25.12.2026, Black Clover ab 171, Apothekerin S3 ab 49): Titel der Staffel, eigene Zählung. */
+const reihe = (id: number, staffel: number, episodes?: number, extra: Record<string, unknown> = {}): Title =>
+  ({ ...titel(id), format: 'TV', episodes, titleEn: staffel > 1 ? `T Season ${staffel}` : 'T', ...extra }) as Title
+const durch = (nummer: number, staffel: number | undefined, tag = gestern) => ({ ...folge(nummer, tag), ...(staffel ? { staffel: `Staffel ${staffel}` } : {}) })
+const an = (titles: Title[], folgen: ReturnType<typeof durch>[]) => teile([], folgen, titles).map((m) => `${m.teilId}:${m.von}-${m.bis}`).join()
+const erwarte = (name: string, ist: string, soll: string) => pruefe(name, ist === soll, ist)
+const clover = [reihe(3, 1, 170), reihe(4, 2, 13)]
+erwarte('Folge 171 ist Folge 1 der Staffel 2', an(clover, [durch(171, 2)]), '4:1-1')
+erwarte('Folge 183 ist die letzte der Staffel 2, als Spanne ab 182', an(clover, [durch(182, 2), durch(183, 2)]), '4:12-13')
+erwarte('Folge 184 liegt hinter Staffel 2: unverändert', an(clover, [durch(184, 2)]), '3:184-184')
+erwarte('Folge 170 liegt vor Staffel 2: unverändert', an(clover, [durch(170, 2)]), '3:170-170')
+const apotheke = [reihe(7, 3, 12), reihe(5, 1, 24), reihe(6, 2, 24), reihe(8, 3, 12), reihe(2, 1, 1, { format: 'MOVIE' })]
+erwarte('Staffel 3: 49 ist Folge 1 (zwei Vorstaffeln, Film zählt nicht mit)', an(apotheke, [durch(49, 3)]), '7:1-1')
+erwarte('zweiter Teil der Staffel 3: 61 ist dessen Folge 1', an(apotheke, [durch(61, 3)]), '8:1-1')
+erwarte('ONA zählt als Serie', an([reihe(3, 1, 10, { format: 'ONA' }), reihe(4, 2, 10, { format: 'ONA' })], [durch(11, 2)]), '4:1-1')
+erwarte('ohne Staffelname bleibt alles beim Alten', an(clover, [durch(171, undefined)]), '3:171-171')
+erwarte('zwei Staffeln am selben Tag: keine Umrechnung', an(clover, [durch(171, 2), durch(170, 1)]), '3:170-171')
+erwarte('Vorstaffel fehlt: keine Umrechnung', an([reihe(3, 1, 24), reihe(5, 3, 12)], [durch(30, 3)]), '3:30-30')
+erwarte('Vorstaffel ohne Folgenzahl: keine Umrechnung', an([reihe(3, 1, undefined), reihe(4, 2, 13)], [durch(15, 2)]), '3:15-15')
+erwarte('nur die Staffelnummer des Katalogs zählt, keine spätere', an([reihe(3, 1, 10), reihe(4, 2, 2), reihe(5, 3, 10)], [durch(14, 2)]), '3:14-14')
+
+erwarte('zwei Staffelnamen am selben Tag, beide Nummern passend: keine Umrechnung', an(clover, [durch(171, 2), durch(172, 1)]), '3:171-172')
+erwarte('eine Nummer hinter der Staffel reicht zum Nein', an(clover, [durch(183, 2), durch(184, 2)]), '3:183-184')
+erwarte('die Reihenfolge folgt der Staffelnummer, nicht der Kennung', an([reihe(9, 1, 170), reihe(2, 2, 13)], [durch(171, 2)]), '2:1-1')
+erwarte('eine Nummer aus der Vorstaffel trifft diese nicht', an(apotheke, [durch(30, 3)]), '7:30-30')
+
+pruefe('ein Fund aus „Staffel 1“ nimmt den normalen Weg: das Release entscheidet', teile([s4], [durch(5, 1)], [reihe(3, 1, 12), reihe(4, 1, 30)])[0]?.teilId === 4)
+/* Mehrdeutig (S1 12, S2 24): 13 bis 24 kann durchgezählt oder je Staffel neu gezählt sein. Umgerechnet wird nur mit Beleg aus dem Katalog. */
+const weit = [reihe(3, 1, 12), reihe(4, 2, 24)]
+const s2 = [crRelease(4, addDays(heute, -30), { episodeCount: 24 })]
+const an2 = (folgen: ReturnType<typeof durch>[]) => teile(s2, folgen, weit).map((m) => `${m.teilId}:${m.von}-${m.bis}`).sort().join()
+const alt = addDays(heute, -5)
+erwarte('mehrdeutige Nummer 14: nicht umgerechnet, das Release entscheidet', an2([durch(14, 2)]), '4:14-14')
+erwarte('untere Grenze 13 ist mehrdeutig', an2([durch(13, 2)]), '4:13-13')
+erwarte('obere Grenze 24 ist mehrdeutig', an2([durch(24, 2)]), '4:24-24')
+erwarte('25 passt nur durchgezählt', an2([durch(25, 2)]), '4:13-13')
+erwarte('gemischt am selben Tag: 25 belegt die Zählung auch für 24', an2([durch(24, 2), durch(25, 2)]), '4:12-13')
+erwarte('eine Folge 25 an anderem Tag belegt die Durchzählung', an2([durch(14, 2), durch(25, 2, alt)]), '4:13-13,4:2-2')
+erwarte('36 (letzte durchgezählte) belegt sie auch', an2([durch(14, 2), durch(36, 2, alt)]), '4:2-2,4:24-24')
+erwarte('37 liegt außerhalb und belegt nichts', an2([durch(14, 2), durch(37, 2, alt)]), '3:37-37,4:14-14')
+erwarte('eine 24 an anderem Tag belegt nichts', an2([durch(14, 2), durch(24, 2, alt)]), '4:14-14,4:24-24')
+erwarte('eine Folge 12 derselben Staffel widerspricht der Durchzählung', an2([durch(14, 2), durch(25, 2, alt), durch(12, 2, addDays(heute, -6))]), '4:12-12,4:13-13,4:14-14')
+erwarte('eine Folge 25 ohne Staffelnamen oder aus Staffel 3 belegt nichts', an2([durch(14, 2), durch(25, 3, alt)]), '3:25-25,4:14-14')
+erwarte('eine Folge 25 einer anderen Serie belegt nichts', an2([durch(14, 2), { ...durch(25, 2, alt), serieId: 'GANDERE' }]), '4:14-14')
+
+erwarte('gemischt: die Nummer über der Folgenzahl rechnet die Gruppe um, auch neben einer Folge 12', an2([durch(24, 2), durch(25, 2), durch(12, 2, alt)]), '4:12-12,4:12-13')
+erwarte('zweiter Teil der Staffel 1: nie umgerechnet, auch nicht über seiner Folgenzahl', an([reihe(3, 1, 12), reihe(4, 1, 30)], [durch(35, 1)]), '3:35-35')
+
+const direkt = durchgezaehlteStaffel(apotheke, 3, [50])
+pruefe('durchgezaehlteStaffel: Titel und Versatz', direkt?.titel.id === 7 && direkt.versatz === 48, direkt)
+pruefe('durchgezaehlteStaffel: ohne Nummern nichts', durchgezaehlteStaffel(apotheke, 3, []) === undefined)
+
+/* Der Messbeleg liest weiter Crunchyrolls Nummer; `versatz` erreicht die Ausgabe nicht. */
+const roh = mkdtempSync(join(tmpdir(), 'n37-'))
+const item = (n: number) => ({ episode_number: n, season_title: 'Staffel 2', versions: [{ audio_locale: 'de-DE', guid: `G${n}` }] })
+writeFileSync(join(roh, `${SERIE}.de.json.gz`), gzipSync(JSON.stringify({ holtAm: gestern, episodes: { s: { items: [item(1), item(171), item(172)] } } })))
+const gemessen = messungenFuerFolgen(belegeFuerAlle(baueNews(clover, [], [], [durch(171, 2), durch(172, 2)], { zuerst: {} }), {}), roh).flatMap((e) => e.meldungen)
+const ungezaehlt = messungenFuerFolgen(belegeFuerAlle(baueNews(clover, [], [], [durch(1, 1)], { zuerst: {} }), {}), roh).flatMap((e) => e.meldungen)
+pruefe('ohne Umrechnung nennt der Messbeleg die Nummer der Meldung', ungezaehlt[0]?.belege?.[0]?.messung?.zeilen.join() === 'Folge 1 · Staffel 2 · deutsche Fassung vorhanden (G1)', ungezaehlt[0]?.belege)
+rmSync(roh, { recursive: true })
+const zeilen = gemessen[0]?.belege?.[0]?.messung?.zeilen ?? gemessen
+pruefe('Messbeleg nennt 171 und 172', JSON.stringify(zeilen) === JSON.stringify(['Folge 171 · Staffel 2 · deutsche Fassung vorhanden (G171)', 'Folge 172 · Staffel 2 · deutsche Fassung vorhanden (G172)']), zeilen)
+pruefe('`versatz` steht nicht in der Ausgabe', gemessen.length === 1 && !('versatz' in gemessen[0]!), gemessen)
 
 /* 2. Ausfall-Vermerke an einem Release, das nach Phase 05 entstand. */
 const vermerk = (episode: number, erwartetAm: string, extra: Record<string, unknown> = {}) => ({ slug: 'r-4', episode, erwartetAm: `${erwartetAm}T14:00:00.000Z`, bemerktAm: `${erwartetAm}T20:00:00.000Z`, ...extra })

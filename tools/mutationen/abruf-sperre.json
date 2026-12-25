@@ -1,0 +1,16 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [] },
+  { "name": "Sperre: jede gesetzte GITHUB_ACTIONS zählt", "aenderungen": [{ "datei": "pipeline/lib/abruf-sperre.ts", "suche": "process.env.GITHUB_ACTIONS === 'true'", "ersetze": "process.env.GITHUB_ACTIONS !== undefined" }], "tests": ["npx tsx pipeline/check-abruf-sperre.ts"] },
+  { "name": "Sperre: Actions zählt nicht", "aenderungen": [{ "datei": "pipeline/lib/abruf-sperre.ts", "suche": "process.env.GITHUB_ACTIONS === 'true'", "ersetze": "false" }], "tests": ["npx tsx pipeline/check-abruf-sperre.ts"] },
+  { "name": "Sperre: Schalter zählt nicht", "aenderungen": [{ "datei": "pipeline/lib/abruf-sperre.ts", "suche": "schalter.some((s) => process.argv.includes(s))", "ersetze": "false" }], "tests": ["npx tsx pipeline/check-abruf-sperre.ts"] },
+  { "name": "Sperre: immer offen", "aenderungen": [{ "datei": "pipeline/lib/abruf-sperre.ts", "suche": "schalter.some((s) => process.argv.includes(s))", "ersetze": "true" }], "tests": ["npx tsx pipeline/check-abruf-sperre.ts"] },
+  { "name": "Sperre: Abbruch mit Exit 0", "aenderungen": [{ "datei": "pipeline/lib/abruf-sperre.ts", "suche": "process.exit(1)", "ersetze": "process.exit(0)" }], "tests": ["npx tsx pipeline/check-abruf-sperre.ts"] },
+  { "name": "Sperre: meldet nur, bricht nicht ab", "aenderungen": [{ "datei": "pipeline/lib/abruf-sperre.ts", "suche": "  process.exit(1)\n", "ersetze": "" }], "tests": ["npx tsx pipeline/check-abruf-sperre.ts"] },
+  { "name": "check-links ohne Sperre", "aenderungen": [{ "datei": "pipeline/check-links.ts", "suche": "verlangeAbruf('npm run data:links')", "ersetze": "" }], "tests": ["npx tsx pipeline/check-abruf-sperre.ts"] },
+  { "name": "check-youtube.ts ohne Sperre", "aenderungen": [{ "datei": "pipeline/check-youtube.ts", "suche": "verlangeAbruf('npm run data:youtube')", "ersetze": "" }], "tests": ["npx tsx pipeline/check-abruf-sperre.ts"] },
+  { "name": "check-youtube.mjs ohne Sperre", "aenderungen": [{ "datei": "pipeline/check-youtube.mjs", "suche": "verlangeAbruf('npm run data:youtube:titel')", "ersetze": "" }], "tests": ["npx tsx pipeline/check-abruf-sperre.ts"] },
+  { "name": "check-rtlplus ohne Sperre", "aenderungen": [{ "datei": "pipeline/check-rtlplus.mjs", "suche": "verlangeAbruf('npm run data:rtlplus')", "ersetze": "" }], "tests": ["npx tsx pipeline/check-abruf-sperre.ts"] },
+  { "name": "check-disc-uebersicht ohne Sperre", "aenderungen": [{ "datei": "pipeline/check-disc-uebersicht.ts", "suche": "  verlangeAbruf('npm run check:disc-uebersicht -- --abrufen', ['--abrufen', '--holen'])\n", "ersetze": "" }], "tests": ["npx tsx pipeline/check-abruf-sperre.ts"] },
+  { "name": "check-disc-uebersicht: --holen ist kein Schalter", "aenderungen": [{ "datei": "pipeline/check-disc-uebersicht.ts", "suche": "['--abrufen', '--holen']", "ersetze": "['--abrufen']" }], "tests": ["npx tsx pipeline/check-abruf-sperre.ts"] },
+  { "name": "npm data:links ohne Schalter", "aenderungen": [{ "datei": "package.json", "suche": "pipeline/check-links.ts --abrufen", "ersetze": "pipeline/check-links.ts" }], "tests": ["npx tsx pipeline/check-abruf-sperre.ts"] }
+]

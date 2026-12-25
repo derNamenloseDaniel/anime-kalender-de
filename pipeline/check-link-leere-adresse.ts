@@ -34,7 +34,7 @@ try {
   ]
   writeFileSync(join(kulisse, 'public/data/titles.json'), JSON.stringify([{ id: 900001, streams: wege }]))
   writeFileSync(join(kulisse, 'data/link-check.json'), JSON.stringify({ [gueltig]: frisch, [gueltigHttp]: frisch }))
-  const lauf = spawnSync(process.execPath, [tsx, join(wurzel, 'pipeline/check-links.ts')], {
+  const lauf = spawnSync(process.execPath, [tsx, join(wurzel, 'pipeline/check-links.ts'), '--abrufen'], {
     cwd: kulisse,
     env: { ...process.env, AK_ROOT: kulisse },
     encoding: 'utf8',

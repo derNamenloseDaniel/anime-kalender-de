@@ -70,7 +70,7 @@ function geprueft(status: number | string, datum = '2999-12-31'): number {
   writeFileSync(stub, 'globalThis.fetch = async () => new Response("", { status: 200 })')
   const r = spawnSync(
     process.execPath,
-    ['--import', pathToFileURL(join(wurzel, 'node_modules/tsx/dist/esm/index.mjs')).href, '--import', pathToFileURL(stub).href, join(wurzel, 'pipeline/check-links.ts'), '--pause', '1', '--sperrpause', '1'],
+    ['--import', pathToFileURL(join(wurzel, 'node_modules/tsx/dist/esm/index.mjs')).href, '--import', pathToFileURL(stub).href, join(wurzel, 'pipeline/check-links.ts'), '--abrufen', '--pause', '1', '--sperrpause', '1'],
     { cwd: tmp, env: { ...process.env, AK_ROOT: tmp }, windowsHide: true, encoding: 'utf8', timeout: 60000 },
   )
   assert.equal(r.status, 0, `Lauf endet mit 0:\n${r.stdout}${r.stderr}`)
@@ -101,7 +101,7 @@ assert.equal(geprueft(404, '2000-01-01'), 1, 'Lauf: alter 404 ist nach 30 Tagen 
   writeFileSync(stub, 'globalThis.fetch = async () => new Response("<html></html>", { status: 200 })')
   const r = spawnSync(
     process.execPath,
-    ['--import', pathToFileURL(join(wurzel, 'node_modules/tsx/dist/esm/index.mjs')).href, '--import', pathToFileURL(stub).href, join(wurzel, 'pipeline/check-links.ts'), '--pause', '1', '--sperrpause', '1', '--limit', '3'],
+    ['--import', pathToFileURL(join(wurzel, 'node_modules/tsx/dist/esm/index.mjs')).href, '--import', pathToFileURL(stub).href, join(wurzel, 'pipeline/check-links.ts'), '--abrufen', '--pause', '1', '--sperrpause', '1', '--limit', '3'],
     { cwd: tmp, env: { ...process.env, AK_ROOT: tmp }, windowsHide: true, encoding: 'utf8', timeout: 60000 },
   )
   assert.equal(r.status, 0, `Lauf endet mit 0:\n${r.stdout}${r.stderr}`)

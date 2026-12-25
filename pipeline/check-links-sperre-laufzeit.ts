@@ -47,7 +47,7 @@ globalThis.fetch = async (url) => {
     )
     const r = spawnSync(
       process.execPath,
-      ['--import', pathToFileURL(join(wurzel, 'node_modules/tsx/dist/esm/index.mjs')).href, '--import', pathToFileURL(stub).href, join(wurzel, 'pipeline/check-links.ts'), '--pause', '1', ...extra],
+      ['--import', pathToFileURL(join(wurzel, 'node_modules/tsx/dist/esm/index.mjs')).href, '--import', pathToFileURL(stub).href, join(wurzel, 'pipeline/check-links.ts'), '--abrufen', '--pause', '1', ...extra],
       { cwd: tmp, env: { ...process.env, AK_ROOT: tmp }, windowsHide: true, encoding: 'utf8', timeout: 60_000 },
     )
     pruefe(`Lauf ${extra.join(' ')} endet mit 0`, r.status === 0, `${r.stdout}${r.stderr}`.slice(-400))

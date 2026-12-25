@@ -131,7 +131,7 @@ const stub = join(tmp, 'fetch-stub.mjs')
 writeFileSync(stub, `globalThis.fetch = async (u) => String(u).includes('netflix') ? new Response('', { status: 200 }) : new Response('<html></html>', { status: 200 })\n`)
 const child = spawn(
   process.execPath,
-  ['--import', pathToFileURL(join(wurzel, 'node_modules/tsx/dist/esm/index.mjs')).href, '--import', pathToFileURL(stub).href, join(wurzel, 'pipeline/check-links.ts'), '--pause', '1', '--sperrpause', '3600', '--zeitbudget', '0'],
+  ['--import', pathToFileURL(join(wurzel, 'node_modules/tsx/dist/esm/index.mjs')).href, '--import', pathToFileURL(stub).href, join(wurzel, 'pipeline/check-links.ts'), '--abrufen', '--pause', '1', '--sperrpause', '3600', '--zeitbudget', '0'],
   { cwd: tmp, env: { ...process.env, AK_ROOT: tmp }, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] },
 )
 let ausgabe = ''
@@ -178,7 +178,7 @@ const zweiterLauf = [
 writeFileSync(stub2, `import fs from 'node:fs'\nconst gesehen = new Set()\nglobalThis.fetch = async (u) => {\n  gesehen.add(String(u))\n  ${zweiterLauf}\n  if (gesehen.size > 100) return new Promise(() => {})\n  return new Response('', { status: 200 })\n}\n`)
 const child2 = spawn(
   process.execPath,
-  ['--import', pathToFileURL(join(wurzel, 'node_modules/tsx/dist/esm/index.mjs')).href, '--import', pathToFileURL(stub2).href, join(wurzel, 'pipeline/check-links.ts'), '--pause', '1'],
+  ['--import', pathToFileURL(join(wurzel, 'node_modules/tsx/dist/esm/index.mjs')).href, '--import', pathToFileURL(stub2).href, join(wurzel, 'pipeline/check-links.ts'), '--abrufen', '--pause', '1'],
   { cwd: tmp2, env: { ...process.env, AK_ROOT: tmp2 }, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] },
 )
 let ausgabe2 = ''
@@ -214,7 +214,7 @@ const stub3 = join(tmp3, 'fetch-stub.mjs')
 writeFileSync(stub3, "globalThis.fetch = async () => new Response('', { status: 200 })\n")
 const voll = spawnSync(
   process.execPath,
-  ['--import', pathToFileURL(join(wurzel, 'node_modules/tsx/dist/esm/index.mjs')).href, '--import', pathToFileURL(stub3).href, join(wurzel, 'pipeline/check-links.ts'), '--pause', '1'],
+  ['--import', pathToFileURL(join(wurzel, 'node_modules/tsx/dist/esm/index.mjs')).href, '--import', pathToFileURL(stub3).href, join(wurzel, 'pipeline/check-links.ts'), '--abrufen', '--pause', '1'],
   { cwd: tmp3, env: { ...process.env, AK_ROOT: tmp3 }, windowsHide: true, encoding: 'utf8' },
 )
 assert.equal(voll.status, 0, `Lauf ohne Abbruch endet mit 0:\n${voll.stdout}${voll.stderr}`)

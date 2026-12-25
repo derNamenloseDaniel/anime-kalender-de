@@ -84,7 +84,7 @@ writeFileSync(
 )
 const r = spawnSync(
   process.execPath,
-  ['--import', pathToFileURL(join(wurzel, 'node_modules/tsx/dist/esm/index.mjs')).href, '--import', pathToFileURL(stub).href, join(wurzel, 'pipeline/check-links.ts'), '--pause', '1', '--sperrpause', '1'],
+  ['--import', pathToFileURL(join(wurzel, 'node_modules/tsx/dist/esm/index.mjs')).href, '--import', pathToFileURL(stub).href, join(wurzel, 'pipeline/check-links.ts'), '--abrufen', '--pause', '1', '--sperrpause', '1'],
   { cwd: tmp, env: { ...process.env, AK_ROOT: tmp, AUFRUFE: aufrufe }, windowsHide: true, encoding: 'utf8', timeout: 60000 },
 )
 assert.equal(r.status, 0, `Lauf endet mit 0:\n${r.stdout}${r.stderr}`)

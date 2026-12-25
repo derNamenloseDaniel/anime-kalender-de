@@ -23,6 +23,10 @@ const KENNUNGEN: KennungsZeile[] = [
   [304, 404, 7],
   [390, 490, 8, 193],
   [500, 600, 9],
+  [1, 700, 10],
+  [305, 405, 11],
+  [306, 406, 12],
+  [307, 407, 13],
 ]
 const TITEL: TitelNamen[] = [
   { id: 223, titleDe: 'Dragon Ball' },
@@ -32,6 +36,15 @@ const TITEL: TitelNamen[] = [
   { id: 402, titleDe: 'Magic Knight Rayearth (2026)' },
   { id: 403, titleEn: 'Black Clover Season 2' },
   { id: 404, titleDe: 'Die Legende', titleEn: 'The Legend: Zero', titleRomaji: 'Densetsu' },
+  { id: 700, titleDe: 'Erster Titel' },
+  { id: 1, titleDe: 'Ein anderer' },
+  { id: 405, titleDe: 'Probe: Staffel 7' },
+  { id: 406, titleDe: 'Was? (Ja+Nein)' },
+  { id: 407, titleDe: 'Gaiden', titleEn: 'Gaiden Zero' },
+  { id: 408, titleDe: 'Beyblade X Turbo' },
+  { id: 409, titleDe: 'Ball ist rund' },
+  /* Dieselbe Kennung in zwei Dateien: die erste zählt. */
+  { id: 223, titleDe: 'Doppelter Eintrag' },
   { id: -12, titleDe: 'Avatar' },
   { id: -1, titleDe: 'Arcane' },
 ]
@@ -69,6 +82,18 @@ function namen(): void {
   pruefe('linkGrund rettet keine falsche Kennung', arten(eintrag('Karte', 223, 'x', 'Grund')) === 'kennung')
 }
 
+function raender(): void {
+  pruefe('„Season“ im Text, „Staffel“ im Namen', arten(eintrag('Probe: Season 7', 305)) === '')
+  pruefe('Sonderzeichen im Namen sind Text, kein Muster', arten(eintrag('Neu: Was? (Ja+Nein)', 306)) === '' && arten(eintrag('Neu: Wa (JaaNein)', 306)) === 'titel')
+  pruefe('Ein eigener längerer Name verdeckt den eigenen kürzeren nicht', arten(eintrag('Gaiden Zero', 307)) === '')
+  pruefe('Fremder Name, der nur überlappt, verdeckt nicht', arten(eintrag('Dragon Ball ist rund', 193)) === '', meldung(eintrag('Dragon Ball ist rund', 193)))
+  pruefe('Der längste verdeckende Name wird genannt', meldung(eintrag('Beyblade X Turbo startet', 300)).includes('„Beyblade X Turbo“'), meldung(eintrag('Beyblade X Turbo startet', 300)))
+  pruefe('Kennung 1 ist die eigene, nicht die AniList-Kennung 1', arten(eintrag('Erster Titel', 1)) === '')
+  pruefe('t=0 ist keine eigene Kennung', arten(eintrag('Dragon Ball', 0)) === 'kennung')
+  pruefe('Meldung zur falschen Kennung nennt den Grund', meldung(eintrag('x', 223)) === 'x: Link t=223 ist keine eigene Kennung aus data/kennungen.json (AniList-Kennung?)', meldung(eintrag('x', 223)))
+  pruefe('Meldung ohne Titel im Bestand', meldung(eintrag('x', 500)) === 'x: Link t=500 trifft keinen Titel im Bestand', meldung(eintrag('x', 500)))
+}
+
 function auswahl(): void {
   const roh = linkEintrag('a', { text: 'Neu', untertitel: 'bei Dragon Ball', link: '#/datenbank?t=193', linkGrund: 'g', highlight: true })
   pruefe('linkEintrag: Text und Untertitel, Link und Grund', roh.text === 'Neu | bei Dragon Ball' && roh.link === '#/datenbank?t=193' && roh.linkGrund === 'g' && roh.name === 'a', roh)
@@ -82,5 +107,6 @@ function auswahl(): void {
 
 kennungen()
 namen()
+raender()
 auswahl()
 if (fehler > 0) process.exit(1)

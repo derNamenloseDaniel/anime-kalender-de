@@ -13,8 +13,13 @@ export type AkKarte = ReadonlyMap<number, number>
 
 let gelesen: AkKarte | undefined
 
+export function leseAkKarte(): AkKarte {
+  return new Map(readJson<{ titel: KennungsZeile[] }>('data/kennungen.json', { titel: [] }).titel.map((z) => [z[1], z[3] ?? z[0]]))
+}
+
+/** Wie `leseAkKarte`, je Prozess einmal gelesen (26.000 Zeilen). */
 export function akKarte(): AkKarte {
-  gelesen ??= new Map((readJson<{ titel?: KennungsZeile[] }>('data/kennungen.json', {}).titel ?? []).map((z) => [z[1], z[3] ?? z[0]]))
+  gelesen ??= leseAkKarte()
   return gelesen
 }
 

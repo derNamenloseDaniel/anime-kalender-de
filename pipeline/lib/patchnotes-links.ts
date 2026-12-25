@@ -50,7 +50,7 @@ function nennung(text: string, eigene: string[], alle: string[]): { genannt: boo
   let rest = glatt(text)
   let laenger: string | undefined
   const eigen = new Set(eigene)
-  const verdeckend = alle.filter((a) => !eigen.has(a) && eigene.some((n) => a.length > n.length && a.includes(n)) && rest.includes(a))
+  const verdeckend = alle.filter((a) => !eigen.has(a) && eigene.some((n) => a.includes(n)) && rest.includes(a))
   for (const a of verdeckend.sort((x, y) => y.length - x.length)) {
     const ohne = rest.replace(alsWort(a), '|')
     if (ohne !== rest) laenger ??= a
@@ -61,7 +61,7 @@ function nennung(text: string, eigene: string[], alle: string[]): { genannt: boo
 
 interface Nachschlag {
   akBekannt: Set<number>
-  nachfolger: Map<number, number>
+  nachfolger: Map<number, number | undefined>
   alVon: Map<number, number>
   titel: Map<number, TitelNamen>
   namen: string[]
@@ -72,7 +72,7 @@ function nachschlag(titel: TitelNamen[], kennungen: KennungsZeile[]): Nachschlag
   for (const t of titel) if (!titelVon.has(t.id)) titelVon.set(t.id, t)
   return {
     akBekannt: new Set(kennungen.map((z) => z[0])),
-    nachfolger: new Map(kennungen.flatMap((z): [number, number][] => (z[3] === undefined ? [] : [[z[0], z[3]]]))),
+    nachfolger: new Map(kennungen.map((z) => [z[0], z[3]])),
     /* Zusammengeführte Zeilen zählen nicht: Ihre AniList-Kennung zeigt auf den Nachfolger. */
     alVon: new Map(kennungen.filter((z) => z[3] === undefined).map((z) => [z[0], z[1]])),
     titel: titelVon,

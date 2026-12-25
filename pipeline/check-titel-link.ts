@@ -11,11 +11,12 @@ process.env.AK_ROOT = wurzel
 const schreibe = (pfad: string, daten: unknown): void => writeFileSync(join(wurzel, pfad), JSON.stringify(daten))
 mkdirSync(join(wurzel, 'data'))
 mkdirSync(join(wurzel, 'public/data'), { recursive: true })
+// Erst nach dem Setzen von AK_ROOT laden: `util.ts` liest die Wurzel beim Laden.
+const { akKarte, animeSlugs, leseAkKarte, panelAdresse, seitenOrt, titelVerweis } = await import('./lib/titel-link.ts')
+const ohneDateien = [leseAkKarte().size, animeSlugs().size]
 /* [ak, AniList, aniSearch, zuAk?]: AniList 223 liegt auf 193, AniList 490 ist in 193 aufgegangen. */
 schreibe('data/kennungen.json', { titel: [[193, 223, 1], [254, 1100, 2], [390, 490, 3, 193]] })
 schreibe('public/data/titles.json', [{ id: 223, slug: 'dragon-ball-223' }, { id: 1100, slug: 'hare-guu-1100' }, { id: 7 }])
-// Erst nach dem Setzen von AK_ROOT laden: `util.ts` liest die Wurzel beim Laden.
-const { akKarte, animeSlugs, panelAdresse, seitenOrt, titelVerweis } = await import('./lib/titel-link.ts')
 
 let fehler = 0
 function gleich(name: string, ist: unknown, soll: unknown): void {
@@ -28,6 +29,10 @@ const karte = akKarte()
 const slugs = animeSlugs()
 const S = 'https://anime-kalender.de'
 gleich('akKarte: AniList → eigene Kennung, Zusammengeführtes geht auf den Nachfolger', [...karte], [[223, 193], [1100, 254], [490, 193]])
+gleich('ohne Dateien: keine Karte, keine Slugs, kein Abbruch', ohneDateien, [0, 0])
+gleich('akKarte liest einmal', akKarte() === karte, true)
+gleich('panelAdresse: 0 ist kein Cartoon', panelAdresse(0, karte), undefined)
+gleich('titelVerweis: ohne Angabe die Datenbank', titelVerweis('Dragon Ball', 223, karte), `[Dragon Ball](${S}/#/datenbank?t=193)`)
 gleich('animeSlugs: nur Titel mit Slug', [...slugs], [['dragon-ball-223', 223], ['hare-guu-1100', 1100]])
 gleich('panelAdresse: eigene Kennung in der Datenbank', panelAdresse(223, karte), `${S}/#/datenbank?t=193`)
 gleich('panelAdresse: Wochenansicht', panelAdresse(1100, karte, 'woche'), `${S}/#/woche?t=254`)

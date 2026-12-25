@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-25T06:21:20.089Z",
-  "titleCount": 2934,
+  "generatedAt": "2026-12-25T07:20:10.501Z",
+  "titleCount": 2933,
   "belegtCount": 2658,
   "releaseCount": 1048,
   "eventCount": 4657,
@@ -314,6 +314,14 @@
     "Termine: aniSearch, Anime2You — siehe Quellenangabe je Eintrag",
     "Markenzeichen der Anbieter: simple-icons (https://simpleicons.org) — CC0, Wikimedia Commons (https://commons.wikimedia.org) — gemeinfrei, ADN-Wortmarke aus der französischen Wikipedia, maxdome-Zeichen nach „Maxdome Logo (2021)“ von videociety GmbH (CC BY-SA 4.0, zugeschnitten); die Marken gehören ihren Inhabern",
     "Welche Folgen auf Netflix eine deutsche Tonspur haben: Streaming Availability API (https://www.movieofthenight.com/about/api)"
+  ],
+  "quarantaene": [
+    {
+      "titleId": 137612,
+      "pruefung": "shop-wege-falsches-ziel-bestand",
+      "grund": "Weg über TMDB mit belegt falschem Ziel steht noch im Bestand",
+      "releases": []
+    }
   ],
   "anbieterStand": {
     "Anime2You": {

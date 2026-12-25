@@ -42,7 +42,7 @@ Synchro und zweiter ohne, Zeile 4 tot.
 
 | # | Datum | Reihe | Noch zu bestätigen |
 |---|---|---|---|
-| 1 | 2026-12-24 | GROTESQQQUE | [Hauptserie](https://www.netflix.com/title/83185761) |
+| 1 | 2026-12-24 | Grotesqqque | [Hauptserie](https://www.netflix.com/title/83185761) |
 | 2 | 2026-12-18 | Tougen Anki | [Nikko Kegon Falls Arc](https://www.netflix.com/title/81969861) |
 | 3 | 2026-12-15 | Heidi | [Hauptserie]() |
 | 4 | 2026-10-06 | My Hero Academia | [Vigilantes Staffel 2](https://www.netflix.com/title/82036361) |

@@ -20,7 +20,7 @@ schickt die Meldung ab. Die Listen hier sind zum Nachschlagen, nicht zum Abtippe
 
 ## Was das bringt
 
-Von 2934 Titeln zeigen **201** keinen einzigen Bezugsweg,
+Von 2933 Titeln zeigen **200** keinen einzigen Bezugsweg,
 **116** davon mit belegter deutscher Synchro. Für die ist die
 Antwort auf „wo kann ich das sehen?" heute: nirgends bekannt. Jede Meldung von hier
 macht eine davon weniger.

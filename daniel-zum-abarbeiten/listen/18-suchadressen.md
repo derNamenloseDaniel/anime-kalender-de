@@ -40,7 +40,7 @@ hinter einem /dp/ kann eine DVD liegen.
 ## Heidi
 
 - Anbieter: **primevideo** · unser Titel 2225
-- war verlinkt als: <https://www.amazon.de/s?k=Heidi%2C%20Girl%20of%20the%20Alps&i=instant-video>
+- war verlinkt als: <https://www.amazon.de/s?k=Heidi&i=instant-video>
 - aniSearch nennt: <http://www.amazon.de/exec/obidos/ASIN/B00VQTD9DO/anisearch.de-21/> — passt das?
 - **Antwort:** 
 

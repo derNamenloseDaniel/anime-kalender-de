@@ -9,14 +9,22 @@ import type { JwDateiAngebot } from '../lib/jw-eintrag.ts'
 
 type JwJoyn = Record<string, { angebote?: Partial<Pick<JwDateiAngebot, 'anbieter' | 'art' | 'url'>>[] }>
 
+const kostenlos = (a: { art?: string }): boolean => a.art === 'ADS' || a.art === 'FREE'
+
 /** Gibt die Zahl der ergänzten Wege zurück. Ein Handbeleg "dort nicht abrufbar" nimmt den Weg danach wieder heraus (`wendeCartoonBelegeAn`). */
 export function ergaenzeCartoonJoyn(titel: Title[], jw: JwJoyn): number {
   let neu = 0
   for (const t of titel) {
-    if (t.streams.some((s) => s.platform === 'joyn')) continue
-    const a = (jw[String(t.id)]?.angebote ?? []).find((x) => x.url && plattformVon(x.anbieter ?? '') === 'joyn')
+    const angebote = (jw[String(t.id)]?.angebote ?? []).filter((x) => x.url && plattformVon(x.anbieter ?? '') === 'joyn')
+    const a = angebote[0]
     if (!a?.url) continue
-    t.streams.push({ platform: 'joyn', url: a.url, ...(a.art === 'ADS' || a.art === 'FREE' ? { zugang: 'kostenlos' as const } : {}) })
+    const da = t.streams.find((s) => s.platform === 'joyn')
+    if (da) {
+      /* Nennt schon TMDB den Dienst, gilt „kostenlos“ nur, wenn JustWatch dort kein Abo-Angebot führt. */
+      if (angebote.every(kostenlos) && angebote.some((x) => x.url === da.url)) da.zugang = 'kostenlos'
+      continue
+    }
+    t.streams.push({ platform: 'joyn', url: a.url, ...(kostenlos(a) ? { zugang: 'kostenlos' as const } : {}) })
     neu++
   }
   return neu

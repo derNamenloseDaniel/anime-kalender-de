@@ -17,6 +17,12 @@ export type AnbieterStand = 'gemeldet' | 'bestaetigt' | 'widerlegt'
 /** Seiten, die über Anbieter berichten, ohne selbst anzubieten. */
 export const MAGAZINE: Record<string, string> = { 'anime2you.de': 'Anime2You', 'anisearch.de': 'aniSearch', 'manime.de': 'Manime' }
 
+/** Nachrichtenseiten unter diesem Pfad sind Artikel wie ein Magazin; der Rest des Hosts (Sendelisten, Episodenführer) nicht. */
+const ARTIKEL_PFAD = /^https?:\/\/(?:www\.)?fernsehserien\.de\/news\//
+
+/** Der Name des Magazins hinter einer Quellenadresse; `undefined` für alles andere. */
+const magazin = (url: string): string | undefined => MAGAZINE[wirt(url)] ?? (ARTIKEL_PFAD.test(url) ? 'fernsehserien.de' : undefined)
+
 /** Kanalname am Release → `benefitId` der Kaufbox (nur Kanäle, die ein Termin tragen kann). */
 const KANAL_KENNUNG: Record<string, string> = { aniverse: 'aniversede', crunchyroll: 'crunchyrollde', adn: 'animedigitalde' }
 
@@ -43,7 +49,7 @@ const wirt = (url: string): string => /^https?:\/\/(?:www\.)?([^/]+)/.exec(url)?
 
 /** Die Magazine hinter den Quellen eines Releases; leer, wenn keines dabei ist. */
 export function magazineVon(sources: readonly string[] = []): string[] {
-  return [...new Set(sources.flatMap((u) => MAGAZINE[wirt(u)] ?? []))]
+  return [...new Set(sources.flatMap((u) => magazin(u) ?? []))]
 }
 
 /** Zählt dieses Release für den Zustand? Nur Streaming mit mindestens einem Magazin als Quelle. */
@@ -129,7 +135,7 @@ function zaehlendeBelege(r: Release, belege: readonly StandBeleg[], streams: rea
 export function anbieterStand(r: Release, belege: readonly StandBeleg[], streams?: readonly StreamLink[]): AnbieterStand | undefined {
   if (!mitZustand(r)) return undefined
   if (r.widerlegt) return 'widerlegt'
-  if (r.sources.some((u) => !MAGAZINE[wirt(u)])) return 'bestaetigt'
+  if (r.sources.some((u) => !magazin(u))) return 'bestaetigt'
   if (Object.keys(r.schedule.observed ?? {}).length) return 'bestaetigt'
   /* Widersprechen sich Belege, gilt der jüngste; am selben Tag das Ja. */
   const urteile = zaehlendeBelege(r, belege, streams ?? []).flatMap((b) => {

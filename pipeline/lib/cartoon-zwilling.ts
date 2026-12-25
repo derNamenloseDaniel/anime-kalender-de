@@ -13,7 +13,7 @@
 import type { Title } from '../../shared/types.ts'
 import { titelSchluessel } from './zuordnung.ts'
 
-export type Zwilling = { cartoonId: number; zwilling: number; beleg: 'tmdb-kennung' | 'name-jahr-folgen'; mal?: number }
+export type Zwilling = { cartoonId: number; zwilling: number; beleg: 'tmdb-kennung' | 'name-jahr-folgen' | 'von-hand'; mal?: number }
 export type Unsicher = { cartoonId: number; kandidaten: number[]; grund: string }
 
 /** Ab hier beginnen die aniSearch-Titel; darunter stehen AniList-Kennungen. */
@@ -32,7 +32,33 @@ export const ZWILLING_AUSNAHMEN: Record<number, string> = {
   [-35335]: 'The Jungle Book (2010, 156 Folgen) ist nicht die Serie von 1989 (AniList 2569)',
   [-13247]: 'Sylvanian Families (2018, 62 Folgen) ist nicht die Kurzreihe Calico Critters: Mini Episodes (2017, 12 Folgen, AniList 187052); die TMDB-Zuordnung in tmdb-titles.json trifft hier daneben',
   [-87247]: 'ungeklärt: TMDB „Bakugan“ (2018, 338 Folgen) könnte Bakugan: Battle Planet (2019, 50 Folgen, AniList 108852) enthalten; die Folgenzahlen belegen es nicht, deshalb nicht zusammengelegt',
+  /* Stand 25.12.2026, Serien aller Sprachen: gleicher Name, anderes Werk (Jahr, Folgenzahl, Kandidat am Bau abgelesen). */
+  [-82519]: 'Belle und Sebastian (2017, 52 Folgen, Kanada/Gaumont) ist nicht Meiken Jolie (1981, AniList 3836)',
+  [-65660]: 'Wickie (2014, 78 Folgen, CGI) ist nicht Chiisana Viking Vickie (1974, AniList 2836)',
+  [-61740]: 'Die Biene Maja (2013, 129 Folgen, CGI) ist keine der Serien von 1975 und 1982 (AniList 2571, 8373)',
+  [-85892]: 'Michel (2012, Folimage, Frankreich) ist nicht Michel (2003, Korea, AniList 4801)',
+  [-3097]: 'Iron Man (1994, 26 Folgen, Marvel) ist nicht die Serie von 2010 (AniList 6875)',
+  [-4574]: 'X-Men (1992, 76 Folgen) ist nicht die Serie von 2011 (AniList 6919)',
+  [-2675]: 'Arielle (1992, 31 Folgen, Disney) ist nicht der Film Ningyohime von 1974 (AniList 117800)',
+  [-237268]: 'Sylvanian Families (1987, 26 Folgen, DiC) ist weder die OVA von 2007 (AniList 8644) noch die Kurzreihe von 2017 (187052)',
+  [-325553]: 'Journey (angekündigt, Disney+, Higher Ground) ist nicht der Kurzfilm von 2018 (aniSearch 16769)',
   [-204084]: 'ungeklärt: ADN-Handliste (Serie 887) und TMDB 204084 „Dreamland“ (2026, 10 Folgen, Start 2026-10-17); ob AniList 114466 „Dreamland“ dasselbe Werk ist, ist ungeklärt (Klärung offen), deshalb nicht zusammengelegt',
+}
+
+/**
+ * Dasselbe Werk, aber Jahr oder Folgenzahl weichen ab (andere Fassung, anders geschnitten, zweite Staffel): Cartoon → Anime.
+ * Gilt nur, wenn der Anime ausgeliefert wird.
+ */
+export const ZWILLING_VON_HAND: Record<number, number> = {
+  [-13889]: 2361, // Saber Rider (1987) ist die US-Fassung von Sei Juushi Bismarck (1984)
+  [-5150]: 2579, // Um die Welt mit Willy Fog (1983): AniList führt die japanische Ausstrahlung von 1987
+  [-71542]: 10004442, // Willy Fog 2 (26 Folgen): aniSearch führt zwei Teile zu 13
+  [-84044]: 2822, // Bambus-Bären-Bande: 78 Folgen bei TMDB, 52 bei AniList
+  [-65136]: 2823, // Barbapapa (1974, Kodansha): 100 Folgen bei TMDB, 45 bei AniList
+  [-65334]: 10011124, // Miraculous: aniSearch führt je Staffel einen Eintrag
+  [-72479]: 10015292, // Zombie Dumb: aniSearch führt die erste Staffel
+  [-325940]: 169102, // BEAT&MOTION (MAPPA), TMDB noch ohne Datum
+  [-346543]: 221430, // Yoku Aru Reijō Tensei: gleicher Romaji-Titel, TMDB noch ohne Datum
 }
 
 const jahrPasst = (a?: number, b?: number): boolean => a !== undefined && b !== undefined && Math.abs(a - b) <= 1
@@ -55,6 +81,11 @@ export function findeZwillinge(cartoons: Title[], anime: Title[], tmdbJeAnime: M
   const zwillinge: Zwilling[] = []
   const unsicher: Unsicher[] = []
   for (const c of cartoons) {
+    const hand = nachId.get(ZWILLING_VON_HAND[c.id] ?? 0)
+    if (hand) {
+      zwillinge.push({ cartoonId: c.id, zwilling: hand.id, beleg: 'von-hand', ...(hand.malId ? { mal: hand.malId } : {}) })
+      continue
+    }
     const ueberKennung = (tmdbJeAnime.get(c.tmdbId ?? -1) ?? []).flatMap((id) => nachId.get(id) ?? [])
     const kandidaten = ueberKennung.length
       ? ueberKennung

@@ -7,9 +7,9 @@
     ]
   },
   {
-    "name": "ohne-jeden-beleg.ts:37 Termin-Schlüssel verschoben",
+    "name": "ohne-jeden-beleg.ts:39 Termin-Schlüssel verschoben",
     "datei": "pipeline/lib/ohne-jeden-beleg.ts",
-    "zeile": 37,
+    "zeile": 39,
     "suche": "r.titleId",
     "ersetze": "r.titleId + 1",
     "tests": [
@@ -17,9 +17,9 @@
     ]
   },
   {
-    "name": "ohne-jeden-beleg.ts:39 Stream-Beleg ignoriert",
+    "name": "ohne-jeden-beleg.ts:41 Stream-Beleg ignoriert",
     "datei": "pipeline/lib/ohne-jeden-beleg.ts",
-    "zeile": 39,
+    "zeile": 41,
     "suche": "!t.streams.some((s) => s.dub === true)",
     "ersetze": "true",
     "tests": [
@@ -27,9 +27,9 @@
     ]
   },
   {
-    "name": "ohne-jeden-beleg.ts:39 Stream ohne dub zählt als Beleg",
+    "name": "ohne-jeden-beleg.ts:41 Stream ohne dub zählt als Beleg",
     "datei": "pipeline/lib/ohne-jeden-beleg.ts",
-    "zeile": 39,
+    "zeile": 41,
     "suche": "s.dub === true",
     "ersetze": "s.dub !== false",
     "tests": [
@@ -37,9 +37,9 @@
     ]
   },
   {
-    "name": "ohne-jeden-beleg.ts:39 Termin zählt nicht als Beleg",
+    "name": "ohne-jeden-beleg.ts:41 Termin zählt nicht als Beleg",
     "datei": "pipeline/lib/ohne-jeden-beleg.ts",
-    "zeile": 39,
+    "zeile": 41,
     "suche": " && !mitRelease.has(t.id)",
     "ersetze": "",
     "tests": [
@@ -47,9 +47,9 @@
     ]
   },
   {
-    "name": "ohne-jeden-beleg.ts:39 Termin-Bedingung umgekehrt",
+    "name": "ohne-jeden-beleg.ts:41 Termin-Bedingung umgekehrt",
     "datei": "pipeline/lib/ohne-jeden-beleg.ts",
-    "zeile": 39,
+    "zeile": 41,
     "suche": "!mitRelease.has(t.id)",
     "ersetze": "mitRelease.has(t.id)",
     "tests": [
@@ -57,9 +57,9 @@
     ]
   },
   {
-    "name": "ohne-jeden-beleg.ts:39 Erstausgabe zählt nicht als Beleg",
+    "name": "ohne-jeden-beleg.ts:41 Erstausgabe zählt nicht als Beleg",
     "datei": "pipeline/lib/ohne-jeden-beleg.ts",
-    "zeile": 39,
+    "zeile": 41,
     "suche": " && !t.deErstausgabe",
     "ersetze": "",
     "tests": [
@@ -67,9 +67,9 @@
     ]
   },
   {
-    "name": "ohne-jeden-beleg.ts:39 Weg zählt nicht als Beleg",
+    "name": "ohne-jeden-beleg.ts:41 Weg zählt nicht als Beleg",
     "datei": "pipeline/lib/ohne-jeden-beleg.ts",
-    "zeile": 39,
+    "zeile": 41,
     "suche": " && !t.watchLinks?.length",
     "ersetze": "",
     "tests": [
@@ -77,9 +77,9 @@
     ]
   },
   {
-    "name": "ohne-jeden-beleg.ts:39 leerer Weg zählt als Beleg",
+    "name": "ohne-jeden-beleg.ts:41 leerer Weg zählt als Beleg",
     "datei": "pipeline/lib/ohne-jeden-beleg.ts",
-    "zeile": 39,
+    "zeile": 41,
     "suche": "!t.watchLinks?.length",
     "ersetze": "!t.watchLinks",
     "tests": [
@@ -87,9 +87,9 @@
     ]
   },
   {
-    "name": "ohne-jeden-beleg.ts:39 Ankündigung zählt nicht als Beleg",
+    "name": "ohne-jeden-beleg.ts:41 Ankündigung zählt nicht als Beleg",
     "datei": "pipeline/lib/ohne-jeden-beleg.ts",
-    "zeile": 39,
+    "zeile": 41,
     "suche": " && !t.ankuendigung",
     "ersetze": "",
     "tests": [
@@ -97,9 +97,19 @@
     ]
   },
   {
-    "name": "ohne-jeden-beleg.ts:39 westliche Herkunft zählt nicht als Beleg",
+    "name": "ohne-jeden-beleg.ts:41 Synchro-Ankündigung ohne Tag ignoriert",
     "datei": "pipeline/lib/ohne-jeden-beleg.ts",
-    "zeile": 39,
+    "zeile": 41,
+    "suche": " && !t.synchroAnkuendigung",
+    "ersetze": "",
+    "tests": [
+      "npx tsx pipeline/check-ohne-jeden-beleg-regel.ts"
+    ]
+  },
+  {
+    "name": "ohne-jeden-beleg.ts:41 westliche Herkunft zählt nicht als Beleg",
+    "datei": "pipeline/lib/ohne-jeden-beleg.ts",
+    "zeile": 41,
     "suche": " && !t.westlich",
     "ersetze": "",
     "tests": [
@@ -107,9 +117,9 @@
     ]
   },
   {
-    "name": "ohne-jeden-beleg.ts:39 Handbeleg zählt nicht als Beleg",
+    "name": "ohne-jeden-beleg.ts:41 Handbeleg zählt nicht als Beleg",
     "datei": "pipeline/lib/ohne-jeden-beleg.ts",
-    "zeile": 39,
+    "zeile": 41,
     "suche": " && !b.synchroVonHand.has(t.id)",
     "ersetze": "",
     "tests": [
@@ -117,9 +127,9 @@
     ]
   },
   {
-    "name": "ohne-jeden-beleg.ts:39 aniSearch-Marke zählt nicht als Beleg",
+    "name": "ohne-jeden-beleg.ts:41 aniSearch-Marke zählt nicht als Beleg",
     "datei": "pipeline/lib/ohne-jeden-beleg.ts",
-    "zeile": 39,
+    "zeile": 41,
     "suche": "!['d', 'c'].includes(dubMarke(b, t) ?? '')",
     "ersetze": "true",
     "tests": [
@@ -127,9 +137,9 @@
     ]
   },
   {
-    "name": "ohne-jeden-beleg.ts:39 abgebrochen (c) zählt nicht als Beleg",
+    "name": "ohne-jeden-beleg.ts:41 abgebrochen (c) zählt nicht als Beleg",
     "datei": "pipeline/lib/ohne-jeden-beleg.ts",
-    "zeile": 39,
+    "zeile": 41,
     "suche": "['d', 'c']",
     "ersetze": "['d']",
     "tests": [
@@ -137,9 +147,9 @@
     ]
   },
   {
-    "name": "ohne-jeden-beleg.ts:39 vertont (d) zählt nicht als Beleg",
+    "name": "ohne-jeden-beleg.ts:41 vertont (d) zählt nicht als Beleg",
     "datei": "pipeline/lib/ohne-jeden-beleg.ts",
-    "zeile": 39,
+    "zeile": 41,
     "suche": "['d', 'c']",
     "ersetze": "['c']",
     "tests": [
@@ -147,9 +157,9 @@
     ]
   },
   {
-    "name": "ohne-jeden-beleg.ts:39 geplant (p) zählt als Beleg",
+    "name": "ohne-jeden-beleg.ts:41 geplant (p) zählt als Beleg",
     "datei": "pipeline/lib/ohne-jeden-beleg.ts",
-    "zeile": 39,
+    "zeile": 41,
     "suche": "['d', 'c']",
     "ersetze": "['d', 'c', 'p']",
     "tests": [
@@ -157,9 +167,9 @@
     ]
   },
   {
-    "name": "ohne-jeden-beleg.ts:40 Treffer ohne Marke",
+    "name": "ohne-jeden-beleg.ts:42 Treffer ohne Marke",
     "datei": "pipeline/lib/ohne-jeden-beleg.ts",
-    "zeile": 40,
+    "zeile": 42,
     "suche": "marke: dubMarke(b, t)",
     "ersetze": "marke: undefined",
     "tests": [
@@ -167,9 +177,9 @@
     ]
   },
   {
-    "name": "ohne-jeden-beleg.ts:41 Nenner nur Treffer",
+    "name": "ohne-jeden-beleg.ts:43 Nenner nur Treffer",
     "datei": "pipeline/lib/ohne-jeden-beleg.ts",
-    "zeile": 41,
+    "zeile": 43,
     "suche": "b.titles.length",
     "ersetze": "treffer.length",
     "tests": [
@@ -207,9 +217,9 @@
     ]
   },
   {
-    "name": "ohne-jeden-beleg.ts:60 veraltet: Funde unbekannt",
+    "name": "ohne-jeden-beleg.ts:62 veraltet: Funde unbekannt",
     "datei": "pipeline/lib/ohne-jeden-beleg.ts",
-    "zeile": 60,
+    "zeile": 62,
     "suche": "new Set(treffer.map((t) => String(t.titel.id)))",
     "ersetze": "new Set<string>()",
     "tests": [
@@ -217,9 +227,9 @@
     ]
   },
   {
-    "name": "ohne-jeden-beleg.ts:61 Bekannt-Liste des Detektivs ignoriert",
+    "name": "ohne-jeden-beleg.ts:63 Bekannt-Liste des Detektivs ignoriert",
     "datei": "pipeline/lib/ohne-jeden-beleg.ts",
-    "zeile": 61,
+    "zeile": 63,
     "suche": "!bekannt.has(String(t.titel.id)) && ",
     "ersetze": "",
     "tests": [
@@ -227,9 +237,9 @@
     ]
   },
   {
-    "name": "ohne-jeden-beleg.ts:61 offene Liste ignoriert",
+    "name": "ohne-jeden-beleg.ts:63 offene Liste ignoriert",
     "datei": "pipeline/lib/ohne-jeden-beleg.ts",
-    "zeile": 61,
+    "zeile": 63,
     "suche": " && !(String(t.titel.id) in offen)",
     "ersetze": "",
     "tests": [
@@ -237,9 +247,9 @@
     ]
   },
   {
-    "name": "ohne-jeden-beleg.ts:61 Bekannt-Liste umgekehrt",
+    "name": "ohne-jeden-beleg.ts:63 Bekannt-Liste umgekehrt",
     "datei": "pipeline/lib/ohne-jeden-beleg.ts",
-    "zeile": 61,
+    "zeile": 63,
     "suche": "!bekannt.has(String(t.titel.id))",
     "ersetze": "bekannt.has(String(t.titel.id))",
     "tests": [
@@ -247,9 +257,9 @@
     ]
   },
   {
-    "name": "ohne-jeden-beleg.ts:64 veraltet: Bedingung umgekehrt",
+    "name": "ohne-jeden-beleg.ts:66 veraltet: Bedingung umgekehrt",
     "datei": "pipeline/lib/ohne-jeden-beleg.ts",
-    "zeile": 64,
+    "zeile": 66,
     "suche": "!ids.has(s)",
     "ersetze": "ids.has(s)",
     "tests": [
@@ -257,9 +267,9 @@
     ]
   },
   {
-    "name": "ohne-jeden-beleg.ts:64 veraltet nie gemeldet",
+    "name": "ohne-jeden-beleg.ts:66 veraltet nie gemeldet",
     "datei": "pipeline/lib/ohne-jeden-beleg.ts",
-    "zeile": 64,
+    "zeile": 66,
     "suche": "Object.keys(offen).filter((s) => !ids.has(s))",
     "ersetze": "[]",
     "tests": [
@@ -267,9 +277,9 @@
     ]
   },
   {
-    "name": "ohne-jeden-beleg.ts:65 vomDetektiv zählt alle",
+    "name": "ohne-jeden-beleg.ts:67 vomDetektiv zählt alle",
     "datei": "pipeline/lib/ohne-jeden-beleg.ts",
-    "zeile": 65,
+    "zeile": 67,
     "suche": "treffer.filter((t) => bekannt.has(String(t.titel.id))).length",
     "ersetze": "treffer.length",
     "tests": [
@@ -277,9 +287,9 @@
     ]
   },
   {
-    "name": "ohne-jeden-beleg.ts:66 offen zählt auch Bekannte",
+    "name": "ohne-jeden-beleg.ts:68 offen zählt auch Bekannte",
     "datei": "pipeline/lib/ohne-jeden-beleg.ts",
-    "zeile": 66,
+    "zeile": 68,
     "suche": "!bekannt.has(String(t.titel.id)) && ",
     "ersetze": "",
     "tests": [
@@ -287,9 +297,9 @@
     ]
   },
   {
-    "name": "ohne-jeden-beleg.ts:66 offen zählt alle Unbekannten",
+    "name": "ohne-jeden-beleg.ts:68 offen zählt alle Unbekannten",
     "datei": "pipeline/lib/ohne-jeden-beleg.ts",
-    "zeile": 66,
+    "zeile": 68,
     "suche": " && String(t.titel.id) in offen",
     "ersetze": "",
     "tests": [

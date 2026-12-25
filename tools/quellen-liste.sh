@@ -229,6 +229,8 @@ QUELLEN=(
   # Ergebnis des Crunchyroll-Synchro-Laufs. Steht hier vorsorglich: Läuft er
   # eines Tages in der CI, wären 918 Seitenabrufe sonst nach einem Reset weg.
   data/crunchyroll-dub.json
+  # Je deutscher Folge der späteste gelesene Tag (25.12.2026): Crunchyroll datiert zurück, ohne dieses Gedächtnis gälte der Tag der Untertitelfassung.
+  data/cr-spaetester-termin.json
   # Adresse → Serienkennung. Ein Gedächtnis, kein Zwischenspeicher: Die alte
   # Slug-Form `/de/<slug>` trägt keine Kennung, und sie herauszufinden kostet
   # einen vollen Seitenaufruf je Adresse. Würfe der Reset die Datei weg, zahlte
@@ -456,6 +458,7 @@ QUELLEN=(
   daniel-zum-abarbeiten/listen/17-vorfaelle.md
   daniel-zum-abarbeiten/listen/22-belege-ohne-fundstelle.md
   daniel-zum-abarbeiten/listen/23-nur-originalton.md
+  daniel-zum-abarbeiten/listen/24-rtlplus-ton.md
   daniel-zum-abarbeiten/00-START-HIER.md
   # Wochenmessung „Freigabe in Runde 1“ (wochen-pruefer.yml, einziger Schreiber, montags)
   tools/kennzahlen/wochen-pruefer.json

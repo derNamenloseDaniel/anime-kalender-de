@@ -143,14 +143,14 @@
     ]
   },
   {
-    "name": "shared/anbieter-stand.ts: if (r.sources.some((u) => !MAGAZINE[wirt(u)])) return 'bestaetigt' → entfernt (17)",
+    "name": "shared/anbieter-stand.ts: if (r.sources.some((u) => !magazin(u))) return 'bestaetigt' → entfernt (17)",
     "tests": [
       "npx tsx pipeline/check-anbieter-stand.ts"
     ],
     "aenderungen": [
       {
         "datei": "shared/anbieter-stand.ts",
-        "suche": "if (r.sources.some((u) => !MAGAZINE[wirt(u)])) return 'bestaetigt'",
+        "suche": "if (r.sources.some((u) => !magazin(u))) return 'bestaetigt'",
         "ersetze": ""
       }
     ]

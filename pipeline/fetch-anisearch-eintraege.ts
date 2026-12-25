@@ -130,6 +130,17 @@ export function durchAnilistBekannt(zuordnung: Record<string, { anisearchId?: nu
     .map(([, e]) => String(e.anisearchId))
 }
 
+/** Sortiert die Antworten ein; ein vorhandener Eintrag bekommt nur Synonyme und Beziehungen dazu. Gibt die Zahl der Antworten zurück. */
+export function sortiereEin(rohe: Roh[], eintraege: Record<string, Record<string, unknown>>, ausgelassen: Set<string>): number {
+  for (const r of rohe) {
+    const alt = eintraege[String(r.id)]
+    if (alt) Object.assign(alt, { syn: synonyme(r), ...(beziehungen(r) ? { rel: beziehungen(r) } : {}) })
+    else if (istHentaiAniSearch(r) || istUnnoetig(r)) ausgelassen.add(String(r.id))
+    else eintraege[String(r.id)] = kompakt(r)
+  }
+  return rohe.length
+}
+
 async function main(): Promise<void> {
   const t = token()
   /* Ohne Token antwortet `/v1/anime/<Kennungen>` mit 403 (gemessen im Lauf 37629092125, 07.10.2026) — in Actions braucht es das Secret `ANISEARCH_TOKEN`. */
@@ -165,14 +176,7 @@ async function main(): Promise<void> {
       if (++fehler > 3) break
       continue
     }
-    for (const r of antwort.results ?? []) {
-      const alt = eintraege[String(r.id)]
-      /* Ein vorhandener Eintrag bekommt nur Synonyme und Beziehungen dazu; seine übrigen Felder bleiben, wie sie sind. */
-      if (alt) Object.assign(alt, { syn: synonyme(r), ...(beziehungen(r) ? { rel: beziehungen(r) } : {}) })
-      else if (istHentaiAniSearch(r) || istUnnoetig(r)) ausgelassen.add(String(r.id))
-      else eintraege[String(r.id)] = kompakt(r)
-      neu++
-    }
+    neu += sortiereEin(antwort.results ?? [], eintraege, ausgelassen)
     writeJson('data/anisearch-eintraege.json', eintraege)
     writeJson('data/anisearch-eintraege-ausgelassen.json', [...ausgelassen].map(Number).sort((a, b) => a - b))
     await sleep(pause)

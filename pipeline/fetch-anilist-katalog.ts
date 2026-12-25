@@ -34,8 +34,9 @@
  *                                            10 Seiten Kennungen; läuft täglich, ~30 Abfragen)
  */
 import { FRANCHISE_RELATIONS } from '../shared/mappings.ts'
+import { todayIso } from '../shared/time.ts'
 import { katalogSeite, type KatalogEintrag } from './lib/anilist.ts'
-import { planeKatalogLauf, undatierteKennungen } from './lib/katalog-plan.ts'
+import { offeneJahrgaenge, planeKatalogLauf, undatierteKennungen } from './lib/katalog-plan.ts'
 import { log, readJson, warn, writeJson } from './lib/util.ts'
 
 interface Katalog {
@@ -94,8 +95,9 @@ const FRISCH_SEITEN = 10
 async function main(): Promise<void> {
   const vorhanden = NEU ? undefined : readJson<Katalog | undefined>(DATEI, undefined)
   const bekannt = new Map<number, KatalogEintrag>((vorhanden?.eintraege ?? []).map((e) => [e.id, e]))
+  const heute = todayIso()
   const plan = planeKatalogLauf({
-    vorhanden, frischGewuenscht: FRISCH, relFassung: REL_FASSUNG, jahr: new Date().getFullYear(), abJahr: AB_JAHR, frischSeiten: FRISCH_SEITEN,
+    vorhanden, frischGewuenscht: FRISCH, relFassung: REL_FASSUNG, heute, abJahr: AB_JAHR, frischSeiten: FRISCH_SEITEN,
   })
   if (plan.ueberspringen) return warn('Frischlauf ohne vorhandenen Katalog übersprungen - der Wochenlauf holt ihn')
   const { frisch, veraltet } = plan
@@ -109,14 +111,12 @@ async function main(): Promise<void> {
   if (bekannt.size) log(`Katalog: ${bekannt.size} Einträge bekannt, ${fertig.size} Jahre bereits fertig`)
 
   // Drei Jahre über das laufende hinaus: Angekündigtes hat oft schon ein Datum.
-  const bisJahr = new Date().getFullYear() + 3
+  const bisJahr = Number(heute.slice(0, 4)) + 3
   let abfragen = 0
 
-  for (let jahr = plan.ersteJahr; jahr <= bisJahr; jahr++) {
-    // Das laufende und die kommenden Jahre nie als „fertig" abhaken — dort
-    // kommen laufend Titel dazu.
-    const dauerhaftFertig = jahr < new Date().getFullYear()
-    if (dauerhaftFertig && fertig.has(jahr)) continue
+  for (const jahr of offeneJahrgaenge(plan, bisJahr)) {
+    // Das laufende und die kommenden Jahre nie als „fertig" abhaken, das vergangene erst ab März (`fertigBis`).
+    const dauerhaftFertig = jahr <= plan.fertigBis
 
     let seite = 1
     let imJahr = 0

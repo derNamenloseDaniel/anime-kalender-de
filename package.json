@@ -107,7 +107,7 @@
     "data:anbieter-luecken": "tsx pipeline/anbieter-luecken-bericht.ts",
     "data:vorfaelle": "tsx pipeline/fetch-vorfaelle.ts",
     "data:netflix-rest": "node pipeline/list-netflix-rest.mjs",
-    "data:extension-liste": "tsx pipeline/vorschlaege-anbieter.ts && tsx pipeline/wiedervorlage.ts && tsx pipeline/pillen-luecken.ts && node tools/extension-offene-liste.mjs && node tools/extension-offene-amazon.mjs && node tools/extension-offene-disney.mjs && node tools/pruefstand.mjs",
+    "data:extension-liste": "tsx pipeline/vorschlaege-anbieter.ts && tsx pipeline/wiedervorlage.ts && tsx pipeline/pillen-luecken.ts && node tools/extension-offene-liste.mjs && node tools/extension-offene-amazon.mjs && node tools/extension-offene-disney.mjs && node tools/pruefstand.mjs && node tools/rtlplus-ton-liste.mjs",
     "data:youtube:report": "node pipeline/report-youtube.mjs",
     "data:youtube:kauf": "tsx pipeline/fetch-youtube-kauf.ts",
     "data:rtlplus": "node pipeline/check-rtlplus.mjs --abrufen",

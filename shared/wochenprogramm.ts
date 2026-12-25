@@ -9,6 +9,8 @@
  * Eigene Datei, damit der Prüflauf beide Schreibweisen festhalten kann, ohne den Browser-Abruf zu
  * laden: `check-logic` importiert diese Datei, nicht das Skript mit Playwright.
  */
+import { addDays } from './time.ts'
+
 /** Übersicht der Wochenprogramm-Artikel: stabiler Link (der Wochenartikel wechselt je Woche). */
 export const WOCHENPROGRAMM_UEBERSICHT = 'https://www.crunchyroll.com/de/news/seasonal-lineup'
 
@@ -18,6 +20,9 @@ export const MONATE: Record<string, number> = {
 }
 
 const iso = (j: number, m: number, t: number) => `${j}-${String(m).padStart(2, '0')}-${String(t).padStart(2, '0')}`
+
+/** So weit vor ihrem Montag kann die Überschrift einer Woche schon dastehen; der Artikel wechselt am Wochenende oder am Montag. */
+const VORLAUF_TAGE = 14
 
 /** Ein Monat als Wort („September") oder als Zahl („9."). */
 function monatAus(name?: string, zahl?: string): number | undefined {
@@ -32,16 +37,22 @@ function monatAus(name?: string, zahl?: string): number | undefined {
  * **„… vom 21. bis 27. September", „… vom 28.9. bis 4.10.", auch gemischt** → Montag als ISO-Datum.
  *
  * Der erste Monat darf fehlen („vom 21. bis 27. September") — dann gilt der zweite.
+ *
+ * Die Überschrift nennt kein Jahr, `jahr` ist das der letzten Aktualisierung. Um Neujahr ist es für den Montag um eins daneben:
+ * „vom 28. Dezember bis 3. Januar“ steht am 28.12.2026 mit „Aktualisiert: … 2026“ da, am 02.01.2027 mit „2027“. Deshalb gilt der
+ * späteste Montag, der höchstens `VORLAUF_TAGE` nach `heute` (Tag des Abrufs) liegt. Bis zum 25.12.2026 rechnete die Regel immer
+ * ein Jahr zurück; die Woche ab 28.12.2026 hätte 2025 geheißen, und jede ihrer Folgen wäre als vergangen verworfen worden.
  */
-export function wocheAus(ueberschrift: string, jahr: number): string | null {
+export function wocheAus(ueberschrift: string, jahr: number, heute: string): string | null {
   const m = /vom\s+(\d{1,2})\.\s*(?:([A-Za-zäöü]+)|(\d{1,2})\.)?\s*bis\s+(\d{1,2})\.\s*([A-Za-zäöü]+|\d{1,2})/i.exec(ueberschrift)
   if (!m) return null
   const zweiter = m[5]
   const monatBis = monatAus(/^[A-Za-zäöü]+$/.test(zweiter) ? zweiter : undefined, /^\d+$/.test(zweiter) ? zweiter : undefined)
   const monatVon = monatAus(m[2], m[3]) ?? monatBis
   if (!monatVon || !monatBis) return null
-  /* Eine Woche über den Jahreswechsel („vom 29. Dezember bis 4. Januar") beginnt im Vorjahr. */
-  return iso(monatVon === 12 && monatBis === 1 ? jahr - 1 : jahr, monatVon, Number(m[1]))
+  const spaetestens = addDays(heute, VORLAUF_TAGE)
+  const montage = [jahr + 1, jahr, jahr - 1].map((j) => iso(j, monatVon, Number(m[1])))
+  return montage.find((montag) => montag <= spaetestens) ?? null
 }
 
 /**

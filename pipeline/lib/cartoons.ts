@@ -29,6 +29,8 @@ export interface CartoonEintrag {
   tmdbId: number
   titleDe?: string
   titleEn: string
+  /** Originalname in fremder Schrift (`cartoon-namen.ts`). */
+  titleNative?: string
   jahr?: number
   start?: string
   episodes?: number
@@ -46,6 +48,8 @@ export interface CartoonEintrag {
   staffeln?: CartoonStaffel[]
   adnId?: number
   stand?: number
+  /** Letzte Ausstrahlung laut TMDB, nur bei Titeln ohne Startdatum. */
+  gesendet?: string
   /** Tag, an dem TMDB die Kennung mit 404 beantwortete und keine neue eindeutig zu finden war; der Eintrag erscheint dann nicht. */
   tmdbTot?: string
   geholtAm: string
@@ -124,9 +128,13 @@ export function alsTitel(e: CartoonEintrag): Title {
     slug: slugVon(anzeige, e.id),
     titleDe: e.titleDe,
     titleEn: e.titleEn,
+    /* Nur, wenn er nicht schon der angezeigte Name ist; darüber findet die Suche „Фиксики“ weiter. */
+    titleNative: e.titleNative !== anzeige ? e.titleNative : undefined,
     format: 'TV',
     jpYear: e.jahr,
     jpStart: e.start,
+    /* Ohne Datum und ohne Anbieter kommt der Titel aus „geplant/in Produktion“: noch nicht erschienen, also auch keine deutsche Fassung (`os`, wie `bau/titel-rang.ts`). */
+    ...(!e.start && !e.anbieterDe.length && !e.adnId ? { jpStatus: 'NOT_YET_RELEASED' as const, os: true } : {}),
     episodes: e.episodes,
     genres: e.genres,
     coverImage: e.cover ? `https://image.tmdb.org/t/p/w342${e.cover}` : undefined,

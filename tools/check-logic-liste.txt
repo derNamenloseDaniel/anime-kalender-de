@@ -190,6 +190,9 @@ pipeline/check-cartoon-belege-bau.ts
 pipeline/check-cartoon-handliste-lauf.ts
 pipeline/check-cartoon-handliste.ts
 pipeline/check-cartoon-jw-wege-bau.ts
+pipeline/check-cartoon-kandidaten.ts
+pipeline/check-cartoon-lauf.ts
+pipeline/check-cartoon-luecke.ts
 pipeline/check-cartoon-pruefregeln.ts
 pipeline/check-cartoon-reihen-lauf.ts
 pipeline/check-cartoon-reihen.ts
@@ -478,6 +481,7 @@ pipeline/check-interne-angaben.ts
 pipeline/check-invarianten-bestand-lauf.ts
 pipeline/check-invarianten.ts
 pipeline/check-ja-hat-weg.ts
+pipeline/check-jahr-ohne-angabe.ts
 pipeline/check-joyn-ablauf.ts
 pipeline/check-joyn-block-wache.ts
 pipeline/check-joyn-danach.ts
@@ -552,6 +556,7 @@ pipeline/check-kapitel-katalog.ts
 pipeline/check-kapitel-shop-wege.ts
 pipeline/check-kasten-hinweis.ts
 pipeline/check-katalog-eingefroren.ts
+pipeline/check-katalog-jahrgang.ts
 pipeline/check-katalog-release.ts
 pipeline/check-katalogstart-kasten.ts
 pipeline/check-katalogstart-tag.ts
@@ -1084,6 +1089,7 @@ pipeline/check-wikipedia-sprecher-sammeln.ts
 pipeline/check-wikipedia-sprecher.ts
 pipeline/check-woche-beleg.ts
 pipeline/check-woche-groesse.ts
+pipeline/check-woche-jahreswechsel.ts
 pipeline/check-woche-neue-serien.ts
 pipeline/check-woche-vorfaelle.ts
 pipeline/check-wochen-datei.ts

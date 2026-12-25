@@ -296,7 +296,7 @@ export const TEXTE_SPAET = {
   'antwort.discSeit': 'seit {datum}',
   'einstellungen.schliessen': 'Einstellungen schließen',
   'db.westlich': 'Cartoon',
-  'db.westlichHinweis': 'Westliche Animation — kein Anime im Sinne der Datenbanken, aber auf Deutsch zu sehen.',
+  'db.westlichHinweis': 'Westliche Animation — kein Anime im Sinne der Datenbanken.',
   'trailer.ansehen': 'Trailer anschauen',
   'trailer.ansehenFremd': 'Trailer auf {sprache}',
   'trailer.nochKeinDeutscher': 'Einen deutschen Trailer haben wir noch nicht gefunden.',

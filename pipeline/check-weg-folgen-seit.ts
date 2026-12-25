@@ -27,7 +27,7 @@ const weg = (asin: string, rest: Partial<StreamLink>): StreamLink =>
   ({ platform: 'primevideo', url: `https://www.amazon.de/gp/video/detail/${asin}`, zugang: 'abo', kanal: 'aniverse', ...rest }) as StreamLink
 const termin = (slug: string, tag: string, von: number | undefined, anzahl: number | undefined): Release =>
   ({ slug, titleId: 900001, platform: 'primevideo', releaseType: 'batch', kanal: 'Aniverse', schedule: { firstEpisodeDate: tag, firstEpisodeNumber: von, episodeCount: anzahl }, sources: ['https://example.org/'] }) as unknown as Release
-const titel = (folgen: number, streams: StreamLink[]): Title => ({ id: 900001, titleRomaji: 'X', titleDe: 'X', format: 'TV', episodes: folgen, streams }) as unknown as Title
+const titel = (folgen: number, streams: StreamLink[]): Title => ({ id: 900001, titleRomaji: 'X', titleDe: 'X', format: 'TV', episodes: folgen, jpEnd: '1998-03-31', streams }) as unknown as Title
 
 function kasten(title: Title, releases: Release[]): string {
   const jetzt = new Date('2026-12-25T12:00:00Z')

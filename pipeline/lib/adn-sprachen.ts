@@ -426,3 +426,11 @@ export function beurteileAdnVerweis(url: string, archiv: AdnArchiv, eng: AdnEing
     grund: `${bezug} ist gemischt (${menge.filter(sicher).length} von ${menge.length} mit vde), der Verweis nennt keine Staffel`,
   }
 }
+
+/** ADNs Staffelnummer der Folge, auf die die Adresse führt; `undefined` ohne Folge im Archiv und bei Staffeln mit Namen („Saga 1 : East Blue“). */
+export function staffelDerFolge(archiv: AdnArchiv, url: string | undefined): string | undefined {
+  const { videoId } = zerlegeAdnAdresse(url ?? '')
+  const serie = videoId ? archiv.serien.get(archiv.folgeZuSerie.get(videoId) ?? '') : undefined
+  const staffel = serie?.folgen.get(videoId!)?.season
+  return staffel && /^\d+$/.test(staffel) ? staffel : undefined
+}

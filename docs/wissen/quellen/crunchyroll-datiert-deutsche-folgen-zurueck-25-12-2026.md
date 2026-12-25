@@ -6,7 +6,7 @@
 
 | Beginn heute | Blöcke | gemerkter Tag gilt |
 |---|---|---|
-| Datum für „kein Termin“ (2001-01-02) | 6 | nein |
+| Datum für „kein Termin“ (2001-01-02) | 6 | 4 nach eigener Regel, siehe unten |
 | vor dem 29.05.2021 | 69 | 65; 4 nicht, weil weniger als die Hälfte der Folgen zurückdatiert ist (Detektiv Conan dreimal, Yashahime) |
 | danach, Wochentakt | 27 | 25; nicht Witch Watch (1 von 25 Folgen) und Lycoris Recoil (Folge 6 fehlt der spätere Tag) |
 | danach, Abwurf | 6 | nein; drei stehen einzeln in der Handdatei |
@@ -21,4 +21,4 @@
 
 **Nebenbefund.** `halteBelegteTermine` hält einen gelesenen Tag gegen einen neuen ohne Uhrzeit (23:59 Pacific). Das hielt auch falsche frühe Tage fest (Cautious Hero, 21.12.2026: neu 02.06.2022, behalten 01.03.2022). Der neue Tag kommt darum mit ins Gedächtnis.
 
-**Offen.** Die sechs Blöcke mit dem Datum für „kein Termin“ haben im Gedächtnis echte Tage (Ranking of Kings 06.01.2022, The World’s Finest Assassin 24.11.2021); die Regel nutzt sie noch nicht.
+**Datum für „kein Termin“.** Für diese sechs Blöcke gilt eine eigene Regel: [Crunchyrolls Datum für „kein Termin“](crunchyroll-datum-kein-termin-25-12-2026.md).

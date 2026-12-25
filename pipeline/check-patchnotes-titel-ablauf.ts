@@ -146,18 +146,26 @@ function faelle(): void {
   pruefe('Außerhalb des PR-Ereignisses: Exit 0, nur Gegenproben', ohnePr.status === 0 && ohnePr.ausgabe.includes('nur im PR-Ereignis'), ohnePr.ausgabe)
 }
 
-/** Titel-Links: neue Einträge rot, unveränderte warnen; eine Zahl ohne eigene Kennung ist immer rot. */
+/** Titel-Links gegen die Titel der Basis: neue Einträge rot, unveränderte warnen, ohne PR hält nichts an. */
 function faelleLinks(): void {
   const richtig = lauf({ basis: bestand(), kopf: verlinkt('neu', 7) })
   pruefe('Link auf den genannten Titel: Exit 0', richtig.status === 0 && richtig.ausgabe.includes('1 Titel-Links, 0 Warnungen'), richtig.ausgabe)
   const fremd = lauf({ basis: bestand(), kopf: verlinkt('neu', 1) })
   pruefe('Neuer Link auf einen fremden Titel (gültige Kennung): Exit 1', fremd.status === 1 && fremd.ausgabe.includes('öffnet „Fremder Titel“'), fremd.ausgabe)
   const ohneKennung = lauf({ basis: { ...bestand(), ...verlinkt('alt', 209499) }, kopf: { 'README.md': 'x' } })
-  pruefe('Unveränderter Link ohne eigene Kennung: Exit 1', ohneKennung.status === 1 && ohneKennung.ausgabe.includes('keine eigene Kennung'), ohneKennung.ausgabe)
+  pruefe('Unveränderter Link ohne eigene Kennung: Exit 0 mit Warnung', ohneKennung.status === 0 && ohneKennung.ausgabe.includes('WARNUNG Patch-Notes-Link: alt: Link t=209499 ist keine eigene Kennung'), ohneKennung.ausgabe)
+  const neuOhneKennung = lauf({ basis: bestand(), kopf: verlinkt('neu', 209499) })
+  pruefe('Neuer Link ohne eigene Kennung: Exit 1', neuOhneKennung.status === 1 && neuOhneKennung.ausgabe.includes('keine eigene Kennung'), neuOhneKennung.ausgabe)
+  const nurAlsGit = lauf({ basis: bestand(), kopf: verlinkt('neu', 1), loesche: ['public/data/titles.json', 'public/data/cartoons.json', 'public/data/ohne-synchro.json'] })
+  pruefe('Titel kommen aus der Basis, nicht aus public/data im Arbeitsbaum: Exit 1 mit Titelname', nurAlsGit.status === 1 && nurAlsGit.ausgabe.includes('öffnet „Fremder Titel“'), nurAlsGit.ausgabe)
+  const katalog = lauf({ basis: bestand(), kopf: { [pfad('neu')]: "text: Folgenliste\nuntertitel: bei Gachiakuta\nlink: '#/datenbank?t=8'\n" } })
+  pruefe('Titel aus dem Katalog ohne Synchro der Basis: Exit 0, keine Warnung', katalog.status === 0 && katalog.ausgabe.includes('1 Titel-Links, 0 Warnungen'), katalog.ausgabe)
   const altFremd = lauf({ basis: { ...bestand(), ...verlinkt('alt', 8) }, kopf: { 'README.md': 'x' } })
   pruefe('Unveränderter Link auf fremden Titel: Exit 0 mit Warnung', altFremd.status === 0 && altFremd.ausgabe.includes('WARNUNG Patch-Notes-Link: alt:'), altFremd.ausgabe)
   const ohnePr = lauf({ basis: bestand(), kopf: verlinkt('neu', 223), event: 'push' })
-  pruefe('Außerhalb des PR-Ereignisses bleibt die falsche Kennung rot', ohnePr.status === 1, ohnePr.ausgabe)
+  pruefe('Außerhalb des PR-Ereignisses hält auch die falsche Kennung nicht an: Exit 0 mit Warnung', ohnePr.status === 0 && ohnePr.ausgabe.includes('WARNUNG Patch-Notes-Link: neu:'), ohnePr.ausgabe)
+  const ohnePrFremd = lauf({ basis: bestand(), kopf: verlinkt('neu', 1), event: 'push' })
+  pruefe('Außerhalb des PR-Ereignisses ohne Titel keine Meldung zum Namen', ohnePrFremd.status === 0 && ohnePrFremd.ausgabe.includes('1 Titel-Links, 0 Warnungen'), ohnePrFremd.ausgabe)
   const vorPush = lauf({ basis: bestand(), kopf: verlinkt('neu', 8), vorPush: true })
   pruefe('Vor dem Push, neuer Link auf fremden Titel: Exit 1', vorPush.status === 1, vorPush.ausgabe)
 }

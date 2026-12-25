@@ -6,9 +6,11 @@ import type { Regel } from './regel.ts'
 import { akKarte, animeSlugs, seitenOrt } from '../../pipeline/lib/titel-link.ts'
 
 /** Titelseiten heißen auf der Seite nach der eigenen Kennung, die Regeln kennen Name und AniList-Kennung. */
-function echteAdresse(): (ort: string) => string {
-  const anime = animeSlugs()
-  return (ort) => seitenOrt(ort, anime, akKarte())
+export function echteAdresse(slugs = animeSlugs, karte = akKarte): (ort: string) => string {
+  let anime: Map<string, number> | undefined
+  const leer = new Map<never, never>()
+  /* Bestand und Kennungen erst, wenn eine Titelseite umzuschreiben ist: Andere Orte brauchen sie nicht. */
+  return (ort) => (ort.startsWith('/t/') ? seitenOrt(ort, (anime ??= slugs()), karte()) : seitenOrt(ort, leer, leer))
 }
 
 export function sortiertNachHebel(regeln: Regel[]): Regel[] {

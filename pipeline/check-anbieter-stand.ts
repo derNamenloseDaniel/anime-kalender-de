@@ -111,6 +111,16 @@ assert.equal(anbieterStand(release(), [], [{ ...weg({ platform: 'primevideo', he
 for (const platform of ['disc', 'tv', 'kino'] as const) assert.equal(anbieterStand(release({ platform }), []), undefined)
 assert.equal(anbieterStand(release({ sources: ['https://www.crunchyroll.com/x'] }), []), undefined)
 
+/* Nur Artikel, auch von fernsehserien.de/news (Die Biene Maja bei RTL+): gemeldet. Ein Episodenführer dort ist kein Artikel. */
+const NEWS = 'https://www.fernsehserien.de/news/klassiker-bei-rtl'
+const FUEHRER = 'https://www.fernsehserien.de/biene-maja/episodenguide'
+const maja = (sources: string[]) => release({ platform: 'rtlplus', kanal: undefined, meldungSeite: undefined, sources })
+assert.equal(anbieterStand(maja([A2Y, NEWS]), []), 'gemeldet')
+assert.equal(anbieterStand(maja([NEWS]), []), 'gemeldet')
+assert.equal(anbieterStand(maja([A2Y, FUEHRER]), []), 'bestaetigt')
+assert.equal(anbieterStand(maja([NEWS, 'https://plus.rtl.de/x']), []), 'bestaetigt')
+assert.deepEqual(magazineVon([NEWS, FUEHRER, 'https://fernsehserien.de/news/x']), ['fernsehserien.de'])
+assert.deepEqual(magazineVon(['https://beispiel.de/?u=https://www.fernsehserien.de/news/x']), [])
 assert.deepEqual(magazineVon([A2Y, A2Y, 'https://www.anisearch.de/article/1', 'https://www.netflix.com/x']), ['Anime2You', 'aniSearch'])
 assert.equal(gemeldetMarke('Anime2You'), 'laut Anime2You')
 assert.equal(gemeldetHinweis('Anime2You'), 'Laut Anime2You, vom Anbieter noch nicht bestätigt.')

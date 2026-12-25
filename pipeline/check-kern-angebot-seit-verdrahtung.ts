@@ -1,8 +1,8 @@
 /**
- * Zusicherung (11.12.2026): Die Verdrahtung. `schreibeDatensatz` (Phase 13) ruft `gleicheKernAngebotSeitAn(slim)` auf, nachdem `schreibeListen`
- * „Im Angebot seit“ an `slim` gesetzt hat; fiele der Aufruf weg (oder bekäme er eine andere Liste), bliebe `titles-core.json` ohne die Angabe
- * (02.12.2026: 13 von 739 Kerntiteln), und `auslieferungsInvarianten` brächte den Bau erst am Ende zu Fall. `check-kern-angebot-seit.ts` prüft die
- * Funktion selbst, `check-kern-angebot-seit-lauf.ts` den Aufrufer der Invariante; hier läuft die echte Phase 13 gegen eine Kulisse unter
+ * Zusicherung (11.12.2026): Die Verdrahtung. `schreibeDatensatz` (Phase 13) ruft `gleicheKernAn()` auf, nachdem `schreibeListen`
+ * „Im Angebot seit“ an `slim` gesetzt hat; fiele der Aufruf weg, bliebe `titles-core.json` ohne die Angabe
+ * (02.12.2026: 13 von 739 Kerntiteln), und `pruefeKernGleichBestand` bräche den Bau ab. `check-kern-gleich.ts` prüft die
+ * Funktion selbst, `check-kern-gleich-bau.ts` den Abbruch; hier läuft die echte Phase 13 gegen eine Kulisse unter
  * `os.tmpdir()` (`AK_ROOT`), nie gegen das Repo; Kennungen ab 900000. Zwei Titel mit Übernahme (MOTN-Angebot vor 2026: nur am Titel, kein Termin),
  * zwei ohne (kein TMDB-Verweis); alle vier haben nur einen Disc-Termin, damit sie im Kern stehen.
  *
@@ -86,4 +86,4 @@ try {
 }
 
 if (verletzt > 0) process.exit(1)
-console.log('Verdrahtung Kern-Angebot-seit: Phase 13 ruft gleicheKernAngebotSeitAn mit der Auslieferung auf.')
+console.log('Verdrahtung Kern-Angebot-seit: Phase 13 gleicht den Kern nach schreibeListen an.')

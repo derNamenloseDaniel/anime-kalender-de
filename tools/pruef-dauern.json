@@ -311,7 +311,6 @@
   "pipeline/check-anisearch-rohleser.ts": 4.1,
   "pipeline/check-banner-staffel.ts": 4.1,
   "pipeline/check-eingabe-stand.ts": 4.1,
-  "pipeline/check-kern-angebot-seit-lauf.ts": 4.1,
   "pipeline/check-staffel-anzeige-panel.ts": 4.1,
   "pipeline/check-cr-dub-katalog.ts": 4,
   "pipeline/check-folgentitel-luecke-lauf.ts": 4,

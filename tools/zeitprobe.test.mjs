@@ -94,6 +94,7 @@ try {
   assert.equal(erst.text.match(/check:wackelt: Exit 1, \d+ s/g).length, 2, 'heute und morgen je einmal rot')
   assert.equal(erst.text.match(/pipeline\/check-x\.ts: Exit 1/g).length, 1, 'eine heute schon rote Prüfung läuft später nicht noch einmal')
   assert.match(lies(zeitpunkte[0], 'pipeline-check-x.ts.log'), /900003/)
+  assert.equal(erst.text.match(/data:validate: Exit 0/g).length, 4, 'Grünes läuft je Zeitpunkt einmal')
   assert.deepEqual(readdirSync(temp).filter((f) => f.startsWith('zeitprobe-')), [], 'der Klon ist weg')
   assert.equal(git('status', '--porcelain'), '', 'das Repo bleibt unberührt')
   assert.equal(existsSync(path.join(repo, 'node_modules/tsx/leer.mjs')), true, 'node_modules ist nur verlinkt')
@@ -122,7 +123,7 @@ try {
   assert.deepEqual(readdirSync(path.join(ablage, readdirSync(ablage).sort()[1])).sort(), ['data-arbeitslisten.log', 'data-build.log'])
 
   // Bau schon heute rot, unbekannter Stand, kein Zeitpunkt
-  bau('process.exit(1)')
+  bau("process.kill(process.pid, 'SIGKILL')")
   git('commit', '-qam', 'Bau rot')
   const rot = laufe()
   assert.equal(rot.status, 2, rot.text)
@@ -131,6 +132,8 @@ try {
   assert.equal(laufe('--basis', 'HEAD~1', '--punkt', erst.text.match(/morgen: (\S+)/)[1]).status, 1, '--basis nimmt den Stand davor')
   assert.equal(laufe('--punkt', '1999').status, 2)
   assert.match(laufe('--punkt', '1999').text, /kein Zeitpunkt passt/)
+  const ohneTage = spawnSync(process.execPath, [WERKZEUG, '--punkt', '1999'], { encoding: 'utf8', timeout: 60_000, windowsHide: true })
+  assert.match(ohneTage.stderr, /kein Zeitpunkt passt/, 'ohne --tage gilt der ganze Horizont')
   assert.deepEqual(readdirSync(temp).filter((f) => f.startsWith('zeitprobe-')), [], 'auch nach einem Fehler ist der Klon weg')
 
   // Reihenfolge: heute zuerst, mit der ganzen Liste nur, wenn ein Zeitpunkt sie braucht

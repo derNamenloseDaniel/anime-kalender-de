@@ -41,7 +41,7 @@ export function urteile(heute, punkte, gewollt = []) {
       if (befunde.has(id)) continue
       const voraus = (Date.parse(punkt.iso) - Date.parse(heute.iso)) / TAG_MS
       const grund = gewollt.find((g) => b.pruefung === g.pruefung && voraus >= g.abTagen && new RegExp(g.muster).test(b.zeile))?.grund
-      befunde.set(id, { pruefung: b.pruefung, zeile: b.zeile, ab: punkt.iso, zuletztGruen: gelaufen.get(b.schritt) ?? heute.iso, ...(grund ? { grund } : {}) })
+      befunde.set(id, { pruefung: b.pruefung, zeile: b.zeile, ab: punkt.iso, zuletztGruen: gelaufen.get(b.schritt), ...(grund ? { grund } : {}) })
     }
     merke(punkt)
   }

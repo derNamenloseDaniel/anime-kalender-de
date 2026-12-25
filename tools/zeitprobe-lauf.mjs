@@ -88,7 +88,6 @@ async function wiederholeNeuRote(ergebnis, alle, heute, fahre) {
   for (const [name, e] of Object.entries(ergebnis)) {
     if (e.status === 0 || heute[name]?.status > 0) continue
     const schritt = alle.find((s) => s.name === name) ?? { name, befehl: ['node', '--import', 'tsx', name] }
-    if (schritt.schreibt || schritt.liste) continue
     delete ergebnis[name]
     await fahre(schritt)
     ergebnis[name].schritt = e.schritt

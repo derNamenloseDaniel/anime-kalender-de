@@ -26,6 +26,7 @@ assert.deepEqual(isos('2026-12-25', 6).at(-1), '2026-12-31T23:30', 'der Tag dana
 assert.deepEqual(isos('2027-01-02', 9), ['2027-01-03T12:00', '2027-01-03T22:30', '2027-01-03T23:30', '2027-01-04T12:00', '2027-01-09T12:00'], 'im neuen Jahr: erster Montag, eine Woche weiter')
 assert.deepEqual(isos('2026-09-20', 41).filter((t) => t > '2026-09-28'), ['2026-10-01T12:00', '2026-10-25T12:00', '2026-10-25T22:30'], 'Herbst: Ende der Sommerzeit')
 assert.equal(zeitpunkte('2027-12-20').find((p) => p.name === 'erster Montag im neuen Jahr').iso, '2028-01-10T12:00:00.000Z', 'der 4. Januar 2028 ist ein Dienstag')
+assert.deepEqual(zeitpunkte('2026-12-25').filter((p) => p.iso.startsWith('2027-01-01')).map((p) => p.name), ['Neujahr'], 'Neujahr heißt so, nicht Monatsanfang')
 assert.equal(zeitpunkte('2026-12-31')[0].iso, '2027-01-01T12:00:00.000Z', 'an Silvester ist Neujahr der nächste Tag und steht einmal da')
 assert.equal(zeitpunkte('2026-12-31').filter((p) => p.iso.startsWith('2026')).length, 0, 'heute gehört nicht dazu')
 assert.equal(kurzform('2026-12-31T22:30:00.000Z'), '2026-12-31T2230')

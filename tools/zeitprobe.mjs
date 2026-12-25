@@ -38,14 +38,14 @@ const OPTIONEN = {
   repo: { type: 'string', default: WURZEL },
   basis: { type: 'string', default: 'HEAD' },
   cache: { type: 'string' },
-  'mit-logik': { type: 'boolean', default: false },
+  'mit-logik': { type: 'boolean' },
   ablage: { type: 'string' },
 }
 
 /** Welche Zeitpunkte gefahren werden und welche davon mit `check:logic`: Neujahr nach Mitternacht (die meisten Kanten auf einmal) und der letzte. */
 export function plan(heute, { tage, punkt, 'mit-logik': mitLogik }) {
   const punkte = zeitpunkte(heute, Number(tage)).filter((p) => p.iso.startsWith(punkt))
-  return punkte.map((p, i) => ({ ...p, alles: mitLogik && (i === punkte.length - 1 || p.iso.endsWith('12-31T23:30:00.000Z')) }))
+  return punkte.map((p, i) => ({ ...p, alles: Boolean(mitLogik) && (i === punkte.length - 1 || p.iso.endsWith('12-31T23:30:00.000Z')) }))
 }
 
 /** Fährt heute und die Zeitpunkte nacheinander; `fahre(punkt, heute)` liefert `erg`, `heute` ist das Ergebnis des ersten Laufs. `null`, wenn der Bau schon mit der Uhr von heute scheitert. */

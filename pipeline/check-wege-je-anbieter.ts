@@ -95,7 +95,7 @@ try {
   pruefe('Sub-Dienst mit eigener Sprachquelle kommt nicht dazu (900204)', !namen(900204).includes('Crunchyroll'), namen(900204))
   pruefe('Ton ohne Deutsch hält das Angebot zurück (900204)', !namen(900204).includes('Disney Plus'), namen(900204))
   pruefe('Ton mit Deutsch kommt dazu (900204)', namen(900204).includes('Joyn'), namen(900204))
-  pruefe('leere Tonliste belegt nichts gegen das Angebot, es kommt dazu (900204)', namen(900204).includes('Wow'), namen(900204))
+  pruefe('leere Tonliste belegt nichts gegen das Angebot, es kommt dazu (900204)', namen(900204).includes('WOW'), namen(900204))
   pruefe('entfernter Verweis kommt nicht zurück (900205)', !namen(900205).includes('Netflix'), namen(900205))
   pruefe('Kontrolle: ohne Eintrag im Gedächtnis kommt Netflix (900206)', namen(900206).includes('Netflix'), namen(900206))
   pruefe('Nein-Handbeleg hält Netflix zurück (900207)', !namen(900207).includes('Netflix'), namen(900207))

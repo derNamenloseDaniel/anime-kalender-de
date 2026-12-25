@@ -1,13 +1,13 @@
 # Was JustWatch zu offenen Verweisen sagt
 
-Stand: 2026-12-24. Erzeugt von `npm run data:justwatch`.
+Stand: 2026-12-25. Erzeugt von `npm run data:justwatch`.
 
 **Das sind Kandidaten, keine Belege.** Die Angabe gilt der **Serie**, nicht der
 einzelnen Folge — bei „Kill Blue" meldet JustWatch `de` für alle zwölf, belegt
 sind acht. Und ein fehlendes `de` belegt nichts: Netflix meldet dort gar keine
 Tonspur. Was hier steht, sagt, **wo sich das Nachsehen lohnt**.
 
-27 offene Verweise, zu denen JustWatch eine Tonspur nennt.
+29 offene Verweise, zu denen JustWatch eine Tonspur nennt.
 
 | Titel | Anbieter | JustWatch sagt | Tonspuren | Quelle |
 |---|---|---|---|---|
@@ -17,11 +17,10 @@ Tonspur. Was hier steht, sagt, **wo sich das Nachsehen lohnt**.
 | [Yu-Gi-Oh! 5D’s](https://anime-kalender.de/#/datenbank?t=3972) | primevideo | 🇩🇪 **Deutsch dabei** | `de` | [JustWatch](https://www.justwatch.com/de/Serie/Yu-Gi-Oh-5Ds) |
 | [Konosuba: God’s Blessing on This Wonderful World!](https://anime-kalender.de/#/datenbank?t=21202) | primevideo | 🇩🇪 **Deutsch dabei** | `de` | [JustWatch](https://www.justwatch.com/de/Serie/KonoSuba-Gods-blessing-on-this-wonderful-world) |
 | [KonoSuba: God’s Blessing on This Wonderful World! 2](https://anime-kalender.de/#/datenbank?t=21699) | primevideo | 🇩🇪 **Deutsch dabei** | `de` | [JustWatch](https://www.justwatch.com/de/Serie/KonoSuba-Gods-blessing-on-this-wonderful-world) |
-| [Demon Slayer: Kimetsu no Yaiba](https://anime-kalender.de/#/datenbank?t=101922) | crunchyroll | 🇩🇪 **Deutsch dabei** | `de, en, es, fr, hi, id, it, ja, pl, pt, ru, ta, te, th, vi, zh` | [JustWatch](https://www.justwatch.com/de/Serie/Kimetsu-no-Yaiba) |
-| [Karakai Jozu no Takagi-san: Staffel 2](https://anime-kalender.de/#/datenbank?t=107068) | crunchyroll | 🇩🇪 **Deutsch dabei** | `de, en, ja, ru` | [JustWatch](https://www.justwatch.com/de/Serie/karakaiShang-Shou-noGao-Mu-san) |
 | [Beauty Water](https://anime-kalender.de/#/datenbank?t=119978) | crunchyroll | 🇩🇪 **Deutsch dabei** | `de, ko` | [JustWatch](https://www.justwatch.com/de/Film/Beauty-Water) |
 | [Plus-Sized Elf](https://anime-kalender.de/#/datenbank?t=173388) | primevideo | 🇩🇪 **Deutsch dabei** | `de, ja` | [JustWatch](https://www.justwatch.com/de/Serie/plus-sized-elf) |
 | [Dan Da Dan: Staffel 2](https://anime-kalender.de/#/datenbank?t=185660) | primevideo | 🇩🇪 **Deutsch dabei** | `de, ja` | [JustWatch](https://www.justwatch.com/de/Serie/dan-da-dan) |
+| [Sonic X Season 2](https://anime-kalender.de/#/datenbank?t=129610) | primevideo | 🇩🇪 **Deutsch dabei** | `de` | [JustWatch](https://www.justwatch.com/de/Serie/Sonic-X) |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-204084) | crunchyroll | kein Deutsch | `en, fr, ja` | [JustWatch](https://www.justwatch.com/de/Serie/dreamland-2026) |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-219080) | primevideo | 🇩🇪 **Deutsch dabei** | `de, en, es, fr, hi, it, ja, pl, pt, th, tr` | [JustWatch](https://www.justwatch.com/de/Serie/mighty-nein) |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-99777) | crunchyroll | 🇩🇪 **Deutsch dabei** | `de, en, es, fr, pt, ru` | [JustWatch](https://www.justwatch.com/de/Serie/Onyx-Equinox) |
@@ -38,10 +37,13 @@ Tonspur. Was hier steht, sagt, **wo sich das Nachsehen lohnt**.
 | [My Little Pony - Freundschaft ist Magie](https://anime-kalender.de/#/datenbank?t=-33765) | primevideo | 🇩🇪 **Deutsch dabei** | `de, en, fr` | [JustWatch](https://www.justwatch.com/de/Serie/My-Little-Pony-Friendship-Is-Magic) |
 | [My Little Pony - Freundschaft ist Magie](https://anime-kalender.de/#/datenbank?t=-33765) | primevideo | 🇩🇪 **Deutsch dabei** | `de, en, fr` | [JustWatch](https://www.justwatch.com/de/Serie/My-Little-Pony-Friendship-Is-Magic) |
 | [My Little Pony - Freundschaft ist Magie](https://anime-kalender.de/#/datenbank?t=-33765) | primevideo | 🇩🇪 **Deutsch dabei** | `de, en, fr` | [JustWatch](https://www.justwatch.com/de/Serie/My-Little-Pony-Friendship-Is-Magic) |
+| [Der Kater mit Hut](https://anime-kalender.de/#/datenbank?t=-32896) | primevideo | 🇩🇪 **Deutsch dabei** | `de` | [JustWatch](https://www.justwatch.com/de/Serie/The-Cat-in-the-Hat-Knows-a-Lot-About-That) |
+| [Der Kater mit Hut](https://anime-kalender.de/#/datenbank?t=-32896) | primevideo | 🇩🇪 **Deutsch dabei** | `de` | [JustWatch](https://www.justwatch.com/de/Serie/The-Cat-in-the-Hat-Knows-a-Lot-About-That) |
+| [Der Kater mit Hut](https://anime-kalender.de/#/datenbank?t=-32896) | primevideo | 🇩🇪 **Deutsch dabei** | `de` | [JustWatch](https://www.justwatch.com/de/Serie/The-Cat-in-the-Hat-Knows-a-Lot-About-That) |
 
 ## Titel ganz ohne Bezugsweg
 
-24 Titel im Hauptbestand haben keinen einzigen Weg — hier nennt JustWatch einen.
+25 Titel im Hauptbestand haben keinen einzigen Weg — hier nennt JustWatch einen.
 Ein Titel im Hauptbestand hat per Definition eine belegte deutsche Synchro; das 🇩🇪 sagt,
 dass JustWatch für dieses Angebot auch eine deutsche Tonspur kennt.
 
@@ -58,6 +60,7 @@ dass JustWatch für dieses Angebot auch eine deutsche Tonspur kennt.
 | [undefined](https://anime-kalender.de/#/datenbank?t=-216769) | [Amazon Prime Video](https://watch.amazon.de/detail?gti=amzn1.dv.gti.8f9408ea-345e-4a88-9f6e-1245b4eac9bd), [Amazon Prime Video with Ads](https://watch.amazon.de/detail?gti=amzn1.dv.gti.8f9408ea-345e-4a88-9f6e-1245b4eac9bd), [Amazon Video](https://watch.amazon.de/detail?gti=amzn1.dv.gti.4cd769c2-e6bf-43ed-83c3-e00e25d850b8) |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-215586) | [Netflix](https://www.netflix.com/title/81096893), [Netflix Standard with Ads](https://www.netflix.com/title/81096893) |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-99788) | [Crunchyroll](https://www.crunchyroll.com/watch/GWDU8K5NE), [Crunchyroll Amazon Channel](https://watch.amazon.de/detail?gti=amzn1.dv.gti.c1e682b5-4773-4ce6-b712-8fa51e12d9e8) |
+| [undefined](https://anime-kalender.de/#/datenbank?t=-225954) | [Shahid VIP](https://shahid.mbc.net/en/player/episodes/Saving-Me-season-1-episode-6/id-49923442189342) |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-126817) | [Netflix](https://www.netflix.com/title/81147853), [Netflix Kids](https://www.netflix.com/title/81147853), [Netflix Standard with Ads](https://www.netflix.com/title/81147853) |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-99789) | [Crunchyroll](https://www.crunchyroll.com/watch/GG1U2E5X5), [Crunchyroll Amazon Channel](https://watch.amazon.de/detail?gti=amzn1.dv.gti.594f377a-0498-4a31-93b9-fc2a6c3f2e4e) |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-139480) | [Disney Plus](https://www.disneyplus.com/browse/entity-f6a65b6c-8315-4e66-8245-5e0ec8e6c625) |

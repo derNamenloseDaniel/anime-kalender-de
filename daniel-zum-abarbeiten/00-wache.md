@@ -1,6 +1,6 @@
 # Wache — Bestand und Briefkasten
 
-**⚠ Auffälligkeit** · letzter Befund vom 24.12.2026 um 15:52 Uhr
+**⚠ Auffälligkeit** · letzter Befund vom 25.12.2026 um 15:48 Uhr
 
 Diese Zeile nennt den letzten **Befund**, nicht den letzten Lauf: Seit dem 26.09.2026 wird nur noch
 ein Befund committet (Daniel: „Behalten, still bei Ruhe"). Ob die Wache täglich läuft, steht in
@@ -19,56 +19,72 @@ komisch vorkam. Das soll ihm keiner mehr abverlangen.
 
 ## Was aufgefallen ist
 
-- Patch Notes: wikipedia-sprecher-pororo-haikyu-film-2 liegt seit 2026-12-16 im Vorrat (wartet auf: Nächster Tageslauf mit Bau der Wikipedia-Sprecher nach diesem PR. Probe: public/data/voices, Titel 102365 (Pororo: The Racing Adventure) hat Rollen mit Esther Brandt und Patrick Mölleken; Titel 200637, 21244 und 162314 tragen den Vermerk wikipedia.unsicher, sofern ihre deutsche Fassung anderweitig belegt ist. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben
 - Patch Notes: wikipedia-sprecher-seven-bleach-strike liegt seit 2026-12-16 im Vorrat (wartet auf: Nächster Tageslauf mit Bau der Wikipedia-Sprecher nach diesem PR. Probe: public/data/voices, Titel 20789 (The Seven Deadly Sins) hat Rollen mit Patrick Bach und Daniela Reidies; Titel 116674, 3667 und 162291 tragen den Vermerk wikipedia.unsicher, sofern ihre deutsche Fassung anderweitig belegt ist. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben
-- crunchyroll: 1 Synchro-Belege weniger
+- 1 Urteile verloren (1 weitere sind begründet entfernt); adn: 1 Synchro-Belege weniger (1 weitere sind begründet entfernt); adn: fehlt Dorohedoro: Teuflische Anekdoten (114622): https://animationdigitalnetwork.com/de/video/1375-dorohedoro/31275-ova-13 (kein link-check-Eintrag)
+- 1 Titel ohne Synchro-Beleg
 
 ## Bestand — die letzten 24 Stunden
 
 ```
-⚠  Patch Notes: wikipedia-sprecher-pororo-haikyu-film-2 liegt seit 2026-12-16 im Vorrat (wartet auf: Nächster Tageslauf mit Bau der Wikipedia-Sprecher nach diesem PR. Probe: public/data/voices, Titel 102365 (Pororo: The Racing Adventure) hat Rollen mit Esther Brandt und Patrick Mölleken; Titel 200637, 21244 und 162314 tragen den Vermerk wikipedia.unsicher, sofern ihre deutsche Fassung anderweitig belegt ist. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben
-
 ⚠  Patch Notes: wikipedia-sprecher-seven-bleach-strike liegt seit 2026-12-16 im Vorrat (wartet auf: Nächster Tageslauf mit Bau der Wikipedia-Sprecher nach diesem PR. Probe: public/data/voices, Titel 20789 (The Seven Deadly Sins) hat Rollen mit Patrick Bach und Daniela Reidies; Titel 116674, 3667 und 162291 tragen den Vermerk wikipedia.unsicher, sofern ihre deutsche Fassung anderweitig belegt ist. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben
 
-37 Läufe in den letzten 1 Tagen (3506 insgesamt)
+31 Läufe in den letzten 1 Tagen (3537 insgesamt)
 
-23.12., 15:29  Bestand — zusammenführ   releases +1, termine +1
-            ⚠  crunchyroll: 1 Synchro-Belege weniger
-               • Karakai Jozu no Takagi-san: Staffel 2 (107068) · crunchyroll · Synchro-Urteil jetzt offen
-23.12., 20:42  Bestand — zusammenführ   mitUrteil +2, ohneUrteil -2, termine -1
-23.12., 22:37  Bestand — zusammenführ   termine -1
-24.12., 02:25  Bestand — zusammenführ   verweise +2, mitUrteil +1, ohneUrteil +1, titelMitSynchro +1
-24.12., 02:46  Bestand — zusammenführ   termine -2
-24.12., 06:30  Bestand — zusammenführ   titel +1, verweise +2, ohneUrteil +2, releases +1, termine +8
-24.12., 08:27  Bestand — zusammenführ   verweise +1, mitUrteil +1, titelMitSynchro +1, releases +3, termine +2
+24.12., 18:35  Bestand — zusammenführ   verweise +1, mitUrteil -2, ohneUrteil +3, releases +1, termine +12
+            ℹ  erklärt, nicht rot: adn: Weg verschoben – JoJo’s Bizarre Adventure: Golden Wind (102883): https://animationdigitalnetwork.com/de/video/444-jojo-s-bizarre-adventure → JoJo’s Bizarre Adventure (14719)
+            ⚠  1 Urteile verloren (1 weitere sind begründet entfernt); adn: 1 Synchro-Belege weniger (1 weitere sind begründet entfernt); adn: fehlt Dorohedoro: Teuflische Anekdoten (114622): https://animationdigitalnetwork.com/de/video/1375-dorohedoro/31275-ova-13 (kein link-check-Eintrag)
+               • Bakugan: Mechtanium Surge (10330) · primevideo · Synchro-Beleg weg (link-check: 503 am 2026-11-29)
+               • Bakugan: Mechtanium Surge (10330) · primevideo · Synchro-Beleg weg (link-check: 503 am 2026-11-29)
+               • JoJo’s Bizarre Adventure: Golden Wind (102883) · adn · Synchro-Urteil jetzt offen
+               • Dorohedoro: Teuflische Anekdoten (114622) · adn · Synchro-Urteil jetzt offen
+               • Sonic X: The Metarex Saga (129610) · primevideo · Synchro-Beleg weg (link-check: 503 am 2026-12-14)
+24.12., 20:45  Bestand — zusammenführ   verweise +2, ohneUrteil +2
+24.12., 23:14  Bestand — zusammenführ   mitUrteil +2, ohneUrteil -2
+25.12., 00:55  Bestand — zusammenführ   mitUrteil -1, ohneUrteil +1
+            ℹ  erklärt, nicht rot: primevideo: Beleg gewollt entfernt – Gate – Teil 2 (21364): Seite der Schwesterstaffel; der Beleg wurde auf B0DNDD5YX2 gemessen (Seitenadresse laut Notiz, auch bei aniSearch), Issue 8049 G
+25.12., 02:42  Bestand — zusammenführ   verweise -2, mitUrteil -1, ohneUrteil -1, titelMitSynchro -1
+            ⚠  1 Titel ohne Synchro-Beleg
+               • Steins;Gate 0 (21127) · crunchyroll · Synchro-Beleg weg
+               • Grimgar, Ashes and Illusions (21428) · crunchyroll · Synchro-Beleg weg
+25.12., 04:45  Bestand — zusammenführ   titel +1, verweise +1, ohneUrteil +1, releases +1, termine +1
+25.12., 07:28  --ersetzen               titel -1
+            ℹ  erklärt, nicht rot: später ausgeglichen (Stand 25.12., 08:12 gegen Stand davor ohne Verlust): 1 Titel weniger
+25.12., 08:12  Bestand — zusammenführ   titel +1
+25.12., 12:32  Bestand — zusammenführ   verweise -1, mitUrteil +1, ohneUrteil -2, titelMitSynchro +1, releases -2, termine -2
+25.12., 13:20  Bestand — zusammenführ   releases -1
+25.12., 14:28  Bestand — zusammenführ   verweise +2, ohneUrteil +2, releases +2, termine +2
 
-Stand jetzt: 2933 Titel, 2426 Urteile, 117 offen
-Über den Zeitraum: Titel +1, Urteile +4, offen +1
+Stand jetzt: 2934 Titel, 2425 Urteile, 121 offen
+Über den Zeitraum: Titel +1, Urteile -1, offen +4
+ℹ  1 Rückgang ausgeglichen
 
-⚠  1 Lauf/Läufe mit Auffälligkeiten — siehe oben.
+⚠  2 Lauf/Läufe mit Auffälligkeiten — siehe oben.
 ```
 
 ## Briefkasten
 
 ```
-Briefkasten: 2596 Meldungen auf 219 Adressen (primevideo 645, adn 133, disneyplus 746, netflix 1072)
-Liste daniel-zum-abarbeiten/listen/11-meldungen-ohne-zuordnung.md: 411 Adressen
+Briefkasten: 2599 Meldungen auf 222 Adressen (primevideo 468, adn 133, disneyplus 746, netflix 1252)
+Liste daniel-zum-abarbeiten/listen/11-meldungen-ohne-zuordnung.md: 419 Adressen
 Zurückgestellt (data/meldungen-zurueckgestellt.json): 0 Adressen im Briefkasten
 Alle Adressen sind gelistet.
-Übernahme: zuletzt 2026-12-24T06:24:31.905Z (data/meldungen-uebernahme.json)
+Übernahme: zuletzt 2026-12-25T13:13:52.015Z (data/meldungen-uebernahme.json)
+Ohne Übernahme und ohne Grund seit mehr als 7 Tagen: 0 Adressen
+Prüflisten: 27 erneut vorgelegte Titel, 0 ohne Antworttag
+Vorfälle der Erweiterung: 0 Häufungen seit gestern
 ✓ refresh-hourly.yml: letzter Erfolg vor 1 h (Frist 3 h)
 ✓ refresh-data.yml: letzter Erfolg vor 11 h (Frist 36 h)
-✓ refresh-weekly.yml: letzter Erfolg vor 44 h (Frist 336 h)
-✓ daten-auf-abruf.yml: letzter Erfolg vor 7 h (Frist 36 h)
+✓ refresh-weekly.yml: letzter Erfolg vor 68 h (Frist 336 h)
+✓ daten-auf-abruf.yml: letzter Erfolg vor 6 h (Frist 36 h)
 ✓ anisearch-katalog.yml: letzter Erfolg vor 9 h (Frist 36 h)
-✓ tonspuren-monatlich.yml: letzter Erfolg vor 275 h (Frist 1008 h)
-✓ bestand-bauen.yml: letzter Erfolg vor 1 h (Frist 18 h)
+✓ tonspuren-monatlich.yml: letzter Erfolg vor 299 h (Frist 1008 h)
+✓ bestand-bauen.yml: letzter Erfolg vor 0 h (Frist 18 h)
 ✓ d1-verbrauch.yml: letzter Erfolg vor 24 h (Frist 48 h)
-✓ claude-anime2you-extraktion.yml: letzter Erfolg vor 1 h (Frist 3 h)
+✓ claude-anime2you-extraktion.yml: letzter Erfolg vor 2 h (Frist 8 h)
 ✓ claude-wache-urteil.yml: letzter Erfolg vor 6 h (Frist 36 h)
 ✓ claude-verpasst-recherche.yml: letzter Erfolg vor 4 h (Frist 36 h)
 ✓ claude-daten-merge.yml: letzter Erfolg vor 1 h (Frist 48 h)
-✓ freenet-sprache.yml: letzter Erfolg vor 113 h (Frist 252 h)
+✓ freenet-sprache.yml: letzter Erfolg vor 137 h (Frist 252 h)
 ✓ GITHUB_WECKER_TOKEN: letzter Start durch den Wecker vor 1 h
 ℹ Ablaufdatum unbekannt (gueltigBis leer): CLAUDE_CODE_OAUTH_TOKEN, LAUF_TOKEN, CR_ZUGANG, PRIVAT_MUSTER, ANISEARCH_TOKEN, TMDB_API_KEY, YOUTUBE_API_KEY, STREAMING_API_KEY, SERPER_API_KEY, DATEN_APP_KEY, DISCORD_WEBHOOK, CLOUDFLARE_API_TOKEN, CLOUDFLARE_ANALYTICS_TOKEN, NACHT_MERGER_TOKEN, GITHUB_WECKER_TOKEN, MAIL_API_KEY, WEICHE_TOKEN — Daniel liest es einmal im Konto ab und trägt es ins Register ein.
 
@@ -86,7 +102,7 @@ Serien, für die keine Termine entstanden — je Grund, mit der Veränderung sei
   19  Folgenzahl geht nicht auf (±0)
    4  deutscher Termin vor der japanischen Ausstrahlung (±0)
    3  Folgentage laufen rückwärts (±0)
-(Vergleich mit dem Stand vom 2026-12-23)
+(Vergleich mit dem Stand vom 2026-12-24)
 ```
 
 ## Tagebuch
@@ -95,6 +111,7 @@ Die letzten 60 Läufe. Älteres hat seinen Zweck erfüllt.
 
 | Zeitpunkt | Titel / Urteile / offen | Veränderung | Befund |
 |---|---|---|---|
+| 25.12.2026 15:48 | 2934 / 2425 / 121 | Titel +1, Urteile -1, offen +4 | Patch Notes: wikipedia-sprecher-seven-bleach-strike liegt seit 2026-12-16 im Vorrat (wartet auf: Nächster Tageslauf mit Bau der Wikipedia-Sprecher nach diesem PR. Probe: public/data/voices, Titel 20789 (The Seven Deadly Sins) hat Rollen mit Patrick Bach und Daniela Reidies; Titel 116674, 3667 und 162291 tragen den Vermerk wikipedia.unsicher, sofern ihre deutsche Fassung anderweitig belegt ist. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben; 1 Urteile verloren (1 weitere sind begründet entfernt); adn: 1 Synchro-Belege weniger (1 weitere sind begründet entfernt); adn: fehlt Dorohedoro: Teuflische Anekdoten (114622): https://animationdigitalnetwork.com/de/video/1375-dorohedoro/31275-ova-13 (kein link-check-Eintrag) |
 | 24.12.2026 15:52 | 2933 / 2426 / 117 | Titel +1, Urteile +4, offen +1 | Patch Notes: wikipedia-sprecher-pororo-haikyu-film-2 liegt seit 2026-12-16 im Vorrat (wartet auf: Nächster Tageslauf mit Bau der Wikipedia-Sprecher nach diesem PR. Probe: public/data/voices, Titel 102365 (Pororo: The Racing Adventure) hat Rollen mit Esther Brandt und Patrick Mölleken; Titel 200637, 21244 und 162314 tragen den Vermerk wikipedia.unsicher, sofern ihre deutsche Fassung anderweitig belegt ist. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben; Patch Notes: wikipedia-sprecher-seven-bleach-strike liegt seit 2026-12-16 im Vorrat (wartet auf: Nächster Tageslauf mit Bau der Wikipedia-Sprecher nach diesem PR. Probe: public/data/voices, Titel 20789 (The Seven Deadly Sins) hat Rollen mit Patrick Bach und Daniela Reidies; Titel 116674, 3667 und 162291 tragen den Vermerk wikipedia.unsicher, sofern ihre deutsche Fassung anderweitig belegt ist. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben |
 | 23.12.2026 15:58 | 2932 / 2422 / 116 | Titel -12, Urteile -5, offen -13 | 2 Urteile verloren; primevideo: 2 Synchro-Belege weniger; primevideo: fehlt Saber Rider und die Star Sheriffs (2361): https://www.amazon.de/gp/video/detail/B088TL37GH (link-check: {"status":200,"geprueftAm":"2026-10-26","prime":true}); primevideo: fehlt Um die Welt mit Willy Fog (2579): https://www.amazon.de/gp/video/detail/B0CV7C4LF1 (link-check: {"status":200,"geprueftAm":"2026-10-26","prime":true}); primevideo: fehlt Yu-Gi-Oh! 5D’s (3972): https://watch.amazon.de/detail?gti=amzn1.dv.gti.a3fa85b3-9fd1-4c50-89ce-13e8d5953f92 (link-check: {"status":200,"geprueftAm":"2026-09-21"}); primevideo: fehlt Magic Kaito 1412 (20790): https://www.amazon.de/gp/video/detail/B0DNGD99Q3 (link-check: {"status":503,"geprueftAm":"2026-10-26"}); primevideo: fehlt Kiznaiver (21421): https://www.amazon.de/gp/video/detail/B09PQH5G1G (link-check: {"status":200,"geprueftAm":"2026-10-26","prime":true}); primevideo: fehlt How I Attended an All-Guy’s Mixer (169931): https://www.amazon.de/gp/video/detail/B0GQCTM6N6 (link-check: {"status":200,"geprueftAm":"2026-12-21","prime":true}); primevideo: fehlt Plus-Sized Elf (173388): https://www.amazon.de/gp/video/detail/B0DJM2FGH6 (link-check: {"status":200,"geprueftAm":"2026-11-29","prime":true}); 1 Titel weniger; 1 Titel ohne Synchro-Beleg; joyn: 2 Synchro-Belege weniger |
 | 22.12.2026 16:03 | 2944 / 2427 / 129 | Titel 0, Urteile 0, offen 0 | Patch Notes: infamomo-auf-deutsch-bei-youtube liegt seit 2026-12-11 im Vorrat (wartet auf: Bestandsbau, der den YouTube-Weg aus data/watch-links.yaml (PR 6493) übernimmt. Probe: public/data/titles.json, Titel 10019036, trägt unter streams oder watchLinks die Adresse https://www.youtube.com/watch?v=_WOgvEIjskc (am 11.12.2026 nach mehreren Bestandsbauten beide leer, auch live). Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben; Patch Notes: tv-folgennummer-luecke liegt seit 2026-12-12 im Vorrat (wartet auf: Bestandsbau nach dem PR zu data/maengel-sichtung-wertung. Probe: Eyeshield 21 (Titel 15) trägt bei der ProSieben-MAXX-Sendung „Mit Kampf zum Höllenaufstieg“ (26.09.2026 07:00) die Folge 91 in public/data/releases.json. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben |
@@ -154,4 +171,3 @@ Die letzten 60 Läufe. Älteres hat seinen Zweck erfüllt.
 | 17.09.2026 14:36 | 2772 / 2041 / 5 | Titel 0, Urteile +13, offen -17 | unauffällig |
 | 16.09.2026 14:36 | 2771 / 2011 / 15 | Titel 0, Urteile +25, offen +11 | unauffällig |
 | 15.09.2026 14:41 | 2771 / 1986 / 3 | Titel 0, Urteile +6, offen -4 | unauffällig |
-| 14.09.2026 16:04 | 2771 / 1980 / 7 | Titel 0, Urteile +8, offen -12 | unauffällig |

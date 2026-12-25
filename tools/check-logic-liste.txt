@@ -842,6 +842,7 @@ pipeline/check-screenshot-wiederholen.ts
 pipeline/check-seite-nicht-werk.ts
 pipeline/check-seiten-ansicht.ts
 pipeline/check-seiten-umleitungen.ts
+pipeline/check-seiten-umleitungen-lauf.ts
 pipeline/check-seiten-seo.ts
 pipeline/check-sendepause-folge.ts
 pipeline/check-serien-vorsatz.ts

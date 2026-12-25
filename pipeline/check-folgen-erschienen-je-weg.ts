@@ -10,6 +10,7 @@ import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import type { Release, StreamLink, Title } from '../shared/types.ts'
+import { festeUhr } from '../tools/feste-uhr.ts'
 import { deutscheFolgen } from './bau/folgen-dateien.ts'
 import { hoechsteFolgeJeAnbieter } from './bau/folgen-erschienen-je-weg.ts'
 
@@ -88,6 +89,35 @@ pruefe('Zwei Pläne eines Anbieters: der höhere zählt', weg([wochen('netflix',
 pruefe('Zwei Pläne, der ältere höher: der höhere zählt', weg([wochen('netflix', '2026-01-04', 12), wochen('netflix', '2026-10-18', 12)], '2026-10-26').get('netflix') === 12)
 pruefe('Zwei Anbieter im selben Titel: Komplettdrop deckt voll, Plan nur sein Stück', text(deutscheFolgen(titel([netflix, rtl]), undefined, '2026-10-26', 12, weg([wochen('rtlplus', '2026-10-04', 12)], '2026-10-26'))) === '1-12')
 pruefe('Kein nicht-TV-Plan, nur Disc: nichts', weg([{ ...drop, releaseType: 'disc' } as Release], '2026-10-26').size === 0)
+
+console.log('\nDeutsche Folgen: ein Termin von heute zählt erst, wenn auch Kasten und Pille ihn zählen')
+/** Stand der Pläne zur Uhr `uhr` mit Bautag `tag` — die Uhr ist gestellt, sonst hinge der Fall am Lauftag. */
+const zurUhr = (releases: Release[], uhr: string, tag = uhr.slice(0, 10)) => {
+  const zurueck = festeUhr(uhr)
+  try {
+    return weg(releases, tag)
+  } finally {
+    zurueck()
+  }
+}
+/* Devils’ Crest (25.12.2026): Folge 9 am 25.12. ohne Uhrzeit, gebaut um 05:12 Berlin; der zweite Plan mit 17:00 Uhr. */
+const ohneUhr = wochen('primevideo', '2026-10-30', 24)
+const mitUhr = wochen('netflix', '2026-10-30', 24, { time: '17:00' })
+const frueh = zurUhr([ohneUhr, mitUhr], '2026-12-25T05:12:00+01:00')
+pruefe('ohne Uhrzeit, früh am Sendetag: 8 statt 9', frueh.get('primevideo') === 8, frueh.get('primevideo'))
+pruefe('mit Uhrzeit 17:00, früh am Sendetag: 8', frueh.get('netflix') === 8, frueh.get('netflix'))
+const abend = zurUhr([ohneUhr, mitUhr], '2026-12-25T17:00:00+01:00')
+pruefe('ohne Uhrzeit, 17:00: noch 8', abend.get('primevideo') === 8, abend.get('primevideo'))
+pruefe('mit Uhrzeit, ab 17:00: 9', abend.get('netflix') === 9, abend.get('netflix'))
+pruefe('ohne Uhrzeit ab 23:59: 9', zurUhr([ohneUhr], '2026-12-25T23:59:00+01:00').get('primevideo') === 9)
+pruefe('Uhr nach dem Bautag: der Bautag bleibt die Grenze (18.12.: 8)', zurUhr([ohneUhr], '2026-12-30T12:00:00+01:00', '2026-12-18').get('primevideo') === 8)
+/* Verlässlicher Takt ohne Sichtung: Kasten und Pille zählen die fällige Folge mit (`zaehltAlsDa`), die Liste auch. */
+const takt = wochen('crunchyroll', '2026-10-30', 12, { time: '17:00', estimated: false, observed: { 1: '2026-10-30', 2: '2026-11-06', 3: '2026-11-13', 4: '2026-11-20' } })
+const faellig = zurUhr([takt], '2026-11-27T18:00:00+01:00')
+pruefe('fällige Folge 5 bei verlässlichem Takt zählt mit', faellig.get('crunchyroll') === 5, faellig.get('crunchyroll'))
+const unsicher = wochen('crunchyroll', '2026-10-30', 12, { time: '17:00', observed: { 1: '2026-10-30' } })
+const offen = zurUhr([unsicher], '2026-11-06T18:00:00+01:00')
+pruefe('fällige Folge 2 ohne verlässlichen Takt zählt nicht', offen.get('crunchyroll') === 1, offen.get('crunchyroll'))
 
 console.log('\nDeutsche Folgen: der Bau reicht die Pläne durch (Kulisse)')
 /** Startet den Lauf in der Kulisse (`AK_ROOT`) und liest die `de`-Zeile; ein Fehlschlag des Kindprozesses ist ein Fehler des Falls. */

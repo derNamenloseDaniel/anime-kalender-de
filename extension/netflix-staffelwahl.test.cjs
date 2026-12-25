@@ -8,6 +8,7 @@
  */
 const { readFileSync } = require('node:fs')
 const { ladeSkripte, skripteBis } = require('./test-lader.cjs')
+const { historyMitSpuren } = require('./test-melder-sandkasten.cjs')
 const vm = require('node:vm')
 
 const faelle = []
@@ -201,10 +202,10 @@ async function gemeldet({ fx, kopf, gruppe, alle, vorlauf = '', einzel = false, 
     }
     return { ok: true, json: async () => ({ anbieter: [{ plattform: 'netflix', ziele: [] }] }) }
   }
-  env.history = { pushState() {} }
   env.postMessage = () => {}
   env.PopStateEvent = class {}
   const run = (c) => vm.runInContext(c, env.__kontext)
+  env.history = historyMitSpuren(run)
   for (let i = 0; i < 6; i++) await new Promise((r) => setImmediate(r))
   if (davor) {
     auswahlfeld(env, davor.fx, davor.kopf)
@@ -214,7 +215,7 @@ async function gemeldet({ fx, kopf, gruppe, alle, vorlauf = '', einzel = false, 
   auswahlfeld(env, fx, kopf)
   run(`DURCHLAUF.folgen = ${JSON.stringify(gruppe)}; DURCHLAUF.alleFolgen = ${JSON.stringify(alle ?? gruppe)}`)
   if (vorlauf) run(vorlauf)
-  run(`stand.spuren = [{ code: 'de', name: 'Deutsch' }, { code: 'ja', name: 'Japanisch' }]; stand.reihe = '${fx.reihe}'`)
+  run(`stand.reihe = '${fx.reihe}'`)
   if (einzel) {
     await run('netflixStaffelnImMenue()')
     run(`DURCHLAUF.staffelLabel = ${JSON.stringify(kopf)}`)

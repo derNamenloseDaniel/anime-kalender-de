@@ -71,6 +71,8 @@ function welt() {
   w.akSichtbarerTakt = kontext.akSichtbarerTakt
   w.akSichtbareKette = kontext.akSichtbareKette
   w.akMerkerDa = kontext.akMerkerDa
+  w.akHandlauf = kontext.akHandlauf
+  w.akHandlaufDa = kontext.akHandlaufDa
   return w
 }
 
@@ -208,6 +210,33 @@ for (const ms of [150, 250, 1000, 2000, 5000]) {
   pruefe('akMerkerDa: gesetzt ja, fehlend nein', w.akMerkerDa('ak-probe') === true && w.akMerkerDa('ak-fehlt') === false)
 }
 
+/* 1c. Der Handlauf: die Marke steht vom Klick bis zum Ende, auch über einen Wurf und über zwei überlappende Läufe hinweg. */
+async function handlaufFaelle() {
+  const w = welt()
+  pruefe('Handlauf: ohne Lauf keine Marke, auch ohne <html>', w.akHandlaufDa() === false)
+  const html = { dataset: {} }
+  w.dokument.documentElement = html
+  const griffe = []
+  const lauf = () => new Promise((fertig, scheitern) => griffe.push({ fertig, scheitern }))
+  let n = 0
+  w.akSichtbarerTakt(() => n++, 250, { auchVerdeckt: w.akHandlaufDa })
+  const erster = w.akHandlauf(lauf)
+  pruefe('Handlauf: die Marke steht sofort beim Klick', w.akHandlaufDa() === true && html.dataset.akHandlauf === '1', html.dataset)
+  w.verdecken(true)
+  w.vergehen(60_000)
+  pruefe('Handlauf verdeckt: der Takt läuft weiter (240/min)', n === 240, n)
+  const zweiter = w.akHandlauf(lauf)
+  griffe[0].fertig('ergebnis')
+  pruefe('Handlauf: das Ergebnis des Laufs kommt zurück', (await erster) === 'ergebnis')
+  pruefe('Handlauf: ein überlappender zweiter Lauf hält die Marke', w.akHandlaufDa() === true && html.dataset.akHandlauf === '1', html.dataset)
+  griffe[1].scheitern(new Error('einmal'))
+  const wurf = await zweiter.then(() => null, (e) => e.message)
+  pruefe('Handlauf: ein Wurf kommt beim Aufrufer an und räumt die Marke ab', wurf === 'einmal' && w.akHandlaufDa() === false && !('akHandlauf' in html.dataset), [wurf, html.dataset])
+  n = 0
+  w.vergehen(60_000)
+  pruefe('Handlauf verdeckt beendet: kein Aufruf mehr', n === 0 && w.laufend() === 0, [n, w.laufend()])
+}
+
 /* 2. box.js: verdeckt getrennt, zurück neu verbunden; Kästen außerhalb des Dokuments fallen heraus. */
 {
   const beobachter = []
@@ -326,10 +355,10 @@ for (const ms of [150, 250, 1000, 2000, 5000]) {
     ['adn.js', 'globalThis.akSichtbarerTakt(pruefeAdresse, 1000)\n'],
     ['disney.js', 'globalThis.akSichtbarerTakt(pruefeAdresse, 1000, { auchVerdeckt: () => Boolean(globalThis.AK_DISNEY_DURCHGANG?.laeuft()) })'],
     ['disney-durchgang.js', 'globalThis.akSichtbarerTakt(lauf.takt, 5000, { auchVerdeckt: lauf.laeuft })'],
-    ['melder.js', 'globalThis.akSichtbarerTakt(pfadPruefen, 1000, { auchVerdeckt: () => selbstAn })'],
+    ['melder.js', 'globalThis.akSichtbarerTakt(pfadPruefen, 1000, { auchVerdeckt: () => selbstAn || globalThis.akHandlaufDa() })'],
     ['melder.js', '}, 1000, { auchVerdeckt: () => selbstAn })'],
     ['netflix-profilwahl.js', "}, AK_PROFILWAHL_TAKT_MS, { auchVerdeckt: () => typeof selbstAn !== 'undefined' && selbstAn })"],
-    ['leser.js', "globalThis.akSichtbarerTakt(melden, 250, { auchVerdeckt: () => globalThis.akMerkerDa('ak-netflix-lauf') })"],
+    ['leser.js', "globalThis.akSichtbarerTakt(melden, 250, { auchVerdeckt: () => globalThis.akMerkerDa('ak-netflix-lauf') || globalThis.akHandlaufDa() })"],
     ['amazon.js', 'globalThis.akSichtbarerTakt(adresseNeuPruefen, 150, { auchVerdeckt: () => IM_FRAME || Boolean(primeLaufLesen()) })'],
     ['amazon.js', 'if (!IM_FRAME) globalThis.akSichtbareKette(primeTakt, 500, { auchVerdeckt: () => Boolean(primeLaufLesen()) })'],
     ['amazon.js', 'if (IM_FRAME) globalThis.akSichtbareKette(primeTakt, 500, { auchVerdeckt: () => true })'],
@@ -338,15 +367,17 @@ for (const ms of [150, 250, 1000, 2000, 5000]) {
   for (const [datei, aufruf] of stellen) pruefe(`${datei}: ${aufruf.trim().slice(0, 90)}`, lies(datei).includes(aufruf))
   const manifest = JSON.parse(lies('manifest.json'))
   for (const gruppe of manifest.content_scripts) {
-    const nutzer = gruppe.js.findIndex((d) => d !== 'sichtbarer-takt.js' && /akSichtbare(rTakt|Kette)\(|akMerkerDa\(/.test(lies(d)))
+    const nutzer = gruppe.js.findIndex((d) => d !== 'sichtbarer-takt.js' && /akSichtbare(rTakt|Kette)\(|akMerkerDa\(|akHandlauf(Da)?\(/.test(lies(d)))
     if (nutzer < 0) continue
     const helfer = gruppe.js.indexOf('sichtbarer-takt.js')
     pruefe(`Manifest: sichtbarer-takt.js vor ${gruppe.js[nutzer]} (${gruppe.world ?? 'ISOLATED'})`, helfer >= 0 && helfer < nutzer, [helfer, nutzer])
   }
 }
 
-if (fehler.length) {
-  console.error(`\n${fehler.length} Zusicherung(en) gerissen.`)
-  process.exit(1)
-}
-console.log('\nAlle Zusicherungen zu Takten im verdeckten Tab halten.')
+void handlaufFaelle().then(() => {
+  if (fehler.length) {
+    console.error(`\n${fehler.length} Zusicherung(en) gerissen.`)
+    process.exit(1)
+  }
+  console.log('\nAlle Zusicherungen zu Takten im verdeckten Tab halten.')
+})

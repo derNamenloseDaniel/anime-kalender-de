@@ -1,0 +1,55 @@
+# Wege, deren deutsches Urteil ein PR gewollt zurückgenommen hat. Die Delta-Wache nennt sie und bleibt an ihnen grün
+# (pipeline/lib/bestand-verluste.ts, Klasse „gewollt entfernt“). Ohne Eintrag ist jeder verlorene Weg rot.
+# Der Eintrag gehört in den PR, der den Weg streicht: Er erklärt nur den Bau, vor dem er neu dazukam.
+# url wie in public/data/titles.json; beleg ist der PR oder die Adresse der Quelle. Vermutungen gehören nicht hierher.
+# Eine Sperre ist das nicht: Kommt der Weg mit Beleg zurück, zählt er wieder (sperren: data/belege-entfernt.yaml).
+- anilistId: 3972
+  url: https://watch.amazon.de/detail?gti=amzn1.dv.gti.a3fa85b3-9fd1-4c50-89ce-13e8d5953f92
+  grund: 'Kanal-Seite trägt Japanisch und Englisch (Handprüfung 19.09.2026); Deutsch läuft über die andere Prime-Seite'
+  beleg: '#7771'
+  entferntAm: '2026-12-22'
+- anilistId: 173388
+  url: https://www.amazon.de/gp/video/detail/B0DJM2FGH6
+  grund: 'Kanal-Seite trägt nur Japanisch (Messung 26.11.2026); Deutsch läuft über die andere Prime-Seite'
+  beleg: '#7771'
+  entferntAm: '2026-12-22'
+- anilistId: 207
+  url: https://www.crunchyroll.com/de/record-of-lodoss-war
+  grund: 'Deutsch stammte aus der Serie „Record of Grancrest War“'
+  beleg: '#7856'
+  entferntAm: '2026-12-23'
+- anilistId: 9253
+  url: https://www.crunchyroll.com/de/steinsgate
+  grund: 'Deutsch stammte aus der Serie „Steins;Gate 0“'
+  beleg: '#7856'
+  entferntAm: '2026-12-23'
+- anilistId: 126830
+  url: https://www.crunchyroll.com/de/series/GY2P9ED0Y/code-geass
+  grund: 'Die Serie „Code Geass“ führt nur Lelouch und R2'
+  beleg: '#7856'
+  entferntAm: '2026-12-23'
+- anilistId: 109002
+  url: https://www.crunchyroll.com/de/series/GY2P9ED0Y/code-geass
+  grund: 'Die Serie „Code Geass“ führt nur Lelouch und R2'
+  beleg: '#7856'
+  entferntAm: '2026-12-23'
+- anilistId: 101811
+  url: https://www.crunchyroll.com/de/code-geass
+  grund: 'Die Serie „Code Geass“ führt nur Lelouch und R2'
+  beleg: '#7856'
+  entferntAm: '2026-12-23'
+- anilistId: 101812
+  url: https://www.crunchyroll.com/de/code-geass
+  grund: 'Die Serie „Code Geass“ führt nur Lelouch und R2'
+  beleg: '#7856'
+  entferntAm: '2026-12-23'
+- anilistId: 101813
+  url: https://www.crunchyroll.com/de/code-geass
+  grund: 'Die Serie „Code Geass“ führt nur Lelouch und R2'
+  beleg: '#7856'
+  entferntAm: '2026-12-23'
+- anilistId: 107068
+  url: https://www.crunchyroll.com/watch/GEVUZE9V9
+  grund: 'Die Adresse ist Folge 1 der ersten Staffel, ihr Deutsch gehört nicht zu Staffel 2'
+  beleg: '#7869'
+  entferntAm: '2026-12-23'

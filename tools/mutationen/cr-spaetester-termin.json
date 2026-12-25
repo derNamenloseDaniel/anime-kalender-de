@@ -49,5 +49,5 @@
   {"name":"cr-dub-adresse.ts:102 der Fund steht nicht im Protokoll","tests":["npx tsx pipeline/check-cr-spaetester-termin.ts"],"aenderungen":[{"datei":"pipeline/lib/cr-dub-adresse.ts","zeile":102,"suche":"if (zurueckdatiert) log(","ersetze":"if (!zurueckdatiert) log("}]},
   {"name":"scrape-crunchyroll-dub.ts:626 der Lauf schreibt das Gedächtnis nicht","tests":["npx tsx pipeline/check-cr-spaetester-termin.ts"],"aenderungen":[{"datei":"pipeline/scrape-crunchyroll-dub.ts","zeile":626,"suche":"    sichereSpaetesteTage(spaeteste)\n","ersetze":""}]},
   {"name":"scrape-crunchyroll-dub.ts:623 der Lauf vergisst das alte Gedächtnis","tests":["npx tsx pipeline/check-cr-spaetester-termin.ts"],"aenderungen":[{"datei":"pipeline/scrape-crunchyroll-dub.ts","zeile":623,"suche":"const spaeteste = ladeSpaetesteTage()","ersetze":"const spaeteste: SpaetesteTage = {}"}]},
-  {"name":"quellen-liste.sh:232 der Sammellauf committet das Gedächtnis nicht","tests":["node tools/check-workflows.mjs"],"aenderungen":[{"datei":"tools/quellen-liste.sh","zeile":232,"suche":"  data/cr-spaetester-termin.json\n","ersetze":""}]}
+  {"name":"quellen-liste.sh:233 der Sammellauf committet das Gedächtnis nicht","tests":["node tools/check-workflows.mjs"],"aenderungen":[{"datei":"tools/quellen-liste.sh","zeile":233,"suche":"  data/cr-spaetester-termin.json\n","ersetze":""}]}
 ]

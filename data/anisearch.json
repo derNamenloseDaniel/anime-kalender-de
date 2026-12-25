@@ -2063,7 +2063,7 @@
         "Shin Seiki Evangelion"
       ]
     },
-    "fetchedAt": "2026-12-16T04:01:59.752Z"
+    "fetchedAt": "2026-12-25T04:01:50.384Z"
   },
   "31": {
     "anisearchId": 1301,
@@ -2196,7 +2196,7 @@
         "Neon Genesis Evangelion: Death and Rebirth"
       ]
     },
-    "fetchedAt": "2026-12-16T04:02:21.714Z"
+    "fetchedAt": "2026-12-25T04:02:11.111Z"
   },
   "32": {
     "anisearchId": 2877,
@@ -2328,7 +2328,7 @@
         "Shin Seiki Evangelion Gekijouban: The End of Evangelion"
       ]
     },
-    "fetchedAt": "2026-12-16T04:02:28.996Z"
+    "fetchedAt": "2026-12-25T04:02:18.087Z"
   },
   "33": {
     "anisearchId": 927,
@@ -2337,10 +2337,6 @@
       {
         "provider": "amazon-de",
         "url": "https://www.amazon.de/dp/B0FC7GPC31?tag=anisearch.de-21"
-      },
-      {
-        "provider": "netflix",
-        "url": "https://www.netflix.com/title/80243876"
       }
     ],
     "info": {
@@ -2445,7 +2441,7 @@
         "Berserk TV"
       ]
     },
-    "fetchedAt": "2026-12-16T04:02:07.174Z"
+    "fetchedAt": "2026-12-25T04:01:57.369Z"
   },
   "43": {
     "anisearchId": 2088,
@@ -784320,7 +784316,7 @@
         "Nukige Mitai na Shima ni Sunderu Watashi wa Dou Surya Ii desu ka? (抜きゲーみたいな島に住んでる貧乳はどうすりゃいいですか？)"
       ]
     },
-    "fetchedAt": "2026-12-24T06:01:09.300Z"
+    "fetchedAt": "2026-12-25T04:01:22.792Z"
   },
   "174390": {
     "anisearchId": 19453,
@@ -820838,7 +820834,7 @@
         "Hell Mode: The Hardcore Gamer Dominates in Another World with Garbage Balancing"
       ]
     },
-    "fetchedAt": "2026-12-16T04:02:14.435Z"
+    "fetchedAt": "2026-12-25T04:02:04.233Z"
   },
   "185407": {
     "anisearchId": 19933,
@@ -856575,14 +856571,15 @@
           "language": "Japanisch",
           "title": "Disney: Twisted-Wonderland The Animation - Episode of Savanaclaw",
           "titleNative": "ディズニー ツイステッドワンダーランド ザ アニメーション エピソード オブ サバナクロー",
-          "status": "Zukünftig",
-          "released": "12.2026 - ?"
+          "status": "Laufend",
+          "released": "23.12.2026 - ?"
         },
         {
           "language": "Englisch",
           "title": "Disney Twisted-Wonderland: The Animation - Episode of Savanaclaw",
-          "status": "Zukünftig",
-          "released": "12.2026 - ?",
+          "status": "Laufend",
+          "dubbed": true,
+          "released": "23.12.2026 - ?",
           "publisher": [
             "The Walt Disney Company"
           ]
@@ -856590,8 +856587,9 @@
         {
           "language": "Deutsch",
           "title": "Disney Twisted-Wonderland: Die Serie - Episode of Savanaclaw",
-          "status": "Zukünftig",
-          "released": "12.2026 - ?",
+          "status": "Laufend",
+          "dubbed": true,
+          "released": "23.12.2026 - ?",
           "publisher": [
             "The Walt Disney Company"
           ]
@@ -856599,8 +856597,9 @@
         {
           "language": "Spanisch",
           "title": "Disney Twisted-Wonderland: La serie - Episode of Savanaclaw",
-          "status": "Zukünftig",
-          "released": "12.2026 - ?",
+          "status": "Laufend",
+          "dubbed": true,
+          "released": "23.12.2026 - ?",
           "publisher": [
             "The Walt Disney Company"
           ]
@@ -856608,8 +856607,9 @@
         {
           "language": "Französisch",
           "title": "Disney Twisted-Wonderland: The Animation - Episode of Savanaclaw",
-          "status": "Zukünftig",
-          "released": "12.2026 - ?",
+          "status": "Laufend",
+          "dubbed": true,
+          "released": "23.12.2026 - ?",
           "publisher": [
             "The Walt Disney Company"
           ]
@@ -856617,14 +856617,20 @@
         {
           "language": "Italienisch",
           "title": "Disney Twisted-Wonderland: La serie animata - Episode of Savanaclaw",
-          "status": "Zukünftig",
-          "released": "12.2026 - ?",
+          "status": "Laufend",
+          "dubbed": true,
+          "released": "23.12.2026 - ?",
           "publisher": [
             "The Walt Disney Company"
           ]
         }
       ],
+      "issues": [
+        "Laufzeit: nicht bestätigt"
+      ],
       "format": "Web",
+      "episodes": 8,
+      "runtimeMinutes": 26,
       "season": "Winter 2026/27",
       "studios": [
         "Graphinica, Inc.",
@@ -856647,9 +856653,15 @@
           "role": "Music"
         }
       ],
-      "adaptedFrom": "Videospiel"
+      "adaptedFrom": "Videospiel",
+      "websites": [
+        {
+          "name": "Disneyplus",
+          "url": "https://www.disneyplus.com/ja-jp/explore/twisted-wonderland-the-animation"
+        }
+      ]
     },
-    "fetchedAt": "2026-10-06T08:02:48.018Z"
+    "fetchedAt": "2026-12-25T04:02:24.955Z"
   },
   "202381": {
     "anisearchId": 21015,

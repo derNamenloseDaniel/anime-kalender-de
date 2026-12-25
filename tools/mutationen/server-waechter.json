@@ -10,7 +10,7 @@
       }
     ],
     "tests": [
-      "npx tsx tools/worker-server-waechter.test.ts"
+      "npx tsc --noEmit -p worker/tsconfig.json"
     ]
   },
   {

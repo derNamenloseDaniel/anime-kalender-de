@@ -45,16 +45,16 @@ const folgenVon = (fall, reihenfolge, titel = (s, n) => `Kapitel ${n} aus Teil $
 const staffelDer = (videoId) => Math.floor((Number(videoId) - 900000) / 1000)
 const menueText = (fall, s, name = (n) => `Staffel ${n}`) => `${name(s)} (${fall.laengen[s - 1]} Folgen)`
 
-/** Eine Titelseite mit allen Folgen; `mehr`: Abweichungen für die Staffelauswahl. */
-async function seite(fall, { reihenfolge, titel, name, kopf = ALLE, menue = {} } = {}) {
+/** Eine Titelseite mit allen Folgen, alle mit Deutsch (`ton`); `menue`: Abweichungen für die Staffelauswahl. */
+async function seite(fall, { reihenfolge, titel, name, ton, kopf = ALLE, menue = {} } = {}) {
   const nummern = fall.laengen.map((_, i) => i + 1)
   const folgen = folgenVon(fall, reihenfolge ?? nummern, titel)
   const eintraege = [...nummern.map((s) => menueText(fall, s, name)), ALLE]
   const titelDer = (s) => folgen.filter((f) => staffelDer(f.videoId) === s).map((f) => f.titel)
   const sichtbar = Object.fromEntries([...nummern.map((s) => [menueText(fall, s, name), titelDer(s)]), [ALLE, folgen.map((f) => f.titel)]])
   const gewaehlt = []
-  const ton = Object.fromEntries(folgen.map((f) => [f.videoId, ['de', 'ja']]))
-  const w = await zweiWelten({ reihe: fall.reihe, titel: fall.eintrag, ton, menue: { kopf, eintraege, sichtbar, gewaehlt, ...menue } })
+  const alleDeutsch = Object.fromEntries(folgen.map((f) => [f.videoId, ['de', 'ja']]))
+  const w = await zweiWelten({ reihe: fall.reihe, titel: fall.eintrag, ton: ton ?? alleDeutsch, menue: { kopf, eintraege, sichtbar, gewaehlt, ...menue } })
   w.run(`DURCHLAUF.alleFolgen = ${JSON.stringify(folgen)}; DURCHLAUF.folgen = DURCHLAUF.alleFolgen; DURCHLAUF.listeFuer = '${fall.reihe}'`)
   return Object.assign(w, { folgen, gewaehlt })
 }
@@ -100,7 +100,7 @@ async function einzeln(fall, s, name) {
   w.run(`durchlaufMelden(DURCHLAUF.alleFolgen[${folge}], [{ code: 'de', name: 'Deutsch' }], true)`)
   await w.vergehen(500)
   pruefe(`${name}, Einzelmeldung aus Staffel ${s}: Staffel ${s}`, w.posts.length === 1 && w.posts[0].staffel === s, w.posts.map((p) => p.staffel))
-  return w
+  return w.posts[0] ?? {}
 }
 
 async function auftragsFaelle() {
@@ -112,7 +112,8 @@ async function auftragsFaelle() {
   pruefe('80135674: keine Folge trägt die Kennung von Staffel 8', m.posts.every((p) => p.titelId === null), verschieden(m.posts, 'titelId'))
   const liste = m.posts.at(-1)?.staffeln
   pruefe('80135674: die Liste nennt Länge und Beginn jeder Staffel', JSON.stringify(liste?.map((st) => [st.seq, st.folgen, st.erste])) === JSON.stringify(MHA.laengen.map((n, i) => [i + 1, n, MHA.beginn[i]])), liste)
-  await einzeln(KAKEGURUI, 2, '80175351')
+  const einzel = await einzeln(KAKEGURUI, 2, '80175351')
+  pruefe('80175351, Einzelmeldung: Kennung von Staffel 2 und die vollständige Liste', einzel.titelId === 100876 && einzel.staffeln?.length === 2, [einzel.titelId, einzel.staffeln])
   await einzeln(MHA, 4, '80135674')
 }
 
@@ -122,6 +123,60 @@ async function gezeigteStaffel() {
   w.run(`DURCHLAUF.folgen = DURCHLAUF.alleFolgen.filter((f) => f.seasonId === '698')`)
   await klick(w)
   pruefe('Seite zeigt Staffel 2: zwölf Meldungen mit Staffel 2, ohne einen Klick ins Menü', w.posts.length === 12 && falsche(w.posts).length === 0 && w.gewaehlt.length === 0, [w.posts.length, w.gewaehlt])
+}
+
+const S2 = `DURCHLAUF.alleFolgen.filter((f) => f.seasonId === '698')`
+const gemerkt = (w, kennung) => w.run(`MELDUNGEN.get('${KAKEGURUI.reihe}')?.jeFolge.get('${kennung}')?.staffel`)
+const abgehakt = (w) => w.run(`[...(erledigt['${KAKEGURUI.reihe}'] ?? [])].sort().join()`)
+
+/** Eine einzelne offene Folge läuft ohne Randprobe: gemeldet, gemerkt und abgehakt wird dieselbe Staffel. */
+async function eineOffeneFolge() {
+  const w = await seite(KAKEGURUI)
+  w.run(`DURCHLAUF.folgen = [${S2}[3]]; void akHandlauf(durchlaufStarten)`)
+  const gruppen = new Set()
+  await w.vergehen(120_000, () => {
+    if (w.run('Boolean(DURCHLAUF.laeuft || DURCHLAUF.lernt)')) gruppen.add(w.run('DURCHLAUF.folgen.map((f) => f.videoId).join()'))
+    return w.posts.length > 0 && !w.run('DURCHLAUF.laeuft')
+  })
+  pruefe('eine Folge aus Staffel 2: einmal gemeldet, mit Staffel 2', w.posts.length === 1 && w.posts[0].staffel === 2 && w.posts[0].folge_nr === 4, w.posts.map((p) => [p.folge, p.staffel]))
+  pruefe('… gemerkt und abgehakt als Staffel 2', gemerkt(w, 902003) === 2 && abgehakt(w) === '2e04', [gemerkt(w, 902003), abgehakt(w)])
+  pruefe('… die Auswahl der Folge bleibt stehen, während das Menü wechselt', gruppen.size === 1 && gruppen.has('902003'), [...gruppen])
+}
+
+/** Die Randprobe merkt und hakt ab, was sie meldet; ohne Staffel merkt sie keine. */
+async function gemerkteStaffel() {
+  const w = await seite(KAKEGURUI, { kopf: 'Staffel 2' })
+  w.run(`DURCHLAUF.folgen = ${S2}`)
+  await klick(w)
+  pruefe('Randprobe: jede Folge als Staffel 2 gemerkt und abgehakt', [0, 5, 11].every((i) => gemerkt(w, 902000 + i) === 2) && abgehakt(w).split(',').length === 12 && abgehakt(w).startsWith('2e01'), [gemerkt(w, 902005), abgehakt(w)])
+  const ohne = { ...KAKEGURUI, laengen: [12], beginn: [1], eintrag: { titel: 'Ohne Eintrag', staffeln: [] } }
+  for (const [name, auswahl] of [['Randprobe', 'DURCHLAUF.alleFolgen'], ['einzelne Folge', 'DURCHLAUF.alleFolgen.slice(4, 5)']]) {
+    const x = await seite(ohne, { menue: { eintraege: [], kopf: '' } })
+    x.run(`DURCHLAUF.folgen = ${auswahl}; void akHandlauf(durchlaufStarten)`)
+    await x.vergehen(120_000, () => x.posts.length > 0 && !x.run('DURCHLAUF.laeuft'))
+    pruefe(`eine Netflix-Staffel ohne Eintrag bei uns, ${name}: gemeldet ohne Staffel, keine gemerkt`, x.posts.length > 0 && x.posts.every((p) => p.staffel === null) && gemerkt(x, 901004) === null, [x.posts.length, gemerkt(x, 901004)])
+  }
+}
+
+/** Gespeicherte Liste des Players: Die Nummer steht ohne einen Blick auf die Seite fest. */
+async function listeDesPlayers() {
+  const ids = (s) => folgenVon(KAKEGURUI, [s]).map((f) => f.videoId)
+  const LISTE = JSON.stringify([1, 2].map((s) => ({ seq: s, name: 'vom Player', folgen: 12, erste: 1, ids: ids(s) })))
+  const w = await seite(KAKEGURUI, { menue: { sichtbar: {} } })
+  w.run(`anbieterStaffeln['${KAKEGURUI.reihe}'] = ${LISTE}`)
+  await klick(w)
+  pruefe('gespeicherte Liste: 24 Folgen richtig, ohne einen Klick ins Menü', w.posts.length === 24 && falsche(w.posts).length === 0 && w.gewaehlt.length === 0, [w.posts.length, w.gewaehlt])
+  for (const [reihe, soll] of [[KAKEGURUI.reihe, true], ['900000', false]]) {
+    const x = await seite(KAKEGURUI, { menue: { sichtbar: {} } })
+    x.leserStumm = true
+    await x.vergehen(500)
+    x.run(`stand = { ...stand, reihe: '${reihe}', staffeln: ${LISTE} }; netflixStaffelnImMenue()`)
+    await x.vergehen(500)
+    x.run(`void durchlaufMelden(${S2}[0], [], false).then(() => randMelden(${S2}, { echte: [], deutsch: false, folge: ${S2}[0] }, null))`)
+    await x.vergehen(1000)
+    const namen = x.posts.map((p) => p.staffeln?.[0].name ?? null)
+    pruefe(`Liste im Player, Stand von ${soll ? 'dieser' : 'einer anderen'} Reihe: ${soll ? 'geht mit' : 'geht nicht mit'}`, namen.length === 13 && namen.every((n) => (n === 'vom Player') === soll), [...new Set(namen)])
+  }
 }
 
 /** 2. Nicht sicher heißt: nichts melden und es sagen. */
@@ -218,11 +273,11 @@ async function festerStand() {
     w.umgebung.folge = (o.folge ?? B)[1][0]
     return w.run('akNetflixMeldeZiel(folge, fall)')
   }
-  return { w, ziel, A, B, C, MENUE }
+  return { w, ziel, gruppe, A, B, C, MENUE }
 }
 
 /** 4a. Die Nummer: frühere Meldung, Widerspruch, eine eigene Staffel. */
-function nummerRegeln({ ziel, A, B, C, MENUE }) {
+function nummerRegeln({ ziel, gruppe, A, B, C, MENUE }) {
   const alsStaffel = (g, nr, n = g[1].length) => g[1].slice(0, n).map((f) => [String(f.videoId), { staffel: nr, am: '' }])
   pruefe('ohne jedes Zeichen: keine Staffel, unklar', ziel({}).staffel === null && ziel({}).unklar === true, ziel({}))
   pruefe('frühere Meldung einer Folge der Gruppe: ihre Staffel', ziel({ gemeldet: alsStaffel(B, 2, 1) }).staffel === 2)
@@ -241,6 +296,13 @@ function nummerRegeln({ ziel, A, B, C, MENUE }) {
   pruefe('eine eigene Staffel, zwei Netflix-Staffeln beginnen bei 1: unklar, keine Kennung', vonVorn.staffel === null && vonVorn.unklar === true && vonVorn.titelId === null, vonVorn)
   const spaeter = ziel({ eintrag: eine, gruppen: [B], label: 'Staffel 2' })
   pruefe('… ebenso, wenn nur die zweite geladen ist und das Feld „Staffel 2“ nennt', spaeter.staffel === null && spaeter.unklar === true, spaeter)
+  const kante = ziel({ eintrag: eine, gruppen: [A, gruppe('d', 12, 20, 904000)], folge: A })
+  const kanteOben = ziel({ eintrag: eine, gruppen: [A, gruppe('d', 12, 20, 904000)], folge: gruppe('d', 12, 20, 904000) })
+  pruefe('… auch, wenn sich nur eine Nummer überschneidet', kante.unklar === true && kanteOben.unklar === true, [kante, kanteOben])
+  const einEintrag = ziel({ eintrag: eine, gruppen: [B], label: 'Staffel 2', menue: [MENUE[1]] })
+  pruefe('… nicht, wenn das Menü nur einen Eintrag hat', einEintrag.staffel === 1, einEintrag)
+  const allein = gruppe('e', 1, 1, 905000)
+  pruefe('Staffel mit einer einzigen Folge: frühere Meldung und Menü gelten auch dort', ziel({ gruppen: [A, allein], folge: allein, menue: [], gemeldet: alsStaffel(allein, 3) }).staffel === 3 && ziel({ gruppen: [A, allein], folge: allein, gesehen: [['e', 2]] }).staffel === 2 && ziel({ eintrag: eine, gruppen: [allein], folge: allein }).staffel === 1)
   const erste = ziel({ eintrag: eine, gruppen: [A], folge: A, label: 'Staffel 1' })
   pruefe('… nicht, wenn das Feld „Staffel 1“ nennt', erste.staffel === 1 && erste.titelId === 5, erste)
   const fremd = ziel({ eintrag: null, gruppen: [A], folge: A, menue: [] })
@@ -302,12 +364,22 @@ async function sammeldurchgang() {
   const grund = w.run(`selbstUebersprungen.get('${KAKEGURUI.reihe}')`)
   pruefe('Sammeldurchgang: der Titel ist mit Grund zurückgestellt', grund === 'Staffel nicht erkannt, nicht gemeldet', grund)
   pruefe('… nach einem Anlauf, ohne Meldung', w.run(`selbstVersuche.get('${KAKEGURUI.reihe}')`) === 1 && w.posts.length === 0, w.run(`selbstVersuche.get('${KAKEGURUI.reihe}')`))
+  /* Gegenfall: Staffel erkannt, aber der Player nennt keine Tonspur. Dann gibt es den zweiten Anlauf wie bisher. */
+  const x = await seite(KAKEGURUI, { ton: {} })
+  x.ziele.push({ url: `https://www.netflix.com/title/${KAKEGURUI.reihe}`, titel: 'Kakegurui', seit: '2026-12-24', staffeln: [2] })
+  x.run(`selbstAn = true; selbstGesammelt.add('${KAKEGURUI.reihe}'); void selbstStartenSchritt()`)
+  await x.vergehen(600_000, () => x.run(`selbstUebersprungen.get('${KAKEGURUI.reihe}') !== undefined`))
+  const offen = x.run(`[selbstUebersprungen.get('${KAKEGURUI.reihe}'), selbstVersuche.get('${KAKEGURUI.reihe}')]`)
+  pruefe('Sammeldurchgang, Staffel erkannt, keine Tonspur: zwei Anläufe, alter Grund', /^nach 2 Versuchen noch offen/.test(offen[0]) && offen[1] === 2 && x.posts.length === 0, offen)
 }
 
 async function alles() {
   console.log('Netflix: Staffel ohne die Liste des Players\n')
   await auftragsFaelle()
   await gezeigteStaffel()
+  await eineOffeneFolge()
+  await gemerkteStaffel()
+  await listeDesPlayers()
   await unklareFaelle()
   await falscheListe()
   await verzoegert()

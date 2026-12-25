@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { loadJson } from '../../lib/data.ts'
 import { gemerkt } from '../../lib/lade-neuversuch.ts'
+import { useLang } from '../../lib/i18n.tsx'
 import { Tooltip } from '../ui.tsx'
 import { DeFlaggeZeichen } from '../de-flagge.tsx'
 import { folgeIstDeutsch } from './stream-bereiche.ts'
@@ -37,6 +38,8 @@ interface Liste {
   c?: CoursFakt
   /** TOGGO-Seite je Staffel: `[Staffelnummer, Adresse]`. */
   tg?: [number, string][]
+  /** Wikipedia-Episodenliste `[Seite, Adresse]`, wenn Folgentitel von dort stammen (CC BY-SA verlangt die Nennung). */
+  wp?: [string, string]
 }
 
 const PAKET = 50
@@ -228,6 +231,7 @@ function FolgenListe({ liste, sichtbar, ohneTitel, nurSerienbeleg, deutsch, ersc
 }) {
   const folgen = liste?.f
   return (
+    <>
     <ul className="max-h-64 overflow-y-auto pr-1">
       {!folgen && <li className="text-ak-leise">Lädt …</li>}
       {folgen && !folgen.length && <li className="text-ak-leise">Keine Folgentitel bekannt.</li>}
@@ -242,6 +246,21 @@ function FolgenListe({ liste, sichtbar, ohneTitel, nurSerienbeleg, deutsch, ersc
         </li>
       ))}
     </ul>
+    {liste?.wp && <TitelQuelle wp={liste.wp} />}
+    </>
+  )
+}
+
+/** Quellenzeile unter der Liste, nicht in ihrem Bildlauf (CC BY-SA 4.0 verlangt die Nennung mit Link). */
+function TitelQuelle({ wp: [seite, adresse] }: { wp: [string, string] }) {
+  const { t } = useLang()
+  return (
+    <p className="pt-1 text-t5 text-ak-leise">
+      {t('detail.folgenSource')}{' '}
+      <a href={adresse} target="_blank" rel="noreferrer noopener" className="underline hover:text-ak-text">
+        Wikipedia („{seite}“)
+      </a>
+    </p>
   )
 }
 

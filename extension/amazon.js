@@ -1703,6 +1703,8 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     if (JSON.stringify(frisch) === JSON.stringify(suchliste)) return
     suchliste = frisch
     try {
+      /* Kennt erst die frische Liste diese Suche, steht nur die leere Hülle da: Der Hinweis entsteht sonst nur beim Aufbau (Daniel, 25.12.2026). */
+      if (!document.querySelector('.ak-amazon-suchhinweis:not(.ak-nur-huelle)')) zeigeSuchhinweis()
       uebersichtZeichnen()
     } catch {
       /* Der Kasten steht noch nicht — dann zeichnet ihn der nächste Takt. */

@@ -32,8 +32,8 @@ import { istFaellig, istTot, unklarGrenze } from './lib/link-befund.ts'
 import { meldeWechsel, nimmBefund, zweitesNetflix404, type WechselPaar } from './lib/link-rauschen.ts'
 import { AMAZON_VIDEO } from './lib/amazon-adresse.ts'
 import { regionNurInFolgen, seitenKennung } from './lib/region-umfang.ts'
-import { aniSearchAmazon, begrenzeZusatz, ZUSATZ_JE_LAUF } from './lib/anisearch-amazon-adressen.ts'
 import { pruefbare } from './lib/pruefbare-adresse.ts'
+import { abrufeErlaubt, istNieAbrufen } from './lib/nie-abrufen.ts'
 import { todayIso } from '../shared/time.ts'
 import { verlangeAbruf } from './lib/abruf-sperre.ts'
 
@@ -46,7 +46,9 @@ const DATEI = 'data/link-check.json'
  * offizielle Schnittstelle fragt und dabei auch die Ländersperre sieht — die
  * ein Seitenabruf gar nicht zeigen würde.
  */
-const PRUEFBAR = new Set<PlatformId>(['netflix', 'primevideo', 'disneyplus', 'rtlplus', 'joyn', 'aniverse', 'wow'] as PlatformId[])
+const PRUEFBAR = new Set<PlatformId>(['netflix', 'disneyplus', 'rtlplus', 'aniverse', 'wow'] as PlatformId[])
+/** Anbieter, die nie abgerufen werden, egal wohin die Adresse zeigt (auch ein Umweg über JustWatch führt dorthin). */
+const NIE_ANBIETER = new Set<PlatformId>(['primevideo', 'joyn'] as PlatformId[])
 
 const args = process.argv.slice(2)
 const zahl = (name: string, fallback: number) => {
@@ -190,21 +192,22 @@ function videoAdresse(url: string): string | undefined {
   return asin ? `https://www.amazon.de/gp/video/detail/${asin}` : undefined
 }
 
-async function pruefe(url: string): Promise<Befund> {
+/** `null`: Adresse oder Weiterleitungsziel gehört zu den nie abgerufenen Hosts, es gibt keinen Befund. */
+async function pruefe(url: string): Promise<Befund | null> {
   const erst = await pruefeEinmal(url)
-  const video = erst.status === 404 ? videoAdresse(url) : undefined
+  const video = erst?.status === 404 ? videoAdresse(url) : undefined
   if (!video) return erst
   const zweit = await pruefeEinmal(video)
-  return zweit.status === 404 ? erst : zweit
+  return !zweit || zweit.status === 404 ? erst : zweit
 }
 
-async function pruefeEinmal(url: string): Promise<Befund> {
+async function pruefeEinmal(url: string): Promise<Befund | null> {
   try {
-    const res = await fetch(url, {
-      redirect: 'follow',
+    const res = await abrufeErlaubt(url, {
       signal: AbortSignal.timeout(8000),
       headers: { 'User-Agent': 'anime-kalender.de/1.0 (+https://anime-kalender.de; kontakt@anime-kalender.de)' },
     })
+    if (!res) return null
     if (res.ok && AMAZON_VIDEO.test(url)) {
       const text = await res.text()
       /*
@@ -268,86 +271,41 @@ function ladeTitles(): Title[] {
 }
 
 /**
- * Vereinigung aus Datensatz und allem, was je geprüft wurde.
+ * Vereinigung aus Datensatz und allem, was je geprüft wurde, getrennt nach abrufbar und ausgelassen.
  *
  * Ein als tot erkannter Verweis verschwindet aus `titles.json` — käme die
  * Schlange allein von dort, wäre er nie wieder prüfbar und ein Falschbefund
  * für immer einer. Genau diesen Fehler hatte `check-youtube.ts` beim ersten
  * Anlauf am 20.08.2026.
+ *
+ * `ausgelassen` (Amazon, Prime Video, Joyn) zählt nur für die Meldung: ihre Befunde in `link-check.json` bleiben unangetastet.
  */
-function bekannteAdressen(titles: Title[], bestand: Bestand): Set<string> {
-  const adressen = new Set<string>(Object.keys(bestand))
+function bekannteAdressen(titles: Title[], bestand: Bestand): { adressen: Set<string>; ausgelassen: Set<string> } {
+  const adressen = new Set<string>()
+  const ausgelassen = new Set<string>()
+  const sortiere = (u: string) => (istNieAbrufen(u) ? ausgelassen : adressen).add(u)
+  Object.keys(bestand).forEach(sortiere)
   for (const t of titles) {
-    /* Nach der gti-Brücke steht die Amazon-Seite in `seite`; geprüft wird sie, nicht JustWatchs Adresse. */
-    for (const s of t.streams ?? []) if (PRUEFBAR.has(s.platform)) adressen.add(s.seite ?? s.url)
-    /**
-     * Auch die Amazon-Adressen aus `watchLinks` — sie sind der Ersatz für die
-     * Suchlinks.
-     *
-     * Am 20.08.2026 waren **225 von 226** Prime-Verweisen bloße Suchen: AniList
-     * liefert für die meisten Titel keinen Deeplink. Für 137 davon steht die
-     * echte Adresse längst in unserem aniSearch-Bestand, nur unter dem
-     * Anbieternamen `amazon`, der bei uns als Kauf gilt. Ob dahinter ein Video
-     * oder eine Disc liegt, verrät erst der Seitentitel — also wird sie hier
-     * mitgeprüft, und `build.ts` entscheidet danach.
-     */
-    for (const w of t.watchLinks ?? []) if (AMAZON_VIDEO.test(w.url)) adressen.add(w.url)
+    for (const s of t.streams ?? []) {
+      const u = s.seite ?? s.url
+      if (NIE_ANBIETER.has(s.platform)) {
+        if (u) ausgelassen.add(u)
+      } else if (PRUEFBAR.has(s.platform)) sortiere(u)
+    }
+    for (const w of t.watchLinks ?? []) if (istNieAbrufen(w.url)) ausgelassen.add(w.url)
   }
-  return adressen
+  return { adressen, ausgelassen }
 }
 
-/**
- * Fällige Adressen in Prüfreihenfolge; ergänzt `adressen` um die aniSearch-Amazon-Adressen.
- *
- * **Die Adresse, die eine Suche ablösen könnte, steht oft gar nicht mehr im
- * Datensatz** — und wurde deshalb nie geprüft.
- *
- * Der Bestand oben kommt aus `titles.json`. Eine aniSearch-Amazon-Adresse
- * schafft es dorthin aber nur als Kaufweg, und Kaufwege werden im Bau
- * aussortiert, sobald die Seite tot oder hier gesperrt ist. Was übrig bleibt,
- * ist die Prime-**Suchadresse** — und die echte Adresse liegt weiter in
- * `data/anisearch.json`, unsichtbar für diesen Lauf.
- *
- * Real am 25.08.2026: „The Ghost in the Shell" (177699) zeigte im Kalender auf
- * `amazon.de/s?k=THE%20GHOST%20IN%20THE%20SHELL`. Daniel schickte die richtige
- * Adresse — `amazon.de/gp/video/detail/B0GZD5N2GP`. Dieselbe Kennung stand seit
- * dem aniSearch-Abruf im Haus: `amazon.de/dp/B0GZD5N2GP`. Sie war nur nie
- * geprüft worden, und ohne Beleg ersetzt `build.ts` keine Suche — zu Recht,
- * denn hinter `/dp/` kann auch eine DVD liegen.
- *
- * Gemessen am 25.08.2026 über den ganzen Bestand: 167 Suchadressen, für 90
- * davon führt aniSearch eine echte Amazon-Adresse (33 ungeprüft, 15 belegt
- * Prime Video, 30 Discs, 12 tot).
- *
- * Stand 12.11.2026: Der Block gilt für **alle** aniSearch-Amazon-Adressen, nicht
- * nur für Titel mit Prime-Suche (u. a. Ragna Crimson B0F1XK58VQ, tot) — je ASIN
- * einmal, begrenzt je Lauf. Vorrang haben weiter nur die Titel mit Suchadresse.
- */
-function waehleFaellige(titles: Title[], bestand: Bestand, adressen: Set<string>): { offen: string[]; arbeit: string[] } {
-  const anisearch = readJson<Record<string, { streams?: Array<{ url?: string }> }>>(
-    'data/anisearch.json',
-    {},
-  )
-  const { zusatz, vorrang } = aniSearchAmazon(titles, anisearch, adressen)
-  for (const u of [...zusatz, ...vorrang]) adressen.add(u)
+/** Fällige Adressen in Prüfreihenfolge. */
+function waehleFaellige(bestand: Bestand, adressen: Set<string>): { offen: string[]; arbeit: string[] } {
+  const vorrang = new Set<string>()
   for (const u of zweitesNetflix404(bestand)) vorrang.add(u)
-  if (vorrang.size) log(`${vorrang.size} Adressen könnten eine Suche ablösen — sie kommen zuerst dran`)
 
   const grenze = new Date(Date.now() - ALTER * 86_400_000).toISOString().slice(0, 10)
   const unklarAb = unklarGrenze(heute())
-  const faellig = pruefbare(adressen).filter((u) => {
-    const alt = bestand[u]
-    /*
-      **`unklar` ist kein Befund, sondern eine offene Frage.** Es steht dort, wo
-      Amazon mit 200 geantwortet, aber keine Produktseite geliefert hat. Wäre es
-      wie ein echter Befund dreißig Tage haltbar, hätte der Riegel nur den
-      falschen Eintrag umbenannt statt ihn zu beheben. Er ist deshalb nach 7 Tagen
-      wieder fällig (`unklarGrenze`), nicht erst nach 30; je Lauf bekommen höchstens
-      `UNKLAR_JE_LAUF` davon einen Platz vor den Alt-Befunden (`waehleArbeit`).
-    */
-    return istFaellig(alt, grenze, unklarAb)
-  })
-  const offen = begrenzeZusatz(faellig, zusatz, ZUSATZ_JE_LAUF)
+  /* `unklar` ist kein Befund, sondern eine offene Frage: schon nach 7 Tagen wieder fällig (`unklarGrenze`), nicht erst nach `--alter`. */
+  const offen = pruefbare(adressen).filter((u) => istFaellig(bestand[u], grenze, unklarAb))
   /*
     Vorrang vor der Reihenfolge des Bestands: Ein Lauf mit `--limit` würde diese
     Adressen sonst nie erreichen — der wöchentliche Lauf prüft 400 von mehreren
@@ -419,6 +377,8 @@ interface LaufStand {
   uebersprungen: number
   zaehler: { tot: number; auskuenfte: number }
   geprueft: number
+  /** Adressen, die zu einem nie abgerufenen Host weiterleiten: nicht gefolgt, kein Befund. */
+  weitergeleitet: number
   wechsel: WechselPaar[]
   /* Messgröße für die Sperrschwelle: nur Amazon zählt, denn nur Amazon sperrt. */
   amazonAbrufe: number
@@ -461,6 +421,7 @@ async function pruefeArbeit(arbeit: string[], bestand: Bestand, sichere: () => v
     uebersprungen: 0,
     zaehler: { tot: 0, auskuenfte: 0 },
     geprueft: 0,
+    weitergeleitet: 0,
     wechsel: [],
     amazonAbrufe: 0,
   }
@@ -488,6 +449,10 @@ async function pruefeArbeit(arbeit: string[], bestand: Bestand, sichere: () => v
       damit die Adresse fällig bleibt. Ein **echter** Befund — 200 mit
       Produktseite, 404, Regionssperre — überschreibt weiterhin alles.
     */
+    if (!neu) {
+      lauf.weitergeleitet++
+      continue
+    }
     nimmBefund(bestand, url, neu, lauf.wechsel)
     if (neu.status === 'unklar') {
       await zaehleUnklar(lauf, url, istAmazon, arbeit, bestand, sichere)
@@ -518,6 +483,7 @@ function schliesseLauf(lauf: LaufStand, bestand: Bestand, offen: string[], siche
   const gesamtTot = Object.values(bestand).filter((b) => istTot(b.status)).length
   log(`Verweise: ${lauf.geprueft} geprüft, ${lauf.zaehler.tot} davon unbrauchbar. Im Bestand insgesamt ${gesamtTot} unbrauchbar.`)
   if (lauf.uebersprungen) log(`${lauf.uebersprungen} Amazon-Adressen wegen der Sperre übersprungen — sie bleiben fällig.`)
+  if (lauf.weitergeleitet) log(`${lauf.weitergeleitet} Adressen leiten zu Amazon, Prime Video oder Joyn weiter: nicht gefolgt, kein Befund.`)
   if (!lauf.geprueft && offen.length) warn('Nichts geprüft, obwohl etwas fällig war — Aufruf prüfen.')
   /* Nichts faellig ist der Normalfall, sobald alle Adressen geprueft sind —
      kein Grund, den Lauf als stumm zu melden (29.08.2026). */
@@ -528,8 +494,9 @@ async function main(): Promise<void> {
   const titles = ladeTitles()
   const bestand = readJson<Bestand>(DATEI, {})
   const sichere = () => schreibeBestand(bestand)
-  const adressen = bekannteAdressen(titles, bestand)
-  const { offen, arbeit } = waehleFaellige(titles, bestand, adressen)
+  const { adressen, ausgelassen } = bekannteAdressen(titles, bestand)
+  log(`${ausgelassen.size} Adressen von Amazon, Prime Video und Joyn ausgelassen: sie werden nie automatisch abgerufen, alte Befunde bleiben stehen.`)
+  const { offen, arbeit } = waehleFaellige(bestand, adressen)
   const lauf = await pruefeArbeit(arbeit, bestand, sichere)
   schliesseLauf(lauf, bestand, offen, sichere)
 }

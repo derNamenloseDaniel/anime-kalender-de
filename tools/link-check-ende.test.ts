@@ -51,7 +51,7 @@ function lauf(url: string, abruf: string): { lastCount: number; lastOk?: string;
   writeFileSync(stub, `globalThis.fetch = async () => { ${abruf} }\n`)
   const r = spawnSync(
     process.execPath,
-    ['--import', pathToFileURL(join(wurzel, 'node_modules/tsx/dist/esm/index.mjs')).href, '--import', pathToFileURL(stub).href, join(wurzel, 'pipeline/check-links.ts'), '--abrufen', '--pause', '1', '--sperrpause', '1'],
+    ['--import', pathToFileURL(join(wurzel, 'node_modules/tsx/dist/esm/index.mjs')).href, '--import', pathToFileURL(stub).href, join(wurzel, 'pipeline/check-links.ts'), '--abrufen', '--pause', '1'],
     { cwd: tmp, env: { ...process.env, AK_ROOT: tmp }, windowsHide: true, encoding: 'utf8', timeout: 60000 },
   )
   assert.equal(r.status, 0, `Lauf endet mit 0:\n${r.stdout}${r.stderr}`)
@@ -60,7 +60,6 @@ function lauf(url: string, abruf: string): { lastCount: number; lastOk?: string;
   return alle['link-check']
 }
 const NETFLIX = 'https://www.netflix.com/title/1'
-const AMAZON = 'https://www.amazon.de/gp/video/detail/B0TEST'
 const nichtAuskunft: [string, string, string][] = [
   ['403', NETFLIX, 'return new Response("", { status: 403 })'],
   ['429', NETFLIX, 'return new Response("", { status: 429 })'],
@@ -68,7 +67,6 @@ const nichtAuskunft: [string, string, string][] = [
   ['503', NETFLIX, 'return new Response("", { status: 503 })'],
   ['timeout', NETFLIX, 'throw Object.assign(new Error("t"), { name: "TimeoutError" })'],
   ['fehler', NETFLIX, 'throw new Error("netz")'],
-  ['unklar', AMAZON, 'return new Response("<html></html>", { status: 200 })'],
 ]
 for (const [name, url, abruf] of nichtAuskunft) {
   const e = lauf(url, abruf)
@@ -81,4 +79,4 @@ for (const [name, abruf] of [['404', 'return new Response("", { status: 404 })']
   assert.equal(e.lastCount, 1, `${name}: ist Auskunft`)
   assert.ok(e.lastOk, `${name}: lastOk gesetzt`)
 }
-console.log('link-check-ende: Nichtauskunft 403, 429, 500, 503, timeout, fehler, unklar -> 0; Auskunft 404, 200 -> 1: ok')
+console.log('link-check-ende: Nichtauskunft 403, 429, 500, 503, timeout, fehler -> 0; Auskunft 404, 200 -> 1: ok')

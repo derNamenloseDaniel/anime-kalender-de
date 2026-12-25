@@ -4,7 +4,8 @@
  * Netto-Unterschied gegen den Stand vor dem Pendeln.
  */
 import { findeAuffaelliges, type Kennzahlen } from './bestand-delta.ts'
-import type { HistorieZeile } from './historie-zeilen.ts'
+import { kuerzeZeilen } from './bestand-betroffen.ts'
+import { offeneVerluste, zurueckAb, type HistorieZeile } from './historie-zeilen.ts'
 import { jetztUmgeleitet } from './bestand-verschoben.ts'
 
 export interface Pendel {
@@ -92,13 +93,15 @@ function erreichtStand(z: HistorieZeile, davor: HistorieZeile): boolean {
 /**
  * Eine Zeile wie gespeichert. Hat eine spätere Zeile den Rückgang ausgeglichen (`erreichtStand` gegen die Zeile davor),
  * ist er kein Befund mehr und steht unter `erklaert`; besteht er (auch teilweise), bleibt der gespeicherte Text. Spätere Rückgänge hat jeweils ihre eigene Zeile.
- * Die Wache vergleicht nur Zahlen: Andere Titel bei gleicher Anzahl erkennt sie absichtlich nicht. Der Ausgleich wird ohne `verschoben` und `gruende`
+ * Nennt die Zeile einzelne Verluste (`verloren`, seit 24.12.2026), müssen genau diese zurück sein: Andere Wege in gleicher Zahl gleichen
+ * nichts aus. Ältere Zeilen kennen nur Zahlen. Der Ausgleich wird ohne `verschoben` und `gruende`
  * gerechnet (der Bau kennt sie nur im Moment der Zeile); das ist konservativ, denn begründete Abgänge zählen nicht als Ausgleich und verlangen den vollen Stand.
  */
 function gespeicherteZeile(zeilen: HistorieZeile[], i: number): Ereignis {
   const auffaellig = strs(zeilen[i].auffaellig)
   const erklaert = strs(zeilen[i].erklaert)
-  const ausgleich = auffaellig.length && i > 0 ? zeilen.slice(i + 1).find((z) => erreichtStand(z, zeilen[i - 1])) : undefined
+  const ab = auffaellig.length && i > 0 ? zurueckAb(zeilen, i) : -1
+  const ausgleich = ab > 0 ? zeilen.slice(ab).find((z) => erreichtStand(z, zeilen[i - 1])) : undefined
   if (!ausgleich) return { art: 'zeile', zeile: zeilen[i], auffaellig, erklaert, netto: false }
   const spaeter = auffaellig.map((a) => `später ausgeglichen (Stand ${uhr(ausgleich.zeitpunkt)} gegen Stand davor ohne Verlust): ${a}`)
   return { art: 'zeile', zeile: zeilen[i], auffaellig: [], erklaert: [...erklaert, ...spaeter], netto: false }
@@ -123,6 +126,14 @@ export function mitNachtraeglichemZuAk(e: Ereignis, kennungen: number[][]): Erei
   return { ...e, auffaellig, erklaert: [...e.erklaert, `${ids.length} Titel zusammengelegt (zuAk nachträglich eingetragen): ${ids.join(', ')}`] }
 }
 
+/** Die Zeile nach dem Pendeln gegen den Stand davor: Zähler netto, dazu jeder im Pendeln einzeln gemeldete Verlust, der nicht zurück ist. */
+function nettoZeile(zeilen: HistorieZeile[], i: number, bezug: number): Ereignis {
+  const b = findeAuffaelliges(kz(zeilen[i]), kz(zeilen[bezug]))
+  const offen = offeneVerluste(zeilen.slice(bezug + 1, i + 1))
+  if (offen.length) b.auffaellig.push(`${offen.length} seit dem Pendeln verlorene Wege oder Titel nicht zurück: ${kuerzeZeilen(offen).join('; ')}`)
+  return { art: 'zeile', zeile: zeilen[i], auffaellig: b.auffaellig, erklaert: [...b.erklaert, 'Pendeln: Wege nicht einzeln verglichen, nur Zähler gegen den Stand davor'], netto: true }
+}
+
 /** Die Zeilen der Historie als Ereignisse: Pendeln als eines, die Zeile nach dem Pendeln netto gegen den Stand davor, alle anderen wie gespeichert; `kennungen` (data/kennungen.json) erklärt nachträglich umgeleitete Titel. */
 export function ereignisse(zeilen: HistorieZeile[], kennungen: number[][] = []): Ereignis[] {
   const pendel = findePendel(zeilen)
@@ -138,12 +149,7 @@ export function ereignisse(zeilen: HistorieZeile[], kennungen: number[][] = []):
     }
     const ende = pendel.find((x) => x.bis === i - 1)
     const bezug = ende ? kette(pendel, ende)[0].davor : -1
-    if (bezug >= 0) {
-      const b = findeAuffaelliges(kz(zeilen[i]), kz(zeilen[bezug]))
-      aus.push({ art: 'zeile', zeile: zeilen[i], auffaellig: b.auffaellig, erklaert: b.erklaert, netto: true })
-    } else {
-      aus.push(mitNachtraeglichemZuAk(gespeicherteZeile(zeilen, i), kennungen))
-    }
+    aus.push(bezug >= 0 ? nettoZeile(zeilen, i, bezug) : mitNachtraeglichemZuAk(gespeicherteZeile(zeilen, i), kennungen))
     i++
   }
   return aus

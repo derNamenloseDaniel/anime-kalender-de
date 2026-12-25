@@ -57,6 +57,9 @@ pruefe('Meldungen: Grund in meldungen-liegen', /zurückgehalten|Mit Staffel neu 
 pruefe('Meldungen: Staffel je Folgenkennung gemerkt', p.datei('data/netflix-folgen-staffel.json').includes('"5500":1'), p.datei('data/netflix-folgen-staffel.json'))
 pruefe('Meldungen: Rohbestand hält die Folgennummer des Anbieters', p.datei('data/anbieter-roh.json').includes('"20":'), p.datei('data/anbieter-roh.json'))
 
+pruefe('Rohbestand hält auch die durchgelassene Meldung einer Riegel-Adresse', p.datei('data/anbieter-roh.json').includes('"7":'), p.datei('data/anbieter-roh.json'))
+
+pruefe('Rohbestand hält die Kennungszeile im Original (ohne Staffel)', JSON.parse(p.datei('data/anbieter-roh.json') || '{}').netflix?.['300']?.folgen?.['13']?.s === null, p.datei('data/anbieter-roh.json'))
 pruefe('Geerbte Liste: kein available: false', !yaml.includes('available: false'), yaml)
 const listen = p.datei('data/anbieter-staffeln.json')
 const stand = JSON.parse(listen) as Record<string, { gemeldetAm?: string }>

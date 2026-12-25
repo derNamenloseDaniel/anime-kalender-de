@@ -108,7 +108,8 @@ const { pruefungen: offene, gesperrt, zurueckgestellt } = sperreAufPruefungen(((
 /* Netflix ohne Staffel: nur sicher Zugeordnetes geht weiter, der Rest bleibt liegen und wird je Adresse gemeldet. */
 const riegel = riegelAufPruefungen(offene, ladeRiegel())
 const pruefungen = riegel.zeilen
-const riegelAdressen = new Set(riegel.jeAdresse.map((a) => a.url))
+/* Vom Riegel berührte Meldungen: nur sie stehen schon im Original im Rohbestand. */
+const riegelIds = new Set([...riegel.zurueck, ...riegel.zugeordnet].map((x) => x.id))
 meldeRiegel('Meldungen', riegel.jeAdresse)
 /* Meldungen mit geerbter Staffelliste: am Eingang bestimmt, der Riegel füllt Staffeln nach. */
 const geerbt = new Set(offene.filter(erbtStaffelliste).map((x) => x.id))
@@ -623,7 +624,7 @@ for (const gruppe of jeAdresse.values()) {
    */
   if (eigene || !anbieterStaffeln) merkeAnbieterStruktur({ p, anbieterStaffeln: eigene, anbieterStruktur, heute, gruppe })
   /* Roh 1:1 festhalten, auch wenn die Zuordnung gleich scheitert: jede Meldung der Gruppe mit der Nummer des Anbieters. */
-  for (const x of gruppe) if (!riegelAdressen.has(x.url)) uebernimmRoh(anbieterRoh, x as unknown as RohMeldung)
+  for (const x of gruppe) if (!riegelIds.has(x.id)) uebernimmRoh(anbieterRoh, x as unknown as RohMeldung)
 
   const summenGrund = staffeln.length === 1 ? summePasstNicht(staffeln[0]!.folgen, anbieterStaffeln, weitere) : null
   if (summenGrund && gruppe.some((x) => x.folge_nr != null)) {

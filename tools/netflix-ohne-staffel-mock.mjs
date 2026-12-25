@@ -57,7 +57,7 @@ const meldung = (f, i) => ({
   folgen: null,
   folge_nr: f.nr,
   staffel: f.staffel,
-  staffeln: STAFFELTEXT(Number(f.url.split('/').pop())),
+  staffeln: f.ohneListe ? null : STAFFELTEXT(Number(f.url.split('/').pop())),
   serientitel: null,
   notiz: `Gemessen — Folge ${f.nr}: ${f.titel}`,
   teil_von: null,
@@ -100,7 +100,9 @@ const ankerZwei = [
   { url: URL4, nr: 14, titel: 'Der Leuchtturm', gti: '5540', staffel: null },
   { url: URL4, nr: 15, titel: 'Die Sturmnacht', gti: '5541', staffel: null },
 ]
-const meldungen = [...FOLGEN, mitStaffel, mitKennung, mitKennung1, ...ankerZwei].map(meldung)
+/* An einer Riegel-Adresse, aber mit Staffel: geht unberührt durch und gehört in den Rohbestand. */
+const durchgelassen = { url: URL1, nr: 7, titel: 'Unbekannt G', gti: '5507', staffel: 1, ohneListe: true }
+const meldungen = [...FOLGEN, durchgelassen, mitStaffel, mitKennung, mitKennung1, ...ankerZwei].map(meldung)
 const rohfolgen = FOLGEN.map(rohfolge)
 const json = (body) => new Response(JSON.stringify(body), { status: 200 })
 

@@ -4,7 +4,7 @@ Was der Browser-Erweiterung aufgefallen ist, seit dieser Lauf zuletzt gelesen ha
 Bis zum 10.09.2026 stand das in der Browserkonsole — also an einer Stelle, die
 niemand liest: Daniel schaut dort nicht hin, und der Agent kommt gar nicht daran.
 
-Stand: 2026-12-25 12:30 · 1 Vorfall/Vorfälle
+Stand: 2026-12-25 17:59 · 1 Vorfall/Vorfälle
 
 **Ein Vorfall ist nicht zwingend ein Fehler.** „Keine Tonspur gelesen" ist ein
 vorgesehener Fall — interessant wird er erst durch seine Häufigkeit.
@@ -15,5 +15,5 @@ Ende eines Netflix-Durchgangs: besucht, gemessen, wartet auf Übernahme, übersp
 
 | Wann | Plattform | Reihe | Folge | Was | Version |
 |---|---|---|---|---|---|
-| 2026-12-25 11:53 | netflix | — | — | {"besucht":12,"gemessen":12,"wartend":0,"uebersprungen":0,"nichtDa":0} | 4.32.291 |
+| 2026-12-25 17:40 | netflix | — | — | {"besucht":7,"gemessen":7,"wartend":0,"uebersprungen":0,"nichtDa":0} | 4.32.292 |
 

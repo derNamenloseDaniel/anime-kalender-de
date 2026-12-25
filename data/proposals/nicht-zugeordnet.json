@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-22",
+  "stand": "2026-12-25",
   "eintraege": [
     {
       "titel": "Berserk",
@@ -36,6 +36,16 @@
         "primevideo"
       ],
       "quelle": "Einzelartikel"
+    },
+    {
+      "titel": "Die Tagebücher der Apothekerin: Der Schatz einer verstorbenen Dame",
+      "artikel": "https://www.anime2you.de/news/1089130/apothekerin-film-titelsong-historischer-rekord/",
+      "tag": "2027-03-30",
+      "anbieter": [
+        "kino"
+      ],
+      "quelle": "Claude-Lesung",
+      "grund": "ohneTitel: Kein Titel im Bestand mit genau diesem Namen (neuer Titel bekommt keinen Termin)"
     },
     {
       "titel": "Blue Eye Samurai",

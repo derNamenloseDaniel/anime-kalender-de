@@ -24,7 +24,7 @@ function pruefe(name: string, ok: boolean, ist?: unknown): void {
 const text = (b: [number, number][]) => b.map(([a, c]) => `${a}-${c}`).join(',')
 const titel = (streams: StreamLink[], extra: Partial<Title> = {}) => ({ id: 900001, jpYear: 2026, streams, ...extra }) as unknown as Title
 const rtl: StreamLink = { platform: 'rtlplus', url: 'https://plus.rtl.de/beyblade-x-p_9519', dub: true, zugang: 'abo' }
-const weg = (releases: Release[], heute: string, uhr = new Date()) => hoechsteFolgeJeAnbieter(releases, heute, uhr)
+const weg = (releases: Release[], heute: string, uhr = new Date(`${heute}T23:59:59Z`)) => hoechsteFolgeJeAnbieter(releases, heute, uhr)
 
 // Wörtlich aus public/data/releases.json (Stand 26.10.2026), ohne Quellen: Folge 102 fehlt in `observed`, Folge 122 am 23.10.
 const observed: Record<string, string> = {}
@@ -95,7 +95,7 @@ console.log('\nDeutsche Folgen: ein Termin von heute zählt erst, wenn auch Kast
 const zurUhr = (releases: Release[], uhr: string, tag = uhr.slice(0, 10)) => {
   const zurueck = festeUhr(uhr)
   try {
-    return weg(releases, tag)
+    return weg(releases, tag, new Date(uhr))
   } finally {
     zurueck()
   }

@@ -275,8 +275,8 @@ export function eintraegeAus(roh: WocheRoh, wocheAb: string): { eintraege: Woche
 
 /** Der gelesene Artikel → `data/crunchyroll-woche.json` (und neue Serien in `data/crunchyroll.json`); alles außer dem Foto-Schritt. */
 export async function artikelAuswerten(roh: WocheRoh, artikel: string, heute: string): Promise<{ eintraege: WochenEintrag[]; marken: string[]; programm: WochenProgramm }> {
-  const jahr = Number(roh.jahr) || new Date().getUTCFullYear()
-  const wocheAb = wocheAus(roh.ueberschrift, jahr)
+  const jahr = Number(roh.jahr ?? heute.slice(0, 4))
+  const wocheAb = wocheAus(roh.ueberschrift, jahr, heute)
   if (!wocheAb) throw new Error(`Woche nicht lesbar aus „${roh.ueberschrift}"`)
   const { eintraege, marken } = eintraegeAus(roh, wocheAb)
   const entschieden = zeilenEntscheiden(eintraege, heute)

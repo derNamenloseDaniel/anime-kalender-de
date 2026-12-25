@@ -68,6 +68,7 @@ try {
   const browser = await chromium.launch()
   try {
     const seite = await browser.newPage()
+    await seite.route('**/*', (r) => r.abort())
     await seite.setContent('<script>let n = 0; setInterval(() => (document.body.dataset.n = ++n), 100)</script>')
     await seite.evaluate(aenderungHaken)
     await assert.rejects(ruheAbwarten(seite, 1000, 2000), /nach 2000 ms nicht in Ruhe/)

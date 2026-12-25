@@ -30,6 +30,14 @@ assert.deepEqual(kennzeichenDesTitels(900002, titles, releases), {
   adressen: { [ADRESSE]: 2, 'https://disc.example/2': 0, 'https://p.example/2': 0, 'https://news.example/2': 0 },
   namen: ['Zwei', 'Two'],
 })
+// aniSearch-Seite: aus der Kennung einer eigenen Zeile (10 Mio. plus Seite) oder aus `anisearchId`, samt allen Titeln, die sie tragen; ohne Seite fehlt das Feld (oben).
+const anisearchTitel = [{ id: 900010, anisearchId: 800011 }, { id: 900011, anisearchId: 800011 }, { id: 10_800_011 }, { id: 900012, anisearchId: 800012 }, { id: 10_800_013 }]
+const seite = (id) => kennzeichenDesTitels(id, anisearchTitel, []).seite
+assert.deepEqual(seite(10_800_011), { id: 800011, titel: [900010, 900011, 10_800_011] })
+assert.deepEqual(seite(900011), { id: 800011, titel: [900010, 900011, 10_800_011] })
+assert.deepEqual(seite(900012), { id: 800012, titel: [900012] })
+assert.deepEqual(liesMarken(markenZeile(900012, 'p', 'g', { adressen: {}, namen: [], seite: seite(900012) }))[0].seite, { id: 800012, titel: [900012] })
+
 // Die Marke trägt sie hin und zurück; ohne sie bleibt die Marke, wie sie war.
 assert.deepEqual(liesMarken(markenZeile(900002, 'p', 'g', { adressen: { [ADRESSE]: 2 }, namen: ['Zwei'] })), [{ titleId: 900002, pruefung: 'p', grund: 'g', adressen: { [ADRESSE]: 2 }, namen: ['Zwei'] }])
 
@@ -60,6 +68,16 @@ assert.equal(dateiZurueck({ 900001: 1, 900002: 1 }, { 900001: 2, 900002: 1 }, jw
 // Cartoons: beide Dateien führen sie unter der negativen Kennung.
 for (const datei of ['data/cartoons.json', 'data/cartoon-folgen.json']) {
   assert.deepEqual(dateiZurueck({ '-5': 1, '-57480': 1 }, { '-5': 2, '-57480': 2 }, form(datei), { titleId: -57480 }), { inhalt: { '-5': 2, '-57480': 1 }, eintraege: [{ eintrag: '-57480', weitere: 0 }] }, datei)
+}
+// aniSearch-Marken (PR 8107): unter der Seite und unter jedem Titel, der sie trägt; eine Titelkennung, die zufällig wie die Seite heißt, bleibt unberührt und umgekehrt.
+const zeile = { titleId: 10_800_011, seite: { id: 800011, titel: [900010, 900011, 10_800_011] } }
+for (const datei of ['data/anisearch-dub-ids.json', 'data/anisearch-eintraege.json']) {
+  assert.deepEqual(dateiZurueck({ 800012: 'p' }, { 800011: 'd', 800012: 'd', 900010: 'd' }, form(datei), zeile), { inhalt: { 800012: 'd', 900010: 'd' }, eintraege: [{ eintrag: '800011', weitere: 0 }] }, datei)
+  assert.equal(dateiZurueck({}, { 800011: 'd', 900001: 'd' }, form(datei), { titleId: 900001 }), null, `${datei}: Titel ohne Seite`)
+}
+for (const datei of ['data/anisearch-dubs.json', 'data/anisearch.json']) {
+  assert.deepEqual(dateiZurueck({ 900010: '-', 900011: '-' }, { 800011: 'd', 900010: 'd', 900011: 'd', 900012: 'd' }, form(datei), zeile).inhalt, { 800011: 'd', 900010: '-', 900011: '-', 900012: 'd' }, datei)
+  assert.deepEqual(dateiZurueck({ 900001: '-' }, { 900001: 'd', 900002: 'd' }, form(datei), { titleId: 900001 }).inhalt, { 900001: '-', 900002: 'd' }, `${datei}: Titel ohne Seite`)
 }
 // Nach ganzer Adresse; die Zahl der anderen Titel geht mit.
 const cr = form('data/crunchyroll-offene.json')

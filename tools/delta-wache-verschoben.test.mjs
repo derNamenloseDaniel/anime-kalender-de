@@ -10,7 +10,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { findeAuffaelliges } from '../pipeline/lib/bestand-delta.ts'
-import { fehlendeTitelIds, titelAusCommit, verschobeneTitel, zusammengelegteTitel } from '../pipeline/lib/bestand-verschoben.ts'
+import { fehlendeTitelIds, titelAusCommit, umgeleiteteKennungen, verschobeneTitel, zusammengelegteTitel } from '../pipeline/lib/bestand-verschoben.ts'
 
 const wurzel = join(dirname(fileURLToPath(import.meta.url)), '..')
 const t = (id, titleDe) => ({ id, titleDe })
@@ -75,6 +75,7 @@ const kz = (titel) => ({
   assert.deepEqual(zusammengelegteTitel(vorher, jetzt, kennungen), ['Rohan A', 'Rohan B', 'Verschoben'], 'nur weg und mit zuAk; Titel 3 ohne zuAk und Titel 4 (bleibt) nicht')
   assert.deepEqual(zusammengelegteTitel([], jetzt, kennungen), [], 'leerer Vorgängerstand')
   assert.deepEqual(zusammengelegteTitel(vorher, jetzt, []), [], 'ohne Umleitungen nichts zusammengelegt')
+  assert.deepEqual(umgeleiteteKennungen([...kennungen, [99, 9, 9]]), [1, 2], 'nur Umleitungen, deren Ziel selbst in der Liste steht')
   assert.deepEqual(fehlendeTitelIds(vorher, jetzt), [1, 2, 3, 5])
   assert.deepEqual(fehlendeTitelIds(vorher, jetzt, 2), [1, 2], 'höchstens die Grenze')
   assert.deepEqual(fehlendeTitelIds(vorher, vorher), [])
@@ -129,7 +130,8 @@ try {
   assert.equal(neu.delta.titel, -4, 'fünf Titel vorher in der Historie, einer jetzt')
   assert.equal(neu.auffaellig.filter((a) => /Titel weniger/.test(a)).join(), '1 Titel weniger', 'zwei verschoben (Madoka, Beerus), einer zusammengelegt, Titel 3 echt weg')
   assert.match(neu.erklaert[0], /^2 Titel verschoben nach ohne-synchro: Madoka Walpurgisnacht, Beerus$/)
-  assert.deepEqual(neu.erklaert.slice(1), ['1 Titel zusammengelegt (zuAk): Rohan alt'])
+  assert.deepEqual(neu.erklaert.slice(1, 2), ['1 Titel zusammengelegt (zuAk): Rohan alt'])
+  assert.match(neu.erklaert[2], /^Wege nicht einzeln eingeordnet/, 'die erfundene Vorzeile passt zu keinem Stand: Zähler, mit Hinweis')
   assert.deepEqual(neu.titelWeg, [1, 2, 3, 5], 'Kennungen aller fehlenden Titel stehen in der Zeile')
 } finally {
   rmSync(wegwerf, { recursive: true, force: true })

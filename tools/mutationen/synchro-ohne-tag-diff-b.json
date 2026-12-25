@@ -1248,13 +1248,13 @@
     ]
   },
   {
-    "name": "pipeline/lib/news.ts:491 && → ||",
+    "name": "pipeline/lib/news.ts:506 && → ||",
     "aenderungen": [
       {
         "datei": "pipeline/lib/news.ts",
         "suche": "zuerst < fensterBeginn(r.art, heute, grenze) && !synchroOhneTagGilt(r, zuerst, heute)",
         "ersetze": "zuerst < fensterBeginn(r.art, heute, grenze) || !synchroOhneTagGilt(r, zuerst, heute)",
-        "zeile": 491
+        "zeile": 506
       }
     ],
     "tests": [
@@ -1264,13 +1264,13 @@
     ]
   },
   {
-    "name": "pipeline/lib/news.ts:491 < → <=",
+    "name": "pipeline/lib/news.ts:506 < → <=",
     "aenderungen": [
       {
         "datei": "pipeline/lib/news.ts",
         "suche": "zuerst < fensterBeginn(r.art, heute, grenze)",
         "ersetze": "zuerst <= fensterBeginn(r.art, heute, grenze)",
-        "zeile": 491
+        "zeile": 506
       }
     ],
     "tests": [
@@ -1280,13 +1280,13 @@
     ]
   },
   {
-    "name": "pipeline/lib/news.ts:491 < → >=",
+    "name": "pipeline/lib/news.ts:506 < → >=",
     "aenderungen": [
       {
         "datei": "pipeline/lib/news.ts",
         "suche": "zuerst < fensterBeginn(r.art, heute, grenze)",
         "ersetze": "zuerst >= fensterBeginn(r.art, heute, grenze)",
-        "zeile": 491
+        "zeile": 506
       }
     ],
     "tests": [
@@ -1296,13 +1296,13 @@
     ]
   },
   {
-    "name": "pipeline/lib/news.ts:491 Argumente getauscht fensterBeginn",
+    "name": "pipeline/lib/news.ts:506 Argumente getauscht fensterBeginn",
     "aenderungen": [
       {
         "datei": "pipeline/lib/news.ts",
         "suche": "fensterBeginn(r.art, heute, grenze)",
         "ersetze": "fensterBeginn(heute, r.art, grenze)",
-        "zeile": 491
+        "zeile": 506
       }
     ],
     "tests": [
@@ -1312,13 +1312,13 @@
     ]
   },
   {
-    "name": "pipeline/lib/news.ts:491 Parameter am Aufrufort entfernt fensterBeginn (1. von 3)",
+    "name": "pipeline/lib/news.ts:506 Parameter am Aufrufort entfernt fensterBeginn (1. von 3)",
     "aenderungen": [
       {
         "datei": "pipeline/lib/news.ts",
         "suche": "fensterBeginn(r.art, heute, grenze)",
         "ersetze": "fensterBeginn(heute, grenze)",
-        "zeile": 491
+        "zeile": 506
       }
     ],
     "tests": [
@@ -1328,13 +1328,13 @@
     ]
   },
   {
-    "name": "pipeline/lib/news.ts:491 Parameter am Aufrufort entfernt fensterBeginn (2. von 3)",
+    "name": "pipeline/lib/news.ts:506 Parameter am Aufrufort entfernt fensterBeginn (2. von 3)",
     "aenderungen": [
       {
         "datei": "pipeline/lib/news.ts",
         "suche": "fensterBeginn(r.art, heute, grenze)",
         "ersetze": "fensterBeginn(r.art, grenze)",
-        "zeile": 491
+        "zeile": 506
       }
     ],
     "tests": [
@@ -1344,13 +1344,13 @@
     ]
   },
   {
-    "name": "pipeline/lib/news.ts:491 Parameter am Aufrufort entfernt fensterBeginn (3. von 3)",
+    "name": "pipeline/lib/news.ts:506 Parameter am Aufrufort entfernt fensterBeginn (3. von 3)",
     "aenderungen": [
       {
         "datei": "pipeline/lib/news.ts",
         "suche": "fensterBeginn(r.art, heute, grenze)",
         "ersetze": "fensterBeginn(r.art, heute)",
-        "zeile": 491
+        "zeile": 506
       }
     ],
     "tests": [
@@ -1360,13 +1360,13 @@
     ]
   },
   {
-    "name": "pipeline/lib/news.ts:491 Argumente getauscht synchroOhneTagGilt",
+    "name": "pipeline/lib/news.ts:506 Argumente getauscht synchroOhneTagGilt",
     "aenderungen": [
       {
         "datei": "pipeline/lib/news.ts",
         "suche": "synchroOhneTagGilt(r, zuerst, heute)",
         "ersetze": "synchroOhneTagGilt(zuerst, r, heute)",
-        "zeile": 491
+        "zeile": 506
       }
     ],
     "tests": [
@@ -1376,13 +1376,13 @@
     ]
   },
   {
-    "name": "pipeline/lib/news.ts:491 Parameter am Aufrufort entfernt synchroOhneTagGilt (1. von 3)",
+    "name": "pipeline/lib/news.ts:506 Parameter am Aufrufort entfernt synchroOhneTagGilt (1. von 3)",
     "aenderungen": [
       {
         "datei": "pipeline/lib/news.ts",
         "suche": "synchroOhneTagGilt(r, zuerst, heute)",
         "ersetze": "synchroOhneTagGilt(zuerst, heute)",
-        "zeile": 491
+        "zeile": 506
       }
     ],
     "tests": [
@@ -1392,13 +1392,13 @@
     ]
   },
   {
-    "name": "pipeline/lib/news.ts:491 Parameter am Aufrufort entfernt synchroOhneTagGilt (2. von 3)",
+    "name": "pipeline/lib/news.ts:506 Parameter am Aufrufort entfernt synchroOhneTagGilt (2. von 3)",
     "aenderungen": [
       {
         "datei": "pipeline/lib/news.ts",
         "suche": "synchroOhneTagGilt(r, zuerst, heute)",
         "ersetze": "synchroOhneTagGilt(r, heute)",
-        "zeile": 491
+        "zeile": 506
       }
     ],
     "tests": [
@@ -1408,13 +1408,13 @@
     ]
   },
   {
-    "name": "pipeline/lib/news.ts:491 Parameter am Aufrufort entfernt synchroOhneTagGilt (3. von 3)",
+    "name": "pipeline/lib/news.ts:506 Parameter am Aufrufort entfernt synchroOhneTagGilt (3. von 3)",
     "aenderungen": [
       {
         "datei": "pipeline/lib/news.ts",
         "suche": "synchroOhneTagGilt(r, zuerst, heute)",
         "ersetze": "synchroOhneTagGilt(r, zuerst)",
-        "zeile": 491
+        "zeile": 506
       }
     ],
     "tests": [
@@ -1424,13 +1424,13 @@
     ]
   },
   {
-    "name": "pipeline/lib/news.ts:581 Aufruf entfernt",
+    "name": "pipeline/lib/news.ts:596 Aufruf entfernt",
     "aenderungen": [
       {
         "datei": "pipeline/lib/news.ts",
         "suche": "roh.push(...synchroOhneTagMeldungen([...titles, ...omuTitel]))",
         "ersetze": "void 0",
-        "zeile": 581
+        "zeile": 596
       }
     ],
     "tests": [
@@ -1440,13 +1440,13 @@
     ]
   },
   {
-    "name": "pipeline/lib/news.ts:581 Parameter am Aufrufort entfernt roh.push (1. von 1)",
+    "name": "pipeline/lib/news.ts:596 Parameter am Aufrufort entfernt roh.push (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/lib/news.ts",
         "suche": "roh.push(...synchroOhneTagMeldungen([...titles, ...omuTitel]))",
         "ersetze": "roh.push()",
-        "zeile": 581
+        "zeile": 596
       }
     ],
     "tests": [
@@ -1456,13 +1456,13 @@
     ]
   },
   {
-    "name": "pipeline/lib/news.ts:581 Parameter am Aufrufort entfernt synchroOhneTagMeldungen (1. von 1)",
+    "name": "pipeline/lib/news.ts:596 Parameter am Aufrufort entfernt synchroOhneTagMeldungen (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/lib/news.ts",
         "suche": "synchroOhneTagMeldungen([...titles, ...omuTitel])",
         "ersetze": "synchroOhneTagMeldungen()",
-        "zeile": 581
+        "zeile": 596
       }
     ],
     "tests": [
@@ -1472,13 +1472,13 @@
     ]
   },
   {
-    "name": "pipeline/lib/news.ts:601 Anweisung → if (false)",
+    "name": "pipeline/lib/news.ts:616 Anweisung → if (false)",
     "aenderungen": [
       {
         "datei": "pipeline/lib/news.ts",
         "suche": "return kappeNews(\n    eintraege.sort(\n      (a, b) =>\n        b.am.localeCompare(a.am) ||\n        rang[a.meldungen[0]!.art] - rang[b.meldungen[0]!.art] ||\n        a.titel.localeCompare(b.titel, 'de'),\n    ),\n    heute,\n    HOECHSTENS,\n  )",
         "ersetze": "{ if (false) return kappeNews(\n    eintraege.sort(\n      (a, b) =>\n        b.am.localeCompare(a.am) ||\n        rang[a.meldungen[0]!.art] - rang[b.meldungen[0]!.art] ||\n        a.titel.localeCompare(b.titel, 'de'),\n    ),\n    heute,\n    HOECHSTENS,\n  ) }",
-        "zeile": 601
+        "zeile": 616
       }
     ],
     "tests": [
@@ -1488,13 +1488,13 @@
     ]
   },
   {
-    "name": "pipeline/lib/news.ts:601 Argumente getauscht kappeNews",
+    "name": "pipeline/lib/news.ts:616 Argumente getauscht kappeNews",
     "aenderungen": [
       {
         "datei": "pipeline/lib/news.ts",
         "suche": "kappeNews(\n    eintraege.sort(\n      (a, b) =>\n        b.am.localeCompare(a.am) ||\n        rang[a.meldungen[0]!.art] - rang[b.meldungen[0]!.art] ||\n        a.titel.localeCompare(b.titel, 'de'),\n    ),\n    heute,\n    HOECHSTENS,\n  )",
         "ersetze": "kappeNews(\n    heute, eintraege.sort(\n      (a, b) =>\n        b.am.localeCompare(a.am) ||\n        rang[a.meldungen[0]!.art] - rang[b.meldungen[0]!.art] ||\n        a.titel.localeCompare(b.titel, 'de'),\n    ),\n    HOECHSTENS,\n  )",
-        "zeile": 601
+        "zeile": 616
       }
     ],
     "tests": [
@@ -1504,13 +1504,13 @@
     ]
   },
   {
-    "name": "pipeline/lib/news.ts:601 Parameter am Aufrufort entfernt kappeNews (1. von 3)",
+    "name": "pipeline/lib/news.ts:616 Parameter am Aufrufort entfernt kappeNews (1. von 3)",
     "aenderungen": [
       {
         "datei": "pipeline/lib/news.ts",
         "suche": "kappeNews(\n    eintraege.sort(\n      (a, b) =>\n        b.am.localeCompare(a.am) ||\n        rang[a.meldungen[0]!.art] - rang[b.meldungen[0]!.art] ||\n        a.titel.localeCompare(b.titel, 'de'),\n    ),\n    heute,\n    HOECHSTENS,\n  )",
         "ersetze": "kappeNews(\n    heute,\n    HOECHSTENS,\n  )",
-        "zeile": 601
+        "zeile": 616
       }
     ],
     "tests": [
@@ -1520,13 +1520,13 @@
     ]
   },
   {
-    "name": "pipeline/lib/news.ts:601 Parameter am Aufrufort entfernt kappeNews (2. von 3)",
+    "name": "pipeline/lib/news.ts:616 Parameter am Aufrufort entfernt kappeNews (2. von 3)",
     "aenderungen": [
       {
         "datei": "pipeline/lib/news.ts",
         "suche": "kappeNews(\n    eintraege.sort(\n      (a, b) =>\n        b.am.localeCompare(a.am) ||\n        rang[a.meldungen[0]!.art] - rang[b.meldungen[0]!.art] ||\n        a.titel.localeCompare(b.titel, 'de'),\n    ),\n    heute,\n    HOECHSTENS,\n  )",
         "ersetze": "kappeNews(\n    eintraege.sort(\n      (a, b) =>\n        b.am.localeCompare(a.am) ||\n        rang[a.meldungen[0]!.art] - rang[b.meldungen[0]!.art] ||\n        a.titel.localeCompare(b.titel, 'de'),\n    ),\n    HOECHSTENS,\n  )",
-        "zeile": 601
+        "zeile": 616
       }
     ],
     "tests": [
@@ -1536,13 +1536,13 @@
     ]
   },
   {
-    "name": "pipeline/lib/news.ts:601 Parameter am Aufrufort entfernt kappeNews (3. von 3)",
+    "name": "pipeline/lib/news.ts:616 Parameter am Aufrufort entfernt kappeNews (3. von 3)",
     "aenderungen": [
       {
         "datei": "pipeline/lib/news.ts",
         "suche": "kappeNews(\n    eintraege.sort(\n      (a, b) =>\n        b.am.localeCompare(a.am) ||\n        rang[a.meldungen[0]!.art] - rang[b.meldungen[0]!.art] ||\n        a.titel.localeCompare(b.titel, 'de'),\n    ),\n    heute,\n    HOECHSTENS,\n  )",
         "ersetze": "kappeNews(\n    eintraege.sort(\n      (a, b) =>\n        b.am.localeCompare(a.am) ||\n        rang[a.meldungen[0]!.art] - rang[b.meldungen[0]!.art] ||\n        a.titel.localeCompare(b.titel, 'de'),\n    ),\n    heute,\n  )",
-        "zeile": 601
+        "zeile": 616
       }
     ],
     "tests": [
@@ -1552,13 +1552,13 @@
     ]
   },
   {
-    "name": "pipeline/lib/news.ts:602 Parameter am Aufrufort entfernt eintraege.sort (1. von 1)",
+    "name": "pipeline/lib/news.ts:617 Parameter am Aufrufort entfernt eintraege.sort (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/lib/news.ts",
         "suche": "eintraege.sort(\n      (a, b) =>\n        b.am.localeCompare(a.am) ||\n        rang[a.meldungen[0]!.art] - rang[b.meldungen[0]!.art] ||\n        a.titel.localeCompare(b.titel, 'de'),\n    )",
         "ersetze": "eintraege.sort(\n      ,\n    )",
-        "zeile": 602
+        "zeile": 617
       }
     ],
     "tests": [

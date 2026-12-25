@@ -68,6 +68,7 @@ import { pushText, pushZiel } from '../worker/src/push-text.ts'
 import { loescheAbgelaufenes, SQL_RATE_LIMIT_LOESCHEN, SQL_UNBESTAETIGT_LOESCHEN } from '../worker/src/loeschfristen.ts'
 import { toggoAngabe } from '../web/src/lib/toggo.ts'
 import { planeKatalogLauf } from './lib/katalog-plan.ts'
+import { festeUhr } from '../tools/feste-uhr.ts'
 import { ohneEingeordnete, verlaeufeAus } from '../web/src/lib/news-verlauf.ts'
 import { deutschAbgeschlossen, erschieneneFuerFolgenliste } from '../web/src/components/detail/antwort-regeln.ts'
 import { ohneDeutscheSynchro } from '../web/src/components/detail/reihen-teil.ts'
@@ -5797,6 +5798,8 @@ pruefe(
     }) as unknown as Release
   const leer: NewsHistorie = { zuerst: {} }
 
+  /* `baueNews` hält 120 Tage: Ohne feste Uhr wäre die Folge vom 20.09. ab dem 19.01.2027 herausgefallen und `check:logic` in jedem PR rot. */
+  const echteUhr = festeUhr('2026-10-05T12:00:00Z')
   const mitTermin = baueNews(
     [titel(1)],
     [
@@ -5839,6 +5842,7 @@ pruefe(
     [{ serieId: 'G6VQ0GQ8R', serie: 'X', nummer: 5, gesehenAm: '2026-09-20' }],
     { zuerst: {} },
   )
+  echteUhr()
   pruefe(
     'neue deutsche Folgen tragen die Seite, über die sie zugeordnet wurden',
     folgen[0]?.meldungen[0]?.quelle === 'https://www.crunchyroll.com/de/series/G6VQ0GQ8R/x',
@@ -7739,6 +7743,7 @@ pruefe(
       ...(widerlegt ? { widerlegt } : {}),
     }) as unknown as Release
   const h1: NewsHistorie = { zuerst: {} }
+  const echteUhr = festeUhr('2026-10-05T12:00:00Z') // 120 Tage nach dem Termin fiele die Meldung heraus
   baueNews([ohneStreams(1)], [basis(1)], [], [], h1)
   const behauptet = baueNews(
     [ohneStreams(1)],
@@ -7757,6 +7762,7 @@ pruefe(
     [],
     h2,
   ).flatMap((e) => e.meldungen)
+  echteUhr()
   pruefe(
     'News: eine widerlegte Schätzung verschwindet still (keine Zurückziehung)',
     !still.some((m) => m.zurueckgezogen) && still.some((m) => m.art === 'angekuendigt'),

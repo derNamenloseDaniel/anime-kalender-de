@@ -6,7 +6,7 @@
  * Was hier steht, sind Verweise: welche leben, welche zum falschen Titel führen,
  * und welche sich nicht bestätigen lassen.
  *
- * Aufruf: node pipeline/report-rtlplus.mjs
+ * Aufruf: npm run data:rtlplus:report
  */
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { resolve, dirname } from 'node:path'
@@ -16,7 +16,7 @@ import { todayIso } from '../shared/time.ts'
 const wurzel = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const quelle = resolve(wurzel, 'data/rtlplus-befunde.json')
 if (!existsSync(quelle)) {
-  console.error('Erst `node pipeline/check-rtlplus.mjs` laufen lassen.')
+  console.error('Erst `npm run data:rtlplus` laufen lassen.')
   process.exit(1)
 }
 const befunde = JSON.parse(readFileSync(quelle, 'utf8'))

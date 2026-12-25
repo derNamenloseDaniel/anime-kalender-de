@@ -54,7 +54,8 @@ export function usePanelRuhe(title: Title, kino: boolean): Ruhe {
           kasten: () => [loadDiscAusgaben(id), holeVerzeichnis(), ...(kino ? [loadKinoZuletzt(id)] : []), ...(ohneWeg ? [loadOhneWeg(id)] : [])],
           darunter: () => [loadSynopsis(id), loadNews(), loadGeschichte(id)],
         },
-        (ruhe) => setStand({ id, ruhe }),
+        /* Startet der Effekt im selben Titel neu (`kino`, `ohneWeg`), meldet er wieder „kasten“: Gezeigtes bleibt stehen. */
+        (ruhe) => setStand((alt) => (alt.id === id && alt.ruhe === 'alles' ? alt : { id, ruhe })),
       ),
     [id, kino, ohneWeg],
   )

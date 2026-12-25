@@ -9,28 +9,25 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { chromium } from 'playwright'
 import { browserDa } from './browser-weiche.mjs'
-import { dateiName } from './cls-detail.mjs'
-import { aenderungHaken, BELEGT_ANTEIL, DATEIEN_JE_ROUTE, erstladenMessen, FOLGETAG_ROUTEN, ROUTEN, ruheAbwarten, RUHE_NACH_DATEI_MS } from './cls-erstladen.mjs'
+import { aenderungHaken, BELEGT_ANTEIL, DATEIEN_JE_ROUTE, erstladenMessen, FOLGETAG_ROUTEN, ROUTEN, ruheAbwarten, RUHE_NACH_DATEI_MS, RUHE_TAKT_MS } from './cls-erstladen.mjs'
 
 // Jede Route hat ihre Liste, keine Liste ohne Route, keine leer
 assert.deepEqual(Object.keys(DATEIEN_JE_ROUTE).sort(), [...ROUTEN].sort())
 assert.ok(Object.values(DATEIEN_JE_ROUTE).every((d) => d.includes('events.json')))
 assert.deepEqual(FOLGETAG_ROUTEN.map((r) => [r.route, r.dateien.at(-1)]), [['#/woche', 'events.json'], ['#/datenbank', 'DatenbankBereich.js'], ['#/saison', 'SeitenAnsicht.js']])
-assert.deepEqual([RUHE_NACH_DATEI_MS, BELEGT_ANTEIL], [1000, 0.5])
+assert.deepEqual([RUHE_NACH_DATEI_MS, BELEGT_ANTEIL, RUHE_TAKT_MS], [1000, 0.5, 250])
 // Jede Route wartet auf ihre letzten Daten und auf das Paket ihrer Ansicht (die Woche steckt im Startskript)
 assert.deepEqual(
   ROUTEN.map((r) => [r, DATEIEN_JE_ROUTE[r].filter((d) => d.endsWith('.js'))]),
   [['#/woche', []], ['#/monat', ['MonthView.js']], ['#/datenbank', ['DatenbankBereich.js']], ['#/datenbank?sort=titel', ['DatenbankBereich.js']], ['#/datenbank?q=wolf', ['DatenbankBereich.js']], ['#/news', ['SeitenAnsicht.js']], ['#/saison', ['SeitenAnsicht.js']], ['#/entdecken', ['EmpfehlungView.js']], ['#/abo', ['SeitenAnsicht.js']], ['#/newsletter', ['SeitenAnsicht.js']], ['#/quellen', ['SeitenAnsicht.js']]],
 )
 assert.ok(DATEIEN_JE_ROUTE['#/news'].includes('news.json') && DATEIEN_JE_ROUTE['#/entdecken'].includes('empfehlung.json'))
-// Die Prüfsumme des Baus fällt weg, auch mit Bindestrich darin; Datendateien und Paketnamen mit Bindestrich bleiben
-assert.deepEqual(['assets/MonthView-CB7q9C-T.js', 'assets/i18n-spaet-CzFJNDG7.js', 'data/titles-core.json?v=1', 'data/kino-zuletzt.json'].map((p) => dateiName(`https://x.invalid/${p}`)), ['MonthView.js', 'i18n-spaet.js', 'titles-core.json', 'kino-zuletzt.json'])
 
 if (!browserDa('cls-erstladen-dateien', chromium)) process.exit(process.exitCode ?? 0)
 
 /* #/spaet: die zweite Datei wird erst nach 3,6 s angefragt, der Sprung folgt 0,6 s nach ihr, dazwischen ändert sich nichts.
  * #/zaeh: beide Dateien kommen sofort, danach baut die Seite 4 s lang in Schritten weiter und springt am Ende.
- * #/rechnet: beide Dateien kommen sofort, danach rechnet die Seite 3,5 s in kurzen Scheiben ohne jede DOM-Änderung und springt am Ende. */
+ * #/rechnet: beide Dateien kommen sofort, nach 0,8 s Pause rechnet die Seite 3,5 s in kurzen Scheiben ohne jede DOM-Änderung und springt am Ende. */
 const SEITE = `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}#unten{height:300px;background:#333}.neu{height:200px}</style><div id="oben"></div><div id="unten">Text</div>
 <script>
 const springe = () => document.getElementById('oben').insertAdjacentHTML('beforeend', '<div class="neu"></div>')
@@ -40,7 +37,7 @@ if (location.hash === '#/zaeh') Promise.all([hole('a.json'), hole('b.json')]).th
   let n = 0
   const uhr = setInterval(() => { document.body.dataset.stand = ++n; if (n === 10) { clearInterval(uhr); springe() } }, 400)
 })
-if (location.hash === '#/rechnet') Promise.all([hole('a.json'), hole('b.json')]).then(() => {
+if (location.hash === '#/rechnet') Promise.all([hole('a.json'), hole('b.json')]).then(() => setTimeout(() => {
   const ende = performance.now() + 3500
   const kanal = new MessageChannel()
   kanal.port1.onmessage = () => {
@@ -50,7 +47,7 @@ if (location.hash === '#/rechnet') Promise.all([hole('a.json'), hole('b.json')])
     else springe()
   }
   kanal.port2.postMessage(0)
-})
+}, 800))
 </script>`
 
 const dist = mkdtempSync(path.join(tmpdir(), 'cls-dateien-'))

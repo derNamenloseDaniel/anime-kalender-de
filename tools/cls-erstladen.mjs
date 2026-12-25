@@ -65,7 +65,7 @@ export const RUHE_NACH_DATEI_MS = 1000
 export const RUHE_GRENZE_MS = 20000
 /** Ab diesem Anteil eines Takts in Aufgaben gilt der Hauptfaden als beschäftigt (beim Zeichnen gemessen 0,6 bis 1, in Ruhe unter 0,1). */
 export const BELEGT_ANTEIL = 0.5
-const RUHE_TAKT_MS = 250
+export const RUHE_TAKT_MS = 250
 
 /** Läuft in der Seite: merkt sich den Zeitpunkt der letzten DOM-Änderung. */
 export function aenderungHaken() {
@@ -79,7 +79,7 @@ export function seiteRuht(ms) {
 }
 
 /**
- * Wartet ab jetzt, bis die Seite `ms` lang unverändert ist und der Hauptfaden kaum rechnet. Die DOM-Ruhe allein reicht nicht: Die Ansicht zeichnet nach den Daten in
+ * Wartet, bis die Seite `ms` lang unverändert ist und der Hauptfaden ab jetzt `ms` lang kaum rechnet. Die DOM-Ruhe allein reicht nicht: Die Ansicht zeichnet nach den Daten in
  * Zeitscheiben neben dem Dokument (`startTransition`), ausgelastet sekundenlang ohne Änderung und ohne lange Aufgabe (`#/monat` bei CPU 20x), dann erst steht sie.
  */
 export async function ruheAbwarten(seite, ms = RUHE_NACH_DATEI_MS, frist = RUHE_GRENZE_MS) {
@@ -89,7 +89,6 @@ export async function ruheAbwarten(seite, ms = RUHE_NACH_DATEI_MS, frist = RUHE_
     const werte = Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map((m) => [m.name, m.value]))
     return { rechnet: werte.TaskDuration, zeit: werte.Timestamp }
   }
-  await seite.evaluate(() => (window.__letzte = performance.now()))
   const ende = Date.now() + frist
   let vor = await stand()
   let ruhigSeit = vor.zeit

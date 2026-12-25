@@ -77,7 +77,7 @@
   },
   {
     "name": "stumme-pfade:177 Netzfehler endet mit Exit 1",
-    "aenderungen": [{ "datei": "tools/stumme-pfade.mjs", "suche": "if (!wirksam) return ratscheExit()", "ersetze": "if (!wirksam) return 1", "zeile": 196 }],
+    "aenderungen": [{ "datei": "tools/stumme-pfade.mjs", "suche": "if (!wirksam) return ratscheExit()", "ersetze": "if (!wirksam) return 1", "zeile": 230 }],
     "tests": ["node tools/ratsche-main-verdrahtung.test.mjs"]
   },
   {

@@ -765,16 +765,100 @@
   sources:
     - https://de.wikipedia.org/wiki/Liste_der_Pok%C3%A9mon-Filme
 
-# Cloud-Lauf 11.12.2026 (n135), Anime2You-Artikel per Schnittstelle gelesen: Teil 2 der Final Chapters (Special 2) lief als deutsche TV-Premiere
-# „am 14. August 2026 um 22:05 Uhr mit deutscher Sprachfassung auf ProSieben MAXX“ (Artikel vom 16.07.2026), am Sendetag „mit deutscher Synchronisation“.
-# Datum = frühester belegter Termin der deutschen Fassung; ein früherer Disc- oder Streamtermin ist damit nicht ausgeschlossen.
+# ---- Nachtrag 24.12.2026 (N8): Disc-Tag statt früherem deutschem Stream. Anime2You-Artikel über die Schnittstelle gelesen (Abruf 24.12.2026). Datum = Start der deutschen Fassung
+# laut Artikel; wo er angekündigt war (Zeitform Zukunft), sagt es der Kommentar. Eine Verschiebung fand die Überschriftensuche „verschoben Synchro“ (2022 bis März 2025) für keinen dieser Titel.
+# Demon Slayer Mugen Train Arc (Serie) (Abruf 24.12.2026) — 704377 (05.08.2023): „ersten beiden Episoden der zweiten Staffel sind demzufolge ab morgen um 19:00 Uhr mit deutscher Vertonung“ verfügbar;
+# 666511 (03.04.2023): „Mugen Train Arc“ und „Entertainment District Arc“ bilden „zusammen die 18-teilige zweite Staffel“.
+- anilistId: 129874
+  title: 'Demon Slayer: Kimetsu no Yaiba - Mugen Train Arc'
+  von: '2023-08-06'
+  publisher: 'Crunchyroll'
+  sources:
+    - https://www.anime2you.de/news/704377/demon-slayer-staffel-2-und-3-synchro-termin/
+    - https://www.anime2you.de/news/666511/
+# Demon Slayer Swordsmith Village Arc (Abruf 24.12.2026) — 704377 (angekündigt): „Die Synchronfassung der dritten Staffel startet am 8. Oktober 2023“; 665644: dritte Staffel = „Swordsmith Village Arc“.
+- anilistId: 145139
+  title: 'Demon Slayer: Kimetsu no Yaiba - Swordsmith Village Arc'
+  von: '2023-10-08'
+  publisher: 'Crunchyroll'
+  sources:
+    - https://www.anime2you.de/news/704377/demon-slayer-staffel-2-und-3-synchro-termin/
+    - https://www.anime2you.de/news/665644/
+# Demon Slayer Hashira Training Arc (Abruf 24.12.2026) — 803322 (25.06.2024, angekündigt): erste Episode „ab dem 30. Juni 2024 um 22:30 Uhr mit deutscher Synchronisation“.
+- anilistId: 166240
+  title: 'Demon Slayer: Kimetsu no Yaiba - Hashira Training Arc'
+  von: '2024-06-30'
+  publisher: 'Crunchyroll'
+  sources:
+    - https://www.anime2you.de/news/803322/
+# Jujutsu Kaisen Staffel 2 (Abruf 24.12.2026) — 704435 (05.08.2023): „voraussichtlich ab dem 7. September 2023“; 715691 (08.09.2023): erste Episode „ab sofort“ mit deutscher Sprachausgabe.
+- anilistId: 145064
+  title: 'Jujutsu Kaisen: Staffel 2'
+  von: '2023-09-07'
+  publisher: 'Crunchyroll'
+  sources:
+    - https://www.anime2you.de/news/704435/
+    - https://www.anime2you.de/news/715691/
+# Solo Leveling Staffel 1 (Abruf 24.12.2026) — 757406 (16.01.2024, angekündigt): erste Episode „ab dem 20. Januar 2024“ mit deutscher Vertonung.
+- anilistId: 151807
+  title: 'Solo Leveling'
+  von: '2024-01-20'
+  publisher: 'Crunchyroll'
+  sources:
+    - https://www.anime2you.de/news/757406/
+# Solo Leveling Staffel 2 (Abruf 24.12.2026) — 868079 (25.01.2025): Crunchyroll „nahm heute die deutsche Sprachfassung der zweiten »Solo Leveling«-Staffel in sein Programm auf“.
+- anilistId: 176496
+  title: 'Solo Leveling: Arise from the Shadow'
+  von: '2025-01-25'
+  publisher: 'Crunchyroll'
+  sources:
+    - https://www.anime2you.de/news/868079/
+# Attack on Titan Final Chapters Special 1 (Abruf 24.12.2026) — 714630 (06.09.2023, angekündigt): „ab dem 11. September 2023 um 07:30 Uhr auf Deutsch bei Crunchyroll“.
+- anilistId: 146984
+  title: 'Attack on Titan: Final Season - The Final Chapters'
+  von: '2023-09-11'
+  publisher: 'Crunchyroll'
+  sources:
+    - https://www.anime2you.de/news/714630/
+# My Dress-Up Darling (Abruf 24.12.2026) — 588191 (06.08.2022, angekündigt): erste Episode „ab dem 16. August 2022“ mit deutscher Sprachausgabe; 586000 nennt die Synchro für den Sommer 2022.
+- anilistId: 132405
+  title: 'My Dress-Up Darling'
+  von: '2022-08-16'
+  publisher: 'Crunchyroll'
+  sources:
+    - https://www.anime2you.de/news/588191/
+    - https://www.anime2you.de/news/586000/
+# Uzaki-chan Staffel 1 (Abruf 24.12.2026) — 588268 (08.08.2022): erste Episode „ab dem 8. August 2022“ mit deutscher Sprachausgabe; 586000: „erste Staffel“ bekommt die Synchro im Sommer 2022.
+- anilistId: 115113
+  title: 'Uzaki-chan Wants to Hang Out!'
+  von: '2022-08-08'
+  publisher: 'Crunchyroll'
+  sources:
+    - https://www.anime2you.de/news/588268/
+    - https://www.anime2you.de/news/586000/
+# Jellyfish Can’t Swim in the Night (Abruf 24.12.2026) — 854140 (05.12.2024, angekündigt): deutsche Fassung „ab dem 10. Januar 2025 bei ADN“.
+- anilistId: 163078
+  title: 'Jellyfish Can’t Swim in the Night'
+  von: '2025-01-10'
+  publisher: 'ADN'
+  sources:
+    - https://www.anime2you.de/news/854140/
+# NieR:Automata Ver1.1a Part 2 (Folgen 13–24) (Abruf 24.12.2026) — 838746 (19.10.2024): „die restlichen Episoden“ „stehen seit heute auf Deutsch“.
+- anilistId: 167420
+  title: 'NieR:Automata Ver1.1a (Cour 2)'
+  von: '2024-10-19'
+  publisher: 'Crunchyroll'
+  sources:
+    - https://www.anime2you.de/news/838746/
+
+# Cloud-Lauf 11.12.2026 (n135) und N8 (Abruf 24.12.2026), Anime2You per Schnittstelle: Teil 2 der Final Chapters (Special 2) (Abruf 24.12.2026) — 746006 (08.12.2023, angekündigt): „ab dem 8. Januar 2024 um 06:00 Uhr auch mit
+# deutscher Synchronisation“ auf Crunchyroll. Die TV-Premiere am 14.08.2026 auf ProSieben MAXX (1031746, 1041492), bis dahin hier eingetragen, war später.
 - anilistId: 162314
   title: 'Attack on Titan: The Final Chapters Special 2'
-  von: '2026-08-14'
-  publisher: 'ProSieben MAXX'
+  von: '2024-01-08'
+  publisher: 'Crunchyroll'
   sources:
-    - https://www.anime2you.de/news/1031746/attack-on-titan-final-chapters-auf-prosieben-maxx/
-    - https://www.anime2you.de/news/1041492/attack-on-titan-finale-heute-auf-prosieben-maxx/
+    - https://www.anime2you.de/news/746006/
 
 # Cloud-Lauf 12.12.2026 (N-223), Anime2You über die Schnittstelle und de.wikipedia über /wiki/…?action=raw gelesen (Abruf 12.12.2026).
 # Digimon Adventure tri. Chapter 5: de.wikipedia „Digimon Adventure tri.“ nennt in der Tabelle für Deutschland Kino 07.10.2018 und DVD/BD 15.11.2018 (limitierte und normale

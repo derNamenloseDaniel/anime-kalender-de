@@ -10,7 +10,7 @@ import { chromium } from 'playwright'
 import { existsSync, readFileSync, utimesSync } from 'node:fs'
 import { join } from 'node:path'
 import { browserDa } from './browser-weiche.mjs'
-import { ersterGelungener } from './zeit-wiederholung.mjs'
+import { ersterGelungener, ersterGelungenerAsync } from './zeit-wiederholung.mjs'
 import { langsameNamen, nurDieseLangsam } from './leistung-messen-urteil.mjs'
 import { kalenderSeite, kopiere, laufe, raeumeAuf, schreibe, wegwerfWurzel } from './werkzeug-lauf-hilfe.mjs'
 
@@ -26,6 +26,25 @@ function tabelle(aus) {
     if (m && m[1] in GRENZEN) karte[m[1]] = { median: Number(m[2]), grenze: m[3], min: Number(m[4]), max: Number(m[5]), langsam: Boolean(m[6]) }
   }
   return karte
+}
+
+/**
+ * Schleifendurchläufe, die dieser Rechner **jetzt** in rund `ms` schafft. Eine feste Zahl (4,5e7) riss auf ausgelasteten CI-Rechnern die Grenze in allen
+ * drei Versuchen (25.12.2026: 1468 ms in PR 8124, 1446 ms in PR 8148, Grenze 1344): Dauerlast trifft jeden Versuch, also muss die Arbeit mitgehen.
+ */
+async function arbeitFuer(ms) {
+  const PROBE = 1e7
+  // Im Browser gemessen, als Skript der Seite: Dieselbe Schleife läuft in Node je nach Aufruf dreimal schneller oder fünfmal langsamer.
+  const browser = await chromium.launch()
+  try {
+    const seite = await browser.newPage()
+    await seite.setContent(`<script>let summe = 0; const start = performance.now()
+for (let i = 0; i < ${PROBE}; i++) summe += Math.sqrt(i)
+window.dauer = performance.now() - start</script>`)
+    return Math.round((PROBE * ms) / (await seite.evaluate(() => window.dauer)))
+  } finally {
+    await browser.close()
+  }
 }
 
 const wurzel = wegwerfWurzel('ladezeiten-messen-test')
@@ -58,9 +77,12 @@ try {
   assert.ok(scheitert.stderr.includes('Command failed'), scheitert.aus)
 
   // dist/ älter als web/src: Hinweis, Exit 1.
-  // Die feste Rechenarbeit (4,5e7 Schritte, gemessen ~0,5 s) bleibt mit `--drossel 1` unter der Grenze, mit der Vorgabe 4 darüber.
-  const SCHNELL = { arbeit: 4.5e7 }
-  schreibe(wurzel, 'dist/index.html', kalenderSeite(SCHNELL))
+  // Rechenarbeit von rund 0,4 s bleibt mit `--drossel 1` unter der Grenze (1344 ms), mit der Vorgabe 4 darüber (1,6 s).
+  const schreibeSchnelleSeite = async () => {
+    schreibe(wurzel, 'dist/index.html', kalenderSeite({ arbeit: await arbeitFuer(400) }))
+    utimesSync(join(wurzel, 'dist/index.html'), new Date('2026-12-31T00:00:00Z'), new Date('2026-12-31T00:00:00Z'))
+  }
+  await schreibeSchnelleSeite()
   schreibe(wurzel, 'web/src/a.txt', 'neuer')
   utimesSync(join(wurzel, 'dist/index.html'), new Date('2026-01-01T00:00:00Z'), new Date('2026-01-01T00:00:00Z'))
   const alt = lauf()
@@ -69,12 +91,14 @@ try {
   assert.equal(alt.stdout, '')
 
   // Schneller Lauf: Exit 0, alle neun Zeilen mit ihrer Grenze, keine „ZU LANGSAM“, Ergebnisdatei.
-  utimesSync(join(wurzel, 'dist/index.html'), new Date('2026-12-31T00:00:00Z'), new Date('2026-12-31T00:00:00Z'))
   const ausgabe = join(wurzel, 'erg/messung.json')
   // Zeitgrenze, Einzelmessung: auf einem ausgelasteten CI-Rechner lag „Kalender sichtbar“ einmal bei 1360 ms gegen 1344 ms (Lauf 48857487247,
-  // PR 6562), bei 1613 ms im Nachlauf 48878227070. Last verlängert nur: bis zu dreimal messen, der erste Lauf unter den Grenzen genügt;
-  // eine echte Verlangsamung reißt sie in jedem Versuch (Fall unten).
-  const gutLaeufe = ersterGelungener(() => lauf(['--ausgabe', ausgabe]), (l) => l.code === 0)
+  // PR 6562), bei 1613 ms im Nachlauf 48878227070. Last verlängert nur: bis zu dreimal messen, je Versuch mit neu
+  // bemessener Rechenarbeit; der erste Lauf unter den Grenzen genügt, eine echte Verlangsamung reißt sie in jedem Versuch (Fall unten).
+  const gutLaeufe = await ersterGelungenerAsync(async () => {
+    await schreibeSchnelleSeite()
+    return lauf(['--ausgabe', ausgabe])
+  }, (l) => (l.code === 0 ? [] : [l.aus]))
   const gut = gutLaeufe.ergebnis
   assert.equal(gut.code, 0, `${gutLaeufe.alle.length} Versuche, letzter: ${gut.aus}`)
   assert.ok(gut.stdout.startsWith('Messgröße'), gut.stdout)

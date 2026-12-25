@@ -281,7 +281,9 @@ try {
     const alt = (i, extra = {}) => lauf(1, `Mutationsprobe ${name(i)} @ ${KOPF}`, { databaseId: 100 + i, url: `alt${i}`, event: 'workflow_dispatch', headBranch: 'main', headSha: MAIN, createdAt: '2026-11-12T09:00:00Z', ...extra })
     let ordnerNr = 0
     // faelle: je Liste { lauf, laeufe, log, ergebnis, sha, job }; ohne Eintrag gibt es keinen Lauf.
-    const probe = async (anzahl, faelle, { listenFehler = false } = {}) => {
+    const probe = async (anzahl, faelle, { listenFehler = '' } = {}) => {
+      const fremd = []
+      const meldungen = []
       const namen = Array.from({ length: anzahl }, (_, i) => name(i))
       const alle = Object.entries(faelle).flatMap(([i, f]) => f.laeufe ?? [alt(Number(i), f.lauf)])
       const fall = (id) => faelle[(id - 100) % 100]
@@ -290,8 +292,10 @@ try {
       const gh = (args) => {
         aufrufe.push(args)
         const alles = args.join(' ')
+        // Die Aufrufe werden im Prüfling abgefangen: ein falsches Repo wird deshalb gesammelt und unten geprüft.
+        fremd.push(...args.filter((a) => typeof a !== 'string' || (a.startsWith('repos/') && !a.startsWith('repos/o/r/'))))
         if (args[0] === 'run' && args[1] === 'list' && args.includes('300')) {
-          if (listenFehler) throw new Error('HTTP 502 Laufliste')
+          if (listenFehler) throw new Error(listenFehler)
           return JSON.stringify(alle)
         }
         if (args[0] === 'run' && args[1] === 'list') return '[]'
@@ -309,11 +313,15 @@ try {
       }
       const ordner = path.join(dir, `vorhanden${ordnerNr++}`)
       const hole = (id) => fall(id).ergebnis ?? ergebnis(name((id - 100) % 100))
-      const s = starte({ ...stuetz, ordner, gh, hole })
+      const log0 = console.log
+      console.log = (z) => meldungen.push(z)
+      let s
+      try { s = starte({ ...stuetz, ordner, gh, hole }) } finally { console.log = log0 }
+      assert.deepEqual(fremd, [], 'jeder Aufruf geht an das geprüfte Repo')
       let schlaf = 0
       let jetzt = 1000
       const text = await warte({ ordner, repo: 'o/r', gh, jetzt: () => jetzt, schlafen: async (ms) => { schlaf++; jetzt += ms }, hole: () => '' })
-      return { s, text, schlaf, aufrufe, uebernommen: (s.vorhanden ?? []).map((v) => v.liste) }
+      return { s, text, schlaf, aufrufe, meldungen, uebernommen: (s.vorhanden ?? []).map((v) => v.liste) }
     }
 
     // Zwei grüne und ein roter Lauf werden übernommen, auch jenseits der Obergrenze; fünf Plätze bleiben für die anderen.
@@ -357,6 +365,15 @@ try {
     await abgelehnt('ohne Urteil', { lauf: { conclusion: 'cancelled' } }, { lauf: { conclusion: 'timed_out' } })
     await abgelehnt('anderer Kopf oder andere Liste im Titel', { lauf: { displayTitle: `Mutationsprobe ${name(0)} @ ${ALT}` } }, { lauf: { displayTitle: `Mutationsprobe ${name(0)} @ ${KOPF}` } })
 
+    // Das Schrittlog nennt Lauf, Liste und Grund; übernommene Läufe werden nicht gemeldet.
+    {
+      const r = await probe(3, { 0: { lauf: { headBranch: 'v1' } }, 1: {}, 2: { ergebnis: '' } })
+      assert.deepEqual(r.meldungen, [
+        `mutationsprobe-pr: Lauf 100 zu ${name(0)} nicht übernommen: nicht per Hand oder Werkzeug auf main gestartet`,
+        `mutationsprobe-pr: Lauf 102 zu ${name(2)} nicht übernommen: Ergebnis fehlt oder nennt Liste und Kopf nicht`,
+      ])
+    }
+
     // Nur der neueste fertige Lauf zählt: ist er nicht belegt, wird kein älterer grüner hervorgeholt.
     {
       const spaet = { createdAt: '2026-11-12T09:30:00Z' }
@@ -397,7 +414,11 @@ try {
 
     // API-Aussetzer bei der Suche: nichts übernommen, Probe läuft wie bisher.
     {
-      const r = await probe(2, { 0: {}, 1: {} }, { listenFehler: true })
+      const r = await probe(2, { 0: {}, 1: {} }, { listenFehler: `HTTP 502 ${'x'.repeat(200)}\nzweite Zeile` })
+      const kurz = await probe(1, {}, { listenFehler: 'HTTP 404\nzweite Zeile' })
+      assert.deepEqual(kurz.meldungen, [`mutationsprobe-pr: kein vorhandener Lauf zu ${name(0)} übernommen (HTTP 404)`])
+      // Schrittlog: je Liste eine Zeile, nur die erste Fehlerzeile, höchstens 120 Zeichen.
+      assert.deepEqual(r.meldungen, [0, 1].map((i) => `mutationsprobe-pr: kein vorhandener Lauf zu ${name(i)} übernommen (HTTP 502 ${'x'.repeat(111)})`))
       assert.deepEqual([r.uebernommen, r.s.gestartet], [[], [name(0), name(1)]])
     }
   }

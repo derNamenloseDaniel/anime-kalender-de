@@ -5,7 +5,8 @@
  */
 import { indexText, merkeFolgenStaffeln, type StaffelIndex } from './lib/netflix-folgen-staffel.ts'
 import { baueRiegel, type RiegelDaten, type RiegelTitel, type RiegelZeile } from './lib/netflix-ohne-staffel.ts'
-import { berichtZeilen, riegelAufPruefungen, riegelAufRohfolgen, riegelAufUrteilsMeldungen, teileNachAnker } from './lib/netflix-ohne-staffel-wege.ts'
+import { erbtStaffelliste } from './lib/anbieter-roh.ts'
+import { berichtZeilen, ladeRiegel, meldeRiegel, riegelAufPruefungen, riegelAufRohfolgen, riegelAufUrteilsMeldungen, teileNachAnker } from './lib/netflix-ohne-staffel-wege.ts'
 import { gruppenSchluessel } from './lib/pruefungen-hilfen.ts'
 import { momentaufnahme } from './lib/meldungs-auffaelligkeiten.ts'
 
@@ -111,6 +112,25 @@ pruefe('Datei sortiert nach Kennung', indexText({ '10': 1, '9': 2 }), '{\n"9":2,
 
 const alt = [{ am: '2026-12-24', text: 'bleibt' }, { am: '2026-12-24', text: 'erledigt' }]
 pruefe('wieder gemeldeter Befund behält sein Datum', momentaufnahme(['bleibt'], alt, '2026-12-25', () => false), [alt[0]])
+
+/* Geerbte Liste: nur Netflix, nur ohne Staffel und mit Folgennummer. */
+pruefe('erbt: Folge ohne Staffel', erbtStaffelliste({ plattform: 'netflix', staffel: null, folge_nr: 3 }), true)
+pruefe('erbt: mit Staffel', erbtStaffelliste({ plattform: 'netflix', staffel: 2, folge_nr: 3 }), false)
+pruefe('erbt: ohne Folge', erbtStaffelliste({ plattform: 'netflix', staffel: null, folge_nr: null }), false)
+pruefe('erbt: anderer Anbieter', erbtStaffelliste({ plattform: 'primevideo', staffel: null, folge_nr: 3 }), false)
+
+/* Ohne Bestandsdateien sperrt der geladene Riegel nichts und wirft nicht. */
+const leer = ladeRiegel('gibt-es-nicht')
+pruefe('leere Wurzel', leer.beurteile({ plattform: 'netflix', url: 'https://www.netflix.com/title/1', staffel: null, folgeNr: 3, gti: '1', folgentitel: null, titelId: null }).art, 'frei')
+
+const meldungsZeilen: string[] = []
+const altLog = console.log
+const altWarn = console.warn
+console.log = console.warn = (...a: unknown[]) => void meldungsZeilen.push(a.join(' '))
+meldeRiegel('Probe', [{ url: 'u', name: 'N', zurueck: 2, folgentitel: 0, kennung: 0 }])
+console.log = altLog
+console.warn = altWarn
+pruefe('meldeRiegel nennt Weg, Titel und Zahl', meldungsZeilen.some((z) => z.includes('Probe: Netflix ohne Staffel: N (u): 2 zurückgehalten')), true)
 
 if (fehler.length) {
   console.error(`FEHL check-netflix-ohne-staffel: ${fehler.join('; ')}`)

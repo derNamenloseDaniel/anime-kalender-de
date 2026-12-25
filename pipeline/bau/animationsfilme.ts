@@ -105,12 +105,12 @@ export function baueFilmTitel(roh: Record<string, FilmRoh>, anime: AnimeFilme, b
 }
 
 /**
- * Eine Teilen-Seite bekommt, wer eine belegte deutsche Fassung oder einen Kinotermin hat: 2417 Seiten für alle verbrauchten mehr als die Hälfte
- * des freien Dateibudgets (`tools/web-hosting.ts`). Ohne Seite führt der Teilen-Knopf auf die Panel-Adresse.
+ * Eine Teilen-Seite bekommt, wer eine belegte deutsche Fassung, den JustWatch-Tonhinweis oder einen Kinotermin hat: Seiten für alle 2417
+ * verbrauchten mehr als die Hälfte des freien Dateibudgets (`tools/web-hosting.ts`). Ohne Seite führt der Teilen-Knopf auf die Panel-Adresse.
  */
 export function vergibSeiten(titel: Title[], mitTermin: ReadonlySet<number>): void {
   for (const t of titel) {
-    if (!cartoonMitSynchroBeleg(t) && !mitTermin.has(t.id)) continue
+    if (!cartoonMitSynchroBeleg(t) && !t.dubHinweis && !mitTermin.has(t.id)) continue
     const kern = slugify(t.titleDe ?? t.titleEn ?? '').slice(0, 60).replace(/-$/, '')
     t.slug = kern ? `${kern}-${Math.abs(t.id)}` : String(Math.abs(t.id))
   }

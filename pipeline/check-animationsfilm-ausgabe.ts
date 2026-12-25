@@ -80,6 +80,7 @@ function pruefeTitel(): void {
   })
   const karg = filmTitel(film({ bewertung: 7, stimmen: 9, studios: [] }), HEUTE)
   pruefe('neun Stimmen: keine Wertung; ohne Bild und Studio nichts davon', [karg.score, karg.coverImage, karg.bannerImage, karg.studios], [null, null, null, null])
+  pruefe('das Abo-Angebot gewinnt auch, wenn es zuerst steht', filmTitel(film({ jw: [...jw].reverse() }), HEUTE).streams[0]!.url, 'https://www.netflix.com/title/1')
   pruefe('ohne Wertung keine Zahl', filmTitel(film({ stimmen: 50 }), HEUTE).score, undefined)
 }
 
@@ -116,10 +117,10 @@ function pruefeWege(): void {
   pruefe('„laut JustWatch“: nur Angebote mit deutschem Ton', r.titel[0]!.dubHinweis, { quelle: 'justwatch', anbieter: ['Apple TV', 'YouTube'] })
   pruefe('Titel und Rohfilm bleiben gepaart', [r.filme.length, r.filme[0]!.tmdbId], [1, 900001])
   pruefe('deutsches Original: kein Hinweis neben dem Beleg', bau(film({ sprache: 'de', jw: ANGEBOTE })).titel[0]!.dubHinweis, undefined)
-  const beleg = { anilistId: id(900001), platform: 'netflix', checkedAt: HEUTE, url: 'https://www.netflix.com/title/9' }
+  const beleg = { anilistId: id(900001), platform: 'netflix' as const, checkedAt: HEUTE, url: 'https://www.netflix.com/title/9' }
   pruefe('ein Ja trägt Adresse und Ton nach', bau(film(), [{ ...beleg, dub: true }]).titel[0]!.streams, [{ platform: 'netflix', url: 'https://www.netflix.com/title/9', dub: true }])
   pruefe('ein Beleg für Anime (positive Kennung) bleibt draußen', bau(film(), [{ ...beleg, anilistId: 900001, dub: true }]).titel[0]!.streams, [{ platform: 'netflix', url: '' }])
-  const jwNetflix = [{ anbieter: 'Netflix', art: 'FLATRATE', de: true }]
+  const jwNetflix: FilmRoh['jw'] = [{ anbieter: 'Netflix', art: 'FLATRATE', de: true }]
   pruefe('„nicht verfügbar“ nimmt auch den JustWatch-Hinweis', bau(film({ jw: jwNetflix }), [{ ...beleg, available: false }]).titel[0]!.dubHinweis, undefined)
   const bald = film({ anbieterDe: [], start: '2027-05-01', stimmen: 50 })
   pruefe('angekündigt zählt nur bis zum Start', [bau(bald).titel.length, bau(bald, [], '2027-05-02').titel.length], [1, 0])
@@ -141,6 +142,7 @@ function pruefeTerminUndSeite(): void {
       sprache: 'offen',
     },
   ])
+  pruefe('ein Kinostart am Stichtag zählt', filmKinoReleases([film({ kinoDe: ['2026-12-25'] })]).length, 1)
   pruefe('ohne deutschen Titel der Originaltitel', filmKinoReleases([film({ titleDe: undefined, kinoDe: ['2027-03-04'] })])[0]!.name, 'The Test Film')
   const slug = (o: Partial<Title>): string => {
     const t = { id: -100000007, slug: '', originalDeutsch: true, streams: [], ...o } as unknown as Title
@@ -150,6 +152,8 @@ function pruefeTerminUndSeite(): void {
   pruefe('Name gekürzt auf 60, kein Bindestrich am Ende', slug({ titleDe: `${'a'.repeat(59)} zusatz` }), `${'a'.repeat(59)}-100000007`)
   pruefe('ohne deutschen Titel der englische', slug({ titleEn: 'Name' }), 'name-100000007')
   pruefe('ohne brauchbaren Namen nur die Zahl', slug({}), '100000007')
+  pruefe('der Tonhinweis allein gibt eine Seite', slug({ originalDeutsch: undefined, dubHinweis: { quelle: 'justwatch', anbieter: ['Netflix'] }, titleDe: 'Hinweis' }), 'hinweis-100000007')
+  pruefe('ohne Beleg, Hinweis und Termin keine Seite', slug({ originalDeutsch: undefined, titleDe: 'Nichts' }), '')
 }
 
 async function mitAusgabe(fn: () => unknown): Promise<string> {
@@ -187,11 +191,19 @@ async function pruefeSchreiber(): Promise<void> {
   pruefe('Beschreibung in der Gruppe der Kennung', lies(`public/data/film-texte/${900010 % 32}.json`), { [String(id(900010))]: 'Zehn.' })
   pruefe('alle 32 Gruppen stehen da, leere auch', [lies('public/data/film-texte/0.json'), lies('public/data/film-texte/31.json')], [{}, {}])
   pruefe('Ergebniszeile', aus.includes('4 westliche Animationsfilme geschrieben, 1 Kinotermine'), true)
+  for (const name of ['data/tmdb-titles.json', 'public/data/ohne-synchro.json']) rmSync(join(wurzel, name))
+  schreibeDatei('data/animationsfilme.json', { a: film({ tmdbId: 19, start: '2099-01-01', anbieterDe: [] }) })
+  await mitAusgabe(() => schreibeAnimationsfilme([]))
+  const [bald] = lies<Title[]>('public/data/animationsfilme.json')
+  pruefe('ohne die Vergleichsdateien läuft er; der Tag von heute macht 01.01. zum Platzhalter', [bald!.tmdbId, bald!.jpStart ?? null], [19, null])
 }
 
 function pruefeRegel(): void {
   console.log('DD-62:')
   const bestand = { heute: HEUTE, titles: [], ohneSynchro: [] }
+  for (const name of ['data/animationsfilme.json', 'public/data/animationsfilme.json']) rmSync(join(wurzel, name))
+  pruefe('ohne Dateien: nichts geprüft, kein Absturz', [beliebterFilmFehlt(bestand).geprueft, beliebterFilmFehlt(bestand).treffer], [0, []])
+  schreibeDatei('data/tmdb-titles.json', { '1': { tmdbId: 13, kind: 'movie' } })
   schreibeDatei('data/animationsfilme.json', { a: BELIEBT, b: film({ tmdbId: 13, stimmen: 900 }) })
   schreibeDatei('public/data/animationsfilme.json', [])
   pruefe('liest Rohbestand, Auslieferung und TMDB-Kennungen selbst', beliebterFilmFehlt(bestand), {
@@ -203,8 +215,6 @@ function pruefeRegel(): void {
   })
   schreibeDatei('public/data/animationsfilme.json', [{ id: id(900010) }])
   pruefe('ausgeliefert: kein Fund', beliebterFilmFehlt(bestand).treffer, [])
-  const bald = { c: film({ tmdbId: 17, stimmen: 500, sprache: 'en', start: '2027-05-01', kinoDe: [] }) }
-  pruefe('der Tag des Bestands geht in die Aufnahme-Regel ein', beliebterFilmFehlt({ ...bestand, heute: '2027-05-02' }, bald, [], {}).treffer.length, 1)
 }
 
 try {

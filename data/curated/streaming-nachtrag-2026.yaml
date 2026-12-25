@@ -333,6 +333,7 @@
   sources:
     - https://www.anime2you.de/news/1074092/aniverse-dezember-2026-neuzugaenge/
     - https://www.anisearch.de/news/anime/60167,aniverse-monatsuebersicht-dezember-2026
+    - https://www.anime2you.de/news/1088208/streaming-guide-52-2026/
 
 # Anime2You 1056322 (aniverse Oktober 2026): „1. Oktober: »Berserk« – Part 1 · Episoden: 13 · Sprache: Deutsch · aniverse“ (gelesen aus data/proposals/anime2you.json, Sammelzeile).
 - slug: berserk-1997-part1-primevideo
@@ -566,3 +567,108 @@
   sources:
     - https://www.crunchyroll.com/de/series/GY4PD7Z06/the-quintessential-quintuplets
     - https://www.crunchyroll.com/de/simulcastcalendar
+
+# ---------------------------------------------------------------- Prime-Kanäle ProSieben FUN und Seven Entertainment (Anime2You 1088709, 22.12.2026, Abruf 25.12.2026)
+# „Noch bis zum 4. Januar 2027 könnt ihr alle zehn Anime-Filme … mit deutscher Synchronisation streamen. … Für den Abruf benötigt ihr ein kostenpflichtiges Abonnement für einen der beiden
+# Prime Video Channels ProSieben FUN oder Seven Entertainment.“, je Film „Sprache: Deutsch · Stream: Prime Video“. Den ersten Tag nennt der Artikel nicht („Ab sofort verfügbar“ = Tag der
+# Meldung), daher estimated. `kanal` nennt den einen, der Hinweis beide. Bei Prime Video selbst sind die Filme Kauf- oder Leihtitel (dub-confirmed.yaml).
+- slug: arrietty-prosieben-fun-2026-12
+  anilistId: 7711
+  platform: primevideo
+  kanal: ProSieben FUN
+  releaseType: movie
+  dateMeaning: available-from
+  schedule: { firstEpisodeDate: "2026-12-22", estimated: true }
+  hinweis: "Bis 04.01.2027 in den Prime-Kanälen ProSieben FUN und Seven Entertainment (Abo), spätestens seit 22.12.2026."
+  sources:
+    - https://www.anime2you.de/news/1088709/zehn-anime-klassiker-prime-video-channels/
+- slug: das-schloss-im-himmel-prosieben-fun-2026-12
+  anilistId: 513
+  platform: primevideo
+  kanal: ProSieben FUN
+  releaseType: movie
+  dateMeaning: available-from
+  schedule: { firstEpisodeDate: "2026-12-22", estimated: true }
+  hinweis: "Bis 04.01.2027 in den Prime-Kanälen ProSieben FUN und Seven Entertainment (Abo), spätestens seit 22.12.2026."
+  sources:
+    - https://www.anime2you.de/news/1088709/zehn-anime-klassiker-prime-video-channels/
+- slug: das-wandelnde-schloss-prosieben-fun-2026-12
+  anilistId: 431
+  platform: primevideo
+  kanal: ProSieben FUN
+  releaseType: movie
+  dateMeaning: available-from
+  schedule: { firstEpisodeDate: "2026-12-22", estimated: true }
+  hinweis: "Bis 04.01.2027 in den Prime-Kanälen ProSieben FUN und Seven Entertainment (Abo), spätestens seit 22.12.2026."
+  sources:
+    - https://www.anime2you.de/news/1088709/zehn-anime-klassiker-prime-video-channels/
+- slug: der-mohnblumenberg-prosieben-fun-2026-12
+  anilistId: 10029
+  platform: primevideo
+  kanal: ProSieben FUN
+  releaseType: movie
+  dateMeaning: available-from
+  schedule: { firstEpisodeDate: "2026-12-22", estimated: true }
+  hinweis: "Bis 04.01.2027 in den Prime-Kanälen ProSieben FUN und Seven Entertainment (Abo), spätestens seit 22.12.2026."
+  sources:
+    - https://www.anime2you.de/news/1088709/zehn-anime-klassiker-prime-video-channels/
+- slug: kikis-kleiner-lieferservice-prosieben-fun-2026-12
+  anilistId: 512
+  platform: primevideo
+  kanal: ProSieben FUN
+  releaseType: movie
+  dateMeaning: available-from
+  schedule: { firstEpisodeDate: "2026-12-22", estimated: true }
+  hinweis: "Bis 04.01.2027 in den Prime-Kanälen ProSieben FUN und Seven Entertainment (Abo), spätestens seit 22.12.2026."
+  sources:
+    - https://www.anime2you.de/news/1088709/zehn-anime-klassiker-prime-video-channels/
+- slug: nausicaae-prosieben-fun-2026-12
+  anilistId: 572
+  platform: primevideo
+  kanal: ProSieben FUN
+  releaseType: movie
+  dateMeaning: available-from
+  schedule: { firstEpisodeDate: "2026-12-22", estimated: true }
+  hinweis: "Bis 04.01.2027 in den Prime-Kanälen ProSieben FUN und Seven Entertainment (Abo), spätestens seit 22.12.2026."
+  sources:
+    - https://www.anime2you.de/news/1088709/zehn-anime-klassiker-prime-video-channels/
+- slug: pom-poko-prosieben-fun-2026-12
+  anilistId: 1030
+  platform: primevideo
+  kanal: ProSieben FUN
+  releaseType: movie
+  dateMeaning: available-from
+  schedule: { firstEpisodeDate: "2026-12-22", estimated: true }
+  hinweis: "Bis 04.01.2027 in den Prime-Kanälen ProSieben FUN und Seven Entertainment (Abo), spätestens seit 22.12.2026."
+  sources:
+    - https://www.anime2you.de/news/1088709/zehn-anime-klassiker-prime-video-channels/
+- slug: stimme-des-herzens-prosieben-fun-2026-12
+  anilistId: 585
+  platform: primevideo
+  kanal: ProSieben FUN
+  releaseType: movie
+  dateMeaning: available-from
+  schedule: { firstEpisodeDate: "2026-12-22", estimated: true }
+  hinweis: "Bis 04.01.2027 in den Prime-Kanälen ProSieben FUN und Seven Entertainment (Abo), spätestens seit 22.12.2026."
+  sources:
+    - https://www.anime2you.de/news/1088709/zehn-anime-klassiker-prime-video-channels/
+- slug: traenen-der-erinnerung-prosieben-fun-2026-12
+  anilistId: 1029
+  platform: primevideo
+  kanal: ProSieben FUN
+  releaseType: movie
+  dateMeaning: available-from
+  schedule: { firstEpisodeDate: "2026-12-22", estimated: true }
+  hinweis: "Bis 04.01.2027 in den Prime-Kanälen ProSieben FUN und Seven Entertainment (Abo), spätestens seit 22.12.2026."
+  sources:
+    - https://www.anime2you.de/news/1088709/zehn-anime-klassiker-prime-video-channels/
+- slug: wie-der-wind-sich-hebt-prosieben-fun-2026-12
+  anilistId: 16662
+  platform: primevideo
+  kanal: ProSieben FUN
+  releaseType: movie
+  dateMeaning: available-from
+  schedule: { firstEpisodeDate: "2026-12-22", estimated: true }
+  hinweis: "Bis 04.01.2027 in den Prime-Kanälen ProSieben FUN und Seven Entertainment (Abo), spätestens seit 22.12.2026."
+  sources:
+    - https://www.anime2you.de/news/1088709/zehn-anime-klassiker-prime-video-channels/

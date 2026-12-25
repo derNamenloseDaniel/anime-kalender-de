@@ -41,6 +41,7 @@ import { ROOT, log, readJson, writeJson } from './lib/util.ts'
 import type { Title } from '../shared/types.ts'
 import { ordneZu, type DiscKandidat } from './lib/disc-zuordnung.ts'
 import { seiteZuTitel } from './lib/anisearch-seite-zu-titel.ts'
+import { decodeEntities } from './lib/feed.ts'
 
 const ARCHIV = resolve(ROOT, 'data/anisearch-raw')
 const ZIEL = 'data/disc-ausgaben.json'
@@ -154,7 +155,7 @@ export function ausgabenAusHtml(html: string): { eigene: Ausgabe[]; geprueft: nu
     .map((m) => ({
       datum: m[1]!,
       block: m[2]!,
-      edition: /<span class="title">([^<]*)</.exec(m[2]!)?.[1]?.trim().replace(/&amp;/g, '&') ?? '',
+      edition: decodeEntities(/<span class="title">([^<]*)</.exec(m[2]!)?.[1] ?? '').trim(),
     }))
     .filter((b) => b.edition)
   const mangaReihen = new Set(bloecke.filter((b) => /\bBd\./.test(b.edition)).map((b) => reiheAus(b.edition)))

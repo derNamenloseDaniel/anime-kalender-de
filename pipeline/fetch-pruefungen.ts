@@ -28,7 +28,7 @@ import { bereicheDerStaffel, bereicheJeAdnTitel } from './lib/meldungen-bereiche
 import { ladeAdnStaffelzuordnung } from './lib/adn-staffelzuordnung.ts'
 import { leseAnbieterStaffeln, summeFuerGruppe } from './lib/staffelsumme-gruppe.ts'
 import { ergaenzeUmEntfernte, mitEntfernten, staffelnMitAdresse } from './lib/entfernte-verweise.ts'
-import { log, ROOT, warn } from './lib/util.ts'
+import { log, readJson, ROOT, warn } from './lib/util.ts'
 import { bekannteNetflixStaffeln } from './lib/netflix-staffeln-bekannt.ts'
 import { adressKern, loadDubChecks } from './lib/dub-confirmed.ts'
 import { haengeBelegeAn } from './lib/belege-anhaengen.ts'
@@ -58,7 +58,9 @@ import { ergaenzeVorschlagsAdressen } from './lib/pruefungen-adressen-ergaenzen.
 import { ordneNachFolgentitel } from './lib/folgentitel-nebenausgabe.ts'
 import { sammleAmazonGti } from './lib/amazon-gti-sammeln.ts'
 import { ladeRoh, schreibeRoh } from './lib/anbieter-roh-datei.ts'
-import { uebernimmRoh, type RohMeldung } from './lib/anbieter-roh.ts'
+import { erbtStaffelliste, uebernimmRoh, type RohMeldung } from './lib/anbieter-roh.ts'
+import { berichtZeilen, ladeRiegel, meldeRiegel, riegelAufPruefungen } from './lib/netflix-ohne-staffel-wege.ts'
+import { INDEX_DATEI, indexText, merkeFolgenStaffeln, type StaffelIndex } from './lib/netflix-folgen-staffel.ts'
 
 const WORKER = process.env.LAUF_WORKER ?? 'https://newsletter.animekalender.workers.dev'
 const TOKEN = process.env.LAUF_TOKEN
@@ -102,7 +104,15 @@ if (!antwort.ok) {
   }
   process.exit(1)
 }
-const { pruefungen, gesperrt, zurueckgestellt } = sperreAufPruefungen(((await antwort.json()) as { pruefungen: Pruefung[] }).pruefungen)
+const { pruefungen: offene, gesperrt, zurueckgestellt } = sperreAufPruefungen(((await antwort.json()) as { pruefungen: Pruefung[] }).pruefungen)
+/* Netflix ohne Staffel: nur sicher Zugeordnetes geht weiter, der Rest bleibt liegen und wird je Adresse gemeldet. */
+const riegel = riegelAufPruefungen(offene, ladeRiegel())
+const pruefungen = riegel.zeilen
+/* Vom Riegel berührte Meldungen: nur sie stehen schon im Original im Rohbestand. */
+const riegelIds = new Set([...riegel.zurueck, ...riegel.zugeordnet].map((x) => x.id))
+meldeRiegel('Meldungen', riegel.jeAdresse)
+/* Meldungen mit geerbter Staffelliste: am Eingang bestimmt, der Riegel füllt Staffeln nach. */
+const geerbt = new Set(offene.filter(erbtStaffelliste).map((x) => x.id))
 
 /*
   **Welche gti trägt die gemeldete Amazon-Seite?** (gti-Brücke, 17.09.2026)
@@ -114,7 +124,7 @@ const { pruefungen, gesperrt, zurueckgestellt } = sperreAufPruefungen(((await an
   sammleAmazonGti({ pruefungen, TROCKEN })
 }
 
-if (!pruefungen.length && !gesperrt.length) {
+if (!offene.length && !gesperrt.length) {
   log('Keine neuen Prüfungen.')
   process.exit(0)
 }
@@ -214,6 +224,8 @@ const anbieterStruktur: Record<string, unknown> = existsSync(resolve(ROOT, 'data
 
 /** Was der Anbieter zeigt, unverändert (`data/anbieter-roh.json`, `lib/anbieter-roh.ts`). */
 const anbieterRoh = ladeRoh()
+/* Der Rohbestand hält auch Zurückgehaltenes und Umgeschriebenes im Original fest. */
+for (const x of [...riegel.zurueck, ...riegel.zugeordnet]) uebernimmRoh(anbieterRoh, x as unknown as RohMeldung)
 const ohneZuordnung: OhneZuordnung[] = []
 const besitz = ladeBesitz(ROOT, liste)
 /** Kennungen der Meldungen, die wirklich eingetragen wurden. */
@@ -294,7 +306,8 @@ for (const gruppe of jeAdresse.values()) {
   const ausMeldung = gruppe
     .map((m) => (m as { titel_id?: number | null }).titel_id)
     .filter((n): n is number => Number.isFinite(n as number))
-  let ids = ausMeldung.length ? mitEntfernten(ausMeldung, entferntJeAdresse.get(schluesselAdresse(p.url))) : (nachUrl.get(schluesselAdresse(p.url)) ?? [])
+  /* Über den Folgentitel gebunden: genau dieser Titel, sonst verteilte die Folgennummer ihn auf die Adresse. */
+  let ids = p.ankerTitel ? [p.titel_id!] : ausMeldung.length ? mitEntfernten(ausMeldung, entferntJeAdresse.get(schluesselAdresse(p.url))) : (nachUrl.get(schluesselAdresse(p.url)) ?? [])
   /* Weitere Staffel-Verweise desselben Titels an dieser Adresse (`nach-url.ts`); zählt nur, solange die Titel von der Adresse kommen. */
   const idsDerAdresse = ausMeldung.length ? null : ids
   if (ausMeldung.length) ausMeldungZugeordnet++
@@ -584,7 +597,9 @@ for (const gruppe of jeAdresse.values()) {
    * Online fängt jede Staffel wieder bei 1 an. Wer das umrechnet statt es zu
    * lesen, schreibt Befunde an die falsche Staffel.
    */
-  const anbieterStaffeln = leseAnbieterStaffeln(gruppe)
+  /* Eine eigene Liste geht der geerbten vor (`erbtStaffelliste`). */
+  const eigene = leseAnbieterStaffeln(gruppe.filter((x) => !geerbt.has(x.id)))
+  const anbieterStaffeln = eigene ?? leseAnbieterStaffeln(gruppe)
   staffeln = staffelnMitAdresse(anbieterStaffeln, staffeln, staffelnDerAdresse(liste, nachUrl.get(schluesselAdresse(p.url)) ?? []))
   /* Beginnt die Liste nicht bei Staffel 1, ordnet die Staffelsumme zu, wenn Folgentitel sie bestätigen (F100). */
   const summe = summeFuerGruppe(gruppe, anbieterStaffeln, staffeln)
@@ -607,9 +622,9 @@ for (const gruppe of jeAdresse.values()) {
    * auf eine Seite, die sie nicht enthält. Das ist Netflix' eigene Auskunft,
    * kein Rückschluss, und wird wie die Tonspuren behandelt.
    */
-  merkeAnbieterStruktur({ p, anbieterStaffeln, anbieterStruktur, heute, gruppe })
+  if (eigene || !anbieterStaffeln) merkeAnbieterStruktur({ p, anbieterStaffeln: eigene, anbieterStruktur, heute, gruppe })
   /* Roh 1:1 festhalten, auch wenn die Zuordnung gleich scheitert: jede Meldung der Gruppe mit der Nummer des Anbieters. */
-  for (const x of gruppe) uebernimmRoh(anbieterRoh, x as unknown as RohMeldung)
+  for (const x of gruppe) if (!riegelIds.has(x.id)) uebernimmRoh(anbieterRoh, x as unknown as RohMeldung)
 
   const summenGrund = staffeln.length === 1 ? summePasstNicht(staffeln[0]!.folgen, anbieterStaffeln, weitere) : null
   if (summenGrund && gruppe.some((x) => x.folge_nr != null)) {
@@ -617,7 +632,10 @@ for (const gruppe of jeAdresse.values()) {
     continue
   }
 
-  const { zuordnung, nichtGefuehrt } = ordneNachAnbieterStaffeln({ anbieterStaffeln, staffeln })
+  const geordnet = ordneNachAnbieterStaffeln({ anbieterStaffeln, staffeln })
+  const { zuordnung } = geordnet
+  /* Aus einer geerbten Liste folgt kein „führt er nicht" (`erbtStaffelliste`). */
+  const nichtGefuehrt: typeof geordnet.nichtGefuehrt = anbieterStaffeln && !eigene ? new Set() : geordnet.nichtGefuehrt
 
   /**
    * Eine Meldung, die niemand zuordnen kann, ist trotzdem Arbeit gewesen.
@@ -736,6 +754,14 @@ for (const gruppe of jeAdresse.values()) {
   else if (!erledigteIds.has(gruppe[0]!.id) && !besitz.gruppen.has(gruppe[0]!.id)) liegenGeblieben(offenGeblieben, ohneZuordnung, p, 'keine Folge der Meldung fällt in die Zielstaffeln', ids, 'Staffelaufteilung der Seite prüfen')
 }
 
+/* Zurückgehaltene erscheinen in der Arbeitsliste, mit Grund in meldungen-liegen.json und in den Auffälligkeiten. */
+for (const a of riegel.jeAdresse.filter((x) => x.zurueck)) {
+  const gruppe = riegel.zurueck.filter((x) => x.url === a.url)
+  abschnitte.push({ gruppe, ab: ohneZuordnung.length })
+  liegenGeblieben(offenGeblieben, ohneZuordnung, gruppe[0]!, `Netflix ohne Staffel: ${a.zurueck} Folgen von ${a.name} zurückgehalten`, [], 'Mit Staffel neu melden')
+  auffaellig.push(...berichtZeilen([a]))
+}
+
 if (!TROCKEN) haengeBelegeAn({ datei: resolve(ROOT, 'data/dub-confirmed.yaml'), zeilen, meldungen: pruefungen, heute, log, warn })
 
 if (!TROCKEN) schreibeMeldungenListe(ohneZuordnung, liste, heute)
@@ -750,6 +776,10 @@ if (Object.keys(anbieterStruktur).length && !TROCKEN) {
 }
 
 if (!TROCKEN) schreibeRoh(anbieterRoh)
+
+/* Die Staffel je Folgenkennung für spätere Meldungen ohne Staffel. */
+const folgenStaffeln = readJson<StaffelIndex>(resolve(ROOT, INDEX_DATEI), {})
+if (merkeFolgenStaffeln(folgenStaffeln, offene) && !TROCKEN) writeFileSync(resolve(ROOT, INDEX_DATEI), indexText(folgenStaffeln))
 
 berichteLauf({ pruefungen, uebernommen, besitz, ausMeldungZugeordnet, selbstZugeordnet, ueberFolgentitel, ausSuchadresseZugeordnet, nachStaffelZugeordnet, nachFolgentitelZugeordnet, offenGeblieben, ausgelassenKanal, unbekanntZaehler, folgenUngeprueft, auffaellig, TROCKEN, reiheVon, liste, heute })
 if (TROCKEN) {

@@ -503,11 +503,15 @@ export function istWerbeEintrag(m: Namensfelder): boolean {
  * früheste Eintrag überhaupt. Werbung (PV, CM, Trailer) ist keins von beidem, solange
  * es etwas anderes gibt: „Jujutsu Kaisen PV" (ONA 2018) vertrat die Serie von 2020.
  */
-export function reihenVertreter<T extends Pick<Title, 'jpYear' | 'jpSeason' | 'id' | 'format'> & Namensfelder>(
+export function reihenVertreter<T extends Pick<Title, 'jpYear' | 'jpSeason' | 'id' | 'format'> & Namensfelder & { beiwerk?: boolean }>(
   mitglieder: T[],
 ): T {
   const sortiert = mitglieder.slice().sort(nachAusstrahlung)
-  return sortiert.find((m) => istStaffel(m.format) && !istWerbeEintrag(m)) ?? sortiert.find((m) => !istWerbeEintrag(m)) ?? sortiert[0]
+  const staffel = (m: T): boolean => istStaffel(m.format) && !istWerbeEintrag(m)
+  const wahl = sortiert.find(staffel) ?? sortiert.find((m) => !istWerbeEintrag(m)) ?? sortiert[0]
+  /* Beiwerk (hängt an einem anderen Teil) vertritt keinen eigenständigen Film, solange keine eigenständige Serie da ist („GREEN DA KA RA × Bakemono no Ko“, 25.12.2026). */
+  if (!wahl?.beiwerk || sortiert.some((m) => staffel(m) && !m.beiwerk)) return wahl
+  return sortiert.find((m) => m.format === 'MOVIE' && !m.beiwerk && !istWerbeEintrag(m)) ?? wahl
 }
 
 /**

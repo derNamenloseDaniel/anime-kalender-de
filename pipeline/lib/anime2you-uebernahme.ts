@@ -20,6 +20,8 @@ import { bandImSatz, bandZusatz, ohneProduktzusatz, volNummer, type OhneProduktz
 import { titelUndUntertitel, untertitelBelegt, weicheNamen } from './anime2you-weicher-name.ts'
 import type { GespeicherterVorschlag } from './anime2you-bestand.ts'
 import { discNummerImZitat } from './disc-termin.ts'
+import { meintTeil, teilbereich, teilZahlen, type Teilbereich } from './anime2you-teil.ts'
+import { mitFolgenbereich } from './folgenbereich-meldung.ts'
 
 /**
  * Höchstens so viele neue Termine je Lauf aus dieser Quelle. Claude liefert im Schnitt 28 belastbare Termine je Woche (Bericht 05.12.2026), der Bestand
@@ -127,10 +129,6 @@ function zuordnenGenau(name: string, tag: string, index: Map<string, Title[]>): 
   return treffer.length === 1 ? treffer[0]! : treffer.length ? 'mehrdeutig' : 'ohneTitel'
 }
 
-/** Staffel-, Season-, Part-, Cour- und Teil-Nummern im Text („2. Staffel“, „Staffel 2“, „Part 2“, „2nd Season“). Vol. und Box sind Ausgaben, keine Teile des Werks. */
-const TEIL_ZAHL = /\b(\d{1,2})\.\s*(?:staffel|season)\b|\b(?:staffel|season|part|cour|teil)\s*0*(\d{1,2})\b|\b(\d{1,2})(?:st|nd|rd|th)\s+season\b|\b(erste|zweite|dritte|vierte|fünfte|sechste|siebte|achte)[nrs]?\s+(?:staffel|season)\b/gi
-const ORDINAL = ['erste', 'zweite', 'dritte', 'vierte', 'fünfte', 'sechste', 'siebte', 'achte']
-const teilZahlen = (s: string): number[] => [...s.matchAll(TEIL_ZAHL)].map((m) => Number(m[1] ?? m[2] ?? m[3] ?? ORDINAL.indexOf(m[4]!.toLowerCase()) + 1))
 /** „Der 28. Film“, „Kinofilm“, „Movie“: ein Film ist ein eigener Titel, nicht die Serie gleichen Namens. */
 const FILM_IM_ZITAT = /\b\d{1,2}\.\s*film\b|\bkinofilm\b|\bmovies?\b|\bfilmbox\b|\bfilme\b|\bfilmkollektion\b|\bkinofilme\b/i
 
@@ -212,7 +210,7 @@ export function uebernahmeAus(e: UebernahmeEingabe): UebernahmeErgebnis {
   const index = nameIndex([...e.titel, ...(e.cartoons ?? [])], e.synonyme ?? new Map())
   const sicht = bestandsSicht(e.vorhanden)
   const neu = new Set<string>()
-  const kandidaten: { v: GespeicherterVorschlag; t: Title; platform: string }[] = []
+  const kandidaten: { v: GespeicherterVorschlag; t: Title; platform: string; bereich?: Teilbereich }[] = []
   /* Neueste Artikel zuerst, dann der frühere Tag: bei gleichem Weg gewinnt der frühere Termin, der spätere (Wiederholung) ist `doppelt`. */
   const geordnet = [...e.vorschlaege].sort((a, b) => b.veroeffentlicht.localeCompare(a.veroeffentlicht) || a.artikelId.localeCompare(b.artikelId) || (a.datum ?? '').localeCompare(b.datum ?? ''))
   /* „gelesen“ zählt die Fälle: ein Vorschlag, der mehrere gleichnamige Titel meint, ist je Titel einer (`faelleJeTitel`). */
@@ -231,7 +229,10 @@ export function uebernahmeAus(e: UebernahmeEingabe): UebernahmeErgebnis {
       verlust(t, t === 'ohneTitel' ? 'Kein Titel im Bestand mit genau diesem Namen (neuer Titel bekommt keinen Termin)' : 'Der Name passt zu mehreren Titeln: keiner wird geraten')
       continue
     }
-    if (!teilPasst(v, t)) {
+    /* Der Titel trägt die Staffel nicht, das Zitat nennt aber ihre Folgen („Folge 284 bis 348“): dann gilt der Bereich (`anime2you-teil.ts`). */
+    const passt = teilPasst(v, t)
+    const bereich = passt ? undefined : teilbereich(v, t, e.titel)
+    if (!passt && !bereich) {
       verlust('ohneTeil', 'Das Zitat nennt eine Staffel oder einen Teil, den der Titel nicht trägt: keiner wird geraten')
       continue
     }
@@ -244,12 +245,12 @@ export function uebernahmeAus(e: UebernahmeEingabe): UebernahmeErgebnis {
       verlust('tvSerie', 'Fernsehserie: Sendetakt nicht belegt, den Weg übernimmt das tv.de-Programm')
       continue
     }
-    const vorher = sicht.jeWeg.get(wegSchluessel(t.id, platform, v.sender ?? undefined)) ?? []
+    const vorher = (sicht.jeWeg.get(wegSchluessel(t.id, platform, v.sender ?? undefined)) ?? []).filter((r) => !bereich || meintTeil(r, bereich, tag))
     const gleichTag = vorher.some((r) => r.schedule.firstEpisodeDate === tag)
     const handAndererTag = platform !== 'disc' && vorher.find((r) => !r.automatisch && r.schedule.firstEpisodeDate !== tag)
     /* Ein Band („Vol. 2“) ist eine Ausgabe: je Band gilt der Tag des neuesten Artikels (er kommt zuerst), der ältere Tag desselben Bands ist überholt. Ohne erkennbaren Band gilt der Tag. */
     const band = platform === 'disc' ? (volNummer(v.titel) ?? bandImSatz(v.zitat)) : undefined
-    const k = `${wegSchluessel(t.id, platform, v.sender ?? undefined)}${platform === 'disc' ? `|${band !== undefined ? `vol${band}` : tag}` : ''}`
+    const k = `${wegSchluessel(t.id, platform, v.sender ?? undefined)}${platform === 'disc' ? `|${band !== undefined ? `vol${band}` : tag}` : ''}${bereich ? `|ab${bereich.von}` : ''}`
     if (gleichTag || sicht.handArtikel.has(`${t.id}|${ohneSchraegstrich(v.quelle)}`) || (platform !== 'disc' && vorher.some((r) => r.automatisch))) {
       zaehle(gezaehlt, 'schonBelegt')
       /* Der neueste Artikel eines Bands ist schon belegt: ein älterer Tag desselben Bands darf nicht an seine Stelle rücken. */
@@ -265,16 +266,17 @@ export function uebernahmeAus(e: UebernahmeEingabe): UebernahmeErgebnis {
       continue
     }
     neu.add(k)
-    kandidaten.push({ v, t, platform })
+    kandidaten.push({ v, t, platform, bereich })
   }
   const releases: Release[] = []
-  for (const [i, { v, t, platform }] of kandidaten.entries()) {
+  for (const [i, { v, t, platform, bereich }] of kandidaten.entries()) {
     if (i >= (e.hoechstens ?? HOECHSTENS_JE_LAUF)) {
       zaehle(gezaehlt, 'riegel')
       verluste.push({ v, grund: 'riegel', text: `Höchstens ${e.hoechstens ?? HOECHSTENS_JE_LAUF} neue Termine je Lauf aus dieser Quelle` })
       continue
     }
-    const r = releaseAus(v, t, platform, v.datum!, e.heute, sicht.slugs)
+    const grund = releaseAus(v, t, platform, v.datum!, e.heute, sicht.slugs)
+    const r = bereich ? { ...mitFolgenbereich(grund, { folgenBereich: bereich }), name: `${grund.name} – ${bereich.wort} ${bereich.teil}` } : grund
     sicht.slugs.add(r.slug)
     releases.push(r)
   }

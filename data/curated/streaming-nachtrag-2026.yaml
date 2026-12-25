@@ -549,7 +549,7 @@
   releaseType: batch
   schedule: { firstEpisodeDate: "2021-02-18", episodeCount: 4 }
   platformUrl: https://www.netflix.com/title/81280998
-  hinweis: "Tag laut aniSearch-Seiten 13343 und 14752 (Verlag Netflix, Inc., deutsche Fassung ab 18.02.2021; Stand aus data/anisearch-eintraege.json, Seiten aus der Cloud nicht abrufbar)."
+  hinweis: "Deutsche Fassung seit dem 18.02.2021 (aniSearch)."
   sources:
     - https://www.anisearch.de/anime/11869
     - https://www.netflix.com/title/81280998

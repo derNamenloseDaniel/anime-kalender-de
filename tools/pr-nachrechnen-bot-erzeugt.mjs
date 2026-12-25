@@ -92,6 +92,7 @@ export const ERZEUGTE_DATEIEN = [
   'motn-messung.md',
   'motn-tonspur.json',
   'motn.json',
+  'netflix-folgen-staffel.json',
   'news-historie.json',
   'pillen-luecken.json',
   'prime-kanal-aussortiert.json',

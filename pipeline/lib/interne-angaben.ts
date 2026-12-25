@@ -5,6 +5,9 @@
  */
 export const PFLEGE = /daniel|zaiser/i
 
+/** Interne Kennungen und Pfade, die in einem Besuchertext (`hinweis`) nie stehen: Repo-Datei, Titel-Kennung, Seitennummer, Arbeitsumgebung (25.12.2026, JoJo-Panel). */
+export const INTERN = /\b(?:data|pipeline|shared|web|tools)\/[\w./-]+\.(?:json|ya?ml|tsx?|mjs|md)\b|\bTitel \d{4,}|\(\d{5,}(?:, ?\d{5,})*\)|\baniSearch-Seiten? \d+|\baus der Cloud\b/
+
 /** Dateien, in denen das Feld `note` (interne Notiz) nie vorkommen darf, auch ohne Namen im Text. */
 const NOTIZ_DATEIEN = /^(releases|woche|woche-kacheln|saison-kopf)\.json$/
 
@@ -36,7 +39,7 @@ const REPO_ADRESSE = 'https://github.com/derNamenloseDaniel/anime-kalender-de/'
 export function interneAngaben(datei: string, wert: unknown, feld = '(wurzel)'): string[] {
   if (feld === 'sources' && typeof wert === 'string' && wert.startsWith(REPO_ADRESSE)) return interneAngaben(datei, wert.slice(REPO_ADRESSE.length), feld)
   if (typeof wert === 'string') {
-    const m = PFLEGE.exec(wert)
+    const m = PFLEGE.exec(wert) ?? (feld === 'hinweis' ? INTERN.exec(wert) : null)
     if (!m || erlaubt(datei, feld)) return []
     const von = Math.max(0, m.index - 30)
     return [`${datei} :: ${feld} :: …${wert.slice(von, m.index + 40)}…`]

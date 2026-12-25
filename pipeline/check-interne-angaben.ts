@@ -52,6 +52,20 @@ pruefe('Zwei Felder in einem Objekt: das zweite schlägt an', interneAngaben('re
 pruefe('Namensfeld der einen Datei ist in der anderen kein Namensfeld', interneAngaben('voices/1.json', [{ note: 'Daniel Fehlow' }]).length === 1 && interneAngaben('sprecher.json', [{ actor: 'Daniel Axt' }]).length === 1)
 pruefe('Ohne Namen, Zahlen, null, leer: kein Treffer', interneAngaben('releases.json', [{ text: 'Netflix, 24 Minuten.', n: 1, x: null }, {}, []]).length === 0)
 
+/* 1b. Kennungen und Pfade im Besuchertext: die drei Anlass-Texte vom 25.12.2026, je ein Muster allein, und was stehen bleiben darf. */
+const hinweisTreffer = (hinweis: string): number => interneAngaben('releases.json', [{ hinweis }]).length
+for (const [name, text] of [
+  ['Titel-Kennungen in Klammern', 'Die Stages 1 bis 3 sind eigene Titel (190327, 210482).'],
+  ['„Titel“ mit Kennung', 'Die Auftaktfolge („1st STAGE“, eigener Titel 190327) lief bereits.'],
+  ['eine Kennung allein in Klammern', 'Eigener Eintrag (190327).'],
+  ['Kennung nach „Titel“, vierstellig', 'Steht beim Titel 1409.'],
+  ['aniSearch-Seitennummer', 'Tag laut aniSearch-Seiten 13343 und 14752.'],
+  ['Pfad einer Repo-Datei', 'Stand aus data/anisearch-eintraege.json.'],
+  ['Arbeitsumgebung', 'Seiten aus der Cloud nicht abrufbar.'],
+] as const) pruefe(`Besuchertext: ${name}`, hinweisTreffer(text) === 1, text)
+pruefe('Besuchertext: Jahre, Datum, Folgenzahlen und Minuten bleiben erlaubt', hinweisTreffer('Folgen 1–1250 (1.250 Minuten); beim Titel von 1982 (1982), seit dem 18.02.2021 (aniSearch).') === 0)
+pruefe('Besuchertext: auch in news.json, nicht in anderen Feldern', interneAngaben('news.json', [{ hinweis: 'Titel 190327' }]).length === 1 && interneAngaben('releases.json', [{ herkunft: 'Aus data/eigene-titel.yaml (Zeile 1)' }]).length === 0)
+
 /* 2. Der Auslieferungsweg: releases.json ohne note, alles andere unverändert, Eingabe nicht verändert. */
 const rel = { titleId: 1, slug: 'r-1', platform: 'netflix', note: ANLASS, sources: ['https://example.org/1'], schedule: { firstEpisodeDate: '2099-01-01' } } as unknown as Release
 const rel2 = { ...rel, slug: 'r-2', note: undefined } as unknown as Release

@@ -165,7 +165,8 @@
   ],
   "tests": [
    "node node_modules/tsx/dist/cli.mjs pipeline/check-abo-feeds.ts"
-  ]
+  ],
+  "gleichwertig": "Der Vorgabewert von icsKopf ist derselbe Name, Anime-Kalender DE."
  },
  {
   "name": "pipeline/bau/14-ics.ts:54 Parameter am Aufrufort entfernt feedPlattformen (1. von 1)",

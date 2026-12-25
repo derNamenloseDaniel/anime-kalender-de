@@ -928,6 +928,7 @@ pipeline/check-suchhinweis-bereich.ts
 pipeline/check-suchhinweis-lauf.ts
 pipeline/check-suchhinweis-namen.ts
 pipeline/check-sw-cache-regeln.ts
+pipeline/check-sw-daten-nachtragen.ts
 pipeline/check-sw-install-spaet.ts
 pipeline/check-synchro-beleg-auswahl.ts
 pipeline/check-synchro-beleg-folgen.ts
@@ -1316,5 +1317,7 @@ pipeline/check-prime-folgentage.ts
 pipeline/check-prime-folgentage-bau.ts
 pipeline/check-adn-ungeklaert.ts
 pipeline/check-anime2you-prime-kanal.ts
+pipeline/check-bestand-verluste.ts
+pipeline/check-wege-gewollt-entfernt.ts
 pipeline/check-abruf-sperre.ts
 pipeline/check-beleg-geprueft.ts

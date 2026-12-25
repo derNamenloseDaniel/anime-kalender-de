@@ -1,4 +1,5 @@
 import type { Release, Title } from '../../shared/types.ts'
+import { titelStaffelNr } from './cr-staffel-nummer.ts'
 
 /** Crunchyroll-Serienkennung → alle Titel, deren Verweis sie trägt (Staffeln teilen sich eine Kennung). */
 export function titelNachSerienId(titles: Title[]): Map<string, Title[]> {
@@ -37,4 +38,31 @@ export function waehleStaffel(kandidaten: Title[] | undefined, releases: Release
   const passend = kandidaten.map((t) => ({ t, start: startVon(t) })).filter((k) => k.start)
   passend.sort((a, b) => b.start!.localeCompare(a.start!))
   return passend[0]?.t ?? kandidaten[0]
+}
+
+/**
+ * **Crunchyroll zählt Folgestaffeln durch** (25.12.2026: Black Clover „Staffel 2“ beginnt bei 171, unser Titel zählt 13 Folgen; Apothekerin S3 bei 49).
+ * Nennt der Katalog die Staffel N ≥ 2 und passen die Nummern nicht in deren Folgenzahl, gehören sie zum Titel dieser Staffel, umgerechnet um die
+ * Folgen der Staffeln davor. `versatz`: Katalognummer = eigene Nummer + Versatz. Fehlt eine Vorstaffel oder ihre Folgenzahl: nichts.
+ * Passen alle Nummern auch in die eigene Folgenzahl (S1 12, S2 24, Nummer 14), sind sie mehrdeutig: umgerechnet wird nur, wenn `katalog` (alle Nummern
+ * dieser Serie und Staffel) die Durchzählung belegt, also eine Nummer über der Folgenzahl und keine bis zum Versatz führt.
+ */
+export function durchgezaehlteStaffel(kandidaten: readonly Title[], staffel: number, nummern: number[], katalog: () => number[] = () => []): { titel: Title; versatz: number } | undefined {
+  if (!(staffel >= 2) || !nummern.length) return undefined
+  const serien = kandidaten.filter((t) => t.format === 'TV' || t.format === 'ONA').map((t) => ({ t, nr: titelStaffelNr(t) ?? 1 }))
+  serien.sort((a, b) => a.nr - b.nr || a.t.id - b.t.id)
+  if (Array.from({ length: staffel }, (_, i) => i + 1).some((nr) => !serien.some((s) => s.nr === nr))) return undefined
+  let versatz = 0
+  for (const { t, nr } of serien) {
+    if (!t.episodes) return undefined
+    if (nr === staffel && nummern.every((n) => n > versatz && n <= versatz + t.episodes!) && zaehltDurch(nummern, katalog, versatz, t.episodes)) return { titel: t, versatz }
+    versatz += t.episodes
+  }
+  return undefined
+}
+
+function zaehltDurch(nummern: number[], katalog: () => number[], versatz: number, folgen: number): boolean {
+  if (nummern.some((n) => n > folgen)) return true
+  const alle = katalog()
+  return alle.some((n) => n > folgen && n <= versatz + folgen) && !alle.some((n) => n <= versatz)
 }

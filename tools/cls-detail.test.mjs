@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { CPU_DROSSEL, DETAIL_ROUTEN, FENSTER, GRENZE_DETAIL, LAEUFE, VERZOEGERUNG, dateiZaehler, detailAusgeben, detailUrteil, verzoegerungFuer } from './cls-detail.mjs'
+import { CPU_DROSSEL, DETAIL_ROUTEN, FENSTER, GRENZE_DETAIL, LAEUFE, VERZOEGERUNG, dateiName, dateiZaehler, detailAusgeben, detailUrteil, verzoegerungFuer } from './cls-detail.mjs'
 import { ROUTEN } from './cls-erstladen.mjs'
 
 // Grenze: der Sprung aus PR 7361 (0,067, im CI-Lighthouse 0,111) muss rot sein, der Rest nach dem Fix (0,0024) grün
@@ -29,6 +29,17 @@ assert.deepEqual(FENSTER, { width: 412, height: 823 })
 assert.equal(CPU_DROSSEL, 4)
 assert.deepEqual(DETAIL_ROUTEN, ['#/datenbank?t=21', '#/datenbank?t=4477'], 'der Titel aus PR 7361 und einer, dessen Kopf sich mit der Reihe ändert')
 assert.deepEqual(ROUTEN.filter((r) => r.startsWith('#/datenbank')), ['#/datenbank', '#/datenbank?sort=titel', '#/datenbank?q=wolf'], 'Vorgabe, Sortierung und Suche')
+
+// Die Prüfsumme des Baus fällt weg, auch mit Bindestrich darin; Datendateien (auch mit acht Zeichen hinter dem Strich) und Paketnamen mit Bindestrich bleiben
+assert.deepEqual(
+  ['assets/MonthView-CB7q9C-T.js', 'assets/i18n-spaet-CzFJNDG7.js', 'data/titles-core.json?v=1', 'data/probe-abcdefgh.json'].map((p) => dateiName(`https://x.invalid/${p}`)),
+  ['MonthView.js', 'i18n-spaet.js', 'titles-core.json', 'probe-abcdefgh.json'],
+)
+{
+  const z = dateiZaehler(['a.json', 'MonthView.js', 'b.json'])
+  z.da('https://x.invalid/assets/MonthView-CB7q9C-T.js')
+  assert.deepEqual(z.fehlt(), ['a.json', 'b.json'], 'genannt wird, was noch fehlt')
+}
 
 // Ende der Messung: erst wenn volle Titel und Reihen da waren, sonst ist der Lauf blind
 {

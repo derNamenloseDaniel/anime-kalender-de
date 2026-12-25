@@ -22,3 +22,5 @@ Teile von `docs/wissen/erweiterung.md` in der Reihenfolge der Quelle (ungefähr 
 - [Laufende Serie ohne frische Messung kommt zurück auf die Prüfliste (24.12.2026)](laufende-serie-ohne-frische-messung-24-12-2026.md)
 - [Amazon-Prüfliste: Meldung schließt den Eintrag nicht (24.12.2026)](amazon-meldung-schliesst-nicht-24-12-2026.md)
 - [Amazon-Prüfliste: alte Meldungen verdecken fällige Seiten (24.12.2026)](amazon-alte-meldungen-verdecken-24-12-2026.md)
+- [Titel, die nur der Live-Stand kennt (25.12.2026)](titel-nur-im-live-stand-25-12-2026.md)
+- [Netflix: Eine Tonspur zählt nur für ihre eigene Folge (25.12.2026)](netflix-tonspur-gehoert-zur-folge-25-12-2026.md)

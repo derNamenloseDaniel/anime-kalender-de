@@ -922,6 +922,8 @@ suzume-crunchyroll-de-2023-11-17 c5940a2432
 sweet-reincarnation-crunchyroll-de-2023-07-03 9edc89c6c9
 sword-art-online-alicization-netflix 7e0788f8dc
 sword-art-online-the-movie-ordinal-scale-crunchyroll-de-2022-06-16 eb8dc35729
+sword-art-online-war-of-underworld-netflix bc2d8fd002
+sword-art-online-war-of-underworld-part-2-netflix a5188b3120
 sword-of-the-demon-hunter-vol1 733b006f05
 sword-of-the-demon-hunter-vol2 2b23d858e7
 tales-of-wedding-rings-crunchyroll-de-2024-01-28 a48fcb6163

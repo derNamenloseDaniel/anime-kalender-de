@@ -11,6 +11,7 @@ import { act, createElement as h } from 'react'
 import { createRoot } from 'react-dom/client'
 import { gruppeVon } from '../shared/synopsis-gruppe.ts'
 import type { Title } from '../shared/types.ts'
+import type { Ruhe } from '../web/src/components/detail/panel-ruhe.ts'
 import { attrappeUhr, ignoriereCss, installiereMiniDom, type MiniKnoten } from '../tools/mini-dom.ts'
 
 let verletzt = 0
@@ -72,7 +73,7 @@ ignoriereCss()
 const { DetailPanel } = await import('../web/src/components/DetailPanel.tsx')
 const { KopfText } = await import('../web/src/components/detail/kopf-text.tsx')
 const { teilnameKommt } = await import('../web/src/components/detail/kopf-platz.tsx')
-const { RUHE_FRIST_MS, ruheKlasse, warteAufRuhe } = await import('../web/src/components/detail/panel-ruhe.ts')
+const { RUHE_FRIST_MS, ruheKlasse, usePanelRuhe, warteAufRuhe } = await import('../web/src/components/detail/panel-ruhe.ts')
 const dom = installiereMiniDom(
   { ...attrappeUhr(), matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }), location: ort, scrollTo() {}, innerWidth: 400, getComputedStyle: () => ({}) } as never,
   () => ({}),
@@ -212,6 +213,43 @@ console.log('\nEchtes Panel: jeder Abschnitt erscheint erst, wenn über ihm nich
   pruefe('echtes Panel: der erste Teil nicht', platzZeilen() === undefined, platzZeilen())
   /* Ein Titel, den der Kalender nicht kennt: Das Verzeichnis läuft schon neben `titles.json`, nicht erst danach (hier ist es längst gemerkt, darum am Quelltext). */
   pruefe('Titel außerhalb des Kalenders: das Folgenverzeichnis wird mit dem Bestand zusammen angefordert', /versucht\.current = titleId\n[^\n]*\n\s+void holeVerzeichnis\(\)\n\s+ladeTitelBestand\(data, titleId\)/.test(readFileSync(new URL('../web/src/components/detail/panel-laden.ts', import.meta.url), 'utf8')))
+  await act(async () => wurzel.unmount())
+}
+
+console.log('\nNeustart im selben Titel: Gezeigtes bleibt stehen')
+{
+  const wurzel = createRoot(dom.wurzel as unknown as Element)
+  const stufen: Ruhe[] = []
+  const stufe = () => stufen.at(-1)
+  const Probe = ({ title, kino }: { title: Title; kino: boolean }) => (stufen.push(usePanelRuhe(title, kino)), null)
+  /* Zwei Titel in zwei Gruppen, deren Handlung nie ankommt: „alles“ gibt es nur über die Frist. */
+  const [A, B] = [900706, 900810].map((id) => ({ id, streams: [], watchLinks: [{ kind: 'stream', name: 'X', url: 'https://example.invalid/' }] }) as unknown as Title)
+  for (const t of [A!, B!]) INHALT[`synopses/${gruppeVon(t.id)}.json`] = {}
+  const uhr = attrappeUhr()
+  const setze = async (title: Title, kino: boolean): Promise<void> => {
+    const [setT, clearT] = [globalThis.setTimeout, globalThis.clearTimeout]
+    await act(async () => {
+      Object.assign(globalThis, { setTimeout: uhr.setTimeout, clearTimeout: uhr.clearTimeout })
+      wurzel.render(h(Probe, { title, kino }))
+    })
+    Object.assign(globalThis, { setTimeout: setT, clearTimeout: clearT })
+    await ruhig()
+  }
+  const frist = async () => {
+    await act(async () => void (await uhr.schiebe(RUHE_FRIST_MS, async (f) => f())))
+  }
+  await setze(A!, false)
+  pruefe('Handlung hängt: nur der Kasten steht', stufe() === 'kasten', stufe())
+  await frist()
+  pruefe('nach der Frist steht alles', stufe() === 'alles', stufe())
+  await setze(A!, true)
+  pruefe('der Kasten fragt jetzt nach dem Kinostart: das Gezeigte verschwindet nicht', stufe() === 'alles', stufe())
+  await setze({ ...A!, watchLinks: [] }, true)
+  pruefe('der Titel verliert seinen Streaming-Weg (Grund wird nachgefragt): das Gezeigte verschwindet nicht', stufe() === 'alles', stufe())
+  await setze(B!, false)
+  pruefe('ein anderer Titel beginnt trotzdem neu und zeigt erst den Kasten', stufe() === 'kasten', stufe())
+  await frist()
+  pruefe('und nach seiner Frist alles', stufe() === 'alles', stufe())
   await act(async () => wurzel.unmount())
 }
 

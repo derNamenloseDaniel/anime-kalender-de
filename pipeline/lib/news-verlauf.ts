@@ -27,6 +27,7 @@ import { addDays } from '../../shared/time.ts'
 import { traegtFestgehaltenesWeiterer } from './news-einfrieren.ts'
 import { verschobeneDiscs } from './news-verschoben.ts'
 import { GRUND_NUR_ORIGINALTON } from '../../shared/news-typen.ts'
+import { istNurUntertitel } from '../../shared/nur-deutsch.ts'
 import type { NewsArt, NewsEintrag, NewsMeldung, PlatformId, Release, Title } from '../../shared/types.ts'
 
 /** Was zuletzt zu einem Termin auf der Nachrichtenseite stand. */
@@ -85,6 +86,9 @@ function ausMeldung(m: DatiertNews, name: (t: Title) => string, wurzel: (t: Titl
     am: m.am,
   }
 }
+
+/** Kennungen, die in diesem Baulauf in einem anderen Termin aufgegangen sind (`bau/doppelter-start.ts`). */
+export const zusammengelegteTermine = new Set<string>()
 
 /** Den Verlauf aus dem zuvor ausgelieferten `news.json` speisen (nur beim ersten Lauf). */
 function seedAusVorherige(
@@ -146,6 +150,11 @@ export function pflegeTerminverlauf({
   const verlauf = (historie.termine ??= {})
   const vergangen = (historie.vergangen ??= {})
   if (!Object.keys(verlauf).length && vorherige.length) seedAusVorherige(vorherige, nachId, verlauf)
+  /* Zusammengelegt ist weder verschoben noch zurückgezogen: Der Start steht unter der anderen Kennung. */
+  for (const release of zusammengelegteTermine) {
+    delete verlauf[release]
+    delete vergangen[release]
+  }
 
   for (const [release, alte] of Object.entries(verlauf)) {
     const neue = jetztProRelease.get(release) ?? []
@@ -167,7 +176,8 @@ export function pflegeTerminverlauf({
     if (verlauf[release]) continue
     verlauf[release] = neue.map((n) => ausMeldung(n, name, wurzel))
   }
-  return verlaufsKette({ vergangen, verlauf, jetztProRelease, nachId, grenze, heute, nurOriginalton, verschoben: verschobeneDiscs(releases ?? []) }).map((m) => traegtFestgehaltenesWeiterer(historie.weiterer, m))
+  const nurOmu = new Set((releases ?? []).filter(istNurUntertitel).map((r) => r.slug))
+  return verlaufsKette({ vergangen, verlauf, jetztProRelease, nachId, grenze, heute, nurOriginalton, nurOmu, kennungen: new Set((releases ?? []).map((r) => r.slug)), verschoben: verschobeneDiscs(releases ?? []) }).map((m) => traegtFestgehaltenesWeiterer(historie.weiterer, m))
 }
 
 /**
@@ -194,6 +204,8 @@ function verlaufsKette({
   grenze,
   heute,
   nurOriginalton,
+  nurOmu,
+  kennungen,
   verschoben,
 }: {
   vergangen: Record<string, TerminVerlauf[]>
@@ -203,6 +215,10 @@ function verlaufsKette({
   grenze: string
   heute: string
   nurOriginalton: ReadonlySet<string>
+  /** Kennungen der Termine, die nur Originalton mit Untertiteln sind. */
+  nurOmu: ReadonlySet<string>
+  /** Kennungen aller Termine dieses Baus. */
+  kennungen: ReadonlySet<string>
   verschoben: ReturnType<typeof verschobeneDiscs>
 }): DatiertNews[] {
   const raus: DatiertNews[] = []
@@ -218,7 +234,9 @@ function verlaufsKette({
         ({ id: alt.titelId, franchiseId: alt.wurzel, titleDe: alt.name, coverImage: alt.cover } as unknown as Title)
       /* Takt-Meldungen sind je Tag eigene Aussagen: eine andere Takt-Meldung löst sie nicht ab. */
       const nachfolger = alt.art === 'takt' ? undefined : (kette.slice(i + 1).find((k) => k.art === alt.art) ?? aktuell.find((n) => n.art === alt.art))
-      if (!nachfolger && geltend.has(terminAussage(alt.titelId, alt.platform, alt.art, alt.datum))) continue
+      /* „Nachgereicht“ unter einer Kennung, die es nicht mehr gibt, zählt wie ihr Termin: Die neue Ankündigung nennt den Tag (Black Clover). */
+      const art = alt.art === 'nachgereicht' && !kennungen.has(release) ? 'angekuendigt' : alt.art
+      if (!nachfolger && geltend.has(terminAussage(alt.titelId, alt.platform, art, alt.datum))) continue
       const umgezogen = !nachfolger && alt.platform === 'disc' && istTermin(alt.art) ? verschoben(alt.titelId, tag(alt.datum)) : undefined
       const ersetzt = nachfolger ? { datum: nachfolger.datum, release, quelle: nachfolger.quelle } : umgezogen
       raus.push({
@@ -234,7 +252,7 @@ function verlaufsKette({
         titel,
         schluessel: `verlauf:${release}:${alt.art}:${tag(alt.datum)}:${i}`,
         ersetzt,
-        zurueckgezogen: ersetzt ? undefined : { grund: nurOriginalton.has(alt.quelle ?? '') ? GRUND_NUR_ORIGINALTON : 'Der Termin wurde zurückgezogen.' },
+        zurueckgezogen: ersetzt ? undefined : { grund: nurOmu.has(release) || nurOriginalton.has(alt.quelle ?? '') ? GRUND_NUR_ORIGINALTON : 'Der Termin wurde zurückgezogen.' },
       })
     }
   }

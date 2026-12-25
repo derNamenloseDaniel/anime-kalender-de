@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react'
 import { planeAnmeldung } from './sw-anmeldung.ts'
+import { meldeGeladeneDaten } from './sw-daten.ts'
 import { installStellen, KOPF_KNOPF_AB_BREIT_PX, KOPF_KNOPF_AB_PX, KOPF_KNOPF_BIS_PX, type MenueInstall } from './install-stellen.ts'
 
 /**
@@ -161,6 +162,12 @@ export function rememberInstallDialog(): void {
  */
 export function registerServiceWorker(): void {
   if (!('serviceWorker' in navigator)) return
+  try {
+    // Vor der Anmeldung: Was die Seite bis zur Übernahme lädt, trägt der Worker nach.
+    meldeGeladeneDaten(navigator.serviceWorker, PerformanceObserver, location.origin)
+  } catch {
+    // Ohne PerformanceObserver: offline erst ab dem zweiten Besuch.
+  }
   planeAnmeldung(window, () => {
     navigator.serviceWorker.register('/sw.js').catch(() => {
       // Ohne Service Worker läuft alles weiter, nur eben nicht offline.

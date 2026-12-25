@@ -1,0 +1,129 @@
+[
+  { "name": "Kontrolle unmutiert", "aenderungen": [] },
+  {
+    "name": "Bau: Wikipedia-Titel nicht angeschlossen (alter Stand)",
+    "datei": "pipeline/bau/folgen-dateien.ts",
+    "suche": "const { folgen: f, ergaenzt } = mitWikiTiteln(fremd, wikiFolgen, t.episodes, heute)",
+    "ersetze": "const { folgen: f, ergaenzt } = { folgen: fremd, ergaenzt: false }",
+    "tests": ["npx tsx pipeline/check-folgentitel-wikipedia.ts"]
+  },
+  {
+    "name": "Bau: Quellenangabe fehlt",
+    "datei": "pipeline/bau/folgen-dateien.ts",
+    "suche": "...(ergaenzt ? { wp:",
+    "ersetze": "...(!ergaenzt ? { wp:",
+    "tests": ["npx tsx pipeline/check-folgentitel-wikipedia.ts"]
+  },
+  {
+    "name": "Panel: Quellenzeile fehlt",
+    "datei": "web/src/components/detail/folgen-bereich.tsx",
+    "suche": "{liste?.wp && (",
+    "ersetze": "{false && liste?.wp && (",
+    "tests": ["npx tsx pipeline/check-folgentitel-wikipedia.ts"]
+  },
+  {
+    "name": "Ausstrahlung: morgen zählt",
+    "datei": "pipeline/bau/folgentitel-wikipedia.ts",
+    "suche": "w.ead && w.ead <= heute",
+    "ersetze": "w.ead",
+    "tests": ["npx tsx pipeline/check-folgentitel-wikipedia.ts"]
+  },
+  {
+    "name": "Ausstrahlung: heute zählt nicht",
+    "datei": "pipeline/bau/folgentitel-wikipedia.ts",
+    "suche": "w.ead <= heute",
+    "ersetze": "w.ead < heute",
+    "tests": ["npx tsx pipeline/check-folgentitel-wikipedia.ts"]
+  },
+  {
+    "name": "Gedankenstrich gilt als Titel",
+    "datei": "pipeline/bau/folgentitel-wikipedia.ts",
+    "suche": "w.dt && /\\p{L}/u.test(w.dt) &&",
+    "ersetze": "w.dt &&",
+    "tests": ["npx tsx pipeline/check-folgentitel-wikipedia.ts"]
+  },
+  {
+    "name": "Platzhalter gilt als Titel",
+    "datei": "pipeline/bau/folgentitel-wikipedia.ts",
+    "suche": "!istPlatzhalter(w.dt) &&",
+    "ersetze": "",
+    "tests": ["npx tsx pipeline/check-folgentitel-wikipedia.ts"]
+  },
+  {
+    "name": "Gegenprobe entfällt",
+    "datei": "pipeline/bau/folgentitel-wikipedia.ts",
+    "suche": "if (!nummernBelegt(f, je)) return { folgen: f, ergaenzt: false }",
+    "ersetze": "",
+    "tests": ["npx tsx pipeline/check-folgentitel-wikipedia.ts"]
+  },
+  {
+    "name": "Gegenprobe: 2 gleiche genügen",
+    "datei": "pipeline/bau/folgentitel-wikipedia.ts",
+    "suche": "const MIN_GLEICH = 3",
+    "ersetze": "const MIN_GLEICH = 2",
+    "tests": ["npx tsx pipeline/check-folgentitel-wikipedia.ts"]
+  },
+  {
+    "name": "Gegenprobe: 4 gleiche nötig",
+    "datei": "pipeline/bau/folgentitel-wikipedia.ts",
+    "suche": "const MIN_GLEICH = 3",
+    "ersetze": "const MIN_GLEICH = 4",
+    "tests": ["npx tsx pipeline/check-folgentitel-wikipedia.ts"]
+  },
+  {
+    "name": "Gegenprobe: 4 gegen 1 genügt",
+    "datei": "pipeline/bau/folgentitel-wikipedia.ts",
+    "suche": "gleich > 4 * ungleich",
+    "ersetze": "gleich >= 4 * ungleich",
+    "tests": ["npx tsx pipeline/check-folgentitel-wikipedia.ts"]
+  },
+  {
+    "name": "Gegenprobe: Schreibweise wörtlich",
+    "datei": "pipeline/bau/folgentitel-wikipedia.ts",
+    "suche": "vergleichsform(x.de) === vergleichsform(w.dt)",
+    "ersetze": "x.de === w.dt",
+    "tests": ["npx tsx pipeline/check-folgentitel-wikipedia.ts"]
+  },
+  {
+    "name": "vorhandener Titel wird überschrieben",
+    "datei": "pipeline/bau/folgentitel-wikipedia.ts",
+    "suche": "if (x.de || !w) return x",
+    "ersetze": "if (!w) return x",
+    "tests": ["npx tsx pipeline/check-folgentitel-wikipedia.ts"]
+  },
+  {
+    "name": "Merker: Füllen zählt nicht",
+    "datei": "pipeline/bau/folgentitel-wikipedia.ts",
+    "suche": "    ergaenzt = true\n    return { ...x, de: w.dt }",
+    "ersetze": "    return { ...x, de: w.dt }",
+    "tests": ["npx tsx pipeline/check-folgentitel-wikipedia.ts"]
+  },
+  {
+    "name": "Merker: Anhängen zählt nicht",
+    "datei": "pipeline/bau/folgentitel-wikipedia.ts",
+    "suche": "    ergaenzt = true\n    folgen.push",
+    "ersetze": "    folgen.push",
+    "tests": ["npx tsx pipeline/check-folgentitel-wikipedia.ts"]
+  },
+  {
+    "name": "Anhängen ohne Grenze der Folgenzahl",
+    "datei": "pipeline/bau/folgentitel-wikipedia.ts",
+    "suche": "nr <= (folgenzahl ?? 0)",
+    "ersetze": "nr <= 999",
+    "tests": ["npx tsx pipeline/check-folgentitel-wikipedia.ts"]
+  },
+  {
+    "name": "Anhängen: letzte Folge fehlt",
+    "datei": "pipeline/bau/folgentitel-wikipedia.ts",
+    "suche": "nr <= (folgenzahl ?? 0)",
+    "ersetze": "nr < (folgenzahl ?? 0)",
+    "tests": ["npx tsx pipeline/check-folgentitel-wikipedia.ts"]
+  },
+  {
+    "name": "Anhängen überspringt Lücken",
+    "datei": "pipeline/bau/folgentitel-wikipedia.ts",
+    "suche": "if (!w) break",
+    "ersetze": "if (!w) continue",
+    "tests": ["npx tsx pipeline/check-folgentitel-wikipedia.ts"]
+  }
+]

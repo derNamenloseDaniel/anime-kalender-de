@@ -37,6 +37,8 @@ interface Liste {
   c?: CoursFakt
   /** TOGGO-Seite je Staffel: `[Staffelnummer, Adresse]`. */
   tg?: [number, string][]
+  /** Wikipedia-Episodenliste `[Seite, Adresse]`, wenn Folgentitel von dort stammen (CC BY-SA verlangt die Nennung). */
+  wp?: [string, string]
 }
 
 const PAKET = 50
@@ -241,6 +243,14 @@ function FolgenListe({ liste, sichtbar, ohneTitel, nurSerienbeleg, deutsch, ersc
           {deutsch(nr) ? <DeFlagge /> : erschienen !== undefined && nr > erschienen ? <NochNichtErschienen /> : <FolgeOhneFlagge hinweis={liste?.h?.find(([n]) => n === nr)?.[1]} gibtDeutsche={Boolean(liste?.de.length)} />}
         </li>
       ))}
+      {liste?.wp && (
+        <li className="pt-1 text-t5 text-ak-leise">
+          Titel auch aus{' '}
+          <a href={liste.wp[1]} target="_blank" rel="noreferrer noopener" className="underline hover:text-ak-text">
+            Wikipedia („{liste.wp[0]}“)
+          </a>
+        </li>
+      )}
     </ul>
   )
 }

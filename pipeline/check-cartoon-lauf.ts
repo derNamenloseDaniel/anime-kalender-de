@@ -10,6 +10,8 @@ import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { spawnSync } from 'node:child_process'
 import { alsTitel, type CartoonEintrag } from './lib/cartoons.ts'
+import { tmdbNamen, type Uebersetzung } from './lib/cartoon-namen.ts'
+import { ohneDoppelteSerie } from './lib/cartoon-aufnahme.ts'
 import { eigeneNamen } from '../web/src/lib/eigene-namen.ts'
 import { normalize } from '../web/src/lib/search.ts'
 
@@ -86,4 +88,15 @@ try {
 } finally {
   rmSync(wurzel, { recursive: true, force: true })
 }
+/* Randfälle der beiden Regeln direkt: Rang der englischen Fassungen, keine Antwort, Gleichstände. */
+const en = (land: string, name: string): Uebersetzung => ({ iso_639_1: 'en', iso_3166_1: land, data: { name } })
+const nameAus = async (u: Uebersetzung[] | null) => tmdbNamen({ id: 1, name: 'Фиксики', original_name: 'Фиксики' }, async () => u)
+pruefe('englisch: US vor GB vor den übrigen', (await nameAus([en('AU', 'au'), en('GB', 'gb'), en('US', 'us')])).titleEn === 'us' && (await nameAus([en('AU', 'au'), en('GB', 'gb')])).titleEn === 'gb')
+pruefe('keine Antwort: kein Originalname-Vermerk, der nächste Lauf fragt wieder', (await nameAus(null)).titleNative === undefined, await nameAus(null))
+const serie = (tmdbId: number, o: Partial<CartoonEintrag> = {}) => ({ tmdbId, titleEn: 'Bautrupp', start: '2023-02-03', studios: ['A'], anbieterDe: [], ...o }) as unknown as CartoonEintrag
+const bleibt = (...e: CartoonEintrag[]) => ohneDoppelteSerie(e).map((x) => x.tmdbId).join()
+pruefe('doppelt: ADN-Kennung vor Stimmen', bleibt(serie(1, { stimmen: 9 }), serie(2, { adnId: 7 })) === '2', bleibt(serie(1, { stimmen: 9 }), serie(2, { adnId: 7 })))
+pruefe('doppelt: ohne Stimmen entscheiden die Folgen, dann die ältere Kennung', bleibt(serie(1, { episodes: 3 }), serie(2, { episodes: 9 })) === '2' && bleibt(serie(5), serie(4)) === '4')
+pruefe('doppelt: ein bloßes Jahr als Start reicht nicht', bleibt(serie(1, { start: '2023' }), serie(2, { start: '2023' })) === '1,2')
+
 if (fehler) process.exit(1)

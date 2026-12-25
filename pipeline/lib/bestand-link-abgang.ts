@@ -12,7 +12,7 @@ import { andererBesitzer } from './bestand-betroffen.ts'
 import { adressGleich, adressKern, dubKey, type DubCheck } from './dub-confirmed.ts'
 import { handStichtGegenLink, istTot, juengsteJeKern, type LinkBefund } from './link-befund.ts'
 
-type MitStreams = Pick<Title, 'id' | 'titleDe' | 'titleEn' | 'titleRomaji' | 'streams'>
+export type MitStreams = Pick<Title, 'id' | 'titleDe' | 'titleEn' | 'titleRomaji' | 'streams'>
 
 
 /** Handseite der Regel: Belege aus `dub-confirmed.yaml` und der Weg-Stempel aus `verweise-von-hand.yaml` (Adresskern → belegtAm). */
@@ -22,11 +22,18 @@ export interface HandStand {
 }
 
 /** Der jüngste Beleg mit Aussage (`dub` oder `available`) für genau diese Adresse; der Bau wählt über `belegFuer` ebenso den jüngsten. */
-function handBelegFuer(belege: readonly DubCheck[], titelId: number, platform: string, url: string): DubCheck | undefined {
+export function handBelegFuer(belege: readonly DubCheck[], titelId: number, platform: string, url: string): DubCheck | undefined {
   const passend = belege.filter(
     (b) => dubKey(b.anilistId, b.platform) === dubKey(titelId, platform) && (typeof b.dub === 'boolean' || b.available === false) && b.url && adressGleich(b.url, url),
   )
   return passend.sort((a, b) => String(b.checkedAt ?? '').localeCompare(String(a.checkedAt ?? '')))[0]
+}
+
+/** Der jüngste Linkbefund der Seite und ob eine jüngere Handprüfung ihn sticht; `tot` heißt: Die Linkprüfung hat diesen Weg vorgesehen entfernt. */
+export function linkLage(jeKern: ReadonlyMap<string, LinkBefund>, hand: HandStand, titelId: number, platform: string, url: string): { b: LinkBefund | undefined; sticht: boolean; tot: boolean } {
+  const b = jeKern.get(adressKern(url))
+  const sticht = handStichtGegenLink(handBelegFuer(hand.belege, titelId, platform, url), String(b?.geprueftAm ?? ''), url, hand.vonHandBelegtAm)
+  return { b, sticht, tot: istTot(b?.status) && !sticht }
 }
 
 export function linkAbgaenge(
@@ -41,8 +48,7 @@ export function linkAbgaenge(
   for (const t of vorher) {
     for (const s of t.streams ?? []) {
       if (s.dub !== true || neu.get(t.id)?.has(adressKern(s.url))) continue
-      const b = jeKern.get(adressKern(s.url))
-      const sticht = handStichtGegenLink(handBelegFuer(hand.belege, t.id, s.platform, s.url), String(b?.geprueftAm ?? ''), s.url, hand.vonHandBelegtAm)
+      const { b, sticht, tot } = linkLage(jeKern, hand, t.id, s.platform, s.url)
       const eintrag: LinkAbgang = {
         anbieter: s.platform,
         text: `${anzeigeName(t)} (${t.id}): ${s.url}`,
@@ -50,11 +56,11 @@ export function linkAbgaenge(
       }
       /* Ein toter Link erklärt zuerst (Rangfolge wie vor der Verschiebung); sonst: hängt der Weg jetzt an einem anderen Titel? */
       const neuer = andererBesitzer(jetzt, s.platform, s.url, t.id)
-      if (neuer && (sticht || !istTot(b?.status))) {
+      if (neuer && !tot) {
         aus.verschoben.push({ ...eintrag, text: `${eintrag.text} → ${anzeigeName(neuer)} (${neuer.id})` })
         continue
       }
-      if (istTot(b?.status) && !sticht) aus.begruendet.push(eintrag)
+      if (tot) aus.begruendet.push(eintrag)
       else aus.unerklaert.push(eintrag)
     }
   }
@@ -63,8 +69,13 @@ export function linkAbgaenge(
 
 /** Der Hauptbestand eines Commits samt Streams; ohne Git oder Datei leer (dann erklärt die Wache nichts). */
 export function bestandAusCommit(wurzel: string, stand = 'HEAD'): MitStreams[] {
+  return bestandAusObjekt(wurzel, `${stand}:public/data/titles.json`)
+}
+
+/** Wie `bestandAusCommit`, für jeden Git-Verweis auf eine Titeldatei (auch die Prüfsumme ihres Inhalts). */
+export function bestandAusObjekt(wurzel: string, objekt: string): MitStreams[] {
   try {
-    const text = execFileSync('git', ['show', `${stand}:public/data/titles.json`], {
+    const text = execFileSync('git', ['show', objekt], {
       cwd: wurzel,
       encoding: 'utf8',
       maxBuffer: 256 * 1024 * 1024,

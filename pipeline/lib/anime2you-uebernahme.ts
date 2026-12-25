@@ -20,6 +20,7 @@ import { bandImSatz, bandZusatz, ohneProduktzusatz, volNummer, type OhneProduktz
 import { titelUndUntertitel, untertitelBelegt, weicheNamen } from './anime2you-weicher-name.ts'
 import type { GespeicherterVorschlag } from './anime2you-bestand.ts'
 import { discNummerImZitat } from './disc-termin.ts'
+import { teilZahlen } from './anime2you-teil.ts'
 
 /**
  * Höchstens so viele neue Termine je Lauf aus dieser Quelle. Claude liefert im Schnitt 28 belastbare Termine je Woche (Bericht 05.12.2026), der Bestand
@@ -127,10 +128,6 @@ function zuordnenGenau(name: string, tag: string, index: Map<string, Title[]>): 
   return treffer.length === 1 ? treffer[0]! : treffer.length ? 'mehrdeutig' : 'ohneTitel'
 }
 
-/** Staffel-, Season-, Part-, Cour- und Teil-Nummern im Text („2. Staffel“, „Staffel 2“, „Part 2“, „2nd Season“). Vol. und Box sind Ausgaben, keine Teile des Werks. */
-const TEIL_ZAHL = /\b(\d{1,2})\.\s*(?:staffel|season)\b|\b(?:staffel|season|part|cour|teil)\s*0*(\d{1,2})\b|\b(\d{1,2})(?:st|nd|rd|th)\s+season\b|\b(erste|zweite|dritte|vierte|fünfte|sechste|siebte|achte)[nrs]?\s+(?:staffel|season)\b/gi
-const ORDINAL = ['erste', 'zweite', 'dritte', 'vierte', 'fünfte', 'sechste', 'siebte', 'achte']
-const teilZahlen = (s: string): number[] => [...s.matchAll(TEIL_ZAHL)].map((m) => Number(m[1] ?? m[2] ?? m[3] ?? ORDINAL.indexOf(m[4]!.toLowerCase()) + 1))
 /** „Der 28. Film“, „Kinofilm“, „Movie“: ein Film ist ein eigener Titel, nicht die Serie gleichen Namens. */
 const FILM_IM_ZITAT = /\b\d{1,2}\.\s*film\b|\bkinofilm\b|\bmovies?\b|\bfilmbox\b|\bfilme\b|\bfilmkollektion\b|\bkinofilme\b/i
 

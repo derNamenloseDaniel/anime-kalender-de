@@ -3,7 +3,12 @@
  * Am 23.12.2026 trugen 16 von 49 durchgestrichenen Meldungen den Vermerk, obwohl derselbe Termin unter neuer Kennung danebenstand (Heidi, RTL+).
  */
 import { pflegeTerminverlauf, type DatiertNews, type TerminVerlauf } from './lib/news-verlauf.ts'
-import type { NewsArt, PlatformId, Title } from '../shared/types.ts'
+import { baueNews, type NewsHistorie } from './lib/news.ts'
+import { GRUND_NUR_ORIGINALTON } from '../shared/news-typen.ts'
+import type { NewsArt, PlatformId, Release, Title } from '../shared/types.ts'
+import { festeUhr } from '../tools/feste-uhr.ts'
+
+festeUhr('2026-12-23T12:00:00Z')
 
 let fehler = 0
 function pruefe(name: string, bedingung: boolean, gefunden?: unknown) {
@@ -85,5 +90,26 @@ const verschoben = lauf(
   [neu('disc-vol1', 900021, 'disc', 'disc', '2026-12-18'), neu('disc-vol2', 900021, 'disc', 'disc', '2026-12-04')],
 )
 pruefe('verschoben bleibt „ersetzt“, auch wenn der alte Tag anderswo steht', verschoben.get('disc-vol1') === 'ersetzt', [...verschoben])
+
+/* Termine nur mit Untertiteln (25.12.2026, Detektiv Conan): keine neue Meldung, die alten sichtbar zurückgenommen. Durch `baueNews`, mehrere Bauten. */
+const omuTermin = (slug: string, titleId: number, datum: string, sprache?: 'omu') =>
+  ({ slug, titleId, platform: 'crunchyroll', releaseType: 'weekly', sources: [`https://www.anime2you.de/news/${titleId}/`], schedule: { firstEpisodeDate: datum }, ...(sprache ? { sprache } : {}) }) as unknown as Release
+const bestand = [900031, 900032, 900033].map((id) => ({ id, slug: `t-${id}`, titleDe: `T${id}`, streams: [], keywords: [], genres: [] }) as unknown as Title)
+const termine = (omu?: 'omu') => [omuTermin('omu-a', 900031, '2026-11-12', omu), omuTermin('omu-b', 900032, '2026-12-09', omu), omuTermin('deutsch', 900033, '2026-12-09')]
+const bau = (releases: Release[], historie: NewsHistorie) =>
+  baueNews(bestand, releases, [], [], historie, [], [], new Set(), [], []).flatMap((e) => e.meldungen.map((m) => ({ am: e.am, m })))
+const vermerkVon = (liste: ReturnType<typeof bau>) => liste.map(({ am, m }) => `${m.release} ${am} ${m.zurueckgezogen?.grund ?? 'gilt'}`).sort()
+
+const frisch = vermerkVon(bau(termine('omu'), { zuerst: {} }))
+pruefe('OmU-Termine geben keine neue Meldung, der deutsche Termin schon', frisch.length === 1 && frisch[0] === 'deutsch 2026-12-09 gilt', frisch)
+const gedaechtnis: NewsHistorie = { zuerst: {} }
+pruefe('Ausgangslage: als deutsch geführt stehen drei Ankündigungen', bau(termine(), gedaechtnis).length === 3)
+const zurueck = vermerkVon(bau(termine('omu'), gedaechtnis))
+pruefe(
+  'alte OmU-Ankündigungen: zurückgezogen (nur Originalton), Tag der Meldung bleibt',
+  JSON.stringify(zurueck) === JSON.stringify(['deutsch 2026-12-09 gilt', `omu-a 2026-11-12 ${GRUND_NUR_ORIGINALTON}`, `omu-b 2026-12-09 ${GRUND_NUR_ORIGINALTON}`]),
+  zurueck,
+)
+pruefe('dritter Bau: dieselbe Ausgabe', JSON.stringify(vermerkVon(bau(termine('omu'), gedaechtnis))) === JSON.stringify(zurueck))
 
 if (fehler) process.exit(1)

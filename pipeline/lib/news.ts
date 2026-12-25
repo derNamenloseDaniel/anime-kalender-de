@@ -35,6 +35,7 @@ import { hostVon, istApiAdresse } from '../../shared/quelle.ts'
 import { adnApiBeleg } from './beleg-api.ts'
 import { belegZumTermin, vorneweg } from './news-beleg-termin.ts'
 import { geerbteWege } from '../../shared/kanal-anbieter.ts'
+import { istNurUntertitel } from '../../shared/nur-deutsch.ts'
 import { ohneDoppelteFolgen, verspaetungsMeldungen } from './news-verspaetung.ts'
 import { omuMeldungen, terminSprachWort } from './news-omu.ts'
 import { synchroOhneTagMeldungen } from './news-synchro-ohne-tag.ts'
@@ -186,8 +187,8 @@ function terminMeldungen(
   for (const r of releases) {
     const t = nachId.get(r.titleId)
     if (!t) continue
-    /* Ein widerlegter, behaupteter deutscher Termin wird zurückgezogen, nicht erneut angekündigt (02.10.2026). */
-    if (r.widerlegt?.gemeldet) continue
+    /* Ein widerlegter, behaupteter deutscher Termin wird zurückgezogen, nicht erneut angekündigt (02.10.2026). Ein Termin nur mit Untertiteln ist keine Meldung. */
+    if (r.widerlegt?.gemeldet || istNurUntertitel(r)) continue
     const quelle = quelleVonRelease(r)
     const datum = r.schedule?.firstEpisodeDate
     /* Die Folgen nach einem rückwirkend eingetragenen Start stehen schon in dessen Meldung. */

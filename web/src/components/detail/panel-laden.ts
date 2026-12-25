@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { DiscAusgabe, FranchiseMember } from '@shared/types.ts'
+import { holeVerzeichnis } from './folgen-bereich.tsx'
 import { ladeTitelBestand, loadDiscAusgaben, loadFranchises, type Dataset } from '../../lib/data.ts'
 
 /** Die Disc-Ausgaben des Titels; beim Titelwechsel zuerst leer, eine verspätete Antwort des alten Titels zählt nicht. */
@@ -33,6 +34,8 @@ export function useTitelNachladen(data: Dataset, titleId: number): boolean {
   useEffect(() => {
     if (data.titleById.has(titleId) || versucht.current === titleId) return
     versucht.current = titleId
+    /* Klein und gleich danach gebraucht: Ohne es wartete die Handlung nach dem Titel noch auf diese eine Datei (`panel-ruhe.ts`). */
+    void holeVerzeichnis()
     ladeTitelBestand(data, titleId)
       .catch(() => {})
       .finally(() => setFertigId(titleId))

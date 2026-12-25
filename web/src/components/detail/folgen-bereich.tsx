@@ -41,7 +41,8 @@ interface Liste {
 
 const PAKET = 50
 let verzeichnis: Promise<Set<number>> | undefined
-const holeVerzeichnis = (): Promise<Set<number>> => (verzeichnis ??= loadJson<number[]>('folgen/index.json').then((l) => new Set(l)).catch(() => new Set<number>()))
+/** Danach steht fest, ob der Kasten die Folgenkarte zeigt (`panel-ruhe.ts`). */
+export const holeVerzeichnis = (): Promise<Set<number>> => (verzeichnis ??= loadJson<number[]>('folgen/index.json').then((l) => new Set(l)).catch(() => new Set<number>()))
 /** Ein Abruf je Titel: Folgenkasten und Anbieterzeilen (Staffelgrenzen) lesen dieselbe Datei. */
 const holeListe = (titleId: number): Promise<Liste> => gemerkt(`folgen/${titleId}`, () => loadJson<Liste>(`folgen/${titleId}.json`))
 

@@ -84,7 +84,7 @@ const alle = (k: MiniKnoten): MiniKnoten[] => [k, ...k.childNodes.flatMap(alle)]
 const eingabe = () => alle(dom.wurzel).find((k) => k.localName === 'input') as (MiniKnoten & { value?: string; checked?: boolean }) | undefined
 const data = { events: [], releasesByTitle: new Map(), titleById: new Map() } as never
 const oeffne = (id: number, format: string, antwort: Antwort, favoriten = [900201, 900202, 900203]) =>
-  act(async () => wurzel.render(h(UnterDerAntwort, { data, title: { id, format, episodes: format === 'MOVIE' ? 1 : 24, streams: [{ platform: 'crunchyroll', dub: true }] } as never, antwort, favorites: new Set(favoriten), handlung: null, reihe: null })))
+  act(async () => wurzel.render(h(UnterDerAntwort, { data, title: { id, format, episodes: format === 'MOVIE' ? 1 : 24, streams: [{ platform: 'crunchyroll', dub: true }] } as never, antwort, favorites: new Set(favoriten), handlung: null, reihe: null, ruhe: 'alles' })))
 const fertig24: Antwort = { art: 'fertig', raus: 24, gesamt: 24 }
 await oeffne(900201, 'TV', fertig24)
 assert.equal(String(eingabe()?.value), '7', 'Titel 1 zeigt seinen Stand')

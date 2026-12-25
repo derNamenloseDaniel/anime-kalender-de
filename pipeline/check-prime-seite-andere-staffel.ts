@@ -62,6 +62,11 @@ const netflix = { ...titel(900070, 900070, 2), streams: [{ platform: 'netflix', 
 assert.deepEqual(funde([netflix, titel(900071, 900070, 13)], [beleg(900070, 'B0NETZ0013', 13)]), [], 'anderer Anbieter')
 assert.deepEqual(funde([titel(900080, 900080, 24, 'B0WENIG012'), titel(900081, 900080, 12)], [beleg(900080, 'B0WENIG012', 12)]), [], 'weniger Folgen')
 assert.deepEqual(geteilteMitWiderspruch([titel(900090, 900090, 2, 'B0ZWEIREIH'), titel(900091, 900091, 13, 'B0ZWEIREIH')], [beleg(900090, 'B0ZWEIREIH', 13)]), [], 'zwei Reihen zählen nicht als Staffeln')
+assert.deepEqual(geteilteMitWiderspruch([titel(900092, 900092, 2, 'B0ZWEIREI2'), titel(900093, 900093, 24, 'B0ZWEIREI2')], [beleg(900092, 'B0ZWEIREI2', 13)]), [], 'fremde Reihen auch ohne passende Summe')
+assert.deepEqual(geteilteMitWiderspruch([titel(900030, 900030, 12, 'B0SAMMEL22'), titel(900031, 900030, 10, 'B0SAMMEL22')], [beleg(900030, 'B0SAMMEL22', 22)]), [], 'Sammelseite auch nicht in der Zählung')
+/* Eine geteilte Seite macht keinen Titel „voll“: 11 + 13 sind nur dann seine 24, wenn die 13er-Seite ihm allein gehört. */
+const fremdHalb = [titel(900095, 900095, 24, 'B0ELF00011', 'B0DREIZEHN'), titel(900096, 900095, 13, 'B0DREIZEHN'), titel(900097, 900095, 11, 'B0ELF00011')]
+assert.deepEqual(funde(fremdHalb, [beleg(900095, 'B0ELF00011', 11), beleg(900096, 'B0DREIZEHN', 13)]), ['900095 B0ELF00011 11/24 eher 900097', '900095 B0DREIZEHN 13/24 eher 900096'])
 
 /* Die jüngste Messung zählt, gleich in welcher Reihenfolge. */
 const zwei = [beleg(1, 'B0MESSUNG1', 13, '2026-10-13'), beleg(1, 'B0MESSUNG1', 5, '2026-09-28')]

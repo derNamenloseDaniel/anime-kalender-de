@@ -1,0 +1,162 @@
+/**
+ * **Westliche Animationsfilme auf die Seite** (Daniel, 25.12.2026): aus `data/animationsfilme.json` wird `public/data/animationsfilme.json`
+ * (Titel ohne Beschreibung), `film-texte/<n>.json` (Beschreibungen, nachgeladen) und je angekündigtem deutschen Kinostart ein Termin.
+ * Die Regel, was als Titel zählt, steht in `lib/animationsfilm.ts`.
+ */
+import { mkdirSync } from 'node:fs'
+import { hinweisDeutsch, verworfenWeil } from '../lib/animationsfilm.ts'
+import { animeFilmIndex, type AnimeFilme } from '../lib/animationsfilm-zwilling.ts'
+import { FILM_DATEI, type FilmRoh } from '../lib/animationsfilm-roh.ts'
+import { plattformVon, tonAnbieterNamen } from '../lib/cartoons.ts'
+import { loadDubChecks, type DubCheck } from '../lib/dub-confirmed.ts'
+import { log, readJson, slugify, warn, writeJson } from '../lib/util.ts'
+import { filmTextGruppe, FILM_TEXT_GRUPPEN } from '../../shared/film-kennung.ts'
+import { cartoonMitSynchroBeleg } from '../../shared/teilen.ts'
+import { istSuchadresse } from '../../shared/pillen-ziel.ts'
+import { todayIso } from '../../shared/time.ts'
+import type { PlatformId, Release, StreamLink, Title } from '../../shared/types.ts'
+import { PHYSISCHE_SHOPS } from './11-2-2-wege-ohne-weg.ts'
+import { wendeCartoonBelegeAn } from './cartoon-belege.ts'
+import { ergaenzeCartoonJwWege } from './cartoon-jw-wege.ts'
+import { OUT } from './grundlagen.ts'
+
+export const FILME_AUSGABE = 'animationsfilme.json'
+
+/** Ab diesem Tag angekündigte Kinostarts werden Termine; ältere führt der Kalender nicht rückwirkend ein. */
+export const KINOTERMINE_AB = '2026-12-25'
+
+/** TMDB trägt für „irgendwann in dem Jahr“ den ersten oder letzten Tag ein. */
+const PLATZHALTER = /-(01-01|12-31)$/
+
+export const kinostartVon = (f: FilmRoh): string | undefined => [...(f.kinoDe ?? [])].sort().find((d) => d >= KINOTERMINE_AB && !PLATZHALTER.test(d))
+
+const originalDeutsch = (f: FilmRoh): boolean => f.sprache === 'de'
+
+/** Anbieter laut TMDB; die Adresse nur, wenn JustWatch eine Titelseite nennt, nie eine Suche. */
+function streamsVon(f: FilmRoh): StreamLink[] {
+  const je = new Map<PlatformId, StreamLink>()
+  const angebote = [...(f.jw ?? [])].sort((a, b) => Number(b.art === 'FLATRATE') - Number(a.art === 'FLATRATE'))
+  for (const name of f.anbieterDe) {
+    const platform = plattformVon(name)
+    if (!platform || je.has(platform)) continue
+    const url = angebote.find((a) => a.url && !istSuchadresse(a.url) && plattformVon(a.anbieter) === platform)?.url ?? ''
+    je.set(platform, { platform, url, ...(originalDeutsch(f) ? { dub: true } : {}) })
+  }
+  return [...je.values()]
+}
+
+/** Ein Film als `Title`; `slug` (und damit eine Teilen-Seite) setzt erst `vergibSeiten`. */
+export function filmTitel(f: FilmRoh, heute: string): Title {
+  const bild = (groesse: string, pfad: string | undefined) => (pfad ? `https://image.tmdb.org/t/p/${groesse}${pfad}` : undefined)
+  const platzhalter = Boolean(f.start && f.start >= heute && PLATZHALTER.test(f.start))
+  const streams = streamsVon(f)
+  return {
+    id: f.id,
+    slug: '',
+    titleDe: f.titleDe,
+    titleEn: f.titleOrig,
+    format: 'MOVIE',
+    jpYear: f.jahr,
+    jpStart: platzhalter ? undefined : f.start,
+    ...(platzhalter || (!f.start && !streams.length) ? { jpStatus: 'NOT_YET_RELEASED' as const } : {}),
+    runtimeMin: f.laufzeit,
+    genres: f.genres,
+    coverImage: bild('w342', f.cover),
+    bannerImage: bild('w1280', f.banner),
+    keywords: ['Cartoon'],
+    land: f.land[0],
+    ...(f.bewertung && (f.stimmen ?? 0) >= 10 ? { score: Math.round(f.bewertung * 10), scoreQuelle: 'tmdb' as const } : {}),
+    streams,
+    dubConfidence: 'low',
+    westlich: true,
+    ...(originalDeutsch(f) ? { originalDeutsch: true as const } : {}),
+    tmdbId: f.tmdbId,
+    studios: f.studios?.length ? f.studios : undefined,
+  }
+}
+
+/** „laut JustWatch“ am Titel, nie `dub` am Verweis. Disc-Händler zählen nicht; ein Handbeleg „dort nicht deutsch“ nimmt den Anbieter heraus. */
+function tonHinweis(t: Title, f: FilmRoh, nein: ReadonlySet<string>): void {
+  if (originalDeutsch(f) || !hinweisDeutsch(f)) return
+  const roh = (f.jw ?? [])
+    .filter((a) => a.de && !PHYSISCHE_SHOPS.test(a.anbieter) && !nein.has(`${t.id}|${plattformVon(a.anbieter)}`))
+    .map((a) => a.anbieter)
+  const anbieter = tonAnbieterNamen([...new Set(roh)])
+  if (anbieter.length) t.dubHinweis = { quelle: 'justwatch', anbieter }
+}
+
+/** Die JustWatch-Angebote in der Form, die die Bezugswege-Runden lesen. */
+function jwForm(filme: FilmRoh[]): Record<string, unknown> {
+  return Object.fromEntries(filme.map((f) => [String(f.id), {
+    angebote: (f.jw ?? []).map((a) => ({ anbieter: a.anbieter, art: a.art, url: a.url, audio: a.de ? ['de'] : [] })),
+  }]))
+}
+
+/** Die aufgenommenen Filme mit ihren Wegen, ohne Beschreibungen. */
+export function baueFilmTitel(roh: Record<string, FilmRoh>, anime: AnimeFilme, belege: DubCheck[], heute: string): { titel: Title[]; filme: FilmRoh[] } {
+  const filme = Object.values(roh).filter((f) => !verworfenWeil(f, anime, heute))
+  const titel = filme.map((f) => filmTitel(f, heute))
+  const eigene = belege.filter((b) => b.anilistId < 0)
+  ergaenzeCartoonJwWege(titel, jwForm(filme))
+  wendeCartoonBelegeAn(titel, eigene)
+  const nein = new Set(eigene.filter((b) => b.available === false || b.dub === false).map((b) => `${b.anilistId}|${b.platform}`))
+  for (const [i, t] of titel.entries()) tonHinweis(t, filme[i]!, nein)
+  return { titel, filme }
+}
+
+/**
+ * Eine Teilen-Seite bekommt, wer eine belegte deutsche Fassung oder einen Kinotermin hat: 2417 Seiten für alle verbrauchten mehr als die Hälfte
+ * des freien Dateibudgets (`tools/web-hosting.ts`). Ohne Seite führt der Teilen-Knopf auf die Panel-Adresse.
+ */
+export function vergibSeiten(titel: Title[], mitTermin: ReadonlySet<number>): void {
+  for (const t of titel) {
+    if (!cartoonMitSynchroBeleg(t) && !mitTermin.has(t.id)) continue
+    const kern = slugify(t.titleDe ?? t.titleEn ?? '').slice(0, 60).replace(/-$/, '')
+    t.slug = kern ? `${kern}-${Math.abs(t.id)}` : String(Math.abs(t.id))
+  }
+}
+
+/** Ein Kinostart je Film. Er belegt keine Synchronfassung: `sprache: 'offen'`, außer der Film ist im Original deutsch. */
+export function filmKinoReleases(filme: FilmRoh[]): Release[] {
+  return filme.flatMap((f): Release[] => {
+    const tag = kinostartVon(f)
+    if (!tag) return []
+    return [{
+      slug: `kino-film-${f.tmdbId}`,
+      titleId: f.id,
+      name: f.titleDe ?? f.titleOrig,
+      platform: 'kino',
+      releaseType: 'movie',
+      schedule: { firstEpisodeDate: tag },
+      sources: [`https://www.themoviedb.org/movie/${f.tmdbId}`],
+      ...(originalDeutsch(f) ? {} : { sprache: 'offen' as const }),
+    }]
+  })
+}
+
+function schreibeTexte(titel: Title[], filme: FilmRoh[]): void {
+  const gruppen: Record<string, string>[] = Array.from({ length: FILM_TEXT_GRUPPEN }, () => ({}))
+  for (const [i, f] of filme.entries()) {
+    if (f.beschreibungDe) gruppen[filmTextGruppe(titel[i]!.id)]![String(titel[i]!.id)] = f.beschreibungDe
+  }
+  mkdirSync(`${OUT}/film-texte`, { recursive: true })
+  for (const [n, inhalt] of gruppen.entries()) writeJson(`${OUT}/film-texte/${n}.json`, inhalt)
+}
+
+/** Schreibt die Ausgabedateien und gibt die Kinotermine zurück. Ohne Rohdatei bleibt der letzte Stand stehen. */
+export function schreibeAnimationsfilme(anime: Title[]): Release[] {
+  const roh = readJson<Record<string, FilmRoh>>(FILM_DATEI, {})
+  if (!Object.keys(roh).length) {
+    warn(`Keine ${FILM_DATEI} — ${FILME_AUSGABE} bleibt auf dem letzten Stand.`)
+    return []
+  }
+  const ohneSynchro = readJson<Title[]>(`${OUT}/ohne-synchro.json`, [])
+  const index = animeFilmIndex([...anime, ...ohneSynchro], readJson('data/tmdb-titles.json', {}))
+  const { titel, filme } = baueFilmTitel(roh, index, loadDubChecks(), todayIso())
+  const releases = filmKinoReleases(filme)
+  vergibSeiten(titel, new Set(releases.map((r) => r.titleId)))
+  schreibeTexte(titel, filme)
+  writeJson(`${OUT}/${FILME_AUSGABE}`, [...titel].sort((a, b) => (b.jpYear ?? 0) - (a.jpYear ?? 0) || b.id - a.id))
+  log(`${titel.length} westliche Animationsfilme geschrieben, ${releases.length} Kinotermine`)
+  return releases
+}

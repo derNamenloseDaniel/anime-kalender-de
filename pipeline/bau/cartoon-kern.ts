@@ -1,6 +1,7 @@
 import type { Title } from '../../shared/types.ts'
-import { readJson, writeJson } from '../lib/util.ts'
+import { writeJson } from '../lib/util.ts'
 import { mitAnkuendigung, OUT } from './grundlagen.ts'
+import { liesWestliche } from './westliche.ts'
 
 /**
  * Cartoons mit Termin gehören in den Kern (`titles-core.json`): Der Kalender und die Wochen-Datei lesen nur ihn, und `cartoons.json`
@@ -15,7 +16,7 @@ export const CARTOON_NEWS_ARTEN: ReadonlySet<string> = new Set(['angekuendigt', 
 
 /** Die Cartoons, zu denen ein Termin vorliegt — ihre Quellen gehören in die Neuigkeiten des Titels (Avatar: Die sieben Häfen, 11.10.2026). */
 export function cartoonsAusReleases(releases: { titleId: number }[]): Title[] {
-  return cartoonsMitTermin(readJson<Title[]>(`${OUT}/cartoons.json`, []), new Set(releases.map((r) => r.titleId)))
+  return cartoonsMitTermin(liesWestliche(), new Set(releases.map((r) => r.titleId)))
 }
 
 /**
@@ -24,6 +25,6 @@ export function cartoonsAusReleases(releases: { titleId: number }[]): Title[] {
  */
 export function schreibeKern<T extends Title>(slim: T[], titelIds: Set<number>): void {
   const anime = slim.filter((t) => titelIds.has(t.id)).map(mitAnkuendigung)
-  const cartoons = cartoonsMitTermin(readJson<Title[]>(`${OUT}/cartoons.json`, []), titelIds)
+  const cartoons = cartoonsMitTermin(liesWestliche(), titelIds)
   writeJson(`${OUT}/titles-core.json`, [...anime, ...cartoons])
 }

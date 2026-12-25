@@ -3,7 +3,7 @@
  * verschobene Ankündigung bleibt als Termin stehen, weil nichts sie mehr bestätigt). Als frisch zählt eine Quelle, deren jüngstes Datum
  * (`aktualisiertAm`, sonst `veroeffentlichtAm`, sonst `gesehenAm`) höchstens 90 Tage zurückliegt, oder eine mit `stand: 'aktuell'` und
  * frischem `gesehenAm`. Der Detektiv kennt die Regel nur als weiche Wochenwache mit Bekannt-Liste; diese Prüfung bricht rot, wenn ein Termin
- * neu ohne frische Quelle dasteht oder seine frischere Quelle verlor. Ist er seit dem ausgelieferten Stand (`HEAD`) nur gealtert, nennt sie ihn und
+ * neu ohne frische Quelle dasteht oder seine frischere Quelle verlor. Ist er seit dem ausgelieferten Stand (`lib/ausgelieferter-stand.ts`) nur gealtert, nennt sie ihn und
  * bleibt grün (25.12.2026): Die Wochenwache meldet ihn, ein Bau ohne jede Änderung darf nicht an einem Datum scheitern.
  * Dieselbe Funktion (`lib/ankuendigung-frische.ts`) liest auch der Detektiv. Test mit Fixture und Wegwerf-Wurzel:
  * `check-ankuendigung-frische-regel.ts`.
@@ -17,15 +17,18 @@ import type { Release } from '../shared/types.ts'
 import { todayIso } from '../shared/time.ts'
 import { ROOT } from './lib/util.ts'
 import { ankuendigungOhneFrischeQuelle, FRISCHE_TAGE, trenneGealtert } from './lib/ankuendigung-frische.ts'
+import { ausgelieferterCommit } from './lib/ausgelieferter-stand.ts'
 import { melde } from './lib/quarantaene.ts'
 
 /** Die Termine des ausgelieferten Stands; ohne Git oder ohne die Datei keine, dann gilt jeder Treffer als Fehler. */
-function ausgeliefert(): Release[] {
+function ausgeliefert(): { commit: string; releases: Release[] } {
+  const git = (...args: string[]): string => execFileSync('git', ['-C', ROOT, ...args], { encoding: 'utf8', maxBuffer: 1 << 28, windowsHide: true, stdio: ['ignore', 'pipe', 'ignore'] })
   try {
-    return JSON.parse(execFileSync('git', ['-C', ROOT, 'show', 'HEAD:public/data/releases.json'], { encoding: 'utf8', maxBuffer: 1 << 28, windowsHide: true, stdio: ['ignore', 'pipe', 'ignore'] })) as Release[]
+    const commit = ausgelieferterCommit(git, process.env)
+    return { commit, releases: JSON.parse(git('show', `${commit}:public/data/releases.json`)) as Release[] }
   } catch {
-    console.log('  · Ausgelieferter Stand nicht lesbar (kein Git oder keine releases.json in HEAD): auch gealterte Termine zählen als Fehler')
-    return []
+    console.log('  · Ausgelieferter Stand nicht lesbar (kein Git oder keine releases.json darin): auch gealterte Termine zählen als Fehler')
+    return { commit: '', releases: [] }
   }
 }
 
@@ -48,8 +51,9 @@ if (!geprueft) {
   console.log('VERSTÖSSE: 1')
   process.exit(1)
 }
-const { gealtert, verloren: treffer } = trenneGealtert(alle, releases, alle.length ? ausgeliefert() : [])
-if (gealtert.length) console.log(`  · Nur gealtert, gegen den ausgelieferten Stand keine Quelle verloren (${gealtert.length}, meldet die Wochenwache als DD-20): ${gealtert.map((t) => t.slug).join(', ')}`)
+const vorher = alle.length ? ausgeliefert() : { commit: '', releases: [] }
+const { gealtert, verloren: treffer } = trenneGealtert(alle, releases, vorher.releases)
+if (gealtert.length) console.log(`  · Nur gealtert, gegen den ausgelieferten Stand (${vorher.commit.slice(0, 10)}) keine Quelle verloren (${gealtert.length}, meldet die Wochenwache als DD-20): ${gealtert.map((t) => t.slug).join(', ')}`)
 for (const t of treffer) {
   console.error(`✖ ankuendigung-frische: ${t.name} (${t.platform}, ${t.slug}): Termin ${t.termin}, jüngste Quelle ${t.juengste ?? 'ohne Datum'} (${t.quellen} Quelle(n)), keine der letzten ${FRISCHE_TAGE} Tage`)
 }

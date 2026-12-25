@@ -80,13 +80,13 @@ const repo = fileURLToPath(new URL('..', import.meta.url))
 const wurzel = mkdtempSync(join(tmpdir(), 'ankuendigung-frische-'))
 try {
   mkdirSync(join(wurzel, 'public/data'), { recursive: true })
-  const lauf = (releases: unknown[], args: string[] = ['--heute', HEUTE]): { status: number | null; ausgabe: string } => {
+  const lauf = (releases: unknown[], args: string[] = ['--heute', HEUTE], ereignis: Record<string, string> = {}): { status: number | null; ausgabe: string } => {
     writeFileSync(join(wurzel, 'public/data/releases.json'), JSON.stringify(releases))
     const r = spawnSync(process.execPath, [join(repo, 'node_modules/tsx/dist/cli.mjs'), join(repo, 'pipeline/check-ankuendigung-frische-bestand.ts'), ...args], {
       encoding: 'utf8',
       timeout: 120_000,
       windowsHide: true,
-      env: { ...process.env, AK_ROOT: wurzel },
+      env: { ...process.env, GITHUB_EVENT_NAME: '', AK_ROOT: wurzel, ...ereignis },
     })
     return { status: r.status, ausgabe: `${r.stdout}${r.stderr}` }
   }
@@ -100,7 +100,7 @@ try {
   const gruen = lauf([termin(1, frisch), termin(2, [{ stand: 'aktuell', aktualisiertAm: '2026-03-01', gesehenAm: '2026-12-10' }]), termin(3, alt, { schedule: { firstEpisodeDate: '2026-10-01' } })])
   pruefe('Grün: Exit 0, keine Marke, Zähler der geprüften und aller Termine in der Ergebniszeile', gruen.status === 0 && liesMarken(gruen.ausgabe).length === 0 && gruen.ausgabe.includes('2 künftige Termine') && gruen.ausgabe.includes('von 3') && gruen.ausgabe.includes('VERSTÖSSE: 0'), gruen.ausgabe)
   // Der ausgelieferte Stand steht in Git: dieselben Termine mit denselben Quellen, probe-2 hatte eine frischere.
-  const git = (...args: string[]) => execFileSync('git', ['-C', wurzel, '-c', 'user.name=t', '-c', 'user.email=t@t', ...args], { timeout: 60_000, windowsHide: true, stdio: 'ignore' })
+  const git = (...args: string[]) => execFileSync('git', ['-C', wurzel, '-c', 'user.name=t', '-c', 'user.email=t@t', ...args], { timeout: 60_000, windowsHide: true, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })
   lauf([termin(1, alt), termin(2, [{ gesehenAm: '2026-11-01' }]), termin(4, frisch)])
   git('init', '-q')
   git('add', 'public')
@@ -110,6 +110,21 @@ try {
   const verloren = lauf([termin(1, alt), termin(2, alt), termin(3, alt)])
   pruefe('Quelle verloren und neu ohne Quelle: rot, nur diese beiden', verloren.status === 1 && verloren.ausgabe.includes('VERSTÖSSE: 2') && liesMarken(verloren.ausgabe).map((x) => x.titleId).join() === '900002,900003', verloren.ausgabe)
   pruefe('Ohne gealterten Termin kein Hinweis', !lauf([termin(1, frisch)]).ausgabe.includes('gealtert'))
+  // Ein PR, der selbst Erzeugnisse mitbringt: `HEAD` (Merge-Commit) trägt schon den Verlust, die Basis (erster Elternteil) noch nicht.
+  git('checkout', '-q', '-b', 'pr')
+  const mitVerlust = [termin(1, alt), termin(2, alt), termin(4, frisch)]
+  lauf(mitVerlust)
+  git('commit', '-qam', 'PR mit Erzeugnissen')
+  git('checkout', '-q', '-')
+  git('commit', '-q', '--allow-empty', '-m', 'Basis weiter')
+  const basis = git('rev-parse', 'HEAD').trim()
+  git('merge', '-q', '--no-ff', '-m', 'Merge', 'pr')
+  const imPr = lauf(mitVerlust, ['--heute', HEUTE], { GITHUB_EVENT_NAME: 'pull_request', GITHUB_SHA: git('rev-parse', 'HEAD').trim() })
+  pruefe('PR-Ereignis: Verlust in den Erzeugnissen des PR ist rot, verglichen wird mit der PR-Basis', imPr.status === 1 && imPr.ausgabe.includes('VERSTÖSSE: 1') && liesMarken(imPr.ausgabe)[0]?.titleId === 900002 && imPr.ausgabe.includes(`Stand (${basis.slice(0, 10)})`), imPr.ausgabe)
+  const imBau = lauf(mitVerlust, ['--heute', HEUTE], { GITHUB_EVENT_NAME: 'workflow_dispatch', GITHUB_SHA: git('rev-parse', 'HEAD').trim() })
+  pruefe('Bestandsbau und Datenläufe: Vergleich mit HEAD', imBau.status === 0 && imBau.ausgabe.includes('Stand (HEAD)'), imBau.ausgabe)
+  const gegenprobe = lauf(mitVerlust, ['--heute', HEUTE], { GITHUB_EVENT_NAME: 'pull_request', GITHUB_SHA: basis })
+  pruefe('Gegenprobe auf der Basis (HEAD ist nicht der geprüfte Commit): Vergleich mit HEAD', gegenprobe.status === 0 && gegenprobe.ausgabe.includes('Stand (HEAD)'), gegenprobe.ausgabe)
   rmSync(join(wurzel, '.git'), { recursive: true, force: true })
   const spaeter = lauf([termin(1, frisch, { schedule: { firstEpisodeDate: '2027-12-01' } })], ['--heute', '2027-06-01'])
   pruefe('--heute wird gelesen: dieselbe Quelle ist ein halbes Jahr später zu alt', spaeter.status === 1 && spaeter.ausgabe.includes('probe-1'), spaeter.ausgabe)

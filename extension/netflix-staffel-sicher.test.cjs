@@ -75,6 +75,8 @@ async function klick(w) {
 const falsche = (posts) => posts.filter((p) => p.staffel !== staffelDer(p.folge)).map((p) => [p.folge, p.staffel])
 const verschieden = (posts, feld) => [...new Set(posts.map((p) => JSON.stringify(p[feld] ?? null)))]
 const stellen = (posts) => new Set(posts.map((p) => `${p.staffel}|${p.folge_nr}`)).size
+const gemerkt = (w, kennung) => w.run(`MELDUNGEN.get('${KAKEGURUI.reihe}')?.jeFolge.get('${kennung}')?.staffel`)
+const abgehakt = (w) => w.run(`[...(erledigt['${KAKEGURUI.reihe}'] ?? [])].sort().join()`)
 const knopfText = (w) => w.run('DURCHLAUF.knopf?.textContent')
 
 /** 1a. „Alle Folgen anzeigen": jede Staffel kommt an, mit Netflix' Nummer; geladen wurden sie rückwärts. */
@@ -108,6 +110,7 @@ async function auftragsFaelle() {
   pruefe('80175351: jede Staffel mit der Kennung ihres Titels', k.posts.every((p) => p.titelId === (p.staffel === 1 ? 98314 : 100876)), verschieden(k.posts, 'titelId'))
   const zuletzt = k.posts.at(-1)?.staffeln
   pruefe('80175351: Netflix’ Liste geht mit, sobald sie vollständig ist', JSON.stringify(zuletzt?.map((st) => [st.seq, st.folgen, st.erste])) === '[[1,12,1],[2,12,1]]', zuletzt)
+  pruefe('80175351, Randprobe: gemerkt und abgehakt wird die gemeldete Staffel', gemerkt(k, 901005) === 1 && gemerkt(k, 902005) === 2 && abgehakt(k).split(',').length === 24, [gemerkt(k, 901005), gemerkt(k, 902005), abgehakt(k)])
   const m = await ganzeReihe(MHA, '80135674 (sieben Staffeln, durchgezählt)')
   pruefe('80135674: keine Folge trägt die Kennung von Staffel 8', m.posts.every((p) => p.titelId === null), verschieden(m.posts, 'titelId'))
   const liste = m.posts.at(-1)?.staffeln
@@ -126,8 +129,6 @@ async function gezeigteStaffel() {
 }
 
 const S2 = `DURCHLAUF.alleFolgen.filter((f) => f.seasonId === '698')`
-const gemerkt = (w, kennung) => w.run(`MELDUNGEN.get('${KAKEGURUI.reihe}')?.jeFolge.get('${kennung}')?.staffel`)
-const abgehakt = (w) => w.run(`[...(erledigt['${KAKEGURUI.reihe}'] ?? [])].sort().join()`)
 
 /** Eine einzelne offene Folge läuft ohne Randprobe: gemeldet, gemerkt und abgehakt wird dieselbe Staffel. */
 async function eineOffeneFolge() {
@@ -143,18 +144,14 @@ async function eineOffeneFolge() {
   pruefe('… die Auswahl der Folge bleibt stehen, während das Menü wechselt', gruppen.size === 1 && gruppen.has('902003'), [...gruppen])
 }
 
-/** Die Randprobe merkt und hakt ab, was sie meldet; ohne Staffel merkt sie keine. */
-async function gemerkteStaffel() {
-  const w = await seite(KAKEGURUI, { kopf: 'Staffel 2' })
-  w.run(`DURCHLAUF.folgen = ${S2}`)
-  await klick(w)
-  pruefe('Randprobe: jede Folge als Staffel 2 gemerkt und abgehakt', [0, 5, 11].every((i) => gemerkt(w, 902000 + i) === 2) && abgehakt(w).split(',').length === 12 && abgehakt(w).startsWith('2e01'), [gemerkt(w, 902005), abgehakt(w)])
-  const ohne = { ...KAKEGURUI, laengen: [12], beginn: [1], eintrag: { titel: 'Ohne Eintrag', staffeln: [] } }
-  for (const [name, auswahl] of [['Randprobe', 'DURCHLAUF.alleFolgen'], ['einzelne Folge', 'DURCHLAUF.alleFolgen.slice(4, 5)']]) {
-    const x = await seite(ohne, { menue: { eintraege: [], kopf: '' } })
-    x.run(`DURCHLAUF.folgen = ${auswahl}; void akHandlauf(durchlaufStarten)`)
+/** Eine Netflix-Staffel, zu der wir keinen Eintrag führen: gemeldet ohne Staffel, und keine gemerkt (Randprobe, eine Folge). */
+async function ohneEintrag() {
+  for (const laenge of [12, 1]) {
+    const fall = { ...KAKEGURUI, laengen: [laenge], beginn: [1], eintrag: { titel: 'Ohne Eintrag', staffeln: [] } }
+    const x = await seite(fall, { menue: { eintraege: [], kopf: '' } })
+    x.run('void akHandlauf(durchlaufStarten)')
     await x.vergehen(120_000, () => x.posts.length > 0 && !x.run('DURCHLAUF.laeuft'))
-    pruefe(`eine Netflix-Staffel ohne Eintrag bei uns, ${name}: gemeldet ohne Staffel, keine gemerkt`, x.posts.length > 0 && x.posts.every((p) => p.staffel === null) && gemerkt(x, 901004) === null, [x.posts.length, gemerkt(x, 901004)])
+    pruefe(`ohne Eintrag bei uns, ${laenge} Folge(n): gemeldet ohne Staffel, keine gemerkt`, x.posts.length === laenge && x.posts.every((p) => p.staffel === null) && gemerkt(x, 901000) === null, [x.posts.length, gemerkt(x, 901000)])
   }
 }
 
@@ -189,7 +186,9 @@ async function unklareFaelle() {
   /* Der letzte Riegel: Auch wer die Randprobe direkt meldet (Grenzfeld von Hand), kommt ohne Staffel nicht durch. */
   gleich.run(`globalThis.__zahl = randMelden(DURCHLAUF.alleFolgen, { echte: [], deutsch: false, folge: DURCHLAUF.alleFolgen[0] }, null).then((n) => (globalThis.__zahl = n))`)
   await gleich.vergehen(1000)
-  pruefe('… und das Grenzfeld meldet dort auch nichts', gleich.run('__zahl') === 0 && gleich.posts.length === 0, gleich.posts.length)
+  gleich.run('void durchlaufMelden(DURCHLAUF.alleFolgen[0], [], false)')
+  await gleich.vergehen(1000)
+  pruefe('… und weder Grenzfeld noch Einzelmeldung kommen dort durch', gleich.run('__zahl') === 0 && gleich.posts.length === 0, gleich.posts.length)
   const namen = ['', 'Golden Wind', 'Stone Ocean']
   const benannt = await klick(await seite(KAKEGURUI, { name: (n) => namen[n] }))
   pruefe('Staffeln mit Namen statt Nummer: nichts gemeldet', benannt.posts.length === 0 && /Staffel nicht erkannt/.test(knopfText(benannt)), [benannt.posts.length, knopfText(benannt)])
@@ -299,6 +298,8 @@ function nummerRegeln({ ziel, gruppe, A, B, C, MENUE }) {
   const kante = ziel({ eintrag: eine, gruppen: [A, gruppe('d', 12, 20, 904000)], folge: A })
   const kanteOben = ziel({ eintrag: eine, gruppen: [A, gruppe('d', 12, 20, 904000)], folge: gruppe('d', 12, 20, 904000) })
   pruefe('… auch, wenn sich nur eine Nummer überschneidet', kante.unklar === true && kanteOben.unklar === true, [kante, kanteOben])
+  const ohneErste = ziel({ eintrag: { titel: 'X', staffeln: [{ nr: 1, id: 5, folgen: 24 }] }, gruppen: [B], label: 'Staffel 2' })
+  pruefe('… auch, wenn unser Eintrag keinen Beginn nennt', ohneErste.unklar === true, ohneErste)
   const einEintrag = ziel({ eintrag: eine, gruppen: [B], label: 'Staffel 2', menue: [MENUE[1]] })
   pruefe('… nicht, wenn das Menü nur einen Eintrag hat', einEintrag.staffel === 1, einEintrag)
   const allein = gruppe('e', 1, 1, 905000)
@@ -378,7 +379,7 @@ async function alles() {
   await auftragsFaelle()
   await gezeigteStaffel()
   await eineOffeneFolge()
-  await gemerkteStaffel()
+  await ohneEintrag()
   await listeDesPlayers()
   await unklareFaelle()
   await falscheListe()

@@ -128,6 +128,7 @@ export function filmKinoReleases(filme: FilmRoh[]): Release[] {
       platform: 'kino',
       releaseType: 'movie',
       schedule: { firstEpisodeDate: tag },
+      year: Number(tag.slice(0, 4)),
       sources: [`https://www.themoviedb.org/movie/${f.tmdbId}`],
       ...(originalDeutsch(f) ? {} : { sprache: 'offen' as const }),
     }]

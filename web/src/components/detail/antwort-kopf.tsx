@@ -466,7 +466,7 @@ function kopfOhne({ antwort, T, title, releases }: Omit<KopfEingabe, 'antwort'> 
     Kastens; der offene Termin steht darunter.
   */
   haupt = title.westlich
-    ? T(title.dubHinweis ? 'antwort.westlichJw' : title.streams.length ? 'antwort.westlichVerfuegbar' : 'antwort.synchroOffen')
+    ? T(title.originalDeutsch ? 'antwort.originalDeutsch' : title.dubHinweis ? 'antwort.westlichJw' : title.streams.length ? 'antwort.westlichVerfuegbar' : 'antwort.synchroOffen')
     : titelSynchroAngekuendigt(title)
       ? T('antwort.synchroAngekuendigt')
       : T('antwort.ohneTitel')
@@ -488,7 +488,7 @@ function kopfOhne({ antwort, T, title, releases }: Omit<KopfEingabe, 'antwort'> 
   /* Offene Fassung (Daniel, 06.12.2026): Anbieter, Start und „deutsche Fassung noch offen“ (auch wo der Kalendertermin „Synchro offen“ sagt) bzw. „erwartet“; die Quelle steht als Link unter der Zeile (`OffeneAnkuendigungQuelle`), nicht als Hinweis. */
   const offen = ankuendigungOffen(title, antwort.art)
   neben = title.dubHinweis
-    ? T('antwort.westlichJwNeben', { anbieter: title.dubHinweis.anbieter.join(', ') })
+    ? T(title.format === 'MOVIE' ? 'antwort.filmJwNeben' : 'antwort.westlichJwNeben', { anbieter: title.dubHinweis.anbieter.join(', ') })
     : ohneTag ? synchroOhneTagZeile(ohneTag) : offen ? ankuendigungOffenZeile(offen, T, releases) : deSeitZeile(title, T, true)
   nebenTitel = ohneTag
     ? ohneTagQuelle(ohneTag, T)

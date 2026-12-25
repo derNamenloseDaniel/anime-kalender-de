@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import type { Title } from '@shared/types.ts'
 import { cartoonHandlung } from './plot.ts'
-import { loadSynopsis, type Synopsis } from '../../lib/data.ts'
+import { loadFilmText, loadSynopsis, type Synopsis } from '../../lib/data.ts'
+import { istFilmKennung } from '@shared/film-kennung.ts'
 
 /** Die Inhaltsangabe des Titels samt den Aufklapp-Zuständen; Schlagworte und Handlung fallen beim Titelwechsel zurück. */
 export function usePanelSynopse(titleId: number, title: Title | undefined) {
@@ -15,7 +16,12 @@ export function usePanelSynopse(titleId: number, title: Title | undefined) {
     let alive = true
     setSynopsis(undefined)
     /* Cartoons (negative Kennung) tragen ihre Beschreibung im Titel — für sie gibt es keine Gruppendatei (16.09.2026). */
-    if (titleId < 0) {
+    if (istFilmKennung(titleId) && title) {
+      setSynopsis(cartoonHandlung(title))
+      loadFilmText(titleId).then((text) => {
+        if (alive) setSynopsis(cartoonHandlung({ ...title, synopsis: text }))
+      }).catch(() => {})
+    } else if (titleId < 0) {
       setSynopsis(title ? cartoonHandlung(title) : undefined)
     } else {
       loadSynopsis(titleId)

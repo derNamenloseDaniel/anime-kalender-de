@@ -6,6 +6,7 @@ import { ecchiZeigen, istEcchi, ohneEcchi } from './ecchi.ts'
 import { merkeSammelartikel } from './sammel-belege.ts'
 import type { DiscAusgabe, GeschichteEintrag, Geschichten } from '@shared/types.ts'
 import { gruppeVon } from '@shared/synopsis-gruppe.ts'
+import { filmTextGruppe } from '@shared/film-kennung.ts'
 import type { WochenDatei } from '@shared/wochen-datei.ts'
 import { DB_KACHEL_DATEI } from '@shared/datenbank-kacheln.ts'
 import { DB_KOPF_DATEI, kopfSeite, type DatenbankKopf, type KopfZahlen } from '@shared/datenbank-kopf.ts'
@@ -283,12 +284,19 @@ export function loadOhneSynchroNamen(): Promise<Title[]> {
  * Detail-Panel einen gemerkten Titel nicht wieder.
  */
 export function loadCartoons(data: Dataset): Promise<Title[]> {
-  return gemerkt('cartoons', () => loadJson<Title[]>('cartoons.json')
-    .then((titles) => {
-      for (const t of titles) data.titleById.set(t.id, data.titleById.get(t.id) ?? t)
-      return titles
-    })
-    , () => [])
+  const eine = (merker: string, datei: string) => gemerkt(merker, () => loadJson<Title[]>(datei), () => [])
+  return Promise.all([eine('cartoons', 'cartoons.json'), eine('filme', 'animationsfilme.json')]).then(([serien, filme]) => {
+    const titles = [...serien, ...filme]
+    for (const t of titles) data.titleById.set(t.id, data.titleById.get(t.id) ?? t)
+    return titles
+  })
+}
+
+/** Beschreibung eines westlichen Animationsfilms: eine von 32 kleinen Dateien, erst beim Öffnen des Panels. */
+export function loadFilmText(id: number): Promise<string | undefined> {
+  const gruppe = filmTextGruppe(id)
+  return gemerkt(`filmtext${gruppe}`, () => loadJson<Record<string, string>>(`film-texte/${gruppe}.json`), () => ({}) as Record<string, string>)
+    .then((texte) => texte[String(id)])
 }
 
 /** Wie ein Eintrag in `ohne-synchro.json` wirklich aussieht — drei Felder fehlen. */

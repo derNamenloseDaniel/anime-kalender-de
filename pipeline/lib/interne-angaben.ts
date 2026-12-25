@@ -22,7 +22,8 @@ export const NAMEN_AUSNAHMEN: readonly Ausnahme[] = [
   { datei: /^synonyme\.json$/, felder: ['*'] },
   { datei: /^synopses\/[^/]+\.json$/, felder: ['de', 'en', 'satz'] },
   { datei: /^folgen\/[^/]+\.json$/, felder: ['f'] },
-  { datei: /^(cartoons|ohne-synchro|ohne-synchro-namen|titles|titles-core|saison-kopf)\.json$/, felder: ['slug', 'url', 'titleDe', 'titleEn', 'titleRomaji'] },
+  { datei: /^film-texte\/[^/]+\.json$/, felder: ['*'] },
+  { datei: /^(animationsfilme|cartoons|ohne-synchro|ohne-synchro-namen|titles|titles-core|saison-kopf)\.json$/, felder: ['slug', 'url', 'titleDe', 'titleEn', 'titleRomaji'] },
 ]
 
 function erlaubt(datei: string, feld: string): boolean {

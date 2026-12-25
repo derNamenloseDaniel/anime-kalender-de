@@ -32,6 +32,7 @@ import { schreibeVerzeichnis, verzeichnisAdressen, type Buchstabe } from './lib/
 import { umfeldFuer, type UmfeldRahmen } from './lib/titel-umfeld.ts'
 import { titelAenderung } from './lib/sitemap-datum.ts'
 import { cartoonMitSynchroBeleg, teilenPfad } from '../shared/teilen.ts'
+import { liesWestliche } from './bau/westliche.ts'
 import { synchroBelegt } from '../shared/titles.ts'
 import { ogBildAdresse } from './lib/og-kennung.ts'
 import type { PlakatMasse } from './lib/titel-vorschau.ts'
@@ -152,7 +153,7 @@ function schreibeAlleTitelSeiten(akVon: AkVon, kennungsZeilen: KennungsZeile[], 
   const titelListe = ladeAlleTitel().filter((t) => t.slug)
   const mitAk = titelListe.map((t) => ({ t, ak: akVon(t.id), adresse: String(akVon(t.id)) }))
   /* Cartoons (negative Kennung) behalten ihre Adresse mit Namen; dieselbe, die der Teilen-Knopf aus `title.slug` bildet. */
-  const cartoons = readJson<Title[]>('public/data/cartoons.json', []).filter((t) => t.slug)
+  const cartoons = liesWestliche().filter((t) => t.slug)
   const cartoonSeiten = cartoons.map((t) => ({ t, ak: t.id, adresse: t.slug }))
   /* Cartoon-Seiten nur mit belegter Synchro (`dub: true`) in Sitemap, Verzeichnis und Links; ohne Beleg bleibt die Seite erreichbar, wird aber nicht angeboten. */
   const angeboten = [...mitAk, ...cartoonSeiten.filter(({ t }) => cartoonMitSynchroBeleg(t))]

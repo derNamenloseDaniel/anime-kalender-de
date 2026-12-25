@@ -121,7 +121,7 @@ function baueAdnStreamSchaerfer({ ausRelease, adnAdressen, katalogKennung, adnSt
   }
 }
 
-function belegeAdnAusGedaechtnis({ titles, schreibWurzel }: Pick<WeitereQuellenEingabe, 'titles' | 'schreibWurzel'>): AdnArchiv {
+function belegeAdnAusGedaechtnis({ titles, adnArchiv }: Pick<WeitereQuellenEingabe, 'titles'> & { adnArchiv: AdnArchiv }): void {
   /**
    * Was ADN uns längst gesagt hat — nachgelesen im eigenen Archiv.
    *
@@ -140,13 +140,10 @@ function belegeAdnAusGedaechtnis({ titles, schreibWurzel }: Pick<WeitereQuellenE
    * dem 24.08.2026, während das Archiv vom 21.08. zu Recht zwölf Folgen ohne
    * `vde` führt. Beide Angaben stimmen; die jüngere gewinnt.
    */
-  // Das Gedächtnis schreibt nur der Bau; Checks geben eine Kulisse als `schreibWurzel` vor.
-  const adnArchiv = ladeAdnArchiv({ pflegen: true, schreibWurzel })
   stelleAdnFolgenverweiseUm({ titles, adnArchiv })
   belegeAdnAusArchiv({ adnArchiv, titles })
 
   belegeAdnUeberKatalog({ titles })
-  return adnArchiv
 }
 
 function entferneVerweiseOhneDeutsch({ titles, verweiseEntfernt }: Pick<WeitereQuellenEingabe, 'titles' | 'verweiseEntfernt'>): void {
@@ -180,9 +177,11 @@ export function werteWeitereQuellenAus({ releases, titles, adnKatalog, adnVerwei
   ergaenzeErstausgabeAusWikiUndHand({ titles })
   const { motnBelege, motnTon } = uebernehmeMotnTon({ releases, titles })
   setzeJoynPauschal(titles)
+  // Das Gedächtnis schreibt nur der Bau; Checks geben eine Kulisse als `schreibWurzel` vor.
+  const adnArchiv = ladeAdnArchiv({ pflegen: true, schreibWurzel })
   const adnAdressen = schaerfeAdnAdressen({ adnKatalog, releases, titles, adnVerweiseErgaenzt })
   stelleRtlAdressenUm({ titles })
-  const adnArchiv = belegeAdnAusGedaechtnis({ titles, schreibWurzel })
+  belegeAdnAusGedaechtnis({ titles, adnArchiv })
   const adnStreamSchaerfen = baueAdnStreamSchaerfer({ ...adnAdressen, adnArchiv })
   entferneVerweiseOhneDeutsch({ titles, verweiseEntfernt })
   const akibapass = setzeAkibapassSprache(titles.values(), readJson<AkibapassDatei>('data/akibapass-sprache.json', { seiten: {} }))

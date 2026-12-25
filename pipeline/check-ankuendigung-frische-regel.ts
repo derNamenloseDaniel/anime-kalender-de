@@ -4,14 +4,14 @@
  * (`AK_ROOT`) mit festem `--heute`. Kennungen ab 900000, kein Bestand, keine Uhr.
  * Aufruf: npx tsx pipeline/check-ankuendigung-frische-regel.ts
  */
-import { spawnSync } from 'node:child_process'
+import { execFileSync, spawnSync } from 'node:child_process'
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { liesMarken } from '../tools/quarantaene.mjs'
 import type { Release } from '../shared/types.ts'
-import { ankuendigungOhneFrischeQuelle, FRISCHE_TAGE } from './lib/ankuendigung-frische.ts'
+import { ankuendigungOhneFrischeQuelle, FRISCHE_TAGE, trenneGealtert } from './lib/ankuendigung-frische.ts'
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
@@ -56,6 +56,24 @@ console.log('\nRegel: bleibt still')
   pruefe('geprueft zählt nur künftige, nicht widerlegte Termine (2 von 4)', gez.geprueft === 2 && gez.treffer.length === 1, gez)
 }
 
+console.log('\nRegel: nur gealtert oder eine Quelle verloren')
+{
+  const ALT = { aktualisiertAm: '2026-08-05', gesehenAm: '2026-08-06' }
+  const AKTUELL = { ...ALT, stand: 'aktuell', gesehenAm: '2026-09-10' }
+  const trenne = (jetzt: Release[], vorher: Release[]) => {
+    const { gealtert, verloren } = trenneGealtert(ankuendigungOhneFrischeQuelle(jetzt, HEUTE).treffer, jetzt, vorher)
+    return `${gealtert.map((t) => t.slug).join()}|${verloren.map((t) => t.slug).join()}`
+  }
+  pruefe('gleiche Quellen wie ausgeliefert: gealtert', trenne([termin(1, [ALT]), termin(2, [ALT])], [termin(2, [ALT]), termin(1, [ALT])]) === 'probe-1,probe-2|')
+  pruefe('neuer Termin mit alter Quelle: Fehler, der gealterte daneben nicht', trenne([termin(1, [ALT]), termin(2, [ALT])], [termin(1, [ALT])]) === 'probe-1|probe-2')
+  pruefe('frischere Quelle verloren: Fehler', trenne([termin(1, [ALT])], [termin(1, [ALT, { gesehenAm: '2026-12-01' }])]) === '|probe-1')
+  pruefe('jüngere Quelle dazu, aber noch zu alt: gealtert', trenne([termin(1, [ALT, { gesehenAm: '2026-09-01' }])], [termin(1, [ALT])]) === 'probe-1|')
+  pruefe('Sichtung der aktuellen Quelle verloren: Fehler', trenne([termin(1, [ALT])], [termin(1, [AKTUELL])]) === '|probe-1')
+  pruefe('Sichtung zählt nur bei „aktuell“', trenne([termin(1, [ALT])], [termin(1, [{ ...AKTUELL, stand: 'ueberholt' }])]) === 'probe-1|')
+  pruefe('ohne jede Quelle nie gealtert', trenne([termin(1, undefined), termin(2, [])], [termin(1, undefined), termin(2, [])]) === '|probe-1,probe-2')
+  pruefe('alle Quellen verloren: Fehler', trenne([termin(1, undefined)], [termin(1, [ALT])]) === '|probe-1')
+}
+
 console.log('\nWache als Prozess (Wegwerf-Wurzel)')
 const repo = fileURLToPath(new URL('..', import.meta.url))
 const wurzel = mkdtempSync(join(tmpdir(), 'ankuendigung-frische-'))
@@ -79,6 +97,18 @@ try {
   pruefe('Rot: Marke je betroffenem Titel (900001, 900003), keine für den Nachbarn', marken.map((x) => x.titleId).sort().join() === '900001,900003' && marken.every((x) => x.pruefung === 'ankuendigung-frische' && x.grund.includes('2027-02-01')), marken)
   const gruen = lauf([termin(1, frisch), termin(2, [{ stand: 'aktuell', aktualisiertAm: '2026-03-01', gesehenAm: '2026-12-10' }]), termin(3, alt, { schedule: { firstEpisodeDate: '2026-10-01' } })])
   pruefe('Grün: Exit 0, keine Marke, Zähler der geprüften und aller Termine in der Ergebniszeile', gruen.status === 0 && liesMarken(gruen.ausgabe).length === 0 && gruen.ausgabe.includes('2 künftige Termine') && gruen.ausgabe.includes('von 3') && gruen.ausgabe.includes('VERSTÖSSE: 0'), gruen.ausgabe)
+  // Der ausgelieferte Stand steht in Git: dieselben Termine mit denselben Quellen, probe-2 hatte eine frischere.
+  const git = (...args: string[]) => execFileSync('git', ['-C', wurzel, '-c', 'user.name=t', '-c', 'user.email=t@t', ...args], { timeout: 60_000, windowsHide: true, stdio: 'ignore' })
+  lauf([termin(1, alt), termin(2, [{ gesehenAm: '2026-11-01' }]), termin(4, frisch)])
+  git('init', '-q')
+  git('add', 'public')
+  git('commit', '-qm', 'Stand')
+  const gealtert = lauf([termin(1, alt), termin(4, frisch)])
+  pruefe('Nur gealtert: Exit 0, Slug genannt, keine Marke', gealtert.status === 0 && gealtert.ausgabe.includes('VERSTÖSSE: 0') && gealtert.ausgabe.includes('Nur gealtert') && gealtert.ausgabe.includes('probe-1') && gealtert.ausgabe.includes('jeder andere hat') && liesMarken(gealtert.ausgabe).length === 0, gealtert.ausgabe)
+  const verloren = lauf([termin(1, alt), termin(2, alt), termin(3, alt)])
+  pruefe('Quelle verloren und neu ohne Quelle: rot, nur diese beiden', verloren.status === 1 && verloren.ausgabe.includes('VERSTÖSSE: 2') && liesMarken(verloren.ausgabe).map((x) => x.titleId).join() === '900002,900003', verloren.ausgabe)
+  pruefe('Ohne gealterten Termin kein Hinweis', !lauf([termin(1, frisch)]).ausgabe.includes('gealtert'))
+  rmSync(join(wurzel, '.git'), { recursive: true, force: true })
   const spaeter = lauf([termin(1, frisch, { schedule: { firstEpisodeDate: '2027-12-01' } })], ['--heute', '2027-06-01'])
   pruefe('--heute wird gelesen: dieselbe Quelle ist ein halbes Jahr später zu alt', spaeter.status === 1 && spaeter.ausgabe.includes('probe-1'), spaeter.ausgabe)
   const schief = lauf([termin(1, frisch)], ['--heute', 'gestern'])

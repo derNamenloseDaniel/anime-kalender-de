@@ -21,7 +21,7 @@ export interface SourceState {
   lastCount: number
   /** Fehlermeldung des letzten erfolglosen Laufs. */
   lastError?: string
-  /** Nur `link-check`: Amazon hat im letzten Lauf gesperrt (steuert die Drossel des Folgelaufs). */
+  /** Nur `link-check`, seit 25.12.2026 immer `false` (Amazon wird nicht mehr abgerufen). */
   gesperrt?: boolean
   /** Seit wann jeder Lauf grün endet, aber 0 Treffer meldet („grün, aber leer“); fehlt, sobald etwas geliefert wird oder ein Lauf Fehler meldet. */
   leerSeit?: string

@@ -1,7 +1,7 @@
 // Zusicherung: Eine Adresse mit 5xx (oder unklar) ist beim nächsten Link-Lauf wieder fällig, 404/200/403/Netzfehler erst nach 30 Tagen.
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'

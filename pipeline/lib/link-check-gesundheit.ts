@@ -6,10 +6,9 @@ import { istAuskunft, istTot } from './link-befund.ts'
 /**
  * Zwischenstand der Quellen-Gesundheit für `check-links.ts`.
  *
- * Die Zeitgrenze des Wochenlaufs (45 min) bricht den Schritt mitten in der Amazon-Pause ab, bevor die
- * Schlusszeile `recordSource` läuft (19.10.2026). Darum wird vor der Pause und alle 100 Adressen geschrieben.
- * Als Erfolg zählt nur, was heute eine echte Auskunft war (nicht `unklar`): sonst würde ein Lauf, der nur
- * gegen die Sperre rannte, „gesund“ melden.
+ * Die Zeitgrenze des Wochenlaufs (45 min) kann den Schritt abbrechen, bevor die Schlusszeile `recordSource` läuft
+ * (19.10.2026). Darum wird alle 100 Adressen geschrieben. Als Erfolg zählt nur, was heute eine echte Auskunft war
+ * (nicht `unklar`).
  */
 export function meldeLinkCheckZwischenstand(
   bestand: Record<string, { status: unknown; geprueftAm?: string; erstes404?: string; rausch?: true }>,
@@ -27,13 +26,6 @@ type Bestand = Parameters<typeof meldeLinkCheckZwischenstand>[0]
 
 const heute = () => todayIso()
 
-/** Vor der Sperr-Pause: Befunde sichern, Stand melden, dann warten (die Zeitgrenze kann in der Pause zuschlagen). */
-export async function pauseMitStand(ms: number, bestand: Bestand, warte: (ms: number) => Promise<void>, sichere: () => void, melde: typeof recordSource = recordSource, tag = heute()): Promise<void> {
-  sichere()
-  meldeLinkCheckZwischenstand(bestand, tag, melde)
-  await warte(ms)
-}
-
 /** Fortschrittszeile alle 100 Adressen samt Zwischenstand und gesicherten Befunden. */
 export function fortschritt(geprueft: number, von: number, tot: number, bestand: Bestand, log: (s: string) => void, sichere: () => void, melde: typeof recordSource = recordSource, tag = heute()): void {
   if (geprueft % 100 !== 0) return
@@ -43,58 +35,24 @@ export function fortschritt(geprueft: number, von: number, tot: number, bestand:
 }
 
 /**
- * Zeitbudget des Wochenlaufs: Die Grenze des Schritts ist 45 min (`refresh-weekly.yml`); gemessen am 19.10.2026
- * (Lauf 39202358845) rannte er hinein, weil die Sperr-Pause allein 60 min dauert. 75 % davon lassen den Lauf
+ * Zeitbudget des Wochenlaufs: Die Grenze des Schritts ist 45 min (`refresh-weekly.yml`); 75 % davon lassen den Lauf
  * fertig werden und die Schlusszeile `recordSource` erreichen.
- * Ein Amazon-Skip nach Sperre gilt trotzdem als „ok“ (gewollt, 20.10.2026): der Lauf hat alle anderen Hosts geprüft; die
- * übersprungenen Adressen nennt die Logzeile „Amazon-Adressen wegen der Sperre übersprungen“.
  */
 export const ZEITBUDGET_SEKUNDEN = 2025
 
-/** Passt eine Wartezeit von `wartenMs` noch in das Budget? Ohne Budget (<= 0) immer. */
-export function passtInsBudget(startMs: number, jetztMs: number, budgetSekunden: number, wartenMs = 0): boolean {
-  if (budgetSekunden <= 0) return true
-  return jetztMs - startMs + wartenMs <= budgetSekunden * 1000
+/** Liegt `jetztMs` noch im Budget? Ohne Budget (<= 0) immer. */
+export function passtInsBudget(startMs: number, jetztMs: number, budgetSekunden: number): boolean {
+  return budgetSekunden <= 0 || jetztMs - startMs <= budgetSekunden * 1000
 }
 
 /**
  * Reihenfolge und Umfang eines Laufs: Vorrang zuerst, dann nie Geprüftes und die ältesten Befunde.
  * Was wegen des Limits nicht drankommt, bleibt fällig und rückt im nächsten Lauf nach vorn.
- * Der gesperrte Host (Amazon) bekommt höchstens `GEDROSSELT_JE_LAUF` Plätze: seine Nichtauskünfte behalten ihr
- * altes Datum und stünden sonst jede Woche vorn, bis das Limit nur noch aus übersprungenen Adressen besteht.
  */
-export const GEDROSSELT_JE_LAUF = 60
-
-/** Drossel nur, wenn der Vorlauf eine Sperre erlebt hat; sonst bleibt Amazon bis zum Limit ungedrosselt. */
-export function drosselNachVorlauf(vorlaufGesperrt: boolean | undefined): number {
-  return vorlaufGesperrt ? GEDROSSELT_JE_LAUF : Number.POSITIVE_INFINITY
-}
-
-/**
- * Plätze je Lauf für fällige `unklar`-Adressen (18.12.2026): Nach „ältestes Datum zuerst“ standen 25 unklar-Adressen
- * vom 16.11. hinter über 2.000 Alt-Befunden vom 20.09., und Amazon bekommt nur `GEDROSSELT_JE_LAUF` Plätze — sie kamen nie dran.
- * 20 je Lauf (ein Drittel des Amazon-Rahmens): die 137 unklar-Adressen sind in sieben Wochenläufen durch, nie alle auf einmal.
- */
-export const UNKLAR_JE_LAUF = 20
-
-export function waehleArbeit(
-  offen: string[],
-  geprueftAm: (url: string) => string | undefined,
-  vorrang: ReadonlySet<string>,
-  limit: number,
-  gedrosselt: (url: string) => boolean = () => false,
-  maxGedrosselt = GEDROSSELT_JE_LAUF,
-  istUnklar: (url: string) => boolean = () => false,
-  maxUnklar = UNKLAR_JE_LAUF,
-): string[] {
+export function waehleArbeit(offen: string[], geprueftAm: (url: string) => string | undefined, vorrang: ReadonlySet<string>, limit: number): string[] {
   const alter = (u: string) => geprueftAm(u) ?? ''
-  const nachAlter = [...offen].sort((a, b) => Number(vorrang.has(b)) - Number(vorrang.has(a)) || alter(a).localeCompare(alter(b)))
-  /* Hinter dem Vorrang, vor dem Rest: die ältesten fälligen unklar-Adressen, höchstens `maxUnklar`. */
-  const reserviert = new Set(nachAlter.filter((u) => !vorrang.has(u) && istUnklar(u)).slice(0, maxUnklar))
-  const sortiert = [...nachAlter.filter((u) => vorrang.has(u)), ...reserviert, ...nachAlter.filter((u) => !vorrang.has(u) && !reserviert.has(u))]
-  let drossel = 0
-  const zugelassen = sortiert.filter((u) => !gedrosselt(u) || ++drossel <= maxGedrosselt)
-  return limit > 0 ? zugelassen.slice(0, limit) : zugelassen
+  const sortiert = [...offen].sort((a, b) => Number(vorrang.has(b)) - Number(vorrang.has(a)) || alter(a).localeCompare(alter(b)))
+  return limit > 0 ? sortiert.slice(0, limit) : sortiert
 }
 
 /** Zählt einen Befund dieses Laufs: unbrauchbar (404/region) und, getrennt davon, echte Auskunft. */
@@ -107,6 +65,7 @@ export function zaehleBefund(zaehler: { tot: number; auskuenfte: number }, statu
  * Argumente der Schlusszeile (nach dem Namen) des Laufs: gezählt wird, was in diesem Lauf echte Auskunft war (`istAuskunft`), nicht jede
  * geprüfte Adresse. Nichts fällig (0 geprüft) ist Normalfall; geprüft ohne eine Auskunft ist Misserfolg.
  */
-export function linkCheckEnde(geprueft: number, auskuenfte: number, gesperrt: boolean): [number, string | undefined, undefined, boolean, boolean] {
-  return [auskuenfte, geprueft && !auskuenfte ? 'nur Nichtauskünfte' : undefined, undefined, geprueft === 0, gesperrt]
+export function linkCheckEnde(geprueft: number, auskuenfte: number): [number, string | undefined, undefined, boolean, boolean] {
+  /* Letzter Wert: `gesperrt` der Quellen-Gesundheit, früher die Amazon-Sperre; `false` räumt den alten Stand ab. */
+  return [auskuenfte, geprueft && !auskuenfte ? 'nur Nichtauskünfte' : undefined, undefined, geprueft === 0, false]
 }

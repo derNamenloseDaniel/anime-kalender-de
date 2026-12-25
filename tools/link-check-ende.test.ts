@@ -9,10 +9,10 @@ import { linkCheckEnde, meldeLinkCheckZwischenstand, zaehleBefund } from '../pip
 import { istAuskunft, istTot } from '../pipeline/lib/link-befund.ts'
 
 /* --- Funktion: nichts fällig, nur Nichtauskünfte, genau eine Auskunft, mehrere --- */
-assert.deepEqual(linkCheckEnde(0, 0, false), [0, undefined, undefined, true, false], 'nichts fällig: Normalfall')
-assert.deepEqual(linkCheckEnde(5, 0, true), [0, 'nur Nichtauskünfte', undefined, false, true], 'geprüft ohne Auskunft: Misserfolg')
-assert.deepEqual(linkCheckEnde(5, 1, true), [1, undefined, undefined, false, true], 'genau eine Auskunft: Erfolg')
-assert.deepEqual(linkCheckEnde(7, 3, false), [3, undefined, undefined, false, false], 'gezählt werden Auskünfte, nicht Geprüfte')
+assert.deepEqual(linkCheckEnde(0, 0), [0, undefined, undefined, true, false], 'nichts fällig: Normalfall')
+assert.deepEqual(linkCheckEnde(5, 0), [0, 'nur Nichtauskünfte', undefined, false, false], 'geprüft ohne Auskunft: Misserfolg')
+assert.deepEqual(linkCheckEnde(5, 1), [1, undefined, undefined, false, false], 'genau eine Auskunft: Erfolg')
+assert.deepEqual(linkCheckEnde(7, 3), [3, undefined, undefined, false, false], 'gezählt werden Auskünfte, nicht Geprüfte')
 
 /* tot (404/region) und Auskunft sind getrennte Zähler; 404 und region zählen für beide, 403 für keinen. */
 const z = { tot: 0, auskuenfte: 0 }
@@ -28,7 +28,7 @@ for (const [s, soll] of erwartet) assert.equal(istAuskunft(s), soll, `istAuskunf
 const nurFuenfhundert = { tot: 0, auskuenfte: 0 }
 for (const s of [500, 503, 503]) zaehleBefund(nurFuenfhundert, s)
 assert.deepEqual(nurFuenfhundert, { tot: 0, auskuenfte: 0 }, 'ein Lauf nur mit 5xx hat keine Auskunft')
-assert.deepEqual(linkCheckEnde(3, nurFuenfhundert.auskuenfte, false), [0, 'nur Nichtauskünfte', undefined, false, false], 'nur 5xx: Misserfolg')
+assert.deepEqual(linkCheckEnde(3, nurFuenfhundert.auskuenfte), [0, 'nur Nichtauskünfte', undefined, false, false], 'nur 5xx: Misserfolg')
 assert.equal(meldeLinkCheckZwischenstand({ a: { status: 503, geprueftAm: 'h' }, b: { status: 200, geprueftAm: 'h' } }, 'h', () => {}), 1, 'Zwischenstand: 503 zählt nicht')
 const erst = (extra: object) => ({ status: 'unklar', geprueftAm: 'h', ...extra })
 assert.equal(meldeLinkCheckZwischenstand({ a: erst({ erstes404: 'h' }) }, 'h', () => {}), 1, 'Zwischenstand: erstes Netflix-404 von heute ist Auskunft')

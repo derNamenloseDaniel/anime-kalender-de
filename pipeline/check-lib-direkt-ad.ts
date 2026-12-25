@@ -278,7 +278,7 @@ async function pruefeNetflixTitelseite(): Promise<void> {
   const ok = await holeNetflixTitelseite('https://www.netflix.com/title/81234567')
   gleich('holeNetflixTitelseite: 200 liefert Status und Text', ok, { status: 200, text: '<html>Deutsch</html>' })
   gleich('holeNetflixTitelseite: Abruf geht an die deutsche Titelseite der Kennung', aufrufe[0]?.url, 'https://www.netflix.com/de/title/81234567')
-  gleich('holeNetflixTitelseite: Weiterleitungen werden verfolgt', aufrufe[0]?.init?.redirect, 'follow')
+  gleich('holeNetflixTitelseite: Weiterleitungen folgt nur abrufeErlaubt, Schritt für Schritt', aufrufe[0]?.init?.redirect, 'manual')
   const kopf = (aufrufe[0]?.init?.headers ?? {}) as Record<string, string>
   gleich('holeNetflixTitelseite: Sprachkopf deutsch', kopf['Accept-Language'], 'de-DE,de;q=0.9')
   pruefe('holeNetflixTitelseite: ehrliche Kennung des Projekts im User-Agent', String(kopf['User-Agent']).startsWith('anime-kalender.de/1.0 (+https://anime-kalender.de;'), kopf)

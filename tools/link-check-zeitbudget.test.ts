@@ -11,12 +11,10 @@ import { passtInsBudget, waehleArbeit, ZEITBUDGET_SEKUNDEN } from '../pipeline/l
 assert.equal(ZEITBUDGET_SEKUNDEN, 2025, 'Budget = 75 % von 45 min')
 
 /* --- passtInsBudget: genau an der Grenze, eins drüber, deutlich drüber, ohne Budget --- */
-assert.equal(passtInsBudget(1000, 1000 + 100_000, 100, 0), true, 'genau an der Grenze passt')
-assert.equal(passtInsBudget(1000, 1000 + 100_001, 100, 0), false, 'eine ms drüber passt nicht')
-assert.equal(passtInsBudget(0, 10_000, 100, 91_000), false, 'Wartezeit zählt mit')
-assert.equal(passtInsBudget(0, 10_000, 100, 90_000), true, 'Wartezeit genau an der Grenze')
-assert.equal(passtInsBudget(0, 9_999_999_999, 0, 3_600_000), true, 'Budget 0 = ohne Grenze')
-assert.equal(passtInsBudget(0, 0, 2025, 3_600_000), false, 'eine Wartezeit von 60 min passt nie ins Standardbudget')
+assert.equal(passtInsBudget(1000, 1000 + 100_000, 100), true, 'genau an der Grenze passt')
+assert.equal(passtInsBudget(1000, 1000 + 100_001, 100), false, 'eine ms drüber passt nicht')
+assert.equal(passtInsBudget(0, 9_999_999_999, 0), true, 'Budget 0 = ohne Grenze')
+assert.equal(passtInsBudget(0, 1, -1), true, 'negatives Budget = ohne Grenze')
 
 /* --- waehleArbeit: Grenze und Rotation --- */
 const stand: Record<string, string | undefined> = { a: '2026-09-10', b: undefined, c: '2026-08-01', d: '2026-09-01', e: '2026-07-01' }

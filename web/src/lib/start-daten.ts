@@ -101,6 +101,34 @@ export function planeNachladen(starte: () => void, bilder = 'article img'): () =
   return () => abbau.forEach((a) => a())
 }
 
+/** Was der Start schon hat, bevor der volle Datensatz da ist. */
+interface Startteile {
+  teil?: WochenStart
+  dbTeil?: DatenbankStart
+  metaTeil?: DataMeta
+  saisonTeil?: SaisonStart
+}
+
+/** Steht die Ansicht aus einem Startteil, folgen die vollen Dateien (`planeNachladen`) und danach die Nachlade-Pakete. */
+function useNachladen({ teil, dbTeil, metaTeil, saisonTeil }: Startteile, voll: Dataset | undefined, starteVoll: () => void): void {
+  useEffect(() => {
+    if ((!teil && !dbTeil && !metaTeil) || voll) return
+    return planeNachladen(starteVoll, dbTeil ? 'main img' : undefined)
+  }, [teil, dbTeil, metaTeil, voll, starteVoll])
+  useEffect(() => (saisonTeil && !voll ? planeNachladen(starteVoll, 'main img') : undefined), [saisonTeil, voll, starteVoll])
+
+  /* Erst wenn der volle Datensatz da ist, liegen die Nachlade-Pakete im Leerlauf bereit. */
+  useEffect(() => (voll ? nachladeVorwaermen() : undefined), [voll])
+}
+
+/** Der Tab heißt schon wie der Titel, wenn der Verlaufseintrag entsteht (`titelNachEintrag`). */
+function useTabTitelQuelle(data: Dataset | undefined): void {
+  useEffect(() => {
+    setzeTabTitelQuelle(data ? (id) => tabTitelFuerId(data, id) : undefined)
+    return () => setzeTabTitelQuelle(undefined)
+  }, [data])
+}
+
 /**
  * **Die Daten der App: erst die Woche, dann alles.**
  *
@@ -169,22 +197,11 @@ export function useStartdaten(route: AppRoute, heute: string, schalter: DbSchalt
   useEffect(() => {
     if (verlangtVoll) starteVoll()
   }, [verlangtVoll, starteVoll])
-  useEffect(() => {
-    if ((!teil && !dbTeil && !metaTeil) || voll) return
-    return planeNachladen(starteVoll, dbTeil ? 'main img' : undefined)
-  }, [teil, dbTeil, metaTeil, voll, starteVoll])
-  useEffect(() => (saisonTeil && !voll ? planeNachladen(starteVoll, 'main img') : undefined), [saisonTeil, voll, starteVoll])
-
-  /* Erst wenn der volle Datensatz da ist, liegen die Nachlade-Pakete im Leerlauf bereit. */
-  useEffect(() => (voll ? nachladeVorwaermen() : undefined), [voll])
+  useNachladen({ teil, dbTeil, metaTeil, saisonTeil }, voll, starteVoll)
 
   const metaAnsicht = useMemo(() => (metaGueltig && metaTeil ? metaDataset(metaTeil) : undefined), [metaGueltig, metaTeil])
   const data = voll ?? (teilGueltig ? teil.data : dbAnsicht ? dbTeil.data : undefined) ?? metaAnsicht ?? saison.data
-  /* Der Tab heißt schon wie der Titel, wenn der Verlaufseintrag entsteht (`titelNachEintrag`). */
-  useEffect(() => {
-    setzeTabTitelQuelle(data ? (id) => tabTitelFuerId(data, id) : undefined)
-    return () => setzeTabTitelQuelle(undefined)
-  }, [data])
+  useTabTitelQuelle(data)
 
   return { data, voll, dbStart: dbTeil, error, neuLaden }
 }

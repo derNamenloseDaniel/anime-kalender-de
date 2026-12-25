@@ -5,6 +5,7 @@
  */
 import { kandidatenLaeufe, sammleKandidaten, zaehleGruende, type DiscoverSeite } from './lib/cartoon-kandidaten.ts'
 import { alsTitel } from './lib/cartoons.ts'
+import { ergaenzeCartoonJoyn } from './bau/cartoon-joyn.ts'
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean): void {
@@ -77,6 +78,17 @@ pruefe('Ohne Datum und Anbieter: noch nicht erschienen, kein erfundenes Jahr ode
 pruefe('Ohne Datum, aber in Deutschland verfügbar: kein „noch nicht erschienen“', alsTitel({ ...eintrag, anbieterDe: ['Netflix'] }).jpStatus === undefined)
 pruefe('Mit Startdatum: kein Status', alsTitel({ ...eintrag, start: '2027-01-01' }).jpStatus === undefined)
 pruefe('Aus der ADN-Handliste: kein Status', alsTitel({ ...eintrag, adnId: 1 }).jpStatus === undefined)
+
+/* TMDB nennt Joyn seit den Anbieterarten `free|ads` selbst: „kostenlos“ laut JustWatch darf dabei nicht verloren gehen. */
+const URL_JOYN = 'https://www.joyn.de/serien/x'
+const zugangJoyn = (arten: string[]): string | undefined => {
+  const t = alsTitel({ ...eintrag, anbieterDe: ['Joyn'] })
+  t.streams[0]!.url = URL_JOYN
+  ergaenzeCartoonJoyn([t], { [String(t.id)]: { angebote: arten.map((art) => ({ anbieter: 'Joyn', art: art as 'ADS', url: URL_JOYN })) } })
+  return t.streams.length === 1 ? t.streams[0]!.zugang : 'doppelt'
+}
+pruefe('Joyn aus TMDB, JustWatch nur werbefinanziert: kostenlos', zugangJoyn(['ADS']) === 'kostenlos')
+pruefe('Joyn aus TMDB, JustWatch auch mit Abo: nicht als kostenlos behauptet', zugangJoyn(['FLATRATE', 'FREE']) === undefined)
 
 console.log(verletzt ? `\n${verletzt} Zusicherung(en) verletzt.` : '\nAlle Zusicherungen halten.')
 if (verletzt) process.exit(1)

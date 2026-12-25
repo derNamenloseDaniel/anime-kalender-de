@@ -9,3 +9,4 @@ Detail zu `.claude/agents/bauer.md`; Wortlaut aus dem Kern (13.12.2026, Token-Di
 - **Neue Staffel = eigene Seite (Lehre 246)**, bei belegten Staffelgrenzen ein Abschnitt. Suchfehler zuerst am echten Bestand messen.
 - **K57:** Neuer Weg an einer Adresse, die schon ein Titel trägt: zuerst `staffelZuordnung()` gegen `data/anbieter-staffeln.json`; Überlappung → `data/anisearch-seiten-aufgenommen.yaml`.
 - **K58:** „Link ist eine Suche“: alle Quellen der Adresse zählen; Fix mit Fixture, Mutation und Klassenzahl (`pipeline/check-prime-suchlink-bestand.ts`).
+- **Deutsch gestrichen = Eintrag:** Verliert ein Weg durch deinen PR gewollt sein Deutsch, steht er im selben PR mit Beleg in `data/wege-gewollt-entfernt.yaml`; sonst bleibt die Delta-Wache an ihm rot (24.12.2026).

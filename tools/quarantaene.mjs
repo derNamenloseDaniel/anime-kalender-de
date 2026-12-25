@@ -40,7 +40,7 @@ export function liesMarken(text, vorsatz = MARKE) {
     if (!rest.startsWith(vorsatz)) continue
     try {
       const m = JSON.parse(rest.slice(vorsatz.length))
-      if (Number.isInteger(m.titleId)) marken.push({ titleId: m.titleId, pruefung: String(m.pruefung), grund: String(m.grund), ...(m.adressen ? { adressen: m.adressen, namen: m.namen ?? [] } : {}) })
+      if (Number.isInteger(m.titleId)) marken.push({ titleId: m.titleId, pruefung: String(m.pruefung), grund: String(m.grund), ...(m.adressen ? { adressen: m.adressen, namen: m.namen ?? [] } : {}), ...(m.seite ? { seite: m.seite } : {}) })
     } catch {
       continue
     }

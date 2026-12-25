@@ -15,7 +15,7 @@ mkdirSync(join(wurzel, 'public', 'data'), { recursive: true })
 for (const datei of readdirSync(handDaten).filter((d) => d.endsWith('.yaml'))) copyFileSync(join(handDaten, datei), join(wurzel, 'data', datei))
 cpSync(join(handDaten, 'curated'), join(wurzel, 'data', 'curated'), { recursive: true })
 writeFileSync(join(wurzel, 'data', 'anisearch-dubs.json'), JSON.stringify({ 900001: '-', 900002: 'd', 900003: '-' }))
-writeFileSync(join(wurzel, 'public', 'data', 'ohne-synchro.json'), JSON.stringify([900001, 900002, 900003].map((id) => ({ id, titleRomaji: `Probe ${id}`, jpStart: '2020-01-01' }))))
+writeFileSync(join(wurzel, 'public', 'data', 'ohne-synchro.json'), JSON.stringify([900001, 900002, 900003].map((id) => ({ id, titleRomaji: `Probe ${id}`, jpStart: '2020-01-01', anisearchId: id - 100_000 }))))
 process.env.AK_ROOT = wurzel
 const { schreibeKernUndNews } = await import('./bau/13-5-kerndateien.ts')
 
@@ -53,6 +53,7 @@ try {
   pruefe('der Bau bricht mit Exit 1 an genau einem Befund ab', code === 1 && befunde.length === 1 && befunde[0]!.includes('Titel 900002 (Probe 900002): hinter dem Toggle'), { code, befunde })
   const marken = liesMarken(ausgabe)
   pruefe('der Befund trägt genau eine Marke mit Kennung und Name', JSON.stringify(marken.map((m) => [m.titleId, m.namen])) === '[[900002,["Probe 900002"]]]', marken)
+  pruefe('die Marke nennt seine aniSearch-Seite: Unter ihr führt der Sammel-PR die Marke, die draußen bleiben soll', JSON.stringify(marken[0]?.seite) === '{"id":800002,"titel":[900002]}', marken)
 } finally {
   rmSync(wurzel, { recursive: true, force: true })
 }

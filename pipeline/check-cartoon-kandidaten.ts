@@ -1,0 +1,62 @@
+/**
+ * Zusicherung zu `lib/cartoon-kandidaten.ts` (25.12.2026): „Miraculous Stellar Force“ (TMDB 293357, französisch, in Produktion, ohne
+ * Startdatum, IMDb tt37230918) und alle anderen Animationsserien, die nicht japanisch, chinesisch oder koreanisch sind, werden erfragt.
+ * Die Attrappe wertet die `discover`-Parameter aus, wie TMDB es tut; der Treffer 293357 trägt die am 25.12.2026 gemessenen Felder.
+ */
+import { kandidatenLaeufe, sammleKandidaten, type DiscoverSeite } from './lib/cartoon-kandidaten.ts'
+
+let verletzt = 0
+function pruefe(name: string, ok: boolean): void {
+  if (ok) return void console.log(`  ✓ ${name}`)
+  verletzt++
+  console.error(`  ✖ ${name}`)
+}
+
+const HEUTE = '2026-12-25'
+type Serie = { id: number; original_language: string; first_air_date?: string; de?: string; status?: number }
+const SERIEN: Serie[] = [
+  { id: 293357, original_language: 'fr', first_air_date: '', status: 2 },
+  { id: 456, original_language: 'en', first_air_date: '1989-12-17', de: 'flatrate', status: 0 },
+  { id: 2, original_language: 'ru', first_air_date: '2009-01-07', de: 'free' },
+  { id: 3, original_language: 'de', first_air_date: '2007-03-03', de: 'ads' },
+  { id: 4, original_language: 'ja', first_air_date: '2010-01-01', de: 'flatrate' },
+  { id: 5, original_language: 'ko', first_air_date: '2011-01-01', de: 'rent' },
+  { id: 6, original_language: 'es', first_air_date: '2027-04-01' },
+  { id: 7, original_language: 'zh', first_air_date: '', status: 1 },
+  { id: 8, original_language: 'en', first_air_date: '2010-05-05', status: 2 },
+  { id: 9, original_language: 'hi', first_air_date: '2027-01-01' },
+  { id: 10, original_language: 'en', first_air_date: '', status: 1 },
+]
+
+function attrappe(basis: string): DiscoverSeite {
+  const p = new URLSearchParams(basis)
+  const treffer = SERIEN.filter((s) => {
+    const sprache = p.get('with_original_language')
+    if (sprache && !sprache.split('|').includes(s.original_language)) return false
+    const ab = p.get('first_air_date.gte')
+    if (ab && !(s.first_air_date && s.first_air_date >= ab)) return false
+    if (p.get('watch_region') && !p.get('with_watch_monetization_types')!.split('|').includes(s.de ?? '')) return false
+    const status = p.get('with_status')
+    return !status || status.split('|').includes(String(s.status))
+  })
+  return { results: treffer, total_pages: 1 }
+}
+
+console.log('Cartoon-Kandidaten:')
+const verworfen = new Map<number, string>()
+const ids = new Set(await sammleKandidaten(kandidatenLaeufe(HEUTE), async (basis) => attrappe(basis), () => {}, verworfen))
+pruefe('293357 (französisch, in Produktion, ohne Datum) ist Kandidat', ids.has(293357))
+pruefe('Vor 2000 gestartet (Die Simpsons, TMDB 456) ist Kandidat', ids.has(456))
+pruefe('Kostenlos verfügbar, russisch: Kandidat', ids.has(2))
+pruefe('Mit Werbung verfügbar, deutsch: Kandidat', ids.has(3))
+pruefe('Angekündigt mit Datum, spanisch: Kandidat', ids.has(6))
+pruefe('Geplant ohne Datum, englisch: Kandidat', ids.has(10))
+pruefe('Japanisch und koreanisch bleiben beim Anime-Weg', !ids.has(4) && !ids.has(5))
+pruefe('Chinesisch geplant ohne Datum: nicht über diesen Weg', !ids.has(7))
+pruefe('Alte Serie mit Produktionsstatus, nicht in Deutschland: nicht als angekündigt', !ids.has(8))
+pruefe('Angekündigt in einer Sprache ohne übliche deutsche Fassung: nicht', !ids.has(9))
+pruefe('Jeder Verworfene trägt einen Grund', [4, 5, 7, 8, 9].every((id) => verworfen.has(id)))
+pruefe('Ein Kandidat steht nicht unter den Verworfenen', [...ids].every((id) => !verworfen.has(id)))
+
+console.log(verletzt ? `\n${verletzt} Zusicherung(en) verletzt.` : '\nAlle Zusicherungen halten.')
+if (verletzt) process.exit(1)

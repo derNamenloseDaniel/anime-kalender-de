@@ -188,6 +188,7 @@ pipeline/check-cartoon-belege-bau.ts
 pipeline/check-cartoon-handliste-lauf.ts
 pipeline/check-cartoon-handliste.ts
 pipeline/check-cartoon-jw-wege-bau.ts
+pipeline/check-cartoon-kandidaten.ts
 pipeline/check-cartoon-pruefregeln.ts
 pipeline/check-cartoon-reihen-lauf.ts
 pipeline/check-cartoon-reihen.ts

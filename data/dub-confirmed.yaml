@@ -43423,6 +43423,10 @@
   platform: primevideo
   url: https://www.amazon.de/gp/video/detail/B0FC7GPC31
   dub: true
+  dubRanges:
+    - from: 1
+      to: 13
+      dub: true
   kanalMessung: ja
   checkedAt: '2026-12-24'
   zweiteQuelle: "Anime2You 2026-10-01: 1. Oktober: »Berserk« – Part 1 Episoden: 13 (komplett) Sprache: Deutsch, Japanisch (UT) Stream: aniverse — https://www.anime2you.de/news/1056322/aniverse-oktober-2026-neuzugaenge/"

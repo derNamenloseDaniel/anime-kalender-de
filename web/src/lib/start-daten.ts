@@ -224,9 +224,8 @@ export function useStartdaten(route: AppRoute, heute: string, schalter: DbSchalt
   useNachladen({ teil, dbTeil, metaTeil, saisonTeil, titelTeil }, voll, starteVoll)
 
   const metaAnsicht = useMemo(() => (metaGueltig && metaTeil ? metaDataset(metaTeil) : undefined), [metaGueltig, metaTeil])
-  const vorVoll = (teilGueltig ? teil.data : dbAnsicht ? dbTeil.data : undefined) ?? metaAnsicht ?? saison.data
-  const data = voll ?? vorVoll ?? titel.hintergrund
+  const data = voll ?? (teilGueltig ? teil.data : dbAnsicht ? dbTeil.data : undefined) ?? metaAnsicht ?? saison.data ?? titel.hintergrund
   useTabTitelQuelle(data)
 
-  return { data, voll, dbStart: dbTeil, panel: voll ?? titelTeil?.data, ohneTermine: !voll && !vorVoll && data !== undefined, error, neuLaden }
+  return { data, voll, dbStart: dbTeil, panel: voll ?? titelTeil?.data, ohneTermine: data !== undefined && data === titel.hintergrund, error, neuLaden }
 }

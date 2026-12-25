@@ -24,10 +24,10 @@ globalThis.PerformanceObserver = class {
   }
 }
 let jetzt = 0
-const echt = globalThis.performance
+const echt = Object.getOwnPropertyDescriptor(globalThis, 'performance')
 Object.defineProperty(globalThis, 'performance', {
   configurable: true,
-  value: { now: () => jetzt, getEntriesByType: (art) => (art === 'navigation' ? [{ domContentLoadedEventEnd: 41.7 }] : []) },
+  value: { now: () => jetzt, getEntriesByType: (art) => (art === 'navigation' ? [{ domContentLoadedEventEnd: 40.7 }] : []) },
 })
 globalThis.window = {}
 
@@ -64,7 +64,7 @@ try {
   jetzt = 2500
   assert.equal(ruhig([1000, 1500, 15_000]), false)
   jetzt = 2501
-  assert.deepEqual(ruhig([1000, 1500, 15_000]), { stand: 'ruhe', lcp: 90, lange: [], nav: 41 })
+  assert.deepEqual(ruhig([1000, 1500, 15_000]), { stand: 'ruhe', lcp: 90, lange: [], nav: 40 })
 
   // Ein noch nicht zugestellter Task, der nach `ab` endet, verlängert das Warten und steht im Ergebnis.
   const lang = neu()
@@ -72,7 +72,7 @@ try {
   jetzt = 4000
   assert.equal(ruhig([1000, 1500, 15_000]), false)
   jetzt = 4501
-  assert.deepEqual(ruhig([1000, 1500, 15_000]), { stand: 'ruhe', lcp: 0, lange: [1800, 60], nav: 41 })
+  assert.deepEqual(ruhig([1000, 1500, 15_000]), { stand: 'ruhe', lcp: 0, lange: [1800, 60], nav: 40 })
 
   // Seite kommt nicht zur Ruhe: bis zur Frist warten, danach mit dem bisherigen Stand auslesen.
   const unruhig = neu()
@@ -80,9 +80,9 @@ try {
   jetzt = 16_000
   assert.equal(ruhig([1000, 1500, 15_000]), false)
   jetzt = 16_001
-  assert.deepEqual(ruhig([1000, 1500, 15_000]), { stand: 'frist', lcp: 0, lange: [100], nav: 41 })
+  assert.deepEqual(ruhig([1000, 1500, 15_000]), { stand: 'frist', lcp: 0, lange: [100], nav: 40 })
 } finally {
-  Object.defineProperty(globalThis, 'performance', { configurable: true, value: echt })
+  Object.defineProperty(globalThis, 'performance', echt)
   delete globalThis.PerformanceObserver
   delete globalThis.window
 }

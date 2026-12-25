@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-24T23:13:48.428Z",
+  "stand": "2026-12-25T02:27:38.565Z",
   "verweise": [
     {
       "titleId": 99629,
@@ -8116,6 +8116,28 @@
       "seriesId": null,
       "grund": "der Anbieter führt 23 + 25 Folgen, und die belegten Titel füllen sie exakt — für 1 weitere ist dort kein Platz",
       "geprueftAm": null,
+      "entferntAm": "2026-12-25",
+      "letzterWeg": false
+    },
+    {
+      "titleId": 21428,
+      "titel": "Grimgar, Ashes and Illusions",
+      "plattform": "crunchyroll",
+      "url": "https://www.crunchyroll.com/watch/G4VUQEP24",
+      "seriesId": null,
+      "grund": "Videokennung G4VUQEP24 gibt es nicht mehr",
+      "geprueftAm": "2026-11-30",
+      "entferntAm": "2026-12-25",
+      "letzterWeg": true
+    },
+    {
+      "titleId": 107068,
+      "titel": "Karakai Jozu no Takagi-san: Staffel 2",
+      "plattform": "crunchyroll",
+      "url": "https://www.crunchyroll.com/watch/GEVUZE9V9",
+      "seriesId": "G6X0P133Y",
+      "grund": "der Anbieter führt unter dieser Adresse eine Folge einer anderen Staffel",
+      "geprueftAm": "2026-12-14",
       "entferntAm": "2026-12-25",
       "letzterWeg": false
     },

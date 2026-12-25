@@ -2063,7 +2063,7 @@
         "Shin Seiki Evangelion"
       ]
     },
-    "fetchedAt": "2026-12-16T04:01:59.752Z"
+    "fetchedAt": "2026-12-25T06:01:34.169Z"
   },
   "31": {
     "anisearchId": 1301,
@@ -2196,7 +2196,7 @@
         "Neon Genesis Evangelion: Death and Rebirth"
       ]
     },
-    "fetchedAt": "2026-12-16T04:02:21.714Z"
+    "fetchedAt": "2026-12-25T06:01:54.627Z"
   },
   "32": {
     "anisearchId": 2877,
@@ -2328,7 +2328,7 @@
         "Shin Seiki Evangelion Gekijouban: The End of Evangelion"
       ]
     },
-    "fetchedAt": "2026-12-16T04:02:28.996Z"
+    "fetchedAt": "2026-12-25T06:02:01.498Z"
   },
   "33": {
     "anisearchId": 927,
@@ -2337,10 +2337,6 @@
       {
         "provider": "amazon-de",
         "url": "https://www.amazon.de/dp/B0FC7GPC31?tag=anisearch.de-21"
-      },
-      {
-        "provider": "netflix",
-        "url": "https://www.netflix.com/title/80243876"
       }
     ],
     "info": {
@@ -2445,7 +2441,7 @@
         "Berserk TV"
       ]
     },
-    "fetchedAt": "2026-12-16T04:02:07.174Z"
+    "fetchedAt": "2026-12-25T06:01:41.041Z"
   },
   "43": {
     "anisearchId": 2088,
@@ -9883,7 +9879,7 @@
           "dubbed": true,
           "released": "15.07.2004 - 28.02.2005",
           "publisher": [
-            "Kazé Deutschland",
+            "Kazé (DE)",
             "Hardball Films"
           ]
         },
@@ -9904,7 +9900,7 @@
           "dubbed": true,
           "released": "13.07.2004 - 25.01.2005",
           "publisher": [
-            "Kazé France",
+            "Kazé (FR)",
             "Animation Digital Network"
           ]
         },
@@ -9954,7 +9950,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T04:21:50.617Z"
+    "fetchedAt": "2026-12-25T06:02:08.369Z"
   },
   "135": {
     "anisearchId": 193,
@@ -15229,7 +15225,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T04:21:57.771Z"
+    "fetchedAt": "2026-12-25T06:02:15.259Z"
   },
   "200": {
     "anisearchId": 2650,
@@ -20085,7 +20081,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T04:18:37.601Z"
+    "fetchedAt": "2026-12-25T06:09:25.760Z"
   },
   "268": {
     "anisearchId": 2982,
@@ -35767,7 +35763,7 @@
         "Yugi-Oh"
       ]
     },
-    "fetchedAt": "2026-11-25T04:22:05.057Z"
+    "fetchedAt": "2026-12-25T06:02:22.137Z"
   },
   "482": {
     "anisearchId": 2618,
@@ -39571,7 +39567,7 @@
           "dubbed": true,
           "released": "13.10.1995 - 07.09.1996",
           "publisher": [
-            "Kazé Deutschland",
+            "Kazé (DE)",
             "Edel Media & Entertainment GmbH",
             "Animation Digital Network (DE)"
           ]
@@ -39593,7 +39589,7 @@
           "dubbed": true,
           "released": "23.12.1993 - ?",
           "publisher": [
-            "Kazé France",
+            "Kazé (FR)",
             "Mediawan Thematics",
             "Animation Digital Network"
           ]
@@ -39645,7 +39641,7 @@
         "Sailormoon"
       ]
     },
-    "fetchedAt": "2026-11-25T04:22:12.209Z"
+    "fetchedAt": "2026-12-25T06:02:29.057Z"
   },
   "531": {
     "anisearchId": 2150,
@@ -107336,7 +107332,7 @@
         "Naruto: Hurricane Chronicles"
       ]
     },
-    "fetchedAt": "2026-11-25T04:22:26.675Z"
+    "fetchedAt": "2026-12-25T06:02:36.002Z"
   },
   "1736": {
     "anisearchId": 3358,
@@ -142917,7 +142913,7 @@
         "Robin Hood The Boyhood Adventures"
       ]
     },
-    "fetchedAt": "2026-11-25T04:22:33.807Z"
+    "fetchedAt": "2026-12-25T06:02:42.809Z"
   },
   "2544": {
     "anisearchId": 3263,
@@ -202903,7 +202899,7 @@
           "dubbed": true,
           "released": "26.10.2009 - 27.11.2009",
           "publisher": [
-            "Kazé Deutschland",
+            "Kazé (DE)",
             "Crunchyroll"
           ]
         },
@@ -202924,7 +202920,7 @@
           "dubbed": true,
           "released": "06.01.2010 - 03.03.2010",
           "publisher": [
-            "Kazé France",
+            "Kazé (FR)",
             "Crunchyroll"
           ]
         },
@@ -202977,7 +202973,7 @@
         "Vampire Knight: Season 2"
       ]
     },
-    "fetchedAt": "2026-11-25T04:22:40.947Z"
+    "fetchedAt": "2026-12-25T06:02:49.609Z"
   },
   "4756": {
     "anisearchId": 5375,
@@ -275007,7 +275003,7 @@
           "dubbed": true,
           "released": "03.09.2012 - ?",
           "publisher": [
-            "Kazé France"
+            "Kazé (FR)"
           ]
         },
         {
@@ -275057,7 +275053,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T04:22:48.093Z"
+    "fetchedAt": "2026-12-25T06:02:56.421Z"
   },
   "9515": {
     "anisearchId": 6511,
@@ -382080,7 +382076,7 @@
           "released": "08.10.2014 - 25.03.2015",
           "publisher": [
             "Crunchyroll",
-            "Kazé Deutschland",
+            "Kazé (DE)",
             "Animation Digital Network (DE)"
           ]
         },
@@ -382153,7 +382149,7 @@
         "Parasitic Beasts"
       ]
     },
-    "fetchedAt": "2026-11-25T04:22:55.240Z"
+    "fetchedAt": "2026-12-25T06:03:03.318Z"
   },
   "20624": {
     "anisearchId": 9482,
@@ -395107,7 +395103,7 @@
         "Kangoku Gakuen"
       ]
     },
-    "fetchedAt": "2026-11-25T04:23:02.385Z"
+    "fetchedAt": "2026-12-25T06:03:10.106Z"
   },
   "20808": {
     "anisearchId": 9789,
@@ -466317,7 +466313,7 @@
           "released": "03.10.2017 - 30.03.2021",
           "publisher": [
             "Crunchyroll",
-            "Kazé Deutschland"
+            "Kazé (DE)"
           ]
         },
         {
@@ -466396,7 +466392,7 @@
         "Black Clover TV"
       ]
     },
-    "fetchedAt": "2026-11-25T04:23:09.668Z"
+    "fetchedAt": "2026-12-25T06:03:16.973Z"
   },
   "97947": {
     "anisearchId": 10197,
@@ -472616,7 +472612,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T04:23:17.029Z"
+    "fetchedAt": "2026-12-25T06:03:23.837Z"
   },
   "98332": {
     "anisearchId": 12220,
@@ -491116,7 +491112,7 @@
         "Recommendation of the Wonderful Virtual Life"
       ]
     },
-    "fetchedAt": "2026-11-25T04:23:24.171Z"
+    "fetchedAt": "2026-12-25T06:03:30.628Z"
   },
   "99727": {
     "anisearchId": 12681,
@@ -518763,11 +518759,7 @@
     "streams": [
       {
         "provider": "primevideo-channel-aniverse-de",
-        "url": "https://www.amazon.de/dp/B0FTTR1XB9?tag=anisearch.de-21"
-      },
-      {
-        "provider": "amazon-de",
-        "url": "https://www.amazon.de/dp/B0HGXVQX1D?tag=anisearch.de-21"
+        "url": "https://www.amazon.de/dp/B0GR27L6DG?tag=anisearch.de-21"
       },
       {
         "provider": "netflix",
@@ -518902,7 +518894,7 @@
         "KnY"
       ]
     },
-    "fetchedAt": "2026-11-25T04:23:38.606Z"
+    "fetchedAt": "2026-12-25T06:03:44.370Z"
   },
   "101923": {
     "anisearchId": 11917,
@@ -537730,7 +537722,7 @@
           "released": "04.10.2018 - 20.12.2018",
           "publisher": [
             "Crunchyroll",
-            "Kazé Deutschland"
+            "Kazé (DE)"
           ]
         },
         {
@@ -537790,7 +537782,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T04:23:31.321Z"
+    "fetchedAt": "2026-12-25T06:03:37.495Z"
   },
   "103872": {
     "anisearchId": 13777,
@@ -577080,7 +577072,7 @@
           "released": "06.12.2020 - 28.03.2021",
           "publisher": [
             "Wakanim DE",
-            "Kazé Deutschland"
+            "Kazé (DE)"
           ]
         },
         {
@@ -577164,7 +577156,7 @@
         "Attack on Titan: Staffel 4"
       ]
     },
-    "fetchedAt": "2026-11-25T04:23:45.763Z"
+    "fetchedAt": "2026-12-25T06:03:51.156Z"
   },
   "110287": {
     "anisearchId": 14586,
@@ -601649,7 +601641,7 @@
         "Log Horizon: Staffel 3"
       ]
     },
-    "fetchedAt": "2026-11-25T04:24:00.207Z"
+    "fetchedAt": "2026-12-25T06:03:58.102Z"
   },
   "114863": {
     "anisearchId": 10559,
@@ -606911,7 +606903,7 @@
           "released": "02.10.2020 - 18.12.2020",
           "publisher": [
             "Crunchyroll",
-            "Kazé Deutschland",
+            "Kazé (DE)",
             "AniMoon Publishing GmbH"
           ]
         },
@@ -606979,7 +606971,7 @@
         "000 lives."
       ]
     },
-    "fetchedAt": "2026-11-25T04:24:07.359Z"
+    "fetchedAt": "2026-12-25T06:04:04.976Z"
   },
   "116246": {
     "anisearchId": 15316,
@@ -620462,7 +620454,7 @@
           "released": "02.07.2021 - 17.09.2021",
           "publisher": [
             "Crunchyroll",
-            "Kazé Deutschland"
+            "Kazé (DE)"
           ]
         },
         {
@@ -620548,7 +620540,7 @@
         "My Next Life as a Villainess: Wie überlebe ich in einem Dating-Game? 2"
       ]
     },
-    "fetchedAt": "2026-11-25T04:24:14.502Z"
+    "fetchedAt": "2026-12-25T06:04:11.782Z"
   },
   "120211": {
     "anisearchId": 15339,
@@ -631661,7 +631653,7 @@
         "Fruits Basket Season 3"
       ]
     },
-    "fetchedAt": "2026-11-25T04:24:21.640Z"
+    "fetchedAt": "2026-12-25T06:04:18.609Z"
   },
   "124195": {
     "anisearchId": 15565,
@@ -642284,7 +642276,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T04:24:28.795Z"
+    "fetchedAt": "2026-12-25T06:04:25.428Z"
   },
   "127253": {
     "anisearchId": 13424,
@@ -651330,7 +651322,7 @@
         "Demon Slayer : Le train de l’infini (TV)"
       ]
     },
-    "fetchedAt": "2026-11-25T04:26:44.820Z"
+    "fetchedAt": "2026-12-25T06:06:35.055Z"
   },
   "129898": {
     "anisearchId": 15983,
@@ -656272,7 +656264,7 @@
         "Yashahime: Princess Half-Demon - The Second Act"
       ]
     },
-    "fetchedAt": "2026-11-25T04:24:35.935Z"
+    "fetchedAt": "2026-12-25T06:04:32.233Z"
   },
   "131325": {
     "anisearchId": 18152,
@@ -657485,7 +657477,7 @@
           "released": "29.03.2022",
           "publisher": [
             "Crunchyroll",
-            "Kazé Deutschland"
+            "Kazé (DE)"
           ]
         },
         {
@@ -657506,7 +657498,7 @@
           "dubbed": true,
           "released": "13.03.2022",
           "publisher": [
-            "Kazé France"
+            "Kazé (FR)"
           ]
         },
         {
@@ -657569,7 +657561,7 @@
         "Jujutsu Kaisen 0: Städtische Fachoberschule für Magie Tokyo"
       ]
     },
-    "fetchedAt": "2026-11-25T04:24:43.081Z"
+    "fetchedAt": "2026-12-25T06:04:39.072Z"
   },
   "131584": {
     "anisearchId": 16096,
@@ -658001,7 +657993,7 @@
         "ヴァニタスのカルテ"
       ]
     },
-    "fetchedAt": "2026-11-25T04:24:50.223Z"
+    "fetchedAt": "2026-12-25T06:04:45.848Z"
   },
   "131650": {
     "anisearchId": 20585,
@@ -663355,7 +663347,7 @@
         "Mahoutsukai Reimeiki"
       ]
     },
-    "fetchedAt": "2026-11-25T04:24:57.371Z"
+    "fetchedAt": "2026-12-25T06:04:52.633Z"
   },
   "133340": {
     "anisearchId": 16357,
@@ -664073,7 +664065,8 @@
           "dubbed": true,
           "released": "09.12.2024",
           "publisher": [
-            "Yamato Video S.r.l."
+            "Yamato Video S.r.l.",
+            "Nexo Digital SRL"
           ]
         }
       ],
@@ -664119,13 +664112,17 @@
         {
           "name": "Selecta Vision",
           "url": "https://www.selecta-vision.com/catalogos/overlord-el-reino-sagrado/"
+        },
+        {
+          "name": "Nexostudios",
+          "url": "https://www.nexostudios.it/movie/overlord-il-film-capitolo-del-santo-regno/"
         }
       ],
       "synonyms": [
         "Overlord the Movie: Holy Kingdom Arc"
       ]
     },
-    "fetchedAt": "2026-11-25T04:25:04.510Z"
+    "fetchedAt": "2026-12-25T06:04:59.411Z"
   },
   "133849": {
     "anisearchId": 18801,
@@ -664538,7 +664535,7 @@
         "ドラゴンボール超 スーパーヒーロー"
       ]
     },
-    "fetchedAt": "2026-11-25T04:25:11.791Z"
+    "fetchedAt": "2026-12-25T06:05:06.326Z"
   },
   "133965": {
     "anisearchId": 16277,
@@ -665925,7 +665922,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T04:25:18.938Z"
+    "fetchedAt": "2026-12-25T06:05:13.122Z"
   },
   "134761": {
     "anisearchId": 17009,
@@ -666386,7 +666383,7 @@
         "The Case Study of Vanitas Part 2"
       ]
     },
-    "fetchedAt": "2026-11-25T04:25:26.074Z"
+    "fetchedAt": "2026-12-25T06:05:19.906Z"
   },
   "135171": {
     "anisearchId": 16426,
@@ -667865,6 +667862,7 @@
           "language": "Französisch",
           "title": "Saga of Tanya the Evil : Saison 2",
           "status": "Abgeschlossen",
+          "dubbed": true,
           "released": "08.07.2026 - 23.09.2026",
           "publisher": [
             "Crunchyroll"
@@ -667917,7 +667915,7 @@
         "Saga of Tanya the Evil II"
       ]
     },
-    "fetchedAt": "2026-11-25T04:25:33.216Z"
+    "fetchedAt": "2026-12-25T06:05:26.715Z"
   },
   "135866": {
     "anisearchId": 16392,
@@ -669784,7 +669782,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T04:25:47.477Z"
+    "fetchedAt": "2026-12-25T06:05:40.249Z"
   },
   "136309": {
     "anisearchId": 16463,
@@ -670270,7 +670268,7 @@
         "Vinland Saga 2nd Season"
       ]
     },
-    "fetchedAt": "2026-11-25T04:25:54.622Z"
+    "fetchedAt": "2026-12-25T06:05:47.029Z"
   },
   "136435": {
     "anisearchId": 16536,
@@ -671337,7 +671335,7 @@
         "Alternate World Pharmacy"
       ]
     },
-    "fetchedAt": "2026-11-25T04:26:01.768Z"
+    "fetchedAt": "2026-12-25T06:05:53.831Z"
   },
   "136795": {
     "anisearchId": 16506,
@@ -671997,7 +671995,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T04:25:40.350Z"
+    "fetchedAt": "2026-12-25T06:05:33.486Z"
   },
   "136950": {
     "anisearchId": 15385,
@@ -675580,7 +675578,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T04:26:08.909Z"
+    "fetchedAt": "2026-12-25T06:06:00.616Z"
   },
   "137877": {
     "anisearchId": 16540,
@@ -679182,7 +679180,7 @@
         "Fairy Tail: La missione dei 100 anni"
       ]
     },
-    "fetchedAt": "2026-11-25T04:26:23.408Z"
+    "fetchedAt": "2026-12-25T06:06:14.598Z"
   },
   "139170": {
     "anisearchId": 17277,
@@ -679637,7 +679635,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T04:26:30.536Z"
+    "fetchedAt": "2026-12-25T06:06:21.428Z"
   },
   "139274": {
     "anisearchId": 16592,
@@ -681794,7 +681792,7 @@
         "MHA 6"
       ]
     },
-    "fetchedAt": "2026-11-25T04:26:37.682Z"
+    "fetchedAt": "2026-12-25T06:06:28.212Z"
   },
   "139643": {
     "anisearchId": 16662,
@@ -682011,7 +682009,7 @@
         "How a Realist Hero Rebuilt the Kingdom (2022)"
       ]
     },
-    "fetchedAt": "2026-11-25T04:26:51.970Z"
+    "fetchedAt": "2026-12-25T06:09:32.563Z"
   },
   "139669": {
     "anisearchId": 20566,
@@ -688650,7 +688648,7 @@
     "streams": [
       {
         "provider": "primevideo-channel-aniverse-de",
-        "url": "https://www.amazon.de/dp/B0B6FVJXST?tag=anisearch.de-21"
+        "url": "https://www.amazon.de/dp/B0B8JY6QVR?tag=anisearch.de-21"
       },
       {
         "provider": "akiba-pass-tv",
@@ -688764,7 +688762,7 @@
         "Song of the Night Walkers"
       ]
     },
-    "fetchedAt": "2026-11-25T04:26:59.253Z"
+    "fetchedAt": "2026-12-25T06:06:41.926Z"
   },
   "141400": {
     "anisearchId": 16791,
@@ -691926,7 +691924,7 @@
         "One Piece: 14. Film - Red"
       ]
     },
-    "fetchedAt": "2026-11-25T04:27:06.400Z"
+    "fetchedAt": "2026-12-25T06:06:48.875Z"
   },
   "141907": {
     "anisearchId": 16818,
@@ -692522,7 +692520,7 @@
         "Koibito Miman."
       ]
     },
-    "fetchedAt": "2026-11-25T04:27:13.684Z"
+    "fetchedAt": "2026-12-25T06:06:55.853Z"
   },
   "141950": {
     "anisearchId": 16987,
@@ -694486,7 +694484,7 @@
         "Seven Swords Dominate"
       ]
     },
-    "fetchedAt": "2026-11-25T04:27:20.837Z"
+    "fetchedAt": "2026-12-25T06:07:02.640Z"
   },
   "142599": {
     "anisearchId": 16907,
@@ -695720,7 +695718,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T04:27:27.972Z"
+    "fetchedAt": "2026-12-25T06:07:09.415Z"
   },
   "142853": {
     "anisearchId": 16927,
@@ -697698,7 +697696,7 @@
         "Lyco Reco"
       ]
     },
-    "fetchedAt": "2026-11-25T04:27:35.126Z"
+    "fetchedAt": "2026-12-25T06:07:16.197Z"
   },
   "143271": {
     "anisearchId": 17002,
@@ -699790,7 +699788,7 @@
         "Sword of the Demon Hunter: Kijin Gentoushou"
       ]
     },
-    "fetchedAt": "2026-11-25T04:26:16.266Z"
+    "fetchedAt": "2026-12-25T06:06:07.819Z"
   },
   "143612": {
     "anisearchId": 17000,
@@ -700604,7 +700602,7 @@
         "The Ultimate Game-Battels of a Boy and the Gods"
       ]
     },
-    "fetchedAt": "2026-11-25T04:13:22.524Z"
+    "fetchedAt": "2026-12-25T06:07:22.991Z"
   },
   "144188": {
     "anisearchId": 17039,
@@ -703439,7 +703437,7 @@
         "A Shinobi’s Moment"
       ]
     },
-    "fetchedAt": "2026-11-25T04:27:42.263Z"
+    "fetchedAt": "2026-12-25T06:07:29.852Z"
   },
   "145608": {
     "anisearchId": 17166,
@@ -705542,7 +705540,7 @@
         "Kinsou no Vermeil: Gakeppuchi Majutsushi wa Saikyou no Yakusai to Mahou Sekai wo Tsukisusumu"
       ]
     },
-    "fetchedAt": "2026-11-25T04:13:36.827Z"
+    "fetchedAt": "2026-12-25T06:07:36.719Z"
   },
   "146233": {
     "anisearchId": 17191,
@@ -705754,7 +705752,7 @@
         "One Turn Kill Sister in Another World: I Started Living in Another World with My Older Sister"
       ]
     },
-    "fetchedAt": "2026-11-25T04:27:49.394Z"
+    "fetchedAt": "2026-12-25T06:07:43.519Z"
   },
   "146321": {
     "anisearchId": 17232,
@@ -708326,7 +708324,7 @@
     "streams": [
       {
         "provider": "primevideo-channel-aniverse-de",
-        "url": "https://www.amazon.de/dp/B0BY19LY2K?tag=anisearch.de-21"
+        "url": "https://www.amazon.de/dp/B0C5BHN59K?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -708419,7 +708417,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T04:27:56.538Z"
+    "fetchedAt": "2026-12-25T06:07:50.310Z"
   },
   "146859": {
     "anisearchId": 15010,
@@ -709811,10 +709809,11 @@
         "Pointy Hat Atelier",
         "Pointy Hats Workshop",
         "WHA",
-        "Atelier of Witch Hat: Das Geheimnis der Hexen"
+        "Atelier of Witch Hat: Das Geheimnis der Hexen",
+        "Witch Hat Atelier: Das Geheimnis der Hexen"
       ]
     },
-    "fetchedAt": "2026-11-25T04:28:03.685Z"
+    "fetchedAt": "2026-12-25T06:07:57.108Z"
   },
   "147133": {
     "anisearchId": 18147,
@@ -711110,7 +711109,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T04:28:10.821Z"
+    "fetchedAt": "2026-12-25T06:08:03.965Z"
   },
   "147886": {
     "anisearchId": 18017,
@@ -711385,7 +711384,7 @@
         "KamiKatsu: Meine Leben als Missionar in einer gottlosen Welt"
       ]
     },
-    "fetchedAt": "2026-11-25T04:28:17.966Z"
+    "fetchedAt": "2026-12-25T06:08:10.834Z"
   },
   "148078": {
     "anisearchId": 6050,
@@ -711746,7 +711745,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T04:28:25.105Z"
+    "fetchedAt": "2026-12-25T06:08:17.606Z"
   },
   "148116": {
     "anisearchId": 17335,
@@ -712387,7 +712386,7 @@
         "Level 1 with S-rank Drop Rate Is the Strongest"
       ]
     },
-    "fetchedAt": "2026-11-25T04:28:32.249Z"
+    "fetchedAt": "2026-12-25T06:08:24.393Z"
   },
   "148475": {
     "anisearchId": 1140,
@@ -714049,7 +714048,7 @@
         "La sirvienta que contraté es misteriosa"
       ]
     },
-    "fetchedAt": "2026-11-25T04:28:39.391Z"
+    "fetchedAt": "2026-12-25T06:08:31.193Z"
   },
   "149454": {
     "anisearchId": 20586,
@@ -714610,7 +714609,7 @@
         "Megumin: Explosión Maravillosa"
       ]
     },
-    "fetchedAt": "2026-11-25T04:28:46.534Z"
+    "fetchedAt": "2026-12-25T06:08:38.002Z"
   },
   "150077": {
     "anisearchId": 17438,
@@ -716607,7 +716606,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T04:28:53.676Z"
+    "fetchedAt": "2026-12-25T06:08:44.778Z"
   },
   "151063": {
     "anisearchId": 20587,
@@ -719062,7 +719061,7 @@
         "Tomo-chan wa Onna no Ko!"
       ]
     },
-    "fetchedAt": "2026-11-25T04:29:07.978Z"
+    "fetchedAt": "2026-12-25T06:08:51.568Z"
   },
   "151807": {
     "anisearchId": 17496,
@@ -777128,7 +777127,7 @@
         "Dan Da Dan: First Encounter"
       ]
     },
-    "fetchedAt": "2026-11-25T04:14:55.702Z"
+    "fetchedAt": "2026-12-25T06:08:58.464Z"
   },
   "171019": {
     "anisearchId": 18892,
@@ -784320,7 +784319,7 @@
         "Nukige Mitai na Shima ni Sunderu Watashi wa Dou Surya Ii desu ka? (抜きゲーみたいな島に住んでる貧乳はどうすりゃいいですか？)"
       ]
     },
-    "fetchedAt": "2026-12-24T06:01:09.300Z"
+    "fetchedAt": "2026-12-25T06:01:06.901Z"
   },
   "174390": {
     "anisearchId": 19453,
@@ -801065,12 +801064,64 @@
           "language": "Japanisch",
           "title": "Grotesqqque",
           "titleNative": "グロテスク",
-          "status": "Zukünftig",
+          "status": "Abgeschlossen",
           "released": "06.11.2026"
+        },
+        {
+          "language": "Englisch",
+          "title": "Grotesqqque",
+          "status": "Abgeschlossen",
+          "dubbed": true,
+          "released": "24.12.2026",
+          "publisher": [
+            "Aniplex of America Inc.",
+            "Netflix, Inc."
+          ]
+        },
+        {
+          "language": "Deutsch",
+          "title": "Grotesqqque",
+          "status": "Abgeschlossen",
+          "dubbed": true,
+          "released": "24.12.2026",
+          "publisher": [
+            "Netflix, Inc."
+          ]
+        },
+        {
+          "language": "Spanisch",
+          "title": "Grotesqqque",
+          "status": "Abgeschlossen",
+          "dubbed": true,
+          "released": "24.12.2026",
+          "publisher": [
+            "Netflix, Inc."
+          ]
+        },
+        {
+          "language": "Französisch",
+          "title": "Grotesqqque",
+          "status": "Abgeschlossen",
+          "dubbed": true,
+          "released": "24.12.2026",
+          "publisher": [
+            "Netflix, Inc."
+          ]
+        },
+        {
+          "language": "Italienisch",
+          "title": "Grotesqqque",
+          "status": "Abgeschlossen",
+          "dubbed": true,
+          "released": "24.12.2026",
+          "publisher": [
+            "Netflix, Inc."
+          ]
         }
       ],
       "format": "Film",
-      "episodes": 1,
+      "episodes": 3,
+      "runtimeMinutes": 36,
       "season": "Herbst 2026",
       "studios": [
         "CloverWorks Inc."
@@ -801087,7 +801138,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-10-09T09:50:03.452Z"
+    "fetchedAt": "2026-12-25T06:09:05.273Z"
   },
   "179054": {
     "anisearchId": 19463,
@@ -820838,7 +820889,7 @@
         "Hell Mode: The Hardcore Gamer Dominates in Another World with Garbage Balancing"
       ]
     },
-    "fetchedAt": "2026-12-16T04:02:14.435Z"
+    "fetchedAt": "2026-12-25T06:01:47.847Z"
   },
   "185407": {
     "anisearchId": 19933,
@@ -846940,7 +846991,7 @@
         "I Want You to Make a Disgusted Face and Show Me Your Underwear Returns"
       ]
     },
-    "fetchedAt": "2026-11-25T04:18:16.005Z"
+    "fetchedAt": "2026-12-25T06:09:18.883Z"
   },
   "196893": {
     "anisearchId": 21071,
@@ -856575,14 +856626,15 @@
           "language": "Japanisch",
           "title": "Disney: Twisted-Wonderland The Animation - Episode of Savanaclaw",
           "titleNative": "ディズニー ツイステッドワンダーランド ザ アニメーション エピソード オブ サバナクロー",
-          "status": "Zukünftig",
-          "released": "12.2026 - ?"
+          "status": "Laufend",
+          "released": "23.12.2026 - ?"
         },
         {
           "language": "Englisch",
           "title": "Disney Twisted-Wonderland: The Animation - Episode of Savanaclaw",
-          "status": "Zukünftig",
-          "released": "12.2026 - ?",
+          "status": "Laufend",
+          "dubbed": true,
+          "released": "23.12.2026 - ?",
           "publisher": [
             "The Walt Disney Company"
           ]
@@ -856590,8 +856642,9 @@
         {
           "language": "Deutsch",
           "title": "Disney Twisted-Wonderland: Die Serie - Episode of Savanaclaw",
-          "status": "Zukünftig",
-          "released": "12.2026 - ?",
+          "status": "Laufend",
+          "dubbed": true,
+          "released": "23.12.2026 - ?",
           "publisher": [
             "The Walt Disney Company"
           ]
@@ -856599,8 +856652,9 @@
         {
           "language": "Spanisch",
           "title": "Disney Twisted-Wonderland: La serie - Episode of Savanaclaw",
-          "status": "Zukünftig",
-          "released": "12.2026 - ?",
+          "status": "Laufend",
+          "dubbed": true,
+          "released": "23.12.2026 - ?",
           "publisher": [
             "The Walt Disney Company"
           ]
@@ -856608,8 +856662,9 @@
         {
           "language": "Französisch",
           "title": "Disney Twisted-Wonderland: The Animation - Episode of Savanaclaw",
-          "status": "Zukünftig",
-          "released": "12.2026 - ?",
+          "status": "Laufend",
+          "dubbed": true,
+          "released": "23.12.2026 - ?",
           "publisher": [
             "The Walt Disney Company"
           ]
@@ -856617,14 +856672,20 @@
         {
           "language": "Italienisch",
           "title": "Disney Twisted-Wonderland: La serie animata - Episode of Savanaclaw",
-          "status": "Zukünftig",
-          "released": "12.2026 - ?",
+          "status": "Laufend",
+          "dubbed": true,
+          "released": "23.12.2026 - ?",
           "publisher": [
             "The Walt Disney Company"
           ]
         }
       ],
+      "issues": [
+        "Laufzeit: nicht bestätigt"
+      ],
       "format": "Web",
+      "episodes": 8,
+      "runtimeMinutes": 26,
       "season": "Winter 2026/27",
       "studios": [
         "Graphinica, Inc.",
@@ -856647,9 +856708,15 @@
           "role": "Music"
         }
       ],
-      "adaptedFrom": "Videospiel"
+      "adaptedFrom": "Videospiel",
+      "websites": [
+        {
+          "name": "Disneyplus",
+          "url": "https://www.disneyplus.com/ja-jp/explore/twisted-wonderland-the-animation"
+        }
+      ]
     },
-    "fetchedAt": "2026-10-06T08:02:48.018Z"
+    "fetchedAt": "2026-12-25T06:09:12.032Z"
   },
   "202381": {
     "anisearchId": 21015,

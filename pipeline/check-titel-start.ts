@@ -359,6 +359,8 @@ console.log('\nStartdaten: wann die vollen Dateien folgen')
     await act(async () => w.render(h(Probe)))
     await ruhe()
     await ruhe()
+    await act(async () => void (await uhr.schiebe(TITEL_START_FRIST_MS + 1, async (f) => f())))
+    await ruhe()
     pruefe('Handy: hinter dem Panel nur `meta`, kein Takt, keine vollen Dateien', stand!.panel?.titleById.has(900003) === true && stand!.ohneTermine && takte.length === 0 && VOLLE.every((d) => !gefragt.includes(d)), [stand!.ohneTermine, takte.length, gefragt])
     gesperrt = [...VOLLE]
     await act(async () => hoerer.get('touchstart')?.forEach((f) => f()))

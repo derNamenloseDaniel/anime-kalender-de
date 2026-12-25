@@ -40,20 +40,29 @@ export function titelDataset(d: TitelStartDaten, meta: DataMeta, voll: Promise<D
   return data
 }
 
-/** Die Wochen-Datei, wenn das Skript im Kopf sie vorgeladen hat und sie für die Adresse reicht. */
+/** Die Wochen-Datei, wenn das Skript im Kopf sie vorgeladen hat und sie für die Adresse reicht; `undefined` auch bei einem Fehler. */
 async function ladeWoche(datum: string, heute: string): Promise<WochenStart | undefined> {
   if ((window as { __akWoche?: boolean }).__akWoche === false) return undefined
-  const w = await loadWochenStart()
-  return wocheDeckt(w, datum, heute) ? w : undefined
+  const w = await loadWochenStart().catch(() => undefined)
+  return w && wocheDeckt(w, datum, heute) ? w : undefined
+}
+
+/** Zeigt die Woche hinter dem Panel: am Handy erst, wenn der Riegel offen ist. */
+async function zeigeWoche(woche: Promise<WochenStart | undefined>, ziel: TitelStartZiel): Promise<void> {
+  const w = await woche
+  if (!w) return
+  await ziel.riegel.current?.frei
+  startTransition(() => ziel.setWoche(w))
 }
 
 /**
  * Baut den Start aus der Seite. Das Panel zeichnet zuerst, die Woche dahinter als Übergang danach: In einem Zug hielte sie das Panel auf.
- * Deckt das Panel alles ab, wartet die Woche auf die erste Bedienung (`Riegel`). Ohne Woche bleibt das Wochen-Skelett, bis die vollen Dateien da sind.
+ * Fertig ist der Start mit dem Panel: Auf die Woche wartet er nicht, sonst liefe am Handy die Frist ab (`holeTitelStart`). Ohne Woche bleibt das Wochen-Skelett,
+ * bis die vollen Dateien da sind.
  */
 export async function ladeTitelStart(route: AppRoute, heute: string, ziel: TitelStartZiel): Promise<void> {
   const d = liesTitelStart(document, route.title!)
-  const woche = ladeWoche(route.date, heute).catch(() => undefined)
+  const woche = ladeWoche(route.date, heute)
   const meta = await loadMeta()
   const voll = new Promise<Dataset>((los) =>
     beiVoll((v) => {
@@ -62,8 +71,5 @@ export async function ladeTitelStart(route: AppRoute, heute: string, ziel: Titel
     }),
   )
   ziel.setTitel({ id: d.id, data: titelDataset(d, meta, voll), hintergrund: metaDataset(meta) })
-  const w = await woche
-  if (!w) return
-  await ziel.riegel.current?.frei
-  startTransition(() => ziel.setWoche(w))
+  void zeigeWoche(woche, ziel)
 }

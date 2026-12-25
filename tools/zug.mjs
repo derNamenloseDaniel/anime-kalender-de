@@ -394,7 +394,7 @@ export const DATEN_APP_DATEIEN = new Set([
     'crunchyroll-woche-belege.json', 'crunchyroll-woche.json', 'disc-ausgaben.json', 'folgen-zuordnung.json', 'freenet-sprache.json', 'imdb-ids.json',
     'justwatch-audio.json', 'kanal-widerspruch.json', 'kennungen.json', 'kitsu-folgen.json', 'link-check.json', 'luecken-titel.json', 'maengel.json',
     'meldungen-an-claude.jsonl', 'meldungen-liegen.json', 'meldungen-uebernahme.json', 'meldungs-auffaelligkeiten.json', 'motn-changes.json', 'motn-links.json', 'motn-tonspur.json',
-    'motn.json', 'news-historie.json', 'pillen-luecken.json', 'prime-teilseiten-pruefliste.json', 'prime-unzugeordnet.json', 'prime-zugeordnet.json',
+    'motn.json', 'netflix-folgen-staffel.json', 'news-historie.json', 'pillen-luecken.json', 'prime-teilseiten-pruefliste.json', 'prime-unzugeordnet.json', 'prime-zugeordnet.json',
     'qualitaet-verlauf.json', 'quellen-historie.json', 'rtlplus-folgen.json', 'rtlplus-katalog.json', 'sammelartikel-stand.json', 'source-health.json',
     'sprecher-quellen.json', 'suchadressen-offen.json', 'synchro-historie.json', 'termine-ausgelassen.json', 'termine-verpasst.json', 'tmdb-banner.json',
     'tmdb-folgen-404.json', 'tmdb-folgen.json', 'tmdb-kino.json', 'tmdb-poster-grund.json', 'tmdb-poster.json', 'tmdb-staffel0.json', 'tmdb-titles.json',

@@ -239,3 +239,12 @@
 {"datei":"pipeline/check-meldungen-liegen.ts","liest":"data/meldungen-liegen.json","grund":"liest die vom Abholer in der Wegwerf-Wurzel (AK_ROOT) geschriebene Datei, nie die echte"}
 {"datei":"pipeline/check-animationsfilm-bestand.ts","liest":"data/cartoons.json","grund":"Bestandsprüfung: keine Kennung zugleich Serie und Film, alle Schlüssel, kein fester Schlüssel"}
 {"datei":"pipeline/check-animationsfilm-bestand.ts","liest":"data/tmdb-titles.json","grund":"Bestandsprüfung: Anime-Zwilling je TMDB-Filmkennung, alle Einträge, kein fester Schlüssel"}
+{"datei":"pipeline/check-netflix-ohne-staffel-lauf.ts","liest":"data/netflix-folgen-staffel.json","grund":"Kulisse im Temp-Ordner (AK_ROOT): der Test legt die Datei selbst an, kein Lesen des echten Bestands"}
+{"datei":"pipeline/check-netflix-ohne-staffel-lauf.ts","liest":"data/meldungs-auffaelligkeiten.json","grund":"Kulisse im Temp-Ordner (AK_ROOT): der Test legt die Datei selbst an, kein Lesen des echten Bestands"}
+{"datei":"pipeline/check-netflix-ohne-staffel-lauf.ts","liest":"data/prime-unzugeordnet.json","grund":"Kulisse im Temp-Ordner (AK_ROOT): der Test legt die Datei selbst an, kein Lesen des echten Bestands"}
+{"datei":"pipeline/check-netflix-ohne-staffel-lauf.ts","liest":"data/prime-zugeordnet.json","grund":"Kulisse im Temp-Ordner (AK_ROOT): der Test legt die Datei selbst an, kein Lesen des echten Bestands"}
+{"datei":"pipeline/check-netflix-ohne-staffel-lauf.ts","liest":"data/folgen-zuordnung.json","grund":"Kulisse im Temp-Ordner (AK_ROOT): der Test legt die Datei selbst an, kein Lesen des echten Bestands"}
+{"datei":"pipeline/check-netflix-ohne-staffel-lauf.ts","liest":"data/urteile.json","grund":"Kulisse im Temp-Ordner (AK_ROOT): der Test legt die Datei selbst an, kein Lesen des echten Bestands"}
+{"datei":"pipeline/check-netflix-ohne-staffel-lauf.ts","liest":"data/meldungen-liegen.json","grund":"Kulisse im Temp-Ordner (AK_ROOT): der Test legt die Datei selbst an, kein Lesen des echten Bestands"}
+{"datei":"pipeline/check-netflix-ohne-staffel-lauf.ts","liest":"data/anbieter-roh.json","grund":"Kulisse im Temp-Ordner (AK_ROOT): der Test legt die Datei selbst an, kein Lesen des echten Bestands"}
+{"datei":"pipeline/check-netflix-ohne-staffel-lauf.ts","liest":"data/anbieter-staffeln.json","grund":"Kulisse im Temp-Ordner (AK_ROOT): der Test legt die Datei selbst an, kein Lesen des echten Bestands"}

@@ -123,7 +123,7 @@ async function oeffne(teile: FranchiseMember[], s: Stand) {
       stern: (li.textContent ?? '').includes('★'),
       bild: li.finde((k) => k.localName === 'img').length,
       name: klasse(li.finde((k) => klasse(k).includes('line-clamp-2'))[0]!),
-      angaben: li.finde((k) => klasse(k).includes('truncate'))[0]?.textContent ?? null,
+      angaben: li.finde((k) => klasse(k).includes('text-t5') && klasse(k).includes('text-ak-leise'))[0]?.textContent ?? null,
       knopf: klasse(knopf).split(' '),
       huelle: klasse(li.finde((k) => klasse(k).includes('aspect-[2/3]'))[0]!).split(' '),
       img: ['src', 'width', 'height', 'sizes'].map((n) => li.finde((k) => k.localName === 'img')[0]?.attribute.get(n) ?? null),

@@ -37,6 +37,10 @@ console.log('\nCartoon oder Anime (Werkvergleich):')
   pruefe('Zwei Staffeln, Umzug auf Staffel 1 bekannt: bleibt Zwilling', mitUmzug.zwillinge.length === 1 && mitUmzug.zwillinge[0]?.zwilling === 100 && mitUmzug.unsicher.length === 0, mitUmzug)
   pruefe('Umzug auf einen Anime außerhalb der Kandidaten: gilt nicht', findeZwillinge([doppelCartoon], staffeln, zweiStaffeln, new Map([[-5, 300]])).zwillinge.length === 0)
   pruefe('Kein Name, keine Kennung: kein Zwilling', findeZwillinge([cartoon({ id: -5, titleEn: 'Etwas Anderes', tmdbId: 9 })], anime, new Map()).zwillinge.length === 0)
+  const bismarck = [t({ id: 2361, titleEn: 'Bismarck', jpYear: 1984, episodes: 51 })]
+  const saber = cartoon({ id: -13889, titleEn: 'Saber Rider', jpYear: 1987, episodes: 52 })
+  pruefe('Von Hand zugeordnet: anderes Jahr und anderer Name, trotzdem Zwilling', findeZwillinge([saber], bismarck, new Map()).zwillinge[0]?.zwilling === 2361)
+  pruefe('Von Hand zugeordnet, Anime nicht ausgeliefert: Cartoon bleibt', findeZwillinge([saber], anime, new Map()).zwillinge.length === 0)
 }
 
 console.log(verletzt ? `\n${verletzt} Zusicherung(en) verletzt.` : '\nAlle Zusicherungen halten.')

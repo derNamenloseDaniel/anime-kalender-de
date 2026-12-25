@@ -7,6 +7,8 @@ import { GRENZE, findeWerkDubletten, type WerkEintrag, type WerkPaar, type WerkT
 /** Die Prüfliste der wahrscheinlichen Paare: `fetch-anisearch-eintraege.ts` holt zuerst deren Synonyme und Beziehungen, die das Paar bestätigen oder widerlegen. */
 export const PRUEFLISTE = 'data/dubletten-pruefliste.json'
 
+const GRUND_TEXT: Record<WerkPaar['grund'], string> = { synonym: 'Synonym von aniSearch', beziehung: 'Prequel/Sequel von aniSearch', start: 'gleicher Name und Starttag', name: 'gleicher Name' }
+
 type MitFeldern = WerkTitel & { anisearchId?: number }
 
 /**
@@ -30,7 +32,7 @@ export function werkDublettenAbziehen<T extends MitFeldern>(katalog: T[], hauptb
   }
   const titel = katalog.filter((t) => !weg.has(t.id)).map((t) => (kennung.has(t.id) ? { ...t, anisearchId: kennung.get(t.id) } : t))
   const nach = (grund: WerkPaar['grund']) => urteil.sicher.filter((p) => p.grund === grund).length
-  log(`Werk-Dubletten: ${urteil.sicher.length} zusammengeführt (${nach('synonym')} über ein Synonym, ${nach('beziehung')} über Prequel/Sequel), ${urteil.wahrscheinlich.length} wahrscheinlich (Prüfliste ${PRUEFLISTE})`)
+  log(`Werk-Dubletten: ${urteil.sicher.length} zusammengeführt (${nach('synonym')} über ein Synonym, ${nach('beziehung')} über Prequel/Sequel, ${nach('start')} über Name und Starttag), ${urteil.wahrscheinlich.length} wahrscheinlich (Prüfliste ${PRUEFLISTE})`)
   return { titel, urteil }
 }
 
@@ -64,7 +66,7 @@ function warnungUeberGrenze(anzahl: number, grenze: number): void {
 export function werkDoppelt(titles: WerkTitel[], ohneSynchro: WerkTitel[], eintraege: Record<string, WerkEintrag>): string[] {
   const katalogIds = new Set(ohneSynchro.filter((t) => t.id < ANISEARCH_ID_BASIS).map((t) => t.id))
   const u = findeWerkDubletten([...titles, ...ohneSynchro], eintraege, katalogIds)
-  const fehler = u.sicher.map((p) => `aniSearch-Zeile ${p.zeile} und AniList-Titel ${p.titel} sind sicher dasselbe Werk (${p.grund === 'synonym' ? 'Synonym' : 'Prequel/Sequel'} von aniSearch, Format, Jahr, Folgen, Staffelzählung) und stehen beide in der Ausgabe`)
+  const fehler = u.sicher.map((p) => `aniSearch-Zeile ${p.zeile} und AniList-Titel ${p.titel} sind sicher dasselbe Werk (${GRUND_TEXT[p.grund]}, Format, Jahr, Folgen, Staffelzählung) und stehen beide in der Ausgabe`)
   const grenze = readJson<{ wahrscheinlich?: number }>(GRENZE, {}).wahrscheinlich ?? 0
   if (u.wahrscheinlich.length > grenze) warnungUeberGrenze(u.wahrscheinlich.length, grenze)
   else if (u.wahrscheinlich.length < grenze) log(`Werk-Dubletten: ${u.wahrscheinlich.length} wahrscheinlich, Grenze ${grenze} — in ${GRENZE} senken`)

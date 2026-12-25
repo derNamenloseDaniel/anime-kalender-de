@@ -120,7 +120,7 @@ export function rolleTermineAus({ releases, titles, jpStart }: {
 }) {
   /* Erst widerlegen, dann auffalten: Ein widerlegter Termin erzeugt kein Ereignis (02.10.2026). */
   widerlegeDeutscheTermine(releases, titles)
-  const ohneAngebot = entferneWiderlegte(releases, loadDubChecks())
+  const ohneAngebot = entferneWiderlegte(releases, loadDubChecks(), titles)
   if (ohneAngebot.length) log(`${ohneAngebot.length} gemeldete(r) Termin(e) widerlegt, der Anbieter führt den Titel nicht: ${ohneAngebot.map((r) => r.slug).join(', ')}`)
   for (const r of veralteteSynchroHinweise(releases, todayIso())) {
     warn(`Hinweis an „${r.slug}“ entfällt: Die deutsche Folge ist schon erschienen, der Ankündigungs-Hinweis gilt nicht mehr (data/ bereinigen).`)

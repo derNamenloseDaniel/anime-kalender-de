@@ -2,11 +2,24 @@
   **Welche Prime-Einträge der Durchgang öffnen kann** — eigene Datei, weil `amazon.js` über der
   Zeilengrenze liegt (check:umfang). Lädt laut Manifest vor `amazon.js`.
 
-  Zwei Adressformen tragen eine Titelseite: `…/gp/video/detail/<ASIN>` und JustWatchs
-  `watch.amazon.de/detail?gti=<gti>`. Letztere führen 116 der 124 Einträge der Prüfliste
-  (gemessen 11.10.2026); bis 4.25.0 erkannte der Durchgang nur die erste Form und ließ sie liegen.
+  Drei Adressformen tragen eine Titelseite: `…/gp/video/detail/<ASIN>`, JustWatchs
+  `watch.amazon.de/detail?gti=<gti>` und `…/dp/<ASIN>`, wie Anime2You verlinkt. Die zweite führten 116 der 124
+  Einträge der Prüfliste (gemessen 11.10.2026); bis 4.25.0 ließ der Durchgang sie liegen, die dritte bis 25.12.2026
+  (Hanasaku Iroha, Arpeggio DC: „Durchgang fertig“, beide weiter offen, kein Wort dazu).
 */
-globalThis.akPrimeHatTitelseite = (eintrag) => /\/detail(?:\/|\?gti=)/.test(String(eintrag?.url ?? ''))
+globalThis.akPrimeHatTitelseite = (eintrag) => /\/detail(?:\/|\?gti=)|\/dp\/[A-Z0-9]{10}/.test(String(eintrag?.url ?? ''))
+
+/*
+  Die Handliste am Ende: die übersprungenen Seiten, dazu jeder offene Titel, dessen Adresse der Durchgang nicht öffnen kann. Er endet
+  nie stumm neben offenen Titeln. Suchadressen fehlen hier, die Endanzeige zählt sie als „Suchaufträge von Hand“.
+*/
+globalThis.akPrimeEndeZeilen = (lauf, grund, liste, fertig) => {
+  if (grund !== 'nichts mehr offen') return lauf.uebersprungen
+  const nichtBesucht = Object.keys(liste)
+    .filter((a) => !fertig(a) && !globalThis.akPrimeHatTitelseite(liste[a]) && !/\/s\?/.test(String(liste[a]?.url ?? '')))
+    .map((a) => globalThis.akPrimeUebersprungen(liste[a]?.titel, null, 'nicht besucht, die Adresse führt auf keine Titelseite', liste[a]?.url))
+  return [...lauf.uebersprungen, ...nichtBesucht]
+}
 
 /*
   Reihenfolge des Durchgangs: Einträge mit `vorrang` (1 vor 2) zuerst, danach nach Titel. Die Liste setzt es für die Kanal-Nachmessung
@@ -265,6 +278,13 @@ globalThis.akPrimeUebersicht = (url) => {
   const neu = teile.some(istAutoplay) ? teile.map((t) => (istAutoplay(t) ? 'autoplay=0' : t)) : [...teile, 'autoplay=0']
   return `${frage < 0 ? ohneHash : ohneHash.slice(0, frage)}?${neu.join('&')}${hash < 0 ? '' : url.slice(hash)}`
 }
+
+/*
+  Link eines Titels in der Prüfliste: immer die Übersicht. `…/dp/<ASIN>` startete mit Fortschritt im Konto den Player
+  (Arpeggio DC, 25.12.2026); auf der Prüfliste ist es immer ein Video, nie eine Disc, deshalb nur hier umgeschrieben.
+*/
+globalThis.akPrimeListenAdresse = (url) =>
+  globalThis.akPrimeUebersicht(String(url ?? '').replace(/^(https?:\/\/(?:www\.)?amazon\.de)\/dp\/(?=[A-Z0-9]{10})/i, '$1/gp/video/detail/'))
 
 /* Je Abschnitt eine kurze Zeile für die Spur: HTTP-Status, gelesen/roh, Nummernbereich, Kollisionen. */
 globalThis.akPrimeAbschnittSpur = (abschnitte) =>

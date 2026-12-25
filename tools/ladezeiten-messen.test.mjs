@@ -3,7 +3,8 @@
  * Bausteine in einer Wegwerf-Wurzel gegen eine Fixture-Kalenderseite in `dist/` (headless, ohne Netz, ohne Server), mit `--drossel 1`.
  * Soll: ohne frisches `dist/` Exit 1 mit Hinweis; ein schneller Lauf = Exit 0, Tabelle mit den Grenzen (Median × 1,5 gerundet) und
  * Ergebnisdatei; ein Termin, der erst nach 1500 ms erscheint (Grenze 1344 ms), = Exit 1 und „ZU LANGSAM“ nur in dieser Zeile;
- * `--nur-messen` meldet dasselbe, endet aber mit Exit 0. Ohne Playwright-Browser „übersprungen“ (browser-weiche).
+ * `--nur-messen` meldet dasselbe, endet aber mit Exit 0. Zuletzt mit Attrappe statt Messlauf: `--drossel`, `--ladungen` und `--n` kommen mit ihrem Wert
+ * (bzw. der Vorgabe 4, 3, 5) beim Messlauf an; das hängt nicht am Tempo des Rechners. Ohne Playwright-Browser „übersprungen“ (browser-weiche).
  */
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
@@ -58,7 +59,7 @@ try {
   assert.ok(scheitert.stderr.includes('Command failed'), scheitert.aus)
 
   // dist/ älter als web/src: Hinweis, Exit 1.
-  // Die feste Rechenarbeit (4,5e7 Schritte, gemessen ~0,5 s) bleibt mit `--drossel 1` unter der Grenze, mit der Vorgabe 4 darüber.
+  // Feste Rechenarbeit (4,5e7 Schritte, gemessen ~0,5 s), mit `--drossel 1` unter der Grenze.
   const SCHNELL = { arbeit: 4.5e7 }
   schreibe(wurzel, 'dist/index.html', kalenderSeite(SCHNELL))
   schreibe(wurzel, 'web/src/a.txt', 'neuer')
@@ -112,6 +113,23 @@ try {
   assert.equal(nur.code, 0, nur.aus)
   assert.deepEqual(langsameNamen(tabelle(nur.stdout)), ['Kalender sichtbar'])
   assert.equal(JSON.parse(readFileSync(ausgabe, 'utf8')).nurMessen, true)
+
+  // Welche Werte den Messlauf erreichen (die Drosselung selbst belegt ladezeiten-lauf.test.mjs). Ein schneller Rechner bliebe auch
+  // vierfach gedrosselt unter den Grenzen (Lauf 51705232970), deshalb kein Zeitvergleich. Attrappe ersetzt den Baustein, also zuletzt.
+  schreibe(wurzel, 'tools/ladezeiten-lauf.mjs', `import { writeFileSync } from 'node:fs'
+export async function messlauf({ dist, ...werte }) {
+  writeFileSync(new URL('../aufruf.json', import.meta.url), JSON.stringify(werte))
+  return new Map()
+}
+`)
+  const aufruf = (args) => {
+    const l = laufe(skript, ['--nur-messen', ...args], { cwd: wurzel, env: { GITHUB_STEP_SUMMARY: '', GITHUB_SHA: '' } })
+    assert.equal(l.code, 0, l.aus)
+    return JSON.parse(readFileSync(join(wurzel, 'aufruf.json'), 'utf8'))
+  }
+  assert.deepEqual(aufruf([]), { drossel: 4, ladungen: 3, wiederholungen: 5 })
+  assert.deepEqual(aufruf(['--drossel', '1', '--ladungen', '1', '--n', '2']), { drossel: 1, ladungen: 1, wiederholungen: 2 })
+  assert.deepEqual(aufruf(['--drossel', '6', '--ladungen', '2', '--n', '7']), { drossel: 6, ladungen: 2, wiederholungen: 7 })
 } finally {
   raeumeAuf(wurzel)
 }

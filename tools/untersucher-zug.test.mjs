@@ -9,12 +9,11 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import * as logik from './untersucher-logik.mjs'
+import { fehlerSpur, traegtFix, offeneFixPrs, markerFuer, schluesselAusProtokoll, PR_FRIST_MS } from './untersucher-logik.mjs'
 
-const { fehlerSpur, traegtFix, offeneFixPrs, markerFuer, schluesselAusProtokoll, PR_FRIST_MS } = logik
 const tools = dirname(fileURLToPath(import.meta.url))
 const ordner = mkdtempSync(join(tmpdir(), 'untersucher-zug-'))
-const JETZT = Date.now() // der Prüfling liest die Uhr selbst; alle Alter sind relativ zu PR_FRIST_MS
+const JETZT = Date.now() // uhr-echt: der Prüfling liest die Uhr selbst, alle Alter sind relativ zu PR_FRIST_MS
 const vor = (ms) => new Date(JETZT - ms).toISOString()
 const kopf = (z) => `bauen\tUNKNOWN STEP\t2026-12-24T05:02:54.4921667Z ${z}\n`
 

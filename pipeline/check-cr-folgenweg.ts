@@ -44,6 +44,7 @@ const serien = [
   serie(CR('MITTE1'), 'MITTE', '2026-10-01', 'Mitte', 'MITTE1'),
   serie(CR('MITTE2'), 'MITTE', '2026-12-01', 'Mitte', 'MITTE1', { nichtVerfuegbar: true }),
   serie(CR('MITTE3'), 'MITTE', '2026-11-01', 'Mitte', 'MITTE1'),
+  serie('https://www.crunchyroll.com/de/exile', 'EXILE', '2026-11-01', 'Exile', 'X1'),
 ]
 const befund = (seriesId: string, herkunft = 'video') => ({ herkunft, dub: true, seriesId, geprueftAm: '2026-12-14' })
 const offene = {
@@ -189,7 +190,7 @@ try {
   console.log = altLog
   console.warn = altWarn
   const links = (t: Title) => t.watchLinks?.map((w) => w.url)
-  const EXILE = 'https://www.crunchyroll.com/de/series/EXILE'
+  const EXILE = 'https://www.crunchyroll.com/de/series/EXILE/exile'
   const OSEI = 'https://www.crunchyroll.com/de/series/OSEI'
   erwarte('Bezugsweg: englische Folge der zweiten Staffel wird die Reihe (Staffelname aus der zweiten Datei), Amazon bleibt', jw[0]!.watchLinks, [bezug(EXILE), amazon])
   erwarte('Bezugsweg: zweiter Titel, Rohantwort mit data[]', links(jw[1]!), [OSEI])
@@ -200,6 +201,20 @@ try {
   erwarte('Bezugsweg: eine schon leere Liste bleibt stehen', jw[10]!.watchLinks, [])
   erwarte('Bezugsweg: Film und Einzelfolge bleiben', JSON.stringify([jw[6]!.watchLinks, jw[7]!.watchLinks]), vorherFilm)
   erwarte('Bezugsweg: Entfernungen im Gedächtnis, letzter Weg nur ohne Rest', jwGemerkt.map((g) => [g.titleId, g.letzterWeg]), [[900045, true], [900048, false], [900051, false]])
+  const tot900045 = jwGemerkt[0]!
+  erwarte('Bezugsweg: der Eintrag zum toten Link ist vollständig', { ...tot900045, entferntAm: /^\d{4}-\d{2}-\d{2}$/.test(tot900045.entferntAm!) }, { titleId: 900045, titel: 'Grimgar', plattform: 'crunchyroll', url: CR('TOT1'), seriesId: null, grund: 'Videokennung TOT1 gibt es nicht mehr', geprueftAm: '2026-11-30', entferntAm: true, letzterWeg: true })
+  erwarte('Bezugsweg: das Protokoll nennt alte und neue Adresse', jwZeilen.some((z) => z.includes(`900041: ${CR('OSEI1')} → ${OSEI}`)), true)
+  const { rohReihenDerFolgen, crFolgenwegeBezug } = await import('./lib/cr-folgenweg-bezug.ts')
+  console.warn = () => {}
+  const gefunden = rohReihenDerFolgen(new Set(['OSEI1', 'FAMEN']), roh)
+  console.warn = altWarn
+  erwarte('Rohantworten: nur die gefragten Kennungen', [...gefunden.keys()].sort(), ['FAMEN', 'OSEI1'])
+  erwarte('Rohantworten: fehlender Ordner ergibt nichts', rohReihenDerFolgen(new Set(['OSEI1']), join(kulisse, 'gibt-es-nicht')).size, 0)
+  const nurTot = [mit(900052, 'Grimgar', [bezug(CR('TOT2'))])]
+  const totBezug = crFolgenwegeBezug(nurTot, new Map(), offene, serien, '2026-12-24').entfernt[0]!
+  erwarte('Bezugsweg tot ohne Grund: Serienkennung, Ersatzwortlaut, kein Prüftag, Tag des Laufs', [totBezug.seriesId, totBezug.grund, totBezug.geprueftAm, totBezug.entferntAm], ['GRIM', 'Adresse führt ins Leere (fetch-crunchyroll-offene)', null, '2026-12-24'])
+  const namenlosJw = [{ id: 900053, format: 'TV', episodes: 12, streams: [], watchLinks: [bezug(CR('TOT1'))] } as unknown as Title]
+  erwarte('Bezugsweg ohne jeden Namen nennt die Kennung', crFolgenwegeBezug(namenlosJw, new Map(), offene, serien, '2026-12-24').entfernt[0]?.titel, '900053')
   erwarte('Bezugsweg: unlesbare Rohdatei bricht nicht ab', jwZeilen.some((z) => z.includes('KAPUTT.json.gz')), true)
   erwarte('Bezugsweg: die Fälle stehen im Protokoll', [900040, 900041, 900042, 900045].every((id) => jwZeilen.some((z) => z.includes(`${id}: `))), true)
 

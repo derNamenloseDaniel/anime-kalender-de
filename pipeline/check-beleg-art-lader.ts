@@ -125,6 +125,15 @@ pruefe('Ja allein aus dem Urteil aus Stufe 3: anderswo', beleg(12) === 'anderswo
 pruefe('Zeile mit nurArtikel aus der Handdatei: artikel@Datum', beleg(13) === 'artikel@2026-12-15', beleg(13))
 pruefe('der Lader zählt die Wege mit Beleg, Kennzeichen zählen nicht', n === 15, n)
 
+const { beurteileAdnVerweis, ladeAdnArchiv } = await import('./lib/adn-sprachen.ts')
+const archiv = ladeAdnArchiv()
+const mitStaffel = beurteileAdnVerweis(`${ADN}/803`, archiv, { staffel: '1' })
+const ohneStaffel = beurteileAdnVerweis(`${ADN}/803`, archiv)
+pruefe('Befund mit zugeordneter Staffel nennt Art und Staffel', mitStaffel.art === 'staffel' && mitStaffel.grund.includes('ADN-Staffel 1 von 803'), mitStaffel)
+pruefe('ohne Zuordnung bleibt es die gemischte Serie', ohneStaffel.art === 'gemischt' && ohneStaffel.grund.includes('Serie 803'), ohneStaffel)
+const ganz = beurteileAdnVerweis(`${ADN}/801`, archiv, { zaehlt: (f) => f.beiwerk === undefined })
+pruefe('Serie ohne Staffel: Art serie', ganz.art === 'serie' && ganz.grund.includes('Serie 801'), ganz)
+
 if (verletzt) {
   console.error(`\n✖ ${verletzt} Zusicherung(en) verletzt`)
   process.exit(1)

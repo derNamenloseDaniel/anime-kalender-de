@@ -2155,6 +2155,12 @@
   ],
   "ghost-in-the-shell-2026": [
     {
+      "url": "https://www.amazon.de/gp/video/detail/B0GZD5N2GP",
+      "name": "amazon.de",
+      "gesehenAm": "2026-12-25",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anisearch.de/news/anime/58458,simulcast-uebersicht-sommer-2026",
       "name": "anisearch.de",
       "gesehenAm": "2026-10-01",
@@ -2165,7 +2171,7 @@
       "url": "https://www.amazon.de/s?k=THE%20GHOST%20IN%20THE%20SHELL&i=instant-video",
       "name": "amazon.de",
       "gesehenAm": "2026-10-01",
-      "stand": "aktuell",
+      "stand": "vermutlich-ueberholt",
       "sagt": "2026-07-07"
     }
   ],

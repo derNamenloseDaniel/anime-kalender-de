@@ -1,12 +1,12 @@
 {
- "erzeugtAm": "2026-12-25T00:56:05.491Z",
+ "erzeugtAm": "2026-12-25T04:36:34.047Z",
  "anbieter": [
   {
    "name": "Amazon",
    "plattform": "primevideo",
-   "gemeldet": 1039,
+   "gemeldet": 1037,
    "gesamt": 1072,
-   "offen": 33,
+   "offen": 35,
    "ohneSeite": 4,
    "suchAdressen": [
     "https://www.amazon.de/s?k=Heidi%2C%20Girl%20of%20the%20Alps&i=instant-video",
@@ -107,6 +107,12 @@
      "erneut": "Wiedervorlage: Anime2You nennt den Film auf Deutsch bei Prime, der Bestand hat keinen Weg (20.01.2026) — bitte erneut melden"
     },
     {
+     "url": "https://www.amazon.de/dp/B0C9QB3TQ8",
+     "titel": "Hanasaku Iroha the Movie: Home Sweet Home",
+     "seit": "2026-12-08",
+     "erneut": "Seit 08.12. nur laut Anime2You: Aniverse führt den Titel mit deutschem Ton da? Bitte melden"
+    },
+    {
      "url": "https://www.amazon.de/gp/video/detail/B0CVFNLP9D",
      "titel": "A Certain Scientific Railgun S",
      "seit": "2026-10-13",
@@ -117,6 +123,12 @@
      "titel": "Kuroko’s Basketball: 2nd Season (Kuroko's Basketball 2)",
      "seit": "2026-10-13",
      "erneut": "Wiedervorlage: Kanal-Nachmessung: altes Ja nur aus Amazons Kanal-Angabe, ohne Gegenprobe mit Deutsch (12.10.2026) — bitte erneut melden"
+    },
+    {
+     "url": "https://www.amazon.de/dp/B0B8QBQCBZ",
+     "titel": "Motto To Love-Ru: Trouble",
+     "seit": "2026-12-21",
+     "erneut": "Seit 21.12. nur laut Anime2You: Aniverse führt den Titel mit deutschem Ton da? Bitte melden"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0CBD6QYVQ",
@@ -1028,11 +1040,16 @@
    "name": "Disney+",
    "plattform": "disneyplus",
    "gemeldet": 211,
-   "gesamt": 264,
-   "offen": 53,
-   "ohneSeite": 13,
-   "ziel": "https://www.disneyplus.com/browse/entity-27cceaed-30a3-4922-8a7e-36393f00658a",
+   "gesamt": 265,
+   "offen": 54,
+   "ohneSeite": 12,
+   "ziel": "https://www.disneyplus.com/browse/entity-133d6369-075f-44ab-ae24-d4781a291d3b",
    "ziele": [
+    {
+     "url": "https://www.disneyplus.com/browse/entity-133d6369-075f-44ab-ae24-d4781a291d3b",
+     "titel": "Marvel's Spider-Man' Origin Short",
+     "hinweis": "Staffeln unklar: TMDB zählt 6 Folgen insgesamt, der Anbieter kann sie anders schneiden"
+    },
     {
      "url": "https://www.disneyplus.com/browse/entity-27cceaed-30a3-4922-8a7e-36393f00658a",
      "titel": "Goldie & Bear",
@@ -1138,7 +1155,7 @@
      "hinweis": "Staffeln unklar: TMDB zählt 106 Folgen insgesamt, der Anbieter kann sie anders schneiden"
     }
    ],
-   "naechster": "Goldie & Bear",
+   "naechster": "Marvel's Spider-Man' Origin Short",
    "bekannt": {
     "bc2dae95-23e6-45dc-8177-066425b10fa0": 57,
     "6g48QKlgQdWK": 51,

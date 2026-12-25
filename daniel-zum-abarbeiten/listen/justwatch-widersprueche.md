@@ -16,14 +16,14 @@ JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine
 | aniverse | 2 | 0 | 0.0 % | Flagge |
 | crunchyroll | 9 | 0 | 0.0 % | Flagge |
 | disneyplus | 15 | 0 | 0.0 % | Flagge |
-| primevideo | 146 | 0 | 0.0 % | Flagge |
+| primevideo | 145 | 0 | 0.0 % | Flagge |
 
 ### Widersprüche (0)
 
 | Titel | Anbieter | Adresse | JustWatch | Gemessen |
 |---|---|---|---|---|
 
-### Kandidaten für neue Wege (809)
+### Kandidaten für neue Wege (811)
 
 JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „Weg ohne Kennung“: ein Weg zum Anbieter steht, seine Adresse trägt aber keine Seitenkennung.
 
@@ -443,6 +443,8 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Saga of Tanya the Evil: The Movie (100878) | Amazon Video | amazon:amzn1.dv.gti.32bbf9d6-c45c-15a7-8cc7-7e93a6d5ec4c | ja |
 | Cats: Ein schnurriges Abenteuer (102060) | Amazon Video | amazon:amzn1.dv.gti.702fba83-3d0f-4482-b495-5e010fe7a7c0 | ja |
 | K: Seven Stories Movie 2 - Side:Blue - Like Sirius (102346) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.7e81b7a3-8e99-484c-a514-e5fc687af337 | ja |
+| Danmachi: Is It Wrong to Try to Pick Up Girls in a Dungeon? Arrow of the Orion (101166) | Amazon Prime Video | amazon:amzn1.dv.gti.de30d13c-1c2b-4806-b048-7f27b6df1988 | ja |
+| Danmachi: Is It Wrong to Try to Pick Up Girls in a Dungeon? Arrow of the Orion (101166) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.c88a4b3e-7b75-4208-97af-ae36f86b014c | ja |
 | Penguin Highway (101249) | Crunchyroll | crunchyroll:GG1U28NGW | ja |
 | Penguin Highway (101249) | Amazon Video | amazon:amzn1.dv.gti.02b91611-b461-cebf-e7f2-a7b47fe4bb51 | ja |
 | Boogiepop and Others (101283) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.7aa5b3b8-12dd-4703-bef1-340fd628e659 | ja |
@@ -615,14 +617,14 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Reign of the Seven Spellblades (142598) | Crunchyroll | crunchyroll:G0DUNDN8K | nein |
 | Reign of the Seven Spellblades (142598) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.3a7a6c8e-8ca1-4393-8b16-10778bb9bc35 | nein |
 | Tunnel to Summer (142769) | Amazon Video | amazon:amzn1.dv.gti.6b0e8caf-3776-4e64-8d9e-8d54294b8d88 | ja |
-| Suzume (142770) | Crunchyroll | crunchyroll:GEVUZXXKX | nein |
+| Suzume (142770) | Crunchyroll | crunchyroll:G14U4992E | nein |
 | Suzume (142770) | RTL+ Max Amazon Channel | amazon:amzn1.dv.gti.29328f26-ef83-4bfc-983e-2eb64a0696c8 | nein |
 | Ayakashi Triangle (142849) | Crunchyroll | crunchyroll:GD9UVXDVJ | nein |
 | Ayakashi Triangle (142849) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.0dd46e2d-45e7-41a1-b665-f8ffa219cfc7 | nein |
 | Lycoris Recoil (143270) | Crunchyroll | crunchyroll:GPWU8X3KW | ja |
 | Lycoris Recoil (143270) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.064065de-ddcc-41ef-a1eb-e7d6a29c407d | nein |
 | Insomniacs after School (143653) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.eefa45cc-f921-4804-83e6-f259301a5dbb | ja |
-| Gods’ Games We Play (144176) | Crunchyroll | crunchyroll:GD9UV33DP | nein |
+| Gods’ Games We Play (144176) | Crunchyroll | crunchyroll:G31UX44DM | nein |
 | Gods’ Games We Play (144176) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.4747ce9d-41b9-4a7d-adf8-52e723b438f2 | nein |
 | Bibliophile Princess (144533) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.c440fb64-cb84-49ad-8134-eea3e6b13015 | ja |
 | Helck (145140) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.50380163-bcb9-491d-bdc9-68df8e239b30 | ja |
@@ -630,7 +632,7 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Shinobi no Ittoki (145604) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.c9d9bf3e-016b-41d4-bc40-187e8f06c68d | nein |
 | NieR:Automata Ver1.1a (145665) | Crunchyroll | crunchyroll:G50UZ5VDM | ja |
 | NieR:Automata Ver1.1a (145665) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.96f14089-6dde-4e53-9e32-bd6eddfa0e17 | ja |
-| Spice and Wolf: Merchant Meets the Wise Wolf (145728) | Crunchyroll | crunchyroll:G7PU3P5GE | nein |
+| Spice and Wolf: Merchant Meets the Wise Wolf (145728) | Crunchyroll | crunchyroll:GWDU7V9ZK | nein |
 | Spice and Wolf: Merchant Meets the Wise Wolf (145728) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.ace6b3ba-9d82-49c9-883d-da10bb274f0a | nein |
 | I’ve Somehow Gotten Stronger When I Improved My Farm-Related Skills (145815) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.b8512336-9f32-41be-a161-33c8e306f8af | ja |
 | Vermeil in Gold (146210) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.d1b34ba3-3cdd-472a-839b-c7500015a14f | ja |
@@ -814,7 +816,7 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Devils’ Crest (203275) | Amazon Prime Video | amazon:amzn1.dv.gti.ecd9cd5f-7635-438a-9c8d-73e2ae8d9739 | ja |
 | Psyren (204011) | Crunchyroll | crunchyroll:GE00384252DEDE | nein |
 | Psyren (204011) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.859f6f1e-02c3-4d8d-83f5-4f2971a4d06a | nein |
-| Firefly Wedding (205909) | Crunchyroll | crunchyroll:GE00384155FRFR | nein |
+| Firefly Wedding (205909) | Crunchyroll | crunchyroll:GE00384155ES419 | nein |
 | Firefly Wedding (205909) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.d518b586-4bdb-4c0a-8877-a182a4a853b0 | nein |
 | Tomb Raider King (184356) | Crunchyroll | crunchyroll:GE00378903PTBR | nein |
 | Tomb Raider King (184356) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.81b890f9-0a3e-48fa-a8bf-ded3405b870e | nein |
@@ -843,7 +845,7 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 <!-- cartoons:start -->
 ## Cartoons
 
-Flagge „Deutsch“: 2 Wege, nur Hinweis: 0.
+Flagge „Deutsch“: 3 Wege, nur Hinweis: 0.
 
 JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine Flagge): mehrere Staffeln 138, Mehrteiler 1.
 

@@ -176,6 +176,8 @@ try {
     mit(900047, 'Osei', [bezug(CR('OSEI1'))], { episodes: 1 }),
     mit(900048, 'Grimgar', [bezug(CR('TOT1')), amazon], { streams: [weg(REIHE, 'adn')] }),
     titel(900049, 'Grimgar', []),
+    mit(900050, 'Osei', []),
+    mit(900051, 'Grimgar', [bezug(CR('TOT1'))], { streams: [weg(REIHE, 'adn')] }),
   ]
   const vorherFilm = JSON.stringify([jw[6]!.watchLinks, jw[7]!.watchLinks])
   const jwGemerkt: EntfernterVerweis[] = []
@@ -195,8 +197,9 @@ try {
   erwarte('Bezugsweg: keine Staffel der Reihe passt, der Link bleibt', links(jw[3]!), [CR('ANDERS1')])
   erwarte('Bezugsweg: ohne Rohantwort bleibt der Link', links(jw[4]!), [CR('UNBEKANNT1')])
   erwarte('Bezugsweg: tot wird entfernt', ['watchLinks' in jw[5]!, links(jw[8]!)], [false, [amazon.url]])
+  erwarte('Bezugsweg: eine schon leere Liste bleibt stehen', jw[10]!.watchLinks, [])
   erwarte('Bezugsweg: Film und Einzelfolge bleiben', JSON.stringify([jw[6]!.watchLinks, jw[7]!.watchLinks]), vorherFilm)
-  erwarte('Bezugsweg: Entfernungen im Gedächtnis, letzter Weg nur ohne Rest', jwGemerkt.map((g) => [g.titleId, g.letzterWeg]), [[900045, true], [900048, false]])
+  erwarte('Bezugsweg: Entfernungen im Gedächtnis, letzter Weg nur ohne Rest', jwGemerkt.map((g) => [g.titleId, g.letzterWeg]), [[900045, true], [900048, false], [900051, false]])
   erwarte('Bezugsweg: unlesbare Rohdatei bricht nicht ab', jwZeilen.some((z) => z.includes('KAPUTT.json.gz')), true)
   erwarte('Bezugsweg: die Fälle stehen im Protokoll', [900040, 900041, 900042, 900045].every((id) => jwZeilen.some((z) => z.includes(`${id}: `))), true)
 

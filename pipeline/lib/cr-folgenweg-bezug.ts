@@ -84,6 +84,7 @@ export function crFolgenwegeBezug(
   const ergebnis: FolgenwegeErgebnis = { ersetzt: [], entfernt: [] }
   for (const t of titel) {
     if (!mehrereFolgen(t)) continue
+    const vorher = t.watchLinks?.length ?? 0
     for (const w of [...(t.watchLinks ?? [])]) {
       const kennung = bezugsKennung(w)
       if (!kennung) continue
@@ -102,7 +103,8 @@ export function crFolgenwegeBezug(
       if (schonDa) ohne()
       else w.url = url
     }
-    if (t.watchLinks && !t.watchLinks.length) delete t.watchLinks
+    /* Eine schon vorher leere Liste bleibt, wie sie ist. */
+    if (vorher && !t.watchLinks!.length) delete t.watchLinks
   }
   return ergebnis
 }

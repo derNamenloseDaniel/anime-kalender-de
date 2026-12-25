@@ -18,6 +18,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { log, readJson, sleep, warn, writeJson } from './lib/util.ts'
 import { recordSource } from './lib/health.ts'
 import { ANISEARCH_ID_BASIS } from './bau/anisearch-titel.ts'
+import { istHentaiAniSearch } from './lib/hentai.ts'
 
 const LIMIT = Number(process.argv[process.argv.indexOf('--limit') + 1]) || 400
 const GEHEIM = 'C:/code/ai/ai helper files/my_secrets.md'
@@ -57,9 +58,6 @@ export function dubKennzeichen(r: Pick<Roh, 'releases'>): 'd' | 'p' | 'c' | '-' 
   const d = r.releases?.de?.dubbed
   return d === 'Ja' || d === 'Yes' ? 'd' : d === 'Abgebrochen' || d === 'Canceled' ? 'c' : d === 'Geplant' || d === 'Planned' ? 'p' : '-'
 }
-
-export const istHentai = (r: Roh): boolean =>
-  r.cover?.nsfw === 18 || /hentai/i.test(r.genres?.main?.[0] ?? '') || (r.genres?.tags ?? []).includes('Keine Jugendfreigabe')
 
 /**
  * **Was wir nicht brauchen** (gemessen 08.10.2026 an 10.800 Einträgen): Musikvideos (0 mit Synchro) und Werbespots (CM: 0 mit Synchro, im Mittel eine Minute) immer; „Anderes“ (Pilotfilme, Kurzclips)
@@ -171,7 +169,7 @@ async function main(): Promise<void> {
       const alt = eintraege[String(r.id)]
       /* Ein vorhandener Eintrag bekommt nur Synonyme und Beziehungen dazu; seine übrigen Felder bleiben, wie sie sind. */
       if (alt) Object.assign(alt, { syn: synonyme(r), ...(beziehungen(r) ? { rel: beziehungen(r) } : {}) })
-      else if (istHentai(r) || istUnnoetig(r)) ausgelassen.add(String(r.id))
+      else if (istHentaiAniSearch(r) || istUnnoetig(r)) ausgelassen.add(String(r.id))
       else eintraege[String(r.id)] = kompakt(r)
       neu++
     }

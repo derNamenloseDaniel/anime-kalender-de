@@ -30,12 +30,16 @@ import { ohneAbgeloesteAbrufe } from '../lib/cr-abgeloest.ts'
 import { ladeSpaetesteTage, mitSpaetestenTagen, platzhalterBericht } from '../lib/cr-spaetester-termin.ts'
 import { ausgelassen } from '../lib/crunchyroll-termine.ts'
 
-/** Crunchyrolls deutscher Bestand mit den gemerkten Tagen. Was sein Datum für „kein Termin“ behält, steht im Lauf und in `data/termine-ausgelassen.json`. */
-export function ladeCrDub(): CrDubData {
+/**
+ * Crunchyrolls deutscher Bestand mit den gemerkten Tagen. Was sein Datum für „kein Termin“ behält, steht im Lauf und in `data/termine-ausgelassen.json`,
+ * soweit ein Titel auf die Serie zeigt: Ohne Titel fehlt kein Termin.
+ */
+export function ladeCrDub(titles: Map<number, Title>): CrDubData {
   const abrufe = readJson<CrDubData>('data/crunchyroll-dub.json', { scrapedAt: '', serien: [] })
   const serien = ohneAbgeloesteAbrufe(abrufe.serien)
   const gemerkt = ladeSpaetesteTage()
-  const { ersetzt, verworfen } = platzhalterBericht(serien, gemerkt)
+  const unsere = new Set([...titles.values()].flatMap((t) => (t.streams ?? []).map((s) => s.url)))
+  const { ersetzt, verworfen } = platzhalterBericht(serien.filter((s) => unsere.has(s.url)), gemerkt)
   ausgelassen.push(...verworfen)
   if (ersetzt.length) log(`${ersetzt.length} Crunchyroll-Blöcke mit dem Datum für „kein Termin“ haben ihren gemerkten Tag: ${ersetzt.join(', ')}`)
   if (verworfen.length) log(`${verworfen.length} Crunchyroll-Blöcke bleiben ohne Tag: ${verworfen.map((v) => `${v.zahl} (${v.grund})`).join('; ')}`)
@@ -82,7 +86,7 @@ export function pruefeSynchroJePlattform({
   /** Nur für Tests: Handbelege als Fixture statt `data/dub-confirmed.yaml`. */
   handbelege?: ReturnType<typeof ladeHandbelege>
 }) {
-  const crDub = ladeCrDub()
+  const crDub = ladeCrDub(titles)
   const belege = sammleBelege({ releases, titles, crBySeriesId, tmdbMehrdeutig, tmdbTitles, tvJeTmdb, toteAdressen, crDub })
   const pruefung = werteLinkpruefungAus({ ...belege, titles, vorherTitles })
   uebernehmePrimeUndCrVorschlaege({ ...belege, ...pruefung, titles, tmdbTitles, anisearch })

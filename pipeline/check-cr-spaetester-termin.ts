@@ -175,14 +175,15 @@ async function synchroPhase(): Promise<void> {
   const { ladeCrDub, pruefeSynchroJePlattform } = await import('./bau/09-synchro.ts')
   const BURN: Paar[] = Array(3).fill([D02, D15])
   const KABANERI: Paar[] = Array(2).fill(['2019-11-01T22:00:00Z', '2022-11-17T17:00:00Z'])
-  const reihe = [['GKULISSE7', BURN], ['GKULISSE8', KABANERI], ['GKULISSEP', PLATZ], ['GKULISSEQ', GLEICH], ['GKULISSER', PLATZ], ['GKULISSES', [[NIE], [D02]] as Paar[]]] as const
+  const reihe = [['GKULISSE7', BURN], ['GKULISSE8', KABANERI], ['GKULISSEP', PLATZ], ['GKULISSEQ', GLEICH], ['GKULISSER', PLATZ], ['GKULISSES', [[NIE], [D02]] as Paar[]], ['GKULISSET', GLEICH]] as const
   gleich('ohne Datei ist das Gedächtnis leer', ladeSpaetesteTage(), {})
-  gleich('ohne Bestand von Crunchyroll läuft der Bau mit einem leeren', ladeCrDub(), { scrapedAt: '', serien: [] })
+  gleich('ohne Bestand von Crunchyroll läuft der Bau mit einem leeren', ladeCrDub(new Map()), { scrapedAt: '', serien: [] })
   writeFileSync(join(wurzel, 'data/crunchyroll-dub.json'), JSON.stringify({ scrapedAt: '2026-12-21T05:00:00Z', serien: reihe.map(([id, p]) => serie(id, p.map(([g]) => g))) }))
   const gemerkt = Object.assign({}, ...reihe.map(([id, p]) => gedaechtnis(id, p, `data/crunchyroll-raw/${id}.de.json.gz@${COMMIT}`))) as SpaetesteTage
   sichereSpaetesteTage(gemerkt)
   gleich('geschrieben und wieder gelesen ist dasselbe', ladeSpaetesteTage(), gemerkt)
-  const titles = new Map(reihe.map(([id, p], i) => [900301 + i, { id: 900301 + i, slug: `kulisse-${id}`, titleEn: `Kulisse ${id}`, format: 'ONA', episodes: p.length, jpYear: 2016, streams: [{ platform: 'crunchyroll', url: `https://www.crunchyroll.com/de/series/${id}/kulisse`, zugang: 'abo', dub: true }], watchLinks: [], keywords: [], genres: [] } as unknown as Title]))
+  /* Auf die letzte Serie (GKULISSET) zeigt kein Titel: Ihr fehlender Termin fehlt niemandem. */
+  const titles = new Map(reihe.slice(0, -1).map(([id, p], i) => [900301 + i, { id: 900301 + i, slug: `kulisse-${id}`, titleEn: `Kulisse ${id}`, format: 'ONA', episodes: p.length, jpYear: 2016, streams: [{ platform: 'crunchyroll', url: `https://www.crunchyroll.com/de/series/${id}/kulisse`, zugang: 'abo', dub: true }], watchLinks: [], keywords: [], genres: [] } as unknown as Title]))
   const releases: Release[] = []
   const zeilen: string[] = []
   const echtesLog = console.log
@@ -196,7 +197,8 @@ async function synchroPhase(): Promise<void> {
   gleich('Synchro-Phase des Baus: Termine am gemerkten Tag, keiner für den Tag des Originals', releases.map((r) => [r.titleId, r.schedule.firstEpisodeDate]), [[900301, '2021-03-15'], [900302, '2022-11-17'], [900303, '2020-11-18'], [900305, '2020-11-18']])
   gleich('Synchro-Phase: Woher der Tag für „kein Termin“ kommt, steht in den Quellen', releases.map((r) => r.sources.slice(1)), [[], [], [`${ADRESSE}GKULISSEP.de.json.gz`], [`${ADRESSE}GKULISSER.de.json.gz`]])
   gleich('Synchro-Phase: Die verworfenen Blöcke stehen bei den ausgelassenen Terminen', ausgelassen.filter((a) => a.grund.startsWith('Datum für')).map((a) => a.zahl), ['Block GKULISSEQ', 'Block GKULISSES'])
-  gleich('der Tag des Abrufs bleibt am Bestand', ladeCrDub().scrapedAt, '2026-12-21T05:00:00Z')
+  const vorher = ausgelassen.length
+  gleich('ohne Titel wird nichts gemeldet, Bestand und Tag des Abrufs bleiben', [ladeCrDub(new Map()).scrapedAt, ladeCrDub(new Map()).serien.length, ausgelassen.length - vorher], ['2026-12-21T05:00:00Z', 7, 0])
 }
 
 /** Ein Sammeldatum, das der gemerkte Wochentakt ablöst, behält seine Quelle und bekommt die Fundstelle dazu; der Beleg der Uhrzeit steht dahinter. */

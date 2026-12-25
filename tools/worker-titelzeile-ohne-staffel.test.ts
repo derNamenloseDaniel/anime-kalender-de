@@ -96,13 +96,15 @@ console.log('Einzeln gemeldet, abgehakt, geändert, gelöscht')
 console.log('Unverändert an einem neuen Tag: nur die gemeinte Folge wird aufgefrischt')
 {
   const w = welt()
-  for (const s of [1, 2]) await w.sende(folge(s, 5))
+  for (const s of [1, 2]) await w.sende(folge(s, 5, { titel: 'Kakegurui' }))
   await w.sende({ uebernommen: (await w.offen()).map((z) => z.id) })
   const zeile = w.db.prepare('SELECT daten FROM titel_zeile').get() as { daten: string }
   const alt = JSON.parse(zeile.daten) as TitelDaten
   for (const e of alt.f) e[9] = '2026-01-02T10:00:00Z'
   w.db.prepare('UPDATE titel_zeile SET daten = ?').run(JSON.stringify(alt))
-  await w.sende(folge(2, 5))
+  const antwort = (await (await w.sende(folge(2, 5))).json()) as { unveraendert?: boolean }
+  const kopfDanach = (JSON.parse((w.db.prepare('SELECT daten FROM titel_zeile').get() as { daten: string }).daten) as TitelDaten).t
+  pruefe(antwort.unveraendert === true && kopfDanach === 'Kakegurui', `die Antwort sagt „unverändert“, der Titel bleibt stehen (${kopfDanach})`)
   pruefe(kennungen(await w.offen()) === '902005' && kennungen(w.alle()) === '901005,902005', `wieder offen ist nur Folge 902005 (${kennungen(await w.offen())})`)
 }
 

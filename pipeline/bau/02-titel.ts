@@ -50,8 +50,9 @@ export function baueTitel({ byMal, confidenceRaw, byAniId }: {
     if (genau) jpStartAnzeige.set(media.id, genau)
   }
   holeTraegerGeplanterSynchro(titles, jpStart, jpStartAnzeige)
-  ergaenzeAnisearchTitel(titles, jpStart, jpStartAnzeige, freizugebendeSeiten(titles))
+  /* Beide Träger-Schritte vor den eigenen aniSearch-Zeilen: Eine Seite, deren Träger im Bestand steht, bekommt keine. */
   holeVertonteAusKatalog(titles, jpStart, jpStartAnzeige, Object.values(byMal).filter((m) => m?.id))
+  ergaenzeAnisearchTitel(titles, jpStart, jpStartAnzeige, freizugebendeSeiten(titles))
   ergaenzeEigeneTitel(titles)
   entferneSammeltitel(titles, jpStart, jpStartAnzeige)
   /* Ein aniSearch-Titel ohne Plakat bekommt das AniList-Cover seiner MAL-Kennung (Kennung des Titels bleibt). */

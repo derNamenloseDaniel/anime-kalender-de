@@ -8,6 +8,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import type { Title } from '../shared/types.ts'
+import { ohneUnbekanntes, spaetesterTag } from './lib/start-tag.ts'
 import { startAussteht, widerspruechlich, widerspruchText, type WiderspruchBelege } from './lib/synchro-widerspruch.ts'
 
 let fehler = 0
@@ -40,6 +41,20 @@ pruefe(ids([titel(900024, 800020, { jpStart: '2026-12-05' })], d) === '900024', 
 pruefe(ids([titel(900025, 800020, { jpStart: '2026-12-06' })], d) === '', 'Start morgen + Marke d -> kein Widerspruch')
 pruefe(ids([titel(900026, 800020)], d) === '900026', 'ohne bekannten Start gilt kein Aufschub -> Widerspruch')
 pruefe(startAussteht({ jpStart: '2026-12-01', jpStartTag: '2027-01-01' }, '2026-12-05') === false, 'jpStart geht vor jpStartTag')
+// Nur Monat oder Jahr bekannt (213131, „2027-04“ bei AniList, „2027-00-00“ bei aniSearch): Der Start steht bis zum letzten Tag aus, außer AniList führt den Titel als laufend oder fertig.
+const TAGE: [string, string, string][] = [
+  ['2027', '2027-12-31', '2027'],
+  ['2027-04', '2027-04-31', '2027-04'],
+  ['2027-04-12', '2027-04-12', '2027-04-12'],
+  ['2027-00-00', '2027-12-31', '2027'],
+  ['2027-02-00', '2027-02-31', '2027-02'],
+  ['2027-10-10', '2027-10-10', '2027-10-10'],
+]
+for (const [start, spaetestens, anzeige] of TAGE) pruefe(spaetesterTag(start) === spaetestens && ohneUnbekanntes(start) === anzeige, `${start}: spätestens ${spaetestens}, angezeigt ${anzeige} — ${spaetesterTag(start)}, ${ohneUnbekanntes(start)}`)
+const imMonat = (jpStatus?: string) => startAussteht({ jpStart: '2026-12', jpStatus }, '2026-12-05')
+pruefe(imMonat('NOT_YET_RELEASED') && imMonat(), 'nur der laufende Monat bekannt, angekündigt oder ohne Status -> Start steht aus')
+pruefe(!imMonat('RELEASING') && !imMonat('FINISHED'), 'nur der laufende Monat bekannt, läuft oder fertig -> Start ist erfolgt')
+pruefe(!startAussteht({ jpStart: '2026-11', jpStatus: 'NOT_YET_RELEASED' }, '2026-12-05') && !startAussteht({ jpStart: '2025' }, '2026-12-05'), 'Monat oder Jahr vorbei -> Start steht nicht aus')
 const text = widerspruchText(titel(900012, 800012), 'aniSearch-Marke „d“')
 pruefe(['Probe 900012', '900012', '800012', 'aniSearch-Marke „d“', 'Zu tun'].every((s) => text.includes(s)), 'Meldung nennt Titel, beide Kennungen, Beleg und Handlung')
 

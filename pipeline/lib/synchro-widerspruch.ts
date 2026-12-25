@@ -1,4 +1,5 @@
 import type { Title } from '../../shared/types.ts'
+import { spaetesterTag } from './start-tag.ts'
 
 /** Marken, die „deutsche Fassung vorhanden“ heißen: `d` vertont, `c` abgebrochen (trotzdem teilweise vertont). `p` (geplant) belegt noch nichts. */
 const DEUTSCH_MARKEN = new Set(['d', 'c'])
@@ -19,10 +20,14 @@ export type WiderspruchBelege = SynchroBelege & { heute: string }
  * Der japanische Start liegt noch vor uns: Die Ankündigung bleibt hinter dem Toggle „ohne deutsche Synchro“ (Daniel, 15.08.2026, `bau/hinter-toggle.ts`),
  * auch wenn aniSearch schon `d` führt (The One Piece, Netflix 02.2027, 05.12.2026). Eine Regel für die Auslieferungs-Invariante DD-06 und die Bestandswache;
  * `jpStart` trägt der Katalogtitel, `jpStartTag` der aus dem Hauptbestand nachgetragene.
+ * Kennt die Quelle nur Monat oder Jahr, steht der Start bis zu deren Ende aus, wie im Bau (`isoDate`): Sonst bräche der Bau am Ersten des Monats an einem Titel
+ * ab, den er selbst zurücklegt (213131: „2027-04“). Sagt AniList, dass der Titel läuft oder fertig ist, gilt der Aufschub nicht.
  */
-export function startAussteht(t: Pick<Title, 'jpStart' | 'jpStartTag'>, heute: string): boolean {
+export function startAussteht(t: Pick<Title, 'jpStart' | 'jpStartTag' | 'jpStatus'>, heute: string): boolean {
   const start = t.jpStart ?? t.jpStartTag
-  return !!start && start > heute
+  if (!start) return false
+  const begonnen = !!t.jpStatus && t.jpStatus !== 'NOT_YET_RELEASED'
+  return (begonnen ? start : spaetesterTag(start)) > heute
 }
 
 /** Der Grund, warum der Titel Synchro haben müsste, oder `undefined`. */

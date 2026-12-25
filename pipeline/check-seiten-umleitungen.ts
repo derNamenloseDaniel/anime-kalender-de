@@ -21,8 +21,8 @@ const liste = alteAdressen({
   zusammengefuehrt: [[11, 12], [13, 14]],
   cartoonsMitTermin: [[-900005, 'mit-termin-900005'], [-900006, 'seite-fehlt-900006']],
   cartoonUmzug: [[-900001, 500001], [-900002, 500002], [-900003, 500003], [-900004, 500004]],
-  cartoons: { '-900007': roh(-900007, 'Neuer Name'), '-900001': roh(-900001, 'Häfen Kampf', { tmdbTot: '2099-01-01' }), '-900002': roh(-900002, 'Ohne Seite'), '-900003': roh(-900003, 'Kette') },
-  fruehere: [[-900001, 'h-fen-kampf-900001'], [-900004, 'nur-frueher-900004'], [-900007, 'alter-titel-900007'], [-900008, 'ohne-rohdaten-900008']],
+  cartoons: { '-900007': roh(-900007, 'Neuer Name'), '-900009': roh(-900009, 'Ohne Seite Neu'), '-900001': roh(-900001, 'Häfen Kampf', { tmdbTot: '2099-01-01' }), '-900002': roh(-900002, 'Ohne Seite'), '-900003': roh(-900003, 'Kette') },
+  fruehere: [[-900001, 'h-fen-kampf-900001'], [-900004, 'nur-frueher-900004'], [-900007, 'alter-titel-900007'], [-900008, 'ohne-rohdaten-900008'], [-900009, 'ohne-seite-alt-900009']],
   akVon: (id) => ({ 500001: 21, 500002: 22, 500003: 13, 500004: 24 })[id]!,
 })
 
@@ -61,7 +61,8 @@ pruefe('Cartoon mit Termin ohne Seite: Panel mit seiner Kennung', zumPanel('-900
 pruefe('umbenannter Cartoon: die alte Adresse führt zur neuen', zurSeite('alter-titel-900007', 'neuer-name-900007'), seite('alter-titel-900007'))
 pruefe('ohne Rohdaten keine Weiterleitung für eine Umbenennung', seite('ohne-rohdaten-900008') === '')
 pruefe('Name in fremder Schrift: die Adresse ist nie nur eine Zahl', alsTitel(roh(-19381, 'Πινόκιο')).slug === 'cartoon-19381' && alsTitel(roh(-7, 'Pinocchio')).slug === 'pinocchio-7', alsTitel(roh(-19381, 'Πινόκιο')).slug)
-pruefe('Zählung: 5 zur Seite, 5 zum Panel', zahl.seite === 5 && zahl.panel === 5, zahl)
+pruefe('umbenannt und ohne neue Seite: Panel mit seiner Kennung', zumPanel('ohne-seite-alt-900009', -900009), seite('ohne-seite-alt-900009'))
+pruefe('Zählung: 5 zur Seite, 6 zum Panel', zahl.seite === 5 && zahl.panel === 6, zahl)
 
 const frisch = mkdtempSync(join(tmpdir(), 'umleitungen-neu-'))
 schreibeUmleitungen(frisch, [{ von: '1', ak: 2, adresse: '2' }], new Set())

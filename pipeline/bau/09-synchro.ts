@@ -91,6 +91,7 @@ export function pruefeSynchroJePlattform({
     adnVerweiseErgaenzt,
     verweiseEntfernt,
     schreibWurzel,
+    crSerien: crDub.serien,
   })
   haltePunkt('09-5-weitere-quellen', titles)
   ergaenzeAnisearchWege({

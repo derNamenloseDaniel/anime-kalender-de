@@ -4,6 +4,7 @@ import { type MotnDaten, LEER as MOTN_LEER } from '../lib/motn.ts'
 import { werteMotnAus } from './09-5-1-motn-uebernahme.ts'
 import { todayIso } from '../../shared/time.ts'
 import type { AdnData } from '../lib/adn.ts'
+import { type CrSerie } from '../lib/crunchyroll-dub.ts'
 import { type AdnArchiv, adnAdresseSchaerfen, adnFolgenAdresse, ladeAdnArchiv } from '../lib/adn-sprachen.ts'
 import { type Release, type Title } from '../../shared/types.ts'
 import { type EntfernterVerweis } from './grundlagen.ts'
@@ -23,6 +24,7 @@ interface WeitereQuellenEingabe {
   adnKatalog: AdnData
   adnVerweiseErgaenzt: number
   verweiseEntfernt: EntfernterVerweis[]
+  crSerien?: CrSerie[]
 }
 
 type AdnAdressen = ReturnType<typeof schaerfeAdnAdressen>
@@ -172,8 +174,8 @@ function entferneVerweiseOhneDeutsch({ titles, verweiseEntfernt }: Pick<WeitereQ
   if (ohneDeutsch) log(`${ohneDeutsch} Verweise ohne deutsche Synchro entfernt`)
 }
 
-export function werteWeitereQuellenAus({ releases, titles, adnKatalog, adnVerweiseErgaenzt, verweiseEntfernt, schreibWurzel }: WeitereQuellenEingabe): WeitereQuellenErgebnis {
-  uebernehmeAnisearchErstausgabe({ releases, titles })
+export function werteWeitereQuellenAus({ releases, titles, adnKatalog, adnVerweiseErgaenzt, verweiseEntfernt, schreibWurzel, crSerien }: WeitereQuellenEingabe): WeitereQuellenErgebnis {
+  uebernehmeAnisearchErstausgabe({ releases, titles, crSerien })
   ergaenzeErstausgabeAusWikiUndHand({ titles })
   const { motnBelege, motnTon } = uebernehmeMotnTon({ releases, titles })
   setzeJoynPauschal(titles)

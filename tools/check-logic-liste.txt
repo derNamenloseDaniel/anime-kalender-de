@@ -1314,3 +1314,5 @@ pipeline/check-adn-ungeklaert.ts
 pipeline/check-anime2you-prime-kanal.ts
 pipeline/check-abruf-sperre.ts
 pipeline/check-beleg-geprueft.ts
+pipeline/check-adn-staffel-aus-folge.ts
+pipeline/check-frueher-deutsch.ts

@@ -31,10 +31,10 @@ assert.equal(zeitpunkte('2026-12-31').filter((p) => p.iso.startsWith('2026')).le
 assert.equal(kurzform('2026-12-31T22:30:00.000Z'), '2026-12-31T2230')
 
 // ---------- Auswahl ----------
-const alle = plan('2026-12-25', { tage: '100', punkt: '', 'ohne-logik': false })
+const alle = plan('2026-12-25', { tage: '100', punkt: '', 'mit-logik': true })
 assert.deepEqual(alle.filter((p) => p.alles).map((p) => p.iso.slice(0, 16)), ['2026-12-31T23:30', '2027-04-01T12:00'], 'die ganze Prüfliste an Neujahr und am letzten Zeitpunkt')
-assert.equal(plan('2026-12-25', { tage: '100', punkt: '', 'ohne-logik': true }).filter((p) => p.alles).length, 0)
-assert.deepEqual(plan('2026-12-25', { tage: '100', punkt: '2027-02', 'ohne-logik': true }).map((p) => p.iso.slice(0, 10)), ['2027-02-01'])
+assert.equal(plan('2026-12-25', { tage: '100', punkt: '', 'mit-logik': false }).filter((p) => p.alles).length, 0)
+assert.deepEqual(plan('2026-12-25', { tage: '100', punkt: '2027-02', 'mit-logik': false }).map((p) => p.iso.slice(0, 10)), ['2027-02-01'])
 
 // ---------- Urteil ----------
 const gruen = (schritt) => ({ [schritt]: { schritt, status: 0, zeilen: [] } })
@@ -75,7 +75,7 @@ assert.equal(bericht({ fehler: [1, 2, 3, 4, 5].map((n) => ({ ...fehler[0], zeile
 const PKG = { scripts: { 'check:bestand': 'npm run check:a && node tools/netz-wiederholen.mjs check:b && npm run check:bestand-liste' } }
 const namen = (alles) => schritte(PKG, alles).map((s) => s.name)
 assert.deepEqual(namen(false), ['data:build', 'data:arbeitslisten', 'data:validate', 'check:qualitaet', 'check:cr-termine', 'check:wiedervorlage', 'check:a', 'check:b', 'check:bestand-liste'])
-assert.deepEqual(namen(true).filter((n) => !namen(false).includes(n)), ['check:extension', 'check:logic'])
+assert.deepEqual(namen(true).filter((n) => !namen(false).includes(n)), ['check:logic'])
 assert.deepEqual(schritte(PKG, true).filter((s) => s.schreibt).map((s) => s.name), ['data:build', 'data:arbeitslisten'])
 assert.deepEqual(schritte(PKG, true).at(-1).befehl, ['node', 'tools/check-logic-alle.mjs', 'tools/check-logic-liste.txt', 'check:logic', '--alle'])
 assert.deepEqual(befundzeilen('  ✖ eins\r\nalles gut\nQUARANTAENE {"titleId":1}\n⚠ Widerspruch (Vergleichsmodus): x\n::error::y\nFEHLT z\nTypeError: a\nABBRUCH: b\nFrist abgelaufen\nFEHLER: c\nVERSTÖSSE: 3').length, 9)

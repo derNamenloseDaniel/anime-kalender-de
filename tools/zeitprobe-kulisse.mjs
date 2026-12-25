@@ -5,7 +5,7 @@
  * die erst an ihrem Tag kippen (Abbruch am 01.01. und 01.02.2027, Titel 21731 und 18939).
  */
 import { execFileSync } from 'node:child_process'
-import { cpSync, existsSync, mkdirSync, readFileSync, symlinkSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, readFileSync, symlinkSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { saisonVon } from '../shared/saison.ts'
 import { ANISEARCH_ID_BASIS, ersatzCacheInhalt, schreibeErsatzCache } from './bau-vergleich-daten.mjs'
@@ -64,7 +64,7 @@ function schreibeErsatzKatalog(klon) {
   writeFileSync(cache('anilist-by-id.json'), JSON.stringify({ ...abgerufene, ...lies('data/cache/anilist-by-id.json') }))
 }
 
-const gitIn = (ordner) => (...args) => execFileSync('git', ['-C', ordner, ...args], { encoding: 'utf8', maxBuffer: 1 << 28, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] })
+const gitIn = (ordner) => (...args) => execFileSync('git', ['-C', ordner, ...args], { encoding: 'utf8', maxBuffer: 1 << 28, windowsHide: true })
 
 /** Legt den Klon mit dem Stand `ref` von `wurzel` an und verlinkt `node_modules`; der Klon teilt nur die Git-Objekte. */
 export function legeKlonAn(wurzel, klon, ref) {
@@ -82,7 +82,6 @@ export function setzeZurueck(klon, cache) {
   git('clean', '-fdxq', '-e', '/node_modules')
   const ziel = join(klon, 'data/cache')
   if (cache && existsSync(cache)) return cpSync(cache, ziel, { recursive: true })
-  mkdirSync(ziel, { recursive: true })
   schreibeErsatzCache(ziel, git, 'HEAD', null)
   schreibeErsatzKatalog(klon)
 }

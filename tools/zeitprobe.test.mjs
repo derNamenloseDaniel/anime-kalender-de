@@ -30,8 +30,8 @@ const tage = Date.now() - Number(readFileSync('../erster', 'utf8')) > 3600000 ? 
 // Der Pfad im Text wäre für den Abhängigkeitsgraphen eine Kante zum echten Bau, darum zusammengesetzt.
 const BAU = ['pipeline', 'build.ts'].join('/')
 const bau = (zusatz) => schreibe(BAU, `${TAGE}
-if (existsSync('public/data/spur')) throw new Error('Spur des vorigen Zeitpunkts')
-writeFileSync('public/data/spur', '')
+if (existsSync('public/data/spur') || readFileSync('public/data/stand', 'utf8') !== 'eingecheckt') throw new Error('Spur des vorigen Zeitpunkts')
+for (const datei of ['spur', 'stand']) writeFileSync('public/data/' + datei, 'gebaut')
 console.log('CACHE ' + readdirSync('data/cache').sort().join(' ') + ' MODUS ' + process.env.BAU_VERGLEICH)
 const katalog = 'data/cache/anilist-katalog.json'
 if (existsSync(katalog)) console.log('KATALOG ' + JSON.stringify(JSON.parse(readFileSync(katalog)), ['geholtAm', 'eintraege', 'id', 'start']))
@@ -54,13 +54,14 @@ console.log(liste)
 `)
 schreibe('pipeline/check-x.ts', "console.log('✖ Titel 900003')\nprocess.exit(1)\n")
 const skript = (name) => `node tools/pruefe.mjs ${name}`
-const SKRIPTE = ['data:arbeitslisten', 'data:validate', 'check:qualitaet', 'check:cr-termine', 'check:wiedervorlage', 'check:extension', 'check:frist', 'check:wackelt', 'check:immer']
+const SKRIPTE = ['data:arbeitslisten', 'data:validate', 'check:qualitaet', 'check:cr-termine', 'check:wiedervorlage', 'check:frist', 'check:wackelt', 'check:immer']
 schreibe('package.json', { type: 'module', scripts: { ...Object.fromEntries(SKRIPTE.map((s) => [s, skript(s)])), 'check:bestand': 'npm run check:frist && npm run check:wackelt && npm run check:immer && npm run check:bestand-liste' } })
 schreibe('public/data/titles.json', [{ id: 900001, titleRomaji: 'A', streams: [] }])
 schreibe('public/data/franchises.json', { a: [{ id: 900001, name: 'A', jpStart: '2020-01-01' }] })
 schreibe('public/data/ohne-synchro.json', [{ id: 900002, titleRomaji: 'B', jpStart: '2027-02' }])
 schreibe('public/data/meta.json', { generatedAt: '2026-12-25T00:00:00.000Z' })
 schreibe('data/anisearch-dubs.json', { 900002: 'p' })
+schreibe('public/data/stand', 'eingecheckt')
 schreibe('data/verweise-entfernt.json', { verweise: [] })
 schreibe('tools/zeitprobe-gewollt.json', [])
 bau('')
@@ -77,7 +78,7 @@ const lies = (zeitpunkt, datei) => readFileSync(path.join(ablage, zeitpunkt, dat
 
 try {
   // Befund allein durch Zeitablauf, mit der ganzen Prüfliste
-  const erst = laufe('--ablage', ablage)
+  const erst = laufe('--mit-logik', '--ablage', ablage)
   assert.equal(erst.status, 1, erst.text)
   assert.match(erst.text, /Zeitprobe: 1 Befunde kommen allein durch Zeitablauf:\n {2}check:frist\n {4}ab \S+ 12:00 UTC \(grün [^)]+\): ✖ Titel 900001: Frist seit 1 Tagen abgelaufen\n$/, erst.text)
   assert.doesNotMatch(erst.text, /90000[235]/, 'was heute schon rot ist und was allein gefahren grün wird, bleibt draußen')
@@ -102,19 +103,19 @@ try {
   mkdirSync(path.join(ordner, 'cache'))
   writeFileSync(path.join(ordner, 'cache/eigen.json'), '{}')
   rmSync(ablage, { recursive: true })
-  const zweit = laufe('--ohne-logik', '--punkt', erst.text.match(/morgen: (\S+)/)[1], '--cache', path.join(ordner, 'cache'), '--ablage', ablage)
+  const zweit = laufe('--punkt', erst.text.match(/morgen: (\S+)/)[1], '--cache', path.join(ordner, 'cache'), '--ablage', ablage)
   assert.equal(zweit.status, 0, zweit.text)
   assert.match(zweit.text, /Zeitprobe: Kein Befund kommt allein durch Zeitablauf\.\nGewollt \(tools\/zeitprobe-gewollt\.json\): 1\n {2}check:frist\n.*\[Wiedervorlage\]\n$/)
   assert.equal(readdirSync(ablage).length, 2)
   assert.match(lies(readdirSync(ablage)[0], 'data-build.log'), /^CACHE eigen\.json MODUS 1$/m)
-  assert.doesNotMatch(zweit.text, /check:logic|check:extension/)
+  assert.doesNotMatch(zweit.text, /check:logic/)
 
   // Der Cache des Repos hat Vorrang vor dem Ersatz; der Bau bricht erst morgen ab, dahinter läuft an dem Tag nichts mehr
   schreibe('data/cache/repo.json', '{}')
   bau("if (tage >= 1) { console.error('✖ Titel 900004: Bau rot'); process.exit(1) }")
   git('commit', '-qam', 'Bau bricht morgen')
   rmSync(ablage, { recursive: true })
-  const dritt = laufe('--ohne-logik', '--punkt', erst.text.match(/morgen: (\S+)/)[1], '--ablage', ablage)
+  const dritt = laufe('--punkt', erst.text.match(/morgen: (\S+)/)[1], '--ablage', ablage)
   assert.equal(dritt.status, 1, dritt.text)
   assert.match(dritt.text, /Zeitprobe: 1 Befunde.*\n {2}data:build\n.*✖ Titel 900004: Bau rot\n$/)
   assert.match(lies(readdirSync(ablage)[0], 'data-build.log'), /^CACHE repo\.json/m)
@@ -127,7 +128,7 @@ try {
   assert.equal(rot.status, 2, rot.text)
   assert.match(rot.text, /Zeitprobe unbrauchbar: Error: der Bau scheitert schon mit der Uhr von heute \(Ausgaben mit --ablage\)/)
   assert.doesNotMatch(rot.text, /morgen/, 'kein weiterer Zeitpunkt')
-  assert.equal(laufe('--basis', 'HEAD~1', '--ohne-logik', '--punkt', erst.text.match(/morgen: (\S+)/)[1]).status, 1, '--basis nimmt den Stand davor')
+  assert.equal(laufe('--basis', 'HEAD~1', '--punkt', erst.text.match(/morgen: (\S+)/)[1]).status, 1, '--basis nimmt den Stand davor')
   assert.equal(laufe('--punkt', '1999').status, 2)
   assert.match(laufe('--punkt', '1999').text, /kein Zeitpunkt passt/)
   assert.deepEqual(readdirSync(temp).filter((f) => f.startsWith('zeitprobe-')), [], 'auch nach einem Fehler ist der Klon weg')

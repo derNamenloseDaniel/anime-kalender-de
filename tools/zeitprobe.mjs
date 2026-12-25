@@ -9,11 +9,11 @@
  *   --repo <ordner>   geprüftes Repo (Vorgabe: dieses)
  *   --basis <ref>     Stand, der geprüft wird (Vorgabe HEAD; nicht Eingechecktes sieht die Probe nicht)
  *   --cache <ordner>  echter `data/cache` (Vorgabe: der im Arbeitsbaum, sonst ein Ersatz aus dem Bestand)
- *   --ohne-logik      ohne `check:logic` und die Erweiterung
+ *   --mit-logik       dazu `check:logic` (rund 1300 Prüfungen, nur in CI) heute, an Neujahr 00:30 Berlin und am letzten Zeitpunkt
  *   --ablage <ordner> volle Ausgaben je Zeitpunkt behalten
  *
- * Je Zeitpunkt: Bau, Arbeitslisten, `check:bestand` und die Prüfungen aus `bestand-bauen.yml`; `check:logic` und die Erweiterung nur heute, an Neujahr
- * 00:30 Berlin und am letzten Zeitpunkt. Zuerst läuft alles mit der Uhr von heute, gemeldet wird nur, was dort fehlt (`tools/zeitprobe-urteil.mjs`).
+ * Je Zeitpunkt: Bau, Arbeitslisten, `check:bestand` und die Prüfungen aus `bestand-bauen.yml`. Zuerst läuft alles mit der Uhr von heute, gemeldet wird
+ * nur, was dort fehlt (`tools/zeitprobe-urteil.mjs`).
  * Gearbeitet wird in einem eigenen Klon unter dem Temp-Ordner, ohne Netz (`tools/netz-aus.cjs`); der Arbeitsbaum bleibt unberührt.
  *
  * Exit 0 = nichts kommt durch Zeitablauf, 1 = Befunde, 2 = Probe unbrauchbar (Bau schon heute rot, kein Zeitpunkt, falscher Aufruf).
@@ -38,14 +38,14 @@ const OPTIONEN = {
   repo: { type: 'string', default: WURZEL },
   basis: { type: 'string', default: 'HEAD' },
   cache: { type: 'string' },
-  'ohne-logik': { type: 'boolean', default: false },
+  'mit-logik': { type: 'boolean', default: false },
   ablage: { type: 'string' },
 }
 
 /** Welche Zeitpunkte gefahren werden und welche davon mit `check:logic`: Neujahr nach Mitternacht (die meisten Kanten auf einmal) und der letzte. */
-export function plan(heute, { tage, punkt, 'ohne-logik': ohneLogik }) {
+export function plan(heute, { tage, punkt, 'mit-logik': mitLogik }) {
   const punkte = zeitpunkte(heute, Number(tage)).filter((p) => p.iso.startsWith(punkt))
-  return punkte.map((p, i) => ({ ...p, alles: !ohneLogik && (i === punkte.length - 1 || p.iso.endsWith('12-31T23:30:00.000Z')) }))
+  return punkte.map((p, i) => ({ ...p, alles: mitLogik && (i === punkte.length - 1 || p.iso.endsWith('12-31T23:30:00.000Z')) }))
 }
 
 /** Fährt heute und die Zeitpunkte nacheinander; `fahre(punkt, heute)` liefert `erg`, `heute` ist das Ergebnis des ersten Laufs. `null`, wenn der Bau schon mit der Uhr von heute scheitert. */

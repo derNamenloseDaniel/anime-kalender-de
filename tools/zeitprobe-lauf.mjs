@@ -15,18 +15,19 @@ const BAUSCHRITTE = [
   { name: 'data:arbeitslisten', befehl: ['npm', 'run', 'data:arbeitslisten'], schreibt: true },
 ]
 const EINZELN = ['data:validate', 'check:qualitaet', 'check:cr-termine', 'check:wiedervorlage']
-/** Lange Prüfungen, die kaum am Tag hängen: nur an den Zeitpunkten mit `alles`. */
-const SELTEN = ['check:extension']
 const GLEICHZEITIG = 4
 
 const npm = (skript) => ({ name: skript, befehl: ['npm', 'run', skript] })
 const liste = (datei, name) => ({ name, befehl: ['node', 'tools/check-logic-alle.mjs', datei, name, '--alle'], liste: true })
 
-/** Alle Schritte eines Zeitpunkts in ihrer Reihenfolge; `alles` nimmt die Erweiterung und die ganze Prüfliste `check:logic` dazu. */
+/**
+ * Alle Schritte eines Zeitpunkts in ihrer Reihenfolge; `alles` nimmt die ganze Prüfliste `check:logic` dazu. Ohne `check:extension`: Diese Tests führen die
+ * Skripte in einem eigenen `vm`-Kontext aus, dessen Uhr der Vorlader nicht stellt; Test und Prüfling sähen verschiedene Tage.
+ */
 export function schritte(pkg, alles) {
   return [
     ...BAUSCHRITTE,
-    ...[...EINZELN, ...restSkripte(pkg), ...(alles ? SELTEN : [])].map(npm),
+    ...[...EINZELN, ...restSkripte(pkg)].map(npm),
     liste('tools/check-bestand-liste.txt', 'check:bestand-liste'),
     ...(alles ? [liste('tools/check-logic-liste.txt', 'check:logic')] : []),
   ]

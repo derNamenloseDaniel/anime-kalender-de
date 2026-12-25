@@ -55,9 +55,9 @@ er stand am Feld `prime` und galt einem Zusatzbefund. Dass derselbe Abruf auch
 den **Status** wertlos macht, hat niemand zu Ende gedacht. Eine Lehre, die nur
 an der Stelle steht, an der sie entdeckt wurde, trägt nicht bis zur nächsten.
 
-**Zwei Riegel, und sie wirken nur zusammen** (`pipeline/check-links.ts`):
+**Zwei Riegel, und sie wirkten nur zusammen** (`pipeline/check-links.ts`, bis 25.12.2026; seither ruft die Linkprüfung Amazon nie ab):
 
-- `PRODUKTSEITE` — eine echte Detailseite trägt `dp-container`, `productTitle`,
+- `PRODUKTSEITE` — eine echte Detailseite trägt den Kasten und Titel des Produkts,
   `av-detail-section` oder „| Prime Video" im Titel. Fehlen alle bei einem 200,
   war es keine Produktseite.
 - `status: 'unklar'` statt eines Befunds, **und** `unklar` gilt in der

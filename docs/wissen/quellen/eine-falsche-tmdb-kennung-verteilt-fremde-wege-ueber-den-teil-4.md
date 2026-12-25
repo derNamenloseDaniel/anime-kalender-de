@@ -21,8 +21,8 @@ unterscheidet nicht zwischen lebenden und toten ASINs.
   gemessen, bei keinem einzigen erfolgreich — und wieder ausgebaut. Die Sperre
   ist zeitlich, nicht anfragebezogen.
 
-Deshalb hält der Lauf bei **zwanzig Zwischenseiten in Folge** an
-(`SPERR_SCHWELLE` in `pipeline/check-links.ts`). Einzelne kommen auch im
+Deshalb hielt der Lauf bei **zwanzig Zwischenseiten in Folge** an (bis 25.12.2026;
+seither ruft `pipeline/check-links.ts` Amazon nie ab). Einzelne kommen auch im
 gesunden Betrieb vor; eine Serie von zwanzig ist die Abwehr.
 
 **Seit dem 20.09.2026 wird die Sperre ausgesessen statt abgebrochen** — weil

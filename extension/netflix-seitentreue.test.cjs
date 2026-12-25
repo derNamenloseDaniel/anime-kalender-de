@@ -59,6 +59,7 @@ async function lauf({ durchlauf, hier, aufruf }) {
     gemeinteReihe: () => hier,
     staffelFuerFolge: () => 2,
     staffelGeprueft: (_r, _n, s) => s,
+    zielKontext: () => ({}),
     meldeZiel: () => ({ staffel: 2, titelId: null, ausKennung: false, folgen: 13 }),
     akNetflixRohStaffel: () => ({}),
     akNetflixMenue: () => [],

@@ -1,7 +1,7 @@
 import type { Release, StreamLink, Title } from '@shared/types.ts'
 import { formatDate } from '@shared/time.ts'
 import type { Translate } from '../../lib/i18n.tsx'
-import { seitDatumFuerPille } from './chips-regeln.ts'
+import { seitDatumFuerPille, termineDerFolgen } from './chips-regeln.ts'
 import { streamStatus } from './legende-zeilen.ts'
 import { abBlasenAngabe, seitAbText } from './seit-datum.ts'
 import type { AbAngabe } from './pille.tsx'
@@ -26,7 +26,7 @@ export type PilleEingabe = {
 
 /** Seit wann der Anbieter den Weg führt (belegter Termin), sofern weder Kasten noch Folgenangabe den Tag schon nennen. */
 function seitDerPille({ title, s, releases, folgenAngabe, today, staffelAngabe, abzeichen }: PilleEingabe): string | undefined {
-  const seitReleases = staffelAngabe ? releases.filter((r) => (r.schedule?.firstEpisodeNumber ?? 1) <= 1) : releases
+  const seitReleases = termineDerFolgen(s.dubRanges, staffelAngabe ? releases.filter((r) => (r.schedule?.firstEpisodeNumber ?? 1) <= 1) : releases, title.episodes)
   return seitOhneDoppelung(seitDatumFuerPille(title, s.platform, seitReleases, s.kanal), `${staffelAngabe ?? folgenAngabe} ${(abzeichen ?? '').replace('≈ ', '')}`, today)
 }
 

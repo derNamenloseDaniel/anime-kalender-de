@@ -63,7 +63,7 @@ globalThis.akNetflixDurchlaufDaten = (folge, echte, deutsch, welt) => {
     */
     staffel: ziel.staffel,
     titelId: ziel.titelId,
-    staffeln: standGilt ? welt.ohneKennungen(stand.staffeln) : null,
+    staffeln: welt.ohneKennungen((standGilt ? stand.staffeln : null) ?? ziel.staffeln),
     serientitel: standGilt ? (stand.serientitel ?? null) : null,
     notiz:
       `Durchlauf: Folge ${folge.nummer}${folge.titel ? `: ${folge.titel}` : ''}` +

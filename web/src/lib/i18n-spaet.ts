@@ -204,6 +204,7 @@ export const TEXTE_SPAET = {
   'detail.newsHint': 'Die Quelle nennt keinen Tag. Hier steht ihr Wortlaut.',
   'detail.seasonLoading': 'Wird geladen …',
   'detail.episodes': 'Folgen',
+  'detail.folgenSource': 'Titel auch aus',
   'detail.voices': 'Deutsche Stimmen',
   'detail.voicesLoading': 'Wird geladen …',
   'detail.voicesNone': 'Keine Angaben gefunden.',

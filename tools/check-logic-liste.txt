@@ -447,6 +447,7 @@ pipeline/check-handbelege-nein-ueberholt-lauf.ts
 pipeline/check-handbelege-veraltet-lauf.ts
 pipeline/check-handlung-eigen-hinweis.ts
 pipeline/check-handlung-eigen.ts
+pipeline/check-handlung-hinter-toggle.ts
 pipeline/check-handlung-quelle-panel.ts
 pipeline/check-handlung-quelle-zeile.ts
 pipeline/check-handlung-quelle.ts
@@ -671,6 +672,7 @@ pipeline/check-neue-quellen-lib.ts
 pipeline/check-neuigkeiten-panel.ts
 pipeline/check-news-altbestand.ts
 pipeline/check-doppelter-start.ts
+pipeline/check-doppelter-start-ablauf.ts
 pipeline/check-prime-seite-je-staffel.ts
 pipeline/check-erstausgabe-spaetestens.ts
 pipeline/check-erstausgabe-dezember-start.ts
@@ -1320,3 +1322,4 @@ pipeline/check-bestand-verluste.ts
 pipeline/check-wege-gewollt-entfernt.ts
 pipeline/check-abruf-sperre.ts
 pipeline/check-beleg-geprueft.ts
+pipeline/check-folgentitel-wikipedia.ts

@@ -42,6 +42,7 @@ const marken: Array<[string, string]> = [
   ['primevideo-channel-kixi-select', 'Amazon Prime (KIXI)'],
   ['apple tv amazon channel', 'Apple TV Amazon Channel'],
   ['wow', 'WOW'],
+  ['ard-plus-apple-tv-channel', 'ARD Plus Apple TV Channel'],
   ['wow fiction', 'Wow Fiction'],
   ['ardent plus', 'Ardent Plus'],
 ]

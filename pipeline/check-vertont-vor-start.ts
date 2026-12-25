@@ -25,6 +25,7 @@ const TRAEGER = [
   { id: 900003, marke: 'd', start: '2026-11-06', status: 'FINISHED', von: '2026-11-06' }, // schon gestartet
   { id: 900004, marke: '-', start: '2027-04', status: 'NOT_YET_RELEASED', von: '2027-00-00' }, // ohne Deutsch
   { id: 900005, marke: 'd', start: '2027-04', status: 'RELEASING', von: '2027-04-02' }, // läuft laut AniList, dort fehlt nur der Tag
+  { id: 900006, marke: 'd', start: '2027-02-10', status: 'NOT_YET_RELEASED', von: '2027-02-03' }, // aniSearch nennt einen früheren Tag als AniList
 ]
 /** Seiten ohne AniList-Titel: Sie bekommen eine eigene Zeile (`BASIS` + Seite). */
 const ZEILEN = [
@@ -107,7 +108,7 @@ try {
     console.log(`\nTag des Funds, ${wann}:`)
     const fund = lage('2026-12-25', abgerufen)
     pruefe('im Hauptbestand stehen nur die schon gestarteten', gleich(fund.haupt, [900003, Z4]), fund.haupt)
-    pruefe('die übrigen liegen je einmal hinter dem Toggle, keine Seite mit Träger hat eine zweite Zeile', gleich([...fund.hinten.keys()].sort((a, b) => a - b), [900001, 900002, 900004, 900005, Z1, Z2, Z3, Z5]), [...fund.hinten.keys()])
+    pruefe('die übrigen liegen je einmal hinter dem Toggle, keine Seite mit Träger hat eine zweite Zeile', gleich([...fund.hinten.keys()].sort((a, b) => a - b), [900001, 900002, 900004, 900005, 900006, Z1, Z2, Z3, Z5]), [...fund.hinten.keys()])
     pruefe('die Titel tragen den Start so genau wie die Quelle', gleich([900001, 900002, Z1, Z2, Z3].map((id) => fund.hinten.get(id)?.jpStart), ['2027-04', '2027-02-04', '2027', '2027-02', '2027-03-05']), [...fund.hinten.values()].map((t) => [t.id, t.jpStart]))
     pruefe('eine geplante Synchro (p) ohne Träger bleibt, wie sie war', fund.hinten.has(Z5) && fund.hinten.get(Z5)?.jpStart === undefined, fund.hinten.get(Z5))
 
@@ -117,8 +118,9 @@ try {
       ['2027-01-01', [900003, Z4]],
       ['2027-02-03', [900003, Z4]],
       ['2027-02-04', [900002, 900003, Z4]],
-      ['2027-02-28', [900002, 900003, Z4]],
-      ['2027-03-05', [900002, 900003, Z2, Z3, Z4]],
+      ['2027-02-09', [900002, 900003, Z4]],
+      ['2027-02-28', [900002, 900003, 900006, Z4]],
+      ['2027-03-05', [900002, 900003, 900006, Z2, Z3, Z4]],
     ] as [string, number[]][]) {
       const l = lage(heute, abgerufen)
       pruefe(`${heute}: Hauptbestand ${haupt.join(', ')}`, gleich(l.haupt, haupt), l.haupt)
@@ -130,7 +132,7 @@ try {
     pruefe('ohne bekannten Tag bleibt 900001 hinter dem Toggle, ohne Befund', april.hinten.has(900001) && !april.dd06.includes(900001) && !april.wache.includes(900001), [april.dd06, april.wache])
     pruefe('läuft der Titel laut AniList schon, melden ihn alle drei weiter, und nur ihn', gleich([april.dd06, april.wache], [[900005], [900005]]) && april.riegel.endsWith(`keinen Grund: ${seiteVon(900005)}`), [april.dd06, april.wache, april.riegel])
     const mai = lage('2027-05-01', abgerufen)
-    pruefe('nach dem Monat stehen beide im Hauptbestand', gleich(mai.haupt, [900001, 900002, 900003, 900005, Z2, Z3, Z4, Z5]) && mai.riegel === 'durch', [mai.haupt, mai.riegel])
+    pruefe('nach dem Monat stehen beide im Hauptbestand', gleich(mai.haupt, [900001, 900002, 900003, 900005, 900006, Z2, Z3, Z4, Z5]) && mai.riegel === 'durch', [mai.haupt, mai.riegel])
   }
   console.log('\nNur das Jahr bekannt:')
   pruefe('am vorletzten Tag des Jahres noch hinter dem Toggle, am letzten im Hauptbestand', !lage('2027-12-30', true).haupt.includes(Z1) && lage('2027-12-31', true).haupt.includes(Z1))

@@ -223,6 +223,35 @@ assert.match(listeAus(gemeldetStart).B0DPZW2L8B!.erneut, /nur laut Anime2You: An
 assert.match(listeAus({ ...gemeldetStart, kanal: undefined }).B0DPZW2L8B!.erneut, /nur laut Anime2You: Titel mit deutschem Ton da\?/)
 assert.deepEqual(Object.keys(listeAus({ ...gemeldetStart, gemeldet: undefined })), [])
 assert.deepEqual(Object.keys(listeAus({ ...gemeldetStart, meldungSeite: mitGti.meldungSeite })), [GTI])
+/*
+  Der Link des Artikels ist tot (Hanasaku Iroha, 25.12.2026): Das sagt nichts über den Anbieter, solange unsere eigene Seite ungeprüft ist.
+  Danach steht diese auf der Prüfliste; erst wenn auch sie tot ist, gilt der Termin als beantwortet und widerlegt.
+*/
+const EIGENE = `https://watch.amazon.de/detail?gti=${GTI}`
+const mitEigener = { ...gemeldetStart, platformUrl: EIGENE }
+const artikelTot = beleg({ available: false, dub: undefined, url: SEITE, note: undefined })
+const eigeneTot = beleg({ available: false, dub: undefined, url: EIGENE, note: undefined })
+assert.deepEqual(Object.values(listeAus(mitEigener, [])).map((e) => e.url), [SEITE])
+assert.deepEqual(Object.values(listeAus(mitEigener, [artikelTot])).map((e) => e.url), [EIGENE])
+assert.deepEqual(listeAus(mitEigener, [artikelTot, eigeneTot]), {})
+assert.deepEqual(listeAus(mitEigener, [artikelTot, beleg({ url: EIGENE, note: undefined })]), {})
+assert.deepEqual(listeAus({ ...mitEigener, platformUrl: 'https://www.amazon.de/gp/video/detail/B0DPZW2L8B' }, [artikelTot]), {})
+assert.deepEqual(listeAus({ ...mitEigener, platformUrl: undefined }, [artikelTot]), {})
+assert.deepEqual(Object.values(listeAus(mitEigener, [{ ...artikelTot, anilistId: 1 }])).map((e) => e.url), [SEITE])
+const daEigene = mitFaelligen({ [GTI]: { url: 'alt', titel: 'T' } }, [], [mitEigener], '2026-12-23', [artikelTot]).liste as Record<string, { url: string }>
+assert.equal(daEigene[GTI]!.url, 'alt')
+const kanalWeg: StreamLink = { platform: 'primevideo', kanal: 'aniverse', url: EIGENE }
+assert.equal(anbieterStand(release(), [artikelTot]), 'widerlegt')
+assert.equal(anbieterStand(release(), [artikelTot], [kanalWeg]), 'gemeldet')
+assert.equal(anbieterStand(release(), [artikelTot, eigeneTot], [kanalWeg]), 'widerlegt')
+assert.equal(anbieterStand(release(), [beleg()], [kanalWeg]), 'widerlegt')
+assert.equal(anbieterStand(release(), [artikelTot], [{ ...kanalWeg, herkunft: 'termin' }]), 'widerlegt')
+assert.equal(anbieterStand(release(), [artikelTot], [{ ...kanalWeg, kanal: undefined }]), 'widerlegt')
+assert.equal(anbieterStand(release(), [artikelTot], [{ ...kanalWeg, platform: 'netflix' }]), 'widerlegt')
+assert.equal(anbieterStand(release({ kanal: undefined }), [artikelTot], [{ ...kanalWeg, kanal: undefined }]), 'gemeldet')
+const nurLinkTot = (streams: StreamLink[]) => entferneWiderlegte([release()], [artikelTot], new Map([[112300, { id: 112300, streams } as Title]])).length
+assert.deepEqual([nurLinkTot([kanalWeg]), nurLinkTot([])], [0, 1])
+
 /* Eine Messung seit dem Termintag nimmt ihn herunter. */
 assert.deepEqual(Object.keys(listeAus(gemeldetStart, [beleg()])), [])
 /* Ein vorhandener Eintrag derselben Seite behält seine Daten und bekommt den Grund. */

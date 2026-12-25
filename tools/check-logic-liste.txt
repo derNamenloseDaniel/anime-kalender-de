@@ -136,6 +136,7 @@ pipeline/check-antwort-jetzt.ts
 pipeline/check-antwort-vorstart.ts
 pipeline/check-antwort-wiederholung.ts
 pipeline/check-wiederholung-start.ts
+pipeline/check-weitere-ausgaben.ts
 pipeline/check-wieder-bei.ts
 pipeline/check-auf-deutsch-vorstart.ts
 pipeline/check-ausbleiben-messen.ts

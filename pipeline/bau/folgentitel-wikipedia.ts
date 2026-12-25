@@ -16,6 +16,9 @@ type Folge = { nr: number; de?: string; datum?: string }
 
 const MIN_GLEICH = 3
 
+/** Zum Vergleich: ohne den Zusatz „(De Ep 107)“, den unsere Conan-Titel für die abweichende deutsche Zählung tragen und die Liste nicht. */
+const form = (titel: string): string => vergleichsform(titel.replace(/\(De Ep[^)]*\)\s*$/i, ''))
+
 /** Nummer → ausgestrahlter deutscher Titel; „—" und Platzhalter sind kein Titel. */
 function gelaufene(wiki: WikiFolge[], heute: string): Map<number, { dt: string; ead: string }> {
   return new Map(wiki.flatMap((w) => (w.dt && /\p{L}/u.test(w.dt) && !istPlatzhalter(w.dt) && w.ead && w.ead <= heute ? [[w.nr, { dt: w.dt, ead: w.ead }]] : [])))
@@ -27,7 +30,7 @@ function nummernBelegt(f: Folge[], je: Map<number, { dt: string }>): boolean {
   let ungleich = 0
   for (const x of f) {
     const w = je.get(x.nr)
-    if (x.de && w) (vergleichsform(x.de) === vergleichsform(w.dt) ? gleich++ : ungleich++)
+    if (x.de && w) (form(x.de) === form(w.dt) ? gleich++ : ungleich++)
   }
   return gleich >= MIN_GLEICH && gleich > 4 * ungleich
 }
@@ -37,10 +40,10 @@ export function mitWikiTiteln<T extends Folge>(f: T[] | undefined, wiki: WikiFol
   if (!f?.length || !wiki?.length) return { folgen: f, ergaenzt: false }
   const je = gelaufene(wiki, heute)
   if (!nummernBelegt(f, je)) return { folgen: f, ergaenzt: false }
-  const vorhanden = new Set(f.flatMap((x) => (x.de ? [vergleichsform(x.de)] : [])))
+  const vorhanden = new Set(f.flatMap((x) => (x.de ? [form(x.de)] : [])))
   const neuer = (nr: number) => {
     const w = je.get(nr)
-    return w && !vorhanden.has(vergleichsform(w.dt)) ? w : undefined
+    return w && !vorhanden.has(form(w.dt)) ? w : undefined
   }
   let ergaenzt = false
   const folgen = f.map((x) => {

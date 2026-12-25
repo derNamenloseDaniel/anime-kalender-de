@@ -39,6 +39,11 @@ pruefe('vorhandener Titel bleibt (5 gleich, 1 abweichend)', eigen.folgen?.[5]?.d
 pruefe('4 gleich gegen 1 abweichend: nichts', !mitWikiTiteln(liste([T[0], T[1], T[2], T[3], 'x', undefined]), wiki(T.slice(0, 6)), 6, HEUTE).ergaenzt)
 pruefe('nur 2 gleiche: nichts', !mitWikiTiteln(liste([T[0], T[1], undefined]), wiki(T.slice(0, 3)), 3, HEUTE).ergaenzt)
 pruefe('genau 3 gleiche: füllt', mitWikiTiteln(liste([T[0], T[1], T[2], undefined]), wiki(T.slice(0, 4)), 4, HEUTE).ergaenzt)
+const conan = [`${T[0]} (De Ep 1)`, `${T[1]} (De Ep 11-12)`, `${T[2]} (de ep 3) `]
+pruefe('Zusatz „(De Ep n)“ zählt beim Vergleich nicht', mitWikiTiteln(liste([...conan, undefined]), wiki(T.slice(0, 4)), 4, HEUTE).ergaenzt)
+pruefe('Zusatz mitten im Titel bleibt Teil des Titels', !mitWikiTiteln(liste([`(De Ep 1) ${T[0]}`, T[1], T[2], undefined]), wiki(T.slice(0, 4)), 4, HEUTE).ergaenzt)
+pruefe('Titel mit Zusatz gilt als schon vorhanden', !mitWikiTiteln(liste([...conan]), wiki([...T.slice(0, 3), T[0]]), 4, HEUTE).ergaenzt)
+pruefe('vorhandener Titel behält seinen Zusatz', mitWikiTiteln(liste([...conan, undefined]), wiki(T.slice(0, 4)), 4, HEUTE).folgen?.[0]?.de === conan[0])
 pruefe('Schreibweise ohne Satzzeichen zählt als gleich', mitWikiTiteln(liste(['Der Anhänger!', T[1], T[2], undefined]), wiki(T.slice(0, 4)), 4, HEUTE).ergaenzt)
 const drei = [T[0], T[1], T[2]]
 const tag = (ead: string) => mitWikiTiteln(liste([...drei, undefined]), [...wiki(drei), { nr: 4, dt: T[3]!, ead }], 4, HEUTE)

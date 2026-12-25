@@ -1,9 +1,30 @@
 [
   { "name": "Kontrolle unmutiert", "aenderungen": [] },
   {
+    "name": "Conan-Zusatz wird nicht abgeschnitten (alter Stand)",
+    "datei": "pipeline/bau/folgentitel-wikipedia.ts",
+    "suche": "titel.replace(/\\(De Ep[^)]*\\)\\s*$/i, '')",
+    "ersetze": "titel",
+    "tests": ["npx tsx pipeline/check-folgentitel-wikipedia.ts"]
+  },
+  {
+    "name": "Zusatz auch mitten im Titel abgeschnitten",
+    "datei": "pipeline/bau/folgentitel-wikipedia.ts",
+    "suche": "\\)\\s*$/i",
+    "ersetze": "\\)\\s*/i",
+    "tests": ["npx tsx pipeline/check-folgentitel-wikipedia.ts"]
+  },
+  {
+    "name": "Zusatz: Großschreibung zwingend",
+    "datei": "pipeline/bau/folgentitel-wikipedia.ts",
+    "suche": "$/i, '')",
+    "ersetze": "$/, '')",
+    "tests": ["npx tsx pipeline/check-folgentitel-wikipedia.ts"]
+  },
+  {
     "name": "Doppelter Titel wird gesetzt (alter Stand)",
     "datei": "pipeline/bau/folgentitel-wikipedia.ts",
-    "suche": "w && !vorhanden.has(vergleichsform(w.dt)) ? w : undefined",
+    "suche": "w && !vorhanden.has(form(w.dt)) ? w : undefined",
     "ersetze": "w",
     "tests": ["npx tsx pipeline/check-folgentitel-wikipedia.ts"]
   },
@@ -87,7 +108,7 @@
   {
     "name": "Gegenprobe: Schreibweise wörtlich",
     "datei": "pipeline/bau/folgentitel-wikipedia.ts",
-    "suche": "vergleichsform(x.de) === vergleichsform(w.dt)",
+    "suche": "form(x.de) === form(w.dt)",
     "ersetze": "x.de === w.dt",
     "tests": ["npx tsx pipeline/check-folgentitel-wikipedia.ts"]
   },

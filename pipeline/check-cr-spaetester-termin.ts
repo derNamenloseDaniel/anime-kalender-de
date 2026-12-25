@@ -20,7 +20,7 @@ process.env.AK_ROOT = wurzel
 mkdirSync(join(wurzel, 'data/curated'), { recursive: true })
 for (const leer of ['kino-ankuendigungen.yaml', 'shop-wege-falsches-ziel.yaml', 'dub-confirmed.yaml', 'anisearch-ids-hand.yaml']) writeFileSync(join(wurzel, 'data', leer), '[]\n')
 writeFileSync(join(wurzel, 'data', 'ankuendigungen.yaml'), 'eintraege: []\n')
-const { ladeSpaetesteTage, mitSpaetestenTagen, merkeSpaetereTage } = await import('./lib/cr-spaetester-termin.ts')
+const { ladeSpaetesteTage, mitSpaetestenTagen, merkeSpaetereTage, sichereSpaetesteTage } = await import('./lib/cr-spaetester-termin.ts')
 
 let fehler = 0
 let faelle = 0
@@ -85,6 +85,9 @@ bleibt('Lycoris Recoil: Für Folge 3 fehlt der gemerkte Tag, sie käme vor Folge
 spaeter('dieselbe Stunde ist nicht nötig: Folge 2 kam am selben Tag eine Stunde vor Folge 1', [[D02, '2021-03-15T17:00:00Z'], [D02, '2021-03-15T16:00:00Z']])
 spaeter('ein Rücksprung, den es schon gab, stört nicht', [['2017-04-02T14:30:00Z', '2022-02-08T17:00:00Z'], ['2026-06-13T14:30:00Z'], ['2017-04-16T14:30:00Z', '2022-02-08T17:00:00Z']])
 
+const { messeRhythmus } = await import('./lib/crunchyroll-termine.ts')
+gleich('der Takt, an dem die Regel hängt: zwei Wochen, ein Tag, zwei Blöcke im Abstand von sechs Wochen', [['2021-10-08', '2021-10-15', '2021-10-22'], ['2021-10-21', '2021-10-21'], ['2021-10-21', '2021-12-02']].map((t) => messeRhythmus(t)), ['weekly', 'batch', 'batch'])
+
 console.log('\nTeil 2: was gemerkt wird')
 const [A, B, C] = ['GKULISSE5-1', 'GKULISSE5-2', 'GKULISSE5-3']
 const eintrag = (verfuegbarAb: string, fund: string) => ({ seriesId: 'GKULISSE5', verfuegbarAb, fund })
@@ -126,7 +129,9 @@ async function synchroPhase(): Promise<void> {
   const reihe = [['GKULISSE7', BURN], ['GKULISSE8', KABANERI]] as const
   gleich('ohne Datei ist das Gedächtnis leer', ladeSpaetesteTage(), {})
   writeFileSync(join(wurzel, 'data/crunchyroll-dub.json'), JSON.stringify({ scrapedAt: '', serien: reihe.map(([id, p]) => serie(id, p.map(([g]) => g))) }))
-  writeFileSync(join(wurzel, 'data/cr-spaetester-termin.json'), JSON.stringify({ folgen: Object.assign({}, ...reihe.map(([id, p]) => gedaechtnis(id, p))) }))
+  const gemerkt = Object.assign({}, ...reihe.map(([id, p]) => gedaechtnis(id, p))) as SpaetesteTage
+  sichereSpaetesteTage(gemerkt)
+  gleich('geschrieben und wieder gelesen ist dasselbe', ladeSpaetesteTage(), gemerkt)
   const titles = new Map(reihe.map(([id, p], i) => [900301 + i, { id: 900301 + i, slug: `kulisse-${id}`, titleEn: `Kulisse ${id}`, format: 'ONA', episodes: p.length, jpYear: 2016, streams: [{ platform: 'crunchyroll', url: `https://www.crunchyroll.com/de/series/${id}/kulisse`, zugang: 'abo', dub: true }], watchLinks: [], keywords: [], genres: [] } as unknown as Title]))
   const releases: Release[] = []
   pruefeSynchroJePlattform({ releases, titles, crBySeriesId: new Map(), tmdbMehrdeutig: new Set(), tmdbTitles: {}, tvJeTmdb: new Set(), toteAdressen: new Set(), anisearch: {}, verweiseEntfernt: [], katalogEintraege: [], adnKatalog: { shows: [] } as never, adnVerweiseErgaenzt: 0, vorherTitles: [], schreibWurzel: wurzel, handbelege: [] as never })

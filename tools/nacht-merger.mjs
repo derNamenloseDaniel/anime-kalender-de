@@ -178,9 +178,9 @@ function kaltstartBuchen(welt, zeiten, pr) {
  */
 function toreVorMerge(welt, pr, z) {
   const zeiten = zeitenVon(z, pr.nummer)
-  // 18.12.2026 (PR 7246): läuft für diesen Kopf noch ein Prüfer, wird nicht gemergt; ein Abruffehler wirft und landet in `mergeKandidat` als „Abruf fehlgeschlagen“
+  // 18.12.2026 (PR 7246): läuft für diesen Kopf noch ein Prüfer, wird nicht gemergt (ein Abruffehler wirft: „Abruf fehlgeschlagen“). Warten ist kein technischer Stillstand (19.12.2026: Lauf rot).
   const lauf = pruefLaufAmKopf(welt.prueferLaeufe(), pr.nummer, pr.kopf)
-  if (lauf !== null) return { grund: pruefLaufText(lauf), unentschieden: true }
+  if (lauf !== null) return { grund: pruefLaufText(lauf) }
   const r = messe(welt, zeiten, 'nachrechnen', () => nachrechnenMitWiederholung(welt, pr.nummer))
   // Exit 6: zug ist seit der Einzelprüfung weitergerückt, nur der Nachzug fehlt (`zugNachzug`)
   if (r.exit === EXIT_HINTER_ZUG) return { grund: `nachrechnen Exit ${r.exit}: ${r.text}`, hinterZug: true }

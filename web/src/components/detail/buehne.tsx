@@ -3,6 +3,7 @@ import { anzeigeName } from '@shared/titles.ts'
 import { titelartVon } from '@shared/titelart.ts'
 import { TrailerKino } from './kino.tsx'
 import { fskAngabeVon, metaVon, unterzeileVon } from './kopf-texte.ts'
+import { teilnameKommt } from './kopf-platz.tsx'
 import { KopfText } from './kopf-text.tsx'
 import { Flaggen } from './flaggen.tsx'
 import type { Verweis } from './verweise.ts'
@@ -16,7 +17,7 @@ import type { Translate } from '../../lib/i18n.tsx'
  * unscharfe Cover), darauf ✕ und die Flaggen; darunter das ganze Poster als Karte, die in das Banner ragt, und der Name daneben.
  * Merken, Teilen, Ausblenden stehen als Reihe darunter. Ein Klick aufs Banner öffnet das Banner, einer aufs Poster das Cover groß.
  */
-export function PanelBuehne({ reihenName, teilName, reihenTeile, buehnenBild, grossBild, title, onToggleHidden, favorites, onToggleFavorite, onClose, t, folgenImKasten, eigenerTeil, kinoRelease, asZiel, weitereVerweise }: {
+export function PanelBuehne({ reihenName, teilName, reihenTeile, buehnenBild, grossBild, title, onToggleHidden, favorites, onToggleFavorite, onClose, t, folgenImKasten, eigenerTeil, kinoRelease, asZiel, weitereVerweise, reiheGeladen = false }: {
   reihenName: string
   teilName: string
   reihenTeile: FranchiseMember[]
@@ -34,6 +35,8 @@ export function PanelBuehne({ reihenName, teilName, reihenTeile, buehnenBild, gr
   asZiel?: string
   /** aniSearch-Absprünge der anderen Teile einer Anbieter-Staffel (`weitereAnisearchVerweise`). */
   weitereVerweise?: Verweis[]
+  /** Die Reihe aus `franchises.json` ist da (vorher kennt `reihenTeile` nur, was der Kalender geladen hat). */
+  reiheGeladen?: boolean
 }) {
   const teil = reihenTeile.length > 1 && teilName !== reihenName ? teilName : undefined
   const unter = unterzeileVon(title, teil, folgenImKasten, t)
@@ -55,7 +58,7 @@ export function PanelBuehne({ reihenName, teilName, reihenTeile, buehnenBild, gr
       <CoverMaximieren bild={buehnenBild} banner={title.bannerImage} gross={grossBild} titel={anzeigeName(title)} />
       <div data-kopfblock className="pointer-events-none relative z-10 -mt-[72px] grid shrink-0 grid-cols-[120px_1fr] gap-3 px-4 pb-3 min-[512px]:-mt-[84px] min-[512px]:grid-cols-[140px_1fr]">
         <Posterkarte bild={buehnenBild} art={titelartVon(title)} onClick={beiCoverKlick} />
-        <KopfText title={title} name={reihenName} unter={unter} fsk={fsk} meta={meta} />
+        <KopfText title={title} name={reihenName} unter={unter} fsk={fsk} meta={meta} unterzeileKommt={teilnameKommt(title, reiheGeladen)} />
       </div>
       <PanelAktionen
         title={title}

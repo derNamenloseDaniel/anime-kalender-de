@@ -714,6 +714,7 @@ pipeline/check-panel-disc-doppel.ts
 pipeline/check-panel-eigenes-werk.ts
 pipeline/check-panel-reihe-abruf.ts
 pipeline/check-panel-reihenfolge.ts
+pipeline/check-panel-platz.ts
 pipeline/check-panel-titel-nachgeladen.ts
 pipeline/check-paramount.ts
 pipeline/check-patchnotes-fassung.ts

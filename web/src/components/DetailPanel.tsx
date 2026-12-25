@@ -36,11 +36,7 @@ export function DetailPanel({
   const jetzt = usePanelJetzt()
   const { title, mitTermin } = usePanelTitel(data, titleId)
   useTitelwechsel(titleId, title, mitTermin)
-  /**
-   * Der leere Rückfall braucht ein `useMemo`, sonst ist er bei jedem Durchlauf
-   * ein neues Array — und jeder Hook, der `releases` als Abhängigkeit führt,
-   * rechnet dann bei jedem Render neu, statt sich das Ergebnis zu merken.
-   */
+  /* `useMemo` auch für den leeren Rückfall: ein neues Array je Durchlauf ließe jeden Hook mit `releases` neu rechnen. */
   const releases = useMemo(() => data.releasesByTitle.get(titleId) ?? [], [data, titleId])
   const discAusgaben = useDiscAusgaben(titleId)
   const s = usePanelSynopse(titleId, title)
@@ -92,6 +88,7 @@ export function DetailPanel({
           t={t}
           folgenImKasten={a.folgenImKasten}
           eigenerTeil={eigenerTeil}
+          reiheGeladen={franchise.length > 0}
           kinoRelease={a.kinoRelease}
           asZiel={asZiel}
           weitereVerweise={weitereAnisearchVerweise(andereTeile(franchise, title.id).map((x) => ({ titel: data.titleById.get(x.id), teil: x.teil })))}

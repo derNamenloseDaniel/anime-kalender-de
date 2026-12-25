@@ -11,6 +11,7 @@
  */
 const { readFileSync } = require('node:fs')
 const { ladeSkripte, skripteBis } = require('./test-lader.cjs')
+const { historyMitSpuren } = require('./test-melder-sandkasten.cjs')
 const vm = require('node:vm')
 
 const faelle = []
@@ -192,15 +193,15 @@ async function seite({ bekannt = null, pruefstandAm = '2026-10-10T16:32:13.472Z'
     const netflix = { plattform: 'netflix', ziele: [], ...(bekannt ? { bekannt: { [REIHE]: bekannt } } : {}) }
     return { ok: true, json: async () => ({ anbieter: [netflix], pruefstandAm }) }
   }
-  env.history = { pushState() {} }
   env.postMessage = () => {}
   env.PopStateEvent = class {}
   const run = (c) => vm.runInContext(c, env.__kontext)
+  env.history = historyMitSpuren(run)
   const warte = async () => { for (let i = 0; i < 6; i++) await new Promise((r) => setImmediate(r)) }
   await warte()
   run(`anbieterStaffeln['${REIHE}'] = [{ seq: 1, folgen: 8, erste: 1 }]`)
   run(`DURCHLAUF.folgen = ${JSON.stringify(folgenListe())}; DURCHLAUF.alleFolgen = DURCHLAUF.folgen`)
-  run("stand.spuren = [{ code: 'de', name: 'Deutsch' }, { code: 'ja', name: 'Japanisch' }]; stand.reihe = '" + REIHE + "'")
+  run("stand.reihe = '" + REIHE + "'")
   /* Die erste Anzeige stößt das Laden von Merker und Prüfstand an (`netflix-gemeldet.js`). */
   run('durchlaufKnopfZeigen()')
   await warte()
@@ -345,13 +346,13 @@ async function fehlerFaelle() {
   pruefe('… und kein Merker im Speicher', !fehlschlag.speicher.netflixGemeldet?.[REIHE], fehlschlag.speicher)
 
   const ohneTon = await seite()
-  ohneTon.run('stand.spuren = null')
+  ohneTon.env.history = { pushState() {} }
   await ohneTon.run('durchlaufStarten()')
   ohneTon.run('durchlaufKnopfZeigen()')
   ohneAbschluss('keine Tonspur gelesen: kein „✓ gemeldet“', ohneTon)
 
   const gestoert = await seite()
-  gestoert.run('stand.spuren = null')
+  gestoert.env.history = { pushState() {} }
   gestoert.env.document.body.innerText = 'Fehler M7355'
   await gestoert.run('durchlaufStarten()')
   gestoert.run('durchlaufKnopfZeigen()')
@@ -384,16 +385,11 @@ function gemischtStellen(s, ohneNr = []) {
     if (opt?.method === 'POST' && !url.endsWith('/vorfall')) s.posts.push(JSON.parse(opt.body))
     return echt(url, opt)
   }
-  s.env.history = {
-    pushState(_a, _b, pfad) {
-      const id = /\/watch\/(\d+)/.exec(String(pfad))?.[1]
-      if (!id) return
-      const deutsch = Number(id) - 82719208 < 9
-      const ohne = ohneNr.includes(Number(id) - 82719208)
-      const spuren = deutsch ? [{ code: 'de', name: 'Deutsch' }, { code: 'ja', name: 'Japanisch' }] : [{ code: 'ja', name: 'Japanisch' }]
-      s.run(`stand.spuren = ${JSON.stringify(ohne ? [] : spuren)}`)
-    },
-  }
+  s.env.history = historyMitSpuren(s.run, (id) => {
+    const nummer = Number(id) - 82719208
+    if (ohneNr.includes(nummer)) return []
+    return nummer < 9 ? [{ code: 'de', name: 'Deutsch' }, { code: 'ja', name: 'Japanisch' }] : [{ code: 'ja', name: 'Japanisch' }]
+  })
 }
 
 /** Sammeldurchgang so weit nachgestellt, dass `selbstStartenSchritt()` diese Seite aufnimmt. */

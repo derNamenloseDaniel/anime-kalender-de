@@ -10,8 +10,8 @@ Anlass: Lauf 51505192322, Job aniSearch, PR 7985. Der Probebau brach an DD-06 ab
 - 3 von `-`: 171630 (The One Piece) startet erst 2027 und bleibt zu Recht hinten. 158898 und 167336 haben einen Eintrag in `data/anisearch-eintraege.json`; daraus entsteht eine eigene aniSearch-Zeile, DD-06 nimmt den Titel dann aus.
 - 202282 ist der erste ohne Eintrag dort und mit erfolgtem Start.
 
-**Jetzt:** `holeVertonteAusKatalog` (`pipeline/bau/vertont-aus-katalog.ts`) fragt dieselbe Liste wie `data:fetch` und legt Titel mit `d` oder `c` aus dem AniList-Katalog an. Der nächste Abruf ersetzt sie durch den vollen Eintrag. Nicht geholt wird, wessen aniSearch-Seite schon eine eigene Zeile hat, und kein abgerufener Erwachsenentitel. Steht der Start noch aus, legt `verschiebeHinterToggle` ihn zurück. DD-06 ist unverändert.
+**Jetzt:** `holeVertonteAusKatalog` (`pipeline/bau/vertont-aus-katalog.ts`) fragt dieselbe Liste wie `data:fetch` und legt Titel mit `d` oder `c` aus dem AniList-Katalog an. Der nächste Abruf ersetzt sie durch den vollen Eintrag. Nicht geholt wird ein abgerufener Erwachsenentitel. Seit dem 25.12. läuft der Schritt vor den eigenen aniSearch-Zeilen, eine zweite Zeile entsteht nicht mehr ([Titel 213131](vertont-vor-dem-start-25-12-2026.md)). Steht der Start noch aus, legt `verschiebeHinterToggle` ihn zurück. DD-06 ist unverändert.
 
-**Offen:** Kennt AniList nur Monat oder Jahr des Starts, füllt `isoDate` auf den letzten Tag auf und verschiebt hinter den Toggle, `startAussteht` (DD-06) vergleicht den kurzen Wert und hält den Start für erfolgt. Im laufenden Monat wäre das mit `d` ein Bauabbruch. Kein Fall im Bestand vom 24.12.2026.
+**Monat oder Jahr statt Tag:** seit dem 25.12. überall bis zum letzten Tag, siehe dort.
 
 Prüfung: `pipeline/check-vertont-aus-katalog.ts`, Mutanten: `tools/mutationen/vertont-aus-katalog.json`.

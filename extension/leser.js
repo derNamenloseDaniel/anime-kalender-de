@@ -686,6 +686,8 @@
       {
         marke: MARKE,
         spuren: netflixSpuren(),
+        /* Zu welcher Folge die Spuren gehören. Nicht `folge`: das überschreibt `folgeUndStaffel()` mit null, solange der Player keine Titelzeile zeigt. */
+        spurenFuer: folgenNummer(),
         reihe: reihenNummer(),
         folge: folgenNummer(),
         ...folgeUndStaffel(),
@@ -706,8 +708,9 @@
    * zeigte der Knopf den alten Stand.
    *
    * Der Preis ist gering: Gelesen wird die Tonspurliste des Players und eine
-   * Überschrift, kein Netzabruf. Verdeckt ruht er, außer ein Durchgang läuft (er braucht die Meldungen auch dort).
+   * Überschrift, kein Netzabruf. Verdeckt ruht er, außer ein Durchgang oder ein Handlauf („N Folgen prüfen") läuft:
+   * beide brauchen die Meldungen auch dort.
    */
-  globalThis.akSichtbarerTakt(melden, 250, { auchVerdeckt: () => globalThis.akMerkerDa('ak-netflix-lauf') }) // Merker wie LAUF_SCHLUESSEL in melder.js
+  globalThis.akSichtbarerTakt(melden, 250, { auchVerdeckt: () => globalThis.akMerkerDa('ak-netflix-lauf') || globalThis.akHandlaufDa() }) // Merker wie LAUF_SCHLUESSEL in melder.js
   melden()
 })()

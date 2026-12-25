@@ -6,7 +6,7 @@
  * sichtbar ist. Ist sie verdeckt (`document.hidden`), hält der nächste Schlag den Takt an; wird sie wieder sichtbar, läuft
  * `rumpf` sofort einmal (was sich verdeckt geändert hat, kommt ohne Wartezeit an) und der Takt geht weiter.
  * `auchVerdeckt()` hält ihn auch verdeckt am Laufen, solange es wahr ist: Ein Durchgang darf nicht stehen bleiben, weil Daniel
- * den Tab wechselt. Gelesen wird es nur, wenn die Seite verdeckt ist. Ein Durchgang beginnt nur per Klick im sichtbaren Tab,
+ * den Tab wechselt; dasselbe gilt für den Lauf von Hand (`akHandlauf`). Gelesen wird es nur, wenn die Seite verdeckt ist. Ein Durchgang beginnt nur per Klick im sichtbaren Tab,
  * ein ruhender Takt verpasst also keinen Anfang; lädt die Seite verdeckt mit laufendem Durchgang neu, läuft er von Beginn an.
  *
  * Steht im Manifest vor jeder Datei, die es nutzt (auch in der Seitenwelt: `leser.js`, `amazon-leser.js`); die Tests laden es
@@ -76,3 +76,25 @@ globalThis.akMerkerDa = (name) => {
     return true
   }
 }
+
+/**
+ * **Handlauf: ein Lauf, den ein Klick auf dieser Seite startet und der mit ihr endet** (Netflix „N Folgen prüfen", 25.12.2026).
+ * Er läuft auch verdeckt weiter, also dürfen seine Takte nicht ruhen (`auchVerdeckt: akHandlaufDa`). Die Marke steht an `<html>`:
+ * Das sehen Isolated World und Seitenwelt, und nach einem Neuladen ist sie weg wie der Lauf selbst. Bewusst nicht der Merker des
+ * Sammeldurchgangs (`ak-netflix-lauf`): der schaltet den Player stumm, gilt sechs Stunden und startet nach einem Neuladen den
+ * Sammeldurchgang. Gezählt wird, weil ein zweiter Klick den ersten Lauf überlappen kann.
+ */
+globalThis.akHandlauf = async (lauf) => {
+  const marken = globalThis.document.documentElement.dataset
+  marken.akHandlauf = String(Number(marken.akHandlauf ?? 0) + 1)
+  try {
+    return await lauf()
+  } finally {
+    const rest = Number(marken.akHandlauf) - 1
+    if (rest > 0) marken.akHandlauf = String(rest)
+    else delete marken.akHandlauf
+  }
+}
+
+/** Läuft auf dieser Seite gerade ein Handlauf? */
+globalThis.akHandlaufDa = () => globalThis.document?.documentElement?.dataset?.akHandlauf !== undefined

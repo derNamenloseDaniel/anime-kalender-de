@@ -9,6 +9,7 @@
  */
 const { readFileSync } = require('node:fs')
 const { ladeSkripte, skripteBis } = require('./test-lader.cjs')
+const { historyMitSpuren } = require('./test-melder-sandkasten.cjs')
 const vm = require('node:vm')
 
 const faelle = []
@@ -188,15 +189,15 @@ async function seite({ bekannt = null, pruefstandAm = '2026-10-10T16:32:13.472Z'
     const netflix = { plattform: 'netflix', ziele: [], ...(bekannt ? { bekannt: { [REIHE]: bekannt } } : {}) }
     return { ok: true, json: async () => ({ anbieter: [netflix], pruefstandAm }) }
   }
-  env.history = { pushState() {} }
   env.postMessage = () => {}
   env.PopStateEvent = class {}
   const run = (c) => vm.runInContext(c, env.__kontext)
+  env.history = historyMitSpuren(run)
   const warte = async () => { for (let i = 0; i < 6; i++) await new Promise((r) => setImmediate(r)) }
   await warte()
   run(`anbieterStaffeln['${REIHE}'] = [{ seq: 1, folgen: 8, erste: 1 }]`)
   run(`DURCHLAUF.folgen = ${JSON.stringify(folgenListe())}; DURCHLAUF.alleFolgen = DURCHLAUF.folgen`)
-  run("stand.spuren = [{ code: 'de', name: 'Deutsch' }, { code: 'ja', name: 'Japanisch' }]; stand.reihe = '" + REIHE + "'")
+  run("stand.reihe = '" + REIHE + "'")
   /* Die erste Anzeige stößt das Laden von Merker und Prüfstand an (`netflix-gemeldet.js`). */
   run('durchlaufKnopfZeigen()')
   await warte()

@@ -3,7 +3,7 @@
  * Gerechnet wird wie der Bau (`katalogAusBestand`) auf `titles.json`, nicht auf der erzeugten `saison.json` — die kommt erst mit dem nächsten Bestandsbau. Die Prüfung auf den echten Daten steht in `check-saison-deutsch-bestand.ts`.
  */
 import { deutscheAngabe, tonspurBeleg } from './bau/saison-deutsch.ts'
-import { hatDeutsch } from '../shared/saison.ts'
+import { deutscherTermin, hatDeutsch } from '../shared/saison.ts'
 import { katalogZeile, stufeVon, zeilenDerSaison, type SaisonKatalogTitel } from '../web/src/lib/saison.ts'
 import { ausblickGruppen } from '../web/src/lib/saison-ausblick.ts'
 import type { Release, Title } from '../shared/types.ts'
@@ -84,6 +84,7 @@ console.log('Ein Termin ohne Sprachangabe ist kein deutscher Termin, solange nic
   const spaeter = bestand.map((t) => ({ ...t, jpYear: 2027, jpSeason: 'WINTER' }) as Title)
   const aus = ausblickGruppen(spaeter, releases, undefined, undefined, T0).flatMap((g) => g.zeilen).map((z) => `${z.id}:${z.stufe}:${z.de ?? '-'}`).sort().join()
   pruefe('der Ausblick rechnet gleich', aus === '900011:offen:-,900012:auf-deutsch:2026-10-09,900013:auf-deutsch:2026-10-02,900014:offen:-', aus)
+  pruefe('deutscherTermin: ohne Releases und ohne verwertbaren Termin nichts', deutscherTermin(serie(900011), undefined) === undefined && deutscherTermin(serie(900011), releases.get(900011)) === undefined && deutscherTermin(serie(900012), releases.get(900012))?.datum === '2026-10-09')
 }
 
 if (fehler) {

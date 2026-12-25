@@ -124,7 +124,8 @@ assert.deepEqual(katalog, {
     { id: 900002, mal: 7, t: ['R', 'E', 'N'], format: 'TV', jahr: 2027, folgen: 12, start: '2027-02', status: 'NOT_YET_RELEASED', land: 'CN', genres: ['Drama'], score: 70, cover: 'large/a.jpg' },
   ],
 }, 'nach Kennung, ohne aniSearch-Zeilen und Cartoons')
-assert.equal(ersatzKatalog({ ohneSynchro: [{ id: 900005 }], titel: [], starts: new Map() }).eintraege[0].status, null)
+const kennungen = ersatzKatalog({ ohneSynchro: [0, 1, 9_999_999, 10_000_000].map((id) => ({ id })), titel: [], starts: new Map() }).eintraege
+assert.deepEqual(kennungen.map((e) => [e.id, e.status]), [[1, null], [9_999_999, null]], 'Grenzen der AniList-Kennungen')
 
 // ---------- Vorlader im Kindprozess ----------
 const kind = (vorlader, code, umwelt = {}, art = '-p') => {

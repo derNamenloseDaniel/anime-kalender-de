@@ -39,7 +39,7 @@ export function ersatzKatalog({ ohneSynchro, titel, starts, geholtAm }) {
 }
 
 function schreibeErsatzKatalog(klon) {
-  const lies = (datei) => JSON.parse(readFileSync(join(klon, 'public/data', datei), 'utf8'))
+  const lies = (datei) => JSON.parse(readFileSync(join(klon, 'public/data', datei)))
   const starts = new Map(Object.values(lies('franchises.json')).flat().map((g) => [g.id, g.jpStart]))
   const katalog = ersatzKatalog({ ohneSynchro: lies('ohne-synchro.json'), titel: lies('titles.json'), starts, geholtAm: lies('meta.json').generatedAt })
   writeFileSync(join(klon, 'data/cache/anilist-katalog.json'), JSON.stringify(katalog))

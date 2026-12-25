@@ -33,6 +33,8 @@ const bau = (zusatz) => schreibe(BAU, `${TAGE}
 if (existsSync('public/data/spur')) throw new Error('Spur des vorigen Zeitpunkts')
 writeFileSync('public/data/spur', '')
 console.log('CACHE ' + readdirSync('data/cache').sort().join(' ') + ' MODUS ' + process.env.BAU_VERGLEICH)
+const katalog = 'data/cache/anilist-katalog.json'
+if (existsSync(katalog)) console.log('KATALOG ' + JSON.stringify(JSON.parse(readFileSync(katalog)), ['geholtAm', 'eintraege', 'id', 'start']))
 ${zusatz}`)
 schreibe('.gitignore', 'node_modules\ndata/cache\n')
 schreibe('node_modules/tsx/package.json', { name: 'tsx', version: '0.0.0', type: 'module', exports: './leer.mjs' })
@@ -54,7 +56,7 @@ const SKRIPTE = ['data:arbeitslisten', 'data:validate', 'check:qualitaet', 'chec
 schreibe('package.json', { type: 'module', scripts: { ...Object.fromEntries(SKRIPTE.map((s) => [s, skript(s)])), 'check:bestand': 'npm run check:frist && npm run check:wackelt && npm run check:immer && npm run check:bestand-liste' } })
 schreibe('public/data/titles.json', [{ id: 900001, titleRomaji: 'A', streams: [] }])
 schreibe('public/data/franchises.json', { a: [{ id: 900001, name: 'A', jpStart: '2020-01-01' }] })
-schreibe('public/data/ohne-synchro.json', [{ id: 900002, titleRomaji: 'B' }])
+schreibe('public/data/ohne-synchro.json', [{ id: 900002, titleRomaji: 'B', jpStart: '2027-02' }])
 schreibe('public/data/meta.json', { generatedAt: '2026-12-25T00:00:00.000Z' })
 schreibe('data/verweise-entfernt.json', { verweise: [] })
 schreibe('tools/zeitprobe-gewollt.json', [])
@@ -79,6 +81,8 @@ try {
   const zeitpunkte = readdirSync(ablage).sort()
   assert.equal(zeitpunkte.length, 4, 'heute und drei Zeitpunkte morgen')
   assert.match(lies(zeitpunkte[0], 'data-build.log'), /^CACHE anilist-by-id\.json anilist-katalog\.json anilist-media\.json dub-confidence\.json MODUS 1$/m, 'Ersatz-Cache samt Katalog, Bau im Vergleichsmodus')
+  const KATALOG = 'KATALOG {"geholtAm":"2026-12-25T00:00:00.000Z","eintraege":[{"id":900001,"start":"2020-01-01"},{"id":900002,"start":"2027-02"}]}'
+  for (const z of zeitpunkte) assert.equal(/^KATALOG.*$/m.exec(lies(z, 'data-build.log'))[0], KATALOG, 'der Katalog kommt an jedem Zeitpunkt aus dem Bestand des Klons')
   assert.match(lies(zeitpunkte[0], 'check-frist.log'), /check:frist MODUS undefined TAGE false/, 'der Vergleichsmodus gilt nur dem Bau')
   assert.match(lies(zeitpunkte[1], 'data-arbeitslisten.log'), /TAGE true/, 'auch die Arbeitslisten sehen die gestellte Uhr')
   assert.deepEqual(zeitpunkte.map((z) => existsSync(path.join(ablage, z, 'check-logic.log'))), [true, false, false, true], 'check:logic heute und am letzten Zeitpunkt')

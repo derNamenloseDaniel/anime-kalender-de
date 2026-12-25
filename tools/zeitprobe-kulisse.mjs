@@ -64,7 +64,7 @@ function schreibeErsatzKatalog(klon) {
   writeFileSync(cache('anilist-by-id.json'), JSON.stringify({ ...abgerufene, ...lies('data/cache/anilist-by-id.json') }))
 }
 
-const gitIn = (ordner) => (...args) => execFileSync('git', ['-C', ordner, ...args], { encoding: 'utf8', maxBuffer: 1 << 28, windowsHide: true })
+const gitIn = (ordner) => (...args) => execFileSync('git', ['-C', ordner, ...args], { encoding: 'utf8', maxBuffer: 1 << 28, timeout: 600_000, windowsHide: true })
 
 /** Legt den Klon mit dem Stand `ref` von `wurzel` an und verlinkt `node_modules`; der Klon teilt nur die Git-Objekte. */
 export function legeKlonAn(wurzel, klon, ref) {

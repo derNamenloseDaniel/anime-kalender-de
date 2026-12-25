@@ -30,6 +30,7 @@ export function titelDataset(d: TitelStartDaten, meta: DataMeta, voll: Promise<D
   const kern = new Set(d.kern)
   const data = baueDataset(d.titles.filter((t) => kern.has(t.id)), d.releases, d.events, meta)
   ergaenzeTitel(data, d)
+  data.dannVoll = (f) => void voll.then(f)
   data.ladeTitel = async (id) => {
     const v = await voll
     if (!v.titleById.has(id)) await ladeTitelBestand(v, id)
@@ -56,12 +57,22 @@ async function zeigeWoche(woche: Promise<WochenStart | undefined>, ziel: TitelSt
 }
 
 /**
+ * Fordert das Plakat an, bevor das Panel zeichnet (dieselbe Adresse wie `Posterkarte`, kein zweiter Abruf): Bei Titeln ohne Termin ist es das größte Bild (LCP).
+ * Erst hier, nicht als `preload` im Kopf der Seite: Dort stritt es mit den Paketen um die Leitung, das Panel kam 0,4 s später.
+ */
+function holePlakat(d: TitelStartDaten): void {
+  const bild = d.titles.find((t) => t.id === d.id)?.coverImage
+  if (bild) new Image().src = bild
+}
+
+/**
  * Baut den Start aus der Seite. Das Panel zeichnet zuerst, die Woche dahinter als Übergang danach: In einem Zug hielte sie das Panel auf.
  * Fertig ist der Start mit dem Panel: Auf die Woche wartet er nicht, sonst liefe am Handy die Frist ab (`holeTitelStart`). Ohne Woche bleibt das Wochen-Skelett,
  * bis die vollen Dateien da sind.
  */
 export async function ladeTitelStart(route: AppRoute, heute: string, ziel: TitelStartZiel): Promise<void> {
   const d = liesTitelStart(document, route.title!)
+  holePlakat(d)
   const woche = ladeWoche(route.date, heute)
   const meta = await loadMeta()
   const voll = new Promise<Dataset>((los) =>

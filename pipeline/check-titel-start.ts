@@ -5,7 +5,9 @@
  * 2. Seite (`pipeline/lib/titel-start-seite.ts`): Element und Marke, kein Text darin schließt das Element, falsche oder fehlende Daten fallen auf.
  * 3. Vorladen (`tools/vite-vorladen.ts`): Die Titelseite holt nie die vollen Dateien vor, wenn sie ihren Titel trägt, sonst wie bisher.
  * 4. Datensatz des Panels (`web/src/lib/titel-start-laden.ts`) und die Weiche (`titel-start.ts`): Frist, Fehler, Lage.
- * 5. Echte App auf dem Mini-DOM: Das Panel steht ohne volle Dateien, bleibt beim Nachladen derselbe Knoten und holt `titles.json` nie.
+ * 5. Echte App auf dem Mini-DOM: Das Panel steht ohne volle Dateien, bleibt beim Nachladen derselbe Knoten und holt `titles.json` nie. Ein Titel aus „Ähnliche
+ *    Titel“ öffnet sein Panel mit seinen Veröffentlichungen, ohne `ohne-synchro.json`.
+ * 6. Die drei großen Titeldateien (`web/src/lib/data.ts`): Lädt der Ausschnitt zuerst, kennt der volle Datensatz ihre Titel trotzdem.
  * Aufruf: `npm run check:logic` (steckt darin) oder `tsx pipeline/check-titel-start.ts`.
  */
 import { registerHooks } from 'node:module'
@@ -32,8 +34,11 @@ festeUhr(`${HEUTE}T12:00:00Z`)
 /* Reihe 900001: 900001 und 900002 im Kern, 900003 und 900004 nur in `titles.json`, 900005 (ohne Synchro) nur in der Reihendatei. Reihe 900010: ein Teil im Kern, einer nicht. Cartoons: -900020 (Reihe mit -900021). */
 const titel = (id: number, wurzel: number, mehr: object = {}): Title =>
   ({ id, slug: String(id), titleDe: `Titel ${id}`, format: 'TV', jpYear: 2020, genres: ['Action'], keywords: ['Schule'], streams: [], dubConfidence: 'high', franchiseId: wurzel, ...mehr }) as unknown as Title
-const KERN = [titel(900001, 900001, { ausKern: 'eins' }), titel(900010, 900010), titel(900002, 900001, { ausKern: 'zwei' })]
-const TITEL = [titel(900001, 900001, { nurVoll: 1 }), titel(900003, 900001), titel(900010, 900010), titel(900002, 900001, { nurVoll: 2, titleDe: 'Alter Name' }), titel(900004, 900001), titel(900011, 900010)]
+/* Dem Titel der Seite (900003) ähneln 900010 (im Kern) und 900012 (nur in `titles.json`). */
+const AEHNLICH = { keywords: ['Zeitreise'] }
+const PLAKAT = 'https://example.invalid/plakat.jpg'
+const KERN = [titel(900001, 900001, { ausKern: 'eins' }), titel(900010, 900010, AEHNLICH), titel(900002, 900001, { ausKern: 'zwei' })]
+const TITEL = [titel(900001, 900001, { nurVoll: 1 }), titel(900003, 900001, { ...AEHNLICH, coverImage: PLAKAT }), titel(900010, 900010, AEHNLICH), titel(900002, 900001, { nurVoll: 2, titleDe: 'Alter Name' }), titel(900004, 900001), titel(900011, 900010), titel(900012, 900012, AEHNLICH)]
 const CARTOONS = [titel(-900020, -900020, { westlich: true }), titel(-900021, -900020, { westlich: true })]
 const release = (titleId: number, nr: number, mehr: object = {}): Release =>
   ({ slug: `r-${titleId}-${nr}`, titleId, name: `Titel ${titleId}`, platform: 'netflix', releaseType: 'weekly', sources: [], schedule: { firstEpisodeDate: '2026-11-01', episodeCount: 12 }, ...mehr }) as unknown as Release
@@ -107,7 +112,7 @@ console.log('\nVorladen: die Titelseite holt nur, was sie braucht')
 
 /* Netz: jede Datei wartet, bis der Test sie freigibt; ohne Eintrag kommt 404. */
 const META = { generatedAt: '2026-12-25T03:00:00Z', genres: ['Action'], keywords: [], titleCount: 1, releaseCount: 1, eventCount: 1, attribution: [], platforms: [] }
-const INHALT: Record<string, unknown> = { 'meta.json': META, 'titles-core.json': KERN, 'releases.json': RELEASES, 'events.json': EVENTS, 'titles.json': TITEL, 'woche-kacheln.json': { von: '2026-12-21', bis: '2026-12-27', titles: [KERN[1]], releases: [RELEASES[0]], events: [EVENTS[2]] }, 'news.json': [], 'franchises.json': REIHEN, 'index.json': [] }
+const INHALT: Record<string, unknown> = { 'meta.json': META, 'titles-core.json': KERN, 'releases.json': RELEASES, 'events.json': EVENTS, 'titles.json': TITEL, 'woche-kacheln.json': { von: '2026-12-21', bis: '2026-12-27', titles: [KERN[1]], releases: [RELEASES[0]], events: [EVENTS[2]] }, 'news.json': [], 'franchises.json': REIHEN, 'index.json': [], 'cartoons.json': CARTOONS, 'ohne-synchro.json': [{ id: 900030, titleDe: 'Titel 900030', format: 'TV', genres: ['Action'], coverImage: 'dreissig.jpg' }] }
 const VOLLE = ['titles-core.json', 'releases.json', 'events.json']
 let gefragt: string[] = []
 let gesperrt: string[] = []
@@ -122,10 +127,25 @@ const netz = async (url: string) => {
 const speicher = new Map<string, string>()
 const lager = { getItem: (k: string) => speicher.get(k) ?? null, setItem: (k: string, w: string) => void speicher.set(k, w), removeItem: (k: string) => void speicher.delete(k) }
 const ort = { hash: '#/woche', pathname: '/t/900003/', search: '', href: 'http://x/t/900003/', origin: 'http://x' }
+/** Bilder, die der Start selbst anfordert (`new Image()`), in der Reihenfolge der Schritte. */
+let schritte: string[] = []
+/** Ob beobachtete Bereiche sofort als sichtbar gelten („Ähnliche Titel“ lädt erst im Bild). */
+let imBild = false
 class Beobachter {
-  observe() {}
+  readonly melde: (e: { isIntersecting: boolean }[]) => void
+  constructor(melde: (e: { isIntersecting: boolean }[]) => void) {
+    this.melde = melde
+  }
+  observe() {
+    if (imBild) this.melde([{ isIntersecting: true }])
+  }
   unobserve() {}
   disconnect() {}
+}
+class Bild {
+  set src(adresse: string) {
+    schritte.push(`bild ${adresse}`)
+  }
 }
 Object.assign(globalThis, { IntersectionObserver: Beobachter, ResizeObserver: Beobachter, history: { replaceState() {}, pushState() {}, state: null }, location: ort, localStorage: lager, sessionStorage: lager, fetch: netz, cancelAnimationFrame() {}, requestAnimationFrame: () => 0 })
 /* Vite setzt `import.meta.env`, Node nicht. */
@@ -146,6 +166,7 @@ const hoerer = new Map<string, Set<() => void>>()
 let breite = 80
 const passt = (abfrage: string): boolean => { const m = /^\(max-width: (\d+)rem\)$/.exec(abfrage); return m !== null && breite <= Number(m[1]) }
 const dom = installiereMiniDom({ ...uhr, matchMedia: (abfrage: string) => ({ matches: passt(abfrage), addEventListener() {}, removeEventListener() {} }), location: ort, localStorage: lager, history: { replaceState() {}, pushState() {}, state: null }, scrollTo() {}, navigator: { userAgent: 'mini-dom' }, innerWidth: 400, innerHeight: 800, getComputedStyle: () => ({}), setInterval: (f: () => void) => takte.push(f), clearInterval() {} } as never, () => ({}))
+Object.assign(globalThis, { Image: Bild })
 Object.assign(window, {
   addEventListener: (art: string, f: () => void) => void hoerer.set(art, (hoerer.get(art) ?? new Set()).add(f)),
   removeEventListener: (art: string, f: () => void) => void hoerer.get(art)?.delete(f),
@@ -160,7 +181,7 @@ Object.assign(Object.getPrototypeOf(dom.wurzel), { classList: klassen, dataset: 
 
 const { holeTitelStart, meldeVoll, neuerRiegel, titelLage, titelNachladen, titelStartMoeglich, TITEL_START_FRIST_MS } = await import('../web/src/lib/titel-start.ts')
 const { ergaenzeTitel, ladeTitelStart, liesTitelStart, titelDataset } = await import('../web/src/lib/titel-start-laden.ts')
-const { baueDataset, ladeTitelBestand } = await import('../web/src/lib/data.ts')
+const { baueDataset, ladeTitelBestand, loadAllTitles, loadCartoons, loadOhneSynchro } = await import('../web/src/lib/data.ts')
 const { kopfBildFertig } = await import('../web/src/lib/kopf-bild-signal.ts')
 type Datensatz = ReturnType<typeof baueDataset>
 const kurz = () => new Promise<void>((f) => setTimeout(f, 10))
@@ -260,6 +281,18 @@ console.log('\nLaden: erst das Panel, dann die Woche')
   pruefe('Datum in der Woche der Datei: Panel, dann Woche', (await lauf(route('woche', 900003))) === `${TITEL_ZUERST}; woche 2026-12-21`)
   pruefe('Datum außerhalb: nur das Panel', (await lauf(route('woche', 900003, '2027-02-05'))) === TITEL_ZUERST)
   pruefe('solange der Riegel zu ist, wartet die Woche', (await lauf(route('woche', 900003), new Promise<void>(() => {}))) === TITEL_ZUERST && (await lauf(route('woche', 900003), Promise.resolve())) === `${TITEL_ZUERST}; woche 2026-12-21`)
+  schritte = []
+  const ohneBild = structuredClone(drei)
+  delete ohneBild.titles.find((t) => t.id === 900003)!.coverImage
+  const start = async () => ladeTitelStart(route('woche', 900003), HEUTE, { setTitel: () => void schritte.push('panel'), setWoche() {}, starteVoll() {}, riegel: { current: undefined }, beiBedienung() {} })
+  await start()
+  pruefe('das Plakat des eigenen Titels wird angefordert, bevor das Panel zeichnet', schritte.join() === `bild ${PLAKAT},panel`, schritte)
+  const mitBild = element
+  element = JSON.stringify(ohneBild)
+  schritte = []
+  await start()
+  element = mitBild
+  pruefe('ohne Plakat nichts', schritte.join() === 'panel', schritte)
   breite = 32
   let bediene = (): void => {}
   let offen = false
@@ -452,6 +485,8 @@ console.log('\nEchte App: Panel aus der Seite, volle Dateien danach')
   const erstes = panel()
   pruefe('die Reiter der Reihe stehen von Anfang an (fünf Staffeln: eine nur aus der Reihendatei, eine nur aus den Titeln)', dom.wurzel.finde((k) => k.getAttribute('role') === 'tab').map((k) => k.textContent).join() === '1,2,3,4,5', dom.wurzel.finde((k) => k.getAttribute('role') === 'tab').map((k) => k.textContent))
   pruefe('das Panel steht mit dem Titel der Seite', erstes !== undefined && erstes.textContent.includes('Titel 900003'), erstes?.textContent.slice(0, 120))
+  const plakat = erstes?.finde((k) => k.getAttribute('data-poster') !== null)[0]?.getAttribute('src')
+  pruefe('das Plakat im Panel hat die Adresse, die der Start angefordert hat (kein zweiter Abruf)', plakat === PLAKAT, plakat)
   pruefe('ohne eine der vollen Dateien, ohne `titles.json` und ohne die Reihendatei', [...VOLLE, 'titles.json', 'franchises.json'].every((d) => !gefragt.includes(d)), gefragt)
   pruefe('dahinter steht das Wochen-Skelett, keine leere Woche', skelett() && !karten())
   await act(async () => hoerer.get('pointerdown')?.forEach((f) => f()))
@@ -465,6 +500,32 @@ console.log('\nEchte App: Panel aus der Seite, volle Dateien danach')
   pruefe('`titles.json` und die Reihendatei werden auch danach nie geholt', !gefragt.includes('titles.json') && !gefragt.includes('franchises.json'), gefragt)
   await act(async () => wurzel.unmount())
 
+  /* „Ähnliche Titel“ lädt seine Liste mit dem Ausschnitt; der angetippte Titel steht nicht im Kern und hat seine Veröffentlichungen nur im vollen Datensatz. */
+  for (const [name, id] of [['außerhalb des Kerns', 900012], ['im Kern', 900010]] as [string, number][]) {
+    imBild = true
+    freigeben = []
+    gefragt = []
+    gesperrt = [...VOLLE]
+    Object.assign(ort, { hash: '#/woche' })
+    const klick = createRoot(dom.wurzel as unknown as Element)
+    await act(async () => klick.render(h(App)))
+    await ruhig()
+    const kachel = panel()?.finde((k) => k.tagName === 'BUTTON' && (k.getAttribute('class') ?? '').includes('min-h-36') && k.textContent.includes(`Titel ${id}`))[0]
+    const props = kachel && Object.entries(kachel).find(([s]) => s.startsWith('__reactProps'))?.[1] as { onClick: () => void } | undefined
+    pruefe(`ähnlicher Titel ${name}: Kachel im Panel, bevor die vollen Dateien da sind`, props !== undefined && VOLLE.every((d) => !gefragt.includes(d)), [kachel?.textContent, gefragt])
+    await act(async () => props?.onClick())
+    await act(async () => hoerer.get('hashchange')?.forEach((f) => f()))
+    await ruhig()
+    pruefe(`${name}: angetippt holt er die vollen Dateien; bis dahin steht der Platzhalter, kein Panel ohne seine Wege`, VOLLE.every((d) => gefragt.includes(d)) && panel() === undefined && dom.wurzel.finde((k) => k.getAttribute('data-panel-platzhalter') !== null).length === 1, [gefragt, panel()?.textContent.slice(0, 120)])
+    gesperrt = []
+    await act(async () => freigeben.forEach((f) => f()))
+    await ruhig()
+    pruefe(`${name}: danach steht sein Panel, ohne \`ohne-synchro.json\``, panel()?.getAttribute('aria-label') === `Titel ${id}` && !gefragt.includes('ohne-synchro.json'), [panel()?.getAttribute('aria-label'), gefragt])
+    await act(async () => klick.unmount())
+    imBild = false
+    Object.assign(ort, { hash: '#/woche', pathname: '/t/900003/' })
+  }
+
   /* Ohne lesbare Daten in der Seite: der bisherige Weg. */
   element = null
   freigeben = []
@@ -474,6 +535,56 @@ console.log('\nEchte App: Panel aus der Seite, volle Dateien danach')
   await ruhig()
   pruefe('fehlen die Daten in der Seite, laden die vollen Dateien und das Panel öffnet trotzdem', VOLLE.every((d) => gefragt.includes(d)) && panel()?.textContent.includes('Titel 900003') === true, gefragt)
   await act(async () => zweite.unmount())
+}
+
+console.log('\nZwei Datensätze: Der Ausschnitt lädt eine große Titeldatei zuerst')
+{
+  const vollerDatensatz = (): Datensatz => baueDataset(structuredClone(KERN), RELEASES, EVENTS, META as never)
+  /* Der Kern-Titel der Seite ist älter als der volle Datensatz und trägt ein Feld, das es dort nicht mehr gibt. */
+  const alteSeite = structuredClone(drei)
+  Object.assign(alteSeite.titles.find((t) => t.id === 900001)!, { titleDe: 'Alter Stand', nurSeite: 1 })
+  let daVoll = (_: Datensatz): void => {}
+  const d = titelDataset(alteSeite, META as never, new Promise((f) => (daVoll = f)))
+  const vorher = ids([...d.titleById.values()])
+
+  delete INHALT['cartoons.json']
+  pruefe('fehlt `cartoons.json`, ist die Liste leer', (await loadCartoons(d)).length === 0)
+  INHALT['cartoons.json'] = CARTOONS
+  gefragt = []
+  const einzeln = vollerDatensatz()
+  await ladeTitelBestand(einzeln, -900021)
+  pruefe('ein Cartoon holt nur `cartoons.json`; ein Fehlschlag davor wird nicht gemerkt', einzeln.titleById.has(-900021) && gefragt.join() === 'cartoons.json', gefragt)
+
+  const laden = { 'titles.json': loadAllTitles, 'cartoons.json': loadCartoons, 'ohne-synchro.json': loadOhneSynchro }
+  const FREMD = { 'titles.json': 900011, 'cartoons.json': -900020, 'ohne-synchro.json': 900030 }
+  const spaeter = vollerDatensatz()
+  const voll = vollerDatensatz()
+  for (const [datei, lade] of Object.entries(laden) as [keyof typeof laden, typeof loadAllTitles][]) {
+    const liste = await lade(d)
+    const id = FREMD[datei]
+    pruefe(`${datei}: Der Ausschnitt bekommt die Liste, sein Index bleibt (keine Titel ohne ihre Wege)`, liste.some((t) => t.id === id) && ids([...d.titleById.values()]) === vorher, ids([...d.titleById.values()]))
+    pruefe(`${datei}: ein zweiter Aufruf gibt dieselbe Liste`, (await lade(d)) === liste)
+    pruefe(`${datei}: ohne den vollen Datensatz kennt ihn noch niemand`, !voll.titleById.has(id))
+  }
+  pruefe('in der Liste des Ausschnitts gehen seine Kern-Titel vor', (await loadAllTitles(d)).find((t) => t.id === 900001)?.titleDe === 'Alter Stand')
+  daVoll(voll)
+  await kurz()
+  for (const [datei, id] of Object.entries(FREMD)) pruefe(`${datei}: danach kennt der volle Datensatz den Titel`, voll.titleById.has(id))
+  gefragt = []
+  await loadCartoons(spaeter)
+  await loadOhneSynchro(spaeter)
+  const liste = await loadAllTitles(spaeter)
+  pruefe('auch jeder weitere Datensatz bekommt sie, ohne neuen Abruf', Object.values(FREMD).every((id) => spaeter.titleById.has(id)) && gefragt.length === 0, gefragt)
+  const eigener = liste.find((t) => t.id === 900001) as unknown as Record<string, unknown>
+  pruefe('der Stand der Seite bleibt in ihrem Ausschnitt: Liste und Index des vollen tragen den Kern, ergänzt um `titles.json`', eigener.titleDe === 'Titel 900001' && !('nurSeite' in eigener) && eigener.nurVoll === 1 && spaeter.titleById.get(900001) === (eigener as unknown), eigener)
+  const cartoon = spaeter.titleById.get(-900020)
+  const ohne = spaeter.titleById.get(900030)
+  pruefe('Titel ohne Synchro kommen mit vollständiger Cover-Adresse, Kennung als Adresse und leeren Listen', ohne?.coverImage === 'https://s4.anilist.co/file/anilistcdn/media/anime/cover/dreissig.jpg' && ohne.slug === '900030' && ohne.keywords.length === 0 && ohne.streams.length === 0, ohne)
+  const kennt = vollerDatensatz()
+  const eigenerCartoon = { ...cartoon!, titleDe: 'Aus dem Kern' }
+  kennt.titleById.set(-900020, eigenerCartoon)
+  await loadCartoons(kennt)
+  pruefe('was der Index schon kennt, bleibt', kennt.titleById.get(-900020) === eigenerCartoon && kennt.titleById.has(-900021))
 }
 
 console.log(verletzt ? `\n${verletzt} Zusicherung(en) verletzt.` : '\nTitelstart: alle Zusicherungen halten.')

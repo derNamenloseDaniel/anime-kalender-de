@@ -121,6 +121,29 @@ pruefe('Gleicher Name und Jahr, andere Laufzeit: kein Zwilling', !zwilling({ tit
 pruefe('Name, Jahr ±1 und Laufzeit passen: Zwilling', zwilling({ titleOrig: 'Robin Hood', jahr: 1991, laufzeit: 55 }))
 pruefe('Ohne Laufzeit entscheidet das Format: eine Serie ist kein Zwilling', !zwilling({ titleOrig: 'Serienname', jahr: 2010, laufzeit: undefined }))
 
+console.log('Zwilling an den Grenzen:')
+const grenzfaelle = [
+  { id: 3, format: 'MOVIE', titleRomaji: 'Up', jpYear: 2000, runtimeMin: 90 },
+  { id: 4, format: 'MOVIE', titleRomaji: 'X', jpYear: 2000, runtimeMin: 90 },
+  { id: 5, format: 'MOVIE', titleRomaji: 'Doppelname', jpYear: 1990, runtimeMin: 90 },
+  { id: 6, format: 'MOVIE', titleRomaji: 'Doppelname', jpYear: 2005, runtimeMin: 90 },
+  { id: 7, format: 'MOVIE', titleRomaji: 'Ohne Dauer', jpYear: 2000 },
+  { id: 8, format: 'MOVIE', titleRomaji: 'Ohne Jahr', runtimeMin: 90 },
+] as Title[]
+const enge = animeFilmIndex(grenzfaelle, {})
+const paar = (titleOrig: string, o: Partial<FilmRoh> = {}) => istAnimeZwilling(film({ titleOrig, jahr: 2000, laufzeit: 90, ...o }), enge)
+pruefe('Ein Name aus zwei Zeichen zählt', paar('Up'))
+pruefe('Ein Name aus einem Zeichen zählt nicht', !paar('X'))
+pruefe('Zwei Anime gleichen Namens: auch der ältere wird gefunden', paar('Doppelname', { jahr: 1990 }) && paar('Doppelname', { jahr: 2005 }))
+pruefe('Jahr genau ±1: Zwilling', paar('Up', { jahr: 1999 }) && paar('Up', { jahr: 2001 }))
+pruefe('Jahr ±2: kein Zwilling', !paar('Up', { jahr: 1998 }) && !paar('Up', { jahr: 2002 }))
+pruefe('Film ohne Jahr: kein Zwilling', !paar('Up', { jahr: undefined }))
+pruefe('Anime ohne Jahr: kein Zwilling', !paar('Ohne Jahr'))
+pruefe('Laufzeit genau 10 Minuten daneben: Zwilling', paar('Up', { laufzeit: 100 }) && paar('Up', { laufzeit: 80 }))
+pruefe('Laufzeit 11 Minuten daneben: kein Zwilling', !paar('Up', { laufzeit: 101 }) && !paar('Up', { laufzeit: 79 }))
+pruefe('Anime-Film ohne Laufzeit: das Format genügt', paar('Ohne Dauer'))
+pruefe('Film ohne Laufzeit, Anime ist ein Film: Zwilling', paar('Up', { laufzeit: undefined }))
+
 console.log('JustWatch:')
 const offers = [
   { monetizationType: 'FLATRATE', audioLanguages: ['en'], standardWebURL: 'https://beleg.invalid/a', package: { clearName: 'Netflix' } },

@@ -209,7 +209,7 @@ async function datenNachtragen(adressen) {
   const cache = await caches.open(DATA)
   for (const adresse of adressen.slice(0, DATA_MAX)) {
     try {
-      const url = new URL(adresse, self.location.origin)
+      const url = new URL(adresse)
       if (url.origin !== self.location.origin || !url.pathname.startsWith('/data/')) continue
       const request = new Request(url)
       if (await cache.match(request)) continue

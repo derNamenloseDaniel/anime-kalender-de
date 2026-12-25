@@ -24,6 +24,7 @@ type Stand = { http: Record<string, number>; vorher?: string[]; voll?: boolean; 
 function worker({ http, vorher = [], voll = false, offline = false }: Stand) {
   const handler: Record<string, (e: unknown) => void> = {}
   const daten = new Map<string, Response>(vorher.map((u) => [u, new Response('alt')]))
+  const anderer = { match: async () => undefined, put: async () => {}, keys: async () => [], delete: async () => false }
   const netz: string[] = []
   const adr = (r: string | Request) => (typeof r === 'string' ? r : r.url)
   const gleiche = (u: string, opt?: { ignoreSearch?: boolean }) =>
@@ -50,7 +51,7 @@ function worker({ http, vorher = [], voll = false, offline = false }: Stand) {
   }
   const welt = {
     self: { addEventListener: (n: string, f: (e: unknown) => void) => (handler[n] = f), location: { origin: HERKUNFT } },
-    caches: { open: async () => cache },
+    caches: { open: async (n: string) => (n === 'data-v4' ? cache : anderer) },
     fetch: fetchKulisse,
     ...{ URL, Request, Response, Promise, console, setTimeout },
   }
@@ -164,6 +165,18 @@ pruefe('Voller Speicher: die Seite bekommt trotzdem die Antwort', antwort.ok && 
 const lauf = worker({ http: {}, vorher: [d('events.json?v=alt'), d('meta.json?v=a')] })
 await lauf.abruf(d('events.json?v=neu'))
 pruefe('Laufzeit: neue Fassung ersetzt die alte', liste(lauf).join() === [d('events.json?v=neu'), d('meta.json?v=a')].join(), liste(lauf))
+const abgelegt = await lauf.daten.get(d('events.json?v=neu'))?.clone().text()
+pruefe('Laufzeit: abgelegt ist die Antwort aus dem Netz', abgelegt === `netz:${d('events.json?v=neu')}`, abgelegt)
+
+const fremdeintrag = `${HERKUNFT}/sonst.json`
+const bestand = Array.from({ length: 80 }, (_, i) => d(`t/${i}.json?v=1`))
+const grenze = worker({ http: {}, vorher: [fremdeintrag, ...bestand] })
+await grenze.abruf(d('neu.json?v=1'))
+pruefe(
+  'Laufzeit: ab 81 Datendateien geht die älteste, sonst nichts',
+  grenze.daten.size === 81 && !grenze.daten.has(bestand[0]) && grenze.daten.has(bestand[1]) && grenze.daten.has(fremdeintrag) && grenze.daten.has(d('neu.json?v=1')),
+  liste(grenze).slice(0, 4),
+)
 
 if (verletzt) {
   console.error(`${verletzt} Zusicherung(en) verletzt`)

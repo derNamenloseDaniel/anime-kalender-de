@@ -43,7 +43,7 @@ import { verteileWege } from './cartoon-wege.ts'
 import { wendeCartoonBelegeAn } from './cartoon-belege.ts'
 import { kennzeichneCartoonJwSeiten } from './cartoon-jw-seite.ts'
 import type { Staffel } from '../lib/jw-staffeln.ts'
-import { ANISEARCH_ID_BASIS, alle as anisearchEintraege, ausstehenderStart } from './anisearch-titel.ts'
+import { ANISEARCH_ID_BASIS, alle as anisearchEintraege, startDerVertontenZeile } from './anisearch-titel.ts'
 import { findeAnisearchDubletten, zeilenMitKennungWeg, type DublettenUrteil } from './anisearch-dubletten.ts'
 import { anisearchKennungen } from './anisearch-kennung.ts'
 import { katalogSammeltitel } from './mal-teilung.ts'
@@ -355,8 +355,7 @@ export function schreibeOhneSynchro(
 
   /* Wer aus dem Hauptbestand verschoben wurde, muss hier ankommen, auch wenn der Katalog ihn nicht führt (ein Vorfilter verschiebt, er löscht nicht; „Xiao Mao Diao Yu", 17.08.2026). */
   const vorhanden = new Set(ohne.map((t) => t.id))
-  const heute = todayIso()
-  const nachgetragen = verschoben.filter((t) => !vorhanden.has(t.id) && !dubletten.zeilenWeg.has(t.id)).map((t) => mitProduktFeldern({ ...t, ...ausstehenderStart(t.id, heute), coverImage: coverFuer(t.id, t.coverImage) }, kennungen.get(t.id)))
+  const nachgetragen = verschoben.filter((t) => !vorhanden.has(t.id) && !dubletten.zeilenWeg.has(t.id)).map((t) => mitProduktFeldern({ ...t, ...startDerVertontenZeile(t.id), coverImage: coverFuer(t.id, t.coverImage) }, kennungen.get(t.id)))
   const alle = ohneWerkDubletten([...ohne, ...nachgetragen.map((t) => ({ ...t, ...(kennungen.has(t.id) ? { anisearchId: kennungen.get(t.id) } : {}), dubConfidence: 'low' as const, ohneSynchro: true, ...kinoFeld(t.id) }))], geschuetzt)
 
   /* Die Vorstaffeln stehen im Hauptbestand: `13-3-listen.ts` hat `titles.json` kurz vorher geschrieben. */

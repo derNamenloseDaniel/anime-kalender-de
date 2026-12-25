@@ -14,7 +14,7 @@ Nach dem nächsten AniList-Abruf hätte es die Zeile nicht mehr gegeben: Alle 47
 **Jetzt:**
 
 - `holeVertonteAusKatalog` läuft vor `ergaenzeAnisearchTitel` und nimmt keine Seite mehr aus. Der Träger steht sofort da, die Seite bekommt keine Zeile. Das hilft auch gestarteten Titeln: Grotesqqque (178972, Seite 19756) aus demselben Fund wäre einen Tag als 10019756 erschienen, mit eigenem Termin und eigener News, und an der Bestandswache und der MAL-Dublette gescheitert.
-- Eine Zeile ohne AniList-Titel trägt ihren ausstehenden Start in `ohne-synchro.json` (`ausstehenderStart`, nur `d` und `c`).
+- Eine Zeile ohne AniList-Titel trägt ihren Start in `ohne-synchro.json` (`startDerVertontenZeile`, nur `d` und `c`).
 - Kennt die Quelle nur Monat oder Jahr, steht der Start bis zum letzten Tag aus (`spaetesterTag`, `pipeline/lib/start-tag.ts`): im Bau, in DD-06, in der Bestandswache und im Riegel `anisearchUmgezogenInBestand`. Läuft der Titel laut AniList schon, gilt der Aufschub in DD-06 und der Wache nicht.
 
 **Zwei Abbrüche, die noch gekommen wären** (Riegel mit den echten Dateien und gestellter Uhr): ab 01.01.2027 an 21731, ab 01.02.2027 an 18939 (The One Piece, aniSearch „2027-02-00“, AniList 04.02.2027), dieser auch ohne den Fund. Der Riegel verglich „2027-00-00“ mit dem heutigen Tag. Jetzt zählt auch der Start des Trägers.

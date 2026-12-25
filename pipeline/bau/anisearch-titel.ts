@@ -225,12 +225,12 @@ export function ergaenzeAnisearchTitel(titles: Map<number, Title>, jpStart: Map<
 }
 
 /**
- * Der noch ausstehende japanische Start einer eigenen Zeile mit vertontem oder abgebrochenem Deutsch, so genau wie aniSearch ihn nennt; sonst leer. Ihn trägt die Zeile
- * hinter dem Toggle (`schreibeOhneSynchro`), sonst hielten DD-06 und die Bestandswache den Start für erfolgt (`startAussteht`).
+ * Der japanische Start einer eigenen Zeile mit vertontem oder abgebrochenem Deutsch, so genau wie aniSearch ihn nennt; sonst leer. Ihn trägt die Zeile
+ * hinter dem Toggle (`schreibeOhneSynchro`), sonst hielten DD-06 und die Bestandswache einen ausstehenden Start für erfolgt (`startAussteht`).
  */
-export function ausstehenderStart(id: number, heute: string): Pick<Title, 'jpStart'> {
+export function startDerVertontenZeile(id: number): Pick<Title, 'jpStart'> {
   const e = alle()[String(id - ANISEARCH_ID_BASIS)]
-  if (!e?.von || (e.dub !== 'd' && e.dub !== 'c') || spaetesterTag(e.von) <= heute) return {}
+  if (!e?.von || (e.dub !== 'd' && e.dub !== 'c')) return {}
   return { jpStart: ohneUnbekanntes(e.von) }
 }
 

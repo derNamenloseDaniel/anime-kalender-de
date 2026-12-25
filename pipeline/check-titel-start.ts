@@ -268,17 +268,34 @@ console.log('\nStartdaten: wann die vollen Dateien folgen')
     aktuell = dann
     await zeige()
     const nachher = VOLLE.every((d) => gefragt.includes(d))
+    const ende = stand!
     await act(async () => w.unmount())
-    return { start, gesucht: gesucht.join(), voll: `${vorher}/${nachher}` }
+    return { start, ende, gesucht: gesucht.join(), voll: `${vorher}/${nachher}` }
   }
   const eigen = ort2('woche', 900003)
   const zu = await lauf(eigen, ort2('woche'))
   pruefe('Titel über der Woche: dahinter die Wochen-Datei, im Panel die Reihe der Seite', zu.start.data?.titles.length === 1 && !zu.start.ohneTermine && zu.start.voll === undefined && zu.start.panel?.titleById.has(900003) === true, zu.start.data?.titles.length)
   pruefe('das Nachladen wartet auf die Bilder des Panels, nicht auf die der Woche dahinter', zu.gesucht === '[data-panel] img', zu.gesucht)
   pruefe('Panel zu: die Woche reicht, nichts lädt deswegen', zu.voll === 'false/false', zu.voll)
-  pruefe('ein anderer Titel verlangt die vollen Dateien', (await lauf(eigen, ort2('woche', 900010))).voll === 'false/true')
+  const anderer = await lauf(eigen, ort2('woche', 900010))
+  pruefe('ein anderer Titel verlangt die vollen Dateien, das Panel nimmt sie', anderer.voll === 'false/true' && anderer.ende.voll !== undefined && anderer.ende.panel === anderer.ende.voll)
   pruefe('eine andere Ansicht auch', (await lauf(eigen, ort2('monat', 900003))).voll === 'false/true')
   pruefe('eine andere Woche auch', (await lauf(eigen, ort2('woche', undefined, '2027-01-08'))).voll === 'false/true')
+  {
+    let stand: ReturnType<typeof useStartdaten> | undefined
+    const Probe = () => { stand = useStartdaten(eigen, HEUTE); return null }
+    const w = createRoot(dom.wurzel as unknown as Element)
+    const ruhe = () => act(async () => void (await kurz()))
+    await act(async () => w.render(h(Probe)))
+    await ruhe()
+    await ruhe()
+    const vor = stand!.panel
+    await act(async () => hoerer.get('pointerdown')?.forEach((f) => f()))
+    await ruhe()
+    await ruhe()
+    pruefe('der eigene Titel behält seinen Datensatz, wenn der volle kommt (kein zweites Rechnen)', stand!.voll !== undefined && vor !== undefined && stand!.panel === vor)
+    await act(async () => w.unmount())
+  }
   const spaet = await lauf(ort2('woche', 900003, '2027-02-05'), ort2('woche', undefined, '2027-02-05'))
   pruefe('Termin in einer anderen Woche: dahinter nur `meta`, gemeldet als ohne Termine', spaet.start.data?.titles.length === 0 && spaet.start.data.meta.titleCount === 1 && spaet.start.ohneTermine, spaet.start.ohneTermine)
   pruefe('dort verlangt schon das Schließen des Panels die vollen Dateien', spaet.voll === 'false/true', spaet.voll)

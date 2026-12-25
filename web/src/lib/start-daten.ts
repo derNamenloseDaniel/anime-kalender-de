@@ -106,7 +106,7 @@ export interface Startdaten {
   data?: Dataset
   voll?: Dataset
   dbStart?: DatenbankStart
-  /** Der Datensatz des Panels: der volle, vorher der Ausschnitt der Titelseite (`titel-start.ts`). */
+  /** Der Datensatz des Panels: der volle; auf einer Titelseite ihr Ausschnitt (`titel-start.ts`), auch noch nach dem Nachladen, solange ihr Titel offen ist (er trägt dasselbe, das Panel rechnet nicht noch einmal). */
   panel?: Dataset
   /** `data` trägt nur `meta`: Hinter dem Panel einer Titelseite steht das Wochen-Skelett, bis die Termine da sind. */
   ohneTermine: boolean
@@ -227,5 +227,5 @@ export function useStartdaten(route: AppRoute, heute: string, schalter: DbSchalt
   const data = voll ?? (teilGueltig ? teil.data : dbAnsicht ? dbTeil.data : undefined) ?? metaAnsicht ?? saison.data ?? titel.hintergrund
   useTabTitelQuelle(data)
 
-  return { data, voll, dbStart: dbTeil, panel: voll ?? titelTeil?.data, ohneTermine: data !== undefined && data === titel.hintergrund, error, neuLaden }
+  return { data, voll, dbStart: dbTeil, panel: titel.gueltig ? titelTeil?.data : voll ?? titelTeil?.data, ohneTermine: data !== undefined && data === titel.hintergrund, error, neuLaden }
 }

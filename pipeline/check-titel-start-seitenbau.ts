@@ -32,7 +32,7 @@ try {
   mkdirSync(join(wurzel, 'dist/data'), { recursive: true })
   for (const [name, inhalt] of Object.entries(DATEN)) writeFileSync(join(wurzel, 'dist/data', `${name}.json`), JSON.stringify(inhalt))
   const { schreibeTitelSeiten } = await import('./build-share-pages.ts')
-  const { titelStartMangel, trenneTitelStart } = await import('./lib/titel-start-seite.ts')
+  const { ladeTitelStartBauer, titelStartMangel, trenneTitelStart } = await import('./lib/titel-start-seite.ts')
   const seiten = [MIT, OHNE, ...COMIC].map((t) => ({ t, ak: t.id, adresse: t.slug }))
   schreibeTitelSeiten(
     seiten,
@@ -46,6 +46,7 @@ try {
   pruefe('Titel mit Termin: sein Release, sein Termin und die Reihe stehen dabei', mit.releases[0]?.slug === 'r-900001' && mit.events[0]?.date === '2027-02-05' && mit.reihe.length === 2 && mit.titles.length === 1, mit)
   pruefe('Titel ohne Termin: die ganze Reihe, nur der erste Teil im Kern', daten('900002').titles.map((t) => t.id).join() === '900001,900002' && daten('900002').kern.join() === '900001')
   pruefe('Cartoon: der eigene Titel', daten('comic-zwei-900021').titles.map((t) => t.id).join() === '-900021')
+  pruefe('die Seite trägt genau, was der Bauer aus `dist/data/` schneidet; eine fremde Kennung ergibt nichts', JSON.stringify(ladeTitelStartBauer()(900002)) === JSON.stringify(daten('900002')) && ladeTitelStartBauer()(900099) === undefined)
   const html = seite('900001')
   pruefe('`$&` in Daten und Handlung bleibt Text', (mit.titles[0] as { titleEn?: string }).titleEn === 'Preis $& </script>' && html.includes('Handlung mit $&amp; und Ende.'), html.slice(html.indexOf('Handlung mit'), html.indexOf('Handlung mit') + 60))
   pruefe('die Marke steht vor dem Vorlade-Skript, die Daten hinter der Wurzel', html.indexOf('window.__akTitelStart = 900001') < html.indexOf('vorladen()') && html.indexOf('window.__akTitelStart = 900001') > 0 && html.indexOf('id="ak-titel-start"') > html.indexOf('<div id="root">'))

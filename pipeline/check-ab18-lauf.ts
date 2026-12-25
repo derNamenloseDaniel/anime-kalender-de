@@ -22,7 +22,8 @@ mkdirSync(join(wurzel, 'data', 'curated'), { recursive: true })
 for (const leer of ['kino-ankuendigungen', 'anisearch-ids-hand', 'synchro-von-hand', 'ohne-synchro-von-hand']) writeFileSync(join(wurzel, 'data', `${leer}.yaml`), '[]')
 writeFileSync(join(wurzel, 'data', 'ankuendigungen.yaml'), 'eintraege: []')
 const pfad = (name: string): string => join(wurzel, name)
-const lies = <T>(name: string): T => JSON.parse(readFileSync(pfad(name), 'utf8')) as T
+const daten = (name: string): string => join(wurzel, 'data', `${name}.json`)
+const lies = <T>(name: string): T => JSON.parse(readFileSync(daten(name), 'utf8')) as T
 const protokoll = pfad('anfragen.log')
 const anilistAus = pfad('anilist-aus')
 
@@ -66,8 +67,8 @@ globalThis.fetch = async (url, init) => {
 
 const skript = fileURLToPath(new URL('./fetch-anisearch-eintraege.ts', import.meta.url))
 function setzeZurueck(): void {
-  writeFileSync(pfad('data/anisearch-eintraege.json'), JSON.stringify({ '900910': { t: 'Altbestand', dub: '-' } }))
-  writeFileSync(pfad('data/anisearch-eintraege-ausgelassen.json'), JSON.stringify({ '900999': { g: 'unnoetig' } }))
+  writeFileSync(daten('anisearch-eintraege'), JSON.stringify({ '900910': { t: 'Altbestand', dub: '-' } }))
+  writeFileSync(daten('anisearch-eintraege-ausgelassen'), JSON.stringify({ '900999': { g: 'unnoetig' } }))
 }
 function lauf(): { exit: number | null; anilist: string[]; anisearch: string[]; ausgabe: string } {
   writeFileSync(protokoll, '')
@@ -83,10 +84,10 @@ function lauf(): { exit: number | null; anilist: string[]; anisearch: string[]; 
   return { exit: r.status, anilist: von('anilist'), anisearch: von('anisearch'), ausgabe: r.status === 0 ? '' : (r.stdout + r.stderr).slice(-600) }
 }
 type Zeile = { syn?: string[]; a18?: number; t?: string }
-const eintraege = () => lies<Record<string, Zeile>>('data/anisearch-eintraege.json')
-const ausgelassen = () => lies<Record<string, unknown>>('data/anisearch-eintraege-ausgelassen.json')
+const eintraege = () => lies<Record<string, Zeile>>('anisearch-eintraege')
+const ausgelassen = () => lies<Record<string, unknown>>('anisearch-eintraege-ausgelassen')
 const stand = () => {
-  const s = lies<Record<string, { lastCount: number; lastError?: string }>>('data/source-health.json')['anisearch-eintraege']
+  const s = lies<Record<string, { lastCount: number; lastError?: string }>>('source-health')['anisearch-eintraege']
   return [s?.lastCount, s?.lastError ?? null]
 }
 

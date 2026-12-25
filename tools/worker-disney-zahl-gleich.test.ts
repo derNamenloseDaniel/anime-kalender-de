@@ -73,6 +73,7 @@ function sandkasten(paket: Record<string, any>, antwort: Antwort, stand: any, ge
     wartetAufUebernahme: new Set(),
     liste: paket,
     gemeldeteHolen: async () => new Set(),
+    eintragNachtragen: () => {},
     fetch: async (adresse: string) => {
       if (String(adresse).includes('zaehlen=1')) return { ok: true, json: async () => ({ adressen: [], gemeldet, eintraege: [] }) }
       if (antwort === 'fehler') throw new Error('Netz')
@@ -98,7 +99,7 @@ function sandkasten(paket: Record<string, any>, antwort: Antwort, stand: any, ge
     if (!t) throw new Error(`${name}() nicht in disney.js`)
     return t[0]
   }
-  vm.runInContext([schneide('istErledigt'), schneide('offeneEintraege'), schneide('briefkastenHolen')].join('\n'), ctx)
+  vm.runInContext([schneide('istErledigt'), schneide('offeneEintraege'), schneide('briefkastenHolen'), schneide('kennung')].join('\n'), ctx)
   ctx.AK_DISNEY_WEG = ctx.akDisneyWeg({ dauer: ctx.localStorage, jetzt: () => FEST })
   return {
     holen: () => vm.runInContext('briefkastenHolen()', ctx) as Promise<void>,

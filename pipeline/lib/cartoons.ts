@@ -29,6 +29,8 @@ export interface CartoonEintrag {
   tmdbId: number
   titleDe?: string
   titleEn: string
+  /** Originalname in fremder Schrift (`cartoon-namen.ts`). */
+  titleNative?: string
   jahr?: number
   start?: string
   episodes?: number
@@ -126,6 +128,8 @@ export function alsTitel(e: CartoonEintrag): Title {
     slug: slugVon(anzeige, e.id),
     titleDe: e.titleDe,
     titleEn: e.titleEn,
+    /* Nur, wenn er nicht schon der angezeigte Name ist; darüber findet die Suche „Фиксики“ weiter. */
+    titleNative: e.titleNative !== anzeige ? e.titleNative : undefined,
     format: 'TV',
     jpYear: e.jahr,
     jpStart: e.start,

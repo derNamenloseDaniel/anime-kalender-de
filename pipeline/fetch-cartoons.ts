@@ -34,6 +34,7 @@ import { recordSource } from './lib/health.ts'
 import { ANBIETERARTEN, ANIMATION, kandidatenLaeufe, mitDatumslosen, sammleKandidaten, zaehleGruende, type DiscoverSeite } from './lib/cartoon-kandidaten.ts'
 import { hatAufnahmeBeleg } from './lib/cartoon-aufnahme.ts'
 import { meldeLuecken, type LueckenTreffer } from './lib/cartoon-luecke.ts'
+import { braucheNamen, tmdbNamen, type Uebersetzung } from './lib/cartoon-namen.ts'
 import { titelSchluessel } from './lib/zuordnung.ts'
 import type { Title } from '../shared/types.ts'
 import { bestesBild, type Bild } from './lib/cartoons.ts'
@@ -55,6 +56,8 @@ export interface CartoonEintrag {
   tmdbId: number
   titleDe?: string
   titleEn: string
+  /** Originalname in fremder Schrift (`lib/cartoon-namen.ts`). */
+  titleNative?: string
   jahr?: number
   /** Erstausstrahlung laut TMDB, so genau wie dort angegeben. */
   start?: string
@@ -204,6 +207,11 @@ async function einzelheiten(tmdbId: number, schluessel: string): Promise<Cartoon
     beim nächsten Lauf weiter im Bestand, weil er schon drin ist.
   */
   if (!(j.genres ?? []).some((g) => g.id === ANIMATION)) return null
+  const namen = await tmdbNamen(j, async () => {
+    await sleep(60)
+    const t = (await holeJson(`${TMDB}/tv/${j.id}/translations?api_key=${schluessel}`)) as { translations?: Uebersetzung[] } | null
+    return t?.translations ?? null
+  })
 
   const de = j['watch/providers']?.results?.DE
   const anbieter = ANBIETERARTEN.flatMap((art) => de?.[art] ?? [])
@@ -213,9 +221,7 @@ async function einzelheiten(tmdbId: number, schluessel: string): Promise<Cartoon
   return {
     id: -j.id,
     tmdbId: j.id,
-    /* Nur, wenn er wirklich etwas anderes sagt — sonst steht dieselbe Zeichenkette zweimal. */
-    titleDe: j.name && j.name !== j.original_name ? j.name : undefined,
-    titleEn: j.original_name ?? j.name ?? `#${j.id}`,
+    ...namen,
     jahr: j.first_air_date ? Number(j.first_air_date.slice(0, 4)) : undefined,
     start: j.first_air_date || undefined,
     gesendet: (!j.first_air_date && j.last_air_date) || undefined,
@@ -300,7 +306,7 @@ async function main(): Promise<void> {
   const grenze = new Date(Date.now() - 21 * 864e5).toISOString().slice(0, 10)
   const faellig = faelligeListe.filter((id) => {
     const e = bestand[String(-id)]
-    return !e || (e.stand ?? 1) < STAND || e.geholtAm < grenze || adnKennungGeaendert(e, adnJeTmdb.get(id))
+    return !e || (e.stand ?? 1) < STAND || e.geholtAm < grenze || braucheNamen(e) || adnKennungGeaendert(e, adnJeTmdb.get(id))
   })
   const dran = GRENZE > 0 ? faellig.slice(0, GRENZE) : faellig
   log(`${dran.length} fällig (älter als 21 Tage oder neu)`)

@@ -8,6 +8,7 @@
   { "name": "aufnahme: gesendete ohne Datum zugelassen", "datei": "pipeline/lib/cartoon-aufnahme.ts", "suche": "if (e.gesendet && !e.start) return false", "ersetze": "if (false) return false", "tests": ["npx tsx pipeline/check-cartoon-kandidaten.ts"] },
   { "name": "aufnahme: doppelte bleiben", "datei": "pipeline/lib/cartoon-aufnahme.ts", "suche": "beste.get(schluessel(e)!) === e", "ersetze": "true", "tests": ["npx tsx pipeline/check-cartoon-kandidaten.ts"] },
   { "name": "titel: datumslos ohne Status", "datei": "pipeline/lib/cartoons.ts", "suche": "jpStatus: 'NOT_YET_RELEASED' as const", "ersetze": "jpStatus: undefined", "tests": ["npx tsx pipeline/check-cartoon-kandidaten.ts"] },
+  { "name": "titel: datumslos zählt als mit Synchro", "datei": "pipeline/lib/cartoons.ts", "suche": ", os: true }", "ersetze": " }", "tests": ["npx tsx pipeline/check-cartoon-kandidaten.ts"] },
   { "name": "joyn: kostenlos trotz Abo", "datei": "pipeline/bau/cartoon-joyn.ts", "suche": "angebote.every(kostenlos) &&", "ersetze": "angebote.some(kostenlos) &&", "tests": ["npx tsx pipeline/check-cartoon-kandidaten.ts"] },
   { "name": "lücke: kyrillischer Name deckt", "datei": "pipeline/lib/cartoon-luecke.ts", "suche": "titelSchluessel(n).length > 1 &&", "ersetze": "true &&", "tests": ["npx tsx pipeline/check-cartoon-luecke.ts"] },
   { "name": "lücke: Japanisch nicht ausgeschlossen", "datei": "pipeline/lib/cartoon-luecke.ts", "suche": "return 'Anime-Sprache'", "ersetze": "return undefined", "tests": ["npx tsx pipeline/check-cartoon-luecke.ts"] },

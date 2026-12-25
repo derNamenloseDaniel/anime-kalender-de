@@ -149,6 +149,7 @@ function knopfText(k) {
   const dok = { createElement: (tag) => (tag === 'div' ? zeile : element()) }
   const l = vm.createContext({ document: dok, globalThis: {} })
   l.globalThis = l
+  vm.runInContext(lies('prime-titelseite.js'), l)
   vm.runInContext(lies('prime-listen-zeilen.js'), l)
   const welt = {
     fertig: () => false,

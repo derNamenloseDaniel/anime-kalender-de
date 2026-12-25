@@ -838,6 +838,42 @@ for (const [text, teil, ort] of [
   pruefe('Detective: nach der Meldung von S2 ist kein Eintrag mehr offen, der Lauf endet', d.kontext.kartenOffen() === 0 && d.lauf() === null && d.frames.length === 2, { offen: d.kontext.kartenOffen(), frames: d.frames.map((f) => f.src) })
 }
 
+/* Hanasaku Iroha und Arpeggio DC (25.12.2026): `…/dp/<ASIN>` aus Anime2You-Artikeln blieb liegen, „Durchgang fertig“, zwei Titel weiter offen. */
+{
+  const w = welt()
+  const k = w.kontext
+  k.kennungAus = (url) => /\/(?:dp|detail)\/([A-Z0-9]+)/.exec(url)?.[1] ?? null
+  const gemeldet = new Set()
+  k.fertig = (a) => gemeldet.has(a)
+  k.listenId = 'B0C9QB3TQ8'
+  k.liste = {
+    B0FWYJSVV5: { titel: 'Arpeggio DC', url: 'https://www.amazon.de/dp/B0FWYJSVV5' },
+    DISC: { titel: 'Ohne Seite', url: 'https://www.amazon.de/stores/page/1' },
+    B0C9QB3TQ8: { titel: 'Hanasaku Iroha', url: 'https://www.amazon.de/dp/B0C9QB3TQ8' },
+    SUCHE: { titel: 'Anonymous Noise', url: 'https://www.amazon.de/s?k=Anonymous+Noise&i=instant-video' },
+  }
+  pruefe('/dp/: der Lauf startet auch von so einer Seite aus', vm.runInContext('primeLaufStarten()', k) === true && w.lauf().titelGesamt === 2, w.lauf())
+  const besucht = []
+  while (w.lauf() && besucht.length < 9) {
+    besucht.push(w.offen()[0].src)
+    gemeldet.add(kennung(w.offen()[0]))
+    w.ergebnis(w.offen()[0], { hier: 'x', staffeln: [] })
+  }
+  pruefe('/dp/: beide Titel werden als Detailseite besucht', besucht.join() === 'https://www.amazon.de/gp/video/detail/B0C9QB3TQ8,https://www.amazon.de/gp/video/detail/B0FWYJSVV5', besucht)
+  pruefe('offener Titel ohne Titelseite steht im Endbericht, die Suche nicht', w.ende().uebersprungen.join() === 'Ohne Seite – nicht besucht, die Adresse führt auf keine Titelseite → https://www.amazon.de/stores/page/1', w.ende().uebersprungen)
+  const u = k.akPrimeListenAdresse
+  pruefe('Listenlink: /dp/ öffnet die Übersicht statt des Players', u('https://www.amazon.de/dp/B0FWYJSVV5') === 'https://www.amazon.de/gp/video/detail/B0FWYJSVV5?autoplay=0', u('https://www.amazon.de/dp/B0FWYJSVV5'))
+  pruefe('Listenlink: Detailseite bekommt autoplay=0, gti und Suche bleiben', [u('https://www.amazon.de/gp/video/detail/B0FWYJSVV5'), u('https://watch.amazon.de/detail?gti=amzn1.dv.gti.1'), u('https://www.amazon.de/s?k=x')].join() === 'https://www.amazon.de/gp/video/detail/B0FWYJSVV5?autoplay=0,https://watch.amazon.de/detail?gti=amzn1.dv.gti.1,https://www.amazon.de/s?k=x')
+}
+
+/* Ein von Hand beendeter Lauf nennt keine unbesuchten Titel: Der Rest ist dann ohnehin offen. */
+{
+  const w = welt()
+  w.kontext.liste = { ...w.kontext.liste, DISC: { titel: 'Ohne Seite', url: 'https://www.amazon.de/stores/page/1' } }
+  vm.runInContext("primeLaufStarten(); primeLaufBeenden(primeLaufLesen(), 'von Hand')", w.kontext)
+  pruefe('von Hand beendet: keine Zeile über unbesuchte Titel', w.ende().uebersprungen.length === 0, w.ende().uebersprungen)
+}
+
 /* A4/A5 (Prüfer): Name der fehlgeschlagenen Suche, gti ohne Query. */
 {
   const w = welt()

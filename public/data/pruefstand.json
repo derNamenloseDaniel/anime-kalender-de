@@ -1,51 +1,20 @@
 {
- "erzeugtAm": "2026-12-25T06:22:37.381Z",
+ "erzeugtAm": "2026-12-25T12:33:44.853Z",
  "anbieter": [
   {
    "name": "Amazon",
    "plattform": "primevideo",
-   "gemeldet": 1037,
-   "gesamt": 1072,
-   "offen": 35,
-   "ohneSeite": 4,
+   "gemeldet": 1052,
+   "gesamt": 1069,
+   "offen": 17,
+   "ohneSeite": 3,
    "suchAdressen": [
     "https://www.amazon.de/s?k=Heidi%2C%20Girl%20of%20the%20Alps&i=instant-video",
-    "https://www.amazon.de/s?k=Motto%20To%20Love-Ru%3A%20Trouble&i=instant-video",
     "https://www.amazon.de/s?k=The%20Birth%20Of%20Kitaro%20-%20Das%20Geheimnis%20von%20Gegege&i=instant-video",
     "https://www.amazon.de/s?k=Black%20Butler&i=instant-video"
    ],
-   "ziel": "https://www.amazon.de/gp/video/detail/B0HKLZZ54Y",
+   "ziel": "https://www.amazon.de/gp/video/detail/B0HJK2XKR3",
    "ziele": [
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0HKLZZ54Y",
-     "titel": "Devils' Crest",
-     "seit": "2026-12-25",
-     "erneut": "Fällig seit 25.12.: Folge 9 mit deutschem Ton da? Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0D84DKFSH",
-     "titel": "2.5 Dimensional Seduction (2.5-jigen no Ririsa 2nd Season)",
-     "seit": "2026-10-25",
-     "erneut": "Wiedervorlage: Das „nein“ vom 2026-09-09 stammt aus der Zeit vor Version 4.32.1, bitte einmal nachmessen"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0H7YCRTJN",
-     "titel": "Trapped in a Dating Sim: The World of Otome Games Is Tough for Mobs Staffel 2 (Trapped in a Dating Sim: The World of Otome Games is Tough for Mobs Season 2)",
-     "seit": "2026-10-22",
-     "erneut": "Synchro läuft noch: am 2026-10-15 deutsch bis Folge 11 — bitte erneut melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0GDGLLYLS",
-     "titel": "Meine Wiedergeburt als Schleim in einer anderen Welt: Staffel 4 (That Time I Got Reincarnated as a Slime Season 4)",
-     "seit": "2026-10-18",
-     "erneut": "Synchro läuft noch: am 2026-10-11 deutsch bis Folge 23 — bitte erneut melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0HJ82WR5Z",
-     "titel": "As a Reincarnated Aristocrat, I’ll Use My Appraisal Skill to Rise in the World: Staffel 3 (As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World Season 3)",
-     "seit": "2026-12-11",
-     "erneut": "Synchro läuft noch: am 2026-12-04 deutsch bis Folge 7 — bitte erneut melden"
-    },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0HJK2XKR3",
      "titel": "A Wild Last Boss Appeared! Staffel 2 (A Wild Last Boss Appeared! Season 2) · …K2XKR3",
@@ -59,40 +28,16 @@
      "erneut": "Synchro läuft noch: am 2026-12-04 deutsch bis Folge 7 — bitte erneut melden"
     },
     {
-     "url": "https://www.amazon.de/gp/video/detail/B0CJYLSY3D",
-     "titel": "Golden Kamuy 4 (Golden Kamuy Season 4)",
-     "seit": "2026-10-13",
-     "erneut": "Wiedervorlage: Kanal-Nachmessung: altes Ja nur aus Amazons Kanal-Angabe, ohne Gegenprobe mit Deutsch (12.10.2026) — bitte erneut melden"
-    },
-    {
      "url": "https://www.amazon.de/gp/video/detail/B0CN3Q9DH8",
      "titel": "The Irregular at Magic High School: Visitor Arc · …3Q9DH8",
      "seit": "2026-12-24",
      "erneut": "Wiedervorlage: Kein Anbieter im Bestand; Seite galt am 21.09. als in der Region nicht verfügbar, Anime2You nannte sie am 02.03. wieder auf Deutsch — bitte erneut melden"
     },
     {
-     "url": "https://www.amazon.de/dp/B0CH5BXKFX",
-     "titel": "The Irregular at Magic High School: Visitor Arc · …5BXKFX",
+     "url": "https://www.amazon.de/gp/video/detail/B0DPZW2L8B",
+     "titel": "The Irregular at Magic High School: Visitor Arc · …ZW2L8B",
      "seit": "2026-12-24",
      "erneut": "Wiedervorlage: Kein Anbieter im Bestand; Seite galt am 21.09. als in der Region nicht verfügbar, Anime2You nannte sie am 02.03. wieder auf Deutsch — bitte erneut melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CHP5RVPL",
-     "titel": "Beyblade Burst",
-     "seit": "2026-10-25",
-     "erneut": "Wiedervorlage: Das „nein“ vom 2026-10-24 stammt aus der Zeit vor Version 4.32.1, bitte einmal nachmessen"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CHH61FPJ",
-     "titel": "Food Wars! The Second Plate · …H61FPJ",
-     "seit": "2026-12-24",
-     "erneut": "Wiedervorlage: Bisher Seite der ersten Staffel: Läuft hier Staffel 2 auf Deutsch? — bitte erneut melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0GRJ77R15",
-     "titel": "Food Wars! The Second Plate · …J77R15",
-     "seit": "2026-12-24",
-     "erneut": "Wiedervorlage: Bisher Seite der ersten Staffel: Läuft hier Staffel 2 auf Deutsch? — bitte erneut melden"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0B6R47YQ3",
@@ -125,24 +70,6 @@
      "erneut": "Wiedervorlage: Kanal-Nachmessung: altes Ja nur aus Amazons Kanal-Angabe, ohne Gegenprobe mit Deutsch (12.10.2026) — bitte erneut melden"
     },
     {
-     "url": "https://www.amazon.de/dp/B0B8QBQCBZ",
-     "titel": "Motto To Love-Ru: Trouble",
-     "seit": "2026-12-21",
-     "erneut": "Seit 21.12. nur laut Anime2You: Aniverse führt den Titel mit deutschem Ton da? Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CBD6QYVQ",
-     "titel": "Motto To Love-Ru: Trouble (Motto To Love Ru) · …D6QYVQ",
-     "seit": "2026-12-21",
-     "erneut": "Zurück seit 2026-12-21, die letzte Messung ist vom 2026-10-13 — bitte alle Folgen neu melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/0Q0397G70ZXQRCUP0YKTJQJFIG",
-     "titel": "Motto To Love-Ru: Trouble (Motto To Love Ru) · …JQJFIG",
-     "seit": "2026-12-21",
-     "erneut": "Zurück seit 2026-12-21, die letzte Messung ist vom 2026-10-13 — bitte alle Folgen neu melden"
-    },
-    {
      "url": "https://www.amazon.de/gp/video/detail/B0C8WS43WW",
      "titel": "Gunslinger Girl",
      "seit": "2026-12-24",
@@ -161,29 +88,12 @@
      "titel": "Ikki Tousen: Dragon Girls (Battle Vixens: Ikki Tousen)"
     },
     {
-     "url": "https://www.amazon.de/gp/video/detail/B0GYDLTDD8",
-     "titel": "Cardcaptor Sakura",
-     "seit": "2026-10-25",
-     "erneut": "Wiedervorlage: Das „nein“ vom 2026-09-09 stammt aus der Zeit vor Version 4.32.1, bitte einmal nachmessen"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0F3GCF61R",
-     "titel": "Future Boy Conan",
-     "seit": "2026-10-25",
-     "erneut": "Wiedervorlage: Das „nein“ vom 2026-10-13 stammt aus der Zeit vor Version 4.32.1, bitte einmal nachmessen"
-    },
-    {
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.44b69da7-d905-017f-c691-54059237c2a9",
      "titel": "Sylvanian Families",
      "hinweis": "Staffeln unklar: TMDB zählt 62 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.68b6854e-52f6-4cae-ad0a-0ec2cdb7115c",
-     "titel": "Der Kater mit Hut (The Cat in the Hat Knows a Lot About That!)",
-     "hinweis": "Staffeln unklar: TMDB zählt 160 Folgen insgesamt, der Anbieter kann sie anders schneiden"
     }
    ],
-   "naechster": "Devils' Crest",
+   "naechster": "A Wild Last Boss Appeared! Staffel 2 (A Wild Last Boss Appeared! Season 2)",
    "bekannt": {
     "B0DGGZSKRM": 13,
     "B0FKZM9J6V": 25,
@@ -270,6 +180,7 @@
     "B0GXK7RJFW": 39,
     "B0CH8YTK4T": 12,
     "B0CHH61FPJ": 13,
+    "B0GRJ77R15": 13,
     "B0F5J5JTSL": 10,
     "B0CH9ZGF93": 13,
     "0O7N0W14A4OMCE7NS7M57PFOI1": 12,
@@ -375,9 +286,9 @@
   {
    "name": "Netflix",
    "plattform": "netflix",
-   "gemeldet": 786,
-   "gesamt": 925,
-   "offen": 139,
+   "gemeldet": 798,
+   "gesamt": 923,
+   "offen": 125,
    "ohneSeite": 13,
    "ziel": "https://www.netflix.com/title/81608820",
    "ziele": [
@@ -399,39 +310,8 @@
     {
      "url": "https://www.netflix.com/title/81663323",
      "titel": "Blue Box",
-     "seit": "2026-11-15",
      "staffeln": [
       2
-     ]
-    },
-    {
-     "url": "https://www.netflix.com/title/82031882",
-     "titel": "The Ramparts of Ice",
-     "seit": "2026-12-24",
-     "staffeln": [
-      2
-     ]
-    },
-    {
-     "url": "https://www.netflix.com/title/80107103",
-     "titel": "One Piece",
-     "seit": "2026-09-30",
-     "staffeln": [
-      1,
-      2,
-      3,
-      4,
-      38,
-      39,
-      40
-     ]
-    },
-    {
-     "url": "https://www.netflix.com/title/81054853",
-     "titel": "Cyberpunk: Edgerunners",
-     "seit": "2026-11-07",
-     "staffeln": [
-      1
      ]
     },
     {
@@ -447,14 +327,6 @@
      "url": "https://www.netflix.com/title/82036361",
      "titel": "My Hero Academia: Vigilantes",
      "seit": "2026-10-31",
-     "staffeln": [
-      1
-     ]
-    },
-    {
-     "url": "https://www.netflix.com/title/82719204",
-     "titel": "Das Band der Unterwelt",
-     "seit": "2026-12-24",
      "staffeln": [
       1
      ]
@@ -505,16 +377,6 @@
      "url": "https://www.netflix.com/title/81717895",
      "titel": "The Quintessential Quintuplets Movie",
      "seit": "2026-10-21"
-    },
-    {
-     "url": "https://www.netflix.com/title/70302573",
-     "titel": "Sword Art Online",
-     "seit": "2026-12-18",
-     "staffeln": [
-      3,
-      4,
-      5
-     ]
     },
     {
      "url": "https://www.netflix.com/title/80175351",
@@ -923,14 +785,6 @@
      ]
     },
     {
-     "url": "https://www.netflix.com/title/81171925",
-     "titel": "Ranma 1/2 (2024)",
-     "seit": "2026-12-24",
-     "staffeln": [
-      3
-     ]
-    },
-    {
      "url": "https://www.netflix.com/title/81516765",
      "titel": "Karmas Welt",
      "staffeln": [
@@ -1034,7 +888,7 @@
     "81991687": 25,
     "82647303": 12,
     "82662122": 12,
-    "82719204": 23,
+    "82719204": 24,
     "82723106": 1,
     "82757009": 12,
     "82760630": 11
@@ -1194,10 +1048,10 @@
    "name": "Suchadressen",
    "plattform": "suchadressen",
    "gemeldet": 0,
-   "gesamt": 3,
-   "offen": 3,
+   "gesamt": 2,
+   "offen": 2,
    "titel": 0,
-   "ohneSeite": 3,
+   "ohneSeite": 2,
    "ziel": "https://crunchyroll.com",
    "ziele": [
     {
@@ -1207,15 +1061,11 @@
     {
      "url": "https://www.amazon.de/s?k=Heidi%2C%20Girl%20of%20the%20Alps&i=instant-video",
      "titel": "Heidi"
-    },
-    {
-     "url": "https://www.amazon.de/s?k=Motto%20To%20Love-Ru%3A%20Trouble&i=instant-video",
-     "titel": "Motto To Love-Ru: Trouble"
     }
    ],
    "naechster": "Magical Buffs: The Support Caster Is Stronger Than He Realized!",
    "hinweis": "Suchadressen ohne Titelseite: den richtigen Treffer beim Anbieter heraussuchen",
-   "ungeklaert": 11
+   "ungeklaert": 12
   }
  ]
 }

@@ -9,6 +9,7 @@ import { animeFilmIndex, type AnimeFilme } from '../lib/animationsfilm-zwilling.
 import { FILM_DATEI, type FilmRoh } from '../lib/animationsfilm-roh.ts'
 import { plattformVon, tonAnbieterNamen } from '../lib/cartoons.ts'
 import { loadDubChecks, type DubCheck } from '../lib/dub-confirmed.ts'
+import { mitHandvorrang } from '../lib/tmdb-von-hand.ts'
 import { log, readJson, slugify, warn, writeJson } from '../lib/util.ts'
 import { filmTextGruppe, FILM_TEXT_GRUPPEN } from '../../shared/film-kennung.ts'
 import { cartoonMitSynchroBeleg } from '../../shared/teilen.ts'
@@ -152,7 +153,7 @@ export function schreibeAnimationsfilme(anime: Title[]): Release[] {
     return []
   }
   const ohneSynchro = readJson<Title[]>(`${OUT}/ohne-synchro.json`, [])
-  const index = animeFilmIndex([...anime, ...ohneSynchro], readJson('data/tmdb-titles.json', {}))
+  const index = animeFilmIndex([...anime, ...ohneSynchro], mitHandvorrang(readJson('data/tmdb-titles.json', {})))
   const { titel, filme } = baueFilmTitel(roh, index, loadDubChecks(), todayIso())
   const releases = filmKinoReleases(filme)
   vergibSeiten(titel, new Set(releases.map((r) => r.titleId)))

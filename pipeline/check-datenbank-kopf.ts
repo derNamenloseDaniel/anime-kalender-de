@@ -247,7 +247,7 @@ console.log('\nVerdrahtung')
   pruefe('der Abbruch hängt an der Prüfung der Kopfdatei gegen die Liste', inner.find((a) => a.name === 'brichAbBeiWiderspruch')?.args[0] === 'pruefeDatenbankKopf(kopf, liste, releases, gesamt, heute, morgen)')
   pruefe('der Schritt rechnet den Folgetag mit derselben Liste und gibt ihn in die Datei', schritt.includes('const morgen = vorgabeListe(kacheln, cartoons, kern, releases, addDays(heute, 1))') && schritt.includes('baueDatenbankKopf(liste, releases, gesamt, heute, DB_SEITE, morgen)'))
   pruefe('geschrieben wird die Kopfdatei, nicht die Kachel-Datei', inner.find((a) => a.name === 'writeJson')?.args[1] === 'kopf')
-  pruefe('der Schritt liest Kachel-Datei, Cartoons, Kern und Releases und schreibt die Kopfdatei', ['${OUT}/${DB_KACHEL_DATEI}.json', '${OUT}/cartoons.json', '${OUT}/titles-core.json', '${OUT}/releases.json', '${OUT}/${DB_KOPF_DATEI}.json'].every((s) => schritt.includes(s)))
+  pruefe('der Schritt liest Kachel-Datei, Cartoons, Kern und Releases und schreibt die Kopfdatei', ['${OUT}/${DB_KACHEL_DATEI}.json', 'const cartoons = liesWestliche()', '${OUT}/titles-core.json', '${OUT}/releases.json', '${OUT}/${DB_KOPF_DATEI}.json'].every((s) => schritt.includes(s)))
   pruefe('der Bau rechnet mit dem Tag aus shared/time.ts (Berliner Tag)', schritt.includes('const heute = todayIso()'))
   const ak = (n: number) => n + 1000
   const aus = uebersetzeDatei(`${DB_KOPF_DATEI}.json`, kopf, ak) as typeof kopf

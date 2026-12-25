@@ -47,16 +47,21 @@ export function detailUrteil(summen, grenze = GRENZE_DETAIL) {
   return { max, ok: summen.length > 0 && max < grenze }
 }
 
+/** Dateiname einer Adresse; bei Skript-Paketen ohne die 8 Zeichen Prüfsumme des Baus (`MonthView-CB7q9C-T.js` → `MonthView.js`). */
+export function dateiName(url) {
+  return (new URL(url).pathname.split('/').pop() ?? '').replace(/-[\w-]{8}(?=\.js$)/, '')
+}
+
 /** Zählt die letzten Dateien ab; `alle` erfüllt sich, wenn jede da war. */
 export function dateiZaehler(namen = LETZTE_DATEIEN) {
   const offen = new Set(namen)
   let fertig
   const alle = new Promise((f) => (fertig = f))
   const da = (url) => {
-    offen.delete(new URL(url).pathname.split('/').pop() ?? '')
+    offen.delete(dateiName(url))
     if (offen.size === 0) fertig()
   }
-  return { da, alle, voll: () => offen.size === 0 }
+  return { da, alle, voll: () => offen.size === 0, fehlt: () => [...offen] }
 }
 
 /** Ein Lauf in frischem Kontext: liefert { cls, eintraege, voll } (voll: alle letzten Dateien wurden abgerufen). */

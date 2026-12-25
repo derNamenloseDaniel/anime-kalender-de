@@ -6,6 +6,7 @@ import { angebotsWort } from '../../shared/im-angebot.ts'
 import { formatDate, weekdayName } from '../../shared/time.ts'
 import { zeitMitMarke } from '../../shared/zeit-text.ts'
 import { digestBetreff, neuBloecke, digestFuss } from './digest-kopf.ts'
+import { SPRACHE_MARKE } from '../../shared/ics.ts'
 import { sorteVon, SORTEN, wichtigkeit, type Sorte } from './mail-sorten.ts'
 import { messText, messZelle, type Messwerte } from './monitor-statistik.ts'
 import {
@@ -229,7 +230,7 @@ function textSections(ctx: RowContext, events: ReleaseEvent[]): string {
             return (
               `  - ${ev.name}${ev.episode && !ev.sichtung ? ` (Folge ${ev.episode})` : ''}${
                 ev.time ? ` — ${zeitMitMarke(ev, 'ca. ')} Uhr` : ev.releaseType === 'disc' ? ' — im Handel' : ''
-              }, ${anbieterName(ev.platform, ev.sender)}${ev.kostenlos ? ' — heute kostenlos' : ''}\n` +
+              }, ${anbieterName(ev.platform, ev.sender)}${ev.kostenlos ? ' — heute kostenlos' : ''}${ev.sprache ? ` — ${SPRACHE_MARKE[ev.sprache]}` : ''}\n` +
               `    Kalender: ${calendarUrl(ctx, ev)}` +
               (watch ? `\n    ${ev.releaseType === 'disc' ? 'Kaufen' : 'Ansehen'}: ${watch}` : '')
             )

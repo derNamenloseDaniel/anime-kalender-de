@@ -112,7 +112,7 @@ try {
   assert.doesNotMatch(zweit.text, /check:logic/)
 
   // Der Cache des Repos hat Vorrang vor dem Ersatz; der Bau bricht erst morgen ab, dahinter läuft an dem Tag nichts mehr
-  schreibe(join('data', 'cache', 'repo.json'), '{}')
+  schreibe(path.join('data', 'cache', 'repo.json'), '{}')
   bau("if (tage >= 1) { console.error('✖ Titel 900004: Bau rot'); process.exit(1) }")
   git('commit', '-qam', 'Bau bricht morgen')
   rmSync(ablage, { recursive: true })

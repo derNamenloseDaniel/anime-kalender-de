@@ -172,11 +172,14 @@ export function verlagAlsDienst(verlag: string): string | undefined {
   return undefined
 }
 
-/** Liegt aniSearchs Angabe vor dem eigenen Start? Mit Tag ab 14 Tagen Abstand (näher dran: OmU-Simulcast desselben Starts), nur mit Jahr ab dem Vorjahr. */
+/**
+ * Liegt aniSearchs Angabe vor dem eigenen Start? Mit Tag ab 14 Tagen Abstand (näher dran: OmU-Simulcast desselben Starts), nur mit Jahreszahlen
+ * („1986“, „1998 - 2000“) ab dem Vorjahr. Monatsangaben („11.2014 - 08.04.2015“) zählen nicht: so führt aniSearch Viewsters Simulcasts mit Untertiteln.
+ */
 function liegtVorher(termin: AnisearchTermin, eigenerStart: string): boolean {
   if (termin.start) return Date.parse(eigenerStart) - Date.parse(termin.start) >= 14 * 864e5
-  const jahre = [...(termin.zeitraum ?? '').matchAll(/\d{4}/g)].map((m) => Number(m[0]))
-  return jahre.length > 0 && Math.max(...jahre) < Number(eigenerStart.slice(0, 4))
+  const letztesJahr = /^(?:\d{4}\s*-\s*)?(\d{4})$/.exec(termin.zeitraum ?? '')?.[1]
+  return letztesJahr !== undefined && letztesJahr < eigenerStart.slice(0, 4)
 }
 
 /**

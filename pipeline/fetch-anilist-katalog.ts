@@ -113,9 +113,8 @@ async function main(): Promise<void> {
   let abfragen = 0
 
   for (let jahr = plan.ersteJahr; jahr <= bisJahr; jahr++) {
-    // Das laufende und die kommenden Jahre nie als „fertig" abhaken — dort
-    // kommen laufend Titel dazu.
-    const dauerhaftFertig = jahr < new Date().getFullYear()
+    // Das laufende, die kommenden und das vergangene Jahr nie als „fertig" abhaken (`fertigBis`).
+    const dauerhaftFertig = jahr <= plan.fertigBis
     if (dauerhaftFertig && fertig.has(jahr)) continue
 
     let seite = 1

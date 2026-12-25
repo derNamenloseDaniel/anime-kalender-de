@@ -22,6 +22,11 @@ export interface KatalogPlan {
   nachlaufSeiten: number
   /** Fertige Jahre, die der Lauf als erledigt kennt. */
   fertig: number[]
+  /**
+   * Letzter Jahrgang, den der Lauf danach als fertig abhakt: das vorletzte Jahr. Serien aus dem Herbst laufen über Neujahr; hakte der erste Wochenlauf im
+   * Januar das Vorjahr ab (bis 25.12.2026 die Regel, fällig am 04.01.2027), bliebe ihr Stand für immer „läuft“ und ein verschobener Start ungelesen.
+   */
+  fertigBis: number
   /** Fingerabdruck, der in die Datei geschrieben wird. */
   relFassung: string | undefined
 }
@@ -35,6 +40,7 @@ export function planeKatalogLauf(args: {
   frischSeiten: number
 }): KatalogPlan {
   const { vorhanden, frischGewuenscht, relFassung, jahr, abJahr, frischSeiten } = args
+  const fertigBis = jahr - 2
   const veraltet = Boolean(vorhanden) && vorhanden?.relFassung !== relFassung
   if (frischGewuenscht) {
     return {
@@ -44,6 +50,7 @@ export function planeKatalogLauf(args: {
       ersteJahr: jahr,
       nachlaufSeiten: frischSeiten,
       fertig: vorhanden?.fertigeJahre ?? [],
+      fertigBis,
       relFassung: vorhanden?.relFassung,
     }
   }
@@ -54,6 +61,7 @@ export function planeKatalogLauf(args: {
     ersteJahr: abJahr,
     nachlaufSeiten: 100,
     fertig: veraltet ? [] : (vorhanden?.fertigeJahre ?? []),
+    fertigBis,
     relFassung,
   }
 }

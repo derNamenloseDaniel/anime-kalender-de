@@ -8644,6 +8644,7 @@ pruefe('TV-Beleg springt zur Stunde der Sendung (Boruto, ProSieben MAXX)', tvdeS
   const wochenAlt = planeKatalogLauf({ ...katalogArgs, vorhanden: altStand, frischGewuenscht: false })
   pruefe('Katalog: --frisch bei anderem Fingerabdruck startet im laufenden Jahr, nicht im Volllauf, und lässt Fingerabdruck und fertige Jahre unangetastet', frischAlt.frisch && frischAlt.ersteJahr === 2026 && frischAlt.nachlaufSeiten === 10 && frischAlt.relFassung === 'alt' && frischAlt.fertig.join() === '1907,1908', frischAlt)
   pruefe('Katalog: der Wochenlauf bei anderem Fingerabdruck holt alles neu und setzt den neuen Fingerabdruck', !wochenAlt.frisch && wochenAlt.ersteJahr === 1907 && wochenAlt.fertig.length === 0 && wochenAlt.relFassung === 'neu', wochenAlt)
+  pruefe('Katalog: das Vorjahr wird nie abgehakt, das vorletzte schon (Wochenlauf am 04.01.2027: 2026 bleibt offen, 2025 fertig)', [frischAlt, wochenAlt].every((p) => p.fertigBis === 2024) && planeKatalogLauf({ ...katalogArgs, jahr: 2027, vorhanden: altStand, frischGewuenscht: false }).fertigBis === 2025)
   pruefe('Katalog: --frisch ohne vorhandenen Katalog tut nichts', planeKatalogLauf({ ...katalogArgs, vorhanden: undefined, frischGewuenscht: true }).ueberspringen)
 }
 console.log(verletzt.length ? `\n${verletzt.length} Zusicherung(en) verletzt:\n${verletzt.map((n) => `  ✖ ${n}`).join('\n')}` : '\nAlle Zusicherungen halten.')

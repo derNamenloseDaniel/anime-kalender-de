@@ -52,5 +52,7 @@ assert.deepEqual(tabelle('15.01.', '26.02.'), ['2027-01-15→2027-02-26'], 'beid
 assert.deepEqual(tabelle('15.08.', '20.11.'), ['2027-08-15→2027-11-20'], 'weit voraus bleibt im Jahr')
 assert.deepEqual(tabelle('11.12.', '18.12.', '2026-12-19'), ['2026-12-11→2026-12-18'], 'Dezember-Artikel unverändert')
 assert.deepEqual(tabelle('18.12.', '15.01.', '2026-12-19'), ['2026-12-18→2027-01-15'], 'Dezember-Artikel nennt den Januar')
+assert.deepEqual(tabelle('30.06.', '14.08.', '2026-12-19'), ['2026-06-30→2026-08-14'], 'ein halbes Jahr zurück ist vergangen')
+assert.deepEqual(tabelle('15.06.', '14.08.', '2026-12-31'), ['2027-06-15→2027-08-14'], 'mehr als ein halbes Jahr zurück ist das Folgejahr')
 
 console.log('check-jahr-ohne-angabe: alle Fälle grün')

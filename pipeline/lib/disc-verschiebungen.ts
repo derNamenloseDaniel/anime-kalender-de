@@ -53,7 +53,7 @@ function klartext(html: string): string {
 function tagZuIso(ddmm: string, am: string, spielraum: number): string | undefined {
   const m = /^(\d\d)\.(\d\d)\.$/.exec(ddmm)
   if (!m) return undefined
-  const jahr = Math.min(Number(am.slice(0, 4)), jahrOhneAngabe(Number(m[2]), am))
+  const jahr = jahrOhneAngabe(Number(m[2]), am)
   const iso = `${jahr}-${m[2]}-${m[1]}`
   const tag = iso < addDays(am, -spielraum) ? `${jahr + 1}${iso.slice(4)}` : iso
   /* Erst nach dem Jahreswechsel prüfen: Ein 29.02. gilt im Folgejahr oder gar nicht. */

@@ -2,7 +2,7 @@
 
 **Warum es zählt:** `loadAllTitles` legt den Kern über den vollen Bestand (`Object.assign(t, existing)`), und das Panel eines Kerntitels lädt den vollen Bestand gar nicht (`useTitelNachladen`). Der Kern entsteht früh (`13-2-auslieferung.ts`), spätere Schritte schreiben weiter an `titles.json`: Weg aus TMDB und MOTN, `angebotSeit`, `ankuendigung.erwartet`, `sperre`, Netflix-Adressen.
 
-**Gemessen** an zwölf Ständen vom 08.08. bis 24.12.2026 (1.135 Commits am Kern, etwa jeder 94.): `streams` an 7 und 14 Titeln (25.08., 07.09.), `angebotSeit` an 6 bis 13 (Oktober, November), `ankuendigung` an 1 bis 2 (27.09., Dezember). Am 24.12.2026 wichen von 791 Kernzeilen zwei ab (204650, 220622: `ankuendigung.erwartet`).
+**Gemessen** an 13 Ständen vom 08.08. bis 24.12.2026 (1.135 Commits am Kern, etwa jeder 94.): `streams` an 7 und 14 Titeln (25.08., 07.09.), `angebotSeit` an 6 bis 13 (Oktober, November), `ankuendigung` an 1 bis 2 (27.09., Dezember). Am 24.12.2026 wichen von 791 Kernzeilen zwei ab (204650, 220622: `ankuendigung.erwartet`).
 
 **Bau:** `pipeline/bau/13-5-kern-gleich.ts`.
 - `gleicheKernAn()` übernimmt jede abweichende Kernzeile ganz aus `titles.json` bzw. `cartoons.json` (vorher zwei Schritte für je ein Feld).

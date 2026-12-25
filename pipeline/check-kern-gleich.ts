@@ -51,6 +51,9 @@ console.log('\nMeldung:')
   const lang = (letzter: boolean) => [weg(1, true), weg(2, true), weg(3, true), weg(4, letzter), ...[5, 6, 7, 8].map((n) => weg(n, true))]
   const [zeile] = kernAbweichungen([titel(900401, { streams: lang(false) })], [titel(900401, { streams: lang(true) })])
   pruefe('lange Werte: beide Seiten beginnen kurz vor dem Unterschied und sind gekürzt', zeile === 'Titel 900401: Feld „streams“ in titles-core.json weicht vom Bestand ab: …"https://www.example.org/serie-4","dub":false},{"platform":"crunchyroll","url":"https://www.example.org/serie-5","dub":true},{"platform":"crunchyroll","url":"ht… statt …"https://www.example.org/serie-4","dub":true},{"platform":"crunchyroll","url":"https://www.example.org/serie-5","dub":true},{"platform":"crunchyroll","url":"htt…', zeile)
+  /* Mit Anführungszeichen genau 160 Zeichen: passt noch ganz hin, ein Zeichen mehr wird gekürzt. */
+  const mitLaenge = (n: number) => kernAbweichungen([titel(900401, { note: 'a'.repeat(n) })], [titel(900401, { note: 'b' })])[0]
+  pruefe('ein Wert mit 160 Zeichen steht ganz da, mit 161 gekürzt', mitLaenge(158)!.includes(`ab: "${'a'.repeat(158)}" statt "b"`) && mitLaenge(159)!.includes(`ab: "${'a'.repeat(159)}… statt "b"`), [mitLaenge(158), mitLaenge(159)])
   pruefe('Fehlerzeile trägt genau eine Titelkennung (Marke zum Zurückhalten)', titelDesFehlers(zeile!, new Map(), () => true) === 900401)
 
   const viele = (n: number, score: number) => Array.from({ length: n }, (_, i) => titel(900500 + i, { score }))

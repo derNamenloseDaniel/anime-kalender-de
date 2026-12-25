@@ -264,12 +264,14 @@ function schluss() {
       /const ziel = welt\.meldeZiel\(reihe, f\)/.test(randModul) &&
       /staffel: ziel\.staffel,[\s\S]*titelId: ziel\.titelId/.test(randModul),
   )
-  const zielCode = ['netflixSeqFuerGruppe', 'meldeZiel'].map(schneide).join('\n\n')
+  const zielCode = staffelLeser + readFileSync(resolve(__dirname, 'netflix-staffel-sicher.js'), 'utf8') + '\n' + schneide('zielKontext') + schneide('meldeZiel') + schneide('folgenJeStaffel')
   function ziel({ eigene, staffelnPlayer = null, gespeichert = undefined, folge }) {
     const kontext = {
       offeneTitel: { 1: { staffeln: eigene } },
       anbieterStaffeln: gespeichert ? { 1: gespeichert } : {},
       stand: { staffeln: staffelnPlayer },
+      MELDUNGEN: new Map(),
+      letztesMenue: null,
       DURCHLAUF: { alleFolgen: [11, 12, 13].map((v) => ({ videoId: v, seasonId: 'S1' })).concat([21, 22].map((v) => ({ videoId: v, seasonId: 'S2' }))) },
       folge,
       ergebnis: null,

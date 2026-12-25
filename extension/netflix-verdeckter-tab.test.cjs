@@ -109,7 +109,10 @@ async function zweiStaffeln() {
   const eins = folgen(3, 900200, '1')
   const zwei = folgen(4, 900300, '2')
   const ton = { ...tonFuer(eins, 3), ...tonFuer(zwei, 0) }
-  const menue = { kopf: 'Alle Folgen anzeigen', eintraege: ['Staffel 1 (3 Folgen)', 'Staffel 2 (4 Folgen)', 'Alle Folgen anzeigen'] }
+  const titel = (liste, s) => liste.map((f) => Object.assign(f, { titel: `Teil ${s}, ${f.titel}` }).titel)
+  const [t1, t2] = [titel(eins, 1), titel(zwei, 2)]
+  const eintraege = ['Staffel 1 (3 Folgen)', 'Staffel 2 (4 Folgen)', 'Alle Folgen anzeigen']
+  const menue = { kopf: 'Alle Folgen anzeigen', eintraege, sichtbar: { [eintraege[0]]: t1, [eintraege[1]]: t2, [eintraege[2]]: [...t1, ...t2] } }
   const w = await handlauf({ liste: [...eins, ...zwei], ton, zahlen: [3, 4], menue, beiFolge: (f, welt) => f === '900203' && welt.verdecken(true) })
   pruefe('zwei Staffeln, verdeckt in der ersten: beide richtig gemeldet', gleich(urteile(w), soll(ton)), urteile(w))
 }

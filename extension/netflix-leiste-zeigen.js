@@ -115,6 +115,14 @@ with (globalThis.AK_LEISTE_WELT) {
     DURCHLAUF.knopf.classList.remove('ak-fertig')
   }
 
+  /** Solange die Staffel bestimmt wird oder nicht bestimmbar war, sagt der Knopf es statt seiner Beschriftung. */
+  function staffelHinweisZeigen() {
+    const unklar = akNetflixStaffelUnklar(DURCHLAUF, gemeinteReihe())
+    if (!DURCHLAUF.lernt && !unklar) return
+    DURCHLAUF.knopf.textContent = DURCHLAUF.lernt ? 'Staffel wird bestimmt …' : `⚠ ${unklar}`
+    if (unklar) DURCHLAUF.knopf.title = 'Netflix nennt hier keine Staffel, die sicher zu diesen Folgen gehört.\nErst die Staffel im Menü wählen, dann noch einmal klicken.'
+  }
+
   /*
     **In „Alle Folgen anzeigen" spricht der Knopf für alle Staffeln** (Daniel, 24.09.2026, mit
     Bild: „befindet man sich auf alle folgen anzeigen muss das button label was anderes zeigen … das
@@ -133,6 +141,7 @@ with (globalThis.AK_LEISTE_WELT) {
       : `${fertig.title}\n↻ alle gibt ihn frei.`
     DURCHLAUF.knopf.disabled = !offen
     DURCHLAUF.knopf.classList.toggle('ak-fertig', !offen)
+    staffelHinweisZeigen()
   }
 
   /** Der Knopf nach vollständiger Meldung (aus `durchlaufKnopfZeigen` herausgelöst). */
@@ -394,6 +403,7 @@ with (globalThis.AK_LEISTE_WELT) {
         : '') +
       '\nUmschalt+Klick: prüft alle offenen Folgen statt nur der genannten.' +
       '\nDer Knopf „↻ alle" daneben prüft auch schon gemeldete Folgen noch einmal.'
+    staffelHinweisZeigen()
   }
 
   globalThis.AK_LEISTE = {

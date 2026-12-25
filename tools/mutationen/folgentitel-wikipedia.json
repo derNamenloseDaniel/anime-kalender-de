@@ -1,6 +1,13 @@
 [
   { "name": "Kontrolle unmutiert", "aenderungen": [] },
   {
+    "name": "Doppelter Titel wird gesetzt (alter Stand)",
+    "datei": "pipeline/bau/folgentitel-wikipedia.ts",
+    "suche": "w && !vorhanden.has(vergleichsform(w.dt)) ? w : undefined",
+    "ersetze": "w",
+    "tests": ["npx tsx pipeline/check-folgentitel-wikipedia.ts"]
+  },
+  {
     "name": "Bau: Wikipedia-Titel nicht angeschlossen (alter Stand)",
     "datei": "pipeline/bau/folgen-dateien.ts",
     "suche": "const { folgen: f, ergaenzt } = mitWikiTiteln(fremd, wikiFolgen, t.episodes, heute)",

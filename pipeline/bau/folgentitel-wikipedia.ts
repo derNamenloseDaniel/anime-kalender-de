@@ -5,7 +5,8 @@
  *
  * Gilt nur mit Gegenprobe: Mindestens drei schon vorhandene deutsche Titel stimmen an derselben Nummer überein, und
  * Abweichungen bleiben die Ausnahme. Gezählt wird nur, was in Deutschland gelaufen ist (`ead` bis heute). Ein vorhandener
- * Titel bleibt. Die Nummern kommen schon versatzbereinigt an (`folgen-wiki-versatz.ts`).
+ * Titel bleibt, und ein Titel, den unsere Liste schon an anderer Nummer führt, wird nicht ein zweites Mal gesetzt (Pokémon 527:
+ * „Revanche in Dukatia City“ steht bei uns unter 160, in der Liste unter 161). Die Nummern kommen schon versatzbereinigt an (`folgen-wiki-versatz.ts`).
  */
 import { vergleichsform } from './folgentitel-englisch.ts'
 import { istPlatzhalter } from './folgentitel-zeilen.ts'
@@ -36,15 +37,20 @@ export function mitWikiTiteln<T extends Folge>(f: T[] | undefined, wiki: WikiFol
   if (!f?.length || !wiki?.length) return { folgen: f, ergaenzt: false }
   const je = gelaufene(wiki, heute)
   if (!nummernBelegt(f, je)) return { folgen: f, ergaenzt: false }
+  const vorhanden = new Set(f.flatMap((x) => (x.de ? [vergleichsform(x.de)] : [])))
+  const neuer = (nr: number) => {
+    const w = je.get(nr)
+    return w && !vorhanden.has(vergleichsform(w.dt)) ? w : undefined
+  }
   let ergaenzt = false
   const folgen = f.map((x) => {
-    const w = je.get(x.nr)
+    const w = neuer(x.nr)
     if (x.de || !w) return x
     ergaenzt = true
     return { ...x, de: w.dt }
   })
   for (let nr = Math.max(...f.map((x) => x.nr)) + 1; nr <= (folgenzahl ?? 0); nr++) {
-    const w = je.get(nr)
+    const w = neuer(nr)
     if (!w) break
     ergaenzt = true
     folgen.push({ nr, de: w.dt, datum: w.ead } as T)

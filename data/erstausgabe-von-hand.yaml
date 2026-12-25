@@ -1556,3 +1556,11 @@
   publisher: 'WAKANIM'
   sources:
     - https://www.anime2you.de/news/496375/dungeon-of-black-company-auf-deutsch/
+
+# Das letzte Einhorn (Abruf 25.12.2026) — Wikipedia, „Das letzte Einhorn (Zeichentrickfilm)“: „Erstaufführung in Deutschland war der 21. Oktober 1983.“
+# Synchronisation: Berliner Synchron, Dialogregie Joachim Kunzendorf. Eigener Titel (data/eigene-titel.yaml, nr 4), aniSearch führt ihn nicht.
+- anilistId: 5000004
+  title: 'Das letzte Einhorn'
+  von: '1983-10-21'
+  sources:
+    - https://de.wikipedia.org/wiki/Das_letzte_Einhorn_(Zeichentrickfilm)

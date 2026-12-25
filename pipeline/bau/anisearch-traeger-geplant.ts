@@ -28,7 +28,7 @@ const meldung = (geholt: number[], ausgelassen: number[]): string =>
  * AniList 199112 lag nur im Katalog hinter dem Toggle, `ergaenzeAnisearchTitel` legte eine zweite Zeile 10020905 an: MAL-Dublette im Bestandsbau).
  * Trägt eine Seite `p` und liegt ihr Träger-AniList-Titel (Zuordnung über `anisearchId`) nur im Katalog, kommt der AniList-Titel in den Bestand;
  * die Seite hat dann einen Träger und bekommt keine eigene Kennung. Die Marke `p` selbst belegt die Ankündigung (`deutschMarke`). Ausgenommen:
- * ein Handurteil „keine Synchro“ (`data/ohne-synchro-von-hand.yaml`). Marke `-`, `d` und `c` ändern nichts. Muss vor `ergaenzeAnisearchTitel` laufen.
+ * ein Handurteil „keine Synchro“ (`data/ohne-synchro-von-hand.yaml`). Marke `-` ändert nichts, `d` und `c` holt `holeVertonteAusKatalog`. Muss vor `ergaenzeAnisearchTitel` laufen.
  * @returns die geholten AniList-Kennungen
  */
 export function holeTraegerGeplanterSynchro(titles: Map<number, Title>, jpStart: Map<number, string>, jpStartAnzeige: Map<number, string>, q: Quellen = ausDateien()): number[] {

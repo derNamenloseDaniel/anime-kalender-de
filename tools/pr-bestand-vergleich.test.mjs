@@ -385,6 +385,10 @@ try {
   assert.equal(e.status, 1, e.aus)
   assert.deepEqual(wahl(e.aus).map((t) => [t.titleId, t.adressen, t.namen]), [[-5, { 'https://a.example/5': 0 }, ['Fünf']], [77, { 'https://a.example/77': 0, 'https://b.example/77': 1 }, ['Sieben']]])
   assert.match(e.aus, /::error::.*verletzt sind: pruef\/b\.mjs, pruef\/c\.mjs\n/)
+  // Titel hinter dem Toggle stehen nur in ohne-synchro.json: auch sie mit Namen und aniSearch-Seite samt der Zeile daneben (PR 8107).
+  schreibe('public/data/ohne-synchro.json', JSON.stringify([{ id: 87, titleRomaji: 'Sieben alt', anisearchId: 7 }, { id: 88, titleRomaji: 'Acht', anisearchId: 8 }, { id: 10_000_008, titleRomaji: 'Acht Zeile' }]))
+  e = fall({ prRot: ['pruef/b.mjs@88'] })
+  assert.deepEqual(wahl(e.aus).map((t) => [t.titleId, t.namen, t.seite]), [[88, ['Acht'], { id: 8, titel: [88, 10_000_008] }]], e.aus)
   // Mehr als drei Titel oder gar keine Kennung: niemand wird genannt.
   e = fall({ prRot: ['pruef/b.mjs@-5', 'pruef/b.mjs@-6', 'pruef/b.mjs@-7', 'pruef/b.mjs@-8'] })
   assert.deepEqual([e.status, wahl(e.aus)], [1, []], e.aus)

@@ -33,8 +33,8 @@ const eintrag = (...zahlen) => ({ titel: 'Prüftitel', asId: 1, staffeln: zahlen
 const tonFuer = (liste, deutsch) => Object.fromEntries(liste.map((f, i) => [f.videoId, i < deutsch ? DE : JA]))
 
 /** Klickt „N Folgen prüfen" und fährt bis zum Ende; `beiFolge('Klick')` läuft gleich danach, `beiFolge(kennung)`, sobald der Stand die Tonspur dieser Folge trägt. */
-async function handlauf({ liste, ton, beiFolge = () => {}, zahlen = [liste.length], menue = null }) {
-  const w = await zweiWelten({ reihe: REIHE, titel: eintrag(...zahlen), ton, menue })
+async function handlauf({ liste, ton, beiFolge = () => {}, zahlen = [liste.length], menue = null, umleitung }) {
+  const w = await zweiWelten({ reihe: REIHE, titel: eintrag(...zahlen), ton, menue, umleitung })
   w.run(`DURCHLAUF.alleFolgen = ${JSON.stringify(liste)}; DURCHLAUF.folgen = ${JSON.stringify(liste)}; DURCHLAUF.listeFuer = '${REIHE}'`)
   w.ende = null
   w.run('durchlaufKnopfKlick({ shiftKey: false })')
@@ -96,6 +96,14 @@ async function leserVerstummt({ liste, ton }) {
   }
 }
 
+/** 2b, zweiter Fall. Netflix öffnet statt Folge 3 (deutsch) die Folge 6 (nicht deutsch): deren Ton gehört nicht zu Folge 3. */
+async function andereFolge({ liste, ton }) {
+  const w = await handlauf({ liste, ton, umleitung: { '/watch/900103': '/watch/900106' } })
+  const falsch = urteile(w).filter((u) => !soll(ton).includes(u))
+  pruefe('Netflix öffnet eine andere Folge: ihr Ton wird nicht für die gewollte gemeldet', falsch.length === 0, falsch)
+  pruefe('Netflix öffnet eine andere Folge: die gewollte gilt als „ohne Tonspur“', w.run('DURCHLAUF.ohneSpur') === 1, w.run('DURCHLAUF.ohneSpur'))
+}
+
 /** 2c. „Alle Folgen anzeigen": zwei Staffeln nacheinander, verdeckt in der ersten; dazwischen darf der Leser nicht einschlafen. */
 async function zweiStaffeln() {
   const eins = folgen(3, 900200, '1')
@@ -151,6 +159,7 @@ async function alles() {
   await regel()
   const fall = await sechsFolgen()
   await leserVerstummt(fall)
+  await andereFolge(fall)
   await zweiStaffeln()
   await film()
   await ersparnis(fall)

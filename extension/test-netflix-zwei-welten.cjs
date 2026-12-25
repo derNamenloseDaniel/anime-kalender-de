@@ -147,10 +147,10 @@ const STILL = { ...console, ...Object.fromEntries(['log', 'info', 'warn', 'table
 
 /**
  * Baut die Seite. `reihe`: Kennung der Titelseite, `titel`: ihr Eintrag der Prüfliste, `ton`: `{ Kennung: ['de', 'ja'] }`,
- * `menue`: Staffelauswahl. Zurück kommt der Griff: `run` (Ausdruck in der Isolated World), `vergehen`, `verdecken`, `posts`
+ * `menue`: Staffelauswahl, `umleitung`: `{ '/watch/1': '/watch/2' }` (Netflix öffnet eine andere Folge). Zurück kommt der Griff: `run` (Ausdruck in der Isolated World), `vergehen`, `verdecken`, `posts`
  * (jede Meldung an den Worker), `gesendet` (Zeitpunkte der `ak-spuren`-Nachrichten), `leserStumm` (Nachrichten verschlucken).
  */
-async function zweiWelten({ reihe, titel, ton, menue = null }) {
+async function zweiWelten({ reihe, titel, ton, menue = null, umleitung = {} }) {
   const uhr = falscheUhr()
   const { umgebung } = baueUmgebung(`/title/${reihe}`)
   const ort = umgebung.location
@@ -188,7 +188,7 @@ async function zweiWelten({ reihe, titel, ton, menue = null }) {
   }
   umgebung.history = {
     pushState(_zustand, _titel, pfad) {
-      ort.pathname = pfad
+      ort.pathname = umleitung[pfad] ?? pfad
       ort.seit = uhr.jetzt()
     },
   }

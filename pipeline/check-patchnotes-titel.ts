@@ -3,11 +3,19 @@
  * geprüft werden nur die im PR neuen oder geänderten Einträge, gegen `titles.json` und `cartoons.json` der Basis des PR (per `git show`,
  * nie der gebaute Bestand im Arbeitsbaum). Vor dem Push nennt die Vorprüfung die Basis in `PATCHNOTES_BASIS` (tools/pr-vorpruefung-betroffen.mjs). Sonst laufen nur die Gegenproben.
  * Prüft nur Namen, die als englischer/Romaji-Name eines Titels erkennbar sind (keine Heuristik über beliebige Wörter).
+ *
+ * Dazu die Titel-Links aller Einträge (`lib/patchnotes-links.ts`), ebenfalls gegen die Titel der Basis: `check:logic` liest nie
+ * `public/data` (`tools/bestand-sperre.cjs`). Rot sind nur neue oder geänderte Einträge, der Rest warnt; ohne PR bleibt allein die
+ * Frage nach der eigenen Kennung (`data/kennungen.json`), als Warnung.
  */
 import { execFileSync } from 'node:child_process'
+import { readFileSync } from 'node:fs'
 import { ladeBasis } from '../tools/pr-basis.mjs'
+import { lesePatchnotesDateien } from './lib/patchnotes.ts'
+import { linkBefunde, linkEintrag, teileBefunde } from './lib/patchnotes-links.ts'
 import { abweichendeTitel, titelMeldungen, type TitelNamen } from './lib/patchnotes-titel.ts'
 import { basisTitel, geaenderteEintraege, type Git } from './lib/patchnotes-titel-pr.ts'
+import type { KennungsZeile } from './lib/ausgabe-kennung.ts'
 
 let fehler = 0
 function pruefe(name: string, ok: boolean, info: unknown = ''): void {
@@ -71,8 +79,14 @@ function gegenprobenAnzeigename(): void {
   pruefe('Gleicher Name bei zwei Titeln: die Meldung nennt den ersten', abweichendeTitel('Kuma Kuma Bear', doppelt).map((a) => a.angezeigt).join() === 'Erster')
 }
 
+/** Namen der Einträge des PR und alle Titel der Basis, auf die ein Link zeigen kann. */
+interface Basis {
+  neu: Set<string>
+  titel: TitelNamen[]
+}
+
 /** Die im PR neuen oder geänderten Einträge gegen die Titel der Basis; die Basis kommt aus dem Ereignis der Action und wird bei Bedarf nachgeladen. */
-function pruefeGegenBasis(): void {
+function pruefeGegenBasis(): Basis {
   const git: Git = (...args) => execFileSync('git', args, { encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] })
   const basis = process.env.PATCHNOTES_BASIS || ladeBasis(git)
   const titel = basisTitel(basis, git)
@@ -80,14 +94,28 @@ function pruefeGegenBasis(): void {
   const eintraege = geaenderteEintraege(basis, git)
   const gefunden = titelMeldungen(eintraege, titel)
   pruefe(`Patch-Notes-Titel: ${eintraege.length} neue oder geänderte Einträge gegen ${titel.length} Titel der Basis ${basis.slice(0, 7)}`, gefunden.length === 0, gefunden)
+  const ohneSynchro = JSON.parse(git('show', `${basis}:public/data/ohne-synchro.json`)) as TitelNamen[]
+  return { neu: new Set(eintraege.map((e) => e.name)), titel: [...titel, ...ohneSynchro] }
+}
+
+/** Die Links aller Einträge; ohne Basis (kein PR) gibt es keine Titel und darum nur die Kennungsfrage. */
+function pruefeLinks(basis?: Basis): void {
+  const kennungen = (JSON.parse(readFileSync('data/kennungen.json', 'utf8')) as { titel: KennungsZeile[] }).titel
+  const eintraege = lesePatchnotesDateien().map((d) => linkEintrag(d.name, d.eintrag))
+  const alle = linkBefunde(eintraege, basis?.titel ?? [], kennungen)
+  const { rot, warnung } = teileBefunde(basis ? alle : alle.filter((b) => b.art === 'kennung'), basis?.neu ?? new Set())
+  for (const b of warnung) console.log(`⚠ WARNUNG Patch-Notes-Link: ${b.meldung}`)
+  pruefe(`Patch-Notes-Links: ${eintraege.filter((e) => e.link?.includes('t=')).length} Titel-Links, ${warnung.length} Warnungen`, rot.length === 0, rot.map((b) => b.meldung))
 }
 
 function main(): void {
   gegenproben()
   gegenprobenReihenUndKopf()
   gegenprobenAnzeigename()
-  if (process.env.PATCHNOTES_BASIS || process.env.GITHUB_EVENT_NAME === 'pull_request') pruefeGegenBasis()
+  let basis: Basis | undefined
+  if (process.env.PATCHNOTES_BASIS || process.env.GITHUB_EVENT_NAME === 'pull_request') basis = pruefeGegenBasis()
   else console.log('  – Patch-Notes-Titel: nur im PR-Ereignis gegen die Basis geprüft (hier nicht).')
+  pruefeLinks(basis)
   if (fehler > 0) process.exit(1)
 }
 

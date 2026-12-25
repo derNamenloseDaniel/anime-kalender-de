@@ -2,7 +2,7 @@
  * Test für tools/leistung-messen.mjs (Ladeleistung der Live-Seite, Desktop und gedrosseltes Handy): Das Werkzeug läuft als Kopie in einer
  * Wegwerf-Wurzel; einzige Ersetzung ist die Adresse (Live-Seite → Fixture-Datei unter file://), es gibt keinen Netzabruf.
  * Die Fixture zeichnet eine große Überschrift (LCP), zeigt nach 300 ms einen Termin (`.ak-oeffnen`) und rechnet bei 900 ms 8e7 Schritte in einem
- * langen Task (gemessen 126-152 ms am Desktop, Handy 483-642 ms; 3e7 lagen mit 52-59 ms an der 50-ms-Schwelle der langen Tasks und fielen auf schnellen Runnern darunter): erst die Wartezeit des Werkzeugs nach dem Termin fängt ihn ein.
+ * langen Task (gemessen 126-152 ms am Desktop, Handy 483-642 ms; 3e7 lagen mit 52-59 ms an der 50-ms-Schwelle der langen Tasks und fielen auf schnellen Runnern darunter): erst das Warten des Werkzeugs auf Ruhe nach dem Termin fängt ihn ein.
  * Soll: drei Zeilen: „Desktop: …“, „größte Antworten“, „Handy 4x CPU: …“ in dieser Reihenfolge, Zeit bis zum Termin ≥ 300 ms, LCP > 0, mindestens
  * ein langer Task von ≥ 25 ms, am Handy (4× CPU) mehr als doppelt so lang wie am Desktop; die Liste „größte Antworten“ nur beim Desktop. Ohne Playwright-Browser „übersprungen“ (browser-weiche).
  */
@@ -11,7 +11,7 @@ import { chromium } from 'playwright'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { browserDa } from './browser-weiche.mjs'
-import { messeLeistung } from './leistung-messen-urteil.mjs'
+import { messeLeistung, versucheText } from './leistung-messen-urteil.mjs'
 import { kopiere, laufe, raeumeAuf, schreibe, wegwerfWurzel } from './werkzeug-lauf-hilfe.mjs'
 
 if (!browserDa('leistung-messen.test', chromium)) process.exit()
@@ -37,12 +37,13 @@ try {
   // Ein ausgelasteter CI-Rechner kann den Desktop-Lauf strecken (Lauf 48874808383: Handy 227 ms gegen Desktop 277 ms). Nur der Zeitvergleich
   // und die Trace-Ereignisse (lange Tasks) werden bis zu dreimal wiederholt (Last verlängert nur, eine echte Drossel-Panne bleibt in jedem
   // Versuch rot); alle übrigen Prüfungen gelten für den gelungenen bzw. letzten Lauf.
-  // Ein Lauf ohne Trace-Ereignisse („lange Tasks 0“, Lauf 48932209752) zählt ebenfalls als Misserfolg (messeLeistung, Test: leistung-messen-urteil.test.mjs);
-  // die Zusicherung unten bleibt unverändert und wird nur rot, wenn in allen Versuchen etwas fehlt.
+  // Ein Lauf ohne lange Tasks zählt ebenfalls als Misserfolg (messeLeistung, Test: leistung-messen-urteil.test.mjs); fehlen sie in allen
+  // Versuchen, ist das rot (kein Messausfall: das Werkzeug holt die Einträge selbst ab). Bei Misserfolg stehen alle Versuche im Log.
   const gemessen = messeLeistung(() => lesen(laufe(skript, [], { cwd: wurzel, frist: 90_000 })))
   const { r, zeilen, desktop, antworten, handy } = gemessen.ergebnis
+  if (!gemessen.gelungen) console.log(versucheText(gemessen.alle))
   assert.equal(r.code, 0, r.aus)
-  if (gemessen.nichtMessbar) console.log(`::warning::leistung-messen.test: nicht messbar, kein Messwert oder gestreckter Desktop (Summe > 230 ms) in ${gemessen.alle.length} Versuchen (Last des Runners, kein Befund über die Seite)`)
+  if (gemessen.nichtMessbar) console.log(`::warning::leistung-messen.test: nicht messbar, gestreckter Desktop (Summe > 230 ms) in ${gemessen.alle.length} Versuchen (Last des Runners, kein Befund über die Seite)`)
   assert.equal(zeilen.length, 3, r.stdout)
   assert.ok(desktop && handy, r.stdout)
   assert.equal(desktop[1], 'Desktop')

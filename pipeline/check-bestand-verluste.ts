@@ -2,7 +2,7 @@
  * Zusicherung: **Jeder verlorene Weg bekommt genau eine Klasse, und ohne Beleg zu genau diesem Weg bleibt er rot** (24.12.2026).
  *
  * Anlass: Am 22.12.2026 meldete die Delta-Wache „joyn: 2 weniger“ bei 12 verlorenen Joyn-Wegen (12 andere kamen dazu), am 21.12. zog sie
- * fremde Protokolleinträge von K-On ab. Titel und Adressen der Fälle K-On, Grisaia, Joyn und Lodoss wörtlich aus diesen Bauten.
+ * einen fremden Protokolleintrag von K-On ab. Titel und Adressen der Fälle K-On, Grisaia, Joyn und Lodoss wörtlich aus diesen Bauten.
  * Je Klasse ein erklärter und ein knapp daneben liegender roter Fall; erklärte Klassen nennen Zahl und Weg.
  */
 import { derselbeWeg, staffelParameter, wegKern } from './lib/bestand-betroffen.ts'
@@ -43,7 +43,7 @@ console.log('Echte Verluste aus den Bauten bleiben rot')
 const kon = titel(5680, 'K-On!', weg('crunchyroll', `${CR}/de/series/GXJHM3N2E/k-on`))
 const extra = titel(6862, 'K-On! Extrafolge: Livemusik-Klub!', weg('crunchyroll', `${CR}/k-on/episode-14-807608?ssid=394401`))
 const kon2 = titel(7791, 'K-On!!', weg('crunchyroll', `${CR}/k-on`))
-/* Am 21.12. standen zwei Protokolleinträge anderer Titel desselben Anbieters neu in der Datei; sie zogen den K-On-Verlust auf die Hälfte. */
+/* Am 21.12. war das Crunchyroll-Protokoll um einen Eintrag gewachsen (681 auf 682), der zu keinem verlorenen Weg gehörte und trotzdem einen Verlust deckte. */
 const fremdesProtokoll: ProtokollEintrag[] = [900001, 900002].map((titleId) => ({ titleId, plattform: 'crunchyroll', url: `${CR}/series/G${titleId}`, grund: 'nicht mehr verfügbar', geprueftAm: '2026-12-21', entferntAm: '2026-12-21' }))
 const k = lauf([kon, extra, kon2], [titel(5680, 'K-On!'), titel(6862, 'K-On! Extrafolge: Livemusik-Klub!'), titel(7791, 'K-On!!')], { protokoll: fremdesProtokoll })
 erwarte('K-On 21.12.: drei Wege weg, fremde Einträge erklären nichts', k.rot, ['3 Titel ohne Synchro-Beleg', 'crunchyroll: 3 Synchro-Belege verloren'])

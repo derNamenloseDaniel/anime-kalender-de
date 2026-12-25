@@ -1,11 +1,11 @@
 {
-  "scrapedAt": "2026-12-25T11:02:09.234Z",
+  "scrapedAt": "2026-12-25T14:03:04.098Z",
   "verworfen": {
-    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 7,
+    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 6,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 15,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 15,
-    "schon in einem Rubrik-Feed gelesen": 6,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 16,
+    "schon in einem Rubrik-Feed gelesen": 5,
     "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
     "Sprachhinweis älter als 45 Tage": 5
   },
@@ -23,6 +23,23 @@
         {
           "month": "2027-01",
           "context": "igten Titel zusammen. Vier neue Simulcasts Zu den Simulcast-Neustarts im Januar 2027 gehören der Boys-Love-Anime »Aoharu Once More«, der Act"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Disney+ kündigt vier Anime-Neuzugänge für Januar 2027 an",
+      "articleUrl": "https://www.anime2you.de/news/1089249/disney-plus-vier-januar-2027-neuzugaenge/",
+      "publishedAt": "2026-12-25",
+      "category": "streaming",
+      "platforms": [
+        "disneyplus"
+      ],
+      "dates": [
+        {
+          "iso": "2027-01-06",
+          "context": "en wir nachfolgend zusammen. Zwei neue Simulcasts Den Anfang macht am 6. Januar 2027 die sechste Staffel der beliebten Shonen-Serie »Naruto"
         }
       ],
       "dub": "unklar",

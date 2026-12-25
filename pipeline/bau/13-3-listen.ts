@@ -85,5 +85,7 @@ export function schreibeListen({ slim, tmdbTitles, releases, titles, istTot }: {
 
   const vorstaffeln = vorstaffelIndex(slim as unknown as Title[])
   const nein = ladeNeinBelege()
-  writeJson(`${OUT}/titles.json`, slim.map((t) => mitSperre(mitErwartet(mitAnkuendigung(t), vorstaffeln, nein), fanservicesperre())))
+  const ausgeliefert = slim.map((t) => mitSperre(mitErwartet(mitAnkuendigung(t), vorstaffeln, nein), fanservicesperre()))
+  writeJson(`${OUT}/titles.json`, ausgeliefert)
+  return ausgeliefert as unknown as Title[]
 }

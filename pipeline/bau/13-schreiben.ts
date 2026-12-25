@@ -6,6 +6,7 @@ import { type EntfernterVerweis } from './grundlagen.ts'
 import { type AnisearchEintrag, type TmdbTitelEintrag } from './01-quellen.ts'
 import { bekannteSeitenAusBestand, schreibeKernUndNews } from './13-5-kerndateien.ts'
 import { gleicheKernAngebotSeitAn } from './13-5-kern-angebot-seit.ts'
+import { gleicheKernErwartetAn } from './13-5-kern-erwartet.ts'
 import { ergaenzeKennungen } from './13-6-kennungen.ts'
 import { ergaenzeTitelRang } from './titel-rang.ts'
 import { schreibeWochenDatei } from './13-8-wochen-datei.ts'
@@ -143,7 +144,7 @@ export function schreibeDatensatz({
   const releasesVorAngebot = releases.length
   const asKennungen = anisearchKennungen([...titles.values()].map((t) => ({ id: t.id, mal: t.malId })))
   ergaenzeErstausgabeAngebot({ titles: titles.values(), releases, kennungen: asKennungen })
-  schreibeListen({ slim, tmdbTitles, releases, titles, istTot })
+  const ausgeliefert = schreibeListen({ slim, tmdbTitles, releases, titles, istTot })
   schreibeSuchadressenImEndzustand(suchOffen, slim, offeneTerminSuchen(releases, allTitles))
   ergaenzeAngebotTermine({ events, releases, ab: releasesVorAngebot, slim, titles })
   schreibeKinoZuletzt(titles, tmdbTitles)
@@ -155,8 +156,8 @@ export function schreibeDatensatz({
   schreibeLueckenTitel(slim, synopses)
   ordneCartoonsZuAnime()
   schreibeSprecherIndex({ ausgeliefert: new Set(slim.map((t) => t.id)) })
-
   gleicheKernAngebotSeitAn(slim)
+  gleicheKernErwartetAn(ausgeliefert)
   const { newsFuerRss } = schreibeKernUndNews({ releases, events, titles, meta, bekannteSeiten })
   ergaenzeKennungen(); ergaenzeTitelRang()
   schreibeWochenDatei()

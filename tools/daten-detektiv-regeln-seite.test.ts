@@ -11,7 +11,7 @@ import { berlinToUtc, toIsoDate } from '../shared/time.ts'
 import { reiterVon } from '../web/src/components/detail/staffel-reiter-liste.ts'
 import type { Release, ReleaseEvent, StreamLink, Title } from '../shared/types.ts'
 import type { SeitenBestand as Bestand, FolgenListeKurz } from './daten-detektiv/seite-hilfen.ts'
-import { alleFolgenOhneGesehenBis, aboWegOhneBeleg, erstausgabeAmSelbenTag, katalogBelegWirktNicht, wegIstSuchadresse } from './daten-detektiv/regeln-seite.ts'
+import { alleFolgenOhneGesehenBis, wegOhneBeleg, erstausgabeAmSelbenTag, katalogBelegWirktNicht, wegIstSuchadresse } from './daten-detektiv/regeln-seite.ts'
 import { gleicherTermin, probeZeitpunkte, reiterGegenKasten } from './daten-detektiv/regeln-seite-reiter.ts'
 import { tagUndUhr } from './daten-detektiv/seite-hilfen.ts'
 import { MESSUNG, regelnSeite } from './daten-detektiv/seiten-liste.ts'
@@ -128,15 +128,15 @@ const bestand = (b: Partial<Bestand>): Bestand => ({ ...leer, heute: HEUTE, jetz
   assert.deepEqual(wegIstSuchadresse(bestand({ titles: [titel(5)] })).treffer, [])
 }
 
-// ---- DD-30: Abo-Weg ohne Beleg (Messung) ----
+// ---- DD-30: Weg ohne Beleg (Messung) ----
 {
-  const t = titel(6, { streams: [weg(), weg({ platform: 'adn', dubBeleg: undefined }), weg({ platform: 'joyn', dubBeleg: undefined, dubAbgeleitet: 'joyn-pauschal' }), weg({ platform: 'kauf', zugang: 'kauf', dubBeleg: undefined }), weg({ platform: 'crunchyroll', dub: false, dubBeleg: undefined })] })
-  const r = aboWegOhneBeleg(bestand({ titles: [t] }))
+  const t = titel(6, { streams: [weg(), weg({ platform: 'adn', dubBeleg: undefined }), weg({ platform: 'joyn', dubBeleg: undefined, dubAbgeleitet: 'joyn-pauschal' }), weg({ platform: 'youtube', zugang: 'kauf', dubBeleg: undefined }), weg({ platform: 'amazon', zugang: 'kauf' }), weg({ platform: 'crunchyroll', dub: false, dubBeleg: undefined })] })
+  const r = wegOhneBeleg(bestand({ titles: [t] }))
   assert.equal(r.id, 'DD-30')
-  assert.deepEqual(keys(r), ['6|adn'], 'nur Abo mit dub:true ohne Beleg und ohne Ableitung')
-  assert.equal(r.geprueft, 3, 'Nenner: Abo-Wege mit dub:true (netflix, adn, joyn)')
+  assert.deepEqual(keys(r), ['6|adn', '6|youtube'], 'Abo und Kauf mit dub:true ohne Beleg und ohne Ableitung')
+  assert.equal(r.geprueft, 5, 'Nenner: Wege mit dub:true (netflix, adn, joyn, youtube, amazon)')
   const k = titel(7, { streams: [weg({ dubBeleg: 'netflix-eigen' }), weg({ platform: 'primevideo', dubBeleg: 'anderswo' }), weg({ platform: 'adn', dubBeleg: undefined })] })
-  const rk = aboWegOhneBeleg(bestand({ titles: [k] }))
+  const rk = wegOhneBeleg(bestand({ titles: [k] }))
   assert.deepEqual(keys(rk), ['7|adn'], 'Kennzeichen „an dieser Seite nicht geprüft“ sind kein Fund')
   assert.equal(rk.geprueft, 3, 'Nenner: die Wege mit Kennzeichen zählen mit')
 }

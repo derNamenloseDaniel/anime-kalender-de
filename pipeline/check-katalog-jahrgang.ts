@@ -51,7 +51,7 @@ globalThis.fetch = async (_adresse, anfrage) => {
 /** Ein Wochenlauf am Mittag dieses Tages: die abgefragten Jahrgänge, je Seite einmal, und die danach abgehakten. */
 function wochenlauf(tag: string): { gefragt: number[]; fertig: number[] } {
   writeFileSync(protokoll, '')
-  const versatz = Date.parse(`${tag}T12:00:00Z`) - Date.now()
+  const versatz = Date.parse(`${tag}T12:00:00Z`) - Date.now() // uhr-echt: der Versatz des Kindes zählt ab dem echten Jetzt
   const r = spawnSync(process.execPath, ['--require', join(repo, 'tools/uhr-versatz.cjs'), '--require', join(wurzel, 'attrappe.cjs'), '--import', 'tsx', join(repo, 'pipeline/fetch-anilist-katalog.ts')], {
     cwd: repo,
     encoding: 'utf8',

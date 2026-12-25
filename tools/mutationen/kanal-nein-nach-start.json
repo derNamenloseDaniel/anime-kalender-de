@@ -1,6 +1,6 @@
 [
   {"name":"Kontrolle (unmutiert)","aenderungen":[],"tests":["npx tsx pipeline/check-kanal-nein-nach-start.ts"]},
-  {"name":"09-synchro.ts:124 Aufruf weg","datei":"pipeline/bau/09-synchro.ts","zeile":124,"suche":"  werteKanalNeinNachStart(releases, belegeHand, todayIso())","ersetze":"","tests":["npx tsx pipeline/check-kanal-nein-nach-start.ts"]},
+  {"name":"09-synchro.ts:136 Aufruf weg","datei":"pipeline/bau/09-synchro.ts","zeile":136,"suche":"  werteKanalNeinNachStart(releases, belegeHand, todayIso())","ersetze":"","tests":["npx tsx pipeline/check-kanal-nein-nach-start.ts"]},
   {"name":"kanal-nein-nach-start.ts:16 Crunchyroll-Seite gilt als Beleg","datei":"pipeline/bau/kanal-nein-nach-start.ts","zeile":16,"suche":"new Set(['Aniverse'])","ersetze":"new Set(['Aniverse', 'Crunchyroll'])","tests":["npx tsx pipeline/check-kanal-nein-nach-start.ts"]},
   {"name":"kanal-nein-nach-start.ts:16 ADN-Seite gilt als Beleg","datei":"pipeline/bau/kanal-nein-nach-start.ts","zeile":16,"suche":"new Set(['Aniverse'])","ersetze":"new Set(['Aniverse', 'ADN'])","tests":["npx tsx pipeline/check-kanal-nein-nach-start.ts"]},
   {"name":"kanal-nein-nach-start.ts:16 Aniverse-Seite gilt nicht","datei":"pipeline/bau/kanal-nein-nach-start.ts","zeile":16,"suche":"new Set(['Aniverse'])","ersetze":"new Set<string>()","tests":["npx tsx pipeline/check-kanal-nein-nach-start.ts"]},

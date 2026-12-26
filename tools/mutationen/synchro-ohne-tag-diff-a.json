@@ -2103,13 +2103,13 @@
     ]
   },
   {
-    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:112 Aufruf entfernt",
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:129 Aufruf entfernt",
     "aenderungen": [
       {
         "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
         "suche": "synchroAnkuendigungenLaden(o.wurzel)",
         "ersetze": "void 0",
-        "zeile": 112
+        "zeile": 129
       }
     ],
     "tests": [
@@ -2223,13 +2223,13 @@
     ]
   },
   {
-    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:126 Anweisung → if (false)",
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:134 Anweisung → if (false)",
     "aenderungen": [
       {
         "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
         "suche": "return erg",
         "ersetze": "{ if (false) return erg }",
-        "zeile": 126
+        "zeile": 134
       }
     ],
     "tests": [

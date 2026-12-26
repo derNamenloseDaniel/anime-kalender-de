@@ -17,7 +17,7 @@ Vorher: 5 offen, 43 Ausnahmen (Regel `keinBannerBekannt`, `pipeline/lib/maengel-
 
 1. Zuordnung Titel → TMDB-Kennung: `pipeline/fetch-tmdb-titles.ts` (`npm run data:tmdb`, hier mit `--nur-ohne-eintrag`) → `data/tmdb-titles.json`.
 2. Banner: `holeBanner` in `pipeline/lib/tmdb-banner-abruf.ts:15`, aufgerufen aus `pipeline/fetch-tmdb-poster.ts:197`; Auswahl `waehleBanner` (`pipeline/lib/tmdb-banner.ts`, Querformat ab 1.280 px). Es fragt nur Titel mit Zuordnung ab.
-3. Übernahme in den Datensatz: `bannerEntscheidung`, `pipeline/bau/produkt-regel.ts:52`.
+3. Übernahme in den Datensatz: `bannerEntscheidung`, `pipeline/bau/produkt-regel.ts`.
 
 ## Was getan wurde
 

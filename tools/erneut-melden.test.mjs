@@ -37,6 +37,8 @@ copyFileSync(join(tools, 'erneut-melden-worktree.mjs'), join(haupt, 'tools', 'er
 copyFileSync(join(tools, 'erneut-melden-vollauf.mjs'), join(haupt, 'tools', 'erneut-melden-vollauf.mjs'))
 copyFileSync(join(tools, 'wiedervorlage-luecken.mjs'), join(haupt, 'tools', 'wiedervorlage-luecken.mjs'))
 copyFileSync(join(tools, 'zug-bau-dateien.mjs'), join(haupt, 'tools', 'zug-bau-dateien.mjs'))
+copyFileSync(join(tools, 'zug-zusammenfuehren.mjs'), join(haupt, 'tools', 'zug-zusammenfuehren.mjs'))
+copyFileSync(join(tools, 'news-historie-zusammenfuehren.mjs'), join(haupt, 'tools', 'news-historie-zusammenfuehren.mjs'))
 copyFileSync(join(tools, 'pr-nachrechnen-bot-pfade.mjs'), join(haupt, 'tools', 'pr-nachrechnen-bot-pfade.mjs'))
 /* `AK_VERDACHT`: eine offene Wiedervorlage bei Prime (für `--pruefen`). */
 datei('tools/verdacht.mjs', "export const verdachtsfaelle = (w, p) => (w.length && process.env.AK_VERDACHT && p === 'primevideo' ? [[Number(process.env.AK_VERDACHT), { wiedervorlage: 'x' }]] : [])\n")

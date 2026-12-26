@@ -4,7 +4,7 @@
     "2026-09": 68,
     "2026-10": 99,
     "2026-11": 102,
-    "2026-12": 44
+    "2026-12": 47
   },
   "gesehen": {
     "26341901:netflix": {
@@ -20607,7 +20607,73 @@
       "am": "2026-12-24",
       "deutsch": true,
       "deutschBeiDienst": false
+    },
+    "new:28694935:netflix": {
+      "art": "new",
+      "titel": "Chasing Shadows",
+      "originalTitel": "النصاب",
+      "imdbId": "tt37202166",
+      "tmdbId": "tv/346145",
+      "dienst": "netflix",
+      "am": "2026-12-25",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "new:28709892:netflix": {
+      "art": "new",
+      "titel": "Love Is Blind: South Africa",
+      "originalTitel": "Love Is Blind: South Africa",
+      "imdbId": "tt51383874",
+      "tmdbId": "tv/334629",
+      "dienst": "netflix",
+      "am": "2026-12-25",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "new:28737758:netflix": {
+      "art": "new",
+      "titel": "HONEY TRAP",
+      "originalTitel": "ハニートラップ",
+      "imdbId": "tt51314202",
+      "tmdbId": "tv/344318",
+      "dienst": "netflix",
+      "am": "2026-12-25",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:27769463:prime": {
+      "art": "removed",
+      "titel": "IncrediTales",
+      "originalTitel": "IncrediTales",
+      "imdbId": "tt14814950",
+      "tmdbId": "tv/226965",
+      "dienst": "prime",
+      "am": "2026-12-25",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:70803:prime": {
+      "art": "removed",
+      "titel": "Turbo",
+      "originalTitel": "Turbo",
+      "imdbId": "tt0211172",
+      "tmdbId": "tv/40731",
+      "dienst": "prime",
+      "am": "2026-12-25",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:10408:disney": {
+      "art": "removed",
+      "titel": "Kindred",
+      "originalTitel": "Kindred",
+      "imdbId": "tt14376190",
+      "tmdbId": "tv/138561",
+      "dienst": "disney",
+      "am": "2026-12-25",
+      "deutsch": false,
+      "deutschBeiDienst": false
     }
   },
-  "fetchedAt": "2026-12-25T04:11:49.207Z"
+  "fetchedAt": "2026-12-26T04:12:01.468Z"
 }

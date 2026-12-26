@@ -11,92 +11,8 @@ X-WR-TIMEZONE:Europe/Berlin
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:evangelion-1-11-netflix@2026-12-18@anime-kalender-de
-DTSTAMP:20261225T214204Z
-DTSTART;VALUE=DATE:20261218
-DTEND;VALUE=DATE:20261219
-SUMMARY:Evangelion: 1.0 You Are (Not) Alone (neu bei Netflix) (laut Anime2Y
- ou)
-DESCRIPTION:Plattform: Netflix\nRelease-Art: Film\nDer Film ist ab diesem T
- ag im Angebot.\nLaut Anime2You\, vom Anbieter noch nicht bestätigt.\nUhrz
- eit noch nicht bestätigt.\nDetails: https://anime-kalender.de/t/2319/
-CATEGORIES:Netflix
-END:VEVENT
-BEGIN:VEVENT
-UID:evangelion-2-22-netflix@2026-12-18@anime-kalender-de
-DTSTAMP:20261225T214204Z
-DTSTART;VALUE=DATE:20261218
-DTEND;VALUE=DATE:20261219
-SUMMARY:Evangelion: 2.0 You Can (Not) Advance (neu bei Netflix) (laut Anime
- 2You)
-DESCRIPTION:Plattform: Netflix\nRelease-Art: Film\nDer Film ist ab diesem T
- ag im Angebot.\nLaut Anime2You\, vom Anbieter noch nicht bestätigt.\nUhrz
- eit noch nicht bestätigt.\nDetails: https://anime-kalender.de/t/2872/
-CATEGORIES:Netflix
-END:VEVENT
-BEGIN:VEVENT
-UID:evangelion-3-33-netflix@2026-12-18@anime-kalender-de
-DTSTAMP:20261225T214204Z
-DTSTART;VALUE=DATE:20261218
-DTEND;VALUE=DATE:20261219
-SUMMARY:Evangelion: 3.0 You Can (Not) Redo (neu bei Netflix) (laut Anime2Yo
- u)
-DESCRIPTION:Plattform: Netflix\nRelease-Art: Film\nDer Film ist ab diesem T
- ag im Angebot.\nLaut Anime2You\, vom Anbieter noch nicht bestätigt.\nUhrz
- eit noch nicht bestätigt.\nDetails: https://anime-kalender.de/t/2873/
-CATEGORIES:Netflix
-END:VEVENT
-BEGIN:VEVENT
-UID:evangelion-3-0-1-01-netflix@2026-12-18@anime-kalender-de
-DTSTAMP:20261225T214204Z
-DTSTART;VALUE=DATE:20261218
-DTEND;VALUE=DATE:20261219
-SUMMARY:Evangelion: 3.0+1.0 Thrice Upon a Time (neu bei Netflix) (laut Anim
- e2You)
-DESCRIPTION:Plattform: Netflix\nRelease-Art: Film\nDer Film ist ab diesem T
- ag im Angebot.\nLaut Anime2You\, vom Anbieter noch nicht bestätigt.\nUhrz
- eit noch nicht bestätigt.\nDetails: https://anime-kalender.de/t/2874/
-CATEGORIES:Netflix
-END:VEVENT
-BEGIN:VEVENT
-UID:sword-art-online-alicization-netflix@2026-12-18@anime-kalender-de
-DTSTAMP:20261225T214204Z
-DTSTART;VALUE=DATE:20261218
-DTEND;VALUE=DATE:20261219
-SUMMARY:Sword Art Online: Alicization (wieder bei Netflix)
-DESCRIPTION:Plattform: Netflix\nRelease-Art: Katalogtitel\nWar schon einmal
-  im Angebot und ist jetzt zurück.\nUhrzeit noch nicht bestätigt.\nDetail
- s: https://anime-kalender.de/t/8824/
-CATEGORIES:Netflix
-END:VEVENT
-BEGIN:VEVENT
-UID:sword-art-online-war-of-underworld-netflix@2026-12-18@anime-kalender-de
-DTSTAMP:20261225T214204Z
-DTSTART;VALUE=DATE:20261218
-DTEND;VALUE=DATE:20261219
-SUMMARY:Sword Art Online: Alicization - War of Underworld (wieder bei Netfl
- ix)
-DESCRIPTION:Plattform: Netflix\nRelease-Art: Katalogtitel\nWar schon einmal
-  im Angebot und ist jetzt zurück.\nUhrzeit noch nicht bestätigt.\nDetail
- s: https://anime-kalender.de/t/10471/
-CATEGORIES:Netflix
-END:VEVENT
-BEGIN:VEVENT
-UID:sword-art-online-war-of-underworld-part-2-netflix@2026-12-18@anime-kale
- nder-de
-DTSTAMP:20261225T214204Z
-DTSTART;VALUE=DATE:20261218
-DTEND;VALUE=DATE:20261219
-SUMMARY:Sword Art Online: Alicization - War of Underworld Teil 2 (wieder be
- i Netflix)
-DESCRIPTION:Plattform: Netflix\nRelease-Art: Katalogtitel\nWar schon einmal
-  im Angebot und ist jetzt zurück.\nUhrzeit noch nicht bestätigt.\nDetail
- s: https://anime-kalender.de/t/11086/
-CATEGORIES:Netflix
-END:VEVENT
-BEGIN:VEVENT
 UID:ranma-s3-netflix@2026-12-19@anime-kalender-de
-DTSTAMP:20261225T214204Z
+DTSTAMP:20261226T044706Z
 DTSTART;VALUE=DATE:20261219
 DTEND;VALUE=DATE:20261220
 SUMMARY:Ranma ½ – Staffel 3 – Folge 12/12
@@ -106,7 +22,7 @@ CATEGORIES:Netflix
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-189123-netflix@2026-12-20@anime-kalender-de
-DTSTAMP:20261225T214204Z
+DTSTAMP:20261226T044706Z
 DTSTART;VALUE=DATE:20261220
 DTEND;VALUE=DATE:20261221
 SUMMARY:Blue Box: Staffel 2 – Folge 12/12
@@ -118,7 +34,7 @@ CATEGORIES:Netflix
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-213805-netflix@2026-12-24@anime-kalender-de
-DTSTAMP:20261225T214204Z
+DTSTAMP:20261226T044706Z
 DTSTART;VALUE=DATE:20261224
 DTEND;VALUE=DATE:20261225
 SUMMARY:The Ramparts of Ice: Staffel 2 – Folge 13/13
@@ -128,18 +44,18 @@ CATEGORIES:Netflix
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-178972-netflix@2026-12-24@anime-kalender-de
-DTSTAMP:20261225T214204Z
+DTSTAMP:20261226T044706Z
 DTSTART;VALUE=DATE:20261224
 DTEND;VALUE=DATE:20261225
-SUMMARY:Grotesqqque (neu bei Netflix)
-DESCRIPTION:Plattform: Netflix\nRelease-Art: Film\nDer Film ist ab diesem T
- ag im Angebot.\nUhrzeit noch nicht bestätigt.\nDetails: https://anime-kal
- ender.de/t/16016/
+SUMMARY:Grotesqqque (Erstveröffentlichung bei Netflix)
+DESCRIPTION:Plattform: Netflix\nRelease-Art: Film\nErster Tag der deutschen
+  Fassung.\nUhrzeit noch nicht bestätigt.\nDetails: https://anime-kalender
+ .de/t/16016/
 CATEGORIES:Netflix
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-177476-netflix@2027-01-01@anime-kalender-de
-DTSTAMP:20261225T214204Z
+DTSTAMP:20261226T044706Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:Yaiba: Samurai Legend (neu bei Netflix) (laut Anime2You)
@@ -151,7 +67,7 @@ CATEGORIES:Netflix
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-197619-netflix@2027-01-06@anime-kalender-de
-DTSTAMP:20261225T214204Z
+DTSTAMP:20261226T044706Z
 DTSTART;VALUE=DATE:20270106
 DTEND;VALUE=DATE:20270107
 SUMMARY:Bride of the Barrier Master – Folge 1/1 (laut Anime2You)
@@ -162,7 +78,7 @@ CATEGORIES:Netflix
 END:VEVENT
 BEGIN:VEVENT
 UID:blue-eye-samurai-s2-netflix@2027-01-19@anime-kalender-de
-DTSTAMP:20261225T214204Z
+DTSTAMP:20261226T044706Z
 DTSTART;VALUE=DATE:20270119
 DTEND;VALUE=DATE:20270120
 SUMMARY:Blue Eye Samurai
@@ -172,7 +88,7 @@ CATEGORIES:Netflix
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-21-netflix@2027-02-04@anime-kalender-de
-DTSTAMP:20261225T214204Z
+DTSTAMP:20261226T044706Z
 DTSTART;VALUE=DATE:20270204
 DTEND;VALUE=DATE:20270205
 SUMMARY:One Piece
@@ -182,7 +98,7 @@ CATEGORIES:Netflix
 END:VEVENT
 BEGIN:VEVENT
 UID:steel-ball-run-4th-6th-stage@2027-06-25@anime-kalender-de
-DTSTAMP:20261225T214204Z
+DTSTAMP:20261226T044706Z
 DTSTART;VALUE=DATE:20270625
 DTEND;VALUE=DATE:20270626
 SUMMARY:JoJo's Bizarre Adventure: Steel Ball Run – 4th–6th STAGE – Fo
@@ -194,7 +110,7 @@ CATEGORIES:Netflix
 END:VEVENT
 BEGIN:VEVENT
 UID:steel-ball-run-4th-6th-stage@2027-07-02@anime-kalender-de
-DTSTAMP:20261225T214204Z
+DTSTAMP:20261226T044706Z
 DTSTART;VALUE=DATE:20270702
 DTEND;VALUE=DATE:20270703
 SUMMARY:JoJo's Bizarre Adventure: Steel Ball Run – 4th–6th STAGE – Fo
@@ -206,7 +122,7 @@ CATEGORIES:Netflix
 END:VEVENT
 BEGIN:VEVENT
 UID:steel-ball-run-4th-6th-stage@2027-07-09@anime-kalender-de
-DTSTAMP:20261225T214204Z
+DTSTAMP:20261226T044706Z
 DTSTART;VALUE=DATE:20270709
 DTEND;VALUE=DATE:20270710
 SUMMARY:JoJo's Bizarre Adventure: Steel Ball Run – 4th–6th STAGE – Fo
@@ -218,7 +134,7 @@ CATEGORIES:Netflix
 END:VEVENT
 BEGIN:VEVENT
 UID:steel-ball-run-4th-6th-stage@2027-07-16@anime-kalender-de
-DTSTAMP:20261225T214204Z
+DTSTAMP:20261226T044706Z
 DTSTART;VALUE=DATE:20270716
 DTEND;VALUE=DATE:20270717
 SUMMARY:JoJo's Bizarre Adventure: Steel Ball Run – 4th–6th STAGE – Fo
@@ -230,7 +146,7 @@ CATEGORIES:Netflix
 END:VEVENT
 BEGIN:VEVENT
 UID:steel-ball-run-4th-6th-stage@2027-07-23@anime-kalender-de
-DTSTAMP:20261225T214204Z
+DTSTAMP:20261226T044706Z
 DTSTART;VALUE=DATE:20270723
 DTEND;VALUE=DATE:20270724
 SUMMARY:JoJo's Bizarre Adventure: Steel Ball Run – 4th–6th STAGE – Fo
@@ -242,7 +158,7 @@ CATEGORIES:Netflix
 END:VEVENT
 BEGIN:VEVENT
 UID:steel-ball-run-4th-6th-stage@2027-07-30@anime-kalender-de
-DTSTAMP:20261225T214204Z
+DTSTAMP:20261226T044706Z
 DTSTART;VALUE=DATE:20270730
 DTEND;VALUE=DATE:20270731
 SUMMARY:JoJo's Bizarre Adventure: Steel Ball Run – 4th–6th STAGE – Fo
@@ -254,7 +170,7 @@ CATEGORIES:Netflix
 END:VEVENT
 BEGIN:VEVENT
 UID:steel-ball-run-4th-6th-stage@2027-08-06@anime-kalender-de
-DTSTAMP:20261225T214204Z
+DTSTAMP:20261226T044706Z
 DTSTART;VALUE=DATE:20270806
 DTEND;VALUE=DATE:20270807
 SUMMARY:JoJo's Bizarre Adventure: Steel Ball Run – 4th–6th STAGE – Fo
@@ -266,7 +182,7 @@ CATEGORIES:Netflix
 END:VEVENT
 BEGIN:VEVENT
 UID:steel-ball-run-4th-6th-stage@2027-08-13@anime-kalender-de
-DTSTAMP:20261225T214204Z
+DTSTAMP:20261226T044706Z
 DTSTART;VALUE=DATE:20270813
 DTEND;VALUE=DATE:20270814
 SUMMARY:JoJo's Bizarre Adventure: Steel Ball Run – 4th–6th STAGE – Fo
@@ -278,7 +194,7 @@ CATEGORIES:Netflix
 END:VEVENT
 BEGIN:VEVENT
 UID:steel-ball-run-4th-6th-stage@2027-08-20@anime-kalender-de
-DTSTAMP:20261225T214204Z
+DTSTAMP:20261226T044706Z
 DTSTART;VALUE=DATE:20270820
 DTEND;VALUE=DATE:20270821
 SUMMARY:JoJo's Bizarre Adventure: Steel Ball Run – 4th–6th STAGE – Fo
@@ -290,7 +206,7 @@ CATEGORIES:Netflix
 END:VEVENT
 BEGIN:VEVENT
 UID:steel-ball-run-4th-6th-stage@2027-08-27@anime-kalender-de
-DTSTAMP:20261225T214204Z
+DTSTAMP:20261226T044706Z
 DTSTART;VALUE=DATE:20270827
 DTEND;VALUE=DATE:20270828
 SUMMARY:JoJo's Bizarre Adventure: Steel Ball Run – 4th–6th STAGE – Fo
@@ -302,7 +218,7 @@ CATEGORIES:Netflix
 END:VEVENT
 BEGIN:VEVENT
 UID:steel-ball-run-4th-6th-stage@2027-09-03@anime-kalender-de
-DTSTAMP:20261225T214204Z
+DTSTAMP:20261226T044706Z
 DTSTART;VALUE=DATE:20270903
 DTEND;VALUE=DATE:20270904
 SUMMARY:JoJo's Bizarre Adventure: Steel Ball Run – 4th–6th STAGE – Fo
@@ -314,7 +230,7 @@ CATEGORIES:Netflix
 END:VEVENT
 BEGIN:VEVENT
 UID:steel-ball-run-4th-6th-stage@2027-09-10@anime-kalender-de
-DTSTAMP:20261225T214204Z
+DTSTAMP:20261226T044706Z
 DTSTART;VALUE=DATE:20270910
 DTEND;VALUE=DATE:20270911
 SUMMARY:JoJo's Bizarre Adventure: Steel Ball Run – 4th–6th STAGE – Fo

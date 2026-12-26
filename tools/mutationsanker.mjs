@@ -16,6 +16,7 @@
  *         --ankern [<datei>]                            je verrutschtem Anker die Ist-Zeile aus derselben Suche (findeStelle) eintragen, nur `zeile` ändert sich (tools/mutationsanker-ankern.mjs);
  *                                                       beide Listenformate (Anker oben im Mutanten oder in `aenderungen`), alle Listen auch die neuen des Zweigs, ohne Zusatzoption (N-485);
  *                                                       für verschiedene Abstände je Anker, wo --schieben nicht passt; nicht gefundene, mehrdeutige (auch ohne `zeile`) und Gleichstände zwischen gleich nahen Treffern bleiben, je eine Meldung, Exit 1; bei mehreren Fundstellen gilt nur der einzige Treffer im Nachbarbereich (30 Zeilen) der alten `zeile`, sonst Abbruch mit „mehrdeutig: <liste>#<name> Kandidaten Zeile a, b“ (N-766)
+ *                                                       Steht der Suchtext auf mehreren Zeilen, folgt der Anker der Zeile von damals, auch wenn die alte Nummer zufällig noch passt (git, tools/mutationsanker-bezug.mjs, N73)
  *         --mit-neuen (zusätzlich zu --schieben; bei --ankern ohne Wirkung, nur angenommen)  bearbeitet auch die Listen, die der Zweig neu anlegt (N-310), statt sie auszulassen: wer nach der eigenen Einfügung
  *                                                       Anker seiner NEUEN Listen nachziehen muss, braucht sie nicht mehr von Hand zu schieben. Ohne Schalter bleibt das Auslassen (oben),
  *                                                       die Ergebniszeile nennt dann den Schalter. Nur nutzen, wenn die neue Liste vor der Einfügung geschrieben wurde; stand sie schon im Endstand, verrückt --schieben sie.
@@ -32,7 +33,8 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { flagWache } from './flags-pruefen.mjs'
 import { ankerVorschlaege, mehrdeutige, umhaengenText, vorschlagZeilen } from './mutationsanker-umhaengen.mjs'
-import { ankereAlle } from './mutationsanker-ankern.mjs'
+import { ankereAlle, mehrfachAnker } from './mutationsanker-ankern.mjs'
+import { bezugAusGit } from './mutationsanker-bezug.mjs'
 import { ankerDerDatei, auszulassende, neueListen, neueListenNachsatz, nullHinweis, schiebeAlle } from './mutationsanker-schieben.mjs'
 import { normalisiereListe, normalisierePfad, parseListeText, planeMutant } from './mutationslaeufer.mjs'
 
@@ -194,7 +196,10 @@ function basisListen() {
 /** --ankern [<datei>]: `zeile` jedes verrutschten Ankers auf die Ist-Zeile der Suche setzen, in allen Listen auch den neuen des Zweigs (N-485; nicht verankerbare Anker bleiben, je eine Meldung, Exit 1). `--mit-neuen` ist hier ohne Wirkung (gilt nur für --schieben). */
 function ankernMain(rest) {
   const [ziel] = rest.filter((a) => a !== MIT_NEUEN)
-  const r = ankereAlle(listenAufPlatte(), leseDatei, (name, text) => writeFileSync(name, text), new Set(), ziel ?? null)
+  const listen = listenAufPlatte()
+  const bezug = bezugAusGit(mehrfachAnker(listen, leseDatei, ziel ?? null))
+  const r = ankereAlle(listen, leseDatei, (name, text) => writeFileSync(name, text), new Set(), ziel ?? null, bezug)
+  if (bezug.ohne.size) console.log(`Mutationsanker (ankern): ${bezug.ohne.size} mehrfach vorkommende Anker ohne Bezugsstand im Verlauf (dafür gilt nur die Zeilennummer)`)
   for (const f of r.fehler) console.error(`  ✖ ${f}`)
   console.log(`Mutationsanker (ankern): ${r.geaendert} Anker neu verankert, ${r.fehler.length} nicht verankerbar\nMutationsanker (ankern): ${r.namenMit} Namen mit datei:zeile mitgezogen, ${r.namenOhne} Mutanten mit verschobenem Anker, deren Name unberührt blieb`)
   return r.fehler.length ? 1 : 0

@@ -2412,7 +2412,7 @@
       "url": "https://news.animationdigitalnetwork.com/de/2026/07/24/parasyte-the-maxim-bei-adn-der-sci-fi-horror-klassiker/",
       "name": "news.animationdigitalnetwork.com",
       "gesehenAm": "2026-10-01",
-      "stand": "vermutlich-ueberholt",
+      "stand": "aktuell",
       "sagt": "2026-07-24"
     }
   ],
@@ -9816,19 +9816,11 @@
   ],
   "virgin-road-vol2": [
     {
-      "url": "https://www.anisearch.de/article/198025,virgin-road-die-henkerin-und-ihre-art-zu-leben-vol-2-3-limited-mediabook-edition-blu-ray",
-      "name": "anisearch.de",
-      "gesehenAm": "2026-11-25",
-      "sagt": "2027-01-15",
-      "stand": "aktuell"
-    },
-    {
       "url": "https://www.anime2you.de/news/1087082/22-animoon-ksm-polyband-disc-termine-verschoben/",
       "name": "anime2you.de",
       "gesehenAm": "2026-12-20",
       "sagt": "2027-01-08",
-      "stand": "ueberholt",
-      "grund": "Termin laut aniSearch: 2027-01-15"
+      "stand": "aktuell"
     },
     {
       "url": "https://www.anime2you.de/news/1061001/neun-animoon-crunchyroll-hardball-disc-verschiebungen/",
@@ -9836,7 +9828,15 @@
       "gesehenAm": "2026-12-20",
       "sagt": "2026-12-04",
       "stand": "ueberholt",
-      "grund": "Termin laut aniSearch: 2027-01-15"
+      "grund": "Termin verschoben auf: 2027-01-08"
+    },
+    {
+      "url": "https://www.anisearch.de/article/198025,virgin-road-die-henkerin-und-ihre-art-zu-leben-vol-2-3-limited-mediabook-edition-blu-ray",
+      "name": "anisearch.de",
+      "gesehenAm": "2026-11-25",
+      "sagt": "2027-01-15",
+      "stand": "ueberholt",
+      "grund": "Termin verschoben auf: 2027-01-08"
     },
     {
       "url": "https://www.anime2you.de/news/1068595/28-blu-ray-verschiebungen/",
@@ -9844,24 +9844,24 @@
       "gesehenAm": "2026-11-18",
       "sagt": "2026-12-17",
       "stand": "ueberholt",
-      "grund": "Termin laut aniSearch: 2027-01-15"
+      "grund": "Termin verschoben auf: 2027-01-08"
     }
   ],
   "virgin-road-vol3": [
+    {
+      "url": "https://www.anime2you.de/news/1068595/28-blu-ray-verschiebungen/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-11-18",
+      "stand": "aktuell",
+      "sagt": "2027-01-29"
+    },
     {
       "url": "https://www.anisearch.de/article/198026,virgin-road-die-henkerin-und-ihre-art-zu-leben-vol-3-3-limited-mediabook-edition-blu-ray",
       "name": "anisearch.de",
       "gesehenAm": "2026-12-06",
       "sagt": "2027-02-26",
-      "stand": "aktuell"
-    },
-    {
-      "url": "https://www.anime2you.de/news/1068595/28-blu-ray-verschiebungen/",
-      "name": "anime2you.de",
-      "gesehenAm": "2026-11-18",
-      "sagt": "2027-01-29",
       "stand": "ueberholt",
-      "grund": "Termin laut aniSearch: 2027-02-26"
+      "grund": "Termin verschoben auf: 2027-01-29"
     }
   ],
   "auto-176276-disc": [
@@ -10082,6 +10082,12 @@
     }
   ],
   "berserk-1997-part2-primevideo": [
+    {
+      "url": "https://www.anime2you.de/news/1088208/streaming-guide-52-2026/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-26",
+      "stand": "aktuell"
+    },
     {
       "url": "https://www.anime2you.de/news/1074092/aniverse-dezember-2026-neuzugaenge/",
       "name": "anime2you.de",
@@ -12006,6 +12012,103 @@
       "name": "anime2you.de",
       "gesehenAm": "2026-12-25",
       "sagt": "2027-01-29",
+      "stand": "aktuell"
+    }
+  ],
+  "arrietty-prosieben-fun-2026-12": [
+    {
+      "url": "https://www.anime2you.de/news/1088709/zehn-anime-klassiker-prime-video-channels/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-26",
+      "stand": "aktuell"
+    }
+  ],
+  "das-schloss-im-himmel-prosieben-fun-2026-12": [
+    {
+      "url": "https://www.anime2you.de/news/1088709/zehn-anime-klassiker-prime-video-channels/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-26",
+      "stand": "aktuell"
+    }
+  ],
+  "das-wandelnde-schloss-prosieben-fun-2026-12": [
+    {
+      "url": "https://www.anime2you.de/news/1088709/zehn-anime-klassiker-prime-video-channels/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-26",
+      "stand": "aktuell"
+    }
+  ],
+  "der-mohnblumenberg-prosieben-fun-2026-12": [
+    {
+      "url": "https://www.anime2you.de/news/1088709/zehn-anime-klassiker-prime-video-channels/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-26",
+      "stand": "aktuell"
+    }
+  ],
+  "kikis-kleiner-lieferservice-prosieben-fun-2026-12": [
+    {
+      "url": "https://www.anime2you.de/news/1088709/zehn-anime-klassiker-prime-video-channels/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-26",
+      "stand": "aktuell"
+    }
+  ],
+  "nausicaae-prosieben-fun-2026-12": [
+    {
+      "url": "https://www.anime2you.de/news/1088709/zehn-anime-klassiker-prime-video-channels/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-26",
+      "stand": "aktuell"
+    }
+  ],
+  "pom-poko-prosieben-fun-2026-12": [
+    {
+      "url": "https://www.anime2you.de/news/1088709/zehn-anime-klassiker-prime-video-channels/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-26",
+      "stand": "aktuell"
+    }
+  ],
+  "stimme-des-herzens-prosieben-fun-2026-12": [
+    {
+      "url": "https://www.anime2you.de/news/1088709/zehn-anime-klassiker-prime-video-channels/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-26",
+      "stand": "aktuell"
+    }
+  ],
+  "traenen-der-erinnerung-prosieben-fun-2026-12": [
+    {
+      "url": "https://www.anime2you.de/news/1088709/zehn-anime-klassiker-prime-video-channels/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-26",
+      "stand": "aktuell"
+    }
+  ],
+  "wie-der-wind-sich-hebt-prosieben-fun-2026-12": [
+    {
+      "url": "https://www.anime2you.de/news/1088709/zehn-anime-klassiker-prime-video-channels/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-26",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-5000004-rtlplus": [
+    {
+      "url": "https://www.anime2you.de/news/1088208/streaming-guide-52-2026/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-26",
+      "sagt": "2026-12-24",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-5000004-tv-rtlzwei": [
+    {
+      "url": "https://plus.rtl.de/tv-programm",
+      "name": "plus.rtl.de",
+      "gesehenAm": "2026-12-26",
       "stand": "aktuell"
     }
   ]

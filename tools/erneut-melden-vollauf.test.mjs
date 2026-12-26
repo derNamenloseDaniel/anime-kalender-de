@@ -56,7 +56,7 @@ try {
   mkdirSync(join(wurzel, 'tools'))
   mkdirSync(join(wurzel, 'public', 'data'), { recursive: true })
   mkdirSync(join(wurzel, 'data'))
-  for (const d of ['erneut-melden.mjs', 'erneut-melden-worktree.mjs', 'erneut-melden-vollauf.mjs', 'wiedervorlage-luecken.mjs', 'zug-bau-dateien.mjs', 'pr-nachrechnen-bot-pfade.mjs']) copyFileSync(join(tools, d), join(wurzel, 'tools', d))
+  for (const d of ['erneut-melden.mjs', 'erneut-melden-worktree.mjs', 'erneut-melden-vollauf.mjs', 'wiedervorlage-luecken.mjs', 'zug-bau-dateien.mjs', 'zug-zusammenfuehren.mjs', 'news-historie-zusammenfuehren.mjs', 'pr-nachrechnen-bot-pfade.mjs']) copyFileSync(join(tools, d), join(wurzel, 'tools', d))
   writeFileSync(join(wurzel, 'tools', 'verdacht.mjs'), 'export const verdachtsfaelle = () => []\n')
   writeFileSync(join(wurzel, 'public/data/titles.json'), JSON.stringify([{ id: 1, streams: [{ platform: 'netflix' }] }, { id: 2, streams: [{ platform: 'disneyplus' }, { platform: 'netflix' }] }]))
   writeFileSync(join(wurzel, 'public/data/cartoons.json'), JSON.stringify([{ id: -5, streams: [{ platform: 'primevideo' }] }]))

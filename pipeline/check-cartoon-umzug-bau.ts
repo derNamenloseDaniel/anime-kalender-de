@@ -21,7 +21,7 @@ process.env.AK_ROOT = wurzel
 mkdirSync(join(wurzel, 'data', 'curated'), { recursive: true })
 mkdirSync(join(wurzel, 'public', 'data'), { recursive: true })
 
-writeFileSync(join(wurzel, 'data', 'kino-ankuendigungen.yaml'), '[]\n')
+for (const leer of ['kino-ankuendigungen.yaml', 'anisearch-ids-hand.yaml']) writeFileSync(join(wurzel, 'data', leer), '[]\n')
 const lies = <T>(pfad: string): T => JSON.parse(readFileSync(join(wurzel, pfad), 'utf8')) as T
 const schreibe = (pfad: string, wert: unknown) => writeFileSync(join(wurzel, pfad), JSON.stringify(wert))
 
@@ -42,7 +42,7 @@ try {
   console.warn = (...a: unknown[]) => void warnungen.push(a.join(' '))
   const bauen = () => {
     try {
-      ordneCartoonsZuAnime()
+      ordneCartoonsZuAnime(() => false)
     } finally {
       console.log = alt.log
       console.warn = alt.warn

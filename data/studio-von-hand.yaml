@@ -190,4 +190,14 @@
   ohneStudio: Musikvideo aus Illustrationen von Utomaru, kein Animationsstudio genannt
   quellen:
     - https://ja.wikipedia.org/wiki/%E3%82%AA%E3%82%AA%E3%82%AB%E3%83%9F%E3%83%8F%E3%83%BC%E3%83%88
-# Prüfung 19.12.2026 (Auftrag N-753): 102473 Fengshen Bang bleibt offen. Kandidat Chinese Cartoon Production (en.wikipedia „Taiwanese animation“ nennt „Creation of the Gods (封神榜)“ ohne Jahr), aber kein Beleg bindet das Werk an 1975: Suchtreffer nennen für den Film 1974 bzw. 1975 (Hongkonger Produktion Chan Ying, Allcinema), die Seiten waren nicht abrufbar.
+# Prüfung 26.12.2026 (N104): Der Zweifel vom 19.12. (Hongkonger Produktion von Chan Ying) ist geklärt, es ist derselbe Film: 張英 (Chang Ying/Chan Ying) bezahlte, 中華卡通 zeichnete.
+- id: 102473 # Fengshen Bang (封神榜): zh.wikipedia 鄧有立 „中華卡通公司 … 改與張英主持的南海公司合作《封神榜》“, 90 Minuten, Arbeit ab September 1973; en.wikipedia nennt „Chinese Cartoon Production“ und Chang Ying als Geldgeber
+  studios: [Chinese Cartoon Production]
+  quellen:
+    - https://zh.wikipedia.org/wiki/%E9%84%A7%E6%9C%89%E7%AB%8B
+    - https://en.wikipedia.org/wiki/Taiwanese_animation
+- id: 5000004 # Das letzte Einhorn (1982): Infobox „studio“ Rankin/Bass Productions und Topcraft, Text „the animation was done at Topcraft“
+  studios: [Topcraft, Rankin/Bass Productions]
+  quellen:
+    - https://en.wikipedia.org/wiki/The_Last_Unicorn_(film)
+# Offen bleibt 5000002 Zorros Geheimnis (Zorro's Secret, 1996): Wikipedia (de, en, fr) kennt den Film nicht, die Quellen im Repo nennen kein Studio.

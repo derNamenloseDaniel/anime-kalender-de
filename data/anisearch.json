@@ -30489,7 +30489,7 @@
         "The Scarlet Pig"
       ]
     },
-    "fetchedAt": "2026-12-17T06:01:33.596Z"
+    "fetchedAt": "2026-12-26T04:01:57.612Z"
   },
   "417": {
     "anisearchId": 914,
@@ -640799,7 +640799,7 @@
         "Code Geass: Dakkan no Z"
       ]
     },
-    "fetchedAt": "2026-11-25T06:41:36.265Z"
+    "fetchedAt": "2026-12-26T04:08:40.117Z"
   },
   "126831": {
     "anisearchId": 15779,
@@ -711533,7 +711533,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T06:43:44.976Z"
+    "fetchedAt": "2026-12-26T04:10:52.592Z"
   },
   "148098": {
     "anisearchId": 17330,
@@ -718156,7 +718156,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T06:40:55.699Z"
+    "fetchedAt": "2026-12-26T04:08:05.473Z"
   },
   "151659": {
     "anisearchId": 17500,
@@ -724362,7 +724362,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T06:37:39.449Z"
+    "fetchedAt": "2026-12-26T04:04:57.935Z"
   },
   "154068": {
     "anisearchId": 17172,
@@ -728499,7 +728499,7 @@
         "Yakuza Goes Hausmann (2023)"
       ]
     },
-    "fetchedAt": "2026-11-25T06:34:43.217Z"
+    "fetchedAt": "2026-12-26T04:02:04.531Z"
   },
   "154983": {
     "anisearchId": 16924,
@@ -728679,7 +728679,7 @@
       ],
       "adaptedFrom": "Novel"
     },
-    "fetchedAt": "2026-11-25T06:35:03.746Z"
+    "fetchedAt": "2026-12-26T04:02:25.305Z"
   },
   "155011": {
     "anisearchId": 17749,
@@ -728855,7 +728855,7 @@
       ],
       "adaptedFrom": "Videospiel"
     },
-    "fetchedAt": "2026-11-25T06:34:56.995Z"
+    "fetchedAt": "2026-12-26T04:02:18.382Z"
   },
   "155068": {
     "anisearchId": 17744,
@@ -729175,7 +729175,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T06:35:10.509Z"
+    "fetchedAt": "2026-12-26T04:02:32.230Z"
   },
   "155158": {
     "anisearchId": 17757,
@@ -729301,7 +729301,7 @@
     "streams": [
       {
         "provider": "primevideo-channel-aniverse-de",
-        "url": "https://www.amazon.de/dp/B0C9FJN9TB?tag=anisearch.de-21"
+        "url": "https://www.amazon.de/dp/B0GHXTRS6B?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -729405,7 +729405,7 @@
         "The Devil Is a Part-Timer! (2023)"
       ]
     },
-    "fetchedAt": "2026-11-25T06:35:17.276Z"
+    "fetchedAt": "2026-12-26T04:02:39.163Z"
   },
   "155202": {
     "anisearchId": 17751,
@@ -732701,7 +732701,7 @@
         "The Eminence in Shadow: Em-Shade! Shorts"
       ]
     },
-    "fetchedAt": "2026-11-25T06:35:24.035Z"
+    "fetchedAt": "2026-12-26T04:02:46.083Z"
   },
   "156009": {
     "anisearchId": 12527,
@@ -736046,7 +736046,7 @@
         "That Time I Got Reincarnated as a Slime: Staffel 3"
       ]
     },
-    "fetchedAt": "2026-11-25T06:35:37.558Z"
+    "fetchedAt": "2026-12-26T04:02:59.940Z"
   },
   "156841": {
     "anisearchId": 17453,
@@ -736149,10 +736149,11 @@
         "めいたんていコナン くろがねのサブマリン",
         "名探偵コナン 黒鉄のサブマリン",
         "Detective Conan Movie 26",
-        "Detective Conan: Black Iron Submarine"
+        "Detective Conan: Black Iron Submarine",
+        "Detektiv Conan Film 26"
       ]
     },
-    "fetchedAt": "2026-11-25T06:35:30.785Z"
+    "fetchedAt": "2026-12-26T04:02:53.020Z"
   },
   "156854": {
     "anisearchId": 17820,
@@ -737372,7 +737373,7 @@
         "My Dreamy Realist"
       ]
     },
-    "fetchedAt": "2026-11-25T06:35:57.834Z"
+    "fetchedAt": "2026-12-26T04:03:13.832Z"
   },
   "157399": {
     "anisearchId": 17860,
@@ -738260,7 +738261,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T06:36:04.585Z"
+    "fetchedAt": "2026-12-26T04:03:20.718Z"
   },
   "157965": {
     "anisearchId": 17927,
@@ -738710,6 +738711,10 @@
           "url": "https://gkids.com/films/the-colors-within/"
         },
         {
+          "name": "Kismetmovies",
+          "url": "https://www.kismetmovies.com/releases/the-colours-within"
+        },
+        {
           "name": "Selecta Vision",
           "url": "https://www.selecta-vision.com/catalogos/the-colors-within/"
         }
@@ -738719,7 +738724,7 @@
         "The Colours Within"
       ]
     },
-    "fetchedAt": "2026-11-25T06:36:11.347Z"
+    "fetchedAt": "2026-12-26T04:03:27.651Z"
   },
   "158287": {
     "anisearchId": 18574,
@@ -738930,10 +738935,11 @@
         "Ranger Reject",
         "Rangers’ Great Elimination",
         "Sentai’s Great Elimination",
-        "The Great Elimination of Rangers"
+        "The Great Elimination of Rangers",
+        "The Great Elimination of Sentai"
       ]
     },
-    "fetchedAt": "2026-11-25T06:36:18.111Z"
+    "fetchedAt": "2026-12-26T04:03:34.549Z"
   },
   "158480": {
     "anisearchId": 18095,
@@ -739168,7 +739174,7 @@
         "Oemo Jisang Juui"
       ]
     },
-    "fetchedAt": "2026-11-25T06:34:50.241Z"
+    "fetchedAt": "2026-12-26T04:02:11.467Z"
   },
   "158541": {
     "anisearchId": 15843,
@@ -740258,7 +740264,7 @@
         "Pokémon: Harukanaru Aoi Sora"
       ]
     },
-    "fetchedAt": "2026-11-25T06:36:24.860Z"
+    "fetchedAt": "2026-12-26T04:03:41.467Z"
   },
   "158870": {
     "anisearchId": 17946,
@@ -742214,7 +742220,7 @@
         "Bleach: Thousand-Year Blood War Part 2"
       ]
     },
-    "fetchedAt": "2026-11-25T06:36:31.621Z"
+    "fetchedAt": "2026-12-26T04:03:48.372Z"
   },
   "159416": {
     "anisearchId": 1294,
@@ -743918,7 +743924,7 @@
         "Dark Fantasy: Hell’s Requiem Arc"
       ]
     },
-    "fetchedAt": "2026-11-25T06:36:38.373Z"
+    "fetchedAt": "2026-12-26T04:03:55.307Z"
   },
   "159981": {
     "anisearchId": 18216,
@@ -745615,7 +745621,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T06:35:51.073Z"
+    "fetchedAt": "2026-12-26T04:03:06.866Z"
   },
   "160836": {
     "anisearchId": 18202,
@@ -746338,7 +746344,7 @@
       ],
       "adaptedFrom": "Videospiel"
     },
-    "fetchedAt": "2026-11-25T06:36:45.124Z"
+    "fetchedAt": "2026-12-26T04:04:02.205Z"
   },
   "161474": {
     "anisearchId": 18205,
@@ -746451,7 +746457,7 @@
         "Seishun Buta Yarou wa Ransel Girl no Yume wo Minai"
       ]
     },
-    "fetchedAt": "2026-11-25T06:38:53.780Z"
+    "fetchedAt": "2026-12-26T04:06:07.249Z"
   },
   "161476": {
     "anisearchId": 18214,
@@ -746560,7 +746566,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T06:36:51.883Z"
+    "fetchedAt": "2026-12-26T04:04:09.167Z"
   },
   "161505": {
     "anisearchId": 18208,
@@ -746943,7 +746949,7 @@
         "That Time I Got Reincarnated as a Slime: Coleus’s Dream"
       ]
     },
-    "fetchedAt": "2026-11-25T06:36:58.638Z"
+    "fetchedAt": "2026-12-26T04:04:16.326Z"
   },
   "161923": {
     "anisearchId": 18595,
@@ -747153,7 +747159,7 @@
         "The Eminence in Shadow: Staffel 2"
       ]
     },
-    "fetchedAt": "2026-11-25T06:37:05.409Z"
+    "fetchedAt": "2026-12-26T04:04:23.279Z"
   },
   "161992": {
     "anisearchId": 18248,
@@ -747584,7 +747590,7 @@
       ],
       "adaptedFrom": "Videospiel"
     },
-    "fetchedAt": "2026-11-25T06:37:12.164Z"
+    "fetchedAt": "2026-12-26T04:04:30.213Z"
   },
   "162209": {
     "anisearchId": 18253,
@@ -747921,7 +747927,7 @@
         "To Your Eternity 3rd Season"
       ]
     },
-    "fetchedAt": "2026-11-25T06:37:25.672Z"
+    "fetchedAt": "2026-12-26T04:04:44.064Z"
   },
   "162670": {
     "anisearchId": 18456,
@@ -748052,7 +748058,7 @@
         "Dr. Stone: Staffel 3 (Teil 2)"
       ]
     },
-    "fetchedAt": "2026-11-25T06:39:20.808Z"
+    "fetchedAt": "2026-12-26T04:06:35.017Z"
   },
   "162682": {
     "anisearchId": 18265,
@@ -748846,7 +748852,7 @@
         "Looking Up to Magical Girls"
       ]
     },
-    "fetchedAt": "2026-11-25T06:37:32.445Z"
+    "fetchedAt": "2026-12-26T04:04:51.012Z"
   },
   "162785": {
     "anisearchId": 18274,
@@ -750034,7 +750040,7 @@
         "Totto-chan. So wunderbar kann Schule sein."
       ]
     },
-    "fetchedAt": "2026-11-25T06:37:52.976Z"
+    "fetchedAt": "2026-12-26T04:05:04.869Z"
   },
   "162921": {
     "anisearchId": 18591,
@@ -750549,7 +750555,7 @@
         "Given Movie 2: Hiiragi Mix"
       ]
     },
-    "fetchedAt": "2026-11-25T06:37:59.727Z"
+    "fetchedAt": "2026-12-26T04:05:11.777Z"
   },
   "162989": {
     "anisearchId": 18288,
@@ -750618,7 +750624,7 @@
         "Mask Danshi wa Koishitakunai no ni"
       ]
     },
-    "fetchedAt": "2026-11-25T06:38:06.486Z"
+    "fetchedAt": "2026-12-26T04:05:18.699Z"
   },
   "162993": {
     "anisearchId": 18435,
@@ -750780,7 +750786,7 @@
         "Captain Tsubasa: Jr. Youth Arc"
       ]
     },
-    "fetchedAt": "2026-11-25T06:38:13.236Z"
+    "fetchedAt": "2026-12-26T04:05:25.603Z"
   },
   "163072": {
     "anisearchId": 18486,
@@ -751381,7 +751387,7 @@
         "Hori-san to Miyamura-kun: Piece"
       ]
     },
-    "fetchedAt": "2026-11-25T06:38:33.496Z"
+    "fetchedAt": "2026-12-26T04:05:46.396Z"
   },
   "163133": {
     "anisearchId": 18310,
@@ -751909,7 +751915,7 @@
       ],
       "adaptedFrom": "Manga"
     },
-    "fetchedAt": "2026-11-25T06:38:19.991Z"
+    "fetchedAt": "2026-12-26T04:05:32.542Z"
   },
   "163138": {
     "anisearchId": 18308,
@@ -752008,7 +752014,7 @@
       ],
       "adaptedFrom": "Light Novel"
     },
-    "fetchedAt": "2026-11-25T06:38:26.735Z"
+    "fetchedAt": "2026-12-26T04:05:39.456Z"
   },
   "163139": {
     "anisearchId": 18294,
@@ -752720,7 +752726,7 @@
         "Blue Lock: Season 2"
       ]
     },
-    "fetchedAt": "2026-11-25T06:38:40.259Z"
+    "fetchedAt": "2026-12-26T04:05:53.364Z"
   },
   "163147": {
     "anisearchId": 18316,
@@ -752837,7 +752843,7 @@
         "Bluelock Movie: Episode Nagi"
       ]
     },
-    "fetchedAt": "2026-11-25T06:38:47.020Z"
+    "fetchedAt": "2026-12-26T04:06:00.275Z"
   },
   "163151": {
     "anisearchId": 18317,
@@ -753785,7 +753791,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T06:39:00.542Z"
+    "fetchedAt": "2026-12-26T04:06:14.174Z"
   },
   "163363": {
     "anisearchId": 18494,
@@ -754120,7 +754126,7 @@
         "Spy Classroom 2nd Season"
       ]
     },
-    "fetchedAt": "2026-11-25T06:39:07.296Z"
+    "fetchedAt": "2026-12-26T04:06:21.138Z"
   },
   "163571": {
     "anisearchId": 18339,
@@ -754446,7 +754452,7 @@
         "Toemalog"
       ]
     },
-    "fetchedAt": "2026-11-25T06:46:47.761Z"
+    "fetchedAt": "2026-12-26T04:13:46.484Z"
   },
   "163786": {
     "anisearchId": 15350,
@@ -755448,7 +755454,7 @@
         "Welcome to the Komada Distillery"
       ]
     },
-    "fetchedAt": "2026-11-25T06:39:14.044Z"
+    "fetchedAt": "2026-12-26T04:06:28.052Z"
   },
   "164299": {
     "anisearchId": 18365,
@@ -758676,7 +758682,7 @@
         "Fly Me to the Moon: High School Days"
       ]
     },
-    "fetchedAt": "2026-11-25T06:39:27.567Z"
+    "fetchedAt": "2026-12-26T04:06:41.940Z"
   },
   "166215": {
     "anisearchId": 18504,
@@ -760863,7 +760869,7 @@
         "Golden Kamuy Season 5"
       ]
     },
-    "fetchedAt": "2026-11-25T06:39:34.323Z"
+    "fetchedAt": "2026-12-26T04:06:48.904Z"
   },
   "166522": {
     "anisearchId": 18502,
@@ -761088,7 +761094,7 @@
         "Kizuna no Allele Season 2"
       ]
     },
-    "fetchedAt": "2026-11-25T06:39:41.076Z"
+    "fetchedAt": "2026-12-26T04:06:55.817Z"
   },
   "166527": {
     "anisearchId": 18492,
@@ -761160,8 +761166,8 @@
     "descriptionDe": "Nach den Dreharbeiten zu »Heute süß« und der Teilnahme an der Reality-Dating-Show »Zeit für wahre Liebe« gibt es für Aqua keine Verschnaufpause, denn sein nächstes Projekt steht bereits an: das 2,5D-Theaterstück zum Hitmanga »Tokyo Blade« der Theatergruppe Lalalay. Doch er hat einen Hintergedanken: Seine verstorbene Mutter Ai könnte in der Gruppe ihren Liebhaber getroffen haben und der Regisseur des Stücks, Toshirou Kindaichi, weiß vielleicht mehr. Doch ganz so einfach ist die Sache nicht …\n\nAuch Akane und Kana haben es bei den Proben zu »Tokyo Blade« nicht immer leicht, denn zwischen ihnen entbrennt ein hitziger Kampf zweier Genies, den am Ende nur eine von ihnen gewinnen kann. Trotz Akanes Fähigkeit, das Innerste eines Charakters perfekt darzustellen, fehlt es dem Original an Charakterfülle. Daher hat Kana derzeit die Nase vorn, was nicht zuletzt an ihrer Fähigkeit liegt, sich auf ihre Spielpartner einzustellen, zumal es sich bei ihrem derzeitigen Spielpartner um den Stardarsteller von Lalalay handelt. Die Mangaka des Originalwerks macht es den jungen Schauspielern nicht unbedingt einfacher, als sie nach fünf Probetagen noch einmal das ganze Drehbuch umändern will …\n\nRuby, Kana und Memcho versuchen außerdem, gemeinsam ihre Karriere als Idols weiter aufzubauen. Doch auch ihr Weg ist nicht unbedingt einfach. Werden sie alles schaffen und ihre Ziele erreichen? Oder sind ihre Karrieren im Showbusiness bereits in jungen Jahren zum Scheitern verurteilt? \n\nQuelle: www.anisearch.de/anime/18488",
     "streams": [
       {
-        "provider": "amazon-de",
-        "url": "https://www.amazon.de/dp/B0D8FH5NC6?tag=anisearch.de-21"
+        "provider": "primevideo-channel-aniverse-de",
+        "url": "https://www.amazon.de/dp/B0D17H4PK4?tag=anisearch.de-21"
       },
       {
         "provider": "crunchyroll",
@@ -761279,7 +761285,7 @@
         "Oshi no Ko: Mein Star - Staffel 2"
       ]
     },
-    "fetchedAt": "2026-11-25T06:39:47.845Z"
+    "fetchedAt": "2026-12-26T04:07:02.806Z"
   },
   "166588": {
     "anisearchId": 21178,
@@ -762131,7 +762137,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T06:39:54.599Z"
+    "fetchedAt": "2026-12-26T04:07:10.014Z"
   },
   "166710": {
     "anisearchId": 18512,
@@ -762241,7 +762247,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T06:40:01.351Z"
+    "fetchedAt": "2026-12-26T04:07:16.963Z"
   },
   "166715": {
     "anisearchId": 18516,
@@ -762804,7 +762810,7 @@
         "Mushoku Tensei: Jobless Reincarnation - Staffel 2 Teil 2"
       ]
     },
-    "fetchedAt": "2026-11-25T06:40:08.128Z"
+    "fetchedAt": "2026-12-26T04:07:23.903Z"
   },
   "166896": {
     "anisearchId": 18527,
@@ -763392,7 +763398,7 @@
         "SAO Alternative: GGO 2"
       ]
     },
-    "fetchedAt": "2026-11-25T06:40:21.640Z"
+    "fetchedAt": "2026-12-26T04:07:37.761Z"
   },
   "167142": {
     "anisearchId": 18545,
@@ -764319,7 +764325,7 @@
         "2023 Pokémon World Championships CM"
       ]
     },
-    "fetchedAt": "2026-11-25T06:40:35.458Z"
+    "fetchedAt": "2026-12-26T04:07:44.687Z"
   },
   "167419": {
     "anisearchId": 18564,
@@ -764656,7 +764662,7 @@
         "Meine ganz besondere Hochzeit OVA"
       ]
     },
-    "fetchedAt": "2026-11-25T06:40:14.873Z"
+    "fetchedAt": "2026-12-26T04:07:30.834Z"
   },
   "167742": {
     "anisearchId": 18578,
@@ -765408,7 +765414,7 @@
         "My Hero Academia: You Are Next"
       ]
     },
-    "fetchedAt": "2026-11-25T06:40:42.204Z"
+    "fetchedAt": "2026-12-26T04:07:51.600Z"
   },
   "168081": {
     "anisearchId": 21578,
@@ -765617,7 +765623,7 @@
         "ポケットモンスター スカーレット・バイオレット 放課後のブレス"
       ]
     },
-    "fetchedAt": "2026-11-25T06:40:48.954Z"
+    "fetchedAt": "2026-12-26T04:07:58.535Z"
   },
   "168097": {
     "anisearchId": 21654,
@@ -766567,7 +766573,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T06:41:02.468Z"
+    "fetchedAt": "2026-12-26T04:08:12.396Z"
   },
   "168374": {
     "anisearchId": 18629,
@@ -766686,7 +766692,7 @@
         "Moto Tekikoku de Jiyuu Kimama na Hanayome Seikatsu wo Mankitsu Suru"
       ]
     },
-    "fetchedAt": "2026-11-25T06:41:09.232Z"
+    "fetchedAt": "2026-12-26T04:08:19.354Z"
   },
   "168500": {
     "anisearchId": 18641,
@@ -769967,7 +769973,7 @@
         "Meine ganz besondere Hochzeit Staffel 2"
       ]
     },
-    "fetchedAt": "2026-11-25T06:41:16.000Z"
+    "fetchedAt": "2026-12-26T04:08:26.283Z"
   },
   "169442": {
     "anisearchId": 18707,
@@ -771050,7 +771056,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T06:41:22.748Z"
+    "fetchedAt": "2026-12-26T04:08:33.211Z"
   },
   "169698": {
     "anisearchId": 18722,
@@ -772010,7 +772016,7 @@
         "Bakugan: Battle Planet Season 5"
       ]
     },
-    "fetchedAt": "2026-11-25T06:37:18.911Z"
+    "fetchedAt": "2026-12-26T04:04:37.136Z"
   },
   "169911": {
     "anisearchId": 18420,
@@ -772412,7 +772418,7 @@
         "Time Patrol Bon"
       ]
     },
-    "fetchedAt": "2026-11-25T06:41:43.018Z"
+    "fetchedAt": "2026-12-26T04:08:47.053Z"
   },
   "169931": {
     "anisearchId": 18740,
@@ -772516,7 +772522,7 @@
         "Voll kein Typ"
       ]
     },
-    "fetchedAt": "2026-11-25T06:41:49.784Z"
+    "fetchedAt": "2026-12-26T04:08:54.003Z"
   },
   "169932": {
     "anisearchId": 18997,
@@ -774073,7 +774079,7 @@
         "The Dangers in My Heart: Twi-Yaba"
       ]
     },
-    "fetchedAt": "2026-11-25T06:41:56.541Z"
+    "fetchedAt": "2026-12-26T04:09:00.938Z"
   },
   "170426": {
     "anisearchId": 3279,
@@ -774678,6 +774684,7 @@
   },
   "170535": {
     "anisearchId": 18933,
+    "descriptionDe": "Als eines Morgens Tims Pudding aus dem Kühlschrank verschwindet, macht sich Meisterdetektiv Pikachu auf die Suche nach dem Übeltäter. \n\nQuelle: www.anisearch.de/anime/18933",
     "streams": [
       {
         "provider": "youtube",
@@ -774688,7 +774695,7 @@
       "languages": [
         {
           "language": "Japanisch",
-          "title": "Meitantei Pikachu: Kareinaru Morning Routine",
+          "title": "Meitantei Pikachu: Karei naru Morning Routine",
           "titleNative": "名探偵ピカチュウ ～華麗なるモーニングルーティン～",
           "status": "Abgeschlossen",
           "released": "25.10.2023"
@@ -774756,7 +774763,7 @@
         "Detective Pikachu: Splendid Morning Routine"
       ]
     },
-    "fetchedAt": "2026-11-25T06:42:03.294Z"
+    "fetchedAt": "2026-12-26T04:09:07.889Z"
   },
   "170577": {
     "anisearchId": 18809,
@@ -775760,7 +775767,7 @@
         "Dungeon ni Deai wo Motomeru no wa Machigatte Iru darou ka: Familia Myth V - Houjou no Megami-hen"
       ]
     },
-    "fetchedAt": "2026-11-25T06:42:10.056Z"
+    "fetchedAt": "2026-12-26T04:09:14.851Z"
   },
   "170816": {
     "anisearchId": 18846,
@@ -776062,7 +776069,7 @@
         "Narenare"
       ]
     },
-    "fetchedAt": "2026-11-25T06:42:16.812Z"
+    "fetchedAt": "2026-12-26T04:09:21.801Z"
   },
   "170892": {
     "anisearchId": 17962,
@@ -776803,7 +776810,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T06:42:30.338Z"
+    "fetchedAt": "2026-12-26T04:09:35.731Z"
   },
   "170953": {
     "anisearchId": 18905,
@@ -777389,7 +777396,7 @@
         "Magilumiere magische Mädchen Inc."
       ]
     },
-    "fetchedAt": "2026-11-25T06:42:37.099Z"
+    "fetchedAt": "2026-12-26T04:09:42.687Z"
   },
   "171026": {
     "anisearchId": 19008,
@@ -778393,7 +778400,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T06:42:43.854Z"
+    "fetchedAt": "2026-12-26T04:09:49.649Z"
   },
   "171144": {
     "anisearchId": 18922,
@@ -781406,7 +781413,7 @@
         "The Old Man Reincarnated as a Villainess"
       ]
     },
-    "fetchedAt": "2026-11-25T06:42:57.386Z"
+    "fetchedAt": "2026-12-26T04:10:03.840Z"
   },
   "172463": {
     "anisearchId": 18987,
@@ -781534,10 +781541,11 @@
         "Jujutsu Kaisen 3rd Season",
         "Jujutsu Kaisen Season 3",
         "Jujutsu Kaisen: Culling Game Arc",
-        "Jujutsu Kaisen: Death Trip"
+        "Jujutsu Kaisen: Death Trip",
+        "Sorcery Fight: Culling Game"
       ]
     },
-    "fetchedAt": "2026-11-25T06:42:50.622Z"
+    "fetchedAt": "2026-12-26T04:09:56.625Z"
   },
   "172842": {
     "anisearchId": 18834,
@@ -782833,7 +782841,7 @@
         "Die Pommes-Elfe"
       ]
     },
-    "fetchedAt": "2026-11-25T06:43:04.144Z"
+    "fetchedAt": "2026-12-26T04:10:10.816Z"
   },
   "173441": {
     "anisearchId": 15870,
@@ -783846,7 +783854,8 @@
       "runtimeMinutes": 68,
       "season": "Sommer 2024",
       "studios": [
-        "100studio"
+        "100studio",
+        "Hurray!"
       ],
       "adaptedFrom": "Originalwerk",
       "websites": [
@@ -783863,7 +783872,7 @@
         "Suufunkan no Yell wo"
       ]
     },
-    "fetchedAt": "2026-11-25T06:43:10.900Z"
+    "fetchedAt": "2026-12-26T04:10:17.774Z"
   },
   "173956": {
     "anisearchId": 17048,
@@ -784366,7 +784375,7 @@
         "Nukige Mitai na Shima ni Sunderu Watashi wa Dou Surya Ii desu ka? (抜きゲーみたいな島に住んでる貧乳はどうすりゃいいですか？)"
       ]
     },
-    "fetchedAt": "2026-12-25T16:42:25.944Z"
+    "fetchedAt": "2026-12-26T04:01:29.849Z"
   },
   "174390": {
     "anisearchId": 19453,
@@ -785529,7 +785538,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T06:43:17.928Z"
+    "fetchedAt": "2026-12-26T04:10:24.735Z"
   },
   "174802": {
     "anisearchId": 19098,
@@ -786237,7 +786246,7 @@
       ],
       "adaptedFrom": "Videospiel"
     },
-    "fetchedAt": "2026-11-25T06:44:45.794Z"
+    "fetchedAt": "2026-12-26T04:11:55.130Z"
   },
   "175120": {
     "anisearchId": 19095,
@@ -786729,7 +786738,7 @@
         "Evil Blade"
       ]
     },
-    "fetchedAt": "2026-11-25T06:43:24.695Z"
+    "fetchedAt": "2026-12-26T04:10:31.701Z"
   },
   "175199": {
     "anisearchId": 19101,
@@ -786837,7 +786846,7 @@
         "Given: To the Sea"
       ]
     },
-    "fetchedAt": "2026-11-25T06:43:31.445Z"
+    "fetchedAt": "2026-12-26T04:10:38.657Z"
   },
   "175237": {
     "anisearchId": 21645,
@@ -787660,7 +787669,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T06:42:23.571Z"
+    "fetchedAt": "2026-12-26T04:09:28.756Z"
   },
   "175645": {
     "anisearchId": 21038,
@@ -788367,7 +788376,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T06:43:38.216Z"
+    "fetchedAt": "2026-12-26T04:10:45.631Z"
   },
   "176053": {
     "anisearchId": 19124,
@@ -788639,7 +788648,8 @@
           "released": "28.12.2024 - 15.03.2025",
           "publisher": [
             "Sentai",
-            "Muse Communication Co.,Ltd."
+            "Muse Communication Co.,Ltd.",
+            "MVM Entertainment Ltd."
           ]
         },
         {
@@ -788708,7 +788718,7 @@
         "I Live as an Elf Girl’s Pet"
       ]
     },
-    "fetchedAt": "2026-11-25T06:43:51.735Z"
+    "fetchedAt": "2026-12-26T04:10:59.537Z"
   },
   "176191": {
     "anisearchId": 19148,
@@ -788917,7 +788927,7 @@
         "Give It All"
       ]
     },
-    "fetchedAt": "2026-11-25T06:43:58.487Z"
+    "fetchedAt": "2026-12-26T04:11:06.533Z"
   },
   "176246": {
     "anisearchId": 19128,
@@ -789428,7 +789438,7 @@
       ],
       "adaptedFrom": "Originalwerk"
     },
-    "fetchedAt": "2026-11-25T06:44:05.246Z"
+    "fetchedAt": "2026-12-26T04:11:13.462Z"
   },
   "176292": {
     "anisearchId": 19154,
@@ -789521,7 +789531,7 @@
         "The Seven Deadly Sins: Four Knights of the Apocalypse (2024)"
       ]
     },
-    "fetchedAt": "2026-11-25T06:44:12.008Z"
+    "fetchedAt": "2026-12-26T04:11:20.420Z"
   },
   "176298": {
     "anisearchId": 19133,
@@ -792226,7 +792236,7 @@
       ],
       "adaptedFrom": "Novel"
     },
-    "fetchedAt": "2026-11-25T06:44:18.765Z"
+    "fetchedAt": "2026-12-26T04:11:27.355Z"
   },
   "177120": {
     "anisearchId": 19234,
@@ -793017,7 +793027,7 @@
         "The Quintessential Quintuplets: Specials 2"
       ]
     },
-    "fetchedAt": "2026-11-25T06:44:25.516Z"
+    "fetchedAt": "2026-12-26T04:11:34.291Z"
   },
   "177216": {
     "anisearchId": 8714,
@@ -794518,7 +794528,7 @@
         "Makina-san’s a Love Bot?!"
       ]
     },
-    "fetchedAt": "2026-11-25T06:44:32.279Z"
+    "fetchedAt": "2026-12-26T04:11:41.227Z"
   },
   "177512": {
     "anisearchId": 19218,
@@ -795948,7 +795958,7 @@
         "El verano en que Hikaru murió"
       ]
     },
-    "fetchedAt": "2026-11-25T06:44:39.041Z"
+    "fetchedAt": "2026-12-26T04:11:48.186Z"
   },
   "177697": {
     "anisearchId": 19270,
@@ -796686,7 +796696,7 @@
       ],
       "adaptedFrom": "Live-Action"
     },
-    "fetchedAt": "2026-11-25T06:45:39.895Z"
+    "fetchedAt": "2026-12-26T04:12:43.743Z"
   },
   "177879": {
     "anisearchId": 19332,
@@ -796932,7 +796942,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T06:44:52.557Z"
+    "fetchedAt": "2026-12-26T04:12:02.072Z"
   },
   "177922": {
     "anisearchId": 19333,
@@ -799136,7 +799146,7 @@
         "Ranma 1/2 (Completely New Anime)"
       ]
     },
-    "fetchedAt": "2026-11-25T06:45:06.104Z"
+    "fetchedAt": "2026-12-26T04:12:09.020Z"
   },
   "178548": {
     "anisearchId": 19380,
@@ -799758,7 +799768,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T06:45:12.849Z"
+    "fetchedAt": "2026-12-26T04:12:15.960Z"
   },
   "178729": {
     "anisearchId": 19428,
@@ -800356,10 +800366,12 @@
         "Go! Go! Loser Ranger! 2nd Season",
         "Ranger Reject 2",
         "Rangers’ Great Elimination Second Season",
-        "Sentai’s Great Elimination 2"
+        "Sentai’s Great Elimination 2",
+        "The Great Elimination of Rangers 2",
+        "The Great Elimination of Sentai 2"
       ]
     },
-    "fetchedAt": "2026-11-25T06:45:19.615Z"
+    "fetchedAt": "2026-12-26T04:12:22.911Z"
   },
   "178782": {
     "anisearchId": 19455,
@@ -801404,7 +801416,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T06:45:26.377Z"
+    "fetchedAt": "2026-12-26T04:12:29.837Z"
   },
   "179068": {
     "anisearchId": 19464,
@@ -801591,7 +801603,7 @@
         "Plus-Sized Elf Specials"
       ]
     },
-    "fetchedAt": "2026-11-25T06:46:13.959Z"
+    "fetchedAt": "2026-12-26T04:13:11.801Z"
   },
   "179207": {
     "anisearchId": 19822,
@@ -802040,7 +802052,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T06:45:33.138Z"
+    "fetchedAt": "2026-12-26T04:12:36.791Z"
   },
   "179344": {
     "anisearchId": 19471,
@@ -803831,7 +803843,7 @@
         "Mononoke the Movie: The Ashes of Rage"
       ]
     },
-    "fetchedAt": "2026-11-25T06:45:46.649Z"
+    "fetchedAt": "2026-12-26T04:12:50.697Z"
   },
   "179870": {
     "anisearchId": 16909,
@@ -804935,7 +804947,7 @@
         "aber meine Schülerinnen lassen mich nicht in Frieden!"
       ]
     },
-    "fetchedAt": "2026-11-25T06:46:00.177Z"
+    "fetchedAt": "2026-12-26T04:12:57.896Z"
   },
   "179965": {
     "anisearchId": 19490,
@@ -809325,7 +809337,7 @@
         "KonoSuba: God’s Blessing on This Wonderful World! 3 OVA"
       ]
     },
-    "fetchedAt": "2026-11-25T06:46:20.711Z"
+    "fetchedAt": "2026-12-26T04:13:18.730Z"
   },
   "181284": {
     "anisearchId": 20996,
@@ -809675,7 +809687,7 @@
         "Kaoru & Rin: So nah und doch so fern"
       ]
     },
-    "fetchedAt": "2026-11-25T06:46:27.486Z"
+    "fetchedAt": "2026-12-26T04:13:25.691Z"
   },
   "181447": {
     "anisearchId": 19601,
@@ -812476,7 +812488,7 @@
         "The Dangers in My Heart: Compilation Movie"
       ]
     },
-    "fetchedAt": "2026-11-25T06:46:34.245Z"
+    "fetchedAt": "2026-12-26T04:13:32.631Z"
   },
   "182333": {
     "anisearchId": 19754,
@@ -812862,7 +812874,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T06:46:41.010Z"
+    "fetchedAt": "2026-12-26T04:13:39.560Z"
   },
   "182483": {
     "anisearchId": 19669,
@@ -814033,10 +814045,12 @@
         "MHA 8",
         "Boku no Hero Academia 8",
         "My Hero Academia: Season 8",
-        "My Hero Academia: Staffel 8"
+        "My Hero Academia: Staffel 8",
+        "My Hero Academia: Temporada Final",
+        "My Hero Academia : La saison finale"
       ]
     },
-    "fetchedAt": "2026-11-25T06:46:54.528Z"
+    "fetchedAt": "2026-12-26T04:13:53.433Z"
   },
   "182920": {
     "anisearchId": 19749,
@@ -818028,6 +818042,7 @@
   },
   "184560": {
     "anisearchId": 19373,
+    "descriptionDe": "Seit seinem Wechsel an die renommierte Camelot Academy hat Gawains Golfspiel gewaltige Fortschritte gemacht. Sein Talent für weite Abschläge hat ihm unter den Nachwuchsgolfern der japanischen Akademie längst Respekt verschafft und ihm gemeinsam mit seinem Freund und Rivalen Lancelot Norman einen Platz im Camelot Cup eingebracht. Bei diesem traditionsreichen Turnier treten die besten Schüler der Camelot-Zweigstellen aus Japan, den USA und Großbritannien gegeneinander an.\n\nFür Gawain und seine Mitstreiter geht es nach England, wo sie sich sowohl im Team- als auch im Einzelwettbewerb gegen die anderen Akademien durchsetzen müssen. Als haushoher Favorit gilt das britische Team um Tristan Liones, das den Cup im vergangenen Jahr dominiert hat. Doch auch die Amerikaner haben mit Quester Phoenix einen Spieler in ihren Reihen, dessen Abschläge denen von Gawain in nichts nachstehen.\n\nSchon bald merkt Gawain, dass rohe Schlagkraft allein gegen solche Gegner nicht genügt. Um sich zu behaupten, muss er über sich hinauswachsen und Bahn für Bahn lernen, was es wirklich bedeutet, ein Golfer zu werden. \n\nQuelle: www.anisearch.de/anime/19373",
     "streams": [
       {
         "provider": "netflix",
@@ -818112,7 +818127,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T06:46:07.201Z"
+    "fetchedAt": "2026-12-26T04:13:04.842Z"
   },
   "184574": {
     "anisearchId": 19765,
@@ -818742,7 +818757,7 @@
         "Star Wars: Visions - Series 3"
       ]
     },
-    "fetchedAt": "2026-11-25T06:47:08.043Z"
+    "fetchedAt": "2026-12-26T04:14:00.360Z"
   },
   "184694": {
     "anisearchId": 19604,
@@ -818922,7 +818937,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T06:47:14.804Z"
+    "fetchedAt": "2026-12-26T04:14:07.309Z"
   },
   "184748": {
     "anisearchId": 19359,
@@ -819594,7 +819609,7 @@
         "NazoD"
       ]
     },
-    "fetchedAt": "2026-11-25T06:47:21.560Z"
+    "fetchedAt": "2026-12-26T04:14:14.238Z"
   },
   "184997": {
     "anisearchId": 19836,
@@ -820715,7 +820730,7 @@
         "Mobile Suit Gundam G-Quax"
       ]
     },
-    "fetchedAt": "2026-11-25T06:47:28.323Z"
+    "fetchedAt": "2026-12-26T04:14:21.173Z"
   },
   "185259": {
     "anisearchId": 20248,
@@ -821340,7 +821355,7 @@
         "2.5 Dimensional Seduction: Staffel 2"
       ]
     },
-    "fetchedAt": "2026-11-25T06:49:16.733Z"
+    "fetchedAt": "2026-12-26T04:16:12.320Z"
   },
   "185519": {
     "anisearchId": 19958,
@@ -823421,7 +823436,7 @@
         "Ranma 1/2 (Completely New Anime) 2"
       ]
     },
-    "fetchedAt": "2026-11-25T06:47:35.082Z"
+    "fetchedAt": "2026-12-26T04:14:28.110Z"
   },
   "185736": {
     "anisearchId": 19991,
@@ -824020,7 +824035,7 @@
         "Scarlet Without Limits"
       ]
     },
-    "fetchedAt": "2026-11-25T06:47:41.843Z"
+    "fetchedAt": "2026-12-26T04:14:35.020Z"
   },
   "185777": {
     "anisearchId": 12742,
@@ -825996,7 +826011,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T06:47:48.595Z"
+    "fetchedAt": "2026-12-26T04:14:41.950Z"
   },
   "186052": {
     "anisearchId": 20053,
@@ -827640,7 +827655,7 @@
         "Dragoran und der Postbote"
       ]
     },
-    "fetchedAt": "2026-11-25T06:47:55.343Z"
+    "fetchedAt": "2026-12-26T04:14:48.862Z"
   },
   "186561": {
     "anisearchId": 20153,
@@ -830503,7 +830518,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T06:48:02.104Z"
+    "fetchedAt": "2026-12-26T04:14:55.823Z"
   },
   "187303": {
     "anisearchId": 20267,
@@ -832424,7 +832439,7 @@
         "Record of Ragnarok III"
       ]
     },
-    "fetchedAt": "2026-11-25T06:48:08.862Z"
+    "fetchedAt": "2026-12-26T04:15:02.727Z"
   },
   "187924": {
     "anisearchId": 20290,
@@ -839640,7 +839655,7 @@
         "Red Dog Culture House Co., Ltd"
       ]
     },
-    "fetchedAt": "2026-11-25T06:48:15.617Z"
+    "fetchedAt": "2026-12-26T04:15:09.667Z"
   },
   "192261": {
     "anisearchId": 20479,
@@ -842735,7 +842750,8 @@
           "dubbed": true,
           "released": "02.10.2025 - 18.12.2025",
           "publisher": [
-            "Sentai"
+            "Sentai",
+            "MVM Entertainment Ltd."
           ]
         },
         {
@@ -842751,8 +842767,9 @@
         {
           "language": "Spanisch",
           "title": "Dusk Beyond the End of the World",
-          "status": "Zukünftig",
-          "released": "?"
+          "status": "Laufend",
+          "dubbed": true,
+          "released": "23.12.2026 - ?"
         },
         {
           "language": "Französisch",
@@ -842806,7 +842823,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T06:48:22.370Z"
+    "fetchedAt": "2026-12-26T04:15:16.568Z"
   },
   "195173": {
     "anisearchId": 21036,
@@ -843695,6 +843712,7 @@
           "language": "Englisch",
           "title": "Labyrinth",
           "status": "Abgeschlossen",
+          "dubbed": true,
           "released": "10.05.2026",
           "publisher": [
             "Cine Asia Films (AU)",
@@ -843705,7 +843723,7 @@
           "language": "Deutsch",
           "title": "Labyrinth",
           "status": "Zukünftig",
-          "released": "2026",
+          "released": "15.02.2027",
           "publisher": [
             "Anime House GmbH"
           ]
@@ -843746,7 +843764,8 @@
           "name": "Gaga Corporation"
         },
         {
-          "name": "Slow Curve Co., Ltd."
+          "name": "Slow Curve Co., Ltd.",
+          "role": "Original Work"
         },
         {
           "name": "Shouji KAWAMORI",
@@ -843777,7 +843796,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T06:48:29.124Z"
+    "fetchedAt": "2026-12-26T04:15:23.505Z"
   },
   "195436": {
     "anisearchId": 21738,
@@ -848429,6 +848448,7 @@
           "language": "Italienisch",
           "title": "Isekai Farming 2: Vita contadina in un altro mondo",
           "status": "Abgeschlossen",
+          "dubbed": true,
           "released": "06.04.2026 - 22.06.2026",
           "publisher": [
             "Yamato Video S.r.l."
@@ -848475,7 +848495,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T06:48:35.883Z"
+    "fetchedAt": "2026-12-26T04:15:30.421Z"
   },
   "197868": {
     "anisearchId": 20859,
@@ -848995,7 +849015,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T06:48:49.390Z"
+    "fetchedAt": "2026-12-26T04:15:44.304Z"
   },
   "198312": {
     "anisearchId": 20870,
@@ -849369,7 +849389,7 @@
         "La película Assassination Classroom: El Tiempo que Compartimos"
       ]
     },
-    "fetchedAt": "2026-11-25T06:48:56.463Z"
+    "fetchedAt": "2026-12-26T04:15:51.483Z"
   },
   "198374": {
     "anisearchId": 20879,
@@ -852342,7 +852362,7 @@
         "Dr. Stone Season 4"
       ]
     },
-    "fetchedAt": "2026-11-25T06:49:03.225Z"
+    "fetchedAt": "2026-12-26T04:15:58.446Z"
   },
   "199337": {
     "anisearchId": 20927,
@@ -853369,29 +853389,79 @@
     "fetchedAt": "2026-10-10T18:07:17.689Z"
   },
   "199448": {
-    "anisearchId": 20885,
-    "streams": [],
+    "anisearchId": 21592,
+    "streams": [
+      {
+        "provider": "crunchyroll",
+        "url": "https://www.crunchyroll.com/series/GEXH3W2EZ"
+      }
+    ],
     "info": {
       "languages": [
         {
           "language": "China",
-          "title": "Guimi Zhi Zhu: Tebie Pian - Liewu",
-          "titleNative": "Gui Mi Zhi Zhu: Te Bie Pian - Lie Wu",
-          "status": "Zukünftig",
-          "released": "2026 - ?"
+          "title": "Guimi Zhi Zhu: Tebie Pian",
+          "titleNative": "Gui Mi Zhi Zhu: Te Bie Pian",
+          "status": "Abgeschlossen",
+          "released": "20.06.2026 - 28.06.2026"
+        },
+        {
+          "language": "Englisch",
+          "title": "Lord of Mysteries Specials",
+          "status": "Abgeschlossen",
+          "dubbed": true,
+          "released": "20.06.2026 - 28.06.2026",
+          "publisher": [
+            "Crunchyroll"
+          ]
+        },
+        {
+          "language": "Deutsch",
+          "title": "Lord of Mysteries Specials",
+          "status": "Abgeschlossen",
+          "dubbed": true,
+          "released": "20.06.2026 - 28.06.2026",
+          "publisher": [
+            "Crunchyroll"
+          ]
+        },
+        {
+          "language": "Spanisch",
+          "title": "Lord of Mysteries Specials",
+          "status": "Abgeschlossen",
+          "dubbed": true,
+          "released": "20.06.2026 - 28.06.2026",
+          "publisher": [
+            "Crunchyroll"
+          ]
+        },
+        {
+          "language": "Französisch",
+          "title": "Lord of Mysteries Specials",
+          "status": "Abgeschlossen",
+          "dubbed": true,
+          "released": "20.06.2026 - 28.06.2026",
+          "publisher": [
+            "Crunchyroll"
+          ]
+        },
+        {
+          "language": "Italienisch",
+          "title": "Lord of Mysteries Specials",
+          "status": "Abgeschlossen",
+          "released": "20.06.2026 - 28.06.2026",
+          "publisher": [
+            "Crunchyroll"
+          ]
         }
       ],
       "format": "Web",
-      "episodes": 2,
-      "adaptedFrom": "Web Novel",
-      "synonyms": [
-        "Lord of Mysteries SP: Quarry",
-        "Lord of Mysteries Side Story: Prey",
-        "Lord of Mysteries Special: Prey",
-        "Lord of The Mysteries Special: Prey"
-      ]
+      "episodes": 3,
+      "runtimeMinutes": 24,
+      "season": "Sommer 2026",
+      "adaptedFrom": "Web Novel"
     },
-    "fetchedAt": "2026-12-12T06:05:28.888Z"
+    "fetchedAt": "2026-12-26T04:01:22.900Z"
   },
   "199449": {
     "anisearchId": 21206,
@@ -859289,7 +859359,7 @@
         "Gekijouban Jujutsu Kaisen: Shibuya Jihen Tokubetsu-hen Henshuuban x Shimetsu Kaiyuu Senkou Jouei"
       ]
     },
-    "fetchedAt": "2026-11-25T06:48:42.640Z"
+    "fetchedAt": "2026-12-26T04:15:37.358Z"
   },
   "204269": {
     "anisearchId": 21157,
@@ -864435,7 +864505,7 @@
         "Tom y Jerry: La Brújula Mágica"
       ]
     },
-    "fetchedAt": "2026-11-25T06:49:09.972Z"
+    "fetchedAt": "2026-12-26T04:16:05.380Z"
   },
   "206949": {
     "anisearchId": 21199,

@@ -38,6 +38,8 @@
    * Leerraum neu durchläuft (Last auf `innerText` ganzer Ahnenelemente, `tools/regex-last.mjs`).
    */
   globalThis.akPrimeZeilenNummer = (text) => {
+    /* Ohne Umbruch zählt nur der Textanfang (der Hydration-Block: zwei Millionen Zeichen in einer Zeile). */
+    if (!text.includes('\n')) return /^\s*(\d{1,3})\.\s+\S/.exec(text)?.[1]
     const nummer = /(\d{1,3})\.\s+(?=\S)/g
     for (let m; (m = nummer.exec(text)); ) {
       let a = m.index
@@ -51,13 +53,14 @@
     return undefined
   }
 
-  /** Amazons feste Sätze (und der Folgen-Reiter) aus sichtbarem Text bzw. Text samt Quelltext. */
-  function saetze(sichtbar, text) {
+  /** Amazons feste Sätze (und der Folgen-Reiter) aus sichtbarem Text bzw. aus Text oder Quelltext (einzeln geprüft: Zusammenkleben kopierte je Lesung Megabytes). */
+  function saetze(sichtbar, html) {
+    const steht = (satz) => satz.test(sichtbar) || satz.test(html)
     return {
       /** Amazons Satz auf einer Suche ohne Treffer — gelesen in `suchTreffer()`. */
       keineErgebnisse: /keine\s+ergebnisse|no\s+results\s+for/i.test(sichtbar),
-      fehlerseite: /keine funktionsf(?:ä|ae)hige Seite|Suchen Sie etwas?/i.test(text),
-      regionWeg: /In deiner Region nicht mehr auf Prime Video verf(?:ü|ue)gbar/i.test(text),
+      fehlerseite: steht(/keine funktionsf(?:ä|ae)hige Seite|Suchen Sie etwas?/i),
+      regionWeg: steht(/In deiner Region nicht mehr auf Prime Video verf(?:ü|ue)gbar/i),
       /**
        * Amazons dritter Satz für dasselbe Nein — und der einzige, den Filme
        * bekommen.
@@ -73,8 +76,8 @@
        * heute kein Angebot. Es wird als `weg` gemeldet, wie jedes andere Nein
        * auch, und ein späterer Lauf darf es zurücknehmen.
        */
-      nichtAbrufbar: /Dieses Video ist derzeit nicht verf(?:ü|ue)gbar/i.test(text),
-      stoerung: /Bei der Verarbeitung deiner Anfrage ist ein Fehler aufgetreten/i.test(text),
+      nichtAbrufbar: steht(/Dieses Video ist derzeit nicht verf(?:ü|ue)gbar/i),
+      stoerung: steht(/Bei der Verarbeitung deiner Anfrage ist ein Fehler aufgetreten/i),
       hatFolgenReiter: folgenReiter(sichtbar),
     }
   }
@@ -115,9 +118,8 @@
   }
 
   globalThis.akPrimeSeitenLage = (sichtbar, html, regionFolgen, folgenLautSeite) => {
-    const text = `${sichtbar} ${html}`
     return {
-      ...saetze(sichtbar, text),
+      ...saetze(sichtbar, html),
       staffelZahl: staffelZahl(sichtbar, html),
       /**
        * Welche **einzelnen Folgen** den Regionshinweis in ihrer Kachel tragen.

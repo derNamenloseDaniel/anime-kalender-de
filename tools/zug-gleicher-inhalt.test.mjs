@@ -64,12 +64,16 @@ const jq = (daten, filter) => execFileSync('jq', ['-r', filter], { input: JSON.s
 
 let nummer = 0
 /** `zugStandAmKopf` über einem frischen Klon wie im Nacht-Merger (ein Commit tief); `git` darf Aufrufe abfangen, `antwort` die Antwort ändern. */
-function stand(zug, kopf, { git: fange = null, antwort = (x) => x } = {}) {
+function stand(zug, kopf, { git: fange = null, antwort = (x) => x, ohneRest = false } = {}) {
   sh(quelle, ['branch', '-f', 'zug', zug])
   const klon = join(wurzel, `klon-${++nummer}`)
   sh(wurzel, ['clone', '-q', '--no-tags', '--depth=1', '--single-branch', '--branch', 'zug', `file://${quelle}`, klon])
   const git = (args) => fange?.(args) ?? sh(klon, args)
-  const gh = (args) => jq(args[1].includes('/compare/zug...') ? antwort(compare(zug, kopf)) : compare(kopf, zug), args.at(-1))
+  const gh = (args) => {
+    if (args[1] === `repos/o/r/compare/zug...${kopf}`) return jq(antwort(compare(zug, kopf)), args.at(-1))
+    if (ohneRest || !/^repos\/o\/r\/compare\/[0-9a-f]{40}\.\.\.zug$/.test(args[1])) throw new Error(`kein Weg: ${args[1]}`)
+    return jq(compare(kopf, zug), args.at(-1))
+  }
   return zugStandAmKopf(gh, 'o/r', kopf, git)
 }
 const gemeinsam = (...args) => stand(...args).ueberschneidung
@@ -81,6 +85,7 @@ const zug = commit(basis, 'zug-1', { ...NEU, 'code/a.ts': 'zug\n', 'code/b.ts': 
   const s = stand(zug, kopf)
   pruefe('gleicher Blob auf beiden Seiten (Fall 8200 und 8216): keine Überschneidung', s, { hinter: 1, ueberschneidung: [] })
   pruefe('… und damit frei für das Tor', hinterZugGrund(s.hinter, s.ueberschneidung), null)
+  pruefe('auch wenn es nur eine Datei ist', gemeinsam(zug, commit(basis, 'eine-gleiche', { 'liste/anker.json': NEU['liste/anker.json'] })), [])
 }
 {
   const kopf = commit(basis, 'gemischt', { ...NEU, 'code/a.ts': 'pr\n', 'code/b.ts': 'zug\n', 'code/c.ts': 'pr\n' })
@@ -113,10 +118,18 @@ const zug = commit(basis, 'zug-1', { ...NEU, 'code/a.ts': 'zug\n', 'code/b.ts': 
   const alle = Object.keys(NEU).sort()
   pruefe('compare nennt keinen Blob: zählt', gemeinsam(zug, kopf, { antwort: (a) => ({ ...a, files: a.files.map(({ filename, status }) => ({ filename, status })) }) }), alle)
   const ohne = (befehl) => (args) => {
-    if (args[0] === befehl) throw new Error(`${befehl} geht nicht`)
+    if (args[0] === befehl) throw new Error(`${befehl} geht nicht\nzweite Zeile`)
     return null
   }
-  pruefe('git liest zug nicht: zählt', gemeinsam(zug, kopf, { git: ohne('ls-tree') }), alle)
+  const gemeldet = []
+  const echt = console.error
+  console.error = (t) => gemeldet.push(t)
+  const blind = gemeinsam(zug, kopf, { git: ohne('ls-tree') })
+  const nichts = stand(zug, kopf, { git: ohne('fetch'), ohneRest: true })
+  console.error = echt
+  pruefe('git liest zug nicht: zählt', blind, alle)
+  pruefe('… und steht mit der ersten Zeile des Fehlers im Protokoll', gemeldet[0], 'Inhalt der gemeinsamen Dateien unlesbar, alle zählen: ls-tree geht nicht')
+  pruefe('zug weder über git noch über REST lesbar: unlesbar, der Abstand bleibt', nichts, { hinter: 1, ueberschneidung: null })
   pruefe('Spitze nicht geholt (dann ist origin/zug vielleicht veraltet): zählt', gemeinsam(zug, kopf, { git: ohne('fetch') }), alle)
   const viele = (a) => ({ ...a, files: Array.from({ length: COMPARE_DATEIEN_MAX }, () => a.files[0]) })
   pruefe('mehr Dateien, als compare nennt: der Kopf wird über git gelesen, gleiche Dateien zählen nicht', gemeinsam(zug, kopf, { antwort: viele }), [])

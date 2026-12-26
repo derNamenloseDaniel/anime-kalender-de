@@ -1566,15 +1566,15 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
    * dem Kanal, hat 2. Offenbar zeigt Amazon dort die
    * Sprachen des Kanals, nicht die der Folge.
    *
-   * Ein Kauftitel zaehlt nicht als Kanal: Was gekauft wird, hat seine
-   * eigene Tonspur, und die kennt Amazon.
+   * Kauftitel und `freewithads` (kostenlos mit Werbung, kein Abo eines
+   * Kanals) zaehlen nicht: Dort gilt Amazons Angabe zur Tonspur.
    */
   function ueberKanal() {
     return ueberKanalRechnen()
   }
 
   function ueberKanalRechnen() {
-    const gefunden = abos()
+    const gefunden = abos().filter((a) => !/^freewithads$/i.test(a))
     if (!gefunden.length) return false
     if (gefunden.some((a) => /^prime$/i.test(a))) return false
     const art = zugangsart()

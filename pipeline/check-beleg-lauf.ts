@@ -250,8 +250,8 @@ pruefe('Fremdtext nach passender Lesung: „Bild vom“ der Meldung nennt den Ta
 
 /* Adressen ohne Namen bleiben nicht still (Prüfer-Runde 1, 15 solche aniSearch-Adressen im Bestand). */
 const NAMENLOS = 'https://www.anisearch.de/article/2,namenlos'
-const log9 = await ausgabe(() => lauf([GODS, NAMENLOS, JOYN], { gedaechtnis: {}, gruppen: new Map([[GODS, gods.get(GODS)!]]), gelesen: godsLesen(RICHTIG) }))
-pruefe('Ohne Namen: eine von zwei aniSearch-Adressen steht als WARNUNG mit Zählung im Lauf-Log (Joyn zählt nicht)', log9.includes('⚠ WARNUNG 1 von 2 gelesenen aniSearch-Adressen ohne Namen'), log9)
+const log9 = await ausgabe(() => lauf([GODS, NAMENLOS, DISNEY], { gedaechtnis: {}, gruppen: new Map([[GODS, gods.get(GODS)!]]), gelesen: godsLesen(RICHTIG) }))
+pruefe('Ohne Namen: eine von zwei aniSearch-Adressen steht als WARNUNG mit Zählung im Lauf-Log (Disney+ zählt nicht)', log9.includes('⚠ WARNUNG 1 von 2 gelesenen aniSearch-Adressen ohne Namen'), log9)
 const log10 = await ausgabe(() => lauf([GODS], { gedaechtnis: {}, gruppen: gods, gelesen: godsLesen(RICHTIG) }))
 pruefe('Ohne Namen: sind alle Namen bekannt, gibt es keine Zeile', !log10.includes('ohne Namen'), log10)
 

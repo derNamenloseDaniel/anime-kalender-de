@@ -3,6 +3,7 @@
  * was ausgelassen wird, und dass das Abrufmaximum nur echte Abrufe zählt.
  */
 import { neueQuellen, pruefeQuellen, urteilVon, wirdAusgelassen } from './lib/neue-quellen.ts'
+import { statusVon } from './neue-quellen-pruefen.ts'
 
 const fehler: string[] = []
 const pruefe = (name: string, ok: boolean, info?: unknown) => {
@@ -64,6 +65,21 @@ pruefe('Maximum 3 Abrufe, ausgelassene zählen nicht mit', gefragt.length === 3,
 pruefe('Urteile in Reihenfolge', befunde.map((b) => b.urteil).join() === 'tot,ausgelassen,nichtauskunft,ok,ungeprueft', befunde.map((b) => b.urteil))
 const zeitueberschreitung = await pruefeQuellen([{ datei: 'd', schluessel: 's', adresse: 'https://a.test/x' }], async () => null, 5)
 pruefe('Zeitüberschreitung ist Nichtauskunft', zeitueberschreitung[0].urteil === 'nichtauskunft')
+
+// Weiterleitung zu Joyn: keine Anfrage dorthin, kein Statuscode
+const echt = globalThis.fetch
+const angefragt: string[] = []
+globalThis.fetch = (async (a: string) => {
+  angefragt.push(a)
+  return a.includes('kurz.test') ? new Response(null, { status: 302, headers: { location: 'https://www.joyn.de/serien/x' } }) : new Response('', { status: 200 })
+}) as typeof fetch
+try {
+  pruefe('Weiterleitung zu Joyn ergibt keinen Statuscode', (await statusVon('https://kurz.test/x')) === null)
+  pruefe('eine erlaubte Adresse liefert ihren Statuscode', (await statusVon('https://a.test/x')) === 200)
+} finally {
+  globalThis.fetch = echt
+}
+pruefe('Joyn wird auch über eine Weiterleitung nie angefragt', !angefragt.some((a) => a.includes('joyn')), angefragt)
 
 if (fehler.length) {
   console.error(`check-neue-quellen-lib: ${fehler.join('; ')}`)

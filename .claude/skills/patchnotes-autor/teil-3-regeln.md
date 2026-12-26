@@ -1,4 +1,4 @@
-# Patch-Notes-Autor: die Stimme der Webseite — Einordnung, Schreibregeln, Selbstprüfung, Tooltip
+# Patch-Notes-Autor: die Stimme der Webseite — Einordnung, Schreibregeln, Selbstprüfung
 
 Teil 3 von 4 des Skills `patchnotes-autor`; Einstieg: [SKILL.md](SKILL.md).
 
@@ -12,7 +12,7 @@ Teil 3 von 4 des Skills `patchnotes-autor`; Einstieg: [SKILL.md](SKILL.md).
 | **Mehr Daten** | Neue oder korrigierte Termine, Belege, Titel – sichtbar im Kalender | „YAIBA: Samurai Legend läuft ab 05.11. als TV-Premiere auf ProSieben MAXX.“ |
 | *nicht aufnehmen* | Unsichtbar für Besucher: Prüfketten, Pipeline-Umbau, Agenten, Erweiterung, Worker ohne sichtbare Wirkung | – |
 
-Grenzfälle: Ein Umbau, der die Seite spürbar schneller macht, ist „Verbessert“ (mit gemessener Zahl). Ein Bugfix, den kaum jemand bemerkt hat, wird kurz oder entfällt. Ein Datenfix für einen einzelnen Titel nur, wenn er gerade läuft oder gefragt ist.
+Grenzfälle: Ein Umbau, der die Seite spürbar schneller macht, ist „Verbessert“ (mit gemessener Zahl). Ein Bugfix, den kaum jemand bemerkt hat, wird kurz oder entfällt. Ein Datenfix für einzelne Titel bekommt ein `thema` (Teil 2), keine eigene Zeile.
 
 ## Hervorheben
 
@@ -28,14 +28,11 @@ Pro Tag **höchstens zwei** Einträge als Höhepunkt (`highlight: true`): den, d
 - Deutsch, Du-Form, keine Fachwörter aus dem Code (kein `franchiseId`, „Pille“ nur, wenn Besucher das Wort kennen – sonst „Anbieter-Knopf“). Ebenso „Abzeichen“, „Kachel-Bedingung“: Code- und PR-Wörter; den sichtbaren Wortlaut der Seite nehmen (PR 2477, 31.10.2026). Der Zähler trennt an Leerzeichen, „…“ und „Rock!:“ zählen je als Wort.
 - Nichts versprechen, was nicht live ist; nichts behaupten ohne Beleg (Projektregel). Unsicheres („voraussichtlich“, „≈“) bleibt so gekennzeichnet.
 - Keine Geberschuld („wir haben uns Mühe gegeben“), keine Entschuldigung, keine Ehrlichkeits-Floskeln.
-- Gleiches bündeln: drei kleine Datenfixes desselben Tages = ein Eintrag.
+- Ein Eintrag, ein Thema: Was mit „Dazu“ anfinge, ist ein zweiter Eintrag oder entfällt. Weder `text` noch `untertitel` endet mit einem Satzpunkt.
+- Keine zwei Zeilen am selben Tag über dieselbe Stelle der Seite: die vorhandene ergänzen.
 
 ## Selbstprüfung vor dem PR
 
 Für jeden Eintrag: Würde ein Fan, der die Seite seit einer Woche nutzt, ihn verstehen, ohne die Seite zu öffnen? Weiß er, wo er hinschauen muss? Ist es wahr und schon live? Wenn eine Antwort nein ist: umschreiben oder streichen.
 
 **Jede Zahl: Bestand oder Zuwachs? (PR 5490, 30.11.2026)** „215 Titel“ war der Zuwachs, der Bestand auf main 216. Vor dem PR die Zahl auf main zählen und im Text sagen, welche es ist („216 Titel“ oder „215 weitere“); Vorrat-Einträge tragen das Merge-Datum, ihre Zahlen am Freigabetag neu zählen.
-
-## Tooltip „heute“ (Daniel, 11.10.2026)
-
-Jeder Tag nach dem Stempel `data/patchnotes/_ueberarbeitet-bis.txt` trägt im Dialog einen Stift mit Tooltip (Konstante `heuteHinweis` in `web/src/lib/patchnotes-texte.ts`): seine Einträge sind Entwürfe. Der Stift hängt am Stempel, nicht am Kalendertag (17.10.2026). Wortlaut am 13.10.2026 im ersten Lauf gekürzt; im täglichen Lauf nur noch mitlesen, ob er zu den Einträgen passt.

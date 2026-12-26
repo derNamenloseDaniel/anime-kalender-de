@@ -20,7 +20,8 @@ export function geaenderteEintragsPfade(nameStatus: string): string[] {
 /** Dateiname ohne Endung und der Text, den die Seite zeigt (Text + Untertitel). */
 export function eintragsText(pfad: string, inhalt: string): { name: string; text: string } {
   const eintrag = yaml.load(inhalt, { schema: yaml.JSON_SCHEMA }) as Record<string, unknown>
-  return { name: pfad.slice(`${ORDNER}/`.length, -'.yaml'.length), text: `${String(eintrag.text ?? '')} | ${String(eintrag.untertitel ?? '')}` }
+  const namen = Array.isArray(eintrag.titel) ? eintrag.titel.join(' | ') : ''
+  return { name: pfad.slice(`${ORDNER}/`.length, -'.yaml'.length), text: `${String(eintrag.text ?? '')} | ${String(eintrag.untertitel ?? '')}${namen && ` | ${namen}`}` }
 }
 
 /** Die im PR neuen oder geänderten Einträge, gelesen aus dem Arbeitsbaum (Kopf des PR). */

@@ -11,8 +11,9 @@ import { umleiteKarte, umleiteListe } from '../web/src/lib/ak-umleiten.ts'
 import { loadDubChecks, neinHandbelege } from './lib/dub-confirmed.ts'
 import { alsTitel, type CartoonEintrag } from './lib/cartoons.ts'
 import { ohneTote, SERIE_VON_HAND } from './lib/cartoon-aufnahme.ts'
-import { meldeTitel } from './lib/quarantaene.ts'
+import { meldeTitel, mitZurueckgestellten } from './lib/quarantaene.ts'
 import { fehlendeAnbieter } from './bau/cartoon-zu-anime.ts'
+import { urteilJaJeWeg } from './bau/urteil-schliesst-luecken.ts'
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
@@ -44,7 +45,8 @@ console.log('\nCartoon oder Anime (ausgelieferter Datensatz):')
   pruefe('Jede Ausnahme gehört zu einem noch ausgelieferten Cartoon (sonst streichen)', Object.keys(ZWILLING_AUSNAHMEN).every((id) => ids.has(Number(id))), Object.keys(ZWILLING_AUSNAHMEN).filter((id) => !ids.has(Number(id))))
 
   const umzug = lies<[number, number][]>('data/cartoon-umzug.json')
-  const anIds = new Set(anime.map((a) => a.id))
+  /* Ein zurückgestellter Anime (Titel-Quarantäne) fehlt mit Grund. */
+  const anIds = mitZurueckgestellten(new Set(anime.map((a) => a.id)))
   /* Das Ziel ist ein Anime oder, bei einem doppelten Cartoon (`SERIE_VON_HAND`), der bleibende Cartoon. */
   const zielDa = (a: number) => (a < 0 ? ids.has(a) && Object.values(SERIE_VON_HAND).includes(a) : anIds.has(a))
   pruefe('Umzug: jeder umgezogene Cartoon ist weg, sein Ziel wird ausgeliefert', umzug.every(([c, a]) => c < 0 && !ids.has(c) && zielDa(a)), umzug.filter(([c, a]) => ids.has(c) || !zielDa(a)))
@@ -60,8 +62,10 @@ console.log('\nCartoon oder Anime (ausgelieferter Datensatz):')
   const handNein = neinHandbelege(loadDubChecks())
   const fehlend = umzug.flatMap(([c, a]) => (roh[String(c)] && nachId.get(a) ? fehlendeAnbieter(alsTitel(roh[String(c)]!), nachId.get(a)!, handNein).map((s) => [c, a, s.platform]) : []))
   keiner('Umzug: kein Anbieter des umgezogenen Cartoons fehlt am Anime-Titel', fehlend.map(([, a]) => a as number), fehlend)
-  const uebernahmeFalsch = (a: Title) => (a.streams ?? []).some((t) => t.herkunft === 'tmdb' && (t.dub !== undefined || (a.streams ?? []).filter((s) => s.platform === t.platform).length !== 1))
-  keiner('Umzug: ein übernommener Anbieter trägt keine Sprachangabe und steht am Titel nicht noch einmal', anime.filter(uebernahmeFalsch).map((a) => a.id))
+  const gemessen = urteilJaJeWeg()
+  const spracheErlaubt = (a: Title, t: Title['streams'][number]) => t.dub === undefined || (t.dub === true && gemessen.has(`${a.id}|${t.platform}`))
+  const uebernahmeFalsch = (a: Title) => (a.streams ?? []).some((t) => t.herkunft === 'tmdb' && (!spracheErlaubt(a, t) || (a.streams ?? []).filter((s) => s.platform === t.platform).length !== 1))
+  keiner('Umzug: ein übernommener Anbieter trägt nur eine gemessene Sprachangabe und steht am Titel nicht noch einmal', anime.filter(uebernahmeFalsch).map((a) => a.id))
   const belege = new Set(loadDubChecks().map((b) => b.anilistId))
   pruefe('Umzug: kein Handbeleg hängt noch an einem umgezogenen Cartoon (sonst auf den Anime-Titel umhängen)', umzug.every(([c]) => !belege.has(c)), umzug.filter(([c]) => belege.has(c)))
   const abbild = new Map(paare)

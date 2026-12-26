@@ -44,7 +44,14 @@ const ohneStart = lege(12, { dvon: '2022-07-06', pub: ['Crunchyroll'] })
 const ohneErstausgabe = lege(13, cr('2022-07-06'))
 delete ohneErstausgabe.deErstausgabe
 
+const meldungen: string[] = []
+const konsole = console.log
+console.log = (...teile: unknown[]) => void meldungen.push(teile.join(' '))
 uebernehmeAnisearchErstausgabe({ releases: [], titles: titel })
+console.log = konsole
+pruefe('die Baumeldung nennt Zahl und Kennungen', meldungen.filter((m) => m.includes('Katalogtage')), [
+  '[pipeline] 4 Katalogtage von Crunchyroll am japanischen Start ohne deutschen Ton dort, nicht als Synchro-Datum: 90000001, 90000002, 90000003, 90000005',
+])
 
 pruefe('Tag weg, Disc-Verlag bleibt, Synchro bleibt', mitDisc.deErstausgabe, { synchro: true, publisher: 'AniMoon Publishing GmbH' })
 pruefe('ohne Disc-Verlag bleibt nur die Synchro', ohneDisc.deErstausgabe, { synchro: true })
@@ -80,4 +87,4 @@ const eigene = [...gepaart.values()].find((t) => t.id > 6 && t.deErstausgabe)!
 pruefe('eigene aniSearch-Zeile merkt sich den Katalog', katalogTage.get(eigene.id)?.dvon, eigene.deErstausgabe!.von)
 
 if (fehler) process.exit(1)
-console.log('Katalogtag bei Crunchyroll: 17 Fälle grün')
+console.log('Katalogtag bei Crunchyroll: 18 Fälle grün')

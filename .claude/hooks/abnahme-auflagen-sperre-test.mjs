@@ -51,6 +51,7 @@ assert.equal(entscheide(6162, abnahme('x'), [urteil1, urteil2]).erlaubt, false, 
 assert.equal(entscheide(6162, abnahme('A1 A2 A3'), [urteil1, urteil2]).erlaubt, true, 'zweites ändern-Urteil (4 Auflagen) zählt nicht als Runde 1')
 assert.equal(entscheide(6162, abnahme('A1 A2 A3 A4'), [urteil2, urteil1]).erlaubt, true)
 assert.equal(entscheide(6162, abnahme('x'), [frei]).erlaubt, true, 'kein ändern-Urteil → frei')
+assert.equal(entscheide(6162, abnahme('x'), [{ ...urteil1, body: `${urteil1.body}\n<!-- pruefer-mechanisch: kette -->\n` }]).erlaubt, true, 'Urteil ohne Modellaufruf ist keine Runde 1')
 assert.equal(entscheide(6162, abnahme('x'), []).erlaubt, true, 'keine Kommentare → frei')
 assert.equal(entscheide(6162, abnahme('x'), [{ body: 'Urteil: **aendern**\n1. x', created_at: urteil1.created_at }]).erlaubt, true, 'ändern ohne Prüfer-Review-Kopf → frei')
 assert.equal(entscheide(6162, '## Nachtrag (Kopf abc)\nnichts', [urteil1]).erlaubt, true, 'anderer Nachtrag ohne Abnahme-Überschrift → frei')

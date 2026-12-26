@@ -22,6 +22,7 @@ import { DATENBAU_NAME, pruefeDatenbau } from './pr-kette-datenbau.mjs'
 import { ortFehler, ortZeile } from './pr-kette-ort.mjs'
 import { WAECHTER_NAME, pruefeWaechter } from './pr-kette-waechter.mjs'
 import { pruefeRahmen, pruefeSchrittfolge } from './pr-kette-rahmen.mjs'
+import { isDeepStrictEqual } from 'node:util'
 import { DOKU_NAME, IF_VOLLE_KETTE, NEEDS_SCOPE, SCHNELLWEG_NAME, SCOPE_NAME, pruefeSchnellweg } from './pr-kette-schnellweg.mjs'
 
 const WURZEL = resolve(import.meta.dirname, '..')
@@ -74,6 +75,8 @@ const ERLAUBTE_ACTIONS = ['actions/checkout@v4', './.github/actions/kette-einric
 const BAU_JOB = 'bau'
 const UPLOAD_WITH = { path: 'dist', 'retention-days': 3 }
 const BAU_ENV = { PAGES_BASE: '/', VITE_NEWSLETTER_API: '${{ vars.NEWSLETTER_API_URL }}' }
+/** Einziger `run` ohne `npm run`: der Vergleich der Startgröße mit der Basis (tools/start-budget-basis.mjs, immer Exit 0), wörtlich und nur im Job `bau`. */
+const START_BASIS_SCHRITT = { name: 'Startgröße der Basis', env: BAU_ENV, run: 'node tools/start-budget-basis.mjs' }
 /** Einzige Schritte mit Token: `check:logic-1`/`-2` in den Jobs `logik`/`logik2` liest die PR-Kommentare (Ausweg der Patch-Notes-Pflicht). Das Token trägt nur `contents: read`; Kommentare eines öffentlichen Repos sind ohnehin öffentlich. */
 const LOGIK_SCHRITTE = { logik: 'npm run check:logic-1', logik2: 'npm run check:logic-2' }
 const LOGIK_ENV = { GH_TOKEN: '${{ github.token }}' }
@@ -129,6 +132,7 @@ function pruefeSammler(jobs, sammlerId) {
 
 /** Verstöße eines Teiljob-Schritts: nur bekannte Schlüssel, `uses` nur aus der Liste, `run` nur als `npm run <name>` mit Name aus `check:vor-commit`, env nur PAGES_BASE. */
 function pruefeTeiljobSchritt(id, s, vorCommit) {
+  if (id === BAU_JOB && isDeepStrictEqual(s, START_BASIS_SCHRITT)) return []
   const fehler = fremdeSchluessel(s, SCHRITT_SCHLUESSEL).map((k) => `Teiljob "${id}": Schlüssel "${k}" am Schritt nicht erlaubt`)
   if (s.uses !== undefined && !ERLAUBTE_ACTIONS.includes(s.uses)) fehler.push(`Teiljob "${id}": uses "${s.uses}" nicht erlaubt`)
   if (s.run !== undefined && pruefName(s.run) === null) fehler.push(`Teiljob "${id}": run ist nicht exakt "npm run <name>" (${JSON.stringify(s.run)})`)

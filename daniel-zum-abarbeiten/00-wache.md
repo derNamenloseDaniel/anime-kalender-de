@@ -1,6 +1,6 @@
 # Wache — Bestand und Briefkasten
 
-**⚠ Auffälligkeit** · letzter Befund vom 25.12.2026 um 15:48 Uhr
+**⚠ Auffälligkeit** · letzter Befund vom 26.12.2026 um 15:12 Uhr
 
 Diese Zeile nennt den letzten **Befund**, nicht den letzten Lauf: Seit dem 26.09.2026 wird nur noch
 ein Befund committet (Daniel: „Behalten, still bei Ruhe"). Ob die Wache täglich läuft, steht in
@@ -20,72 +20,73 @@ komisch vorkam. Das soll ihm keiner mehr abverlangen.
 ## Was aufgefallen ist
 
 - Patch Notes: wikipedia-sprecher-seven-bleach-strike liegt seit 2026-12-16 im Vorrat (wartet auf: Nächster Tageslauf mit Bau der Wikipedia-Sprecher nach diesem PR. Probe: public/data/voices, Titel 20789 (The Seven Deadly Sins) hat Rollen mit Patrick Bach und Daniela Reidies; Titel 116674, 3667 und 162291 tragen den Vermerk wikipedia.unsicher, sofern ihre deutsche Fassung anderweitig belegt ist. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben
-- 1 Urteile verloren (1 weitere sind begründet entfernt); adn: 1 Synchro-Belege weniger (1 weitere sind begründet entfernt); adn: fehlt Dorohedoro: Teuflische Anekdoten (114622): https://animationdigitalnetwork.com/de/video/1375-dorohedoro/31275-ova-13 (kein link-check-Eintrag)
-- 1 Titel ohne Synchro-Beleg
+- 1 Titel sind gemeldet und stehen trotzdem auf der Prüfliste:
+- Terminableitung: 2 Serien mehr wegen „Datum für „kein Termin“, gemerkter Tag ist der des Originals" (jetzt 2)
+- Terminableitung: 1 Serien mehr wegen „Datum für „kein Termin“, kein früherer Tag gemerkt" (jetzt 1)
 
 ## Bestand — die letzten 24 Stunden
 
 ```
 ⚠  Patch Notes: wikipedia-sprecher-seven-bleach-strike liegt seit 2026-12-16 im Vorrat (wartet auf: Nächster Tageslauf mit Bau der Wikipedia-Sprecher nach diesem PR. Probe: public/data/voices, Titel 20789 (The Seven Deadly Sins) hat Rollen mit Patrick Bach und Daniela Reidies; Titel 116674, 3667 und 162291 tragen den Vermerk wikipedia.unsicher, sofern ihre deutsche Fassung anderweitig belegt ist. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben
 
-31 Läufe in den letzten 1 Tagen (3537 insgesamt)
+36 Läufe in den letzten 1 Tagen (3571 insgesamt)
 
-24.12., 18:35  Bestand — zusammenführ   verweise +1, mitUrteil -2, ohneUrteil +3, releases +1, termine +12
-            ℹ  erklärt, nicht rot: adn: Weg verschoben – JoJo’s Bizarre Adventure: Golden Wind (102883): https://animationdigitalnetwork.com/de/video/444-jojo-s-bizarre-adventure → JoJo’s Bizarre Adventure (14719)
-            ⚠  1 Urteile verloren (1 weitere sind begründet entfernt); adn: 1 Synchro-Belege weniger (1 weitere sind begründet entfernt); adn: fehlt Dorohedoro: Teuflische Anekdoten (114622): https://animationdigitalnetwork.com/de/video/1375-dorohedoro/31275-ova-13 (kein link-check-Eintrag)
-               • Bakugan: Mechtanium Surge (10330) · primevideo · Synchro-Beleg weg (link-check: 503 am 2026-11-29)
-               • Bakugan: Mechtanium Surge (10330) · primevideo · Synchro-Beleg weg (link-check: 503 am 2026-11-29)
-               • JoJo’s Bizarre Adventure: Golden Wind (102883) · adn · Synchro-Urteil jetzt offen
-               • Dorohedoro: Teuflische Anekdoten (114622) · adn · Synchro-Urteil jetzt offen
-               • Sonic X: The Metarex Saga (129610) · primevideo · Synchro-Beleg weg (link-check: 503 am 2026-12-14)
-24.12., 20:45  Bestand — zusammenführ   verweise +2, ohneUrteil +2
-24.12., 23:14  Bestand — zusammenführ   mitUrteil +2, ohneUrteil -2
-25.12., 00:55  Bestand — zusammenführ   mitUrteil -1, ohneUrteil +1
-            ℹ  erklärt, nicht rot: primevideo: Beleg gewollt entfernt – Gate – Teil 2 (21364): Seite der Schwesterstaffel; der Beleg wurde auf B0DNDD5YX2 gemessen (Seitenadresse laut Notiz, auch bei aniSearch), Issue 8049 G
-25.12., 02:42  Bestand — zusammenführ   verweise -2, mitUrteil -1, ohneUrteil -1, titelMitSynchro -1
-            ⚠  1 Titel ohne Synchro-Beleg
-               • Steins;Gate 0 (21127) · crunchyroll · Synchro-Beleg weg
-               • Grimgar, Ashes and Illusions (21428) · crunchyroll · Synchro-Beleg weg
-25.12., 04:45  Bestand — zusammenführ   titel +1, verweise +1, ohneUrteil +1, releases +1, termine +1
-25.12., 07:28  --ersetzen               titel -1
-            ℹ  erklärt, nicht rot: später ausgeglichen (Stand 25.12., 08:12 gegen Stand davor ohne Verlust): 1 Titel weniger
-25.12., 08:12  Bestand — zusammenführ   titel +1
-25.12., 12:32  Bestand — zusammenführ   verweise -1, mitUrteil +1, ohneUrteil -2, titelMitSynchro +1, releases -2, termine -2
-25.12., 13:20  Bestand — zusammenführ   releases -1
 25.12., 14:28  Bestand — zusammenführ   verweise +2, ohneUrteil +2, releases +2, termine +2
+25.12., 15:49  Bestand — zusammenführ   releases -3, termine -3
+25.12., 18:00  Bestand — zusammenführ   verweise +1, mitUrteil +3, ohneUrteil -2, titelMitSynchro +2
+25.12., 19:04  Bestand — zusammenführ   releases +2, termine +2
+25.12., 21:28  --ersetzen               titel -1, releases +30, termine +63
+            ℹ  erklärt, nicht rot: später ausgeglichen (Stand 26.12., 04:47 gegen Stand davor ohne Verlust): 1 Titel weniger
+25.12., 21:50  --ersetzen               mitUrteil +1, ohneUrteil -1
+25.12., 22:34  --ersetzen               verweise +3, ohneUrteil +3
+26.12., 00:28  --ersetzen               verweise +1, mitUrteil +1, titelMitSynchro +1
+26.12., 03:47  --ersetzen               titel +1, verweise +8, mitUrteil +30, ohneUrteil -22, titelMitSynchro +1, releases +16, termine +61
+            ℹ  erklärt, nicht rot: 1 Titel ohne Synchro-Beleg, jeder Weg erklärt; 3 Synchro-Wege: Adresse getauscht – primevideo Gunslinger Girl: Il Teatrino (3231): https://www.amazon.de/gp/video/detail/B0C8WS43WW (neu https://www.amazon.de/gp/video/detail/B0G1KJL6FL); primevideo Gunslinger Girl: Il Teatrino OVA (4765): https://www.amazon.de/gp/video/detail/B0C8WS43WW (neu https://www.amazon.de/gp/video/detail/B0G1KJL6FL); adn Dan Da Dan: Staffel 2 (185660): https://animationdigitalnetwork.com/de/video/1160-dan-da-dan?s=1 (neu https://animationdigitalnetwork.com/de/video/1160-dan-da-dan?s=2); 1 Synchro-Wege: gewollt entfernt – primevideo Encouragement of Climb: Staffel 2 Specials (21003): https://www.amazon.de/gp/video/detail/B0GKC63VC9 (Seite hat 24 Folgen und gehört laut aniSearch zu Staffel 2 (20485), nicht zu den 2 Specials)
+26.12., 04:47  Bestand — zusammenführ   titel +1, verweise +1, mitUrteil +1, releases +4, termine +4
+26.12., 05:45  Bestand — zusammenführ   titel +11, verweise +3, ohneUrteil +3, titelMitSynchro +1, releases +1, termine +1
+            ℹ  erklärt, nicht rot: 1 Synchro-Wege: Adresse getauscht – primevideo Naruto Spin off! Rock Lee & seine Ninja-Kumpels (12979): https://www.amazon.de/gp/video/detail/B0DNCB9LWT (neu https://www.amazon.de/gp/video/detail/B07NLB57CX); 2 Synchro-Wege: gewollt entfernt – primevideo Pokémon: Die TV-Serie - Sonne & Mond (97634): https://www.amazon.de/gp/video/detail/B0CNGQNN2P (Kanal-Seite der Folgen 1 bis 11 ohne zweite Quelle; das Deutsch stammte aus Meldungen anderer Seiten, B0DNDB4Y9V behält es); primevideo Shangri-La Frontier: Staffel 2 (176508): https://www.amazon.de/gp/video/detail/B0D4YZTX2S (Das Deutsch stammte von der Seite der ersten Staffel; die gelesene Seite derselben Ausgabe (gleiche gti) ist B0DCNKVZ43)
+26.12., 06:15  Bestand — zusammenführ   termine +2
+26.12., 07:14  Bestand — zusammenführ   verweise +2, ohneUrteil +2
+            ℹ  erklärt, nicht rot: 1 Synchro-Wege: Adresse getauscht – adn Interspecies Reviewers (110270): https://animationdigitalnetwork.com/de/video/1135-interspecies-reviewers (neu https://animationdigitalnetwork.com/de/video/1135)
+26.12., 10:11  Bestand — zusammenführ   verweise -16, mitUrteil -12, ohneUrteil -4, titelMitSynchro +3
+            ℹ  erklärt, nicht rot: 36 Synchro-Wege: Adresse getauscht – primevideo Gantz (395): https://www.amazon.de/gp/video/detail/B0H2DCHQBQ (neu https://www.amazon.de/gp/video/detail/B0H1YSBGRP); primevideo Stimme des Herzens: Whisper of the Heart (585): https://www.amazon.de/gp/video/detail/B0CWFDF9FT (neu https://www.amazon.de/gp/video/detail/0RY2PY40LFJORLE5NIXEH1SFCX); primevideo Das Königreich der Katzen (597): https://www.amazon.de/gp/video/detail/B0CVQ5J3CP (neu https://www.amazon.de/gp/video/detail/0S8K6JXV9AM4W4V0S9B1HH2CF3); primevideo Devil May Cry (1726): https://www.amazon.de/gp/video/detail/B0G1DNTRJ6 (neu https://watch.amazon.de/detail?gti=amzn1.dv.gti.3e22a2d0-05db-4788-824c-956e4882ad54); primevideo Die Schatzinsel (2618): https://www.amazon.de/gp/video/detail/B0DNGF3X4C (neu https://watch.amazon.de/detail?gti=amzn1.dv.gti.bab4f157-4871-f3d1-b9dd-8611ebd4d3ae); primevideo Christoph Columbus (3132): https://www.amazon.de/gp/video/detail/B0H62H4BGH (neu https://www.amazon.de/gp/video/detail/0JTK2NWBQBLAFEN54K85I7L7YF); primevideo To Love-Ru: Trouble (3455): https://www.amazon.de/gp/video/detail/B0B8RF4HKL (neu https://www.amazon.de/gp/video/detail/0RXI6NFOQ5DTL5NKR7XP2MDT8B); primevideo Bakugan: Mechtanium Surge (10330): https://www.amazon.de/gp/video/detail/B0FV8DY8DP (neu https://www.amazon.de/gp/video/detail/B09CFKMTNS); primevideo Aura: Koga Maryuin’s Last War (14669): https://www.amazon.de/gp/video/detail/B0GWWXJMYV (neu https://www.amazon.de/gp/video/detail/0RMBM05Z4JI46IJWUBAXOUCYFS); primevideo Dragon Ball Z: Kampf der Götter (14837): https://www.amazon.de/gp/video/detail/B0FNBGSR46 (neu https://www.amazon.de/gp/video/detail/0INIW86Z6SCWLWD0Y1W72WNN0W); primevideo Project Itoh: Genocidal Organ (20919): https://www.amazon.de/gp/video/detail/B0FWYVDYLN (neu https://www.amazon.de/gp/video/detail/0MAWL2VD9YL0HK2JML3GK0VCOP); primevideo High Speed! Free! Starting Days (21158): https://www.amazon.de/gp/video/detail/B0FWJ7ZNV5 (neu https://www.amazon.de/gp/video/detail/0SKTU7WLG4R31OBLFMZJEN9ZX8); primevideo Black Butler: Book of the Atlantic (21425): https://www.amazon.de/gp/video/detail/B0GXZ8598N (neu https://www.amazon.de/gp/video/detail/0HPWYQI2YMT7TWM9C2F6FE5I5T); primevideo Kuroko’s Basketball - Winter Cup Highlights Movie 3 Crossing the Door (102839): https://www.amazon.de/gp/video/detail/B0CWGVXPC3 (neu https://www.amazon.de/gp/video/detail/0L25HFK7RGCXATV0VZBMEK4G7F); primevideo Godzilla: Planet der Monster (87458): https://www.amazon.de/gp/video/detail/B0CNZVGD58 (neu https://www.amazon.de/gp/video/detail/0OQ83JHKSV2BS4642PES0KSZZ9); primevideo Code Geass: Lelouch of the Rebellion - Initiation (101811): https://www.amazon.de/gp/video/detail/0PM9YYKNGX65L4B3SHM51A1Q1P (neu https://watch.amazon.de/detail?gti=amzn1.dv.gti.b0bb7dff-f320-0490-8aec-76f307a1f81d); primevideo Code Geass: Lelouch of the Rebellion - Überschreitung (101812): https://www.amazon.de/gp/video/detail/0RV9KL75ZO0QYHQQHSSK54PP9V (neu https://watch.amazon.de/detail?gti=amzn1.dv.gti.d6bb7dff-f1d9-2164-4efe-b91aff5a4433); primevideo Code Geass: Lelouch of the Rebellion - Verherrlichung (101813): https://www.amazon.de/gp/video/detail/0N90X1E4LJB9ZKVCGUP3KGTVG1 (neu https://watch.amazon.de/detail?gti=amzn1.dv.gti.88bb7e12-4a26-732f-eb5b-37733d139471); primevideo Der Junge und der Reiher (109979): https://www.amazon.de/gp/video/detail/B0D6KY9FXH (neu https://www.amazon.de/gp/video/detail/0ONYOI7FKX85MMVE6HA37SKHI5); primevideo Godzilla: Eine Stadt am Rande der Schlacht (100561): https://www.amazon.de/gp/video/detail/B0CN9PWF2T (neu https://www.amazon.de/gp/video/detail/0TJ9JE8HCHJR6OO3TJP3FVU1C4); … und 16 weitere; 17 Synchro-Wege: gewollt entfernt – primevideo Devil May Cry (1726): https://www.amazon.de/gp/video/detail/B0H817FDJ3 (Erste Folge der Seite B0G1DNTRJ6, die am Titel steht und Deutsch trägt; doppelter Weg zum selben Angebot); primevideo Bakugan: Spieler des Schicksals (2156): https://www.amazon.de/gp/video/detail/B0FVLW9KHP (Erste Folge der Seite B09B5JH5FM, die am Titel steht und Deutsch trägt; doppelter Weg zum selben Angebot); primevideo Die Schatzinsel (2618): https://www.amazon.de/gp/video/detail/B0FV8TGCX1 (Erste Folge der Seite B0DNGF3X4C, die am Titel steht und Deutsch trägt; doppelter Weg zum selben Angebot); primevideo Sankarea: Undying Love (11499): https://www.amazon.de/gp/video/detail/B0FWK7XPMP (Erste Folge der Seite 0G0YSJ2Q2509UK9P59D36SUIB5, die am Titel steht und Deutsch trägt; doppelter Weg zum selben Angebot); primevideo Kamisama Kiss (14713): https://www.amazon.de/gp/video/detail/B0HJ69X1GC (Erste Folge der Seite 0KLVN2TZU9GL3E6PRBV71TRDP3, die am Titel steht und Deutsch trägt; doppelter Weg zum selben Angebot); primevideo Code Geass: Lelouch of the Rebellion - Initiation (101811): https://www.amazon.de/gp/video/detail/B0FWK4FB63 (Derselbe Film wie die Seite 0PM9YYKNGX65L4B3SHM51A1Q1P, die am Titel steht und Deutsch trägt; doppelter Weg zum selben Angebot); primevideo Code Geass: Lelouch of the Rebellion - Überschreitung (101812): https://www.amazon.de/gp/video/detail/B0FVHNGKY2 (Derselbe Film wie die Seite 0RV9KL75ZO0QYHQQHSSK54PP9V, die am Titel steht und Deutsch trägt; doppelter Weg zum selben Angebot); primevideo Code Geass: Lelouch of the Rebellion - Verherrlichung (101813): https://www.amazon.de/gp/video/detail/B0FV8Q8T4T (Derselbe Film wie die Seite 0N90X1E4LJB9ZKVCGUP3KGTVG1, die am Titel steht und Deutsch trägt; doppelter Weg zum selben Angebot); primevideo Made in Abyss: Die Reise beginnt (101343): https://www.amazon.de/gp/video/detail/B098JKZFBH (Derselbe Film wie die Seite 0IKTOP3CWF4SPB3YHLJI1D3R1V, die am Titel steht und Deutsch trägt; doppelter Weg zum selben Angebot); primevideo Mobile Suit Gundam: Cucuruz Doan’s Island (139273): https://www.amazon.de/gp/video/detail/B0D6NN6RHT (Derselbe Film wie die Seite 0QQDFJ6GKA1AFEVALZOE2AS58Q, die am Titel steht und Deutsch trägt; doppelter Weg zum selben Angebot); primevideo Spy × Family Code: White (158928): https://www.amazon.de/gp/video/detail/B0FQ3D55GY (Derselbe Film wie die Seite 0OTOZ2JUZUN2TPF3EIZ6DLPTJA, die am Titel steht und Deutsch trägt; doppelter Weg zum selben Angebot); primevideo Lazarus (167336): https://www.amazon.de/gp/video/detail/B0FR5NX5H6 (Erste Folge der Seite 0N0VUGZO9H7WFX89PXQIXJVODH, die am Titel steht und Deutsch trägt; doppelter Weg zum selben Angebot); primevideo My Hero Academia: You’re Next (168013): https://www.amazon.de/gp/video/detail/B0F41NMX7Q (Derselbe Film wie die Seite 0R2120DY6OTE71KD2RQW8AQWXA, die am Titel steht und Deutsch trägt; doppelter Weg zum selben Angebot); primevideo Jujutsu Kaisen: Staffel 3 - Teil 1 (172463): https://www.amazon.de/gp/video/detail/B0GDFGJKFR (Erste Folge der Seite B0H8NJSHG8, die am Titel steht und Deutsch trägt; doppelter Weg zum selben Angebot); primevideo A New Dawn (177132): https://www.amazon.de/gp/video/detail/B0HNQVXHF6 (Derselbe Film wie die Seite 0LAIFHKRPGJGTZG85X4AJGP7KS, die am Titel steht und Deutsch trägt; doppelter Weg zum selben Angebot); primevideo Detektiv Conan: Der Flashback des Einäugigen (185212): https://www.amazon.de/gp/video/detail/B0HNNMRTVV (Derselbe Film wie die Seite 0R5OL3W3JCYROA0UIFTPKYRHNI, die am Titel steht und Deutsch trägt; doppelter Weg zum selben Angebot); primevideo Die sieben Ritter des Königreichs der Marronniers (212799): https://www.amazon.de/gp/video/detail/B0HG9LF2QH (Erste Folge der Seite B0HG69RT1Y, die am Titel steht und Deutsch trägt; doppelter Weg zum selben Angebot)
+26.12., 10:33  Bestand — zusammenführ   verweise +1, mitUrteil +1
+26.12., 12:27  Bestand — zusammenführ   verweise -2, mitUrteil -1, ohneUrteil -1, titelMitSynchro -1
+            ℹ  erklärt, nicht rot: 1 Titel ohne Synchro-Beleg, jeder Weg erklärt; 1 Synchro-Wege: gewollt entfernt – crunchyroll Space☆Dandy 2 Picture Drama (108972): https://www.crunchyroll.com/de/series/G63K4W296/space-dandy (Die Serie führt nur die 26 Folgen von Space Dandy (20057) und Space Dandy 2 (20666) zu je 24 Minuten, nicht die drei Picture Dramas zu je 6 (gespeicherter Katalogabruf vom 21.12.2026, data/crunchyroll-raw/G63K4W296))
 
-Stand jetzt: 2934 Titel, 2425 Urteile, 121 offen
-Über den Zeitraum: Titel +1, Urteile -1, offen +4
+Stand jetzt: 2946 Titel, 2449 Urteile, 99 offen
+Über den Zeitraum: Titel +12, Urteile +24, offen -20
 ℹ  1 Rückgang ausgeglichen
-
-⚠  2 Lauf/Läufe mit Auffälligkeiten — siehe oben.
 ```
 
 ## Briefkasten
 
 ```
-Briefkasten: 2599 Meldungen auf 222 Adressen (primevideo 468, adn 133, disneyplus 746, netflix 1252)
-Liste daniel-zum-abarbeiten/listen/11-meldungen-ohne-zuordnung.md: 419 Adressen
+Briefkasten: 2460 Meldungen auf 229 Adressen (primevideo 474, adn 133, disneyplus 746, netflix 1107)
+Liste daniel-zum-abarbeiten/listen/11-meldungen-ohne-zuordnung.md: 426 Adressen
 Zurückgestellt (data/meldungen-zurueckgestellt.json): 0 Adressen im Briefkasten
 Alle Adressen sind gelistet.
-Übernahme: zuletzt 2026-12-25T13:13:52.015Z (data/meldungen-uebernahme.json)
+Übernahme: zuletzt 2026-12-26T10:26:59.739Z (data/meldungen-uebernahme.json)
 Ohne Übernahme und ohne Grund seit mehr als 7 Tagen: 0 Adressen
-Prüflisten: 27 erneut vorgelegte Titel, 0 ohne Antworttag
+Prüflisten: 34 erneut vorgelegte Titel, 0 ohne Antworttag
+⚠  1 Titel sind gemeldet und stehen trotzdem auf der Prüfliste:
+   Cyberpunk: Edgerunners (gemeldet 2026-12-25, zählt ab 2026-11-07): https://www.netflix.com/title/81054853 — Wiedervorlage: Eine zweite Quelle nannte hier seit 2026-08-31 deutschen Ton und tut es seit 2026-11-07 nicht mehr — bitte gegenprüfen
+Das heißt: Die Meldung kam an, schließt den Eintrag aber nicht. Nicht noch einmal melden lassen, die Regel dahinter ist falsch.
 Vorfälle der Erweiterung: 0 Häufungen seit gestern
-✓ refresh-hourly.yml: letzter Erfolg vor 1 h (Frist 3 h)
-✓ refresh-data.yml: letzter Erfolg vor 11 h (Frist 36 h)
-✓ refresh-weekly.yml: letzter Erfolg vor 68 h (Frist 336 h)
+✓ refresh-hourly.yml: letzter Erfolg vor 0 h (Frist 3 h)
+✓ refresh-data.yml: letzter Erfolg vor 10 h (Frist 36 h)
+✓ refresh-weekly.yml: letzter Erfolg vor 91 h (Frist 336 h)
 ✓ daten-auf-abruf.yml: letzter Erfolg vor 6 h (Frist 36 h)
-✓ anisearch-katalog.yml: letzter Erfolg vor 9 h (Frist 36 h)
-✓ tonspuren-monatlich.yml: letzter Erfolg vor 299 h (Frist 1008 h)
-✓ bestand-bauen.yml: letzter Erfolg vor 0 h (Frist 18 h)
-✓ d1-verbrauch.yml: letzter Erfolg vor 24 h (Frist 48 h)
-✓ claude-anime2you-extraktion.yml: letzter Erfolg vor 2 h (Frist 8 h)
-✓ claude-wache-urteil.yml: letzter Erfolg vor 6 h (Frist 36 h)
-✓ claude-verpasst-recherche.yml: letzter Erfolg vor 4 h (Frist 36 h)
-✓ claude-daten-merge.yml: letzter Erfolg vor 1 h (Frist 48 h)
-✓ freenet-sprache.yml: letzter Erfolg vor 137 h (Frist 252 h)
-✓ GITHUB_WECKER_TOKEN: letzter Start durch den Wecker vor 1 h
+✓ anisearch-katalog.yml: letzter Erfolg vor 8 h (Frist 36 h)
+✓ tonspuren-monatlich.yml: letzter Erfolg vor 322 h (Frist 1008 h)
+✓ bestand-bauen.yml: letzter Erfolg vor 1 h (Frist 18 h)
+✓ d1-verbrauch.yml: letzter Erfolg vor 23 h (Frist 48 h)
+✓ claude-anime2you-extraktion.yml: letzter Erfolg vor 1 h (Frist 8 h)
+✓ claude-wache-urteil.yml: letzter Erfolg vor 5 h (Frist 36 h)
+✓ claude-verpasst-recherche.yml: letzter Erfolg vor 3 h (Frist 36 h)
+✓ claude-daten-merge.yml: letzter Erfolg vor 0 h (Frist 48 h)
+✓ freenet-sprache.yml: letzter Erfolg vor 160 h (Frist 252 h)
+✓ GITHUB_WECKER_TOKEN: letzter Start durch den Wecker vor 0 h
 ℹ Ablaufdatum unbekannt (gueltigBis leer): CLAUDE_CODE_OAUTH_TOKEN, LAUF_TOKEN, CR_ZUGANG, PRIVAT_MUSTER, ANISEARCH_TOKEN, TMDB_API_KEY, YOUTUBE_API_KEY, STREAMING_API_KEY, SERPER_API_KEY, DATEN_APP_KEY, DISCORD_WEBHOOK, CLOUDFLARE_API_TOKEN, CLOUDFLARE_ANALYTICS_TOKEN, NACHT_MERGER_TOKEN, GITHUB_WECKER_TOKEN, MAIL_API_KEY, WEICHE_TOKEN — Daniel liest es einmal im Konto ab und trägt es ins Register ein.
 
 Zugänge unauffällig.
@@ -97,12 +98,14 @@ Serien, für die keine Termine entstanden — je Grund, mit der Veränderung sei
 (`data/termine-ausgelassen.json`, Skill `stille-ausfaelle-verhindern`).
 
 ```
- 207  Blöcke und Titel verschieden viele (±0)
-  43  Katalogdatum ist das japanische Sendedatum (±0)
-  19  Folgenzahl geht nicht auf (±0)
-   4  deutscher Termin vor der japanischen Ausstrahlung (±0)
+ 203  Blöcke und Titel verschieden viele (-4)
+  17  Folgenzahl geht nicht auf (-2)
+  11  Katalogdatum ist das japanische Sendedatum (-32)
    3  Folgentage laufen rückwärts (±0)
-(Vergleich mit dem Stand vom 2026-12-24)
+   2  Datum für „kein Termin“, gemerkter Tag ist der des Originals (+2)
+   1  Datum für „kein Termin“, kein früherer Tag gemerkt (+1)
+   1  deutscher Termin vor der japanischen Ausstrahlung (-3)
+(Vergleich mit dem Stand vom 2026-12-25)
 ```
 
 ## Tagebuch
@@ -111,6 +114,7 @@ Die letzten 60 Läufe. Älteres hat seinen Zweck erfüllt.
 
 | Zeitpunkt | Titel / Urteile / offen | Veränderung | Befund |
 |---|---|---|---|
+| 26.12.2026 15:12 | 2946 / 2449 / 99 | Titel +12, Urteile +24, offen -20 | Patch Notes: wikipedia-sprecher-seven-bleach-strike liegt seit 2026-12-16 im Vorrat (wartet auf: Nächster Tageslauf mit Bau der Wikipedia-Sprecher nach diesem PR. Probe: public/data/voices, Titel 20789 (The Seven Deadly Sins) hat Rollen mit Patrick Bach und Daniela Reidies; Titel 116674, 3667 und 162291 tragen den Vermerk wikipedia.unsicher, sofern ihre deutsche Fassung anderweitig belegt ist. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben; 1 Titel sind gemeldet und stehen trotzdem auf der Prüfliste: |
 | 25.12.2026 15:48 | 2934 / 2425 / 121 | Titel +1, Urteile -1, offen +4 | Patch Notes: wikipedia-sprecher-seven-bleach-strike liegt seit 2026-12-16 im Vorrat (wartet auf: Nächster Tageslauf mit Bau der Wikipedia-Sprecher nach diesem PR. Probe: public/data/voices, Titel 20789 (The Seven Deadly Sins) hat Rollen mit Patrick Bach und Daniela Reidies; Titel 116674, 3667 und 162291 tragen den Vermerk wikipedia.unsicher, sofern ihre deutsche Fassung anderweitig belegt ist. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben; 1 Urteile verloren (1 weitere sind begründet entfernt); adn: 1 Synchro-Belege weniger (1 weitere sind begründet entfernt); adn: fehlt Dorohedoro: Teuflische Anekdoten (114622): https://animationdigitalnetwork.com/de/video/1375-dorohedoro/31275-ova-13 (kein link-check-Eintrag) |
 | 24.12.2026 15:52 | 2933 / 2426 / 117 | Titel +1, Urteile +4, offen +1 | Patch Notes: wikipedia-sprecher-pororo-haikyu-film-2 liegt seit 2026-12-16 im Vorrat (wartet auf: Nächster Tageslauf mit Bau der Wikipedia-Sprecher nach diesem PR. Probe: public/data/voices, Titel 102365 (Pororo: The Racing Adventure) hat Rollen mit Esther Brandt und Patrick Mölleken; Titel 200637, 21244 und 162314 tragen den Vermerk wikipedia.unsicher, sofern ihre deutsche Fassung anderweitig belegt ist. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben; Patch Notes: wikipedia-sprecher-seven-bleach-strike liegt seit 2026-12-16 im Vorrat (wartet auf: Nächster Tageslauf mit Bau der Wikipedia-Sprecher nach diesem PR. Probe: public/data/voices, Titel 20789 (The Seven Deadly Sins) hat Rollen mit Patrick Bach und Daniela Reidies; Titel 116674, 3667 und 162291 tragen den Vermerk wikipedia.unsicher, sofern ihre deutsche Fassung anderweitig belegt ist. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben |
 | 23.12.2026 15:58 | 2932 / 2422 / 116 | Titel -12, Urteile -5, offen -13 | 2 Urteile verloren; primevideo: 2 Synchro-Belege weniger; primevideo: fehlt Saber Rider und die Star Sheriffs (2361): https://www.amazon.de/gp/video/detail/B088TL37GH (link-check: {"status":200,"geprueftAm":"2026-10-26","prime":true}); primevideo: fehlt Um die Welt mit Willy Fog (2579): https://www.amazon.de/gp/video/detail/B0CV7C4LF1 (link-check: {"status":200,"geprueftAm":"2026-10-26","prime":true}); primevideo: fehlt Yu-Gi-Oh! 5D’s (3972): https://watch.amazon.de/detail?gti=amzn1.dv.gti.a3fa85b3-9fd1-4c50-89ce-13e8d5953f92 (link-check: {"status":200,"geprueftAm":"2026-09-21"}); primevideo: fehlt Magic Kaito 1412 (20790): https://www.amazon.de/gp/video/detail/B0DNGD99Q3 (link-check: {"status":503,"geprueftAm":"2026-10-26"}); primevideo: fehlt Kiznaiver (21421): https://www.amazon.de/gp/video/detail/B09PQH5G1G (link-check: {"status":200,"geprueftAm":"2026-10-26","prime":true}); primevideo: fehlt How I Attended an All-Guy’s Mixer (169931): https://www.amazon.de/gp/video/detail/B0GQCTM6N6 (link-check: {"status":200,"geprueftAm":"2026-12-21","prime":true}); primevideo: fehlt Plus-Sized Elf (173388): https://www.amazon.de/gp/video/detail/B0DJM2FGH6 (link-check: {"status":200,"geprueftAm":"2026-11-29","prime":true}); 1 Titel weniger; 1 Titel ohne Synchro-Beleg; joyn: 2 Synchro-Belege weniger |
@@ -170,4 +174,3 @@ Die letzten 60 Läufe. Älteres hat seinen Zweck erfüllt.
 | 18.09.2026 14:14 | 2772 / 2064 / 42 | Titel 0, Urteile +23, offen +37 | unauffällig |
 | 17.09.2026 14:36 | 2772 / 2041 / 5 | Titel 0, Urteile +13, offen -17 | unauffällig |
 | 16.09.2026 14:36 | 2771 / 2011 / 15 | Titel 0, Urteile +25, offen +11 | unauffällig |
-| 15.09.2026 14:41 | 2771 / 1986 / 3 | Titel 0, Urteile +6, offen -4 | unauffällig |

@@ -53,7 +53,7 @@ Serie Eins
 const skript = join(REPO, 'tools/netflix-dialog-bild.mjs')
 const wurzel = wegwerfWurzel('netflix-dialog-bild-test')
 try {
-  const DATEIEN = ['melder.css', 'netflix-liste.css', 'melder.js', 'netflix-erinnern.js', 'netflix-liste-ansicht.js']
+  const DATEIEN = ['melder.css', 'netflix-liste.css', 'melder.js', 'netflix-staffelwahl.js', 'netflix-erinnern.js', 'netflix-liste-ansicht.js']
   for (const d of DATEIEN) kopiere(wurzel, `extension/${d}`)
   schreibe(wurzel, 'extension/offene-netflix.js', TITEL)
 

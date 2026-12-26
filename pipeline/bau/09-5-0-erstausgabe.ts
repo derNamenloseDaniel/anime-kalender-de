@@ -21,6 +21,7 @@ import type { Artikel } from '../lib/anisearch-artikel.ts'
 import type { CrSerie } from '../lib/crunchyroll-dub.ts'
 import { vorJapanStart } from '../lib/invarianten.ts'
 import { entfalleneDiscTage } from './erstausgabe-spaetestens.ts'
+import { katalogTage, streicheKatalogSubTag } from '../lib/katalog-subtag.ts'
 
 const ladeWikipediaFolgen = (): WikipediaFolgen =>
   readJson<{ titel?: WikipediaFolgen }>('data/wikipedia-folgen.json', {}).titel ?? {}
@@ -177,6 +178,16 @@ function meldeErstausgaben(z: ErstausgabeZaehler): void {
   if (entfalleneDiscTage.size) log(`${entfalleneDiscTage.size} Disc-Tage entfallen, die deutsche Fassung lief vorher: ${[...entfalleneDiscTage.keys()].join(', ')}`)
 }
 
+/** Wer nach dem Detailpfad noch den Katalogtag trägt, wird nach derselben Crunchyroll-Regel geprüft. */
+function pruefeKatalogTage(titles: Map<number, Title>): void {
+  const weg: number[] = []
+  for (const [id, katalog] of katalogTage) {
+    const title = titles.get(id)
+    if (title && streicheKatalogSubTag(title, katalog, (deTag) => streamBelegtDenTag(title, 'crunchyroll', deTag))) weg.push(id)
+  }
+  if (weg.length) log(`${weg.length} Katalogtage von Crunchyroll am japanischen Start ohne deutschen Ton dort, nicht als Synchro-Datum: ${weg.join(', ')}`)
+}
+
 /**
  * **Seit wann gibt es das auf Deutsch? — die Antwort aus aniSearch.**
  *
@@ -235,4 +246,5 @@ export function uebernehmeAnisearchErstausgabe({ releases, titles, crSerien = []
     setzeErstausgabe(title, termin, asDe, beginn && { ...beginn, liefVor: (tag) => liefVor(title, tag) }, z)
   }
   meldeErstausgaben(z)
+  pruefeKatalogTage(titles)
 }

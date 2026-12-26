@@ -36,6 +36,25 @@ export const verrutschteAnker = (listeText, lies) => verrutschteStellen(listeTex
 /** Zahl verrutschter Anker je Liste (Schlüssel: Dateiname ohne Ordner), auch 0. `lies(pfad)` liefert Listen- und Quelltext. */
 export const verrutschtJeListe = (listen, lies) => Object.fromEntries(listen.map((name) => [basename(name), verrutschteAnker(lies(name) ?? '[]', lies).length]))
 
+/** Prüflisten, an die fast jeder PR anhängt: eine `zeile` darauf verrutscht zwischen zwei PRs und hält den Zug an (26.12.2026, #8213, #8229). */
+export const ANGEHAENGTE_LISTEN = ['tools/check-logic-liste.txt', 'tools/check-bestand-liste.txt']
+
+/** Rote Zeilen je Anker auf eine solche Liste: `zeile` ist verboten, der Suchtext muss ohne sie eindeutig sein. `lies(datei)` liefert Text oder null. */
+export function angehaengteZeilenRot(listenName, listeText, lies) {
+  const roh = parseListeText(listeText)
+  if (Array.isArray(roh) && roh.length > 0 && roh.every(Array.isArray)) return []
+  const rot = []
+  for (const m of normalisiereListe(roh)) {
+    for (const a of m.aenderungen.filter((x) => ANGEHAENGTE_LISTEN.includes(x.datei))) {
+      const wo = `${listenName}: „${m.name}“: ${a.datei}`
+      if (a.zeile !== undefined) rot.push(`${wo}: Feld \`zeile\` entfernen, die Liste wächst`)
+      const quelle = lies(a.datei)
+      if (quelle !== null && findeStelle(quelle, { ...a, zeile: undefined }).fehler?.startsWith('mehrdeutig')) rot.push(`${wo}: Suchtext mehrdeutig, länger fassen`)
+    }
+  }
+  return rot
+}
+
 /** Rote Zeilen: ohne Basis zählt die eigene Datei, mit Basis darf weder das Ist noch die Datei über main liegen; neue Listen starten bei 0. */
 export function zeilenRatscheRot(ist, eigen, basis) {
   const grenze = basis ?? eigen
@@ -52,5 +71,6 @@ export function verrutschtBestand(wurzel, env = process.env, optionen = {}) {
   const ist = verrutschtJeListe(namen.map((n) => `tools/mutationen/${n}`), lies)
   const gewaehlt = basisRefImOrdner(wurzel, optionen)
   const basis = basisImOrdner(wurzel, env, VERRUTSCHT_PFAD, gewaehlt.ref)
-  return { eigen, ist, basis, ref: gewaehlt.ref, grund: gewaehlt.grund, rot: zeilenRatscheRot(ist, eigen, basis) }
+  const fest = namen.flatMap((n) => angehaengteZeilenRot(n, lies(`tools/mutationen/${n}`), lies))
+  return { eigen, ist, basis, ref: gewaehlt.ref, grund: gewaehlt.grund, rot: [...zeilenRatscheRot(ist, eigen, basis), ...fest] }
 }

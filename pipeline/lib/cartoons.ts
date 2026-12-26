@@ -99,7 +99,8 @@ export function plattformVon(name: string): PlatformId | undefined {
 /** Ein Kürzel als Adresse — Umlaute werden umgeschrieben („Häfen“ → „haefen“), Leerzeichen und Satzzeichen fliegen raus. */
 function slugVon(name: string, id: number): string {
   const kern = slugify(name).slice(0, 60).replace(/-$/, '')
-  return kern ? `${kern}-${Math.abs(id)}` : String(Math.abs(id))
+  /* Nie nur die Zahl: `/t/<zahl>/` ist die Seite eines Anime (Kennung), sie würde überschrieben. */
+  return `${kern || 'cartoon'}-${Math.abs(id)}`
 }
 
 export function alsTitel(e: CartoonEintrag): Title {

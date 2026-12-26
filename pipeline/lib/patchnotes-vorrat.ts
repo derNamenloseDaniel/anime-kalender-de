@@ -34,7 +34,7 @@ export function pruefeVorrat(vorrat: PatchnotesDatei[], haupt: PatchnotesDatei[]
     if (!istTag(e.seit)) fehler.push(`${d.name}: seit fehlt oder ist kein Tag (JJJJ-MM-TT, in Anführungszeichen)`)
     if (e.datum !== undefined) fehler.push(`${d.name}: im Vorrat kein datum (der Tag ist der Freigabetag)`)
     if (haupt.some((h) => h.name === d.name)) fehler.push(`${d.name}: gleicher Dateiname liegt schon im Hauptordner`)
-    if (haupt.some((h) => h.eintrag.text === e.text)) fehler.push(`${d.name}: gleicher Text steht schon im Hauptordner („${String(e.text)}“)`)
+    if (e.text !== undefined && haupt.some((h) => h.eintrag.text === e.text)) fehler.push(`${d.name}: gleicher Text steht schon im Hauptordner („${String(e.text)}“)`)
   }
   return fehler
 }

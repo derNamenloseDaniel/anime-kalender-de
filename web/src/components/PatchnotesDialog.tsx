@@ -8,7 +8,7 @@ import { ladePatchnotes, teileNachFassung } from '../lib/patchnotes.ts'
 import { PatchNeuladenKasten } from './PatchNeuladenKasten.tsx'
 import { PT } from '../lib/patchnotes-texte.ts'
 import { PatchFilter, PatchKopf, PatchTagBlock, SCHLIESS_MS, fokusfalle, useWischen } from './patchnotes-teile.tsx'
-import { tageVon, type Filter } from '../lib/patchnotes-tage.ts'
+import { anzahlZeilen, tageVon, type Filter } from '../lib/patchnotes-tage.ts'
 import { useFlaechenHinweis } from './hinweis-flaeche.tsx'
 import '../patchnotes.css'
 
@@ -55,7 +55,10 @@ export default function PatchnotesDialog({ laden, beiZu }: { laden: Promise<Patc
 
   const wischen = useWischen(panel, () => schliessen('wisch'))
   const alle = useMemo(() => (Array.isArray(liste) ? liste : []), [liste])
-  const zaehl = useMemo(() => ({ alles: alle.length, feature: alle.filter((n) => n.kategorie === 'feature').length, bugfix: alle.filter((n) => n.kategorie === 'bugfix').length }), [alle])
+  const zaehl = useMemo(() => {
+    const zeilen = (f: Filter) => anzahlZeilen(tageVon(alle, f))
+    return { alles: zeilen('alles'), feature: zeilen('feature'), bugfix: zeilen('bugfix') }
+  }, [alle])
   // Alter Tab: was diese Fassung nicht kennt, steht oben im Kasten „Neuladen für folgende Patches“ (Daniel, 16.12.2026).
   const teile = useMemo(() => teileNachFassung(alle), [alle])
   const tage = useMemo(() => tageVon(teile.bekannt, filter), [teile, filter])

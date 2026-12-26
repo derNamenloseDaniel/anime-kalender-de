@@ -22,7 +22,8 @@ export function teilenZiel(titel: { id: number; slug?: string; ohneSynchro?: boo
 }
 
 /** Cartoon mit belegter deutscher Synchro: ein Weg mit `dub: true`, nicht nur abgeleitet. „Laut JustWatch“ (`dubHinweis`) reicht für die Sitemap nicht. */
-export function cartoonMitSynchroBeleg(titel: { streams?: Array<{ dub?: boolean; dubAbgeleitet?: string }> }): boolean {
+export function cartoonMitSynchroBeleg(titel: { originalDeutsch?: true; streams?: Array<{ dub?: boolean; dubAbgeleitet?: string }> }): boolean {
+  if (titel.originalDeutsch) return true
   return (titel.streams ?? []).some((s) => s.dub === true && !s.dubAbgeleitet)
 }
 

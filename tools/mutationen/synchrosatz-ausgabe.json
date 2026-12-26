@@ -1,0 +1,6 @@
+[
+  { "name": "synchroSatz: Ausgabe zählt nicht", "tests": ["npx tsx pipeline/check-seiten-seo.ts"], "aenderungen": [{ "datei": "pipeline/lib/titel-seite.ts", "zeile": 58, "suche": "if (!ausgabe?.synchro)", "ersetze": "if (true)" }] },
+  { "name": "synchroSatz: jede Ausgabe zählt", "tests": ["npx tsx pipeline/check-seiten-seo.ts"], "aenderungen": [{ "datei": "pipeline/lib/titel-seite.ts", "zeile": 58, "suche": "if (!ausgabe?.synchro)", "ersetze": "if (!ausgabe)" }] },
+  { "name": "synchroSatz: Teil nicht unterschieden", "tests": ["npx tsx pipeline/check-seiten-seo.ts"], "aenderungen": [{ "datei": "pipeline/lib/titel-seite.ts", "zeile": 59, "suche": "return ausgabe.teil ?", "ersetze": "return false ?" }] },
+  { "name": "synchroSatz: Cartoon-Riegel weg", "tests": ["npx tsx pipeline/check-seiten-seo.ts"], "aenderungen": [{ "datei": "pipeline/lib/titel-seite.ts", "zeile": 55, "suche": "if (t?.westlich) return null", "ersetze": "if (false) return null" }] }
+]

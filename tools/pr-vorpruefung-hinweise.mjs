@@ -1,12 +1,8 @@
 /**
  * Lokale Hinweise der Vorprüfung (14.11.2026), die die Kette sonst erst rot meldet: neue Mutanten ohne `tests`
- * (Ratsche tools/mutationsanker-ohne-tests.test.mjs) und umgeschriebene Patch-Notes-Texte bei altem Stempel
- * (pipeline/check-patchnotes-stempel-regel.ts, dort gilt der jüngste umgeschriebene Tag, hier schärfer: heute).
+ * (Ratsche tools/mutationsanker-ohne-tests.test.mjs) und neue Tests ohne Basisbeleg.
  */
 import { listenImDiff, ohneTestsEintrag } from './mutationsanker.mjs'
-
-const STEMPEL_PFAD = 'data/patchnotes/_ueberarbeitet-bis.txt'
-const EINTRAG = /^data\/patchnotes\/[^/]+\.yaml$/
 
 /** Hinweise zu Mutanten ohne `tests`, die der Diff gegenüber der Basis neu hat; `lies`/`liesBasis` liefern den Listentext oder null. */
 export function mutantenOhneTestsHinweise(dateien, lies, liesBasis) {
@@ -71,13 +67,4 @@ export function neuerTestBasisHinweise(nameStatus, text, liesTest = () => null) 
     if (neu.every((t) => prueflingUnveraendert(t, liesTest(t), geaendert))) return []
   }
   return [`Neuer Test ${neu.join(', ')}: kein Beleg „rot an der Basis“ im PR-Text (Lehre 152); mindestens ein Fall muss gegen die main-Fassung des Prüflings rot sein, die rote Ausgabe gehört in Beschreibung oder Nachtrag. Ist der Prüfling unverändert und schon richtig, genügt ein Mutantenbeleg (Zeile mit „Mutant“ und „rot“).`]
-}
-
-/** Hinweis, wenn der Diff bestehende Patch-Notes-Einträge umschreibt (`M`), der Stempel aber nicht auf `heute` steht. */
-export function stempelHinweise(nameStatus, stempelText, heute) {
-  const umgeschrieben = nameStatus.split('\n').map((z) => z.split('\t')).filter(([s, p]) => s === 'M' && EINTRAG.test(p ?? ''))
-  if (!umgeschrieben.length) return []
-  const stempel = stempelText?.trim()
-  if (stempel === heute) return []
-  return [`Patch-Notes-Texte umgeschrieben, ${STEMPEL_PFAD} steht auf ${stempel || 'nichts'} statt ${heute}; die Kette verlangt mindestens den jüngsten umgeschriebenen Tag.`]
 }

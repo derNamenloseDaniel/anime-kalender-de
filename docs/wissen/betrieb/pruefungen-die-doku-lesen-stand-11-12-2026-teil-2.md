@@ -14,9 +14,7 @@
 | `tools/pr-nur-doku-inventar.test.mjs` | docs | der Wächter dieser Weiche liest diesen Abschnitt |
 | `tools/pr-kettenlog-budget.test.mjs` | skills | liest die Start-Budget-Regel des Prüfers aus dem Blatt `pruefer-klassen-1` im Wissensbaum |
 | `pipeline/check-patchnotes.ts` | patchnotes | Pflichtfelder, Titel, Länge und Auslieferung der Einträge |
-| `pipeline/check-patchnotes-stempel.ts` | patchnotes | Stempel „überarbeitet bis“ gegen die echten Einträge |
 | `pipeline/check-patchnotes-fassung.ts` | patchnotes | Kennungen aus den Dateinamen eindeutig und an jedem ausgelieferten Eintrag |
-| `pipeline/check-patchnotes-stempel-regel.ts` | patchnotes | Stempelregel der PR-Kette liest die echten Einträge |
 | `pipeline/check-patchnotes-titel.ts` | patchnotes | Titel der geänderten Einträge gegen die Titel der Basis |
 | `tools/wissensbaum-pruefen.mjs` | baum | Größe der Kerne, Blätter und Indizes, Verweise und Handgriffe im Wissensbaum (Pfad aus Ordnernamen zusammengesetzt, das Textnetz fing ihn nicht; Spur 16.12.2026: 85 Blätter) |
 | `tools/wissensbaum-pruefen.test.mjs` | baum | fährt den Wächter auch gegen den echten Baum |

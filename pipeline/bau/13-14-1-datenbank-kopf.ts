@@ -6,6 +6,7 @@ import { addDays, todayIso } from '../../shared/time.ts'
 import { vorgabeListe } from '../../web/src/lib/datenbank-vorgabe.ts'
 import { log, readJson, writeJson } from '../lib/util.ts'
 import { OUT } from './grundlagen.ts'
+import { liesWestliche } from './westliche.ts'
 import { brichAbBeiWiderspruch } from '../lib/bau-widerspruch.ts'
 
 const kb = (n: number): string => (n / 1024).toFixed(1)
@@ -17,7 +18,7 @@ const kb = (n: number): string => (n / 1024).toFixed(1)
  */
 export function schreibeDatenbankKopf(): void {
   const kacheln = readJson<Title[]>(`${OUT}/${DB_KACHEL_DATEI}.json`, [])
-  const cartoons = readJson<Title[]>(`${OUT}/cartoons.json`, [])
+  const cartoons = liesWestliche()
   const kern = readJson<Title[]>(`${OUT}/titles-core.json`, [])
   const releases = readJson<Release[]>(`${OUT}/releases.json`, [])
   const heute = todayIso()

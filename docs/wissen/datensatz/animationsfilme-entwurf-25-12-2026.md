@@ -16,12 +16,11 @@ Auftrag: „finde weitere titel die bei uns fehlen und füg alle hinzu“. Kein 
 
 **Größe:** roh 4,5 MB (nicht ausgeliefert).
 
-**Offen: Anzeige (zweiter PR).** `public/data/animationsfilme.json` ohne Beschreibungen (nachladen), Ziel: Startbild unverändert. Stellen, die Film-Kennungen kennen müssen:
+**Anzeige (25.12.2026):** Bau `pipeline/bau/animationsfilme.ts` schreibt `public/data/animationsfilme.json` und die Kinotermine; die Handlung liegt wie bei den Serien in `synopses/c<n>.json` (`cartoon-handlungen.ts`), gezeigt wird nur unser Satz, sonst der Hinweis (26.12.2026: noch kein Satz für Filme); `loadCartoons` lädt Filme mit den Serien, nur Datenbank und direkt geöffnetes Panel.
 
-- `datenbank-kopf.json` wird aus `cartoons.json` und den Kacheln geschnitten; Filme gehören in die Rechnung.
-- `web/src/lib/data.ts` `loadCartoons`, `detail/weitere.tsx` (ähnliche Titel), `detail/verweise.ts` (baut `/tv/`, Filme brauchen `/movie/`).
-- `titel-bloecke.ts` (`id < 0` liest Serien-Folgen), `autoKennung`, `build-share-pages.ts`, `bau/cartoon-kern.ts`.
-- `seiten-titel.ts` und `antwort.westlichJwNeben` sagen „Serie“.
-- Tägliche Invariante: beliebter Animationsfilm ohne ausgelieferten Eintrag.
-- `tools/sammel-eintraege.mjs`: Film-Kennungen erst anmelden, wenn sie ausgeliefert werden.
-- Ein `kinoDe` am 01.01. (Das Neinhorn, 2027) kann ein Platzhalter sein: vor einem Termin prüfen.
+- Gemessen: 319 KB gzip (Budget 350 KB), Datenbank vollständig am Handy (1,6 Mbit/s, CPU 4x) 16,9 → 18,5 s, erste Liste unverändert.
+- Teilen-Seite nur mit belegter deutscher Fassung oder Kinotermin (188 statt 2417; Dateibudget 15 000).
+- Kinotermine erst ab dem 25.12.2026, nie 01.01./31.12.; `sprache: offen`, außer bei deutschem Original.
+- Alter Film in einer Meldung: nur der genaue Name zählt (`alterFilm` in `lib/meldungen.ts`).
+- Invariante DD-62 (`tools/daten-detektiv/regeln-filme.ts`).
+- Offen: Anbieter ohne eigene Plattform (Apple TV, Amazon Video, MagentaTV) fehlen, weil der Sammler deren Adressen nicht speichert.

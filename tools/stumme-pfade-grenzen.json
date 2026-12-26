@@ -6,7 +6,6 @@
     "pipeline/bau/grundlagen.ts": 1,
     "pipeline/check-dub-lesart.ts": 1,
     "pipeline/check-logic.ts": 1,
-    "pipeline/check-patchnotes-stempel-regel.ts": 1,
     "pipeline/check-tv-rtl-main.ts": 1,
     "pipeline/check-youtube.mjs": 3,
     "pipeline/fetch-adn.ts": 1,

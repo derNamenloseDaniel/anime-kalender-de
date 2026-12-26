@@ -49,7 +49,6 @@ const WEGWERF_WURZEL = {
   'tools/delta-wache-betroffen.test.mjs': ['data/bestand-historie.jsonl'],
   'tools/delta-wache-historie.test.mjs': ['data/bestand-historie.jsonl'],
   'tools/delta-wache-pendel.test.mjs': ['data/bestand-historie.jsonl'],
-  'pipeline/check-patchnotes-stempel-regel.ts': ['data/bestand-historie.jsonl'],
   'tools/pruefliste-termin-ohne-weg.test.mjs': ['data/kanal-widerspruch.json'],
   'tools/pruefliste-asid.test.mjs': ['data/anbieter-vorschlaege.json', 'data/kanal-widerspruch.json'],
   'tools/prueflisten-antwort-ab.test.mjs': ['data/anbieter-vorschlaege.json', 'data/kanal-widerspruch.json', 'data/pillen-luecken.json'],

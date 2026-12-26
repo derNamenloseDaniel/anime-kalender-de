@@ -550,10 +550,14 @@ console.log('\nZwei Datensätze: Der Ausschnitt lädt eine große Titeldatei zue
   delete INHALT['cartoons.json']
   pruefe('fehlt `cartoons.json`, ist die Liste leer', (await loadCartoons(d)).length === 0)
   INHALT['cartoons.json'] = CARTOONS
+  INHALT['animationsfilme.json'] = [{ ...CARTOONS[0], id: -100900001 }]
   gefragt = []
   const einzeln = vollerDatensatz()
   await ladeTitelBestand(einzeln, -900021)
   pruefe('ein Cartoon holt nur `cartoons.json`; ein Fehlschlag davor wird nicht gemerkt', einzeln.titleById.has(-900021) && gefragt.join() === 'cartoons.json', gefragt)
+  gefragt = []
+  await ladeTitelBestand(einzeln, -100900001)
+  pruefe('ein westlicher Film holt nur `animationsfilme.json`', einzeln.titleById.has(-100900001) && gefragt.join() === 'animationsfilme.json', gefragt)
 
   const laden = { 'titles.json': loadAllTitles, 'cartoons.json': loadCartoons, 'ohne-synchro.json': loadOhneSynchro }
   const FREMD = { 'titles.json': 900011, 'cartoons.json': -900020, 'ohne-synchro.json': 900030 }

@@ -57,7 +57,7 @@ pruefe('--nur mit Liste: beide Regeln erscheinen, andere nicht', zwei.aus.includ
 // ── Standardlauf: Reihenfolge, Kürzung, Bericht ──────────────────────────────────────────────────────────
 const voll = lauf('--aus', 'bericht')
 const regelZeilen = voll.zeilen.filter((z) => /^DD-\d+ /.test(z))
-pruefe('Standard: Exit 0 und 27 Regeln gelistet, die mit dem höchsten Hebel zuerst (DD-01, Hebel 3.0)', voll.exit === 0 && regelZeilen.length === 27 && regelZeilen[0].startsWith('DD-01 ') && regelZeilen[0].endsWith('(Hebel 3.0)'))
+pruefe('Standard: Exit 0 und 28 Regeln gelistet, die mit dem höchsten Hebel zuerst (DD-01, Hebel 3.0)', voll.exit === 0 && regelZeilen.length === 28 && regelZeilen[0].startsWith('DD-01 ') && regelZeilen[0].endsWith('(Hebel 3.0)'))
 const hebel = regelZeilen.map((z) => Number(/\(Hebel ([\d.]+)\)$/.exec(z)[1]))
 pruefe('Standard: Hebel nie aufsteigend', hebel.every((h, i) => i === 0 || hebel[i - 1] >= h))
 const nach21 = voll.zeilen.slice(voll.zeilen.findIndex((z) => z.startsWith('DD-21 ')) + 1)

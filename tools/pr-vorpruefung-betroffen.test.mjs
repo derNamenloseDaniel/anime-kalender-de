@@ -35,7 +35,7 @@ assert.deepEqual(waechter('tools/mutationen/l.json'), ['tools/wissen-zeilen.mjs'
 assert.deepEqual(waechter('docs/wissen/a.md'), ['tools/md-groesse.mjs', 'tools/wissen-zeilen.mjs', 'tools/wissen-pfade.mjs'])
 assert.deepEqual(waechter('CLAUDE.md'), ['tools/md-groesse.mjs', 'tools/wissen-zeilen.mjs', 'tools/wissensbaum-pruefen.mjs', 'tools/wissensbaum-erhalt.test.mjs', 'tools/wissen-pfade.mjs'])
 assert.deepEqual(waechter('data/patchnotes/a.yaml'), ['tools/wissen-zeilen.mjs', 'pipeline/check-patchnotes-titel.ts', 'pipeline/check-patchnotes.ts'])
-assert.deepEqual(waechter('data/patchnotes/_ueberarbeitet-bis.txt'), ['tools/wissen-zeilen.mjs'])
+assert.deepEqual(waechter('data/patchnotes/notiz.txt'), ['tools/wissen-zeilen.mjs'])
 assert.deepEqual(waechter('pipeline/check-x-bestand.ts'), ['tools/wissen-zeilen.mjs', 'tools/bestand-marken.test.mjs', 'tools/pr-nur-doku-inventar.test.mjs', 'tools/check-logic-vollstaendig.mjs', 'tools/stumme-pfade.mjs', 'tools/shared-ungetestet.mjs'])
 assert.deepEqual(waechter('tools/check-bestand-liste.txt'), ['tools/wissen-zeilen.mjs', 'tools/bestand-marken.test.mjs', 'tools/check-logic-vollstaendig.mjs'])
 // Abschnitt 21: je Regel des Auftrags ihr Wächter, und nur bei passendem Diff

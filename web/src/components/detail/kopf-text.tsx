@@ -28,7 +28,7 @@ export function KopfText({ title, name, unter, fsk, meta, unterzeileKommt }: {
     <div className="grid min-w-0 grid-cols-1 content-start pt-[80px] min-[512px]:pt-[92px]">
       <div className="col-start-1 row-start-1 min-w-0 [&>*]:pointer-events-auto">
         <Tooltip text={name} seite="unten" fuellend ohneTabHalt>
-          <h2 className="line-clamp-2 min-w-0 text-t1 font-bold text-ak-text">
+          <h2 className="line-clamp-2 min-w-0 break-words text-t1 font-bold text-ak-text">
             {name}
           </h2>
         </Tooltip>

@@ -74,6 +74,8 @@ assert.deepEqual(plakate(PB, { 1: bild('a'), 2: bild('z'), 3: bild('c'), 5: bild
 assert.deepEqual(fuehre([karte(PB), karte(PB), `${karte(PB)}\n`], 0, PLAKATE), { text: karte(PB), meldung: zahl(PLAKATE, 0) })
 // Zug und main gleich: nichts zu übertragen.
 assert.deepEqual(plakate(PB, { ...PB, 2: bild('z') }, { ...PB, 2: bild('z') }), { text: karte({ ...PB, 2: bild('z') }), meldung: zahl(PLAKATE, 0) })
+// Neues Bild von main, neuer Abruftag vom Zug: ebenso.
+assert.equal(plakate({ 1: bild('a') }, { 1: bild('a', { inhaltAm: 'neu' }) }, { 1: bild('m') }).text, karte({ 1: bild('m', { inhaltAm: 'neu' }) }))
 // Neues Bild vom Zug, neuer Abruftag von main: verschiedene Felder, das Bild bleibt ganz.
 assert.equal(plakate({ 1: bild('a') }, { 1: bild('z', { w: 2000 }) }, { 1: bild('a', { inhaltAm: 'neu' }) }).text, karte({ 1: bild('z', { w: 2000, inhaltAm: 'neu' }) }))
 // Ein japanisches Plakat bringt `nurJa` mit, an der Stelle, an die der Abruf es setzt (hinten).

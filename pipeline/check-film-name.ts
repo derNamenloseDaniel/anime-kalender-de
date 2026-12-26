@@ -11,7 +11,6 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { Release, Title } from '../shared/types.ts'
 import { filmeMitFremdemNamen, terminName } from './lib/release-name.ts'
-import { baueReleases } from './bau/05-releases.ts'
 
 const titel = { titleDe: 'Das Schloss im Himmel', titleEn: 'Castle in the Sky', titleRomaji: 'Tenkuu no Shiro Laputa' }
 const film = { releaseType: 'movie' as const, slug: 's' }
@@ -57,17 +56,28 @@ const eintrag = (slug: string, anilistId: number, releaseType: Release['releaseT
   sources: ['https://example.org/meldung'],
 })
 const bestand = new Map([513, 514].map((id) => [id, { id, ...titel, streams: [] } as unknown as Title]))
-const gebaut = baueReleases({
-  curated: [eintrag('ein-film', 513, 'movie'), eintrag('eine-serie', 514, 'batch')],
-  curatedIds: {},
-  titles: bestand,
-  tmdb: {},
-  anisearchEpisodes: {},
-  findCrunchyroll: () => undefined,
-  crKalenderBis: undefined,
-  crunchyroll: { window: undefined },
-} as unknown as Parameters<typeof baueReleases>[0])
-assert.deepEqual(gebaut.releases.map((r) => r.name), ['Das Schloss im Himmel', 'Castle in the Sky'])
+const bauWurzel = mkdtempSync(join(tmpdir(), 'film-name-bau-'))
+try {
+  for (const ordner of ['data', join('public', 'data')]) mkdirSync(join(bauWurzel, ordner), { recursive: true })
+  writeFileSync(join(bauWurzel, 'data', 'ankuendigungen.yaml'), 'eintraege: []')
+  writeFileSync(join(bauWurzel, 'data', 'kino-ankuendigungen.yaml'), '[]')
+  /* `baueReleases` schreibt nebenbei den Cartoon-Bestand: nie in den echten Arbeitsbaum. */
+  process.env.AK_ROOT = bauWurzel
+  const { baueReleases } = await import('./bau/05-releases.ts')
+  const gebaut = baueReleases({
+    curated: [eintrag('ein-film', 513, 'movie'), eintrag('eine-serie', 514, 'batch')],
+    curatedIds: {},
+    titles: bestand,
+    tmdb: {},
+    anisearchEpisodes: () => undefined,
+    findCrunchyroll: () => undefined,
+    crKalenderBis: undefined,
+    crunchyroll: { window: { from: '2026-01-01', to: '2027-01-01' }, entries: [] },
+  } as unknown as Parameters<typeof baueReleases>[0])
+  assert.deepEqual(gebaut.releases.map((r) => r.name), ['Das Schloss im Himmel', 'Castle in the Sky'])
+} finally {
+  rmSync(bauWurzel, { recursive: true, force: true })
+}
 
 /* Die Bestandswache an einer Kulisse: rot mit fremdem Filmnamen, grün mit deutschem. */
 const wurzel = mkdtempSync(join(tmpdir(), 'film-name-'))

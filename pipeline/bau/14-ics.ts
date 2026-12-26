@@ -25,7 +25,7 @@ export function schreibeAboFeeds({ newsFuerRss, events, platforms, allTitles, ge
     davor — der erste Bau schrieb ihn und löschte ihn zwölf Zeilen später wieder.
   */
   const titelId = ladeAkVon('data/kennungen.json').akVon
-  if (newsFuerRss) writeText(`${OUT}/feeds/news.xml`, newsRss(newsFuerRss, process.env.SITE_URL ?? 'https://anime-kalender.de/', titelId))
+  if (newsFuerRss) writeText(`${OUT}/feeds/news.xml`, newsRss(newsFuerRss, process.env.SITE_URL ?? 'https://anime-kalender.de/', titelId, new Set(allTitles.map((t) => t.id))))
   /**
    * Wie viel Vergangenheit ein Abo mitbringt.
    *

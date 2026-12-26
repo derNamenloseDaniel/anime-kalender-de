@@ -225,4 +225,4 @@ export function plausibilitaet(b: Bestand): Record<Regel, Treffer[]> {
   return Object.fromEntries(REGELN.map((r) => [r, PRUEFUNG[r](b)])) as Record<Regel, Treffer[]>
 }
 
-export const panelLink = (titleId: number, karte: AkKarte = akKarte()): string => panelAdresse(titleId, karte) ?? `AniList ${titleId} (ohne eigene Kennung)`
+export const panelLink = (titleId: number, karte: AkKarte = akKarte(), mitSeite?: ReadonlySet<number>): string => panelAdresse(titleId, karte, undefined, mitSeite) ?? `AniList ${titleId} (ohne eigene Kennung)`

@@ -1,0 +1,10 @@
+[
+  {"name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["npx tsx pipeline/check-herkunft-zeile.ts"]},
+  {"name": "flagge: Flagge der Filtergruppe (alte Zeile)", "aenderungen": [{"datei": "web/src/components/detail/herkunft-zeile.tsx", "suche": "{h === 'US' && title.land && title.land !== 'US' ? <LandFlagge code={title.land} /> : <Flagge land={h} />}", "ersetze": "<Flagge land={h} />"}], "tests": ["npx tsx pipeline/check-herkunft-zeile.ts"]},
+  {"name": "flagge: USA über die Länderzeichnung", "aenderungen": [{"datei": "web/src/components/detail/herkunft-zeile.tsx", "suche": " && title.land !== 'US'", "ersetze": ""}], "tests": ["npx tsx pipeline/check-herkunft-zeile.ts"]},
+  {"name": "flagge: auch Asien über die Länderzeichnung", "aenderungen": [{"datei": "web/src/components/detail/herkunft-zeile.tsx", "suche": "h === 'US' && ", "ersetze": ""}], "tests": ["npx tsx pipeline/check-herkunft-zeile.ts"]},
+  {"name": "flagge: Land ohne Zeichnung bekommt die US-Flagge", "aenderungen": [{"datei": "web/src/components/detail/land-flagge.tsx", "suche": "if (!zeichnung) return null", "ersetze": "if (!zeichnung) return <svg fill=\"#3c3b6e\" />"}], "tests": ["npx tsx pipeline/check-herkunft-zeile.ts"]},
+  {"name": "kopf: Trenner immer (alte Zeile)", "aenderungen": [{"datei": "web/src/components/detail/kopf-text.tsx", "suche": "meta && weitere ? ' · ' : ''", "ersetze": "meta ? ' · ' : ''"}], "tests": ["npx tsx pipeline/check-herkunft-zeile.ts"]},
+  {"name": "kopf: Trenner ohne Metaangaben", "aenderungen": [{"datei": "web/src/components/detail/kopf-text.tsx", "suche": "meta && weitere ? ' · ' : ''", "ersetze": "weitere ? ' · ' : ''"}], "tests": ["npx tsx pipeline/check-herkunft-zeile.ts"]},
+  {"name": "kopf: nie ein Trenner", "aenderungen": [{"datei": "web/src/components/detail/kopf-text.tsx", "suche": "meta && weitere ? ' · ' : ''", "ersetze": "''"}], "tests": ["npx tsx pipeline/check-herkunft-zeile.ts"]}
+]

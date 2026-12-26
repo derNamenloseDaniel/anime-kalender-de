@@ -3,6 +3,9 @@ import type { Title } from '@shared/types.ts'
 import { cartoonHandlung } from '@shared/cartoon-handlung.ts'
 import { loadSynopsis, type Synopsis } from '../../lib/data.ts'
 
+/** Der Satz eines Cartoons ist ausgeliefert, aber noch nicht freigegeben: Die Karte zeigt weiter nur den TMDB-Text. */
+const ohneSatz = (s: Synopsis | undefined): Synopsis | undefined => s && { ...s, satz: undefined }
+
 /** Die Inhaltsangabe des Titels samt den Aufklapp-Zuständen; Schlagworte und Handlung fallen beim Titelwechsel zurück. */
 export function usePanelSynopse(titleId: number, title: Title | undefined) {
   const [synopsis, setSynopsis] = useState<Synopsis | undefined>()
@@ -14,13 +17,13 @@ export function usePanelSynopse(titleId: number, title: Title | undefined) {
   useEffect(() => {
     let alive = true
     setSynopsis(undefined)
-    /* Cartoons (negative Kennung) tragen ihre Beschreibung im Titel — für sie gibt es keine Gruppendatei (16.09.2026). */
-    if (titleId < 0) {
-      setSynopsis(title ? cartoonHandlung(title) : undefined)
+    /* Bis zum ersten Bau nach dem 26.12.2026 tragen Cartoons (negative Kennung) ihre Beschreibung noch im Titel. */
+    if (titleId < 0 && title?.synopsis) {
+      setSynopsis(cartoonHandlung(title))
     } else {
       loadSynopsis(titleId)
         .then((s) => {
-          if (alive) setSynopsis(s)
+          if (alive) setSynopsis(titleId < 0 ? ohneSatz(s) : s)
         })
         .catch(() => {})
     }

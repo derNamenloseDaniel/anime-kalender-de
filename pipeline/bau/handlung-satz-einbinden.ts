@@ -1,6 +1,5 @@
 import { log, warn } from '../lib/util.ts'
 import { ladeSaetze, satzDateiFehler, type EinSatz, type SatzDatei } from '../lib/handlung-satz.ts'
-import type { Title } from '../../shared/types.ts'
 import type { SynopsisEintrag } from './13-1-anreichern.ts'
 
 /** Alle Einträge der Teil-Dateien; eine fehlerhafte Datei bricht den Bau ab. */
@@ -10,36 +9,24 @@ function gepruefteEintraege(dateien: SatzDatei[]): EinSatz[] {
   return dateien.flatMap((d) => d.eintraege)
 }
 
-/**
- * **Ein Satz Handlung je Titel** (`ergaenzeEigeneHandlungen` läuft später und behält den Satz): `satz` kommt neben `de`/`en` in die Synopsen-Gruppe, `satzReihe` wenn er die Reihe beschreibt.
- * Eine fehlerhafte Datei bricht den Bau ab; ein Satz zu einem Titel, den der Bestand nicht führt, steht als Warnung im Protokoll. Cartoons: `setzeCartoonSaetze`.
- */
-export function ergaenzeSaetze(synopses: Record<number, SynopsisEintrag>, bekannt: ReadonlySet<number>, dateien: SatzDatei[] = ladeSaetze()): number {
+/** Setzt die Sätze in die Synopsen-Einträge; `eintraege` sind die einer Sorte (Anime oder Cartoons). Ein Satz zu einem Titel, den der Bestand nicht führt, steht als Warnung im Protokoll. */
+function setzeSaetze(synopses: Record<number, SynopsisEintrag>, bekannt: ReadonlySet<number>, eintraege: EinSatz[], sorte: string): number {
   let eingebunden = 0
-  for (const e of gepruefteEintraege(dateien)) {
-    if (e.id < 0) continue
+  for (const e of eintraege) {
     if (!bekannt.has(e.id)) { warn(`Ein-Satz-Handlung ${e.id}: Titel nicht im Bestand — Eintrag löschen`); continue }
     synopses[e.id] = { ...synopses[e.id], satz: e.satz.trim(), ...(e.umfang === 'reihe' ? { satzReihe: true as const } : {}) }
     eingebunden++
   }
-  log(`Ein-Satz-Handlung: ${eingebunden} eingebunden`)
+  log(`Ein-Satz-Handlung (${sorte}): ${eingebunden} eingebunden`)
   return eingebunden
 }
 
-/**
- * Dasselbe für Cartoons (negative Kennung, 26.12.2026): Sie haben keine Synopsen-Gruppe, ihre Handlung steht am Titel, also auch `satz`.
- * Läuft vor dem Schreiben von `cartoons.json`; Kern, Woche und Kopfdateien schneiden daraus.
- */
-export function setzeCartoonSaetze(cartoons: Title[], dateien: SatzDatei[] = ladeSaetze()): number {
-  const nachId = new Map(cartoons.map((t) => [t.id, t]))
-  let gesetzt = 0
-  for (const e of gepruefteEintraege(dateien)) {
-    if (e.id > 0) continue
-    const cartoon = nachId.get(e.id)
-    if (!cartoon) { warn(`Ein-Satz-Handlung ${e.id}: Cartoon nicht im Bestand — Eintrag löschen`); continue }
-    cartoon.satz = e.satz.trim()
-    gesetzt++
-  }
-  log(`Ein-Satz-Handlung: ${gesetzt} Cartoons`)
-  return gesetzt
+/** **Ein Satz Handlung je Titel** (`ergaenzeEigeneHandlungen` läuft später und behält den Satz): `satz` kommt neben `de`/`en` in die Synopsen-Gruppe, `satzReihe` wenn er die Reihe beschreibt. */
+export function ergaenzeSaetze(synopses: Record<number, SynopsisEintrag>, bekannt: ReadonlySet<number>, dateien: SatzDatei[] = ladeSaetze()): number {
+  return setzeSaetze(synopses, bekannt, gepruefteEintraege(dateien).filter((e) => e.id > 0), 'Anime')
+}
+
+/** Dasselbe für die Cartoons (negative Kennung); ihre Einträge entstehen erst in `lagereCartoonHandlungenAus`. */
+export function ergaenzeCartoonSaetze(synopses: Record<number, SynopsisEintrag>, bekannt: ReadonlySet<number>, dateien: SatzDatei[] = ladeSaetze()): number {
+  return setzeSaetze(synopses, bekannt, gepruefteEintraege(dateien).filter((e) => e.id < 0), 'Cartoons')
 }

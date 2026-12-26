@@ -7,9 +7,8 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import type { Title } from '../shared/types.ts'
 import { HANDLUNG_SATZ_ORDNER, kennungAusFehler, ladeSaetze, satzBestandFehler, satzDateiFehler, SATZ_MAX, teilDateien } from './lib/handlung-satz.ts'
-import { ergaenzeSaetze, setzeCartoonSaetze } from './bau/handlung-satz-einbinden.ts'
+import { ergaenzeCartoonSaetze, ergaenzeSaetze } from './bau/handlung-satz-einbinden.ts'
 import { type SynopsisEintrag } from './bau/13-1-anreichern.ts'
 
 let fehler = 0
@@ -61,17 +60,16 @@ try {
   pruefe('Struktur: doppelte Cartoon-Kennung wird genannt', struktur(satz(-900456), satz(-900456)).join().includes('doppelt vergeben'))
   pruefe('Struktur: umfang reihe nur bei Anime', struktur(satz(-900456, { umfang: 'reihe' })).join().includes('nur bei Anime') && struktur(satz(900456, { umfang: 'reihe' })).length === 0 && struktur(satz(0, { umfang: 'reihe' })).length === 1)
 
-  /* Bau: der Satz steht am Cartoon selbst, der Anime-Weg lässt ihn liegen und umgekehrt. */
+  /* Bau: Anime und Cartoons haben je einen eigenen Weg, keiner nimmt oder bemängelt die Sätze des anderen. */
   const gemischt = alsDatei(satz(900456), satz(-900456), satz(-900999))
-  const cartoons = [{ id: -900001, synopsis: 'Text A' }, { id: -900456, synopsis: 'Text B' }, { id: -900457 }] as Title[]
-  pruefe('Bau: nur der bekannte Cartoon zählt', setzeCartoonSaetze(cartoons, gemischt) === 1)
-  pruefe('Bau: der Satz steht getrimmt am richtigen Cartoon, der TMDB-Text bleibt', cartoons[1]!.satz === 'Satz zu -900456.' && cartoons[1]!.synopsis === 'Text B')
-  pruefe('Bau: die anderen Cartoons bekommen kein Feld', !('satz' in cartoons[0]!) && !('satz' in cartoons[2]!))
-  const synCartoon: Record<number, SynopsisEintrag> = {}
-  pruefe('Bau: Cartoons kommen nicht in die Synopsen-Gruppen', ergaenzeSaetze(synCartoon, new Set([900456, -900456]), gemischt) === 1 && Object.keys(synCartoon).join() === '900456')
+  const synCartoon: Record<number, SynopsisEintrag> = { [-900001]: { de: 'Text A' }, [-900456]: { de: 'Text B' } }
+  pruefe('Bau: nur der bekannte Cartoon zählt', ergaenzeCartoonSaetze(synCartoon, new Set([-900001, -900456, -900457, 900456]), gemischt) === 1)
+  pruefe('Bau: der Satz steht getrimmt am richtigen Cartoon, der TMDB-Text bleibt', JSON.stringify(synCartoon) === JSON.stringify({ [-900001]: { de: 'Text A' }, [-900456]: { de: 'Text B', satz: 'Satz zu -900456.' } }), JSON.stringify(synCartoon))
+  const synAnime: Record<number, SynopsisEintrag> = {}
+  pruefe('Bau: der Anime-Weg lässt Cartoons liegen', ergaenzeSaetze(synAnime, new Set([900456, -900456]), gemischt) === 1 && Object.keys(synAnime).join() === '900456')
   let cartoonGeworfen = false
   try {
-    setzeCartoonSaetze(cartoons, alsDatei(satz(-900456, { quellen: [] })))
+    ergaenzeCartoonSaetze({}, new Set([-900456]), alsDatei(satz(-900456, { quellen: [] })))
   } catch {
     cartoonGeworfen = true
   }
@@ -108,7 +106,9 @@ function bestandLauf(satz: string, id = 1): { status: number | null; aus: string
     writeFileSync(join(kulisse, 'public/data/titles.json'), JSON.stringify([{ id: 1, titleDe: 'Titel Eins' }]))
     writeFileSync(join(kulisse, 'public/data/ohne-synchro.json'), '[]')
     writeFileSync(join(kulisse, 'public/data/synopses/1.json'), '{"1":{"de":"Eine Katze zieht jeden Abend durch die engen Gassen der Altstadt."}}')
-    writeFileSync(join(kulisse, 'public/data/cartoons.json'), JSON.stringify([{ id: -900001, titleEn: 'A' }, { id: -900456, titleDe: 'Titel Zwei', synopsis: 'Ein Hund und seine Freunde retten jeden Tag die kleine Stadt am Meer.' }, { id: -900457, titleEn: 'B' }]))
+    writeFileSync(join(kulisse, 'public/data/cartoons.json'), JSON.stringify([{ id: -900001, titleEn: 'A' }, { id: -900456, titleDe: 'Titel Zwei' }, { id: -900457, titleEn: 'B' }]))
+    /* 900456 % 32 = 8 */
+    writeFileSync(join(kulisse, 'public/data/synopses/c8.json'), '{"-900456":{"de":"Ein Hund und seine Freunde retten jeden Tag die kleine Stadt am Meer."}}')
     writeFileSync(join(kulisse, HANDLUNG_SATZ_ORDNER, 'teil-01.yaml'), `- id: ${id}\n  satz: ${satz}\n  quellen: [aniSearch]\n  geprueftAm: 2026-11-26\n`)
     const r = spawnSync(process.execPath, ['--import', 'tsx', fileURLToPath(new URL('./check-handlung-satz-bestand.ts', import.meta.url))], { env: { ...process.env, AK_ROOT: kulisse }, encoding: 'utf8', timeout: 60000 })
     return { status: r.status, aus: `${r.stdout}${r.stderr}` }
@@ -124,7 +124,7 @@ pruefe('Bestandswächter: bei Befund Exit 1 und Schlusszeile 1', befund.status =
 const nah = bestandLauf('Der Kater zieht jeden Abend durch die engen Gassen.')
 pruefe('Bestandswächter: Anime-Satz zu nah am Text der Synopsen-Gruppe ist ein Verstoß', nah.status === 1 && nah.aus.includes('gleich mit de') && nah.aus.includes('"titleId":1,'), `${nah.status} ${nah.aus.slice(-300)}`)
 
-/* Cartoons: der TMDB-Text am Titel ist die Quelle, gegen die der Satz geprüft wird; die Marke trägt die negative Kennung. */
+/* Cartoons: der TMDB-Text in `synopses/c<n>.json` ist die Quelle, gegen die der Satz geprüft wird; die Marke trägt die negative Kennung. */
 const cartoonSauber = bestandLauf('Ein Rudel beschützt den Hafen.', -900456)
 pruefe('Bestandswächter: Cartoon mit eigenem Satz ist bekannt, ohne Befund', cartoonSauber.status === 0 && !cartoonSauber.aus.includes('WARNUNG'), `${cartoonSauber.status} ${cartoonSauber.aus.slice(-300)}`)
 const cartoonNah = bestandLauf('Zwei Katzen und seine Freunde retten jeden Tag den Hafen.', -900456)

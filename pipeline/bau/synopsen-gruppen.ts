@@ -1,5 +1,7 @@
-import { SYNOPSIS_GROUPS } from '../../shared/types.ts'
-import { clearDir, log, writeJson } from '../lib/util.ts'
+import { existsSync, readdirSync, rmSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { synopsenDatei } from '../../shared/synopsis-gruppe.ts'
+import { log, ROOT, writeJson } from '../lib/util.ts'
 import type { SynopsisEintrag } from './13-1-anreichern.ts'
 import { OUT } from './grundlagen.ts'
 
@@ -14,16 +16,21 @@ import { OUT } from './grundlagen.ts'
   Die Gruppe ergibt sich aus der AniList-ID, nicht aus einer laufenden
   Nummer: So bleibt sie über Datenläufe hinweg dieselbe, und ein gecachter
   Abruf verfällt nicht, nur weil ein Titel dazukam.
+
+  Anime und Cartoons haben eigene Dateien (`synopsenDatei`) und entstehen in
+  zwei Schritten; jeder räumt nur die alten Dateien seiner Sorte weg.
 */
-export function schreibeSynopsenGruppen(synopses: Record<number, SynopsisEintrag>): void {
-  const gruppen = new Map<number, Record<number, SynopsisEintrag>>()
+export function schreibeSynopsenGruppen(synopses: Record<number, SynopsisEintrag>, sorte: 'anime' | 'cartoons' = 'anime'): void {
+  const gruppen = new Map<string, Record<number, SynopsisEintrag>>()
   for (const [id, wert] of Object.entries(synopses)) {
-    const gruppe = Number(id) % SYNOPSIS_GROUPS
+    const gruppe = synopsenDatei(Number(id))!
     const eintrag = gruppen.get(gruppe) ?? {}
     eintrag[Number(id)] = wert
     gruppen.set(gruppe, eintrag)
   }
-  clearDir(`${OUT}/synopses`)
+  const ordner = resolve(ROOT, OUT, 'synopses')
+  const alte = existsSync(ordner) ? readdirSync(ordner).filter((d) => d.startsWith('c') === (sorte === 'cartoons')) : []
+  for (const datei of alte) rmSync(resolve(ordner, datei))
   for (const [gruppe, inhalt] of gruppen) writeJson(`${OUT}/synopses/${gruppe}.json`, inhalt)
-  log(`Synopsen in ${gruppen.size} Gruppen geschrieben (vorher eine Datei mit ${Object.keys(synopses).length} Einträgen)`)
+  log(`Synopsen (${sorte}) in ${gruppen.size} Gruppen geschrieben, ${Object.keys(synopses).length} Einträge`)
 }

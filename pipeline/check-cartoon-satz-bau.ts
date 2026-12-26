@@ -1,9 +1,10 @@
 /**
- * Ablauftest zu `schreibeCartoons` (`bau/nebendateien.ts`): Der Satz Handlung aus `data/curated/ein-satz-handlung/` steht nach dem Bau am Cartoon
- * in `cartoons.json` und an seiner Kopie im Kern (`titles-core.json`); der TMDB-Text und alle anderen Cartoons bleiben unverändert.
+ * Ablauftest zur Handlung der Cartoons im Bau (`bau/cartoon-handlungen.ts`, 26.12.2026): TMDB-Text und Satz aus `data/curated/ein-satz-handlung/`
+ * stehen danach in `synopses/c<n>.json`, nicht in `cartoons.json` und nicht im Kern; die Gruppen der Anime bleiben, und die Ausgabe in eigenen
+ * Kennungen (`lib/ausgabe-kennung.ts`) lässt die Cartoon-Dateien, wie sie sind.
  * Läuft auf einer Kulisse im Temp-Ordner (`AK_ROOT`) mit erfundenen Titeln.
  */
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import type { Title } from '../shared/types.ts'
@@ -16,6 +17,8 @@ function erwarte(name: string, ok: boolean, info: unknown = ''): void {
   if (!ok) verletzt++
   console.log(`  ${ok ? '✓' : '✖'} ${name}${ok ? '' : ` — ${JSON.stringify(info)}`}`)
 }
+
+const gleich = (a: unknown, b: unknown): boolean => JSON.stringify(a) === JSON.stringify(b)
 
 try {
   const satzOrdner = join(wurzel, 'data', 'curated', 'ein-satz-handlung')
@@ -33,7 +36,7 @@ try {
     geholtAm: '2026-12-26',
     beschreibungDe,
   })
-  const eintraege = [eintrag(900011, 'Text A'), eintrag(900012, 'Text B'), eintrag(900013), eintrag(900014, 'Text D')]
+  const eintraege = [eintrag(900011, 'Text A'), eintrag(900012, 'Text B'), eintrag(900013), eintrag(900044, 'Text D')]
   writeFileSync(join(wurzel, 'data', 'cartoons.json'), JSON.stringify(Object.fromEntries(eintraege.map((e) => [String(e.id), e]))))
   writeFileSync(join(wurzel, 'data', 'kino-ankuendigungen.yaml'), '[]\n')
   writeFileSync(join(wurzel, 'data', 'dub-confirmed.yaml'), '[]\n')
@@ -44,21 +47,47 @@ try {
 
   const { schreibeCartoons } = await import('./bau/nebendateien.ts')
   const { schreibeKern } = await import('./bau/cartoon-kern.ts')
+  const { lagereCartoonHandlungenAus } = await import('./bau/cartoon-handlungen.ts')
+  const { gleicheKernAn } = await import('./bau/13-5-kern-gleich.ts')
+  const aus = join(wurzel, 'public', 'data')
+  const lies = <T = Title[]>(datei: string) => JSON.parse(readFileSync(join(aus, datei), 'utf8')) as T
+  /* 900011, 900012, 900013, 900044 % 32 = 11, 12, 13, 12; die Anime-Gruppe 12 entstand vorher und bleibt, die alte Cartoon-Gruppe 9 geht. */
+  mkdirSync(join(aus, 'synopses'))
+  writeFileSync(join(aus, 'synopses', '12.json'), '{"12":{"de":"Anime"}}')
+  writeFileSync(join(aus, 'synopses', 'c9.json'), '{"-9":{"de":"entfallen"}}')
+
+  schreibeCartoons()
+  schreibeKern([], new Set([-900012, -900044]))
   const warnungen: string[] = []
   const warnen = console.warn
   console.warn = (...teile: unknown[]) => void warnungen.push(teile.join(' '))
-  schreibeCartoons()
+  lagereCartoonHandlungenAus()
   console.warn = warnen
-  const lies = (datei: string) => JSON.parse(readFileSync(join(wurzel, 'public', 'data', datei), 'utf8')) as Title[]
-  const handlung = (liste: Title[]) => liste.map((t) => [t.id, t.synopsis, t.satz].join('|')).sort().join(' ')
-  erwarte('cartoons.json: Satz am richtigen Cartoon, auch ohne TMDB-Text; Texte bleiben', handlung(lies('cartoons.json')) === '-900011|Text A| -900012|Text B|Satz B -900013||Satz C -900014|Text D|', handlung(lies('cartoons.json')))
-  erwarte('cartoons.json: ohne Satz kein Feld', lies('cartoons.json').filter((t) => 'satz' in t).length === 2)
+  gleicheKernAn()
 
+  const quelle = (id: number) => ({ name: 'themoviedb.org', url: `https://www.themoviedb.org/tv/${id}` })
+  erwarte('Gruppendateien: je Sorte eigene, alte Cartoon-Datei weg', readdirSync(join(aus, 'synopses')).sort().join() === '12.json,c11.json,c12.json,c13.json', readdirSync(join(aus, 'synopses')))
+  erwarte('Cartoon ohne Satz: Text und Quelle', gleich(lies('synopses/c11.json'), { [-900011]: { de: 'Text A', deSource: quelle(900011) } }), lies('synopses/c11.json'))
+  erwarte('zwei Cartoons einer Gruppe, Satz am richtigen', gleich(lies('synopses/c12.json'), { [-900044]: { de: 'Text D', deSource: quelle(900044) }, [-900012]: { de: 'Text B', deSource: quelle(900012), satz: 'Satz B' } }), lies('synopses/c12.json'))
+  erwarte('Cartoon ohne TMDB-Text: nur der Satz', gleich(lies('synopses/c13.json'), { [-900013]: { satz: 'Satz C' } }), lies('synopses/c13.json'))
+  erwarte('Anime-Gruppe unberührt', gleich(lies('synopses/12.json'), { 12: { de: 'Anime' } }))
+  const ohneText = (liste: Title[]) => liste.length > 0 && liste.every((t) => !('synopsis' in t) && !('satz' in t) && t.titleEn!.startsWith('Erfunden'))
+  erwarte('cartoons.json: alle vier Titel, keine Handlung mehr', lies('cartoons.json').length === 4 && ohneText(lies('cartoons.json')), lies('cartoons.json'))
+  erwarte('titles-core.json: beide Cartoons, keine Handlung mehr', lies('titles-core.json').length === 2 && ohneText(lies('titles-core.json')), lies('titles-core.json'))
   const zuSaetzen = warnungen.filter((w) => w.includes('Ein-Satz-Handlung'))
   erwarte('Warnung nur zum unbekannten Cartoon, nicht zum Satz eines Anime', zuSaetzen.length === 1 && zuSaetzen[0]!.includes('-900019'), zuSaetzen)
 
-  schreibeKern([], new Set([-900012, -900014]))
-  erwarte('titles-core.json: der Kern trägt den Satz mit', handlung(lies('titles-core.json')) === '-900012|Text B|Satz B -900014|Text D|', handlung(lies('titles-core.json')))
+  /* Ohne Quelldatei bleibt cartoons.json auf dem vorigen Stand, also schon ohne Texte: Die Gruppendateien bleiben dann ebenso. */
+  lagereCartoonHandlungenAus()
+  erwarte('zweiter Lauf auf dem vorigen Stand: die Handlungen gehen nicht verloren', gleich(lies('synopses/c11.json'), { [-900011]: { de: 'Text A', deSource: quelle(900011) } }))
+
+  /* Ausgabe in eigenen Kennungen (`dist/data`): Cartoons behalten Kennung und Datei, Anime wechseln beides. */
+  const { uebersetzeVerzeichnis } = await import('./lib/ausgabe-kennung.ts')
+  writeFileSync(join(wurzel, 'data', 'kennungen.json'), JSON.stringify({ titel: [[35, 12, 0]] }))
+  for (const datei of ['cartoons.json', 'titles-core.json']) rmSync(join(aus, datei))
+  const vorher = readFileSync(join(aus, 'synopses', 'c12.json'), 'utf8')
+  uebersetzeVerzeichnis(aus, join(wurzel, 'data', 'kennungen.json'))
+  erwarte('Ausgabe: Cartoon-Dateien gleich benannt, Anime 12 steht als 35 in Gruppe 3', readdirSync(join(aus, 'synopses')).sort().join() === '3.json,c11.json,c12.json,c13.json' && gleich(lies('synopses/c12.json'), JSON.parse(vorher)) && gleich(lies('synopses/3.json'), { 35: { de: 'Anime' } }), readdirSync(join(aus, 'synopses')))
 } finally {
   rmSync(wurzel, { recursive: true, force: true })
 }

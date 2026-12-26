@@ -265,6 +265,8 @@ const AUFRUFE_PROBE = [
   'pr diff 7 --allow-escape-sequences',
   'api --method GET --paginate repos/o/r/pulls/7/files -f per_page=100 -q [.[] | {filename, status}]',
   `api -H Accept: application/vnd.github.raw repos/o/r/contents/${LISTE}?ref=${KOPF}`,
+  // Suche nach einem schon fertigen Lauf zum Kopf; die Kulissen-Läufe belegen ihre Herkunft nicht und werden nicht übernommen.
+  'run list --repo o/r --workflow mutationsprobe.yml --branch main --event workflow_dispatch --limit 300 --json databaseId,displayTitle,status,conclusion,createdAt,url,event,headBranch,headSha',
   `workflow run mutationsprobe.yml --repo o/r --ref main -f zweig=zweig-7 -f kopf=${KOPF} -f liste=${LISTE}`,
   'run list --repo o/r --workflow mutationsprobe.yml --limit 60 --json databaseId,displayTitle,status,conclusion,createdAt,url',
   'run download 99 --repo o/r -n mutation-ergebnis -D <ziel>',

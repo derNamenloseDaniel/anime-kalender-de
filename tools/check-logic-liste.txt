@@ -613,7 +613,6 @@ pipeline/check-lib-ungetestet-5.ts
 pipeline/check-lighthouse-laeufe.ts
 pipeline/check-link-leere-adresse.ts
 pipeline/check-links-laufzeit.ts
-pipeline/check-links-sperre-laufzeit.ts
 pipeline/check-live-adresse.ts
 pipeline/check-logic.ts
 pipeline/check-luecken-gegenprobe.ts
@@ -1145,10 +1144,10 @@ tools/heute-utc.mjs
 tools/hover-cover-weitere-verhalten.test.tsx
 tools/hover-cover-weitere.test.tsx
 tools/hover-cover.test.ts
-tools/link-anisearch-amazon.test.ts
 tools/link-check-ende.test.ts
 tools/link-check-zeitbudget.test.ts
 tools/link-faelligkeit.test.ts
+tools/link-nie-abrufen.test.ts
 tools/mockup-freigabe-pflicht.mjs
 tools/neuigkeiten-ueberholt-klick.test.tsx
 tools/neuigkeiten-ueberholt.test.tsx
@@ -1272,7 +1271,6 @@ pipeline/check-vorgerendert.ts
 pipeline/check-einrollen-hook.ts
 pipeline/check-dataset-ecchi-last.ts
 tools/fester-exit-pruefen.mjs
-pipeline/check-region-umfang.ts
 tools/temp-leck-pruefen.mjs
 pipeline/check-jw-takt.ts
 pipeline/check-pille-ohne-angabe.ts

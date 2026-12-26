@@ -465,7 +465,10 @@ function kopfOhne({ antwort, T, title, releases }: Omit<KopfEingabe, 'antwort'> 
     infos auf einen blick"). Ist eine Synchro angekündigt, ist das die Antwort auf die Frage des
     Kastens; der offene Termin steht darunter.
   */
-  haupt = title.westlich
+  const premiere = Boolean(title.westlich && title.deErstausgabe?.synchro)
+  haupt = premiere
+    ? T('antwort.westlichPremiere')
+    : title.westlich
     ? T(title.dubHinweis ? 'antwort.westlichJw' : title.streams.length ? 'antwort.westlichVerfuegbar' : 'antwort.synchroOffen')
     : titelSynchroAngekuendigt(title)
       ? T('antwort.synchroAngekuendigt')
@@ -487,7 +490,7 @@ function kopfOhne({ antwort, T, title, releases }: Omit<KopfEingabe, 'antwort'> 
   const ohneTag = ohneTagVon(title)
   /* Offene Fassung (Daniel, 06.12.2026): Anbieter, Start und „deutsche Fassung noch offen“ (auch wo der Kalendertermin „Synchro offen“ sagt) bzw. „erwartet“; die Quelle steht als Link unter der Zeile (`OffeneAnkuendigungQuelle`), nicht als Hinweis. */
   const offen = ankuendigungOffen(title, antwort.art)
-  neben = title.dubHinweis
+  neben = title.dubHinweis && !premiere
     ? T('antwort.westlichJwNeben', { anbieter: title.dubHinweis.anbieter.join(', ') })
     : ohneTag ? synchroOhneTagZeile(ohneTag) : offen ? ankuendigungOffenZeile(offen, T, releases) : deSeitZeile(title, T, true)
   nebenTitel = ohneTag
@@ -498,7 +501,7 @@ function kopfOhne({ antwort, T, title, releases }: Omit<KopfEingabe, 'antwort'> 
       ? T(deSeitQuelleSchluessel(title.deErstausgabe.quelle))
       : undefined
   /* Eine angekündigte Synchro ist eine Nachricht, kein Nein — der Kasten steht dann nicht gedämpft. */
-  gedaempft = !titelSynchroAngekuendigt(title)
+  gedaempft = !titelSynchroAngekuendigt(title) && !premiere
   zaehl = ''
   return { neben, gedaempft, haupt, nebenTitel, fakten, anteil, zaehl }
 }

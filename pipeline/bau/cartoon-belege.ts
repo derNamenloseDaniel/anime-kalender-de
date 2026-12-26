@@ -1,4 +1,5 @@
 import { dubKey, neinHandbelege, type DubCheck } from '../lib/dub-confirmed.ts'
+import { handErstausgabe, ladeErstausgabeVonHand, type ErstausgabeVonHand } from '../lib/erstausgabe-von-hand.ts'
 import type { PlatformId, Title } from '../../shared/types.ts'
 
 export type CartoonBeleg = Pick<DubCheck, 'anilistId' | 'platform' | 'url' | 'dub' | 'available' | 'dubRanges'>
@@ -34,4 +35,23 @@ export function wendeCartoonBelegeAn(titel: Title[], belege: CartoonBeleg[]): nu
   const nein = neinHandbelege(belege)
   for (const t of titel) t.streams = t.streams.filter((s) => !nein.has(dubKey(t.id, s.platform)))
   return belegt
+}
+
+/**
+ * Titelbeleg ohne Weg (26.12.2026, Die Simpsons und South Park standen ohne Deutsch da): Die deutsche Erstausstrahlung aus
+ * `data/erstausgabe-von-hand.yaml` (negative Kennung) kommt an den Cartoon. Ein Handbeleg in `dub-confirmed.yaml` braucht einen
+ * Anbieter, ein Sendetag von früher belegt aber keine Tonspur bei einem Anbieter — deshalb `deErstausgabe`, nie `dub` am Weg.
+ * Ohne `sources` zählt ein Eintrag nicht. Gibt die Zahl der Titel zurück.
+ */
+export function setzeCartoonErstausgabe(titel: Title[], eintraege: ErstausgabeVonHand[] = ladeErstausgabeVonHand()): number {
+  const nachId = new Map(titel.map((t) => [t.id, t]))
+  let gesetzt = 0
+  for (const e of eintraege) {
+    const t = e.anilistId ? nachId.get(e.anilistId) : undefined
+    const beleg = e.sources?.[0]
+    if (!t || !beleg || !(e.von || e.zeitraum)) continue
+    t.deErstausgabe = { ...(beleg.includes('.wikipedia.org/') ? { quelle: 'wikipedia' as const } : {}), ...handErstausgabe(e, t), beleg }
+    gesetzt++
+  }
+  return gesetzt
 }

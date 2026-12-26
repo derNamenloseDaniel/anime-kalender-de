@@ -188,6 +188,7 @@ pipeline/check-by-id-eingefroren.ts
 pipeline/check-cartoon-aufnahme-bau.ts
 pipeline/check-cartoon-aufnahme.ts
 pipeline/check-cartoon-belege-bau.ts
+pipeline/check-cartoon-erstausgabe.ts
 pipeline/check-cartoon-handliste-lauf.ts
 pipeline/check-cartoon-handliste.ts
 pipeline/check-cartoon-jw-wege-bau.ts

@@ -418,6 +418,7 @@ export interface Title {
     teil?: boolean
     /** Woher das Datum stammt, wenn nicht von aniSearch (Wikipedia-Episodenliste, Disc; `beleg` mit `spaetestens`: an `von` lief es schon, Beginn unbekannt). */
     quelle?: 'wikipedia' | 'disc' | 'beleg'
+    beleg?: string // Adresse der Quelle, nur Cartoons
     spaetestens?: true
   }
   /** Angekündigter Simulcast ohne deutsche Fassung (`data/ankuendigungen.yaml`), siehe `shared/ankuendigung-typ.ts`. */

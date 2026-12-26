@@ -235,10 +235,6 @@
   satz: "Netzkünstlerin coldmirror bringt ihren Humor ins Fernsehen: Videospiel-Kritiken, Werbeparodien und eigene Synchros, meist zu Auftritten von Politikern."
   quellen: [wikipedia]
   geprueftAm: 2026-12-26
-- id: -72119
-  satz: "Jeden Morgen macht sich der mutige, fröhliche Petit Poilu auf den Schulweg, und unterwegs erlebt er unerwartete Abenteuer."
-  quellen: [tmdb] # https://www.themoviedb.org/tv/72119?language=en-US
-  geprueftAm: 2026-12-26
 - id: -73573
   satz: "Die sechsjährige Rosie spielt und lernt mit Freunden wie einem blauen Hasen und einem Bären in einer bunten Welt voller Abenteuer."
   quellen: [wikipedia]
@@ -378,10 +374,6 @@
 - id: -123373
   satz: "Die Fananis, bekannte Figuren aus dem Ramadan, spielen einander Streiche und kabbeln sich in kurzen, fröhlichen Sketchen."
   quellen: [tmdb] # https://www.themoviedb.org/tv/123373?language=en-US
-  geprueftAm: 2026-12-26
-- id: -127736
-  satz: "Der berühmte Meeresforscher Cousteau taucht mit fünf jungen Leuten in die weithin unerforschten Tiefen ab."
-  quellen: [tmdb]
   geprueftAm: 2026-12-26
 - id: -131364
   satz: "Disney-Figuren bereiten in Musikclips auf die Vorschule vor, mit Liedern über Hygiene, Formen, Reime und gutes Benehmen."

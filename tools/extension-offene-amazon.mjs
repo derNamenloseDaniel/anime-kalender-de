@@ -40,6 +40,8 @@ const wurzel = process.env.AK_ROOT ?? resolve(dirname(fileURLToPath(import.meta.
 import yaml from 'js-yaml'
 import { belegeJeTitel, nurWegOhneSeite, wartendeTitel } from '../pipeline/lib/prime-wartet-termin.ts'
 import { mitFaelligen } from './prime-faellig.mjs'
+import { mitAngenommenen } from './pruefliste-angenommen.mjs'
+import { ladeHandbelege } from '../pipeline/lib/dub-confirmed.ts'
 import { mitSchwesterAdressen, schwesterSeiten } from './prime-schwester-seiten.mjs'
 import { leseZugeordnet } from '../pipeline/lib/prime-meldung-riegel.ts'
 import { todayIso } from '../shared/time.ts'
@@ -703,7 +705,12 @@ const verdachtFelder = new Map([...verdaechtig].map(([id, fall]) => [id, verdach
 const { liste: offenMitFaelligen, ohneSeite } = mitFaelligen(offen, liesData('events.json'), liesData('releases.json'), todayIso(), yaml.load(belege) ?? [], verdachtFelder)
 if (ohneSeite) console.log(`  ${ohneSeite} fällige(r) Prime-Termin(e) ohne Titelseite, nicht auf der Liste`)
 /* Meldungen kommen auch unter einer anderen Kennung derselben Seite an; die Wache fragt sie mit (`auch`). */
-offen = mitSchwesterAdressen(offenMitFaelligen, schwesterSeiten(leseZugeordnet()))
+const zugeordnet = leseZugeordnet()
+/* Danach, was nur angenommen deutsch ist und nie gelesen wurde (`pruefliste-angenommen.mjs`), ohne die ausgeblendeten Wege. */
+const sichtbar = [...titel, ...ladeCartoons(wurzel)].map((t) => ({ ...t, streams: (t.streams ?? []).filter((s) => !ausgeblendet(t, 'primevideo', s)) }))
+const angenommen = mitAngenommenen(offenMitFaelligen, sichtbar, ladeHandbelege(), zugeordnet, { gesehen: geprueftePrime.kennungen, name: listenName })
+if (angenommen.dazu) console.log(`  ${angenommen.dazu} Seite(n) mit nur angenommenem Deutsch hinten angestellt`)
+offen = mitSchwesterAdressen(angenommen.liste, schwesterSeiten(zugeordnet))
 
 writeFileSync(
   resolve(wurzel, 'extension/offene-amazon.js'),

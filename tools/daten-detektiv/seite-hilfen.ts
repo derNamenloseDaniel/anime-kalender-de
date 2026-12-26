@@ -7,6 +7,7 @@ import { ladeKatalogBelegEintraege, type KatalogBelegEintrag } from '../../pipel
 import { berlinToUtc, toIsoDate, todayIso, utcZeitInBerlin } from '../../shared/time.ts'
 import type { DiscAusgabe, Geschichten } from '../../shared/types.ts'
 import { ladeBestand, WURZEL, type Bestand } from './laden.ts'
+import type { Meldungen } from '../ton-nie-gemessen.ts'
 import type { AussageKurz } from './regeln-seite-rueckkehr.ts'
 import type { BelegZeile } from './regeln-seite-vollmeldung.ts'
 
@@ -19,6 +20,8 @@ export interface SeitenBestand extends Bestand {
   jetzt?: Date
   /** Handbelege für den Katalog-Release (`data/katalog-release-von-hand.yaml`). */
   katalogBelege?: KatalogBelegEintrag[]
+  /** Meldungen der Erweiterung je Adresse (`data/prime-zugeordnet.json`), für DD-63. */
+  primeMeldungen?: Meldungen
   /** Handbelege (`data/dub-confirmed.yaml`), für DD-53. */
   handbelege?: DubCheck[]
   /** Dieselbe Datei Zeile für Zeile, unverschmolzen, für DD-59. */
@@ -61,6 +64,7 @@ export function ladeSeitenBestand(heute = todayIso()): SeitenBestand {
     jetzt: heute === todayIso() ? new Date() : undefined,
     katalogBelege: ladeKatalogBelegEintraege(resolve(WURZEL, 'data/katalog-release-von-hand.yaml')),
     handbelege: ladeHandbelege(),
+    primeMeldungen: JSON.parse(liesWurzel('data/prime-zugeordnet.json') ?? '{}') as Meldungen,
     belegZeilen: ladeYaml(liesWurzel('data/dub-confirmed.yaml') ?? '[]') as BelegZeile[],
     folgenListe: (id) => liesJson<FolgenListeKurz>(`folgen/${id}.json`),
     discAusgaben: ladeDiscAusgaben(),

@@ -106,6 +106,7 @@ pruefe('Rückkehr ins Programm: kein Beleg am Release', zurueck.exklusivBeleg ==
 erwarte('Handbeleg „nur Untertitel“ ohne Tag', 'Neu bei', film(), titel(), [lesung()], [], () => new Set([`${GROTESQQQUE}|netflix`]))
 erwarte('anderer Streaming-Anbieter am selben Tag', 'Neu bei', film(), titel(), [lesung()], [davor({ platform: 'primevideo' })])
 erwarte('deutscher Weg bei einem anderen Anbieter', 'Neu bei', film(), titel({ streams: [{ platform: 'primevideo', dub: true }] as Title['streams'] }), [lesung()])
+erwarte('nur abgeleitetes Deutsch bei einem anderen Anbieter ist kein Gegenbeleg', 'Erstveröffentlichung', film(), titel({ streams: [{ platform: 'primevideo', dub: true, dubAbgeleitet: 'kanal-erbt' }] as Title['streams'] }), [lesung()])
 erwarte('aniSearch nennt eine frühere deutsche Ausgabe', 'Neu bei', film(), titel({ deErstausgabe: { von: '2020-01-01', synchro: true } as Title['deErstausgabe'] }), [lesung()])
 const bleach = (o: Partial<Release> = {}) => film({ slug: 'bleach-the-calamity', titleId: BLEACH, name: 'Bleach', platform: 'disneyplus', schedule: { firstEpisodeDate: '2026-07-25' }, ...o })
 const bleachTitel = titel({ id: BLEACH, titleDe: 'Bleach', streams: [{ platform: 'disneyplus', dub: true }] as Title['streams'], deErstausgabe: { von: '2026-07-25', publisher: 'The Walt Disney Company', synchro: true } as Title['deErstausgabe'] })

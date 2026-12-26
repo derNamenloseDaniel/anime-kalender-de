@@ -7,13 +7,13 @@ import { fruehererAnbieter, synchroAmTagGeprueft, synchroNeinAbTag, type Synchro
 
 /**
  * Der Artikel, der diesen Start „weltweit exklusiv“ nennt (`exklusivLaut`), solange ihm nichts widerspricht: ein früherer Termin (auch Disc), ein anderer
- * Streaming-Anbieter bis zu diesem Tag oder mit deutschem Weg, eine frühere deutsche Ausgabe laut aniSearch, oder eine Prüfung ab dem Tag ohne
- * deutschen Ton (Bleach „The Calamity“).
+ * Streaming-Anbieter bis zu diesem Tag oder mit deutschem Weg (belegt, nicht abgeleitet), eine frühere deutsche Ausgabe laut aniSearch,
+ * oder eine Prüfung ab dem Tag ohne deutschen Ton (Bleach „The Calamity“).
  */
 export function exklusivBelegFuer(release: Release, title: Title, geschwister: Release[], pruefungen: SynchroPruefungen, belege: ExklusivBelege): string | undefined {
   const tag = release.schedule.firstEpisodeDate
   const andererTermin = geschwister.some((o) => !o.widerlegt && o.platform !== release.platform && !KEIN_STREAMING_FILM.has(o.platform) && o.schedule.firstEpisodeDate <= tag)
-  const andererWeg = title.streams?.some((s) => s.platform !== release.platform && s.dub === true)
+  const andererWeg = title.streams?.some((s) => s.platform !== release.platform && s.dub === true && !s.dubAbgeleitet)
   const vorher = title.deErstausgabe?.von !== undefined && title.deErstausgabe.von < tag
   if (release.rueckkehr || fruehererAnbieter(release, geschwister) || andererTermin || andererWeg || vorher || synchroNeinAbTag(release, pruefungen)) return undefined
   return exklusivLaut(release, title, belege)

@@ -7,7 +7,7 @@ import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { ausgeblendet, eintragsInfo, inStichprobe, rangVon, regeln } from './pruef-bestand.mjs'
+import { ausgeblendet, eintragsInfo, inStichprobe, nachRang, offenGestartet, rangVon, regeln } from './pruef-bestand.mjs'
 
 const aus = { erweitert: false, vertrauen: {}, ausblenden: [] }
 const an = { erweitert: true, vertrauen: { justwatch: 'hoch' }, ausblenden: [] }
@@ -59,6 +59,15 @@ assert.deepEqual(eintragsInfo(avatar, 'disneyplus', undefined, { ...aus, stichpr
 assert.ok(inStichprobe(avatar, 'disneyplus', anMitStichprobe))
 assert.ok(!inStichprobe(avatar, 'primevideo', anMitStichprobe))
 assert.ok(rangVon(avatar, '2026-10-11', true)[0] < rangVon(film, '2026-10-11')[0], 'Stichprobe vor dem Hauptbestand')
+
+/* Gestartet mit offener Sprache (GROTESQQQUE, 178972, Netflix, 24.12.2026): bis 14 Tage danach zuerst, beim selben Anbieter. */
+const start = { releaseSlug: 'auto-178972-netflix', titleId: 178972, name: 'Grotesqqque', platform: 'netflix', date: '2026-12-24', sprache: 'offen' }
+assert.deepEqual([...offenGestartet([start, { ...start, titleId: 1, sprache: 'omu' }, { ...start, titleId: 2, sprache: undefined, estimated: true }], '2026-12-26')], ['178972|netflix'])
+assert.equal(offenGestartet([start], '2026-12-23').size, 0, 'vor dem Start gibt es nichts zu prüfen')
+assert.equal(offenGestartet([start], '2027-01-08').size, 0, 'nach 14 Tagen nicht mehr zuerst')
+regeln().offenGestartet.add('178972|netflix')
+const beide = new Map([['laufend', [{ t: { id: 1, jpYear: 2026 } }]], ['grotesqqque', [{ t: { id: 178972, jpEnd: '2026-11-06', jpYear: 2026 } }]]])
+if (regeln().erweitert) assert.deepEqual([nachRang(beide, 'netflix')[0][0], nachRang(beide, 'disneyplus')[0][0]], ['grotesqqque', 'laufend'], 'zuerst nur beim Anbieter des Termins')
 
 /* Ende zu Ende mit dem Schalter an: die echten Regeln laden die Stichprobe, nachRang stellt sie vor. */
 const erste = JSON.parse(readFileSync(resolve(import.meta.dirname, '../data/cartoon-jw-stichprobe.json'), 'utf8')).eintraege[0]

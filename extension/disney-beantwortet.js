@@ -57,24 +57,28 @@ globalThis.AK_DISNEY_BEANTWORTET = (() => {
 
   /**
    * Beantwortet: nur der Hinweis (kein Sammeln, keine Abfrage je Folge) und ein Signal an den Durchgang
-   * („schon gemeldet"). Offen oder ungeklärt: der bisherige Weg — die Seite nach ihrer Folgenliste fragen
-   * (zweimal, der Leser ist nicht sofort bereit); die Antworten treibt der Nachrichten-Hörer in `disney.js`.
+   * („schon gemeldet"). Offen oder ungeklärt: ein Knopf, sonst nichts; erst sein Klick liest und meldet (Daniel, 26.12.2026:
+   * „beim öffnen einer titel seite soll nichts passieren"). Im Durchgang (`sofort`) beginnt es ohne Klick. Beginnen heißt: die
+   * Seite nach ihrer Folgenliste fragen (zweimal, der Leser ist nicht sofort bereit); die Antworten treibt der
+   * Nachrichten-Hörer in `disney.js`.
    */
-  async function klaere({ url, kennungVon, aktuell, zeige, knopf, setze, signal, anfrage, zahlen = () => ({}) }) {
+  async function klaere({ url, kennungVon, aktuell, zeige, knopf, setze, signal, anfrage, zahlen = () => ({}), sofort = () => false }) {
     const anfangen = (hinweis = 'sammle Folgen …') => {
       setze(false)
       zeige(hinweis, { laeuft: true })
       anfrage()
       setTimeout(anfrage, 2500)
     }
+    const anbieten = (hinweis) =>
+      sofort() ? anfangen(hinweis) : zeige(`▸ ${hinweis ?? 'prüfen und melden'}`, { klasse: 'gut', klick: () => anfangen(hinweis) })
     const ja = await istBeantwortet(url, kennungVon)
     if (!aktuell()) return
-    if (!ja) return anfangen()
+    if (!ja) return anbieten()
     /* Mehr Folgen auf der Seite als im Datensatz, und nicht alle schon gemeldet: nicht beantwortet. */
     const neueFolgen = (erwartet, gemeldet) => {
       if (!(bekannt > 0 && erwartet > bekannt && gemeldet < erwartet)) return false
       entfernen()
-      anfangen(globalThis.akNeueText({ von: bekannt + 1, bis: erwartet }))
+      anbieten(globalThis.akNeueText({ von: bekannt + 1, bis: erwartet }))
       return true
     }
     if (neueFolgen(zahlen().erwartet, zahlen().gemeldet)) return

@@ -1,0 +1,6 @@
+[
+ {"name":"Kontrolle: unmutiert","aenderungen":[],"tests":["npx tsx pipeline/check-fsk-stufe.ts"]},
+ {"name":"pipeline/lib/tmdb.ts:53 ohne Ziffer wird FSK 0","aenderungen":[{"datei":"pipeline/lib/tmdb.ts","suche":"if (!ziffern) return undefined","ersetze":"","zeile":53}],"tests":["npx tsx pipeline/check-fsk-stufe.ts"]},
+ {"name":"pipeline/lib/tmdb.ts:53 alte Fassung: nur fehlende Angabe abgefangen","aenderungen":[{"datei":"pipeline/lib/tmdb.ts","suche":"if (!ziffern) return undefined","ersetze":"if (!raw) return undefined","zeile":53}],"tests":["npx tsx pipeline/check-fsk-stufe.ts"]},
+ {"name":"pipeline/bau/titel-hilfen.ts:194 ADN wieder mit eigenem Umrechner","aenderungen":[{"datei":"pipeline/bau/titel-hilfen.ts","suche":"return parseFsk(age)","ersetze":"return parseFsk(age || '0')","zeile":194}],"tests":["npx tsx pipeline/check-fsk-stufe.ts"]}
+]

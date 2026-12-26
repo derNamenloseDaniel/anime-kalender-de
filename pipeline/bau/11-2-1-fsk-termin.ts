@@ -29,8 +29,7 @@ export function fskAusAdnSerie(titel: Title, alter: ReadonlyMap<number, string>)
   const werte = new Set<Fsk>()
   for (const s of titel.streams ?? []) {
     const show = s.platform === 'adn' ? /\/video\/(\d+)(?:-[^/?#]*)?\/?(?:[?#]|$)/.exec(s.url)?.[1] : undefined
-    const angabe = alter.get(Number(show))
-    const stufe = angabe === undefined ? undefined : fskFromAdnAge(angabe)
+    const stufe = fskFromAdnAge(alter.get(Number(show)))
     if (stufe !== undefined) werte.add(stufe)
   }
   return werte.size === 1 ? [...werte][0] : undefined

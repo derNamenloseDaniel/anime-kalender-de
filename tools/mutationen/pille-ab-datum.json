@@ -4936,10 +4936,9 @@
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
-        "suche": "s",
-        "ersetze": "...{}",
-        "zeile": 152,
-        "nr": 2
+        "suche": "pillenAngabenMitFolge({ title, s, releases,",
+        "ersetze": "pillenAngabenMitFolge({ title, releases,",
+        "zeile": 152
       }
     ],
     "tests": [

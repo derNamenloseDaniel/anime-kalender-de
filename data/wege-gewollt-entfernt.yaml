@@ -68,3 +68,13 @@
   grund: 'Die Seite trägt die erste Staffel (134); das Deutsch dieses Titels steht auf B0G1KJL6FL'
   beleg: 'https://www.anisearch.de/anime/5020'
   entferntAm: '2026-12-25'
+- anilistId: 97634
+  url: https://www.amazon.de/gp/video/detail/B0CNGQNN2P
+  grund: 'Kanal-Seite der Folgen 1 bis 11 ohne zweite Quelle; das Deutsch stammte aus Meldungen anderer Seiten, B0DNDB4Y9V behält es'
+  beleg: 'https://www.amazon.de/gp/video/detail/B0DNDB4Y9V'
+  entferntAm: '2026-12-26'
+- anilistId: 176508
+  url: https://www.amazon.de/gp/video/detail/B0D4YZTX2S
+  grund: 'Das Deutsch stammte von der Seite der ersten Staffel; die gelesene Seite derselben Ausgabe (gleiche gti) ist B0DCNKVZ43'
+  beleg: 'https://www.amazon.de/gp/video/detail/B0DCNKVZ43'
+  entferntAm: '2026-12-26'

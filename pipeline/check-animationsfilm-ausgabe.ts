@@ -114,6 +114,9 @@ function pruefeWege(): void {
     'Apple TV kauf https://tv.apple.com/de/movie/x/umc.1',
     'MagentaTV kauf https://web.magentatv.de/film/x',
   ])
+  const abo = (anbieter: string, art: string, n: string) => ({ anbieter, art, url: `https://www.netflix.com/title/${n}` })
+  const jwDrei = [abo('Netflix', 'BUY', '1'), abo('Netflix', 'FLATRATE', '2'), abo('Netflix Standard with Ads', 'FLATRATE', '3')]
+  pruefe('Abo vor Kauf, bei zwei Abo-Angeboten desselben Anbieters gilt das erste', filmTitel(film({ jw: jwDrei }), HEUTE).streams[0]!.url, 'https://www.netflix.com/title/2')
   pruefe('„laut JustWatch“: nur Angebote mit deutschem Ton', r.titel[0]!.dubHinweis, { quelle: 'justwatch', anbieter: ['Apple TV', 'YouTube'] })
   pruefe('Titel und Rohfilm bleiben gepaart', [r.filme.length, r.filme[0]!.tmdbId], [1, 900001])
   pruefe('deutsches Original: kein Hinweis neben dem Beleg', bau(film({ sprache: 'de', jw: ANGEBOTE })).titel[0]!.dubHinweis, undefined)

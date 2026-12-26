@@ -22,7 +22,7 @@ const abrufe: string[] = []
 globalThis.fetch = (async (adresse: string) => {
   const name = Object.keys(ANTWORTEN).find((n) => String(adresse).split('?')[0]!.endsWith(n))
   abrufe.push(name ?? String(adresse))
-  return new Response(JSON.stringify(name ? ANTWORTEN[name] : {}))
+  return name ? new Response(JSON.stringify(ANTWORTEN[name])) : new Response('', { status: 404 })
 }) as typeof fetch
 
 await import('../web/src/lib/i18n-spaet.ts')
@@ -30,7 +30,7 @@ const { translate } = await import('../web/src/lib/i18n.tsx')
 const { antwortKopf } = await import('../web/src/components/detail/antwort-kopf.tsx')
 const { verweiseFuer } = await import('../web/src/components/detail/verweise.ts')
 const { usePanelSynopse } = await import('../web/src/components/detail/panel-synopse.ts')
-const { loadCartoons } = await import('../web/src/lib/data.ts')
+const { loadCartoons, loadFilmText } = await import('../web/src/lib/data.ts')
 
 let verletzt = 0
 function pruefe(name: string, ist: unknown, soll: unknown): void {
@@ -85,6 +85,8 @@ pruefe('abgerufen wird genau die eine Gruppe', abrufe, [`film-texte/${GRUPPE}.js
 pruefe('ein Text am Film steht sofort da und weicht dem nachgeladenen', (await beschreibungen(FILM, titel({ synopsis: 'Kurz.' }))).map((s) => (s as string[])[0]), ['Kurz.', 'Ein Text zum Film.'])
 pruefe('Serie: Text und Quelle wie bisher, kein Abruf', [await beschreibungen(-5, titel({ id: -5, tmdbId: 5, format: 'TV', synopsis: 'Serientext.' })), abrufe.length], [[['Serientext.', 'https://www.themoviedb.org/tv/5']], 1])
 pruefe('Film ohne geladenen Titel: nichts, kein Abruf', [await beschreibungen(FILM, undefined), abrufe.length], [[], 1])
+
+pruefe('fehlt die Gruppendatei: kein Text, kein Fehler', await loadFilmText(FILM - 1).catch(() => 'Fehler'), undefined)
 
 console.log('Liste:')
 const bekannt = { id: -900501, name: 'schon im Kern' }

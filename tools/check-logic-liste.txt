@@ -185,6 +185,8 @@ pipeline/check-by-id-eingefroren.ts
 pipeline/check-animationsfilm.ts
 pipeline/check-animationsfilm-anzeige.ts
 pipeline/check-animationsfilm-ausgabe.ts
+pipeline/check-animationsfilm-kern.ts
+pipeline/check-animationsfilm-panel.ts
 pipeline/check-cartoon-aufnahme-bau.ts
 pipeline/check-cartoon-aufnahme.ts
 pipeline/check-cartoon-belege-bau.ts

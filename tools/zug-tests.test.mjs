@@ -27,11 +27,15 @@ const SPAET = (COMMIT_ZEIT * 1000) + 3_600_000
 const UMGEBUNG = { ...process.env, GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1', GIT_AUTHOR_NAME: 'a', GIT_AUTHOR_EMAIL: 'a@b', GIT_COMMITTER_NAME: 'a', GIT_COMMITTER_EMAIL: 'a@b', GIT_AUTHOR_DATE: `${COMMIT_ZEIT} +0000`, GIT_COMMITTER_DATE: `${COMMIT_ZEIT} +0000` }
 const sh = (ordner, ...args) => execFileSync('git', ['-C', ordner, ...args], { encoding: 'utf8', timeout: 60_000, env: UMGEBUNG, stdio: ['ignore', 'pipe', 'pipe'] }).trim()
 
-/** Commit auf `von` mit `dateien` (Pfad -> Text) als neuer Zweig `zweig`; Rückgabe SHA. */
+/** Commit auf `von` mit `dateien` (Pfad -> Text, null = löschen) als neuer Zweig `zweig`; Rückgabe SHA. */
 function commit(ordner, von, zweig, dateien) {
   if (von === null) sh(ordner, 'checkout', '-q', '--orphan', zweig)
   else sh(ordner, 'checkout', '-q', '-B', zweig, von)
   for (const [pfad, text] of Object.entries(dateien)) {
+    if (text === null) {
+      rmSync(join(ordner, pfad))
+      continue
+    }
     mkdirSync(dirname(join(ordner, pfad)), { recursive: true })
     writeFileSync(join(ordner, pfad), text)
   }
@@ -119,7 +123,7 @@ const text = (u) => u.zeilen.join('\n')
   pruefe('7795 nach 7788: rot, der Grund nennt genau die gebrochene Prüfung', u.art === 'rot' && u.grund === 'auf zug + PR rot, auf zug allein grün: tools/rundgang.test.ts', u)
   pruefe('7795 nach 7788: gelaufen sind nur die zwei Prüfungen, die an beiden PRs hängen, nicht tools/alt.test.ts', laeufe[0]?.pfade.join() === 'tools/rundgang.test.ts,tools/zweite.test.ts', laeufe)
   pruefe('7795 nach 7788: Zählzeile und Fehltext der Prüfung im Protokoll', u.zeilen[0] === '1 von 2 Prüfungen auf zug + PR grün' && u.zeilen[1] === '--- tools/rundgang.test.ts, letzte Zeilen:' && u.zeilen[2].includes('Seite und Kalender nennen verschiedene Tage') && !text(u).includes('⚠'), u.zeilen)
-  pruefe('7795 nach 7788: Fristen 120 s, dann je 45 s; ein compare', laeufe.map((l) => l.frist).join() === '120000,45000,45000' && TESTS_FRIST_MS === 120_000 && GEGENPROBE_MS === 45_000 && gefragt.join() === `repos/{owner}/{repo}/compare/zug...${pr7795}`, { laeufe, gefragt })
+  pruefe('7795 nach 7788: Fristen 240 s, dann je 45 s; ein compare', laeufe.map((l) => l.frist).join() === '240000,45000,45000' && TESTS_FRIST_MS === 240_000 && GEGENPROBE_MS === 45_000 && gefragt.join() === `repos/{owner}/{repo}/compare/zug...${pr7795}`, { laeufe, gefragt })
   pruefe('7795 nach 7788: erst wiederholt, dann auf zug allein', laeufe.length === 3 && laeufe[1].pfade.join() === 'tools/rundgang.test.ts' && laeufe[0].stand === laeufe[1].stand && laeufe[1].stand !== pr7788 && laeufe[2].stand === pr7788, laeufe)
   pruefe('flacher Klon: die Bühne kennt seine Grenze (git-Verlauf lesbar)', sh(buehne.ordner, 'rev-list', '--count', 'HEAD') === '1')
   pruefe('der Klon des Aufrufers bleibt unberührt', sh(klon, 'status', '--porcelain') === '' && sh(klon, 'rev-parse', 'HEAD') === pr7788)
@@ -188,13 +192,39 @@ const text = (u) => u.zeilen.join('\n')
   const zuViel = aufbau(zug2, auchZweit, { plaetze: 0 }).tor(auchZweit)
   pruefe('reicht die Frist nicht, steht die Zeile auch beim Nachziehen', zuViel.art === 'nachziehen' && zuViel.zeilen.join().startsWith('1 Prüfungen entfallen'), zuViel)
 }
+
+// --- Seiten nach dem gemergten Stand: gleich Geändertes liegt auf keiner, Umbenanntes unter dem neuen Namen ------------------------------------
 {
-  // Je Platz passt genau eine Prüfung von 102 s (85 % der Frist) in den Plan; eine mehr als Plätze bleibt offen
+  // Beide Seiten tragen dieselbe Änderung an der Pille (wie ein von beiden nachgezogener Anker), zug dazu die Prüfungen aus 7788
+  const PILLE = { 'shared/pille.ts': "export const startTag = (): string => 'str' + 'eam'\n" }
+  const zug = commit(quelle, pr7788, 'zug-gleich', PILLE)
+  const gleich = commit(quelle, basis, 'kopf-gleich', { ...PILLE, 'docs/x.md': 'x\n' })
+  const nur = aufbau(zug, gleich)
+  const u = nur.tor(gleich)
+  pruefe('auf beiden Seiten gleich geändert: keine Prüfung hängt daran', u.art === 'frei' && nur.laeufe.length === 0 && u.zeilen.join() === 'keine Prüfung hängt am PR und an 4 auf zug geänderten Dateien', { u, laeufe: nur.laeufe })
+  const undBruch = commit(quelle, gleich, 'kopf-gleich-und-bruch', { 'shared/zweit.ts': "export const zweiter = (): string => 'b'\n" })
+  const bruch = aufbau(zug, undBruch)
+  const v = bruch.tor(undBruch)
+  pruefe('daneben ein echter Bruch: genau seine Prüfung läuft und ist rot', v.art === 'rot' && v.grund.endsWith(': tools/zweite.test.ts') && bruch.laeufe[0].pfade.join() === 'tools/zweite.test.ts', { v, laeufe: bruch.laeufe })
+  // Dieselbe Datei verschieden geändert, git führt sie zusammen: der Stand ist beiden Seiten neu
+  const zeilen = (a, b) => `export const startTag = (): string => '${a}'\n${'// Abstand, damit git beide Änderungen einzeln sieht\n'.repeat(8)}export const zweiterTag = (): string => '${b}'\n`
+  const start = commit(quelle, basis, 'zwei-namen', { 'shared/pille.ts': zeilen('stream', 'stream') })
+  const zugOben = commit(quelle, start, 'zug-oben', { ...WIE_7788, 'shared/pille.ts': zeilen('disc', 'stream'), 'tools/rundgang.test.ts': pruefung("import { startTag, zweiterTag } from '../shared/pille.ts'", "startTag() !== 'disc' || zweiterTag() === 'stream'") })
+  const kopfUnten = commit(quelle, start, 'kopf-unten', { 'shared/pille.ts': zeilen('stream', 'disc') })
+  const w = aufbau(zugOben, kopfUnten).tor(kopfUnten)
+  pruefe('dieselbe Datei verschieden geändert, zusammengeführt: bleibt auf beiden Seiten, Bruch rot', w.art === 'rot' && w.grund.endsWith(': tools/rundgang.test.ts'), w)
+  // zug hat die Datei des PR umbenannt; git legt seine Änderung unter den neuen Namen
+  const umbenannt = commit(quelle, pr7788, 'zug-umbenannt', { 'shared/pille.ts': null, 'shared/pille-neu.ts': BASIS['shared/pille.ts'], 'tools/sicht.ts': BASIS['tools/sicht.ts'].replace('pille.ts', 'pille-neu.ts') })
+  const x = aufbau(umbenannt, pr7795).tor(pr7795)
+  pruefe('auf zug umbenannt, im PR geändert: die Prüfung am neuen Namen läuft und ist rot', x.art === 'rot' && x.grund.endsWith(': tools/rundgang.test.ts'), x)
+}
+{
+  // Je Platz passt genau eine Prüfung von 204 s (85 % der Frist) in den Plan; eine mehr als Plätze bleibt offen
   const namen = Array.from({ length: PLAETZE + 1 }, (_, i) => `last-${i}.test.mjs`)
-  const last = commit(quelle, basis, 'last', { 'tools/pruef-dauern.json': JSON.stringify({ tests: Object.fromEntries(namen.map((n) => [n, 102])) }), ...Object.fromEntries(namen.map((n) => [`tools/${n}`, "import './sicht.ts'\n"])) })
+  const last = commit(quelle, basis, 'last', { 'tools/pruef-dauern.json': JSON.stringify({ tests: Object.fromEntries(namen.map((n) => [n, 204])) }), ...Object.fromEntries(namen.map((n) => [`tools/${n}`, "import './sicht.ts'\n"])) })
   const pille = commit(quelle, basis, 'pille', { 'shared/pille.ts': WIE_7795['shared/pille.ts'] })
   const u = aufbau(last, pille).ohneBuehne(pille)
-  pruefe('geplant wird mit den Plätzen des Läufers', u.art === 'nachziehen' && u.grund.startsWith(`Frist 120 s reicht nicht für 1 von ${PLAETZE + 1} Prüfungen`), u)
+  pruefe('geplant wird mit den Plätzen des Läufers', u.art === 'nachziehen' && u.grund.startsWith(`Frist 240 s reicht nicht für 1 von ${PLAETZE + 1} Prüfungen`), u)
 }
 {
   const daten = commit(quelle, basis, 'daten', { 'tools/daten.json': '{"a":1}' })
@@ -263,9 +293,9 @@ for (const [name, fahre] of [['die Frist läuft ab', (_, liste) => alle(liste, '
 }
 {
   // Platz nur für eine Prüfung: 0,8 s je Prüfung, geplant werden 85 % der Frist je Platz
-  const { tor, laeufe } = aufbau(pr7788, pr7795, { plaetze: 0.01 })
+  const { tor, laeufe } = aufbau(pr7788, pr7795, { plaetze: 0.005 })
   const u = tor(pr7795)
-  pruefe('mehr Prüfungen als in die Frist passen: nachziehen, ohne etwas zu fahren', u.art === 'nachziehen' && laeufe.length === 0 && u.grund === 'Frist 120 s reicht nicht für 1 von 2 Prüfungen (tools/zweite.test.ts)' && u.zeilen.length === 0, u)
+  pruefe('mehr Prüfungen als in die Frist passen: nachziehen, ohne etwas zu fahren', u.art === 'nachziehen' && laeufe.length === 0 && u.grund === 'Frist 240 s reicht nicht für 1 von 2 Prüfungen (tools/zweite.test.ts)' && u.zeilen.length === 0, u)
 }
 const BASIS_SHA = 'b'.repeat(40)
 const kopfVon = (eltern, zeitMs) => istFrisch({ eltern, zeitMs }, BASIS_SHA, 10 * FRISCH_MS)

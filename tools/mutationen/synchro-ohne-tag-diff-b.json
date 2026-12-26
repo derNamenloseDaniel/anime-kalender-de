@@ -2815,13 +2815,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-kopf.tsx:500 ?: Zweige vertauscht",
+    "name": "web/src/components/detail/antwort-kopf.tsx:502 ?: Zweige vertauscht",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "title.deErstausgabe && (!premiere || title.deErstausgabe.quelle)\n      ? T(deSeitQuelleSchluessel(title.deErstausgabe.quelle, title.deErstausgabe.beleg))\n      : undefined",
         "ersetze": "title.deErstausgabe ? undefined : T(deSeitQuelleSchluessel(title.deErstausgabe.quelle))",
-        "zeile": 500
+        "zeile": 502
       }
     ],
     "tests": [

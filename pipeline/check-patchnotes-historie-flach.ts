@@ -95,7 +95,7 @@ const gesperrt = imFlachenKlon(null, (klon) => {
   return { warnung: holeHistorie(klon), lauf: auslieferung(klon) }
 })
 pruefe('Historie: bei gehaltener Sperre gibt holeHistorie eine Warnung mit dem Grund zurück', gesperrt.warnung?.includes('Historie nicht geholt') === true && gesperrt.warnung.includes('shallow.lock'), gesperrt.warnung)
-pruefe('Historie: danach bricht die Auslieferung ab statt alle Einträge auf „heute“ zu setzen', gesperrt.lauf.status !== 0 && gesperrt.lauf.aus.includes('git-Historie nicht lesbar') && !gesperrt.lauf.aus.includes('TAGE'), gesperrt.lauf)
+pruefe('Historie: danach bricht die Auslieferung ab statt alle Einträge auf „heute“ zu setzen', gesperrt.lauf.status !== 0 && gesperrt.lauf.aus.includes('Error: git-Historie nicht lesbar:') && !gesperrt.lauf.aus.includes('TAGE'), gesperrt.lauf)
 
 // Unlesbare Historie darf nicht als „heute“ durchgehen: dem Origin (lose Objekte) fehlt ein Wurzelbaum, `git log` scheitert.
 const kaputt = imFlachenKlon(umschreiben, (_klon, origin) => {
@@ -105,7 +105,7 @@ const kaputt = imFlachenKlon(umschreiben, (_klon, origin) => {
   rmSync(objekt)
   return auslieferung(origin)
 })
-pruefe('Historie: fehlt ein Objekt, meldet die Auslieferung das statt „heute“', kaputt.status !== 0 && kaputt.aus.includes('git-Historie nicht lesbar') && !kaputt.aus.includes('TAGE'), kaputt)
+pruefe('Historie: fehlt ein Objekt, meldet die Auslieferung das statt „heute“', kaputt.status !== 0 && kaputt.aus.includes('Error: git-Historie nicht lesbar:') && !kaputt.aus.includes('TAGE'), kaputt)
 
 // Verdrahtung: der Runner holt die Historie vor den Prüfungen. Kulisse: flacher Klon mit den Runner-Dateien und einer Prüfung, die bei flachem Klon rot ist.
 const RUNNER = ['check-logic-alle', 'lauf-tempo', 'arbeiterpool', 'netz-exit', 'ergebnis-muster', 'check-logic-vollstaendig', 'sperre-umgebung', 'git-stand-wache', 'check-logic-historie', 'bau-umgebung', 'liste-pruefen', 'pr-basis', 'ratsche-main', 'pruefung-ort', 'tests-teil', 'temp-lauf']

@@ -1617,7 +1617,7 @@
   sources:
     - https://de.wikipedia.org/wiki/Die_Simpsons
 
-# Abruf 26.12.2026 — „In Deutschland wurde die erste Staffel vom 5. September bis zum 28. November 1999 … auf RTL ausgestrahlt.“
+# Abruf 26.12.2026 — Tabelle „Deutschsprachige Erstausstrahlung“: „5. September bis 28. November 1999 (RTL)“.
 - anilistId: -2190
   title: 'South Park'
   von: '1999-09-05'
@@ -1641,7 +1641,7 @@
   sources:
     - https://de.wikipedia.org/wiki/Futurama
 
-# Abruf 26.12.2026 — „Die deutsche Erstaufführung erfolgte am 23. August 2002.“ Infobox „Sender_DE = Super RTL“
+# Abruf 26.12.2026 — „Die deutschsprachige Erstausstrahlung erfolgte in den ersten drei und einigen Folgen der vierten Staffel auf Super RTL.“; Infobox „Premiere_DE = 23. August 2002“.
 - anilistId: -387
   title: 'SpongeBob Schwammkopf'
   von: '2002-08-23'
@@ -1649,23 +1649,25 @@
   sources:
     - https://de.wikipedia.org/wiki/SpongeBob_Schwammkopf
 
-# Abruf 26.12.2026 — Infobox „Premiere_DE = 19. November 1993“, „Sender_DE = ProSieben“, Sprechertabelle/Synchronisation
+# Abruf 26.12.2026 — Infobox „Premiere_DE = 19. November 1993“, „Sender_DE = ProSieben“, Abschnitt „Synchronisation“. Die Sprechertabelle belegt die deutsche Fassung; dass diese Ausstrahlung deutsch war, ist angenommen.
 - anilistId: -2098
   title: 'Batman'
   von: '1993-11-19'
   publisher: 'ProSieben'
+  spracheAngenommen: true
   sources:
     - https://de.wikipedia.org/wiki/Batman_(Zeichentrickserie)
 
-# Abruf 26.12.2026 — Infobox „Premiere_DE = 2007“, „Sender_DE = Cartoon Network“, Sprechertabelle/Synchronisation
+# Abruf 26.12.2026 — Infobox „Premiere_DE = 2007“, „Sender_DE = Cartoon Network“, Abschnitt „Synchronisation“. Die Sprechertabelle belegt die deutsche Fassung; dass diese Ausstrahlung deutsch war, ist angenommen.
 - anilistId: -2085
   title: 'Courage der feige Hund'
   zeitraum: '2007'
   publisher: 'Cartoon Network'
+  spracheAngenommen: true
   sources:
     - https://de.wikipedia.org/wiki/Courage_der_feige_Hund
 
-# Abruf 26.12.2026 — „In Deutschland wurde die Serie das erste Mal am 25. September 1993 auf RTL ausgestrahlt.“
+# Abruf 26.12.2026 — „In Deutschland wurde die Serie das erste Mal am 25. September 1993 auf RTL ausgestrahlt.“ / „… erstmals bei RTL gezeigt, dabei wurden die ersten 26 Folgen synchronisiert“
 - anilistId: -4574
   title: 'X-Men - The Animated Series'
   von: '1993-09-25'
@@ -1673,15 +1675,16 @@
   sources:
     - https://de.wikipedia.org/wiki/X-Men_(Zeichentrickserie)
 
-# Abruf 26.12.2026 — Infobox „Premiere_DE = 27. August 2001“, „Sender_DE = Super RTL“, Sprechertabelle/Synchronisation
+# Abruf 26.12.2026 — Infobox „Premiere_DE = 27. August 2001“, „Sender_DE = Super RTL“, Abschnitt „Synchronisation“. Die Sprechertabelle belegt die deutsche Fassung; dass diese Ausstrahlung deutsch war, ist angenommen.
 - anilistId: -607
   title: 'Powerpuff Girls'
   von: '2001-08-27'
   publisher: 'Super RTL'
+  spracheAngenommen: true
   sources:
     - https://de.wikipedia.org/wiki/Powerpuff_Girls
 
-# Abruf 26.12.2026 — Infobox „Premiere_DE = 12. Oktober 1965“, „Sender_DE = Deutsches Fernsehen, Sat.1“, Sprechertabelle/Synchronisation
+# Abruf 26.12.2026 — „Die Serie wurde im Auftrag der ARD in den 1960er und 1970er Jahren bei der Telesynchron in Berlin bearbeitet.“; Infobox „Premiere_DE = 12. Oktober 1965“, „Sender_DE = Deutsches Fernsehen, Sat.1“.
 - anilistId: -1996
   title: 'Familie Feuerstein'
   von: '1965-10-12'
@@ -1689,11 +1692,12 @@
   sources:
     - https://de.wikipedia.org/wiki/Familie_Feuerstein
 
-# Abruf 26.12.2026 — „1997 lief die Sendung erstmals auf Nickelodeon Deutschland.“
+# Abruf 26.12.2026 — „1997 lief die Sendung erstmals auf Nickelodeon Deutschland.“ Sprechertabelle belegt die deutsche Fassung; dass diese Ausstrahlung deutsch war, ist angenommen.
 - anilistId: -537
   title: 'Hey Arnold!'
   zeitraum: '1997'
   publisher: 'Nickelodeon'
+  spracheAngenommen: true
   sources:
     - https://de.wikipedia.org/wiki/Hey_Arnold!
 
@@ -1705,7 +1709,7 @@
   sources:
     - https://de.wikipedia.org/wiki/Dexters_Labor
 
-# Abruf 26.12.2026 — Infobox „Premiere_DE = 21. Juli 1990“, „Sender_DE = RTL“, Sprechertabelle/Synchronisation
+# Abruf 26.12.2026 — Episodenliste: „In Deutschland begann die deutsche Erstausstrahlung am 21. Juli 1990 auf RTL“.
 - anilistId: -160
   title: 'Teenage Mutant Hero Turtles'
   von: '1990-07-21'
@@ -1713,19 +1717,21 @@
   sources:
     - https://de.wikipedia.org/wiki/Teenage_Mutant_Hero_Turtles_(Zeichentrickserie)
 
-# Abruf 26.12.2026 — Infobox „Premiere_DE = Juli 1995“, „Sender_DE = Nickelodeon Deutschland“, Sprechertabelle/Synchronisation
+# Abruf 26.12.2026 — Infobox „Premiere_DE = Juli 1995“, „Sender_DE = Nickelodeon Deutschland“, Abschnitt „Synchronisation“. Die Sprechertabelle belegt die deutsche Fassung; dass diese Ausstrahlung deutsch war, ist angenommen.
 - anilistId: -3022
   title: 'Rugrats'
   zeitraum: 'Juli 1995'
   publisher: 'Nickelodeon'
+  spracheAngenommen: true
   sources:
     - https://de.wikipedia.org/wiki/Rugrats
 
-# Abruf 26.12.2026 — Infobox „Premiere_DE = 1. April 1997“, „Sender_DE = ProSieben“, Sprechertabelle/Synchronisation
+# Abruf 26.12.2026 — Infobox „Premiere_DE = 1. April 1997“, „Sender_DE = ProSieben“, Abschnitt „Synchronisation“. Die Sprechertabelle belegt die deutsche Fassung; dass diese Ausstrahlung deutsch war, ist angenommen.
 - anilistId: -2228
   title: 'Pinky & der Brain'
   von: '1997-04-01'
   publisher: 'ProSieben'
+  spracheAngenommen: true
   sources:
     - https://de.wikipedia.org/wiki/Pinky_und_der_Brain
 
@@ -1737,35 +1743,39 @@
   sources:
     - https://de.wikipedia.org/wiki/DuckTales_%E2%80%93_Neues_aus_Entenhausen
 
-# Abruf 26.12.2026 — „In Deutschland lief die Serie erstmals ab dem 1. Januar 1994 im Rahmen des Disney Clubs in der ARD.“ (Infobox nennt den 2. Januar, daher nur der Monat)
+# Abruf 26.12.2026 — „In Deutschland lief die Serie erstmals ab dem 1. Januar 1994 im Rahmen des Disney Clubs in der ARD.“ (Infobox nennt den 2. Januar, daher nur der Monat) Sprechertabelle belegt die deutsche Fassung; dass diese Ausstrahlung deutsch war, ist angenommen.
 - anilistId: -2675
   title: 'Arielle, die kleine Meerjungfrau'
   zeitraum: 'Januar 1994'
   publisher: 'Das Erste'
+  spracheAngenommen: true
   sources:
     - https://de.wikipedia.org/wiki/Arielle,_die_Meerjungfrau_(Zeichentrickserie)
 
-# Abruf 26.12.2026 — Infobox „Premiere_DE = 10. März 2002“, „Sender_DE = MTV Germany“, Sprechertabelle/Synchronisation
+# Abruf 26.12.2026 — Infobox „Premiere_DE = 10. März 2002“, „Sender_DE = MTV Germany“, Abschnitt „Synchronisation“. Die Sprechertabelle belegt die deutsche Fassung; dass diese Ausstrahlung deutsch war, ist angenommen.
 - anilistId: -2122
   title: 'King of the Hill'
   von: '2002-03-10'
   publisher: 'MTV'
+  spracheAngenommen: true
   sources:
     - https://de.wikipedia.org/wiki/King_of_the_Hill
 
-# Abruf 26.12.2026 — „In Deutschland wurde die Serie erstmals ab dem 22. Februar 1997 durch RTL ausgestrahlt.“
+# Abruf 26.12.2026 — „In Deutschland wurde die Serie erstmals ab dem 22. Februar 1997 durch RTL ausgestrahlt.“ Sprechertabelle belegt die deutsche Fassung; dass diese Ausstrahlung deutsch war, ist angenommen.
 - anilistId: -4429
   title: 'Abenteuer mit Timon und Pumbaa'
   von: '1997-02-22'
   publisher: 'RTL'
+  spracheAngenommen: true
   sources:
     - https://de.wikipedia.org/wiki/Abenteuer_mit_Timon_und_Pumbaa
 
-# Abruf 26.12.2026 — Infobox „Premiere_DE = 23. Oktober 1999“, „Sender_DE = ProSieben“, Sprechertabelle/Synchronisation
+# Abruf 26.12.2026 — Infobox „Premiere_DE = 23. Oktober 1999“, „Sender_DE = ProSieben“, Abschnitt „Synchronisation“. Die Sprechertabelle belegt die deutsche Fassung; dass diese Ausstrahlung deutsch war, ist angenommen.
 - anilistId: -513
   title: 'Batman of the Future'
   von: '1999-10-23'
   publisher: 'ProSieben'
+  spracheAngenommen: true
   sources:
     - https://de.wikipedia.org/wiki/Batman_of_the_Future
 
@@ -1785,7 +1795,7 @@
   sources:
     - https://de.wikipedia.org/wiki/Chip_und_Chap_%E2%80%93_Die_Ritter_des_Rechts
 
-# Abruf 26.12.2026 — Infobox „Premiere_DE = 9. Juli 2004“, „Sender_DE = RTL II“, Sprechertabelle/Synchronisation
+# Abruf 26.12.2026 — Tabelle „Deutsche Erstausstrahlung“: Folge 1 „9. Juli 2004“; Infobox „Sender_DE = RTL II“.
 - anilistId: -1848
   title: 'Winx Club'
   von: '2004-07-09'
@@ -1809,19 +1819,21 @@
   sources:
     - https://de.wikipedia.org/wiki/Disneys_Gro%C3%9Fe_Pause
 
-# Abruf 26.12.2026 — „In Deutschland starteten Ren & Stimpy im November 1996 auf Nickelodeon“
+# Abruf 26.12.2026 — „In Deutschland starteten Ren & Stimpy im November 1996 auf Nickelodeon“ Sprechertabelle belegt die deutsche Fassung; dass diese Ausstrahlung deutsch war, ist angenommen.
 - anilistId: -504
   title: 'Die Ren & Stimpy Show'
   zeitraum: 'November 1996'
   publisher: 'Nickelodeon'
+  spracheAngenommen: true
   sources:
     - https://de.wikipedia.org/wiki/Ren_und_Stimpy
 
-# Abruf 26.12.2026 — „Die deutsche Synchronfassung entstand bei Telesynchron“; Infobox „Premiere_DE = 23. Februar 1970“, „Sender_DE = Dritte Fernsehprogramme“
+# Abruf 26.12.2026 — „Die deutsche Synchronfassung entstand bei Telesynchron“; Infobox „Premiere_DE = 23. Februar 1970“, „Sender_DE = Dritte Fernsehprogramme“ Sprechertabelle belegt die deutsche Fassung; dass diese Ausstrahlung deutsch war, ist angenommen.
 - anilistId: -2362
   title: 'Die Jetsons'
   von: '1970-02-23'
   publisher: 'Dritte Programme'
+  spracheAngenommen: true
   sources:
     - https://de.wikipedia.org/wiki/Die_Jetsons
 

@@ -41,17 +41,22 @@ export function wendeCartoonBelegeAn(titel: Title[], belege: CartoonBeleg[]): nu
  * Titelbeleg ohne Weg (26.12.2026, Die Simpsons und South Park standen ohne Deutsch da): Die deutsche Erstausstrahlung aus
  * `data/erstausgabe-von-hand.yaml` (negative Kennung) kommt an den Cartoon. Ein Handbeleg in `dub-confirmed.yaml` braucht einen
  * Anbieter, ein Sendetag von früher belegt aber keine Tonspur bei einem Anbieter — deshalb `deErstausgabe`, nie `dub` am Weg.
- * Ohne `sources` zählt ein Eintrag nicht. Gibt die Zahl der Titel zurück.
+ * Ohne `sources` oder Datum zählt ein Eintrag nicht. Westliche Einträge (negative Kennung), die nirgends landen, kommen mit Kennung zurück.
  */
-export function setzeCartoonErstausgabe(titel: Title[], eintraege: ErstausgabeVonHand[] = ladeErstausgabeVonHand()): number {
+export function setzeCartoonErstausgabe(titel: Title[], eintraege: ErstausgabeVonHand[] = ladeErstausgabeVonHand()): { gesetzt: number; uebersprungen: number[] } {
   const nachId = new Map(titel.map((t) => [t.id, t]))
   let gesetzt = 0
+  const uebersprungen: number[] = []
   for (const e of eintraege) {
-    const t = e.anilistId ? nachId.get(e.anilistId) : undefined
+    if (!e.anilistId || e.anilistId > 0) continue
+    const t = nachId.get(e.anilistId)
     const beleg = e.sources?.[0]
-    if (!t || !beleg || !(e.von || e.zeitraum)) continue
+    if (!t || !beleg || !(e.von || e.zeitraum)) {
+      uebersprungen.push(e.anilistId)
+      continue
+    }
     t.deErstausgabe = { ...(beleg.includes('.wikipedia.org/') ? { quelle: 'wikipedia' as const } : {}), ...handErstausgabe(e, t), beleg }
     gesetzt++
   }
-  return gesetzt
+  return { gesetzt, uebersprungen }
 }

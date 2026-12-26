@@ -8,6 +8,8 @@ import { seitenTitel } from '../shared/seiten-titel.ts'
 import { erstausgabeIstDiscWeg } from '../shared/verlag-anbieter.ts'
 import { berechneAntwort } from '../web/src/components/detail/antwort-berechnen.ts'
 import { antwortKopf } from '../web/src/components/detail/antwort-kopf.tsx'
+import { deSeitQuelleSchluessel, erstausgabeAlsNeuigkeit } from '../web/src/components/detail/antwort-regeln.ts'
+import { handErstausgabe } from './lib/erstausgabe-von-hand.ts'
 import type { Title } from '../shared/types.ts'
 
 let verletzt = 0
@@ -20,18 +22,21 @@ const serie = (id: number, o: Partial<Title> = {}): Title => ({ id, slug: `s${id
 const wiki = 'https://de.wikipedia.org/wiki/Erfunden'
 const fremd = 'https://example.org/beleg'
 const titel = [serie(-1), serie(-2), serie(-3), serie(-4), serie(-5)]
-const gesetzt = setzeCartoonErstausgabe(titel, [
+const { gesetzt, uebersprungen } = setzeCartoonErstausgabe(titel, [
   { anilistId: -1, von: '1991-09-13', spaetestens: true, sources: [wiki] },
   { anilistId: -2, zeitraum: '1997', publisher: 'Nickelodeon', sources: [wiki] },
   { anilistId: -3, von: '1999-09-05', publisher: 'RTL', sources: [fremd] },
   { anilistId: -4, von: '1999-09-05', publisher: 'RTL', sources: [] },
   { anilistId: -99, von: '1999-09-05', sources: [wiki] },
+  { anilistId: -5, sources: [wiki] },
+  { anilistId: 7, von: '1999-09-05', sources: [wiki] },
 ])
 const [a, b, c, d, e] = titel
 erwarte('zählt nur Titel im Bestand mit Quelle und Datum', gesetzt === 3, String(gesetzt))
 erwarte('„spätestens“ behält Tag und Marke, Quelle des Textes ist „beleg“', a.deErstausgabe?.von === '1991-09-13' && a.deErstausgabe.spaetestens === true && a.deErstausgabe.quelle === 'beleg' && a.deErstausgabe.synchro === true, JSON.stringify(a.deErstausgabe))
 erwarte('Zeitraum bleibt Zeitraum, Sender und Wikipedia-Adresse stehen', b.deErstausgabe?.zeitraum === '1997' && b.deErstausgabe.publisher === 'Nickelodeon' && b.deErstausgabe.quelle === 'wikipedia' && b.deErstausgabe.beleg === wiki, JSON.stringify(b.deErstausgabe))
 erwarte('andere Adresse heißt nicht Wikipedia', c.deErstausgabe?.quelle === undefined && c.deErstausgabe?.beleg === fremd, JSON.stringify(c.deErstausgabe))
+erwarte('nennt jede übersprungene westliche Kennung, keine Anime', uebersprungen.join() === '-4,-99,-5', uebersprungen.join())
 erwarte('ohne Quelle nichts', d.deErstausgabe === undefined && e.deErstausgabe === undefined)
 erwarte('kein Weg angelegt', titel.every((t) => t.streams.length === 0))
 
@@ -52,7 +57,16 @@ const ohne = kopf({ ...d, dubHinweis: mitHinweis.dubHinweis } as Title)
 erwarte('ohne Beleg bleibt „laut JustWatch“, gedämpft', ohne.haupt === 'antwort.westlichJw' && ohne.neben === 'antwort.westlichJwNeben' && ohne.gedaempft === true, JSON.stringify(ohne))
 
 erwarte('Beleg ohne Quellenart nennt nicht aniSearch', k.nebenTitel === undefined, String(k.nebenTitel))
-erwarte('Wikipedia-Beleg nennt Wikipedia', kopf(b).nebenTitel === 'antwort.deSeitWikipedia', String(kopf(b).nebenTitel))
+erwarte('Wikipedia-Beleg nennt Wikipedia', kopf(b).nebenTitel === 'antwort.deDatumWikipedia', String(kopf(b).nebenTitel))
+
+const vermutet = { ...b, deErstausgabe: { ...b.deErstausgabe, spracheAngenommen: true } } as Title
+const kv = kopf(vermutet)
+erwarte('Annahme: keine Behauptung „erschienen“, gedämpft, Sprache als angenommen genannt', kv.haupt === 'antwort.westlichFassung' && kv.neben === 'antwort.deAngenommen' && kv.gedaempft === true, JSON.stringify(kv))
+erwarte('Annahme: die Fassung bleibt belegt', synchroBelegt(vermutet))
+const tag = (o: Partial<NonNullable<Title['deErstausgabe']>>) => ({ deErstausgabe: { von: '1999-09-05', synchro: true, ...o } })
+erwarte('Annahme: keine Neuigkeit „erscheint erstmals auf Deutsch“', !erstausgabeAlsNeuigkeit(tag({ spracheAngenommen: true }), '2026-12-26') && erstausgabeAlsNeuigkeit(tag({}), '2026-12-26'))
+erwarte('Marke kommt aus der Handdatei', handErstausgabe({ von: '1999-09-05', spracheAngenommen: true }, a).spracheAngenommen === true && handErstausgabe({ von: '1999-09-05' }, a).spracheAngenommen === undefined)
+erwarte('Anime-Episodenliste behält ihren Wortlaut, Cartoon nennt Datum laut Wikipedia', deSeitQuelleSchluessel('wikipedia') === 'antwort.deSeitWikipedia' && deSeitQuelleSchluessel('wikipedia', wiki) === 'antwort.deDatumWikipedia')
 
 erwarte('Seitentitel ohne Weg verspricht kein Streaming', seitenTitel('Erfunden', a, false) === 'Erfunden auf Deutsch', seitenTitel('Erfunden', a, false))
 erwarte('Seitentitel ohne Weg mit Termin', seitenTitel('Erfunden', a, true) === 'Erfunden auf Deutsch: Termine', seitenTitel('Erfunden', a, true))

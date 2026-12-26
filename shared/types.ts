@@ -396,7 +396,6 @@ export interface Title {
    * Gemessen, nicht geschätzt. Ein DVD-Datum von 2003 ist kein Termin, den
    * jemand im Kalender sucht; es ist eine Stammdatenangabe, die im Detail-Panel
    * eine Frage beantwortet: seit wann gibt es das überhaupt auf Deutsch?
-   *
    * Es ist eine **Fremdangabe** und erzeugt keinen Synchro-Beleg. Bei einem
    * Simuldub nennt aniSearch sogar den Simulcast-Start statt des
    * Synchro-Starts (Apothekerin S1: 21.10.2023 gegen unseren gemessenen
@@ -419,6 +418,7 @@ export interface Title {
     /** Woher das Datum stammt, wenn nicht von aniSearch (Wikipedia-Episodenliste, Disc; `beleg` mit `spaetestens`: an `von` lief es schon, Beginn unbekannt). */
     quelle?: 'wikipedia' | 'disc' | 'beleg'
     beleg?: string // Adresse der Quelle, nur Cartoons
+    spracheAngenommen?: true // Synchro belegt, Sprache dieser Erstausstrahlung nur angenommen
     spaetestens?: true
   }
   /** Angekündigter Simulcast ohne deutsche Fassung (`data/ankuendigungen.yaml`), siehe `shared/ankuendigung-typ.ts`. */

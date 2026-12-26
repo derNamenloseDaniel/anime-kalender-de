@@ -8,7 +8,7 @@ import { loadJson } from '../../lib/data.ts'
 */
 const OFFEN = 'Ein Streaming-Angebot ist noch nicht belegt.'
 const SAETZE: Record<Exclude<OhneWegGrund, 'angekuendigt' | 'offen'>, string> = {
-  'kein-dub': 'Bisher nur im Originalton gefunden, geprüft am {datum}.',
+  'kein-dub': 'Im Stream bisher nur im Originalton gefunden, geprüft am {datum}.',
   'nur-kauf': 'Laut JustWatch nur zum Kaufen oder Leihen, geprüft am {datum}.',
   'film-ohne-abo': 'Laut JustWatch kein Streaming-Angebot, geprüft am {datum}.',
   'abo-ohne-ton': 'Laut JustWatch im Stream ohne deutschen Ton, geprüft am {datum}.',

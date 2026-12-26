@@ -9,3 +9,7 @@
 **Keine vorgeschlagenen Aufgaben als Chip** — Nebenfunde in `stand.md` und `status.md`.
 
 **Daniels Fehlermeldung deckt den Fix (F183, 21.12.2026: „F183 ja - permanent lösen“):** Meldet Daniel einen Fehler, ist der Fix-Auftrag beauftragt, auch im Sparmodus. Der Auftragstext zitiert seine Meldung wörtlich, damit der Auto-Modus den Start als gewollt erkennt. Sperrt er trotzdem, wird nicht wiederholt: sofort F-Zeile mit Startlink (`https://claude.ai/code/routines/<trig_id>`).
+
+**Neuer Auftrag von Daniel (10.10.2026):** berührt er das Gebiet eines laufenden Bauers, bekommt der ihn per
+`SendMessage` als eigenen Commit; sonst neuer Agent, wenn frei (höchstens 5, davon 2 schwere), sonst Zeile in
+`stand.md`. Ändert er Ziel oder Annahmen eines laufenden Auftrags, den sofort informieren.

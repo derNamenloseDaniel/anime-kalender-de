@@ -1,6 +1,6 @@
 import type { Release, Title } from '@shared/types.ts'
 import { istSerie, saisonVon, saisonZeitraum, type SaisonTag } from '@shared/saison.ts'
-import { hatDeutsch, stufeVon, type SaisonDatei, type SaisonKatalogTitel, type SaisonZeile } from './saison.ts'
+import { hatDeutsch, nachStufe, stufeVon, type SaisonDatei, type SaisonKatalogTitel, type SaisonZeile } from './saison.ts'
 import { deutscherTermin } from '@shared/saison.ts'
 
 /** Eine Gruppe des Ausblicks: eine Saison, ein Jahr ohne bekannte Saison oder „ohne Termin". */
@@ -11,7 +11,7 @@ export interface AusblickGruppe {
   zeilen: SaisonZeile[]
 }
 
-/** Die Rangfolge innerhalb einer Gruppe: erst der genaue Tag, dann der Monat, dann Saison und Jahr. */
+/** Die Rangfolge innerhalb einer Stufe: erst der genaue Tag, dann der Monat, dann Saison und Jahr. */
 const GENAU_RANG = { tag: 0, monat: 1, saison: 2, jahr: 3 } as const
 
 /** Wie genau ein Japan-Start bekannt ist; die Gruppe sagt Saison und Jahr, die Karte nur, was darüber hinausgeht. */
@@ -68,7 +68,7 @@ export function ausblickGruppen(
     else if (k.jpStart.length === 4) ablegen(zeile, undefined, Number(k.jpStart))
     else ablegen(zeile, saisonVon(k.jpStart.length === 7 ? `${k.jpStart}-01` : k.jpStart), undefined)
   }
-  const reihe = (g: AusblickGruppe): AusblickGruppe => ({ ...g, zeilen: g.zeilen.sort((a, b) => sortSchluessel(a).localeCompare(sortSchluessel(b)) || a.id - b.id) })
+  const reihe = (g: AusblickGruppe): AusblickGruppe => ({ ...g, zeilen: g.zeilen.sort((a, b) => nachStufe(a, b) || sortSchluessel(a).localeCompare(sortSchluessel(b)) || a.id - b.id) })
   const nachSchluessel = (a: AusblickGruppe, b: AusblickGruppe) => a.schluessel.localeCompare(b.schluessel)
   return [...[...saisonen.values()].sort(nachSchluessel), ...[...jahre.values()].sort(nachSchluessel), ...(ohne.zeilen.length > 0 ? [ohne] : [])].map(reihe)
 }

@@ -1,6 +1,6 @@
 ---
 name: kurze-texte-fuer-nutzer
-description: "Bei Text, den Produktnutzer sehen (Knöpfe, Hinweise, Fehlermeldungen, Mails, Spieltexte): kürzeste Fassung, die ihren Zweck erfüllt; Leitprinzip der Seite: aufs Wesentliche, Ergebnis zuerst, tragende Wörter hervorgehoben."
+description: "Text, den Nutzer eines Produkts sehen."
 ---
 
 # Texte für Nutzer: so kurz wie möglich

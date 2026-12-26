@@ -56,5 +56,5 @@ sparsame genommen — ohne Abwägung. Sie ist meist auch die kürzere. Die drei 
 praktisch immer greifen: keine Liste aufbauen, bevor gefragt wird; `Set` statt linearer Suche;
 beim ersten Nein zurückkehren. Gemessen an 1.175 Folgen: 61 ms gegen 5 ms für dasselbe
 Ergebnis. Muster, Prüffragen und die Fälle, in denen Sparen nur den Code verdirbt, stehen im
-Skill `gleicher-effekt-weniger-aufwand`.
+Skill `performance-zuerst`.
 

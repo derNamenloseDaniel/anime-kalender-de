@@ -293,6 +293,8 @@ export const TEXTE_SPAET = {
   'antwort.deAngenommen': 'Erstausstrahlung {datum} (Deutsch angenommen)',
   'antwort.deAngenommenSpaetestens': 'Erstausstrahlung spätestens {datum} (Deutsch angenommen)',
   'antwort.westlichJwNeben': 'Für die Serie, nicht je Folge: {anbieter}',
+  'antwort.filmJwNeben': 'Bei {anbieter}',
+  'antwort.originalDeutsch': 'Deutsches Original',
   'antwort.faktErschienen': 'erschienen',
   'antwort.faktFsk': 'Altersfreigabe',
   'antwort.discNeben': 'Kaufausgabe — erscheint an einem Tag komplett',

@@ -191,10 +191,15 @@ pipeline/check-bild-und-synchro.ts
 pipeline/check-bookworm-dublette.ts
 pipeline/check-by-id-eingefroren.ts
 pipeline/check-animationsfilm.ts
+pipeline/check-animationsfilm-anzeige.ts
+pipeline/check-animationsfilm-ausgabe.ts
+pipeline/check-animationsfilm-kern.ts
+pipeline/check-animationsfilm-panel.ts
 pipeline/check-cartoon-aufnahme-bau.ts
 pipeline/check-cartoon-aufnahme.ts
 pipeline/check-cartoon-belege-bau.ts
 pipeline/check-cartoon-erstausgabe.ts
+pipeline/check-cartoon-hand-wege.ts
 pipeline/check-cartoon-handliste-lauf.ts
 pipeline/check-cartoon-handliste.ts
 pipeline/check-cartoon-jw-wege-bau.ts
@@ -750,10 +755,7 @@ pipeline/check-paramount.ts
 pipeline/check-patchnotes-fassung.ts
 pipeline/check-patchnotes-historie.ts
 pipeline/check-patchnotes-links.ts
-pipeline/check-patchnotes-render.ts
-pipeline/check-patchnotes-stempel-flach.ts
-pipeline/check-patchnotes-stempel-regel.ts
-pipeline/check-patchnotes-stempel.ts
+pipeline/check-patchnotes-historie-flach.ts
 pipeline/check-patchnotes-themen.ts
 pipeline/check-patchnotes-tag-grenze.ts
 pipeline/check-patchnotes-titel-ablauf.ts
@@ -1264,6 +1266,7 @@ pipeline/check-erstausgabe-tv-sichtung.ts
 pipeline/check-datenbank-kacheln.ts
 pipeline/check-datenbank-kopf.ts
 pipeline/check-saison-kopf.ts
+pipeline/check-saison-reihenfolge.ts
 pipeline/check-datenbank-start.ts
 pipeline/check-datenbank-erste-liste.ts
 pipeline/check-release-folgen-regel.ts
@@ -1316,6 +1319,7 @@ pipeline/check-cr-sammelblock.ts
 pipeline/check-auto-release-je-titel.ts
 tools/daten-detektiv-regeln-rundgang.test.ts
 tools/daten-detektiv-regeln-meldungen.test.ts
+tools/daten-detektiv-regeln-filme.test.ts
 tools/daten-detektiv-regeln-zeit.test.ts
 tools/daten-detektiv-regeln-verpasst.test.ts
 tools/daten-detektiv-regeln-faellig.test.ts

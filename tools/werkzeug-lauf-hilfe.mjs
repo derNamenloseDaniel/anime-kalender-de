@@ -3,7 +3,7 @@
  * Repo-Dateien (optional mit festen Ersetzungen, etwa einem Pfad außerhalb des Repos oder einer kürzeren Liste), Verweis auf
  * `node_modules` des Repos (damit `playwright` aufgelöst wird) und ein Kindprozess mit Frist. Kein Netz, kein Eintrag im Repo.
  */
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { cpSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, unlinkSync, writeFileSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
@@ -20,7 +20,8 @@ export function wegwerfWurzel(name) {
 
 /** Entfernt die Wurzel, ohne ins `node_modules` des Repos zu greifen (erst den Verweis lösen). */
 export function raeumeAuf(wurzel) {
-  rmSync(join(wurzel, 'node_modules'), { force: true })
+  const verweis = join(wurzel, 'node_modules')
+  if (lstatSync(verweis, { throwIfNoEntry: false })) unlinkSync(verweis) // rmSync ohne recursive scheitert unter Windows an der Verknüpfung (Node 24)
   rmSync(wurzel, { recursive: true, force: true })
 }
 

@@ -14,12 +14,12 @@ Skill `kurze-texte-fuer-nutzer`).
 Befehle, die ich selbst ausführe, und Belege gehören nicht hinein. Längeres als Datei unter
 `C:\code\ai\__assets\notes\<name>.md`. Echte Umlaute auch in Blöcken. Shell-Befehle für Daniel
 nur, wenn ich sie nicht selbst ausführen kann — dann Bash, absolute Pfade mit `/`, und wo
-(Skill `befehle-fuer-daniel`).
+(R system-und-sicherheit).
 
 **Ablage (07.12.2026):** Ort und Name jeder neuen Datei unter `daniel-zum-abarbeiten/` nach dessen `liesmich.md` (kebab, Datum hinten, Kennung vorn; Berichte in `berichte/JJJJ-MM/`, Erledigtes ins `archiv/`).
 
 **Links:** Dateien immer als `[Text](file:///C:/pfad%20mit%20leerzeichen.md)`, nie relativ —
-auch gegen die Client-Anweisung (Skill `links-im-windows-client`). **Ausnahme: in `.md`-Dateien, die
+auch gegen die Client-Anweisung (`%20`, keine `<…>`, Bilder als Link). **Ausnahme: in `.md`-Dateien, die
 Daniel in VS Code öffnet, relativ** (`../berichte/x.md`) — die Markdown-Vorschau rendert `file:`-Links
 nicht als Link (10.10.2026). `stand.md` (liest die Mod) bleibt bei `file:///`. Jede Aufforderung, etwas
 anzufassen, verlinkt das Ziel der Handlung (bei „Rechtsklick auf Datei" den Ordner); Stellen in

@@ -1,6 +1,6 @@
 ---
 name: selbst-entscheiden-und-mergen
-description: "Daniel nur bei echtem Bedarf einbinden: PRs selbst nachprüfen und mergen, selbst entscheiden. Bei dem Impuls „Daniel soll mergen/entscheiden“."
+description: "PR prüfen oder mergen; Impuls „Daniel soll entscheiden“."
 ---
 
 # Selbst entscheiden und mergen

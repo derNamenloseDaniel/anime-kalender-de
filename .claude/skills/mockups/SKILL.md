@@ -1,6 +1,6 @@
 ---
 name: mockups
-description: "Vor jedem neuen Mockup und jeder Auftragsvorlage für Fable-Entwürfe: Mockups als Ausschnitt der Bühne (echte App, eingefrorene Fälle), nicht als HTML-Nachbau."
+description: "Vor jedem Mockup oder Entwurfsauftrag."
 ---
 
 # Mockups auf der Bühne (Konzept freigegeben von Daniel, 11.10.2026)

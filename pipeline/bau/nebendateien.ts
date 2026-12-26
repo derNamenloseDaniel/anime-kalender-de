@@ -40,7 +40,7 @@ import { ergaenzeCartoonJwWege } from './cartoon-jw-wege.ts'
 import { setzeToggoSeiten } from './13-1-toggo-seiten.ts'
 import { setzeStaffeln, staffelnAusBelegen } from './cartoon-staffeln.ts'
 import { verteileWege } from './cartoon-wege.ts'
-import { setzeCartoonErstausgabe, wendeCartoonBelegeAn } from './cartoon-belege.ts'
+import { ergaenzeCartoonHandWege, setzeCartoonErstausgabe, wendeCartoonBelegeAn } from './cartoon-belege.ts'
 import { kennzeichneCartoonJwSeiten } from './cartoon-jw-seite.ts'
 import type { Staffel } from '../lib/jw-staffeln.ts'
 import { ANISEARCH_ID_BASIS, alle as anisearchEintraege, startDerVertontenZeile } from './anisearch-titel.ts'
@@ -201,6 +201,8 @@ export function schreibeCartoons(): void {
   if (joynNeu) log(`${joynNeu} Cartoon-Joyn-Verweise aus JustWatch ergänzt`)
   const jwWege = ergaenzeCartoonJwWege(titel, jw)
   if (jwWege) log(`${jwWege} Cartoon-Bezugswege (Kauf, Leihe, Abo) aus JustWatch ergänzt`)
+  const handWege = ergaenzeCartoonHandWege(titel)
+  if (handWege) log(`${handWege} Cartoon-Wege von Hand (watch-links.yaml)`)
   const belegt = wendeCartoonBelegeAn(titel, belege)
   if (belegt) log(`${belegt} Cartoon-Verweise mit Handbeleg`)
   const erst = setzeCartoonErstausgabe(titel)

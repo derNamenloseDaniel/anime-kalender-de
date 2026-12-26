@@ -5,8 +5,6 @@ export interface PatchTag {
   datum: string
   hl: Patchnote[]
   zeilen: Patchnote[]
-  /** Mindestens ein Eintrag des Tages ist noch nicht überarbeitet (Stift an der Überschrift). */
-  entwurf: boolean
 }
 
 const HOECHSTENS_NAMEN = 3
@@ -33,8 +31,7 @@ export function tageVon(liste: Patchnote[], filter: Filter): PatchTag[] {
   for (const n of liste) {
     if (filter !== 'alles' && n.kategorie !== filter) continue
     let tag = tage.find((t) => t.datum === n.datum)
-    if (!tag) tage.push((tag = { datum: n.datum, hl: [], zeilen: [], entwurf: false }))
-    if (n.entwurf) tag.entwurf = true
+    if (!tag) tage.push((tag = { datum: n.datum, hl: [], zeilen: [] }))
     if (n.highlight && tag.hl.length < 2) tag.hl.push(n)
     else tag.zeilen.push(n)
   }

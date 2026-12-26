@@ -1,6 +1,6 @@
 ---
 name: korrektur-schaerft-die-regel
-description: "Wenn Daniel eine Arbeitsweise korrigiert, nachfragt oder einen Widerspruch zeigt: die lückenhafte Regel, den Skill oder die Projektvorgabe ungefragt schärfen, nicht nur den Fall."
+description: "Daniel korrigiert, fragt nach oder meldet einen Fehler im Vorgehen."
 ---
 
 # Eine Korrektur gilt der Regel, nicht dem Einzelfall
@@ -17,7 +17,7 @@ description: "Wenn Daniel eine Arbeitsweise korrigiert, nachfragt oder einen Wid
 - Eine Korrektur gilt der Regel, nicht dem Einzelfall: irgendein Dokument hat den Fehler zugelassen, und es wird ungefragt geschärft.
 - Daniels Fehlermeldung ist ein Befund über eine Lücke, nicht ein Symptom (§ 4c).
 - Die Rückfrage nach dem Sinn („wofür wird das benutzt?“) ist der Fehlerbericht.
-- Abgrenzung zu `erkenntnisse-festhalten` (technische Hürde, die ich selbst überwinde) steht in § 6.
+- Abgrenzung zur selbst überwundenen technischen Hürde (Blatt `regeln-pflegen`): § 6.
 
 ## Teile
 

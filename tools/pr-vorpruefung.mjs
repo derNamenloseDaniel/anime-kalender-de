@@ -31,8 +31,7 @@ import { zeilenAnkerRot } from './pr-vorpruefung-anker-zeilen.mjs'
 import { ankerZielRot } from './pr-vorpruefung-ankerziel.mjs'
 import { AUS } from './pr-vorpruefung-betroffen.mjs'
 import { diffGroesseRot, quellenDesPruefers } from './pr-vorpruefung-diffgroesse.mjs'
-import { mutantenOhneTestsHinweise, neuerTestBasisHinweise, stempelHinweise } from './pr-vorpruefung-hinweise.mjs'
-import { heuteBerlin } from './patchnotes-stempel-alter.mjs'
+import { mutantenOhneTestsHinweise, neuerTestBasisHinweise } from './pr-vorpruefung-hinweise.mjs'
 import { BOT_PFADE_TEST, botPfadeRot } from './pr-vorpruefung-bot-pfade.mjs'
 import { kindFristRot } from './pr-vorpruefung-kind-frist.mjs'
 import { lastRot } from './pr-vorpruefung-last.mjs'
@@ -169,9 +168,9 @@ export function existiertIn(bekannt, aufPlatte) {
   return (pfad) => bekannt.has(pfad) || aufPlatte(pfad) || [...bekannt].some((b) => b.endsWith(`/${pfad}`))
 }
 
-/** Alle gelben Hinweise: die der Text-Prüfung, neue Mutanten ohne `tests`, neuer Test ohne Basisbeleg, alter Patch-Notes-Stempel. */
-export function hinweiseVon({ gelb, dateien, nameStatus, text, lies, liesBasis, heute = heuteBerlin() }) {
-  return [...gelb, ...mutantenOhneTestsHinweise(dateien, lies, liesBasis), ...neuerTestBasisHinweise(nameStatus, text, lies), ...stempelHinweise(nameStatus, lies('data/patchnotes/_ueberarbeitet-bis.txt'), heute)]
+/** Alle gelben Hinweise: die der Text-Prüfung, neue Mutanten ohne `tests`, neuer Test ohne Basisbeleg. */
+export function hinweiseVon({ gelb, dateien, nameStatus, text, lies, liesBasis }) {
+  return [...gelb, ...mutantenOhneTestsHinweise(dateien, lies, liesBasis), ...neuerTestBasisHinweise(nameStatus, text, lies)]
 }
 
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 1 << 28 })

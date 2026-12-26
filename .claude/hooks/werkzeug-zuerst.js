@@ -1,6 +1,6 @@
 // Sperrt breite Dateisuchen über ganz C:\code\ai (find/grep -r/rg/ls -R), solange der Befehl nicht zeigt,
 // dass ai_agent_tools.md zuerst gelesen wurde. Grund: zweimal (28.08. und 11.10.2026) die Laufstatus-App
-// im Dateisystem gesucht, obwohl sie mit Pfad im Werkzeugkasten steht (Skill `werkzeugkasten-zuerst`).
+// im Dateisystem gesucht, obwohl sie mit Pfad im Werkzeugkasten steht (Blatt `wissen-und-werkzeuge`).
 const BREIT = /(?:^|[\s"'=])(?:\/c\/code\/ai|[Cc]:[\\/]+code[\\/]+ai)[\\/]*(?:\*)?(?=["'\s;|&)]|$)/
 const SUCHE = /\b(?:find|rg|grep\s+-[a-zA-Z]*[rR][a-zA-Z]*|ls\s+-[a-zA-Z]*R[a-zA-Z]*|fd)\b/
 const GELESEN = /ai_agent_tools\.md|werkzeugkasten-gelesen/

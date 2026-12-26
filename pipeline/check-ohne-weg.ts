@@ -74,6 +74,13 @@ const e9 = lauf({ titel: [titel(900009, { format: 'MOVIE' })], justwatch: { 9000
 pruefe('JustWatch ohneTreffer ist kein Beleg „laut JustWatch“: nie film-ohne-abo, nur kein-angebot mit Quelle JustWatch', e9[900009]?.reason === 'kein-angebot', e9)
 const e10 = lauf({ titel: [titel(900010, { format: 'MOVIE' })], justwatch: { 900010: jw('a4', 4, []) } })
 pruefe('Film, JustWatch zugeordnet, kein Angebot: film-ohne-abo', e10[900010]?.reason === 'film-ohne-abo' && e10[900010]?.checkedAt === '2026-11-17', e10)
+const kino = lauf({
+  titel: [titel(900050, { format: 'MOVIE' }), titel(900051), titel(900052, { format: 'MOVIE' })],
+  justwatch: { 900050: jw('k1', 51, ['CINEMA']), 900051: jw('k2', 52, ['CINEMA']), 900052: jw('k3', 53, ['CINEMA', 'FLATRATE']) },
+})
+pruefe('Film nur im Kino: film-ohne-abo', kino[900050]?.reason === 'film-ohne-abo', kino)
+pruefe('Gegenfall: Serie nur mit Kino-Eintrag bleibt offen', kino[900051]?.reason === 'offen', kino)
+pruefe('Gegenfall: Film mit Kino und Abo ohne belegten Ton bleibt offen', kino[900052]?.reason === 'offen', kino)
 const e11 = lauf({ titel: [titel(900011)], justwatch: { 900011: jw('a5', 5, []) } })
 pruefe('Serie, JustWatch zugeordnet, kein Angebot: kein-angebot (seit 19.11.2026, vorher offen)', e11[900011]?.reason === 'kein-angebot' && e11[900011]?.checkedAt === '2026-11-17', e11)
 const e12 = lauf({

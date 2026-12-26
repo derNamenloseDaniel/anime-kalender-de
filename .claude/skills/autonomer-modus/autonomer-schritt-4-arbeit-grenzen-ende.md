@@ -16,7 +16,7 @@ Reihenfolge:
 3. **Dokumentierte Fehlschläge nachmessen.** Was steht als „gescheitert" in `status.md`, und
    gilt der Grund heute noch?
 4. **Prüfungen erweitern**, wo eine Regel bisher nur ein Vorsatz ist.
-5. **Wissensbestände nachziehen** (`wissen-veraltet-nie`): veraltete Zahlen, erledigte
+5. **Wissensbestände nachziehen**: veraltete Zahlen, erledigte
    Aufgaben, widerlegte Annahmen.
 
 Was dabei entsteht, wird **sofort eingetragen**, nicht nur getan — sonst weiß die nächste

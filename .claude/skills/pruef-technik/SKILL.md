@@ -1,6 +1,6 @@
 ---
 name: pruef-technik
-description: "Vor jeder Mutationsprobe (Bauer, Prüfer): Basislauf, Formelvariablen, Grenzen, neue Exporte, Mutationsliste; dazu Rückrechnung neuer Ableitungsregeln und Bedrohungsmodell bei Wächtern."
+description: "Vor Mutationsprobe, neuer Ableitungsregel oder Wächter."
 ---
 
 # Prüftechnik (aus der Auftragsvorlage, 20.10.2026)

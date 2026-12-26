@@ -70,10 +70,23 @@ function angabeAusDub(s: Weg | undefined, title: Title, t: Translate, deutsch: B
 const inStaffel = <T extends { episode?: number }>(events: T[], versatz: number): T[] =>
   versatz ? events.map((ev) => (ev.episode ? { ...ev, episode: ev.episode - versatz } : ev)) : events
 
+/** Die Uhr der App, ohne sie der Mittag von `today`. */
+const uhr = (e: Eingabe): Date => e.jetzt ?? berlinToUtc(e.today, '12:00')
+
+/** Was die Termine bis jetzt als erschienen zählen, als Bereich oder Anzahl; leer ohne erschienene Folge. */
+function erschieneneFolgen(e: Eingabe, s: Weg | undefined, zaehlend: Release[], jetzt: Date): string {
+  /* In Staffelzählung wie der Folgenbereich: JoJo Steel Ball Run 2nd & 3rd STAGE läuft bei Netflix als Folge 2–12, der Titel hat 11 (`staffelVersatz`). */
+  const events = zaehlend.flatMap((r) => inStaffel(expandEvents(r), staffelVersatz(r.schedule, e.title?.episodes)))
+  const spanne = erschieneneSpanne(events, jetzt)
+  const raus = zaehleErschienen(events, jetzt)
+  const text = spanne ? e.t('detail.folgenBereich', { bereich: spanne }) : raus ? e.t('detail.folgenKurz', { n: raus }) : ''
+  return text && ungefaehr(text, planGeschaetzt(events, s?.dubRanges, s?.ergaenzteFolgen, jetzt))
+}
+
 /** Die Angabe aus den Releases des Anbieters (laufende Sichtung, Wochenserie, belegte Bereiche); `undefined`, wenn sie nichts entscheiden. */
 function angabeAusReleases(e: Eingabe, s: Weg | undefined, bestandsPlattform: string | undefined, anbieterReleases: Release[], deutsch: Bereiche): string | undefined {
   const { t, today } = e
-  const jetzt = e.jetzt ?? berlinToUtc(today, '12:00')
+  const jetzt = uhr(e)
   const release = bestandsPlattform ? e.releaseJePlattform.get(bestandsPlattform) : undefined
   /*
     Ein RTL+-Wochentermin setzt mitten in der Serie ein (Beyblade X ab Folge 101); die
@@ -86,12 +99,7 @@ function angabeAusReleases(e: Eingabe, s: Weg | undefined, bestandsPlattform: st
   /* Nennt der Weg deutsche Bereiche, zählt ein Termin „Synchro offen“ nicht dazu: Der Kalender belegt dort kein Deutsch (Tougen Anki, 26.12.2026). */
   const zaehlend = deutsch.length ? anbieterReleases.filter((r) => !r.sprache) : anbieterReleases
   if ((wochenlauf && !(deutsch.length && release.sprache)) || (zaehlend.length > 1 && zaehlend.some((r) => r.releaseType === 'weekly'))) {
-    /* In Staffelzählung wie der Folgenbereich: JoJo Steel Ball Run 2nd & 3rd STAGE läuft bei Netflix als Folge 2–12, der Titel hat 11 (`staffelVersatz`). */
-    const events = zaehlend.flatMap((r) => inStaffel(expandEvents(r), staffelVersatz(r.schedule, e.title?.episodes)))
-    const spanne = erschieneneSpanne(events, jetzt)
-    const raus = zaehleErschienen(events, jetzt)
-    const text = spanne ? t('detail.folgenBereich', { bereich: spanne }) : raus ? t('detail.folgenKurz', { n: raus }) : ''
-    return text && ungefaehr(text, planGeschaetzt(events, s?.dubRanges, s?.ergaenzteFolgen, jetzt))
+    return erschieneneFolgen(e, s, zaehlend, jetzt)
   }
   /* Liegen Bereiche vor, nennt die Pille immer sie selbst — nie eine Zählung ab 1 aus den Releases: Bei Mushoku Tensei Cour 2 steht der Beleg in Staffelzählung (1–12), Netflix zählt durchgehend 12–23 (11.10.2026; Belege umgerechnet 28.10.2026). */
   if (deutsch.length) return ungefaehr(t('detail.folgenBereich', { bereich: bereicheKurz(zusammengefasst(deutsch)) }), ergaenzungGeschaetzt(anbieterReleases, s?.ergaenzteFolgen, jetzt))
@@ -134,7 +142,13 @@ function folgenAngabe(e: Eingabe, s: Weg | undefined): string {
   */
   if (s && s.dub !== true) return ''
   const abgeleitet = abgeleiteteFolgen(title, releases, today)
-  return abgeleitet ? ungefaehr(t('detail.folgenKurz', { n: abgeleitet }), !anbieterReleases.some((r) => reichtBis(r, abgeleitet))) : ''
+  if (abgeleitet) return ungefaehr(t('detail.folgenKurz', { n: abgeleitet }), !anbieterReleases.some((r) => reichtBis(r, abgeleitet)))
+  /*
+    **Deutsch zu Ende, Japan laut AniList noch nicht** (Tokyo Revengers bei Disney+, 26.12.2026): letzte Folge am 25.12., AniList nennt als
+    Ende den 26.12. Ohne Zahl hielt die Prüfliste die Pille für eine Lücke und verlangte dieselbe Meldung noch einmal.
+  */
+  const wochenplan = anbieterReleases.filter((r) => r.releaseType === 'weekly' && !r.sprache)
+  return erschieneneFolgen(e, s, wochenplan, uhr(e))
 }
 
 export function folgenAuskunft(eingabe: Eingabe): (s: Weg | undefined) => string {

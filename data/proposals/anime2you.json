@@ -1,11 +1,11 @@
 {
-  "scrapedAt": "2026-12-26T12:01:59.328Z",
+  "scrapedAt": "2026-12-26T15:02:55.828Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 8,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
     "schon in einem Rubrik-Feed gelesen": 7,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 14,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 13,
     "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 2,
     "Sprachhinweis älter als 45 Tage": 5
   },
@@ -20,6 +20,33 @@
         "aniverse"
       ],
       "dates": [],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Zwei Anime-Neuzugänge ab sofort bei Disney+ verfügbar",
+      "articleUrl": "https://www.anime2you.de/news/1089687/disney-plus-twisted-wonderland-staffel-2-und-mehr/",
+      "publishedAt": "2026-12-26",
+      "category": "streaming",
+      "platforms": [
+        "disneyplus"
+      ],
+      "dates": [],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "»Detektiv Conan«-Sender entschuldigt sich für peinliche Streaming-Panne",
+      "articleUrl": "https://www.anime2you.de/news/1089647/detektiv-conan-peinliche-streaming-panne/",
+      "publishedAt": "2026-12-26",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "iso": "2026-12-26",
+          "context": "tung Wie aus einer Stellungnahme hervorgeht, war der für den heutigen 26. Dezember 2026 angesetzte dritte und letzte Teil des Miträtsel-Spec"
+        }
+      ],
       "dub": "unklar",
       "alreadyCurated": false
     },

@@ -1,6 +1,6 @@
 ---
 name: datenlaeufe-entwerfen
-description: "Beim Entwerfen, Ändern oder Prüfen von CI-Datenläufen (GitHub Actions, Cron, PR-Abgabe) und vor jedem Push nach .github/workflows/."
+description: "CI-Datenlauf entwerfen oder ändern; vor Push nach .github/workflows/."
 ---
 
 # Datenläufe entwerfen und ändern

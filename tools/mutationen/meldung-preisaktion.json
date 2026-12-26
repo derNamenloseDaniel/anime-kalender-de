@@ -1,6 +1,6 @@
 [
   { "name": "Kontrolle (unmutiert)", "aenderungen": [] , "tests": ["npx tsx pipeline/check-meldung-praefix.ts"] },
-  { "name": "releasesAus: Preisaktion wird nicht übersprungen", "aenderungen": [{ "datei": "pipeline/lib/meldungen.ts", "suche": "if (istPreisaktion(v.articleTitle)) continue", "ersetze": "if (false) continue", "zeile": 553 }], "tests": ["npx tsx pipeline/check-meldung-praefix.ts"] },
+  { "name": "releasesAus: Preisaktion wird nicht übersprungen", "aenderungen": [{ "datei": "pipeline/lib/meldungen.ts", "suche": "if (istPreisaktion(v.articleTitle)) continue", "ersetze": "if (false) continue", "zeile": 560 }], "tests": ["npx tsx pipeline/check-meldung-praefix.ts"] },
   { "name": "istPreisaktion: erkennt nie", "aenderungen": [{ "datei": "pipeline/lib/meldung-praefix.ts", "suche": "return TAGESAKTION.test(ueberschrift)", "ersetze": "return false", "zeile": 64 }], "tests": ["npx tsx pipeline/check-meldung-praefix.ts"] },
   { "name": "istPreisaktion: erkennt jede Überschrift", "aenderungen": [{ "datei": "pipeline/lib/meldung-praefix.ts", "suche": "return TAGESAKTION.test(ueberschrift)", "ersetze": "return true", "zeile": 64 }], "tests": ["npx tsx pipeline/check-meldung-praefix.ts"] }
 ]

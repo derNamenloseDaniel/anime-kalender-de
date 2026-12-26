@@ -1,7 +1,8 @@
 /**
  * Zusicherung: **Eine Prime-Meldung belegt nur die Seite, auf der sie gelesen wurde** (26.12.2026, `lib/prime-gelesene-seite.ts`).
  * Teil 1 prüft das Urteil je Meldung und Adresse, Teil 2 fährt die Prime-Phase (`09-3-0-prime-meldungen.ts`) gegen eine Kulisse
- * (`AK_ROOT`): Häkchen nur an der gelesenen Seite; Umleitung, gleiche gti und die erste Folge einer Meldung von der Suche behalten es.
+ * (`AK_ROOT`): Häkchen nur an der gelesenen Seite; Umleitung und gleiche gti behalten es. Eine Meldung von der Suche oder einer gti-Adresse
+ * verweist auf die gelesene Seite; taugt die nicht, bleibt der Weg auf der ersten Folge der Liste.
  * Läuft in `check:logic`.
  */
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
@@ -92,6 +93,27 @@ async function pruefeUrteil(): Promise<void> {
   erwarte('eine andere Folge nicht', gilt(vonDerSuche, gp('B0FOLGE002')), false)
 }
 
+/** Eine lange Seitenkennung (26 Zeichen), wie Prime sie neben der ASIN führt. */
+const LANG = '0LANGEKENNUNG0000000000001'
+
+interface PhasenFall {
+  id: number
+  name: string
+  /** Aufgerufene Adresse, gelesene Seite, unsere Folgennummern. */
+  meldungen: [string, string | undefined, (number | null)[]][]
+  /** Erste Folge der Liste, sonst B0FOLGE001. */
+  folge?: string
+  kanalSeite?: string
+  /** Prime-Wege vor der Phase. */
+  vorher?: string[]
+  /** Seite, die schon als Bezugsweg mit Kanalnamen am Titel steht. */
+  bezugsweg?: string
+  /** Weitere Handbelege: Adresse und was sie sagen; `titel` für einen anderen Titel. */
+  belege?: { url: string; titel?: number; dub?: boolean }[]
+  tot?: string
+  erwartet: string[]
+}
+
 /** Teil 2: die Phase. `erwartet` sind die Prime-Wege danach als „Kennung:Häkchen“. */
 const phasenFaelle = [
   {
@@ -110,16 +132,29 @@ const phasenFaelle = [
   },
   { id: 900702, name: 'umgeleitete Adresse behält Deutsch', meldungen: [[gp('B0UMLEITCC'), 'B0ZIELCCCC', [1, 2]]], erwartet: ['B0UMLEITCC:de'] },
   { id: 900703, name: 'gleiche gti behält Deutsch, auch ohne zugeordnete Folge', meldungen: [[gp('B0GLEICHBB'), 'B0GLEICHAA', [null]]], erwartet: ['B0GLEICHBB:de'] },
-  { id: 900704, name: 'Meldung von der Suche: die erste Folge der gelesenen Liste behält Deutsch', meldungen: [[suche('eins'), 'B0SEITEDDD', [1, 2]]], erwartet: ['B0FOLGE001:de'] },
-  { id: 900705, name: 'Meldung von der gti-Adresse: ebenso', meldungen: [[gtiAdresse(3), 'B0SEITEEEE', [1, 2]]], erwartet: ['B0FOLGE001:de'] },
+  { id: 900704, name: 'Meldung von der Suche: der Weg zeigt auf die gelesene Seite, nicht auf die erste Folge', meldungen: [[suche('eins'), 'B0SEITEDDD', [1, 2]]], erwartet: ['B0SEITEDDD:de'] },
+  { id: 900705, name: 'Meldung von der gti-Adresse: ebenso', meldungen: [[gtiAdresse(3), 'B0SEITEEEE', [1, 2]]], erwartet: ['B0SEITEEEE:de'] },
+  { id: 900709, name: 'lange Seitenkennung (26 Zeichen): ebenso', meldungen: [[gtiAdresse(4), LANG, [null]]], erwartet: [`${LANG}:de`] },
+  { id: 900710, name: 'zwei Staffeln unter einer gti-Adresse: zwei gelesene Seiten', meldungen: [[gtiAdresse(5), 'B0STAFFELA', [1, 2]], [gtiAdresse(5), 'B0STAFFELB', [3, 4]]], erwartet: ['B0STAFFELA:de', 'B0STAFFELB:de'] },
+  { id: 900711, name: 'die gelesene Seite ist schon ein Weg: kein zweiter auf die erste Folge (Sankarea)', vorher: ['B0ANDERERW', 'B0SCHONDAA'], meldungen: [[gtiAdresse(6), 'B0SCHONDAA', [1, 2]]], erwartet: ['B0ANDERERW:-', 'B0SCHONDAA:de'] },
+  { id: 900712, name: 'abgeschnittene Kennung ist keine Seite: erste Folge', meldungen: [[gtiAdresse(7), 'amzn1.dv.gti.234d22cb-bca3-4855-b0f7-04a', [1]]], erwartet: ['B0FOLGE001:de'] },
+  { id: 900713, name: 'Kennung mit elf Zeichen ist keine Seite: erste Folge', meldungen: [[suche('elf'), 'B0ELFZEICHE', [1]]], erwartet: ['B0FOLGE001:de'] },
+  { id: 900714, name: 'Kanal-Seite ohne zweite Quelle: erste Folge, damit der Titel sein Deutsch nicht verliert (Haikyu!!)', meldungen: [[gtiAdresse(8), 'B0KANALSEI', [1, 2]]], kanalSeite: 'B0KANALSEI', erwartet: ['B0FOLGE001:-'] },
+  { id: 900715, name: 'die Seite steht laut Handbeleg auch bei einem anderen Titel: erste Folge (Attack on Titan Staffel 3)', meldungen: [[gtiAdresse(9), 'B0GETEILTT', [1, 2]]], belege: [{ url: 'B0GETEILTT' }, { url: 'B0GETEILTT', titel: 900799 }], erwartet: ['B0FOLGE001:de'] },
+  { id: 900716, name: 'ein Handbeleg verneint die Seite: erste Folge', meldungen: [[suche('nein'), 'B0VERNEINT', [1, 2]]], belege: [{ url: 'B0VERNEINT', dub: false }], erwartet: ['B0FOLGE001:de'] },
+  { id: 900717, name: 'die Seite ist tot: erste Folge', meldungen: [[suche('tot'), 'B0TOTESEIT', [1, 2]]], tot: 'B0TOTESEIT', erwartet: ['B0FOLGE001:de'] },
+  { id: 900720, name: 'die Seite steht schon als Bezugsweg mit Kanalnamen da: erste Folge (Ikki Tousen)', meldungen: [[suche('bezug'), 'B0BEZUGSWE', [1, 2]]], bezugsweg: 'B0BEZUGSWE', erwartet: ['B0FOLGE001:de'] },
+  { id: 900721, name: 'ein Bezugsweg auf eine andere Seite stört nicht', meldungen: [[suche('andere'), 'B0EIGENESE', [1, 2]]], bezugsweg: 'B0ANDEREBE', erwartet: ['B0EIGENESE:de'] },
+  { id: 900718, name: 'die erste Folge ist gesperrt: die Seite legt keinen zusätzlichen Weg an', vorher: ['B0SCHONDAB'], folge: 'B0FOLGE718', meldungen: [[suche('zu'), 'B0NEUESEIT', [1, 2]]], belege: [{ url: 'B0FOLGE718', dub: false }], erwartet: ['B0SCHONDAB:-'] },
+  { id: 900719, name: 'aufgerufene Titelseite: es bleibt die aufgerufene Adresse', meldungen: [[dp('B0AUFGERUF'), 'B0GELESENN', [1, 2]]], erwartet: ['B0AUFGERUF:de'] },
   { id: 900706, name: 'Suche ohne gelesene Seite (Altbestand): wie bisher', meldungen: [[suche('zwei'), undefined, [1, 2]]], erwartet: ['B0FOLGE001:de'] },
   { id: 900707, name: 'zwei andere Staffeln unter einer Adresse: kein Häkchen', meldungen: [[gp('B0MEHRFACC'), 'B0TEILEINS', [1, 2]], [gp('B0MEHRFACC'), 'B0TEILZWEI', [3, 4]]], erwartet: ['B0MEHRFACC:-'] },
-] as { id: number; name: string; meldungen: [string, string | undefined, (number | null)[]][]; kanalSeite?: string; erwartet: string[] }[]
+] as PhasenFall[]
 
 async function pruefePhase(): Promise<void> {
   schreibe(join('data', 'dub-confirmed.yaml'), '# leer\n')
   const zugeordnet = phasenFaelle.flatMap((f) =>
-    f.meldungen.map(([url, seite, unsere], i) => [`${url}#${i}`, { ...meldung(seite, unsere), titleId: f.id, asin: 'B0FOLGE001' }] as const),
+    f.meldungen.map(([url, seite, unsere], i) => [`${url}#${i}`, { ...meldung(seite, unsere), titleId: f.id, asin: f.folge ?? 'B0FOLGE001' }] as const),
   )
   schreibe(join('data', 'prime-zugeordnet.json'), JSON.stringify(Object.fromEntries(zugeordnet)))
   schreibe(join('data', 'amazon-gti-belegt.json'), JSON.stringify({ 'amazon:b0gleichaa': GTI(1), 'amazon:b0gleichbb': GTI(1) }))
@@ -127,18 +162,21 @@ async function pruefePhase(): Promise<void> {
   const { dubKey } = await import('./lib/dub-confirmed.ts')
   const kanal = phasenFaelle.filter((f) => f.kanalSeite).map((f) => ({ ...beleg(f.id, gp(f.kanalSeite!), f.kanalSeite), kanalOhneBeleg: true as const }))
   /* Ein jüngerer Beleg zu einer anderen Seite, sonst überspringt die Phase die Adresse des letzten Belegs. */
-  const juenger = kanal.map((c) => beleg(c.anilistId, gp('B0ANDEREXX')))
-  const titles = new Map<number, Title>(phasenFaelle.map((f) => [f.id, { id: f.id, slug: `gelesen-${f.id}`, streams: [] } as unknown as Title]))
+  const juenger = phasenFaelle.filter((f) => f.kanalSeite || f.belege).map((f) => beleg(f.id, gp('B0ANDEREXX')))
+  const weitere = phasenFaelle.flatMap((f) => (f.belege ?? []).map((b) => ({ ...beleg(b.titel ?? f.id, gp(b.url)), dub: b.dub ?? true })))
+  const tot = new Set(phasenFaelle.flatMap((f) => (f.tot ? [gp(f.tot)] : [])))
+  const wege = (f: PhasenFall) => (f.vorher ?? []).map((asin) => ({ platform: 'primevideo', url: gp(asin) }))
+  const titles = new Map<number, Title>(phasenFaelle.map((f) => [f.id, { id: f.id, slug: `gelesen-${f.id}`, streams: wege(f), ...(f.bezugsweg ? { watchLinks: [{ name: 'Aniverse', url: 'https://aniverse.example/x', kind: 'stream' }, { name: 'Amazon Prime (Crunchyroll)', url: dp(f.bezugsweg), kind: 'stream' }] } : {}) } as unknown as Title]))
   uebernehmePrimeMeldungen({
     titles,
     checks: new Map(juenger.map((c) => [dubKey(c.anilistId, c.platform), c])),
-    alleChecks: [...kanal, ...juenger],
-    lautPruefungTot: () => false,
+    alleChecks: [...kanal, ...weitere, ...juenger],
+    lautPruefungTot: (url) => tot.has(url),
     checksJePlattform: new Map(),
   })
   for (const f of phasenFaelle) {
-    const wege = titles.get(f.id)!.streams.map((s) => `${s.url.split('/').pop()}:${s.dub === true ? 'de' : '-'}`)
-    erwarte(f.name, wege, f.erwartet)
+    const danach = titles.get(f.id)!.streams.map((s) => `${s.url.split('/').pop()}:${s.dub === true ? 'de' : '-'}`)
+    erwarte(f.name, danach, f.erwartet)
   }
 }
 

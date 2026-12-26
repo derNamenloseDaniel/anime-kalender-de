@@ -143,6 +143,7 @@ function verarbeiteMeldung(
   /* Der Weg bleibt auch ohne Häkchen: Die Adresse ist gemeldet, nur ihre Sprache ist offen. */
   const belegt = deutsch && giltDerSeite(eintrag, seite)
   if (adresseAusgeschieden({ alleChecks, lautPruefungTot }, eintrag.titleId, plattform, seite)) return
+  if (deutsch && plattform === 'primevideo' && !istTitelseite(gemeldeteAdresse)) seite = seiteStattFolge({ alleChecks, lautPruefungTot }, title, eintrag, seite)
   const da = findeVorhandenenVerweis(title, plattform, seite)
   if (da) {
     ergaenzeVerweis(da, belegt, seite, zaehler)
@@ -190,9 +191,9 @@ const istTitelseite = (adresse: string): boolean => /amazon\.[a-z.]+\/(?:dp|gp\/
   führte elf Zeilen mit elf verschiedenen ASINs, die erste `B0GSSL7BMZ`.
   Ein Verweis darauf führt auf eine einzelne Folge statt auf den Titel.
 
-  Die ASIN bleibt der Weg für Meldungen von einer **Suchadresse** — dort
-  gibt es keine Seite, auf die man verweisen könnte, und genau dafür ist
-  sie mitgeschickt worden.
+  Die ASIN bleibt der erste Anhalt für Meldungen von einer **Suche** oder
+  gti-Adresse; kennt die Meldung die gelesene Seite, tritt sie danach an
+  ihre Stelle (`seiteStattFolge`).
 */
 function gemeldeteSeite(plattform: PlatformId, gemeldeteAdresse: string, asin: string | null): string | null {
   return plattform !== 'primevideo'
@@ -202,6 +203,29 @@ function gemeldeteSeite(plattform: PlatformId, gemeldeteAdresse: string, asin: s
       : asin
         ? amazonTitelAdresse(asin)
         : null
+}
+
+/** Eine vollständige Seitenkennung: ASIN (10 Zeichen) oder lange Kennung (26). Die Meldung kürzt längere Angaben ab (`amzn1.dv.gti.…`, 40 Zeichen). */
+const SEITENKENNUNG = /^(?:[A-Z0-9]{10}|[A-Z0-9]{26})$/
+
+/**
+ * **Meldung von der Suche oder einer gti-Adresse: der Weg zeigt auf die gelesene Seite, nicht auf die erste Folge** (26.12.2026).
+ *
+ * Beide gehören zu derselben Folgenliste, also zur selben Staffel; gelesen und belegt ist aber die Seite, und ist sie schon ein Weg des
+ * Titels, war die erste Folge ein zweiter Weg zum selben Angebot (Sankarea 11499, Jujutsu Kaisen Staffel 3 172463). Die Riegel davor gelten
+ * weiter der ersten Folge: Diese Regel legt keinen Weg an, den es ohne sie nicht gäbe.
+ *
+ * Es bleibt bei der ersten Folge, wo die Seite nicht taugt: Kennung unvollständig, laut Handbeleg (auch) die Seite eines anderen Titels
+ * (Attack on Titan Staffel 3, zwei Teile auf B0HLSJNZNQ), verneint oder tot; ebenso, wo die Seite schon als Bezugsweg dasteht, der den Kanal
+ * nennt und neben einem gleichen Weg entfiele („Amazon Prime (Crunchyroll)“, Ikki Tousen 1956). Eine Kanal-Seite ohne zweite Quelle kommt hier nicht an
+ * (`deutsch` ist dort `false`): Ihr Deutsch belegt nichts, der Titel verlöre es mit dem Wechsel (Haikyu!! 153658).
+ */
+function seiteStattFolge(kontext: Pick<PrimeMeldungenKontext, 'alleChecks' | 'lautPruefungTot'>, title: Title, eintrag: PrimeMeldung, folge: string | null): string | null {
+  if (!folge || !eintrag.seite || !SEITENKENNUNG.test(eintrag.seite)) return folge
+  const gelesen = amazonTitelAdresse(eintrag.seite)
+  const fremd = adresseFremdBelegt(kanalWissen(kontext.alleChecks), title.id, 'primevideo', gelesen)
+  const bezugsweg = title.watchLinks?.some((w) => adressGleich(w.url, gelesen))
+  return fremd || bezugsweg || adresseAusgeschieden(kontext, title.id, 'primevideo', gelesen) ? folge : gelesen
 }
 
 /**

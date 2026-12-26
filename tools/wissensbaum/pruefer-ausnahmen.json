@@ -2,17 +2,5 @@
   {
     "satz": "Lies zuerst die `CLAUDE.md` des Projekts (Umfanggrenzen, Belegpflicht, Umbau und Verhaltensänderung getrennt, nichts nach `data/cache/`).",
     "grund": "A4 (Prüfer Runde 1, PR 5741): seit S4 stehen Umfanggrenzen, Umbau/Verhalten und data/cache nicht mehr in CLAUDE.md, sondern in den Blättern codegestalt-und-oberflaeche.md und grundsaetze.md; der Satz nennt jetzt diese Blätter."
-  },
-  {
-    "satz": "- Start-Budget-Warnung: Steht im Kettenlog `start-budget:",
-    "grund": "26.12.2026: die Kette misst Basis und PR selbst (tools/start-budget-basis.mjs); Mangel nur noch unbegründeter Anstieg, sonst gilt die Rückfall-Regel im Blatt."
-  },
-  {
-    "satz": "nur noch X KB Luft` und berührt der PR `web/src`, `shared/` oder Startdaten, ist das Auflage:",
-    "grund": "26.12.2026: die Kette misst Basis und PR selbst (tools/start-budget-basis.mjs); Mangel nur noch unbegründeter Anstieg, sonst gilt die Rückfall-Regel im Blatt."
-  },
-  {
-    "satz": "Startgröße vorher/nachher (`node tools/start-budget.mjs`) in die Beschreibung, Erhöhung verkleinern (Wachphase:",
-    "grund": "26.12.2026: die Kette misst Basis und PR selbst (tools/start-budget-basis.mjs); Mangel nur noch unbegründeter Anstieg, sonst gilt die Rückfall-Regel im Blatt."
   }
 ]

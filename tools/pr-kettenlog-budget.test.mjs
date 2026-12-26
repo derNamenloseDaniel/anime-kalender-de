@@ -45,9 +45,9 @@ gleich('nicht messbare Basis steht mit Grund', budgetHinweise([job('Bau', OHNE_B
 gleich('Zeile mitten im Text zählt nicht', budgetHinweise([job('Bau', `echo ${VERGLEICH}`)], zeilen, name), [])
 gleich('kettenlog.txt trägt die STARTGRÖSSE über den Job-Abschnitten', baueDateien({ kopf: SHA, lauf, jobs: [job('Bau', VERGLEICH)] }).uebersicht.indexOf('STARTGRÖSSE') < baueDateien({ kopf: SHA, lauf, jobs: [job('Bau', VERGLEICH)] }).uebersicht.indexOf('=== Bau'), true)
 
-// Prüfer-Regel (seit 13.12.2026 im Blatt pruefer-klassen-1) nennt die Zeilen, auf die der Hinweis verweist
+// Prüfer-Regel (PR 3014, seit 13.12.2026 im Blatt pruefer-klassen-1) nennt die Zeile, auf die der Hinweis verweist
 const pruefer = readFileSync(new URL('../.claude/baum/pruefen/pruefer/pruefer-klassen-1.md', import.meta.url), 'utf8')
-const regel = pruefer.split('\n').find((z) => z.includes('**Startgröße:**')) ?? ''
-gleich('pruefer.md: Regelzeile nennt Vergleichszeile, Mangel und Rückfall', ['STARTGRÖSSE: Basis', 'unbegründetem Anstieg', 'nur noch X KB Luft', 'Auflage'].map((s) => regel.includes(s)), [true, true, true, true])
+const regel = pruefer.split('\n').find((z) => z.includes('Start-Budget-Warnung')) ?? ''
+gleich('pruefer.md: Regelzeile nennt Zeile, Bedingung und Auflage', ['start-budget: nur noch', '`web/src`', 'Startdaten', 'ist das Auflage'].map((s) => regel.includes(s)), [true, true, true, true])
 
 console.log(`pr-kettenlog-budget: ${faelle} Fälle grün (Vergleich Basis/PR, Warnstufe je Job, laufender Job, baueDateien, Prüfer-Text)`)

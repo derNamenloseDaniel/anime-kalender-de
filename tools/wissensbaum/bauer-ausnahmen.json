@@ -18,9 +18,5 @@
   {
     "satz": "`grep -v '^#' tools/check-logic-liste.txt | LC_ALL=C sort -c` (auch nach jedem main-Merge).",
     "grund": "Q7b (04.12.2026): Sortierpflicht der Prüfliste entfallen, merge=union brach sie; Blatt lokal-pruefen.md und Kern nennen jetzt nur noch Dubletten."
-  },
-  {
-    "satz": "| `web/src` | `npx vite build`, dann `node tools/start-budget.mjs` gegen aktuellen main, beide Zahlen (Basis und PR, KB gzip) in die PR-Beschreibung (Lehre 245);",
-    "grund": "26.12.2026: die Kette misst Basis und PR selbst (tools/start-budget-basis.mjs); in die Beschreibung gehört nur noch der Grund eines Anstiegs."
   }
 ]

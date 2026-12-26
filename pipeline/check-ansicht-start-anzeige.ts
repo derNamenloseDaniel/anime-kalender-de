@@ -9,6 +9,7 @@
  */
 import { spawnSync } from 'node:child_process'
 import { registerHooks } from 'node:module'
+import { fileURLToPath } from 'node:url'
 import { act, createElement as h, Suspense } from 'react'
 import { createRoot } from 'react-dom/client'
 import { renderToStaticMarkup } from 'react-dom/server'
@@ -294,9 +295,9 @@ console.log('\n„Entdecken“')
 }
 
 {
-  const r = spawnSync(process.execPath, [...process.execArgv, process.argv[1]!, 'pool-fehlt'], { encoding: 'utf8', timeout: 30000 })
-  const bild = /^FEHLERBILD (.*)$/m.exec(r.stdout)?.[1] ?? r.stderr.slice(-300)
-  pruefe('fehlt der Pool, sagt die Ansicht es statt der Einleitung', bild.includes('nicht') && !bild.includes('Los'), bild)
+  const r = spawnSync(process.execPath, ['--import', import.meta.resolve('tsx'), fileURLToPath(import.meta.url), 'pool-fehlt'], { encoding: 'utf8', timeout: 30000 })
+  const bild = /^FEHLERBILD (.*)$/m.exec(r.stdout)?.[1] ?? `ABSTURZ ${r.stderr.slice(-300)}`
+  pruefe('fehlt der Pool, sagt die Ansicht es statt der Einleitung', !bild.startsWith('ABSTURZ') && bild.includes('nicht') && !bild.includes('Los'), bild)
 }
 
 console.log('\nWelches Paket zu welcher Adresse gehört')
@@ -335,6 +336,7 @@ console.log('\nPaket vorab')
   pruefe('ohne `vorab`: zuerst der Platzhalter', (await bild(false)).includes('Platzhalter'), await bild(false))
   const Kaputt = lazyMitRueckfall<object>(() => Promise.reject(new Error('fehlt')), () => Inhalt as never)
   pruefe('ein Fehlschlag wirft nicht (der Rückfall zeigt sich beim Zeichnen)', (await Kaputt.vorab().then(() => 'gut', () => 'wirft')) === 'gut')
+  pruefe('… und gilt nicht als geladen: zuerst der Platzhalter', renderToStaticMarkup(h(Suspense, { fallback: 'Platzhalter' }, h(Kaputt))).includes('Platzhalter'))
 }
 
 dom.entferne()

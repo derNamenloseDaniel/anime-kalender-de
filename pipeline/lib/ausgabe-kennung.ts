@@ -10,6 +10,8 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, w
 import { dirname, join } from 'node:path'
 import type { StaffelGrenzen } from './pokemon-staffeln.ts'
 import { synopsenDatei } from '../../shared/synopsis-gruppe.ts'
+import type { SynopsisEintrag } from '../bau/13-1-anreichern.ts'
+import { fuerAuslieferung } from './handlung-ausliefern.ts'
 import { ladeGrenzenDatei, mitVersatz, staffelVersatz } from './staffel-versatz.ts'
 
 /** Die Horizonte-Staffeln neben `kennungen.json` (`curated/horizonte-staffeln.yaml`; fehlt sie in einer Kulisse, kein Versatz). */
@@ -151,7 +153,7 @@ function schluesselWerte(o: unknown, wert: (v: unknown) => unknown): Record<stri
 const lies = (pfad: string) => JSON.parse(readFileSync(pfad, 'utf8')) as unknown
 const schreibe = (pfad: string, daten: unknown) => writeFileSync(pfad, JSON.stringify(daten))
 
-/** Teildateien nach Kennung: `synopses/`, `disc/` (neu gruppiert), `folgen/`, `voices/` (je Titel, Dateiname und Inhalt) und `sprecher/` (nur Inhalt). */
+/** Teildateien nach Kennung: `synopses/` (ohne die Texte der Quellen), `disc/` (beide neu gruppiert), `folgen/`, `voices/` (je Titel, Dateiname und Inhalt) und `sprecher/` (nur Inhalt). */
 function uebersetzeTeildateien(wurzel: string, ak: AkVon): void {
   for (const ordner of ['synopses', 'disc']) {
     const pfad = join(wurzel, ordner)
@@ -162,7 +164,7 @@ function uebersetzeTeildateien(wurzel: string, ak: AkVon): void {
         const neu = ak(Number(k))
         const gruppe = synopsenDatei(neu)!
         const g = gruppen.get(gruppe) ?? {}
-        g[String(neu)] = v
+        g[String(neu)] = ordner === 'synopses' ? fuerAuslieferung(v as SynopsisEintrag) : v
         gruppen.set(gruppe, g)
       }
       rmSync(join(pfad, datei))

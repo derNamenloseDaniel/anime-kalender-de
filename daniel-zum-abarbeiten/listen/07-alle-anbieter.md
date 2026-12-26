@@ -1,6 +1,6 @@
 # Prüfliste: Wo läuft es wirklich auf Deutsch?
 
-Stand 2026-12-26 · **16 offene Verweise** in **16 Zeilen**.
+Stand 2026-12-26 · **14 offene Verweise** in **14 Zeilen**.
 
 Erzeugt von `npm run data:dub-checks`, **nicht von Hand pflegen**. Was geprüft ist, gehört
 nach `data/dub-confirmed.yaml`; beim nächsten Lauf verschwindet es hier.
@@ -34,7 +34,7 @@ Synchro und zweiter ohne, Zeile 4 tot.
 | Offen je Anbieter | Verweise |
 |---|---|
 | [Netflix](07-netflix.md) | 6 |
-| [Prime Video](07-primevideo.md) | 6 |
+| [Prime Video](07-primevideo.md) | 4 |
 | [ADN](07-adn.md) | 2 |
 | [Pluto TV](07-plutotv.md) | 1 |
 | [Disney+](07-disneyplus.md) | 1 |
@@ -51,14 +51,12 @@ Synchro und zweiter ohne, Zeile 4 tot.
 | 6 | 2020-06-26 | Titipo: Der kleine Zug | [Titipo Titipo 2](https://www.amazon.de/gp/video/detail/B0FVF9T7ZP) |
 | 7 | 2020-06-17 | Dorohedoro | [Teuflische Anekdoten](https://animationdigitalnetwork.com/de/video/1375-dorohedoro/31275-ova-13) |
 | 8 | 2020-02-15 | Twittering Birds Never Fly: The Clouds Gather | [Hauptserie](https://www.netflix.com/title/81789438) |
-| 9 | 2020-02-15 | Twittering Birds Never Fly: The Clouds Gather | [Hauptserie](https://www.amazon.de/gp/video/detail/amzn1.dv.gti.53f8a74c-8685-461c-9c96-33802f045466) |
-| 10 | 2019-12-13 | Dr. Stone | [Hauptserie](https://pluto.tv/gsa/shows/dr-stone/) |
-| 11 | 2019-07-28 | JoJo’s Bizarre Adventure | [Golden Wind](https://animationdigitalnetwork.com/de/video/444-jojo-s-bizarre-adventure?s=4) |
-| 12 | 2016-12-29 | The Senior Class | [Hauptserie](https://www.amazon.de/gp/video/detail/B0FM3RJCHQ) |
-| 13 | 2016-05-24 | Miraculous: Geschichten von Ladybug und Cat Noir | [Hauptserie](https://www.netflix.com/title/80164216) |
-| 14 | 2016-05-24 | Miraculous: Geschichten von Ladybug und Cat Noir | [Hauptserie](https://www.disneyplus.com/browse/entity-8220ebf4-997c-4874-816d-4fdaa82c4ebb) |
-| 15 | 2009-03-27 | Black Butler | [Hauptserie](https://watch.amazon.de/detail?gti=amzn1.dv.gti.6aad68c8-1e46-46e9-be1e-3d4de43488a5) |
-| 16 | 2003-10-22 | Ikki Tousen: Dragon Girls | [Hauptserie](https://watch.amazon.de/detail?gti=amzn1.dv.gti.a91edae6-6d15-43a2-b5cc-a9a417105282) |
+| 9 | 2019-12-13 | Dr. Stone | [Hauptserie](https://pluto.tv/gsa/shows/dr-stone/) |
+| 10 | 2019-07-28 | JoJo’s Bizarre Adventure | [Golden Wind](https://animationdigitalnetwork.com/de/video/444-jojo-s-bizarre-adventure?s=4) |
+| 11 | 2016-05-24 | Miraculous: Geschichten von Ladybug und Cat Noir | [Hauptserie](https://www.netflix.com/title/80164216) |
+| 12 | 2016-05-24 | Miraculous: Geschichten von Ladybug und Cat Noir | [Hauptserie](https://www.disneyplus.com/browse/entity-8220ebf4-997c-4874-816d-4fdaa82c4ebb) |
+| 13 | 2009-03-27 | Black Butler | [Hauptserie](https://watch.amazon.de/detail?gti=amzn1.dv.gti.6aad68c8-1e46-46e9-be1e-3d4de43488a5) |
+| 14 | 2003-10-22 | Ikki Tousen: Dragon Girls | [Hauptserie](https://watch.amazon.de/detail?gti=amzn1.dv.gti.a91edae6-6d15-43a2-b5cc-a9a417105282) |
 
 ## Warum die einzelnen Anbieter unsicher sind
 

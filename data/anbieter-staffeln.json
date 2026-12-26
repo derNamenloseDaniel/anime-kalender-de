@@ -313,6 +313,64 @@
   ],
   "gemeldetAm": "2026-10-18"
  },
+ "70286901": {
+  "staffeln": [
+   {
+    "seq": 1,
+    "name": "Staffel 1  (9 Folgen)",
+    "folgen": 9,
+    "erste": 1
+   },
+   {
+    "seq": 2,
+    "name": "Staffel 2  (8 Folgen)",
+    "folgen": 8,
+    "erste": 1
+   },
+   {
+    "seq": 3,
+    "name": "Staffel 3  (8 Folgen)",
+    "folgen": 8,
+    "erste": 1
+   },
+   {
+    "seq": 5,
+    "name": "Staffel 5  (8 Folgen)",
+    "folgen": 8,
+    "erste": 1
+   },
+   {
+    "seq": 6,
+    "name": "Staffel 6  (8 Folgen)",
+    "folgen": 8,
+    "erste": 1
+   },
+   {
+    "seq": 7,
+    "name": "Staffel 7  (8 Folgen)",
+    "folgen": 8,
+    "erste": 1
+   }
+  ],
+  "gemeldetAm": "2026-12-26"
+ },
+ "70287700": {
+  "staffeln": [
+   {
+    "seq": 14,
+    "name": "Staffel 14  (26 Folgen)",
+    "folgen": 26,
+    "erste": 1
+   },
+   {
+    "seq": 15,
+    "name": "Staffel 15  (26 Folgen)",
+    "folgen": 26,
+    "erste": 1
+   }
+  ],
+  "gemeldetAm": "2026-12-26"
+ },
  "70297439": {
   "staffeln": [
    {
@@ -685,6 +743,23 @@
    }
   ],
   "gemeldetAm": "2026-10-18"
+ },
+ "80025553": {
+  "staffeln": [
+   {
+    "seq": 1,
+    "name": "Staffel 1  (13 Folgen)",
+    "folgen": 13,
+    "erste": 1
+   },
+   {
+    "seq": 2,
+    "name": "Staffel 2  (13 Folgen)",
+    "folgen": 13,
+    "erste": 1
+   }
+  ],
+  "gemeldetAm": "2026-12-26"
  },
  "80028732": {
   "staffeln": [
@@ -2585,6 +2660,29 @@
   ],
   "gemeldetAm": "2026-10-18"
  },
+ "80211492": {
+  "staffeln": [
+   {
+    "seq": 1,
+    "name": "Staffel 1  (21 Folgen)",
+    "folgen": 21,
+    "erste": 1
+   },
+   {
+    "seq": 2,
+    "name": "Staffel 2  (28 Folgen)",
+    "folgen": 28,
+    "erste": 1
+   },
+   {
+    "seq": 3,
+    "name": "Staffel 3  (15 Folgen)",
+    "folgen": 15,
+    "erste": 1
+   }
+  ],
+  "gemeldetAm": "2026-12-26"
+ },
  "80212245": {
   "staffeln": [
    {
@@ -3470,6 +3568,23 @@
    }
   ],
   "gemeldetAm": "2026-10-19"
+ },
+ "81002001": {
+  "staffeln": [
+   {
+    "seq": 1,
+    "name": "Teil 1  (5 Folgen)",
+    "folgen": 5,
+    "erste": 1
+   },
+   {
+    "seq": 2,
+    "name": "Teil 2  (5 Folgen)",
+    "folgen": 5,
+    "erste": 1
+   }
+  ],
+  "gemeldetAm": "2026-12-26"
  },
  "81002003": {
   "staffeln": [
@@ -5107,6 +5222,23 @@
    }
   ],
   "gemeldetAm": "2026-11-06"
+ },
+ "81263662": {
+  "staffeln": [
+   {
+    "seq": 1,
+    "name": "Staffel 1  (5 Folgen)",
+    "folgen": 5,
+    "erste": 1
+   },
+   {
+    "seq": 2,
+    "name": "Staffel 2  (9 Folgen)",
+    "folgen": 9,
+    "erste": 1
+   }
+  ],
+  "gemeldetAm": "2026-12-26"
  },
  "81272431": {
   "staffeln": [

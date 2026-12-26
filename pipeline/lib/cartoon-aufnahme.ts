@@ -34,10 +34,49 @@ export function hatAufnahmeBeleg(e: Pick<CartoonEintrag, 'anbieterDe' | 'netzwer
 /**
  * Die Rohdatei ohne Einträge mit toter TMDB-Kennung (`tmdbTot`), die kein ADN belegt: Jeder Leser von `data/cartoons.json`
  * außer dem Schreiber `schreibeCartoons` nimmt diesen Filter, sonst hängen News, ADN-Weg und Anbieter am unveröffentlichten Titel.
- * Ein ADN-belegter Titel bleibt (keine Quelle widerlegt ihn).
+ * Ein ADN-belegter Titel bleibt (keine Quelle widerlegt ihn). Die Handkorrekturen gelten hier wie beim Schreiber.
  */
 export function ohneTote(roh: Record<string, CartoonEintrag>): Record<string, CartoonEintrag> {
-  return Object.fromEntries(Object.entries(roh).filter(([, e]) => e.adnId || !e.tmdbTot))
+  return mitHandkorrekturen(Object.fromEntries(Object.entries(roh).filter(([, e]) => lebt(e))))
+}
+
+const lebt = (e: CartoonEintrag | undefined): e is CartoonEintrag => !!e && (!!e.adnId || !e.tmdbTot)
+
+/**
+ * Dieselbe Serie steht bei TMDB zweimal unter verschiedenen Namen: Cartoon, der weicht → Cartoon, der bleibt (der mit dem ADN-Weg).
+ * An der Quelle nachgesehen; `ohneDoppelteSerie` erkennt sie nicht, weil Name und Starttag abweichen. Die alte Kennung leitet `bau/cartoon-zu-anime.ts` um.
+ */
+export const SERIE_VON_HAND: Record<number, number> = {
+  [-127736]: -103938, // „Les Aventures fantastiques du commandant Cousteau“ = „Jacques Cousteau's Ocean Tales“ (fr.wikipedia: Originaltitel, 26 Folgen)
+  [-72119]: -197065, // „Petit Poilu“ = „Little Furry“ (ADN 1146 „Kleine Strubbel“): Staffel 1 hat in beiden Einträgen 78 Folgen
+}
+
+/** Deutsche Beschreibung, die eine andere Serie erzählt: Cartoon → Anfang des falschen Textes. Berichtigt TMDB den Text, gilt der neue von selbst. */
+export const FALSCHE_BESCHREIBUNG: Record<number, string> = {
+  [-59429]: 'Der vom Pech verfolgte Kobold Happy McSweeney', // Lucky Fred handelt von Fred (13) und dem Roboter Friday (en.wikipedia)
+}
+
+/** Zwei Einträge derselben Serie als einer: Es gilt `bleibt`; was ihm fehlt (Name, Beschreibung, Start, Studio), kommt vom anderen, die Anbieter von beiden. */
+function vereint(bleibt: CartoonEintrag, weicht: CartoonEintrag): CartoonEintrag {
+  const leer = (w: unknown) => w === undefined || (Array.isArray(w) && !w.length)
+  const eigene = Object.fromEntries(Object.entries(bleibt).filter(([, w]) => !leer(w)))
+  return { ...weicht, ...eigene, anbieterDe: [...new Set([...bleibt.anbieterDe, ...weicht.anbieterDe])] } as CartoonEintrag
+}
+
+/** Die Rohdatei nach den beiden Handlisten oben. Ein Paar bleibt getrennt, wenn der bleibende Eintrag fehlt oder tot ist; ein toter weicht ohne seine Angaben. */
+export function mitHandkorrekturen(roh: Record<string, CartoonEintrag>, doppelt = SERIE_VON_HAND, falsch = FALSCHE_BESCHREIBUNG): Record<string, CartoonEintrag> {
+  const raus = { ...roh }
+  for (const [weicht, bleibt] of Object.entries(doppelt)) {
+    const [alt, neu] = [raus[weicht], raus[bleibt]]
+    if (!alt || !lebt(neu)) continue
+    if (lebt(alt)) raus[bleibt] = vereint(neu, alt)
+    delete raus[weicht]
+  }
+  for (const [id, anfang] of Object.entries(falsch)) {
+    const e = raus[id]
+    if (e?.beschreibungDe?.startsWith(anfang)) raus[id] = { ...e, beschreibungDe: undefined }
+  }
+  return raus
 }
 
 /**

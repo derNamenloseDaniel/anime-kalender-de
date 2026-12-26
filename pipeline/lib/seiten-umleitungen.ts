@@ -21,7 +21,7 @@ export function alteAdressen(q: {
   zusammengefuehrt: [number, number][]
   cartoonsMitTermin: [number, string][]
   cartoonUmzug: [number, number][]
-  /** Rohdaten der Cartoons (`data/cartoons.json`): Aus ihnen folgt der Name der früheren Seite. */
+  /** Rohdaten der Cartoons (`data/cartoons.json`): Aus ihnen folgt der Name der früheren Seite; ein bleibender Doppelter (`SERIE_VON_HAND`) steht darin schon ergänzt. */
   cartoons: Record<string, CartoonEintrag>
   /** Früher veröffentlichte Schreibweisen (`data/cartoon-alte-adressen.json`), die sich nicht mehr ableiten lassen. */
   fruehere: [number, string][]
@@ -33,7 +33,9 @@ export function alteAdressen(q: {
     const ziel = nachfolger.get(ak) ?? ak
     const roh = q.cartoons[String(cartoon)]
     const namen = [...(roh ? [alsTitel(roh).slug] : []), ...q.fruehere.filter(([id]) => id === cartoon).map(([, slug]) => slug)]
-    return namen.map((von) => ({ von, ak: ziel, adresse: String(ziel) }))
+    /* Ein doppelter Cartoon zieht auf einen Cartoon um: Dessen Seite trägt den Namen, nicht die Kennung. */
+    const bleibt = ziel < 0 ? q.cartoons[String(ziel)] : undefined
+    return namen.map((von) => ({ von, ak: ziel, adresse: bleibt ? alsTitel(bleibt).slug : String(ziel) }))
   })
   /* Cartoons mit früherem Namen, die Cartoon geblieben sind: TMDB hat sie umbenannt, die alte Adresse führt zur neuen. */
   const alsAnime = new Set(q.cartoonUmzug.map(([cartoon]) => cartoon))

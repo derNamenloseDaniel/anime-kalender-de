@@ -7,7 +7,10 @@ import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { SERIE_VON_HAND } from './lib/cartoon-aufnahme.ts'
 
+/* Ein Paar der Handliste doppelter Cartoons: Der bleibende heißt in den Rohdaten anders als auf der Seite (deutscher Name kommt vom anderen). */
+const [WEICHT, BLEIBT] = Object.entries(SERIE_VON_HAND).map(([w, b]) => [Number(w), b])[0]! as [number, number]
 const repo = join(dirname(fileURLToPath(import.meta.url)), '..')
 const tsx = createRequire(join(repo, 'package.json')).resolve('tsx/cli')
 const kulisse = mkdtempSync(join(tmpdir(), 'umleitungen-lauf-'))
@@ -29,20 +32,21 @@ try {
   schreibe('dist/index.html', '<html><head><!-- social:start --><!-- social:end --></head><body><div id="root"></div></body></html>')
   /* Kennungen: Titel 101 → 1, 102 → 2 (mit Seite); 103 → 3 ist in 1 aufgegangen, 104 → 4 in 5 (ohne Seite); Anime des Umzugs: 101. */
   schreibe('data/kennungen.json', { titel: [[1, 101], [2, 102], [3, 103, 0, 1], [4, 104, 0, 5], [5, 105]] })
-  schreibe('data/cartoon-umzug.json', [[-900001, 101]])
-  schreibe('data/cartoons.json', { '-900001': { id: -900001, titleDe: 'Alter Name', genres: [], anbieterDe: [] } })
-  schreibe('data/cartoon-alte-adressen.json', [[-900001, 'al-er-name-900001']])
+  schreibe('data/cartoon-umzug.json', [[-900001, 101], [WEICHT, BLEIBT]])
+  const roh = (id: number, namen: object) => ({ [id]: { id, genres: [], anbieterDe: [], ...namen } })
+  schreibe('data/cartoons.json', { ...roh(-900001, { titleDe: 'Alter Name' }), ...roh(WEICHT, { titleDe: 'Zweitname', titleEn: 'Second' }), ...roh(BLEIBT, { titleEn: 'First' }) })
+  schreibe('data/cartoon-alte-adressen.json', [[-900001, 'al-er-name-900001'], [BLEIBT, 'first-alt']])
   const titles = [titel(101, 'Eins'), titel(102, 'Zwei')]
   schreibe('public/data/titles.json', titles)
   schreibe('public/data/titles-core.json', titles)
-  schreibe('public/data/cartoons.json', [titel(-900009, 'Cartoon mit Termin', { slug: 'mit-termin-900009', westlich: true })])
+  schreibe('public/data/cartoons.json', [titel(-900009, 'Cartoon mit Termin', { slug: 'mit-termin-900009', westlich: true }), titel(BLEIBT, 'Zweitname', { slug: `zweitname${BLEIBT}`, westlich: true })])
   schreibe('public/data/releases.json', [release])
   schreibe('public/data/meta.json', { belegtCount: 1, platforms: ['netflix', 'unbekannt'] })
 
   const bauen = () => spawnSync(process.execPath, [tsx, join(repo, 'pipeline/build-share-pages.ts')], { env: { ...process.env, AK_ROOT: kulisse, SITE_URL: 'https://anime-kalender.de/' }, cwd: kulisse, encoding: 'utf8', windowsHide: true, timeout: 120_000 })
   const lauf = bauen()
   pruefe('Seitenbau läuft durch', lauf.status === 0, lauf.stderr.slice(-600))
-  pruefe('Weiterleitungen: 4 zur Titelseite, 1 zum Panel', lauf.stdout.includes('Weiterleitungen: 4 zur Titelseite, 1 zum Panel'), lauf.stdout)
+  pruefe('Weiterleitungen: 6 zur Titelseite, 1 zum Panel', lauf.stdout.includes('Weiterleitungen: 6 zur Titelseite, 1 zum Panel'), lauf.stdout)
 
   const ziel = (von: string): string => {
     const pfad = join(kulisse, 'dist/t', von, 'index.html')
@@ -54,6 +58,8 @@ try {
     ['umgezogener Cartoon', 'alter-name-900001', 't/1/'],
     ['früher veröffentlichte Schreibweise', 'al-er-name-900001', 't/1/'],
     ['Cartoon mit Termin', '-900009', 't/mit-termin-900009/'],
+    ['doppelter Cartoon', `zweitname${WEICHT}`, `t/zweitname${BLEIBT}/`],
+    ['bleibender Cartoon unter seinem früheren Namen', 'first-alt', `t/zweitname${BLEIBT}/`],
   ]) pruefe(`${name}: /t/${von}/ → ${soll}`, ziel(von!) === soll, ziel(von!))
   /* Ohne Umzugsdateien, Rohdaten und meta.json (ein frischer Bestand) baut die Seite trotzdem. */
   for (const [name, fehlend] of [

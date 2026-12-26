@@ -68,7 +68,7 @@ export function mitHandkorrekturen(roh: Record<string, CartoonEintrag>, doppelt 
   const raus = { ...roh }
   for (const [weicht, bleibt] of Object.entries(doppelt)) {
     const [alt, neu] = [raus[weicht], raus[bleibt]]
-    if (!alt || !lebt(neu)) continue
+    if (!lebt(neu)) continue
     if (lebt(alt)) raus[bleibt] = vereint(neu, alt)
     delete raus[weicht]
   }

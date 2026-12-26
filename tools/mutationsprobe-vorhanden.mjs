@@ -52,7 +52,7 @@ export function herkunftFehler(lauf, { repo, ref, gh }) {
   if (lauf.event !== 'workflow_dispatch' || lauf.headBranch !== ref) return `nicht per Hand oder Werkzeug auf ${ref} gestartet`
   const dort = workflowStand(gh, repo, ref)
   if (!dort || workflowStand(gh, repo, lauf.headSha) !== dort) return `anderer Stand von ${WORKFLOW} als auf ${ref}`
-  const job = gh(['api', `repos/${repo}/actions/runs/${lauf.databaseId}/jobs`, '-q', '.jobs[] | select(.name=="mutation") | .id']).trim()
+  const job = gh(['api', `repos/${repo}/actions/runs/${lauf.databaseId}/jobs?per_page=100`, '-q', '.jobs[] | select(.name=="mutation") | .id']).trim()
   if (!/^\d+$/.test(job)) return 'Job „mutation“ nicht eindeutig'
   if (!eingabenStandard(gh(['api', '--allow-escape-sequences', `repos/${repo}/actions/jobs/${job}/logs`]))) return 'Eingaben „test“ oder „timeout“ abweichend oder im Log nicht belegt'
   return ''

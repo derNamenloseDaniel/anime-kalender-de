@@ -8,6 +8,7 @@ pipeline/check-09-4-1-serien-laufzeit.ts
 pipeline/check-09-4-2-bloecke-laufzeit.ts
 pipeline/check-09-4-3-katalog-laufzeit.ts
 pipeline/check-09-4-4-1-katalog-wege-laufzeit.ts
+pipeline/check-abo-feeds.ts
 pipeline/check-abbruch-folgen-urteile.ts
 pipeline/check-abruf-stempel.ts
 pipeline/check-abruf-stoerung-lauf.ts
@@ -140,6 +141,7 @@ pipeline/check-antwort-jetzt.ts
 pipeline/check-antwort-vorstart.ts
 pipeline/check-antwort-wiederholung.ts
 pipeline/check-wiederholung-start.ts
+pipeline/check-weitere-ausgaben.ts
 pipeline/check-wieder-bei.ts
 pipeline/check-auf-deutsch-vorstart.ts
 pipeline/check-ausbleiben-messen.ts
@@ -422,6 +424,7 @@ pipeline/check-fsk-franchise.ts
 pipeline/check-fsk-justwatch-bilanz.ts
 pipeline/check-fsk-kopf-hinweis.ts
 pipeline/check-fsk-kopf-render.ts
+pipeline/check-feed-kennungen.ts
 pipeline/check-fsk-tmdb-geteilt.ts
 pipeline/check-fsk-termin.ts
 pipeline/check-fsk-von-hand.ts
@@ -857,6 +860,8 @@ pipeline/check-schwester-shop.ts
 pipeline/check-screenshot-wiederholen.ts
 pipeline/check-seite-nicht-werk.ts
 pipeline/check-seiten-ansicht.ts
+pipeline/check-seiten-umleitungen.ts
+pipeline/check-seiten-umleitungen-lauf.ts
 pipeline/check-seiten-seo.ts
 pipeline/check-sendepause-folge.ts
 pipeline/check-serien-vorsatz.ts
@@ -1338,6 +1343,7 @@ pipeline/check-bestand-verluste.ts
 pipeline/check-wege-gewollt-entfernt.ts
 pipeline/check-abruf-sperre.ts
 pipeline/check-beleg-geprueft.ts
+pipeline/check-tote-links-regeln.ts
 pipeline/check-adn-staffel-aus-folge.ts
 pipeline/check-frueher-deutsch.ts
 pipeline/check-frist-datum.ts

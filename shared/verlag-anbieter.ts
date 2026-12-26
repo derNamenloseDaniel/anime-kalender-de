@@ -31,7 +31,7 @@ export function erstausgabeBeimAnbieterBis(e: { von?: string; bis?: string; publ
 }
 
 /** Verlage der Erstausgabe, die keine Discs herausgeben: Streaming-Dienste, Fernsehsender, Kino-Verleih (Messung 23.11.2026 an den Verlagsnamen in `titles.json`). */
-const KEIN_DISC_VERLAG = /netflix|crunchyroll|disney\+|disney channel|amazon|prime video|hbo|wakanim|myvideo|viewster|joyn|rtl\+|pluto|youtube|paramount\+|aniverse|\bADN\b|\bARD\b|\bZDF\b|sat\.1|kabel 1|\bVOX\b|super rtl|\bRTL(plus| II)?\b|cartoon network|\bMTV\b|tele 5|das erste|deutsches fernsehen|kabel eins|dritte programme|prosieben|jetix|fox kids|nickelodeon|\bkika\b|comedy central|k-toon|^junior$|südwest 3|\(kino\)|motion pictures|premiere\)/i
+const KEIN_DISC_VERLAG = /netflix|crunchyroll|disney\+|disney channel|amazon|prime video|hbo|wakanim|myvideo|viewster|joyn|rtl\+|pluto|youtube|paramount\+|aniverse|\bADN\b|\bARD\b|\bZDF\b|sat\.1|kabel 1|\bVOX\b|super rtl|\bRTL(plus| II)?\b|cartoon network|\bMTV\b|tele 5|das erste|deutsches fernsehen|kabel eins|dritte programme|prosieben|jetix|fox kids|nickelodeon|\bkika\b|comedy central|k-toon|^junior$|südwest 3|disney xd|tvnow|^premiere$|^arte$|\(kino\)|motion pictures|premiere\)/i
 
 /**
  * Zählt die aniSearch-Erstausgabe als Disc-Weg (Daniel, F156 A, 23.11.2026)? Ja, wenn ein Verlag genannt ist, der Discs herausgibt;

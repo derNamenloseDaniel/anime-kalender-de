@@ -1,5 +1,7 @@
-import { dubKey, neinHandbelege, type DubCheck } from '../lib/dub-confirmed.ts'
+import { dubKey, loadDubChecks, neinHandbelege, type DubCheck } from '../lib/dub-confirmed.ts'
+import { baueIstTot, type IstTot } from '../lib/adresse-tot.ts'
 import { merkeHandWeg } from '../lib/handbeleg-weg.ts'
+import { loadWatchLinks, type CuratedWatch } from '../lib/curated.ts'
 import { handErstausgabe, ladeErstausgabeVonHand, type ErstausgabeVonHand } from '../lib/erstausgabe-von-hand.ts'
 import type { PlatformId, Title } from '../../shared/types.ts'
 
@@ -37,6 +39,30 @@ export function wendeCartoonBelegeAn(titel: Title[], belege: CartoonBeleg[]): nu
   const nein = neinHandbelege(belege)
   for (const t of titel) t.streams = t.streams.filter((s) => !nein.has(dubKey(t.id, s.platform)))
   return belegt
+}
+
+/**
+ * Handwege aus `data/watch-links.yaml` für Cartoons (negative Kennung, 26.12.2026): „Beutolomäus und die Prinzessin“ steht beim ZDF,
+ * JustWatch führt die Serie dort nicht. Nur Einträge mit Quelle; eine schon vorhandene oder tote Adresse kommt nicht dazu
+ * (Tot-Quelle im Cartoon-Bau sind nur Handbelege „nicht verfügbar“, wie in `cartoon-jw-wege.ts`). Gibt die Zahl der neuen Wege zurück.
+ */
+export function ergaenzeCartoonHandWege(titel: Title[], eintraege: CuratedWatch[] = loadWatchLinks(), istTot: IstTot = totLautHandbeleg()): number {
+  const nachId = new Map(titel.map((t) => [t.id, t]))
+  let neu = 0
+  for (const e of eintraege) {
+    const t = nachId.get(e.anilistId)
+    if (!t || !e.sources?.length) continue
+    const da = t.watchLinks ?? []
+    const dazu = (e.links ?? []).filter((l) => !istTot(l.url) && !da.some((w) => w.url === l.url))
+    if (!dazu.length) continue
+    t.watchLinks = [...dazu, ...da]
+    neu += dazu.length
+  }
+  return neu
+}
+
+function totLautHandbeleg(): IstTot {
+  return baueIstTot(new Set(loadDubChecks().flatMap((c) => (c.available === false && c.url ? [c.url] : []))), () => false)
 }
 
 /**

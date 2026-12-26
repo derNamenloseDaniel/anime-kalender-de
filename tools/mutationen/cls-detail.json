@@ -10,6 +10,6 @@
     "suche": "ok: summen.length > 0 && max < grenze", "ersetze": "ok: !(max >= grenze)", "tests": ["node tools/cls-detail.test.mjs"] },
   { "name": "cls-detail.mjs:30 volle Titeldatei schneller als der Kern (Reihenfolge verdreht)", "datei": "tools/cls-detail.mjs", "zeile": 30,
     "suche": "voll: 1800", "ersetze": "voll: 100", "tests": ["node tools/cls-detail.test.mjs"] },
-  { "name": "cls-erstladen.mjs:331 Detail-Probe nicht mehr aus cls-erstladen gerufen", "datei": "tools/cls-erstladen.mjs", "zeile": 331,
+  { "name": "cls-erstladen.mjs:332 Detail-Probe nicht mehr aus cls-erstladen gerufen", "datei": "tools/cls-erstladen.mjs", "zeile": 332,
     "suche": "  detailAusgeben(await detailMessen({ dist: path.join(wurzel, 'dist') }), GRENZE_DETAIL)", "ersetze": "  void GRENZE_DETAIL", "tests": ["node tools/cls-detail.test.mjs"] }
 ]

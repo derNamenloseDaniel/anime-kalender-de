@@ -1,0 +1,216 @@
+/**
+ * Zusicherungen zur Anzeige beim schnellen Start der Reiter (26.12.2026), am echten Hook `useStartdaten` und an den echten Ansichten auf dem Mini-DOM:
+ * 1. News, Entdecken, Saison und „Verpasst?“ stehen ohne eine der drei vollen Dateien; die kommen danach. „Verpasst?“ mit Favoriten holt sie sofort.
+ * 2. Scheitern die vollen Dateien, bleibt keine Ladeanzeige für immer stehen.
+ * 3. „Verpasst?“ ohne Favoriten sieht aus wie bisher; mit Favoriten sagt die Ansicht nie „nichts verpasst“, solange die Termine fehlen.
+ * 4. „Entdecken“: Die Einleitung steht vor dem Pool, bleibt beim Nachladen derselbe Knoten, und ein frühes „Los“ geht nicht verloren.
+ * 5. Ein vorab geladenes Paket zeichnet ohne Platzhalter.
+ * Schnitt und Vorladen prüft `check-ansicht-start.ts`. Aufruf: `npm run check:logic` oder `npx tsx pipeline/check-ansicht-start-anzeige.ts`.
+ */
+import { registerHooks } from 'node:module'
+import { act, createElement as h, Suspense } from 'react'
+import { createRoot } from 'react-dom/client'
+import { renderToStaticMarkup } from 'react-dom/server'
+import type { Dataset } from '../web/src/lib/data.ts'
+import { festeUhr } from '../tools/feste-uhr.ts'
+import { attrappeUhr, ignoriereCss, installiereMiniDom, klicke, type MiniKnoten } from '../tools/mini-dom.ts'
+
+let verletzt = 0
+function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
+  if (ok) return void console.log(`  ✓ ${name}`)
+  verletzt++
+  console.error(`  ✖ ${name}${gefunden === undefined ? '' : ` — gefunden: ${JSON.stringify(gefunden)}`}`)
+}
+
+const HEUTE = '2026-12-26'
+festeUhr(`${HEUTE}T12:00:00Z`)
+/* Vite setzt `import.meta.env`, Node nicht. */
+registerHooks({
+  load: (url, kontext, weiter) => {
+    const r = weiter(url, kontext)
+    return url.includes('/web/src/') && r.source ? { ...r, source: `import.meta.env ??= { BASE_URL: '/' };${r.source}` } : r
+  },
+})
+ignoriereCss()
+
+const speicher = new Map<string, string>()
+const lager = { getItem: (k: string) => speicher.get(k) ?? null, setItem: (k: string, v: string) => void speicher.set(k, v), removeItem: (k: string) => void speicher.delete(k) }
+const titel = (id: number) => ({ id, slug: String(id), titleDe: `Titel ${id}`, format: 'TV', genres: ['Action'], keywords: [], streams: [], coverImage: `https://image.tmdb.org/t/p/w500/${id}.jpg` })
+const EINSTIEGE = Array.from({ length: 48 }, (_, i) => ({ id: 900100 + i, n: `T ${900100 + i}`, f: 'TV', y: 2000 + (i % 20), e: 12, g: [i % 4], k: [i % 4], fsk: 12, v: 70, p: [['netflix']], duell: true }))
+const MOSAIK = EINSTIEGE.filter((_, i) => i % 2 === 0).map((k) => k.id)
+const META = { generatedAt: '2026-12-26T03:00:00Z', genres: ['Action'], keywords: [], titleCount: 7, releaseCount: 1, eventCount: 1, attribution: [], platforms: [] }
+const DATEIEN: Record<string, unknown> = {
+  'meta.json': META,
+  'titles-core.json': [titel(900001)],
+  'releases.json': [],
+  'events.json': [{ id: 'e1', releaseSlug: 'r1', titleId: 900001, date: '2026-12-20', platform: 'crunchyroll', releaseType: 'weekly', name: 'Titel 900001', episode: 3 }],
+  'titles.json': EINSTIEGE.map((k) => titel(k.id)),
+  'news-kopf.json': { titles: [titel(900001)], releases: [] },
+  'entdecken-kopf.json': { titles: MOSAIK.map(titel), releases: [] },
+  'saison-kopf.json': { stand: HEUTE, saison: { jahr: 2026, saison: 'FALL' }, titles: [], releases: [] },
+  'empfehlung.json': { pool: 48, genres: ['Action', 'Comedy', 'Drama', 'Sport'], keywords: ['a', 'b', 'c', 'd'], einstiege: EINSTIEGE, reihe: {} },
+}
+const VOLLE = ['titles-core.json', 'releases.json', 'events.json']
+let gefragt: string[] = []
+let kaputt = false
+Object.assign(globalThis, {
+  localStorage: lager,
+  sessionStorage: lager,
+  fetch: async (adresse: string) => {
+    const name = String(adresse).split('/').pop()!.split('?')[0]!
+    gefragt.push(name)
+    const da = DATEIEN[name] !== undefined && !(kaputt && VOLLE.includes(name))
+    return { ok: da, status: da ? 200 : 404, json: async () => structuredClone(DATEIEN[name]) }
+  },
+})
+/** Die Takte von `planeNachladen`; der Test löst sie von Hand aus. */
+let takte: (() => void)[] = []
+const dom = installiereMiniDom({ ...attrappeUhr(), matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }), localStorage: lager, setInterval: (f: () => void) => takte.push(f), clearInterval: (n: number) => void (takte[n - 1] = () => {}), requestIdleCallback: (f: () => void) => void f(), cancelIdleCallback() {}, location: { hash: '', pathname: '/' }, dispatchEvent: () => true } as never, () => ({ decode: () => Promise.resolve() }))
+Object.assign(document, { querySelectorAll: () => [{ complete: true, getBoundingClientRect: () => ({ top: 0, bottom: 10 }) }] })
+Object.assign(window, { innerHeight: 800 })
+Object.assign(globalThis, { setInterval: (f: () => void) => takte.push(f), clearInterval: (n: number) => void (takte[n - 1] = () => {}) })
+Object.assign(Object.getPrototypeOf(dom.wurzel), { querySelectorAll: () => [] })
+
+const { useStartdaten } = await import('../web/src/lib/start-daten.ts')
+const { paketVorab } = await import('../web/src/components/SeitenAnsichtLazy.tsx')
+const { lazyMitRueckfall } = await import('../web/src/components/lazy-mit-rueckfall.tsx')
+const { VerpasstView } = await import('../web/src/components/verpasst/VerpasstView.tsx')
+const { VerpasstLeer } = await import('../web/src/components/verpasst/VerpasstLeer.tsx')
+const { default: EmpfehlungView } = await import('../web/src/components/empfehlung/EmpfehlungView.tsx')
+const { baueDataset } = await import('../web/src/lib/data.ts')
+const { metaDataset } = await import('../web/src/lib/routen-daten.ts')
+/* Die Pakete einmal vorab: Der Hook wartet auf sie, der erste Import dauert unter Node Sekunden. */
+for (const v of ['news', 'saison', 'entdecken', 'verpasst', 'abo'] as const) await paketVorab(v)
+
+const runde = () => act(async () => { for (let i = 0; i < 5; i++) await new Promise((r) => setImmediate(r)) })
+const bilderFertig = () => act(async () => { for (const f of [...takte]) f(); await new Promise((r) => setImmediate(r)) })
+type Stand = ReturnType<typeof useStartdaten>
+
+/** Mountet den Hook auf der Adresse; `nachher` läuft, bevor er wieder abgebaut wird. */
+async function starte(view: string, nachher: (stand: () => Stand) => Promise<void>, title?: number): Promise<void> {
+  gefragt = []
+  takte = []
+  let stand: Stand | undefined
+  const route = { view, title, date: HEUTE, filters: {} } as never
+  const Probe = () => { stand = useStartdaten(route, HEUTE); return null }
+  const wurzel = createRoot(dom.wurzel as unknown as Element)
+  await act(async () => wurzel.render(h(Probe)))
+  await runde()
+  await nachher(() => stand!)
+  await act(async () => wurzel.unmount())
+}
+const volle = () => VOLLE.filter((d) => gefragt.includes(d)).length
+
+console.log('\nStart der Reiter')
+for (const [view, datei] of [['news', 'news-kopf.json'], ['entdecken', 'entdecken-kopf.json'], ['saison', 'saison-kopf.json'], ['verpasst', 'meta.json']] as const) {
+  await starte(view, async (stand) => {
+    pruefe(`${view}: die Ansicht hat Daten aus ${datei}, keine volle Datei ist angefragt`, stand().data?.teil === true && stand().voll === undefined && (view === 'verpasst' || gefragt.includes(datei)) && volle() === 0, gefragt)
+    await bilderFertig()
+    await runde()
+    pruefe(`${view}: nach den Bildern kommen die vollen Dateien und lösen den Ausschnitt ab`, volle() === 3 && stand().voll !== undefined && stand().data === stand().voll && stand().data?.teil === undefined, [gefragt, takte.length])
+  })
+}
+await starte('news', async (stand) => {
+  pruefe('ein Titel in der Adresse: sofort alles, die Kopfdatei nicht', volle() === 3 && !gefragt.includes('news-kopf.json') && stand().voll !== undefined, gefragt)
+}, 900001)
+speicher.set('favorites', '[900001]')
+await starte('verpasst', async (stand) => {
+  pruefe('„Verpasst?“ mit Favoriten: die vollen Dateien ohne Warten auf Bilder', volle() === 3 && stand().voll !== undefined, gefragt)
+})
+speicher.clear()
+
+console.log('\nFehler')
+{
+  const warnung = console.warn
+  console.warn = () => {}
+  kaputt = true
+  speicher.set('favorites', '[900001]')
+  await starte('verpasst', async (stand) => {
+    pruefe('„Verpasst?“ mit Favoriten: keine Daten und ein Fehler, die App zeigt „Erneut versuchen“', stand().data === undefined && stand().error !== undefined, [stand().data !== undefined, stand().error])
+  })
+  speicher.clear()
+  for (const [view, bleibt] of [['verpasst', true], ['news', true], ['entdecken', false]] as const) {
+    await starte(view, async (stand) => {
+      await bilderFertig()
+      await runde()
+      pruefe(`${view}${view === 'verpasst' ? ' ohne Favoriten' : ''}: ${bleibt ? 'bleibt stehen' : 'zeigt den Fehler (die Duelle hätten keine Bilder)'}`, stand().error !== undefined && (stand().data !== undefined) === bleibt, [stand().data !== undefined, stand().error])
+    })
+  }
+  kaputt = false
+  console.warn = warnung
+}
+
+console.log('\n„Verpasst?“')
+{
+  const voll = baueDataset(DATEIEN['titles-core.json'] as never, [], DATEIEN['events.json'] as never, META as never)
+  const zeige = (data: Dataset, favoriten: number[]) => renderToStaticMarkup(h(VerpasstView, { data, favorites: new Set(favoriten), oeffne() {} }))
+  const leer = renderToStaticMarkup(h(VerpasstLeer))
+  pruefe('ohne Favoriten: dasselbe HTML wie die volle Ansicht', leer === zeige(voll, []) && leer.includes('Markiere Titel mit dem Stern'), leer.slice(0, 200))
+  const ausschnitt = zeige(metaDataset(META as never), [900001])
+  pruefe('mit Favoriten und erst `meta.json`: Überschrift und Ladeplatz, kein „nichts verpasst“', ausschnitt.includes('Folge verpasst?') && ausschnitt.includes('data-ladeplatz') && !ausschnitt.includes('<p class="mt-6'), ausschnitt)
+  const liste = zeige(voll, [900001])
+  pruefe('mit dem vollen Datensatz: die Liste, kein Ladeplatz', liste.includes('Titel 900001') && !liste.includes('data-ladeplatz'))
+  pruefe('mit Favoriten ohne Verpasstes: der Satz wie bisher', zeige(voll, [900077]).includes('<p class="mt-6') && !zeige(voll, [900077]).includes('data-ladeplatz'))
+}
+
+console.log('\n„Entdecken“')
+{
+  const ausschnitt = { ...baueDataset(MOSAIK.map(titel) as never, [], [], META as never), teil: true as const }
+  const voll = baueDataset(DATEIEN['titles-core.json'] as never, [], [], META as never)
+  const bilder = () => dom.wurzel.finde((k) => k.tagName === 'IMG').map((b) => /\/(\d+)\.jpg/.exec(b.getAttribute('src') ?? '')?.[1] ?? '')
+  const knopf = () => dom.wurzel.finde((k) => k.tagName === 'BUTTON' && k.textContent.includes('Los')).at(0) as MiniKnoten | undefined
+  const zeichne = async (nachher: (wurzel: ReturnType<typeof createRoot>) => Promise<void>, data: Dataset) => {
+    gefragt = []
+    takte = []
+    const wurzel = createRoot(dom.wurzel as never)
+    await act(async () => wurzel.render(h(EmpfehlungView, { data })))
+    await nachher(wurzel)
+    await act(async () => wurzel.unmount())
+  }
+  await zeichne(async (wurzel) => {
+    const zuerst = knopf()
+    pruefe('die Einleitung steht vor dem Pool, nichts ist angefragt', zuerst !== undefined && gefragt.length === 0, [gefragt, dom.wurzel.textContent.slice(0, 80)])
+    pruefe('zuerst laden nur die zwei Cover, die am Handy ganz im Bild stehen', bilder().filter(Boolean).join() === `${MOSAIK[6]},${MOSAIK[7]}` && bilder().length === 24, bilder())
+    await bilderFertig()
+    await runde()
+    pruefe('danach kommt der Pool, der Titelbestand noch nicht', gefragt.join() === 'empfehlung.json', gefragt)
+    const alle = bilder()
+    await act(async () => wurzel.render(h(EmpfehlungView, { data: voll })))
+    await runde()
+    pruefe('mit dem vollen Datensatz kommt der Titelbestand; Knopf und Reihenfolge der Cover bleiben', gefragt.includes('titles.json') && knopf() === zuerst && bilder().join() === alle.join(), [gefragt, bilder().slice(0, 4), alle.slice(0, 4)])
+  }, ausschnitt)
+  /* Der Pool ist jetzt gemerkt: Der zweite Lauf hält ihn über den Plan zurück, bis der Test ihn auslöst. */
+  await zeichne(async () => {
+    await act(async () => klicke(dom.wurzel, knopf()!))
+    pruefe('„Los“ vor dem Pool: der Ladehinweis statt der Einleitung', knopf() === undefined && dom.wurzel.textContent.includes('werden vorbereitet'), dom.wurzel.textContent.slice(0, 80))
+    await bilderFertig()
+    await runde()
+    pruefe('… und das erste Duell beginnt, sobald er da ist', dom.wurzel.finde((k) => k.getAttribute('data-schritt') !== null).length === 1, dom.wurzel.textContent.slice(0, 80))
+  }, ausschnitt)
+  await zeichne(async () => {
+    await runde()
+    pruefe('aus dem vollen Datensatz wie bisher: die Einleitung ohne Umweg, alle Cover', knopf() !== undefined && bilder().length === 24, bilder().length)
+  }, voll)
+}
+
+console.log('\nPaket vorab')
+{
+  const Inhalt = ({ wort }: { wort: string }) => h('p', null, wort)
+  const bild = async (vorab: boolean) => {
+    const Teil = lazyMitRueckfall<{ wort: string }>(async () => ({ Inhalt }), (m) => m.Inhalt)
+    if (vorab) await Teil.vorab()
+    return renderToStaticMarkup(h(Suspense, { fallback: 'Platzhalter' }, h(Teil, { wort: 'da' })))
+  }
+  pruefe('vorab geladen: im ersten Bild steht der Inhalt', (await bild(true)) === '<p>da</p>', await bild(true))
+  pruefe('ohne `vorab`: zuerst der Platzhalter', (await bild(false)).includes('Platzhalter'), await bild(false))
+  const Kaputt = lazyMitRueckfall<object>(() => Promise.reject(new Error('fehlt')), () => Inhalt as never)
+  pruefe('ein Fehlschlag wirft nicht (der Rückfall zeigt sich beim Zeichnen)', (await Kaputt.vorab().then(() => 'gut', () => 'wirft')) === 'gut')
+}
+
+dom.entferne()
+if (verletzt) {
+  console.error(`\n${verletzt} Zusicherung(en) verletzt.`)
+  process.exit(1)
+}
+console.log('\ncheck-ansicht-start-anzeige: ok (Start, Fehler, „Verpasst?“, „Entdecken“, Paket vorab)')
+process.exit(0)

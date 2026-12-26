@@ -49,6 +49,7 @@ import { body, head } from './lib/termin-seite.ts'
 import { fuerBesucher } from '../shared/nur-deutsch.ts'
 import { schreibeAnsichtSeiten } from './lib/ansicht-seiten.ts'
 import { ladeTitelStartBauer, titelStartElement, titelStartMarke } from './lib/titel-start-seite.ts'
+import { ohneReiterListen } from '../tools/vite-vorladen.ts'
 
 const DIST = resolve(ROOT, 'dist')
 /** Kennung des Standard-Vorschaubilds zum gebauten Bestand — dieselbe Rechnung wie `build-og.ts`, damit Bild und `?v=` zusammenpassen. */
@@ -190,7 +191,8 @@ function leiteAlteAdressenUm(akVon: AkVon, kennungsZeilen: KennungsZeile[], rahm
 }
 
 /** Eine Seite je Titel: Hat er Termine, trägt sie den nächsten (sonst den letzten) samt der übrigen; sonst die schlichte Titelseite. */
-export function schreibeTitelSeiten(mitAk: { t: Title; ak: number; adresse: string }[], r: SeitenRahmen, umfeldRahmen: UmfeldRahmen): void {
+export function schreibeTitelSeiten(mitAk: { t: Title; ak: number; adresse: string }[], rahmen: SeitenRahmen, umfeldRahmen: UmfeldRahmen): void {
+  const r = { ...rahmen, before: ohneReiterListen(rahmen.before), after: ohneReiterListen(rahmen.after) }
   const grenzen = staffelListen(ladeStaffelGrenzen())
   const startdaten = ladeTitelStartBauer()
   for (const { t, ak, adresse } of mitAk) {

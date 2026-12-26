@@ -2,11 +2,13 @@
 /**
  * Prüft am gebauten `dist/`, dass die Datenadressen die Inhalts-Kennung der Datei tragen (`tools/daten-kennungen.ts`):
  * `meta.json` nennt `dateien`, die Vorlade-Links im HTML tragen genau diese Kennungen (meta und patchnotes: die Code-Version),
+ * jede Kopfdatei (`shared/start-koepfe.ts`) ist dabei, die vorgeladenen Pakete der Ansichten liegen im Bau,
  * und das Bündel kennt sie, aus denen `loadJson()` seine Adressen baut. `dateien` wird am ausgelieferten `dist/data` neu gerechnet.
  * Aufruf: node tools/daten-adressen-pruefen.mjs [--dist <ordner>]
  */
-import { readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
+import { START_KOEPFE } from '../shared/start-koepfe.ts'
 import { NACH_DEM_BAU_UMGESCHRIEBEN, dateiKennungen } from './daten-kennungen.ts'
 
 const arg = (name, vorgabe) => resolve(process.argv.includes(name) ? process.argv[process.argv.indexOf(name) + 1] : vorgabe)
@@ -32,7 +34,13 @@ for (const [, , datei, v] of vorgeladen) {
   if (v !== soll) fehler.push(`Vorladen ${datei}: ?v=${v}, erwartet ${soll}`)
 }
 const vorgeladeneDateien = vorgeladen.map((m) => m[2])
-for (const datei of ['meta.json', 'titles-core.json', 'releases.json', 'events.json']) if (!vorgeladeneDateien.includes(datei)) fehler.push(`Vorladen: ${datei} fehlt`)
+/* Fehlte eine Kopfdatei, startete ihre Ansicht still wieder aus den vollen Dateien. */
+for (const datei of ['meta.json', 'titles-core.json', 'releases.json', 'events.json', ...Object.values(START_KOEPFE).map((n) => `${n}.json`)]) if (!vorgeladeneDateien.includes(datei)) fehler.push(`Vorladen: ${datei} fehlt`)
+
+/** Die Paketliste des Vorlade-Skripts (`tools/vite-vorladen-pakete.ts`). */
+const pakete = [...new Set([...(/ pakete = (\[.*?\]), nimm = /.exec(html)?.[1] ?? '').matchAll(/"(\/[^"]+\.(?:js|css))"/g)].map((m) => m[1]))]
+if (pakete.length === 0) fehler.push('Vorladen: kein Paket einer Ansicht')
+for (const p of pakete) if (!existsSync(join(dist, p))) fehler.push(`Vorladen: Paket ${p} fehlt im Bau`)
 
 const buendel = readdirSync(join(dist, 'assets')).filter((n) => n.endsWith('.js')).map((n) => lies(join('assets', n))).join('\n')
 for (const [name, kennung] of eintraege) if (!buendel.includes(`"${name}":"${kennung}"`)) fehler.push(`Bündel kennt ${name}:${kennung} nicht`)
@@ -42,4 +50,4 @@ if (fehler.length) {
   console.error('✖ Daten-Adressen:', fehler.join('; '))
   process.exit(1)
 }
-console.log(`  ✓ Daten-Adressen: ${eintraege.length} Kennungen in meta.json, Vorladen und Bündel gleich (${vorgeladen.length} vorgeladene Links)`)
+console.log(`  ✓ Daten-Adressen: ${eintraege.length} Kennungen in meta.json, Vorladen und Bündel gleich (${vorgeladen.length} vorgeladene Links, ${pakete.length} Paketdateien)`)

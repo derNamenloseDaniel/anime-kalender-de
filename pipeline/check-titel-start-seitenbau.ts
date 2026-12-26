@@ -36,7 +36,7 @@ try {
   const seiten = [MIT, OHNE, ...COMIC].map((t) => ({ t, ak: t.id, adresse: t.slug }))
   schreibeTitelSeiten(
     seiten,
-    { before: '<html><head>', after: '<script>vorladen()</script></head><body><div id="root"></div></body></html>', rootTag: '<div id="root"></div>', today: '2026-12-25', synopses: { '900001': { satz: 'Handlung mit $& und Ende.' } } as never, jeTitel: new Map([[900001, [RELEASE]]]), standardKennung: 'k', masse: new Map() },
+    { before: '<html><head>', after: '<script>vorladen(); var koepfe = {"news":[]}, kopfBilder = {"news":[]}, pakete = [[["news"],["/assets/News.js"]]], nimm = voll</script></head><body><div id="root"></div></body></html>', rootTag: '<div id="root"></div>', today: '2026-12-25', synopses: { '900001': { satz: 'Handlung mit $& und Ende.' } } as never, jeTitel: new Map([[900001, [RELEASE]]]), standardKennung: 'k', masse: new Map() },
     { anime: [MIT, OHNE], cartoons: COMIC, adresseVon: new Map(seiten.map((s) => [s.t.id, s.adresse])), imVerzeichnis: new Set(seiten.map((s) => s.t.id)) },
   )
   const seite = (adresse: string) => readFileSync(join(wurzel, 'dist/t', adresse, 'index.html'), 'utf8')
@@ -49,6 +49,7 @@ try {
   pruefe('die Seite trägt genau, was der Bauer aus `dist/data/` schneidet; eine fremde Kennung ergibt nichts', JSON.stringify(ladeTitelStartBauer()(900002)) === JSON.stringify(daten('900002')) && ladeTitelStartBauer()(900099) === undefined)
   const html = seite('900001')
   pruefe('`$&` in Daten und Handlung bleibt Text', (mit.titles[0] as { titleEn?: string }).titleEn === 'Preis $& </script>' && html.includes('Handlung mit $&amp; und Ende.'), html.slice(html.indexOf('Handlung mit'), html.indexOf('Handlung mit') + 60))
+  pruefe('das Vorlade-Skript steht dort ohne die Listen der Reiter', html.includes('koepfe = {}, kopfBilder = {}, pakete = [], nimm = voll') && !html.includes('News.js'))
   pruefe('die Marke steht vor dem Vorlade-Skript, die Daten hinter der Wurzel', html.indexOf('window.__akTitelStart = 900001') < html.indexOf('vorladen()') && html.indexOf('window.__akTitelStart = 900001') > 0 && html.indexOf('id="ak-titel-start"') > html.indexOf('<div id="root">'))
 } finally {
   rmSync(wurzel, { recursive: true, force: true })

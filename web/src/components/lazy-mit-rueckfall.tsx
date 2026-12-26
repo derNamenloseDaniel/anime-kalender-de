@@ -1,4 +1,4 @@
-import { lazy, type ComponentType } from 'react'
+import { lazy, useState, type ComponentType } from 'react'
 
 /** Kleiner Rückfall, wenn ein Nachlade-Paket fehlt: Meldung und Neuladen, der Rest der Seite bleibt stehen. */
 export function LadeRueckfall() {
@@ -19,12 +19,23 @@ export function LadeRueckfall() {
 /**
  * `lazy` mit Rückfall: Nach `vite:preloadError` (preventDefault in `aktualisierung.ts`) löst `import()` mit `undefined` auf,
  * und ein alter Cache lässt es ablehnen; beides würde ohne Fehlergrenze den ganzen Baum abräumen.
+ *
+ * `vorab()` lädt das Paket ohne zu zeichnen. Ist es da, zeichnet die Ansicht in einem Zug: `lazy` zeigte auch dann zuerst den Platzhalter,
+ * und den lässt React mindestens 300 ms stehen.
  */
 export function lazyMitRueckfall<P extends object>(laden: () => Promise<unknown>, waehle: (modul: any) => ComponentType<P>) {
-  return lazy<ComponentType<P>>(() =>
+  let da: ComponentType<P> | undefined
+  const Nachgeladen = lazy<ComponentType<P>>(() =>
     laden().then(
       (m) => ({ default: m ? waehle(m) : (LadeRueckfall as ComponentType<P>) }),
       () => ({ default: LadeRueckfall as ComponentType<P> }),
     ),
   )
+  /** Einmal gewählt, bleibt es dabei: Ein Wechsel hängte die Ansicht neu ein. */
+  function Paket(props: P) {
+    const [Ansicht] = useState<ComponentType<P>>(() => da ?? Nachgeladen)
+    return <Ansicht {...props} />
+  }
+  Paket.vorab = (): Promise<void> => laden().then((m) => void (m && (da = waehle(m))), () => undefined) // der Fehlschlag zeigt sich beim Zeichnen (`LadeRueckfall`)
+  return Paket
 }

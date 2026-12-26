@@ -9,12 +9,12 @@ import { bewerteAnfragen } from '../tools/daten-adressen-bewerten.ts'
 const wurzel = mkdtempSync(join(tmpdir(), 'adressen-'))
 const daten = join(wurzel, 'daten')
 mkdirSync(join(daten, 'voices'), { recursive: true })
-for (const name of ['events.json', 'releases.json', 'titles-core.json', 'woche-kacheln.json', 'meta.json', 'patchnotes.json']) writeFileSync(join(daten, name), JSON.stringify(name))
+for (const name of ['events.json', 'releases.json', 'titles-core.json', 'woche-kacheln.json', 'news-kopf.json', 'entdecken-kopf.json', 'meta.json', 'patchnotes.json']) writeFileSync(join(daten, name), JSON.stringify(name))
 writeFileSync(join(daten, 'voices', '1.json'), '{}')
 
 const echt = dateiKennungen(daten, NACH_DEM_BAU_UMGESCHRIEBEN)
 const vorlade = (v: Record<string, string>) =>
-  `<script>var A = {"meta":"/data/meta.json?v=${v.meta}","titles-core":"/data/titles-core.json?v=${v.core}","releases":"/data/releases.json?v=${v.releases}","events":"/data/events.json?v=${v.events}"}</script>`
+  `<script>var A = {"meta":"/data/meta.json?v=${v.meta}","titles-core":"/data/titles-core.json?v=${v.core}","releases":"/data/releases.json?v=${v.releases}","events":"/data/events.json?v=${v.events}","news-kopf":"/data/news-kopf.json?v=${echt['news-kopf.json']}","entdecken-kopf":"/data/entdecken-kopf.json?v=${echt['entdecken-kopf.json']}"}, pakete = [[["news"],["/assets/index-x.js","/assets/news.css"]],[["abo"],["/assets/index-x.js"]]], nimm = voll</script>`
 
 interface Stand {
   dateien: Record<string, string>
@@ -37,6 +37,7 @@ function lauf(stand: Stand): { status: number | null; text: string } {
   writeFileSync(join(dist, 'version.json'), JSON.stringify({ v: 'v1' }))
   writeFileSync(join(dist, 'index.html'), stand.html)
   writeFileSync(join(dist, 'assets', 'index-x.js'), stand.buendel)
+  writeFileSync(join(dist, 'assets', 'news.css'), '')
   stand.nachBau?.(join(dist, 'data'))
   const r = spawnSync(process.execPath, ['tools/daten-adressen-pruefen.mjs', '--dist', dist], { encoding: 'utf8' })
   return { status: r.status, text: r.stdout + r.stderr }
@@ -51,6 +52,7 @@ const erwarte = (name: string, stand: Stand, status: number, teil: string) => {
 }
 
 erwarte('stimmiges dist', gut(), 0, `✓ Daten-Adressen: ${Object.keys(echt).length} Kennungen`)
+erwarte('die Ergebniszeile zählt Links und Paketdateien', gut(), 0, '(6 vorgeladene Links, 2 Paketdateien)')
 
 const ohneDateien = gut()
 ohneDateien.dateien = {}
@@ -100,12 +102,20 @@ const keinVorladen = gut()
 keinVorladen.html = '<html></html>'
 erwarte('kein Vorladen', keinVorladen, 1, 'lädt keine Startdaten vor')
 
-/* Jede der vier Startdateien einzeln: eine Auswahl, die eine davon verliert, bliebe sonst unbemerkt. */
-for (const [schluessel, datei] of [['meta', 'meta.json'], ['titles-core', 'titles-core.json'], ['releases', 'releases.json'], ['events', 'events.json']] as const) {
+/* Jede der sechs Startdateien einzeln: eine Auswahl, die eine davon verliert, bliebe sonst unbemerkt. */
+for (const [schluessel, datei] of [['meta', 'meta.json'], ['titles-core', 'titles-core.json'], ['releases', 'releases.json'], ['events', 'events.json'], ['news-kopf', 'news-kopf.json'], ['entdecken-kopf', 'entdecken-kopf.json']] as const) {
   const unvollstaendig = gut()
   unvollstaendig.html = unvollstaendig.html.replace(new RegExp(`"${schluessel}":"[^"]*",?`), '').replace(',}', '}')
   erwarte(`Vorladen ohne ${datei}`, unvollstaendig, 1, `Vorladen: ${datei} fehlt`)
 }
+
+const ohnePaket = gut()
+ohnePaket.html = ohnePaket.html.replace('/assets/news.css', '/assets/fort.css')
+erwarte('vorgeladenes Paket liegt nicht im Bau', ohnePaket, 1, 'Vorladen: Paket /assets/fort.css fehlt im Bau')
+
+const keinPaket = gut()
+keinPaket.html = keinPaket.html.replace(/pakete = .*?, nimm/, 'pakete = [], nimm')
+erwarte('kein Paket einer Ansicht im Vorladen', keinPaket, 1, 'Vorladen: kein Paket einer Ansicht')
 
 const ohnePatchnotes = gut()
 ohnePatchnotes.buendel = JSON.stringify({ ...echt, 'meta.json': 'v1' })
@@ -143,4 +153,4 @@ if (fehler.length) {
   console.error('✖ Daten-Adressen-Wächter:', fehler.join('\n  '))
   process.exit(1)
 }
-console.log('  ✓ Daten-Adressen-Wächter: besteht ein stimmiges dist/, scheitert mit Exit 1 an ' + (faelle - 1) + ' Brüchen (inkl. Laufzeitregeln)')
+console.log('  ✓ Daten-Adressen-Wächter: besteht ein stimmiges dist/, scheitert mit Exit 1 an ' + (faelle - 2) + ' Brüchen (inkl. Laufzeitregeln)')

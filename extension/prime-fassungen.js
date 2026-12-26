@@ -65,7 +65,7 @@
 
   /** Eigene Seite als Fassung: Kaufart aus den Zugängen und der Zugangsart, die `amazon.js` schon liest. */
   function eigene(eigen) {
-    const abos = Array.isArray(eigen.zugaenge) ? eigen.zugaenge : []
+    const abos = (Array.isArray(eigen.zugaenge) ? eigen.zugaenge : []).filter((a) => !/^freewithads$/i.test(a))
     const art = abos.some((a) => /^prime$/i.test(a))
       ? 'prime'
       : /^kauf/.test(text(eigen.art))

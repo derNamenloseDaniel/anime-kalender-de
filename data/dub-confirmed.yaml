@@ -44539,3 +44539,14 @@
   nurArtikel: true
   checkedAt: '2026-12-26'
   note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1088700/13-anime-filme-auf-joyn/ (2026-12-25): „»Digimon Adventure tri. Chapter 2 – Determination« Laufzeit: 88 Minuten Sprache: Deutsch Stream: Joyn“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
+
+# --- Das letzte Einhorn bei RTL+, 2026-12-26 (N106: Patch Note sagte Deutsch, das Panel „Sprache offen“) ---
+
+- anilistId: 5000004
+  title: "Das letzte Einhorn"
+  platform: rtlplus
+  url: https://plus.rtl.de/video-tv/filme/das-letzte-einhorn-1000024503
+  dub: true
+  nurArtikel: true
+  checkedAt: '2026-12-26'
+  note: "Anime2You streaming-guide-52-2026 (anime2you.de/news/1088208/): „24. Dezember: »Das letzte Einhorn« Laufzeit: 93 Minuten Sprache: Deutsch Stream: RTL+ (nach der TV-Ausstrahlung auf RTL ZWEI)“ Aussage des Artikels; Seite des Anbieters nicht geprüft."

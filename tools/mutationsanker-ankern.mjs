@@ -5,6 +5,7 @@
  * anderen Dateien bleiben; nicht gefundene und mehrdeutige Anker (auch ohne `zeile`, N-485) bleiben ebenfalls unberührt und kommen mit je einer Meldung zurück.
  * Beide Listenformate (Anker mit `datei`/`zeile` oben im Mutanten oder in `aenderungen`) liest dieselbe Objektsuche; auch neue Listen des Zweigs
  * werden nachgezogen (N-485: die Ist-Zeile ist immer die der Suche, ein Anker im Endstand bleibt unberührt).
+ * Mit Bezugsstand (N73, nur die Kommandozeile): ein Suchtext auf mehreren Zeilen folgt der Zeile, auf der er beim Eintragen in die Liste stand, auch wenn die alte `zeile` zufällig noch passt (tools/mutationsanker-bezug.mjs).
  * Mehrdeutiger Suchtext (mehrere Fundstellen), dessen `zeile` keine mehr trifft: gilt nur der einzige Treffer im Nachbarbereich (NACHBARBEREICH Zeilen) der alten `zeile` (N-766;
  * vorher der nächste, N-344, was bei kurzem oder doppeltem Text still auf die falsche Zeile rutschte); sonst (mehrere Treffer im Nachbarbereich) gilt der Treffer, bei dem der alte Abstand zu den eindeutig
  * verankerten Nachbarankern derselben Datei am besten erhalten bleibt (N-837, waehleNachAbstand); bei Gleichstand oder ohne Nachbarn keine Wahl: Meldung „mehrdeutig: <liste>#<name> Kandidaten Zeile a, b“, der Anker bleibt, Exit 1.
@@ -37,6 +38,38 @@ function stelleDesAnkers(quelle, a) {
   }
   // Fehler der Stelle (z. B. zwei Treffer auf der nächsten Zeile ohne nr) bleibt im Ergebnis stehen, `verrutscht` wird dann nie gelesen.
   return { ...findeStelle(quelle, { ...a, zeile: ist }), verrutscht: { ist } }
+}
+
+/**
+ * Stelle eines Ankers samt Bezugsstand (N73, `bezug(anker, quelle)` aus tools/mutationsanker-bezug.mjs): steht der Suchtext auf mehreren Zeilen, folgt der Anker
+ * der Zeile, auf der er zuletzt richtig stand, auch wenn die alte Nummer zufällig noch passt. Ist die Nachfolgezeile nicht eindeutig und die alte Nummer
+ * passte nur noch zufällig, bleibt er stehen und wird gemeldet (`unklar`); findet schon die übliche Suche die Stelle nicht, gilt deren Regel.
+ */
+function stelleMitBezug(quelle, a, bezug) {
+  const ueblich = stelleDesAnkers(quelle, a)
+  if (!bezug || a.zeile === undefined || a.suche === '@ENDE' || trefferZeilen(quelle, a).length < 2) return ueblich
+  const b = bezug(a, quelle)
+  if (!b || b.zeile === a.zeile) return ueblich
+  if (b.zeile !== undefined) return { ...findeStelle(quelle, { ...a, zeile: b.zeile }), verrutscht: { ist: b.zeile } }
+  return ueblich.fehler || ueblich.verrutscht ? ueblich : { fehler: 'unklar', unklar: b.unklar }
+}
+
+/** Ist `a` (ein JSON-Objekt aus der Liste) ein Anker? */
+const istAnker = (a) => typeof a.datei === 'string' && typeof a.suche === 'string' && typeof a.ersetze === 'string' && (a.zeile === undefined || Number.isInteger(a.zeile))
+
+/** Alle Anker der Listen, die einen Bezugsstand brauchen (Suchtext auf mehreren Zeilen), als [{ liste, a }]: tools/mutationsanker-bezug.mjs holt sie gesammelt. */
+export function mehrfachAnker(listen, lies, nurDatei = null, cwd = process.cwd()) {
+  const nurPfad = nurDatei === null ? null : normalisierePfad(nurDatei, cwd)
+  return listen.flatMap((liste) => {
+    const text = lies(liste)
+    if (text === null) return []
+    return objektSpannen(text).flatMap(([von, bis]) => {
+      const a = JSON.parse(text.slice(von, bis))
+      if (!istAnker(a) || a.zeile === undefined || a.suche === '@ENDE' || (nurPfad !== null && normalisierePfad(a.datei, cwd) !== nurPfad)) return []
+      const quelle = lies(a.datei)
+      return quelle !== null && trefferZeilen(quelle, a).length > 1 ? [{ liste, a }] : []
+    })
+  })
 }
 
 /**
@@ -73,7 +106,7 @@ function waehleNachNachbarn(e, eintraege, cwd, quelle) {
  * Verankert die Anker eines Listentexts neu. `lies(pfad)` liefert den Text der Quelldatei oder null; `nurDatei` (optional) beschränkt auf eine Zieldatei.
  * Rückgabe: { text, geaendert, fehler } mit geaendert = Zahl der Anker mit neuer `zeile` und fehler = eine Zeile je Anker, der nicht verankert werden konnte.
  */
-export function ankereListeText(listeText, lies, nurDatei = null, cwd = process.cwd()) {
+export function ankereListeText(listeText, lies, nurDatei = null, cwd = process.cwd(), bezug = null) {
   const nurPfad = nurDatei === null ? null : normalisierePfad(nurDatei, cwd)
   const fehler = []
   let geaendert = 0
@@ -84,19 +117,26 @@ export function ankereListeText(listeText, lies, nurDatei = null, cwd = process.
   for (const [i, [von, bis]] of spannen.entries()) {
     const stueck = listeText.slice(von, bis)
     const a = JSON.parse(stueck)
-    if (typeof a.datei !== 'string' || typeof a.suche !== 'string' || typeof a.ersetze !== 'string' || (a.zeile !== undefined && !Number.isInteger(a.zeile))) continue
+    if (!istAnker(a)) continue
     if (nurPfad !== null && normalisierePfad(a.datei, cwd) !== nurPfad) continue
     const quelle = lies(a.datei)
-    eintraege.push({ i, von, bis, stueck, a, stelle: quelle === null ? { fehler: 'Datei fehlt' } : stelleDesAnkers(quelle, a) })
+    eintraege.push({ i, von, bis, stueck, a, stelle: quelle === null ? { fehler: 'Datei fehlt' } : stelleMitBezug(quelle, a, bezug) })
+  }
+  const mutantName = (i) => {
+    const objekte = spannen.map(([v, b]) => JSON.parse(listeText.slice(v, b)))
+    return objekte[namensTraeger(spannen, objekte, i)]?.name ?? '?'
   }
   for (const e of eintraege) {
     const { i, von, bis, stueck, a } = e
     let stelle = e.stelle
+    if (stelle.unklar) {
+      const wohin = stelle.unklar.length ? `Kandidaten Zeile ${stelle.unklar.join(', ')}` : 'keine Nachfolgezeile'
+      fehler.push(`${MEHRDEUTIG}#${mutantName(i)} ${wohin} (${a.datei}, Anker „${a.suche.slice(0, 60)}“, alte zeile ${a.zeile} passt nur noch zufällig: die Zeile von damals ist geändert oder weg)`)
+      continue
+    }
     if (stelle.kandidaten) stelle = waehleNachNachbarn(e, eintraege, cwd, lies(a.datei)) ?? stelle
     if (stelle.kandidaten) {
-      const objekte = spannen.map(([v, b]) => JSON.parse(listeText.slice(v, b)))
-      const traeger = namensTraeger(spannen, objekte, i)
-      fehler.push(`${MEHRDEUTIG}#${traeger < 0 ? '?' : objekte[traeger].name} Kandidaten Zeile ${stelle.kandidaten.join(', ')} (${a.datei}, Anker „${a.suche.slice(0, 60)}“, alte zeile ${a.zeile})${stelle.gleichwertig ? `; Abstand zu den Nachbarankern gleich für Zeile ${stelle.gleichwertig.join(', ')}` : ''}`)
+      fehler.push(`${MEHRDEUTIG}#${mutantName(i)} Kandidaten Zeile ${stelle.kandidaten.join(', ')} (${a.datei}, Anker „${a.suche.slice(0, 60)}“, alte zeile ${a.zeile})${stelle.gleichwertig ? `; Abstand zu den Nachbarankern gleich für Zeile ${stelle.gleichwertig.join(', ')}` : ''}`)
       continue
     }
     if (stelle.fehler) {
@@ -112,14 +152,14 @@ export function ankereListeText(listeText, lies, nurDatei = null, cwd = process.
 }
 
 /** Alle Listen außer `ausgelassen` (neue Listen des Zweigs): geänderte schreibt `schreibe(liste, text)`. Rückgabe: { geaendert, fehler (Zeilen mit Listenname), namenMit, namenOhne (Namen mit `datei:zeile`, N-525: ziehNamenNach) }. */
-export function ankereAlle(listen, lies, schreibe, ausgelassen = new Set(), nurDatei = null) {
+export function ankereAlle(listen, lies, schreibe, ausgelassen = new Set(), nurDatei = null, bezug = null) {
   let geaendert = 0, namenMit = 0, namenOhne = 0
   const fehler = []
   for (const name of listen) {
     if (ausgelassen.has(name)) continue
     const text = lies(name)
     if (text === null) continue
-    const r = ankereListeText(text, lies, nurDatei)
+    const r = ankereListeText(text, lies, nurDatei, process.cwd(), bezug && ((a, quelle) => bezug(name, a, quelle)))
     const n = ziehNamenNach(text, r.text)
     geaendert += r.geaendert
     namenMit += n.namenMit

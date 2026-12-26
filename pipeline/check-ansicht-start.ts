@@ -13,6 +13,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import vm from 'node:vm'
 import type { EmpfehlungsDatei } from '../shared/empfehlung-pool.ts'
+import { kinoFilmeAus } from '../shared/kino-filme.ts'
 import { baueSaisonKopf } from '../shared/saison-kopf.ts'
 import { baueEntdeckenKopf, baueNewsKopf } from '../shared/start-koepfe.ts'
 import type { Release, Title } from '../shared/types.ts'
@@ -67,6 +68,18 @@ console.log('\nSchnitt: News')
   pruefe('Meldungen zu ausgeblendeten Titeln (Ecchi) fehlen, alle anderen stehen da', gleich(sichtbar, [900007, 900098]) && gleich(sichtbar, ohneAusgeblendete(NEWS, voll.titleById).map((n) => n.titelId)), sichtbar)
   pruefe('mit: Kinotitel und gemeldete Ecchi-Titel, ohne: alles Übrige', gleich(newsKopf.titles.map((t) => t.id), [900002, 900005, 900001, 900003, 900004]), newsKopf.titles.map((t) => t.id))
   pruefe('nur Kino-Releases', newsKopf.releases.length === 5 && newsKopf.releases.every((r) => r.platform === 'kino'))
+}
+
+console.log('\nAuswahl der Kinofilme (`shared/kino-filme.ts`)')
+{
+  const filme = (...r: Release[]) => kinoFilmeAus(r, HEUTE).map((f) => `${f.titelId} ${f.start}${f.bis ? ` bis ${f.bis}` : ''}`)
+  const k = (id: number, tag: string, cinemaUntil?: string) => release(id, 'kino', tag, { cinemaUntil })
+  pruefe('28 Tage nach dem Start noch dabei, am 29. nicht mehr', gleich(filme(k(1, '2026-11-28'), k(2, '2026-11-27')), ['1 2026-11-28']), filme(k(1, '2026-11-28'), k(2, '2026-11-27')))
+  pruefe('ein belegter letzter Spieltag geht vor: heute noch dabei, gestern vorbei', gleich(filme(k(1, '2026-01-01', HEUTE), k(2, '2026-12-20', '2026-12-25')), [`1 2026-01-01 bis ${HEUTE}`]))
+  pruefe('laufende zuerst, der jüngste vorn; dann kommende, der nächste vorn; ein Start heute zählt als kommend', gleich(filme(k(5, '2027-02-01'), k(1, '2026-12-05'), k(4, HEUTE), k(2, '2026-12-20'), k(6, '2027-01-02')), ['2 2026-12-20', '1 2026-12-05', `4 ${HEUTE}`, '6 2027-01-02', '5 2027-02-01']))
+  pruefe('mehrere Termine: der laufende vor dem kommenden, gleich in welcher Reihenfolge', gleich(filme(k(1, '2027-01-09'), k(1, '2026-12-20')), ['1 2026-12-20']) && gleich(filme(k(1, '2026-12-20'), k(1, '2027-01-09')), ['1 2026-12-20']))
+  pruefe('zwei laufende: der jüngere; zwei kommende: der nähere', gleich(filme(k(1, '2026-12-05'), k(1, '2026-12-20'), k(1, '2026-12-10')), ['1 2026-12-20']) && gleich(filme(k(1, '2027-02-01'), k(1, '2027-01-09'), k(1, '2027-01-20')), ['1 2027-01-09']))
+  pruefe('ohne Datum und außerhalb des Kinos: nichts', filme(release(1, 'netflix', '2026-12-20'), { ...k(2, HEUTE), schedule: undefined } as never).length === 0)
 }
 
 /* 48 Einstiege, jeder zweite kommt ins Mosaik (24); der erste ist Ecchi und zählt nicht mit. */

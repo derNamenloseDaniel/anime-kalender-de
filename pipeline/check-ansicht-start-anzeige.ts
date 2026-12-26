@@ -13,6 +13,7 @@ import { createRoot } from 'react-dom/client'
 import { renderToStaticMarkup } from 'react-dom/server'
 import type { Dataset } from '../web/src/lib/data.ts'
 import { festeUhr } from '../tools/feste-uhr.ts'
+import { kopfAnsichtBilder } from '../tools/vite-vorladen-bilder.ts'
 import { attrappeUhr, ignoriereCss, installiereMiniDom, klicke, type MiniKnoten } from '../tools/mini-dom.ts'
 
 let verletzt = 0
@@ -56,6 +57,7 @@ let kaputt = false
 Object.assign(globalThis, {
   localStorage: lager,
   sessionStorage: lager,
+  location: { hash: '', pathname: '/', search: '', href: 'https://anime-kalender.de/' },
   fetch: async (adresse: string) => {
     const name = String(adresse).split('/').pop()!.split('?')[0]!
     gefragt.push(name)
@@ -65,14 +67,14 @@ Object.assign(globalThis, {
 })
 /** Die Takte von `planeNachladen`; der Test löst sie von Hand aus. */
 let takte: (() => void)[] = []
-const dom = installiereMiniDom({ ...attrappeUhr(), matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }), localStorage: lager, setInterval: (f: () => void) => takte.push(f), clearInterval: (n: number) => void (takte[n - 1] = () => {}), requestIdleCallback: (f: () => void) => void f(), cancelIdleCallback() {}, location: { hash: '', pathname: '/' }, dispatchEvent: () => true } as never, () => ({ decode: () => Promise.resolve() }))
+const dom = installiereMiniDom({ ...attrappeUhr(), matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }), localStorage: lager, setInterval: (f: () => void) => takte.push(f), clearInterval: (n: number) => void (takte[n - 1] = () => {}), requestIdleCallback: (f: () => void) => void f(), cancelIdleCallback() {}, location: { hash: '', pathname: '/', href: 'https://anime-kalender.de/' }, dispatchEvent: () => true } as never, () => ({ decode: () => Promise.resolve() }))
 Object.assign(document, { querySelectorAll: () => [{ complete: true, getBoundingClientRect: () => ({ top: 0, bottom: 10 }) }] })
 Object.assign(window, { innerHeight: 800 })
 Object.assign(globalThis, { setInterval: (f: () => void) => takte.push(f), clearInterval: (n: number) => void (takte[n - 1] = () => {}) })
 Object.assign(Object.getPrototypeOf(dom.wurzel), { querySelectorAll: () => [] })
 
 const { useStartdaten } = await import('../web/src/lib/start-daten.ts')
-const { paketVorab } = await import('../web/src/components/SeitenAnsichtLazy.tsx')
+const { paketVorab, SeitenAnsichtLazy } = await import('../web/src/components/SeitenAnsichtLazy.tsx')
 const { lazyMitRueckfall } = await import('../web/src/components/lazy-mit-rueckfall.tsx')
 const { VerpasstView } = await import('../web/src/components/verpasst/VerpasstView.tsx')
 const { VerpasstLeer } = await import('../web/src/components/verpasst/VerpasstLeer.tsx')
@@ -175,6 +177,9 @@ console.log('\n„Entdecken“')
     await runde()
     pruefe('danach kommt der Pool, der Titelbestand noch nicht', gefragt.join() === 'empfehlung.json', gefragt)
     const alle = bilder()
+    const vorgeladen = kopfAnsichtBilder({ entdecken: { titles: ausschnitt.titles, releases: [] } }, HEUTE).entdecken!.map(([, b]) => `${b.src} ${b.srcSet} ${b.sizes}`)
+    const imMosaik = dom.wurzel.finde((k) => k.tagName === 'IMG' && k.getAttribute('data-kachel-bild') !== null).map((b) => `${b.getAttribute('src')} ${b.getAttribute('srcSet') ?? b.getAttribute('srcset')} ${b.getAttribute('sizes')}`)
+    pruefe('die beiden sind genau die vorgeladenen Bilder', vorgeladen.length === 2 && vorgeladen.join() === imMosaik.join(), [vorgeladen, imMosaik])
     await act(async () => wurzel.render(h(EmpfehlungView, { data: voll })))
     await runde()
     pruefe('mit dem vollen Datensatz kommt der Titelbestand; Knopf und Reihenfolge der Cover bleiben', gefragt.includes('titles.json') && knopf() === zuerst && bilder().join() === alle.join(), [gefragt, bilder().slice(0, 4), alle.slice(0, 4)])
@@ -191,6 +196,24 @@ console.log('\n„Entdecken“')
     await runde()
     pruefe('aus dem vollen Datensatz wie bisher: die Einleitung ohne Umweg, alle Cover', knopf() !== undefined && bilder().length === 24, bilder().length)
   }, voll)
+}
+
+console.log('\nWelches Paket zu welcher Adresse gehört')
+{
+  const voll = baueDataset([titel(900001)] as never, [{ slug: 'k', titleId: 900001, name: 'x', platform: 'kino', releaseType: 'movie', sources: [], schedule: { firstEpisodeDate: '2026-12-20' } }] as never, [], META as never)
+  const zeige = (view: string, favoriten: number[] = []) => renderToStaticMarkup(h(SeitenAnsichtLazy, { route: { view, date: HEUTE } as never, ersetze() {}, data: voll, favorites: new Set(favoriten), oeffne() {} }))
+  const soll: [string, string][] = [['news', 'data-kino'], ['saison', 'id="saison-titel"'], ['verpasst', 'Markiere Titel mit dem Stern'], ['entdecken', 'class="empf '], ['abo', 'Kalender'], ['quellen', 'Quellen'], ['impressum', 'Impressum'], ['datenschutz', 'Datenschutz']]
+  for (const [view, text] of soll) pruefe(`${view}: die Ansicht steht im ersten Bild`, zeige(view).includes(text) && !zeige(view).includes('data-ladeplatz=""><p'), zeige(view).slice(0, 160))
+  pruefe('jede Adresse zeigt nur ihre Ansicht', new Set(soll.map(([v]) => zeige(v))).size === soll.length)
+  pruefe('Kalender und Datenbank zeichnet die App selbst', ['woche', 'monat', 'datenbank'].every((v) => zeige(v) === ''))
+  speicher.set('favorites', '[900001]')
+  await paketVorab('verpasst')
+  speicher.clear()
+  pruefe('„Verpasst?“ mit Favoriten: die volle Ansicht', !zeige('verpasst', [900001]).includes('Markiere Titel') && zeige('verpasst', [900001]).includes('Folge verpasst?'))
+  /* Das Bild im Karussell ist genau das vorgeladene (`kopfAnsichtBilder`), sonst lädt es der Browser zweimal. */
+  const vorgeladen = kopfAnsichtBilder({ news: { titles: voll.titles, releases: voll.releases } }, HEUTE).news![0]![1]
+  const karte = zeige('news')
+  pruefe('News: src, srcset und sizes der Karte sind die des vorgeladenen Bilds', karte.includes(`src="${vorgeladen.src}"`) && karte.includes(`srcSet="${vorgeladen.srcSet}"`) && karte.includes(`sizes="${vorgeladen.sizes}"`), vorgeladen)
 }
 
 console.log('\nPaket vorab')

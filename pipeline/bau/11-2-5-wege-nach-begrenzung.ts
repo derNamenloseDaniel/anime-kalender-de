@@ -2,8 +2,8 @@ import { jwBefund } from './11-2-10-jw-fremde-folgen.ts'
 import { type IstTot } from '../lib/adresse-tot.ts'
 import { log } from '../lib/util.ts'
 import { type Title } from '../../shared/types.ts'
-import { rueckfallGrund, staffelFuehrt, type Staffel } from '../lib/jw-staffel-des-titels.ts'
-import { reihenVon, waehleStaffelnImBau } from './11-2-9-folgenlage.ts'
+import { fremdeAmazonSeite, rueckfallGrund, staffelFuehrt, type Staffel } from '../lib/jw-staffel-des-titels.ts'
+import { eigeneStaffelnFuerSeite, reihenVon, waehleStaffelnImBau, type Reihen } from './11-2-9-folgenlage.ts'
 import { ergaenzeWegeOhneWeg, type JwAngebot, type JwEintrag } from './11-2-2-wege-ohne-weg.ts'
 import { crKatalogNeinAusDateien } from '../lib/cr-katalog-nein.ts'
 import { folgestaffelBilanz, folgestaffelZeile, mitFolgestaffelEintraegen, neueFolgestaffelIds, wegeZahlen } from './11-2-6-folgestaffel-eintraege.ts'
@@ -55,12 +55,13 @@ export function ergaenzeWegeNachBegrenzung({ titles, hatteStream, tmdbMehrdeutig
 export function mitStaffelTreffer(jw: Record<string, JwEintrag>, titles: ReadonlyMap<number, Title>, verworfen?: StaffelVerworfen, nurFolgenbereich = false): Record<string, JwEintrag> {
   const out: Record<string, JwEintrag> = {}
   const reihen = reihenVon(titles)
-  for (const [id, e] of Object.entries(jw)) {
-    if ((e.staffeln ?? []).length < 2) {
-      out[id] = e
+  for (const [id, roh] of Object.entries(jw)) {
+    if ((roh.staffeln ?? []).length < 2) {
+      out[id] = roh
       continue
     }
     const titel = titles.get(Number(id))
+    const e = ohneFremdeSeiten(id, roh, titel, reihen, verworfen)
     const { alle, moegliche, bestimmt, folgestaffel, lage } = waehleStaffelnImBau(e, titel, reihen)
     /* Die späteren Runden (Abo, Kauf, Verlinkung) ändern nur, wo der Folgenbereich die Staffel bestimmt: Eine Serienseite trägt oft alle Staffeln, ein Weg, den die erste Runde nach Nummer verwirft, bleibt dort, was er war. */
     if (nurFolgenbereich && !lage) {
@@ -89,13 +90,29 @@ export function mitStaffelTreffer(jw: Record<string, JwEintrag>, titles: Readonl
   return out
 }
 
+/** Amazon-Angebote ohne die Seiten anderer Staffeln (`fremdeAmazonSeite`); das gilt in jeder Runde, auch wo die Staffel sonst offen bleibt. */
+function ohneFremdeSeiten(id: string, e: JwEintrag, titel: Title | undefined, reihen: Reihen, verworfen?: StaffelVerworfen): JwEintrag {
+  if (!titel || !e.angebote?.length) return e
+  const eigene = eigeneStaffelnFuerSeite(e, titel, reihen)
+  const angebote = e.angebote.filter((a) => !fremdeAmazonSeite(e, a.url, eigene))
+  if (angebote.length === e.angebote.length) return e
+  if (verworfen) (verworfen.seiten ??= new Set()).add(id)
+  return { ...e, angebote }
+}
+
+/** Die Baulog-Zeile zu den Amazon-Seiten anderer Staffeln. */
+export function staffelSeitenZeile(phase: string, v: StaffelVerworfen): string {
+  const ids = [...(v.seiten ?? [])].sort((a, b) => Number(a) - Number(b))
+  return `Amazon-Seite einer anderen Staffel (${phase}): ${ids.length} Titel ohne dieses Angebot${ids.length ? `: ${ids.join(', ')}` : ''}`
+}
+
 /** Eine Folgestaffel (Nummer über 1) ohne bestimmte JustWatch-Staffel bei mehreren möglichen: Sie behält alle Staffeln, und der Bau meldet sie als „nicht eindeutig“. */
 export function istOffenerRueckfall(bestimmt: boolean, alle: Staffel[], nummer: number | undefined): boolean {
   return !bestimmt && alle.length > 1 && (nummer ?? 0) > 1
 }
 
 /** Zählt, was `mitStaffelTreffer` wegen der Staffel nicht übernimmt (Angebote, Kauf und Leihe einer Folgestaffel, Titel dazu), damit der Bau es meldet statt still zu verwerfen. */
-export type StaffelVerworfen = { angebote: number; titel: Set<string>; kauf?: number; offen?: Set<string>; pruefen?: Map<string, string> }
+export type StaffelVerworfen = { angebote: number; titel: Set<string>; kauf?: number; offen?: Set<string>; pruefen?: Map<string, string>; seiten?: Set<string> }
 
 /** Die Prüfliste zu den offenen Folgestaffeln (Kennung und Grund, `rueckfallGrund`), damit ein Handbeleg sie entscheiden kann; keine Datenänderung. */
 export function staffelPruefZeile(phase: string, v: StaffelVerworfen): string {

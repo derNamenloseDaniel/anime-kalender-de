@@ -196,37 +196,9 @@
   "aenderungen": [
    {
     "datei": "tools/patchnotes-vorrat-alter.mjs",
-    "zeile": 17,
+    "zeile": 18,
     "suche": "heute, maxTage = VORRAT_MAX_TAGE",
     "ersetze": "heute"
-   }
-  ]
- },
- {
-  "name": "patchnotes-stempel-alter.mjs: ENTWURF_MAX_TAGE nicht mehr exportiert",
-  "tests": [
-   "node tools/typdateien-gleich-exporte.test.mjs"
-  ],
-  "aenderungen": [
-   {
-    "datei": "tools/patchnotes-stempel-alter.mjs",
-    "zeile": 8,
-    "suche": "export const ENTWURF_MAX_TAGE",
-    "ersetze": "const ENTWURF_MAX_TAGE"
-   }
-  ]
- },
- {
-  "name": "patchnotes-stempel-alter.d.mts: heuteBerlin ohne Parameter",
-  "tests": [
-   "node tools/typdateien-gleich-exporte.test.mjs"
-  ],
-  "aenderungen": [
-   {
-    "datei": "tools/patchnotes-stempel-alter.d.mts",
-    "zeile": 2,
-    "suche": "heuteBerlin(jetzt?: Date)",
-    "ersetze": "heuteBerlin()"
    }
   ]
  },

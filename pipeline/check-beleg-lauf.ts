@@ -76,6 +76,9 @@ pruefe('Fehlschlag: die Adresse mit Fehler steht nicht im Gedächtnis, die ander
 pruefe('Fehlschlag: sie bekommt eine Marke mit dem Tag, die gelesenen nicht', b.fehlschlaege[A2Y1]?.am === HEUTE && !b.fehlschlaege[A2Y2] && !b.fehlschlaege[CR])
 pruefe('Fehlschlag: gespeichert wird trotzdem, gezählt nur, was gelesen ist', b.spur.gespeichert.length === 1 && b.spur.gespeichert[0]!.gelesen === 2)
 
+const n = await lauf(['https://www.joyn.de/serien/x', 'https://www.amazon.de/dp/B0TEST', A2Y1], { limit: 1 })
+pruefe('Nie abrufen: Joyn und Amazon werden nicht gelesen, bekommen keine Fehlschlag-Marke und belegen keinen Platz im Limit', n.spur.seiten.join() === `andere:${A2Y1}` && Object.keys(n.fehlschlaege).length === 0, n.spur.seiten.join())
+
 const c = await lauf([A2Y1, A2Y2, CR], { limit: 1 })
 pruefe('Obergrenze: höchstens so viele Adressen wie das Limit', c.spur.seiten.length === 1 && c.spur.gespeichert[0]!.gelesen === 1)
 
@@ -208,10 +211,10 @@ pruefe('Seitentitel: dieselbe Seite mit dem richtigen Titel behält ihren Ersche
 const dG3: BelegGedaechtnis = {}
 await lauf([GODS], { gedaechtnis: dG3, gruppen: new Map(), gelesen: godsLesen(EBOOK) })
 pruefe('Seitentitel: ohne bekannte Namen gibt es nichts zu vergleichen, die Seite gilt', letzteAusgabe(dG3, GODS) === '2027-03-05')
-const JOYN = 'https://www.joyn.de/serien/gods-games'
+const DISNEY = 'https://www.disneyplus.com/de-de/browse/entity-gods-games'
 const dG4: BelegGedaechtnis = {}
-await lauf([JOYN], { gedaechtnis: dG4, gruppen: new Map([[JOYN, gods.get(GODS)!]]), gelesen: godsLesen(EBOOK) })
-pruefe('Seitentitel: nur aniSearch-Produktseiten werden verglichen, eine andere Adresse behält ihren Tag', letzteAusgabe(dG4, JOYN) === '2027-03-05')
+await lauf([DISNEY], { gedaechtnis: dG4, gruppen: new Map([[DISNEY, gods.get(GODS)!]]), gelesen: godsLesen(EBOOK) })
+pruefe('Seitentitel: nur aniSearch-Produktseiten werden verglichen, eine andere Adresse behält ihren Tag', letzteAusgabe(dG4, DISNEY) === '2027-03-05')
 /* Kreislauf: die am 07.11. gespeicherte Lesung (gleicher Text, fremder Tag) wird beim nächsten Lesen geheilt und gespeichert, obwohl keine neue Lesung entsteht. */
 const dG5: BelegGedaechtnis = { [GODS]: { zuletzt: '2026-10-01', lesungen: [{ am: '2026-10-01', hash: textHash(EBOOK), hf: 2, ausgabe: '2027-03-05', bild: 'alt.webp', text: 'alt.txt.gz', qs: 'ok', bildfassung: 3, markierung: M }] } }
 const log5 = await ausgabe(() => lauf([GODS], { gedaechtnis: dG5, gruppen: gods, gelesen: godsLesen(EBOOK) }))

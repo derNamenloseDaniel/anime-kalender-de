@@ -1,5 +1,5 @@
 /**
- * Zusicherung: Der echte Seitenbau (`build-share-pages.ts`) schreibt die Weiterleitungen alter Adressen (N59, 25.12.2026). Läuft als Prozess gegen eine Wegwerf-Wurzel (`AK_ROOT`) mit festen Daten. Aufruf: `npx tsx pipeline/check-seiten-umleitungen-lauf.ts`
+ * Zusicherung: Der echte Seitenbau (`build-share-pages.ts`) schreibt die Weiterleitungen alter Adressen (N59, 25.12.2026). Dazu die Handlung auf den Titelseiten, auch die der Cartoons aus `synopses/c<n>.json` (26.12.2026). Läuft als Prozess gegen eine Wegwerf-Wurzel (`AK_ROOT`) mit festen Daten. Aufruf: `npx tsx pipeline/check-seiten-umleitungen-lauf.ts`
  */
 import { spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
@@ -35,7 +35,10 @@ try {
   const titles = [titel(101, 'Eins'), titel(102, 'Zwei')]
   schreibe('public/data/titles.json', titles)
   schreibe('public/data/titles-core.json', titles)
-  schreibe('public/data/cartoons.json', [titel(-900009, 'Cartoon mit Termin', { slug: 'mit-termin-900009', westlich: true })])
+  schreibe('public/data/cartoons.json', [titel(-900009, 'Cartoon mit Termin', { slug: 'mit-termin-900009', westlich: true }), titel(-900010, 'Cartoon Alt', { slug: 'alt-900010', westlich: true, synopsis: 'Handlung am Titel.' })])
+  /* 900009 % 32 = 9, 101 % 32 = 5 */
+  schreibe('public/data/synopses/c9.json', { '-900009': { de: 'Handlung aus der Cartoon-Gruppe.' } })
+  schreibe('public/data/synopses/5.json', { 101: { de: 'Handlung des Anime.' } })
   schreibe('public/data/releases.json', [release])
   schreibe('public/data/meta.json', { belegtCount: 1, platforms: ['netflix', 'unbekannt'] })
 
@@ -55,6 +58,11 @@ try {
     ['früher veröffentlichte Schreibweise', 'al-er-name-900001', 't/1/'],
     ['Cartoon mit Termin', '-900009', 't/mit-termin-900009/'],
   ]) pruefe(`${name}: /t/${von}/ → ${soll}`, ziel(von!) === soll, ziel(von!))
+  for (const [name, seite, text] of [
+    ['Anime aus seiner Gruppe', '1', 'Handlung des Anime.'],
+    ['Cartoon aus seiner Gruppe', 'mit-termin-900009', 'Handlung aus der Cartoon-Gruppe.'],
+    ['Cartoon, dessen Text noch am Titel steht', 'alt-900010', 'Handlung am Titel.'],
+  ]) pruefe(`Titelseite mit Handlung: ${name}`, readFileSync(join(kulisse, 'dist/t', seite!, 'index.html'), 'utf8').includes(`>${text}</p>`))
   /* Ohne Umzugsdateien, Rohdaten und meta.json (ein frischer Bestand) baut die Seite trotzdem. */
   for (const [name, fehlend] of [
     ['Rohdaten, frühere Adressen und meta.json', ['data/cartoons.json', 'data/cartoon-alte-adressen.json', 'public/data/meta.json']],

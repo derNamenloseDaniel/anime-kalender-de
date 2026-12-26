@@ -71032,12 +71032,12 @@
   "primevideo:B0HG9LF2QH": {
     "titel": 212799,
     "grund": "einziger-kandidat",
-    "gesehen": "2026-12-24T01:58:56Z"
+    "gesehen": "2026-12-25T23:39:35Z"
   },
   "primevideo:B0HFPLQ6LS": {
     "titel": 212799,
     "grund": "einziger-kandidat",
-    "gesehen": "2026-12-24T01:58:56Z"
+    "gesehen": "2026-12-25T23:39:35Z"
   },
   "primevideo:B0FXRMMRPW": {
     "titel": 235,
@@ -93435,12 +93435,12 @@
   "primevideo:B0HGWGG2XV": {
     "titel": 212799,
     "grund": "einziger-kandidat",
-    "gesehen": "2026-12-24T01:58:56Z"
+    "gesehen": "2026-12-25T23:39:35Z"
   },
   "primevideo:B0HH6FMMHP": {
     "titel": 212799,
     "grund": "einziger-kandidat",
-    "gesehen": "2026-12-24T01:58:56Z"
+    "gesehen": "2026-12-25T23:39:35Z"
   },
   "primevideo:B0CPPJP4HX": {
     "titel": 21236,
@@ -110214,37 +110214,37 @@
   "primevideo:B0HGLHR2BX": {
     "titel": 212799,
     "grund": "einziger-kandidat",
-    "gesehen": "2026-12-24T01:58:56Z"
+    "gesehen": "2026-12-25T23:39:35Z"
   },
   "primevideo:B0HGFGKBVR": {
     "titel": 212799,
     "grund": "einziger-kandidat",
-    "gesehen": "2026-12-24T01:58:56Z"
+    "gesehen": "2026-12-25T23:39:35Z"
   },
   "primevideo:B0HGQRG39R": {
     "titel": 212799,
     "grund": "einziger-kandidat",
-    "gesehen": "2026-12-24T01:58:56Z"
+    "gesehen": "2026-12-25T23:39:35Z"
   },
   "primevideo:B0HGPHLNVT": {
     "titel": 212799,
     "grund": "einziger-kandidat",
-    "gesehen": "2026-12-24T01:58:56Z"
+    "gesehen": "2026-12-25T23:39:35Z"
   },
   "primevideo:B0HFJJGK65": {
     "titel": 212799,
     "grund": "einziger-kandidat",
-    "gesehen": "2026-12-24T01:58:56Z"
+    "gesehen": "2026-12-25T23:39:35Z"
   },
   "primevideo:B0HCSQ7XR5": {
     "titel": 212799,
     "grund": "einziger-kandidat",
-    "gesehen": "2026-12-24T01:58:56Z"
+    "gesehen": "2026-12-25T23:39:35Z"
   },
   "primevideo:B0HG7RGGG5": {
     "titel": 212799,
     "grund": "einziger-kandidat",
-    "gesehen": "2026-12-24T01:58:56Z"
+    "gesehen": "2026-12-25T23:39:35Z"
   },
   "primevideo:B0DM48W1K2": {
     "titel": 20677,
@@ -110397,12 +110397,8 @@
     "gesehen": "2026-12-24T01:59:09Z"
   },
   "primevideo:B0HRVLBK2W": {
-    "grund": "offen",
-    "kandidaten": [
-      134,
-      3231,
-      4765
-    ],
+    "titel": 134,
+    "grund": "einziger-kandidat",
     "gesehen": "2026-12-24T01:59:14Z"
   },
   "primevideo:B0HRQJ5KSF": {
@@ -112457,6 +112453,128 @@
     "folge": 52,
     "grund": "titel",
     "gesehen": "2026-12-25T17:45:20Z"
+  },
+  "primevideo:B0FWJVGQ48": {
+    "titel": 20763,
+    "grund": "einziger-kandidat",
+    "gesehen": "2026-12-25T23:39:52Z"
+  },
+  "primevideo:B0CM4T9TBZ": {
+    "titel": 14175,
+    "grund": "einziger-kandidat",
+    "gesehen": "2026-12-25T23:39:56Z"
+  },
+  "primevideo:B0HQ9Z8V5K": {
+    "grund": "ohne-kandidat",
+    "gesehen": "2026-12-25T23:40:06Z"
+  },
+  "primevideo:B0HQ5KRNHX": {
+    "grund": "ohne-kandidat",
+    "gesehen": "2026-12-25T23:40:06Z"
+  },
+  "primevideo:B0HP8J7GJF": {
+    "grund": "ohne-kandidat",
+    "gesehen": "2026-12-25T23:40:06Z"
+  },
+  "primevideo:B0HNGCVB8P": {
+    "grund": "ohne-kandidat",
+    "gesehen": "2026-12-25T23:40:06Z"
+  },
+  "primevideo:B0HLSJD24Q": {
+    "grund": "ohne-kandidat",
+    "gesehen": "2026-12-25T23:40:07Z"
+  },
+  "primevideo:B0HKY1RRJ3": {
+    "grund": "ohne-kandidat",
+    "gesehen": "2026-12-25T23:40:07Z"
+  },
+  "primevideo:B0HRRGLHMD": {
+    "grund": "ohne-kandidat",
+    "gesehen": "2026-12-25T23:40:07Z"
+  },
+  "primevideo:B0HLMV8QF7": {
+    "grund": "ohne-kandidat",
+    "gesehen": "2026-12-25T23:40:07Z"
+  },
+  "primevideo:B0HH3GMHHZ": {
+    "grund": "ohne-kandidat",
+    "gesehen": "2026-12-25T23:40:07Z"
+  },
+  "primevideo:B0HNPM7D9Q": {
+    "grund": "ohne-kandidat",
+    "gesehen": "2026-12-25T23:40:07Z"
+  },
+  "primevideo:B0HQPDKKJ5": {
+    "grund": "ohne-kandidat",
+    "gesehen": "2026-12-25T23:40:07Z"
+  },
+  "primevideo:B0HKDKQG3G": {
+    "grund": "ohne-kandidat",
+    "gesehen": "2026-12-25T23:40:07Z"
+  },
+  "primevideo:B0HGPMFPCM": {
+    "grund": "ohne-kandidat",
+    "gesehen": "2026-12-25T23:40:11Z"
+  },
+  "primevideo:B0HRNF6WKN": {
+    "grund": "ohne-kandidat",
+    "gesehen": "2026-12-25T23:40:11Z"
+  },
+  "primevideo:B0HRQ95HZM": {
+    "grund": "ohne-kandidat",
+    "gesehen": "2026-12-25T23:40:11Z"
+  },
+  "primevideo:B0HJ23MJG4": {
+    "grund": "ohne-kandidat",
+    "gesehen": "2026-12-25T23:40:11Z"
+  },
+  "primevideo:B0HRVKY73J": {
+    "grund": "ohne-kandidat",
+    "gesehen": "2026-12-25T23:40:11Z"
+  },
+  "primevideo:B0HP4J8JB9": {
+    "grund": "ohne-kandidat",
+    "gesehen": "2026-12-25T23:40:11Z"
+  },
+  "primevideo:B0HSKDH1TR": {
+    "grund": "ohne-kandidat",
+    "gesehen": "2026-12-25T23:40:11Z"
+  },
+  "primevideo:B0HRKZLQXW": {
+    "grund": "ohne-kandidat",
+    "gesehen": "2026-12-25T23:40:11Z"
+  },
+  "primevideo:B0HL3PCNYQ": {
+    "grund": "ohne-kandidat",
+    "gesehen": "2026-12-25T23:40:13Z"
+  },
+  "primevideo:B0HNCV3H5Q": {
+    "grund": "ohne-kandidat",
+    "gesehen": "2026-12-25T23:40:13Z"
+  },
+  "primevideo:B0HH53MNTT": {
+    "grund": "ohne-kandidat",
+    "gesehen": "2026-12-25T23:40:13Z"
+  },
+  "primevideo:B0HSM9RLB4": {
+    "grund": "ohne-kandidat",
+    "gesehen": "2026-12-25T23:40:13Z"
+  },
+  "primevideo:B0HRQ3CZG9": {
+    "grund": "ohne-kandidat",
+    "gesehen": "2026-12-25T23:40:14Z"
+  },
+  "primevideo:B0HCJNRBH2": {
+    "grund": "ohne-kandidat",
+    "gesehen": "2026-12-25T23:40:14Z"
+  },
+  "primevideo:B0HRNP75FP": {
+    "grund": "ohne-kandidat",
+    "gesehen": "2026-12-25T23:40:14Z"
+  },
+  "primevideo:B0HHK27NW2": {
+    "grund": "ohne-kandidat",
+    "gesehen": "2026-12-25T23:40:14Z"
   },
   "adn:31270": {
     "grund": "offen",
@@ -152130,366 +152248,366 @@
     "titel": 120120,
     "folge": 1,
     "grund": "titel",
-    "gesehen": "2026-12-25T17:42:16Z"
+    "gesehen": "2026-12-25T23:40:08Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiYTMwNmE0MmMtM2EzZi00YzExLTg4M2MtMjkwZTllMmRm": {
     "titel": 120120,
     "folge": 2,
     "grund": "titel",
-    "gesehen": "2026-12-25T17:42:16Z"
+    "gesehen": "2026-12-25T23:40:08Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiOTdjNTI2YTktY2JmYy00N2YxLWE0ZjktMTRiZDkzYTMy": {
     "titel": 120120,
     "folge": 3,
     "grund": "titel",
-    "gesehen": "2026-12-25T17:42:16Z"
+    "gesehen": "2026-12-25T23:40:08Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiODY4ZWJjZjMtNGNhMy00ZGU4LTljNTMtY2M2MGE0Y2Uy": {
     "titel": 120120,
     "folge": 4,
     "grund": "titel",
-    "gesehen": "2026-12-25T17:42:16Z"
+    "gesehen": "2026-12-25T23:40:08Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiNDU5ZjQ5NjktZWRlYS00NzBkLTgxMjMtMjg1ZTg1YzJh": {
     "titel": 120120,
     "folge": 5,
     "grund": "titel",
-    "gesehen": "2026-12-25T17:42:16Z"
+    "gesehen": "2026-12-25T23:40:09Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiY2I4N2U1MWEtYjRhOC00YzVlLWI2ODEtMDVhNGFkYTM1": {
     "titel": 120120,
     "folge": 6,
     "grund": "titel",
-    "gesehen": "2026-12-25T17:42:16Z"
+    "gesehen": "2026-12-25T23:40:09Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiZDQ0ZTQxMWUtYzhjZi00MTNhLThjNzQtNzQ2Y2YzYjE2": {
     "titel": 120120,
     "folge": 7,
     "grund": "titel",
-    "gesehen": "2026-12-25T17:42:16Z"
+    "gesehen": "2026-12-25T23:40:09Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiY2VkY2RjNzEtZGZiYy00M2YwLWExNzUtZjZhNWI2ZjI4": {
     "titel": 120120,
     "folge": 8,
     "grund": "titel",
-    "gesehen": "2026-12-25T17:42:16Z"
+    "gesehen": "2026-12-25T23:40:09Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiZWYxMWM3OTctOTc1Ni00ZGVlLWI4ODQtODI5OTY2NmRi": {
     "titel": 120120,
     "folge": 9,
     "grund": "titel",
-    "gesehen": "2026-12-25T17:42:16Z"
+    "gesehen": "2026-12-25T23:40:09Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiMDAyMjY3YjctOWZhZS00MzBiLThlNDUtN2QyODgwNjNl": {
     "titel": 120120,
     "folge": 10,
     "grund": "titel",
-    "gesehen": "2026-12-25T17:42:16Z"
+    "gesehen": "2026-12-25T23:40:09Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiNmE2MzAwOWItMDFmYS00MDc3LTliZGItYmI2OGRmZjIx": {
     "titel": 120120,
     "folge": 11,
     "grund": "titel",
-    "gesehen": "2026-12-25T17:42:16Z"
+    "gesehen": "2026-12-25T23:40:09Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiMWQxMjZiYjktOGM1NS00ZDgxLTlkNzAtMzI0ZWQwMGQz": {
     "titel": 120120,
     "folge": 12,
     "grund": "titel",
-    "gesehen": "2026-12-25T17:42:16Z"
+    "gesehen": "2026-12-25T23:40:09Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiMTZkMGMwNDYtN2VkMi00MDM4LThiNTUtZjNkY2RlOWE5": {
     "titel": 120120,
     "folge": 13,
     "grund": "titel",
-    "gesehen": "2026-12-25T17:42:16Z"
+    "gesehen": "2026-12-25T23:40:09Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiNGNkZGQ0NWMtZWFmMC00Yjg1LWI4OTItNmI0MDYwOWFi": {
     "titel": 120120,
     "folge": 14,
     "grund": "titel",
-    "gesehen": "2026-12-25T17:42:16Z"
+    "gesehen": "2026-12-25T23:40:09Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiY2JjMWEwYWItMTBhOC00YjdjLTk4YjQtYTU0MTI5YzY1": {
     "titel": 120120,
     "folge": 15,
     "grund": "titel",
-    "gesehen": "2026-12-25T17:42:16Z"
+    "gesehen": "2026-12-25T23:40:09Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiNjBkY2NkZjMtZTQ1ZS00NDk0LWFjMDktODgzNmM5MDQ5": {
     "titel": 120120,
     "folge": 16,
     "grund": "titel",
-    "gesehen": "2026-12-25T17:42:16Z"
+    "gesehen": "2026-12-25T23:40:10Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiOGRkNDlkOTctOTE0OC00OTEyLThkY2EtMmJjNDdkZWEw": {
     "titel": 120120,
     "folge": 17,
     "grund": "titel",
-    "gesehen": "2026-12-25T17:42:17Z"
+    "gesehen": "2026-12-25T23:40:10Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiMGU4YzJhMTMtN2E0MS00ODk4LThhOGUtMzU3NWIwNzEz": {
     "titel": 120120,
     "folge": 18,
     "grund": "titel",
-    "gesehen": "2026-12-25T17:42:17Z"
+    "gesehen": "2026-12-25T23:40:10Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiNjYwOWU0MTUtNjM3Yy00MDhkLTg2MTgtMGQwYjI3NTAx": {
     "titel": 120120,
     "folge": 19,
     "grund": "titel",
-    "gesehen": "2026-12-25T17:42:17Z"
+    "gesehen": "2026-12-25T23:40:10Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiMzY0MjlmNGQtMzI5YS00NjA0LWExOGMtNWNlNTZjMDUw": {
     "titel": 120120,
     "folge": 20,
     "grund": "titel",
-    "gesehen": "2026-12-25T17:42:17Z"
+    "gesehen": "2026-12-25T23:40:10Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiZTBiODkxOWMtMmM5ZS00NzFiLTljMjktY2ZmYjg4MjIz": {
     "titel": 120120,
     "folge": 21,
     "grund": "titel",
-    "gesehen": "2026-12-25T17:42:17Z"
+    "gesehen": "2026-12-25T23:40:10Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiZjBkMDBmMjgtZDY1NC00N2M4LWExYzYtMGRkMWQ3Nzlh": {
     "titel": 120120,
     "folge": 22,
     "grund": "titel",
-    "gesehen": "2026-12-25T17:42:17Z"
+    "gesehen": "2026-12-25T23:40:10Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiOTkzOWFmYmUtODljZS00MjcxLThiYWQtMTcxOTQ5OWFj": {
     "titel": 120120,
     "folge": 23,
     "grund": "titel",
-    "gesehen": "2026-12-25T17:42:17Z"
+    "gesehen": "2026-12-25T23:40:10Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiMmFiZjlmZGItODQxNS00MjU3LWJmNGUtOGYxZTc0YmI3": {
     "titel": 120120,
     "folge": 24,
     "grund": "titel",
-    "gesehen": "2026-12-25T17:42:17Z"
+    "gesehen": "2026-12-25T23:40:10Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiMDg3ZmRmZDQtOWJmOC00YTAwLWFhZGUtZjljMDlkMDAx": {
     "titel": 142853,
     "folge": 1,
     "grund": "titel",
-    "gesehen": "2026-12-25T17:42:17Z"
+    "gesehen": "2026-12-25T23:40:10Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiNTk3MTIwYTgtZmZjYi00ZjgwLWI3ZTItM2FkM2E0MzY4": {
     "titel": 142853,
     "folge": 2,
     "grund": "titel",
-    "gesehen": "2026-12-25T17:42:17Z"
+    "gesehen": "2026-12-25T23:40:10Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiYzk0YzNjNDEtZjIxMS00NTJlLWJmZWYtZDdkMjgxMzBh": {
     "titel": 142853,
     "folge": 3,
     "grund": "titel",
-    "gesehen": "2026-12-25T17:42:17Z"
+    "gesehen": "2026-12-25T23:40:10Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiMWU1YzdhMzEtNTBiOS00ZmUwLWE4NDEtYjdmMjUxOTUx": {
     "titel": 142853,
     "folge": 4,
     "grund": "titel",
-    "gesehen": "2026-12-25T17:42:17Z"
+    "gesehen": "2026-12-25T23:40:10Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiMTUwMDk5YzgtZTE3YS00ZjVlLTg0YTEtMDc0ZWQ2ZDdi": {
     "titel": 142853,
     "folge": 5,
     "grund": "titel",
-    "gesehen": "2026-12-25T17:42:17Z"
+    "gesehen": "2026-12-25T23:40:10Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiNDcxMmM3MmEtODI0Yy00ODgwLTg1YjYtOGM2YmEwNTAz": {
     "titel": 142853,
     "folge": 6,
     "grund": "titel",
-    "gesehen": "2026-12-25T17:42:17Z"
+    "gesehen": "2026-12-25T23:40:10Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiMzIwODI0ZjAtOGY2NC00ZjFiLTlhYmUtNGRjYTRiYmUz": {
     "titel": 142853,
     "folge": 7,
     "grund": "titel",
-    "gesehen": "2026-12-25T17:42:17Z"
+    "gesehen": "2026-12-25T23:40:10Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiNzQyYzhhNTAtZjk3Yy00OWQ1LTkzMzQtZGNkMmIzMDU5": {
     "titel": 142853,
     "folge": 8,
     "grund": "titel",
-    "gesehen": "2026-12-25T17:42:17Z"
+    "gesehen": "2026-12-25T23:40:10Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiNzg0YmE4YjktODNmNC00ZDBmLWIzYTUtZWQ1NWRjMDI4": {
     "titel": 142853,
     "folge": 9,
     "grund": "titel",
-    "gesehen": "2026-12-25T17:42:17Z"
+    "gesehen": "2026-12-25T23:40:10Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiZjQxMDc0YzItYWVjNC00MzIyLWJhZmMtZjYyM2Y4NmFm": {
     "titel": 142853,
     "folge": 10,
     "grund": "titel",
-    "gesehen": "2026-12-25T17:42:17Z"
+    "gesehen": "2026-12-25T23:40:10Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiNWU5NWJhYzctZDNlOC00NTkwLWE3NzUtNTViZDY0Yjgw": {
     "titel": 142853,
     "folge": 11,
     "grund": "titel",
-    "gesehen": "2026-12-25T17:42:17Z"
+    "gesehen": "2026-12-25T23:40:10Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiMzBlMWRiZWItYjY5OS00ZmU3LWE4M2UtMjNmYWIxNDFj": {
     "titel": 142853,
     "folge": 12,
     "grund": "titel",
-    "gesehen": "2026-12-25T17:42:17Z"
+    "gesehen": "2026-12-25T23:40:10Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiZDQ2MjFiMWMtYzBlYy00NTgxLTk1YTAtZDkwNjY1NTdl": {
     "titel": 142853,
     "folge": 13,
     "grund": "titel",
-    "gesehen": "2026-12-25T17:42:18Z"
+    "gesehen": "2026-12-25T23:40:10Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiNjkzOGQ1YmYtMDllNS00YzI2LWI0MjctMDA5ODllOTdi": {
     "titel": 163329,
     "folge": 1,
     "grund": "titel",
-    "gesehen": "2026-12-25T17:42:18Z"
+    "gesehen": "2026-12-25T23:40:11Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiODI0ZGYxMWYtMzJkYi00MDIzLWJhODItOWNlOTgyZmU5": {
     "titel": 163329,
     "folge": 2,
     "grund": "titel",
-    "gesehen": "2026-12-25T17:42:18Z"
+    "gesehen": "2026-12-25T23:40:11Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiMTk0OWZmZTgtNjUxYi00ODQwLThlMjgtZTNiOWYzYTU5": {
     "titel": 163329,
     "folge": 3,
     "grund": "titel",
-    "gesehen": "2026-12-25T17:42:18Z"
+    "gesehen": "2026-12-25T23:40:11Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiMGM0MzE2NGYtZDc1Zi00NGY5LThlMGYtODUwZDMxMmZl": {
     "titel": 163329,
     "folge": 4,
     "grund": "titel",
-    "gesehen": "2026-12-25T17:42:18Z"
+    "gesehen": "2026-12-25T23:40:11Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiNmY5ZmU1NzItYTM4ZS00NmFhLTk0ODEtNzc5ODIxMDM2": {
     "titel": 163329,
     "folge": 5,
     "grund": "titel",
-    "gesehen": "2026-12-25T17:42:18Z"
+    "gesehen": "2026-12-25T23:40:11Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiYWE2ZGQ5MzYtMGY1Yy00ODE2LTk5MTMtMGE1NzI3ZmEw": {
     "titel": 163329,
     "folge": 6,
     "grund": "titel",
-    "gesehen": "2026-12-25T17:42:18Z"
+    "gesehen": "2026-12-25T23:40:11Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiYTRlOWNiM2QtMzFmYS00MWM4LTljZGYtZmNmM2VkZjky": {
     "titel": 163329,
     "folge": 7,
     "grund": "titel",
-    "gesehen": "2026-12-25T17:42:18Z"
+    "gesehen": "2026-12-25T23:40:11Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiMjM0ODBiZmItMzA2OC00NWE1LTk4NjYtNTRhZjY0Mzcw": {
     "titel": 163329,
     "folge": 8,
     "grund": "titel",
-    "gesehen": "2026-12-25T17:42:18Z"
+    "gesehen": "2026-12-25T23:40:11Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiMDI0YmM2MDMtMWE5Mi00MmJjLTljMWYtOGMxY2U1YTY0": {
     "titel": 163329,
     "folge": 9,
     "grund": "titel",
-    "gesehen": "2026-12-25T17:42:18Z"
+    "gesehen": "2026-12-25T23:40:11Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiNDJlZTAzMjctZDYxOS00ZWQ1LTg0YTEtMTQ4MDc3MTMz": {
     "titel": 163329,
     "folge": 10,
     "grund": "titel",
-    "gesehen": "2026-12-25T17:42:18Z"
+    "gesehen": "2026-12-25T23:40:11Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiM2EwMTU0MTAtOGU5OC00MzZhLTg3OWItY2MwMWM4Mzdl": {
     "titel": 163329,
     "folge": 11,
     "grund": "titel",
-    "gesehen": "2026-12-25T17:42:18Z"
+    "gesehen": "2026-12-25T23:40:11Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiMGQ0ZTBjOGUtMmE0NS00MDNmLWI3Y2MtY2NlODI2NGY3": {
     "titel": 163329,
     "folge": 12,
     "grund": "titel",
-    "gesehen": "2026-12-25T17:42:18Z"
+    "gesehen": "2026-12-25T23:40:11Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiZjg4NjBlZDQtZWU3Ni00YTk2LTk1ZGEtYmM3ZDQyM2Zk": {
     "titel": 163329,
     "folge": 13,
     "grund": "titel",
-    "gesehen": "2026-12-25T17:42:18Z"
+    "gesehen": "2026-12-25T23:40:11Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiYmZkZjNmMzEtM2ExNS00ZTZhLWEyZjItZDYwNTAxNmI5": {
     "titel": 178083,
     "grund": "einziger-kandidat",
-    "gesehen": "2026-12-25T17:42:18Z"
+    "gesehen": "2026-12-25T23:40:11Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiMzg5ZmM3YjQtZmZhMi00YzRlLWFkNDktNmFhNGI2NWEy": {
     "titel": 178083,
     "grund": "einziger-kandidat",
-    "gesehen": "2026-12-25T17:42:18Z"
+    "gesehen": "2026-12-25T23:40:11Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiYTRhM2I1OWEtNzAzNi00ODhkLWI0NTgtODU2N2FjNzM4": {
     "titel": 178083,
     "grund": "einziger-kandidat",
-    "gesehen": "2026-12-25T17:42:18Z"
+    "gesehen": "2026-12-25T23:40:11Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiZTQwZmM1ZDQtMzhjNC00NDhmLWFhNDQtNTg3OGUzZmM3": {
     "titel": 178083,
     "grund": "einziger-kandidat",
-    "gesehen": "2026-12-25T17:42:18Z"
+    "gesehen": "2026-12-25T23:40:11Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiMzEyYmUwYjctYzUwZC00Y2ZmLThlZjYtYzhlYWVhZGM0": {
     "titel": 178083,
     "grund": "einziger-kandidat",
-    "gesehen": "2026-12-25T17:42:18Z"
+    "gesehen": "2026-12-25T23:40:11Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiOWQ0YTIzNzUtZGIwNi00MDA4LWJjOGMtZTA1MDJhODEw": {
     "titel": 178083,
     "grund": "einziger-kandidat",
-    "gesehen": "2026-12-25T17:42:18Z"
+    "gesehen": "2026-12-25T23:40:11Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiM2IwOTJiYjItZjM5Ny00OGU0LTlkNjYtY2MxNTdiMTY2": {
     "titel": 178083,
     "grund": "einziger-kandidat",
-    "gesehen": "2026-12-25T17:42:19Z"
+    "gesehen": "2026-12-25T23:40:11Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiODMwYjdiNGEtNjljMy00YmUyLWE2ZmMtZDcxMWJlN2Fm": {
     "titel": 178083,
     "grund": "einziger-kandidat",
-    "gesehen": "2026-12-25T17:42:19Z"
+    "gesehen": "2026-12-25T23:40:11Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiY2JmZTBhMTItZDc0Yy00NzIzLWI5MjgtYTA4ZDkyYjVl": {
     "titel": 178083,
     "grund": "einziger-kandidat",
-    "gesehen": "2026-12-25T17:42:19Z"
+    "gesehen": "2026-12-25T23:40:12Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiNjBhZTIxYWQtY2YyYi00MzA0LTkyMzMtNzY5YzJkM2U1": {
     "titel": 178083,
     "grund": "einziger-kandidat",
-    "gesehen": "2026-12-25T17:42:19Z"
+    "gesehen": "2026-12-25T23:40:12Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiYjMzMDcwYmUtYjA0Ni00N2Q2LTkyMWQtOWI5NDJlMjhk": {
     "titel": 178083,
     "grund": "einziger-kandidat",
-    "gesehen": "2026-12-25T17:42:19Z"
+    "gesehen": "2026-12-25T23:40:12Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiYWZmNTk0MTYtZjFjNC00ZDEyLTkyZmYtMTU0OTUwOGZm": {
     "titel": 178083,
     "grund": "einziger-kandidat",
-    "gesehen": "2026-12-25T17:42:19Z"
+    "gesehen": "2026-12-25T23:40:12Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiNzU5ZmFhZDItMzA0Ny00ZDI5LTgyMWMtZjYyZTk5MzRl": {
     "titel": 178083,
     "grund": "einziger-kandidat",
-    "gesehen": "2026-12-25T17:42:19Z"
+    "gesehen": "2026-12-25T23:40:12Z"
   },
   "netflix:81031550": {
     "grund": "offen",

@@ -118,7 +118,7 @@ try {
     schreibe('b.json', basis, '')
     schreibe('p.json', pr, '')
     schreibe('m.json', basis, ende)
-    const r = spawnSync(process.execPath, [SKRIPT, ...['b', 'p', 'm', 'z'].map((n) => join(dir, n + '.json'))], { encoding: 'utf8', windowsHide: true })
+    const r = spawnSync(process.execPath, [SKRIPT, ...['b', 'p', 'm', 'z'].map((n) => join(dir, n + '.json'))], { cwd: dir, encoding: 'utf8', windowsHide: true })
     assert.equal(r.status, 0, r.stderr)
     assert.equal(readFileSync(join(dir, 'z.json'), 'utf8'), JSON.stringify(pr) + ende)
     assert.match(r.stdout, /^übernommen zuerst: 1$/m)
@@ -127,11 +127,11 @@ try {
   schreibe('p2.json', { ...basis, felder: { 'neu:1': { a: 2 } } }, '')
   schreibe('m2.json', { ...basis, felder: { 'neu:1': { a: 3 } } }, '')
   rmSync(join(dir, 'z.json'))
-  const w = spawnSync(process.execPath, [SKRIPT, ...['b', 'p2', 'm2', 'z'].map((n) => join(dir, n + '.json'))], { encoding: 'utf8', windowsHide: true })
+  const w = spawnSync(process.execPath, [SKRIPT, ...['b', 'p2', 'm2', 'z'].map((n) => join(dir, n + '.json'))], { cwd: dir, encoding: 'utf8', windowsHide: true })
   assert.equal(w.status, 1)
   assert.match(w.stderr, /Widerspruch/)
   assert.throws(() => readFileSync(join(dir, 'z.json')))
-  assert.equal(spawnSync(process.execPath, [SKRIPT], { windowsHide: true }).status, 2)
+  assert.equal(spawnSync(process.execPath, [SKRIPT], { cwd: dir, windowsHide: true }).status, 2)
 } finally {
   rmSync(dir, { recursive: true, force: true })
 }

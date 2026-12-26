@@ -18,6 +18,7 @@ import { type AnisearchEintrag } from './01-quellen.ts'
 import { type SynopsisEintrag } from './13-1-anreichern.ts'
 import { type SlimTitel } from './13-2-auslieferung.ts'
 import { ergaenzeCoverGross } from './cover-gross.ts'
+import { schreibeSynopsenGruppen } from './synopsen-gruppen.ts'
 import { ergaenzeEigeneHandlungen } from './handlung-eigen-einbinden.ts'
 import { ausgelieferteCartoons, riegelHandlungQuellen } from '../lib/handlung-quellen.ts'
 import { ohneBelegteSynchro } from './synchro-belegt.ts'
@@ -100,31 +101,6 @@ function deutscheReihenNamen(slim: SlimTitel[]): Map<number, string> {
   const deutscheReihe = new Map<number, string>()
   for (const t of slim) if ((t.franchiseId ?? t.id) === t.id && t.titleDe) deutscheReihe.set(t.id, t.titleDe)
   return deutscheReihe
-}
-
-/*
-  Synopsen in Gruppen statt in einer Datei.
-
-  Vorher lag alles in `synopses.json`: 3,8 MB, die beim ersten Öffnen eines
-  Detail-Panels über die Leitung gingen — für **eine** Beschreibung wurden
-  2.753 geladen. Bei 32 Gruppen sind es rund 120 KB, und die Gruppe deckt
-  beim Durchklickeln oft gleich mehrere weitere Titel mit ab.
-
-  Die Gruppe ergibt sich aus der AniList-ID, nicht aus einer laufenden
-  Nummer: So bleibt sie über Datenläufe hinweg dieselbe, und ein gecachter
-  Abruf verfällt nicht, nur weil ein Titel dazukam.
-*/
-function schreibeSynopsenGruppen(synopses: Record<number, SynopsisEintrag>): void {
-  const gruppen = new Map<number, Record<number, { de?: string; en?: string }>>()
-  for (const [id, wert] of Object.entries(synopses)) {
-    const gruppe = Number(id) % SYNOPSIS_GROUPS
-    const eintrag = gruppen.get(gruppe) ?? {}
-    eintrag[Number(id)] = wert
-    gruppen.set(gruppe, eintrag)
-  }
-  clearDir(`${OUT}/synopses`)
-  for (const [gruppe, inhalt] of gruppen) writeJson(`${OUT}/synopses/${gruppe}.json`, inhalt)
-  log(`Synopsen in ${gruppen.size} Gruppen geschrieben (vorher eine Datei mit ${Object.keys(synopses).length} Einträgen)`)
 }
 
 /*

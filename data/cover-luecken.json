@@ -1,4 +1,5 @@
 {
+  "5000004": "ohne-quelle",
   "10002989": "nsfw",
   "10003528": "ohne-adresse",
   "10004281": "ohne-adresse",
@@ -22,6 +23,7 @@
   "10008682": "ohne-adresse",
   "10008683": "ohne-adresse",
   "10008687": "ohne-adresse",
+  "10008691": "nicht-abgerufen",
   "10008715": "ohne-adresse",
   "10008717": "ohne-adresse",
   "10009135": "ohne-adresse",
@@ -97,5 +99,7 @@
   "10021126": "ohne-adresse",
   "10021452": "ohne-adresse",
   "10021465": "ohne-adresse",
-  "10022153": "nicht-abgerufen"
+  "10022153": "nicht-abgerufen",
+  "-342362": "ohne-quelle",
+  "-316442": "ohne-quelle"
 }

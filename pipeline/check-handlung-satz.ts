@@ -59,7 +59,7 @@ try {
   pruefe('Struktur: eine Cartoon-Kennung ist erlaubt', struktur(satz(-900456), satz(-900001)).length === 0, struktur(satz(-900456), satz(-900001)).join('; '))
   for (const id of [0, -1.5]) pruefe(`Struktur: ${id} ist keine Kennung`, struktur(satz(id)).join().includes('keine Titel-Kennung'), struktur(satz(id)).join('; '))
   pruefe('Struktur: doppelte Cartoon-Kennung wird genannt', struktur(satz(-900456), satz(-900456)).join().includes('doppelt vergeben'))
-  pruefe('Struktur: umfang reihe nur bei Anime', struktur(satz(-900456, { umfang: 'reihe' })).join().includes('nur bei Anime') && struktur(satz(900456, { umfang: 'reihe' })).length === 0)
+  pruefe('Struktur: umfang reihe nur bei Anime', struktur(satz(-900456, { umfang: 'reihe' })).join().includes('nur bei Anime') && struktur(satz(900456, { umfang: 'reihe' })).length === 0 && struktur(satz(0, { umfang: 'reihe' })).length === 1)
 
   /* Bau: der Satz steht am Cartoon selbst, der Anime-Weg lässt ihn liegen und umgekehrt. */
   const gemischt = alsDatei(satz(900456), satz(-900456), satz(-900999))
@@ -107,7 +107,7 @@ function bestandLauf(satz: string, id = 1): { status: number | null; aus: string
     for (const d of ['public/data/synopses', HANDLUNG_SATZ_ORDNER]) mkdirSync(join(kulisse, d), { recursive: true })
     writeFileSync(join(kulisse, 'public/data/titles.json'), JSON.stringify([{ id: 1, titleDe: 'Titel Eins' }]))
     writeFileSync(join(kulisse, 'public/data/ohne-synchro.json'), '[]')
-    writeFileSync(join(kulisse, 'public/data/synopses/1.json'), '{"1":{"de":"Text"}}')
+    writeFileSync(join(kulisse, 'public/data/synopses/1.json'), '{"1":{"de":"Eine Katze zieht jeden Abend durch die engen Gassen der Altstadt."}}')
     writeFileSync(join(kulisse, 'public/data/cartoons.json'), JSON.stringify([{ id: -900001, titleEn: 'A' }, { id: -900456, titleDe: 'Titel Zwei', synopsis: 'Ein Hund und seine Freunde retten jeden Tag die kleine Stadt am Meer.' }, { id: -900457, titleEn: 'B' }]))
     writeFileSync(join(kulisse, HANDLUNG_SATZ_ORDNER, 'teil-01.yaml'), `- id: ${id}\n  satz: ${satz}\n  quellen: [aniSearch]\n  geprueftAm: 2026-11-26\n`)
     const r = spawnSync(process.execPath, ['--import', 'tsx', fileURLToPath(new URL('./check-handlung-satz-bestand.ts', import.meta.url))], { env: { ...process.env, AK_ROOT: kulisse }, encoding: 'utf8', timeout: 60000 })
@@ -120,6 +120,9 @@ const sauber = bestandLauf('Ein Junge sucht seinen Vater.')
 pruefe('Bestandswächter: ohne Befund Exit 0 und Schlusszeile 0', sauber.status === 0 && /^VERSTÖSSE: 0$/m.test(sauber.aus), `${sauber.status} ${sauber.aus.slice(-200)}`)
 const befund = bestandLauf('Titel Eins')
 pruefe('Bestandswächter: bei Befund Exit 1 und Schlusszeile 1', befund.status === 1 && /^VERSTÖSSE: 1$/m.test(befund.aus), `${befund.status} ${befund.aus.slice(-200)}`)
+
+const nah = bestandLauf('Der Kater zieht jeden Abend durch die engen Gassen.')
+pruefe('Bestandswächter: Anime-Satz zu nah am Text der Synopsen-Gruppe ist ein Verstoß', nah.status === 1 && nah.aus.includes('gleich mit de') && nah.aus.includes('"titleId":1,'), `${nah.status} ${nah.aus.slice(-300)}`)
 
 /* Cartoons: der TMDB-Text am Titel ist die Quelle, gegen die der Satz geprüft wird; die Marke trägt die negative Kennung. */
 const cartoonSauber = bestandLauf('Ein Rudel beschützt den Hafen.', -900456)

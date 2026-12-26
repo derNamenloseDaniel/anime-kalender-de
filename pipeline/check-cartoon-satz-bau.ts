@@ -38,7 +38,8 @@ try {
   writeFileSync(join(wurzel, 'data', 'kino-ankuendigungen.yaml'), '[]\n')
   writeFileSync(join(wurzel, 'data', 'dub-confirmed.yaml'), '[]\n')
   const zeile = (id: number, satz: string) => `- id: ${id}\n  satz: ${satz}\n  quellen: [tmdb]\n  geprueftAm: 2026-12-26\n`
-  writeFileSync(join(satzOrdner, 'cartoons-01.yaml'), zeile(-900012, 'Satz B') + zeile(-900013, 'Satz C') + zeile(-900019, 'Satz ohne Cartoon'))
+  writeFileSync(join(satzOrdner, 'cartoons-01.yaml'), zeile(-900012, 'Satz B'))
+  writeFileSync(join(satzOrdner, 'cartoons-02.yaml'), zeile(-900013, 'Satz C') + zeile(-900019, 'Satz ohne Cartoon'))
   writeFileSync(join(satzOrdner, 'teil-01.yaml'), zeile(900011, 'Satz eines Anime'))
 
   const { schreibeCartoons } = await import('./bau/nebendateien.ts')

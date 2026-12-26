@@ -82,7 +82,7 @@
   },
   {
     "name": "umfang-pruefen:153 Netzfehler endet mit Exit 1",
-    "aenderungen": [{ "datei": "tools/umfang-pruefen.mjs", "suche": "if (!wirksam) process.exit(ratscheExit())", "ersetze": "if (!wirksam) process.exit(1)", "zeile": 153 }],
+    "aenderungen": [{ "datei": "tools/umfang-pruefen.mjs", "suche": "if (!wirksam) process.exit(ratscheExit())", "ersetze": "if (!wirksam) process.exit(1)", "zeile": 165 }],
     "tests": ["node tools/umfang-pruefen-lauf.test.mjs"]
   },
   {

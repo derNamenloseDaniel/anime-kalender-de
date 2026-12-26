@@ -274,6 +274,7 @@ function holeBotStandIn(git, zugKopf, schritt) {
   const r = holeBotStand(git, zugKopf)
   let geloest = r.botDateien?.length ? `; Konflikt gelöst, vom Stand main übernommen: ${nenne(r.botDateien)}` : ''
   if (r.zusammen?.length) geloest += `; ${zusammenText(r.zusammen)}`
+  if (r.grenzen?.length) geloest += `; neue Grenze von main nachgerechnet und eingehalten: ${r.grenzen.join(', ')}`
   if (r.art === 'geholt') return Object.assign(schritt, { art: 'geschoben', grund: `main steht auf ${r.kopf.slice(0, 9)} (geprüfter Zug-Kopf plus Bot-Stand), Bau und Deploy werden gestartet${geloest}` })
   return Object.assign(schritt, { grund: `${schritt.grund}; keine Fahrt: ${r.grund}` })
 }

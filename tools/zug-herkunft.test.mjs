@@ -173,6 +173,10 @@ console.log('Nebenlauf nach dem Merge (PR 8227, 26.12.2026: Kette grün, danach 
   halt('Status ohne Namen, vor dem Merge rot → fremd', 'Kette rot', [kette(), TEIL, { __typename: 'StatusContext', context: 'extern', state: 'FAILURE', startedAt: '2026-12-01T08:59:30Z' }])
   halt('Nebenlauf ändert nichts an „Prüfer: ändern“ → fremd', 'Prüfer: ändern', [kette(), TEIL, neben], { comments: [urteil('aendern')] })
 
+  const vonHand = (min) => [{ author: { login: 'derNamenloseDaniel' }, createdAt: zeit(min), body: 'Prüfer: freigeben' }]
+  gut('Freigabe von Hand ohne Kopf, jünger als der Kopf → ok', [kette(), TEIL, neben], { comments: vonHand(-59) })
+  halt('Freigabe von Hand ohne Kopf, älter als der Kopf → fremd', 'kein Urteil auf dem Kopf', [kette(), TEIL, neben], { comments: vonHand(-61) })
+
   // Ein erneuter Lauf nach dem Merge ersetzt den alten Eintrag der Kette: Wie sie beim Merge stand, ist dann nicht zu sehen, es zählt alles.
   halt('Kette nur nach dem Merge, abgebrochen → fremd (nicht grün aus den übrigen Checks)', 'Kette offen', [TEIL, check('PR-Prüfkette', 30, 90, 'CANCELLED')])
   halt('Kette nur nach dem Merge, rot → fremd', 'Kette rot', [TEIL, check('PR-Prüfkette', 30, 90, 'FAILURE')])

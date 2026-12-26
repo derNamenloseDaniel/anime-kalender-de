@@ -61,6 +61,26 @@ pruefe('Bezugsweg eines anderen Kanals bleibt', namen(titel([verweisAniverse({ d
 pruefe('belegter Bezugsweg bleibt; sein Kanal-Termin entfällt', namen(titel([], [belegterBezug])).length === 1 && sichtbareTermine([termin({ kanal: 'Aniverse' })], wege(titel([], [belegterBezug]))).length === 0)
 pruefe('Kanal-Termin ohne Weg desselben Kanals bleibt', sichtbareTermine([termin({ kanal: 'Aniverse' })], wege(titel([], []))).length === 1)
 
+console.log('\nRegel 3: offener Weg neben voll belegter Pille desselben Kanals:')
+{
+  const prime = (extra: Partial<StreamLink>) => verweis({ platform: 'primevideo', url: 'https://www.amazon.de/gp/video/detail/B0FCB29BTX', ...extra })
+  const sammel = (extra: Partial<StreamLink> = {}) => prime({ kanaele: ['ADN', 'aniverse'], dub: true, ...extra })
+  const weg = (kanal: string, id: string, extra: object = {}) => stream({ name: `Amazon Prime (${kanal})`, url: `https://www.amazon.de/gp/video/detail/${id}`, ...extra } as Partial<WatchLink>)
+  const offen = weg('Aniverse', 'B0FD2FNK8N')
+  const anderer = weg('Crunchyroll', 'B0CR000000')
+  const bei = (streams: StreamLink[], links: WatchLink[], format = 'TV') => namen({ ...titel(streams, links), format } as Title).join()
+  pruefe('gebündelte Pille belegt: offener Bezugsweg desselben Kanals entfällt', bei([sammel()], [offen]) === 'primevideo', bei([sammel()], [offen]))
+  pruefe('auch aus einer Bündelung zweier Amazon-Wege, der andere Kanal bleibt', bei([sammel()], [offen, anderer]) === 'primevideo,Amazon Prime (Crunchyroll)', bei([sammel()], [offen, anderer]))
+  pruefe('Bereiche über alle 12 Folgen zählen als voll', bei([sammel({ dubRanges: belegt })], [offen]) === 'primevideo')
+  pruefe('Teilbereich: beide bleiben', bei([sammel({ dubRanges: [{ from: 2, to: 12, dub: true }] })], [offen]).split(',').length === 2)
+  pruefe('Pille ohne Beleg schluckt nichts', bei([sammel({ dub: undefined })], [offen]).split(',').length === 2)
+  pruefe('Pille nur laut JustWatch schluckt nichts', bei([sammel({ dub: undefined, dubQuelle: 'justwatch', dubStand: '2026-11-01' })], [offen]).split(',').length === 2)
+  pruefe('Bezugsweg mit eigenem Beleg bleibt', bei([sammel()], [weg('Aniverse', 'B0BELEG000', { dubRanges: belegt })]).split(',').length === 2)
+  const zwei = [prime({ kanal: 'Aniverse', dub: true }), prime({ kanal: 'aniverse', url: 'https://www.amazon.de/gp/video/detail/B0C9QB3TQ8' })]
+  pruefe('Film: der offene zweite Verweis entfällt', bei(zwei, [], 'MOVIE') === 'primevideo(Aniverse)', bei(zwei, [], 'MOVIE'))
+  pruefe('Serie: zwei Seiten eines Kanals bleiben (andere Folgen möglich)', bei(zwei, []).split(',').length === 2, bei(zwei, []))
+}
+
 console.log('\nÜberschrift und leere Gruppen:')
 const kaufweg = stream({ name: 'aniSearch', kind: 'buy', zugang: 'kauf', url: 'https://www.anisearch.de/article/1' } as Partial<WatchLink>)
 const nurKauf = wege(titel([], [akibapass, kaufweg]))

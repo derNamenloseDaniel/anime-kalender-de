@@ -27,6 +27,8 @@ import { cartoonsMitReihe, ladeAlleEigenenWerke, markiereEigeneWerke, mitStaffel
 import { markiereRemakes } from './remake-von.ts'
 import { markiereUnterreihen } from './unterreihe.ts'
 import { schreibeAnisearchOffen } from './anisearch-kennung.ts'
+import { ladeAnisearchTitel } from './katalog-namen.ts'
+import { meldeSeitenVerdacht } from './seiten-verdacht-bau.ts'
 import { ladeKatalogEintraege } from '../lib/katalog-eingefroren.ts'
 import { lesekennung } from '../../shared/staffel-titel.ts'
 
@@ -67,7 +69,7 @@ function fruehesterDeutscherStart(releases: Release[]): Map<number, string> {
   — zu viel für `titles.json`, das der Kalender nicht braucht.
 */
 function schreibeSynonyme(titles: Map<number, Title>, anisearch: Record<string, AnisearchEintrag>): void {
-  const katalogTitel = readJson<Record<string, { synonyme?: string[] }>>('data/anisearch-titel.json', {})
+  const katalogTitel = ladeAnisearchTitel()
   const synonyme: Record<string, string[]> = {}
   const aufnehmen = (id: number, liste: string[] | undefined, schon: (string | undefined)[]) => {
     const bekannt = new Set(schon.filter(Boolean).map((s) => s!.toLowerCase()))
@@ -416,6 +418,7 @@ export function schreibeZusatzdateien({ titles, anisearch, slim, verschoben, rel
     Gefragt ist „seit wann gibt es das hier", nicht „auf welchem Weg".
   */
   const deStart = fruehesterDeutscherStart(releases)
+  meldeSeitenVerdacht([...slim, ...ausKatalog], anisearch)
   const cartoons = cartoonsMitReihe()
   const imBestand = new Set([...slim, ...cartoons].map((t) => t.id))
   const fuerReihen: ReihenTitel[] = [...slim, ...cartoons, ...ausKatalog.filter((t) => !imBestand.has(t.id)).map((t) => ({ ...t, ohneSynchro: true }))]

@@ -4,7 +4,7 @@
  *
  * Aufruf: npm run check:logic (steckt darin) oder `tsx pipeline/check-anisearch-dubletten.ts`; der Bestandsteil steht in `check-anisearch-dubletten-bestand.ts`
  */
-import { anisearchZeilenDoppelt, findeAnisearchDubletten, gleichesWerk, zeilenMitKennungWeg, type KatalogKandidat } from './bau/anisearch-dubletten.ts'
+import { anisearchZeilenDoppelt, findeAnisearchDubletten, gleichesWerk, reihenkopfErsetzen, zeilenMitKennungWeg, type KatalogKandidat } from './bau/anisearch-dubletten.ts'
 import { undatierteKennungen } from './lib/katalog-plan.ts'
 
 let verletzt = 0
@@ -87,6 +87,30 @@ console.log('\naniSearch-Zeile und AniList-Katalogtitel (ein Werk, eine Zeile):'
   const spezial = { ...cours, '7': { t: 'Kegon - Special', ty: 'TV-Serie', y: 2026, f: 1, dub: '-' } }
   pruefe('Cours: ein Special ohne Teilzählung unter dem Namen bleibt', !findeAnisearchDubletten([zeile(21138), zeile(7)], [], [{ id: 204650, mal: 63181, format: 'TV', jahr: 2026, folgen: 12 }], spezial).zeilenWeg.has(zeile(7)))
   pruefe('Cours: steht ein Teil im Hauptbestand (nicht frei), bleibt keiner entfallen', findeAnisearchDubletten([zeile(21138)], [zeile(21972)], [{ id: 204650, mal: 63181, format: 'TV', jahr: 2026, folgen: 24 }], cours).zeilenWeg.size === 0)
+}
+
+console.log('\nReihenkopf, dessen Zeile entfallen ist (Shimajirou, 10018807 geht in 172976 auf):')
+{
+  const kopf = BASIS + 18807
+  const titel = [
+    { id: 172976, anisearchId: 18807, franchiseId: kopf }, // der Titel, in dem die Zeile aufging
+    { id: 18939, franchiseId: kopf },
+    { id: 7, franchiseId: 8 }, // Kopf, den niemand trägt (alte Reihe): bleibt
+    { id: 9, anisearchId: 40, franchiseId: BASIS + 50 }, // Kopf steht selbst in der Ausgabe
+    { id: BASIS + 50, anisearchId: 50 },
+    { id: 11, anisearchId: 50 },
+    { id: 12, franchiseId: BASIS + 60 }, // Kopf, nach dem der Hauptbestand seine Reihe nennt
+    { id: 13, anisearchId: 60 },
+    { id: 14, franchiseId: BASIS + 70 }, // Kopf ist ein Titel des Hauptbestands
+    { id: 15, anisearchId: 70 },
+    { id: 16, franchiseId: BASIS + 80 }, // nur eine andere aniSearch-Zeile nennt die Seite
+    { id: BASIS + 81, anisearchId: 80 },
+    { id: 17 },
+  ]
+  const neu = reihenkopfErsetzen(titel, new Map([[500, BASIS + 60], [BASIS + 70, 501]]))
+  const kopfVon = (id: number) => neu.find((t) => t.id === id)?.franchiseId
+  pruefe('der Titel führt die Reihe, die anderen hängen an ihm', kopfVon(172976) === undefined && kopfVon(18939) === 172976, neu)
+  pruefe('was in der Ausgabe oder im Hauptbestand Kopf ist, bleibt; ohne Titel zur Seite ebenso', kopfVon(9) === BASIS + 50 && kopfVon(12) === BASIS + 60 && kopfVon(14) === BASIS + 70 && kopfVon(7) === 8 && kopfVon(16) === BASIS + 80 && kopfVon(17) === undefined, neu)
 }
 
 console.log('\nKatalog: Einträge ohne Startdatum werden nach Kennung aufgefrischt:')

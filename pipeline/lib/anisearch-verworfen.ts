@@ -1,3 +1,4 @@
+import { ladeHandSeiten, ohneAbrufAndererSeite } from './anisearch-hand.ts'
 import { readJson } from './util.ts'
 
 /** Ein von Hand verworfenes Paar der aniSearch-Brücke (`data/anisearch-mal-verworfen.json`, Schlüssel = MAL-Kennung). `anilist` nur, wenn `anisearch.json` die Seite demselben AniList-Titel zuordnet. */
@@ -29,7 +30,21 @@ export function ladeAnisearchKatalog(lies: typeof readJson = readJson): Record<s
   return Object.fromEntries(Object.entries(frei).map(([anilist, e]) => [anilist, e.anisearchId]))
 }
 
-/** `data/anisearch.json` ohne die verworfenen Seiten — der einzige Weg, die Datei im Bau zu lesen (jeder Leser sieht dieselbe Zuordnung). */
+/** Eine Abrufdatei (AniList-Kennung → Eintrag mit `anisearchId`) ohne die Einträge fremder Seiten: von Hand verworfen oder von Hand an eine andere Seite gebunden. */
+export function nurEigeneSeiten<T extends object>(abruf: Record<string, T>, lies: typeof readJson = readJson): Record<string, T> {
+  return ohneAbrufAndererSeite(ohneVerworfeneSeiten(abruf, ladeVerworfene(lies)), ladeHandSeiten())
+}
+
+/** `data/anisearch.json` ohne die Einträge fremder Seiten — der einzige Weg, die Datei im Bau zu lesen (jeder Leser sieht dieselbe Zuordnung). */
 export function ladeAnisearchAbruf<T extends object>(lies: typeof readJson = readJson): Record<string, T> {
-  return ohneVerworfeneSeiten(lies<Record<string, T>>('data/anisearch.json', {}), ladeVerworfene(lies))
+  return nurEigeneSeiten(lies<Record<string, T>>('data/anisearch.json', {}), lies)
+}
+
+/**
+ * Die ID-Brücke (`data/anime-ids.json`), wie die Sammler sie lesen: ohne verworfene Seiten, und wo die Handdatei bindet, gilt deren Seite. Sonst holte jeder Lauf
+ * die falsche Seite erneut und die richtige nie. Eine Handbindung ohne Eintrag in der Brücke kommt nicht dazu (die holen `archivLuecken` und der Katalogabgleich).
+ */
+export function geltendeSeiten(bruecke: Record<string, number>, verworfen: Verworfene = ladeVerworfene(), hand: ReadonlyMap<string, number> = ladeHandSeiten()): Record<string, number> {
+  const frei = ohneVerworfeneSeiten(Object.fromEntries(Object.entries(bruecke).map(([anilist, anisearchId]) => [anilist, { anisearchId }])), verworfen)
+  return Object.fromEntries(Object.entries(frei).map(([anilist, e]) => [anilist, hand.get(anilist) ?? e.anisearchId]))
 }

@@ -21,3 +21,4 @@ pipeline/check-adn-staffel-luecken-bestand.ts	nur Warnung (⚠ WARNUNG, Exit 0):
 pipeline/check-jw-folgestaffel-bestand.ts	nur Warnung (⚠ WARNUNG, Exit 0): die wirkende Zahl bewegt sich mit Anbieterdaten und Reihen, ein Sprung ist ein Hinweis auf Prüfung, Rot würde den Bestandsbau stoppen; 11.11.2026
 pipeline/check-dub-widerspruch-bestand.ts	nur Warnung (⚠ WARNUNG, Exit 0): MotN und der CR-Katalog irren (Sicherheit der Regel 0,5), ein Widerspruch ist ein Hinweis auf Prüfung, eine Marke stellte den Titel zurück; 05.12.2026
 pipeline/check-lebenszeichen-bestand.ts	nur Warnung (⚠ WARNUNG, Exit 0): eine Wochenreihe ohne beobachtete Folge kann wirklich laufen (Anbieter ohne Abruf, Sicherheit der Regel 0,5), eine Marke stellte den Titel zurück; 05.12.2026
+pipeline/check-termin-bekannt-bestand.ts	nur Warnung (⚠ WARNUNG, Exit 0): Anime2You kann jederzeit einen Starttag melden, den der Bau keinem Titel zuordnet, Rot würde den Bestandsbau stoppen; 26.12.2026

@@ -72,7 +72,7 @@
   },
   {
     "name": "design-klassen:224 Netzfehler endet mit Exit 1",
-    "aenderungen": [{ "datei": "tools/design-klassen.mjs", "suche": "if (!wirksam) return ratscheExit()", "ersetze": "if (!wirksam) return 1", "zeile": 224 }],
+    "aenderungen": [{ "datei": "tools/design-klassen.mjs", "suche": "if (!wirksam) return ratscheExit()", "ersetze": "if (!wirksam) return 1", "zeile": 234 }],
     "tests": ["node tools/ratsche-main-verdrahtung.test.mjs"]
   },
   {

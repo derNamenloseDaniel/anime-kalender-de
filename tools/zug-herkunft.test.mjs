@@ -130,6 +130,63 @@ console.log('PR-Merges')
   pruefe('mehrere PRs am Commit: der mit passendem merge_commit_sha zählt (nicht der erste)', zugHerkunft({ git: w.git, gh: f.gh }, w.kopf()).art === 'ok' && f.aufrufe.includes('pr view 102 --json number,isDraft,headRefOid,statusCheckRollup,comments'), f.aufrufe)
 }
 
+console.log('Nebenlauf nach dem Merge (PR 8227, 26.12.2026: Kette grün, danach brach die Frist einen Lauf am gemergten Kopf ab)')
+{
+  const w = welt()
+  const a = w.schreibe('x.txt', 'x\n', 'feat: Unter-PR (#201)')
+  const b = w.schreibe('y.txt', 'y\n', 'feat: Unter-PR (#202)')
+  const pulls = { [a]: gemergt(a, 201), [b]: gemergt(b, 202) }
+  /** Check in der Form von gh, Zeiten in Sekunden zum Merge; `bis` null = läuft noch. */
+  const check = (name, von, bis, conclusion) => {
+    const iso = (s) => new Date(MERGE_ZEIT + s * 1000).toISOString().replace('.000Z', 'Z')
+    return { __typename: 'CheckRun', name, workflowName: 'x', status: bis === null ? 'IN_PROGRESS' : 'COMPLETED', conclusion: bis === null ? '' : conclusion, startedAt: iso(von), completedAt: bis === null ? '0001-01-01T00:00:00Z' : iso(bis) }
+  }
+  const kette = (conclusion = 'SUCCESS', bis = -1466) => check('PR-Prüfkette', -1472, bis, conclusion)
+  const TEIL = check('Kette – Logik 1', -2544, -2337, 'SUCCESS')
+  const NEBEN = 'Kette der Stapel-PRs nach Basis-Merge neu rechnen'
+  const neben = check(NEBEN, 11, 553, 'CANCELLED')
+  const UEBERSPRUNGEN = check('Abnahme-Freigabe', 4, 3, 'SKIPPED')
+  const fall = (rollup, { min = 93, comments = [urteil('ok')], merged_at = '2026-12-01T09:00:00Z' } = {}) =>
+    pruefeWelt(w, { pulls: { ...pulls, [b]: [{ ...pulls[b][0], merged_at }] }, prs: { 202: { statusCheckRollup: rollup, comments } } }, MERGE_ZEIT + min * 60000)
+  const gut = (name, rollup, mehr) => {
+    const r = fall(rollup, mehr)
+    pruefe(name, r.art === 'ok' && r.je.pr === 2, r)
+  }
+  const halt = (name, grund, rollup, mehr) => {
+    const r = fall(rollup, mehr)
+    pruefe(name, r.art === 'fremd' && r.sha === b && r.grund.endsWith(`im Zug: PR #202: ${grund}`), r)
+  }
+  gut('echter Fall: Kette vor dem Merge grün, Nebenlauf danach abgebrochen → ok', [UEBERSPRUNGEN, neben, kette(), TEIL])
+  gut('Nebenlauf nach dem Merge läuft noch → ok, die Fahrt wartet nicht', [kette(), TEIL, check(NEBEN, 11, null)], { min: 5 })
+  gut('Nebenlauf nach dem Merge rot → ok', [kette(), TEIL, check(NEBEN, 11, 60, 'FAILURE')])
+  gut('gleicher Name: vor dem Merge grün, danach abgebrochen → ok', [kette(), TEIL, check('PR-Prüfkette', 30, 90, 'CANCELLED')])
+  gut('Status ohne Namen, nach dem Merge gesetzt und offen → ok', [kette(), TEIL, { __typename: 'StatusContext', context: 'extern', state: 'PENDING', startedAt: '2026-12-01T09:00:30Z' }])
+
+  halt('Kette vor dem Merge rot → fremd', 'Kette rot', [kette('FAILURE'), TEIL, neben])
+  halt('Kette vor dem Merge abgebrochen → fremd', 'Kette offen', [kette('CANCELLED'), TEIL, UEBERSPRUNGEN])
+  halt('Kette beim Merge offen, 93 min danach noch offen → fremd', 'Kette offen', [kette('', null), TEIL, UEBERSPRUNGEN])
+  const wartet = fall([kette('', null), TEIL, UEBERSPRUNGEN], { min: 10 })
+  pruefe('Kette beim Merge offen, 10 min danach → unlesbar (wartet wie bisher)', wartet.art === 'unlesbar' && /PR #202: Kette offen$/.test(wartet.grund), wartet)
+  halt('Kette beim Merge offen, danach abgebrochen → fremd (der Beginn zählt, nicht das Ende)', 'Kette offen', [kette('CANCELLED', 60), TEIL])
+  halt('Teiljob vor dem Merge rot trotz grünem Sammeljob → fremd', 'Kette rot', [kette(), check('Kette – Logik 1', -2544, -2337, 'FAILURE'), neben])
+  halt('gleicher Name: vor dem Merge rot, danach grün → fremd', 'Kette rot', [kette('FAILURE'), TEIL, check('PR-Prüfkette', 30, 90, 'SUCCESS')])
+  halt('Status ohne Namen, vor dem Merge rot → fremd', 'Kette rot', [kette(), TEIL, { __typename: 'StatusContext', context: 'extern', state: 'FAILURE', startedAt: '2026-12-01T08:59:30Z' }])
+  halt('Nebenlauf ändert nichts an „Prüfer: ändern“ → fremd', 'Prüfer: ändern', [kette(), TEIL, neben], { comments: [urteil('aendern')] })
+
+  // Ein erneuter Lauf nach dem Merge ersetzt den alten Eintrag der Kette: Wie sie beim Merge stand, ist dann nicht zu sehen, es zählt alles.
+  halt('Kette nur nach dem Merge, abgebrochen → fremd (nicht grün aus den übrigen Checks)', 'Kette offen', [TEIL, check('PR-Prüfkette', 30, 90, 'CANCELLED')])
+  halt('Kette nur nach dem Merge, rot → fremd', 'Kette rot', [TEIL, check('PR-Prüfkette', 30, 90, 'FAILURE')])
+  halt('keine Checks (null) → fremd, nicht unlesbar', 'Kette offen', null)
+  halt('gar keine Kette, nur ein Teiljob und der Nebenlauf → fremd', 'Kette offen', [TEIL, neben])
+
+  halt('Merge-Zeit unlesbar → alle Checks zählen, abgebrochener Nebenlauf hält', 'Kette offen', [kette(), TEIL, neben], { merged_at: 'unlesbar' })
+  gut('Merge-Zeit unlesbar, alle Checks grün → ok', [kette(), TEIL, UEBERSPRUNGEN], { merged_at: 'unlesbar' })
+  for (const startedAt of [undefined, null, '', '0001-01-01T00:00:00Z']) halt(`Beginn unbekannt (${JSON.stringify(startedAt)}) → Check zählt`, 'Kette offen', [kette(), TEIL, { ...neben, startedAt }])
+  halt('Beginn eine Sekunde vor dem Merge → zählt', 'Kette offen', [kette(), TEIL, check(NEBEN, -1, 553, 'CANCELLED')])
+  halt('Beginn in der Sekunde des Merges → zählt', 'Kette offen', [kette(), TEIL, check(NEBEN, 0, 553, 'CANCELLED')])
+  gut('Beginn eine Sekunde nach dem Merge → zählt nicht', [kette(), TEIL, check(NEBEN, 1, 553, 'CANCELLED')])
+}
+
 console.log('Merges von main')
 {
   const w = welt()

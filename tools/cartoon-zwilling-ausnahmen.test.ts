@@ -86,4 +86,4 @@ if (verletzt) {
   console.error(`${verletzt} Zusicherung(en) verletzt`)
   process.exit(1)
 }
-console.log('check-cartoon-zwilling-ausnahmen-lauf: 7 Fälle grün')
+console.log('cartoon-zwilling-ausnahmen: 7 Fälle grün')

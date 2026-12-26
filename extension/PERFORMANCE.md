@@ -414,11 +414,10 @@ beantwortete damit eine andere Frage. Der erzwungene Reflow ist der Preis dafür
 bewusst auf **eine** Stelle je Quelltext-Lesung begrenzt (eine Zusicherung in `amazon.test.cjs`
 wacht darüber).
 
-**Die Verkettung `${sichtbar} ${html}` in `seitenLage()` auftrennen.** Sieht nach einer
-überflüssigen 2-MB-Kopie aus. Sie ist gewollt: `innerText` gibt es nur, wo etwas gerendert ist;
-derselbe Hinweis steht aber auch in der ausgelieferten Seite, bevor sie gerendert ist. Getrennt
-zu prüfen **wäre** verhaltensgleich und billiger — aber nur, solange kein Muster über die
-Nahtstelle laufen darf. Vor dem Umbau prüfen, nicht annehmen.
+**Die Verkettung `${sichtbar} ${html}` in `seitenLage()` auftrennen — erledigt am 26.12.2026.** Beide
+Texte zählen weiter, jetzt einzeln geprüft (`saetze()` in `prime-seiten-lage.js`). Über die Nahtstelle
+kann kein Muster laufen: Der Quelltext beginnt mit `<`, und kein Satzmuster enthält `<`. Wer ein neues
+Muster ergänzt, prüft das wieder. Messung: `docs/wissen/erweiterung/prime-quelltext-nur-bei-aenderung-26-12-2026.md`.
 
 **`HTML_FRIST_MS` (2.000 ms, `amazon.js:129`) heraufsetzen.** Zwei Tab-Abstürze haben diese Zahl
 bezahlt. Höher verzögert `quelltextVeraltet()` und damit die Erkennung, dass der Quelltext zum

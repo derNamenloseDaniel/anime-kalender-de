@@ -9,10 +9,10 @@ import { linkCheckEnde, meldeLinkCheckZwischenstand, zaehleBefund } from '../pip
 import { istAuskunft, istTot } from '../pipeline/lib/link-befund.ts'
 
 /* --- Funktion: nichts fällig, nur Nichtauskünfte, genau eine Auskunft, mehrere --- */
-assert.deepEqual(linkCheckEnde(0, 0, false), [0, undefined, undefined, true, false], 'nichts fällig: Normalfall')
-assert.deepEqual(linkCheckEnde(5, 0, true), [0, 'nur Nichtauskünfte', undefined, false, true], 'geprüft ohne Auskunft: Misserfolg')
-assert.deepEqual(linkCheckEnde(5, 1, true), [1, undefined, undefined, false, true], 'genau eine Auskunft: Erfolg')
-assert.deepEqual(linkCheckEnde(7, 3, false), [3, undefined, undefined, false, false], 'gezählt werden Auskünfte, nicht Geprüfte')
+assert.deepEqual(linkCheckEnde(0, 0), [0, undefined, undefined, true, false], 'nichts fällig: Normalfall')
+assert.deepEqual(linkCheckEnde(5, 0), [0, 'nur Nichtauskünfte', undefined, false, false], 'geprüft ohne Auskunft: Misserfolg')
+assert.deepEqual(linkCheckEnde(5, 1), [1, undefined, undefined, false, false], 'genau eine Auskunft: Erfolg')
+assert.deepEqual(linkCheckEnde(7, 3), [3, undefined, undefined, false, false], 'gezählt werden Auskünfte, nicht Geprüfte')
 
 /* tot (404/region) und Auskunft sind getrennte Zähler; 404 und region zählen für beide, 403 für keinen. */
 const z = { tot: 0, auskuenfte: 0 }
@@ -28,7 +28,7 @@ for (const [s, soll] of erwartet) assert.equal(istAuskunft(s), soll, `istAuskunf
 const nurFuenfhundert = { tot: 0, auskuenfte: 0 }
 for (const s of [500, 503, 503]) zaehleBefund(nurFuenfhundert, s)
 assert.deepEqual(nurFuenfhundert, { tot: 0, auskuenfte: 0 }, 'ein Lauf nur mit 5xx hat keine Auskunft')
-assert.deepEqual(linkCheckEnde(3, nurFuenfhundert.auskuenfte, false), [0, 'nur Nichtauskünfte', undefined, false, false], 'nur 5xx: Misserfolg')
+assert.deepEqual(linkCheckEnde(3, nurFuenfhundert.auskuenfte), [0, 'nur Nichtauskünfte', undefined, false, false], 'nur 5xx: Misserfolg')
 assert.equal(meldeLinkCheckZwischenstand({ a: { status: 503, geprueftAm: 'h' }, b: { status: 200, geprueftAm: 'h' } }, 'h', () => {}), 1, 'Zwischenstand: 503 zählt nicht')
 const erst = (extra: object) => ({ status: 'unklar', geprueftAm: 'h', ...extra })
 assert.equal(meldeLinkCheckZwischenstand({ a: erst({ erstes404: 'h' }) }, 'h', () => {}), 1, 'Zwischenstand: erstes Netflix-404 von heute ist Auskunft')
@@ -51,7 +51,7 @@ function lauf(url: string, abruf: string): { lastCount: number; lastOk?: string;
   writeFileSync(stub, `globalThis.fetch = async () => { ${abruf} }\n`)
   const r = spawnSync(
     process.execPath,
-    ['--import', pathToFileURL(join(wurzel, 'node_modules/tsx/dist/esm/index.mjs')).href, '--import', pathToFileURL(stub).href, join(wurzel, 'pipeline/check-links.ts'), '--abrufen', '--pause', '1', '--sperrpause', '1'],
+    ['--import', pathToFileURL(join(wurzel, 'node_modules/tsx/dist/esm/index.mjs')).href, '--import', pathToFileURL(stub).href, join(wurzel, 'pipeline/check-links.ts'), '--abrufen', '--pause', '1'],
     { cwd: tmp, env: { ...process.env, AK_ROOT: tmp }, windowsHide: true, encoding: 'utf8', timeout: 60000 },
   )
   assert.equal(r.status, 0, `Lauf endet mit 0:\n${r.stdout}${r.stderr}`)
@@ -60,7 +60,6 @@ function lauf(url: string, abruf: string): { lastCount: number; lastOk?: string;
   return alle['link-check']
 }
 const NETFLIX = 'https://www.netflix.com/title/1'
-const AMAZON = 'https://www.amazon.de/gp/video/detail/B0TEST'
 const nichtAuskunft: [string, string, string][] = [
   ['403', NETFLIX, 'return new Response("", { status: 403 })'],
   ['429', NETFLIX, 'return new Response("", { status: 429 })'],
@@ -68,7 +67,6 @@ const nichtAuskunft: [string, string, string][] = [
   ['503', NETFLIX, 'return new Response("", { status: 503 })'],
   ['timeout', NETFLIX, 'throw Object.assign(new Error("t"), { name: "TimeoutError" })'],
   ['fehler', NETFLIX, 'throw new Error("netz")'],
-  ['unklar', AMAZON, 'return new Response("<html></html>", { status: 200 })'],
 ]
 for (const [name, url, abruf] of nichtAuskunft) {
   const e = lauf(url, abruf)
@@ -81,4 +79,4 @@ for (const [name, abruf] of [['404', 'return new Response("", { status: 404 })']
   assert.equal(e.lastCount, 1, `${name}: ist Auskunft`)
   assert.ok(e.lastOk, `${name}: lastOk gesetzt`)
 }
-console.log('link-check-ende: Nichtauskunft 403, 429, 500, 503, timeout, fehler, unklar -> 0; Auskunft 404, 200 -> 1: ok')
+console.log('link-check-ende: Nichtauskunft 403, 429, 500, 503, timeout, fehler -> 0; Auskunft 404, 200 -> 1: ok')

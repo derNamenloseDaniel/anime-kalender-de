@@ -7,6 +7,7 @@ import { fehlendes } from '../bau/luecken-titel.ts'
 import { alleFolgenGeliefert } from './alle-folgen-geliefert.ts'
 import { zaehleErstausgabeOhneWeg } from './erstausgabe-ohne-weg.ts'
 import { folgenzahlAusnahme, type FranchiseTeil } from './folgenzahl-erklaerung.ts'
+import { hatEigenenSatz } from './handlung-ohne-satz.ts'
 import { herkunftFremderTitel } from './herkunft-fremder-titel.ts'
 import { ohneSprachurteil } from './ohne-sprachurteil.ts'
 import { sperreZu, type Sperre, type SperrListe } from './maengel-gesperrt.ts'
@@ -29,7 +30,7 @@ export type FolgenFilmEintrag = string | { mehr: number; beleg: string }
 export type Gruppe = 'fehlend' | 'schwach' | 'falsch'
 export type Wer = `auto:${string}` | `hand:${string}` | 'daniel'
 
-type Synopse = { de?: string; en?: string }
+type Synopse = { satz?: string; satzReihe?: boolean }
 type FolgenListe = { f?: [number, string][] }
 
 /** Alles, was eine Regel außer dem Titel selbst braucht; die Eingaben lesen `13-12-maengel.ts` bzw. der Test. */
@@ -80,6 +81,8 @@ export interface Regel {
   wirkung: 1 | 2 | 3
   wer: Wer
   zaehle: (t: Title, k: Kontext) => boolean
+  /** Gilt auch für Cartoons (`cartoons.json`); alle übrigen Arten kennt nur der Hauptbestand. */
+  cartoons?: true
   /** Grund, warum die Lücke zu Recht besteht; sonst `undefined`. */
   ausnahme?: (t: Title, k: Kontext) => string | undefined
 }
@@ -249,7 +252,7 @@ export const REGELN: Regel[] = [
   { art: 'banner', gruppe: 'fehlend', wirkung: 1, wer: 'auto:tmdb-banner', zaehle: (t) => !t.bannerImage, ausnahme: keinBannerBekannt },
   { art: 'bild-fremdsprachig', gruppe: 'schwach', wirkung: 2, wer: 'auto:tmdb-poster', zaehle: (t, k) => fremdeBilder(t, k.plakat, k.banner, k.serienbildFremd).length > 0, ausnahme: (t, k) => (fremdeBilder(t, k.plakat, k.banner, k.serienbildFremd).every(Boolean) ? KEINE_LESBARE : undefined) },
   { art: 'titel-de', gruppe: 'fehlend', wirkung: 3, wer: 'hand:synchro-belegen', zaehle: luecke('t'), ausnahme: (t) => (hatEinenWeg(t) || t.deErstausgabe ? undefined : 'ohne-deutsche-fassung') },
-  { art: 'handlung-de', gruppe: 'fehlend', wirkung: 2, wer: 'hand:handlung-eigen', zaehle: (t, k) => !k.synopse(t.id)?.de },
+  { art: 'handlung-satz', gruppe: 'fehlend', wirkung: 2, wer: 'hand:handlung-satz', cartoons: true, zaehle: (t, k) => !hatEigenenSatz(k.synopse(t.id)) },
   { art: 'folgentitel', gruppe: 'fehlend', wirkung: 2, wer: 'auto:tmdb', zaehle: folgentitelFehlen, ausnahme: (t) => (t.format === 'MOVIE' ? 'film' : undefined) },
   { art: 'folgenzahl', gruppe: 'fehlend', wirkung: 3, wer: 'auto:anilist', zaehle: (t) => SERIE.has(t.format ?? '') && !t.episodes, ausnahme: (t, k) => (laeuftNoch(t, k) ? 'laeuft' : undefined) },
   { art: 'fsk', gruppe: 'fehlend', wirkung: 2, wer: 'auto:justwatch', zaehle: (t) => t.fsk == null },

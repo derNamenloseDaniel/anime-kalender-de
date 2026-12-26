@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { basisRefWaehlen, basisZeile, git } from './ratsche-basis.mjs'
-import { VERRUTSCHT_PFAD, verrutschteAnker, verrutschtBestand, verrutschtJeListe, zeilenRatscheRot } from './mutationsanker-zeilen.mjs'
+import { VERRUTSCHT_PFAD, angehaengteZeilenRot, verrutschteAnker, verrutschtBestand, verrutschtJeListe, zeilenRatscheRot } from './mutationsanker-zeilen.mjs'
 
 const fehler = []
 const pruefe = (name, ok) => {
@@ -47,6 +47,18 @@ const listen = { 'tools/mutationen/gut.json': text([a('e1', 'eins', 1), a('d3', 
 const je = verrutschtJeListe(Object.keys(listen), (p) => listen[p] ?? lies(p))
 pruefe('Zahl je Liste: jede Liste mit Zahl (auch 0), Schlüssel ist der Dateiname', JSON.stringify(je) === '{"gut.json":0,"schief.json":2,"auch.json":1}')
 
+// Angehängte Prüflisten: sie wachsen mit fast jedem PR, ein Anker dort darf kein Feld `zeile` tragen und muss ohne eindeutig sein.
+const LOGIK = 'tools/check-logic-liste.txt'
+const BESTAND = 'tools/check-bestand-liste.txt'
+const liste2 = (p) => ({ [LOGIK]: 'x.mjs\ny.mjs\ny.mjs\n', [BESTAND]: 'p.ts\nq.ts\n', 'a.ts': QUELLE })[p] ?? null
+const an = (name, anker) => angehaengteZeilenRot(name, text(anker), liste2)
+pruefe('Prüfliste: `zeile` ist rot, in beiden Listen, auch wenn sie stimmt', an('l.json', [a('l1', 'x.mjs', 1, LOGIK), a('b2', 'q.ts', 2, BESTAND)]).length === 2)
+pruefe('Prüfliste: Zeile nennt Liste, Mutant und Datei', an('l.json', [a('l1', 'x.mjs', 1, LOGIK)])[0] === `l.json: „l1“: ${LOGIK}: Feld \`zeile\` entfernen, die Liste wächst`)
+pruefe('Prüfliste: ohne `zeile` und eindeutig (beide Listen) ist grün', an('l.json', [a('l1', 'x.mjs', undefined, LOGIK), a('b1', 'p.ts', undefined, BESTAND)]).length === 0)
+pruefe('Prüfliste: mehrdeutiger Suchtext ohne `zeile` ist rot', an('l.json', [a('l2', 'y.mjs', undefined, LOGIK)])[0] === `l.json: „l2“: ${LOGIK}: Suchtext mehrdeutig, länger fassen`)
+pruefe('Prüfliste: mehrdeutig zählt auch dann, wenn `zeile` eine Stelle wählt (zwei Fundzeilen)', an('l.json', [a('l3', 'y.mjs', 2, LOGIK)]).length === 2 && an('l.json', [a('l4', 'y.mjs', 3, LOGIK)]).length === 2)
+pruefe('Prüfliste: andere Dateien dürfen `zeile` tragen; Paar-Liste und fehlende Datei zählen nicht', an('l.json', [a('e1', 'eins', 1), a('d3', 'drei', 3)]).length === 0 && an('p.json', [['a', 'b']]).length === 0 && angehaengteZeilenRot('l.json', text([a('l1', 'x.mjs', undefined, LOGIK)]), () => null).length === 0)
+
 // Ratsche gegen die Grenze.
 const rot = (ist, eigen, basis) => zeilenRatscheRot(ist, eigen, basis)
 pruefe('Ratsche: gleich = grün', rot({ 'a.json': 3 }, { 'a.json': 3 }, { 'a.json': 3 }).length === 0)
@@ -83,10 +95,16 @@ try {
   schreibe(klon, 'neu\neins\nzwei\ndrei\n', {}, [3, 1])
   const schief = verrutschtBestand(klon, {})
   pruefe('Wegwerf-Repo: Zeile in die Quelle eingefügt, Liste nicht nachgezogen = rot (beide Anker verrutscht)', schief.ist['l.json'] === 2 && schief.rot.length === 1)
+  const ohne = verrutschtBestand(klon, {}, { argument: 'gibt-es-nicht' })
+  pruefe('Wegwerf-Repo: ohne erreichbare Basis zählt die eigene Datei, rot', ohne.basis === null && ohne.rot.length === 1)
   schreibe(klon, 'neu\neins\nzwei\ndrei\n', { 'l.json': 2 }, [3, 1])
   pruefe('Wegwerf-Repo: PR hebt die Grenze selbst an = weiter rot (Basis ist main)', verrutschtBestand(klon, {}).rot.length === 2)
   schreibe(klon, 'neu\neins\nzwei\ndrei\n', {}, [4, 2])
   pruefe('Wegwerf-Repo: Liste nachgezogen = grün', verrutschtBestand(klon, {}).rot.length === 0)
+  writeFileSync(join(klon, LOGIK), 'x.mjs\n')
+  writeFileSync(join(klon, 'tools', 'mutationen', 'p.json'), text([a('l1', 'x.mjs', 1, LOGIK)]))
+  const fest = verrutschtBestand(klon, {}).rot
+  pruefe('Wegwerf-Repo: `zeile` auf eine Prüfliste macht den Bestand rot, obwohl sie stimmt', fest.length === 1 && fest[0].startsWith('p.json: „l1“'))
 } finally {
   rmSync(wurzelOrdner, { recursive: true, force: true })
 }

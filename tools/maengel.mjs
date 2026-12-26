@@ -10,6 +10,7 @@ import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { HANDLUNG_OFFEN_DATEI, ruhendeOffene } from './handlung-offen.mjs'
 
 const wurzel = process.env.AK_ROOT || join(dirname(fileURLToPath(import.meta.url)), '..')
 const lies = (p) => JSON.parse(readFileSync(join(wurzel, p), 'utf8'))
@@ -30,7 +31,7 @@ export const LOESBAR = {
   'banner': { sperre: 'TMDB-Banner (wer auto:tmdb-banner)' },
   'bild-fremdsprachig': { sperre: 'TMDB-Poster (wer auto:tmdb-poster)' },
   'titel-de': { sperre: 'zweite Quelle meist aniSearch oder TMDB (Handwert braucht zwei)' },
-  'handlung-de': { weg: 'Eigentext in data/handlung-eigen.yaml (wer hand:handlung-eigen)', vorab: false },
+  'handlung-satz': { weg: 'Satz in data/curated/ein-satz-handlung/, Rezept .claude/handgriffe/handlung/ (wer hand:handlung-satz)', vorab: true },
   'folgentitel': { sperre: 'TMDB-Folgen und aniSearch (wer auto:tmdb)' },
   'folgenzahl': { sperre: 'AniList-Sammler (wer auto:anilist), kein Handgriff' },
   'fsk': { sperre: 'JustWatch und FSK-Datenbank (wer auto:justwatch)' },
@@ -57,13 +58,10 @@ export const LOESBAR = {
 }
 
 /**
- * Auslasslisten: Titel, die ein Mensch je Art schon als nicht lösbar geführt hat; `--loesbar` blendet sie aus und zählt sie am Ende. Nur eindeutige Listen: die Kommentarzeilen „# --- Runde … ausgelassen …“
- * in `data/handlung-eigen.yaml` (Kennungen mit 5 bis 8 Stellen). Für die übrigen Arten der Tabelle gibt es keine solche Liste (geprüft 19.12.2026, docs/wissen/maengel-loesbar-2026-12-19.md).
+ * Auslasslisten je Art: Titel, zu denen ein Mensch vergeblich gesucht hat; `--loesbar` blendet sie aus, solange die Suche ruht (`ruhendeOffene`), und zählt sie am Ende.
+ * Für die übrigen Arten der Tabelle gibt es keine solche Liste (geprüft 19.12.2026, docs/wissen/maengel-loesbar-2026-12-19.md).
  */
-export const AUSLASSLISTEN = { 'handlung-de': 'data/handlung-eigen.yaml' }
-
-/** Kennungen aus den Kommentarzeilen „# --- Runde … ausgelassen …“ einer Handdatei (Text → Menge von Zahlen). */
-export const ausgelasseneKennungen = (text) => new Set(text.split('\n').filter((z) => /^# --- .*ausgelassen/.test(z)).flatMap((z) => z.match(/\b\d{5,8}\b/g) ?? []).map(Number))
+export const AUSLASSLISTEN = { 'handlung-satz': HANDLUNG_OFFEN_DATEI }
 
 /** Weg einer offenen Zeile für `--loesbar`: Text des Weges, wenn die Art ohne gesperrte Quelle lösbar ist und der Titel erschienen ist (oder die Art `vorab` lösbar ist); sonst `null`. */
 export const loesbarerWeg = (art, erschienen) => {
@@ -141,8 +139,9 @@ function main() {
     const n = Number(wert('--top') ?? 10)
     const wer = wert('--wer')
     const loesbar = args.includes('--loesbar')
-    const ausgelassen = new Map(loesbar ? Object.entries(AUSLASSLISTEN).map(([art, datei]) => [art, ausgelasseneKennungen(readFileSync(join(wurzel, datei), 'utf8'))]) : [])
-    const titel = lies('public/data/titles.json')
+    const ruhend = (datei) => ruhendeOffene(lies(datei), register.stand, lies('public/data/releases.json'), lies('public/data/news.json'))
+    const ausgelassen = new Map(loesbar ? Object.entries(AUSLASSLISTEN).map(([art, datei]) => [art, ruhend(datei)]) : [])
+    const titel = [...lies('public/data/titles.json'), ...lies('public/data/cartoons.json')]
     const events = lies('public/data/events.json')
     const top = nextTop(register, titel, events, register.stand, n, wer, loesbar, ausgelassen)
     for (const e of top) {

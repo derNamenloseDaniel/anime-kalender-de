@@ -2,47 +2,47 @@
   "stand": "2026-12-26",
   "deckung": {
     "titel": 20806,
-    "mitSeite": 16389,
-    "ohneSeite": 37,
+    "mitSeite": 16419,
+    "ohneSeite": 7,
     "ohneAnisearchKennung": 3098,
     "ohneReferenz": 1282,
-    "seitenImArchiv": 17595,
-    "kanten": 18636
+    "seitenImArchiv": 17639,
+    "kanten": 18670
   },
   "gesamt": {
-    "titel": 16389,
-    "gleich": 14028,
-    "fehlen": 943,
-    "zusaetzlich": 1310,
-    "gemischt": 108
+    "titel": 16419,
+    "gleich": 14054,
+    "fehlen": 944,
+    "zusaetzlich": 1315,
+    "gemischt": 106
   },
   "hauptbestand": {
-    "titel": 2880,
-    "gleich": 2295,
+    "titel": 2891,
+    "gleich": 2306,
     "fehlen": 327,
     "zusaetzlich": 249,
     "gemischt": 9
   },
   "haelfteA": {
-    "titel": 7466,
-    "gleich": 6347,
-    "fehlen": 313,
+    "titel": 7478,
+    "gleich": 6357,
+    "fehlen": 315,
     "zusaetzlich": 707,
     "gemischt": 99
   },
   "haelfteB": {
-    "titel": 8923,
-    "gleich": 7681,
-    "fehlen": 630,
-    "zusaetzlich": 603,
-    "gemischt": 9
+    "titel": 8941,
+    "gleich": 7697,
+    "fehlen": 629,
+    "zusaetzlich": 608,
+    "gemischt": 7
   },
   "cluster": {
     "einzel": 5791,
-    "gleich": 2446,
-    "zerlegt": 102,
-    "verschmilzt": 104,
-    "gemischt": 10
+    "gleich": 2454,
+    "zerlegt": 103,
+    "verschmilzt": 105,
+    "gemischt": 9
   },
   "beispiele": {
     "zerlegt": [
@@ -348,13 +348,6 @@
         "id": 194,
         "name": "Macross Zero",
         "titel": 25,
-        "referenz": 2,
-        "anisearch": 2
-      },
-      {
-        "id": 8644,
-        "name": "Sylvanian Families",
-        "titel": 14,
         "referenz": 2,
         "anisearch": 2
       },

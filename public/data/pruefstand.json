@@ -1,12 +1,12 @@
 {
- "erzeugtAm": "2026-12-26T05:29:21.247Z",
+ "erzeugtAm": "2026-12-26T06:20:40.589Z",
  "anbieter": [
   {
    "name": "Amazon",
    "plattform": "primevideo",
-   "gemeldet": 946,
-   "gesamt": 1080,
-   "offen": 134,
+   "gemeldet": 945,
+   "gesamt": 1081,
+   "offen": 136,
    "ohneSeite": 2,
    "suchAdressen": [
     "https://www.amazon.de/s?k=The%20Birth%20Of%20Kitaro%20-%20Das%20Geheimnis%20von%20Gegege&i=instant-video",
@@ -29,6 +29,14 @@
      "titel": "A Wild Last Boss Appeared! Staffel 2 (A Wild Last Boss Appeared! Season 2) · …ACDL6P",
      "seit": "2026-12-11",
      "erneut": "Synchro läuft noch: am 2026-12-04 deutsch bis Folge 7 — bitte erneut melden"
+    },
+    {
+     "url": "https://www.amazon.de/gp/video/detail/amzn1.dv.gti.53f8a74c-8685-461c-9c96-33802f045466",
+     "titel": "Twittering Birds Never Fly: The Clouds Gather"
+    },
+    {
+     "url": "https://www.amazon.de/gp/video/detail/B0FM3RJCHQ",
+     "titel": "The Senior Class"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0B6R47YQ3",

@@ -117,17 +117,43 @@ export function prPfadeSeit(basis, kopf, git = gitLokal) {
 
 /**
  * Stand des Kopfs gegenüber zug für das Tor (F176, Daniel 11.12.2026): { hinter, ueberschneidung }. `ueberschneidung` = Dateien, die der PR ändert
- * und zug seit der Merge-Basis auch geändert hat ([] = keine, null = unlesbar). Enthält der Kopf die Spitze, wird nichts weiter gelesen.
+ * und zug seit der Merge-Basis auch geändert hat ([] = keine, null = unlesbar), ohne Union-Listen und ohne Dateien, die auf beiden Seiten gleich
+ * sind. Enthält der Kopf die Spitze, wird nichts weiter gelesen.
  * Abrufe: ein compare je Aufruf (wie vorher), git statt REST für die zug-Seite; nur wenn git scheitert, ein zweiter compare. Die PR-Seite kommt aus
  * dem compare, bei Liste unlesbar (300 und mehr Dateien) aus git (`prPfadeSeit`).
  */
 export function zugStandAmKopf(gh, repoPfad, kopf, git = gitLokal) {
-  const a = zugAbstandVon(gh, repoPfad, kopf)
+  const a = abstandMitBlobs(gh, repoPfad, kopf)
   if (a.hinter === 0) return { hinter: 0, ueberschneidung: [] }
   const prPfade = a.pfade ?? (a.basis === null ? null : prPfadeSeit(a.basis, kopf, git))
   if (prPfade === null) return { hinter: a.hinter, ueberschneidung: null }
-  const zugPfade = zugPfadeSeit(a.basis, { gh, git, repoPfad })
-  return { hinter: a.hinter, ueberschneidung: zugPfade === null ? null : ohneUnionDateien(ueberschneidung(prPfade, zugPfade), git) }
+  const zug = zugSeite(a.basis, { gh, git, repoPfad })
+  if (zug.pfade === null) return { hinter: a.hinter, ueberschneidung: null }
+  const gemeinsam = ohneUnionDateien(ueberschneidung(prPfade, zug.pfade), git)
+  return { hinter: a.hinter, ueberschneidung: zug.spitzeDa ? ohneGleiche(gemeinsam, a.pfade === null ? kopf : a.blobs, git) : gemeinsam }
+}
+
+/** Blob je Pfad am Stand `ref` (im Klon vorhanden) als Map; `WEG`, wo es die Datei dort nicht gibt. */
+function blobsAm(ref, pfade, git) {
+  const da = new Map(git(['ls-tree', '-z', ref, '--', ...pfade]).split('\0').map((z) => /^\d+ \w+ ([0-9a-f]{40})\t([\s\S]+)$/.exec(z)).filter((m) => m !== null).map((m) => [m[2], m[1]]))
+  return new Map(pfade.map((p) => [p, da.get(p) ?? WEG]))
+}
+
+/**
+ * Aus der Überschneidung die Dateien streichen, die am Kopf und auf zug denselben Inhalt haben (oder in beiden fehlen): daraus wird weder ein Konflikt noch
+ * ein Stand, den nicht schon beide Seiten kennen. Anlass 26.12.2026, Lauf 51902750385: PR 8200 und 8216 trugen denselben nachgezogenen Mutanten-Anker wie
+ * zug, jeder kostete eine Kette. `amKopf` = Map Pfad -> Blob, oder der Kopf selbst, wenn git ihn schon geholt hat. Was unbekannt ist, zählt weiter.
+ */
+function ohneGleiche(gemeinsam, amKopf, git) {
+  if (gemeinsam.length === 0) return gemeinsam
+  try {
+    const hier = typeof amKopf === 'string' ? blobsAm(amKopf, gemeinsam, git) : amKopf
+    const dort = blobsAm(`refs/remotes/origin/${ZUG}`, gemeinsam, git)
+    return gemeinsam.filter((p) => hier.get(p) !== dort.get(p))
+  } catch (e) {
+    console.error(`Inhalt der gemeinsamen Dateien unlesbar, alle zählen: ${String(e?.message ?? e).split('\n')[0]}`)
+    return gemeinsam
+  }
 }
 
 /**

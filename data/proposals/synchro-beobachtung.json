@@ -44,6 +44,13 @@
       "seit": "2026-12-25"
     },
     {
+      "titel": "Das letzte Einhorn",
+      "id": 5000004,
+      "anbieter": "tv: RTLZWEI",
+      "start": "2026-12-25",
+      "seit": "2026-12-26"
+    },
+    {
       "titel": "Spirit Circle",
       "id": 219548,
       "anbieter": "unbekannt",
@@ -163,6 +170,13 @@
       "seit": "2026-12-14"
     },
     {
+      "titel": "I Lost My Adventurer's License, but It's Fine Because I Have an Adorable Daughter Now",
+      "id": 205430,
+      "anbieter": "unbekannt",
+      "start": "2027-01-05",
+      "seit": "2026-12-09"
+    },
+    {
       "titel": "MARRIAGETOXIN Staffel 2",
       "id": 213752,
       "anbieter": "unbekannt",
@@ -277,13 +291,6 @@
     {
       "titel": "Are You a Jirai Girl, Chihara-san?",
       "id": 204579,
-      "anbieter": "unbekannt",
-      "start": "2027-01-08",
-      "seit": "2026-12-09"
-    },
-    {
-      "titel": "I Lost My Adventurer's License, but It's Fine Because I Have an Adorable Daughter Now",
-      "id": 205430,
       "anbieter": "unbekannt",
       "start": "2027-01-08",
       "seit": "2026-12-09"

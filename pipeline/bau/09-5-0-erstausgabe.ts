@@ -21,8 +21,7 @@ import type { Artikel } from '../lib/anisearch-artikel.ts'
 import type { CrSerie } from '../lib/crunchyroll-dub.ts'
 import { vorJapanStart } from '../lib/invarianten.ts'
 import { entfalleneDiscTage } from './erstausgabe-spaetestens.ts'
-import { katalogTage } from './anisearch-titel.ts'
-import { streicheKatalogSubTag } from '../lib/katalog-subtag.ts'
+import { katalogTage, streicheKatalogSubTag } from '../lib/katalog-subtag.ts'
 
 const ladeWikipediaFolgen = (): WikipediaFolgen =>
   readJson<{ titel?: WikipediaFolgen }>('data/wikipedia-folgen.json', {}).titel ?? {}

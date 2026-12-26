@@ -13,6 +13,9 @@ export interface KatalogTag {
   pub?: string[]
 }
 
+/** Titelkennung → Katalogzeile, aus der die Erstausgabe ungefiltert stammt; geprüft wird erst, wenn die Wege stehen. */
+export const katalogTage = new Map<number, KatalogTag>()
+
 const TAG = /^\d{4}-\d{2}-\d{2}$/
 const SIMULCAST_ABSTAND_MS = 7 * 864e5
 

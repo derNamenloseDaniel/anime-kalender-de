@@ -4,9 +4,9 @@
  *
  * Aufruf: npx tsx pipeline/check-katalog-subtag.ts
  */
-import { alle, ergaenzeAnisearchTitel, katalogTage, setzeZusatzPaare } from './bau/anisearch-titel.ts'
+import { alle, ergaenzeAnisearchTitel, setzeZusatzPaare } from './bau/anisearch-titel.ts'
 import { uebernehmeAnisearchErstausgabe } from './bau/09-5-0-erstausgabe.ts'
-import type { KatalogTag } from './lib/katalog-subtag.ts'
+import { katalogTage, streicheKatalogSubTag, type KatalogTag } from './lib/katalog-subtag.ts'
 import type { Title } from '../shared/types.ts'
 
 let fehler = 0
@@ -61,6 +61,9 @@ pruefe('deutscher Tag nur als Monat bleibt', tagNurMonat.deErstausgabe?.von, '20
 pruefe('ohne japanischen Start nichts entschieden', ohneStart.deErstausgabe?.von, '2022-07-06')
 pruefe('ohne Erstausgabe passiert nichts', ohneErstausgabe.deErstausgabe, undefined)
 
+const direkt = { deErstausgabe: { von: '2022-07-06', publisher: 'Crunchyroll' } } as unknown as Title
+pruefe('meldet, ob der Tag gestrichen wurde', [streicheKatalogSubTag(direkt, cr('2022-07-06'), () => false), streicheKatalogSubTag(direkt, cr('2022-07-06'), () => false)], [true, false])
+
 /* Verdrahtung: beide Übernahmewege aus dem Katalog merken sich die Zeile, sonst prüft der Bauschritt nichts. */
 const zeilen = Object.entries(alle())
 const seite = (dub: string): number => Number(zeilen.find(([, e]) => e.dub === dub && e.dvon)![0])
@@ -77,4 +80,4 @@ const eigene = [...gepaart.values()].find((t) => t.id > 6 && t.deErstausgabe)!
 pruefe('eigene aniSearch-Zeile merkt sich den Katalog', katalogTage.get(eigene.id)?.dvon, eigene.deErstausgabe!.von)
 
 if (fehler) process.exit(1)
-console.log('Katalogtag bei Crunchyroll: 16 Fälle grün')
+console.log('Katalogtag bei Crunchyroll: 17 Fälle grün')

@@ -71,7 +71,7 @@ export function kernAbweichungen(kern: Zeile[], bestand: Zeile[]): string[] {
 
 const lies = (datei: string): Title[] => readJson<Title[]>(`${OUT}/${datei}.json`, [])
 /** Der volle Bestand zum Kern: Anime aus `titles.json`, Cartoons mit Termin aus `cartoons.json` (dort gewinnt der Kern ganz, `loadCartoons`). */
-const liesBestand = (): Title[] => [...lies('titles'), ...lies('cartoons')]
+const liesBestand = (): Title[] => [...lies('titles'), ...lies('cartoons'), ...lies('animationsfilme')]
 
 /** Zieht den geschriebenen Kern auf den Stand des geschriebenen Bestands; schreibt nur bei Änderung. */
 export function gleicheKernAn(): void {

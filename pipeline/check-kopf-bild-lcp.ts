@@ -133,11 +133,11 @@ const nachladen = async (r: AppRoute, lage?: { heute: string; grouped: boolean }
 
 console.log('\nReihenfolge der Anforderungen (echtes useNachladeTitel):')
 const ohnePanel = await nachladen(route(undefined))
-pruefe('Datenbank ohne Panel: titles.json, synonyme.json, cartoons.json sofort, dazu die Kachel-Datei des Starts (PR 7166)', [...new Set(gefragt)].sort().join() === 'cartoons,datenbank-kacheln,synonyme,titles', gefragt)
+pruefe('Datenbank ohne Panel: titles.json, synonyme.json, cartoons.json sofort, dazu die Kachel-Datei des Starts (PR 7166)', [...new Set(gefragt)].sort().join() === 'animationsfilme,cartoons,datenbank-kacheln,synonyme,titles', gefragt)
 await act(async () => ohnePanel.unmount())
 gefragt.length = 0
 const fremd = await nachladen(route(22))
-pruefe('Panel mit Titel außerhalb des Kerns: sofort, dazu die Kachel-Datei (das Panel braucht die Dateien selbst)', [...new Set(gefragt)].sort().join() === 'cartoons,datenbank-kacheln,synonyme,titles', gefragt)
+pruefe('Panel mit Titel außerhalb des Kerns: sofort, dazu die Kachel-Datei (das Panel braucht die Dateien selbst)', [...new Set(gefragt)].sort().join() === 'animationsfilme,cartoons,datenbank-kacheln,synonyme,titles', gefragt)
 await act(async () => fremd.unmount())
 gefragt.length = 0
 /* Die Liste hinter dem Panel aus der Kopfdatei wartet wie die großen Dateien auf das Kopfbild (die Datei fehlt hier: 404, `gemerkt` fragt später neu). */
@@ -155,11 +155,11 @@ gefragt.length = 0
 const ohneListe = await nachladen(vorgabe(21, { sort: 'titel' }), { heute: '2026-12-19', grouped: false })
 pruefe('Panel, andere Sortierung: die großen Dateien warten nur auf das Kopfbild, nicht auf Bilder der Liste', gefragt.length === 0 && uhr.offen() === 2, [gefragt, uhr.offen()])
 await schiebe(KOPF_BILD_FRIST_MS)
-pruefe('Panel, andere Sortierung, Kopfbild fertig: titles.json, synonyme.json, cartoons.json sofort, keine Kopfdatei', [...gefragt].sort().join() === 'cartoons,synonyme,titles', gefragt)
+pruefe('Panel, andere Sortierung, Kopfbild fertig: titles.json, synonyme.json, cartoons.json sofort, keine Kopfdatei', [...gefragt].sort().join() === 'animationsfilme,cartoons,synonyme,titles', gefragt)
 await act(async () => ohneListe.unmount())
 gefragt.length = 0
 const takt1 = takt.length
-antworten = { titles: [{ id: 900001, genres: [] }], synonyme: {}, cartoons: [{ id: 900002, genres: [] }] }
+antworten = { titles: [{ id: 900001, genres: [] }], synonyme: {}, cartoons: [{ id: 900002, genres: [] }], animationsfilme: [] }
 const mitPanel = await nachladen(vorgabe(21), { heute: '2026-12-19', grouped: false })
 pruefe('Panel offen: nichts angefordert, die großen Dateien warten auf die Bilder der Liste (Plan; ein Zeitgeber: die Kopfdatei wartet auf das Kopfbild; N-640)', gefragt.length === 0 && uhr.offen() === 1 && takt.length === takt1 + 1, [gefragt, uhr.offen(), takt.length])
 bilder.push(listenBild(false))
@@ -176,7 +176,7 @@ await schiebe(2999)
 /* Die Kopfdatei wartet seit dem Öffnen (100 ms länger); hier fehlt sie (404). */
 pruefe('Panel offen, 2999 ms ohne Kopfbild: noch keine der großen Dateien angefordert', [...gefragt].sort().join() === 'datenbank-kopf,meta', gefragt)
 await schiebe(1)
-pruefe('Panel offen, Frist 3000 ms erreicht: alle drei angefordert, kein Zeitgeber übrig', [...gefragt].sort().join() === 'cartoons,datenbank-kopf,meta,synonyme,titles' && uhr.offen() === 0, [gefragt, uhr.offen()])
+pruefe('Panel offen, Frist 3000 ms erreicht: alle drei angefordert, kein Zeitgeber übrig', [...gefragt].sort().join() === 'animationsfilme,cartoons,datenbank-kopf,meta,synonyme,titles' && uhr.offen() === 0, [gefragt, uhr.offen()])
 pruefe('Panel offen, nach der Frist: Liste und Cartoons kommen im Zustand an', geladen?.allTitles?.map((t) => t.id).join() === '900001' && geladen.cartoons?.map((t) => t.id).join() === '900002', [geladen?.allTitles, geladen?.cartoons])
 await act(async () => mitPanel.unmount())
 antworten = {}
@@ -249,7 +249,7 @@ pruefe('Abruf scheitert: nichts, kein Fehler', (await ladeKopfListe('2026-12-19'
   gefragt.length = 0
   const takt0 = takt.length
   const mitKopf = await nachladen(vorgabe(21), { heute: '2026-12-19', grouped: false })
-  pruefe('Panel, Vorgabe: Kopfdatei angefordert, titles.json noch nicht', gefragt.includes('datenbank-kopf') && !gefragt.includes('titles') && !gefragt.includes('cartoons') && !gefragt.includes('synonyme'), gefragt)
+  pruefe('Panel, Vorgabe: Kopfdatei angefordert, titles.json noch nicht', gefragt.includes('datenbank-kopf') && !gefragt.includes('titles') && !gefragt.includes('cartoons') && !gefragt.includes('animationsfilme') && !gefragt.includes('synonyme'), gefragt)
   pruefe('Panel, Vorgabe: die Liste steht aus der Kopfdatei (31, 32) mit den Zahlen der ganzen Liste', geladen?.startTitel?.map((t) => t.id).join() === '31,32' && geladen.teil?.ergebnisse === 120, [geladen?.startTitel, geladen?.teil])
   pruefe('Panel, Vorgabe: der Plan wartet auf die Bilder der Liste', takt.length === takt0 + 1 && geladen?.allTitles === undefined, [takt0, takt.length])
   bilder.push(listenBild(true))

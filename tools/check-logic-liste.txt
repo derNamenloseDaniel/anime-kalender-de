@@ -191,6 +191,10 @@ pipeline/check-bild-und-synchro.ts
 pipeline/check-bookworm-dublette.ts
 pipeline/check-by-id-eingefroren.ts
 pipeline/check-animationsfilm.ts
+pipeline/check-animationsfilm-anzeige.ts
+pipeline/check-animationsfilm-ausgabe.ts
+pipeline/check-animationsfilm-kern.ts
+pipeline/check-animationsfilm-panel.ts
 pipeline/check-cartoon-aufnahme-bau.ts
 pipeline/check-cartoon-aufnahme.ts
 pipeline/check-cartoon-belege-bau.ts
@@ -1316,6 +1320,7 @@ pipeline/check-cr-sammelblock.ts
 pipeline/check-auto-release-je-titel.ts
 tools/daten-detektiv-regeln-rundgang.test.ts
 tools/daten-detektiv-regeln-meldungen.test.ts
+tools/daten-detektiv-regeln-filme.test.ts
 tools/daten-detektiv-regeln-zeit.test.ts
 tools/daten-detektiv-regeln-verpasst.test.ts
 tools/daten-detektiv-regeln-faellig.test.ts

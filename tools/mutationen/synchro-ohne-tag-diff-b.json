@@ -2288,182 +2288,12 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-kopf.tsx:408 ?: Zweige vertauscht",
+    "name": "web/src/components/detail/antwort-kopf.tsx:413 ?: Zweige vertauscht",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "antwort.hatSynchro ? undefined : ohneTagVon(title)",
         "ersetze": "antwort.hatSynchro ? ohneTagVon(title) : undefined",
-        "zeile": 408
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
-      "npx tsx pipeline/check-termin-offen-karte.ts",
-      "npx tsx pipeline/check-synchro-termin-offen.ts",
-      "npx tsx pipeline/check-omu-ohne-termin.ts"
-    ]
-  },
-  {
-    "name": "web/src/components/detail/antwort-kopf.tsx:408 Parameter am Aufrufort entfernt ohneTagVon (1. von 1)",
-    "aenderungen": [
-      {
-        "datei": "web/src/components/detail/antwort-kopf.tsx",
-        "suche": "ohneTagVon(title)",
-        "ersetze": "ohneTagVon()",
-        "zeile": 408
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
-      "npx tsx pipeline/check-termin-offen-karte.ts",
-      "npx tsx pipeline/check-synchro-termin-offen.ts",
-      "npx tsx pipeline/check-omu-ohne-termin.ts"
-    ]
-  },
-  {
-    "name": "web/src/components/detail/antwort-kopf.tsx:410 Anweisung → if (false)",
-    "aenderungen": [
-      {
-        "datei": "web/src/components/detail/antwort-kopf.tsx",
-        "suche": "haupt = T('antwort.synchroAngekuendigt')",
-        "ersetze": "{ if (false) haupt = T('antwort.synchroAngekuendigt') }",
-        "zeile": 410
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
-      "npx tsx pipeline/check-termin-offen-karte.ts",
-      "npx tsx pipeline/check-synchro-termin-offen.ts",
-      "npx tsx pipeline/check-omu-ohne-termin.ts"
-    ]
-  },
-  {
-    "name": "web/src/components/detail/antwort-kopf.tsx:410 Parameter am Aufrufort entfernt T (1. von 1)",
-    "aenderungen": [
-      {
-        "datei": "web/src/components/detail/antwort-kopf.tsx",
-        "suche": "T('antwort.synchroAngekuendigt')",
-        "ersetze": "T()",
-        "zeile": 410
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
-      "npx tsx pipeline/check-termin-offen-karte.ts",
-      "npx tsx pipeline/check-synchro-termin-offen.ts",
-      "npx tsx pipeline/check-omu-ohne-termin.ts"
-    ]
-  },
-  {
-    "name": "web/src/components/detail/antwort-kopf.tsx:411 Anweisung → if (false)",
-    "aenderungen": [
-      {
-        "datei": "web/src/components/detail/antwort-kopf.tsx",
-        "suche": "neben = synchroOhneTagZeile(ohneTag)",
-        "ersetze": "{ if (false) neben = synchroOhneTagZeile(ohneTag) }",
-        "zeile": 411
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
-      "npx tsx pipeline/check-termin-offen-karte.ts",
-      "npx tsx pipeline/check-synchro-termin-offen.ts",
-      "npx tsx pipeline/check-omu-ohne-termin.ts"
-    ]
-  },
-  {
-    "name": "web/src/components/detail/antwort-kopf.tsx:411 Parameter am Aufrufort entfernt synchroOhneTagZeile (1. von 1)",
-    "aenderungen": [
-      {
-        "datei": "web/src/components/detail/antwort-kopf.tsx",
-        "suche": "synchroOhneTagZeile(ohneTag)",
-        "ersetze": "synchroOhneTagZeile()",
-        "zeile": 411
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
-      "npx tsx pipeline/check-termin-offen-karte.ts",
-      "npx tsx pipeline/check-synchro-termin-offen.ts",
-      "npx tsx pipeline/check-omu-ohne-termin.ts"
-    ]
-  },
-  {
-    "name": "web/src/components/detail/antwort-kopf.tsx:412 Anweisung → if (false)",
-    "aenderungen": [
-      {
-        "datei": "web/src/components/detail/antwort-kopf.tsx",
-        "suche": "nebenTitel = ohneTagQuelle(ohneTag, T)",
-        "ersetze": "{ if (false) nebenTitel = ohneTagQuelle(ohneTag, T) }",
-        "zeile": 412
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
-      "npx tsx pipeline/check-termin-offen-karte.ts",
-      "npx tsx pipeline/check-synchro-termin-offen.ts",
-      "npx tsx pipeline/check-omu-ohne-termin.ts"
-    ]
-  },
-  {
-    "name": "web/src/components/detail/antwort-kopf.tsx:412 Argumente getauscht ohneTagQuelle",
-    "aenderungen": [
-      {
-        "datei": "web/src/components/detail/antwort-kopf.tsx",
-        "suche": "ohneTagQuelle(ohneTag, T)",
-        "ersetze": "ohneTagQuelle(T, ohneTag)",
-        "zeile": 412
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
-      "npx tsx pipeline/check-termin-offen-karte.ts",
-      "npx tsx pipeline/check-synchro-termin-offen.ts",
-      "npx tsx pipeline/check-omu-ohne-termin.ts"
-    ]
-  },
-  {
-    "name": "web/src/components/detail/antwort-kopf.tsx:412 Parameter am Aufrufort entfernt ohneTagQuelle (1. von 2)",
-    "aenderungen": [
-      {
-        "datei": "web/src/components/detail/antwort-kopf.tsx",
-        "suche": "ohneTagQuelle(ohneTag, T)",
-        "ersetze": "ohneTagQuelle(T)",
-        "zeile": 412
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
-      "npx tsx pipeline/check-termin-offen-karte.ts",
-      "npx tsx pipeline/check-synchro-termin-offen.ts",
-      "npx tsx pipeline/check-omu-ohne-termin.ts"
-    ]
-  },
-  {
-    "name": "web/src/components/detail/antwort-kopf.tsx:412 Parameter am Aufrufort entfernt ohneTagQuelle (2. von 2)",
-    "aenderungen": [
-      {
-        "datei": "web/src/components/detail/antwort-kopf.tsx",
-        "suche": "ohneTagQuelle(ohneTag, T)",
-        "ersetze": "ohneTagQuelle(ohneTag)",
-        "zeile": 412
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
-      "npx tsx pipeline/check-termin-offen-karte.ts",
-      "npx tsx pipeline/check-synchro-termin-offen.ts",
-      "npx tsx pipeline/check-omu-ohne-termin.ts"
-    ]
-  },
-  {
-    "name": "web/src/components/detail/antwort-kopf.tsx:413 Anweisung → if (false)",
-    "aenderungen": [
-      {
-        "datei": "web/src/components/detail/antwort-kopf.tsx",
-        "suche": "gedaempft = false",
-        "ersetze": "{ if (false) gedaempft = false }",
         "zeile": 413
       }
     ],
@@ -2475,200 +2305,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-kopf.tsx:442 ?: Zweige vertauscht",
-    "aenderungen": [
-      {
-        "datei": "web/src/components/detail/antwort-kopf.tsx",
-        "suche": "title.westlich || title.ankuendigung?.synchro === 'angekuendigt' ? undefined : title.synchroAnkuendigung",
-        "ersetze": "title.westlich || title.ankuendigung?.synchro === 'angekuendigt' ? title.synchroAnkuendigung : undefined",
-        "zeile": 442
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
-      "npx tsx pipeline/check-termin-offen-karte.ts",
-      "npx tsx pipeline/check-synchro-termin-offen.ts",
-      "npx tsx pipeline/check-omu-ohne-termin.ts"
-    ]
-  },
-  {
-    "name": "web/src/components/detail/antwort-kopf.tsx:442 || → &&",
-    "aenderungen": [
-      {
-        "datei": "web/src/components/detail/antwort-kopf.tsx",
-        "suche": "title.westlich || title.ankuendigung?.synchro === 'angekuendigt'",
-        "ersetze": "title.westlich && title.ankuendigung?.synchro === 'angekuendigt'",
-        "zeile": 442
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
-      "npx tsx pipeline/check-termin-offen-karte.ts",
-      "npx tsx pipeline/check-synchro-termin-offen.ts",
-      "npx tsx pipeline/check-omu-ohne-termin.ts"
-    ]
-  },
-  {
-    "name": "web/src/components/detail/antwort-kopf.tsx:442 === → !==",
-    "aenderungen": [
-      {
-        "datei": "web/src/components/detail/antwort-kopf.tsx",
-        "suche": "title.ankuendigung?.synchro === 'angekuendigt'",
-        "ersetze": "title.ankuendigung?.synchro !== 'angekuendigt'",
-        "zeile": 442
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
-      "npx tsx pipeline/check-termin-offen-karte.ts",
-      "npx tsx pipeline/check-synchro-termin-offen.ts",
-      "npx tsx pipeline/check-omu-ohne-termin.ts"
-    ]
-  },
-  {
-    "name": "web/src/components/detail/antwort-kopf.tsx:446 Anweisung → if (false)",
-    "aenderungen": [
-      {
-        "datei": "web/src/components/detail/antwort-kopf.tsx",
-        "suche": "return T('antwort.ankuendigungQuelle', { anbieter: hostVon(ohneTag.quelle), datum: formatDate(ohneTag.stand) })",
-        "ersetze": "{ if (false) return T('antwort.ankuendigungQuelle', { anbieter: hostVon(ohneTag.quelle), datum: formatDate(ohneTag.stand) }) }",
-        "zeile": 446
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
-      "npx tsx pipeline/check-termin-offen-karte.ts",
-      "npx tsx pipeline/check-synchro-termin-offen.ts",
-      "npx tsx pipeline/check-omu-ohne-termin.ts"
-    ]
-  },
-  {
-    "name": "web/src/components/detail/antwort-kopf.tsx:446 Argumente getauscht T",
-    "aenderungen": [
-      {
-        "datei": "web/src/components/detail/antwort-kopf.tsx",
-        "suche": "T('antwort.ankuendigungQuelle', { anbieter: hostVon(ohneTag.quelle), datum: formatDate(ohneTag.stand) })",
-        "ersetze": "T({ anbieter: hostVon(ohneTag.quelle), datum: formatDate(ohneTag.stand) }, 'antwort.ankuendigungQuelle')",
-        "zeile": 446
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
-      "npx tsx pipeline/check-termin-offen-karte.ts",
-      "npx tsx pipeline/check-synchro-termin-offen.ts",
-      "npx tsx pipeline/check-omu-ohne-termin.ts"
-    ]
-  },
-  {
-    "name": "web/src/components/detail/antwort-kopf.tsx:446 Parameter am Aufrufort entfernt T (1. von 2)",
-    "aenderungen": [
-      {
-        "datei": "web/src/components/detail/antwort-kopf.tsx",
-        "suche": "T('antwort.ankuendigungQuelle', { anbieter: hostVon(ohneTag.quelle), datum: formatDate(ohneTag.stand) })",
-        "ersetze": "T({ anbieter: hostVon(ohneTag.quelle), datum: formatDate(ohneTag.stand) })",
-        "zeile": 446
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
-      "npx tsx pipeline/check-termin-offen-karte.ts",
-      "npx tsx pipeline/check-synchro-termin-offen.ts",
-      "npx tsx pipeline/check-omu-ohne-termin.ts"
-    ]
-  },
-  {
-    "name": "web/src/components/detail/antwort-kopf.tsx:446 Parameter am Aufrufort entfernt T (2. von 2)",
-    "aenderungen": [
-      {
-        "datei": "web/src/components/detail/antwort-kopf.tsx",
-        "suche": "T('antwort.ankuendigungQuelle', { anbieter: hostVon(ohneTag.quelle), datum: formatDate(ohneTag.stand) })",
-        "ersetze": "T('antwort.ankuendigungQuelle')",
-        "zeile": 446
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
-      "npx tsx pipeline/check-termin-offen-karte.ts",
-      "npx tsx pipeline/check-synchro-termin-offen.ts",
-      "npx tsx pipeline/check-omu-ohne-termin.ts"
-    ]
-  },
-  {
-    "name": "web/src/components/detail/antwort-kopf.tsx:446 Objekt-Eigenschaft entfernt anbieter",
-    "aenderungen": [
-      {
-        "datei": "web/src/components/detail/antwort-kopf.tsx",
-        "suche": "anbieter: hostVon(ohneTag.quelle)",
-        "ersetze": "...{}",
-        "zeile": 446
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
-      "npx tsx pipeline/check-termin-offen-karte.ts",
-      "npx tsx pipeline/check-synchro-termin-offen.ts",
-      "npx tsx pipeline/check-omu-ohne-termin.ts"
-    ]
-  },
-  {
-    "name": "web/src/components/detail/antwort-kopf.tsx:446 Parameter am Aufrufort entfernt hostVon (1. von 1)",
-    "aenderungen": [
-      {
-        "datei": "web/src/components/detail/antwort-kopf.tsx",
-        "suche": "hostVon(ohneTag.quelle)",
-        "ersetze": "hostVon()",
-        "zeile": 446
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
-      "npx tsx pipeline/check-termin-offen-karte.ts",
-      "npx tsx pipeline/check-synchro-termin-offen.ts",
-      "npx tsx pipeline/check-omu-ohne-termin.ts"
-    ]
-  },
-  {
-    "name": "web/src/components/detail/antwort-kopf.tsx:446 Objekt-Eigenschaft entfernt datum",
-    "aenderungen": [
-      {
-        "datei": "web/src/components/detail/antwort-kopf.tsx",
-        "suche": "datum: formatDate(ohneTag.stand)",
-        "ersetze": "...{}",
-        "zeile": 446
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
-      "npx tsx pipeline/check-termin-offen-karte.ts",
-      "npx tsx pipeline/check-synchro-termin-offen.ts",
-      "npx tsx pipeline/check-omu-ohne-termin.ts"
-    ]
-  },
-  {
-    "name": "web/src/components/detail/antwort-kopf.tsx:446 Parameter am Aufrufort entfernt formatDate (1. von 1)",
-    "aenderungen": [
-      {
-        "datei": "web/src/components/detail/antwort-kopf.tsx",
-        "suche": "formatDate(ohneTag.stand)",
-        "ersetze": "formatDate()",
-        "zeile": 446
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
-      "npx tsx pipeline/check-termin-offen-karte.ts",
-      "npx tsx pipeline/check-synchro-termin-offen.ts",
-      "npx tsx pipeline/check-omu-ohne-termin.ts"
-    ]
-  },
-  {
-    "name": "web/src/components/detail/antwort-kopf.tsx:492 Parameter am Aufrufort entfernt ohneTagVon (1. von 1)",
+    "name": "web/src/components/detail/antwort-kopf.tsx:413 Parameter am Aufrufort entfernt ohneTagVon (1. von 1)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "ohneTagVon(title)",
         "ersetze": "ohneTagVon()",
-        "zeile": 492
+        "zeile": 413
       }
     ],
     "tests": [
@@ -2679,13 +2322,64 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-kopf.tsx:497 Parameter am Aufrufort entfernt synchroOhneTagZeile (1. von 1)",
+    "name": "web/src/components/detail/antwort-kopf.tsx:415 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/antwort-kopf.tsx",
+        "suche": "haupt = T('antwort.synchroAngekuendigt')",
+        "ersetze": "{ if (false) haupt = T('antwort.synchroAngekuendigt') }",
+        "zeile": 415
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
+      "npx tsx pipeline/check-termin-offen-karte.ts",
+      "npx tsx pipeline/check-synchro-termin-offen.ts",
+      "npx tsx pipeline/check-omu-ohne-termin.ts"
+    ]
+  },
+  {
+    "name": "web/src/components/detail/antwort-kopf.tsx:415 Parameter am Aufrufort entfernt T (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/antwort-kopf.tsx",
+        "suche": "T('antwort.synchroAngekuendigt')",
+        "ersetze": "T()",
+        "zeile": 415
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
+      "npx tsx pipeline/check-termin-offen-karte.ts",
+      "npx tsx pipeline/check-synchro-termin-offen.ts",
+      "npx tsx pipeline/check-omu-ohne-termin.ts"
+    ]
+  },
+  {
+    "name": "web/src/components/detail/antwort-kopf.tsx:416 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/antwort-kopf.tsx",
+        "suche": "neben = synchroOhneTagZeile(ohneTag)",
+        "ersetze": "{ if (false) neben = synchroOhneTagZeile(ohneTag) }",
+        "zeile": 416
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
+      "npx tsx pipeline/check-termin-offen-karte.ts",
+      "npx tsx pipeline/check-synchro-termin-offen.ts",
+      "npx tsx pipeline/check-omu-ohne-termin.ts"
+    ]
+  },
+  {
+    "name": "web/src/components/detail/antwort-kopf.tsx:416 Parameter am Aufrufort entfernt synchroOhneTagZeile (1. von 1)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "synchroOhneTagZeile(ohneTag)",
         "ersetze": "synchroOhneTagZeile()",
-        "zeile": 497
+        "zeile": 416
       }
     ],
     "tests": [
@@ -2696,13 +2390,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-kopf.tsx:497 Argumente getauscht deSeitZeile",
+    "name": "web/src/components/detail/antwort-kopf.tsx:417 Anweisung → if (false)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
-        "suche": "deSeitZeile(title, T, !premiere)",
-        "ersetze": "deSeitZeile(T, title, !premiere)",
-        "zeile": 497
+        "suche": "nebenTitel = ohneTagQuelle(ohneTag, T)",
+        "ersetze": "{ if (false) nebenTitel = ohneTagQuelle(ohneTag, T) }",
+        "zeile": 417
       }
     ],
     "tests": [
@@ -2713,64 +2407,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-kopf.tsx:497 Parameter am Aufrufort entfernt deSeitZeile (1. von 3)",
-    "aenderungen": [
-      {
-        "datei": "web/src/components/detail/antwort-kopf.tsx",
-        "suche": "deSeitZeile(title, T, !premiere)",
-        "ersetze": "deSeitZeile(T, !premiere)",
-        "zeile": 497
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
-      "npx tsx pipeline/check-termin-offen-karte.ts",
-      "npx tsx pipeline/check-synchro-termin-offen.ts",
-      "npx tsx pipeline/check-omu-ohne-termin.ts"
-    ]
-  },
-  {
-    "name": "web/src/components/detail/antwort-kopf.tsx:497 Parameter am Aufrufort entfernt deSeitZeile (2. von 3)",
-    "aenderungen": [
-      {
-        "datei": "web/src/components/detail/antwort-kopf.tsx",
-        "suche": "deSeitZeile(title, T, !premiere)",
-        "ersetze": "deSeitZeile(title, !premiere)",
-        "zeile": 497
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
-      "npx tsx pipeline/check-termin-offen-karte.ts",
-      "npx tsx pipeline/check-synchro-termin-offen.ts",
-      "npx tsx pipeline/check-omu-ohne-termin.ts"
-    ]
-  },
-  {
-    "name": "web/src/components/detail/antwort-kopf.tsx:497 Parameter am Aufrufort entfernt deSeitZeile (3. von 3)",
-    "aenderungen": [
-      {
-        "datei": "web/src/components/detail/antwort-kopf.tsx",
-        "suche": "deSeitZeile(title, T, !premiere)",
-        "ersetze": "deSeitZeile(title, T)",
-        "zeile": 497
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
-      "npx tsx pipeline/check-termin-offen-karte.ts",
-      "npx tsx pipeline/check-synchro-termin-offen.ts",
-      "npx tsx pipeline/check-omu-ohne-termin.ts"
-    ]
-  },
-  {
-    "name": "web/src/components/detail/antwort-kopf.tsx:499 Argumente getauscht ohneTagQuelle",
+    "name": "web/src/components/detail/antwort-kopf.tsx:417 Argumente getauscht ohneTagQuelle",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "ohneTagQuelle(ohneTag, T)",
         "ersetze": "ohneTagQuelle(T, ohneTag)",
-        "zeile": 499
+        "zeile": 417
       }
     ],
     "tests": [
@@ -2781,13 +2424,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-kopf.tsx:499 Parameter am Aufrufort entfernt ohneTagQuelle (1. von 2)",
+    "name": "web/src/components/detail/antwort-kopf.tsx:417 Parameter am Aufrufort entfernt ohneTagQuelle (1. von 2)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "ohneTagQuelle(ohneTag, T)",
         "ersetze": "ohneTagQuelle(T)",
-        "zeile": 499
+        "zeile": 417
       }
     ],
     "tests": [
@@ -2798,13 +2441,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-kopf.tsx:499 Parameter am Aufrufort entfernt ohneTagQuelle (2. von 2)",
+    "name": "web/src/components/detail/antwort-kopf.tsx:417 Parameter am Aufrufort entfernt ohneTagQuelle (2. von 2)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "ohneTagQuelle(ohneTag, T)",
         "ersetze": "ohneTagQuelle(ohneTag)",
-        "zeile": 499
+        "zeile": 417
       }
     ],
     "tests": [
@@ -2815,13 +2458,370 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-kopf.tsx:502 ?: Zweige vertauscht",
+    "name": "web/src/components/detail/antwort-kopf.tsx:418 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/antwort-kopf.tsx",
+        "suche": "gedaempft = false",
+        "ersetze": "{ if (false) gedaempft = false }",
+        "zeile": 418
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
+      "npx tsx pipeline/check-termin-offen-karte.ts",
+      "npx tsx pipeline/check-synchro-termin-offen.ts",
+      "npx tsx pipeline/check-omu-ohne-termin.ts"
+    ]
+  },
+  {
+    "name": "web/src/components/detail/antwort-kopf.tsx:447 ?: Zweige vertauscht",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/antwort-kopf.tsx",
+        "suche": "title.westlich || title.ankuendigung?.synchro === 'angekuendigt' ? undefined : title.synchroAnkuendigung",
+        "ersetze": "title.westlich || title.ankuendigung?.synchro === 'angekuendigt' ? title.synchroAnkuendigung : undefined",
+        "zeile": 447
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
+      "npx tsx pipeline/check-termin-offen-karte.ts",
+      "npx tsx pipeline/check-synchro-termin-offen.ts",
+      "npx tsx pipeline/check-omu-ohne-termin.ts"
+    ]
+  },
+  {
+    "name": "web/src/components/detail/antwort-kopf.tsx:447 || → &&",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/antwort-kopf.tsx",
+        "suche": "title.westlich || title.ankuendigung?.synchro === 'angekuendigt'",
+        "ersetze": "title.westlich && title.ankuendigung?.synchro === 'angekuendigt'",
+        "zeile": 447
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
+      "npx tsx pipeline/check-termin-offen-karte.ts",
+      "npx tsx pipeline/check-synchro-termin-offen.ts",
+      "npx tsx pipeline/check-omu-ohne-termin.ts"
+    ]
+  },
+  {
+    "name": "web/src/components/detail/antwort-kopf.tsx:447 === → !==",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/antwort-kopf.tsx",
+        "suche": "title.ankuendigung?.synchro === 'angekuendigt'",
+        "ersetze": "title.ankuendigung?.synchro !== 'angekuendigt'",
+        "zeile": 447
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
+      "npx tsx pipeline/check-termin-offen-karte.ts",
+      "npx tsx pipeline/check-synchro-termin-offen.ts",
+      "npx tsx pipeline/check-omu-ohne-termin.ts"
+    ]
+  },
+  {
+    "name": "web/src/components/detail/antwort-kopf.tsx:451 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/antwort-kopf.tsx",
+        "suche": "return T('antwort.ankuendigungQuelle', { anbieter: hostVon(ohneTag.quelle), datum: formatDate(ohneTag.stand) })",
+        "ersetze": "{ if (false) return T('antwort.ankuendigungQuelle', { anbieter: hostVon(ohneTag.quelle), datum: formatDate(ohneTag.stand) }) }",
+        "zeile": 451
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
+      "npx tsx pipeline/check-termin-offen-karte.ts",
+      "npx tsx pipeline/check-synchro-termin-offen.ts",
+      "npx tsx pipeline/check-omu-ohne-termin.ts"
+    ]
+  },
+  {
+    "name": "web/src/components/detail/antwort-kopf.tsx:451 Argumente getauscht T",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/antwort-kopf.tsx",
+        "suche": "T('antwort.ankuendigungQuelle', { anbieter: hostVon(ohneTag.quelle), datum: formatDate(ohneTag.stand) })",
+        "ersetze": "T({ anbieter: hostVon(ohneTag.quelle), datum: formatDate(ohneTag.stand) }, 'antwort.ankuendigungQuelle')",
+        "zeile": 451
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
+      "npx tsx pipeline/check-termin-offen-karte.ts",
+      "npx tsx pipeline/check-synchro-termin-offen.ts",
+      "npx tsx pipeline/check-omu-ohne-termin.ts"
+    ]
+  },
+  {
+    "name": "web/src/components/detail/antwort-kopf.tsx:451 Parameter am Aufrufort entfernt T (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/antwort-kopf.tsx",
+        "suche": "T('antwort.ankuendigungQuelle', { anbieter: hostVon(ohneTag.quelle), datum: formatDate(ohneTag.stand) })",
+        "ersetze": "T({ anbieter: hostVon(ohneTag.quelle), datum: formatDate(ohneTag.stand) })",
+        "zeile": 451
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
+      "npx tsx pipeline/check-termin-offen-karte.ts",
+      "npx tsx pipeline/check-synchro-termin-offen.ts",
+      "npx tsx pipeline/check-omu-ohne-termin.ts"
+    ]
+  },
+  {
+    "name": "web/src/components/detail/antwort-kopf.tsx:451 Parameter am Aufrufort entfernt T (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/antwort-kopf.tsx",
+        "suche": "T('antwort.ankuendigungQuelle', { anbieter: hostVon(ohneTag.quelle), datum: formatDate(ohneTag.stand) })",
+        "ersetze": "T('antwort.ankuendigungQuelle')",
+        "zeile": 451
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
+      "npx tsx pipeline/check-termin-offen-karte.ts",
+      "npx tsx pipeline/check-synchro-termin-offen.ts",
+      "npx tsx pipeline/check-omu-ohne-termin.ts"
+    ]
+  },
+  {
+    "name": "web/src/components/detail/antwort-kopf.tsx:451 Objekt-Eigenschaft entfernt anbieter",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/antwort-kopf.tsx",
+        "suche": "anbieter: hostVon(ohneTag.quelle)",
+        "ersetze": "...{}",
+        "zeile": 451
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
+      "npx tsx pipeline/check-termin-offen-karte.ts",
+      "npx tsx pipeline/check-synchro-termin-offen.ts",
+      "npx tsx pipeline/check-omu-ohne-termin.ts"
+    ]
+  },
+  {
+    "name": "web/src/components/detail/antwort-kopf.tsx:451 Parameter am Aufrufort entfernt hostVon (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/antwort-kopf.tsx",
+        "suche": "hostVon(ohneTag.quelle)",
+        "ersetze": "hostVon()",
+        "zeile": 451
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
+      "npx tsx pipeline/check-termin-offen-karte.ts",
+      "npx tsx pipeline/check-synchro-termin-offen.ts",
+      "npx tsx pipeline/check-omu-ohne-termin.ts"
+    ]
+  },
+  {
+    "name": "web/src/components/detail/antwort-kopf.tsx:451 Objekt-Eigenschaft entfernt datum",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/antwort-kopf.tsx",
+        "suche": "datum: formatDate(ohneTag.stand)",
+        "ersetze": "...{}",
+        "zeile": 451
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
+      "npx tsx pipeline/check-termin-offen-karte.ts",
+      "npx tsx pipeline/check-synchro-termin-offen.ts",
+      "npx tsx pipeline/check-omu-ohne-termin.ts"
+    ]
+  },
+  {
+    "name": "web/src/components/detail/antwort-kopf.tsx:451 Parameter am Aufrufort entfernt formatDate (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/antwort-kopf.tsx",
+        "suche": "formatDate(ohneTag.stand)",
+        "ersetze": "formatDate()",
+        "zeile": 451
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
+      "npx tsx pipeline/check-termin-offen-karte.ts",
+      "npx tsx pipeline/check-synchro-termin-offen.ts",
+      "npx tsx pipeline/check-omu-ohne-termin.ts"
+    ]
+  },
+  {
+    "name": "web/src/components/detail/antwort-kopf.tsx:497 Parameter am Aufrufort entfernt ohneTagVon (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/antwort-kopf.tsx",
+        "suche": "ohneTagVon(title)",
+        "ersetze": "ohneTagVon()",
+        "zeile": 497
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
+      "npx tsx pipeline/check-termin-offen-karte.ts",
+      "npx tsx pipeline/check-synchro-termin-offen.ts",
+      "npx tsx pipeline/check-omu-ohne-termin.ts"
+    ]
+  },
+  {
+    "name": "web/src/components/detail/antwort-kopf.tsx:502 Parameter am Aufrufort entfernt synchroOhneTagZeile (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/antwort-kopf.tsx",
+        "suche": "synchroOhneTagZeile(ohneTag)",
+        "ersetze": "synchroOhneTagZeile()",
+        "zeile": 502
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
+      "npx tsx pipeline/check-termin-offen-karte.ts",
+      "npx tsx pipeline/check-synchro-termin-offen.ts",
+      "npx tsx pipeline/check-omu-ohne-termin.ts"
+    ]
+  },
+  {
+    "name": "web/src/components/detail/antwort-kopf.tsx:502 Argumente getauscht deSeitZeile",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/antwort-kopf.tsx",
+        "suche": "deSeitZeile(title, T, !premiere)",
+        "ersetze": "deSeitZeile(T, title, !premiere)",
+        "zeile": 502
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
+      "npx tsx pipeline/check-termin-offen-karte.ts",
+      "npx tsx pipeline/check-synchro-termin-offen.ts",
+      "npx tsx pipeline/check-omu-ohne-termin.ts"
+    ]
+  },
+  {
+    "name": "web/src/components/detail/antwort-kopf.tsx:502 Parameter am Aufrufort entfernt deSeitZeile (1. von 3)",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/antwort-kopf.tsx",
+        "suche": "deSeitZeile(title, T, !premiere)",
+        "ersetze": "deSeitZeile(T, !premiere)",
+        "zeile": 502
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
+      "npx tsx pipeline/check-termin-offen-karte.ts",
+      "npx tsx pipeline/check-synchro-termin-offen.ts",
+      "npx tsx pipeline/check-omu-ohne-termin.ts"
+    ]
+  },
+  {
+    "name": "web/src/components/detail/antwort-kopf.tsx:502 Parameter am Aufrufort entfernt deSeitZeile (2. von 3)",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/antwort-kopf.tsx",
+        "suche": "deSeitZeile(title, T, !premiere)",
+        "ersetze": "deSeitZeile(title, !premiere)",
+        "zeile": 502
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
+      "npx tsx pipeline/check-termin-offen-karte.ts",
+      "npx tsx pipeline/check-synchro-termin-offen.ts",
+      "npx tsx pipeline/check-omu-ohne-termin.ts"
+    ]
+  },
+  {
+    "name": "web/src/components/detail/antwort-kopf.tsx:502 Parameter am Aufrufort entfernt deSeitZeile (3. von 3)",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/antwort-kopf.tsx",
+        "suche": "deSeitZeile(title, T, !premiere)",
+        "ersetze": "deSeitZeile(title, T)",
+        "zeile": 502
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
+      "npx tsx pipeline/check-termin-offen-karte.ts",
+      "npx tsx pipeline/check-synchro-termin-offen.ts",
+      "npx tsx pipeline/check-omu-ohne-termin.ts"
+    ]
+  },
+  {
+    "name": "web/src/components/detail/antwort-kopf.tsx:504 Argumente getauscht ohneTagQuelle",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/antwort-kopf.tsx",
+        "suche": "ohneTagQuelle(ohneTag, T)",
+        "ersetze": "ohneTagQuelle(T, ohneTag)",
+        "zeile": 504
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
+      "npx tsx pipeline/check-termin-offen-karte.ts",
+      "npx tsx pipeline/check-synchro-termin-offen.ts",
+      "npx tsx pipeline/check-omu-ohne-termin.ts"
+    ]
+  },
+  {
+    "name": "web/src/components/detail/antwort-kopf.tsx:504 Parameter am Aufrufort entfernt ohneTagQuelle (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/antwort-kopf.tsx",
+        "suche": "ohneTagQuelle(ohneTag, T)",
+        "ersetze": "ohneTagQuelle(T)",
+        "zeile": 504
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
+      "npx tsx pipeline/check-termin-offen-karte.ts",
+      "npx tsx pipeline/check-synchro-termin-offen.ts",
+      "npx tsx pipeline/check-omu-ohne-termin.ts"
+    ]
+  },
+  {
+    "name": "web/src/components/detail/antwort-kopf.tsx:504 Parameter am Aufrufort entfernt ohneTagQuelle (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/antwort-kopf.tsx",
+        "suche": "ohneTagQuelle(ohneTag, T)",
+        "ersetze": "ohneTagQuelle(ohneTag)",
+        "zeile": 504
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
+      "npx tsx pipeline/check-termin-offen-karte.ts",
+      "npx tsx pipeline/check-synchro-termin-offen.ts",
+      "npx tsx pipeline/check-omu-ohne-termin.ts"
+    ]
+  },
+  {
+    "name": "web/src/components/detail/antwort-kopf.tsx:507 ?: Zweige vertauscht",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "title.deErstausgabe && (!premiere || title.deErstausgabe.quelle)\n      ? T(deSeitQuelleSchluessel(title.deErstausgabe.quelle, title.deErstausgabe.beleg))\n      : undefined",
         "ersetze": "title.deErstausgabe ? undefined : T(deSeitQuelleSchluessel(title.deErstausgabe.quelle))",
-        "zeile": 502
+        "zeile": 507
       }
     ],
     "tests": [

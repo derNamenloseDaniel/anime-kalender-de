@@ -338,11 +338,7 @@ export interface Title {
   sperre?: 'fanservice'
   anisearchId?: number
   /**
-   * **Eine westliche Animationsserie, kein Anime.**
-   *
-   * Daniel am 12.09.2026, nach der Analyse in `docs/analyse-cartoons.md`:
-   * „dann auf die seite" — alle 906, immer sichtbar, ausblendbar über die
-   * Einstellungen.
+   * **Westliche Animation, kein Anime** (Serien und Filme), nach `docs/analyse-cartoons.md`: immer sichtbar (Daniel, 12.09.2026).
    *
    * Das Feld ist die Trennlinie, an der die Oberfläche beide Sorten
    * unterscheidet: AniList und aniSearch führen diese Titel bewusst nicht
@@ -351,6 +347,8 @@ export interface Title {
    * ihnen der Normalfall.
    */
   westlich?: true
+  /** Film mit Originalsprache Deutsch (TMDB): die deutsche Fassung ist das Original. */
+  originalDeutsch?: true
   /** Die TMDB-Kennung — bei westlichen Titeln die einzige, die sie haben. */
   tmdbId?: number
   /**

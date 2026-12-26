@@ -16,6 +16,8 @@ import { schreibeUnzugeordnet, staffelUnklarMelden } from '../lib/sammel-unzugeo
 import { synonymeJeTitel } from '../lib/sammel-titel.ts'
 import { schreibeNurOriginalton } from '../lib/nur-originalton-liste.ts'
 import { ladeEigeneTitel } from './eigene-titel.ts'
+import { FILME_AUSGABE } from './animationsfilme.ts'
+import { OUT } from './grundlagen.ts'
 import { termineAusEigenen } from './eigene-termine.ts'
 import { todayIso, addDays } from '../../shared/time.ts'
 import { type TvSendung } from '../fetch-tv-programm.ts'
@@ -54,7 +56,7 @@ export function ergaenzeTermineAusNewsUndTv({ titles, releases }: {
     todayIso(),
     teilVerworfen,
     abgedeckt,
-    Object.values(ohneTote(readJson<Record<string, CartoonEintrag>>('data/cartoons.json', {}))).map(alsTitel),
+    [...Object.values(ohneTote(readJson<Record<string, CartoonEintrag>>('data/cartoons.json', {}))).map(alsTitel), ...readJson<Title[]>(`${OUT}/${FILME_AUSGABE}`, [])],
     verluste,
     synonymeJeTitel([...titles.keys()]),
   )

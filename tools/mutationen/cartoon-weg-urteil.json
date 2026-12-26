@@ -1,0 +1,8 @@
+[
+{"name":"Kontrolle (unmutiert)","aenderungen":[],"tests":["npx tsx pipeline/check-cartoon-umzug-bau.ts"]},
+{"name":"cartoon-weg: Urteil erreicht den neuen Weg nicht","aenderungen":[{"datei":"pipeline/bau/cartoon-zu-anime.ts","suche":"    belege?.(neue)\n","ersetze":""}],"tests":["npx tsx pipeline/check-cartoon-umzug-bau.ts"]},
+{"name":"cartoon-weg: Termine fehlen dem Urteil","aenderungen":[{"datei":"pipeline/bau/cartoon-zu-anime.ts","suche":"as Title), releases, jaJeWeg, kanal)","ersetze":"as Title), [], jaJeWeg, kanal)"}],"tests":["npx tsx pipeline/check-cartoon-umzug-bau.ts"]},
+{"name":"cartoon-weg: Quarantäne: Cartoon statt Anime verglichen","aenderungen":[{"datei":"pipeline/bau/cartoon-zu-anime.ts","suche":"bisher.filter(([, a]) => zurueck.has(a))","ersetze":"bisher.filter(([c]) => zurueck.has(c))"}],"tests":["npx tsx pipeline/check-cartoon-umzug-bau.ts"]},
+{"name":"cartoon-weg: Quarantäne: Cartoon bleibt in der Liste","aenderungen":[{"datei":"pipeline/bau/cartoon-zu-anime.ts","suche":"alle.filter((c) => !wartet.has(c.id))","ersetze":"alle.filter((c) => c.id !== 0 || !wartet.has(c.id))"}],"tests":["npx tsx pipeline/check-cartoon-umzug-bau.ts"]},
+{"name":"cartoon-weg: Quarantäne: Datei nicht geschrieben","aenderungen":[{"datei":"pipeline/bau/cartoon-zu-anime.ts","suche":"if (weg.size || cartoons.length < alle.length) writeJson","ersetze":"if (weg.size) writeJson"}],"tests":["npx tsx pipeline/check-cartoon-umzug-bau.ts"]}
+]

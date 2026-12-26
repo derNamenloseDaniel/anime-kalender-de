@@ -42,7 +42,7 @@ try {
   console.warn = (...a: unknown[]) => void warnungen.push(a.join(' '))
   const bauen = () => {
     try {
-      ordneCartoonsZuAnime(() => false)
+      ordneCartoonsZuAnime(() => false, [])
     } finally {
       console.log = alt.log
       console.warn = alt.warn
@@ -71,6 +71,47 @@ try {
   const gemeldet = warnungen.filter((w) => w.includes('trifft aber keinen Anime')).map((w) => /Cartoon (-\d+)/.exec(w)?.[1])
   pruefe('Herkunft Japan ohne Treffer: Warnung für den neuen Fall, nicht für den geprüften und nicht für den zugeordneten', gemeldet.join() === '-900005', warnungen)
   pruefe('Doppelter noch im Bestand oder bleibender fehlt: kein Umzug', umzuegeDoppelter([{ id: -900011 }, { id: -900012 }], { [-900011]: -900012 }).length === 0 && umzuegeDoppelter([{ id: -900013 }], { [-900011]: -900012 }).length === 0)
+
+  /* Der Weg des Cartoons kommt nach den Urteilen dazu: Gemessenes Deutsch steht trotzdem daran, sonst bleibt die Sprache offen. */
+  const weg = (platform: string) => ({ platform, url: `https://example.org/${platform}`, herkunft: 'tmdb', zugang: 'unbekannt' })
+  const aufbau = () => {
+    schreibe('public/data/cartoons.json', [{ ...cartoon, streams: [weg('disneyplus'), weg('netflix')] }, { ...bleibender, streams: [] }])
+    schreibe('data/cartoon-umzug.json', [[-900001, 900100]])
+    schreibe('data/cartoons.json', {})
+  }
+  const still = (releases: unknown[] = []) => {
+    console.log = () => undefined
+    console.warn = () => undefined
+    try {
+      ordneCartoonsZuAnime(() => false, releases as never)
+    } finally {
+      console.log = alt.log
+      console.warn = alt.warn
+    }
+  }
+  const sprachen = () => lies<{ id: number; streams: { platform: string; dub?: boolean }[] }[]>('public/data/titles.json').find((t) => t.id === 900100)?.streams.map((s) => `${s.platform}:${s.dub}`).join()
+  aufbau()
+  schreibe('public/data/titles.json', [staffel(900100, 'Zz Insel Probe')])
+  schreibe('data/urteile.json', { '900100|disneyplus|1': { urteil: 'deutsch', art: 'gemessen' }, '900100|netflix|1': { urteil: 'original', art: 'gemessen' } })
+  still()
+  pruefe('Übernommener Weg mit gemessenem Deutsch ist belegt, der ohne bleibt offen', sprachen() === 'disneyplus:true,netflix:undefined', sprachen())
+  aufbau()
+  schreibe('public/data/titles.json', [staffel(900100, 'Zz Insel Probe')])
+  still([{ titleId: 900100, platform: 'disneyplus', sprache: 'offen' }])
+  pruefe('… außer alle Termine des Anbieters tragen eine Sprachkennzeichnung', sprachen() === 'disneyplus:undefined,netflix:undefined', sprachen())
+
+  /* Der Anime ist zurückgestellt: Der Cartoon kommt nicht wieder hervor, der Umzug bleibt. */
+  aufbau()
+  schreibe('public/data/titles.json', [{ ...staffel(900101, 'Zz Insel Probe 2'), jpYear: 3005 }]) // wie Miraculous: die zweite Staffel passt nicht, kein Ersatzziel
+  const liste = join(wurzel, 'quarantaene.json')
+  writeFileSync(liste, JSON.stringify([{ titleId: 900100, pruefung: 'probe', grund: 'probe' }]))
+  process.env.BAU_QUARANTAENE = liste
+  still()
+  delete process.env.BAU_QUARANTAENE
+  const nachQ = lies<{ id: number }[]>('public/data/cartoons.json').map((c) => c.id)
+  pruefe('Anime zurückgestellt: sein Cartoon bleibt weg, andere Cartoons bleiben', nachQ.join() === String(bleibt), nachQ)
+  const umzugQ = lies<[number, number][]>('data/cartoon-umzug.json')
+  pruefe('… und der Umzug steht unverändert', JSON.stringify(umzugQ[0]) === '[-900001,900100]' && !umzugQ.some(([c, a]) => c === -900001 && a !== 900100), umzugQ)
 } finally {
   rmSync(wurzel, { recursive: true, force: true })
 }

@@ -112,10 +112,9 @@
   quellen: [anisearch, tmdb, anilist]
   geprueftAm: 2026-11-26
 - id: 4616
-  satz: "Der Mäuserich Topo Gigio, ein Astronaut aus der Zukunft, kann mit Menschen sprechen und findet in seiner neuen Nachbarschaft viele Freunde."
-  quellen: [anisearch, anilist]
-  geprueftAm: 2026-11-26
-  umfang: reihe
+  satz: "Topo Gigio, der Mäuserich aus der Zukunft, findet in Italien eine neue Freundin und bekommt es mit dem Donut-König und einem Flussmonster zu tun."
+  quellen: [anisearch, wikipedia, anilist]
+  geprueftAm: 2026-12-26
 - id: 4654
   satz: "Der vom Pech verfolgte Schüler Touma Kamijou, dessen rechte Hand jede übernatürliche Kraft aufhebt, findet auf dem Balkon die von Magiern gejagte Nonne Index."
   quellen: [anisearch, tmdb, anilist]
@@ -737,9 +736,9 @@
   quellen: [anisearch, tmdb, anilist]
   geprueftAm: 2026-11-26
 - id: 8888
-  satz: "2017 nimmt Kommandantin Leila Malkal drei Elevens in die Einheit W-Zero auf, die für Europa gegen Britannia kämpft – womöglich bloß als Kanonenfutter."
-  quellen: [tmdb, eigen, anilist]
-  geprueftAm: 2026-11-26
+  satz: "Europa setzt 2017 gegen Britannia die Sondereinheit W-0 aus jungen Japanern ein, darunter Pilot Akito Hyuga, und schickt sie in fast aussichtslose Einsätze."
+  quellen: [anilist, eigen]
+  geprueftAm: 2026-12-26
 - id: 8937
   satz: "Index wird wegen der Bücher in ihrem Gedächtnis weiter von magischen Organisationen gejagt, und Touma muss sie erneut beschützen, auch in Italien."
   quellen: [anisearch, anilist]
@@ -921,10 +920,9 @@
   quellen: [anisearch, anilist]
   geprueftAm: 2026-11-26
 - id: 10076
-  satz: "Natsuru Senou erwacht eines Morgens als Mädchen und muss fortan als „Kämpfer“ gegen andere Mädchen antreten, was für reichlich Verwirrung sorgt."
-  quellen: [anisearch, anilist]
-  geprueftAm: 2026-11-26
-  umfang: reihe
+  satz: "Natsuru und drei Mitstreiterinnen ziehen zum Schutz vor den Weißen Kämpfern zusammen, und ein erpresster Nebenjob als Bunnygirl bringt neue Nöte."
+  quellen: [wikipedia, anilist, anisearch]
+  geprueftAm: 2026-12-26
 - id: 10087
   satz: "Ein Jahrzehnt vor „Fate/stay night“ ringen im vierten Gralskrieg in Fuyuki sieben Magier mit beschworenen Heldengeistern um den Gral, darunter Kiritsugu Emiya."
   quellen: [anisearch, anilist]

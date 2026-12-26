@@ -442,7 +442,6 @@
   "tools/wissen-zeilen.mjs": 1.8,
   "pipeline/check-daten-zaehler.ts": 1.7,
   "pipeline/check-jw-ton-ohne-weg-regel.ts": 1.7,
-  "pipeline/check-links-sperre-laufzeit.ts": 1.7,
   "pipeline/check-meldungen-ohne-release.ts": 1.7,
   "pipeline/check-premiere-erstausgabe-regel.ts": 1.7,
   "pipeline/check-reihen-uebersicht.ts": 1.7,

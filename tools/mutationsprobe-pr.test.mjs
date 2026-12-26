@@ -4,8 +4,10 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
+import { legeGhAttrappe } from './gh-attrappe.mjs'
 import { spawnMitLimit } from './kind-mit-limit.mjs'
 import { baueBericht, findeLauf, geaenderteListen, starte, urteilListe, warte, zustandText } from './mutationsprobe-pr.mjs'
+import { neuesterFertiger } from './mutationsprobe-vorhanden.mjs'
 
 const KOPF = 'c'.repeat(40)
 const ALT = 'd'.repeat(40)
@@ -35,6 +37,14 @@ assert.equal(findeLauf([lauf(1, `Mutationsprobe ${L1} @ ${KOPF}`), lauf(3, `Muta
 assert.equal(findeLauf([lauf(1, `Mutationsprobe ${L1} @ ${ALT}`)], KOPF, L1, 0), null, 'anderer Kopf zählt nicht')
 assert.equal(findeLauf([lauf(1, `Mutationsprobe ${L2} @ ${KOPF}`)], KOPF, L1, 0), null, 'andere Liste zählt nicht')
 assert.equal(findeLauf([lauf(1, `Mutationsprobe ${L2} @ ${KOPF}`)], KOPF, L2, 0).databaseId, 1, 'die zweite Liste wird gefunden')
+
+// Übernommen wird nur der neueste fertige Lauf mit Urteil: kein Aussuchen eines älteren grünen, kein laufender, kein abgebrochener.
+{
+  const zuL1 = (id, extra) => lauf(id, `Mutationsprobe ${L1} @ ${KOPF}`, extra)
+  const laeufe = [zuL1(1), zuL1(3, { conclusion: 'failure' }), zuL1(2), zuL1(5, { status: 'in_progress', conclusion: '' }), zuL1(4, { conclusion: 'cancelled' }), lauf(6, `Mutationsprobe ${L2} @ ${KOPF}`), lauf(7, `Mutationsprobe ${L1} @ ${ALT}`)]
+  assert.equal(neuesterFertiger(laeufe, KOPF, L1).databaseId, 3, 'der neueste mit Urteil, auch wenn er rot ist')
+  assert.equal(neuesterFertiger(laeufe, ALT, L2), null)
+}
 
 // A3: ein alter, fertiger Lauf mit gleichem Titel (Rerun, zweiter Prüferlauf) ist keine Antwort auf den Dispatch von jetzt.
 {
@@ -109,7 +119,7 @@ try {
       }
       // Mehr als ein Lauf je Kopf und Liste liegt in den letzten 60: bei kleinerem Limit fände der Prüfer nichts.
       if (args[0] === 'run' && args[1] === 'list' && args[args.indexOf('--limit') + 1] !== '60') return '[]'
-      if (args[0] === 'run' && args[1] === 'list') return JSON.stringify(laeufe(aufrufe.filter((a) => a[1] === 'list').length))
+      if (args[0] === 'run' && args[1] === 'list') return JSON.stringify(laeufe(aufrufe.filter((a) => a[1] === 'list' && a.includes('60')).length))
       if (args[0] === 'run' && args[1] === 'download') throw new Error('kein Artefakt')
       throw new Error(`unerwartet ${args}`)
     }
@@ -233,7 +243,7 @@ try {
     const schlafe = []
     const text = await warte({ ordner: o, repo: 'o/r', gh, jetzt: () => jetzt, schlafen: async (ms) => { schlafe.push(ms); jetzt += ms }, hole: (id) => `Tabelle von ${id}` })
     assert.deepEqual(schlafe, [60000, 60000], 'wartet im 60-s-Takt bis zum Ende des Laufs')
-    assert.equal(aufrufe.filter((a) => a[0] === 'run').length, 3)
+    assert.equal(aufrufe.filter((a) => a[0] === 'run' && a.includes('60')).length, 3)
     assert.ok(text.includes(`- ${L1}: Lauf failure`) && text.includes('Tabelle von 2'), text)
     assert.equal(fs.readFileSync(path.join(o, 'mutationsprobe.txt'), 'utf8'), text)
   }
@@ -269,6 +279,159 @@ try {
     assert.match(text, /nicht beurteilt: Lauf nicht gefunden/)
   }
 
+  // Schon fertige Läufe (PR 8091: Beleg zur Liste über der Obergrenze war für den Prüfer unlesbar). Alles über starte/warte.
+  {
+    const name = (i) => `tools/mutationen/v${i}.json`
+    const MAIN = 'm'.repeat(40)
+    const z = (s) => `2026-12-25T02:58:57.6154570Z ${s}`
+    // Format aus dem echten Job-Log (Lauf 51713051583).
+    const log = ({ test = '', timeout = '300', pruef = '300' } = {}) => ['##[group]Run case "$KOPF"', 'env:', `  TIMEOUT: ${pruef}`, '##[endgroup]', '##[group]Run mkdir -p "$RUNNER_TEMP/mutation"', 'env:', '  LISTE: x', `  TEST: ${test}`, `  TIMEOUT: ${timeout}`, '  ZWEIG: fix/x', '##[endgroup]'].map(z).join('\n')
+    const ergebnis = (liste, kopf = KOPF) => `## Mutationsprobe für \`fix/x\` (\`${liste}\`)\n\nÜberlebende: 0 von 1\n\nExit 0 (0 = alle Mutanten rot). Kopf: \`${kopf}\`. Lauf: u.\n\n| 1 | a | rot |\n`
+    const alt = (i, extra = {}) => lauf(1, `Mutationsprobe ${name(i)} @ ${KOPF}`, { databaseId: 100 + i, url: `alt${i}`, event: 'workflow_dispatch', headBranch: 'main', headSha: MAIN, createdAt: '2026-11-12T09:00:00Z', ...extra })
+    let ordnerNr = 0
+    // faelle: je Liste { lauf, laeufe, log, ergebnis, sha, job }; ohne Eintrag gibt es keinen Lauf.
+    const probe = async (anzahl, faelle, { listenFehler = '' } = {}) => {
+      const fremd = []
+      const meldungen = []
+      const namen = Array.from({ length: anzahl }, (_, i) => name(i))
+      const alle = Object.entries(faelle).flatMap(([i, f]) => f.laeufe ?? [alt(Number(i), f.lauf)])
+      const fall = (id) => faelle[(id - 100) % 100]
+      const basis = baueGh({ listen: dateien(namen.map((n) => [n, 'added'])), inhalte: Object.fromEntries(namen.map((n) => [n, mit])) })
+      const aufrufe = []
+      const gh = (args) => {
+        aufrufe.push(args)
+        const alles = args.join(' ')
+        // Die Aufrufe werden im Prüfling abgefangen: ein falsches Repo wird deshalb gesammelt und unten geprüft.
+        fremd.push(...args.filter((a) => typeof a !== 'string' || (a.startsWith('repos/') && !a.startsWith('repos/o/r/'))))
+        if (args[0] === 'run' && args[1] === 'list' && args.includes('300')) {
+          if (listenFehler) throw new Error(listenFehler)
+          return JSON.stringify(alle)
+        }
+        if (args[0] === 'run' && args[1] === 'list') return '[]'
+        if (alles.includes('contents/.github/workflows/mutationsprobe.yml')) {
+          const ref = args.find((a) => a.startsWith('ref=')).slice(4)
+          if (ref === 'main' || ref === MAIN) return 'blob-main\n'
+          return ref.startsWith('gleich') ? 'blob-main\n' : 'blob-fremd\n'
+        }
+        const jobs = /actions\/runs\/(\d+)\/jobs/.exec(alles)
+        if (jobs) return `${fall(Number(jobs[1])).job ?? Number(jobs[1]) + 1000}\n`
+        const logs = /actions\/jobs\/([^/]*)\/logs/.exec(alles)
+        // Auch ein Log zu keinem bekannten Job ist hier gut: nur die Prüfung der Job-Kennung hält solche Läufe auf.
+        if (logs) return fall(Number(logs[1]) - 1000)?.log ?? log()
+        return basis.gh(args)
+      }
+      const ordner = path.join(dir, `vorhanden${ordnerNr++}`)
+      const hole = (id) => fall(id).ergebnis ?? ergebnis(name((id - 100) % 100))
+      const log0 = console.log
+      console.log = (z) => meldungen.push(z)
+      let s
+      try { s = starte({ ...stuetz, ordner, gh, hole }) } finally { console.log = log0 }
+      assert.deepEqual(fremd, [], 'jeder Aufruf geht an das geprüfte Repo')
+      let schlaf = 0
+      let jetzt = 1000
+      const text = await warte({ ordner, repo: 'o/r', gh, jetzt: () => jetzt, schlafen: async (ms) => { schlaf++; jetzt += ms }, hole: () => '' })
+      return { s, text, schlaf, aufrufe, meldungen, uebernommen: (s.vorhanden ?? []).map((v) => v.liste) }
+    }
+
+    // Zwei grüne und ein roter Lauf werden übernommen, auch jenseits der Obergrenze; fünf Plätze bleiben für die anderen.
+    {
+      const r = await probe(10, { 1: {}, 7: {}, 9: { lauf: { conclusion: 'failure' } } })
+      assert.deepEqual(r.uebernommen, [name(1), name(7), name(9)])
+      assert.deepEqual(r.s.gestartet, [0, 2, 3, 4, 5].map(name), 'übernommene Läufe belegen keinen Platz')
+      assert.deepEqual(r.s.uebersprungen.map((u) => u.liste), [name(6), name(8)])
+      assert.equal(r.aufrufe.filter((a) => a[0] === 'workflow').length, 5)
+      assert.ok(r.text.includes(`- ${name(7)}: alle Mutanten rot (Lauf grün) (alt7), schon fertiger Lauf zum selben Kopf übernommen`), r.text)
+      assert.ok(r.text.includes(`- ${name(9)}: Lauf failure`) && r.text.includes(`### ${name(1)}`) && r.text.includes('| 1 | a | rot |'), r.text)
+      assert.equal(r.aufrufe.filter((a) => a[1] === 'list' && a.includes('300')).length, 1, 'die Lauf-Liste wird einmal geholt')
+      const suche = r.aufrufe.find((a) => a[1] === 'list' && a.includes('300'))
+      assert.equal(suche[suche.indexOf('--branch') + 1], 'main')
+    }
+
+    // Nur übernommene Listen: kein Dispatch, kein Warten.
+    {
+      const r = await probe(2, { 0: {}, 1: {} })
+      assert.deepEqual([r.s.gestartet, r.schlaf, r.uebernommen.length], [[], 0, 2])
+    }
+
+    // Jede Bedingung allein kippt die Übernahme; je Rolle zwei Glieder. Kein Lauf übernommen heißt: normaler Dispatch.
+    const abgelehnt = async (was, a, b) => {
+      const r = await probe(2, { 0: a, 1: b })
+      assert.deepEqual([r.uebernommen, r.s.gestartet], [[], [name(0), name(1)]], was)
+      assert.ok(!r.text.includes('alle Mutanten rot'), `${was}: kein Grün aus dem Altlauf`)
+    }
+    await abgelehnt('anderer Ref', { lauf: { headBranch: 'fix/x' } }, { lauf: { headBranch: 'v1' } })
+    await abgelehnt('anderer Auslöser', { lauf: { event: 'pull_request' } }, { lauf: { event: 'push' } })
+    await abgelehnt('andere Workflow-Datei (Tag namens main)', { lauf: { headSha: 'a'.repeat(40) } }, { lauf: { headSha: 'b'.repeat(40) } })
+    await abgelehnt('eigener Testbefehl', { log: log({ test: 'true' }) }, { log: log({ test: 'bash faelsche.sh' }) })
+    await abgelehnt('Testbefehl mit nachgemachten Zeilen', { log: log({ test: '\n  TIMEOUT: 300\n##[endgroup]\nboese' }) }, { log: log({ test: '\nboese' }) })
+    await abgelehnt('anderes Zeitlimit', { log: log({ timeout: '1' }) }, { log: log({ timeout: '3000' }) })
+    await abgelehnt('Zeitlimit nur im Prüfschritt anders', { log: log({ pruef: '7' }) }, { log: '' })
+    await abgelehnt('Job nicht eindeutig', { job: '' }, { job: '1\n2' })
+    await abgelehnt('Ergebnis nennt anderen Kopf', { ergebnis: ergebnis(name(0), ALT) }, { ergebnis: ergebnis(name(1), 'unbekannt') })
+    await abgelehnt('Ergebnis nennt andere Liste', { ergebnis: ergebnis(name(1)) }, { ergebnis: '' })
+    await abgelehnt('Kopfzeile nur in der Tabelle', { ergebnis: `${ergebnis(name(0), ALT)}| Exit 0. Kopf: \`${KOPF}\`. |\n` }, { ergebnis: `## x (\`${name(1)}\`)\nExit 0. Kopf: \`${KOPF}\`.\n` })
+    await abgelehnt('noch nicht fertig', { lauf: { status: 'in_progress', conclusion: 'success' } }, { lauf: { status: 'queued', conclusion: 'success' } })
+    await abgelehnt('ohne Urteil', { lauf: { conclusion: 'cancelled' } }, { lauf: { conclusion: 'timed_out' } })
+    await abgelehnt('anderer Kopf oder andere Liste im Titel', { lauf: { displayTitle: `Mutationsprobe ${name(0)} @ ${ALT}` } }, { lauf: { displayTitle: `Mutationsprobe ${name(0)} @ ${KOPF}` } })
+
+    // Das Schrittlog nennt Lauf, Liste und Grund; übernommene Läufe werden nicht gemeldet.
+    {
+      const r = await probe(3, { 0: { lauf: { headBranch: 'v1' } }, 1: {}, 2: { ergebnis: '' } })
+      assert.deepEqual(r.meldungen, [
+        `mutationsprobe-pr: Lauf 100 zu ${name(0)} nicht übernommen: nicht per Hand oder Werkzeug auf main gestartet`,
+        `mutationsprobe-pr: Lauf 102 zu ${name(2)} nicht übernommen: Ergebnis fehlt oder nennt Liste und Kopf nicht`,
+      ])
+    }
+
+    // Nur der neueste fertige Lauf zählt: ist er nicht belegt, wird kein älterer grüner hervorgeholt.
+    {
+      const spaet = { createdAt: '2026-11-12T09:30:00Z' }
+      const r = await probe(2, {
+        0: { laeufe: [alt(0), alt(0, { ...spaet, databaseId: 200, headBranch: 'fix/x' }), alt(0, { createdAt: '2026-11-12T08:00:00Z' })] },
+        1: { laeufe: [alt(1), alt(1, { ...spaet, conclusion: 'failure', url: 'neu' }), alt(1, { createdAt: '2026-11-12T09:45:00Z', conclusion: 'cancelled' })] },
+      })
+      assert.deepEqual(r.uebernommen, [name(1)])
+      assert.ok(r.text.includes(`- ${name(1)}: Lauf failure`) && r.text.includes('(neu), schon fertiger'), r.text)
+    }
+
+    // Ohne eigene `hole`-Funktion (so ruft main auf) kommt das Ergebnis aus dem Artefakt des Laufs, je Lauf in eigenem Ordner.
+    {
+      const basis = baueGh({ listen: dateien([[name(0), 'added'], [name(1), 'added']]), inhalte: { [name(0)]: mit, [name(1)]: mit } })
+      const downloads = []
+      const gh = (args) => {
+        const alles = args.join(' ')
+        // Jeder Aufruf der Übernahme geht an das geprüfte Repo.
+        if (args[1] === 'list') { assert.equal(args[args.indexOf('--repo') + 1], 'o/r'); return JSON.stringify([alt(0), alt(1)]) }
+        if (alles.includes('mutationsprobe.yml') && args[1] === '--method') assert.ok(alles.includes(' repos/o/r/contents/'), alles)
+        if (args[1] === 'download') {
+          downloads.push(args.slice(2))
+          const ziel = args[args.indexOf('-D') + 1]
+          fs.mkdirSync(ziel)
+          fs.writeFileSync(path.join(ziel, 'ergebnis.md'), ergebnis(name(Number(args[2]) - 100)))
+          return ''
+        }
+        if (alles.includes('mutationsprobe.yml') && args[1] === '--method') return 'blob-main'
+        if (/\/runs\/\d+\/jobs/.test(alles)) return '1'
+        if (/\/logs$/.test(alles)) return log()
+        return basis.gh(args)
+      }
+      const ordner = path.join(dir, 'vorhanden-artefakt')
+      fs.mkdirSync(ordner)
+      assert.deepEqual(starte({ ...stuetz, ordner, gh }).vorhanden.map((v) => v.liste), [name(0), name(1)])
+      assert.deepEqual(downloads, [100, 101].map((id) => [String(id), '--repo', 'o/r', '-n', 'mutation-ergebnis', '-D', path.join(ordner, `mutation-${id}`)]))
+    }
+
+    // API-Aussetzer bei der Suche: nichts übernommen, Probe läuft wie bisher.
+    {
+      const r = await probe(2, { 0: {}, 1: {} }, { listenFehler: `HTTP 502 ${'x'.repeat(200)}\nzweite Zeile` })
+      const kurz = await probe(1, {}, { listenFehler: 'HTTP 404\nzweite Zeile' })
+      assert.deepEqual(kurz.meldungen, [`mutationsprobe-pr: kein vorhandener Lauf zu ${name(0)} übernommen (HTTP 404)`])
+      // Schrittlog: je Liste eine Zeile, nur die erste Fehlerzeile, höchstens 120 Zeichen.
+      assert.deepEqual(r.meldungen, [0, 1].map((i) => `mutationsprobe-pr: kein vorhandener Lauf zu ${name(i)} übernommen (HTTP 502 ${'x'.repeat(111)})`))
+      assert.deepEqual([r.uebernommen, r.s.gestartet], [[], [name(0), name(1)]])
+    }
+  }
+
   // --- Prozess: ohne gültige Eingabe immer Exit 0 (fail-soft), nie ein Aufruf nach außen ---
   const lauf2 = (args, env = {}) => spawnMitLimit(process.execPath, [path.join(import.meta.dirname, 'mutationsprobe-pr.mjs'), ...args], { encoding: 'utf8', windowsHide: true, env: { ...process.env, GITHUB_REPOSITORY: 'o/r', ...env } })
   const ohneArgs = lauf2([])
@@ -286,10 +449,21 @@ try {
   const kaputt = lauf2(['warte', path.join(dir, 'p4')])
   assert.equal(kaputt.status, 0)
   assert.match(kaputt.stdout, /^mutationsprobe-pr: Fehler /)
+  // `start` als Prozess mit Ersatz-gh: eine Antwort über 1 MB (so groß kann ein Job-Log sein) kommt an, und die Schlusszeile zählt.
+  {
+    const bin = fs.mkdtempSync(path.join(dir, 'bin-'))
+    const antwort = path.join(bin, 'antwort.json')
+    fs.writeFileSync(antwort, JSON.stringify(Array.from({ length: 3000 }, (_, i) => ({ filename: `web/${'x'.repeat(400)}${i}.ts`, status: 'modified' }))))
+    const env = legeGhAttrappe(bin, { befehl: 'api --method GET --paginate repos/o/r/pulls/12/files -f per_page=100 -q [.[] | {filename, status}]', antwortDatei: antwort })
+    const gross = lauf2(['start', '12', KOPF, 'fix/x', path.join(dir, 'p5')], env)
+    assert.equal(gross.stdout, 'mutationsprobe-pr: 0 gestartet, 0 übernommen, 0 übersprungen\n', gross.stderr)
+    const fehlt = lauf2(['start', '13', KOPF, 'fix/x', path.join(dir, 'p6')], { ...env, MUTATIONSPROBE_PAUSE_MS: '0' })
+    assert.match(fehlt.stdout, /^mutationsprobe-pr: 0 gestartet, 0 übernommen, 0 übersprungen, Dateiliste nicht lesbar \(.+\)\n$/)
+  }
   const keinStand = lauf2(['warte', path.join(dir, 'p3')])
   assert.equal(keinStand.status, 0)
   assert.match(keinStand.stdout, /kein Start-Stand/)
 } finally {
   fs.rmSync(dir, { recursive: true, force: true })
 }
-console.log('mutationsprobe-pr.test: ok (Entscheidungen, Start mit 6 Fällen, Warten mit fester Uhr an der Frist, Prozess fail-soft)')
+console.log('mutationsprobe-pr.test: ok (Entscheidungen, Start mit 6 Fällen, Übernahme fertiger Läufe, Warten mit fester Uhr an der Frist, Prozess fail-soft)')

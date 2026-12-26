@@ -76,7 +76,7 @@ function lade(pfad, search = '') {
     },
     chrome: { runtime: { id: 'test' }, storage: { local: { get: () => ({ amazonErledigt: {}, amazonSuche: {} }), set: () => Promise.resolve() } } },
     window: fenster,
-    MutationObserver: class { observe() {} },
+    MutationObserver: class { observe() {} disconnect() {} takeRecords() { return [{}] } /* meldet immer „geändert" */ },
     requestAnimationFrame: () => 0,
     fetch: () => Promise.resolve({ ok: true, json: () => Promise.resolve({}) }),
     setInterval: (fn, ms) => { w.intervalle.push({ fn, ms }); return w.intervalle.length },

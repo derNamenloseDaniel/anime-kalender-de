@@ -19,5 +19,5 @@ Die Phase wandelt je Staffel [von, bis] (durchlaufend) in die Staffelzählung um
   - `shared/logic.ts` (`stapelFolgen`, `deFolgenZahlText`, `offeneStaffelText`) und `shared/kostenlos.ts`;
   - `web/src/components/detail/folgen-staffeln.ts` (Reiter; bleibt für Pokémon 527 und die sieben anderen Mehrstaffel-Titel, entfällt für Horizonte, weil `s` dort leer ist);
   - `pipeline/lib/tv-termine.ts` (Sichtungszählung, `sichtungsZahl`) und `pipeline/lib/sichtungsfenster.ts`;
-  - `build-share-pages.ts:178` (`staffelListen`).
+  - `build-share-pages.ts:194` (`staffelListen`).
 - **Folgenliste je Titel:** `f` wird nach Bereich geschnitten und auf 1..n umnummeriert (Staffel 1: 45, 2: 44, 3: 33, 4: 0), `de` je Staffel `[[1,n]]`, `zaehlung.json` je Titel `[n, n, offen?]` (Staffel 4: `[1,1,1]`, offen bleibt). Der Kopf „Staffel 1–3: 136 Folgen · Staffel 4: 1 Folge“ (PR 4563) entfällt, weil jede Seite ihre eigene Zahl sagt.

@@ -22,6 +22,7 @@ import { todayIso } from '../../shared/time.ts'
 import { discIndexLaden, discKaufUrl, type DiscIndex } from '../lib/disc-ean.ts'
 import { type TmdbInfo } from '../lib/tmdb.ts'
 import { kuratierteZusaetze, type CuratedEntry } from '../lib/curated.ts'
+import { terminName } from '../lib/release-name.ts'
 
 /** Eingaben von `baueReleases`; Funktionen und Kataloge kommen vom Aufrufer, die Phase liest nichts selbst nach. */
 export interface ReleaseEingaben {
@@ -301,7 +302,7 @@ export function baueReleases({
     const { titleId, title, angekuendigt, sources, schedule, verpasst } = bereiteEintragVor(entry, entry.schedule, { curatedIds, titles, anisearchEpisodes }, ankuendigungen)
     const info = tmdb[entry.slug]
 
-    const name = entry.titleDe ?? title?.titleEn ?? title?.titleRomaji ?? entry.slug
+    const name = terminName(entry, title)
     const fsk = entry.fsk ?? info?.fsk ?? title?.fsk
     const platformUrl = pickPlatformUrl(entry, title)
 

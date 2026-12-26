@@ -1,0 +1,12 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["node tools/bau-vergleich-ablage-gueltig.test.mjs"] },
+  { "name": "ablage-gueltig: nur das Protokoll zählt", "aenderungen": [{ "datei": "tools/bau-vergleich-ablage.mjs", "suche": " && /^exit 0\\r?\\n/.test(readFileSync(protokoll, 'utf8'))", "ersetze": "" }], "tests": ["node tools/bau-vergleich-ablage-gueltig.test.mjs"] },
+  { "name": "ablage-gueltig: Exit 0 ohne Zeilenende", "aenderungen": [{ "datei": "tools/bau-vergleich-ablage.mjs", "suche": "/^exit 0\\r?\\n/", "ersetze": "/^exit 0/" }], "tests": ["node tools/bau-vergleich-ablage-gueltig.test.mjs"] },
+  { "name": "ablage-gueltig: Exit 0 irgendwo", "aenderungen": [{ "datei": "tools/bau-vergleich-ablage.mjs", "suche": "/^exit 0\\r?\\n/", "ersetze": "/exit 0\\r?\\n/" }], "tests": ["node tools/bau-vergleich-ablage-gueltig.test.mjs"] },
+  { "name": "ablage-gueltig: kein CRLF", "aenderungen": [{ "datei": "tools/bau-vergleich-ablage.mjs", "suche": "/^exit 0\\r?\\n/", "ersetze": "/^exit 0\\n/" }], "tests": ["node tools/bau-vergleich-ablage-gueltig.test.mjs"] },
+  { "name": "ablage-gueltig: fehlendes Protokoll wird gelesen", "aenderungen": [{ "datei": "tools/bau-vergleich-ablage.mjs", "suche": "existsSync(protokoll) && /^exit", "ersetze": "/^exit" }], "tests": ["node tools/bau-vergleich-ablage-gueltig.test.mjs"] },
+  { "name": "ablage-gueltig: Bau nimmt jedes Protokoll (alte Zeile)", "aenderungen": [{ "datei": "tools/bau-vergleich.mjs", "suche": "if (ablageGueltig(ziel)) return ziel", "ersetze": "if (existsSync(join(ziel, '_protokoll.txt'))) return ziel" }], "tests": ["node tools/bau-vergleich-ablage-gueltig.test.mjs"] },
+  { "name": "ablage-gueltig: keine Ablage wird wiederverwendet", "aenderungen": [{ "datei": "tools/bau-vergleich.mjs", "suche": "  if (ablageGueltig(ziel)) return ziel\n", "ersetze": "" }], "tests": ["node tools/bau-vergleich-ablage-gueltig.test.mjs"] },
+  { "name": "ablage-gueltig: Warnung bei gültigem Kandidaten", "aenderungen": [{ "datei": "tools/bau-vergleich.mjs", "suche": "if (!ablageGueltig(b))", "ersetze": "if (ablageGueltig(b))" }], "tests": ["node tools/bau-vergleich-ablage-gueltig.test.mjs"] },
+  { "name": "ablage-gueltig: Warnung ohne Exit-Zeile", "aenderungen": [{ "datei": "tools/bau-vergleich.mjs", "suche": ".split('\\n')[0]}“", "ersetze": ".split('\\n')[1]}“" }], "tests": ["node tools/bau-vergleich-ablage-gueltig.test.mjs"] }
+]

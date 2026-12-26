@@ -1899,3 +1899,432 @@
   publisher: 'kabel eins'
   sources:
     - https://de.wikipedia.org/wiki/Ed,_Edd_und_Eddy
+
+# ---- Westliche Serien, zweiter Schwung (negative Kennung), Abruf 26.12.2026: deutsche Wikipedia ----
+
+# Abruf 26.12.2026 — „Die deutsche Erstausstrahlung erfolgte in synchronisierter Fassung am 18. November 2013 auf KiKA.“
+- anilistId: -46080
+  title: 'Mascha und der Bär'
+  von: '2013-11-18'
+  sources:
+    - https://de.wikipedia.org/wiki/Mascha_und_der_B%C3%A4r
+
+# Abruf 26.12.2026 — Infobox „Premiere_DE = 22. November 1997“, „Sender_DE = ProSieben“; Sprechertabelle mit deutschen Stimmen
+- anilistId: -4303
+  title: 'Superman'
+  von: '1997-11-22'
+  spracheAngenommen: true
+  publisher: 'ProSieben'
+  sources:
+    - https://de.wikipedia.org/wiki/Superman_(Zeichentrickserie)
+
+# Abruf 26.12.2026 — „In Deutschland fand die erste Ausstrahlung am 27. November 1994 im Rahmen der Kindersendung Disney & Co auf RTL statt.“; Sprechertabelle mit deutschen Stimmen
+- anilistId: -2745
+  title: 'Disney''s Aladdin'
+  von: '1994-11-27'
+  spracheAngenommen: true
+  publisher: 'RTL'
+  sources:
+    - https://de.wikipedia.org/wiki/Aladdin_(Zeichentrickserie)
+
+# Abruf 26.12.2026 — Infobox „Premiere_DE = 6. März 1993“, „Sender_DE = Das Erste, Super RTL“; Sprechertabelle mit deutschen Stimmen; „In Deutschland wurden 53 Folgen … in der ARD-Kindersendung Disney Club zwischen 1993 und 1994 ausgestrahlt.“
+- anilistId: -3319
+  title: 'Darkwing Duck - Der Schrecken der Bösewichte'
+  von: '1993-03-06'
+  spracheAngenommen: true
+  publisher: 'Das Erste'
+  sources:
+    - https://de.wikipedia.org/wiki/Darkwing_Duck
+
+# Abruf 26.12.2026 — „Im deutschen Fernsehen lief die Serie zunächst von Juli 1995 bis Mai 1998 beim deutschen Nickelodeon-Ableger“; Sprechertabelle mit deutschen Stimmen
+- anilistId: -657
+  title: 'Rockos modernes Leben'
+  zeitraum: 'Juli 1995'
+  spracheAngenommen: true
+  publisher: 'Nickelodeon'
+  sources:
+    - https://de.wikipedia.org/wiki/Rockos_modernes_Leben
+
+# Abruf 26.12.2026 — „Am 10. Juli 2001 wurde die Serie erstmals im KiKA gezeigt“; Sprechertabelle mit deutschen Stimmen
+- anilistId: -2408
+  title: 'Die Expedition der Stachelbeeren'
+  von: '2001-07-10'
+  spracheAngenommen: true
+  sources:
+    - https://de.wikipedia.org/wiki/Expedition_der_Stachelbeeren
+
+# Abruf 26.12.2026 — Infobox „Premiere_DE = 31. März 1989“, „Sender_DE = Sat.1“; Sprechertabelle mit deutschen Stimmen; „Ab 1989 wurde die Serie erstmals von Sat.1 im TV ausgestrahlt.“
+- anilistId: -2286
+  title: 'The Real Ghostbusters'
+  von: '1989-03-31'
+  spracheAngenommen: true
+  publisher: 'Sat.1'
+  sources:
+    - https://de.wikipedia.org/wiki/The_Real_Ghostbusters
+
+# Abruf 26.12.2026 — „ProSieben sendete die Serie als deutschsprachige Erstausstrahlung im Free-TV.“ Infobox „Premiere_DE = 17. März 2002“
+- anilistId: -2808
+  title: 'Totally Spies!'
+  von: '2002-03-17'
+  publisher: 'ProSieben'
+  sources:
+    - https://de.wikipedia.org/wiki/Totally_Spies!
+
+# Abruf 26.12.2026 — Infobox „Premiere_DE = 20. Juni 1988“, „Sender_DE = Das Erste“; Sprechertabelle mit deutschen Stimmen; „In Deutschland strahlte Das Erste die Serie zum ersten Mal im Jahr 1988 aus.“
+- anilistId: -1931
+  title: 'Die Gummibärenbande'
+  von: '1988-06-20'
+  spracheAngenommen: true
+  publisher: 'Das Erste'
+  sources:
+    - https://de.wikipedia.org/wiki/Disneys_Gummib%C3%A4renbande
+
+# Abruf 26.12.2026 — Infobox „Premiere_DE = 17. März 2003“, „Sender_DE = Super RTL“; Sprechertabelle mit deutschen Stimmen
+- anilistId: -10821
+  title: 'Blue''s Clues - Blau und schlau'
+  von: '2003-03-17'
+  spracheAngenommen: true
+  publisher: 'Super RTL'
+  sources:
+    - https://de.wikipedia.org/wiki/Blue%E2%80%99s_Clues_%E2%80%93_Blau_und_schlau
+
+# Abruf 26.12.2026 — Infobox „Premiere_DE = 2. Mai 1998“, „Sender_DE = Nickelodeon Deutschland“; Sprechertabelle mit deutschen Stimmen; „… die ersten 10 Folgen … im Mai 1998 auf Nickelodeon Deutschland.“
+- anilistId: -3579
+  title: 'Die Biber Brüder'
+  von: '1998-05-02'
+  spracheAngenommen: true
+  publisher: 'Nickelodeon'
+  sources:
+    - https://de.wikipedia.org/wiki/Die_Biber_Br%C3%BCder
+
+# Abruf 26.12.2026 — „Das Erste zeigte die Serie ab 4. April 1992 im Disney Club.“; Sprechertabelle mit deutschen Stimmen
+- anilistId: -2720
+  title: 'Käpt''n Balu und seine tollkühne Crew'
+  von: '1992-04-04'
+  spracheAngenommen: true
+  publisher: 'Das Erste'
+  sources:
+    - https://de.wikipedia.org/wiki/K%C3%A4pt%E2%80%99n_Balu_und_seine_tollk%C3%BChne_Crew
+
+# Abruf 26.12.2026 — „In Deutschland wurde die Serie erstmals 1989 … beim Fernsehsender Tele 5 ausgestrahlt“; Sprechertabelle mit deutschen Stimmen
+- anilistId: -14755
+  title: 'She-Ra Prinzessin der Macht'
+  zeitraum: '1989'
+  spracheAngenommen: true
+  publisher: 'Tele 5'
+  sources:
+    - https://de.wikipedia.org/wiki/She-Ra_%E2%80%93_Prinzessin_der_Macht
+
+# Abruf 26.12.2026 — Infobox „Premiere_DE = 30. April 2025“, „Sender_DE = Netflix“; Sprechertabelle mit deutschen Stimmen
+- anilistId: -122781
+  title: 'Asterix & Obelix: Der Kampf der Häuptlinge'
+  von: '2025-04-30'
+  spracheAngenommen: true
+  publisher: 'Netflix'
+  sources:
+    - https://de.wikipedia.org/wiki/Asterix_&_Obelix:_Der_Kampf_der_H%C3%A4uptlinge
+
+# Abruf 26.12.2026 — Infobox „Premiere_DE = 7. Januar 1991“, „Sender_DE = Sat.1“; Sprechertabelle mit deutschen Stimmen
+- anilistId: -4288
+  title: 'Beetlejuice - Ein außergewöhnlicher Geist'
+  von: '1991-01-07'
+  spracheAngenommen: true
+  publisher: 'Sat.1'
+  sources:
+    - https://de.wikipedia.org/wiki/Beetlejuice_%E2%80%93_Ein_au%C3%9Fergew%C3%B6hnlicher_Geist
+
+# Abruf 26.12.2026 — „Die deutsche Erstausstrahlung der Zeichentrickserie erfolgte … mit anderen Sprechern als in der Realserie von Frühjahr bis Herbst 1976 … im ZDF.“
+- anilistId: -1992
+  title: 'Die Enterprise'
+  zeitraum: '1976'
+  publisher: 'ZDF'
+  sources:
+    - https://de.wikipedia.org/wiki/Die_Enterprise
+
+# Abruf 26.12.2026 — „Die Erstausstrahlung im deutschen Fernsehen, gesprochen von Otto Clemens, …“ / „… am 11. November 1999 auf dem Sender ProSieben.“
+- anilistId: -3557
+  title: 'Dinosaurier – Im Reich der Giganten'
+  von: '1999-11-11'
+  publisher: 'ProSieben'
+  sources:
+    - https://de.wikipedia.org/wiki/Dinosaurier_%E2%80%93_Im_Reich_der_Giganten
+
+# Abruf 26.12.2026 — „In Deutschland lief die Serie ab 16. April 2022 bei KiKa als deutsche Erstausstrahlung.“
+- anilistId: -123591
+  title: 'Die Schlümpfe'
+  von: '2022-04-16'
+  sources:
+    - https://de.wikipedia.org/wiki/Die_Schl%C3%BCmpfe_(Animationsserie)
+
+# Abruf 26.12.2026 — „In Deutschland fand die Premiere am 26. November 1994 bei RTL statt.“; Sprechertabelle mit deutschen Stimmen
+- anilistId: -2235
+  title: 'Goofy und Max'
+  von: '1994-11-26'
+  spracheAngenommen: true
+  publisher: 'RTL'
+  sources:
+    - https://de.wikipedia.org/wiki/Goofy_und_Max
+
+# Abruf 26.12.2026 — Infobox „Premiere_DE = 22. November 1996“, „Sender_DE = RTL 2“; Sprechertabelle mit deutschen Stimmen
+- anilistId: -2304
+  title: 'Thomas die kleine Lokomotive & seine Freunde'
+  von: '1996-11-22'
+  spracheAngenommen: true
+  publisher: 'RTL II'
+  sources:
+    - https://de.wikipedia.org/wiki/Thomas,_die_kleine_Lokomotive
+
+# Abruf 26.12.2026 — Infobox „Premiere_DE = 14. Mai 1989“, „Sender_DE = Tele 5“; Sprechertabelle mit deutschen Stimmen
+- anilistId: -5172
+  title: 'BraveStarr'
+  von: '1989-05-14'
+  spracheAngenommen: true
+  publisher: 'Tele 5'
+  sources:
+    - https://de.wikipedia.org/wiki/Bravestarr
+
+# Abruf 26.12.2026 — Infobox „Premiere_DE = 10. Juni 2016“, „Sender_DE = Netflix“; Sprechertabelle mit deutschen Stimmen
+- anilistId: -66558
+  title: 'Voltron: Legendärer Verteidiger'
+  von: '2016-06-10'
+  spracheAngenommen: true
+  publisher: 'Netflix'
+  sources:
+    - https://de.wikipedia.org/wiki/Voltron:_Legend%C3%A4rer_Verteidiger
+
+# Abruf 26.12.2026 — „… die auf Deutsch synchronisierte Fassung wurde erstmals vom 17. April bis 12. Juni 2001 auf Super RTL ausgestrahlt.“
+- anilistId: -20992
+  title: 'Sonic Underground'
+  von: '2001-04-17'
+  publisher: 'Super RTL'
+  sources:
+    - https://de.wikipedia.org/wiki/Sonic_Underground
+
+# Abruf 26.12.2026 — Infobox „Premiere_DE = 27. November 1994“, „Sender_DE = RTL“; Sprechertabelle mit deutschen Stimmen
+- anilistId: -13455
+  title: 'Geschichten aus der Gruft'
+  von: '1994-11-27'
+  spracheAngenommen: true
+  publisher: 'RTL'
+  sources:
+    - https://de.wikipedia.org/wiki/Geschichten_aus_der_Gruft_(Zeichentrickserie)
+
+# Abruf 26.12.2026 — „Start in Deutschland war am 23. Oktober 1999“; Infobox „Sender_DE = Super RTL“; Liste „Deutsche Stimmen“
+- anilistId: -10938
+  title: 'Bob der Baumeister'
+  von: '1999-10-23'
+  spracheAngenommen: true
+  publisher: 'Super RTL'
+  sources:
+    - https://de.wikipedia.org/wiki/Bob_der_Baumeister
+
+# Abruf 26.12.2026 — „In Deutschland wurde die Serie das erste Mal am 13. April 1996 auf RTL ausgestrahlt.“; Sprechertabelle mit deutschen Stimmen
+- anilistId: -3097
+  title: 'Der unbesiegbare Iron Man'
+  von: '1996-04-13'
+  spracheAngenommen: true
+  publisher: 'RTL'
+  sources:
+    - https://de.wikipedia.org/wiki/Der_unbesiegbare_Iron_Man
+
+# Abruf 26.12.2026 — „Die Serie hatte in Deutschland vom 2. September bis 31. Dezember 1999 beim Sender KIKA Fernsehpremiere.“; Sprechertabelle mit deutschen Stimmen
+- anilistId: -1458
+  title: 'Franklin'
+  von: '1999-09-02'
+  spracheAngenommen: true
+  sources:
+    - https://de.wikipedia.org/wiki/Franklin_%E2%80%93_Eine_Schildkr%C3%B6te_erobert_die_Welt
+
+# Abruf 26.12.2026 — Infobox „Premiere_DE = 23. Februar 1991“, „Sender_DE = RTL“; Sprechertabelle mit deutschen Stimmen
+- anilistId: -14613
+  title: 'Die Super Mario Bros. Super Show!'
+  von: '1991-02-23'
+  spracheAngenommen: true
+  publisher: 'RTL'
+  sources:
+    - https://de.wikipedia.org/wiki/Super_Mario_Brothers_Super_Show
+
+# Abruf 26.12.2026 — Infobox „Premiere_DE = 24. Februar 2017“, „Sender_DE = Netflix“; Sprechertabelle mit deutschen Stimmen
+- anilistId: -70420
+  title: 'Die Legenden'
+  von: '2017-02-24'
+  spracheAngenommen: true
+  publisher: 'Netflix'
+  sources:
+    - https://de.wikipedia.org/wiki/Die_Legenden
+
+# Abruf 26.12.2026 — „Deutsche Erstausstrahlung: Ab 5. Dezember 1987 auf RTLplus.“
+- anilistId: -2264
+  title: 'Die Glücksbärchis'
+  von: '1987-12-05'
+  publisher: 'RTLplus'
+  sources:
+    - https://de.wikipedia.org/wiki/Die_Gl%C3%BCcksb%C3%A4rchis
+
+# Abruf 26.12.2026 — „Die deutschsprachige Erstausstrahlung fand vom 2. Oktober 1989 bis zum 8. Januar 1990 auf dem Sender ProSieben statt.“
+- anilistId: -25
+  title: 'Star Wars - Freunde im All'
+  von: '1989-10-02'
+  publisher: 'ProSieben'
+  sources:
+    - https://de.wikipedia.org/wiki/Freunde_im_All
+
+# Abruf 26.12.2026 — „… in Deutschland im Free-TV bei RTL Television am 19. November 2000.“; Sprechertabelle mit deutschen Stimmen
+- anilistId: -733
+  title: 'Simsalabim Sabrina'
+  von: '2000-11-19'
+  spracheAngenommen: true
+  publisher: 'RTL'
+  sources:
+    - https://de.wikipedia.org/wiki/Simsalabim_Sabrina
+
+# Abruf 26.12.2026 — „In Deutschland wurde die Serie erstmals ab dem 30. April 1989 … des Senders Tele 5 gezeigt.“; Sprechertabelle mit deutschen Stimmen
+- anilistId: -18131
+  title: 'Ghostbusters'
+  von: '1989-04-30'
+  spracheAngenommen: true
+  publisher: 'Tele 5'
+  sources:
+    - https://de.wikipedia.org/wiki/Ghostbusters_(Fernsehserie)
+
+# Abruf 26.12.2026 — Episodenliste, Spalte „Deutsche Erstausstrahlung“: „25.07.2003“; Infobox „Sender_DE = RTL II“
+- anilistId: -3035
+  title: 'He-Man and the Masters of the Universe'
+  von: '2003-07-25'
+  publisher: 'RTL II'
+  sources:
+    - https://de.wikipedia.org/wiki/He-Man_and_the_Masters_of_the_Universe_(2002)
+
+# Abruf 26.12.2026 — „Die deutsche Erstausstrahlung erfolgte vom 1. Januar 1999 bis zum 6. März 1999 auf Super RTL.“
+- anilistId: -2198
+  title: '101 Dalmatiner'
+  von: '1999-01-01'
+  publisher: 'Super RTL'
+  sources:
+    - https://de.wikipedia.org/wiki/101_Dalmatiner_(Fernsehserie)
+
+# Abruf 26.12.2026 — Infobox „Premiere_DE = 29. September 2003“, „Sender_DE = Super RTL“; Sprechertabelle mit deutschen Stimmen
+- anilistId: -3218
+  title: 'Caillou'
+  von: '2003-09-29'
+  spracheAngenommen: true
+  publisher: 'Super RTL'
+  sources:
+    - https://de.wikipedia.org/wiki/Caillou
+
+# Abruf 26.12.2026 — „Zwischen 23. November 1996 und 16. August 1997 strahlte RTL die Serie auf Deutsch aus.“
+- anilistId: -1863
+  title: 'Quack Pack'
+  von: '1996-11-23'
+  publisher: 'RTL'
+  sources:
+    - https://de.wikipedia.org/wiki/Quack_Pack_%E2%80%93_Onkel_D._&_Die_Boys!
+
+# Abruf 26.12.2026 — Infobox „Premiere_DE = 27. August 1985“, „Sender_DE = Das Erste“; Sprechertabelle mit deutschen Stimmen; „Es gibt zwei verschiedene deutsche Synchronfassungen“
+- anilistId: -3474
+  title: 'Danger Mouse'
+  von: '1985-08-27'
+  spracheAngenommen: true
+  publisher: 'Das Erste'
+  sources:
+    - https://de.wikipedia.org/wiki/Danger_Mouse
+
+# Abruf 26.12.2026 — „In Deutschland wurde die Serie erstmals vom 5. April bis zum 28. September 1997 auf ZDF … gesendet.“; Sprechertabelle mit deutschen Stimmen
+- anilistId: -9834
+  title: 'Der kleine Bär'
+  von: '1997-04-05'
+  spracheAngenommen: true
+  publisher: 'ZDF'
+  sources:
+    - https://de.wikipedia.org/wiki/Der_kleine_B%C3%A4r
+
+# Abruf 26.12.2026 — „Die deutsche Erstausstrahlung erfolgt seit dem 11. April 2026 über Comedy Central.“
+- anilistId: -131033
+  title: 'Krapopolis'
+  von: '2026-04-11'
+  sources:
+    - https://de.wikipedia.org/wiki/Krapopolis
+
+# Abruf 26.12.2026 — „Die Serie wurde im deutschsprachigen Raum erstmals auf RTL/RTLplus … im Jahr 1989 gesendet.“; Sprechertabelle mit deutschen Stimmen
+- anilistId: -2849
+  title: 'David der Kabauter'
+  zeitraum: '1989'
+  spracheAngenommen: true
+  publisher: 'RTLplus'
+  sources:
+    - https://de.wikipedia.org/wiki/David,_der_Kabauter
+
+# Abruf 26.12.2026 — „Eine deutsche Fassung wird seit dem 8. Dezember 2008 unter dem Namen Kikoriki ausgestrahlt.“ Infobox „Sender_DE = Ki.Ka“
+- anilistId: -6589
+  title: 'Kikoriki'
+  von: '2008-12-08'
+  sources:
+    - https://de.wikipedia.org/wiki/Kikoriki
+
+# Abruf 26.12.2026 — Infobox „Premiere_DE = 9. Oktober 1994“, „Sender_DE = RTL“; Sprechertabelle mit deutschen Stimmen
+- anilistId: -4745
+  title: 'Zurück in die Zukunft'
+  von: '1994-10-09'
+  spracheAngenommen: true
+  publisher: 'RTL'
+  sources:
+    - https://de.wikipedia.org/wiki/Zur%C3%BCck_in_die_Zukunft_(Zeichentrickserie)
+
+# Abruf 26.12.2026 — „In Deutschland wurde die erste Staffel … zum ersten Mal ab dem 6. April 1988 im ZDF gezeigt.“; Sprechertabelle mit deutschen Stimmen
+- anilistId: -3478
+  title: 'Die Ewoks'
+  von: '1988-04-06'
+  spracheAngenommen: true
+  publisher: 'ZDF'
+  sources:
+    - https://de.wikipedia.org/wiki/Die_Ewoks
+
+# Abruf 26.12.2026 — Infobox „Premiere_DE = 27. August 2001“, „Sender_DE = Super RTL“; Sprechertabelle mit deutschen Stimmen
+- anilistId: -5373
+  title: 'Angela Anaconda'
+  von: '2001-08-27'
+  spracheAngenommen: true
+  publisher: 'Super RTL'
+  sources:
+    - https://de.wikipedia.org/wiki/Angela_Anaconda
+
+# Abruf 26.12.2026 — „Ab dem 16. März des gleichen Jahres wurde die Serie von RTL II auf Deutsch ausgestrahlt.“
+- anilistId: -16361
+  title: 'Huntik'
+  von: '2009-03-16'
+  publisher: 'RTL II'
+  sources:
+    - https://de.wikipedia.org/wiki/Huntik
+
+# Abruf 26.12.2026 — „… am 9. November 2018 … Netflix in mehreren Sprachen (darunter auch Deutsch und Englisch) veröffentlicht.“
+- anilistId: -83414
+  title: 'Super Drags'
+  von: '2018-11-09'
+  publisher: 'Netflix'
+  sources:
+    - https://de.wikipedia.org/wiki/Super_Drags
+
+# Abruf 26.12.2026 — Infobox „Premiere_DE = 1996“, „Sender_DE = Nickelodeon“; Sprechertabelle mit deutschen Stimmen
+- anilistId: -5200
+  title: 'Feuerwehrmann Sam'
+  zeitraum: '1996'
+  spracheAngenommen: true
+  publisher: 'Nickelodeon'
+  sources:
+    - https://de.wikipedia.org/wiki/Feuerwehrmann_Sam
+
+# Abruf 26.12.2026 — Infobox „Premiere_DE = 2. Dezember 2000“, „Sender_DE = K-Toon“; Sprechertabelle mit deutschen Stimmen
+- anilistId: -932
+  title: 'Beast Machines: Transformers'
+  von: '2000-12-02'
+  spracheAngenommen: true
+  sources:
+    - https://de.wikipedia.org/wiki/Transformers:_Beast_Machines
+
+# Abruf 26.12.2026 — „Eine deutsche Fassung wurde vom 7. September bis zum 3. November 1998 bei Super RTL gezeigt.“
+- anilistId: -6279
+  title: 'Mummies Alive – Die Hüter des Pharaos'
+  von: '1998-09-07'
+  publisher: 'Super RTL'
+  sources:
+    - https://de.wikipedia.org/wiki/Mummies_Alive_%E2%80%93_Die_H%C3%BCter_des_Pharaos

@@ -72,6 +72,11 @@ jobs:
   live:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    # issues: write nur für die Rückfall-Meldung, actions: read für die Artefakte der Vortage.
+    permissions:
+      contents: read
+      actions: read
+      issues: write
     steps:
       - uses: actions/checkout@v4
 
@@ -81,6 +86,13 @@ jobs:
 
       - name: Lighthouse mobil gegen die Live-Seite
         run: node tools/lighthouse-messen.mjs --basis https://anime-kalender.de/ --profil live --n 3 --ausgabe ergebnis/lighthouse-live.json
+
+      # Rückfall gegen den besten Tag der letzten 14 (tools/ladezeit-rueckfall.mjs): Auftrags-Issue; immer Exit 0, macht den Lauf nicht rot.
+      - name: Ladezeit-Rückfall melden
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node tools/ladezeit-rueckfall.mjs ergebnis/lighthouse-live.json
 
       # Läuft auch nach rotem Lighthouse: zwei unabhängige Befunde, beide gehören in den Verlauf.
       - name: Leerlauf und Leck-Wache gegen die Live-Seite

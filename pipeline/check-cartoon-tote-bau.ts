@@ -72,18 +72,27 @@ try {
   /* `ordneCartoonsZuAnime`: Anbieter des Cartoons für den Anime-Zwilling; die Cartoons -444/-555/-666 stehen nur im rohen Bestand (schon umgezogen). */
   const { ordneCartoonsZuAnime } = await import('./bau/cartoon-zu-anime.ts')
   const { alsTitel } = await import('./lib/cartoons.ts')
+  const NF = (id: number) => `https://www.netflix.com/title/9${id}`
+  const weitere = [103, 104, 105, 106, 107]
   const anime = (id: number) => ({ id, slug: `anime-${id}`, titleEn: `Anime ${id}`, streams: [] })
-  writeFileSync(join(wurzel, 'data', 'cartoon-umzug.json'), JSON.stringify([[-444, 100], [-555, 101], [-666, 102]]))
-  writeFileSync(join(wurzel, 'public', 'data', 'titles.json'), JSON.stringify([anime(100), anime(101), anime(102)]))
+  writeFileSync(join(wurzel, 'data', 'cartoon-umzug.json'), JSON.stringify([[-444, 100], [-555, 101], [-666, 102], ...weitere.map((id) => [-id, id])]))
+  writeFileSync(join(wurzel, 'public', 'data', 'titles.json'), JSON.stringify([anime(100), anime(101), anime(102), ...weitere.map(anime), { ...anime(108), streams: [{ platform: 'netflix', url: '' }] }]))
   writeFileSync(join(wurzel, 'public', 'data', 'cartoons.json'), JSON.stringify([alsTitel(eintrag(999, 'Unbeteiligt'))]))
+  const mitNetflix = [100, ...weitere, 108]
   writeFileSync(join(wurzel, 'data', 'justwatch-audio.json'), JSON.stringify({
-    100: { angebote: [{ anbieter: 'Netflix', art: 'FLATRATE', url: 'https://www.netflix.com/title/900' }] },
+    ...Object.fromEntries(mitNetflix.map((id) => [id, { angebote: [{ anbieter: 'Disney Plus', art: 'FLATRATE', url: 'https://www.disneyplus.com/x' }, { anbieter: 'Netflix', art: 'FLATRATE', url: NF(id) }] }])),
     102: { angebote: [{ anbieter: 'Disney Plus', art: 'FLATRATE', url: 'https://www.disneyplus.com/x' }] },
   }))
+  const nein = (id: number, seite: string) => `- { anilistId: ${id}, title: X, platform: netflix, url: '${seite}', available: false, checkedAt: '2026-12-01' }\n- { anilistId: ${id}, title: X, platform: netflix, url: 'https://www.netflix.com/title/1${id}', dub: true, checkedAt: '2026-12-01' }\n`
+  writeFileSync(join(wurzel, 'data', 'dub-confirmed.yaml'), nein(104, NF(104)) + nein(105, 'https://www.netflix.com/title/2105'))
+  mkdirSync(join(wurzel, 'data', 'cache'), { recursive: true })
+  writeFileSync(join(wurzel, 'data', 'cache', 'tmdb-geteilte-filme.json'), JSON.stringify(['106']))
+  writeFileSync(join(wurzel, 'data', 'verweise-von-hand.yaml'), "- { anilistId: 107, platform: netflix, url: 'https://www.netflix.com/title/3107', belegtAm: '2026-12-01', beleg: Probe }\n")
   writeFileSync(join(wurzel, 'data', 'cartoons.json'), JSON.stringify({
     '-444': eintrag(444, 'Lebend'),
     '-555': eintrag(555, 'Tot', { tmdbTot: '2026-11-11' }),
     '-666': eintrag(666, 'TotMitAdn', { tmdbTot: '2026-11-11', adnId: 9 }),
+    ...Object.fromEntries(weitere.map((id) => [-id, eintrag(id, `Weiterer ${id}`)])),
   }))
   const alt = console.log
   const altWarn = console.warn
@@ -91,7 +100,7 @@ try {
   console.log = () => undefined
   console.warn = (...a: unknown[]) => void warnungen.push(a.join(' '))
   try {
-    ordneCartoonsZuAnime()
+    ordneCartoonsZuAnime((u) => u === NF(103))
   } finally {
     console.log = alt
     console.warn = altWarn
@@ -104,24 +113,14 @@ try {
   pruefe('Zwilling: tmdbTot mit ADN-Kennung bleibt Quelle der Anbieter', anbieter(102) === 1, titel)
 
   /* Adresse aus JustWatch (My Daemon 10018789, Miraculous 10011124): TMDB nennt nur den Dienst, der Anime-Eintrag bei JustWatch die Seite. */
-  const { adresseLautJustWatch, fehlendeAnbieter } = await import('./bau/cartoon-zu-anime.ts')
-  const { adressKern, dubKey } = await import('./lib/dub-confirmed.ts')
-  const NF = 'https://www.netflix.com/title/900'
-  const angebot = (anbieterName: string, url?: string, art = 'FLATRATE') => ({ anbieter: anbieterName, art, url })
-  const netflix = [angebot('Disney Plus', 'https://www.disneyplus.com/browse/entity-9'), angebot('Netflix', NF), angebot('Netflix Standard with Ads', NF), angebot('Apple TV Store', 'https://tv.apple.com/x', 'BUY')]
-  pruefe('JustWatch-Adresse: Abo und Werbetarif zeigen auf dieselbe Seite', adresseLautJustWatch('netflix', netflix) === NF && adresseLautJustWatch('disneyplus', netflix) === 'https://www.disneyplus.com/browse/entity-9')
-  pruefe('JustWatch-Adresse: zwei Seiten, keine Adresse, fremder Dienst oder keine Angebote: leer', [
-    [...netflix, angebot('Netflix', `${NF}1`)], [angebot('Netflix')], [angebot('Disney Plus', 'https://www.disneyplus.com/x')], [],
-  ].every((a) => adresseLautJustWatch('netflix', a) === ''))
-  pruefe('JustWatch-Adresse: Kauf und Leihe zählen nicht', adresseLautJustWatch('primevideo', [angebot('Amazon Prime Video', 'https://watch.amazon.de/detail?gti=1', 'BUY'), angebot('Amazon Prime Video', 'https://watch.amazon.de/detail?gti=2', 'RENT')]) === '')
-  pruefe('JustWatch-Adresse: der Crunchyroll-Kanal bei Amazon ist nicht Crunchyroll, Prime behält seine Amazon-Seite',
-    adresseLautJustWatch('crunchyroll', [angebot('Crunchyroll Amazon Channel', 'https://watch.amazon.de/detail?gti=3')]) === '' && adresseLautJustWatch('primevideo', [angebot('Amazon Prime Video', 'https://watch.amazon.de/detail?gti=4')]) === 'https://watch.amazon.de/detail?gti=4')
-  const quelle = (url: string) => ({ streams: [{ platform: 'netflix', url }] }) as never
-  pruefe('Anbieter mit eigener Adresse behält sie, ohne nimmt er die von JustWatch',
-    fehlendeAnbieter(quelle('https://www.netflix.com/title/1'), { id: 5 }, new Set(), netflix)[0]?.url === 'https://www.netflix.com/title/1' && fehlendeAnbieter(quelle(''), { id: 5 }, new Set(), netflix)[0]?.url === NF)
-  pruefe('Verneint ein Handbeleg genau diese Seite, kommt der Anbieter nicht dazu', fehlendeAnbieter(quelle(''), { id: 5 }, new Set([`${dubKey(5, 'netflix')}|${adressKern(NF)}`]), netflix).length === 0)
-  const streams = (id: number) => titel.find((t) => t.id === id)?.streams as { url: string }[]
-  pruefe('Im Lauf: der Anime 100 trägt die Seite aus data/justwatch-audio.json, 102 (dort nur ein anderer Dienst) bleibt ohne', streams(100)[0]?.url === NF && streams(102)[0]?.url === '', titel)
+  const url = (id: number) => (titel.find((x) => x.id === id)?.streams as { url: string }[]).map((s) => s.url).join()
+  pruefe('Adresse: der übernommene Anbieter trägt die Seite, die JustWatch für den Anime nennt', url(100) === NF(100), titel)
+  pruefe('Adresse: nennt JustWatch dort nur einen anderen Dienst, bleibt sie leer', url(102) === '', titel)
+  pruefe('Adresse: eine tote Seite kommt nicht an den Weg', url(103) === '' && anbieter(103) === 1, titel)
+  pruefe('Adresse: verneint ein Handbeleg genau diese Seite, entfällt der Weg; ein Nein für eine andere Seite nicht', anbieter(104) === 0 && url(105) === NF(105), titel)
+  pruefe('Adresse: ein Titel mit geteiltem TMDB-Film nimmt keine', url(106) === '', titel)
+  pruefe('Adresse: ein Handverweis geht vor', url(107) === '', titel)
+  pruefe('Adresse: ein alter leerer Weg eines Titels ohne neuen Anbieter bleibt, wie er ist', url(108) === '', titel)
 
   /* Ein Umzug mit totem Cartoon (Gundam SEED Destiny -339346 → 94, tmdbTot 03.12.2026) verliert die Anbieter nicht mehr stumm. */
   const { umzuegeMitTotemCartoon } = await import('./bau/cartoon-zu-anime.ts')

@@ -160,7 +160,7 @@ export function schreibeDatensatz({
   ergaenzeErwartetTermine({ events, releases, heute: todayIso() }) // nach `ohne-synchro.json` (liest die Ankündigungen mit `erwartet`), vor `events.json`
   bereinigePruefliste(slim)
   schreibeLueckenTitel(slim, synopses)
-  ordneCartoonsZuAnime()
+  ordneCartoonsZuAnime(istTot)
   schreibeSprecherIndex({ ausgeliefert: new Set(slim.map((t) => t.id)) })
   gleicheKernAn() // nach allen Schritten, die Felder an titles.json schreiben, vor den Prüfungen und Schnitten am Kern
   const { newsFuerRss } = schreibeKernUndNews({ releases, events, titles, meta, bekannteSeiten })

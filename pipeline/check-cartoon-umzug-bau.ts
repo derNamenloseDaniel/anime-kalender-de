@@ -37,7 +37,7 @@ try {
   console.log = () => undefined
   console.warn = () => undefined
   try {
-    ordneCartoonsZuAnime()
+    ordneCartoonsZuAnime(() => false)
   } finally {
     console.log = alt.log
     console.warn = alt.warn

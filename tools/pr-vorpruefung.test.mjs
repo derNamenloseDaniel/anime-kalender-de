@@ -131,8 +131,8 @@ pruefe('Basis: Schalter aus → main', basisZweigVon(umgebung(false)) === 'main'
 pruefe('Basis: PR_BASIS=main schlägt Schalter an', basisZweigVon(umgebung(true, { PR_BASIS: 'main' })) === 'main')
 pruefe('Basis: PR_BASIS=zug schlägt Schalter aus', basisZweigVon(umgebung(false, { PR_BASIS: 'zug' })) === 'zug')
 
-// hinweiseVon: Reihenfolge und Quellen (zwei Glieder je Rolle: Text-Hinweis, Mutant, neuer Test, Stempel)
-const hinweisLies = (n) => (n === 'tools/mutationen/x.json' ? JSON.stringify([{ name: 'm1', aenderungen: [{ datei: 'a.ts', suche: 'a', ersetze: 'b' }] }, { name: 'm2', aenderungen: [{ datei: 'a.ts', suche: 'a', ersetze: 'c' }], tests: ['t'] }]) : n === 'data/patchnotes/_ueberarbeitet-bis.txt' ? '2000-01-01\n' : n === 'tools/q.test.mjs' ? 'export const q = 1\n' : null)
+// hinweiseVon: Reihenfolge und Quellen (zwei Glieder je Rolle: Text-Hinweis, Mutant, neuer Test)
+const hinweisLies = (n) => (n === 'tools/mutationen/x.json' ? JSON.stringify([{ name: 'm1', aenderungen: [{ datei: 'a.ts', suche: 'a', ersetze: 'b' }] }, { name: 'm2', aenderungen: [{ datei: 'a.ts', suche: 'a', ersetze: 'c' }], tests: ['t'] }]) : n === 'tools/q.test.mjs' ? 'export const q = 1\n' : null)
 const h = hinweiseVon({
   gelb: ['gelb1', 'gelb2'],
   dateien: ['tools/mutationen/x.json', 'tools/q.test.mjs', 'data/patchnotes/a.yaml'],
@@ -140,14 +140,12 @@ const h = hinweiseVon({
   text: 'Text',
   lies: hinweisLies,
   liesBasis: () => null,
-  heute: '2026-12-04',
 })
-pruefe('hinweiseVon: fünf Hinweise (zwei gelb, Mutant, neuer Test, Stempel)', h.length === 5)
+pruefe('hinweiseVon: vier Hinweise (zwei gelb, Mutant, neuer Test)', h.length === 4)
 pruefe('hinweiseVon: gelbe zuerst, in Reihenfolge', h[0] === 'gelb1' && h[1] === 'gelb2')
 pruefe('hinweiseVon: Mutant m1 ohne tests, m2 mit tests nicht', /neuer Mutant „m1“ ohne Feld tests/.test(h[2] ?? '') && !h.some((x) => x.includes('m2')))
 pruefe('hinweiseVon: neuer Test ohne Basisbeleg', /Neuer Test tools\/q\.test\.mjs/.test(h[3] ?? ''))
-pruefe('hinweiseVon: alter Stempel gegen übergebenes heute', /2000-01-01 statt 2026-12-04/.test(h[4] ?? ''))
-pruefe('hinweiseVon: leerer Diff ohne Hinweise', hinweiseVon({ gelb: [], dateien: [], nameStatus: '', text: 't', lies: () => null, liesBasis: () => null, heute: '2026-12-04' }).length === 0)
+pruefe('hinweiseVon: leerer Diff ohne Hinweise', hinweiseVon({ gelb: [], dateien: [], nameStatus: '', text: 't', lies: () => null, liesBasis: () => null }).length === 0)
 
 // Eingabewege (Bericht Q9ag): --text vor PR_TEXT vor --titel; einzeln ohne alles leer mit Meldung, die die Wege nennt
 const wege = (argv, env) => eingabeVon(['node', 'x', ...argv], env)

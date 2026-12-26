@@ -12,9 +12,7 @@ tools/design-kontrast.mjs
 pipeline/check-tbt-drift.ts
 tools/zugangs-waechter.test.mjs
 pipeline/check-patchnotes.ts
-pipeline/check-patchnotes-stempel.ts
 pipeline/check-patchnotes-fassung.ts
-pipeline/check-patchnotes-stempel-regel.ts
 pipeline/check-patchnotes-titel.ts
 tools/wissensbaum-pruefen.mjs
 tools/wissensbaum-erhalt.test.mjs

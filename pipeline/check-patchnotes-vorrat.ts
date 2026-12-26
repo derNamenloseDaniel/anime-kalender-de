@@ -50,7 +50,7 @@ pruefe('Vorrat: Warnungen ältester zuerst, junger Eintrag fehlt', mehrere.lengt
 // Die Wache läuft ohne `npm ci` (delta-wache.yml): ihr Vorrats-Modul darf nur `node:`-Module und Nachbardateien importieren.
 const wachenModul = readFileSync(new URL('../tools/patchnotes-vorrat-alter.mjs', import.meta.url), 'utf8')
 const importe = [...wachenModul.matchAll(/^import .* from '([^']+)'/gm)].map((m) => m[1]!)
-pruefe('Wache: patchnotes-vorrat-alter.mjs importiert nur node:-Module und ./-Nachbarn', importe.length >= 2 && importe.every((i) => i.startsWith('node:') || i.startsWith('./')), importe)
+pruefe('Wache: patchnotes-vorrat-alter.mjs importiert nur node:-Module und ./-Nachbarn', importe.length >= 1 && importe.every((i) => i.startsWith('node:') || i.startsWith('./')), importe)
 const gelesen = vorratFelder('x', "kategorie: bugfix\nwartetAuf: Bau, dann Lauf\nseit: '2026-11-01'\n")
 pruefe('Wache: seit (in Anführungszeichen) und wartetAuf werden zeilenweise gelesen', gelesen.seit === '2026-11-01' && gelesen.wartetAuf === 'Bau, dann Lauf', gelesen)
 pruefe('Wache: ohne seit bleibt seit leer und der Eintrag warnt nicht', vorratFelder('y', 'wartetAuf: Bau\n').seit === undefined && veralteterVorrat([{ name: 'y', eintrag: { wartetAuf: 'Bau' } }], '2999-01-01').length === 0)

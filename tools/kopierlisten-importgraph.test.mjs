@@ -18,13 +18,13 @@ export const fehlende = (erreicht, kopiert, ausnahmen = []) => erreicht.filter((
 
 const wacheKopien = () => [...lies('tools/wache-verdrahtung.test.mjs').match(/^const KOPIEN = \[(.*)\]$/m)[1].matchAll(/'([^']+)'/g)].map((m) => m[1])
 const commitKopien = () => lies('tools/commit-data-test.sh').match(/for datei in ([^;]+); do/)[1].trim().split(/\s+/)
-/** `const <name> = [...]` aus einer Datei; `endung` ergänzt Namen ohne Endung (Liste RUNNER in check-patchnotes-stempel-flach.ts). */
+/** `const <name> = [...]` aus einer Datei; `endung` ergänzt Namen ohne Endung (Liste RUNNER in check-patchnotes-historie-flach.ts). */
 const listeIn = (pfad, name, endung = '') => [...lies(pfad).match(new RegExp(`^const ${name} = \\[(.*)\\]$`, 'm'))[1].matchAll(/'([^']+)'/g)].map((m) => (/\.\w+$/.test(m[1]) ? m[1] : m[1] + endung))
 // Weitere Kulissen von check-logic-alle.mjs (08.12.2026, PR 6314: neuer Import tools/ratsche-main.mjs fehlte in zwei davon, Kette rot).
 const RUNNER_KULISSEN = [
   ['tools/pruefung-ort.test.mjs', 'KOPIEN', ''],
   ['tools/pr-basis-vorab.test.mjs', 'KOPIEN', ''],
-  ['pipeline/check-patchnotes-stempel-flach.ts', 'RUNNER', '.mjs'],
+  ['pipeline/check-patchnotes-historie-flach.ts', 'RUNNER', '.mjs'],
 ]
 const quellenPrKopien = () => [...lies('tools/quellen-pr-pruefung.test.mjs').match(/^const KOPIEN = \[(.*)\]$/m)[1].matchAll(/'([^']+)'/g)].map((m) => m[1])
 

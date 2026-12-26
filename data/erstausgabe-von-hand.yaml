@@ -1906,6 +1906,7 @@
 - anilistId: -46080
   title: 'Mascha und der Bär'
   von: '2013-11-18'
+  publisher: 'KiKA'
   sources:
     - https://de.wikipedia.org/wiki/Mascha_und_der_B%C3%A4r
 
@@ -1950,6 +1951,7 @@
   title: 'Die Expedition der Stachelbeeren'
   von: '2001-07-10'
   spracheAngenommen: true
+  publisher: 'KiKA'
   sources:
     - https://de.wikipedia.org/wiki/Expedition_der_Stachelbeeren
 
@@ -1966,7 +1968,7 @@
 - anilistId: -2808
   title: 'Totally Spies!'
   von: '2002-03-17'
-  publisher: 'ProSieben'
+  spaetestens: true
   sources:
     - https://de.wikipedia.org/wiki/Totally_Spies!
 
@@ -2053,6 +2055,7 @@
 - anilistId: -123591
   title: 'Die Schlümpfe'
   von: '2022-04-16'
+  publisher: 'KiKA'
   sources:
     - https://de.wikipedia.org/wiki/Die_Schl%C3%BCmpfe_(Animationsserie)
 
@@ -2132,6 +2135,7 @@
   title: 'Franklin'
   von: '1999-09-02'
   spracheAngenommen: true
+  publisher: 'KiKA'
   sources:
     - https://de.wikipedia.org/wiki/Franklin_%E2%80%93_Eine_Schildkr%C3%B6te_erobert_die_Welt
 
@@ -2173,8 +2177,8 @@
 - anilistId: -733
   title: 'Simsalabim Sabrina'
   von: '2000-11-19'
+  spaetestens: true
   spracheAngenommen: true
-  publisher: 'RTL'
   sources:
     - https://de.wikipedia.org/wiki/Simsalabim_Sabrina
 
@@ -2242,6 +2246,7 @@
 - anilistId: -131033
   title: 'Krapopolis'
   von: '2026-04-11'
+  publisher: 'Comedy Central'
   sources:
     - https://de.wikipedia.org/wiki/Krapopolis
 
@@ -2258,6 +2263,7 @@
 - anilistId: -6589
   title: 'Kikoriki'
   von: '2008-12-08'
+  publisher: 'KiKA'
   sources:
     - https://de.wikipedia.org/wiki/Kikoriki
 
@@ -2318,6 +2324,7 @@
   title: 'Beast Machines: Transformers'
   von: '2000-12-02'
   spracheAngenommen: true
+  publisher: 'K-Toon'
   sources:
     - https://de.wikipedia.org/wiki/Transformers:_Beast_Machines
 

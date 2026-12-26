@@ -146,26 +146,11 @@ function useTabTitelQuelle(data: Dataset | undefined): void {
   }, [data])
 }
 
-/**
- * **Die Daten der App: erst die Woche, dann alles.**
- *
- * Die Wochenansicht startet aus `woche-kacheln.json` (≈ 18 KB gzip, nur Kachelfelder, `shared/wochen-kacheln.ts`; 25.10.2026) statt aus den vollen Dateien (≈ 317 KB) und lädt die vollen Dateien danach im Hintergrund (`planeNachladen`).
- * `data` ist die Wochen-Datei nur, solange sie für diese Ansicht reicht (Woche und heute in ihrer Woche, Wochenansicht);
- * jede andere Ansicht und jedes Panel warten auf `voll` und lösen das Laden sofort aus. `voll` kommt als Übergang (`startTransition`): das Neuzeichnen mit allen Daten läuft in Zeitscheiben statt als eine lange Aufgabe. Fehlt oder veraltet die
- * Wochen-Datei, läuft der Start wie vorher.
- */
-export function useStartdaten(route: AppRoute, heute: string, schalter: DbSchalterLage = OHNE_SCHALTER): Startdaten {
+/** Der volle Datensatz: einmal geladen, nach einem Fehler auf Anlass oder per Knopf erneut. Gezeigt wird er erst, wenn der Riegel der Titelseite offen ist. */
+function useVollenDatensatz(riegel: { current: Riegel | undefined }): { voll?: Dataset; error?: string; starteVoll: () => void; neuLaden: () => void } {
   const [voll, setVoll] = useState<Dataset>()
-  const [teil, setTeil] = useState<WochenStart>()
-  const [dbTeil, setDbTeil] = useState<DatenbankStart>()
-  const [metaTeil, setMetaTeil] = useState<DataMeta>()
-  const [saisonTeil, setSaisonTeil] = useState<SaisonStart>()
-  const [titelTeil, setTitelTeil] = useState<TitelStart>()
   const [error, setError] = useState<string>()
   const geladen = useRef(false)
-  const startRoute = useRef(route)
-  const startSchalter = useRef(schalter)
-  const riegel = useRef<Riegel | undefined>(undefined)
 
   const starteVoll = useCallback(() => {
     if (geladen.current) return
@@ -181,7 +166,7 @@ export function useStartdaten(route: AppRoute, heute: string, schalter: DbSchalt
         console.warn(e.message)
         setError(e.message)
       })
-  }, [])
+  }, [riegel])
 
   /* „Erneut versuchen“ der Fehleranzeige: der Besucher bleibt auf der Seite, es läuft wieder der normale Ladezustand. */
   const neuLaden = useCallback(() => {
@@ -189,6 +174,27 @@ export function useStartdaten(route: AppRoute, heute: string, schalter: DbSchalt
     setError(undefined)
     starteVoll()
   }, [starteVoll])
+  return { voll, error, starteVoll, neuLaden }
+}
+
+/**
+ * **Die Daten der App: erst die Woche, dann alles.**
+ *
+ * Die Wochenansicht startet aus `woche-kacheln.json` (≈ 18 KB gzip, nur Kachelfelder, `shared/wochen-kacheln.ts`; 25.10.2026) statt aus den vollen Dateien (≈ 317 KB) und lädt die vollen Dateien danach im Hintergrund (`planeNachladen`).
+ * `data` ist die Wochen-Datei nur, solange sie für diese Ansicht reicht (Woche und heute in ihrer Woche, Wochenansicht);
+ * jede andere Ansicht und jedes Panel warten auf `voll` und lösen das Laden sofort aus. `voll` kommt als Übergang (`startTransition`): das Neuzeichnen mit allen Daten läuft in Zeitscheiben statt als eine lange Aufgabe. Fehlt oder veraltet die
+ * Wochen-Datei, läuft der Start wie vorher.
+ */
+export function useStartdaten(route: AppRoute, heute: string, schalter: DbSchalterLage = OHNE_SCHALTER): Startdaten {
+  const riegel = useRef<Riegel | undefined>(undefined)
+  const { voll, error, starteVoll, neuLaden } = useVollenDatensatz(riegel)
+  const [teil, setTeil] = useState<WochenStart>()
+  const [dbTeil, setDbTeil] = useState<DatenbankStart>()
+  const [metaTeil, setMetaTeil] = useState<DataMeta>()
+  const [saisonTeil, setSaisonTeil] = useState<SaisonStart>()
+  const [titelTeil, setTitelTeil] = useState<TitelStart>()
+  const startRoute = useRef(route)
+  const startSchalter = useRef(schalter)
 
   useEffect(() => {
     const erste = startRoute.current

@@ -4,7 +4,7 @@ import type { Dataset } from '../../lib/data.ts'
 import { useEmpfehlungsDaten } from '../../lib/empfehlung-daten.ts'
 import { empfehlungGesehen, empfehlungVerworfen, useReiseAnbieter } from '../../lib/empfehlung-speicher.ts'
 import { baueAktionen, nimmWeg } from '../../lib/empfehlung-aktionen.ts'
-import { mosaikIds } from '../../lib/empfehlung-reise.ts'
+import { MOSAIK_COVER, mosaikIds } from '@shared/entdecken-mosaik.ts'
 import { useFavorites, useHidden } from '../../lib/favorites.ts'
 import { useLang } from '../../lib/i18n.tsx'
 import { AnbieterBlatt, poolAnbieter } from './AnbieterBlatt.tsx'
@@ -18,9 +18,6 @@ import { useReise } from './use-reise.ts'
 import { zeichnung } from '../../lib/empfehlung-zeichnung.ts'
 import { Vorschlaege } from './Vorschlaege.tsx'
 import './empfehlung.css'
-
-/** Zahl der Cover im Mosaik der Einleitung. */
-const MOSAIK_COVER = 24
 
 const zufallsStart = (): number => Math.floor(Math.random() * 1e6)
 

@@ -10,7 +10,8 @@ import type { EmpfehlungsDatei, Kandidat } from '../shared/empfehlung-pool.ts'
 import { baueKontext } from '../shared/empfehlung-vektor.ts'
 import { neuerZustand } from '../shared/empfehlung-kern.ts'
 import type { Dataset } from '../web/src/lib/data.ts'
-import { poolKennung, REISE_SCHLUESSEL } from '../web/src/lib/empfehlung-reise-speicher.ts'
+import { REISE_SCHLUESSEL } from '../shared/entdecken-mosaik.ts'
+import { poolKennung } from '../web/src/lib/empfehlung-reise-speicher.ts'
 import { attrappeUhr, ignoriereCss, installiereMiniDom, type MiniKnoten } from '../tools/mini-dom.ts'
 ignoriereCss()
 const { default: EmpfehlungView } = await import('../web/src/components/empfehlung/EmpfehlungView.tsx')

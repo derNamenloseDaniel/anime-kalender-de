@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { EmpfehlungsDatei } from '@shared/empfehlung-pool.ts'
+import { einstiegeOhneEcchi } from '@shared/entdecken-mosaik.ts'
 import { baueKontext, type Kontext } from '@shared/empfehlung-vektor.ts'
 import type { Title } from '@shared/types.ts'
 import { loadAllTitles, loadJson, type Dataset } from './data.ts'
@@ -7,11 +8,9 @@ import { ecchiZeigen } from './ecchi.ts'
 
 let kontextVersprechen: Promise<Kontext> | undefined
 
-/** Die Datei ohne Ecchi-Einstiege (Genre-Index aus der Datei selbst), solange Ecchi ausgeblendet ist (`ecchi.ts`). */
+/** Die Datei ohne Ecchi-Einstiege, solange Ecchi ausgeblendet ist (`ecchi.ts`). */
 export function ohneEcchiEinstiege(datei: EmpfehlungsDatei, zeigen = ecchiZeigen()): EmpfehlungsDatei {
-  const ecchi = datei.genres.indexOf('Ecchi')
-  if (zeigen || ecchi < 0) return datei
-  return { ...datei, einstiege: datei.einstiege.filter((k) => !k.g.includes(ecchi)) }
+  return zeigen ? datei : einstiegeOhneEcchi(datei)
 }
 
 /** Pool-Datei laden und den Merkmalsraum einmal rechnen; die Rechnung läuft nach dem ersten Bild (setTimeout), nicht im Ladeweg. */

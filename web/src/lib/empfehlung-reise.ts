@@ -79,9 +79,3 @@ export function stand(k: Kontext, z: Zustand, ziel: number): Stand {
 
 /** Gewertete Duelle, die „Noch vier Duelle – genauer“ ergibt: höchstens `max`. */
 export const naechstesZiel = (ziel: number, max: number): number => Math.min(max, ziel + 4)
-
-/** Gleichmäßig über den Pool verteilte Kennungen für das Cover-Mosaik der Einleitung (höchstens `anzahl`). */
-export function mosaikIds(einstiege: Array<Pick<Kandidat, 'id'>>, anzahl: number): number[] {
-  const schritt = Math.max(1, Math.floor(einstiege.length / anzahl))
-  return einstiege.filter((_, i) => i % schritt === 0).slice(0, anzahl).map((k) => k.id)
-}

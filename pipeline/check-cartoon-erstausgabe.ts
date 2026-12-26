@@ -74,7 +74,7 @@ erwarte('Seitentitel ohne Weg verspricht kein Streaming', seitenTitel('Erfunden'
 erwarte('Seitentitel ohne Weg mit Termin', seitenTitel('Erfunden', a, true) === 'Erfunden auf Deutsch: Termine', seitenTitel('Erfunden', a, true))
 erwarte('Seitentitel mit Weg nennt Streaming', seitenTitel('Erfunden', mitWeg, false) === 'Erfunden auf Deutsch: Streaming')
 
-for (const sender of ['RTL', 'RTL II', 'RTLplus', 'Cartoon Network', 'MTV', 'Tele 5', 'Das Erste', 'Deutsches Fernsehen', 'kabel eins', 'Dritte Programme', 'KiKA', 'Comedy Central', 'K-Toon']) {
+for (const sender of ['RTL', 'RTL II', 'RTLplus', 'Cartoon Network', 'MTV', 'Tele 5', 'Das Erste', 'Deutsches Fernsehen', 'kabel eins', 'Dritte Programme', 'KiKA', 'Comedy Central', 'K-Toon', 'Junior', 'Südwest 3']) {
   erwarte(`Sender ${sender} ist kein Disc-Weg`, !erstausgabeIstDiscWeg({ publisher: sender }))
 }
 erwarte('ein Disc-Verlag bleibt Disc-Weg', erstausgabeIstDiscWeg({ publisher: 'Turtle Entertainment' }) && erstausgabeIstDiscWeg({ publisher: 'Universum Anime' }))

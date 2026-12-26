@@ -1,6 +1,6 @@
 /**
  * Zusicherung am gebauten Bestand (`public/data`): jedes „Im Angebot seit“-Release (`dateMeaning: 'available-from'`) hat seinen Termin, der Termin trägt die Marke
- * `imAngebot` (oder `erstausgabe`, wo es laut aniSearch der erste Tag der deutschen Fassung ist), und der Titel steht im Kern (`titles-core.json`), den der Kalender lädt. Bis 13.10.2026 fehlten alle 108 späten Releases (`motn-*`, `anisearch-*`):
+ * `imAngebot` (oder `erstausgabe`, wo es laut aniSearch oder „weltweit exklusiv“ in der Quelle der erste Tag der deutschen Fassung ist), und der Titel steht im Kern (`titles-core.json`), den der Kalender lädt. Bis 13.10.2026 fehlten alle 108 späten Releases (`motn-*`, `anisearch-*`):
  * ihre Termine entstanden vor dem Anhängen der Releases (`pipeline/bau/13-7-angebot-termine.ts`).
  * Läuft in `check:bestand`, nicht in `check:logic` (der Bestand liegt hinter neueren Rohdaten zurück).
  */
@@ -44,8 +44,9 @@ console.log('\n„Im Angebot seit“ im Bestand:')
   const beides = [...termine.values()].filter((e) => e.imAngebot && e.erstausgabe)
   keine('kein Termin trägt beide Marken', beides, (e) => e.id)
   const titel = new Map(lies<Title[]>('titles.json').map((t) => [t.id, t]))
-  const falsch = [...termine.values()].filter((e) => e.erstausgabe && titel.get(e.titleId)?.deErstausgabe?.von !== e.date)
-  keine('jede Erstveröffentlichung liegt auf dem aniSearch-Erstausgabetag des Titels', falsch, (e) => e.id)
+  const exklusiv = new Set(lies<Release[]>('releases.json').filter((r) => r.exklusivBeleg && r.sources?.includes(r.exklusivBeleg)).map(slug))
+  const falsch = [...termine.values()].filter((e) => e.erstausgabe && titel.get(e.titleId)?.deErstausgabe?.von !== e.date && !exklusiv.has(e.releaseSlug))
+  keine('jede Erstveröffentlichung liegt auf dem aniSearch-Erstausgabetag des Titels oder nennt den Artikel „weltweit exklusiv“', falsch, (e) => e.id)
   /* Eine MOTN-Neulistung beim Erstausgabe-Anbieter ist kein „Neu bei …“ (Exception: Netflix seit 13.10.2022, Feed „new“ am 25.11.2026). */
   const neulistung = releases.filter((r) => r.slug.startsWith('motn-') && r.schedule.firstEpisodeDate !== titel.get(r.titleId)?.deErstausgabe?.von && erstausgabeBeimAnbieterBis(titel.get(r.titleId)?.deErstausgabe, r.platform, r.schedule.firstEpisodeDate))
   keine('kein „Neu bei …“ aus MOTN beim Anbieter, der den Titel laut aniSearch schon vorher führte', neulistung, slug)

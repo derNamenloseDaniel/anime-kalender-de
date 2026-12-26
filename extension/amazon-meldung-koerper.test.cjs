@@ -355,6 +355,24 @@ function eckwerte(ist) {
   pruefe('vier gesperrt: Notiz nennt 4 in der Region gesperrt', notiz('vier Folgen gesperrt').includes('alle 8 Folgen geprüft, 4 in der Region gesperrt'), notiz('vier Folgen gesperrt'))
 }
 
+/** `freewithads` (kostenlos mit Werbung) ist kein Kanal; ein Kanal-Abo daneben bleibt einer. */
+async function werbefrei() {
+  const faelle = [
+    ['nur freewithads', ['freewithads'], false],
+    ['FreeWithAds in Großschreibung', ['FreeWithAds'], false],
+    ['freewithads neben Kanal-Abo', ['freewithads', 'crunchyrollde'], true],
+    ['nur Kanal-Abo', ['animedigitalde'], true],
+    ['Kennung, die freewithads nur enthält', ['freewithadsde'], true],
+    ['Kennung, die auf freewithads endet', ['xfreewithads'], true],
+  ]
+  for (const [name, zugaenge, kanal] of faelle) {
+    const { koerper } = await lauf(fall(name, 12, ALLE_DE, EINTRAG_EINS, { seite: { zugaenge } }))
+    const m = koerper[0]
+    pruefe(`${name}: ueberKanal ${kanal}, Warnung passend`, m?.ueberKanal === kanal && m.notiz.includes('ACHTUNG: Kanal-Titel') === kanal, m && [m.ueberKanal, m.notiz])
+    pruefe(`${name}: abos gehen unverändert mit`, JSON.stringify(m?.abos) === JSON.stringify(zugaenge), m?.abos)
+  }
+}
+
 async function haupt() {
   const ist = await sammle()
   if (process.argv.includes('--schreiben')) {
@@ -371,6 +389,7 @@ async function haupt() {
   pruefe('jeder Zustand schickt mindestens einen Körper', leer.length === 0, leer)
   eckwerte(ist)
   await gtiAuftraege()
+  await werbefrei()
   if (fehler.length) {
     console.error(`\n${fehler.length} Zusicherung(en) rot.`)
     process.exit(1)

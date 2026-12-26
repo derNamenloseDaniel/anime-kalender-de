@@ -74,6 +74,11 @@ const gratis = modul.akPrimeFassungenLesen(knoten(mitMeldung('B01HRLV328', 'Grat
 pruefe('„Gratiszeitraum“ ohne Logo ist Kanal', gratis.find((f) => f.kennung === 'B01HRLV328')?.kaufart === 'kanal', gratis)
 const kanalEigen = modul.akPrimeFassungenLesen(knoten(FIXTURE), eigen({ zugaenge: ['crunchyrollde'] }))
 pruefe('eigene Kanalseite trägt zugang channel', kanalEigen.find((f) => f.kennung === 'B01MSMV5MA')?.zugang === 'channel', kanalEigen)
+const eigeneArt = (zugaenge, art = null) => modul.akPrimeFassungenLesen(knoten(FIXTURE), eigen({ zugaenge, art })).find((f) => f.kennung === 'B01MSMV5MA')
+pruefe('eigene Seite nur mit freewithads ist kein Kanal', eigeneArt(['freewithads'])?.kaufart === 'unbekannt' && eigeneArt(['FreeWithAds'])?.zugang === 'unbekannt', eigeneArt(['freewithads']))
+pruefe('freewithads neben Kanal-Abo bleibt Kanal', eigeneArt(['freewithads', 'crunchyrollde'])?.kaufart === 'kanal', eigeneArt(['freewithads', 'crunchyrollde']))
+pruefe('nur ganze Kennung freewithads zählt', eigeneArt(['freewithadsde'])?.kaufart === 'kanal' && eigeneArt(['xfreewithads'])?.kaufart === 'kanal', eigeneArt(['freewithadsde']))
+pruefe('freewithads mit Kauf bleibt Kauf', eigeneArt(['freewithads'], 'kauf')?.kaufart === 'kauf', eigeneArt(['freewithads'], 'kauf'))
 const selbstInListe = modul.akPrimeFassungenLesen(knoten(FIXTURE.replace('/detail/B01MSMV5MA', '/detail/B0GVNJRZCM')), eigen({ kennung: 'B0GVNJRZCM' }))
 pruefe('die eigene Seite steht nur einmal da, auch wenn der Abschnitt sie nennt', kennungen(selbstInListe).filter((k) => k === 'B0GVNJRZCM').length === 1 && selbstInListe.length === 2, kennungen(selbstInListe))
 const skripte = JSON.parse(lies('manifest.json')).content_scripts.find((c) => c.js.includes('amazon.js')).js

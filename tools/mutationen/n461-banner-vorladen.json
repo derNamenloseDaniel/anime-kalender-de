@@ -1,7 +1,7 @@
 [
   { "name": "Kontrolle (unmutiert)", "aenderungen": [] },
-  { "name": "titelKopf: Aufruf bannerVorladen entfernt", "aenderungen": [{ "datei": "pipeline/lib/titel-seite.ts", "zeile": 116, "suche": "${bannerVorladen(t.bannerImage)}", "ersetze": "" }], "tests": ["npx tsx pipeline/check-banner-vorladen.ts"] },
-  { "name": "titelKopf: preload nimmt das Cover statt des Banners", "aenderungen": [{ "datei": "pipeline/lib/titel-seite.ts", "zeile": 116, "suche": "bannerVorladen(t.bannerImage)", "ersetze": "bannerVorladen(t.coverImage)" }], "tests": ["npx tsx pipeline/check-banner-vorladen.ts"] },
+  { "name": "titelKopf: Aufruf bannerVorladen entfernt", "aenderungen": [{ "datei": "pipeline/lib/titel-seite.ts", "zeile": 122, "suche": "${bannerVorladen(t.bannerImage)}", "ersetze": "" }], "tests": ["npx tsx pipeline/check-banner-vorladen.ts"] },
+  { "name": "titelKopf: preload nimmt das Cover statt des Banners", "aenderungen": [{ "datei": "pipeline/lib/titel-seite.ts", "zeile": 122, "suche": "bannerVorladen(t.bannerImage)", "ersetze": "bannerVorladen(t.coverImage)" }], "tests": ["npx tsx pipeline/check-banner-vorladen.ts"] },
   { "name": "head: Aufruf bannerVorladen entfernt", "aenderungen": [{ "datei": "pipeline/lib/termin-seite.ts", "zeile": 344, "suche": "${bannerVorladen(title?.bannerImage)}", "ersetze": "" }], "tests": ["npx tsx pipeline/check-banner-vorladen.ts"] },
   { "name": "head: preload nimmt das Cover statt des Banners", "aenderungen": [{ "datei": "pipeline/lib/termin-seite.ts", "zeile": 344, "suche": "bannerVorladen(title?.bannerImage)", "ersetze": "bannerVorladen(title?.coverImage)" }], "tests": ["npx tsx pipeline/check-banner-vorladen.ts"] },
   { "name": "bannerVorladen: Schutz gegen Adressen ohne https entfernt", "aenderungen": [{ "datei": "pipeline/lib/banner-vorladen.ts", "zeile": 12, "suche": "!banner || !/^https:\\/\\/[^\\s\"<>]+$/.test(banner)", "ersetze": "!banner" }], "tests": ["npx tsx pipeline/check-banner-vorladen.ts"] },

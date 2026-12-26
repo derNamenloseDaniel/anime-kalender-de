@@ -47,10 +47,16 @@ function ersteAussage(t: Title): string {
   return wege.length ? `Auf Deutsch bei ${[...new Set(wege)].join(', ')}.` : (synchroSatz(t) ?? '')
 }
 
-/** Der Satz zur Synchro: nur bei belegter Synchro „Mit deutscher Synchronisation“; Cartoons nennen keinen (dort ist sie nicht der Normalfall). */
+/**
+ * Der Satz zur Synchro: nur bei belegter Synchro „Mit deutscher Synchronisation“; Cartoons nennen keinen (dort ist sie nicht der Normalfall).
+ * Eine deutsche Erstausgabe mit Synchro belegt den Satz wie im Panel; `synchroBelegt` (Filter, Zähler, Überschriften) bleibt davon unberührt.
+ */
 export function synchroSatz(t: Title | undefined): string | null {
   if (t?.westlich) return null
-  return t && synchroBelegt(t) ? 'Mit deutscher Synchronisation.' : 'Deutsche Synchro angekündigt oder wahrscheinlich, noch nicht belegt.'
+  if (t && synchroBelegt(t)) return 'Mit deutscher Synchronisation.'
+  const ausgabe = t?.deErstausgabe
+  if (!ausgabe?.synchro) return 'Deutsche Synchro angekündigt oder wahrscheinlich, noch nicht belegt.'
+  return ausgabe.teil ? 'Teilweise mit deutscher Synchronisation.' : 'Mit deutscher Synchronisation.'
 }
 
 /** Überschrift über den Terminen: „mit deutscher Synchronisation“ nur, wo die Synchro belegt ist. */

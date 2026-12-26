@@ -1,5 +1,5 @@
 /**
- * Tests: Konflikt in der News-Historie hält den Zug nicht mehr an (26.12.2026, Fahrt-Lauf 51867757561). Echtes git in Wegwerf-Repos unter os.tmpdir,
+ * Tests: Konflikt in der News-Historie, den Plakaten oder den Disc-Ausgaben hält den Zug nicht mehr an (26.12.2026, Fahrt-Lauf 51867757561). Echtes git in Wegwerf-Repos unter os.tmpdir,
  * gh als Attrappe, die nur die wirklich gemergten Unter-PRs kennt: Ein gelöster Merge muss auch die Herkunftsprüfung vor dem Schieben bestehen.
  * Nur Module, die es vor der Änderung schon gab; erwartete Werte stehen fest hier. Aufruf: node tools/zug-fahrt-historie.test.mjs
  */
@@ -157,6 +157,26 @@ for (const [name, dateien, soll] of [
   const r = fahre(w)
   pruefe(`${name} → Exit 1, Zeile nennt genau: ${soll}`, r.exit === 1 && r.zeilen.at(-1) === `FEHLER main lässt sich nicht in den Zug holen, Konflikt in: ${soll}`, r.zeilen)
   pruefe(`${name} → nichts gepusht, Merge abgebrochen`, !w.hat('zug-fahrt') && w.sauber())
+}
+
+console.log('Plakate und Disc-Ausgaben: Fahrt führt zusammen und schiebt, Widerspruch hält')
+{
+  const [PLAKATE, DISC] = ['tmdb-poster.json', 'disc-ausgaben.json'].map((n) => ['data', n].join('/'))
+  const bild = (p, inhaltAm = '2026-12-01') => ({ p, w: 1000, h: 1500, l: 'en', inhaltAm })
+  const plakate = [{ 900001: bild('/a.jpg'), 900002: null }, { 900001: bild('/a.jpg'), 900002: bild('/zug.jpg') }, { 900001: bild('/a.jpg', '2026-12-26'), 900002: null, 900003: null }]
+  const disc = [{ 900001: ['a'], 900002: ['b'] }, { 900001: ['a', 'z'], 900002: ['b'] }, { 900001: ['a'], 900002: ['b', 'm'] }]
+  const w = welt({ [PLAKATE]: plakate.map(zeile), [DISC]: disc.map(zeile) })
+  const r = fahre(w)
+  const laut = `ACHTUNG, Konflikt zusammengeführt statt angehalten: ${DISC} (aus dem Zug auf den Stand von main übertragen: Einträge 1); ${PLAKATE} (aus dem Zug auf den Stand von main übertragen: Einträge 1)`
+  pruefe('start: Exit 0, beide Dateien laut gemeldet', r.exit === 0 && r.zeilen.includes(laut), r.zeilen)
+  const soll = zeile({ 900001: bild('/a.jpg', '2026-12-26'), 900002: bild('/zug.jpg'), 900003: null })
+  pruefe('Plakate: Bild des Zugs, Abruftag und Neues von main, wie der Lauf geschrieben', w.hat('zug-fahrt') && w.inhalt('zug-fahrt', PLAKATE) === soll, w.hat('zug-fahrt') && w.inhalt('zug-fahrt', PLAKATE))
+  pruefe('Disc: je Liste die geänderte Seite', w.hat('zug-fahrt') && w.inhalt('zug-fahrt', DISC) === zeile({ 900001: ['a', 'z'], 900002: ['b', 'm'] }))
+  const s = schiebe(w, r.gh)
+  pruefe('grüne Kette: Herkunft nimmt den Merge an, geschoben, kein Halt', s.exit === 0 && !w.hat('zug-halt') && w.hat('zug-fahrt') && w.ref('refs/heads/main') === w.ref('refs/heads/zug-fahrt'), s)
+  const w2 = welt({ [PLAKATE]: [zeile({ 900001: bild('/a.jpg') }), zeile({ 900001: bild('/zug.jpg') }), zeile({ 900001: bild('/main.jpg') })] })
+  const r2 = fahre(w2)
+  pruefe('Plakate: verschiedene Bilder → Halt mit Feld, nichts gepusht', r2.exit === 1 && r2.zeilen.at(-1) === `FEHLER main lässt sich nicht in den Zug holen, Konflikt in: ${PLAKATE} (Widerspruch bei /900001/p: PR und main ändern es verschieden)` && !w2.hat('zug-fahrt') && w2.sauber(), r2.zeilen)
 }
 
 console.log('Zusammen mit einer Datei, in der main gewinnt')

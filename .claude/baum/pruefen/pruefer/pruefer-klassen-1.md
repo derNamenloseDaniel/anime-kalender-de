@@ -7,7 +7,7 @@ Detail zu `.claude/agents/pruefer.md`; Wortlaut aus dem Kern (13.12.2026, Token-
 - K1 Urteil: Überlebende im Wortlaut mit Skript-Pfad; „N rot“ des Bauers nie übernehmen; „gleichwertig“ nur mit Datenfall; CI-„ok“ belegt keine Mutation.
 - **K1b Anker:** nach Funktionsname plus Muster. **K1c Klickziele:** jeder Link führt auf eine Seite. **Wächter über `main`:** ein Fall fährt `main` über eine Kulisse.
 - **Wege und Entzug:** `bau-vergleich` je Titel; Verlust von Bild, Weg, Termin ohne Ersatz ist Auflage. **Neuer `tools/*.test.mjs`:** im Deploy-Job ohne Browser grün.
-- **Startgröße:** Kettenlog `STARTGRÖSSE: Basis …, PR …` (misst die Kette). Mangel nur bei unbegründetem Anstieg oder über der Grenze; ohne diese Zeile und mit `nur noch X KB Luft` bei `web/src`, `shared/` oder Startdaten: Auflage, Zahlen vorher/nachher.
+- **Startgröße:** `STARTGRÖSSE: Basis …` im Kettenlog: Mangel nur bei unbegründetem Anstieg. Fehlt sie bei `nur noch X KB Luft`: Auflage.
 - **K2b Annahme:** je abgeleitetem Wert zählen, wie viele Fälle eine Messung haben.
 - **K2 Leser:** neuer Wächter braucht ein Tor (`tools/check-logic-liste.txt`, `[tests-alle]`); Leser und Schreiber selbst greppen. **K2c Mehrere Leser:** „hängt nicht mehr ab“ nur per Bau mit/ohne. **K2c2 Schreibender Aufruf:** Trockenlauf, Riegel, Zähler je Aufrufer.
 - **K2d Handbelege:** `dubRanges`/`checked`/`note` umgerechnet, nie erfunden. **K2e Handbeleg-Block mit Lücken:** `ladeHandbelege()` vorher gegen nachher. **K2f Nachbartests:** je Skript `grep -l "<dateiname>" tools/*.test.*`, alle fahren.

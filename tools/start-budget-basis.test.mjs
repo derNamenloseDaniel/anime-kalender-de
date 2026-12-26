@@ -10,6 +10,8 @@ import { parse } from 'yaml'
 import { pruefeKette } from './pr-kette-pruefen.mjs'
 import { BAU_SCHRITTE, fuehreAus, lauf, startBytes, zeile } from './start-budget-basis.mjs'
 
+// Ein vom Prüflauf vorgeladener tsx-Lader (NODE_OPTIONS) fände im Wegwerf-Repo kein echtes tsx.
+delete process.env.NODE_OPTIONS
 const fehler = []
 const pruefe = (name, ok, info) => {
   if (ok) return console.log(`  ✓ ${name}`)

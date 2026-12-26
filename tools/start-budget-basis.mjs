@@ -69,9 +69,8 @@ export function messeBasis({ ref, sha, wurzel, fuehre }) {
     return bytes === null ? { grund: 'Startdateien der Basis unlesbar' } : { bytes }
   } finally {
     // Erst die Verknüpfung lösen: ein rekursives Löschen darf nie in das echte node_modules laufen.
-    try {
-      unlinkSync(path.join(baum, 'node_modules'))
-    } catch {}
+    const verknuepfung = path.join(baum, 'node_modules')
+    if (existsSync(verknuepfung)) unlinkSync(verknuepfung)
     git('worktree', 'remove', '--force', baum)
     rmSync(ordner, { recursive: true, force: true })
   }

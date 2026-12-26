@@ -26,9 +26,14 @@ const BOT = 'github-actions[bot]'
 const WURZEL = path.resolve(import.meta.dirname, '..')
 
 // roteKette
-const stand = (extra = {}) => ({ kopf: KOPF, lauf: { status: 'completed', conclusion: 'failure' }, basisOffen: false,
+const stand = (extra = {}) => ({
+  kopf: KOPF,
+  lauf: { status: 'completed', conclusion: 'failure' },
+  basisOffen: false,
   jobs: [{ name: 'Kette – Logik 1', conclusion: 'failure' }, { name: 'Kette – Bau', conclusion: 'success' }, { name: 'PR-Prüfkette', conclusion: 'failure' }],
-  rot: [{ job: 'Kette – Logik 1', eintraege: ['pipeline/check-a.ts (Exit 1)'] }], ...extra })
+  rot: [{ job: 'Kette – Logik 1', eintraege: ['pipeline/check-a.ts (Exit 1)'] }],
+  ...extra,
+})
 pruefe('roteKette: roter Job samt Eintrag, ohne Sammeljob', JSON.stringify(roteKette(stand(), KOPF)) === JSON.stringify({ jobs: [{ name: 'Kette – Logik 1', eintraege: ['pipeline/check-a.ts (Exit 1)'] }] }), roteKette(stand(), KOPF))
 pruefe('roteKette: timed_out zählt', roteKette(stand({ lauf: { status: 'completed', conclusion: 'timed_out' } }), KOPF) !== null)
 for (const [name, s] of [

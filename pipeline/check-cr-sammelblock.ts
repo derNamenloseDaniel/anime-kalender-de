@@ -82,7 +82,7 @@ const sdLauf = (b: object, extra: Title) => lauf([serie(SD, 'G63K4W296', [b], '2
 const SD_SOLL = '900057 2022-05-10 2022-05-10 13 batch,900066 2022-05-10 2022-05-10 13 batch'
 pruefe('beide Staffeln bekommen den 10.05.2022, das Special keinen Termin', sdLauf(sdBlock, drama()).kurz.join() === SD_SOLL, sdLauf(sdBlock, drama()))
 pruefe('eine kurze TV-Serie zählt mit: nichts geraten', sdLauf(sdBlock, drama({ format: 'TV' })).termine.length === 0)
-pruefe('eine OVA zählt mit: nichts geraten', sdLauf(sdBlock, drama({ format: 'OVA' })).termine.length === 0)
+pruefe('auch eine OVA ohne Platz im Block bleibt ohne Termin', sdLauf(sdBlock, drama({ format: 'OVA' })).kurz.join() === SD_SOLL)
 const P5 = 'https://www.crunchyroll.com/de/persona5-the-animation'
 const p5 = lauf(
   [serie(P5, 'G6VDWKM76', [block('PERSONA5', folgen('2022-06-15', 26, 0)), block('THE DAY BREAKERS', folgen('2022-06-15', 2, 0))])],

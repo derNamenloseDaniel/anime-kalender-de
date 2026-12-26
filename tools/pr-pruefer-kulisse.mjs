@@ -15,7 +15,7 @@ const BASIS = 'e'.repeat(40)
 const CHECKOUT = 'actions/checkout@v4'
 const REPO = 'o/r'
 const WURZEL = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
-const SCHLUESSEL = { workflow: ['name', 'on', 'run-name', 'permissions', 'concurrency', 'jobs'], job: ['name', 'needs', 'if', 'runs-on', 'timeout-minutes', 'permissions', 'env', 'steps'] }
+const SCHLUESSEL = { workflow: ['env', 'name', 'on', 'run-name', 'permissions', 'concurrency', 'jobs'], job: ['name', 'needs', 'if', 'runs-on', 'timeout-minutes', 'permissions', 'env', 'steps'] }
 
 const ATTRAPPE = fs.readFileSync(new URL('./pr-pruefer-kulisse-gh.cjs', import.meta.url), 'utf8')
 
@@ -155,7 +155,7 @@ function laufeSchritte(wf, ordner, prs, opt) {
   const { bin, ws, temp } = bereite(ordner, prs)
   kopiereSkripte(path.join(ws, 'tools'))
   const kontext = { pr: '7', temp, ausgaben: {}, protokoll: {}, fehlerausgabe: {}, artefakt: opt.artefakt }
-  const basis = { ...umgebung(ordner, bin, temp), ...Object.fromEntries(Object.entries(job.env ?? {}).map(([s, w]) => [s, auswerten(w, kontext)])) }
+  const basis = { ...umgebung(ordner, bin, temp), ...Object.fromEntries(Object.entries({ ...wf.env, ...job.env }).map(([s, w]) => [s, auswerten(w, kontext)])) }
   const ctx = { ordner, ws, basis, bash: process.platform === 'win32' ? 'C:/Program Files/Git/bin/bash.exe' : 'bash' }
   const ergebnis = {}
   for (const [i, s] of job.steps.slice(0, ende + 1).entries()) {

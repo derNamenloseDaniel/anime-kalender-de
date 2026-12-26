@@ -6,5 +6,7 @@
   {"name":"Frist: .yaml bleibt ungeprüft","datei":"tools/git-frist.mjs","suche":"/\\.ya?ml$/","ersetze":"/\\.yml$/","tests":["node tools/git-frist.test.mjs"]},
   {"name":"Verdrahtung: Funde zählen nicht als Fehler","datei":"tools/check-workflows.mjs","suche":"fehler += gitFrist.meldungen.length","ersetze":"","tests":["node tools/check-workflows.test.mjs"]},
   {"name":"app-token-sperre: Frist mit jedem Wert erlaubt","datei":"tools/app-token-sperre.mjs","suche":" && String(wert) === GIT_FRIST[name]","ersetze":"","tests":["node tools/app-token-sperre.test.mjs"]},
-  {"name":"app-token-sperre: Frist gesperrt","datei":"tools/app-token-sperre.mjs","suche":" && !istGitFrist(e)","ersetze":"","tests":["node tools/app-token-sperre.test.mjs"]}
+  {"name":"app-token-sperre: Frist gesperrt","datei":"tools/app-token-sperre.mjs","suche":" && !istGitFrist(e)","ersetze":"","tests":["node tools/app-token-sperre.test.mjs"]},
+  {"name":"pr-kette-rahmen: Frist nicht im Soll","datei":"tools/pr-kette-rahmen.mjs","suche":", ...GIT_FRIST }","ersetze":" }","tests":["node tools/pr-kette-rahmen.test.mjs"]},
+  {"name":"pr-pruefer-kulisse: env des Workflows fehlt","datei":"tools/pr-pruefer-kulisse.mjs","suche":"workflow: ['env', ","ersetze":"workflow: [","tests":["node tools/pr-pruefer-ablauf.test.mjs"]}
 ]

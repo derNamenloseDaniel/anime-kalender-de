@@ -1,0 +1,23 @@
+[
+  {"name":"Kontrolle A","aenderungen":[],"tests":["npx tsx pipeline/check-termin-ab-meldung.ts"]},
+  {"name":"Kontrolle B","aenderungen":[],"tests":["npx tsx pipeline/check-termin-bekannt.ts"]},
+  {"name":"Kontrolle C","aenderungen":[],"tests":["npx tsx tools/pruef-bestand.test.mjs"]},
+  {"name":"alt: der Bau holt keinen gemeldeten Titel aus dem Katalog","aenderungen":[{"datei":"pipeline/bau/02-titel.ts","suche":"  if (zuletzt) holeGemeldeteAusKatalog","ersetze":"  if (false && zuletzt) holeGemeldeteAusKatalog"}],"tests":["npx tsx pipeline/check-termin-ab-meldung.ts"]},
+  {"name":"der Bau gibt den letzten Bestand nicht mit","aenderungen":[{"datei":"pipeline/bau/anisearch-abweichungen.ts","suche":"zuletzt: zuletztGebaut, ","ersetze":""}],"tests":["npx tsx pipeline/check-termin-ab-meldung.ts"]},
+  {"name":"Jahr passt nicht zum Termin, kommt trotzdem","aenderungen":[{"datei":"pipeline/bau/gemeldet-aus-katalog.ts","suche":"hinter.filter((t) => cartoonPasstZumTermin(t, tag))","ersetze":"hinter"}],"tests":["npx tsx pipeline/check-termin-ab-meldung.ts"]},
+  {"name":"Handurteil „keine Synchro“ wird übergangen","aenderungen":[{"datei":"pipeline/bau/gemeldet-aus-katalog.ts","suche":"!e || handNein.has(id)","ersetze":"!e"}],"tests":["npx tsx pipeline/check-termin-ab-meldung.ts"]},
+  {"name":"Treffer im Hauptbestand zählt nicht: zweiter Bau verliert ihn","aenderungen":[{"datei":"pipeline/bau/gemeldet-aus-katalog.ts","suche":"...releasesAus([v], haupt, [], heute), ","ersetze":""}],"tests":["npx tsx pipeline/check-termin-ab-meldung.ts"]},
+  {"name":"nur Untertitel aus einer anderen Meldung zählt im Bau nicht","aenderungen":[{"datei":"pipeline/bau/gemeldet-aus-katalog.ts","suche":"if (nurUntertitelGilt(","ersetze":"if (false && nurUntertitelGilt("}],"tests":["npx tsx pipeline/check-termin-ab-meldung.ts"]},
+  {"name":"stummer Simulcast kommt herein","aenderungen":[{"datei":"pipeline/lib/termin-sprache-offen.ts","suche":"sprache === 'unklar' && !SIMULCAST_ANBIETER.has(anbieter)","ersetze":"sprache === 'unklar'"}],"tests":["npx tsx pipeline/check-termin-ab-meldung.ts"]},
+  {"name":"alt: „Sprache: unbekannt“ ist nur Untertitel","aenderungen":[{"datei":"pipeline/lib/sammelartikel.ts","suche":"if (!e.deutsch && !e.spracheOffen)","ersetze":"if (!e.deutsch)"}],"tests":["npx tsx pipeline/check-termin-ab-meldung.ts"]},
+  {"name":"Kopf „(OmU)“ schlägt „unbekannt“ nicht","aenderungen":[{"datei":"pipeline/lib/sammelartikel.ts","suche":"if (!nurOmu && SPRACHE_UNBEKANNT","ersetze":"if (SPRACHE_UNBEKANNT"}],"tests":["npx tsx pipeline/check-termin-ab-meldung.ts"]},
+  {"name":"ausdrücklich offen verliert gegen älteres Nein","aenderungen":[{"datei":"pipeline/lib/nur-untertitel-gemeldet.ts","suche":" && nein > m.am.slice(0, 10)","ersetze":""}],"tests":["npx tsx pipeline/check-termin-bekannt.ts"]},
+  {"name":"Nein gilt für jeden Anbieter","aenderungen":[{"datei":"pipeline/lib/nur-untertitel-gemeldet.ts","suche":"staffel?.[2] ?? ''}|${anbieter}`","ersetze":"staffel?.[2] ?? ''}`"}],"tests":["npx tsx pipeline/check-termin-bekannt.ts"]},
+  {"name":"Nein gilt für jede Staffel","aenderungen":[{"datei":"pipeline/lib/nur-untertitel-gemeldet.ts","suche":"|${staffel?.[1] ?? staffel?.[2] ?? ''}|","ersetze":"||"}],"tests":["npx tsx pipeline/check-termin-bekannt.ts"]},
+  {"name":"Nein aus Überschrift mit zwei Titeln","aenderungen":[{"datei":"pipeline/lib/nur-untertitel-gemeldet.ts","suche":"?.length === 1)","ersetze":"?.length)"}],"tests":["npx tsx pipeline/check-termin-bekannt.ts"]},
+  {"name":"Fenster: gestern zählt","aenderungen":[{"datei":"pipeline/lib/termin-bekannt.ts","suche":"tag >= heute && ","ersetze":""}],"tests":["npx tsx pipeline/check-termin-bekannt.ts"]},
+  {"name":"Fenster: Tag 31 zählt","aenderungen":[{"datei":"pipeline/lib/termin-bekannt.ts","suche":"export const VORAUS_TAGE = 30","ersetze":"export const VORAUS_TAGE = 31"}],"tests":["npx tsx pipeline/check-termin-bekannt.ts"]},
+  {"name":"Termin im Kalender gilt als fehlend","aenderungen":[{"datei":"pipeline/lib/termin-bekannt.ts","suche":"belegtDurchTermin(t, kalender) ? 'imKalender' : ","ersetze":""}],"tests":["npx tsx pipeline/check-termin-bekannt.ts"]},
+  {"name":"gestartet mit offener Sprache nicht zuerst","aenderungen":[{"datei":"tools/pruef-bestand.mjs","suche":"|| Boolean(r.offenGestartet?.has(`${t.id}|${plattform}`))","ersetze":""}],"tests":["npx tsx tools/pruef-bestand.test.mjs"]},
+  {"name":"jeder fällige Termin zuerst","aenderungen":[{"datei":"tools/pruef-bestand.mjs","suche":".filter((e) => e.sprache === 'offen')","ersetze":""}],"tests":["npx tsx tools/pruef-bestand.test.mjs"]}
+]

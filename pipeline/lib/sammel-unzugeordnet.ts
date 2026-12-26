@@ -58,7 +58,7 @@ export function einzelOhneRelease(verluste: Verluste, sammelVorschlaege: Vorschl
 export function staffelUnklarVerworfen(proposals: Vorschlag[]): NichtZugeordnet[] {
   return proposals.flatMap((p) =>
     (p.sammel ?? [])
-      .filter((e) => sammelVerwurf(e, anbieterDesSammelartikels(p)) === 'Staffel unklar')
+      .filter((e) => e.deutsch && sammelVerwurf(e, anbieterDesSammelartikels(p)) === 'Staffel unklar')
       .map((e) => ({
         titel: e.titel,
         artikel: p.articleUrl,

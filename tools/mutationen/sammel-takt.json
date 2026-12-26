@@ -1,8 +1,8 @@
 [
   {"name":"Kontrolle (unmutiert)","aenderungen":[],"tests":["npx tsx pipeline/check-sammel-takt.ts"]},
-  {"name":"Alte Fehlerzeile: Eintrag ohne Takt übernommen","aenderungen":[{"datei":"pipeline/lib/sammelartikel.ts","suche":"...mitTakt(e, feld, vermerke)","ersetze":"...e","zeile":229}],"tests":["npx tsx pipeline/check-sammel-takt.ts"]},
-  {"name":"Hinweise werden nicht gesammelt","aenderungen":[{"datei":"pipeline/lib/sammelartikel.ts","suche":"if (f[1] === 'Hinweis') feld.hinweise.push(f[2]!)","ersetze":"","zeile":217}],"tests":["npx tsx pipeline/check-sammel-takt.ts"]},
-  {"name":"Übersicht wird nicht gelesen","aenderungen":[{"datei":"pipeline/lib/sammelartikel.ts","suche":"wochentaktVermerke(zeilen)","ersetze":"wochentaktVermerke([])","zeile":180}],"tests":["npx tsx pipeline/check-sammel-takt.ts"]},
+  {"name":"Alte Fehlerzeile: Eintrag ohne Takt übernommen","aenderungen":[{"datei":"pipeline/lib/sammelartikel.ts","suche":"...mitTakt(e, feld, vermerke)","ersetze":"...e","zeile":240}],"tests":["npx tsx pipeline/check-sammel-takt.ts"]},
+  {"name":"Hinweise werden nicht gesammelt","aenderungen":[{"datei":"pipeline/lib/sammelartikel.ts","suche":"if (f[1] === 'Hinweis') feld.hinweise.push(f[2]!)","ersetze":"","zeile":225}],"tests":["npx tsx pipeline/check-sammel-takt.ts"]},
+  {"name":"Übersicht wird nicht gelesen","aenderungen":[{"datei":"pipeline/lib/sammelartikel.ts","suche":"wochentaktVermerke(zeilen)","ersetze":"wochentaktVermerke([])","zeile":188}],"tests":["npx tsx pipeline/check-sammel-takt.ts"]},
   {"name":"Vermerk auch mitten in der Zeile","aenderungen":[{"datei":"pipeline/lib/sammel-takt.ts","suche":"/\\(wöchentlich\\)$/i","ersetze":"/\\(wöchentlich\\)/i","zeile":14}],"tests":["npx tsx pipeline/check-sammel-takt.ts"]},
   {"name":"Vermerk nur kleingeschrieben","aenderungen":[{"datei":"pipeline/lib/sammel-takt.ts","suche":"/\\(wöchentlich\\)$/i","ersetze":"/\\(wöchentlich\\)$/","zeile":14}],"tests":["npx tsx pipeline/check-sammel-takt.ts"]},
   {"name":"Tag vor dem Titel bleibt stehen","aenderungen":[{"datei":"pipeline/lib/sammel-takt.ts","suche":".replace(TAG_DAVOR, '')","ersetze":"","zeile":28}],"tests":["npx tsx pipeline/check-sammel-takt.ts"]},

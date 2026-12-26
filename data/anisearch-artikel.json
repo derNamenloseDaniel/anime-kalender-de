@@ -37229,7 +37229,7 @@
         "folgen": 12
       }
     ],
-    "fetchedAt": "2026-12-20T03:54:18.189Z",
+    "fetchedAt": "2026-12-26T04:52:09.166Z",
     "stand": 1
   },
   "14321": {
@@ -37620,7 +37620,7 @@
         "folgen": 11
       }
     ],
-    "fetchedAt": "2026-12-20T03:53:58.998Z",
+    "fetchedAt": "2026-12-26T04:51:16.482Z",
     "stand": 1
   },
   "14390": {
@@ -198857,6 +198857,21 @@
     "fetchedAt": "2026-10-09T06:19:38.744Z",
     "stand": 1
   },
+  "193418": {
+    "ean": "9781772943689",
+    "publisher": "Udon Entertainment",
+    "umfang": "Sammelband",
+    "medium": "Buch",
+    "enthalten": [
+      {
+        "anisearchId": 16815,
+        "typ": "TV-Serie",
+        "folgen": 12
+      }
+    ],
+    "fetchedAt": "2026-12-26T04:51:29.623Z",
+    "stand": 1
+  },
   "193512": {
     "ean": "4006448773977",
     "audio": [
@@ -205879,7 +205894,7 @@
         "folgen": 11
       }
     ],
-    "fetchedAt": "2026-12-20T03:54:43.494Z",
+    "fetchedAt": "2026-12-26T04:52:54.738Z",
     "stand": 1
   },
   "214972": {
@@ -205893,7 +205908,7 @@
         "folgen": 11
       }
     ],
-    "fetchedAt": "2026-12-20T03:54:37.169Z",
+    "fetchedAt": "2026-12-26T04:52:48.248Z",
     "stand": 1
   },
   "214973": {
@@ -207033,7 +207048,7 @@
         "folgen": 12
       }
     ],
-    "fetchedAt": "2026-12-20T03:54:24.515Z",
+    "fetchedAt": "2026-12-26T04:52:15.653Z",
     "stand": 1
   },
   "220003": {
@@ -208312,7 +208327,7 @@
         "folgen": 12
       }
     ],
-    "fetchedAt": "2026-12-20T03:53:27.079Z",
+    "fetchedAt": "2026-12-26T04:50:43.584Z",
     "stand": 1
   },
   "223177": {
@@ -208334,7 +208349,7 @@
         "folgen": 12
       }
     ],
-    "fetchedAt": "2026-12-20T03:53:33.478Z",
+    "fetchedAt": "2026-12-26T04:50:50.203Z",
     "stand": 1
   },
   "223178": {
@@ -208356,7 +208371,7 @@
         "folgen": 12
       }
     ],
-    "fetchedAt": "2026-12-20T03:53:20.751Z",
+    "fetchedAt": "2026-12-26T04:50:37.095Z",
     "stand": 1
   },
   "223179": {
@@ -208370,7 +208385,7 @@
         "folgen": 12
       }
     ],
-    "fetchedAt": "2026-12-20T03:53:14.419Z",
+    "fetchedAt": "2026-12-26T04:50:30.603Z",
     "stand": 1
   },
   "223181": {
@@ -208550,7 +208565,7 @@
         "folgen": 24
       }
     ],
-    "fetchedAt": "2026-12-20T03:54:05.327Z",
+    "fetchedAt": "2026-12-26T04:51:55.879Z",
     "stand": 1
   },
   "223314": {
@@ -208616,7 +208631,7 @@
         "folgen": 12
       }
     ],
-    "fetchedAt": "2026-12-20T03:54:30.840Z",
+    "fetchedAt": "2026-12-26T04:52:22.139Z",
     "stand": 1
   },
   "223317": {
@@ -208638,7 +208653,7 @@
         "folgen": 12
       }
     ],
-    "fetchedAt": "2026-12-20T03:54:11.760Z",
+    "fetchedAt": "2026-12-26T04:52:02.524Z",
     "stand": 1
   },
   "223318": {
@@ -208714,7 +208729,7 @@
         "folgen": 11
       }
     ],
-    "fetchedAt": "2026-12-20T03:53:52.569Z",
+    "fetchedAt": "2026-12-26T04:51:09.834Z",
     "stand": 1
   },
   "223344": {
@@ -209116,6 +209131,65 @@
     "fetchedAt": "2026-12-25T04:57:32.590Z",
     "stand": 1
   },
+  "223702": {
+    "ean": "4006448368838",
+    "audio": [
+      "Deutsch",
+      "Japanisch"
+    ],
+    "untertitel": [
+      "Deutsch"
+    ],
+    "publisher": "polyband Medien GmbH",
+    "umfang": "Einzelnes Vol.",
+    "medium": "Blu-ray",
+    "enthalten": [
+      {
+        "anisearchId": 20865,
+        "typ": "TV-Serie",
+        "folgen": 12
+      }
+    ],
+    "fetchedAt": "2026-12-26T04:53:14.196Z",
+    "stand": 1
+  },
+  "223703": {
+    "ean": "4006448368876",
+    "audio": [
+      "Deutsch",
+      "Japanisch"
+    ],
+    "untertitel": [
+      "Deutsch"
+    ],
+    "publisher": "polyband Medien GmbH",
+    "umfang": "Einzelnes Vol.",
+    "medium": "Blu-ray",
+    "enthalten": [
+      {
+        "anisearchId": 19568,
+        "typ": "TV-Serie",
+        "folgen": 11
+      }
+    ],
+    "fetchedAt": "2026-12-26T04:52:41.762Z",
+    "stand": 1
+  },
+  "224497": {
+    "ean": "5061085520338",
+    "publisher": "MVM Entertainment Ltd.",
+    "umfang": "Staffel / Gesamtausgabe",
+    "medium": "Blu-ray",
+    "enthalten": [
+      {
+        "anisearchId": 16976,
+        "typ": "TV-Serie",
+        "folgen": 13
+      }
+    ],
+    "fetchedAt": "2026-12-26T04:51:36.111Z",
+    "stand": 1
+  },
   "224498": {
     "ean": "5061085520505",
     "publisher": "MVM Entertainment Ltd.",
@@ -209129,6 +209203,43 @@
       }
     ],
     "fetchedAt": "2026-12-25T04:58:04.641Z",
+    "stand": 1
+  },
+  "224499": {
+    "ean": "5061085520581",
+    "publisher": "MVM Entertainment Ltd.",
+    "umfang": "Staffel / Gesamtausgabe",
+    "medium": "Blu-ray",
+    "enthalten": [
+      {
+        "anisearchId": 18838,
+        "typ": "TV-Serie",
+        "folgen": 15
+      }
+    ],
+    "fetchedAt": "2026-12-26T04:52:28.787Z",
+    "stand": 1
+  },
+  "225284": {
+    "ean": "4020628526856",
+    "audio": [
+      "Deutsch",
+      "Japanisch"
+    ],
+    "untertitel": [
+      "Deutsch"
+    ],
+    "publisher": "KSM Anime",
+    "umfang": "Staffel / Gesamtausgabe",
+    "medium": "Blu-ray",
+    "enthalten": [
+      {
+        "anisearchId": 20768,
+        "typ": "TV-Serie",
+        "folgen": 13
+      }
+    ],
+    "fetchedAt": "2026-12-26T04:53:07.711Z",
     "stand": 1
   },
   "225285": {
@@ -209169,6 +209280,33 @@
       }
     ],
     "fetchedAt": "2026-12-23T04:59:32.830Z",
+    "stand": 1
+  },
+  "225457": {
+    "ean": "7630017545893",
+    "audio": [
+      "Japanisch",
+      "Deutsch"
+    ],
+    "untertitel": [
+      "Deutsch"
+    ],
+    "publisher": "Crunchyroll",
+    "umfang": "Staffel / Gesamtausgabe",
+    "medium": "Blu-ray",
+    "enthalten": [
+      {
+        "anisearchId": 16940,
+        "typ": "TV-Serie",
+        "folgen": 13
+      },
+      {
+        "anisearchId": 16717,
+        "typ": "TV-Serie",
+        "folgen": 12
+      }
+    ],
+    "fetchedAt": "2026-12-26T04:51:23.131Z",
     "stand": 1
   },
   "225459": {
@@ -209213,6 +209351,138 @@
       }
     ],
     "fetchedAt": "2026-12-23T05:00:11.248Z",
+    "stand": 1
+  },
+  "225461": {
+    "ean": "7630017545848",
+    "audio": [
+      "Japanisch",
+      "Deutsch"
+    ],
+    "untertitel": [
+      "Deutsch"
+    ],
+    "publisher": "Crunchyroll",
+    "umfang": "Staffel / Gesamtausgabe",
+    "medium": "Blu-ray",
+    "enthalten": [
+      {
+        "anisearchId": 19133,
+        "typ": "TV-Serie",
+        "folgen": 13
+      }
+    ],
+    "fetchedAt": "2026-12-26T04:52:35.274Z",
+    "stand": 1
+  },
+  "225470": {
+    "ean": "7630017545732",
+    "audio": [
+      "Japanisch",
+      "Deutsch"
+    ],
+    "untertitel": [
+      "Deutsch"
+    ],
+    "publisher": "Crunchyroll",
+    "umfang": "Staffel / Gesamtausgabe",
+    "medium": "Blu-ray",
+    "enthalten": [
+      {
+        "anisearchId": 20183,
+        "typ": "TV-Serie",
+        "folgen": 12
+      }
+    ],
+    "fetchedAt": "2026-12-26T04:53:01.224Z",
+    "stand": 1
+  },
+  "225526": {
+    "ean": "4260039676034",
+    "audio": [
+      "Deutsch",
+      "Japanisch"
+    ],
+    "untertitel": [
+      "Deutsch"
+    ],
+    "publisher": "Anime House GmbH",
+    "umfang": "Film",
+    "medium": "Blu-ray",
+    "enthalten": [
+      {
+        "anisearchId": 20694,
+        "typ": "Film",
+        "folgen": 1
+      }
+    ],
+    "fetchedAt": "2026-12-26T04:50:56.695Z",
+    "stand": 1
+  },
+  "225527": {
+    "ean": "4260039676041",
+    "audio": [
+      "Deutsch",
+      "Japanisch"
+    ],
+    "untertitel": [
+      "Deutsch"
+    ],
+    "publisher": "Anime House GmbH",
+    "umfang": "Film",
+    "medium": "Blu-ray",
+    "enthalten": [
+      {
+        "anisearchId": 20694,
+        "typ": "Film",
+        "folgen": 1
+      }
+    ],
+    "fetchedAt": "2026-12-26T04:51:03.184Z",
+    "stand": 1
+  },
+  "225710": {
+    "ean": "4006448368937",
+    "audio": [
+      "Deutsch",
+      "Japanisch"
+    ],
+    "untertitel": [
+      "Deutsch"
+    ],
+    "publisher": "polyband Medien GmbH",
+    "umfang": "Staffel / Gesamtausgabe",
+    "medium": "Blu-ray",
+    "enthalten": [
+      {
+        "anisearchId": 17171,
+        "typ": "TV-Serie",
+        "folgen": 12
+      }
+    ],
+    "fetchedAt": "2026-12-26T04:51:42.752Z",
+    "stand": 1
+  },
+  "225711": {
+    "ean": "4006448774738",
+    "audio": [
+      "Deutsch",
+      "Japanisch"
+    ],
+    "untertitel": [
+      "Deutsch"
+    ],
+    "publisher": "polyband Medien GmbH",
+    "umfang": "Staffel / Gesamtausgabe",
+    "medium": "DVD",
+    "enthalten": [
+      {
+        "anisearchId": 17171,
+        "typ": "TV-Serie",
+        "folgen": 12
+      }
+    ],
+    "fetchedAt": "2026-12-26T04:51:49.393Z",
     "stand": 1
   }
 }

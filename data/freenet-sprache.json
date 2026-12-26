@@ -1,5 +1,5 @@
 {
-  "geholtAm": "2026-12-19",
+  "geholtAm": "2026-12-26",
   "items": {
     "mo43752638": {
       "sprache": "de",
@@ -1606,14 +1606,6 @@
       ],
       "am": "2026-11-29"
     },
-    "mo29058490": {
-      "sprache": "de",
-      "sprachen": [
-        "Deutsch",
-        "Englisch"
-      ],
-      "am": "2026-11-29"
-    },
     "mo44832829": {
       "sprache": "de",
       "sprachen": [
@@ -1667,6 +1659,104 @@
         "Englisch"
       ],
       "am": "2026-11-29"
+    },
+    "mo46206388": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-12-26"
+    },
+    "mo43972669": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-12-26"
+    },
+    "mo43785027": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-12-26"
+    },
+    "mo46206353": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-12-26"
+    },
+    "mo46206348": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-12-26"
+    },
+    "mo43972586": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-12-26"
+    },
+    "mo46204568": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-12-26"
+    },
+    "mo46205023": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-12-26"
+    },
+    "mo46206337": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-12-26"
+    },
+    "mo46206341": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-12-26"
+    },
+    "mo46209809": {
+      "sprache": "de",
+      "sprachen": [
+        "Chinesisch",
+        "Deutsch"
+      ],
+      "am": "2026-12-26"
+    },
+    "mo29058494": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-12-26"
+    },
+    "mo29058272": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Englisch"
+      ],
+      "am": "2026-12-26"
     }
   }
 }

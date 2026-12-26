@@ -21,8 +21,6 @@ export interface Patchnote {
   symbol?: PatchSymbol
   /** Hash-Adresse der Stelle, an der man es sieht („#/datenbank?t=12"). */
   link?: string
-  /** Der Tag liegt nach `data/patchnotes/_ueberarbeitet-bis.txt`: Text noch nicht überarbeitet (Stift im Dialog). */
-  entwurf?: true
   /** Kurzkennung der Quelldatei (`patchKennung`): ein alter Tab erkennt daran Einträge, die neuer sind als seine Fassung. */
   id?: string
 }
@@ -95,8 +93,8 @@ export function pruefeHighlightsJeTag(roh: Record<string, unknown>[]): string[] 
 
 const RANG: Record<string, number> = { highlight: 0, feature: 1, bugfix: 2 }
 
-/** `ueberarbeitetBis`: letzter überarbeiteter Tag, alle späteren Einträge tragen `entwurf`. Erwartet Einträge mit aufgelöstem `datum`; neueste Tage oben (höchstens `MAX_TAGE`), im Tag: Highlights, Features, Bugfixes; sonst Reihenfolge der Datei. */
-export function auslieferbarePatchnotes(roh: Record<string, unknown>[], ueberarbeitetBis?: string): Patchnote[] {
+/** Erwartet Einträge mit aufgelöstem `datum`; neueste Tage oben (höchstens `MAX_TAGE`), im Tag: Highlights, Features, Bugfixes; sonst Reihenfolge der Datei. */
+export function auslieferbarePatchnotes(roh: Record<string, unknown>[]): Patchnote[] {
   const tage = [...new Set(roh.map((e) => e.datum as string))].sort().reverse().slice(0, MAX_TAGE)
   const rang = (e: Record<string, unknown>) => RANG[e.highlight === true ? 'highlight' : (e.kategorie as string)]!
   return tage.flatMap((tag) =>
@@ -112,7 +110,6 @@ export function auslieferbarePatchnotes(roh: Record<string, unknown>[], ueberarb
         ...(e.untertitel !== undefined && { untertitel: e.untertitel as string }),
         ...(e.symbol !== undefined && { symbol: e.symbol as PatchSymbol }),
         ...(e.link !== undefined && { link: e.link as string }),
-        ...(ueberarbeitetBis !== undefined && (e.datum as string) > ueberarbeitetBis && { entwurf: true as const }),
         ...(typeof e.id === 'string' && { id: e.id }),
       })),
   )

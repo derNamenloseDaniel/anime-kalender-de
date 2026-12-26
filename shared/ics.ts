@@ -88,7 +88,7 @@ export const IM_ANGEBOT_FILM_HINWEIS = 'Der Film ist ab diesem Tag im Angebot.'
 export const IM_ANGEBOT_HINWEIS = 'Im Angebot seit diesem Tag – nicht der Erscheinungstag der deutschen Fassung.'
 
 /** Der erste Tag der deutschen Fassung (aniSearch), anders als ein Katalogdatum. */
-export const ERSTAUSGABE_HINWEIS = 'Erster Tag der deutschen Fassung, laut aniSearch.'
+export const ERSTAUSGABE_HINWEIS = 'Erster Tag der deutschen Fassung.'
 
 /** Dieselbe Folge lief auf Deutsch schon bei einem anderen Streaming-Anbieter (`ReleaseEvent.zweitanbieter`). */
 export const zweitanbieterHinweis = (z: Zweitanbieter): string =>

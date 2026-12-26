@@ -17,6 +17,7 @@ import { plakatVorschauMaengel, standardTrotzCover, standardTrotzCoverMaengel } 
 import { iconSeitenMaengel } from '../tools/icon-kennung.mjs'
 import { ANSICHT_SEITEN } from '../shared/ansicht-seiten.ts'
 import { ansichtSeitenMaengel } from './lib/ansicht-seiten.ts'
+import { titelStartMangel, trenneTitelStart } from './lib/titel-start-seite.ts'
 
 const MAX_KLICKS = 3
 
@@ -40,7 +41,7 @@ function quellen(): [string, Title[]][] {
   ]
 }
 
-function mangel(slug: string): string | undefined {
+function mangel([id, slug]: [number, string]): string | undefined {
   if (!/^-?[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) return `Adresse nicht ASCII/klein: ${slug}`
   const datei = resolve(DIST, teilenPfad(slug), 'index.html')
   if (!existsSync(datei)) return `Seite fehlt: ${teilenPfad(slug)}`
@@ -51,9 +52,12 @@ function mangel(slug: string): string | undefined {
   /* Rücklink zur Startseite und Brotkrumen auf jeder Titelseite (nicht auf den Weiterleitungen). */
   if (!html.includes('"@type":"BreadcrumbList"')) fehlend.push('BreadcrumbList')
   if (!html.includes(`<nav aria-label="Brotkrumen"`) || !html.includes(`<a href="${SITE}"`)) fehlend.push('Brotkrumen mit Link zur Startseite')
-  const vorschau = vorschauMaengel(html, SITE)
+  /* Die Vorschau-Regeln gelten dem lesbaren HTML, nicht den Rohdaten für die App. */
+  const vorschau = vorschauMaengel(trenneTitelStart(html).seite, SITE)
   if (vorschau.length) return `${teilenPfad(slug)}: ${vorschau.join('; ')}`
-  return fehlend.length ? `${teilenPfad(slug)} ohne ${fehlend.join(', ')}` : undefined
+  if (fehlend.length) return `${teilenPfad(slug)} ohne ${fehlend.join(', ')}`
+  const start = titelStartMangel(html, id)
+  return start && `${teilenPfad(slug)}: ${start}`
 }
 
 /** Eine Seite ohne belegte Synchro sagt weder „mit deutscher Synchronisation“ noch `inLanguage: de` (nichts behaupten, was nicht belegt ist). */
@@ -170,7 +174,7 @@ function main(): void {
   const fehler: string[] = [...reiterSeitenMaengel(), ...startseitenMaengel(), ...erreichbarkeitsMaengel(), ...lastmodMaengel(), ...uebersichtMaengel(), ...iconAdressMaengel(), ...plakatSeitenMaengel(alle), ...coverVorschauMaengel(alle)]
   for (const [art, titel] of quellen()) {
     const teilbar = new Map(titel.map((t) => [t.id, teilbarerSlug(t)]))
-    const mitSlug = [...teilbar.values()].filter((s): s is string => s !== undefined)
+    const mitSlug = [...teilbar].filter((z): z is [number, string] => z[1] !== undefined)
     const schlecht = mitSlug.map(mangel).filter((m): m is string => m !== undefined)
     console.log(`[teilseiten] ${art}: ${teilbar.size} Titel, ${mitSlug.length} mit Knopf, ${schlecht.length} ohne gültige Seite`)
     fehler.push(...schlecht)

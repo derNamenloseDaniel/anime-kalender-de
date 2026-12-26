@@ -6,7 +6,7 @@ import { kopfNameVon, reihenNameVon, teilNameVon } from './reihen-namen.ts'
 
 /** Reihe, ihre Teile, der eigene Eintrag und die Namen für Kopf und Reihenliste des Panels. */
 export function usePanelReihe(title: Title | undefined, data: Dataset) {
-  const reihe = useReihe(title)
+  const reihe = useReihe(title, data.reihen)
 
   const reihenTeile: FranchiseMember[] = useMemo(() => reihenTeileVon(title, reihe, data), [title, reihe, data])
 

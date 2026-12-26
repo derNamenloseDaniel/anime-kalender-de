@@ -61,9 +61,9 @@ nachschauen, ob es schon da ist oder ein vorhandenes die Frage beantwortet. Wird
 Neues besorgt und es bewährt sich: dauerhaft unter `C:\code\ai\__assets\tools\` ablegen (nicht
 im Scratchpad — der wird gelöscht) und mit getestetem Aufrufbefehl eintragen.
 
-**Und „wo liegt eigentlich X?" ist eine Werkzeugfrage, keine Suchfrage.** Zuerst wird `ai_agent_tools.md` gelesen, erst danach das Dateisystem durchsucht — auch und gerade bei Selbstgebautem. Was dort nicht steht, wird eingetragen, bevor weitergearbeitet wird (Anlass im Skill `werkzeugkasten-zuerst`).
+**Und „wo liegt eigentlich X?" ist eine Werkzeugfrage, keine Suchfrage.** Zuerst wird `ai_agent_tools.md` gelesen, erst danach das Dateisystem durchsucht — auch und gerade bei Selbstgebautem. Was dort nicht steht, wird eingetragen, bevor weitergearbeitet wird.
 
-**Und „das kann ich nicht" ist dieselbe Frage, nur gefährlicher:** Eine Suche kostet Minuten, eine falsche Absage die Aufgabe — und sie klingt nach einer Feststellung, die niemand hinterfragt (zwei reale Fälle im Skill `werkzeugkasten-zuerst`).
+**Und „das kann ich nicht" ist dieselbe Frage, nur gefährlicher:** Eine Suche kostet Minuten, eine falsche Absage die Aufgabe — und sie klingt nach einer Feststellung, die niemand hinterfragt.
 
 **Prüffrage vor jedem Satz der Form „ich kann X nicht", „dafür fehlt mir der
 Zugang", „das musst du selbst machen": Steht X in `ai_agent_tools.md`?** Und wenn

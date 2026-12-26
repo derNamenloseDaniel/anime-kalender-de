@@ -42,7 +42,7 @@ gewartet hat, hättest du direkt weitermachen sollen"). Vor dem Absenden jede �
 Kann ich sie jetzt anfangen? Dann wird sie angefangen, nicht aufgeschrieben. Hängt sie an etwas,
 ist sie 🟡 oder 🙋 — mit dem Grund.
 
-**Der Satz „als nächstes mache ich X" ist ein Abbruch, kein Plan.** Die Ankündigung fühlt sich an wie Fortschritt und ersetzt ihn (zwei reale Fälle im Skill `bis-nichts-mehr-offen-ist`).
+**Der Satz „als nächstes mache ich X" ist ein Abbruch, kein Plan.** Die Ankündigung fühlt sich an wie Fortschritt und ersetzt ihn.
 
 **Zwei Griffe, ausnahmslos:**
 

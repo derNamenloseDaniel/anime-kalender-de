@@ -9,7 +9,7 @@ Daniel 09.10. und 11.10.2026: „aus allem lernen … sodass zukünftige Arbeit 
 1. **Nachprüfen:** Behauptungen des Berichts stichprobenartig am Original (Abschnitt „Nachprüfung“).
 2. **Rückblick lesen:** Fehlt er, fordere ich ihn per `SendMessage` nach, bevor ich merge.
 3. **Verankern, nicht nur notieren:** Jede Lehre, die künftige Arbeit ändert, kommt sofort dorthin, wo sie gelesen wird: Auftragsvorlage oben, Fach-Skill, Regel, Projekt-`CLAUDE.md`, `docs/wissen/*`, Werkzeug-Doku, Kommentar am Code. Kleine Edits mache ich selbst; Code- oder Werkzeugänderungen werden ein Auftrag in `stand.md`. **Jeder Vorschlag bekommt im selben Zug eine Entscheidung:** umsetzen, „Als Nächstes“ oder verworfen mit Grund (Skill `prueftisch`).
-4. **Veraltetes entfernen:** Nennt der Bericht Veraltetes oder widerspricht eine Lehre einem bestehenden Text, wird dieser Text im selben Zug überarbeitet oder gelöscht, nicht ergänzt (Skill `wissen-veraltet-nie`). Zwei Fassungen derselben Regel sind ein Fehler.
+4. **Veraltetes entfernen:** Nennt der Bericht Veraltetes oder widerspricht eine Lehre einem bestehenden Text, wird dieser Text im selben Zug überarbeitet oder gelöscht, nicht ergänzt (Blatt `regeln-pflegen`). Zwei Fassungen derselben Regel sind ein Fehler.
 5. **Protokoll:** eine Zeile in `daniel-zum-abarbeiten/berichte/lehren.md` (Datum, Anlass, Lehre, Verankert = Datei/Abschnitt). Eine Zeile ohne „Verankert“ ist nicht fertig. Gut Gelaufenes gehört genauso hinein wie Fehler; „—“ in allen Rückblickfeldern ergibt keine Zeile.
 
 - **PR-Bilder** (14.10.2026): nur über `node tools/pr-bilder.mjs <name> <bild.png>…` (kein Commit, kein Hook); nie Hooks abschalten. Zweig `bilder/<name>` nach dem Merge löschen.

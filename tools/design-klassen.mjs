@@ -25,13 +25,23 @@ const FARBEN = ['slate', 'sky', 'amber', 'emerald', 'rose', 'red', 'blue', 'indi
 const HINWEIS =
   'Wird nur von tools/design-klassen.mjs --festschreiben gesenkt (Bestandsbau, tools/commit-data.sh), nie von Hand erhöht. Ausgangswerte 14.10.2026.'
 
-const HEX_AUSNAHMEN = /(^|\/)(detail\/pillen\.tsx|filter\/Flagge\.tsx|de-flagge\.tsx|detail\/land-flagge\.tsx|styles\.css)$/
+const HEX_AUSNAHMEN = /(^|\/)(detail\/pillen\.tsx|filter\/Flagge\.tsx|de-flagge\.tsx|styles\.css)$/
 
 /**
  * Hex-Werte, die als Ausnahme gelten: nur genau diese Werte in genau dieser Datei (Pfad relativ zu `web/src`).
  * Jeder andere Hex, auch in derselben Datei, zählt weiter. Neue Einträge nur mit Grund.
  */
 export const HEX_AUSNAHMEN_LISTE = [
+  {
+    datei: 'components/detail/land-flagge.tsx',
+    hex: [
+      '#000', '#000080', '#002395', '#002776', '#003580', '#0038a8', '#0039a6', '#0055a4', '#0057b7', '#006847', '#006a4e', '#006aa7', '#006c35', '#007a4d',
+      '#009246', '#009c3b', '#00a1de', '#012169', '#138808', '#169b62', '#171796', '#21468b', '#2d2a4a', '#74acdf', '#8c6a3a', '#a51931', '#aa151b', '#ae1c28',
+      '#c09300', '#c8102e', '#ce1126', '#ce2b37', '#d52b1e', '#d80621', '#da291c', '#dc143c', '#dd0000', '#de3831', '#e30a17', '#ed2939', '#ef4135', '#f1bf00',
+      '#f42a41', '#f4f5f8', '#f6b40e', '#fae042', '#fcd116', '#fecc00', '#ff0000', '#ff883e', '#ff9933', '#ffce00', '#ffd700', '#ffdf00', '#fff',
+    ],
+    grund: 'Farben der vereinfachten Landesflaggen: Sie gelten hell wie dunkel und gehören zu keinem Token der Seite.',
+  },
   {
     datei: 'components/kalender/PosterKarte.tsx',
     hex: ['#888'],

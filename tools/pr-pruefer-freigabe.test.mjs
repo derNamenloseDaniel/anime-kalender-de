@@ -63,7 +63,7 @@ esac
 /** Die env des Schritts aus der YAML; nur die beiden bekannten Ausdrücke werden eingesetzt. */
 function werteEnv(zustand, checks, modus = '', frei = '') {
   const ausdruecke = {
-    'steps.modus.outputs.modus': modus,
+    'steps.mechanisch.outputs.mechanisch == \'1\' && \'voll\' || steps.modus.outputs.modus': modus,
     'steps.modus.outputs.aendern-frei': frei,
     'steps.eingang.outputs.zustand': zustand,
     'steps.checks.outputs.stand': checks,

@@ -1,18 +1,19 @@
 import { anzeigeName } from '../../shared/titles.ts'
 import type { Title } from '../../shared/types.ts'
+import { FILME_AUSGABE } from './animationsfilme.ts'
 import { OUT } from './grundlagen.ts'
 import { log, readJson, writeJson } from '../lib/util.ts'
 import type { Release } from '../../shared/types.ts'
 import { ohneBelegteSynchro } from './synchro-belegt.ts'
 
-const DATEIEN = ['titles.json', 'ohne-synchro.json', 'cartoons.json']
+const DATEIEN = ['titles.json', 'ohne-synchro.json', 'cartoons.json', FILME_AUSGABE]
 
 /**
  * **Die Reihenfolge nach Titel, einmal im Bau gerechnet** (Daniel, 07.10.2026: die Datenbank darf beim Umschalten nicht einfrieren).
  *
- * Jeder Titel bekommt `tr`, seinen Platz in der Sortierung nach `anzeigeName` (deutsche Sortierreihenfolge) — über alle drei Dateien
+ * Jeder Titel bekommt `tr`, seinen Platz in der Sortierung nach `anzeigeName` (deutsche Sortierreihenfolge) — über alle Dateien
  * zusammen, damit die Rangfolge gilt, egal welche davon geladen sind. Die Seite sortiert dann nach einer Zahl statt 18.863 Namen zu
- * vergleichen: auf einem Handy mit Drosselung 900 ms am Stück gegen wenige Millisekunden. Läuft nach allen Schreibern.
+ * vergleichen (fehlt `tr` an einem Titel, fällt sie auf den Namensvergleich zurück): auf einem Handy mit Drosselung 900 ms am Stück gegen wenige Millisekunden. Läuft nach allen Schreibern.
  */
 export function ergaenzeTitelRang(): void {
   const listen = DATEIEN.map((d) => ({ pfad: `${OUT}/${d}`, titel: readJson<Title[]>(`${OUT}/${d}`, []) }))

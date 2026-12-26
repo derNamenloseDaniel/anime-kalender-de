@@ -1,0 +1,13 @@
+[
+  {"name":"Mindestabstand fällt weg","datei":"worker/src/ereignisse-buendeln.ts","zeile":36,"suche":"vorigeFassung + ABSTAND_MS)","ersetze":"0)","tests":["npx tsx tools/worker-stand-fassung.test.ts"]},
+  {"name":"Mindestabstand ein Zehntel","datei":"worker/src/ereignisse-buendeln.ts","zeile":25,"suche":"export const ABSTAND_MS = 120_000","ersetze":"export const ABSTAND_MS = 12_000","tests":["npx tsx tools/worker-stand-fassung.test.ts"]},
+  {"name":"früheste statt späteste Zeit","datei":"worker/src/ereignisse-buendeln.ts","zeile":36,"suche":"return Math.max(Math.min(","ersetze":"return Math.min(Math.min(","tests":["npx tsx tools/worker-stand-fassung.test.ts"]},
+  {"name":"Höchstfrist fällt weg","datei":"worker/src/ereignisse-buendeln.ts","zeile":36,"suche":"Math.min(jetzt + ENTPRELLEN_MS, erster + HOECHSTFRIST_MS)","ersetze":"jetzt + ENTPRELLEN_MS","tests":["npx tsx tools/worker-stand-fassung.test.ts"]},
+  {"name":"Objekt reicht die vorige Fassung nicht durch","datei":"worker/src/ereignisse.ts","zeile":52,"suche":"alarmZeit(jetzt, erster, vorige)","ersetze":"alarmZeit(jetzt, erster, 0)","tests":["npx tsx tools/worker-stand-fassung.test.ts"]},
+  {"name":"Ankündigung bei jeder Meldung","datei":"worker/src/ereignisse.ts","zeile":55,"suche":"if (ab !== bisher) this.verteilen(","ersetze":"this.verteilen(","tests":["npx tsx tools/worker-stand-fassung.test.ts"]},
+  {"name":"nur die erste Meldung kündigt an","datei":"worker/src/ereignisse.ts","zeile":55,"suche":"if (ab !== bisher) this.verteilen(","ersetze":"if (bisher === null) this.verteilen(","tests":["npx tsx tools/worker-stand-fassung.test.ts"]},
+  {"name":"keine Ankündigung","datei":"worker/src/ereignisse.ts","zeile":55,"suche":"if (ab !== bisher) this.verteilen(","ersetze":"if (false) this.verteilen(","tests":["npx tsx tools/worker-stand-fassung.test.ts"]},
+  {"name":"Ankündigung nennt die Meldezeit statt des Abrufs","datei":"worker/src/ereignisse.ts","zeile":55,"suche":"typ: 'pruefung-wartet', ab }","ersetze":"typ: 'pruefung-wartet', ab: jetzt }","tests":["npx tsx tools/worker-stand-fassung.test.ts"]},
+  {"name":"Begrüßung ohne Fassung","datei":"worker/src/ereignisse.ts","zeile":63,"suche":"typ: 'verbunden', v, ab }","ersetze":"typ: 'verbunden', ab }","tests":["npx tsx tools/worker-stand-fassung.test.ts"]},
+  {"name":"Begrüßung nennt den Abruf nie","datei":"worker/src/ereignisse.ts","zeile":62,"suche":"const ab = wartet ?","ersetze":"const ab = !wartet ?","tests":["npx tsx tools/worker-stand-fassung.test.ts"]}
+]

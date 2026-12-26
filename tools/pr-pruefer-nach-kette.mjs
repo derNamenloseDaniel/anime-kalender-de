@@ -9,6 +9,7 @@ import { ghMitLimit, ghRoh, neuesKonto, warteSync } from './gh-ratelimit.mjs'
 import { CI_BOT } from './pr-nachtraege.mjs'
 import { basisNummer } from './pr-pruefer-basis-offen.mjs'
 import { MARKE_KETTE_OFFEN } from './pr-pruefer-kette-offen.mjs'
+import { MARKE_MECHANISCH } from './pr-pruefer-mechanisch.mjs'
 import { MARKE_OHNE_MODELL } from './pruefer-unfertig-wache.mjs'
 import { pruefpflichtig, starte } from './pr-pruefer-start.mjs'
 
@@ -30,6 +31,8 @@ export function entscheide({ kommentare, kopf, pr, basisOffen = false, kette = n
   const letztes = letztesUrteil(kommentare, kopf)
   // Kopf ohne Urteil: der Normalfall nach einem Push. Auch eine rote Kette bekommt ihr Urteil („ok, Checks rot: …“ oder „aendern“).
   if (!letztes) return { los: true, grund: 'Kette fertig, Kopf ohne Urteil' }
+  // Urteil ohne Modell wegen roter Kette, und dieselbe Kette ist jetzt grün (Job neu gestartet): der Grund ist weg, der Prüfer hat noch nie geurteilt.
+  if (kette === 'success' && MARKE_MECHANISCH.exec(String(letztes.body))?.[1].split(',').includes('kette')) return { los: true, grund: 'Kette grün nach Urteil ohne Modell' }
   // Ein Urteil bleibt (Kette nachgerechnet oder neu gestartet): neu prüft nur ein Nachtrag (pr-pruefer-neustart.mjs).
   if (!String(letztes.body).includes(MARKE_KETTE_OFFEN)) return { los: false, grund: 'Kopf hat ein Urteil' }
   const kurz = `**Prüfer-Review** für ${kopf.slice(0, 9)} `

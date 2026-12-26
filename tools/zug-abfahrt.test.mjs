@@ -103,9 +103,25 @@ for (const [datei, soll] of [['public/data/titles.json', true], ['public/og/a.pn
   pruefe(`${datei} → ${soll}`, istBotPfad(datei) === soll)
 }
 {
-  const log = `\x01${'a'.repeat(40)}\t${BOT}\npublic/data/a.json\ndata/b.json\n\n\x01${'b'.repeat(40)}\tgithub-actions[bot]\ntools/umfang-grenzen.json\n\n\x01${'c'.repeat(40)}\tDaniel\npublic/data/a.json\n\n\x01${'d'.repeat(40)}\tanime-kalender-bot\n`
+  // Format von holeBotStand: Hash, Autor, Verfasser und Einreicher samt Adresse, Eltern, Betreff; dann die Dateien.
+  const BAU = 'github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>'
+  const eintrag = (b, autor, dateien, { wer = `${autor} <a@example.invalid>`, betreff = 'chore(data): Bestand neu gebaut' } = {}) =>
+    `\x01${b.repeat(40)}\t${autor}\t${wer}\t${wer}\t${'9'.repeat(40)}\t${betreff}\n${dateien.map((d) => `${d}\n`).join('')}\n`
+  const log = [
+    eintrag('a', BOT, ['public/data/a.json', 'data/b.json']),
+    eintrag('b', 'github-actions[bot]', ['tools/umfang-grenzen.json']),
+    eintrag('c', 'Daniel', ['public/data/a.json']),
+    eintrag('d', 'anime-kalender-bot', []),
+    eintrag('e', 'github-actions[bot]', ['tools/umfang-grenzen.json', 'data/b.json'], { wer: BAU }),
+    eintrag('f', 'github-actions[bot]', ['tools/umfang-grenzen.json'], { wer: BAU, betreff: 'chore(data): Bestand neu gebaut\tx' }),
+  ].join('')
   const f = fremdeCommits(leseCommits(log))
-  pruefe('Bot auf Bot-Pfaden zählt nicht, Bot auf tools/ und Mensch auf Daten zählen; Merge ohne Dateien vom Bot zählt nicht', JSON.stringify(f) === JSON.stringify([{ sha: 'b'.repeat(40), grund: 'Pfad tools/umfang-grenzen.json' }, { sha: 'c'.repeat(40), grund: 'Autor Daniel' }]), f)
+  const soll = [
+    { sha: 'b'.repeat(40), grund: 'Pfad tools/umfang-grenzen.json, Verfasser github-actions[bot] <a@example.invalid>, nicht der Bestandsbau' },
+    { sha: 'c'.repeat(40), grund: 'Autor Daniel' },
+    { sha: 'f'.repeat(40), grund: 'Pfad tools/umfang-grenzen.json, Betreff „chore(data): Bestand neu gebaut\tx“, nicht „chore(data): Bestand neu gebaut“' },
+  ]
+  pruefe('Bot auf Bot-Pfaden und Bestandsbau auf einer Grenzdatei zählen nicht; Grenzdatei in anderer Form und Mensch auf Daten zählen; Commit ohne Dateien vom Bot zählt nicht', JSON.stringify(f) === JSON.stringify(soll), f)
   pruefe('leeres Log → keine fremden', fremdeCommits(leseCommits('')).length === 0)
 }
 

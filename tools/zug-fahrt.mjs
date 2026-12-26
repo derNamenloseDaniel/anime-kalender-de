@@ -270,10 +270,11 @@ function schiebeMain({ git, trocken, schieben }, zugKopf, schritt) {
 }
 
 /** main ist weitergelaufen: Bot-Stand nachholen (tools/zug-abfahrt.mjs); geholt → 'geschoben', sonst bleibt 'main-holen' mit Grund. */
-function holeBotStandIn(git, zugKopf, schritt) {
-  const r = holeBotStand(git, zugKopf)
+function holeBotStandIn({ git, messung }, zugKopf, schritt) {
+  const r = holeBotStand(git, zugKopf, messung)
   let geloest = r.botDateien?.length ? `; Konflikt gelöst, vom Stand main übernommen: ${nenne(r.botDateien)}` : ''
   if (r.zusammen?.length) geloest += `; ${zusammenText(r.zusammen)}`
+  if (r.grenzen?.length) geloest += `; neue Grenze von main nachgerechnet und eingehalten: ${r.grenzen.join(', ')}`
   if (r.art === 'geholt') return Object.assign(schritt, { art: 'geschoben', grund: `main steht auf ${r.kopf.slice(0, 9)} (geprüfter Zug-Kopf plus Bot-Stand), Bau und Deploy werden gestartet${geloest}` })
   return Object.assign(schritt, { grund: `${schritt.grund}; keine Fahrt: ${r.grund}` })
 }
@@ -298,7 +299,7 @@ function pruefeHerkunft(ctx, zugKopf, schritt) {
 function abfahrt(ctx, zugKopf, schritt) {
   const herkunft = schritt.art === 'neu-fahren' ? null : pruefeHerkunft(ctx, zugKopf, schritt)
   if (schritt.art === 'ff-pruefen') schiebeMain(ctx, zugKopf, schritt)
-  if (schritt.art === 'main-holen' && ctx.schieben === true && !ctx.trocken) holeBotStandIn(ctx.git, zugKopf, schritt)
+  if (schritt.art === 'main-holen' && ctx.schieben === true && !ctx.trocken) holeBotStandIn(ctx, zugKopf, schritt)
   return herkunft
 }
 
@@ -526,9 +527,9 @@ function schalterVon(args, git, melde) {
   return { trocken: !aktiv, schieben }
 }
 
-/** Einstieg; Rückgabe ist der Exit-Code (0 ok oder nichts zu tun, 1 Fahrt nicht möglich, 2 Aufruf oder Abruffehler). */
-export function main(args, { gh = ghIn(process.cwd()), git = gitIn(process.cwd()), melde = (z) => console.log(z) } = {}) {
-  const ctx = { gh, git, melde, trocken: false, schieben: false }
+/** Einstieg; Rückgabe ist der Exit-Code (0 ok oder nichts zu tun, 1 Fahrt nicht möglich, 2 Aufruf oder Abruffehler). `messung`: Optionen für rechneNach (tools/zug-ratschen.mjs). */
+export function main(args, { gh = ghIn(process.cwd()), git = gitIn(process.cwd()), melde = (z) => console.log(z), messung } = {}) {
+  const ctx = { gh, git, melde, messung, trocken: false, schieben: false }
   try {
     Object.assign(ctx, schalterVon(args, git, melde))
     if (args[0] === 'start') return start(ctx)

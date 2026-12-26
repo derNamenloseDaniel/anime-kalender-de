@@ -2700,8 +2700,8 @@
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
-        "suche": "deSeitZeile(title, T, true)",
-        "ersetze": "deSeitZeile(T, title, true)",
+        "suche": "deSeitZeile(title, T, !premiere)",
+        "ersetze": "deSeitZeile(T, title, !premiere)",
         "zeile": 495
       }
     ],
@@ -2717,8 +2717,8 @@
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
-        "suche": "deSeitZeile(title, T, true)",
-        "ersetze": "deSeitZeile(T, true)",
+        "suche": "deSeitZeile(title, T, !premiere)",
+        "ersetze": "deSeitZeile(T, !premiere)",
         "zeile": 495
       }
     ],
@@ -2734,8 +2734,8 @@
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
-        "suche": "deSeitZeile(title, T, true)",
-        "ersetze": "deSeitZeile(title, true)",
+        "suche": "deSeitZeile(title, T, !premiere)",
+        "ersetze": "deSeitZeile(title, !premiere)",
         "zeile": 495
       }
     ],
@@ -2751,7 +2751,7 @@
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
-        "suche": "deSeitZeile(title, T, true)",
+        "suche": "deSeitZeile(title, T, !premiere)",
         "ersetze": "deSeitZeile(title, T)",
         "zeile": 495
       }
@@ -2819,7 +2819,7 @@
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
-        "suche": "title.deErstausgabe\n      ? T(deSeitQuelleSchluessel(title.deErstausgabe.quelle))\n      : undefined",
+        "suche": "title.deErstausgabe && (!premiere || title.deErstausgabe.quelle)\n      ? T(deSeitQuelleSchluessel(title.deErstausgabe.quelle))\n      : undefined",
         "ersetze": "title.deErstausgabe ? undefined : T(deSeitQuelleSchluessel(title.deErstausgabe.quelle))",
         "zeile": 500
       }

@@ -17,13 +17,13 @@ import { bestandGleichstand } from './bestand-gleichstand.mjs'
 import { GRENZE_DETAIL, dateiZaehler, detailAusgeben, detailMessen } from './cls-detail.mjs'
 
 /** Routen mit nachladendem Inhalt; die Kalender-Ansichten stehen mit drin, damit eine Regression dort auffällt. Sortierung und Suche gehen an der Kopfdatei vorbei (PR 8001: 0,65 und 0,34). */
-export const ROUTEN = ['#/woche', '#/monat', '#/datenbank', '#/datenbank?sort=titel', '#/datenbank?q=wolf', '#/news', '#/saison', '#/entdecken', '#/abo', '#/newsletter', '#/quellen']
+export const ROUTEN = ['#/woche', '#/monat', '#/datenbank', '#/datenbank?sort=titel', '#/datenbank?q=wolf', '#/news', '#/saison', '#/verpasst', '#/entdecken', '#/abo', '#/newsletter', '#/quellen']
 
 /** Datendateien, die jede Ansicht braucht (Termine und Kern der Titel). */
 const KERN_DATEIEN = ['titles-core.json', 'releases.json', 'events.json']
 /** Dazu die große Titeldatei und die Suchwörter, die der Liste der Datenbank zuletzt folgen, samt dem Paket der Ansicht. */
 const DATENBANK_DATEIEN = [...KERN_DATEIEN, 'datenbank-kacheln.json', 'titles.json', 'synonyme.json', 'DatenbankBereich.js']
-/** News, Saison und die Textseiten stecken in einem Paket, das erst nach den Daten angefragt wird. */
+/** Die Textseiten stecken in einem Paket; News, Saison und „Verpasst?“ haben je ein eigenes. */
 const SEITEN_DATEIEN = [...KERN_DATEIEN, 'SeitenAnsicht.js']
 
 /**
@@ -36,8 +36,9 @@ export const DATEIEN_JE_ROUTE = {
   '#/datenbank': DATENBANK_DATEIEN,
   '#/datenbank?sort=titel': DATENBANK_DATEIEN,
   '#/datenbank?q=wolf': DATENBANK_DATEIEN,
-  '#/news': [...SEITEN_DATEIEN, 'news.json'],
-  '#/saison': SEITEN_DATEIEN,
+  '#/news': [...KERN_DATEIEN, 'news.json', 'NewsView.js'],
+  '#/saison': [...KERN_DATEIEN, 'SaisonView.js'],
+  '#/verpasst': [...KERN_DATEIEN, 'VerpasstLeer.js'],
   '#/entdecken': [...KERN_DATEIEN, 'empfehlung.json', 'titles.json', 'EmpfehlungView.js'],
   '#/abo': SEITEN_DATEIEN,
   '#/newsletter': SEITEN_DATEIEN,

@@ -1,12 +1,11 @@
 import { istFertig, neuerZustand, type Zustand } from '@shared/empfehlung-kern.ts'
 import type { Kontext } from '@shared/empfehlung-vektor.ts'
+import { REISE_SCHLUESSEL } from '@shared/entdecken-mosaik.ts'
 import type { Ablauf } from './empfehlung-ablauf.ts'
 import { fuelleAuf, rangliste } from './empfehlung-reise.ts'
 import { speicherHandle } from './speicher.ts'
 
 /** Die letzten Vorschläge im Browser: wer zurückkommt, landet wieder bei ihnen. Nur Ergebnis und Leinwand werden gemerkt, kein halbes Duell. */
-
-export const REISE_SCHLUESSEL = 'empfehlung:reise'
 
 export interface GemerkteReise {
   ziel: number

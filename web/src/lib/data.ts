@@ -29,7 +29,7 @@ export interface Dataset {
   /** Releases, die nur Untertitel nennen: nie angezeigt, nur zum Ausblenden der zugehörigen Wege (`wege-nur-deutsch.ts`). */
   nurUntertitelByTitle: Map<number, Release[]>
   meta: DataMeta
-  /** Nur die Serien der laufenden Saison (Kopfdatei, `shared/saison-kopf.ts`): Ansichten, die mehr lesen, warten auf den vollen Datensatz. */
+  /** Nur ein Ausschnitt (Kopfdatei oder `meta.json` allein): Ansichten, die mehr lesen, warten auf den vollen Datensatz. */
   teil?: true
   /** Nur im Ausschnitt einer Titelseite (`titel-start-laden.ts`): holt einen Titel, den er nicht kennt. */
   ladeTitel?: (id: number) => Promise<void>

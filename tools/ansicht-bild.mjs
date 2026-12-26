@@ -108,13 +108,15 @@ async function pruefeCartoonFilter(seite) {
   await seite.locator('[aria-label*="Cartoon"]').first().click()
   await seite.waitForTimeout(6000)
   const r = await seite.evaluate(() => {
-    const raster = [...document.querySelectorAll('div.grid')].find((g) => g.children.length > 20)
+    /* Das äußere Raster: „Demnächst“ steht als eigener Block mit eigenen Kacheln darin (26.12.2026, Filme mit Termin), direkt darunter sind es dann unter 20. */
+    const raster = [...document.querySelectorAll('div.grid')].find((g) => g.querySelectorAll('.group').length > 20)
     if (!raster) return 'kein Raster gefunden'
     const fiber = raster[Object.keys(raster).find((k) => k.startsWith('__reactFiber'))]
     const react = fiber.memoizedProps.children.length
-    const karten = [...raster.children].filter((c) => c.classList.contains('group'))
-    const fremd = karten.filter((k) => !/CARTOON/.test(k.innerText)).map((k) => k.innerText.split('\n')[3] ?? '?')
-    return { fremd, geister: karten.length - react }
+    const alle = [...raster.querySelectorAll('.group')].filter((k) => k.parentElement === raster || k.parentElement.classList.contains('grid'))
+    if (alle.length <= 20) return `nur ${alle.length} Kacheln im Raster erkannt`
+    const fremd = alle.filter((k) => !/CARTOON/.test(k.innerText)).map((k) => k.innerText.split('\n')[3] ?? '?')
+    return { fremd, geister: alle.length - react }
   })
   if (typeof r === 'string') return r
   if (r.fremd.length) return `✕ Kacheln ohne Cartoon im Raster: ${r.fremd.join(', ')}`

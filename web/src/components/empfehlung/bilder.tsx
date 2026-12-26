@@ -9,10 +9,10 @@ export function bannerUrl(t: Title | undefined, breite: 300 | 780 | 1280): strin
 }
 
 /** Cover als `<img>`-Attribute in der Größe, in der es gezeigt wird. */
-export function Cover({ titel, breite, klasse, hoch }: { titel?: Title; breite: number; klasse?: string; hoch?: boolean }) {
+export function Cover({ titel, breite, klasse, hoch, merkmal }: { titel?: Title; breite: number; klasse?: string; hoch?: boolean; merkmal?: true }) {
   const bild = coverBild(titel?.coverImage, breite)
   if (!bild.src) return <span className={klasse} aria-hidden />
-  return <img {...bild} alt="" decoding="async" loading={hoch ? undefined : 'lazy'} fetchPriority={hoch ? 'high' : undefined} className={klasse} />
+  return <img {...bild} alt="" decoding="async" loading={hoch ? undefined : 'lazy'} fetchPriority={hoch ? 'high' : undefined} data-kachel-bild={merkmal && ''} className={klasse} />
 }
 
 /** Farbschein hinter allem: zwei stehende Lagen, die nur per Deckkraft wechseln (kein animierter Filter). */

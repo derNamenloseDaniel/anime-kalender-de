@@ -14,7 +14,7 @@
 
 Sie fangen nur eine Verdopplung. SEO-Grenze 69: die Reiter tragen absichtlich `noindex` (`pipeline/lib/ansicht-seiten.ts`). TBT und Performance: Bänder der Datenbank.
 
-**Nachschärfen nach 7 Tagesläufen** (offen):
+**Nachschärfen nach 7 Tagesläufen** (offen; die Reiter sind seit dem 26.12.2026 rund doppelt so schnell, [Teildatei](reiter-starten-aus-kopfdateien-26-12-2026.md), also erst Läufe danach zählen):
 
 1. Die 7 jüngsten erfolgreichen oder roten Läufe von `ladezeiten.yml`: Tabelle „Lighthouse mobil“ in der Zusammenfassung bzw. im Protokoll des Jobs `live`, oder das Artefakt `leistung-live` (`lighthouse-live.json`, 90 Tage).
 2. Je Seite in `BASIS_REITER`: LCP = höchster Lauf-Median × 1,15, Bytes = kleinstes Minimum × 1,1, beides aufgerundet. Den Boden von 1 000 000 Bytes dabei fallen lassen.

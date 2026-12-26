@@ -1,6 +1,6 @@
 /**
  * Zusicherungen (19.12.2026, N-668): Welche Ansicht welche Daten braucht (`web/src/lib/routen-daten.ts`) und was der echte Hook `useStartdaten`
- * (react-dom auf dem Mini-DOM aus `tools/mini-dom.ts`, Abruf über eine Attrappe von `fetch`) daraus macht: Abo, Quellen, Impressum und Datenschutz
+ * (react-dom auf dem Mini-DOM aus `tools/mini-dom.ts`, Abruf über eine Attrappe von `fetch`) daraus macht: Abo, Quellen, Impressum, Datenschutz und „Verpasst?“
  * zeichnen aus `meta.json` allein, ohne die drei vollen Dateien; ein geöffneter Titel und jede andere Ansicht holen sie.
  * Soll-Literale je Ansicht, mindestens zwei je Rolle. Aufruf: `npm run check:logic`.
  */
@@ -30,7 +30,7 @@ const SOLL: Array<[string, string]> = [
   ['datenbank', 'voll'],
   ['news', 'voll'],
   ['saison', 'voll'],
-  ['verpasst', 'voll'],
+  ['verpasst', 'meta'],
   ['entdecken', 'voll'],
   ['newsletter', 'voll'],
 ]

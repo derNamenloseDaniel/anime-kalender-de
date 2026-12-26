@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-12-26T12:28:03.373Z",
+ "erzeugtAm": "2026-12-26T19:49:08.461Z",
  "anbieter": [
   {
    "name": "Amazon",
@@ -659,9 +659,9 @@
   {
    "name": "Netflix",
    "plattform": "netflix",
-   "gemeldet": 796,
+   "gemeldet": 797,
    "gesamt": 961,
-   "offen": 165,
+   "offen": 164,
    "ohneSeite": 17,
    "ziel": "https://www.netflix.com/title/81608820",
    "ziele": [
@@ -1115,11 +1115,6 @@
      "url": "https://www.netflix.com/title/80002356",
      "titel": "Bibi Blocksberg",
      "hinweis": "Staffeln unklar: TMDB zählt 68 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.netflix.com/title/70287700",
-     "titel": "Feuerwehrmann Sam",
-     "hinweis": "Staffeln unklar: TMDB zählt 359 Folgen insgesamt, der Anbieter kann sie anders schneiden"
     },
     {
      "url": "https://www.netflix.com/title/70177040",

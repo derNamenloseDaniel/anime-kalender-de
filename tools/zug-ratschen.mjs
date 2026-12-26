@@ -78,25 +78,21 @@ export function hebtAn(git, commits) {
   return ''
 }
 
-const INSTALL_MS = 120_000
-const MESSUNG_MS = 180_000
+/** Frist je Kindprozess; gemessen am 26.12.2026: npm ci 6 s, der längste Wächter (stumme Pfade) 47 s. Der Job hat 10 Minuten. */
+const FRIST_MS = 180_000
 const DURCHREICHEN = ['PATH', 'HOME', 'TMPDIR', 'TEMP', 'SystemRoot', 'HTTPS_PROXY', 'NODE_EXTRA_CA_CERTS']
 /** Umgebung der Kindprozesse: nur das Nötigste, also kein GH_TOKEN, und kein GITHUB_* (die Wächter messen im PR-Ereignis anders). */
 const umgebung = (mehr = {}) => ({ ...Object.fromEntries(DURCHREICHEN.filter((k) => process.env[k] !== undefined).map((k) => [k, process.env[k]])), ...mehr })
-const starte = (befehl, args, optionen, limitMs) => mitLimit(befehl, args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 64 * 1024 * 1024, env: umgebung(), ...optionen }, { limitMs })
+const starte = (befehl, args, optionen) => mitLimit(befehl, args, { encoding: 'utf8', stdio: ['ignore', 'ignore', 'pipe'], env: umgebung(), ...optionen }, { limitMs: FRIST_MS })
 
 /** Pakete nach der Sperrdatei von main, ohne Installationsskripte. */
-export const installierePakete = (ordner) => starte('npm', ['ci', '--ignore-scripts', '--no-audit', '--no-fund'], { cwd: ordner }, INSTALL_MS)
+export const installierePakete = (ordner) => starte('npm', ['ci', '--ignore-scripts', '--no-audit', '--no-fund'], { cwd: ordner })
 
 /** Code von main ohne Daten und Doku (die liegen im Stand) nach `ordner`. */
 function legeWerkzeugAn(git, ordner) {
   const paket = `${ordner}.tar`
-  try {
-    git(['archive', '--format=tar', '-o', paket, 'origin/main', '--', '.', ...['data', 'public', 'docs', 'daniel-zum-abarbeiten'].map((o) => `:(exclude)${o}`)])
-    starte('tar', ['-xf', paket, '-C', ordner], {}, INSTALL_MS)
-  } finally {
-    rmSync(paket, { force: true })
-  }
+  git(['archive', '--format=tar', '-o', paket, 'origin/main', '--', '.', ...['data', 'public', 'docs', 'daniel-zum-abarbeiten'].map((o) => `:(exclude)${o}`)])
+  starte('tar', ['-xf', paket, '-C', ordner])
 }
 
 /** Wächter samt allem, was er (auch mittelbar) importiert, dazu seine Konfiguration und die Sperrdatei der Pakete: Pfade im Repo. */
@@ -111,26 +107,22 @@ export function werkzeugDateien(ordner, { skript, konfig }) {
 /** Zeilen des Wächters, die den Verstoß nennen, höchstens zwei; ohne solche fiel kein Urteil (Absturz, Frist), dann die erste Zeile. */
 function verstoss(e) {
   const treffer = String(e?.stderr ?? '').split('\n').map((z) => z.trim()).filter((z) => /höchstens|FEHLER/.test(z))
-  return (treffer.length > 0 ? treffer.slice(0, 2).join('; ') : `Wächter ohne Urteil, ${grundVon(e)}`).slice(0, 300)
+  return (treffer.length > 0 ? treffer.slice(0, 2).join('; ') : `Wächter ohne Urteil, ${grundVon(e)}`).slice(0, 600)
 }
 
-/** Wächter zu `datei` aus `werkzeug` über den Ordner `stand`: '' = Grenze eingehalten, sonst der Grund. */
+/** Wächter zu `datei` aus `werkzeug` über den Ordner `stand`: Grund, wenn die Grenze nicht belegt eingehalten ist, sonst nichts. */
 function miss(werkzeug, stand, datei) {
   const { skript, args } = RATSCHEN[datei]
   const vorspann = skript.endsWith('.ts') ? ['--import', 'tsx'] : []
   try {
-    starte(process.execPath, [...vorspann, skript, ...args(stand, join(stand, datei))], { cwd: werkzeug, env: umgebung({ AK_ROOT: stand }) }, MESSUNG_MS)
-    return ''
+    starte(process.execPath, [...vorspann, skript, ...args(stand, join(stand, datei))], { cwd: werkzeug, env: umgebung({ AK_ROOT: stand }) })
   } catch (e) {
     return `${datei}: ${verstoss(e)}`
   }
 }
 
-/**
- * Hält der zusammengeführte Stand (`kopf`, ausgecheckt im Klon) die Grenzen in `dateien` ein? '' = ja, sonst der Grund gegen die Abfahrt.
- * `installiere` ist einspeisbar (Test ohne Netz).
- */
-export function rechneNach(git, kopf, dateien, { installiere = installierePakete } = {}) {
+/** Hält der zusammengeführte Stand (`kopf`, ausgecheckt im Klon) die Grenzen in `dateien` ein? '' = ja, sonst der Grund gegen die Abfahrt. */
+export function rechneNach(git, kopf, dateien) {
   const ordner = mkdtempSync(join(tmpdir(), 'zug-ratschen-'))
   const werkzeug = join(ordner, 'main')
   try {
@@ -139,13 +131,13 @@ export function rechneNach(git, kopf, dateien, { installiere = installierePakete
     const pfade = [...new Set(dateien.flatMap((d) => werkzeugDateien(werkzeug, RATSCHEN[d])))]
     const anders = git(['diff', '--no-renames', '--name-only', 'origin/main', kopf, '--', ...pfade]).split('\n').filter(Boolean)
     if (anders.length > 0) return `neue Grenze nicht nachrechenbar, der Zug ändert das Messwerkzeug (${anders.slice(0, 3).join(', ')})`
-    installiere(werkzeug)
+    installierePakete(werkzeug)
     const stand = git(['rev-parse', '--show-toplevel']).trim()
     const zuViel = dateien.map((d) => miss(werkzeug, stand, d)).filter(Boolean)
     return zuViel.length > 0 ? `die neue Grenze von main ist mit dem Zug nicht belegt eingehalten: ${zuViel.join(' | ')}` : ''
   } catch (e) {
     return `neue Grenze nicht nachgerechnet (${grundVon(e)})`
   } finally {
-    rmSync(ordner, { recursive: true, force: true })
+    rmSync(ordner, { recursive: true })
   }
 }

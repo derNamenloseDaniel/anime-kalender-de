@@ -1,7 +1,7 @@
 /**
  * Kulisse für die Tests der Grenzdateien bei der Abfahrt (tools/zug-abfahrt-ratschen.test.mjs, tools/zug-ratschen-alle.test.mjs): echtes git in einem
  * Wegwerf-Ordner. main trägt die echten Wächter samt Importen, der Zug zwei Unter-PRs, die Fahrt ist gestartet; danach senkt der „Bestandsbau“ auf main.
- * Pakete kommen aus dem Repo (Verweis statt `npm ci`), der Klon selbst hat keine: wie im Job von zug-fahrt.yml.
+ * Pakete kommen aus dem Repo (Ersatz-`npm` im PATH), der Klon selbst hat keine: wie im Job von zug-fahrt.yml.
  */
 import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
@@ -13,8 +13,27 @@ export const BAU = { name: 'github-actions[bot]', mail: '41898282+github-actions
 export const BETREFF = 'chore(data): Bestand neu gebaut'
 const PR_KOPF = 'c'.repeat(40)
 
-/** `installiere` für rechneNach: Pakete des Repos statt `npm ci` (ohne Netz). */
+/** Pakete des Repos statt `npm ci` (ohne Netz). */
 export const paketeAusRepo = (ordner) => symlinkSync(path.join(REPO, 'node_modules'), path.join(ordner, 'node_modules'), 'dir')
+
+const PATH = process.env.PATH
+/**
+ * Stellt ein Ersatz-`npm` aus `ordner` in den PATH: verweist auf die Pakete des Repos, `befehl` ersetzt das (z. B. `exit 1`). Rückgabe: { aufrufe, umgebung }, beide
+ * lesen, was das Ersatz-`npm` notiert hat. Nur für Linux (Shell-Skript), wie der Job.
+ */
+export function npmErsatz(ordner, befehl = `ln -s '${path.join(REPO, 'node_modules')}' node_modules`) {
+  mkdirSync(ordner, { recursive: true })
+  writeFileSync(path.join(ordner, 'npm'), `#!/bin/sh\necho "$*" >> '${ordner}/aufrufe'\nenv > '${ordner}/umgebung'\n${befehl}\n`, { mode: 0o755 })
+  process.env.PATH = `${ordner}${path.delimiter}${PATH}`
+  const notiz = (name) => (existsSync(path.join(ordner, name)) ? readFileSync(path.join(ordner, name), 'utf8').trim().split('\n') : [])
+  return { aufrufe: () => notiz('aufrufe'), umgebung: () => notiz('umgebung') }
+}
+/** Test nur unter Linux: gibt es hier keinen, endet er mit einer Zeile und Exit 0. */
+export function nurLinux(test) {
+  if (process.platform !== 'win32') return
+  console.log(`${test}: übersprungen, npm und die Kulisse sind Shell-Skripte; der Job zug-fahrt.yml läuft auf Linux`)
+  process.exit(0)
+}
 
 /** Dateien des Repos samt allem, was sie importieren. */
 function mitImporten(start) {

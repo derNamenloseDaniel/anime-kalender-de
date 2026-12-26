@@ -94,10 +94,10 @@ function mergeAuf(git, basis, text) {
 
 /**
  * main ist seit dem geprüften Kopf weitergelaufen: nur Bot-Commits auf Bot-Pfaden → Merge `BOT_MERGE` und Push ohne --force (abgelehnt: einmal neu lesen).
- * Hat der Bestandsbau dabei Grenzen gesenkt, muss der gemergte Stand sie einhalten (tools/zug-ratschen.mjs, `messung` reicht dessen Optionen durch).
+ * Hat der Bestandsbau dabei Grenzen gesenkt, muss der gemergte Stand sie einhalten (tools/zug-ratschen.mjs).
  * Rückgabe { art: 'geholt', kopf, grenzen } oder { art: 'nein', grund }.
  */
-export function holeBotStand(git, zugKopf, messung) {
+export function holeBotStand(git, zugKopf) {
   let grund = ''
   for (let versuch = 1; versuch <= 2; versuch++) {
     git(['fetch', '--quiet', 'origin', 'main'])
@@ -109,7 +109,7 @@ export function holeBotStand(git, zugKopf, messung) {
     const merge = mergeAuf(git, zugKopf, BOT_MERGE)
     if (merge.dateien) return { art: 'nein', grund: `Konflikt mit dem Bot-Stand in: ${merge.dateien.join(', ')}` }
     const grenzen = git(['diff', '--no-renames', '--name-only', zugKopf, merge.kopf, '--', ...Object.keys(RATSCHEN)]).split('\n').filter(Boolean)
-    const gerissen = grenzen.length > 0 ? rechneNach(git, merge.kopf, grenzen, messung) : ''
+    const gerissen = grenzen.length > 0 ? rechneNach(git, merge.kopf, grenzen) : ''
     if (gerissen) return { art: 'nein', grund: gerissen }
     try {
       git(['push', 'origin', `${merge.kopf}:refs/heads/main`])

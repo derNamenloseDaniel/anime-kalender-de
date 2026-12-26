@@ -6,7 +6,9 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, 
 import os from 'node:os'
 import path from 'node:path'
 import { BAU_BETREFF, BAU_KENNUNG, RATSCHEN, formFehler, gestiegen, grundVon, installierePakete, istGrenzdatei, rechneNach, werkzeugDateien } from './zug-ratschen.mjs'
-import { BAU, welt } from './zug-ratschen-kulisse.mjs'
+import { BAU, npmErsatz, nurLinux, welt } from './zug-ratschen-kulisse.mjs'
+
+nurLinux('zug-ratschen.test')
 
 const fehler = []
 const pruefe = (name, ok, info) => {
@@ -17,6 +19,8 @@ const pruefe = (name, ok, info) => {
 const REPO = path.resolve(import.meta.dirname, '..')
 const lies = (p) => readFileSync(path.join(REPO, p), 'utf8')
 const wurzel = mkdtempSync(path.join(os.tmpdir(), 'zug-ratschen-test-'))
+// Nie im Repo stehen: ein falsch gestartetes `npm ci` leerte sonst dessen node_modules (26.12.2026, Mutant ohne cwd).
+process.chdir(wurzel)
 process.env.TMPDIR = wurzel
 
 console.log('Liste und Kennung passen zum Bestandsbau')
@@ -90,8 +94,7 @@ console.log('Dateien des Messwerkzeugs')
 }
 
 console.log('Pakete: echtes npm ci ohne Netz')
-if (process.platform === 'win32') console.log('  (Windows: npm ist dort eine .cmd-Datei; der Job läuft auf Linux)')
-else {
+{
   const o = path.join(wurzel, 'npm')
   mkdirSync(o)
   const paket = { name: 'kulisse', version: '1.0.0', scripts: { postinstall: 'echo x > gelaufen.txt' } }
@@ -124,8 +127,8 @@ console.log('Ordner und Umgebung des Wächters')
     "const i = process.argv.indexOf('--quelle') + 1",
     "const stand = process.argv[i]",
     "const geheim = Object.keys(process.env).filter((k) => /TOKEN|SECRET|^GITHUB_|^NODE_OPTIONS$/.test(k))",
-    "const sicht = { geheim, akRoot: process.env.AK_ROOT === stand, pfad: Boolean(process.env.PATH), cwd: readdirSync('.').sort(), stand: existsSync(stand + '/data/nur-stand.txt') && readFileSync(stand + '/tools/zug.mjs', 'utf8'), grenze: process.argv.at(-1) === stand + '/tools/heute-utc-grenzen.json' }",
-    "console.error('erste Zeile ohne Urteil\\nFEHLER ' + JSON.stringify(sicht) + '\\nhöchstens zwei\\nhöchstens drei')",
+    "const sicht = { geheim, akRoot: process.env.AK_ROOT === stand, ordner: process.cwd(), pfad: Boolean(process.env.PATH), cwd: readdirSync('.').sort(), stand: existsSync(stand + '/data/nur-stand.txt') && readFileSync(stand + '/tools/zug.mjs', 'utf8'), grenze: process.argv.at(-1) === stand + '/tools/heute-utc-grenzen.json' }",
+    "console.error('erste Zeile ohne Urteil\\nFEHLER ' + JSON.stringify(sicht) + '\\nhöchstens zwei ' + 'x'.repeat(900) + '\\nhöchstens drei')",
     'process.exit(1)',
   ].join('\n')
   const w = welt(path.join(wurzel, 'w1'), {
@@ -138,15 +141,25 @@ console.log('Ordner und Umgebung des Wächters')
   w.git(['merge', '-q', '--no-edit', 'origin/main'])
   const kopf = w.git(['rev-parse', 'HEAD']).trim()
   Object.assign(process.env, { GH_TOKEN: 'geheim', GITHUB_EVENT_NAME: 'pull_request', GITHUB_BASE_REF: 'zug', MEIN_SECRET: 'x' })
-  const grund = rechneNach(w.git, kopf, [GRENZE], { installiere: () => {} })
+  const npm = npmErsatz(path.join(wurzel, 'npm-ersatz'), ':')
+  const grund = rechneNach(w.git, kopf, [GRENZE])
   for (const k of ['GH_TOKEN', 'GITHUB_EVENT_NAME', 'GITHUB_BASE_REF', 'MEIN_SECRET']) delete process.env[k]
-  const [, sicht, rest] = /FEHLER (\{.*?\}); (.*)$/.exec(grund) ?? []
+  const [, meldung, sicht, rest] = /json: (FEHLER (\{.*?\}); (.*))$/.exec(grund) ?? []
   const s = JSON.parse(sicht ?? '{}')
   pruefe('kein Token, kein GITHUB_* beim Wächter, PATH und AK_ROOT da', s.geheim?.length === 0 && s.pfad === true && s.akRoot === true, grund)
   pruefe('er liest den zusammengeführten Stand und dessen Grenzdatei', s.stand === 'aus dem Zug\n' && s.grenze === true, s)
   pruefe('er läuft im Code von main: ohne Daten, Doku und ohne Datei des Zugs', s.cwd?.join() === '.gitignore,package-lock.json,package.json,shared,tools', s.cwd)
-  pruefe('Grund: höchstens zwei Zeilen mit dem Verstoß', rest === 'höchstens zwei', rest)
+  pruefe('Grund: höchstens zwei Zeilen mit dem Verstoß, gekürzt auf 600 Zeichen', /^höchstens zwei x+$/.test(rest) && meldung.length === 600, rest)
+  pruefe('npm: ein Aufruf mit Sperrdatei und ohne Installationsskripte, ebenfalls ohne Token', npm.aufrufe().join() === 'ci --ignore-scripts --no-audit --no-fund' && npm.umgebung().some((z) => z.startsWith('PATH=')) && !npm.umgebung().some((z) => /TOKEN|SECRET|^GITHUB_/.test(z)), npm.aufrufe())
+  pruefe('Messordner: eigener Name im Temp-Ordner', s.ordner?.startsWith(path.join(wurzel, 'zug-ratschen-')) && s.ordner.endsWith('/main'), s.ordner)
   pruefe('Messordner ist weg', !readdirSync(wurzel).some((o) => /^zug-ratschen-(?!test)/.test(o)), readdirSync(wurzel))
+
+  w.git(['checkout', '-q', '-B', 'main', 'origin/main'])
+  writeFileSync(path.join(w.klon, WAECHTER), 'process.exit(1)\n')
+  w.git(['commit', '-qam', 'stiller Wächter'])
+  w.git(['push', '-q', 'origin', 'main'])
+  const still = rechneNach(w.git, w.git(['rev-parse', 'HEAD']).trim(), [GRENZE])
+  pruefe('Wächter scheitert ohne ein Wort → der Grund nennt den Befehl', /: Wächter ohne Urteil, Command failed: \S+ tools\/heute-utc\.mjs --quelle /.test(still), still)
 
   const ohneGit = rechneNach(() => {
     throw Object.assign(new Error('x'), { stderr: 'fatal: not a git repository' })

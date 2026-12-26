@@ -8,7 +8,9 @@ import os from 'node:os'
 import path from 'node:path'
 import { holeBotStand } from './zug-abfahrt.mjs'
 import { main } from './zug-fahrt.mjs'
-import { BAU, BETREFF, ghAttrappe, paketeAusRepo, welt as baue } from './zug-ratschen-kulisse.mjs'
+import { BAU, BETREFF, ghAttrappe, npmErsatz, nurLinux, welt as baue } from './zug-ratschen-kulisse.mjs'
+
+nurLinux('zug-abfahrt-ratschen.test')
 
 const fehler = []
 const pruefe = (name, ok, info) => {
@@ -17,9 +19,12 @@ const pruefe = (name, ok, info) => {
   console.error(`  ✗ ${name}${info === undefined ? '' : ` — ${JSON.stringify(info)}`}`)
 }
 const wurzel = mkdtempSync(path.join(os.tmpdir(), 'zug-abfahrt-ratschen-'))
+// Nie im Repo stehen: ein falsch gestartetes `npm ci` leerte sonst dessen node_modules (26.12.2026, Mutant ohne cwd).
+process.chdir(wurzel)
 // Wegwerf-Ordner der Messung hier hinein: so ist prüfbar, dass keiner liegen bleibt.
 process.env.TMPDIR = wurzel
 delete process.env.GITHUB_STEP_SUMMARY
+const npm = npmErsatz(path.join(wurzel, 'npm'))
 
 const UTC = 'tools/heute-utc-grenzen.json'
 const FARBE = 'tools/design-klassen-grenzen.json'
@@ -38,7 +43,14 @@ const welt = (zug = { 'tools/neu.mjs': HARMLOS }) =>
     basis: { [UTC]: utc(2), [FARBE]: farbe(2), 'tools/alt.mjs': UTC_TAG, 'web/src/alt.ts': HEX },
     zug,
   })
-const hole = (w, messung = {}) => holeBotStand(w.zaehlend, w.kopf, { installiere: paketeAusRepo, ...messung })
+const hole = (w) => holeBotStand(w.zaehlend, w.kopf)
+/** Wie hole, mit einem Ersatz-npm, das `befehl` ausführt; danach wieder das gute. */
+function holeMitNpm(w, befehl) {
+  npmErsatz(path.join(wurzel, `npm-${++zaehler}`), befehl)
+  const r = hole(w)
+  npmErsatz(path.join(wurzel, 'npm'))
+  return r
+}
 /** Keine Abfahrt: Grund passt, kein Push, main unverändert, Klon sauber, kein Wegwerf-Ordner übrig. */
 function abgelehnt(name, w, r, muster) {
   pruefe(`${name} → keine Abfahrt, Grund genannt, kein Push`, r.art === 'nein' && muster.test(r.grund) && w.pushes.length === 0 && w.ref('refs/heads/main') === w.git(['rev-parse', 'main']).trim(), r)
@@ -145,6 +157,12 @@ for (const [name, dateien, muster] of [
   abgelehnt('erst angehoben, dann gesenkt', w, hole(w), /hebt tools\/heute-utc-grenzen\.json an \(erlaubt 2 → 3\)/)
 }
 
+{
+  const w = welt()
+  for (const n of [1, 2, 1]) w.aufMain({ [UTC]: utc(n) })
+  abgelehnt('angehoben im mittleren von drei Commits', w, hole(w), /hebt tools\/heute-utc-grenzen\.json an \(erlaubt 1 → 2\)/)
+}
+
 console.log('Nicht nachrechenbar → keine Abfahrt')
 {
   const w = welt({ 'tools/text-vorfilter.mjs': 'export const kannEnthalten = () => false\n' })
@@ -157,17 +175,19 @@ console.log('Nicht nachrechenbar → keine Abfahrt')
   abgelehnt('der Zug ändert die Paketversionen', w, hole(w), /der Zug ändert das Messwerkzeug \(package-lock\.json\)/)
 }
 {
-  const w = welt()
+  const w = welt(Object.fromEntries(['package-lock.json', 'tools/netz-exit.mjs', 'tools/ratsche-main.mjs', 'tools/text-vorfilter.mjs'].map((d) => [d, '// neu\n'])))
   w.aufMain({ [UTC]: utc(1) })
-  const installiere = () => {
-    throw Object.assign(new Error('Command failed: npm ci'), { stderr: 'npm error network\nmehr' })
-  }
-  abgelehnt('Pakete nicht ladbar', w, hole(w, { installiere }), /^neue Grenze nicht nachgerechnet \(npm error network\)$/)
+  abgelehnt('der Zug ändert vier Dateien des Werkzeugs → drei genannt', w, hole(w), /Messwerkzeug \(package-lock\.json, tools\/netz-exit\.mjs, tools\/ratsche-main\.mjs\)$/)
 }
 {
   const w = welt()
   w.aufMain({ [UTC]: utc(1) })
-  abgelehnt('Wächter startet nicht (Pakete fehlen)', w, hole(w, { installiere: () => {} }), /tools\/heute-utc-grenzen\.json: Wächter ohne Urteil, /)
+  abgelehnt('Pakete nicht ladbar', w, holeMitNpm(w, 'echo "npm error network" >&2; echo mehr >&2; exit 1'), /^neue Grenze nicht nachgerechnet \(npm error network\)$/)
+}
+{
+  const w = welt()
+  w.aufMain({ [UTC]: utc(1) })
+  abgelehnt('Wächter startet nicht (Pakete fehlen)', w, holeMitNpm(w, ':'), /tools\/heute-utc-grenzen\.json: Wächter ohne Urteil, Error \[ERR_MODULE_NOT_FOUND\]: Cannot find package 'typescript'/)
 }
 {
   const w = welt({ [UTC]: utc(2, 'vom Zug geändert').replace('2', '1') })
@@ -175,25 +195,25 @@ console.log('Nicht nachrechenbar → keine Abfahrt')
   abgelehnt('Zug und Bestandsbau ändern dieselbe Grenze', w, hole(w), /^Konflikt mit dem Bot-Stand in: tools\/heute-utc-grenzen\.json$/)
 }
 {
-  let installiert = 0
+  const vorher = npm.aufrufe().length
   const w = welt()
   w.aufMain({ 'public/data/a.json': '1\n' })
-  const r = hole(w, { installiere: () => installiert++ })
-  pruefe('ohne geänderte Grenzdatei wird nichts installiert und nichts gemessen', r.art === 'geholt' && installiert === 0 && r.grenzen?.length === 0, { r, installiert })
+  const r = hole(w)
+  pruefe('ohne geänderte Grenzdatei wird nichts installiert und nichts gemessen', r.art === 'geholt' && vorher > 0 && npm.aufrufe().length === vorher && r.grenzen?.length === 0, { r, vorher })
 }
 
 console.log('Ganzer Weg: urteil nach grüner Kette')
 const urteil = (w) => {
   const { gh, schreib } = ghAttrappe(() => w.kopf)
   const zeilen = []
-  const exit = main(['urteil', '--zweig', 'zug-fahrt', '--lauf', '9', '--schieben'], { gh, git: w.git, melde: (z) => zeilen.push(z), messung: { installiere: paketeAusRepo } })
+  const exit = main(['urteil', '--zweig', 'zug-fahrt', '--lauf', '9', '--schieben'], { gh, git: w.git, melde: (z) => zeilen.push(z) })
   return { exit, zeilen, schreib }
 }
 {
   const w = welt()
-  w.aufMain({ [UTC]: utc(1) })
+  w.aufMain({ [UTC]: utc(1), [FARBE]: farbe(1) })
   const r = urteil(w)
-  const satz = `main steht auf ${w.ref('refs/heads/main').slice(0, 9)} (geprüfter Zug-Kopf plus Bot-Stand), Bau und Deploy werden gestartet; neue Grenze von main nachgerechnet und eingehalten: ${UTC}`
+  const satz = `main steht auf ${w.ref('refs/heads/main').slice(0, 9)} (geprüfter Zug-Kopf plus Bot-Stand), Bau und Deploy werden gestartet; neue Grenze von main nachgerechnet und eingehalten: ${FARBE}, ${UTC}`
   pruefe('eingehalten → Exit 0, Log und Kommentar nennen die Nachrechnung, Bau und Deploy starten', r.exit === 0 && r.zeilen.some((z) => z.includes(satz)) && r.schreib.some((s) => s.startsWith('pr comment 7') && s.includes(satz)) && r.schreib.filter((s) => s.startsWith('workflow run')).length === 2, r)
 }
 {

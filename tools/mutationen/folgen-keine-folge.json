@@ -12,5 +12,5 @@
   {"name":"Bau: ohneKeineFolge mit falscher Titelnummer (Aufrufer)","aenderungen":[{"datei":"pipeline/bau/folgen-dateien.ts","zeile":175,"suche":"ohneKeineFolge(t.id, erschienen)","ersetze":"ohneKeineFolge(0, erschienen)"}],"tests":["npx tsx pipeline/check-folgen-nummern-bau.ts"]},
   {"name":"Alte Fehlerzeile: 131586 wieder als echte Doppelung vermerkt (Wächter lässt doppelte 10 durch)","aenderungen":[{"datei":"pipeline/bau/folgen-nummern.ts","zeile":17,"suche":"{ 151126: [13] }","ersetze":"{ 131586: [10], 151126: [13] }"}],"tests":["npx tsx pipeline/check-folgen-nummern-lauf.ts"]},
   {"name":"ECHTE_DOPPELUNGEN: 151126 nicht mehr vermerkt","aenderungen":[{"datei":"pipeline/bau/folgen-nummern.ts","zeile":17,"suche":"{ 151126: [13] }","ersetze":"{}"}],"tests":["npx tsx pipeline/check-folgen-nummern-lauf.ts"]},
-  {"name":"Hand: reinIds verbindet den falschen Teil (162315)","aenderungen":[{"datei":"data/reihen-von-hand.yaml","zeile":339,"suche":"[146984, 162314]","ersetze":"[146984, 162315]"}],"tests":["npx tsx pipeline/check-anisearch-reihen-rein.ts"]}
+  {"name":"Hand: reinIds verbindet den falschen Teil (162315)","aenderungen":[{"datei":"data/reihen-von-hand.yaml","zeile":343,"suche":"[146984, 162314]","ersetze":"[146984, 162315]"}],"tests":["npx tsx pipeline/check-anisearch-reihen-rein.ts"]}
 ]

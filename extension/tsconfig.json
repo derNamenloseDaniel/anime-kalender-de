@@ -70,6 +70,7 @@
     "amazon-debugleiste.js",
     "amazon-dialog.js",
     "amazon-kasten.js",
+    "amazon-player.js",
     "disney-dialog.js",
     "leser-hilfen.js"
   ]

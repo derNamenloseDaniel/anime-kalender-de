@@ -4120,6 +4120,11 @@
       "vorschlaege": 0,
       "grund": "Wirtschaftsbericht ohne Deutschland-Bezug"
     },
+    "1087665": {
+      "am": "2026-12-26",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
     "1087682": {
       "am": "2026-12-19",
       "vorschlaege": 3
@@ -4295,6 +4300,11 @@
       "am": "2026-12-23",
       "vorschlaege": 15
     },
+    "1088485": {
+      "am": "2026-12-26",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
     "1088488": {
       "am": "2026-12-23",
       "vorschlaege": 0,
@@ -4348,6 +4358,11 @@
     "1088690": {
       "am": "2026-12-22",
       "vorschlaege": 4
+    },
+    "1088698": {
+      "am": "2026-12-26",
+      "vorschlaege": 0,
+      "grund": "Leser-Voting, keine Terminaussage"
     },
     "1088700": {
       "am": "2026-12-25",
@@ -4555,9 +4570,27 @@
       "am": "2026-12-25",
       "vorschlaege": 1
     },
+    "1089647": {
+      "am": "2026-12-26",
+      "vorschlaege": 0,
+      "grund": "japanische Streaming-Panne, kein Deutschland-Bezug"
+    },
     "1089661": {
       "am": "2026-12-26",
       "vorschlaege": 2
+    },
+    "1089687": {
+      "am": "2026-12-26",
+      "vorschlaege": 2
+    },
+    "1089694": {
+      "am": "2026-12-26",
+      "vorschlaege": 2
+    },
+    "1089740": {
+      "am": "2026-12-26",
+      "vorschlaege": 0,
+      "grund": "Ankündigung ohne Termin, dt. Simulcast unbestätigt"
     }
   },
   "vorschlaege": [
@@ -33402,6 +33435,102 @@
       "artikelId": "1089606",
       "artikel": "Neuer Trailer zum Fantasy-Anime »I Lost My Adventurer’s License« + Ending",
       "quelle": "https://www.anime2you.de/news/1089606/i-lost-my-adventurers-license-trailer-ending/",
+      "veroeffentlicht": "2026-12-26",
+      "gelesenAm": "2026-12-26"
+    },
+    {
+      "titel": "Kino’s Journey",
+      "zitat": "»Kino’s Journey« Verfügbar bis: 14. Januar 2027 Episoden: 13 (komplett) Sprache: Japanisch (UT)",
+      "art": "abgang",
+      "sprache": "omu",
+      "plattform": "netflix",
+      "datum": "2027-01-14",
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "anbieter „Netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1089694",
+      "artikel": "Netflix kündigt zwei Anime-Abgänge für nächsten Monat an",
+      "quelle": "https://www.anime2you.de/news/1089694/netflix-entfernt-kinos-journey-und-mehr/",
+      "veroeffentlicht": "2026-12-26",
+      "gelesenAm": "2026-12-26"
+    },
+    {
+      "titel": "Oshi no Ko",
+      "zitat": "»Oshi no Ko« Verfügbar bis: 14. Januar 2027 Episoden: 24 (Staffel 1 und 2) Sprache: Deutsch, Japanisch (UT)",
+      "art": "abgang",
+      "sprache": "deutsch+omu",
+      "plattform": "netflix",
+      "datum": "2027-01-14",
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "anbieter „Netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1089694",
+      "artikel": "Netflix kündigt zwei Anime-Abgänge für nächsten Monat an",
+      "quelle": "https://www.anime2you.de/news/1089694/netflix-entfernt-kinos-journey-und-mehr/",
+      "veroeffentlicht": "2026-12-26",
+      "gelesenAm": "2026-12-26"
+    },
+    {
+      "titel": "Disney Twisted-Wonderland: Episode of Savanaclaw",
+      "zitat": "»Disney Twisted-Wonderland: Episode of Savanaclaw« Episoden: 1 von 8 Sprache: Deutsch, Japanisch (UT)",
+      "art": "start",
+      "sprache": "deutsch+omu",
+      "plattform": "disneyplus",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Disney+",
+      "sender": null,
+      "wochentage": "Jeden Mittwoch",
+      "folgen": "1 von 8",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Disney+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „disney+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1089687",
+      "artikel": "Zwei Anime-Neuzugänge ab sofort bei Disney+ verfügbar",
+      "quelle": "https://www.anime2you.de/news/1089687/disney-plus-twisted-wonderland-staffel-2-und-mehr/",
+      "veroeffentlicht": "2026-12-26",
+      "gelesenAm": "2026-12-26"
+    },
+    {
+      "titel": "Tokyo Revengers – Staffel 4 (Finale)",
+      "zitat": "»Tokyo Revengers« – Staffel 4 (Finale) Episoden: 13 (komplett) Sprache: Deutsch, Japanisch (UT)",
+      "art": "folgen",
+      "sprache": "deutsch+omu",
+      "plattform": "disneyplus",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Disney+",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "13 (komplett)",
+      "unsicher": "Bei Disney+ wird die Staffel aufgrund einer abweichenden Zählung als dritte Staffel gelistet.",
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Disney+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „disney+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1089687",
+      "artikel": "Zwei Anime-Neuzugänge ab sofort bei Disney+ verfügbar",
+      "quelle": "https://www.anime2you.de/news/1089687/disney-plus-twisted-wonderland-staffel-2-und-mehr/",
       "veroeffentlicht": "2026-12-26",
       "gelesenAm": "2026-12-26"
     }

@@ -3,7 +3,7 @@ import type { SynopsisEintrag } from '../bau/13-1-anreichern.ts'
 /**
  * **Was von der Handlung die Seite erreicht** (Daniel, 26.12.2026: „alle langtext handlungen von der webseite entfernen (im datenbestand behalten)“).
  *
- * `public/data/synopses/` ist der Bestand und behält die Texte der Quellen: Mangelliste, Bestandsprüfungen und die Prüfung gegen Abschreiben lesen sie dort.
+ * `public/data/synopses/` ist der Bestand und behält die Texte der Quellen: Die Bestandsprüfungen, auch die gegen Abschreiben, lesen sie dort.
  * `dist/data/synopses/` ist die Auslieferung; der Seitenbau (`ausgabe-kennung.ts`) lässt die Texte beim Übersetzen weg.
  */
 export type HandlungAusgeliefert = Omit<SynopsisEintrag, 'de' | 'en' | 'satzReihe'> & { nurEn?: true }

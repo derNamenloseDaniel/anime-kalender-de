@@ -58,6 +58,10 @@ const bannerFeld = FELDER.find((f) => f.datei === 'banner.md')
 const mitStaffel0 = { ...kontext, staffel0: { 1: { tmdbId: 5 } } }
 assert.equal(bannerFeld.fehlt(titel(1), mitStaffel0), 'Staffel 0 führt kein Standbild ab 1280 px', 'Banner-Feld reicht k.staffel0 an grundOhneBanner weiter')
 assert.equal(bannerFeld.fehlt(titel(1), kontext), 'keine TMDB-Zuordnung')
+/* Handlung: Nur ein Satz zu genau diesem Titel füllt das Feld (der Langtext erscheint nirgends mehr). */
+const handlung = FELDER.find((f) => f.datei === 'handlung-de.md')
+const mitHandlung = (s) => handlung.fehlt(titel(1), { ...kontext, synopsen: { 1: s, 2: { satz: 'Satz' } } })
+assert.deepEqual([mitHandlung(undefined), mitHandlung({ de: 'Langer Text' }), mitHandlung({ satz: 'Satz', satzReihe: true }), mitHandlung({ satz: 'Satz' })], ['kein Satz', 'kein Satz', 'nur Satz zur Reihe', undefined])
 const geladen = { staffel0: ladeStaffel0() }
 const dateiStaffel0 = JSON.parse(readFileSync('data/tmdb-staffel0.json', 'utf8'))
 assert.ok(Object.keys(dateiStaffel0).length > 0, 'data/tmdb-staffel0.json ist nicht leer')

@@ -253,3 +253,4 @@
 {"datei":"pipeline/check-netflix-ohne-staffel-lauf.ts","liest":"data/meldungen-liegen.json","grund":"Kulisse im Temp-Ordner (AK_ROOT): der Test legt die Datei selbst an, kein Lesen des echten Bestands"}
 {"datei":"pipeline/check-netflix-ohne-staffel-lauf.ts","liest":"data/anbieter-roh.json","grund":"Kulisse im Temp-Ordner (AK_ROOT): der Test legt die Datei selbst an, kein Lesen des echten Bestands"}
 {"datei":"pipeline/check-netflix-ohne-staffel-lauf.ts","liest":"data/anbieter-staffeln.json","grund":"Kulisse im Temp-Ordner (AK_ROOT): der Test legt die Datei selbst an, kein Lesen des echten Bestands"}
+{"datei":"tools/maengel.test.mjs","liest":"data/handlung-offen.json","grund":"Kulisse im Temp-Ordner (AK_ROOT): der Test legt die Datei selbst an, kein Lesen des echten Bestands"}

@@ -101,15 +101,15 @@
 #   ADN 1008 (Isekai Nonbiri Nouka): ADN führt nur Staffel 2 (12 Folgen, Folge 1 „Willkommen“); unser Titel 197824 hat 12 und dieselben Folgentitel
 197824: 2 # Isekai Nonbiri Nouka 2 (12) — Folgentitel gleich ADN-Staffel 2; Staffel 1 hat bei ADN keine Folgen
 
-# --- Nachgetragen am 25.12.2026: Durarara!!, Fire Force, Dorohedoro ---
+# --- Nachgetragen am 25.12.2026: Durarara!!, Fire Force ---
 #
 # Gezählt am ADN-Archiv (`data/adn-raw/<showId>.json.gz`), Folgentitel aus `public/data/folgen/<id>.json` gegen `name` der ADN-Videos.
 #
 #   ADN 1327 (Durarara!!): Staffel 1 = 25 Folgen und 12.5, Staffel 2 = 36; 23 Titel der Staffel 1 wörtlich gleich, keiner der Staffel 2
 #   ADN 562 (Fire Force):  Staffel 1 und 2 je 24; Datum 2019 bzw. 2020 wie der japanische Jahrgang, gleiche Titel nur in der eigenen Staffel
-#   ADN 1375 (Dorohedoro): Staffel 1 = 12 und eine OVA, Staffel 2 = 11; 10 Titel der Staffel 1 bei 105228 wörtlich gleich
+#
+# Dorohedoro (ADN 1375) steht bewusst nicht hier: ADN zählt Staffel 2 durch (13 bis 23); mit Eintrag fielen ihre Meldungen weg
+# (`pipeline/check-adn-staffel-meldungen.ts`, `bereicheJeAdnTitel`).
 6746: 1 # Durarara!! (24) — ADN-Folge 25 ist die Zusatzfolge
 105310: 1 # Fire Force (24), 2019
 114236: 2 # Fire Force: Ni no Shou (24), 2020
-105228: 1 # Dorohedoro (12)
-173172: 2 # Dorohedoro Season 2 (11) — nur Staffel 2 hat 11 Folgen

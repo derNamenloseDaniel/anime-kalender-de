@@ -1,22 +1,22 @@
 [
   {
     "name": "maengel-regeln.ts kanalWegVorhanden: Kanal-Weg ignoriert (immer false)",
-    "aenderungen": [{ "datei": "pipeline/lib/maengel-regeln.ts", "suche": "r.platform === 'primevideo' && !!r.kanal && (t.streams", "ersetze": "false && r.platform === 'primevideo' && !!r.kanal && (t.streams", "zeile": 165 }],
+    "aenderungen": [{ "datei": "pipeline/lib/maengel-regeln.ts", "suche": "r.platform === 'primevideo' && !!r.kanal && (t.streams", "ersetze": "false && r.platform === 'primevideo' && !!r.kanal && (t.streams", "zeile": 168 }],
     "tests": ["npx tsx pipeline/check-maengel-regeln.ts"]
   },
   {
     "name": "maengel-regeln.ts kanalWegVorhanden: Kanal-Vergleich entfernt (jeder Weg genügt)",
-    "aenderungen": [{ "datei": "pipeline/lib/maengel-regeln.ts", "suche": "some((s) => s.platform === r.kanal!.toLowerCase())", "ersetze": "some((s) => Boolean(s.platform))", "zeile": 165 }],
+    "aenderungen": [{ "datei": "pipeline/lib/maengel-regeln.ts", "suche": "some((s) => s.platform === r.kanal!.toLowerCase())", "ersetze": "some((s) => Boolean(s.platform))", "zeile": 168 }],
     "tests": ["npx tsx pipeline/check-maengel-regeln.ts"]
   },
   {
     "name": "maengel-regeln.ts kanalWegVorhanden: Prime-Bedingung entfernt (jede Plattform mit Kanal)",
-    "aenderungen": [{ "datei": "pipeline/lib/maengel-regeln.ts", "suche": "r.platform === 'primevideo' && !!r.kanal && (t.streams", "ersetze": "!!r.kanal && (t.streams", "zeile": 165 }],
+    "aenderungen": [{ "datei": "pipeline/lib/maengel-regeln.ts", "suche": "r.platform === 'primevideo' && !!r.kanal && (t.streams", "ersetze": "!!r.kanal && (t.streams", "zeile": 168 }],
     "tests": ["npx tsx pipeline/check-maengel-regeln.ts"]
   },
   {
     "name": "maengel-regeln.ts geschaetztOhneWeg: Kanal-Weg nicht verdrahtet",
-    "aenderungen": [{ "datei": "pipeline/lib/maengel-regeln.ts", "suche": "!kanalWegVorhanden(r, t) && ", "ersetze": "", "zeile": 166 }],
+    "aenderungen": [{ "datei": "pipeline/lib/maengel-regeln.ts", "suche": "!kanalWegVorhanden(r, t) && ", "ersetze": "", "zeile": 169 }],
     "tests": ["npx tsx pipeline/check-maengel-regeln.ts"]
   }
 ]

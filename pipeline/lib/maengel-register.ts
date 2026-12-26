@@ -7,7 +7,7 @@ export const MAENGEL_DATEI = 'data/maengel.json'
 const BEHOBEN_TAGE = 90
 
 /**
- * `abwesend`: der Titel steht nicht mehr in `titles.json` (der Mangel ist nicht behoben, nur nicht mehr zu messen); kehrt er mit dem Mangel zurück,
+ * `abwesend`: der Titel steht nicht mehr in `titles.json` bzw. `cartoons.json` (der Mangel ist nicht behoben, nur nicht mehr zu messen); kehrt er mit dem Mangel zurück,
  * ist das weder „neu“ noch ein Rückfall, `seit` bleibt.
  */
 export interface Zeile {
@@ -68,7 +68,7 @@ function altZeile(z: Zeile, titelDa: boolean, heute: string, zaehler: Zaehler): 
  * Schreibt das Register aus der Vorfassung und den Treffern von heute fort: `seit` bleibt, solange der Mangel offen bleibt; ein Treffer,
  * der in der Vorfassung `behoben` war, ist ein Rückfall und beginnt neu. Ohne Vorfassung (Erstlauf) und bei einer Art, die die Vorfassung noch nicht
  * kannte, gibt es kein „neu“, sonst stünde alles auf der Wache. Ausnahmen (zu Recht leer) stehen nur im Zähler, nicht als Zeile.
- * `titelIds`: die Titel im Hauptbestand; ein offener Mangel, dessen Titel fehlt, wird `abwesend` statt „behoben“.
+ * `titelIds`: die Titel im Hauptbestand und die Cartoons; ein offener Mangel, dessen Titel fehlt, wird `abwesend` statt „behoben“.
  */
 export function schreibeFort(alt: Register | null, treffer: Treffer[], arten: ArtInfo[], heute: string, titelIds: ReadonlySet<number>): Register {
   const vorher = new Map((alt?.zeilen ?? []).map((z) => [schluessel(z.art, z.t), z]))

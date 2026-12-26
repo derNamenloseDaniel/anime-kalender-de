@@ -45,8 +45,9 @@ const faelle: Fall[] = [
   { id: 9203, name: 'Kanal-Seite mit zweiter Quelle: Deutsch zählt', seite: 'B0MERKCCCC', kanal: true, zweiteQuelle: true, erwartet: true },
   { id: 9206, name: 'Kanal-Ja später durch echtes Ja bestätigt: nie in der Merkliste', seite: 'B0MERKEEEE', kanal: true, echtesJa: true, erwartet: true },
   { id: 9207, name: 'Ja einer anderen Seite hinter derselben Adresse deckt die Kanal-Seite nicht', seite: 'B0MERKFFFF', kanal: true, andereSeite: 'B0MERKGGGG', erwartet: false },
-  { id: 9208, name: 'Seite ohne Kanal unter einer Kanal-Adresse: die Merkliste hält sie wie der Handbeleg auf (Clannad)', seite: 'B0MERKHHHH', adresse: 'B0MERKIIII', kanalSeite: 'B0MERKJJJJ', kanal: true, erwartet: false },
+  { id: 9208, name: 'Seite ohne Kanal unter einer Kanal-Adresse: die Merkliste hält sie wie der Handbeleg auf (Clannad)', seite: 'B0MERKHHHH', adresse: 'B0MERKNNNN', kanalSeite: 'B0MERKJJJJ', kanal: true, erwartet: false },
   { id: 9209, name: 'Eintrag der Liste zu einer anderen Adresse desselben Titels hält diese Gruppe nicht auf', seite: 'B0MERKKKKK', adresse: 'B0MERKLLLL', gruppeAn: 'B0MERKKKKK', kanalSeite: 'B0MERKLLLL', kanal: true, erwartet: true },
+  { id: 9212, name: 'Kanal-Seite, unter deren Adresse auch andere Titel gemeldet sind', seite: 'B0MERKIIII', kanal: true, erwartet: false },
   { id: 9210, name: 'Adresse im Eintrag der Liste eines anderen Titels: die Gruppe wird nicht angelegt (fremd belegt)', seite: 'B0MERKIIII', adresse: 'B0MERKIIII', kanal: false, erwartet: false },
   { id: 9211, name: 'Gruppe unter der Kanal-Adresse eines anderen Titels, eigene Seite frei: behält ihr Häkchen', seite: 'B0MERKMMMM', adresse: 'B0MERKMMMM', gruppeAn: 'B0MERKIIII', kanal: false, erwartet: true },
   { id: 9204, name: 'Titel ohne Kanal-Beleg: Deutsch zählt', seite: 'B0MERKDDDD', kanal: false, erwartet: true },
@@ -145,7 +146,7 @@ try {
   if (melde.filter((t) => t.includes('gemerkt')).length !== 2) fehler.push(`Merkliste angelegt/ergänzt: ${melde.filter((t) => t.includes('gemerkt')).join(' | ')}`)
   if (!existsSync(join(kulisse, MERKLISTE))) fehler.push('Merkliste fehlt nach dem Schreiben')
   const eintraege = JSON.parse(listeA) as { anilistId: number }[]
-  if (eintraege.length !== 6) fehler.push(`Merkliste hält ${eintraege.length} Einträge, erwartet 6`)
+  if (eintraege.length !== 7) fehler.push(`Merkliste hält ${eintraege.length} Einträge, erwartet 7`)
 
   for (const f of faelle) {
     const [a, b, c] = [welten.A.get(f.id), welten.B.get(f.id), welten.C.get(f.id)]
@@ -160,7 +161,7 @@ try {
   schreibeBelege(join(kulisse, 'data/dub-confirmed.yaml'), yamlKanal, () => {})
   const ohneGesperrt = JSON.parse(readFileSync(join(kulisse, MERKLISTE), 'utf8')) as { anilistId: number }[]
   if (ohneGesperrt.some((e) => e.anilistId === 9202)) fehler.push('gesperrter Eintrag 9202 steht in der Merkliste')
-  if (ohneGesperrt.length !== 5) fehler.push(`Merkliste mit Sperre hält ${ohneGesperrt.length} Einträge, erwartet 5`)
+  if (ohneGesperrt.length !== 6) fehler.push(`Merkliste mit Sperre hält ${ohneGesperrt.length} Einträge, erwartet 6`)
 } finally {
   rmSync(kulisse, { recursive: true, force: true })
 }

@@ -13,6 +13,7 @@ import { merkeFehlschlag, vergissFehlschlag, type Fehlschlaege } from './beleg-f
 import { BILD_FASSUNG, belegAusschnitt } from './beleg-bild.ts'
 import { MARKEN_FASSUNG, markenLuecken, meldeMarkenLuecken, meldeNameImText, meldeOhneNamen, seitentitelPasst } from './beleg-marken.ts'
 import type { Gruppe } from './beleg-suche.ts'
+import { istNieAbrufen } from './nie-abrufen.ts'
 
 const STOERUNGEN_BIS_ABBRUCH = 3
 /** Unter so vielen Zeichen ist es kein Artikel, sondern eine Hülle oder Fehlerseite. */
@@ -173,8 +174,9 @@ export async function fuehreLaufAus(l: Lauf, u: Umgebung): Promise<void> {
   const { gedaechtnis, heute, gruppen, fehlschlaege } = l
   const sofort = ohneMarkenJeTitel(gedaechtnis, gruppen)
   /* Ohne Obergrenze: Sie zählt erst beim Abruf (`ohneRuhende`), damit ruhende Anbieter keine Plätze belegen. */
-  const schlange = warteschlange([...l.adressen, ...sofort], gedaechtnis, heute, l.abstand, Infinity, sofort, fehlschlaege)
-  log(`Belege: ${schlange.length} Artikel fällig`)
+  const faellig = warteschlange([...l.adressen, ...sofort], gedaechtnis, heute, l.abstand, Infinity, sofort, fehlschlaege)
+  const schlange = faellig.filter((url) => !istNieAbrufen(url))
+  log(`Belege: ${schlange.length} Artikel fällig, ${faellig.length - schlange.length} ausgelassen (Amazon, Prime Video und Joyn werden nie abgerufen)`)
   const kontext = { gedaechtnis, heute, suchbegriffe: l.suchbegriffe, gruppen, tage: l.tage }
   const browser = await u.oeffne()
   let gelesen = 0

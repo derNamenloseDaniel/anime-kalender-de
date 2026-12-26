@@ -6,6 +6,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { teilenPfad } from '../../shared/teilen.ts'
+import { mitHandkorrekturen } from './cartoon-aufnahme.ts'
 import { alsTitel, type CartoonEintrag } from './cartoons.ts'
 import type { AkVon } from './ausgabe-kennung.ts'
 import { SITE } from './titel-seite.ts'
@@ -17,11 +18,11 @@ export interface AlteAdresse {
   adresse: string
 }
 
-export function alteAdressen(q: {
+function sammleAdressen(q: {
   zusammengefuehrt: [number, number][]
   cartoonsMitTermin: [number, string][]
   cartoonUmzug: [number, number][]
-  /** Rohdaten der Cartoons (`data/cartoons.json`): Aus ihnen folgt der Name der früheren Seite; ein bleibender Doppelter (`SERIE_VON_HAND`) steht darin schon ergänzt. */
+  /** Rohdaten der Cartoons (`data/cartoons.json`): Aus ihnen folgt der Name der früheren Seite. */
   cartoons: Record<string, CartoonEintrag>
   /** Früher veröffentlichte Schreibweisen (`data/cartoon-alte-adressen.json`), die sich nicht mehr ableiten lassen. */
   fruehere: [number, string][]
@@ -33,9 +34,7 @@ export function alteAdressen(q: {
     const ziel = nachfolger.get(ak) ?? ak
     const roh = q.cartoons[String(cartoon)]
     const namen = [...(roh ? [alsTitel(roh).slug] : []), ...q.fruehere.filter(([id]) => id === cartoon).map(([, slug]) => slug)]
-    /* Ein doppelter Cartoon zieht auf einen Cartoon um: Dessen Seite trägt den Namen, nicht die Kennung. */
-    const bleibt = ziel < 0 ? q.cartoons[String(ziel)] : undefined
-    return namen.map((von) => ({ von, ak: ziel, adresse: bleibt ? alsTitel(bleibt).slug : String(ziel) }))
+    return namen.map((von) => ({ von, ak: ziel, adresse: String(ziel) }))
   })
   /* Cartoons mit früherem Namen, die Cartoon geblieben sind: TMDB hat sie umbenannt, die alte Adresse führt zur neuen. */
   const alsAnime = new Set(q.cartoonUmzug.map(([cartoon]) => cartoon))
@@ -49,6 +48,18 @@ export function alteAdressen(q: {
     ...q.cartoonsMitTermin.map(([id, slug]) => ({ von: id, ak: id, adresse: slug })),
     ...umgezogen,
   ]
+}
+
+/**
+ * Alle alten Adressen mit ihrem Ziel. Führt eine zu einem Cartoon, trägt dessen Seite seinen Namen, nicht die Kennung; bei einem doppelten Cartoon
+ * (`SERIE_VON_HAND`) ist das der Name nach dem Zusammenlegen, den die Rohdaten allein nicht kennen.
+ */
+export function alteAdressen(q: Parameters<typeof sammleAdressen>[0]): AlteAdresse[] {
+  const cartoons = mitHandkorrekturen(q.cartoons)
+  return sammleAdressen(q).map((a) => {
+    const ziel = a.ak < 0 ? cartoons[String(a.ak)] : undefined
+    return ziel ? { ...a, adresse: alsTitel(ziel).slug } : a
+  })
 }
 
 function weiterleitung(ziel: string, zurSeite: boolean): string {

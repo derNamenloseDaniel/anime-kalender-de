@@ -26,7 +26,6 @@ import { ROOT, log, readJson } from './lib/util.ts'
 import { hauptRelease } from './lib/haupt-release.ts'
 import { alteAdressen, schreibeUmleitungen } from './lib/seiten-umleitungen.ts'
 import type { CartoonEintrag } from './lib/cartoons.ts'
-import { mitHandkorrekturen } from './lib/cartoon-aufnahme.ts'
 import { ladeStaffelGrenzen, staffelListen } from './lib/pokemon-staffeln.ts'
 import { ARTIKEL_STIL as STIL, SITE, esc, titelName, titelInhalt, titelKopf } from './lib/titel-seite.ts'
 import { startseiteInhalt, startseiteJsonLd } from './lib/startseite.ts'
@@ -180,12 +179,11 @@ function schreibeAlleTitelSeiten(akVon: AkVon, kennungsZeilen: KennungsZeile[], 
  * Kennungen und Cartoons, die jetzt als Anime stehen, leiten zum Nachfolger (`lib/seiten-umleitungen.ts`).
  */
 function leiteAlteAdressenUm(akVon: AkVon, kennungsZeilen: KennungsZeile[], rahmen: SeitenRahmen, cartoonSeiten: { t: Title; adresse: string }[], seiten: Set<string>): void {
-  const rohCartoons = readJson<Record<string, CartoonEintrag>>('data/cartoons.json', {})
   const zahl = schreibeUmleitungen(DIST, alteAdressen({
     zusammengefuehrt: umleitungen(kennungsZeilen),
     cartoonsMitTermin: cartoonSeiten.filter(({ t }) => rahmen.jeTitel.has(t.id)).map(({ t, adresse }): [number, string] => [t.id, adresse]),
     cartoonUmzug: readJson<[number, number][]>('data/cartoon-umzug.json', []),
-    cartoons: { ...rohCartoons, ...mitHandkorrekturen(rohCartoons) },
+    cartoons: readJson<Record<string, CartoonEintrag>>('data/cartoons.json', {}),
     fruehere: readJson<[number, string][]>('data/cartoon-alte-adressen.json', []),
     akVon,
   }), seiten)

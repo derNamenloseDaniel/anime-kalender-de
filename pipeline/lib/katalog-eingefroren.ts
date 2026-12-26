@@ -1,4 +1,6 @@
 import { type KatalogEintrag } from './anilist.ts'
+import { hentaiGrund, hentaiLautAniSearch } from './hentai.ts'
+import { malAlsZeile } from './ab18-bild.ts'
 import { readJson } from './util.ts'
 
 /**
@@ -57,9 +59,12 @@ export function mischeKatalog(cache: KatalogEintrag[], eingefroren: KatalogEintr
 
 /**
  * Der Katalog für den Bau: der Abruf-Cache, bei den eingefrorenen Kennungen ersetzt durch die Datei im Repo.
- * Ohne warmen Cache bleibt er leer — die Aufrufer behandeln das wie bisher (Frühausstieg, letzte Ausgabe bleibt stehen).
+ * Ohne warmen Cache bleibt er leer — die Aufrufer behandeln das wie bisher (Frühausstieg, letzte Ausgabe bleibt stehen). Ohne Hentai (`hentai.ts`) und ohne
+ * Titel ab 18, die schon als aniSearch-Zeile dastehen (`malAlsZeile`).
  */
 export function ladeKatalogEintraege(): KatalogEintrag[] {
   const cache = readJson<{ eintraege?: KatalogEintrag[] }>(KATALOG_CACHE, {}).eintraege ?? []
-  return mischeKatalog(cache, ladeEingefrorene())
+  const laut = hentaiLautAniSearch()
+  const zeilen = malAlsZeile(readJson('data/anisearch-eintraege.json', {}))
+  return mischeKatalog(cache, ladeEingefrorene()).filter((e) => !hentaiGrund({ idMal: e.mal, genres: e.genres }, laut) && !(e.ab18 && e.mal && zeilen.has(e.mal)))
 }

@@ -2,7 +2,10 @@
  * Konfliktregel beim Holen von main (Sammelzug): In welchen Dateien gewinnt main? Gemeinsam für die Fahrt (`bereiteFahrt`, tools/zug-fahrt.mjs),
  * den Bot-Stand nach der Kette und den Nachzug (`mergeAuf`, tools/zug-abfahrt.mjs). Eigene Datei, damit beide sie ohne Kreisimport laden.
  */
+import { writeFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { istBotDatei } from './pr-nachrechnen-bot-pfade.mjs'
+import { fuehreDateiZusammen, kannZusammenfuehren, konfliktStufen } from './zug-zusammenfuehren.mjs'
 
 /**
  * Bot-Dateien, die ein Prüfschritt liest (darum nicht in `istBotDatei`), aber nur Bots auf main schreiben: bei Konflikt beim Holen von main gewinnt main.
@@ -60,26 +63,46 @@ function nimmMain(git, dateien) {
 }
 
 /** Konfliktdateien, bei einer Liste darunter samt allen Listen, die es auf main gibt (nur dort fehlende bleiben, wie der Zug sie hat). */
-function mitAllenListen(git, konflikte) {
+function mitAllenListen(git, konflikte, main) {
   if (!konflikte.some((d) => LISTEN_DATEIEN.includes(d))) return konflikte
-  const aufMain = git(['ls-tree', '-r', '--name-only', 'origin/main', '--', ...LISTEN_DATEIEN]).split('\n')
+  const aufMain = git(['ls-tree', '-r', '--name-only', main, '--', ...LISTEN_DATEIEN]).split('\n')
   return [...new Set([...konflikte, ...LISTEN_DATEIEN.filter((d) => aufMain.includes(d))])]
 }
 
 /**
- * Nach einem gescheiterten `git merge origin/main`: Liegen alle Konflikte in Dateien, in denen main gewinnt, werden sie so gelöst und der Merge
- * committet → { botDateien }. Sonst (eine andere Datei im Konflikt oder gar keine erkennbar) wird abgebrochen, nichts bleibt halb stehen
- * → { dateien }, nur die übrigen Konfliktdateien.
+ * Wie werden diese Konflikte gelöst? Ein Plan für das Lösen (loeseMergeKonflikt) und das Nachrechnen vor dem Schieben (tools/zug-herkunft.mjs), ohne zu schreiben:
+ *   offen     Dateien, die niemand lösen darf; bei einer zusammenführbaren mit Grund in Klammern (Widerspruch, fehlende Fassung). Nicht leer → Halt.
+ *   vonMain   Dateien, in denen `main` gewinnt, bei einer Liste darunter samt allen Listen
+ *   zusammen  [{ datei, text, meldung }], Feld für Feld zusammengeführt (tools/zug-zusammenfuehren.mjs)
+ */
+export function planeLoesung(git, konflikte, stufen, main) {
+  const offen = []
+  const zusammen = []
+  for (const datei of konflikte.filter((d) => !mainGewinnt(d))) {
+    const r = kannZusammenfuehren(datei) ? fuehreDateiZusammen(git, datei, stufen) : {}
+    if (r.text === undefined) offen.push(r.grund ? `${datei} (${r.grund})` : datei)
+    else zusammen.push({ datei, ...r })
+  }
+  return { offen, vonMain: mitAllenListen(git, konflikte.filter(mainGewinnt), main), zusammen }
+}
+
+/**
+ * Nach einem gescheiterten `git merge origin/main`: Lässt sich jeder Konflikt lösen (planeLoesung), wird er so gelöst und der Merge committet
+ * → { botDateien, zusammen } (`zusammen`: Meldungen fürs Log). Sonst (eine andere Datei im Konflikt oder gar keine erkennbar) wird abgebrochen, nichts
+ * bleibt halb stehen → { dateien }, nur die übrigen Konfliktdateien.
  */
 export function loeseMergeKonflikt(git) {
   const alle = git(['diff', '--name-only', '--diff-filter=U']).split('\n').filter(Boolean)
-  const dateien = alle.filter((d) => !mainGewinnt(d))
+  const { offen: dateien, vonMain: botDateien, zusammen } = planeLoesung(git, alle, konfliktStufen(git(['ls-files', '-u', '-z'])), 'origin/main')
   if (dateien.length > 0 || alle.length === 0) {
     git(['merge', '--abort'])
     return { dateien }
   }
-  const botDateien = mitAllenListen(git, alle)
   nimmMain(git, botDateien)
+  for (const { datei, text } of zusammen) {
+    writeFileSync(join(git(['rev-parse', '--show-toplevel']).trim(), datei), text)
+    git(['add', '--', datei])
+  }
   git(['commit', '-q', '--no-edit'])
-  return { botDateien }
+  return { botDateien, zusammen: zusammen.map((z) => z.meldung) }
 }

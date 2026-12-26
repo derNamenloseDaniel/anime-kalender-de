@@ -1,20 +1,6 @@
 {
-  "stand": "2026-12-25",
+  "stand": "2026-12-26",
   "eintraege": [
-    {
-      "titel": "Die Tagebücher der Apothekerin: The Late Lady’s Treasure",
-      "id": 200929,
-      "anbieter": "unbekannt",
-      "start": "2026-12-11",
-      "seit": "2026-11-11"
-    },
-    {
-      "titel": "RAKSHASA STREET 5",
-      "id": 202846,
-      "anbieter": "unbekannt",
-      "start": "2026-12-11",
-      "seit": "2026-11-11"
-    },
     {
       "titel": "Warriors Brisk in Snow",
       "id": 122510,
@@ -44,11 +30,25 @@
       "seit": "2026-11-24"
     },
     {
+      "titel": "Das letzte Einhorn",
+      "id": 5000004,
+      "anbieter": "rtlplus",
+      "start": "2026-12-24",
+      "seit": "2026-12-26"
+    },
+    {
       "titel": "The Great Ruler 3",
       "id": 221557,
       "anbieter": "unbekannt",
       "start": "2026-12-25",
       "seit": "2026-12-25"
+    },
+    {
+      "titel": "Das letzte Einhorn",
+      "id": 5000004,
+      "anbieter": "tv: RTLZWEI",
+      "start": "2026-12-25",
+      "seit": "2026-12-26"
     },
     {
       "titel": "Spirit Circle",
@@ -170,6 +170,13 @@
       "seit": "2026-12-14"
     },
     {
+      "titel": "I Lost My Adventurer's License, but It's Fine Because I Have an Adorable Daughter Now",
+      "id": 205430,
+      "anbieter": "unbekannt",
+      "start": "2027-01-05",
+      "seit": "2026-12-09"
+    },
+    {
       "titel": "MARRIAGETOXIN Staffel 2",
       "id": 213752,
       "anbieter": "unbekannt",
@@ -284,13 +291,6 @@
     {
       "titel": "Are You a Jirai Girl, Chihara-san?",
       "id": 204579,
-      "anbieter": "unbekannt",
-      "start": "2027-01-08",
-      "seit": "2026-12-09"
-    },
-    {
-      "titel": "I Lost My Adventurer's License, but It's Fine Because I Have an Adorable Daughter Now",
-      "id": 205430,
       "anbieter": "unbekannt",
       "start": "2027-01-08",
       "seit": "2026-12-09"
@@ -570,6 +570,20 @@
     }
   ],
   "abgeloest": [
+    {
+      "titel": "Die Tagebücher der Apothekerin: The Late Lady’s Treasure",
+      "id": 200929,
+      "anbieter": "unbekannt",
+      "start": "2026-12-11",
+      "seit": "2026-11-11"
+    },
+    {
+      "titel": "RAKSHASA STREET 5",
+      "id": 202846,
+      "anbieter": "unbekannt",
+      "start": "2026-12-11",
+      "seit": "2026-11-11"
+    },
     {
       "titel": "Nukitashi: Welcome to Love Island!",
       "id": 174188,

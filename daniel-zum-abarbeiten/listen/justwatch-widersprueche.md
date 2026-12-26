@@ -7,7 +7,7 @@ Abschnitt „JustWatch-Ton je Seite“. Unsere Messung (Handbeleg, Meldung der E
 <!-- anime:start -->
 ## Anime
 
-Flagge „Deutsch“: 50 Wege, nur Hinweis: 1.
+Flagge „Deutsch“: 49 Wege, nur Hinweis: 1.
 
 JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine Flagge): mehrere Staffeln 8, Mehrteiler 25.
 
@@ -16,7 +16,7 @@ JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine
 | aniverse | 2 | 0 | 0.0 % | Flagge |
 | crunchyroll | 9 | 0 | 0.0 % | Flagge |
 | disneyplus | 15 | 0 | 0.0 % | Flagge |
-| primevideo | 145 | 0 | 0.0 % | Flagge |
+| primevideo | 146 | 0 | 0.0 % | Flagge |
 
 ### Widersprüche (0)
 
@@ -227,7 +227,7 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Blast of Tempest (14075) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.f3d8651f-a97c-487d-aa7d-fe3687260db9 | ja |
 | Girls & Panzer (14131) | Amazon Prime Video | amazon:amzn1.dv.gti.64cb8090-6003-4494-992d-fcc9e372cd66 | ja |
 | Girls & Panzer (14131) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.e8b7906d-c17f-4fbc-ac1f-361abfae39d5 | ja |
-| Hanasaku Iroha the Movie: Home Sweet Home (14175) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.5d29727c-d196-45af-9935-f1b9ca27fa22 | nein |
+| Hanasaku Iroha the Movie: Home Sweet Home (14175) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.5d29727c-d196-45af-9935-f1b9ca27fa22 | ja |
 | Detektiv Conan: Detektiv auf hoher See (14735) | Crunchyroll | crunchyroll:GWDU8PZ8G | ja |
 | Detektiv Conan: Detektiv auf hoher See (14735) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.8015f388-a711-4bab-9091-de3995b6960a | ja |
 | Detektiv Conan: Detektiv auf hoher See (14735) | Amazon Video | amazon:amzn1.dv.gti.18b90e10-94f8-6846-7c60-706a338f1ee3 | ja |
@@ -310,7 +310,7 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Project Itoh: The Empire of Corpses (20965) | Crunchyroll | crunchyroll:G0DUN3D8G | ja |
 | Project Itoh: The Empire of Corpses (20965) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.30b90e04-2dc1-beaf-1dda-2135aa3f5ee5 | ja |
 | Yamada-kun & the 7 Witches (20966) | Crunchyroll | crunchyroll:GYQWK9E9Y | ja |
-| Yamada-kun & the 7 Witches (20966) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.18857412-67bb-4be6-8b32-3cce7230dcc5 | nein |
+| Yamada-kun & the 7 Witches (20966) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.18857412-67bb-4be6-8b32-3cce7230dcc5 | ja |
 | Der Junge und das Biest (20981) | RTL+ Max Amazon Channel | amazon:amzn1.dv.gti.ce40960b-efa3-4020-a529-a3d7e2cfa9f7 | ja |
 | Der Junge und das Biest (20981) | MUBI Amazon Channel | amazon:amzn1.dv.gti.8391117f-289b-45e4-83fa-dbf3099a7c0f | ja |
 | Der Junge und das Biest (20981) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.95cb435f-161a-455a-af63-2c8babd37a91 | ja |
@@ -589,7 +589,6 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | The Dawn of the Witch (133175) | Crunchyroll | crunchyroll:GMKUX8D78 | ja |
 | The Dawn of the Witch (133175) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.5bff1017-b719-414f-affc-d9443bedd596 | ja |
 | Dragon Ball Super: Super Hero (133898) | Crunchyroll | crunchyroll:G2XU041M5 | nein |
-| Dragon Ball Super: Super Hero (133898) | RTL+ Max Amazon Channel | amazon:amzn1.dv.gti.b7e226ee-ce27-4f7b-bc33-0723bca5ac99 | ja |
 | Deep Insanity: The Lost Child (136947) | Crunchyroll | crunchyroll:GVWU097PN | ja |
 | Deep Insanity: The Lost Child (136947) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.6ef36287-256e-4492-a058-19360a14c8b6 | nein |
 | Fruits Basket: Prelude (136192) | Crunchyroll | crunchyroll:GMEE00119156DEDE | ja |
@@ -840,14 +839,15 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Miraculous World: Shanghai, die Legende von Ladydragon (10017074) | Disney Plus | disney:entity-69553fcf-b2e8-4066-a37c-f90d1d8a1221 | nein |
 | Detektiv Conan: Lovestory im Polizeihauptquartier - Am Abend vor der Hochzeit (10017859) | Crunchyroll | crunchyroll:GZ7UVE793 | nein |
 | Attack on Titan: The Last Attack (10019527) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.1af3f16e-7da6-4d78-aac7-1713988ecd89 | nein |
+| Das letzte Einhorn (5000004) | RTL+ Max Amazon Channel | amazon:amzn1.dv.gti.deb8e669-bac0-6eef-5626-4aed63b63bcd | nein |
 <!-- anime:end -->
 
 <!-- cartoons:start -->
 ## Cartoons
 
-Flagge „Deutsch“: 2 Wege, nur Hinweis: 0.
+Flagge „Deutsch“: 28 Wege, nur Hinweis: 0.
 
-JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine Flagge): mehrere Staffeln 137, Mehrteiler 1.
+JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine Flagge): mehrere Staffeln 211, Mehrteiler 1.
 
 | Anbieter | mit eigener Messung | Widersprüche | Anteil | Anzeige |
 |---|---|---|---|---|
@@ -859,12 +859,14 @@ JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine
 | Titel | Anbieter | Adresse | JustWatch | Gemessen |
 |---|---|---|---|---|
 
-### Kandidaten für neue Wege (72)
+### Kandidaten für neue Wege (133)
 
 JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „Weg ohne Kennung“: ein Weg zum Anbieter steht, seine Adresse trägt aber keine Seitenkennung.
 
 | Titel | Anbieter laut JustWatch | Seite | Weg ohne Kennung |
 |---|---|---|---|
+| Witch Detectives (-324088) | RTL+ Max Amazon Channel | amazon:amzn1.dv.gti.d020d4e1-c8c7-4a43-bcb4-238c7156497f | nein |
+| Die Baby Lemminge (-323694) | HBO Max Amazon Channel | amazon:amzn1.dv.gti.47105039-f163-4eed-ab3c-ae480189ef98 | nein |
 | Mein Bruder, der Minotaurus (-316832) | Apple TV Amazon Channel | amazon:amzn1.dv.gti.d39f0f59-cd40-4995-9636-c3054a0df9af | nein |
 | President Curtis (-296756) | HBO Max Amazon Channel | amazon:amzn1.dv.gti.f05f8539-e6cf-4c1b-a39b-68508bd24f5a | nein |
 | Goat Girl (-288018) | HBO Max Amazon Channel | amazon:amzn1.dv.gti.6a86f7bb-ae15-49fe-bb9e-76ffcd54e3b5 | nein |
@@ -882,59 +884,118 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Haha, You Clowns (-256748) | HBO Max Amazon Channel | amazon:amzn1.dv.gti.d8f0aa94-cea4-474a-951e-36f5899d1be4 | nein |
 | SolarBalls (-246142) | Kixi Select Amazon Channel | amazon:amzn1.dv.gti.28af5a83-dc7d-4a01-b7db-2f87dead3408 | nein |
 | Lana Longbeard (-236364) | RTL+ Max Amazon Channel | amazon:amzn1.dv.gti.2804ba04-fb58-4702-850f-d0286629d088 | nein |
+| Weasy Family (-225755) | RTL+ Max Amazon Channel | amazon:amzn1.dv.gti.e02cd0e2-0b5e-4dc4-a14e-2dae0d5a32f0 | nein |
 | BE@RBRICK (-225303) | Apple TV Amazon Channel | amazon:amzn1.dv.gti.387eb37d-cca3-4098-af7e-c34980fab667 | nein |
 | E.B. White's Charlotte's Web (-205192) | HBO Max Amazon Channel | amazon:amzn1.dv.gti.0bfe70b2-ed24-4f82-8be6-f02162673c32 | nein |
+| Klincus - Die fantastische Welt von Frondosa (-280563) | ZDF Select Amazon Channel  | amazon:amzn1.dv.gti.c1cdd743-f527-4c97-b634-c6439b44a622 | nein |
 | Mermaid Magic – Die magische Welt der Meerjungfrauen (-231725) | Amazon Prime Video | amazon:amzn1.dv.gti.7e7d159f-8489-404b-be00-2c658f9ceaec | ja |
 | Barney's World (-226126) | HBO Max Amazon Channel | amazon:amzn1.dv.gti.d7d9baf5-0360-4c40-adc8-5a41455c58dc | nein |
 | Creature Commandos (-219543) | HBO Max Amazon Channel | amazon:amzn1.dv.gti.215e4f90-cd45-4927-a7c3-1992f752defe | nein |
+| Der kleine Prinz und seine Freunde (-230025) | ARD Plus Amazon channel  | amazon:amzn1.dv.gti.ee946b2f-2cb3-4e38-bbbf-6cd32a0758f3 | nein |
+| Agent 203 (-226043) | RTL+ Max Amazon Channel | amazon:amzn1.dv.gti.bd1eefd0-1596-4bd4-bcd7-c18bfe3af481 | nein |
 | Silly Sundays (-225753) | HBO Max Amazon Channel | amazon:amzn1.dv.gti.ca2c343c-debd-4459-92db-ee1a90704595 | nein |
 | Die verzwickten Zeitreisen von Sammy und Raj (-224958) | Paramount+ Amazon Channel | amazon:amzn1.dv.gti.6f25da8f-4213-4d63-b2a3-8e0e1a24aa28 | nein |
 | Strange Planet (-204358) | Apple TV Amazon Channel | amazon:amzn1.dv.gti.d8ddbff6-846e-4333-af24-df16010aab37 | nein |
 | Jessica's Big Little World (-203696) | HBO Max Amazon Channel | amazon:amzn1.dv.gti.a62bab77-46ef-4913-9e2d-7fcf62e48c8a | nein |
 | Meet the Batwheels (-307904) | HBO Max Amazon Channel | amazon:amzn1.dv.gti.397b1809-2f4a-4ab4-bff0-186dfe4636f9 | nein |
+| Petronix Defenders (-216113) | RTL+ Max Amazon Channel | amazon:amzn1.dv.gti.4eb7c47d-63e5-49a9-9a22-c70a219f0117 | nein |
+| Karma & Jonar (-215688) | Viaplay Amazon Channel | amazon:amzn1.dv.gti.b45a40d2-33cd-4b54-8366-0373b2e5261c | nein |
+| Interstellar Ella (-212171) | HBO Max Amazon Channel | amazon:amzn1.dv.gti.46f63af3-8ebe-4588-8c47-499bd41b7137 | nein |
+| Das Rätsel der Runen (-211725) | ZDF Select Amazon Channel  | amazon:amzn1.dv.gti.63ab7563-d4ef-4d43-8f86-15de950770f4 | nein |
 | Best & Bester (-210304) | Paramount+ Amazon Channel | amazon:amzn1.dv.gti.6ff59edb-6cca-4635-8428-5dd4bc4b2c11 | nein |
+| Anna und ihre Freunde (-206352) | Paramount+ Amazon Channel | amazon:amzn1.dv.gti.d70b74fe-543b-4c5e-b859-53728a7266da | nein |
 | El Taubinio (-153571) | Apple TV Amazon Channel | amazon:amzn1.dv.gti.7b776e12-75ed-4ca7-a487-0e48f64743a8 | nein |
+| Pinocchio im Zauberdorf (-136203) | ZDF Select Amazon Channel  | amazon:amzn1.dv.gti.e4a38295-06af-46ef-bc72-acd65ea40f6c | nein |
 | Santa Inc. (-103214) | Lionsgate+ Amazon Channel | amazon:amzn1.dv.gti.229ba2f4-85bb-48a1-8c2b-7e7a03d4a2f3 | nein |
 | The Gumball Chronicles (-133529) | HBO Max Amazon Channel | amazon:amzn1.dv.gti.02bbed9d-726c-632d-e712-c40bb0d6a326 | nein |
 | Pikwik Pack (-128072) | RTL+ Max Amazon Channel | amazon:amzn1.dv.gti.bae7771e-831b-4fa6-8bab-25b8564031b3 | nein |
+| Lieselotte (-105110) | Kixi Select Amazon Channel | amazon:amzn1.dv.gti.9f8ec71d-2887-44d7-9628-9a5ca3a5886d | nein |
 | Onyx Equinox (-99777) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.3c467fa5-a8ee-4f6b-845d-9b9735dc446f | nein |
 | Adventure Time: Ferne Länder (-94810) | HBO Max Amazon Channel | amazon:amzn1.dv.gti.1e7f3228-c946-482d-ac94-86791c2935ac | nein |
 | Talking Tom Heroes: Suddenly Super (-208313) | Amazon Prime Video | amazon:amzn1.dv.gti.0eba6d76-ed99-baa1-9625-01b9104cea8f | ja |
 | Kingdom Force (-114771) | RTL+ Max Amazon Channel | amazon:amzn1.dv.gti.fe9bc35c-5c3b-43b8-b7c4-2dc953153f8e | nein |
 | Kingdom Force (-114771) | Amazon Video | amazon:amzn1.dv.gti.a75e2168-5776-427e-a9d6-f278e781cb44 | nein |
+| Kleine lustige Krabbler (-97598) | ZDF Select Amazon Channel  | amazon:amzn1.dv.gti.be8a5c74-83a6-4d78-864b-463bc164ad6c | nein |
+| Ernest & Rebecca (-95904) | ZDF Select Amazon Channel  | amazon:amzn1.dv.gti.0cb8153d-c8ee-d183-fee7-cb3a0e8edc88 | nein |
 | Steven Universe Future (-94280) | HBO Max Amazon Channel | amazon:amzn1.dv.gti.c9b04bfe-d640-470a-a1b7-3e701be51fc6 | nein |
-| Little Baby Bum Classic (-219002) | Amazon Prime Video | amazon:amzn1.dv.gti.2c76e0e4-848e-4469-a8b7-7fd156d716e3 | nein |
+| Little Baby Bum Classic (-219002) | Amazon Prime Video | amazon:amzn1.dv.gti.2c76e0e4-848e-4469-a8b7-7fd156d716e3 | ja |
 | Hatchimals: Adventures in Hatchtopia (-124648) | Kidjo TV Amazon Channel | amazon:amzn1.dv.gti.187f8e83-6b2c-4cba-ae2d-63d7b0185b51 | nein |
+| Petzi (-82465) | Kixi Select Amazon Channel | amazon:amzn1.dv.gti.60b33fc8-5fb2-aa68-8331-c733766ebc8d | nein |
+| Arthur und die Minimoys (-82140) | Kixi Select Amazon Channel | amazon:amzn1.dv.gti.74baf447-cc6e-24bb-efa8-4b5852b03c5a | nein |
 | Die Abenteuer von Kid Danger (-76534) | Paramount+ Amazon Channel | amazon:amzn1.dv.gti.bc9ee3b8-36ff-4e0a-aa48-cba3593b0e03 | nein |
+| Belle und Sebastian (-82519) | ZDF Select Amazon Channel  | amazon:amzn1.dv.gti.44b8f44c-d213-f6fd-aee4-f1d3b4860349 | nein |
+| Marinette (-82074) | ZDF Select Amazon Channel  | amazon:amzn1.dv.gti.2d8b9a61-c9b3-4871-b623-0278238f6dda | nein |
 | Barbie: Dreamtopia (-78839) | RTL+ Max Amazon Channel | amazon:amzn1.dv.gti.f792f85e-0684-40f0-8c17-66c1a0eb879c | nein |
+| Nils Holgersson (-74498) | ZDF Select Amazon Channel  | amazon:amzn1.dv.gti.1d09ff5a-2ab5-4808-b5d2-4989db7edb57 | nein |
 | Danger and Eggs (-71986) | Amazon Prime Video | amazon:amzn1.dv.gti.f895680a-80dd-4903-9e5a-674fc5b36ada | nein |
+| fußball HELDEN comic (-292648) | ZDF Select Amazon Channel  | amazon:amzn1.dv.gti.7eaacc89-927a-e652-ca21-61673e0d6bf3 | nein |
+| Insectibles (-82070) | ZDF Select Amazon Channel  | amazon:amzn1.dv.gti.3fdb0514-54b6-4cbc-875e-d0b3d0499aa4 | nein |
+| Nele und Nora (-79766) | Kinderwelt Amazon Channel | amazon:amzn1.dv.gti.6dc6efda-5a42-4631-bfec-a092df2f8e0c | nein |
 | Real City Heroes (-236493) | Kidjo TV Amazon Channel | amazon:amzn1.dv.gti.2d293135-c916-464d-b359-8f97ee707069 | nein |
 | Talking Tom Shorts (-219909) | Amazon Prime Video | amazon:amzn1.dv.gti.9eba81de-2e2c-2dda-0a85-c187578d4727 | ja |
+| Marcus Level (-82122) | ZDF Select Amazon Channel  | amazon:amzn1.dv.gti.42adb48e-bb55-680a-5df1-689ef19f3fa7 | nein |
 | Dschungelbuch - Safari (-78328) | ZDF Select Amazon Channel  | amazon:amzn1.dv.gti.1cabe050-add2-188b-8ccd-e94744664377 | nein |
 | Tashi (-75488) | ZDF Select Amazon Channel  | amazon:amzn1.dv.gti.217480fa-7517-48b3-a804-527616bc2902 | nein |
+| Maschas Gruselgeschichten (-74157) | Kixi Select Amazon Channel | amazon:amzn1.dv.gti.305fe288-2771-4fb7-8669-59acac6c08fc | nein |
 | Hinter der Gartenmauer (-61617) | HBO Max Amazon Channel | amazon:amzn1.dv.gti.c0a9f6d9-78fd-6fd5-52de-0f46f244c4d1 | nein |
 | Monsters vs. Aliens (-60789) | Wow Fiction Amazon Channel | amazon:amzn1.dv.gti.1638a815-d03c-4fbe-b9c8-b7c2a6fa9086 | nein |
 | Monsters vs. Aliens (-60789) | Amazon Video | amazon:amzn1.dv.gti.4aa453dc-66e5-4e57-8731-a1be381bb6c7 | nein |
 | Sabrina - Verhext nochmal! (-46432) | Kixi Select Amazon Channel | amazon:amzn1.dv.gti.28b7fbe7-4cdf-3e96-0958-eb3404829188 | nein |
 | Wendy (-42919) | Amazon Prime Video | amazon:amzn1.dv.gti.f0b8e0e5-ae2e-3935-d472-06df0b33b863 | nein |
+| Nulli & Priesemut (-83421) | ARD Plus Amazon channel  | amazon:amzn1.dv.gti.1717a18e-b04e-491e-9b6a-604f70568449 | nein |
+| Prinzessin Lillifee (-64022) | Kixi Select Amazon Channel | amazon:amzn1.dv.gti.10fe7367-fe50-4759-a72a-a527f1c85223 | nein |
 | Wolkenkinder (-55371) | Kixi Select Amazon Channel | amazon:amzn1.dv.gti.58a21643-6cf7-45ff-8475-1234f21ec4a0 | nein |
 | Kein Keks für Kobolde (-53401) | ZDF Select Amazon Channel  | amazon:amzn1.dv.gti.5ccff558-c61c-475c-ac3e-b7ba312e2225 | nein |
 | Robot and Monster (-51808) | Wow Fiction Amazon Channel | amazon:amzn1.dv.gti.434cbb8b-d4e9-459e-b357-9244f469a212 | nein |
+| Sherlock Yack – der Zoodetektiv (-54478) | RTL+ Max Amazon Channel | amazon:amzn1.dv.gti.18371fc5-1f38-4c14-b687-f1f4d2907452 | nein |
 | Zigby, das Zebra (-99994) | Kixi Select Amazon Channel | amazon:amzn1.dv.gti.712ab4b0-ad55-48aa-b34f-f7fc84d438ef | nein |
 | Zigby, das Zebra (-99994) | Amazon Video | amazon:amzn1.dv.gti.40a9f6e1-a318-483f-ba5c-440a0dd4c011 | nein |
+| Mama Muh (-69502) | Kixi Select Amazon Channel | amazon:amzn1.dv.gti.708711ee-5a55-44a7-966a-ae1316fd4b27 | nein |
+| Matt & les monstres (-44083) | Kixi Select Amazon Channel | amazon:amzn1.dv.gti.56d0996e-ced5-46fe-837e-f63358005953 | nein |
 | Piets irre Pleiten (-31595) | Kixi Select Amazon Channel | amazon:amzn1.dv.gti.d08ce74c-3a07-4e93-8a2d-5e8eb9cb5da3 | nein |
 | Sherm! (-211005) | Fix And Foxi Amazon Channel | amazon:amzn1.dv.gti.c0473bdf-3160-4d26-bc29-43f390bead9f | nein |
+| L'Apprenti Père Noël (-86576) | Kixi Select Amazon Channel | amazon:amzn1.dv.gti.84899528-f29e-4bb8-841f-b984be4ce343 | nein |
+| Rudi und Trudi (-85534) | ZDF Select Amazon Channel  | amazon:amzn1.dv.gti.70b344ea-3238-7704-d16e-357c08fca48d | nein |
 | Altair im Sternenland (-157125) | Fix And Foxi Amazon Channel | amazon:amzn1.dv.gti.baace767-759b-e94b-e593-f407fcbd7976 | nein |
 | Mittelland - Die Legende der Elfen (-92880) | Fix And Foxi Amazon Channel | amazon:amzn1.dv.gti.60759f31-2bea-46db-b06c-165671e63310 | nein |
 | Boule & Bill (-69906) | Kixi Select Amazon Channel | amazon:amzn1.dv.gti.ae343997-f3b0-4c08-b721-b890c33e4bfb | nein |
+| Die faule Paula (-40210) | Fix And Foxi Amazon Channel | amazon:amzn1.dv.gti.eb6ec13a-5474-40fe-8bd1-482f5db4f45c | nein |
 | Potatoes and Dragons (-5678) | Kixi Select Amazon Channel | amazon:amzn1.dv.gti.b260fe72-5575-4c93-941f-a334e9795af0 | nein |
 | Da Boom Crew (-4711) | Fix And Foxi Amazon Channel | amazon:amzn1.dv.gti.9125e715-f587-47ea-b576-6e14791bd103 | nein |
+| Cosmic Cowboys (-305394) | Kixi Select Amazon Channel | amazon:amzn1.dv.gti.0fbfdec2-1782-4349-a7a1-4a98cd07af4e | nein |
+| Jasper, der Pinguin (-71514) | Fix And Foxi Amazon Channel | amazon:amzn1.dv.gti.ccb01c70-3d00-4e70-8a7a-120f701af265 | nein |
+| Hugo, das Dschungeltier (-51891) | Fix And Foxi Amazon Channel | amazon:amzn1.dv.gti.96ace780-923c-0f3d-9e60-b826c0acabcc | nein |
 | Talis und die tausend Aufgaben (-308817) | Kixi Select Amazon Channel | amazon:amzn1.dv.gti.76bb7db2-ecb8-e034-b9b0-56fb84e16a1a | nein |
+| Mission Odyssey (-153728) | Fix And Foxi Amazon Channel | amazon:amzn1.dv.gti.0b17c55f-9503-44ef-8676-0d40a2666613 | nein |
+| Hlapićeve nove zgode (-17962) | Kixi Select Amazon Channel | amazon:amzn1.dv.gti.33237187-2398-4ce0-bcef-165e6ff87f07 | nein |
+| Lucky Luke - Die neuen Abenteuer (-62318) | Kixi Select Amazon Channel | amazon:amzn1.dv.gti.fcad5cec-ec4b-9daf-ccb5-4d05337fa50c | nein |
 | Kong: The Animated Series (-12620) | Kixi Select Amazon Channel | amazon:amzn1.dv.gti.60bbc577-3aab-6e10-f097-8500be9202bb | nein |
 | Kong: The Animated Series (-12620) | Amazon Video | amazon:amzn1.dv.gti.36b5a951-e9b9-ae0b-9a11-5530e9404a0d | nein |
+| Tiki Turtles Insel (-222010) | Fix And Foxi Amazon Channel | amazon:amzn1.dv.gti.dbd9335e-04a2-43dd-be41-f943c87ffde6 | nein |
 | Gloria und Ihre Familie (-156587) | Fix And Foxi Amazon Channel | amazon:amzn1.dv.gti.ec741975-8cfc-4bb7-9e35-4bfa5dabeea6 | nein |
+| Sonic Underground (-20992) | Amazon Video | amazon:amzn1.dv.gti.d678c73d-5d53-4112-99f8-569b5c6c61fe | nein |
+| Roswell Conspiracies - Die Aliens sind unter uns (-4390) | Fix And Foxi Amazon Channel | amazon:amzn1.dv.gti.79fb083d-efd2-481b-a548-0582caccb2e3 | nein |
+| Simsalabim Sabrina (-733) | Amazon Video | amazon:amzn1.dv.gti.8ca9f6e0-c2da-3579-6f9e-dedbbefd0652 | nein |
 | Hippo Hurra Die Abenteuer von Klein-Hippo (-82083) | Kixi Select Amazon Channel | amazon:amzn1.dv.gti.febb424c-bbd8-84b3-f10e-aaf8fb59198c | nein |
 | Hippo Hurra Die Abenteuer von Klein-Hippo (-82083) | Kidjo TV Amazon Channel | amazon:amzn1.dv.gti.cc98e491-9bd6-4bb4-b7f7-729d1cc25120 | nein |
+| Riesenärger mit Ralf (-42797) | Fix And Foxi Amazon Channel | amazon:amzn1.dv.gti.e3c46479-48df-4c2b-a616-0f91ebe484c4 | nein |
 | Bob Morane (-24682) | Kixi Select Amazon Channel | amazon:amzn1.dv.gti.171e5657-d5ca-4db6-809d-6c6227d4399e | nein |
 | Bob Morane (-24682) | Anime Digital Network Amazon Channel | amazon:amzn1.dv.gti.8fb26eb5-ff31-473b-b40c-d46c2833ef2b | nein |
+| Extreme Dinosaurs (-15182) | Fix And Foxi Amazon Channel | amazon:amzn1.dv.gti.e6bc016a-3529-aa6c-0705-25558ffb323c | nein |
+| Weihnachtsmann & Co. KG (-13407) | RTL+ Max Amazon Channel | amazon:amzn1.dv.gti.4908e296-0e4a-4d72-b77b-ec88a1ce7c56 | nein |
+| Einsatz für Elliot Maus (-78298) | Fix And Foxi Amazon Channel | amazon:amzn1.dv.gti.66fe0538-67f4-4e97-ad43-1dfc065ad3cd | nein |
+| Einsatz für Elliot Maus (-78298) | Kixi Select Amazon Channel | amazon:amzn1.dv.gti.00e2433b-60c4-4225-a7b1-978fdc350484 | nein |
+| Urmel (-65132) | ARD Plus Amazon channel  | amazon:amzn1.dv.gti.deaded3a-c761-4415-b3f3-fd3e3a312e22 | nein |
+| Arsène Lupin, der Meisterdieb (-11816) | Fix And Foxi Amazon Channel | amazon:amzn1.dv.gti.21580310-04a1-41d4-abc4-fe7df9cf0f67 | nein |
+| Arsène Lupin, der Meisterdieb (-11816) | Kixi Select Amazon Channel | amazon:amzn1.dv.gti.92b9dadf-f3a4-5192-7edb-6f28c7fb27c8 | nein |
+| Quack Pack (-1863) | Amazon Video | amazon:amzn1.dv.gti.f47a7ab8-4bd9-441c-878d-fa658e584d6e | nein |
+| Tobias Totz und sein Löwe (-254506) | Fix And Foxi Amazon Channel | amazon:amzn1.dv.gti.fbefc014-7842-425c-b2e9-51427a339e4b | nein |
+| Der Märchenkater erzählt (-94228) | Fix And Foxi Amazon Channel | amazon:amzn1.dv.gti.2aace775-3a6f-0bb1-d1d8-c5e8eeec0dd1 | nein |
+| Ottifanten (-63749) | Mosaik Amazon Channel | amazon:amzn1.dv.gti.56a9f6b3-630e-c414-48ad-d4d44b03d659 | nein |
+| David der Kabauter (-2849) | FlimmerkisteTV Amazon Channel | amazon:amzn1.dv.gti.b611ac9a-382d-4baa-9eea-d6ce8ab70c2e | nein |
+| Doctor Snuggles (-3133) | Kinderwelt Amazon Channel | amazon:amzn1.dv.gti.03dcc4e7-2e57-47ba-b1f8-a4abf5c81738 | nein |
+| Doktor Dolittle (-14789) | Kixi Select Amazon Channel | amazon:amzn1.dv.gti.ca8b9f87-41fb-48bb-89ff-885e8964764e | nein |
+| Captain Scarlet und die Rache der Mysterons (-486) | FlimmerkisteTV Amazon Channel | amazon:amzn1.dv.gti.25ba45ee-1394-40ec-8545-9350058fb394 | nein |
+| Die Peanuts Classics (-335652) | Apple TV Amazon Channel | amazon:amzn1.dv.gti.e67273cb-f2c7-459b-b371-3e4fdca94a1b | nein |
+| Kiwi & Strit (-88128) | ARD Plus Amazon channel  | amazon:amzn1.dv.gti.428fabdc-8ad4-4c2d-a5af-bb9dd517f056 | nein |
 <!-- cartoons:end -->

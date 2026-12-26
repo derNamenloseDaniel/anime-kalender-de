@@ -1,8 +1,8 @@
 [
   {"name":"Kontrolle unmutiert","tests":["npx tsx pipeline/check-lib-direkt-v.ts"],"aenderungen":[]},
   {"name":"jw-kennung-fremd.ts:56 Zahl der Namen fehlt","tests":["npx tsx pipeline/check-lib-direkt-v.ts"],"aenderungen":[{"datei":"pipeline/lib/jw-kennung-fremd.ts","zeile":56,"suche":"${namen.length} Filme","ersetze":"${namen.length + 1} Filme"}]},
-  {"name":"jw-kennung-fremd.ts:61 Trenner ohne Leerzeichen","tests":["npx tsx pipeline/check-lib-direkt-v.ts"],"aenderungen":[{"datei":"pipeline/lib/jw-kennung-fremd.ts","zeile":61,"suche":"namen.join('; ')","ersetze":"namen.join(';')"}]},
-  {"name":"jw-kennung-fremd.ts:61 Warnmarke fehlt","tests":["npx tsx pipeline/check-lib-direkt-v.ts"],"aenderungen":[{"datei":"pipeline/lib/jw-kennung-fremd.ts","zeile":61,"suche":"⚠ WARNUNG JustWatch:","ersetze":"JustWatch:"}]},
+  {"name":"jw-kennung-fremd.ts:56 Trenner ohne Leerzeichen","tests":["npx tsx pipeline/check-lib-direkt-v.ts"],"aenderungen":[{"datei":"pipeline/lib/jw-kennung-fremd.ts","zeile":56,"suche":"namen.join('; ')","ersetze":"namen.join(';')"}]},
+  {"name":"jw-kennung-fremd.ts:56 Warnmarke fehlt","tests":["npx tsx pipeline/check-lib-direkt-v.ts"],"aenderungen":[{"datei":"pipeline/lib/jw-kennung-fremd.ts","zeile":56,"suche":"⚠ WARNUNG JustWatch:","ersetze":"JustWatch:"}]},
   {"name":"jw-kennung-fremd.ts:56 Grenze 1 im Text falsch","tests":["npx tsx pipeline/check-lib-direkt-v.ts"],"aenderungen":[{"datei":"pipeline/lib/jw-kennung-fremd.ts","zeile":56,"suche":"mehr als 1 ab","ersetze":"mehr als 2 ab"}]},
   {"name":"jw-namenssuche.ts:92 Film als Format zugelassen","tests":["npx tsx pipeline/check-lib-direkt-v.ts"],"aenderungen":[{"datei":"pipeline/lib/jw-namenssuche.ts","zeile":92,"suche":"t.format !== 'MOVIE' &&","ersetze":"true &&"}]},
   {"name":"jw-namenssuche.ts:93 Film als Knoten zugelassen","tests":["npx tsx pipeline/check-lib-direkt-v.ts"],"aenderungen":[{"datei":"pipeline/lib/jw-namenssuche.ts","zeile":93,"suche":"k.objectType === 'SHOW' &&","ersetze":"true &&"}]},

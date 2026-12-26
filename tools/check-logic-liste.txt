@@ -105,6 +105,8 @@ pipeline/check-anisearch-folgen-kennung.ts
 pipeline/check-anisearch-folgen-liste.ts
 pipeline/check-anisearch-folgen-seite.ts
 pipeline/check-anisearch-folgen-uebernahme.ts
+pipeline/check-ab18.ts
+pipeline/check-ab18-lauf.ts
 pipeline/check-anisearch-genres.ts
 pipeline/check-anisearch-handlung.ts
 pipeline/check-anisearch-katalog-abgleich.ts
@@ -174,6 +176,7 @@ pipeline/check-beleg-stoerung.ts
 pipeline/check-beleg-wege-protokoll.ts
 pipeline/check-belege-entfernt.ts
 pipeline/check-gesperrte-belege-streichen.ts
+pipeline/check-belege-je-adresse.ts
 pipeline/check-belege-riegel-schreiben.ts
 pipeline/check-belegstaerke-forum.ts
 pipeline/check-belegstaerke-handbelegt.ts
@@ -200,6 +203,7 @@ pipeline/check-cartoon-pruefregeln.ts
 pipeline/check-cartoon-reihen-lauf.ts
 pipeline/check-cartoon-reihen.ts
 pipeline/check-cartoon-reihenteil-bau.ts
+pipeline/check-cartoon-satz-bau.ts
 pipeline/check-cartoon-staffeln.ts
 pipeline/check-cartoon-ton.ts
 pipeline/check-cartoon-tote-bau.ts
@@ -766,6 +770,7 @@ pipeline/check-prime-kanal.ts
 pipeline/check-prime-kanalseite-ohne-aussage.ts
 pipeline/check-prime-kaufweg-ablauf.ts
 pipeline/check-prime-kaufweg.ts
+pipeline/check-prime-meldung-gelesene-seite.ts
 pipeline/check-prime-nein-beleg.ts
 pipeline/check-prime-phase-laufzeit.ts
 pipeline/check-prime-pille.ts
@@ -1153,6 +1158,7 @@ tools/link-faelligkeit.test.ts
 tools/link-nie-abrufen.test.ts
 tools/mockup-freigabe-pflicht.mjs
 tools/neuigkeiten-ueberholt-klick.test.tsx
+tools/news-historie-hand.mjs
 tools/neuigkeiten-ueberholt.test.tsx
 tools/panel-reiter-sofort.test.tsx
 tools/quarantaene-pruefungen.test.ts

@@ -289,13 +289,13 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:97 Parameter am Aufrufort entfernt gh (1. von 1)",
+    "name": "tools/nacht-merger-welt.mjs:99 Parameter am Aufrufort entfernt gh (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
         "suche": "gh(args)",
         "ersetze": "gh()",
-        "zeile": 97
+        "zeile": 99
       }
     ],
     "tests": [
@@ -484,13 +484,13 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:97 Parameter am Aufrufort entfernt gh (1. von 1)",
+    "name": "tools/nacht-merger-welt.mjs:99 Parameter am Aufrufort entfernt gh (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
         "suche": "gh(args)",
         "ersetze": "gh()",
-        "zeile": 97
+        "zeile": 99
       }
     ],
     "tests": [
@@ -514,13 +514,13 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:98 Parameter am Aufrufort entfernt gh (1. von 1)",
+    "name": "tools/nacht-merger-welt.mjs:99 Parameter am Aufrufort entfernt gh (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
         "suche": "gh(args)",
         "ersetze": "gh()",
-        "zeile": 98
+        "zeile": 99
       }
     ],
     "tests": [

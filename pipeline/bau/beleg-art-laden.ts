@@ -5,14 +5,16 @@ import type { Release, Title } from '../../shared/types.ts'
 import { ausreisserAusArchiv, videoIdAusAdresse } from '../lib/adn-ausreisser.ts'
 import { beurteileAdnVerweis, ladeAdnArchiv } from '../lib/adn-sprachen.ts'
 import { ladeAdnStaffelzuordnung } from '../lib/adn-staffelzuordnung.ts'
-import { loadDubChecks } from '../lib/dub-confirmed.ts'
-import { kanalAdressenOhneBeleg } from '../lib/kanal-titel.ts'
+import { loadDubChecks, type DubCheck } from '../lib/dub-confirmed.ts'
+import { rohDeutsch } from '../lib/kanal-titel.ts'
 import { kanalWissen } from '../lib/kanal-wissen.ts'
 import { log, readJson, ROOT, warn } from '../lib/util.ts'
 import { leseZugeordnet } from '../lib/prime-meldung-riegel.ts'
+import { baueSeitenUrteil } from '../lib/prime-gelesene-seite.ts'
+import type { GtiBelegt } from '../lib/prime-gleiche-gti.ts'
 import { netflixOriginalMitSynchro } from '../lib/deutsch-belegt.ts'
 import { ladeRoh } from '../lib/anbieter-roh-datei.ts'
-import { anderswoQuelle, artikelQuelle, handQuelle, katalogQuelle, kennzeichneBelege, meldungQuelle, netflixMessungQuelle, rohStaffelDeutschAm, videoQuelle, youtubeAudioQuelle, type CrRohserie } from './beleg-art.ts'
+import { anderswoQuelle, artikelQuelle, handQuelle, katalogQuelle, kennzeichneBelege, meldungQuelle, netflixMessungQuelle, rohStaffelDeutschAm, videoQuelle, youtubeAudioQuelle, type CrRohserie, type SeitenMeldung } from './beleg-art.ts'
 import { urteilJaJeWeg } from './urteil-schliesst-luecken.ts'
 
 /** Der Abruftag, an dem die gespeicherte Rohantwort zur Crunchyroll-Serie eine deutsche Staffel führt; ohne lesbare Datei keiner. */
@@ -42,19 +44,28 @@ function adnFuehrtDeutsch(titel: ReadonlyMap<number, Title>): (url: string, titl
   }
 }
 
+/** Die gemeldeten Seiten mit Deutsch, nach denselben zwei Urteilen wie das Häkchen der Prime-Phase (`09-3-0-prime-meldungen.ts`). */
+function gemeldeteSeiten(checks: DubCheck[]): Set<string> {
+  const meldungen = leseZugeordnet<SeitenMeldung>()
+  const wissen = kanalWissen(checks)
+  return meldungQuelle(meldungen, {
+    deutsch: (url, m) => rohDeutsch(m.folgen, m.titleId, m.plattform === 'primevideo' ? { seite: m.seite, url } : null, wissen) === true,
+    gilt: baueSeitenUrteil(meldungen, wissen, readJson<GtiBelegt>('data/amazon-gti-belegt.json', {})),
+  })
+}
+
 /** Liest die Quelldateien und schreibt `dubBeleg` an die Wege (`beleg-art.ts`); läuft im Bau vor der Auslieferung, wenn `dub` feststeht. */
 export function kennzeichneBelegeAusDateien(titel: Title[], motnTon: ReadonlySet<string>, releases: readonly Release[]): number {
   const checks = loadDubChecks()
   const jeTitel = new Map(titel.map((t) => [t.id, t]))
   const netflixEigen = new Set(releases.filter((r) => jeTitel.has(r.titleId) && netflixOriginalMitSynchro(r, jeTitel.get(r.titleId)!)).map((r) => r.titleId))
-  const kanal = kanalAdressenOhneBeleg(kanalWissen(checks))
   const n = kennzeichneBelege(titel, {
     hand: handQuelle(checks),
     artikel: artikelQuelle(checks),
     katalog: katalogQuelle(readJson<{ serien?: never[] }>('data/crunchyroll-dub.json', {}).serien ?? [], rohSerieDeutschAm),
     video: videoQuelle(titel, readJson('data/crunchyroll-offene.json', {})),
     adn: adnFuehrtDeutsch(jeTitel),
-    meldung: meldungQuelle(leseZugeordnet(), (titleId, kern) => kanal.has(`${titleId}|${kern}`)),
+    meldung: gemeldeteSeiten(checks),
     youtube: youtubeAudioQuelle(readJson('data/youtube-befunde.json', {})),
     motnTon,
     netflixGemessen: netflixMessungQuelle(readJson('data/urteile.json', {}), ladeRoh().netflix ?? {}),

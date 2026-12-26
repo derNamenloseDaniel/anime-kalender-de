@@ -205,7 +205,7 @@ auto-10490-primevideo cf5d1634da
 auto-108553-joyn ec24c69722
 auto-109-disc 23f228b197
 auto-110547-disc 972afb9b15
-auto-112153-tv-toggo-plus da89aedc01
+auto-112153-tv-toggo-plus b1efdb8733
 auto-112609-disc 7e081be463
 auto-1132-disc efde7112fc
 auto-11433-primevideo 6433f8b1f9
@@ -247,7 +247,7 @@ auto-1638-primevideo 949f2b8240
 auto-164-disc 462705ef6b
 auto-16498-primevideo 9c0d32090f
 auto-165159-rtlplus-staffel-3 f8598df2a8
-auto-165159-tv-toggo-plus 635f812453
+auto-165159-tv-toggo-plus 898f7b0ba2
 auto-16592-primevideo db0e4176bf
 auto-166216-netflix 8b838a152a
 auto-166477-disc d56fde8b28

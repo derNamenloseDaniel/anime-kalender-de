@@ -435,6 +435,7 @@
         "claude-wache-urteil.yml",
         "delta-wache.yml",
         "fund-nachliefern.yml",
+        "ladezeiten.yml",
         "nacht-merger.yml",
         "pr-pruefer-nachtrag.yml",
         "pr-pruefer.yml",

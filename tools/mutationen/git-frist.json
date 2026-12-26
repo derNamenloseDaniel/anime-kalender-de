@@ -34,5 +34,7 @@
     "datei": "tools/check-workflows.mjs",
     "suche": "fehler += gitFrist.meldungen.length",
     "ersetze": ""
-  }
+  },
+  {"name":"app-token-sperre: Frist mit jedem Wert erlaubt","datei":"tools/app-token-sperre.mjs","suche":" && String(wert) === GIT_FRIST[name]","ersetze":""},
+  {"name":"app-token-sperre: Frist gesperrt","datei":"tools/app-token-sperre.mjs","suche":" && !istGitFrist(e)","ersetze":""}
 ]

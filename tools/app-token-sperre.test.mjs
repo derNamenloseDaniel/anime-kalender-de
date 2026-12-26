@@ -71,6 +71,8 @@ erwarte('fremde Token-Aktion mit private-key im Token-Job', (s) => {
 }, /bestand-bauen\.yml: nennt das App-Secret an jobs\.bauen\.steps\.\d+\.with\.private-key/)
 erwarte('BASH_ENV im Job', (s) => { job(s, ...URTEIL.slice(0, 2)).env.BASH_ENV = './x.sh' }, /Job urteilen holt ein App-Token; env nur.*gefunden: BASH_ENV/)
 erwarte('NODE_OPTIONS im Workflow', (s) => { s.workflows['claude-daten-merge.yml'].env = { NODE_OPTIONS: '--require x' } }, /claude-daten-merge\.yml: Job nachholen holt ein App-Token; env nur/)
+erwarte('git-Frist mit anderem Wert', (s) => { s.workflows['claude-daten-merge.yml'].env = { GIT_HTTP_LOW_SPEED_LIMIT: '1' } }, /claude-daten-merge\.yml: Job nachholen holt ein App-Token; env nur.*gefunden: GIT_HTTP_LOW_SPEED_LIMIT/)
+erwarteOk('git-Frist mit festem Wert im Job', (s) => { Object.assign(job(s, ...URTEIL.slice(0, 2)).env, { GIT_HTTP_LOW_SPEED_LIMIT: '1000', GIT_HTTP_LOW_SPEED_TIME: '60' }) })
 erwarte('defaults im Job', (s) => { job(s, ...MERGEN.slice(0, 2)).defaults = { run: { shell: 'node {0}' } } }, /Job nachholen holt ein App-Token.*defaults/)
 erwarte('defaults im Workflow', (s) => { s.workflows['claude-wache-urteil.yml'].defaults = { run: { shell: 'node {0}' } } }, /Job urteilen holt ein App-Token.*defaults/)
 erwarteOk('Checkout mit fetch-depth 0 (Versionszähler, 04.12.2026)', (s) => { job(s, 'delta-wache.yml', 'wache').steps.find((x) => x.with?.token === TOKEN).with['fetch-depth'] = 0 })

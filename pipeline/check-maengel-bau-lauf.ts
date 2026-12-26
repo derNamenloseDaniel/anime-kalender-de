@@ -2,7 +2,7 @@
  * Prozesstest der Bauphase `13-12-maengel.ts` gegen eine Kulisse (`AK_ROOT`, ein Git-Repo): Folgen-, Synopsen-, Termin-, Release- und Handlisten-Dateien werden
  * im echten Format gelesen, `data/maengel.json` entsteht, und die Fortschreibung geht von der **committeten** Vorfassung aus (`git show HEAD:`), nicht von der Datei im Arbeitsverzeichnis.
  */
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { spawnSync } from 'node:child_process'
@@ -255,7 +255,9 @@ const r9 = register()
 pruefe('Lauf 9: ungültiger Eintrag sperrt nichts (Titel 18 bleibt `offen`) und der Bau endet nicht', l9.status === 0 && tvArt(r9).offen === 1 && r9.zeilen.some((z) => z.art === 'tv-sichtung-ohne-folge' && z.t === 18 && z.status === 'offen'), tvArt(r9))
 pruefe('Lauf 9: der Fehler der Handliste steht als Warnung im Log (Datei, Art und Kennung)', new RegExp(`${QUELLE_GESPERRT_DATEI}: tv-sichtung-ohne-folge 18: .*beleg`).test(l9.stdout + l9.stderr) && /gibt-es-nicht: unbekannte Mangelart/.test(l9.stdout + l9.stderr), (l9.stdout + l9.stderr).slice(-400))
 gesperrt({ 19: sperre })
+rmSync(join(wurzel, 'public/data/cartoons.json'))
 const l10 = lauf()
+pruefe('Lauf 10: ohne Cartoon-Datei läuft der Bau weiter, ihre offenen Zeilen gelten als abwesend', l10.status === 0 && register().zeilen.filter((z) => z.t < 0).map((z) => z.status).sort().join() === 'abwesend,abwesend,behoben', l10.stderr.slice(-300))
 pruefe('Lauf 10: Eintrag für einen anderen Titel lässt Titel 18 `offen`', l10.status === 0 && register().zeilen.some((z) => z.art === 'tv-sichtung-ohne-folge' && z.t === 18 && z.status === 'offen'), tvArt(register()))
 
 if (verletzt) {

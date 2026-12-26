@@ -60,6 +60,7 @@ assert.equal(bannerFeld.fehlt(titel(1), mitStaffel0), 'Staffel 0 führt kein Sta
 assert.equal(bannerFeld.fehlt(titel(1), kontext), 'keine TMDB-Zuordnung')
 /* Handlung: Nur ein Satz zu genau diesem Titel füllt das Feld (der Langtext erscheint nirgends mehr). */
 const handlung = FELDER.find((f) => f.datei === 'handlung-de.md')
+assert.deepEqual([handlung.name, handlung.pflicht], ['Handlung (unser Satz)', true])
 const mitHandlung = (s) => handlung.fehlt(titel(1), { ...kontext, synopsen: { 1: s, 2: { satz: 'Satz' } } })
 assert.deepEqual([mitHandlung(undefined), mitHandlung({ de: 'Langer Text' }), mitHandlung({ satz: 'Satz', satzReihe: true }), mitHandlung({ satz: 'Satz' })], ['kein Satz', 'kein Satz', 'nur Satz zur Reihe', undefined])
 const geladen = { staffel0: ladeStaffel0() }

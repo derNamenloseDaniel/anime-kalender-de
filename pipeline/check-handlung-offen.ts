@@ -57,12 +57,12 @@ const vorrat = (offen: number[], startZahl = 3): Vorrat => ({ stand: '2026-12-26
 const basis = vorrat([1, 2, 3])
 gleich('Vorrat: gleich oder kürzer ist in Ordnung', [vorratFehler(basis, {}, basis), vorratFehler(vorrat([1, 3], 2), {}, basis), vorratFehler(vorrat([]), {}, null)], [[], [], []])
 gleich('Vorrat: neue Kennung, höherer Start, mehr als der Start, doppelt, auch in der Suchliste', [
-  vorratFehler(vorrat([1, 4, 5]), {}, basis), vorratFehler(vorrat([1], 4), {}, basis), vorratFehler(vorrat([1, 2, 3, 4]), {}, null), vorratFehler(vorrat([1, 2, 2]), {}, basis), vorratFehler(basis, { 2: gut }, basis),
-], [['Vorrat darf nur sinken, neu darin: 4, 5'], ['start 4 statt höchstens 3'], ['4 Kennungen im Vorrat statt höchstens 3'], ['Kennung doppelt im Vorrat'], ['im Vorrat und in der Suchliste: 2']])
+  vorratFehler(vorrat([1, 4, 5]), {}, basis), vorratFehler(vorrat([1], 4), {}, basis), vorratFehler(vorrat([1, 2, 3, 4]), {}, null), vorratFehler(vorrat([1, 2, 2]), {}, basis), vorratFehler(basis, { 2: gut, 3: gut }, basis),
+], [['Vorrat darf nur sinken, neu darin: 4, 5'], ['start 4 statt höchstens 3'], ['4 Kennungen im Vorrat statt höchstens 3'], ['Kennung doppelt im Vorrat'], ['im Vorrat und in der Suchliste: 2, 3']])
 const commit = `tree 0\nparent ${'a'.repeat(40)}\nparent ${'b'.repeat(40)}\n`
 const gitMit = (da: boolean) => (...args: string[]): string => {
   if (args[0] === 'cat-file') return args[1] === '-p' ? commit : ''
-  if (args[0] === 'ls-tree') return da ? `${VORRAT_DATEI}\n` : ''
+  if (args.join(' ') === `ls-tree --name-only ${'a'.repeat(40)} -- ${VORRAT_DATEI}`) return da ? `${VORRAT_DATEI}\n` : ''
   if (args[0] === 'show' && args[1] === `${'a'.repeat(40)}:${VORRAT_DATEI}`) return JSON.stringify(basis)
   throw new Error(`unerwarteter Aufruf: ${args.join(' ')}`)
 }

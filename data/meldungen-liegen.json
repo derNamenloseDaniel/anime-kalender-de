@@ -1453,64 +1453,27 @@
   "Seite B0C8WS43WW gehört schon einem anderen Titel: Zuordnung klären (Beleg wird nicht geschrieben)": [
    28855
   ],
-  "Seite B0CGLSLVD3 als Verweis an den Titel von Staffel 5 eintragen": [
-   28891
-  ],
-  "Seite B0CKFGTSL7 als Verweis an den Titel von Staffel 2 eintragen": [
-   28892
-  ],
-  "Seite B0CW4VP5C2 als Verweis an den Titel von Staffel 6 eintragen": [
-   28894
-  ],
-  "Seite B0DM749N92 als Verweis an den Titel von Staffel 7 eintragen": [
+  "nicht zugeordnet: Mascha und der Bär (Masha and the Bear)": [
+   28892,
+   28894,
    28895
   ],
-  "Seite 0RDS0F1BMUCILH0R9KXN0LM6J8 als Verweis an den Titel von Staffel 7 eintragen": [
-   28964
-  ],
-  "Seite B0DXDL5S3S als Verweis an den Titel von Staffel 3 eintragen": [
-   28965
-  ],
-  "Seite B0F9XQ39YS als Verweis an den Titel von Staffel 2 eintragen": [
-   28967
-  ],
-  "Seite B0FJGGPVRQ als Verweis an den Titel von Staffel 5 eintragen": [
-   28968
-  ],
-  "Seite B0F5Q2BZHT als Verweis an den Titel von Staffel 4 eintragen": [
-   28969
-  ],
-  "Seite B0F99FRGW3 als Verweis an den Titel von Staffel 6 eintragen": [
-   28970
-  ],
-  "Seite B0FLN3CBQB als Verweis an den Titel von Staffel 7 eintragen": [
-   28971
-  ],
-  "Seite B0FLQV6R2H als Verweis an den Titel von Staffel 8 eintragen": [
-   28972
-  ],
-  "Seite B0FM7Y1TRY als Verweis an den Titel von Staffel 9 eintragen": [
-   28973
-  ],
-  "Seite B0FLGZPFWM als Verweis an den Titel von Staffel 10 eintragen": [
-   28974
-  ],
-  "Seite B0DZFGCBQL als Verweis an den Titel von Staffel 11 eintragen": [
-   28975
-  ],
-  "Seite B0FLWZ3J6V als Verweis an den Titel von Staffel 12 eintragen": [
-   28976
-  ],
-  "Seite B0FLW5JQ6Y als Verweis an den Titel von Staffel 13 eintragen": [
-   28977
-  ],
-  "Seite B0FGDXFMNZ als Verweis an den Titel von Staffel 14 eintragen": [
-   28978
-  ],
-  "Seite B0FM4FT1TQ als Verweis an den Titel von Staffel 15 eintragen": [
-   28979
-  ],
-  "Seite B0GYNVDFJ2 als Verweis an den Titel von Staffel 16 eintragen": [
+  "nicht zugeordnet: SpongeBob Schwammkopf (SpongeBob SquarePants)": [
+   28964,
+   28965,
+   28967,
+   28968,
+   28969,
+   28970,
+   28971,
+   28972,
+   28973,
+   28974,
+   28975,
+   28976,
+   28977,
+   28978,
+   28979,
    28980
   ],
   "Seite B0GK4P5GGS als Verweis an den Titel von Staffel 3 eintragen": [
@@ -3737,6 +3700,13 @@
    "plattform": "primevideo",
    "grund": "„nicht verfügbar“ zu einer Adresse, die bei uns nirgends steht",
    "am": "2026-12-25"
+  },
+  {
+   "id": 28891,
+   "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.b3d9957a-e6b3-4e0d-aab6-109fca28729b",
+   "plattform": "primevideo",
+   "grund": "„nicht verfügbar“ zu einer Adresse, die bei uns nirgends steht",
+   "am": "2026-12-27"
   }
  ]
 }

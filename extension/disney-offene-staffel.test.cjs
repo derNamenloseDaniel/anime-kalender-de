@@ -138,7 +138,7 @@ async function main() {
       zeigePruefung: (text, o) => protokoll.zeilen.push({ text, klasse: o?.klasse }),
       signal: (art, d) => protokoll.signale.push({ art, ...d }),
       ergebnisse: [],
-      melden: () => {},
+      meldeEinmal: () => {},
     })
     vm.runInContext(`const zeigeUebersicht = () => {}\n${quelle.slice(von, bis)}\nthis.start = vielleichtPruefen`, ktx)
     await ktx.start()

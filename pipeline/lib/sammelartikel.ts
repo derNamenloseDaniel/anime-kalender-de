@@ -12,7 +12,7 @@
  *   Stream: Netflix
  *
  * ADN-Artikel führen dazu eine Kurzliste „Ab 08.10.: »86 EIGHTY-SIX« (Dub + Sub)". Weitergegeben
- * wird **nur, was deutschen Ton nennt** — ein OmU-Simulcast ist kein deutscher Termin, und
+ * wird **nur, was deutschen Ton nennt oder die Sprache offen lässt** — ein OmU-Simulcast ist kein deutscher Termin, und
  * „Deutsche Synchronisation noch nicht bestätigt" heißt genau das.
  */
 import type { Vorschlag } from './meldungen.ts'
@@ -38,6 +38,10 @@ export interface SammelEintrag {
   /** true, wenn `datum` nur der Meldetag („Ab sofort bei Netflix:“) oder der letzte Wochentag davor ist, kein genannter Starttag. */
   datumGeschaetzt?: boolean
   deutsch: boolean
+  /** „Sprache: unbekannt“: Die Quelle lässt den Ton offen, das ist kein „nur Untertitel“ (GROTESQQQUE, Netflix, 19.11.2026). Der Tag wird ein Termin mit offener Sprache. */
+  spracheOffen?: true
+  /** „Sprache: Japanisch (UT)“ oder Kopf „(OmU)“: ausdrücklich nur Untertitel (`lib/nur-untertitel-gemeldet.ts`). */
+  nurUntertitel?: true
   /** „Deutsch (Termin offen)“: deutsche Fassung zugesagt, `datum` ist aber nur der Start mit Untertiteln (`lib/deutsch-termin-offen.ts`). */
   terminOffen?: true
   /** „Hinweis: Rückkehr ins Programm“: Der Anbieter führte den Titel schon einmal. */
@@ -147,6 +151,10 @@ function liesKopf(zeilen: string[], i: number): Kopf | undefined {
 }
 
 const WOCHENTAG: Record<string, number> = { montag: 0, dienstag: 1, mittwoch: 2, donnerstag: 3, freitag: 4, samstag: 5, sonntag: 6 }
+/** „unbekannt“, „Noch nicht bekannt“ (Anime2You, 20 Zeilen vom 27.10. bis 25.12.2026). */
+const SPRACHE_UNBEKANNT = /^(?:noch )?(?:unbekannt|nicht bekannt|offen)(?!\p{L})/iu
+const NUR_UT = /\(UT\)|\bOmU\b/i
+
 const pad = (n: number | string): string => String(n).padStart(2, '0')
 
 /**
@@ -221,7 +229,10 @@ export function leseSammelartikel(text: string, veroeffentlicht: string): Sammel
       if (f[1] === 'Stream') e.stream = f[2]!.split(/,\s*/).filter((s) => !/noch nicht verfügbar/i.test(s))
     }
     /* Kopfzeile „… (OmU)“: neu ist nur die Untertitelfassung; „Sprache: Deutsch, …“ meint den schon vorhandenen Ton (Conan 1–150 und 151–235). */
-    if (/^\s*OmU\s*$/i.test(k.klammer ?? '')) e.deutsch = false
+    const nurOmu = /^\s*OmU\s*$/i.test(k.klammer ?? '')
+    if (nurOmu) e.deutsch = false
+    if (!nurOmu && SPRACHE_UNBEKANNT.test(feld.sprache ?? '')) e.spracheOffen = true
+    if (nurOmu || (!e.deutsch && NUR_UT.test(feld.sprache ?? ''))) e.nurUntertitel = true
     if (e.deutsch && deutschTerminOffen([k.klammer ?? '', feld.sprache ?? '', ...feld.hinweise].join('\n'))) e.terminOffen = true
     if (!e.datum) Object.assign(e, startOhneKopfTag(feld, abSofortListe, veroeffentlicht))
     const schluessel = `${e.titel}|${e.zusatz ?? ''}`
@@ -270,7 +281,7 @@ export type SammelVerwurf = 'kein deutscher Ton' | 'deutscher Termin offen' | 'k
 
 /** Warum ein Eintrag kein Vorschlag wird — oder `undefined`, wenn er einer wird. Eine Quelle für Übernahme und Protokoll. */
 export function sammelVerwurf(e: SammelEintrag, anbieterDesArtikels?: string): SammelVerwurf | undefined {
-  if (!e.deutsch) return 'kein deutscher Ton'
+  if (!e.deutsch && !e.spracheOffen) return 'kein deutscher Ton'
   if (e.terminOffen) return 'deutscher Termin offen'
   if (!e.datum) return 'kein Starttag'
   if (e.zusatz && UNKLARER_TEIL.test(e.zusatz) && !EINZELNER_PART.test(e.zusatz) && !folgenbereichDesEintrags(e)) return 'Staffel unklar'
@@ -315,7 +326,7 @@ export function zaehleSammelVerwurf(eintraege: SammelEintrag[], anbieterDesArtik
 }
 
 /**
- * Macht aus den deutschen Einträgen eines Sammelartikels Vorschläge für `releasesAus` — dieselbe
+ * Macht aus den Einträgen eines Sammelartikels mit deutschem Ton oder offener Sprache Vorschläge für `releasesAus` — dieselbe
  * Titel- und Staffelzuordnung wie bei einer Einzelmeldung („»Blue Box« – Staffel 2").
  */
 export function vorschlaegeAusSammelartikel(
@@ -335,7 +346,7 @@ export function vorschlaegeAusSammelartikel(
       category: 'streaming',
       platforms: sammelAnbieter(e, anbieterDesArtikels),
       dates: [{ iso: e.datum, context: 'Sammelartikel', ...(e.datumGeschaetzt ? { geschaetzt: true } : {}) }],
-      dub: 'zugesagt',
+      dub: e.deutsch ? 'zugesagt' : 'offen',
       ...(e.folgen ? { folgen: e.folgen } : {}),
       ...(e.erste ? { ersteFolgen: e.erste } : {}),
       ...(folgenbereichDesEintrags(e) ? { folgenBereich: folgenbereichDesEintrags(e) } : {}),

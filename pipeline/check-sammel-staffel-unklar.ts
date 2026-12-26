@@ -70,6 +70,12 @@ function funktionsFaelle(): void {
   pruefe('Ohne deutschen Ton bleibt die unklare Zeile draußen', !titelListe.some((t) => t.startsWith('Stumm')), titelListe)
   pruefe('Klare Zeilen (ohne Zusatz) stehen nicht auf dieser Liste', !titelListe.some((t) => t.startsWith('Klar')), titelListe)
   pruefe('Ein einzelnes „Part 2“ ist nicht unklar', staffelUnklarVerworfen([{ ...artikel, sammel: [zeile('Berserk', 'Part 2', true), zeile('Berserk', 'Teil 3', true)] } as unknown as Vorschlag]).length === 0)
+  const andererVerwurf = [{ ...zeile('Ohne Tag', undefined, true), datum: undefined }, zeile('Fremder Anbieter', undefined, true, ['ZDF-Mediathek'])]
+  pruefe('Kulisse: deutscher Ton, aber aus anderem Grund verworfen', andererVerwurf.map((z) => sammelVerwurf(z as never, 'disneyplus')).join() === 'kein Starttag,kein Anbieter', andererVerwurf.map((z) => sammelVerwurf(z as never, 'disneyplus')))
+  pruefe('Deutscher Ton, aber kein Starttag oder kein Anbieter: nicht auf dieser Liste', staffelUnklarVerworfen([{ ...artikel, sammel: andererVerwurf } as unknown as Vorschlag]).length === 0)
+  const spracheOffen = { ...zeile('Offen Zeta', 'Staffel 1 und 2', false), spracheOffen: true }
+  pruefe('Kulisse: Sprache unbekannt, Staffel unklar', sammelVerwurf(spracheOffen as never, 'disneyplus') === 'Staffel unklar', sammelVerwurf(spracheOffen as never, 'disneyplus'))
+  pruefe('Sprache unbekannt mit unklarer Staffel bleibt draußen: die Liste führt nur deutschen Ton', staffelUnklarVerworfen([{ ...artikel, sammel: [spracheOffen] } as unknown as Vorschlag]).length === 0)
   pruefe('Artikel ohne Sammelzeilen: leer', staffelUnklarVerworfen([{ ...artikel, sammel: undefined } as unknown as Vorschlag]).length === 0)
 }
 

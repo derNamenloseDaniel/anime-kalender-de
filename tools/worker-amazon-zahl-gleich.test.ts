@@ -126,8 +126,8 @@ function sandkasten(paket: Record<string, unknown>, antwort: 'stand' | 'fehler' 
     },
     holen: () => vm.runInContext('briefkastenHolen(true)', ctx) as Promise<void>,
     zahl: () => vm.runInContext('offeneZahl()', ctx) as number,
-    veraltet: () => (ctx.akPrimeListeVeraltet ? (ctx.akPrimeListeVeraltet(false, ctx.liste) as boolean) : false),
-    knopf: (offen: number, suchen: number) => (ctx.akPrimeKnopfText ? (ctx.akPrimeKnopfText(offen, suchen, ctx.akPrimeListeVeraltet(false, ctx.liste)) as string) : ''),
+    veraltet: () => (ctx.akPrimeListeVeraltet ? (ctx.akPrimeListeVeraltet(false, true) as boolean) : false),
+    knopf: (offen: number, suchen: number) => (ctx.akPrimeKnopfText ? (ctx.akPrimeKnopfText(offen, suchen, ctx.akPrimeListeVeraltet(false, true)) as string) : ''),
     liste: () => ctx.liste as Record<string, { titel: string; url: string }>,
   }
 }
@@ -143,8 +143,8 @@ const stand = { anbieter: [worker] }
 const kleines = sandkasten(paketVon([1, 2, 3, 4]), 'stand', stand)
 await kleines.holen()
 pruefe(kleines.zahl() === worker.titel, `verkleinertes Paket (4 Einträge): Knopfzahl ${kleines.zahl()} = Worker ${worker.titel}`)
-pruefe(kleines.veraltet(), 'Worker führt Ziele ohne Paket-Eintrag: Hinweis „Liste veraltet“')
-pruefe(kleines.knopf(kleines.zahl(), 2).endsWith('· Liste veraltet'), `Knopftext trägt den Hinweis: ${kleines.knopf(kleines.zahl(), 2)}`)
+pruefe(!kleines.veraltet(), 'Worker führt Ziele ohne Paket-Eintrag: kein Hinweis, sie laufen im Durchgang mit (Daniel, 26.12.2026)')
+pruefe(!kleines.knopf(kleines.zahl(), 2).includes('veraltet'), `Knopftext ohne Hinweis: ${kleines.knopf(kleines.zahl(), 2)}`)
 pruefe(kleines.liste()[asin(8)]?.titel === 'Titel 8' && kleines.liste()[asin(8)]?.url === url(8), 'fehlendes Ziel erscheint mit Titel und Adresse des Workers')
 pruefe(kleines.liste()[asin(1)]?.titel === 'Paket 1', 'Eintrag aus dem Paket behält seinen Namen')
 pruefe(!(suche(1) in kleines.liste()) && Object.keys(kleines.liste()).length === 8, 'Suchadressen werden keine Titel-Einträge (8 Einträge: Paket 4 + 4 vom Worker)')
@@ -172,12 +172,11 @@ pruefe(weniger.zahl() === 2, `Worker führt 2 Ziele, Paket 8: Knopf ${weniger.za
 
 /* 15.11.2026: Nach einem Neuladen stand „Prime-Liste veraltet — neu laden“ — ein Neuladen ändert nichts am Paket. */
 {
-  const veraltetLaut = (laut: boolean, liste: object, standBekannt?: boolean) => voll.ctx.akPrimeListeVeraltet(laut, liste, standBekannt) as boolean
-  const kein = {}
-  pruefe(veraltetLaut(true, kein, false), 'Stempel sagt veraltet, kein Worker-Stand: veraltet')
-  pruefe(!veraltetLaut(true, kein, true), 'Stempel sagt veraltet, aber der Worker-Stand ist da: nicht veraltet (die Liste folgt dem Worker)')
-  pruefe(veraltetLaut(false, { a: { ausStand: true } }, true), 'Worker-Ziel ohne Paket-Eintrag: weiter veraltet')
-  pruefe(!veraltetLaut(false, kein, true), 'weder Stempel noch Worker-Ziel: nicht veraltet')
+  const veraltetLaut = (laut: boolean, standBekannt?: boolean) => voll.ctx.akPrimeListeVeraltet(laut, standBekannt) as boolean
+  pruefe(veraltetLaut(true, false), 'Stempel sagt veraltet, kein Worker-Stand: veraltet')
+  pruefe(!veraltetLaut(true, true), 'Stempel sagt veraltet, aber der Worker-Stand ist da: nicht veraltet (die Liste folgt dem Worker)')
+  pruefe(!veraltetLaut(false, false), 'weder Stempel noch Worker-Stand: nicht veraltet')
+  pruefe(!veraltetLaut(false, true), 'kein Stempel, Worker-Stand da: nicht veraltet')
   const text = voll.ctx.akPrimeKnopfText(0, 0, true) as string
   pruefe(text === 'Prime-Liste veraltet — Erweiterung aktualisieren', `ohne Arbeit, veraltet: Text sagt, was zu tun ist: ${text}`)
   pruefe(voll.ctx.akPrimeKnopfText(0, 0, false) === 'Prime: alles geprüft', 'ohne Arbeit, aktuell: „alles geprüft“')

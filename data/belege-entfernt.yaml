@@ -20,6 +20,11 @@
   grund: 'Die Seite führt die 24 Folgen der ersten Staffel (20923), nicht Staffel 2 (Issue 8049 G)'
   entferntAm: '2026-12-24'
   wegEntfaellt: true
+- anilistId: 108972
+  url: https://www.crunchyroll.com/de/series/G63K4W296/space-dandy
+  grund: 'Die Serie führt nur die 26 Folgen von Space Dandy (20057) und Space Dandy 2 (20666) zu je 24 Minuten, nicht die drei Picture Dramas zu je 6 (gespeicherter Katalogabruf vom 21.12.2026, data/crunchyroll-raw/G63K4W296)'
+  entferntAm: '2026-12-26'
+  wegEntfaellt: true
 - anilistId: 97986
   url: https://www.amazon.de/gp/video/detail/B0CWLSM344
   grund: 'Amazon-Seite gehört Made in Abyss: Die Goldene Stadt der sengenden Sonne (114745), nicht der ersten Staffel (#2257)'

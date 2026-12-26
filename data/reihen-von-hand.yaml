@@ -67,6 +67,10 @@
 # Saint Seiya: Knights of the Zodiac Teil 1 (102427) kam am 27.11.2026 per `synchro-von-hand.yaml` in den Hauptbestand und stand ohne aniSearch-Kennung allein
 # (Teil 2, 114448, ist an die Reihe 1255 gebunden); beide teilen Netflix 80186926 und zählten als `adresse-mehrfach` (fremd). Eine aniSearch-Kennung für
 # Teil 1 (12698) wäre falsch: die Seite zählt 12 Folgen und öffnete `folgenzahl-widerspruch` ein zweites Mal.
+# Girls und Panzer Heartful Tank Disc (154147) verlor am 26.12.2026 die falsche aniSearch-Seite 9732 und damit die Reihe (N104).
+- ids: [14131, 154147]
+  grund: 'Girls und Panzer: Heartful Tank Disc – Fushou Akiyama Yukari no Sensha Kouza ist Bonus der Serie; AniList: PARENT 14131 (Abruf 26.12.2026)'
+
 - ids: [102427, 114448]
   grund: 'Saint Seiya: Knights of the Zodiac Teil 1 (Folgen 1–6) und Teil 2 (Folgen 7–12) sind eine Netflix-Serie (80186926); AniList: Teil 2 hat PREQUEL Teil 1'
 

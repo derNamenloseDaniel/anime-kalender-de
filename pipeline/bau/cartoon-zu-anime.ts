@@ -5,6 +5,9 @@ import { findeZwillinge, HERKUNFT_GEPRUEFT, ohneKandidat, tmdbJeAnimeAus, ZWILLI
 import { alsTitel, type CartoonEintrag } from '../lib/cartoons.ts'
 import { ohneTote, SERIE_VON_HAND } from '../lib/cartoon-aufnahme.ts'
 import { loadDubChecks, neinHandbelege, wegVerneint } from '../lib/dub-confirmed.ts'
+import { ladeGeteilteFilme } from '../lib/tmdb-eindeutig.ts'
+import { handVerweisSchluessel } from '../lib/verweise-von-hand.ts'
+import { fuelleWegAdressen } from './11-2-8-weg-adresse-aus-jw.ts'
 import { OUT } from './grundlagen.ts'
 
 /** Gedächtnis der umgezogenen Cartoons als `[Cartoon-Kennung, Anime-Kennung]` (bei `SERIE_VON_HAND` die Kennung des bleibenden Cartoons); es wächst nur, damit gemerkte Titel auch nach einem Abruf ohne den Cartoon umziehen. */
@@ -41,13 +44,28 @@ function meldeOhneKandidat(cartoons: Title[], anime: Title[], roh: Record<string
   }
 }
 
-/** Schreibt die Anbieter in die Titel-Dateien von `ausgabe` (nur die Prüfung nimmt einen anderen Ordner als `OUT`). */
-export function uebernehmeAnbieter(umzug: [number, number][], cartoons: Map<number, Title>, ausgabe = OUT): number {
+/** Füllt die leeren Adressen der neuen Wege; verneint ein Handbeleg genau die gefundene Seite, entfällt der Weg wieder. */
+function fuelleNeueWege(titel: Title[], neue: ReadonlyMap<number, StreamLink[]>, handNein: ReadonlySet<string>, quellen: AdressQuellen): void {
+  fuelleWegAdressen({ ...quellen, titles: new Map(titel.map((t) => [t.id, t])), nur: neue })
+  for (const t of titel) {
+    const wege = neue.get(t.id)
+    if (wege) t.streams = t.streams.filter((s) => !wege.includes(s) || !wegVerneint(handNein, t.id, s.platform, s.url))
+  }
+}
+
+/** Womit `fuelleWegAdressen` die leeren Adressen der neuen Wege füllt. */
+export type AdressQuellen = Omit<Parameters<typeof fuelleWegAdressen>[0], 'titles' | 'nur'>
+
+/**
+ * Schreibt die Anbieter in die Titel-Dateien von `ausgabe` (nur die Prüfung nimmt einen anderen Ordner als `OUT`). TMDB nennt nur den Dienst: Die Wege kommen nach
+ * `11-2-8` dazu und standen ohne Ziel da (26.12.2026: My Daemon, Miraculous). Mit `quellen` nehmen sie hier die Seite, die JustWatch für den Anime nennt.
+ */
+export function uebernehmeAnbieter(umzug: [number, number][], cartoons: Map<number, Title>, ausgabe: string, quellen?: AdressQuellen): number {
   const handNein = neinHandbelege(loadDubChecks())
   const ergaenzt = new Set<number>()
   for (const datei of ANIME_DATEIEN) {
     const titel = readJson<Title[]>(`${ausgabe}/${datei}`, [])
-    let geaendert = false
+    const neue = new Map<number, StreamLink[]>()
     for (const [cartoonId, animeId] of umzug) {
       const cartoon = cartoons.get(cartoonId)
       const anime = titel.find((t) => t.id === animeId)
@@ -56,9 +74,10 @@ export function uebernehmeAnbieter(umzug: [number, number][], cartoons: Map<numb
       if (!neu.length) continue
       anime.streams = [...(anime.streams ?? []), ...neu]
       ergaenzt.add(animeId)
-      geaendert = true
+      neue.set(animeId, [...(neue.get(animeId) ?? []), ...neu])
     }
-    if (geaendert) writeJson(`${ausgabe}/${datei}`, titel)
+    if (quellen) fuelleNeueWege(titel, neue, handNein, quellen)
+    if (neue.size) writeJson(`${ausgabe}/${datei}`, titel)
   }
   return ergaenzt.size
 }
@@ -70,12 +89,13 @@ export function uebernehmeAnbieter(umzug: [number, number][], cartoons: Map<numb
  * Cartoon ersetzen: Ein Vorfilter verschiebt, er löscht nicht. Die Kennung des Cartoons wandert nach `UMZUG_DATEI`; `ausgabe-kennung.ts`
  * macht daraus Einträge in `ak-umleitung.json`. Seine Anbieter gehen nicht verloren (Projektziel 4): `uebernehmeAnbieter`.
  */
-export function ordneCartoonsZuAnime(): void {
+export function ordneCartoonsZuAnime(istTot: AdressQuellen['istTot']): void {
   const cartoons = readJson<Title[]>(`${OUT}/cartoons.json`, [])
   if (!cartoons.length) return
   const anime = [...readJson<Title[]>(`${OUT}/titles.json`, []), ...readJson<Title[]>(`${OUT}/ohne-synchro.json`, [])]
   const bisher = readJson<[number, number][]>(UMZUG_DATEI, [])
-  const { zwillinge, unsicher } = findeZwillinge(cartoons, anime, tmdbJeAnimeAus(mitHandvorrang(readJson('data/tmdb-titles.json', {}))), new Map(bisher))
+  const tmdbTitel = mitHandvorrang(readJson('data/tmdb-titles.json', {}))
+  const { zwillinge, unsicher } = findeZwillinge(cartoons, anime, tmdbJeAnimeAus(tmdbTitel), new Map(bisher))
   for (const u of unsicher) {
     if (!(u.cartoonId in ZWILLING_AUSNAHMEN)) warn(`Cartoon ${u.cartoonId} hat Anime-Kandidaten ${u.kandidaten.join(', ')}, aber ${u.grund} — in ZWILLING_AUSNAHMEN begründen`)
   }
@@ -95,6 +115,6 @@ export function ordneCartoonsZuAnime(): void {
   const roh = ohneTote(rohAlle)
   const quellen = new Map<number, Title>(Object.values(roh).map((e) => [e.id, alsTitel(e)]))
   for (const c of cartoons) quellen.set(c.id, c)
-  const mitAnbieter = uebernehmeAnbieter(umzug, quellen)
+  const mitAnbieter = uebernehmeAnbieter(umzug, quellen, OUT, { jw: readJson('data/justwatch-audio.json', {}), tmdbMehrdeutig: ladeGeteilteFilme(tmdbTitel), istTot, handVerweise: handVerweisSchluessel() })
   if (weg.size) log(`${weg.size} Cartoons sind auch Anime und stehen dort: ${zwillinge.map((z) => `${z.cartoonId}→${z.zwilling}`).join(', ')}; ${mitAnbieter} Anime-Titel bekamen Anbieter des Cartoons dazu`)
 }

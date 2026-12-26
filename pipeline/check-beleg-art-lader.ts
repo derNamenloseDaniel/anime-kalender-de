@@ -28,6 +28,7 @@ schreibe('dub-confirmed.yaml', [
   { anilistId: 1, platform: 'netflix', dub: true, checkedAt: '2026-11-12' },
   { anilistId: 9, platform: 'primevideo', url: 'https://www.amazon.de/dp/B0GGGGGGGG', dub: true, checkedAt: '2026-09-28', note: 'ACHTUNG: Kanal-Titel' },
   { anilistId: 12, platform: 'primevideo', url: 'https://www.amazon.de/dp/B0EEEEEEEE', dub: true, checkedAt: '2026-09-28' },
+  { anilistId: 19, platform: 'primevideo', url: 'https://www.amazon.de/dp/B0KANALALT', dub: true, checkedAt: '2026-09-28', note: 'ACHTUNG: Kanal-Titel' },
   { anilistId: 18, platform: 'primevideo', url: 'https://www.amazon.de/dp/B0KANALSEI', dub: true, checkedAt: '2026-09-28', note: 'ACHTUNG: Kanal-Titel' },
   { anilistId: 15, platform: 'rtlplus', dub: true, nurArtikel: true, checkedAt: '2026-12-15' },
 ])
@@ -50,19 +51,21 @@ const yt = (id: string) => `https://www.youtube.com/watch?v=${id}`
 schreibe('youtube-befunde.json', { [yt('deutschA')]: { audioDeutsch: true }, [yt('deutschB')]: { audioDeutsch: true }, [yt('japanisch')]: { audioDeutsch: false }, [yt('trailer')]: { audioDeutsch: true, kategorie: 'Trailers' }, [yt('fremd')]: { audioDeutsch: true, andereFassung: true } })
 schreibe('adn-staffelzuordnung.yaml', { '900001': 1, '900002': 2 })
 const dp = (asin: string) => `https://www.amazon.de/dp/${asin}`
-const lesung = (titleId: number, seite: string, asin: string, sprachen: string[]) => ({ titleId, plattform: 'primevideo', seite, asin, folgen: [{ unsere: 1, sprachen }] })
+const lesung = (titleId: number, seite: string | null, asin: string, sprachen: string[]) => ({ titleId, plattform: 'primevideo', seite, asin, folgen: [{ unsere: 1, sprachen }] })
 schreibe('amazon-gti-belegt.json', Object.fromEntries(['b0ausgabe1', 'b0ausgabe2'].map((a) => [`amazon:${a}`, 'amzn1.dv.gti.00000001-0000-0000-0000-000000000000'])))
 schreibe('prime-zugeordnet.json', {
   [PRIME_OFFEN]: { titleId: 2, plattform: 'primevideo', asin: 'B0AAAAAAAA', folgen: [{ unsere: 1, sprachen: ['Deutsch'] }] },
   'https://www.amazon.de/dp/B0HHHHHHHH#1': { titleId: 9, plattform: 'primevideo', seite: 'B0GGGGGGGG', asin: null, folgen: [{ unsere: 1, sprachen: ['Deutsch'] }] },
   [PRIME_GESPERRT]: { titleId: 3, plattform: 'primevideo', asin: 'B0CCCCCCCC', folgen: [{ unsere: 1, sprachen: ['Deutsch'] }] },
   /* 16: unter der aufgerufenen Seite wurden sie selbst (ohne Deutsch) und eine andere Staffel (mit Deutsch) gelesen. 17: dieselbe Lage, aber gleiche gti.
-     18: Kanal-Seite ohne zweite Quelle, gemeldet von einer gti-Adresse. */
+     18: Kanal-Seite ohne zweite Quelle, gemeldet von einer gti-Adresse. 19: Kanal-Seite, die Meldung nennt keine gelesene Seite. 20: umgeleitete Adresse. */
   [`${dp('B0STAFFEL1')}#0`]: lesung(16, 'B0STAFFEL1', 'B0FOLGE101', ['日本語']),
   [`${dp('B0STAFFEL1')}#1`]: lesung(16, 'B0STAFFEL2', 'B0FOLGE201', ['Deutsch']),
   [`${dp('B0AUSGABE1')}#0`]: lesung(17, 'B0AUSGABE1', 'B0FOLGE301', ['日本語']),
   [`${dp('B0AUSGABE1')}#1`]: lesung(17, 'B0AUSGABE2', 'B0FOLGE401', ['Deutsch']),
   'https://watch.amazon.de/detail?gti=amzn1.dv.gti.00000009-0000-0000-0000-000000000000#0': lesung(18, 'B0KANALSEI', 'B0FOLGE501', ['Deutsch']),
+  [dp('B0KANALALT')]: lesung(19, null, 'B0FOLGE601', ['Deutsch']),
+  [dp('B0UMLEITUN')]: lesung(20, 'B0ZIELSEIT', 'B0FOLGE701', ['Deutsch']),
 })
 schreibe('belege-entfernt.yaml', [{ anilistId: 3, url: PRIME_GESPERRT }])
 schreibe('urteile.json', { '10|netflix|1': { urteil: 'deutsch', art: 'gemessen' }, '14|primevideo|1': { urteil: 'deutsch', art: 'gemessen' } })
@@ -90,7 +93,7 @@ const titel = [
   { id: 13, deErstausgabe: { synchro: true }, streams: [weg({ platform: 'netflix', url: 'https://www.netflix.com/title/13' })] },
   { id: 14, streams: [weg({ platform: 'primevideo', url: 'https://www.amazon.de/dp/B0FFFFFFFF' })] },
   { id: 15, streams: [weg({ platform: 'rtlplus', url: 'https://plus.rtl.de/heidi-p_1' })] },
-  ...[[16, 'B0STAFFEL1', 'B0STAFFEL2', 'B0FOLGE201'], [17, 'B0AUSGABE1'], [18, 'B0FOLGE501', 'B0KANALSEI']].map(([id, ...asins]) => ({ id, streams: asins.map((a) => weg({ platform: 'primevideo', url: dp(String(a)) })) })),
+  ...[[16, 'B0STAFFEL1', 'B0STAFFEL2', 'B0FOLGE201'], [17, 'B0AUSGABE1'], [18, 'B0FOLGE501', 'B0KANALSEI'], [19, 'B0KANALALT', 'B0FOLGE601'], [20, 'B0UMLEITUN']].map(([id, ...asins]) => ({ id, streams: asins.map((a) => weg({ platform: 'primevideo', url: dp(String(a)) })) })),
   ...([
     [900010, 'TV', `${ADN}/801?s=1`],
     [900011, 'MOVIE', `${ADN}/801?s=1`],
@@ -132,6 +135,8 @@ const primeBelege = (id: number) => titel.find((t) => t.id === id)!.streams.map(
 pruefe('aufgerufene Seite, unter der das Deutsch von einer anderen Staffel stammt: nicht „gemeldet“; gelesene Seite und ihre erste Folge schon', JSON.stringify(primeBelege(16)) === JSON.stringify([undefined, 'meldung', 'meldung']), primeBelege(16))
 pruefe('aufgerufene und gelesene Seite sind dieselbe Ausgabe (gti aus amazon-gti-belegt): meldung', primeBelege(17)[0] === 'meldung', primeBelege(17))
 pruefe('erste Folge einer Kanal-Seite ohne zweite Quelle: nicht „gemeldet“', primeBelege(18).every((b) => b !== 'meldung'), primeBelege(18))
+pruefe('Kanal-Adresse, die Meldung nennt keine gelesene Seite: nicht „gemeldet“', primeBelege(19).every((b) => b !== 'meldung'), primeBelege(19))
+pruefe('umgeleitete Adresse, unter der immer dieselbe Seite gelesen wurde: meldung', primeBelege(20)[0] === 'meldung', primeBelege(20))
 pruefe('Prime-Kanal ohne zweite Quelle: weder Hand noch Meldung', beleg(7) === undefined, beleg(7))
 pruefe('Netflix-Staffelliste mit gemessenem Urteil (urteile, anbieter-roh): meldung', beleg(8) === 'meldung', beleg(8))
 pruefe('Netflix-Eigenproduktion aus den Terminen: netflix-eigen', beleg(9) === 'netflix-eigen', beleg(9))
@@ -139,7 +144,7 @@ pruefe('Ja an anderer Prime-Seite aus der Handdatei: anderswo', beleg(10) === 'a
 pruefe('Netflix-Termin ohne Eigenproduktion: kein Kennzeichen', beleg(11) === undefined, beleg(11))
 pruefe('Ja allein aus dem Urteil aus Stufe 3: anderswo', beleg(12) === 'anderswo', beleg(12))
 pruefe('Zeile mit nurArtikel aus der Handdatei: artikel@Datum', beleg(13) === 'artikel@2026-12-15', beleg(13))
-pruefe('der Lader zählt die Wege mit Beleg, Kennzeichen zählen nicht', n === 18, n)
+pruefe('der Lader zählt die Wege mit Beleg, Kennzeichen zählen nicht', n === 19, n)
 
 const { beurteileAdnVerweis, ladeAdnArchiv } = await import('./lib/adn-sprachen.ts')
 const archiv = ladeAdnArchiv()

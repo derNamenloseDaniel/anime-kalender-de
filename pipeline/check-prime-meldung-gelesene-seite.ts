@@ -147,6 +147,7 @@ const phasenFaelle = [
   { id: 900721, name: 'ein Bezugsweg auf eine andere Seite stört nicht', meldungen: [[suche('andere'), 'B0EIGENESE', [1, 2]]], bezugsweg: 'B0ANDEREBE', erwartet: ['B0EIGENESE:de'] },
   { id: 900718, name: 'die erste Folge ist gesperrt: die Seite legt keinen zusätzlichen Weg an', vorher: ['B0SCHONDAB'], folge: 'B0FOLGE718', meldungen: [[suche('zu'), 'B0NEUESEIT', [1, 2]]], belege: [{ url: 'B0FOLGE718', dub: false }], erwartet: ['B0SCHONDAB:-'] },
   { id: 900722, name: 'Meldung ohne erste Folge legt weiter keinen Weg an', meldungen: [[suche('ohne'), 'B0OHNEFOLG', [1, 2]]], folge: null, erwartet: [] },
+  { id: 900723, name: 'die Seite trägt nur einen Handbeleg dieses Titels: der Weg zeigt auf sie', meldungen: [[suche('eigen'), 'B0EIGENHAN', [1, 2]]], belege: [{ url: 'B0EIGENHAN' }], erwartet: ['B0EIGENHAN:de'] },
   { id: 900719, name: 'aufgerufene Titelseite: es bleibt die aufgerufene Adresse', meldungen: [[dp('B0AUFGERUF'), 'B0GELESENN', [1, 2]]], erwartet: ['B0AUFGERUF:de'] },
   { id: 900706, name: 'Suche ohne gelesene Seite (Altbestand): wie bisher', meldungen: [[suche('zwei'), undefined, [1, 2]]], erwartet: ['B0FOLGE001:de'] },
   { id: 900707, name: 'zwei andere Staffeln unter einer Adresse: kein Häkchen', meldungen: [[gp('B0MEHRFACC'), 'B0TEILEINS', [1, 2]], [gp('B0MEHRFACC'), 'B0TEILZWEI', [3, 4]]], erwartet: ['B0MEHRFACC:-'] },

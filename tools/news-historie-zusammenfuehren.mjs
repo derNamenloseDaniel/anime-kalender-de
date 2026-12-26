@@ -15,7 +15,7 @@ const gleich = (a, b) => JSON.stringify(a) === JSON.stringify(b)
 const istObjekt = (v) => v !== null && typeof v === 'object' && !Array.isArray(v)
 
 /** Drei Werte -> Ergebnis; undefined heißt „fehlt“. Wirft bei Widerspruch. */
-function mische(basis, pr, haupt, pfad) {
+export function mische(basis, pr, haupt, pfad) {
   if (gleich(pr, basis)) return haupt
   if (gleich(haupt, basis) || gleich(haupt, pr)) return pr
   if (istObjekt(pr) && istObjekt(haupt)) {

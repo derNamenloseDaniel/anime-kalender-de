@@ -26,6 +26,7 @@ Teile von `docs/wissen/datensatz.md` in der Reihenfolge der Quelle (ungefähr al
 - [„Auf Deutsch seit“: kein Disc-Tag, wenn die deutsche Fassung vorher lief (25.12.2026, Kaiju No. 8)](auf-deutsch-seit-nicht-aus-spaeterer-disc-25-12-2026.md)
 - [Netflix-Meldung ohne Staffel: kein Raten, geerbte Liste belegt nichts (25.12.2026)](netflix-meldung-ohne-staffel-25-12-2026.md)
 - [Vertont gemeldet, Start steht aus: ein Titel, keine zweite Zeile (25.12.2026, Titel 213131)](vertont-vor-dem-start-25-12-2026.md)
+- [Westliche Animationsfilme: eigener Bestand (25.12.2026)](animationsfilme-entwurf-25-12-2026.md)
 - [Anime ab 18: nur Hentai bleibt draußen, Bilder erst nach Ansehen (25.12.2026)](anime-ab-18-nur-hentai-bleibt-draussen-25-12-2026.md)
 - [Alte Adressen, die weiterleiten, und der Wächter über tote Links (25.12.2026)](alte-adressen-leiten-weiter-25-12-2026.md)
 - [Titel an der falschen aniSearch-Seite (25.12.2026, Sekiro: No Defeat)](titel-an-der-falschen-anisearch-seite-25-12-2026.md)

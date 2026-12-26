@@ -99,6 +99,7 @@ export const FRISTEN = {
   trailer: 4,
   /* Täglich geholt, also Taktung plus zwei Tage Luft. */
   cartoons: 4,
+  animationsfilme: 4,
   /* Täglich im ADN-Lauf geholt (die Datei merkt sich den Tag) — zwei Tage Luft. */
   'adn-news': 4,
   // Wöchentlich. Ein Fenster von zwölf Monaten enthält in ruhigen Wochen

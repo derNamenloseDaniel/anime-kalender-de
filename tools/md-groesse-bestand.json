@@ -10,19 +10,15 @@
       "grund": "Bestand 16.12.2026; wird aufgeteilt zu Einstiegsdatei plus Teilen ≤ 5 KB (Folgeauftrag, ein PR je Datei, häufig geladene zuerst)"
     },
     ".claude/skills/farbdesign/SKILL.md": {
-      "bytes": 5625,
+      "bytes": 5471,
       "grund": "Bestand 16.12.2026; wird aufgeteilt zu Einstiegsdatei plus Teilen ≤ 5 KB (Folgeauftrag, ein PR je Datei, häufig geladene zuerst)"
     },
     ".claude/skills/hintergrundprozesse/SKILL.md": {
-      "bytes": 17504,
-      "grund": "Bestand 16.12.2026; wird aufgeteilt zu Einstiegsdatei plus Teilen ≤ 5 KB (Folgeauftrag, ein PR je Datei, häufig geladene zuerst)"
-    },
-    ".claude/skills/netzwerkverkehr-statt-scraping/SKILL.md": {
-      "bytes": 17171,
+      "bytes": 17403,
       "grund": "Bestand 16.12.2026; wird aufgeteilt zu Einstiegsdatei plus Teilen ≤ 5 KB (Folgeauftrag, ein PR je Datei, häufig geladene zuerst)"
     },
     ".claude/skills/performance-zuerst/SKILL.md": {
-      "bytes": 6377,
+      "bytes": 6255,
       "grund": "Neu in zug (PR performance-zuerst) vor der Einbindung dieser Prüfung in die Kette; Stand 16.12.2026, wird aufgeteilt (Folgeauftrag)"
     },
     ".claude/skills/pruef-technik/bauer-daten.md": {
@@ -38,11 +34,11 @@
       "grund": "Bestand 16.12.2026; wird aufgeteilt zu Einstiegsdatei plus Teilen ≤ 5 KB (Folgeauftrag, ein PR je Datei, häufig geladene zuerst)"
     },
     ".claude/skills/stille-ausfaelle-verhindern/SKILL.md": {
-      "bytes": 6544,
+      "bytes": 6436,
       "grund": "Bestand 16.12.2026; wird aufgeteilt zu Einstiegsdatei plus Teilen ≤ 5 KB (Folgeauftrag, ein PR je Datei, häufig geladene zuerst)"
     },
     ".claude/skills/web-best-practice/SKILL.md": {
-      "bytes": 5240,
+      "bytes": 5139,
       "grund": "Bestand 16.12.2026; wird aufgeteilt zu Einstiegsdatei plus Teilen ≤ 5 KB (Folgeauftrag, ein PR je Datei, häufig geladene zuerst)"
     },
     "ARCHITEKTUR.md": {

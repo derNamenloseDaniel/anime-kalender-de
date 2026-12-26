@@ -1,6 +1,6 @@
 /** Tests für tools/diff-mutanten.mjs: Mutanten aus dem Diff, Läuferformat, Überlebende. */
 import { execFileSync, spawnSync } from 'node:child_process'
-import { copyFileSync, mkdirSync, mkdtempSync, rmdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { copyFileSync, mkdirSync, mkdtempSync, rmdirSync, rmSync, symlinkSync, unlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -228,7 +228,8 @@ try {
   const git = (...a) => execFileSync('git', a, { cwd: wurzel, stdio: 'pipe', encoding: 'utf8', timeout: 120_000 })
   mkdirSync(join(wurzel, 'tools'))
   for (const d of ['diff-mutanten.mjs', 'diff-mutanten-klassen.mjs', 'diff-mutanten-coverage.mjs', 'diff-mutanten-start.cjs', 'mutationslaeufer.mjs', 'mutationslaeufer-rest.mjs', 'flags-pruefen.mjs']) copyFileSync(join(fileURLToPath(new URL('.', import.meta.url)), d), join(wurzel, 'tools', d))
-  symlinkSync(join(fileURLToPath(new URL('..', import.meta.url)), 'node_modules'), join(wurzel, 'node_modules'))
+  symlinkSync(join(fileURLToPath(new URL('..', import.meta.url)), 'node_modules'), join(wurzel, 'node_modules'), 'junction')
+  writeFileSync(join(wurzel, '.gitignore'), 'node_modules\n') // Git folgt einer Windows-Verknüpfung und nähme sonst alles auf
   writeFileSync(join(wurzel, 'tools/lib.mjs'), 'export const f = (a, b) => a\n')
   writeFileSync(join(wurzel, 'tools/lib.test.mjs'), "import { f } from './lib.mjs'\nif (f(1, 2) !== 1) process.exit(1)\n")
   git('init', '-q', '-b', 'main')
@@ -363,7 +364,9 @@ try {
   const ERSATZ_KOPF = "export { laufTest } from './mutationslaeufer-echt.mjs'\nif (process.argv[1].endsWith('mutationslaeufer.mjs')) {\n"
   writeFileSync(join(wurzel, 'tools/mutationslaeufer.mjs'), `${ERSATZ_KOPF}process.kill(process.pid, 'SIGKILL')\n}\n`)
   const tot = spawnSync(process.execPath, ['tools/diff-mutanten.mjs'], { cwd: wurzel, encoding: 'utf8', timeout: 120_000 })
-  pruefe('Läufer durch Signal beendet: Exit 2, Signal in der Fehlzeile, keine Bilanzzeile', tot.status === 2 && tot.stderr.includes('Läufer ohne Ergebnis (Exit SIGKILL)') && !tot.stdout.includes('überlebt'))
+  // Windows kennt keine Signale: Der Prozess endet mit 1, nicht zu unterscheiden von „Mutant überlebt“. Die CI (Linux) prüft den Fall.
+  if (process.platform === 'win32') console.log('  – Läufer durch Signal beendet: unter Windows nicht prüfbar')
+  else pruefe('Läufer durch Signal beendet: Exit 2, Signal in der Fehlzeile, keine Bilanzzeile', tot.status === 2 && tot.stderr.includes('Läufer ohne Ergebnis (Exit SIGKILL)') && !tot.stdout.includes('überlebt'))
   git('checkout', '--', 'tools/mutationslaeufer.mjs')
   // Läufer meldet unbrauchbare Mutanten (Ersatz-Läufer): eigene Zeile und Zahl in der Schlusszeile, nie als „gefangen“ gezählt
   writeFileSync(join(wurzel, 'tools/mutationslaeufer.mjs'), `${ERSATZ_KOPF}console.log(${JSON.stringify(LAEUFER)})\n}\n`)
@@ -373,6 +376,7 @@ try {
   git('checkout', '--', 'tools/mutationslaeufer.mjs')
   pruefe('Quelldatei nach dem Lauf unverändert (keine .mutlauf-orig)', git('status', '--short').trim() === '?? node_modules' || git('status', '--short').trim() === '')
 } finally {
+  unlinkSync(join(wurzel, 'node_modules')) // erst die Verknüpfung lösen, nie ins node_modules des Repos greifen
   rmSync(wurzel, { recursive: true, force: true })
 }
 

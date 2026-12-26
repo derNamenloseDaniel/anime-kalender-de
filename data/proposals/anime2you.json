@@ -1,11 +1,11 @@
 {
-  "scrapedAt": "2026-12-26T15:02:55.828Z",
+  "scrapedAt": "2026-12-26T17:13:21.995Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 8,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
-    "schon in einem Rubrik-Feed gelesen": 7,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 13,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 14,
+    "schon in einem Rubrik-Feed gelesen": 6,
     "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 2,
     "Sprachhinweis älter als 45 Tage": 5
   },
@@ -48,6 +48,24 @@
         }
       ],
       "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Netflix kündigt zwei Anime-Abgänge für nächsten Monat an",
+      "articleUrl": "https://www.anime2you.de/news/1089694/netflix-entfernt-kinos-journey-und-mehr/",
+      "publishedAt": "2026-12-26",
+      "category": "streaming",
+      "platforms": [
+        "netflix",
+        "kino"
+      ],
+      "dates": [
+        {
+          "iso": "2027-01-14",
+          "context": "enteuerserie »Kino’s Journey« aus dem Jahr 2003, die nur noch bis zum 14. Januar 2027 im japanischen Originalton mit deutschen Untertiteln z"
+        }
+      ],
+      "dub": "nein",
       "alreadyCurated": false
     },
     {

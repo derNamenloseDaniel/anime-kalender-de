@@ -11,11 +11,12 @@
  * Rangordnung zu (seit 11.10.2026 an); `vertrauen`/`ausblenden` blenden später Wege aus,
  * deren Angabe aus einer als vertrauenswürdig geprüften Quelle stammt. `PRUEFLISTE_ERWEITERT=1` bzw. `=0` schaltet
  * für eine Messung zu, ohne die Datei zu ändern. Wege der Cartoon-Stichprobe (`cartoon-jw-stichprobe.mjs`) tragen die
- * Quelle `cartoon-jw-stichprobe` und stehen bei `erweitert` vor allen anderen.
+ * Quelle `cartoon-jw-stichprobe` und stehen bei `erweitert` vor allen anderen, ebenso gestartete Termine mit offener Sprache.
  */
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { ladeNeinFaelle } from '../pipeline/lib/nein-wiedervorlage-lesen.ts'
+import { faelligeTermine } from '../pipeline/lib/faellige-termine.ts'
 import { todayIso } from '../shared/time.ts'
 import { istErweitert } from './pruef-schaltung.mjs'
 
@@ -33,6 +34,20 @@ function ladeStichprobe(wurzel) {
     return new Set()
   }
 }
+
+/** Wege, deren Termin vor höchstens 14 Tagen mit offener Sprache gestartet ist, als `Kennung|Anbieter`: Ob es Deutsch gibt, steht erst jetzt fest (GROTESQQQUE, 24.12.2026). */
+export const offenGestartet = (events, heute = todayIso()) => new Set(faelligeTermine(events, heute).filter((e) => e.sprache === 'offen').map((e) => `${e.titleId}|${e.platform}`))
+
+function ladeOffenGestartet(wurzel) {
+  try {
+    return offenGestartet(JSON.parse(readFileSync(resolve(wurzel, 'public/data/events.json'), 'utf8')))
+  } catch {
+    return new Set()
+  }
+}
+
+/** Steht dieser Weg vor allen anderen? */
+const zuerst = (t, plattform, r = regeln()) => inStichprobe(t, plattform, r) || Boolean(r.offenGestartet?.has(`${t.id}|${plattform}`))
 
 /** Gehört dieser Cartoon-Weg zur Stichprobe? Nur bei `erweitert` (sonst ist die Menge leer). */
 export const inStichprobe = (t, plattform, r = regeln()) => Boolean(t.cartoon && r.stichprobe?.has(`${t.id}|${plattform}`))
@@ -52,6 +67,7 @@ export function regeln(wurzel = WURZEL) {
     vertrauen: datei.vertrauen ?? {},
     ausblenden: datei.ausblenden ?? [],
     stichprobe: erweitert ? ladeStichprobe(wurzel) : new Set(),
+    offenGestartet: erweitert ? ladeOffenGestartet(wurzel) : new Set(),
   }
   zwischen.set(wurzel, ergebnis)
   return ergebnis
@@ -136,7 +152,7 @@ export const ausgeblendet = (t, plattform, weg = {}, r = regeln()) => r.erweiter
 /**
  * Der Rang eines Titels: Hauptbestand vor Cartoons, darin laufende und aktuelle zuerst, dann neuere vor älteren.
  * Ohne bekanntes Ende gilt ein Hauptbestandstitel als laufend, ein Cartoon als aktuell ab dem Vorjahr.
- * `vorn` (Weg der JustWatch-Stichprobe) steht vor allem anderen, damit Daniel die 100 zuerst abarbeitet.
+ * `vorn` (`zuerst`) steht vor allem anderen, damit Daniel die 100 zuerst abarbeitet.
  */
 export function rangVon(t, heute = todayIso(), vorn = false) {
   if (vorn) return [-1, 0, -(t.jpYear ?? 0)]
@@ -150,7 +166,7 @@ const vergleicheRang = (a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]
 /** Die Einträge einer Karte `Adresse → [{ t, … }]` in Rang-Reihenfolge (nur erweitert); gleicher Rang behält die Reihenfolge. */
 export function nachRang(karte, plattform) {
   if (!regeln().erweitert) return [...karte]
-  const rang = (e) => rangVon(e.t, undefined, inStichprobe(e.t, plattform))
+  const rang = (e) => rangVon(e.t, undefined, zuerst(e.t, plattform))
   const bester = (eintraege) => eintraege.map(rang).sort(vergleicheRang)[0]
   return [...karte].sort((a, b) => vergleicheRang(bester(a[1]), bester(b[1])))
 }
@@ -163,7 +179,7 @@ export function sortiereListe(liste, titel, plattform) {
     (wert.staffeln ?? wert.eintraege ?? [])
       .map((x) => nachId.get(x.id))
       .filter(Boolean)
-      .map((t) => rangVon(t, undefined, inStichprobe(t, plattform)))
+      .map((t) => rangVon(t, undefined, zuerst(t, plattform)))
       .sort(vergleicheRang)[0] ?? [2, 0, 0]
   return [...liste].sort((a, b) => vergleicheRang(rang(a), rang(b)))
 }

@@ -1,10 +1,9 @@
 import { GENRE_DE } from '@shared/mappings.ts'
-import { KEYWORD_DE } from '@shared/mappings-keywords.ts'
 import type { ReleaseType } from '@shared/types.ts'
 import { TEXTE_SEITEN } from './i18n-seiten.ts'
 import { TEXTE_KALENDER } from './i18n-kalender.ts'
 import type { TEXTE_SPAET } from './i18n-spaet.ts'
-import { SPAET } from './i18n-spaet-ablage.ts'
+import { SCHLAGWORTE, SPAET } from './i18n-spaet-ablage.ts'
 import '@/lib/i18n-knoten.ts'
 
 /**
@@ -408,7 +407,7 @@ interface LanguageValue {
 const VALUE: LanguageValue = {
   t: (key, params) => translate(key, params),
   tGenre: (name) => GENRE_DE[name] ?? name,
-  tKeyword: (name) => KEYWORD_DE[name] ?? name,
+  tKeyword: (name) => SCHLAGWORTE[name] ?? name,
   tRelease: (type, variant = 'name') =>
     translate((variant === 'name' ? `release.${type}` : `release.${type}.${variant}`) as TranslationKey),
 }

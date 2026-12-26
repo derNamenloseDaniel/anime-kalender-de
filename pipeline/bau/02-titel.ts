@@ -8,6 +8,7 @@ import { entferneSammeltitel, freizugebendeSeiten } from './mal-teilung.ts'
 import { haengeAnkuendigungAn } from './ankuendigung-an-titel.ts'
 import { holeTraegerGeplanterSynchro } from './anisearch-traeger-geplant.ts'
 import { holeVertonteAusKatalog } from './vertont-aus-katalog.ts'
+import { holeGemeldeteAusKatalog, type ZuletztGebaut } from './gemeldet-aus-katalog.ts'
 import { log, ROOT } from '../lib/util.ts'
 import { hentaiGrund, hentaiLautAniSearch } from '../lib/hentai.ts'
 import { anisearchBruecke } from '../lib/anisearch-katalog-ids.ts'
@@ -29,10 +30,12 @@ function sammleHentai(medien: (AniListMedia | undefined)[]): Set<number> {
   return new Set(gruende.keys())
 }
 
-export function baueTitel({ byMal, confidenceRaw, byAniId }: {
+export function baueTitel({ byMal, confidenceRaw, byAniId, zuletzt }: {
   byMal: Record<string, AniListMedia>
   confidenceRaw: Record<string, DubConfidence>
   byAniId: Record<string, AniListMedia>
+  /** Der zuletzt gebaute Bestand (`zuletztGebaut`); der Bau gibt ihn mit (`baueTitelGemessen`), Prüfungen ohne Bestand lassen ihn weg. */
+  zuletzt?: () => ZuletztGebaut
 }) {
   const titles = new Map<number, Title>()
   /**
@@ -75,8 +78,9 @@ export function baueTitel({ byMal, confidenceRaw, byAniId }: {
   }
   bereiteAb18Vor([...Object.values(byMal), ...Object.values(byAniId)].filter((m) => !hentai.has(m?.id ?? 0) && !alsZeile.has(m?.id ?? 0)))
   holeTraegerGeplanterSynchro(titles, jpStart, jpStartAnzeige)
-  /* Beide Träger-Schritte vor den eigenen aniSearch-Zeilen: Eine Seite, deren Träger im Bestand steht, bekommt keine. */
+  /* Alle Träger-Schritte vor den eigenen aniSearch-Zeilen: Eine Seite, deren Träger im Bestand steht, bekommt keine. */
   holeVertonteAusKatalog(titles, jpStart, jpStartAnzeige, Object.values(byMal).filter((m) => m?.id))
+  if (zuletzt) holeGemeldeteAusKatalog(titles, jpStart, jpStartAnzeige, zuletzt())
   ergaenzeAnisearchTitel(titles, jpStart, jpStartAnzeige, freizugebendeSeiten(titles))
   ergaenzeEigeneTitel(titles)
   entferneSammeltitel(titles, jpStart, jpStartAnzeige)

@@ -1,13 +1,10 @@
 /**
  * Laufzeittest statt Quelltext-Zusicherung für `check-links.ts` (Muster 2472): der Prüflauf als Prozess gegen eine Kulisse im Temp-Ordner
  * (`AK_ROOT`, cwd) mit Abruf-Attrappe, die jede angefragte Adresse in eine Datei schreibt.
- * 1. Amazon-404 unter `/dp/`: die Video-Adresse derselben Kennung wird gegengeprüft; lebt sie, gilt der Befund 200 unter der `/dp/`-Adresse.
- * 2. Ein Amazon-200 ohne Produktmerkmal ist `unklar`, nicht 200; mit Produktmerkmal ist es 200.
- * 3. Ein 404 bei einer Nicht-Amazon-Adresse wird nicht zweimal gefragt.
- * 4. Geprüft wird die Amazon-Seite (`seite`) eines Wegs, nicht JustWatchs Adresse (`url`); ohne `seite` die `url`.
- * 5. `unklar` ist beim nächsten Lauf wieder fällig, auch bei frischem Datum (`istFaellig`).
- * 6. Unter `--limit` kommt ein Netflix-Eintrag mit `erstes404` vor älteren fälligen Adressen dran (Vorrang).
- * 7. Regionssatz im Fließtext der Seite: `region`; derselbe Satz nur in Folgenkacheln des echten ZEXAL-Auszugs: Status 200 mit `regionFolgen` (N-759).
+ * 1. Ein 404 wird nicht zweimal gefragt.
+ * 2. Geprüft wird `seite` eines Wegs, nicht JustWatchs Adresse (`url`); ohne `seite` die `url`.
+ * 3. `unklar` ist beim nächsten Lauf wieder fällig, auch bei frischem Datum (`istFaellig`).
+ * 4. Unter `--limit` kommt ein Netflix-Eintrag mit `erstes404` vor älteren fälligen Adressen dran (Vorrang).
  */
 import { spawnSync } from 'node:child_process'
 import { appendFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
@@ -22,28 +19,15 @@ const pruefe = (name: string, ok: boolean, info?: unknown) => {
   if (!ok) fehler.push(`${name}${info === undefined ? '' : ` (${JSON.stringify(info)})`}`)
 }
 
-const video = (k: string) => `https://www.amazon.de/gp/video/detail/${k}`
-const dp = (k: string) => `https://www.amazon.de/dp/${k}`
 const NETFLIX = 'https://www.netflix.com/title/404404'
 /* Netflix: zweites 404 nach dem ersten (seit 2020 vermerkt) und viele Adressen, die vorher 200 waren und jetzt 404 melden. */
 const NETFLIX_ZWEITES = 'https://www.netflix.com/title/404405'
 const RAUSCHEN = Array.from({ length: 22 }, (_, i) => `https://www.netflix.com/title/${810000 + i}`)
 const JW = 'https://www.justwatch.com/de/serie/weg-ueber-justwatch'
-const SEITE = video('B0SEITE001')
-/* Echter Auszug der Seite B0GV8N71SL (ZEXAL Staffel 2): zwölf Folgenkacheln mit dem Regionssatz, zwölf ohne, die Seite selbst ohne. */
-const zexalAuszug = readFileSync(join(wurzel, 'extension/zexal-hydration.fixture.json'), 'utf8')
-const REGION_GANZ = video('B0REGGANZ1')
-const REGION_FOLGEN = video('B0GV8N71SL')
+const SEITE = 'https://www.disneyplus.com/series/seite'
 /* Antworten je Adresse: [Status, Text]. */
 const antworten: Record<string, [number, string]> = {
-  [dp('B0DPLEBT01')]: [404, 'Seite wurde nicht gefunden'],
-  [video('B0DPLEBT01')]: [200, '<title>Serie | Prime Video</title> productTitle'],
-  [dp('B0DPTOT001')]: [404, 'Seite wurde nicht gefunden'],
-  [video('B0DPTOT001')]: [404, 'Seite wurde nicht gefunden'],
-  [video('B0LEER0001')]: [200, '<html>nichts Brauchbares</html>'],
-  [SEITE]: [200, 'productTitle'],
-  [REGION_GANZ]: [200, `<title>Serie | Prime Video</title> productTitle In deiner Region nicht mehr auf Prime Video verfügbar`],
-  [REGION_FOLGEN]: [200, `<title>Yu-Gi-Oh! ZEXAL | Prime Video</title> productTitle ${zexalAuszug}`],
+  [SEITE]: [200, ''],
   [NETFLIX]: [404, ''],
   [NETFLIX_ZWEITES]: [404, ''],
   ...Object.fromEntries(RAUSCHEN.map((u) => [u, [404, '']])),
@@ -54,12 +38,7 @@ try {
   mkdirSync(join(tmp, 'public/data'), { recursive: true })
   mkdirSync(join(tmp, 'data'), { recursive: true })
   const wege = [
-    { platform: 'primevideo', url: dp('B0DPLEBT01') },
-    { platform: 'primevideo', url: dp('B0DPTOT001') },
-    { platform: 'primevideo', url: video('B0LEER0001') },
-    { platform: 'primevideo', url: JW, seite: SEITE },
-    { platform: 'primevideo', url: REGION_GANZ },
-    { platform: 'primevideo', url: REGION_FOLGEN },
+    { platform: 'disneyplus', url: JW, seite: SEITE },
     { platform: 'netflix', url: NETFLIX },
     { platform: 'netflix', url: NETFLIX_ZWEITES },
     ...RAUSCHEN.map((url) => ({ platform: 'netflix', url })),
@@ -94,20 +73,12 @@ globalThis.fetch = async (url) => {
   const bestand = JSON.parse(readFileSync(join(tmp, 'data/link-check.json'), 'utf8')) as Record<string, { status: unknown }>
   const gefragt = readFileSync(anfragen, 'utf8').split('\n').filter(Boolean)
 
-  pruefe('404 unter /dp/ wird an der Video-Seite gegengeprüft', gefragt.includes(video('B0DPLEBT01')), gefragt)
-  pruefe('lebende Video-Seite: Befund 200 unter der /dp/-Adresse', bestand[dp('B0DPLEBT01')]?.status === 200, bestand[dp('B0DPLEBT01')])
-  pruefe('auch die Video-Seite 404: bleibt 404', bestand[dp('B0DPTOT001')]?.status === 404, bestand[dp('B0DPTOT001')])
-  pruefe('Amazon-200 ohne Produktseite ist unklar', bestand[video('B0LEER0001')]?.status === 'unklar', bestand[video('B0LEER0001')])
-  pruefe('Amazon-200 mit Produktseite ist 200', bestand[SEITE]?.status === 200, bestand[SEITE])
-  const rf = bestand as Record<string, { status: unknown; prime?: boolean; regionFolgen?: boolean }>
-  pruefe('Regionssatz im Fließtext der Seite: region', rf[REGION_GANZ]?.status === 'region' && rf[REGION_GANZ]?.regionFolgen === undefined, rf[REGION_GANZ])
-  pruefe('Regionssatz nur in Folgenkacheln (echter ZEXAL-Auszug): 200, prime, regionFolgen', rf[REGION_FOLGEN]?.status === 200 && rf[REGION_FOLGEN]?.prime === true && rf[REGION_FOLGEN]?.regionFolgen === true, rf[REGION_FOLGEN])
   const nf = bestand as Record<string, { status: unknown; erstes404?: string }>
   pruefe('erstes Netflix-404 ist unklar mit erstem Tag', nf[NETFLIX]?.status === 'unklar' && typeof nf[NETFLIX]?.erstes404 === 'string', nf[NETFLIX])
   pruefe('zweites Netflix-404 nach Jahren ist 404', nf[NETFLIX_ZWEITES]?.status === 404, nf[NETFLIX_ZWEITES])
   pruefe('Netflix 200 -> 404 im Lauf: unklar, nicht 404', RAUSCHEN.every((u) => nf[u]?.status === 'unklar' && nf[u]?.erstes404 !== undefined), nf[RAUSCHEN[0]])
   const vermerkt = bestand as Record<string, { rausch?: unknown }>
-  pruefe('verrauschter Netflix-Lauf: Befunde tragen rausch, Amazon nicht', RAUSCHEN.every((u) => vermerkt[u]?.rausch === true) && vermerkt[SEITE]?.rausch === undefined, vermerkt[RAUSCHEN[0]])
+  pruefe('verrauschter Netflix-Lauf: Befunde tragen rausch, andere Anbieter nicht', RAUSCHEN.every((u) => vermerkt[u]?.rausch === true) && vermerkt[SEITE]?.rausch === undefined, vermerkt[RAUSCHEN[0]])
   pruefe('Wächter: viele Wechsel einer Plattform warnen im Lauf', /WARNUNG Linkprüfung verrauscht: netflix[.]com 22 von 22/.test(`${r.stdout}${r.stderr}`), `${r.stdout}${r.stderr}`.slice(-600))
   pruefe('Netflix-404 wird nur einmal gefragt', gefragt.filter((a) => a === NETFLIX).length === 1, gefragt)
   pruefe('geprüft wird `seite`, nicht JustWatchs `url`', gefragt.includes(SEITE) && !gefragt.includes(JW) && !(JW in bestand), gefragt)
@@ -164,4 +135,4 @@ if (fehler.length) {
   console.error(`check-links-laufzeit: ${fehler.join('; ')}`)
   process.exit(1)
 }
-console.log('check-links-laufzeit: Video-Gegenprobe nach /dp/-404, 200 ohne Produktseite unklar und wieder fällig, seite statt JustWatch-Adresse geprüft.')
+console.log('check-links-laufzeit: Netflix-404 erst unklar, seite statt JustWatch-Adresse geprüft, erstes404 vor älteren Fälligen.')

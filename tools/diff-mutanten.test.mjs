@@ -132,9 +132,13 @@ pruefe('Test daneben schlägt Test unter tools/ und check-', testFuer('pipeline/
 pruefe('tools/ schlägt check-', testFuer('pipeline/lib/x.ts', gibt('tools/x.test.mjs', 'pipeline/check-x.ts')) === 'node tools/x.test.mjs')
 pruefe('kein Test: null', testFuer('pipeline/lib/x.ts', gibt()) === null)
 // Erweiterung nutzt .test.cjs (PR 3923: extension/netflix-liste-ansicht.js blieb ohne Test).
-pruefe('Test daneben (.cjs): node', testFuer('extension/netflix-liste-ansicht.js', gibt('extension/netflix-liste-ansicht.test.cjs')) === 'node extension/netflix-liste-ansicht.test.cjs')
+pruefe('Test daneben (.cjs): node', testFuer('extension/netflix-liste-ansicht.js', gibt('extension/netflix-liste-ansicht.test.cjs')) === 'node --require ./extension/test-kontext.cjs extension/netflix-liste-ansicht.test.cjs')
 pruefe('.mjs daneben schlägt .cjs daneben', testFuer('extension/x.js', gibt('extension/x.test.cjs', 'extension/x.test.mjs')) === 'node extension/x.test.mjs')
-pruefe('.cjs daneben schlägt Test unter tools/', testFuer('extension/x.js', gibt('extension/x.test.cjs', 'tools/x.test.mjs')) === 'node extension/x.test.cjs')
+pruefe('.cjs daneben schlägt Test unter tools/', testFuer('extension/x.js', gibt('extension/x.test.cjs', 'tools/x.test.mjs')) === 'node --require ./extension/test-kontext.cjs extension/x.test.cjs')
+pruefe('Test außerhalb der Erweiterung: ohne Testgerüst', testFuer('tools/x.js', gibt('tools/x.test.cjs')) === 'node tools/x.test.cjs')
+// Echter Grundlauf (25.12.2026): 28 von 167 Tests der Erweiterung sind ohne das Gerüst rot. Dieser liest keine Bot-Datei (Bestandssperre in tests-alle).
+const grundlauf = testFuer('extension/amazon-tageslimit.js', gibt('extension/amazon-tageslimit.test.cjs'))
+pruefe('der erzeugte Befehl fährt den Grundlauf grün', spawnSync(grundlauf, { shell: true, cwd: fileURLToPath(new URL('..', import.meta.url)), timeout: 60000, windowsHide: true }).status === 0)
 const ohne = listeAusDiff('+++ b/pipeline/x.ts\n@@ -1 +1 @@\n+x = a && b\n', () => 'x = a && b', [], () => false)
 pruefe('Datei ohne Test: Mutanten ohne tests, Datei gemeldet', ohne.liste.length === 1 && !ohne.liste[0].tests && ohne.ohneTest[0] === 'pipeline/x.ts')
 const global = listeAusDiff('+++ b/pipeline/x.ts\n@@ -1 +1 @@\n+x = a && b\n', () => 'x = a && b', ['mein test'], () => false)

@@ -52,11 +52,11 @@ globalThis.akPrimeStandLaden = async (worker, liste, frischGemeldet) => {
 }
 
 /**
- * Veraltet: der Worker führt Ziele, die das Paket nicht kennt, oder die Seite sagt es — Letzteres nur ohne Antwort des
- * Workers: Mit seinem Stand (`standBekannt`) ist die Liste vollständig, der Stempelvergleich der Paketliste besagt dann nichts.
+ * Veraltet ist die Liste nur, wenn die Seite es sagt und der Worker schweigt. Mit seinem Stand (`standBekannt`) ist sie
+ * vollständig, auch wo das Paket ein Ziel nicht kennt (`ausStand`): Es steht in der Liste und läuft im Durchgang mit. Bis zum
+ * 26.12.2026 verlangte der Knopf dann trotzdem eine neue Erweiterung, bei „Alles geprüft“ und neuester Fassung (4.32.292).
  */
-globalThis.akPrimeListeVeraltet = (lautSeite, liste, standBekannt = false) =>
-  (Boolean(lautSeite) && !standBekannt) || Object.values(liste).some((e) => e?.ausStand)
+globalThis.akPrimeListeVeraltet = (lautSeite, standBekannt = false) => Boolean(lautSeite) && !standBekannt
 
 /**
  * Der Text des Übersichtsknopfs: Titel, gewählte Treffer (`karten`) und Suchen getrennt, bei veralteter Liste mit Hinweis.

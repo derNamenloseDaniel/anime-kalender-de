@@ -8,6 +8,7 @@ import { markiereRueckkehr } from './rueckkehr-markieren.ts'
 import { ladeGeschichten } from '../lib/titel-geschichte.ts'
 import type { Geschichten } from '../../shared/news-typen.ts'
 import { loadDubChecks, neinHandbelege, roheHandbelege } from '../lib/dub-confirmed.ts'
+import { markiereExklusiv } from './exklusiv-markieren.ts'
 import { schreibeNachOriginal } from './synchro-nach-original.ts'
 
 /**
@@ -65,6 +66,7 @@ export function rolleTermineAusMitKomplettabwurf(
   const handNein = (quelle.handNein ?? (() => neinHandbelege(loadDubChecks())))()
   const pruefungen = (quelle.pruefungen ?? (() => synchroPruefungen(roheHandbelege())))()
   markiereErstausgabe({ alle: args.releases, pruefen: args.releases, titles: args.titles, handNein, pruefungen })
+  markiereExklusiv({ alle: args.releases, pruefen: args.releases, titles: args.titles, handNein, pruefungen })
   schreibeNachOriginal(args.releases, quelle.tmdb ?? readJson('data/tmdb-folgen.json', {}))
   return (quelle.rolle ?? rolleTermineAus)(args)
 }

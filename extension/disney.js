@@ -526,18 +526,17 @@
     )
 
     if (!echte.length) {
-      zeigePruefung(`${eintrag.titel}\nkeine Antwort — ${ergebnisse[0]?.fehler ?? 'unbekannt'}`, {
-        klasse: 'schlecht',
-      })
+      zeigePruefung(`${eintrag.titel}\nkeine Antwort — ${ergebnisse[0]?.fehler ?? 'unbekannt'}`, { klasse: 'schlecht' })
       return signal('geprueft', { url: eintrag.url, zuMelden: 0, fehler: ergebnisse[0]?.fehler ?? 'unbekannt' })
     }
     zeigePruefung(
       `${eintrag.titel}` +
         (schon.length ? `\n✓ ${nachStaffeln(schon)}` : '') +
         `\n▸ ${nachStaffeln(echte)} melden (${mitDeutsch.length}× deutsch)`,
-      { klasse: mitDeutsch.length ? 'gut' : null, klick: melden },
+      { klasse: mitDeutsch.length ? 'gut' : null, klick: meldeEinmal },
     )
     signal('geprueft', { url: eintrag.url, zuMelden: echte.length })
+    if (!globalThis.AK_DISNEY_DURCHGANG?.laeuft()) await meldeEinmal() // ein Klick prüft und meldet; im Durchgang meldet der Durchgang
   }
 
   // --- Melden ---------------------------------------------------------------
@@ -550,6 +549,8 @@
   /* Was nach dem Verlassen der Titelseite noch läuft, sendet nicht mehr (19.11.2026). */
   const titelBindung = globalThis.akTitelBindung.fuer({ kennung: () => kennung(location.href) ?? null })
 
+  const meldeEinmal = globalThis.akEinmalJe(() => kennung(location.href), () => melden()) // je Titel höchstens ein Melden zugleich
+
   async function melden() {
     const karte = titelBindung.karte()
     const echte = ergebnisse.filter(
@@ -559,9 +560,7 @@
     const { token } = (await globalThis.akKontext.lesen('token', 'sync')) ?? {}
     if (!token) {
       signal('gemeldet', { ok: false })
-      return zeigePruefung(globalThis.akKontext.keinTokenText(), {
-        klasse: 'schlecht',
-      })
+      return zeigePruefung(globalThis.akKontext.keinTokenText(), { klasse: 'schlecht' })
     }
     if (!titelBindung.gueltig(karte)) return signal('gemeldet', { ok: false })
 
@@ -628,7 +627,7 @@
       {
         /* Rot heißt: etwas kam nicht an — der Grund steht in der Zeile darunter. */
         klasse: geschafft === echte.length ? 'gut' : 'schlecht',
-        klick: geschafft === echte.length ? null : melden,
+        klick: geschafft === echte.length ? null : meldeEinmal,
       },
     )
     signal('gemeldet', { ok: geschafft === echte.length })
@@ -808,6 +807,7 @@
       setze: (b) => (beantwortet = b),
       signal: (d) => signal('geprueft', { url: eintrag.url, ...d }),
       anfrage: () => window.postMessage({ marke: MARKE_STEUER, frageListe: true }, '*'),
+      sofort: () => Boolean(globalThis.AK_DISNEY_DURCHGANG?.laeuft()),
     })
   }
 
@@ -860,7 +860,7 @@
   globalThis.AK_DISNEY = {
     offene: () => offeneEintraege().filter((e) => !istErledigt(e)),
     zustand: (ziel) => ({ kennung: kennung(location.href), amZiel: kennung(location.href) === kennung(ziel ?? ''), eintragUrl: eintrag?.url ?? null, startseite: /\/home\/?$/.test(location.pathname) }),
-    melden,
+    melden: meldeEinmal,
     meldeGebiet: (url) => meldeWeg(offeneEintraege().find((e) => e.url === url) ?? { url }),
     merkeZiel,
     /* Der Endkasten ist derselbe wie bei Netflix und Prime (`durchgang-ende.js`), nicht mehr der Text im Melde-Knopf. */

@@ -6026,17 +6026,17 @@
 - anilistId: 3231
   title: "Gunslinger Girl il teatrino"
   platform: primevideo
-  url: https://www.amazon.de/gp/video/detail/B0C8WS43WW
+  url: https://www.amazon.de/gp/video/detail/B0G1KJL6FL
   dub: true
   checkedAt: '2026-08-25'
-  note: "Tonspuren: Deutsch, 日本語 — Amazon-Seite B0C8WS43WW: alle 15 Folgen geprüft, Abos: Prime, animedigitalde, Seitenadresse: B0G1KJL6FL, laut Adresse Staffel 2, zugang=abo"
+  note: "Tonspuren: Deutsch, 日本語 — Amazon-Seite B0G1KJL6FL: alle 15 Folgen geprüft, Abos: Prime, animedigitalde, Seitenadresse: B0G1KJL6FL, laut Adresse Staffel 2, zugang=abo (berichtigt am 26.12.2026: aufgerufen war B0C8WS43WW, gelesen wurde laut Seitenadresse B0G1KJL6FL)"
 - anilistId: 4765
   title: "Gunslinger Girl il teatrino OVA"
   platform: primevideo
-  url: https://www.amazon.de/gp/video/detail/B0C8WS43WW
+  url: https://www.amazon.de/gp/video/detail/B0G1KJL6FL
   dub: true
   checkedAt: '2026-08-25'
-  note: "Tonspuren: Deutsch, 日本語 — Amazon-Seite B0C8WS43WW: alle 15 Folgen geprüft, Abos: Prime, animedigitalde, Seitenadresse: B0G1KJL6FL, laut Adresse Staffel 2, zugang=abo"
+  note: "Tonspuren: Deutsch, 日本語 — Amazon-Seite B0G1KJL6FL: alle 15 Folgen geprüft, Abos: Prime, animedigitalde, Seitenadresse: B0G1KJL6FL, laut Adresse Staffel 2, zugang=abo (berichtigt am 26.12.2026: aufgerufen war B0C8WS43WW, gelesen wurde laut Seitenadresse B0G1KJL6FL)"
 - anilistId: 1663
   title: "Marco"
   platform: primevideo
@@ -6694,6 +6694,7 @@
   dub: true
   checkedAt: '2026-08-25'
   note: "Tonspuren: Deutsch, 日本語 — Amazon-Seite B0CVKVFXYC: alle 25 Folgen geprüft, Abos: aniversede, laut Adresse Staffel 3, zugang=abo_und_kauf — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+  zweiteQuelle: "Anime2You 2024-08-28: Ab 12.09.: »Monster Rancher« – Staffel 3 (Dub + Sub); „Die dritte Staffel von »Monster Rancher« ist ab dem 12. September 2024 mit deutscher Synchronisation“ — https://www.anime2you.de/news/823212/aniverse-september-2024-neuzugaenge/"
 - anilistId: 100749
   title: "Mirai: Das Mädchen aus der Zukunft"
   platform: primevideo
@@ -19521,6 +19522,7 @@
   dub: true
   checkedAt: '2026-09-28'
   note: "Tonspuren: Deutsch, 日本語 — Amazon-Seite B0CVKVFXYC: alle 25 Folgen geprüft, Abos: aniversede, zugang=abo, gti=amzn1.dv.gti.c31757fe-ff31-4836-843d-be214a65c187 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+  zweiteQuelle: "Anime2You 2024-08-28: Ab 12.09.: »Monster Rancher« – Staffel 3 (Dub + Sub); „Die dritte Staffel von »Monster Rancher« ist ab dem 12. September 2024 mit deutscher Synchronisation“ — https://www.anime2you.de/news/823212/aniverse-september-2024-neuzugaenge/"
 - anilistId: 1469
   title: "Monster Rancher"
   platform: primevideo
@@ -33220,14 +33222,7 @@
   kanalMessung: ja
   checkedAt: '2026-10-13'
   note: "Tonspuren: Deutsch, 日本語 — Amazon-Seite B0CVKVFXYC: alle 25 Folgen geprüft, Abos: aniversede, zugang=abo, gti=amzn1.dv.gti.c31757fe-ff31-4836-843d-be214a65c187 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
-- anilistId: 13201
-  title: "Monster Rancher"
-  platform: primevideo
-  url: https://www.amazon.de/gp/video/detail/B0CVLG57S5
-  dub: true
-  kanalMessung: ja
-  checkedAt: '2026-10-13'
-  note: "Tonspuren: Deutsch, 日本語 — Amazon-Seite B0CVLG57S5: alle 22 Folgen geprüft, Abos: aniversede, zugang=abo, gti=amzn1.dv.gti.03bb395c-8ecf-448e-8fcc-bb682cbebb40 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+  zweiteQuelle: "Anime2You 2024-08-28: Ab 12.09.: »Monster Rancher« – Staffel 3 (Dub + Sub); „Die dritte Staffel von »Monster Rancher« ist ab dem 12. September 2024 mit deutscher Synchronisation“ — https://www.anime2you.de/news/823212/aniverse-september-2024-neuzugaenge/"
 - anilistId: 20698
   title: "My Teen Romantic Comedy SNAFU: TOO!"
   platform: primevideo
@@ -33245,6 +33240,7 @@
   kanalMessung: ja
   checkedAt: '2026-10-13'
   note: "Tonspuren: Deutsch — Amazon-Seite B07NLB57CX: alle 26 Folgen geprüft, Abos: aniversede, zugang=abo_und_kauf, gti=amzn1.dv.gti.d8b4fc71-feea-afce-01cb-f31a274bcae7 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+  zweiteQuelle: "Anime2You 2022-07-28: Ab 11.08.: »Rock Lee und seine Ninja-Kumpels« (Dub), die erste Staffel bei aniverse. — https://www.anime2you.de/news/578058/aniverse-august-2022-neuzugaenge/"
 - anilistId: 12979
   title: "Naruto Spin off! Rock Lee & seine Ninja-Kumpels"
   platform: primevideo
@@ -33269,6 +33265,7 @@
   kanalMessung: ja
   checkedAt: '2026-10-13'
   note: "Tonspuren: Deutsch — Amazon-Seite B0DND69B6W: alle 26 Folgen geprüft, Abos: aniversede, zugang=abo_und_kauf, gti=amzn1.dv.gti.d8b4fc71-feea-afce-01cb-f31a274bcae7 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+  zweiteQuelle: "Anime2You 2022-07-28: Ab 11.08.: »Rock Lee und seine Ninja-Kumpels« (Dub), die erste Staffel bei aniverse. — https://www.anime2you.de/news/578058/aniverse-august-2022-neuzugaenge/"
 - anilistId: -221504
   title: "Unicorn Academy"
   platform: netflix
@@ -33289,6 +33286,7 @@
   kanalMessung: ja
   checkedAt: '2026-10-13'
   note: "Tonspuren: Deutsch — Amazon-Seite B0DNCB9LWT: alle 26 Folgen geprüft, Abos: aniversede, zugang=abo_und_kauf, gti=amzn1.dv.gti.d8b4fc71-feea-afce-01cb-f31a274bcae7 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+  zweiteQuelle: "Anime2You 2022-07-28: Ab 11.08.: »Rock Lee und seine Ninja-Kumpels« (Dub), die erste Staffel bei aniverse. — https://www.anime2you.de/news/578058/aniverse-august-2022-neuzugaenge/"
 - anilistId: -221504
   title: "Unicorn Academy"
   platform: netflix
@@ -43501,7 +43499,7 @@
   platform: primevideo
   url: https://www.amazon.de/gp/video/detail/B0HG69RT1Y
   dub: true
-  checkedAt: '2026-12-24'
+  checkedAt: '2026-12-26'
   note: "Tonspuren: Deutsch, English, Español (España), Español (Latinoamérica), Français, Italiano, Polski, Português (Brasil), Türkçe, हिन्दी, ไทย, 日本語, 日本語 [音声による説明], 日本語 Dialogue Boost: Medium, 日本語 Dialogue Boost: High — Amazon-Seite B0HG69RT1Y: alle 11 Folgen geprüft, Abos: Prime, FVOD, zugang=abo, gti=amzn1.dv.gti.82c84934-b1f4-4ef5-b753-c4358fc076e6"
 - anilistId: 158641
   title: "Ghost Cat Anzu"
@@ -43510,8 +43508,8 @@
   dub: true
   checkedAt: '2026-12-24'
   note: "Tonspuren: Deutsch, 日本語 — Amazon-Seite B0DJ2TBLJF: alle 1 Folge geprüft, Abos: Prime, zugang=abo_und_kauf, gti=amzn1.dv.gti.45fb7e7b-9935-4bb7-abc3-5b6a4d04aa37"
-- anilistId: 3231
-  title: "Gunslinger Girl: Il Teatrino"
+- anilistId: 134
+  title: "Gunslinger Girl"
   platform: primevideo
   url: https://www.amazon.de/gp/video/detail/B0C8WS43WW
   dub: true
@@ -44306,7 +44304,6 @@
   dub: true
   checkedAt: '2026-12-25'
   note: "Folgen 1–24 mit deutschem Ton — Tonspuren: de|Deutsch, ja|Japanisch [Original], it|Italienisch, fr|Französisch, es-ES|Spanisch (Spanien), en|Englisch, ar|Arabisch, hi|Hindi, pt-BR|Portugiesisch (Brasilien), es|Spanisch (Lateinamerika), ta|Tamil, te|Telugu, th|Thailändisch — Gemessen in der Randprobe — gemessen: Folge 1 und 24, dazwischen nicht geprüft — Folge 24: Higashimura und Nishinomura"
-
 # --- Aus dem Browser gemeldet, abgeholt am 2026-12-25 ---
 
 - anilistId: 20458
@@ -44316,7 +44313,6 @@
   dub: true
   checkedAt: '2026-12-25'
   note: "Tonspuren: Deutsch, Deutsch Dialogue Boost: Medium, Deutsch Dialogue Boost: High, 日本語 — Amazon-Seite B0CN3Q9DH8: alle 13 Folgen geprüft, Abos: Prime, crunchyrollde, zugang=abo_und_kauf, gti=amzn1.dv.gti.dd5b9096-5998-48e3-8b47-466e1f55d7d5"
-
 - anilistId: 112300
   title: "The Irregular at Magic High School: Visitor Arc"
   platform: primevideo
@@ -44324,7 +44320,6 @@
   dub: true
   checkedAt: '2026-12-25'
   note: "Tonspuren: Deutsch, Deutsch Dialogue Boost: Medium, Deutsch Dialogue Boost: High, 日本語 — Amazon-Seite B0DPZW2L8B: alle 13 Folgen geprüft, Abos: Prime, crunchyrollde — Staffel nicht im Bestand, Titel von der Seite gelesen, unbekannt=1, zugang=abo_und_kauf, gti=amzn1.dv.gti.dd5b9096-5998-48e3-8b47-466e1f55d7d5"
-
 # --- Aus dem Browser gemeldet, abgeholt am 2026-12-25 ---
 
 - anilistId: 21459
@@ -44339,7 +44334,6 @@
       checked: [1, 8, 9]
   checkedAt: '2026-12-25'
   note: "Folgen 1–9 mit deutschem Ton — Tonspuren: de|Deutsch, ja|Japanisch [Original], it|Italienisch, fr|Französisch, es-ES|Spanisch (Spanien), en|Englisch, zh|Mandarin, pl|Polnisch, pt-BR|Portugiesisch (Brasilien), pt|Portugiesisch (Portugal), es|Spanisch (Lateinamerika), hu|Ungarisch — ANGENOMMEN aus Randprobe — gemessen: Folge 1 und 13, dazwischen nicht geprüft — Folge 9: Gut so, gib alles, Tenya! — Netflix: Staffel 1"
-
 - anilistId: 21459
   title: "My Hero Academia"
   platform: netflix
@@ -44352,7 +44346,6 @@
       checked: [2, 3, 4, 5, 6, 7, 10, 11, 12, 13]
   checkedAt: '2026-12-25'
   note: "Folgen 2–13 mit deutschem Ton — Tonspuren: de|Deutsch, ja|Japanisch [Original], it|Italienisch, fr|Französisch, es-ES|Spanisch (Spanien), en|Englisch, zh|Mandarin, pl|Polnisch, pt-BR|Portugiesisch (Brasilien), pt|Portugiesisch (Portugal), es|Spanisch (Lateinamerika), hu|Ungarisch — Gemessen in der Randprobe — gemessen: Folge 1 und 13, dazwischen nicht geprüft — Folge 13: In eines jeden Herzen — Netflix: Staffel 1"
-
 - anilistId: 21856
   title: "My Hero Academia 2"
   platform: netflix
@@ -44365,7 +44358,6 @@
       checked: [2, 3, 4, 5, 6, 7, 8, 10, 13, 14, 16, 17, 19, 20, 21, 23, 24, 25]
   checkedAt: '2026-12-25'
   note: "Folgen 2–25 ohne deutschen Ton — Tonspuren: ja|Japanisch [Original], pl|Polnisch, it|Italienisch, fr|Französisch, es-ES|Spanisch (Spanien), en|Englisch, zh|Mandarin, pt-BR|Portugiesisch (Brasilien), pt|Portugiesisch (Portugal), es|Spanisch (Lateinamerika), th|Thailändisch, hu|Ungarisch — Gemessen in der Randprobe — gemessen: Folge 15 und 39, dazwischen nicht geprüft — Folge 39: Encounter"
-
 - anilistId: 100166
   title: "My Hero Academia 3"
   platform: netflix
@@ -44373,7 +44365,6 @@
   dub: false
   checkedAt: '2026-12-25'
   note: "Folgen 1–25 ohne deutschen Ton — Tonspuren: ja|Japanisch [Original], fr|Französisch, es|Spanisch (Lateinamerika), en|Englisch, zh|Mandarin, pt-BR|Portugiesisch (Brasilien), th|Thailändisch — Gemessen in der Randprobe — gemessen: Folge 41 und 65, dazwischen nicht geprüft — Folge 65: Unbesiegbar"
-
 - anilistId: 100166
   title: "My Hero Academia 3"
   platform: netflix
@@ -44386,7 +44377,6 @@
       checked: [21, 23]
   checkedAt: '2026-12-25'
   note: "Folgen 21–23 ohne deutschen Ton — Tonspuren: ja|Japanisch [Original], fr|Französisch, es|Spanisch (Lateinamerika), en|Englisch, zh|Mandarin, pt-BR|Portugiesisch (Brasilien), th|Thailändisch — ANGENOMMEN aus Randprobe — gemessen: Folge 41 und 65, dazwischen nicht geprüft — Folge 63: Deku vs. Kacchan 2"
-
 - anilistId: 104276
   title: "My Hero Academia 4"
   platform: netflix
@@ -44399,7 +44389,6 @@
       checked: [2, 3, 4, 5, 6, 8, 9, 11, 13, 14, 15, 17, 18, 19, 21, 23]
   checkedAt: '2026-12-25'
   note: "Folgen 2–23 ohne deutschen Ton — Tonspuren: ja|Japanisch [Original], fr|Französisch, es|Spanisch (Lateinamerika), en|Englisch, zh-TW|Mandarin (Guoyu), pt-BR|Portugiesisch (Brasilien), th|Thailändisch — ANGENOMMEN aus Randprobe — gemessen: Folge 66 und 90, dazwischen nicht geprüft — Folge 88: Lass es laufen! Das Schulfest!"
-
 - anilistId: 117193
   title: "My Hero Academia 5"
   platform: netflix
@@ -44407,7 +44396,6 @@
   dub: false
   checkedAt: '2026-12-25'
   note: "Folgen 1–25 ohne deutschen Ton — Tonspuren: ja|Japanisch [Original], fr|Französisch, es-ES|Spanisch (Spanien), en|Englisch, pt-BR|Portugiesisch (Brasilien), es|Spanisch (Lateinamerika), th|Thailändisch — Gemessen in der Randprobe — gemessen: Folge 93 und 117, dazwischen nicht geprüft — Folge 117: Der Himmel, weit und kobaltblau"
-
 - anilistId: 139630
   title: "My Hero Academia Staffel 6"
   platform: netflix
@@ -44415,7 +44403,6 @@
   dub: true
   checkedAt: '2026-12-25'
   note: "Folgen 1–25 mit deutschem Ton — Tonspuren: de|Deutsch, ja|Japanisch [Original], it|Italienisch, fr|Französisch, es-ES|Spanisch (Spanien), en|Englisch, pt-BR|Portugiesisch (Brasilien), es|Spanisch (Lateinamerika) — Gemessen in der Randprobe — gemessen: Folge 120 und 144, dazwischen nicht geprüft — Folge 144: Verbinden und verbinden"
-
 - anilistId: 139630
   title: "My Hero Academia Staffel 6"
   platform: netflix
@@ -44428,7 +44415,6 @@
       checked: [15, 17]
   checkedAt: '2026-12-25'
   note: "Folgen 15–17 mit deutschem Ton — Tonspuren: de|Deutsch, ja|Japanisch [Original], it|Italienisch, fr|Französisch, es-ES|Spanisch (Spanien), en|Englisch, pt-BR|Portugiesisch (Brasilien), es|Spanisch (Lateinamerika) — ANGENOMMEN aus Randprobe — gemessen: Folge 120 und 144, dazwischen nicht geprüft — Folge 136: Wie man ein Feuer nicht löscht"
-
 - anilistId: 163139
   title: "My Hero Academia: Season 7"
   platform: netflix
@@ -44441,7 +44427,6 @@
       checked: [1, 2, 3, 4]
   checkedAt: '2026-12-25'
   note: "Folgen 1–4 ohne deutschen Ton — Tonspuren: ja|Japanisch [Original], th|Thailändisch — ANGENOMMEN aus Randprobe — gemessen: Folge 146 und 170, dazwischen nicht geprüft — Folge 149: Tomura Shigaraki: Destruction"
-
 - anilistId: 163139
   title: "My Hero Academia: Season 7"
   platform: netflix
@@ -44449,7 +44434,6 @@
   dub: false
   checkedAt: '2026-12-25'
   note: "Folgen 1–21 ohne deutschen Ton — Tonspuren: ja|Japanisch [Original], th|Thailändisch — Gemessen in der Randprobe — gemessen: Folge 146 und 170, dazwischen nicht geprüft — Folge 170: Ein Kampf ohne Spezialitäten"
-
 - anilistId: 100876
   title: "Kakegurui ××"
   platform: netflix
@@ -44457,7 +44441,6 @@
   dub: true
   checkedAt: '2026-12-25'
   note: "Folgen 1–12 mit deutschem Ton — Tonspuren: de|Deutsch, ja|Japanisch [Original], it|Italienisch, fr|Französisch, es-ES|Spanisch (Spanien), en|Englisch, id|Indonesisch, pl|Polnisch, pt-BR|Portugiesisch (Brasilien), es|Spanisch (Lateinamerika), th|Thailändisch, hu|Ungarisch — Gemessen in der Randprobe — gemessen: Folge 1 und 12, dazwischen nicht geprüft — Folge 12: Das Null-Mädchen"
-
 - anilistId: 178972
   title: "Grotesqqque"
   platform: netflix
@@ -44465,7 +44448,6 @@
   dub: true
   checkedAt: '2026-12-25'
   note: "Folgen 1–3 mit deutschem Ton — Tonspuren: de|Deutsch, ja|Japanisch [Original], it|Italienisch, fr|Französisch, es-ES|Spanisch (Spanien), en|Englisch, fil|Filipino, hi|Hindi, pt-BR|Portugiesisch (Brasilien), es|Spanisch (Lateinamerika), ta|Tamil, te|Telugu, th|Thailändisch — Gemessen in der Randprobe — gemessen: Folge 1 und 3, dazwischen nicht geprüft — Folge 3: Nocturne: In dieser grotesken Nacht"
-
 - anilistId: 202282
   title: "Disney Twisted-Wonderland: Die Serie - Episode of Savanaclaw"
   platform: disneyplus
@@ -44478,7 +44460,6 @@
       checked: [1]
   checkedAt: '2026-12-25'
   note: "Folge 1 mit deutschem Ton — Tonspuren: de, en, es-419, es-ES, fr-FR, it, ja, pt-BR"
-
 - anilistId: -314498
   title: "Marvel's Spider-Man' Origin Short"
   platform: disneyplus
@@ -44486,7 +44467,6 @@
   dub: true
   checkedAt: '2026-12-25'
   note: "Folgen 1–6 mit deutschem Ton — Tonspuren: ar, ar-EG, cmn-TW, cs, de, el, en, es-419, es-ES, fr-FR, he, hu, id, it, ja, ms, nl, pl, pt-BR, pt-PT, ro, th, tr, yue"
-
 - anilistId: 178083
   title: "Tokyo Revengers: War of the Three Titans"
   platform: disneyplus
@@ -44494,7 +44474,6 @@
   dub: true
   checkedAt: '2026-12-25'
   note: "Folgen 1–13 mit deutschem Ton — Tonspuren: de, en, es-419, es-ES, fr-FR, it, ja, pt-BR"
-
 - anilistId: 2225
   title: "Heidi"
   platform: primevideo
@@ -44503,7 +44482,6 @@
   kanalMessung: ja
   checkedAt: '2026-12-25'
   note: "Tonspuren: Deutsch — Amazon-Seite B0HVDXCSMT: alle 52 Folgen geprüft, Abos: rtlde, zugang=abo, gti=amzn1.dv.gti.fe74e255-680a-4bbf-9646-2d757bed88ff — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
-
 - anilistId: 2225
   title: "Heidi"
   platform: primevideo
@@ -44511,7 +44489,6 @@
   dub: true
   checkedAt: '2026-12-25'
   note: "Tonspuren: Deutsch, Deutsch Dialogue Boost: Medium, Deutsch Dialogue Boost: High — Amazon-Seite B0HN92VV1G: alle 26 Folgen geprüft, Abos: keine Angabe, zugang=kauf, gti=amzn1.dv.gti.bea9f6d0-d2c3-73d0-6e7a-e8f5a7524b11"
-
 - anilistId: 2225
   title: "Heidi"
   platform: primevideo
@@ -44519,7 +44496,6 @@
   dub: true
   checkedAt: '2026-12-25'
   note: "Tonspuren: Deutsch, Deutsch Dialogue Boost: Medium, Deutsch Dialogue Boost: High — Amazon-Seite B00VQTD740: alle 26 Folgen geprüft, Abos: keine Angabe, zugang=kauf, gti=amzn1.dv.gti.bea9f6d0-d2c3-73d0-6e7a-e8f5a7524b11"
-
 # --- Anime2You-Automatik, 2026-12-25: Synchro-Aussage im Artikel, Titel und Weg eindeutig ---
 
 - anilistId: 512
@@ -44529,3 +44505,27 @@
   nurArtikel: true
   checkedAt: '2026-12-25'
   note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1088700/13-anime-filme-auf-joyn/ (2026-12-25): „»Kikis kleiner Lieferservice« Laufzeit: 99 Minuten Sprache: Deutsch Stream: Joyn“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
+# --- Aus dem Browser gemeldet, abgeholt am 2026-12-26 ---
+
+- anilistId: 20763
+  title: "Arpeggio of Blue Steel: Ars Nova - DC"
+  platform: primevideo
+  url: https://www.amazon.de/dp/B0FWYJSVV5
+  dub: true
+  checkedAt: '2026-12-26'
+  note: "Tonspuren: Deutsch — Amazon-Seite B0FWYJSVV5: alle 1 Folge geprüft, Abos: Prime, zugang=abo_und_kauf, gti=amzn1.dv.gti.96b5fb8c-392a-2474-c581-699175b552c3"
+- anilistId: 14175
+  title: "Hanasaku Iroha the Movie: Home Sweet Home"
+  platform: primevideo
+  url: https://www.amazon.de/dp/B0C9QB3TQ8
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-26'
+  note: "Tonspuren: Deutsch — Amazon-Seite B0C9QB3TQ8: alle 1 Folge geprüft, Abos: aniversede, zugang=abo, gti=amzn1.dv.gti.10a9f06f-b150-4637-a784-766a7a37bcb7 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: -219002
+  title: "Little Baby Bum Classic"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/0HSDJ3AQ2IYCKNMUY0NFSQ1K9V
+  dub: true
+  checkedAt: '2026-12-26'
+  note: "Tonspuren: Deutsch, English — Amazon-Seite 0HSDJ3AQ2IYCKNMUY0NFSQ1K9V: alle 4 Folgen geprüft, Abos: Prime, zugang=abo_und_kauf, gti=amzn1.dv.gti.ae7a8390-18ab-4b82-baff-30937cee1dd6"

@@ -2,9 +2,10 @@ import { type Release, type Title } from '../../shared/types.ts'
 import { log } from '../lib/util.ts'
 import { dubKey, wegVerneint } from '../lib/dub-confirmed.ts'
 import { istNahAmJapanStart } from '../lib/nah-am-japan-start.ts'
+import { KEIN_STREAMING_FILM } from '../../shared/logic.ts'
 
 /** Anbieter, Sender oder Disc, die den Titel schon vor dem Termin führten (eine frühere Disc zählt: „kein Anbieter vorher deutsch“). */
-function fruehererAnbieter(release: Release, geschwister: Release[]): boolean {
+export function fruehererAnbieter(release: Release, geschwister: Release[]): boolean {
   const tag = release.schedule.firstEpisodeDate
   return geschwister.some((o) => !o.widerlegt && o.schedule.firstEpisodeDate < tag)
 }
@@ -89,7 +90,7 @@ function synchroAnDiesemTagBelegt(release: Release, title: Title, pruefungen: Sy
 }
 
 /**
- * Ist dieses Katalogdatum (`available-from`) zugleich der erste Tag der deutschen Fassung? Das heißt es, wenn aniSearch die Synchro-Erstausgabe genau
+ * Ist dieses Katalogdatum (`available-from`) oder dieser Starttag eines Streaming-Films zugleich der erste Tag der deutschen Fassung? Das heißt es, wenn aniSearch die Synchro-Erstausgabe genau
  * auf diesen Tag legt, kein Anbieter und keine Disc des Titels früher liegt, kein Handbeleg „nur Untertitel“ (`dub: false`) dem Anbieter widerspricht
  * und die Synchro an diesem Tag belegt ist (F9, Daniel 14.10.2026; Prüfer-Befund Bleach „The Calamity“, Disney+ 25.07.2026: Handbeleg „nur mit Untertiteln“).
  * `handNein`: die Schlüssel aus `neinHandbelege`; `pruefungen`: die Synchro-Prüfungen mit Tag (`synchroPruefungen`).
@@ -102,7 +103,8 @@ export function istErstausgabe(
   pruefungen: SynchroPruefungen = KEINE_PRUEFUNGEN,
 ): boolean {
   if (release.rueckkehr) return false
-  if (release.dateMeaning !== 'available-from' || release.platform === 'disc' || release.platform === 'tv') return false
+  const film = release.releaseType === 'movie' && !KEIN_STREAMING_FILM.has(release.platform)
+  if ((release.dateMeaning !== 'available-from' && !film) || release.platform === 'disc' || release.platform === 'tv') return false
   const erst = title?.deErstausgabe
   /* „Spätestens seit“ nennt keinen ersten Tag. */
   if (!title || !erst?.synchro || erst.spaetestens || erst.von !== release.schedule.firstEpisodeDate) return false

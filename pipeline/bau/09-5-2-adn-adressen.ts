@@ -137,7 +137,7 @@ export function schaerfeAdnAdressen({ adnKatalog, adnArchiv, releases, titles, a
         if (stream.platform !== 'adn') continue
         const ausSlug = ausRelease.get(title.id) ?? undefined
         const kennung = adnAdressen[title.id] ?? katalogKennung.get(title.id) ?? ausSlug?.show
-        const neu = adnAdresseSchaerfen(stream.url, { kennung, staffel: ausSlug?.staffel })
+        const neu = adnAdresseSchaerfen(stream.url, { kennung, staffel: ausSlug?.staffel ?? adnStaffeln[title.id] })
         if (!neu) continue
         stream.url = neu
         berichtigt++

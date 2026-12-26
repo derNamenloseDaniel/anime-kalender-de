@@ -36,7 +36,7 @@ try {
   const seiten = [MIT, OHNE, ...COMIC].map((t) => ({ t, ak: t.id, adresse: t.slug }))
   schreibeTitelSeiten(
     seiten,
-    { before: '<html><head>', after: '<script>vorladen()</script></head><body><div id="root"></div></body></html>', rootTag: '<div id="root"></div>', today: '2026-12-25', synopses: { '900001': { de: 'Handlung mit $& und Ende.' } } as never, jeTitel: new Map([[900001, [RELEASE]]]), standardKennung: 'k', masse: new Map() },
+    { before: '<html><head>', after: '<script>vorladen()</script></head><body><div id="root"></div></body></html>', rootTag: '<div id="root"></div>', today: '2026-12-25', synopses: { '900001': { satz: 'Handlung mit $& und Ende.' } } as never, jeTitel: new Map([[900001, [RELEASE]]]), standardKennung: 'k', masse: new Map() },
     { anime: [MIT, OHNE], cartoons: COMIC, adresseVon: new Map(seiten.map((s) => [s.t.id, s.adresse])), imVerzeichnis: new Set(seiten.map((s) => s.t.id)) },
   )
   const seite = (adresse: string) => readFileSync(join(wurzel, 'dist/t', adresse, 'index.html'), 'utf8')

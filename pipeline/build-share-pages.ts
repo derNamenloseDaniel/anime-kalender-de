@@ -42,6 +42,7 @@ import { ladeVorschauMasse } from './lib/vorschau-masse.ts'
 import { standardKennungFuer } from './lib/og-standard.ts'
 import { startseiteFuerTag } from './lib/og-tag.ts'
 import { seitenQuelle, type SynopsenFuerSeiten } from './lib/handlung-eigen.ts'
+import { handlungsSatz } from './lib/handlung-ausliefern.ts'
 import { ladeAkVon, umleitungen, type AkVon, type KennungsZeile } from './lib/ausgabe-kennung.ts'
 import { body, head } from './lib/termin-seite.ts'
 import { fuerBesucher } from '../shared/nur-deutsch.ts'
@@ -84,8 +85,6 @@ function main(): void {
     return cartoonSlug ?? String(akVon(id))
   }
 
-  // Nur der deutsche Text kommt auf die Seite. Ein englischer Absatz auf einer
-  // durchweg deutschen Seite hilft weder dem Leser noch der Suche.
   const ROOT_TAG = '<div id="root"></div>'
   if (!before.includes(ROOT_TAG) && !after.includes(ROOT_TAG)) {
     console.error('build-share-pages: <div id="root"></div> nicht gefunden — dist/ ist schon verarbeitet (oder die Vorlage geändert): erst `vite build` neu')
@@ -198,8 +197,8 @@ export function schreibeTitelSeiten(mitAk: { t: Title; ak: number; adresse: stri
     mkdirSync(dir, { recursive: true })
     const eigene = r.jeTitel.get(t.id) ?? []
     const haupt = hauptRelease(eigene, r.today)
-    /* Bis zum ersten Bau nach dem 26.12.2026 tragen Cartoons ihre Beschreibung noch am Titel. */
-    const text = r.synopses[String(t.id)]?.de ?? (t.westlich ? t.synopsis : undefined)
+    /* Nur unser Satz: kein Text einer Quelle, keiner eines anderen Teils (26.12.2026). */
+    const text = handlungsSatz(r.synopses[String(t.id)])
     const synopsis = text ? { text, quelle: seitenQuelle(r.synopses[String(t.id)]) } : undefined
     const umfeld = umfeldFuer(t, `${SITE}${teilenPfad(adresse)}`, umfeldRahmen)
     const kopf = haupt ? head(haupt, t, r.today, ak, adresse, umfeld, eigene.length > 1, grenzen.get(t.id)) : titelKopf({ ...t, id: ak, slug: adresse }, umfeld, r.standardKennung, false, r.masse)

@@ -609,7 +609,6 @@
   "pipeline/check-folgen-fremde-adressen-lauf.ts": 1,
   "pipeline/check-fsk-tmdb-geteilt.ts": 1,
   "pipeline/check-gesperrte-belege-streichen.ts": 1,
-  "pipeline/check-handlung-quelle-panel.ts": 1,
   "pipeline/check-interne-angaben.ts": 1,
   "pipeline/check-joyn-luecke.ts": 1,
   "pipeline/check-lib-direkt-aa.ts": 1,

@@ -1,5 +1,5 @@
 /**
- * Lässt die echten Komponenten `Leinwand.tsx` und `Kopfzeile.tsx` laufen (Mini-DOM): Detailansicht mit ganzer Handlung als letztem Block,
+ * Lässt die echten Komponenten `Leinwand.tsx` und `Kopfzeile.tsx` laufen (Mini-DOM): Detailansicht mit unserem Satz zur Handlung (sonst dem Hinweis) als letztem Block,
  * Kopf ohne Zeiger, in der Kopfzeile nur der Knopf „Zurück zu den Vorschlägen“ statt eines Links. Aufruf: `npm run check:logic`.
  */
 import { act, createElement as h } from 'react'
@@ -8,7 +8,7 @@ import type { Kandidat } from '../shared/empfehlung-pool.ts'
 import type { Title } from '../shared/types.ts'
 import { attrappeUhr, ignoriereCss, installiereMiniDom, klicke, type MiniKnoten } from '../tools/mini-dom.ts'
 ignoriereCss()
-const { Handlung, Leinwand } = await import('../web/src/components/empfehlung/Leinwand.tsx')
+const { Leinwand } = await import('../web/src/components/empfehlung/Leinwand.tsx')
 const { Kopfzeile } = await import('../web/src/components/empfehlung/Kopfzeile.tsx')
 
 let verletzt = 0
@@ -20,7 +20,11 @@ function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
 
 const ID = 900901
 const kandidat: Kandidat = { id: ID, n: 'Testserie', f: 'TV', y: 2020, e: 12, g: [], k: [], fsk: 12, v: 70, p: [['netflix']], duell: true }
-const handlung = `${'Ein langer Satz über die Handlung. '.repeat(40)}Schlusssatz.`
+const SATZ = 'Ein Junge ohne Magie will trotzdem Magier-Kaiser werden.'
+const HINWEIS = 'Zu diesem Titel liegt uns noch keine Handlung vor.'
+/* Zwei Titel derselben Gruppe (900901 % 32 = 5), einer mit Satz; die langen Texte der Quellen dürfen nirgends erscheinen. */
+const GRUPPE = { [ID]: { de: 'Langtext einer Quelle.', satz: SATZ }, [ID + 32]: { en: 'Langtext auf Englisch.' } }
+globalThis.fetch = (async (adresse: unknown) => (String(adresse).includes('synopses/5.json') ? new Response(JSON.stringify(GRUPPE), { status: 200 }) : new Response('', { status: String(adresse).includes('synopses/6.json') ? 403 : 404 }))) as typeof fetch
 
 const fenster = { ...attrappeUhr(), matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) }
 const klassen = (k: MiniKnoten) => k.getAttribute('class') ?? ''
@@ -57,13 +61,21 @@ console.log('Leinwand: Detailansicht')
   dom.entferne()
 }
 
-console.log('Handlung: ganzer Text')
+console.log('Handlung: unser Satz oder der Hinweis')
 {
   const dom = installiereMiniDom(fenster, () => ({}))
   const wurzel = createRoot(dom.wurzel as unknown as Element)
-  await act(async () => wurzel.render(h(Handlung, { text: handlung, kopf: '' })))
-  const text = dom.wurzel.textContent ?? ''
-  pruefe('Handlung steht in voller Länge da, ohne Kürzung', text.includes(handlung) && !text.includes('…'), text.length)
+  const block = async (id: number): Promise<string> => {
+    await act(async () => wurzel.render(h(Leinwand, { k: { ...kandidat, id }, titel: { id } as unknown as Title, genres: [], eigene: new Set<string>(), zurueck() {} })))
+    await act(async () => void (await new Promise((f) => setTimeout(f, 5))))
+    return dom.wurzel.textContent.split('Worum es geht')[1] ?? 'kein Block'
+  }
+  const mit = await block(ID)
+  pruefe('mit Satz: genau der Satz', mit === SATZ, mit)
+  const ohne = await block(ID + 32)
+  pruefe('ohne Satz: der Hinweis, nicht der englische Text und nicht der Satz davor', ohne.startsWith(HINWEIS) && !/Langtext|Magie/.test(ohne), ohne)
+  const kaputt = await block(ID + 1)
+  pruefe('Datei nicht ladbar: weder Satz noch Hinweis', kaputt === '', kaputt)
   await act(async () => wurzel.unmount())
   dom.entferne()
 }
@@ -98,4 +110,4 @@ if (verletzt > 0) {
   console.error(`\n${verletzt} Zusicherung(en) verletzt`)
   process.exit(1)
 }
-console.log('\nEmpfehlung (Detail): Handlung ganz und zuletzt, Kopf ohne Zeiger, nur der Zurück-Knopf in Ordnung')
+console.log('\nEmpfehlung (Detail): Handlung zuletzt und nur unser Satz, Kopf ohne Zeiger, nur der Zurück-Knopf in Ordnung')

@@ -128,7 +128,6 @@ import { crFolgentitel, mitCrTiteln, titelJeKennung } from './bau/folgentitel-cr
 import { tmdbFolgentitel } from './bau/folgentitel-tmdb.ts'
 import { darfTrefferErben, gesperrteSerienTreffer, type TrefferAngabe } from './lib/treffer-erben.ts'
 import { suchbegriffeJeAdresse } from './lib/beleg-suche.ts'
-import { plotVon } from '../web/src/components/detail/plot.ts'
 import { newsRss } from './lib/news-rss.ts'
 import {
   type Fundstelle,
@@ -8176,7 +8175,7 @@ console.log('\nAusgestrahlt ohne deutschen Beleg:')
   pruefe('ein älterer Fernsehtitel ohne Weg bleibt', !ausgestrahltOhneBeleg(titel(1999, []), '2026-10-26'))
   pruefe('ein älterer Titel mit ungeprüftem Weg bleibt', !ausgestrahltOhneBeleg(titel(2019, [{ platform: 'crunchyroll' }]), '2026-10-26'))
 }
-console.log('\nBeleg: Fundstelle, Banner, Handlung:')
+console.log('\nBeleg: Fundstelle, Banner:')
 {
   /* Daniel, 04.10.2026: „Zur Fundstelle" im Beleg-Dialog; die Suchbegriffe sind die Namen der belegten Titel, der längste zuerst. */
   const titel = { id: 7, titleDe: 'Tokyo Revengers: War of the Three Titans', titleEn: 'Tokyo Revengers: Santen Sensou-hen' } as unknown as Title
@@ -8186,12 +8185,6 @@ console.log('\nBeleg: Fundstelle, Banner, Handlung:')
   const lesung = { am: '2026-10-04', hash: 'h', bild: 'k.webp', markierung: [0.1, 0.2, 0.8, 0.3] as [number, number, number, number] }
   const mit = mitArtikeldaten([{ url: 'https://a.example/x', name: 'a' } as never], { 'https://a.example/x': { zuletzt: '2026-10-04', lesungen: [lesung] } })
   pruefe('die Fundstelle wandert mit dem Bild an die Quelle', JSON.stringify((mit[0] as { markierung?: number[] }).markierung) === '[0.1,0.2,0.8,0.3]')
-  const lang = 'Tokyo Revengers: Takemichi reist in die Vergangenheit und versucht, das Schicksal seiner Freunde zu ändern, bis die Bande Toman zerbricht.'
-  const von = { id: 2, name: 'Staffel 1' } as never
-  const kurz = plotVon({ synopsis: { en: 'Sequel to Tokyo Revengers: Tenjiku-hen.' } as never, anilistId: 7, ersatz: { plot: { de: lang } as never, von } })
-  pruefe('ein Ein-Satz-Platzhalter weicht der Handlung des Vorgängers (Tokyo Revengers S3)', kurz.plot?.text === lang && kurz.plot?.vonTeil !== undefined)
-  const eigen = plotVon({ synopsis: { en: lang } as never, anilistId: 7, ersatz: { plot: { de: 'Anderer Text, auch lang genug, um als Handlung zu gelten, und deshalb nicht der eigene.'.repeat(2) } as never, von } })
-  pruefe('eine eigene, ausreichend lange Handlung bleibt', eigen.plot?.text === lang && eigen.plot?.vonTeil === undefined)
 }
 /* Die Ausgabe in eigenen Kennungen (Stufe 1, 05.10.2026): die Grenze zwischen AniList-Kennung und `ak`. */
 {

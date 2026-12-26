@@ -2,13 +2,13 @@ import { Meldungen } from './vermerk.tsx'
 import { type Release, type Title } from '@shared/types.ts'
 import { Aufklappbar } from './aufklapp-kopf.tsx'
 import { BuchZeichen, PanelKarte } from './panel-karte.tsx'
-import { PLOT_PREVIEW } from './hilfen.tsx'
 import type { Translate } from '../../lib/i18n.tsx'
 import type { Dispatch, SetStateAction } from 'react'
 import { Chip } from '../ui.tsx'
 import { HerkunftZeile, zeigtHerkunft } from './herkunft-zeile.tsx'
-import { HandlungFuss, ReiheHinweis, textIstUnser } from './handlung-quelle.tsx'
-import { handlungAnzeige, type plotVon } from './plot.ts'
+import { HandlungFuss } from './handlung-quelle.tsx'
+import { HandlungOffen } from '../handlung-offen.tsx'
+import type { Plot } from './plot.ts'
 
 export function EckdatenAbschnitt({ title, t, genresOffen, onFilterBy, tGenre, setGenresOffen }: {
   title: Title
@@ -45,48 +45,20 @@ export function EckdatenAbschnitt({ title, t, genresOffen, onFilterBy, tGenre, s
   )
 }
 
-export function HandlungAbschnitt({ plot, t, plotOffen, setPlotOffen }: {
-  plot: ReturnType<typeof plotVon>['plot']
-  t: Translate
-  plotOffen: boolean
-  setPlotOffen: Dispatch<SetStateAction<boolean>>
-}) {
-  const anzeige = plot ? handlungAnzeige(plot, plotOffen, PLOT_PREVIEW) : undefined
+/** Die Karte „Handlung“: unser Satz mit Quelle, sonst der Hinweis, dass wir noch keine haben. */
+export function HandlungAbschnitt({ plot, t }: { plot: Plot | undefined; t: Translate }) {
+  if (!plot) return null
   return (
-    <>
-      {plot && anzeige && (
-        <PanelKarte symbol={<BuchZeichen />} titel={t('detail.plot')} akzent="akzent">
-          {/*
-            **Der Hinweis steht über dem Text, nicht darunter.**
-
-            Er ändert, wie der Absatz zu lesen ist — wer ihn erst am Ende
-            findet, hat die Handlung schon dem falschen Titel zugeschrieben.
-          */}
-          {plot.vonTeil && (
-            <p className="mb-1 text-t4 text-ak-warnung-text">
-              {t(plot.erschienen ? 'detail.plotVonTeilFrueher' : 'detail.plotVonTeil', { teil: plot.vonTeil.name })}
-            </p>
-          )}
-          {plot.eigen?.reihe && !plot.vonTeil && <ReiheHinweis t={t} />}
-          {/*
-            Zuerst zwei Sätze, den Rest auf Wunsch.
-
-            Eine Inhaltsangabe von tausend Zeichen schob alles darunter aus
-            dem Bild — die deutschen Stimmen, die Keywords, die
-            Quellenangabe. Wer die Handlung lesen will, klickt; wer sie nur
-            einordnen will, sieht den Anfang und bleibt im Überblick.
-          */}
-          <p className="whitespace-pre-line text-t3 text-ak-text/85">
-            {anzeige.text}
-          </p>
-          {plot.fallback && anzeige.volltext && (
-            <p className="mt-1.5 text-t5 text-ak-leise">{t('detail.plotOnlyEnglish')}</p>
-          )}
-          {/* Die Quelle steht immer sichtbar am Fuß der Karte, auch eingeklappt (aniSearch verlangt Nennung und Link bei übernommenen Texten, 05.10.2026). */}
-          <HandlungFuss plot={plot} aufklappbar={anzeige.aufklappbar} unser={textIstUnser(plot, !anzeige.volltext)} t={t} plotOffen={plotOffen} setPlotOffen={setPlotOffen} />
-        </PanelKarte>
+    <PanelKarte symbol={<BuchZeichen />} titel={t('detail.plot')} akzent="akzent">
+      {plot.satz ? (
+        <>
+          <p className="text-t3 text-ak-text/85">{plot.satz}</p>
+          <HandlungFuss plot={plot} t={t} />
+        </>
+      ) : (
+        <HandlungOffen t={t} />
       )}
-    </>
+    </PanelKarte>
   )
 }
 

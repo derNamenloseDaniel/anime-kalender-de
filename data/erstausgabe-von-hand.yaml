@@ -1605,3 +1605,13 @@
   publisher: 'Crunchyroll'
   sources:
     - https://www.anime2you.de/news/501409/crunchyroll-sommer-2021-express-dubs-termine/
+
+# Harem in the Labyrinth (Abruf 26.12.2026): aniSearchs 06.07.2022 ist der Untertitel-Start bei Crunchyroll. Anime2You 856241 (12.12.2024): „Das erste Volume […] auf Deutsch
+# und Japanisch […] kommt am 10. Januar 2025 […] als DVD und Blu-ray in den Handel“; die Disc-Besprechung 867806 (18.04.2025): „Unzensiert und mit deutscher Sprachfassung veröffentlicht AniMoon Publishing die Ecchi-Serie“.
+- anilistId: 127090
+  title: 'Harem in the Labyrinth of Another World'
+  von: '2025-01-10'
+  publisher: 'AniMoon Publishing GmbH'
+  sources:
+    - https://www.anime2you.de/news/856241/
+    - https://www.anime2you.de/review/harem-in-the-labyrinth-of-another-world-blu-ray/

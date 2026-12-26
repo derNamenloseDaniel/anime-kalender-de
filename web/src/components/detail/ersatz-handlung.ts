@@ -47,7 +47,8 @@ export function useErsatzHandlung({ titleId, title, synopsis, reihenTeile }: {
       Fortsetzung aufnimmt.
     */
     const vorher = reihenTeile
-      .filter((m) => m.id !== titleId && (m.jpYear ?? 9999) <= (title?.jpYear ?? 9999))
+      /* Cartoons (negative Kennung) leihen ihre Handlung nicht aus. */
+      .filter((m) => m.id > 0 && m.id !== titleId && (m.jpYear ?? 9999) <= (title?.jpYear ?? 9999))
       .sort(
         (a, b) =>
           Number(istStaffel(b.format)) - Number(istStaffel(a.format)) ||

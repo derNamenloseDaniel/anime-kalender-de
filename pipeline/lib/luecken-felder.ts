@@ -1,5 +1,6 @@
 import type { Title } from '../../shared/types.ts'
 import { bildDerReihe, grundOhneBanner } from './banner-luecken.ts'
+import { hatEigenenSatz } from './handlung-ohne-satz.ts'
 import type { Feld, Kontext } from './luecken-rahmen.ts'
 
 /** Eine kleine Prüfung je Feld des Detail-Panels. Pflichtfelder zuerst, danach die bedingten (nur zur Information). */
@@ -17,8 +18,8 @@ function bannerHinweis(t: Title, k: Kontext): string {
 
 function handlungGrund(t: Title, k: Kontext): string | undefined {
   const s = k.synopsen[t.id]
-  if (s?.de) return undefined
-  return s?.en ? 'nur englisch' : 'keine Handlung'
+  if (hatEigenenSatz(s)) return undefined
+  return s?.satz ? 'nur Satz zur Reihe' : 'kein Satz'
 }
 
 function belegGrund(t: Title, k: Kontext): string | undefined {
@@ -43,7 +44,7 @@ export const FELDER: Feld[] = [
     hinweis: bannerHinweis,
   },
   { datei: 'titel-de.md', name: 'Deutscher Titel', pflicht: true, fehlt: (t) => (t.titleDe ? undefined : 'kein deutscher Titel') },
-  { datei: 'handlung-de.md', name: 'Handlung deutsch', pflicht: true, fehlt: handlungGrund },
+  { datei: 'handlung-de.md', name: 'Handlung (unser Satz)', pflicht: true, fehlt: handlungGrund },
   { datei: 'studio.md', name: 'Studio', pflicht: true, fehlt: (t) => (t.studios?.length ? undefined : 'kein Studio') },
   { datei: 'jahr.md', name: 'Jahr', pflicht: true, fehlt: (t) => (t.jpYear ? undefined : 'kein Jahr') },
   { datei: 'folgenzahl.md', name: 'Folgenzahl', pflicht: true, fehlt: (t) => (t.episodes ? undefined : 'keine Folgenzahl') },

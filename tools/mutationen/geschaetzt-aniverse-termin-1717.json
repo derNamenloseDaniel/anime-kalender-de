@@ -1,37 +1,37 @@
 [
   {
     "name": "maengel-regeln.ts geschaetztOhneWeg: Aniverse-Termin am Tag nicht verdrahtet",
-    "aenderungen": [{ "datei": "pipeline/lib/maengel-regeln.ts", "suche": " && !aniverseTerminAmTag(r, t, k))", "ersetze": ")", "zeile": 166 }],
+    "aenderungen": [{ "datei": "pipeline/lib/maengel-regeln.ts", "suche": " && !aniverseTerminAmTag(r, t, k))", "ersetze": ")", "zeile": 169 }],
     "tests": ["npx tsx pipeline/check-maengel-regeln.ts"]
   },
   {
     "name": "maengel-regeln.ts aniverseTerminAmTag: Prime-Bedingung entfernt (jede Plattform mit Kanal Aniverse)",
-    "aenderungen": [{ "datei": "pipeline/lib/maengel-regeln.ts", "suche": "r.platform === 'primevideo' && r.kanal?.toLowerCase() === 'aniverse'", "ersetze": "r.kanal?.toLowerCase() === 'aniverse'", "zeile": 169 }],
+    "aenderungen": [{ "datei": "pipeline/lib/maengel-regeln.ts", "suche": "r.platform === 'primevideo' && r.kanal?.toLowerCase() === 'aniverse'", "ersetze": "r.kanal?.toLowerCase() === 'aniverse'", "zeile": 172 }],
     "tests": ["npx tsx pipeline/check-maengel-regeln.ts"]
   },
   {
     "name": "maengel-regeln.ts aniverseTerminAmTag: Kanal-Vergleich entfernt (jeder Kanal)",
-    "aenderungen": [{ "datei": "pipeline/lib/maengel-regeln.ts", "suche": "r.platform === 'primevideo' && r.kanal?.toLowerCase() === 'aniverse'", "ersetze": "r.platform === 'primevideo'", "zeile": 169 }],
+    "aenderungen": [{ "datei": "pipeline/lib/maengel-regeln.ts", "suche": "r.platform === 'primevideo' && r.kanal?.toLowerCase() === 'aniverse'", "ersetze": "r.platform === 'primevideo'", "zeile": 172 }],
     "tests": ["npx tsx pipeline/check-maengel-regeln.ts"]
   },
   {
     "name": "maengel-regeln.ts aniverseTerminAmTag: Termin-Plattform nicht geprüft (jeder Termin)",
-    "aenderungen": [{ "datei": "pipeline/lib/maengel-regeln.ts", "suche": "some((a) => a.platform === 'aniverse' && (a.sources", "ersetze": "some((a) => (a.sources", "zeile": 170 }],
+    "aenderungen": [{ "datei": "pipeline/lib/maengel-regeln.ts", "suche": "some((a) => a.platform === 'aniverse' && (a.sources", "ersetze": "some((a) => (a.sources", "zeile": 173 }],
     "tests": ["npx tsx pipeline/check-maengel-regeln.ts"]
   },
   {
     "name": "maengel-regeln.ts aniverseTerminAmTag: Termin ohne Quelle genügt",
-    "aenderungen": [{ "datei": "pipeline/lib/maengel-regeln.ts", "suche": "&& (a.sources?.length ?? 0) > 0 && a.schedule?.firstEpisodeDate ===", "ersetze": "&& a.schedule?.firstEpisodeDate ===", "zeile": 170 }],
+    "aenderungen": [{ "datei": "pipeline/lib/maengel-regeln.ts", "suche": "&& (a.sources?.length ?? 0) > 0 && a.schedule?.firstEpisodeDate ===", "ersetze": "&& a.schedule?.firstEpisodeDate ===", "zeile": 173 }],
     "tests": ["npx tsx pipeline/check-maengel-regeln.ts"]
   },
   {
     "name": "maengel-regeln.ts aniverseTerminAmTag: Tag nicht verglichen",
-    "aenderungen": [{ "datei": "pipeline/lib/maengel-regeln.ts", "suche": "a.schedule?.firstEpisodeDate === r.schedule?.firstEpisodeDate)", "ersetze": "true)", "zeile": 170 }],
+    "aenderungen": [{ "datei": "pipeline/lib/maengel-regeln.ts", "suche": "a.schedule?.firstEpisodeDate === r.schedule?.firstEpisodeDate)", "ersetze": "true)", "zeile": 173 }],
     "tests": ["npx tsx pipeline/check-maengel-regeln.ts"]
   },
   {
     "name": "maengel-regeln.ts aniverseTerminAmTag: Termine aller Titel statt des eigenen",
-    "aenderungen": [{ "datei": "pipeline/lib/maengel-regeln.ts", "suche": "(k.releases.get(t.id) ?? []).some((a) => a.platform === 'aniverse'", "ersetze": "[...k.releases.values()].flat().some((a) => a.platform === 'aniverse'", "zeile": 170 }],
+    "aenderungen": [{ "datei": "pipeline/lib/maengel-regeln.ts", "suche": "(k.releases.get(t.id) ?? []).some((a) => a.platform === 'aniverse'", "ersetze": "[...k.releases.values()].flat().some((a) => a.platform === 'aniverse'", "zeile": 173 }],
     "tests": ["npx tsx pipeline/check-maengel-regeln.ts"]
   }
 ]

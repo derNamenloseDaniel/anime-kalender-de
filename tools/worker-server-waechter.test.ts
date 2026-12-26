@@ -32,6 +32,7 @@ function attrappe(antwort: () => Response) {
   globalThis.fetch = (async (u: unknown, init?: RequestInit) => {
     abrufe.push(String(u))
     if (String(u) === GEHEIM) serverAbruf = init
+    if (init?.redirect && !['follow', 'manual'].includes(init.redirect)) throw new TypeError('Invalid redirect value (wie bei Cloudflare)')
     return String(u) === GEHEIM ? antwort() : new Response(`"date"${'x'.repeat(3000)}`)
   }) as typeof fetch
 }
@@ -42,6 +43,7 @@ const faelle: Array<[string, () => Response, number, string | undefined]> = [
   ['frischer Stand', () => new Response(vor(5)), 200, undefined],
   ['Skript hängt', () => new Response(vor(200)), 200, 'Server antwortet, sein letzter Lauf ist aber 200 min her'],
   ['Seite fehlt', () => new Response(vor(5), { status: 404 }), 404, 'Server: HTTP 404'],
+  ['Weiterleitung', () => new Response(null, { status: 302, headers: { location: 'https://server.example/anmeldung' } }), 302, 'Server: HTTP 302'],
   ['Server weg', () => { throw new Error(`connect ${GEHEIM}`) }, 0, 'Server antwortet nicht'],
 ]
 for (const [name, antwort, status, grund] of faelle) {
@@ -53,7 +55,7 @@ for (const [name, antwort, status, grund] of faelle) {
   pruefe(abrufe.length === SITES.length && !abrufe.includes(eintrag[0].url), `${name}: ${abrufe.length} Abrufe, keiner zusätzlich`)
 }
 
-pruefe(serverAbruf?.redirect === 'error' && serverAbruf.signal instanceof AbortSignal, 'Abruf folgt keiner Weiterleitung und hat ein Zeitlimit')
+pruefe(serverAbruf?.redirect === 'manual' && serverAbruf.signal instanceof AbortSignal, 'Abruf folgt keiner Weiterleitung und hat ein Zeitlimit')
 
 attrappe(() => new Response(vor(60)))
 const ohneGrenze = await confirmOutages([{ site: { ...eintrag[0], hoechstensMinutenAlt: undefined }, ok: false, status: 200, ms: 1 }], { SERVER_STATUS_URL: GEHEIM })

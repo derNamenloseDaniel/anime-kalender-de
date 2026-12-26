@@ -9,6 +9,7 @@ import { andereNamen } from './titel-namen.ts'
 import { SITE, esc, namenZeile, titelName, seitenTitel, sprachFeld, synchroSatz, termineUeberschrift, synopsenAbsatz, type SynopsenText } from './titel-seite.ts'
 import { type Umfeld } from './titel-umfeld.ts'
 import { bannerVorladen } from './banner-vorladen.ts'
+import { pillenZiel } from '../../shared/pillen-ziel.ts'
 import { teilenPfad, titelAdresse, titelHash } from '../../shared/teilen.ts'
 import { zeitMitMarke } from '../../shared/zeit-text.ts'
 import { ogBildAdresse } from './og-kennung.ts'
@@ -51,10 +52,25 @@ export function describe(release: Release, title: Title | undefined, today: stri
   return parts.join(' ')
 }
 
-/** Die anderen Ausgaben desselben Titels, verlinkt und benannt (Begründung im Kommentar darin). */
+/**
+ * Eine Zeile unter „Weitere Ausgaben“. Alle Ausgaben stehen auf derselben Titelseite, eine eigene Seite je Ausgabe gibt es nicht
+ * (`/r/` entfiel am 05.10.2026). Verlinkt wird darum nur die belegte Adresse beim Anbieter oder Shop, nach der Regel der Pille.
+ */
+function ausgabeZeile(g: Release): string {
+  const wann = g.schedule.firstEpisodeDate
+    ? `${weekdayName(g.schedule.firstEpisodeDate)}, ${formatDate(g.schedule.firstEpisodeDate)}`
+    : 'Termin offen'
+  const wo = `${RELEASE_TYPES[g.releaseType].short} bei ${PLATFORMS[g.platform].name}`
+  const zusatz = g.edition ? ' · ' + g.edition : ''
+  const ziel = pillenZiel({ platform: g.platform, url: g.platformUrl, buyUrl: g.buyUrl })
+  const name = ziel ? `<a href="${esc(ziel.url)}" rel="nofollow" style="color:#7dd3fc;">${esc(g.name)}</a>` : esc(g.name)
+  return `<li>${name} — ${esc(wo + ' · ' + wann + zusatz)}</li>`
+}
+
+/** Die anderen Ausgaben desselben Titels, benannt (Begründung im Kommentar darin). */
 function weitereAusgaben(release: Release, title: Title | undefined, geschwister: Release[]): string {
   /**
-   * **Die anderen Ausgaben desselben Titels — verlinkt und benannt.**
+   * **Die anderen Ausgaben desselben Titels — benannt, mit Ort und Tag.**
    *
    * Stand der Search Console am 07.09.2026: **62 Seiten indexiert, 596 nicht.**
    * Die Gründe, gemessen statt vermutet:
@@ -78,9 +94,9 @@ function weitereAusgaben(release: Release, title: Title | undefined, geschwister
    * die nur eine Sammelliste zeigt, bleibt für Google ein Blatt am Ende eines
    * Astes.
    *
-   * Der Block hier legt **Querverbindungen zwischen verwandten Seiten**: Vol. 1
-   * zeigt auf Vol. 2 und auf den Streaming-Weg desselben Titels, und umgekehrt.
-   * 149 der 662 Adressen gehören zu einem Titel mit mehreren Ausgaben.
+   * Der Block hier nennt die übrigen Ausgaben, damit die Seite mehr eigenen Inhalt
+   * trägt: Seit dem 05.10.2026 steht je Titel eine Seite, die Verweise stehen in
+   * `ausgabeZeile`.
    *
    * **Und er behebt die eine Duplikat-Seite mit.** Google nennt
    * `as-a-reincarnated-aristocrat-s1-vol1`; gemessen an drei solchen Paaren
@@ -98,26 +114,7 @@ function weitereAusgaben(release: Release, title: Title | undefined, geschwister
         title?.titleDe ?? title?.titleEn ?? title?.titleRomaji ?? release.name,
       )}</h2>
       <ul style="margin:0 0 1.5rem;padding-left:1.2rem;">
-        ${geschwister
-          .map((g) => {
-            const wann = g.schedule.firstEpisodeDate
-              ? `${weekdayName(g.schedule.firstEpisodeDate)}, ${formatDate(g.schedule.firstEpisodeDate)}`
-              : 'Termin offen'
-            const wo = `${RELEASE_TYPES[g.releaseType].short} bei ${PLATFORMS[g.platform].name}`
-            const zusatz = g.edition ? ' · ' + g.edition : ''
-            return (
-              '<li><a href="' +
-              esc(SITE) +
-              'r/' +
-              esc(g.slug) +
-              '/" style="color:#7dd3fc;">' +
-              esc(g.name) +
-              '</a> — ' +
-              esc(wo + ' · ' + wann + zusatz) +
-              '</li>'
-            )
-          })
-          .join('\n        ')}
+        ${geschwister.map(ausgabeZeile).join('\n        ')}
       </ul>`
     : ''
   return andere

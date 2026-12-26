@@ -67,6 +67,8 @@ export interface IcsOptions {
   erinnerung?: boolean
   /** DTSTAMP aller Termine: Erzeugungszeit des Baus (`meta.generatedAt`); ohne Angabe der feste Altwert 01.01.2020. */
   stempel?: Date
+  /** Abo-Kalender: Ohne Termin trägt er die Zeitzone, damit er gültig bleibt. */
+  abo?: boolean
 }
 
 /** Kennzeichnung eines Termins ohne belegte Synchro (10.10.2026, wie `Marken.tsx`); gilt für ICS und Newsletter. */
@@ -208,9 +210,31 @@ export function icsKopf(calendarName = 'Anime-Kalender DE'): string {
 
 export const ICS_FUSS = 'END:VCALENDAR\r\n'
 
+/** Die Zeitzone als einzige Komponente eines Kalenders ohne Termin: RFC 5545 §3.6 verlangt mindestens eine, Termine dürfen es null sein. */
+const ZEITZONE_BERLIN = [
+  'BEGIN:VTIMEZONE',
+  'TZID:Europe/Berlin',
+  'BEGIN:DAYLIGHT',
+  'TZOFFSETFROM:+0100',
+  'TZOFFSETTO:+0200',
+  'TZNAME:CEST',
+  'DTSTART:19700329T020000',
+  'RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU',
+  'END:DAYLIGHT',
+  'BEGIN:STANDARD',
+  'TZOFFSETFROM:+0200',
+  'TZOFFSETTO:+0100',
+  'TZNAME:CET',
+  'DTSTART:19701025T030000',
+  'RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU',
+  'END:STANDARD',
+  'END:VTIMEZONE',
+]
+
 export function buildIcs(events: ReleaseEvent[], opts: IcsOptions = {}): string {
   const lines: string[] = []
   for (const { ev, bis } of fasseFolgenZusammen(fuerBesucher(events))) lines.push(...veventBody(ev, opts, bis))
+  if (opts.abo && !lines.length) lines.push(...ZEITZONE_BERLIN)
   return icsKopf(opts.calendarName) + lines.map((l) => fold(l) + '\r\n').join('') + ICS_FUSS
 }
 

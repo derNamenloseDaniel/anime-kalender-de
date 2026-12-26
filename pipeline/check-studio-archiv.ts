@@ -1,15 +1,15 @@
 /**
  * Zusicherungen zum Studio aus dem aniSearch-Archiv (14.10.2026): Titel ohne Studio bekommen das der archivierten Seite, ein Name mit Komma bleibt ganz,
- * vorhandene Studios bleiben unberührt, die Schreibweise folgt dem AniList-Bestand. Arbeitet auf Beispielseiten im Temp-Ordner (kein Abruf). Läuft in `check:logic`.
+ * vorhandene Studios bleiben unberührt, die Schreibweise folgt dem AniList-Bestand; ohne archivierte Seite gilt der Eintrag in `data/anisearch-eintraege.json` (26.12.2026). Arbeitet auf Beispielseiten im Temp-Ordner (kein Abruf). Läuft in `check:logic`.
  */
 import { gzipSync } from 'node:zlib'
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import type { Title } from '../shared/types.ts'
-import { ANISEARCH_ID_BASIS } from './bau/anisearch-titel.ts'
+import { alle, ANISEARCH_ID_BASIS } from './bau/anisearch-titel.ts'
 import { baueMeta } from './bau/12-meta.ts'
-import { anilistSchreibweisen, archivStudios, ergaenzeStudiosAusArchiv, studiosInBestandsschreibweise } from './bau/studio-aus-archiv.ts'
+import { anilistSchreibweisen, archivStudios, ergaenzeStudiosAusArchiv, seitenStudios, studiosInBestandsschreibweise } from './bau/studio-aus-archiv.ts'
 
 let fehler = 0
 function pruefe(name: string, ok: boolean, info = ''): void {
@@ -70,7 +70,7 @@ try {
 
   const ids = [1, 2, 3, 4, 5].map((n) => ANISEARCH_ID_BASIS + n)
   const titles = new Map(ids.map((id) => [id, titel(id, id === ids[1] ? ['Eigenes Studio'] : [])]))
-  const n = ergaenzeStudiosAusArchiv(titles, dir)
+  const n = ergaenzeStudiosAusArchiv(titles, dir, undefined, {})
   pruefe('Ergänzen: Titel mit Seite und Studio bekommen es', JSON.stringify(titles.get(ids[0]!)!.studios) === JSON.stringify(['TMS Entertainment', 'ネスト']), JSON.stringify(titles.get(ids[0]!)))
   pruefe('Ergänzen: ein vorhandenes Studio wird nie ersetzt', JSON.stringify(titles.get(ids[1]!)!.studios) === JSON.stringify(['Eigenes Studio']))
   pruefe('Ergänzen: Seite ohne Studio und fehlende Seite lassen es leer', !titles.get(ids[2]!)!.studios?.length && !titles.get(ids[4]!)!.studios?.length)
@@ -82,25 +82,52 @@ try {
     return { ids, titles: new Map(ids.map((id, i) => [id, titel(id, studiosJeTitel[i])])), kennungen: new Map(ids.map((id) => [id, seite])) }
   }
   const einig = geteilt(6, [[], [], ['Actas']])
-  ergaenzeStudiosAusArchiv(einig.titles, dir, einig.kennungen)
+  ergaenzeStudiosAusArchiv(einig.titles, dir, einig.kennungen, {})
   pruefe('Geteilte Seite: Geschwister mit gleichem Studio, das Leere bekommt es', JSON.stringify(einig.titles.get(einig.ids[0]!)!.studios) === JSON.stringify(['Actas']), JSON.stringify(einig.titles.get(einig.ids[0]!)))
   const streit = geteilt(7, [[], ['AIC A.S.T.A.'], ['A-1 Pictures']])
-  ergaenzeStudiosAusArchiv(streit.titles, dir, streit.kennungen)
+  ergaenzeStudiosAusArchiv(streit.titles, dir, streit.kennungen, {})
   pruefe('Geteilte Seite: Geschwister mit verschiedenen Studios, das Leere bleibt leer', !streit.titles.get(streit.ids[0]!)!.studios?.length)
   const anders = geteilt(6, [[], ['Studio Pierrot']])
-  ergaenzeStudiosAusArchiv(anders.titles, dir, anders.kennungen)
+  ergaenzeStudiosAusArchiv(anders.titles, dir, anders.kennungen, {})
   pruefe('Geteilte Seite: Studio der Geschwister widerspricht der Seite, das Leere bleibt leer', !anders.titles.get(anders.ids[0]!)!.studios?.length)
   const widerspricht = geteilt(9, [[], ['Madhouse'], ['Bones']])
-  ergaenzeStudiosAusArchiv(widerspricht.titles, dir, widerspricht.kennungen)
+  ergaenzeStudiosAusArchiv(widerspricht.titles, dir, widerspricht.kennungen, {})
   pruefe('Geteilte Seite: Geschwister widersprechen sich, jedes passt zur Seite, das Leere bleibt leer', !widerspricht.titles.get(widerspricht.ids[0]!)!.studios?.length, JSON.stringify(widerspricht.titles.get(widerspricht.ids[0]!)))
   const alleLeer = geteilt(8, [[], []])
-  ergaenzeStudiosAusArchiv(alleLeer.titles, dir, alleLeer.kennungen)
+  ergaenzeStudiosAusArchiv(alleLeer.titles, dir, alleLeer.kennungen, {})
   pruefe('Geteilte Seite: kein Geschwister nennt eines, beide bekommen das der Seite', alleLeer.ids.every((id) => alleLeer.titles.get(id)!.studios?.[0] === 'Foo'))
+
+  /*
+   * Rückfall auf die Eintragsdatei (26.12.2026): 102426, 109171 und 115567 haben keine archivierte Seite, ihr Eintrag nennt das Studio. Seite 6 (Actas) ist archiviert, Seite 3 archiviert
+   * ohne Studio-Feld, 50 bis 54 sind es nicht.
+   */
+  const nurEintrag = { 3: { st: ['GRIZZLY'] }, 6: { st: ['Falsches Studio'] }, 50: { st: ['TMS Entertainment Co., Ltd.', 'Studio Dadashow'] }, 51: { st: [] }, 52: {}, 54: { st: ['Bones'] } }
+  const jeSeite = (seiten: number[]): { titles: Map<number, Title>; kennungen: Map<number, number> } => ({
+    titles: new Map([...seiten.map((s): [number, Title] => [900000 + s, titel(900000 + s, [])]), [900100, titel(900100, ['TMS Entertainment'])]]),
+    kennungen: new Map(seiten.map((s) => [900000 + s, s])),
+  })
+  const luecke = jeSeite([3, 6, 50, 51, 52, 53])
+  const zahl = ergaenzeStudiosAusArchiv(luecke.titles, dir, luecke.kennungen, nurEintrag)
+  const studiosVon = (s: number): string => JSON.stringify(luecke.titles.get(900000 + s)!.studios)
+  pruefe('Eintragsdatei: ohne archivierte Seite gilt das Studio des Eintrags, in der Schreibweise des Bestands', studiosVon(50) === JSON.stringify(['TMS Entertainment', 'Studio Dadashow']), studiosVon(50))
+  pruefe('Eintragsdatei: archivierte Seite ohne Studio-Feld, der Eintrag füllt die Lücke', studiosVon(3) === JSON.stringify(['GRIZZLY']), studiosVon(3))
+  pruefe('Eintragsdatei: die archivierte Seite hat Vorrang vor dem Eintrag', studiosVon(6) === JSON.stringify(['Actas']), studiosVon(6))
+  pruefe('Eintragsdatei: leeres, fehlendes Studio und fehlender Eintrag lassen den Titel leer', [51, 52, 53].every((s) => studiosVon(s) === '[]'), [51, 52, 53].map(studiosVon).join())
+  pruefe('Eintragsdatei: der Zähler zählt beide Quellen (Seiten 3, 6 und 50)', zahl === 3, `${zahl}`)
+  pruefe('Herkunft: Archiv, Eintrag oder nichts', [6, 50, 51].map((s) => seitenStudios(s, dir, nurEintrag)?.quelle ?? '-').join() === 'archiv,eintrag,-')
+  const fremd = geteilt(54, [[], ['Madhouse']])
+  ergaenzeStudiosAusArchiv(fremd.titles, dir, fremd.kennungen, nurEintrag)
+  pruefe('Eintragsdatei: widerspricht der Eintrag dem Geschwistertitel derselben Seite, bleibt der leere leer', !fremd.titles.get(fremd.ids[0]!)!.studios?.length, JSON.stringify(fremd.titles.get(fremd.ids[0]!)))
 
   /* Der Bau ruft es auf: `baueMeta` ergänzt vor der Auslieferung, auf der echten Archivseite 2362 (Final Fantasy VII: Advent Children, Visual Works). */
   const ffvii = { ...titel(ANISEARCH_ID_BASIS + 2362, []), genres: [], keywords: [] } as Title
   baueMeta({ titles: new Map([[ffvii.id, ffvii]]), releases: [], events: [], motnBelege: 0 })
   pruefe('Bau: baueMeta ergänzt das Studio aus dem Archiv', JSON.stringify(ffvii.studios) === JSON.stringify(['Visual Works']), JSON.stringify(ffvii.studios))
+  /* Und mit der Eintragsdatei des Baus (`alle`): eine Kennung ohne archivierte Seite, eingehängt in den geladenen Stand. */
+  alle()['9999999'] = { ...Object.values(alle())[0]!, st: ['Studio Dadashow'] }
+  const nurImEintrag = { ...titel(ANISEARCH_ID_BASIS + 9999999, []), genres: [], keywords: [] } as Title
+  baueMeta({ titles: new Map([[nurImEintrag.id, nurImEintrag]]), releases: [], events: [], motnBelege: 0 })
+  pruefe('Bau: baueMeta ergänzt das Studio aus der Eintragsdatei', JSON.stringify(nurImEintrag.studios) === JSON.stringify(['Studio Dadashow']), JSON.stringify(nurImEintrag.studios))
 } finally {
   rmSync(dir, { recursive: true, force: true })
 }

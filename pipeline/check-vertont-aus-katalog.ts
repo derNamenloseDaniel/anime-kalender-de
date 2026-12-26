@@ -27,7 +27,7 @@ const FAELLE: { id: number; marke: string; start?: string }[] = [
   { id: 900006, marke: 'p', start: '2026-12-23' }, // geplant
   { id: 900007, marke: 'd', start: '2026-12-23' }, // die Seite steht in der Eintragsdatei: Der Träger kommt, die Seite bekommt keine eigene Zeile
   { id: 900008, marke: 'd', start: '2026-12-23' }, // schon über AniList abgerufen
-  { id: 900009, marke: 'd', start: '2026-12-23' }, // Erwachsenentitel im Abruf
+  { id: 900009, marke: 'd', start: '2026-12-23' }, // ab 18 im Abruf: kommt seit F194 über den Abruf selbst, nicht aus dem Katalog
   { id: 900010, marke: 'd' }, // Katalog ohne Start
   { id: 900011, marke: 'd', start: '2026-12-23' }, // Handurteil „keine Synchro“
   { id: 900013, marke: 'd', start: '2026-12-23' }, // die Seite steht noch auf „geplant“, holeTraegerGeplanterSynchro holt ihn vorher
@@ -75,7 +75,7 @@ try {
 
   console.log('\nAufnahme aus dem Katalog:')
   const imBestand = [...titles.keys()].filter((id) => id < BASIS).sort()
-  pruefe('genau die vertonten ohne Abruf kommen dazu (900008 stammt aus dem Abruf, 900013 vom geplanten Träger)', JSON.stringify(imBestand) === JSON.stringify([...geholt.slice(0, 5), 900008, 900010, 900011, 900013]), imBestand)
+  pruefe('genau die vertonten ohne Abruf kommen dazu (900008 und 900009 stammen aus dem Abruf, 900013 vom geplanten Träger)', JSON.stringify(imBestand) === JSON.stringify([...geholt.slice(0, 5), 900008, 900009, 900010, 900011, 900013]), imBestand)
   const t = titles.get(900002)
   pruefe('der Titel trägt MAL-Kennung, Vertrauen normal und den Starttag', t?.malId === 800002 && t.dubConfidence === 'normal' && jpStart.get(900002) === '2026-12-23' && jpStartAnzeige.get(900002) === '2026-12-23', t)
   pruefe('kein Weg und keine Erstausgabe ohne Quelle', t?.streams.length === 0 && t.deErstausgabe === undefined, t)

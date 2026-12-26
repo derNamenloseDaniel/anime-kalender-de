@@ -38,14 +38,17 @@ pruefe('die Reihenfolge ist die der deutschen Sortierung', gruppeOhne.every((g, 
 
 console.log('Cover für aniSearch-Titel (AniList über die MAL-Kennung)')
 const kern = JSON.parse(readFileSync('public/data/titles-core.json', 'utf8')) as { id: number; coverImage?: string }[]
+const eintraege = JSON.parse(readFileSync('data/anisearch-eintraege.json', 'utf8')) as Record<string, { mal?: number; a18?: 1 }>
+const alleTitel = JSON.parse(readFileSync('public/data/titles.json', 'utf8')) as { id: number; anisearchId?: number; coverImage?: string; titleRomaji: string }[]
+/* Ab 18 gibt es ein Bild erst nach Ansehen (`lib/ab18-bild.ts`): dort ist „kein Cover" gewollt. */
+const ab18 = new Set(alleTitel.filter((t) => eintraege[String(t.anisearchId)]?.a18).map((t) => t.id))
 const ohneCover = kernOhneCover(kern)
-pruefe('jeder Kern-Titel trägt ein Cover', ohneCover.length === 0, ohneCover)
+const ungewollt = ohneCover.filter((id) => !ab18.has(id))
+pruefe('jeder Kern-Titel trägt ein Cover', ungewollt.length === 0, ungewollt)
 /* Alle ausgelieferten aniSearch-Titel: Steht die MAL-Kennung im Cover-Bestand, muss der Titel das Cover tragen (08.10.2026: der Bestand lag im Actions-Cache, der Bau sah ihn nicht). */
-const eintraege = JSON.parse(readFileSync('data/anisearch-eintraege.json', 'utf8')) as Record<string, { mal?: number }>
 const coverBestand = JSON.parse(readFileSync('data/anisearch-cover.json', 'utf8')) as Record<string, unknown>
-const alleTitel = JSON.parse(readFileSync('public/data/titles.json', 'utf8')) as { anisearchId?: number; coverImage?: string; titleRomaji: string }[]
 const mitQuelleOhneCover = alleTitel
-  .filter((t) => t.anisearchId && !t.coverImage && coverBestand[String(eintraege[String(t.anisearchId)]?.mal)])
+  .filter((t) => t.anisearchId && !t.coverImage && !ab18.has(t.id) && coverBestand[String(eintraege[String(t.anisearchId)]?.mal)])
   .map((t) => t.titleRomaji)
 pruefe('kein ausgelieferter Titel mit Cover-Quelle (MAL-Kennung im Cover-Bestand) ohne Cover', mitQuelleOhneCover.length === 0, mitQuelleOhneCover)
 

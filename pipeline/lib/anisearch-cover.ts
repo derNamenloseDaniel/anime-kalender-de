@@ -42,6 +42,7 @@ export async function holeAnisearchCover(malBestand: Record<string, unknown>, an
       const gefunden = await mediaByMalIds(block, undefined, true)
       for (const [mal, m] of gefunden) {
         const cover = m.coverImage?.extraLarge ?? m.coverImage?.large
+        /* Ab 18 kein Fremdcover für eine aniSearch-Zeile: es wäre ungeprüft (`ab18-bild.ts`). */
         if (!m.isAdult && cover) cache[String(mal)] = { id: m.id, cover }
       }
       abgefragt += block.length

@@ -1,5 +1,6 @@
 import { ohneGeteilteFilme } from '../lib/tmdb-eindeutig.ts'
 import { log, readJson } from '../lib/util.ts'
+import { bannerGesperrt, nurEigenesBild } from '../lib/ab18-bild.ts'
 import { ladeBewertungen } from '../lib/anisearch-bewertung.ts'
 import { type AnilistWertung, ladeAnilistWertungen } from '../lib/anilist-wertung.ts'
 import { BANNER_DATEI, bannerAdresse, type TmdbBanner } from '../lib/tmdb-banner.ts'
@@ -68,7 +69,7 @@ export function mitProduktFeldern<T extends Title>(t: T, anisearchId: number | u
     score,
     scoreQuelle,
     keywords: schlagworteNachRegel(anisearchId),
-    bannerImage: bannerNachRegel(t.id, t.bannerImage, t.episodes),
+    bannerImage: bannerGesperrt(t.id) ? undefined : nurEigenesBild(t.id) ? t.bannerImage : bannerNachRegel(t.id, t.bannerImage, t.episodes),
   }
 }
 
@@ -89,7 +90,7 @@ export function setzeProduktFelder(titles: Map<number, Title>): void {
     bannerArten[bannerEntscheidung(t.id, t.bannerImage, t.episodes).art]++
     const eigenesAnilist = t.bannerImage
     Object.assign(t, mitProduktFeldern(t, asId))
-    if (ueberStaffeln.has(t.id)) t.bannerImage = eigenesAnilist !== bildDerRegel.get(t.id) ? eigenesAnilist : undefined
+    if (ueberStaffeln.has(t.id) && !bannerGesperrt(t.id)) t.bannerImage = eigenesAnilist !== bildDerRegel.get(t.id) ? eigenesAnilist : undefined
   }
   const mitBewertung = [...titles.values()].filter((t) => t.score !== undefined).length
   const ausAnilist = [...titles.values()].filter((t) => t.scoreQuelle === 'anilist').length

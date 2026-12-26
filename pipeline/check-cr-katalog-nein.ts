@@ -82,6 +82,17 @@ pruefe('zweifelAn: frischer eindeutiger Befund, kein Zweifel', zweifelAn(frisch,
 pruefe('zweifelAn: Befund älter als 28 Tage', zweifelAn(frisch, angebot, 'primevideo', nie, '2027-03-01') === 'JustWatch-Befund veraltet')
 pruefe('zweifelAn: Kennung an mehreren Titeln', zweifelAn(frisch, angebot, 'primevideo', () => true, '2026-12-20') === 'JustWatch-Kennung an mehreren Titeln')
 
+/* Adressname der Messung (N111): Der Katalog führt die Serie nicht, `de/<name>` verneint Deutsch (Maken-Ki, Domestic Girlfriend). */
+const seite = (name: string, seriesId: string, deutschImAngebot: boolean, katalogArt = 'de') => ({ url: `https://www.crunchyroll.com/de/${name}`, seriesId, katalog: katalogArt, deutschImAngebot })
+const perName = crKatalogNein({
+  katalog,
+  dub: [seite('maken-ki', 'GM1', false), seite('domestic-girlfriend', 'GD1', false), seite('doppelt', 'GX1', false), seite('doppelt', 'GX2', false), seite('nur-us', 'GU1', false, 'us'), seite('mit-ja', 'GJ1', true), seite('show-b', 'GB9', false)],
+})
+pruefe('Adressname: Serie nicht im Katalog, Messung verneint (zwei Titel)', perName(titel('Maken-Ki!')) === true && perName(titel('Domestic Girlfriend')) === true)
+pruefe('Adressname: nur exakt, kein Anfang', perName(titel('Maken-Ki! Battling Venus')) === false)
+pruefe('Adressname: zwei Kennungen unter einem Namen, US-Katalog, Ja der Messung: keine Auskunft', [titel('Doppelt'), titel('Nur US'), titel('Mit Ja')].every((t) => perName(t) === false))
+pruefe('Adressname: der Katalog geht vor (Show B sagt dort Ja)', perName(titel('Show B')) === false)
+
 if (fehler) {
   console.error(`${fehler} Fehler`)
   process.exit(1)

@@ -279,7 +279,7 @@ export function terminDerMeldung(v: Pick<Vorschlag, 'dates' | 'pause'>): string 
  * beide Kennungen (`["crunchyroll","disc"]`, weil Crunchyroll der Verlag
  * ist) — `platforms[0]` machte daraus einen Streaming-Termin.
  */
-function anbieterDerMeldung(v: Vorschlag): string | undefined {
+export function anbieterDerMeldung(v: Vorschlag): string | undefined {
   /* Gesamt-Feed (`allgemein`): ohne Rubrik ist nicht sicher, ob ein Streaming-Start oder ein Disc-Termin gemeint ist — Bericht ja, Release nein. */
   if (v.category === 'allgemein') return undefined
   if (v.category === 'disc') return v.platforms?.includes('disc') ? 'disc' : undefined

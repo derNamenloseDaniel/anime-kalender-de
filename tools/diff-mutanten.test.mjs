@@ -136,8 +136,8 @@ pruefe('Test daneben (.cjs): node', testFuer('extension/netflix-liste-ansicht.js
 pruefe('.mjs daneben schlägt .cjs daneben', testFuer('extension/x.js', gibt('extension/x.test.cjs', 'extension/x.test.mjs')) === 'node extension/x.test.mjs')
 pruefe('.cjs daneben schlägt Test unter tools/', testFuer('extension/x.js', gibt('extension/x.test.cjs', 'tools/x.test.mjs')) === 'node --require ./extension/test-kontext.cjs extension/x.test.cjs')
 pruefe('Test außerhalb der Erweiterung: ohne Testgerüst', testFuer('tools/x.js', gibt('tools/x.test.cjs')) === 'node tools/x.test.cjs')
-// Echter Grundlauf (25.12.2026): 28 von 167 Tests der Erweiterung sind ohne das Gerüst rot.
-const grundlauf = testFuer('extension/adn.js', gibt('extension/adn.test.cjs'))
+// Echter Grundlauf (25.12.2026): 28 von 167 Tests der Erweiterung sind ohne das Gerüst rot. Dieser liest keine Bot-Datei (Bestandssperre in tests-alle).
+const grundlauf = testFuer('extension/amazon-tageslimit.js', gibt('extension/amazon-tageslimit.test.cjs'))
 pruefe('der erzeugte Befehl fährt den Grundlauf grün', spawnSync(grundlauf, { shell: true, cwd: fileURLToPath(new URL('..', import.meta.url)), timeout: 60000, windowsHide: true }).status === 0)
 const ohne = listeAusDiff('+++ b/pipeline/x.ts\n@@ -1 +1 @@\n+x = a && b\n', () => 'x = a && b', [], () => false)
 pruefe('Datei ohne Test: Mutanten ohne tests, Datei gemeldet', ohne.liste.length === 1 && !ohne.liste[0].tests && ohne.ohneTest[0] === 'pipeline/x.ts')

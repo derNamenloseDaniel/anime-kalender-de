@@ -1,6 +1,6 @@
 ---
 name: zerlegen
-description: "Wenn check:umfang rot ist, Neues in eine Funktion über 80 oder Datei über 800 Zeilen soll oder ein Umbau ohne Verhaltensänderung ansteht: Funktion, Komponente oder Datei sicher zerlegen."
+description: "check:umfang rot, Funktion über 80 oder Datei über 800 Zeilen, Umbau."
 ---
 
 # Zerlegen ohne Verhaltensänderung

@@ -14,7 +14,7 @@ Recherche ein zweites Mal gemacht. Ohne Rückfrage festgehalten wird:
 
 Wohin, in dieser Reihenfolge: projektbezogen → `status.md` des Projekts (Abschnitte
 „Recherche", „Entscheidungen", „Archiv"); werkzeug- oder technikübergreifend →
-`ai_agent_learnings.md`, Vorgehen siehe Skill `erkenntnisse-festhalten`; Ziel, Bauweise,
+`ai_agent_learnings.md`, Vorgehen siehe Blatt `regeln-pflegen`; Ziel, Bauweise,
 Grenzen des Projekts → `CLAUDE.md` bzw. `ARCHITEKTUR.md` im Repo.
 
 **Selbstständig auf das Projektziel hinarbeiten:** Jedes Projekt hat ein in seiner `CLAUDE.md`

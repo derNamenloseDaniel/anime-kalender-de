@@ -1,6 +1,6 @@
 ---
 name: hintergrundprozesse
-description: "Vor jedem Skript oder Job im Hintergrund (run_in_background, Monitor, Schleifen, Dev-Server, Playwright): Register, Frist, Verbote, Aufräumen; auch Subagenten."
+description: "Vor jedem Hintergrundjob, Monitor oder jeder Warteschleife."
 ---
 
 # Hintergrundprozesse: nichts läuft ohne Besitzer, Frist und Eintrag

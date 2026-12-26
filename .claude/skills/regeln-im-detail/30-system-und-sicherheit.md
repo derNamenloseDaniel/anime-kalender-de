@@ -18,7 +18,7 @@ aus Daniels Lautsprechern erzeugen: jedes `<video>`/`<audio>` stumm, kein Autopl
 keine selbsttätige `Audio()`- oder `AudioContext`-Wiedergabe. Die Regel schützt Daniel vor dem
 Agenten, **nicht** den Spieler vor dem Spiel — für gebaute Produkte, Deployments und lokal von
 Daniel selbst geöffnete Server gilt sie ausdrücklich nicht. Klang wird trotzdem **gemessen**
-statt übersprungen. Geltungsbereich, Messverfahren und Begründung im Skill `preview-ton-stumm`.
+statt übersprungen. Geltungsbereich, Messverfahren und Begründung im Blatt `system-und-sicherheit`.
 
 **Ansagen, was auf dem Bildschirm auftaucht:** Alles, was sichtbar auf Daniels Bildschirm
 erscheint, wird **vorher** mit einer kurzen Zeile im Chat angekündigt — Fenster und Dialoge,

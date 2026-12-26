@@ -13,12 +13,6 @@ const FREI = /^(\.claude\/settings\.local\.json|\.claude\/dirigent\/|data\/cache
 // ein Gegenbeispiel zeigen; die Liste darf nur sinken: ein Eintrag, der nicht mehr zutrifft, macht die Prüfung rot.
 const BEKANNT = [
   // Gegenbeispiele und erzeugte Listen (nur lokal vorhanden), absichtlich genannt:
-  '.claude/skills/links-im-windows-client/teil-1-form-und-verstoesse.md: data/dub-batches.md existiert nicht',
-  '.claude/skills/links-im-windows-client/teil-2-falsche-formen.md: data/dub-batches.md existiert nicht',
-  '.claude/skills/links-im-windows-client/teil-3-pflicht-und-pruefung.md: data/youtube-pruefliste.md existiert nicht',
-  '.claude/skills/links-im-windows-client/teil-3-pflicht-und-pruefung.md: data/rtlplus-pruefliste.md existiert nicht',
-  '.claude/skills/links-im-windows-client/teil-3-pflicht-und-pruefung.md: data/netflix-von-hand.md existiert nicht',
-  '.claude/skills/wissen-veraltet-nie/SKILL.md: data/meldungen-ohne-zuordnung.md existiert nicht',
 ]
 const ENDUNG = /\.(md|js|mjs|cjs|ts|tsx|json|jsonl|yaml|yml|sh|txt|css|html)$/
 const PFAD = /(?:^|[\s`'"(])((?:[\w.-]+\/)+[\w.-]+\/?|CLAUDE\.md|ARCHITEKTUR\.md)(?=$|[\s`'"):,;.])/g

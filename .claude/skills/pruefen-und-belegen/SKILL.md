@@ -1,6 +1,6 @@
 ---
 name: pruefen-und-belegen
-description: "Vor jeder Behauptung (Zahl, Datum, Verfügbarkeit, „funktioniert“) an der Quelle prüfen; ab dem zweiten Fix am selben Symptom messen."
+description: "Vor Behauptungen; ab dem zweiten Fix am selben Symptom."
 ---
 
 # Prüfen und belegen, bevor behauptet wird

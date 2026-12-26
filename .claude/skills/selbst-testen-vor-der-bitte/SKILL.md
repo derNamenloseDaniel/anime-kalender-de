@@ -1,6 +1,6 @@
 ---
 name: selbst-testen-vor-der-bitte
-description: "Bevor Daniel um einen Test, Klick oder eine Rückmeldung gebeten wird: alles selbst prüfen, was ohne ihn geht; auch beim Anbinden einer fremden Schnittstelle."
+description: "Bevor Daniel um Test, Klick oder Rückmeldung gebeten wird."
 ---
 
 # Was Daniel prüfen soll, wird vorher selbst geprüft

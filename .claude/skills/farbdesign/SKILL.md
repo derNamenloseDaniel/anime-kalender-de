@@ -1,6 +1,6 @@
 ---
 name: farbdesign
-description: "Vor jeder Farbwahl, jedem neuen Farbtoken, jeder Hervorhebung (Rand, Reiter, Marke, Status) und jeder Farbprüfung der Webseite: Entscheidungsweg, Prüfliste mit Schwellen, Projekt-Tokens, Rechenskript, typische Verstöße."
+description: "Vor Farbwahl, Farbtoken, Hervorhebung oder Farbprüfung der Webseite."
 ---
 
 # Farbdesign — erst Rolle, dann Token, dann rechnen

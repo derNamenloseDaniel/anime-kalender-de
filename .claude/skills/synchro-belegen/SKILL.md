@@ -1,6 +1,6 @@
 ---
 name: synchro-belegen
-description: "Deutsche Synchro eines Titels belegen: Quellenreihenfolge, Suche über Titelvarianten, Berichtsmuster. Vor jeder Beleg-Recherche und jedem Beleg-Auftrag."
+description: "Vor Recherche oder Auftrag, eine deutsche Synchro zu belegen."
 ---
 
 # Synchro belegen

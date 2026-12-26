@@ -1,6 +1,6 @@
 ---
 name: daniel-dateien-pflegen
-description: "stand.md und mockups/index.html bei jedem Merge, Agentenbericht, jeder Entscheidung und jedem erledigten Auftrag nachführen; Hook-Meldung „Daniel-Dateien veraltet?“."
+description: "stand.md oder Mockup-Index nachführen; Hook „Daniel-Dateien veraltet?“."
 ---
 
 # Daniel-Dateien pflegen (Daniel, 09.10.2026; eine Quelle seit 10.10.2026)

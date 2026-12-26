@@ -91,7 +91,7 @@ export const DOKU_AUSNAHMEN = [
   ...aus('schreibt .md-Dateien in einen Temp-Baum (git init im Systemtemp) und misst deren Größe; liest keine Doku des Repos', 'tools/token-kennzahl.test.mjs'),
   ...aus(
     KULISSE,
-    'pipeline/check-lib-direkt-o.ts', 'pipeline/check-patchnotes-historie.ts', 'pipeline/check-patchnotes-historie-flach.ts', 'pipeline/check-patchnotes-tag-grenze.ts', 'pipeline/check-patchnotes-titel-ablauf.ts', 'pipeline/check-patchnotes-vorrat.ts',
+    'pipeline/check-lib-direkt-o.ts', 'pipeline/check-patchnotes-historie.ts', 'pipeline/check-patchnotes-historie-flach.ts', 'pipeline/check-patchnotes-tag-grenze.ts', 'pipeline/check-patchnotes-themen.ts', 'pipeline/check-patchnotes-titel-ablauf.ts', 'pipeline/check-patchnotes-vorrat.ts',
     'tools/bau-vergleich-stand.test.mjs', 'tools/bilder-ordner.test.mjs', 'tools/cartoon-termine-messen.test.mjs', 'tools/datum-sprung-bild.test.mjs', 'tools/disney-kasten-bild.test.mjs', 'tools/einstellungen-bild.test.mjs',
     'tools/kachel-titel-messen.test.mjs', 'tools/kino-kasten-bild.test.mjs', 'tools/md-groesse.test.mjs', 'tools/wissen-abschnitt.test.mjs', 'tools/wissen-aufteilen.test.mjs', 'tools/patchnotes-gestagt.test.mjs', 'tools/wissen-bezeichner.test.mjs', 'tools/wissen-hook-pfade.test.mjs', 'tools/liegegut.test.mjs', 'tools/logik-beleg.test.mjs', 'tools/zug-tests-lauf.test.mjs',
     '.claude/hooks/meldungen-drosseln-test.mjs', '.claude/hooks/watch-test.mjs', 'tools/kontextlast.test.mjs', 'tools/urteile-aus-kopie.test.mjs',

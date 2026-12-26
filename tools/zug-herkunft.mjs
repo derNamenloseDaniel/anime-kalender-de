@@ -104,14 +104,20 @@ export function zugPrVonCommit(gh, sha) {
   return prs.find((p) => p.merge_commit_sha === sha && p.base?.ref === ZUG && p.merged_at)
 }
 
+/** Kennung des Actions-Laufs aus der Adresse eines Checks. */
+const laufVon = (c) => /\/actions\/runs\/(\d+)/.exec(c.detailsUrl ?? '')?.[1]
+
 /**
  * Checks, die vor dem Merge (oder in derselben Sekunde) begannen; ihr Ergebnis zählt, auch wenn es später kam. Alle zählen, wenn die Merge-Zeit
- * unlesbar ist oder die Kette selbst darunter fehlt: Ein erneuter Lauf ersetzt ihren alten Eintrag, ihr Stand beim Merge ist dann nicht zu sehen.
+ * unlesbar ist oder die Kette selbst darunter fehlt oder nur übersprungen war (Entwurf): Ein erneuter Lauf ersetzt ihren alten Eintrag, ihr Stand
+ * beim Merge ist dann nicht zu sehen. Lief beim Merge ein Lauf der Kette, zählen auch seine Jobs, die erst danach begannen.
  */
 function checksBeimMerge(rollup, gemergtAm) {
   const merge = Date.parse(gemergtAm)
-  const vorher = rollup.filter((c) => !(Date.parse(c.startedAt) > merge))
-  return vorher.some((c) => c.name === KETTE_NAME) ? vorher : rollup
+  const danach = (c) => Date.parse(c.startedAt) > merge
+  const ketten = new Set(rollup.filter((c) => c.workflowName === KETTE_NAME && !danach(c)).map(laufVon).filter(Boolean))
+  const zaehlt = rollup.filter((c) => !danach(c) || ketten.has(laufVon(c)))
+  return zaehlt.some((c) => c.name === KETTE_NAME && c.conclusion !== 'SKIPPED') ? zaehlt : rollup
 }
 
 /** Gemergter Unter-PR? { art: 'pr', nr } oder { grund }. Abruffehler werfen (unlesbar). */

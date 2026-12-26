@@ -9,6 +9,19 @@ export type PatchKategorie = (typeof PATCH_KATEGORIEN)[number]
 export const PATCH_SYMBOLE = ['stern', 'schluessel'] as const
 export type PatchSymbol = (typeof PATCH_SYMBOLE)[number]
 
+/**
+ * Kleine Berichtigungen an einzelnen Titeln nennen statt eines Textes ihr Thema. Der Dialog macht daraus je Tag und Thema eine Zeile
+ * (`web/src/lib/patchnotes-tage.ts`): Am 26.12.2026 standen 34 Einträge an einem Tag, zwölf davon über Links.
+ */
+export const PATCH_THEMEN = {
+  links: 'Links führen zum richtigen Angebot',
+  deutsch: 'Angaben zur deutschen Fassung berichtigt',
+  termine: 'Termine und Starttage berichtigt',
+  folgen: 'Folgen und Staffeln berichtigt',
+  angaben: 'Namen und Angaben zu Titeln ergänzt',
+} as const
+export type PatchThema = keyof typeof PATCH_THEMEN
+
 export interface Patchnote {
   /** ISO-Tag, Europe/Berlin. */
   datum: string
@@ -17,6 +30,10 @@ export interface Patchnote {
   text: string
   highlight?: true
   untertitel?: string
+  /** Kleine Berichtigung: `text` ist dann der Satz des Themas, der Dialog bündelt je Tag. */
+  thema?: PatchThema
+  /** Beispiele zum Thema, wie die Seite sie nennt. */
+  titel?: string[]
   /** Überschreibt das Symbol der Kategorie. */
   symbol?: PatchSymbol
   /** Hash-Adresse der Stelle, an der man es sieht („#/datenbank?t=12"). */
@@ -39,9 +56,12 @@ export const MAX_WOERTER = 8
 export const MAX_HIGHLIGHTS_JE_TAG = 2
 /** Mehr Tage zeigt der Dialog nicht (die Zähler der Filter zählen nur diese). */
 export const MAX_TAGE = 30
+const MAX_TITEL = 3
 
 /* `linkGrund` liest nur der Wächter der Titel-Links (`pipeline/lib/patchnotes-links.ts`); ausgeliefert wird es nicht. */
-const FELDER = new Set(['datum', 'kategorie', 'text', 'highlight', 'untertitel', 'symbol', 'link', 'linkGrund'])
+const FELDER = new Set(['datum', 'kategorie', 'text', 'highlight', 'untertitel', 'symbol', 'link', 'linkGrund', 'thema', 'titel'])
+/** Was das Thema ersetzt: Der Satz kommt aus `PATCH_THEMEN`, die Zeile gehört mehreren Einträgen. */
+const OHNE_THEMA = ['text', 'untertitel', 'highlight', 'symbol', 'link'] as const
 /** Nichts, was ein Besucher nicht sehen darf oder nicht versteht (Debug, Pipeline, Prüfungen, Erweiterung, versteckte Einstellungen). */
 export const VERBOTENE_WOERTER = /debug|pipeline|prüf|\bwache|wächter|worker|erweiterung|\bintern|geheim|zusicherung|invariante|workflow|datensatz/i
 const woerter = (s: string): number => s.trim().split(/\s+/).filter(Boolean).length
@@ -50,6 +70,39 @@ export function istTag(s: unknown): s is string {
   if (typeof s !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return false
   const d = new Date(`${s}T00:00:00Z`)
   return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === s
+}
+
+const istTitelListe = (t: unknown): boolean => Array.isArray(t) && t.length > 0 && t.length <= MAX_TITEL && t.every((n) => typeof n === 'string' && n.trim() !== '')
+
+/** Widersprüche eines Eintrags mit `thema` (oder mit `titel` ohne `thema`). */
+function themaFehler(e: Record<string, unknown>): string[] {
+  if (e.thema === undefined) return e.titel === undefined ? [] : ['titel nur zusammen mit thema']
+  const fehler = OHNE_THEMA.filter((k) => e[k] !== undefined).map((k) => `${k} entfällt bei einem thema`)
+  if (!Object.hasOwn(PATCH_THEMEN, String(e.thema))) fehler.push(`thema „${String(e.thema)}“ ungültig (${Object.keys(PATCH_THEMEN).join(', ')})`)
+  if (e.kategorie !== 'bugfix') fehler.push('thema nur bei kategorie bugfix')
+  if (e.titel !== undefined && !istTitelListe(e.titel)) fehler.push(`titel muss eine Liste mit 1 bis ${MAX_TITEL} Namen sein`)
+  return fehler
+}
+
+/** Widersprüche an Form und Stil des Untertitels: höchstens 10 Wörter, kein Satzpunkt („29.11.“ ist ein Datum), kein zweites Thema mit „Dazu“. */
+function untertitelFehler(u: unknown): string[] {
+  if (u === undefined) return []
+  if (typeof u !== 'string' || woerter(u) > 10) return ['untertitel ungültig oder länger als 10 Wörter']
+  const fehler: string[] = []
+  if (!u.trim()) fehler.push('untertitel ist leer')
+  if (/[^\d]\.$/.test(u.trim())) fehler.push(`untertitel endet mit Punkt („${u}“)`)
+  if (/^Dazu\b/.test(u.trim())) fehler.push(`untertitel beginnt ein zweites Thema („${u}“), dafür einen eigenen Eintrag anlegen`)
+  return fehler
+}
+
+/** Widersprüche am Text eines Eintrags ohne `thema`. */
+function textFehler(text: unknown): string[] {
+  if (typeof text !== 'string' || !text.trim()) return ['text fehlt']
+  const anzahl = woerter(text)
+  return [
+    ...(anzahl > MAX_WOERTER ? [`text hat ${anzahl} Wörter, höchstens ${MAX_WOERTER} („${text}“)`] : []),
+    ...(/[.!]$/.test(text.trim()) ? [`text endet mit Satzzeichen („${text}“)`] : []),
+  ]
 }
 
 /** Liefert die Widersprüche der Rohliste aus den YAML-Dateien (`datum` darf fehlen); `namen`: Dateinamen für die Meldungen. Leer heißt in Ordnung. */
@@ -63,21 +116,16 @@ export function pruefePatchnotes(roh: unknown, namen: string[] = []): string[] {
     for (const k of Object.keys(e)) if (!FELDER.has(k)) fehler.push(`${wo}: unbekanntes Feld „${k}“`)
     if (e.datum !== undefined && !istTag(e.datum)) fehler.push(`${wo}: datum „${String(e.datum)}“ ist kein gültiger Tag (JJJJ-MM-TT, in Anführungszeichen)`)
     if (!PATCH_KATEGORIEN.includes(e.kategorie as PatchKategorie)) fehler.push(`${wo}: kategorie „${String(e.kategorie)}“ ungültig`)
-    if (typeof e.text !== 'string' || !e.text.trim()) fehler.push(`${wo}: text fehlt`)
-    else {
-      const anzahl = woerter(e.text)
-      if (anzahl > MAX_WOERTER) fehler.push(`${wo}: text hat ${anzahl} Wörter, höchstens ${MAX_WOERTER} („${e.text}“)`)
-      if (/[.!]$/.test(e.text.trim())) fehler.push(`${wo}: text endet mit Satzzeichen („${e.text}“)`)
-    }
+    for (const f of [...themaFehler(e), ...(e.thema === undefined ? textFehler(e.text) : []), ...untertitelFehler(e.untertitel)]) fehler.push(`${wo}: ${f}`)
     for (const feld of ['text', 'untertitel'] as const) {
       const treffer = typeof e[feld] === 'string' ? VERBOTENE_WOERTER.exec(e[feld]) : null
       if (treffer) fehler.push(`${wo}: ${feld} nennt „${treffer[0]}“ – nur Sichtbares für Besucher (${feld}: „${String(e[feld])}“)`)
     }
-    if (e.untertitel !== undefined && (typeof e.untertitel !== 'string' || woerter(e.untertitel) > 10)) fehler.push(`${wo}: untertitel ungültig oder länger als 10 Wörter`)
     if (e.symbol !== undefined && !PATCH_SYMBOLE.includes(e.symbol as PatchSymbol)) fehler.push(`${wo}: symbol „${String(e.symbol)}“ ungültig`)
     if (e.link !== undefined && (typeof e.link !== 'string' || !e.link.startsWith('#/'))) fehler.push(`${wo}: link muss eine Hash-Adresse („#/…“) sein`)
     if (e.linkGrund !== undefined && (typeof e.linkGrund !== 'string' || !e.linkGrund.trim() || e.link === undefined)) fehler.push(`${wo}: linkGrund nur als Text zu einem link`)
     if (e.highlight !== undefined && e.highlight !== true) fehler.push(`${wo}: highlight nur als true`)
+    if (e.thema !== undefined) return
     if (gesehen.has(String(e.text))) fehler.push(`${wo}: doppelt („${String(e.text)}“)`)
     gesehen.add(String(e.text))
   })
@@ -105,9 +153,11 @@ export function auslieferbarePatchnotes(roh: Record<string, unknown>[]): Patchno
       .map(({ e }): Patchnote => ({
         datum: e.datum as string,
         kategorie: e.kategorie as PatchKategorie,
-        text: e.text as string,
+        text: e.thema === undefined ? (e.text as string) : PATCH_THEMEN[e.thema as PatchThema],
         ...(e.highlight === true && { highlight: true as const }),
         ...(e.untertitel !== undefined && { untertitel: e.untertitel as string }),
+        ...(e.thema !== undefined && { thema: e.thema as PatchThema }),
+        ...(e.titel !== undefined && { titel: e.titel as string[] }),
         ...(e.symbol !== undefined && { symbol: e.symbol as PatchSymbol }),
         ...(e.link !== undefined && { link: e.link as string }),
         ...(typeof e.id === 'string' && { id: e.id }),

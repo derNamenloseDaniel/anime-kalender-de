@@ -84,6 +84,13 @@ const titel = (id: number, dubConfidence: Title['dubConfidence'], keywords: stri
   pruefe('Titelseite: ohne belegte Synchro nie „auf Deutsch“', !seitenTitel('Frieren', haupt('normal', false), true).includes('auf Deutsch') && !seitenTitel('Frieren', haupt('low', true), false).includes('auf Deutsch'))
   pruefe('Titelseite: Cartoon ohne Synchro-Beleg heißt Animationsserie', seitenTitel('Bluey', { ...haupt('low', false), westlich: true } as Title, false) === 'Bluey: Animationsserie und wo sie läuft')
   pruefe('Beschreibung: „Mit deutscher Synchronisation“ nur bei Beleg', synchroSatz(haupt('high', false)) === 'Mit deutscher Synchronisation.' && !/Mit deutscher/.test(synchroSatz(haupt('normal', false)) ?? ''))
+  /* Die belegte Erstausgabe (N117, 127090): Der Satz widerspricht sonst dem Panel, das „Auf Deutsch“ sagt. */
+  const ausgabe = (deErstausgabe: Title['deErstausgabe'], extra: Partial<Title> = {}) => synchroSatz({ ...haupt('normal', false), deErstausgabe, ...extra } as Title)
+  pruefe('Beschreibung: belegte deutsche Ausgabe heißt nicht „noch nicht belegt“', ausgabe({ synchro: true }) === 'Mit deutscher Synchronisation.', ausgabe({ synchro: true }))
+  pruefe('Beschreibung: abgebrochener Dub heißt „Teilweise“', ausgabe({ synchro: true, teil: true }) === 'Teilweise mit deutscher Synchronisation.', ausgabe({ synchro: true, teil: true }))
+  const ohneMarke = ausgabe({ von: '2025-01-10', publisher: 'X' })
+  pruefe('Beschreibung: Ausgabe ohne Synchro-Marke bleibt „noch nicht belegt“', ohneMarke?.includes('noch nicht belegt') === true && ausgabe({ teil: true })?.includes('noch nicht belegt') === true, ohneMarke)
+  pruefe('Beschreibung: Cartoon nennt auch mit Ausgabe keinen Satz', ausgabe({ synchro: true }, { westlich: true }) === null)
   const krumen = titelKrumen('Naruto', `${SITE}t/2/`, true)
   pruefe('Brotkrumen: Start › Verzeichnis › Buchstabe › Titel, als HTML mit Rücklinks und als BreadcrumbList', krumen.map((k) => k.name).join('|') === 'Anime-Kalender|Titel von A bis Z|N|Naruto' && brotkrumenHtml(krumen).includes(`<a href="${SITE}"`) && brotkrumenJsonLd(krumen).includes('"position":4'))
   pruefe('Brotkrumen: ein Titel außerhalb des Verzeichnisses führt zur Startseite', titelKrumen('X', `${SITE}t/x/`, false).length === 2)

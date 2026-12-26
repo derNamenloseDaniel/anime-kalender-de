@@ -34,6 +34,11 @@ try {
   pruefe('Struktur: Quellen, Datum und Umfang sind Pflicht', satzDateiFehler([{ datei: 'a', eintraege: [{ id: 1, satz: 's', quellen: [], geprueftAm: 'gestern', umfang: 'staffel' as never }] }]).length === 3)
   pruefe('Lader: fehlender Ordner ist leer', ladeSaetze(join(ordner, 'gibt-es-nicht')).length === 0)
 
+  /* Ein wörtlich gleicher Satz passt höchstens zu einem Teil (87482/87483, 26.12.2026); mit `umfang: reihe` zeigt ihn die Seite nicht. */
+  const gleich = (...umfang: ('reihe' | undefined)[]) => satzDateiFehler([{ datei: 'a', eintraege: umfang.map((u, i) => ({ id: i + 11, satz: i % 2 ? 'Derselbe Satz. ' : 'Derselbe Satz.', quellen: ['x'], geprueftAm: '2026-12-26', ...(u && { umfang: u }) })) }])
+  pruefe('Struktur: derselbe Satz bei drei Titeln wird beim zweiten und dritten gemeldet', gleich(undefined, undefined, undefined).map((z) => /Titel (\d+): gleicher Satz wie Titel 11/.exec(z)?.[1]).join() === '12,13', gleich(undefined, undefined, undefined).join('; '))
+  pruefe('Struktur: gilt er nur für einen Titel und sonst für die Reihe, ist es in Ordnung', gleich('reihe', undefined, 'reihe').length === 0 && gleich(undefined, 'reihe').length === 0 && gleich('reihe', 'reihe').length === 0)
+
   /* Bau: nur die ersten Einträge ohne Fehler; Reihe wird gekennzeichnet, de/en bleiben. */
   const gut = [dateien[0]!]
   const syn: Record<number, SynopsisEintrag> = { 1: { de: 'Text', en: 'Text en' } }

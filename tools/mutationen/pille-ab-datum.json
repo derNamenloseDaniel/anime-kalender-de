@@ -4932,13 +4932,13 @@
     ]
   },
       {
-    "name": "web/src/components/detail/wege-zeilen.tsx:139 Objekt-Eigenschaft entfernt s",
+    "name": "web/src/components/detail/wege-zeilen.tsx:152 Objekt-Eigenschaft entfernt s",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "s",
         "ersetze": "...{}",
-        "zeile": 139,
+        "zeile": 152,
         "nr": 2
       }
     ],

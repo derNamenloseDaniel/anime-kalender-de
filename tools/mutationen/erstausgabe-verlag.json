@@ -219,13 +219,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-7-angebot-termine.ts:27 Objekt-Eigenschaft entfernt handNein",
+    "name": "pipeline/bau/13-7-angebot-termine.ts:32 Objekt-Eigenschaft entfernt handNein",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-7-angebot-termine.ts",
         "suche": "handNein",
         "ersetze": "...{}",
-        "zeile": 27
+        "zeile": 32
       }
     ],
     "tests": [

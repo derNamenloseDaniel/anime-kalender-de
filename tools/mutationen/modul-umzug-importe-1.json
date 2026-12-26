@@ -308,13 +308,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug.mjs:282 Zahl 0 → 1",
+    "name": "tools/modul-umzug.mjs:286 Zahl 0 → 1",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug.mjs",
         "suche": "0",
         "ersetze": "1",
-        "zeile": 282,
+        "zeile": 286,
         "nr": 1
       }
     ],
@@ -323,13 +323,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug.mjs:282 Zahl 0 → 1",
+    "name": "tools/modul-umzug.mjs:286 Zahl 0 → 1",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug.mjs",
         "suche": "0",
         "ersetze": "1",
-        "zeile": 282,
+        "zeile": 286,
         "nr": 3
       }
     ],

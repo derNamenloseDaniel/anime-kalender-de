@@ -574,13 +574,13 @@
     ]
   },
   {
-    "name": "tools/wissensbaum-erhalt.mjs:31 Zahl 1 → 0",
+    "name": "tools/wissensbaum-erhalt.mjs:32 Zahl 1 → 0",
     "aenderungen": [
       {
         "datei": "tools/wissensbaum-erhalt.mjs",
         "suche": "1",
         "ersetze": "0",
-        "zeile": 31
+        "zeile": 32
       }
     ],
     "tests": [

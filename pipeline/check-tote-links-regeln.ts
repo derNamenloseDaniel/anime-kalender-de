@@ -33,7 +33,7 @@ const a = (ziel: string) => `<a href="${ziel}">x</a>`
 /** Ein heiles `dist/`: jede Art Verweis, die die Seiten nutzen. */
 function heil(): void {
   rmSync(dist, { recursive: true, force: true })
-  schreibe('index.html', [a(`${S}t/1/`), a(`${S}t/2/#/woche`), a(S), a('/assets/a.css?v=1'), a('#/abo'), a('#/datenbank?t=2&amp;d=2099'), a(`${S}#/datenbank?t=-900001`), a('https://fremd.example/t/9/'), a('//fremd.example/x'), a('mailto:a@example.org'), a('webcal:x'), a('/t/1')].join(''))
+  schreibe('index.html', [a(`${S}t/1/`), a(`${S}t/2/#/woche`), a(S), a('/assets/a.css?v=1'), a('#/abo'), a('#/datenbank?t=2&amp;d=2099'), a(`${S}#/datenbank?t=-900001`), a(`${S}#/woche?t=-100900001`), a('https://fremd.example/t/9/'), a('//fremd.example/x'), a('mailto:a@example.org'), a('webcal:x'), a('/t/1')].join(''))
   schreibe('t/1/index.html', `<meta property="og:url" content="${S}t/1/"><link rel="canonical" href="${S}t/1/">${a('../2/')}`)
   schreibe('t/2/index.html', a(`${S}t/1/`))
   schreibe('t/3/index.html', `<meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=${S}t/1/">`)
@@ -41,6 +41,7 @@ function heil(): void {
   schreibe(daten('titles.json'), '[{"id":1}]')
   schreibe(daten('ohne-synchro.json'), '[{"id":2}]')
   schreibe(daten('cartoons.json'), '[{"id":-900001}]')
+  schreibe(daten('animationsfilme.json'), '[{"id":-100900001}]')
   schreibe(daten('meta.json'), '{"platforms":["netflix","unbekannt"]}')
   for (const p of [...PLATTFORMEN, 'unbekannt']) schreibe(daten(`feeds/platform-${p}.ics`), ICS)
   schreibe(daten('feeds/all.ics'), ICS.replaceAll('VEVENT', 'VTIMEZONE'))
@@ -53,7 +54,7 @@ heil()
 const gut = toteLinks(dist, R)
 pruefe('heiles dist: kein Befund', gut.fehler.length === 0, gut.fehler)
 pruefe('Zählung: 4 Seiten, 3 Sitemap-Adressen, 18 Feeds', gut.seiten === 4 && gut.sitemap === 3 && gut.feeds === 18, gut)
-pruefe('Verweise: 8 intern auf der Startseite, 3 + 1 + 1 auf den Titelseiten', gut.verweise === 13, gut.verweise)
+pruefe('Verweise: 9 intern auf der Startseite, 3 + 1 + 1 auf den Titelseiten', gut.verweise === 14, gut.verweise)
 
 /* Jeder tote Verweis einzeln, je Art einer. */
 for (const [name, html] of [

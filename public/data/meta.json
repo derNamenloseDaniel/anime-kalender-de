@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-26T17:29:33.623Z",
+  "generatedAt": "2026-12-26T19:47:59.899Z",
   "titleCount": 2946,
   "belegtCount": 2664,
-  "releaseCount": 1097,
-  "eventCount": 4787,
+  "releaseCount": 1142,
+  "eventCount": 4832,
   "genres": [
     "Action",
     "Adventure",
@@ -168,12 +168,12 @@
     "Zukunft"
   ],
   "platforms": [
+    "kino",
     "disneyplus",
     "netflix",
     "crunchyroll",
     "adn",
     "disc",
-    "kino",
     "rtlplus",
     "primevideo",
     "joyn",
@@ -286,6 +286,8 @@
     "ZDFtivi Amazon Channel"
   ],
   "years": [
+    2029,
+    2028,
     2027,
     2026,
     2025,

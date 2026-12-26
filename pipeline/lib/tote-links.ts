@@ -90,7 +90,7 @@ function bekannteKennungen(dist: string): Set<number> {
     const pfad = join(dist, 'data', name)
     return existsSync(pfad) ? (JSON.parse(text(pfad)) as { id: number }[]) : []
   }
-  return new Set(['titles.json', 'ohne-synchro.json', 'cartoons.json'].flatMap(lies).map((t) => t.id))
+  return new Set(['titles.json', 'ohne-synchro.json', 'cartoons.json', 'animationsfilme.json'].flatMap(lies).map((t) => t.id))
 }
 
 function meldeEinzeln(befund: LinkBefund, zeile: string): void {

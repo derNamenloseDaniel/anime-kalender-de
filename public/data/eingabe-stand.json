@@ -20,5 +20,21 @@
     "tv-programm": "2026-12-26T15:02:59.306Z",
     "wikipedia-folgen": "2026-12-26T04:12:52.497Z"
   },
-  "zurueck": []
+  "zurueck": [
+    {
+      "eingabe": "crunchyroll-neu",
+      "alt": "2026-12-26T19:02:22.263Z",
+      "neu": "2026-12-26T15:02:01.696Z"
+    },
+    {
+      "eingabe": "crunchyroll-woche",
+      "alt": "2026-12-26T19:02:20.643Z",
+      "neu": "2026-12-26T15:01:59.118Z"
+    },
+    {
+      "eingabe": "tv-programm",
+      "alt": "2026-12-26T19:02:55.024Z",
+      "neu": "2026-12-26T15:02:59.306Z"
+    }
+  ]
 }

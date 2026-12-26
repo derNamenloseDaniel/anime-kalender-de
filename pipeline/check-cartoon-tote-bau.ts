@@ -75,7 +75,7 @@ try {
   const NF = (id: number) => `https://www.netflix.com/title/9${id}`
   const weitere = [103, 104, 105, 106, 107]
   const anime = (id: number) => ({ id, slug: `anime-${id}`, titleEn: `Anime ${id}`, streams: [] })
-  writeFileSync(join(wurzel, 'data', 'cartoon-umzug.json'), JSON.stringify([[-444, 100], [-555, 101], [-666, 102], ...weitere.map((id) => [-id, id])]))
+  writeFileSync(join(wurzel, 'data', 'cartoon-umzug.json'), JSON.stringify([[-444, 100], [-555, 101], [-666, 102], ...weitere.map((id) => [-id, id]), [-1104, 104]]))
   writeFileSync(join(wurzel, 'public', 'data', 'titles.json'), JSON.stringify([anime(100), anime(101), anime(102), ...weitere.map(anime), { ...anime(108), streams: [{ platform: 'netflix', url: '' }] }]))
   writeFileSync(join(wurzel, 'public', 'data', 'cartoons.json'), JSON.stringify([alsTitel(eintrag(999, 'Unbeteiligt'))]))
   const mitNetflix = [100, ...weitere, 108]
@@ -93,6 +93,7 @@ try {
     '-555': eintrag(555, 'Tot', { tmdbTot: '2026-11-11' }),
     '-666': eintrag(666, 'TotMitAdn', { tmdbTot: '2026-11-11', adnId: 9 }),
     ...Object.fromEntries(weitere.map((id) => [-id, eintrag(id, `Weiterer ${id}`)])),
+    '-1104': eintrag(1104, 'Zweiter Cartoon desselben Anime', { anbieterDe: ['Disney Plus'] }),
   }))
   const alt = console.log
   const altWarn = console.warn
@@ -117,7 +118,7 @@ try {
   pruefe('Adresse: der übernommene Anbieter trägt die Seite, die JustWatch für den Anime nennt', url(100) === NF(100), titel)
   pruefe('Adresse: nennt JustWatch dort nur einen anderen Dienst, bleibt sie leer', url(102) === '', titel)
   pruefe('Adresse: eine tote Seite kommt nicht an den Weg', url(103) === '' && anbieter(103) === 1, titel)
-  pruefe('Adresse: verneint ein Handbeleg genau diese Seite, entfällt der Weg; ein Nein für eine andere Seite nicht', anbieter(104) === 0 && url(105) === NF(105), titel)
+  pruefe('Adresse: verneint ein Handbeleg genau diese Seite, entfällt der Weg, der des zweiten Cartoons (Disney+) bleibt; ein Nein für eine andere Seite nicht', url(104) === 'https://www.disneyplus.com/x' && url(105) === NF(105), titel)
   pruefe('Adresse: ein Titel mit geteiltem TMDB-Film nimmt keine', url(106) === '', titel)
   pruefe('Adresse: ein Handverweis geht vor', url(107) === '', titel)
   pruefe('Adresse: ein alter leerer Weg eines Titels ohne neuen Anbieter bleibt, wie er ist', url(108) === '', titel)

@@ -47,7 +47,7 @@ export type AdressQuellen = Omit<Parameters<typeof fuelleWegAdressen>[0], 'title
  * Schreibt die Anbieter in die Titel-Dateien von `ausgabe` (nur die Prüfung nimmt einen anderen Ordner als `OUT`). TMDB nennt nur den Dienst: Die Wege kommen nach
  * `11-2-8` dazu und standen ohne Ziel da (26.12.2026: My Daemon, Miraculous). Mit `quellen` nehmen sie hier die Seite, die JustWatch für den Anime nennt.
  */
-export function uebernehmeAnbieter(umzug: [number, number][], cartoons: Map<number, Title>, ausgabe = OUT, quellen?: AdressQuellen): number {
+export function uebernehmeAnbieter(umzug: [number, number][], cartoons: Map<number, Title>, ausgabe: string, quellen?: AdressQuellen): number {
   const handNein = neinHandbelege(loadDubChecks())
   const ergaenzt = new Set<number>()
   for (const datei of ANIME_DATEIEN) {

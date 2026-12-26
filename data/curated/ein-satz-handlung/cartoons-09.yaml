@@ -16,7 +16,7 @@
   quellen: [tmdb] # https://www.themoviedb.org/tv/100424?language=en-US
   geprueftAm: 2026-12-26
 - id: -100746
-  satz: "Die fünf Buddis leben auf dem erfundenen Planeten Buddi Kotti, und jeder von ihnen trägt einen Namen, der auf Finnisch etwas bedeutet."
+  satz: "Die fünf Buddis leben auf dem erfundenen Planeten Buddi Kotti, und ihre Namen sind aus dem Finnischen abgeleitet."
   quellen: [wikipedia]
   geprueftAm: 2026-12-26
 - id: -101525
@@ -280,7 +280,7 @@
   quellen: [tmdb, wikipedia]
   geprueftAm: 2026-12-26
 - id: -82122
-  satz: "Marcus landet mitten in seinem Lieblingsvideospiel und jagt dort den Scherben eines Spiegels nach, wobei ihm der Schurke Vipkrad in die Quere kommt."
+  satz: "Marcus darf endlich Teil drei seines Lieblingsspiels spielen, jagt Stücken eines Spiegels nach und bekommt es mit dem Schurken Vipkrad zu tun."
   quellen: [anbieter] # https://tv.apple.com/de/show/marcus-level/umc.cmc.5neep57xlrkgpgn450laeydyk?l=en
   geprueftAm: 2026-12-26
 - id: -82140

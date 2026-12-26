@@ -49,9 +49,9 @@ const titel = (): Title =>
     streams: [{ platform: 'adn', url: '', dub: true, dubRanges: [{ from: 1, to: 10, dub: true }] }],
   }) as unknown as Title
 
-function panel(release: Release, heute: string) {
+function panel(release: Release, heute: string, roh: Title = titel()) {
   const jetzt = new Date(`${heute}T20:00:00Z`)
-  const title = titelMitTerminBereichen(titel(), [release], jetzt)!
+  const title = titelMitTerminBereichen(roh, [release], jetzt)!
   const pille = folgenAuskunft({ releases: [release], title, t, releaseJePlattform: new Map([['adn', release]]), today: heute, jetzt })(title.streams![0]!)
   return { pille, antwort: berechneAntwort({ title, releases: [release], today: heute, jetzt }) }
 }
@@ -73,6 +73,13 @@ const laeuftOffen = panel(wochen('offen'), MITTENDRIN).pille
 pruefe('laufend, Termin offen: Pille nennt die belegten 1–10, nicht die Sendefolgen', laeuftOffen === bereich('1–10'), laeuftOffen)
 const laeuftDe = panel(wochen(), MITTENDRIN).pille
 pruefe('laufend, deutscher Termin: Pille 1–11', laeuftDe.endsWith(bereich('1–11')), laeuftDe)
+
+const ohneBereiche = { ...titel(), streams: [{ platform: 'adn', url: '' }] } as unknown as Title
+const sendefolgen = panel(wochen('offen'), MITTENDRIN, ohneBereiche).pille
+pruefe('Weg ohne deutsche Bereiche („Sprache offen“): die Sendefolgen wie bisher', sendefolgen === bereich('1–11'), sendefolgen)
+const weiter = { ...titel(), episodes: 13, streams: [{ ...titel().streams![0]!, dubRanges: [{ from: 1, to: 13, dub: true }] }] } as Title
+const ueberPlan = panel(wochen(), SPAET, weiter).pille
+pruefe('beendeter Plan: Ein Beleg über ihn hinaus bleibt stehen', ueberPlan.endsWith(bereich('1–13')), ueberPlan)
 
 /* Mehrere Releases eines Anbieters: Mit deutschen Bereichen zählt auch die Summe nur die Termine ohne Sprachvermerk. */
 const teil = (slug: string, von: number, anzahl: number, releaseType: 'batch' | 'weekly', sprache?: 'offen'): Release =>
@@ -105,6 +112,9 @@ const batch = (bis: number, sprache?: 'offen'): Release =>
   ({ releaseType: 'batch', sprache, schedule: { firstEpisodeDate: '2026-10-02', episodeCount: bis } }) as unknown as Release
 const hoechste = verfuegbareFolgen({ art: 'fertig', raus: 5, gesamt: 24, gesamtAbgeleitet: false }, { releases: [batch(12), batch(20, 'offen')], heute: SPAET })
 pruefe('„gesehen bis“ zählt nur Termine ohne Sprachvermerk', hoechste === 12, hoechste)
+
+const amStarttag = verfuegbareFolgen({ art: 'fertig', raus: 5, gesamt: 24, gesamtAbgeleitet: false }, { releases: [batch(12)], heute: '2026-10-02' })
+pruefe('„gesehen bis“: am Starttag zählt der Termin schon', amStarttag === 12, amStarttag)
 
 /* Gemeldeter Prime-Kanal nach dem Starttag: Er bleibt, wie im Kalender. */
 const kanalTermin = (slug: string, extra: object): Release =>

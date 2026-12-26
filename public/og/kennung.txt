@@ -180,7 +180,7 @@ aoashi-staffel-2-crunchyroll-de-2026-10-25 c5ba3ee332
 apothecary-diaries-s1-steelbook 92647fae7b
 apothecary-diaries-s2-vol1 3007af0d1b
 apothecary-diaries-s2-vol2 d0be293bb8
-apothecary-diaries-s3-cour1 eee3e6be75
+apothecary-diaries-s3-cour1 fa9d3729fc
 appraisal-aristocrat-s3-crunchyroll a9aa0b1530
 armed-girl-s-machiavellism-crunchyroll-de-2020-11-24 f42ab78e4f
 armed-girl-s-machiavellism-herzklopfen-betriebsausflug-der-fuenf-schw-2020-11-24 532e2a4921
@@ -192,8 +192,8 @@ as-a-reincarnated-aristocrat-s2-vol1 dee40b98cb
 as-a-reincarnated-aristocrat-s2-vol2 6d7cb414b2
 atelier-of-witch-hat-crunchyroll-de-2026-04-06 7e7cf1509e
 attack-on-titan-final-season-steelbook e10230742d
-auto-10012621-tv-super-rtl e1cfc0bafc
-auto-10012621-tv-toggo-plus e1cfc0bafc
+auto-10012621-tv-super-rtl 2ea340da33
+auto-10012621-tv-toggo-plus 2ea340da33
 auto-10016008-tv-super-rtl ea7b15f09a
 auto-10016008-tv-toggo-plus ea7b15f09a
 auto-101291-adn 7cde5193b8
@@ -231,7 +231,7 @@ auto-143103-kino 2812d1e911
 auto-14713-primevideo e086f807b7
 auto-148969-disc 53fa530843
 auto-15-tv-prosieben-maxx a905974750
-auto-150672-joyn 46bdc3d688
+auto-150672-joyn 78877d73bf
 auto-153288-disc 86e472f344
 auto-15377-primevideo 57962c4771
 auto-154965-netflix 8dd1660bc1
@@ -244,7 +244,7 @@ auto-158927-disc 91d069ceee
 auto-1638-primevideo 949f2b8240
 auto-164-disc 462705ef6b
 auto-16498-primevideo 9c0d32090f
-auto-165159-rtlplus-staffel-3 0104334ca5
+auto-165159-rtlplus-staffel-3 f8598df2a8
 auto-165159-tv-toggo-plus 635f812453
 auto-16592-primevideo db0e4176bf
 auto-166216-netflix 8b838a152a
@@ -329,7 +329,7 @@ auto-9181-primevideo 658c520eaf
 auto-97682-primevideo 8b29e34269
 auto-98659-disneyplus 7e701f48e6
 auto-99263-disneyplus 527972b216
-auto-a2y-100181-tv-prosieben-maxx cef1cbf4f4
+auto-a2y-100181-tv-prosieben-maxx 5047d5cc5a
 auto-a2y-10019527-disc-2027-03-05 62fd7c0839
 auto-a2y-100723-tv-prosieben-maxx a76491f00e
 auto-a2y-101249-tv-prosieben-maxx d5f141fb0b
@@ -337,7 +337,7 @@ auto-a2y-101317-tv-prosieben-maxx 4812ae7210
 auto-a2y-101759-disc-2026-12-04 9d2adb6c7c
 auto-a2y-108553-tv-prosieben-maxx 1451052868
 auto-a2y-110547-disc-2027-01-29 697cdd2db1
-auto-a2y-119978-tv-prosieben-maxx f4a407c1b6
+auto-a2y-119978-tv-prosieben-maxx b9ac9ba5dd
 auto-a2y-124080-disc-2027-02-05 71b51d6399
 auto-a2y-12477-tv-prosieben-maxx 3a332d71c9
 auto-a2y-128715-disc-2027-02-19 34c8486626
@@ -345,7 +345,7 @@ auto-a2y-128893-disc-2027-03-05 8654ec9637
 auto-a2y-129193-disc-2027-01-08 7884cedf50
 auto-a2y-133845-aniverse 4114579a3d
 auto-a2y-151801-disc-2027-02-05 9ee4dfa625
-auto-a2y-164-tv-prosieben-maxx 28433a6792
+auto-a2y-164-tv-prosieben-maxx 737e1368f8
 auto-a2y-170695-primevideo 296dcbb2d4
 auto-a2y-1735-disneyplus-folge-284-348 d3e65c1a95
 auto-a2y-176276-disc-2027-05-21 d8356f7943
@@ -358,8 +358,8 @@ auto-a2y-180746-disc-2027-01-29 d3ba8e7abc
 auto-a2y-186794-disc-2027-03-05 8402f2a334
 auto-a2y-198113-disc-2027-01-29 f5326a762f
 auto-a2y-20701-aniverse b024a8df6e
-auto-a2y-20802-tv-prosieben-maxx 57b1a04e16
-auto-a2y-21500-tv-prosieben-maxx 4f9d354b99
+auto-a2y-20802-tv-prosieben-maxx 7693d84f1c
+auto-a2y-21500-tv-prosieben-maxx 502a4acd02
 auto-a2y-2225-primevideo 689e8a8976
 auto-a2y-2571-primevideo 017b7a0ff1
 auto-a2y-2836-primevideo 4a0a19b4c5
@@ -371,8 +371,8 @@ auto-a2y-759-tv-zdfneo 1d77613a7d
 auto-a2y-8373-primevideo 017b7a0ff1
 auto-a2y-8373-rtlplus d34bc4af78
 auto-a2y-966-disc-2027-01-29 0a472de3f7
-auto-a2y-97734-tv-prosieben-maxx 004e5148cc
-auto-a2y-98402-tv-prosieben-maxx 6f52c9c12e
+auto-a2y-97734-tv-prosieben-maxx 470d2952c5
+auto-a2y-98402-tv-prosieben-maxx bf751cfad2
 auto-c204084-crunchyroll 87887e18a1
 avatar-die-sieben-haefen-paramountplus 38620d1db3
 ayakashi-triangle-crunchyroll-de-2023-01-30 bc92838127
@@ -465,7 +465,7 @@ cr-GT00371869 8e0a69345b
 cr-GT00371893 33743e4200
 cr-GT00378078 910b291c17
 cr-GT00383994 e995a5b193
-cr-GT00383999 84b8087dea
+cr-GT00383999 21da523001
 cr-GT00384004 80ea4b2bcd
 cr-GT00384006 7680df266a
 cr-GT00384015 6b7146c94b
@@ -517,7 +517,7 @@ detektiv-conan-film-28-disc fb09f813cd
 detektiv-conan-folge-484-486-crunchyroll cf77281fc5
 detektiv-conan-movie-29-kino e2f78fb287
 devil-may-cry-s2-netflix 12b59ea07b
-devils-crest-primevideo bc997a299c
+devils-crest-primevideo f0fe4400e8
 die-biene-maja-staffel-1-rtlplus 6285508d09
 die-parallelwelt-chroniken-des-aristokraten-crunchyroll-de-2023-04-30 a7eba59b20
 die-schleim-tagebuecher-crunchyroll-de-2021-09-17 5724861145
@@ -817,7 +817,7 @@ nukitashi-vol1 5e45d4f0a3
 nyaight-of-the-living-cat-crunchyroll-de-2025-07-27 a22a3268c0
 one-piece-film-red-crunchyroll-de-2023-09-01 03026a4cae
 one-piece-s4-s8-disneyplus 90b705f97f
-one-piece-whole-cake-island-prosieben-maxx 42b0f79ddf
+one-piece-whole-cake-island-prosieben-maxx 27423e444b
 one-punch-man-s1-disneyplus f5a50519a8
 one-punch-man-s2-disneyplus f2ea3a8fa4
 orient-cour-2-crunchyroll-de-2022-09-19 aa819bfd4b
@@ -1004,7 +1004,7 @@ thunder-3 14e0580455
 to-be-hero-x-crunchyroll-de-2025-04-05 4e7b149f58
 to-love-ru-darkness-2nd-specials-komplettset-2024-03-08 5ca409bc24
 tokyo-revengers-crunchyroll-de-2021-05-29 23af5d3131
-tokyo-revengers-s3-disneyplus a0efa5ae3f
+tokyo-revengers-s3-disneyplus f5755c92b3
 tomb-raider-king 198f14cc74
 tomo-chan-is-a-girl-crunchyroll-de-2023-01-26 afebcfb1d7
 tougen-anki-crunchyroll-de-2025-11-14 a867a2a0f4

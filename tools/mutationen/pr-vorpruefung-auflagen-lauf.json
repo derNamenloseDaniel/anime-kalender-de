@@ -1,9 +1,9 @@
 [
-  {"name":"pr-vorpruefung.mjs Beleg nicht verdrahtet","datei":"tools/pr-vorpruefung.mjs","suche":"...beleg.rot, ","ersetze":"","zeile":284,"tests":["node tools/pr-vorpruefung-lauf.test.mjs"]},
-  {"name":"pr-vorpruefung.mjs Ankerziel nicht verdrahtet","datei":"tools/pr-vorpruefung.mjs","suche":"...ankerZiel, ","ersetze":"","zeile":284,"tests":["node tools/pr-vorpruefung-lauf.test.mjs"]},
-  {"name":"pr-vorpruefung.mjs Größe nicht verdrahtet","datei":"tools/pr-vorpruefung.mjs","suche":"...diffGroesse(basisRef)]","ersetze":"]","zeile":284,"tests":["node tools/pr-vorpruefung-lauf.test.mjs"]},
-  {"name":"pr-vorpruefung.mjs betroffene Tests nicht verdrahtet","datei":"tools/pr-vorpruefung.mjs","suche":"rot.push(...pruefungen.rot)","ersetze":"","zeile":286,"tests":["node tools/pr-vorpruefung-lauf.test.mjs"]},
-  {"name":"pr-vorpruefung.mjs Hinweis Verdrahtung fehlt","datei":"tools/pr-vorpruefung.mjs","suche":"...verdrahtungHinweise({ nameStatus, diff: diffNull }), ","ersetze":"","zeile":287,"tests":["node tools/pr-vorpruefung-lauf.test.mjs"]},
-  {"name":"pr-vorpruefung.mjs Hinweis nicht gelaufene Tests fehlt","datei":"tools/pr-vorpruefung.mjs","suche":", ...pruefungen.gelb]","ersetze":"]","zeile":287,"tests":["node tools/pr-vorpruefung-lauf.test.mjs"]},
+  {"name":"pr-vorpruefung.mjs Beleg nicht verdrahtet","datei":"tools/pr-vorpruefung.mjs","suche":"...beleg.rot, ","ersetze":"","zeile":286,"tests":["node tools/pr-vorpruefung-lauf.test.mjs"]},
+  {"name":"pr-vorpruefung.mjs Ankerziel nicht verdrahtet","datei":"tools/pr-vorpruefung.mjs","suche":"...ankerZiel, ","ersetze":"","zeile":286,"tests":["node tools/pr-vorpruefung-lauf.test.mjs"]},
+  {"name":"pr-vorpruefung.mjs Größe nicht verdrahtet","datei":"tools/pr-vorpruefung.mjs","suche":"...diffGroesse(basisRef)]","ersetze":"]","zeile":286,"tests":["node tools/pr-vorpruefung-lauf.test.mjs"]},
+  {"name":"pr-vorpruefung.mjs betroffene Tests nicht verdrahtet","datei":"tools/pr-vorpruefung.mjs","suche":"rot.push(...pruefungen.rot)","ersetze":"","zeile":288,"tests":["node tools/pr-vorpruefung-lauf.test.mjs"]},
+  {"name":"pr-vorpruefung.mjs Hinweis Verdrahtung fehlt","datei":"tools/pr-vorpruefung.mjs","suche":"...verdrahtungHinweise({ nameStatus, diff: diffNull }), ","ersetze":"","zeile":289,"tests":["node tools/pr-vorpruefung-lauf.test.mjs"]},
+  {"name":"pr-vorpruefung.mjs Hinweis nicht gelaufene Tests fehlt","datei":"tools/pr-vorpruefung.mjs","suche":", ...pruefungen.gelb]","ersetze":"]","zeile":289,"tests":["node tools/pr-vorpruefung-lauf.test.mjs"]},
   {"name":"Kontrolle","aenderungen":[],"tests":["node tools/pr-vorpruefung-lauf.test.mjs"]}
 ]

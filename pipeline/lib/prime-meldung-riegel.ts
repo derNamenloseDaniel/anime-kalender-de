@@ -1,12 +1,12 @@
 import { resolve } from 'node:path'
 import { ROOT, readJson } from './util.ts'
 import { istEntfernt, ladeBelegeEntfernt, type BelegEntfernt } from './belege-entfernt.ts'
-import { adressGleich, type DubCheck } from './dub-confirmed.ts'
+import { belegeZurAdresse } from './belege-je-adresse.ts'
+import type { DubCheck } from './dub-confirmed.ts'
 
 /** Führt ein Handbeleg eines **anderen** Titels diese Adresse auf dieser Plattform? Dann gilt die Meldung nicht ihr. */
 export function adresseFremdBelegt(alleChecks: DubCheck[], titleId: number, plattform: string, adresse: string | null): boolean {
-  if (!adresse) return false
-  return alleChecks.some((c) => c.platform === plattform && c.url && c.anilistId !== titleId && adressGleich(c.url, adresse))
+  return belegeZurAdresse(alleChecks, plattform, adresse).some((c) => c.anilistId !== titleId)
 }
 
 /**
@@ -15,11 +15,7 @@ export function adresseFremdBelegt(alleChecks: DubCheck[], titleId: number, plat
  * Bewusst nicht `wegVerneint`: Das sperrt die ganze Plattform und würde 11 Wege entfernen, die der Datensatz heute führt (Messung 19.10.2026).
  */
 export function adresseVerneint(alleChecks: DubCheck[], titleId: number, plattform: string, adresse: string | null): boolean {
-  if (!adresse) return false
-  return alleChecks.some(
-    (c) =>
-      c.anilistId === titleId && c.platform === plattform && c.url && adressGleich(c.url, adresse) && (c.available === false || c.dub === false),
-  )
+  return belegeZurAdresse(alleChecks, plattform, adresse).some((c) => c.anilistId === titleId && (c.available === false || c.dub === false))
 }
 
 /** Der eine Zugang zu `data/prime-zugeordnet.json`: Meldungen ohne die in `data/belege-entfernt.yaml` gesperrten Seiten, für jeden Leser und den Zuordner-Schreibweg. */

@@ -6,6 +6,7 @@
 import { adressGleich, adressKern } from '../../shared/adresse-kern.ts'
 import { resolve } from 'node:path'
 import { istEntfernt, ladeBelegeEntfernt } from './belege-entfernt.ts'
+import { belegeZurAdresse } from './belege-je-adresse.ts'
 import { belegSeitenKern } from './kanal-titel.ts'
 import { loadDubChecks, type DubCheck } from './dub-confirmed.ts'
 import { ladeMerkliste, mitMerkliste } from './kanal-merkliste.ts'
@@ -32,7 +33,7 @@ export function ladeKanalWissen(): DubCheck[] {
 
 /** Steht diese Adresse des Titels als Kanal-Seite im Kanal-Wissen? Ersetzt den Handbeleg der Adresse, wenn der Lauf keinen hat (zurückgestellt). */
 export function kanalAdresseGemerkt(checks: DubCheck[], titleId: number, plattform: string, adresse: string | null): boolean {
-  return kanalWissen(checks).some((c) => c.kanalOhneBeleg === true && c.anilistId === titleId && c.platform === plattform && adressGleich(c.url, adresse ?? undefined))
+  return belegeZurAdresse(kanalWissen(checks), plattform, adresse).some((c) => c.kanalOhneBeleg === true && c.anilistId === titleId)
 }
 
 /** Ist diese Amazon-Seite des Titels selbst als Kanal-Seite gelesen (Adresse und Notizseite sind sie), ohne eigene Aussage (weder Ja noch Nein noch „nicht verfügbar“)? */

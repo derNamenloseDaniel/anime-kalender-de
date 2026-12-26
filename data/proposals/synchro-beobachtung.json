@@ -1,20 +1,6 @@
 {
-  "stand": "2026-12-25",
+  "stand": "2026-12-26",
   "eintraege": [
-    {
-      "titel": "Die Tagebücher der Apothekerin: The Late Lady’s Treasure",
-      "id": 200929,
-      "anbieter": "unbekannt",
-      "start": "2026-12-11",
-      "seit": "2026-11-11"
-    },
-    {
-      "titel": "RAKSHASA STREET 5",
-      "id": 202846,
-      "anbieter": "unbekannt",
-      "start": "2026-12-11",
-      "seit": "2026-11-11"
-    },
     {
       "titel": "Warriors Brisk in Snow",
       "id": 122510,
@@ -570,6 +556,20 @@
     }
   ],
   "abgeloest": [
+    {
+      "titel": "Die Tagebücher der Apothekerin: The Late Lady’s Treasure",
+      "id": 200929,
+      "anbieter": "unbekannt",
+      "start": "2026-12-11",
+      "seit": "2026-11-11"
+    },
+    {
+      "titel": "RAKSHASA STREET 5",
+      "id": 202846,
+      "anbieter": "unbekannt",
+      "start": "2026-12-11",
+      "seit": "2026-11-11"
+    },
     {
       "titel": "Nukitashi: Welcome to Love Island!",
       "id": 174188,

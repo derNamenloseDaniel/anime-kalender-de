@@ -584,10 +584,9 @@
   quellen: [anisearch, tmdb, anilist]
   geprueftAm: 2026-11-26
 - id: 152677
-  satz: "Schüler Kimihiko Kimizuka wird Assistent der Meisterdetektivin Siesta und löst mit ihr Fälle, bis sie stirbt und ein neuer Fall später alte Wunden aufreißt."
-  quellen: [eigen, anilist]
-  geprueftAm: 2026-11-26
-  umfang: reihe
+  satz: "Ein Jahr nach dem Tod der Detektivin Siesta zieht ein neuer Fall ihren früheren Assistenten Kimihiko in Mord und Verschwörung hinein."
+  quellen: [anime2you, anilist]
+  geprueftAm: 2026-12-26
 - id: 153152
   satz: "Der düstere Außenseiter Kyoutarou Ichikawa malt sich Mordfantasien aus, bis ihn seine beliebte Mitschülerin Anna Yamada unerwartet aus der Reserve lockt."
   quellen: [anisearch, tmdb, anilist]
@@ -733,19 +732,17 @@
   quellen: [anisearch, tmdb, anilist]
   geprueftAm: 2026-11-26
 - id: 155645
-  satz: "Lum, Tochter des Oni-Anführers, hält sich für die Verlobte des Schürzenjägers Ataru Moroboshi und stellt mit vielen schrägen Figuren sein Leben auf den Kopf."
-  quellen: [eigen, anilist]
-  geprueftAm: 2026-11-26
-  umfang: reihe
+  satz: "Ataru und Lum stürzen weiter von einem Chaos ins nächste, etwa mit der männerscheuen Asuka, bis ein uraltes Eheversprechen Lum einzuholen droht."
+  quellen: [wikipedia, anilist]
+  geprueftAm: 2026-12-26
 - id: 155838
   satz: "Schwertkämpfer Kyle besiegt den Dämonenkönig, stirbt beinahe und wird von einem roten Kristall vier Jahre zurückgeschickt, um die Tragödie nun zu verhindern."
   quellen: [anisearch, tmdb, anilist]
   geprueftAm: 2026-11-26
 - id: 156001
-  satz: "Kurze Mini-Folgen zeigen die Figuren aus The Eminence in Shadow um Cid Kagenou, der insgeheim die Organisation Shadow Garden anführt."
-  quellen: [eigen, anilist]
-  geprueftAm: 2026-11-26
-  umfang: reihe
+  satz: "Mini-Folgen zeigen die Sieben Schatten aus Cid Kagenous Geheimbund bei kleinen Aufträgen, vom Pralinenmachen bis zur Jagd nach legendärem Kaffee."
+  quellen: [anisearch, anilist, eigen]
+  geprueftAm: 2026-12-26
 - id: 156040
   satz: "Kronprinzessin Pride Royal Ivy erkennt mit acht Jahren, dass sie die Endgegnerin eines Otome-Games ist, und will fortan eine gute Herrscherin werden."
   quellen: [anisearch, tmdb, anilist]
@@ -837,8 +834,7 @@
 - id: 158871
   satz: "Liko aus Paldea gerät wegen des rätselhaften Anhängers ihrer Großmutter ins Visier der Explorers und geht mit ihrem Felori und dem Jungen Rory auf Reisen."
   quellen: [anisearch, tmdb, anilist]
-  geprueftAm: 2026-11-26
-  umfang: reihe
+  geprueftAm: 2026-12-26
 - id: 158898
   satz: "Der scheue Taiyou Asano erfährt, dass seine Kindheitsfreundin Mutsumi aus einer Spionfamilie stammt, und heiratet sie, um ihrem mordlustigen Bruder zu entgehen."
   quellen: [anisearch, anilist]

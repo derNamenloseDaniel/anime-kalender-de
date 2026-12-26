@@ -24,6 +24,11 @@ concurrency:
   group: extension-version
   cancel-in-progress: false
 
+env:
+  # Stehender git fetch: nach 60 s abbrechen, der Checkout versucht es erneut (tools/git-frist.mjs)
+  GIT_HTTP_LOW_SPEED_LIMIT: '1000'
+  GIT_HTTP_LOW_SPEED_TIME: '60'
+
 jobs:
   zaehlen:
     runs-on: ubuntu-latest

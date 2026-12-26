@@ -1,0 +1,7 @@
+[
+  { "name": "Frist: Workflow ohne env fällt nicht auf", "datei": "tools/git-frist.mjs", "suche": "if (fehlt.length) meldungen.push(", "ersetze": "if (fehlt.length === 1) meldungen.push(" },
+  { "name": "Frist: falscher Wert genügt", "datei": "tools/git-frist.mjs", "suche": "String(env[name]) !== wert", "ersetze": "env[name] === undefined" },
+  { "name": "Frist: Zahl statt Text gilt als fehlend", "datei": "tools/git-frist.mjs", "suche": "String(env[name]) !== wert", "ersetze": "env[name] !== wert" },
+  { "name": "Frist: Workflows ohne Checkout zählen mit", "datei": "tools/git-frist.mjs", "suche": "if (!text.includes('actions/checkout@')) continue", "ersetze": "" },
+  { "name": "Frist: .yaml bleibt ungeprüft", "datei": "tools/git-frist.mjs", "suche": "/\\.ya?ml$/", "ersetze": "/\\.yml$/" }
+]

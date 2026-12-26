@@ -77,7 +77,7 @@
   "tools/quarantaene.test.mjs": 1,
   "tools/quellen-aufsetzen-belege.test.mjs": 1,
   "tools/quellen-aufsetzen.test.mjs": 1,
-  "tools/quellen-gesundheit.test.ts": 4,
+  "tools/quellen-gesundheit.test.ts": 3,
   "tools/quellen-pr-pruefung.test.mjs": 3,
   "tools/quellen-pr.test.mjs": 1,
   "tools/quittung-nach-commit-waechter.test.mjs": 1,

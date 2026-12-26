@@ -9,7 +9,9 @@
  * allein bei „Datenbank“ am 15. und 16.12. an (13,9 und 14,1 s gegen 11,5 s); bei 5 % wären es neun Meldungen.
  *
  * Aufruf: node tools/ladezeit-rueckfall.mjs <lighthouse-live.json>     (GH_TOKEN, GITHUB_REPOSITORY, GITHUB_SHA). Exit immer 0: Der Lauf
- * darf durch die Meldung nicht rot werden; ein Fehler steht als `::warning::` im Log.
+ * darf durch die Meldung nicht rot werden; ein Fehler steht als `::warning::` im Log. Ein unlesbarer Vortag wird übersprungen und gezählt.
+ * Auf einem anderen Zweig als `main` (Handstart zum Erproben) wird nur gerechnet und nichts geschrieben.
+ * Ein geschlossenes Issue gilt als entschieden, solange die Seite seit dem Schließen nie wieder innerhalb der Schwelle lag.
  */
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
@@ -93,17 +95,28 @@ export function leseVerlauf({ repo, heute, api, zip }) {
     if (!a.expired && a.workflow_run?.head_branch === 'main' && tag >= ab && tag < heute) jeTag.set(tag, a)
   }
   const tage = new Map()
+  const unlesbar = []
   for (const [tag, a] of jeTag) {
-    const eintrag = [...leseZip(zip(`repos/${repo}/actions/artifacts/${a.id}/zip`))].find(([name]) => name.endsWith(DATEI))
-    if (eintrag) tage.set(tag, { lcp: lcpJeSeite(JSON.parse(eintrag[1].toString('utf8'))), sha: a.workflow_run.head_sha })
+    // Je Tag einzeln: ein kaputtes oder gelöschtes Artefakt darf die Prüfung nicht für 14 Tage abschalten.
+    try {
+      const eintrag = [...leseZip(zip(`repos/${repo}/actions/artifacts/${a.id}/zip`))].find(([name]) => name.endsWith(DATEI))
+      if (!eintrag) throw new Error(`${DATEI} fehlt`)
+      tage.set(tag, { lcp: lcpJeSeite(JSON.parse(eintrag[1].toString('utf8'))), sha: a.workflow_run.head_sha })
+    } catch (e) {
+      unlesbar.push(`${tag} (${String(e.message).split('\n')[0]})`)
+    }
   }
-  return tage
+  return { tage, unlesbar }
 }
 
 /** Commit-Betreffe von `von` bis `bis`; [] bei Fehler (die Meldung geht dann ohne Liste). */
 function betreffe(api, repo, von, bis) {
+  const seite = (n) => api(`repos/${repo}/compare/${von}...${bis}?per_page=250&page=${n}`)
   try {
-    return api(`repos/${repo}/compare/${von}...${bis}?per_page=250`).commits.map((c) => String(c.commit.message).split('\n')[0])
+    // Die API liefert die ältesten zuerst: bei mehr als 250 Commits zählt die letzte Seite.
+    const erste = seite(1)
+    const letzte = Math.ceil((erste.total_commits ?? 0) / 250)
+    return (letzte > 1 ? seite(letzte) : erste).commits.map((c) => String(c.commit.message).split('\n')[0])
   } catch (e) {
     console.log(`::warning::ladezeit-rueckfall: Merges nicht lesbar (${String(e.message).split('\n')[0]})`)
     return []
@@ -117,20 +130,33 @@ export async function melde({ repo, funde, abschnitte, gh }) {
     if (r.code !== 0) throw new Error(`gh api Exit ${r.code}: ${r.out.slice(0, 200)}`)
     return r.out ? JSON.parse(r.out) : null
   }
-  const offen = (await ruf([`repos/${repo}/issues?labels=auftrag&state=open&per_page=100`])).find((i) => !i.pull_request && i.title.startsWith(TITEL_PRAEFIX))
+  const alle = (await ruf([`repos/${repo}/issues?labels=auftrag&state=all&sort=updated&direction=desc&per_page=100`]))
+    .filter((i) => !i.pull_request && i.title.startsWith(TITEL_PRAEFIX))
+  const offen = alle.find((i) => i.state === 'open')
+  const texte = async (i) => [i.body, ...(await ruf([`repos/${repo}/issues/${i.number}/comments?per_page=100`])).map((k) => k.body)].join('\n')
+  // Entschieden: geschlossen, und die Seite lag seit dem Schließen nie wieder innerhalb der Schwelle (sonst ist es ein neuer Rückfall).
+  const entschieden = new Set()
+  for (const i of alle.filter((x) => x.state === 'closed' && x.closed_at)) {
+    const zu = berlinTag(new Date(i.closed_at))
+    const offeneFunde = funde.filter((f) => !entschieden.has(f.seite) && f.gut < zu)
+    if (!offeneFunde.length) continue
+    const text = await texte(i)
+    for (const f of offeneFunde) if (text.includes(marke(f.seite))) entschieden.add(f.seite)
+  }
+  const rest = funde.map((f, i) => [f, abschnitte[i]]).filter(([f]) => !entschieden.has(f.seite))
+  if (!rest.length) return 'bekannt'
   if (!offen) {
     const r = await anlegen({
-      titel: `${TITEL_PRAEFIX} LCP ${funde.map((f) => f.seite).join(', ')}`,
-      ziel: `Der Median-LCP der Live-Seite liegt seit zwei Tagen über dem besten Wert der letzten ${FENSTER_TAGE} Tage.\n\n${abschnitte.join('\n\n')}`,
+      titel: `${TITEL_PRAEFIX} LCP ${rest.map(([f]) => f.seite).join(', ')}`,
+      ziel: `Der Median-LCP der Live-Seite liegt seit zwei Tagen über dem besten Wert der letzten ${FENSTER_TAGE} Tage.\n\n${rest.map(([, a]) => a).join('\n\n')}`,
       fertig: 'Ursache benannt und behoben, oder mit Messung belegt, dass der höhere Wert gewollt ist. Messung: `ladezeiten.yml`, Job `live`.',
       rang: '2',
     }, { gh })
     if (!r.ok) throw new Error(`Issue verweigert (Privat-Prüfung: ${r.arten.join(', ')})`)
     return 'neu'
   }
-  const kommentare = await ruf([`repos/${repo}/issues/${offen.number}/comments?per_page=100`])
-  const bekannt = [offen.body, ...kommentare.map((k) => k.body)].join('\n')
-  const neu = abschnitte.filter((_, i) => !bekannt.includes(marke(funde[i].seite)))
+  const bekannt = await texte(offen)
+  const neu = rest.filter(([f]) => !bekannt.includes(marke(f.seite))).map(([, a]) => a)
   if (!neu.length) return 'bekannt'
   await ruf(['-X', 'POST', `repos/${repo}/issues/${offen.number}/comments`, '-f', `body=${neu.join('\n\n')}`])
   return 'kommentar'
@@ -144,7 +170,8 @@ export async function lauf({ datei, env = process.env, jetzt = new Date(), holeA
     const repo = env.GITHUB_REPOSITORY
     const heute = berlinTag(jetzt)
     const lcp = lcpJeSeite(JSON.parse(readFileSync(datei, 'utf8')))
-    const tage = leseVerlauf({ repo, heute, api: holeApi, zip: holeZip })
+    const { tage, unlesbar } = leseVerlauf({ repo, heute, api: holeApi, zip: holeZip })
+    if (unlesbar.length) ausgabe(`::warning::ladezeit-rueckfall: ${unlesbar.length} Vortag(e) unlesbar, übersprungen: ${unlesbar.join(', ')}`)
     tage.set(heute, { lcp, sha: env.GITHUB_SHA })
     const funde = rueckfaelle(tage, heute)
     if (!funde.length) return ausgabe(`ladezeit-rueckfall: kein Rückfall (${Object.keys(lcp).length} Seiten, ${tage.size - 1} Vergleichstage)`)
@@ -153,7 +180,7 @@ export async function lauf({ datei, env = process.env, jetzt = new Date(), holeA
       const liste = mergeZeilen(betreffe(holeApi, repo, von, env.GITHUB_SHA))
       return abschnitt(f, liste, `https://github.com/${repo}/compare/${von.slice(0, 9)}...${String(env.GITHUB_SHA).slice(0, 9)}`)
     })
-    const art = await melde({ repo, funde, abschnitte, gh })
+    const art = env.GITHUB_REF_NAME === 'main' ? await melde({ repo, funde, abschnitte, gh }) : 'trocken, nicht main'
     ausgabe(`ladezeit-rueckfall: ${funde.map((f) => `${f.seite} +${f.prozent} %`).join(', ')} (${art})`)
   } catch (e) {
     ausgabe(`::warning::ladezeit-rueckfall: nicht geprüft (${String(e.message).split('\n')[0]})`)

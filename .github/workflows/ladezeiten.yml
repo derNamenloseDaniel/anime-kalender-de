@@ -6,7 +6,8 @@ name: Ladezeiten am Handy messen
 # gelesen, die Grenzen auf Runner-Werte gesetzt und `--nur-messen` entfernt.
 #
 # Gemessen wird `dist/` aus diesem Stand von `main` (ohne Netz, Pixel 7, 4× CPU), nicht die Live-Seite. Ergebnis: Tabelle in der Zusammenfassung des Laufs und
-# `ladezeiten.json` als Artefakt (30 Tage). Es werden keine Dateien im Repo geschrieben, deshalb steht nichts in `tools/quellen-liste.sh`.
+# `ladezeiten.json` als Artefakt (30 Tage). Der Job `live` meldet außerdem einen Ladezeit-Rückfall als Auftrags-Issue (tools/ladezeit-rueckfall.mjs).
+# Es werden keine Dateien im Repo geschrieben, deshalb steht nichts in `tools/quellen-liste.sh`.
 # Job `live` (seit 18.11.2026): Lighthouse und Leerlauf gegen die Live-Seite, mit Urteil (siehe dort).
 
 on:

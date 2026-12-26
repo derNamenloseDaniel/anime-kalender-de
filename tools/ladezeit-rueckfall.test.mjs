@@ -68,15 +68,18 @@ const ARTEFAKTE = [art(1, '17'), art(2, '18'), art(3, '19'), art(4, '19', { crea
 const LCP = { 1: 1000, 2: 1000, 3: 1000, 4: 1300 }
 const zipVon = (pfad) => zipMit('lighthouse-live.json', JSON.stringify({ ergebnis: { A: { lcp: LCP[/artifacts\/(\d+)\//.exec(pfad)[1]] } } }))
 const apiVon = (betreffe) => (pfad) => (pfad.includes('/artifacts?') ? { artifacts: ARTEFAKTE } : { commits: betreffe.map((m) => ({ commit: { message: `${m}\n\nRumpf` } })) })
-const tage = leseVerlauf({ repo: 'o/r', heute: HEUTE, api: apiVon([]), zip: zipVon })
+const { tage, unlesbar } = leseVerlauf({ repo: 'o/r', heute: HEUTE, api: apiVon([]), zip: zipVon })
+pruefe('Verlauf: alles lesbar, nichts gezählt', unlesbar.length === 0, unlesbar)
+const mitKaputtem = leseVerlauf({ repo: 'o/r', heute: HEUTE, api: apiVon([]), zip: (p) => (p.includes('artifacts/2/') ? Buffer.from('kein zip') : p.includes('artifacts/1/') ? zipMit('anderes.json', '{}') : zipVon(p)) })
+pruefe('Verlauf: kaputtes ZIP und fehlende Datei werden übersprungen und gezählt, der Rest bleibt', [...mitKaputtem.tage.keys()].join() === '2026-12-19' && mitKaputtem.unlesbar.length === 2 && mitKaputtem.unlesbar[0].startsWith('2026-12-17'), mitKaputtem.unlesbar)
 pruefe('Verlauf: je Tag der letzte Lauf auf main, ohne heute, abgelaufene und fremde Zweige', [...tage.keys()].join() === '2026-12-17,2026-12-18,2026-12-19' && tage.get('2026-12-19').lcp.A === 1300 && tage.get('2026-12-19').sha === 'sha4', [...tage])
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'rueckfall-'))
 const datei = path.join(tmp, 'lighthouse-live.json')
 fs.writeFileSync(datei, JSON.stringify({ ergebnis: { A: { lcp: 1400 } } }))
-const env = { GITHUB_REPOSITORY: 'o/r', GITHUB_SHA: 'heute-sha' }
+const env = { GITHUB_REPOSITORY: 'o/r', GITHUB_SHA: 'heute-sha', GITHUB_REF_NAME: 'main' }
 const jetzt = new Date('2026-12-20T16:10:00Z')
-async function durchlauf({ offene = [], kommentare = [], api = apiVon(['fix: x (#9)']) } = {}) {
+async function durchlauf({ offene = [], kommentare = [], api = apiVon(['fix: x (#9)']), umgebung = env, zip = zipVon } = {}) {
   const aufrufe = []
   const ausgaben = []
   const gh = async (args) => {
@@ -86,19 +89,41 @@ async function durchlauf({ offene = [], kommentare = [], api = apiVon(['fix: x (
     if (args[1].includes('labels=auftrag')) return { code: 0, out: JSON.stringify(offene) }
     return { code: 0, out: '{}' }
   }
-  await lauf({ datei, env, jetzt, holeApi: api, holeZip: zipVon, gh, ausgabe: (z) => ausgaben.push(z) })
+  await lauf({ datei, env: umgebung, jetzt, holeApi: api, holeZip: zip, gh, ausgabe: (z) => ausgaben.push(z) })
   return { aufrufe, ausgaben }
 }
 
 const neu = await durchlauf()
 const anlage = neu.aufrufe.find((a) => a.includes('POST repos/') && a.includes('/issues -f title='))
 pruefe('ohne offenes Issue: Auftrag mit Label, Seite, Werten, Merge und Vergleich', Boolean(anlage) && /title=Ladezeit-Rückfall: LCP A/.test(anlage) && anlage.includes('labels[]=auftrag') && anlage.includes('heute 1,4 s') && anlage.includes('bester Wert 1,0 s am 2026-12-17') && anlage.includes('- #9 fix') && anlage.includes('compare/sha2...heute-sha') && neu.ausgaben[0].includes('(neu)'), neu)
-const offen = { number: 3, title: 'Ladezeit-Rückfall: LCP B', body: marke('B') }
+const offen = { number: 3, state: 'open', title: 'Ladezeit-Rückfall: LCP B', body: marke('B') }
 const kom = await durchlauf({ offene: [offen] })
 pruefe('offenes Issue ohne diese Seite: Kommentar', kom.aufrufe.some((a) => a.includes('POST repos/o/r/issues/3/comments') && a.includes('**A**')) && !kom.aufrufe.some((a) => a.includes('/issues -f title=')), kom)
 const bekannt = await durchlauf({ offene: [offen], kommentare: [{ body: `x ${marke('A')}` }] })
 pruefe('Seite schon gemeldet: nichts Neues geschrieben', !bekannt.aufrufe.some((a) => a.includes('POST')) && bekannt.ausgaben[0].includes('(bekannt)'), bekannt)
-pruefe('fremdes Auftrags-Issue zählt nicht als offenes', (await durchlauf({ offene: [{ number: 3, title: 'Anderes', body: '' }] })).aufrufe.some((a) => a.includes('/issues -f title=')))
+pruefe('fremdes Auftrags-Issue zählt nicht als offenes', (await durchlauf({ offene: [{ number: 3, state: 'open', title: 'Anderes', body: '' }] })).aufrufe.some((a) => a.includes('/issues -f title=')))
+// Tag 2 nach dem Schließen: letzter guter Tag ist der 18.12.
+const zu = (closed_at, seite = 'A') => ({ number: 4, state: 'closed', closed_at, title: 'Ladezeit-Rückfall: LCP', body: marke(seite) })
+const nachSchluss = await durchlauf({ offene: [zu('2026-12-19T20:00:00Z')] })
+pruefe('geschlossen nach dem letzten guten Tag: kein neues Issue', !nachSchluss.aufrufe.some((a) => a.includes('POST')) && nachSchluss.ausgaben[0].includes('(bekannt)'), nachSchluss)
+pruefe('geschlossen vor dem letzten guten Tag (behoben, neuer Rückfall): neues Issue', (await durchlauf({ offene: [zu('2026-12-17T20:00:00Z')] })).aufrufe.some((a) => a.includes('/issues -f title=')))
+pruefe('geschlossen am letzten guten Tag selbst: neues Issue', (await durchlauf({ offene: [zu('2026-12-18T10:00:00Z')] })).aufrufe.some((a) => a.includes('/issues -f title=')))
+pruefe('geschlossenes Issue einer anderen Seite: neues Issue', (await durchlauf({ offene: [zu('2026-12-19T20:00:00Z', 'B')] })).aufrufe.some((a) => a.includes('/issues -f title=')))
+pruefe('Abfrage schließt geschlossene Issues ein', neu.aufrufe.some((a) => a.includes('state=all')))
+
+const zweig = await durchlauf({ umgebung: { ...env, GITHUB_REF_NAME: 'feat/x' } })
+pruefe('anderer Zweig als main: rechnet, schreibt nichts', zweig.aufrufe.length === 0 && zweig.ausgaben[0].includes('(trocken, nicht main)'), zweig)
+const einTagKaputt = await durchlauf({ zip: (p) => (p.includes('artifacts/1/') ? Buffer.from('x') : zipVon(p)) })
+pruefe('ein unlesbarer Vortag: Warnung, und die Prüfung läuft weiter', einTagKaputt.ausgaben[0].startsWith('::warning::ladezeit-rueckfall: 1 Vortag') && einTagKaputt.ausgaben.length === 2, einTagKaputt.ausgaben)
+
+const seiten = []
+const lang = await durchlauf({ api: (p) => {
+  if (!p.includes('/compare/')) return apiVon([])(p)
+  seiten.push(/page=(\d+)$/.exec(p)[1])
+  return { total_commits: 600, commits: [{ commit: { message: `fix: s${seiten.at(-1)} (#${seiten.at(-1)})` } }] }
+} })
+pruefe('mehr als 250 Commits: die letzte Seite liefert die Merges', seiten.join() === '1,3' && lang.aufrufe.some((a) => a.includes('- #3 fix')), seiten)
+
 const kaputt = await durchlauf({ api: () => { throw new Error('HTTP 502') } })
 pruefe('API-Fehler: Warnung statt Abbruch', kaputt.ausgaben.length === 1 && kaputt.ausgaben[0].startsWith('::warning::ladezeit-rueckfall: nicht geprüft (HTTP 502)'), kaputt)
 const ohneListe = await durchlauf({ api: (pfad) => (pfad.includes('/compare/') ? (() => { throw new Error('x') })() : apiVon([])(pfad)) })

@@ -6,11 +6,12 @@
  * JustWatch ist weder Beleg noch Gegenbeleg für den deutschen Ton; dieses Urteil kommt nur aus den beiden Katalogquellen von Crunchyroll selbst.
  *
  * Nein heißt hier: Der Titel gehört zu einer Serienkennung (Katalogname exakt oder Reihenkopf, `crAdresseZu`), mindestens eine Quelle
- * verneint Deutsch, **keine** nennt es. Fehlt die Serie in beiden Quellen, ist der Namensabgleich mehrdeutig oder sagt eine Quelle Ja, bleibt es
+ * verneint Deutsch, **keine** nennt es. Führt der Katalog die Serie nicht, zählt der gleichlautende Adressname der Messung (Maken-Ki, Domestic
+ * Girlfriend: `de/maken-ki`, `deutschImAngebot: false`). Fehlt die Serie in beiden Quellen, ist der Namensabgleich mehrdeutig oder sagt eine Quelle Ja, bleibt es
  * bei `false`: Unsicheres wird nicht gestrichen. Aus dem US-Katalog (`katalog` nicht `de`) folgt nichts.
  */
 import { readJson } from './util.ts'
-import { crAdresseZu, crNamensindex } from './cr-katalog-adresse.ts'
+import { crAdresseZu, crNamensindex, nameKern } from './cr-katalog-adresse.ts'
 import { geteilteJwKennungen } from './jw-kennung-fremd.ts'
 import { zweifelAn } from './katalog-ohne-weg.ts'
 import { titelJeJustwatchKennung, type JwBefund } from './jw-vertrauen.ts'
@@ -23,7 +24,7 @@ export interface CrNeinQuellen {
   /** `data/cr-katalog-de.json`, Feld `eintraege`. */
   katalog: { id?: string; titel?: string; slug?: string; audio?: string[]; folgen?: number }[]
   /** `data/crunchyroll-dub.json`, Feld `serien`. */
-  dub: { seriesId?: string; katalog?: string; deutschImAngebot?: boolean }[]
+  dub: { url?: string; seriesId?: string; katalog?: string; deutschImAngebot?: boolean }[]
 }
 
 /** Die Serienkennung aus einer Katalogadresse `…/series/<ID>/<slug>`. */
@@ -51,8 +52,20 @@ function kanalDeutschBelegt(justwatch: Record<string, JwBefund>, heute: string):
   }
 }
 
+/** Adressname → Serienkennung der im deutschen Katalog gemessenen Serien (`…/de/<name>`); `null` = mehrdeutig. */
+function kennungJeAdressname(dub: CrNeinQuellen['dub']): Map<string, string | null> {
+  const je = new Map<string, string | null>()
+  for (const s of dub) {
+    const k = nameKern(/crunchyroll\.com\/(?:de\/)?([^/?#]+)\/?$/.exec(s.url ?? '')?.[1] ?? '')
+    if (!k || !s.seriesId || s.katalog !== 'de') continue
+    je.set(k, je.has(k) && je.get(k) !== s.seriesId ? null : s.seriesId)
+  }
+  return je
+}
+
 export function crKatalogNein(q: CrNeinQuellen): (title: Title, kanalUrl?: string) => boolean {
   const index = crNamensindex(q.katalog)
+  const jeAdressname = kennungJeAdressname(q.dub)
   const kanalBelegt = q.justwatch ? kanalDeutschBelegt(q.justwatch.befunde, q.justwatch.heute) : () => false
   const jeKennung = new Map<string, { nein: boolean; ja: boolean }>()
   const stand = (id: string) => {
@@ -70,11 +83,10 @@ export function crKatalogNein(q: CrNeinQuellen): (title: Title, kanalUrl?: strin
   }
   return (title, kanalUrl) => {
     if (kanalUrl && kanalBelegt(title, kanalUrl)) return false
-    const kennungen = new Set(
-      [title.titleEn, title.titleDe, title.titleRomaji]
-        .map((n) => (n ? kennungAusAdresse(crAdresseZu(index, n)) : undefined))
-        .filter((k): k is string => !!k),
-    )
+    const namen = [title.titleEn, title.titleDe, title.titleRomaji].filter((n): n is string => !!n)
+    const gefunden = (suche: (n: string) => string | null | undefined) => new Set(namen.map(suche).filter((k): k is string => !!k))
+    const imKatalog = gefunden((n) => kennungAusAdresse(crAdresseZu(index, n)))
+    const kennungen = imKatalog.size ? imKatalog : gefunden((n) => jeAdressname.get(nameKern(n)))
     if (kennungen.size !== 1) return false
     const s = jeKennung.get([...kennungen][0])
     return !!s && s.nein && !s.ja

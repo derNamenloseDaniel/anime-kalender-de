@@ -2,9 +2,10 @@ import { jwBefund } from './11-2-10-jw-fremde-folgen.ts'
 import { type IstTot } from '../lib/adresse-tot.ts'
 import { log } from '../lib/util.ts'
 import { type Title } from '../../shared/types.ts'
+import { entfernteVerweise, ergaenzeWegeOhneWeg, type JwAngebot, type JwEintrag } from './11-2-2-wege-ohne-weg.ts'
+import { neinHandbelege } from '../lib/dub-confirmed.ts'
 import { fremdeAmazonSeite, rueckfallGrund, staffelFuehrt, type Staffel } from '../lib/jw-staffel-des-titels.ts'
 import { eigeneStaffelnFuerSeite, reihenVon, waehleStaffelnImBau, type Reihen } from './11-2-9-folgenlage.ts'
-import { ergaenzeWegeOhneWeg, type JwAngebot, type JwEintrag } from './11-2-2-wege-ohne-weg.ts'
 import { crKatalogNeinAusDateien } from '../lib/cr-katalog-nein.ts'
 import { folgestaffelBilanz, folgestaffelZeile, mitFolgestaffelEintraegen, neueFolgestaffelIds, wegeZahlen } from './11-2-6-folgestaffel-eintraege.ts'
 
@@ -23,14 +24,16 @@ export function titelMitStream(titles: ReadonlyMap<number, Title>): Set<number> 
  *
  * Die Folgestaffel-Einträge (`mitFolgestaffelEintraegen`) gelten hier wie in der ersten Runde: Eine Folgestaffel mit geratenem Stream verliert ihn erst in der Begrenzung.
  *
- * Nein-Handbelege gibt er nicht weiter: `entferneBezugswegeTrotzNein` läuft danach im selben Abschluss über jeden Bezugsweg und nimmt ihn wieder heraus
- * (der Test `check-kanal-nach-begrenzung.ts` hält das mit einem Fall fest).
+ * Ein Titel mit eigenem Weg bekommt auch hier nur, was fehlt (N111). Dafür gehen die Nein-Handbelege und die entfernten Verweise (Datei und dieser Lauf)
+ * mit: Ein Nein zu Prime gilt dem Amazon-Kanal, den `entferneBezugswegeTrotzNein` unter seiner Plattform nicht findet.
  */
-export function ergaenzeWegeNachBegrenzung({ titles, hatteStream, tmdbMehrdeutig, istTot }: {
+export function ergaenzeWegeNachBegrenzung({ titles, hatteStream, tmdbMehrdeutig, istTot, alleChecks = [], verweiseEntfernt = [] }: {
   titles: Map<number, Title>
   hatteStream: ReadonlySet<number>
   tmdbMehrdeutig: Set<string>
   istTot: IstTot
+  alleChecks?: Parameters<typeof neinHandbelege>[0]
+  verweiseEntfernt?: readonly { titleId: number; plattform: string }[]
 }) {
   const verloren = new Map([...titles].filter(([id, t]) => hatteStream.has(id) && !(t.streams ?? []).length))
   const verworfen: StaffelVerworfen = { angebote: 0, titel: new Set() }
@@ -40,7 +43,8 @@ export function ergaenzeWegeNachBegrenzung({ titles, hatteStream, tmdbMehrdeutig
   log(staffelOffenZeile('nach der Begrenzung', verworfen))
   const jw = mitFolgestaffelEintraegen(basis, titles)
   const vorher = wegeZahlen(neueFolgestaffelIds(basis, jw).filter((id) => verloren.has(Number(id))), titles)
-  ergaenzeWegeOhneWeg({ titles: verloren, jw, crNein: crKatalogNeinAusDateien(), handNein: new Set<string>(), tmdbMehrdeutig, istTot })
+  const entfernt = new Set([...entfernteVerweise(), ...verweiseEntfernt.map((v) => `${v.titleId}|${v.plattform}`)])
+  ergaenzeWegeOhneWeg({ titles: verloren, jw, crNein: crKatalogNeinAusDateien(), handNein: neinHandbelege(alleChecks), tmdbMehrdeutig, istTot, entfernt })
   log(folgestaffelZeile('nach der Begrenzung', folgestaffelBilanz(vorher, titles)))
 }
 

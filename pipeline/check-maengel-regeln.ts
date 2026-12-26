@@ -470,6 +470,17 @@ pruefe('tv-sichtung-ohne-folge: Tabelle — Gruppe fehlend, Wirkung 2, wer auto:
 pruefe('tv-sichtung-ohne-folge: nicht gelistet bleibt offen — 900021 und 900022', tvOhne(900021) === 'tv-sichtung-ohne-folge' && tvOhne(900022) === 'tv-sichtung-ohne-folge')
 pruefe('tv-sichtung-ohne-folge: gelistet, aber ohne Sichtung ohne Nummer zählt gar nicht — 10012621 und 900020', tvOhne(10012621, { tvOhneFolge: new Set() }) === '' && tvOhne(900020, { tvOhneFolge: new Set() }) === '')
 
+// synchro-schwach: angekündigte Fassung mit Kino- oder Disc-Termin in der Zukunft ist Ausnahme bis zum Starttag (HEUTE = 2026-11-16).
+const schwach = (r: Release[], ueber: Partial<Title> = {}) => arten(gut(1, { dubConfidence: 'low', streams: [], ...ueber }), mitReleases(...r)).find((a) => a.startsWith('synchro-schwach'))
+const geplant = (tag: string, platform: string, ueber: Partial<Release> = {}) => rel({ platform: platform as Release['platform'], schedule: { firstEpisodeDate: tag }, ...ueber } as Partial<Release>)
+const AUSNAHME = 'synchro-schwach:synchro-erst-zum-start'
+pruefe('synchro-schwach: Disc- und Kino-Termin in der Zukunft oder heute → Ausnahme', [geplant('2027-01-28', 'disc'), geplant('2027-01-26', 'kino'), geplant(HEUTE, 'disc')].every((r) => schwach([r]) === AUSNAHME))
+pruefe('synchro-schwach: nach dem Starttag zählt der Titel wieder (Disc und Kino)', schwach([geplant('2026-11-15', 'disc')]) === 'synchro-schwach' && schwach([geplant('2026-11-15', 'kino')]) === 'synchro-schwach')
+pruefe('synchro-schwach: ein schon begonnener Termin neben dem künftigen → offen (Disc und Stream)', schwach([geplant('2027-01-28', 'disc'), geplant('2026-01-01', 'disc')]) === 'synchro-schwach' && schwach([geplant('2027-01-28', 'disc'), geplant('2026-01-01', 'netflix')]) === 'synchro-schwach')
+pruefe('synchro-schwach: ein begonnener Untertitel-Termin stört die Ausnahme nicht (omu und offen)', (['omu', 'offen'] as const).every((sprache) => schwach([geplant('2027-01-28', 'disc'), geplant('2026-01-01', 'netflix', { sprache })]) === AUSNAHME))
+pruefe('synchro-schwach: ohne Termin, nur Stream-Termin, ohne Quelle oder Sprache offen → offen', [[], [geplant('2027-01-28', 'netflix')], [geplant('2027-01-28', 'disc', { sources: [] })], [geplant('2027-01-28', 'disc', { sprache: 'offen' })]].every((r) => schwach(r) === 'synchro-schwach'))
+pruefe('synchro-schwach: mit Synchro am Stream oder an der Erstausgabe zählt der künftige Termin nicht', schwach([geplant('2027-01-28', 'disc')], { streams: [{ platform: 'netflix', url: 'https://n', dub: true }] as Title['streams'] }) === 'synchro-schwach' && schwach([geplant('2027-01-28', 'disc')], { deErstausgabe: erst }) === 'synchro-schwach')
+
 if (verletzt) {
   console.error(`${verletzt} Prüfung(en) verletzt`)
   process.exit(1)

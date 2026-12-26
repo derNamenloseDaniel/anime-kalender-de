@@ -1,7 +1,7 @@
 # Ein Satz Handlung, Cartoons Teil 08 (Kennung negativ, wie in cartoons.json), eigene Worte, Quellenfamilien statt Texte
 - id: -205118
   satz: "Micky Maus lädt in seinem eigenen Videotagebuch die Kleinsten ein, ihn durch den Alltag zu begleiten und bei Spielen und Basteleien mitzumachen."
-  quellen: [websuche]
+  quellen: [tmdb]
   geprueftAm: 2026-12-26
 - id: -215806
   satz: "Mit ihrer Zauberschleife wird Hello Kitty Köchin, Entdeckerin oder Sängerin und löst so mit ihren Freunden die Sorgen der Leute in Cherry Town."
@@ -9,11 +9,11 @@
   geprueftAm: 2026-12-26
 - id: -216769
   satz: "Die neue Nachbarin Trinity will zusammen mit Nicky herausfinden, was der unheimliche Mr. Peterson von gegenüber verbirgt."
-  quellen: [websuche]
+  quellen: [tmdb]
   geprueftAm: 2026-12-26
 - id: -220602
   satz: "Kobras stehlen in der Stadt wertvolle Autoteile und Treibstoff, und die Brüder Elliot und Chase rücken mit ihren Flitzern aus, um Ordnung zu schaffen."
-  quellen: [websuche]
+  quellen: [tmdb]
   geprueftAm: 2026-12-26
 - id: -225261
   satz: "In einer magischen Vorschule wird mit lustigen Kinderliedern gesungen und nebenbei spielerisch viel gelernt."
@@ -97,7 +97,7 @@
   geprueftAm: 2026-12-26
 - id: -70140
   satz: "Der Alien-Junge Arty fliegt mit seinem Raumschiff durch die Galaxie, sammelt Ideen und hilft am Ende mit einem selbst gemachten Kunstwerk."
-  quellen: [websuche]
+  quellen: [wikipedia]
   geprueftAm: 2026-12-26
 - id: -73371
   satz: "Der Fisch Splash lässt sich nach Reisen durch den Ozean im Riff nieder und erkundet es mit Bubbles, Dunk und Ripple auf der Suche nach Freunden."
@@ -145,14 +145,14 @@
   geprueftAm: 2026-12-26
 - id: -100558
   satz: "Der tollpatschige Nuts stiftet mit seinen Marotten unter den anderen Tieren immer wieder neuen Ärger."
-  quellen: [websuche]
+  quellen: [tmdb]
   geprueftAm: 2026-12-26
 - id: -104653
   satz: "Sieben neunjährige Mädchen in den Regenbogenfarben schützen mit eigenen Kräften die Bewohner von Kaleidoscopia und halten ihre Welt sauber."
   quellen: [wikipedia]
   geprueftAm: 2026-12-26
 - id: -107276
-  satz: "Die neugierigen Reporter Spirou und Fantasio geraten in tollkühne Abenteuer, begleitet von Spirous zahmem Eichhörnchen."
+  satz: "Die neugierigen Reporter Spirou und Fantasio geraten in tollkühne Abenteuer, begleitet von Spirous Eichhörnchen Spip."
   quellen: [wikipedia]
   geprueftAm: 2026-12-26
 - id: -112148
@@ -201,11 +201,11 @@
   geprueftAm: 2026-12-26
 - id: -225621
   satz: "Mystic City verliert Farbe und Licht, und fünf befreundete Meerjungfrauen kämpfen mit Talent und farbwechselnden Kräften um ihr Zuhause."
-  quellen: [websuche]
+  quellen: [tmdb, anbieter]
   geprueftAm: 2026-12-26
 - id: -227950
   satz: "Der junge Entdecker Mason James löst mit seinen Matchbox-Fahrzeugen allerlei Notlagen, von der Schatzsuche bis zum Großbrand."
-  quellen: [tmdb, websuche]
+  quellen: [anbieter]
   geprueftAm: 2026-12-26
 - id: -238438
   satz: "Fünf Jugendliche verbringen die Herbstferien an einer abgelegenen Schule in den Bergen, als nachts die Seele eines verschwundenen Mitschülers erscheint."
@@ -213,11 +213,11 @@
   geprueftAm: 2026-12-26
 - id: -247806
   satz: "An der Monster High gehen Clawdeen, Frankie, Draculaura und ihre Freunde Rätseln an der Schule nach und stimmen dabei auch mal Lieder an."
-  quellen: [websuche]
+  quellen: [tmdb]
   geprueftAm: 2026-12-26
 - id: -279158
   satz: "Micky, der Weihnachtsmann und ihre Freunde stimmen in fünf kurzen Stop-Motion-Filmen bekannte Weihnachtslieder an."
-  quellen: [websuche]
+  quellen: [tmdb]
   geprueftAm: 2026-12-26
 - id: -283834
   satz: "Spaniel Belfort und Wolf Lupin gehen am Hof von Versailles unter dem Sonnenkönig gemeinsam Rätseln um die Tiere des Anwesens auf den Grund."
@@ -313,7 +313,7 @@
   geprueftAm: 2026-12-26
 - id: -82065
   satz: "Der Teenager Yann freundet sich in Polynesien mit dem außergewöhnlich klugen weißen Delfin Oum an und erkundet mit ihm die Welt des Meeres."
-  quellen: [websuche]
+  quellen: [tmdb]
   geprueftAm: 2026-12-26
 - id: -82519
   satz: "Der Waisenjunge Sebastian lebt in den französischen Alpen und nimmt trotz des Widerstands der Dorfleute den riesigen Streunerhund Belle zu sich."
@@ -380,8 +380,8 @@
   quellen: [wikipedia]
   geprueftAm: 2026-12-26
 - id: -202638
-  satz: "Wal Bruda, Rochen Wayu, Seepferdchen Puri und Hai Bobby erleben unter Wasser kleine Abenteuer, in denen der Alltag eine Prise Magie bekommt."
-  quellen: [websuche]
+  satz: "Wal Bruda, Rochen Wayu, Seepferdchen Puri und Hai Bobbi erleben unter Wasser kleine Abenteuer, in denen der Alltag eine Prise Magie bekommt."
+  quellen: [tmdb]
   geprueftAm: 2026-12-26
 - id: -203197
   satz: "Der Klammeraffe Lazlo teilt sich im Ferienlager Camp Kidney die Hütte mit Raj und Clam und liegt oft mit Lagerleiter Lumpus über Kreuz."
@@ -424,8 +424,8 @@
   quellen: [wikipedia]
   geprueftAm: 2026-12-26
 - id: -246142
-  satz: "Astronaut Astrodude stellt fest, dass Planeten und Monde reden und denken können, und beginnt an seinem Verstand zu zweifeln."
-  quellen: [websuche]
+  satz: "Die einsame Weltraummission von Astronaut Astrodude wird lebhafter als erwartet, denn er entdeckt, dass Planeten reden können."
+  quellen: [tmdb]
   geprueftAm: 2026-12-26
 - id: -249018
   satz: "Eine liebenswert freche Familie von Tyrannosauriern erkundet ihre bunte Urzeitwelt und hat mit den anderen Dinos viel Spaß."
@@ -449,15 +449,15 @@
   geprueftAm: 2026-12-26
 - id: -304710
   satz: "Die eigensinnige Feride wehrt sich mit scharfem Humor gegen die Regeln, die ihr Gesellschaft und Leben aufdrücken wollen."
-  quellen: [websuche]
+  quellen: [tmdb]
   geprueftAm: 2026-12-26
 - id: -305520
   satz: "Zwei abgebrannte beste Freunde arbeiten bei einer Londoner Öko-Lebensmittelfirma und wollen im Job und in der Liebe endlich landen."
   quellen: [tmdb]
   geprueftAm: 2026-12-26
 - id: -324088
-  satz: "Die jugendlichen Hexen Maya, Max und Millie lösen heimlich als Detektivinnen Rätsel mit Zaubern und Tränken, neben Schule und Liebesgeschichten."
-  quellen: [websuche]
+  satz: "Die jugendlichen Hexen Maya, Max und Millie lösen als Detektivinnen mit Zaubern und Tränken Kriminalfälle und gehen nebenher zur Schule."
+  quellen: [tmdb]
   geprueftAm: 2026-12-26
 - id: -4933
   satz: "Unter Kapitän Bob Wouter reisen die winzigen Bobobobs im Raumschiff Richtung Erde, um die Menschen vor den Dinosauriern zu schützen."
@@ -552,8 +552,8 @@
   quellen: [wikipedia]
   geprueftAm: 2026-12-26
 - id: -77335
-  satz: "Drei Geisterjäger legen sich mehr schlecht als recht mit Kreaturen der Nacht und anderem übernatürlichen Spuk an."
-  quellen: [websuche]
+  satz: "Drei tollpatschige Geisterjäger bieten zu Schleuderpreisen an, übernatürlichen Spuk zu beseitigen."
+  quellen: [anbieter]
   geprueftAm: 2026-12-26
 - id: -79681
   satz: "Als plötzlich sieben Zwerge als Beschützer einziehen, erfährt die zehnjährige Schnee Wittchen, dass sie von Schneewittchen abstammt."
@@ -585,11 +585,11 @@
   geprueftAm: 2026-12-26
 - id: -84587
   satz: "Vampirmädchen Vee und ihre Band „Ghoul Girls“ treten in kurzen Musikvideos mit eigenen Songs auf."
-  quellen: [websuche]
+  quellen: [tmdb]
   geprueftAm: 2026-12-26
 - id: -85892
-  satz: "Vier Augen, Fell und eine seltsame Sprechweise: Der neunjährige Michel ist ein junges Monster, das Familie und Schule ganz normal behandeln."
-  quellen: [websuche]
+  satz: "Michel ist ein haariges kleines Monster mit vier Augen, das am liebsten Schuhe und Vögel frisst und sonst ganz normal mit Familie und Schule lebt."
+  quellen: [wikipedia]
   geprueftAm: 2026-12-26
 - id: -86576
   satz: "Der achtjährige Waisenjunge Niklas erfährt von einem Wichtel, dass er der nächste Weihnachtsmann werden soll, und beginnt seine Lehre."
@@ -597,7 +597,7 @@
   geprueftAm: 2026-12-26
 - id: -87426
   satz: "Erfinder Léonard hat jeden Tag eine neue Idee, sein fauler und ungeschickter Lehrling Basile muss sie mit ihm ausprobieren."
-  quellen: [websuche]
+  quellen: [tmdb, wikipedia]
   geprueftAm: 2026-12-26
 - id: -88128
   satz: "Kiwi plant alles ordentlich im Voraus, Strit stürmt einfach los: Trotzdem sind die beiden Fabelwesen auf ihrer Waldlichtung beste Freunde."
@@ -621,7 +621,7 @@
   geprueftAm: 2026-12-26
 - id: -97470
   satz: "Hündin Lizzy bringt Kleinkindern mit einer Schar 3D-Fahrzeuge Farben, Zählen und das Alphabet näher."
-  quellen: [websuche]
+  quellen: [tmdb]
   geprueftAm: 2026-12-26
 - id: -97598
   satz: "Im Insektendorf rund um den Palast der Bienenkönigin gerät ständig jemand in Nöte, und Grille Gregor sorgt wieder für Harmonie."

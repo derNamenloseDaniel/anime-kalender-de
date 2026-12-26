@@ -21,6 +21,8 @@ import type { Artikel } from '../lib/anisearch-artikel.ts'
 import type { CrSerie } from '../lib/crunchyroll-dub.ts'
 import { vorJapanStart } from '../lib/invarianten.ts'
 import { entfalleneDiscTage } from './erstausgabe-spaetestens.ts'
+import { katalogTage } from './anisearch-titel.ts'
+import { streicheKatalogSubTag } from '../lib/katalog-subtag.ts'
 
 const ladeWikipediaFolgen = (): WikipediaFolgen =>
   readJson<{ titel?: WikipediaFolgen }>('data/wikipedia-folgen.json', {}).titel ?? {}
@@ -177,6 +179,16 @@ function meldeErstausgaben(z: ErstausgabeZaehler): void {
   if (entfalleneDiscTage.size) log(`${entfalleneDiscTage.size} Disc-Tage entfallen, die deutsche Fassung lief vorher: ${[...entfalleneDiscTage.keys()].join(', ')}`)
 }
 
+/** Titel, die der Detailpfad nicht neu gesetzt hat, tragen noch den Katalogtag. */
+function pruefeKatalogTage(titles: Map<number, Title>, gesetzt: Set<number>): void {
+  const weg: number[] = []
+  for (const [id, katalog] of katalogTage) {
+    const title = titles.get(id)
+    if (title && !gesetzt.has(id) && streicheKatalogSubTag(title, katalog, (deTag) => streamBelegtDenTag(title, 'crunchyroll', deTag))) weg.push(id)
+  }
+  if (weg.length) log(`${weg.length} Katalogtage von Crunchyroll am japanischen Start ohne deutschen Ton dort, nicht als Synchro-Datum: ${weg.join(', ')}`)
+}
+
 /**
  * **Seit wann gibt es das auf Deutsch? — die Antwort aus aniSearch.**
  *
@@ -212,6 +224,7 @@ export function uebernehmeAnisearchErstausgabe({ releases, titles, crSerien = []
   const japanStart = (t: Title) => japanStartTag(sprachen(String(t.id)))
   const liefVor = vorherDeutsch({ releases, titles: titles.values(), crSerien, wiki: ladeWikipediaFolgen(), japanStart })
   const sammeleintrag = sammeleintragTitel(anisearchBruecke(), titles.keys(), ladeJustwatchDeutsch())
+  const gesetzt = new Set<number>()
   for (const title of titles.values()) {
     const info = asRoh[String(title.id)]?.info as { languages?: never[] } | undefined
     const termin = ohneSammelSynchro(mitDubKennzeichen(title.id, terminAusEintrag(info)), sammeleintrag.has(title.id))
@@ -233,6 +246,8 @@ export function uebernehmeAnisearchErstausgabe({ releases, titles, crSerien = []
     const deutscheDiscs = discs.filter((a) => hatDeutschenTon(a, artikel))
     const beginn = discBeginn(deutscheDiscs, (a) => vorgaengerReichtHeran(a, reihen, liefFrueher)) ?? unbelegt(discBeginn(discs))
     setzeErstausgabe(title, termin, asDe, beginn && { ...beginn, liefVor: (tag) => liefVor(title, tag) }, z)
+    gesetzt.add(title.id)
   }
   meldeErstausgaben(z)
+  pruefeKatalogTage(titles, gesetzt)
 }

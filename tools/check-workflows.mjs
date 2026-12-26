@@ -92,6 +92,7 @@ for (const datei of readdirSync(DIR).filter((f) => f.endsWith('.yml') || f.endsW
 const pipelineDir = resolve(process.cwd(), 'pipeline')
 const geschrieben = new Set()
 const HANDGEPFLEGT = new Set([
+  'data/cartoon-alte-adressen.json',
   'data/synchro-von-hand.yaml',
   'data/erstausgabe-von-hand.yaml',
   'data/folgen-hinweise.yaml',

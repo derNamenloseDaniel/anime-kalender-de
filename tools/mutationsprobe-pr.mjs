@@ -8,6 +8,8 @@
  *   node tools/mutationsprobe-pr.mjs warte <ordner>                            schreibt <ordner>/mutationsprobe.txt
  *
  * Exit immer 0 (fail-soft): fehlt die Datei oder steht „nicht beurteilt“ darin, ist das ein Hinweis im Urteil, nie rot.
+ * Ein schon fertiger Lauf zu Liste und Kopf wird übernommen statt neu gestartet (tools/mutationsprobe-vorhanden.mjs):
+ * sonst bliebe ein Beleg zu einer Liste über der Obergrenze für den Prüfer unlesbar.
  * Listen, in denen ein Mutant kein eigenes `tests` trägt, werden übersprungen (der Lauf bräuchte einen Standardtest,
  * den niemand kennt; sonst liefe die Kontrolle nur gegen einen geratenen Befehl), das steht mit Grund in der Datei.
  */
@@ -15,6 +17,7 @@ import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
+import { baueSucher } from './mutationsprobe-vorhanden.mjs'
 
 export const FRIST_MS = 480_000
 export const HOECHSTENS_LISTEN = 5
@@ -77,7 +80,7 @@ export function kuerzeTabelle(text) {
   return [text.slice(0, ERGEBNIS_MAX), ...(auffaellig.length > 0 ? ['… gekappt, nicht rote Zeilen dahinter:', ...auffaellig] : [])].join('\n')
 }
 
-/** Text für den Prüfer. `ergebnisse`: { liste, lauf, tabelle } je gestarteter, `uebersprungen`: { liste, grund }. */
+/** Text für den Prüfer. `ergebnisse`: { liste, lauf, tabelle, vorhanden } je gestarteter oder übernommener, `uebersprungen`: { liste, grund }. */
 export function baueBericht({ kopf, ergebnisse, uebersprungen, fehler = '' }) {
   const z = [`Mutationsprobe zum Kopf ${kopf} (Prüfstufe 2, Mutantenliste im Diff)`]
   if (fehler) z.push(`- Dateiliste des PR nicht lesbar nach ${ABRUF_VERSUCHE} Versuchen (${fehler}): Probe nicht gestartet, nicht beurteilt`)
@@ -85,7 +88,7 @@ export function baueBericht({ kopf, ergebnisse, uebersprungen, fehler = '' }) {
   if (ergebnisse.length > 0) z.push(LAEUFER_HINWEIS)
   for (const u of uebersprungen) z.push(`- ${u.liste}: übersprungen, ${u.grund}`)
   for (const e of ergebnisse) {
-    z.push(`- ${e.liste}: ${zustandText(e.lauf, e.tabelle)}${e.lauf?.url ? ` (${e.lauf.url})` : ''}`)
+    z.push(`- ${e.liste}: ${zustandText(e.lauf, e.tabelle)}${e.lauf?.url ? ` (${e.lauf.url})` : ''}${e.vorhanden ? ', schon fertiger Lauf zum selben Kopf übernommen' : ''}`)
   }
   const tabellen = ergebnisse.filter((e) => e.tabelle)
   if (tabellen.length > 0) z.push('', HINWEIS)
@@ -94,7 +97,8 @@ export function baueBericht({ kopf, ergebnisse, uebersprungen, fehler = '' }) {
 }
 
 function ghAufruf(args) {
-  return execFileSync('gh', args, { encoding: 'utf8', timeout: 60_000, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] })
+  // maxBuffer: ein Job-Log ist größer als die 1 MB, die Node sonst zulässt.
+  return execFileSync('gh', args, { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024, timeout: 60_000, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] })
 }
 
 export function schlafeSync(ms) {
@@ -114,20 +118,24 @@ export function mitWiederholung(f, pause) {
 const ersteZeile = (e) => String(e.message).split('\n')[0].slice(0, 120)
 
 /** Dispatch je laufbarer Liste; schreibt den Stand für `warte`. Alles Netz über `gh` (Funktion, in Tests eine Attrappe). */
-export function starte({ pr, kopf, zweig, ordner, repo, gh, jetzt, ref = 'main', pause = schlafeSync }) {
-  const stand = { t0: jetzt(), kopf, gestartet: [], uebersprungen: [], fehler: '' }
+export function starte({ pr, kopf, zweig, ordner, repo, gh, jetzt, ref = 'main', pause = schlafeSync, hole = ergebnisHolen(gh, repo, ordner) }) {
+  const stand = { t0: jetzt(), kopf, gestartet: [], vorhanden: [], uebersprungen: [], fehler: '' }
+  const sucheFertigen = baueSucher({ kopf, repo, ref, gh, hole })
   let listen = []
   try {
     const roh = mitWiederholung(() => gh(['api', '--method', 'GET', '--paginate', `repos/${repo}/pulls/${pr}/files`, '-f', 'per_page=100', '-q', '[.[] | {filename, status}]']), pause)
     listen = geaenderteListen(JSON.parse(roh.replace(/\]\s*\[/g, ',')))
   } catch (e) { stand.fehler = ersteZeile(e) }
   for (const liste of listen) {
-    if (stand.gestartet.length >= HOECHSTENS_LISTEN) { stand.uebersprungen.push({ liste, grund: `Obergrenze ${HOECHSTENS_LISTEN} Listen je Prüfer-Lauf` }); continue }
     let u
     try {
       u = urteilListe(mitWiederholung(() => gh(['api', '-H', 'Accept: application/vnd.github.raw', `repos/${repo}/contents/${liste}?ref=${kopf}`]), pause))
     } catch (e) { u = { laufbar: false, grund: `Liste nicht abrufbar (${ersteZeile(e)})` } }
     if (!u.laufbar) { stand.uebersprungen.push({ liste, grund: u.grund }); continue }
+    // Vor der Obergrenze: ein übernommener Lauf kostet nichts und belegt keinen Platz.
+    const fertig = sucheFertigen(liste)
+    if (fertig) { stand.vorhanden.push({ ...fertig, vorhanden: true }); continue }
+    if (stand.gestartet.length >= HOECHSTENS_LISTEN) { stand.uebersprungen.push({ liste, grund: `Obergrenze ${HOECHSTENS_LISTEN} Listen je Prüfer-Lauf` }); continue }
     // Ohne `pr`: kein zweiter Kommentar am PR, das Ergebnis geht über mutationsprobe.txt an den Prüfer.
     try {
       gh(['workflow', 'run', 'mutationsprobe.yml', '--repo', repo, '--ref', ref, '-f', `zweig=${zweig}`, '-f', `kopf=${kopf}`, '-f', `liste=${liste}`])
@@ -154,7 +162,7 @@ export async function warte({ ordner, repo, gh, jetzt, schlafen, hole }) {
     try { stande = finde() } catch { /* nächster Takt */ }
   }
   const ergebnisse = stande.map((e) => ({ ...e, tabelle: e.lauf?.status === 'completed' ? hole(e.lauf.databaseId) : '' }))
-  const text = baueBericht({ kopf: stand.kopf, ergebnisse, uebersprungen: stand.uebersprungen, fehler: stand.fehler })
+  const text = baueBericht({ kopf: stand.kopf, ergebnisse: [...stand.vorhanden, ...ergebnisse], uebersprungen: stand.uebersprungen, fehler: stand.fehler })
   fs.writeFileSync(path.join(ordner, AUSGABE), text)
   return text
 }
@@ -178,7 +186,7 @@ async function main(argv, env) {
     // MUTATIONSPROBE_PAUSE_MS: nur die Tests setzen sie (0), damit der Wiederholungsabruf nicht real wartet.
     const pause = (ms) => schlafeSync(env.MUTATIONSPROBE_PAUSE_MS === undefined ? ms : Number(env.MUTATIONSPROBE_PAUSE_MS))
     const s = starte({ pr, kopf, zweig, ordner, repo, gh: ghAufruf, jetzt: () => Date.now(), ref: env.PROBE_REF || 'main', pause })
-    console.log(`mutationsprobe-pr: ${s.gestartet.length} gestartet, ${s.uebersprungen.length} übersprungen${s.fehler ? `, Dateiliste nicht lesbar (${s.fehler})` : ''}`)
+    console.log(`mutationsprobe-pr: ${s.gestartet.length} gestartet, ${s.vorhanden.length} übernommen, ${s.uebersprungen.length} übersprungen${s.fehler ? `, Dateiliste nicht lesbar (${s.fehler})` : ''}`)
     return 0
   }
   if (modus === 'warte' && a.length === 1) {

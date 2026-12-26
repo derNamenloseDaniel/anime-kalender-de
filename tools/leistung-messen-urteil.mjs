@@ -32,26 +32,13 @@ export function laufGelungen(m) {
 export const PAUSE_MS = 3000
 
 /**
- * Desktop-Summe der Fixture-Aufgabe in leistung-messen.test.mjs liegt unbelastet bei 126-152 ms; deutlich darüber (Lauf 50287354511: 323 ms bei
- * Handy 64 ms) hat der Runner den Lauf gestreckt: kein Befund über die Drosselung. 230 ms = 1,5 × die gemessene Obergrenze; eine wirkungslose
- * Drossel zeigt Handy ≈ Desktop ≈ 140 ms und bleibt darunter, also rot.
- */
-export const DESKTOP_BELASTET_AB = 230
-
-/** Lauf mit gestrecktem Desktop (Runner-Last): Werkzeug endete mit 0, Desktop-Summe über DESKTOP_BELASTET_AB. */
-export function desktopBelastet(m) {
-  return Boolean(m.r.code === 0 && m.desktop && m.handy && Number(m.desktop[6]) > DESKTOP_BELASTET_AB)
-}
-
-/**
  * Wiederholt die Messung `messe` (bis VERSUCHE-mal, mit Pause), bis `laufGelungen` zutrifft; der Aufrufer in tools/leistung-messen.test.mjs ruft nur diese Funktion.
- * `nichtMessbar`: nicht gelungen, aber JEDER Versuch mit gestrecktem Desktop (`desktopBelastet`, Lauf 50287354511): kein Befund über die Seite.
- * „lange Tasks 0“ ist kein Messausfall mehr (25.12.2026): das Werkzeug holt die Einträge selbst ab; null Tasks in allen Versuchen heißt
- * kein Beobachter oder keine Arbeit und bleibt rot. Ein Verhältnis unter 2 bleibt ebenfalls rot.
+ * Nicht gelungen ist rot, ohne Ausnahme (25.12.2026). Die frühere Ausnahme „Desktop über 230 ms gilt als nicht messbar“ stützte sich auf Handy 64 ms
+ * gegen Desktop 323 ms (Lauf 50287354511): dieselbe feste Arbeit kann gedrosselt nicht kürzer dauern, dem Handy fehlte der lange Task im Puffer
+ * (behoben mit `takeRecords()`, leistung-messen-haken.mjs). Sie ließ eine am Desktop statt am Handy wirkende Drossel grün durch.
  */
 export function messeLeistung(messe, pauseMs = PAUSE_MS, schlafe) {
-  const e = ersterGelungener(messe, laufGelungen, undefined, pauseMs, schlafe)
-  return { ...e, nichtMessbar: !e.gelungen && e.alle.every(desktopBelastet) }
+  return ersterGelungener(messe, laufGelungen, undefined, pauseMs, schlafe)
 }
 
 /**

@@ -198,6 +198,18 @@ console.log('\nVorschau und ganzer Weg beim selben Anbieter (eine Gruppe je Host
   pruefe('Weg mit Deutsch über den Verweis derselben Adresse: kein „Sprache offen“', !k.kopf.includes('Sprache offen') && !k.kopf.includes('auf Disc schon'), k.kopf)
 }
 
+console.log('\nEine Gruppe aus Vorschau und ganzem Weg zählt nach dem ganzen Weg, nicht nach dem ersten Eintrag')
+{
+  const { alleOhneSprachbeleg } = await import('../web/src/components/detail/legende-zeilen.ts')
+  const eintrag = (url: string, extra: object = {}) => ({ name: 'Akibapass', url, kind: 'stream', zugang: 'abo', ...extra })
+  const vorschau = (extra: object = {}) => eintrag(AKIBA, { nurFolge: 1, ...extra })
+  const ganz = (extra: object = {}) => eintrag(`${AKIBA}-ganz`, extra)
+  const de = { dubRanges: [{ from: 1, to: 24, dub: true }] }
+  const ohne = (eintraege: object[]) => alleOhneSprachbeleg([{ plattformen: [], streamWege: [{ shop: 'Akibapass', eintraege }], shops: [] }] as never, bananaFish(), [])
+  pruefe('Vorschau mit Deutsch vorn, ganzer Weg ohne Urteil: ohne Sprachbeleg', ohne([vorschau(de), ganz()]))
+  pruefe('Vorschau ohne Urteil vorn, ganzer Weg mit Deutsch: belegt', !ohne([vorschau(), ganz(de)]))
+}
+
 console.log('\nRegeln einzeln: nächster Stream-Start, Disc schon deutsch, Kopf ohne Datum oder „laut Anbieter“')
 {
   const r = (platform: string, datum: string, extra: object = {}): Release => ({ ...netflix({ firstEpisodeDate: datum }), slug: `${platform}-${datum}`, platform, ...extra }) as Release

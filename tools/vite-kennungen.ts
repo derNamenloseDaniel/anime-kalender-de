@@ -8,6 +8,7 @@ import { cpSync, existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs
 import { extname, join, normalize } from 'node:path'
 import type { Plugin } from 'vite'
 import { uebersetzeVerzeichnis } from '../pipeline/lib/ausgabe-kennung.ts'
+import { ergaenzeFeeds } from '../pipeline/lib/abo-feeds.ts'
 
 const KENNUNGEN = 'data/kennungen.json'
 const MARKE = '.eigene-kennungen'
@@ -18,6 +19,7 @@ export function uebersetzteKopie(wurzel = process.cwd()): string {
   rmSync(kopie, { recursive: true, force: true })
   cpSync(join(wurzel, 'public/data'), kopie, { recursive: true })
   uebersetzeVerzeichnis(kopie, join(wurzel, KENNUNGEN))
+  ergaenzeFeeds(kopie)
   return kopie
 }
 
@@ -36,6 +38,7 @@ export function eigeneKennungen(kopie: string): Plugin {
       const ziel = join(process.cwd(), 'dist/data')
       if (!existsSync(ziel) || existsSync(join(ziel, MARKE))) return
       uebersetzeVerzeichnis(ziel, join(process.cwd(), KENNUNGEN))
+      ergaenzeFeeds(ziel)
       writeFileSync(join(ziel, MARKE), '')
     },
   }

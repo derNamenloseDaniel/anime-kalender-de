@@ -15,7 +15,7 @@ const NETFLIX_ZAEHLT = ['anbieter', 'anbieter-gerechnet']
 /** So oft schaut die Erweiterung nach der Wahl eines Menüeintrags auf die Seite, und so lange wartet sie dazwischen. */
 const STAFFEL_BLICKE = 12
 const STAFFEL_PAUSE_MS = 400
-/** So viele Folgentitel einer Gruppe müssen zu sehen sein (bei kürzeren Staffeln alle). */
+/** So viele Folgen einer Gruppe müssen zu sehen sein (bei kürzeren Staffeln alle). */
 const STAFFEL_TITEL = 3
 
 const kennungDerGruppe = (folge) => String(folge?.seasonId ?? '')
@@ -170,17 +170,26 @@ function stehtDa(text, titel) {
   return false
 }
 
+const eng = (text) => text.replace(/\s+/g, ' ').trim()
+
+/** Woran eine Folge auf der Seite zu erkennen ist: ihr Titel und ihre Beschreibung (`leser-hilfen.js`, `felder`). */
+const merkmale = (f) => [f.titel, f.felder?.['contextualSynopsis.text']].filter((t) => typeof t === 'string').map(eng).filter((t) => t.length > 3)
+
 /**
- * Die Kennung der einen Gruppe, deren Folgentitel auf der Seite stehen; `null`, wenn keine oder mehrere zu sehen sind
- * („Alle Folgen anzeigen") oder die Titel nichts unterscheiden („Folge 1" in jeder Staffel).
+ * Die Kennung der einen Gruppe, deren Folgen auf der Seite stehen; `null`, wenn keine oder mehrere zu sehen sind („Alle Folgen
+ * anzeigen") oder nichts sie unterscheidet. Heißen die Folgen in jeder Staffel gleich, entscheidet die Beschreibung
+ * (Rainbow High: „Teil 1" bis „Teil 5" in beiden Staffeln, 26.12.2026).
  */
 globalThis.akNetflixSichtbareGruppe = (gruppen, text) => {
-  const titelJe = [...gruppen].map(([kennung, gruppe]) => [kennung, new Set(gruppe.map((f) => f.titel).filter((t) => typeof t === 'string' && t.length > 3))])
-  const eigen = (kennung, titel) => titelJe.every(([k, menge]) => k === kennung || !menge.has(titel))
-  const sichtbar = titelJe
-    .map(([kennung, menge]) => {
-      const titel = [...menge].filter((t) => eigen(kennung, t))
-      return { kennung, moeglich: titel.length, da: titel.filter((t) => stehtDa(text, t)).length }
+  const seite = eng(text)
+  /* Je Merkmal die Gruppe, zu der es gehört; `null`, sobald eine zweite es auch trägt. */
+  const gehoert = new Map()
+  for (const [kennung, gruppe] of gruppen) for (const m of gruppe.flatMap(merkmale)) gehoert.set(m, gehoert.has(m) && gehoert.get(m) !== kennung ? null : kennung)
+  const sichtbar = [...gruppen]
+    .map(([kennung, gruppe]) => {
+      /* Je Folge zählt ein Treffer: Klappt Netflix die Beschreibungen ein, genügen weiter die Titel. Gleiche Folgen zählen einmal. */
+      const eigene = new Map(gruppe.map((f) => merkmale(f).filter((m) => gehoert.get(m) === kennung)).filter((e) => e.length).map((e) => [e.join('\n'), e]))
+      return { kennung, moeglich: eigene.size, da: [...eigene.values()].filter((e) => e.some((m) => stehtDa(seite, m))).length }
     })
     .filter((g) => g.da > 0)
   if (sichtbar.length !== 1) return null

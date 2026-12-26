@@ -144,3 +144,16 @@ Object.assign(globalThis.AK_DISNEY_NETZ, (() => {
 
   return { frischGemeldet, gemerktesSet, merkeGemeldet }
 })())
+
+/**
+ * `tue` je Schlüssel höchstens einmal zugleich; ein zweiter Aufruf bekommt das laufende Ergebnis. Fürs Melden: Ein Klick, bevor „melde n/m“
+ * den Knopf sperrt, schickte dieselben Folgen doppelt an den Worker (Prüfer, 26.12.2026).
+ */
+globalThis.akEinmalJe = (schluessel, tue) => {
+  const laeuft = new Map()
+  return () => {
+    const k = schluessel()
+    if (!laeuft.has(k)) laeuft.set(k, tue().finally(() => laeuft.delete(k)))
+    return laeuft.get(k)
+  }
+}

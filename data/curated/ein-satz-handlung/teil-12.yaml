@@ -1,37 +1,32 @@
 # Ein Satz Handlung, Teil 12 (ids 188055-10021597), Variante A, Quellenfamilien statt Texte
 - id: 188055
-  satz: "Der kleine Bus Tayo lernt gerade seine Route durch eine Großstadt, in der Fahrzeuge aller Art friedlich zusammenleben, und findet unterwegs viele Freunde."
-  quellen: [tmdb]
-  geprueftAm: 2026-11-26
-  umfang: reihe
+  satz: "Der kleine Bus Tayo reist in dieser Staffel ins Weltall, sein Freund Rogi versucht sich als Detektiv, und die Busse erleben den ersten Schnee."
+  quellen: [eigen, wikipedia]
+  geprueftAm: 2026-12-26
 - id: 188056
-  satz: "Der kleine Bus Tayo lernt gerade seine Route durch eine Großstadt, in der Fahrzeuge aller Art friedlich zusammenleben, und findet unterwegs viele Freunde."
-  quellen: [tmdb]
-  geprueftAm: 2026-11-26
-  umfang: reihe
+  satz: "Tayo und die kleinen Busse lernen das Automädchen Heart kennen, das gerade erst fahren darf, verteidigen die Erde und feiern Weihnachten."
+  quellen: [eigen, wikipedia]
+  geprueftAm: 2026-12-26
 - id: 188057
   satz: "Als Duris Spielzeugauto Ace im Müll landet und ins Land der Spielzeuge gerät, brechen Duri, Hana und Tayo auf, um es zurückzuholen."
   quellen: [anilist]
   geprueftAm: 2026-11-26
 - id: 188058
-  satz: "Der kleine Bus Tayo lernt gerade seine Route durch eine Großstadt, in der Fahrzeuge aller Art friedlich zusammenleben, und findet unterwegs viele Freunde."
-  quellen: [tmdb]
-  geprueftAm: 2026-11-26
-  umfang: reihe
+  satz: "Der Elektrobus Peanut und die Straßenbahn Trammy sind neu bei den kleinen Bussen, und Tayo bekommt es mit einem Doppelgänger zu tun."
+  quellen: [wikipedia, eigen]
+  geprueftAm: 2026-12-26
 - id: 188059
-  satz: "Der kleine Bus Tayo lernt gerade seine Route durch eine Großstadt, in der Fahrzeuge aller Art friedlich zusammenleben, und findet unterwegs viele Freunde."
-  quellen: [tmdb]
-  geprueftAm: 2026-11-26
-  umfang: reihe
+  satz: "Tayo fährt ein Rennen gegen den Zug Titipo, eine Reise führt nach Amerika, und die kleinen Busse treffen sogar auf einen Dinosaurier."
+  quellen: [anisearch, wikipedia, eigen]
+  geprueftAm: 2026-12-26
 - id: 188066
   satz: "Der kleine Zug Titipo hat seine Prüfung geschafft, fängt in Train City an und will der beste Zug überhaupt werden, doch jeder Tag bringt neue Probleme."
   quellen: [anisearch, anilist]
   geprueftAm: 2026-11-26
 - id: 188067
-  satz: "Der kleine Zug Titipo hat frisch seine Fahrprüfung bestanden, arbeitet nun in Train City und träumt davon, zum besten Zug überhaupt aufzusteigen."
-  quellen: [anisearch, anilist]
-  geprueftAm: 2026-11-26
-  umfang: reihe
+  satz: "Die kleine Diesellok Titipo geht auf Langstreckentour, lernt die neue Lok Jenny kennen und wird in einer Folge sogar zum Zeitreisenden."
+  quellen: [anisearch, wikipedia, eigen]
+  geprueftAm: 2026-12-26
 - id: 188076
   satz: "Böse Zauberer suchen in der Stadt einen magischen Edelstein und verschleppen Tayos Freunde, woraufhin Tayo zu einem Abenteuer aufbricht."
   quellen: [tmdb, anilist]
@@ -197,10 +192,9 @@
   quellen: [anisearch, tmdb]
   geprueftAm: 2026-11-26
 - id: 202390
-  satz: "Damit Momo doch noch einen Studienplatz bekommt, tritt Team Ōarai mit ihr als Kommandantin beim Winter-Raupenketten-Cup an."
-  quellen: [tmdb, anilist]
-  geprueftAm: 2026-11-26
-  umfang: reihe
+  satz: "Im Endspiel des Winter-Raupenketten-Cups trifft das Team der Ōarai auf die von Darjeeling geführte St. Gloriana, zu der Alice Shimada gewechselt ist."
+  quellen: [wikipedia, anilist]
+  geprueftAm: 2026-12-26
 - id: 202420
   satz: "Schneewittchen flieht mit den roten Zauberschuhen der Hexe Regina und trifft sieben in grüne Zwerge verwandelte Prinzen, die ihren Fluch brechen wollen."
   quellen: [anisearch, tmdb, anilist]
@@ -292,10 +286,9 @@
   quellen: [anisearch, anilist]
   geprueftAm: 2026-11-26
 - id: 210032
-  satz: "Der gelangweilte Arenachampion Baki Hanma bekommt einen neuen Gegner, als die Regierung den Schwertmeister Musashi Miyamoto klont."
-  quellen: [anisearch, anilist]
-  geprueftAm: 2026-11-26
-  umfang: reihe
+  satz: "Der wiederbelebte Schwertmeister Musashi Miyamoto kreuzt mit Kämpfern wie Pickle und Hanayama die Klinge, und auch Baki bereitet sich auf ihn vor."
+  quellen: [anilist, anisearch, wikipedia]
+  geprueftAm: 2026-12-26
 - id: 210482
   satz: "Auf der zweiten Etappe des Rennens durchqueren Johnny Joestar und Gyro Zeppeli eine Wüste mit dem gefürchteten Gebiet Devil's Palm, wo sich Unheilvolles häuft."
   quellen: [anilist, eigen]
@@ -385,10 +378,9 @@
   quellen: [anisearch]
   geprueftAm: 2026-11-26
 - id: 10005194
-  satz: "Der hochbegabte Schüler Light Yagami tötet mit einem Notizbuch, dem Death Note, Verbrecher per Namenseintrag und wird dafür vom Sonderermittler L gejagt."
-  quellen: [anisearch, tmdb]
-  geprueftAm: 2026-11-26
-  umfang: reihe
+  satz: "Near und Mello, die Nachfolger von L, jagen Kira jeder auf eigene Weise: Der Film erzählt das letzte Drittel der Serie mit einigen neuen Szenen."
+  quellen: [wikipedia, anisearch]
+  geprueftAm: 2026-12-26
 - id: 10005217
   satz: "Die Serie begleitet Entdecker aus der Geschichte der Menschheit auf ihrem Weg zu unbekannten Ländern und Kontinenten."
   quellen: [tmdb]
@@ -466,28 +458,25 @@
   quellen: [tmdb]
   geprueftAm: 2026-11-26
 - id: 10009918
-  satz: "Kazuto Kirigaya loggt sich als Kirito ins Schützenspiel Gun Gale Online ein, um Death Gun zu stoppen, dessen virtuelle Opfer offenbar auch real sterben."
-  quellen: [anisearch]
-  geprueftAm: 2026-11-26
-  umfang: reihe
+  satz: "Der Rückblick ordnet die ersten 14 Folgen rund um die Schützin Sinon, die mit Kirito in Gun Gale Online den Killer Death Gun jagt."
+  quellen: [wikipedia, anisearch]
+  geprueftAm: 2026-12-26
 - id: 10009970
   satz: "Eichhörnchen, Igel und andere Tiere treten als Soldaten verschiedener Nationen gegeneinander an, wobei die Titelhelden ihre Heimat verteidigen."
   quellen: [anisearch]
   geprueftAm: 2026-11-26
 - id: 10009991
-  satz: "Der Kopfgeldjäger Favaro Leone wird von Amira, die den Götterschlüssel gestohlen hat, per Dämonenpakt gezwungen, sie nach Hellheim zu führen."
-  quellen: [anisearch, tmdb]
-  geprueftAm: 2026-11-26
-  umfang: reihe
+  satz: "Der Rückblick auf die ersten sechs Folgen zeigt, wie Amira den Kopfgeldjäger Favaro zwingt, sie nach Helheim zu führen, und wie Kaisar ihn verfolgt."
+  quellen: [anisearch, wikipedia]
+  geprueftAm: 2026-12-26
 - id: 10010005
   satz: "Der Prolog schildert den Beginn des Gralskriegs aus der Sicht von Rin Toosaka."
   quellen: [anisearch]
   geprueftAm: 2026-11-26
 - id: 10010468
-  satz: "Der Fotograf Leonardo Watch gerät in Hellsalem’s Lot, dem früheren New York voller Monster, an die Geheimorganisation Libra und will seine Schwester heilen."
-  quellen: [anisearch, tmdb]
-  geprueftAm: 2026-11-26
-  umfang: reihe
+  satz: "Der Rückblick erzählt bis Folge zehn nach, wie Leonardo mit seinen allsehenden Augen in Hellsalem’s Lot zur Geheimorganisation Libra kam."
+  quellen: [anisearch, wikipedia]
+  geprueftAm: 2026-12-26
 - id: 10010552
   satz: "Der aus seinem Stamm verbannte Nasenbär Manu zieht durch den Dschungel Mexikos, um seine von Wilderern gefangene Liebste Sacha zu befreien."
   quellen: [tmdb]
@@ -529,10 +518,9 @@
   quellen: [tmdb]
   geprueftAm: 2026-11-26
 - id: 10011635
-  satz: "Vier Abenteurerinnen in Bikini-Rüstungen wollen ihre Fantasywelt vor Monstern retten, scheitern aber ständig an Geldnot und den Gefahren ihrer Umgebung."
-  quellen: [anisearch, tmdb]
-  geprueftAm: 2026-11-26
-  umfang: reihe
+  satz: "In zwei Bonusfolgen will eine Kunoichi die Bikini-Rüstungen stehlen, und eine Gottheit verspricht eine Rüstung, die angeblich nur Kluge sehen."
+  quellen: [wikipedia, anisearch]
+  geprueftAm: 2026-12-26
 - id: 10011938
   satz: "Reporterin Alba und Professor Platan stoßen nach der Kalos-Liga in Ruinen auf eine Mädchenstatue und eine alte Legende über Xerneas, Yveltal und Zygarde."
   quellen: [anisearch]
@@ -551,10 +539,9 @@
   quellen: [anisearch]
   geprueftAm: 2026-11-26
 - id: 10012341
-  satz: "Izuku Midoriya kommt ohne Superkraft zur Welt, will dennoch Held werden und wird vom großen Helden All Might für die Aufnahme an einer Heldenschule trainiert."
-  quellen: [anisearch]
-  geprueftAm: 2026-11-26
-  umfang: reihe
+  satz: "Der Rückblick auf Staffel 1 erzählt, wie Izuku Midoriya ohne Superkraft zum Schüler von All Might wurde, und gibt einen Ausblick auf Staffel 2."
+  quellen: [anisearch, wikipedia]
+  geprueftAm: 2026-12-26
 - id: 10012390
   satz: "Tomoya und die Mädchen fahren in ein Luxushotel an der Bucht von Tokio, wo Megumi im Bikini für Eriri Modell stehen soll, die eine Szene des Spiels zeichnet."
   quellen: [anisearch]
@@ -564,10 +551,9 @@
   quellen: [tmdb]
   geprueftAm: 2026-11-26
 - id: 10012493
-  satz: "Akane und ein Mitschüler aus dem letzten Mittelstufenjahr kommen sich über scheue Blicke und Nachrichten auf dem Smartphone langsam näher."
-  quellen: [anisearch]
-  geprueftAm: 2026-11-26
-  umfang: reihe
+  satz: "Der Rückblick fasst sechs Folgen zusammen, in denen sich Kotaro und Akane im letzten Mittelschuljahr scheu über Nachrichten näherkommen."
+  quellen: [anisearch, wikipedia]
+  geprueftAm: 2026-12-26
 - id: 10012621
   satz: "Das Düsenflugzeug Jett liefert Kindern auf der ganzen Welt Pakete und meistert die Probleme vor Ort mit Hilfe seiner verwandelbaren Freunde, der Super Wings."
   quellen: [tmdb]
@@ -581,10 +567,9 @@
   quellen: [tmdb]
   geprueftAm: 2026-11-26
 - id: 10013220
-  satz: "Eine Kriegerin, eine Paladin, eine Magierin und eine Dunkelelfe ziehen in knappen Bikini-Rüstungen auf Abenteuer und sind dabei meist pleite und überfordert."
-  quellen: [anisearch, tmdb]
-  geprueftAm: 2026-11-26
-  umfang: reihe
+  satz: "Klerikerin Cleric zerschlägt trotz Warnung einen Kristall, löst eine gewaltige Explosion aus und landet mit ihren Gefährtinnen im Kerker."
+  quellen: [wikipedia, anisearch]
+  geprueftAm: 2026-12-26
 - id: 10013225
   satz: "Als seine Eltern gefangen werden, bricht der kleine Fisch Ben aus den Gewässern vor Boston zu seiner Tante am Riff auf."
   quellen: [tmdb]
@@ -650,10 +635,9 @@
   quellen: [anisearch]
   geprueftAm: 2026-11-26
 - id: 10014353
-  satz: "Flieger Jett bringt Lieferungen an Orte in aller Welt, findet dort neue Freunde und löst mit einem seiner Fliegerkumpel die Probleme, die dabei auftauchen."
-  quellen: [anisearch]
-  geprueftAm: 2026-11-26
-  umfang: reihe
+  satz: "Jett liefert weiter Pakete in alle Welt, bekommt seine Aufträge nun von der Fluglotsin Joy und holt sich fast immer gleich mehrere Super Wings dazu."
+  quellen: [wikipedia, anisearch]
+  geprueftAm: 2026-12-26
 - id: 10014354
   satz: "Der junge Flieger Jett bringt Lieferungen an Orte in aller Welt, schließt dort Freundschaften und löst mit einem Fliegerkumpel das Problem des Tages."
   quellen: [anisearch]
@@ -687,15 +671,13 @@
   quellen: [anisearch]
   geprueftAm: 2026-11-26
 - id: 10014885
-  satz: "Die Softair-Schützin Hikari Kokura rettet den Schützenclub ihrer Oberschule mit neuen Mitgliedern vor der Schließung und will mit ihm zum Landeswettbewerb."
-  quellen: [eigen]
-  geprueftAm: 2026-11-26
-  umfang: reihe
+  satz: "Hikari und Izumi blicken auf sieben Folgen zurück, in denen sie den Schützenclub der Chidori-Oberschule retten und zu Wettkämpfen antreten."
+  quellen: [wikipedia, eigen]
+  geprueftAm: 2026-12-26
 - id: 10014908
-  satz: "Rin Namiki will wie ihre verstorbene Mutter Profi im Jet Racing werden und zieht dafür nach Tokio, wo sie auf ihre verschlossene Zimmergenossin Misa Aoi trifft."
-  quellen: [anisearch]
-  geprueftAm: 2026-11-26
-  umfang: reihe
+  satz: "Der Rückblick fasst vier Folgen zusammen: Rin will wie ihre Mutter zum Jet Racing, kommt nach Tokio und findet in Misa eine Partnerin."
+  quellen: [anisearch, wikipedia]
+  geprueftAm: 2026-12-26
 - id: 10015052
   satz: "Das kleine Streifenhörnchen Dominic hat nur Spielen im Kopf, bis es an einem besonderen Tag ganz plötzlich erwachsen werden muss."
   quellen: [tmdb]
@@ -710,10 +692,9 @@
   geprueftAm: 2026-11-26
   umfang: reihe
 - id: 10015206
-  satz: "Der junge Baki Hanma will der stärkste Kämpfer überhaupt werden, ein Rang, den sein Vater Yūjirō innehat, und lernt dafür bei Lehrern vieler Kampfkünste."
-  quellen: [eigen]
-  geprueftAm: 2026-11-26
-  umfang: reihe
+  satz: "Eine Rückblende zeigt den jungen Yujiro Hanma, Bakis Vater, gegen den die US-Regierung Spezialeinheiten nach Südamerika schickt."
+  quellen: [wikipedia, eigen]
+  geprueftAm: 2026-12-26
 - id: 10015334
   satz: "Der kleine, ängstliche Achterbahnjunge Nori verteidigt mit seinen Freunden den Freizeitpark Nori Park gegen den Magnaten Vegas, der ihn übernehmen will."
   quellen: [anbieter]
@@ -731,15 +712,13 @@
   quellen: [tmdb]
   geprueftAm: 2026-11-26
 - id: 10015492
-  satz: "Die Kindheitsfreunde Retto und Kirara Hoshino schließen sich der Organisation HxEros an, die gegen Monster kämpft, welche den Menschen die Libido rauben."
-  quellen: [anisearch, tmdb]
-  geprueftAm: 2026-11-26
-  umfang: reihe
+  satz: "Der Rückblick fasst sieben Folgen zusammen, in denen Retto und Kirara als HxEros gegen Aliens kämpfen, die den Menschen die Lust am Leben rauben."
+  quellen: [anisearch, wikipedia]
+  geprueftAm: 2026-12-26
 - id: 10015501
-  satz: "Nach dem verlustreichen Sieg über Administrator, der Eugeo das Leben kostete, steht Kirito, Alice und den Bewohnern von Underworld eine ungewisse Zukunft bevor."
-  quellen: [anisearch]
-  geprueftAm: 2026-11-26
-  umfang: reihe
+  satz: "Vor dem zweiten Teil blickt die Folge zurück: Alice pflegt den gebrochenen Kirito in ihrem Dorf, bis der Krieg die ganze Underworld erfasst."
+  quellen: [anisearch, anilist]
+  geprueftAm: 2026-12-26
 - id: 10015611
   satz: "Holzfäller Vick und die Bären Bramble und Briar besuchen einen Freizeitpark, der Menschen in Tiere verwandelt, und kommen dem Besitzer Tom auf die Schliche."
   quellen: [tmdb]
@@ -753,10 +732,9 @@
   quellen: [anisearch]
   geprueftAm: 2026-11-26
 - id: 10015966
-  satz: "Emma, Norman und Ray wachsen behütet in einem Waisenhaus namens Grace Field House auf, bis Emma und Norman die Wahrheit über die verbotene Außenwelt entdecken."
-  quellen: [anisearch, tmdb]
-  geprueftAm: 2026-11-26
-  umfang: reihe
+  satz: "Der Zusammenschnitt erzählt von der Flucht der Kinder um Emma aus dem Grace Field House bis zu ihren ersten Erlebnissen in der Außenwelt."
+  quellen: [anisearch, wikipedia]
+  geprueftAm: 2026-12-26
 - id: 10016008
   satz: "Jett findet das Flugfeld verlassen vor und lernt die neue fliegende Weltflugbasis kennen, von der aus er mit wechselnden Partnern Kinderwünsche ausliefert."
   quellen: [anisearch]
@@ -794,10 +772,9 @@
   quellen: [anisearch]
   geprueftAm: 2026-11-26
 - id: 10016980
-  satz: "William wächst als einziger Mensch in einer verlassenen Totenstadt auf, großgezogen von drei Untoten, und will nach einem vertanen früheren Leben Paladin sein."
-  quellen: [eigen]
-  geprueftAm: 2026-11-26
-  umfang: reihe
+  satz: "Der Rückblick zeigt noch einmal, wie William bei drei Untoten in der Totenstadt aufwächst, deren Geheimnis ergründet und Paladin werden will."
+  quellen: [eigen, wikipedia]
+  geprueftAm: 2026-12-26
 - id: 10017019
   satz: "Die Pandabären Blackie und Brownie streiten um eine rote Blume, die ihnen eine Vogeldame schenken will, und sollen dafür einen Baumstamm zum Brückenbau finden."
   quellen: [anisearch]
@@ -819,10 +796,9 @@
   quellen: [anisearch]
   geprueftAm: 2026-11-26
 - id: 10017352
-  satz: "Das Düsenflugzeug Jett liefert Kindern rund um die Welt Pakete und ruft bei jeder neuen Schwierigkeit einen passenden Freund von den Super Wings zu Hilfe."
-  quellen: [tmdb]
-  geprueftAm: 2026-11-26
-  umfang: reihe
+  satz: "Als Team World Guardians helfen Jett und die Super Wings Kindern mit Elementarkräften, während Golden Boy und die neue Golden Wheels dazwischenfunken."
+  quellen: [wikipedia, eigen]
+  geprueftAm: 2026-12-26
 - id: 10017859
   satz: "Takagi verliebt sich früh in seine Kollegin Sato, die noch um den verstorbenen Jinpei Matsuda trauert, und beide wehren sich vergeblich gegen ihre Gefühle."
   quellen: [tmdb]
@@ -854,22 +830,19 @@
 - id: 10019141
   satz: "Im Mittelpunkt steht Diablo, der treue Diener des Schleims Rimuru, der einst als Büroangestellter Satoru Mikami starb und zum Dämonenkönig aufstieg."
   quellen: [eigen]
-  geprueftAm: 2026-11-26
-  umfang: reihe
+  geprueftAm: 2026-12-26
 - id: 10019221
-  satz: "Izuku Midoriya hat als einer von wenigen keine Superkraft, stellt sich dennoch vor ein bedrohtes Kind und erhält daraufhin die Kraft des Helden All Might."
-  quellen: [eigen]
-  geprueftAm: 2026-11-26
-  umfang: reihe
+  satz: "Vier Rückblicke mit neuen Szenen gelten Izuku, All Might, den Helden und dem Schurken Shigaraki und führen zur siebten Staffel hin."
+  quellen: [wikipedia, eigen]
+  geprueftAm: 2026-12-26
 - id: 10019260
   satz: "In der Neufassung der sechsten Folge geht es vor allem um heiße Quellen und die Versuche, die Frauen der Truppe nackt zu sehen."
   quellen: [anisearch]
   geprueftAm: 2026-11-26
 - id: 10019323
-  satz: "Der Schüler Bon gerät in einen Einsatz der Zeitpatrouille und rettet fortan als Agent in Ausbildung mit Ream Menschen aus der Vergangenheit."
-  quellen: [tmdb]
-  geprueftAm: 2026-11-26
-  umfang: reihe
+  satz: "Bon reist nun mit Partnerin Yumiko für die Zeitpatrouille durch die Geschichte, etwa nach Troja kurz vor dem Fall, um einzelne Leben zu retten."
+  quellen: [eigen, wikipedia]
+  geprueftAm: 2026-12-26
 - id: 10019343
   satz: "Eine einsame Hackerin schließt sich Untergrundkurieren an und stößt mit ihnen auf die dunkle Wahrheit hinter Tokios makelloser Fassade."
   quellen: [tmdb]
@@ -911,15 +884,13 @@
   quellen: [tmdb]
   geprueftAm: 2026-11-26
 - id: 10020251
-  satz: "Aus den Comicheften des verschwundenen Zeichners Scott Weller rufen der Junge Mike und andere Leser in San Francisco Superhelden herbei, was Chaos stiftet."
-  quellen: [fandom]
-  geprueftAm: 2026-11-26
-  umfang: reihe
+  satz: "Mike und Lucy verhindern mit Comichelden einen Flugzeugabsturz und jagen später überall in der Stadt dem Heldenbuch des Zeichners Scott nach."
+  quellen: [eigen]
+  geprueftAm: 2026-12-26
 - id: 10020252
-  satz: "Elementenergie aus Vestroia lässt die Bakugan außer Kontrolle geraten, doch Dan Kuusou und seine Freunde sehen, wie ihre Partner sich dadurch weiterentwickeln."
-  quellen: [anisearch]
-  geprueftAm: 2026-11-26
-  umfang: reihe
+  satz: "Elementarenergie bricht auf der Erde aus und macht Bakugan wild, und Dan und Drago treffen auf eine neue Kämpfertruppe unter Marlowe Faustus."
+  quellen: [wikipedia, eigen]
+  geprueftAm: 2026-12-26
 - id: 10020253
   satz: "Während Dan und seine Freunde ihren Sieg feiern, richtet ein unsichtbarer Gegner Zerstörung an, für die man ihnen die Schuld gibt."
   quellen: [fandom]
@@ -937,10 +908,9 @@
   quellen: [eigen]
   geprueftAm: 2026-11-26
 - id: 10020916
-  satz: "Der Halbdämon Dante verhindert als Dämonenjäger mit Schwert und zwei Pistolen Invasionen auf der Erde und bekommt Aufträge etwa von Lady und Trish."
-  quellen: [eigen]
-  geprueftAm: 2026-11-26
-  umfang: reihe
+  satz: "Dante wird aus dem Kälteschlaf geholt und soll seinen totgeglaubten Bruder Vergil stoppen, der im Krieg gegen die Erde auf Seiten der Hölle steht."
+  quellen: [wikipedia, eigen]
+  geprueftAm: 2026-12-26
 - id: 10021027
   satz: "Ein Außenseiter stößt zu jungen Mech-Piloten, die an der Seite von Robotern aus dem All die Erde gegen außerirdische Angreifer verteidigen."
   quellen: [tmdb]

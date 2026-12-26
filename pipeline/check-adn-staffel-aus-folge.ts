@@ -54,6 +54,8 @@ for (const s of [...shows.filter((x) => x.showId !== 9934), nurArchiv]) {
 }
 writeFileSync(join(wurzel, 'data', 'adn-catalog.json'), JSON.stringify({ scrapedAt: '2026-12-25T05:00:00Z', window: { from: '', to: '' }, shows }))
 writeFileSync(join(wurzel, 'data', 'anisearch-ids-hand.yaml'), '')
+/* Handzuordnung: sie gilt, wo kein Termin die Staffel nennt (NUR_WEG), und verliert gegen die Staffel aus dem Termin (EINS). */
+writeFileSync(join(wurzel, 'data', 'adn-staffelzuordnung.yaml'), `${NUR_WEG}: 1\n${EINS}: 2\n`)
 for (const leer of ['kino-ankuendigungen.yaml', 'ankuendigungen.yaml', 'offizielle-meldungen.yaml', 'folgen-hinweise.yaml']) writeFileSync(join(wurzel, 'data', leer), '[]\n')
 
 const { ergaenzeAdnTitel } = await import('./bau/07-adn.ts')
@@ -100,6 +102,8 @@ try {
   pruefe('zwei ADN-Staffeln an einem Titel (Eyeshield 21): der Weg nennt keine', weg(GANZ), ['9936-kulisse'])
   pruefe('Folge nicht im Archiv: die Staffel aus dem Slug bleibt', weg(FEHLT_2), ['9934-kulisse?s=1'])
 
+  console.log('\nOhne Termin nennt die Handzuordnung die Staffel')
+  pruefe('der Weg ohne Termin bekommt die Staffel aus `adn-staffelzuordnung.yaml`', weg(NUR_WEG), ['9935-kulisse?s=1'])
   pruefe('das Archiv belegt Deutsch an einem Weg ohne Termin', titles.get(NUR_WEG)!.streams.map((s) => s.dub), [true])
   const gedaechtnis = JSON.parse(readFileSync(join(schreibWurzel, 'data', 'adn-vde-historie.json'), 'utf8')) as { serien: object }
   pruefe('das Gedächtnis landet in der Schreibwurzel', Object.keys(gedaechtnis.serien), ['9931', '9932', '9933', '9935', '9936'])

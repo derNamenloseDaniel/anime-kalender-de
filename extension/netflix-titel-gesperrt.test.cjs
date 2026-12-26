@@ -48,6 +48,13 @@ for (const code of ['E103', 'UI3003', 'NSES-404', 'E100']) {
   pruefe('M7355: der Vorfall geht raus, mit Reihe und Folge', vorfaelle.length === 1 && vorfaelle[0][0] === 'stoerung' && vorfaelle[0][1].reihe === 111 && vorfaelle[0][1].folge_nr === 3, vorfaelle)
 }
 {
+  /* Daniel, 26.12.2026: Der Durchgang hielt mit M7020 an, der Kasten sagte nur „abgebrochen“. */
+  const grund = (code, selbst = true) => stoerung(selbst, code).d.abbruchGrund
+  pruefe('M7020: der Grund nennt den anderen Tab und was zu tun ist', /anderen Tab oder Browser \(M7020\)\. Dort schließen, dann neu starten$/.test(grund('M7020')), grund('M7020'))
+  pruefe('andere M7-Codes: der Code steht im Grund', /^Netflix meldet M7355\. /.test(grund('M7355')), grund('M7355'))
+  pruefe('Titel-Codes setzen keinen Abbruchgrund', grund('E103') === undefined && grund('E103', false) === undefined)
+}
+{
   const { d, vorfaelle } = stoerung(false, 'E103')
   pruefe('E103 beim Einzelknopf: bricht ab, nichts wird übersprungen', d.abbruch && d.titelSperre === null)
   pruefe('E103 beim Einzelknopf: der Vorfall geht raus wie bisher', vorfaelle.length === 1)

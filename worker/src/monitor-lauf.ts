@@ -35,9 +35,9 @@ export interface PruefErgebnis {
  * Datenbank ist dann schon der bestätigte, damit `/status` und das
  * Admin-Panel keinen Aussetzer als Ausfall zeigen.
  */
-export async function pruefeMitNachpruefung(): Promise<PruefErgebnis> {
-  const ersterLauf = await checkAllSites()
-  const bestaetigt = await confirmOutages(ersterLauf.filter((r) => !r.ok))
+export async function pruefeMitNachpruefung(env: Pick<Env, 'SERVER_STATUS_URL'>): Promise<PruefErgebnis> {
+  const ersterLauf = await checkAllSites(env)
+  const bestaetigt = await confirmOutages(ersterLauf.filter((r) => !r.ok), env)
   const bestaetigteUrls = new Set(bestaetigt.map((r) => r.site.url))
   const results = ersterLauf.map((r) => {
     if (r.ok || bestaetigteUrls.has(r.site.url)) return r

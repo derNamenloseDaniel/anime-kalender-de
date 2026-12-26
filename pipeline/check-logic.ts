@@ -4316,7 +4316,7 @@ console.log('\nPrime: ein Handbeleg gilt seiner Adresse:')
     bau.includes('toteCrAdressen.has(adressKern(url))'),
     'Adressen im alten Format tragen keine Serienkennung — der Kennungs-Riegel greift bei ihnen nicht',
   )
-  /* „unklar“ überschreibt keinen Befund und die Sperr-Schwelle bei Amazon: check-links-sperre-laufzeit.ts. */
+  /* „unklar“ überschreibt keinen Befund: check-netflix-zweites-404.ts. */
   {
     /* ICS-Zeilen: höchstens 75 Oktette, Entfalten ergibt den Text (17.09.2026). */
     const probe = 'DESCRIPTION:Plattform: TOGGO plus\\nRelease-Art: Wöchentlich (Simuldub)\\nDetails – Größe 😀 '.repeat(4)
@@ -4379,7 +4379,6 @@ console.log('\nPrime: ein Handbeleg gilt seiner Adresse:')
     bau.includes('const verweise = [...neu, ...uebernommeneVerweise(alt.verweise ?? [], neu, titel, grenze)]'),
     'sonst ergänzt jeder zweite Bau die Verweise wieder, die der vorige als belegtes Nein entfernt hat (78 Adressen, 17.09.2026)',
   )
-  /* Die Amazon-Sperre hält die übrigen Anbieter nicht auf (seit 07.09.2026 sonst alle Verweise ungeprüft): check-links-sperre-laufzeit.ts. */
   pruefe(
     'ein Bezugsweg auf dieselbe Adresse wie ein Verweis fliegt raus',
     bau.includes('die auf dieselbe Adresse zeigen wie ein Verweis desselben Titels'),

@@ -113,10 +113,11 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
    * Solange er zur Adresse gehört, ist er der Quelltext.
    */
   let ersatzQuelltext = null
+  const quelltextLesen = globalThis.akAmazonQuelltextLeser(document)
   function seitenHtml() {
     if (ersatzQuelltext && ersatzQuelltext.fuerPfad === location.pathname) return ersatzQuelltext.html
     if (htmlZwischenspeicher === null || Date.now() - htmlGelesenAm > HTML_FRIST_MS) {
-      htmlZwischenspeicher = document.documentElement?.innerHTML ?? ''
+      htmlZwischenspeicher = quelltextLesen()
       htmlGelesenAm = Date.now()
     }
     return htmlZwischenspeicher
@@ -199,11 +200,17 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
 
   let lage = null
   let lageZu = -1
+  /** Woraus `lage` entstand: Sind sichtbarer Text und Quelltext dieselben, gilt sie weiter (Mustersuche und XPath entfallen). */
+  let lageAus = { sichtbar: '', html: '' }
   function seitenLage() {
     const html = seitenHtml()
     if (lage && lageZu === htmlGelesenAm) return lage
     const sichtbar = document.body?.innerText ?? ''
-    lage = globalThis.akPrimeSeitenLage(sichtbar, html, regionFolgenAusDom(), folgenAusText(sichtbar))
+    /* Ein nachgeholter Quelltext sagt nichts über das Dokument, aus dem `regionFolgenAusDom()` liest. */
+    if (!lage || ersatzQuelltext || sichtbar !== lageAus.sichtbar || html !== lageAus.html) {
+      lage = globalThis.akPrimeSeitenLage(sichtbar, html, regionFolgenAusDom(), folgenAusText(sichtbar))
+      lageAus = { sichtbar, html }
+    }
     lageZu = htmlGelesenAm
     return lage
   }
@@ -649,6 +656,8 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
   const LEERLAUF_MS = 30000
   /* Adresswechsel zählt für die Leerlauf-Bremse als Aktivität; `letzterFortschritt` bleibt unberührt (Geduld und Freigabefristen hängen daran). */
   let letzterAdresswechsel = Date.now()
+  /** So lange nach Wechsel oder Fortschritt frischt auch eine fremde Nachricht den Quelltext auf. */
+  const WECHSEL_FRISCH_MS = 10_000
   let frischeStaffel = null
   let eintrag = null
   let meldeSperre = null
@@ -1566,15 +1575,15 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
    * dem Kanal, hat 2. Offenbar zeigt Amazon dort die
    * Sprachen des Kanals, nicht die der Folge.
    *
-   * Ein Kauftitel zaehlt nicht als Kanal: Was gekauft wird, hat seine
-   * eigene Tonspur, und die kennt Amazon.
+   * Kauftitel und `freewithads` (kostenlos mit Werbung, kein Abo eines
+   * Kanals) zaehlen nicht: Dort gilt Amazons Angabe zur Tonspur.
    */
   function ueberKanal() {
     return ueberKanalRechnen()
   }
 
   function ueberKanalRechnen() {
-    const gefunden = abos()
+    const gefunden = abos().filter((a) => !/^freewithads$/i.test(a))
     if (!gefunden.length) return false
     if (gefunden.some((a) => /^prime$/i.test(a))) return false
     const art = zugangsart()
@@ -2106,62 +2115,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
    * Absatz stehen. Der Befund darunter ist eingefärbt statt beschrieben:
    * grün heißt gefunden, gelb heißt nichts da.
    */
-  /**
-   * **Im laufenden Player hat die Erweiterung nichts zu suchen.**
-   *
-   * Gesammelt wird auf der Übersichtsseite — dort stehen die Folgenliste und
-   * die Tonspuren. Der Player weiß darüber nichts und ist der einzige Ort, an
-   * dem ein eingeblendeter Kasten wirklich stört.
-   */
-  function imPlayer() {
-    try {
-      /*
-        **Nur ein sichtbarer Player zählt.** Die erste Fassung fragte auch nach
-        `video[src]` — das gibt es auf jeder Übersichtsseite als Hintergrundvideo,
-        und damit verschwand der Listen-Knopf dort ebenfalls (Daniel, 27.08.2026:
-        „auf der overview jedes anime sollte die Liste öffenbar sein, nur wenn
-        player da ist soll es verschwinden").
-
-        Prime Video hängt seinen Player als `.webPlayerSDKContainer` ein. Der
-        steht auf der Übersicht mitunter schon im DOM, aber ohne Höhe — deshalb
-        entscheidet die gemessene Größe, nicht die bloße Anwesenheit.
-      */
-      const el = document.querySelector('.webPlayerSDKContainer, [data-testid="player-container"]')
-      if (el && el.offsetHeight > 200) return true
-
-      /*
-        **Der Container ist nicht der einzige Weg, und er hat nicht gereicht.**
-
-        Am 02.09.2026 lief „Vom Landei zum Schwertheiligen" S2F9 im Vollbild auf
-        `amazon.de/gp/video/detail/B0H1R24SVB?jic=…` — und über dem Bild standen
-        Prüflisten-Knopf und Ruhemodus-Zeile. Daniels Wort: „in watch mode no
-        extension should be visible." Es ist derselbe Fall, den die Regel
-        „Beim Fernsehen ist die Erweiterung unsichtbar" (30.08.2026) schon meint;
-        die Erkennung traf ihn nur nicht, weil Amazon den Player hier ohne den
-        bekannten Container einhängt.
-
-        **Ein Klassenname ist eine Vermutung über fremden Code, ein laufendes
-        Video ist eine Messung.** Deshalb entscheidet als Zweites die Sache
-        selbst: ein `<video>`, das mehr als die halbe Fensterhöhe einnimmt.
-
-        Der Riegel dagegen ist `muted`. Das Hintergrundvideo einer Übersicht ist
-        immer stumm — sonst lärmte jede Seite beim Blättern —, und genau daran
-        war die erste Fassung dieser Funktion gescheitert: `video[src]` allein
-        ließ den Listen-Knopf auf jeder Übersicht verschwinden (Daniel,
-        27.08.2026). Ein Film, den jemand ansieht, ist nicht stumm; ist er es
-        doch, greift der Container-Zweig darüber.
-      */
-      const hoehe = window.innerHeight || 0
-      for (const v of document.querySelectorAll('video')) {
-        if (v.muted) continue
-        if (v.readyState === 0) continue
-        if (v.offsetHeight > hoehe * 0.5) return true
-      }
-      return false
-    } catch {
-      return false
-    }
-  }
+  const imPlayer = globalThis.akAmazonImPlayer
 
   /*
     **Alle Staffeln hinter einem Suchtreffer gehören zu ihm** (Daniel, 17.09.2026,
@@ -4004,7 +3958,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
       Titelseite liest die Erweiterung selbst, eine Suchadresse verlangt, den
       richtigen Treffer herauszusuchen.
     */
-    const veraltet = globalThis.akPrimeListeVeraltet(listeVeraltet, liste, Boolean(standZiele))
+    const veraltet = globalThis.akPrimeListeVeraltet(listeVeraltet, Boolean(standZiele))
     setz(uebersichtKnopf, 'textContent', globalThis.akPrimeKnopfText(offen, suchen, veraltet, karten))
     setz(
       uebersichtKnopf,
@@ -4734,7 +4688,9 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     if (antwortUeberholt(e)) return
     // Ein Ereignis schlägt jede Frist: Was der Mitleser meldet, kann den Stand
     // der Seite geändert haben — dann wird der Quelltext sofort neu gelesen.
-    htmlNeuLesen()
+    // Fremde Nachrichten (Amazons eigene) zählen nur kurz nach einem Wechsel oder Fortschritt; sonst baute jede davon Megabytes neu (26.12.2026).
+    const frischNoetig = Date.now() - Math.max(letzterFortschritt, letzterAdresswechsel) < WECHSEL_FRISCH_MS
+    if (frischNoetig || /^ak-/.test(String(e?.data?.marke ?? ''))) htmlNeuLesen()
     /**
      * Eine gezielt geholte Staffel **ersetzt** den Zählstand.
      *
@@ -5766,7 +5722,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
         }
         /* Nur bei echter Änderung schreiben — sonst flackert der Kasten. */
         if (z.textContent !== wasGemeldetWird) z.textContent = wasGemeldetWird
-        z.dataset.kennung = kennungJetzt ?? ''
+        if (z.dataset.kennung !== (kennungJetzt ?? '')) z.dataset.kennung = kennungJetzt ?? ''
       } else if (z) {
         z.remove()
       }

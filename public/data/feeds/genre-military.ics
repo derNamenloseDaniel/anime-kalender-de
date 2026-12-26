@@ -11,45 +11,8 @@ X-WR-TIMEZONE:Europe/Berlin
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:evangelion-1-11-netflix@2026-12-18@anime-kalender-de
-DTSTAMP:20261225T214204Z
-DTSTART;VALUE=DATE:20261218
-DTEND;VALUE=DATE:20261219
-SUMMARY:Evangelion: 1.0 You Are (Not) Alone (neu bei Netflix) (laut Anime2Y
- ou)
-DESCRIPTION:Plattform: Netflix\nRelease-Art: Film\nDer Film ist ab diesem T
- ag im Angebot.\nLaut Anime2You\, vom Anbieter noch nicht bestätigt.\nUhrz
- eit noch nicht bestätigt.\nDetails: https://anime-kalender.de/t/2319/
-CATEGORIES:Netflix
-END:VEVENT
-BEGIN:VEVENT
-UID:evangelion-2-22-netflix@2026-12-18@anime-kalender-de
-DTSTAMP:20261225T214204Z
-DTSTART;VALUE=DATE:20261218
-DTEND;VALUE=DATE:20261219
-SUMMARY:Evangelion: 2.0 You Can (Not) Advance (neu bei Netflix) (laut Anime
- 2You)
-DESCRIPTION:Plattform: Netflix\nRelease-Art: Film\nDer Film ist ab diesem T
- ag im Angebot.\nLaut Anime2You\, vom Anbieter noch nicht bestätigt.\nUhrz
- eit noch nicht bestätigt.\nDetails: https://anime-kalender.de/t/2872/
-CATEGORIES:Netflix
-END:VEVENT
-BEGIN:VEVENT
-UID:sword-art-online-war-of-underworld-part-2-netflix@2026-12-18@anime-kale
- nder-de
-DTSTAMP:20261225T214204Z
-DTSTART;VALUE=DATE:20261218
-DTEND;VALUE=DATE:20261219
-SUMMARY:Sword Art Online: Alicization - War of Underworld Teil 2 (wieder be
- i Netflix)
-DESCRIPTION:Plattform: Netflix\nRelease-Art: Katalogtitel\nWar schon einmal
-  im Angebot und ist jetzt zurück.\nUhrzeit noch nicht bestätigt.\nDetail
- s: https://anime-kalender.de/t/11086/
-CATEGORIES:Netflix
-END:VEVENT
-BEGIN:VEVENT
 UID:berserk-1997-part2-primevideo@2026-12-24@anime-kalender-de
-DTSTAMP:20261225T214204Z
+DTSTAMP:20261226T021453Z
 DTSTART;VALUE=DATE:20261224
 DTEND;VALUE=DATE:20261225
 SUMMARY:Berserk – Teil 2 (neu bei Prime Video)
@@ -60,7 +23,7 @@ CATEGORIES:Prime Video
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-a2y-1735-disneyplus-folge-284-348@2027-01-06@anime-kalender-de
-DTSTAMP:20261225T214204Z
+DTSTAMP:20261226T021453Z
 DTSTART;VALUE=DATE:20270106
 DTEND;VALUE=DATE:20270107
 SUMMARY:Naruto Shippuden – Staffel 6 (neu bei Disney+)
@@ -71,7 +34,7 @@ CATEGORIES:Disney+
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-338-disc@2027-01-28@anime-kalender-de
-DTSTAMP:20261225T214204Z
+DTSTAMP:20261226T021453Z
 DTSTART;VALUE=DATE:20270128
 DTEND;VALUE=DATE:20270129
 SUMMARY:Lady Oscar: Die Rose von Versailles (Disc)
@@ -81,7 +44,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-30-disc@2027-02-05@anime-kalender-de
-DTSTAMP:20261225T214204Z
+DTSTAMP:20261226T021453Z
 DTSTART;VALUE=DATE:20270205
 DTEND;VALUE=DATE:20270206
 SUMMARY:Neon Genesis Evangelion (Disc)
@@ -91,7 +54,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-237-disc@2027-02-25@anime-kalender-de
-DTSTAMP:20261225T214204Z
+DTSTAMP:20261226T021453Z
 DTSTART;VALUE=DATE:20270225
 DTEND;VALUE=DATE:20270226
 SUMMARY:Eureka Seven (Disc)
@@ -101,7 +64,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-33-disc@2027-02-25@anime-kalender-de
-DTSTAMP:20261225T214204Z
+DTSTAMP:20261226T021453Z
 DTSTART;VALUE=DATE:20270225
 DTEND;VALUE=DATE:20270226
 SUMMARY:Berserk (Disc)
@@ -112,7 +75,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:kaiju-no8-s2-komplettbox@2027-03-05@anime-kalender-de
-DTSTAMP:20261225T214204Z
+DTSTAMP:20261226T021453Z
 DTSTART;VALUE=DATE:20270305
 DTEND;VALUE=DATE:20270306
 SUMMARY:Kaiju No. 8 – Staffel 2 – Komplettbox (Disc)

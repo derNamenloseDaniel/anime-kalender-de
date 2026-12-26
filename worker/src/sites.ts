@@ -20,6 +20,13 @@ export interface Site {
   minBytes?: number
   /** Muss im Text vorkommen, sonst gilt die Seite als kaputt. */
   expect?: string
+  /**
+   * Name des Worker-Secrets mit der Adresse, die statt `url` abgerufen wird. Diese Datei und `/status` sind öffentlich,
+   * die Adresse eines eigenen Servers soll es nicht sein. Ohne Secret wird `url` geprüft.
+   */
+  geheimeAdresse?: 'SERVER_STATUS_URL'
+  /** Die geheime Antwort ist JSON mit `zeit`; ist sie älter, arbeitet dort nichts mehr, auch wenn der Webserver antwortet. */
+  hoechstensMinutenAlt?: number
 }
 
 const GH = 'https://dernamenlosedaniel.github.io'
@@ -55,5 +62,6 @@ export const SITES: Site[] = [
   { name: 'Isekai-Idle-Mockups', url: `${GH}/isekai-idle-mockups/`, minBytes: 150 },
   { name: 'Revolution Idle Clone', url: `${GH}/revolution-idle-clone/`, minBytes: 500 },
   { name: 'Endless Arena', url: `${GH}/endless-arena/`, minBytes: 300 },
-  { name: 'Homestream', url: `${GH}/homestream/`, minBytes: 2000 },
+  // Mit Secret: der eigene Server und seine Zeitpläne statt der Projektseite (das Abrufbudget des Stunden-Triggers lässt keine weitere Zeile zu)
+  { name: 'Homestream', url: `${GH}/homestream/`, minBytes: 2000, geheimeAdresse: 'SERVER_STATUS_URL', hoechstensMinutenAlt: 60 },
 ]

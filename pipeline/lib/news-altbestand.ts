@@ -53,3 +53,21 @@ export function traegeAltbestandEin(historie: NewsHistorie, titles: readonly Tit
   }
   return eingetragen
 }
+
+/** Ein von Hand festgelegter Altbestand (`data/news-altbestand-hand.json`): Den Weg gab es schon, nur sein Beleg ist neu. */
+export interface HandAltbestand {
+  id: number
+  anbieter: string
+  /** PR oder Adresse, die zeigt, dass der Weg nicht neu ist. */
+  beleg: string
+}
+export const HAND_ALTBESTAND = 'data/news-altbestand-hand.json'
+
+/**
+ * Trägt den von Hand festgelegten Altbestand ein, auch über ein schon gemerktes Datum. Er steht nicht in `data/news-historie.json`:
+ * Die ist eine einzige Zeile, und jeder Bestandsbau auf main schreibt sie. Eine Änderung im Zug kollidiert dort immer
+ * (26.12.2026, Fahrt 51867757561 blieb daran stehen).
+ */
+export function traegeHandAltbestandEin(historie: NewsHistorie, eintraege: readonly HandAltbestand[]): void {
+  if (historie.anbieter) for (const e of eintraege) historie.anbieter[`${e.id}:${e.anbieter}`] = '0000-00-00'
+}

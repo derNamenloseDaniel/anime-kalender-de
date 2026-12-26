@@ -694,7 +694,7 @@ void (async () => {
   )
 }
 
-// --- 1b. Führt der Worker Ziele, die das Paket nicht kennt: Hinweis am Knopf (29.10.2026) -----
+// --- 1b. Führt der Worker Ziele, die das Paket nicht kennt: sie zählen mit, der Knopf verlangt keine neue Erweiterung (26.12.2026) -----
 
 {
   const mitStandEintrag = {
@@ -703,7 +703,7 @@ void (async () => {
   }
   const { angehaengt } = starte('B000TESTAA', {}, mitStandEintrag)
   const knopf = angehaengt.find((e) => e.className.includes('ak-uebersicht'))
-  pruefe('Eintrag aus dem Worker-Stand: Knopf trägt „Liste veraltet“ auch bei offener Zählung', /Prime-Titel offen · Liste veraltet$/.test(knopf?.textContent ?? ''), knopf?.textContent)
+  pruefe('Eintrag aus dem Worker-Stand: zählt mit, ohne „veraltet“', /Prime-Titel offen$/.test(knopf?.textContent ?? ''), knopf?.textContent)
   const ohne = starte('B000TESTAA').angehaengt.find((e) => e.className.includes('ak-uebersicht'))
   pruefe('ohne Eintrag aus dem Worker-Stand: kein Hinweis', !/veraltet/.test(ohne?.textContent ?? ''), ohne?.textContent)
 }

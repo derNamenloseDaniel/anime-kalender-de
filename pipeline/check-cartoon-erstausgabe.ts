@@ -7,6 +7,7 @@ import { synchroBelegt } from '../shared/titles.ts'
 import { seitenTitel } from '../shared/seiten-titel.ts'
 import { erstausgabeIstDiscWeg } from '../shared/verlag-anbieter.ts'
 import { berechneAntwort } from '../web/src/components/detail/antwort-berechnen.ts'
+import { antwortKopf } from '../web/src/components/detail/antwort-kopf.tsx'
 import type { Title } from '../shared/types.ts'
 
 let verletzt = 0
@@ -42,6 +43,16 @@ erwarte('Premiere allein: nie „Alle 100 Folgen“', antwort(a)?.art === 'ohne'
 const mitWeg = { ...a, streams: [{ platform: 'netflix', url: 'https://www.netflix.com/title/1', dub: true }] } as Title
 erwarte('mit Weg auf Deutsch zählt der Weg wie bisher', antwort(mitWeg)?.art === 'fertig', JSON.stringify(antwort(mitWeg)))
 erwarte('Anime mit Erstausgabe bleibt „fertig“', antwort({ ...a, westlich: undefined } as Title)?.art === 'fertig')
+
+const kopf = (t: Title) => antwortKopf({ antwort: { art: 'ohne' }, title: t, releases: [], T: (k: string) => k } as unknown as Parameters<typeof antwortKopf>[0])
+const mitHinweis = { ...c, deErstausgabe: { von: '1999-09-05', publisher: 'RTL', synchro: true }, dubHinweis: { quelle: 'justwatch', anbieter: ['Netflix'] } } as Title
+const k = kopf(mitHinweis)
+erwarte('Kasten nennt die Premiere, Sender und Tag, ungedämpft', k.haupt === 'antwort.westlichPremiere' && k.neben === 'antwort.deSeitPublisher' && k.gedaempft === false, JSON.stringify(k))
+const ohne = kopf({ ...d, dubHinweis: mitHinweis.dubHinweis } as Title)
+erwarte('ohne Beleg bleibt „laut JustWatch“, gedämpft', ohne.haupt === 'antwort.westlichJw' && ohne.neben === 'antwort.westlichJwNeben' && ohne.gedaempft === true, JSON.stringify(ohne))
+
+erwarte('Beleg ohne Quellenart nennt nicht aniSearch', k.nebenTitel === undefined, String(k.nebenTitel))
+erwarte('Wikipedia-Beleg nennt Wikipedia', kopf(b).nebenTitel === 'antwort.deSeitWikipedia', String(kopf(b).nebenTitel))
 
 erwarte('Seitentitel ohne Weg verspricht kein Streaming', seitenTitel('Erfunden', a, false) === 'Erfunden auf Deutsch', seitenTitel('Erfunden', a, false))
 erwarte('Seitentitel ohne Weg mit Termin', seitenTitel('Erfunden', a, true) === 'Erfunden auf Deutsch: Termine', seitenTitel('Erfunden', a, true))

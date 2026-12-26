@@ -492,12 +492,12 @@ function kopfOhne({ antwort, T, title, releases }: Omit<KopfEingabe, 'antwort'> 
   const offen = ankuendigungOffen(title, antwort.art)
   neben = title.dubHinweis && !premiere
     ? T('antwort.westlichJwNeben', { anbieter: title.dubHinweis.anbieter.join(', ') })
-    : ohneTag ? synchroOhneTagZeile(ohneTag) : offen ? ankuendigungOffenZeile(offen, T, releases) : deSeitZeile(title, T, true)
+    : ohneTag ? synchroOhneTagZeile(ohneTag) : offen ? ankuendigungOffenZeile(offen, T, releases) : deSeitZeile(title, T, !premiere)
   nebenTitel = ohneTag
     ? ohneTagQuelle(ohneTag, T)
     : offen
       ? undefined
-      : title.deErstausgabe
+      : title.deErstausgabe && (!premiere || title.deErstausgabe.quelle)
       ? T(deSeitQuelleSchluessel(title.deErstausgabe.quelle))
       : undefined
   /* Eine angekündigte Synchro ist eine Nachricht, kein Nein — der Kasten steht dann nicht gedämpft. */

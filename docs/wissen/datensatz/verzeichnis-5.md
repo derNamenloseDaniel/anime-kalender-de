@@ -29,3 +29,4 @@ Teile von `docs/wissen/datensatz.md` in der Reihenfolge der Quelle (ungefähr al
 - [Alte Adressen, die weiterleiten, und der Wächter über tote Links (25.12.2026)](alte-adressen-leiten-weiter-25-12-2026.md)
 - [Titel an der falschen aniSearch-Seite (25.12.2026, Sekiro: No Defeat)](titel-an-der-falschen-anisearch-seite-25-12-2026.md)
 - [Starttag gemeldet, Sprache offen: Termin ab dem Tag der Meldung (26.12.2026, GROTESQQQUE)](termin-ab-meldung-26-12-2026.md)
+- [„Weltweit exklusiv“ ist eine Erstveröffentlichung, kein „Neu bei“ (26.12.2026, GROTESQQQUE)](weltweit-exklusiv-ist-erstveroeffentlichung-26-12-2026.md)

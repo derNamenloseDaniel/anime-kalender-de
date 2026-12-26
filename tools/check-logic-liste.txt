@@ -1352,3 +1352,4 @@ pipeline/check-news-karte-zurueckgezogen.ts
 pipeline/check-folgentitel-wikipedia.ts
 pipeline/check-termin-ab-meldung.ts
 pipeline/check-termin-bekannt.ts
+pipeline/check-erstausgabe-exklusiv.ts

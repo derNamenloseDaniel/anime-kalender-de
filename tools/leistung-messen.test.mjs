@@ -43,7 +43,6 @@ try {
   const { r, zeilen, desktop, antworten, handy } = gemessen.ergebnis
   if (!gemessen.gelungen) console.log(versucheText(gemessen.alle))
   assert.equal(r.code, 0, r.aus)
-  if (gemessen.nichtMessbar) console.log(`::warning::leistung-messen.test: nicht messbar, gestreckter Desktop (Summe > 230 ms) in ${gemessen.alle.length} Versuchen (Last des Runners, kein Befund über die Seite)`)
   assert.equal(zeilen.length, 3, r.stdout)
   assert.ok(desktop && handy, r.stdout)
   assert.equal(desktop[1], 'Desktop')
@@ -54,10 +53,10 @@ try {
     const [, , termin, lcp, , anzahl, summe, max] = z.map(Number)
     assert.ok(termin >= 300 && termin < 20_000, `erster Termin ${termin}`)
     assert.ok(lcp > 0, `LCP ${lcp}`)
-    assert.ok(gemessen.nichtMessbar || (anzahl >= 1 && max >= 25 && summe >= max), `lange Tasks ${anzahl}, Summe ${summe}, max ${max}`)
+    assert.ok(anzahl >= 1 && max >= 25 && summe >= max, `lange Tasks ${anzahl}, Summe ${summe}, max ${max}`)
   }
   // Das Handy rechnet mit vierfacher CPU-Drosselung länger an derselben festen Arbeit (gemessen 3,8- bis 4,8-fach; Schwelle 2-fach).
-  assert.ok(gemessen.gelungen || gemessen.nichtMessbar, `Summe Handy ${handy[6]} ms gegen Desktop ${desktop[6]} ms (${gemessen.alle.length} Versuche)`)
+  assert.ok(gemessen.gelungen, `Summe Handy ${handy[6]} ms gegen Desktop ${desktop[6]} ms (${gemessen.alle.length} Versuche)`)
 } finally {
   raeumeAuf(wurzel)
 }

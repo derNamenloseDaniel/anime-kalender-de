@@ -236,10 +236,9 @@
   quellen: [anisearch, tmdb, anilist]
   geprueftAm: 2026-11-26
 - id: 21852
-  satz: "Der Pechvogel Rito traut sich nie, Haruna seine Gefühle zu gestehen, als die Alien-Prinzessin Lala vor einer Zwangsheirat flieht und in sein Leben platzt."
-  quellen: [eigen]
-  geprueftAm: 2026-11-26
-  umfang: reihe
+  satz: "Yami hat sich in die gefährliche Darkness verwandelt, und Rito, Lala und ihre Freundinnen suchen einen Weg, sie zurückzuholen, ehe die Stadt untergeht."
+  quellen: [wikipedia, anilist, anisearch]
+  geprueftAm: 2026-12-26
 - id: 21855
   satz: "Touta Konoe will mit Freunden seine Lehrerin Yukihime besiegen, um zum Weltraumlift zu dürfen, bis ein Feind ihn tödlich verletzt und sie ihm ihr Blut anbietet."
   quellen: [anisearch, tmdb, anilist]
@@ -299,10 +298,9 @@
   geprueftAm: 2026-11-26
   umfang: reihe
 - id: 87488
-  satz: "Nach dem Sieg über die achte Class Card wollen Illya und ihre Freunde die Ferien genießen, geraten am Berg Enzou aber in einen Kampf, und Miyu verschwindet."
-  quellen: [anisearch]
-  geprueftAm: 2026-11-26
-  umfang: reihe
+  satz: "Die Bonusfolgen zeigen die Grundschülerinnen um Illya beim Training und bei Überlebenstricks, Erika erforscht Pyjamas, und Ruby meldet sich aus dem Bad."
+  quellen: [anisearch, anilist, eigen]
+  geprueftAm: 2026-12-26
 - id: 87539
   satz: "Die neue Drachenzahnärztin Nonoko pflegt die Zähne des Drachen, der ihr Land im Krieg schützt, und findet auf einem Zahn den feindlichen Soldaten Bell."
   quellen: [anisearch, tmdb, anilist]
@@ -728,10 +726,9 @@
   quellen: [anisearch, tmdb, anilist]
   geprueftAm: 2026-11-26
 - id: 99717
-  satz: "Die verwaisten Brüder Schwarz und Weiß verteidigen ihr Revier im verkommenen Treasure Town gegen Banden, bis sich ein Geschäftsmann mit den Yakuza zusammentut."
-  quellen: [anisearch, tmdb]
-  geprueftAm: 2026-11-26
-  umfang: reihe
+  satz: "Der computeranimierte Kurzfilm von 1999 ist der Probelauf für „Tekkonkinkreet“ und entstand mit kleinem Team um Michael Arias und Koji Morimoto."
+  quellen: [anilist, eigen, wikipedia]
+  geprueftAm: 2026-12-26
 - id: 99725
   satz: "Zwei Jahre nachdem die künstliche Lebensform „Matter“ außer Kontrolle geriet, hört Aiko Tachibana, 15, von Yuuya Kanzaki, dass ihr Körper ein Geheimnis birgt."
   quellen: [anisearch, anilist]

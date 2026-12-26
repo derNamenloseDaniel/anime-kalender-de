@@ -87,7 +87,7 @@ function sandkasten({ speicher = {}, fetch, chromeLokal } = {}) {
         onChanged: { addListener() {} },
       },
     },
-    MutationObserver: class { observe() {} },
+    MutationObserver: class { observe() {} disconnect() {} takeRecords() { return [{}] } /* meldet immer „geändert" */ },
     requestAnimationFrame: () => 0,
     fetch: fetch ?? (() => Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve({}) })),
     setInterval: (fn) => k.takte.push(fn),

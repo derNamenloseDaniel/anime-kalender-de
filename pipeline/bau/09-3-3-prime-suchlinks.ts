@@ -85,7 +85,7 @@ function findeEchteAdresse(title: Title, linkBefunde: Linkbefunde, checksJePlatt
  * aniSearch-Bestand — nur unter dem Anbieternamen `amazon`, der bei uns als
  * **Kauf** gilt. Ob dahinter ein Video oder eine Disc liegt, lässt sich den
  * Daten nicht ansehen; es steht im Seitentitel, und genau den liest
- * `check-links.ts` mit („Amazon.de: … ansehen | Prime Video").
+ * `check-links.ts` bis zum 25.12.2026 mit („Amazon.de: … ansehen | Prime Video"); seitdem gelten die damals gemessenen Befunde.
  *
  * Ersetzt wird deshalb nur, was **belegt** ein Prime-Video-Eintrag ist und
  * mit 200 antwortet. Alles andere bleibt die Suche.

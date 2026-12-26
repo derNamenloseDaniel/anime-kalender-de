@@ -13,6 +13,9 @@ import { datenAdresse } from '../web/src/lib/daten-adresse.ts'
  * und die Saison (Reiter „Jetzt“, ohne Titel) aus `saison-kopf.json` samt `saison.json`, solange heute im Fenster der Kopfdatei liegt (`saisonKopfFenster`),
  * und teilt sie der App als `window.__akWoche`, `window.__akDbKopf` bzw. `window.__akSaison` mit — die App holt dann nicht erst die kleine Datei, um festzustellen, dass
  * sie nicht reicht. Fehlt die Angabe (Entwicklungsserver), entscheidet die App selbst.
+ *
+ * Eine Titelseite, die ihren Titel selbst trägt (`window.__akTitelStart`, `pipeline/lib/titel-start-seite.ts`), holt die vollen Dateien nicht vor: nur `meta.json` und,
+ * wenn Datum und heute in der Woche des Baus liegen, die Wochen-Datei für die Ansicht hinter dem Panel (`web/src/lib/titel-start.ts`).
  */
 const VOLL = ['meta', 'titles-core', 'releases', 'events']
 const WOCHE = ['meta', KACHEL_DATEI]
@@ -37,7 +40,10 @@ export function vorladeSkript(opt: VorladeOptionen): string {
           var h = location.hash.replace(/^#\\/?/, '').split('?'), q = new URLSearchParams(h[1] || '');
           var heute = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' }), d = q.get('d') || heute;
           var eigenerTitel = /\\/t\\/\\d+\\/?$/.test(location.pathname);
-          if (W && !eigenerTitel && ['', 'woche', 'agenda', 'favoriten'].indexOf(h[0]) >= 0 && !q.get('t') && !(q.get('q') || '').trim() && d >= W.von && d <= W.bis && heute >= W.von && heute <= W.bis) nimm = teil;
+          var kalender = ['', 'woche', 'agenda', 'favoriten'].indexOf(h[0]) >= 0;
+          var dabei = kalender && window.__akTitelStart && (q.get('t') || eigenerTitel && location.pathname.split('/t/')[1].replace('/', '')) == window.__akTitelStart;
+          if (dabei) nimm = ['meta'];
+          if (W && (dabei || !eigenerTitel && !q.get('t')) && kalender && !(q.get('q') || '').trim() && d >= W.von && d <= W.bis && heute >= W.von && heute <= W.bis) nimm = teil;
           else if (K && !eigenerTitel && h[0] === 'datenbank' && !h[1] && heute >= K.von && heute <= K.bis && localStorage.getItem('groupSeasons') !== '1' && localStorage.getItem('ecchiZeigen') !== '1') nimm = db;
           else if (S && !eigenerTitel && h[0] === 'saison' && !q.get('t') && (!q.get('s') || q.get('s') === 'jetzt') && heute >= S.von && heute <= S.bis) nimm = sa;
         } catch (e) {}

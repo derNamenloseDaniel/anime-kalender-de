@@ -14,8 +14,8 @@ import { fileURLToPath } from 'node:url'
 
 const wurzel = join(dirname(fileURLToPath(import.meta.url)), '..')
 const tsx = createRequire(join(wurzel, 'package.json')).resolve('tsx/cli')
-const gueltig = 'https://www.joyn.de/serien/frisch-geprueft'
-const gueltigHttp = 'http://www.joyn.de/serien/frisch-http'
+const gueltig = 'https://www.disneyplus.com/series/frisch-geprueft'
+const gueltigHttp = 'http://www.wowtv.de/serien/frisch-http'
 // Fernes Datum: check-links vergleicht Strings, der Weg gilt so ohne Uhr im Test als frisch.
 const frisch = { status: 200, geprueftAm: '2999-12-31' }
 
@@ -27,9 +27,9 @@ try {
   const wege = [
     { platform: 'disneyplus', url: '' },
     { platform: 'netflix', url: 'keine-adresse' },
-    { platform: 'primevideo', url: 'ftp://www.joyn.de/datei' },
-    { platform: 'rtlplus', url: 'mailto:info@joyn.de' },
-    { platform: 'joyn', url: gueltig },
+    { platform: 'aniverse', url: 'ftp://www.example.org/datei' },
+    { platform: 'rtlplus', url: 'mailto:info@example.org' },
+    { platform: 'disneyplus', url: gueltig },
     { platform: 'wow', url: gueltigHttp },
   ]
   writeFileSync(join(kulisse, 'public/data/titles.json'), JSON.stringify([{ id: 900001, streams: wege }]))

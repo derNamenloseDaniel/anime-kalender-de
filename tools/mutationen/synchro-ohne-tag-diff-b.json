@@ -2832,13 +2832,13 @@
     ]
   },
   {
-    "name": "web/src/lib/i18n-spaet.ts:47 Objekt-Eigenschaft entfernt 'news.synchroOhneTag'",
+    "name": "web/src/lib/i18n-spaet.ts:48 Objekt-Eigenschaft entfernt 'news.synchroOhneTag'",
     "aenderungen": [
       {
         "datei": "web/src/lib/i18n-spaet.ts",
         "suche": "'news.synchroOhneTag': 'Deutsche Synchro angekündigt: {was}'",
         "ersetze": "...{}",
-        "zeile": 47
+        "zeile": 48
       }
     ],
     "tests": [
@@ -2846,13 +2846,13 @@
     ]
   },
   {
-    "name": "web/src/lib/i18n-spaet.ts:69 Objekt-Eigenschaft entfernt 'news.kurz.synchroOhneTag'",
+    "name": "web/src/lib/i18n-spaet.ts:70 Objekt-Eigenschaft entfernt 'news.kurz.synchroOhneTag'",
     "aenderungen": [
       {
         "datei": "web/src/lib/i18n-spaet.ts",
         "suche": "'news.kurz.synchroOhneTag': 'Synchro angekündigt · {was}'",
         "ersetze": "...{}",
-        "zeile": 69
+        "zeile": 70
       }
     ],
     "tests": [

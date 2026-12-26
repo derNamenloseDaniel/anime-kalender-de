@@ -128,10 +128,9 @@
   quellen: [eigen, anilist]
   geprueftAm: 2026-11-26
 - id: 166523
-  satz: "An der ADEN Academy lassen sich Miracle und ihre Freunde zu Künstlern der virtuellen Welt ausbilden, wo Ai Kizuna als großes Vorbild gilt."
-  quellen: [eigen, anilist]
-  geprueftAm: 2026-11-26
-  umfang: reihe
+  satz: "Miracle und ihre Freundinnen arbeiten an der ADEN Academy weiter an ihrem Traum, virtuelle Künstlerinnen zu werden, und lernen Rivalität kennen."
+  quellen: [anilist, anisearch, anime2you]
+  geprueftAm: 2026-12-26
 - id: 166531
   satz: "Aqua übernimmt eine Rolle im Theaterstück zu „Tokyo Blade“ der Gruppe Lalalay, weil er dort Hinweise auf den Liebhaber seiner toten Mutter Ai erhofft."
   quellen: [anisearch, anilist]
@@ -245,10 +244,9 @@
   quellen: [anisearch, anilist]
   geprueftAm: 2026-11-26
 - id: 169826
-  satz: "Die Kinder Dan, Shun, Lia und Wynton entdecken mit Hund Lightning die Bakugan, Kampfwesen mit Roboterteilen, und schließen Freundschaft mit ihnen."
-  quellen: [eigen]
-  geprueftAm: 2026-11-26
-  umfang: reihe
+  satz: "Die Erde und die Bakugan-Welt Vestroia driften auseinander, und Dan, seine Freunde und Athena suchen einen Weg, die Verbindung zu retten."
+  quellen: [wikipedia, anilist]
+  geprueftAm: 2026-12-26
 - id: 169930
   satz: "Der Mittelschüler Bon gerät in einen Einsatz der Zeit-Patrouille, behält seine Erinnerung und rettet fortan mit Agentin Ream Menschen in der Vergangenheit."
   quellen: [tmdb, anilist]
@@ -931,15 +929,13 @@
   quellen: [anisearch, anilist]
   geprueftAm: 2026-11-26
 - id: 187053
-  satz: "Waldtiere wie Hasen, Eichhörnchen und Igel leben als Familien zusammen, führen kleine Läden und feiern Gartenfeste, mittendrin Chocolate Usagi-chan."
-  quellen: [eigen]
-  geprueftAm: 2026-11-26
-  umfang: reihe
+  satz: "Vom Morgen bei Familie Chocolate über einen Spuk im Baumhaus bis zu Weihnachtskleidern erleben die Waldtiere von Sylvania kleine Abenteuer."
+  quellen: [anisearch, eigen, anilist]
+  geprueftAm: 2026-12-26
 - id: 187055
-  satz: "Kaninchen, Eichhörnchen, Otter und Füchse leben als Familien zusammen, ihre Tage füllen Arbeit, Ausflüge, Gartenfeste und Hobbys wie Segeln oder Reiten."
-  quellen: [eigen]
-  geprueftAm: 2026-11-26
-  umfang: reihe
+  satz: "Die Waldtiere von Sylvania erleben Ostern, eine Gruselnacht und einen Maskenball, Freya spielt Detektivin, und zum Schluss kommt ein Baby."
+  quellen: [anisearch, eigen, anilist]
+  geprueftAm: 2026-12-26
 - id: 187267
   satz: "Melon stiftet mit seinen Plänen Chaos zwischen Fleisch- und Pflanzenfressern und zieht auch Haru hinein, bis Legoshi und Louis auf den Kampf mit ihm zusteuern."
   quellen: [anisearch, anilist]

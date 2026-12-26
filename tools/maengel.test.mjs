@@ -7,12 +7,18 @@ import { execFileSync, spawnSync } from 'node:child_process'
 import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { ALT_TAGE_HAND, AUSLASSLISTEN, LOESBAR, alteHandZeilen, alteWegZeilen, ALT_TAGE_WEG, ausgelasseneKennungen, blockiertZeilen, erschieneneKennungen, jahresGruppe, jahresZeilen, laeuft, loesbarerWeg, nextTop, terminStufe, trendZeilen, uebersicht, vorstandLesen } from './maengel.mjs'
+import { ALT_TAGE_HAND, AUSLASSLISTEN, LOESBAR, alteHandZeilen, alteWegZeilen, ALT_TAGE_WEG, blockiertZeilen, erschieneneKennungen, jahresGruppe, jahresZeilen, laeuft, loesbarerWeg, nextTop, terminStufe, trendZeilen, uebersicht, vorstandLesen } from './maengel.mjs'
 
 // Typdatei `tools/maengel.d.mts` für den Import aus `pipeline/check-qualitaet.ts`: sie muss die Wache benennen.
 assert.match(readFileSync(new URL('./maengel.d.mts', import.meta.url), 'utf8'), /^export function alteHandZeilen\(/m, 'maengel.d.mts deklariert alteHandZeilen')
 
 const HEUTE = '2026-11-16'
+const KOPIEN = ['maengel.mjs', 'handlung-offen.mjs']
+
+// Typdatei `tools/handlung-offen.d.mts` für den Import aus `pipeline/`: Sie nennt genau die Exporte des Werkzeugs.
+const exporte = (datei) => [...readFileSync(new URL(`./${datei}`, import.meta.url), 'utf8').matchAll(/^export (?:const|function) (\w+)/gm)].map((m) => m[1]).sort()
+assert.deepEqual(exporte('handlung-offen.d.mts'), exporte('handlung-offen.mjs'))
+assert.equal(exporte('handlung-offen.mjs').length, 5)
 const zeile = (t, art, wirkung, wer, status = 'offen') => ({ t, art, wirkung, wer, status, seit: '2026-11-01' })
 const register = {
   zeilen: [
@@ -98,42 +104,34 @@ const lbRegister = {
     zeile(4, 'fsk', 2, 'auto:justwatch'), // nicht lösbar, unveröffentlicht
     zeile(5, 'studio', 2, 'hand:studio-von-hand'), // lösbar auch vorab (Studio steht vor dem Start fest), unveröffentlicht
     zeile(6, 'cover', 3, 'auto:tmdb-poster'), // erschienen: Cover gesperrt, Handlung lösbar
-    zeile(6, 'handlung-de', 2, 'hand:handlung-eigen'), // lösbar, nicht vorab,
+    zeile(6, 'handlung-satz', 2, 'hand:handlung-satz'), // lösbar, auch vorab
     zeile(7, 'neue-art', 3, 'auto:x'), // Art ohne Einstufung gilt als nicht lösbar
     zeile(8, 'adresse-mehrfach', 3, 'hand:synchro-belegen', 'behoben'),
-    zeile(9, 'handlung-de', 2, 'hand:handlung-eigen'), // erschienen nur durch deutsche Erstausgabe 2001
-    zeile(10, 'handlung-de', 2, 'hand:handlung-eigen'), // Erstausgabe erst 2027
-    zeile(11, 'handlung-de', 2, 'hand:handlung-eigen'), // Erstausgabe nur Jahr 2026: noch nicht vor dem Jahr heute
+    zeile(9, 'adresse-mehrfach', 2, 'hand:synchro-belegen'), // erschienen nur durch deutsche Erstausgabe 2001
+    zeile(10, 'adresse-mehrfach', 2, 'hand:synchro-belegen'), // Erstausgabe erst 2027
+    zeile(11, 'adresse-mehrfach', 2, 'hand:synchro-belegen'), // Erstausgabe nur Jahr 2026: noch nicht vor dem Jahr heute
   ],
 }
 const lbTitel = [1, 2, 3, 4, 5, 6, 7, 8].map((id) => ({ id, titleDe: `T${id}`, tr: id })).concat([{ id: 9, titleDe: 'T9', tr: 9, deErstausgabe: { von: '2001-05-01' } }, { id: 10, titleDe: 'T10', tr: 10, deErstausgabe: { von: '2027-01-01' } }, { id: 11, titleDe: 'T11', tr: 11, deErstausgabe: { zeitraum: '2026' } }])
 const lbEvents = [1, 3, 6, 7, 8].map((titleId) => ({ titleId, date: '2026-10-01' })).concat([{ titleId: 2, date: '2026-12-01' }, { titleId: 4, date: HEUTE }])
 const lb = nextTop(lbRegister, lbTitel, lbEvents, HEUTE, 10, undefined, true)
 assert.deepEqual(lb.map((e) => e.t), [1, 5, 6, 9], 'lösbar und erschienen (1), vorab lösbar (5), erschienen mit lösbarer Art (6), nur Erstausgabe davor (9); nicht lösbar, unveröffentlicht, unbekannt, behoben fehlen')
-assert.deepEqual(lb.find((e) => e.t === 6).arten, ['handlung-de'], 'gesperrte Art (cover) steht nicht in den Arten')
+assert.deepEqual(lb.find((e) => e.t === 6).arten, ['handlung-satz'], 'gesperrte Art (cover) steht nicht in den Arten')
 assert.equal(lb.find((e) => e.t === 6).wirkung, 2, 'Wirkung zählt nur die lösbaren Zeilen (cover W3 nicht)')
 assert.deepEqual(lb.find((e) => e.t === 1).wege, ['folgenzahl-widerspruch: ' + LOESBAR['folgenzahl-widerspruch'].weg], 'Weg je Zeile')
 assert.deepEqual(nextTop(lbRegister, lbTitel, lbEvents, HEUTE, 10).map((e) => e.t), [6, 7, 2, 4, 1, 3, 5, 10, 11, 9], 'ohne --loesbar unverändert (alle offenen Titel, ohne Wege)')
 assert.deepEqual(nextTop(lbRegister, lbTitel, lbEvents, HEUTE, 10).find((e) => e.t === 1).wege, [], 'ohne --loesbar keine Wege')
-assert.deepEqual([loesbarerWeg('folgenzahl-widerspruch', true) !== null, loesbarerWeg('folgenzahl-widerspruch', false), loesbarerWeg('fsk', true), loesbarerWeg('studio', false) !== null, loesbarerWeg('gibt-es-nicht', true)], [true, null, null, true, null], 'Tabelle: lösbar/erschienen, lösbar/unveröffentlicht, gesperrt, vorab, unbekannt')
+assert.deepEqual([loesbarerWeg('folgenzahl-widerspruch', true) !== null, loesbarerWeg('folgenzahl-widerspruch', false), loesbarerWeg('fsk', true), loesbarerWeg('studio', false) !== null, loesbarerWeg('gibt-es-nicht', true), loesbarerWeg('handlung-satz', false) !== null], [true, null, null, true, null, true], 'Tabelle: lösbar/erschienen, lösbar/unveröffentlicht, gesperrt, vorab, unbekannt')
 assert.deepEqual([...erschieneneKennungen(lbTitel, lbEvents, HEUTE)].sort((a, b) => a - b), [1, 3, 6, 7, 8, 9], 'erschienen = Termin oder Erstausgabe vor heute (heute und später zählt nicht, ein bloßes Jahr erst im Folgejahr)')
 for (const [art, e] of Object.entries(LOESBAR)) assert.ok(Boolean(e.weg) !== Boolean(e.sperre), `${art}: entweder Weg (lösbar) oder Sperre, nie beides oder keins`)
 
-/* Auslasslisten (19.12.2026): Kommentarzeilen „ausgelassen“ in data/handlung-eigen.yaml (Echtformen aus der Datei) blenden lösbare Zeilen aus und werden gezählt. */
-const echt = [
-  '# --- Runde 17.12.2026 (Auftrag N-432): AniList-API und Wikipedia (EN) je Eintrag gelesen; Honigbiene (10022153) ausgelassen, keine Quelle mit Handlungsstoff ---',
-  '# --- Runde 17.12.2026, Teil A (Auftrag N-443): AniList-API und Wikipedia je Eintrag gelesen; 18325, 145564, 167418 ausgelassen (nur eine Quellfamilie mit Handlungsstoff) ---',
-  '# --- Runde 17.12.2026 (Auftrag N-444, zweite Hälfte): gelesen; ausgelassen ohne lesbare Quelle mit Handlung aus zwei Familien: 5000002, 10015166 ---',
-  '# --- Runde 17.12.2026 (Auftrag N-445): gelesen, alle aufgenommen: 123456 ---',
-  '- id: 99999 # ausgelassen ist hier kein Kommentarkopf',
-].join('\n')
-assert.deepEqual([...ausgelasseneKennungen(echt)].sort((a, b) => a - b), [18325, 145564, 167418, 5000002, 10015166, 10022153], 'Kennungen nur aus „# --- … ausgelassen“-Zeilen; Jahr, Auftragsnummer, andere Zeilen zählen nicht')
-assert.equal(AUSLASSLISTEN['handlung-de'], 'data/handlung-eigen.yaml')
-const aus = nextTop(lbRegister, lbTitel, lbEvents, HEUTE, 10, undefined, true, new Map([['handlung-de', new Set([6, 9])], ['folgenzahl-widerspruch', new Set([5])]]))
-assert.deepEqual(aus.map((e) => e.t), [1, 5], 'ausgelassen (6, 9 bei handlung-de) fällt weg; die Kennung 5 gilt nur für ihre Art, nicht für studio')
+/* Auslasslisten: Titel mit ruhender Suche (`tools/handlung-offen.mjs`) fallen weg und werden gezählt. */
+assert.deepEqual(AUSLASSLISTEN, { 'handlung-satz': 'data/handlung-offen.json' })
+const aus = nextTop(lbRegister, lbTitel, lbEvents, HEUTE, 10, undefined, true, new Map([['handlung-satz', new Set([6])], ['adresse-mehrfach', new Set([9])], ['folgenzahl-widerspruch', new Set([5])]]))
+assert.deepEqual(aus.map((e) => e.t), [1, 5], 'ausgelassen (6 bei handlung-satz, 9 bei adresse-mehrfach) fällt weg; die Kennung 5 gilt nur für ihre Art, nicht für studio')
 assert.deepEqual(aus.verdeckt, { zeilen: 2, titel: 2 }, 'verdeckte Zeilen und Titel werden gezählt')
 assert.deepEqual(nextTop(lbRegister, lbTitel, lbEvents, HEUTE, 10, undefined, true).verdeckt, { zeilen: 0, titel: 0 }, 'ohne Auslassliste nichts verdeckt')
-assert.deepEqual(nextTop(lbRegister, lbTitel, lbEvents, HEUTE, 10, undefined, false, new Map([['handlung-de', new Set([6])]])).map((e) => e.t), [6, 7, 2, 4, 1, 3, 5, 10, 11, 9], 'ohne --loesbar blendet die Auslassliste nichts aus')
+assert.deepEqual(nextTop(lbRegister, lbTitel, lbEvents, HEUTE, 10, undefined, false, new Map([['handlung-satz', new Set([6])]])).map((e) => e.t), [6, 7, 2, 4, 1, 3, 5, 10, 11, 9], 'ohne --loesbar blendet die Auslassliste nichts aus')
 
 /* Trend (05.12.2026): „offen“ fiel 337 → 156 nur durch Umbuchung in Ausnahmen (512 → 693), behoben blieb 0. */
 const zaehler = (offen, ausnahme, behoben) => ({ wirkung: 2, wer: 'auto:x', offen, neu: 0, behoben, rueckfall: 0, ausnahme })
@@ -194,9 +192,9 @@ assert.equal(ALT_TAGE_HAND, 14, 'Schwelle 14 Tage')
   const gemischt = altReg([altZeile(7, 'studio', 'hand:studio-von-hand', '2026-11-20'), altZeile(8, 'studio', 'hand:studio-von-hand', '2026-12-01')])
   assert.match(alteHandZeilen(gemischt).join('\n'), /studio \(hand:studio-von-hand\) 1 offen .* Titel 7$/, 'nur die alte der beiden Zeilen zählt, die junge nicht')
   assert.equal(alteHandZeilen(altReg([altZeile(7, 'studio', 'hand:x', '2026-12-01')]), 3).length, 1, 'Schwelle als Parameter: 4 Tage alt, Grenze 3')
-  const acht = altReg(Array.from({ length: 8 }, (_, i) => altZeile(100 - i, 'handlung-de', 'hand:handlung-eigen', '2026-11-16')))
+  const acht = altReg(Array.from({ length: 8 }, (_, i) => altZeile(100 - i, 'handlung-satz', 'hand:handlung-satz', '2026-11-16')))
   assert.match(alteHandZeilen(acht)[0], /8 offen .* Titel 93, 94, 95, 96, 97, 98, 99, 100$/, 'genau acht IDs: alle, kein Rest')
-  const viele = altReg(Array.from({ length: 12 }, (_, i) => altZeile(100 - i, 'handlung-de', 'hand:handlung-eigen', '2026-11-16')))
+  const viele = altReg(Array.from({ length: 12 }, (_, i) => altZeile(100 - i, 'handlung-satz', 'hand:handlung-satz', '2026-11-16')))
   assert.match(alteHandZeilen(viele)[0], /12 offen .* Titel 89, 90, 91, 92, 93, 94, 95, 96 … \+4$/, 'mehr als acht IDs: die ersten acht, Rest als Zahl')
 }
 
@@ -271,20 +269,28 @@ try {
     const gross = (x) => x + 100000 // Kennungen mit fünf Stellen wie in der echten Datei
     writeFileSync(join(lbWurzel, 'public/data/titles.json'), JSON.stringify(lbTitel.map((t) => ({ ...t, id: gross(t.id) }))))
     writeFileSync(join(lbWurzel, 'public/data/events.json'), JSON.stringify(lbEvents.map((e) => ({ ...e, titleId: gross(e.titleId) }))))
-    writeFileSync(join(lbWurzel, 'data/handlung-eigen.yaml'), '# --- Runde 17.12.2026 (Auftrag N-444): ausgelassen ohne lesbare Quelle: 100006 ---\n')
-    writeFileSync(join(lbWurzel, 'data/maengel.json'), JSON.stringify({ stand: HEUTE, zeilen: lbRegister.zeilen.map((z) => ({ ...z, t: gross(z.t) })) }))
+    /* Vier Cartoons ohne Satz: -12 ruht, -13 hat seit der Suche eine Meldung, -14 einen Start, bei -15 ist die Suche über 30 Tage her; die drei stehen mit Namen da. */
+    const gesucht = (gesuchtAm) => ({ titel: 'x', gesuchtAm, gesucht: ['TMDB'], grund: 'x' })
+    writeFileSync(join(lbWurzel, 'public/data/cartoons.json'), JSON.stringify([-12, -13, -14, -15].map((id) => ({ id, titleDe: `Cartoon ${-id}` }))))
+    writeFileSync(join(lbWurzel, 'public/data/news.json'), JSON.stringify([{ titelId: -13, am: '2026-11-10' }]))
+    writeFileSync(join(lbWurzel, 'public/data/releases.json'), JSON.stringify([{ titleId: -14, schedule: { firstEpisodeDate: '2026-11-11' } }]))
+    writeFileSync(join(lbWurzel, 'data/handlung-offen.json'), JSON.stringify({ 100006: gesucht('2026-11-01'), [-12]: gesucht('2026-11-01'), [-13]: gesucht('2026-11-01'), [-14]: gesucht('2026-11-01'), [-15]: gesucht('2026-10-01') }))
+    writeFileSync(join(lbWurzel, 'data/maengel.json'), JSON.stringify({ stand: HEUTE, zeilen: [...lbRegister.zeilen.map((z) => ({ ...z, t: gross(z.t) })), ...[-12, -13, -14, -15].map((t) => zeile(t, 'handlung-satz', 2, 'hand:handlung-satz'))] }))
     const lbLauf = lauf({ AK_ROOT: lbWurzel }, '--top', '10', '--loesbar')
     assert.equal(lbLauf.status, 0, lbLauf.stderr)
-    assert.equal(lbLauf.stdout.split('\n').filter((z) => /^ *\d+ {2}W/.test(z)).length, 3, '--loesbar: drei Titel (Titel 6 steht in der Auslassliste)')
-    assert.match(lbLauf.stdout, /^verdeckt durch Auslassliste \(data\/handlung-eigen\.yaml\): 1 Zeilen an 1 Titeln$/m, 'Zählzeile am Ende')
-    assert.match(lbLauf.stdout, /^ +Weg handlung-de: Eigentext in data\/handlung-eigen\.yaml/m, 'Weg unter der Zeile')
-    assert.equal(lauf({ AK_ROOT: lbWurzel }, '--top', '10').stdout.split('\n').filter((z) => /^ *\d+ {2}W/.test(z)).length, 10, 'ohne --loesbar alle zehn offenen Titel')
+    assert.equal(lbLauf.stdout.split('\n').filter((z) => /^ *-?\d+ {2}W/.test(z)).length, 6, '--loesbar: sechs Titel (Titel 6 und Cartoon -12 ruhen)')
+    assert.match(lbLauf.stdout, /^ +-13 {2}W2 .*Cartoon 13 — handlung-satz$/m, 'Cartoon mit Namen, wieder fällig durch eine Meldung')
+    assert.match(lbLauf.stdout, /^ +-14 {2}W2 .*Cartoon 14 — handlung-satz$/m, 'wieder fällig durch den Start')
+    assert.match(lbLauf.stdout, /^ +-15 {2}W2 .*Cartoon 15 — handlung-satz$/m, 'wieder fällig nach 30 Tagen am Stand des Registers')
+    assert.match(lbLauf.stdout, /^verdeckt durch Auslassliste \(data\/handlung-offen\.json\): 2 Zeilen an 2 Titeln$/m, 'Zählzeile am Ende')
+    assert.match(lbLauf.stdout, /^ +Weg handlung-satz: Satz in data\/curated\/ein-satz-handlung\//m, 'Weg unter der Zeile')
+    assert.equal(lauf({ AK_ROOT: lbWurzel }, '--top', '20').stdout.split('\n').filter((z) => /^ *-?\d+ {2}W/.test(z)).length, 14, 'ohne --loesbar alle vierzehn offenen Titel')
   } finally {
     rmSync(lbWurzel, { recursive: true, force: true })
   }
   /* Standardwurzel: eine Kopie des Werkzeugs im Wegwerf-Repo (tools/), ohne AK_ROOT liest sie dessen data/ (der echte Bestand ist in Tests gesperrt). */
   mkdirSync(join(wurzel, 'tools'), { recursive: true })
-  copyFileSync(join(import.meta.dirname, 'maengel.mjs'), join(wurzel, 'tools/maengel.mjs'))
+  for (const datei of KOPIEN) copyFileSync(join(import.meta.dirname, datei), join(wurzel, 'tools', datei))
   const ohneWurzel = spawnSync('node', [join(wurzel, 'tools/maengel.mjs'), '--gegen', eins], { env: { ...process.env, AK_ROOT: '' }, encoding: 'utf8', timeout: 30_000 })
   assert.match(ohneWurzel.stdout, new RegExp(`Trend gegen ${eins}`), `ohne AK_ROOT gilt das Elternverzeichnis von tools/ (Exit ${ohneWurzel.status}, stderr: ${ohneWurzel.stderr.slice(0, 300)})`)
   gitIn(einzel, 'init', '-q')

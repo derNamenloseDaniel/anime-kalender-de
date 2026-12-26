@@ -10,3 +10,4 @@ Detail zu `.claude/agents/bauer.md`; Wortlaut aus dem Kern (13.12.2026, Token-Di
 - **K57:** Neuer Weg an einer Adresse, die schon ein Titel trägt: zuerst `staffelZuordnung()` gegen `data/anbieter-staffeln.json`; Überlappung → `data/anisearch-seiten-aufgenommen.yaml`.
 - **K58:** „Link ist eine Suche“: alle Quellen der Adresse zählen; Fix mit Fixture, Mutation und Klassenzahl (`pipeline/check-prime-suchlink-bestand.ts`).
 - **Deutsch gestrichen = Eintrag:** Verliert ein Weg durch deinen PR gewollt sein Deutsch, steht er im selben PR mit Beleg in `data/wege-gewollt-entfernt.yaml`; sonst bleibt die Delta-Wache an ihm rot (24.12.2026).
+- **Neuer Titel, neue Staffel, neuer Cartoon = Handlungssatz im selben PR** (26.12.2026): Rezept und Prüfliste `.claude/handgriffe/handlung/satz-fuer-neuen-titel.md`; ohne Stoff ein Eintrag in `data/handlung-offen.json`. Was Sammler aufnehmen, nennt der tägliche Lauf („Neuer Titel ohne Handlungssatz“).

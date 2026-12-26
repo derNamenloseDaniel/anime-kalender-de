@@ -45,6 +45,7 @@ import { ladeAkVon, umleitungen, type AkVon, type KennungsZeile } from './lib/au
 import { body, head } from './lib/termin-seite.ts'
 import { fuerBesucher } from '../shared/nur-deutsch.ts'
 import { schreibeAnsichtSeiten } from './lib/ansicht-seiten.ts'
+import { ladeTitelStartBauer, titelStartElement, titelStartMarke } from './lib/titel-start-seite.ts'
 
 const DIST = resolve(ROOT, 'dist')
 /** Kennung des Standard-Vorschaubilds zum gebauten Bestand — dieselbe Rechnung wie `build-og.ts`, damit Bild und `?v=` zusammenpassen. */
@@ -190,8 +191,9 @@ function leiteAlteAdressenUm(akVon: AkVon, kennungsZeilen: KennungsZeile[], rahm
 }
 
 /** Eine Seite je Titel: Hat er Termine, trägt sie den nächsten (sonst den letzten) samt der übrigen; sonst die schlichte Titelseite. */
-function schreibeTitelSeiten(mitAk: { t: Title; ak: number; adresse: string }[], r: SeitenRahmen, umfeldRahmen: UmfeldRahmen): void {
+export function schreibeTitelSeiten(mitAk: { t: Title; ak: number; adresse: string }[], r: SeitenRahmen, umfeldRahmen: UmfeldRahmen): void {
   const grenzen = staffelListen(ladeStaffelGrenzen())
+  const startdaten = ladeTitelStartBauer()
   for (const { t, ak, adresse } of mitAk) {
     const dir = resolve(DIST, teilenPfad(adresse))
     mkdirSync(dir, { recursive: true })
@@ -205,7 +207,9 @@ function schreibeTitelSeiten(mitAk: { t: Title; ak: number; adresse: string }[],
     const inhalt = haupt
       ? body(haupt, t, synopsis, r.today, eigene.filter((g) => g.slug !== haupt.slug), ak, adresse, umfeld, grenzen.get(t.id))
       : titelInhalt({ ...t, id: ak, slug: adresse }, synopsis, eigene, umfeld)
-    writeFileSync(resolve(dir, 'index.html'), (r.before + kopf + r.after).replace(r.rootTag, `<div id="root">${inhalt}</div>`), 'utf8')
+    const start = startdaten(ak)
+    /* Ersatz als Funktion: `$` in Texten und Daten ist kein Platzhalter. */
+    writeFileSync(resolve(dir, 'index.html'), (r.before + kopf + titelStartMarke(start) + r.after).replace(r.rootTag, () => `<div id="root">${inhalt}</div>${titelStartElement(start)}`), 'utf8')
   }
 }
 

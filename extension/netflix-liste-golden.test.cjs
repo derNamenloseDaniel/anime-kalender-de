@@ -47,7 +47,7 @@ const LISTE = {
   81000006: { titel: 'Gerechnet', laut: 'anbieter-gerechnet', staffeln: [staffel(1, 25, { erste: 1, id: 61 }), staffel(1, 1, { erste: 26, id: 62, offen: false })] },
   81000007: { titel: 'Zwei offene', staffeln: [staffel(1, 3), staffel(1, 2, { erste: 4, id: 72 }), staffel(2, 5)] },
 }
-const MELDUNGEN = "MELDUNGEN.set('70302573', { jeFolge: new Map(), jeNummer: new Map([[1, '2026-09-01'], [2, '2026-09-02'], [3, ''], [30, '2026-09-03']]), jePaar: new Map() }); MELDUNGEN.set('81000004', { jeFolge: new Map(), jeNummer: new Map([[1, '2026-09-01'], [11, '2026-09-05']]), jePaar: new Map() })"
+const MELDUNGEN = "const m = (am) => ({ am, mit: am, staffel: 1 }); MELDUNGEN.set('70302573', { jeFolge: new Map(), jeNummer: new Map([[1, m('2026-09-01')], [2, m('2026-09-02')], [3, m('')], [30, m('2026-09-03')]]), jePaar: new Map() }); MELDUNGEN.set('81000004', { jeFolge: new Map(), jeNummer: new Map([[1, m('2026-09-01')], [11, m('2026-09-05')]]), jePaar: new Map() })"
 const BIS = Number.MAX_SAFE_INTEGER
 const KLEIN = { 80243876: LISTE[80243876], 81186100: LISTE[81186100] }
 const SZENARIEN = [

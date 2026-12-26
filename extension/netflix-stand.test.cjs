@@ -442,6 +442,7 @@ const teil14 = async () => {
   const quelle = melder.slice(von, melder.indexOf('\n}\n', von) + 2)
   const aufrufe = []
   const welt = { MELDUNGEN: new Map(), globalThis: { akNetflixStand: { aktuell: { eigene: (r, p) => aufrufe.push([r, p]) } } } }
+  new Function('globalThis', lies('netflix-staffelwahl.js'))(welt.globalThis)
   const merken = new Function('MELDUNGEN', 'globalThis', quelle + '\nreturn meldungenMerken')(welt.MELDUNGEN, welt.globalThis)
   merken('70000001', [paarA])
   pruefe('melder.js: meldungenMerken reicht Reihe und Paare an den Stand weiter', aufrufe.length === 1 && aufrufe[0][0] === '70000001' && aufrufe[0][1][0].nummer === 1, aufrufe)

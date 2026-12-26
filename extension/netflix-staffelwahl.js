@@ -6,6 +6,30 @@
 
 globalThis.akStaffelWahl = {
   /**
+   * **Was der Briefkasten zu einer Folge weiß, ergänzt um die Meldung `p`.** Eine spätere Meldung ohne Staffel löscht die
+   * bekannte Staffel nicht. `mit`: Datum der jüngsten Meldung, die ihre Staffel nennt.
+   */
+  ergaenzt(alt, p, am) {
+    const spaeter = (a, b) => (a === undefined || (b && b > a) ? b : a)
+    const ohne = p.staffelBekannt === false
+    return {
+      am: spaeter(alt?.am, am),
+      mit: ohne ? alt?.mit : spaeter(alt?.mit, am),
+      staffel: ohne ? (alt?.staffel ?? null) : Number(p.staffel ?? 1),
+    }
+  },
+
+  /**
+   * **Das Datum, mit dem eine Folge als gemeldet gilt.** Führt die Prüfliste mehrere Staffeln, zählt nur eine Meldung mit
+   * Staffel: Worker und Bau können die übrigen keiner Staffel geben, und der Auftrag blieb offen, während der Knopf „Nichts
+   * zu melden“ sagte (Steel Ball Run, 26.12.2026: Folgen 2 bis 12 ohne Staffel).
+   */
+  gemeldetAm(eintrag, meldung) {
+    const staffeln = (eintrag?.staffeln ?? []).filter((st) => !st.film)
+    return staffeln.length > 1 ? meldung?.mit : meldung?.am
+  },
+
+  /**
    * **Eine Meldung verrät die Staffel — wenn ihre Folgenzahl passt.** Am 11.09.2026 lag „S2 E11" für
    * Netflix' Staffel 3 im Briefkasten, aus der Ladereihenfolge; ohne diesen Riegel hätte sie die Gruppe
    * dauerhaft zu Staffel 2 gemacht. `null`, wenn keine Meldung entscheidet.

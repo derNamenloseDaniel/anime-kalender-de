@@ -28,3 +28,4 @@ Teile von `docs/wissen/erweiterung.md` in der Reihenfolge der Quelle (ungefähr 
 - [Prime-Durchgang: `/dp/`-Adressen und tote Artikellinks (25.12.2026)](prime-durchgang-dp-adressen-25-12-2026.md)
 - [Disney+: beim Öffnen läuft nichts, ein Klick prüft und meldet (26.12.2026)](disney-ein-klick-prueft-und-meldet-26-12-2026.md)
 - [Prime-Seiten langsam: Quelltext nur bei Änderung neu bauen (26.12.2026)](prime-quelltext-nur-bei-aenderung-26-12-2026.md)
+- [Netflix: Meldung ohne Staffel gilt bei mehreren Staffeln nicht (26.12.2026)](netflix-meldung-ohne-staffel-gilt-nicht-26-12-2026.md)

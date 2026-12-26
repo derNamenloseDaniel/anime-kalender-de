@@ -306,6 +306,7 @@ function meldungenMerken(reihe, paare) {
   if (!reihe) return
   const r = String(reihe)
   const m = MELDUNGEN.get(r) ?? { jeFolge: new Map(), jePaar: new Map(), jeNummer: new Map() }
+  const wahl = globalThis.akStaffelWahl
   const spaeter = (alt, neu) => (alt === undefined || (neu && neu > alt) ? neu : alt)
   for (const p of paare ?? []) {
     const nr = Number(p.nummer)
@@ -314,16 +315,13 @@ function meldungenMerken(reihe, paare) {
     /* Nur eine Zahl ist eine Folgenkennung — alles andere wäre geraten. */
     if (p.folge != null && /^\d+$/.test(String(p.folge))) {
       const k = String(p.folge)
-      m.jeFolge.set(k, {
-        am: spaeter(m.jeFolge.get(k)?.am, am),
-        staffel: p.staffelBekannt === false ? null : Number(p.staffel ?? 1),
-      })
+      m.jeFolge.set(k, wahl.ergaenzt(m.jeFolge.get(k), p, am))
     }
     if (p.staffelBekannt !== false) {
       const k = `${Number(p.staffel ?? 1)}|${nr}`
       m.jePaar.set(k, spaeter(m.jePaar.get(k), am))
     }
-    m.jeNummer.set(nr, spaeter(m.jeNummer.get(nr), am))
+    m.jeNummer.set(nr, wahl.ergaenzt(m.jeNummer.get(nr), p, am))
   }
   MELDUNGEN.set(r, m)
   globalThis.akNetflixStand?.aktuell?.eigene(r, paare ?? [])
@@ -397,8 +395,9 @@ function zaehltDurch(reihe) {
 function meldungAm(reihe, staffel, nummer, videoId) {
   const m = MELDUNGEN.get(String(reihe))
   if (!m) return undefined
-  if (videoId != null && m.jeFolge.has(String(videoId))) return m.jeFolge.get(String(videoId)).am
-  if (zaehltDurch(reihe)) return m.jeNummer.get(Number(nummer))
+  const gilt = (meldung) => globalThis.akStaffelWahl.gemeldetAm(offeneTitel[String(reihe)], meldung)
+  if (videoId != null && m.jeFolge.has(String(videoId))) return gilt(m.jeFolge.get(String(videoId)))
+  if (zaehltDurch(reihe)) return gilt(m.jeNummer.get(Number(nummer)))
   return staffel == null ? undefined : m.jePaar.get(`${Number(staffel)}|${Number(nummer)}`)
 }
 
@@ -2353,7 +2352,7 @@ function gruppeOffen(reihe, gruppe) {
   const seit = offene.map((st) => st.seit).filter(Boolean).sort()[0] ?? null
   const m = MELDUNGEN.get(String(reihe))
   return gruppe.some((f) => {
-    const am = m?.jeFolge.get(String(f.videoId))?.am
+    const am = globalThis.akStaffelWahl.gemeldetAm(offeneTitel[String(reihe)], m?.jeFolge.get(String(f.videoId)))
     if (am === undefined) return !DURCHLAUF.gemeldet?.has(f.videoId)
     return Boolean(seit) && !(am && am > seit)
   })

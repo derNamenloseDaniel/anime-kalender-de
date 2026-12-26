@@ -32,6 +32,7 @@ import { schreibeSynopsenUndReichereAn } from './13-1-anreichern.ts'
 import { belegeJoynTermine } from './13-1-joyn-termine-belegt.ts'
 import { mitBelegstaerke } from '../lib/belegstaerke.ts'
 import { ergaenzeSaetze } from './handlung-satz-einbinden.ts'
+import { lagereCartoonHandlungenAus } from './cartoon-handlungen.ts'
 import { ergaenzeDeutscheFolgenzahl } from './deutsche-folgenzahl-einbinden.ts'
 import { jwNeinAnSeite } from './kanal-erbt-anbieter.ts'
 import { tonDerKanalWege } from './deutsch-nicht-gegen-sprach-termin.ts'
@@ -161,6 +162,7 @@ export function schreibeDatensatz({
   bereinigePruefliste(slim)
   schreibeLueckenTitel(slim, synopses)
   ordneCartoonsZuAnime()
+  lagereCartoonHandlungenAus()
   schreibeSprecherIndex({ ausgeliefert: new Set(slim.map((t) => t.id)) })
   gleicheKernAn() // nach allen Schritten, die Felder an titles.json schreiben, vor den Prüfungen und Schnitten am Kern
   const { newsFuerRss } = schreibeKernUndNews({ releases, events, titles, meta, bekannteSeiten })

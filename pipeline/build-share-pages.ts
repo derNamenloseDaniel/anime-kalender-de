@@ -20,7 +20,8 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { SYNOPSIS_GROUPS, anbieterName, type Release, type Title } from '../shared/types.ts'
+import { SYNOPSEN_DATEIEN } from '../shared/synopsis-gruppe.ts'
+import { anbieterName, type Release, type Title } from '../shared/types.ts'
 import { todayIso } from '../shared/time.ts'
 import { ROOT, log, readJson } from './lib/util.ts'
 import { hauptRelease } from './lib/haupt-release.ts'
@@ -73,9 +74,7 @@ function main(): void {
   // Hier werden alle gebraucht — die Seiten entstehen einmal im Build, nicht im
   // Browser, für ihn zählt die Aufteilung nicht.
   const synopses: SynopsenFuerSeiten = {}
-  for (let gruppe = 0; gruppe < SYNOPSIS_GROUPS; gruppe++) {
-    Object.assign(synopses, readJson<SynopsenFuerSeiten>(`public/data/synopses/${gruppe}.json`, {}))
-  }
+  for (const datei of SYNOPSEN_DATEIEN) Object.assign(synopses, readJson<SynopsenFuerSeiten>(`public/data/synopses/${datei}.json`, {}))
   const today = todayIso()
   /* Die Adresse eines Titels ist `/t/<ak>/` — unsere Kennung, ohne Namen (Stufe 1 der eigenen Kennungen). */
   const { akVon, zeilen: kennungsZeilen } = ladeAkVon(resolve(ROOT, 'data/kennungen.json'))
@@ -199,7 +198,7 @@ export function schreibeTitelSeiten(mitAk: { t: Title; ak: number; adresse: stri
     mkdirSync(dir, { recursive: true })
     const eigene = r.jeTitel.get(t.id) ?? []
     const haupt = hauptRelease(eigene, r.today)
-    /* Cartoons tragen ihre Beschreibung am Titel, nicht in `synopses/`. */
+    /* Bis zum ersten Bau nach dem 26.12.2026 tragen Cartoons ihre Beschreibung noch am Titel. */
     const text = r.synopses[String(t.id)]?.de ?? (t.westlich ? t.synopsis : undefined)
     const synopsis = text ? { text, quelle: seitenQuelle(r.synopses[String(t.id)]) } : undefined
     const umfeld = umfeldFuer(t, `${SITE}${teilenPfad(adresse)}`, umfeldRahmen)

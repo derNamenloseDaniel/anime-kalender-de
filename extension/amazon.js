@@ -3958,7 +3958,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
       Titelseite liest die Erweiterung selbst, eine Suchadresse verlangt, den
       richtigen Treffer herauszusuchen.
     */
-    const veraltet = globalThis.akPrimeListeVeraltet(listeVeraltet, liste, Boolean(standZiele))
+    const veraltet = globalThis.akPrimeListeVeraltet(listeVeraltet, Boolean(standZiele))
     setz(uebersichtKnopf, 'textContent', globalThis.akPrimeKnopfText(offen, suchen, veraltet, karten))
     setz(
       uebersichtKnopf,

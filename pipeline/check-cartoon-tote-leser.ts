@@ -31,6 +31,7 @@ export const ROH_ERLAUBT: Record<string, string> = {
   'tools/sammel-eintraege.mjs': 'nennt nur die Datei; setzt im Sammel-PR einzelne Einträge auf den Stand von main zurück, tote wie lebende',
   'tools/sammel-zurueckhalten.test.mjs': 'nennt nur den Dateinamen der Regel in `sammel-eintraege.mjs`, die Einträge sind erfunden',
   'tools/bestand-nennt-titel.test.ts': 'schreibt die Rohdatei einer Wegwerf-Kulisse, liest die echte nicht',
+  'tools/cartoon-zwilling-ausnahmen.test.ts': 'schreibt die Rohdatei einer Wegwerf-Kulisse, liest die echte nicht',
   'tools/bestand-fall-7850.test.mjs': 'schreibt und liest die Rohdatei eines Wegwerf-Repos, liest die echte nicht',
 }
 

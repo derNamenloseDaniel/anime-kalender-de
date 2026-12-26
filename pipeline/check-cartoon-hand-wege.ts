@@ -29,6 +29,9 @@ erwarte('ohne sources kein Weg', ergaenzeCartoonHandWege([ohneQuelle], [eintrag(
 erwarte('leere sources: kein Weg', ergaenzeCartoonHandWege([ohneQuelle], [eintrag(-2, [])]) === 0 && !ohneQuelle.watchLinks)
 erwarte('unbekannter Titel: nichts', ergaenzeCartoonHandWege([ohneQuelle], [eintrag(-3, ['x'])]) === 0)
 
+const tot = titel(-4)
+erwarte('tote Adresse kommt nicht an den Titel', ergaenzeCartoonHandWege([tot], [eintrag(-4, ['x'])], (url) => url === zdf.url) === 0 && !tot.watchLinks)
+
 const echt = titel(-66554)
 ergaenzeCartoonHandWege([echt])
 erwarte('Beutolomäus und die Prinzessin bekommt den ZDF-Weg aus der Datei', echt.watchLinks?.[0]?.name === 'ZDF' && !ohneStreamingWeg(echt))

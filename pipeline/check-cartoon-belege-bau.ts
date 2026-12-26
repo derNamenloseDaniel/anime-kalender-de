@@ -34,7 +34,7 @@ const roh = Object.fromEntries([
 writeFileSync(join(wurzel, 'data', 'cartoons.json'), JSON.stringify(roh))
 writeFileSync(join(wurzel, 'data', 'kino-ankuendigungen.yaml'), '[]\n')
 /* Handweg ohne Anbieter-Plattform (26.12.2026): kommt als Bezugsweg an den Cartoon. */
-writeFileSync(join(wurzel, 'data', 'watch-links.yaml'), '- anilistId: -23\n  links:\n    - name: ZDF\n      url: https://example.org/serie\n      kind: stream\n  sources:\n    - https://example.org/serie\n')
+writeFileSync(join(wurzel, 'data', 'watch-links.yaml'), '- anilistId: -23\n  links:\n    - name: ZDF\n      url: https://example.org/serie\n      kind: stream\n    - name: Tot\n      url: https://example.org/tot\n      kind: stream\n  sources:\n    - https://example.org/serie\n')
 /* Titelbeleg ohne Weg: Erstausstrahlung aus der Handdatei (26.12.2026). */
 writeFileSync(join(wurzel, 'data', 'erstausgabe-von-hand.yaml'), "- anilistId: -16\n  von: '1999-09-05'\n  publisher: 'RTL'\n  sources:\n    - https://de.wikipedia.org/wiki/Erfunden\n")
 
@@ -77,6 +77,8 @@ writeFileSync(
     /* Ja für den ganzen Anbieter (ohne Adresse), danach eine Kanal-Zeile: sie überschreibt die Adresse des Wegs nicht. */
     `- anilistId: -22\n  title: "Erfunden 22"\n  platform: primevideo\n  dub: true\n  checkedAt: '2026-10-12'\n`,
     zeile(-22, 'primevideo', prime('B0KKKKKKK22'), 'note: Kanal-Ausgabe, kein Urteil'),
+    /* Handweg zu einer Adresse, die ein Handbeleg als „nicht verfügbar“ kennt: kommt nicht an den Cartoon. */
+    zeile(-23, 'netflix', 'https://example.org/tot', 'available: false'),
     /* Ein Beleg zu einem Titel, den es nicht gibt, ändert nichts. */
     zeile(-99, 'primevideo', prime('B0EEEEEEE1'), 'dub: true'),
   ].join(''),
@@ -121,7 +123,7 @@ try {
   const erst = (aus as unknown as { id: number; deErstausgabe?: { von?: string; synchro?: boolean } }[]).find((t) => t.id === -16)?.deErstausgabe
   erwarte('Erstausstrahlung aus der Handdatei kommt an den Cartoon', erst?.von === '1999-09-05' && erst.synchro === true, JSON.stringify(erst))
   const hand = (aus as unknown as { id: number; watchLinks?: { name: string }[] }[]).find((t) => t.id === -23)?.watchLinks
-  erwarte('Handweg aus watch-links.yaml kommt an den Cartoon', hand?.[0]?.name === 'ZDF', JSON.stringify(hand))
+  erwarte('Handweg aus watch-links.yaml kommt an den Cartoon', hand?.map((w) => w.name).join() === 'ZDF', JSON.stringify(hand))
   erwarte('Beleg zu unbekanntem Titel legt keinen an', !aus.some((t) => t.id === -99), String(aus.length))
   const titel = [{ id: -1, streams: [] }, { id: -2, streams: [] }] as unknown as Title[]
   const ja = (anilistId: number, kennung: string) => ({ anilistId, platform: 'primevideo' as const, url: prime(kennung), dub: true })

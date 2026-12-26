@@ -29,6 +29,7 @@
   "pipeline/bau/13-3-1-tmdb-wege.ts::ergaenzeWegeAusTmdbUndMotn": { "anzahl": 1, "pruefung": "istTot" },
   "pipeline/bau/adn-kuratiert-ton.ts::belegeTonKuratierterAdnTermine": { "anzahl": 1, "pruefung": "ohne", "grund": "Adresse aus dem Termin oder der ADN-Show desselben Laufs; vor 09-2" },
   "pipeline/bau/cartoon-adn.ts::ergaenzeAdnWege": { "anzahl": 1, "pruefung": "ohne", "grund": "ADN-Show der Handliste mit Folgen im Katalog desselben Laufs" },
+  "pipeline/bau/cartoon-belege.ts::ergaenzeCartoonHandWege": { "anzahl": 1, "pruefung": "istTot" },
   "pipeline/bau/cartoon-belege.ts::wendeCartoonBelegeAn": { "anzahl": 1, "pruefung": "ohne", "grund": "Handbelege selbst; ein Nein/available false nimmt den Weg heraus (Z. 19, 35)" },
   "pipeline/bau/cartoon-joyn.ts::ergaenzeCartoonJoyn": { "anzahl": 1, "pruefung": "ohne", "grund": "Cartoon-Bau kennt als Tot-Quelle nur Handbelege; wendeCartoonBelegeAn nimmt den Weg danach wieder heraus (cartoon-jw-wege.ts: baueIstTot(tot, () => false))" },
   "pipeline/bau/cartoon-wege.ts::verteileWege": { "anzahl": 1, "pruefung": "ohne", "grund": "Fehlalarm: verteilt vorhandene Wege auf Staffeln, legt keine neue Adresse an" },

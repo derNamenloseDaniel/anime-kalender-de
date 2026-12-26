@@ -1,3 +1,5 @@
 kategorie: feature
 text: Handlung in einem Satz bei 1.370 Cartoons
 untertitel: Selbst geschrieben und zweimal gelesen
+wartetAuf: "Folge-PR feat/handlung-nur-kurztext (Karte zeigt nur unseren Satz) auf main. Probe: Panel der Simpsons zeigt den Satz aus cartoons-02.yaml ohne Knopf für mehr Text."
+seit: '2026-12-26'

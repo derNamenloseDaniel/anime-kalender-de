@@ -1,6 +1,6 @@
 ---
 name: delegieren-und-parallelisieren
-description: "Vor jeder Planung und Aufteilung von Arbeit: Subagenten (Rechercheur, Bauer, Prüfer), Auftrags- und Berichtsvorlage, was parallel läuft."
+description: "Vor dem Aufteilen von Arbeit und vor jedem Agenten-Auftrag."
 ---
 
 # Delegieren und parallelisieren: Hauptsitzung = Kommunikator

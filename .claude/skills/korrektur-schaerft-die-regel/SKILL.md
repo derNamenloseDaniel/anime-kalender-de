@@ -1,6 +1,6 @@
 ---
 name: korrektur-schaerft-die-regel
-description: "Wenn Daniel eine Arbeitsweise korrigiert, nachfragt oder einen Widerspruch zeigt: die lückenhafte Regel, den Skill oder die Projektvorgabe ungefragt schärfen, nicht nur den Fall."
+description: "Daniel korrigiert, fragt nach oder meldet einen Fehler im Vorgehen."
 ---
 
 # Eine Korrektur gilt der Regel, nicht dem Einzelfall

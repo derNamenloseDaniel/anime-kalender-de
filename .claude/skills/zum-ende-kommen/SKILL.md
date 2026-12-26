@@ -1,6 +1,6 @@
 ---
 name: zum-ende-kommen
-description: "Bei „zum ende kommen“, „feierabend“ (sanft) oder „ende“, „Schluss für heute“ (hart, PC aus): nichts Neues beginnen, Agenten sauber abschließen, Übergabe ans Nacht-Orchester, Memory."
+description: "„zum ende kommen“, „feierabend“, „ende“, „Schluss für heute“."
 ---
 
 # Zum Ende kommen (Daniel, 18.10.2026)

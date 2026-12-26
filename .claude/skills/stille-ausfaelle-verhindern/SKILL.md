@@ -1,6 +1,6 @@
 ---
 name: stille-ausfaelle-verhindern
-description: "Bei Code, der Daten verwirft, überspringt oder bedingt übernimmt (Filter, Zuordnung, Import, Riegel): jeden Verwerfungspfad zählen, benennen und melden."
+description: "Code, der Daten verwirft, überspringt oder filtert."
 ---
 
 # Stille Ausfälle verhindern

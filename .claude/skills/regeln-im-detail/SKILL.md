@@ -1,6 +1,6 @@
 ---
 name: regeln-im-detail
-description: Volltext der Regeln aus .claude/rules mit Anlässen, Zitaten und Beispielen. Laden, wenn eine Regel unklar ist, ein Grenzfall entschieden werden muss oder eine Regel geschärft wird.
+description: "Regel unklar, Grenzfall oder Regel schärfen: Volltext mit Anlässen."
 ---
 
 # Regeln im Detail

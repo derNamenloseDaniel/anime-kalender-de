@@ -1,6 +1,6 @@
 ---
 name: performance-zuerst
-description: "Bei jeder Änderung an Code, der wiederholt läuft oder große Eingaben liest: Takt, Timer, Observer, Regex, Schleifen, DOM, Netz, Bau/CI. Last selbst finden, messen, beheben; Zahlen in den PR."
+description: "Code, der wiederholt läuft, sucht, filtert oder große Eingaben liest."
 ---
 
 # Performance zuerst — Last selbst finden, bevor Daniel sie sieht

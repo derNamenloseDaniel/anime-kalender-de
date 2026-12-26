@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { Title } from '@shared/types.ts'
-import { cartoonHandlung } from './plot.ts'
+import { cartoonHandlung } from '@shared/cartoon-handlung.ts'
 import { loadSynopsis, type Synopsis } from '../../lib/data.ts'
 
 /** Die Inhaltsangabe des Titels samt den Aufklapp-Zuständen; Schlagworte und Handlung fallen beim Titelwechsel zurück. */

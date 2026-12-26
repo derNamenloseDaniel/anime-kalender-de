@@ -10,7 +10,7 @@ import { cartoonUmzug, ladeAkVon } from './lib/ausgabe-kennung.ts'
 import { umleiteKarte, umleiteListe } from '../web/src/lib/ak-umleiten.ts'
 import { loadDubChecks, neinHandbelege } from './lib/dub-confirmed.ts'
 import { alsTitel, type CartoonEintrag } from './lib/cartoons.ts'
-import { ohneTote } from './lib/cartoon-aufnahme.ts'
+import { ohneTote, SERIE_VON_HAND } from './lib/cartoon-aufnahme.ts'
 import { meldeTitel } from './lib/quarantaene.ts'
 import { fehlendeAnbieter } from './bau/cartoon-zu-anime.ts'
 
@@ -45,11 +45,15 @@ console.log('\nCartoon oder Anime (ausgelieferter Datensatz):')
 
   const umzug = lies<[number, number][]>('data/cartoon-umzug.json')
   const anIds = new Set(anime.map((a) => a.id))
-  pruefe('Umzug: jeder umgezogene Cartoon ist weg, sein Anime-Titel wird ausgeliefert', umzug.every(([c, a]) => c < 0 && !ids.has(c) && anIds.has(a)), umzug.filter(([c, a]) => ids.has(c) || !anIds.has(a)))
+  /* Das Ziel ist ein Anime oder, bei einem doppelten Cartoon (`SERIE_VON_HAND`), der bleibende Cartoon. */
+  const zielDa = (a: number) => (a < 0 ? ids.has(a) && Object.values(SERIE_VON_HAND).includes(a) : anIds.has(a))
+  pruefe('Umzug: jeder umgezogene Cartoon ist weg, sein Ziel wird ausgeliefert', umzug.every(([c, a]) => c < 0 && !ids.has(c) && zielDa(a)), umzug.filter(([c, a]) => ids.has(c) || !zielDa(a)))
+  const doppelte = cartoons.filter((c) => c.id in SERIE_VON_HAND).map((c) => c.id)
+  keiner('Kein doppelter Cartoon (SERIE_VON_HAND) wird noch ausgeliefert', doppelte, doppelte)
   pruefe('Umzug: eine Cartoon-Kennung steht nur einmal im Umzug', new Set(umzug.map(([c]) => c)).size === umzug.length)
   const { akVon } = ladeAkVon('data/kennungen.json')
   const paare = cartoonUmzug('data/kennungen.json', akVon)
-  pruefe('Umzug: ak-umleitung.json führt jede alte Cartoon-Kennung auf die ak des Anime-Titels', paare.length === umzug.length && paare.every(([c, ak], i) => c === umzug[i]![0] && ak === akVon(umzug[i]![1]) && ak > 0), paare)
+  pruefe('Umzug: ak-umleitung.json führt jede alte Cartoon-Kennung auf die ak des Anime-Titels oder den bleibenden Cartoon', paare.length === umzug.length && paare.every(([c, ak], i) => c === umzug[i]![0] && ak === akVon(umzug[i]![1]) && (ak > 0 || umzug[i]![1] < 0)), paare)
   /* Projektziel 4: Die Anbieter des Cartoons (TMDB, Deutschland) bleiben am Zwilling erhalten, nur ohne Sprachangabe. */
   const roh = ohneTote(lies<Record<string, CartoonEintrag>>('data/cartoons.json'))
   const nachId = new Map(anime.map((a) => [a.id, a]))

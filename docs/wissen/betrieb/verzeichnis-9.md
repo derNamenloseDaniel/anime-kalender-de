@@ -8,3 +8,4 @@ Fortsetzung der Teile von `docs/wissen/betrieb.md`. Einstieg: [betrieb.md](../be
 - [Neue große Datendatei: erst die Zeile, dann die Datei (25.12.2026)](neue-datendatei-erst-in-die-quellen-liste-25-12-2026.md)
 - [Zeitprobe: was allein durch Zeitablauf rot wird (25.12.2026)](zeitprobe-25-12-2026.md)
 - [Zug-Tor: 240 s, nahe Prüfungen zuerst, gleicher Inhalt zählt nicht (26.12.2026)](zug-tor-240-s-und-gleicher-inhalt-26-12-2026.md)
+- [Zug-Abfahrt: Der Bestandsbau senkt während der Kette eine Grenze (26.12.2026)](zug-abfahrt-gesenkte-grenzen-26-12-2026.md)

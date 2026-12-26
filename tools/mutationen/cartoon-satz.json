@@ -39,5 +39,12 @@
   {"name": "Cartoon leiht seinen Text aus", "datei": "web/src/components/detail/ersatz-handlung.ts", "suche": "m.id > 0 && ", "ersetze": "", "tests": ["npx tsx pipeline/check-handlung-quelle-panel.ts"]},
   {"name": "Wächter kennt keine Cartoons", "datei": "pipeline/check-handlung-satz-bestand.ts", "suche": ", ...cartoons]) {", "ersetze": "]) {", "tests": ["npx tsx pipeline/check-handlung-satz.ts"]},
   {"name": "Wächter liest nur die Anime-Gruppen", "datei": "pipeline/check-handlung-satz-bestand.ts", "suche": "const g = synopsenDatei(id)!", "ersetze": "const g = String(id % 32)", "tests": ["npx tsx pipeline/check-handlung-satz.ts"]},
-  {"name": "Wächter meldet eine falsche Kennung", "datei": "pipeline/check-handlung-satz-bestand.ts", "suche": "melde(kennungAusFehler(v), ", "ersetze": "melde(-kennungAusFehler(v), ", "tests": ["npx tsx pipeline/check-handlung-satz.ts"]}
+  {"name": "Wächter meldet eine falsche Kennung", "datei": "pipeline/check-handlung-satz-bestand.ts", "suche": "melde(kennungAusFehler(v), ", "ersetze": "melde(-kennungAusFehler(v), ", "tests": ["npx tsx pipeline/check-handlung-satz.ts"]},
+  {"name": "Datenlauf: Cartoon sperrt", "datei": "pipeline/lib/handlung-satz.ts", "suche": "Boolean(env.CI) && env.GITHUB_EVENT_NAME !== 'pull_request'", "ersetze": "false", "tests": ["npx tsx pipeline/check-handlung-satz.ts"]},
+  {"name": "PR: Cartoon warnt nur", "datei": "pipeline/lib/handlung-satz.ts", "suche": " && env.GITHUB_EVENT_NAME !== 'pull_request'", "ersetze": "", "tests": ["npx tsx pipeline/check-handlung-satz.ts"]},
+  {"name": "lokal: Cartoon warnt nur", "datei": "pipeline/lib/handlung-satz.ts", "suche": "Boolean(env.CI) && env.GITHUB_EVENT_NAME", "ersetze": "env.GITHUB_EVENT_NAME", "tests": ["npx tsx pipeline/check-handlung-satz.ts"]},
+  {"name": "Datenlauf: auch Anime warnen nur", "datei": "pipeline/check-handlung-satz-bestand.ts", "suche": "imDatenlauf(process.env) && kennungAusFehler(f) < 0", "ersetze": "imDatenlauf(process.env)", "tests": ["npx tsx pipeline/check-handlung-satz.ts"]},
+  {"name": "Datenlauf: Warnung entfällt", "datei": "pipeline/check-handlung-satz-bestand.ts", "suche": "if (nurWarnen.length) console.log(", "ersetze": "if (false) console.log(", "tests": ["npx tsx pipeline/check-handlung-satz.ts"]},
+  {"name": "Datenlauf: Warnung trägt keine Kennung", "datei": "pipeline/check-handlung-satz-bestand.ts", "suche": "nurWarnen.map(kennungAusFehler)))", "ersetze": "[]))", "tests": ["npx tsx pipeline/check-handlung-satz.ts"]},
+  {"name": "Datenlauf: abgestufte Fälle zählen weiter als Verstoß", "datei": "pipeline/check-handlung-satz-bestand.ts", "suche": "!verwaist.includes(f) && !nurWarnen.includes(f)", "ersetze": "!verwaist.includes(f)", "tests": ["npx tsx pipeline/check-handlung-satz.ts"]}
 ]

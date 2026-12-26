@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url'
 import { HANDLUNG_SATZ_ORDNER, kennungAusFehler, ladeSaetze, satzBestandFehler, satzDateiFehler, SATZ_MAX, teilDateien } from './lib/handlung-satz.ts'
 import { ergaenzeCartoonSaetze, ergaenzeSaetze } from './bau/handlung-satz-einbinden.ts'
 import { type SynopsisEintrag } from './bau/13-1-anreichern.ts'
+import { liesMarken } from '../tools/quarantaene.mjs'
 
 let fehler = 0
 function pruefe(name: string, ok: boolean, info = ''): void {
@@ -99,7 +100,10 @@ pruefe('Lader: Teil-Dateien in fester Reihenfolge', teilDateien(['teil-02.yaml',
 pruefe('Verdrahtung: 13-schreiben.ts bindet die Sätze für slim und verschoben ein', /ergaenzeSaetze\(synopses, new Set\(\[\.\.\.slim, \.\.\.verschoben\]\.map\(\(t\) => t\.id\)\)\)/.test(readFileSync(new URL('./bau/13-schreiben.ts', import.meta.url), 'utf8')))
 
 /* Ausgang des Bestandswächters: Befund → Exit 1 mit Schlusszeile, sauber → Exit 0 (Kulisse über AK_ROOT). */
-function bestandLauf(satz: string, id = 1): { status: number | null; aus: string } {
+const LOKAL = { CI: '', GITHUB_EVENT_NAME: '' }
+const PR = { CI: 'true', GITHUB_EVENT_NAME: 'pull_request' }
+const DATENLAUF = { CI: 'true', GITHUB_EVENT_NAME: 'workflow_dispatch' }
+function bestandLauf(satz: string, id = 1, umgebung: Record<string, string> = LOKAL): { status: number | null; aus: string } {
   const kulisse = mkdtempSync(join(tmpdir(), 'satz-bestand-'))
   try {
     for (const d of ['public/data/synopses', HANDLUNG_SATZ_ORDNER]) mkdirSync(join(kulisse, d), { recursive: true })
@@ -110,7 +114,7 @@ function bestandLauf(satz: string, id = 1): { status: number | null; aus: string
     /* 900456 % 32 = 8 */
     writeFileSync(join(kulisse, 'public/data/synopses/c8.json'), '{"-900456":{"de":"Ein Hund und seine Freunde retten jeden Tag die kleine Stadt am Meer."}}')
     writeFileSync(join(kulisse, HANDLUNG_SATZ_ORDNER, 'teil-01.yaml'), `- id: ${id}\n  satz: ${satz}\n  quellen: [aniSearch]\n  geprueftAm: 2026-11-26\n`)
-    const r = spawnSync(process.execPath, ['--import', 'tsx', fileURLToPath(new URL('./check-handlung-satz-bestand.ts', import.meta.url))], { env: { ...process.env, AK_ROOT: kulisse }, encoding: 'utf8', timeout: 60000 })
+    const r = spawnSync(process.execPath, ['--import', 'tsx', fileURLToPath(new URL('./check-handlung-satz-bestand.ts', import.meta.url))], { env: { ...process.env, ...umgebung, AK_ROOT: kulisse }, encoding: 'utf8', timeout: 60000 })
     return { status: r.status, aus: `${r.stdout}${r.stderr}` }
   } finally {
     rmSync(kulisse, { recursive: true, force: true })
@@ -127,8 +131,16 @@ pruefe('Bestandswächter: Anime-Satz zu nah am Text der Synopsen-Gruppe ist ein 
 /* Cartoons: der TMDB-Text in `synopses/c<n>.json` ist die Quelle, gegen die der Satz geprüft wird; die Marke trägt die negative Kennung. */
 const cartoonSauber = bestandLauf('Ein Rudel beschützt den Hafen.', -900456)
 pruefe('Bestandswächter: Cartoon mit eigenem Satz ist bekannt, ohne Befund', cartoonSauber.status === 0 && !cartoonSauber.aus.includes('WARNUNG'), `${cartoonSauber.status} ${cartoonSauber.aus.slice(-300)}`)
-const cartoonNah = bestandLauf('Zwei Katzen und seine Freunde retten jeden Tag den Hafen.', -900456)
+const NAH = 'Zwei Katzen und seine Freunde retten jeden Tag den Hafen.'
+const cartoonNah = bestandLauf(NAH, -900456)
 pruefe('Bestandswächter: Cartoon-Satz zu nah am TMDB-Text ist ein Verstoß mit seiner Kennung', cartoonNah.status === 1 && /^VERSTÖSSE: 1$/m.test(cartoonNah.aus) && cartoonNah.aus.includes('"titleId":-900456'), `${cartoonNah.status} ${cartoonNah.aus.slice(-300)}`)
+const cartoonPr = bestandLauf(NAH, -900456, PR)
+pruefe('Bestandswächter im PR: derselbe Cartoon-Satz ist ein Fehler', cartoonPr.status === 1 && /^VERSTÖSSE: 1$/m.test(cartoonPr.aus), `${cartoonPr.status} ${cartoonPr.aus.slice(-300)}`)
+const cartoonDatenlauf = bestandLauf(NAH, -900456, DATENLAUF)
+pruefe('Bestandswächter im Datenlauf: nur Warnung mit Kennung für den Posteingang, Exit 0', cartoonDatenlauf.status === 0 && /^VERSTÖSSE: 0$/m.test(cartoonDatenlauf.aus) && /^⚠ WARNUNG \[vorher rot\] Ein-Satz-Handlung: 1 Cartoons .*: -900456$/m.test(cartoonDatenlauf.aus), `${cartoonDatenlauf.status} ${cartoonDatenlauf.aus.slice(-400)}`)
+pruefe('Bestandswächter im Datenlauf: keine Quarantäne-Marke für den Cartoon', liesMarken(cartoonDatenlauf.aus).length === 0 && liesMarken(cartoonPr.aus).length === 1, cartoonDatenlauf.aus.slice(-400))
+const animeDatenlauf = bestandLauf('Der Kater zieht jeden Abend durch die engen Gassen.', 1, DATENLAUF)
+pruefe('Bestandswächter im Datenlauf: ein Anime-Satz bleibt ein Verstoß mit Marke (der Bau stellt ihn zurück)', animeDatenlauf.status === 1 && liesMarken(animeDatenlauf.aus).length === 1, `${animeDatenlauf.status} ${animeDatenlauf.aus.slice(-300)}`)
 const cartoonTitel = bestandLauf('Titel Zwei', -900456)
 pruefe('Bestandswächter: Cartoon-Satz gleich Titel ist ein Verstoß', cartoonTitel.status === 1 && cartoonTitel.aus.includes('nur der Titel'), `${cartoonTitel.status} ${cartoonTitel.aus.slice(-300)}`)
 const cartoonFremd = bestandLauf('Ein Satz ohne Titel.', -900999)

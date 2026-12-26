@@ -1,13 +1,14 @@
 /**
  * Ein-Satz-Handlung gegen den gebauten Bestand (`check:bestand`, 26.11.2026): Titel im Bestand (oder hinter dem Toggle), Satz ist nicht der Titel,
  * kein 5-Wort-Abschnitt wie in einem ausgelieferten Text (`de`/`en`) des Titels. Ein Satz ohne Titel ist nur eine Warnung, nichts davon geht live.
+ * Verstöße eines Cartoons sind im Datenlauf eine Warnung mit Kennung, im PR ein Fehler (`imDatenlauf`).
  */
 import { synopsenDatei } from '../shared/synopsis-gruppe.ts'
 import type { Title } from '../shared/types.ts'
 import { readJson } from './lib/util.ts'
 import { melde, zurueckgestellt } from './lib/quarantaene.ts'
-import { kennungAusFehler, ladeSaetze, satzBestandFehler } from './lib/handlung-satz.ts'
-import { bestandWarnzeile } from './lib/bestand-warnzeile.ts'
+import { imDatenlauf, kennungAusFehler, ladeSaetze, satzBestandFehler } from './lib/handlung-satz.ts'
+import { bestandWarnzeile, herabgestufteWarnzeile } from './lib/bestand-warnzeile.ts'
 
 type Synopse = { de?: string; en?: string }
 
@@ -31,9 +32,13 @@ const texteVon = (id: number) => {
 }
 const alle = satzBestandFehler(ladeSaetze(), titelVon, texteVon)
 const verwaist = alle.filter((f) => f.endsWith('Titel nicht im Bestand'))
-const verstoesse = alle.filter((f) => !verwaist.includes(f))
+const nurWarnen = alle.filter((f) => !verwaist.includes(f) && imDatenlauf(process.env) && kennungAusFehler(f) < 0)
+const verstoesse = alle.filter((f) => !verwaist.includes(f) && !nurWarnen.includes(f))
 
 if (verwaist.length) console.log(bestandWarnzeile('Ein-Satz-Handlung', 'ohne Titel im Bestand (nichts davon live; Eintrag löschen)', verwaist.map(kennungAusFehler)))
+/* Ohne Quarantäne-Marke (`melde`): Eine negative Kennung darin sperrte auch das Zurückstellen anderer Titel. */
+if (nurWarnen.length) console.log(herabgestufteWarnzeile('Ein-Satz-Handlung', 'Cartoons zu nah am TMDB-Text oder nur der Titel (Satz umformulieren)', nurWarnen.map(kennungAusFehler)))
+for (const v of nurWarnen) console.log(`  ${v}`)
 for (const v of verstoesse) {
   console.log(`✖ ${v}`)
   melde(kennungAusFehler(v), 'handlung-satz', 'Ein-Satz-Handlung ist nur der Titel oder zu nah an einem ausgelieferten Text')

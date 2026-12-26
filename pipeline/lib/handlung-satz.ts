@@ -67,6 +67,13 @@ export type QuellTexte = (titelId: number) => { name: string; text: string }[]
 /** Die Titel-Kennung einer Fehlerzeile aus `satzBestandFehler` (bei Cartoons negativ). */
 export const kennungAusFehler = (zeile: string): number => Number(/ Titel (-?\d+):/.exec(zeile)![1])
 
+/**
+ * Läuft die Prüfung im Datenlauf (CI, aber kein PR)? Dort ist ein Cartoon-Satz nur eine Warnung (26.12.2026): TMDB kann seinen Text jederzeit an
+ * unseren angleichen, und einen Cartoon stellt der Bestandsbau nicht zurück (`tools/quarantaene.mjs`), ein Verstoß sperrte den ganzen Lauf.
+ * Im PR und lokal bleibt er ein Fehler.
+ */
+export const imDatenlauf = (env: Record<string, string | undefined>): boolean => Boolean(env.CI) && env.GITHUB_EVENT_NAME !== 'pull_request'
+
 /** Fehler gegen den Bestand: Titel existiert, Satz ist nicht der Titel, kein 5-Wort-Abschnitt wie in einem ausgelieferten Text des Titels. */
 export function satzBestandFehler(dateien: SatzDatei[], titelVon: ReadonlyMap<number, string[]>, texteVon: QuellTexte): string[] {
   const fehler: string[] = []

@@ -101,7 +101,7 @@ try {
   console.log = () => undefined
   console.warn = (...a: unknown[]) => void warnungen.push(a.join(' '))
   try {
-    ordneCartoonsZuAnime((u) => u === NF(103))
+    ordneCartoonsZuAnime((u) => u === NF(103), [])
   } finally {
     console.log = alt
     console.warn = altWarn

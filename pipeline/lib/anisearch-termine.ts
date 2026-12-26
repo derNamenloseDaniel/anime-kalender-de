@@ -158,8 +158,8 @@ export function terminAusEintrag(info: { languages?: Sprachblock[] } | undefined
  * Gebraucht, um ein Simulcast-Datum von einem Synchro-Datum zu trennen: Nennt aniSearch
  * als ersten deutschen Verlag einen Dienst, und liegt das Datum am japanischen Start,
  * ist es die OmU-Veröffentlichung — außer bei genau diesem Dienst ist ein deutscher
- * Stream belegt. Wakanim und Anime on Demand gibt es nicht mehr; sie zählen als Dienst
- * ohne Plattform, damit sie nie als Disc-Verlag stehen bleiben.
+ * Stream belegt. Wakanim, Anime on Demand und Viewster gibt es nicht mehr; sie zählen als
+ * Dienst ohne Plattform, damit sie nie als Disc-Verlag stehen bleiben.
  */
 export function verlagAlsDienst(verlag: string): string | undefined {
   const v = verlag.toLowerCase()
@@ -168,7 +168,7 @@ export function verlagAlsDienst(verlag: string): string | undefined {
   if (v.includes('netflix')) return 'netflix'
   if (v.includes('amazon')) return 'primevideo'
   if (v.includes('disney')) return 'disneyplus'
-  if (v.includes('wakanim') || v.includes('anime on demand') || v.includes('akiba pass') || v.includes('joyn')) return '-'
+  if (v.includes('wakanim') || v.includes('anime on demand') || v.includes('akiba pass') || v.includes('joyn') || v.includes('viewster')) return '-'
   return undefined
 }
 

@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-26T05:28:06.776Z",
+  "stand": "2026-12-26T10:10:34.948Z",
   "verweise": [
     {
       "titleId": 99629,
@@ -6974,6 +6974,17 @@
       "geprueftAm": null,
       "entferntAm": "2026-12-26",
       "letzterWeg": true
+    },
+    {
+      "titleId": 127090,
+      "titel": "Harem in the Labyrinth of Another World",
+      "plattform": "crunchyroll",
+      "url": "https://www.crunchyroll.com/de/series/GG5H5X002/harem-in-the-labyrinth-of-another-world",
+      "seriesId": null,
+      "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
+      "geprueftAm": null,
+      "entferntAm": "2026-12-26",
+      "letzterWeg": false
     },
     {
       "titleId": 128223,

@@ -837,21 +837,21 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 <!-- cartoons:start -->
 ## Cartoons
 
-Flagge „Deutsch“: 28 Wege, nur Hinweis: 0.
+Flagge „Deutsch“: 26 Wege, nur Hinweis: 0.
 
-JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine Flagge): mehrere Staffeln 211, Mehrteiler 1.
+JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine Flagge): mehrere Staffeln 204, Mehrteiler 1.
 
 | Anbieter | mit eigener Messung | Widersprüche | Anteil | Anzeige |
 |---|---|---|---|---|
-| disneyplus | 55 | 0 | 0.0 % | Flagge |
-| primevideo | 12 | 0 | 0.0 % | Flagge |
+| disneyplus | 61 | 0 | 0.0 % | Flagge |
+| primevideo | 28 | 0 | 0.0 % | Flagge |
 
 ### Widersprüche (0)
 
 | Titel | Anbieter | Adresse | JustWatch | Gemessen |
 |---|---|---|---|---|
 
-### Kandidaten für neue Wege (133)
+### Kandidaten für neue Wege (134)
 
 JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „Weg ohne Kennung“: ein Weg zum Anbieter steht, seine Adresse trägt aber keine Seitenkennung.
 
@@ -871,6 +871,7 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Karters - Helden auf vier Rädern (-228696) | HBO Max Amazon Channel | amazon:amzn1.dv.gti.5a26b6c5-b95b-48d3-bd78-b685c491c719 | nein |
 | Dreamland (-204084) | Anime Digital Network Amazon Channel | amazon:amzn1.dv.gti.0cd9964b-7c50-4756-9a30-63aad328f6e3 | nein |
 | Das ist kein Karton! (-291416) | Apple TV Amazon Channel | amazon:amzn1.dv.gti.df81aa90-c9d1-493d-beeb-c35bd7438b3f | nein |
+| Belfort & Lupin – Die Hunde von Versailles (-283834) | Amazon Prime Video | amazon:amzn1.dv.gti.e7704956-ca10-4116-b3a3-d7a6a2c00feb | ja |
 | Riesenherz (-282727) | Apple TV Amazon Channel | amazon:amzn1.dv.gti.e5c61489-0a9b-4a19-b197-98567f928987 | nein |
 | Dino Ranch: Island Explorers (-277410) | HBO Max Amazon Channel | amazon:amzn1.dv.gti.5888d73e-4b53-47ee-8fab-32a55c74aeb9 | nein |
 | Haha, You Clowns (-256748) | HBO Max Amazon Channel | amazon:amzn1.dv.gti.d8f0aa94-cea4-474a-951e-36f5899d1be4 | nein |

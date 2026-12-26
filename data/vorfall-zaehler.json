@@ -1,10 +1,15 @@
 {
- "letzteId": 3668,
+ "letzteId": 3671,
  "tage": {
   "2026-12-25": {
    "durchgang-zaehlung|netflix": 3,
    "ohne_tonspur|netflix": 1,
    "stoerung|netflix": 1
+  },
+  "2026-12-26": {
+   "durchgang-zaehlung|netflix": 1,
+   "fremde_reihe|netflix": 1,
+   "ohne_tonspur|netflix": 1
   }
  }
 }

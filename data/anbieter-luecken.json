@@ -78,6 +78,21 @@
     "text": "1–26 nur angenommen, nicht gemessen (Art c)"
    }
   ],
+  "70177040": [
+   {
+    "art": "c-angenommen",
+    "nummern": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "text": "3–9 nur angenommen, nicht gemessen (Art c)"
+   }
+  ],
   "70180088": [
    {
     "art": "c-angenommen",
@@ -450,6 +465,38 @@
     "text": "Anbieter führt 29 Folgen, wir 220: 191 fehlen dort (Art b); ohne Partner derzeit unsere 27–220"
    }
   ],
+  "70230414": [
+   {
+    "art": "c-angenommen",
+    "nummern": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25
+    ],
+    "text": "2–25 nur angenommen, nicht gemessen (Art c)"
+   }
+  ],
   "70234440": [
    {
     "art": "c-angenommen",
@@ -485,6 +532,25 @@
    }
   ],
   "70234488": [
+   {
+    "art": "c-angenommen",
+    "nummern": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "text": "2–12 nur angenommen, nicht gemessen (Art c)"
+   }
+  ],
+  "70234499": [
    {
     "art": "c-angenommen",
     "nummern": [
@@ -593,6 +659,52 @@
      35
     ],
     "text": "1–35 nur angenommen, nicht gemessen (Art c)"
+   }
+  ],
+  "70286901": [
+   {
+    "art": "c-angenommen",
+    "nummern": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "text": "2–7 nur angenommen, nicht gemessen (Art c)"
+   }
+  ],
+  "70287700": [
+   {
+    "art": "c-angenommen",
+    "nummern": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25
+    ],
+    "text": "2–25 nur angenommen, nicht gemessen (Art c)"
    }
   ],
   "70297439": [
@@ -1630,6 +1742,51 @@
     "text": "1–26 nur angenommen, nicht gemessen (Art c)"
    }
   ],
+  "80002356": [
+   {
+    "art": "c-angenommen",
+    "nummern": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "text": "2–6 nur angenommen, nicht gemessen (Art c)"
+   }
+  ],
+  "80003196": [
+   {
+    "art": "c-angenommen",
+    "nummern": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25
+    ],
+    "text": "2–25 nur angenommen, nicht gemessen (Art c)"
+   }
+  ],
   "80007778": [
    {
     "art": "c-angenommen",
@@ -1746,6 +1903,25 @@
     "text": "1–13 nur angenommen, nicht gemessen (Art c)"
    }
   ],
+  "80025553": [
+   {
+    "art": "c-angenommen",
+    "nummern": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "text": "2–12 nur angenommen, nicht gemessen (Art c)"
+   }
+  ],
   "80026226": [
    {
     "art": "c-angenommen",
@@ -1778,6 +1954,64 @@
      26
     ],
     "text": "1–26 nur angenommen, nicht gemessen (Art c)"
+   }
+  ],
+  "80028146": [
+   {
+    "art": "c-angenommen",
+    "nummern": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51
+    ],
+    "text": "2–51 nur angenommen, nicht gemessen (Art c)"
    }
   ],
   "80028732": [
@@ -2088,6 +2322,15 @@
      22
     ],
     "text": "Anbieter führt 25 Folgen, wir 47: 22 fehlen dort (Art b); ohne Partner derzeit unsere 1–22"
+   }
+  ],
+  "80048100": [
+   {
+    "art": "c-angenommen",
+    "nummern": [
+     2
+    ],
+    "text": "2 nur angenommen, nicht gemessen (Art c)"
    }
   ],
   "80049870": [
@@ -2551,6 +2794,25 @@
      12
     ],
     "text": "1–12 nur angenommen, nicht gemessen (Art c)"
+   }
+  ],
+  "80081863": [
+   {
+    "art": "c-angenommen",
+    "nummern": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "text": "2–12 nur angenommen, nicht gemessen (Art c)"
    }
   ],
   "80082160": [
@@ -5908,6 +6170,38 @@
     "text": "1–10 nur angenommen, nicht gemessen (Art c)"
    }
   ],
+  "80211492": [
+   {
+    "art": "c-angenommen",
+    "nummern": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     16,
+     17,
+     18,
+     19,
+     20,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27
+    ],
+    "text": "2–14, 16–20, 22–27 nur angenommen, nicht gemessen (Art c)"
+   }
+  ],
   "80212245": [
    {
     "art": "c-angenommen",
@@ -6019,6 +6313,25 @@
     "text": "1–16 nur angenommen, nicht gemessen (Art c)"
    }
   ],
+  "80215730": [
+   {
+    "art": "c-angenommen",
+    "nummern": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "text": "2–12 nur angenommen, nicht gemessen (Art c)"
+   }
+  ],
   "80217066": [
    {
     "art": "c-angenommen",
@@ -6073,6 +6386,17 @@
      10
     ],
     "text": "1–10 nur angenommen, nicht gemessen (Art c)"
+   }
+  ],
+  "80218634": [
+   {
+    "art": "c-angenommen",
+    "nummern": [
+     2,
+     3,
+     4
+    ],
+    "text": "2–4 nur angenommen, nicht gemessen (Art c)"
    }
   ],
   "80221272": [
@@ -6698,6 +7022,21 @@
     "text": "1–25 nur angenommen, nicht gemessen (Art c)"
    }
   ],
+  "80244283": [
+   {
+    "art": "c-angenommen",
+    "nummern": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "text": "2–8 nur angenommen, nicht gemessen (Art c)"
+   }
+  ],
   "80244340": [
    {
     "art": "c-angenommen",
@@ -7082,6 +7421,17 @@
     "text": "2–7 nur angenommen, nicht gemessen (Art c)"
    }
   ],
+  "81002001": [
+   {
+    "art": "c-angenommen",
+    "nummern": [
+     2,
+     3,
+     4
+    ],
+    "text": "2–4 nur angenommen, nicht gemessen (Art c)"
+   }
+  ],
   "81002003": [
    {
     "art": "c-angenommen",
@@ -7342,6 +7692,43 @@
     "text": "2–3, 9 nur angenommen, nicht gemessen (Art c)"
    }
   ],
+  "81011059": [
+   {
+    "art": "c-angenommen",
+    "nummern": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31
+    ],
+    "text": "2–10, 12–31 nur angenommen, nicht gemessen (Art c)"
+   }
+  ],
   "81012541": [
    {
     "art": "c-angenommen",
@@ -7412,6 +7799,15 @@
      3
     ],
     "text": "2–3 nur angenommen, nicht gemessen (Art c)"
+   }
+  ],
+  "81020066": [
+   {
+    "art": "c-angenommen",
+    "nummern": [
+     2
+    ],
+    "text": "2 nur angenommen, nicht gemessen (Art c)"
    }
   ],
   "81020819": [
@@ -8884,6 +9280,27 @@
     "text": "2–9 nur angenommen, nicht gemessen (Art c)"
    }
   ],
+  "81095076": [
+   {
+    "art": "c-angenommen",
+    "nummern": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "text": "2–14 nur angenommen, nicht gemessen (Art c)"
+   }
+  ],
   "81095103": [
    {
     "art": "c",
@@ -9124,6 +9541,22 @@
      14
     ],
     "text": "2–14 nur angenommen, nicht gemessen (Art c)"
+   }
+  ],
+  "81135728": [
+   {
+    "art": "c-angenommen",
+    "nummern": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "text": "2–9 nur angenommen, nicht gemessen (Art c)"
    }
   ],
   "81143589": [
@@ -10049,6 +10482,20 @@
     "text": "2–9, 11–12 nur angenommen, nicht gemessen (Art c)"
    }
   ],
+  "81263662": [
+   {
+    "art": "c-angenommen",
+    "nummern": [
+     2,
+     3,
+     4,
+     6,
+     7,
+     8
+    ],
+    "text": "2–4, 6–8 nur angenommen, nicht gemessen (Art c)"
+   }
+  ],
   "81272431": [
    {
     "art": "c-angenommen",
@@ -10076,6 +10523,15 @@
    }
   ],
   "81273085": [
+   {
+    "art": "c-angenommen",
+    "nummern": [
+     2
+    ],
+    "text": "2 nur angenommen, nicht gemessen (Art c)"
+   }
+  ],
+  "81273728": [
    {
     "art": "c-angenommen",
     "nummern": [
@@ -10433,6 +10889,44 @@
     "text": "2–11, 13–27 nur angenommen, nicht gemessen (Art c)"
    }
   ],
+  "81297382": [
+   {
+    "art": "c-angenommen",
+    "nummern": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "text": "2–12 nur angenommen, nicht gemessen (Art c)"
+   }
+  ],
+  "81297404": [
+   {
+    "art": "c-angenommen",
+    "nummern": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "text": "2–12 nur angenommen, nicht gemessen (Art c)"
+   }
+  ],
   "81299326": [
    {
     "art": "c",
@@ -10464,6 +10958,18 @@
      7
     ],
     "text": "2–7 nur angenommen, nicht gemessen (Art c)"
+   }
+  ],
+  "81304528": [
+   {
+    "art": "c-angenommen",
+    "nummern": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "text": "2–5 nur angenommen, nicht gemessen (Art c)"
    }
   ],
   "81306200": [
@@ -10585,6 +11091,33 @@
     "text": "2–8 nur angenommen, nicht gemessen (Art c)"
    }
   ],
+  "81316606": [
+   {
+    "art": "c-angenommen",
+    "nummern": [
+     2,
+     3,
+     4
+    ],
+    "text": "2–4 nur angenommen, nicht gemessen (Art c)"
+   }
+  ],
+  "81322703": [
+   {
+    "art": "c-angenommen",
+    "nummern": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "text": "2–9 nur angenommen, nicht gemessen (Art c)"
+   }
+  ],
   "81328827": [
    {
     "art": "c-angenommen",
@@ -10596,6 +11129,64 @@
      6
     ],
     "text": "2–6 nur angenommen, nicht gemessen (Art c)"
+   }
+  ],
+  "81330960": [
+   {
+    "art": "c-angenommen",
+    "nummern": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51
+    ],
+    "text": "2–51 nur angenommen, nicht gemessen (Art c)"
    }
   ],
   "81336334": [
@@ -11020,6 +11611,18 @@
      7
     ],
     "text": "2–7 nur angenommen, nicht gemessen (Art c)"
+   }
+  ],
+  "81438813": [
+   {
+    "art": "c-angenommen",
+    "nummern": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "text": "2–5 nur angenommen, nicht gemessen (Art c)"
    }
   ],
   "81442091": [
@@ -11946,6 +12549,18 @@
     "text": "2–5 nur angenommen, nicht gemessen (Art c)"
    }
   ],
+  "81662953": [
+   {
+    "art": "c-angenommen",
+    "nummern": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "text": "2–5 nur angenommen, nicht gemessen (Art c)"
+   }
+  ],
   "81663323": [
    {
     "art": "c-angenommen",
@@ -12207,6 +12822,18 @@
      19
     ],
     "text": "2–19 nur angenommen, nicht gemessen (Art c)"
+   }
+  ],
+  "81689583": [
+   {
+    "art": "c-angenommen",
+    "nummern": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "text": "2–5 nur angenommen, nicht gemessen (Art c)"
    }
   ],
   "81691739": [
@@ -12695,6 +13322,29 @@
     "text": "Anbieter führt 12 Folgen, wir 24: 12 fehlen dort (Art b); ohne Partner derzeit unsere 1–24"
    }
   ],
+  "81738479": [
+   {
+    "art": "c-angenommen",
+    "nummern": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "text": "2–7 nur angenommen, nicht gemessen (Art c)"
+   }
+  ],
+  "81760506": [
+   {
+    "art": "c-angenommen",
+    "nummern": [
+     2
+    ],
+    "text": "2 nur angenommen, nicht gemessen (Art c)"
+   }
+  ],
   "81772673": [
    {
     "art": "c-angenommen",
@@ -12747,6 +13397,25 @@
     "art": "b",
     "nummern": [],
     "text": "Anbieter führt 14 Folgen, wir 25: 11 fehlen dort (Art b); ohne Partner derzeit unsere "
+   }
+  ],
+  "81902051": [
+   {
+    "art": "c-angenommen",
+    "nummern": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "text": "2–12 nur angenommen, nicht gemessen (Art c)"
    }
   ],
   "81922765": [
@@ -12989,6 +13658,20 @@
     "text": "2–19 nur angenommen, nicht gemessen (Art c)"
    }
   ],
+  "81946732": [
+   {
+    "art": "c-angenommen",
+    "nummern": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "text": "2–7 nur angenommen, nicht gemessen (Art c)"
+   }
+  ],
   "81969861": [
    {
     "art": "c-angenommen",
@@ -13174,6 +13857,30 @@
      12
     ],
     "text": "1–12 nur angenommen, nicht gemessen (Art c)"
+   }
+  ],
+  "82063102": [
+   {
+    "art": "c-angenommen",
+    "nummern": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17
+    ],
+    "text": "2–17 nur angenommen, nicht gemessen (Art c)"
    }
   ],
   "82116553": [

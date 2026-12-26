@@ -247,7 +247,7 @@ export async function runMonitor(
   force?: 'alert' | 'weekly',
 ): Promise<string> {
   const { hour, iso } = berlinParts(now)
-  const { ersterLauf, results } = await pruefeMitNachpruefung()
+  const { ersterLauf, results } = await pruefeMitNachpruefung(env)
   const nowIso = now.toISOString()
   const lines = await schreibeLauf(env.DB, results, nowIso)
 

@@ -2,21 +2,21 @@
   {
     "name": "maengel-regeln.ts tv-sichtung-ohne-folge: Handliste ignoriert, jede Sichtung ohne Nummer gilt als erklärt",
     "aenderungen": [
-      { "datei": "pipeline/lib/maengel-regeln.ts", "suche": "(k.tvFolgeOhneQuelle[t.id] ? 'folgentitel-in-keiner-quelle' : undefined)", "ersetze": "'folgentitel-in-keiner-quelle'", "zeile": 264 }
+      { "datei": "pipeline/lib/maengel-regeln.ts", "suche": "(k.tvFolgeOhneQuelle[t.id] ? 'folgentitel-in-keiner-quelle' : undefined)", "ersetze": "'folgentitel-in-keiner-quelle'", "zeile": 275 }
     ],
     "tests": ["npx tsx pipeline/check-maengel-regeln.ts"]
   },
   {
     "name": "maengel-regeln.ts tv-sichtung-ohne-folge: Handliste wirkt nie",
     "aenderungen": [
-      { "datei": "pipeline/lib/maengel-regeln.ts", "suche": "(k.tvFolgeOhneQuelle[t.id] ? 'folgentitel-in-keiner-quelle' : undefined)", "ersetze": "undefined", "zeile": 264 }
+      { "datei": "pipeline/lib/maengel-regeln.ts", "suche": "(k.tvFolgeOhneQuelle[t.id] ? 'folgentitel-in-keiner-quelle' : undefined)", "ersetze": "undefined", "zeile": 275 }
     ],
     "tests": ["npx tsx pipeline/check-maengel-regeln.ts"]
   },
   {
     "name": "maengel-regeln.ts tv-sichtung-ohne-folge: Ausnahme gilt auch ohne Sichtung (Zählregel ignoriert)",
     "aenderungen": [
-      { "datei": "pipeline/lib/maengel-regeln.ts", "suche": "zaehle: (t, k) => k.tvOhneFolge.has(t.id), ausnahme:", "ersetze": "zaehle: (t, k) => !k.tvOhneFolge.has(t.id) || k.tvFolgeOhneQuelle[t.id] !== undefined, ausnahme:", "zeile": 264 }
+      { "datei": "pipeline/lib/maengel-regeln.ts", "suche": "zaehle: (t, k) => k.tvOhneFolge.has(t.id), ausnahme:", "ersetze": "zaehle: (t, k) => !k.tvOhneFolge.has(t.id) || k.tvFolgeOhneQuelle[t.id] !== undefined, ausnahme:", "zeile": 275 }
     ],
     "tests": ["npx tsx pipeline/check-maengel-regeln.ts"]
   },

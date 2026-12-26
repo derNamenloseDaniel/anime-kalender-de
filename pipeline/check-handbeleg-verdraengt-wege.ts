@@ -75,6 +75,15 @@ try {
   wendeCartoonBelegeAn([cartoon, cartoonAlt], [-401, -402].map((anilistId) => ({ anilistId, ...rtl, dub: true })))
   pruefe('Cartoon, Weg erst aus dem Beleg', wege(cartoon), OHNE_RTL)
   pruefe('Cartoon, Weg war schon da: nur der andere Anbieter', wege(cartoonAlt), ['Netflix'])
+
+  console.log('\nMerker je Titel und Plattform')
+  const { merkeHandWeg, nurVomHandbeleg } = await import('./lib/handbeleg-weg.ts')
+  const zwei = titel(900407, [rtl, { platform: 'netflix', url: 'https://www.netflix.com/title/80000001' }])
+  const anderer = titel(900408, [rtl])
+  merkeHandWeg(zwei, 'rtlplus')
+  pruefe('nur die gemerkte Plattform dieses Titels', [...zwei.streams, ...anderer.streams].map((s, i) => nurVomHandbeleg(i < 2 ? zwei : anderer, s)), [true, false, false])
+  merkeHandWeg(zwei, 'netflix')
+  pruefe('eine zweite Plattform verdrängt die erste nicht', zwei.streams.map((s) => nurVomHandbeleg(zwei, s)), [true, true])
 } finally {
   rmSync(kulisse, { recursive: true, force: true })
 }

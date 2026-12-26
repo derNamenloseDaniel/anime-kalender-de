@@ -1,7 +1,7 @@
 [
   { "name": "Kontrolle unmutiert", "aenderungen": [] },
   { "name": "11-2-2 gleicher Name wird nicht geprüft", "datei": "pipeline/bau/11-2-2-wege-ohne-weg.ts", "suche": " || da.namen.has(name)) continue", "ersetze": ") continue" },
-  { "name": "11-2-2 gleiche Plattform wird nicht geprüft", "datei": "pipeline/bau/11-2-2-wege-ohne-weg.ts", "suche": "if (gleich && da.plattformen.has(gleich)) continue", "ersetze": "if (false) continue" },
+  { "name": "11-2-2 gleiche Plattform wird nicht geprüft", "datei": "pipeline/bau/11-2-2-wege-ohne-weg.ts", "suche": "if (gleich && (/channel/i.test(a.anbieter) ? ohneHand : da.plattformen).has(gleich)) continue", "ersetze": "if (false) continue" },
   { "name": "11-2-2 Amazon Video nicht als Prime", "datei": "pipeline/bau/11-2-2-wege-ohne-weg.ts", "suche": "name === 'Amazon Video' ? 'primevideo' : undefined", "ersetze": "undefined" },
   { "name": "11-2-2 Gedächtnis entfernter Verweise ignoriert", "datei": "pipeline/bau/11-2-2-wege-ohne-weg.ts", "suche": "if (!leer && gleich && entfernt.has(`${title.id}|${gleich}`)) continue", "ersetze": "if (false) continue" },
   { "name": "11-2-2 Gedächtnis gilt auch ohne Weg", "datei": "pipeline/bau/11-2-2-wege-ohne-weg.ts", "suche": "if (!leer && gleich && entfernt.has(", "ersetze": "if (gleich && entfernt.has(" },
@@ -24,7 +24,7 @@
   { "name": "11-2-2 Streams zählen nicht als vorhanden", "datei": "pipeline/bau/11-2-2-wege-ohne-weg.ts", "suche": "plattformen: new Set((title.streams ?? []).map((s) => s.platform))", "ersetze": "plattformen: new Set<string>()" },
   { "name": "11-2-2 Bezugswege zählen nicht als vorhanden", "datei": "pipeline/bau/11-2-2-wege-ohne-weg.ts", "suche": "namen: new Set((title.watchLinks ?? []).map((w) => w.name))", "ersetze": "namen: new Set<string>()" },
   { "name": "11-2-2 Gedächtnis-Schlüssel vertauscht", "datei": "pipeline/bau/11-2-2-wege-ohne-weg.ts", "suche": "`${v.titleId}|${v.plattform}`", "ersetze": "`${v.plattform}|${v.titleId}`" },
-  { "name": "11-2-2 Titel ohne Weg gilt nicht als leer", "datei": "pipeline/bau/11-2-2-wege-ohne-weg.ts", "suche": "const leer = !da.plattformen.size && [...da.namen]", "ersetze": "const leer = false && [...da.namen]" },
+  { "name": "11-2-2 Titel ohne Weg gilt nicht als leer", "datei": "pipeline/bau/11-2-2-wege-ohne-weg.ts", "suche": "const leer = !ohneHand.size && [...da.namen]", "ersetze": "const leer = false && [...da.namen]" },
   { "name": "11-2 Aufruf ohne Gedächtnis", "datei": "pipeline/bau/11-2-justwatch.ts", "suche": "entfernt: entfernteVerweise(),", "ersetze": "entfernt: new Set<string>()," },
   { "name": "tmdb-faellig Fehlschlag von vor der Regel nicht in der Auswahl", "datei": "pipeline/lib/tmdb-faellig.ts", "suche": " || filmNeusucheFaellig(t.id, e, o) || nah(t.id)) return true", "ersetze": " || nah(t.id)) return true", "zeile": 43 },
   { "name": "tmdb-faellig Vorrang in der Sortierung entfällt", "datei": "pipeline/lib/tmdb-faellig.ts", "suche": "Number(filmNeusucheFaellig(b.id, cache[b.id], o)) - Number(filmNeusucheFaellig(a.id, cache[a.id], o)) ||", "ersetze": "" },

@@ -116,7 +116,7 @@ export function PatchTagBlock({ tag, index, heute, gestern, schliessen }: { tag:
         </div>
       ))}
       {tag.zeilen.map((n) => (
-        <div key={n.text} className="pn-zeile">
+        <div key={n.text} className={`pn-zeile${n.thema ? ' sammel' : ''}`}>
           <span className={n.kategorie} data-hinweis={PT[n.kategorie]} style={{ display: 'inline-flex' }}>
             {symbolVon(n)}
           </span>

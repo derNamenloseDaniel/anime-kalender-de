@@ -31,7 +31,7 @@ import { hoechsteFolgeJeAnbieter } from './folgen-erschienen-je-weg.ts'
 import { ladeTitelQuellen, mitFremdTiteln, type TitelQuellen } from './folgentitel-stufen.ts'
 import { englischeTitel, ohneEnglischeTitel } from './folgentitel-englisch.ts'
 import { folgenZeilen } from './folgentitel-zeilen.ts'
-import { eineZeileJeNummer, ohneKeineFolge } from './folgen-nummern.ts'
+import { eineZeileJeNummer, ohneGeschaetzteUeberzahl, ohneKeineFolge } from './folgen-nummern.ts'
 import { ohneWikiVersatz } from './folgen-wiki-versatz.ts'
 import { mitWikiTiteln } from './folgentitel-wikipedia.ts'
 import { wikipediaAdresse } from '../lib/wikipedia-sprecher-seite.ts'
@@ -73,6 +73,9 @@ export function erschieneneFolgen(f: Folge[], wikiHoechste: number, heute: strin
 export function endeNummer(t: Title, heute: string): number {
   return t.jpEnd && t.jpEnd < heute ? (t.episodes ?? 0) : 0
 }
+
+/** Die höchste Folge, die ein Weg deutsch belegt; 0 ohne Bereich. */
+const hoechsteDeutscheFolge = (t: Title): number => Math.max(0, ...(t.streams ?? []).flatMap((s) => (s.dubRanges ?? []).filter((r) => r.dub).map((r) => r.to)))
 
 /** Die Folgen mit belegter deutscher Synchro, als Bereiche. */
 export function deutscheFolgen(t: Title, wiki: { nr: number; ead?: string }[] | undefined, heute: string, hoechste: number, erschienenJeAnbieter?: Map<string, number>, versetzt = false): [number, number][] {
@@ -133,7 +136,7 @@ export function schreibeFolgenDateien(nachSchnitt: Title[], releasesNachSchnitt:
   const { titel, releases } = sammelSicht(nachSchnitt, releasesNachSchnitt, staffelSammel)
   const sammelJeId = new Map(staffelSammel.map((s) => [s.plan.sammel, s]))
   const roh = readJson<Record<string, { folgen?: Folge[] }>>('data/anisearch-folgen.json', {})
-  const zuordnung = ladeAnisearchAbruf<{ anisearchId?: number }>()
+  const zuordnung = ladeAnisearchAbruf<{ anisearchId?: number; info?: { episodesEstimated?: boolean } }>()
   const wiki = readJson<WikiListe>('data/wikipedia-folgen.json', {}).titel ?? {}
   const [heute, uhr] = [todayIso(), new Date()]
   /* Quellen der Folgentitel, wo aniSearch keine hat (`folgentitel-stufen.ts`). */
@@ -169,7 +172,7 @@ export function schreibeFolgenDateien(nachSchnitt: Title[], releasesNachSchnitt:
     const asFolgen = geteilt.get(t.id) ?? roh[String(zuordnung[String(t.id)]?.anisearchId)]?.folgen
     const { folgen: wikiFolgen, versetzt } = ohneWikiVersatz(wiki[String(t.id)]?.folgen, asFolgen)
     const erschienen = geteilt.has(t.id) || alleinAsId(t) ? erschieneneFolgen(asFolgen ?? [], wikiFolgen?.length ? Math.max(...wikiFolgen.map((w) => w.nr)) : 0, heute, endeNummer(t, heute)) : undefined
-    const ausAs = erschienen && eineZeileJeNummer(ohneKeineFolge(t.id, erschienen))
+    const ausAs = erschienen && eineZeileJeNummer(ohneGeschaetzteUeberzahl(ohneKeineFolge(t.id, erschienen), t.episodes, zuordnung[String(t.id)]?.info?.episodesEstimated === true, hoechsteDeutscheFolge(t)))
     verschmolzen += ausAs?.verschmolzen ?? 0
     const fremd = ohneUnuebersetzte(t, mitFremdTiteln(t, ausAs?.folgen, quellen), asFolgen ?? [], quellen)
     const { folgen: f, ergaenzt } = mitWikiTiteln(fremd, wikiFolgen, t.episodes, heute)

@@ -11422,6 +11422,12 @@
     "fetchedAt": "2026-10-08T09:50:57.364Z",
     "stand": 1
   },
+  "457": {
+    "de": [],
+    "ja": 6,
+    "fetchedAt": "2026-12-26T08:02:41.677Z",
+    "stand": 1
+  },
   "458": {
     "de": [],
     "ja": 39,
@@ -30075,6 +30081,12 @@
     "de": [],
     "ja": 15,
     "fetchedAt": "2026-10-07T09:21:46.001Z",
+    "stand": 1
+  },
+  "1379": {
+    "de": [],
+    "ja": 15,
+    "fetchedAt": "2026-12-26T08:03:55.783Z",
     "stand": 1
   },
   "1380": {
@@ -136479,6 +136491,12 @@
     "fetchedAt": "2026-10-06T09:56:57.205Z",
     "stand": 1
   },
+  "6682": {
+    "de": [],
+    "ja": 2,
+    "fetchedAt": "2026-12-26T08:04:02.523Z",
+    "stand": 1
+  },
   "6684": {
     "de": [],
     "ja": 139,
@@ -161368,6 +161386,57 @@
     "fetchedAt": "2026-10-14T07:22:46.982Z",
     "stand": 1
   },
+  "8257": {
+    "de": [
+      {
+        "figur": "Emiru IKUNO",
+        "sprecher": "Nicole HANNAK"
+      },
+      {
+        "figur": "Tatsuhiko KIDO",
+        "sprecher": "Fabian Oscar WIEN"
+      },
+      {
+        "figur": "Yuri KOTOBIKI",
+        "sprecher": "Josephine SCHMIDT"
+      },
+      {
+        "figur": "Makiko TERAKADO",
+        "sprecher": "Angelina GEISLER"
+      },
+      {
+        "figur": "Shouko HONNAMI",
+        "sprecher": "Silvia MISSBACH"
+      },
+      {
+        "figur": "Makoto HORII",
+        "sprecher": "Bastian SIERICH"
+      },
+      {
+        "figur": "YONEYAMA",
+        "sprecher": "Felix SPIESS"
+      },
+      {
+        "figur": "Frau",
+        "sprecher": "Laurine BETZ"
+      },
+      {
+        "figur": "Man",
+        "sprecher": "Fabian KLUCKERT"
+      },
+      {
+        "figur": "Salesperson",
+        "sprecher": "Heiko AKRAP"
+      },
+      {
+        "figur": "Kundin",
+        "sprecher": "Daniela GRUBERT"
+      }
+    ],
+    "ja": 9,
+    "fetchedAt": "2026-12-26T08:02:48.423Z",
+    "stand": 1
+  },
   "8258": {
     "de": [],
     "ja": 53,
@@ -173712,6 +173781,12 @@
     "fetchedAt": "2026-10-14T08:12:16.773Z",
     "stand": 1
   },
+  "9274": {
+    "de": [],
+    "ja": 16,
+    "fetchedAt": "2026-12-26T08:03:49.034Z",
+    "stand": 1
+  },
   "9278": {
     "de": [
       {
@@ -174244,6 +174319,12 @@
     "de": [],
     "ja": 44,
     "fetchedAt": "2026-10-14T08:15:45.028Z",
+    "stand": 1
+  },
+  "9309": {
+    "de": [],
+    "ja": 0,
+    "fetchedAt": "2026-12-26T08:05:09.357Z",
     "stand": 1
   },
   "9310": {
@@ -232455,6 +232536,49 @@
     "fetchedAt": "2026-10-27T07:49:21.113Z",
     "stand": 1
   },
+  "12488": {
+    "de": [
+      {
+        "figur": "Jeong Woo",
+        "sprecher": "Maik ROGGE"
+      },
+      {
+        "figur": "Joo-Hee",
+        "sprecher": "Anna DRAHOS"
+      },
+      {
+        "figur": "Dong-Hwa",
+        "sprecher": "Levin JÄGER"
+      },
+      {
+        "figur": "Professor Jeom Baek",
+        "sprecher": "Christian INTORP"
+      },
+      {
+        "figur": "Studentin #1",
+        "sprecher": "Nadine NOURNEY"
+      },
+      {
+        "figur": "Studentin #2",
+        "sprecher": "Stefanie FELDMANN"
+      },
+      {
+        "figur": "Freund #2",
+        "sprecher": "Sebastian BORUCKI"
+      },
+      {
+        "figur": "Freund #2",
+        "sprecher": "Florian RZEPUS"
+      },
+      {
+        "figur": "Mädchen",
+        "sprecher": "Elisa GIESSMANN"
+      }
+    ],
+    "ja": 0,
+    "fetchedAt": "2026-12-26T08:02:55.066Z",
+    "stand": 1
+  },
   "12489": {
     "de": [],
     "ja": 0,
@@ -271403,6 +271527,61 @@
     "fetchedAt": "2026-10-23T07:31:46.925Z",
     "stand": 1
   },
+  "14374": {
+    "de": [
+      {
+        "figur": "Yashiro",
+        "sprecher": "Julien HAGGÈGE"
+      },
+      {
+        "figur": "Chikara DOUMEKI",
+        "sprecher": "Johann FOHL"
+      },
+      {
+        "figur": "Kanji KAGEYAMA",
+        "sprecher": "Bastian SIERICH"
+      },
+      {
+        "figur": "Eishin KUGA",
+        "sprecher": "Roman WOLKO"
+      },
+      {
+        "figur": "Takahito MISUMI",
+        "sprecher": "Hanns Jörg KRUMPHOLZ"
+      },
+      {
+        "figur": "Kazuaki HIRATA",
+        "sprecher": "Nick FORSBERG"
+      },
+      {
+        "figur": "Yuusuke NANAHARA",
+        "sprecher": "Lasse DREYER"
+      },
+      {
+        "figur": "Hayato SUGIMOTO",
+        "sprecher": "Imme ALDAG"
+      },
+      {
+        "figur": "Atsushi RYUUZAKI",
+        "sprecher": "Peter SURA"
+      },
+      {
+        "figur": "Aoi DOUMEKI",
+        "sprecher": "Anni C. SALANDER"
+      },
+      {
+        "figur": "Kirishima",
+        "sprecher": "Patrick GIESE"
+      },
+      {
+        "figur": "Attentäter",
+        "sprecher": "Jermain MEYER"
+      }
+    ],
+    "ja": 11,
+    "fetchedAt": "2026-12-26T08:03:01.819Z",
+    "stand": 1
+  },
   "14375": {
     "de": [],
     "ja": 0,
@@ -272627,6 +272806,353 @@
     ],
     "ja": 76,
     "fetchedAt": "2026-10-11T09:05:47.604Z",
+    "stand": 1
+  },
+  "14452": {
+    "de": [
+      {
+        "figur": "Stunk",
+        "sprecher": "Vincent FALLOW"
+      },
+      {
+        "figur": "Zel",
+        "sprecher": "Felix MAYER"
+      },
+      {
+        "figur": "Crimvael",
+        "sprecher": "Leslie-Vanessa LILL"
+      },
+      {
+        "figur": "Maydry",
+        "sprecher": "Julia BAUTZ"
+      },
+      {
+        "figur": "Mitsue",
+        "sprecher": "Michaela AMLER"
+      },
+      {
+        "figur": "Kanchal",
+        "sprecher": "Daniel SCHLAUCH"
+      },
+      {
+        "figur": "Brooz",
+        "sprecher": "Patrick ZWINGMANN"
+      },
+      {
+        "figur": "Ookina-hakase",
+        "sprecher": "Hans-Rainer MÜLLER"
+      },
+      {
+        "figur": "Regular Mob A",
+        "sprecher": "Tobias KERN"
+      },
+      {
+        "figur": "Regular Mob B",
+        "sprecher": "Gerhard JILKA"
+      },
+      {
+        "figur": "Regular Mob DT",
+        "sprecher": "Benedikt GUTJAN"
+      },
+      {
+        "figur": "Regular Mob C",
+        "sprecher": "Maximilian BELLE"
+      },
+      {
+        "figur": "Mii",
+        "sprecher": "Ilena NOÉ"
+      },
+      {
+        "figur": "Narugami",
+        "sprecher": "Benjamin STOLZ"
+      },
+      {
+        "figur": "Okpa",
+        "sprecher": "Nina BENZ"
+      },
+      {
+        "figur": "Elma",
+        "sprecher": "Tatjana POKORNY"
+      },
+      {
+        "figur": "Eldri",
+        "sprecher": "Mia MARON"
+      },
+      {
+        "figur": "Samtaan",
+        "sprecher": "Mio LECHENMAYR"
+      },
+      {
+        "figur": "Don Teki",
+        "sprecher": "Claus VESTER"
+      },
+      {
+        "figur": "Guinea",
+        "sprecher": "Bettina ZECH"
+      },
+      {
+        "figur": "Bubulala",
+        "sprecher": "Friederike SIPP"
+      },
+      {
+        "figur": "Milky",
+        "sprecher": "Cindy KEPKE"
+      },
+      {
+        "figur": "Aloe",
+        "sprecher": "Angela WIEDERHUT"
+      },
+      {
+        "figur": "Death Abyss",
+        "sprecher": "Eleni MÖLLER-ARCHITEKTONIDOU"
+      },
+      {
+        "figur": "Demon Two",
+        "sprecher": "Gerd MEYER"
+      },
+      {
+        "figur": "Lorna",
+        "sprecher": "Marget FLACH"
+      },
+      {
+        "figur": "Lymee",
+        "sprecher": "Melanie OLBERT"
+      },
+      {
+        "figur": "Elza",
+        "sprecher": "Jacqueline BELLE"
+      },
+      {
+        "figur": "Piltia",
+        "sprecher": "Marie-Jeanne WIDERA"
+      },
+      {
+        "figur": "Tiesse",
+        "sprecher": "Jana Dunja GRIES"
+      },
+      {
+        "figur": "Orc Leader",
+        "sprecher": "Uwe THOMSEN"
+      },
+      {
+        "figur": "Tiaplate",
+        "sprecher": "Samina KÖNIG"
+      },
+      {
+        "figur": "Tsuta",
+        "sprecher": "Janina DIETZ"
+      },
+      {
+        "figur": "Deetaa",
+        "sprecher": "Lea KALBHENN"
+      },
+      {
+        "figur": "Boi",
+        "sprecher": "Martin BONVICINI"
+      },
+      {
+        "figur": "Megalo",
+        "sprecher": "Eleni MÖLLER-ARCHITEKTONIDOU"
+      },
+      {
+        "figur": "Komoku",
+        "sprecher": "Marie-Jeanne WIDERA"
+      },
+      {
+        "figur": "Reishi",
+        "sprecher": "Dorothea ANZINGER"
+      },
+      {
+        "figur": "Hossy (Ep 5)",
+        "sprecher": "Doreaux ZWETKOW"
+      },
+      {
+        "figur": "Lulu",
+        "sprecher": "Tobias JOHN VON FREYEND"
+      },
+      {
+        "figur": "Aisha",
+        "sprecher": "Jana Dunja GRIES"
+      },
+      {
+        "figur": "Lovenet",
+        "sprecher": "Zina LAUS"
+      },
+      {
+        "figur": "Lux",
+        "sprecher": "Tatjana POKORNY"
+      },
+      {
+        "figur": "Lumen",
+        "sprecher": "Melanie OLBERT"
+      },
+      {
+        "figur": "Candela",
+        "sprecher": "Janina DIETZ"
+      },
+      {
+        "figur": "Nito",
+        "sprecher": "Lea KALBHENN"
+      },
+      {
+        "figur": "Lambert",
+        "sprecher": "Angela WIEDERHUT"
+      },
+      {
+        "figur": "Dark Aspect Customer B (Ep 6)",
+        "sprecher": "Uwe THOMSEN"
+      },
+      {
+        "figur": "Mimiro",
+        "sprecher": "Doreaux ZWETKOW"
+      },
+      {
+        "figur": "Charlotte",
+        "sprecher": "Angela WIEDERHUT"
+      },
+      {
+        "figur": "Croco",
+        "sprecher": "Bettina ZECH"
+      },
+      {
+        "figur": "Delhi",
+        "sprecher": "Amira LEISNER"
+      },
+      {
+        "figur": "Bishokuka-sensei",
+        "sprecher": "Claus VESTER"
+      },
+      {
+        "figur": "Pritz",
+        "sprecher": "Nicolle GONSIOR"
+      },
+      {
+        "figur": "Tougyu",
+        "sprecher": "Nina BENZ"
+      },
+      {
+        "figur": "Elsha",
+        "sprecher": "Bettina ZECH"
+      },
+      {
+        "figur": "Migu",
+        "sprecher": "Friederike SIPP"
+      },
+      {
+        "figur": "Urigo",
+        "sprecher": "Laura PREISS"
+      },
+      {
+        "figur": "Asatent",
+        "sprecher": "Janina DIETZ"
+      },
+      {
+        "figur": "Mayosperu",
+        "sprecher": "Samina KÖNIG"
+      },
+      {
+        "figur": "Honemi",
+        "sprecher": "Eleni MÖLLER-ARCHITEKTONIDOU"
+      },
+      {
+        "figur": "Delivel",
+        "sprecher": "Matthias KLIE"
+      },
+      {
+        "figur": "Franpa",
+        "sprecher": "Ilena NOÉ"
+      },
+      {
+        "figur": "Menmen",
+        "sprecher": "Lara SCHMIDT"
+      },
+      {
+        "figur": "Soufu",
+        "sprecher": "Mia MARON"
+      },
+      {
+        "figur": "Bina Bananan",
+        "sprecher": "Cindy KEPKE"
+      },
+      {
+        "figur": "Reiko",
+        "sprecher": "Doreaux ZWETKOW"
+      },
+      {
+        "figur": "Ice",
+        "sprecher": "Bettina ZECH"
+      },
+      {
+        "figur": "Doron",
+        "sprecher": "Katharina VON DAAKE"
+      },
+      {
+        "figur": "Horizon Queen (Ep 10)",
+        "sprecher": "Marget FLACH"
+      },
+      {
+        "figur": "Human Moon (Ep 10)",
+        "sprecher": "Tatjana POKORNY"
+      },
+      {
+        "figur": "Starfield (Ep 10)",
+        "sprecher": "Nicolle GONSIOR"
+      },
+      {
+        "figur": "Captain (Ep 10)",
+        "sprecher": "Gerd MEYER"
+      },
+      {
+        "figur": "Soldier (Ep 10)",
+        "sprecher": "Benjamin STOLZ"
+      },
+      {
+        "figur": "Incubus",
+        "sprecher": "Pascal BREUER"
+      },
+      {
+        "figur": "Demia DUODEKTET",
+        "sprecher": "Angelina MARKIEFKA"
+      },
+      {
+        "figur": "Hildra",
+        "sprecher": "Jacqueline BELLE"
+      },
+      {
+        "figur": "Treant-ojisan",
+        "sprecher": "Claus VESTER"
+      },
+      {
+        "figur": "Akuma no Ana Uketsukejou",
+        "sprecher": "Patricia STRASBURGER"
+      },
+      {
+        "figur": "Narrator (Ep 1-4,6,8-12)",
+        "sprecher": "Mike CARL"
+      },
+      {
+        "figur": "Mestunk",
+        "sprecher": "Laura PREISS"
+      },
+      {
+        "figur": "Zel-zel",
+        "sprecher": "Anna EWELINA"
+      },
+      {
+        "figur": "Chal-mi",
+        "sprecher": "Amira LEISNER"
+      },
+      {
+        "figur": "Demia  [Decoy Ningyou]",
+        "sprecher": "Angelina MARKIEFKA"
+      },
+      {
+        "figur": "Grayson",
+        "sprecher": "Cindy KEPKE"
+      }
+    ],
+    "ja": 114,
+    "fetchedAt": "2026-12-26T08:03:08.572Z",
     "stand": 1
   },
   "14453": {
@@ -279979,6 +280505,137 @@
     "de": [],
     "ja": 11,
     "fetchedAt": "2026-10-23T07:19:18.730Z",
+    "stand": 1
+  },
+  "14794": {
+    "de": [
+      {
+        "figur": "Keyaruga",
+        "sprecher": "Adam NÜMM"
+      },
+      {
+        "figur": "Flare Arlgrande JIORAL",
+        "sprecher": "Anna GAMBURG"
+      },
+      {
+        "figur": "Setsuna",
+        "sprecher": "Isabella VINET"
+      },
+      {
+        "figur": "Kureha CLYRET",
+        "sprecher": "Sarah ALLES-SHAHKARAMI"
+      },
+      {
+        "figur": "Blade",
+        "sprecher": "Dana FRIEDRICH"
+      },
+      {
+        "figur": "Bullet",
+        "sprecher": "Björn LANDBERG"
+      },
+      {
+        "figur": "Eve REESE",
+        "sprecher": "Angelina GEISLER"
+      },
+      {
+        "figur": "Norn Clatalissa JIORAL",
+        "sprecher": "Leandra FILI"
+      },
+      {
+        "figur": "Star Spirit (Ep 1)",
+        "sprecher": "Liza SIMMERLEIN"
+      },
+      {
+        "figur": "Meido",
+        "sprecher": "Nina WITT"
+      },
+      {
+        "figur": "Rou Majutsushi",
+        "sprecher": "Frank KIRSCHGENS"
+      },
+      {
+        "figur": "Proum JIORAL",
+        "sprecher": "K. Dieter KLEBSCH"
+      },
+      {
+        "figur": "Anna",
+        "sprecher": "Johanna THORING"
+      },
+      {
+        "figur": "Leonard (Ep 2,4-6)",
+        "sprecher": "Kurono"
+      },
+      {
+        "figur": "Slave Dealer (Ep 3,4)",
+        "sprecher": "Rüdiger HELLMANN"
+      },
+      {
+        "figur": "Goldman (Ep 3-5,7)",
+        "sprecher": "Joachim KAPS"
+      },
+      {
+        "figur": "Murta (Ep 4-6)",
+        "sprecher": "Gunnar HELM"
+      },
+      {
+        "figur": "Leonard (Ep 6)",
+        "sprecher": "Jenny VAN DER WALL"
+      },
+      {
+        "figur": "John (Ep 6,7)",
+        "sprecher": "Sebastian BORUCKI"
+      },
+      {
+        "figur": "Taretoya (Ep 6,7)",
+        "sprecher": "Matthias KLAGES"
+      },
+      {
+        "figur": "Shop Employee (Ep 8)",
+        "sprecher": "Johanna THORING"
+      },
+      {
+        "figur": "Old Guy (Ep 8,11,12)",
+        "sprecher": "Benno LEHMANN"
+      },
+      {
+        "figur": "Orc (Ep 8,11,12)",
+        "sprecher": "Thomas WENKE"
+      },
+      {
+        "figur": "Karman",
+        "sprecher": "Felix ISENBÜGEL"
+      },
+      {
+        "figur": "Myrrh",
+        "sprecher": "Sabrina SCHWARZ"
+      },
+      {
+        "figur": "Myrrh’s Father (Ep 10)",
+        "sprecher": "Elmar GUTMANN"
+      },
+      {
+        "figur": "Barkeeper (Ep 10)",
+        "sprecher": "Felix WÜRGLER"
+      },
+      {
+        "figur": "Georgius (Ep 11)",
+        "sprecher": "Felix WÜRGLER"
+      },
+      {
+        "figur": "Trist ORGAN",
+        "sprecher": "Bernd EGGER"
+      },
+      {
+        "figur": "Keyaru",
+        "sprecher": "Adam NÜMM"
+      },
+      {
+        "figur": "Freia",
+        "sprecher": "Anna GAMBURG"
+      }
+    ],
+    "ja": 41,
+    "fetchedAt": "2026-12-26T08:03:15.321Z",
     "stand": 1
   },
   "14795": {
@@ -292024,6 +292681,25 @@
     "fetchedAt": "2026-10-24T07:11:22.861Z",
     "stand": 1
   },
+  "15399": {
+    "de": [
+      {
+        "figur": "Kanji KAGEYAMA",
+        "sprecher": "Bastian SIERICH"
+      },
+      {
+        "figur": "Eishin KUGA",
+        "sprecher": "Roman WOLKO"
+      },
+      {
+        "figur": "Yashiro",
+        "sprecher": "Julien HAGGÈGE"
+      }
+    ],
+    "ja": 3,
+    "fetchedAt": "2026-12-26T08:03:22.057Z",
+    "stand": 1
+  },
   "15400": {
     "de": [],
     "ja": 7,
@@ -295927,6 +296603,73 @@
     "de": [],
     "ja": 8,
     "fetchedAt": "2026-10-27T07:19:27.222Z",
+    "stand": 1
+  },
+  "15812": {
+    "de": [
+      {
+        "figur": "Michio KAGA",
+        "sprecher": "Felix MAYER"
+      },
+      {
+        "figur": "Roxanne",
+        "sprecher": "Julia WEBER"
+      },
+      {
+        "figur": "Alan",
+        "sprecher": "Gerd MEYER"
+      },
+      {
+        "figur": "Sherry",
+        "sprecher": "Katharina VON DAAKE"
+      },
+      {
+        "figur": "Ugo (Ep 1)",
+        "sprecher": "Henry ENGELS"
+      },
+      {
+        "figur": "Bandit (Ep 1)",
+        "sprecher": "Leonard HOHM"
+      },
+      {
+        "figur": "Miria (Ep 2,12)",
+        "sprecher": "Lucy LEOPOLD"
+      },
+      {
+        "figur": "Vesta (Ep 2,12)",
+        "sprecher": "Zina LAUS"
+      },
+      {
+        "figur": "Rutina (Ep 2,12)",
+        "sprecher": "Lara SCHMIDT"
+      },
+      {
+        "figur": "Onesta (Ep 8,9)",
+        "sprecher": "Ilena NOÉ"
+      },
+      {
+        "figur": "Somara",
+        "sprecher": "Gerhard JILKA"
+      },
+      {
+        "figur": "Kutscher",
+        "sprecher": "Andreas BORCHERDING"
+      },
+      {
+        "figur": "Gastwirt",
+        "sprecher": "Nils KREUTINGER"
+      },
+      {
+        "figur": "Additional Voice",
+        "sprecher": "Shirin LOTZE"
+      },
+      {
+        "figur": "Additional Voice",
+        "sprecher": "Alexander WOHNHAAS"
+      }
+    ],
+    "ja": 50,
+    "fetchedAt": "2026-12-26T08:03:28.809Z",
     "stand": 1
   },
   "15813": {
@@ -354549,6 +355292,12 @@
     "fetchedAt": "2026-10-12T08:49:18.886Z",
     "stand": 1
   },
+  "19330": {
+    "de": [],
+    "ja": 0,
+    "fetchedAt": "2026-12-26T08:04:15.812Z",
+    "stand": 1
+  },
   "19331": {
     "de": [],
     "ja": 5,
@@ -364874,6 +365623,57 @@
     "fetchedAt": "2026-12-17T07:59:17.175Z",
     "stand": 1
   },
+  "20193": {
+    "de": [
+      {
+        "figur": "Tsuyoshi",
+        "sprecher": "Benjamin STOLZ"
+      },
+      {
+        "figur": "Yui KOORIYAMA",
+        "sprecher": "Christiane WERK"
+      },
+      {
+        "figur": "Ai NATSUNO",
+        "sprecher": "Lara SCHMIDT"
+      },
+      {
+        "figur": "Miki KANZAKI",
+        "sprecher": "Francis DICHMANN"
+      },
+      {
+        "figur": "Anastasia",
+        "sprecher": "Svenja PRASS"
+      },
+      {
+        "figur": "Tamami MIYAZAWA",
+        "sprecher": "Finja KIEHN"
+      },
+      {
+        "figur": "Nozomi KUJI",
+        "sprecher": "Ness GERUNG"
+      },
+      {
+        "figur": "Symphis MUTO",
+        "sprecher": "Denise REILE"
+      },
+      {
+        "figur": "Sari KIRIHARA",
+        "sprecher": "Caroline WERNER"
+      },
+      {
+        "figur": "Takeshi",
+        "sprecher": "Yan RÜTTEN"
+      },
+      {
+        "figur": "Joseph [On-Air] (Ep 3,4)",
+        "sprecher": "Caner KAYA"
+      }
+    ],
+    "ja": 12,
+    "fetchedAt": "2026-12-26T08:03:35.548Z",
+    "stand": 1
+  },
   "20202": {
     "de": [],
     "ja": 0,
@@ -367394,6 +368194,12 @@
     "fetchedAt": "2026-11-04T09:05:43.002Z",
     "stand": 1
   },
+  "20493": {
+    "de": [],
+    "ja": 16,
+    "fetchedAt": "2026-12-26T08:04:29.196Z",
+    "stand": 1
+  },
   "20494": {
     "de": [
       {
@@ -368088,6 +368894,12 @@
     "fetchedAt": "2026-10-26T07:26:07.024Z",
     "stand": 1
   },
+  "20635": {
+    "de": [],
+    "ja": 0,
+    "fetchedAt": "2026-12-26T08:04:22.458Z",
+    "stand": 1
+  },
   "20636": {
     "de": [],
     "ja": 5,
@@ -368613,6 +369425,12 @@
     "fetchedAt": "2026-11-04T09:12:08.352Z",
     "stand": 1
   },
+  "20712": {
+    "de": [],
+    "ja": 19,
+    "fetchedAt": "2026-12-26T08:04:35.941Z",
+    "stand": 1
+  },
   "20713": {
     "de": [],
     "ja": 3,
@@ -368698,6 +369516,21 @@
     ],
     "ja": 112,
     "fetchedAt": "2026-10-12T09:00:54.505Z",
+    "stand": 1
+  },
+  "20718": {
+    "de": [
+      {
+        "figur": "Tsuyoshi",
+        "sprecher": "Benjamin STOLZ"
+      },
+      {
+        "figur": "Yui KOORIYAMA",
+        "sprecher": "Christiane WERK"
+      }
+    ],
+    "ja": 2,
+    "fetchedAt": "2026-12-26T08:03:42.296Z",
     "stand": 1
   },
   "20722": {
@@ -371655,6 +372488,12 @@
     "fetchedAt": "2026-11-02T09:11:22.592Z",
     "stand": 1
   },
+  "21108": {
+    "de": [],
+    "ja": 25,
+    "fetchedAt": "2026-12-26T08:04:49.327Z",
+    "stand": 1
+  },
   "21109": {
     "de": [],
     "ja": 0,
@@ -371929,6 +372768,12 @@
     "de": [],
     "ja": 0,
     "fetchedAt": "2026-11-04T09:43:28.123Z",
+    "stand": 1
+  },
+  "21170": {
+    "de": [],
+    "ja": 43,
+    "fetchedAt": "2026-12-26T08:04:56.062Z",
     "stand": 1
   },
   "21171": {
@@ -372636,6 +373481,12 @@
     "fetchedAt": "2026-11-04T09:47:39.833Z",
     "stand": 1
   },
+  "21250": {
+    "de": [],
+    "ja": 0,
+    "fetchedAt": "2026-12-26T08:04:09.166Z",
+    "stand": 1
+  },
   "21252": {
     "de": [],
     "ja": 0,
@@ -372907,6 +373758,12 @@
     "de": [],
     "ja": 7,
     "fetchedAt": "2026-11-04T09:26:48.561Z",
+    "stand": 1
+  },
+  "21306": {
+    "de": [],
+    "ja": 2,
+    "fetchedAt": "2026-12-26T08:05:02.718Z",
     "stand": 1
   },
   "21307": {
@@ -374175,6 +375032,12 @@
     "de": [],
     "ja": 0,
     "fetchedAt": "2026-11-04T09:42:18.884Z",
+    "stand": 1
+  },
+  "21592": {
+    "de": [],
+    "ja": 0,
+    "fetchedAt": "2026-12-26T08:06:22.477Z",
     "stand": 1
   },
   "21593": {
@@ -375659,6 +376522,12 @@
     "fetchedAt": "2026-11-05T08:58:21.859Z",
     "stand": 1
   },
+  "21937": {
+    "de": [],
+    "ja": 0,
+    "fetchedAt": "2026-12-26T08:05:29.342Z",
+    "stand": 1
+  },
   "21940": {
     "de": [],
     "ja": 0,
@@ -375970,6 +376839,12 @@
     "fetchedAt": "2026-11-05T09:02:55.909Z",
     "stand": 1
   },
+  "21997": {
+    "de": [],
+    "ja": 8,
+    "fetchedAt": "2026-12-26T08:04:42.584Z",
+    "stand": 1
+  },
   "22000": {
     "de": [],
     "ja": 0,
@@ -376018,6 +376893,12 @@
     "fetchedAt": "2026-11-03T09:30:20.736Z",
     "stand": 1
   },
+  "22008": {
+    "de": [],
+    "ja": 0,
+    "fetchedAt": "2026-12-26T08:05:22.642Z",
+    "stand": 1
+  },
   "22010": {
     "de": [],
     "ja": 3,
@@ -376028,6 +376909,12 @@
     "de": [],
     "ja": 0,
     "fetchedAt": "2026-11-05T09:03:23.376Z",
+    "stand": 1
+  },
+  "22016": {
+    "de": [],
+    "ja": 0,
+    "fetchedAt": "2026-12-26T08:05:16.001Z",
     "stand": 1
   },
   "22017": {
@@ -376570,6 +377457,12 @@
     "fetchedAt": "2026-12-16T13:05:36.665Z",
     "stand": 1
   },
+  "22166": {
+    "de": [],
+    "ja": 0,
+    "fetchedAt": "2026-12-26T08:06:09.195Z",
+    "stand": 1
+  },
   "22167": {
     "de": [],
     "ja": 1,
@@ -376634,6 +377527,42 @@
     "de": [],
     "ja": 0,
     "fetchedAt": "2026-12-23T08:13:23.591Z",
+    "stand": 1
+  },
+  "22184": {
+    "de": [],
+    "ja": 0,
+    "fetchedAt": "2026-12-26T08:05:35.980Z",
+    "stand": 1
+  },
+  "22185": {
+    "de": [],
+    "ja": 0,
+    "fetchedAt": "2026-12-26T08:05:42.630Z",
+    "stand": 1
+  },
+  "22186": {
+    "de": [],
+    "ja": 6,
+    "fetchedAt": "2026-12-26T08:05:55.914Z",
+    "stand": 1
+  },
+  "22187": {
+    "de": [],
+    "ja": 0,
+    "fetchedAt": "2026-12-26T08:05:49.270Z",
+    "stand": 1
+  },
+  "22189": {
+    "de": [],
+    "ja": 0,
+    "fetchedAt": "2026-12-26T08:06:02.553Z",
+    "stand": 1
+  },
+  "22191": {
+    "de": [],
+    "ja": 0,
+    "fetchedAt": "2026-12-26T08:06:15.832Z",
     "stand": 1
   }
 }

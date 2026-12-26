@@ -51,6 +51,17 @@ export function vorladeSkript(opt: VorladeOptionen): string {
   return `<script>
       (function () {
         var A = ${JSON.stringify(adressen)}, voll = ${JSON.stringify(VOLL)}, teil = ${JSON.stringify(WOCHE)}, db = ${JSON.stringify(DATENBANK)}, sa = ${JSON.stringify([...SAISON, ...SAISON_DAZU])}, koepfe = ${JSON.stringify(koepfe)}, kopfBilder = ${JSON.stringify(kopfBilder).replace(/</g, '\\u003c')}, pakete = ${JSON.stringify(pakete)}, nimm = voll, kopf = '';
+        function paket(p) {
+          var l = document.createElement('link');
+          if (/\\.css$/.test(p)) { l.rel = 'preload'; l.as = 'style'; } else l.rel = 'modulepreload';
+          l.crossOrigin = ''; l.href = p;
+          document.head.appendChild(l);
+        }
+        function daten(n) {
+          var l = document.createElement('link');
+          l.rel = 'preload'; l.as = 'fetch'; l.crossOrigin = 'anonymous'; l.href = A[n];
+          document.head.appendChild(l);
+        }
         try {
           var W = ${JSON.stringify(woche ?? null)}; var K = ${JSON.stringify(datenbank ?? null)}; var S = ${JSON.stringify(saison ?? null)};
           var h = location.hash.replace(/^#\\/?/, '').split('?'), q = new URLSearchParams(h[1] || '');
@@ -68,12 +79,7 @@ export function vorladeSkript(opt: VorladeOptionen): string {
             if (${JSON.stringify(NUR_META)}.indexOf(h[0]) >= 0 && (h[0] !== 'verpasst' || !/\\d/.test(localStorage.getItem('favorites') || ''))) nimm = ['meta'];
             else if (koepfe[h[0]] && (h[0] !== 'entdecken' || localStorage.getItem('ecchiZeigen') !== '1' && localStorage.getItem(${JSON.stringify(REISE_SCHLUESSEL)}) === null)) nimm = koepfe[kopf = h[0]];
           }
-          if (!q.get('t')) ((pakete.filter(function (g) { return g[0].indexOf(h[0]) >= 0; })[0] || [])[1] || []).forEach(function (p) {
-            var l = document.createElement('link');
-            if (/\\.css$/.test(p)) { l.rel = 'preload'; l.as = 'style'; } else l.rel = 'modulepreload';
-            l.crossOrigin = ''; l.href = p;
-            document.head.appendChild(l);
-          });
+          if (!q.get('t')) ((pakete.filter(function (g) { return g[0].indexOf(h[0]) >= 0; })[0] || [])[1] || []).forEach(paket);
         } catch (e) {}
         window.__akWoche = nimm === teil;
         window.__akDbKopf = nimm === db;
@@ -88,11 +94,7 @@ export function vorladeSkript(opt: VorladeOptionen): string {
         (kopfBilder[kopf] || []).forEach(function (x) { if (!x[0] || x[0] === heute) bild(x[1]); });
         var uk = /\\/t\\/\\d+\\/?$/.test(location.pathname) || /[?&]t=-?\\d+/.test(location.hash);
         try { uk = uk || ${JSON.stringify(UMLEITUNG_SPEICHER)}.some(function (k) { return localStorage.getItem(k) !== null; }); } catch (e) {}
-${bilderSkript(bilder, bilderMorgen)}        (uk ? [${JSON.stringify(UMLEITUNG)}].concat(nimm) : nimm).forEach(function (n) {
-          var l = document.createElement('link');
-          l.rel = 'preload'; l.as = 'fetch'; l.crossOrigin = 'anonymous'; l.href = A[n];
-          document.head.appendChild(l);
-        });
+${bilderSkript(bilder, bilderMorgen)}        (uk ? [${JSON.stringify(UMLEITUNG)}].concat(nimm) : nimm).forEach(daten);
       })();
     </script>`
 }

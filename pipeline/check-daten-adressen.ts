@@ -10,12 +10,12 @@ const wurzel = mkdtempSync(join(tmpdir(), 'adressen-'))
 const daten = join(wurzel, 'daten')
 mkdirSync(join(daten, 'voices'), { recursive: true })
 for (const name of ['events.json', 'releases.json', 'titles-core.json', 'woche-kacheln.json', 'news-kopf.json', 'entdecken-kopf.json', 'meta.json', 'patchnotes.json']) writeFileSync(join(daten, name), JSON.stringify(name))
-/* „Entdecken“ mit acht Titeln (die Bilder sind das siebte und achte), „News“ mit einem Kinofilm. */
-const cover = (id: number) => ({ id, genres: [], coverImage: `https://image.tmdb.org/t/p/w500/${id}.jpg` })
+/* „Entdecken“ mit acht Titeln (die Bilder sind das siebte und achte), „News“ mit zwei Kinofilmen: Der eine läuft am Tag der Daten (nicht der Uhr) zum letzten Mal. Ein Cover trägt ein `<`. */
+const cover = (id: number | string) => ({ id, genres: [], coverImage: `https://image.tmdb.org/t/p/w500/${id}.jpg` })
 writeFileSync(join(daten, 'entdecken-kopf.json'), JSON.stringify({ titles: [1, 2, 3, 4, 5, 6, 7, 8].map(cover), releases: [] }))
-writeFileSync(join(daten, 'news-kopf.json'), JSON.stringify({ titles: [cover(9)], releases: [{ titleId: 9, platform: 'kino', schedule: { firstEpisodeDate: '2026-12-20' } }] }))
-const bild = (id: number, breite: number, stufen: number[]) => ({ src: `https://image.tmdb.org/t/p/w${stufen.at(-1)}/${id}.jpg`, srcSet: stufen.map((w) => `https://image.tmdb.org/t/p/w${w}/${id}.jpg ${w}w`).join(', '), sizes: `${breite}px` })
-const BILDER = JSON.stringify({ news: [['', bild(9, 150, [92, 154, 185])]], entdecken: [['', bild(7, 92, [92, 154])], ['', bild(8, 92, [92, 154])]] })
+writeFileSync(join(daten, 'news-kopf.json'), JSON.stringify({ titles: [cover(9), { ...cover('10<'), id: 10 }], releases: [{ titleId: 9, platform: 'kino', cinemaUntil: '2026-11-10', schedule: { firstEpisodeDate: '2026-11-01' } }, { titleId: 10, platform: 'kino', schedule: { firstEpisodeDate: '2026-11-20' } }] }))
+const bild = (id: number | string, breite: number, stufen: number[]) => ({ src: `https://image.tmdb.org/t/p/w${stufen.at(-1)}/${id}.jpg`, srcSet: stufen.map((w) => `https://image.tmdb.org/t/p/w${w}/${id}.jpg ${w}w`).join(', '), sizes: `${breite}px` })
+const BILDER = JSON.stringify({ news: [['2026-11-10', bild(9, 150, [92, 154, 185])], ['2026-11-11', bild('10<', 150, [92, 154, 185])]], entdecken: [['', bild(7, 92, [92, 154])], ['', bild(8, 92, [92, 154])]] }).replace(/</g, '\\u003c')
 writeFileSync(join(daten, 'voices', '1.json'), '{}')
 
 const echt = dateiKennungen(daten, NACH_DEM_BAU_UMGESCHRIEBEN)
@@ -39,7 +39,7 @@ function lauf(stand: Stand): { status: number | null; text: string } {
   const dist = mkdtempSync(join(tmpdir(), 'adressen-dist-'))
   cpSync(daten, join(dist, 'data'), { recursive: true })
   mkdirSync(join(dist, 'assets'))
-  writeFileSync(join(dist, 'data', 'meta.json'), JSON.stringify({ generatedAt: '2026-12-26T03:00:00Z', dateien: stand.dateien }))
+  writeFileSync(join(dist, 'data', 'meta.json'), JSON.stringify({ generatedAt: '2026-11-10T03:00:00Z', dateien: stand.dateien }))
   writeFileSync(join(dist, 'version.json'), JSON.stringify({ v: 'v1' }))
   writeFileSync(join(dist, 'index.html'), stand.html)
   writeFileSync(join(dist, 'assets', 'index-x.js'), stand.buendel)
@@ -123,7 +123,7 @@ const keinPaket = gut()
 keinPaket.html = keinPaket.html.replace(/pakete = .*?, nimm/, 'pakete = [], nimm')
 erwarte('kein Paket einer Ansicht im Vorladen', keinPaket, 1, 'Vorladen: kein Paket einer Ansicht')
 
-for (const [name, von, zu] of [['Bild der News fehlt', '"news":[["",', '"news":[],"x":[["",'], ['falsches Bild bei Entdecken', '/8.jpg', '/6.jpg'], ['keine Bilder', BILDER, '{}']] as const) {
+for (const [name, von, zu] of [['Bild der News fehlt', '"news":[["2026-11-10",', '"news":[],"x":[["2026-11-10",'], ['falsches Bild bei Entdecken', '/8.jpg', '/6.jpg'], ['keine Bilder', BILDER, '{}']] as const) {
   const andere = gut()
   andere.html = andere.html.replace(von, () => zu)
   erwarte(name, andere, 1, 'Vorladen: Bilder der Ansichten sind nicht')

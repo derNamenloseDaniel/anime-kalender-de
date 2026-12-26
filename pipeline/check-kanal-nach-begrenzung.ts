@@ -27,8 +27,13 @@ const TOT = 10_000_504
 const HAND_NEIN = 10_000_505
 /** Ohne Stream von Anfang an; die Linkprüfung meldet 404, die Bereinigung nimmt den Weg der ersten Runde wieder heraus. */
 const LINK_TOT = 10_000_508
-/** Hatte einen Stream und bekam in der ersten Runde schon Wege (fünf Angebote, ein Kanal): der zweite Durchgang legt nichts dazu. */
+/** Hatte einen Stream und bekam in der ersten Runde schon Wege (fünf Angebote, ein Kanal): der zweite Durchgang legt nur den fehlenden Kanal dazu (N111). */
 const BEHALTEN = 9_000_506
+/** Gegenfälle dazu: nichts fehlt / Verweis entfernt (Datei) / Nein-Handbeleg zu Prime / Verweis in diesem Lauf entfernt. Der zweite Durchgang legt nichts dazu. */
+const BEHALTEN_VOLL = 9_000_507
+const BEHALTEN_ENTFERNT = 9_000_508
+const BEHALTEN_PRIME_NEIN = 9_000_509
+const BEHALTEN_DIESMAL = 9_000_510
 /** aniSearch-Titel mit Netflix-Stream: nur die Begrenzung entfernt ihn (die Bereinigung lässt ihn stehen), das prüft die Reihenfolge im Abschluss. */
 const NUR_BEGRENZUNG = 10_000_511
 /** Zwei Staffeln: der Kanal steht unter beiden / nur unter Staffel 2 (Anlass Goblin Slayer 101165, Staffel 1 ohne Angebote). */
@@ -65,6 +70,10 @@ const NACH_FOLGE = 10_000_535
 /** Folgestaffel mit Eintrag, aber schon einem Bezugsweg ohne Stream: der Riegel sperrt sie (die Bilanz zählt sie nicht als wirkend, obwohl sie Wege trägt). */
 const BESTAND_VORGAENGER = 10_000_536
 const BESTAND_FOLGE = 10_000_537
+/** Wie BESTAND_FOLGE, aber der vorhandene Weg ist schon dieser Kanal: nichts kommt doppelt, der Eintrag zählt als gesperrt. */
+const KANAL_VORGAENGER = 10_000_538
+const KANAL_FOLGE = 10_000_539
+const KANAL_ALT = 'https://watch.amazon.de/detail?gti=amzn1.dv.gti.schon-da'
 
 const JW = {
   [VORGAENGER]: { jwId: 'ts-folge-a', angebote: [kanal(VORGAENGER), disc(VORGAENGER)], staffeln: [{ nr: 1, folgen: 12, angebote: [] }, { nr: 2, folgen: 12, angebote: [kanal(VORGAENGER)] }] },
@@ -78,6 +87,11 @@ const JW = {
   [LINK_TOT]: { angebote: [kanal(LINK_TOT)] },
   [HAND_NEIN]: { angebote: [plain(HAND_NEIN)] },
   [BEHALTEN]: { angebote: [kanal(BEHALTEN), ...fuenf] },
+  [BEHALTEN_VOLL]: { angebote: fuenf },
+  [BEHALTEN_ENTFERNT]: { angebote: [kanal(BEHALTEN_ENTFERNT), ...fuenf] },
+  [BEHALTEN_PRIME_NEIN]: { angebote: [kanal(BEHALTEN_PRIME_NEIN), ...fuenf] },
+  [BEHALTEN_DIESMAL]: { angebote: [kanal(BEHALTEN_DIESMAL), ...fuenf] },
+  [KANAL_VORGAENGER]: { jwId: 'ts-folge-e', angebote: [kanal(KANAL_VORGAENGER)], staffeln: [{ nr: 1, folgen: 12, angebote: [] }, { nr: 2, folgen: 12, angebote: [kanal(KANAL_VORGAENGER)] }] },
   [NUR_BEGRENZUNG]: { angebote: [kanal(NUR_BEGRENZUNG)] },
   [STAFFEL_BEIDE]: { angebote: [kanal(STAFFEL_BEIDE)], staffeln: [{ nr: 1, angebote: [kanal(STAFFEL_BEIDE)] }, { nr: 2, angebote: [kanal(STAFFEL_BEIDE)] }] },
   [STAFFEL_EINE]: { angebote: [kanal(STAFFEL_EINE)], staffeln: [{ nr: 1, angebote: [] }] },
@@ -125,9 +139,13 @@ async function kind(): Promise<void> {
     [PIN_ERSTE, { ...titel(PIN_ERSTE, []), episodes: 12 } as Title],
     [PIN_ZWEITE, { ...titel(PIN_ZWEITE, geraten(PIN_ZWEITE)), episodes: 12 } as Title],
     [HAND_NEIN, titel(HAND_NEIN, geraten(HAND_NEIN))],
-    [BEHALTEN, titel(BEHALTEN, [{ platform: 'netflix', url: 'https://www.netflix.com/title/81000000' }])],
+    ...[BEHALTEN, BEHALTEN_VOLL, BEHALTEN_ENTFERNT, BEHALTEN_PRIME_NEIN, BEHALTEN_DIESMAL].map(
+      (id): [number, Title] => [id, titel(id, [{ platform: 'netflix', url: `https://www.netflix.com/title/${81000000 + id - BEHALTEN}` }])],
+    ),
+    [KANAL_VORGAENGER, { ...titel(KANAL_VORGAENGER, []), format: 'TV', titleEn: 'Fixture Kanal', episodes: 12, franchiseId: 9109, jpYear: 2018 } as Title],
+    [KANAL_FOLGE, { ...titel(KANAL_FOLGE, []), format: 'TV', titleEn: 'Fixture Kanal', episodes: 12, franchiseId: 9109, jpYear: 2023, watchLinks: [{ name: 'Amazon Prime (Crunchyroll)', kind: 'stream', url: KANAL_ALT, zugang: 'abo' }] } as Title],
   ])
-  const alleChecks = [{ anilistId: HAND_NEIN, platform: 'crunchyroll', dub: false }]
+  const alleChecks = [{ anilistId: HAND_NEIN, platform: 'crunchyroll', dub: false }, { anilistId: BEHALTEN_PRIME_NEIN, platform: 'primevideo', dub: false }]
   const abschluss = (): void =>
     schliesseWegeAb({
       titles,
@@ -137,7 +155,7 @@ async function kind(): Promise<void> {
       tmdbMehrdeutig: new Set([String(MEHRDEUTIG)]),
       toteAdressen: new Set(),
       linkBefunde: { [GTI(LINK_TOT)]: { status: 404 } },
-      verweiseEntfernt: [],
+      verweiseEntfernt: [{ titleId: BEHALTEN_DIESMAL, plattform: 'crunchyroll' }] as never,
       crAdresseZu: () => undefined,
       beantworteteSuchen: new Set(),
       suchOffen: [],
@@ -150,6 +168,8 @@ async function kind(): Promise<void> {
     [...titles.values()].map((t) => [t.id, (t.streams ?? []).map((s) => s.platform), (t.watchLinks ?? []).map((w) => `${w.name}|${w.kind}`)])
   abschluss()
   const erster = zeilen()
+  /* Wie im Bau: Am Ende des Laufs steht, was in ihm entfernt wurde, in der Datei. Der zweite Lauf der Probe liest sie. */
+  writeFileSync(join(process.env.AK_ROOT!, 'data', 'verweise-entfernt.json'), JSON.stringify({ verweise: [BEHALTEN_ENTFERNT, BEHALTEN_DIESMAL].map((titleId) => ({ titleId, plattform: 'crunchyroll' })) }))
   abschluss()
   console.log(JSON.stringify({ erster, zweiter: zeilen() }))
 }
@@ -168,7 +188,9 @@ if (process.argv[2] === '--kind') {
   const wurzel = mkdtempSync(join(tmpdir(), 'kanal-nach-begrenzung-'))
   mkdirSync(join(wurzel, 'data', 'curated'), { recursive: true })
   writeFileSync(join(wurzel, 'data', 'justwatch-audio.json'), JSON.stringify(JW))
+  writeFileSync(join(wurzel, 'data', 'verweise-entfernt.json'), JSON.stringify({ verweise: [{ titleId: BEHALTEN_ENTFERNT, plattform: 'crunchyroll' }] }))
   writeFileSync(join(wurzel, 'data', 'kino-ankuendigungen.yaml'), '[]\n')
+  writeFileSync(join(wurzel, 'data', 'dub-confirmed.yaml'), `- anilistId: ${BEHALTEN_PRIME_NEIN}\n  title: Kulisse\n  platform: primevideo\n  available: false\n  checkedAt: '2026-11-01'\n`)
   writeFileSync(join(wurzel, 'data', 'ankuendigungen.yaml'), 'eintraege: []\n')
   writeFileSync(join(wurzel, 'data', 'shop-wege-falsches-ziel.yaml'), '[]\n')
   const skript = fileURLToPath(import.meta.url)
@@ -191,7 +213,13 @@ if (process.argv[2] === '--kind') {
   pruefe('Titel ohne Stream, dessen Weg die Linkprüfung entfernt hat: der zweite Durchgang bringt ihn nicht zurück', wege(LINK_TOT) === '[]', erg)
   pruefe('Nein-Handbeleg für Crunchyroll: kein Weg', wege(HAND_NEIN) === '[]', erg)
   const alle = ANBIETER.map((a) => `${a}|stream`)
-  pruefe('Titel, dessen erste Runde schon Wege lieferte: der zweite Durchgang legt nichts dazu (kein Kanal)', wege(BEHALTEN) === JSON.stringify(alle), erg)
+  pruefe('Stream fällt erst in der Begrenzung, die fünf Wege stehen schon: nur der fehlende Kanal kommt dazu, nichts doppelt', wege(BEHALTEN) === JSON.stringify([...alle, 'Crunchyroll Amazon Channel|stream']), erg)
+  pruefe('dieselbe Lage ohne fehlendes Angebot: der zweite Durchgang legt nichts dazu', wege(BEHALTEN_VOLL) === JSON.stringify(alle), erg)
+  pruefe('entfernter Verweis (Datei) kommt im zweiten Durchgang nicht zurück', wege(BEHALTEN_ENTFERNT) === JSON.stringify(alle), erg)
+  pruefe('in diesem Lauf entfernter Verweis ebenso', wege(BEHALTEN_DIESMAL) === JSON.stringify(alle), erg)
+  pruefe('Nein-Handbeleg zu Prime gilt dem Amazon-Kanal auch im zweiten Durchgang', wege(BEHALTEN_PRIME_NEIN) === JSON.stringify(alle), erg)
+  pruefe('Folgestaffel mit eigenem Weg eines anderen Anbieters: der Kanal ihrer Staffel kommt dazu', wege(BESTAND_FOLGE) === JSON.stringify(['Apple TV|stream', 'Crunchyroll Amazon Channel|stream']), erg)
+  pruefe('Folgestaffel, die den Kanal schon als Weg trägt: nichts doppelt', wege(KANAL_FOLGE) === JSON.stringify(['Amazon Prime (Crunchyroll)|stream']), erg)
   pruefe('ohne Stream von Anfang an, zwei Staffeln, Kanal nur unter Staffel 2: erste Runde legt nur den Disc-Händler an (Staffelbezug)', wege(START_ANDERE) === '["Thalia|buy"]', erg)
   pruefe('ohne Stream von Anfang an, Kanal unter beiden Staffeln: Weg bleibt', wege(START_BEIDE) === kanalWeg, erg)
   pruefe('Folgenzahl des Titels passt nur zu Staffel 1, die den Kanal führt: Weg bleibt (erste Runde, Staffel des Titels)', wege(PIN_ERSTE) === kanalWeg, erg)
@@ -202,10 +230,10 @@ if (process.argv[2] === '--kind') {
   pruefe('Folgestaffel, deren geratener Stream erst die Begrenzung entfernt: der Kanal kommt im zweiten Durchgang', wege(NACH_FOLGE) === kanalWeg && von(NACH_FOLGE)?.[1].length === 0, erg)
   pruefe('Folgenzahl trifft die Staffel der Nummer nicht (Shingeki 3): kein Weg', wege(FOLGE_FALSCH) === '[]', erg)
   const zaehlzeilen = r.stdout.split('\n').filter((z) => z.includes('Folgestaffel-Einträge (')).map((z) => z.replace('[pipeline] ', '').trim())
-  pruefe('Baulog zählt die Folgestaffel-Einträge je Runde (6 angelegt: 4 wirken, NACH_FOLGE und BESTAND_FOLGE gesperrt, dann nach der Begrenzung 1; zweiter Lauf 0 wirkende)', JSON.stringify(zaehlzeilen) === JSON.stringify([
-    'Folgestaffel-Einträge (erste Runde): 6 angelegt, 4 wirken, 2 gesperrt',
+  pruefe('Baulog zählt die Folgestaffel-Einträge je Runde (7 angelegt: 5 wirken, NACH_FOLGE und KANAL_FOLGE gesperrt, dann nach der Begrenzung 1; zweiter Lauf 0 wirkende)', JSON.stringify(zaehlzeilen) === JSON.stringify([
+    'Folgestaffel-Einträge (erste Runde): 7 angelegt, 5 wirken, 2 gesperrt',
     'Folgestaffel-Einträge (nach der Begrenzung): 1 angelegt, 1 wirken, 0 gesperrt',
-    'Folgestaffel-Einträge (erste Runde): 6 angelegt, 0 wirken, 6 gesperrt',
+    'Folgestaffel-Einträge (erste Runde): 7 angelegt, 0 wirken, 7 gesperrt',
     'Folgestaffel-Einträge (nach der Begrenzung): 0 angelegt, 0 wirken, 0 gesperrt',
   ]), zaehlzeilen)
   pruefe('zweiter Abschluss-Lauf ändert nichts', JSON.stringify(erg?.zweiter) === JSON.stringify(erg?.erster), erg)

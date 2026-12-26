@@ -55,7 +55,7 @@ function zerlegeRohtext(text: string): RohEintrag[] {
   let block: string[] = []
   let akt: RohEintrag | undefined
   for (const zeile of text.split(/\r?\n/)) {
-    const start = /^- anilistId:\s*(\d+)/.exec(zeile)
+    const start = /^- anilistId:\s*(-?\d+)/.exec(zeile)
     if (start) {
       akt = { id: Number(start[1]), kommentar: block.join('\n'), zeilen: '' }
       aus.push(akt)

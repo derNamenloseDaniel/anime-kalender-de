@@ -31,7 +31,6 @@ export const ZWILLING_AUSNAHMEN: Record<number, string> = {
   [-44931]: 'Superbook (2011, 68 Folgen) ist nicht die Serie von 1981 (AniList 2882)',
   [-35335]: 'The Jungle Book (2010, 156 Folgen) ist nicht die Serie von 1989 (AniList 2569)',
   [-13247]: 'Sylvanian Families (2018, 62 Folgen) ist nicht die Kurzreihe Calico Critters: Mini Episodes (2017, 12 Folgen, AniList 187052); die TMDB-Zuordnung in tmdb-titles.json trifft hier daneben',
-  [-87247]: 'ungeklärt: TMDB „Bakugan“ (2018, 338 Folgen) könnte Bakugan: Battle Planet (2019, 50 Folgen, AniList 108852) enthalten; die Folgenzahlen belegen es nicht, deshalb nicht zusammengelegt',
   /* Stand 25.12.2026, Serien aller Sprachen: gleicher Name, anderes Werk (Jahr, Folgenzahl, Kandidat am Bau abgelesen). */
   [-82519]: 'Belle und Sebastian (2017, 52 Folgen, Kanada/Gaumont) ist nicht Meiken Jolie (1981, AniList 3836)',
   [-65660]: 'Wickie (2014, 78 Folgen, CGI) ist nicht Chiisana Viking Vickie (1974, AniList 2836)',
@@ -59,6 +58,23 @@ export const ZWILLING_VON_HAND: Record<number, number> = {
   [-72479]: 10015292, // Zombie Dumb: aniSearch führt die erste Staffel
   [-325940]: 169102, // BEAT&MOTION (MAPPA), TMDB noch ohne Datum
   [-346543]: 221430, // Yoku Aru Reijō Tensei: gleicher Romaji-Titel, TMDB noch ohne Datum
+  /* Stand 26.12.2026, an TMDB und Wikipedia nachgesehen: zweiter TMDB-Eintrag unter fremdsprachigem Namen oder andere Zählung. */
+  [-107305]: 2361, // „El Jinete Sable y los comisarios estrella“: spanischer Eintrag von Saber Rider (Bismarck), ohne Jahr, letzte Folge 1x52
+  [-132278]: 2822, // „Bambou et compagnie“: französischer Name der Bambus-Bären-Bande (fr.wikipedia: Originaltitel Bamboo Bears)
+  [-19381]: 2567, // griechischer Eintrag „Die Abenteuer des Pinocchio“: seine 17 deutschen Folgentitel sind die Folgen 1 bis 17 von 1976, das TMDB-Datum 1972 ist falsch
+  [-87247]: 108852, // Bakugan: Battle Planet: TMDB zählt 338 halbe Folgen über alle fünf Teile (100, 104, 52, 56, 26), AniList führt jeden Teil in ganzen Folgen (50, 52, 26, 30, 13)
+}
+
+/**
+ * Cartoons aus `ohneKandidat`, die nachgesehen und kein Anime unseres Bestands sind — mit Grund. Ohne Eintrag meldet der Bau sie als Warnung.
+ */
+export const HERKUNFT_GEPRUEFT: Record<number, string> = {
+  [-120964]: 'Phungus & Mowld (2020, Pixelblast, Deutschland/Japan) führt keine Anime-Datenbank',
+  [-62512]: 'Mofy (2013, 77 Folgen, Misseri Studio, Puppentrick) ist nicht die japanische Kurzreihe Usagi no Mofy (2012, 13 Folgen, AniList 112145)',
+  [-17400]: 'Die Littles (1983, DiC und ABC) ist eine US-Serie; Japan steht bei TMDB nur als Mitherkunft',
+  [-345408]: 'Cyberpunk: Night City Stories (angekündigt, Netflix) ist eine eigene Reihe, nicht Edgerunners (AniList 120377)',
+  [-204225]: 'Astro Boy Reboot (angekündigt, Method Animation, 26 Folgen) ist keine der japanischen Astro-Boy-Serien',
+  [-121505]: 'BRZRKR (angekündigt, Netflix, nach dem US-Comic) führt keine Anime-Datenbank',
 }
 
 const jahrPasst = (a?: number, b?: number): boolean => a !== undefined && b !== undefined && Math.abs(a - b) <= 1
@@ -106,6 +122,21 @@ export function findeZwillinge(cartoons: Title[], anime: Title[], tmdbJeAnime: M
     }
   }
   return { zwillinge, unsicher }
+}
+
+/** Studioname ohne Firmenzusätze: TMDB schreibt „Pierrot“, AniList „Studio Pierrot“, aniSearch „Studio Pierrot Co., Ltd.“ */
+const studioKern = (name: string): string => name.toLowerCase().replace(/\b(?:studios?|co|ltd|inc)\b|[.,]/g, ' ').replace(/ +/g, ' ').trim()
+
+/**
+ * Cartoons ohne jeden Anime-Kandidaten, deren Angaben trotzdem auf einen Anime deuten (26.12.2026, „El Jinete Sable y los comisarios estrella“ = Saber
+ * Rider): TMDB führt Serien doppelt unter dem Namen eines anderen Landes, oft ohne Jahr. Name und Kennung treffen dann nichts, und der Cartoon ging
+ * bisher ohne Meldung durch. Verdächtig ist, wer Japan als Herkunft nennt oder ohne Jahr ein Studio trägt, das im Anime-Bestand steht.
+ * @param land Herkunftsländer je Cartoon aus den Rohdaten (der Titel selbst trägt nur das erste)
+ */
+export function ohneKandidat(cartoons: Title[], anime: Title[], land: (id: number) => string[] | undefined, erledigt: ReadonlySet<number>): number[] {
+  const studios = new Set(anime.flatMap((t) => t.studios ?? []).map(studioKern))
+  const deutetAufAnime = (c: Title) => !!land(c.id)?.includes('JP') || (c.jpYear === undefined && (c.studios ?? []).some((s) => studios.has(studioKern(s))))
+  return cartoons.filter((c) => !erledigt.has(c.id) && deutetAufAnime(c)).map((c) => c.id)
 }
 
 /** TMDB-Kennung → Anime-Kennungen aus `data/tmdb-titles.json` (nur Serien). */

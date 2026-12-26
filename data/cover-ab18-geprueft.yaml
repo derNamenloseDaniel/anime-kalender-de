@@ -1,0 +1,20 @@
+# Titel ab 18, deren Bilder angesehen wurden und keine Nacktheit zeigen (Daniel, 25.12.2026, F194). Ohne Eintrag zeigt ein Titel ab 18 weder Cover
+# noch Banner (`pipeline/lib/ab18-bild.ts`). `nurCover: true`: das Banner zeigt Nacktheit und bleibt weg.
+# `tmdb: true`: auch die TMDB-Bilder wurden angesehen; ohne das gilt nur das AniList-Bild. `id` ist die Titelkennung.
+# Nicht eingetragen, weil ihr AniList-Cover nackte Körper zeigt: 110270 Interspecies Reviewers.
+- id: 5924 # Lustgarten der Geisha
+- id: 17157 # Heimliche Blicke; AniList-Banner mit nacktem Oberkörper
+  nurCover: true
+- id: 102426 # The Senior Class
+- id: 109171 # Twittering Birds Never Fly: The Clouds Gather
+- id: 113425 # Redo of Healer
+- id: 115567 # Twittering Birds Never Fly: Don't Stay Gold
+- id: 127090 # Harem in the Labyrinth of Another World
+- id: 186789 # Chuhai Lips
+- id: 194087 # Chuhai Lips, zweiter Teil
+- id: 118465 # World's End Harem (stand schon mit TMDB-Bild auf der Seite)
+  tmdb: true
+- id: 174188 # Nukitashi (stand schon mit TMDB-Bild auf der Seite)
+  tmdb: true
+- id: 1342 # Violence Jack: Evil Town (TMDB-Banner angesehen)
+  tmdb: true

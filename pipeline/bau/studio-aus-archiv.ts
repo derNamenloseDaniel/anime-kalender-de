@@ -5,7 +5,7 @@ import { extractInfo } from '../fetch-anisearch.ts'
 import { ARCHIV_SEITEN } from '../lib/anisearch-relationen.ts'
 import { log } from '../lib/util.ts'
 import { anisearchKennungen } from './anisearch-kennung.ts'
-import { ANISEARCH_ID_BASIS } from './anisearch-titel.ts'
+import { alle, ANISEARCH_ID_BASIS } from './anisearch-titel.ts'
 import { studioName, studiosGleich } from './anisearch-spalte.ts'
 
 /** So viele Studios führt auch AniList höchstens (`titleFromMedia`). */
@@ -19,6 +19,20 @@ export function archivStudios(anisearchId: number, dir = ARCHIV_SEITEN): string[
   const pfad = `${dir}/${anisearchId}.html.gz`
   if (!existsSync(pfad)) return []
   return extractInfo(gunzipSync(readFileSync(pfad)).toString('utf8'))?.studios ?? []
+}
+
+/** Was der Rückfall aus `data/anisearch-eintraege.json` braucht: `st` ist das Feld „Studio" derselben aniSearch-Seite. */
+type StudioEintraege = Record<string, { st?: string[] }>
+
+/**
+ * Das Studio einer Seite und woher es stammt: zuerst die archivierte Seite, sonst der Eintrag derselben Kennung in `data/anisearch-eintraege.json`. Nicht jede Seite ist archiviert
+ * (26.12.2026: 102426, 109171 und 115567 standen ohne Studio da, obwohl der Eintrag es nennt). `undefined`: keine der beiden nennt eines.
+ */
+export function seitenStudios(seite: number, dir: string, eintraege: StudioEintraege): { namen: string[]; quelle: 'archiv' | 'eintrag' } | undefined {
+  const archiv = archivStudios(seite, dir)
+  if (archiv.length) return { namen: archiv, quelle: 'archiv' }
+  const st = eintraege[String(seite)]?.st ?? []
+  return st.length ? { namen: st, quelle: 'eintrag' } : undefined
 }
 
 /**
@@ -58,7 +72,7 @@ export function seiteEindeutig(geschwister: Title[], seitenStudios: string[]): b
 }
 
 /**
- * Titel ohne Studio (AniList nennt keines) bekommen das der archivierten aniSearch-Seite ihrer Kennung, soweit die Seite eindeutig ist (`seiteEindeutig`). Ein vorhandenes Studio
+ * Titel ohne Studio (AniList nennt keines) bekommen das ihrer aniSearch-Seite (`seitenStudios`), soweit die Seite eindeutig ist (`seiteEindeutig`). Ein vorhandenes Studio
  * wird nie ersetzt. Muss vor `slim` (13-2) laufen und nach `baueTitelGemessen`, damit der Spaltenvergleich AniList unverfälscht sieht. Die Kennungen kommen aus dem ganzen Bestand:
  * `anisearchKennungen` vergibt MAL-Brücken nur an freie Seiten. Rückgabe: Zahl der ergänzten Titel.
  */
@@ -66,6 +80,7 @@ export function ergaenzeStudiosAusArchiv(
   titles: Map<number, Title>,
   dir = ARCHIV_SEITEN,
   kennungen = anisearchKennungen([...titles.values()].map((t) => ({ id: t.id, mal: t.malId }))),
+  eintraege: StudioEintraege = alle(),
 ): number {
   const jeSeite = new Map<number, Title[]>()
   for (const t of titles.values()) {
@@ -74,14 +89,17 @@ export function ergaenzeStudiosAusArchiv(
   }
   const ohne = [...titles.values()].filter((t) => !t.studios?.length)
   const schreibweisen = anilistSchreibweisen(titles.values())
-  let ergaenzt = 0
+  const ergaenzt = { archiv: 0, eintrag: 0 }
   for (const t of ohne) {
     const seite = kennungen.get(t.id)
-    const namen = seite === undefined ? [] : studiosInBestandsschreibweise(archivStudios(seite, dir), schreibweisen)
-    if (!namen.length || !seiteEindeutig(jeSeite.get(seite!)!.filter((x) => x !== t), namen)) continue
+    const fund = seite === undefined ? undefined : seitenStudios(seite, dir, eintraege)
+    if (!fund) continue
+    const namen = studiosInBestandsschreibweise(fund.namen, schreibweisen)
+    if (!seiteEindeutig(jeSeite.get(seite!)!.filter((x) => x !== t), namen)) continue
     t.studios = namen
-    ergaenzt++
+    ergaenzt[fund.quelle]++
   }
-  if (ergaenzt) log(`${ergaenzt} von ${ohne.length} Titeln ohne Studio bekommen es aus dem aniSearch-Archiv`)
-  return ergaenzt
+  const summe = ergaenzt.archiv + ergaenzt.eintrag
+  if (summe) log(`${summe} von ${ohne.length} Titeln ohne Studio bekommen es von aniSearch (${ergaenzt.archiv} archivierte Seite, ${ergaenzt.eintrag} Eintragsdatei)`)
+  return summe
 }

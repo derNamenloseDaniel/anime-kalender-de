@@ -1,5 +1,5 @@
 [
-  {"name":"13-schreiben:167 alte Lage: Phase 13 gleicht die Erwartung nicht an","aenderungen":[{"datei":"pipeline/bau/13-schreiben.ts","suche":"  gleicheKernAn() // nach allen Schritten, die Felder an titles.json schreiben, vor den Prüfungen und Schnitten am Kern\n","ersetze":"","zeile":165}],"tests":["npx tsx pipeline/check-kern-erwartet.ts"]},
+  {"name":"13-schreiben:167 alte Lage: Phase 13 gleicht die Erwartung nicht an","aenderungen":[{"datei":"pipeline/bau/13-schreiben.ts","suche":"  gleicheKernAn() // nach allen Schritten, die Felder an titles.json schreiben, vor den Prüfungen und Schnitten am Kern\n","ersetze":"","zeile":167}],"tests":["npx tsx pipeline/check-kern-erwartet.ts"]},
   {"name":"13-5-kern-gleich:82 Kern wird nicht geschrieben","aenderungen":[{"datei":"pipeline/bau/13-5-kern-gleich.ts","suche":"  writeJson(`${OUT}/titles-core.json`, neu)\n","ersetze":"","zeile":82}],"tests":["npx tsx pipeline/check-kern-erwartet.ts"]},
   {"name":"13-5-kern-gleich:45 nur die erste Zeile wird ergänzt","aenderungen":[{"datei":"pipeline/bau/13-5-kern-gleich.ts","suche":"return voll && abweichendeFelder","ersetze":"return voll && k === kern[1] && abweichendeFelder","zeile":45}],"tests":["npx tsx pipeline/check-kern-erwartet.ts"]}
 ]

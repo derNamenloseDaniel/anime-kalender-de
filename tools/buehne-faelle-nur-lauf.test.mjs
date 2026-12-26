@@ -16,7 +16,7 @@ const ALLE_FAELLE = [...FAELLE, ...FERNSEHTAG]
 const KENNUNGEN = ALLE_FAELLE.map((f) => f.titel).filter((id) => id > 0)
 
 function baueWurzel(wurzel, name86) {
-  for (const d of ['tools/buehne-faelle.mjs', 'tools/buehne-faelle-nur.mjs', 'pipeline/lib/ausgabe-kennung.ts', 'pipeline/lib/staffel-versatz.ts', 'pipeline/bau/ohne-synchro-namen.ts', 'pipeline/bau/unterreihe.ts', 'pipeline/lib/util.ts', 'pipeline/lib/warnungen-zaehlen.ts']) {
+  for (const d of ['tools/buehne-faelle.mjs', 'tools/buehne-faelle-nur.mjs', 'pipeline/lib/ausgabe-kennung.ts', 'pipeline/lib/staffel-versatz.ts', 'pipeline/bau/ohne-synchro-namen.ts', 'pipeline/bau/unterreihe.ts', 'pipeline/lib/util.ts', 'pipeline/lib/warnungen-zaehlen.ts', 'shared/synopsis-gruppe.ts', 'shared/types.ts', 'shared/anzeige-konstanten.ts', 'shared/news-typen.ts']) {
     mkdirSync(dirname(join(wurzel, d)), { recursive: true })
     copyFileSync(join(REPO, d), join(wurzel, d))
   }

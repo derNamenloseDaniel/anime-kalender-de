@@ -105,6 +105,8 @@ pipeline/check-anisearch-folgen-kennung.ts
 pipeline/check-anisearch-folgen-liste.ts
 pipeline/check-anisearch-folgen-seite.ts
 pipeline/check-anisearch-folgen-uebernahme.ts
+pipeline/check-ab18.ts
+pipeline/check-ab18-lauf.ts
 pipeline/check-anisearch-genres.ts
 pipeline/check-anisearch-handlung.ts
 pipeline/check-anisearch-katalog-abgleich.ts
@@ -192,6 +194,7 @@ pipeline/check-animationsfilm.ts
 pipeline/check-cartoon-aufnahme-bau.ts
 pipeline/check-cartoon-aufnahme.ts
 pipeline/check-cartoon-belege-bau.ts
+pipeline/check-cartoon-erstausgabe.ts
 pipeline/check-cartoon-handliste-lauf.ts
 pipeline/check-cartoon-handliste.ts
 pipeline/check-cartoon-jw-wege-bau.ts
@@ -202,6 +205,7 @@ pipeline/check-cartoon-pruefregeln.ts
 pipeline/check-cartoon-reihen-lauf.ts
 pipeline/check-cartoon-reihen.ts
 pipeline/check-cartoon-reihenteil-bau.ts
+pipeline/check-cartoon-satz-bau.ts
 pipeline/check-cartoon-staffeln.ts
 pipeline/check-cartoon-ton.ts
 pipeline/check-cartoon-tote-bau.ts
@@ -461,6 +465,7 @@ pipeline/check-handbelege-veraltet-lauf.ts
 pipeline/check-handlung-eigen-hinweis.ts
 pipeline/check-handlung-eigen.ts
 pipeline/check-handlung-hinter-toggle.ts
+pipeline/check-handlung-offen.ts
 pipeline/check-handlung-quelle-panel.ts
 pipeline/check-handlung-quelle-zeile.ts
 pipeline/check-handlung-quelle.ts
@@ -567,6 +572,7 @@ pipeline/check-katalog-jahrgang.ts
 pipeline/check-katalog-release.ts
 pipeline/check-katalogstart-kasten.ts
 pipeline/check-katalogstart-tag.ts
+pipeline/check-katalog-subtag.ts
 pipeline/check-kein-weg-trotz-quelle.ts
 pipeline/check-kern-angebot-seit-verdrahtung.ts
 pipeline/check-kern-erwartet.ts
@@ -1156,6 +1162,7 @@ tools/link-faelligkeit.test.ts
 tools/link-nie-abrufen.test.ts
 tools/mockup-freigabe-pflicht.mjs
 tools/neuigkeiten-ueberholt-klick.test.tsx
+tools/news-historie-hand.mjs
 tools/neuigkeiten-ueberholt.test.tsx
 tools/panel-reiter-sofort.test.tsx
 tools/quarantaene-pruefungen.test.ts

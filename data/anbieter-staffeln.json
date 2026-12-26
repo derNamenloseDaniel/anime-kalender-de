@@ -88,6 +88,23 @@
   ],
   "gemeldetAm": "2026-10-12"
  },
+ "70171947": {
+  "staffeln": [
+   {
+    "seq": 1,
+    "name": "St. 1",
+    "folgen": 26,
+    "erste": 1
+   },
+   {
+    "seq": 2,
+    "name": "St. 2",
+    "folgen": 26,
+    "erste": 1
+   }
+  ],
+  "gemeldetAm": "2026-12-26"
+ },
  "70180088": {
   "staffeln": [
    {

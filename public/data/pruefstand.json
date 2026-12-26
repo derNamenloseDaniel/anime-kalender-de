@@ -1,19 +1,23 @@
 {
- "erzeugtAm": "2026-12-26T00:22:31.766Z",
+ "erzeugtAm": "2026-12-26T06:20:40.589Z",
  "anbieter": [
   {
    "name": "Amazon",
    "plattform": "primevideo",
-   "gemeldet": 951,
-   "gesamt": 1073,
-   "offen": 122,
+   "gemeldet": 945,
+   "gesamt": 1081,
+   "offen": 136,
    "ohneSeite": 2,
    "suchAdressen": [
     "https://www.amazon.de/s?k=The%20Birth%20Of%20Kitaro%20-%20Das%20Geheimnis%20von%20Gegege&i=instant-video",
     "https://www.amazon.de/s?k=Black%20Butler&i=instant-video"
    ],
-   "ziel": "https://www.amazon.de/gp/video/detail/B0HJK2XKR3",
+   "ziel": "https://www.amazon.de/gp/video/detail/B0HKGYPFYP",
    "ziele": [
+    {
+     "url": "https://www.amazon.de/gp/video/detail/B0HKGYPFYP",
+     "titel": "Tougen Anki"
+    },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0HJK2XKR3",
      "titel": "A Wild Last Boss Appeared! Staffel 2 (A Wild Last Boss Appeared! Season 2) · …K2XKR3",
@@ -27,10 +31,24 @@
      "erneut": "Synchro läuft noch: am 2026-12-04 deutsch bis Folge 7 — bitte erneut melden"
     },
     {
+     "url": "https://www.amazon.de/gp/video/detail/amzn1.dv.gti.53f8a74c-8685-461c-9c96-33802f045466",
+     "titel": "Twittering Birds Never Fly: The Clouds Gather"
+    },
+    {
+     "url": "https://www.amazon.de/gp/video/detail/B0FM3RJCHQ",
+     "titel": "The Senior Class"
+    },
+    {
      "url": "https://www.amazon.de/gp/video/detail/B0B6R47YQ3",
      "titel": "Kuroko’s Basketball: 3rd Season (Kuroko's Basketball 3)",
      "seit": "2026-10-13",
      "erneut": "Wiedervorlage: Kanal-Nachmessung: altes Ja nur aus Amazons Kanal-Angabe, ohne Gegenprobe mit Deutsch (12.10.2026) — bitte erneut melden"
+    },
+    {
+     "url": "https://www.amazon.de/gp/video/detail/B0CVRTQBWV",
+     "titel": "The Wind Rises",
+     "seit": "2026-12-22",
+     "erneut": "Seit 22.12. nur laut Anime2You: ProSieben FUN führt den Titel mit deutschem Ton da? Bitte melden"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0CVFNLP9D",
@@ -45,10 +63,22 @@
      "erneut": "Wiedervorlage: Kanal-Nachmessung: altes Ja nur aus Amazons Kanal-Angabe, ohne Gegenprobe mit Deutsch (12.10.2026) — bitte erneut melden"
     },
     {
-     "url": "https://www.amazon.de/gp/video/detail/B0C8WS43WW",
-     "titel": "Gunslinger Girl",
+     "url": "https://www.amazon.de/gp/video/detail/B0CV86MKKJ",
+     "titel": "From Up on Poppy Hill",
+     "seit": "2026-12-22",
+     "erneut": "Seit 22.12. nur laut Anime2You: ProSieben FUN führt den Titel mit deutschem Ton da? Bitte melden"
+    },
+    {
+     "url": "https://www.amazon.de/gp/video/detail/B0CWXSSQY8",
+     "titel": "The Secret World of Arrietty",
+     "seit": "2026-12-22",
+     "erneut": "Seit 22.12. nur laut Anime2You: ProSieben FUN führt den Titel mit deutschem Ton da? Bitte melden"
+    },
+    {
+     "url": "https://www.amazon.de/gp/video/detail/B0G1KJL6FL",
+     "titel": "Gunslinger Girl: Il Teatrino (Gunslinger Girl -Il Teatrino-)",
      "seit": "2026-12-24",
-     "erneut": "Wiedervorlage: Seite von Staffel 1 oder 2? Läuft die OVA dort auf Deutsch? — bitte erneut melden"
+     "erneut": "Seit 17.12. nur laut Anime2You: Aniverse führt den Titel mit deutschem Ton da? Bitte melden"
     },
     {
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.6aad68c8-1e46-46e9-be1e-3d4de43488a5",
@@ -59,8 +89,50 @@
      "titel": "Sonic X: The Metarex Saga"
     },
     {
+     "url": "https://www.amazon.de/gp/video/detail/B0CXXG53QX",
+     "titel": "Howl‘s Moving Castle",
+     "seit": "2026-12-22",
+     "erneut": "Seit 22.12. nur laut Anime2You: ProSieben FUN führt den Titel mit deutschem Ton da? Bitte melden"
+    },
+    {
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.a91edae6-6d15-43a2-b5cc-a9a417105282",
      "titel": "Ikki Tousen: Dragon Girls (Battle Vixens: Ikki Tousen)"
+    },
+    {
+     "url": "https://www.amazon.de/gp/video/detail/B0CWFDF9FT",
+     "titel": "Whisper of the Heart",
+     "seit": "2026-12-22",
+     "erneut": "Seit 22.12. nur laut Anime2You: ProSieben FUN führt den Titel mit deutschem Ton da? Bitte melden"
+    },
+    {
+     "url": "https://www.amazon.de/gp/video/detail/B0CVHHQRVW",
+     "titel": "Pom Poko",
+     "seit": "2026-12-22",
+     "erneut": "Seit 22.12. nur laut Anime2You: ProSieben FUN führt den Titel mit deutschem Ton da? Bitte melden"
+    },
+    {
+     "url": "https://www.amazon.de/gp/video/detail/B0CVV72GH3",
+     "titel": "Only Yesterday",
+     "seit": "2026-12-22",
+     "erneut": "Seit 22.12. nur laut Anime2You: ProSieben FUN führt den Titel mit deutschem Ton da? Bitte melden"
+    },
+    {
+     "url": "https://www.amazon.de/gp/video/detail/B0CVN15ZH5",
+     "titel": "Kiki's Delivery Service",
+     "seit": "2026-12-22",
+     "erneut": "Seit 22.12. nur laut Anime2You: ProSieben FUN führt den Titel mit deutschem Ton da? Bitte melden"
+    },
+    {
+     "url": "https://www.amazon.de/gp/video/detail/B0FDLGW7JQ",
+     "titel": "Castle in the Sky",
+     "seit": "2026-12-22",
+     "erneut": "Seit 22.12. nur laut Anime2You: ProSieben FUN führt den Titel mit deutschem Ton da? Bitte melden"
+    },
+    {
+     "url": "https://www.amazon.de/gp/video/detail/B0CXHTQD9W",
+     "titel": "Nausicaä of the Valley of the Wind",
+     "seit": "2026-12-22",
+     "erneut": "Seit 22.12. nur laut Anime2You: ProSieben FUN führt den Titel mit deutschem Ton da? Bitte melden"
     },
     {
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.77b4b757-01a4-407c-a8d1-99e602dbb787",
@@ -379,14 +451,21 @@
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.0f7b9f4b-21dd-4516-9881-6c0b006c2851",
      "titel": "Meister Eder und sein Pumuckl",
      "hinweis": "Staffeln unklar: TMDB zählt 52 Folgen insgesamt, der Anbieter kann sie anders schneiden"
+    },
+    {
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.291be64b-85cc-468c-b169-0d9403e2650a",
+     "titel": "Digley and Dazey",
+     "hinweis": "Staffeln unklar: TMDB zählt 2 Folgen insgesamt, der Anbieter kann sie anders schneiden"
     }
    ],
-   "naechster": "A Wild Last Boss Appeared! Staffel 2 (A Wild Last Boss Appeared! Season 2)",
+   "naechster": "Tougen Anki",
    "bekannt": {
+    "B0FC7GPC31": 13,
     "B0DGGZSKRM": 13,
     "B0FKZM9J6V": 25,
     "B0GG3S1LQD": 26,
     "B0H4XQ2NNZ": 51,
+    "B0C8WS43WW": 13,
     "B0D59HJGBZ": 24,
     "B0B8T893H2": 13,
     "B0FW2J99HL": 167,
@@ -426,6 +505,7 @@
     "B0DPSDVTL2": 12,
     "B013PTWL2W": 52,
     "B0FWT8MZD8": 30,
+    "B0CH3CM55Z": 13,
     "B0H775G89C": 12,
     "B0FV8CBG3Y": 12,
     "B0D7HMQGZZ": 12,
@@ -440,7 +520,9 @@
     "B0H298L2X9": 73,
     "B0CB1X24TG": 13,
     "B0CVFNLP9D": 24,
+    "B0CJJZ65V5": 13,
     "B09ZJW8HGH": 25,
+    "B0C8X5XW5H": 12,
     "B0CH8XZTL7": 12,
     "B0GX19XQ9J": 12,
     "B0170N47P8": 4,
@@ -454,6 +536,7 @@
     "B0DHCNTKCR": 12,
     "B0883CSMBB": 13,
     "B0FW93J46S": 24,
+    "B0FDRC8B5Q": 12,
     "B0CHKG67BC": 12,
     "B0DNDCFJ4N": 12,
     "B0DN482ZYY": 13,
@@ -481,6 +564,7 @@
     "B0CHPLJ3QX": 25,
     "B09WR1P8JS": 13,
     "B0CW5WH6XZ": 12,
+    "B0CWDYRF36": 12,
     "B0CJK3GVR1": 12,
     "B0DJB5NGNK": 28,
     "B0D2M355W6": 52,
@@ -520,12 +604,15 @@
     "0FJOQHOAFIXXM8S33J6VVL4AHQ": 12,
     "B0CWF24FSQ": 12,
     "B0B6GH3ZK4": 20,
+    "B0CJVQXQCS": 12,
+    "B0CG8QQV76": 12,
     "B0CJJKGFGW": 24,
     "B0B8Q3TSS9": 24,
     "B0BZWFR7H1": 24,
     "B0CJLB4CMP": 25,
     "B0CJYLSY3D": 13,
     "B0H45KB3MK": 23,
+    "B0H2NR6TYH": 23,
     "B0CKL9J95C": 24,
     "B0G75LX98H": 13,
     "0GEKDMWNS2NDILGKJP0T7BHI3E": 12,
@@ -547,6 +634,7 @@
     "B0H8NJSHG8": 12,
     "B0DMGBPB65": 12,
     "B0DQTBWY5K": 13,
+    "B0DCNKVZ43": 25,
     "0LT5I796GDNEXFC0NA9A653MJR": 24,
     "B0FZLQTT9W": 13,
     "B0GZD5N2GP": 10,
@@ -575,8 +663,8 @@
    "name": "Netflix",
    "plattform": "netflix",
    "gemeldet": 796,
-   "gesamt": 958,
-   "offen": 162,
+   "gesamt": 959,
+   "offen": 163,
    "ohneSeite": 19,
    "ziel": "https://www.netflix.com/title/81608820",
    "ziele": [
@@ -657,6 +745,10 @@
       3,
       4
      ]
+    },
+    {
+     "url": "https://www.netflix.com/title/81789438",
+     "titel": "Twittering Birds Never Fly: The Clouds Gather"
     },
     {
      "url": "https://www.netflix.com/title/80186475",
@@ -985,11 +1077,6 @@
      "hinweis": "Staffeln unklar: TMDB zählt 129 Folgen insgesamt, der Anbieter kann sie anders schneiden"
     },
     {
-     "url": "https://www.netflix.com/title/70171947",
-     "titel": "Mission Scooby-Doo",
-     "hinweis": "Staffeln unklar: TMDB zählt 52 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
      "url": "https://www.netflix.com/title/70230414",
      "titel": "Angelo!",
      "hinweis": "Staffeln unklar: TMDB zählt 338 Folgen insgesamt, der Anbieter kann sie anders schneiden"
@@ -1033,6 +1120,13 @@
      "url": "https://www.netflix.com/title/70177040",
      "titel": "Danger Mouse · …177040",
      "hinweis": "Staffeln unklar: TMDB zählt 89 Folgen insgesamt, der Anbieter kann sie anders schneiden"
+    },
+    {
+     "url": "https://www.netflix.com/title/70171947",
+     "titel": "Mission Scooby-Doo",
+     "staffeln": [
+      2
+     ]
     },
     {
      "url": "https://www.netflix.com/title/70234440",
@@ -1372,9 +1466,9 @@
    "name": "Disney+",
    "plattform": "disneyplus",
    "gemeldet": 213,
-   "gesamt": 352,
-   "offen": 139,
-   "ohneSeite": 18,
+   "gesamt": 353,
+   "offen": 140,
+   "ohneSeite": 17,
    "ziel": "https://www.disneyplus.com/browse/entity-27cceaed-30a3-4922-8a7e-36393f00658a",
    "ziele": [
     {
@@ -1645,6 +1739,11 @@
      "url": "https://www.disneyplus.com/browse/entity-10f0e60b-3820-4cf3-b1c7-aaeb73db7779",
      "titel": "Grisu, der kleine Drache",
      "hinweis": "Staffeln unklar: TMDB zählt 52 Folgen insgesamt, der Anbieter kann sie anders schneiden"
+    },
+    {
+     "url": "https://www.disneyplus.com/browse/entity-a100866e-f7e6-4aa0-977a-5becd4901738",
+     "titel": "Digley and Dazey",
+     "hinweis": "Staffeln unklar: TMDB zählt 2 Folgen insgesamt, der Anbieter kann sie anders schneiden"
     }
    ],
    "naechster": "Goldie & Bear",

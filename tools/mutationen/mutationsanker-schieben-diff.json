@@ -1162,13 +1162,13 @@
     ]
   },
   {
-    "name": "tools/mutationsanker.mjs:244 Parameter am Aufrufort entfernt process.argv.indexOf (1. von 1)",
+    "name": "tools/mutationsanker.mjs:249 Parameter am Aufrufort entfernt process.argv.indexOf (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/mutationsanker.mjs",
         "suche": "process.argv.indexOf('--schieben')",
         "ersetze": "process.argv.indexOf()",
-        "zeile": 244
+        "zeile": 249
       }
     ],
     "tests": [
@@ -1177,13 +1177,13 @@
     ]
   },
   {
-    "name": "tools/mutationsanker.mjs:245 !== → ===",
+    "name": "tools/mutationsanker.mjs:250 !== → ===",
     "aenderungen": [
       {
         "datei": "tools/mutationsanker.mjs",
         "suche": "si !== -1",
         "ersetze": "si === -1",
-        "zeile": 245
+        "zeile": 250
       }
     ],
     "tests": [
@@ -1192,13 +1192,13 @@
     ]
   },
   {
-    "name": "tools/mutationsanker.mjs:245 Zahl 1 → 0",
+    "name": "tools/mutationsanker.mjs:250 Zahl 1 → 0",
     "aenderungen": [
       {
         "datei": "tools/mutationsanker.mjs",
         "suche": "1",
         "ersetze": "0",
-        "zeile": 245,
+        "zeile": 250,
         "nr": 1
       }
     ],
@@ -1208,13 +1208,13 @@
     ]
   },
   {
-    "name": "tools/mutationsanker.mjs:245 Parameter am Aufrufort entfernt schiebeMain (1. von 1)",
+    "name": "tools/mutationsanker.mjs:250 Parameter am Aufrufort entfernt schiebeMain (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/mutationsanker.mjs",
         "suche": "schiebeMain(process.argv.slice(si + 1), process.argv.includes(MIT_NEUEN))",
         "ersetze": "schiebeMain()",
-        "zeile": 245
+        "zeile": 250
       }
     ],
     "tests": [
@@ -1223,13 +1223,13 @@
     ]
   },
   {
-    "name": "tools/mutationsanker.mjs:245 Parameter am Aufrufort entfernt process.argv.slice (1. von 1)",
+    "name": "tools/mutationsanker.mjs:250 Parameter am Aufrufort entfernt process.argv.slice (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/mutationsanker.mjs",
         "suche": "process.argv.slice(si + 1)",
         "ersetze": "process.argv.slice()",
-        "zeile": 245
+        "zeile": 250
       }
     ],
     "tests": [
@@ -1238,13 +1238,13 @@
     ]
   },
   {
-    "name": "tools/mutationsanker.mjs:245 Zahl 1 → 0",
+    "name": "tools/mutationsanker.mjs:250 Zahl 1 → 0",
     "aenderungen": [
       {
         "datei": "tools/mutationsanker.mjs",
         "suche": "1",
         "ersetze": "0",
-        "zeile": 245,
+        "zeile": 250,
         "nr": 2
       }
     ],

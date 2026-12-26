@@ -20,5 +20,5 @@
   {"name":"cr-folgenweg.ts:78 dubBeleg beim Ersetzen verworfen","tests":["npx tsx pipeline/check-cr-folgenweg.ts"],"aenderungen":[{"datei":"pipeline/lib/cr-folgenweg.ts","zeile":78,"suche":"else s.url = reihe","ersetze":"else { s.url = reihe; delete s.dubBeleg }"}]},
   {"name":"cr-folgenweg.ts:54 letzter Weg falsch","tests":["npx tsx pipeline/check-cr-folgenweg.ts"],"aenderungen":[{"datei":"pipeline/lib/cr-folgenweg.ts","zeile":54,"suche":"letzterWeg: t.streams.length === 0","ersetze":"letzterWeg: t.streams.length <= 1"}]},
   {"name":"cr-folgenweg.ts:93 Gedächtnis bleibt leer","tests":["npx tsx pipeline/check-cr-folgenweg.ts"],"aenderungen":[{"datei":"pipeline/lib/cr-folgenweg.ts","zeile":93,"suche":"verweiseEntfernt.push(...e.entfernt)","ersetze":""}]},
-  {"name":"13-schreiben.ts:125 Aufruf fehlt","tests":["npx tsx pipeline/check-cr-folgenweg.ts"],"aenderungen":[{"datei":"pipeline/bau/13-schreiben.ts","zeile":125,"suche":"bereinigeCrFolgenwege(allTitles, verweiseEntfernt) //","ersetze":"//"}]}
+  {"name":"13-schreiben.ts:126 Aufruf fehlt","tests":["npx tsx pipeline/check-cr-folgenweg.ts"],"aenderungen":[{"datei":"pipeline/bau/13-schreiben.ts","zeile":126,"suche":"bereinigeCrFolgenwege(allTitles, verweiseEntfernt) //","ersetze":"//"}]}
 ]

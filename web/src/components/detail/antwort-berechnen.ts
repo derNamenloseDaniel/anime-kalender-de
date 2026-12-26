@@ -197,6 +197,10 @@ function dubBelegung(
   return { vereint, vollstaendig, teilOhneZahl, zurueck, belegteFolgen, restBelegt: restIstBelegt(mitUrteil, gesamt), abgeschlossenFuerKasten }
 }
 
+/** Cartoon, dessen Deutsch nur die Erstausstrahlung belegt: aus einer Premiere folgt kein „Alle N Folgen“. */
+const nurPremiereBelegt = (t: Title): boolean =>
+  Boolean(t.westlich && t.deErstausgabe?.synchro) && !(t.streams ?? []).some((s) => s.dub === true) && !(t.watchLinks ?? []).some((w) => belegteBereiche(w).some((r) => r.dub))
+
 export function berechneAntwort({ title, releases: alleReleases, today, jetzt }: AntwortEingabe) {
   if (!title) return undefined
   const hatSynchro = hatDeutscheSynchro(title)
@@ -231,6 +235,7 @@ export function berechneAntwort({ title, releases: alleReleases, today, jetzt }:
   if (kuenftig.length > 0) {
     return kuenftigeAntwort({ kuenftig, hatSynchro, title, raus: rausMitDavor, today, releases, vollstaendig, abgeschlossenFuerKasten, alleEvents, jetzt, gesamt, vereint, ohneDisc, offen })
   }
+  if (nurPremiereBelegt(title)) return { art: 'ohne' as const, gesamt }
   const aufDisc = discOderKinoErschienen(releases, today)
   if (title.format === 'MOVIE') {
     return filmAntwort({ title, releases, today, hatSynchro: hatSynchro || aufDisc, raus, gesamt })

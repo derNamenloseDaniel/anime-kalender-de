@@ -43,7 +43,7 @@ const kontext = (ueber: Partial<Kontext> = {}): Kontext => ({
   folgenFilm: {},
   tvFolgeOhneQuelle: {},
   studioOhne: {},
-  synopse: () => ({ de: 'Text' }),
+  synopse: () => ({ satz: 'Satz' }),
   folgen: zwoelfFolgen,
   kuenftig: new Set(),
   releases: new Map(),
@@ -66,7 +66,7 @@ const mitReleases = (...r: Release[]) => kontext({ releases: new Map([[1, r]]) }
 const ohneFolgen = kontext({ folgen: () => undefined })
 
 pruefe('vollständiger Titel: keine Regel schlägt an', arten(gut(1)).length === 0, arten(gut(1)))
-pruefe('Tabelle: jede Art einmal, jede mit Wirkung 1–3 und wer', new Set(REGELN.map((r) => r.art)).size === REGELN.length && REGELN.every((r) => r.wirkung >= 1 && r.wirkung <= 3 && r.wer), REGELN.map((r) => r.art))
+pruefe('Tabelle: jede Art einmal, jede mit Gruppe, Wirkung 1–3 und wer', new Set(REGELN.map((r) => r.art)).size === REGELN.length && REGELN.every((r) => r.wirkung >= 1 && r.wirkung <= 3 && r.wer && ['fehlend', 'schwach', 'falsch'].includes(r.gruppe)), REGELN.map((r) => r.art))
 
 pruefe('cover: Treffer', arten(gut(1, { coverImage: undefined })).join() === 'cover')
 pruefe('cover: auf der Handliste cover-ohne-bekannt ist Ausnahme', arten(gut(1, { coverImage: undefined }), kontext({ coverBekannt: { 1: 'TMDB führt ihn nicht' } })).join() === 'cover:ohne-bekanntes-cover')
@@ -113,7 +113,10 @@ pruefe('banner: Titel ohne TMDB-Serie, Teil mit Banner in der Reihe: offen', art
 pruefe('bild-fremdsprachig: AniList-Banner und -Cover, Titel ohne TMDB-Serie und ohne Plakat: Ausnahme', arten(gut(1, { coverImage: ANILIST, bannerImage: ANILIST }), kontext({ plakat: () => null, banner: ohneSerie })).join() === 'bild-fremdsprachig:keine-lesbare-fassung')
 pruefe('titel-de: Treffer mit Weg', arten(gut(1, { titleDe: undefined })).join() === 'titel-de')
 pruefe('titel-de: ohne Weg und Erstausgabe zu Recht leer', arten(gut(1, { titleDe: undefined, streams: [], watchLinks: [], deErstausgabe: undefined })).join() === 'titel-de:ohne-deutsche-fassung,kein-weg')
-pruefe('handlung-de: Treffer', arten(gut(1), kontext({ synopse: () => ({ en: 'only' }) })).join() === 'handlung-de')
+const mitSynopse = (s: Record<string, unknown> | undefined) => arten(gut(1), kontext({ synopse: (id) => (id === 1 ? s : undefined) as never })).join()
+pruefe('handlung-satz: ohne Eintrag, nur mit Langtext oder mit leerem Satz ein Mangel, und nur dieser eine', [undefined, { de: 'Langer Text' }, { de: 'Langer Text', en: 'only' }, { satz: '' }].every((s) => mitSynopse(s) === 'handlung-satz'))
+pruefe('handlung-satz: ein Satz zur Reihe zählt nicht, der eigene schon', mitSynopse({ satz: 'Satz', satzReihe: true }) === 'handlung-satz' && mitSynopse({ satz: 'Satz' }) === '')
+pruefe('nur handlung-satz gilt auch für Cartoons', REGELN.filter((r) => r.cartoons).map((r) => r.art).join() === 'handlung-satz')
 pruefe('folgentitel: Serie mit fehlenden Titeln', arten(gut(1), kontext({ folgen: () => ({ f: [[1, 'A'], [2, '']] }) })).join() === 'folgentitel')
 pruefe('folgentitel: Liste voll lang, aber eine Folge ohne Titel', arten(gut(1), kontext({ folgen: () => ({ f: Array.from({ length: 12 }, (_, i) => [i + 1, i === 5 ? '' : 'T'] as [number, string]) }) })).join() === 'folgentitel')
 pruefe('folgentitel: Film mit Folgen ist Ausnahme', arten(gut(1, { format: 'MOVIE' }), ohneFolgen).join() === 'folgentitel:film')
@@ -269,6 +272,16 @@ pruefe('termin-geschaetzt-ohne-weg: sicherer Termin, Weg vorhanden, künftiger T
   adnTermin(), mitReleases(rel({ platform: 'netflix', schedule: { firstEpisodeDate: '2026-01-01', estimated: true } as never })),
   mitReleases(rel({ platform: 'adn', schedule: { firstEpisodeDate: '2999-01-01', estimated: true } as never })), mitReleases(rel({ platform: 'adn', sources: [], schedule: { firstEpisodeDate: '2026-01-01', estimated: true } as never })),
 ].every((k) => !arten(gut(1), k).includes('termin-geschaetzt-ohne-weg')))
+/* DRAMAtical Murder (20677): Anime2You nennt Deutsch ab 21.12.2026, die Seite trägt laut Handbeleg vom 23.12. nur Japanisch. */
+const geschaetztRel = (platform: string, ueber: Partial<Release> = {}) => rel({ platform, schedule: { firstEpisodeDate: '2026-01-01', estimated: true }, ...ueber } as never)
+const neinFuer = (...plattformen: string[]) => (id: number, plattform: string, ab: string) => id === 1 && plattformen.includes(plattform) && ab === '2026-01-01'
+pruefe('termin-geschaetzt-ohne-weg: Handbeleg „ohne deutschen Ton“ für den Termin: Ausnahme belegtes-nein',
+  arten(gut(1), { ...mitReleases(geschaetztRel('primevideo')), neinGilt: neinFuer('primevideo') }).join() === 'termin-geschaetzt-ohne-weg:belegtes-nein')
+pruefe('termin-geschaetzt-ohne-weg: Nein für einen anderen Anbieter oder nur für einen von zwei Terminen: bleibt offen',
+  arten(gut(1), { ...mitReleases(geschaetztRel('primevideo')), neinGilt: neinFuer('adn') }).join() === 'termin-geschaetzt-ohne-weg'
+  && arten(gut(1), { ...mitReleases(geschaetztRel('primevideo'), geschaetztRel('adn')), neinGilt: neinFuer('primevideo') }).join() === 'termin-geschaetzt-ohne-weg')
+pruefe('termin-geschaetzt-ohne-weg: ein sicherer Termin ohne Weg daneben zählt für die eigene Art, nicht gegen das Nein des geschätzten',
+  arten(gut(1), { ...mitReleases(geschaetztRel('primevideo'), rel({ platform: 'adn' })), neinGilt: neinFuer('primevideo') }).join() === 'erschienen-ohne-weg,termin-geschaetzt-ohne-weg:belegtes-nein')
 const kanalTermin = (kanal: string) => mitReleases(rel({ platform: 'primevideo', kanal, schedule: { firstEpisodeDate: '2026-01-01', estimated: true } as never }))
 const mitWeg = (platform: string) => gut(1, { streams: [{ platform, url: 'u1' }] as Title['streams'] })
 const geschaetztOffen = (t: Title, k: Kontext): boolean => arten(t, k).includes('termin-geschaetzt-ohne-weg')
@@ -414,7 +427,7 @@ pruefe('studio hat Handbesitzer (kein Automat füllt es, 22.11.2026)', regel('st
 pruefe('weg-ohne-adresse bleibt auto: (ein Handbesitzer ohne Abarbeitungsweg schaltet die Stillstand-Warnung nur ab)', regel('weg-ohne-adresse').wer === 'auto:anbieterkalender', regel('weg-ohne-adresse').wer)
 pruefe('Tabelle: cover und kein-weg tragen Wirkung 3; wer auto:tmdb-poster bzw. daniel', regel('cover').wirkung === 3 && regel('cover').wer === 'auto:tmdb-poster' && regel('kein-weg').wirkung === 3 && regel('kein-weg').wer === 'daniel')
 pruefe('Tabelle: bild-fremdsprachig ist schwach, Wirkung 2, wer auto:tmdb-poster', regel('bild-fremdsprachig')?.gruppe === 'schwach' && regel('bild-fremdsprachig')?.wirkung === 2 && regel('bild-fremdsprachig')?.wer === 'auto:tmdb-poster')
-pruefe('Tabelle: handlung-de hat Handbesitzer mit Weg handlung-eigen (keine automatische Quelle liefert den Text)', regel('handlung-de')?.wer === 'hand:handlung-eigen')
+pruefe('Tabelle: handlung-satz ist Handarbeit, handlung-de gibt es nicht mehr (sonst zählte ein Titel doppelt)', regel('handlung-satz')?.wer === 'hand:handlung-satz' && regel('handlung-de') === undefined)
 pruefe('folgentitel: SPECIAL und MUSIC mit mehreren Folgen sind keine Ausnahme', ['SPECIAL', 'MUSIC', 'OVA'].every((f) => arten(gut(1, { format: f as Title['format'] }), ohneFolgen).join() === 'folgentitel'))
 pruefe('kein-weg: Disc-Termin ist ein Weg (wie bei erstausgabe-ohne-weg)', !arten(gut(1, { streams: [], watchLinks: [] }), kontext({ discTitel: new Set([1]) })).includes('kein-weg') && arten(gut(1, { streams: [], watchLinks: [] }), kontext({ discTitel: new Set([2]) })).includes('kein-weg'))
 const ohneWeg = (ueber: Partial<Title> = {}) => gut(1, { streams: [], watchLinks: [], ...ueber })

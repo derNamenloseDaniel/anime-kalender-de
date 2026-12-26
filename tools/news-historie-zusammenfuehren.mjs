@@ -15,7 +15,7 @@ const gleich = (a, b) => JSON.stringify(a) === JSON.stringify(b)
 const istObjekt = (v) => v !== null && typeof v === 'object' && !Array.isArray(v)
 
 /** Drei Werte -> Ergebnis; undefined heißt „fehlt“. Wirft bei Widerspruch. */
-function mische(basis, pr, haupt, pfad) {
+export function mische(basis, pr, haupt, pfad) {
   if (gleich(pr, basis)) return haupt
   if (gleich(haupt, basis) || gleich(haupt, pr)) return pr
   if (istObjekt(pr) && istObjekt(haupt)) {
@@ -66,24 +66,29 @@ export function fuehreZusammen(basis, pr, haupt) {
   return { ergebnis, uebernommen }
 }
 
+/** Drei Dateitexte -> { text, uebernommen }; Format und Zeilenende kommen vom main-Stand. Wirft bei Widerspruch oder kaputtem JSON. */
+export function fuehreTexteZusammen(basis, pr, haupt) {
+  const { ergebnis, uebernommen } = fuehreZusammen(JSON.parse(basis), JSON.parse(pr), JSON.parse(haupt))
+  return { text: JSON.stringify(ergebnis) + (haupt.endsWith('\n') ? '\n' : ''), uebernommen }
+}
+
 export function main(argv) {
   const [basis, pr, haupt, ziel] = argv
   if (!ziel) {
     console.error('Aufruf: news-historie-zusammenfuehren.mjs <basis> <pr> <main> <ziel>')
     return 2
   }
-  const [B, P] = [basis, pr].map((p) => JSON.parse(readFileSync(p, 'utf8')))
-  const roh = readFileSync(haupt, 'utf8')
+  const texte = [basis, pr, haupt].map((p) => readFileSync(p, 'utf8'))
   let r
   try {
-    r = fuehreZusammen(B, P, JSON.parse(roh))
+    r = fuehreTexteZusammen(...texte)
   } catch (e) {
     console.error(`news-historie-zusammenfuehren: ${e.message}`)
     return 1
   }
-  writeFileSync(ziel, JSON.stringify(r.ergebnis) + (roh.endsWith('\n') ? '\n' : ''))
+  writeFileSync(ziel, r.text)
   for (const [k, n] of Object.entries(r.uebernommen)) console.log(`übernommen ${k}: ${n}`)
   return 0
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) process.exit(main(process.argv.slice(2)))
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) process.exit(main(process.argv.slice(2)))

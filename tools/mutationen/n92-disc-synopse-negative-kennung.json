@@ -1,7 +1,7 @@
 [
   {"name":"Kontrolle (unmutiert)","aenderungen":[]},
   {"name":"gruppeVon: negative Kennung bekommt Gruppe","aenderungen":[{"datei":"shared/synopsis-gruppe.ts","suche":"if (!Number.isInteger(id) || id < 0) return undefined","ersetze":"if (!Number.isInteger(id)) return undefined"}],"tests":["npx tsx pipeline/check-disc-synopse-negative-kennung.ts"]},
-  {"name":"gruppeVon: Null gilt als negativ","aenderungen":[{"datei":"shared/synopsis-gruppe.ts","suche":"id < 0","ersetze":"id <= 0"}],"tests":["npx tsx pipeline/check-disc-synopse-negative-kennung.ts"]},
+  {"name":"gruppeVon: Null gilt als negativ","aenderungen":[{"datei":"shared/synopsis-gruppe.ts","suche":" || id < 0","ersetze":" || id <= 0"}],"tests":["npx tsx pipeline/check-disc-synopse-negative-kennung.ts"]},
   {"name":"gruppeVon: nicht ganzzahlig bekommt Gruppe","aenderungen":[{"datei":"shared/synopsis-gruppe.ts","suche":"!Number.isInteger(id) || ","ersetze":""}],"tests":["npx tsx pipeline/check-disc-synopse-negative-kennung.ts"]},
   {"name":"gruppeVon: Rest wird nicht gebildet","aenderungen":[{"datei":"shared/synopsis-gruppe.ts","suche":"return id % SYNOPSIS_GROUPS","ersetze":"return id"}],"tests":["npx tsx pipeline/check-disc-synopse-negative-kennung.ts"]},
   {"name":"gruppeVon: Gruppenzahl +1","aenderungen":[{"datei":"shared/synopsis-gruppe.ts","suche":"return id % SYNOPSIS_GROUPS","ersetze":"return id % (SYNOPSIS_GROUPS + 1)"}],"tests":["npx tsx pipeline/check-disc-synopse-negative-kennung.ts"]},

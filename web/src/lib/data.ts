@@ -5,7 +5,7 @@ import { gibGrosseFrei, nachGrossen, nachKopfBild } from './kopf-bild-signal.ts'
 import { ecchiZeigen, istEcchi, ohneEcchi } from './ecchi.ts'
 import { merkeSammelartikel } from './sammel-belege.ts'
 import type { DiscAusgabe, GeschichteEintrag, Geschichten } from '@shared/types.ts'
-import { gruppeVon } from '@shared/synopsis-gruppe.ts'
+import { gruppeVon, synopsenDatei } from '@shared/synopsis-gruppe.ts'
 import type { WochenDatei } from '@shared/wochen-datei.ts'
 import { DB_KACHEL_DATEI } from '@shared/datenbank-kacheln.ts'
 import { DB_KOPF_DATEI, kopfSeite, type DatenbankKopf, type KopfZahlen } from '@shared/datenbank-kopf.ts'
@@ -419,7 +419,7 @@ export interface Synopsis {
  * Bereits geholte Gruppen. Eine Gruppe deckt rund neunzig Titel ab, deshalb
  * lohnt das Merken: Wer sich durch eine Serie klickt, trifft oft dieselbe.
  */
-const synopsisGroups = new Map<number, Promise<Record<number, Synopsis>>>()
+const synopsisGroups = new Map<string, Promise<Record<number, Synopsis>>>()
 
 /**
  * Handlung eines Titels — holt nur die Gruppe, in der er liegt.
@@ -430,8 +430,7 @@ const synopsisGroups = new Map<number, Promise<Record<number, Synopsis>>>()
  * auffällig voll war).
  */
 export async function loadSynopsis(titleId: number): Promise<Synopsis | undefined> {
-  const gruppe = gruppeVon(titleId)
-  /* Cartoons (negative Kennung) haben keine Gruppendatei: nichts abrufen (U-07). */
+  const gruppe = synopsenDatei(titleId)
   if (gruppe === undefined) return undefined
   let geladen = synopsisGroups.get(gruppe)
   if (!geladen) {

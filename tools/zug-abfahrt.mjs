@@ -4,11 +4,15 @@
  *    Commit auf origin/main seit Berliner Mitternacht, höchstens TAGES_GRENZE je Tag.
  *  - Ist main während der Kette weitergelaufen und stammt alles Neue von Daten-Bots auf Bot-Pfaden, wird „geprüfter Kopf plus neues main“ gemergt und ohne
  *    --force geschoben (keine neue Kette: die Bots schreiben nur erzeugte Daten). Fremde Commits oder ein Konflikt außerhalb der erzeugten Dateien: keine
- *    Fahrt, Grund ins Log. Konflikte nur in erzeugten Dateien löst der Stand von main (tools/zug-bau-dateien.mjs), auch beim Nachzug.
+ *    Fahrt, Grund ins Log. Konflikte nur in erzeugten Dateien löst der Stand von main (tools/zug-bau-dateien.mjs), auch beim Nachzug; die News-Historie
+ *    wird zusammengeführt (tools/zug-zusammenfuehren.mjs), das Log nennt es mit „ACHTUNG“. Senkt der Bestandsbau dabei eine Grenzdatei unter tools/, fährt der
+ *    Zug nur, wenn der zusammengeführte Stand sie einhält (tools/zug-ratschen.mjs).
  *  - Nach dem Schieben holt der Nachzug main in den Zug, damit die nächste Fahrt nichts doppelt trägt.
  */
 import { berlinTagesanfang } from './berlin-tagesanfang.mjs'
 import { loeseMergeKonflikt, nenne } from './zug-bau-dateien.mjs'
+import { RATSCHEN, formFehler, hebtAn, istGrenzdatei, rechneNach } from './zug-ratschen.mjs'
+import { zusammenText } from './zug-zusammenfuehren.mjs'
 
 export const TAGES_GRENZE = 12
 export const FAHRT_MERGE = "Merge branch 'main' into zug"
@@ -27,15 +31,26 @@ export function istBotPfad(datei) {
   return BOT_PRAEFIXE.some((p) => datei.startsWith(p))
 }
 
-/** Aus `git log --format=%x01%H%x09%an --name-only`: Commits, die kein Bot-Commit auf Bot-Pfaden sind, je { sha, grund }. */
-export function fremdeCommits(log) {
-  const fremd = []
-  for (const block of log.split('\x01').slice(1)) {
+/** Format für `git log --name-only`, das leseCommits liest. */
+const LOG_FORMAT = '--format=%x01%H%x09%an%x09%an <%ae>%x09%cn <%ce>%x09%P%x09%s'
+
+/** Commits aus einem Log mit LOG_FORMAT: { sha, autor, verfasser, einreicher, eltern, betreff, dateien }. */
+export function leseCommits(log) {
+  return log.split('\x01').slice(1).map((block) => {
     const [kopf, ...rest] = block.split('\n')
-    const [sha, autor] = kopf.split('\t')
-    const ausserhalb = rest.map((z) => z.trim()).filter((d) => d !== '' && !istBotPfad(d))
-    if (!BOT_AUTOREN.includes(autor)) fremd.push({ sha, grund: `Autor ${autor}` })
-    else if (ausserhalb.length > 0) fremd.push({ sha, grund: `Pfad ${ausserhalb[0]}` })
+    const [sha, autor, verfasser, einreicher, eltern, ...betreff] = kopf.split('\t')
+    return { sha, autor, verfasser, einreicher, eltern: eltern.split(' ').filter(Boolean), betreff: betreff.join('\t'), dateien: rest.map((z) => z.trim()).filter(Boolean) }
+  })
+}
+
+/** Commits (leseCommits), die kein Bot-Commit auf Bot-Pfaden sind, je { sha, grund }. Grenzdateien (tools/zug-ratschen.mjs) darf nur der Bestandsbau. */
+export function fremdeCommits(commits) {
+  const fremd = []
+  for (const c of commits) {
+    const form = c.dateien.some(istGrenzdatei) ? formFehler(c) : ''
+    const ausserhalb = c.dateien.find((d) => !istBotPfad(d) && (form !== '' || !istGrenzdatei(d)))
+    if (!BOT_AUTOREN.includes(c.autor)) fremd.push({ sha: c.sha, grund: `Autor ${c.autor}` })
+    else if (ausserhalb) fremd.push({ sha: c.sha, grund: `Pfad ${ausserhalb}${istGrenzdatei(ausserhalb) ? `, ${form}` : ''}` })
   }
   return fremd
 }
@@ -63,35 +78,42 @@ export function ausnahmenZeile(gh, jetzt, label) {
   return `${titel}: ${liste.length}${liste.length > 0 ? ` (${liste.map((p) => `#${p.number}`).join(', ')})` : ''}`
 }
 
-/** Merge im losgelösten Kopf; Konflikt außerhalb der erzeugten Dateien: abgebrochen, { dateien }, sonst { kopf, botDateien } (was von main kam). */
+/** Merge im losgelösten Kopf; Konflikt außerhalb der erzeugten Dateien: abgebrochen, { dateien }, sonst { kopf, botDateien, zusammen } (was von main kam, was zusammengeführt wurde). */
 function mergeAuf(git, basis, text) {
   git(['checkout', '-q', '--detach', basis])
-  let botDateien = []
+  let geloest = { botDateien: [], zusammen: [] }
   try {
     git(['merge', '--no-edit', '-m', text, 'origin/main'])
   } catch (e) {
     const r = loeseMergeKonflikt(git)
     if (r.dateien) return { dateien: r.dateien.length > 0 ? r.dateien : [fehlerText(e)] }
-    botDateien = r.botDateien
+    geloest = r
   }
-  return { kopf: git(['rev-parse', 'HEAD']).trim(), botDateien }
+  return { kopf: git(['rev-parse', 'HEAD']).trim(), ...geloest }
 }
 
 /**
  * main ist seit dem geprüften Kopf weitergelaufen: nur Bot-Commits auf Bot-Pfaden → Merge `BOT_MERGE` und Push ohne --force (abgelehnt: einmal neu lesen).
- * Rückgabe { art: 'geholt', kopf } oder { art: 'nein', grund }.
+ * Hat der Bestandsbau dabei Grenzen gesenkt, muss der gemergte Stand sie einhalten (tools/zug-ratschen.mjs).
+ * Rückgabe { art: 'geholt', kopf, grenzen } oder { art: 'nein', grund }.
  */
 export function holeBotStand(git, zugKopf) {
   let grund = ''
   for (let versuch = 1; versuch <= 2; versuch++) {
     git(['fetch', '--quiet', 'origin', 'main'])
-    const fremd = fremdeCommits(git(['log', '--format=%x01%H%x09%an', '--name-only', `${zugKopf}..origin/main`]))
+    const commits = leseCommits(git(['log', LOG_FORMAT, '--name-only', '--diff-merges=first-parent', `${zugKopf}..origin/main`]))
+    const fremd = fremdeCommits(commits)
     if (fremd.length > 0) return { art: 'nein', grund: `fremde Commits auf main: ${fremd.map((f) => `${f.sha.slice(0, 9)} (${f.grund})`).join(', ')}` }
+    const angehoben = hebtAn(git, commits)
+    if (angehoben) return { art: 'nein', grund: angehoben }
     const merge = mergeAuf(git, zugKopf, BOT_MERGE)
     if (merge.dateien) return { art: 'nein', grund: `Konflikt mit dem Bot-Stand in: ${merge.dateien.join(', ')}` }
+    const grenzen = git(['diff', '--no-renames', '--name-only', zugKopf, merge.kopf, '--', ...Object.keys(RATSCHEN)]).split('\n').filter(Boolean)
+    const gerissen = grenzen.length > 0 ? rechneNach(git, merge.kopf, grenzen) : ''
+    if (gerissen) return { art: 'nein', grund: gerissen }
     try {
       git(['push', 'origin', `${merge.kopf}:refs/heads/main`])
-      return { art: 'geholt', kopf: merge.kopf, botDateien: merge.botDateien }
+      return { art: 'geholt', kopf: merge.kopf, botDateien: merge.botDateien, zusammen: merge.zusammen, grenzen }
     } catch (e) {
       grund = `Push abgelehnt (${fehlerText(e)})`
     }
@@ -114,6 +136,7 @@ export function nachzug(git) {
       if (merge.dateien) return { zeile: `ALARM Nachzug: Konflikt beim Holen von main in den Zug (${merge.dateien.join(', ')}), der Zug hält an`, alarm: true }
       ziel = merge.kopf
       if (merge.botDateien.length > 0) geloest = `; Konflikt gelöst, vom Stand main übernommen: ${nenne(merge.botDateien)}`
+      if (merge.zusammen.length > 0) geloest += `; ${zusammenText(merge.zusammen)}`
     }
     try {
       git(['push', 'origin', `${ziel}:refs/heads/zug`])

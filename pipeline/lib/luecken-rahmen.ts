@@ -10,7 +10,7 @@ export const A_MIN_STIMMEN = 1500
 export const FENSTER_TAGE = { von: -90, bis: 180 }
 export const TITEL_LINK = 'https://anime-kalender.de/#/woche?t='
 
-export type Synopse = { en?: string; de?: string; cg?: string }
+export type Synopse = { satz?: string; satzReihe?: boolean; cg?: string }
 export type Beleg = { quellen: number; mitBild: number }
 
 /** Alles, was ein Feld über den Titel hinaus zum Urteilen braucht. */

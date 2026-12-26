@@ -13,13 +13,14 @@ import { aufgenommeneSeiten } from '../lib/anisearch-aufgenommen.ts'
 import { genreLueckenText, genresAusAnisearch } from '../lib/anisearch-genres.ts'
 import { ohneUnbekanntes, spaetesterTag } from '../lib/start-tag.ts'
 import { startAussteht } from '../lib/synchro-widerspruch.ts'
+import { katalogTage } from '../lib/katalog-subtag.ts'
 
 /**
  * **Titel, die nur bei aniSearch stehen** (Daniel, 06.10.2026: „wir nehmen alle Kennungen von aniSearch und tragen alle Titel so ein, wie
  * aniSearch es tut"). AniList fasst manches zusammen, was aniSearch einzeln führt — Specials einer Serie, Teile einer Staffel — und führt
  * anderes gar nicht (westliche Serien, Filme, Web-Produktionen).
  *
- * Quelle ist `data/anisearch-eintraege.json` (Kennung → kompakter Eintrag aus `/v1/anime/<Kennung>`, ohne Hentai). Der Titel bekommt die
+ * Quelle ist `data/anisearch-eintraege.json` (Kennung → kompakter Eintrag aus `/v1/anime/<Kennung>`, ohne Hentai nach `lib/hentai.ts`). Der Titel bekommt die
  * Kennung `ANISEARCH_ID_BASIS + aniSearch-Kennung`; AniList-Kennungen liegen weit darunter, die Cartoons nutzen negative. Er trägt **kein Cover**
  * von aniSearch (die Bilder dort sind nicht zur Weitergabe freigegeben; ein TMDB-Plakat gilt, wo eines zu Name und Jahr passt) und keine MAL-Kennung (sie gehört der Hauptfassung, sonst verwechselt der
  * Bau beide). Wo aniSearch Deutsch nicht kennt (`-`), bleibt er hinter dem Toggle (`anisearchNurKatalog`).
@@ -70,8 +71,13 @@ export function anisearchNurKatalog(): Set<number> {
 }
 
 type Zuordnung = Record<string, { anisearchId?: number }>
-/** Die Zuordnung AniList → aniSearch: Abruf-Ergebnis (`data/anisearch.json`), der Katalogabgleich (`data/anisearch-ids-katalog.json`), darüber die Handdatei (`data/anisearch-ids-hand.yaml`). */
+let zusatzPaare: [anilist: number, anisearchId: number][] = []
+/** Paare, die erst der Bau kennt (`bau/ab18.ts`): sie zählen wie eine Zuordnung, unter allen anderen. */
+export const setzeZusatzPaare = (paare: [number, number][]): void => void (zusatzPaare = paare)
+
+/** Die Zuordnung AniList → aniSearch: die Paare aus `setzeZusatzPaare`, darüber Abruf-Ergebnis (`data/anisearch.json`), der Katalogabgleich (`data/anisearch-ids-katalog.json`), darüber die Handdatei (`data/anisearch-ids-hand.yaml`). */
 const zuordnungen = (): Zuordnung => ({
+  ...Object.fromEntries(zusatzPaare.map(([anilist, anisearchId]) => [anilist, { anisearchId }])),
   ...ladeAnisearchAbruf<Zuordnung[string]>(),
   ...Object.fromEntries(anisearchKatalogPaare().map(([anilist, anisearchId]) => [anilist, { anisearchId }])),
   ...Object.fromEntries(Object.entries(anisearchHand).map(([anilist, anisearchId]) => [anilist, { anisearchId }])),
@@ -140,10 +146,19 @@ export const erstausgabeAus = (e: Pick<Eintrag, 'dub' | 'dvon' | 'pub'>) => ({
 
 /** Der AniList-Titel, an den die Handdatei einen aniSearch-Eintrag bindet, übernimmt dessen deutsche Erstausgabe — sonst ginge sie mit dem aufgegangenen Titel verloren. */
 function erstausgabeUebernehmen(titles: Map<number, Title>): void {
-  for (const [anilist, anisearchId] of Object.entries(anisearchHand)) {
+  for (const [anilist, anisearchId] of [...zusatzPaare, ...Object.entries(anisearchHand)]) {
     const t = titles.get(Number(anilist))
     const e = alle()[String(anisearchId)]
-    if (t && e && e.dub !== '-' && e.dub !== 'p' && !t.deErstausgabe) t.deErstausgabe = erstausgabeAus(e)
+    if (t && e && e.dub !== '-' && e.dub !== 'p' && !t.deErstausgabe) {
+      t.deErstausgabe = erstausgabeAus(e)
+      katalogTage.set(t.id, e)
+    }
+  }
+  /* Ein Paar aus `setzeZusatzPaare` hat noch keinen aniSearch-Abruf: der deutsche Name käme sonst mit der Zeile abhanden. */
+  for (const [anilist, anisearchId] of zusatzPaare) {
+    const t = titles.get(anilist)
+    const de = alle()[String(anisearchId)]?.de
+    if (t && de && !t.titleDe) t.titleDe = de
   }
 }
 
@@ -213,6 +228,7 @@ export function ergaenzeAnisearchTitel(titles: Map<number, Title>, jpStart: Map<
       streams: [],
       ...(e.dub !== '-' && e.dub !== 'p' ? { deErstausgabe: erstausgabeAus(e) } : {}),
     } as Title)
+    katalogTage.set(id, e)
     if (e.von) {
       jpStart.set(id, spaetesterTag(e.von))
       jpStartAnzeige.set(id, e.von)

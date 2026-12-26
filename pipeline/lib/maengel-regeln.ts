@@ -7,6 +7,7 @@ import { fehlendes } from '../bau/luecken-titel.ts'
 import { alleFolgenGeliefert } from './alle-folgen-geliefert.ts'
 import { zaehleErstausgabeOhneWeg } from './erstausgabe-ohne-weg.ts'
 import { folgenzahlAusnahme, type FranchiseTeil } from './folgenzahl-erklaerung.ts'
+import { hatEigenenSatz } from './handlung-ohne-satz.ts'
 import { herkunftFremderTitel } from './herkunft-fremder-titel.ts'
 import { ohneSprachurteil } from './ohne-sprachurteil.ts'
 import { sperreZu, type Sperre, type SperrListe } from './maengel-gesperrt.ts'
@@ -29,7 +30,7 @@ export type FolgenFilmEintrag = string | { mehr: number; beleg: string }
 export type Gruppe = 'fehlend' | 'schwach' | 'falsch'
 export type Wer = `auto:${string}` | `hand:${string}` | 'daniel'
 
-type Synopse = { de?: string; en?: string }
+type Synopse = { satz?: string; satzReihe?: boolean }
 type FolgenListe = { f?: [number, string][] }
 
 /** Alles, was eine Regel außer dem Titel selbst braucht; die Eingaben lesen `13-12-maengel.ts` bzw. der Test. */
@@ -80,6 +81,8 @@ export interface Regel {
   wirkung: 1 | 2 | 3
   wer: Wer
   zaehle: (t: Title, k: Kontext) => boolean
+  /** Gilt auch für Cartoons (`cartoons.json`); alle übrigen Arten kennt nur der Hauptbestand. */
+  cartoons?: true
   /** Grund, warum die Lücke zu Recht besteht; sonst `undefined`. */
   ausnahme?: (t: Title, k: Kontext) => string | undefined
 }
@@ -163,15 +166,15 @@ const terminTrotzNein = (t: Title, k: Kontext): boolean =>
  * Ein zweiter Weg `primevideo` mit derselben Adresse wäre eine doppelte Pille, der Mangel mit Daten nicht lösbar. Andere Plattform, anderer Kanal oder kein Kanal zählen weiter.
  */
 const kanalWegVorhanden = (r: Release, t: Title): boolean => r.platform === 'primevideo' && !!r.kanal && (t.streams ?? []).some((s) => s.platform === r.kanal!.toLowerCase())
-const geschaetztOhneWeg = (t: Title, k: Kontext): boolean => begonnenOhneWegAlle(t, k).some((r) => r.schedule?.estimated && !kanalWegVorhanden(r, t) && !aniverseTerminAmTag(r, t, k))
+const geschaetztOhneWeg = (t: Title, k: Kontext): Release[] => begonnenOhneWegAlle(t, k).filter((r) => r.schedule?.estimated && !kanalWegVorhanden(r, t) && !aniverseTerminAmTag(r, t, k))
 /** Ein belegter Aniverse-Termin (ist er selbst geschätzt, bleibt er als eigener Mangel offen) desselben Titels am selben Tag bedient den geschätzten Prime-Termin mit Kanal „Aniverse“ (N-457); anderer Kanal, anderer Tag oder anderer Titel nicht. */
 const aniverseTerminAmTag = (r: Release, t: Title, k: Kontext): boolean =>
   r.platform === 'primevideo' && r.kanal?.toLowerCase() === 'aniverse'
   && (k.releases.get(t.id) ?? []).some((a) => a.platform === 'aniverse' && (a.sources?.length ?? 0) > 0 && a.schedule?.firstEpisodeDate === r.schedule?.firstEpisodeDate)
 
-/** Zu Recht ohne Weg: Für jeden dieser Termine belegt ein Handbeleg „nicht verfügbar“ (nicht älter als der Termin) oder „ohne deutschen Ton“. */
-const belegtesNein = (t: Title, k: Kontext): string | undefined =>
-  begonnenOhneWeg(t, k).every((r) => k.neinGilt(t.id, r.platform, r.schedule?.firstEpisodeDate ?? '')) ? 'belegtes-nein' : undefined
+/** Zu Recht ohne Weg: Für jeden dieser Termine (`termine`) belegt ein Handbeleg „nicht verfügbar“ (nicht älter als der Termin) oder „ohne deutschen Ton“. */
+const belegtesNein = (termine: (t: Title, k: Kontext) => Release[]) => (t: Title, k: Kontext): string | undefined =>
+  termine(t, k).every((r) => k.neinGilt(t.id, r.platform, r.schedule?.firstEpisodeDate ?? '')) ? 'belegtes-nein' : undefined
 
 function terminFehltLaufend(t: Title, k: Kontext): boolean {
   if (!(t.format === 'TV' || t.format === 'ONA') || !t.streams?.some((s) => s.dub === true)) return false
@@ -238,7 +241,7 @@ export const REGELN: Regel[] = [
   { art: 'banner', gruppe: 'fehlend', wirkung: 1, wer: 'auto:tmdb-banner', zaehle: (t) => !t.bannerImage, ausnahme: keinBannerBekannt },
   { art: 'bild-fremdsprachig', gruppe: 'schwach', wirkung: 2, wer: 'auto:tmdb-poster', zaehle: (t, k) => fremdeBilder(t, k.plakat, k.banner, k.serienbildFremd).length > 0, ausnahme: (t, k) => (fremdeBilder(t, k.plakat, k.banner, k.serienbildFremd).every(Boolean) ? KEINE_LESBARE : undefined) },
   { art: 'titel-de', gruppe: 'fehlend', wirkung: 3, wer: 'hand:synchro-belegen', zaehle: luecke('t'), ausnahme: (t) => (hatEinenWeg(t) || t.deErstausgabe ? undefined : 'ohne-deutsche-fassung') },
-  { art: 'handlung-de', gruppe: 'fehlend', wirkung: 2, wer: 'hand:handlung-eigen', zaehle: (t, k) => !k.synopse(t.id)?.de },
+  { art: 'handlung-satz', gruppe: 'fehlend', wirkung: 2, wer: 'hand:handlung-satz', cartoons: true, zaehle: (t, k) => !hatEigenenSatz(k.synopse(t.id)) },
   { art: 'folgentitel', gruppe: 'fehlend', wirkung: 2, wer: 'auto:tmdb', zaehle: folgentitelFehlen, ausnahme: (t) => (t.format === 'MOVIE' ? 'film' : undefined) },
   { art: 'folgenzahl', gruppe: 'fehlend', wirkung: 3, wer: 'auto:anilist', zaehle: (t) => SERIE.has(t.format ?? '') && !t.episodes, ausnahme: (t, k) => (laeuftNoch(t, k) ? 'laeuft' : undefined) },
   { art: 'fsk', gruppe: 'fehlend', wirkung: 2, wer: 'auto:justwatch', zaehle: (t) => t.fsk == null },
@@ -253,9 +256,9 @@ export const REGELN: Regel[] = [
   { art: 'termin-fehlt-laufend', gruppe: 'fehlend', wirkung: 3, wer: 'auto:anbieterkalender', zaehle: terminFehltLaufend, ausnahme: nurSichtungen },
   { art: 'sprachurteil-offen', gruppe: 'schwach', wirkung: 2, wer: 'hand:synchro-belegen', zaehle: ohneSprachurteil },
   { art: 'synchro-schwach', gruppe: 'schwach', wirkung: 2, wer: 'hand:synchro-belegen', zaehle: (t) => t.dubConfidence === 'low' },
-  { art: 'erschienen-ohne-weg', gruppe: 'falsch', wirkung: 3, wer: 'hand:synchro-belegen', zaehle: erschienenOhneWeg, ausnahme: belegtesNein },
+  { art: 'erschienen-ohne-weg', gruppe: 'falsch', wirkung: 3, wer: 'hand:synchro-belegen', zaehle: erschienenOhneWeg, ausnahme: belegtesNein(begonnenOhneWeg) },
   { art: 'termin-trotz-nein', gruppe: 'falsch', wirkung: 3, wer: 'hand:synchro-belegen', zaehle: terminTrotzNein },
-  { art: 'termin-geschaetzt-ohne-weg', gruppe: 'schwach', wirkung: 2, wer: 'hand:synchro-belegen', zaehle: geschaetztOhneWeg },
+  { art: 'termin-geschaetzt-ohne-weg', gruppe: 'schwach', wirkung: 2, wer: 'hand:synchro-belegen', zaehle: (t, k) => geschaetztOhneWeg(t, k).length > 0, ausnahme: belegtesNein(geschaetztOhneWeg) },
   { art: 'folgenzahl-widerspruch', gruppe: 'falsch', wirkung: 2, wer: 'hand:synchro-belegen', zaehle: folgenzahlWiderspruch, ausnahme: (t, k) => folgenzahlAusnahme(t, k.releases.get(t.id) ?? [], listenLaenge(t, k), k.franchiseTeile(t), (k.folgen(t.id)?.f ?? []).map((x) => x[1] ?? '')) ?? filmInListe(t, k) },
   { art: 'adresse-mehrfach', gruppe: 'falsch', wirkung: 3, wer: 'hand:synchro-belegen', zaehle: (t, k) => k.adresseMehrfach.has(t.id), ausnahme: (t, k) => (k.adresseMehrfach.get(t.id) === 'franchise' ? 'gleiches-franchise' : adresseMehrfachErstZumStart(t, k)) },
   { art: 'staffel-zuordnung', gruppe: 'falsch', wirkung: 2, wer: 'hand:synchro-belegen', zaehle: (t, k) => k.staffelZuordnung.has(t.id), ausnahme: (t, k) => STAFFEL_AUSNAHME[k.staffelZuordnung.get(t.id)!] ?? (laeuftNoch(t, k) ? 'laeuft' : undefined) },

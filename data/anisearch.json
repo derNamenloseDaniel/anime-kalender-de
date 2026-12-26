@@ -30489,7 +30489,7 @@
         "The Scarlet Pig"
       ]
     },
-    "fetchedAt": "2026-12-17T06:01:33.596Z"
+    "fetchedAt": "2026-12-26T04:01:57.612Z"
   },
   "417": {
     "anisearchId": 914,
@@ -85216,6 +85216,92 @@
       "adaptedFrom": "Manga"
     },
     "fetchedAt": "2026-11-30T06:04:51.464Z"
+  },
+  "1342": {
+    "anisearchId": 1379,
+    "descriptionDe": "Der stärkste Krieger seiner postapokalyptischen Welt – Violence Jack – ist zurück! Nachdem er schon einige spannende Kämpfe hinter sich gebracht hat, wird er zunehmend in die Konflikte zwischen den verschiedenen Sektionen hineingezogen, die das zerstörte Land kontrollieren. Jack versucht nun einen Bürgerkrieg zu verhindern, der sich unter den in erbärmlichsten Verhältnissen lebenden Bewohnern einer unterirdischen Metropole namens Evil Town zusammenbraut. Ob ein anhaltender Frieden hier noch möglich sein wird? \n\nQuelle: www.anisearch.de/anime/1379",
+    "streams": [],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Violence Jack: Jigoku Gai",
+          "titleNative": "バイオレンスジャック／地獄街編",
+          "status": "Abgeschlossen",
+          "released": "06.12.1988"
+        },
+        {
+          "language": "Englisch",
+          "title": "Violence Jack: Evil Town",
+          "status": "Abgeschlossen",
+          "dubbed": true,
+          "released": "12.08.1996",
+          "publisher": [
+            "Manga Entertainment, LLC",
+            "Discotek Media",
+            "Critical Mass Video",
+            "Manga Entertainment Ltd."
+          ]
+        },
+        {
+          "language": "Deutsch",
+          "title": "Violence Jack: Evil Town",
+          "status": "Zukünftig",
+          "released": "?",
+          "publisher": [
+            "Fehse Benfeghoul GbR"
+          ]
+        },
+        {
+          "language": "Französisch",
+          "title": "Violence Jack: Evil Town",
+          "status": "Abgeschlossen",
+          "dubbed": true,
+          "released": "?",
+          "publisher": [
+            "Manga Vidéo (FR)",
+            "Naban Editions"
+          ]
+        },
+        {
+          "language": "Italienisch",
+          "title": "Violence Jack: Hell City - Evil Town",
+          "status": "Abgeschlossen",
+          "dubbed": true,
+          "released": "07.2003",
+          "publisher": [
+            "SHIN ViSiON"
+          ]
+        }
+      ],
+      "format": "OVA",
+      "episodes": 1,
+      "runtimeMinutes": 59,
+      "season": "Winter 1988/89",
+      "studios": [
+        "Studio 88"
+      ],
+      "staff": [
+        {
+          "name": "Gou NAGAI",
+          "role": "Original Work"
+        },
+        {
+          "name": "Ichirou ITANO",
+          "role": "Direction"
+        },
+        {
+          "name": "Takuya WADA",
+          "role": "Character Design"
+        },
+        {
+          "name": "Utollo TESHIKAI",
+          "role": "Music"
+        }
+      ],
+      "adaptedFrom": "Manga"
+    },
+    "fetchedAt": "2026-12-26T06:05:08.060Z"
   },
   "1343": {
     "anisearchId": 1208,
@@ -223121,6 +223207,59 @@
     },
     "fetchedAt": "2026-10-07T06:56:25.766Z"
   },
+  "5924": {
+    "anisearchId": 457,
+    "descriptionDe": "Yonosuke wurde im 17. Jahrhundert als Sohn eines erfolgreichen Silberkaufmanns und einer hochrangigen Kurtisane geboren. Seine Unschuld hat er schon früh verloren und im Laufe seines Lebens hat er mit zahlreichen Frauen das Bett geteilt. Mit 34 hat er den Reichtum seines Vaters geerbt, nachdem dieser ihm kurz vor seinem Tod vergeben hat. Inzwischen ist Yonosuke 57 Jahre alt geworden.\n\nNachdem er mit einem reichen Kaufmann gewettet hat, dass er es schaffen wird, mit der berüchtigtsten Kurtisane von Edo, der schönen und gebildeten Komurasaki, zu schlafen, ist er doch etwas nervös. Denn er hat nicht weniger verwettet als seine Männlichkeit und die edle Dame ist bei weitem nicht leicht zu bekommen. Er muss es schaffen, sie am ersten Tag ins Bett zu bekommen, obwohl eigentlich bekannt ist, dass sie generell erst in der dritten Nacht mit ihren Freiern schläft … \n\nQuelle: www.anisearch.de/anime/457",
+    "streams": [],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Ihara Saikaku Koshoku Ichidai Otoko",
+          "titleNative": "井原西鶴 好色一代男",
+          "status": "Abgeschlossen",
+          "released": "18.01.1991"
+        },
+        {
+          "language": "Englisch",
+          "title": "The Sensualist",
+          "status": "Abgeschlossen",
+          "released": "1993",
+          "publisher": [
+            "Western Connection"
+          ]
+        },
+        {
+          "language": "Deutsch",
+          "title": "Lustgarten der Geisha",
+          "status": "Abgeschlossen",
+          "dubbed": true,
+          "released": "1992",
+          "publisher": [
+            "EAT Medien GmbH"
+          ]
+        },
+        {
+          "language": "Französisch",
+          "title": "Sensualist : L’Empereur des Sens",
+          "status": "Abgeschlossen",
+          "released": "1991"
+        }
+      ],
+      "format": "OVA",
+      "episodes": 1,
+      "runtimeMinutes": 54,
+      "season": "Winter 1990/91",
+      "studios": [
+        "Grouper Productions Ltd."
+      ],
+      "adaptedFrom": "Novel",
+      "synonyms": [
+        "Ihara Saikaku’s Life of an Amorous Man"
+      ]
+    },
+    "fetchedAt": "2026-12-26T06:02:57.483Z"
+  },
   "5925": {
     "anisearchId": 4006,
     "streams": [],
@@ -313578,32 +313717,44 @@
     "fetchedAt": "2026-10-07T09:56:52.782Z"
   },
   "12657": {
-    "anisearchId": 3134,
-    "descriptionDe": "Einige Bewohner des fernen Planeten Rilulu fallen mit ihrem Raumschiff auf die Erde herab. Schon bald merken sie, dass ihre Umgebung für sie sehr gefährlich ist, denn sie sind winzig, kleiner als eine menschliche Hand. Ihre größten Feinde sind die Katzen, vor denen sie sich in Acht nehmen müssen. Sie leben nun auf einer Insel inmitten eines großen Sees. Die kleine Memole freundet sich bald mit dem Menschenkind Mariel an, einem kranken Mädchen, das den ganzen Tag Klavier spielen muss. Durch die Nähe zu Memole verbessert sich Mariels Gesundheit und zusammen erleben sie viele spannende Abenteuer mit anderen Wichtelmännchen. \n\nQuelle: www.anisearch.de/anime/3134",
+    "anisearchId": 6682,
     "streams": [],
     "info": {
       "languages": [
         {
           "language": "Japanisch",
-          "title": "Tongari Boushi no Memole (1985)",
-          "titleNative": "Tongari Bōshi no Memole (1985)",
+          "title": "Tongari Boushi no Memole: Mariel no Housekibako",
+          "titleNative": "Tongari Bōshi no Memole: Mariel no Hōsekibako",
           "status": "Abgeschlossen",
-          "released": "16.03.1985"
+          "released": "21.07.1985"
+        },
+        {
+          "language": "Italienisch",
+          "title": "Memole dolce Memole: Il film",
+          "status": "Abgeschlossen",
+          "dubbed": true,
+          "released": "?"
         }
       ],
-      "format": "Film",
+      "format": "OVA",
       "episodes": 1,
-      "runtimeMinutes": 16,
-      "season": "Frühling 1985",
+      "runtimeMinutes": 75,
+      "season": "Sommer 1985",
       "studios": [
         "Toei Animation Co., Ltd."
       ],
+      "staff": [
+        {
+          "name": "Nozomi AOKI",
+          "role": "Music"
+        }
+      ],
       "adaptedFrom": "Originalwerk",
       "synonyms": [
-        "Tongari Boushi no Memoru (1985)"
+        "Memoru in the Pointed Hat: Marielle’s Jewelbox"
       ]
     },
-    "fetchedAt": "2026-10-07T09:56:59.592Z"
+    "fetchedAt": "2026-12-26T06:05:37.085Z"
   },
   "12663": {
     "anisearchId": 495,
@@ -327019,6 +327170,58 @@
       ]
     },
     "fetchedAt": "2026-12-02T06:04:52.138Z"
+  },
+  "14631": {
+    "anisearchId": 8063,
+    "streams": [],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Dangerous Jii-san Ja",
+          "titleNative": "Dangerous Jī-san Ja",
+          "status": "Abgeschlossen",
+          "released": "27.07.2012 - 22.11.2012"
+        }
+      ],
+      "format": "OVA",
+      "episodes": 17,
+      "runtimeMinutes": 4,
+      "season": "Sommer 2012",
+      "studios": [
+        "J.C.STAFF Co., Ltd."
+      ],
+      "staff": [
+        {
+          "name": "Kazutoshi SOYAMA",
+          "role": "Original Work"
+        },
+        {
+          "name": "Takashi WATANABE",
+          "role": "Direction"
+        },
+        {
+          "name": "Masahiro ANDOU",
+          "role": "Character Design"
+        },
+        {
+          "name": "Ken’ichi MAEYAMADA",
+          "role": "Music"
+        }
+      ],
+      "adaptedFrom": "Manga",
+      "websites": [
+        {
+          "name": "J.C.STAFF",
+          "url": "https://www.jcstaff.co.jp/sakuhin/nenpyo/2012/08_dangerous/dangerous.htm"
+        }
+      ],
+      "synonyms": [
+        "Dangerous Grandpa OVA",
+        "Grandpa Danger OVA"
+      ]
+    },
+    "fetchedAt": "2026-12-26T06:05:44.327Z"
   },
   "14645": {
     "anisearchId": 7923,
@@ -345629,6 +345832,71 @@
       ]
     },
     "fetchedAt": "2026-10-07T10:57:01.182Z"
+  },
+  "17157": {
+    "anisearchId": 8257,
+    "descriptionDe": "Tatsuhiko Kido ist nach Tokio gezogen, um dort eine Kunsthochschule zu besuchen und ein neues Leben zu starten. Als er jedoch in der ersten Nacht in seinem Studentenzimmer ein Loch in der Wand entdeckt, durch das er seine schamlose Nachbarin beobachten kann, die ihn fortan mit einem Foto, das ihn in einer verfänglichen Situation zeigt, erpresst, beginnt für ihn ein Spiel, welches sein Leben fortan verändern wird. \n\nQuelle: www.anisearch.de/anime/8257",
+    "streams": [],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Nozoki Ana",
+          "titleNative": "ノ・ゾ・キ・ア・ナ",
+          "status": "Abgeschlossen",
+          "released": "28.02.2013"
+        },
+        {
+          "language": "Deutsch",
+          "title": "Heimliche Blicke",
+          "status": "Abgeschlossen",
+          "dubbed": true,
+          "released": "12.05.2017",
+          "publisher": [
+            "Kazé (DE)"
+          ]
+        }
+      ],
+      "format": "OVA",
+      "episodes": 1,
+      "runtimeMinutes": 56,
+      "season": "Winter 2012/13",
+      "studios": [
+        "Studio Fantasia Co., Ltd."
+      ],
+      "staff": [
+        {
+          "name": "Wakou HONNA",
+          "role": "Original Work"
+        },
+        {
+          "name": "Katsuhiko NISHIJIMA",
+          "role": "Direction"
+        },
+        {
+          "name": "Masaaki SAKURAI",
+          "role": "Character Design"
+        },
+        {
+          "name": "Miyako MATSUOKA"
+        },
+        {
+          "name": "Taketeru SUNAMORI",
+          "role": "Music"
+        }
+      ],
+      "adaptedFrom": "Manga",
+      "websites": [
+        {
+          "name": "Nozokiana",
+          "url": "https://www.nozokiana.jp/"
+        }
+      ],
+      "synonyms": [
+        "A Peephole"
+      ]
+    },
+    "fetchedAt": "2026-12-26T06:03:04.749Z"
   },
   "17161": {
     "anisearchId": 8519,
@@ -523764,6 +524032,60 @@
     },
     "fetchedAt": "2026-10-08T09:18:19.705Z"
   },
+  "102426": {
+    "anisearchId": 12488,
+    "streams": [
+      {
+        "provider": "amazon-de",
+        "url": "https://www.amazon.de/dp/B0FM3RJCHQ?tag=anisearch.de-21"
+      }
+    ],
+    "info": {
+      "languages": [
+        {
+          "language": "Südkorea",
+          "title": "Joreopban",
+          "titleNative": "졸업반",
+          "status": "Abgeschlossen",
+          "released": "29.12.2016"
+        },
+        {
+          "language": "Englisch",
+          "title": "The Senior Class",
+          "status": "Abgeschlossen",
+          "released": "?"
+        },
+        {
+          "language": "Deutsch",
+          "title": "The Senior Class",
+          "status": "Abgeschlossen",
+          "dubbed": true,
+          "released": "05.05.2022",
+          "publisher": [
+            "Busch Media Group GmbH & Co. KG"
+          ]
+        }
+      ],
+      "format": "OVA",
+      "episodes": 1,
+      "runtimeMinutes": 82,
+      "season": "Winter 2016/17",
+      "studios": [
+        "Studio Dadashow"
+      ],
+      "adaptedFrom": "Originalwerk",
+      "websites": [
+        {
+          "name": "Buschmediagroup",
+          "url": "https://buschmediagroup.de/portfolio/the-senior-class/"
+        }
+      ],
+      "synonyms": [
+        "Joleobban"
+      ]
+    },
+    "fetchedAt": "2026-12-26T06:03:11.983Z"
+  },
   "102428": {
     "anisearchId": 10475,
     "descriptionDe": "Das Kiyomasa-Krankenhaus, hinter vorgehaltener Hand auch als »Sensenmann-Krankenhaus« bezeichnet, steckt in finanziellen Schwierigkeiten. Vor drei Jahren nahm sich der zuständige Arzt das Leben, nachdem ein Behandlungsfehler zum Tod eines Patienten geführt hatte. Nun, drei Jahre später, wurde der Chefarzt der Chirurgie von jemandem ermordet.\n\nHajime Kindaichi, der wegen übermäßiger Nahrungsaufnahme eingeliefert wurde, schwingt sich nun seinen Verdauungsproblemen zum Trotz auf, den Fall zu lösen. Ihm entgeht nicht das sonderbare Verhalten der Familie Kiyomasa, die das Krankenhaus betreibt, als am Tatort ein Glöckchen an einem roten Band entdeckt wird. In der Nacht ertönt im Krankenhaus der Klang ebenjenes Glöckchens und als Kindaichi dem Geräusch folgt, trifft er auf eine schwarz vermummte unheimliche Gestalt. Bald darauf fällt auch die Oberschwester dem Mörder zum Opfer und es stellt sich heraus, dass das rote Glöckchen in Verbindung zu jenem Patienten stehen soll, der drei Jahre zuvor aufgrund eines Behandlungsfehlers starb … \n\nQuelle: www.anisearch.de/anime/10475",
@@ -571677,6 +571999,99 @@
     },
     "fetchedAt": "2026-10-08T10:45:56.599Z"
   },
+  "109171": {
+    "anisearchId": 14374,
+    "descriptionDe": "Der Yakuza Yashiro hatte niemals wirklich Glück in seinem Leben. Seine Vergangenheit prägte ihn … Nun bekommt der masochistisch veranlagte Yashiro jedoch einen neuen Leibwächter: Chikara Doukemi. Dieser ist das komplette Gegenteil von Yashiro: unbeholfen, still – und impotent. Die Zeit nimmt ihren Lauf und Gefühle entwickeln sich. Kann das gut gehen, oder holt Yashiros Vergangenheit ihn ein? \n\nQuelle: www.anisearch.de/anime/14374",
+    "streams": [
+      {
+        "provider": "amazon-de",
+        "url": "https://www.amazon.de/gp/video/detail/amzn1.dv.gti.53f8a74c-8685-461c-9c96-33802f045466"
+      }
+    ],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Saezuru Tori wa Habatakanai: The Clouds Gather",
+          "titleNative": "囀る鳥は羽ばたかない The clouds gather",
+          "status": "Abgeschlossen",
+          "released": "15.02.2020"
+        },
+        {
+          "language": "Englisch",
+          "title": "Twittering Birds Never Fly: The Clouds Gather",
+          "status": "Abgeschlossen",
+          "released": "11.12.2020",
+          "publisher": [
+            "Sentai"
+          ]
+        },
+        {
+          "language": "Deutsch",
+          "title": "Twittering Birds Never Fly: The Clouds Gather",
+          "status": "Abgeschlossen",
+          "dubbed": true,
+          "released": "28.09.2021",
+          "publisher": [
+            "Kazé (DE)"
+          ]
+        },
+        {
+          "language": "Spanisch",
+          "title": "Pájaro que trina no vuela: Nubes que se funden",
+          "status": "Abgeschlossen",
+          "dubbed": true,
+          "released": "11.2022",
+          "publisher": [
+            "Jonu Media S.L."
+          ]
+        }
+      ],
+      "format": "Film",
+      "episodes": 1,
+      "runtimeMinutes": 86,
+      "season": "Winter 2019/20",
+      "studios": [
+        "GRIZZLY"
+      ],
+      "staff": [
+        {
+          "name": "Kou YONEDA",
+          "role": "Original Work"
+        },
+        {
+          "name": "Kaori MAKITA",
+          "role": "Direction"
+        },
+        {
+          "name": "Akiko KUMADA"
+        },
+        {
+          "name": "Takeshi KUWAHARA",
+          "role": "Character Design"
+        },
+        {
+          "name": "H ZETTRIO",
+          "role": "Music"
+        }
+      ],
+      "adaptedFrom": "Manga",
+      "websites": [
+        {
+          "name": "Twitter",
+          "url": "https://twitter.com/saezuru_anime"
+        },
+        {
+          "name": "Saezuru",
+          "url": "https://saezuru.com/"
+        }
+      ],
+      "synonyms": [
+        "The Roaring Birds Do Not Fly"
+      ]
+    },
+    "fetchedAt": "2026-12-26T06:03:19.244Z"
+  },
   "109189": {
     "anisearchId": 13787,
     "streams": [],
@@ -577005,6 +577420,110 @@
       "adaptedFrom": "Videospiel"
     },
     "fetchedAt": "2026-12-04T06:22:20.862Z"
+  },
+  "110270": {
+    "anisearchId": 14452,
+    "descriptionDe": "Auf der Welt leben Unzählige verschiedene Rassen, von frechen Feen bis hin zu triefenden Schleimen. Natürlich hat ein solcher Schmelztiegel von Kreaturen eine breite und verführerische Vielfalt an Bordellen. Bei so vielen Optionen ist es schwer zu entscheiden, mit welcher „Sukkubine“ eine sinnvolle, „zwischenmenschliche“ Erfahrung gemacht werden sollte.\n\nGlücklicherweise haben sich Stunk und Zel zusammengeschlossen, um die Öffentlichkeit aufzuklären. Diese Abenteurer haben es sich zur Aufgabe gemacht, ihre Erfahrungen mit den verschiedenen Mädchen zu bewerten, und sie in der örtlichen Taverne zu veröffentlichen, um so herauszufinden, welche Spezies am heißesten ist. Egal, ob es nun Elfen, Zyklopen oder ein sengend heißer Salamander ist … die beiden Abenteurer lassen keine Spezies aus!\n\nAuf dem Weg zur nächsten Stadt treffen Stunk und Zel auf den Engel Crimvael, der von einem Monster angegriffen wird. Die beiden eilen Crimvael natürlich zur Hilfe und retten ihn. Da sein Heiligenschein beim Kampf kaputtgegangen ist und er ohne Heiligenschein nicht ins Himmelreich zurück kann, bittet er Stunk und Zel, ob er eine Weile bei ihnen bleiben dürfte, bis sich sein Heiligenschein wieder regeneriert hat. Nicht ganz ohne Hintergedanken willigen sie ein und so begleitet Crimvael sie nun auf ihren „Abenteuern“. \n\nQuelle: www.anisearch.de/anime/14452",
+    "streams": [
+      {
+        "provider": "primevideo-channel-aniverse-de",
+        "url": "https://www.amazon.de/dp/B0B6MFG832?tag=anisearch.de-21"
+      },
+      {
+        "provider": "akibapass",
+        "url": "https://akibapasstv.vhx.tv/products/interspecies-reviewers-de-season-1"
+      },
+      {
+        "provider": "akibapass",
+        "url": "https://akibapassshop.de/Interspecies-Reviewers-Season-1-DIGITAL_2?ref=anisearch"
+      },
+      {
+        "provider": "adn-de",
+        "url": "https://animationdigitalnetwork.de/video/interspecies-reviewers"
+      }
+    ],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Ishuzoku Reviewers",
+          "titleNative": "異種族レビュアーズ",
+          "status": "Abgeschlossen",
+          "released": "04.01.2020 - 28.03.2020"
+        },
+        {
+          "language": "Englisch",
+          "title": "Interspecies Reviewers",
+          "status": "Abgeschlossen",
+          "released": "11.01.2020 - 28.03.2020",
+          "publisher": [
+            "FUNimation",
+            "Wakanim Nordic",
+            "Madman Entertainment",
+            "Critical Mass Video"
+          ]
+        },
+        {
+          "language": "Deutsch",
+          "title": "Interspecies Reviewers",
+          "status": "Abgeschlossen",
+          "dubbed": true,
+          "released": "11.01.2020 - 28.03.2020",
+          "publisher": [
+            "Wakanim DE",
+            "peppermint anime GmbH"
+          ]
+        },
+        {
+          "language": "Spanisch",
+          "title": "Críticos de Interespecies",
+          "status": "Abgeschlossen",
+          "dubbed": true,
+          "released": "2023",
+          "publisher": [
+            "Jonu Media S.L."
+          ]
+        },
+        {
+          "language": "Französisch",
+          "title": "Interspecies Reviewers",
+          "status": "Abgeschlossen",
+          "released": "11.01.2020 - 28.03.2020",
+          "publisher": [
+            "Wakanim SAS"
+          ]
+        }
+      ],
+      "format": "TV-Serie",
+      "episodes": 12,
+      "runtimeMinutes": 24,
+      "season": "Winter 2019/20",
+      "studios": [
+        "Passione Co., Ltd."
+      ],
+      "staff": [
+        {
+          "name": "Amahara",
+          "role": "Original Work"
+        },
+        {
+          "name": "Yuuki OGAWA",
+          "role": "Direction"
+        },
+        {
+          "name": "Makoto UNO",
+          "role": "Character Design"
+        }
+      ],
+      "adaptedFrom": "Manga",
+      "websites": [
+        {
+          "name": "Isyuzokui",
+          "url": "https://isyuzokui.com/"
+        }
+      ]
+    },
+    "fetchedAt": "2026-12-26T06:02:50.228Z"
   },
   "110276": {
     "anisearchId": 1173,
@@ -591912,6 +592431,83 @@
     },
     "fetchedAt": "2026-10-08T11:12:34.587Z"
   },
+  "113425": {
+    "anisearchId": 14794,
+    "descriptionDe": "Keyaru ist ein Held, der leider nur Heilmagie beherrscht. Da ein Heilmagier nicht allein kämpfen kann, wurde er von seinen Kameraden bisher nur brutal behandelt. Nachdem er, als er sein wahres Potential entdeckt, in der Vergangenheit wieder aufwacht, schwört er Rache und setzt sich das Ziel, den anderen Helden ihre gerechte Strafe zukommen zulassen.\n\nDabei sind ihm auch genau dieselben grausamen, blutigen Methoden recht, denen einst er selbst zum Opfer fiel. \n\nQuelle: www.anisearch.de/anime/14794",
+    "streams": [],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Kaifuku Jutsushi no Yarinaoshi",
+          "titleNative": "回復術士のやり直し",
+          "status": "Abgeschlossen",
+          "released": "13.01.2021 - 31.03.2021"
+        },
+        {
+          "language": "Englisch",
+          "title": "Redo of Healer",
+          "status": "Abgeschlossen",
+          "released": "13.01.2021 - 31.03.2021",
+          "publisher": [
+            "Sentai",
+            "Maiden Japan"
+          ]
+        },
+        {
+          "language": "Deutsch",
+          "title": "Redo of Healer",
+          "status": "Abgeschlossen",
+          "dubbed": true,
+          "released": "23.12.2021 - 13.05.2022",
+          "publisher": [
+            "AniMoon Publishing GmbH"
+          ]
+        },
+        {
+          "language": "Spanisch",
+          "title": "La Venganza del Sanador",
+          "status": "Abgeschlossen",
+          "dubbed": true,
+          "released": "09.11.2021",
+          "publisher": [
+            "Maiden Japan",
+            "Jonu Media S.L."
+          ]
+        }
+      ],
+      "format": "TV-Serie",
+      "episodes": 12,
+      "runtimeMinutes": 24,
+      "season": "Winter 2020/21",
+      "studios": [
+        "TNK Co., Ltd."
+      ],
+      "staff": [
+        {
+          "name": "Rui TSUKIYO",
+          "role": "Original Work"
+        },
+        {
+          "name": "Takuya ASAOKA",
+          "role": "Direction"
+        },
+        {
+          "name": "Junji GOTOU",
+          "role": "Character Design"
+        },
+        {
+          "name": "Kenji FUJISAWA",
+          "role": "Music"
+        }
+      ],
+      "adaptedFrom": "Light Novel",
+      "synonyms": [
+        "Kaiyari"
+      ]
+    },
+    "fetchedAt": "2026-12-26T06:03:26.505Z"
+  },
   "113428": {
     "anisearchId": 14795,
     "descriptionDe": "Auf dem Dach der Yubiwa-Privatakademie betrachtet die Mittelschülerin Mayumi Doujima eines Nachts die Sterne. Die Zweitklässlerin ist seit Langem auf der Suche nach einem Stern, den sie nur einmal vor zehn Jahren erblicken konnte. Aber keine Sorge, Hilfe ist unterwegs – und zwar in Form des inoffiziellen, ziemlich mysteriösen Detektivclubs der hübschen Jungs! Gerüchten zufolge löst der Club allerlei Probleme, die die Schüler an sie herantragen – und das alles nicht des Geldes wegen! Mayumi, die sich mit ihrem Problem an die fünf hübschen Jungs wendet, findet sich schon bald in deren aufregender Welt voller Gefahren und überwältigender Schönheit wieder. Zusammen mit den Jungs kommt sie ihrem Ziel, den Stern wiederzufinden, immer näher.Anmerkung:\n»Pretty Boy Detective Club« adaptiert eine Romanreihe aus der Feder von Ishin Nishio, die von 2015 bis 2019 in elf Teilen veröffentlicht wurde.",
@@ -603988,6 +604584,81 @@
       ]
     },
     "fetchedAt": "2026-10-08T11:29:42.784Z"
+  },
+  "115567": {
+    "anisearchId": 15399,
+    "descriptionDe": "Es gibt da einen Kämpfer, den der Yakuza-Boss unbedingt haben will: den »Mad Dog« Eishin Kuga. Obwohl Eishin Schulden bei ihm hat, lehnt dieser es strikt ab, für ihn zu arbeiten. Der Boss arrangiert es so, dass Eishin bei dem Arzt Kanji Kageyama bleibt. Kann das Eishin umstimmen? Und was meint Kanji dazu?Anmerkung:\n»Twittering Birds Never Fly: Don’t Stay Gold« wurde zusammen mit dem siebten Band von »Twittering Birds Never Fly« als OAD veröffentlicht.",
+    "streams": [],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Saezuru Tori wa Habatakanai: Don’t Stay Gold",
+          "titleNative": "囀る鳥は羽ばたかない Don’t stay gold",
+          "status": "Abgeschlossen",
+          "released": "01.03.2021"
+        },
+        {
+          "language": "Englisch",
+          "title": "Twittering Birds Never Fly: Don’t Stay Gold",
+          "status": "Abgeschlossen",
+          "released": "10.09.2021",
+          "publisher": [
+            "Sentai"
+          ]
+        },
+        {
+          "language": "Deutsch",
+          "title": "Twittering Birds Never Fly: Don’t Stay Gold",
+          "status": "Abgeschlossen",
+          "dubbed": true,
+          "released": "21.07.2022",
+          "publisher": [
+            "Kazé (DE)"
+          ]
+        },
+        {
+          "language": "Spanisch",
+          "title": "Pájaro que trina no vuela: Don’t Stay Gold",
+          "status": "Abgeschlossen",
+          "dubbed": true,
+          "released": "30.06.2025",
+          "publisher": [
+            "Jonu Media S.L."
+          ]
+        }
+      ],
+      "format": "OVA",
+      "episodes": 1,
+      "runtimeMinutes": 24,
+      "season": "Frühling 2021",
+      "studios": [
+        "GRIZZLY"
+      ],
+      "staff": [
+        {
+          "name": "Kou YONEDA",
+          "role": "Original Work"
+        },
+        {
+          "name": "Kaori MAKITA",
+          "role": "Direction"
+        },
+        {
+          "name": "Akiko KUMADA"
+        },
+        {
+          "name": "Takeshi KUWAHARA",
+          "role": "Character Design"
+        }
+      ],
+      "adaptedFrom": "Manga",
+      "synonyms": [
+        "The Roaring Birds Do Not Fly OVA",
+        "Twittering Birds Never Fly OVA"
+      ]
+    },
+    "fetchedAt": "2026-12-26T06:03:33.763Z"
   },
   "115651": {
     "anisearchId": 15152,
@@ -640799,7 +641470,7 @@
         "Code Geass: Dakkan no Z"
       ]
     },
-    "fetchedAt": "2026-11-25T06:41:36.265Z"
+    "fetchedAt": "2026-12-26T04:08:40.117Z"
   },
   "126831": {
     "anisearchId": 15779,
@@ -641827,6 +642498,116 @@
       ]
     },
     "fetchedAt": "2026-12-22T19:21:18.377Z"
+  },
+  "127090": {
+    "anisearchId": 15812,
+    "descriptionDe": "Da die Realität ihn nicht besonders interessiert, verbringt der Oberschüler Michio Kaga viel Zeit im Internet. Eines Tages landet er auf einer sonderbaren Website, auf der er anhand eines Punktesystems einen Charakter für eine Fantasywelt erstellt. Sobald er damit fertig ist, wird er prompt in eine andere Welt versetzt – und zwar als genau jener Charakter, den er sich gerade ausgedacht hat! Dieser starke Mann besitzt besondere Cheat-Fähigkeiten und beginnt, wunderschöne Frauen um sich zu scharen, mit denen er sich seinen ganz eigenen Fantasy-Harem zusammenstellt und auf Abenteuer auszieht. \n\nQuelle: www.anisearch.de/anime/15812",
+    "streams": [
+      {
+        "provider": "crunchyroll",
+        "url": "https://www.crunchyroll.com/harem-in-the-labyrinth-of-another-world/episode-1-encounter-852622?ssid=460759"
+      }
+    ],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Isekai Meikyuu de Harem o",
+          "titleNative": "Isekai Meikyū de Harem o",
+          "status": "Abgeschlossen",
+          "released": "06.07.2022 - 21.09.2022"
+        },
+        {
+          "language": "Englisch",
+          "title": "Harem in the Labyrinth of Another World",
+          "status": "Abgeschlossen",
+          "released": "06.07.2022 - 21.09.2022",
+          "publisher": [
+            "Crunchyroll"
+          ]
+        },
+        {
+          "language": "Deutsch",
+          "title": "Harem in the Labyrinth of Another World",
+          "status": "Abgeschlossen",
+          "dubbed": true,
+          "released": "06.07.2022 - 21.09.2022",
+          "publisher": [
+            "Crunchyroll",
+            "AniMoon Publishing GmbH"
+          ]
+        },
+        {
+          "language": "Spanisch",
+          "title": "Harem in the Labyrinth of Another World",
+          "status": "Abgeschlossen",
+          "released": "06.07.2022 - 21.09.2022",
+          "publisher": [
+            "Crunchyroll"
+          ]
+        },
+        {
+          "language": "Französisch",
+          "title": "Harem in the Labyrinth of Another World",
+          "status": "Abgeschlossen",
+          "released": "06.07.2022 - 21.09.2022",
+          "publisher": [
+            "Crunchyroll"
+          ]
+        },
+        {
+          "language": "Italienisch",
+          "title": "Harem in the Labyrinth of Another World",
+          "status": "Abgeschlossen",
+          "released": "06.07.2022 - 21.09.2022",
+          "publisher": [
+            "Crunchyroll"
+          ]
+        }
+      ],
+      "format": "TV-Serie",
+      "episodes": 12,
+      "runtimeMinutes": 24,
+      "season": "Sommer 2022",
+      "studios": [
+        "Passione Co., Ltd."
+      ],
+      "staff": [
+        {
+          "name": "Shachi SOGANO",
+          "role": "Original Work"
+        },
+        {
+          "name": "Naoyuki TATSUWA",
+          "role": "Direction"
+        },
+        {
+          "name": "Makoto UNO",
+          "role": "Character Design"
+        },
+        {
+          "name": "Tomoki KIKUYA",
+          "role": "Music"
+        }
+      ],
+      "adaptedFrom": "Light Novel",
+      "websites": [
+        {
+          "name": "Twitter",
+          "url": "https://twitter.com/isekaiharem_ani"
+        },
+        {
+          "name": "Isekai Harem",
+          "url": "https://isekai-harem.com/"
+        }
+      ],
+      "synonyms": [
+        "A Harem in the Fantasy World Dungeon",
+        "Slave Harem in the Labyrinth of the Other World",
+        "Isekai Meikyuu de Harem wo"
+      ]
+    },
+    "fetchedAt": "2026-12-26T06:03:41.019Z"
   },
   "127099": {
     "anisearchId": 14911,
@@ -650650,28 +651431,34 @@
     "fetchedAt": "2026-10-09T07:19:00.077Z"
   },
   "129770": {
-    "anisearchId": 16188,
+    "anisearchId": 21250,
     "streams": [],
     "info": {
       "languages": [
         {
           "language": "China",
-          "title": "Yun Zhong Ju San Zi: Ni Nü Po",
-          "titleNative": "云中居三子：溺女婆",
+          "title": "Yun Zhong Ju San Zi",
+          "titleNative": "云中居三子",
           "status": "Abgeschlossen",
-          "released": "08.11.2019"
+          "released": "17.01.2024 - 29.05.2024"
         }
       ],
-      "format": "Anderes",
-      "episodes": 1,
-      "runtimeMinutes": 11,
-      "season": "Herbst 2019",
+      "format": "Web",
+      "episodes": 26,
+      "runtimeMinutes": 14,
+      "season": "Winter 2023/24",
+      "adaptedFrom": "Andere",
+      "websites": [
+        {
+          "name": "Weibo",
+          "url": "https://weibo.com/n/%E4%BA%91%E4%B8%AD%E5%B1%85%E4%B8%89%E5%AD%90"
+        }
+      ],
       "synonyms": [
-        "Spirit of Drowning Girls",
-        "The Miracle House in the Clouds"
+        "The Mirage House in the Clouds (2024)"
       ]
     },
-    "fetchedAt": "2026-10-09T07:19:06.826Z"
+    "fetchedAt": "2026-12-26T06:05:51.732Z"
   },
   "129789": {
     "anisearchId": 15976,
@@ -711533,7 +712320,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T06:43:44.976Z"
+    "fetchedAt": "2026-12-26T04:10:52.592Z"
   },
   "148098": {
     "anisearchId": 17330,
@@ -718018,6 +718805,45 @@
     },
     "fetchedAt": "2026-10-06T07:22:54.917Z"
   },
+  "151632": {
+    "anisearchId": 19330,
+    "streams": [],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Isekai Meikyuu de Harem o Specials",
+          "titleNative": "Isekai Meikyū de Harem o Specials",
+          "status": "Abgeschlossen",
+          "released": "25.11.2022 - 23.12.2022"
+        },
+        {
+          "language": "Deutsch",
+          "title": "Harem in the Labyrinth of Another World (Mini Specials)",
+          "status": "Abgeschlossen",
+          "released": "21.03.2025 - 02.05.2025",
+          "publisher": [
+            "AniMoon Publishing GmbH"
+          ]
+        }
+      ],
+      "format": "Bonus",
+      "episodes": 2,
+      "runtimeMinutes": 5,
+      "season": "Herbst 2022",
+      "studios": [
+        "Passione Co., Ltd."
+      ],
+      "adaptedFrom": "Light Novel",
+      "synonyms": [
+        "A Harem in the Fantasy World Dungeon Specials",
+        "Harem in the Labyrinth of Another World Specials",
+        "Slave Harem in the Labyrinth of the Other World Specials",
+        "Isekai Meikyuu de Harem wo Specials"
+      ]
+    },
+    "fetchedAt": "2026-12-26T06:04:53.583Z"
+  },
   "151634": {
     "anisearchId": 18013,
     "streams": [],
@@ -718156,7 +718982,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T06:40:55.699Z"
+    "fetchedAt": "2026-12-26T04:08:05.473Z"
   },
   "151659": {
     "anisearchId": 17500,
@@ -724362,7 +725188,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T06:37:39.449Z"
+    "fetchedAt": "2026-12-26T04:04:57.935Z"
   },
   "154068": {
     "anisearchId": 17172,
@@ -728499,7 +729325,7 @@
         "Yakuza Goes Hausmann (2023)"
       ]
     },
-    "fetchedAt": "2026-11-25T06:34:43.217Z"
+    "fetchedAt": "2026-12-26T04:02:04.531Z"
   },
   "154983": {
     "anisearchId": 16924,
@@ -728679,7 +729505,7 @@
       ],
       "adaptedFrom": "Novel"
     },
-    "fetchedAt": "2026-11-25T06:35:03.746Z"
+    "fetchedAt": "2026-12-26T04:02:25.305Z"
   },
   "155011": {
     "anisearchId": 17749,
@@ -728855,7 +729681,7 @@
       ],
       "adaptedFrom": "Videospiel"
     },
-    "fetchedAt": "2026-11-25T06:34:56.995Z"
+    "fetchedAt": "2026-12-26T04:02:18.382Z"
   },
   "155068": {
     "anisearchId": 17744,
@@ -729175,7 +730001,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T06:35:10.509Z"
+    "fetchedAt": "2026-12-26T04:02:32.230Z"
   },
   "155158": {
     "anisearchId": 17757,
@@ -729301,7 +730127,7 @@
     "streams": [
       {
         "provider": "primevideo-channel-aniverse-de",
-        "url": "https://www.amazon.de/dp/B0C9FJN9TB?tag=anisearch.de-21"
+        "url": "https://www.amazon.de/dp/B0GHXTRS6B?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -729405,7 +730231,7 @@
         "The Devil Is a Part-Timer! (2023)"
       ]
     },
-    "fetchedAt": "2026-11-25T06:35:17.276Z"
+    "fetchedAt": "2026-12-26T04:02:39.163Z"
   },
   "155202": {
     "anisearchId": 17751,
@@ -732701,7 +733527,7 @@
         "The Eminence in Shadow: Em-Shade! Shorts"
       ]
     },
-    "fetchedAt": "2026-11-25T06:35:24.035Z"
+    "fetchedAt": "2026-12-26T04:02:46.083Z"
   },
   "156009": {
     "anisearchId": 12527,
@@ -736046,7 +736872,7 @@
         "That Time I Got Reincarnated as a Slime: Staffel 3"
       ]
     },
-    "fetchedAt": "2026-11-25T06:35:37.558Z"
+    "fetchedAt": "2026-12-26T04:02:59.940Z"
   },
   "156841": {
     "anisearchId": 17453,
@@ -736149,10 +736975,11 @@
         "めいたんていコナン くろがねのサブマリン",
         "名探偵コナン 黒鉄のサブマリン",
         "Detective Conan Movie 26",
-        "Detective Conan: Black Iron Submarine"
+        "Detective Conan: Black Iron Submarine",
+        "Detektiv Conan Film 26"
       ]
     },
-    "fetchedAt": "2026-11-25T06:35:30.785Z"
+    "fetchedAt": "2026-12-26T04:02:53.020Z"
   },
   "156854": {
     "anisearchId": 17820,
@@ -737372,7 +738199,7 @@
         "My Dreamy Realist"
       ]
     },
-    "fetchedAt": "2026-11-25T06:35:57.834Z"
+    "fetchedAt": "2026-12-26T04:03:13.832Z"
   },
   "157399": {
     "anisearchId": 17860,
@@ -738260,7 +739087,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T06:36:04.585Z"
+    "fetchedAt": "2026-12-26T04:03:20.718Z"
   },
   "157965": {
     "anisearchId": 17927,
@@ -738710,6 +739537,10 @@
           "url": "https://gkids.com/films/the-colors-within/"
         },
         {
+          "name": "Kismetmovies",
+          "url": "https://www.kismetmovies.com/releases/the-colours-within"
+        },
+        {
           "name": "Selecta Vision",
           "url": "https://www.selecta-vision.com/catalogos/the-colors-within/"
         }
@@ -738719,7 +739550,7 @@
         "The Colours Within"
       ]
     },
-    "fetchedAt": "2026-11-25T06:36:11.347Z"
+    "fetchedAt": "2026-12-26T04:03:27.651Z"
   },
   "158287": {
     "anisearchId": 18574,
@@ -738930,10 +739761,11 @@
         "Ranger Reject",
         "Rangers’ Great Elimination",
         "Sentai’s Great Elimination",
-        "The Great Elimination of Rangers"
+        "The Great Elimination of Rangers",
+        "The Great Elimination of Sentai"
       ]
     },
-    "fetchedAt": "2026-11-25T06:36:18.111Z"
+    "fetchedAt": "2026-12-26T04:03:34.549Z"
   },
   "158480": {
     "anisearchId": 18095,
@@ -739168,7 +740000,7 @@
         "Oemo Jisang Juui"
       ]
     },
-    "fetchedAt": "2026-11-25T06:34:50.241Z"
+    "fetchedAt": "2026-12-26T04:02:11.467Z"
   },
   "158541": {
     "anisearchId": 15843,
@@ -740258,7 +741090,7 @@
         "Pokémon: Harukanaru Aoi Sora"
       ]
     },
-    "fetchedAt": "2026-11-25T06:36:24.860Z"
+    "fetchedAt": "2026-12-26T04:03:41.467Z"
   },
   "158870": {
     "anisearchId": 17946,
@@ -740742,7 +741574,7 @@
         "Mission of Yozakura Family"
       ]
     },
-    "fetchedAt": "2026-11-26T06:01:20.130Z"
+    "fetchedAt": "2026-12-26T06:04:46.343Z"
   },
   "158908": {
     "anisearchId": 18605,
@@ -742214,7 +743046,7 @@
         "Bleach: Thousand-Year Blood War Part 2"
       ]
     },
-    "fetchedAt": "2026-11-25T06:36:31.621Z"
+    "fetchedAt": "2026-12-26T04:03:48.372Z"
   },
   "159416": {
     "anisearchId": 1294,
@@ -743918,7 +744750,7 @@
         "Dark Fantasy: Hell’s Requiem Arc"
       ]
     },
-    "fetchedAt": "2026-11-25T06:36:38.373Z"
+    "fetchedAt": "2026-12-26T04:03:55.307Z"
   },
   "159981": {
     "anisearchId": 18216,
@@ -745615,7 +746447,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T06:35:51.073Z"
+    "fetchedAt": "2026-12-26T04:03:06.866Z"
   },
   "160836": {
     "anisearchId": 18202,
@@ -746338,7 +747170,7 @@
       ],
       "adaptedFrom": "Videospiel"
     },
-    "fetchedAt": "2026-11-25T06:36:45.124Z"
+    "fetchedAt": "2026-12-26T04:04:02.205Z"
   },
   "161474": {
     "anisearchId": 18205,
@@ -746451,7 +747283,7 @@
         "Seishun Buta Yarou wa Ransel Girl no Yume wo Minai"
       ]
     },
-    "fetchedAt": "2026-11-25T06:38:53.780Z"
+    "fetchedAt": "2026-12-26T04:06:07.249Z"
   },
   "161476": {
     "anisearchId": 18214,
@@ -746560,7 +747392,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T06:36:51.883Z"
+    "fetchedAt": "2026-12-26T04:04:09.167Z"
   },
   "161505": {
     "anisearchId": 18208,
@@ -746943,7 +747775,7 @@
         "That Time I Got Reincarnated as a Slime: Coleus’s Dream"
       ]
     },
-    "fetchedAt": "2026-11-25T06:36:58.638Z"
+    "fetchedAt": "2026-12-26T04:04:16.326Z"
   },
   "161923": {
     "anisearchId": 18595,
@@ -747153,7 +747985,7 @@
         "The Eminence in Shadow: Staffel 2"
       ]
     },
-    "fetchedAt": "2026-11-25T06:37:05.409Z"
+    "fetchedAt": "2026-12-26T04:04:23.279Z"
   },
   "161992": {
     "anisearchId": 18248,
@@ -747584,7 +748416,7 @@
       ],
       "adaptedFrom": "Videospiel"
     },
-    "fetchedAt": "2026-11-25T06:37:12.164Z"
+    "fetchedAt": "2026-12-26T04:04:30.213Z"
   },
   "162209": {
     "anisearchId": 18253,
@@ -747921,7 +748753,7 @@
         "To Your Eternity 3rd Season"
       ]
     },
-    "fetchedAt": "2026-11-25T06:37:25.672Z"
+    "fetchedAt": "2026-12-26T04:04:44.064Z"
   },
   "162670": {
     "anisearchId": 18456,
@@ -748052,7 +748884,7 @@
         "Dr. Stone: Staffel 3 (Teil 2)"
       ]
     },
-    "fetchedAt": "2026-11-25T06:39:20.808Z"
+    "fetchedAt": "2026-12-26T04:06:35.017Z"
   },
   "162682": {
     "anisearchId": 18265,
@@ -748846,7 +749678,7 @@
         "Looking Up to Magical Girls"
       ]
     },
-    "fetchedAt": "2026-11-25T06:37:32.445Z"
+    "fetchedAt": "2026-12-26T04:04:51.012Z"
   },
   "162785": {
     "anisearchId": 18274,
@@ -750034,7 +750866,7 @@
         "Totto-chan. So wunderbar kann Schule sein."
       ]
     },
-    "fetchedAt": "2026-11-25T06:37:52.976Z"
+    "fetchedAt": "2026-12-26T04:05:04.869Z"
   },
   "162921": {
     "anisearchId": 18591,
@@ -750549,7 +751381,7 @@
         "Given Movie 2: Hiiragi Mix"
       ]
     },
-    "fetchedAt": "2026-11-25T06:37:59.727Z"
+    "fetchedAt": "2026-12-26T04:05:11.777Z"
   },
   "162989": {
     "anisearchId": 18288,
@@ -750618,7 +751450,7 @@
         "Mask Danshi wa Koishitakunai no ni"
       ]
     },
-    "fetchedAt": "2026-11-25T06:38:06.486Z"
+    "fetchedAt": "2026-12-26T04:05:18.699Z"
   },
   "162993": {
     "anisearchId": 18435,
@@ -750780,7 +751612,7 @@
         "Captain Tsubasa: Jr. Youth Arc"
       ]
     },
-    "fetchedAt": "2026-11-25T06:38:13.236Z"
+    "fetchedAt": "2026-12-26T04:05:25.603Z"
   },
   "163072": {
     "anisearchId": 18486,
@@ -751381,7 +752213,7 @@
         "Hori-san to Miyamura-kun: Piece"
       ]
     },
-    "fetchedAt": "2026-11-25T06:38:33.496Z"
+    "fetchedAt": "2026-12-26T04:05:46.396Z"
   },
   "163133": {
     "anisearchId": 18310,
@@ -751909,7 +752741,7 @@
       ],
       "adaptedFrom": "Manga"
     },
-    "fetchedAt": "2026-11-25T06:38:19.991Z"
+    "fetchedAt": "2026-12-26T04:05:32.542Z"
   },
   "163138": {
     "anisearchId": 18308,
@@ -752008,7 +752840,7 @@
       ],
       "adaptedFrom": "Light Novel"
     },
-    "fetchedAt": "2026-11-25T06:38:26.735Z"
+    "fetchedAt": "2026-12-26T04:05:39.456Z"
   },
   "163139": {
     "anisearchId": 18294,
@@ -752720,7 +753552,7 @@
         "Blue Lock: Season 2"
       ]
     },
-    "fetchedAt": "2026-11-25T06:38:40.259Z"
+    "fetchedAt": "2026-12-26T04:05:53.364Z"
   },
   "163147": {
     "anisearchId": 18316,
@@ -752837,7 +753669,7 @@
         "Bluelock Movie: Episode Nagi"
       ]
     },
-    "fetchedAt": "2026-11-25T06:38:47.020Z"
+    "fetchedAt": "2026-12-26T04:06:00.275Z"
   },
   "163151": {
     "anisearchId": 18317,
@@ -753785,7 +754617,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T06:39:00.542Z"
+    "fetchedAt": "2026-12-26T04:06:14.174Z"
   },
   "163363": {
     "anisearchId": 18494,
@@ -754120,7 +754952,7 @@
         "Spy Classroom 2nd Season"
       ]
     },
-    "fetchedAt": "2026-11-25T06:39:07.296Z"
+    "fetchedAt": "2026-12-26T04:06:21.138Z"
   },
   "163571": {
     "anisearchId": 18339,
@@ -754446,7 +755278,7 @@
         "Toemalog"
       ]
     },
-    "fetchedAt": "2026-11-25T06:46:47.761Z"
+    "fetchedAt": "2026-12-26T04:13:46.484Z"
   },
   "163786": {
     "anisearchId": 15350,
@@ -755448,7 +756280,7 @@
         "Welcome to the Komada Distillery"
       ]
     },
-    "fetchedAt": "2026-11-25T06:39:14.044Z"
+    "fetchedAt": "2026-12-26T04:06:28.052Z"
   },
   "164299": {
     "anisearchId": 18365,
@@ -758676,7 +759508,7 @@
         "Fly Me to the Moon: High School Days"
       ]
     },
-    "fetchedAt": "2026-11-25T06:39:27.567Z"
+    "fetchedAt": "2026-12-26T04:06:41.940Z"
   },
   "166215": {
     "anisearchId": 18504,
@@ -760863,7 +761695,7 @@
         "Golden Kamuy Season 5"
       ]
     },
-    "fetchedAt": "2026-11-25T06:39:34.323Z"
+    "fetchedAt": "2026-12-26T04:06:48.904Z"
   },
   "166522": {
     "anisearchId": 18502,
@@ -761088,7 +761920,7 @@
         "Kizuna no Allele Season 2"
       ]
     },
-    "fetchedAt": "2026-11-25T06:39:41.076Z"
+    "fetchedAt": "2026-12-26T04:06:55.817Z"
   },
   "166527": {
     "anisearchId": 18492,
@@ -761160,8 +761992,8 @@
     "descriptionDe": "Nach den Dreharbeiten zu »Heute süß« und der Teilnahme an der Reality-Dating-Show »Zeit für wahre Liebe« gibt es für Aqua keine Verschnaufpause, denn sein nächstes Projekt steht bereits an: das 2,5D-Theaterstück zum Hitmanga »Tokyo Blade« der Theatergruppe Lalalay. Doch er hat einen Hintergedanken: Seine verstorbene Mutter Ai könnte in der Gruppe ihren Liebhaber getroffen haben und der Regisseur des Stücks, Toshirou Kindaichi, weiß vielleicht mehr. Doch ganz so einfach ist die Sache nicht …\n\nAuch Akane und Kana haben es bei den Proben zu »Tokyo Blade« nicht immer leicht, denn zwischen ihnen entbrennt ein hitziger Kampf zweier Genies, den am Ende nur eine von ihnen gewinnen kann. Trotz Akanes Fähigkeit, das Innerste eines Charakters perfekt darzustellen, fehlt es dem Original an Charakterfülle. Daher hat Kana derzeit die Nase vorn, was nicht zuletzt an ihrer Fähigkeit liegt, sich auf ihre Spielpartner einzustellen, zumal es sich bei ihrem derzeitigen Spielpartner um den Stardarsteller von Lalalay handelt. Die Mangaka des Originalwerks macht es den jungen Schauspielern nicht unbedingt einfacher, als sie nach fünf Probetagen noch einmal das ganze Drehbuch umändern will …\n\nRuby, Kana und Memcho versuchen außerdem, gemeinsam ihre Karriere als Idols weiter aufzubauen. Doch auch ihr Weg ist nicht unbedingt einfach. Werden sie alles schaffen und ihre Ziele erreichen? Oder sind ihre Karrieren im Showbusiness bereits in jungen Jahren zum Scheitern verurteilt? \n\nQuelle: www.anisearch.de/anime/18488",
     "streams": [
       {
-        "provider": "amazon-de",
-        "url": "https://www.amazon.de/dp/B0D8FH5NC6?tag=anisearch.de-21"
+        "provider": "primevideo-channel-aniverse-de",
+        "url": "https://www.amazon.de/dp/B0D17H4PK4?tag=anisearch.de-21"
       },
       {
         "provider": "crunchyroll",
@@ -761279,7 +762111,7 @@
         "Oshi no Ko: Mein Star - Staffel 2"
       ]
     },
-    "fetchedAt": "2026-11-25T06:39:47.845Z"
+    "fetchedAt": "2026-12-26T04:07:02.806Z"
   },
   "166588": {
     "anisearchId": 21178,
@@ -762131,7 +762963,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T06:39:54.599Z"
+    "fetchedAt": "2026-12-26T04:07:10.014Z"
   },
   "166710": {
     "anisearchId": 18512,
@@ -762241,7 +763073,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T06:40:01.351Z"
+    "fetchedAt": "2026-12-26T04:07:16.963Z"
   },
   "166715": {
     "anisearchId": 18516,
@@ -762804,7 +763636,7 @@
         "Mushoku Tensei: Jobless Reincarnation - Staffel 2 Teil 2"
       ]
     },
-    "fetchedAt": "2026-11-25T06:40:08.128Z"
+    "fetchedAt": "2026-12-26T04:07:23.903Z"
   },
   "166896": {
     "anisearchId": 18527,
@@ -763392,7 +764224,7 @@
         "SAO Alternative: GGO 2"
       ]
     },
-    "fetchedAt": "2026-11-25T06:40:21.640Z"
+    "fetchedAt": "2026-12-26T04:07:37.761Z"
   },
   "167142": {
     "anisearchId": 18545,
@@ -764319,7 +765151,7 @@
         "2023 Pokémon World Championships CM"
       ]
     },
-    "fetchedAt": "2026-11-25T06:40:35.458Z"
+    "fetchedAt": "2026-12-26T04:07:44.687Z"
   },
   "167419": {
     "anisearchId": 18564,
@@ -764656,7 +765488,7 @@
         "Meine ganz besondere Hochzeit OVA"
       ]
     },
-    "fetchedAt": "2026-11-25T06:40:14.873Z"
+    "fetchedAt": "2026-12-26T04:07:30.834Z"
   },
   "167742": {
     "anisearchId": 18578,
@@ -765408,7 +766240,7 @@
         "My Hero Academia: You Are Next"
       ]
     },
-    "fetchedAt": "2026-11-25T06:40:42.204Z"
+    "fetchedAt": "2026-12-26T04:07:51.600Z"
   },
   "168081": {
     "anisearchId": 21578,
@@ -765617,7 +766449,7 @@
         "ポケットモンスター スカーレット・バイオレット 放課後のブレス"
       ]
     },
-    "fetchedAt": "2026-11-25T06:40:48.954Z"
+    "fetchedAt": "2026-12-26T04:07:58.535Z"
   },
   "168097": {
     "anisearchId": 21654,
@@ -766567,7 +767399,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T06:41:02.468Z"
+    "fetchedAt": "2026-12-26T04:08:12.396Z"
   },
   "168374": {
     "anisearchId": 18629,
@@ -766686,7 +767518,7 @@
         "Moto Tekikoku de Jiyuu Kimama na Hanayome Seikatsu wo Mankitsu Suru"
       ]
     },
-    "fetchedAt": "2026-11-25T06:41:09.232Z"
+    "fetchedAt": "2026-12-26T04:08:19.354Z"
   },
   "168500": {
     "anisearchId": 18641,
@@ -769967,7 +770799,7 @@
         "Meine ganz besondere Hochzeit Staffel 2"
       ]
     },
-    "fetchedAt": "2026-11-25T06:41:16.000Z"
+    "fetchedAt": "2026-12-26T04:08:26.283Z"
   },
   "169442": {
     "anisearchId": 18707,
@@ -771050,7 +771882,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T06:41:22.748Z"
+    "fetchedAt": "2026-12-26T04:08:33.211Z"
   },
   "169698": {
     "anisearchId": 18722,
@@ -772010,7 +772842,7 @@
         "Bakugan: Battle Planet Season 5"
       ]
     },
-    "fetchedAt": "2026-11-25T06:37:18.911Z"
+    "fetchedAt": "2026-12-26T04:04:37.136Z"
   },
   "169911": {
     "anisearchId": 18420,
@@ -772412,7 +773244,7 @@
         "Time Patrol Bon"
       ]
     },
-    "fetchedAt": "2026-11-25T06:41:43.018Z"
+    "fetchedAt": "2026-12-26T04:08:47.053Z"
   },
   "169931": {
     "anisearchId": 18740,
@@ -772516,7 +773348,7 @@
         "Voll kein Typ"
       ]
     },
-    "fetchedAt": "2026-11-25T06:41:49.784Z"
+    "fetchedAt": "2026-12-26T04:08:54.003Z"
   },
   "169932": {
     "anisearchId": 18997,
@@ -774073,7 +774905,7 @@
         "The Dangers in My Heart: Twi-Yaba"
       ]
     },
-    "fetchedAt": "2026-11-25T06:41:56.541Z"
+    "fetchedAt": "2026-12-26T04:09:00.938Z"
   },
   "170426": {
     "anisearchId": 3279,
@@ -774678,6 +775510,7 @@
   },
   "170535": {
     "anisearchId": 18933,
+    "descriptionDe": "Als eines Morgens Tims Pudding aus dem Kühlschrank verschwindet, macht sich Meisterdetektiv Pikachu auf die Suche nach dem Übeltäter. \n\nQuelle: www.anisearch.de/anime/18933",
     "streams": [
       {
         "provider": "youtube",
@@ -774688,7 +775521,7 @@
       "languages": [
         {
           "language": "Japanisch",
-          "title": "Meitantei Pikachu: Kareinaru Morning Routine",
+          "title": "Meitantei Pikachu: Karei naru Morning Routine",
           "titleNative": "名探偵ピカチュウ ～華麗なるモーニングルーティン～",
           "status": "Abgeschlossen",
           "released": "25.10.2023"
@@ -774756,7 +775589,7 @@
         "Detective Pikachu: Splendid Morning Routine"
       ]
     },
-    "fetchedAt": "2026-11-25T06:42:03.294Z"
+    "fetchedAt": "2026-12-26T04:09:07.889Z"
   },
   "170577": {
     "anisearchId": 18809,
@@ -775760,7 +776593,7 @@
         "Dungeon ni Deai wo Motomeru no wa Machigatte Iru darou ka: Familia Myth V - Houjou no Megami-hen"
       ]
     },
-    "fetchedAt": "2026-11-25T06:42:10.056Z"
+    "fetchedAt": "2026-12-26T04:09:14.851Z"
   },
   "170816": {
     "anisearchId": 18846,
@@ -776062,7 +776895,7 @@
         "Narenare"
       ]
     },
-    "fetchedAt": "2026-11-25T06:42:16.812Z"
+    "fetchedAt": "2026-12-26T04:09:21.801Z"
   },
   "170892": {
     "anisearchId": 17962,
@@ -776803,7 +777636,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T06:42:30.338Z"
+    "fetchedAt": "2026-12-26T04:09:35.731Z"
   },
   "170953": {
     "anisearchId": 18905,
@@ -777389,7 +778222,7 @@
         "Magilumiere magische Mädchen Inc."
       ]
     },
-    "fetchedAt": "2026-11-25T06:42:37.099Z"
+    "fetchedAt": "2026-12-26T04:09:42.687Z"
   },
   "171026": {
     "anisearchId": 19008,
@@ -778393,7 +779226,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T06:42:43.854Z"
+    "fetchedAt": "2026-12-26T04:09:49.649Z"
   },
   "171144": {
     "anisearchId": 18922,
@@ -781406,7 +782239,7 @@
         "The Old Man Reincarnated as a Villainess"
       ]
     },
-    "fetchedAt": "2026-11-25T06:42:57.386Z"
+    "fetchedAt": "2026-12-26T04:10:03.840Z"
   },
   "172463": {
     "anisearchId": 18987,
@@ -781534,10 +782367,11 @@
         "Jujutsu Kaisen 3rd Season",
         "Jujutsu Kaisen Season 3",
         "Jujutsu Kaisen: Culling Game Arc",
-        "Jujutsu Kaisen: Death Trip"
+        "Jujutsu Kaisen: Death Trip",
+        "Sorcery Fight: Culling Game"
       ]
     },
-    "fetchedAt": "2026-11-25T06:42:50.622Z"
+    "fetchedAt": "2026-12-26T04:09:56.625Z"
   },
   "172842": {
     "anisearchId": 18834,
@@ -782833,7 +783667,7 @@
         "Die Pommes-Elfe"
       ]
     },
-    "fetchedAt": "2026-11-25T06:43:04.144Z"
+    "fetchedAt": "2026-12-26T04:10:10.816Z"
   },
   "173441": {
     "anisearchId": 15870,
@@ -783846,7 +784680,8 @@
       "runtimeMinutes": 68,
       "season": "Sommer 2024",
       "studios": [
-        "100studio"
+        "100studio",
+        "Hurray!"
       ],
       "adaptedFrom": "Originalwerk",
       "websites": [
@@ -783863,7 +784698,7 @@
         "Suufunkan no Yell wo"
       ]
     },
-    "fetchedAt": "2026-11-25T06:43:10.900Z"
+    "fetchedAt": "2026-12-26T04:10:17.774Z"
   },
   "173956": {
     "anisearchId": 17048,
@@ -784366,7 +785201,7 @@
         "Nukige Mitai na Shima ni Sunderu Watashi wa Dou Surya Ii desu ka? (抜きゲーみたいな島に住んでる貧乳はどうすりゃいいですか？)"
       ]
     },
-    "fetchedAt": "2026-12-25T16:42:25.944Z"
+    "fetchedAt": "2026-12-26T06:04:10.049Z"
   },
   "174390": {
     "anisearchId": 19453,
@@ -785529,7 +786364,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T06:43:17.928Z"
+    "fetchedAt": "2026-12-26T04:10:24.735Z"
   },
   "174802": {
     "anisearchId": 19098,
@@ -786237,7 +787072,7 @@
       ],
       "adaptedFrom": "Videospiel"
     },
-    "fetchedAt": "2026-11-25T06:44:45.794Z"
+    "fetchedAt": "2026-12-26T04:11:55.130Z"
   },
   "175120": {
     "anisearchId": 19095,
@@ -786729,7 +787564,7 @@
         "Evil Blade"
       ]
     },
-    "fetchedAt": "2026-11-25T06:43:24.695Z"
+    "fetchedAt": "2026-12-26T04:10:31.701Z"
   },
   "175199": {
     "anisearchId": 19101,
@@ -786837,7 +787672,7 @@
         "Given: To the Sea"
       ]
     },
-    "fetchedAt": "2026-11-25T06:43:31.445Z"
+    "fetchedAt": "2026-12-26T04:10:38.657Z"
   },
   "175237": {
     "anisearchId": 21645,
@@ -787660,7 +788495,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T06:42:23.571Z"
+    "fetchedAt": "2026-12-26T04:09:28.756Z"
   },
   "175645": {
     "anisearchId": 21038,
@@ -788367,7 +789202,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T06:43:38.216Z"
+    "fetchedAt": "2026-12-26T04:10:45.631Z"
   },
   "176053": {
     "anisearchId": 19124,
@@ -788639,7 +789474,8 @@
           "released": "28.12.2024 - 15.03.2025",
           "publisher": [
             "Sentai",
-            "Muse Communication Co.,Ltd."
+            "Muse Communication Co.,Ltd.",
+            "MVM Entertainment Ltd."
           ]
         },
         {
@@ -788708,7 +789544,7 @@
         "I Live as an Elf Girl’s Pet"
       ]
     },
-    "fetchedAt": "2026-11-25T06:43:51.735Z"
+    "fetchedAt": "2026-12-26T04:10:59.537Z"
   },
   "176191": {
     "anisearchId": 19148,
@@ -788917,7 +789753,7 @@
         "Give It All"
       ]
     },
-    "fetchedAt": "2026-11-25T06:43:58.487Z"
+    "fetchedAt": "2026-12-26T04:11:06.533Z"
   },
   "176246": {
     "anisearchId": 19128,
@@ -789428,7 +790264,7 @@
       ],
       "adaptedFrom": "Originalwerk"
     },
-    "fetchedAt": "2026-11-25T06:44:05.246Z"
+    "fetchedAt": "2026-12-26T04:11:13.462Z"
   },
   "176292": {
     "anisearchId": 19154,
@@ -789521,7 +790357,7 @@
         "The Seven Deadly Sins: Four Knights of the Apocalypse (2024)"
       ]
     },
-    "fetchedAt": "2026-11-25T06:44:12.008Z"
+    "fetchedAt": "2026-12-26T04:11:20.420Z"
   },
   "176298": {
     "anisearchId": 19133,
@@ -792226,7 +793062,7 @@
       ],
       "adaptedFrom": "Novel"
     },
-    "fetchedAt": "2026-11-25T06:44:18.765Z"
+    "fetchedAt": "2026-12-26T04:11:27.355Z"
   },
   "177120": {
     "anisearchId": 19234,
@@ -793017,7 +793853,7 @@
         "The Quintessential Quintuplets: Specials 2"
       ]
     },
-    "fetchedAt": "2026-11-25T06:44:25.516Z"
+    "fetchedAt": "2026-12-26T04:11:34.291Z"
   },
   "177216": {
     "anisearchId": 8714,
@@ -794518,7 +795354,7 @@
         "Makina-san’s a Love Bot?!"
       ]
     },
-    "fetchedAt": "2026-11-25T06:44:32.279Z"
+    "fetchedAt": "2026-12-26T04:11:41.227Z"
   },
   "177512": {
     "anisearchId": 19218,
@@ -795948,7 +796784,7 @@
         "El verano en que Hikaru murió"
       ]
     },
-    "fetchedAt": "2026-11-25T06:44:39.041Z"
+    "fetchedAt": "2026-12-26T04:11:48.186Z"
   },
   "177697": {
     "anisearchId": 19270,
@@ -796686,7 +797522,7 @@
       ],
       "adaptedFrom": "Live-Action"
     },
-    "fetchedAt": "2026-11-25T06:45:39.895Z"
+    "fetchedAt": "2026-12-26T04:12:43.743Z"
   },
   "177879": {
     "anisearchId": 19332,
@@ -796932,7 +797768,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T06:44:52.557Z"
+    "fetchedAt": "2026-12-26T04:12:02.072Z"
   },
   "177922": {
     "anisearchId": 19333,
@@ -799136,7 +799972,7 @@
         "Ranma 1/2 (Completely New Anime)"
       ]
     },
-    "fetchedAt": "2026-11-25T06:45:06.104Z"
+    "fetchedAt": "2026-12-26T04:12:09.020Z"
   },
   "178548": {
     "anisearchId": 19380,
@@ -799758,7 +800594,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T06:45:12.849Z"
+    "fetchedAt": "2026-12-26T04:12:15.960Z"
   },
   "178729": {
     "anisearchId": 19428,
@@ -800356,10 +801192,12 @@
         "Go! Go! Loser Ranger! 2nd Season",
         "Ranger Reject 2",
         "Rangers’ Great Elimination Second Season",
-        "Sentai’s Great Elimination 2"
+        "Sentai’s Great Elimination 2",
+        "The Great Elimination of Rangers 2",
+        "The Great Elimination of Sentai 2"
       ]
     },
-    "fetchedAt": "2026-11-25T06:45:19.615Z"
+    "fetchedAt": "2026-12-26T04:12:22.911Z"
   },
   "178782": {
     "anisearchId": 19455,
@@ -801404,7 +802242,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T06:45:26.377Z"
+    "fetchedAt": "2026-12-26T04:12:29.837Z"
   },
   "179068": {
     "anisearchId": 19464,
@@ -801591,7 +802429,7 @@
         "Plus-Sized Elf Specials"
       ]
     },
-    "fetchedAt": "2026-11-25T06:46:13.959Z"
+    "fetchedAt": "2026-12-26T04:13:11.801Z"
   },
   "179207": {
     "anisearchId": 19822,
@@ -802040,7 +802878,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T06:45:33.138Z"
+    "fetchedAt": "2026-12-26T04:12:36.791Z"
   },
   "179344": {
     "anisearchId": 19471,
@@ -803831,7 +804669,7 @@
         "Mononoke the Movie: The Ashes of Rage"
       ]
     },
-    "fetchedAt": "2026-11-25T06:45:46.649Z"
+    "fetchedAt": "2026-12-26T04:12:50.697Z"
   },
   "179870": {
     "anisearchId": 16909,
@@ -804935,7 +805773,7 @@
         "aber meine Schülerinnen lassen mich nicht in Frieden!"
       ]
     },
-    "fetchedAt": "2026-11-25T06:46:00.177Z"
+    "fetchedAt": "2026-12-26T04:12:57.896Z"
   },
   "179965": {
     "anisearchId": 19490,
@@ -809325,7 +810163,7 @@
         "KonoSuba: God’s Blessing on This Wonderful World! 3 OVA"
       ]
     },
-    "fetchedAt": "2026-11-25T06:46:20.711Z"
+    "fetchedAt": "2026-12-26T04:13:18.730Z"
   },
   "181284": {
     "anisearchId": 20996,
@@ -809675,7 +810513,7 @@
         "Kaoru & Rin: So nah und doch so fern"
       ]
     },
-    "fetchedAt": "2026-11-25T06:46:27.486Z"
+    "fetchedAt": "2026-12-26T04:13:25.691Z"
   },
   "181447": {
     "anisearchId": 19601,
@@ -812476,7 +813314,7 @@
         "The Dangers in My Heart: Compilation Movie"
       ]
     },
-    "fetchedAt": "2026-11-25T06:46:34.245Z"
+    "fetchedAt": "2026-12-26T04:13:32.631Z"
   },
   "182333": {
     "anisearchId": 19754,
@@ -812862,7 +813700,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T06:46:41.010Z"
+    "fetchedAt": "2026-12-26T04:13:39.560Z"
   },
   "182483": {
     "anisearchId": 19669,
@@ -814033,10 +814871,12 @@
         "MHA 8",
         "Boku no Hero Academia 8",
         "My Hero Academia: Season 8",
-        "My Hero Academia: Staffel 8"
+        "My Hero Academia: Staffel 8",
+        "My Hero Academia: Temporada Final",
+        "My Hero Academia : La saison finale"
       ]
     },
-    "fetchedAt": "2026-11-25T06:46:54.528Z"
+    "fetchedAt": "2026-12-26T04:13:53.433Z"
   },
   "182920": {
     "anisearchId": 19749,
@@ -816054,6 +816894,53 @@
     },
     "fetchedAt": "2026-10-09T10:05:53.920Z"
   },
+  "183798": {
+    "anisearchId": 20635,
+    "streams": [
+      {
+        "provider": "adn-de",
+        "url": "https://animationdigitalnetwork.com/de/video/1231-no-love-zone"
+      }
+    ],
+    "info": {
+      "languages": [
+        {
+          "language": "Südkorea",
+          "title": "Yeonaejehanguyeok",
+          "titleNative": "연애제한구역",
+          "status": "Abgeschlossen",
+          "released": "29.12.2023 - 02.02.2024"
+        },
+        {
+          "language": "Deutsch",
+          "title": "No Love Zone",
+          "status": "Abgeschlossen",
+          "released": "23.04.2025",
+          "publisher": [
+            "Animation Digital Network (DE)"
+          ]
+        },
+        {
+          "language": "Französisch",
+          "title": "No Love Zone",
+          "status": "Abgeschlossen",
+          "released": "23.04.2025",
+          "publisher": [
+            "Animation Digital Network"
+          ]
+        }
+      ],
+      "format": "Web",
+      "episodes": 10,
+      "season": "Winter 2023/24",
+      "adaptedFrom": "Webtoon",
+      "synonyms": [
+        "Yeon-aejehanguyeog",
+        "No Love Zone"
+      ]
+    },
+    "fetchedAt": "2026-12-26T06:05:59.000Z"
+  },
   "183960": {
     "anisearchId": 19761,
     "streams": [],
@@ -818028,6 +818915,7 @@
   },
   "184560": {
     "anisearchId": 19373,
+    "descriptionDe": "Seit seinem Wechsel an die renommierte Camelot Academy hat Gawains Golfspiel gewaltige Fortschritte gemacht. Sein Talent für weite Abschläge hat ihm unter den Nachwuchsgolfern der japanischen Akademie längst Respekt verschafft und ihm gemeinsam mit seinem Freund und Rivalen Lancelot Norman einen Platz im Camelot Cup eingebracht. Bei diesem traditionsreichen Turnier treten die besten Schüler der Camelot-Zweigstellen aus Japan, den USA und Großbritannien gegeneinander an.\n\nFür Gawain und seine Mitstreiter geht es nach England, wo sie sich sowohl im Team- als auch im Einzelwettbewerb gegen die anderen Akademien durchsetzen müssen. Als haushoher Favorit gilt das britische Team um Tristan Liones, das den Cup im vergangenen Jahr dominiert hat. Doch auch die Amerikaner haben mit Quester Phoenix einen Spieler in ihren Reihen, dessen Abschläge denen von Gawain in nichts nachstehen.\n\nSchon bald merkt Gawain, dass rohe Schlagkraft allein gegen solche Gegner nicht genügt. Um sich zu behaupten, muss er über sich hinauswachsen und Bahn für Bahn lernen, was es wirklich bedeutet, ein Golfer zu werden. \n\nQuelle: www.anisearch.de/anime/19373",
     "streams": [
       {
         "provider": "netflix",
@@ -818112,7 +819000,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T06:46:07.201Z"
+    "fetchedAt": "2026-12-26T04:13:04.842Z"
   },
   "184574": {
     "anisearchId": 19765,
@@ -818742,7 +819630,7 @@
         "Star Wars: Visions - Series 3"
       ]
     },
-    "fetchedAt": "2026-11-25T06:47:08.043Z"
+    "fetchedAt": "2026-12-26T04:14:00.360Z"
   },
   "184694": {
     "anisearchId": 19604,
@@ -818922,7 +819810,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T06:47:14.804Z"
+    "fetchedAt": "2026-12-26T04:14:07.309Z"
   },
   "184748": {
     "anisearchId": 19359,
@@ -819594,7 +820482,7 @@
         "NazoD"
       ]
     },
-    "fetchedAt": "2026-11-25T06:47:21.560Z"
+    "fetchedAt": "2026-12-26T04:14:14.238Z"
   },
   "184997": {
     "anisearchId": 19836,
@@ -820715,7 +821603,7 @@
         "Mobile Suit Gundam G-Quax"
       ]
     },
-    "fetchedAt": "2026-11-25T06:47:28.323Z"
+    "fetchedAt": "2026-12-26T04:14:21.173Z"
   },
   "185259": {
     "anisearchId": 20248,
@@ -821340,7 +822228,7 @@
         "2.5 Dimensional Seduction: Staffel 2"
       ]
     },
-    "fetchedAt": "2026-11-25T06:49:16.733Z"
+    "fetchedAt": "2026-12-26T04:16:12.320Z"
   },
   "185519": {
     "anisearchId": 19958,
@@ -823421,7 +824309,7 @@
         "Ranma 1/2 (Completely New Anime) 2"
       ]
     },
-    "fetchedAt": "2026-11-25T06:47:35.082Z"
+    "fetchedAt": "2026-12-26T04:14:28.110Z"
   },
   "185736": {
     "anisearchId": 19991,
@@ -824020,7 +824908,7 @@
         "Scarlet Without Limits"
       ]
     },
-    "fetchedAt": "2026-11-25T06:47:41.843Z"
+    "fetchedAt": "2026-12-26T04:14:35.020Z"
   },
   "185777": {
     "anisearchId": 12742,
@@ -825996,7 +826884,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T06:47:48.595Z"
+    "fetchedAt": "2026-12-26T04:14:41.950Z"
   },
   "186052": {
     "anisearchId": 20053,
@@ -827640,7 +828528,7 @@
         "Dragoran und der Postbote"
       ]
     },
-    "fetchedAt": "2026-11-25T06:47:55.343Z"
+    "fetchedAt": "2026-12-26T04:14:48.862Z"
   },
   "186561": {
     "anisearchId": 20153,
@@ -828586,6 +829474,87 @@
       ]
     },
     "fetchedAt": "2026-10-09T10:18:51.145Z"
+  },
+  "186789": {
+    "anisearchId": 20193,
+    "descriptionDe": "Tsuyoshis Mutter hat dessen verheiratete Tante Yui darum gebeten, ihm in seiner Wohnung ein wenig unter die Arme zu greifen. Schließlich wohnt der 22-Jährige inzwischen alleine in einem Apartment und zwischen seiner Tätigkeit als Student im dritten Jahr und seinem Teilzeitjob als Essenslieferant bleibt ihm wohl kaum Zeit und Willenskraft übrig, um die Wohnung angemessen sauber zu halten. Doch obwohl Yui überaus streng ist, hat er sie immer schon auf besondere Art und Weise bewundert. Außerdem wird sie zu einer ganz anderen Person, wenn sie zu viel Alkohol getrunken hat – und davon gibt es in seiner Wohnung eine ganze Menge.\n\nWas als unschuldige Verbindung beginnt, eskaliert so bald zu etwas weitaus Intimerem und verwischt die Grenzen zwischen Sehnsucht, Begierde und Moral. Aber wie lange kann eine Verbindung bestehen, die auf Verlangen, Schweigen und einer Lüge beruht? \n\nQuelle: www.anisearch.de/anime/20193",
+    "streams": [],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Hitozuma no Kuchibiru wa Kan Chuuhai no Aji ga Shite",
+          "titleNative": "Hitozuma no Kuchibiru wa Kan Chūhai no Aji ga Shite",
+          "status": "Abgeschlossen",
+          "released": "02.07.2025 - 20.08.2025"
+        },
+        {
+          "language": "Englisch",
+          "title": "Chuhai Lips: Canned Flavor of Married Women",
+          "status": "Abgeschlossen",
+          "dubbed": true,
+          "released": "01.07.2025 - 19.08.2025",
+          "publisher": [
+            "WWWave of America Corp."
+          ]
+        },
+        {
+          "language": "Deutsch",
+          "title": "Chuhai Lips: Canned Flavor of Married Women",
+          "status": "Abgeschlossen",
+          "dubbed": true,
+          "released": "27.03.2026",
+          "publisher": [
+            "polyband Medien GmbH"
+          ]
+        },
+        {
+          "language": "Spanisch",
+          "title": "Chuhai Lips: Besos con Sabor a Pecado",
+          "status": "Abgeschlossen",
+          "released": "13.07.2025 - 20.08.2025",
+          "publisher": [
+            "Jonu Media S.L."
+          ]
+        }
+      ],
+      "format": "Web",
+      "episodes": 8,
+      "runtimeMinutes": 5,
+      "season": "Sommer 2025",
+      "studios": [
+        "Raiose"
+      ],
+      "staff": [
+        {
+          "name": "Chinjao Musume.",
+          "role": "Original Work"
+        },
+        {
+          "name": "Hajime KEIMA",
+          "role": "Direction"
+        },
+        {
+          "name": "枯井頼子",
+          "role": "Character Design"
+        }
+      ],
+      "adaptedFrom": "Manga",
+      "websites": [
+        {
+          "name": "X",
+          "url": "https://x.com/canchuhai_anime"
+        },
+        {
+          "name": "Hitoduma Canchuhai Deregula",
+          "url": "https://hitoduma-canchuhai.deregula.com/"
+        }
+      ],
+      "synonyms": [
+        "A Married Woman’s Lips Taste Like a Can of Chuhai"
+      ]
+    },
+    "fetchedAt": "2026-12-26T06:03:48.258Z"
   },
   "186794": {
     "anisearchId": 20183,
@@ -830503,7 +831472,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T06:48:02.104Z"
+    "fetchedAt": "2026-12-26T04:14:55.823Z"
   },
   "187303": {
     "anisearchId": 20267,
@@ -832424,7 +833393,7 @@
         "Record of Ragnarok III"
       ]
     },
-    "fetchedAt": "2026-11-25T06:48:08.862Z"
+    "fetchedAt": "2026-12-26T04:15:02.727Z"
   },
   "187924": {
     "anisearchId": 20290,
@@ -839640,7 +840609,7 @@
         "Red Dog Culture House Co., Ltd"
       ]
     },
-    "fetchedAt": "2026-11-25T06:48:15.617Z"
+    "fetchedAt": "2026-12-26T04:15:09.667Z"
   },
   "192261": {
     "anisearchId": 20479,
@@ -840278,6 +841247,92 @@
       ]
     },
     "fetchedAt": "2026-12-23T04:03:21.701Z"
+  },
+  "192867": {
+    "anisearchId": 20493,
+    "descriptionDe": "Akane Tsuda hat einen Job bei einem großen Elektronikhersteller angenommen und arbeitet dort momentan in der Planungsabteilung für Haushaltsroboter mit fortgeschrittener KI. Insgeheim befürchtet sie, dass eine KI ihr eines Tages den Job wegnehmen könnte und sie einsam und allein in ihrer Messie-Wohnung sterben würde – aber einem persönlichen Maid-Roboter kann sie schon etwas abgewinnen.\n\nSo kommt die liebreizende Nadeshiko in ihr Leben, die nicht nur von selbst aus dem Lieferkarton hervorkommt, ihre »Herrin«morgens weckt und den Haushalt managt, sondern mit ihren Drucksensoren auch auf die kleinsten Reize reagiert. Da es sich hierbei insgeheim um einen Androiden vom Typ »Gynoid« handelt, muss Akane allerdings erst ihre Finger einführen, um offiziell als ihre Besitzerin registriert zu werden. Die schüchterne Akane landet beim ersten unerwarteten Geschlechtsverkehr dann aber doch eher in der passiven Rolle.\n\nSchnell stellt sich heraus, dass die im Vollrausch gekaufte naive Roboterdame eine wahre Meisterin in vielen Dingen ist. Was also tun: Sie behalten oder sie doch wieder loswerden? Schließlich ist es nicht einfach, dieses Geheimnis gegen jeden neugierigen Blick zu bewahren … \n\nQuelle: www.anisearch.de/anime/20493",
+    "streams": [
+      {
+        "provider": "adn-de",
+        "url": "https://animationdigitalnetwork.com/de/video/1348-does-it-count-if-you-lose-your-innocence-to-an-android"
+      }
+    ],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Android wa Keiken Ninzuu ni Hairimasu ka??",
+          "titleNative": "Android wa Keiken Ninzū ni Hairimasu ka??",
+          "status": "Abgeschlossen",
+          "released": "10.01.2026 - 28.02.2026"
+        },
+        {
+          "language": "Englisch",
+          "title": "Does It Count If You Lose Your Innocence to an Android?",
+          "status": "Abgeschlossen",
+          "dubbed": true,
+          "released": "09.01.2026 - 27.02.2026",
+          "publisher": [
+            "WWWave of America Corp."
+          ]
+        },
+        {
+          "language": "Deutsch",
+          "title": "Does It Count If You Lose Your Innocence to an Android?",
+          "status": "Abgeschlossen",
+          "released": "09.01.2026 - 27.02.2026",
+          "publisher": [
+            "Animation Digital Network (DE)"
+          ]
+        },
+        {
+          "language": "Spanisch",
+          "title": "Nadeshiko. Programada Para Amar",
+          "status": "Abgeschlossen",
+          "dubbed": true,
+          "released": "07.02.2026 - 27.02.2026",
+          "publisher": [
+            "Jonu Media S.L."
+          ]
+        },
+        {
+          "language": "Französisch",
+          "title": "Does It Count If You Lose Your Innocence to an Android?",
+          "status": "Abgeschlossen",
+          "released": "09.01.2026 - 27.02.2026",
+          "publisher": [
+            "Animation Digital Network"
+          ]
+        }
+      ],
+      "format": "Web",
+      "episodes": 8,
+      "runtimeMinutes": 4,
+      "season": "Winter 2025/26",
+      "staff": [
+        {
+          "name": "Teishoku YAKINIKU",
+          "role": "Original Work"
+        }
+      ],
+      "adaptedFrom": "Manga",
+      "websites": [
+        {
+          "name": "Twitter",
+          "url": "https://twitter.com/hanisuka_anime"
+        },
+        {
+          "name": "Hanisuka Deregula",
+          "url": "https://hanisuka.deregula.com/"
+        }
+      ],
+      "synonyms": [
+        "Does It Count If You Lose Your Virginity to an Android?",
+        "Does It Count If Your First Time Is with an Android?",
+        "Est-ce qu’un androïde compte comme première fois ?"
+      ]
+    },
+    "fetchedAt": "2026-12-26T06:06:06.300Z"
   },
   "192928": {
     "anisearchId": 20456,
@@ -841244,6 +842299,65 @@
       ]
     },
     "fetchedAt": "2026-10-09T10:33:42.733Z"
+  },
+  "194087": {
+    "anisearchId": 20718,
+    "descriptionDe": "Tsuyoshi hat Yui schon seit Längerem auf besondere Weise im Blick. Als die beiden erneut gemeinsam Zeit verbringen, entwickelt sich die Situation schon bald in eine vertraute Richtung. Sobald die beiden zu ihren Mischgetränken greifen, ist schnell zu erahnen, wohin der Abend führt. Auch am nächsten Tag versucht Yui, ihre reifere und vernünftigere Seite zu bewahren. Doch trotz aller Zurückhaltung fällt es beiden zunehmend schwer, ihre gegenseitige Anziehung zu ignorieren … \n\nQuelle: www.anisearch.de/anime/20718",
+    "streams": [],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Hitozuma no Kuchibiru wa Kan Chuuhai no Aji ga Shite: Kooriyama Yui - Sono Ato...",
+          "titleNative": "Hitozuma no Kuchibiru wa Kan Chūhai no Aji ga Shite: Kōriyama Yui - Sono Ato...",
+          "status": "Abgeschlossen",
+          "released": "27.08.2025"
+        },
+        {
+          "language": "Englisch",
+          "title": "Chuhai Lips: Canned Flavor of Married Women - In the Aftermath of Yui Koriyama",
+          "status": "Abgeschlossen",
+          "released": "26.08.2025",
+          "publisher": [
+            "WWWave of America Corp."
+          ]
+        },
+        {
+          "language": "Deutsch",
+          "title": "Chuhai Lips: Canned Flavor of Married Women - Nach der Nacht, die ich mit meiner Tante verbrachte",
+          "status": "Abgeschlossen",
+          "dubbed": true,
+          "released": "27.03.2026",
+          "publisher": [
+            "polyband Medien GmbH"
+          ]
+        }
+      ],
+      "format": "Web",
+      "episodes": 1,
+      "runtimeMinutes": 5,
+      "season": "Sommer 2025",
+      "studios": [
+        "Raiose"
+      ],
+      "adaptedFrom": "Manga",
+      "websites": [
+        {
+          "name": "X",
+          "url": "https://x.com/canchuhai_anime"
+        },
+        {
+          "name": "Hitoduma Canchuhai Deregula",
+          "url": "https://hitoduma-canchuhai.deregula.com/"
+        }
+      ],
+      "synonyms": [
+        "Chuhai Lips Episode 9",
+        "Hitozuma no Kuchibiru wa Kan Chuuhai no Aji ga Shite Episode 9",
+        "A Married Woman’s Lips Taste Like a Can of Chuhai OVA"
+      ]
+    },
+    "fetchedAt": "2026-12-26T06:03:55.498Z"
   },
   "194088": {
     "anisearchId": 20653,
@@ -842501,30 +843615,24 @@
     "fetchedAt": "2026-12-25T17:00:02.335Z"
   },
   "194872": {
-    "anisearchId": 20713,
+    "anisearchId": 20712,
     "streams": [],
     "info": {
       "languages": [
         {
           "language": "Japanisch",
-          "title": "Golden Kamuy: Shimaenaga",
-          "titleNative": "Golden Kamuy: Shimaenaga",
+          "title": "Golden Kamuy: Inazuma Goutou to Mamushi no Ogin",
+          "titleNative": "Golden Kamuy: Inazuma Gōtō to Mamushi no Ogin",
           "status": "Abgeschlossen",
           "released": "17.10.2025"
         }
       ],
-      "format": "Bonus",
+      "format": "OVA",
       "episodes": 1,
-      "runtimeMinutes": 7,
+      "runtimeMinutes": 22,
       "season": "Herbst 2025",
       "studios": [
         "Brain’s Base"
-      ],
-      "staff": [
-        {
-          "name": "Satoru NODA",
-          "role": "Original Work"
-        }
       ],
       "adaptedFrom": "Manga",
       "websites": [
@@ -842538,10 +843646,11 @@
         }
       ],
       "synonyms": [
-        "Golden Kamuy: Long-Tailed Tit"
+        "Golden Kamuy: The Bandit Thief and Ogin the Viper",
+        "Golden Kamuy: The Lightning Thief and Viper Ogin"
       ]
     },
-    "fetchedAt": "2026-10-06T07:57:57.155Z"
+    "fetchedAt": "2026-12-26T06:05:00.819Z"
   },
   "194879": {
     "anisearchId": 20225,
@@ -842735,7 +843844,8 @@
           "dubbed": true,
           "released": "02.10.2025 - 18.12.2025",
           "publisher": [
-            "Sentai"
+            "Sentai",
+            "MVM Entertainment Ltd."
           ]
         },
         {
@@ -842751,8 +843861,9 @@
         {
           "language": "Spanisch",
           "title": "Dusk Beyond the End of the World",
-          "status": "Zukünftig",
-          "released": "?"
+          "status": "Laufend",
+          "dubbed": true,
+          "released": "23.12.2026 - ?"
         },
         {
           "language": "Französisch",
@@ -842806,7 +843917,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T06:48:22.370Z"
+    "fetchedAt": "2026-12-26T04:15:16.568Z"
   },
   "195173": {
     "anisearchId": 21036,
@@ -843695,6 +844806,7 @@
           "language": "Englisch",
           "title": "Labyrinth",
           "status": "Abgeschlossen",
+          "dubbed": true,
           "released": "10.05.2026",
           "publisher": [
             "Cine Asia Films (AU)",
@@ -843705,7 +844817,7 @@
           "language": "Deutsch",
           "title": "Labyrinth",
           "status": "Zukünftig",
-          "released": "2026",
+          "released": "15.02.2027",
           "publisher": [
             "Anime House GmbH"
           ]
@@ -843746,7 +844858,8 @@
           "name": "Gaga Corporation"
         },
         {
-          "name": "Slow Curve Co., Ltd."
+          "name": "Slow Curve Co., Ltd.",
+          "role": "Original Work"
         },
         {
           "name": "Shouji KAWAMORI",
@@ -843777,7 +844890,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T06:48:29.124Z"
+    "fetchedAt": "2026-12-26T04:15:23.505Z"
   },
   "195436": {
     "anisearchId": 21738,
@@ -847967,21 +849080,21 @@
     "fetchedAt": "2026-12-23T04:06:59.890Z"
   },
   "197620": {
-    "anisearchId": 20850,
+    "anisearchId": 21997,
     "streams": [],
     "info": {
       "languages": [
         {
           "language": "Japanisch",
-          "title": "Sekiro: No Defeat",
-          "status": "Abgeschlossen",
-          "released": "04.09.2026"
+          "title": "Sekiro: No Defeat (2027)",
+          "status": "Zukünftig",
+          "released": "06.01.2027 - ?"
         },
         {
           "language": "Englisch",
           "title": "Sekiro: No Defeat",
-          "status": "Zukünftig",
-          "released": "2026",
+          "status": "Pausiert",
+          "released": "14.12.2026 - ?",
           "publisher": [
             "Crunchyroll"
           ]
@@ -847990,7 +849103,7 @@
           "language": "Deutsch",
           "title": "Sekiro: No Defeat",
           "status": "Zukünftig",
-          "released": "2026",
+          "released": "01.2027 - ?",
           "publisher": [
             "Crunchyroll"
           ]
@@ -847999,7 +849112,7 @@
           "language": "Spanisch",
           "title": "Sekiro: No Defeat",
           "status": "Zukünftig",
-          "released": "2026",
+          "released": "01.2027 - ?",
           "publisher": [
             "Crunchyroll"
           ]
@@ -848008,7 +849121,7 @@
           "language": "Französisch",
           "title": "Sekiro : No Defeat",
           "status": "Zukünftig",
-          "released": "2026",
+          "released": "01.2027 - ?",
           "publisher": [
             "Crunchyroll"
           ]
@@ -848017,16 +849130,15 @@
           "language": "Italienisch",
           "title": "Sekiro: No Defeat",
           "status": "Zukünftig",
-          "released": "2026",
+          "released": "01.2027 - ?",
           "publisher": [
             "Crunchyroll"
           ]
         }
       ],
-      "format": "Film",
-      "episodes": 1,
-      "runtimeMinutes": 107,
-      "season": "Herbst 2026",
+      "format": "TV-Serie",
+      "episodes": 8,
+      "season": "Winter 2026/27",
       "studios": [
         "Qzil.la Inc."
       ],
@@ -848047,16 +849159,16 @@
       "adaptedFrom": "Videospiel",
       "websites": [
         {
-          "name": "Twitter",
-          "url": "https://twitter.com/sekiro_nd_anime"
+          "name": "X",
+          "url": "https://x.com/sekiro_nd_anime"
         },
         {
           "name": "Sekiro Anime",
-          "url": "https://sekiro-anime.jp/"
+          "url": "https://sekiro-anime.jp/tv/"
         }
       ]
     },
-    "fetchedAt": "2026-10-09T10:38:12.307Z"
+    "fetchedAt": "2026-12-26T06:06:13.562Z"
   },
   "197715": {
     "anisearchId": 20844,
@@ -848429,6 +849541,7 @@
           "language": "Italienisch",
           "title": "Isekai Farming 2: Vita contadina in un altro mondo",
           "status": "Abgeschlossen",
+          "dubbed": true,
           "released": "06.04.2026 - 22.06.2026",
           "publisher": [
             "Yamato Video S.r.l."
@@ -848475,7 +849588,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T06:48:35.883Z"
+    "fetchedAt": "2026-12-26T04:15:30.421Z"
   },
   "197868": {
     "anisearchId": 20859,
@@ -848995,7 +850108,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-25T06:48:49.390Z"
+    "fetchedAt": "2026-12-26T04:15:44.304Z"
   },
   "198312": {
     "anisearchId": 20870,
@@ -849369,7 +850482,7 @@
         "La película Assassination Classroom: El Tiempo que Compartimos"
       ]
     },
-    "fetchedAt": "2026-11-25T06:48:56.463Z"
+    "fetchedAt": "2026-12-26T04:15:51.483Z"
   },
   "198374": {
     "anisearchId": 20879,
@@ -852342,7 +853455,7 @@
         "Dr. Stone Season 4"
       ]
     },
-    "fetchedAt": "2026-11-25T06:49:03.225Z"
+    "fetchedAt": "2026-12-26T04:15:58.446Z"
   },
   "199337": {
     "anisearchId": 20927,
@@ -853369,29 +854482,79 @@
     "fetchedAt": "2026-10-10T18:07:17.689Z"
   },
   "199448": {
-    "anisearchId": 20885,
-    "streams": [],
+    "anisearchId": 21592,
+    "streams": [
+      {
+        "provider": "crunchyroll",
+        "url": "https://www.crunchyroll.com/series/GEXH3W2EZ"
+      }
+    ],
     "info": {
       "languages": [
         {
           "language": "China",
-          "title": "Guimi Zhi Zhu: Tebie Pian - Liewu",
-          "titleNative": "Gui Mi Zhi Zhu: Te Bie Pian - Lie Wu",
-          "status": "Zukünftig",
-          "released": "2026 - ?"
+          "title": "Guimi Zhi Zhu: Tebie Pian",
+          "titleNative": "Gui Mi Zhi Zhu: Te Bie Pian",
+          "status": "Abgeschlossen",
+          "released": "20.06.2026 - 28.06.2026"
+        },
+        {
+          "language": "Englisch",
+          "title": "Lord of Mysteries Specials",
+          "status": "Abgeschlossen",
+          "dubbed": true,
+          "released": "20.06.2026 - 28.06.2026",
+          "publisher": [
+            "Crunchyroll"
+          ]
+        },
+        {
+          "language": "Deutsch",
+          "title": "Lord of Mysteries Specials",
+          "status": "Abgeschlossen",
+          "dubbed": true,
+          "released": "20.06.2026 - 28.06.2026",
+          "publisher": [
+            "Crunchyroll"
+          ]
+        },
+        {
+          "language": "Spanisch",
+          "title": "Lord of Mysteries Specials",
+          "status": "Abgeschlossen",
+          "dubbed": true,
+          "released": "20.06.2026 - 28.06.2026",
+          "publisher": [
+            "Crunchyroll"
+          ]
+        },
+        {
+          "language": "Französisch",
+          "title": "Lord of Mysteries Specials",
+          "status": "Abgeschlossen",
+          "dubbed": true,
+          "released": "20.06.2026 - 28.06.2026",
+          "publisher": [
+            "Crunchyroll"
+          ]
+        },
+        {
+          "language": "Italienisch",
+          "title": "Lord of Mysteries Specials",
+          "status": "Abgeschlossen",
+          "released": "20.06.2026 - 28.06.2026",
+          "publisher": [
+            "Crunchyroll"
+          ]
         }
       ],
       "format": "Web",
-      "episodes": 2,
-      "adaptedFrom": "Web Novel",
-      "synonyms": [
-        "Lord of Mysteries SP: Quarry",
-        "Lord of Mysteries Side Story: Prey",
-        "Lord of Mysteries Special: Prey",
-        "Lord of The Mysteries Special: Prey"
-      ]
+      "episodes": 3,
+      "runtimeMinutes": 24,
+      "season": "Sommer 2026",
+      "adaptedFrom": "Web Novel"
     },
-    "fetchedAt": "2026-12-12T06:05:28.888Z"
+    "fetchedAt": "2026-12-26T04:01:22.900Z"
   },
   "199449": {
     "anisearchId": 21206,
@@ -859289,7 +860452,7 @@
         "Gekijouban Jujutsu Kaisen: Shibuya Jihen Tokubetsu-hen Henshuuban x Shimetsu Kaiyuu Senkou Jouei"
       ]
     },
-    "fetchedAt": "2026-11-25T06:48:42.640Z"
+    "fetchedAt": "2026-12-26T04:15:37.358Z"
   },
   "204269": {
     "anisearchId": 21157,
@@ -859469,6 +860632,50 @@
       ]
     },
     "fetchedAt": "2026-10-20T06:05:08.443Z"
+  },
+  "204319": {
+    "anisearchId": 21108,
+    "descriptionDe": "Souta Tachibana ist zwar eigentlich kein Kind mehr, aber im Gegensatz zu seiner groß gewachsenen älteren Stiefschwester Kaoru ist er von extrem kleiner Statur. Nachdem er eine Weile lang von einem Nebenjob zum nächsten gewechselt und sich in einem Restaurant recht passable Kochkünste angeeignet hat, lädt ihn seine Schwester schließlich zu einem »Date« ein, bei dem es eigentlich nur darum geht, ihn dazu zu bewegen, der Hallenleiter und Coach des Mädchen-Volleyballteams ihrer Uni zu werden. Doch das bedeutet nicht nur, dass er sich jetzt um die vielen gigantisch großen Frauen kümmern muss, sondern auch, dass er in ihr Wohnheim einziehen soll. Zu seinen Aufgaben gehört es, für die jungen Frauen zu kochen, ihre Wäsche zu machen und das Haus sauber zu halten, aber das ist erst der Anfang. Kaum angekommen, erwischt er Ayano Hasegawa dann auch noch beim Schauen von Pornos auf ihrem Laptop und es stellt sich heraus, dass der neue Mann im Haus die Gefühle der Damen ordentlich durcheinanderbringt. Denn nach dem ersten richtigen Date gibt es sogar ein »Happy End«! Aber kann der zierliche Souta diesen Amazonen wirklich die Stirn bieten, oder wird er von seinem neuen athletischen Harem am Ende noch regelrecht zerquetscht werden? \n\nQuelle: www.anisearch.de/anime/21108",
+    "streams": [],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Ookii Onnanoko wa Suki desu ka?",
+          "titleNative": "Ōkī Onnanoko wa Suki desu ka?",
+          "status": "Abgeschlossen",
+          "released": "13.03.2026 - 22.06.2026"
+        },
+        {
+          "language": "Englisch",
+          "title": "Do You Like Big Girls?",
+          "status": "Laufend",
+          "dubbed": true,
+          "released": "13.03.2026 - ?",
+          "publisher": [
+            "WWWave of America Corp."
+          ]
+        }
+      ],
+      "issues": [
+        "Laufzeit: nicht bestätigt"
+      ],
+      "format": "Web",
+      "episodes": 12,
+      "runtimeMinutes": 6,
+      "season": "Frühling 2026",
+      "studios": [
+        "studio HOUKIBOSHI"
+      ],
+      "staff": [
+        {
+          "name": "Gorou AIZOME",
+          "role": "Original Work"
+        }
+      ],
+      "adaptedFrom": "Manga"
+    },
+    "fetchedAt": "2026-12-26T06:06:20.798Z"
   },
   "204324": {
     "anisearchId": 18726,
@@ -859864,14 +861071,14 @@
           "language": "Japanisch",
           "title": "Yasei no Last Boss ga Arawareta! Dai 2 Ki",
           "titleNative": "野生のラスボスが現れた！ 第2期",
-          "status": "Laufend",
-          "released": "26.09.2026 - ?"
+          "status": "Abgeschlossen",
+          "released": "26.09.2026 - 12.12.2026"
         },
         {
           "language": "Englisch",
           "title": "A Wild Last Boss Appeared! Season 2",
-          "status": "Laufend",
-          "released": "26.09.2026 - ?",
+          "status": "Abgeschlossen",
+          "released": "26.09.2026 - 12.12.2026",
           "publisher": [
             "Crunchyroll"
           ]
@@ -859879,9 +861086,9 @@
         {
           "language": "Deutsch",
           "title": "A Wild Last Boss Appeared! Staffel 2",
-          "status": "Laufend",
+          "status": "Abgeschlossen",
           "dubbed": true,
-          "released": "26.09.2026 - ?",
+          "released": "26.09.2026 - 12.12.2026",
           "publisher": [
             "Crunchyroll"
           ]
@@ -859889,8 +861096,8 @@
         {
           "language": "Spanisch",
           "title": "A Wild Last Boss Appeared! Temporada 2",
-          "status": "Laufend",
-          "released": "26.09.2026 - ?",
+          "status": "Abgeschlossen",
+          "released": "26.09.2026 - 12.12.2026",
           "publisher": [
             "Crunchyroll"
           ]
@@ -859898,8 +861105,8 @@
         {
           "language": "Französisch",
           "title": "A Wild Last Boss Appeared ! Saison 2",
-          "status": "Laufend",
-          "released": "26.09.2026 - ?",
+          "status": "Abgeschlossen",
+          "released": "26.09.2026 - 12.12.2026",
           "publisher": [
             "Crunchyroll"
           ]
@@ -859907,19 +861114,16 @@
         {
           "language": "Italienisch",
           "title": "A Wild Last Boss Appeared! Stagione 2",
-          "status": "Laufend",
-          "released": "26.09.2026 - ?",
+          "status": "Abgeschlossen",
+          "released": "26.09.2026 - 12.12.2026",
           "publisher": [
             "Crunchyroll"
           ]
         }
       ],
-      "issues": [
-        "Episodenanzahl: vorläufige Schätzung"
-      ],
       "format": "TV-Serie",
       "episodes": 12,
-      "episodesEstimated": true,
+      "runtimeMinutes": 24,
       "season": "Herbst 2026",
       "studios": [
         "WAO! World"
@@ -859969,10 +861173,9 @@
           "name": "Lastboss Anime",
           "url": "https://www.lastboss-anime.com/"
         }
-      ],
-      "broadcast": "Samstag 22:30 (JST)"
+      ]
     },
-    "fetchedAt": "2026-11-26T06:01:13.340Z"
+    "fetchedAt": "2026-12-26T06:04:39.089Z"
   },
   "204394": {
     "anisearchId": 21494,
@@ -862546,6 +863749,88 @@
     },
     "fetchedAt": "2026-10-09T10:50:40.057Z"
   },
+  "206166": {
+    "anisearchId": 21170,
+    "descriptionDe": "Yoshida ist ein kleinwüchsiger Abiturient und vertritt seit einer Woche seinen schwerkranken Vater als Hausmeister in einer Wohnanlage. Doch in den Wohnungen gibt es zahlreiche einsame Frauen mit immenser sexueller Energie und als Verwalter muss er sich jetzt sogar mit Beschwerden wegen zu intensivem Körperkontakt auseinandersetzen. Sein Vater hatte ihn zwar vorgewarnt, dass in seinem Hoheitsgebiet wirklich eine Menge Irrer herumlaufen, aber mit so viel Stress hätte er wahrlich nicht gerechnet.\n\nDas Problem wird außerdem noch gravierender, als eine mysteriöse Macht damit beginnt, den Frauen hautenge »Libido-Kleidung« zu geben, die ihre sexuellen Fantasien vollends nach außen treten und sie völlig verrückt spielen lassen. Yoshida bleibt nichts anderes übrig, als sich mit den besessenen verheirateten Frauen auseinanderzusetzen und sie von der dunklen Magie zu befreien. \n\nQuelle: www.anisearch.de/anime/21170",
+    "streams": [
+      {
+        "provider": "adn-de",
+        "url": "https://animationdigitalnetwork.com/de/video/1385-ingoku-danchi-deviants-apartment-complex"
+      }
+    ],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Ingoku Danchi",
+          "titleNative": "淫獄団地",
+          "status": "Abgeschlossen",
+          "released": "06.04.2026 - 22.06.2026"
+        },
+        {
+          "language": "Englisch",
+          "title": "Ingoku Danchi: Deviant’s Apartment Complex",
+          "status": "Abgeschlossen",
+          "released": "05.04.2026 - 21.06.2026",
+          "publisher": [
+            "WWWave of America Corp."
+          ]
+        },
+        {
+          "language": "Deutsch",
+          "title": "Ingoku Danchi: Deviant’s Apartment Complex",
+          "status": "Abgeschlossen",
+          "released": "05.04.2026 - 21.06.2026",
+          "publisher": [
+            "Animation Digital Network (DE)"
+          ]
+        },
+        {
+          "language": "Französisch",
+          "title": "Ingoku Danchi: Deviant’s Apartment Complex",
+          "status": "Abgeschlossen",
+          "released": "05.04.2026 - 21.06.2026",
+          "publisher": [
+            "Animation Digital Network"
+          ]
+        }
+      ],
+      "format": "TV-Serie",
+      "episodes": 12,
+      "runtimeMinutes": 4,
+      "season": "Frühling 2026",
+      "studios": [
+        "Elias"
+      ],
+      "staff": [
+        {
+          "name": "Sakusei Kenkyuujo",
+          "role": "Original Work"
+        },
+        {
+          "name": "Toshikatsu TOKORO",
+          "role": "Direction"
+        }
+      ],
+      "adaptedFrom": "Manga",
+      "websites": [
+        {
+          "name": "X",
+          "url": "https://x.com/ingoku_anime"
+        },
+        {
+          "name": "Ingoku Danchi Deregula",
+          "url": "https://ingoku-danchi.deregula.com/"
+        }
+      ],
+      "synonyms": [
+        "Indecent Apartment Complex",
+        "Ingoku Danchi: Deviant's Apartment Complex",
+        "Perverts’ Apartment Complex"
+      ]
+    },
+    "fetchedAt": "2026-12-26T06:06:28.084Z"
+  },
   "206181": {
     "anisearchId": 15462,
     "streams": [],
@@ -864435,7 +865720,7 @@
         "Tom y Jerry: La Brújula Mágica"
       ]
     },
-    "fetchedAt": "2026-11-25T06:49:09.972Z"
+    "fetchedAt": "2026-12-26T04:16:05.380Z"
   },
   "206949": {
     "anisearchId": 21199,
@@ -866615,6 +867900,65 @@
       ]
     },
     "fetchedAt": "2026-10-10T18:12:40.894Z"
+  },
+  "208517": {
+    "anisearchId": 21306,
+    "streams": [
+      {
+        "provider": "adn-de",
+        "url": "https://animationdigitalnetwork.com/de/video/1348-does-it-count-if-you-lose-your-innocence-to-an-android/31261-ova-9"
+      }
+    ],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Android wa Keiken Ninzuu ni Hairimasu ka?? 5-kakan Tsuzukete……?",
+          "titleNative": "Android wa Keiken Ninzū ni Hairimasu ka?? 5-kakan Tsuzukete……?",
+          "status": "Abgeschlossen",
+          "released": "07.03.2026"
+        },
+        {
+          "language": "Deutsch",
+          "title": "Does It Count If You Lose Your Innocence to an Android? Fünf Tage in Folge …?",
+          "status": "Abgeschlossen",
+          "released": "06.03.2026",
+          "publisher": [
+            "Animation Digital Network (DE)"
+          ]
+        },
+        {
+          "language": "Französisch",
+          "title": "Does It Count If You Lose Your Innocence to an Android? Pendant Cinq Jours?",
+          "status": "Abgeschlossen",
+          "released": "06.03.2026",
+          "publisher": [
+            "Animation Digital Network"
+          ]
+        }
+      ],
+      "issues": [
+        "Laufzeit: nicht bestätigt"
+      ],
+      "format": "Web",
+      "episodes": 1,
+      "runtimeMinutes": 5,
+      "season": "Frühling 2026",
+      "staff": [
+        {
+          "name": "Teishoku YAKINIKU",
+          "role": "Original Work"
+        }
+      ],
+      "adaptedFrom": "Manga",
+      "synonyms": [
+        "Android wa Keiken Ninzuu ni Hairimasu ka?? Itsukakan Tsuzukete……?",
+        "Does It Count If You Lose Your Innocence to an Android? Episode 9",
+        "Does It Count If You Lose Your Innocence to an Android? OVA",
+        "Does It Count If You Lose Your Innocence to an Android?: Five Days Straight……?"
+      ]
+    },
+    "fetchedAt": "2026-12-26T06:06:35.326Z"
   },
   "208609": {
     "anisearchId": 21300,
@@ -875222,28 +876566,34 @@
     "fetchedAt": "2026-10-09T11:00:19.441Z"
   },
   "213712": {
-    "anisearchId": 8691,
-    "descriptionDe": "In dieser Fabel stehen eine Ameise und eine Taube füreinander ein. \n\nQuelle: www.anisearch.de/anime/8691",
+    "anisearchId": 9309,
     "streams": [],
     "info": {
       "languages": [
         {
           "language": "Japanisch",
-          "title": "Ari to Hato",
-          "titleNative": "蟻と鳩",
+          "title": "Ari to Hato (1953)",
+          "titleNative": "ありとはと",
           "status": "Abgeschlossen",
-          "released": "18.07.1918"
+          "released": "08.1953"
         }
       ],
       "format": "Film",
       "episodes": 1,
-      "season": "Sommer 1918",
+      "runtimeMinutes": 15,
+      "season": "Sommer 1953",
+      "staff": [
+        {
+          "name": "Yoshitaka SAKAMOTO",
+          "role": "Music"
+        }
+      ],
       "adaptedFrom": "Märchen",
       "synonyms": [
-        "The Ant and the Pigeon"
+        "The Ant and the Pigeon (1953)"
       ]
     },
-    "fetchedAt": "2026-10-09T11:00:26.155Z"
+    "fetchedAt": "2026-12-26T06:06:42.579Z"
   },
   "213740": {
     "anisearchId": 21763,
@@ -881201,6 +882551,49 @@
     },
     "fetchedAt": "2026-12-23T06:02:37.416Z"
   },
+  "218942": {
+    "anisearchId": 22016,
+    "streams": [],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Sylvanian Families: Freya no Colorful Everyday",
+          "titleNative": "シルバニアファミリー フレアのカラフル・エブリデイ",
+          "status": "Abgeschlossen",
+          "released": "01.10.2026 - 24.12.2026"
+        }
+      ],
+      "issues": [
+        "Laufzeit: nicht bestätigt"
+      ],
+      "format": "TV-Serie",
+      "episodes": 12,
+      "runtimeMinutes": 11,
+      "season": "Herbst 2026",
+      "studios": [
+        "LandQ Studios Co., Ltd."
+      ],
+      "staff": [
+        {
+          "name": "Shinmei KAWAHARA",
+          "role": "Direction"
+        },
+        {
+          "name": "Yuuichi NONAKA",
+          "role": "Music"
+        }
+      ],
+      "adaptedFrom": "Andere",
+      "websites": [
+        {
+          "name": "Sylvanianfamilies",
+          "url": "https://www.sylvanianfamilies.com/ja-jp/special/tv/"
+        }
+      ]
+    },
+    "fetchedAt": "2026-12-26T06:06:49.813Z"
+  },
   "218956": {
     "anisearchId": 22081,
     "streams": [],
@@ -881233,6 +882626,25 @@
       ]
     },
     "fetchedAt": "2026-10-29T06:22:14.530Z"
+  },
+  "219034": {
+    "anisearchId": 22008,
+    "streams": [],
+    "info": {
+      "languages": [
+        {
+          "language": "China",
+          "title": "Kuang Wang 2",
+          "titleNative": "狂王2",
+          "status": "Laufend",
+          "released": "08.10.2026 - ?"
+        }
+      ],
+      "format": "Web",
+      "season": "Herbst 2026",
+      "adaptedFrom": "Manhua"
+    },
+    "fetchedAt": "2026-12-26T06:06:57.051Z"
   },
   "219189": {
     "anisearchId": 22083,
@@ -881501,6 +882913,35 @@
       ]
     },
     "fetchedAt": "2026-11-06T06:01:58.531Z"
+  },
+  "219505": {
+    "anisearchId": 21937,
+    "streams": [],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Pero Pero Sparkles",
+          "titleNative": "ペロペロ★スパ～クルズ",
+          "status": "Zukünftig",
+          "released": "?"
+        }
+      ],
+      "issues": [
+        "Episodenanzahl: vorläufige Schätzung"
+      ],
+      "format": "TV-Serie",
+      "episodes": 12,
+      "episodesEstimated": true,
+      "adaptedFrom": "Andere",
+      "websites": [
+        {
+          "name": "TV Tokyo",
+          "url": "https://www.tv-tokyo.co.jp/anime/peroperosparkles/"
+        }
+      ]
+    },
+    "fetchedAt": "2026-12-26T06:07:04.291Z"
   },
   "219548": {
     "anisearchId": 22095,
@@ -883879,5 +885320,281 @@
       ]
     },
     "fetchedAt": "2026-12-23T06:02:51.894Z"
+  },
+  "221443": {
+    "anisearchId": 22184,
+    "streams": [],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Tsuihou Sareta Cheat Fuyo Majutsushi wa Kimama na Second Life o Ouka Suru. Ore wa Buki dake ja Naku, Arayuru Mono ni ”Kyouka Point” o Fuyo Dekirushi, Ore no Ishi de Itsudemo Kouka o Kaijo Dekiru kedo, Nokotta Hito-tachi Daijoubu? Hangure-hen",
+          "titleNative": "Tsuihō Sareta Cheat Fuyo Majutsushi wa Kimama na Second Life o Ōka Suru. Ore wa Buki dake ja Naku, Arayuru Mono ni ”Kyōka Point” o Fuyo Dekirushi, Ore no Ishi de Itsudemo Kōka o Kaijo Dekiru kedo, Nokotta Hito-tachi Daijōbu? Hangure-hen",
+          "status": "Zukünftig",
+          "released": "?"
+        }
+      ],
+      "format": "Unbekannt",
+      "adaptedFrom": "Manga",
+      "websites": [
+        {
+          "name": "X",
+          "url": "https://x.com/chi_fuyo"
+        },
+        {
+          "name": "Sh Anime Shochiku",
+          "url": "https://sh-anime.shochiku.co.jp/chiifuyo-anime/"
+        },
+        {
+          "name": "Sh Anime Shochiku",
+          "url": "https://sh-anime.shochiku.co.jp/chiifuyo-anime/en"
+        }
+      ],
+      "synonyms": [
+        "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life Hangure Arc",
+        "Tsuihou Sareta Cheat Fuyo Majutsushi wa Kimama na Second Life wo Ouka Suru. Ore wa Buki dake ja Naku",
+        "Arayuru Mono ni ”Kyouka Point” wo Fuyo Dekirushi",
+        "Ore no Ishi de Itsudemo Kouka wo Kaijo Dekiru kedo",
+        "Nokotta Hito-tachi Daijoubu? Hangure-hen"
+      ]
+    },
+    "fetchedAt": "2026-12-26T06:07:11.536Z"
+  },
+  "221444": {
+    "anisearchId": 22185,
+    "streams": [],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Oshi no Ichizu Sugiru Shuuchaku o, Watashi wa Mada Shiranai",
+          "titleNative": "Oshi no Ichizu Sugiru Shūchaku o, Watashi wa Mada Shiranai",
+          "status": "Zukünftig",
+          "released": "04.2027 - ?"
+        }
+      ],
+      "issues": [
+        "Episodenanzahl: vorläufige Schätzung"
+      ],
+      "format": "TV-Serie",
+      "episodes": 12,
+      "episodesEstimated": true,
+      "season": "Frühling 2027",
+      "studios": [
+        "Imagica Infos Co., Ltd."
+      ],
+      "adaptedFrom": "Webtoon"
+    },
+    "fetchedAt": "2026-12-26T06:07:18.773Z"
+  },
+  "221468": {
+    "anisearchId": 22187,
+    "streams": [],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Tensei Shitara Slime datta Ken Dai 4 Ki (2028)",
+          "titleNative": "転生したらスライムだった件 第4期 （2028）",
+          "status": "Zukünftig",
+          "released": "2028 - ?"
+        }
+      ],
+      "issues": [
+        "Episodenanzahl: vorläufige Schätzung"
+      ],
+      "format": "TV-Serie",
+      "episodes": 12,
+      "episodesEstimated": true,
+      "staff": [
+        {
+          "name": "Fuse",
+          "role": "Original Work"
+        }
+      ],
+      "adaptedFrom": "Light Novel",
+      "websites": [
+        {
+          "name": "Ten Sura",
+          "url": "https://www.ten-sura.com/"
+        }
+      ],
+      "synonyms": [
+        "That Time I Got Reincarnated as a Slime: Season 4 (2028)",
+        "That Time I Got Reincarnated as a Slime: Season 4 (Part 3)",
+        "Meine Wiedergeburt als Schleim in einer anderen Welt: Staffel 4 (2028)",
+        "Meine Wiedergeburt als Schleim in einer anderen Welt: Staffel 4 (Teil 3)",
+        "That Time I Got Reincarnated as a Slime: Temporada 4 (2028)",
+        "Moi quand je me réincarne en Slime : Saison 4 (2028)",
+        "That Time I Got Reincarnated as a Slime : Saison 4 (2028)",
+        "That Time I Got Reincarnated as a Slime: Stagione 4 (2028)"
+      ]
+    },
+    "fetchedAt": "2026-12-26T06:07:26.025Z"
+  },
+  "221470": {
+    "anisearchId": 22186,
+    "streams": [],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Ikkitousen Archetype Advent",
+          "titleNative": "Ikkitōsen Archetype Advent",
+          "status": "Zukünftig",
+          "released": "2027 - ?"
+        }
+      ],
+      "format": "Unbekannt",
+      "episodes": 4,
+      "studios": [
+        "Arms"
+      ],
+      "staff": [
+        {
+          "name": "Yuuji SHIOZAKI",
+          "role": "Original Work"
+        }
+      ],
+      "adaptedFrom": "Manga",
+      "websites": [
+        {
+          "name": "X",
+          "url": "https://x.com/Animeikkitousen"
+        },
+        {
+          "name": "Ikkitousen",
+          "url": "https://ikkitousen.com/"
+        }
+      ],
+      "synonyms": [
+        "一騎当千AA",
+        "Ikki Tousen Archetype Advent"
+      ]
+    },
+    "fetchedAt": "2026-12-26T06:07:33.277Z"
+  },
+  "221500": {
+    "anisearchId": 22189,
+    "streams": [],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Kikansha no Mahou wa Tokubetsu desu Dai 3 Ki",
+          "titleNative": "Kikansha no Mahō wa Tokubetsu desu Dai 3 Ki",
+          "status": "Zukünftig",
+          "released": "?"
+        }
+      ],
+      "issues": [
+        "Episodenanzahl: vorläufige Schätzung"
+      ],
+      "format": "TV-Serie",
+      "episodes": 12,
+      "episodesEstimated": true,
+      "adaptedFrom": "Web Novel",
+      "websites": [
+        {
+          "name": "X",
+          "url": "https://x.com/returners_magic"
+        },
+        {
+          "name": "Returners Magic",
+          "url": "https://returners-magic.com/"
+        }
+      ],
+      "synonyms": [
+        "A Returner’s Magic Should Be Special: Season 3",
+        "A Returner’s Magic Should Be Special: Staffel 3"
+      ]
+    },
+    "fetchedAt": "2026-12-26T06:07:40.530Z"
+  },
+  "221501": {
+    "anisearchId": 22166,
+    "streams": [],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Tensei Shitara Ken deshita III",
+          "titleNative": "転生したら剣でしたIII",
+          "status": "Zukünftig",
+          "released": "?"
+        }
+      ],
+      "issues": [
+        "Episodenanzahl: vorläufige Schätzung"
+      ],
+      "format": "TV-Serie",
+      "episodes": 12,
+      "episodesEstimated": true,
+      "staff": [
+        {
+          "name": "Yuu TANAKA",
+          "role": "Original Work"
+        }
+      ],
+      "adaptedFrom": "Light Novel",
+      "websites": [
+        {
+          "name": "X",
+          "url": "https://x.com/tenken_official"
+        },
+        {
+          "name": "Tenken Anime",
+          "url": "https://tenken-anime.com/"
+        }
+      ],
+      "synonyms": [
+        "TenKen 3",
+        "Reincarnated as a Sword 3rd Season",
+        "Reincarnated as a Sword: Season 3",
+        "Reincarnated as a Sword : Saison 3",
+        "Tenken: Reincarnato In Una Spada III"
+      ]
+    },
+    "fetchedAt": "2026-12-26T06:07:47.796Z"
+  },
+  "221606": {
+    "anisearchId": 22191,
+    "streams": [],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Hotaru no Yomeiri Dai 2 Ki",
+          "titleNative": "ホタルの嫁入り 第2期",
+          "status": "Zukünftig",
+          "released": "2027 - ?"
+        }
+      ],
+      "issues": [
+        "Episodenanzahl: vorläufige Schätzung"
+      ],
+      "format": "TV-Serie",
+      "episodes": 12,
+      "episodesEstimated": true,
+      "studios": [
+        "David Production Inc."
+      ],
+      "adaptedFrom": "Manga",
+      "websites": [
+        {
+          "name": "X",
+          "url": "https://x.com/hotaru_anime_pr"
+        },
+        {
+          "name": "Hotaru Anime",
+          "url": "https://hotaru-anime.com/"
+        }
+      ],
+      "synonyms": [
+        "Firefly Wedding: Season 2",
+        "Firefly Wedding: Staffel 2"
+      ]
+    },
+    "fetchedAt": "2026-12-26T06:07:55.034Z"
   }
 }

@@ -2,7 +2,8 @@
  * Zusicherung zur Quellenzeile unter der Handlung (24.11.2026): The Mighty Nein zeigte „Quelle: aniSearch" mit Link auf die Startseite,
  * der Text kam von TMDB. Aufruf: `npm run check:logic`; der Teil am gebauten Bestand steht in `check-handlung-quelle-bestand.ts`.
  */
-import { cartoonHandlung, plotVon } from '../web/src/components/detail/plot.ts'
+import { cartoonHandlung } from '../shared/cartoon-handlung.ts'
+import { plotVon } from '../web/src/components/detail/plot.ts'
 import { readFileSync } from 'node:fs'
 import { synopseVon } from './bau/synopse-von.ts'
 import { ausgelieferteCartoons, handlungQuellenFehler } from './lib/handlung-quellen.ts'

@@ -40,6 +40,17 @@ export function ohneKeineFolge<T extends NummernFolge>(titelId: number, f: T[]):
   return f.filter((z) => !weg.some((w) => w.nr === z.nr && (w.leer ? ohneFelder(z) : w.datum === z.datum)))
 }
 
+/**
+ * Ohne die leeren Zeilen über der Folgenzahl, wenn aniSearch seine eigene Zahl als Schätzung führt (26.12.2026: Psyren, aniSearch „vorläufige Schätzung“ 12,
+ * AniList 10 bis zum 28.12.; die Liste zeigte zwei Folgen, die es nicht gibt). Eine Zeile mit Titel, Datum oder Minuten bleibt, ebenso jede Nummer bis
+ * `belegtBis` (höchste belegte deutsche Folge); ohne Folgenzahl gilt die Liste, wie sie ist.
+ */
+export function ohneGeschaetzteUeberzahl<T extends NummernFolge>(f: T[], folgenzahl: number | undefined, geschaetzt: boolean, belegtBis: number): T[] {
+  if (!geschaetzt || !folgenzahl) return f
+  const bis = Math.max(folgenzahl, belegtBis)
+  return f.filter((z) => z.nr <= bis || !ohneFelder(z))
+}
+
 /** Zwei Zeilen widersprechen sich, wenn ein Feld in beiden steht und verschieden ist. */
 function widersprechen(a: NummernFolge, b: NummernFolge): boolean {
   return FELDER.some((k) => a[k] !== undefined && b[k] !== undefined && a[k] !== b[k])

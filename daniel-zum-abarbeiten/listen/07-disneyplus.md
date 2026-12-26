@@ -9,4 +9,4 @@ Antworten steht in [07-alle-anbieter.md](07-alle-anbieter.md).
 
 | # | Datum | Reihe | Noch zu bestätigen |
 |---|---|---|---|
-| 1 | 2016-05-24 | Miraculous: Geschichten von Ladybug und Cat Noir | [Hauptserie]() |
+| 1 | 2016-05-24 | Miraculous: Geschichten von Ladybug und Cat Noir | [Hauptserie](https://www.disneyplus.com/browse/entity-8220ebf4-997c-4874-816d-4fdaa82c4ebb) |

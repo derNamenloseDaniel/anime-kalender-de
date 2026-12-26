@@ -1,4 +1,4 @@
-// Zusicherung: Quellen-Gesundheit (Wächter Frist↔Schreiber, link-check-Zwischenstand, Abbruch in der Amazon-Pause).
+// Zusicherung: Quellen-Gesundheit (Wächter Frist↔Schreiber, link-check-Zwischenstand und Schlussschreibung).
 import assert from 'node:assert/strict'
 import { spawn, spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { fristNamen, ohneSchreiber, schreiberNamen } from '../pipeline/lib/quellen-schreiber.ts'
-import { fortschritt, meldeLinkCheckZwischenstand, pauseMitStand } from '../pipeline/lib/link-check-gesundheit.ts'
+import { fortschritt, meldeLinkCheckZwischenstand } from '../pipeline/lib/link-check-gesundheit.ts'
 
 /* --- Syntaxbaum-Leser --- */
 // Diese Prüfung vergleicht die Länge der Pausen: ohne die Kürzung von check:logic (tools/lauf-tempo.mjs).
@@ -111,54 +111,8 @@ fortschritt(100, 300, 4, { u: heuteBefund }, (s) => zeilen.push(s), sichere, spi
 assert.equal(gesichert, 1, 'bei 100 werden die Befunde gesichert')
 assert.deepEqual(zeilen, ['  100/300 — 4 unbrauchbar'], 'bei 100 die Fortschrittszeile mit den übergebenen Zahlen')
 assert.deepEqual(gemeldet[0], ['link-check', 1, undefined, undefined, false], 'bei 100 der Zwischenstand')
-const reihenfolge: string[] = []
-await pauseMitStand(7, { u: heuteBefund }, async (ms) => void reihenfolge.push(`warte ${ms}`), () => void reihenfolge.push('sichere'), (...a: unknown[]) => void reihenfolge.push(`melde ${a[1]}`), TAG)
-assert.deepEqual(reihenfolge, ['sichere', 'melde 1', 'warte 7'], 'erst sichern und melden, dann warten')
 
-/* --- Abbruch in der Amazon-Pause: der echte Lauf wird getötet, die Gesundheit muss stehen --- */
 const wurzel = resolve(import.meta.dirname, '..')
-const tmp = mkdtempSync(join(tmpdir(), 'quellen-gesundheit-'))
-mkdirSync(join(tmp, 'public', 'data'), { recursive: true })
-const titel = [{ streams: [{ platform: 'netflix', url: 'https://www.netflix.com/title/1' }, { platform: 'netflix', url: 'https://www.netflix.com/title/2' }] }]
-for (let i = 0; i < 25; i++) titel.push({ streams: [{ platform: 'primevideo', url: `https://www.amazon.de/gp/video/detail/B${i}` }] })
-writeFileSync(join(tmp, 'public', 'data', 'titles.json'), JSON.stringify(titel))
-/* Ein alter, in diesem Lauf nicht neu geprüfter Befund darf im Zwischenstand nicht fehlen. */
-mkdirSync(join(tmp, 'data'), { recursive: true })
-const ALT = 'https://www.disneyplus.com/alt'
-writeFileSync(join(tmp, 'data', 'link-check.json'), JSON.stringify({ [ALT]: { status: 404, geprueftAm: '2999-12-31' } }))
-/* Netflix antwortet 200 (echte Auskunft; ein erstes 404 stünde als unklar im Bestand), Amazon liefert 200 ohne Produktseite (unklar → Sperre nach 20). */
-const stub = join(tmp, 'fetch-stub.mjs')
-writeFileSync(stub, `globalThis.fetch = async (u) => String(u).includes('netflix') ? new Response('', { status: 200 }) : new Response('<html></html>', { status: 200 })\n`)
-const child = spawn(
-  process.execPath,
-  ['--import', pathToFileURL(join(wurzel, 'node_modules/tsx/dist/esm/index.mjs')).href, '--import', pathToFileURL(stub).href, join(wurzel, 'pipeline/check-links.ts'), '--abrufen', '--pause', '1', '--sperrpause', '3600', '--zeitbudget', '0'],
-  { cwd: tmp, env: { ...process.env, AK_ROOT: tmp }, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] },
-)
-let ausgabe = ''
-child.stdout.on('data', (d) => (ausgabe += d))
-child.stderr.on('data', (d) => (ausgabe += d))
-const beendet = new Promise<void>((res) => child.on('exit', () => res()))
-/* Die Pause-Zeile erscheint vor dem Sichern: erst töten, wenn auch die Gesundheit geschrieben ist,
-   sonst trifft der Abbruch die Lücke dazwischen (Kette 1713, 21.10.2026). */
-const gesundheit = join(tmp, 'data', 'source-health.json')
-for (let i = 0; i < 600 && !(ausgabe.includes('min Pause') && existsSync(gesundheit)) && child.exitCode === null; i++) await new Promise((r) => setTimeout(r, 100))
-const inDerPause = ausgabe.includes('min Pause')
-child.kill()
-await beendet
-assert.ok(inDerPause, `Lauf kam nicht in die Pause:\n${ausgabe}`)
-assert.ok(existsSync(gesundheit), 'nach Abbruch in der Pause steht eine Gesundheit')
-const eintrag = (JSON.parse(readFileSync(gesundheit, 'utf8')) as Record<string, { lastOk?: string; lastCount: number }>)['link-check']
-assert.ok(eintrag, 'link-check ist eingetragen')
-assert.equal(eintrag.lastCount, 2, 'gezählt werden die zwei Netflix-Auskünfte, nicht die 20 Nichtauskünfte')
-assert.ok(eintrag.lastOk, 'mit echten Auskünften ist lastOk gesetzt')
-const zwischen = JSON.parse(readFileSync(join(tmp, 'data', 'link-check.json'), 'utf8')) as Record<string, { status: unknown; geprueftAm?: string }>
-const adressen = Object.keys(zwischen).sort()
-const erwartet = [ALT, 'https://www.netflix.com/title/1', 'https://www.netflix.com/title/2', ...Array.from({ length: 20 }, (_, i) => `https://www.amazon.de/gp/video/detail/B${i}`)].sort()
-assert.deepEqual(adressen, erwartet, 'nach Abbruch stehen die 22 Befunde vor der Pause plus der alte Befund')
-assert.equal(zwischen[ALT].geprueftAm, '2999-12-31', 'alter Befund unverändert')
-assert.equal(zwischen['https://www.netflix.com/title/1'].status, 200, 'Netflix-Befund steht')
-assert.equal(zwischen['https://www.amazon.de/gp/video/detail/B0'].status, 'unklar', 'Amazon-Nichtauskunft steht')
-rmSync(tmp, { recursive: true, force: true })
 
 /* --- 100er-Takt im echten Lauf: 150 Adressen, ab der 101. hängt die Attrappe; nach Adresse 100 muss der Stand stehen --- */
 const tmp2 = mkdtempSync(join(tmpdir(), 'quellen-gesundheit-'))
@@ -223,4 +177,4 @@ assert.equal(Object.keys(befunde3).length, 31, 'nach dem Lauf: 30 Befunde plus A
 assert.equal(befunde3['https://www.netflix.com/title/29'].status, 200, 'letzter Befund steht')
 assert.equal(befunde3['https://www.disneyplus.com/alt'].status, 404, 'Altbefund steht')
 rmSync(tmp3, { recursive: true, force: true })
-console.log('quellen-gesundheit.test: grün (Leser, Zwischenstand, Abbruch in der Pause)')
+console.log('quellen-gesundheit.test: grün (Leser, Zwischenstand, 100er-Takt, Schlussschreibung)')

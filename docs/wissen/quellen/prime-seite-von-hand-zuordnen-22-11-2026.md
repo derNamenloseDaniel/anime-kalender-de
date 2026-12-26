@@ -11,3 +11,5 @@ Wenn eine Prime-Staffelseite zwei AniList-Titeln zugeschrieben wird, die Zahlen 
 
 - **Higurashi (934/1889):** B09JZHRQ18 (26 Folgen, gti 64ed5868) ist Staffel 1 = 934; der Block für 1889 an dieser Adresse (Messung 11.11.2026, Kanal-Titel) ist entfernt. Kai führt B09KX2VLPR (24 Folgen plus Bonusfolge 25).
 - **Hyouka (12189/13469):** B0B5JVJKCD (13 Folgen) = Folgen 1–12 plus OVA; B0DC75L8BJ (10 Folgen, gti 5f6a4c2e) = Folgen 13–22, gehört nur 12189; der OVA-Block an B0DC75L8BJ ist entfernt. Folge 4 fehlt auf B0B5JVJKCD, nicht Teil dieser Zuordnung.
+- **Gunslinger Girl (134/3231/4765, 25.12.2026):** B0C8WS43WW (13 Folgen, gti 605267f4) = Staffel 1, nur 134. B0G1KJL6FL (15 Folgen, laut Adresse Staffel 2) = Il Teatrino (13) plus OVA (2), auch bei aniSearch (4460, 5020). Die Seitenadresse stand schon in der Notiz beider Belege.
+- **Monster Rancher (1469/13201, 25.12.2026):** B0D5843NGD (26) und B0CVLG57S5 (22) = 1469 (48 Folgen); B0CVKVFXYC (25, Amazons Staffel 3) = 13201, auf Deutsch laut Anime2You 823212.

@@ -10,6 +10,7 @@ import type { Title } from '../../shared/types.ts'
 import { ladeHandbelege } from './dub-confirmed.ts'
 import { haengeBelegeAn } from './belege-anhaengen.ts'
 import { ROOT } from './util.ts'
+import { abrufeErlaubt } from './nie-abrufen.ts'
 import {
   WIEDERHOLUNG_TAGE,
   erneutSeit,
@@ -22,14 +23,15 @@ import {
 /** Ein ehrlicher Abruf: dieselbe Kennung wie die Linkprüfung, deutsche Fassung der Seite. */
 export async function holeNetflixTitelseite(url: string): Promise<{ status: number; text: string }> {
   const kennung = /\/title\/(\d+)/.exec(url)?.[1]
-  const res = await fetch(`https://www.netflix.com/de/title/${kennung}`, {
-    redirect: 'follow',
+  const res = await abrufeErlaubt(`https://www.netflix.com/de/title/${kennung}`, {
     signal: AbortSignal.timeout(15000),
     headers: {
       'User-Agent': 'anime-kalender.de/1.0 (+https://anime-kalender.de; kontakt@anime-kalender.de)',
       'Accept-Language': 'de-DE,de;q=0.9',
     },
   })
+  /* Weiterleitung zu einem nie abgerufenen Host: keine Auskunft, wie eine Zeitüberschreitung. */
+  if (!res) return { status: 0, text: '' }
   return { status: res.status, text: res.status === 200 ? await res.text() : '' }
 }
 

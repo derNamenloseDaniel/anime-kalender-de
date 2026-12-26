@@ -12,10 +12,15 @@ import { istAusgeblendet } from '../../lib/ecchi.ts'
  * a Slime" zeigte deshalb allein Staffel 4 als verwandten Eintrag, „I've Been
  * Killing Slimes" gar nichts, obwohl es eine zweite Staffel gibt (gemeldet
  * von Daniel, 12.08.2026).
+ *
+ * `vorab`: Reihen, die mit der Titelseite kamen (`shared/titel-start.ts`); für sie wird die Datei nicht geholt.
  */
-export function useReihe(title: Title | undefined): FranchiseMember[] {
+export function useReihe(title: Title | undefined, vorab?: Franchises): FranchiseMember[] {
   const [franchises, setFranchises] = useState<Franchises>({})
+  const ausSeite = title && vorab?.[title.franchiseId ?? title.id]
+  const brauchtDatei = ausSeite === undefined
   useEffect(() => {
+    if (!brauchtDatei) return
     let alive = true
     loadFranchisesNachTiteln().then((f) => {
       if (alive) setFranchises(f)
@@ -23,12 +28,12 @@ export function useReihe(title: Title | undefined): FranchiseMember[] {
     return () => {
       alive = false
     }
-  }, [])
+  }, [brauchtDatei])
 
   return useMemo((): FranchiseMember[] => {
     if (!title) return []
-    return franchises[title.franchiseId ?? title.id] ?? []
-  }, [franchises, title])
+    return ausSeite ?? franchises[title.franchiseId ?? title.id] ?? []
+  }, [franchises, title, ausSeite])
 }
 
 /**

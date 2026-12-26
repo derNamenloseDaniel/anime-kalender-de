@@ -86,7 +86,7 @@ pruefe('zweifelAn: Kennung an mehreren Titeln', zweifelAn(frisch, angebot, 'prim
 const seite = (name: string, seriesId: string, deutschImAngebot: boolean, katalogArt = 'de') => ({ url: `https://www.crunchyroll.com/de/${name}`, seriesId, katalog: katalogArt, deutschImAngebot })
 const perName = crKatalogNein({
   katalog,
-  dub: [seite('maken-ki', 'GM1', false), seite('domestic-girlfriend', 'GD1', false), seite('doppelt', 'GX1', false), seite('doppelt', 'GX2', false), seite('nur-us', 'GU1', false, 'us'), seite('mit-ja', 'GJ1', true), seite('show-b', 'GB9', false)],
+  dub: [seite('maken-ki', 'GM1', false), seite('maken-ki', 'GM9', true, 'us'), seite('domestic-girlfriend', 'GD1', false), seite('doppelt', 'GX1', false), seite('doppelt', 'GX2', false), seite('nur-us', 'GU1', false, 'us'), seite('mit-ja', 'GJ1', true), seite('show-b', 'GB9', false)],
 })
 pruefe('Adressname: Serie nicht im Katalog, Messung verneint (zwei Titel)', perName(titel('Maken-Ki!')) === true && perName(titel('Domestic Girlfriend')) === true)
 pruefe('Adressname: nur exakt, kein Anfang', perName(titel('Maken-Ki! Battling Venus')) === false)

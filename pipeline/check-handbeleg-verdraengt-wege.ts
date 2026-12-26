@@ -101,6 +101,9 @@ try {
   pruefe('ein Disc-Weg gleichen Namens verdeckt den Stream nicht', wege2(eigen(900419, 'Netflix', 'https://shop.example/n', 'buy')), ['Netflix', 'Netflix', 'RTL+', 'RTL+ Max Amazon Channel'])
   pruefe('Nein-Handbeleg zu Prime gilt dem Amazon-Kanal', wege2(eigen(900420, 'Videobuster', 'https://v/e'), new Set(['900420|primevideo']), new Set(), aniverse), ['Videobuster'])
   pruefe('Nein-Handbeleg zu Prime nimmt keine andere Seite', wege2(eigen(900421, 'Videobuster', 'https://v/f'), new Set(['900421|primevideo'])), ['Videobuster', 'Netflix', 'RTL+'])
+  pruefe('derselbe Anbieter unter anderem Namen (Werbetarif) kommt nicht doppelt', wege2(eigen(900422, 'Netflix mit Werbung', 'https://www.netflix.com/title/80000002')), ['Netflix mit Werbung', 'RTL+', 'RTL+ Max Amazon Channel'])
+  const mitStrom = { ...eigen(900423, 'Videobuster', 'https://v/g'), streams: [{ platform: 'netflix', url: 'https://www.netflix.com/title/80000001' }] } as Title
+  pruefe('mit Stream bleibt der Ton ohne Deutsch draußen', wege2(mitStrom, new Set(), new Set(), crJw), ['Videobuster'])
   const { amazonKanalName } = await import('./lib/amazon-kanal-name.ts')
   pruefe('Kanalname', ['Aniverse Amazon Channel', 'ADN'].map(amazonKanalName), ['Amazon Prime (Aniverse)', 'Amazon Prime (ADN)'])
 

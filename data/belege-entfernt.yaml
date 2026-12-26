@@ -1091,3 +1091,18 @@
   grund: 'Seite hat 24 Folgen und gehört laut aniSearch zu Staffel 2 (20485), nicht zu den 2 Specials'
   entferntAm: '2026-12-25'
   wegEntfaellt: true
+- anilistId: 13201
+  url: https://www.amazon.de/gp/video/detail/B0CVLG57S5
+  grund: 'Seite hat 22 Folgen und ist mit B0D5843NGD (26) die erste Serie (1469, 48 Folgen); die 25 Folgen dieses Titels stehen auf B0CVKVFXYC'
+  entferntAm: '2026-12-25'
+  wegEntfaellt: true
+- anilistId: 3231
+  url: https://www.amazon.de/gp/video/detail/B0C8WS43WW
+  grund: 'Seite der ersten Staffel (134, 13 Folgen); Il Teatrino steht mit der OVA auf B0G1KJL6FL (15 Folgen, laut Adresse Staffel 2, auch bei aniSearch)'
+  entferntAm: '2026-12-25'
+  wegEntfaellt: true
+- anilistId: 4765
+  url: https://www.amazon.de/gp/video/detail/B0C8WS43WW
+  grund: 'Seite der ersten Staffel (134, 13 Folgen); die OVA steht mit Il Teatrino auf B0G1KJL6FL (15 Folgen = 13 + 2, auch bei aniSearch)'
+  entferntAm: '2026-12-25'
+  wegEntfaellt: true

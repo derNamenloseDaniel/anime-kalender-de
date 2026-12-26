@@ -20,7 +20,7 @@ import { vorschlaegeAusAllenSammelartikeln } from '../lib/sammelartikel.ts'
 import { alsMeldung } from '../lib/anime2you-uebernahme.ts'
 import type { GespeicherterVorschlag } from '../lib/anime2you-bestand.ts'
 import { baueNews, type NewsHistorie } from '../lib/news.ts'
-import { traegeAltbestandEin, vorigeWatchAdressen } from '../lib/news-altbestand.ts'
+import { HAND_ALTBESTAND, traegeAltbestandEin, traegeHandAltbestandEin, vorigeWatchAdressen, type HandAltbestand } from '../lib/news-altbestand.ts'
 import { ladeGeschichten, ohneWiderlegteErstmaligkeit } from '../lib/titel-geschichte.ts'
 import { omuTitelAusKatalog, ohneUntertitelMeldungen } from '../lib/news-omu.ts'
 import { belegeFuerAlle, type BelegGedaechtnis } from '../lib/beleg-lesung.ts'
@@ -81,6 +81,7 @@ export function schreibeKernUndNews({ releases, events, titles, meta, bekannteSe
     const newsHistorie = readJson<NewsHistorie>('data/news-historie.json', { zuerst: {} })
     const gehalten = nimmVerlaufHeraus(newsHistorie, zurueckgestellt(meta).releases)
     traegeAltbestandEin(newsHistorie, [...titles.values()], bekannteSeiten)
+    traegeHandAltbestandEin(newsHistorie, readJson<HandAltbestand[]>(HAND_ALTBESTAND, []))
     const meldungen = entdoppeleUndMelde(messungenFuerFolgen(belegeFuerAlle(baueNews(
       [...titles.values(), ...cartoonsAusReleases(releases)],
       releases,

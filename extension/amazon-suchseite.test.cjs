@@ -132,7 +132,7 @@ function lauf(pfad, suche, { auftrag = null, liste = {}, suchStand = {}, briefka
         },
       },
     },
-    window: { addEventListener() {}, location: { pathname: pfad, search: suche } }, MutationObserver: class { observe() {} }, requestAnimationFrame: () => 0,
+    window: { addEventListener() {}, location: { pathname: pfad, search: suche } }, MutationObserver: class { observe() {} disconnect() {} takeRecords() { return [{}] } /* meldet immer „geändert" */ }, requestAnimationFrame: () => 0,
     /*
       Der Briefkasten antwortet, was der Aufrufer vorgibt — sonst lässt sich der
       Zustand „Erwartung bestätigt" nicht nachstellen. Sie liegt seit dem

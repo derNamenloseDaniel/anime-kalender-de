@@ -1,6 +1,6 @@
 import { nachFehlern } from './anisearch-sperre.ts'
 import { anisearchKopf } from './anisearch-api.ts'
-import { log, warn } from './util.ts'
+import { log, readJson, warn } from './util.ts'
 
 /**
  * **Eigene Kopien der aniSearch-Cover** (11.10.2026, Daniel: herunterladen und selbst ausliefern ist erlaubt, nie hotlinken; R2 als Ziel).
@@ -61,10 +61,13 @@ const BILD_ORDNER = 'anisearch'
 export const NEU_VERSUCHEN_VOR = '2026-11-03'
 const neuVersuchen = (e: CoverEintrag): boolean => e.grund === 'nicht-gefunden' && e.stand < NEU_VERSUCHEN_VOR
 
+/** Seiten mit Vermerk `a18`: ihr Bild wird nicht gespiegelt, es bliebe sonst ungeprüft öffentlich (`ab18-bild.ts`). */
+const ab18Seiten = (): Set<string> => new Set(Object.entries(readJson<Record<string, { a18?: 1 }>>('data/anisearch-eintraege.json', {})).filter(([, e]) => e.a18).map(([id]) => id))
+
 /** aniSearch-Kennungen der Titel ohne Cover, die noch nicht im Manifest stehen (oder als alt „nicht-gefunden“ neu zu versuchen sind), aufsteigend. Titelkennung = 10.000.000 + aniSearch-Kennung. */
-export function offeneKennungen(titel: { id: number; coverImage?: string }[], manifest: Manifest): string[] {
+export function offeneKennungen(titel: { id: number; coverImage?: string }[], manifest: Manifest, ab18: ReadonlySet<string> = ab18Seiten()): string[] {
   const ids = titel.filter((t) => t.id >= ANISEARCH_ID_BASIS && !t.coverImage).map((t) => String(t.id - ANISEARCH_ID_BASIS))
-  return [...new Set(ids)].filter((id) => !manifest[id] || neuVersuchen(manifest[id]!)).sort((a, b) => Number(a) - Number(b))
+  return [...new Set(ids)].filter((id) => !ab18.has(id) && (!manifest[id] || neuVersuchen(manifest[id]!))).sort((a, b) => Number(a) - Number(b))
 }
 
 /**
@@ -80,7 +83,7 @@ export function adresseAus(cover: unknown): string | undefined {
 /** Die Adresse, die das Muster der Seiten vorgibt (2.601 von 2.705 archivierten Seiten bestätigt, 11.10.2026): `<Kennung/1000 abgerundet>/<Kennung>_300.webp`. */
 export const adresseAusKennung = (id: string): string => `${BILD_HOST}images/anime/cover/${Math.floor(Number(id) / 1000)}/${id}_300.webp`
 
-/** Die Stufe des Kennzeichens am Cover (18 = Hentai, kleinere Werte = Ecchi o. Ä.); fehlt es, 0. */
+/** Die Stufe des Kennzeichens am Cover (18 oder 16, kein Hentai-Urteil; `hentai.ts`); fehlt es, 0. */
 const nsfwStufe = (cover: unknown): number => Number((cover as { nsfw?: number } | null | undefined)?.nsfw) || 0
 
 /**

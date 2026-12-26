@@ -519,7 +519,7 @@ pruefe('ein zweiter Abruf derselben Staffel verdoppelt nichts', folgen.size === 
   }
   const ok = (j) => async () => ({ ok: true, json: async () => j })
 
-  const lauf = async (holen, url) => {
+  const lauf = async (holen, url, durchgang = true) => {
     const s = seite(holen)
     const log = { anfragen: 0, zeigt: [], setze: [], signale: [], zweit: null }
     const knopf = { parentNode: { appendChild: (k) => (log.zweit = k) } }
@@ -532,6 +532,7 @@ pruefe('ein zweiter Abruf derselben Staffel verdoppelt nichts', folgen.size === 
       setze: (b) => log.setze.push(b),
       signal: (d) => log.signale.push(d),
       anfrage: () => log.anfragen++,
+      sofort: () => durchgang,
     })
     return log
   }
@@ -551,6 +552,11 @@ pruefe('ein zweiter Abruf derselben Staffel verdoppelt nichts', folgen.size === 
 
       l = await lauf(ok(stand), BLEACH)
       pruefe('Adresse in ziele (Bleach, andere Schreibweise) → alter Weg, kein Hinweis', l.anfragen === 1 && l.setze[0] === false && !l.zweit && !l.signale.length, l)
+
+      l = await lauf(ok(stand), BLEACH, false)
+      pruefe('Offen, ohne Durchgang: beim Öffnen läuft nichts, nur der Knopf steht da', l.anfragen === 0 && !l.setze.length && l.zeigt.length === 1 && l.zeigt[0][0] === '▸ prüfen und melden' && typeof l.zeigt[0][1].klick === 'function' && !l.zeigt[0][1].laeuft, l)
+      l.zeigt[0][1].klick()
+      pruefe('… der Klick beginnt mit dem Sammeln', l.anfragen === 1 && l.setze[0] === false && /sammle Folgen/.test(l.zeigt.at(-1)[0]) && l.zeigt.at(-1)[1].laeuft === true, l)
 
       l = await lauf(async () => { throw new Error('Failed to fetch') }, NARUTO)
       pruefe('Prüfstand nicht erreichbar → alter Weg', l.anfragen === 1 && l.setze[0] === false && !l.zweit, l)
@@ -580,7 +586,7 @@ pruefe('ein zweiter Abruf derselben Staffel verdoppelt nichts', folgen.size === 
       const BAND = 'https://www.disneyplus.com/de-de/browse/entity-8cc06990-0faf-4a7e-ac1f-fb74cb4b9286'
       const KENNUNG = '8cc06990-0faf-4a7e-ac1f-fb74cb4b9286'
       const mit = (bekannt) => ({ ...stand, anbieter: [stand.anbieter[0], { ...stand.anbieter[1], ...(bekannt ? { bekannt } : {}) }] })
-      const durchlauf = async (pruefstand, erwartetVorher, gemeldet = 0) => {
+      const durchlauf = async (pruefstand, erwartetVorher, gemeldet = 0, durchgang = true) => {
         const s = seite(ok(pruefstand))
         const log = { anfragen: 0, zeigt: [], setze: [], signale: [], zweit: null }
         const knopf = { parentNode: { appendChild: (k) => (log.zweit = k) } }
@@ -594,6 +600,7 @@ pruefe('ein zweiter Abruf derselben Staffel verdoppelt nichts', folgen.size === 
           signal: (d) => log.signale.push(d),
           anfrage: () => log.anfragen++,
           zahlen: () => ({ erwartet: erwartetVorher, gemeldet }),
+          sofort: () => durchgang,
         })
         return { s, log }
       }
@@ -602,7 +609,13 @@ pruefe('ein zweiter Abruf derselben Staffel verdoppelt nichts', folgen.size === 
       pruefe('Seite hat 15, Datensatz 11 (Zahl schon da): nicht beantwortet, Hinweis „Neue Folgen 12–15"', log.setze[0] === false && /^Neue Folgen 12–15 · prüfen und melden$/.test(log.zeigt[0][0]) && !log.zweit && !log.signale.length, log)
       pruefe('Dabei wird gesammelt', log.anfragen === 1, log)
 
-      let r = await durchlauf(mit({ [KENNUNG]: 11 }), 0)
+      let r = await durchlauf(mit({ [KENNUNG]: 11 }), 0, 0, false)
+      r.s.modul.folgenZahl(15, 0)
+      pruefe('Ohne Durchgang: neue Folgen stehen am Knopf, gesammelt wird erst nach dem Klick', r.log.anfragen === 0 && r.log.zeigt.at(-1)[0] === '▸ Neue Folgen 12–15 · prüfen und melden' && r.log.setze.length === 1, r.log)
+      r.log.zeigt.at(-1)[1].klick()
+      pruefe('… dann aber wie im Durchgang', r.log.anfragen === 1 && r.log.setze.at(-1) === false, r.log)
+
+      r = await durchlauf(mit({ [KENNUNG]: 11 }), 0)
       pruefe('Zahl noch unbekannt: zunächst „beantwortet"', r.log.setze[0] === true && /im Datensatz beantwortet/.test(r.log.zeigt[0][0]), r.log)
       r.s.modul.folgenZahl(15, 0)
       pruefe('Kommt die Zahl später, kippt der Kasten auf „Neue Folgen 12–15"', r.log.setze.at(-1) === false && /Neue Folgen 12–15/.test(r.log.zeigt.at(-1)[0]) && r.log.anfragen === 1, r.log)

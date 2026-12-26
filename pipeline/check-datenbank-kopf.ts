@@ -327,7 +327,7 @@ console.log('\nVerdrahtung')
   pruefe('Vorladen: Staffeln zusammengefasst oder Ecchi an (nicht die Vorgabe) holen keine Bilder', bildLinks(lauf(bilder, '#/datenbank', { groupSeasons: '1' })).length === 0 && bildLinks(lauf(bilder, '#/datenbank', { ecchiZeigen: '1' })).length === 0)
   pruefe('Vorladen: ein `<` in einer Bildadresse bricht das Skript nicht aus (als \\u003c)', !vorladeSkript({ base: '/', kennungen: {}, ersatz: 'e', bilder: [{ src: 'https://x/</script>.jpg' }] }).slice(8, -9).includes('</script>'))
   const bau = readFileSync(new URL('../vite.config.ts', import.meta.url), 'utf8')
-  pruefe('Verdrahtung: der Bau gibt die ersten Titel der Kopfdatei als Bilder ins Skript', bau.includes('bilder = kopfBilder(k.titles)') && bau.includes('woche, datenbank, saison, bilder, bilderMorgen })'))
+  pruefe('Verdrahtung: der Bau gibt die ersten Titel der Kopfdatei als Bilder ins Skript', bau.includes('bilder = kopfBilder(k.titles)') && bau.includes('woche, datenbank, saison, bilder, bilderMorgen, pakete, kopfBilder: kopfAnsicht })'))
   pruefe('Verdrahtung: der Folgetag zählt nur, wenn die Datei ihn trägt, und bringt seine eigenen Bilder mit', bau.includes('datenbank = { von: k.stand, bis: k.morgen?.tag ?? k.stand }') && bau.includes('if (k?.morgen) bilderMorgen = kopfBilder(kopfSeite(k, k.morgen.tag).titles)'))
 }
 

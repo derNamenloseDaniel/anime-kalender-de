@@ -6,15 +6,18 @@ import { eigeneKennungen, uebersetzteKopie } from './tools/vite-kennungen.ts'
 import { datenKennung } from './tools/daten-kennung.ts'
 import { NACH_DEM_BAU_UMGESCHRIEBEN, dateiKennungen, schreibeDateienInMeta } from './tools/daten-kennungen.ts'
 import { vorladeSkript } from './tools/vite-vorladen.ts'
-import { kopfBilder } from './tools/vite-vorladen-bilder.ts'
+import { kopfAnsichtBilder, kopfBilder } from './tools/vite-vorladen-bilder.ts'
+import { ansichtPakete, type Paket } from './tools/vite-vorladen-pakete.ts'
 import { iconKennungen } from './tools/icon-kennung.mjs'
-import { readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { quellBaum } from './tools/quell-baum.ts'
 import { lesePatchnotesDateien } from './pipeline/lib/patchnotes.ts'
 import { patchKennung } from './shared/patchnotes.ts'
 import { kopfSeite } from './shared/datenbank-kopf.ts'
 import { saisonKopfFenster } from './shared/saison-kopf.ts'
+import { START_KOEPFE } from './shared/start-koepfe.ts'
+import { toIsoDate } from './shared/time.ts'
 
 // Basis-Pfad: die Seite liegt an der Wurzel ihrer Domain (anime-kalender.de); CI baut mit PAGES_BASE=/
 const base = process.env.PAGES_BASE ?? '/'
@@ -82,7 +85,7 @@ function versionDatei() {
 function datenVorladen() {
   return {
     name: 'daten-vorladen',
-    transformIndexHtml(html: string) {
+    transformIndexHtml(html: string, ctx: { bundle?: unknown }) {
       let woche: { von: string; bis: string } | undefined
       try {
         const w = JSON.parse(readFileSync(new URL('./public/data/woche.json', import.meta.url), 'utf8'))
@@ -110,7 +113,15 @@ function datenVorladen() {
       } catch {
         // Ohne Kopfdatei startet die Saison aus den vollen Dateien.
       }
-      return html.replace('</head>', `    ${vorladeSkript({ base, kennungen: adressKennungen, ersatz: buildId, woche, datenbank, saison, bilder, bilderMorgen })}\n  </head>`)
+      /* „News“ und „Entdecken“ (`pipeline/lib/start-koepfe.ts`): der Tag aus den Daten, nicht von der Uhr, sonst ergäbe derselbe Stand morgen einen anderen Bau. */
+      const lies = (name: string) => {
+        const pfad = resolve(uebersetzt, `${name}.json`)
+        return existsSync(pfad) ? JSON.parse(readFileSync(pfad, 'utf8')) : undefined
+      }
+      const kopfAnsicht = kopfAnsichtBilder({ news: lies(START_KOEPFE.news), entdecken: lies(START_KOEPFE.entdecken) }, toIsoDate(new Date(lies('meta').generatedAt)))
+      /* Im Entwicklungsserver gibt es kein Bündel. */
+      const pakete = ctx.bundle ? ansichtPakete(ctx.bundle as Record<string, Paket>, base) : []
+      return html.replace('</head>', `    ${vorladeSkript({ base, kennungen: adressKennungen, ersatz: buildId, woche, datenbank, saison, bilder, bilderMorgen, pakete, kopfBilder: kopfAnsicht })}\n  </head>`)
     },
   }
 }

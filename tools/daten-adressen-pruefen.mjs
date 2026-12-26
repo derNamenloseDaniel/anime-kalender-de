@@ -2,12 +2,16 @@
 /**
  * Prüft am gebauten `dist/`, dass die Datenadressen die Inhalts-Kennung der Datei tragen (`tools/daten-kennungen.ts`):
  * `meta.json` nennt `dateien`, die Vorlade-Links im HTML tragen genau diese Kennungen (meta und patchnotes: die Code-Version),
+ * jede Kopfdatei (`shared/start-koepfe.ts`) ist dabei, die vorgeladenen Pakete der Ansichten liegen im Bau, ihre größten Bilder sind die aus den ausgelieferten Kopfdateien,
  * und das Bündel kennt sie, aus denen `loadJson()` seine Adressen baut. `dateien` wird am ausgelieferten `dist/data` neu gerechnet.
  * Aufruf: node tools/daten-adressen-pruefen.mjs [--dist <ordner>]
  */
-import { readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
+import { START_KOEPFE } from '../shared/start-koepfe.ts'
+import { toIsoDate } from '../shared/time.ts'
 import { NACH_DEM_BAU_UMGESCHRIEBEN, dateiKennungen } from './daten-kennungen.ts'
+import { kopfAnsichtBilder } from './vite-vorladen-bilder.ts'
 
 const arg = (name, vorgabe) => resolve(process.argv.includes(name) ? process.argv[process.argv.indexOf(name) + 1] : vorgabe)
 const dist = arg('--dist', join(import.meta.dirname, '..', 'dist'))
@@ -32,7 +36,21 @@ for (const [, , datei, v] of vorgeladen) {
   if (v !== soll) fehler.push(`Vorladen ${datei}: ?v=${v}, erwartet ${soll}`)
 }
 const vorgeladeneDateien = vorgeladen.map((m) => m[2])
-for (const datei of ['meta.json', 'titles-core.json', 'releases.json', 'events.json']) if (!vorgeladeneDateien.includes(datei)) fehler.push(`Vorladen: ${datei} fehlt`)
+/* Fehlte eine Kopfdatei, startete ihre Ansicht still wieder aus den vollen Dateien. */
+for (const datei of ['meta.json', 'titles-core.json', 'releases.json', 'events.json', ...Object.values(START_KOEPFE).map((n) => `${n}.json`)]) if (!vorgeladeneDateien.includes(datei)) fehler.push(`Vorladen: ${datei} fehlt`)
+
+/** Die Paketliste des Vorlade-Skripts (`tools/vite-vorladen-pakete.ts`). */
+const pakete = [...new Set([...(/ pakete = (\[.*?\]), nimm = /.exec(html)?.[1] ?? '').matchAll(/"(\/[^"]+\.(?:js|css))"/g)].map((m) => m[1]))]
+if (pakete.length === 0) fehler.push('Vorladen: kein Paket einer Ansicht')
+for (const p of pakete) if (!existsSync(join(dist, p))) fehler.push(`Vorladen: Paket ${p} fehlt im Bau`)
+
+/* Nachgerechnet aus `dist/data`: Fehlte die Übergabe in `vite.config.ts`, lüde das größte Bild still wieder erst nach dem Bündel. */
+const kopfVon = (ansicht) => {
+  const pfad = join(datenOrdner, `${START_KOEPFE[ansicht]}.json`)
+  return existsSync(pfad) ? JSON.parse(readFileSync(pfad, 'utf8')) : undefined
+}
+const bilder = JSON.stringify(kopfAnsichtBilder({ news: kopfVon('news'), entdecken: kopfVon('entdecken') }, toIsoDate(new Date(JSON.parse(lies('data/meta.json')).generatedAt)))).replace(/</g, '\\u003c')
+if (!html.includes(` kopfBilder = ${bilder}, pakete = `)) fehler.push(`Vorladen: Bilder der Ansichten sind nicht ${bilder}`)
 
 const buendel = readdirSync(join(dist, 'assets')).filter((n) => n.endsWith('.js')).map((n) => lies(join('assets', n))).join('\n')
 for (const [name, kennung] of eintraege) if (!buendel.includes(`"${name}":"${kennung}"`)) fehler.push(`Bündel kennt ${name}:${kennung} nicht`)
@@ -42,4 +60,4 @@ if (fehler.length) {
   console.error('✖ Daten-Adressen:', fehler.join('; '))
   process.exit(1)
 }
-console.log(`  ✓ Daten-Adressen: ${eintraege.length} Kennungen in meta.json, Vorladen und Bündel gleich (${vorgeladen.length} vorgeladene Links)`)
+console.log(`  ✓ Daten-Adressen: ${eintraege.length} Kennungen in meta.json, Vorladen und Bündel gleich (${vorgeladen.length} vorgeladene Links, ${pakete.length} Paketdateien)`)

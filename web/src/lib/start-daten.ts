@@ -5,6 +5,7 @@ import { kopfGiltHeute } from '@shared/datenbank-kopf.ts'
 import { saisonKopfGiltHeute } from '@shared/saison-kopf.ts'
 import { loadDataset, loadDatenbankKopfStart, loadMeta, loadSaisonKopfStart, loadWochenStart, type DatenbankStart, type Dataset, type SaisonStart, type WochenStart } from './data.ts'
 import { saisonLage, saisonStartMoeglich } from './saison-start.ts'
+import { ansichtLage, ansichtStartFuer, ladeAnsichtStart, listeBrauchtVoll, mitPaket, type AnsichtStart } from './ansicht-start.ts'
 import { istVorgabe } from './datenbank-kopf-start.ts'
 import { ecchiZeigen } from './ecchi.ts'
 import { setzeTabTitelQuelle, type AppRoute } from './router.ts'
@@ -121,11 +122,12 @@ interface Startteile {
   dbTeil?: DatenbankStart
   metaTeil?: DataMeta
   saisonTeil?: SaisonStart
+  kopfTeil?: AnsichtStart
   titelTeil?: TitelStart
 }
 
 /** Steht die Ansicht aus einem Startteil, folgen die vollen Dateien (`planeNachladen`) und danach die Nachlade-Pakete. */
-function useNachladen({ teil, dbTeil, metaTeil, saisonTeil, titelTeil }: Startteile, voll: Dataset | undefined, starteVoll: () => void): void {
+function useNachladen({ teil, dbTeil, metaTeil, saisonTeil, kopfTeil, titelTeil }: Startteile, voll: Dataset | undefined, starteVoll: () => void): void {
   useEffect(() => {
     if ((!teil && !dbTeil && !metaTeil) || titelTeil || voll) return
     return planeNachladen(starteVoll, dbTeil ? 'main img' : undefined)
@@ -133,6 +135,7 @@ function useNachladen({ teil, dbTeil, metaTeil, saisonTeil, titelTeil }: Startte
   /* Auf der Titelseite haben die Bilder und die kleinen Dateien des Panels Vorrang, nicht die der Woche dahinter. */
   useEffect(() => (titelTeil && !voll ? planeNachladen(starteVoll, titelNachladen()) : undefined), [titelTeil, voll, starteVoll])
   useEffect(() => (saisonTeil && !voll ? planeNachladen(starteVoll, 'main img') : undefined), [saisonTeil, voll, starteVoll])
+  useEffect(() => (kopfTeil && !voll ? planeNachladen(starteVoll, 'main img') : undefined), [kopfTeil, voll, starteVoll])
 
   /* Erst wenn der volle Datensatz da ist, liegen die Nachlade-Pakete im Leerlauf bereit. */
   useEffect(() => (voll ? nachladeVorwaermen() : undefined), [voll])
@@ -146,26 +149,11 @@ function useTabTitelQuelle(data: Dataset | undefined): void {
   }, [data])
 }
 
-/**
- * **Die Daten der App: erst die Woche, dann alles.**
- *
- * Die Wochenansicht startet aus `woche-kacheln.json` (≈ 18 KB gzip, nur Kachelfelder, `shared/wochen-kacheln.ts`; 25.10.2026) statt aus den vollen Dateien (≈ 317 KB) und lädt die vollen Dateien danach im Hintergrund (`planeNachladen`).
- * `data` ist die Wochen-Datei nur, solange sie für diese Ansicht reicht (Woche und heute in ihrer Woche, Wochenansicht);
- * jede andere Ansicht und jedes Panel warten auf `voll` und lösen das Laden sofort aus. `voll` kommt als Übergang (`startTransition`): das Neuzeichnen mit allen Daten läuft in Zeitscheiben statt als eine lange Aufgabe. Fehlt oder veraltet die
- * Wochen-Datei, läuft der Start wie vorher.
- */
-export function useStartdaten(route: AppRoute, heute: string, schalter: DbSchalterLage = OHNE_SCHALTER): Startdaten {
+/** Der volle Datensatz: einmal geladen, nach einem Fehler auf Anlass oder per Knopf erneut. Gezeigt wird er erst, wenn der Riegel der Titelseite offen ist. */
+function useVollenDatensatz(riegel: { current: Riegel | undefined }): { voll?: Dataset; error?: string; starteVoll: () => void; neuLaden: () => void } {
   const [voll, setVoll] = useState<Dataset>()
-  const [teil, setTeil] = useState<WochenStart>()
-  const [dbTeil, setDbTeil] = useState<DatenbankStart>()
-  const [metaTeil, setMetaTeil] = useState<DataMeta>()
-  const [saisonTeil, setSaisonTeil] = useState<SaisonStart>()
-  const [titelTeil, setTitelTeil] = useState<TitelStart>()
   const [error, setError] = useState<string>()
   const geladen = useRef(false)
-  const startRoute = useRef(route)
-  const startSchalter = useRef(schalter)
-  const riegel = useRef<Riegel | undefined>(undefined)
 
   const starteVoll = useCallback(() => {
     if (geladen.current) return
@@ -181,7 +169,7 @@ export function useStartdaten(route: AppRoute, heute: string, schalter: DbSchalt
         console.warn(e.message)
         setError(e.message)
       })
-  }, [])
+  }, [riegel])
 
   /* „Erneut versuchen“ der Fehleranzeige: der Besucher bleibt auf der Seite, es läuft wieder der normale Ladezustand. */
   const neuLaden = useCallback(() => {
@@ -189,18 +177,44 @@ export function useStartdaten(route: AppRoute, heute: string, schalter: DbSchalt
     setError(undefined)
     starteVoll()
   }, [starteVoll])
+  return { voll, error, starteVoll, neuLaden }
+}
+
+/**
+ * **Die Daten der App: erst die Woche, dann alles.**
+ *
+ * Die Wochenansicht startet aus `woche-kacheln.json` (≈ 18 KB gzip, nur Kachelfelder, `shared/wochen-kacheln.ts`; 25.10.2026) statt aus den vollen Dateien (≈ 317 KB) und lädt die vollen Dateien danach im Hintergrund (`planeNachladen`).
+ * `data` ist die Wochen-Datei nur, solange sie für diese Ansicht reicht (Woche und heute in ihrer Woche, Wochenansicht);
+ * jede andere Ansicht und jedes Panel warten auf `voll` und lösen das Laden sofort aus. `voll` kommt als Übergang (`startTransition`): das Neuzeichnen mit allen Daten läuft in Zeitscheiben statt als eine lange Aufgabe. Fehlt oder veraltet die
+ * Wochen-Datei, läuft der Start wie vorher.
+ */
+export function useStartdaten(route: AppRoute, heute: string, schalter: DbSchalterLage = OHNE_SCHALTER): Startdaten {
+  const riegel = useRef<Riegel | undefined>(undefined)
+  const { voll, error, starteVoll, neuLaden } = useVollenDatensatz(riegel)
+  const [teil, setTeil] = useState<WochenStart>()
+  const [dbTeil, setDbTeil] = useState<DatenbankStart>()
+  const [metaTeil, setMetaTeil] = useState<DataMeta>()
+  const [saisonTeil, setSaisonTeil] = useState<SaisonStart>()
+  const [kopfTeil, setKopfTeil] = useState<AnsichtStart>()
+  const [titelTeil, setTitelTeil] = useState<TitelStart>()
+  const startRoute = useRef(route)
+  const startSchalter = useRef(schalter)
 
   useEffect(() => {
     const erste = startRoute.current
-    /* Abo, Quellen, Impressum, Datenschutz lesen höchstens `meta`: Sie zeichnen aus `meta.json` (`routen-daten.ts`), die vollen Dateien folgen im Hintergrund. */
+    /* Abo, Quellen, Impressum, Datenschutz lesen höchstens `meta`, „Verpasst?“ ohne Favoriten auch: Sie zeichnen aus `meta.json` (`routen-daten.ts`), die vollen Dateien folgen im Hintergrund. */
     if (brauchtNurMeta(erste)) {
-      loadMeta().then(setMetaTeil).catch(starteVoll)
+      mitPaket(loadMeta, erste.view)().then(setMetaTeil).catch(starteVoll)
+      if (listeBrauchtVoll(erste)) starteVoll()
       return
     }
     /* Die Datenbank in der Vorgabe startet aus der Kopfdatei; sie gilt am Tag ihres Baus und am Tag danach, sonst läuft der Start wie vorher. */
     if (datenbankStartMoeglich(erste, startSchalter.current)) return holeDatenbankKopf(heute, setDbTeil, starteVoll)
     /* Der Reiter „Jetzt“ der Saison startet aus ihrer Kopfdatei (`saison-start.ts`). */
-    if (saisonStartMoeglich(erste)) return holeKopf(heute, setSaisonTeil, starteVoll, loadSaisonKopfStart, saisonKopfGiltHeute)
+    if (saisonStartMoeglich(erste)) return holeKopf(heute, setSaisonTeil, starteVoll, mitPaket<SaisonStart>(loadSaisonKopfStart, 'saison'), saisonKopfGiltHeute)
+    /* „News“ und „Entdecken“ starten aus ihrer Kopfdatei (`ansicht-start.ts`). */
+    const kopfAnsicht = ansichtStartFuer(erste)
+    if (kopfAnsicht) return holeKopf(heute, setKopfTeil, starteVoll, mitPaket<AnsichtStart>(() => ladeAnsichtStart(kopfAnsicht), kopfAnsicht), () => true)
     /* Die Titelseite trägt ihren Titel selbst (`titel-start.ts`). */
     if (titelStartMoeglich(erste)) return holeTitelStart(erste, heute, { setTitel: setTitelTeil, setWoche: setTeil, starteVoll, riegel, beiBedienung: (f) => planeNachladen(f, null) })
     /* Das Skript im Kopf der Seite hat schon entschieden, welche Dateien vorgeladen sind (`tools/vite-vorladen.ts`). */
@@ -215,21 +229,22 @@ export function useStartdaten(route: AppRoute, heute: string, schalter: DbSchalt
   const dbGueltig = dbTeil !== undefined && kopfGiltHeute(dbTeil, heute) && datenbankVorgabe(route, schalter)
   /* Kopf und Leiste der Datenbank stehen mit der Kopfdatei auch dann, wenn die Liste schon etwas anderes verlangt: Sie zeigt dann die Ladeanzeige statt der ganzen Seite als Gerüst. */
   const dbAnsicht = dbTeil !== undefined && kopfGiltHeute(dbTeil, heute) && route.view === 'datenbank'
-  /* Die Ansicht aus `meta.json` reicht nur, solange die Adresse nicht mehr verlangt (Ansichtswechsel, Panel). */
-  const metaGueltig = metaTeil !== undefined && brauchtNurMeta(route)
+  /* Die Ansicht aus `meta.json` reicht nur, solange die Adresse nicht mehr verlangt (Ansichtswechsel, Panel, eine Liste ohne ihre vollen Dateien). */
+  const metaGueltig = metaTeil !== undefined && brauchtNurMeta(route) && !(error !== undefined && listeBrauchtVoll(route))
   const saison = saisonLage(saisonTeil, route, heute)
+  const kopf = ansichtLage(kopfTeil, route, error !== undefined)
   const titel = titelLage(titelTeil, route, error !== undefined)
   const wocheReicht = teilGueltig && route.title === undefined
-  const verlangtVoll = ((teil !== undefined || titelTeil !== undefined) && !wocheReicht && !titel.gueltig) || (dbTeil !== undefined && (!dbGueltig || route.title !== undefined)) || (metaTeil !== undefined && !metaGueltig) || (saisonTeil !== undefined && !saison.gueltig)
+  const verlangtVoll = ((teil !== undefined || titelTeil !== undefined) && !wocheReicht && !titel.gueltig) || (dbTeil !== undefined && (!dbGueltig || route.title !== undefined)) || (metaTeil !== undefined && !metaGueltig) || (saisonTeil !== undefined && !saison.gueltig) || (kopfTeil !== undefined && !kopf.gueltig)
   useEffect(() => {
     if (!verlangtVoll) return
     riegel.current?.auf()
     starteVoll()
   }, [verlangtVoll, starteVoll])
-  useNachladen({ teil, dbTeil, metaTeil, saisonTeil, titelTeil }, voll, starteVoll)
+  useNachladen({ teil, dbTeil, metaTeil, saisonTeil, kopfTeil, titelTeil }, voll, starteVoll)
 
   const metaAnsicht = useMemo(() => (metaGueltig && metaTeil ? metaDataset(metaTeil) : undefined), [metaGueltig, metaTeil])
-  const data = voll ?? (teilGueltig ? teil.data : dbAnsicht ? dbTeil.data : undefined) ?? metaAnsicht ?? saison.data ?? titel.hintergrund
+  const data = voll ?? (teilGueltig ? teil.data : dbAnsicht ? dbTeil.data : undefined) ?? metaAnsicht ?? saison.data ?? kopf.data ?? titel.hintergrund
   useTabTitelQuelle(data)
 
   return { data, voll, dbStart: dbTeil, panel: titel.gueltig ? titel.panel : voll ?? titel.panel, ohneTermine: data !== undefined && data === titel.hintergrund, error, neuLaden }

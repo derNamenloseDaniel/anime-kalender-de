@@ -1,0 +1,359 @@
+/**
+ * Zusicherungen zum schnellen Start der Reiter (26.12.2026): Saison, News, „Verpasst?“, Entdecken und Abo zeichnen ohne den vollen Datensatz, auch unter ihrer
+ * echten Adresse (`/saison/`), und zeigen dasselbe wie mit ihm.
+ * 1. Schnitt (`shared/start-koepfe.ts`): Karussell und Ausblendung der News rechnen aus der Kopfdatei wie aus dem vollen Bestand; das Mosaik von „Entdecken“ trägt
+ *    dieselben Cover in derselben Reihenfolge. Der Seitenbau schreibt die Dateien nur, wenn ihre Quellen da sind.
+ * 2. Vorladen (`tools/vite-vorladen.ts`): Das Skript läuft in einer Kulisse; Pfad und Raute ergeben dieselbe Wahl. Pakete und größtes Bild kommen mit.
+ * 3. Weiche (`web/src/lib/ansicht-start.ts`): wer aus der Kopfdatei startet, was ein Fehler bewirkt, wie lange Daten auf ihr Paket warten.
+ * 4. Saison: Kopfdatei und voller Bestand ergeben dieselbe Reihenfolge, auch wenn jede Stufe vorkommt.
+ * Die echte Anzeige prüft `check-ansicht-start-anzeige.ts`. Aufruf: `npm run check:logic` oder `npx tsx pipeline/check-ansicht-start.ts`.
+ */
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import vm from 'node:vm'
+import type { EmpfehlungsDatei } from '../shared/empfehlung-pool.ts'
+import { einstiegeOhneEcchi } from '../shared/entdecken-mosaik.ts'
+import { kinoFilmeAus } from '../shared/kino-filme.ts'
+import { baueSaisonKopf } from '../shared/saison-kopf.ts'
+import { baueEntdeckenKopf, baueNewsKopf } from '../shared/start-koepfe.ts'
+import type { Release, Title } from '../shared/types.ts'
+import { eigeneKennungen, uebersetzteKopie } from '../tools/vite-kennungen.ts'
+import { ansichtPakete, type Paket } from '../tools/vite-vorladen-pakete.ts'
+import { kopfAnsichtBilder } from '../tools/vite-vorladen-bilder.ts'
+import { ohneReiterListen, vorladeSkript } from '../tools/vite-vorladen.ts'
+import { ergaenzeStartKoepfe } from './lib/start-koepfe.ts'
+
+const g = globalThis as Record<string, unknown>
+const speicher = new Map<string, string>()
+g.localStorage = { getItem: (k: string) => speicher.get(k) ?? null, setItem: (k: string, v: string) => void speicher.set(k, v), removeItem: (k: string) => void speicher.delete(k) }
+const fenster: Record<string, unknown> = { localStorage: g.localStorage, addEventListener() {}, removeEventListener() {}, dispatchEvent: () => true, setTimeout, clearTimeout }
+g.window = fenster
+
+let verletzt = 0
+function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
+  if (ok) return void console.log(`  ✓ ${name}`)
+  verletzt++
+  console.error(`  ✖ ${name}${gefunden === undefined ? '' : ` — gefunden: ${JSON.stringify(gefunden)}`}`)
+}
+const gleich = (a: unknown, b: unknown): boolean => JSON.stringify(a) === JSON.stringify(b)
+
+const { baueDataset } = await import('../web/src/lib/data.ts')
+const { kinoFilme } = await import('../web/src/lib/kino-filme.ts')
+const { ohneAusgeblendete } = await import('../web/src/lib/ecchi.ts')
+const { ansichtLage, ansichtStartFuer, listeBrauchtVoll, mitPaket, PAKET_GEDULD_MS } = await import('../web/src/lib/ansicht-start.ts')
+const { zeilenDerSaison } = await import('../web/src/lib/saison.ts')
+const { EMPTY_FILTERS, titelFuerAnsichtGen } = await import('../web/src/lib/filters.ts')
+
+const HEUTE = '2026-12-26'
+const MORGEN = '2026-12-27'
+const tmdb = (n: string): string => `https://image.tmdb.org/t/p/w500/${n}.jpg`
+const titel = (id: number, mehr: object = {}): Title => ({ id, slug: String(id), titleDe: `Titel ${id}`, format: 'TV', genres: ['Action'], keywords: [], streams: [], coverImage: tmdb(String(id)), ...mehr }) as unknown as Title
+const release = (titleId: number, platform: string, firstEpisodeDate: string, mehr: object = {}): Release => ({ slug: `r-${titleId}-${firstEpisodeDate}`, titleId, name: `R ${titleId}`, platform, releaseType: 'movie', sources: [], schedule: { firstEpisodeDate }, ...mehr }) as unknown as Release
+const META = { genres: ['Action', 'Ecchi'], titleCount: 9 } as never
+
+/* 900001 läuft im Kino, 900002 startet morgen, 900003 lief vor Monaten, 900004 Ecchi im Kino, 900005 Ecchi mit Meldung, 900006 Ecchi ohne Meldung, 900007 mit Meldung, kein Kino. */
+const KERN = [titel(900007), titel(900002), titel(900005, { genres: ['Ecchi'] }), titel(900001), titel(900006, { genres: ['Ecchi'] }), titel(900003), titel(900004, { genres: ['Ecchi'] })]
+const RELEASES = [release(900007, 'netflix', '2026-12-20'), release(900003, 'kino', '2026-06-01'), release(900002, 'kino', MORGEN), release(900001, 'kino', '2026-12-10'), release(900004, 'kino', '2026-12-15'), release(900099, 'kino', '2026-12-25')]
+const NEWS = [{ titelId: 900007 }, { titelId: 900005 }, { titelId: 900098 }]
+const newsKopf = baueNewsKopf(KERN, RELEASES, NEWS)
+
+console.log('\nSchnitt: News')
+{
+  const voll = baueDataset(KERN, RELEASES, [], META)
+  const klein = baueDataset(newsKopf.titles, newsKopf.releases, [], META)
+  for (const [tag, soll] of [[HEUTE, [900001, 900002]], [MORGEN, [900001, 900002]], ['2027-01-20', [900002]], ['2026-06-10', [900003, 900001, 900002]]] as const) {
+    const ids = kinoFilme(klein, tag).map((f) => f.titelId)
+    pruefe(`Karussell am ${tag}: dieselben Filme in derselben Reihenfolge wie aus dem vollen Bestand`, gleich(ids, soll) && gleich(kinoFilme(klein, tag), kinoFilme(voll, tag)), ids)
+  }
+  const sichtbar = ohneAusgeblendete(NEWS, klein.titleById).map((n) => n.titelId)
+  pruefe('Meldungen zu ausgeblendeten Titeln (Ecchi) fehlen, alle anderen stehen da', gleich(sichtbar, [900007, 900098]) && gleich(sichtbar, ohneAusgeblendete(NEWS, voll.titleById).map((n) => n.titelId)), sichtbar)
+  pruefe('mit: Kinotitel und gemeldete Ecchi-Titel, ohne: alles Übrige', gleich(newsKopf.titles.map((t) => t.id), [900002, 900005, 900001, 900003, 900004]), newsKopf.titles.map((t) => t.id))
+  pruefe('nur Kino-Releases', newsKopf.releases.length === 5 && newsKopf.releases.every((r) => r.platform === 'kino'))
+}
+
+console.log('\nAuswahl der Kinofilme (`shared/kino-filme.ts`)')
+{
+  const filme = (...r: Release[]) => kinoFilmeAus(r, HEUTE).map((f) => `${f.titelId} ${f.start}${f.bis ? ` bis ${f.bis}` : ''}`)
+  const k = (id: number, tag: string, cinemaUntil?: string) => release(id, 'kino', tag, { cinemaUntil })
+  pruefe('28 Tage nach dem Start noch dabei, am 29. nicht mehr', gleich(filme(k(1, '2026-11-28'), k(2, '2026-11-27')), ['1 2026-11-28']), filme(k(1, '2026-11-28'), k(2, '2026-11-27')))
+  pruefe('ein belegter letzter Spieltag geht vor: heute noch dabei, gestern vorbei', gleich(filme(k(1, '2026-01-01', HEUTE), k(2, '2026-12-20', '2026-12-25')), [`1 2026-01-01 bis ${HEUTE}`]))
+  pruefe('laufende zuerst, der jüngste vorn; dann kommende, der nächste vorn; ein Start heute zählt als kommend', gleich(filme(k(5, '2027-02-01'), k(1, '2026-12-05'), k(4, HEUTE), k(2, '2026-12-20'), k(6, '2027-01-02')), ['2 2026-12-20', '1 2026-12-05', `4 ${HEUTE}`, '6 2027-01-02', '5 2027-02-01']))
+  pruefe('mehrere Termine: der laufende vor dem kommenden, gleich in welcher Reihenfolge', gleich(filme(k(1, '2027-01-09'), k(1, '2026-12-20')), ['1 2026-12-20']) && gleich(filme(k(1, '2026-12-20'), k(1, '2027-01-09')), ['1 2026-12-20']))
+  pruefe('zwei laufende: der jüngere; zwei kommende: der nähere', gleich(filme(k(1, '2026-12-05'), k(1, '2026-12-20'), k(1, '2026-12-10')), ['1 2026-12-20']) && gleich(filme(k(1, '2027-02-01'), k(1, '2027-01-09'), k(1, '2027-01-20')), ['1 2027-01-09']))
+  pruefe('… auch wenn die Datei andersherum steht', gleich(filme(k(2, '2026-12-20'), k(1, '2026-12-05'), k(6, '2027-01-02'), k(5, '2027-02-01')), ['2 2026-12-20', '1 2026-12-05', '6 2027-01-02', '5 2027-02-01']))
+  pruefe('ein Start heute ist noch kein laufender Film: der laufende gewinnt, gleich in welcher Reihenfolge', gleich(filme(k(1, HEUTE), k(1, '2026-12-20')), ['1 2026-12-20']) && gleich(filme(k(1, '2026-12-20'), k(1, HEUTE)), ['1 2026-12-20']))
+  pruefe('bei gleichem Start bleibt der erste Eintrag', gleich(filme(k(1, '2026-12-20', '2027-01-10'), k(1, '2026-12-20')), ['1 2026-12-20 bis 2027-01-10']) && gleich(filme(k(1, '2027-01-09', '2027-01-10'), k(1, '2027-01-09')), ['1 2027-01-09 bis 2027-01-10']))
+  pruefe('ohne Datum und außerhalb des Kinos: nichts', filme(release(1, 'netflix', '2026-12-20'), { ...k(2, HEUTE), schedule: undefined } as never).length === 0)
+}
+
+/* 48 Einstiege, jeder zweite kommt ins Mosaik (24); der erste ist Ecchi und zählt nicht mit. */
+const einstieg = (id: number, g_: number[]) => ({ id, n: `T ${id}`, g: g_, k: [], p: [['netflix']] })
+const POOL = { pool: 49, genres: ['Ecchi', 'Action'], keywords: [], einstiege: [einstieg(900100, [0]), ...Array.from({ length: 48 }, (_, i) => einstieg(900101 + i, [1]))], reihe: {} } as unknown as EmpfehlungsDatei
+const SOLL_MOSAIK = Array.from({ length: 24 }, (_, i) => 900101 + 2 * i)
+/* `titles.json` in anderer Reihenfolge; 900103 trägt im Kern ein anderes Cover, 900105 fehlt dort ganz (nur im Kern), 900107 hat keins. */
+const TITEL = SOLL_MOSAIK.filter((id) => id !== 900105).reverse().map((id) => titel(id, id === 900107 ? { coverImage: undefined } : {}))
+const entdeckenKopf = baueEntdeckenKopf([titel(900103, { coverImage: tmdb('kern') }), titel(900105)], TITEL, POOL)
+
+console.log('\nSchnitt: Entdecken')
+{
+  pruefe('24 Titel in der Reihenfolge des Mosaiks, ohne den Ecchi-Einstieg', gleich(entdeckenKopf.titles.map((t) => t.id), SOLL_MOSAIK), entdeckenKopf.titles.map((t) => t.id))
+  const cover = (id: number) => entdeckenKopf.titles.find((t) => t.id === id)?.coverImage
+  pruefe('Cover aus titles.json, der Kern geht vor', cover(900101) === tmdb('900101') && cover(900103) === tmdb('kern'), [cover(900101), cover(900103)])
+  pruefe('ein Titel, den titles.json nicht führt, behält seinen Platz ohne Cover (wie nach dem vollen Laden)', cover(900105) === undefined && cover(900107) === undefined, [cover(900105), cover(900107)])
+  pruefe('ein Kurz-Titel ist vollständig genug zum Rechnen', gleich(entdeckenKopf.titles[0], { id: 900101, slug: '900101', genres: [], keywords: [], streams: [], dubConfidence: 'low', coverImage: tmdb('900101') }), entdeckenKopf.titles[0])
+  const ohne = einstiegeOhneEcchi(POOL)
+  pruefe('ohne Ecchi fehlt nur der eine Einstieg, der Rest der Datei bleibt', ohne.einstiege.length === 48 && gleich({ ...ohne, einstiege: [] }, { ...POOL, einstiege: [] }))
+  pruefe('nur Kennung und Cover: die Datei bleibt klein', entdeckenKopf.titles.every((t) => t.streams.length + t.keywords.length + t.genres.length === 0 && t.titleDe === undefined) && entdeckenKopf.releases.length === 0)
+}
+
+/* Die App rechnet ihre Titelliste in jeder Ansicht über `data.titles` (`useTitelAnsicht`): Ein Titel ohne `streams` warf dort (26.12.2026, nur in der Konsole zu sehen). */
+for (const [name, kopf] of [['News', newsKopf], ['Entdecken', entdeckenKopf]] as const) {
+  const data = baueDataset(kopf.titles, kopf.releases, [], META)
+  let zahl = -1
+  try {
+    const lauf = titelFuerAnsichtGen(data.titles, data, EMPTY_FILTERS, HEUTE, new Set(), false, undefined)
+    for (let s = lauf.next(); ; s = lauf.next()) if (s.done) { zahl = s.value.liste.length; break }
+  } catch (e) { console.error((e as Error).message) }
+  pruefe(`${name}: die Hintergrundrechnung der App läuft über den Ausschnitt durch`, zahl === data.titles.length, zahl)
+}
+
+console.log('\nSeitenbau: Dateien')
+{
+  const ordner = mkdtempSync(join(tmpdir(), 'start-koepfe-'))
+  try {
+    pruefe('ohne Quellen entsteht nichts', ergaenzeStartKoepfe(ordner).length === 0)
+    for (const [n, d] of Object.entries({ 'titles-core': KERN, releases: RELEASES, news: NEWS })) writeFileSync(join(ordner, `${n}.json`), JSON.stringify(d))
+    pruefe('mit den Quellen der News entsteht nur deren Kopfdatei', gleich(ergaenzeStartKoepfe(ordner), ['news']) && !existsSync(join(ordner, 'entdecken-kopf.json')))
+    for (const [n, d] of Object.entries({ titles: TITEL, empfehlung: POOL })) writeFileSync(join(ordner, `${n}.json`), JSON.stringify(d))
+    pruefe('mit allen Quellen beide', gleich(ergaenzeStartKoepfe(ordner), ['news', 'entdecken']))
+    const lies = (n: string) => JSON.parse(readFileSync(join(ordner, `${n}.json`), 'utf8'))
+    pruefe('geschrieben ist der Schnitt', gleich(lies('news-kopf'), newsKopf) && lies('entdecken-kopf').titles.length === 24)
+  } finally {
+    rmSync(ordner, { recursive: true, force: true })
+  }
+}
+
+console.log('\nSeitenbau: beide Kopien tragen die Kopfdateien mit unseren Kennungen')
+{
+  const wurzel = mkdtempSync(join(tmpdir(), 'start-koepfe-bau-'))
+  const vorher = process.cwd()
+  try {
+    const quelle = join(wurzel, 'public/data')
+    for (const d of [quelle, join(wurzel, 'data'), join(wurzel, 'dist')]) mkdirSync(d, { recursive: true })
+    for (const [n, d] of Object.entries({ 'titles-core': [titel(5)], releases: [release(5, 'kino', HEUTE)], news: [{ titelId: 5, meldungen: [] }] })) writeFileSync(join(quelle, `${n}.json`), JSON.stringify(d))
+    writeFileSync(join(wurzel, 'data/kennungen.json'), JSON.stringify({ titel: [[1, 5, 0]] }))
+    const lies = (ordner: string) => (existsSync(join(ordner, 'news-kopf.json')) ? readFileSync(join(ordner, 'news-kopf.json'), 'utf8') : '{}')
+    const kopie = uebersetzteKopie(wurzel)
+    const kopf = JSON.parse(lies(kopie)) as { titles?: Title[]; releases?: Release[] }
+    pruefe('die Kopie, an der die Kennungen gerechnet werden', kopf.titles?.[0]?.id === 1 && kopf.releases?.[0]?.titleId === 1, kopf)
+    cpSync(quelle, join(wurzel, 'dist/data'), { recursive: true })
+    process.chdir(wurzel)
+    const liefereAus = eigeneKennungen(kopie).closeBundle as () => void
+    liefereAus()
+    pruefe('die ausgelieferte Fassung ist dieselbe', lies(join(wurzel, 'dist/data')) === lies(kopie) && lies(kopie) !== '{}')
+  } finally {
+    process.chdir(vorher)
+    rmSync(wurzel, { recursive: true, force: true })
+  }
+}
+
+const KENNUNGEN = Object.fromEntries(['meta', 'titles-core', 'releases', 'events', 'woche-kacheln', 'datenbank-kopf', 'saison-kopf', 'saison', 'news-kopf', 'news', 'entdecken-kopf', 'empfehlung', 'ak-umleitung'].map((n) => [`${n}.json`, 'v']))
+const HEUTE_BIS_MORGEN = { von: HEUTE, bis: MORGEN }
+const BILDER = { news: [[HEUTE, { src: 'heute.jpg', srcSet: 'heute.jpg 92w', sizes: '150px' }], [MORGEN, { src: 'morgen.jpg' }]], entdecken: [['', { src: 'eins.jpg' }], ['', { src: 'zwei.jpg' }]] } as never
+const PAKETE: [string[], string[]][] = [[['news'], ['/assets/News.js', '/assets/News.css']], [['abo', 'quellen'], ['/assets/Seiten.js']]]
+type Link = { rel: string; as?: string; href: string; crossOrigin?: string }
+
+/** Ein Element, das sich seine Attribute merkt. */
+function neuesElement() {
+  const attribute: Record<string, string> = {}
+  return { attribute, setAttribute: (k: string, v: string) => void (attribute[k] = v) }
+}
+
+/** Fährt das Skript mit Adresse, Tag und Speicher; liefert die Dateien, die übrigen Links und die Marken am Fenster. */
+function lauf(pfad: string, hash: string, opt: { titelseite?: boolean; heute?: string; lager?: Record<string, string> | null; base?: string; kennungen?: Record<string, string> } = {}) {
+  const { titelseite = false, heute = HEUTE, lager = {}, base = '/', kennungen = KENNUNGEN } = opt
+  const seite = vorladeSkript({ base, kennungen, ersatz: 'ersatz', woche: { von: '2026-12-21', bis: '2026-12-27' }, datenbank: HEUTE_BIS_MORGEN, saison: HEUTE_BIS_MORGEN, pakete: PAKETE, kopfBilder: BILDER })
+  const skript = titelseite ? ohneReiterListen(seite) : seite
+  const links: (Link & { attribute: Record<string, string> })[] = []
+  const marken: Record<string, unknown> = {}
+  vm.runInNewContext(skript.replace(/^<script>/, '').replace(/<\/script>$/, ''), {
+    location: { pathname: pfad, hash },
+    document: { createElement: neuesElement, head: { appendChild: (l: never) => links.push(l) } },
+    window: marken,
+    localStorage: { getItem: (k: string) => { if (lager === null) throw new Error('gesperrt'); return lager[k] ?? null } },
+    URLSearchParams,
+    Date: class { toLocaleDateString() { return heute } },
+  })
+  const dateien = links.filter((l) => l.as === 'fetch').map((l) => l.href.replace(/^.*\/data\/|\.json.*$/g, ''))
+  return { dateien: dateien.join(), sonst: links.filter((l) => l.as !== 'fetch'), marken }
+}
+const VOLL = 'meta,titles-core,releases,events'
+
+console.log('\nVorladen: Pfad und Raute')
+{
+  const soll: [string, string][] = [
+    ['saison', 'meta,saison-kopf,saison'], ['news', 'meta,news-kopf,news'], ['entdecken', 'meta,entdecken-kopf'], ['verpasst', 'meta'], ['abo', 'meta'], ['quellen', 'meta'],
+    ['impressum', 'meta'], ['datenschutz', 'meta'], ['datenbank', 'meta,datenbank-kopf'], ['monat', VOLL], ['newsletter', VOLL],
+  ]
+  for (const [ansicht, dateien] of soll) {
+    const [a, b, c] = [lauf(`/${ansicht}/`, ''), lauf('/', `#/${ansicht}`), lauf(`/${ansicht}`, '')]
+    pruefe(`/${ansicht}/ und #/${ansicht} laden ${dateien}`, a.dateien === dateien && b.dateien === dateien && c.dateien === dateien && gleich(a.marken, b.marken), [a.dateien, b.dateien, c.dateien])
+  }
+  pruefe('die Startseite bleibt bei der Woche', lauf('/', '').dateien === 'meta,woche-kacheln' && lauf('/', '').marken.__akWoche === true)
+  pruefe('die Raute geht dem Pfad vor (`parseHash`)', lauf('/saison/', '#/news').dateien === 'meta,news-kopf,news' && lauf('/news/', '#/woche').dateien === 'meta,woche-kacheln')
+  pruefe('ein Zusatz ohne Ansicht gilt für den Reiter im Pfad', lauf('/saison/', '#?s=zuletzt').dateien === VOLL && lauf('/saison/', '#?s=jetzt').dateien === 'meta,saison-kopf,saison')
+  pruefe('ein Titel in der Adresse braucht alles', ['/saison/', '/news/', '/entdecken/', '/verpasst/', '/abo/'].every((p) => lauf(p, '#?t=21').dateien === `ak-umleitung,${VOLL}`), lauf('/news/', '#?t=21').dateien)
+  pruefe('ein unbekannter Pfad ist kein Reiter', lauf('/xyz/', '').dateien === 'meta,woche-kacheln')
+  pruefe('mit Basis-Pfad zählt nur, was dahinter steht', lauf('/kal/saison/', '', { base: '/kal/' }).dateien === 'meta,saison-kopf,saison')
+  pruefe('ohne geschriebene Kopfdatei: volle Dateien, kein Link auf sie, die App erfährt es', (() => {
+    const { 'news-kopf.json': _, ...ohne } = KENNUNGEN
+    const l = lauf('/news/', '', { kennungen: ohne })
+    return l.dateien === VOLL && l.marken.__akKopf === '' && !vorladeSkript({ base: '/', kennungen: ohne, ersatz: 'ersatz' }).includes('news-kopf')
+  })())
+}
+
+console.log('\nVorladen: was im Browser gemerkt ist')
+{
+  const mit = (ansicht: string, lager: Record<string, string> | null) => lauf(`/${ansicht}/`, '', { lager })
+  pruefe('„Verpasst?“ mit Favoriten: alles', mit('verpasst', { favorites: '[21]' }).dateien === `ak-umleitung,${VOLL}`, mit('verpasst', { favorites: '[21]' }).dateien)
+  pruefe('„Verpasst?“ mit geleerter Merkliste: nur meta.json', mit('verpasst', { favorites: '[]' }).dateien === 'ak-umleitung,meta', mit('verpasst', { favorites: '[]' }).dateien)
+  pruefe('Favoriten ändern an den Textseiten nichts', mit('abo', { favorites: '[21]' }).dateien === 'ak-umleitung,meta')
+  pruefe('„Entdecken“ mit gemerkten Vorschlägen: alles, und die App erfährt es', mit('entdecken', { 'empfehlung:reise': '{}' }).dateien === VOLL && mit('entdecken', { 'empfehlung:reise': '{}' }).marken.__akKopf === '')
+  pruefe('„Entdecken“ mit eingeschaltetem Ecchi: alles', mit('entdecken', { ecchiZeigen: '1' }).dateien === VOLL)
+  pruefe('beides berührt die News nicht', mit('news', { ecchiZeigen: '1', 'empfehlung:reise': '{}' }).dateien === 'meta,news-kopf,news')
+  pruefe('gesperrter Speicher: News aus der Kopfdatei, Entdecken aus den vollen Dateien', mit('news', null).dateien === 'meta,news-kopf,news' && mit('entdecken', null).dateien === VOLL)
+  pruefe('die Marke nennt die Ansicht der Kopfdatei', mit('news', {}).marken.__akKopf === 'news' && mit('entdecken', {}).marken.__akKopf === 'entdecken' && mit('saison', {}).marken.__akKopf === '' && mit('saison', {}).marken.__akSaison === true)
+}
+
+console.log('\nVorladen: Paket und größtes Bild')
+{
+  const sonst = (pfad: string, heute = HEUTE) => lauf(pfad, '', { heute }).sonst
+  const pakete = sonst('/news/').filter((l) => l.as !== 'image').map((l) => [l.rel, l.as, l.href, l.crossOrigin])
+  pruefe('Skript als modulepreload, CSS als preload, beide mit crossorigin wie der Bau sie später anfragt', gleich(pakete, [['modulepreload', undefined, '/assets/News.js', ''], ['preload', 'style', '/assets/News.css', '']]), pakete)
+  pruefe('zwei Ansichten teilen ein Paket, andere bekommen keins', sonst('/quellen/').map((l) => l.href).join() === '/assets/Seiten.js' && sonst('/').length === 0 && sonst('/saison/').length === 0)
+  pruefe('unter einem geöffneten Titel kein Paket: Dort zählt das Bild des Panels', lauf('/news/', '#?t=21').sonst.length === 0 && lauf('/', '#/abo?t=21').sonst.length === 0)
+  const bilder = (pfad: string, heute?: string) => sonst(pfad, heute).filter((l) => l.as === 'image')
+  pruefe('News: das Bild des Tages, am Tag danach das andere, später keins', bilder('/news/').map((b) => b.href).join() === 'heute.jpg' && bilder('/news/', MORGEN).map((b) => b.href).join() === 'morgen.jpg' && bilder('/news/', '2026-12-28').length === 0)
+  pruefe('Entdecken: Bilder ohne Tag gelten immer', bilder('/entdecken/', '2027-03-01').map((b) => b.href).join() === 'eins.jpg,zwei.jpg')
+  const b = bilder('/news/')[0]!
+  pruefe('mit Vorrang, srcset und sizes der Karte', b.attribute.fetchpriority === 'high' && b.attribute.imagesrcset === 'heute.jpg 92w' && b.attribute.imagesizes === '150px', b.attribute)
+  const heikel = vorladeSkript({ base: '/', kennungen: KENNUNGEN, ersatz: 'e', kopfBilder: { news: [['', { src: 'https://x/</script>.jpg' }]] } })
+  pruefe('ein `<` in einer Bildadresse schließt das Skript nicht und kommt unverändert an', !heikel.slice(8, -9).includes('</script>') && heikel.includes('https://x/\\u003c/script>.jpg'))
+  pruefe('kein Bild ohne Kopfdatei', bilder('/saison/').length === 0 && lauf('/entdecken/', '', { lager: { ecchiZeigen: '1' } }).sonst.length === 0)
+}
+
+console.log('\nTitelseite: ohne die Listen der Reiter')
+{
+  const voll = vorladeSkript({ base: '/', kennungen: KENNUNGEN, ersatz: 'ersatz', pakete: PAKETE, kopfBilder: BILDER })
+  const kurz = ohneReiterListen(voll)
+  pruefe('Kopfdateien, Bilder und Pakete sind weg, sonst nichts', kurz.includes('koepfe = {}, kopfBilder = {}, pakete = [], nimm = voll') && !/News\.js|heute\.jpg/.test(kurz) && kurz.split('\n').length === voll.split('\n').length && kurz.split('\n').filter((z, i) => z !== voll.split('\n')[i]).length === 1)
+  const t = (pfad: string, hash: string) => lauf(pfad, hash, { titelseite: true })
+  pruefe('Titel und Woche laden wie zuvor', gleich(t('/t/21/', ''), lauf('/t/21/', '')) && gleich(t('/', ''), lauf('/', '')), t('/t/21/', '').dateien)
+  pruefe('ein Reiter in der Raute startet dort aus den vollen Dateien, die App erfährt es', t('/', '#/news').dateien === VOLL && t('/', '#/news').marken.__akKopf === '')
+}
+
+console.log('\nPakete aus dem Bündel')
+{
+  const chunk = (fileName: string, wurzel: string | null, imports: string[] = [], css: string[] = [], isEntry = false): [string, Paket] => [fileName, { type: 'chunk', fileName, facadeModuleId: wurzel && `/x/web/src/${wurzel}`, imports, isEntry, viteMetadata: { importedCss: new Set(css) } }]
+  const WURZELN = ['components/SaisonView.tsx', 'components/verpasst/VerpasstLeer.tsx', 'components/empfehlung/EmpfehlungView.tsx', 'components/SeitenAnsicht.tsx']
+  const buendel = Object.fromEntries([
+    chunk('index.js', null, ['kern.js'], ['index.css'], true), chunk('kern.js', null), chunk('texte.js', null, ['kern.js', 'tief.js', 'fremd.js']), chunk('tief.js', null, ['texte.js'], ['tief.css']),
+    chunk('News.js', 'components/NewsView.tsx', ['index.js', 'tief.js'], ['News.css', 'index.css']), ...WURZELN.map((w, i) => chunk(`p${i}.js`, w, ['index.js'])),
+    ['bild.png', { type: 'asset', fileName: 'bild.png' }] as [string, Paket],
+  ])
+  const p = ansichtPakete(buendel, '/')
+  const von = (a: string) => p.find(([ansichten]) => ansichten.includes(a))?.[1]
+  pruefe('Paket, mittelbare Importe (auch im Kreis) und ihr CSS, ohne Fremdes und ohne alles aus dem Start-Bündel', gleich(von('news'), ['/News.js', '/News.css', '/tief.js', '/tief.css', '/texte.js']), von('news'))
+  pruefe('jeder Reiter hat eins, die Textseiten teilen sich eins, Monat und Datenbank keins', von('monat') === undefined && von('datenbank') === undefined && ['news', 'saison', 'abo', 'newsletter', 'quellen', 'verpasst', 'entdecken', 'impressum', 'datenschutz'].every((a) => von(a)?.length) && von('abo') === von('impressum') && p.length === 5, p.length)
+  const { 'News.js': _, ...ohne } = buendel
+  let fehler = ''
+  try { ansichtPakete(ohne, '/') } catch (e) { fehler = (e as Error).message }
+  pruefe('fehlt das Paket einer Ansicht, bricht der Bau ab und nennt sie', fehler.includes('NewsView.tsx'), fehler)
+}
+
+console.log('\nDas größte Bild')
+{
+  const b = kopfAnsichtBilder({ news: newsKopf, entdecken: entdeckenKopf }, HEUTE)
+  pruefe('News: derselbe Film an beiden Tagen steht einmal, ohne Tag, in der Breite der Karte', b.news?.length === 1 && b.news[0]![0] === '' && b.news[0]![1].src.endsWith('/w342/900004.jpg') === false && b.news[0]![1].sizes === '150px', b.news)
+  /* 900004 (Ecchi) startete zuletzt und führt die Liste an, die Seite blendet ihn aus: vorgeladen wird der erste sichtbare. */
+  pruefe('News: ein ausgeblendeter Film zählt nicht', b.news?.[0]?.[1].src.includes('/900001.jpg') === true, b.news?.[0]?.[1].src)
+  const wechsel = kopfAnsichtBilder({ news: baueNewsKopf(KERN, [release(900001, 'kino', '2026-11-28'), release(900002, 'kino', '2027-01-05')], []) }, HEUTE)
+  pruefe('News: läuft der erste Film morgen nicht mehr mit, hat jeder Tag sein Bild', gleich(wechsel.news?.map(([tag, x]) => [tag, x.src.slice(-10)]), [[HEUTE, '900001.jpg'], [MORGEN, '900002.jpg']]), wechsel.news?.map(([tag, x]) => [tag, x.src]))
+  pruefe('… beide in der Breite der Karte', wechsel.news?.every(([, x]) => x.sizes === '150px') === true, wechsel.news)
+  pruefe('Entdecken: das siebte und achte Cover des Mosaiks', gleich(b.entdecken?.map(([tag, x]) => [tag, x.src.slice(-10), x.sizes]), [['', '900113.jpg', '92px'], ['', '900115.jpg', '92px']]), b.entdecken)
+  pruefe('ohne Kopfdateien keine Bilder', gleich(kopfAnsichtBilder({}, HEUTE), {}))
+}
+
+console.log('\nWeiche der App')
+{
+  const r = (view: string, title?: number) => ({ view, title }) as never
+  pruefe('News und Entdecken starten aus der Kopfdatei, sonst niemand', ansichtStartFuer(r('news')) === 'news' && ansichtStartFuer(r('entdecken')) === 'entdecken' && ['saison', 'verpasst', 'woche', 'abo'].every((v) => ansichtStartFuer(r(v)) === undefined))
+  pruefe('ein Titel in der Adresse nicht', ansichtStartFuer(r('news', 21)) === undefined)
+  fenster.__akKopf = ''
+  pruefe('hat das Skript die vollen Dateien geholt, bleibt es dabei', ansichtStartFuer(r('news')) === undefined)
+  fenster.__akKopf = 'news'
+  pruefe('hat es die Kopfdatei geholt, gilt sie nur für diese Ansicht', ansichtStartFuer(r('news')) === 'news' && ansichtStartFuer(r('entdecken')) === undefined)
+  delete fenster.__akKopf
+  speicher.set('ecchiZeigen', '1')
+  pruefe('Ecchi eingeschaltet: Entdecken aus den vollen Dateien, News nicht', ansichtStartFuer(r('entdecken')) === undefined && ansichtStartFuer(r('news')) === 'news')
+  speicher.clear()
+  speicher.set('empfehlung:reise', '{}')
+  pruefe('gemerkte Vorschläge: Entdecken aus den vollen Dateien', ansichtStartFuer(r('entdecken')) === undefined)
+  speicher.clear()
+  const teil = (view: string) => ({ view, data: { titles: [] }, stand: '' }) as never
+  const lage = (view: string, adresse: never, fehler = false) => { const l = ansichtLage(teil(view), adresse, fehler); return [l.data !== undefined, l.gueltig] }
+  pruefe('die eigene Ansicht: Datensatz da, er reicht', gleich(lage('news', r('news')), [true, true]))
+  pruefe('ein offenes Panel: die Ansicht bleibt stehen, verlangt aber alles', gleich(lage('news', r('news', 21)), [true, false]))
+  pruefe('eine andere Ansicht: nichts', gleich(lage('news', r('entdecken')), [false, false]) && gleich(ansichtLage(undefined, r('news'), false), { gueltig: false }))
+  pruefe('scheitern die vollen Dateien, bleibt News stehen, Entdecken zeigt den Fehler', gleich(lage('news', r('news'), true), [true, true]) && gleich(lage('entdecken', r('entdecken'), true), [false, false]))
+  pruefe('„Verpasst?“ braucht alles nur mit Favoriten, andere Ansichten nie über diesen Weg', !listeBrauchtVoll(r('verpasst')) && (speicher.set('favorites', '[21]'), listeBrauchtVoll(r('verpasst'))) && !listeBrauchtVoll(r('abo')))
+  speicher.clear()
+}
+
+console.log('\nDaten und Paket kommen zusammen an')
+{
+  const fristen: { f: () => void; ms: number }[] = []
+  fenster.setTimeout = (f: () => void, ms: number) => fristen.push({ f, ms })
+  const runde = () => new Promise((r) => setImmediate(r))
+  const probe = async (paket: Promise<void>) => {
+    const ereignis: string[] = []
+    fristen.length = 0
+    void mitPaket(async () => { ereignis.push('geladen'); return 7 }, 'news', (v) => { ereignis.push(`paket ${v}`); return paket })().then((x) => ereignis.push(`da ${x}`))
+    await runde()
+    return ereignis
+  }
+  let los = () => {}
+  const warten = await probe(new Promise((r) => (los = r)))
+  pruefe('beides startet sofort, die Daten warten auf das Paket', gleich(warten, ['paket news', 'geladen']), warten)
+  los()
+  await runde()
+  pruefe('mit dem Paket kommen sie an', warten.at(-1) === 'da 7', warten)
+  const haengt = await probe(new Promise(() => {}))
+  pruefe('hängt das Paket, kommen sie nach 300 ms trotzdem', haengt.at(-1) === 'geladen' && fristen.length === 1 && fristen[0]!.ms === 300 && PAKET_GEDULD_MS === 300, [haengt, fristen.map((x) => x.ms)])
+  fristen[0]!.f()
+  await runde()
+  pruefe('… und nur einmal', haengt.filter((x) => x === 'da 7').length === 1, haengt)
+  fenster.setTimeout = setTimeout
+}
+
+console.log('\nSaison: Reihenfolge aus der Kopfdatei wie aus dem vollen Bestand')
+{
+  const s = (id: number, mehr: object = {}) => titel(id, { jpYear: 2026, jpSeason: 'FALL', ...mehr })
+  const DEUTSCH = { streams: [{ platform: 'netflix', url: 'https://www.netflix.com/title/1', dub: true }] }
+  /* Je Stufe zwei Titel, die Reihenfolge der Datei ist absichtlich eine andere; dazwischen fremde Saisons. */
+  const kern = [s(900216), titel(900290, { jpYear: 2026, jpSeason: 'SUMMER' }), s(900211, { ankuendigung: { synchro: 'angekuendigt' } }), s(900203, DEUTSCH), s(900201, DEUTSCH), s(900215), titel(900291, { jpYear: 2025, jpSeason: 'FALL' }), s(900212), s(900202, DEUTSCH), s(900213)]
+  const releases = [release(900201, 'netflix', '2026-11-20'), release(900203, 'netflix', '2026-10-10'), release(900202, 'netflix', '2027-02-01'), release(900212, 'netflix', '2027-01-15'), release(900213, 'netflix', '2027-01-20', { schedule: { firstEpisodeDate: '2027-01-20', estimated: true } }), release(900290, 'netflix', '2026-07-01')]
+  const datei = { jp: { 900215: '2026-10-08', 900216: '2026-10-03', 900211: '2026-10-05' }, katalog: [{ id: 900230, jpSeason: 'FALL', jpYear: 2026, jpStart: '2026-10-01' }, { id: 900231, jpSeason: 'FALL', jpYear: 2026, jpStart: '2026-10-02', angekuendigt: true }] } as never
+  const kopf = baueSaisonKopf(kern, releases, HEUTE)
+  const zeilen = (t: Title[], r: Release[]) => zeilenDerSaison(t, baueDataset(t, r, [], META).releasesByTitle, { jahr: 2026, saison: 'FALL' }, datei, HEUTE)
+  const [klein, voll] = [zeilen(kopf.titles, kopf.releases), zeilen(kern, releases)]
+  pruefe('dieselben Zeilen in derselben Reihenfolge', gleich(klein, voll) && klein.length === 10, klein.map((z) => `${z.id} ${z.stufe}`))
+  pruefe('fünf der sechs Stufen kommen vor: Die Probe unterscheidet Sortierungen nach Stufe', new Set(klein.map((z) => z.stufe)).size === 5, [...new Set(klein.map((z) => z.stufe))])
+}
+
+if (verletzt) {
+  console.error(`\n${verletzt} Zusicherung(en) verletzt.`)
+  process.exit(1)
+}
+console.log('\ncheck-ansicht-start: ok (Schnitt, Seitenbau, Vorladen, Pakete, Bilder, Weiche, Saison)')

@@ -15,6 +15,9 @@ const ANILIST = [
 ] as const
 /** Kachel-Cover bis Dichte 1,5: AniList `medium` (~150 statt ~550 KB als PNG); Kachel und Offline-Vorrat nehmen dieselbe Größe. */
 export const KACHEL_DICHTE = 1.5
+/** Breite der Karten im Kino-Karussell und der Cover im Mosaik von „Entdecken“; das Vorladen im Kopf nimmt dieselben (`tools/vite-vorladen-bilder.ts`). */
+export const KINO_COVER_BREITE = 150
+export const MOSAIK_COVER_BREITE = 92
 const TMDB = [92, 154, 185, 342, 500, 780]
 
 export function coverBild(

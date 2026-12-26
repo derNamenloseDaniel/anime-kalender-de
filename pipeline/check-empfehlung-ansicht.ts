@@ -8,8 +8,9 @@ import type { EmpfehlungsDatei, Kandidat } from '../shared/empfehlung-pool.ts'
 import { antworteSitzung, istFertig, neueSitzung, neuerZustand, naechstesPaar, vorschlaege, type Antwort } from '../shared/empfehlung-kern.ts'
 import { baueKontext } from '../shared/empfehlung-vektor.ts'
 import {
-  artWort, ausgeschlossenFuerReise, ersetzeVorschlag, ersteVorschlaege, metaZeile, mosaikIds, naechstesZiel, rangliste, stand,
+  artWort, ausgeschlossenFuerReise, ersetzeVorschlag, ersteVorschlaege, metaZeile, naechstesZiel, rangliste, stand,
 } from '../web/src/lib/empfehlung-reise.ts'
+import { mosaikIds } from '../shared/entdecken-mosaik.ts'
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean, gefunden?: unknown): void {

@@ -1,7 +1,7 @@
 import { type Dataset } from '../lib/data.ts'
 import { kuerzungsHinweis } from '../lib/titel-bei-kuerzung.ts'
 import { type Translate } from '../lib/i18n.tsx'
-import { coverBild } from '../lib/cover.ts'
+import { coverBild, KINO_COVER_BREITE } from '../lib/cover.ts'
 import { type KinoFilm } from '../lib/kino-filme.ts'
 import { KinoPlakette } from './news-kachel.tsx'
 
@@ -36,7 +36,7 @@ export function KinoKarte({ film: f, data, heute, oeffne, kurz, t }: KinoKartePr
         <span className="relative block aspect-[2/3] w-full overflow-hidden rounded bg-ak-flaeche-2">
           {titel.coverImage && (
             <img
-              {...coverBild(titel.coverImage, 150)}
+              {...coverBild(titel.coverImage, KINO_COVER_BREITE)}
               alt=""
               loading="lazy"
               className="h-full w-full object-cover transition-transform group-hover:scale-105"

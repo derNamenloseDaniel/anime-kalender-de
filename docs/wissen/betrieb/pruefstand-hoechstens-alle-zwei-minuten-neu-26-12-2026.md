@@ -8,4 +8,8 @@
 
 **Jetzt:** `ABSTAND_MS` = 2 min zwischen zwei Fassungen. Eine einzelne Meldung nach einer Pause wirkt weiter nach 2 s. Im Durchgang gibt es höchstens 30 Fassungen je Stunde (vorher bis 240), und die letzte Meldung einer Serie bekommt immer noch eine Fassung, spätestens nach zwei Minuten. Die Erweiterung zeigt eigene Meldungen ohnehin sofort.
 
+**Ankündigung für die Anzeige:** Die erste Meldung einer Serie sendet `{typ:'pruefung-wartet', ab}` (ms), eine neue Verbindung bekommt `{typ:'verbunden', v, ab}`. Die Laufstatus-App zählt damit bis zum Abruf herunter und weiß, wann ihr Stand aktuell ist. Beides liest keine Zeile aus D1.
+
+**Wer den Verbrauch auslöst:** Nur die Laufstatus-App fragt mit `&v=`. Zwischen 15:27 und 18:37 stieg die Zahl der Berechnungen von höchstens 14 auf 375, davon höchstens 38 ohne `v` (5-Minuten-Cache). Mindestens 1,15 der 4,25 Mio. Zeilen gehen also auf sie zurück.
+
 **Nachprüfen:** nach dem nächsten Durchgang `gh workflow run d1-verbrauch.yml`; `staffelnSeit` soll unter 0,4 Mio. liegen.

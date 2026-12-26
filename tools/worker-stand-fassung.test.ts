@@ -21,13 +21,21 @@ const pruefe = (bedingung: boolean, text: string) => {
 const speicher = new Map<string, unknown>()
 let alarm: number | null = null
 const gesendet: string[] = []
-const socket = { send: (n: string) => void gesendet.push(n) }
+/** Ankündigungen (`pruefung-wartet`) getrennt, damit `gesendet` nur Fassungen und fremde Ereignisse zählt. */
+const angekuendigt: number[] = []
+const socket = {
+  send: (n: string) => {
+    if (typDerNachricht(n) === 'pruefung-wartet') angekuendigt.push((JSON.parse(n) as { ab: number }).ab)
+    else gesendet.push(n)
+  },
+}
 const state = {
   storage: {
     get: async (k: string) => speicher.get(k),
     put: async (k: string, v: unknown) => void speicher.set(k, v),
     delete: async (k: string) => void speicher.delete(k),
     setAlarm: async (t: number) => void (alarm = t),
+    getAlarm: async () => alarm,
   },
   getWebSockets: () => [socket],
 }
@@ -48,6 +56,8 @@ pruefe(alarmZeit(T, T, T - 5_000) === T + 115_000, 'kurz nach der vorigen Fassun
 pruefe(alarmZeit(T + 60_000, T, T - 5_000) === T + 115_000, 'Dauerfeuer schiebt den Abstand nicht weiter')
 pruefe(alarmZeit(T, T, T - 118_000) === T + 2000 && alarmZeit(T, T, T - 117_999) === T + 2001, 'Grenze: ab 118 s Pause gilt wieder die kurze Frist')
 
+pruefe((await objekt.begruessung()) === '{"typ":"verbunden"}', 'Begrüßung ohne Fassung und ohne wartende Meldung')
+
 const start = jetzt
 for (let i = 0; i < 30; i++) {
   await senden('pruefung')
@@ -56,6 +66,8 @@ for (let i = 0; i < 30; i++) {
 pruefe(gesendet.length === 0, '30 Meldungen: noch nichts gesendet')
 pruefe(alarm === start + 15_000, 'Dauerfeuer: Alarm bei der Höchstfrist (15 s nach der ersten), nicht weiter geschoben')
 pruefe((await fassung()) === '', 'vor dem Alarm keine Fassung')
+pruefe(angekuendigt.length === 1 && angekuendigt[0] === start + 2000, 'Serie: genau eine Ankündigung, mit dem Zeitpunkt des Abrufs')
+pruefe(JSON.parse(await objekt.begruessung()).ab === alarm, 'Begrüßung während der Serie nennt den Abruf')
 
 jetzt = alarm!
 await objekt.alarm()
@@ -64,9 +76,11 @@ const nachricht = JSON.parse(gesendet[0]!) as { typ: string; v: number }
 pruefe(nachricht.typ === 'pruefung' && nachricht.v === jetzt, 'Nachricht {typ:pruefung, v:<ms>}')
 pruefe((await fassung()) === String(nachricht.v), 'Fassung im Speicher = gesendetes v')
 pruefe(!speicher.has('serieBeginn'), 'Serie beendet')
+pruefe((await objekt.begruessung()) === JSON.stringify({ typ: 'verbunden', v: nachricht.v }), 'Begrüßung nach der Serie: nur die Fassung')
 
 /* Ein Durchgang von 30 min mit einer Meldung je 5 s: höchstens eine Fassung je Abstand, die letzte Meldung kommt an. */
 const vorDurchgang = gesendet.length
+const vorAnkuendigungen = angekuendigt.length
 const ende = jetzt + 30 * 60_000
 let letzteMeldung = 0
 alarm = null
@@ -84,6 +98,8 @@ jetzt = alarm!
 await objekt.alarm()
 const fassungen = gesendet.length - vorDurchgang
 pruefe(fassungen >= 14 && fassungen <= 16, `30 min Durchgang: ${fassungen} Fassungen, eine je 2 min`)
+pruefe(angekuendigt.length - vorAnkuendigungen === fassungen, 'je Fassung genau eine Ankündigung')
+pruefe(angekuendigt.at(-1) === jetzt, 'im Durchgang stimmt der angekündigte Zeitpunkt auf die Millisekunde')
 
 jetzt += ABSTAND_MS
 await senden('pruefung')

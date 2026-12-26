@@ -4,10 +4,42 @@
  * Weder „main gewinnt“ (die Handänderung ginge verloren) noch ein Halt ist dort richtig. Aufgenommen wird eine Datei nur mit eigenem Zusammenführer,
  * der bei einem Widerspruch wirft. Bricht er ab, fehlt eine der drei Fassungen oder ist eine nicht verlustfrei lesbar, bleibt es beim Halt.
  */
-import { fuehreTexteZusammen } from './news-historie-zusammenfuehren.mjs'
+import { fuehreTexteZusammen, mische } from './news-historie-zusammenfuehren.mjs'
 
-/** Datei → Zusammenführer (Basis, Zug, main als Text) → { text, uebernommen }. */
-const ZUSAMMENFUEHRER = new Map([['data/news-historie.json', fuehreTexteZusammen]])
+/** Was an einem Plakateintrag zusammen das Bild beschreibt; `inhaltAm` (Abruftag) steht für sich. */
+const bild = (e) => JSON.stringify(e && [e.p, e.w, e.h, e.l, e.nurJa])
+
+/** Plakate: Ein Eintrag darf nicht Pfad der einen und Maße oder Sprache der anderen Seite tragen. */
+function bildGanz(id, ergebnis, zug, main) {
+  if (ergebnis && bild(ergebnis) !== bild(zug) && bild(ergebnis) !== bild(main)) throw new Error(`Widerspruch bei ${id}: Zug und main ändern dasselbe Plakat verschieden`)
+}
+
+/**
+ * Zusammenführer für eine Zuordnung Id → Wert (`null`, Objekt oder Liste): derselbe Dreiweg wie bei der News-Historie, aber auf der obersten Ebene, damit
+ * `null` und „gelöscht“ Werte sind und eine einseitige Löschung neben einer Änderung wirft. `pruefe` kann ein gemischtes Ergebnis je Id ablehnen.
+ */
+const jeKennung = (pruefe = () => {}) => (basis, zug, main) => {
+  const [b, z, m] = [basis, zug, main].map((t) => JSON.parse(t))
+  const ergebnis = mische(b, z, m, '')
+  const ids = new Set([...Object.keys(m), ...Object.keys(ergebnis)]) // `ergebnis` kann `m` selbst oder `z` selbst sein
+  let n = 0
+  for (const id of ids) {
+    if (JSON.stringify(ergebnis[id]) === JSON.stringify(m[id])) continue
+    pruefe(id, ergebnis[id], z[id], m[id])
+    n++
+  }
+  return { text: JSON.stringify(ergebnis), uebernommen: { Einträge: n } } // ohne Zeilenende: so schreibt `writeJson` beider Läufe
+}
+
+/**
+ * Datei → Zusammenführer (Basis, Zug, main als Text) → { text, uebernommen }. Plakate und Disc-Ausgaben haben Ziffernschlüssel, ihre Reihenfolge liegt damit
+ * fest. `data/cartoons.json` fehlt: Schlüssel wie „-1433“ stehen in Einfügereihenfolge, neue Felder landen je nach Seite an anderer Stelle.
+ */
+const ZUSAMMENFUEHRER = new Map([
+  ['data/news-historie.json', fuehreTexteZusammen],
+  ['data/tmdb-poster.json', jeKennung(bildGanz)],
+  ['data/disc-ausgaben.json', jeKennung()],
+])
 
 export const kannZusammenfuehren = (datei) => ZUSAMMENFUEHRER.has(datei)
 

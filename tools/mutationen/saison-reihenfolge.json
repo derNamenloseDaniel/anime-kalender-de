@@ -1,0 +1,11 @@
+[
+  {"name":"Kontrolle (unmutiert)","aenderungen":[],"tests":["npx tsx pipeline/check-saison-reihenfolge.ts"]},
+  {"name":"Reihenfolge umgedreht","aenderungen":[{"datei":"web/src/lib/saison.ts","suche":"STUFEN_RANG[a.stufe] - STUFEN_RANG[b.stufe]","ersetze":"STUFEN_RANG[b.stufe] - STUFEN_RANG[a.stufe]"}],"tests":["npx tsx pipeline/check-saison-reihenfolge.ts"]},
+  {"name":"angekündigt wie offen","aenderungen":[{"datei":"web/src/lib/saison.ts","suche":"angekuendigt: 2,","ersetze":"angekuendigt: 5,"}],"tests":["npx tsx pipeline/check-saison-reihenfolge.ts"]},
+  {"name":"bestätigt nach angekündigt","aenderungen":[{"datei":"web/src/lib/saison.ts","suche":"bestaetigt: 1,","ersetze":"bestaetigt: 2.5,"}],"tests":["npx tsx pipeline/check-saison-reihenfolge.ts"]},
+  {"name":"ungeklärt nach offen","aenderungen":[{"datei":"web/src/lib/saison.ts","suche":"ungeklaert: 4,","ersetze":"ungeklaert: 6,"}],"tests":["npx tsx pipeline/check-saison-reihenfolge.ts"]},
+  {"name":"Aktuelle: ohne Stufe","aenderungen":[{"datei":"web/src/lib/saison.ts","suche":"|| nachStufe(a, b) ||","ersetze":"||"}],"tests":["npx tsx pipeline/check-saison-reihenfolge.ts"]},
+  {"name":"Aktuelle: Erschienen nicht mehr zuerst","aenderungen":[{"datei":"web/src/lib/saison.ts","suche":"Number(b.erschienen) - Number(a.erschienen) ||","ersetze":"Number(a.erschienen) - Number(b.erschienen) ||"}],"tests":["npx tsx pipeline/check-saison-reihenfolge.ts"]},
+  {"name":"Ausblick: ohne Stufe","aenderungen":[{"datei":"web/src/lib/saison-ausblick.ts","suche":"nachStufe(a, b) || sortSchluessel(a)","ersetze":"sortSchluessel(a)"}],"tests":["npx tsx pipeline/check-saison-reihenfolge.ts"]},
+  {"name":"Ausblick: Datum vor Stufe","aenderungen":[{"datei":"web/src/lib/saison-ausblick.ts","suche":"nachStufe(a, b) || sortSchluessel(a).localeCompare(sortSchluessel(b)) ||","ersetze":"sortSchluessel(a).localeCompare(sortSchluessel(b)) || nachStufe(a, b) ||"}],"tests":["npx tsx pipeline/check-saison-reihenfolge.ts"]}
+]

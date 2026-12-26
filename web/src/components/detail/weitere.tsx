@@ -290,7 +290,7 @@ export function AehnlicheKachel({ v, onOpenTitle, merkmalName }: { v: ReturnType
           Cover bleibt 2:3, egal wie die Bilddatei geschnitten ist. Gleich
           hohe Poster (16.09.2026) sind dafür bewusst aufgegeben (16.10.2026).
         */
-        className="flex min-h-36 w-full cursor-pointer items-stretch gap-2 rounded-lg p-1.5 text-left transition hover:bg-ak-flaeche-2"
+        className="flex min-h-36 w-full cursor-pointer items-stretch gap-2 rounded-lg p-1.5 text-left transition hover:bg-ak-flaeche-2 max-sm:flex-wrap max-sm:content-start"
       >
         {v.title.coverImage ? (
           <img
@@ -303,18 +303,18 @@ export function AehnlicheKachel({ v, onOpenTitle, merkmalName }: { v: ReturnType
           <span className="aspect-[2/3] w-[88px] shrink-0 self-start rounded-md bg-ak-flaeche-3" />
         )}
         {/* Name oben, Chips darunter im Fluss; die Kachel wächst, statt dass Chips den Titel überdecken. */}
-        <span className="flex min-w-0 flex-1 flex-col justify-between gap-1 py-0.5">
-          <span className="line-clamp-3 text-t3 font-semibold text-ak-text" {...kuerzungsHinweis(anzeigeName(v.title))}>
+        {/* Am Handy ist neben dem Cover kein Platz für Marken: sie stehen dort unter beidem, über die ganze Kachel (26.12.2026). */}
+        <span className="flex min-w-0 flex-1 flex-col justify-between gap-1 py-0.5 max-sm:contents">
+          <span className="line-clamp-3 text-t3 font-semibold text-ak-text max-sm:min-w-0 max-sm:flex-1 max-sm:self-start max-sm:py-0.5" {...kuerzungsHinweis(anzeigeName(v.title))}>
             {anzeigeName(v.title)}
           </span>
-          <span className="flex flex-wrap gap-1">
+          <span className="flex min-w-0 flex-wrap gap-1 max-sm:basis-full">
             {[...new Set(v.gemeinsam)].map((m) => (
               <span
                 key={m}
                 className={
-                  m.startsWith('g:')
-                    ? 'rounded bg-ak-akzent/6 px-1.5 py-px text-t5 font-semibold text-ak-akzent-text'
-                    : 'rounded bg-ak-flaeche-3 px-1.5 py-px text-t5 text-ak-leise'
+                  /* Passt ein Wort nicht in die Kachel, wird es getrennt statt abgeschnitten. */
+                  `max-w-full min-w-0 rounded px-1.5 py-px text-t5 break-words hyphens-auto ${m.startsWith('g:') ? 'bg-ak-akzent/6 font-semibold text-ak-akzent-text' : 'bg-ak-flaeche-3 text-ak-leise'}`
                 }
               >
                 {merkmalName(m)}

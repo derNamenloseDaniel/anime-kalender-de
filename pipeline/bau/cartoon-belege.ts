@@ -1,5 +1,6 @@
 import { dubKey, neinHandbelege, type DubCheck } from '../lib/dub-confirmed.ts'
 import { merkeHandWeg } from '../lib/handbeleg-weg.ts'
+import { loadWatchLinks, type CuratedWatch } from '../lib/curated.ts'
 import { handErstausgabe, ladeErstausgabeVonHand, type ErstausgabeVonHand } from '../lib/erstausgabe-von-hand.ts'
 import type { PlatformId, Title } from '../../shared/types.ts'
 
@@ -37,6 +38,25 @@ export function wendeCartoonBelegeAn(titel: Title[], belege: CartoonBeleg[]): nu
   const nein = neinHandbelege(belege)
   for (const t of titel) t.streams = t.streams.filter((s) => !nein.has(dubKey(t.id, s.platform)))
   return belegt
+}
+
+/**
+ * Handwege aus `data/watch-links.yaml` für Cartoons (negative Kennung, 26.12.2026): „Beutolomäus und die Prinzessin“ steht beim ZDF,
+ * JustWatch führt die Serie dort nicht. Nur Einträge mit Quelle; eine schon vorhandene Adresse kommt nicht doppelt. Gibt die Zahl der neuen Wege zurück.
+ */
+export function ergaenzeCartoonHandWege(titel: Title[], eintraege: CuratedWatch[] = loadWatchLinks()): number {
+  const nachId = new Map(titel.map((t) => [t.id, t]))
+  let neu = 0
+  for (const e of eintraege) {
+    const t = nachId.get(e.anilistId)
+    if (!t || !e.sources?.length) continue
+    const da = t.watchLinks ?? []
+    const dazu = (e.links ?? []).filter((l) => !da.some((w) => w.url === l.url))
+    if (!dazu.length) continue
+    t.watchLinks = [...dazu, ...da]
+    neu += dazu.length
+  }
+  return neu
 }
 
 /**

@@ -1,0 +1,5 @@
+kategorie: bugfix
+thema: links
+titel: ['Courage der feige Hund', 'Lenas Hof', 'Team Nuggets']
+wartetAuf: "Nächster JustWatch-Tageslauf nach diesem PR (Handzuordnung) plus Bau. Probe: public/data/cartoons.json, Titel -2085, -116552, -201216 und -89675 haben einen Weg mit kind stream. Ändert sich nichts, wird der Eintrag gelöscht."
+seit: '2026-12-26'

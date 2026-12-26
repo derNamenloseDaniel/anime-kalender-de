@@ -1,8 +1,8 @@
 {
-  "stand": "2026-12-25",
+  "stand": "2026-12-26",
   "bestand": {
-    "inReihen": 3051,
-    "reihen": 825,
+    "inReihen": 3065,
+    "reihen": 830,
     "pruefliste": [
       {
         "art": "verschmilzt",
@@ -360,6 +360,23 @@
         ],
         "alleinstehende": [],
         "beispiel": "Jantama Pong —?→ Jantama × Gintama Collab Kettei Promotion Anime"
+      },
+      {
+        "art": "verschmilzt",
+        "reihen": [
+          {
+            "id": 187052,
+            "name": "Sylvanian Families: Mini Story",
+            "titel": 11
+          },
+          {
+            "id": 218942,
+            "name": "Sylvanian Families: Freya no Colorful Everyday",
+            "titel": 3
+          }
+        ],
+        "alleinstehende": [],
+        "beispiel": "Sylvanian Families: Freya no Go for Dream! —?→ Sylvanian Families: Freya no Piece of Secret"
       },
       {
         "art": "verschmilzt",
@@ -1586,8 +1603,8 @@
     ]
   },
   "katalog": {
-    "inReihen": 12091,
-    "reihen": 3072,
+    "inReihen": 12110,
+    "reihen": 3080,
     "pruefliste": [
       {
         "art": "verschmilzt",
@@ -3006,7 +3023,7 @@
           {
             "id": 8644,
             "name": "Sylvanian Families",
-            "titel": 13
+            "titel": 12
           },
           {
             "id": 182157,

@@ -11,7 +11,9 @@ import { QuellenKnopf } from '../beleg-dialog.tsx'
 export function ErstausgabeZeile({ title }: { title: Title }) {
   const { t } = useLang()
   const e = title.deErstausgabe!
-  const belege = title.anisearchId ? [{ name: 'aniSearch', url: `https://www.anisearch.de/anime/${title.anisearchId}` }] : []
+  const belege = e.beleg
+    ? [{ name: e.quelle === 'wikipedia' ? 'Wikipedia' : 'Quelle', url: e.beleg }]
+    : title.anisearchId ? [{ name: 'aniSearch', url: `https://www.anisearch.de/anime/${title.anisearchId}` }] : []
   return (
     <li className="relative flex flex-col gap-1">
       <span aria-hidden className="absolute -left-[17px] top-1.5 size-[9px] rounded-full bg-ak-gut ring-2 ring-ak-flaeche" />

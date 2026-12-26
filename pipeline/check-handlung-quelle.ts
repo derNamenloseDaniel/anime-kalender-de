@@ -2,7 +2,9 @@
  * Zusicherung zur Quellenzeile unter der Handlung (24.11.2026): The Mighty Nein zeigte „Quelle: aniSearch" mit Link auf die Startseite,
  * der Text kam von TMDB. Aufruf: `npm run check:logic`; der Teil am gebauten Bestand steht in `check-handlung-quelle-bestand.ts`.
  */
-import { cartoonHandlung, plotVon } from '../web/src/components/detail/plot.ts'
+import { cartoonHandlung } from '../shared/cartoon-handlung.ts'
+import { plotVon } from '../web/src/components/detail/plot.ts'
+import type { Synopsis } from '../web/src/lib/data.ts'
 import { readFileSync } from 'node:fs'
 import { synopseVon } from './bau/synopse-von.ts'
 import { ausgelieferteCartoons, handlungQuellenFehler } from './lib/handlung-quellen.ts'
@@ -15,15 +17,12 @@ function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
   console.error(`  ✖ ${name}${gefunden === undefined ? '' : ` — gefunden: ${JSON.stringify(gefunden)}`}`)
 }
 
-const ohne = plotVon({ synopsis: { de: 'Ein deutscher Text ohne Herkunft.' } as never, anilistId: undefined, ersatz: undefined })
-pruefe('deutsche Handlung ohne deSource behauptet keinen Anbieter', ohne.plot?.quelle === undefined, ohne.plot?.quelle)
-
-const von = { id: 2, name: 'Staffel 1', al: 5 } as never
-const ersatz = plotVon({ synopsis: undefined, anilistId: undefined, ersatz: { plot: { de: 'Text des Vorgängers.' } as never, von } })
-pruefe('Ersatz-Handlung ohne deSource behauptet keinen Anbieter', ersatz.plot?.quelle === undefined, ersatz.plot?.quelle)
-
-const mit = plotVon({ synopsis: { de: 'Text', deSource: { name: 'themoviedb.org', url: 'https://www.themoviedb.org/tv/1' } } as never, anilistId: undefined, ersatz: undefined })
-pruefe('vorhandene deSource bleibt', mit.plot?.quelle?.url === 'https://www.themoviedb.org/tv/1')
+const TMDB = { name: 'themoviedb.org', url: 'https://www.themoviedb.org/tv/1' }
+const quelle = (s: Synopsis, al?: number) => plotVon({ satz: 'Ein Satz.', ...s }, { al })?.quelle?.url
+pruefe('Satz ohne deSource behauptet keinen Anbieter', quelle({}, 7) === undefined, quelle({}, 7))
+pruefe('vorhandene deSource bleibt, auch neben nurEn', quelle({ deSource: TMDB }, 7) === TMDB.url && quelle({ deSource: TMDB, nurEn: true }, 7) === TMDB.url)
+pruefe('Beschreibung nur auf Englisch: die AniList-Seite des Titels', quelle({ nurEn: true }, 7) === 'https://anilist.co/anime/7', quelle({ nurEn: true }, 7))
+pruefe('… ohne AniList-Kennung keine Quelle statt der Startseite', quelle({ nurEn: true }) === undefined, quelle({ nurEn: true }))
 
 const nein = cartoonHandlung({ synopsis: 'Text', tmdbId: 219080 })
 pruefe('Cartoon-Handlung: TMDB-Seite des Titels', nein?.deSource?.url === 'https://www.themoviedb.org/tv/219080' && nein.deSource.name === 'themoviedb.org', nein)

@@ -6,10 +6,10 @@
  *
  * Aufruf: `npx tsx pipeline/check-jw-folgenlage.ts`
  */
-import { mitStaffelTreffer, kaufVerworfenZeile, staffelOffenZeile, staffelPruefZeile, type StaffelVerworfen } from './bau/11-2-5-wege-nach-begrenzung.ts'
-import { folgenVorDemTitel, reihenVon } from './bau/11-2-9-folgenlage.ts'
+import { mitStaffelTreffer, staffelSeitenZeile, kaufVerworfenZeile, staffelOffenZeile, staffelPruefZeile, type StaffelVerworfen } from './bau/11-2-5-wege-nach-begrenzung.ts'
+import { eigeneStaffelnFuerSeite, folgenVorDemTitel, reihenVon } from './bau/11-2-9-folgenlage.ts'
 import { staffelnImFolgenbereich } from './lib/jw-folgenlage.ts'
-import { rueckfallGrund, staffelNachFolgenzahl } from './lib/jw-staffel-des-titels.ts'
+import { fremdeAmazonSeite, rueckfallGrund, staffelNachFolgenzahl } from './lib/jw-staffel-des-titels.ts'
 import type { Title } from '../shared/types.ts'
 
 let verletzt = 0
@@ -152,6 +152,43 @@ const nurKauf = { 195604: { angebote: [cr, kauf], staffeln: staffeln([51, [netfl
 const vKauf = { angebote: 0, titel: new Set<string>(), kauf: 0 }
 const kaufAus = mitStaffelTreffer(nurKauf, titles, vKauf)
 pruefe('Folgestaffel: nur der Kauf fällt, Crunchyroll bleibt; Titel und Kaufzahl stehen in der Zählung', (kaufAus['195604'].angebote ?? []).map((a) => a.anbieter).join() === 'Crunchyroll' && vKauf.kauf === 1 && vKauf.angebote === 0 && vKauf.titel.has('195604'), { vKauf: { ...vKauf, titel: [...vKauf.titel] }, aus: kaufAus['195604'].angebote })
+
+/* Amazon-Seite je Staffel (26.12.2026, Sonic X: The Metarex Saga = Folgen 53 bis 78): JustWatch nennt die Seite der Staffel 1, die Reihe zählt den Titel als Staffel 2. */
+console.log('\nAmazon-Seite einer anderen Staffel (Sonic X und Attack on Titan nachgebaut):')
+const gti = (n: number) => `https://watch.amazon.de/detail?gti=amzn1.dv.gti.s${n}`
+const prime = (n: number) => angebot('Amazon Prime Video', 'FLATRATE', gti(n))
+const sonic = new Map([titel(900101, 52, 2003, 'Fixture Sonic'), titel(900102, 26, 2005, 'Fixture Sonic Season 2')].map((t) => [t.id, t] as const))
+const jwSonic = { angebote: [prime(1), prime(2), netflix], staffeln: staffeln([26, [prime(1), netflix]], [26, [prime(2), netflix]], [26, []]) } as never
+const urls = (aus: Record<string, { angebote?: { url?: string }[] }>, id: number) => (aus[String(id)].angebote ?? []).map((a) => a.url).join()
+const vSonic: StaffelVerworfen = { angebote: 0, titel: new Set<string>() }
+const sAus = mitStaffelTreffer({ 900102: jwSonic, 900101: jwSonic }, sonic, vSonic)
+pruefe('Folgen 53 bis 78 sind JW-Staffel 3: weder die Seite der Staffel 1 noch der Staffel 2, Netflix bleibt', urls(sAus, 900102) === netflix.url, urls(sAus, 900102))
+pruefe('Staffel 1 der Reihe behält beide Seiten', urls(sAus, 900101) === `${gti(1)},${gti(2)},${netflix.url}`, urls(sAus, 900101))
+pruefe('Baulog nennt die Kennung', staffelSeitenZeile('erste Runde', vSonic) === 'Amazon-Seite einer anderen Staffel (erste Runde): 1 Titel ohne dieses Angebot: 900102', staffelSeitenZeile('erste Runde', vSonic))
+pruefe('spätere Runden nehmen die fremden Seiten auch heraus', urls(mitStaffelTreffer({ 900102: jwSonic }, sonic, undefined, true), 900102) === netflix.url)
+pruefe('Baulog ohne Fund nennt 0 Titel', staffelSeitenZeile('erste Runde', { angebote: 0, titel: new Set<string>() }) === 'Amazon-Seite einer anderen Staffel (erste Runde): 0 Titel ohne dieses Angebot')
+
+/* Keine Folgensumme (25/12/22 gegen 25, 12, 12): Die Staffel mit der Nummer des Titels entscheidet. */
+const aot = new Map([titel(900111, 25, 2013, 'Fixture AoT'), titel(900112, 12, 2017, 'Fixture AoT Season 2'), titel(900113, 12, 2018, 'Fixture AoT Season 3')].map((t) => [t.id, t] as const))
+const jwAot = { angebote: [prime(2), prime(3)], staffeln: staffeln([25, [prime(1)]], [12, [prime(2)]], [22, [prime(3)]]) } as never
+pruefe('Staffel 3: die Seite der Staffel 2 fällt, die der Staffel 3 bleibt', urls(mitStaffelTreffer({ 900113: jwAot }, aot), 900113) === gti(3), urls(mitStaffelTreffer({ 900113: jwAot }, aot), 900113))
+
+const reihenS = reihenVon(sonic)
+const eigene = (e: object, t: number) => eigeneStaffelnFuerSeite(e as never, sonic.get(t)!, reihenS).map((s) => s.nr).join()
+pruefe('eigene Staffeln: Folgenbereich vor Nummer', eigene(jwSonic, 900102) === '3', eigene(jwSonic, 900102))
+pruefe('eigene Staffeln: Staffel 1 der Reihe wird nicht geprüft', eigene(jwSonic, 900101) === '')
+pruefe('eigene Staffeln ohne Folgenbereich: Nummer 2 und die eine mit gleicher Folgenzahl', eigene({ staffeln: staffeln([40, [prime(1)]], [30, [prime(2)]], [26, [prime(3)]]) }, 900102) === '2,3', eigene({ staffeln: staffeln([40, [prime(1)]], [30, [prime(2)]], [26, [prime(3)]]) }, 900102))
+
+const e2 = { staffeln: staffeln([12, [prime(1), prime(9)]], [12, [prime(2), prime(9)]]) } as never
+const zweite = [(e2 as { staffeln: { nr?: number }[] }).staffeln[1]!]
+pruefe('Seite nur an Staffel 1, eigene ist 2: fremd', fremdeAmazonSeite(e2, gti(1), zweite))
+pruefe('Seite der eigenen Staffel: nicht fremd', !fremdeAmazonSeite(e2, gti(2), zweite))
+pruefe('Seite an beiden Staffeln: nicht fremd', !fremdeAmazonSeite(e2, gti(9), zweite))
+pruefe('Seite an keiner Staffel: nicht fremd', !fremdeAmazonSeite(e2, gti(7), zweite))
+pruefe('eigene Staffel nicht gewusst: nicht fremd', !fremdeAmazonSeite(e2, gti(1), []))
+pruefe('ohne Adresse: nicht fremd', !fremdeAmazonSeite(e2, undefined, zweite))
+const e3 = { staffeln: staffeln([12, [netflix]], [12, [prime(2)]]) } as never
+pruefe('andere Dienste bleiben unberührt', !fremdeAmazonSeite(e3, netflix.url, [(e3 as { staffeln: { nr?: number }[] }).staffeln[1]!]))
 
 if (verletzt) {
   console.error(`\n${verletzt} Zusicherung(en) verletzt`)

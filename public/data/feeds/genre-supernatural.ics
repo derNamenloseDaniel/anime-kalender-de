@@ -11,82 +11,18 @@ X-WR-TIMEZONE:Europe/Berlin
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:tokyo-revengers-s3-disneyplus@2026-12-18@anime-kalender-de
-DTSTAMP:20261225T201803Z
-DTSTART:20261218T170000Z
-DTEND:20261218T173000Z
-SUMMARY:Tokyo Revengers: War of the Three Titans – Folge 12/13
-DESCRIPTION:Plattform: Disney+\nRelease-Art: Wöchentlich (Simuldub)\nDetai
- ls: https://anime-kalender.de/t/15957/
-CATEGORIES:Disney+
-END:VEVENT
-BEGIN:VEVENT
-UID:adn-1311-s2-20261002@2026-12-18@anime-kalender-de
-DTSTAMP:20261225T201803Z
-DTSTART:20261218T170000Z
-DTEND:20261218T173000Z
-SUMMARY:Tougen Anki: Nikko Kegon Falls Arc – Folge 12/12 (Synchro offen)
-DESCRIPTION:Plattform: ADN\nRelease-Art: Wöchentlich\nSynchro offen: Der T
- ermin ist belegt\, eine deutsche Synchro nicht.\nDetails: https://anime-ka
- lender.de/t/17302/
-CATEGORIES:ADN
-END:VEVENT
-BEGIN:VEVENT
-UID:fate-stay-night-heavens-feel-1-presage-flower-gesamtausgabe@2026-12-18@
- anime-kalender-de
-DTSTAMP:20261225T201803Z
-DTSTART;VALUE=DATE:20261218
-DTEND;VALUE=DATE:20261219
-SUMMARY:Fate/stay night [Heaven's Feel] – Gesamtausgabe (I. presage flowe
- r) (Disc)
-DESCRIPTION:Plattform: DVD / Blu-ray\nRelease-Art: DVD / Blu-ray\nUhrzeit n
- och nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter genannter Ta
- g\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDetails: https
- ://anime-kalender.de/t/7340/
-CATEGORIES:DVD / Blu-ray
-END:VEVENT
-BEGIN:VEVENT
-UID:fate-stay-night-heavens-feel-2-lost-butterfly-gesamtausgabe@2026-12-18@
- anime-kalender-de
-DTSTAMP:20261225T201803Z
-DTSTART;VALUE=DATE:20261218
-DTEND;VALUE=DATE:20261219
-SUMMARY:Fate/stay night [Heaven's Feel] – Gesamtausgabe (II. lost butterf
- ly) (Disc)
-DESCRIPTION:Plattform: DVD / Blu-ray\nRelease-Art: DVD / Blu-ray\nUhrzeit n
- och nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter genannter Ta
- g\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDetails: https
- ://anime-kalender.de/t/8064/
-CATEGORIES:DVD / Blu-ray
-END:VEVENT
-BEGIN:VEVENT
-UID:fate-stay-night-heavens-feel-3-spring-song-gesamtausgabe@2026-12-18@ani
- me-kalender-de
-DTSTAMP:20261225T201803Z
-DTSTART;VALUE=DATE:20261218
-DTEND;VALUE=DATE:20261219
-SUMMARY:Fate/stay night [Heaven's Feel] – Gesamtausgabe (III. spring song
- ) (Disc)
-DESCRIPTION:Plattform: DVD / Blu-ray\nRelease-Art: DVD / Blu-ray\nUhrzeit n
- och nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter genannter Ta
- g\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDetails: https
- ://anime-kalender.de/t/8065/
-CATEGORIES:DVD / Blu-ray
-END:VEVENT
-BEGIN:VEVENT
 UID:cr-GT00384015@2026-12-19@anime-kalender-de
-DTSTAMP:20261225T201803Z
+DTSTAMP:20261226T122619Z
 DTSTART:20261219T093000Z
 DTEND:20261219T100000Z
-SUMMARY:The Vermilion Mask – Folge 8/≈12
-DESCRIPTION:Plattform: Crunchyroll\nRelease-Art: Wöchentlich (Simuldub)\nF
- olgenzahl geschätzt: 2 Cours mit Pause laut Anime News Network\, 26.03.20
- 26.\nDetails: https://anime-kalender.de/t/16918/
+SUMMARY:The Vermilion Mask – Folge 8/12
+DESCRIPTION:Plattform: Crunchyroll\nRelease-Art: Wöchentlich (Simuldub)\nD
+ etails: https://anime-kalender.de/t/16918/
 CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-6746-adn@2026-12-21@anime-kalender-de
-DTSTAMP:20261225T201803Z
+DTSTAMP:20261226T122619Z
 DTSTART;VALUE=DATE:20261221
 DTEND;VALUE=DATE:20261222
 SUMMARY:Durarara!! (neu bei ADN)
@@ -97,7 +33,7 @@ CATEGORIES:ADN
 END:VEVENT
 BEGIN:VEVENT
 UID:cr-G24H1N334@2026-12-23@anime-kalender-de
-DTSTAMP:20261225T201803Z
+DTSTAMP:20261226T122619Z
 DTSTART:20261223T133000Z
 DTEND:20261223T140000Z
 SUMMARY:The Detective Is Already Dead Staffel 2 – Folge 9/13
@@ -107,7 +43,7 @@ CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:berserk-1997-part2-primevideo@2026-12-24@anime-kalender-de
-DTSTAMP:20261225T201803Z
+DTSTAMP:20261226T122619Z
 DTSTART;VALUE=DATE:20261224
 DTEND;VALUE=DATE:20261225
 SUMMARY:Berserk – Teil 2 (neu bei Prime Video)
@@ -118,18 +54,18 @@ CATEGORIES:Prime Video
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-178972-netflix@2026-12-24@anime-kalender-de
-DTSTAMP:20261225T201803Z
+DTSTAMP:20261226T122619Z
 DTSTART;VALUE=DATE:20261224
 DTEND;VALUE=DATE:20261225
-SUMMARY:Grotesqqque (neu bei Netflix)
-DESCRIPTION:Plattform: Netflix\nRelease-Art: Film\nDer Film ist ab diesem T
- ag im Angebot.\nUhrzeit noch nicht bestätigt.\nDetails: https://anime-kal
- ender.de/t/16016/
+SUMMARY:Grotesqqque (Erstveröffentlichung bei Netflix)
+DESCRIPTION:Plattform: Netflix\nRelease-Art: Film\nErster Tag der deutschen
+  Fassung.\nUhrzeit noch nicht bestätigt.\nDetails: https://anime-kalender
+ .de/t/16016/
 CATEGORIES:Netflix
 END:VEVENT
 BEGIN:VEVENT
 UID:tokyo-revengers-s3-disneyplus@2026-12-25@anime-kalender-de
-DTSTAMP:20261225T201803Z
+DTSTAMP:20261226T122619Z
 DTSTART:20261225T170000Z
 DTEND:20261225T173000Z
 SUMMARY:Tokyo Revengers: War of the Three Titans – Folge 13/13
@@ -139,20 +75,17 @@ CATEGORIES:Disney+
 END:VEVENT
 BEGIN:VEVENT
 UID:cr-GT00384015@2026-12-26@anime-kalender-de
-DTSTAMP:20261225T201803Z
+DTSTAMP:20261226T122619Z
 DTSTART:20261226T093000Z
 DTEND:20261226T100000Z
-SUMMARY:The Vermilion Mask – Folge 9/≈12
-DESCRIPTION:Plattform: Crunchyroll\nRelease-Art: Wöchentlich (Simuldub)\nF
- olgenzahl geschätzt: 2 Cours mit Pause laut Anime News Network\, 26.03.20
- 26.\nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rh
- ythmus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.
- de/t/16918/
+SUMMARY:The Vermilion Mask – Folge 9/12
+DESCRIPTION:Plattform: Crunchyroll\nRelease-Art: Wöchentlich (Simuldub)\nD
+ etails: https://anime-kalender.de/t/16918/
 CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-150672-joyn@2026-12-26@anime-kalender-de
-DTSTAMP:20261225T201803Z
+DTSTAMP:20261226T122619Z
 DTSTART;VALUE=DATE:20261226
 DTEND;VALUE=DATE:20261227
 SUMMARY:Oshi no Ko: Mein Star – Folge 1/11 (neu bei Joyn) (laut Anime2You
@@ -165,7 +98,7 @@ CATEGORIES:Joyn
 END:VEVENT
 BEGIN:VEVENT
 UID:cr-G24H1N334@2026-12-30@anime-kalender-de
-DTSTAMP:20261225T201803Z
+DTSTAMP:20261226T122619Z
 DTSTART:20261230T133000Z
 DTEND:20261230T140000Z
 SUMMARY:The Detective Is Already Dead Staffel 2 – Folge 10/13
@@ -177,7 +110,7 @@ CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-27-primevideo@2026-12-31@anime-kalender-de
-DTSTAMP:20261225T201803Z
+DTSTAMP:20261226T122619Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Trinity Blood (neu bei Prime Video) (laut Anime2You)
@@ -189,20 +122,19 @@ CATEGORIES:Prime Video
 END:VEVENT
 BEGIN:VEVENT
 UID:cr-GT00384015@2027-01-02@anime-kalender-de
-DTSTAMP:20261225T201803Z
+DTSTAMP:20261226T122619Z
 DTSTART:20270102T093000Z
 DTEND:20270102T100000Z
-SUMMARY:The Vermilion Mask – Folge 10/≈12
-DESCRIPTION:Plattform: Crunchyroll\nRelease-Art: Wöchentlich (Simuldub)\nF
- olgenzahl geschätzt: 2 Cours mit Pause laut Anime News Network\, 26.03.20
- 26.\nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rh
- ythmus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.
- de/t/16918/
+SUMMARY:The Vermilion Mask – Folge 10/12
+DESCRIPTION:Plattform: Crunchyroll\nRelease-Art: Wöchentlich (Simuldub)\nG
+ eschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhythmus
+  oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/t/1
+ 6918/
 CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-150672-joyn@2027-01-02@anime-kalender-de
-DTSTAMP:20261225T201803Z
+DTSTAMP:20261226T122619Z
 DTSTART;VALUE=DATE:20270102
 DTEND;VALUE=DATE:20270103
 SUMMARY:Oshi no Ko: Mein Star – Folge 2/11 (laut Anime2You)
@@ -213,7 +145,7 @@ CATEGORIES:Joyn
 END:VEVENT
 BEGIN:VEVENT
 UID:cr-G24H1N334@2027-01-06@anime-kalender-de
-DTSTAMP:20261225T201803Z
+DTSTAMP:20261226T122619Z
 DTSTART:20270106T133000Z
 DTEND:20270106T140000Z
 SUMMARY:The Detective Is Already Dead Staffel 2 – Folge 11/13
@@ -225,7 +157,7 @@ CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-a2y-1735-disneyplus-folge-284-348@2027-01-06@anime-kalender-de
-DTSTAMP:20261225T201803Z
+DTSTAMP:20261226T122619Z
 DTSTART;VALUE=DATE:20270106
 DTEND;VALUE=DATE:20270107
 SUMMARY:Naruto Shippuden – Staffel 6 (neu bei Disney+)
@@ -236,20 +168,19 @@ CATEGORIES:Disney+
 END:VEVENT
 BEGIN:VEVENT
 UID:cr-GT00384015@2027-01-09@anime-kalender-de
-DTSTAMP:20261225T201803Z
+DTSTAMP:20261226T122619Z
 DTSTART:20270109T093000Z
 DTEND:20270109T100000Z
-SUMMARY:The Vermilion Mask – Folge 11/≈12
-DESCRIPTION:Plattform: Crunchyroll\nRelease-Art: Wöchentlich (Simuldub)\nF
- olgenzahl geschätzt: 2 Cours mit Pause laut Anime News Network\, 26.03.20
- 26.\nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rh
- ythmus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.
- de/t/16918/
+SUMMARY:The Vermilion Mask – Folge 11/12
+DESCRIPTION:Plattform: Crunchyroll\nRelease-Art: Wöchentlich (Simuldub)\nG
+ eschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhythmus
+  oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/t/1
+ 6918/
 CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-150672-joyn@2027-01-09@anime-kalender-de
-DTSTAMP:20261225T201803Z
+DTSTAMP:20261226T122619Z
 DTSTART;VALUE=DATE:20270109
 DTEND;VALUE=DATE:20270110
 SUMMARY:Oshi no Ko: Mein Star – Folge 3/11 (laut Anime2You)
@@ -260,7 +191,7 @@ CATEGORIES:Joyn
 END:VEVENT
 BEGIN:VEVENT
 UID:cr-G24H1N334@2027-01-13@anime-kalender-de
-DTSTAMP:20261225T201803Z
+DTSTAMP:20261226T122619Z
 DTSTART:20270113T133000Z
 DTEND:20270113T140000Z
 SUMMARY:The Detective Is Already Dead Staffel 2 – Folge 12/13
@@ -272,7 +203,7 @@ CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:inazuma-eleven-s1-box@2027-01-15@anime-kalender-de
-DTSTAMP:20261225T201803Z
+DTSTAMP:20261226T122619Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Inazuma Eleven – Staffel 1 (Disc)
@@ -283,7 +214,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:jujutsu-kaisen-hidden-inventory-premature-death-blu-ray@2027-01-15@anim
  e-kalender-de
-DTSTAMP:20261225T201803Z
+DTSTAMP:20261226T122619Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Jujutsu Kaisen: Hidden Inventory / Premature Death – The Movie (D
@@ -294,20 +225,19 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:cr-GT00384015@2027-01-16@anime-kalender-de
-DTSTAMP:20261225T201803Z
+DTSTAMP:20261226T122619Z
 DTSTART:20270116T093000Z
 DTEND:20270116T100000Z
-SUMMARY:The Vermilion Mask – Folge 12/≈12
-DESCRIPTION:Plattform: Crunchyroll\nRelease-Art: Wöchentlich (Simuldub)\nF
- olgenzahl geschätzt: 2 Cours mit Pause laut Anime News Network\, 26.03.20
- 26.\nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rh
- ythmus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.
- de/t/16918/
+SUMMARY:The Vermilion Mask – Folge 12/12
+DESCRIPTION:Plattform: Crunchyroll\nRelease-Art: Wöchentlich (Simuldub)\nG
+ eschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhythmus
+  oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/t/1
+ 6918/
 CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-150672-joyn@2027-01-16@anime-kalender-de
-DTSTAMP:20261225T201803Z
+DTSTAMP:20261226T122619Z
 DTSTART;VALUE=DATE:20270116
 DTEND;VALUE=DATE:20270117
 SUMMARY:Oshi no Ko: Mein Star – Folge 4/11 (laut Anime2You)
@@ -318,7 +248,7 @@ CATEGORIES:Joyn
 END:VEVENT
 BEGIN:VEVENT
 UID:cr-G24H1N334@2027-01-20@anime-kalender-de
-DTSTAMP:20261225T201803Z
+DTSTAMP:20261226T122619Z
 DTSTART:20270120T133000Z
 DTEND:20270120T140000Z
 SUMMARY:The Detective Is Already Dead Staffel 2 – Folge 13/13
@@ -330,7 +260,7 @@ CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-150672-joyn@2027-01-23@anime-kalender-de
-DTSTAMP:20261225T201803Z
+DTSTAMP:20261226T122619Z
 DTSTART;VALUE=DATE:20270123
 DTEND;VALUE=DATE:20270124
 SUMMARY:Oshi no Ko: Mein Star – Folge 5/11 (laut Anime2You)
@@ -340,8 +270,18 @@ DESCRIPTION:Plattform: Joyn\nRelease-Art: Wöchentlich (Simuldub)\nLaut Ani
 CATEGORIES:Joyn
 END:VEVENT
 BEGIN:VEVENT
+UID:auto-a2y-7311-tv-prosieben-maxx@2027-01-29@anime-kalender-de
+DTSTAMP:20261226T122619Z
+DTSTART:20270129T191500Z
+DTEND:20270129T194500Z
+SUMMARY:Das Verschwinden der Haruhi Suzumiya
+DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Film\nDetails: https://
+ anime-kalender.de/t/4183/
+CATEGORIES:ProSieben MAXX
+END:VEVENT
+BEGIN:VEVENT
 UID:auto-150672-joyn@2027-01-30@anime-kalender-de
-DTSTAMP:20261225T201803Z
+DTSTAMP:20261226T122619Z
 DTSTART;VALUE=DATE:20270130
 DTEND;VALUE=DATE:20270131
 SUMMARY:Oshi no Ko: Mein Star – Folge 6/11 (laut Anime2You)
@@ -352,7 +292,7 @@ CATEGORIES:Joyn
 END:VEVENT
 BEGIN:VEVENT
 UID:good-luck-girl-vol-1-2026-11-20@2027-02-05@anime-kalender-de
-DTSTAMP:20261225T201803Z
+DTSTAMP:20261226T122619Z
 DTSTART;VALUE=DATE:20270205
 DTEND;VALUE=DATE:20270206
 SUMMARY:Good Luck Girl! – Vol. 1 (Disc)
@@ -362,7 +302,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-150672-joyn@2027-02-06@anime-kalender-de
-DTSTAMP:20261225T201803Z
+DTSTAMP:20261226T122619Z
 DTSTART;VALUE=DATE:20270206
 DTEND;VALUE=DATE:20270207
 SUMMARY:Oshi no Ko: Mein Star – Folge 7/11 (laut Anime2You)
@@ -373,7 +313,7 @@ CATEGORIES:Joyn
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-150672-joyn@2027-02-13@anime-kalender-de
-DTSTAMP:20261225T201803Z
+DTSTAMP:20261226T122619Z
 DTSTART;VALUE=DATE:20270213
 DTEND;VALUE=DATE:20270214
 SUMMARY:Oshi no Ko: Mein Star – Folge 8/11 (laut Anime2You)
@@ -384,7 +324,7 @@ CATEGORIES:Joyn
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-813-disc@2027-02-19@anime-kalender-de
-DTSTAMP:20261225T201803Z
+DTSTAMP:20261226T122619Z
 DTSTART;VALUE=DATE:20270219
 DTEND;VALUE=DATE:20270220
 SUMMARY:Dragon Ball Z (Disc)
@@ -394,7 +334,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-156092-disc@2027-02-19@anime-kalender-de
-DTSTAMP:20261225T201803Z
+DTSTAMP:20261226T122619Z
 DTSTART;VALUE=DATE:20270219
 DTEND;VALUE=DATE:20270220
 SUMMARY:To Be Hero X (Disc)
@@ -405,7 +345,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-158927-disc@2027-02-19@anime-kalender-de
-DTSTAMP:20261225T201803Z
+DTSTAMP:20261226T122619Z
 DTSTART;VALUE=DATE:20270219
 DTEND;VALUE=DATE:20270220
 SUMMARY:Spy × Family: Staffel 2 (Disc)
@@ -416,7 +356,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-150672-joyn@2027-02-20@anime-kalender-de
-DTSTAMP:20261225T201803Z
+DTSTAMP:20261226T122619Z
 DTSTART;VALUE=DATE:20270220
 DTEND;VALUE=DATE:20270221
 SUMMARY:Oshi no Ko: Mein Star – Folge 9/11 (laut Anime2You)
@@ -427,7 +367,7 @@ CATEGORIES:Joyn
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-33-disc@2027-02-25@anime-kalender-de
-DTSTAMP:20261225T201803Z
+DTSTAMP:20261226T122619Z
 DTSTART;VALUE=DATE:20270225
 DTEND;VALUE=DATE:20270226
 SUMMARY:Berserk (Disc)
@@ -438,7 +378,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-150672-joyn@2027-02-27@anime-kalender-de
-DTSTAMP:20261225T201803Z
+DTSTAMP:20261226T122619Z
 DTSTART;VALUE=DATE:20270227
 DTEND;VALUE=DATE:20270228
 SUMMARY:Oshi no Ko: Mein Star – Folge 10/11 (laut Anime2You)
@@ -449,7 +389,7 @@ CATEGORIES:Joyn
 END:VEVENT
 BEGIN:VEVENT
 UID:good-luck-girl-vol-2-2027-02-05@2027-03-05@anime-kalender-de
-DTSTAMP:20261225T201803Z
+DTSTAMP:20261226T122619Z
 DTSTART;VALUE=DATE:20270305
 DTEND;VALUE=DATE:20270306
 SUMMARY:Good Luck Girl! – Vol. 2 (Disc)
@@ -459,7 +399,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-a2y-128893-disc-2027-03-05@2027-03-05@anime-kalender-de
-DTSTAMP:20261225T201803Z
+DTSTAMP:20261226T122619Z
 DTSTART;VALUE=DATE:20270305
 DTEND;VALUE=DATE:20270306
 SUMMARY:Hell’s Paradise (Disc)
@@ -470,7 +410,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-150672-joyn@2027-03-06@anime-kalender-de
-DTSTAMP:20261225T201803Z
+DTSTAMP:20261226T122619Z
 DTSTART;VALUE=DATE:20270306
 DTEND;VALUE=DATE:20270307
 SUMMARY:Oshi no Ko: Mein Star – Folge 11/11 (laut Anime2You)
@@ -481,7 +421,7 @@ CATEGORIES:Joyn
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-179950-disc@2027-03-25@anime-kalender-de
-DTSTAMP:20261225T201803Z
+DTSTAMP:20261226T122619Z
 DTSTART;VALUE=DATE:20270325
 DTEND;VALUE=DATE:20270326
 SUMMARY:Petals of Reincarnation (Disc)
@@ -491,7 +431,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:inazuma-eleven-movie-team-oger@2027-03-26@anime-kalender-de
-DTSTAMP:20261225T201803Z
+DTSTAMP:20261226T122619Z
 DTSTART;VALUE=DATE:20270326
 DTEND;VALUE=DATE:20270327
 SUMMARY:Inazuma Eleven: The Movie - Team Oger greift an (Disc)
@@ -501,7 +441,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:kamisama-kiss-staffel-2-2026-11-15@2027-03-31@anime-kalender-de
-DTSTAMP:20261225T201803Z
+DTSTAMP:20261226T122619Z
 DTSTART;VALUE=DATE:20270331
 DTEND;VALUE=DATE:20270401
 SUMMARY:Kamisama Kiss: Staffel 2 (Disc)
@@ -511,7 +451,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:oshi-no-ko-s3-vol1@2027-04-16@anime-kalender-de
-DTSTAMP:20261225T201803Z
+DTSTAMP:20261226T122619Z
 DTSTART;VALUE=DATE:20270416
 DTEND;VALUE=DATE:20270417
 SUMMARY:Oshi no Ko – Staffel 3 – Vol. 1 (Disc)
@@ -521,7 +461,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:jujutsu-kaisen-2027-05-07@2027-05-07@anime-kalender-de
-DTSTAMP:20261225T201803Z
+DTSTAMP:20261226T122619Z
 DTSTART;VALUE=DATE:20270507
 DTEND;VALUE=DATE:20270508
 SUMMARY:Jujutsu Kaisen (Disc)
@@ -531,7 +471,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:oshi-no-ko-s3-vol2@2027-06-18@anime-kalender-de
-DTSTAMP:20261225T201803Z
+DTSTAMP:20261226T122619Z
 DTSTART;VALUE=DATE:20270618
 DTEND;VALUE=DATE:20270619
 SUMMARY:Oshi no Ko – Staffel 3 – Vol. 2 (Disc)
@@ -541,7 +481,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:steel-ball-run-4th-6th-stage@2027-06-25@anime-kalender-de
-DTSTAMP:20261225T201803Z
+DTSTAMP:20261226T122619Z
 DTSTART;VALUE=DATE:20270625
 DTEND;VALUE=DATE:20270626
 SUMMARY:JoJo's Bizarre Adventure: Steel Ball Run – 4th–6th STAGE – Fo
@@ -553,7 +493,7 @@ CATEGORIES:Netflix
 END:VEVENT
 BEGIN:VEVENT
 UID:steel-ball-run-4th-6th-stage@2027-07-02@anime-kalender-de
-DTSTAMP:20261225T201803Z
+DTSTAMP:20261226T122619Z
 DTSTART;VALUE=DATE:20270702
 DTEND;VALUE=DATE:20270703
 SUMMARY:JoJo's Bizarre Adventure: Steel Ball Run – 4th–6th STAGE – Fo
@@ -565,7 +505,7 @@ CATEGORIES:Netflix
 END:VEVENT
 BEGIN:VEVENT
 UID:steel-ball-run-4th-6th-stage@2027-07-09@anime-kalender-de
-DTSTAMP:20261225T201803Z
+DTSTAMP:20261226T122619Z
 DTSTART;VALUE=DATE:20270709
 DTEND;VALUE=DATE:20270710
 SUMMARY:JoJo's Bizarre Adventure: Steel Ball Run – 4th–6th STAGE – Fo
@@ -577,7 +517,7 @@ CATEGORIES:Netflix
 END:VEVENT
 BEGIN:VEVENT
 UID:steel-ball-run-4th-6th-stage@2027-07-16@anime-kalender-de
-DTSTAMP:20261225T201803Z
+DTSTAMP:20261226T122619Z
 DTSTART;VALUE=DATE:20270716
 DTEND;VALUE=DATE:20270717
 SUMMARY:JoJo's Bizarre Adventure: Steel Ball Run – 4th–6th STAGE – Fo
@@ -589,7 +529,7 @@ CATEGORIES:Netflix
 END:VEVENT
 BEGIN:VEVENT
 UID:steel-ball-run-4th-6th-stage@2027-07-23@anime-kalender-de
-DTSTAMP:20261225T201803Z
+DTSTAMP:20261226T122619Z
 DTSTART;VALUE=DATE:20270723
 DTEND;VALUE=DATE:20270724
 SUMMARY:JoJo's Bizarre Adventure: Steel Ball Run – 4th–6th STAGE – Fo
@@ -601,7 +541,7 @@ CATEGORIES:Netflix
 END:VEVENT
 BEGIN:VEVENT
 UID:steel-ball-run-4th-6th-stage@2027-07-30@anime-kalender-de
-DTSTAMP:20261225T201803Z
+DTSTAMP:20261226T122619Z
 DTSTART;VALUE=DATE:20270730
 DTEND;VALUE=DATE:20270731
 SUMMARY:JoJo's Bizarre Adventure: Steel Ball Run – 4th–6th STAGE – Fo
@@ -613,7 +553,7 @@ CATEGORIES:Netflix
 END:VEVENT
 BEGIN:VEVENT
 UID:steel-ball-run-4th-6th-stage@2027-08-06@anime-kalender-de
-DTSTAMP:20261225T201803Z
+DTSTAMP:20261226T122619Z
 DTSTART;VALUE=DATE:20270806
 DTEND;VALUE=DATE:20270807
 SUMMARY:JoJo's Bizarre Adventure: Steel Ball Run – 4th–6th STAGE – Fo
@@ -625,7 +565,7 @@ CATEGORIES:Netflix
 END:VEVENT
 BEGIN:VEVENT
 UID:steel-ball-run-4th-6th-stage@2027-08-13@anime-kalender-de
-DTSTAMP:20261225T201803Z
+DTSTAMP:20261226T122619Z
 DTSTART;VALUE=DATE:20270813
 DTEND;VALUE=DATE:20270814
 SUMMARY:JoJo's Bizarre Adventure: Steel Ball Run – 4th–6th STAGE – Fo
@@ -637,7 +577,7 @@ CATEGORIES:Netflix
 END:VEVENT
 BEGIN:VEVENT
 UID:steel-ball-run-4th-6th-stage@2027-08-20@anime-kalender-de
-DTSTAMP:20261225T201803Z
+DTSTAMP:20261226T122619Z
 DTSTART;VALUE=DATE:20270820
 DTEND;VALUE=DATE:20270821
 SUMMARY:JoJo's Bizarre Adventure: Steel Ball Run – 4th–6th STAGE – Fo
@@ -649,7 +589,7 @@ CATEGORIES:Netflix
 END:VEVENT
 BEGIN:VEVENT
 UID:steel-ball-run-4th-6th-stage@2027-08-27@anime-kalender-de
-DTSTAMP:20261225T201803Z
+DTSTAMP:20261226T122619Z
 DTSTART;VALUE=DATE:20270827
 DTEND;VALUE=DATE:20270828
 SUMMARY:JoJo's Bizarre Adventure: Steel Ball Run – 4th–6th STAGE – Fo
@@ -661,7 +601,7 @@ CATEGORIES:Netflix
 END:VEVENT
 BEGIN:VEVENT
 UID:steel-ball-run-4th-6th-stage@2027-09-03@anime-kalender-de
-DTSTAMP:20261225T201803Z
+DTSTAMP:20261226T122619Z
 DTSTART;VALUE=DATE:20270903
 DTEND;VALUE=DATE:20270904
 SUMMARY:JoJo's Bizarre Adventure: Steel Ball Run – 4th–6th STAGE – Fo
@@ -673,7 +613,7 @@ CATEGORIES:Netflix
 END:VEVENT
 BEGIN:VEVENT
 UID:steel-ball-run-4th-6th-stage@2027-09-10@anime-kalender-de
-DTSTAMP:20261225T201803Z
+DTSTAMP:20261226T122619Z
 DTSTART;VALUE=DATE:20270910
 DTEND;VALUE=DATE:20270911
 SUMMARY:JoJo's Bizarre Adventure: Steel Ball Run – 4th–6th STAGE – Fo

@@ -1,4 +1,5 @@
 import { type KatalogEintrag, type AniListMedia } from '../lib/anilist.ts'
+import { parseFsk } from '../lib/tmdb.ts'
 import { type Fsk, type Title, type StreamLink, type DubConfidence } from '../../shared/types.ts'
 import { istZwischenfolge, type AdnBlock } from '../lib/adn.ts'
 import { TAG_AS_GENRE_MIN_RANK, TAG_AS_GENRE, platformFromSite, PLATFORM_PRIORITY } from '../../shared/mappings.ts'
@@ -190,8 +191,7 @@ export function deutschAusSynonymen(
 
 /** ADN schreibt die Freigabe als "12+"; unser Datensatz kennt die FSK-Stufen. */
 export function fskFromAdnAge(age: string | undefined): Fsk | undefined {
-  const value = Number((age ?? '').replace(/\D+/g, ''))
-  return ([0, 6, 12, 16, 18] as const).includes(value as Fsk) ? (value as Fsk) : undefined
+  return parseFsk(age)
 }
 
 /**
@@ -316,9 +316,9 @@ export function adnHinweis(
 ): string | undefined {
   const saetze: string[] = []
   if (teileAnzahl > 1) {
-    saetze.push(
-      `ADN führt diese Staffel als Folgen ${abschnitt.adnVon}–${abschnitt.adnBis} der ADN-Staffel ${block.season ?? '?'}.`,
-    )
+    const imAbschnitt = block.episodes.filter((e) => e.season && e.episode! >= abschnitt.adnVon && e.episode! <= abschnitt.adnBis) // ein Block kann zwei Staffeln umfassen (Dan Da Dan)
+    const staffel = [...new Set(imAbschnitt.map((e) => e.season))].join(' und ') || '?'
+    saetze.push(`ADN führt diese Staffel als Folgen ${abschnitt.adnVon}–${abschnitt.adnBis} der ADN-Staffel ${staffel}.`)
   }
   if (unscharf && title?.episodes && title.episodes !== folgenzahl) {
     saetze.push(

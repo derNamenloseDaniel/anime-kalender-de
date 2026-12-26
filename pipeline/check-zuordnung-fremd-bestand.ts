@@ -12,6 +12,14 @@ import yaml from 'js-yaml'
 import { melde } from './lib/quarantaene.ts'
 import { besitzerMitHerkunft, fremdZugeordneteImBestand, gegenBekannt, geteilteSeitenImBestand } from './lib/zuordnung-fremd-bestand.ts'
 import { beschreibeGeteilte } from './lib/zuordnung-geteilt.ts'
+import { warnungFalscheStaffel, type SeitenBeleg, type SeitenTitel } from './lib/prime-seite-andere-staffel.ts'
+
+/* Geschärft am 25.12.2026: auch die Seite einer anderen Staffel derselben Reihe, erkannt an der Folgenzahl (nur Hinweis, vorab, damit er immer im Log steht). */
+const staffelHinweis = warnungFalscheStaffel(
+  JSON.parse(readFileSync('public/data/titles.json', 'utf8')) as SeitenTitel[],
+  (yaml.load(readFileSync('data/dub-confirmed.yaml', 'utf8')) as SeitenBeleg[] | null) ?? [],
+)
+if (staffelHinweis) console.log(staffelHinweis)
 
 const treffer = fremdZugeordneteImBestand('.')
 const bekannt = JSON.parse(readFileSync('data/zuordnung-fremd-bekannt.json', 'utf8')) as string[]

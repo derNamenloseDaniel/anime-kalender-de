@@ -1,12 +1,12 @@
 import { ANILIST_COVER_BASIS } from '@shared/mappings.ts'
 import { datenAdresse, imBau } from './daten-adresse.ts'
-import { gemerkt, holeMitNeuversuch, zusageVon, type NeuversuchOptionen } from './lade-neuversuch.ts'
+import { DatenLadefehler, gemerkt, holeMitNeuversuch, zusageVon, type NeuversuchOptionen } from './lade-neuversuch.ts'
 import { gibGrosseFrei, nachGrossen, nachKopfBild } from './kopf-bild-signal.ts'
 import { ecchiZeigen, istEcchi, ohneEcchi } from './ecchi.ts'
 import { merkeSammelartikel } from './sammel-belege.ts'
 import type { DiscAusgabe, GeschichteEintrag, Geschichten } from '@shared/types.ts'
-import { gruppeVon } from '@shared/synopsis-gruppe.ts'
-import { filmTextGruppe } from '@shared/film-kennung.ts'
+import { istFilmKennung } from '@shared/film-kennung.ts'
+import { gruppeVon, synopsenDatei } from '@shared/synopsis-gruppe.ts'
 import type { WochenDatei } from '@shared/wochen-datei.ts'
 import { DB_KACHEL_DATEI } from '@shared/datenbank-kacheln.ts'
 import { DB_KOPF_DATEI, kopfSeite, type DatenbankKopf, type KopfZahlen } from '@shared/datenbank-kopf.ts'
@@ -16,7 +16,7 @@ import type { SaisonTag } from '@shared/saison.ts'
 import { KACHEL_DATEI } from '@shared/wochen-kacheln.ts'
 import { entpackeKachel } from '@shared/wochen-packen.ts'
 import { fuerBesucher, istNurUntertitel } from '@shared/nur-deutsch.ts'
-import type { DataMeta, Franchises, Meldung, NewsEintrag, Release, ReleaseEvent, Title } from '@shared/types.ts'
+import type { DataMeta, FranchiseMember, Franchises, Meldung, NewsEintrag, Release, ReleaseEvent, Title } from '@shared/types.ts'
 
 export interface Dataset {
   titles: Title[]
@@ -31,6 +31,12 @@ export interface Dataset {
   meta: DataMeta
   /** Nur die Serien der laufenden Saison (Kopfdatei, `shared/saison-kopf.ts`): Ansichten, die mehr lesen, warten auf den vollen Datensatz. */
   teil?: true
+  /** Nur im Ausschnitt einer Titelseite (`titel-start-laden.ts`): holt einen Titel, den er nicht kennt. */
+  ladeTitel?: (id: number) => Promise<void>
+  /** Ebenda: ruft `f` mit dem vollen Datensatz, sobald er da ist. */
+  dannVoll?: (f: (voll: Dataset) => void) => void
+  /** Reihen, die schon mit einer Titelseite kamen; für sie holt das Panel `franchises.json` nicht. */
+  reihen?: Franchises
 }
 
 /**
@@ -127,7 +133,7 @@ export function loadSaisonKopfStart(): Promise<SaisonStart> {
   })))
 }
 
-function baueDataset(alleTitel: Title[], releasesRoh: Release[], eventsRoh: ReleaseEvent[], meta: DataMeta): Dataset {
+export function baueDataset(alleTitel: Title[], releasesRoh: Release[], eventsRoh: ReleaseEvent[], meta: DataMeta): Dataset {
   /* Nur deutsche Fassungen sind sichtbar (`shared/nur-deutsch.ts`); die Releases mit Untertiteln allein bleiben als `nurUntertitelByTitle` für die Wege. */
   const alleReleases = fuerBesucher(releasesRoh)
   const alleEvents = fuerBesucher(eventsRoh)
@@ -175,6 +181,31 @@ function baueDataset(alleTitel: Title[], releasesRoh: Release[], eventsRoh: Rele
   return { titles, titleById, releases, releaseBySlug, events, eventsByDate, releasesByTitle, nurUntertitelByTitle, meta: filterMeta }
 }
 
+type Einfuehren = (roh: Title[], data: Dataset) => Title[]
+const eingefuehrt = new WeakMap<Title[], WeakMap<Dataset, Title[]>>()
+
+/**
+ * Eine gemerkte Titeldatei in den Index **dieses** Datensatzes bringen, je Datensatz einmal (dieselbe Liste bei jedem Aufruf). Eine Titelseite hat zwei: den
+ * Ausschnitt ihres Panels und danach den vollen. Vorher bekam nur der erste Aufrufer die Titel; das Panel verschwand beim Antippen eines ähnlichen Titels.
+ * Der Ausschnitt nimmt nur die Liste: Er kennt zu fremden Titeln keine Veröffentlichungen. Den Index bekommt der volle Datensatz, sobald er da ist.
+ */
+async function fuehreEin(data: Dataset, datei: Promise<Title[]>, ein: Einfuehren): Promise<Title[]> {
+  const roh = await datei
+  const je = eingefuehrt.get(roh) ?? new WeakMap<Dataset, Title[]>()
+  eingefuehrt.set(roh, je)
+  const da = je.get(data)
+  if (da) return da
+  const liste = ein(roh, data.dannVoll ? { ...data, titleById: new Map(data.titleById) } : data)
+  je.set(data, liste)
+  data.dannVoll?.((voll) => void fuehreEin(voll, datei, ein))
+  return liste
+}
+
+/** Nur was der Index noch nicht kennt. */
+const nurNeue: Einfuehren = (roh, data) => {
+  for (const t of roh) if (!data.titleById.has(t.id)) data.titleById.set(t.id, t)
+  return roh
+}
 
 /**
  * Vollständige Titelliste — mehrere Megabyte, deshalb erst beim Öffnen der
@@ -183,15 +214,13 @@ function baueDataset(alleTitel: Title[], releasesRoh: Release[], eventsRoh: Rele
  */
 export function loadAllTitles(data: Dataset): Promise<Title[]> {
   gibGrosseFrei() /* `franchises.json` wartete auf diese Anforderung (`kopf-bild-signal.ts`, N-640) */
-  return gemerkt('allTitles', () => loadJson<Title[]>('titles.json').then((titles) => {
-    for (const t of titles) {
-      const existing = data.titleById.get(t.id)
-      // Kuratierte Ergänzungen aus dem Kern-Datensatz nicht überschreiben.
-      // `t` kommt frisch aus der Datei und gehört sonst niemandem: ergänzen statt die ~50 Felder in ein neues Objekt zu kopieren.
-      data.titleById.set(t.id, existing ? Object.assign(t, existing) : t)
-    }
-    return ohneEcchi(titles.map((t) => data.titleById.get(t.id)!))
-  }))
+  return fuehreEin(data, gemerkt('allTitles', () => loadJson<Title[]>('titles.json')), (titles, ziel) => ohneEcchi(titles.map((t) => {
+    const existing = ziel.titleById.get(t.id)
+    // Kuratierte Ergänzungen aus dem Kern-Datensatz nicht überschreiben. Kopie statt `Object.assign(t, …)`: `t` gehört beiden Datensätzen (~800 Titel, rund 1 ms).
+    const ganz = existing ? { ...t, ...existing } : t
+    ziel.titleById.set(t.id, ganz)
+    return ganz
+  })))
 }
 
 /**
@@ -211,6 +240,9 @@ export function loadDatenbankStart(data: Dataset): Promise<Title[]> {
  * nur, wenn der Titel dort noch fehlt. Vorher holte jeder Titel außerhalb des Kalenders beide (Stand 08.10.2026).
  */
 export async function ladeTitelBestand(data: Dataset, id: number): Promise<void> {
+  if (data.ladeTitel) return data.ladeTitel(id)
+  /* Eine negative Kennung ist ein Cartoon oder westlicher Film; die beiden großen Dateien führen keinen. */
+  if (id < 0) return void (await ladeWestliche(data, istFilmKennung(id) ? FILME : 'cartoons.json'))
   await loadAllTitles(data)
   if (!data.titleById.has(id)) await loadOhneSynchro(data)
 }
@@ -228,9 +260,8 @@ export async function ladeTitelBestand(data: Dataset, id: number): Promise<void>
  * fände das Detail-Panel einen gemerkten Titel nicht wieder.
  */
 export function loadOhneSynchro(data: Dataset): Promise<Title[]> {
-  return gemerkt('ohneSynchro', () => loadJson<OhneSynchroRoh[]>('ohne-synchro.json')
-    .then((roh) => {
-      const titles = roh.map((t) => ({
+  return fuehreEin(data, gemerkt('ohneSynchro', () => loadJson<OhneSynchroRoh[]>('ohne-synchro.json')
+    .then((roh) => roh.map((t): Title => ({
         ...t,
         // Der Adressvorsatz der Cover fehlt in der Datei — siehe
         // ANILIST_COVER_BASIS. Hier ist die einzige Stelle, an der er wieder
@@ -251,11 +282,8 @@ export function loadOhneSynchro(data: Dataset): Promise<Title[]> {
         slug: String(t.id),
         keywords: [],
         streams: [],
-      }))
-      for (const t of titles) data.titleById.set(t.id, data.titleById.get(t.id) ?? t)
-      return ohneEcchi(titles)
-    })
-    , () => [])
+      })))
+    , () => []), (roh, ziel) => ohneEcchi(nurNeue(roh, ziel)))
 }
 
 
@@ -283,25 +311,32 @@ export function loadOhneSynchroNamen(): Promise<Title[]> {
  * Die Titel wandern in denselben Index wie alle anderen — sonst fände das
  * Detail-Panel einen gemerkten Titel nicht wieder.
  */
-export function loadCartoons(data: Dataset): Promise<Title[]> {
-  const eine = (merker: string, datei: string) => gemerkt(merker, () => loadJson<Title[]>(datei), () => [])
-  return Promise.all([eine('cartoons', 'cartoons.json'), imBau('animationsfilme.json', KENNUNGEN) ? eine('filme', 'animationsfilme.json') : []]).then(([serien, filme]) => {
-    const titles = [...serien, ...filme]
-    for (const t of titles) data.titleById.set(t.id, data.titleById.get(t.id) ?? t)
-    return titles
-  })
+export async function loadCartoons(data: Dataset): Promise<Title[]> {
+  const [serien, filme] = await Promise.all([ladeWestliche(data, 'cartoons.json'), imBau(FILME, KENNUNGEN) ? ladeWestliche(data, FILME) : []])
+  if (!filme.length) return serien
+  const da = westlicheListe.get(serien)
+  if (da?.filme === filme) return da.liste
+  const liste = [...serien, ...filme]
+  westlicheListe.set(serien, { filme, liste })
+  return liste
 }
 
-/** Beschreibung eines westlichen Animationsfilms: eine von 32 kleinen Dateien, erst beim Öffnen des Panels. */
-export function loadFilmText(id: number): Promise<string | undefined> {
-  const gruppe = filmTextGruppe(id)
-  return gemerkt(`filmtext${gruppe}`, () => loadJson<Record<string, string>>(`film-texte/${gruppe}.json`), () => ({}) as Record<string, string>)
-    .then((texte) => texte[String(id)])
-}
+const FILME = 'animationsfilme.json'
+
+/** Serien und Filme zusammen: Jeder Aufruf gibt dieselbe Liste zurück, sonst rechnet die Datenbank ihre Filter neu. */
+const westlicheListe = new WeakMap<Title[], { filme: Title[]; liste: Title[] }>()
+
+const ladeWestliche = (data: Dataset, datei: string): Promise<Title[]> => fuehreEin(data, gemerkt(datei, () => loadJson<Title[]>(datei), () => []), nurNeue)
 
 /** Wie ein Eintrag in `ohne-synchro.json` wirklich aussieht — drei Felder fehlen. */
 type OhneSynchroRoh = Omit<Title, 'slug' | 'keywords' | 'streams'>
 
+
+/** Der Adressvorsatz der Cover fehlt in der Datei — hier kommt er zurück, an genau einer Stelle. Siehe ANILIST_COVER_BASIS. */
+export function ergaenzeReihenCover(reihe: FranchiseMember[]): FranchiseMember[] {
+  for (const m of reihe) if (m.cover && !m.cover.startsWith('http')) m.cover = ANILIST_COVER_BASIS + m.cover
+  return reihe
+}
 
 /**
  * Welche Staffeln, Filme und Specials zu einer Reihe gehören.
@@ -315,13 +350,7 @@ type OhneSynchroRoh = Omit<Title, 'slug' | 'keywords' | 'streams'>
 export function loadFranchises(): Promise<Franchises> {
   return gemerkt('franchises', () => loadJson<Franchises>('franchises.json')
     .then((reihen) => {
-      // Der Adressvorsatz der Cover fehlt in der Datei — hier kommt er zurück,
-      // an genau einer Stelle. Siehe ANILIST_COVER_BASIS.
-      for (const mitglieder of Object.values(reihen)) {
-        for (const m of mitglieder) {
-          if (m.cover && !m.cover.startsWith('http')) m.cover = ANILIST_COVER_BASIS + m.cover
-        }
-      }
+      Object.values(reihen).forEach(ergaenzeReihenCover)
       return reihen
     })
     , () => ({}) as Franchises)
@@ -375,55 +404,36 @@ export function loadMeldungen(): Promise<Map<number, Meldung[]>> {
     , () => new Map<number, Meldung[]>())
 }
 
-/** Handlung je Sprache. Deutsch stammt von TMDB, Englisch von AniList. */
+/** Die Angaben eines Titels in `synopses/`, wie `pipeline/lib/handlung-ausliefern.ts` sie ausliefert: unser Satz, nie der Text einer Quelle. */
 export interface Synopsis {
-  de?: string
-  en?: string
-  /**
-   * Woher die deutsche Fassung stammt — aniSearch oder TMDB.
-   *
-   * aniSearch hängt die Quelle als Fließtext an die Beschreibung. Die Pipeline
-   * löst sie heraus, damit sie hier genauso aussieht wie unter einem Termin,
-   * statt einmal im Text zu stehen und einmal als Zeile darunter — und dort
-   * womöglich noch mit dem falschen Namen.
-   */
-  deSource?: { name: string; url: string }
-  asUrl?: string
-  /** Eigener Text aus Fakten mehrerer Quellen: alle Quellen, Lizenz des Textes; `reihe` = beschreibt nur die Reihe, nicht diesen Titel. */
-  eigen?: { quellen: { name: string; url: string }[]; lizenz: string; reihe?: true }
-  /** Ein selbst geschriebener Satz Handlung; `satzReihe` = er beschreibt die Reihe, nicht diesen Titel. */
+  /** Unser Satz zur Handlung genau dieses Titels. */
   satz?: string
-  satzReihe?: true
+  /** Seite des Titels bei der Quelle, die auch seine deutsche Beschreibung führt (aniSearch oder TMDB). */
+  deSource?: { name: string; url: string }
+  /** Eine Beschreibung gibt es nur auf Englisch, bei AniList. */
+  nurEn?: true
+  asUrl?: string
+  /** Zusammenfassung aus Fakten mehrerer Quellen: alle Quellen und ihre Lizenz. */
+  eigen?: { quellen: { name: string; url: string }[]; lizenz: string }
   /** Nur ein Teil der Folgen liegt auf Deutsch vor: Zahl, Quelle und kurzes Zitat daraus. */
   deFolgen?: { n: number; quelle: { name: string; url: string }; zitat: string }
   /** Größtes brauchbares Plakat (TMDB): Pfad, Breite, Höhe — nur für die Vergrößerung des Covers. */
   cg?: [string, number, number]
 }
 
-/**
- * Bereits geholte Gruppen. Eine Gruppe deckt rund neunzig Titel ab, deshalb
- * lohnt das Merken: Wer sich durch eine Serie klickt, trifft oft dieselbe.
- */
-const synopsisGroups = new Map<number, Promise<Record<number, Synopsis>>>()
+/** Eine Gruppe, einmal geholt. Ohne Datei (404) führt sie niemanden; ein Fehlschlag bleibt ein Fehlschlag und wird nicht gemerkt, sonst hieße er „keine Handlung“. */
+const holeSynopsen = (gruppe: string) =>
+  gemerkt(`synopses/${gruppe}`, () =>
+    loadJson<Record<number, Synopsis>>(`synopses/${gruppe}.json`).catch((e: unknown): Record<number, Synopsis> => {
+      if (e instanceof DatenLadefehler && e.status === 404) return {}
+      throw e
+    }),
+  )
 
-/**
- * Handlung eines Titels — holt nur die Gruppe, in der er liegt.
- *
- * Vorher lag alles in einer Datei: 3,8 MB gingen beim ersten Öffnen eines
- * Detail-Panels über die Leitung, um **eine** Beschreibung anzuzeigen. Jetzt
- * sind es rund 120 KB (10.08.2026, aufgefallen, weil der Browser-Speicher
- * auffällig voll war).
- */
+/** Die Angaben zur Handlung eines Titels: holt nur die Gruppe, in der er liegt (rund neunzig Titel; wer sich durch eine Reihe klickt, trifft oft dieselbe). */
 export async function loadSynopsis(titleId: number): Promise<Synopsis | undefined> {
-  const gruppe = gruppeVon(titleId)
-  /* Cartoons (negative Kennung) haben keine Gruppendatei: nichts abrufen (U-07). */
-  if (gruppe === undefined) return undefined
-  let geladen = synopsisGroups.get(gruppe)
-  if (!geladen) {
-    geladen = loadJson<Record<number, Synopsis>>(`synopses/${gruppe}.json`).catch(() => ({}))
-    synopsisGroups.set(gruppe, geladen)
-  }
-  return (await geladen)[titleId]
+  const gruppe = synopsenDatei(titleId)
+  return gruppe === undefined ? undefined : (await holeSynopsen(gruppe))[titleId]
 }
 
 /** Eine deutsche Sprechrolle: Figur und Stimme. */

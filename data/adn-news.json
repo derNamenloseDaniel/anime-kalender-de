@@ -1,14 +1,6 @@
 {
-  "geholtAm": "2026-12-25T02:02:08.661Z",
+  "geholtAm": "2026-12-26T02:01:07.875Z",
   "artikel": [
-    {
-      "titel": "Rilakkuma: Staffel 4 offiziell angekündigt!",
-      "url": "https://news.animationdigitalnetwork.com/de/2026/12/24/rilakkuma-staffel-4-offiziell-angekuendigt/",
-      "datum": "2026-12-24",
-      "showIds": [
-        1381
-      ]
-    },
     {
       "titel": "Reincarnated as a Sword: Staffel 3 offiziell angekündigt!",
       "url": "https://news.animationdigitalnetwork.com/de/2026/12/23/reincarnated-as-a-sword-staffel-3/",
@@ -549,6 +541,30 @@
       "datum": "2026-07-30",
       "showIds": [
         971
+      ]
+    },
+    {
+      "titel": "Parasyte: The Maxim bei ADN – der Sci-Fi-Horror-Klassiker",
+      "url": "https://news.animationdigitalnetwork.com/de/2026/07/24/parasyte-the-maxim-bei-adn-der-sci-fi-horror-klassiker/",
+      "datum": "2026-07-24",
+      "showIds": [
+        1354
+      ]
+    },
+    {
+      "titel": "Der Held ohne Klasse kommt mit deutscher Synchro zu ADN",
+      "url": "https://news.animationdigitalnetwork.com/de/2026/07/23/der-held-ohne-klasse-kommt-mit-deutscher-synchro-zu-adn/",
+      "datum": "2026-07-23",
+      "showIds": [
+        1331
+      ]
+    },
+    {
+      "titel": "Romance-Action-Donghua Be My Wife mit 3 Staffeln bei ADN",
+      "url": "https://news.animationdigitalnetwork.com/de/2026/07/21/romance-action-donghua-be-my-wife-mit-3-staffeln-bei-adn/",
+      "datum": "2026-07-21",
+      "showIds": [
+        1351
       ]
     }
   ]

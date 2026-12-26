@@ -1,6 +1,6 @@
 /**
  * Westliche Animationsfilme im Detail-Panel: Antwortkasten (laut JustWatch, offen, deutsches Original), Verweis und Quellenzeile auf die Filmseite
- * bei TMDB, Beschreibung aus der Gruppendatei, gemeinsame Liste aus Serien und Filmen. Eingaben sind erfunden, Abrufe sind Attrappen.
+ * bei TMDB, Handlung aus der Synopsen-Gruppe, gemeinsame Liste aus Serien und Filmen. Eingaben sind erfunden, Abrufe sind Attrappen.
  */
 import { act, createElement as h } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -12,11 +12,12 @@ ignoriereCss()
 /* Dieser Bau kennt die Filmdatei; die Tabelle steht, bevor data.ts sie liest. */
 Object.assign(globalThis, { __DATEI_KENNUNGEN__: { 'cartoons.json': '1', 'animationsfilme.json': '1' } })
 const FILM = -100900001
-const GRUPPE = 900001 % 32
+const GRUPPE = 100900001 % 32
+const QUELLE = { name: 'themoviedb.org', url: 'https://www.themoviedb.org/movie/900001' }
 const ANTWORTEN: Record<string, unknown> = {
   'cartoons.json': [{ id: -900502, name: 'Serie' }, { id: -900501, name: 'aus der Datei' }],
   'animationsfilme.json': [{ id: FILM, name: 'Film' }],
-  [`film-texte/${GRUPPE}.json`]: { [String(FILM)]: 'Ein Text zum Film.', '-100900033': 'Ein anderer Film.' },
+  [`synopses/c${GRUPPE}.json`]: { [String(FILM)]: { satz: 'Ein Satz zum Film.', deSource: QUELLE }, '-100900033': { satz: 'Ein anderer Film.' } },
 }
 const abrufe: string[] = []
 globalThis.fetch = (async (adresse: string) => {
@@ -30,7 +31,7 @@ const { translate } = await import('../web/src/lib/i18n.tsx')
 const { antwortKopf } = await import('../web/src/components/detail/antwort-kopf.tsx')
 const { verweiseFuer } = await import('../web/src/components/detail/verweise.ts')
 const { usePanelSynopse } = await import('../web/src/components/detail/panel-synopse.ts')
-const { loadCartoons, loadFilmText } = await import('../web/src/lib/data.ts')
+const { loadCartoons } = await import('../web/src/lib/data.ts')
 
 let verletzt = 0
 function pruefe(name: string, ist: unknown, soll: unknown): void {
@@ -63,14 +64,14 @@ const ziel = (o: Partial<Title>): string | undefined => verweiseFuer(titel(o))[0
 pruefe('Film auf die Filmseite, Serie auf die Serienseite', [ziel({}), ziel({ format: 'TV' })], ['https://www.themoviedb.org/movie/900001', 'https://www.themoviedb.org/tv/900001'])
 pruefe('ohne TMDB-Kennung oder als Anime kein TMDB-Verweis', [ziel({ tmdbId: undefined }), ziel({ westlich: undefined })], [undefined, undefined])
 
-console.log('Beschreibung:')
+console.log('Handlung:')
 const dom = installiereMiniDom({ ...attrappeUhr(), matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) }, () => ({}))
-/** Alle Beschreibungen, die der Haken für einen Titel nacheinander liefert. */
-async function beschreibungen(id: number, t: Title | undefined): Promise<unknown[]> {
+/** Alles, was der Haken für einen Titel nacheinander liefert, nachdem etwas da ist. */
+async function handlungen(id: number): Promise<unknown[]> {
   const gesehen: unknown[] = []
   const Sonde = () => {
-    const { synopsis } = usePanelSynopse(id, t)
-    if (synopsis) gesehen.push([synopsis.de, synopsis.deSource?.url])
+    const { synopsis } = usePanelSynopse(id)
+    if (synopsis !== undefined) gesehen.push(synopsis && [synopsis.satz, synopsis.deSource?.url])
     return null
   }
   const wurzel = createRoot(dom.wurzel as unknown as Element)
@@ -80,13 +81,9 @@ async function beschreibungen(id: number, t: Title | undefined): Promise<unknown
   return gesehen
 }
 abrufe.length = 0
-pruefe('Film: Text aus seiner Gruppendatei, Quelle ist die Filmseite', await beschreibungen(FILM, titel()), [['Ein Text zum Film.', 'https://www.themoviedb.org/movie/900001']])
-pruefe('abgerufen wird genau die eine Gruppe', abrufe, [`film-texte/${GRUPPE}.json`])
-pruefe('ein Text am Film steht sofort da und weicht dem nachgeladenen', (await beschreibungen(FILM, titel({ synopsis: 'Kurz.' }))).map((s) => (s as string[])[0]), ['Kurz.', 'Ein Text zum Film.'])
-pruefe('Serie: Text und Quelle wie bisher, kein Abruf', [await beschreibungen(-5, titel({ id: -5, tmdbId: 5, format: 'TV', synopsis: 'Serientext.' })), abrufe.length], [[['Serientext.', 'https://www.themoviedb.org/tv/5']], 1])
-pruefe('Film ohne geladenen Titel: nichts, kein Abruf', [await beschreibungen(FILM, undefined), abrufe.length], [[], 1])
-
-pruefe('fehlt die Gruppendatei: kein Text, kein Fehler', await loadFilmText(FILM - 1).catch(() => 'Fehler'), undefined)
+pruefe('Film: Satz aus seiner Synopsen-Gruppe, Quelle ist die Filmseite', await handlungen(FILM), [['Ein Satz zum Film.', QUELLE.url]])
+pruefe('abgerufen wird genau die eine Gruppe', abrufe, [`synopses/c${GRUPPE}.json`])
+pruefe('Film ohne Eintrag in der Gruppe: kein Satz, der Hinweis steht', await handlungen(FILM - 64), [null])
 
 console.log('Liste:')
 const bekannt = { id: -900501, name: 'schon im Kern' }

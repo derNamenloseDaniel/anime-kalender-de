@@ -78,6 +78,7 @@ export function deSeitZeile(
       ? T('antwort.deSeitFremdPublisher', { datum: wann, publisher: e.publisher })
       : T('antwort.deSeitFremd', { datum: wann })
   }
+  if (e.spracheAngenommen) return T(e.spaetestens ? 'antwort.deAngenommenSpaetestens' : 'antwort.deAngenommen', { datum: e.publisher ? `${wann} · ${e.publisher}` : wann })
   if (e.spaetestens) return T('antwort.deSpaetestens', { datum: wann })
   /* Ein Zeitraum („10.1990 - 03.1991") bekommt kein „seit" (Stichprobe 16.09.2026). */
   if (!e.von && zeitraumOffen?.includes('-')) {
@@ -274,7 +275,7 @@ function kopfFertig({ antwort, T, releases, folgenZahl, staffeln, deSeitNeben, t
   */
   neben = deSeitNeben
   nebenTitel = title.deErstausgabe
-    ? T(deSeitQuelleSchluessel(title.deErstausgabe.quelle))
+    ? T(deSeitQuelleSchluessel(title.deErstausgabe.quelle, title.deErstausgabe.beleg))
     : undefined
   zaehl = ''
   return { neben, gedaempft, haupt, nebenTitel, fakten, anteil, zaehl }
@@ -402,7 +403,7 @@ function kopfFilm({ antwort, T, deSeitNeben, title }: Omit<KopfEingabe, 'antwort
   neben = antwort.hatSynchro ? deSeitNeben || streamOffen : streamOffen || (antwort.ohneWeg ? T('antwort.filmOhneNeben') : '')
   gedaempft = !antwort.hatSynchro && !antwort.kinoKommt
   zaehl = ''
-  nebenTitel = antwort.hatSynchro && title.deErstausgabe ? T(deSeitQuelleSchluessel(title.deErstausgabe.quelle)) : undefined
+  nebenTitel = antwort.hatSynchro && title.deErstausgabe ? T(deSeitQuelleSchluessel(title.deErstausgabe.quelle, title.deErstausgabe.beleg)) : undefined
   /* Bei westlichen Filmen ist „noch keine deutsche Fassung“ eine Behauptung, die niemand geprüft hat: wie bei den Serien. */
   if (title.westlich && !antwort.hatSynchro) {
     haupt = T(title.dubHinweis ? 'antwort.westlichJw' : 'antwort.synchroOffen')
@@ -470,7 +471,11 @@ function kopfOhne({ antwort, T, title, releases }: Omit<KopfEingabe, 'antwort'> 
     infos auf einen blick"). Ist eine Synchro angekündigt, ist das die Antwort auf die Frage des
     Kastens; der offene Termin steht darunter.
   */
-  haupt = title.westlich
+  const premiere = Boolean(title.westlich && title.deErstausgabe?.synchro)
+  const angenommen = premiere && Boolean(title.deErstausgabe?.spracheAngenommen)
+  haupt = premiere
+    ? T(angenommen ? 'antwort.westlichFassung' : 'antwort.westlichPremiere')
+    : title.westlich
     ? T(title.originalDeutsch ? 'antwort.originalDeutsch' : title.dubHinweis ? 'antwort.westlichJw' : title.streams.length ? 'antwort.westlichVerfuegbar' : 'antwort.synchroOffen')
     : titelSynchroAngekuendigt(title)
       ? T('antwort.synchroAngekuendigt')
@@ -492,18 +497,18 @@ function kopfOhne({ antwort, T, title, releases }: Omit<KopfEingabe, 'antwort'> 
   const ohneTag = ohneTagVon(title)
   /* Offene Fassung (Daniel, 06.12.2026): Anbieter, Start und „deutsche Fassung noch offen“ (auch wo der Kalendertermin „Synchro offen“ sagt) bzw. „erwartet“; die Quelle steht als Link unter der Zeile (`OffeneAnkuendigungQuelle`), nicht als Hinweis. */
   const offen = ankuendigungOffen(title, antwort.art)
-  neben = title.dubHinweis
+  neben = title.dubHinweis && !premiere
     ? T(title.format === 'MOVIE' ? 'antwort.filmJwNeben' : 'antwort.westlichJwNeben', { anbieter: title.dubHinweis.anbieter.join(', ') })
-    : ohneTag ? synchroOhneTagZeile(ohneTag) : offen ? ankuendigungOffenZeile(offen, T, releases) : deSeitZeile(title, T, true)
+    : ohneTag ? synchroOhneTagZeile(ohneTag) : offen ? ankuendigungOffenZeile(offen, T, releases) : deSeitZeile(title, T, !premiere)
   nebenTitel = ohneTag
     ? ohneTagQuelle(ohneTag, T)
     : offen
       ? undefined
-      : title.deErstausgabe
-      ? T(deSeitQuelleSchluessel(title.deErstausgabe.quelle))
+      : title.deErstausgabe && (!premiere || title.deErstausgabe.quelle)
+      ? T(deSeitQuelleSchluessel(title.deErstausgabe.quelle, title.deErstausgabe.beleg))
       : undefined
   /* Eine angekündigte Synchro ist eine Nachricht, kein Nein — der Kasten steht dann nicht gedämpft. */
-  gedaempft = !titelSynchroAngekuendigt(title)
+  gedaempft = angenommen || (!titelSynchroAngekuendigt(title) && !premiere)
   zaehl = ''
   return { neben, gedaempft, haupt, nebenTitel, fakten, anteil, zaehl }
 }

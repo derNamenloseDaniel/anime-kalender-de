@@ -6,7 +6,7 @@ import { ladeAnisearchAbruf } from '../lib/anisearch-verworfen.ts'
 import { namensIndex } from './ohne-synchro-namen.ts'
 import { STAND_ZEILE, writeTextStand } from '../lib/stand-halten.ts'
 import { plattformAusAdresse } from '../../shared/adresse-passt.ts'
-import { hatAufnahmeBeleg, ohneDoppelteAnkuendigung, ohneDoppelteSerie } from '../lib/cartoon-aufnahme.ts'
+import { hatAufnahmeBeleg, mitHandkorrekturen, ohneDoppelteAnkuendigung, ohneDoppelteSerie } from '../lib/cartoon-aufnahme.ts'
 import { type CartoonEintrag, type JwAngebotTon, alsTitel, jwTonAnbieter, plattformVon, tonAnbieterNamen } from '../lib/cartoons.ts'
 import { loadDubChecks } from '../lib/dub-confirmed.ts'
 import { type Title, type Release, type Quelle } from '../../shared/types.ts'
@@ -40,11 +40,11 @@ import { ergaenzeCartoonJwWege } from './cartoon-jw-wege.ts'
 import { setzeToggoSeiten } from './13-1-toggo-seiten.ts'
 import { setzeStaffeln, staffelnAusBelegen } from './cartoon-staffeln.ts'
 import { verteileWege } from './cartoon-wege.ts'
-import { wendeCartoonBelegeAn } from './cartoon-belege.ts'
+import { setzeCartoonErstausgabe, wendeCartoonBelegeAn } from './cartoon-belege.ts'
 import { kennzeichneCartoonJwSeiten } from './cartoon-jw-seite.ts'
 import type { Staffel } from '../lib/jw-staffeln.ts'
 import { ANISEARCH_ID_BASIS, alle as anisearchEintraege, startDerVertontenZeile } from './anisearch-titel.ts'
-import { findeAnisearchDubletten, zeilenMitKennungWeg, type DublettenUrteil } from './anisearch-dubletten.ts'
+import { findeAnisearchDubletten, reihenkopfErsetzen, zeilenMitKennungWeg, type DublettenUrteil } from './anisearch-dubletten.ts'
 import { anisearchKennungen } from './anisearch-kennung.ts'
 import { katalogSammeltitel } from './mal-teilung.ts'
 import { ohneWerkDubletten } from './werk-doppelt-bau.ts'
@@ -156,7 +156,7 @@ export function schreibeSuchadressen(offen: { id: number; titel: string; plattfo
  * von der Seite nehmen.
  */
 export function schreibeCartoons(): void {
-  const roh = readJson<Record<string, CartoonEintrag>>('data/cartoons.json', {})
+  const roh = mitHandkorrekturen(readJson<Record<string, CartoonEintrag>>('data/cartoons.json', {}))
   const eintraege = ohneDoppelteSerie(ohneDoppelteAnkuendigung(Object.values(roh).filter(hatAufnahmeBeleg)))
   if (!eintraege.length) {
     warn('Keine data/cartoons.json — cartoons.json bleibt auf dem letzten Stand. Holen mit "npm run data:cartoons".')
@@ -203,6 +203,9 @@ export function schreibeCartoons(): void {
   if (jwWege) log(`${jwWege} Cartoon-Bezugswege (Kauf, Leihe, Abo) aus JustWatch ergänzt`)
   const belegt = wendeCartoonBelegeAn(titel, belege)
   if (belegt) log(`${belegt} Cartoon-Verweise mit Handbeleg`)
+  const erst = setzeCartoonErstausgabe(titel)
+  if (erst.gesetzt) log(`${erst.gesetzt} Cartoons mit belegter deutscher Erstausstrahlung`)
+  if (erst.uebersprungen.length) warn(`${erst.uebersprungen.length} Cartoon-Erstausstrahlungen nicht gesetzt (Titel fehlt in cartoons.json, Quelle oder Datum fehlt): ${erst.uebersprungen.join(', ')}`)
   setzeToggoSeiten(titel, 'Cartoons', true)
   setzeTonHinweise(titel, jw, belege)
   const ungeprueft = setzeStaffeln(titel, roh, jw, staffelnAusBelegen(belege))
@@ -356,7 +359,8 @@ export function schreibeOhneSynchro(
   /* Wer aus dem Hauptbestand verschoben wurde, muss hier ankommen, auch wenn der Katalog ihn nicht führt (ein Vorfilter verschiebt, er löscht nicht; „Xiao Mao Diao Yu", 17.08.2026). */
   const vorhanden = new Set(ohne.map((t) => t.id))
   const nachgetragen = verschoben.filter((t) => !vorhanden.has(t.id) && !dubletten.zeilenWeg.has(t.id)).map((t) => mitProduktFeldern({ ...t, ...startDerVertontenZeile(t.id), coverImage: coverFuer(t.id, t.coverImage) }, kennungen.get(t.id)))
-  const alle = ohneWerkDubletten([...ohne, ...nachgetragen.map((t) => ({ ...t, ...(kennungen.has(t.id) ? { anisearchId: kennungen.get(t.id) } : {}), dubConfidence: 'low' as const, ohneSynchro: true, ...kinoFeld(t.id) }))], geschuetzt)
+  const eindeutig = ohneWerkDubletten([...ohne, ...nachgetragen.map((t) => ({ ...t, ...(kennungen.has(t.id) ? { anisearchId: kennungen.get(t.id) } : {}), dubConfidence: 'low' as const, ohneSynchro: true, ...kinoFeld(t.id) }))], geschuetzt)
+  const alle = reihenkopfErsetzen(eindeutig, bekannt)
 
   /* Die Vorstaffeln stehen im Hauptbestand: `13-3-listen.ts` hat `titles.json` kurz vorher geschrieben. */
   const vorstaffeln = vorstaffelIndex(readJson<Title[]>(`${OUT}/titles.json`, []))

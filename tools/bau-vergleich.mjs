@@ -5,7 +5,7 @@
  *
  * Gebaut wird je Commit in einem eigenen Git-Worktree — das Arbeitsverzeichnis bleibt
  * unangetastet, man kann währenddessen weiterarbeiten. Das Ergebnis eines Commits wird unter
- * `$TMPDIR/bau-vergleich/` aufgehoben; die Basis baut deshalb nur beim ersten Mal (≈ 5 min). Läuft
+ * `$TMPDIR/bau-vergleich/` aufgehoben; die Basis baut deshalb nur beim ersten Mal (≈ 5 min). Eine Ablage gilt nur, wenn ihr Bau mit Exit 0 endete (`ablageGueltig`), sonst wird neu gebaut. Läuft
  * schon ein Vergleich, reiht sich der Aufruf in eine Schlange ein (FIFO, Platz und Halter stehen in der Meldung) und wartet bis zu 45 min, bevor er mit Exit 3 aufgibt.
  * Ein gesperrter, aber auf der Platte fehlender `baum-*`-Worktree (Rest eines hart beendeten Laufs) wird nach der Sperre entfernt (`bau-vergleich-reste.mjs`).
  * Danach räumt der Lauf alte Ablagen: es bleiben die 50 jüngsten oder alle unter 14 Tagen, je nachdem, was mehr übrig lässt, und immer die beiden des laufenden Vergleichs (`bau-vergleich-grenze.mjs`).
@@ -52,7 +52,7 @@ import { execFileSync, spawnSync } from 'node:child_process'
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, relative, resolve } from 'node:path'
-import { ablageName, einstellungsZeilen, hauptordnerAus, liesOptionen } from './bau-vergleich-ablage.mjs'
+import { ablageGueltig, ablageName, einstellungsZeilen, hauptordnerAus, liesOptionen } from './bau-vergleich-ablage.mjs'
 import { eigeneAenderungen, ersatzCacheDateien, gleichTrotzDatenHinweis, schreibeErsatzCache, setzeDatenstand } from './bau-vergleich-daten.mjs'
 import { liesRegister, nichtMitgemessen, tvZeileFuerAblagen } from './bau-vergleich-eingaben.mjs'
 import { glatt } from './bau-vergleich-glatt.mjs'
@@ -103,7 +103,7 @@ function entferneBaum(baum) {
  */
 function baue(sha, basisSha) {
   const ziel = join(ABLAGE, ablageName(sha, basisSha, KATALOG_CACHE, process.env))
-  if (existsSync(join(ziel, '_protokoll.txt'))) return ziel
+  if (ablageGueltig(ziel)) return ziel
   const baum = join(ABLAGE, `baum-${sha.slice(0, 12)}`)
   entferneBaum(baum)
   git('worktree', 'add', '--quiet', '--detach', baum, sha)
@@ -189,6 +189,7 @@ const b = baueOderBeende(kandidat, basis)
 logge('Bau B (Kandidat) fertig, Vergleich beginnt')
 meldeWiderspruchWarnungen('Basis', a)
 meldeWiderspruchWarnungen('Kandidat', b)
+if (!ablageGueltig(b)) console.log(`WARNUNG: Der Bau des Kandidaten endete mit „${readFileSync(join(b, '_protokoll.txt'), 'utf8').split('\n')[0]}“ — die Unterschiede zeigen einen halben Stand (Protokoll in ${b}).`)
 katalogHinweiseAusgeben(git, basis, kandidat, Boolean(KATALOG_CACHE), console.log)
 /** Alle Dateien unter `ordner`, relativ und mit `/` — ohne `diff`, das es unter Windows nicht gibt. */
 function dateienUnter(ordner) {

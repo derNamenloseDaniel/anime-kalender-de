@@ -141,3 +141,16 @@ export function zeilenMitKennungWeg(hinter: number[], katalogKennungen: Map<numb
     else if (imHaupt.has(zeile) && katalogIds.has(titelId)) urteil.katalogWeg.set(titelId, zeile)
   }
 }
+
+/**
+ * War eine entfallene Zeile Kopf ihrer Reihe, führt ihr Titel die Reihe: Der Hauptbestand-Schritt hat den Kopf bestimmt, bevor die Dubletten entfallen (25.12.2026, Shimajirou: 18 Titel
+ * hingen an der Zeile 10018807, die in 172976 aufgeht). Ein Kopf, den der Hauptbestand nennt (`bekannt`: Titel → Reihe), bleibt, sonst zerfiele die Reihe in zwei.
+ */
+export function reihenkopfErsetzen<T extends { id: number; franchiseId?: number; anisearchId?: number }>(titel: T[], bekannt: ReadonlyMap<number, number>): T[] {
+  const da = new Set([...titel.map((t) => t.id), ...bekannt.keys(), ...bekannt.values()])
+  const traeger = new Map(titel.filter((t) => t.anisearchId && t.id < ANISEARCH_ID_BASIS).map((t) => [ANISEARCH_ID_BASIS + t.anisearchId!, t.id]))
+  return titel.map((t) => {
+    const kopf = t.franchiseId === undefined || da.has(t.franchiseId) ? undefined : traeger.get(t.franchiseId)
+    return kopf === undefined ? t : { ...t, franchiseId: kopf === t.id ? undefined : kopf }
+  })
+}

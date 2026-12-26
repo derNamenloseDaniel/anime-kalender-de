@@ -14,6 +14,10 @@ export function seitenTitel(name: string, t: Title | undefined, mitTermin: boole
   const streaming = (t?.streams ?? []).some((s) => s.dub === true)
   const termine = mitTermin ? ['Termine'] : []
   if (!t || (!t.westlich && !synchroBelegt(t))) return `${name}: Stand der deutschen Synchro${mitTermin ? ' und Termine' : ''}`
-  if (t.westlich) return synchroBelegt(t) ? `${name} auf Deutsch: ${aufzaehlung(['Streaming', ...termine])}` : t.format === 'MOVIE' ? `${name}: Animationsfilm und wo er läuft` : `${name}: Animationsserie und wo sie läuft`
+  if (t.westlich) {
+    if (!synchroBelegt(t)) return t.format === 'MOVIE' ? `${name}: Animationsfilm und wo er läuft` : `${name}: Animationsserie und wo sie läuft`
+    const teile = [...(streaming ? ['Streaming'] : []), ...termine]
+    return `${name} auf Deutsch${teile.length ? `: ${aufzaehlung(teile)}` : ''}`
+  }
   return `${name} auf Deutsch: ${aufzaehlung(['Synchro', ...(streaming ? ['Streaming'] : []), ...termine])}`
 }

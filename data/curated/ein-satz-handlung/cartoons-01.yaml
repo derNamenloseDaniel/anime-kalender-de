@@ -1,0 +1,22 @@
+# Ein Satz Handlung, Cartoons Teil 01 (Kennung negativ, wie in cartoons.json), eigene Worte, Quellenfamilien statt Texte
+- id: -456
+  satz: "Homer, Sicherheitsinspektor im Atomkraftwerk von Springfield, bringt mit Marge, Bart, Lisa und Baby Maggie immer wieder die ganze Stadt durcheinander."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -2190
+  satz: "Die Grundschüler Stan, Kyle, Cartman und Kenny geraten in ihrem Bergstädtchen in Colorado von einem absurden Schlamassel in den nächsten."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+# -293357: TMDB hat keinen Text; Fakten aus den Ankündigungen von Juni 2025 (nur als Suchauszug gelesen), Start 2027
+- id: -293357
+  satz: "An einer internationalen Schule in Tokio erfahren zwölf Schüler, dass sie als Team die Teile einer uralten kosmischen Waffe beschützen müssen."
+  quellen: [toybook, bsckids]
+  geprueftAm: 2026-12-26
+- id: -387
+  satz: "Der gutmütige Schwamm SpongeBob arbeitet im Burgerladen Krosse Krabbe und treibt mit Seestern Patrick seinen mürrischen Nachbarn Thaddäus zur Verzweiflung."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -615
+  satz: "Pizzabote Fry wird an Silvester 1999 eingefroren, wacht tausend Jahre später auf und heuert beim Weltraum-Lieferdienst seines fernen Nachfahren an."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26

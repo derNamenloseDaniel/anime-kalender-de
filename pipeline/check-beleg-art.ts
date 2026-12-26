@@ -8,7 +8,7 @@ import type { DubCheck } from './lib/dub-confirmed.ts'
 import { motnTonSchluessel } from './lib/belegstaerke.ts'
 import { ohneKanalSprache } from './lib/kanal-titel.ts'
 import { verschmelze } from './lib/dub-confirmed.ts'
-import { anderswoQuelle, artikelQuelle, belegArtenVon, handQuelle, katalogQuelle, kennzeichneBelege, meldungQuelle, netflixMessungQuelle, rohStaffelDeutschAm, videoQuelle, type BelegQuellen } from './bau/beleg-art.ts'
+import { anderswoQuelle, artikelQuelle, belegArtenVon, handQuelle, katalogQuelle, kennzeichneBelege, meldungQuelle, netflixMessungQuelle, rohStaffelDeutschAm, videoQuelle, type MeldungsRegeln, type SeitenMeldung, type BelegQuellen } from './bau/beleg-art.ts'
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
@@ -129,19 +129,26 @@ pruefe('Handbeleg geht vor Katalog (Reihenfolge = Stärke)', belegArtenVon(1, { 
 
 console.log('\nPrime-Meldung und Tonspur:')
 const prime = weg({ platform: 'primevideo', url: 'https://www.amazon.de/gp/video/detail/B0C93YWD34' })
-const meldung = meldungQuelle({ 'https://www.amazon.de/dp/B0C93YWD34': { titleId: 1, asin: 'B0C9FVVL4N', folgen: [{ sprachen: ['Deutsch', '日本語'] }] } })
+/** `sprachen` je Folge; ohne weitere Regel belegt jedes „Deutsch“ und jede aufgerufene Adresse gilt. */
+const eintrag = (sprachen: string[], extra: Partial<SeitenMeldung> = {}): SeitenMeldung => ({ titleId: 1, plattform: 'primevideo', folgen: [{ unsere: 1, sprachen }], ...extra })
+const OFFEN: MeldungsRegeln = { deutsch: (_url, m) => m.folgen.some((f) => f.sprachen.includes('Deutsch') || f.sprachen.includes('de')), gilt: () => true }
+const gemeldet = (meldungen: Record<string, SeitenMeldung>, regeln: Partial<MeldungsRegeln> = {}) => meldungQuelle(meldungen, { ...OFFEN, ...regeln })
+const meldung = gemeldet({ 'https://www.amazon.de/dp/B0C93YWD34': eintrag(['Deutsch', '日本語'], { asin: 'B0C9FVVL4N' }) })
 pruefe('Prime-Seite mit Deutsch in der Meldung: meldung', belegArtenVon(1, prime, mit({ meldung })).join() === 'meldung')
-const nurAsin = meldungQuelle({ 'https://www.amazon.de/dp/B0AAAAAAAA': { titleId: 1, asin: 'B0BBBBBBBB', folgen: [{ sprachen: ['Deutsch'] }] } })
+const nurAsin = gemeldet({ 'https://www.amazon.de/dp/B0AAAAAAAA': eintrag(['Deutsch'], { asin: 'B0BBBBBBBB' }) })
 pruefe('Meldung trifft auch über die ASIN, wenn die Adresse eine andere ist', belegArtenVon(1, weg({ platform: 'primevideo', url: 'https://www.amazon.de/dp/B0BBBBBBBB' }), mit({ meldung: nurAsin })).join() === 'meldung')
-pruefe('Meldung ohne Deutsch: nichts', belegArtenVon(1, prime, mit({ meldung: meldungQuelle({ 'https://www.amazon.de/dp/B0C93YWD34': { titleId: 1, folgen: [{ sprachen: ['日本語'] }] } }) })).length === 0)
+pruefe('Meldung ohne Deutsch: nichts', belegArtenVon(1, prime, mit({ meldung: gemeldet({ 'https://www.amazon.de/dp/B0C93YWD34': eintrag(['日本語']) }) })).length === 0)
 pruefe('Meldung gilt nur für den gemeldeten Anbieter', belegArtenVon(1, weg({ url: 'https://www.amazon.de/dp/B0C93YWD34' }), mit({ meldung })).length === 0)
 const DISNEY = 'https://www.disneyplus.com/de-de/browse/entity-ac689bea'
-const disney = (sprachen: string[]) => belegArtenVon(1, weg({ platform: 'disneyplus', url: DISNEY }), mit({ meldung: meldungQuelle({ [DISNEY]: { titleId: 1, plattform: 'disneyplus', folgen: [{ sprachen }] } }) })).join()
+const disney = (sprachen: string[]) => belegArtenVon(1, weg({ platform: 'disneyplus', url: DISNEY }), mit({ meldung: gemeldet({ [DISNEY]: eintrag(sprachen, { plattform: 'disneyplus' }) }) })).join()
 pruefe('Disney+-Seite mit „de“ in der Meldung: meldung; ohne „de“ nichts', disney(['de', 'ja']) === 'meldung' && disney(['en', 'ja']) === '')
-const gelesen = { 'https://www.amazon.de/dp/B0AAAAAAAA#1': { titleId: 1, plattform: 'primevideo', seite: 'B0CCCCCCCC', asin: 'B0BBBBBBBB', folgen: [{ sprachen: ['Deutsch'] }] } }
+const AUFGERUFEN = 'https://www.amazon.de/dp/B0AAAAAAAA#1'
+const gelesen = { [AUFGERUFEN]: eintrag(['Deutsch'], { seite: 'B0CCCCCCCC', asin: 'B0BBBBBBBB' }) }
 const staffelSeite = weg({ platform: 'primevideo', url: 'https://www.amazon.de/gp/video/detail/B0CCCCCCCC' })
-pruefe('Meldung einer Sammelseite trifft die gelesene Staffelseite', belegArtenVon(1, staffelSeite, mit({ meldung: meldungQuelle(gelesen) })).join() === 'meldung')
-pruefe('die gelesene Seite zählt nicht auf einem Prime-Kanal', belegArtenVon(1, staffelSeite, mit({ meldung: meldungQuelle(gelesen, (id, kern) => id === 1 && kern === 'amazon:b0cccccccc') })).length === 0)
+pruefe('Meldung einer Sammelseite trifft die gelesene Staffelseite', belegArtenVon(1, staffelSeite, mit({ meldung: gemeldet(gelesen) })).join() === 'meldung')
+const kerne = (regeln: Partial<MeldungsRegeln>) => [...gemeldet(gelesen, regeln)].join()
+pruefe('gelesen wurde eine andere Seite: die aufgerufene Adresse zählt nicht, Seite und erste Folge schon', kerne({ gilt: (m, url) => m.seite !== 'B0CCCCCCCC' || url !== AUFGERUFEN }) === '1|primevideo|amazon:b0bbbbbbbb,1|primevideo|amazon:b0cccccccc', kerne({ gilt: () => false }))
+pruefe('Prime-Kanal ohne zweite Quelle: keine der drei Adressen zählt', kerne({ deutsch: (url, m) => !(url === AUFGERUFEN && m.titleId === 1) }) === '', kerne({ deutsch: () => false }))
 pruefe('Tonspur nur der API: tonspur', belegArtenVon(1, weg({}), mit({ motnTon: new Set([motnTonSchluessel(1, weg({}).url)]) })).join() === 'tonspur')
 
 console.log('\nWer nichts bekommt:')

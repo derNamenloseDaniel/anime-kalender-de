@@ -44,6 +44,7 @@ const element = (tag) => ({
 })
 const k = vm.createContext({ document: { createElement: element }, String, Object, Array, Boolean, JSON, RegExp })
 k.globalThis = k
+vm.runInContext(lies('prime-titelseite.js'), k)
 vm.runInContext(lies('prime-listen-zeilen.js'), k)
 
 /* 1. Jede Satzart aus verdachtHinweis() hat ihre Gruppe. */

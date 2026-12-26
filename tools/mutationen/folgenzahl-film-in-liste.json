@@ -2,49 +2,49 @@
   {
     "name": "maengel-regeln.ts filmInListe: Handliste ignoriert, jede Liste mit passender Länge gilt als erklärt",
     "aenderungen": [
-      { "datei": "pipeline/lib/maengel-regeln.ts", "suche": "if (!eintrag || terminZuViele) return undefined", "ersetze": "if (terminZuViele) return undefined", "zeile": 140 }
+      { "datei": "pipeline/lib/maengel-regeln.ts", "suche": "if (!eintrag || terminZuViele) return undefined", "ersetze": "if (terminZuViele) return undefined", "zeile": 143 }
     ],
     "tests": ["npx tsx pipeline/check-maengel-regeln.ts"]
   },
   {
     "name": "maengel-regeln.ts filmInListe: Termin mit mehr Folgen hebt die Ausnahme nicht auf",
     "aenderungen": [
-      { "datei": "pipeline/lib/maengel-regeln.ts", "suche": "if (!eintrag || terminZuViele) return undefined", "ersetze": "if (!eintrag) return undefined", "zeile": 140 }
+      { "datei": "pipeline/lib/maengel-regeln.ts", "suche": "if (!eintrag || terminZuViele) return undefined", "ersetze": "if (!eintrag) return undefined", "zeile": 143 }
     ],
     "tests": ["npx tsx pipeline/check-maengel-regeln.ts"]
   },
   {
     "name": "maengel-regeln.ts filmInListe: Liste um mindestens mehr länger statt genau mehr",
     "aenderungen": [
-      { "datei": "pipeline/lib/maengel-regeln.ts", "suche": "listenLaenge(t, k) === n + mehr", "ersetze": "listenLaenge(t, k) >= n + mehr", "zeile": 143 }
+      { "datei": "pipeline/lib/maengel-regeln.ts", "suche": "listenLaenge(t, k) === n + mehr", "ersetze": "listenLaenge(t, k) >= n + mehr", "zeile": 146 }
     ],
     "tests": ["npx tsx pipeline/check-maengel-regeln.ts"]
   },
   {
     "name": "maengel-regeln.ts filmInListe: Objekt-Eintrag zählt wie Text (mehr immer 1)",
     "aenderungen": [
-      { "datei": "pipeline/lib/maengel-regeln.ts", "suche": "const mehr = buendel ? eintrag.mehr : 1", "ersetze": "const mehr = 1", "zeile": 142 }
+      { "datei": "pipeline/lib/maengel-regeln.ts", "suche": "const mehr = buendel ? eintrag.mehr : 1", "ersetze": "const mehr = 1", "zeile": 145 }
     ],
     "tests": ["npx tsx pipeline/check-maengel-regeln.ts"]
   },
   {
     "name": "maengel-regeln.ts filmInListe: Text-Eintrag gilt als Objekt (mehr undefiniert, nie erklärt)",
     "aenderungen": [
-      { "datei": "pipeline/lib/maengel-regeln.ts", "suche": "const buendel = typeof eintrag === 'object'", "ersetze": "const buendel = true", "zeile": 141 }
+      { "datei": "pipeline/lib/maengel-regeln.ts", "suche": "const buendel = typeof eintrag === 'object'", "ersetze": "const buendel = true", "zeile": 144 }
     ],
     "tests": ["npx tsx pipeline/check-maengel-regeln.ts"]
   },
   {
     "name": "maengel-regeln.ts filmInListe: Grund bei Objekt-Eintrag lautet film-in-liste",
     "aenderungen": [
-      { "datei": "pipeline/lib/maengel-regeln.ts", "suche": "(buendel ? 'liste-buendelt' : 'film-in-liste')", "ersetze": "'film-in-liste'", "zeile": 143 }
+      { "datei": "pipeline/lib/maengel-regeln.ts", "suche": "(buendel ? 'liste-buendelt' : 'film-in-liste')", "ersetze": "'film-in-liste'", "zeile": 146 }
     ],
     "tests": ["npx tsx pipeline/check-maengel-regeln.ts"]
   },
   {
     "name": "maengel-regeln.ts folgenzahl-widerspruch: Regel fragt die Handliste nicht",
     "aenderungen": [
-      { "datei": "pipeline/lib/maengel-regeln.ts", "suche": "?? filmInListe(t, k) }", "ersetze": "}", "zeile": 259 }
+      { "datei": "pipeline/lib/maengel-regeln.ts", "suche": "?? filmInListe(t, k) }", "ersetze": "}", "zeile": 273 }
     ],
     "tests": ["npx tsx pipeline/check-maengel-regeln.ts"]
   },

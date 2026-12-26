@@ -62,3 +62,18 @@ export function folgenVorDemTitel(t: Title, reihen: Reihen): number | undefined 
   }
   return summe
 }
+
+/**
+ * Die JustWatch-Staffeln, deren Amazon-Seite dem Titel gehören kann, nur für eine Folgestaffel (Nummer über 1); leer heißt: nicht gewusst.
+ * Der Folgenbereich geht der Nummer vor: Sonic X „Season 2“ sind die Folgen 53 bis 78, bei JustWatch die Staffel 3. Ohne ihn zählen die Staffel
+ * mit der Nummer des Titels und die eine mit seiner Folgenzahl (`staffelNachFolgenzahl`).
+ */
+export function eigeneStaffelnFuerSeite(e: MitStaffeln, titel: Title, reihen: Reihen): Staffel[] {
+  const nummer = reihen.nummer(titel)
+  if (!nummer || nummer < 2) return []
+  const vor = folgenVorDemTitel(titel, reihen)
+  const lage = vor === undefined ? undefined : staffelnImFolgenbereich(e, vor, titel.episodes)
+  if (lage) return lage
+  const zahl = staffelNachFolgenzahl(e, titel.episodes, reihen.reihe(titel).filter((x) => x.id !== titel.id).map((x) => x.episodes))
+  return (e.staffeln ?? []).filter((s) => s.nr === nummer || s === zahl)
+}

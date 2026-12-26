@@ -15,6 +15,7 @@
     "suche": "!(title.streams ?? []).length && (title.watchLinks",
     "ersetze": "(title.watchLinks",
     "tests": [
+      "npx tsx pipeline/check-handbeleg-verdraengt-wege.ts",
       "npx tsx pipeline/check-disc-folgewirkung.ts",
       "npx tsx pipeline/check-wege-je-anbieter.ts"
     ]
@@ -34,14 +35,14 @@
   {
     "name": "11-2-2: Disc-Weg geht verloren",
     "datei": "pipeline/bau/11-2-2-wege-ohne-weg.ts",
-    "suche": "title.watchLinks = [...wege, ...(title.watchLinks ?? [])]",
-    "ersetze": "title.watchLinks = wege"
+    "suche": "[...wege, ...(title.watchLinks ?? [])]",
+    "ersetze": "wege"
   },
   {
     "name": "11-2-2: Disc-Weg zuerst",
     "datei": "pipeline/bau/11-2-2-wege-ohne-weg.ts",
-    "suche": "title.watchLinks = [...wege, ...(title.watchLinks ?? [])]",
-    "ersetze": "title.watchLinks = [...(title.watchLinks ?? []), ...wege]"
+    "suche": "[...wege, ...(title.watchLinks ?? [])]",
+    "ersetze": "[...(title.watchLinks ?? []), ...wege]"
   },
   {
     "name": "japanStartTag: früherer deutscher Block zählt",

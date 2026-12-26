@@ -16,7 +16,7 @@ Auftrag: „finde weitere titel die bei uns fehlen und füg alle hinzu“. Kein 
 
 **Größe:** roh 4,5 MB (nicht ausgeliefert).
 
-**Anzeige (25.12.2026):** Bau `pipeline/bau/animationsfilme.ts` schreibt `public/data/animationsfilme.json` (ohne Beschreibungen), `film-texte/<0..31>.json` und die Kinotermine; `loadCartoons` lädt Filme mit den Serien, nur Datenbank und direkt geöffnetes Panel.
+**Anzeige (25.12.2026):** Bau `pipeline/bau/animationsfilme.ts` schreibt `public/data/animationsfilme.json` und die Kinotermine; die Handlung liegt wie bei den Serien in `synopses/c<n>.json` (`cartoon-handlungen.ts`), gezeigt wird nur unser Satz, sonst der Hinweis (26.12.2026: noch kein Satz für Filme); `loadCartoons` lädt Filme mit den Serien, nur Datenbank und direkt geöffnetes Panel.
 
 - Gemessen: 319 KB gzip (Budget 350 KB), Datenbank vollständig am Handy (1,6 Mbit/s, CPU 4x) 16,9 → 18,5 s, erste Liste unverändert.
 - Teilen-Seite nur mit belegter deutscher Fassung oder Kinotermin (188 statt 2417; Dateibudget 15 000).

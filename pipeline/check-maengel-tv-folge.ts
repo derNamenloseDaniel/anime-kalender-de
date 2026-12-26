@@ -281,6 +281,12 @@ const werke = new Map([
 ])
 pruefe('istEinzelwerk: Special und Film mit einer Folge ja; OVA mit zwei, TV_SHORT mit einer, unbekannte Folgenzahl und fehlender Titel nein',
   istEinzelwerk(werke.get(YA)) && istEinzelwerk(werke.get(YC)) && !istEinzelwerk(werke.get(YO)) && !istEinzelwerk(werke.get(YT)) && !istEinzelwerk({ format: 'SPECIAL' }) && !istEinzelwerk(undefined))
+pruefe('istEinzelwerk: ein Film ohne Folgenzahl ja (Eigentitel, Das letzte Einhorn), mit zwei Folgen nein; OVA ohne Folgenzahl nein',
+  istEinzelwerk({ format: 'MOVIE' }) && !istEinzelwerk({ format: 'MOVIE', episodes: 2 }) && !istEinzelwerk({ format: 'OVA' }))
+const EIN = 5_000_099
+const filmTermin = { titleId: EIN, platform: 'tv', sender: 'RTLZWEI', schedule: { firstEpisodeDate: '2026-09-01' } } as unknown as Release
+const filmMessung = (format: string) => titelMitSichtungOhneFolge([filmTermin], [{ ...programm('Das weiße Pferd', 'RTLZWEI'), titleId: EIN, titel: 'Das weiße Pferd' }], {}, new Map([[EIN, { id: EIN, franchiseId: EIN, format }]]) as unknown as Map<number, Title>).has(EIN)
+pruefe('Film ohne Folgenzahl im Fernsehen (Eigentitel): keine Nummer zu vergeben, kein Mangel; dieselbe Sendung bei einer OVA bleibt Mangel', !filmMessung('MOVIE') && filmMessung('OVA'))
 const werkListen: WikiListen = { [YM]: { seite: 'aniSearch', url: 'u', folgen: [{ nr: 1, dt: 'Der erste Tag am Strand' }, { nr: 2, dt: 'Die Flut am Riff' }] } }
 const werkZiel = (folge: string, titel = werke) => sendungNeuZuordnen([{ ...programm(folge), titleId: YM }], titel, werkListen)[0]!.titleId
 pruefe('Einzelwerk: Untertitel des Specials in der Mitte (drei Einzelwerke) → umgehängt', werkZiel('Kampf der Riesenkrabben') === YB)

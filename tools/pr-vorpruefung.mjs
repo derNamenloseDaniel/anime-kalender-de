@@ -12,6 +12,7 @@
  * Berührt der Diff eine Datei, die eine Mutationsliste ankert, rechnet sie den Bestand „verrutschte Anker nur sinkend“ wie die Kette nach (pr-vorpruefung-anker-zeilen.mjs, seit 16.12.2026).
  * Seit 22.12.2026 nach Auswertung von 215 Urteilen „aendern“ (docs/wissen/betrieb/vorpruefung-haeufigste-auflagen-22-12-2026.md): Rot-Beleg neuer Tests und Verdrahtung
  * (pr-vorpruefung-rotbeleg.mjs), Ankerziele (pr-vorpruefung-ankerziel.mjs), Diff-Größe (pr-vorpruefung-diffgroesse.mjs) und betroffene Prüfungen in der Restzeit (pr-vorpruefung-betroffen.mjs).
+ * Ändert der Diff die News-Historie von Hand, nennt sie den Weg über den Altbestand von Hand (news-historie-hand.mjs, seit 26.12.2026).
  * Der Diff ist `git diff origin/<Basis>...HEAD` (nur Committetes; Basis wie in pr-einreichen.sh: PR_BASIS, sonst `zug` bei gelegtem Schalter tools/zug-aktiv.json, sonst main).
  * Exit 1 bei jedem roten Befund, Hinweise (gelb) brechen nicht ab.
  */
@@ -25,11 +26,11 @@ import { anhebungRot } from './extension-version.mjs'
 import { listenEintraege, listenFehler } from './liste-pruefen.mjs'
 import { leerraumRot } from './lib/leerraum-diff.mjs'
 import { ankerRot } from './mutationsanker.mjs'
-import { gitInhaltRunner, ladeQuellen } from './pr-diff-bauen.mjs'
+import { gitInhaltRunner } from './pr-diff-bauen.mjs'
 import { zeilenAnkerRot } from './pr-vorpruefung-anker-zeilen.mjs'
 import { ankerZielRot } from './pr-vorpruefung-ankerziel.mjs'
 import { AUS } from './pr-vorpruefung-betroffen.mjs'
-import { diffGroesseRot } from './pr-vorpruefung-diffgroesse.mjs'
+import { diffGroesseRot, quellenDesPruefers } from './pr-vorpruefung-diffgroesse.mjs'
 import { mutantenOhneTestsHinweise, neuerTestBasisHinweise, stempelHinweise } from './pr-vorpruefung-hinweise.mjs'
 import { heuteBerlin } from './patchnotes-stempel-alter.mjs'
 import { BOT_PFADE_TEST, botPfadeRot } from './pr-vorpruefung-bot-pfade.mjs'
@@ -37,6 +38,7 @@ import { kindFristRot } from './pr-vorpruefung-kind-frist.mjs'
 import { lastRot } from './pr-vorpruefung-last.mjs'
 import { lintNetzRot } from './pr-vorpruefung-lint.mjs'
 import { rotBeleg, verdrahtungHinweise } from './pr-vorpruefung-rotbeleg.mjs'
+import { newsHistorieRot } from './news-historie-hand.mjs'
 import { leckschutzRot } from './pr-leckschutz-privat.mjs'
 import { UEBERHOLT } from './wissen-pfade.mjs'
 import { werkzeugOhneTestRot } from './pr-vorpruefung-werkzeug.mjs'
@@ -158,7 +160,7 @@ export function vorpruefe({ dateien, neu, vorrat = [], text, zweig, existiert, t
   const patch = bewerte({ dateien, neu, vorrat, beschreibung: text, zweig, titel })
   const t = pruefeText({ dateien, text, existiert })
   const d = pruefeDateien({ dateien, text, zweig })
-  const rot = [...(patch.ok ? [] : [`Patch-Notes-Pflicht: ${patch.grund}`]), ...t.rot, ...d.rot, ...ankerRot(dateien ?? [], lies)]
+  const rot = [...(patch.ok ? [] : [`Patch-Notes-Pflicht: ${patch.grund}`]), ...t.rot, ...d.rot, ...newsHistorieRot({ dateien, zweig, text }), ...ankerRot(dateien ?? [], lies)]
   return { rot, gelb: t.gelb }
 }
 
@@ -184,16 +186,18 @@ function waechterRot(skript, name, args = []) {
   }
 }
 
+/** Text eines Git-Objekts (`ref:pfad`) oder null. */
+function lies(objekt) {
+  try {
+    return git('show', objekt)
+  } catch {
+    return null
+  }
+}
+
 /** Der PR darf die Version der Erweiterung nicht selbst anheben (zählt nach dem Merge der Workflow). */
 function versionRot(basisRef) {
   const pfad = 'extension/manifest.json'
-  const lies = (quelle) => {
-    try {
-      return git('show', quelle)
-    } catch {
-      return null
-    }
-  }
   const basis = git('merge-base', basisRef, 'HEAD').trim()
   const rot = anhebungRot(lies(`${basis}:${pfad}`), lies(`HEAD:${pfad}`), lies(`origin/main:${pfad}`))
   return rot === null ? [] : [rot]
@@ -231,10 +235,10 @@ function betroffen(basisRef) {
 
 /** Diff mit Umbenennungen, wie ihn der Prüfer bekommt, gegen dessen Größengrenze. */
 function diffGroesse(basisRef) {
-  const quellen = 'tools/quellen-liste.sh'
-  if (!existsSync(quellen)) return []
+  const quellen = quellenDesPruefers(lies)
+  if (quellen === null) return []
   const diff = git('-c', 'core.quotepath=false', 'diff', '--no-color', '--no-ext-diff', '-M', `${basisRef}...HEAD`)
-  return diffGroesseRot(diff, ladeQuellen(readFileSync(quellen, 'utf8')), gitInhaltRunner(git('rev-parse', 'HEAD').trim()))
+  return diffGroesseRot(diff, quellen, gitInhaltRunner(git('rev-parse', 'HEAD').trim()))
 }
 
 /** Basiszweig wie in pr-einreichen.sh: gesetztes PR_BASIS gewinnt, sonst `zug` bei gelegtem Sammelzug-Schalter, sonst main. */

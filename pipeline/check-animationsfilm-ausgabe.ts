@@ -18,6 +18,8 @@ for (const ordner of ['data/curated', 'public/data']) mkdirSync(join(wurzel, ord
 for (const name of ['data/kino-ankuendigungen.yaml', 'data/anisearch-ids-hand.yaml']) schreibeDatei(name, '[]')
 
 const { baueFilmTitel, filmKinoReleases, filmTitel, schreibeAnimationsfilme, vergibSeiten } = await import('./bau/animationsfilme.ts')
+const { lagereCartoonHandlungenAus } = await import('./bau/cartoon-handlungen.ts')
+const { synopsenDatei } = await import('../shared/synopsis-gruppe.ts')
 const { animeFilmIndex } = await import('./lib/animationsfilm-zwilling.ts')
 const { beliebterFilmFehlt } = await import('../tools/daten-detektiv/regeln-filme.ts')
 
@@ -191,8 +193,10 @@ async function pruefeSchreiber(): Promise<void> {
   pruefe('neueste zuerst; Anime-Zwillinge (Liste, ohne Synchro, TMDB-Kennung) fehlen', liste.map((t) => t.tmdbId), [7, 900010, 5, 11])
   pruefe('der Handbeleg erreicht den Titel und gibt ihm eine Seite', [liste[2]!.slug, liste[2]!.streams[0]!.dub], ['film-5-100000005', true])
   pruefe('Kinotermin zurück, der Film hat eine Seite', [(termine as { titleId: number }[]).map((r) => r.titleId), liste[3]!.slug], [[id(11)], 'kino-100000011'])
-  pruefe('Beschreibung in der Gruppe der Kennung', lies(`public/data/film-texte/${900010 % 32}.json`), { [String(id(900010))]: 'Zehn.' })
-  pruefe('alle 32 Gruppen stehen da, leere auch', [lies('public/data/film-texte/0.json'), lies('public/data/film-texte/31.json')], [{}, {}])
+  await mitAusgabe(() => lagereCartoonHandlungenAus())
+  const gruppe = lies<Record<string, unknown>>(`public/data/synopses/${synopsenDatei(id(900010))}.json`)
+  pruefe('Beschreibung in der Synopsen-Gruppe, Quelle ist die Filmseite', gruppe[String(id(900010))], { de: 'Zehn.', deSource: { name: 'themoviedb.org', url: 'https://www.themoviedb.org/movie/900010' } })
+  pruefe('die Filmdatei trägt keine Beschreibung, sonst ist sie gleich', lies<Title[]>('public/data/animationsfilme.json'), liste.map(({ synopsis: _text, ...rest }) => rest))
   pruefe('Ergebniszeile', aus.includes('4 westliche Animationsfilme geschrieben, 1 Kinotermine'), true)
   for (const name of ['data/tmdb-titles.json', 'public/data/ohne-synchro.json']) rmSync(join(wurzel, name))
   schreibeDatei('data/animationsfilme.json', { a: film({ tmdbId: 19, start: '2099-01-01', anbieterDe: [] }) })

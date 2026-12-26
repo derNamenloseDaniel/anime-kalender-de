@@ -16,7 +16,7 @@ const ALLE_FAELLE = [...FAELLE, ...FERNSEHTAG]
 const KENNUNGEN = ALLE_FAELLE.map((f) => f.titel).filter((id) => id > 0)
 
 function baueWurzel(wurzel, name86) {
-  for (const d of ['tools/buehne-faelle.mjs', 'tools/buehne-faelle-nur.mjs', 'pipeline/lib/ausgabe-kennung.ts', 'pipeline/lib/staffel-versatz.ts', 'pipeline/bau/ohne-synchro-namen.ts', 'pipeline/bau/unterreihe.ts', 'pipeline/lib/util.ts', 'pipeline/lib/warnungen-zaehlen.ts']) {
+  for (const d of ['tools/buehne-faelle.mjs', 'tools/buehne-faelle-nur.mjs', 'pipeline/lib/ausgabe-kennung.ts', 'pipeline/lib/handlung-ausliefern.ts', 'pipeline/lib/staffel-versatz.ts', 'pipeline/bau/ohne-synchro-namen.ts', 'pipeline/bau/unterreihe.ts', 'pipeline/lib/util.ts', 'pipeline/lib/warnungen-zaehlen.ts', 'shared/synopsis-gruppe.ts', 'shared/types.ts', 'shared/anzeige-konstanten.ts', 'shared/news-typen.ts']) {
     mkdirSync(dirname(join(wurzel, d)), { recursive: true })
     copyFileSync(join(REPO, d), join(wurzel, d))
   }
@@ -29,6 +29,9 @@ function baueWurzel(wurzel, name86) {
   mkdirSync(daten, { recursive: true })
   const dateien = { 'titles-core.json': titel, 'titles.json': titel, 'releases.json': [], 'events.json': [], 'franchises.json': {}, 'news.json': [], 'synonyme.json': {}, 'meta.json': { stand: 'fest' } }
   for (const [n, inhalt] of Object.entries(dateien)) writeFileSync(join(daten, n), JSON.stringify(inhalt))
+  /* 131586 % 32 = 2; Text einer Quelle und Großplakat gehören nicht in die Bühne */
+  mkdirSync(join(daten, 'synopses'), { recursive: true })
+  writeFileSync(join(daten, 'synopses/2.json'), JSON.stringify({ 131586: { de: 'Langtext', satz: `Satz ${name86}`, cg: ['/p.jpg', 7, 10] } }))
 }
 
 function lauf(wurzel, ...args) {
@@ -60,6 +63,7 @@ try {
   assert.deepEqual(Object.keys(nachher.faelle), Object.keys(vorher.faelle))
   assert.equal(nachher.faelle['86']['titles.json'][0].titleRomaji, 'Neu', 'der gewählte Fall folgt den neuen Daten')
   assert.equal(vorher.faelle['86']['titles.json'][0].titleRomaji, 'Alt')
+  assert.deepEqual(nachher.faelle['86'].synopsen, { [1000 + KENNUNGEN.indexOf(131586)]: { satz: 'Satz Neu' } }, 'Handlung wie ausgeliefert: nur der Satz, unter der eigenen Kennung')
 
   // --ziel auf eine fehlende Datei: klare Meldung, Exit 1, keine Datei entsteht.
   const fehlt = join(wurzel, 'gibt-es-nicht.json')

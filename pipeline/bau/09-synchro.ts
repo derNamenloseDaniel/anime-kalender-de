@@ -6,7 +6,7 @@ import { type KatalogEintrag } from '../lib/anilist.ts'
 import { hebeFolgenzahlAnnahmeAuf } from '../lib/folgenzahl-belegt.ts'
 import { hebeFolgenzahlDurchAnilistAuf } from '../lib/folgenzahl-anilist.ts'
 import { hebeFolgenzahlAufBeobachtung } from '../lib/folge-ueber-anzahl.ts'
-import { readJson } from '../lib/util.ts'
+import { log, readJson } from '../lib/util.ts'
 import { todayIso } from '../../shared/time.ts'
 import { type EntfernterVerweis } from './grundlagen.ts'
 import { type AnisearchEintrag, type TmdbTitelEintrag } from './01-quellen.ts'
@@ -27,7 +27,24 @@ import { adressenMitSynchroZusage, klaereDeutschBelegteTermine } from './deutsch
 import { ladeHandbelege } from '../lib/dub-confirmed.ts'
 import { baueNeinGilt } from '../lib/maengel-nein.ts'
 import { ohneAbgeloesteAbrufe } from '../lib/cr-abgeloest.ts'
-import { ladeSpaetesteTage, mitSpaetestenTagen } from '../lib/cr-spaetester-termin.ts'
+import { ladeSpaetesteTage, mitSpaetestenTagen, platzhalterBericht } from '../lib/cr-spaetester-termin.ts'
+import { ausgelassen } from '../lib/crunchyroll-termine.ts'
+
+/**
+ * Crunchyrolls deutscher Bestand mit den gemerkten Tagen. Was sein Datum für „kein Termin“ behält, steht im Lauf und in `data/termine-ausgelassen.json`,
+ * soweit ein Titel auf die Serie zeigt: Ohne Titel fehlt kein Termin.
+ */
+export function ladeCrDub(titles: Map<number, Title>): CrDubData {
+  const abrufe = readJson<CrDubData>('data/crunchyroll-dub.json', { scrapedAt: '', serien: [] })
+  const serien = ohneAbgeloesteAbrufe(abrufe.serien)
+  const gemerkt = ladeSpaetesteTage()
+  const unsere = new Set([...titles.values()].flatMap((t) => (t.streams ?? []).map((s) => s.url)))
+  const { ersetzt, verworfen } = platzhalterBericht(serien.filter((s) => unsere.has(s.url)), gemerkt)
+  ausgelassen.push(...verworfen)
+  if (ersetzt.length) log(`${ersetzt.length} Crunchyroll-Blöcke mit dem Datum für „kein Termin“ haben ihren gemerkten Tag: ${ersetzt.join(', ')}`)
+  if (verworfen.length) log(`${verworfen.length} Crunchyroll-Blöcke bleiben ohne Tag: ${verworfen.map((v) => `${v.zahl} (${v.grund})`).join('; ')}`)
+  return { ...abrufe, serien: mitSpaetestenTagen(serien, gemerkt) }
+}
 
 /**
  * Synchro-Verfügbarkeit je Plattform: Ein Stream-Link allein sagt nichts über die Sprache —
@@ -69,8 +86,7 @@ export function pruefeSynchroJePlattform({
   /** Nur für Tests: Handbelege als Fixture statt `data/dub-confirmed.yaml`. */
   handbelege?: ReturnType<typeof ladeHandbelege>
 }) {
-  const abrufe = readJson<CrDubData>('data/crunchyroll-dub.json', { scrapedAt: '', serien: [] })
-  const crDub: CrDubData = { ...abrufe, serien: mitSpaetestenTagen(ohneAbgeloesteAbrufe(abrufe.serien), ladeSpaetesteTage()) }
+  const crDub = ladeCrDub(titles)
   const belege = sammleBelege({ releases, titles, crBySeriesId, tmdbMehrdeutig, tmdbTitles, tvJeTmdb, toteAdressen, crDub })
   const pruefung = werteLinkpruefungAus({ ...belege, titles, vorherTitles })
   uebernehmePrimeUndCrVorschlaege({ ...belege, ...pruefung, titles, tmdbTitles, anisearch })
@@ -92,6 +108,7 @@ export function pruefeSynchroJePlattform({
     adnVerweiseErgaenzt,
     verweiseEntfernt,
     schreibWurzel,
+    crSerien: crDub.serien,
   })
   haltePunkt('09-5-weitere-quellen', titles)
   ergaenzeAnisearchWege({
@@ -108,11 +125,15 @@ export function pruefeSynchroJePlattform({
   schliesseSynchroAb({ titles, verweiseEntfernt, releases, crDub, belegFuer: belege.belegFuer, schreibWurzel })
   kennzeichneAdnNeuzugaengeOhneSprache(releases, titles, belege.belegFuer)
   ordneSpracheDerTermine(releases, titles, handbelege ?? ladeHandbelege())
-  /* Erst hier sind alle Crunchyroll-Termine da; vor Phase 10 übernehmen die Ereignisse das Flag. */
+  hebeFolgenzahlen(releases, titles)
+  return synchroErgebnis(belege, pruefung, motnBelege, motnTon)
+}
+
+/** Erst am Ende der Phase sind alle Crunchyroll-Termine da; vor Phase 10 übernehmen die Ereignisse das Flag. */
+function hebeFolgenzahlen(releases: Release[], titles: Map<number, Title>) {
   hebeFolgenzahlAufBeobachtung(releases)
   hebeFolgenzahlAnnahmeAuf(releases)
   hebeFolgenzahlDurchAnilistAuf(releases, titles)
-  return synchroErgebnis(belege, pruefung, motnBelege, motnTon)
 }
 
 /** Widerlegen vor dem Klären: das Klären räumt „offen“ ab, das Widerlegen braucht es. */

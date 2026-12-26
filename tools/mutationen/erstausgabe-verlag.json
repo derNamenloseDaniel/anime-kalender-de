@@ -8,13 +8,13 @@
     "aenderungen": []
   },
   {
-    "name": "pipeline/bau/10-komplettabwurf.ts:53 Parameter-Vorgabe → 0 quelle",
+    "name": "pipeline/bau/10-komplettabwurf.ts:54 Parameter-Vorgabe → 0 quelle",
     "aenderungen": [
       {
         "datei": "pipeline/bau/10-komplettabwurf.ts",
         "suche": "quelle: {\n    rolle?: typeof rolleTermineAus\n    handNein?: () => ReadonlySet<string>\n    pruefungen?: () => SynchroPruefungen\n    tmdb?: Parameters<typeof schreibeNachOriginal>[1]\n    geschichten?: () => Geschichten\n  } = {}",
         "ersetze": "quelle: {\n    rolle?: typeof rolleTermineAus\n    handNein?: () => ReadonlySet<string>\n    pruefungen?: () => SynchroPruefungen\n    tmdb?: Parameters<typeof schreibeNachOriginal>[1]\n    geschichten?: () => Geschichten\n  } = 0",
-        "zeile": 53
+        "zeile": 54
       }
     ],
     "tests": [
@@ -23,26 +23,12 @@
     "gleichwertig": "quelle wird nur mit quelle.<feld> ?? Standard gelesen; (0).feld ist wie ({}).feld undefined"
   },
   {
-    "name": "pipeline/bau/10-komplettabwurf.ts:65 Parameter am Aufrufort entfernt neinHandbelege (1. von 1)",
+    "name": "pipeline/bau/10-komplettabwurf.ts:66 Parameter am Aufrufort entfernt neinHandbelege (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/10-komplettabwurf.ts",
         "suche": "neinHandbelege(loadDubChecks())",
         "ersetze": "neinHandbelege()",
-        "zeile": 65
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-erstausgabe.ts"
-    ]
-  },
-  {
-    "name": "pipeline/bau/10-komplettabwurf.ts:66 Parameter am Aufrufort entfernt synchroPruefungen (1. von 1)",
-    "aenderungen": [
-      {
-        "datei": "pipeline/bau/10-komplettabwurf.ts",
-        "suche": "synchroPruefungen(roheHandbelege())",
-        "ersetze": "synchroPruefungen()",
         "zeile": 66
       }
     ],
@@ -51,13 +37,27 @@
     ]
   },
   {
-    "name": "pipeline/bau/10-komplettabwurf.ts:67 Aufruf entfernt",
+    "name": "pipeline/bau/10-komplettabwurf.ts:67 Parameter am Aufrufort entfernt synchroPruefungen (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/10-komplettabwurf.ts",
+        "suche": "synchroPruefungen(roheHandbelege())",
+        "ersetze": "synchroPruefungen()",
+        "zeile": 67
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-erstausgabe.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/10-komplettabwurf.ts:68 Aufruf entfernt",
     "aenderungen": [
       {
         "datei": "pipeline/bau/10-komplettabwurf.ts",
         "suche": "markiereErstausgabe({ alle: args.releases, pruefen: args.releases, titles: args.titles, handNein, pruefungen })",
         "ersetze": "void 0",
-        "zeile": 67
+        "zeile": 68
       }
     ],
     "tests": [
@@ -65,13 +65,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/10-komplettabwurf.ts:67 Parameter am Aufrufort entfernt markiereErstausgabe (1. von 1)",
+    "name": "pipeline/bau/10-komplettabwurf.ts:68 Parameter am Aufrufort entfernt markiereErstausgabe (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/10-komplettabwurf.ts",
         "suche": "markiereErstausgabe({ alle: args.releases, pruefen: args.releases, titles: args.titles, handNein, pruefungen })",
         "ersetze": "markiereErstausgabe()",
-        "zeile": 67
+        "zeile": 68
       }
     ],
     "tests": [
@@ -79,13 +79,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/10-komplettabwurf.ts:67 Objekt-Eigenschaft entfernt alle",
+    "name": "pipeline/bau/10-komplettabwurf.ts:68 Objekt-Eigenschaft entfernt alle",
     "aenderungen": [
       {
         "datei": "pipeline/bau/10-komplettabwurf.ts",
         "suche": "alle: args.releases",
         "ersetze": "...{}",
-        "zeile": 67
+        "zeile": 68
       }
     ],
     "tests": [
@@ -93,13 +93,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/10-komplettabwurf.ts:67 Objekt-Eigenschaft entfernt pruefen",
+    "name": "pipeline/bau/10-komplettabwurf.ts:68 Objekt-Eigenschaft entfernt pruefen",
     "aenderungen": [
       {
         "datei": "pipeline/bau/10-komplettabwurf.ts",
         "suche": "pruefen: args.releases",
         "ersetze": "...{}",
-        "zeile": 67
+        "zeile": 68
       }
     ],
     "tests": [
@@ -107,13 +107,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/10-komplettabwurf.ts:67 Objekt-Eigenschaft entfernt titles",
+    "name": "pipeline/bau/10-komplettabwurf.ts:68 Objekt-Eigenschaft entfernt titles",
     "aenderungen": [
       {
         "datei": "pipeline/bau/10-komplettabwurf.ts",
         "suche": "titles: args.titles",
         "ersetze": "...{}",
-        "zeile": 67
+        "zeile": 68
       }
     ],
     "tests": [
@@ -121,13 +121,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/10-komplettabwurf.ts:67 Objekt-Eigenschaft entfernt handNein",
+    "name": "pipeline/bau/10-komplettabwurf.ts:68 Objekt-Eigenschaft entfernt handNein",
     "aenderungen": [
       {
         "datei": "pipeline/bau/10-komplettabwurf.ts",
         "suche": "handNein",
         "ersetze": "...{}",
-        "zeile": 67
+        "zeile": 68
       }
     ],
     "tests": [
@@ -135,13 +135,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/10-komplettabwurf.ts:67 Objekt-Eigenschaft entfernt pruefungen",
+    "name": "pipeline/bau/10-komplettabwurf.ts:68 Objekt-Eigenschaft entfernt pruefungen",
     "aenderungen": [
       {
         "datei": "pipeline/bau/10-komplettabwurf.ts",
         "suche": "pruefungen",
         "ersetze": "...{}",
-        "zeile": 67
+        "zeile": 68
       }
     ],
     "tests": [
@@ -149,13 +149,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-7-angebot-termine.ts:32 Aufruf entfernt",
+    "name": "pipeline/bau/13-7-angebot-termine.ts:33 Aufruf entfernt",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-7-angebot-termine.ts",
         "suche": "markiereErstausgabe({ alle, pruefen: neue, titles, handNein, pruefungen })",
         "ersetze": "void 0",
-        "zeile": 32
+        "zeile": 33
       }
     ],
     "tests": [
@@ -163,13 +163,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-7-angebot-termine.ts:32 Parameter am Aufrufort entfernt markiereErstausgabe (1. von 1)",
+    "name": "pipeline/bau/13-7-angebot-termine.ts:33 Parameter am Aufrufort entfernt markiereErstausgabe (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-7-angebot-termine.ts",
         "suche": "markiereErstausgabe({ alle, pruefen: neue, titles, handNein, pruefungen })",
         "ersetze": "markiereErstausgabe()",
-        "zeile": 32
+        "zeile": 33
       }
     ],
     "tests": [
@@ -177,13 +177,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-7-angebot-termine.ts:32 Objekt-Eigenschaft entfernt alle",
+    "name": "pipeline/bau/13-7-angebot-termine.ts:33 Objekt-Eigenschaft entfernt alle",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-7-angebot-termine.ts",
         "suche": "alle",
         "ersetze": "...{}",
-        "zeile": 32
+        "zeile": 33
       }
     ],
     "tests": [
@@ -191,13 +191,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-7-angebot-termine.ts:32 Objekt-Eigenschaft entfernt pruefen",
+    "name": "pipeline/bau/13-7-angebot-termine.ts:33 Objekt-Eigenschaft entfernt pruefen",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-7-angebot-termine.ts",
         "suche": "pruefen: neue",
         "ersetze": "...{}",
-        "zeile": 32
+        "zeile": 33
       }
     ],
     "tests": [
@@ -205,13 +205,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-7-angebot-termine.ts:32 Objekt-Eigenschaft entfernt titles",
+    "name": "pipeline/bau/13-7-angebot-termine.ts:33 Objekt-Eigenschaft entfernt titles",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-7-angebot-termine.ts",
         "suche": "titles",
         "ersetze": "...{}",
-        "zeile": 32
+        "zeile": 33
       }
     ],
     "tests": [
@@ -219,13 +219,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-7-angebot-termine.ts:27 Objekt-Eigenschaft entfernt handNein",
+    "name": "pipeline/bau/13-7-angebot-termine.ts:33 Objekt-Eigenschaft entfernt handNein",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-7-angebot-termine.ts",
         "suche": "handNein",
         "ersetze": "...{}",
-        "zeile": 27
+        "zeile": 33
       }
     ],
     "tests": [
@@ -233,13 +233,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-7-angebot-termine.ts:32 Objekt-Eigenschaft entfernt pruefungen",
+    "name": "pipeline/bau/13-7-angebot-termine.ts:33 Objekt-Eigenschaft entfernt pruefungen",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-7-angebot-termine.ts",
         "suche": "pruefungen",
         "ersetze": "...{}",
-        "zeile": 32
+        "zeile": 33
       }
     ],
     "tests": [
@@ -247,13 +247,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-7-angebot-termine.ts:63 Parameter-Vorgabe → 0 quelle",
+    "name": "pipeline/bau/13-7-angebot-termine.ts:65 Parameter-Vorgabe → 0 quelle",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-7-angebot-termine.ts",
         "suche": "quelle: {\n  handNein?: () => ReadonlySet<string>\n  pruefungen?: () => SynchroPruefungen\n  kern?: { lies: () => Title[]; schreibe: (kern: Title[]) => void }\n} = {}",
         "ersetze": "quelle: {\n  handNein?: () => ReadonlySet<string>\n  pruefungen?: () => SynchroPruefungen\n  kern?: { lies: () => Title[]; schreibe: (kern: Title[]) => void }\n} = 0",
-        "zeile": 63
+        "zeile": 65
       }
     ],
     "tests": [
@@ -262,13 +262,13 @@
     "gleichwertig": "quelle wird nur mit quelle.<feld> ?? Standard gelesen; (0).feld ist wie ({}).feld undefined"
   },
   {
-    "name": "pipeline/bau/13-7-angebot-termine.ts:70 Parameter am Aufrufort entfernt synchroPruefungen (1. von 1)",
+    "name": "pipeline/bau/13-7-angebot-termine.ts:72 Parameter am Aufrufort entfernt synchroPruefungen (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-7-angebot-termine.ts",
         "suche": "synchroPruefungen(roheHandbelege())",
         "ersetze": "synchroPruefungen()",
-        "zeile": 70
+        "zeile": 72
       }
     ],
     "tests": [
@@ -276,13 +276,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-7-angebot-termine.ts:71 Parameter am Aufrufort entfernt terminiereNeueReleases (1. von 1)",
+    "name": "pipeline/bau/13-7-angebot-termine.ts:73 Parameter am Aufrufort entfernt terminiereNeueReleases (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-7-angebot-termine.ts",
         "suche": "terminiereNeueReleases({ events, neue: releases.slice(ab), alle: releases, titles, handNein, pruefungen })",
         "ersetze": "terminiereNeueReleases()",
-        "zeile": 71
+        "zeile": 73
       }
     ],
     "tests": [
@@ -290,13 +290,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-7-angebot-termine.ts:71 Objekt-Eigenschaft entfernt events",
+    "name": "pipeline/bau/13-7-angebot-termine.ts:73 Objekt-Eigenschaft entfernt events",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-7-angebot-termine.ts",
         "suche": "events",
         "ersetze": "...{}",
-        "zeile": 71
+        "zeile": 73
       }
     ],
     "tests": [
@@ -304,13 +304,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-7-angebot-termine.ts:71 Objekt-Eigenschaft entfernt neue",
+    "name": "pipeline/bau/13-7-angebot-termine.ts:73 Objekt-Eigenschaft entfernt neue",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-7-angebot-termine.ts",
         "suche": "neue: releases.slice(ab)",
         "ersetze": "...{}",
-        "zeile": 71
+        "zeile": 73
       }
     ],
     "tests": [
@@ -318,13 +318,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-7-angebot-termine.ts:71 Parameter am Aufrufort entfernt releases.slice (1. von 1)",
+    "name": "pipeline/bau/13-7-angebot-termine.ts:73 Parameter am Aufrufort entfernt releases.slice (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-7-angebot-termine.ts",
         "suche": "releases.slice(ab)",
         "ersetze": "releases.slice()",
-        "zeile": 71
+        "zeile": 73
       }
     ],
     "tests": [
@@ -332,13 +332,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-7-angebot-termine.ts:71 Objekt-Eigenschaft entfernt alle",
+    "name": "pipeline/bau/13-7-angebot-termine.ts:73 Objekt-Eigenschaft entfernt alle",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-7-angebot-termine.ts",
         "suche": "alle: releases",
         "ersetze": "...{}",
-        "zeile": 71
+        "zeile": 73
       }
     ],
     "tests": [
@@ -346,13 +346,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-7-angebot-termine.ts:71 Objekt-Eigenschaft entfernt titles",
+    "name": "pipeline/bau/13-7-angebot-termine.ts:73 Objekt-Eigenschaft entfernt titles",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-7-angebot-termine.ts",
         "suche": "titles",
         "ersetze": "...{}",
-        "zeile": 71
+        "zeile": 73
       }
     ],
     "tests": [
@@ -360,13 +360,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-7-angebot-termine.ts:71 Objekt-Eigenschaft entfernt handNein",
+    "name": "pipeline/bau/13-7-angebot-termine.ts:73 Objekt-Eigenschaft entfernt handNein",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-7-angebot-termine.ts",
         "suche": "handNein",
         "ersetze": "...{}",
-        "zeile": 71
+        "zeile": 73
       }
     ],
     "tests": [
@@ -374,13 +374,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-7-angebot-termine.ts:71 Objekt-Eigenschaft entfernt pruefungen",
+    "name": "pipeline/bau/13-7-angebot-termine.ts:73 Objekt-Eigenschaft entfernt pruefungen",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-7-angebot-termine.ts",
         "suche": "pruefungen",
         "ersetze": "...{}",
-        "zeile": 71
+        "zeile": 73
       }
     ],
     "tests": [
@@ -388,25 +388,11 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:17 Objekt-Eigenschaft entfernt 'Netflix, Inc.'",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:18 Objekt-Eigenschaft entfernt 'Netflix, Inc.'",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "'Netflix, Inc.': 'netflix'",
-        "ersetze": "...{}",
-        "zeile": 17
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-erstausgabe.ts"
-    ]
-  },
-  {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:18 Objekt-Eigenschaft entfernt 'Amazon.com, Inc.'",
-    "aenderungen": [
-      {
-        "datei": "pipeline/bau/erstausgabe-markieren.ts",
-        "suche": "'Amazon.com, Inc.': 'primevideo'",
         "ersetze": "...{}",
         "zeile": 18
       }
@@ -416,11 +402,11 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:19 Objekt-Eigenschaft entfernt 'The Walt Disney Company'",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:19 Objekt-Eigenschaft entfernt 'Amazon.com, Inc.'",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
-        "suche": "'The Walt Disney Company': 'disneyplus'",
+        "suche": "'Amazon.com, Inc.': 'primevideo'",
         "ersetze": "...{}",
         "zeile": 19
       }
@@ -430,13 +416,27 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:28 Anweisung → if (false)",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:20 Objekt-Eigenschaft entfernt 'The Walt Disney Company'",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/erstausgabe-markieren.ts",
+        "suche": "'The Walt Disney Company': 'disneyplus'",
+        "ersetze": "...{}",
+        "zeile": 20
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-erstausgabe.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/erstausgabe-markieren.ts:29 Anweisung → if (false)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "return verlag !== undefined && VERLAG_IST_ANBIETER[verlag] === release.platform",
         "ersetze": "{ if (false) return verlag !== undefined && VERLAG_IST_ANBIETER[verlag] === release.platform }",
-        "zeile": 28
+        "zeile": 29
       }
     ],
     "tests": [
@@ -444,13 +444,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:28 && → ||",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:29 && → ||",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "verlag !== undefined && VERLAG_IST_ANBIETER[verlag] === release.platform",
         "ersetze": "verlag !== undefined || VERLAG_IST_ANBIETER[verlag] === release.platform",
-        "zeile": 28
+        "zeile": 29
       }
     ],
     "tests": [
@@ -458,13 +458,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:28 !== → ===",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:29 !== → ===",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "verlag !== undefined",
         "ersetze": "verlag === undefined",
-        "zeile": 28
+        "zeile": 29
       }
     ],
     "tests": [
@@ -472,13 +472,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:28 === → !==",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:29 === → !==",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "VERLAG_IST_ANBIETER[verlag] === release.platform",
         "ersetze": "VERLAG_IST_ANBIETER[verlag] !== release.platform",
-        "zeile": 28
+        "zeile": 29
       }
     ],
     "tests": [
@@ -486,13 +486,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:36 Zahl 1 → 0",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:37 Zahl 1 → 0",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "1",
         "ersetze": "0",
-        "zeile": 36
+        "zeile": 37
       }
     ],
     "tests": [
@@ -500,13 +500,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:38 ?: Zweige vertauscht",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:39 ?: Zweige vertauscht",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "d instanceof Date ? d.toISOString().slice(0, 10) : String(d ?? '')",
         "ersetze": "d instanceof Date ? String(d ?? '') : d.toISOString().slice(0, 10)",
-        "zeile": 38
+        "zeile": 39
       }
     ],
     "tests": [
@@ -514,13 +514,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:38 Argumente getauscht d.toISOString().slice",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:39 Argumente getauscht d.toISOString().slice",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "d.toISOString().slice(0, 10)",
         "ersetze": "d.toISOString().slice(10, 0)",
-        "zeile": 38
+        "zeile": 39
       }
     ],
     "tests": [
@@ -528,13 +528,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:38 Parameter am Aufrufort entfernt d.toISOString().slice (1. von 2)",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:39 Parameter am Aufrufort entfernt d.toISOString().slice (1. von 2)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "d.toISOString().slice(0, 10)",
         "ersetze": "d.toISOString().slice(10)",
-        "zeile": 38
+        "zeile": 39
       }
     ],
     "tests": [
@@ -542,13 +542,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:38 Parameter am Aufrufort entfernt d.toISOString().slice (2. von 2)",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:39 Parameter am Aufrufort entfernt d.toISOString().slice (2. von 2)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "d.toISOString().slice(0, 10)",
         "ersetze": "d.toISOString().slice(0)",
-        "zeile": 38
+        "zeile": 39
       }
     ],
     "tests": [
@@ -556,13 +556,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:38 Zahl 0 → 1",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:39 Zahl 0 → 1",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "0",
         "ersetze": "1",
-        "zeile": 38,
+        "zeile": 39,
         "nr": 1
       }
     ],
@@ -571,13 +571,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:38 Zahl 10 → 0",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:39 Zahl 10 → 0",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "10",
         "ersetze": "0",
-        "zeile": 38
+        "zeile": 39
       }
     ],
     "tests": [
@@ -585,13 +585,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:38 Parameter am Aufrufort entfernt String (1. von 1)",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:39 Parameter am Aufrufort entfernt String (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "String(d ?? '')",
         "ersetze": "String()",
-        "zeile": 38
+        "zeile": 39
       }
     ],
     "tests": [
@@ -599,13 +599,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:43 || → &&",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:44 || → &&",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "typeof z.dub !== 'boolean' || !z.checkedAt",
         "ersetze": "typeof z.dub !== 'boolean' && !z.checkedAt",
-        "zeile": 43
+        "zeile": 44
       }
     ],
     "tests": [
@@ -613,13 +613,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:43 !== → ===",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:44 !== → ===",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "typeof z.dub !== 'boolean'",
         "ersetze": "typeof z.dub === 'boolean'",
-        "zeile": 43
+        "zeile": 44
       }
     ],
     "tests": [
@@ -627,13 +627,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:44 Argumente getauscht dubKey",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:45 Argumente getauscht dubKey",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "dubKey(z.anilistId, z.platform)",
         "ersetze": "dubKey(z.platform, z.anilistId)",
-        "zeile": 44
+        "zeile": 45
       }
     ],
     "tests": [
@@ -641,13 +641,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:44 Parameter am Aufrufort entfernt dubKey (1. von 2)",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:45 Parameter am Aufrufort entfernt dubKey (1. von 2)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "dubKey(z.anilistId, z.platform)",
         "ersetze": "dubKey(z.platform)",
-        "zeile": 44
+        "zeile": 45
       }
     ],
     "tests": [
@@ -655,13 +655,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:44 Parameter am Aufrufort entfernt dubKey (2. von 2)",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:45 Parameter am Aufrufort entfernt dubKey (2. von 2)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "dubKey(z.anilistId, z.platform)",
         "ersetze": "dubKey(z.anilistId)",
-        "zeile": 44
+        "zeile": 45
       }
     ],
     "tests": [
@@ -669,13 +669,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:45 Aufruf entfernt",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:46 Aufruf entfernt",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "m.set(k, [...(m.get(k) ?? []), { am: isoTag(z.checkedAt), ja: z.dub }])",
         "ersetze": "void 0",
-        "zeile": 45
+        "zeile": 46
       }
     ],
     "tests": [
@@ -683,13 +683,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:45 Argumente getauscht m.set",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:46 Argumente getauscht m.set",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "m.set(k, [...(m.get(k) ?? []), { am: isoTag(z.checkedAt), ja: z.dub }])",
         "ersetze": "m.set([...(m.get(k) ?? []), { am: isoTag(z.checkedAt), ja: z.dub }], k)",
-        "zeile": 45
+        "zeile": 46
       }
     ],
     "tests": [
@@ -697,13 +697,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:45 Parameter am Aufrufort entfernt m.set (1. von 2)",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:46 Parameter am Aufrufort entfernt m.set (1. von 2)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "m.set(k, [...(m.get(k) ?? []), { am: isoTag(z.checkedAt), ja: z.dub }])",
         "ersetze": "m.set([...(m.get(k) ?? []), { am: isoTag(z.checkedAt), ja: z.dub }])",
-        "zeile": 45
+        "zeile": 46
       }
     ],
     "tests": [
@@ -711,13 +711,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:45 Parameter am Aufrufort entfernt m.set (2. von 2)",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:46 Parameter am Aufrufort entfernt m.set (2. von 2)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "m.set(k, [...(m.get(k) ?? []), { am: isoTag(z.checkedAt), ja: z.dub }])",
         "ersetze": "m.set(k)",
-        "zeile": 45
+        "zeile": 46
       }
     ],
     "tests": [
@@ -725,13 +725,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:45 Parameter am Aufrufort entfernt m.get (1. von 1)",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:46 Parameter am Aufrufort entfernt m.get (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "m.get(k)",
         "ersetze": "m.get()",
-        "zeile": 45
+        "zeile": 46
       }
     ],
     "tests": [
@@ -739,13 +739,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:45 Objekt-Eigenschaft entfernt am",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:46 Objekt-Eigenschaft entfernt am",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "am: isoTag(z.checkedAt)",
         "ersetze": "...{}",
-        "zeile": 45
+        "zeile": 46
       }
     ],
     "tests": [
@@ -753,13 +753,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:45 Parameter am Aufrufort entfernt isoTag (1. von 1)",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:46 Parameter am Aufrufort entfernt isoTag (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "isoTag(z.checkedAt)",
         "ersetze": "isoTag()",
-        "zeile": 45
+        "zeile": 46
       }
     ],
     "tests": [
@@ -767,13 +767,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:45 Objekt-Eigenschaft entfernt ja",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:46 Objekt-Eigenschaft entfernt ja",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "ja: z.dub",
         "ersetze": "...{}",
-        "zeile": 45
+        "zeile": 46
       }
     ],
     "tests": [
@@ -781,13 +781,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:47 Anweisung → if (false)",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:48 Anweisung → if (false)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "return m",
         "ersetze": "{ if (false) return m }",
-        "zeile": 47
+        "zeile": 48
       }
     ],
     "tests": [
@@ -795,13 +795,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:53 Anweisung → if (false)",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:54 Anweisung → if (false)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "return (pruefungen.get(dubKey(release.titleId, release.platform)) ?? []).some((p) => !p.ja && p.am >= tag)",
         "ersetze": "{ if (false) return (pruefungen.get(dubKey(release.titleId, release.platform)) ?? []).some((p) => !p.ja && p.am >= tag) }",
-        "zeile": 53
+        "zeile": 54
       }
     ],
     "tests": [
@@ -809,13 +809,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:53 Parameter am Aufrufort entfernt (pruefungen.get(dubKey(release.titleId, release.platform)) ?? []).some (1. von 1)",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:54 Parameter am Aufrufort entfernt (pruefungen.get(dubKey(release.titleId, release.platform)) ?? []).some (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "(pruefungen.get(dubKey(release.titleId, release.platform)) ?? []).some((p) => !p.ja && p.am >= tag)",
         "ersetze": "(pruefungen.get(dubKey(release.titleId, release.platform)) ?? []).some()",
-        "zeile": 53
+        "zeile": 54
       }
     ],
     "tests": [
@@ -823,13 +823,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:53 Parameter am Aufrufort entfernt pruefungen.get (1. von 1)",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:54 Parameter am Aufrufort entfernt pruefungen.get (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "pruefungen.get(dubKey(release.titleId, release.platform))",
         "ersetze": "pruefungen.get()",
-        "zeile": 53
+        "zeile": 54
       }
     ],
     "tests": [
@@ -837,13 +837,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:53 Argumente getauscht dubKey",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:54 Argumente getauscht dubKey",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "dubKey(release.titleId, release.platform)",
         "ersetze": "dubKey(release.platform, release.titleId)",
-        "zeile": 53
+        "zeile": 54
       }
     ],
     "tests": [
@@ -851,13 +851,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:53 Parameter am Aufrufort entfernt dubKey (1. von 2)",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:54 Parameter am Aufrufort entfernt dubKey (1. von 2)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "dubKey(release.titleId, release.platform)",
         "ersetze": "dubKey(release.platform)",
-        "zeile": 53
+        "zeile": 54
       }
     ],
     "tests": [
@@ -865,13 +865,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:53 Parameter am Aufrufort entfernt dubKey (2. von 2)",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:54 Parameter am Aufrufort entfernt dubKey (2. von 2)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "dubKey(release.titleId, release.platform)",
         "ersetze": "dubKey(release.titleId)",
-        "zeile": 53
+        "zeile": 54
       }
     ],
     "tests": [
@@ -879,13 +879,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:53 && → ||",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:54 && → ||",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "!p.ja && p.am >= tag",
         "ersetze": "!p.ja || p.am >= tag",
-        "zeile": 53
+        "zeile": 54
       }
     ],
     "tests": [
@@ -893,13 +893,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:53 >= → >",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:54 >= → >",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "p.am >= tag",
         "ersetze": "p.am > tag",
-        "zeile": 53
+        "zeile": 54
       }
     ],
     "tests": [
@@ -907,13 +907,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:53 >= → <",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:54 >= → <",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "p.am >= tag",
         "ersetze": "p.am < tag",
-        "zeile": 53
+        "zeile": 54
       }
     ],
     "tests": [
@@ -921,13 +921,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:59 Argumente getauscht new Date(Date.parse(tag) + SYNCHRO_BELEG_TOLERANZ_TAGE * 864e5).toISOString().slice",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:60 Argumente getauscht new Date(Date.parse(tag) + SYNCHRO_BELEG_TOLERANZ_TAGE * 864e5).toISOString().slice",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "new Date(Date.parse(tag) + SYNCHRO_BELEG_TOLERANZ_TAGE * 864e5).toISOString().slice(0, 10)",
         "ersetze": "new Date(Date.parse(tag) + SYNCHRO_BELEG_TOLERANZ_TAGE * 864e5).toISOString().slice(10, 0)",
-        "zeile": 59
+        "zeile": 60
       }
     ],
     "tests": [
@@ -935,13 +935,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:59 Parameter am Aufrufort entfernt new Date(Date.parse(tag) + SYNCHRO_BELEG_TOLERANZ_TAGE * 864e5).toISOString().slice (1. von 2)",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:60 Parameter am Aufrufort entfernt new Date(Date.parse(tag) + SYNCHRO_BELEG_TOLERANZ_TAGE * 864e5).toISOString().slice (1. von 2)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "new Date(Date.parse(tag) + SYNCHRO_BELEG_TOLERANZ_TAGE * 864e5).toISOString().slice(0, 10)",
         "ersetze": "new Date(Date.parse(tag) + SYNCHRO_BELEG_TOLERANZ_TAGE * 864e5).toISOString().slice(10)",
-        "zeile": 59
+        "zeile": 60
       }
     ],
     "tests": [
@@ -949,13 +949,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:59 Parameter am Aufrufort entfernt new Date(Date.parse(tag) + SYNCHRO_BELEG_TOLERANZ_TAGE * 864e5).toISOString().slice (2. von 2)",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:60 Parameter am Aufrufort entfernt new Date(Date.parse(tag) + SYNCHRO_BELEG_TOLERANZ_TAGE * 864e5).toISOString().slice (2. von 2)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "new Date(Date.parse(tag) + SYNCHRO_BELEG_TOLERANZ_TAGE * 864e5).toISOString().slice(0, 10)",
         "ersetze": "new Date(Date.parse(tag) + SYNCHRO_BELEG_TOLERANZ_TAGE * 864e5).toISOString().slice(0)",
-        "zeile": 59
+        "zeile": 60
       }
     ],
     "tests": [
@@ -964,13 +964,13 @@
     "gleichwertig": "Verglichen wird ein zehnstelliger Tag mit <=; der volle Zeitstempel desselben Tages beginnt mit ihm, das Ergebnis ist gleich"
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:59 Parameter am Aufrufort entfernt Date (1. von 1)",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:60 Parameter am Aufrufort entfernt Date (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "new Date(Date.parse(tag) + SYNCHRO_BELEG_TOLERANZ_TAGE * 864e5)",
         "ersetze": "new Date()",
-        "zeile": 59
+        "zeile": 60
       }
     ],
     "tests": [
@@ -978,13 +978,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:59 Parameter am Aufrufort entfernt Date.parse (1. von 1)",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:60 Parameter am Aufrufort entfernt Date.parse (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "Date.parse(tag)",
         "ersetze": "Date.parse()",
-        "zeile": 59
+        "zeile": 60
       }
     ],
     "tests": [
@@ -992,13 +992,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:59 Zahl 86400000 → 0",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:60 Zahl 86400000 → 0",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "864e5",
         "ersetze": "0",
-        "zeile": 59
+        "zeile": 60
       }
     ],
     "tests": [
@@ -1006,13 +1006,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:59 Zahl 0 → 1",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:60 Zahl 0 → 1",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "0",
         "ersetze": "1",
-        "zeile": 59,
+        "zeile": 60,
         "nr": 1
       }
     ],
@@ -1021,13 +1021,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:59 Zahl 10 → 0",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:60 Zahl 10 → 0",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "10",
         "ersetze": "0",
-        "zeile": 59
+        "zeile": 60
       }
     ],
     "tests": [
@@ -1035,13 +1035,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:60 Parameter am Aufrufort entfernt pruefungen.get (1. von 1)",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:61 Parameter am Aufrufort entfernt pruefungen.get (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "pruefungen.get(dubKey(release.titleId, release.platform))",
         "ersetze": "pruefungen.get()",
-        "zeile": 60
+        "zeile": 61
       }
     ],
     "tests": [
@@ -1049,13 +1049,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:60 Argumente getauscht dubKey",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:61 Argumente getauscht dubKey",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "dubKey(release.titleId, release.platform)",
         "ersetze": "dubKey(release.platform, release.titleId)",
-        "zeile": 60
+        "zeile": 61
       }
     ],
     "tests": [
@@ -1063,13 +1063,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:60 Parameter am Aufrufort entfernt dubKey (1. von 2)",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:61 Parameter am Aufrufort entfernt dubKey (1. von 2)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "dubKey(release.titleId, release.platform)",
         "ersetze": "dubKey(release.platform)",
-        "zeile": 60
+        "zeile": 61
       }
     ],
     "tests": [
@@ -1077,13 +1077,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:60 Parameter am Aufrufort entfernt dubKey (2. von 2)",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:61 Parameter am Aufrufort entfernt dubKey (2. von 2)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "dubKey(release.titleId, release.platform)",
         "ersetze": "dubKey(release.titleId)",
-        "zeile": 60
+        "zeile": 61
       }
     ],
     "tests": [
@@ -1091,13 +1091,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:61 Anweisung → if (false)",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:62 Anweisung → if (false)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "return liste.some((p) => p.ja && p.am >= tag && p.am <= bis) && !synchroNeinAbTag(release, pruefungen)",
         "ersetze": "{ if (false) return liste.some((p) => p.ja && p.am >= tag && p.am <= bis) && !synchroNeinAbTag(release, pruefungen) }",
-        "zeile": 61
+        "zeile": 62
       }
     ],
     "tests": [
@@ -1105,13 +1105,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:61 && → ||",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:62 && → ||",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "liste.some((p) => p.ja && p.am >= tag && p.am <= bis) && !synchroNeinAbTag(release, pruefungen)",
         "ersetze": "liste.some((p) => p.ja && p.am >= tag && p.am <= bis) || !synchroNeinAbTag(release, pruefungen)",
-        "zeile": 61
+        "zeile": 62
       }
     ],
     "tests": [
@@ -1119,13 +1119,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:61 Parameter am Aufrufort entfernt liste.some (1. von 1)",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:62 Parameter am Aufrufort entfernt liste.some (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "liste.some((p) => p.ja && p.am >= tag && p.am <= bis)",
         "ersetze": "liste.some()",
-        "zeile": 61
+        "zeile": 62
       }
     ],
     "tests": [
@@ -1133,13 +1133,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:61 && → ||",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:62 && → ||",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "p.ja && p.am >= tag && p.am <= bis",
         "ersetze": "p.ja && p.am >= tag || p.am <= bis",
-        "zeile": 61
+        "zeile": 62
       }
     ],
     "tests": [
@@ -1147,13 +1147,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:61 && → ||",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:62 && → ||",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "p.ja && p.am >= tag",
         "ersetze": "p.ja || p.am >= tag",
-        "zeile": 61
+        "zeile": 62
       }
     ],
     "tests": [
@@ -1161,13 +1161,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:61 >= → >",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:62 >= → >",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "p.am >= tag",
         "ersetze": "p.am > tag",
-        "zeile": 61
+        "zeile": 62
       }
     ],
     "tests": [
@@ -1175,13 +1175,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:61 >= → <",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:62 >= → <",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "p.am >= tag",
         "ersetze": "p.am < tag",
-        "zeile": 61
+        "zeile": 62
       }
     ],
     "tests": [
@@ -1189,13 +1189,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:61 <= → <",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:62 <= → <",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "p.am <= bis",
         "ersetze": "p.am < bis",
-        "zeile": 61
+        "zeile": 62
       }
     ],
     "tests": [
@@ -1203,13 +1203,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:61 <= → >",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:62 <= → >",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "p.am <= bis",
         "ersetze": "p.am > bis",
-        "zeile": 61
+        "zeile": 62
       }
     ],
     "tests": [
@@ -1217,13 +1217,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:61 Argumente getauscht synchroNeinAbTag",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:62 Argumente getauscht synchroNeinAbTag",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "synchroNeinAbTag(release, pruefungen)",
         "ersetze": "synchroNeinAbTag(pruefungen, release)",
-        "zeile": 61
+        "zeile": 62
       }
     ],
     "tests": [
@@ -1231,13 +1231,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:61 Parameter am Aufrufort entfernt synchroNeinAbTag (1. von 2)",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:62 Parameter am Aufrufort entfernt synchroNeinAbTag (1. von 2)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "synchroNeinAbTag(release, pruefungen)",
         "ersetze": "synchroNeinAbTag(pruefungen)",
-        "zeile": 61
+        "zeile": 62
       }
     ],
     "tests": [
@@ -1245,167 +1245,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:61 Parameter am Aufrufort entfernt synchroNeinAbTag (2. von 2)",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:62 Parameter am Aufrufort entfernt synchroNeinAbTag (2. von 2)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "synchroNeinAbTag(release, pruefungen)",
         "ersetze": "synchroNeinAbTag(release)",
-        "zeile": 61
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-erstausgabe.ts"
-    ]
-  },
-  {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:87 && → ||",
-    "aenderungen": [
-      {
-        "datei": "pipeline/bau/erstausgabe-markieren.ts",
-        "suche": "verlagIstAnbieter(release, title) && synchroAmTagGeprueft(release, pruefungen)",
-        "ersetze": "verlagIstAnbieter(release, title) || synchroAmTagGeprueft(release, pruefungen)",
-        "zeile": 87
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-erstausgabe.ts"
-    ]
-  },
-  {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:87 Argumente getauscht verlagIstAnbieter",
-    "aenderungen": [
-      {
-        "datei": "pipeline/bau/erstausgabe-markieren.ts",
-        "suche": "verlagIstAnbieter(release, title)",
-        "ersetze": "verlagIstAnbieter(title, release)",
-        "zeile": 87
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-erstausgabe.ts"
-    ]
-  },
-  {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:87 Parameter am Aufrufort entfernt verlagIstAnbieter (1. von 2)",
-    "aenderungen": [
-      {
-        "datei": "pipeline/bau/erstausgabe-markieren.ts",
-        "suche": "verlagIstAnbieter(release, title)",
-        "ersetze": "verlagIstAnbieter(title)",
-        "zeile": 87
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-erstausgabe.ts"
-    ]
-  },
-  {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:87 Parameter am Aufrufort entfernt verlagIstAnbieter (2. von 2)",
-    "aenderungen": [
-      {
-        "datei": "pipeline/bau/erstausgabe-markieren.ts",
-        "suche": "verlagIstAnbieter(release, title)",
-        "ersetze": "verlagIstAnbieter(release)",
-        "zeile": 87
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-erstausgabe.ts"
-    ]
-  },
-  {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:87 Argumente getauscht synchroAmTagGeprueft",
-    "aenderungen": [
-      {
-        "datei": "pipeline/bau/erstausgabe-markieren.ts",
-        "suche": "synchroAmTagGeprueft(release, pruefungen)",
-        "ersetze": "synchroAmTagGeprueft(pruefungen, release)",
-        "zeile": 87
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-erstausgabe.ts"
-    ]
-  },
-  {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:87 Parameter am Aufrufort entfernt synchroAmTagGeprueft (1. von 2)",
-    "aenderungen": [
-      {
-        "datei": "pipeline/bau/erstausgabe-markieren.ts",
-        "suche": "synchroAmTagGeprueft(release, pruefungen)",
-        "ersetze": "synchroAmTagGeprueft(pruefungen)",
-        "zeile": 87
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-erstausgabe.ts"
-    ]
-  },
-  {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:87 Parameter am Aufrufort entfernt synchroAmTagGeprueft (2. von 2)",
-    "aenderungen": [
-      {
-        "datei": "pipeline/bau/erstausgabe-markieren.ts",
-        "suche": "synchroAmTagGeprueft(release, pruefungen)",
-        "ersetze": "synchroAmTagGeprueft(release)",
-        "zeile": 87
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-erstausgabe.ts"
-    ]
-  },
-  {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:88 Anweisung → if (false)",
-    "aenderungen": [
-      {
-        "datei": "pipeline/bau/erstausgabe-markieren.ts",
-        "suche": "return spaeterAlsJapan || handbeleg || (release.platform === 'netflix' && release.netflixOriginal === true) || weltstartAnEinemTag(release, title) || eigenerVerlag",
-        "ersetze": "{ if (false) return spaeterAlsJapan || handbeleg || (release.platform === 'netflix' && release.netflixOriginal === true) || weltstartAnEinemTag(release, title) || eigenerVerlag }",
-        "zeile": 88
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-erstausgabe.ts"
-    ]
-  },
-  {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:88 || → &&",
-    "aenderungen": [
-      {
-        "datei": "pipeline/bau/erstausgabe-markieren.ts",
-        "suche": "spaeterAlsJapan || handbeleg || (release.platform === 'netflix' && release.netflixOriginal === true) || weltstartAnEinemTag(release, title) || eigenerVerlag",
-        "ersetze": "spaeterAlsJapan || handbeleg || (release.platform === 'netflix' && release.netflixOriginal === true) || weltstartAnEinemTag(release, title) && eigenerVerlag",
-        "zeile": 88
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-erstausgabe.ts"
-    ]
-  },
-  {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:88 || → &&",
-    "aenderungen": [
-      {
-        "datei": "pipeline/bau/erstausgabe-markieren.ts",
-        "suche": "spaeterAlsJapan || handbeleg || (release.platform === 'netflix' && release.netflixOriginal === true)",
-        "ersetze": "spaeterAlsJapan || handbeleg && (release.platform === 'netflix' && release.netflixOriginal === true)",
-        "zeile": 88
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-erstausgabe.ts"
-    ]
-  },
-  {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:88 || → &&",
-    "aenderungen": [
-      {
-        "datei": "pipeline/bau/erstausgabe-markieren.ts",
-        "suche": "spaeterAlsJapan || handbeleg",
-        "ersetze": "spaeterAlsJapan && handbeleg",
-        "zeile": 88
+        "zeile": 62
       }
     ],
     "tests": [
@@ -1417,8 +1263,8 @@
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
-        "suche": "release.platform === 'netflix' && release.netflixOriginal === true",
-        "ersetze": "release.platform === 'netflix' || release.netflixOriginal === true",
+        "suche": "verlagIstAnbieter(release, title) && synchroAmTagGeprueft(release, pruefungen)",
+        "ersetze": "verlagIstAnbieter(release, title) || synchroAmTagGeprueft(release, pruefungen)",
         "zeile": 88
       }
     ],
@@ -1427,13 +1273,167 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:88 === → !==",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:88 Argumente getauscht verlagIstAnbieter",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/erstausgabe-markieren.ts",
+        "suche": "verlagIstAnbieter(release, title)",
+        "ersetze": "verlagIstAnbieter(title, release)",
+        "zeile": 88
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-erstausgabe.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/erstausgabe-markieren.ts:88 Parameter am Aufrufort entfernt verlagIstAnbieter (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/erstausgabe-markieren.ts",
+        "suche": "verlagIstAnbieter(release, title)",
+        "ersetze": "verlagIstAnbieter(title)",
+        "zeile": 88
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-erstausgabe.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/erstausgabe-markieren.ts:88 Parameter am Aufrufort entfernt verlagIstAnbieter (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/erstausgabe-markieren.ts",
+        "suche": "verlagIstAnbieter(release, title)",
+        "ersetze": "verlagIstAnbieter(release)",
+        "zeile": 88
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-erstausgabe.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/erstausgabe-markieren.ts:88 Argumente getauscht synchroAmTagGeprueft",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/erstausgabe-markieren.ts",
+        "suche": "synchroAmTagGeprueft(release, pruefungen)",
+        "ersetze": "synchroAmTagGeprueft(pruefungen, release)",
+        "zeile": 88
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-erstausgabe.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/erstausgabe-markieren.ts:88 Parameter am Aufrufort entfernt synchroAmTagGeprueft (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/erstausgabe-markieren.ts",
+        "suche": "synchroAmTagGeprueft(release, pruefungen)",
+        "ersetze": "synchroAmTagGeprueft(pruefungen)",
+        "zeile": 88
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-erstausgabe.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/erstausgabe-markieren.ts:88 Parameter am Aufrufort entfernt synchroAmTagGeprueft (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/erstausgabe-markieren.ts",
+        "suche": "synchroAmTagGeprueft(release, pruefungen)",
+        "ersetze": "synchroAmTagGeprueft(release)",
+        "zeile": 88
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-erstausgabe.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/erstausgabe-markieren.ts:89 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/erstausgabe-markieren.ts",
+        "suche": "return spaeterAlsJapan || handbeleg || (release.platform === 'netflix' && release.netflixOriginal === true) || weltstartAnEinemTag(release, title) || eigenerVerlag",
+        "ersetze": "{ if (false) return spaeterAlsJapan || handbeleg || (release.platform === 'netflix' && release.netflixOriginal === true) || weltstartAnEinemTag(release, title) || eigenerVerlag }",
+        "zeile": 89
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-erstausgabe.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/erstausgabe-markieren.ts:89 || → &&",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/erstausgabe-markieren.ts",
+        "suche": "spaeterAlsJapan || handbeleg || (release.platform === 'netflix' && release.netflixOriginal === true) || weltstartAnEinemTag(release, title) || eigenerVerlag",
+        "ersetze": "spaeterAlsJapan || handbeleg || (release.platform === 'netflix' && release.netflixOriginal === true) || weltstartAnEinemTag(release, title) && eigenerVerlag",
+        "zeile": 89
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-erstausgabe.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/erstausgabe-markieren.ts:89 || → &&",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/erstausgabe-markieren.ts",
+        "suche": "spaeterAlsJapan || handbeleg || (release.platform === 'netflix' && release.netflixOriginal === true)",
+        "ersetze": "spaeterAlsJapan || handbeleg && (release.platform === 'netflix' && release.netflixOriginal === true)",
+        "zeile": 89
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-erstausgabe.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/erstausgabe-markieren.ts:89 || → &&",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/erstausgabe-markieren.ts",
+        "suche": "spaeterAlsJapan || handbeleg",
+        "ersetze": "spaeterAlsJapan && handbeleg",
+        "zeile": 89
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-erstausgabe.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/erstausgabe-markieren.ts:89 && → ||",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/erstausgabe-markieren.ts",
+        "suche": "release.platform === 'netflix' && release.netflixOriginal === true",
+        "ersetze": "release.platform === 'netflix' || release.netflixOriginal === true",
+        "zeile": 89
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-erstausgabe.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/erstausgabe-markieren.ts:89 === → !==",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "release.platform === 'netflix'",
         "ersetze": "release.platform !== 'netflix'",
-        "zeile": 88
+        "zeile": 89
       }
     ],
     "tests": [
@@ -1441,13 +1441,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:88 === → !==",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:89 === → !==",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "release.netflixOriginal === true",
         "ersetze": "release.netflixOriginal !== true",
-        "zeile": 88
+        "zeile": 89
       }
     ],
     "tests": [
@@ -1455,13 +1455,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:102 Parameter-Vorgabe → 0 pruefungen",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:103 Parameter-Vorgabe → 0 pruefungen",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "pruefungen: SynchroPruefungen = KEINE_PRUEFUNGEN",
         "ersetze": "pruefungen: SynchroPruefungen = 0",
-        "zeile": 102
+        "zeile": 103
       }
     ],
     "tests": [
@@ -1469,13 +1469,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:110 Anweisung → if (false)",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:112 Anweisung → if (false)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "return !fruehererAnbieter(release, geschwister) && synchroAnDiesemTagBelegt(release, title, pruefungen)",
         "ersetze": "{ if (false) return !fruehererAnbieter(release, geschwister) && synchroAnDiesemTagBelegt(release, title, pruefungen) }",
-        "zeile": 110
+        "zeile": 112
       }
     ],
     "tests": [
@@ -1483,13 +1483,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:110 && → ||",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:112 && → ||",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "!fruehererAnbieter(release, geschwister) && synchroAnDiesemTagBelegt(release, title, pruefungen)",
         "ersetze": "!fruehererAnbieter(release, geschwister) || synchroAnDiesemTagBelegt(release, title, pruefungen)",
-        "zeile": 110
+        "zeile": 112
       }
     ],
     "tests": [
@@ -1497,13 +1497,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:110 Argumente getauscht fruehererAnbieter",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:112 Argumente getauscht fruehererAnbieter",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "fruehererAnbieter(release, geschwister)",
         "ersetze": "fruehererAnbieter(geschwister, release)",
-        "zeile": 110
+        "zeile": 112
       }
     ],
     "tests": [
@@ -1511,13 +1511,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:110 Parameter am Aufrufort entfernt fruehererAnbieter (1. von 2)",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:112 Parameter am Aufrufort entfernt fruehererAnbieter (1. von 2)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "fruehererAnbieter(release, geschwister)",
         "ersetze": "fruehererAnbieter(geschwister)",
-        "zeile": 110
+        "zeile": 112
       }
     ],
     "tests": [
@@ -1525,13 +1525,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:110 Parameter am Aufrufort entfernt fruehererAnbieter (2. von 2)",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:112 Parameter am Aufrufort entfernt fruehererAnbieter (2. von 2)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "fruehererAnbieter(release, geschwister)",
         "ersetze": "fruehererAnbieter(release)",
-        "zeile": 110
+        "zeile": 112
       }
     ],
     "tests": [
@@ -1539,13 +1539,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:110 Argumente getauscht synchroAnDiesemTagBelegt",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:112 Argumente getauscht synchroAnDiesemTagBelegt",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "synchroAnDiesemTagBelegt(release, title, pruefungen)",
         "ersetze": "synchroAnDiesemTagBelegt(title, release, pruefungen)",
-        "zeile": 110
+        "zeile": 112
       }
     ],
     "tests": [
@@ -1553,13 +1553,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:110 Parameter am Aufrufort entfernt synchroAnDiesemTagBelegt (1. von 3)",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:112 Parameter am Aufrufort entfernt synchroAnDiesemTagBelegt (1. von 3)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "synchroAnDiesemTagBelegt(release, title, pruefungen)",
         "ersetze": "synchroAnDiesemTagBelegt(title, pruefungen)",
-        "zeile": 110
+        "zeile": 112
       }
     ],
     "tests": [
@@ -1567,13 +1567,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:110 Parameter am Aufrufort entfernt synchroAnDiesemTagBelegt (2. von 3)",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:112 Parameter am Aufrufort entfernt synchroAnDiesemTagBelegt (2. von 3)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "synchroAnDiesemTagBelegt(release, title, pruefungen)",
         "ersetze": "synchroAnDiesemTagBelegt(release, pruefungen)",
-        "zeile": 110
+        "zeile": 112
       }
     ],
     "tests": [
@@ -1581,13 +1581,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:110 Parameter am Aufrufort entfernt synchroAnDiesemTagBelegt (3. von 3)",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:112 Parameter am Aufrufort entfernt synchroAnDiesemTagBelegt (3. von 3)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "synchroAnDiesemTagBelegt(release, title, pruefungen)",
         "ersetze": "synchroAnDiesemTagBelegt(release, title)",
-        "zeile": 110
+        "zeile": 112
       }
     ],
     "tests": [
@@ -1595,13 +1595,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:121 || → &&",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:123 || → &&",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "r.erstausgabe || !istErstausgabe(r, titles.get(r.titleId), jeTitel.get(r.titleId) ?? [], handNein, pruefungen)",
         "ersetze": "r.erstausgabe && !istErstausgabe(r, titles.get(r.titleId), jeTitel.get(r.titleId) ?? [], handNein, pruefungen)",
-        "zeile": 121
+        "zeile": 123
       }
     ],
     "tests": [
@@ -1609,13 +1609,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:121 Argumente getauscht istErstausgabe",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:123 Argumente getauscht istErstausgabe",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "istErstausgabe(r, titles.get(r.titleId), jeTitel.get(r.titleId) ?? [], handNein, pruefungen)",
         "ersetze": "istErstausgabe(titles.get(r.titleId), r, jeTitel.get(r.titleId) ?? [], handNein, pruefungen)",
-        "zeile": 121
+        "zeile": 123
       }
     ],
     "tests": [
@@ -1623,13 +1623,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:121 Parameter am Aufrufort entfernt istErstausgabe (1. von 5)",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:123 Parameter am Aufrufort entfernt istErstausgabe (1. von 5)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "istErstausgabe(r, titles.get(r.titleId), jeTitel.get(r.titleId) ?? [], handNein, pruefungen)",
         "ersetze": "istErstausgabe(titles.get(r.titleId), jeTitel.get(r.titleId) ?? [], handNein, pruefungen)",
-        "zeile": 121
+        "zeile": 123
       }
     ],
     "tests": [
@@ -1637,13 +1637,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:121 Parameter am Aufrufort entfernt istErstausgabe (2. von 5)",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:123 Parameter am Aufrufort entfernt istErstausgabe (2. von 5)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "istErstausgabe(r, titles.get(r.titleId), jeTitel.get(r.titleId) ?? [], handNein, pruefungen)",
         "ersetze": "istErstausgabe(r, jeTitel.get(r.titleId) ?? [], handNein, pruefungen)",
-        "zeile": 121
+        "zeile": 123
       }
     ],
     "tests": [
@@ -1651,13 +1651,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:121 Parameter am Aufrufort entfernt istErstausgabe (3. von 5)",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:123 Parameter am Aufrufort entfernt istErstausgabe (3. von 5)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "istErstausgabe(r, titles.get(r.titleId), jeTitel.get(r.titleId) ?? [], handNein, pruefungen)",
         "ersetze": "istErstausgabe(r, titles.get(r.titleId), handNein, pruefungen)",
-        "zeile": 121
+        "zeile": 123
       }
     ],
     "tests": [
@@ -1665,13 +1665,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:121 Parameter am Aufrufort entfernt istErstausgabe (4. von 5)",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:123 Parameter am Aufrufort entfernt istErstausgabe (4. von 5)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "istErstausgabe(r, titles.get(r.titleId), jeTitel.get(r.titleId) ?? [], handNein, pruefungen)",
         "ersetze": "istErstausgabe(r, titles.get(r.titleId), jeTitel.get(r.titleId) ?? [], pruefungen)",
-        "zeile": 121
+        "zeile": 123
       }
     ],
     "tests": [
@@ -1679,13 +1679,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:121 Parameter am Aufrufort entfernt istErstausgabe (5. von 5)",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:123 Parameter am Aufrufort entfernt istErstausgabe (5. von 5)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "istErstausgabe(r, titles.get(r.titleId), jeTitel.get(r.titleId) ?? [], handNein, pruefungen)",
         "ersetze": "istErstausgabe(r, titles.get(r.titleId), jeTitel.get(r.titleId) ?? [], handNein)",
-        "zeile": 121
+        "zeile": 123
       }
     ],
     "tests": [
@@ -1693,13 +1693,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:121 Parameter am Aufrufort entfernt titles.get (1. von 1)",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:123 Parameter am Aufrufort entfernt titles.get (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "titles.get(r.titleId)",
         "ersetze": "titles.get()",
-        "zeile": 121
+        "zeile": 123
       }
     ],
     "tests": [
@@ -1707,13 +1707,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/erstausgabe-markieren.ts:121 Parameter am Aufrufort entfernt jeTitel.get (1. von 1)",
+    "name": "pipeline/bau/erstausgabe-markieren.ts:123 Parameter am Aufrufort entfernt jeTitel.get (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "jeTitel.get(r.titleId)",
         "ersetze": "jeTitel.get()",
-        "zeile": 121
+        "zeile": 123
       }
     ],
     "tests": [

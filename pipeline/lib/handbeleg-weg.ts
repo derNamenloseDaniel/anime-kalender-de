@@ -1,4 +1,4 @@
-import type { StreamLink, Title } from '../../shared/types.ts'
+import type { PlatformId, StreamLink, Title } from '../../shared/types.ts'
 import { adressKern, loadDubChecks, type DubCheck } from './dub-confirmed.ts'
 
 const schluessel = (titleId: number, platform: string, url: string | undefined) => `${titleId}|${platform}|${adressKern(url)}`
@@ -26,6 +26,18 @@ let ausDerDatei: Set<string> | undefined
 export function istHandbelegterJaWeg(titleId: number, platform: string, url: string): boolean {
   ausDerDatei ??= handbelegteJaWege(loadDubChecks())
   return ausDerDatei.has(schluessel(titleId, platform, url))
+}
+
+const handAngelegt = new WeakMap<Title, Set<PlatformId>>()
+
+/** Merkt am Titel die Plattform, deren Weg erst ein Handbeleg anlegt (`09-2`, `cartoon-belege`). */
+export function merkeHandWeg(titel: Title, platform: PlatformId): void {
+  handAngelegt.set(titel, (handAngelegt.get(titel) ?? new Set()).add(platform))
+}
+
+/** Stünde dieser Weg ohne Handbeleg nicht am Titel? Dann schließt er in `11-2-2` keine anderen Wege aus. */
+export function nurVomHandbeleg(titel: Title, s: StreamLink): boolean {
+  return s.herkunft === 'handbeleg' || (handAngelegt.get(titel)?.has(s.platform) ?? false)
 }
 
 /**

@@ -35,6 +35,14 @@
     - https://de.wikipedia.org/wiki/Ein_Supertrio
     - https://www.anime2you.de/news/230373/ein-supertrio-cats-eye-erscheint-auf-blu-ray/
 
+- id: 129610
+  titleDe: "Sonic X"
+  geprueftAm: "2026-12-26"
+  note: "Dritte Staffel (Folgen 53–78, deutsch ab 06.11.2005) derselben Serie wie 1816: de.wikipedia führt sie als „3. Staffel“ von „Sonic X“ ohne eigenen Titel, TMDB (tv/10926) nennt Staffel 3 ebenfalls „Sonic X“. Der Werktitel trägt keine Staffelnummer, daher gleich wie 1816. „The Metarex Saga“ ist nur der englische Titel."
+  quellen:
+    - https://de.wikipedia.org/wiki/Sonic_X
+    - https://www.themoviedb.org/tv/10926
+
 - id: 101344
   titleDe: "Made in Abyss: Gefährten der Dämmerung"
   geprueftAm: "2026-09-16"
@@ -484,3 +492,10 @@
     - https://de.wikipedia.org/wiki/Attack_on_Titan/Episodenliste
     - https://www.anime2you.de/news/754200/attack-on-titan-finale-deutsch/
     - https://www.anime2you.de/news/1031746/attack-on-titan-final-chapters-auf-prosieben-maxx/
+- id: 101231
+  titleDe: "Flavors of Youth"
+  geprueftAm: "2026-12-25"
+  note: "Ein Film aus drei Kurzfilmen, so führen ihn Netflix (title/80234491, Titelseite nicht abgerufen) und TMDB (nameDe in data/tmdb-titles.json). Der aniSearch-Name nannte nur den dritten Teil (Liebe in Shanghai); die anderen beiden Seiten gehen in diesem Titel auf (data/anisearch-seiten-aufgenommen.yaml)."
+  quellen:
+    - https://www.netflix.com/title/80234491
+    - https://www.themoviedb.org/movie/513347

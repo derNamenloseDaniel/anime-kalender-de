@@ -62,6 +62,7 @@ pipeline/check-handbeleg-notizseite-bestand.ts
 pipeline/check-handbeleg-nummernsprung-bestand.ts
 pipeline/check-handbeleg-staffelzaehlung-bestand.ts
 pipeline/check-handlung-eigen-bestand.ts
+pipeline/check-handlung-offen-bestand.ts
 pipeline/check-handlung-quelle-bestand.ts
 pipeline/check-handlung-satz-bestand.ts
 pipeline/check-herkunftsland-bestand.ts
@@ -149,3 +150,6 @@ pipeline/check-geteilt-vermerk-bestand.ts
 pipeline/check-cr-fremde-serie-bestand.ts
 pipeline/check-cr-zuordnung-bestand.ts
 tools/wiedervorlage-bestand-pruefen.mjs
+pipeline/check-termin-bekannt-bestand.ts
+pipeline/check-panel-gegen-kalender-bestand.ts
+pipeline/check-film-name-bestand.ts

@@ -11,7 +11,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import type { Title } from '../shared/types.ts'
 import { animeFilmIndex } from './lib/animationsfilm-zwilling.ts'
 import type { FilmRoh } from './lib/animationsfilm-roh.ts'
-import { FILM_TEXT_GRUPPEN, filmKennung, filmTextGruppe } from '../shared/film-kennung.ts'
+import { filmKennung } from '../shared/film-kennung.ts'
 import { synchroBelegt } from '../shared/titles.ts'
 import { seitenTitel } from '../shared/seiten-titel.ts'
 
@@ -84,9 +84,6 @@ pruefe('Ein alter Film wird über den genauen Namen gefunden', termine[0]?.title
 const ohneTermin = (titelDe: string[]): boolean => releasesAus([meldung], [], [], HEUTE, [], [], titelDe.map((titleDe, i) => ({ ...alt, id: alt.id - i, titleDe, titleEn: undefined }))).length === 0
 pruefe('Nur ein Namensanfang trifft keinen alten Film', ohneTermin(['Der Testfilm und die Fortsetzung']))
 pruefe('Zwei gleichnamige alte Filme: kein Termin', ohneTermin(['Der Testfilm', 'Der Testfilm']))
-
-console.log('Beschreibungsdateien:')
-pruefe('Gruppe liegt im Bereich und hängt an der TMDB-Kennung', filmTextGruppe(filmKennung(65)) === 65 % FILM_TEXT_GRUPPEN && filmTextGruppe(filmKennung(FILM_TEXT_GRUPPEN)) === 0)
 
 console.log('Datei fehlt im Bau:')
 pruefe('nur eine bekannte Datei, ohne Tabelle jede', imBau('a.json', { 'a.json': '1' }) && !imBau('b.json', { 'a.json': '1' }) && imBau('b.json', {}))

@@ -280,10 +280,9 @@
   quellen: [anisearch, tmdb, anilist]
   geprueftAm: 2026-11-26
 - id: 12715
-  satz: "Acht Krieger mit einem Geburtsmal in Pfingstrosenform, Nachfahren einer Fürstentochter und eines Hundes, wurden getrennt und bleiben im Schicksal verbunden."
-  quellen: [anisearch, anilist]
-  geprueftAm: 2026-11-26
-  umfang: reihe
+  satz: "Die verstreuten Hundekrieger mit dem Pfingstrosenmal finden nach und nach zusammen und ziehen für das Haus Satomi in die entscheidende Schlacht."
+  quellen: [wikipedia, anisearch, anilist]
+  geprueftAm: 2026-12-26
 - id: 12859
   satz: "Der frühere Marineadmiral Z stiehlt die Dyna-Steine, um die Neue Welt und damit das Piratenzeitalter zu vernichten, und gerät an die Strohhut-Bande."
   quellen: [anisearch, tmdb, anilist]

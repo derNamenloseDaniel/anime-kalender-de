@@ -48,8 +48,17 @@ function teile(block: CrStaffel, titel: Title[]): TitelBlock[] | null {
   })
 }
 
-/** Teilt die Blöcke auf die Titel auf — `null`, wenn eine Summe nicht aufgeht oder kein Block mehrere Titel trägt. */
+/**
+ * Teilt die Blöcke auf die Titel auf — `null`, wenn eine Summe nicht aufgeht oder kein Block mehrere Titel trägt. Geht es mit allen Titeln nicht auf,
+ * zählen nur die TV-Staffeln: Space Dandys Picture Drama (3 Folgen) hing an derselben Kennung wie die 26 Folgen der beiden Staffeln und ließ
+ * die Summe 29 gegen 26 scheitern (26.12.2026). Nur die Specials wegzulassen wäre geraten: Persona 5 verteilte so die zwei Folgen der beiden
+ * Specials auf zwei OVAs. Die Laufzeit taugt nicht als Merkmal, zu diesem Zeitpunkt im Bau trägt das Picture Drama noch die der Serie.
+ */
 export function teileSammelbloecke(bloecke: CrStaffel[], titel: Title[]): TitelBlock[] | null {
+  return teileRestlos(bloecke, titel) ?? teileRestlos(bloecke, titel.filter((t) => t.format === 'TV'))
+}
+
+function teileRestlos(bloecke: CrStaffel[], titel: Title[]): TitelBlock[] | null {
   if (titel.length <= bloecke.length) return null
   const rest = [...titel].sort((a, b) => (a.jpEnd ?? '').localeCompare(b.jpEnd ?? '') || a.id - b.id)
   const raus: TitelBlock[] = []

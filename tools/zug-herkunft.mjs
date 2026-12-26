@@ -3,15 +3,19 @@
  * Schieben jeden Commit der ersten Elternlinie zwischen origin/main und dem Fahrt-Kopf. Angenommen wird nur:
  *   pr      Commit, den GitHub als Merge eines PR mit Basis `zug` führt (merge_commit_sha), Kette grün, jüngstes Prüfer-Urteil auf dem Kopf ok;
  *           vor dem Revert geprüft, denn ein gesquashter PR trägt die Revert-Zeilen innerer Commits in seinem Text
- *   main    Merge von main (zweiter Elternteil in origin/main) mit genau dem Baum, den `git merge-tree` dafür baut (Nachzug, Fahrt-Merge, Marke)
+ *   main    Merge von main (zweiter Elternteil in origin/main) mit genau dem Baum, den `git merge-tree` dafür baut (Nachzug, Fahrt-Merge, Marke); bei einem
+ *           Konflikt mit genau dem Ergebnis, das die Fahrt selbst errechnet (planeLoesung in tools/zug-bau-dateien.mjs), und sonst keiner Abweichung
  *   revert  Revert eines schon angenommenen Commits dieser Linie mit genau dem Baum, den `git revert` baut (Rücknahme nach roter Fahrt)
  * Alles andere ist fremd (Halt). Ein Abruffehler ist keine Auskunft: unlesbar, keine Fahrt, kein Halt.
  * Ist „Kette offen“ der einzige Grund gegen einen PR-Commit (Merge-Lauf noch nicht fertig, Anlass 10.12.2026: PR 6443), wartet die Fahrt:
  * wie unlesbar keine Fahrt, kein Halt; ein fremder Commit weiter oben in der Linie hält trotzdem.
+ * Checks, die erst nach dem Merge begannen (Nebenläufe am gemergten Kopf, Anlass 26.12.2026: PR 8227), zählen nicht (checksBeimMerge).
  */
 import { kopfZeitVon } from './liegegut.mjs'
+import { nenne, planeLoesung } from './zug-bau-dateien.mjs'
 import { ZUG } from './zug-aktiv.mjs'
-import { sperrGruende } from './zug.mjs'
+import { KETTE_NAME, sperrGruende } from './zug.mjs'
+import { konfliktStufen } from './zug-zusammenfuehren.mjs'
 
 const PR_FELDER = 'number,isDraft,headRefOid,statusCheckRollup,comments'
 const KETTE_OFFEN = 'Kette offen' // Text aus sperrGruende (tools/zug.mjs); als einziger Grund: Lauf noch nicht fertig, nicht fremd
@@ -43,11 +47,46 @@ function istVorfahr(git, a, b) {
 /** Zweiter Elternteil in origin/main: ein Merge von main in die Linie. */
 export const istMainMerge = (git, c) => c.eltern.length === 2 && istVorfahr(git, c.eltern[1], 'origin/main')
 
+/** Baum mit Konfliktmarken und Konfliktstufen eines Merges, der nicht sauber ist (Exit 1 von merge-tree); jeder andere Fehler wirft weiter. */
+function konfliktVon(git, eltern) {
+  let ausgabe
+  try {
+    ausgabe = git(['merge-tree', '--write-tree', '-z', '--no-messages', ...eltern])
+  } catch (e) {
+    if (e?.status !== 1) throw e
+    ausgabe = e.stdout
+  }
+  const ende = ausgabe.indexOf('\0')
+  return { baum: ausgabe.slice(0, ende), stufen: konfliktStufen(ausgabe.slice(ende + 1)) }
+}
+
+const geaendert = (git, a, b) => git(['diff-tree', '-r', '-z', '--no-renames', '--name-only', a, b]).split('\0').filter(Boolean)
+
+/**
+ * Merge von main mit Konflikt: Trägt er genau die Lösung, die die Fahrt errechnet (planeLoesung)? '' = ja, sonst der Grund. Außerhalb der gelösten Dateien
+ * gilt der Baum von merge-tree, „main gewinnt“ heißt gleich main, Zusammengeführtes heißt gleicher Text.
+ */
+function loesungFalsch(git, c) {
+  const [, main] = c.eltern
+  const { baum, stufen } = konfliktVon(git, c.eltern)
+  const plan = planeLoesung(git, [...stufen.keys()], stufen, main)
+  if (stufen.size === 0 || plan.offen.length > 0) return `kein sauberer Merge: Konflikt in ${nenne(plan.offen) || 'keiner erkennbaren Datei'}`
+  const geloest = new Set([...plan.vonMain, ...plan.zusammen.map((z) => z.datei)])
+  const vonMain = new Set(plan.vonMain)
+  const falsch = [
+    ...geaendert(git, baum, c.baum).filter((d) => !geloest.has(d)),
+    ...geaendert(git, main, c.baum).filter((d) => vonMain.has(d)),
+    ...plan.zusammen.filter((z) => git(['show', `${c.baum}:${z.datei}`]) !== z.text).map((z) => z.datei),
+  ]
+  return falsch.length > 0 ? `Konflikt anders gelöst als die Fahrt: ${nenne(falsch)}` : ''
+}
+
 /** Merge von main? null = kein Merge von main, sonst { art: 'main' } oder { grund }. */
 function alsMainMerge(git, c) {
   if (!istMainMerge(git, c)) return null
   const soll = mergeBaum(git, c.eltern)
-  return soll === c.baum ? { art: 'main' } : { grund: `Merge von main mit anderem Baum als git merge-tree (${soll.startsWith('kein') ? soll : kurz(soll)})` }
+  const grund = soll.startsWith('kein') ? loesungFalsch(git, c) : soll === c.baum ? '' : kurz(soll)
+  return grund === '' ? { art: 'main' } : { grund: `Merge von main mit anderem Baum als git merge-tree (${grund})` }
 }
 
 /** Revert? null = kein Revert, sonst { art: 'revert' } oder { grund }. */
@@ -65,12 +104,23 @@ export function zugPrVonCommit(gh, sha) {
   return prs.find((p) => p.merge_commit_sha === sha && p.base?.ref === ZUG && p.merged_at)
 }
 
+/**
+ * Checks, die vor dem Merge (oder in derselben Sekunde) begannen; ihr Ergebnis zählt, auch wenn es später kam. Alle zählen, wenn die Merge-Zeit
+ * unlesbar ist oder die Kette selbst darunter fehlt: Ein erneuter Lauf ersetzt ihren alten Eintrag, ihr Stand beim Merge ist dann nicht zu sehen.
+ */
+function checksBeimMerge(rollup, gemergtAm) {
+  const merge = Date.parse(gemergtAm)
+  const vorher = rollup.filter((c) => !(Date.parse(c.startedAt) > merge))
+  return vorher.some((c) => c.name === KETTE_NAME) ? vorher : rollup
+}
+
 /** Gemergter Unter-PR? { art: 'pr', nr } oder { grund }. Abruffehler werfen (unlesbar). */
 function alsZugPr(gh, c, jetzt) {
   const pr = zugPrVonCommit(gh, c.sha)
   if (!pr) return { grund: 'kein gemergter PR mit Basis zug' }
   const daten = JSON.parse(gh(['pr', 'view', String(pr.number), '--json', PR_FELDER]))
-  const gruende = sperrGruende({ ...daten, kopfZeit: kopfZeitVon(gh, daten, new Map()) })
+  const statusCheckRollup = checksBeimMerge(daten.statusCheckRollup ?? [], pr.merged_at)
+  const gruende = sperrGruende({ ...daten, statusCheckRollup, kopfZeit: kopfZeitVon(gh, daten, new Map()) })
   if (gruende.length === 0) return { art: 'pr', nr: pr.number }
   const grund = `PR #${pr.number}: ${gruende.join(', ')}`
   const frisch = jetzt - Date.parse(pr.merged_at) < WARTE_FRIST_MS

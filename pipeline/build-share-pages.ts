@@ -20,10 +20,13 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { SYNOPSIS_GROUPS, anbieterName, type Release, type Title } from '../shared/types.ts'
+import { SYNOPSEN_DATEIEN } from '../shared/synopsis-gruppe.ts'
+import { anbieterName, type Release, type Title } from '../shared/types.ts'
 import { todayIso } from '../shared/time.ts'
 import { ROOT, log, readJson } from './lib/util.ts'
 import { hauptRelease } from './lib/haupt-release.ts'
+import { alteAdressen, schreibeUmleitungen } from './lib/seiten-umleitungen.ts'
+import type { CartoonEintrag } from './lib/cartoons.ts'
 import { ladeStaffelGrenzen, staffelListen } from './lib/pokemon-staffeln.ts'
 import { ARTIKEL_STIL as STIL, SITE, esc, titelName, titelInhalt, titelKopf } from './lib/titel-seite.ts'
 import { startseiteInhalt, startseiteJsonLd } from './lib/startseite.ts'
@@ -40,10 +43,12 @@ import { ladeVorschauMasse } from './lib/vorschau-masse.ts'
 import { standardKennungFuer } from './lib/og-standard.ts'
 import { startseiteFuerTag } from './lib/og-tag.ts'
 import { seitenQuelle, type SynopsenFuerSeiten } from './lib/handlung-eigen.ts'
+import { handlungsSatz } from './lib/handlung-ausliefern.ts'
 import { ladeAkVon, umleitungen, type AkVon, type KennungsZeile } from './lib/ausgabe-kennung.ts'
 import { body, head } from './lib/termin-seite.ts'
 import { fuerBesucher } from '../shared/nur-deutsch.ts'
 import { schreibeAnsichtSeiten } from './lib/ansicht-seiten.ts'
+import { ladeTitelStartBauer, titelStartElement, titelStartMarke } from './lib/titel-start-seite.ts'
 
 const DIST = resolve(ROOT, 'dist')
 /** Kennung des Standard-Vorschaubilds zum gebauten Bestand — dieselbe Rechnung wie `build-og.ts`, damit Bild und `?v=` zusammenpassen. */
@@ -71,9 +76,7 @@ function main(): void {
   // Hier werden alle gebraucht — die Seiten entstehen einmal im Build, nicht im
   // Browser, für ihn zählt die Aufteilung nicht.
   const synopses: SynopsenFuerSeiten = {}
-  for (let gruppe = 0; gruppe < SYNOPSIS_GROUPS; gruppe++) {
-    Object.assign(synopses, readJson<SynopsenFuerSeiten>(`public/data/synopses/${gruppe}.json`, {}))
-  }
+  for (const datei of SYNOPSEN_DATEIEN) Object.assign(synopses, readJson<SynopsenFuerSeiten>(`public/data/synopses/${datei}.json`, {}))
   const today = todayIso()
   /* Die Adresse eines Titels ist `/t/<ak>/` — unsere Kennung, ohne Namen (Stufe 1 der eigenen Kennungen). */
   const { akVon, zeilen: kennungsZeilen } = ladeAkVon(resolve(ROOT, 'data/kennungen.json'))
@@ -83,8 +86,6 @@ function main(): void {
     return cartoonSlug ?? String(akVon(id))
   }
 
-  // Nur der deutsche Text kommt auf die Seite. Ein englischer Absatz auf einer
-  // durchweg deutschen Seite hilft weder dem Leser noch der Suche.
   const ROOT_TAG = '<div id="root"></div>'
   if (!before.includes(ROOT_TAG) && !after.includes(ROOT_TAG)) {
     console.error('build-share-pages: <div id="root"></div> nicht gefunden — dist/ ist schon verarbeitet (oder die Vorlage geändert): erst `vite build` neu')
@@ -165,32 +166,49 @@ function schreibeAlleTitelSeiten(akVon: AkVon, kennungsZeilen: KennungsZeile[], 
   }
   schreibeTitelSeiten([...mitAk, ...cartoonSeiten], rahmen, umfeld)
 
-  /* Mails und Kalender-Einträge nennen `/t/<Kennung>/`: Bei Cartoons mit Termin (negative Kennung) führt das zur Seite mit Namen. */
-  const cartoonUmleitungen = cartoonSeiten.filter(({ t }) => rahmen.jeTitel.has(t.id)).map(({ t, adresse }): [number, string] => [t.id, adresse])
-  schreibeUmleitungen([...umleitungen(kennungsZeilen), ...cartoonUmleitungen])
+  leiteAlteAdressenUm(akVon, kennungsZeilen, rahmen, cartoonSeiten, new Set([...mitAk, ...cartoonSeiten].map((s) => s.adresse)))
   log(`${titelListe.length} Titel-Seiten und ${cartoons.length} Cartoon-Seiten, Übersicht und Startseite geschrieben`)
   const buchstaben = schreibeVerzeichnis(DIST, rahmen, angeboten.map(({ t, adresse }) => ({ name: titelName(t), adresse, belegt: synchroBelegt(t) })))
   writeSitemap(angeboten.map(({ t, adresse }) => ({ slug: adresse, lastmod: titelAenderung(t, rahmen.jeTitel.get(t.id) ?? [], rahmen.today) })), verzeichnisAdressen(buchstaben))
   return buchstaben
 }
 
+/**
+ * Mails und Kalender-Einträge nennen `/t/<Kennung>/` (bei Cartoons mit Termin führt das zur Seite mit Namen); zusammengeführte
+ * Kennungen und Cartoons, die jetzt als Anime stehen, leiten zum Nachfolger (`lib/seiten-umleitungen.ts`).
+ */
+function leiteAlteAdressenUm(akVon: AkVon, kennungsZeilen: KennungsZeile[], rahmen: SeitenRahmen, cartoonSeiten: { t: Title; adresse: string }[], seiten: Set<string>): void {
+  const zahl = schreibeUmleitungen(DIST, alteAdressen({
+    zusammengefuehrt: umleitungen(kennungsZeilen),
+    cartoonsMitTermin: cartoonSeiten.filter(({ t }) => rahmen.jeTitel.has(t.id)).map(({ t, adresse }): [number, string] => [t.id, adresse]),
+    cartoonUmzug: readJson<[number, number][]>('data/cartoon-umzug.json', []),
+    cartoons: readJson<Record<string, CartoonEintrag>>('data/cartoons.json', {}),
+    fruehere: readJson<[number, string][]>('data/cartoon-alte-adressen.json', []),
+    akVon,
+  }), seiten)
+  log(`Weiterleitungen: ${zahl.seite} zur Titelseite, ${zahl.panel} zum Panel`)
+}
+
 /** Eine Seite je Titel: Hat er Termine, trägt sie den nächsten (sonst den letzten) samt der übrigen; sonst die schlichte Titelseite. */
-function schreibeTitelSeiten(mitAk: { t: Title; ak: number; adresse: string }[], r: SeitenRahmen, umfeldRahmen: UmfeldRahmen): void {
+export function schreibeTitelSeiten(mitAk: { t: Title; ak: number; adresse: string }[], r: SeitenRahmen, umfeldRahmen: UmfeldRahmen): void {
   const grenzen = staffelListen(ladeStaffelGrenzen())
+  const startdaten = ladeTitelStartBauer()
   for (const { t, ak, adresse } of mitAk) {
     const dir = resolve(DIST, teilenPfad(adresse))
     mkdirSync(dir, { recursive: true })
     const eigene = r.jeTitel.get(t.id) ?? []
     const haupt = hauptRelease(eigene, r.today)
-    /* Cartoons tragen ihre Beschreibung am Titel, nicht in `synopses/`. */
-    const text = r.synopses[String(t.id)]?.de ?? (t.westlich ? t.synopsis : undefined)
+    /* Nur unser Satz: kein Text einer Quelle, keiner eines anderen Teils (26.12.2026). */
+    const text = handlungsSatz(r.synopses[String(t.id)])
     const synopsis = text ? { text, quelle: seitenQuelle(r.synopses[String(t.id)]) } : undefined
     const umfeld = umfeldFuer(t, `${SITE}${teilenPfad(adresse)}`, umfeldRahmen)
     const kopf = haupt ? head(haupt, t, r.today, ak, adresse, umfeld, eigene.length > 1, grenzen.get(t.id)) : titelKopf({ ...t, id: ak, slug: adresse }, umfeld, r.standardKennung, false, r.masse)
     const inhalt = haupt
       ? body(haupt, t, synopsis, r.today, eigene.filter((g) => g.slug !== haupt.slug), ak, adresse, umfeld, grenzen.get(t.id))
       : titelInhalt({ ...t, id: ak, slug: adresse }, synopsis, eigene, umfeld)
-    writeFileSync(resolve(dir, 'index.html'), (r.before + kopf + r.after).replace(r.rootTag, `<div id="root">${inhalt}</div>`), 'utf8')
+    const start = startdaten(ak)
+    /* Ersatz als Funktion: `$` in Texten und Daten ist kein Platzhalter. */
+    writeFileSync(resolve(dir, 'index.html'), (r.before + kopf + titelStartMarke(start) + r.after).replace(r.rootTag, () => `<div id="root">${inhalt}</div>${titelStartElement(start)}`), 'utf8')
   }
 }
 
@@ -203,23 +221,6 @@ function schreibeTitelSeiten(mitAk: { t: Title; ak: number; adresse: string }[],
   Vorschaubild: TMDB-Banner in w780, sonst das Standardbild (`lib/titel-vorschau.ts`) —
   eigene Bilder für 2.774 Titel wären rund 170 MB im Repo.
 */
-/**
- * Die alte Adresse einer zusammengeführten Kennung (`/t/<alt>/`, in Mails und Verlinkungen verschickt) leitet auf die neue weiter —
- * ohne Eintrag im Index (`noindex`) und ohne Sitemap.
- */
-function schreibeUmleitungen(paare: [number, string | number][]): void {
-  for (const [alt, neu] of paare) {
-    const ziel = `${SITE}${teilenPfad(neu)}`
-    const dir = resolve(DIST, teilenPfad(alt))
-    mkdirSync(dir, { recursive: true })
-    writeFileSync(
-      resolve(dir, 'index.html'),
-      `<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Weiterleitung</title><meta name="robots" content="noindex"><link rel="canonical" href="${ziel}"><meta http-equiv="refresh" content="0; url=${ziel}"><script>location.replace(${JSON.stringify(ziel)}+location.hash)</script></head><body><a href="${ziel}">Weiter zum Titel</a></body></html>`,
-      'utf8',
-    )
-  }
-}
-
 function terminZeile(release: Release, titel: Title | undefined, adresse: string): string {
   const name = esc(release.name || titel?.titleDe || titel?.titleEn || release.slug)
   const datum = release.schedule.firstEpisodeDate.split('-').reverse().join('.')

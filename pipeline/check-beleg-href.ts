@@ -27,7 +27,7 @@ const ERLAUBT: Record<string, Record<string, string>> = {
   'web/src/components/detail/termin-offen-karte.tsx': { url: 'Anbieter-Adresse des Titels (Weg in streams), keine Beleg-Quelle', quelle: 'Artikel der Ankündigung aus data/ankuendigungen.yaml (https-Seite)' },
   'web/src/components/detail/antwort-offen-quelle.tsx': { url: 'erste Quelle der Ankündigung aus data/ankuendigungen.yaml (https-Seite, vom Lader geprüft)', 'a.erwartet.beleg': 'Weg der Vorstaffel beim selben Anbieter (nur https, `leiteErwartetAb`)' },
   'web/src/components/detail/flaggen.tsx': { 'verweis.ziel': 'Anbieterseite (Stream, Shop), aus den Wegen des Titels' },
-  'web/src/components/detail/handlung-quelle.tsx': { 'q.url': 'Handlungsquelle (aniSearch, ANN, TMDB-Seite)', 'plot.quelle.url': 'aniSearch-/ANN-Handlungsseite', lizenzSeite: 'feste Lizenzseite' },
+  'web/src/components/detail/handlung-quelle.tsx': { 'q.url': 'Handlungsquelle (aniSearch, ANN, TMDB-Seite)', lizenzSeite: 'feste Lizenzseite' },
   'web/src/components/empfehlung/Leinwand.tsx': { 'belegLink(s)': 'Anbieterseite des Wegs (Seite, sonst Adresse), nie eine API-Adresse' },
   'web/src/components/detail/kino.tsx': { suche: 'Kino-Suchseite, selbst gebaut', kinoheld: 'Kinoheld-Seite, selbst gebaut' },
   'web/src/components/detail/merken.tsx': { 'googleCalendarUrl(ev, {}, wochenserie(kuenftige))': 'selbst gebaute Kalenderadresse' },

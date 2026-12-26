@@ -1,0 +1,13 @@
+[
+{"name":"Kontrolle (unmutiert)","aenderungen":[],"tests":["node --require ./extension/test-kontext.cjs extension/amazon-meldung-koerper.test.cjs","node extension/prime-fassungen.test.cjs"]},
+{"name":"amazon: alte Fehlerzeile, freewithads zählt als Kanal","aenderungen":[{"datei":"extension/amazon.js","zeile":1586,"suche":"    const gefunden = abos().filter((a) => !/^freewithads$/i.test(a))","ersetze":"    const gefunden = abos()"}],"tests":["node --require ./extension/test-kontext.cjs extension/amazon-meldung-koerper.test.cjs"]},
+{"name":"amazon: Muster ohne Anfangsanker","aenderungen":[{"datei":"extension/amazon.js","zeile":1586,"suche":"/^freewithads$/i","ersetze":"/freewithads$/i"}],"tests":["node --require ./extension/test-kontext.cjs extension/amazon-meldung-koerper.test.cjs"]},
+{"name":"amazon: Muster ohne Endanker","aenderungen":[{"datei":"extension/amazon.js","zeile":1586,"suche":"/^freewithads$/i","ersetze":"/^freewithads/i"}],"tests":["node --require ./extension/test-kontext.cjs extension/amazon-meldung-koerper.test.cjs"]},
+{"name":"amazon: Muster ohne Groß-/Kleinschreibung","aenderungen":[{"datei":"extension/amazon.js","zeile":1586,"suche":"/^freewithads$/i","ersetze":"/^freewithads$/"}],"tests":["node --require ./extension/test-kontext.cjs extension/amazon-meldung-koerper.test.cjs"]},
+{"name":"amazon: Filter verneint","aenderungen":[{"datei":"extension/amazon.js","zeile":1586,"suche":"=> !/^freewithads$/i.test(a)","ersetze":"=> /^freewithads$/i.test(a)"}],"tests":["node --require ./extension/test-kontext.cjs extension/amazon-meldung-koerper.test.cjs"]},
+{"name":"fassungen: alte Fehlerzeile, freewithads zählt als Kanal","aenderungen":[{"datei":"extension/prime-fassungen.js","zeile":68,"suche":".filter((a) => !/^freewithads$/i.test(a))","ersetze":""}],"tests":["node extension/prime-fassungen.test.cjs"]},
+{"name":"fassungen: Muster ohne Anfangsanker","aenderungen":[{"datei":"extension/prime-fassungen.js","zeile":68,"suche":"/^freewithads$/i","ersetze":"/freewithads$/i"}],"tests":["node extension/prime-fassungen.test.cjs"]},
+{"name":"fassungen: Muster ohne Endanker","aenderungen":[{"datei":"extension/prime-fassungen.js","zeile":68,"suche":"/^freewithads$/i","ersetze":"/^freewithads/i"}],"tests":["node extension/prime-fassungen.test.cjs"]},
+{"name":"fassungen: Muster ohne Groß-/Kleinschreibung","aenderungen":[{"datei":"extension/prime-fassungen.js","zeile":68,"suche":"/^freewithads$/i","ersetze":"/^freewithads$/"}],"tests":["node extension/prime-fassungen.test.cjs"]},
+{"name":"fassungen: Filter verneint","aenderungen":[{"datei":"extension/prime-fassungen.js","zeile":68,"suche":"=> !/^freewithads$/i.test(a)","ersetze":"=> /^freewithads$/i.test(a)"}],"tests":["node extension/prime-fassungen.test.cjs"]}
+]

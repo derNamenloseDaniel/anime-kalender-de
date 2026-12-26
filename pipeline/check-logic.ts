@@ -23,6 +23,7 @@ import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'n
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { gzipSync } from 'node:zlib'
+import { amazonKanalName } from './lib/amazon-kanal-name.ts'
 import { englischAusSynonymen, titelAus } from './lib/anisearch-titel.ts'
 import { titelFaellig } from './lib/anisearch-faellig.ts'
 import { bauQuelltext, panelQuelltext, workerQuelltext } from './lib/quelltext.ts'
@@ -128,7 +129,6 @@ import { crFolgentitel, mitCrTiteln, titelJeKennung } from './bau/folgentitel-cr
 import { tmdbFolgentitel } from './bau/folgentitel-tmdb.ts'
 import { darfTrefferErben, gesperrteSerienTreffer, type TrefferAngabe } from './lib/treffer-erben.ts'
 import { suchbegriffeJeAdresse } from './lib/beleg-suche.ts'
-import { plotVon } from '../web/src/components/detail/plot.ts'
 import { newsRss } from './lib/news-rss.ts'
 import {
   type Fundstelle,
@@ -4316,7 +4316,7 @@ console.log('\nPrime: ein Handbeleg gilt seiner Adresse:')
     bau.includes('toteCrAdressen.has(adressKern(url))'),
     'Adressen im alten Format tragen keine Serienkennung — der Kennungs-Riegel greift bei ihnen nicht',
   )
-  /* „unklar“ überschreibt keinen Befund und die Sperr-Schwelle bei Amazon: check-links-sperre-laufzeit.ts. */
+  /* „unklar“ überschreibt keinen Befund: check-netflix-zweites-404.ts. */
   {
     /* ICS-Zeilen: höchstens 75 Oktette, Entfalten ergibt den Text (17.09.2026). */
     const probe = 'DESCRIPTION:Plattform: TOGGO plus\\nRelease-Art: Wöchentlich (Simuldub)\\nDetails – Größe 😀 '.repeat(4)
@@ -4344,7 +4344,9 @@ console.log('\nPrime: ein Handbeleg gilt seiner Adresse:')
   )
   pruefe(
     'ein Kanal mit Amazon-Adresse heißt „Amazon Prime (Kanal)"',
-    bau.includes('w.name = `Amazon Prime (${kanal})`'),
+    bau.includes('w.name = amazonKanalName(w.name)') &&
+      amazonKanalName('ADN') === 'Amazon Prime (ADN)' &&
+      amazonKanalName('Aniverse Amazon Channel') === 'Amazon Prime (Aniverse)',
     '„ADN" mit Amazon-Adresse bei Super Cube (21.09.2026)',
   )
   pruefe(
@@ -4379,7 +4381,6 @@ console.log('\nPrime: ein Handbeleg gilt seiner Adresse:')
     bau.includes('const verweise = [...neu, ...uebernommeneVerweise(alt.verweise ?? [], neu, titel, grenze)]'),
     'sonst ergänzt jeder zweite Bau die Verweise wieder, die der vorige als belegtes Nein entfernt hat (78 Adressen, 17.09.2026)',
   )
-  /* Die Amazon-Sperre hält die übrigen Anbieter nicht auf (seit 07.09.2026 sonst alle Verweise ungeprüft): check-links-sperre-laufzeit.ts. */
   pruefe(
     'ein Bezugsweg auf dieselbe Adresse wie ein Verweis fliegt raus',
     bau.includes('die auf dieselbe Adresse zeigen wie ein Verweis desselben Titels'),
@@ -8177,7 +8178,7 @@ console.log('\nAusgestrahlt ohne deutschen Beleg:')
   pruefe('ein älterer Fernsehtitel ohne Weg bleibt', !ausgestrahltOhneBeleg(titel(1999, []), '2026-10-26'))
   pruefe('ein älterer Titel mit ungeprüftem Weg bleibt', !ausgestrahltOhneBeleg(titel(2019, [{ platform: 'crunchyroll' }]), '2026-10-26'))
 }
-console.log('\nBeleg: Fundstelle, Banner, Handlung:')
+console.log('\nBeleg: Fundstelle, Banner:')
 {
   /* Daniel, 04.10.2026: „Zur Fundstelle" im Beleg-Dialog; die Suchbegriffe sind die Namen der belegten Titel, der längste zuerst. */
   const titel = { id: 7, titleDe: 'Tokyo Revengers: War of the Three Titans', titleEn: 'Tokyo Revengers: Santen Sensou-hen' } as unknown as Title
@@ -8187,12 +8188,6 @@ console.log('\nBeleg: Fundstelle, Banner, Handlung:')
   const lesung = { am: '2026-10-04', hash: 'h', bild: 'k.webp', markierung: [0.1, 0.2, 0.8, 0.3] as [number, number, number, number] }
   const mit = mitArtikeldaten([{ url: 'https://a.example/x', name: 'a' } as never], { 'https://a.example/x': { zuletzt: '2026-10-04', lesungen: [lesung] } })
   pruefe('die Fundstelle wandert mit dem Bild an die Quelle', JSON.stringify((mit[0] as { markierung?: number[] }).markierung) === '[0.1,0.2,0.8,0.3]')
-  const lang = 'Tokyo Revengers: Takemichi reist in die Vergangenheit und versucht, das Schicksal seiner Freunde zu ändern, bis die Bande Toman zerbricht.'
-  const von = { id: 2, name: 'Staffel 1' } as never
-  const kurz = plotVon({ synopsis: { en: 'Sequel to Tokyo Revengers: Tenjiku-hen.' } as never, anilistId: 7, ersatz: { plot: { de: lang } as never, von } })
-  pruefe('ein Ein-Satz-Platzhalter weicht der Handlung des Vorgängers (Tokyo Revengers S3)', kurz.plot?.text === lang && kurz.plot?.vonTeil !== undefined)
-  const eigen = plotVon({ synopsis: { en: lang } as never, anilistId: 7, ersatz: { plot: { de: 'Anderer Text, auch lang genug, um als Handlung zu gelten, und deshalb nicht der eigene.'.repeat(2) } as never, von } })
-  pruefe('eine eigene, ausreichend lange Handlung bleibt', eigen.plot?.text === lang && eigen.plot?.vonTeil === undefined)
 }
 /* Die Ausgabe in eigenen Kennungen (Stufe 1, 05.10.2026): die Grenze zwischen AniList-Kennung und `ak`. */
 {

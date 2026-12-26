@@ -296,8 +296,8 @@ export function expandEvents(release: Release): ReleaseEvent[] {
   if (istNurUntertitel(release)) return [] // nur deutsche Termine (`shared/nur-deutsch.ts`)
   const termine = markiereOhneSichtung(release, termineAusPlan(release))
   if (release.dateMeaning === 'available-from') for (const e of termine) e[release.erstausgabe ? 'erstausgabe' : 'imAngebot'] = true
-  /* Ein Film, der an einem Tag bei einem Streaming-Anbieter erscheint, ist dort „Neu bei <Anbieter>“ (20.12.2026, MHA „Heroes Rising“ bei Joyn: nur „Joyn“ ohne Fahne). Kino, Disc, TV unberührt. */
-  else if (release.releaseType === 'movie' && !release.erstausgabe && !KEIN_STREAMING_FILM.has(release.platform)) for (const e of termine) e.imAngebot = true
+  /* Ein Film, der an einem Tag bei einem Streaming-Anbieter erscheint, ist dort „Neu bei <Anbieter>“ (20.12.2026, MHA „Heroes Rising“ bei Joyn: nur „Joyn“ ohne Fahne), belegt die Erstveröffentlichung, laut Quelle weltweit exklusiv ohne gemessene Synchro keins von beiden. Kino, Disc, TV unberührt. */
+  else if (release.releaseType === 'movie' && (release.erstausgabe || !release.exklusivBeleg) && !KEIN_STREAMING_FILM.has(release.platform)) for (const e of termine) e[release.erstausgabe ? 'erstausgabe' : 'imAngebot'] = true
   if (release.rueckkehr && termine[0] && !KEIN_STREAMING_FILM.has(release.platform)) Object.assign(termine[0], { rueckkehr: true, imAngebot: true })
   if (release.platform !== 'netflix' || !release.netflixOriginal) return termine
   return termine.map((e) => (e.time ? e : { ...e, time: utcZeitInBerlin(e.date, NETFLIX_UHRZEIT_UTC), timeEstimated: true }))
@@ -736,7 +736,7 @@ function schiebeGleichTagFolgen(events: ReleaseEvent[], slug: string, s: NonNull
  * Detail-Panel nur den Beleg („10 von 12 Folgen auf Deutsch, für die übrigen fehlt uns eine
  * Angabe") — Daniel prüfte nach: 12 sind richtig.
  *
- * Ein Wochen-Release in diesem Kalender ist ein deutsches; seine erschienenen Folgen
+ * Ein Wochen-Release ohne `sprache` ist ein deutsches (offen/OmU/erwartet belegt nichts, 26.12.2026); seine erschienenen Folgen
  * (`istErschienen`) gelten deshalb für den Weg desselben Anbieters als deutsch — außer ein Beleg
  * sagt für eine Folge etwas anderes (ein Bereich mit `dub: false` oder ein schon belegter). Nur
  * Wege mit belegten deutschen Bereichen werden ergänzt; ohne Bereiche zählt das Panel die
@@ -766,7 +766,7 @@ export function ergaenzteFolgen(
   const gedeckt = new Set<number>()
   for (const b of bereiche) for (let n = b.from; n <= b.to; n++) gedeckt.add(n)
   const erschienen = releases
-    .filter((r) => r.platform === plattform && r.releaseType === 'weekly')
+    .filter((r) => r.platform === plattform && r.releaseType === 'weekly' && !r.sprache)
     .flatMap((r) => expandEvents(r).map((e) => ({ e, versatz: staffelVersatz(r.schedule, titelFolgen) })))
     .filter(({ e }) => typeof e.episode === 'number' && istErschienen(e, jetzt))
     .map(({ e, versatz }) => (e.episode as number) - versatz)

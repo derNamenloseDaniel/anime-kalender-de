@@ -1,6 +1,6 @@
 /**
  * **Westliche Animationsfilme auf die Seite** (Daniel, 25.12.2026): aus `data/animationsfilme.json` wird `public/data/animationsfilme.json`
- * (Titel ohne Beschreibung), `film-texte/<n>.json` (Beschreibungen, nachgeladen) und je angekündigtem deutschen Kinostart ein Termin.
+ * und je angekündigtem deutschen Kinostart ein Termin. Die Beschreibung legt `cartoon-handlungen.ts` wie bei den Serien in die Synopsen-Gruppen.
  * Die Regel, was als Titel zählt, steht in `lib/animationsfilm.ts`.
  */
 import { hinweisDeutsch, verworfenWeil } from '../lib/animationsfilm.ts'
@@ -10,7 +10,6 @@ import { plattformVon, tonAnbieterNamen } from '../lib/cartoons.ts'
 import { loadDubChecks, type DubCheck } from '../lib/dub-confirmed.ts'
 import { mitHandvorrang } from '../lib/tmdb-von-hand.ts'
 import { log, readJson, slugify, warn, writeJson } from '../lib/util.ts'
-import { filmTextGruppe, FILM_TEXT_GRUPPEN } from '../../shared/film-kennung.ts'
 import { cartoonMitSynchroBeleg } from '../../shared/teilen.ts'
 import { istSuchadresse } from '../../shared/pillen-ziel.ts'
 import { todayIso } from '../../shared/time.ts'
@@ -72,6 +71,7 @@ export function filmTitel(f: FilmRoh, heute: string): Title {
     ...(originalDeutsch(f) ? { originalDeutsch: true as const } : {}),
     tmdbId: f.tmdbId,
     studios: f.studios?.length ? f.studios : undefined,
+    synopsis: f.beschreibungDe,
   }
 }
 
@@ -92,7 +92,7 @@ function jwForm(filme: FilmRoh[]): Record<string, unknown> {
   }]))
 }
 
-/** Die aufgenommenen Filme mit ihren Wegen, ohne Beschreibungen. */
+/** Die aufgenommenen Filme mit ihren Wegen. */
 export function baueFilmTitel(roh: Record<string, FilmRoh>, anime: AnimeFilme, belege: DubCheck[], heute: string): { titel: Title[]; filme: FilmRoh[] } {
   const filme = Object.values(roh).filter((f) => !verworfenWeil(f, anime, heute))
   const titel = filme.map((f) => filmTitel(f, heute))
@@ -135,14 +135,6 @@ export function filmKinoReleases(filme: FilmRoh[]): Release[] {
   })
 }
 
-function schreibeTexte(titel: Title[], filme: FilmRoh[]): void {
-  const gruppen: Record<string, string>[] = Array.from({ length: FILM_TEXT_GRUPPEN }, () => ({}))
-  for (const [i, f] of filme.entries()) {
-    if (f.beschreibungDe) gruppen[filmTextGruppe(titel[i]!.id)]![String(titel[i]!.id)] = f.beschreibungDe
-  }
-  for (const [n, inhalt] of gruppen.entries()) writeJson(`${OUT}/film-texte/${n}.json`, inhalt)
-}
-
 /** Schreibt die Ausgabedateien und gibt die Kinotermine zurück. Ohne Rohdatei bleibt der letzte Stand stehen. */
 export function schreibeAnimationsfilme(anime: Title[]): Release[] {
   const roh = readJson<Record<string, FilmRoh>>(FILM_DATEI, {})
@@ -155,7 +147,6 @@ export function schreibeAnimationsfilme(anime: Title[]): Release[] {
   const { titel, filme } = baueFilmTitel(roh, index, loadDubChecks(), todayIso())
   const releases = filmKinoReleases(filme)
   vergibSeiten(titel, new Set(releases.map((r) => r.titleId)))
-  schreibeTexte(titel, filme)
   writeJson(`${OUT}/${FILME_AUSGABE}`, [...titel].sort((a, b) => (b.jpYear ?? 0) - (a.jpYear ?? 0) || b.id - a.id))
   log(`${titel.length} westliche Animationsfilme geschrieben, ${releases.length} Kinotermine`)
   return releases

@@ -37,6 +37,8 @@ import { ARCHIV_DIR, baueWarteschlange } from './lib/anisearch-warteschlange.ts'
 import { archivLuecken, verbinde, zurueckgestellt, type Auftrag, type WegListe, type Zeile } from './lib/anisearch-archiv-vorrang.ts'
 import { discFaellig, discTitelMitTermin } from './lib/disc-termin-frische.ts'
 import { discNachlese } from './lib/disc-nachlese.ts'
+import { ohneAbrufAndererSeite } from './lib/anisearch-hand.ts'
+import { geltendeSeiten } from './lib/anisearch-verworfen.ts'
 import { todayIso } from '../shared/time.ts'
 import { nachFehlern } from './lib/anisearch-sperre.ts'
 import { decode, extractDescription } from './lib/anisearch-handlung.ts'
@@ -650,28 +652,33 @@ async function arbeiteAb(queue: Auftrag[], cache: Record<string, AnisearchEntry>
 const IST_HAUPTLAUF = process.argv[1]?.replace(/\\/g, '/').endsWith('fetch-anisearch.ts')
 
 async function main(): Promise<void> {
-  const ids = await loadIdMap()
+  const bruecke = geltendeSeiten((await loadIdMap()).anisearch)
   // Die vollständige Liste, nicht `titles-core.json` — die enthält nur Titel
   // mit Termin, und gerade die alten Katalogtitel brauchen den deutschen Text
   // am dringendsten.
   const titles = readJson<Title[]>('public/data/titles.json', [])
   const releases = readJson<Release[]>('public/data/releases.json', [])
   const cache = readJson<Record<string, AnisearchEntry>>('data/anisearch.json', {})
+  /* Ein Eintrag von einer anderen als der geltenden Seite zählt für die Planung als fehlend, sonst bliebe die richtige Seite ungeholt. */
+  const eigene = (): Record<string, AnisearchEntry> => ohneAbrufAndererSeite(cache, new Map(Object.entries(bruecke)))
   const weg = readJson<WegListe>(WEG_DATEI, {})
   const katalog = readJson<Zeile[]>('public/data/ohne-synchro.json', [])
   const mitTermin = new Set(releases.map((r) => r.titleId))
-  const luecken = () => archivLuecken({ haupt: titles, katalog, bruecke: ids.anisearch, mitTermin, hatCache: (id) => Boolean(cache[id]), weg, jetztMs: Date.now() })
+  const luecken = () => {
+    const da = eigene()
+    return archivLuecken({ haupt: titles, katalog, bruecke, mitTermin, hatCache: (id) => Boolean(da[id]), weg, jetztMs: Date.now() })
+  }
   const zaehle = (l: ReturnType<typeof luecken>): string => `Hauptbestand ${l.haupt.length}, Katalog ${l.katalog.length} Kennungen ohne Archivseite`
   const vorher = luecken()
   log(`aniSearch-Lücke vorher: ${zaehle(vorher)}`)
 
   // Vorrang: Archivlücken des Hauptbestands, dann Auffrischung und Neues der ID-Brücke, mit --katalog zuletzt die Lücken des Katalogs.
   const discTitel = discTitelMitTermin(readJson('data/disc-ausgaben.json', {}), todayIso())
-  const bisher = baueWarteschlange({ ids: ids.anisearch, titles, releases, cache, force: FORCE, limit: LIMIT, veraltet, discFaellig: discFaellig(discTitel, todayIso()) })
+  const bisher = baueWarteschlange({ ids: bruecke, titles, releases, cache: eigene(), force: FORCE, limit: LIMIT, veraltet, discFaellig: discFaellig(discTitel, todayIso()) })
   const queue = verbinde(
     vorher.haupt,
-    discNachlese(discTitel, cache, ids.anisearch).auftraege,
-    bisher.map((t) => ({ asId: ids.anisearch[t.id]!, titelIds: [t.id] })),
+    discNachlese(discTitel, eigene(), bruecke).auftraege,
+    bisher.map((t) => ({ asId: bruecke[t.id]!, titelIds: [t.id] })),
     args.includes('--katalog') ? vorher.katalog : [],
   )
     .filter((a) => !zurueckgestellt(weg, a.asId, Date.now()))

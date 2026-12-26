@@ -1,4 +1,5 @@
-import { registriereSpaeteTexte } from './i18n-spaet-ablage.ts'
+import { KEYWORD_DE } from '@shared/mappings-keywords.ts'
+import { registriereSchlagworte, registriereSpaeteTexte } from './i18n-spaet-ablage.ts'
 import { TEXTE_ANTWORT } from './i18n-antwort.ts'
 
 /**
@@ -16,6 +17,7 @@ export const TEXTE_SPAET = {
   'antwort.angebotDatum': 'im Angebot ab {tag} den {datum}.',
   'antwort.deSeitQuelle': 'Deutsche Erstveröffentlichung laut aniSearch — wir haben dazu keinen eigenen Termin gemessen.',
   'antwort.deSeitWikipedia': 'Deutsche Erstausstrahlung laut Episodenliste der Wikipedia.',
+  'antwort.deDatumWikipedia': 'Datum und Sender laut Wikipedia.',
   'app.loadingTitles': '{count} Einträge werden geladen …',
   'news.titel': 'Was sich getan hat',
   'news.leer': 'Noch keine Meldungen.',
@@ -184,11 +186,8 @@ export const TEXTE_SPAET = {
   'detail.werkangaben': 'Zum Werk',
   'detail.keywords': 'Keywords',
   'detail.plot': 'Handlung',
-  'detail.plotMore': 'mehr anzeigen',
-  'detail.plotLess': 'weniger anzeigen',
+  'detail.plotOffen': 'Zu diesem Titel liegt uns noch keine Handlung vor. Sobald es Infos gibt, tragen wir sie nach.',
   'detail.plotQuelle': 'Quelle:',
-  'detail.plotVonTeil': 'Noch nicht erschienen — hier steht die Handlung von „{teil}".',
-  'detail.plotOnlyEnglish': 'Diese Beschreibung gibt es nur auf Englisch.',
   'detail.reiheZurueck': 'Vorherige Teile',
   'detail.reiheWeiter': 'Weitere Teile',
   'detail.otherTitles': '{count} weitere Schreibweisen',
@@ -289,6 +288,10 @@ export const TEXTE_SPAET = {
   'antwort.ankuendigungQuelle': 'Laut {anbieter}, Stand {datum}',
   'antwort.westlichVerfuegbar': 'In Deutschland verfügbar',
   'antwort.westlichJw': 'Deutsche Fassung laut JustWatch',
+  'antwort.westlichPremiere': 'Mit deutscher Synchro erschienen',
+  'antwort.westlichFassung': 'Deutsche Fassung vorhanden',
+  'antwort.deAngenommen': 'Erstausstrahlung {datum} (Deutsch angenommen)',
+  'antwort.deAngenommenSpaetestens': 'Erstausstrahlung spätestens {datum} (Deutsch angenommen)',
   'antwort.westlichJwNeben': 'Für die Serie, nicht je Folge: {anbieter}',
   'antwort.filmJwNeben': 'Bei {anbieter}',
   'antwort.originalDeutsch': 'Deutsches Original',
@@ -346,8 +349,6 @@ export const TEXTE_SPAET = {
   'quellen.note': 'Termine sind je Eintrag belegt und verlinkt. Bei den übrigen Angaben steht, welche Quelle sie im Regelfall liefert — sie werden nicht einzeln nachgewiesen.',
   'detail.plotUnserHinweis': 'Das Wichtigste in Kürze, mit KI aus den besten verfügbaren Quellen zusammengefasst.',
   'detail.plotBasis': 'Nach:',
-  'detail.plotReihe': 'Zur Reihe – gilt für alle Teile.',
-  'detail.plotVonTeilFrueher': 'Zu diesem Teil gibt es keine eigene Handlung — hier steht die von „{teil}".',
   'detail.erstausgabeArt': 'Erstausgabe',
   'detail.erstausgabeSatz': 'Erscheint erstmals in deutscher Sprachausgabe',
   'saison.reiterJetzt': 'Aktuelle',
@@ -792,3 +793,4 @@ export const TEXTE_SPAET = {
 }
 
 registriereSpaeteTexte(TEXTE_SPAET)
+registriereSchlagworte(KEYWORD_DE)

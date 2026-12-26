@@ -40,10 +40,10 @@ console.log('\n11-2-2: JustWatch-Rückfallwege neben dem Disc-Weg')
   }
   pruefe('nur der aniSearch-Disc-Weg: Netflix und Zavvi kommen dazu, der Disc-Weg bleibt (zuletzt)', lauf(titel(900301, { watchLinks: [AS] })).join() === 'Netflix,Zavvi,aniSearch')
   pruefe('Kontrolle: ganz ohne Weg bekommt dasselbe, ohne Disc-Weg', lauf(titel(900302)).join() === 'Netflix,Zavvi')
-  pruefe('„Ausgabe bei aniSearch" (Sprachblock, 11-1 zweite Stufe) bleibt Weg und schließt den Riegel', lauf(titel(900303, { watchLinks: [{ ...AS, name: 'Ausgabe bei aniSearch' }] })).join() === 'Ausgabe bei aniSearch')
-  pruefe('ein anderer Kauflink neben dem Disc-Weg schließt den Riegel', lauf(titel(900304, { watchLinks: [AS, { name: 'Amazon', url: 'https://www.amazon.de/dp/B0X', kind: 'buy' }] })).join() === 'aniSearch,Amazon')
+  pruefe('„Ausgabe bei aniSearch" (Sprachblock, 11-1 zweite Stufe) bleibt Weg: Netflix dahinter, kein Disc-Händler', lauf(titel(900303, { watchLinks: [{ ...AS, name: 'Ausgabe bei aniSearch' }] })).join() === 'Ausgabe bei aniSearch,Netflix')
+  pruefe('ein anderer Kauflink neben dem Disc-Weg: ebenso nur der Stream-Weg dazu', lauf(titel(900304, { watchLinks: [AS, { name: 'Amazon', url: 'https://www.amazon.de/dp/B0X', kind: 'buy' }] })).join() === 'aniSearch,Amazon,Netflix')
   pruefe('ein Stream am Titel schließt den Riegel', lauf(titel(900305, { streams: [{ platform: 'netflix', url: 'https://www.netflix.com/title/1' }], watchLinks: [AS] })).join() === 'aniSearch')
-  pruefe('ein Stream-Weg namens aniSearch ist kein Disc-Weg', lauf(titel(900306, { watchLinks: [{ ...AS, kind: 'stream' }] })).join() === 'aniSearch')
+  pruefe('ein Stream-Weg namens aniSearch ist kein Disc-Weg: kein Disc-Händler daneben', lauf(titel(900306, { watchLinks: [{ ...AS, kind: 'stream' }] })).join() === 'aniSearch,Netflix')
 }
 
 console.log('\njapanStartTag')

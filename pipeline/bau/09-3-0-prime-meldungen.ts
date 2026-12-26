@@ -3,10 +3,12 @@ import { type PlatformId, type Title } from '../../shared/types.ts'
 import { dubKey, adressGleich, type DubCheck } from '../lib/dub-confirmed.ts'
 import { germanizeUrl } from '../../shared/mappings-anbieter.ts'
 import { amazonAdresseRichten, amazonTitelAdresse } from '../lib/amazon-adresse.ts'
-import { kanalAdresseGemerkt, kanalWissen } from '../lib/kanal-wissen.ts'
+import { kanalAdresseGemerkt, kanalSeiteOhneAussage, kanalWissen } from '../lib/kanal-wissen.ts'
 import { rohDeutsch } from '../lib/kanal-titel.ts'
 import { istSchwaechereSchwester } from '../lib/staerkste-seite.ts'
-import { log } from '../lib/util.ts'
+import { baueSeitenUrteil } from '../lib/prime-gelesene-seite.ts'
+import type { GtiBelegt } from '../lib/prime-gleiche-gti.ts'
+import { log, readJson } from '../lib/util.ts'
 
 /**
  * **Was Daniel bei Prime gemeldet hat, wird zum Verweis.**
@@ -51,6 +53,8 @@ interface PrimeMeldungenKontext {
   checksJePlattform: Map<string, DubCheck[]>
 }
 
+type MeldungsKontext = PrimeMeldungenKontext & { giltDerSeite: ReturnType<typeof baueSeitenUrteil> }
+
 /** Was ein Lauf verbucht hat; `verarbeiteMeldung` und seine Helfer erhöhen die Felder. */
 interface PrimeMeldungenZaehler {
   ausRoh: number
@@ -64,8 +68,10 @@ interface PrimeMeldungenZaehler {
 export function uebernehmePrimeMeldungen(kontext: PrimeMeldungenKontext) {
   const meldungen = leseZugeordnet<PrimeMeldung>()
   const zaehler: PrimeMeldungenZaehler = { ausRoh: 0, adressen: 0, uebersprungen: 0, fremdeAdresse: 0 }
+  const giltDerSeite = baueSeitenUrteil(meldungen, kanalWissen(kontext.alleChecks), readJson<GtiBelegt>('data/amazon-gti-belegt.json', {}))
+  const mitUrteil = { ...kontext, giltDerSeite }
   for (const [schluessel, eintrag] of Object.entries(meldungen)) {
-    verarbeiteMeldung(kontext, schluessel, eintrag, zaehler)
+    verarbeiteMeldung(mitUrteil, schluessel, eintrag, zaehler)
   }
   meldeZaehler(zaehler)
 }
@@ -81,7 +87,7 @@ function meldeZaehler({ ausRoh, adressen, uebersprungen, fremdeAdresse }: PrimeM
 }
 
 function verarbeiteMeldung(
-  { titles, checks, alleChecks, lautPruefungTot, checksJePlattform }: PrimeMeldungenKontext,
+  { titles, checks, alleChecks, lautPruefungTot, checksJePlattform, giltDerSeite }: MeldungsKontext,
   schluessel: string,
   eintrag: PrimeMeldung,
   zaehler: PrimeMeldungenZaehler,
@@ -125,20 +131,19 @@ function verarbeiteMeldung(
   const beleg = checks.get(dubKey(eintrag.titleId, plattform))
   const gemeldeteAdresse = schluessel.split('#')[0]!
   let seite = gemeldeteSeite(plattform, gemeldeteAdresse, eintrag.asin)
-  if (beleg ? !beleg.url || adressGleich(beleg.url, seite ?? undefined) : kanalAdresseGemerkt(alleChecks, eintrag.titleId, plattform, seite)) return
+  if (!fehltKanalWeg(title, alleChecks, beleg, eintrag, seite) && handbelegSperrt(alleChecks, beleg, eintrag, plattform, seite)) return
   const gewaehlt = waehleSeite(alleChecks, eintrag, plattform, seite)
   if (gewaehlt === 'fremd') {
     zaehler.fremdeAdresse++
     return
   }
   seite = gewaehlt
-  const belegt = rohDeutsch(eintrag.folgen, eintrag.titleId, plattform === 'primevideo' ? { seite: eintrag.seite, url: gemeldeteAdresse } : null, kanalWissen(alleChecks))
-  if (belegt === undefined) return
-  /* Kein Schreibzweig für eine Adresse, die irgendein Handbeleg verneint — `checks` kennt je Titel nur den letzten (Date A Live, 19.10.2026). */
-  if (adresseVerneint(alleChecks, eintrag.titleId, plattform, seite)) return
-
-  /* Keine Adresse, die die Linkprüfung als tot kennt (17.09.2026) — weder als neuer Weg noch als Ersatz einer Suchadresse (Fairy Tail, 05.11.2026). */
-  if (seite && lautPruefungTot(seite)) return
+  const deutsch = rohDeutsch(eintrag.folgen, eintrag.titleId, plattform === 'primevideo' ? { seite: eintrag.seite, url: gemeldeteAdresse } : null, kanalWissen(alleChecks))
+  if (deutsch === undefined) return
+  /* Der Weg bleibt auch ohne Häkchen: Die Adresse ist gemeldet, nur ihre Sprache ist offen. */
+  const belegt = deutsch && giltDerSeite(eintrag, seite)
+  if (adresseAusgeschieden({ alleChecks, lautPruefungTot }, eintrag.titleId, plattform, seite)) return
+  if (deutsch && plattform === 'primevideo' && !istTitelseite(gemeldeteAdresse)) seite = seiteStattFolge({ alleChecks, lautPruefungTot }, title, eintrag, seite)
   const da = findeVorhandenenVerweis(title, plattform, seite)
   if (da) {
     ergaenzeVerweis(da, belegt, seite, zaehler)
@@ -146,6 +151,35 @@ function verarbeiteMeldung(
     legeVerweisAn({ title, plattform, seite, belegt, belegeDerPlattform: checksJePlattform.get(dubKey(eintrag.titleId, plattform)) ?? [] }, zaehler)
   }
 }
+
+/**
+ * Kein Schreibzweig für eine Adresse, die irgendein Handbeleg verneint — `checks` kennt je Titel nur den letzten (Date A Live, 19.10.2026) —
+ * oder die die Linkprüfung als tot kennt (17.09.2026), weder als neuer Weg noch als Ersatz einer Suchadresse (Fairy Tail, 05.11.2026).
+ */
+function adresseAusgeschieden({ alleChecks, lautPruefungTot }: Pick<PrimeMeldungenKontext, 'alleChecks' | 'lautPruefungTot'>, titleId: number, plattform: PlatformId, adresse: string | null): boolean {
+  return adresseVerneint(alleChecks, titleId, plattform, adresse) || (adresse !== null && lautPruefungTot(adresse))
+}
+
+/**
+ * Ausnahme vom Riegel: die am Titel fehlende Kanal-Seite, deren Beleg keine Sprachaussage trägt (25.12.2026).
+ *
+ * Ein solcher Beleg beantwortet nichts und legt neben einem anderen Prime-Weg auch keinen an. Sperrte er seine Seite, hing der Weg daran,
+ * welcher Beleg zufällig der letzte war (Monster Rancher 13201: ohne den Fehlbeleg an B0CVLG57S5 fiel die eigene Seite B0CVKVFXYC heraus).
+ * Die Meldung von genau dieser Seite legt ihn an, ohne Häkchen: `rohDeutsch` verneint die Kanal-Seite.
+ */
+function fehltKanalWeg(title: Title, alleChecks: DubCheck[], beleg: DubCheck | undefined, eintrag: PrimeMeldung, seite: string | null): boolean {
+  if (!eintrag.seite || !seite || (beleg && !beleg.url)) return false
+  if (!adressGleich(seite, amazonTitelAdresse(eintrag.seite)) || title.streams.some((s) => adressGleich(s.url, seite))) return false
+  return kanalSeiteOhneAussage(alleChecks, eintrag.titleId, seite)
+}
+
+/** Der Riegel aus `verarbeiteMeldung`: Hat der letzte Handbeleg (oder die Kanal-Merkliste) diese Seite schon beantwortet? */
+function handbelegSperrt(alleChecks: DubCheck[], beleg: DubCheck | undefined, eintrag: PrimeMeldung, plattform: PlatformId, seite: string | null): boolean {
+  return beleg ? !beleg.url || adressGleich(beleg.url, seite ?? undefined) : kanalAdresseGemerkt(alleChecks, eintrag.titleId, plattform, seite)
+}
+
+/** Ist die aufgerufene Adresse selbst eine Titelseite, keine Suche und keine gti-Adresse? */
+const istTitelseite = (adresse: string): boolean => /amazon\.[a-z.]+\/(?:dp|gp\/video\/detail)\//i.test(adresse)
 
 /*
   **Die gemeldete Adresse ist die Seite — die ASIN je Zeile ist die Folge.**
@@ -157,18 +191,41 @@ function verarbeiteMeldung(
   führte elf Zeilen mit elf verschiedenen ASINs, die erste `B0GSSL7BMZ`.
   Ein Verweis darauf führt auf eine einzelne Folge statt auf den Titel.
 
-  Die ASIN bleibt der Weg für Meldungen von einer **Suchadresse** — dort
-  gibt es keine Seite, auf die man verweisen könnte, und genau dafür ist
-  sie mitgeschickt worden.
+  Die ASIN bleibt der erste Anhalt für Meldungen von einer **Suche** oder
+  gti-Adresse; kennt die Meldung die gelesene Seite, tritt sie danach an
+  ihre Stelle (`seiteStattFolge`).
 */
 function gemeldeteSeite(plattform: PlatformId, gemeldeteAdresse: string, asin: string | null): string | null {
   return plattform !== 'primevideo'
     ? germanizeUrl(plattform, gemeldeteAdresse)
-    : /amazon\.[a-z.]+\/(?:dp|gp\/video\/detail)\//i.test(gemeldeteAdresse)
+    : istTitelseite(gemeldeteAdresse)
       ? amazonAdresseRichten(gemeldeteAdresse)
       : asin
         ? amazonTitelAdresse(asin)
         : null
+}
+
+/** Eine vollständige Seitenkennung: ASIN (10 Zeichen) oder lange Kennung (26). Die Meldung kürzt längere Angaben ab (`amzn1.dv.gti.…`, 40 Zeichen). */
+const SEITENKENNUNG = /^(?:[A-Z0-9]{10}|[A-Z0-9]{26})$/
+
+/**
+ * **Meldung von der Suche oder einer gti-Adresse: der Weg zeigt auf die gelesene Seite, nicht auf die erste Folge** (26.12.2026).
+ *
+ * Beide gehören zu derselben Folgenliste, also zur selben Staffel; gelesen und belegt ist aber die Seite, und ist sie schon ein Weg des
+ * Titels, war die erste Folge ein zweiter Weg zum selben Angebot (Sankarea 11499, Jujutsu Kaisen Staffel 3 172463). Die Riegel davor gelten
+ * weiter der ersten Folge: Diese Regel legt keinen Weg an, den es ohne sie nicht gäbe.
+ *
+ * Es bleibt bei der ersten Folge, wo die Seite nicht taugt: Kennung unvollständig, laut Handbeleg (auch) die Seite eines anderen Titels
+ * (Attack on Titan Staffel 3, zwei Teile auf B0HLSJNZNQ), verneint oder tot; ebenso, wo die Seite schon als Bezugsweg dasteht, der den Kanal
+ * nennt und neben einem gleichen Weg entfiele („Amazon Prime (Crunchyroll)“, Ikki Tousen 1956). Eine Kanal-Seite ohne zweite Quelle kommt hier nicht an
+ * (`deutsch` ist dort `false`): Ihr Deutsch belegt nichts, der Titel verlöre es mit dem Wechsel (Haikyu!! 153658).
+ */
+function seiteStattFolge(kontext: Pick<PrimeMeldungenKontext, 'alleChecks' | 'lautPruefungTot'>, title: Title, eintrag: PrimeMeldung, folge: string | null): string | null {
+  if (!folge || !eintrag.seite || !SEITENKENNUNG.test(eintrag.seite)) return folge
+  const gelesen = amazonTitelAdresse(eintrag.seite)
+  const fremd = adresseFremdBelegt(kanalWissen(kontext.alleChecks), title.id, 'primevideo', gelesen)
+  const bezugsweg = title.watchLinks?.some((w) => adressGleich(w.url, gelesen))
+  return fremd || bezugsweg || adresseAusgeschieden(kontext, title.id, 'primevideo', gelesen) ? folge : gelesen
 }
 
 /**

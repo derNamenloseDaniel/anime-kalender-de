@@ -393,6 +393,18 @@ function sichtRegeln({ w, A, B }) {
   const mitProlog = G.map(([kennungG, folgenG]) => [kennungG, [...folgenG, { titel: 'Prolog' }]])
   pruefe('zu sehen: ein Titel, den beide Staffeln haben, zählt nicht mit', sichtbar('Prolog\nKapitel x1\nKapitel x2\nKapitel x3', mitProlog) === 'x')
   pruefe('zu sehen: Titel bis drei Zeichen zählen nicht', sichtbar('Eis Tor Rad', [['k', ['Eis', 'Tor', 'Rad'].map((t) => ({ titel: t }))]]) === null)
+  /* Rainbow High (81397437, 26.12.2026): zwei Staffeln mit je fünf Folgen „Teil 1“ bis „Teil 5“; nur die Beschreibung trennt sie. */
+  const teile = (k, was = (n) => `${k} erzählt  Kapitel ${n}.`) => [k, [1, 2, 3, 4, 5].map((n) => ({ titel: `Teil ${n}`, felder: { 'contextualSynopsis.text': was(n) } }))]
+  const R = [teile('zwei'), teile('drei')]
+  const seite = (k, bis = 5) => R[0][1].slice(0, bis).map((f, i) => `${f.titel}\n${k} erzählt Kapitel ${i + 1}.`).join('\n')
+  pruefe('gleiche Folgentitel: die Beschreibung nennt die Staffel, auch bei anderen Leerzeichen', sichtbar(seite('zwei'), R) === 'zwei' && sichtbar(seite('drei'), R) === 'drei')
+  pruefe('… mit nur zwei Beschreibungen nicht', sichtbar(seite('drei', 2), R) === null)
+  pruefe('… auch wenn die Seite die Beschreibung umbricht', sichtbar(seite('zwei').replace(/erzählt /g, 'erzählt\n  '), R) === 'zwei')
+  pruefe('… ohne Beschreibung auf der Seite nicht', sichtbar('Teil 1\nTeil 2\nTeil 3\nTeil 4\nTeil 5', R) === null)
+  pruefe('… und nicht, wenn auch die Beschreibungen gleich sind', sichtbar(seite('zwei'), [teile('zwei'), ['drei', R[0][1]]]) === null)
+  const beides = ['x', [1, 2, 3].map((n) => ({ titel: `Kapitel x${n}`, felder: { 'contextualSynopsis.text': `Text x${n}` } }))]
+  pruefe('Titel und Beschreibung einer Folge zählen als eine Folge', sichtbar('Kapitel x1\nText x1\nKapitel x2\nText x2', [beides, lang('y')]) === null)
+  pruefe('eingeklappte Beschreibungen: die Titel genügen weiter', sichtbar('Kapitel x1\nKapitel x2\nKapitel x3', [beides, lang('y')]) === 'x')
   const zeigt = (anzeige, text) => w.run(`zeigtEintrag(${JSON.stringify(anzeige)}, ${JSON.stringify(text)})`)
   pruefe('Auswahlfeld: „Staffel 1“ nennt nicht „Staffel 12“', zeigt('Staffel 1', 'Staffel 1 (12 Folgen)') === true && zeigt('Staffel 1', 'Staffel 12 (9 Folgen)') === false)
   pruefe('Auswahlfeld: benannte Staffel über den Wortlaut, leer nennt nichts', zeigt('Golden Wind', 'Golden Wind(39 Folgen)') === true && zeigt('Golden Wind', 'Stone Ocean (38 Folgen)') === false && zeigt('', 'Golden Wind(39 Folgen)') === false && zeigt(null, 'Golden Wind(39 Folgen)') === false)

@@ -158,8 +158,8 @@ export function terminAusEintrag(info: { languages?: Sprachblock[] } | undefined
  * Gebraucht, um ein Simulcast-Datum von einem Synchro-Datum zu trennen: Nennt aniSearch
  * als ersten deutschen Verlag einen Dienst, und liegt das Datum am japanischen Start,
  * ist es die OmU-Veröffentlichung — außer bei genau diesem Dienst ist ein deutscher
- * Stream belegt. Wakanim und Anime on Demand gibt es nicht mehr; sie zählen als Dienst
- * ohne Plattform, damit sie nie als Disc-Verlag stehen bleiben.
+ * Stream belegt. Wakanim, Anime on Demand und Viewster gibt es nicht mehr; sie zählen als
+ * Dienst ohne Plattform, damit sie nie als Disc-Verlag stehen bleiben.
  */
 export function verlagAlsDienst(verlag: string): string | undefined {
   const v = verlag.toLowerCase()
@@ -168,8 +168,18 @@ export function verlagAlsDienst(verlag: string): string | undefined {
   if (v.includes('netflix')) return 'netflix'
   if (v.includes('amazon')) return 'primevideo'
   if (v.includes('disney')) return 'disneyplus'
-  if (v.includes('wakanim') || v.includes('anime on demand') || v.includes('akiba pass') || v.includes('joyn')) return '-'
+  if (v.includes('wakanim') || v.includes('anime on demand') || v.includes('akiba pass') || v.includes('joyn') || v.includes('viewster')) return '-'
   return undefined
+}
+
+/**
+ * Liegt aniSearchs Angabe vor dem eigenen Start? Mit Tag ab 14 Tagen Abstand (näher dran: OmU-Simulcast desselben Starts), nur mit Jahreszahlen
+ * („1986“, „1998 - 2000“) ab dem Vorjahr. Monatsangaben („11.2014 - 08.04.2015“) zählen nicht: so führt aniSearch Viewsters Simulcasts mit Untertiteln.
+ */
+function liegtVorher(termin: AnisearchTermin, eigenerStart: string): boolean {
+  if (termin.start) return Date.parse(eigenerStart) - Date.parse(termin.start) >= 14 * 864e5
+  const letztesJahr = /^(?:\d{4}\s*-\s*)?(\d{4})$/.exec(termin.zeitraum ?? '')?.[1]
+  return letztesJahr !== undefined && letztesJahr < eigenerStart.slice(0, 4)
 }
 
 /**
@@ -189,12 +199,7 @@ export function eigenerTerminVerdraengt(eigenerStart: string | undefined, termin
     „Kamisama Kiss": Blu-ray-Gesamtausgabe seit 15.06.2026 (Anime House, synchronisiert), unser
     Termin der Prime-Katalogstart am 08.10.2026 — ohne diese Regel fiel das Datum weg, und der Kasten
     schrieb „0 von 13 Folgen erschienen". Ein Streaming-Verlag (oder keiner) bleibt verdrängt: das ist
-    der OmU-Fall der Apothekerin.
+    der OmU-Fall der Apothekerin. Nennt aniSearch nur das Jahr, gilt dasselbe (Nausicaä, „1986“, LEONINE; Prime-Kanal ab 22.12.2026).
   */
-  const discVorher =
-    termin.start &&
-    Date.parse(eigenerStart) - Date.parse(termin.start) >= 14 * 864e5 && // näher dran: OmU-Simulcast desselben Starts
-    termin.publisher &&
-    verlagAlsDienst(termin.publisher) === undefined
-  return !discVorher
+  return !(termin.publisher && verlagAlsDienst(termin.publisher) === undefined && liegtVorher(termin, eigenerStart))
 }

@@ -9,8 +9,4 @@ export const FILM_BASIS = 100_000_000
 
 export const filmKennung = (tmdbId: number): number => -(FILM_BASIS + tmdbId)
 
-/** Beschreibungen liegen in so vielen Dateien `film-texte/<n>.json`. */
-export const FILM_TEXT_GRUPPEN = 32
-export const filmTextGruppe = (id: number): number => (-id - FILM_BASIS) % FILM_TEXT_GRUPPEN
-
 export const istFilmKennung = (id: number): boolean => Number.isInteger(id) && id < -FILM_BASIS

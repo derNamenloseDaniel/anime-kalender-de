@@ -1402,13 +1402,13 @@
     ]
   },
   {
-    "name": "shared/film-kennung.ts:16 && → ||",
+    "name": "shared/film-kennung.ts:12 && → ||",
     "aenderungen": [
       {
         "datei": "shared/film-kennung.ts",
         "suche": "Number.isInteger(id) && id < -FILM_BASIS",
         "ersetze": "Number.isInteger(id) || id < -FILM_BASIS",
-        "zeile": 16
+        "zeile": 12
       }
     ],
     "tests": [
@@ -1416,13 +1416,13 @@
     ]
   },
   {
-    "name": "shared/film-kennung.ts:16 Parameter am Aufrufort entfernt Number.isInteger (1. von 1)",
+    "name": "shared/film-kennung.ts:12 Parameter am Aufrufort entfernt Number.isInteger (1. von 1)",
     "aenderungen": [
       {
         "datei": "shared/film-kennung.ts",
         "suche": "Number.isInteger(id)",
         "ersetze": "Number.isInteger()",
-        "zeile": 16
+        "zeile": 12
       }
     ],
     "tests": [
@@ -1430,13 +1430,13 @@
     ]
   },
   {
-    "name": "shared/film-kennung.ts:16 < → <=",
+    "name": "shared/film-kennung.ts:12 < → <=",
     "aenderungen": [
       {
         "datei": "shared/film-kennung.ts",
         "suche": "id < -FILM_BASIS",
         "ersetze": "id <= -FILM_BASIS",
-        "zeile": 16
+        "zeile": 12
       }
     ],
     "tests": [
@@ -1444,13 +1444,13 @@
     ]
   },
   {
-    "name": "shared/film-kennung.ts:16 < → >=",
+    "name": "shared/film-kennung.ts:12 < → >=",
     "aenderungen": [
       {
         "datei": "shared/film-kennung.ts",
         "suche": "id < -FILM_BASIS",
         "ersetze": "id >= -FILM_BASIS",
-        "zeile": 16
+        "zeile": 12
       }
     ],
     "tests": [

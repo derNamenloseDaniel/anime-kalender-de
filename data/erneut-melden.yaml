@@ -236,7 +236,6 @@
 - { anilistId: 20938, platform: primevideo, seit: '2026-09-27', grund: "Alter Beleg „deutsch“ ohne Folgenangabe, Rohdaten fehlen — Folgen einzeln melden (Stufe 4)" }
 - { anilistId: 20944, platform: primevideo, seit: '2026-09-27', grund: "Alter Beleg „deutsch“ ohne Folgenangabe, Rohdaten fehlen — Folgen einzeln melden (Stufe 4)" }
 - { anilistId: 20964, platform: primevideo, seit: '2026-09-27', grund: "Alter Beleg „deutsch“ ohne Folgenangabe, Rohdaten fehlen — Folgen einzeln melden (Stufe 4)" }
-- { anilistId: 21003, platform: primevideo, seit: '2026-09-27', grund: "Alter Beleg „deutsch“ ohne Folgenangabe, Rohdaten fehlen — Folgen einzeln melden (Stufe 4)" }
 - { anilistId: 21055, platform: primevideo, seit: '2026-09-27', grund: "Alter Beleg „deutsch“ ohne Folgenangabe, Rohdaten fehlen — Folgen einzeln melden (Stufe 4)" }
 - { anilistId: 21058, platform: primevideo, seit: '2026-09-27', grund: "Alter Beleg „deutsch“ ohne Folgenangabe, Rohdaten fehlen — Folgen einzeln melden (Stufe 4)" }
 - { anilistId: 21078, platform: primevideo, seit: '2026-09-27', grund: "Alter Beleg „deutsch“ ohne Folgenangabe, Rohdaten fehlen — Folgen einzeln melden (Stufe 4)" }
@@ -512,7 +511,6 @@
 - { anilistId: 20725, platform: primevideo, seit: '2026-10-13', grund: "Kanal-Nachmessung: altes Ja nur aus Amazons Kanal-Angabe, ohne Gegenprobe mit Deutsch (12.10.2026)", kanal: true, vorrang: 2 }
 - { anilistId: 20913, platform: primevideo, seit: '2026-10-13', grund: "Kanal-Nachmessung: altes Ja nur aus Amazons Kanal-Angabe, ohne Gegenprobe mit Deutsch (12.10.2026)", kanal: true, vorrang: 2 }
 - { anilistId: 20944, platform: primevideo, seit: '2026-10-13', grund: "Kanal-Nachmessung: altes Ja nur aus Amazons Kanal-Angabe, ohne Gegenprobe mit Deutsch (12.10.2026)", kanal: true, vorrang: 2 }
-- { anilistId: 21003, platform: primevideo, seit: '2026-10-13', grund: "Kanal-Nachmessung: altes Ja nur aus Amazons Kanal-Angabe, ohne Gegenprobe mit Deutsch (12.10.2026)", kanal: true, vorrang: 2 }
 - { anilistId: 21175, platform: primevideo, seit: '2026-10-13', grund: "Kanal-Nachmessung: altes Ja nur aus Amazons Kanal-Angabe, ohne Gegenprobe mit Deutsch (12.10.2026)", kanal: true, vorrang: 2 }
 - { anilistId: 21518, platform: primevideo, seit: '2026-10-13', grund: "Kanal-Nachmessung: altes Ja nur aus Amazons Kanal-Angabe, ohne Gegenprobe mit Deutsch (12.10.2026)", kanal: true, vorrang: 2 }
 - { anilistId: 21699, platform: primevideo, seit: '2026-10-13', grund: "Kanal-Nachmessung: altes Ja nur aus Amazons Kanal-Angabe, ohne Gegenprobe mit Deutsch (12.10.2026)", kanal: true, vorrang: 2 }
@@ -562,4 +560,4 @@
 - { anilistId: 20763, platform: primevideo, seit: '2026-12-24', grund: "Anime2You nennt den Film auf Deutsch bei Prime, der Bestand hat keinen Weg (20.01.2026)", url: 'https://www.amazon.de/dp/B0FWYJSVV5' }
 - { anilistId: 21518, platform: primevideo, seit: '2026-12-24', grund: "Bisher Seite der ersten Staffel: Läuft hier Staffel 2 auf Deutsch?", url: 'https://www.amazon.de/dp/B0CGZYFTW2' }
 - { anilistId: 112300, platform: primevideo, seit: '2026-12-24', grund: "Kein Anbieter im Bestand; Seite galt am 21.09. als in der Region nicht verfügbar, Anime2You nannte sie am 02.03. wieder auf Deutsch", url: 'https://www.amazon.de/dp/B0CH5BXKFX' }
-- { anilistId: 4765, platform: primevideo, seit: '2026-12-24', grund: "Seite von Staffel 1 oder 2? Läuft die OVA dort auf Deutsch?" }
+- { anilistId: 4765, platform: primevideo, seit: '2026-12-24', grund: "Läuft die OVA auf der Seite von Staffel 2 (B0G1KJL6FL, Folgen 14 und 15) auf Deutsch?" }

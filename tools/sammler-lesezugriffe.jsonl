@@ -239,6 +239,11 @@
 {"datei":"pipeline/check-meldungen-liegen.ts","liest":"data/meldungen-liegen.json","grund":"liest die vom Abholer in der Wegwerf-Wurzel (AK_ROOT) geschriebene Datei, nie die echte"}
 {"datei":"pipeline/check-animationsfilm-bestand.ts","liest":"data/cartoons.json","grund":"Bestandsprüfung: keine Kennung zugleich Serie und Film, alle Schlüssel, kein fester Schlüssel"}
 {"datei":"pipeline/check-animationsfilm-bestand.ts","liest":"data/tmdb-titles.json","grund":"Bestandsprüfung: Anime-Zwilling je TMDB-Filmkennung, alle Einträge, kein fester Schlüssel"}
+{"datei":"pipeline/check-seiten-umleitungen-lauf.ts","liest":"data/cartoon-umzug.json","grund":"Kulisse im Temp-Ordner (AK_ROOT): der Test legt die Datei selbst an, kein Lesen des echten Bestands"}
+{"datei":"pipeline/check-seiten-umleitungen-lauf.ts","liest":"data/cartoons.json","grund":"Kulisse im Temp-Ordner (AK_ROOT): der Test legt die Datei selbst an, kein Lesen des echten Bestands"}
+{"datei":"pipeline/check-seiten-umleitungen-lauf.ts","liest":"data/cartoon-alte-adressen.json","grund":"Kulisse im Temp-Ordner (AK_ROOT): der Test legt die Datei selbst an, kein Lesen des echten Bestands"}
+{"datei":"pipeline/check-anisearch-handbindung.ts","liest":"data/anisearch-dubs.json","grund":"Kulisse (AK_ROOT, Wegwerf-Ordner unter os.tmpdir()): schreibt und liest eigene Marken, nie den Bestand"}
+{"datei":"pipeline/check-adn-staffel-aus-folge.ts","liest":"data/adn-vde-historie.json","grund":"liest das vom Bauschritt in der Wegwerf-Wurzel (schreibWurzel) geschriebene Gedächtnis, nie die Datei des Repos"}
 {"datei":"pipeline/check-patchnotes-titel-ablauf.ts","liest":"data/kennungen.json","grund":"Kulisse im Temp-Ordner: der Test legt die Datei selbst an, kein Lesen des echten Bestands"}
 {"datei":"pipeline/check-patchnotes-titel.ts","liest":"data/kennungen.json","grund":"Titel-Links der Patch Notes: eigene Kennungen nur anhängend; rot bleibt allein eine Zahl ohne eigene Kennung, der Rest warnt"}
 {"datei":"pipeline/check-netflix-ohne-staffel-lauf.ts","liest":"data/netflix-folgen-staffel.json","grund":"Kulisse im Temp-Ordner (AK_ROOT): der Test legt die Datei selbst an, kein Lesen des echten Bestands"}

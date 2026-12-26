@@ -235,6 +235,16 @@ const F = 'uno\nfoo\nx\nfoo\n'
 const fR = ankereListeText(`[\n ${dAnker('uno', 'uno', 99).replace('d.ts', 'f.ts')},\n ${dAnker('foo', 'foo', 100).replace('d.ts', 'f.ts')}\n]\n`, (p) => (p === 'f.ts' ? F : null))
 pruefe('Treffer 2 und 4 weit weg von zeile 100: foo bleibt auf 100, Meldung mit beiden Zeilen ohne Abstandshinweis, uno (99 -> 1) wird verankert', fR.geaendert === 1 && fR.text.includes('"zeile": 100}') && fR.fehler.length === 1 && fR.fehler[0] === 'mehrdeutig: #foo Kandidaten Zeile 2, 4 (f.ts, Anker „foo“, alte zeile 100)')
 
+// Bezugsstand (N73, hier eingesteckt): e.ts 1 x, 2 foo, 3 bar, 4 foo; der Anker foo auf Zeile 2 passt, der Bezug weiß es besser.
+const EB = 'x\nfoo\nbar\nfoo\n'
+const mitBezug = (antwort) => ankereListeText(`[\n ${anker('b', 'e.ts', 'foo', 2)}\n]\n`, (p) => (p === 'e.ts' ? EB : null), null, process.cwd(), () => antwort)
+const b4 = mitBezug({ zeile: 4 })
+pruefe('Bezug nennt Zeile 4: der Anker folgt, obwohl Zeile 2 den Suchtext noch trägt', b4.geaendert === 1 && b4.text.includes('"zeile": 4}') && b4.fehler.length === 0)
+const bu = mitBezug({ unklar: [4] })
+pruefe('Bezug ist unklar: Anker bleibt, Meldung mit Kandidaten und Grund', bu.geaendert === 0 && bu.fehler.length === 1 && bu.fehler[0].startsWith('mehrdeutig: #b Kandidaten Zeile 4 (e.ts') && bu.fehler[0].includes('passt nur noch zufällig'))
+pruefe('Bezug ohne Nachfolgezeile: die Meldung sagt das', mitBezug({ unklar: [] }).fehler[0]?.startsWith('mehrdeutig: #b keine Nachfolgezeile (e.ts'))
+pruefe('ohne Bezug (null) bleibt es bei der Zeilennummer', mitBezug(null).geaendert === 0 && mitBezug(null).fehler.length === 0)
+
 if (fehler.length) {
   console.error(`✗ mutationsanker-ankern: ${fehler.length} Fälle rot`)
   process.exit(1)

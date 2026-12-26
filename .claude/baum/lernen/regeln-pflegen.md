@@ -8,4 +8,7 @@
 (`status.md`, Learnings, Werkzeugkasten, Skills, Regeln, `CLAUDE.md`, Memory, Kommentare); jede
 Zahl mit Datum. Recherche-Ergebnisse (Quellen samt verworfener mit Grund, gemessene Zahlen,
 robots/AGB im Wortlaut, Alternativen, Entscheidungen mit Schwelle) gehören ins Projekt, bevor
-die Antwort geschrieben wird (Skill `erkenntnisse-festhalten`).
+die Antwort geschrieben wird .
+
+**Ablage:** erst den Fix belegen, dann verankern, dort wo es beim nächsten Mal gelesen wird, möglichst als
+Test oder Wächter. Erledigte Zeilen streichen; Widerlegtes mit Grund umschreiben, nicht löschen.

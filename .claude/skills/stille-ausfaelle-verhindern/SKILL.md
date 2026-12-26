@@ -90,7 +90,7 @@ Ein Abruf einer fremden Liste, die nie leer sein sollte (Soll > 0), warnt sichtb
 
 - `pruefen-und-belegen`: misst, statt zu vermuten — hier geht es um das, was gar nicht erst
   gemessen wird, weil es vorher wegfällt.
-- `wissen-veraltet-nie`: eine Arbeitsliste, die aus solchen Ausfällen entsteht, wird auch wieder
+- `regeln-pflegen`: eine Arbeitsliste, die aus solchen Ausfällen entsteht, wird auch wieder
   abgeräumt.
 
 ## Titel wegen Weg verworfen (22.11.2026)

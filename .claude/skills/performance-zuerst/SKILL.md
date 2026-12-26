@@ -9,7 +9,7 @@ Daniel, 16.12.2026: „in zukunft solche performance probleme unbedingt vorher s
 
 **Pflicht an jeder Stelle, die du bearbeitest, hinzufügst oder entfernst:** die Lastklasse unten erkennen, **vorher messen, nachher messen, Zahlen in den PR** (Befehl und Wert, nicht „schneller"). Lastfehler sieht man am Diff nicht; sie zeigen sich erst, wenn ein Takt ohne Fortschritt weiterläuft oder ein Ausdruck echte Eingabegrößen sieht. Deshalb gilt: nicht lesen und hoffen, sondern ausführen.
 
-Dach über [gleicher-effekt-weniger-aufwand](../gleicher-effekt-weniger-aufwand/SKILL.md) (sparsamere Bauweise bei gleichem Ergebnis) und [web-perf](../web-perf/SKILL.md) / [web-best-practice](../web-best-practice/SKILL.md) (Ladezeit, Budgets). Hier steht nur, was fehlte: **was zu fragen ist und womit gemessen wird.** Nichts davon kopieren.
+Daniel, 26.08.2026: Liefern zwei Bauweisen dasselbe Ergebnis, wird ohne Abwägen die sparsamere genommen. Ladezeit und Budgets: [web-best-practice](../web-best-practice/SKILL.md).
 
 ## Lastklassen: Frage und Gegenmittel
 
@@ -17,11 +17,11 @@ Dach über [gleicher-effekt-weniger-aufwand](../gleicher-effekt-weniger-aufwand/
 |---|---|---|---|
 | **Takt** (`setInterval`, `setTimeout`-Kette, `requestAnimationFrame`, `MutationObserver`) | Was passiert, wenn der Takt nichts mehr erreicht (Fehler verwirft jede Antwort, Seite ändert sich nicht)? Läuft er dann endlos teuer weiter? | Fortschrittsbremse (Sparmodus nach N s ohne Fortschritt), Abbruchbedingung, Backoff, `disconnect`/`clear…`; Rumpf billig halten (früh aussteigen). | `tools/takt-wache.mjs` (statisch), `tools/leerlauf-tempo.mjs`, `tools/prime-last-messen.mjs` |
 | **Regex** mit Rückverfolgung | Wie lange braucht der Ausdruck auf 50 000 Leerzeichen, Ziffern oder Trennern **ohne Treffer**? (`\s+` vor optionalem Rest, `.*` mit Nachlauf, verschachtelte Quantoren.) | Vorher mit `indexOf`/Anker eingrenzen, Zeichenklasse statt `.`, einmal teilen statt rückwärts suchen, Eingabe kappen. | `tools/regex-last.mjs`, `tools/amazon-regex-kosten.js` |
-| **Verschachtelte Schleifen** über große Listen | Wie viele Elemente hat jede Liste im Betrieb (Katalog: Tausende)? Ist `A × B` gemeint? | `Map`/`Set` aufbauen, einmal sortieren, früher Abbruch, keine Zwischenliste. | Skill `gleicher-effekt-weniger-aufwand`, `tools/filter-tempo.mjs` |
+| **Verschachtelte Schleifen** über große Listen | Wie viele Elemente hat jede Liste im Betrieb (Katalog: Tausende)? Ist `A × B` gemeint? | `Map`/`Set` aufbauen, einmal sortieren, früher Abbruch, keine Zwischenliste. | `tools/filter-tempo.mjs` |
 | **DOM-Abfrage / Layout-Lesen im Takt** | Liest der Takt `offsetHeight`, `getBoundingClientRect`, `innerText` oder fragt `querySelectorAll` bei jedem Durchlauf neu? Schreibt er dazwischen? | Lesen und Schreiben trennen (erst alles lesen), Treffer zwischenspeichern, auf Änderung statt im Takt reagieren, `textContent` statt `innerText`. | `tools/leerlauf-tempo.mjs` (Layouts, Stil-Neuberechnungen), `tools/handy-tempo.mjs` |
 | **Speicherwachstum** | Wächst ein Cache, eine Liste, ein Protokoll oder eine Map mit der Laufzeit? Gibt es eine Obergrenze? | Obergrenze (Ringpuffer, LRU, `WeakMap`), Aufräumen beim Wechsel, kein Halten von DOM-Knoten. | Leck-Wache in `tools/leerlauf-tempo.mjs` (Heap nach 20 Ansichtswechseln) |
 | **Abrufe** | Feuert die Änderung bei jedem Tastendruck/Takt einen Abruf? Gleiche Anfrage mehrfach? | Entprellen, Cache mit Frist, Abbruch (`AbortController`), gleichzeitige gleiche Abrufe zusammenlegen. | Netzzähler in `tools/tempo-kern.mjs` |
-| **Startpfad** | Läuft die Arbeit vor dem ersten sichtbaren Bild oder beim Laden jeder Seite, obwohl sie nur selten gebraucht wird? | Auf Leerlauf/Bedarf verschieben, aufteilen (Code-Splitting), nicht im Hauptstrang parsen. | `tools/handy-tempo.mjs`, Skill `web-perf` |
+| **Startpfad** | Läuft die Arbeit vor dem ersten sichtbaren Bild oder beim Laden jeder Seite, obwohl sie nur selten gebraucht wird? | Auf Leerlauf/Bedarf verschieben, aufteilen (Code-Splitting), nicht im Hauptstrang parsen. | `tools/handy-tempo.mjs` |
 | **Bau- und CI-Schritte** | Wächst die Laufzeit mit dem Datenbestand? Liest der Schritt alle Dateien, obwohl nur berührte nötig sind? | Pfade filtern (berührte Dateien), Ergebnisse zwischenspeichern, parallel (`tools/arbeiterpool.mjs`); Laufzeit je Werkzeug < 30 s in CI. | Zeit des Laufs messen und nennen |
 
 ## Ablauf

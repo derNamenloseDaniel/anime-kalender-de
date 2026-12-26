@@ -17,16 +17,12 @@
       "bytes": 17504,
       "grund": "Bestand 16.12.2026; wird aufgeteilt zu Einstiegsdatei plus Teilen ≤ 5 KB (Folgeauftrag, ein PR je Datei, häufig geladene zuerst)"
     },
-    ".claude/skills/link-vorschaubilder/SKILL.md": {
-      "bytes": 6486,
-      "grund": "Bestand 16.12.2026; wird aufgeteilt zu Einstiegsdatei plus Teilen ≤ 5 KB (Folgeauftrag, ein PR je Datei, häufig geladene zuerst)"
-    },
     ".claude/skills/netzwerkverkehr-statt-scraping/SKILL.md": {
       "bytes": 17171,
       "grund": "Bestand 16.12.2026; wird aufgeteilt zu Einstiegsdatei plus Teilen ≤ 5 KB (Folgeauftrag, ein PR je Datei, häufig geladene zuerst)"
     },
     ".claude/skills/performance-zuerst/SKILL.md": {
-      "bytes": 6599,
+      "bytes": 6377,
       "grund": "Neu in zug (PR performance-zuerst) vor der Einbindung dieser Prüfung in die Kette; Stand 16.12.2026, wird aufgeteilt (Folgeauftrag)"
     },
     ".claude/skills/pruef-technik/bauer-daten.md": {
@@ -34,11 +30,11 @@
       "grund": "Bestand 16.12.2026; wird aufgeteilt zu Einstiegsdatei plus Teilen ≤ 5 KB (Folgeauftrag, ein PR je Datei, häufig geladene zuerst)"
     },
     ".claude/skills/regeln-im-detail/10-sprache-und-ausgabe.md": {
-      "bytes": 12901,
+      "bytes": 12884,
       "grund": "Bestand 16.12.2026; wird aufgeteilt zu Einstiegsdatei plus Teilen ≤ 5 KB (Folgeauftrag, ein PR je Datei, häufig geladene zuerst)"
     },
     ".claude/skills/regeln-im-detail/40-wissen-und-werkzeuge.md": {
-      "bytes": 10481,
+      "bytes": 10478,
       "grund": "Bestand 16.12.2026; wird aufgeteilt zu Einstiegsdatei plus Teilen ≤ 5 KB (Folgeauftrag, ein PR je Datei, häufig geladene zuerst)"
     },
     ".claude/skills/stille-ausfaelle-verhindern/SKILL.md": {
@@ -48,10 +44,6 @@
     ".claude/skills/web-best-practice/SKILL.md": {
       "bytes": 5240,
       "grund": "Bestand 16.12.2026; wird aufgeteilt zu Einstiegsdatei plus Teilen ≤ 5 KB (Folgeauftrag, ein PR je Datei, häufig geladene zuerst)"
-    },
-    ".claude/skills/web-perf/SKILL.md": {
-      "bytes": 8059,
-      "grund": "Bestand 16.12.2026 (auf 8059 angehoben: zwischen Liste und Einbindung in die Kette in zug gewachsen, 7879 → 8059); wird aufgeteilt zu Einstiegsdatei plus Teilen ≤ 5 KB (Folgeauftrag, ein PR je Datei, häufig geladene zuerst)"
     },
     "ARCHITEKTUR.md": {
       "bytes": 12854,
@@ -98,7 +90,7 @@
       "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
     },
     "docs/wissen/karte.md": {
-      "bytes": 26758,
+      "bytes": 26719,
       "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
     },
     "docs/wissen/konzept-dev-prod-und-agenten.md": {
@@ -162,7 +154,7 @@
       "grund": "Bestand 16.12.2026; wird aufgeteilt zu Einstiegsdatei plus Teilen ≤ 5 KB (Folgeauftrag, ein PR je Datei, häufig geladene zuerst)"
     },
     "ZIELE.md": {
-      "bytes": 10625,
+      "bytes": 10587,
       "grund": "Bestand 16.12.2026; wird aufgeteilt zu Einstiegsdatei plus Teilen ≤ 5 KB (Folgeauftrag, ein PR je Datei, häufig geladene zuerst)"
     }
   }

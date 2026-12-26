@@ -22,5 +22,15 @@
   {
     "satz": "ist er gerade da, frage ich zusätzlich direkt im Chat (14.10.2026);",
     "grund": "Bewusst gestrichen: Daniel 21.12.2026 „warum fragst du? user questions sind nicht erlaubt, nur async per jetzt todo“ (PR 7695); fragen.md sagt jetzt „auch wenn er gerade da ist“"
-  }
+  },
+  {"satz":"(Skill `befehle-fuer-daniel`).","grund":"Skill am 26.12.2026 gelöscht (Auftrag Daniel: Skills ausmisten); die Regel steht im Blatt weiter, nur der Skill-Verweis ist ersetzt"},
+  {"satz":"auch gegen die Client-Anweisung (Skill `links-im-windows-client`).","grund":"Skill am 26.12.2026 gelöscht (Auftrag Daniel: Skills ausmisten); die Regel steht im Blatt weiter, nur der Skill-Verweis ist ersetzt"},
+  {"satz":"Punkte es noch anfassen (Skill `neue-prompts-einordnen`).","grund":"Skill am 26.12.2026 gelöscht (Auftrag Daniel: Skills ausmisten); die Regel steht im Blatt weiter, nur der Skill-Verweis ist ersetzt"},
+  {"satz":"`gleicher-effekt-weniger-aufwand`).","grund":"Skill am 26.12.2026 gelöscht (Auftrag Daniel: Skills ausmisten); die Regel steht im Blatt weiter, nur der Skill-Verweis ist ersetzt"},
+  {"satz":"die Antwort geschrieben wird (Skill `erkenntnisse-festhalten`).","grund":"Skill am 26.12.2026 gelöscht (Auftrag Daniel: Skills ausmisten); die Regel steht im Blatt weiter, nur der Skill-Verweis ist ersetzt"},
+  {"satz":"anfangen (Skill `bis-nichts-mehr-offen-ist`).","grund":"Skill am 26.12.2026 gelöscht (Auftrag Daniel: Skills ausmisten); die Regel steht im Blatt weiter, nur der Skill-Verweis ist ersetzt"},
+  {"satz":"trotzdem gemessen (Skill `preview-ton-stumm`).","grund":"Skill am 26.12.2026 gelöscht (Auftrag Daniel: Skills ausmisten); die Regel steht im Blatt weiter, nur der Skill-Verweis ist ersetzt"},
+  {"satz":"öffnen, sondern die Datei im Chat verlinken (Windows-Form, Skill `links-im-windows-client`).","grund":"Skill am 26.12.2026 gelöscht (Auftrag Daniel: Skills ausmisten); die Regel steht im Blatt weiter, nur der Skill-Verweis ist ersetzt"},
+  {"satz":"(Skill `erkenntnisse-festhalten`).","grund":"Skill am 26.12.2026 gelöscht (Auftrag Daniel: Skills ausmisten); die Regel steht im Blatt weiter, nur der Skill-Verweis ist ersetzt"},
+  {"satz":"starten, nicht melden (Skill `werkzeugkasten-zuerst`).","grund":"Skill am 26.12.2026 gelöscht (Auftrag Daniel: Skills ausmisten); die Regel steht im Blatt weiter, nur der Skill-Verweis ist ersetzt"}
 ]

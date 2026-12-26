@@ -16,6 +16,7 @@ Zitaten, Beispielen und Begründung — liegt hier, je Regeldatei eine Datei gle
 - `40-wissen-und-werkzeuge.md`
 - `50-git-und-projekte.md`
 - `90-slash-commands.md`
+- `95-anlaesse-aus-geloeschten-skills.md` (26.12.2026)
 
 Seit dem Wissensbaum-Umbau S4 (02.12.2026) liegen die Kurzfassungen als Blätter unter
 `.claude/baum/`; die Wurzel `.claude/rules/00-wurzel.md` trägt nur den Kern und die
@@ -36,9 +37,8 @@ Blätter-Zeilen. Die Dateinamen oben sind die alten Regeldateien; wo ihr Inhalt 
 | `CLAUDE.md` „Codegestalt und Oberfläche“ | `bauen/regeln/codegestalt-und-oberflaeche.md` |
 | `CLAUDE.md` „Vor dem Commit“ | `bauen/regeln/vor-dem-commit.md` |
 
-`60-codegestalt.md` (seit 26.09.2026) hat keinen Volltext hier: Er steht im Skill
-`sauberer-code`, beide verwaltet aus `anime-kalender-de/.claude/`
-— dort ändern.
+`60-codegestalt.md` (seit 26.09.2026) hat keinen Volltext hier; Vorgehen beim Zerlegen: Skill
+`zerlegen`.
 
 **Warum geteilt** (Daniel, 26.09.2026: „you reach token limit too quickly"): Die Regeln waren
 auf 57,6 KB gewachsen, rund 15.000 Token in jeder Sitzung, und Anthropic empfiehlt für

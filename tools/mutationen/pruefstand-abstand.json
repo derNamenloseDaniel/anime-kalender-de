@@ -1,0 +1,8 @@
+[
+  {"name":"Mindestabstand fällt weg","datei":"worker/src/ereignisse-buendeln.ts","zeile":36,"suche":"vorigeFassung + ABSTAND_MS)","ersetze":"0)","tests":["npx tsx tools/worker-stand-fassung.test.ts"]},
+  {"name":"Mindestabstand ein Zehntel","datei":"worker/src/ereignisse-buendeln.ts","zeile":25,"suche":"export const ABSTAND_MS = 120_000","ersetze":"export const ABSTAND_MS = 12_000","tests":["npx tsx tools/worker-stand-fassung.test.ts"]},
+  {"name":"früheste statt späteste Zeit","datei":"worker/src/ereignisse-buendeln.ts","zeile":36,"suche":"return Math.max(Math.min(","ersetze":"return Math.min(Math.min(","tests":["npx tsx tools/worker-stand-fassung.test.ts"]},
+  {"name":"Höchstfrist fällt weg","datei":"worker/src/ereignisse-buendeln.ts","zeile":36,"suche":"Math.min(jetzt + ENTPRELLEN_MS, erster + HOECHSTFRIST_MS)","ersetze":"jetzt + ENTPRELLEN_MS","tests":["npx tsx tools/worker-stand-fassung.test.ts"]},
+  {"name":"Objekt reicht die vorige Fassung nicht durch","datei":"worker/src/ereignisse.ts","zeile":49,"suche":"alarmZeit(jetzt, erster, vorige)","ersetze":"alarmZeit(jetzt, erster, 0)","tests":["npx tsx tools/worker-stand-fassung.test.ts"]},
+  {"name":"Objekt liest den Serienbeginn statt der Fassung","datei":"worker/src/ereignisse.ts","zeile":48,"suche":"const vorige = (await this.state.storage.get<number>(FASSUNG)) ?? 0\n    await this.state.storage.setAlarm","ersetze":"const vorige = (await this.state.storage.get<number>(SERIE_BEGINN)) ?? 0\n    await this.state.storage.setAlarm","tests":["npx tsx tools/worker-stand-fassung.test.ts"]}
+]

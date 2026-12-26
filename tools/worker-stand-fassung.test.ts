@@ -6,7 +6,7 @@
  * Aufruf: `npx tsx tools/worker-stand-fassung.test.ts`
  */
 import { Ereignisse } from '../worker/src/ereignisse.ts'
-import { alarmZeit, typDerNachricht } from '../worker/src/ereignisse-buendeln.ts'
+import { ABSTAND_MS, alarmZeit, typDerNachricht } from '../worker/src/ereignisse-buendeln.ts'
 import { beantworteStand, standWege } from '../worker/src/pruefung-stand-fassung.ts'
 import { ausCacheFuer } from '../worker/src/cache-kurz.ts'
 import { type Env } from '../worker/src/env.ts'
@@ -40,8 +40,13 @@ const senden = (typ: string) =>
 const fassung = async () => (await (await objekt.fetch(new Request('https://ereignisse/fassung'))).text())
 
 console.log('Entprellen')
-pruefe(alarmZeit(1000, 1000) === 1000 + 2000, 'einzelne Meldung: Alarm 2 s später')
-pruefe(alarmZeit(1000 + 14_000, 1000) === 1000 + 15_000, 'spät in der Serie: Höchstfrist ab der ersten Meldung')
+const T = 1_000_000
+pruefe(ABSTAND_MS === 120_000, 'Mindestabstand 2 min')
+pruefe(alarmZeit(T, T, 0) === T + 2000, 'einzelne Meldung: Alarm 2 s später')
+pruefe(alarmZeit(T + 14_000, T, 0) === T + 15_000, 'spät in der Serie: Höchstfrist ab der ersten Meldung')
+pruefe(alarmZeit(T, T, T - 5_000) === T + 115_000, 'kurz nach der vorigen Fassung: Rest des Abstands')
+pruefe(alarmZeit(T + 60_000, T, T - 5_000) === T + 115_000, 'Dauerfeuer schiebt den Abstand nicht weiter')
+pruefe(alarmZeit(T, T, T - 118_000) === T + 2000 && alarmZeit(T, T, T - 117_999) === T + 2001, 'Grenze: ab 118 s Pause gilt wieder die kurze Frist')
 
 const start = jetzt
 for (let i = 0; i < 30; i++) {
@@ -60,9 +65,30 @@ pruefe(nachricht.typ === 'pruefung' && nachricht.v === jetzt, 'Nachricht {typ:pr
 pruefe((await fassung()) === String(nachricht.v), 'Fassung im Speicher = gesendetes v')
 pruefe(!speicher.has('serieBeginn'), 'Serie beendet')
 
+/* Ein Durchgang von 30 min mit einer Meldung je 5 s: höchstens eine Fassung je Abstand, die letzte Meldung kommt an. */
+const vorDurchgang = gesendet.length
+const ende = jetzt + 30 * 60_000
+let letzteMeldung = 0
+alarm = null
+while (jetzt < ende) {
+  if (alarm !== null && alarm <= jetzt) {
+    alarm = null
+    await objekt.alarm()
+  }
+  await senden('pruefung')
+  letzteMeldung = jetzt
+  jetzt += 5000
+}
+pruefe(alarm !== null && alarm > letzteMeldung && alarm <= letzteMeldung + ABSTAND_MS, 'nach der letzten Meldung steht noch ein Alarm aus, spätestens nach dem Abstand')
+jetzt = alarm!
+await objekt.alarm()
+const fassungen = gesendet.length - vorDurchgang
+pruefe(fassungen >= 14 && fassungen <= 16, `30 min Durchgang: ${fassungen} Fassungen, eine je 2 min`)
+
+jetzt += ABSTAND_MS
 await senden('pruefung')
 const zweiteSerie = alarm
-pruefe(zweiteSerie === jetzt + 2000, 'nächste Serie beginnt neu (2 s)')
+pruefe(zweiteSerie === jetzt + 2000, 'nach einer Pause beginnt die nächste Serie neu (2 s)')
 jetzt += 1500
 await senden('pruefung')
 pruefe(alarm === jetzt + 2000, 'Meldung nach 1,5 s schiebt den Alarm weiter')

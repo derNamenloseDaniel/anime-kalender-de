@@ -45,7 +45,8 @@ export class Ereignisse implements DurableObject {
   private async buendeln(jetzt: number): Promise<void> {
     const erster = (await this.state.storage.get<number>(SERIE_BEGINN)) ?? jetzt
     await this.state.storage.put(SERIE_BEGINN, erster)
-    await this.state.storage.setAlarm(alarmZeit(jetzt, erster))
+    const vorige = (await this.state.storage.get<number>(FASSUNG)) ?? 0
+    await this.state.storage.setAlarm(alarmZeit(jetzt, erster, vorige))
   }
 
   /**

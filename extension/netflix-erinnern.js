@@ -316,6 +316,12 @@ const NETFLIX_UMLEITUNG_NACH_MS = 1500
 /* Wie überall bei `zuletztGeoeffnet`: ein Sprung, der länger her ist, gehört nicht mehr dem Durchgang. */
 const NETFLIX_UMLEITUNG_BIS_MS = 60 * 1000
 
+/** Was der Endkasten bei einer Störung der Wiedergabe sagt: M7020 heißt bei Netflix „scheinbar in mehr als einem Browser oder Tab“. */
+globalThis.akNetflixStoerungText = (code) =>
+  code === 'M7020'
+    ? 'Netflix läuft noch in einem anderen Tab oder Browser (M7020). Dort schließen, dann neu starten'
+    : `Netflix meldet ${code}. Andere Netflix-Tabs schließen, dann neu starten`
+
 /** Stellt eine Störung im Durchlauf fest; Titel-Codes im selbsttätigen Durchgang merken sich `titelSperre`. */
 globalThis.akNetflixStoerung = (durchlauf, code, o) => {
   durchlauf.stoerung = code
@@ -324,6 +330,7 @@ globalThis.akNetflixStoerung = (durchlauf, code, o) => {
   durchlauf.titelSperre = durchlauf.selbst && !/^M7/.test(code) ? { code, reihe: String(o.ziel ?? o.reihe) } : null
   /* Der Vorfall geht nur raus, wo der Durchgang anhält: ein übersprungener Titel steht in der Endliste. */
   if (!durchlauf.titelSperre) {
+    if (/^M7/.test(code)) durchlauf.abbruchGrund = globalThis.akNetflixStoerungText(code)
     void o.vorfall('stoerung', { reihe: o.reihe, folge_nr: o.folge, text: `Netflix meldet ${code} — Durchlauf abgebrochen` })
   }
 }

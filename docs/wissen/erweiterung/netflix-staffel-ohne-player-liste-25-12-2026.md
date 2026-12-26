@@ -11,7 +11,11 @@ Folgenzahl und Ladereihenfolge bestimmen nie eine Nummer. Die Folgenzahl kann nu
 
 **Netflix wechselt die Beschriftung vor der Liste** (angenommen, nicht gemessen): Die Gruppe, die vor dem Klick zu sehen war, zählt nach dem Klick nicht. War sie die gesuchte, geht es einmal über einen anderen Eintrag.
 
-**Nicht erkannt** (gleiche Folgentitel, Staffel mit Namen statt Nummer, Seite zeigt keine Titel): Der Lauf startet nicht, die Leiste sagt „Staffel nicht erkannt, nicht gemeldet“, der Sammeldurchgang stellt den Titel mit diesem Grund zurück und versucht ihn nicht sofort noch einmal.
+**Gleiche Folgentitel** (Rainbow High, 81397437: Staffel 2 und 3 mit je „Teil 1“ bis „Teil 5“, 26.12.2026): Neben dem Titel zählt die Beschreibung der Folge (`contextualSynopsis.text`), wenn sie nur in einer Staffel vorkommt. Je Folge zählt ein Treffer.
+
+**Halt mit M7020** heißt bei Netflix: scheinbar in mehr als einem Browser oder Tab. Der Endkasten nennt das jetzt samt Abhilfe; vorher stand dort nur „abgebrochen“.
+
+**Nicht erkannt** (gleiche Folgentitel und Beschreibungen, Staffel mit Namen statt Nummer, Seite zeigt keine Titel): Der Lauf startet nicht, die Leiste sagt „Staffel nicht erkannt, nicht gemeldet“, der Sammeldurchgang stellt den Titel mit diesem Grund zurück und versucht ihn nicht sofort noch einmal.
 
 **Kennung des Titels:** nur, wenn jede Serienstaffel dieselbe trägt oder genau ein Eintrag zur Netflix-Nummer gehört und nicht kürzer ist als die Gruppe. Das gilt nur für Prüflisten in Netflix-Zählung (`laut`).
 

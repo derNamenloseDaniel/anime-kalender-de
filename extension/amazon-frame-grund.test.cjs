@@ -75,7 +75,7 @@ function ladeFrame({ pfad, titel, text }) {
     },
     chrome: { runtime: { id: 'test' }, storage: { local: { get: () => ({ amazonErledigt: {}, amazonSuche: {} }), set: () => Promise.resolve() } } },
     window: fenster,
-    MutationObserver: class { observe() {} },
+    MutationObserver: class { observe() {} disconnect() {} takeRecords() { return [{}] } /* meldet immer „geändert" */ },
     requestAnimationFrame: () => 0,
     fetch: () => Promise.resolve({ ok: true, json: () => Promise.resolve({}) }),
     setInterval: () => 0,

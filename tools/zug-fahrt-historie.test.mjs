@@ -23,6 +23,8 @@ const KOPF_DATEI = 'public/data/datenbank-kopf.json'
 const CODE = 'web/src/q.ts'
 const JETZT = new Date('2026-12-26T10:00:00Z')
 delete process.env.GITHUB_STEP_SUMMARY
+// Ein Mutant, der den Pfad beim Schreiben verkürzt, träfe sonst die echten Dateien unter data/.
+process.chdir(wurzel)
 
 // Form der echten Datei: je Schlüssel eine Zuordnung, alles in einer Zeile ohne Zeilenende.
 const BASIS = {
@@ -285,6 +287,7 @@ console.log('Herkunft: nur genau die Lösung der Fahrt gilt')
   pruefe('Code-Konflikt von Hand gelöst → fremd, nennt nur die Code-Datei', r.art === 'fremd' && r.grund.endsWith(`(kein sauberer Merge: Konflikt in ${CODE})`), r)
 }
 
+process.chdir(os.tmpdir())
 rmSync(wurzel, { recursive: true, force: true })
 if (fehler.length > 0) {
   console.error(`zug-fahrt-historie.test: ${fehler.length} Fehler`)

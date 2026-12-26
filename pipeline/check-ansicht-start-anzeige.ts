@@ -108,20 +108,8 @@ if (process.argv[2] === 'pool-fehlt') {
   process.exit(0)
 }
 
-console.log('\nDas Paket der Ansicht')
-{
-  const vorher = geladen('SeitenAnsicht.tsx')
-  await paketVorab('datenbank')
-  await paketVorab('woche')
-  pruefe('Kalender und Datenbank laden keins', !geladen('SeitenAnsicht.tsx') && !geladen('NewsView.tsx'))
-  await paketVorab('verpasst')
-  const bild = (favoriten: number[]) => renderToStaticMarkup(h(SeitenAnsichtLazy, { route: { view: 'verpasst', date: HEUTE } as never, ersetze() {}, data: metaDataset(META as never), favorites: new Set(favoriten), oeffne() {} }))
-  pruefe('„Verpasst?“ ohne Favoriten: nur das kleine Paket ist da', bild([]).includes('Markiere Titel') && bild([900001]).includes('data-ladeplatz') && !bild([900001]).includes('verpasst-titel'), [bild([]).slice(0, 80), bild([900001]).slice(0, 80)])
-  pruefe('(vorher war keins geladen)', !vorher)
-}
-
-/* Die übrigen einmal vorab: Der Hook wartet auf sie, der erste Import dauert unter Node Sekunden. */
-const holtSelbst = async (view: 'abo' | 'news', datei: string) => {
+/** Der Hook allein, ohne eine Ansicht zu zeichnen. */
+const holtSelbst = async (view: 'abo' | 'news' | 'verpasst', datei: string) => {
   let stand: ReturnType<typeof useStartdaten> | undefined
   const Probe = () => { stand = useStartdaten({ view, date: HEUTE, filters: {} } as never, HEUTE); return null }
   const wurzel = createRoot(dom.wurzel as unknown as Element)
@@ -130,11 +118,27 @@ const holtSelbst = async (view: 'abo' | 'news', datei: string) => {
   pruefe(`${view}: der Start holt das Paket selbst, nicht erst das Zeichnen`, geladen(datei) && stand?.data !== undefined, [geladen(datei), stand?.data !== undefined])
   await act(async () => wurzel.unmount())
 }
+
+console.log('\nDas Paket der Ansicht')
+await fehltMeta()
 {
+  const vorher = geladen('SeitenAnsicht.tsx')
+  await paketVorab('datenbank')
+  await paketVorab('woche')
+  pruefe('Kalender und Datenbank laden keins', !geladen('SeitenAnsicht.tsx') && !geladen('NewsView.tsx'))
+  await holtSelbst('verpasst', 'verpasst/VerpasstLeer.tsx')
+  const bild = (favoriten: number[]) => renderToStaticMarkup(h(SeitenAnsichtLazy, { route: { view: 'verpasst', date: HEUTE } as never, ersetze() {}, data: metaDataset(META as never), favorites: new Set(favoriten), oeffne() {} }))
+  pruefe('„Verpasst?“ ohne Favoriten: nur das kleine Paket ist da', bild([]).includes('Markiere Titel') && bild([900001]).includes('data-ladeplatz') && !bild([900001]).includes('verpasst-titel'), [bild([]).slice(0, 80), bild([900001]).slice(0, 80)])
+  pruefe('(vorher war keins geladen)', !vorher)
+}
+
+/* Die übrigen einmal vorab: Der Hook wartet auf sie, der erste Import dauert unter Node Sekunden. */
+/** Zuerst von allen: `meta.json` wird je Seite nur einmal geholt. */
+async function fehltMeta(): Promise<void> {
   fehlt = 'meta.json'
   const warnung = console.warn
   console.warn = () => {}
-  const Probe = () => { useStartdaten({ view: 'abo', date: HEUTE, filters: {} } as never, HEUTE); return null }
+  const Probe = () => { useStartdaten({ view: 'verpasst', date: HEUTE, filters: {} } as never, HEUTE); return null }
   const wurzel = createRoot(dom.wurzel as unknown as Element)
   await act(async () => wurzel.render(h(Probe)))
   await bis(() => VOLLE.every((d) => gefragt.includes(d)))
@@ -156,6 +160,7 @@ type Stand = ReturnType<typeof useStartdaten>
 async function starte(view: string, nachher: (stand: () => Stand, wechsle: (r: object) => Promise<void>) => Promise<void>, title?: number): Promise<void> {
   gefragt = []
   takte = []
+  wahlen.clear()
   let stand: Stand | undefined
   let route = { view, title, date: HEUTE, filters: {} } as never
   const Probe = () => { stand = useStartdaten(route, HEUTE); return null }
@@ -177,6 +182,7 @@ for (const [view, datei] of [['news', 'news-kopf.json'], ['entdecken', 'entdecke
     pruefe(`${view}: die Ansicht hat Daten aus ${datei}, keine volle Datei ist angefragt`, stand().data?.teil === true && stand().voll === undefined && jeGefragt.has(datei) && volle() === 0, gefragt)
     await bilderFertig()
     await runde()
+    pruefe(`${view}: gewartet wird auf die Bilder der Ansicht`, view === 'verpasst' || [...wahlen].join() === 'main img', [...wahlen])
     pruefe(`${view}: nach den Bildern kommen die vollen Dateien und lösen den Ausschnitt ab`, volle() === 3 && stand().voll !== undefined && stand().data === stand().voll && stand().data?.teil === undefined, [gefragt, takte.length])
   })
 }
@@ -229,7 +235,7 @@ console.log('\n„Verpasst?“')
   const ausschnitt = zeige(metaDataset(META as never), [900001])
   pruefe('mit Favoriten und erst `meta.json`: Überschrift und Ladeplatz, kein „nichts verpasst“', ausschnitt.includes('Folge verpasst?') && ausschnitt.includes('data-ladeplatz') && !ausschnitt.includes('<p class="mt-6'), ausschnitt)
   pruefe('ohne Favoriten und erst `meta.json`: der Satz, kein Ladeplatz', zeige(metaDataset(META as never), []) === leer)
-  pruefe('Überschrift und Einleitung im Wortlaut', leer.includes('Folge verpasst?') && leer.includes('Erschienen, aber noch nicht gesehen.'))
+  pruefe('Überschrift und Einleitung im Wortlaut', leer.replace(/<[^>]*>/g, '').startsWith('Folge verpasst? – deine FavoritenErschienen, aber noch nicht gesehen.'))
   const liste = zeige(voll, [900001])
   pruefe('mit dem vollen Datensatz: die Liste, kein Ladeplatz', liste.includes('Titel 900001') && !liste.includes('data-ladeplatz'))
   pruefe('mit Favoriten ohne Verpasstes: der Satz wie bisher', zeige(voll, [900077]).includes('<p class="mt-6') && !zeige(voll, [900077]).includes('data-ladeplatz'))

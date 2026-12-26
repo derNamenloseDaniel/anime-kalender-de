@@ -25,7 +25,7 @@ import type { PaketGruppe } from './vite-vorladen-pakete.ts'
  * Den Reiter nennt die Raute oder, bei leerer Raute, der Pfad (`/saison/`, wie `parseHash`). Bis 26.12.2026 las das Skript nur die Raute und hielt jede Seite eines Reiters
  * für die Woche: Sie holte die Wochen-Datei umsonst und erst nach dem Bündel die vollen Dateien (LCP 5 bis 6 s). „News“ und „Entdecken“ starten aus ihrer Kopfdatei
  * (`window.__akKopf`, `web/src/lib/ansicht-start.ts`), Ansichten ohne Titeldaten aus `meta.json` allein (`NUR_META`; „Verpasst?“ mit Favoriten braucht alles).
- * Das Paket der Ansicht (`pakete`) lädt neben dem Bündel statt danach, ebenso ihr größtes Bild (`kopfBilder`).
+ * Das Paket der Ansicht (`pakete`) lädt neben dem Bündel statt danach (nicht unter einem Panel: dort zählt dessen Bild zuerst), ebenso ihr größtes Bild (`kopfBilder`).
  */
 const VOLL = ['meta', 'titles-core', 'releases', 'events']
 const WOCHE = ['meta', KACHEL_DATEI]
@@ -68,7 +68,7 @@ export function vorladeSkript(opt: VorladeOptionen): string {
             if (${JSON.stringify(NUR_META)}.indexOf(h[0]) >= 0 && (h[0] !== 'verpasst' || !/\\d/.test(localStorage.getItem('favorites') || ''))) nimm = ['meta'];
             else if (koepfe[h[0]] && (h[0] !== 'entdecken' || localStorage.getItem('ecchiZeigen') !== '1' && localStorage.getItem(${JSON.stringify(REISE_SCHLUESSEL)}) === null)) nimm = koepfe[kopf = h[0]];
           }
-          ((pakete.filter(function (g) { return g[0].indexOf(h[0]) >= 0; })[0] || [])[1] || []).forEach(function (p) {
+          if (!q.get('t')) ((pakete.filter(function (g) { return g[0].indexOf(h[0]) >= 0; })[0] || [])[1] || []).forEach(function (p) {
             var l = document.createElement('link');
             if (/\\.css$/.test(p)) { l.rel = 'preload'; l.as = 'style'; } else l.rel = 'modulepreload';
             l.crossOrigin = ''; l.href = p;

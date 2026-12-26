@@ -10,10 +10,8 @@ export interface Paket {
   viteMetadata?: { importedCss: Set<string> }
 }
 
-/** Die Wurzel des nachgeladenen Pakets je Ansicht (`SeitenAnsichtLazy.tsx`, `EmpfehlungLazy.tsx`, `DatenbankBereichLazy.tsx`, `KalenderBereich.tsx`). */
-const WURZELN: Record<AnsichtMitSeite, string> = {
-  monat: 'components/MonthView.tsx',
-  datenbank: 'components/DatenbankBereich.tsx',
+/** Die Wurzel des nachgeladenen Pakets je Ansicht (`SeitenAnsichtLazy.tsx`, `EmpfehlungLazy.tsx`). Monat und Datenbank fehlen: Ihr größtes Bild ist ein Cover, das Paket stritte mit ihm um die Leitung. */
+const WURZELN: Record<Exclude<AnsichtMitSeite, 'monat' | 'datenbank'>, string> = {
   news: 'components/NewsView.tsx',
   saison: 'components/SaisonView.tsx',
   verpasst: 'components/verpasst/VerpasstLeer.tsx',

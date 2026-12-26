@@ -232,6 +232,7 @@ console.log('\nVorladen: Paket und größtes Bild')
   const pakete = sonst('/news/').filter((l) => l.as !== 'image').map((l) => [l.rel, l.as, l.href, l.crossOrigin])
   pruefe('Skript als modulepreload, CSS als preload, beide mit crossorigin wie der Bau sie später anfragt', gleich(pakete, [['modulepreload', undefined, '/assets/News.js', ''], ['preload', 'style', '/assets/News.css', '']]), pakete)
   pruefe('zwei Ansichten teilen ein Paket, andere bekommen keins', sonst('/quellen/').map((l) => l.href).join() === '/assets/Seiten.js' && sonst('/').length === 0 && sonst('/saison/').length === 0)
+  pruefe('unter einem geöffneten Titel kein Paket: Dort zählt das Bild des Panels', lauf('/news/', '#?t=21').sonst.length === 0 && lauf('/', '#/abo?t=21').sonst.length === 0)
   const bilder = (pfad: string, heute?: string) => sonst(pfad, heute).filter((l) => l.as === 'image')
   pruefe('News: das Bild des Tages, am Tag danach das andere, später keins', bilder('/news/').map((b) => b.href).join() === 'heute.jpg' && bilder('/news/', MORGEN).map((b) => b.href).join() === 'morgen.jpg' && bilder('/news/', '2026-12-28').length === 0)
   pruefe('Entdecken: Bilder ohne Tag gelten immer', bilder('/entdecken/', '2027-03-01').map((b) => b.href).join() === 'eins.jpg,zwei.jpg')
@@ -255,7 +256,7 @@ console.log('\nTitelseite: ohne die Listen der Reiter')
 console.log('\nPakete aus dem Bündel')
 {
   const chunk = (fileName: string, wurzel: string | null, imports: string[] = [], css: string[] = [], isEntry = false): [string, Paket] => [fileName, { type: 'chunk', fileName, facadeModuleId: wurzel && `/x/web/src/${wurzel}`, imports, isEntry, viteMetadata: { importedCss: new Set(css) } }]
-  const WURZELN = ['components/MonthView.tsx', 'components/DatenbankBereich.tsx', 'components/SaisonView.tsx', 'components/verpasst/VerpasstLeer.tsx', 'components/empfehlung/EmpfehlungView.tsx', 'components/SeitenAnsicht.tsx']
+  const WURZELN = ['components/SaisonView.tsx', 'components/verpasst/VerpasstLeer.tsx', 'components/empfehlung/EmpfehlungView.tsx', 'components/SeitenAnsicht.tsx']
   const buendel = Object.fromEntries([
     chunk('index.js', null, ['kern.js'], ['index.css'], true), chunk('kern.js', null), chunk('texte.js', null, ['kern.js', 'tief.js', 'fremd.js']), chunk('tief.js', null, ['texte.js'], ['tief.css']),
     chunk('News.js', 'components/NewsView.tsx', ['index.js', 'tief.js'], ['News.css', 'index.css']), ...WURZELN.map((w, i) => chunk(`p${i}.js`, w, ['index.js'])),
@@ -264,7 +265,7 @@ console.log('\nPakete aus dem Bündel')
   const p = ansichtPakete(buendel, '/')
   const von = (a: string) => p.find(([ansichten]) => ansichten.includes(a))?.[1]
   pruefe('Paket, mittelbare Importe (auch im Kreis) und ihr CSS, ohne Fremdes und ohne alles aus dem Start-Bündel', gleich(von('news'), ['/News.js', '/News.css', '/tief.js', '/tief.css', '/texte.js']), von('news'))
-  pruefe('jeder Reiter hat eins, die Textseiten teilen sich eins', ['monat', 'datenbank', 'news', 'saison', 'abo', 'newsletter', 'quellen', 'verpasst', 'entdecken', 'impressum', 'datenschutz'].every((a) => von(a)?.length) && von('abo') === von('impressum') && p.length === 7, p.length)
+  pruefe('jeder Reiter hat eins, die Textseiten teilen sich eins, Monat und Datenbank keins', von('monat') === undefined && von('datenbank') === undefined && ['news', 'saison', 'abo', 'newsletter', 'quellen', 'verpasst', 'entdecken', 'impressum', 'datenschutz'].every((a) => von(a)?.length) && von('abo') === von('impressum') && p.length === 5, p.length)
   const { 'News.js': _, ...ohne } = buendel
   let fehler = ''
   try { ansichtPakete(ohne, '/') } catch (e) { fehler = (e as Error).message }

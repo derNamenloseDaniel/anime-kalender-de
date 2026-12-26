@@ -9,6 +9,7 @@ import { netflixTitelAdresse } from '../lib/netflix-adresse.ts'
 import { netflixAdresseTaugt } from '../../shared/netflix-adresse-pruefung.ts'
 import { todayIso } from '../../shared/time.ts'
 import { ersetztSucheUndMeldetWeg, urteilAmWeg } from '../lib/weg-aus-beleg.ts'
+import { merkeHandWeg } from '../lib/handbeleg-weg.ts'
 import { dubAusDeutschemKanal, ladeDeutscheKanaele } from '../lib/youtube-kanal-deutsch.ts'
 
 /** Anbieter mit „DE ✓" je Titel im vorigen Bestand — auch die geführten Abgänge, sonst verschwände einer beim Bau nach seinem Entstehen. */
@@ -465,6 +466,7 @@ function ergaenzeHandAdressen(titles: Map<number, Title>, checks: Map<string, Du
       if (lautPruefungTot(check.url)) continue
       if (ersetztSucheUndMeldetWeg(title.streams, check)) continue
       title.streams.push({ platform: check.platform, url: check.url, ...urteilAmWeg(check) })
+      merkeHandWeg(title, check.platform)
       ergaenzt++
     }
   }

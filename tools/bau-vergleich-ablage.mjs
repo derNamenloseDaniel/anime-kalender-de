@@ -37,6 +37,12 @@ export const ERSATZ_CACHE_FASSUNG = 4
 export const ablageName = (sha, basisSha, katalogPfad, env) =>
   `${sha.slice(0, 12)}-auf-${basisSha.slice(0, 12)}${sha === basisSha ? '' : '-delta'}-ersatz${ERSATZ_CACHE_FASSUNG}${katalogMarke(katalogPfad)}${umgebungsMarke(env)}`
 
+/** Eine Ablage gilt nur, wenn ihr Bau mit Exit 0 endete; ein am Zeitlimit beendeter Bau („exit null“) hinterlässt einen halben Stand. */
+export function ablageGueltig(ordner) {
+  const protokoll = join(ordner, '_protokoll.txt')
+  return existsSync(protokoll) && /^exit 0\r?\n/.test(readFileSync(protokoll, 'utf8'))
+}
+
 /**
  * `--katalog` (die Datei des Hauptordners, `data/cache/anilist-katalog.json`) oder `--katalog=<Pfad>`; ohne Option gilt
  * `BAU_VERGLEICH_KATALOG`. `positionen` sind Basis und Kandidat.

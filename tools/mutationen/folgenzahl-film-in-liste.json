@@ -44,7 +44,7 @@
   {
     "name": "maengel-regeln.ts folgenzahl-widerspruch: Regel fragt die Handliste nicht",
     "aenderungen": [
-      { "datei": "pipeline/lib/maengel-regeln.ts", "suche": "?? filmInListe(t, k) }", "ersetze": "}", "zeile": 262 }
+      { "datei": "pipeline/lib/maengel-regeln.ts", "suche": "?? filmInListe(t, k) }", "ersetze": "}", "zeile": 273 }
     ],
     "tests": ["npx tsx pipeline/check-maengel-regeln.ts"]
   },

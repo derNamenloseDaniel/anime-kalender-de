@@ -95,7 +95,7 @@ export function schliesseWegeAb({
   streicheMagentaPartner(titles)
 
   begrenzeWege({ titles, alleChecks })
-  ergaenzeWegeNachBegrenzung({ titles, hatteStream, tmdbMehrdeutig, istTot })
+  ergaenzeWegeNachBegrenzung({ titles, hatteStream, tmdbMehrdeutig, istTot, alleChecks, verweiseEntfernt })
 
   fuehreAusgabenZusammen({ alleChecks, titles, tmdbMehrdeutig, anisearch, lautPruefungTot, checksJePlattform })
   kennzeichneDeutschLautJustwatch({ titles, tmdbMehrdeutig, alleChecks })

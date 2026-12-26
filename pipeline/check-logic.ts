@@ -23,6 +23,7 @@ import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'n
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { gzipSync } from 'node:zlib'
+import { amazonKanalName } from './lib/amazon-kanal-name.ts'
 import { englischAusSynonymen, titelAus } from './lib/anisearch-titel.ts'
 import { titelFaellig } from './lib/anisearch-faellig.ts'
 import { bauQuelltext, panelQuelltext, workerQuelltext } from './lib/quelltext.ts'
@@ -4343,7 +4344,9 @@ console.log('\nPrime: ein Handbeleg gilt seiner Adresse:')
   )
   pruefe(
     'ein Kanal mit Amazon-Adresse heißt „Amazon Prime (Kanal)"',
-    bau.includes('w.name = `Amazon Prime (${kanal})`'),
+    bau.includes('w.name = amazonKanalName(w.name)') &&
+      amazonKanalName('ADN') === 'Amazon Prime (ADN)' &&
+      amazonKanalName('Aniverse Amazon Channel') === 'Amazon Prime (Aniverse)',
     '„ADN" mit Amazon-Adresse bei Super Cube (21.09.2026)',
   )
   pruefe(

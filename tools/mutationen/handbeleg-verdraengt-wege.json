@@ -1,0 +1,11 @@
+[
+  { "name": "Kontrolle unmutiert", "aenderungen": [], "tests": ["npx tsx pipeline/check-handbeleg-verdraengt-wege.ts"] },
+  { "name": "N111: 09-2 merkt den angelegten Weg nicht", "datei": "pipeline/bau/09-2-linkpruefung.ts", "suche": "      merkeHandWeg(title, check.platform)", "ersetze": "", "tests": ["npx tsx pipeline/check-handbeleg-verdraengt-wege.ts"] },
+  { "name": "N111: Cartoon-Beleg merkt den angelegten Weg nicht", "datei": "pipeline/bau/cartoon-belege.ts", "suche": "      merkeHandWeg(t, s.platform)", "ersetze": "", "tests": ["npx tsx pipeline/check-handbeleg-verdraengt-wege.ts"] },
+  { "name": "N111: Cartoon-Beleg merkt auch den vorhandenen Weg", "datei": "pipeline/bau/cartoon-belege.ts", "suche": "    if (b.url && (b.dub === true || !jaAdresse.has(s))) s.url = b.url", "ersetze": "    merkeHandWeg(t, s.platform)\n    if (b.url && (b.dub === true || !jaAdresse.has(s))) s.url = b.url", "tests": ["npx tsx pipeline/check-handbeleg-verdraengt-wege.ts"] },
+  { "name": "N111: herkunft handbeleg zählt als eigener Weg", "datei": "pipeline/lib/handbeleg-weg.ts", "suche": "s.herkunft === 'handbeleg' || (handAngelegt", "ersetze": "false || (handAngelegt", "tests": ["npx tsx pipeline/check-handbeleg-verdraengt-wege.ts"] },
+  { "name": "N111: jeder Weg eines gemerkten Titels gilt als Handbeleg-Weg", "datei": "pipeline/lib/handbeleg-weg.ts", "suche": "(handAngelegt.get(titel)?.has(s.platform) ?? false)", "ersetze": "handAngelegt.has(titel)", "tests": ["npx tsx pipeline/check-handbeleg-verdraengt-wege.ts"] },
+  { "name": "N111: ohne jeden Weg zählt wieder alle Streams", "datei": "pipeline/bau/11-2-2-wege-ohne-weg.ts", "suche": "const leer = !ohneHand.size &&", "ersetze": "const leer = !da.plattformen.size &&", "tests": ["npx tsx pipeline/check-handbeleg-verdraengt-wege.ts"] },
+  { "name": "N111: Amazon-Kanal zählt wieder gegen den Beleg-Weg", "datei": "pipeline/bau/11-2-2-wege-ohne-weg.ts", "suche": "? ohneHand : da.plattformen", "ersetze": "? da.plattformen : da.plattformen", "tests": ["npx tsx pipeline/check-handbeleg-verdraengt-wege.ts"] },
+  { "name": "N111: derselbe Anbieter kommt neben dem Beleg-Weg doppelt", "datei": "pipeline/bau/11-2-2-wege-ohne-weg.ts", "suche": "? ohneHand : da.plattformen", "ersetze": "? ohneHand : ohneHand", "tests": ["npx tsx pipeline/check-handbeleg-verdraengt-wege.ts"] }
+]

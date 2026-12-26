@@ -2671,3 +2671,362 @@
   publisher: 'KiKA'
   sources:
     - https://de.wikipedia.org/wiki/Lenas_Ranch
+
+# Abruf 26.12.2026 — Infobox „Premiere_DE = 1. September 2013“, „Sender_DE = Arte“; Sprechertabelle mit deutschen Stimmen; „Die Synchronfassung von 2013 entstand bei der Berliner Synchron“
+- anilistId: -17546
+  title: 'Es war einmal… unsere Erde'
+  von: '2013-09-01'
+  spracheAngenommen: true
+  publisher: 'Arte'
+  sources:
+    - https://de.wikipedia.org/wiki/Es_war_einmal_%E2%80%A6_unsere_Erde
+
+# Abruf 26.12.2026 — „Die Serie startete erstmals am 3. November 2003“; Sprechertabelle mit deutschen Stimmen
+- anilistId: -88450
+  title: 'Momo'
+  von: '2003-11-03'
+  spracheAngenommen: true
+  publisher: 'KiKA'
+  sources:
+    - https://de.wikipedia.org/wiki/Momo_(Zeichentrickserie)
+
+# Abruf 26.12.2026 — „Die deutschsprachige Erstausstrahlung fand vom 30. Dezember 1999 bis zum 3. Februar 2000 in anderer Reihenfolge auf dem Sender RTL II statt.“
+- anilistId: -112603
+  title: 'Prinzessin Sheherazade'
+  von: '1999-12-30'
+  publisher: 'RTL II'
+  sources:
+    - https://de.wikipedia.org/wiki/Sheherazade_(Fernsehserie)
+
+# Abruf 26.12.2026 — Infobox „Premiere_DE = 4. Juli 2014“, „Sender_DE = KIKA“; Sprechertabelle mit deutschen Stimmen
+- anilistId: -46358
+  title: 'Franklin & Freunde'
+  von: '2014-07-04'
+  spracheAngenommen: true
+  publisher: 'KiKA'
+  sources:
+    - https://de.wikipedia.org/wiki/Franklin_und_Freunde
+
+# Abruf 26.12.2026 — Infobox „Premiere_DE = 1. September 2005“, „Sender_DE = KiKA“; Sprechertabelle mit deutschen Stimmen
+- anilistId: -63775
+  title: 'Trotro'
+  von: '2005-09-01'
+  spracheAngenommen: true
+  publisher: 'KiKA'
+  sources:
+    - https://de.wikipedia.org/wiki/Trotro
+
+# Abruf 26.12.2026 — Infobox „Premiere_DE = 17. August 2000“, „Sender_DE = KI.KA“; Sprechertabelle mit deutschen Stimmen; „Sender der Erstausstrahlung im deutschsprachigen Fernsehen ist für beide Staffeln KI.KA.“
+- anilistId: -65740
+  title: 'Pettersson und Findus'
+  von: '2000-08-17'
+  spracheAngenommen: true
+  publisher: 'KiKA'
+  sources:
+    - https://de.wikipedia.org/wiki/Pettersson_und_Findus_(Fernsehserie)
+
+# Abruf 26.12.2026 — „Die deutsche Fassung startete am 2. Januar 1966 im ZDF.“
+- anilistId: -2318
+  title: 'Das Zauberkarussell'
+  von: '1966-01-02'
+  publisher: 'ZDF'
+  sources:
+    - https://de.wikipedia.org/wiki/Das_Zauberkarussell
+
+# Abruf 26.12.2026 — „Im deutschsprachigen Raum erfolgte die Erstausstrahlung der Serie am 20. September 2021 durch den Disney Channel.“; Sprechertabelle mit deutschen Stimmen
+- anilistId: -133470
+  title: 'GhostForce'
+  von: '2021-09-20'
+  spracheAngenommen: true
+  publisher: 'Disney Channel'
+  sources:
+    - https://de.wikipedia.org/wiki/GhostForce
+
+# Abruf 26.12.2026 — Infobox „Premiere_DE = 25. Oktober 2021“, „Sender_DE = Disney Channel“; Sprechertabelle mit deutschen Stimmen
+- anilistId: -128718
+  title: 'Gus - Der klitzekleine Ritter'
+  von: '2021-10-25'
+  spracheAngenommen: true
+  publisher: 'Disney Channel'
+  sources:
+    - https://de.wikipedia.org/wiki/Gus_%E2%80%93_Der_klitzekleine_Ritter
+
+# Abruf 26.12.2026 — „Die deutsche Fassung wurde erstmals ab dem 2. September 2021 auf KiKA gezeigt“
+- anilistId: -112334
+  title: 'Droners'
+  von: '2021-09-02'
+  publisher: 'KiKA'
+  sources:
+    - https://de.wikipedia.org/wiki/Droners
+
+# Abruf 26.12.2026 — „Die deutsche Erstausstrahlung erfolgte am 16. November 2012 auf KiKA“
+- anilistId: -104858
+  title: 'High 5 – Auf Siegestour'
+  von: '2012-11-16'
+  publisher: 'KiKA'
+  sources:
+    - https://de.wikipedia.org/wiki/High_5_%E2%80%93_Auf_Siegestour
+
+# Abruf 26.12.2026 — „In Deutschland wurde die Serie erstmals vom 19. November 2011 bis zum 28. Januar 2012 auf dem KiKA ausgestrahlt.“; Sprechertabelle mit deutschen Stimmen
+- anilistId: -54478
+  title: 'Sherlock Yack – der Zoodetektiv'
+  von: '2011-11-19'
+  spracheAngenommen: true
+  publisher: 'KiKA'
+  sources:
+    - https://de.wikipedia.org/wiki/Sherlock_Yack_%E2%80%93_Der_Zoodetektiv
+
+# Abruf 26.12.2026 — „Die deutsche Erstausstrahlung fand am 27. September 2004 auf dem deutschen Disney Channel statt.“
+- anilistId: -85912
+  title: 'Connie, die kleine Kuh'
+  von: '2004-09-27'
+  publisher: 'Disney Channel'
+  sources:
+    - https://de.wikipedia.org/wiki/Connie,_die_kleine_Kuh
+
+# Abruf 26.12.2026 — Infobox „Premiere_DE = 13. Januar 1987“, „Sender_DE = Südwest 3“; Sprechertabelle mit deutschen Stimmen
+- anilistId: -66745
+  title: 'Ferda Mravenec'
+  von: '1987-01-13'
+  spracheAngenommen: true
+  publisher: 'Südwest 3'
+  sources:
+    - https://de.wikipedia.org/wiki/Ferdy
+
+# Abruf 26.12.2026 — „Die erste deutsche Ausstrahlung erfolgte im Oktober 2021 bei TVNOW.“; Infobox „Premiere_DE = 29. Oktober 2021“
+- anilistId: -129294
+  title: 'Idefix und die Unbeugsamen'
+  von: '2021-10-29'
+  publisher: 'TVNOW'
+  sources:
+    - https://de.wikipedia.org/wiki/Idefix_und_die_Unbeugsamen
+
+# Abruf 26.12.2026 — „Die Erstausstrahlung im deutschsprachigen Raum erfolgte am 27. April 2015 im Disney Channel.“; Sprechertabelle mit deutschen Stimmen
+- anilistId: -82434
+  title: 'Super 4'
+  von: '2015-04-27'
+  spracheAngenommen: true
+  publisher: 'Disney Channel'
+  sources:
+    - https://de.wikipedia.org/wiki/Super_4
+
+# Abruf 26.12.2026 — „Die deutsche Erstausstrahlung fand am 23. April 2011 auf Disney XD statt.“
+- anilistId: -57662
+  title: 'Rekkit Riesenhase'
+  von: '2011-04-23'
+  publisher: 'Disney XD'
+  sources:
+    - https://de.wikipedia.org/wiki/Rekkit_Riesenhase
+
+# Abruf 26.12.2026 — „Die deutsche Erstausstrahlung fand am 17. August 2009 auf KiKA statt.“
+- anilistId: -32705
+  title: 'Gawayn'
+  von: '2009-08-17'
+  publisher: 'KiKA'
+  sources:
+    - https://de.wikipedia.org/wiki/Gawayn
+
+# Abruf 26.12.2026 — Infobox „Premiere_DE = 15. März 2000“, „Sender_DE = Super RTL“; Sprechertabelle mit deutschen Stimmen
+- anilistId: -119454
+  title: 'Norman Normal'
+  von: '2000-03-15'
+  spracheAngenommen: true
+  publisher: 'Super RTL'
+  sources:
+    - https://de.wikipedia.org/wiki/Norman_Normal
+
+# Abruf 26.12.2026 — „Die deutsche Erstausstrahlung fand am 17. August 2000 auf KI.KA statt.“
+- anilistId: -9202
+  title: 'Klinik Hügelheim'
+  von: '2000-08-17'
+  publisher: 'KiKA'
+  sources:
+    - https://de.wikipedia.org/wiki/Klinik_H%C3%BCgelheim
+
+# Abruf 26.12.2026 — Infobox „Premiere_DE = 4. November 1997“, „Sender_DE = Super RTL“; Sprechertabelle mit deutschen Stimmen; „In Deutschland wurde die Serie im November/Dezember 1997 auf Super RTL ausgestrahlt“
+- anilistId: -78298
+  title: 'Einsatz für Elliot Maus'
+  von: '1997-11-04'
+  spracheAngenommen: true
+  publisher: 'Super RTL'
+  sources:
+    - https://de.wikipedia.org/wiki/Einsatz_f%C3%BCr_Elliot_Maus
+
+# Abruf 26.12.2026 — „Die deutsche Erstausstrahlung fand 1997 auf Nickelodeon Deutschland statt.“
+- anilistId: -11951
+  title: 'Die Ritter der Schwafelrunde'
+  zeitraum: '1997'
+  publisher: 'Nickelodeon'
+  sources:
+    - https://de.wikipedia.org/wiki/Die_Ritter_der_Schwafelrunde
+
+# Abruf 26.12.2026 — „In Deutschland erfolgte die Erstausstrahlung der ersten Staffel vom 12. Oktober 1986 bis zum 4. Januar 1987“; Besetzung der Infobox mit deutschen Sprechern
+- anilistId: -40942
+  title: 'Janoschs Traumstunde'
+  von: '1986-10-12'
+  spracheAngenommen: true
+  publisher: 'Das Erste'
+  sources:
+    - https://de.wikipedia.org/wiki/Janoschs_Traumstunde
+
+# Abruf 26.12.2026 — „… die 2024 in der ARD Mediathek Premiere hatte.“, Infobox „Premiere = 22. März 2024“; Besetzung der Infobox mit deutschen Sprechern
+- anilistId: -249463
+  title: 'Friedefeld'
+  von: '2024-03-22'
+  spracheAngenommen: true
+  publisher: 'ARD Mediathek'
+  sources:
+    - https://de.wikipedia.org/wiki/Friedefeld_(Fernsehserie)
+
+# Abruf 26.12.2026 — „Die deutsche Erstausstrahlung erfolgte am 19. November 2018 auf Disney XD.“
+- anilistId: -102921
+  title: 'Astro-Küken im All'
+  von: '2018-11-19'
+  publisher: 'Disney XD'
+  sources:
+    - https://de.wikipedia.org/wiki/Astro-K%C3%BCken_im_All
+
+# Abruf 26.12.2026 — Infobox „Premiere = 8. März 2019“, „Sender = ARD“, Episodenliste (Erstausstrahlung Deutschland) ab 23. März 2019, daher nur der Monat; Sprechertabelle mit deutschen Stimmen
+- anilistId: -89728
+  title: 'Arthur und die Freunde der Tafelrunde'
+  zeitraum: 'März 2019'
+  spracheAngenommen: true
+  publisher: 'ARD'
+  sources:
+    - https://de.wikipedia.org/wiki/Arthur_und_die_Freunde_der_Tafelrunde
+
+# Abruf 26.12.2026 — „Die Erstausstrahlung in Deutschland erfolgte am 16. Februar 2021 auf KiKA.“; Sprechertabelle mit deutschen Stimmen
+- anilistId: -74974
+  title: 'Power Sisters'
+  von: '2021-02-16'
+  spracheAngenommen: true
+  publisher: 'KiKA'
+  sources:
+    - https://de.wikipedia.org/wiki/Power_Sisters
+
+# Abruf 26.12.2026 — „Die deutsche Erstausstrahlung fand am 21. Oktober 2015 auf KIKA statt.“
+- anilistId: -82065
+  title: 'Zoom - Der weiße Delfin'
+  von: '2015-10-21'
+  publisher: 'KiKA'
+  sources:
+    - https://de.wikipedia.org/wiki/Zoom_%E2%80%93_Der_wei%C3%9Fe_Delfin
+
+# Abruf 26.12.2026 — „Die deutsche Erstausstrahlung fand am 1. Dezember 2013 im KiKA statt“
+- anilistId: -67107
+  title: 'Die Abenteuer des jungen Marco Polo'
+  von: '2013-12-01'
+  publisher: 'KiKA'
+  sources:
+    - https://de.wikipedia.org/wiki/Die_Abenteuer_des_jungen_Marco_Polo
+
+# Abruf 26.12.2026 — „Die deutschsprachige Ausstrahlung begann am 28. April 2014 auf KiKA.“
+- anilistId: -46410
+  title: 'Weißt du eigentlich, wie lieb ich dich hab?'
+  von: '2014-04-28'
+  publisher: 'KiKA'
+  sources:
+    - https://de.wikipedia.org/wiki/Wei%C3%9Ft_du_eigentlich,_wie_lieb_ich_dich_hab%3F_(Fernsehserie)
+
+# Abruf 26.12.2026 — Infobox „Premiere = 6. April 2010“, „Sender = Kinderkanal“; Figurentabelle mit deutschen Sprechern
+- anilistId: -41302
+  title: 'JoNaLu'
+  von: '2010-04-06'
+  spracheAngenommen: true
+  publisher: 'KiKA'
+  sources:
+    - https://de.wikipedia.org/wiki/JoNaLu
+
+# Abruf 26.12.2026 — Episodenliste, Spalte „deutsche Erstausstrahlung“: „26. September 2003“
+- anilistId: -71514
+  title: 'Jasper, der Pinguin'
+  von: '2003-09-26'
+  publisher: 'KiKA'
+  sources:
+    - https://de.wikipedia.org/wiki/Jasper,_der_Pinguin
+
+# Abruf 26.12.2026 — „Die deutsche Erstausstrahlung der ersten Staffel fand am 19. Februar 2001 auf Super RTL statt“
+- anilistId: -65397
+  title: 'Die Abenteuer der Prudence Petitpas'
+  von: '2001-02-19'
+  publisher: 'Super RTL'
+  sources:
+    - https://de.wikipedia.org/wiki/Die_Abenteuer_der_Prudence_Petitpas
+
+# Abruf 26.12.2026 — „Die deutsche Erstausstrahlung fand am 20. Februar 1995 auf Premiere statt.“
+- anilistId: -94228
+  title: 'Der Märchenkater erzählt'
+  von: '1995-02-20'
+  publisher: 'Premiere'
+  sources:
+    - https://de.wikipedia.org/wiki/Der_M%C3%A4rchenkater_erz%C3%A4hlt
+
+# Abruf 26.12.2026 — „Klincus – Die fantastische Welt von Frondosa ist eine deutsche Animationsserie, welche am 9. November 2024 erstmals auf KiKA ausgestrahlt wurde.“; Sprechertabelle mit deutschen Stimmen
+- anilistId: -280563
+  title: 'Klincus - Die fantastische Welt von Frondosa'
+  von: '2024-11-09'
+  spracheAngenommen: true
+  publisher: 'KiKA'
+  sources:
+    - https://de.wikipedia.org/wiki/Klincus_%E2%80%93_Die_fantastische_Welt_von_Frondosa
+
+# Abruf 26.12.2026 — „erstmals in Deutschland am 16. Januar 2023 auf Disney Channel ausgestrahlt wurde.“; Sprechertabelle mit deutschen Stimmen
+- anilistId: -217328
+  title: 'Halbe Helden'
+  von: '2023-01-16'
+  spracheAngenommen: true
+  publisher: 'Disney Channel'
+  sources:
+    - https://de.wikipedia.org/wiki/Halbe_Helden
+
+# Abruf 26.12.2026 — „die deutschsprachige Erstausstrahlung am 29. Oktober 2022 über RTL+ statt.“
+- anilistId: -128023
+  title: 'Jade Armor'
+  von: '2022-10-29'
+  publisher: 'RTL+'
+  sources:
+    - https://de.wikipedia.org/wiki/Jade_Armor
+
+# Abruf 26.12.2026 — „Die Erstausstrahlung der 26 Folgen fanden vom 11. Oktober 2002 bis zum 15. November 2002 bei KI.KA statt.“; Sprechertabelle mit deutschen Stimmen
+- anilistId: -94395
+  title: 'Timm Thaler'
+  von: '2002-10-11'
+  spracheAngenommen: true
+  publisher: 'KiKA'
+  sources:
+    - https://de.wikipedia.org/wiki/Timm_Thaler_(Zeichentrickserie)
+
+# Abruf 26.12.2026 — „Die Zeichentrickserie wurde erstmals am 9. April 2012 auf KiKA sowie später am 6. Mai 2012 im ZDF ausgestrahlt.“; Sprechertabelle mit deutschen Stimmen
+- anilistId: -75464
+  title: 'Die wilden Kerle'
+  von: '2012-04-09'
+  spracheAngenommen: true
+  publisher: 'KiKA'
+  sources:
+    - https://de.wikipedia.org/wiki/Die_Wilden_Kerle_(Fernsehserie)
+
+# Abruf 26.12.2026 — Infobox „Premiere = 11. November 2005“, „Sender = KiKa“; „Dirk Bach sprach in der deutschsprachigen Synchronisation den Erzähler und alle Charaktere der Filme“
+- anilistId: -41216
+  title: 'TOM & das Erdbeermarmeladebrot mit Honig'
+  von: '2005-11-11'
+  spracheAngenommen: true
+  publisher: 'KiKA'
+  sources:
+    - https://de.wikipedia.org/wiki/Tom_und_das_Erdbeermarmeladebrot_mit_Honig
+
+# Abruf 26.12.2026 — Infobox „Premiere_DE = 4. Oktober 2003“, „Sender_DE = Super RTL“; Liste „Deutsche Synchronsprecher“
+- anilistId: -51891
+  title: 'Hugo, das Dschungeltier'
+  von: '2003-10-04'
+  spracheAngenommen: true
+  publisher: 'Super RTL'
+  sources:
+    - https://de.wikipedia.org/wiki/Hugo,_das_Dschungeltier_%E2%80%93_Die_Serie
+
+# Abruf 26.12.2026 — „Deutsche Erstausstrahlung war am 30. April 1988 auf RTL plus.“
+- anilistId: -14130
+  title: 'Lady Lockenlicht'
+  von: '1988-04-30'
+  publisher: 'RTLplus'
+  sources:
+    - https://de.wikipedia.org/wiki/Lady_Lockenlicht

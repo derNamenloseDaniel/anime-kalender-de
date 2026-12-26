@@ -7,7 +7,7 @@ import { loadDubChecks, neinHandbelege } from '../lib/dub-confirmed.ts'
 import { setzeTelekomAnnahme, type JwAngebot } from '../lib/telekom-annahme.ts'
 import { entfernteVerweise, ergaenzeWegeOhneWeg, type JwEintrag } from './11-2-2-wege-ohne-weg.ts'
 import { crKatalogNeinAusDateien } from '../lib/cr-katalog-nein.ts'
-import { kaufVerworfenZeile, mitStaffelTreffer, staffelOffenZeile, staffelPruefZeile, staffelVerworfenZeile, type StaffelVerworfen } from './11-2-5-wege-nach-begrenzung.ts'
+import { kaufVerworfenZeile, mitStaffelTreffer, staffelOffenZeile, staffelPruefZeile, staffelSeitenZeile, staffelVerworfenZeile, type StaffelVerworfen } from './11-2-5-wege-nach-begrenzung.ts'
 import { folgestaffelBilanz, folgestaffelZeile, mitFolgestaffelEintraegen, neueFolgestaffelIds, wegeZahlen } from './11-2-6-folgestaffel-eintraege.ts'
 import { ergaenzeAboWege, handJaOhneAdresse, type JwAbo } from './11-2-3-abo-wege.ts'
 import { ergaenzeJwWeitereWege } from './11-2-7-jw-weitere-wege.ts'
@@ -76,6 +76,7 @@ export function ergaenzeWegeAusJustwatch({ titles, tmdbMehrdeutig, istTot }: Run
   log(kaufVerworfenZeile('erste Runde', verworfen))
   log(staffelOffenZeile('erste Runde', verworfen))
   log(staffelPruefZeile('erste Runde', verworfen))
+  log(staffelSeitenZeile('erste Runde', verworfen))
   const spaeter = mitStaffelTreffer(roh, titles, undefined, true)
   legeWegeAn({ titles, tmdbMehrdeutig, istTot }, basis, spaeter)
   verlinkeBezugswege({ titles, tmdbMehrdeutig, istTot }, spaeter as JwAngebote)

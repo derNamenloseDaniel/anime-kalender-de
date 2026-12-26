@@ -456,6 +456,7 @@ pipeline/check-handbeleg-nummernsprung.ts
 pipeline/check-nummernsprung-markieren.ts
 pipeline/check-handbeleg-serienton.ts
 pipeline/check-handbeleg-staffelzaehlung.ts
+pipeline/check-handbeleg-verdraengt-wege.ts
 pipeline/check-handbeleg-weg.ts
 pipeline/check-handbelege-anbieter-zaehlung-lauf.ts
 pipeline/check-handbelege-erstausgabe-lauf.ts
@@ -473,6 +474,7 @@ pipeline/check-hauptrelease.ts
 pipeline/check-herkunft-je-folge.ts
 pipeline/check-herkunftsfilter.ts
 pipeline/check-herkunftsland.ts
+pipeline/check-herkunft-zeile.ts
 pipeline/check-hinweis-anzeige.ts
 pipeline/check-hoechstens-ratsche.ts
 pipeline/check-horizonte-kachel.ts
@@ -1360,3 +1362,4 @@ pipeline/check-folgentitel-wikipedia.ts
 pipeline/check-termin-ab-meldung.ts
 pipeline/check-termin-bekannt.ts
 pipeline/check-erstausgabe-exklusiv.ts
+pipeline/check-film-name.ts

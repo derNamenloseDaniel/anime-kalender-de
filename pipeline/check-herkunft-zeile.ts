@@ -20,7 +20,7 @@ function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
 }
 
 const titel = (mehr: object): Title => ({ id: -900001, titleEn: 'Fixture', format: 'TV', genres: [], streams: [], westlich: true, ...mehr }) as unknown as Title
-const t = ((k: string, v?: object) => translate('de', k as never, v as never)) as never
+const t = translate as never
 const zeile = (land: string) => renderToStaticMarkup(h(HerkunftZeile, { title: titel({ land }), t }))
 /* Das Blau im Sternenfeld gibt es nur in der US-Flagge. */
 const US_BLAU = '#3c3b6e'

@@ -1,0 +1,63 @@
+# Titel hinter dem Schalter „ohne deutsche Synchro“ mit eigenem Text in `data/handlung-eigen.yaml` (Januar-Starts 2027), 26.12.2026.
+# Ohne Satz, weil der Text nur die Reihe beschreibt: 169579, 189323.
+- id: 177704
+  satz: "Mash kann nicht zaubern, hat dafür Muskeln und tritt zur Endprüfung der angehenden Gottesseher an, während im Verborgenen neue Attentäter bereitstehen."
+  quellen: [eigen]
+  geprueftAm: 2026-12-26
+- id: 186822
+  satz: "Aya schwärmt für einen Plattenverkäufer und ahnt nicht, dass dahinter ihre stille Sitznachbarin Mitsuki steckt, die ihr immer näherkommen möchte."
+  quellen: [eigen]
+  geprueftAm: 2026-12-26
+- id: 209661
+  satz: "Wim stärkt mit seiner Magie nur andere und fliegt deshalb aus seiner Gruppe, bis ihm eine Jugendfreundin die Chance bei einem Spitzentrupp verschafft."
+  quellen: [eigen]
+  geprueftAm: 2026-12-26
+- id: 209980
+  satz: "Yuya, früher ein gemobbter Schüler, muss eine neue Kraft meistern, während es für ihn in beiden Welten düsterer wird."
+  quellen: [eigen]
+  geprueftAm: 2026-12-26
+- id: 213052
+  satz: "Nach dem Tod ihres Bruders tröstet Teru nur der unbekannte Daisy per Handy, bis sie beim launischen Hausmeister Kurosaki eine Schuld abarbeiten muss."
+  quellen: [eigen]
+  geprueftAm: 2026-12-26
+- id: 213752
+  satz: "Auf Brautsuche lässt sich der Giftmörder Hikaru weiter vom Heiratsschwindler Mei beraten, nun mischt sich auch seine eigene Familie stärker ein."
+  quellen: [eigen]
+  geprueftAm: 2026-12-26
+- id: 216624
+  satz: "Der schwache Jäger Gong-Ja bekommt im Monsterturm eine der seltensten Fähigkeiten, doch nutzen kann er sie erst, wenn er selbst stirbt."
+  quellen: [eigen]
+  geprueftAm: 2026-12-26
+# Seit PR 8166 im Bestand (deutsche Fassung ab 18), nach ihrem Text bei aniSearch und AniList.
+- id: 5924
+  satz: "Im Japan des 17. Jahrhunderts dreht sich für den gealterten Lebemann Yonosuke alles um eine Wette auf die unnahbare Kurtisane Komurasaki."
+  quellen: [anisearch, anilist]
+  geprueftAm: 2026-12-26
+- id: 17157
+  satz: "Kunststudent Tatsuhiko entdeckt in seinem Tokioter Zimmer ein Guckloch zur Nachbarin Emiru, die ihn erpresst und in ihr heimliches Spiel hineinzieht."
+  quellen: [anisearch, anilist]
+  geprueftAm: 2026-12-26
+- id: 102426
+  satz: "Der angehende Webtoon-Autor Jeong-woo schwärmt für die Musterschülerin Joo-hee und wird zum Mitwisser, als er von ihrem nächtlichen Doppelleben erfährt."
+  quellen: [anilist]
+  geprueftAm: 2026-12-26
+- id: 110270
+  satz: "Die Abenteurer Stunk und Zel ziehen mit dem Engel Crimvael durch die Bordelle einer Fantasywelt und streiten in ihren Kritiken, welche Spezies überzeugt."
+  quellen: [anisearch, anilist]
+  geprueftAm: 2026-12-26
+- id: 115567
+  satz: "Yakuza Yashiro will den rauflustigen Kuga anwerben und scheitert, bis dieser den Arzt Kageyama kennenlernt, der sein Temperament zügeln könnte."
+  quellen: [anisearch, anilist]
+  geprueftAm: 2026-12-26
+- id: 186789
+  satz: "Student Tsuyoshi bekommt Hilfe im Haushalt von seiner verheirateten Tante Yui, und beim gemeinsamen Trinken wird daraus eine verbotene Affäre."
+  quellen: [anisearch, anilist]
+  geprueftAm: 2026-12-26
+- id: 194087
+  satz: "Nach einem weiteren gemeinsamen Abend will Yui wieder vernünftig sein, doch sie und Tsuyoshi fühlen sich unverändert zueinander hingezogen."
+  quellen: [anisearch]
+  geprueftAm: 2026-12-26
+- id: 10009274
+  satz: "Beim Ausflug wird Takeru durch einen Unfall zum Mädchen und mischt sich am Abend unerkannt unter die anderen, um seinen Fantasien nachzugehen."
+  quellen: [anisearch]
+  geprueftAm: 2026-12-26

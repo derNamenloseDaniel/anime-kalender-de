@@ -1,6 +1,6 @@
 import { ANILIST_COVER_BASIS } from '@shared/mappings.ts'
 import { datenAdresse } from './daten-adresse.ts'
-import { gemerkt, holeMitNeuversuch, zusageVon, type NeuversuchOptionen } from './lade-neuversuch.ts'
+import { DatenLadefehler, gemerkt, holeMitNeuversuch, zusageVon, type NeuversuchOptionen } from './lade-neuversuch.ts'
 import { gibGrosseFrei, nachGrossen, nachKopfBild } from './kopf-bild-signal.ts'
 import { ecchiZeigen, istEcchi, ohneEcchi } from './ecchi.ts'
 import { merkeSammelartikel } from './sammel-belege.ts'
@@ -390,54 +390,36 @@ export function loadMeldungen(): Promise<Map<number, Meldung[]>> {
     , () => new Map<number, Meldung[]>())
 }
 
-/** Handlung je Sprache. Deutsch stammt von TMDB, Englisch von AniList. */
+/** Die Angaben eines Titels in `synopses/`, wie `pipeline/lib/handlung-ausliefern.ts` sie ausliefert: unser Satz, nie der Text einer Quelle. */
 export interface Synopsis {
-  de?: string
-  en?: string
-  /**
-   * Woher die deutsche Fassung stammt — aniSearch oder TMDB.
-   *
-   * aniSearch hängt die Quelle als Fließtext an die Beschreibung. Die Pipeline
-   * löst sie heraus, damit sie hier genauso aussieht wie unter einem Termin,
-   * statt einmal im Text zu stehen und einmal als Zeile darunter — und dort
-   * womöglich noch mit dem falschen Namen.
-   */
-  deSource?: { name: string; url: string }
-  asUrl?: string
-  /** Eigener Text aus Fakten mehrerer Quellen: alle Quellen, Lizenz des Textes; `reihe` = beschreibt nur die Reihe, nicht diesen Titel. */
-  eigen?: { quellen: { name: string; url: string }[]; lizenz: string; reihe?: true }
-  /** Ein selbst geschriebener Satz Handlung; `satzReihe` = er beschreibt die Reihe, nicht diesen Titel. */
+  /** Unser Satz zur Handlung genau dieses Titels. */
   satz?: string
-  satzReihe?: true
+  /** Seite des Titels bei der Quelle, die auch seine deutsche Beschreibung führt (aniSearch oder TMDB). */
+  deSource?: { name: string; url: string }
+  /** Eine Beschreibung gibt es nur auf Englisch, bei AniList. */
+  nurEn?: true
+  asUrl?: string
+  /** Zusammenfassung aus Fakten mehrerer Quellen: alle Quellen und ihre Lizenz. */
+  eigen?: { quellen: { name: string; url: string }[]; lizenz: string }
   /** Nur ein Teil der Folgen liegt auf Deutsch vor: Zahl, Quelle und kurzes Zitat daraus. */
   deFolgen?: { n: number; quelle: { name: string; url: string }; zitat: string }
   /** Größtes brauchbares Plakat (TMDB): Pfad, Breite, Höhe — nur für die Vergrößerung des Covers. */
   cg?: [string, number, number]
 }
 
-/**
- * Bereits geholte Gruppen. Eine Gruppe deckt rund neunzig Titel ab, deshalb
- * lohnt das Merken: Wer sich durch eine Serie klickt, trifft oft dieselbe.
- */
-const synopsisGroups = new Map<string, Promise<Record<number, Synopsis>>>()
+/** Eine Gruppe, einmal geholt. Ohne Datei (404) führt sie niemanden; ein Fehlschlag bleibt ein Fehlschlag und wird nicht gemerkt, sonst hieße er „keine Handlung“. */
+const holeSynopsen = (gruppe: string) =>
+  gemerkt(`synopses/${gruppe}`, () =>
+    loadJson<Record<number, Synopsis>>(`synopses/${gruppe}.json`).catch((e: unknown): Record<number, Synopsis> => {
+      if (e instanceof DatenLadefehler && e.status === 404) return {}
+      throw e
+    }),
+  )
 
-/**
- * Handlung eines Titels — holt nur die Gruppe, in der er liegt.
- *
- * Vorher lag alles in einer Datei: 3,8 MB gingen beim ersten Öffnen eines
- * Detail-Panels über die Leitung, um **eine** Beschreibung anzuzeigen. Jetzt
- * sind es rund 120 KB (10.08.2026, aufgefallen, weil der Browser-Speicher
- * auffällig voll war).
- */
+/** Die Angaben zur Handlung eines Titels: holt nur die Gruppe, in der er liegt (rund neunzig Titel; wer sich durch eine Reihe klickt, trifft oft dieselbe). */
 export async function loadSynopsis(titleId: number): Promise<Synopsis | undefined> {
   const gruppe = synopsenDatei(titleId)
-  if (gruppe === undefined) return undefined
-  let geladen = synopsisGroups.get(gruppe)
-  if (!geladen) {
-    geladen = loadJson<Record<number, Synopsis>>(`synopses/${gruppe}.json`).catch(() => ({}))
-    synopsisGroups.set(gruppe, geladen)
-  }
-  return (await geladen)[titleId]
+  return gruppe === undefined ? undefined : (await holeSynopsen(gruppe))[titleId]
 }
 
 /** Eine deutsche Sprechrolle: Figur und Stimme. */

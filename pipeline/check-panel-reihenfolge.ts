@@ -21,7 +21,7 @@ const ID = 900103
 const NEWS = [{ am: '2026-11-01', titelId: ID, titel: 'Probe Eins', slug: `probe-${ID}`, meldungen: [{ art: 'neu', platform: 'netflix', anbieter: 'Netflix' }] }]
 /** Handlung-Datei und News antworten; alles andere läuft ins Leere wie im Termin-Test. */
 const antwort = (url: string) => {
-  const rumpf = String(url).includes('synopses/') ? { [ID]: { de: HANDLUNGSTEXT } } : String(url).includes('news.json') ? NEWS : null
+  const rumpf = String(url).includes('synopses/') ? { [ID]: { satz: HANDLUNGSTEXT } } : String(url).includes('news.json') ? NEWS : null
   return rumpf
     ? { ok: true, status: 200, json: async () => rumpf, text: async () => JSON.stringify(rumpf) }
     : { ok: false, status: 404, json: async () => ({}), text: async () => '' }
@@ -89,7 +89,9 @@ console.log('\nTitel ohne Handlung')
   Object.assign(globalThis, { fetch: async () => antwort('x') })
   const w = await rendere([{ ...teil(ID + 5, 'Ohne Text'), franchiseId: ID + 5 } as Title, { ...teil(ID + 6, 'Ohne Text 2'), franchiseId: ID + 5, format: 'MOVIE' } as Title])
   const text = w.textContent
-  pruefe('kein Handlungstext, kein Platzhalter-Rest „Handlung“ vor der Reihe', stelle(text, HANDLUNGSTEXT) < 0 && !w.finde((k) => k.tagName === 'SECTION' && (k.getAttribute('aria-label') ?? '') === 'Handlung').length, text)
+  const hinweis = stelle(text, 'Zu diesem Titel liegt uns noch keine Handlung vor.')
+  const reihe = w.finde((k) => k.tagName === 'SECTION' && (k.getAttribute('aria-label') ?? '').includes('Reihe'))[0]
+  pruefe('kein Handlungstext, der Hinweis steht an seiner Stelle vor der Reihe', stelle(text, HANDLUNGSTEXT) < 0 && hinweis >= 0 && !!reihe && stelle(text, reihe.textContent.slice(0, 20)) > hinweis, text)
   pruefe('die Reihe steht trotzdem da', w.finde((k) => k.tagName === 'SECTION' && (k.getAttribute('aria-label') ?? '').includes('Reihe')).length > 0, text)
 }
 

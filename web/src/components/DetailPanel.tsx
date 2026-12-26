@@ -9,8 +9,7 @@ import { usePanelTitel, useTitelwechsel } from './detail/titelwechsel.ts'
 import { useNewsletterVerbindung } from '../lib/newsletterSync.ts'
 import { PANEL_KENNUNG } from './detail/reihen-spur-regeln.ts'
 import { PanelBuehne } from './detail/buehne.tsx'
-import { plotVon, eigenerAsZiel, titelGestartet } from './detail/plot.ts'
-import { useErsatzHandlung } from './detail/ersatz-handlung.ts'
+import { plotVon, eigenerAsZiel } from './detail/plot.ts'
 import { PanelLeer, PanelVersteckt } from './detail/panel-huellen.tsx'
 import { PANEL_SCHLEIER } from './detail/schleier.ts'
 import { useDiscAusgaben, useReihenWechsel, useTitelNachladen } from './detail/panel-laden.ts'
@@ -39,7 +38,7 @@ export function DetailPanel({
   /* `useMemo` auch für den leeren Rückfall: ein neues Array je Durchlauf ließe jeden Hook mit `releases` neu rechnen. */
   const releases = useMemo(() => data.releasesByTitle.get(titleId) ?? [], [data, titleId])
   const discAusgaben = useDiscAusgaben(titleId)
-  const s = usePanelSynopse(titleId, title)
+  const s = usePanelSynopse(titleId)
   useEscape(true, () => onClose())
   /* Das Panel liegt über der Seite: sie bleibt dahinter stehen (Daniel, 11.10.2026). */
   useSeiteGesperrt(true)
@@ -48,20 +47,15 @@ export function DetailPanel({
   const reihe = useReiheZustand(reihenTeile)
   const holt = useTitelNachladen(data, titleId)
   const nurUntertitel = useMemo(() => data.nurUntertitelByTitle.get(titleId) ?? [], [data, titleId])
-  const a = usePanelAntwort({ title, releases, nurUntertitel, today, jetzt, synopsis: s.synopsis, favorites, verbindung, t })
+  const a = usePanelAntwort({ title, releases, nurUntertitel, today, jetzt, synopsis: s.synopsis ?? undefined, favorites, verbindung, t })
   const wechsel = useReihenWechsel(titleId, onOpenTitle)
   const platzhalter = usePanelPlatzhalter(titleId, t, wechsel.wechsleZu, !title)
-  const ersatz = useErsatzHandlung({ titleId, title, synopsis: s.synopsis, reihenTeile })
 
   if (!title) return <PanelLeer holt={holt} t={t} onClose={onClose} platzhalter={platzhalter.element} />
   if (hidden.has(title.id)) return <PanelVersteckt title={title} t={t} onClose={onClose} onToggleHidden={onToggleHidden} />
 
-  // Handlung auf Deutsch; fehlt sie, lieber den englischen Text mit Hinweis zeigen als gar keinen.
-  // Der englische Rückfall bleibt bewusst, obwohl die Oberfläche seit dem 10.08.2026 einsprachig ist:
-  // Er stammt aus der Quelle, nicht aus einer Übersetzung der Seite. Für rund 700 der 2.750 Titel
-  // gibt es nirgends eine deutsche Inhaltsangabe — dort wäre die Alternative eine leere Fläche.
-  const { plot } = plotVon({ synopsis: s.synopsis, anilistId: title.al, ersatz, erschienen: titelGestartet(title, today) })
-  const asZiel = eigenerAsZiel(plot, s.synopsis?.asUrl)
+  const plot = plotVon(s.synopsis, title)
+  const asZiel = eigenerAsZiel(s.synopsis)
 
   return (
     <>

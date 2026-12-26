@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react'
 import type { Kandidat } from '@shared/empfehlung-pool.ts'
 import { PLATFORMS, type Fsk, type PlatformId, type StreamLink, type Title } from '@shared/types.ts'
-import { loadSynopsis } from '../../lib/data.ts'
+import { loadSynopsis, type Synopsis } from '../../lib/data.ts'
 import { belegLink } from '@shared/quelle.ts'
 import { fuehreTasteAus, tasteZuAktion } from '../../lib/empfehlung-bedienung.ts'
 import { metaZeile } from '../../lib/empfehlung-reise.ts'
 import { useEscape } from '../../lib/escape.ts'
 import { useLang } from '../../lib/i18n.tsx'
 import { TrailerKino } from '../detail/kino.tsx'
+import { plotVon, type Plot } from '../detail/plot.ts'
+import { HandlungOffen } from '../handlung-offen.tsx'
 import { FskBadge } from '../ui.tsx'
 import { bannerUrl, Cover } from './bilder.tsx'
 
@@ -40,23 +42,26 @@ function Anbieter({ wege, eigene }: { wege: StreamLink[]; eigene: ReadonlySet<st
   )
 }
 
-/** Die Handlung ganz, als letzter Block der Detailansicht. */
-export function Handlung({ text, kopf }: { text?: string; kopf: string }) {
+/** Unser Satz zur Handlung, als letzter Block der Detailansicht; ohne Satz der Hinweis wie im Panel, bis zur Antwort nichts. */
+function Handlung({ plot, kopf }: { plot?: Plot; kopf: string }) {
   const { t } = useLang()
   return (
     <div className="min-[900px]:col-span-2">
       <h3 className={kopf}>{t('empf.handlung')}</h3>
-      <p className="m-0 max-w-[60ch] whitespace-pre-line text-base leading-normal">{text ?? ''}</p>
+      <div className="max-w-[60ch]">{plot && (plot.satz ? <p className="m-0 text-base leading-normal">{plot.satz}</p> : <HandlungOffen t={t} />)}</div>
     </div>
   )
 }
 
 function ZweiteEbene({ k, titel, genres, eigene }: { k: Kandidat; titel?: Title; genres: string[]; eigene: ReadonlySet<string> }) {
   const { t, tGenre } = useLang()
-  const [text, setText] = useState<string>()
+  const [synopsis, setSynopsis] = useState<Synopsis | null>()
   useEffect(() => {
     let aktiv = true
-    loadSynopsis(k.id).then((s) => aktiv && setText(s?.de ?? s?.en))
+    setSynopsis(undefined)
+    loadSynopsis(k.id)
+      .then((s) => aktiv && setSynopsis(s ?? null))
+      .catch(() => {})
     return () => {
       aktiv = false
     }
@@ -82,7 +87,7 @@ function ZweiteEbene({ k, titel, genres, eigene }: { k: Kandidat; titel?: Title;
         <h3 className={kopf}>{t('empf.trailer')}</h3>
         {titel?.trailer ? <TrailerKino trailer={titel.trailer} titel={k.n} /> : <p className="m-0 text-[13px] text-ak-sehr-leise">{t('empf.keinTrailer')}</p>}
       </div>
-      <Handlung text={text} kopf={kopf} />
+      <Handlung plot={plotVon(synopsis, titel ?? {})} kopf={kopf} />
     </div>
   )
 }

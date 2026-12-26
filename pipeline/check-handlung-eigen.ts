@@ -66,7 +66,7 @@ ergaenzeEigeneHandlungen(synopsen, echte.map((e) => ({ id: e.id })), [])
 pruefe('Bau: Titel mit Quelltext behält ihn', synopsen[titel.id]!.de === 'Text aus einer Quelle' && !synopsen[titel.id]!.eigen)
 pruefe('Bau: Reihentext trägt Text, Quellen, Lizenz und Reihenkennzeichen', synopsen[reihe.id]!.de === reihe.text && synopsen[reihe.id]!.eigen?.reihe === true && synopsen[reihe.id]!.eigen?.quellen.length === reihe.quellen.length && synopsen[reihe.id]!.eigen?.lizenz === reihe.lizenz)
 pruefe('Bau: die englische Fassung bleibt neben dem eigenen Text', synopsen[reihe.id]!.en === 'English only')
-pruefe('Teilen-Seite: Quellen und Lizenz stehen mit Links da, ein Text aus einer Quelle bekommt keine Zeile', seitenQuelle(synopsen[reihe.id]).includes('href="https://creativecommons.org/') && seitenQuelle(synopsen[reihe.id]).includes(reihe.quellen[0]!.url) && seitenQuelle({ de: 'x' }) === '')
+pruefe('Teilen-Seite: Quellen und Lizenz stehen mit Links da, ein Text aus einer Quelle bekommt keine Zeile', seitenQuelle(synopsen[reihe.id]).includes('href="https://creativecommons.org/') && seitenQuelle(synopsen[reihe.id]).includes(reihe.quellen[0]!.url) && seitenQuelle({ satz: 'x' }) === '')
 
 pruefe('Datei: data/handlung-eigen.yaml ist gültig', eigeneHandlungFehler(echte).length === 0, eigeneHandlungFehler(echte).join('; '))
 

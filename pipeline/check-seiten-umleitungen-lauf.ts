@@ -39,10 +39,12 @@ try {
   const titles = [titel(101, 'Eins'), titel(102, 'Zwei')]
   schreibe('public/data/titles.json', titles)
   schreibe('public/data/titles-core.json', titles)
-  schreibe('public/data/cartoons.json', [titel(-900009, 'Cartoon mit Termin', { slug: 'mit-termin-900009', westlich: true }), titel(-900010, 'Cartoon Alt', { slug: 'alt-900010', westlich: true, synopsis: 'Handlung am Titel.' }), titel(BLEIBT, 'Zweitname', { slug: `zweitname${BLEIBT}`, westlich: true })])
+  schreibe('public/data/cartoons.json', [titel(-900009, 'Cartoon mit Termin', { slug: 'mit-termin-900009', westlich: true }), titel(-900010, 'Cartoon Alt', { slug: 'alt-900010', westlich: true, synopsis: 'Handlung am Titel.' }), titel(BLEIBT, 'Zweitname', { slug: `zweitname${BLEIBT}`, westlich: true }), titel(-900041, 'Cartoon ohne Satz', { slug: 'ohne-900041', westlich: true })])
   /* 900009 % 32 = 9, 101 % 32 = 5 */
-  schreibe('public/data/synopses/c9.json', { '-900009': { de: 'Handlung aus der Cartoon-Gruppe.' } })
-  schreibe('public/data/synopses/5.json', { 101: { de: 'Handlung des Anime.' } })
+  schreibe('public/data/synopses/c9.json', { '-900009': { de: 'Langtext der Quelle zum Cartoon.', satz: 'Satz des Cartoons.' }, '-900041': { de: 'Langtext der Quelle ohne Satz.' } })
+  schreibe('public/data/synopses/5.json', { 101: { de: 'Langtext der Quelle.', en: 'Langtext auf Englisch.', satz: 'Satz des Anime.' } })
+  /* Titel 102 % 32 = 6: der Satz beschreibt nur die Reihe */
+  schreibe('public/data/synopses/6.json', { 102: { de: 'Langtext der Reihe.', satz: 'Satz der Reihe.', satzReihe: true } })
   schreibe('public/data/releases.json', [release])
   schreibe('public/data/meta.json', { belegtCount: 1, platforms: ['netflix', 'unbekannt'] })
 
@@ -64,11 +66,17 @@ try {
     ['doppelter Cartoon', `zweitname${WEICHT}`, `t/zweitname${BLEIBT}/`],
     ['bleibender Cartoon unter seinem früheren Namen', 'first-alt', `t/zweitname${BLEIBT}/`],
   ]) pruefe(`${name}: /t/${von}/ → ${soll}`, ziel(von!) === soll, ziel(von!))
-  for (const [name, seite, text] of [
-    ['Anime aus seiner Gruppe', '1', 'Handlung des Anime.'],
-    ['Cartoon aus seiner Gruppe', 'mit-termin-900009', 'Handlung aus der Cartoon-Gruppe.'],
-    ['Cartoon, dessen Text noch am Titel steht', 'alt-900010', 'Handlung am Titel.'],
-  ]) pruefe(`Titelseite mit Handlung: ${name}`, readFileSync(join(kulisse, 'dist/t', seite!, 'index.html'), 'utf8').includes(`>${text}</p>`))
+  const LANGTEXT = /Langtext|Handlung am Titel|Satz der Reihe/
+  for (const [name, seite, satz] of [
+    ['Anime aus seiner Gruppe', '1', 'Satz des Anime.'],
+    ['Cartoon aus seiner Gruppe', 'mit-termin-900009', 'Satz des Cartoons.'],
+    ['Titel, dessen Satz nur die Reihe beschreibt', '2', ''],
+    ['Cartoon, dessen Text am Titel steht', 'alt-900010', ''],
+    ['Cartoon ohne Satz', 'ohne-900041', ''],
+  ]) {
+    const html = readFileSync(join(kulisse, 'dist/t', seite!, 'index.html'), 'utf8')
+    pruefe(`Titelseite, nur unser Satz: ${name}`, !LANGTEXT.test(html) && (satz ? html.includes(`>${satz}</p>`) : !/>Satz /.test(html)), LANGTEXT.exec(html)?.[0])
+  }
   /* Ohne Umzugsdateien, Rohdaten und meta.json (ein frischer Bestand) baut die Seite trotzdem. */
   for (const [name, fehlend] of [
     ['Rohdaten, frühere Adressen und meta.json', ['data/cartoons.json', 'data/cartoon-alte-adressen.json', 'public/data/meta.json']],

@@ -12,7 +12,7 @@
   quellen: ["tmdb", "wikipedia"] # https://de.wikipedia.org/wiki/Pocoyo https://en.wikipedia.org/wiki/Pocoyo
   geprueftAm: 2026-12-26
 - id: -6966
-  satz: "Willow, ein „Hairy“-Junge, und das „Scary“-Mädchen Constance erleben in einer Welt voller Missverständnisse, dass Freundschaft stärker ist als Vorurteile."
+  satz: "Ein „Hairy“-Junge und ein „Scary“-Mädchen erleben in einer Welt voller Missverständnisse, dass Freundschaft stärker ist als Vorurteile."
   quellen: ["wikipedia"] # https://en.wikipedia.org/wiki/Hairy_Scary
   geprueftAm: 2026-12-26
 - id: -24669
@@ -40,11 +40,11 @@
   quellen: ["tmdb", "wikipedia"] # https://de.wikipedia.org/wiki/Wolkenkinder
   geprueftAm: 2026-12-26
 - id: -66354
-  satz: "Die kleine Molly Monster steht im Mittelpunkt dieser neuen Trickreihe für Kinder im Vorschulalter."
+  satz: "Die kleine Molly Monster steht im Mittelpunkt dieser Trickreihe für Kinder im Vorschulalter."
   quellen: ["tmdb"]
   geprueftAm: 2026-12-26
 - id: -66553
-  satz: "Kräutergreis Gerlach will als Doppelgänger des Weihnachtsmanns Kindertränen für seine Glückssuppe sammeln, was der sprechende Sack Beutolomäus verhindert."
+  satz: "Kräutergreis Gerlach will als Doppelgänger des Weihnachtsmanns Kindertränen für seine Glückssuppe sammeln und bringt so die Bescherung in Gefahr."
   quellen: ["tmdb", "wikipedia"] # https://de.wikipedia.org/wiki/Beutolom%C3%A4us_und_der_doppelte_Weihnachtsmann
   geprueftAm: 2026-12-26
 - id: -66554
@@ -84,15 +84,15 @@
   quellen: ["tmdb", "wikipedia"] # https://de.wikipedia.org/wiki/INUI_%E2%80%93_Abenteuer_am_Nordpol
   geprueftAm: 2026-12-26
 - id: -82074
-  satz: "Stadtkind Marinette wird 1935 für den Sommer zu den Großeltern aufs Land geschickt und wehrt sich zunächst gegen alles Ungewohnte."
+  satz: "Stadtkind Marinette wird im Sommer 1935 zu den Großeltern aufs Land geschickt und wehrt sich zunächst gegen alles Ungewohnte."
   quellen: ["tmdb", "wikipedia"] # https://de.wikipedia.org/wiki/Marinette_(Zeichentrickserie)
   geprueftAm: 2026-12-26
 - id: -82080
-  satz: "Koala Blinky Bill träumt von großen Abenteuern und will wie sein Vater die Outback-Stadt Greenville beschützen, doch seine Fantasie bringt ihn in Nöte."
+  satz: "Koala Blinky Bill sehnt sich nach Abenteuern und sieht sich als Hüter der Stadt Greenville, die sein Vater gründete; seine Fantasie bringt ihn in Nöte."
   quellen: ["wikipedia"] # https://de.wikipedia.org/wiki/Die_unglaublichen_Abenteuer_von_Blinky_Bill https://en.wikipedia.org/wiki/The_Wild_Adventures_of_Blinky_Bill
   geprueftAm: 2026-12-26
 - id: -82083
-  satz: "Der kleine Nilpferdjunge Little Hippo lebt mit Tessie, Tim und Tam in Muddy Wallow, nach den französischen Petit-Potam-Büchern."
+  satz: "Klein-Hippo, ein kleines Nilpferd, lebt mit Tessie, Tim und Tam in Muddy Wallow; Vorlage sind die französischen Petit-Potam-Bücher."
   quellen: ["wikipedia"] # https://en.wikipedia.org/wiki/Little_Hippo
   geprueftAm: 2026-12-26
 - id: -82153
@@ -112,7 +112,7 @@
   quellen: ["tmdb"]
   geprueftAm: 2026-12-26
 - id: -86746
-  satz: "Das Kindermädchen Miss Moon hütet drei Geschwister mit Zauberkräften, die ihr eigentlich helfen sollen, sich aber meist selbstständig machen."
+  satz: "Kindermädchen Miss Moon hütet drei Geschwister und hilft mit Magie nach, die sich aber meist selbstständig macht und Chaos anrichtet."
   quellen: ["tmdb", "wikipedia"] # https://de.wikipedia.org/wiki/Miss_Moon https://en.wikipedia.org/wiki/Miss_Moon
   geprueftAm: 2026-12-26
 - id: -89675
@@ -152,7 +152,7 @@
   quellen: ["tmdb"]
   geprueftAm: 2026-12-26
 - id: -118562
-  satz: "Die singende und tanzende Familie Treflik wohnt in einem kleinen Haus, bis ein magischer Gast auftaucht, den Erwachsene nicht sehen können."
+  satz: "Die singende und tanzende Familie Treflik bekommt in ihrem kleinen Haus Besuch von einem magischen Gast, den Erwachsene nicht sehen können."
   quellen: ["wikipedia"] # https://pl.wikipedia.org/wiki/Rodzina_Treflik%C3%B3w
   geprueftAm: 2026-12-26
 - id: -120994
@@ -160,7 +160,7 @@
   quellen: ["tmdb", "wikipedia"] # https://de.wikipedia.org/wiki/OLI%E2%80%99s_Wilde_Welt
   geprueftAm: 2026-12-26
 - id: -121505
-  satz: "Der unsterbliche B, halb Mensch, halb Gott und zur Gewalt getrieben, erledigt inzwischen für die US-Regierung die gefährlichsten Aufträge."
+  satz: "Die Saga folgt einem unsterblichen Krieger und seinem brutalen Kampf durch 80.000 Jahre Geschichte."
   quellen: ["wikipedia"] # https://en.wikipedia.org/wiki/BRZRKR
   geprueftAm: 2026-12-26
 - id: -131498
@@ -176,7 +176,7 @@
   quellen: ["tmdb", "wikipedia"] # https://de.wikipedia.org/wiki/Nova_One_%E2%80%93_Mission_Sonnenstaub https://en.wikipedia.org/wiki/Space_Nova
   geprueftAm: 2026-12-26
 - id: -156587
-  satz: "Die neunjährige Gloria ist pfiffig und aufmüpfig und versucht, in ihrer chaotischen Familie zwischen Generationen und Streit ihre eigenen Ziele zu finden."
+  satz: "Die neunjährige, pfiffige und aufmüpfige Gloria will ihre eigenen Ziele mit den Ansprüchen ihrer chaotischen Familie unter einen Hut bringen."
   quellen: ["tmdb", "wikipedia"] # https://de.wikipedia.org/wiki/Gloria_und_ihre_Familie
   geprueftAm: 2026-12-26
 - id: -156603
@@ -232,7 +232,7 @@
   quellen: ["tmdb"]
   geprueftAm: 2026-12-26
 - id: -220048
-  satz: "Nach einem Vorfall mit einer brutalen Mitschülerin, die seither vermisst wird, zieht Familie Rook mit Tochter Sailor nach Litchfield in New Hampshire."
+  satz: "Nach einem tragischen Unfall zieht die 17-jährige Sailor mit ihrer Familie nach Neuengland, wo unter dem Städtchen uralte Monster lauern."
   quellen: ["wikipedia"] # https://en.wikipedia.org/wiki/Wytches_(comics)
   geprueftAm: 2026-12-26
 - id: -220687
@@ -320,7 +320,7 @@
   quellen: ["wikipedia"] # https://en.wikipedia.org/wiki/Planeswalker_(TV_series)
   geprueftAm: 2026-12-26
 - id: -273954
-  satz: "Am Vorabend des Zweiten Weltkriegs, in einem Europa voller Übermenschen, plant Doktor Mabuse die Herrschaft über den Kontinent."
+  satz: "Im Steampunk-Paris der Zwischenkriegszeit ringen Übermenschen und Sagenwesen aus europäischen Mythen heimlich um das Schicksal der Welt."
   quellen: ["wikipedia"] # https://en.wikipedia.org/wiki/The_Chimera_Brigade
   geprueftAm: 2026-12-26
 - id: -277410
@@ -336,7 +336,7 @@
   quellen: ["tmdb"]
   geprueftAm: 2026-12-26
 - id: -283502
-  satz: "Die Drillinge Anna, Teresa und Helena, erdacht von Roser Capdevila, sind die Heldinnen klassischer Geschichten, zu denen auch eine gelangweilte Hexe gehört."
+  satz: "Die neugierigen Drillinge Anna, Teresa und Helena erleben Abenteuer bei Figuren aus Geschichte und Weltliteratur, etwa Mary Shelley oder Sherlock Holmes."
   quellen: ["wikipedia"] # https://en.wikipedia.org/wiki/The_Triplets
   geprueftAm: 2026-12-26
 - id: -285111
@@ -364,7 +364,7 @@
   quellen: ["tmdb"]
   geprueftAm: 2026-12-26
 - id: -293696
-  satz: "Scott Free, ein Gott aus New Genesis, wuchs auf der Feindwelt Apokolips auf und nimmt als Entfesselungskünstler den Namen Mister Miracle an."
+  satz: "Entfesselungskünstler Mister Miracle lebt glücklich mit Big Barda, bis ihre Heimatwelten in den Krieg ziehen und Darkseid nach totaler Macht greift."
   quellen: ["wikipedia"] # https://en.wikipedia.org/wiki/Mister_Miracle
   geprueftAm: 2026-12-26
 - id: -295880
@@ -388,11 +388,11 @@
   quellen: ["tmdb"]
   geprueftAm: 2026-12-26
 - id: -310113
-  satz: "Oswald, der Glückshase, kommt nach Jahren hinter Verschluss durch ein Erdbeben frei und muss sich mit Hilfe von Kindern in der Gegenwart zurechtfinden."
+  satz: "Oswald, der lustige Hase, kommt nach Jahren hinter Verschluss durch ein Erdbeben frei und muss sich mit Hilfe von Kindern in der Gegenwart zurechtfinden."
   quellen: ["wikipedia"] # https://en.wikipedia.org/wiki/Oswald_(2027_TV_series)
   geprueftAm: 2026-12-26
 - id: -310151
-  satz: "Zwei mächtige Wissenschaftler aus der fremden Dimension New-Gen, Gabriel und Deadalus, führen Krieg um die Nanotechnologie."
+  satz: "Zwillingsbrüder und durch Nanotechnik verstärkte Superhelden wollen die Welt New-Gen vor einem zerstörerischen Krieg bewahren."
   quellen: ["wikipedia"] # https://en.wikipedia.org/wiki/New-Gen
   geprueftAm: 2026-12-26
 - id: -311926
@@ -408,7 +408,7 @@
   quellen: ["tmdb"]
   geprueftAm: 2026-12-26
 - id: -318132
-  satz: "Booba erlebt mit Loola und weiteren Freunden besondere Abenteuer, die in kurzen Folgen ganz ohne Worte erzählt werden."
+  satz: "In diesem Booba-Ableger kommt Loola dazu: Sie ist mutig und gewitzt und hilft sich selbst und Booba durch neue Abenteuer."
   quellen: ["wikipedia"] # https://en.wikipedia.org/wiki/Booba_(TV_series)
   geprueftAm: 2026-12-26
 - id: -318198
@@ -440,7 +440,7 @@
   quellen: ["wikipedia"] # https://en.wikipedia.org/wiki/Steven_Universe:_Lars_of_the_Stars
   geprueftAm: 2026-12-26
 - id: -326415
-  satz: "Conan, ein Barbar aus Cimmerien und Held der Schwert-und-Zauberei-Fantasy von Robert E. Howard, bekommt eine neue Animationsserie."
+  satz: "Der kampferprobte Conan liebt die Piratenkönigin Bêlit und trotzt Göttern, Schicksal und Tod, um sie vor finsterer Zauberei zu retten."
   quellen: ["wikipedia"] # https://en.wikipedia.org/wiki/Conan_the_Barbarian
   geprueftAm: 2026-12-26
 - id: -326416
@@ -448,7 +448,7 @@
   quellen: ["wikipedia"] # https://en.wikipedia.org/wiki/Absolute_Batman
   geprueftAm: 2026-12-26
 - id: -326417
-  satz: "Superhund Krypto vom Planeten Krypton, meist Supermans Haustier und mit denselben Kräften ausgestattet, bekommt seine eigene Animationsserie."
+  satz: "Superhund Krypto schließt sich ein paar Möchtegern-Gaunern aus der Nachbarschaft an und bringt sie mit seinem guten Wesen nach und nach auf den rechten Weg."
   quellen: ["wikipedia"] # https://en.wikipedia.org/wiki/Krypto
   geprueftAm: 2026-12-26
 - id: -327820

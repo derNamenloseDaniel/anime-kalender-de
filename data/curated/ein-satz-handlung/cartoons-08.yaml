@@ -1,0 +1,629 @@
+# Ein Satz Handlung, Cartoons Teil 08 (Kennung negativ, wie in cartoons.json), eigene Worte, Quellenfamilien statt Texte
+- id: -205118
+  satz: "Micky Maus lädt in seinem eigenen Videotagebuch die Kleinsten ein, ihn durch den Alltag zu begleiten und bei Spielen und Basteleien mitzumachen."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-26
+- id: -215806
+  satz: "Mit ihrer Zauberschleife wird Hello Kitty Köchin, Entdeckerin oder Sängerin und löst so mit ihren Freunden die Sorgen der Leute in Cherry Town."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -216769
+  satz: "Die neue Nachbarin Trinity will zusammen mit Nicky herausfinden, was der unheimliche Mr. Peterson von gegenüber verbirgt."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-26
+- id: -220602
+  satz: "Kobras stehlen in der Stadt wertvolle Autoteile und Treibstoff, und die Brüder Elliot und Chase rücken mit ihren Flitzern aus, um Ordnung zu schaffen."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-26
+- id: -225261
+  satz: "In einer magischen Vorschule wird mit lustigen Kinderliedern gesungen und nebenbei spielerisch viel gelernt."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-26
+- id: -309792
+  satz: "Schnabeltier Perry nimmt es mit einem finsteren Tieragenten auf, der für die Schurkenorganisation ANATHEMA arbeitet."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-26
+- id: -316832
+  satz: "Ein Minotaurus träumt von früher und zieht mit seinem Bruder und Freunden in ein wildes Abenteuer, um herauszufinden, wer er wirklich ist."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-26
+- id: -5678
+  satz: "Weil ein Drache das Kartoffelreich plagt, verspricht König Hugo III. dem Ritter, der ihn vertreibt, die Hand seiner Tochter, die längst verliebt ist."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -9202
+  satz: "Junge Tiere arbeiten in der Klinik Hügelheim und meistern dort mit ihren Patienten den Berufsalltag samt allerlei persönlicher Sorgen."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -9277
+  satz: "Vier Kinder landen in einem Internat voller Monster: Victoria will sofort wieder heim, die anderen überreden sie zu bleiben."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -11556
+  satz: "Stepptanzpferd Marvin, ein begnadeter Geschichtenerzähler, gehört in den 1950er-Jahren zu einem Rummelplatz und erlebt dort allerlei."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -11951
+  satz: "König Flambeau und seine Ritter sind Drachen, die in dieser Artus-Parodie gegen machtgierige Menschen kämpfen und dabei reichlich viel quasseln."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -17962
+  satz: "Die Maus Lapitch, ein kleiner Schuster, erlebt zusammen mit Freundin Lisa und ihren tierischen Gefährten neue Abenteuer."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -20815
+  satz: "Malo Korrigan und die Crew seines Raumschiffs Starduke trotzen als freie Raumtransporteure dem mächtigen, skrupellosen Krill-Fireng-Konsortium."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -22938
+  satz: "Schildkröte Sammy will mit Kumpel Ray eigentlich in Ruhe alt werden, doch die abenteuerlustigen Enkel Ricky und Ella lassen das nicht zu."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-26
+- id: -31155
+  satz: "Tara Duncan, eine sehr mächtige angehende Zauberin, führt das Alpha-Team an und stellt sich mit ihren Freunden magischen Gefahren."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -32705
+  satz: "Ein neidischer Herzog hat Prinzessin Gwendolyn winzig gezaubert, und nun suchen Ritter und Kinder den Kristall, der den Fluch brechen kann."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -34449
+  satz: "Aus Zoés Kleiderschrank kommt ein Kostüm, und schon reist die Vierjährige mit ihren Freunden in eine Fantasiewelt, wo jemand Hilfe braucht."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -40942
+  satz: "Ein dicker Waldbär führt durch Geschichten aus den Bilderbüchern von Janosch, in denen unter anderem Tiger und Bär vorkommen."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -53401
+  satz: "Die Waldkobolde Neunauge, Feuerkopf, Siebenpunkt kriegen auf ihrem Campingplatz menschliche Nachbarn, und als Erste überhaupt erblickt Mia sie."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -57480
+  satz: "Der neugierige grüne Om Nom will es sich eigentlich nur gemütlich machen, doch ständig gehen seine Pläne schief und er stolpert in Abenteuer."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -57662
+  satz: "Der zwölfjährige Jay ersteigert im Netz einen Zauberhut, aus dem ein riesiger Hase springt, der seinen Alltag fortan mit Magie aufmischt."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -62512
+  satz: "Das weiße Häschen Mofy lernt in täglichen kleinen Abenteuern, mit seinen Gefühlen umzugehen."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -67329
+  satz: "Tink, Bounce und Willi, drei hüpffreudige Gumbles, gehen den stinkenden Bottersnikes vom nahen Schrottplatz gewaltig auf die Nerven."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -70140
+  satz: "Der Alien-Junge Arty fliegt mit seinem Raumschiff durch die Galaxie, sammelt Ideen und hilft am Ende mit einem selbst gemachten Kunstwerk."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -73371
+  satz: "Der Fisch Splash lässt sich nach Reisen durch den Ozean im Riff nieder und erkundet es mit Bubbles, Dunk und Ripple auf der Suche nach Freunden."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -74623
+  satz: "Wenn der Winter kommt, erleben Bär Ernest und Maus Célestine Feste und Abenteuer, vom Mäuseball bis zu den Vorbereitungen auf den Winterschlaf."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-26
+- id: -78298
+  satz: "Gangster Al Catzone kontrolliert in Cheesecago den Käse, die Polizei ist gekauft, und so soll Bundesagent Elliot Maus mit seiner Truppe aufräumen."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -79371
+  satz: "Flughörnchen Rocky und Elch Bullwinkle stolpern von Schlamassel zu Schlamassel und durchkreuzen dabei meist ahnungslos finstere Weltherrschaftspläne."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -82279
+  satz: "Drei winzige Außerirdische sind auf der Erde gelandet und erforschen vom Kinderzimmer eines Jungen aus, was die Dinge der Menschen wohl sind."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -82434
+  satz: "Ruby, Twinkle, Gene und Alex, fern ihrer Heimatwelten, bestehen als Heldenteam Abenteuer in den Playmobil-Welten."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -83689
+  satz: "Der achtjährige Ben, ein kreativer Nachwuchsmusiker, erweckt mit Zauberpinsel und Motown-Klängen die Kunst der Straße zum Leben."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -87822
+  satz: "Die Kindersendung nach dem Spielzeug Colorforms bringt den Kleinen Farben, Formen und Größen näher."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -90474
+  satz: "Vogelmädchen Becca stürzt sich im Wuselwald mutig ins Abenteuer, und wird es eine Nummer zu groß, helfen ihr die Freunde Emil, Pedro und Sylvie."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -91089
+  satz: "In Musikvideos rund um die kleine Heldin True und ihre Welt erklingen Kinderliedklassiker in neuem Gewand."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -100435
+  satz: "Die Enchantimals, Mädchen, die halb selbst Tier sind, halten mit ihren Tierfreunden in einer fantastischen Welt immer zusammen."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-26
+- id: -100558
+  satz: "Der tollpatschige Nuts stiftet mit seinen Marotten unter den anderen Tieren immer wieder neuen Ärger."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-26
+- id: -104653
+  satz: "Sieben neunjährige Mädchen in den Regenbogenfarben schützen mit eigenen Kräften die Bewohner von Kaleidoscopia und halten ihre Welt sauber."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -107276
+  satz: "Die neugierigen Reporter Spirou und Fantasio geraten in tollkühne Abenteuer, begleitet von Spirous Eichhörnchen Spip."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -112148
+  satz: "Roboterjunge Doug merkt, dass Daten allein nicht reichen, stöpselt sich aus und entdeckt mit seiner Freundin Emma die Welt der Menschen."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -119454
+  satz: "Als die Mikrowelle alle anderen verstrahlte, fehlte Norman in der Küche, und nun muss er als Einziger ohne Superkräfte klarkommen."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -128072
+  satz: "Igel Suki, Waschbär Axel, Katze und Nilpferd bringen in ihrem Städtchen Pikwik Pakete ans Ziel und müssen dafür allerlei Hindernisse umschiffen."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -129294
+  satz: "Die Römer haben Lutetia besetzt, doch Idefix und seine Bande furchtloser Vierbeiner denken nicht daran, klein beizugeben."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -139480
+  satz: "Kurzfilme zeigen, was die Vögel und Schweine aus den Angry-Birds-Spielen außerhalb der Spiellevel so treiben."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -154302
+  satz: "Die Tierkinder aus „Word Party“ sind zurück, und diesmal dreht sich bei ihnen alles um Mathe."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -205258
+  satz: "In Sagoville spielt Harvey mit seinen besten Freunden am liebsten, erkundet fantasievoll die Welt und lernt, auch für Kleines dankbar zu sein."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-26
+- id: -216113
+  satz: "Sind wilde Tiere in Gefahr, werden vier Schulkinder zum Petronix-Team und eilen mit Robotertieren und Gadgets zur Rettung, sogar in die Arktis."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-26
+- id: -216585
+  satz: "Das wabbelige orange Wesen Lamput ist aus dem Labor entwischt und entkommt den Forschern Specs und Skinny immer wieder durch Verwandlungen."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -216770
+  satz: "Als der Außerirdische Zokie bei ihr bruchlandet, gewinnt die zehnjährige Vloggerin Ruby einen Freund, mit dem sie fortan ihre Videos dreht."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -224958
+  satz: "Mit einer geheimen App spulen Sammy und Raj, zwei Cousins, die Zeit vor und zurück, was im Familienalltag meist neuen Ärger bringt."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -225621
+  satz: "Mystic City verliert Farbe und Licht, und fünf befreundete Meerjungfrauen kämpfen mit Talent und farbwechselnden Kräften um ihr Zuhause."
+  quellen: [tmdb, anbieter]
+  geprueftAm: 2026-12-26
+- id: -227950
+  satz: "Der junge Entdecker Mason James löst mit seinen Matchbox-Fahrzeugen allerlei Notlagen, von der Schatzsuche bis zum Großbrand."
+  quellen: [anbieter]
+  geprueftAm: 2026-12-26
+- id: -238438
+  satz: "Fünf Jugendliche verbringen die Herbstferien an einer abgelegenen Schule in den Bergen, als nachts die Seele eines verschwundenen Mitschülers erscheint."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -247806
+  satz: "An der Monster High gehen Clawdeen, Frankie, Draculaura und ihre Freunde Rätseln an der Schule nach und stimmen dabei auch mal Lieder an."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-26
+- id: -279158
+  satz: "Micky, der Weihnachtsmann und ihre Freunde stimmen in fünf kurzen Stop-Motion-Filmen bekannte Weihnachtslieder an."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-26
+- id: -283834
+  satz: "Spaniel Belfort und Wolf Lupin gehen am Hof von Versailles unter dem Sonnenkönig gemeinsam Rätseln um die Tiere des Anwesens auf den Grund."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -313383
+  satz: "Die winzige Arrietty, die mit ihrer Familie heimlich bei Menschen haust, freundet sich verbotenerweise mit dem Jungen Tom an."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-26
+- id: -9924
+  satz: "Der zehnjährige Vogeljunge Eddy will Filmemacher werden und hält mit der Kamera seinen Alltag in einer Welt voller menschlicher Vögel fest."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -11816
+  satz: "Arsène Lupin, junger Gentleman-Gauner und Meister der Verkleidung, stiehlt aus Spaß daran, die Polizei zu narren, und hilft wie Robin Hood den Armen."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -14130
+  satz: "Die junge Regentin Lady Lockenlicht schützt mit den Glückssträhnchen in ihrem Haar ihr Land vor der machtgierigen Gräfin Rabenstolz."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-26
+- id: -24917
+  satz: "Prinzessin Neri sucht auf dem Planeten Oceana einen geraubten Kristall, damit die Natur wieder ins Gleichgewicht kommt."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -40989
+  satz: "Bauernjunge Trenk will nicht ewig Leibeigener bleiben, flieht und gelangt durch einen Kleidertausch mit dem ängstlichen Zink auf eine Ritterburg."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -41216
+  satz: "Tom will unbedingt ein Erdbeermarmeladebrot mit Honig und zieht dafür los, wobei er immer neue Bekannte trifft."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -41302
+  satz: "Sobald Paul aus dem Haus ist, erkunden die Mäuse Jo und Naya mit Marienkäfer Ludwig Wohnung und Garten und laden die Kinder zum Mitmachen ein."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -43519
+  satz: "Knetmännchen Morph lebt auf einem Schreibtisch, wandelt nach Belieben seine Gestalt und treibt mit seinem Kumpel Chas Schabernack."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -46410
+  satz: "Der Kleine Hase erkundet jeden Tag mit seinen Freunden den Wald und erzählt danach dem Großen Hasen, seinem Vater, was er erlebt hat."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -64389
+  satz: "Auf der Dracheninsel mit ihren vielen Drachenarten hat es der sehr kleine Drache Kokosnuss nicht leicht, sich zu behaupten."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-26
+- id: -65397
+  satz: "Die pensionierte Lehrerin Prudence Petitpas wirkt harmlos, kommt aber in ihrem südfranzösischen Dorf allerlei Verbrechern auf die Spur."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -65698
+  satz: "In Motorhausen lebt Laster Lenny, für den und dessen Freunde die Stadt ein Spielplatz ist, wo sie bauen, zerlegen und Herausforderungen suchen."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -66509
+  satz: "Auf dem fernen Planeten Okidoki wird dem kleinen Alien Pootle und seinen Freunden nie langweilig, denn für sie ist das ganze All ein Spielplatz."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -67107
+  satz: "Marco Polo, zehn Jahre alt, bricht mit Freund Luigi und Shi La nach China auf, um seinen auf Handelsreise verschollenen Vater zu finden."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -71514
+  satz: "Auf einer Eisscholle treibt der neugierige Pinguin Jasper fort vom Südpol, landet in einer kleinen Hafenstadt und lernt das Mädchen Emma kennen."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -73811
+  satz: "Im Spielzeugland geht Noddy als kleiner Detektiv mit Auto Tuut und Hündchen Schnuffel rätselhaften Fällen nach."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-26
+- id: -74243
+  satz: "Weil Luke zum Werwolf wird, ziehen er und seine Eltern in eine Stadt voller Monster, wo er Freundschaft mit einem Vampir und einer Mumie schließt."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -74498
+  satz: "Ein Elf schrumpft Nils Holgersson, der nun mit Tieren sprechen kann und mit Ganter Martin und Wildgänsen auf Reisen geht."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-26
+- id: -74879
+  satz: "Dennis und sein Hund Fletscher sorgen mit den Freunden aus ihrer Band für Trubel und legen sich mit Erzfeind Walter und dessen Vater an."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -74974
+  satz: "Die 16-jährige Wendy schwärmt für Max und will Zeit mit ihm verbringen, doch die kleine Schwester Marine klebt an ihr, und schon gibt es Zoff."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -76941
+  satz: "Dorothy, Prinzessin der Smaragdstadt, muss ihre roten Zauberschuhe vor der Hexennichte Wilhelmina schützen und in Oz Probleme lösen."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -82065
+  satz: "Der Teenager Yann freundet sich in Polynesien mit dem außergewöhnlich klugen weißen Delfin Oum an und erkundet mit ihm die Welt des Meeres."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-26
+- id: -82519
+  satz: "Der Waisenjunge Sebastian lebt in den französischen Alpen und nimmt trotz des Widerstands der Dorfleute den riesigen Streunerhund Belle zu sich."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -89728
+  satz: "In Camelot lernt der Waisenjunge Arthur mit seinen Freunden das Ritterhandwerk, und gemeinsam hüten sie König und Zauberschwert vor Feinden."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -92803
+  satz: "Mops Mike schwärmt für die Hündin von nebenan, doch Waschbären, Schildkröten und ein Kätzchen funken ihm bei jedem Annäherungsversuch dazwischen."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -94228
+  satz: "Delphine und Marinette leben auf einem französischen Bauernhof, wo die Tiere mit ihnen sprechen, und ein Kater erzählt, was sie erleben."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -98210
+  satz: "Das kleine Lamm Timmy, das gern im Mittelpunkt steht, hilft in dieser Reihe Kindern aus aller Welt, spielerisch Englisch zu lernen."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -99060
+  satz: "Ob Schnee, Ball oder Laufbahn: Nilpferde, Flamingos und Kängurus versuchen sich in allerlei Sportarten und haben dabei so ihre liebe Mühe."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-26
+- id: -102134
+  satz: "Der musikbegeisterte Johny tanzt sich mit Familie und Freunden aus der Tierwelt durch ein Abenteuer nach dem anderen."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-26
+- id: -102921
+  satz: "Die drei Küken Chuck, Starley und Finley sind aus Versehen an einer Weltraum-Eliteschule gelandet und kämpfen mit Unterricht und Gegnern."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -104645
+  satz: "Tom, ein Schlitzohr aus einem Städtchen am Mississippi, drückt sich lieber vor Schule und Tante Pollys Aufträgen, um mit Huck zu spielen."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-26
+- id: -112432
+  satz: "In kurzen Filmen ohne Worte geraten ganz unterschiedliche Tiere in freier Natur in die seltsamsten Lagen."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -112439
+  satz: "Kiki, Dewey und ihre tierischen Freunde schließen in ihrer farbenfrohen Stadt neue Bande und probieren unbekanntes Essen."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-26
+- id: -118382
+  satz: "Eine wilde Truppe barfüßiger Steinzeitkids bleibt nicht in der Höhle, sondern will als Erste alles sehen, tun und erkunden."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-26
+- id: -123342
+  satz: "Kater Garfield sorgt in halbminütigen Kurzfilmen für Slapstick ganz im Stil alter Stummfilme, mit Herrchen Jon und Hund Odie."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -127575
+  satz: "Der bärenstarke kleine Bheem treibt in seiner indischen Kleinstadt Unfug, diesmal in Sonderfolgen zum Festival der Farben."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -194703
+  satz: "Als Roboterhelden in Ausbildung lösen Krümelmonster, Elmo und Abby Probleme, indem sie so lange Ideen ausprobieren, bis eine klappt."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -200751
+  satz: "Die Hasengeschwister Bop und Boo fahren mit ihrer Familie im Hasenbus umher und freunden sich an jedem Halt mit einem anderen Tier an."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -202638
+  satz: "Wal Bruda, Rochen Wayu, Seepferdchen Puri und Hai Bobbi erleben unter Wasser kleine Abenteuer, in denen der Alltag eine Prise Magie bekommt."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-26
+- id: -203197
+  satz: "Der Klammeraffe Lazlo teilt sich im Ferienlager Camp Kidney die Hütte mit Raj und Clam und liegt oft mit Lagerleiter Lumpus über Kreuz."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -204087
+  satz: "Ente Flip und Gans Flop sind grundverschieden, erleben aber auf der Wiese gemeinsam Abenteuer und lernen, das Beste aus sich herauszuholen."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -205164
+  satz: "Die kleine Eule Eva erlebt in den Bäumen Abenteuer, lernt jeden Abend dazu und steht anderen zur Seite, wo sie nur kann."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-26
+- id: -208995
+  satz: "Emily Elizabeth erkundet mit ihrem riesigen roten Hund Clifford, der nun sogar mit ihr reden kann, ihre Heimatinsel."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -212446
+  satz: "Der kleine Hase Simon entdeckt mit Bruder Gaspard, Freunden und Familie die Welt, nimmt kein Blatt vor den Mund und kennt auch so manche Angst."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -219909
+  satz: "In wortlosen Slapstick-Clips treiben Kater Talking Tom und seine Freunde allerlei Unfug."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -226126
+  satz: "Der Dino Barney hilft Kindern auf einem Spielplatz, mit großen Gefühlen umzugehen und sich und andere gernzuhaben."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -227901
+  satz: "Zwei Mohikaner und ein bei ihnen aufgewachsener Weißer treffen im Nordamerika des 18. Jahrhunderts auf die Schwestern Cora und Alice."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -231728
+  satz: "Statt der sieben Zwerge mischen hier sieben knuddelige Bären die altbekannten Märchen auf."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-26
+- id: -237302
+  satz: "Die Kinder berühmter Monster drücken gemeinsam die Schulbank an der Monster High und erleben dort neue Geschichten."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -246142
+  satz: "Die einsame Weltraummission von Astronaut Astrodude wird lebhafter als erwartet, denn er entdeckt, dass Planeten reden können."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-26
+- id: -249018
+  satz: "Eine liebenswert freche Familie von Tyrannosauriern erkundet ihre bunte Urzeitwelt und hat mit den anderen Dinos viel Spaß."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-26
+- id: -249463
+  satz: "Paul, Barbie und Ludwig, am selben Tag von drei Müttern geborene Halbgeschwister, schlagen sich in Friedefeld mit ihren Familienneurosen herum."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -273266
+  satz: "Micky und seine Freunde geben zu Halloween lustige Gruselgeschichten zum Besten."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-26
+- id: -280102
+  satz: "Im Paris des 19. Jahrhunderts begründen Künstler wie Victor Hugo, George Sand, Delacroix und Berlioz die Romantik und verändern den Blick auf Kunst."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-26
+- id: -288018
+  satz: "Die 13-jährige Gigi wuchs bei Bergziegen auf und soll nun aufs Internat, wo sie erstmals unter richtigen Menschen lebt."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-26
+- id: -304710
+  satz: "Die eigensinnige Feride wehrt sich mit scharfem Humor gegen die Regeln, die ihr Gesellschaft und Leben aufdrücken wollen."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-26
+- id: -305520
+  satz: "Zwei abgebrannte beste Freunde arbeiten bei einer Londoner Öko-Lebensmittelfirma und wollen im Job und in der Liebe endlich landen."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-26
+- id: -324088
+  satz: "Die jugendlichen Hexen Maya, Max und Millie lösen als Detektivinnen mit Zaubern und Tränken Kriminalfälle und gehen nebenher zur Schule."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-26
+- id: -4933
+  satz: "Unter Kapitän Bob Wouter reisen die winzigen Bobobobs im Raumschiff Richtung Erde, um die Menschen vor den Dinosauriern zu schützen."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -7036
+  satz: "Die ständig zankenden Alien-Brüder Guapo und Fraz liefern als Weltraumkuriere Pakete aus und winden sich aus den verzwicktesten Lagen."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -8620
+  satz: "Do, Re und Mi, befreundete Vögel, leben auf der Musikinsel Beebopsburgh, wo Instrumente im Wald wachsen, und erleben dort Abenteuer."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -13744
+  satz: "Unten im Garten rund um eine alte Sonnenuhr leben kleine Krabbeltiere, Schnecken und Würmer ihren Alltag."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -31595
+  satz: "Was der 14-jährige Piet auf seinem Wunderpad zeichnet, wird wahr, doch jeder erfüllte Wunsch endet in noch größerem Schlamassel."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -39835
+  satz: "Albert, halb Vogel, halb Hamster, kann sich groß oder klein machen und geht so neugierig den Geheimnissen der Natur auf den Grund."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -42797
+  satz: "Ralf, ein knallroter und ausgesprochen fieser Kater, spielt seiner menschlichen Familie mit Vorliebe gemeine Streiche."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -49470
+  satz: "Lemminge, Yetis, Professoren und der Tod mit seinem Pudel erleben Schräges aus Joscha Sauers Cartoonreihe „Nichtlustig“."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-26
+- id: -57060
+  satz: "Der kleine braune Bär erlebt ganz alltägliche Situationen, wie sie jedes dreijährige Kind kennt."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -59429
+  satz: "Als ein Roboter aus dem All auf ihm landet, gehorcht er fortan dem 13-jährigen Fred aus Barcelona, der mit ihm zum Weltbeschützer wird."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -61317
+  satz: "Die vierteilige Doku zeichnet 1400 Jahre gemeinsamer Geschichte von Juden und Muslimen nach, von Andalusien bis Jerusalem."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-26
+- id: -63531
+  satz: "Für den kleinen Eisbären Lars, so weiß wie seine Heimat aus Eis und Schnee, beginnen immer neue Abenteuer."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-26
+- id: -64125
+  satz: "Ritter Rost lebt mit Burgfräulein Bö und Drache Koks in einer Burg aus Eisen in Schrottland, wo alles aus Metall ist und ein Eigenleben führt."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-26
+- id: -64965
+  satz: "Der kleine Zack und Ente Quack leben in einem Aufklappbuch und entdecken beim Umblättern immer neue Abenteuer."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -65902
+  satz: "Der kleine blaue Esel Ariol erlebt seinen Schulalltag mit dem besten Freund, dem Schweinchen Ramono, und schwärmt für die Kuh Pétula."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -66253
+  satz: "Das Schweinchen Piggeldy fragt seinen großen Bruder Frederick, was etwas ist, und der geht mit ihm los, um es ihm zu zeigen."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-26
+- id: -69107
+  satz: "Die drei neugierigen Dinos Gwen, Bob und Toni erkunden ihre Welt und suchen mit viel Wortwitz Antworten auf ihre Fragen."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -69869
+  satz: "Der freundliche kleine Drache Digby erlebt mit den Waldtieren und Trollen seiner Zauberheimat Abenteuer und lernt die Welt besser kennen."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -69906
+  satz: "Der siebenjährige Boule, sein Cockerspaniel Bill und die Schildkröte Caroline gehören zu einer Vorstadtfamilie im Brüssel der 1960er-Jahre."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -70272
+  satz: "Die kleine Conni erlebt mit Familie und Kater Mau lauter erste Male, etwa den ersten Flug oder den ersten Zahnarztbesuch."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-26
+- id: -71246
+  satz: "Weil ein Kindheitswunsch unerfüllt blieb, entführt Pit Piestig den Weihnachtsmann, und Kalle und Beutolomäus machen sich auf die Suche."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -72376
+  satz: "Bobby hängt sehr an Hund Bill und Schildkröte Caro, die toll Skateboard fährt, und erlebt mit den beiden verrückte Abenteuer."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-26
+- id: -76809
+  satz: "Luna bekommt Zugang zur Zauberwelt Amazia durch eine Spielzeugtruhe und erfährt dort, wie Unmögliches möglich wird."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -77335
+  satz: "Drei tollpatschige Geisterjäger bieten zu Schleuderpreisen an, übernatürlichen Spuk zu beseitigen."
+  quellen: [anbieter]
+  geprueftAm: 2026-12-26
+- id: -79681
+  satz: "Als plötzlich sieben Zwerge als Beschützer einziehen, erfährt die zehnjährige Schnee Wittchen, dass sie von Schneewittchen abstammt."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -80026
+  satz: "Der zehnjährige Ranger Rob passt im Tierpark auf und eilt mit seinem sprechenden Auto und Yeti-Freund zu allen, die Hilfe brauchen."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -80247
+  satz: "True und Kater Bartleby helfen den Bewohnern des Regenbogenreichs mit Wünschen vom Wunschbaum, deren Zauber nur True wecken kann."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -80321
+  satz: "Der sechsjährige Monty hinterfragt die Regeln der Erwachsenen und prüft sie mit Schwein Jimmy Jones in wilden Fantasieabenteuern."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -82072
+  satz: "Lily sammelt am Strand Treibgut, aus dem in ihrer Fantasie eine ganze Insel voller Abenteuer entsteht."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -82361
+  satz: "Käpt’n Blaubär tischt seinen Enkeln Geschichten von seinen Seefahrten auf und flunkert dabei, dass sich die Balken biegen."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-26
+- id: -82520
+  satz: "Bei Trude steht eines Tages ein riesiges graues Wesen vor der Tür, das bei ihr lebt, stark wie nur was ist und nicht weiß, was sich gehört."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -84587
+  satz: "Vampirmädchen Vee und ihre Band „Ghoul Girls“ treten in kurzen Musikvideos mit eigenen Songs auf."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-26
+- id: -85892
+  satz: "Michel ist ein haariges kleines Monster mit vier Augen, das am liebsten Schuhe und Vögel frisst und sonst ganz normal mit Familie und Schule lebt."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -86576
+  satz: "Der achtjährige Waisenjunge Niklas erfährt von einem Wichtel, dass er der nächste Weihnachtsmann werden soll, und beginnt seine Lehre."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -87426
+  satz: "Erfinder Léonard hat jeden Tag eine neue Idee, sein fauler und ungeschickter Lehrling Basile muss sie mit ihm ausprobieren."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -88128
+  satz: "Kiwi plant alles ordentlich im Voraus, Strit stürmt einfach los: Trotzdem sind die beiden Fabelwesen auf ihrer Waldlichtung beste Freunde."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -92880
+  satz: "Die Elfen hegen ihr blühendes Paradies, bis die Kobolde unter dem finsteren Lord Kann die Herrschaft darüber an sich reißen wollen."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -93913
+  satz: "Weil er so neugierig ist, schlittert Eisbärjunge Lars am Nordpol von Abenteuer zu Abenteuer und findet dabei immer neue Freunde."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-26
+- id: -94395
+  satz: "Timm Thaler verkauft dem Baron Lived sein Lachen gegen 66 gewonnene Wetten und kämpft darum, es wiederzubekommen."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -95904
+  satz: "Die temperamentvolle Rebecca, sechs Jahre alt, wohnt mit Mutter, großer Schwester und dem Hund der Familie in einer Kleinstadt."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-26
+- id: -97470
+  satz: "Hündin Lizzy bringt Kleinkindern mit einer Schar 3D-Fahrzeuge Farben, Zählen und das Alphabet näher."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-26
+- id: -97598
+  satz: "Im Insektendorf rund um den Palast der Bienenkönigin gerät ständig jemand in Nöte, und Grille Gregor sorgt wieder für Harmonie."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-26

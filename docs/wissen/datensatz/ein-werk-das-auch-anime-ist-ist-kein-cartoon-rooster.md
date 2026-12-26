@@ -17,3 +17,15 @@ Zodiac, YooHoo to the Rescue, Larva Island, Pac-Man and the Ghostly Adventures, 
 Bei 9 der 19 fehlt dem Anime-Titel ein Anbieter, den der Cartoon nannte (Devil May Cry, Mech Cadets, ONI,
 Pacific Rim, YooHoo, Fena, Blade Runner, Saint Seiya, Afro Samurai) — diese Anbieter übernimmt der Anime-Titel als Weg mit `herkunft: "tmdb"` und ohne Sprachangabe (Projektziel 4; `uebernehmeAnbieter`, Zusicherung in `check-cartoon-zwilling.ts`).
 Der Vergleich nutzt nur ausgelieferte Dateien; Titel, die nur im AniList-Katalog liegen, sind erst dann Zwillinge, wenn `ohne-synchro.json` sie führt.
+
+**Zweiter TMDB-Eintrag unter fremdem Namen (26.12.2026).** TMDB führt manche Serie doppelt, einmal unter dem Namen eines anderen Landes und oft ohne Jahr
+(„El Jinete Sable y los comisarios estrella“ = Saber Rider). Name, Jahr und Kennung treffen dann nichts, und `findeZwillinge` ging ohne Meldung weiter.
+Der Bau warnt jetzt (`ohneKandidat`), wenn ein solcher Cartoon Japan als Herkunft nennt oder ohne Jahr ein Studio aus dem Anime-Bestand trägt: zuordnen in
+`ZWILLING_VON_HAND` oder begründen in `HERKUNFT_GEPRUEFT`. Zwei Cartoon-Einträge derselben Serie stehen in `SERIE_VON_HAND` (`lib/cartoon-aufnahme.ts`): Es bleibt
+der mit dem ADN-Weg, ergänzt um Name, Beschreibung und Start des anderen; dessen Kennung zieht über `data/cartoon-umzug.json` um (Ziel dann eine negative Kennung).
+
+Messung über 1.560 Cartoons: 4 schon Anime, 2 doppelte Cartoons. Was die Fälle fand: Namen in 12 Sprachen bei Wikidata (P4983, P8729, P4086, P1985),
+JustWatch-Treffer mit fremder TMDB-Kennung, gleiche Folgentitel. Bakugan zählt TMDB in halben Folgen (338 über fünf Teile, AniList 50, 52, 26, 30, 13).
+
+**Beschreibung einer anderen Serie:** `FALSCHE_BESCHREIBUNG` (ebenda) streicht sie, solange TMDB den falschen Anfang führt. Gelesen wurden alle 992 deutschen
+Beschreibungen, 846 zusätzlich gegen die Einleitung bei Wikipedia; falsch war nur Lucky Fred.

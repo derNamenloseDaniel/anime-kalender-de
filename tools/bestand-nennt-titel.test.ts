@@ -13,6 +13,10 @@ import { availableParallelism, tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { liesMarken } from './quarantaene.mjs'
+import { SERIE_VON_HAND } from '../pipeline/lib/cartoon-aufnahme.ts'
+
+/** Ein Cartoon, der laut Handliste in einem anderen aufgegangen ist und nicht mehr ausgeliefert werden darf. */
+const DOPPELT = Number(Object.keys(SERIE_VON_HAND)[0])
 
 const WURZEL = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const TSX = pathToFileURL(createRequire(join(WURZEL, 'package.json')).resolve('tsx')).href
@@ -176,6 +180,7 @@ const CARTOONS: Fall[] = [
         titel(-900002, { titleEn: 'Zwillingswerk', jpYear: 2020, episodes: 12 }),
         titel(-900003, { titleEn: 'Mit Kennung', malId: 5 }),
         titel(-900004, { titleEn: 'Gleichnamig', jpYear: 1990 }),
+        titel(DOPPELT, { titleEn: 'Zweitname' }),
       ],
       [`${D}titles.json`]: [
         titel(900002, { titleRomaji: 'Zwillingswerk', jpYear: 2020, episodes: 12 }),
@@ -187,7 +192,7 @@ const CARTOONS: Fall[] = [
       ],
       [`${D}ohne-synchro.json`]: [],
     },
-    marken: [-900004, -900003, -900002, 900010, 900011, 900013],
+    marken: [DOPPELT, -900004, -900003, -900002, 900010, 900011, 900013],
   },
 ]
 

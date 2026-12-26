@@ -1,0 +1,7 @@
+[
+  { "name": "Viewster ist wieder ein Disc-Verlag", "aenderungen": [{ "datei": "pipeline/lib/anisearch-termine.ts", "suche": " || v.includes('viewster')", "ersetze": "", "zeile": 171 }], "tests": ["npx tsx pipeline/check-frueher-deutsch.ts"] },
+  { "name": "ADN-Weg ohne Termin liest die Handzuordnung nicht", "aenderungen": [{ "datei": "pipeline/bau/09-5-2-adn-adressen.ts", "suche": "staffel: ausSlug?.staffel ?? adnStaffeln[title.id]", "ersetze": "staffel: ausSlug?.staffel", "zeile": 140 }], "tests": ["npx tsx pipeline/check-adn-staffel-aus-folge.ts"] },
+  { "name": "Handzuordnung schlägt die Staffel aus dem Termin", "aenderungen": [{ "datei": "pipeline/bau/09-5-2-adn-adressen.ts", "suche": "staffel: ausSlug?.staffel ?? adnStaffeln[title.id]", "ersetze": "staffel: adnStaffeln[title.id] ?? ausSlug?.staffel", "zeile": 140 }], "tests": ["npx tsx pipeline/check-adn-staffel-aus-folge.ts"] },
+  { "name": "Erweiterungstest ohne Testgerüst", "aenderungen": [{ "datei": "tools/diff-mutanten.mjs", "suche": "${geruest(test)}", "ersetze": "", "zeile": 148 }], "tests": ["node tools/diff-mutanten.test.mjs"] },
+  { "name": "Testgerüst für jeden .cjs-Test", "aenderungen": [{ "datei": "tools/diff-mutanten.mjs", "suche": "/^extension\\/[^/]+\\.test\\.cjs$/", "ersetze": "/\\.test\\.cjs$/", "zeile": 146 }], "tests": ["node tools/diff-mutanten.test.mjs"] }
+]

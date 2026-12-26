@@ -1,485 +1,485 @@
 # Ein Satz Handlung, Cartoons Teil 10 (Kennung negativ, wie in cartoons.json), eigene Worte, Quellenfamilien statt Texte
 - id: -336916
   satz: "Die Teenager Idris und Dimitri schützen als Geheimteam mit dem Katzenmädchen Kat die Stadt Paloma vor Mensch-Tier-Hybriden, die ihre Kräfte missbrauchen."
-  quellen: ["tmdb"]
+  quellen: [tmdb]
   geprueftAm: 2026-12-26
 - id: -345282
   satz: "Familie Hoppenstedt, die Herren im Bad und Lottogewinner Erwin Lindemann: Diese Edition versammelt Loriots Fernsehwelt, dazu Auftritte auf der Bühne."
-  quellen: ["tmdb"]
+  quellen: [tmdb]
   geprueftAm: 2026-12-26
 - id: -2437
   satz: "Der kleine, neugierige Pocoyo im blauen Anzug stößt mit seinen tierischen Freunden ständig auf Neues und Überraschendes."
-  quellen: ["tmdb", "wikipedia"] # https://de.wikipedia.org/wiki/Pocoyo https://en.wikipedia.org/wiki/Pocoyo
+  quellen: [tmdb, wikipedia] # https://de.wikipedia.org/wiki/Pocoyo https://en.wikipedia.org/wiki/Pocoyo
   geprueftAm: 2026-12-26
 - id: -6966
   satz: "Ein „Hairy“-Junge und ein „Scary“-Mädchen erleben in einer Welt voller Missverständnisse, dass Freundschaft stärker ist als Vorurteile."
-  quellen: ["wikipedia"] # https://en.wikipedia.org/wiki/Hairy_Scary
+  quellen: [wikipedia] # https://en.wikipedia.org/wiki/Hairy_Scary
   geprueftAm: 2026-12-26
 - id: -24669
   satz: "In seiner Traumwelt lebt Polo allein in einem gemütlichen Baum auf der eigenen Insel, frei wie ein Vogel und mit Freunden, die immer in der Nähe sind."
-  quellen: ["tmdb"]
+  quellen: [tmdb]
   geprueftAm: 2026-12-26
 - id: -32431
   satz: "Die Freunde Frosch, Hase, Ente und Schwein bestehen Abenteuer, bei denen sie die Natur kennenlernen und einander bei Sorgen helfen."
-  quellen: ["wikipedia"] # https://de.wikipedia.org/wiki/Frosch_%26_Freunde https://en.wikipedia.org/wiki/Frog_%26_Friends
+  quellen: [wikipedia] # https://de.wikipedia.org/wiki/Frosch_%26_Freunde https://en.wikipedia.org/wiki/Frog_%26_Friends
   geprueftAm: 2026-12-26
 - id: -39952
   satz: "Hyäne Zig möchte auf einer Tropeninsel unbedingt die Meerjungfrau Marina verspeisen, doch ihr Kumpel und Beschützer, Hai Sharko, durchkreuzt jeden Plan."
-  quellen: ["tmdb", "wikipedia"] # https://de.wikipedia.org/wiki/Zig_%26_Sharko_%E2%80%93_Meerjungfrauen_frisst_man_nicht! https://en.wikipedia.org/wiki/Zig_%26_Sharko
+  quellen: [tmdb, wikipedia] # https://de.wikipedia.org/wiki/Zig_%26_Sharko_%E2%80%93_Meerjungfrauen_frisst_man_nicht! https://en.wikipedia.org/wiki/Zig_%26_Sharko
   geprueftAm: 2026-12-26
 - id: -41174
   satz: "Ein blauer Elefant und seine Freunde laden Vorschulkinder zum Entdecken, Staunen und Lachen ein, im Ableger der berühmten Maus-Sendung."
-  quellen: ["tmdb", "wikipedia"] # https://de.wikipedia.org/wiki/Die_Sendung_mit_dem_Elefanten https://en.wikipedia.org/wiki/Die_Sendung_mit_dem_Elefanten
+  quellen: [tmdb, wikipedia] # https://de.wikipedia.org/wiki/Die_Sendung_mit_dem_Elefanten https://en.wikipedia.org/wiki/Die_Sendung_mit_dem_Elefanten
   geprueftAm: 2026-12-26
 - id: -42919
   satz: "Die 15-jährige Wendy lebt auf dem Familiengestüt Rosenborg, wo sie mit ihren pferdebegeisterten Freunden Spaß hat, streitet und sich wieder verträgt."
-  quellen: ["tmdb", "wikipedia"] # https://en.wikipedia.org/wiki/Wendy_(TV_series)
+  quellen: [tmdb, wikipedia] # https://en.wikipedia.org/wiki/Wendy_(TV_series)
   geprueftAm: 2026-12-26
 - id: -55371
   satz: "Vier Wolkenkinder leben oberhalb der Wolken und kümmern sich etwa darum, dass Sonne und Mond pünktlich erscheinen und verschwinden."
-  quellen: ["tmdb", "wikipedia"] # https://de.wikipedia.org/wiki/Wolkenkinder
+  quellen: [tmdb, wikipedia] # https://de.wikipedia.org/wiki/Wolkenkinder
   geprueftAm: 2026-12-26
 - id: -66354
   satz: "Die kleine Molly Monster steht im Mittelpunkt dieser Trickreihe für Kinder im Vorschulalter."
-  quellen: ["tmdb"]
+  quellen: [tmdb]
   geprueftAm: 2026-12-26
 - id: -66553
   satz: "Kräutergreis Gerlach will als Doppelgänger des Weihnachtsmanns Kindertränen für seine Glückssuppe sammeln und bringt so die Bescherung in Gefahr."
-  quellen: ["tmdb", "wikipedia"] # https://de.wikipedia.org/wiki/Beutolom%C3%A4us_und_der_doppelte_Weihnachtsmann
+  quellen: [tmdb, wikipedia] # https://de.wikipedia.org/wiki/Beutolom%C3%A4us_und_der_doppelte_Weihnachtsmann
   geprueftAm: 2026-12-26
 - id: -66554
   satz: "Die zickige Prinzessin Eleonore will Weihnachten unbedingt im Sommer feiern, und Geschenkesack Beutolomäus muss sich gegen sie durchsetzen."
-  quellen: ["tmdb", "wikipedia"] # https://de.wikipedia.org/wiki/Beutolom%C3%A4us_und_die_Prinzessin
+  quellen: [tmdb, wikipedia] # https://de.wikipedia.org/wiki/Beutolom%C3%A4us_und_die_Prinzessin
   geprueftAm: 2026-12-26
 - id: -67657
   satz: "Gluko, ein hüpfender rosa Wackelpudding, der seine Form wandeln kann, steht mit seinem besten Freund Lennon im Mittelpunkt dieser Mischform aus Trickstilen."
-  quellen: ["wikipedia"] # https://en.wikipedia.org/wiki/Little_Big_Awesome
+  quellen: [wikipedia] # https://en.wikipedia.org/wiki/Little_Big_Awesome
   geprueftAm: 2026-12-26
 - id: -69501
   satz: "Hasenkind Bing erlebt jeden Tag kleine Abenteuer und Pannen, bei denen ihm sein erfahrener Gefährte Flop mit Rat zur Seite steht."
-  quellen: ["tmdb", "wikipedia"] # https://en.wikipedia.org/wiki/Bing_(TV_series)
+  quellen: [tmdb, wikipedia] # https://en.wikipedia.org/wiki/Bing_(TV_series)
   geprueftAm: 2026-12-26
 - id: -69502
   satz: "Der Krähe ist Kuh Mama Muh erst unheimlich, denn statt faul zu grasen, will sie rodeln, schwimmen und ein Baumhaus bauen, bis beide dicke Freunde sind."
-  quellen: ["tmdb"]
+  quellen: [tmdb]
   geprueftAm: 2026-12-26
 - id: -79766
   satz: "Die neugierigen Schwestern Nele und Nora verbringen mit den Eltern viel Zeit im Wohnwagen am Wasser und entdecken dabei draußen die Welt."
-  quellen: ["tmdb", "wikipedia"] # https://de.wikipedia.org/wiki/Nele_%26_Nora
+  quellen: [tmdb, wikipedia] # https://de.wikipedia.org/wiki/Nele_%26_Nora
   geprueftAm: 2026-12-26
 - id: -81779
   satz: "Waschbär, Hase und Vogel sind Freunde und bereisen die Welt, um Mapà zu finden."
-  quellen: ["tmdb"]
+  quellen: [tmdb]
   geprueftAm: 2026-12-26
 - id: -81801
   satz: "Hund Gustav lebt mit seinen Freunden, etwa Frosch Quaker und Bär Bromse, im Blaubeerwald, pflegt die Bäume und entdeckt gern Dinge in Baumlöchern."
-  quellen: ["wikipedia"] # https://de.wikipedia.org/wiki/Gustavs_Welt
+  quellen: [wikipedia] # https://de.wikipedia.org/wiki/Gustavs_Welt
   geprueftAm: 2026-12-26
 - id: -82068
   satz: "Geht die Kuhfladen-Alarmdusche auf Oberfimmels Schrottplatz los, stecken Hannes und seine Freunde schon im nächsten Abenteuer, frei nach Janosch."
-  quellen: ["tmdb", "wikipedia"] # https://de.wikipedia.org/wiki/Die_Tigerentenbande
+  quellen: [tmdb, wikipedia] # https://de.wikipedia.org/wiki/Die_Tigerentenbande
   geprueftAm: 2026-12-26
 - id: -82071
   satz: "Das kleine Mädchen Inui lebt in der Arktis und erlebt Abenteuer mit sprechenden Tierfreunden wie Elch Hubert, Bär Grumpel und Seehund Sascha."
-  quellen: ["tmdb", "wikipedia"] # https://de.wikipedia.org/wiki/INUI_%E2%80%93_Abenteuer_am_Nordpol
+  quellen: [tmdb, wikipedia] # https://de.wikipedia.org/wiki/INUI_%E2%80%93_Abenteuer_am_Nordpol
   geprueftAm: 2026-12-26
 - id: -82074
   satz: "Stadtkind Marinette wird im Sommer 1935 zu den Großeltern aufs Land geschickt und wehrt sich zunächst gegen alles Ungewohnte."
-  quellen: ["tmdb", "wikipedia"] # https://de.wikipedia.org/wiki/Marinette_(Zeichentrickserie)
+  quellen: [tmdb, wikipedia] # https://de.wikipedia.org/wiki/Marinette_(Zeichentrickserie)
   geprueftAm: 2026-12-26
 - id: -82080
   satz: "Koala Blinky Bill sehnt sich nach Abenteuern und sieht sich als Hüter der Stadt Greenville, die sein Vater gründete; seine Fantasie bringt ihn in Nöte."
-  quellen: ["wikipedia"] # https://de.wikipedia.org/wiki/Die_unglaublichen_Abenteuer_von_Blinky_Bill https://en.wikipedia.org/wiki/The_Wild_Adventures_of_Blinky_Bill
+  quellen: [wikipedia] # https://de.wikipedia.org/wiki/Die_unglaublichen_Abenteuer_von_Blinky_Bill https://en.wikipedia.org/wiki/The_Wild_Adventures_of_Blinky_Bill
   geprueftAm: 2026-12-26
 - id: -82083
   satz: "Klein-Hippo, ein kleines Nilpferd, lebt mit Tessie, Tim und Tam in Muddy Wallow; Vorlage sind die französischen Petit-Potam-Bücher."
-  quellen: ["wikipedia"] # https://en.wikipedia.org/wiki/Little_Hippo
+  quellen: [wikipedia] # https://en.wikipedia.org/wiki/Little_Hippo
   geprueftAm: 2026-12-26
 - id: -82153
   satz: "Schwein Waldemar, Hahn Franz und Maus Johnny leben in Mullewapp, teilen sich ein Fahrrad und lösen als Freunde gemeinsam Fälle."
-  quellen: ["wikipedia"] # https://de.wikipedia.org/wiki/Ein_Fall_f%C3%BCr_Freunde
+  quellen: [wikipedia] # https://de.wikipedia.org/wiki/Ein_Fall_f%C3%BCr_Freunde
   geprueftAm: 2026-12-26
 - id: -82417
   satz: "Die Plüschbären Kuba, Misia und Bartek, im Wald zurückgelassen, machen sich auf die Suche nach den Kindern des Dorfvorstehers."
-  quellen: ["wikipedia"] # https://pl.wikipedia.org/wiki/Trzy_misie_(serial_animowany)
+  quellen: [wikipedia] # https://pl.wikipedia.org/wiki/Trzy_misie_(serial_animowany)
   geprueftAm: 2026-12-26
 - id: -83417
   satz: "Die weiße Kirchenmaus Tilda Apfelkern lebt in einem Dörfchen im Hügelland, kocht, backt und malt gern und trifft sich oft mit ihren Freunden."
-  quellen: ["wikipedia"] # https://de.wikipedia.org/wiki/Tilda_Apfelkern
+  quellen: [wikipedia] # https://de.wikipedia.org/wiki/Tilda_Apfelkern
   geprueftAm: 2026-12-26
 - id: -83421
   satz: "Hase Nulli und Frosch Priesemut sind dicke Freunde, obwohl sie grundverschieden sind und sich nicht immer begreifen."
-  quellen: ["tmdb"]
+  quellen: [tmdb]
   geprueftAm: 2026-12-26
 - id: -86746
   satz: "Kindermädchen Miss Moon hütet drei Geschwister und hilft mit Magie nach, die sich aber meist selbstständig macht und Chaos anrichtet."
-  quellen: ["tmdb", "wikipedia"] # https://de.wikipedia.org/wiki/Miss_Moon https://en.wikipedia.org/wiki/Miss_Moon
+  quellen: [tmdb, wikipedia] # https://de.wikipedia.org/wiki/Miss_Moon https://en.wikipedia.org/wiki/Miss_Moon
   geprueftAm: 2026-12-26
 - id: -89675
   satz: "In einem Mietshaus mit drei Stockwerken am Rand der Kleinstadt Sonderberg wohnen die Kinder, deren Geschichten hier erzählt werden."
-  quellen: ["wikipedia"] # https://de.wikipedia.org/wiki/Ringelgasse_19
+  quellen: [wikipedia] # https://de.wikipedia.org/wiki/Ringelgasse_19
   geprueftAm: 2026-12-26
 - id: -91195
   satz: "Eine Füchsin und ein Dachs verlieben sich ineinander und ziehen mit ihren jeweiligen Kindern zusammen."
-  quellen: ["tmdb"]
+  quellen: [tmdb]
   geprueftAm: 2026-12-26
 - id: -98230
   satz: "Sissi spricht dank eines magischen Armbands mit Tieren, kämpft am strengen Hof mit ihrer bösen künftigen Schwiegermutter und baut auf Franz' Liebe."
-  quellen: ["tmdb"]
+  quellen: [tmdb]
   geprueftAm: 2026-12-26
 - id: -100114
   satz: "Hat Hund Dog seine kleine Buchhandlung zugesperrt, liest er vor, und die Geschichte zieht ihn samt Puck mitten ins Abenteuer."
-  quellen: ["tmdb"]
+  quellen: [tmdb]
   geprueftAm: 2026-12-26
 - id: -111723
   satz: "In einer Mülltonne hausen der zufriedene Straßenhund Stinki und sein Kumpel Plattikat und halten ihr Leben für das schönste, das es gibt."
-  quellen: ["tmdb"]
+  quellen: [tmdb]
   geprueftAm: 2026-12-26
 - id: -114771
   satz: "Tierische Superhelden aus fünf Königreichen steuern fünf Rettungsfahrzeuge, die sich zu einem riesigen Roboter vereinen."
-  quellen: ["wikipedia"] # https://en.wikipedia.org/wiki/Kingdom_Force
+  quellen: [wikipedia] # https://en.wikipedia.org/wiki/Kingdom_Force
   geprueftAm: 2026-12-26
 - id: -115079
   satz: "Noch ist Lucky Luke ein Junge und erlebt in Nothing Gulch die Abenteuer seiner Kindheit."
-  quellen: ["tmdb"]
+  quellen: [tmdb]
   geprueftAm: 2026-12-26
 - id: -116552
   satz: "Mitten im Wald liegt Lenas Hof, eine kleine Welt für sich mit Obstbäumen, Teich, Gemüsegarten und vielen verschiedenen Tieren."
-  quellen: ["tmdb"]
+  quellen: [tmdb]
   geprueftAm: 2026-12-26
 - id: -116882
   satz: "Der sorglose, ideenreiche Bär Dr. Brumm lebt am Waldrand, umgeben von seinen Freunden Goldfisch Pottwal und Dachs."
-  quellen: ["tmdb"]
+  quellen: [tmdb]
   geprueftAm: 2026-12-26
 - id: -118562
   satz: "Die singende und tanzende Familie Treflik bekommt in ihrem kleinen Haus Besuch von einem magischen Gast, den Erwachsene nicht sehen können."
-  quellen: ["wikipedia"] # https://pl.wikipedia.org/wiki/Rodzina_Treflik%C3%B3w
+  quellen: [wikipedia] # https://pl.wikipedia.org/wiki/Rodzina_Treflik%C3%B3w
   geprueftAm: 2026-12-26
 - id: -120994
   satz: "Der grünhaarige Puppenlöwe OLI will einmal über alle Tiere herrschen und reist darum in Tierparks und ferne Länder, um alles über sie zu erfahren."
-  quellen: ["tmdb", "wikipedia"] # https://de.wikipedia.org/wiki/OLI%E2%80%99s_Wilde_Welt
+  quellen: [tmdb, wikipedia] # https://de.wikipedia.org/wiki/OLI%E2%80%99s_Wilde_Welt
   geprueftAm: 2026-12-26
 - id: -121505
   satz: "Die Saga folgt einem unsterblichen Krieger und seinem brutalen Kampf durch 80.000 Jahre Geschichte."
-  quellen: ["wikipedia"] # https://en.wikipedia.org/wiki/BRZRKR
+  quellen: [wikipedia] # https://en.wikipedia.org/wiki/BRZRKR
   geprueftAm: 2026-12-26
 - id: -131498
   satz: "Als das Böse ihren Vater, einen Bibelexperten, entführt, reist Cora mit einem Zeitwürfel durch die Geschichten der Bibel, um ihn zu retten."
-  quellen: ["tmdb", "wikipedia"] # https://de.wikipedia.org/wiki/CHI_RHO_%E2%80%93_Das_Geheimnis
+  quellen: [tmdb, wikipedia] # https://de.wikipedia.org/wiki/CHI_RHO_%E2%80%93_Das_Geheimnis
   geprueftAm: 2026-12-26
 - id: -136203
   satz: "Holzjunge Pinocchio lebt mit Gepetto in einem Zauberdorf am Märchenwald und ist mit den Kindern von Schneewittchen, dem bösen Wolf und anderen befreundet."
-  quellen: ["tmdb"]
+  quellen: [tmdb]
   geprueftAm: 2026-12-26
 - id: -138519
   satz: "Im Jahr 2162 entdecken Jet und Adelaide mit ihrer Familie den ersten Beweis für Leben im All und erkunden fortan den Weltraum."
-  quellen: ["tmdb", "wikipedia"] # https://de.wikipedia.org/wiki/Nova_One_%E2%80%93_Mission_Sonnenstaub https://en.wikipedia.org/wiki/Space_Nova
+  quellen: [tmdb, wikipedia] # https://de.wikipedia.org/wiki/Nova_One_%E2%80%93_Mission_Sonnenstaub https://en.wikipedia.org/wiki/Space_Nova
   geprueftAm: 2026-12-26
 - id: -156587
   satz: "Die neunjährige, pfiffige und aufmüpfige Gloria will ihre eigenen Ziele mit den Ansprüchen ihrer chaotischen Familie unter einen Hut bringen."
-  quellen: ["tmdb", "wikipedia"] # https://de.wikipedia.org/wiki/Gloria_und_ihre_Familie
+  quellen: [tmdb, wikipedia] # https://de.wikipedia.org/wiki/Gloria_und_ihre_Familie
   geprueftAm: 2026-12-26
 - id: -156603
   satz: "Hund Wilf will unbedingt Hexenhund werden, was seine Freunde bezweifeln, bis er auf die Hexenlehrerin Weenie trifft, die noch einen Begleiter sucht."
-  quellen: ["tmdb", "wikipedia"] # https://de.wikipedia.org/wiki/Wilf,_der_Hexenhund
+  quellen: [tmdb, wikipedia] # https://de.wikipedia.org/wiki/Wilf,_der_Hexenhund
   geprueftAm: 2026-12-26
 - id: -196460
   satz: "Ein freundlicher Schneckenforscher zieht hinaus, trifft allerlei Tiere und erfährt mit lustigen Fragen, wie sie leben."
-  quellen: ["tmdb"]
+  quellen: [tmdb]
   geprueftAm: 2026-12-26
 - id: -196843
   satz: "Diese Trickreihe für Kinder erzählt die Lebensgeschichten christlicher Vorbilder."
-  quellen: ["wikipedia"] # https://en.wikipedia.org/wiki/Christian_History_Institute
+  quellen: [wikipedia] # https://en.wikipedia.org/wiki/Christian_History_Institute
   geprueftAm: 2026-12-26
 - id: -197065
   satz: "Little Furry, im Original Petit Poilu, ist die Hauptfigur dieser Trickserie für kleine Kinder nach stummen Comics von Céline Fraipont und Pierre Bailly."
-  quellen: ["wikipedia"] # https://fr.wikipedia.org/wiki/Petit_Poilu
+  quellen: [wikipedia] # https://fr.wikipedia.org/wiki/Petit_Poilu
   geprueftAm: 2026-12-26
 - id: -201216
   satz: "Das quirlige Küken Karla erlebt in einer bunten Spielzeugwelt mit seinen Schulfreunden Abenteuer in Schule und Alltag."
-  quellen: ["tmdb"]
+  quellen: [tmdb]
   geprueftAm: 2026-12-26
 - id: -204990
   satz: "Löwenjunge Şakir erlebt mit seiner kleinen Schwester, seiner Katzenmutter, dem Löwenvater und Elefantenfreund Necati allerlei Abenteuer."
-  quellen: ["wikipedia"] # https://de.wikipedia.org/wiki/Kral_%C5%9Eakir https://en.wikipedia.org/wiki/Kral_%C5%9Eakir
+  quellen: [wikipedia] # https://de.wikipedia.org/wiki/Kral_%C5%9Eakir https://en.wikipedia.org/wiki/Kral_%C5%9Eakir
   geprueftAm: 2026-12-26
 - id: -206243
   satz: "Im Vorschul-Ableger treten neben Bloo und Madame Foster neue, junge Fantasiefreunde auf."
-  quellen: ["wikipedia"] # https://en.wikipedia.org/wiki/Foster%27s_Home_for_Imaginary_Friends
+  quellen: [wikipedia] # https://en.wikipedia.org/wiki/Foster%27s_Home_for_Imaginary_Friends
   geprueftAm: 2026-12-26
 - id: -206352
   satz: "Fünf unzertrennliche Freunde rund um Anna spielen fantasievoll, erleben Abenteuer im Garten und genießen ihre Freundschaft."
-  quellen: ["tmdb"]
+  quellen: [tmdb]
   geprueftAm: 2026-12-26
 - id: -210610
   satz: "Die besten Freundinnen von Heartlake City haben ein großes Herz, meistern Probleme und machen aus ihrer schönen Heimat das Beste."
-  quellen: ["tmdb"]
+  quellen: [tmdb]
   geprueftAm: 2026-12-26
 - id: -211675
   satz: "Als der Blitz in ein Werbeplakat einschlägt, wird Supermarkt-Maskottchen Marty lebendig und treibt mit seinen Freunden Unfug in Toonville."
-  quellen: ["tmdb", "wikipedia"] # https://de.wikipedia.org/wiki/Toon_Marty https://en.wikipedia.org/wiki/ToonMarty
+  quellen: [tmdb, wikipedia] # https://de.wikipedia.org/wiki/Toon_Marty https://en.wikipedia.org/wiki/ToonMarty
   geprueftAm: 2026-12-26
 - id: -212989
   satz: "Zwei Teenager aus zwei Welten entdecken in sich Ninja-Kräfte und wollen damit Drachen vor Schurken bewahren, die es auf deren Lebenskraft abgesehen haben."
-  quellen: ["tmdb", "wikipedia"] # https://de.wikipedia.org/wiki/Ninjago:_Aufstieg_der_Drachen https://en.wikipedia.org/wiki/Ninjago:_Dragons_Rising
+  quellen: [tmdb, wikipedia] # https://de.wikipedia.org/wiki/Ninjago:_Aufstieg_der_Drachen https://en.wikipedia.org/wiki/Ninjago:_Dragons_Rising
   geprueftAm: 2026-12-26
 - id: -218079
   satz: "Im mächtigen Kastanienbaum werden Eichhörnchen Edmund und Bärenmädchen Luzie groß, als wären sie Geschwister."
-  quellen: ["tmdb"]
+  quellen: [tmdb]
   geprueftAm: 2026-12-26
 - id: -219004
   satz: "Zu klassischen Kinderreimen und neuen Melodien lernen die Kleinen mit einem Engelchor die Welt kennen."
-  quellen: ["tmdb"]
+  quellen: [tmdb]
   geprueftAm: 2026-12-26
 - id: -220048
   satz: "Nach einem tragischen Unfall zieht die 17-jährige Sailor mit ihrer Familie nach Neuengland, wo unter dem Städtchen uralte Monster lauern."
-  quellen: ["wikipedia"] # https://en.wikipedia.org/wiki/Wytches_(comics)
+  quellen: [wikipedia] # https://en.wikipedia.org/wiki/Wytches_(comics)
   geprueftAm: 2026-12-26
 - id: -220687
   satz: "In der Spukstadt Gruselbrook sollen drei monsterliebende Geschwister in die Fußstapfen ihres Opas treten, eines berühmten Monsterjägers, was Chaos bringt."
-  quellen: ["tmdb"]
+  quellen: [tmdb]
   geprueftAm: 2026-12-26
 - id: -225659
   satz: "Teenager Dorg freundet sich mit magischen Wesen an, die aus Area 52 geflohen sind, tarnt sie als Jugendliche und versteckt sie im Keller des Einkaufszentrums."
-  quellen: ["wikipedia"] # https://de.wikipedia.org/wiki/Dorg_Van_Dango https://en.wikipedia.org/wiki/Dorg_Van_Dango
+  quellen: [wikipedia] # https://de.wikipedia.org/wiki/Dorg_Van_Dango https://en.wikipedia.org/wiki/Dorg_Van_Dango
   geprueftAm: 2026-12-26
 - id: -225755
   satz: "Wiesel-Bandit Weasy wird Pflegevater zweier Entenzwillinge und bringt ihnen Einbrechen, Mutproben und das gute Leben nach eigenem Ehrenkodex bei."
-  quellen: ["tmdb"]
+  quellen: [tmdb]
   geprueftAm: 2026-12-26
 - id: -226043
   satz: "Zoe entdeckt, dass ihr verschwundener Vater ein Geheimagent gegen Alien-Invasionen war, der ihr ein Armband mit besonderen Kräften hinterlassen hat."
-  quellen: ["wikipedia"] # https://de.wikipedia.org/wiki/Agent_203
+  quellen: [wikipedia] # https://de.wikipedia.org/wiki/Agent_203
   geprueftAm: 2026-12-26
 - id: -226057
   satz: "Die dreijährige Marienkäferin Lu aus Irland ist gerade in die Vorschule gekommen und erlebt den Alltag mit neuen Freunden und Lehrerin Shella."
-  quellen: ["wikipedia"] # https://en.wikipedia.org/wiki/Lu_%26_the_Bally_Bunch
+  quellen: [wikipedia] # https://en.wikipedia.org/wiki/Lu_%26_the_Bally_Bunch
   geprueftAm: 2026-12-26
 - id: -228696
   satz: "Vier junge Kart-Fahrer treten in Kartopia aufs Gas, um die magischen Unipets zu retten."
-  quellen: ["tmdb"]
+  quellen: [tmdb]
   geprueftAm: 2026-12-26
 - id: -230527
   satz: "Emma zieht mit ihrer Familie ins Dorf Kleinwiesental, findet in Raphael und Lina Freunde und misst sich mit einer rivalisierenden Bande."
-  quellen: ["tmdb", "wikipedia"] # https://de.wikipedia.org/wiki/Wir_sind_die_Dorfbande
+  quellen: [tmdb, wikipedia] # https://de.wikipedia.org/wiki/Wir_sind_die_Dorfbande
   geprueftAm: 2026-12-26
 - id: -239517
   satz: "Vier fantasievolle Vorschulkinder, der ängstliche Jonas, die ehrgeizige Kiki, der coole Sami und die kreative Nele, erfinden täglich Abenteuer im Schnee."
-  quellen: ["tmdb", "wikipedia"] # https://de.wikipedia.org/wiki/Snowsnaps%E2%80%99_Winterspiele https://en.wikipedia.org/wiki/Snowsnaps
+  quellen: [tmdb, wikipedia] # https://de.wikipedia.org/wiki/Snowsnaps%E2%80%99_Winterspiele https://en.wikipedia.org/wiki/Snowsnaps
   geprueftAm: 2026-12-26
 - id: -241643
   satz: "Das neugierige Krakenmädchen Maari erkundet mit Schildkröte Tuts und Krabbe Fin die Unterwasserwelt Australiens und lernt, das Meer zu schützen."
-  quellen: ["tmdb", "wikipedia"] # https://de.wikipedia.org/wiki/Maari_%E2%80%93_Abenteuer_am_Riff
+  quellen: [tmdb, wikipedia] # https://de.wikipedia.org/wiki/Maari_%E2%80%93_Abenteuer_am_Riff
   geprueftAm: 2026-12-26
 - id: -242725
   satz: "Der winzige Tobie, 1,5 Millimeter groß, muss aus seiner Heimat in einer Eiche fliehen, weil ein Unternehmer den Baum ausbeuten will."
-  quellen: ["tmdb", "wikipedia"] # https://de.wikipedia.org/wiki/Tobie_Lolness_%E2%80%93_Kleine_Welt,_gro%C3%9Fes_Abenteuer
+  quellen: [tmdb, wikipedia] # https://de.wikipedia.org/wiki/Tobie_Lolness_%E2%80%93_Kleine_Welt,_gro%C3%9Fes_Abenteuer
   geprueftAm: 2026-12-26
 - id: -256322
   satz: "Dracula und Mavis eröffnen irgendwo in der kalifornischen Wüste ein Motel, in dem Menschen und Monster einkehren sollen."
-  quellen: ["wikipedia"] # https://en.wikipedia.org/wiki/Hotel_Transylvania
+  quellen: [wikipedia] # https://en.wikipedia.org/wiki/Hotel_Transylvania
   geprueftAm: 2026-12-26
 - id: -256696
   satz: "Der kleine Konsolenroboter BMO lebt sich in einer neuen Nachbarschaft ein und findet dort neue Freunde."
-  quellen: ["wikipedia"] # https://en.wikipedia.org/wiki/Adventure_Time_(franchise)
+  quellen: [wikipedia] # https://en.wikipedia.org/wiki/Adventure_Time_(franchise)
   geprueftAm: 2026-12-26
 - id: -256699
   satz: "Auf einer Japanreise erleben Scooby-Doo und Shaggy in diesem Anime-Ableger neue Abenteuer."
-  quellen: ["wikipedia"] # https://en.wikipedia.org/wiki/Scooby-Doo
+  quellen: [wikipedia] # https://en.wikipedia.org/wiki/Scooby-Doo
   geprueftAm: 2026-12-26
 - id: -258926
   satz: "T-Rex Tim reist mit seinen Geschwistern Tommy und Tia und Triceratops-Freund Kai durchs All und löst Probleme auf Dinosaurierart."
-  quellen: ["tmdb"]
+  quellen: [tmdb]
   geprueftAm: 2026-12-26
 - id: -259865
   satz: "Die achtjährige Taylor kann mit Tieren sprechen und hilft mit ihrem Freund Tommy auf der Wildtierstation ihrer Eltern, wo sie nur kann."
-  quellen: ["tmdb", "wikipedia"] # https://de.wikipedia.org/wiki/Taylors_Welt_der_Tiere
+  quellen: [tmdb, wikipedia] # https://de.wikipedia.org/wiki/Taylors_Welt_der_Tiere
   geprueftAm: 2026-12-26
 - id: -260872
   satz: "Ostberlin 1985: Der zwölfjährige Paul wächst bei Oma und Onkel auf, seit die Eltern nach einem Fluchtversuch in Haft kamen und dann in den Westen mussten."
-  quellen: ["tmdb"]
+  quellen: [tmdb]
   geprueftAm: 2026-12-26
 - id: -261005
   satz: "Die sechsjährige Mafalda aus Argentinien sorgt sich um die Menschheit und den Weltfrieden; ihre Comicgeschichten werden hier zur Animationsserie."
-  quellen: ["wikipedia"] # https://en.wikipedia.org/wiki/Mafalda
+  quellen: [wikipedia] # https://en.wikipedia.org/wiki/Mafalda
   geprueftAm: 2026-12-26
 - id: -262583
   satz: "Deutschland ist geteilt: Die zwölfjährige Sophie flieht mit der Mutter in den Westen und kämpft dort mit Vorurteilen und Heimweh, fern von Freundin Fritzi."
-  quellen: ["tmdb"]
+  quellen: [tmdb]
   geprueftAm: 2026-12-26
 - id: -270463
   satz: "Die Geschichte von „Twilight“ aus der Sicht des Vampirs Edward Cullen statt aus der von Bella Swan, nun als Animationsserie."
-  quellen: ["wikipedia"] # https://en.wikipedia.org/wiki/Midnight_Sun_(Meyer_novel)
+  quellen: [wikipedia] # https://en.wikipedia.org/wiki/Midnight_Sun_(Meyer_novel)
   geprueftAm: 2026-12-26
 - id: -271869
   satz: "Fünf tapfere Helden aus einem Zauberwald namens Super Happy Magic Forest ziehen in jeder Folge auf eine neue Mission los."
-  quellen: ["tmdb"]
+  quellen: [tmdb]
   geprueftAm: 2026-12-26
 - id: -271963
   satz: "Die Magierin Chandra steht im Mittelpunkt dieser Serie über die Planeswalker, angelehnt an das Kartenspiel „Magic: The Gathering“."
-  quellen: ["wikipedia"] # https://en.wikipedia.org/wiki/Planeswalker_(TV_series)
+  quellen: [wikipedia] # https://en.wikipedia.org/wiki/Planeswalker_(TV_series)
   geprueftAm: 2026-12-26
 - id: -273954
   satz: "Im Steampunk-Paris der Zwischenkriegszeit ringen Übermenschen und Sagenwesen aus europäischen Mythen heimlich um das Schicksal der Welt."
-  quellen: ["wikipedia"] # https://en.wikipedia.org/wiki/The_Chimera_Brigade
+  quellen: [wikipedia] # https://en.wikipedia.org/wiki/The_Chimera_Brigade
   geprueftAm: 2026-12-26
 - id: -277410
   satz: "Die Familie Cassidy aus „Dino Ranch“ reist nach Dino Island, wo ihr Onkel Jack lebt."
-  quellen: ["wikipedia"] # https://en.wikipedia.org/wiki/Dino_Ranch:_Island_Explorers
+  quellen: [wikipedia] # https://en.wikipedia.org/wiki/Dino_Ranch:_Island_Explorers
   geprueftAm: 2026-12-26
 - id: -282121
   satz: "Die zwölfjährige Josefine liebt Tiere, spürt verletzte auf, die ihre Mutter als Tierärztin versorgt, und hängt besonders an Schildkröte Törtel."
-  quellen: ["tmdb", "wikipedia"] # https://de.wikipedia.org/wiki/Josefine,_T%C3%B6rtel_und_die_Tiere
+  quellen: [tmdb, wikipedia] # https://de.wikipedia.org/wiki/Josefine,_T%C3%B6rtel_und_die_Tiere
   geprueftAm: 2026-12-26
 - id: -283345
   satz: "Sauriersohn Minus Drei lebt als Erfinder im Steinzeitdorf Farnheim, und sein wildes „Haustier“, das Urzeitmädchen Lucy, sorgt für lustigen Trubel."
-  quellen: ["tmdb"]
+  quellen: [tmdb]
   geprueftAm: 2026-12-26
 - id: -283502
   satz: "Die neugierigen Drillinge Anna, Teresa und Helena erleben Abenteuer bei Figuren aus Geschichte und Weltliteratur, etwa Mary Shelley oder Sherlock Holmes."
-  quellen: ["wikipedia"] # https://en.wikipedia.org/wiki/The_Triplets
+  quellen: [wikipedia] # https://en.wikipedia.org/wiki/The_Triplets
   geprueftAm: 2026-12-26
 - id: -285111
   satz: "Teenagerin Jessica Cruz wird für das Green Lantern Corps auserwählt und gerät in die Folgen eines uralten Krieges."
-  quellen: ["wikipedia"] # https://en.wikipedia.org/wiki/My_Adventures_with_Superman
+  quellen: [wikipedia] # https://en.wikipedia.org/wiki/My_Adventures_with_Superman
   geprueftAm: 2026-12-26
 - id: -285604
   satz: "Ein Zahnfeen-Team aus dem Zahnfeenland sammelt weltweit mit Magie die Milchzähne ein, die Kindern ausfallen."
-  quellen: ["wikipedia"] # https://de.wikipedia.org/wiki/Die_magischen_Zahnfeen
+  quellen: [wikipedia] # https://de.wikipedia.org/wiki/Die_magischen_Zahnfeen
   geprueftAm: 2026-12-26
 - id: -285985
   satz: "In einem afrikanischen Safaripark faulenzt eine Nilpferdfamilie tagsüber, doch sobald die Besucher gegangen sind, fängt für sie der Spaß erst an."
-  quellen: ["wikipedia"] # https://en.wikipedia.org/wiki/The_Happos_Family
+  quellen: [wikipedia] # https://en.wikipedia.org/wiki/The_Happos_Family
   geprueftAm: 2026-12-26
 - id: -291074
   satz: "Zwölf Jahre nach „Ted 2“ wohnen John und der Teddy Ted mit ihren Familien nebeneinander und überreden sich weiter zu schlechten Ideen."
-  quellen: ["wikipedia"] # https://en.wikipedia.org/wiki/Ted:_The_Animated_Series
+  quellen: [wikipedia] # https://en.wikipedia.org/wiki/Ted:_The_Animated_Series
   geprueftAm: 2026-12-26
 - id: -292014
   satz: "Ein Barbar und seine bunt zusammengewürfelte Truppe verteidigen ihr Dorf und müssen sich dabei durch die Politik eines Krieges schlagen."
-  quellen: ["wikipedia"] # https://en.wikipedia.org/wiki/Clash_of_Clans
+  quellen: [wikipedia] # https://en.wikipedia.org/wiki/Clash_of_Clans
   geprueftAm: 2026-12-26
 - id: -292648
   satz: "Realfilm und Comic gemischt: Bekannte Fußballer erzählen von ihrer Kindheit, und es geht dabei um Helden und Comics ebenso wie ums runde Leder."
-  quellen: ["tmdb"]
+  quellen: [tmdb]
   geprueftAm: 2026-12-26
 - id: -293696
   satz: "Entfesselungskünstler Mister Miracle lebt glücklich mit Big Barda, bis ihre Heimatwelten in den Krieg ziehen und Darkseid nach totaler Macht greift."
-  quellen: ["wikipedia"] # https://en.wikipedia.org/wiki/Mister_Miracle
+  quellen: [wikipedia] # https://en.wikipedia.org/wiki/Mister_Miracle
   geprueftAm: 2026-12-26
 - id: -295880
   satz: "Drohen Menschen durch Naturkatastrophen, Seuchen oder Hunger Not, rücken die mutigen Helfer der Organisation SOS Team International aus."
-  quellen: ["tmdb", "wikipedia"] # https://de.wikipedia.org/wiki/SOS_Team_International
+  quellen: [tmdb, wikipedia] # https://de.wikipedia.org/wiki/SOS_Team_International
   geprueftAm: 2026-12-26
 - id: -297762
   satz: "In Radiator Springs erlebt Lightning McQueen neue Abenteuer mit alten und neuen Freunden wie Dragracerin Pipes und Monstertruck Miles."
-  quellen: ["wikipedia"] # https://en.wikipedia.org/wiki/Cars_(franchise)
+  quellen: [wikipedia] # https://en.wikipedia.org/wiki/Cars_(franchise)
   geprueftAm: 2026-12-26
 - id: -307625
   satz: "Rudi, ein kleiner Rabe, begegnet bekannten Musikerinnen und Musikern."
-  quellen: ["tmdb"]
+  quellen: [tmdb]
   geprueftAm: 2026-12-26
 - id: -307904
   satz: "Die Fahrzeuge des DC-Superhelden Batman werden lebendig und bilden als „Batwheels“ ein eigenes Team."
-  quellen: ["wikipedia"] # https://en.wikipedia.org/wiki/Batwheels
+  quellen: [wikipedia] # https://en.wikipedia.org/wiki/Batwheels
   geprueftAm: 2026-12-26
 - id: -307939
   satz: "Die orange Maus zeigt mit ihren Freunden Elefant und Ente die lustigsten Clips aus der beliebten Kindersendung."
-  quellen: ["tmdb"]
+  quellen: [tmdb]
   geprueftAm: 2026-12-26
 - id: -310113
   satz: "Oswald, der lustige Hase, kommt nach Jahren hinter Verschluss durch ein Erdbeben frei und muss sich mit Hilfe von Kindern in der Gegenwart zurechtfinden."
-  quellen: ["wikipedia"] # https://en.wikipedia.org/wiki/Oswald_(2027_TV_series)
+  quellen: [wikipedia] # https://en.wikipedia.org/wiki/Oswald_(2027_TV_series)
   geprueftAm: 2026-12-26
 - id: -310151
   satz: "Zwillingsbrüder und durch Nanotechnik verstärkte Superhelden wollen die Welt New-Gen vor einem zerstörerischen Krieg bewahren."
-  quellen: ["wikipedia"] # https://en.wikipedia.org/wiki/New-Gen
+  quellen: [wikipedia] # https://en.wikipedia.org/wiki/New-Gen
   geprueftAm: 2026-12-26
 - id: -311926
   satz: "Die moderne Neuerzählung der griechischen Sage folgt der Göttin Persephone und dem Gott Hades und greift auch Missbrauch und Trauma auf."
-  quellen: ["wikipedia"] # https://en.wikipedia.org/wiki/Lore_Olympus
+  quellen: [wikipedia] # https://en.wikipedia.org/wiki/Lore_Olympus
   geprueftAm: 2026-12-26
 - id: -316442
   satz: "Nach dem Rauswurf aus dem Kindergarten kommt Stewie in eine neue Gruppe und nimmt die fremden Kinder mit seiner Zeitmaschine auf Abenteuer mit."
-  quellen: ["wikipedia"] # https://en.wikipedia.org/wiki/Stewie_(TV_series)
+  quellen: [wikipedia] # https://en.wikipedia.org/wiki/Stewie_(TV_series)
   geprueftAm: 2026-12-26
 - id: -317090
   satz: "Drei Stadtkaninchen landen in einem Internat tief im Wald, wo alte Traditionen und Kaninchenmagie gelten, und stellen das behütete Schulleben auf den Kopf."
-  quellen: ["tmdb"]
+  quellen: [tmdb]
   geprueftAm: 2026-12-26
 - id: -318132
   satz: "In diesem Booba-Ableger kommt Loola dazu: Sie ist mutig und gewitzt und hilft sich selbst und Booba durch neue Abenteuer."
-  quellen: ["wikipedia"] # https://en.wikipedia.org/wiki/Booba_(TV_series)
+  quellen: [wikipedia] # https://en.wikipedia.org/wiki/Booba_(TV_series)
   geprueftAm: 2026-12-26
 - id: -318198
   satz: "Toggolino erlebt mit seinen Freunden Florina, Monti und Carlito lustige und spannende Abenteuer."
-  quellen: ["tmdb"]
+  quellen: [tmdb]
   geprueftAm: 2026-12-26
 - id: -321207
   satz: "Eine Schauerfassung des „Nussknackers“, in deren erstem Teil Clara im Mittelpunkt steht."
-  quellen: ["wikipedia"] # https://en.wikipedia.org/wiki/Matt_Braly
+  quellen: [wikipedia] # https://en.wikipedia.org/wiki/Matt_Braly
   geprueftAm: 2026-12-26
 - id: -322438
   satz: "Lok Thomas und seine Freunde erledigen Aufgaben auf der Insel Sodor, helfen anderen und lernen, zuverlässig zu sein."
-  quellen: ["wikipedia"] # https://de.wikipedia.org/wiki/Thomas_%26_seine_Freunde_%E2%80%93_Eisenbahngeschichten https://en.wikipedia.org/wiki/Thomas_%26_Friends:_Railway_Stories
+  quellen: [wikipedia] # https://de.wikipedia.org/wiki/Thomas_%26_seine_Freunde_%E2%80%93_Eisenbahngeschichten https://en.wikipedia.org/wiki/Thomas_%26_Friends:_Railway_Stories
   geprueftAm: 2026-12-26
 - id: -323694
   satz: "Für die Baby-Lemminge in Kanadas Wäldern gibt es überall etwas zu spielen, und mit den anderen Tieren bestehen sie fröhlich jede Herausforderung."
-  quellen: ["tmdb"]
+  quellen: [tmdb]
   geprueftAm: 2026-12-26
 - id: -325539
   satz: "In New York beschützen drei Mittelschüler als Superheldenteam Ghost Force die Stadt vor unsichtbaren Geistern, die aus Angst Kraft ziehen."
-  quellen: ["wikipedia"] # https://en.wikipedia.org/wiki/Ghostforce
+  quellen: [wikipedia] # https://en.wikipedia.org/wiki/Ghostforce
   geprueftAm: 2026-12-26
 - id: -325936
   satz: "Die rothaarige Pippi Langstrumpf ist übermenschlich stark, will nicht erwachsen werden und hat ein Pferd, einen Affen und zwei Nachbarskinder als Freunde."
-  quellen: ["wikipedia"] # https://en.wikipedia.org/wiki/Pippi_Longstocking
+  quellen: [wikipedia] # https://en.wikipedia.org/wiki/Pippi_Longstocking
   geprueftAm: 2026-12-26
 - id: -325958
   satz: "Lars und seine Piratencrew, die Off Colors, schmuggeln, entziehen sich den Behörden und lüften Geheimnisse des Edelsteinimperiums."
-  quellen: ["wikipedia"] # https://en.wikipedia.org/wiki/Steven_Universe:_Lars_of_the_Stars
+  quellen: [wikipedia] # https://en.wikipedia.org/wiki/Steven_Universe:_Lars_of_the_Stars
   geprueftAm: 2026-12-26
 - id: -326415
   satz: "Der kampferprobte Conan liebt die Piratenkönigin Bêlit und trotzt Göttern, Schicksal und Tod, um sie vor finsterer Zauberei zu retten."
-  quellen: ["wikipedia"] # https://en.wikipedia.org/wiki/Conan_the_Barbarian
+  quellen: [wikipedia] # https://en.wikipedia.org/wiki/Conan_the_Barbarian
   geprueftAm: 2026-12-26
 - id: -326416
   satz: "Der 24-jährige Bauingenieur Bruce Wayne kämpft nachts mit selbstgebauter Ausrüstung als Batman, während MI6-Agent Alfred Pennyworth ihn beschattet."
-  quellen: ["wikipedia"] # https://en.wikipedia.org/wiki/Absolute_Batman
+  quellen: [wikipedia] # https://en.wikipedia.org/wiki/Absolute_Batman
   geprueftAm: 2026-12-26
 - id: -326417
   satz: "Superhund Krypto schließt sich ein paar Möchtegern-Gaunern aus der Nachbarschaft an und bringt sie mit seinem guten Wesen nach und nach auf den rechten Weg."
-  quellen: ["wikipedia"] # https://en.wikipedia.org/wiki/Krypto
+  quellen: [wikipedia] # https://en.wikipedia.org/wiki/Krypto
   geprueftAm: 2026-12-26
 - id: -327820
   satz: "Dodo kehrt auf seine Insel Mauritius zurück, findet sein Zuhause von Ameisen bewohnt und lernt viel über Tierarten und Umweltprobleme."
-  quellen: ["wikipedia"] # https://fr.wikipedia.org/wiki/Dodo,_le_retour
+  quellen: [wikipedia] # https://fr.wikipedia.org/wiki/Dodo,_le_retour
   geprueftAm: 2026-12-26
 - id: -330906
   satz: "Wild lebende Katzen, in Clans organisiert, erleben Abenteuer und kämpfen ums Überleben, nach den Romanen „Warrior Cats“."
-  quellen: ["wikipedia"] # https://en.wikipedia.org/wiki/Warriors_(novel_series)
+  quellen: [wikipedia] # https://en.wikipedia.org/wiki/Warriors_(novel_series)
   geprueftAm: 2026-12-26
 - id: -331869
   satz: "Der fünfjährige Kaninchenjunge Karlchen sprüht vor Fantasie und Tatendrang."
-  quellen: ["tmdb"]
+  quellen: [tmdb]
   geprueftAm: 2026-12-26
 - id: -335652
   satz: "Charlie Brown, Snoopy, Lucy und Linus erleben Baseballchaos, erste Schwärmereien, Schultrubel und Snoopys Fantasiereisen."
-  quellen: ["tmdb"]
+  quellen: [tmdb]
   geprueftAm: 2026-12-26
 - id: -336195
   satz: "Der Vorstadt-Erpel Drake Mallard, in Wahrheit Superheld Darkwing Duck, kehrt in einer Neuauflage mit älter gewordenen Figuren zurück."
-  quellen: ["wikipedia"] # https://en.wikipedia.org/wiki/Darkwing_Duck
+  quellen: [wikipedia] # https://en.wikipedia.org/wiki/Darkwing_Duck
   geprueftAm: 2026-12-26
 - id: -337603
   satz: "Der junge Time Lord Doctor reist mit Hannah, Beastie und Toast-IE in der TARDIS zu fremden Welten und begegnet Schurken wie den Daleks."
-  quellen: ["wikipedia"] # https://en.wikipedia.org/wiki/Doctor_Who:_TARDIS_Crew
+  quellen: [wikipedia] # https://en.wikipedia.org/wiki/Doctor_Who:_TARDIS_Crew
   geprueftAm: 2026-12-26
 - id: -337969
   satz: "In einer friedlichen Zeit vor Aangs Geschichte steht der 14-jährige Kuruk im Mittelpunkt dieser Action-Komödie aus der Welt von „Avatar“."
-  quellen: ["wikipedia"] # https://en.wikipedia.org/wiki/Avatar:_The_Last_Airbender_(franchise)
+  quellen: [wikipedia] # https://en.wikipedia.org/wiki/Avatar:_The_Last_Airbender_(franchise)
   geprueftAm: 2026-12-26
 - id: -342347
   satz: "Im Zoo geht es bei Elefant Benjamin und Otto turbulent zu: Sie reisen zum Mond, fliegen mit einem Drachen, und Reporterin Karla Kolumna wittert Sensationen."
-  quellen: ["tmdb"]
+  quellen: [tmdb]
   geprueftAm: 2026-12-26

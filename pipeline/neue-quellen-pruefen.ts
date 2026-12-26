@@ -1,7 +1,7 @@
 /**
  * PR-Prüfung: Beleg-Adressen, die der PR neu in `data/curated/*.yaml` oder `data/dub-confirmed.yaml` einträgt, werden je einmal abgerufen.
- * 404/410 ist rot; 403, 429, 5xx, Zeitüberschreitung und Netzfehler sind Nichtauskunft (nur Logzeile). Crunchyroll, ADN und aniSearch
- * werden nie abgerufen. Höchstens 20 Abrufe je Lauf. Basis ist der erste Elternteil des Merge-Commits (`HEAD^1`).
+ * 404/410 ist rot; 403, 429, 5xx, Zeitüberschreitung und Netzfehler sind Nichtauskunft (nur Logzeile). Crunchyroll, ADN, aniSearch,
+ * Amazon, Prime Video und Joyn werden nie abgerufen. Höchstens 20 Abrufe je Lauf. Basis ist der erste Elternteil des Merge-Commits (`HEAD^1`).
  *
  * Aufruf: npx tsx pipeline/neue-quellen-pruefen.ts [--basis HEAD^1]
  */
@@ -10,6 +10,7 @@ import { pathToFileURL } from 'node:url'
 import { resolve } from 'node:path'
 import { pruefeQuellen, neueQuellen, type Befund, type NeueQuelle } from './lib/neue-quellen.ts'
 import { UA } from './lib/offiziell-abruf.ts'
+import { abrufeErlaubt } from './lib/nie-abrufen.ts'
 
 const MAX_ABRUFE = 20
 const ABRUF_FRIST_MS = 15_000
@@ -45,12 +46,12 @@ export function sammleNeue(wurzel: string, basis: string): { neue: NeueQuelle[];
   return { neue, kaputt }
 }
 
-/** Statuscode der Adresse (eine GET-Anfrage, Weiterleitungen gefolgt); `null` bei Zeitüberschreitung oder Netzfehler. */
+/** Statuscode der Adresse (GET, Weiterleitungen gefolgt); `null` bei Zeitüberschreitung, Netzfehler oder Weiterleitung zu einem Host, der nie abgerufen wird. */
 export async function statusVon(adresse: string): Promise<number | null> {
   try {
-    const res = await fetch(adresse, { headers: { 'User-Agent': UA, Accept: '*/*' }, signal: AbortSignal.timeout(ABRUF_FRIST_MS) })
-    await res.body?.cancel()
-    return res.status
+    const res = await abrufeErlaubt(adresse, { headers: { 'User-Agent': UA, Accept: '*/*' }, signal: AbortSignal.timeout(ABRUF_FRIST_MS) })
+    await res?.body?.cancel()
+    return res?.status ?? null
   } catch {
     return null
   }
@@ -60,7 +61,7 @@ function zeile(b: Befund): string {
   const ort = `${b.datei} ${b.schluessel}: ${b.adresse}`
   if (b.urteil === 'tot') return `✖ TOT (${b.status}) ${ort}`
   if (b.urteil === 'nichtauskunft') return `Nichtauskunft (${b.status ?? 'kein Status'}), nicht rot: ${ort}`
-  if (b.urteil === 'ausgelassen') return `ausgelassen (Crunchyroll, ADN, aniSearch oder keine http-Adresse): ${ort}`
+  if (b.urteil === 'ausgelassen') return `ausgelassen (Host wird nie abgerufen oder keine http-Adresse): ${ort}`
   if (b.urteil === 'ungeprueft') return `ungeprüft (mehr als ${MAX_ABRUFE} Abrufe): ${ort}`
   return `ok (${b.status}): ${ort}`
 }

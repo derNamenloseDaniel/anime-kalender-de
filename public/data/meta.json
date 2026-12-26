@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-26T04:00:21.550Z",
-  "titleCount": 2934,
-  "belegtCount": 2661,
-  "releaseCount": 1092,
-  "eventCount": 4780,
+  "generatedAt": "2026-12-26T04:47:06.370Z",
+  "titleCount": 2935,
+  "belegtCount": 2662,
+  "releaseCount": 1096,
+  "eventCount": 4784,
   "genres": [
     "Action",
     "Adventure",
@@ -193,8 +193,8 @@
     "Ausgabe bei aniSearch",
     "Akibapass",
     "Amazon Video",
-    "Amazon (DVD / Blu-ray)",
     "Rakuten TV",
+    "Amazon (DVD / Blu-ray)",
     "Sky Store",
     "Videobuster",
     "RTL+",
@@ -314,19 +314,6 @@
     "Termine: aniSearch, Anime2You — siehe Quellenangabe je Eintrag",
     "Markenzeichen der Anbieter: simple-icons (https://simpleicons.org) — CC0, Wikimedia Commons (https://commons.wikimedia.org) — gemeinfrei, ADN-Wortmarke aus der französischen Wikipedia, maxdome-Zeichen nach „Maxdome Logo (2021)“ von videociety GmbH (CC BY-SA 4.0, zugeschnitten); die Marken gehören ihren Inhabern",
     "Welche Folgen auf Netflix eine deutsche Tonspur haben: Streaming Availability API (https://www.movieofthenight.com/about/api)"
-  ],
-  "quarantaene": [
-    {
-      "titleId": 129193,
-      "pruefung": "disc-ohne-produktseite",
-      "grund": "Disc auto-a2y-129193-disc-2027-01-08: kein Kaufweg statt Produktseite",
-      "releases": [
-        "virgin-road-vol1",
-        "virgin-road-vol2",
-        "virgin-road-vol3",
-        "auto-a2y-129193-disc-2027-01-08"
-      ]
-    }
   ],
   "anbieterStand": {
     "Anime2You": {

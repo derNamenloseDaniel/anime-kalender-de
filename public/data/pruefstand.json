@@ -1,12 +1,12 @@
 {
- "erzeugtAm": "2026-12-26T03:38:30.006Z",
+ "erzeugtAm": "2026-12-26T04:48:30.478Z",
  "anbieter": [
   {
    "name": "Amazon",
    "plattform": "primevideo",
-   "gemeldet": 947,
+   "gemeldet": 946,
    "gesamt": 1080,
-   "offen": 133,
+   "offen": 134,
    "ohneSeite": 2,
    "suchAdressen": [
     "https://www.amazon.de/s?k=The%20Birth%20Of%20Kitaro%20-%20Das%20Geheimnis%20von%20Gegege&i=instant-video",
@@ -443,6 +443,11 @@
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.0f7b9f4b-21dd-4516-9881-6c0b006c2851",
      "titel": "Meister Eder und sein Pumuckl",
      "hinweis": "Staffeln unklar: TMDB zählt 52 Folgen insgesamt, der Anbieter kann sie anders schneiden"
+    },
+    {
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.291be64b-85cc-468c-b169-0d9403e2650a",
+     "titel": "Digley and Dazey",
+     "hinweis": "Staffeln unklar: TMDB zählt 2 Folgen insgesamt, der Anbieter kann sie anders schneiden"
     }
    ],
    "naechster": "Tougen Anki",
@@ -1445,9 +1450,9 @@
    "name": "Disney+",
    "plattform": "disneyplus",
    "gemeldet": 213,
-   "gesamt": 352,
-   "offen": 139,
-   "ohneSeite": 18,
+   "gesamt": 353,
+   "offen": 140,
+   "ohneSeite": 17,
    "ziel": "https://www.disneyplus.com/browse/entity-27cceaed-30a3-4922-8a7e-36393f00658a",
    "ziele": [
     {
@@ -1718,6 +1723,11 @@
      "url": "https://www.disneyplus.com/browse/entity-10f0e60b-3820-4cf3-b1c7-aaeb73db7779",
      "titel": "Grisu, der kleine Drache",
      "hinweis": "Staffeln unklar: TMDB zählt 52 Folgen insgesamt, der Anbieter kann sie anders schneiden"
+    },
+    {
+     "url": "https://www.disneyplus.com/browse/entity-a100866e-f7e6-4aa0-977a-5becd4901738",
+     "titel": "Digley and Dazey",
+     "hinweis": "Staffeln unklar: TMDB zählt 2 Folgen insgesamt, der Anbieter kann sie anders schneiden"
     }
    ],
    "naechster": "Goldie & Bear",

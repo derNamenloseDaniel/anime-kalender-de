@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//anime-kalender-de//Anime-Kalender DE//DE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Anime-Kalender DE – rtlplus
+X-WR-CALDESC:Alle Anbieter. Auf Deutsch. Daten von anime-kalender.de unter 
+ CC BY 4.0. Hinweise für Webseiten und Apps: https://anime-kalender.de/#/a
+ bo
+X-WR-TIMEZONE:Europe/Berlin
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:auto-5000004-rtlplus@2026-12-24@anime-kalender-de
+DTSTAMP:20261226T033652Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:Das letzte Einhorn (neu bei RTL+) (laut Anime2You)
+DESCRIPTION:Plattform: RTL+\nRelease-Art: Film\nDer Film ist ab diesem Tag 
+ im Angebot.\nLaut Anime2You\, vom Anbieter noch nicht bestätigt.\nUhrzeit
+  noch nicht bestätigt.\nDetails: https://anime-kalender.de/t/26539/
+CATEGORIES:RTL+
+END:VEVENT
+END:VCALENDAR

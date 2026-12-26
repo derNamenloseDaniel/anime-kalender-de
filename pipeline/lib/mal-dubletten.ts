@@ -22,6 +22,7 @@ export const MAL_AUSNAHMEN: Record<number, string> = Object.fromEntries([
   ...grund([3873, 5194, 5879, 6990, 6994, 10586, 11635, 13343, 13418, 13419, 14752, 18616], TEIL),
   ...grund([6828, 7051, 7052, 7069, 9303, 13220], ZWEI_WERKE),
   ...grund([19697], 'Kitarou Tanjou „Shinsei-ban": zweite Fassung desselben Films, unsicher, bisher nicht angefasst'),
+  ...grund([9274], 'Maken-ki! Two (OVA 2013): aniSearch nennt die MAL der OVA 2012 (AniList 11209, aniSearch 7237); eigenes Werk'),
 ])
 
 /**

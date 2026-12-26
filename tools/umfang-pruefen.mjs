@@ -18,6 +18,8 @@
  *                                                 (tools/commit-data.sh), nie ein PR — sonst kollidieren die PRs in der Datei
  *   node tools/umfang-pruefen.mjs --liste         die größten Funktionen und Dateien zeigen
  *   node tools/umfang-pruefen.mjs --ketten        Dateien mit Ketten (`a(); b()` in einer Zeile) samt Zeilennummern
+ *   node tools/umfang-pruefen.mjs --wurzel <ordner>  anderen Git-Ordner gegen dessen eigene feste Zahlen prüfen, nie gegen eine Basis
+ *                                                 (Abfahrt des Zugs, tools/zug-ratschen.mjs: der Stand, der gleich main wird)
  */
 import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
@@ -38,13 +40,13 @@ export const istVermessen = (p) => /\.(ts|tsx|js|mjs|cjs|mts)$/.test(p) && !p.en
 // Prüfsätze wachsen mit jedem Fehlerfall — bei ihnen zählt nur die Funktionslänge, nicht die Datei.
 const PRUEFSATZ = /(^pipeline\/check-|\.test\.|-pruefen)/
 
-function dateien() {
+function dateien(wurzel = WURZEL) {
   // Auch neue, noch nicht hinzugefügte Dateien — sonst misst `--festschreiben` vor dem `git add` zu wenig.
-  const liste = execFileSync('git', ['-C', WURZEL, 'ls-files', '--cached', '--others', '--exclude-standard', ...BEREICHE], {
+  const liste = execFileSync('git', ['-C', wurzel, 'ls-files', '--cached', '--others', '--exclude-standard', ...BEREICHE], {
     encoding: 'utf8',
   })
   return [...new Set(liste.split('\n'))].filter(
-    (p) => istVermessen(p) && existsSync(resolve(WURZEL, p)),
+    (p) => istVermessen(p) && existsSync(resolve(wurzel, p)),
   )
 }
 
@@ -132,7 +134,17 @@ function basisStand(basis) {
   return vermessen(liste, liesAusCommit(WURZEL, basis, liste)).stand
 }
 
+/** `--wurzel`: Git-Ordner `wurzel` gegen die festen Zahlen seiner eigenen Grenzdatei; Rückgabe: Exit-Code. */
+function pruefeOrdner(wurzel) {
+  const { stand } = vermessen(dateien(wurzel), (pfad) => readFileSync(resolve(wurzel, pfad), 'utf8'))
+  const { zuViel } = gegenGrenzen(stand, JSON.parse(readFileSync(resolve(wurzel, 'tools/umfang-grenzen.json'), 'utf8')))
+  if (zuViel.length === 0) console.log(`Umfang in Ordnung (${wurzel}, feste Zahlen).`)
+  for (const z of zuViel) console.error(`✖ ${z}`)
+  return zuViel.length === 0 ? 0 : 1
+}
+
 function main() {
+  if (process.argv.includes('--wurzel')) process.exit(pruefeOrdner(process.argv[process.argv.indexOf('--wurzel') + 1]))
   const { stand, einzeln } = vermessen()
   const erlaubt = JSON.parse(readFileSync(GRENZEN, 'utf8'))
 

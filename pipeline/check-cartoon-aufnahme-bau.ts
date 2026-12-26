@@ -11,6 +11,10 @@ const wurzel = mkdtempSync(join(tmpdir(), 'cartoon-aufnahme-'))
 process.env.AK_ROOT = wurzel
 mkdirSync(join(wurzel, 'data', 'curated'), { recursive: true })
 
+const { FALSCHE_BESCHREIBUNG, SERIE_VON_HAND } = await import('./lib/cartoon-aufnahme.ts')
+const [WEICHT, BLEIBT] = Object.entries(SERIE_VON_HAND).map(([w, b]) => [Number(w), b])[0]! as [number, number]
+const [FALSCH, FALSCHER_ANFANG] = Object.entries(FALSCHE_BESCHREIBUNG).map(([id, a]) => [Number(id), a])[0]! as [number, string]
+
 const eintrag = (tmdbId: number, o: Record<string, unknown>) => [
   String(-tmdbId),
   { id: -tmdbId, tmdbId, titleEn: `Erfunden ${tmdbId}`, genres: ['Animation'], anbieterDe: [], land: ['US'], studios: [], keywords: [], geholtAm: '2026-10-16', ...o },
@@ -29,6 +33,10 @@ const roh = Object.fromEntries([
   eintrag(10, { titleEn: 'Bautrupp', start: '2023-02-03', studios: ['Spin Master'], anbieterDe: ['WOW'], stimmen: 31 }),
   eintrag(11, { titleEn: 'Bautrupp', start: '2023-02-03', studios: ['Anderes Studio'], anbieterDe: ['WOW'] }),
   eintrag(12, { titleEn: 'Bautrupp', start: '2024-02-03', studios: ['Spin Master'], anbieterDe: ['WOW'] }),
+  /* Die Handlisten selbst (Kennungen von dort, erfundene Inhalte): dieselbe Serie unter zwei Namen, Beschreibung einer anderen Serie. */
+  eintrag(-WEICHT, { titleDe: 'Zweitname', start: '2002-09-22', anbieterDe: ['Netflix'] }),
+  eintrag(-BLEIBT, { titleEn: 'Erstname', anbieterDe: ['WOW'] }),
+  eintrag(-FALSCH, { anbieterDe: ['WOW'], beschreibungDe: `${FALSCHER_ANFANG} und mehr.` }),
 ])
 writeFileSync(join(wurzel, 'data', 'cartoons.json'), JSON.stringify(roh))
 /* Beim Laden liest `bau/grundlagen.ts` diese Handdatei; leer genügt. */
@@ -38,9 +46,19 @@ let verletzt = 0
 try {
   const { schreibeCartoons } = await import('./bau/nebendateien.ts')
   schreibeCartoons()
-  const titel = JSON.parse(readFileSync(join(wurzel, 'public', 'data', 'cartoons.json'), 'utf8')) as { id: number; streams: { platform: string }[] }[]
+  const titel = JSON.parse(readFileSync(join(wurzel, 'public', 'data', 'cartoons.json'), 'utf8')) as { id: number; titleDe?: string; synopsis?: string; streams: { platform: string }[] }[]
   const ids = titel.map((t) => t.id).sort((a, b) => b - a)
-  const soll = [-3, -4, -5, -8, -10, -11, -12]
+  const soll = [-3, -4, -5, -8, -10, -11, -12, BLEIBT, FALSCH].sort((a, b) => b - a)
+  const bleibt = titel.find((t) => t.id === BLEIBT)
+  if (bleibt?.titleDe !== 'Zweitname' || bleibt.streams.map((s) => s.platform).sort().join() !== 'netflix,wow') {
+    verletzt++
+    console.error(`  ✖ dieselbe Serie unter zwei Namen: der bleibende trägt deutschen Namen und Anbieter beider — gefunden ${JSON.stringify(bleibt)}`)
+  }
+  const falsch = titel.find((t) => t.id === FALSCH)
+  if (!falsch || falsch.synopsis !== undefined) {
+    verletzt++
+    console.error(`  ✖ die Beschreibung einer anderen Serie steht nicht am Titel — gefunden ${falsch?.synopsis}`)
+  }
   const wege = titel.find((t) => t.id === -10)?.streams.map((s) => s.platform).sort().join()
   if (wege !== 'netflix,wow') {
     verletzt++

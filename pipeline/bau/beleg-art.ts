@@ -22,7 +22,6 @@
  * sie zeigen „Deutsch laut Anbieter“, kein „✓ Deutsch“. Reihenfolge = Stärke; die Oberfläche zeigt den ersten Eintrag (`web/.../beleg-text.ts`).
  */
 import { adressKern, crunchyrollKern } from '../../shared/adresse-kern.ts'
-import { hatDeutschenTon } from '../../shared/sprachen-ton.ts'
 import type { StreamLink, Title } from '../../shared/types.ts'
 import type { DubCheck } from '../lib/dub-confirmed.ts'
 import { motnTonSchluessel } from '../lib/belegstaerke.ts'
@@ -159,22 +158,34 @@ export function videoQuelle(titel: Iterable<Title>, offene: Readonly<Record<stri
   return video
 }
 
-type SeitenMeldung = { titleId: number; plattform?: string; seite?: string | null; asin?: string | null; folgen?: { sprachen?: string[] }[] }
+export interface SeitenMeldung {
+  titleId: number
+  plattform: string
+  seite?: string | null
+  asin?: string | null
+  folgen: { unsere: number | null; sprachen: string[] }[]
+}
+
+/** Die Urteile der Prime-Phase über eine Meldung (`rohDeutsch`, `baueSeitenUrteil`); der Lader reicht sie herein, damit Häkchen und Belegart dasselbe sagen. */
+export interface MeldungsRegeln {
+  /** Belegt die Meldung Deutsch? Auf einer Kanal-Seite ohne zweite Quelle nicht: dort nennt Amazon die Sprachen des Kanals. */
+  deutsch: (url: string, m: SeitenMeldung) => boolean
+  /** Gilt sie der aufgerufenen Adresse? Wurde darunter eine andere Staffel gelesen, nicht. */
+  gilt: (m: SeitenMeldung, url: string) => boolean
+}
 
 /**
- * Anbieterseiten, deren Meldung bei mindestens einer Folge Deutsch nennt, als `titel|anbieter|adressKern`: gemeldete Adresse, ASIN und die
- * tatsächlich gelesene Amazon-Seite (`seite`; eine Sammelseite führt je Staffel eine eigene, My Hero Academia 2: B0HC53WXQQ → B0CH986TFL).
- * `seite` zählt nicht auf einer Kanal-Seite (`istKanalSeite`): dort ist Amazons Sprachangabe kein Beleg.
+ * Anbieterseiten, an denen eine Meldung Deutsch belegt, als `titel|anbieter|adressKern`: die tatsächlich gelesene Amazon-Seite (`seite`; eine
+ * Sammelseite führt je Staffel eine eigene, My Hero Academia 2: B0HC53WXQQ → B0CH986TFL), die erste Folge ihrer Liste (`asin`) und die
+ * aufgerufene Adresse, diese nur, wenn die Meldung ihr gilt: Darunter kann eine andere Staffel gelesen sein (26.12.2026).
  */
-export function meldungQuelle(meldungen: Readonly<Record<string, SeitenMeldung>>, istKanalSeite: (titleId: number, kern: string) => boolean = () => false): Set<string> {
+export function meldungQuelle(meldungen: Readonly<Record<string, SeitenMeldung>>, regeln: MeldungsRegeln): Set<string> {
   const da = new Set<string>()
   for (const [url, m] of Object.entries(meldungen)) {
-    if (!m.folgen?.some((f) => hatDeutschenTon(f.sprachen ?? []))) continue
-    const vorsatz = `${m.titleId}|${m.plattform ?? 'primevideo'}`
-    da.add(`${vorsatz}|${adressKern(url)}`)
-    if (m.asin) da.add(`${vorsatz}|amazon:${m.asin.toLowerCase()}`)
-    const seite = m.seite ? adressKern(amazonTitelAdresse(m.seite)) : ''
-    if (seite && !istKanalSeite(m.titleId, seite)) da.add(`${vorsatz}|${seite}`)
+    if (!regeln.deutsch(url, m)) continue
+    const vorsatz = `${m.titleId}|${m.plattform}`
+    if (regeln.gilt(m, url)) da.add(`${vorsatz}|${adressKern(url)}`)
+    for (const kennung of [m.asin, m.seite]) if (kennung) da.add(`${vorsatz}|${adressKern(amazonTitelAdresse(kennung))}`)
   }
   return da
 }

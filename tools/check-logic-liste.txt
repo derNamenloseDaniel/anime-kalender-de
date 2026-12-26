@@ -105,6 +105,8 @@ pipeline/check-anisearch-folgen-kennung.ts
 pipeline/check-anisearch-folgen-liste.ts
 pipeline/check-anisearch-folgen-seite.ts
 pipeline/check-anisearch-folgen-uebernahme.ts
+pipeline/check-ab18.ts
+pipeline/check-ab18-lauf.ts
 pipeline/check-anisearch-genres.ts
 pipeline/check-anisearch-handlung.ts
 pipeline/check-anisearch-katalog-abgleich.ts
@@ -191,6 +193,7 @@ pipeline/check-by-id-eingefroren.ts
 pipeline/check-cartoon-aufnahme-bau.ts
 pipeline/check-cartoon-aufnahme.ts
 pipeline/check-cartoon-belege-bau.ts
+pipeline/check-cartoon-erstausgabe.ts
 pipeline/check-cartoon-handliste-lauf.ts
 pipeline/check-cartoon-handliste.ts
 pipeline/check-cartoon-jw-wege-bau.ts

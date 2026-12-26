@@ -1,4 +1,15 @@
 {
+  "25": {
+    "qid": "Q702261",
+    "geholtAm": "2026-12-26",
+    "label": "Freunde im All",
+    "rel": {
+      "P8345": [
+        "Q462"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
   "79": {
     "qid": "Q331031",
     "geholtAm": "2026-12-09",
@@ -13,6 +24,13 @@
     },
     "aussagenAm": "2026-12-09"
   },
+  "117": {
+    "qid": "Q1197607",
+    "geholtAm": "2026-12-26",
+    "label": "Der Traumstein",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "130": {
     "qid": "Q971920",
     "geholtAm": "2026-12-09",
@@ -24,12 +42,37 @@
     },
     "aussagenAm": "2026-12-09"
   },
+  "160": {
+    "qid": "Q249056",
+    "geholtAm": "2026-12-26",
+    "label": "Teenage Mutant Hero Turtles",
+    "rel": {
+      "P8345": [
+        "Q98713259"
+      ],
+      "P144": [
+        "Q2594023"
+      ],
+      "P156": [
+        "Q1215214",
+        "Q158869"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
   "178": {
     "qid": "Q786120",
     "geholtAm": "2026-12-09",
     "label": "Teenage Robot",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "188": {
+    "qid": "Q1469127",
+    "geholtAm": "2026-12-26",
+    "label": "Als die Tiere den Wald verließen",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
   },
   "246": {
     "qid": "Q11572",
@@ -64,6 +107,13 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "325": {
+    "qid": "Q711700",
+    "geholtAm": "2026-12-26",
+    "label": "Galaxy Rangers",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "334": {
     "qid": "Q1418875",
     "geholtAm": "2026-12-09",
@@ -81,6 +131,17 @@
     "label": "American Dragon",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "387": {
+    "qid": "Q83279",
+    "geholtAm": "2026-12-26",
+    "label": "SpongeBob Schwammkopf",
+    "rel": {
+      "P8345": [
+        "Q98109524"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
   },
   "416": {
     "qid": "Q2668194",
@@ -108,6 +169,73 @@
     "label": "Juniper Lee",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "456": {
+    "qid": "Q886",
+    "geholtAm": "2026-12-26",
+    "label": "Die Simpsons",
+    "rel": {
+      "P8345": [
+        "Q7764350"
+      ],
+      "P144": [
+        "Q605111"
+      ],
+      "P155": [
+        "Q1216882",
+        "Q605111"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "486": {
+    "qid": "Q1035150",
+    "geholtAm": "2026-12-26",
+    "label": "Captain Scarlet und die Rache der Mysterons",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "504": {
+    "qid": "Q1361124",
+    "geholtAm": "2026-12-26",
+    "label": "Ren und Stimpy",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "513": {
+    "qid": "Q1339570",
+    "geholtAm": "2026-12-26",
+    "label": "Batman of the Future",
+    "rel": {
+      "P8345": [
+        "Q4869422"
+      ],
+      "P144": [
+        "Q2695156"
+      ],
+      "P155": [
+        "Q2362994"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "529": {
+    "qid": "Q1507323",
+    "geholtAm": "2026-12-26",
+    "label": "Die Legende von Prinz Eisenherz",
+    "rel": {
+      "P144": [
+        "Q48209"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "537": {
+    "qid": "Q832054",
+    "geholtAm": "2026-12-26",
+    "label": "Hey Arnold!",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
   },
   "543": {
     "qid": "Q1215573",
@@ -149,6 +277,38 @@
     },
     "aussagenAm": "2026-12-09"
   },
+  "606": {
+    "qid": "Q719856",
+    "geholtAm": "2026-12-26",
+    "label": "Ed, Edd und Eddy",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "607": {
+    "qid": "Q1236206",
+    "geholtAm": "2026-12-26",
+    "label": "Powerpuff Girls",
+    "rel": {
+      "P361": [
+        "Q2369327"
+      ],
+      "P8345": [
+        "Q93477309"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "615": {
+    "qid": "Q73622",
+    "geholtAm": "2026-12-26",
+    "label": "Futurama",
+    "rel": {
+      "P8345": [
+        "Q60321246"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
   "653": {
     "qid": "Q1994052",
     "geholtAm": "2026-12-09",
@@ -170,6 +330,17 @@
     },
     "aussagenAm": "2026-12-09"
   },
+  "657": {
+    "qid": "Q757148",
+    "geholtAm": "2026-12-26",
+    "label": "Rockos modernes Leben",
+    "rel": {
+      "P156": [
+        "Q33129461"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
   "670": {
     "qid": "Q853870",
     "geholtAm": "2026-12-09",
@@ -188,6 +359,48 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "720": {
+    "qid": "Q214107",
+    "geholtAm": "2026-12-26",
+    "label": "DuckTales – Neues aus Entenhausen",
+    "rel": {
+      "P361": [
+        "Q495970"
+      ],
+      "P144": [
+        "Q1770842"
+      ],
+      "P156": [
+        "Q1122047",
+        "Q1263501",
+        "Q28739895",
+        "Q383914"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "733": {
+    "qid": "Q513617",
+    "geholtAm": "2026-12-26",
+    "label": "Simsalabim Sabrina",
+    "rel": {
+      "P144": [
+        "Q3545771"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "891": {
+    "qid": "Q288085",
+    "geholtAm": "2026-12-26",
+    "label": "Thunderbirds",
+    "rel": {
+      "P8345": [
+        "Q115616329"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
   "897": {
     "qid": "Q13923",
     "geholtAm": "2026-12-09",
@@ -205,6 +418,60 @@
       ]
     },
     "aussagenAm": "2026-12-09"
+  },
+  "926": {
+    "qid": "Q936279",
+    "geholtAm": "2026-12-26",
+    "label": "Scooby Doo, wo bist du?",
+    "rel": {
+      "P8345": [
+        "Q205683"
+      ],
+      "P156": [
+        "Q1188675"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "931": {
+    "qid": "Q696870",
+    "geholtAm": "2026-12-26",
+    "label": "He-Man und Masters of the Universe",
+    "rel": {
+      "P8345": [
+        "Q519710"
+      ],
+      "P144": [
+        "Q343566",
+        "Q98923942"
+      ],
+      "P156": [
+        "Q66763559"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "932": {
+    "qid": "Q791645",
+    "geholtAm": "2026-12-26",
+    "label": "Transformers: Beast Machines",
+    "rel": {
+      "P155": [
+        "Q699596"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "956": {
+    "qid": "Q1619629",
+    "geholtAm": "2026-12-26",
+    "label": "The New Fred and Barney Show",
+    "rel": {
+      "P8345": [
+        "Q106612969"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
   },
   "973": {
     "qid": "Q522910",
@@ -235,6 +502,37 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "1434": {
+    "qid": "Q5930",
+    "geholtAm": "2026-12-26",
+    "label": "Family Guy",
+    "rel": {
+      "P8345": [
+        "Q55012102"
+      ],
+      "P155": [
+        "Q2070617"
+      ],
+      "P156": [
+        "Q34397"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "1458": {
+    "qid": "Q106674701",
+    "geholtAm": "2026-12-26",
+    "label": "Category:Franklin (TV series)",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "1529": {
+    "qid": "Q2083674",
+    "geholtAm": "2026-12-26",
+    "label": "Trollz",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "1542": {
     "qid": "Q4492840",
     "geholtAm": "2026-12-09",
@@ -242,12 +540,26 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "1546": {
+    "qid": "Q344081",
+    "geholtAm": "2026-12-26",
+    "label": "Große Pause",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "1547": {
     "qid": "Q958123",
     "geholtAm": "2026-12-09",
     "label": "Fillmore!",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "1567": {
+    "qid": "Q150529",
+    "geholtAm": "2026-12-26",
+    "label": "CatDog",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
   },
   "1570": {
     "qid": "Q1031002",
@@ -259,6 +571,13 @@
       ]
     },
     "aussagenAm": "2026-12-06"
+  },
+  "1615": {
+    "qid": "Q543203",
+    "geholtAm": "2026-12-26",
+    "label": "Chip und Chap – Die Ritter des Rechts",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
   },
   "1618": {
     "qid": "Q250036",
@@ -294,6 +613,13 @@
     },
     "aussagenAm": "2026-12-09"
   },
+  "1719": {
+    "qid": "Q937172",
+    "geholtAm": "2026-12-26",
+    "label": "Gargoyles – Auf den Schwingen der Gerechtigkeit",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "1720": {
     "qid": "Q641521",
     "geholtAm": "2026-12-09",
@@ -307,6 +633,40 @@
     "label": "Braceface",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "1794": {
+    "qid": "Q1182601",
+    "geholtAm": "2026-12-26",
+    "label": "Defenders of the Earth – Die Retter der Erde",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "1848": {
+    "qid": "Q77522",
+    "geholtAm": "2026-12-26",
+    "label": "Winx Club",
+    "rel": {
+      "P8345": [
+        "Q106627904"
+      ],
+      "P156": [
+        "Q15981173",
+        "Q583483",
+        "Q636152"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "1863": {
+    "qid": "Q1122047",
+    "geholtAm": "2026-12-26",
+    "label": "Quack Pack – Onkel D. und die Boys",
+    "rel": {
+      "P155": [
+        "Q214107"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
   },
   "1877": {
     "qid": "Q217679",
@@ -329,6 +689,80 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "1931": {
+    "qid": "Q734576",
+    "geholtAm": "2026-12-26",
+    "label": "Disneys Gummibärenbande",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "1992": {
+    "qid": "Q20922",
+    "geholtAm": "2026-12-26",
+    "label": "Die Enterprise",
+    "rel": {
+      "P361": [
+        "Q3500963"
+      ],
+      "P8345": [
+        "Q1092"
+      ],
+      "P144": [
+        "Q1077"
+      ],
+      "P155": [
+        "Q1077"
+      ],
+      "P156": [
+        "Q16290"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "1996": {
+    "qid": "Q201358",
+    "geholtAm": "2026-12-26",
+    "label": "Familie Feuerstein",
+    "rel": {
+      "P8345": [
+        "Q106612969"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "2085": {
+    "qid": "Q641486",
+    "geholtAm": "2026-12-26",
+    "label": "Courage der feige Hund",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "2098": {
+    "qid": "Q673517",
+    "geholtAm": "2026-12-26",
+    "label": "Batman",
+    "rel": {
+      "P361": [
+        "Q2111133"
+      ],
+      "P8345": [
+        "Q4869422"
+      ],
+      "P144": [
+        "Q2695156"
+      ],
+      "P156": [
+        "Q2362994"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "2122": {
+    "qid": "Q1135966",
+    "geholtAm": "2026-12-26",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "2129": {
     "qid": "Q838588",
     "geholtAm": "2026-12-09",
@@ -343,12 +777,126 @@
     },
     "aussagenAm": "2026-12-09"
   },
+  "2131": {
+    "qid": "Q1165866",
+    "geholtAm": "2026-12-26",
+    "label": "Daria",
+    "rel": {
+      "P144": [
+        "Q511726"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "2190": {
+    "qid": "Q16538",
+    "geholtAm": "2026-12-26",
+    "rel": {
+      "P8345": [
+        "Q54622175"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "2192": {
+    "qid": "Q7353404",
+    "geholtAm": "2026-12-26",
+    "label": "Robotech",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "2198": {
+    "qid": "Q165515",
+    "geholtAm": "2026-12-26",
+    "label": "101 Dalmatiner",
+    "rel": {
+      "P144": [
+        "Q165512",
+        "Q8563"
+      ],
+      "P155": [
+        "Q477365"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "2228": {
+    "qid": "Q1500726",
+    "geholtAm": "2026-12-26",
+    "label": "Pinky und der Brain",
+    "rel": {
+      "P144": [
+        "Q547744"
+      ],
+      "P156": [
+        "Q1575205"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "2235": {
+    "qid": "Q1327581",
+    "geholtAm": "2026-12-26",
+    "label": "Goofy und Max",
+    "rel": {
+      "P156": [
+        "Q869993"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "2264": {
+    "qid": "Q13357954",
+    "geholtAm": "2026-12-26",
+    "label": "Die Glücksbärchis",
+    "rel": {
+      "P8345": [
+        "Q98110026"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "2286": {
+    "qid": "Q733938",
+    "geholtAm": "2026-12-26",
+    "label": "The Real Ghostbusters",
+    "rel": {
+      "P8345": [
+        "Q2365168"
+      ],
+      "P144": [
+        "Q108745"
+      ],
+      "P156": [
+        "Q471531"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "2304": {
+    "qid": "Q501663",
+    "geholtAm": "2026-12-26",
+    "label": "Thomas, die kleine Lokomotive",
+    "rel": {
+      "P144": [
+        "Q4348667"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
   "2309": {
     "qid": "Q83978",
     "geholtAm": "2026-12-09",
     "label": "Danny Phantom",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "2318": {
+    "qid": "Q1170884",
+    "geholtAm": "2026-12-26",
+    "label": "Das Zauberkarussell",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
   },
   "2345": {
     "qid": "Q203707",
@@ -371,6 +919,13 @@
     },
     "aussagenAm": "2026-12-09"
   },
+  "2362": {
+    "qid": "Q457409",
+    "geholtAm": "2026-12-26",
+    "label": "Die Jetsons",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "2395": {
     "qid": "Q2009343",
     "geholtAm": "2026-12-09",
@@ -382,12 +937,43 @@
     },
     "aussagenAm": "2026-12-09"
   },
+  "2405": {
+    "qid": "Q216991",
+    "geholtAm": "2026-12-26",
+    "label": "Johnny Bravo",
+    "rel": {
+      "P8345": [
+        "Q98592933"
+      ],
+      "P144": [
+        "Q406641"
+      ],
+      "P156": [
+        "Q904733"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "2408": {
+    "qid": "Q1357944",
+    "geholtAm": "2026-12-26",
+    "label": "Expedition der Stachelbeeren",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "2418": {
     "qid": "Q2636213",
     "geholtAm": "2026-12-09",
     "label": "The Venture Bros.",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "2429": {
+    "qid": "Q300666",
+    "geholtAm": "2026-12-26",
+    "label": "Aaahh!!! Monster",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
   },
   "2437": {
     "qid": "Q917193",
@@ -425,12 +1011,57 @@
     },
     "aussagenAm": "2026-12-09"
   },
+  "2632": {
+    "qid": "Q913207",
+    "geholtAm": "2026-12-26",
+    "label": "Es war einmal … das Leben",
+    "rel": {
+      "P8345": [
+        "Q1366603"
+      ],
+      "P155": [
+        "Q1366626"
+      ],
+      "P156": [
+        "Q1366599"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "2641": {
+    "qid": "Q2558605",
+    "geholtAm": "2026-12-26",
+    "label": "Rolie Polie Olie",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "2659": {
     "qid": "Q2734101",
     "geholtAm": "2026-12-09",
     "label": "Maggie und das Biest",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "2675": {
+    "qid": "Q944287",
+    "geholtAm": "2026-12-26",
+    "label": "Arielle, die Meerjungfrau",
+    "rel": {
+      "P144": [
+        "Q190135"
+      ],
+      "P155": [
+        "Q190135"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "2720": {
+    "qid": "Q753848",
+    "geholtAm": "2026-12-26",
+    "label": "Käpt’n Balu und seine tollkühne Crew",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
   },
   "2723": {
     "qid": "Q694101",
@@ -439,11 +1070,86 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "2745": {
+    "qid": "Q27120",
+    "geholtAm": "2026-12-26",
+    "label": "Aladdin",
+    "rel": {
+      "P8345": [
+        "Q15731902"
+      ],
+      "P155": [
+        "Q817261"
+      ],
+      "P156": [
+        "Q817003"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "2784": {
+    "qid": "Q1241692",
+    "geholtAm": "2026-12-26",
+    "label": "Donkey Kongs Abenteuer",
+    "rel": {
+      "P144": [
+        "Q16201230"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "2808": {
+    "qid": "Q218524",
+    "geholtAm": "2026-12-26",
+    "label": "Totally Spies",
+    "rel": {
+      "P8345": [
+        "Q110941060"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "2849": {
+    "qid": "Q933189",
+    "geholtAm": "2026-12-26",
+    "label": "David, der Kabauter",
+    "rel": {
+      "P144": [
+        "Q10699793"
+      ],
+      "P156": [
+        "Q2346297"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "2867": {
+    "qid": "Q934247",
+    "geholtAm": "2026-12-26",
+    "label": "Die Neuen Abenteuer des He-Man",
+    "rel": {
+      "P155": [
+        "Q696870"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
   "2980": {
     "qid": "Q5982396",
     "geholtAm": "2026-12-09",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "3022": {
+    "qid": "Q304290",
+    "geholtAm": "2026-12-26",
+    "label": "Rugrats",
+    "rel": {
+      "P156": [
+        "Q971920"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
   },
   "3031": {
     "qid": "Q616876",
@@ -452,12 +1158,34 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "3035": {
+    "qid": "Q2345633",
+    "geholtAm": "2026-12-26",
+    "label": "He-Man and the Masters of the Universe",
+    "rel": {
+      "P144": [
+        "Q98924025"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
   "3090": {
     "qid": "Q1466644",
     "geholtAm": "2026-12-09",
     "label": "Kleine Einsteins",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "3097": {
+    "qid": "Q268679",
+    "geholtAm": "2026-12-26",
+    "label": "Der unbesiegbare Iron Man",
+    "rel": {
+      "P144": [
+        "Q180704"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
   },
   "3108": {
     "qid": "Q1189984",
@@ -477,6 +1205,38 @@
     },
     "aussagenAm": "2026-12-09"
   },
+  "3133": {
+    "qid": "Q1233879",
+    "geholtAm": "2026-12-26",
+    "label": "Doctor Snuggles",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "3218": {
+    "qid": "Q857007",
+    "geholtAm": "2026-12-26",
+    "label": "Caillou",
+    "rel": {
+      "P144": [
+        "Q25339886"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "3319": {
+    "qid": "Q383914",
+    "geholtAm": "2026-12-26",
+    "label": "Darkwing Duck",
+    "rel": {
+      "P155": [
+        "Q214107"
+      ],
+      "P156": [
+        "Q1122047"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
   "3412": {
     "qid": "Q745333",
     "geholtAm": "2026-12-09",
@@ -488,12 +1248,91 @@
     },
     "aussagenAm": "2026-12-09"
   },
+  "3435": {
+    "qid": "Q1717699",
+    "geholtAm": "2026-12-26",
+    "label": "Oiski! Poiski!",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "3464": {
+    "qid": "Q3073381",
+    "geholtAm": "2026-12-26",
+    "label": "Flash Gordon – Die neuen Abenteuer",
+    "rel": {
+      "P144": [
+        "Q32946778"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "3474": {
+    "qid": "Q1159583",
+    "geholtAm": "2026-12-26",
+    "label": "Danger Mouse",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "3478": {
+    "qid": "Q714019",
+    "geholtAm": "2026-12-26",
+    "label": "Die Ewoks",
+    "rel": {
+      "P8345": [
+        "Q462"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "3518": {
+    "qid": "Q60342",
+    "geholtAm": "2026-12-26",
+    "label": "Dennis",
+    "rel": {
+      "P156": [
+        "Q285690"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
   "3548": {
     "qid": "Q2340289",
     "geholtAm": "2026-12-09",
     "label": "RoboRoach",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "3557": {
+    "qid": "Q743334",
+    "geholtAm": "2026-12-26",
+    "label": "Dinosaurier – Im Reich der Giganten",
+    "rel": {
+      "P156": [
+        "Q2366574"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "3560": {
+    "qid": "Q120765588",
+    "geholtAm": "2026-12-26",
+    "label": "Blinky Bill",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "3579": {
+    "qid": "Q647296",
+    "geholtAm": "2026-12-26",
+    "label": "Die Biber Brüder",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "3611": {
+    "qid": "Q719872",
+    "geholtAm": "2026-12-26",
+    "label": "Cow & Chicken – Muh-Kuh und Chickie",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
   },
   "3656": {
     "qid": "Q956474",
@@ -568,6 +1407,35 @@
     },
     "aussagenAm": "2026-12-09"
   },
+  "3945": {
+    "qid": "Q2616676",
+    "geholtAm": "2026-12-26",
+    "label": "Wo steckt Carmen Sandiego?",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "4035": {
+    "qid": "Q664840",
+    "geholtAm": "2026-12-26",
+    "label": "Inspector Gadget",
+    "rel": {
+      "P8345": [
+        "Q6038380"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "4167": {
+    "qid": "Q662599",
+    "geholtAm": "2026-12-26",
+    "label": "Flintstone Kids",
+    "rel": {
+      "P8345": [
+        "Q106612969"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
   "4194": {
     "qid": "Q632672",
     "geholtAm": "2026-12-09",
@@ -586,6 +1454,65 @@
     },
     "aussagenAm": "2026-12-09"
   },
+  "4213": {
+    "qid": "Q1366625",
+    "geholtAm": "2026-12-26",
+    "label": "Es war einmal … die Entdeckung unserer Welt",
+    "rel": {
+      "P8345": [
+        "Q1366603"
+      ],
+      "P155": [
+        "Q1366608"
+      ],
+      "P156": [
+        "Q2397820"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "4229": {
+    "qid": "Q904733",
+    "geholtAm": "2026-12-26",
+    "label": "Dexters Labor",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "4265": {
+    "qid": "Q2569695",
+    "geholtAm": "2026-12-26",
+    "label": "C.O.P.S.",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "4288": {
+    "qid": "Q782351",
+    "geholtAm": "2026-12-26",
+    "label": "Beetlejuice – Ein außergewöhnlicher Geist",
+    "rel": {
+      "P8345": [
+        "Q124613875"
+      ],
+      "P144": [
+        "Q320384"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "4303": {
+    "qid": "Q1277432",
+    "geholtAm": "2026-12-26",
+    "label": "Superman",
+    "rel": {
+      "P8345": [
+        "Q3638"
+      ],
+      "P144": [
+        "Q79015"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
   "4332": {
     "qid": "Q1428283",
     "geholtAm": "2026-12-09",
@@ -599,6 +1526,58 @@
     "label": "Drawn Together",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "4390": {
+    "qid": "Q3442900",
+    "geholtAm": "2026-12-26",
+    "label": "Roswell Conspiracies – Die Aliens sind unter uns",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "4429": {
+    "qid": "Q319197",
+    "geholtAm": "2026-12-26",
+    "label": "Abenteuer mit Timon und Pumbaa",
+    "rel": {
+      "P8345": [
+        "Q2901452"
+      ],
+      "P156": [
+        "Q191803"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "4479": {
+    "qid": "Q2356626",
+    "geholtAm": "2026-12-26",
+    "label": "Rhinos Superteam",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "4510": {
+    "qid": "Q615932",
+    "geholtAm": "2026-12-26",
+    "label": "Starla und die Kristallretter",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "4574": {
+    "qid": "Q1340065",
+    "geholtAm": "2026-12-26",
+    "label": "X-Men",
+    "rel": {
+      "P144": [
+        "Q128452"
+      ],
+      "P155": [
+        "Q2253667"
+      ],
+      "P156": [
+        "Q369286"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
   },
   "4623": {
     "qid": "Q633432",
@@ -633,6 +1612,13 @@
     },
     "aussagenAm": "2026-12-09"
   },
+  "4650": {
+    "qid": "Q1254870",
+    "geholtAm": "2026-12-26",
+    "label": "Dragon Hunters – Die Drachenjäger",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "4686": {
     "qid": "Q207746",
     "geholtAm": "2026-12-09",
@@ -661,12 +1647,114 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "4745": {
+    "qid": "Q230520",
+    "geholtAm": "2026-12-26",
+    "label": "Zurück in die Zukunft",
+    "rel": {
+      "P8345": [
+        "Q98112763"
+      ],
+      "P144": [
+        "Q91558"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "4803": {
+    "qid": "Q1215613",
+    "geholtAm": "2026-12-26",
+    "label": "Die Raccoons",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "4900": {
+    "qid": "Q2055317",
+    "geholtAm": "2026-12-26",
+    "label": "Simsalabim Sabrina",
+    "rel": {
+      "P144": [
+        "Q3545771"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "4933": {
+    "qid": "Q3641432",
+    "geholtAm": "2026-12-26",
+    "label": "Die Bobobobs",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "4961": {
+    "qid": "Q701207",
+    "geholtAm": "2026-12-26",
+    "label": "M.A.S.K.",
+    "rel": {
+      "P8345": [
+        "Q13688378"
+      ],
+      "P144": [
+        "Q13688378"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "4999": {
+    "qid": "Q2467570",
+    "geholtAm": "2026-12-26",
+    "label": "Bob and Margaret",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "5065": {
+    "qid": "Q1366599",
+    "geholtAm": "2026-12-26",
+    "label": "Es war einmal … Amerika",
+    "rel": {
+      "P8345": [
+        "Q1366603"
+      ],
+      "P155": [
+        "Q913207"
+      ],
+      "P156": [
+        "Q1366608"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "5150": {
+    "qid": "Q838313",
+    "geholtAm": "2026-12-26",
+    "label": "Um die Welt mit Willy Fog",
+    "rel": {
+      "P144": [
+        "Q1219561"
+      ],
+      "P156": [
+        "Q2031283"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
   "5164": {
     "qid": "Q943755",
     "geholtAm": "2026-12-09",
     "label": "Jojos Zirkus",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "5172": {
+    "qid": "Q902626",
+    "geholtAm": "2026-12-26",
+    "label": "Bravestarr",
+    "rel": {
+      "P8345": [
+        "Q139595144"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
   },
   "5195": {
     "qid": "Q1077280",
@@ -675,6 +1763,48 @@
     "rel": {},
     "aussagenAm": "2026-12-14"
   },
+  "5200": {
+    "qid": "Q2572813",
+    "geholtAm": "2026-12-26",
+    "label": "Feuerwehrmann Sam",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "5341": {
+    "qid": "Q930079",
+    "geholtAm": "2026-12-26",
+    "label": "D’Artagnan und die drei Musketiere",
+    "rel": {
+      "P144": [
+        "Q140527"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "5373": {
+    "qid": "Q532189",
+    "geholtAm": "2026-12-26",
+    "label": "Angela Anaconda",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "5402": {
+    "qid": "Q1366608",
+    "geholtAm": "2026-12-26",
+    "label": "Es war einmal … Entdecker und Erfinder",
+    "rel": {
+      "P8345": [
+        "Q1366603"
+      ],
+      "P155": [
+        "Q1366599"
+      ],
+      "P156": [
+        "Q1366625"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
   "5444": {
     "qid": "Q899205",
     "geholtAm": "2026-12-09",
@@ -682,12 +1812,56 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "5595": {
+    "qid": "Q1214882",
+    "geholtAm": "2026-12-26",
+    "label": "Die Mumie – Das Geheimnis der Mumie",
+    "rel": {
+      "P144": [
+        "Q202508",
+        "Q320461"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "5677": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "5678": {
     "qid": "Q53091",
     "geholtAm": "2026-12-09",
     "label": "Drache & Co.",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "5687": {
+    "qid": "Q1216045",
+    "geholtAm": "2026-12-26",
+    "label": "Die Schlümpfe",
+    "rel": {
+      "P8345": [
+        "Q11221"
+      ],
+      "P144": [
+        "Q4537599"
+      ],
+      "P156": [
+        "Q69652877"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "6005": {
+    "qid": "Q8774078",
+    "geholtAm": "2026-12-26",
+    "label": "Scooby und Scrappy-Doo",
+    "rel": {
+      "P8345": [
+        "Q205683"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
   },
   "6040": {
     "qid": "Q113676",
@@ -703,12 +1877,86 @@
     },
     "aussagenAm": "2026-12-09"
   },
+  "6080": {
+    "qid": "Q767850",
+    "geholtAm": "2026-12-26",
+    "label": "Es war einmal … der Mensch",
+    "rel": {
+      "P8345": [
+        "Q1366603"
+      ],
+      "P156": [
+        "Q1366626"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "6279": {
+    "qid": "Q964677",
+    "geholtAm": "2026-12-26",
+    "label": "Mummies Alive – Die Hüter des Pharaos",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "6318": {
     "qid": "Q4810418",
     "geholtAm": "2026-12-09",
     "label": "Assy McGee",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "6361": {
+    "qid": "Q1660026",
+    "geholtAm": "2026-12-26",
+    "label": "Immer Ärger mit Newton",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "6589": {
+    "qid": "Q20189",
+    "geholtAm": "2026-12-26",
+    "label": "Kikoriki",
+    "rel": {
+      "P8345": [
+        "Q135818756"
+      ],
+      "P155": [
+        "Q62350"
+      ],
+      "P156": [
+        "Q18400868",
+        "Q18400871",
+        "Q19817624",
+        "Q24930524",
+        "Q48953539"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "6670": {
+    "qid": "Q717347",
+    "geholtAm": "2026-12-26",
+    "label": "Die Charlie Brown und Snoopy Show",
+    "rel": {
+      "P8345": [
+        "Q98149594"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "6966": {
+    "qid": "Q5639619",
+    "geholtAm": "2026-12-26",
+    "label": "Max & Maggie",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "7036": {
+    "qid": "Q996677",
+    "geholtAm": "2026-12-26",
+    "label": "Brüder Flub",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
   },
   "7307": {
     "qid": "Q1111001",
@@ -732,6 +1980,13 @@
     },
     "aussagenAm": "2026-12-09"
   },
+  "8392": {
+    "qid": "Q3596105",
+    "geholtAm": "2026-12-26",
+    "label": "Popeye",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "8620": {
     "qid": "Q124296497",
     "geholtAm": "2026-12-09",
@@ -739,12 +1994,58 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "9202": {
+    "qid": "Q3145164",
+    "geholtAm": "2026-12-26",
+    "label": "Klinik Hügelheim",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "9262": {
+    "qid": "Q685225",
+    "geholtAm": "2026-12-26",
+    "label": "Pingu",
+    "rel": {
+      "P156": [
+        "Q48758845"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
   "9277": {
     "qid": "Q2553159",
     "geholtAm": "2026-12-09",
     "label": "Die Gruselschule",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "9301": {
+    "qid": "Q1747474",
+    "geholtAm": "2026-12-26",
+    "label": "Clutch Cargo",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "9780": {
+    "qid": "Q7380248",
+    "geholtAm": "2026-12-26",
+    "label": "Rupert, der Bär",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "9834": {
+    "qid": "Q644013",
+    "geholtAm": "2026-12-26",
+    "label": "Der kleine Bär",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "9867": {
+    "qid": "Q516558",
+    "geholtAm": "2026-12-26",
+    "label": "Sylvester und Tweety (Fernsehserie)",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
   },
   "9907": {
     "qid": "Q756428",
@@ -764,6 +2065,13 @@
     },
     "aussagenAm": "2026-12-09"
   },
+  "9924": {
+    "qid": "Q4916177",
+    "geholtAm": "2026-12-26",
+    "label": "Birdz – Echt komische Vögel",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "10219": {
     "qid": "Q1068815",
     "geholtAm": "2026-12-09",
@@ -778,12 +2086,52 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "10425": {
+    "qid": "Q2338149",
+    "geholtAm": "2026-12-26",
+    "label": "Popeye, Sohn und Co.",
+    "rel": {
+      "P144": [
+        "Q67481041"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "10500": {
+    "qid": "Q572451",
+    "geholtAm": "2026-12-26",
+    "label": "Jim Henson’s Dog City",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "10548": {
     "qid": "Q1140254",
     "geholtAm": "2026-12-09",
     "label": "Transformers: Animated",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "10670": {
+    "qid": "Q1612202",
+    "geholtAm": "2026-12-26",
+    "label": "Double Dragon",
+    "rel": {
+      "P144": [
+        "Q3142082"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "10748": {
+    "qid": "Q653789",
+    "geholtAm": "2026-12-26",
+    "label": "Pippi Langstrumpf",
+    "rel": {
+      "P144": [
+        "Q2446285"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
   },
   "10779": {
     "qid": "Q110800248",
@@ -792,12 +2140,58 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "10821": {
+    "qid": "Q886105",
+    "geholtAm": "2026-12-26",
+    "label": "Blue’s Clues – Blau und schlau",
+    "rel": {
+      "P156": [
+        "Q64595294"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "10823": {
+    "qid": "Q607960",
+    "geholtAm": "2026-12-26",
+    "label": "Teenwolf & Co.",
+    "rel": {
+      "P8345": [
+        "Q121833512"
+      ],
+      "P144": [
+        "Q1067125"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "10847": {
+    "qid": "Q6494005",
+    "geholtAm": "2026-12-26",
+    "label": "Lassie und ihre Freunde",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "10867": {
     "qid": "Q874639",
     "geholtAm": "2026-12-09",
     "label": "Wonder Pets",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "10938": {
+    "qid": "Q888360",
+    "geholtAm": "2026-12-26",
+    "label": "Bob, der Baumeister",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "11120": {
+    "qid": "Q2574056",
+    "geholtAm": "2026-12-26",
+    "label": "King Arthur and the Knights of Justice",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
   },
   "11127": {
     "qid": "Q2525030",
@@ -806,6 +2200,13 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "11321": {
+    "qid": "Q3100123",
+    "geholtAm": "2026-12-26",
+    "label": "A Town Called Panic",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "11556": {
     "qid": "Q6778527",
     "geholtAm": "2026-12-09",
@@ -813,12 +2214,71 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "11688": {
+    "qid": "Q7775078",
+    "geholtAm": "2026-12-26",
+    "label": "Der Wind in den Weiden",
+    "rel": {
+      "P144": [
+        "Q936276"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "11732": {
+    "qid": "Q2332113",
+    "geholtAm": "2026-12-26",
+    "label": "Die Abenteuer von Paddington Bär",
+    "rel": {
+      "P8345": [
+        "Q142843360"
+      ],
+      "P144": [
+        "Q632908"
+      ],
+      "P155": [
+        "Q3012922"
+      ],
+      "P156": [
+        "Q85806336"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "11816": {
+    "qid": "Q3232495",
+    "geholtAm": "2026-12-26",
+    "label": "Arsène Lupin, der Meisterdieb",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "11844": {
+    "qid": "Q7753481",
+    "geholtAm": "2026-12-26",
+    "label": "Flash Gordon",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "11951": {
+    "qid": "Q2679797",
+    "geholtAm": "2026-12-26",
+    "label": "Die Ritter der Schwafelrunde",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "11982": {
     "qid": "Q374037",
     "geholtAm": "2026-12-09",
     "label": "Max & Ruby",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "12140": {
+    "qid": "Q2273548",
+    "geholtAm": "2026-12-26",
+    "label": "Blackstar",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
   },
   "12225": {
     "qid": "Q938985",
@@ -830,6 +2290,20 @@
       ]
     },
     "aussagenAm": "2026-12-09"
+  },
+  "12304": {
+    "qid": "Q1617959",
+    "geholtAm": "2026-12-26",
+    "label": "Highlander",
+    "rel": {
+      "P8345": [
+        "Q1990805"
+      ],
+      "P144": [
+        "Q1990805"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
   },
   "12620": {
     "qid": "Q2345280",
@@ -870,12 +2344,54 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "13407": {
+    "qid": "Q2555510",
+    "geholtAm": "2026-12-26",
+    "label": "Weihnachtsmann & Co. KG",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "13455": {
+    "qid": "Q1391499",
+    "geholtAm": "2026-12-26",
+    "label": "Geschichten aus der Gruft",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "13507": {
     "qid": "Q5305102",
     "geholtAm": "2026-12-09",
     "label": "Dragon – Der kleine blaue Drache",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "13632": {
+    "qid": "Q4381964",
+    "geholtAm": "2026-12-26",
+    "label": "Rex the Runt",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "13744": {
+    "qid": "Q5183949",
+    "geholtAm": "2026-12-26",
+    "label": "Creepy Crawlies",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "13785": {
+    "qid": "Q267624",
+    "geholtAm": "2026-12-26",
+    "label": "Starcom",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "13819": {
+    "qid": "Q151788",
+    "geholtAm": "2026-12-26",
+    "label": "Die Sendung mit der Maus",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
   },
   "13871": {
     "qid": "Q259954",
@@ -884,12 +2400,54 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "13889": {
+    "qid": "Q702388",
+    "geholtAm": "2026-12-26",
+    "label": "Saber Rider und die Starsheriffs",
+    "rel": {
+      "P144": [
+        "Q3221197"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
   "13910": {
     "qid": "Q2817988",
     "geholtAm": "2026-12-09",
     "label": "Am Zoo 64",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "13943": {
+    "qid": "Q511726",
+    "geholtAm": "2026-12-26",
+    "label": "Beavis and Butt-Head",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "14130": {
+    "qid": "Q1696752",
+    "geholtAm": "2026-12-26",
+    "label": "Lady Lockenlicht",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "14396": {
+    "qid": "Q2918288",
+    "geholtAm": "2026-12-26",
+    "label": "The Adventures of Super Mario Bros. 3",
+    "rel": {
+      "P8345": [
+        "Q4803535"
+      ],
+      "P155": [
+        "Q1535629"
+      ],
+      "P156": [
+        "Q7642607"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
   },
   "14525": {
     "qid": "Q2219414",
@@ -898,12 +2456,71 @@
     "rel": {},
     "aussagenAm": "2026-12-06"
   },
+  "14613": {
+    "qid": "Q1535629",
+    "geholtAm": "2026-12-26",
+    "label": "Super Mario Brothers Super Show",
+    "rel": {
+      "P8345": [
+        "Q4803535"
+      ],
+      "P144": [
+        "Q11168"
+      ],
+      "P156": [
+        "Q2918288"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "14755": {
+    "qid": "Q126883",
+    "geholtAm": "2026-12-26",
+    "label": "She-Ra",
+    "rel": {
+      "P144": [
+        "Q696870"
+      ],
+      "P155": [
+        "Q696870"
+      ],
+      "P156": [
+        "Q934247"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "14789": {
+    "qid": "Q1622052",
+    "geholtAm": "2026-12-26",
+    "label": "Doktor Dolittle",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "14826": {
     "qid": "Q518874",
     "geholtAm": "2026-12-09",
     "label": "Ni hao, Kai-lan",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "15162": {
+    "qid": "Q749227",
+    "geholtAm": "2026-12-26",
+    "label": "Corneil & Bernie",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "15182": {
+    "qid": "Q923951",
+    "geholtAm": "2026-12-26",
+    "label": "Extreme Dinosaurs",
+    "rel": {
+      "P144": [
+        "Q130728"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
   },
   "15260": {
     "qid": "Q53093",
@@ -944,6 +2561,13 @@
     },
     "aussagenAm": "2026-12-09"
   },
+  "15886": {
+    "qid": "Q1937645",
+    "geholtAm": "2026-12-26",
+    "label": "Minuscule",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "16033": {
     "qid": "Q625671",
     "geholtAm": "2026-12-09",
@@ -955,6 +2579,31 @@
     },
     "aussagenAm": "2026-12-09"
   },
+  "16276": {
+    "qid": "Q329323",
+    "geholtAm": "2026-12-26",
+    "label": "Little Amadeus",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "16361": {
+    "qid": "Q2440496",
+    "geholtAm": "2026-12-26",
+    "label": "Huntik",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "16614": {
+    "qid": "Q1428936",
+    "geholtAm": "2026-12-26",
+    "label": "Flipper & Lopaka",
+    "rel": {
+      "P144": [
+        "Q378773"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
   "16673": {
     "qid": "Q1570778",
     "geholtAm": "2026-12-09",
@@ -962,12 +2611,84 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "16814": {
+    "qid": "Q3649468",
+    "geholtAm": "2026-12-26",
+    "label": "Cadillacs und Dinosaurier",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "16815": {
+    "qid": "Q3822775",
+    "geholtAm": "2026-12-26",
+    "label": "Legend of the Dragon",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "16882": {
+    "qid": "Q2496775",
+    "geholtAm": "2026-12-26",
+    "label": "Landmaus & Stadtmaus auf Reisen",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "17194": {
+    "qid": "Q16949965",
+    "geholtAm": "2026-12-26",
+    "label": "Madeleines neue Abenteuer",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "17400": {
+    "qid": "Q17018565",
+    "geholtAm": "2026-12-26",
+    "label": "Die Littles",
+    "rel": {
+      "P144": [
+        "Q2804315"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "17546": {
+    "qid": "Q2397820",
+    "geholtAm": "2026-12-26",
+    "label": "Es war einmal … unsere Erde",
+    "rel": {
+      "P8345": [
+        "Q1366603"
+      ],
+      "P155": [
+        "Q1366625"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
   "17572": {
     "qid": "Q18887",
     "geholtAm": "2026-12-09",
     "label": "Kick Buttowski – Keiner kann alles",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "17575": {
+    "qid": "Q731276",
+    "geholtAm": "2026-12-26",
+    "label": "A Kind of Magic – Eine magische Familie",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "17962": {
+    "qid": "Q12084992",
+    "geholtAm": "2026-12-26",
+    "label": "Lapitch, der kleine Schuhmacher",
+    "rel": {
+      "P144": [
+        "Q2671044",
+        "Q7719873"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
   },
   "18096": {
     "qid": "Q4052979",
@@ -999,6 +2720,13 @@
       ]
     },
     "aussagenAm": "2026-12-09"
+  },
+  "18131": {
+    "qid": "Q947979",
+    "geholtAm": "2026-12-26",
+    "label": "Ghostbusters",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
   },
   "18351": {
     "qid": "Q1352730",
@@ -1039,6 +2767,10 @@
     },
     "aussagenAm": "2026-12-09"
   },
+  "19381": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "19544": {
     "qid": "Q115794785",
     "geholtAm": "2026-12-09",
@@ -1068,6 +2800,17 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "20232": {
+    "qid": "Q3927326",
+    "geholtAm": "2026-12-26",
+    "label": "Quasimodo – Der kleine Bucklige und seine großen Abenteuer",
+    "rel": {
+      "P144": [
+        "Q191380"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
   "20407": {
     "qid": "Q781698",
     "geholtAm": "2026-12-09",
@@ -1081,6 +2824,37 @@
     "label": "Angry Kid",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "20815": {
+    "qid": "Q3282285",
+    "geholtAm": "2026-12-26",
+    "label": "Malo Korrigan",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "20992": {
+    "qid": "Q1535979",
+    "geholtAm": "2026-12-26",
+    "label": "Sonic Underground",
+    "rel": {
+      "P144": [
+        "Q1046812"
+      ],
+      "P155": [
+        "Q1164748"
+      ],
+      "P156": [
+        "Q428130"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "21451": {
+    "qid": "Q4892613",
+    "geholtAm": "2026-12-26",
+    "label": "Kevin Spencer",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
   },
   "21500": {
     "qid": "Q3278689",
@@ -1103,6 +2877,13 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "24669": {
+    "qid": "Q23681118",
+    "geholtAm": "2026-12-26",
+    "label": "Polo",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "24682": {
     "qid": "Q2907776",
     "geholtAm": "2026-12-06",
@@ -1117,12 +2898,62 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "27310": {
+    "qid": "Q10683882",
+    "geholtAm": "2026-12-26",
+    "label": "Tosh",
+    "rel": {
+      "P8345": [
+        "Q99441935"
+      ],
+      "P144": [
+        "Q4405234"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
   "27318": {
     "qid": "Q15830438",
     "geholtAm": "2026-12-09",
     "label": "Die Brot-Piloten",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "29807": {
+    "qid": "Q4003267",
+    "geholtAm": "2026-12-26",
+    "label": "Ultraforce",
+    "rel": {
+      "P144": [
+        "Q4003269"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "30003": {
+    "qid": "Q5036770",
+    "geholtAm": "2026-12-26",
+    "label": "Captain Pugwash",
+    "rel": {
+      "P144": [
+        "Q124394753"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "30688": {
+    "qid": "Q1526426",
+    "geholtAm": "2026-12-26",
+    "label": "Meister Eder und sein Pumuckl",
+    "rel": {
+      "P144": [
+        "Q61989513"
+      ],
+      "P156": [
+        "Q2118262"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
   },
   "30778": {
     "qid": "Q1349311",
@@ -1148,6 +2979,13 @@
       ]
     },
     "aussagenAm": "2026-12-09"
+  },
+  "31155": {
+    "qid": "Q7685061",
+    "geholtAm": "2026-12-26",
+    "label": "Tara Duncan",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
   },
   "31413": {
     "qid": "Q7597029",
@@ -1177,6 +3015,17 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "32066": {
+    "qid": "Q5448461",
+    "geholtAm": "2026-12-26",
+    "label": "Geronimo Stilton",
+    "rel": {
+      "P144": [
+        "Q554514"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
   "32246": {
     "qid": "Q1035695",
     "geholtAm": "2026-12-09",
@@ -1204,6 +3053,20 @@
     "label": "Ben & Hollys kleines Königreich",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "32431": {
+    "qid": "Q5505168",
+    "geholtAm": "2026-12-26",
+    "label": "Frosch & Freunde",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "32705": {
+    "qid": "Q3044786",
+    "geholtAm": "2026-12-26",
+    "label": "Gawayn",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
   },
   "32726": {
     "qid": "Q392396",
@@ -1398,6 +3261,17 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "35814": {
+    "qid": "Q62081803",
+    "geholtAm": "2026-12-26",
+    "label": "Beetle Bailey",
+    "rel": {
+      "P144": [
+        "Q814154"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
   "37472": {
     "qid": "Q1215265",
     "geholtAm": "2026-12-09",
@@ -1458,6 +3332,13 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "38965": {
+    "qid": "Q762341",
+    "geholtAm": "2026-12-26",
+    "label": "Angelo!",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "39107": {
     "qid": "Q850563",
     "geholtAm": "2026-12-09",
@@ -1472,12 +3353,27 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "39601": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "39680": {
     "qid": "Q5099534",
     "geholtAm": "2026-12-09",
     "label": "China, IL",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "39835": {
+    "qid": "Q2639120",
+    "geholtAm": "2026-12-26",
+    "label": "Albert sagt... Natur - aber nur!",
+    "rel": {
+      "P156": [
+        "Q19703157"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
   },
   "39898": {
     "qid": "Q94428",
@@ -1495,6 +3391,13 @@
       ]
     },
     "aussagenAm": "2026-12-09"
+  },
+  "39952": {
+    "qid": "Q199314",
+    "geholtAm": "2026-12-26",
+    "label": "Zig und Sharko",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
   },
   "40044": {
     "qid": "Q5935752",
@@ -1524,6 +3427,20 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "40157": {
+    "qid": "Q610410",
+    "geholtAm": "2026-12-26",
+    "label": "Poppy Katz",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "40210": {
+    "qid": "Q42916760",
+    "geholtAm": "2026-12-26",
+    "label": "Die faule Paula",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "40351": {
     "qid": "Q986000",
     "geholtAm": "2026-12-09",
@@ -1535,12 +3452,89 @@
     },
     "aussagenAm": "2026-12-09"
   },
+  "40625": {
+    "qid": "Q325069",
+    "geholtAm": "2026-12-26",
+    "label": "Lauras Stern",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "40942": {
+    "qid": "Q324789",
+    "geholtAm": "2026-12-26",
+    "label": "Janoschs Traumstunde",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "40989": {
+    "qid": "Q1199266",
+    "geholtAm": "2026-12-26",
+    "label": "Der kleine Ritter Trenk",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "41174": {
+    "qid": "Q735790",
+    "geholtAm": "2026-12-26",
+    "label": "Die Sendung mit dem Elefanten",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "41216": {
+    "qid": "Q2440260",
+    "geholtAm": "2026-12-26",
+    "label": "Tom und das Erdbeermarmeladebrot mit Honig",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "41293": {
+    "qid": "Q693918",
+    "geholtAm": "2026-12-26",
+    "label": "SimsalaGrimm",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "41302": {
+    "qid": "Q1689865",
+    "geholtAm": "2026-12-26",
+    "label": "JoNaLu",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "41386": {
+    "qid": "Q134200",
+    "geholtAm": "2026-12-26",
+    "label": "Mouk",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "41421": {
+    "qid": "Q2705147",
+    "geholtAm": "2026-12-26",
+    "label": "Louie",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "41729": {
+    "qid": "Q2332708",
+    "geholtAm": "2026-12-26",
+    "label": "Action Man",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "41997": {
     "qid": "Q6868778",
     "geholtAm": "2026-12-09",
     "label": "Minnie Toons",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "42797": {
+    "qid": "Q7370650",
+    "geholtAm": "2026-12-26",
+    "label": "Riesenärger mit Ralf",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
   },
   "42919": {
     "qid": "Q20440051",
@@ -1549,12 +3543,44 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "42929": {
+    "qid": "Q4982375",
+    "geholtAm": "2026-12-26",
+    "label": "Alfons Åberg",
+    "rel": {
+      "P8345": [
+        "Q135918672"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "43519": {
+    "qid": "Q7752315",
+    "geholtAm": "2026-12-26",
+    "label": "Die Morph Files",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "44083": {
+    "qid": "Q6788255",
+    "geholtAm": "2026-12-26",
+    "label": "Matzes Monster",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "44169": {
     "qid": "Q4096495",
     "geholtAm": "2026-12-09",
     "label": "Brickleberry",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "44256": {
+    "qid": "Q724491",
+    "geholtAm": "2026-12-26",
+    "label": "Der kleine Maulwurf",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
   },
   "44305": {
     "qid": "Q276990",
@@ -1592,12 +3618,30 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "45003": {
+    "qid": "Q6418796",
+    "geholtAm": "2026-12-26",
+    "label": "Reporter Blues",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "45013": {
     "qid": "Q4018081",
     "geholtAm": "2026-12-09",
     "label": "Sie nannten ihn Wander",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "45054": {
+    "qid": "Q7314981",
+    "geholtAm": "2026-12-26",
+    "label": "Rescue Heroes",
+    "rel": {
+      "P144": [
+        "Q3933344"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
   },
   "45140": {
     "qid": "Q3809524",
@@ -1610,12 +3654,59 @@
     },
     "aussagenAm": "2026-12-09"
   },
+  "45601": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "46080": {
+    "qid": "Q2667119",
+    "geholtAm": "2026-12-26",
+    "label": "Mascha und der Bär",
+    "rel": {
+      "P8345": [
+        "Q131417647"
+      ],
+      "P144": [
+        "Q104469597"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "46105": {
+    "qid": "Q4483653",
+    "geholtAm": "2026-12-26",
+    "label": "Die Fixies",
+    "rel": {
+      "P144": [
+        "Q18644558"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
   "46262": {
     "qid": "Q114632",
     "geholtAm": "2026-12-09",
     "label": "Doc McStuffins, Spielzeugärztin",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "46358": {
+    "qid": "Q547292",
+    "geholtAm": "2026-12-26",
+    "label": "Franklin und Freunde",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "46410": {
+    "qid": "Q11790281",
+    "geholtAm": "2026-12-26",
+    "label": "Weißt du eigentlich, wie lieb ich dich hab?",
+    "rel": {
+      "P144": [
+        "Q278995"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
   },
   "46432": {
     "qid": "Q7396390",
@@ -1717,6 +3808,17 @@
     },
     "aussagenAm": "2026-12-09"
   },
+  "47424": {
+    "qid": "Q11317001",
+    "geholtAm": "2026-12-26",
+    "label": "Tabaluga",
+    "rel": {
+      "P8345": [
+        "Q98556627"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
   "47480": {
     "qid": "Q16066330",
     "geholtAm": "2026-12-09",
@@ -1730,6 +3832,10 @@
       ]
     },
     "aussagenAm": "2026-12-09"
+  },
+  "49470": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
   },
   "50035": {
     "qid": "Q15987281",
@@ -1775,12 +3881,30 @@
     },
     "aussagenAm": "2026-12-09"
   },
+  "51891": {
+    "qid": "Q57606359",
+    "geholtAm": "2026-12-26",
+    "label": "Hugo, das Dschungeltier",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "52051": {
     "qid": "Q509210",
     "geholtAm": "2026-12-09",
     "label": "Mia and me – Abenteuer in Centopia",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "53113": {
+    "qid": "Q15300358",
+    "geholtAm": "2026-12-26",
+    "label": "Peter Pan – Neue Abenteuer",
+    "rel": {
+      "P144": [
+        "Q3435337"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
   },
   "53401": {
     "qid": "Q11756200",
@@ -1789,12 +3913,30 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "54478": {
+    "qid": "Q820436",
+    "geholtAm": "2026-12-26",
+    "label": "Sherlock Yack – der Zoodetektiv",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "55371": {
     "qid": "Q11690048",
     "geholtAm": "2026-12-09",
     "label": "Wolkenkinder",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "55397": {
+    "qid": "Q46042278",
+    "geholtAm": "2026-12-26",
+    "label": "Maschas Märchen",
+    "rel": {
+      "P144": [
+        "Q2667119"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
   },
   "55924": {
     "qid": "Q14702017",
@@ -1817,6 +3959,13 @@
     },
     "aussagenAm": "2026-12-09"
   },
+  "57060": {
+    "qid": "Q3230805",
+    "geholtAm": "2026-12-26",
+    "label": "The Adventures of Little Brown Bear",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "57480": {
     "qid": "Q17142638",
     "geholtAm": "2026-12-09",
@@ -1834,6 +3983,13 @@
       ]
     },
     "aussagenAm": "2026-12-09"
+  },
+  "57662": {
+    "qid": "Q2260113",
+    "geholtAm": "2026-12-26",
+    "label": "Rekkit Riesenhase",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
   },
   "57748": {
     "qid": "Q14121477",
@@ -1863,6 +4019,10 @@
       ]
     },
     "aussagenAm": "2026-12-09"
+  },
+  "59950": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
   },
   "60554": {
     "qid": "Q28787",
@@ -1952,12 +4112,23 @@
     },
     "aussagenAm": "2026-12-09"
   },
+  "61205": {
+    "qid": "Q26218301",
+    "geholtAm": "2026-12-26",
+    "label": "Bibi und Tina",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "61222": {
     "qid": "Q17733404",
     "geholtAm": "2026-12-09",
     "label": "BoJack Horseman",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "61317": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
   },
   "61330": {
     "qid": "Q16354753",
@@ -1990,6 +4161,23 @@
       ]
     },
     "aussagenAm": "2026-12-09"
+  },
+  "61740": {
+    "qid": "Q1564651",
+    "geholtAm": "2026-12-26",
+    "label": "Die Biene Maja",
+    "rel": {
+      "P8345": [
+        "Q122782040"
+      ],
+      "P144": [
+        "Q109832680"
+      ],
+      "P156": [
+        "Q16521698"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
   },
   "61751": {
     "qid": "Q18636697",
@@ -2073,6 +4261,13 @@
     },
     "aussagenAm": "2026-12-09"
   },
+  "62274": {
+    "qid": "Q1362417",
+    "geholtAm": "2026-12-26",
+    "label": "Grisu, der kleine Drache",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "62290": {
     "qid": "Q17190450",
     "geholtAm": "2026-12-09",
@@ -2086,6 +4281,27 @@
       ]
     },
     "aussagenAm": "2026-12-09"
+  },
+  "62306": {
+    "qid": "Q11833767",
+    "geholtAm": "2026-12-26",
+    "label": "Lenas Ranch",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "62318": {
+    "qid": "Q1620528",
+    "geholtAm": "2026-12-26",
+    "label": "Lucky Luke – Die neuen Abenteuer",
+    "rel": {
+      "P8345": [
+        "Q101200780"
+      ],
+      "P156": [
+        "Q275754"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
   },
   "62328": {
     "qid": "Q22968570",
@@ -2112,12 +4328,26 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "62512": {
+    "qid": "Q16664905",
+    "geholtAm": "2026-12-26",
+    "label": "Mofy- Abenteuer im Baumwollwald",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "62694": {
     "qid": "Q16927889",
     "geholtAm": "2026-12-09",
     "label": "Milli+Maunz",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "62702": {
+    "qid": "Q463789",
+    "geholtAm": "2026-12-26",
+    "label": "Benjamin Blümchen",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
   },
   "63054": {
     "qid": "Q59575446",
@@ -2179,6 +4409,13 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "63361": {
+    "qid": "Q28836344",
+    "geholtAm": "2026-12-26",
+    "label": "Bibi Blocksberg",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "63401": {
     "qid": "Q19881740",
     "geholtAm": "2026-12-09",
@@ -2193,6 +4430,13 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "63531": {
+    "qid": "Q127871329",
+    "geholtAm": "2026-12-26",
+    "label": "The Little Polar Bear",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "63722": {
     "qid": "Q19605592",
     "geholtAm": "2026-12-09",
@@ -2204,6 +4448,34 @@
     },
     "aussagenAm": "2026-12-09"
   },
+  "63749": {
+    "qid": "Q2041493",
+    "geholtAm": "2026-12-26",
+    "label": "Ottos Ottifanten",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "63775": {
+    "qid": "Q2076697",
+    "geholtAm": "2026-12-26",
+    "label": "TroTro",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "64022": {
+    "qid": "Q18220862",
+    "geholtAm": "2026-12-26",
+    "label": "Prinzessin Lillifee",
+    "rel": {
+      "P8345": [
+        "Q96314786"
+      ],
+      "P144": [
+        "Q2110733"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
   "64092": {
     "qid": "Q21030716",
     "geholtAm": "2026-12-09",
@@ -2211,12 +4483,30 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "64125": {
+    "qid": "Q25467140",
+    "geholtAm": "2026-12-26",
+    "label": "Ritter Rost",
+    "rel": {
+      "P144": [
+        "Q1519164"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
   "64198": {
     "qid": "Q18358652",
     "geholtAm": "2026-12-09",
     "label": "Blaze und die Monster-Maschinen",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "64389": {
+    "qid": "Q56576389",
+    "geholtAm": "2026-12-26",
+    "label": "Der kleine Drache Kokosnuss",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
   },
   "64401": {
     "qid": "Q17501992",
@@ -2231,6 +4521,20 @@
       ]
     },
     "aussagenAm": "2026-12-09"
+  },
+  "64414": {
+    "qid": "Q2760256",
+    "geholtAm": "2026-12-26",
+    "label": "Wakfu",
+    "rel": {
+      "P144": [
+        "Q935970"
+      ],
+      "P156": [
+        "Q60674732"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
   },
   "64572": {
     "qid": "Q7722597",
@@ -2320,12 +4624,47 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "65132": {
+    "qid": "Q3552311",
+    "geholtAm": "2026-12-26",
+    "label": "Urmel",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "65136": {
+    "qid": "Q2379793",
+    "geholtAm": "2026-12-26",
+    "label": "Barbapapa",
+    "rel": {
+      "P144": [
+        "Q755021"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "65139": {
+    "qid": "Q46171653",
+    "geholtAm": "2026-12-26",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "65228": {
     "qid": "Q10900982",
     "geholtAm": "2026-12-09",
     "label": "Animals.",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "65334": {
+    "qid": "Q6470744",
+    "geholtAm": "2026-12-26",
+    "label": "Miraculous – Geschichten von Ladybug und Cat Noir",
+    "rel": {
+      "P8345": [
+        "Q116850872"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
   },
   "65392": {
     "qid": "Q1571053",
@@ -2343,6 +4682,13 @@
       ]
     },
     "aussagenAm": "2026-12-06"
+  },
+  "65397": {
+    "qid": "Q1210803",
+    "geholtAm": "2026-12-26",
+    "label": "Die Abenteuer der Prudence Petitpas",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
   },
   "65417": {
     "qid": "Q21539942",
@@ -2362,12 +4708,30 @@
     },
     "aussagenAm": "2026-12-09"
   },
+  "65660": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "65698": {
     "qid": "Q50212511",
     "geholtAm": "2026-12-14",
     "label": "Lenny der Laster",
     "rel": {},
     "aussagenAm": "2026-12-14"
+  },
+  "65740": {
+    "qid": "Q1423291",
+    "geholtAm": "2026-12-26",
+    "label": "Pettersson und Findus",
+    "rel": {
+      "P179": [
+        "Q107501717"
+      ],
+      "P144": [
+        "Q164639"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
   },
   "65763": {
     "qid": "Q18155606",
@@ -2394,6 +4758,13 @@
     },
     "aussagenAm": "2026-12-09"
   },
+  "65902": {
+    "qid": "Q2861296",
+    "geholtAm": "2026-12-26",
+    "label": "Ariol",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "66149": {
     "qid": "Q20107431",
     "geholtAm": "2026-12-09",
@@ -2408,12 +4779,34 @@
     },
     "aussagenAm": "2026-12-09"
   },
+  "66222": {
+    "qid": "Q3225493",
+    "geholtAm": "2026-12-26",
+    "label": "Der kleine Nick",
+    "rel": {
+      "P144": [
+        "Q932591"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
   "66248": {
     "qid": "Q24278800",
     "geholtAm": "2026-12-09",
     "label": "Kong – König der Affen",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "66253": {
+    "qid": "Q2094638",
+    "geholtAm": "2026-12-26",
+    "label": "Piggeldy und Frederick",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "66354": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
   },
   "66487": {
     "qid": "Q24034563",
@@ -2433,6 +4826,27 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "66553": {
+    "qid": "Q104701419",
+    "geholtAm": "2026-12-26",
+    "label": "Beutolomäus und der doppelte Weihnachtsmann",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "66554": {
+    "qid": "Q24704115",
+    "geholtAm": "2026-12-26",
+    "label": "Beutolomäus und die Prinzessin",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "66558": {
+    "qid": "Q24034511",
+    "geholtAm": "2026-12-26",
+    "label": "Voltron: Legendärer Verteidiger",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "66610": {
     "qid": "Q174874",
     "geholtAm": "2026-12-06",
@@ -2446,6 +4860,20 @@
     "label": "Atomic Time – Der Held an meiner Hand",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "66695": {
+    "qid": "Q2128122",
+    "geholtAm": "2026-12-26",
+    "label": "Die Drillinge",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "66745": {
+    "qid": "Q682295",
+    "geholtAm": "2026-12-26",
+    "label": "Ferdy",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
   },
   "66837": {
     "qid": "Q24204124",
@@ -2486,6 +4914,13 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "67107": {
+    "qid": "Q42073138",
+    "geholtAm": "2026-12-26",
+    "label": "Die Abenteuer des jungen Marco Polo",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "67111": {
     "qid": "Q26201848",
     "geholtAm": "2026-12-09",
@@ -2493,12 +4928,30 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "67131": {
+    "qid": "Q19832268",
+    "geholtAm": "2026-12-26",
+    "label": "Robin Hood: Schlitzohr von Sherwood",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "67175": {
     "qid": "Q24574641",
     "geholtAm": "2026-12-09",
     "label": "Elena von Avalor",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "67242": {
+    "qid": "Q24278824",
+    "geholtAm": "2026-12-26",
+    "label": "Home: Abenteuer mit Tip und Oh",
+    "rel": {
+      "P144": [
+        "Q4499813"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
   },
   "67264": {
     "qid": "Q26158054",
@@ -2518,12 +4971,30 @@
     },
     "aussagenAm": "2026-12-09"
   },
+  "67424": {
+    "qid": "Q2286985",
+    "geholtAm": "2026-12-26",
+    "label": "Simba, der Löwenkönig",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "67459": {
     "qid": "Q30324675",
     "geholtAm": "2026-12-09",
     "label": "The Stinky & Dirty Show",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "67525": {
+    "qid": "Q92094224",
+    "geholtAm": "2026-12-26",
+    "label": "Die kleine Raupe Nimmersatt",
+    "rel": {
+      "P144": [
+        "Q491657"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
   },
   "67549": {
     "qid": "Q22773153",
@@ -2634,6 +5105,13 @@
     },
     "aussagenAm": "2026-12-09"
   },
+  "68737": {
+    "qid": "Q24941197",
+    "geholtAm": "2026-12-26",
+    "label": "Regal Academy",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "68820": {
     "qid": "Q26218296",
     "geholtAm": "2026-12-09",
@@ -2673,6 +5151,23 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "69353": {
+    "qid": "Q18608849",
+    "geholtAm": "2026-12-26",
+    "label": "Angry Birds Stella",
+    "rel": {
+      "P8345": [
+        "Q165094"
+      ],
+      "P144": [
+        "Q15731740"
+      ],
+      "P155": [
+        "Q17042722"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
   "69450": {
     "qid": "Q28433222",
     "geholtAm": "2026-12-09",
@@ -2691,6 +5186,10 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "69502": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "69538": {
     "qid": "Q19593688",
     "geholtAm": "2026-12-09",
@@ -2701,6 +5200,10 @@
       ]
     },
     "aussagenAm": "2026-12-09"
+  },
+  "69770": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
   },
   "69776": {
     "qid": "Q28401582",
@@ -2797,6 +5300,27 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "70272": {
+    "qid": "Q46006819",
+    "geholtAm": "2026-12-26",
+    "label": "Meine Freundin Conni",
+    "rel": {
+      "P361": [
+        "Q93496819"
+      ],
+      "P144": [
+        "Q93517081"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "70420": {
+    "qid": "Q28859142",
+    "geholtAm": "2026-12-26",
+    "label": "Die Legenden",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "70437": {
     "qid": "Q26252711",
     "geholtAm": "2026-12-09",
@@ -2822,6 +5346,17 @@
     },
     "aussagenAm": "2026-12-09"
   },
+  "70617": {
+    "qid": "Q44319298",
+    "geholtAm": "2026-12-26",
+    "label": "Mumintal",
+    "rel": {
+      "P144": [
+        "Q38798981"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
   "70784": {
     "qid": "Q56064038",
     "geholtAm": "2026-12-09",
@@ -2835,6 +5370,10 @@
     "label": "Mickey and the Roadster Racers",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "70839": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
   },
   "70933": {
     "qid": "Q30324732",
@@ -2873,6 +5412,13 @@
     },
     "aussagenAm": "2026-12-09"
   },
+  "71246": {
+    "qid": "Q15792686",
+    "geholtAm": "2026-12-26",
+    "label": "Beutolomäus sucht den Weihnachtsmann",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "71377": {
     "qid": "Q21043356",
     "geholtAm": "2026-12-09",
@@ -2894,6 +5440,28 @@
       ]
     },
     "aussagenAm": "2026-12-09"
+  },
+  "71514": {
+    "qid": "Q10539716",
+    "geholtAm": "2026-12-26",
+    "label": "Jasper, der Pinguin",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "71542": {
+    "qid": "Q2031283",
+    "geholtAm": "2026-12-26",
+    "label": "Mit Willy Fog zum Mittelpunkt der Erde",
+    "rel": {
+      "P144": [
+        "Q183565",
+        "Q219457"
+      ],
+      "P155": [
+        "Q838313"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
   },
   "71680": {
     "qid": "Q29578349",
@@ -2926,6 +5494,10 @@
     "label": "Welpen Freunde",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "72119": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
   },
   "72350": {
     "qid": "Q28739895",
@@ -2965,6 +5537,13 @@
     "label": "OK K.O.! Neue Helden braucht die Welt",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "72479": {
+    "qid": "Q55734456",
+    "geholtAm": "2026-12-26",
+    "label": "Hana und die Zombies",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
   },
   "72705": {
     "qid": "Q28207200",
@@ -3029,6 +5608,13 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "73573": {
+    "qid": "Q3213608",
+    "geholtAm": "2026-12-26",
+    "label": "Everything's Rosie",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "73574": {
     "qid": "Q25338372",
     "geholtAm": "2026-12-09",
@@ -3068,6 +5654,13 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "73945": {
+    "qid": "Q28199544",
+    "geholtAm": "2026-12-26",
+    "label": "Zak Storm - Super Pirat",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "74044": {
     "qid": "Q40986571",
     "geholtAm": "2026-12-09",
@@ -3085,6 +5678,17 @@
       ]
     },
     "aussagenAm": "2026-12-09"
+  },
+  "74157": {
+    "qid": "Q46041424",
+    "geholtAm": "2026-12-26",
+    "label": "Maschas Gruselgeschichten",
+    "rel": {
+      "P144": [
+        "Q2667119"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
   },
   "74204": {
     "qid": "Q26812666",
@@ -3139,6 +5743,31 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "74405": {
+    "qid": "Q18400871",
+    "geholtAm": "2026-12-26",
+    "label": "Kikoriki: Pin-Code",
+    "rel": {
+      "P8345": [
+        "Q135818756"
+      ],
+      "P155": [
+        "Q20189"
+      ],
+      "P156": [
+        "Q19817624",
+        "Q20189"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "74415": {
+    "qid": "Q28726261",
+    "geholtAm": "2026-12-26",
+    "label": "Grizzy und die Lemminge",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "74440": {
     "qid": "Q57899682",
     "geholtAm": "2026-12-09",
@@ -3157,6 +5786,17 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "74498": {
+    "qid": "Q56388646",
+    "geholtAm": "2026-12-26",
+    "label": "Nils Holgersson",
+    "rel": {
+      "P144": [
+        "Q726254"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
   "74540": {
     "qid": "Q3065442",
     "geholtAm": "2026-12-06",
@@ -3164,12 +5804,23 @@
     "rel": {},
     "aussagenAm": "2026-12-06"
   },
+  "74623": {
+    "qid": "Q48753522",
+    "geholtAm": "2026-12-26",
+    "label": "Ernest & Celestine - Die Serie",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "74728": {
     "qid": "Q30607230",
     "geholtAm": "2026-12-09",
     "label": "Carmen Sandiego",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "74796": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
   },
   "74866": {
     "qid": "Q3505048",
@@ -3192,6 +5843,13 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "74974": {
+    "qid": "Q10943131",
+    "geholtAm": "2026-12-26",
+    "label": "Sisters",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "75116": {
     "qid": "Q36508917",
     "geholtAm": "2026-12-09",
@@ -3205,6 +5863,17 @@
     "label": "Die heldenhafte Reise des tapferen Prinz Ivandoe",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "75464": {
+    "qid": "Q131929203",
+    "geholtAm": "2026-12-26",
+    "label": "Die Wilden Kerle",
+    "rel": {
+      "P144": [
+        "Q453281"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
   },
   "75488": {
     "qid": "Q48814473",
@@ -3248,6 +5917,10 @@
     },
     "aussagenAm": "2026-12-09"
   },
+  "76473": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "76534": {
     "qid": "Q46365050",
     "geholtAm": "2026-12-09",
@@ -3258,6 +5931,17 @@
       ]
     },
     "aussagenAm": "2026-12-09"
+  },
+  "76571": {
+    "qid": "Q141762627",
+    "geholtAm": "2026-12-26",
+    "label": "Jim Knopf und Lukas der Lokomotivführer",
+    "rel": {
+      "P144": [
+        "Q704677"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
   },
   "76605": {
     "qid": "Q30325549",
@@ -3294,6 +5978,17 @@
     "label": "Dorothy und der Zauberer von Oz",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "77020": {
+    "qid": "Q18207593",
+    "geholtAm": "2026-12-26",
+    "label": "H2O – Abenteuer Meerjungfrau",
+    "rel": {
+      "P144": [
+        "Q130615"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
   },
   "77331": {
     "qid": null,
@@ -3337,6 +6032,13 @@
     "label": "Apfel & Lauch",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "78298": {
+    "qid": "Q7771746",
+    "geholtAm": "2026-12-26",
+    "label": "Einsatz für Elliot Maus",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
   },
   "78328": {
     "qid": null,
@@ -3406,6 +6108,17 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "79516": {
+    "qid": "Q17323160",
+    "geholtAm": "2026-12-26",
+    "label": "Doozers",
+    "rel": {
+      "P144": [
+        "Q1212572"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
   "79681": {
     "qid": "Q30889058",
     "geholtAm": "2026-12-09",
@@ -3419,6 +6132,20 @@
     "label": "She-Ra und die Prinzessinnen der Macht",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "79766": {
+    "qid": "Q47502190",
+    "geholtAm": "2026-12-26",
+    "label": "Nele & Nora",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "79888": {
+    "qid": "Q34992082",
+    "geholtAm": "2026-12-26",
+    "label": "Simon",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
   },
   "79948": {
     "qid": "Q54860858",
@@ -3469,6 +6196,13 @@
     "label": "Big City Greens",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "80592": {
+    "qid": "Q48731483",
+    "geholtAm": "2026-12-26",
+    "label": "Harvey Miezen für immer!",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
   },
   "80805": {
     "qid": "Q48731433",
@@ -3547,6 +6281,21 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "81700": {
+    "qid": "Q39125175",
+    "geholtAm": "2026-12-26",
+    "label": "Booba",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "81779": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "81801": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "81896": {
     "qid": "Q25455988",
     "geholtAm": "2026-12-09",
@@ -3560,6 +6309,60 @@
     "label": "Paradise PD",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "82065": {
+    "qid": "Q115615340",
+    "geholtAm": "2026-12-26",
+    "label": "Zoom the White Dolphin",
+    "rel": {
+      "P144": [
+        "Q2622576"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "82066": {
+    "qid": "Q65057559",
+    "geholtAm": "2026-12-26",
+    "label": "Animanimals",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "82068": {
+    "qid": "Q1216751",
+    "geholtAm": "2026-12-26",
+    "label": "Die Tigerentenbande",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "82070": {
+    "qid": "Q30898901",
+    "geholtAm": "2026-12-26",
+    "label": "Insectibles",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "82071": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "82072": {
+    "qid": "Q17984654",
+    "geholtAm": "2026-12-26",
+    "label": "Lily's Driftwood Bay",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "82074": {
+    "qid": "Q47471006",
+    "geholtAm": "2026-12-26",
+    "label": "Marinette",
+    "rel": {
+      "P144": [
+        "Q3284980"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
   },
   "82080": {
     "qid": "Q27964018",
@@ -3575,12 +6378,52 @@
     "rel": {},
     "aussagenAm": "2026-12-06"
   },
+  "82122": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "82140": {
+    "qid": "Q55595576",
+    "geholtAm": "2026-12-26",
+    "label": "Arthur und die Minimoys",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "82153": {
+    "qid": "Q46015495",
+    "geholtAm": "2026-12-26",
+    "label": "Geschichten aus Mullewapp",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "82279": {
     "qid": "Q23057962",
     "geholtAm": "2026-12-09",
     "label": "Floogals",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "82361": {
+    "qid": "Q51127499",
+    "geholtAm": "2026-12-26",
+    "label": "Käpt'n Blaubärs Seemannsgarn",
+    "rel": {
+      "P144": [
+        "Q605591"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "82417": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "82434": {
+    "qid": "Q19263993",
+    "geholtAm": "2026-12-26",
+    "label": "Super 4",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
   },
   "82456": {
     "qid": "Q48813549",
@@ -3595,6 +6438,35 @@
       ]
     },
     "aussagenAm": "2026-12-09"
+  },
+  "82465": {
+    "qid": "Q111723477",
+    "geholtAm": "2026-12-26",
+    "label": "Petzi",
+    "rel": {
+      "P144": [
+        "Q1771634"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "82519": {
+    "qid": "Q48800809",
+    "geholtAm": "2026-12-26",
+    "label": "Belle und Sebastian",
+    "rel": {
+      "P144": [
+        "Q4115094"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "82520": {
+    "qid": "Q23775121",
+    "geholtAm": "2026-12-26",
+    "label": "Trudes Tier",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
   },
   "82561": {
     "qid": "Q48817940",
@@ -3683,6 +6555,30 @@
     },
     "aussagenAm": "2026-12-09"
   },
+  "83414": {
+    "qid": "Q57524861",
+    "geholtAm": "2026-12-26",
+    "label": "Super Drags",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "83417": {
+    "qid": "Q42734389",
+    "geholtAm": "2026-12-26",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "83418": {
+    "qid": "Q56242780",
+    "geholtAm": "2026-12-26",
+    "label": "Max & Maestro",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "83421": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "83470": {
     "qid": "Q62670502",
     "geholtAm": "2026-12-09",
@@ -3700,6 +6596,17 @@
   "83723": {
     "qid": null,
     "geholtAm": "2026-12-09"
+  },
+  "83825": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "84044": {
+    "qid": "Q823376",
+    "geholtAm": "2026-12-26",
+    "label": "Die Bambus-Bären-Bande",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
   },
   "84154": {
     "qid": "Q57418201",
@@ -3739,6 +6646,17 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "84508": {
+    "qid": "Q25093816",
+    "geholtAm": "2026-12-26",
+    "label": "Molang",
+    "rel": {
+      "P8345": [
+        "Q138000646"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
   "84553": {
     "qid": "Q104848864",
     "geholtAm": "2026-12-09",
@@ -3754,6 +6672,10 @@
     "qid": null,
     "geholtAm": "2026-12-09"
   },
+  "84621": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "85000": {
     "qid": "Q59635240",
     "geholtAm": "2026-12-09",
@@ -3761,12 +6683,53 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "85102": {
+    "qid": "Q69857632",
+    "geholtAm": "2026-12-26",
+    "label": "Rita og Krokodille",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "85217": {
+    "qid": "Q3681923",
+    "geholtAm": "2026-12-26",
+    "label": "Cocco Bill",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "85349": {
     "qid": "Q55603855",
     "geholtAm": "2026-12-09",
     "label": "Amphibia",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "85534": {
+    "qid": "Q25458283",
+    "geholtAm": "2026-12-26",
+    "label": "Rudi & Trudi",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "85892": {
+    "qid": "Q109044987",
+    "geholtAm": "2026-12-26",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "85912": {
+    "qid": "Q2993485",
+    "geholtAm": "2026-12-26",
+    "label": "Connie, die kleine Kuh",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "85933": {
+    "qid": "Q25395334",
+    "geholtAm": "2026-12-26",
+    "label": "K3 (Fernsehserie)",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
   },
   "85948": {
     "qid": "Q62573569",
@@ -3800,6 +6763,20 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "86576": {
+    "qid": "Q3202205",
+    "geholtAm": "2026-12-26",
+    "label": "Weihnachtsmann Junior",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "86746": {
+    "qid": "Q27536792",
+    "geholtAm": "2026-12-26",
+    "label": "Miss Moon",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "86831": {
     "qid": "Q61740435",
     "geholtAm": "2026-12-09",
@@ -3814,6 +6791,13 @@
   "86838": {
     "qid": null,
     "geholtAm": "2026-12-09"
+  },
+  "86930": {
+    "qid": "Q3697688",
+    "geholtAm": "2026-12-26",
+    "label": "Christoph Columbus",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
   },
   "86957": {
     "qid": "Q21463147",
@@ -3844,6 +6828,13 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "87426": {
+    "qid": "Q3271476",
+    "geholtAm": "2026-12-26",
+    "label": "Contraptus",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "87547": {
     "qid": "Q56414780",
     "geholtAm": "2026-12-09",
@@ -3862,6 +6853,17 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "87846": {
+    "qid": "Q98381294",
+    "geholtAm": "2026-12-26",
+    "label": "Geheime Welt Idhún",
+    "rel": {
+      "P144": [
+        "Q3121563"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
   "87848": {
     "qid": "Q39072223",
     "geholtAm": "2026-12-09",
@@ -3876,6 +6878,13 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "88128": {
+    "qid": "Q44211609",
+    "geholtAm": "2026-12-26",
+    "label": "Kiwi & Strit",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "88367": {
     "qid": "Q54076668",
     "geholtAm": "2026-12-09",
@@ -3889,6 +6898,24 @@
       ]
     },
     "aussagenAm": "2026-12-09"
+  },
+  "88393": {
+    "qid": "Q63255345",
+    "geholtAm": "2026-12-26",
+    "label": "Der kleine Bheem: einfach stark",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "88450": {
+    "qid": "Q56322546",
+    "geholtAm": "2026-12-26",
+    "label": "Momo",
+    "rel": {
+      "P144": [
+        "Q874381"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
   },
   "88786": {
     "qid": "Q54958603",
@@ -3929,6 +6956,13 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "89387": {
+    "qid": "Q55639066",
+    "geholtAm": "2026-12-26",
+    "label": "44 Cats",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "89456": {
     "qid": "Q70106936",
     "geholtAm": "2026-12-09",
@@ -3942,6 +6976,20 @@
     "label": "Chips und Toffel",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "89675": {
+    "qid": "Q23775125",
+    "geholtAm": "2026-12-26",
+    "label": "Ringelgasse 19",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "89728": {
+    "qid": "Q66506877",
+    "geholtAm": "2026-12-26",
+    "label": "Arthur und die Freunde der Tafelrunde",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
   },
   "90137": {
     "qid": null,
@@ -3999,6 +7047,13 @@
   "91089": {
     "qid": null,
     "geholtAm": "2026-12-09"
+  },
+  "91191": {
+    "qid": "Q3948131",
+    "geholtAm": "2026-12-26",
+    "label": "Sandokan: The Tiger of Malaysia",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
   },
   "91195": {
     "qid": "Q116165371",
@@ -4084,6 +7139,13 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "92606": {
+    "qid": "Q116136305",
+    "geholtAm": "2026-12-26",
+    "label": "Originalos",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "92649": {
     "qid": "Q85806904",
     "geholtAm": "2026-12-09",
@@ -4126,6 +7188,10 @@
     "label": "Mighty Mops",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "92813": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
   },
   "92880": {
     "qid": "Q1940202",
@@ -4198,6 +7264,17 @@
     },
     "aussagenAm": "2026-12-09"
   },
+  "93913": {
+    "qid": "Q57586339",
+    "geholtAm": "2026-12-26",
+    "label": "Der kleine Eisbär",
+    "rel": {
+      "P144": [
+        "Q51879250"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
   "93953": {
     "qid": "Q69531245",
     "geholtAm": "2026-12-09",
@@ -4227,6 +7304,17 @@
     "qid": null,
     "geholtAm": "2026-12-09"
   },
+  "94228": {
+    "qid": "Q3231751",
+    "geholtAm": "2026-12-26",
+    "label": "Der Märchenkater erzählt",
+    "rel": {
+      "P144": [
+        "Q64223502"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
   "94252": {
     "qid": "Q111106550",
     "geholtAm": "2026-12-09",
@@ -4255,6 +7343,17 @@
     },
     "aussagenAm": "2026-12-09"
   },
+  "94395": {
+    "qid": "Q1292042",
+    "geholtAm": "2026-12-26",
+    "label": "Timm Thaler",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "94462": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "94550": {
     "qid": null,
     "geholtAm": "2026-12-09"
@@ -4272,6 +7371,24 @@
       ]
     },
     "aussagenAm": "2026-12-09"
+  },
+  "94661": {
+    "qid": "Q73027397",
+    "geholtAm": "2026-12-26",
+    "label": "Der kleine Bheem: Diwali",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "94710": {
+    "qid": "Q54888748",
+    "geholtAm": "2026-12-26",
+    "label": "Mr. Magoo",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "94735": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
   },
   "94745": {
     "qid": "Q42895942",
@@ -4341,6 +7458,13 @@
     },
     "aussagenAm": "2026-12-09"
   },
+  "95716": {
+    "qid": "Q2156081",
+    "geholtAm": "2026-12-26",
+    "label": "Papyrus",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "95775": {
     "qid": "Q64399691",
     "geholtAm": "2026-12-09",
@@ -4348,12 +7472,30 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "95904": {
+    "qid": "Q118187678",
+    "geholtAm": "2026-12-26",
+    "label": "Ernest & Rebecca",
+    "rel": {
+      "P144": [
+        "Q16634897"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
   "96372": {
     "qid": "Q84785333",
     "geholtAm": "2026-12-09",
     "label": "Momma Named Me Sheriff",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "96549": {
+    "qid": "Q121842375",
+    "geholtAm": "2026-12-26",
+    "label": "Philip the Mouse",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
   },
   "96650": {
     "qid": "Q85806336",
@@ -4408,6 +7550,17 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "96840": {
+    "qid": "Q60838050",
+    "geholtAm": "2026-12-26",
+    "label": "Gormiti",
+    "rel": {
+      "P144": [
+        "Q621495"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
   "97266": {
     "qid": "Q81561474",
     "geholtAm": "2026-12-09",
@@ -4425,6 +7578,21 @@
       ]
     },
     "aussagenAm": "2026-12-09"
+  },
+  "97470": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "97598": {
+    "qid": "Q104759950",
+    "geholtAm": "2026-12-26",
+    "label": "Apollo's Tall Tales",
+    "rel": {
+      "P144": [
+        "Q3040269"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
   },
   "97645": {
     "qid": "Q56290639",
@@ -4469,6 +7637,20 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "98210": {
+    "qid": "Q137449820",
+    "geholtAm": "2026-12-26",
+    "label": "Learning Time with Timmy",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "98230": {
+    "qid": "Q21469870",
+    "geholtAm": "2026-12-26",
+    "label": "Sissi, die junge Kaiserin",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "98240": {
     "qid": "Q81336147",
     "geholtAm": "2026-12-09",
@@ -4491,6 +7673,13 @@
     "qid": null,
     "geholtAm": "2026-12-09"
   },
+  "98665": {
+    "qid": "Q63128249",
+    "geholtAm": "2026-12-26",
+    "label": "Asatir: Mirai No Mukashi Banashi",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "98840": {
     "qid": "Q20427434",
     "geholtAm": "2026-12-09",
@@ -4498,12 +7687,24 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "98875": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "99060": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "99085": {
     "qid": "Q48782434",
     "geholtAm": "2026-12-09",
     "label": "School of Roars",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "99288": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
   },
   "99560": {
     "qid": null,
@@ -4548,6 +7749,10 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "100114": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "100349": {
     "qid": "Q96394303",
     "geholtAm": "2026-12-09",
@@ -4555,12 +7760,27 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "100424": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "100435": {
     "qid": "Q65218678",
     "geholtAm": "2026-12-09",
     "label": "Enchantimals: Tales From Everwilde",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "100468": {
+    "qid": "Q93123123",
+    "geholtAm": "2026-12-26",
+    "label": "Unerschrocken! Echte Heldinnen",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "100558": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
   },
   "100617": {
     "qid": null,
@@ -4609,6 +7829,21 @@
     "qid": null,
     "geholtAm": "2026-12-09"
   },
+  "101525": {
+    "qid": "Q535739",
+    "geholtAm": "2026-12-26",
+    "label": "Profesor Baltazar",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "101847": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "101913": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "102134": {
     "qid": null,
     "geholtAm": "2026-12-09"
@@ -4619,6 +7854,17 @@
     "label": "Looney Tunes Cartoons",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "102921": {
+    "qid": "Q47520733",
+    "geholtAm": "2026-12-26",
+    "label": "Astro-Küken im All",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "103048": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
   },
   "103174": {
     "qid": "Q95469537",
@@ -4637,6 +7883,13 @@
   "103407": {
     "qid": null,
     "geholtAm": "2026-12-09"
+  },
+  "103659": {
+    "qid": "Q77702451",
+    "geholtAm": "2026-12-26",
+    "label": "Power Players",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
   },
   "103786": {
     "qid": "Q96098899",
@@ -4685,12 +7938,30 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "104454": {
+    "qid": "Q18636751",
+    "geholtAm": "2026-12-26",
+    "label": "Monchhichis",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "104645": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "104653": {
     "qid": "Q30689180",
     "geholtAm": "2026-12-09",
     "label": "Rainbow Rangers",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "104858": {
+    "qid": "Q2887250",
+    "geholtAm": "2026-12-26",
+    "label": "High 5 – Auf Siegestour",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
   },
   "104987": {
     "qid": null,
@@ -4702,6 +7973,10 @@
     "label": "Kleinreimstadt",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "105110": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
   },
   "105248": {
     "qid": "Q96677963",
@@ -4822,6 +8097,17 @@
     },
     "aussagenAm": "2026-12-09"
   },
+  "106673": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "107052": {
+    "qid": "Q130662624",
+    "geholtAm": "2026-12-26",
+    "label": "Die Herlufs",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "107276": {
     "qid": "Q3026672",
     "geholtAm": "2026-12-06",
@@ -4829,12 +8115,30 @@
     "rel": {},
     "aussagenAm": "2026-12-06"
   },
+  "107305": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "107422": {
     "qid": "Q98689475",
     "geholtAm": "2026-12-09",
     "label": "Alien TV",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "108538": {
+    "qid": "Q104603011",
+    "geholtAm": "2026-12-26",
+    "label": "Moka",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "108941": {
+    "qid": "Q65237548",
+    "geholtAm": "2026-12-26",
+    "label": "Zacki und die Zoobande",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
   },
   "109330": {
     "qid": "Q98967604",
@@ -4929,12 +8233,41 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "111488": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "111668": {
+    "qid": "Q142115394",
+    "geholtAm": "2026-12-26",
+    "label": "Petronella Apfelmus",
+    "rel": {
+      "P144": [
+        "Q60982883"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "111723": {
+    "qid": "Q135898685",
+    "geholtAm": "2026-12-26",
+    "label": "Stinky Dog",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "111834": {
     "qid": "Q106609838",
     "geholtAm": "2026-12-09",
     "label": "Stilles Wasser",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "112063": {
+    "qid": "Q107694952",
+    "geholtAm": "2026-12-26",
+    "label": "The Mighty Ones",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
   },
   "112148": {
     "qid": "Q106349828",
@@ -4954,6 +8287,13 @@
     },
     "aussagenAm": "2026-12-09"
   },
+  "112334": {
+    "qid": "Q108398758",
+    "geholtAm": "2026-12-26",
+    "label": "Droners",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "112432": {
     "qid": "Q31090460",
     "geholtAm": "2026-12-09",
@@ -4972,6 +8312,20 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "112454": {
+    "qid": "Q106089344",
+    "geholtAm": "2026-12-26",
+    "label": "My Magic Pet Morphle",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "112603": {
+    "qid": "Q3403482",
+    "geholtAm": "2026-12-26",
+    "label": "Sheherazade",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "112652": {
     "qid": null,
     "geholtAm": "2026-12-09"
@@ -4985,6 +8339,38 @@
     "geholtAm": "2026-12-09",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "113378": {
+    "qid": "Q105038217",
+    "geholtAm": "2026-12-26",
+    "label": "Trolls: TrollsTopia",
+    "rel": {
+      "P8345": [
+        "Q97185752"
+      ],
+      "P155": [
+        "Q43379468"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "113418": {
+    "qid": "Q117242002",
+    "geholtAm": "2026-12-26",
+    "label": "Cry Babies: Magic Tears",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "113858": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "114183": {
+    "qid": "Q86685161",
+    "geholtAm": "2026-12-26",
+    "label": "Bogdan Boner: Exorzist",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
   },
   "114419": {
     "qid": "Q104089634",
@@ -5086,6 +8472,17 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "115079": {
+    "qid": "Q107752136",
+    "geholtAm": "2026-12-26",
+    "label": "Kid Lucky",
+    "rel": {
+      "P155": [
+        "Q275754"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
   "115085": {
     "qid": "Q104604467",
     "geholtAm": "2026-12-09",
@@ -5118,12 +8515,30 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "116215": {
+    "qid": "Q104857655",
+    "geholtAm": "2026-12-26",
+    "label": "Der kleine Bheem: besonders stark zum Drachenfestival",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "116249": {
     "qid": "Q104842973",
     "geholtAm": "2026-12-09",
     "label": "Kid Cosmic",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "116552": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "116882": {
+    "qid": "Q110609471",
+    "geholtAm": "2026-12-26",
+    "label": "Dr. Brumm",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
   },
   "117030": {
     "qid": "Q106646751",
@@ -5161,6 +8576,10 @@
   "117682": {
     "qid": null,
     "geholtAm": "2026-12-09"
+  },
+  "117691": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
   },
   "117830": {
     "qid": "Q122898486",
@@ -5201,6 +8620,13 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "118562": {
+    "qid": "Q27996967",
+    "geholtAm": "2026-12-26",
+    "label": "Die Treflik-Familie",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "118956": {
     "qid": "Q105538864",
     "geholtAm": "2026-12-09",
@@ -5211,6 +8637,20 @@
       ]
     },
     "aussagenAm": "2026-12-09"
+  },
+  "119454": {
+    "qid": "Q1999627",
+    "geholtAm": "2026-12-26",
+    "label": "Norman Normal",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "119819": {
+    "qid": "Q105725773",
+    "geholtAm": "2026-12-26",
+    "label": "Kayko and Kokosh",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
   },
   "119831": {
     "qid": "Q105811246",
@@ -5233,6 +8673,21 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "120126": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "120145": {
+    "qid": "Q3260098",
+    "geholtAm": "2026-12-26",
+    "label": "Lou!",
+    "rel": {
+      "P8345": [
+        "Q136276240"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
   "120161": {
     "qid": "Q118145920",
     "geholtAm": "2026-12-09",
@@ -5248,6 +8703,14 @@
     "qid": null,
     "geholtAm": "2026-12-09"
   },
+  "120994": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "121505": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "121567": {
     "qid": "Q115973512",
     "geholtAm": "2026-12-09",
@@ -5261,6 +8724,54 @@
     "label": "Headspace: Eine Schlafanleitung",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "121720": {
+    "qid": "Q107389468",
+    "geholtAm": "2026-12-26",
+    "label": "Barbapapa: One Big Happy Family!",
+    "rel": {
+      "P144": [
+        "Q755021"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "121929": {
+    "qid": "Q9266452",
+    "geholtAm": "2026-12-26",
+    "label": "Gazoon",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "122034": {
+    "qid": "Q112052988",
+    "geholtAm": "2026-12-26",
+    "label": "Flipi und die Pilzlinge",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "122392": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "122781": {
+    "qid": "Q126683144",
+    "geholtAm": "2026-12-26",
+    "label": "Asterix & Obelix: Der Kampf der Häuptlinge",
+    "rel": {
+      "P144": [
+        "Q1194700"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "123342": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "123373": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
   },
   "123548": {
     "qid": "Q118641187",
@@ -5280,6 +8791,30 @@
       ]
     },
     "aussagenAm": "2026-12-09"
+  },
+  "123591": {
+    "qid": "Q454398",
+    "geholtAm": "2026-12-26",
+    "label": "Die Schlümpfe",
+    "rel": {
+      "P179": [
+        "Q65071834",
+        "Q7764957"
+      ],
+      "P361": [
+        "Q7764957"
+      ],
+      "P8345": [
+        "Q11221"
+      ],
+      "P144": [
+        "Q11221"
+      ],
+      "P156": [
+        "Q1253366"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
   },
   "123594": {
     "qid": "Q102595925",
@@ -5479,6 +9014,10 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "127736": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "127753": {
     "qid": "Q107723290",
     "geholtAm": "2026-12-09",
@@ -5486,12 +9025,23 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "128023": {
+    "qid": "Q116996759",
+    "geholtAm": "2026-12-26",
+    "label": "Jade Armor",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "128036": {
     "qid": "Q17092594",
     "geholtAm": "2026-12-09",
     "label": "Q-Force",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "128037": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
   },
   "128071": {
     "qid": "Q81328164",
@@ -5507,6 +9057,13 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "128240": {
+    "qid": "Q107392264",
+    "geholtAm": "2026-12-26",
+    "label": "Masameer County",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "128255": {
     "qid": "Q65091279",
     "geholtAm": "2026-12-09",
@@ -5514,9 +9071,41 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "128718": {
+    "qid": "Q113654042",
+    "geholtAm": "2026-12-26",
+    "label": "Gus – Der klitzekleine Ritter",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "128832": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "128913": {
+    "qid": "Q113005349",
+    "geholtAm": "2026-12-26",
+    "label": "Orange Moo-Cow",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "129146": {
     "qid": null,
     "geholtAm": "2026-12-09"
+  },
+  "129294": {
+    "qid": "Q108885300",
+    "geholtAm": "2026-12-26",
+    "label": "Idefix und die Unbeugsamen",
+    "rel": {
+      "P8345": [
+        "Q105030970"
+      ],
+      "P144": [
+        "Q42490"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
   },
   "129604": {
     "qid": "Q110709090",
@@ -5561,6 +9150,13 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "131033": {
+    "qid": "Q113649034",
+    "geholtAm": "2026-12-26",
+    "label": "Krapopolis",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "131364": {
     "qid": null,
     "geholtAm": "2026-12-09"
@@ -5579,6 +9175,13 @@
     },
     "aussagenAm": "2026-12-09"
   },
+  "131498": {
+    "qid": "Q13887455",
+    "geholtAm": "2026-12-26",
+    "label": "CHI RHO – Das Geheimnis",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "131532": {
     "qid": "Q108265829",
     "geholtAm": "2026-12-09",
@@ -5596,6 +9199,21 @@
     "label": "Oggy Oggy",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "132141": {
+    "qid": "Q107214976",
+    "geholtAm": "2026-12-26",
+    "label": "Maya und die Drei",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "132278": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "132498": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
   },
   "132559": {
     "qid": "Q108919787",
@@ -5636,6 +9254,13 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "133470": {
+    "qid": "Q108268478",
+    "geholtAm": "2026-12-26",
+    "label": "GhostForce",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "133529": {
     "qid": null,
     "geholtAm": "2026-12-09"
@@ -5661,6 +9286,10 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "134340": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "134364": {
     "qid": null,
     "geholtAm": "2026-12-09"
@@ -5676,6 +9305,13 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "135918": {
+    "qid": "Q108852813",
+    "geholtAm": "2026-12-26",
+    "label": "An der perforierten Linie abreißen",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "135934": {
     "qid": "Q108881587",
     "geholtAm": "2026-12-09",
@@ -5690,6 +9326,17 @@
       ]
     },
     "aussagenAm": "2026-12-09"
+  },
+  "136203": {
+    "qid": "Q125209443",
+    "geholtAm": "2026-12-26",
+    "label": "The Enchanted Village of Pinocchio",
+    "rel": {
+      "P144": [
+        "Q8065468"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
   },
   "136300": {
     "qid": "Q109058144",
@@ -5713,6 +9360,10 @@
     },
     "aussagenAm": "2026-12-09"
   },
+  "136551": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "136752": {
     "qid": "Q109497330",
     "geholtAm": "2026-12-09",
@@ -5730,6 +9381,20 @@
       ]
     },
     "aussagenAm": "2026-12-09"
+  },
+  "137515": {
+    "qid": "Q18159912",
+    "geholtAm": "2026-12-26",
+    "label": "Fix and Foxi",
+    "rel": {
+      "P361": [
+        "Q124429109"
+      ],
+      "P144": [
+        "Q516148"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
   },
   "137644": {
     "qid": null,
@@ -5812,6 +9477,17 @@
     "qid": null,
     "geholtAm": "2026-12-09"
   },
+  "139282": {
+    "qid": "Q115346252",
+    "geholtAm": "2026-12-26",
+    "label": "Pip und Posy",
+    "rel": {
+      "P144": [
+        "Q122508967"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
   "139480": {
     "qid": null,
     "geholtAm": "2026-12-09"
@@ -5829,6 +9505,13 @@
       ]
     },
     "aussagenAm": "2026-12-09"
+  },
+  "152372": {
+    "qid": "Q111211802",
+    "geholtAm": "2026-12-26",
+    "label": "Tara Duncan",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
   },
   "152483": {
     "qid": "Q110663442",
@@ -5862,12 +9545,26 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "153728": {
+    "qid": "Q1604316",
+    "geholtAm": "2026-12-26",
+    "label": "Mission Odyssey",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "153864": {
     "qid": "Q112861077",
     "geholtAm": "2026-12-09",
     "label": "Moley",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "153941": {
+    "qid": "Q21411028",
+    "geholtAm": "2026-12-26",
+    "label": "Miffy and Friends",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
   },
   "154302": {
     "qid": null,
@@ -5940,6 +9637,10 @@
   "156059": {
     "qid": null,
     "geholtAm": "2026-12-09"
+  },
+  "156541": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
   },
   "156587": {
     "qid": "Q20439448",
@@ -6040,12 +9741,31 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "157433": {
+    "qid": "Q117312708",
+    "geholtAm": "2026-12-26",
+    "label": "Abominable and the Invisible City",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "157554": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "157747": {
     "qid": "Q111945020",
     "geholtAm": "2026-12-09",
     "label": "Transformatoren: EarthSpark",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "157911": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "158070": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
   },
   "158138": {
     "qid": "Q110722849",
@@ -6061,6 +9781,10 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "158152": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "158307": {
     "qid": "Q111532450",
     "geholtAm": "2026-12-09",
@@ -6075,6 +9799,10 @@
   "158511": {
     "qid": null,
     "geholtAm": "2026-12-09"
+  },
+  "158613": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
   },
   "158648": {
     "qid": "Q111253624",
@@ -6125,6 +9853,13 @@
   "194768": {
     "qid": null,
     "geholtAm": "2026-12-09"
+  },
+  "195237": {
+    "qid": "Q116014210",
+    "geholtAm": "2026-12-26",
+    "label": "Pobre diablo",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
   },
   "195339": {
     "qid": "Q109639866",
@@ -6201,6 +9936,10 @@
     "qid": null,
     "geholtAm": "2026-12-09"
   },
+  "196402": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "196428": {
     "qid": null,
     "geholtAm": "2026-12-09"
@@ -6224,6 +9963,10 @@
   "196462": {
     "qid": null,
     "geholtAm": "2026-12-09"
+  },
+  "196606": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
   },
   "196843": {
     "qid": null,
@@ -6272,6 +10015,13 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "201031": {
+    "qid": "Q86660087",
+    "geholtAm": "2026-12-26",
+    "label": "Leo da Vinci",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "201213": {
     "qid": "Q114658732",
     "geholtAm": "2026-12-09",
@@ -6279,12 +10029,31 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "201216": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "201287": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "201478": {
     "qid": "Q116170880",
     "geholtAm": "2026-12-09",
     "label": "SuperKitties",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "201837": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "201967": {
+    "qid": "Q601700",
+    "geholtAm": "2026-12-26",
+    "label": "Spike Team",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
   },
   "202282": {
     "qid": "Q116508000",
@@ -6303,6 +10072,14 @@
     "label": "Ninja Kamui",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "202512": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "202638": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
   },
   "202667": {
     "qid": "Q124634585",
@@ -6357,12 +10134,20 @@
     "qid": null,
     "geholtAm": "2026-12-09"
   },
+  "203350": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "203489": {
     "qid": "Q136214815",
     "geholtAm": "2026-12-09",
     "label": "Beavis and Butt-Head",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "203680": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
   },
   "203687": {
     "qid": "Q113541172",
@@ -6461,6 +10246,18 @@
     },
     "aussagenAm": "2026-12-09"
   },
+  "204171": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "204183": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "204225": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "204358": {
     "qid": "Q120668408",
     "geholtAm": "2026-12-09",
@@ -6474,6 +10271,13 @@
     "label": "Oddballs: Die seltsamen Abenteuer von James & Max",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "204990": {
+    "qid": "Q24238429",
+    "geholtAm": "2026-12-26",
+    "label": "Kral Şakir",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
   },
   "205070": {
     "qid": "Q65058793",
@@ -6524,9 +10328,38 @@
     "qid": null,
     "geholtAm": "2026-12-09"
   },
+  "206021": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "206117": {
+    "qid": "Q3571345",
+    "geholtAm": "2026-12-26",
+    "label": "Yakari",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "206242": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "206243": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "206352": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "208313": {
     "qid": null,
     "geholtAm": "2026-12-09"
+  },
+  "208617": {
+    "qid": "Q140131476",
+    "geholtAm": "2026-12-26",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
   },
   "208759": {
     "qid": null,
@@ -6553,6 +10386,10 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "209343": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "209549": {
     "qid": null,
     "geholtAm": "2026-12-09"
@@ -6570,6 +10407,12 @@
     "label": "CoComelon Lane",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "209747": {
+    "qid": "Q112714039",
+    "geholtAm": "2026-12-26",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
   },
   "210249": {
     "qid": "Q117254222",
@@ -6596,6 +10439,13 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "211051": {
+    "qid": "Q123185851",
+    "geholtAm": "2026-12-26",
+    "label": "My Daemon",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "211069": {
     "qid": "Q114768013",
     "geholtAm": "2026-12-09",
@@ -6617,6 +10467,24 @@
     "label": "Toon Marty",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "211725": {
+    "qid": "Q120463362",
+    "geholtAm": "2026-12-26",
+    "label": "Das Rätsel der Runen",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "212171": {
+    "qid": "Q120507249",
+    "geholtAm": "2026-12-26",
+    "label": "Interstellar Ella",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "212446": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
   },
   "212989": {
     "qid": "Q118109722",
@@ -6650,12 +10518,30 @@
     "qid": null,
     "geholtAm": "2026-12-09"
   },
+  "213782": {
+    "qid": "Q42895962",
+    "geholtAm": "2026-12-26",
+    "label": "Lexi & Lottie – Detektive im Doppelpack",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "214087": {
     "qid": "Q129261572",
     "geholtAm": "2026-12-24",
     "label": "Universal Basic Guys",
     "rel": {},
     "aussagenAm": "2026-12-24"
+  },
+  "214091": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "214603": {
+    "qid": "Q116750839",
+    "geholtAm": "2026-12-26",
+    "label": "This World Can't Tear Me Down",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
   },
   "214875": {
     "qid": "Q116745346",
@@ -6672,6 +10558,17 @@
     "qid": null,
     "geholtAm": "2026-12-09"
   },
+  "215688": {
+    "qid": "Q116288229",
+    "geholtAm": "2026-12-26",
+    "label": "Karma & Jonar",
+    "rel": {
+      "P144": [
+        "Q116288037"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
   "215806": {
     "qid": "Q123238761",
     "geholtAm": "2026-12-09",
@@ -6682,6 +10579,13 @@
       ]
     },
     "aussagenAm": "2026-12-09"
+  },
+  "216113": {
+    "qid": "Q141253362",
+    "geholtAm": "2026-12-26",
+    "label": "Petronix Defenders",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
   },
   "216585": {
     "qid": "Q55616534",
@@ -6701,6 +10605,10 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "217167": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "217272": {
     "qid": "Q125201288",
     "geholtAm": "2026-12-09",
@@ -6708,12 +10616,26 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "217328": {
+    "qid": "Q116981499",
+    "geholtAm": "2026-12-26",
+    "label": "Halbe Helden",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "217658": {
     "qid": "Q116640297",
     "geholtAm": "2026-12-09",
     "label": "Shape Island",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "218079": {
+    "qid": "Q113835343",
+    "geholtAm": "2026-12-26",
+    "label": "Edmond et Lucy",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
   },
   "218510": {
     "qid": "Q132820652",
@@ -6803,6 +10725,18 @@
     "qid": null,
     "geholtAm": "2026-12-16"
   },
+  "220048": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "220343": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "220503": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "220595": {
     "qid": "Q117455649",
     "geholtAm": "2026-12-09",
@@ -6835,9 +10769,20 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "221763": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "221852": {
     "qid": null,
     "geholtAm": "2026-12-09"
+  },
+  "222010": {
+    "qid": "Q3205709",
+    "geholtAm": "2026-12-26",
+    "label": "Tiki Turtles Insel",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
   },
   "223447": {
     "qid": "Q124619287",
@@ -6871,6 +10816,10 @@
   "224047": {
     "qid": null,
     "geholtAm": "2026-12-09"
+  },
+  "224231": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
   },
   "224263": {
     "qid": "Q134100225",
@@ -6944,12 +10893,23 @@
     "qid": null,
     "geholtAm": "2026-12-09"
   },
+  "225755": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "225954": {
     "qid": "Q115554685",
     "geholtAm": "2026-12-24",
     "label": "Saving Me",
     "rel": {},
     "aussagenAm": "2026-12-24"
+  },
+  "226043": {
+    "qid": "Q123550335",
+    "geholtAm": "2026-12-26",
+    "label": "Agent 203",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
   },
   "226057": {
     "qid": "Q120599816",
@@ -6989,6 +10949,10 @@
     },
     "aussagenAm": "2026-12-09"
   },
+  "227901": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "227950": {
     "qid": null,
     "geholtAm": "2026-12-09"
@@ -6999,6 +10963,13 @@
     "label": "Vida the Vet",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "228505": {
+    "qid": "Q111952629",
+    "geholtAm": "2026-12-26",
+    "label": "Meena",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
   },
   "228669": {
     "qid": "Q121863673",
@@ -7017,6 +10988,10 @@
     "label": "StuGo",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "228673": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
   },
   "228674": {
     "qid": "Q139494575",
@@ -7043,6 +11018,10 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "228906": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "229023": {
     "qid": null,
     "geholtAm": "2026-12-09"
@@ -7054,6 +11033,10 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "229359": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "229544": {
     "qid": "Q124896137",
     "geholtAm": "2026-12-09",
@@ -7064,6 +11047,24 @@
       ]
     },
     "aussagenAm": "2026-12-09"
+  },
+  "229998": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "230025": {
+    "qid": "Q119572823",
+    "geholtAm": "2026-12-26",
+    "label": "Der kleine Prinz und seine Freunde",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "230527": {
+    "qid": "Q130212784",
+    "geholtAm": "2026-12-26",
+    "label": "Wir sind die Dorfbande",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
   },
   "231003": {
     "qid": "Q121095142",
@@ -7100,12 +11101,31 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "231728": {
+    "qid": "Q135918711",
+    "geholtAm": "2026-12-26",
+    "label": "7 Bears",
+    "rel": {
+      "P144": [
+        "Q135918675"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "231735": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "231801": {
     "qid": "Q141446652",
     "geholtAm": "2026-12-09",
     "label": "Get Jiro",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "231884": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
   },
   "232125": {
     "qid": "Q108170999",
@@ -7117,6 +11137,17 @@
   "232383": {
     "qid": null,
     "geholtAm": "2026-12-09"
+  },
+  "232538": {
+    "qid": "Q113213564",
+    "geholtAm": "2026-12-26",
+    "label": "Wicked!",
+    "rel": {
+      "P144": [
+        "Q63379140"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
   },
   "232869": {
     "qid": "Q130783408",
@@ -7135,6 +11166,10 @@
     "label": "Barbie - Ein verborgener Zauber",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "233211": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
   },
   "234560": {
     "qid": null,
@@ -7229,6 +11264,27 @@
     "qid": null,
     "geholtAm": "2026-12-14"
   },
+  "237250": {
+    "qid": "Q120667223",
+    "geholtAm": "2026-12-26",
+    "label": "Shaq’s Garage",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "237268": {
+    "qid": "Q18754962",
+    "geholtAm": "2026-12-26",
+    "label": "Sylvanian Families",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "237302": {
+    "qid": "Q60854072",
+    "geholtAm": "2026-12-26",
+    "label": "Monster High: Adventure of the Ghoul Squad",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "237476": {
     "qid": null,
     "geholtAm": "2026-12-09"
@@ -7265,6 +11321,17 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "238438": {
+    "qid": "Q141876555",
+    "geholtAm": "2026-12-26",
+    "label": "Le Collège Noir - Lament from Auvergne",
+    "rel": {
+      "P144": [
+        "Q141876549"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
   "239287": {
     "qid": "Q125996495",
     "geholtAm": "2026-12-09",
@@ -7276,9 +11343,24 @@
     },
     "aussagenAm": "2026-12-09"
   },
+  "239517": {
+    "qid": "Q60742069",
+    "geholtAm": "2026-12-26",
+    "label": "Snowsnaps’ Winterspiele",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
   "239668": {
     "qid": null,
     "geholtAm": "2026-12-09"
+  },
+  "240756": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "240842": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
   },
   "241205": {
     "qid": null,
@@ -7291,13 +11373,49 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "241643": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "242531": {
     "qid": null,
     "geholtAm": "2026-12-09"
   },
+  "242708": {
+    "qid": "Q124735902",
+    "geholtAm": "2026-12-26",
+    "label": "Billy – Der Cowboy Hamster",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "242725": {
+    "qid": "Q133868131",
+    "geholtAm": "2026-12-26",
+    "label": "Tobie Lolness – Kleine Welt, großes Abenteuer",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "242739": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "244537": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "244983": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "246142": {
     "qid": null,
     "geholtAm": "2026-12-09"
+  },
+  "246536": {
+    "qid": "Q3197593",
+    "geholtAm": "2026-12-26",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
   },
   "246913": {
     "qid": "Q127640242",
@@ -7317,13 +11435,43 @@
     },
     "aussagenAm": "2026-12-09"
   },
+  "247806": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "247813": {
     "qid": null,
     "geholtAm": "2026-12-09"
   },
+  "247881": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "248007": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "248664": {
+    "qid": "Q124791594",
+    "geholtAm": "2026-12-26",
+    "label": "Samuel",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "248901": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "249018": {
     "qid": null,
     "geholtAm": "2026-12-09"
+  },
+  "249463": {
+    "qid": "Q125308462",
+    "geholtAm": "2026-12-26",
+    "label": "Friedefeld",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
   },
   "250458": {
     "qid": null,
@@ -7357,6 +11505,10 @@
     },
     "aussagenAm": "2026-12-09"
   },
+  "253635": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "253760": {
     "qid": "Q125823000",
     "geholtAm": "2026-12-09",
@@ -7367,6 +11519,10 @@
       ]
     },
     "aussagenAm": "2026-12-09"
+  },
+  "254506": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
   },
   "255041": {
     "qid": null,
@@ -7440,6 +11596,14 @@
     },
     "aussagenAm": "2026-12-09"
   },
+  "256696": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "256699": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "256748": {
     "qid": "Q136536157",
     "geholtAm": "2026-12-09",
@@ -7450,6 +11614,14 @@
   "256795": {
     "qid": null,
     "geholtAm": "2026-12-09"
+  },
+  "256801": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "258575": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
   },
   "258926": {
     "qid": "Q136092554",
@@ -7468,6 +11640,18 @@
       ]
     },
     "aussagenAm": "2026-12-09"
+  },
+  "259865": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "260872": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "261005": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
   },
   "261145": {
     "qid": "Q121665318",
@@ -7494,6 +11678,10 @@
     },
     "aussagenAm": "2026-12-09"
   },
+  "261832": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "262153": {
     "qid": null,
     "geholtAm": "2026-12-09"
@@ -7505,13 +11693,33 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "262583": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "270463": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "271869": {
     "qid": null,
     "geholtAm": "2026-12-09"
   },
+  "271963": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "273266": {
     "qid": null,
     "geholtAm": "2026-12-09"
+  },
+  "273954": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "273956": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
   },
   "274382": {
     "qid": "Q132000506",
@@ -7534,13 +11742,64 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "277558": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "277655": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "278074": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "279158": {
     "qid": null,
     "geholtAm": "2026-12-09"
   },
+  "279671": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "280102": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "280331": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "280524": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "280563": {
+    "qid": "Q133872973",
+    "geholtAm": "2026-12-26",
+    "label": "Klincus – Die fantastische Welt von Frondosa",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "281299": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "281485": {
     "qid": null,
     "geholtAm": "2026-12-09"
+  },
+  "281834": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "282121": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "282567": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
   },
   "282727": {
     "qid": "Q133891034",
@@ -7549,12 +11808,35 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "283077": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "283141": {
     "qid": "Q134119878",
     "geholtAm": "2026-12-11",
     "label": "Lil Kev",
     "rel": {},
     "aussagenAm": "2026-12-11"
+  },
+  "283345": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "283350": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "283502": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "283834": {
+    "qid": "Q132632200",
+    "geholtAm": "2026-12-26",
+    "label": "Belfort & Lupin",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
   },
   "284833": {
     "qid": "Q132592986",
@@ -7567,6 +11849,29 @@
       ]
     },
     "aussagenAm": "2026-12-09"
+  },
+  "285111": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "285112": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "285113": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "285604": {
+    "qid": "Q42826000",
+    "geholtAm": "2026-12-26",
+    "label": "Die magischen Zahnfeen",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "285741": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
   },
   "285985": {
     "qid": "Q27020440",
@@ -7585,6 +11890,24 @@
   "286277": {
     "qid": null,
     "geholtAm": "2026-12-09"
+  },
+  "286822": {
+    "qid": "Q135298601",
+    "geholtAm": "2026-12-26",
+    "label": "Winx Club: The Magic Is Back",
+    "rel": {
+      "P8345": [
+        "Q106627904"
+      ],
+      "P144": [
+        "Q77522"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "287133": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
   },
   "288018": {
     "qid": null,
@@ -7677,9 +12000,37 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "291977": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "292014": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "292648": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "292687": {
     "qid": null,
     "geholtAm": "2026-12-09"
+  },
+  "293011": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "293113": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "293125": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "293171": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
   },
   "293205": {
     "qid": "Q136325965",
@@ -7688,12 +12039,58 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "293357": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "293363": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "293549": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "293620": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "293696": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "293703": {
     "qid": "Q136506703",
     "geholtAm": "2026-12-09",
     "label": "Dr. Seuss's Red Fish, Blue Fish",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "294249": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "294920": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "295880": {
+    "qid": "Q51629010",
+    "geholtAm": "2026-12-26",
+    "label": "SOS Team International",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "296540": {
+    "qid": "Q141204490",
+    "geholtAm": "2026-12-26",
+    "label": "Pokémon Tales: The Misadventures of Sirfetch'd & Pichu",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "296633": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
   },
   "296756": {
     "qid": "Q135742014",
@@ -7706,12 +12103,36 @@
     },
     "aussagenAm": "2026-12-09"
   },
+  "296822": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "296829": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "297646": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "297762": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "297767": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "298343": {
     "qid": "Q135943614",
     "geholtAm": "2026-12-09",
     "label": "Strip Law",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "299018": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
   },
   "299236": {
     "qid": "Q136314190",
@@ -7730,6 +12151,21 @@
     "label": "Ricky Gervais' Alley Cats",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "300738": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "300894": {
+    "qid": "Q137710865",
+    "geholtAm": "2026-12-26",
+    "label": "Kurukshetra: The Great War of Mahabharata",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "301307": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
   },
   "301715": {
     "qid": "Q136674548",
@@ -7753,9 +12189,28 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "302579": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "302696": {
     "qid": null,
     "geholtAm": "2026-12-09"
+  },
+  "303814": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "304597": {
+    "qid": "Q138795291",
+    "geholtAm": "2026-12-26",
+    "label": "My Two Cents",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "304710": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
   },
   "305165": {
     "qid": "Q142086677",
@@ -7763,6 +12218,13 @@
     "label": "Lego Marvel Avengers: Strange Tails",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "305394": {
+    "qid": "Q3695160",
+    "geholtAm": "2026-12-26",
+    "label": "Cosmic Cowboys",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
   },
   "305520": {
     "qid": null,
@@ -7776,9 +12238,17 @@
     "qid": null,
     "geholtAm": "2026-12-09"
   },
+  "307625": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "307904": {
     "qid": null,
     "geholtAm": "2026-12-09"
+  },
+  "307939": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
   },
   "308817": {
     "qid": "Q3514509",
@@ -7798,6 +12268,18 @@
     "rel": {},
     "aussagenAm": "2026-12-07"
   },
+  "310151": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "310970": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "311926": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "313298": {
     "qid": "Q138035326",
     "geholtAm": "2026-12-24",
@@ -7805,12 +12287,24 @@
     "rel": {},
     "aussagenAm": "2026-12-24"
   },
+  "313383": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "314271": {
     "qid": "Q141436451",
     "geholtAm": "2026-12-09",
     "label": "Bass X Machina",
     "rel": {},
     "aussagenAm": "2026-12-09"
+  },
+  "314324": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "314371": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
   },
   "314478": {
     "qid": "Q141336959",
@@ -7823,9 +12317,28 @@
     "qid": null,
     "geholtAm": "2026-12-24"
   },
+  "314598": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "315531": {
     "qid": null,
     "geholtAm": "2026-12-09"
+  },
+  "315602": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "316442": {
+    "qid": "Q140677718",
+    "geholtAm": "2026-12-26",
+    "label": "Stewie",
+    "rel": {
+      "P144": [
+        "Q5930"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
   },
   "316832": {
     "qid": "Q139273201",
@@ -7834,9 +12347,33 @@
     "rel": {},
     "aussagenAm": "2026-12-09"
   },
+  "316912": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "316945": {
     "qid": null,
     "geholtAm": "2026-12-09"
+  },
+  "317090": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "317796": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "318132": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "318198": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "318423": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
   },
   "318918": {
     "qid": "Q140674509",
@@ -7873,9 +12410,149 @@
     "qid": null,
     "geholtAm": "2026-12-09"
   },
+  "322438": {
+    "qid": "Q141488949",
+    "geholtAm": "2026-12-26",
+    "label": "Thomas & seine Freunde – Eisenbahngeschichten",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "322737": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "323045": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "323480": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "323694": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "323892": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "323988": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "324088": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "324516": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "324671": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "324786": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "325153": {
     "qid": null,
     "geholtAm": "2026-12-09"
+  },
+  "325304": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "325539": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "325553": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "325936": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "325940": {
+    "qid": "Q140289813",
+    "geholtAm": "2026-12-26",
+    "label": "Beat & Motion",
+    "rel": {
+      "P144": [
+        "Q116922137"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "325958": {
+    "qid": "Q141270734",
+    "geholtAm": "2026-12-26",
+    "label": "Steven Universe: Lars of the Stars",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "326337": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "326415": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "326416": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "326417": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "326421": {
+    "qid": "Q140360924",
+    "geholtAm": "2026-12-26",
+    "label": "Joker: Laugh Riot",
+    "rel": {},
+    "aussagenAm": "2026-12-26"
+  },
+  "326447": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "326460": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "326489": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "326532": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "326536": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "326540": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "326777": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "326964": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "327101": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
   },
   "327346": {
     "qid": null,
@@ -7885,6 +12562,14 @@
     "qid": null,
     "geholtAm": "2026-12-09"
   },
+  "327820": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "328516": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "329249": {
     "qid": null,
     "geholtAm": "2026-12-09"
@@ -7893,13 +12578,46 @@
     "qid": null,
     "geholtAm": "2026-10-08"
   },
+  "329782": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "330569": {
     "qid": null,
     "geholtAm": "2026-12-09"
   },
+  "330906": {
+    "qid": "Q140286979",
+    "geholtAm": "2026-12-26",
+    "label": "Warrior Cats",
+    "rel": {
+      "P144": [
+        "Q739702"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
   "331366": {
     "qid": null,
     "geholtAm": "2026-12-09"
+  },
+  "331749": {
+    "qid": "Q141076079",
+    "geholtAm": "2026-12-26",
+    "label": "Kingdom Hearts: The Series",
+    "rel": {
+      "P8345": [
+        "Q99428458"
+      ],
+      "P144": [
+        "Q755167"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "331869": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
   },
   "331999": {
     "qid": null,
@@ -7909,9 +12627,17 @@
     "qid": null,
     "geholtAm": "2026-12-09"
   },
+  "333005": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "333434": {
     "qid": null,
     "geholtAm": "2026-12-09"
+  },
+  "333651": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
   },
   "333859": {
     "qid": null,
@@ -7925,9 +12651,32 @@
     "qid": null,
     "geholtAm": "2026-12-09"
   },
+  "334894": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "335423": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "335643": {
     "qid": null,
     "geholtAm": "2026-12-09"
+  },
+  "335652": {
+    "qid": "Q134997754",
+    "geholtAm": "2026-12-26",
+    "label": "The Peanuts Classics",
+    "rel": {
+      "P8345": [
+        "Q98149594"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "336195": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
   },
   "336478": {
     "qid": "Q141672931",
@@ -7944,21 +12693,53 @@
     "qid": null,
     "geholtAm": "2026-12-09"
   },
+  "336889": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "336916": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "337566": {
     "qid": null,
     "geholtAm": "2026-12-09"
+  },
+  "337603": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
   },
   "337744": {
     "qid": null,
     "geholtAm": "2026-10-09"
   },
+  "337893": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "337969": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "338151": {
     "qid": null,
     "geholtAm": "2026-10-12"
   },
+  "338162": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "338283": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "338301": {
     "qid": null,
     "geholtAm": "2026-10-14"
+  },
+  "338403": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
   },
   "338542": {
     "qid": null,
@@ -7967,6 +12748,10 @@
   "338685": {
     "qid": null,
     "geholtAm": "2026-10-16"
+  },
+  "338710": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
   },
   "338835": {
     "qid": null,
@@ -8007,7 +12792,7 @@
   },
   "339876": {
     "qid": null,
-    "geholtAm": "2026-11-25"
+    "geholtAm": "2026-12-26"
   },
   "339981": {
     "qid": null,
@@ -8033,6 +12818,26 @@
     "qid": null,
     "geholtAm": "2026-11-01"
   },
+  "340635": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "340637": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "340643": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "340806": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "340831": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "341029": {
     "qid": null,
     "geholtAm": "2026-11-05"
@@ -8053,9 +12858,32 @@
     "qid": null,
     "geholtAm": "2026-12-24"
   },
+  "342347": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "342362": {
+    "qid": "Q142207070",
+    "geholtAm": "2026-12-26",
+    "label": "Skye's Pup Squad",
+    "rel": {
+      "P144": [
+        "Q15106029"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
   "342475": {
     "qid": null,
     "geholtAm": "2026-11-19"
+  },
+  "342561": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "342589": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
   },
   "342897": {
     "qid": null,
@@ -8065,6 +12893,10 @@
     "qid": null,
     "geholtAm": "2026-11-23"
   },
+  "343255": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "344047": {
     "qid": null,
     "geholtAm": "2026-11-30"
@@ -8073,6 +12905,32 @@
     "qid": null,
     "geholtAm": "2026-12-06"
   },
+  "344696": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "345282": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "345408": {
+    "qid": "Q142462890",
+    "geholtAm": "2026-12-26",
+    "label": "Cyberpunk: Night City Stories",
+    "rel": {
+      "P8345": [
+        "Q135245038"
+      ],
+      "P144": [
+        "Q3182559"
+      ]
+    },
+    "aussagenAm": "2026-12-26"
+  },
+  "345805": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
   "345849": {
     "qid": null,
     "geholtAm": "2026-12-16"
@@ -8080,6 +12938,14 @@
   "346406": {
     "qid": null,
     "geholtAm": "2026-12-24"
+  },
+  "346408": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
+  },
+  "346543": {
+    "qid": null,
+    "geholtAm": "2026-12-26"
   },
   "346766": {
     "qid": null,

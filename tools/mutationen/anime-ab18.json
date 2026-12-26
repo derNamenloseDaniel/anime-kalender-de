@@ -1,0 +1,5220 @@
+[
+  {
+    "name": "pipeline/bau/02-titel.ts:25 ?: Zweige vertauscht",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/02-titel.ts",
+        "suche": "m?.id ? hentaiGrund(m, laut, Number(bruecke.get(String(m.id))) || undefined) : undefined",
+        "ersetze": "m?.id ? undefined : hentaiGrund(m, laut, Number(bruecke.get(String(m.id))) || undefined)",
+        "zeile": 25
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/02-titel.ts:25 Argumente getauscht hentaiGrund",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/02-titel.ts",
+        "suche": "hentaiGrund(m, laut, Number(bruecke.get(String(m.id))) || undefined)",
+        "ersetze": "hentaiGrund(laut, m, Number(bruecke.get(String(m.id))) || undefined)",
+        "zeile": 25
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/02-titel.ts:25 Parameter am Aufrufort entfernt hentaiGrund (1. von 3)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/02-titel.ts",
+        "suche": "hentaiGrund(m, laut, Number(bruecke.get(String(m.id))) || undefined)",
+        "ersetze": "hentaiGrund(laut, Number(bruecke.get(String(m.id))) || undefined)",
+        "zeile": 25
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/02-titel.ts:25 Parameter am Aufrufort entfernt hentaiGrund (2. von 3)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/02-titel.ts",
+        "suche": "hentaiGrund(m, laut, Number(bruecke.get(String(m.id))) || undefined)",
+        "ersetze": "hentaiGrund(m, Number(bruecke.get(String(m.id))) || undefined)",
+        "zeile": 25
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/02-titel.ts:25 Parameter am Aufrufort entfernt hentaiGrund (3. von 3)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/02-titel.ts",
+        "suche": "hentaiGrund(m, laut, Number(bruecke.get(String(m.id))) || undefined)",
+        "ersetze": "hentaiGrund(m, laut)",
+        "zeile": 25
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/02-titel.ts:25 Argument → Nachbar hentaiGrund (1. durch 2.)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/02-titel.ts",
+        "suche": "hentaiGrund(m, laut, Number(bruecke.get(String(m.id))) || undefined)",
+        "ersetze": "hentaiGrund(laut, laut, Number(bruecke.get(String(m.id))) || undefined)",
+        "zeile": 25
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/02-titel.ts:25 Argument → Nachbar hentaiGrund (2. durch 1.)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/02-titel.ts",
+        "suche": "hentaiGrund(m, laut, Number(bruecke.get(String(m.id))) || undefined)",
+        "ersetze": "hentaiGrund(m, m, Number(bruecke.get(String(m.id))) || undefined)",
+        "zeile": 25
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/02-titel.ts:25 Argument → Nachbar hentaiGrund (2. durch 3.)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/02-titel.ts",
+        "suche": "hentaiGrund(m, laut, Number(bruecke.get(String(m.id))) || undefined)",
+        "ersetze": "hentaiGrund(m, Number(bruecke.get(String(m.id))) || undefined, Number(bruecke.get(String(m.id))) || undefined)",
+        "zeile": 25
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/02-titel.ts:25 Argument → Nachbar hentaiGrund (3. durch 2.)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/02-titel.ts",
+        "suche": "hentaiGrund(m, laut, Number(bruecke.get(String(m.id))) || undefined)",
+        "ersetze": "hentaiGrund(m, laut, laut)",
+        "zeile": 25
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/02-titel.ts:25 || → &&",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/02-titel.ts",
+        "suche": "Number(bruecke.get(String(m.id))) || undefined",
+        "ersetze": "Number(bruecke.get(String(m.id))) && undefined",
+        "zeile": 25
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/02-titel.ts:25 Parameter am Aufrufort entfernt Number (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/02-titel.ts",
+        "suche": "Number(bruecke.get(String(m.id)))",
+        "ersetze": "Number()",
+        "zeile": 25
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/02-titel.ts:25 Parameter am Aufrufort entfernt bruecke.get (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/02-titel.ts",
+        "suche": "bruecke.get(String(m.id))",
+        "ersetze": "bruecke.get()",
+        "zeile": 25
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/02-titel.ts:25 Parameter am Aufrufort entfernt String (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/02-titel.ts",
+        "suche": "String(m.id)",
+        "ersetze": "String()",
+        "zeile": 25
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/02-titel.ts:26 Aufruf entfernt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/02-titel.ts",
+        "suche": "gruende.set(m!.id, grund)",
+        "ersetze": "void 0",
+        "zeile": 26
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/02-titel.ts:26 Argumente getauscht gruende.set",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/02-titel.ts",
+        "suche": "gruende.set(m!.id, grund)",
+        "ersetze": "gruende.set(grund, m!.id)",
+        "zeile": 26
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/02-titel.ts:26 Parameter am Aufrufort entfernt gruende.set (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/02-titel.ts",
+        "suche": "gruende.set(m!.id, grund)",
+        "ersetze": "gruende.set(grund)",
+        "zeile": 26
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/02-titel.ts:26 Parameter am Aufrufort entfernt gruende.set (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/02-titel.ts",
+        "suche": "gruende.set(m!.id, grund)",
+        "ersetze": "gruende.set(m!.id)",
+        "zeile": 26
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/02-titel.ts:26 Argument → Nachbar gruende.set (1. durch 2.)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/02-titel.ts",
+        "suche": "gruende.set(m!.id, grund)",
+        "ersetze": "gruende.set(grund, grund)",
+        "zeile": 26
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/02-titel.ts:26 Argument → Nachbar gruende.set (2. durch 1.)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/02-titel.ts",
+        "suche": "gruende.set(m!.id, grund)",
+        "ersetze": "gruende.set(m!.id, m!.id)",
+        "zeile": 26
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/02-titel.ts:28 Parameter am Aufrufort entfernt [...gruende.values()].filter (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/02-titel.ts",
+        "suche": "[...gruende.values()].filter((x) => x === g)",
+        "ersetze": "[...gruende.values()].filter()",
+        "zeile": 28
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/02-titel.ts:28 === → !==",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/02-titel.ts",
+        "suche": "x === g",
+        "ersetze": "x !== g",
+        "zeile": 28
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/02-titel.ts:29 Aufruf entfernt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/02-titel.ts",
+        "suche": "log(`Hentai ausgelassen: ${gruende.size} AniList-Titel (${nach('AniList')} nach AniList-Genre, ${nach('aniSearch')} nur nach aniSearch)`)",
+        "ersetze": "void 0",
+        "zeile": 29
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/02-titel.ts:29 Parameter am Aufrufort entfernt log (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/02-titel.ts",
+        "suche": "log(`Hentai ausgelassen: ${gruende.size} AniList-Titel (${nach('AniList')} nach AniList-Genre, ${nach('aniSearch')} nur nach aniSearch)`)",
+        "ersetze": "log()",
+        "zeile": 29
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/02-titel.ts:29 Parameter am Aufrufort entfernt nach (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/02-titel.ts",
+        "suche": "nach('AniList')",
+        "ersetze": "nach()",
+        "zeile": 29
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/02-titel.ts:29 Parameter am Aufrufort entfernt nach (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/02-titel.ts",
+        "suche": "nach('aniSearch')",
+        "ersetze": "nach()",
+        "zeile": 29
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/02-titel.ts:30 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/02-titel.ts",
+        "suche": "return new Set(gruende.keys())",
+        "ersetze": "{ if (false) return new Set(gruende.keys()) }",
+        "zeile": 30
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/02-titel.ts:30 Parameter am Aufrufort entfernt Set (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/02-titel.ts",
+        "suche": "new Set(gruende.keys())",
+        "ersetze": "new Set()",
+        "zeile": 30
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/02-titel.ts:53 Parameter am Aufrufort entfernt sammleHentai (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/02-titel.ts",
+        "suche": "sammleHentai([...Object.values(byMal), ...Object.values(byAniId)])",
+        "ersetze": "sammleHentai()",
+        "zeile": 53
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/02-titel.ts:53 Parameter am Aufrufort entfernt Object.values (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/02-titel.ts",
+        "suche": "Object.values(byMal)",
+        "ersetze": "Object.values()",
+        "zeile": 53
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/02-titel.ts:53 Parameter am Aufrufort entfernt Object.values (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/02-titel.ts",
+        "suche": "Object.values(byAniId)",
+        "ersetze": "Object.values()",
+        "zeile": 53
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/02-titel.ts:55 Parameter am Aufrufort entfernt malAlsZeile (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/02-titel.ts",
+        "suche": "malAlsZeile(anisearchEintraege())",
+        "ersetze": "malAlsZeile()",
+        "zeile": 55
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/02-titel.ts:57 Parameter am Aufrufort entfernt Set (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/02-titel.ts",
+        "suche": "new Set(Object.values(byMal).flatMap((m) => (m?.isAdult && m.idMal && zeilen.has(m.idMal) && !byAniId[m.id] ? [m.id] : [])))",
+        "ersetze": "new Set()",
+        "zeile": 57
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/02-titel.ts:57 Parameter am Aufrufort entfernt Object.values(byMal).flatMap (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/02-titel.ts",
+        "suche": "Object.values(byMal).flatMap((m) => (m?.isAdult && m.idMal && zeilen.has(m.idMal) && !byAniId[m.id] ? [m.id] : []))",
+        "ersetze": "Object.values(byMal).flatMap()",
+        "zeile": 57
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/02-titel.ts:57 Parameter am Aufrufort entfernt Object.values (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/02-titel.ts",
+        "suche": "Object.values(byMal)",
+        "ersetze": "Object.values()",
+        "zeile": 57
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/02-titel.ts:57 ?: Zweige vertauscht",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/02-titel.ts",
+        "suche": "m?.isAdult && m.idMal && zeilen.has(m.idMal) && !byAniId[m.id] ? [m.id] : []",
+        "ersetze": "m?.isAdult && m.idMal && zeilen.has(m.idMal) && !byAniId[m.id] ? [] : [m.id]",
+        "zeile": 57
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/02-titel.ts:57 && → ||",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/02-titel.ts",
+        "suche": "m?.isAdult && m.idMal && zeilen.has(m.idMal) && !byAniId[m.id]",
+        "ersetze": "m?.isAdult && m.idMal && zeilen.has(m.idMal) || !byAniId[m.id]",
+        "zeile": 57
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/02-titel.ts:57 && → ||",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/02-titel.ts",
+        "suche": "m?.isAdult && m.idMal && zeilen.has(m.idMal)",
+        "ersetze": "m?.isAdult && m.idMal || zeilen.has(m.idMal)",
+        "zeile": 57
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/02-titel.ts:57 && → ||",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/02-titel.ts",
+        "suche": "m?.isAdult && m.idMal",
+        "ersetze": "m?.isAdult || m.idMal",
+        "zeile": 57
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/02-titel.ts:57 Parameter am Aufrufort entfernt zeilen.has (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/02-titel.ts",
+        "suche": "zeilen.has(m.idMal)",
+        "ersetze": "zeilen.has()",
+        "zeile": 57
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/02-titel.ts:60 || → &&",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/02-titel.ts",
+        "suche": "!media?.id || hentai.has(media.id) || alsZeile.has(media.id)",
+        "ersetze": "!media?.id || hentai.has(media.id) && alsZeile.has(media.id)",
+        "zeile": 60
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/02-titel.ts:60 || → &&",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/02-titel.ts",
+        "suche": "!media?.id || hentai.has(media.id)",
+        "ersetze": "!media?.id && hentai.has(media.id)",
+        "zeile": 60
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/02-titel.ts:60 Parameter am Aufrufort entfernt hentai.has (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/02-titel.ts",
+        "suche": "hentai.has(media.id)",
+        "ersetze": "hentai.has()",
+        "zeile": 60
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/02-titel.ts:60 Parameter am Aufrufort entfernt alsZeile.has (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/02-titel.ts",
+        "suche": "alsZeile.has(media.id)",
+        "ersetze": "alsZeile.has()",
+        "zeile": 60
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/02-titel.ts:71 || → &&",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/02-titel.ts",
+        "suche": "!media?.id || titles.has(media.id) || hentai.has(media.id)",
+        "ersetze": "!media?.id || titles.has(media.id) && hentai.has(media.id)",
+        "zeile": 71
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/02-titel.ts:71 || → &&",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/02-titel.ts",
+        "suche": "!media?.id || titles.has(media.id)",
+        "ersetze": "!media?.id && titles.has(media.id)",
+        "zeile": 71
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/02-titel.ts:71 Parameter am Aufrufort entfernt titles.has (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/02-titel.ts",
+        "suche": "titles.has(media.id)",
+        "ersetze": "titles.has()",
+        "zeile": 71
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/02-titel.ts:71 Parameter am Aufrufort entfernt hentai.has (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/02-titel.ts",
+        "suche": "hentai.has(media.id)",
+        "ersetze": "hentai.has()",
+        "zeile": 71
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/02-titel.ts:79 Aufruf entfernt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/02-titel.ts",
+        "suche": "bereiteAb18Vor([...Object.values(byMal), ...Object.values(byAniId)].filter((m) => !hentai.has(m?.id ?? 0) && !alsZeile.has(m?.id ?? 0)))",
+        "ersetze": "void 0",
+        "zeile": 79
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/02-titel.ts:79 Parameter am Aufrufort entfernt bereiteAb18Vor (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/02-titel.ts",
+        "suche": "bereiteAb18Vor([...Object.values(byMal), ...Object.values(byAniId)].filter((m) => !hentai.has(m?.id ?? 0) && !alsZeile.has(m?.id ?? 0)))",
+        "ersetze": "bereiteAb18Vor()",
+        "zeile": 79
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/02-titel.ts:79 Parameter am Aufrufort entfernt [...Object.values(byMal), ...Object.values(byAniId)].filter (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/02-titel.ts",
+        "suche": "[...Object.values(byMal), ...Object.values(byAniId)].filter((m) => !hentai.has(m?.id ?? 0) && !alsZeile.has(m?.id ?? 0))",
+        "ersetze": "[...Object.values(byMal), ...Object.values(byAniId)].filter()",
+        "zeile": 79
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/02-titel.ts:79 Parameter am Aufrufort entfernt Object.values (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/02-titel.ts",
+        "suche": "Object.values(byMal)",
+        "ersetze": "Object.values()",
+        "zeile": 79
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/02-titel.ts:79 Parameter am Aufrufort entfernt Object.values (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/02-titel.ts",
+        "suche": "Object.values(byAniId)",
+        "ersetze": "Object.values()",
+        "zeile": 79
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/02-titel.ts:79 && → ||",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/02-titel.ts",
+        "suche": "!hentai.has(m?.id ?? 0) && !alsZeile.has(m?.id ?? 0)",
+        "ersetze": "!hentai.has(m?.id ?? 0) || !alsZeile.has(m?.id ?? 0)",
+        "zeile": 79
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/02-titel.ts:79 Parameter am Aufrufort entfernt hentai.has (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/02-titel.ts",
+        "suche": "hentai.has(m?.id ?? 0)",
+        "ersetze": "hentai.has()",
+        "zeile": 79
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/02-titel.ts:79 Zahl 0 → 1",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/02-titel.ts",
+        "suche": "0",
+        "ersetze": "1",
+        "zeile": 79,
+        "nr": 1
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ],
+    "gleichwertig": "Der Ersatzwert greift nur bei einem fehlenden Medium (undefined). Ob der Filter es durchlässt, ist gleich: bereiteAb18Vor verwirft jedes Medium ohne id (bau/ab18.ts, flatMap mit m?.id)."
+  },
+  {
+    "name": "pipeline/bau/02-titel.ts:79 Parameter am Aufrufort entfernt alsZeile.has (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/02-titel.ts",
+        "suche": "alsZeile.has(m?.id ?? 0)",
+        "ersetze": "alsZeile.has()",
+        "zeile": 79
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/02-titel.ts:79 Zahl 0 → 1",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/02-titel.ts",
+        "suche": "0",
+        "ersetze": "1",
+        "zeile": 79,
+        "nr": 2
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ],
+    "gleichwertig": "Der Ersatzwert greift nur bei einem fehlenden Medium (undefined). Ob der Filter es durchlässt, ist gleich: bereiteAb18Vor verwirft jedes Medium ohne id (bau/ab18.ts, flatMap mit m?.id)."
+  },
+  {
+    "name": "pipeline/bau/ab18.ts:17 Parameter am Aufrufort entfernt Object.entries (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/ab18.ts",
+        "suche": "Object.entries(eintraege)",
+        "ersetze": "Object.entries()",
+        "zeile": 17
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/ab18.ts:17 Aufruf entfernt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/ab18.ts",
+        "suche": "seiten.set(e.mal, [...(seiten.get(e.mal) ?? []), Number(asId)])",
+        "ersetze": "void 0",
+        "zeile": 17
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/ab18.ts:17 Argumente getauscht seiten.set",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/ab18.ts",
+        "suche": "seiten.set(e.mal, [...(seiten.get(e.mal) ?? []), Number(asId)])",
+        "ersetze": "seiten.set([...(seiten.get(e.mal) ?? []), Number(asId)], e.mal)",
+        "zeile": 17
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/ab18.ts:17 Parameter am Aufrufort entfernt seiten.set (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/ab18.ts",
+        "suche": "seiten.set(e.mal, [...(seiten.get(e.mal) ?? []), Number(asId)])",
+        "ersetze": "seiten.set([...(seiten.get(e.mal) ?? []), Number(asId)])",
+        "zeile": 17
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/ab18.ts:17 Parameter am Aufrufort entfernt seiten.set (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/ab18.ts",
+        "suche": "seiten.set(e.mal, [...(seiten.get(e.mal) ?? []), Number(asId)])",
+        "ersetze": "seiten.set(e.mal)",
+        "zeile": 17
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/ab18.ts:17 Parameter am Aufrufort entfernt seiten.get (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/ab18.ts",
+        "suche": "seiten.get(e.mal)",
+        "ersetze": "seiten.get()",
+        "zeile": 17
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/ab18.ts:17 Parameter am Aufrufort entfernt Number (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/ab18.ts",
+        "suche": "Number(asId)",
+        "ersetze": "Number()",
+        "zeile": 17
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/ab18.ts:18 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/ab18.ts",
+        "suche": "return medien.flatMap((m) => {\n    const treffer = m.isAdult && m.idMal ? seiten.get(m.idMal) : undefined\n    return treffer?.length === 1 ? [[m.id, treffer[0]!] as [number, number]] : []\n  })",
+        "ersetze": "{ if (false) return medien.flatMap((m) => {\n    const treffer = m.isAdult && m.idMal ? seiten.get(m.idMal) : undefined\n    return treffer?.length === 1 ? [[m.id, treffer[0]!] as [number, number]] : []\n  }) }",
+        "zeile": 18
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/ab18.ts:18 Parameter am Aufrufort entfernt medien.flatMap (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/ab18.ts",
+        "suche": "medien.flatMap((m) => {\n    const treffer = m.isAdult && m.idMal ? seiten.get(m.idMal) : undefined\n    return treffer?.length === 1 ? [[m.id, treffer[0]!] as [number, number]] : []\n  })",
+        "ersetze": "medien.flatMap()",
+        "zeile": 18
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/ab18.ts:19 ?: Zweige vertauscht",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/ab18.ts",
+        "suche": "m.isAdult && m.idMal ? seiten.get(m.idMal) : undefined",
+        "ersetze": "m.isAdult && m.idMal ? undefined : seiten.get(m.idMal)",
+        "zeile": 19
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/ab18.ts:19 && → ||",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/ab18.ts",
+        "suche": "m.isAdult && m.idMal",
+        "ersetze": "m.isAdult || m.idMal",
+        "zeile": 19
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/ab18.ts:19 Parameter am Aufrufort entfernt seiten.get (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/ab18.ts",
+        "suche": "seiten.get(m.idMal)",
+        "ersetze": "seiten.get()",
+        "zeile": 19
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/ab18.ts:20 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/ab18.ts",
+        "suche": "return treffer?.length === 1 ? [[m.id, treffer[0]!] as [number, number]] : []",
+        "ersetze": "{ if (false) return treffer?.length === 1 ? [[m.id, treffer[0]!] as [number, number]] : [] }",
+        "zeile": 20
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/ab18.ts:20 ?: Zweige vertauscht",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/ab18.ts",
+        "suche": "treffer?.length === 1 ? [[m.id, treffer[0]!] as [number, number]] : []",
+        "ersetze": "treffer?.length === 1 ? [] : [[m.id, treffer[0]!] as [number, number]]",
+        "zeile": 20
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/ab18.ts:20 === → !==",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/ab18.ts",
+        "suche": "treffer?.length === 1",
+        "ersetze": "treffer?.length !== 1",
+        "zeile": 20
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/ab18.ts:20 Zahl 1 → 0",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/ab18.ts",
+        "suche": "1",
+        "ersetze": "0",
+        "zeile": 20
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/ab18.ts:20 Zahl 0 → 1",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/ab18.ts",
+        "suche": "0",
+        "ersetze": "1",
+        "zeile": 20
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/ab18.ts:26 Parameter am Aufrufort entfernt Set (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/ab18.ts",
+        "suche": "new Set(medien.flatMap((m) => (m.isAdult && m.idMal ? [m.idMal] : [])))",
+        "ersetze": "new Set()",
+        "zeile": 26
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/ab18.ts:26 Parameter am Aufrufort entfernt medien.flatMap (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/ab18.ts",
+        "suche": "medien.flatMap((m) => (m.isAdult && m.idMal ? [m.idMal] : []))",
+        "ersetze": "medien.flatMap()",
+        "zeile": 26
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/ab18.ts:26 ?: Zweige vertauscht",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/ab18.ts",
+        "suche": "m.isAdult && m.idMal ? [m.idMal] : []",
+        "ersetze": "m.isAdult && m.idMal ? [] : [m.idMal]",
+        "zeile": 26
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/ab18.ts:26 && → ||",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/ab18.ts",
+        "suche": "m.isAdult && m.idMal",
+        "ersetze": "m.isAdult || m.idMal",
+        "zeile": 26
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/ab18.ts:27 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/ab18.ts",
+        "suche": "return [\n    ...medien.filter((m) => m.isAdult).map((m) => m.id),\n    ...katalog.filter((e) => e.ab18).map((e) => e.id),\n    ...Object.entries(eintraege).filter(([, e]) => e.a18 || (e.mal && mal.has(e.mal))).map(([asId]) => ANISEARCH_ID_BASIS + Number(asId)),\n  ]",
+        "ersetze": "{ if (false) return [\n    ...medien.filter((m) => m.isAdult).map((m) => m.id),\n    ...katalog.filter((e) => e.ab18).map((e) => e.id),\n    ...Object.entries(eintraege).filter(([, e]) => e.a18 || (e.mal && mal.has(e.mal))).map(([asId]) => ANISEARCH_ID_BASIS + Number(asId)),\n  ] }",
+        "zeile": 27
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/ab18.ts:28 Parameter am Aufrufort entfernt medien.filter((m) => m.isAdult).map (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/ab18.ts",
+        "suche": "medien.filter((m) => m.isAdult).map((m) => m.id)",
+        "ersetze": "medien.filter((m) => m.isAdult).map()",
+        "zeile": 28
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/ab18.ts:28 Parameter am Aufrufort entfernt medien.filter (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/ab18.ts",
+        "suche": "medien.filter((m) => m.isAdult)",
+        "ersetze": "medien.filter()",
+        "zeile": 28
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/ab18.ts:29 Parameter am Aufrufort entfernt katalog.filter((e) => e.ab18).map (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/ab18.ts",
+        "suche": "katalog.filter((e) => e.ab18).map((e) => e.id)",
+        "ersetze": "katalog.filter((e) => e.ab18).map()",
+        "zeile": 29
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/ab18.ts:29 Parameter am Aufrufort entfernt katalog.filter (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/ab18.ts",
+        "suche": "katalog.filter((e) => e.ab18)",
+        "ersetze": "katalog.filter()",
+        "zeile": 29
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/ab18.ts:30 Parameter am Aufrufort entfernt Object.entries(eintraege).filter(([, e]) => e.a18 || (e.mal && mal.has(e.mal))).map (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/ab18.ts",
+        "suche": "Object.entries(eintraege).filter(([, e]) => e.a18 || (e.mal && mal.has(e.mal))).map(([asId]) => ANISEARCH_ID_BASIS + Number(asId))",
+        "ersetze": "Object.entries(eintraege).filter(([, e]) => e.a18 || (e.mal && mal.has(e.mal))).map()",
+        "zeile": 30
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/ab18.ts:30 Parameter am Aufrufort entfernt Object.entries(eintraege).filter (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/ab18.ts",
+        "suche": "Object.entries(eintraege).filter(([, e]) => e.a18 || (e.mal && mal.has(e.mal)))",
+        "ersetze": "Object.entries(eintraege).filter()",
+        "zeile": 30
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/ab18.ts:30 Parameter am Aufrufort entfernt Object.entries (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/ab18.ts",
+        "suche": "Object.entries(eintraege)",
+        "ersetze": "Object.entries()",
+        "zeile": 30
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/ab18.ts:30 || → &&",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/ab18.ts",
+        "suche": "e.a18 || (e.mal && mal.has(e.mal))",
+        "ersetze": "e.a18 && (e.mal && mal.has(e.mal))",
+        "zeile": 30
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/ab18.ts:30 && → ||",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/ab18.ts",
+        "suche": "e.mal && mal.has(e.mal)",
+        "ersetze": "e.mal || mal.has(e.mal)",
+        "zeile": 30
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/ab18.ts:30 Parameter am Aufrufort entfernt mal.has (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/ab18.ts",
+        "suche": "mal.has(e.mal)",
+        "ersetze": "mal.has()",
+        "zeile": 30
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/ab18.ts:30 Parameter am Aufrufort entfernt Number (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/ab18.ts",
+        "suche": "Number(asId)",
+        "ersetze": "Number()",
+        "zeile": 30
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/ab18.ts:37 Parameter am Aufrufort entfernt Map (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/ab18.ts",
+        "suche": "new Map(medien.flatMap((m) => (m?.id ? [[m.id, m] as const] : [])))",
+        "ersetze": "new Map()",
+        "zeile": 37
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/ab18.ts:37 Parameter am Aufrufort entfernt medien.flatMap (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/ab18.ts",
+        "suche": "medien.flatMap((m) => (m?.id ? [[m.id, m] as const] : []))",
+        "ersetze": "medien.flatMap()",
+        "zeile": 37
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/ab18.ts:37 ?: Zweige vertauscht",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/ab18.ts",
+        "suche": "m?.id ? [[m.id, m] as const] : []",
+        "ersetze": "m?.id ? [] : [[m.id, m] as const]",
+        "zeile": 37
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/ab18.ts:38 Argumente getauscht ab18Paare",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/ab18.ts",
+        "suche": "ab18Paare(echte, alle())",
+        "ersetze": "ab18Paare(alle(), echte)",
+        "zeile": 38
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/ab18.ts:38 Parameter am Aufrufort entfernt ab18Paare (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/ab18.ts",
+        "suche": "ab18Paare(echte, alle())",
+        "ersetze": "ab18Paare(alle())",
+        "zeile": 38
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/ab18.ts:38 Parameter am Aufrufort entfernt ab18Paare (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/ab18.ts",
+        "suche": "ab18Paare(echte, alle())",
+        "ersetze": "ab18Paare(echte)",
+        "zeile": 38
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/ab18.ts:38 Argument → Nachbar ab18Paare (1. durch 2.)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/ab18.ts",
+        "suche": "ab18Paare(echte, alle())",
+        "ersetze": "ab18Paare(alle(), alle())",
+        "zeile": 38
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/ab18.ts:38 Argument → Nachbar ab18Paare (2. durch 1.)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/ab18.ts",
+        "suche": "ab18Paare(echte, alle())",
+        "ersetze": "ab18Paare(echte, echte)",
+        "zeile": 38
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/ab18.ts:39 Aufruf entfernt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/ab18.ts",
+        "suche": "setzeZusatzPaare(paare)",
+        "ersetze": "void 0",
+        "zeile": 39
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/ab18.ts:39 Parameter am Aufrufort entfernt setzeZusatzPaare (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/ab18.ts",
+        "suche": "setzeZusatzPaare(paare)",
+        "ersetze": "setzeZusatzPaare()",
+        "zeile": 39
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/ab18.ts:40 Parameter am Aufrufort entfernt setzeAb18Sperre (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/ab18.ts",
+        "suche": "setzeAb18Sperre(ab18Kennungen(echte, alle(), ladeKatalogEintraege()))",
+        "ersetze": "setzeAb18Sperre()",
+        "zeile": 40
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/ab18.ts:40 Argumente getauscht ab18Kennungen",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/ab18.ts",
+        "suche": "ab18Kennungen(echte, alle(), ladeKatalogEintraege())",
+        "ersetze": "ab18Kennungen(alle(), echte, ladeKatalogEintraege())",
+        "zeile": 40
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/ab18.ts:40 Parameter am Aufrufort entfernt ab18Kennungen (1. von 3)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/ab18.ts",
+        "suche": "ab18Kennungen(echte, alle(), ladeKatalogEintraege())",
+        "ersetze": "ab18Kennungen(alle(), ladeKatalogEintraege())",
+        "zeile": 40
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/ab18.ts:40 Parameter am Aufrufort entfernt ab18Kennungen (2. von 3)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/ab18.ts",
+        "suche": "ab18Kennungen(echte, alle(), ladeKatalogEintraege())",
+        "ersetze": "ab18Kennungen(echte, ladeKatalogEintraege())",
+        "zeile": 40
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/ab18.ts:40 Parameter am Aufrufort entfernt ab18Kennungen (3. von 3)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/ab18.ts",
+        "suche": "ab18Kennungen(echte, alle(), ladeKatalogEintraege())",
+        "ersetze": "ab18Kennungen(echte, alle())",
+        "zeile": 40
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/ab18.ts:40 Argument → Nachbar ab18Kennungen (1. durch 2.)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/ab18.ts",
+        "suche": "ab18Kennungen(echte, alle(), ladeKatalogEintraege())",
+        "ersetze": "ab18Kennungen(alle(), alle(), ladeKatalogEintraege())",
+        "zeile": 40
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/ab18.ts:40 Argument → Nachbar ab18Kennungen (2. durch 1.)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/ab18.ts",
+        "suche": "ab18Kennungen(echte, alle(), ladeKatalogEintraege())",
+        "ersetze": "ab18Kennungen(echte, echte, ladeKatalogEintraege())",
+        "zeile": 40
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/ab18.ts:40 Argument → Nachbar ab18Kennungen (2. durch 3.)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/ab18.ts",
+        "suche": "ab18Kennungen(echte, alle(), ladeKatalogEintraege())",
+        "ersetze": "ab18Kennungen(echte, ladeKatalogEintraege(), ladeKatalogEintraege())",
+        "zeile": 40
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/ab18.ts:40 Argument → Nachbar ab18Kennungen (3. durch 2.)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/ab18.ts",
+        "suche": "ab18Kennungen(echte, alle(), ladeKatalogEintraege())",
+        "ersetze": "ab18Kennungen(echte, alle(), alle())",
+        "zeile": 40
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/ab18.ts:41 Aufruf entfernt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/ab18.ts",
+        "suche": "log(`Ab 18: ${paare.length} AniList-Titel mit ihrer aniSearch-Seite verbunden, ${gesperrt} Kennungen ohne Bild (ungeprüft)`)",
+        "ersetze": "void 0",
+        "zeile": 41
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/ab18.ts:41 Parameter am Aufrufort entfernt log (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/ab18.ts",
+        "suche": "log(`Ab 18: ${paare.length} AniList-Titel mit ihrer aniSearch-Seite verbunden, ${gesperrt} Kennungen ohne Bild (ungeprüft)`)",
+        "ersetze": "log()",
+        "zeile": 41
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/anisearch-titel.ts:79 Objekt-Eigenschaft entfernt ...",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/anisearch-titel.ts",
+        "suche": "...Object.fromEntries(zusatzPaare.map(([anilist, anisearchId]) => [anilist, { anisearchId }]))",
+        "ersetze": "...{}",
+        "zeile": 79
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/anisearch-titel.ts:79 Parameter am Aufrufort entfernt Object.fromEntries (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/anisearch-titel.ts",
+        "suche": "Object.fromEntries(zusatzPaare.map(([anilist, anisearchId]) => [anilist, { anisearchId }]))",
+        "ersetze": "Object.fromEntries()",
+        "zeile": 79
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/anisearch-titel.ts:79 Parameter am Aufrufort entfernt zusatzPaare.map (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/anisearch-titel.ts",
+        "suche": "zusatzPaare.map(([anilist, anisearchId]) => [anilist, { anisearchId }])",
+        "ersetze": "zusatzPaare.map()",
+        "zeile": 79
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/anisearch-titel.ts:79 Objekt-Eigenschaft entfernt anisearchId",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/anisearch-titel.ts",
+        "suche": "anisearchId",
+        "ersetze": "...{}",
+        "zeile": 79,
+        "nr": 2
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/anisearch-titel.ts:148 Parameter am Aufrufort entfernt Object.entries (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/anisearch-titel.ts",
+        "suche": "Object.entries(anisearchHand)",
+        "ersetze": "Object.entries()",
+        "zeile": 148
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/anisearch-titel.ts:155 Parameter am Aufrufort entfernt titles.get (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/anisearch-titel.ts",
+        "suche": "titles.get(anilist)",
+        "ersetze": "titles.get()",
+        "zeile": 155
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/anisearch-titel.ts:156 Parameter am Aufrufort entfernt String (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/anisearch-titel.ts",
+        "suche": "String(anisearchId)",
+        "ersetze": "String()",
+        "zeile": 156
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/anisearch-titel.ts:157 && → ||",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/anisearch-titel.ts",
+        "suche": "t && de && !t.titleDe",
+        "ersetze": "t && de || !t.titleDe",
+        "zeile": 157
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/anisearch-titel.ts:157 && → ||",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/anisearch-titel.ts",
+        "suche": "t && de",
+        "ersetze": "t || de",
+        "zeile": 157
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/cover-regel.ts:17 ?: Zweige vertauscht",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/cover-regel.ts",
+        "suche": "bildGesperrt(titelId) ? undefined : nurEigenesBild(titelId) ? bisher : (coverNachRegel(titelId, bisher, tmdbPlakate(), eigeneCover()) ?? coverVonHand(titelId, plakatVon(), tmdbPlakate()))",
+        "ersetze": "bildGesperrt(titelId) ? nurEigenesBild(titelId) ? bisher : (coverNachRegel(titelId, bisher, tmdbPlakate(), eigeneCover()) ?? coverVonHand(titelId, plakatVon(), tmdbPlakate())) : undefined",
+        "zeile": 17
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-cover-von-hand.ts",
+      "npx tsx pipeline/check-cover-quelle.ts",
+      "npx tsx pipeline/check-cover-luecken-bau.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/cover-regel.ts:17 Parameter am Aufrufort entfernt bildGesperrt (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/cover-regel.ts",
+        "suche": "bildGesperrt(titelId)",
+        "ersetze": "bildGesperrt()",
+        "zeile": 17
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-cover-von-hand.ts",
+      "npx tsx pipeline/check-cover-quelle.ts",
+      "npx tsx pipeline/check-cover-luecken-bau.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/cover-regel.ts:17 ?: Zweige vertauscht",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/cover-regel.ts",
+        "suche": "nurEigenesBild(titelId) ? bisher : (coverNachRegel(titelId, bisher, tmdbPlakate(), eigeneCover()) ?? coverVonHand(titelId, plakatVon(), tmdbPlakate()))",
+        "ersetze": "nurEigenesBild(titelId) ? (coverNachRegel(titelId, bisher, tmdbPlakate(), eigeneCover()) ?? coverVonHand(titelId, plakatVon(), tmdbPlakate())) : bisher",
+        "zeile": 17
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-cover-von-hand.ts",
+      "npx tsx pipeline/check-cover-quelle.ts",
+      "npx tsx pipeline/check-cover-luecken-bau.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/cover-regel.ts:17 Parameter am Aufrufort entfernt nurEigenesBild (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/cover-regel.ts",
+        "suche": "nurEigenesBild(titelId)",
+        "ersetze": "nurEigenesBild()",
+        "zeile": 17
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-cover-von-hand.ts",
+      "npx tsx pipeline/check-cover-quelle.ts",
+      "npx tsx pipeline/check-cover-luecken-bau.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/cover-regel.ts:17 Argumente getauscht coverNachRegel",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/cover-regel.ts",
+        "suche": "coverNachRegel(titelId, bisher, tmdbPlakate(), eigeneCover())",
+        "ersetze": "coverNachRegel(bisher, titelId, tmdbPlakate(), eigeneCover())",
+        "zeile": 17
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-cover-von-hand.ts",
+      "npx tsx pipeline/check-cover-quelle.ts",
+      "npx tsx pipeline/check-cover-luecken-bau.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/cover-regel.ts:17 Parameter am Aufrufort entfernt coverNachRegel (1. von 4)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/cover-regel.ts",
+        "suche": "coverNachRegel(titelId, bisher, tmdbPlakate(), eigeneCover())",
+        "ersetze": "coverNachRegel(bisher, tmdbPlakate(), eigeneCover())",
+        "zeile": 17
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-cover-von-hand.ts",
+      "npx tsx pipeline/check-cover-quelle.ts",
+      "npx tsx pipeline/check-cover-luecken-bau.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/cover-regel.ts:17 Parameter am Aufrufort entfernt coverNachRegel (2. von 4)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/cover-regel.ts",
+        "suche": "coverNachRegel(titelId, bisher, tmdbPlakate(), eigeneCover())",
+        "ersetze": "coverNachRegel(titelId, tmdbPlakate(), eigeneCover())",
+        "zeile": 17
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-cover-von-hand.ts",
+      "npx tsx pipeline/check-cover-quelle.ts",
+      "npx tsx pipeline/check-cover-luecken-bau.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/cover-regel.ts:17 Parameter am Aufrufort entfernt coverNachRegel (3. von 4)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/cover-regel.ts",
+        "suche": "coverNachRegel(titelId, bisher, tmdbPlakate(), eigeneCover())",
+        "ersetze": "coverNachRegel(titelId, bisher, eigeneCover())",
+        "zeile": 17
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-cover-von-hand.ts",
+      "npx tsx pipeline/check-cover-quelle.ts",
+      "npx tsx pipeline/check-cover-luecken-bau.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/cover-regel.ts:17 Parameter am Aufrufort entfernt coverNachRegel (4. von 4)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/cover-regel.ts",
+        "suche": "coverNachRegel(titelId, bisher, tmdbPlakate(), eigeneCover())",
+        "ersetze": "coverNachRegel(titelId, bisher, tmdbPlakate())",
+        "zeile": 17
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-cover-von-hand.ts",
+      "npx tsx pipeline/check-cover-quelle.ts",
+      "npx tsx pipeline/check-cover-luecken-bau.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/cover-regel.ts:17 Argument → Nachbar coverNachRegel (1. durch 2.)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/cover-regel.ts",
+        "suche": "coverNachRegel(titelId, bisher, tmdbPlakate(), eigeneCover())",
+        "ersetze": "coverNachRegel(bisher, bisher, tmdbPlakate(), eigeneCover())",
+        "zeile": 17
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-cover-von-hand.ts",
+      "npx tsx pipeline/check-cover-quelle.ts",
+      "npx tsx pipeline/check-cover-luecken-bau.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/cover-regel.ts:17 Argument → Nachbar coverNachRegel (2. durch 1.)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/cover-regel.ts",
+        "suche": "coverNachRegel(titelId, bisher, tmdbPlakate(), eigeneCover())",
+        "ersetze": "coverNachRegel(titelId, titelId, tmdbPlakate(), eigeneCover())",
+        "zeile": 17
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-cover-von-hand.ts",
+      "npx tsx pipeline/check-cover-quelle.ts",
+      "npx tsx pipeline/check-cover-luecken-bau.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/cover-regel.ts:17 Argument → Nachbar coverNachRegel (2. durch 3.)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/cover-regel.ts",
+        "suche": "coverNachRegel(titelId, bisher, tmdbPlakate(), eigeneCover())",
+        "ersetze": "coverNachRegel(titelId, tmdbPlakate(), tmdbPlakate(), eigeneCover())",
+        "zeile": 17
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-cover-von-hand.ts",
+      "npx tsx pipeline/check-cover-quelle.ts",
+      "npx tsx pipeline/check-cover-luecken-bau.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/cover-regel.ts:17 Argument → Nachbar coverNachRegel (3. durch 2.)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/cover-regel.ts",
+        "suche": "coverNachRegel(titelId, bisher, tmdbPlakate(), eigeneCover())",
+        "ersetze": "coverNachRegel(titelId, bisher, bisher, eigeneCover())",
+        "zeile": 17
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-cover-von-hand.ts",
+      "npx tsx pipeline/check-cover-quelle.ts",
+      "npx tsx pipeline/check-cover-luecken-bau.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/cover-regel.ts:17 Argument → Nachbar coverNachRegel (3. durch 4.)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/cover-regel.ts",
+        "suche": "coverNachRegel(titelId, bisher, tmdbPlakate(), eigeneCover())",
+        "ersetze": "coverNachRegel(titelId, bisher, eigeneCover(), eigeneCover())",
+        "zeile": 17
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-cover-von-hand.ts",
+      "npx tsx pipeline/check-cover-quelle.ts",
+      "npx tsx pipeline/check-cover-luecken-bau.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/cover-regel.ts:17 Argument → Nachbar coverNachRegel (4. durch 3.)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/cover-regel.ts",
+        "suche": "coverNachRegel(titelId, bisher, tmdbPlakate(), eigeneCover())",
+        "ersetze": "coverNachRegel(titelId, bisher, tmdbPlakate(), tmdbPlakate())",
+        "zeile": 17
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-cover-von-hand.ts",
+      "npx tsx pipeline/check-cover-quelle.ts",
+      "npx tsx pipeline/check-cover-luecken-bau.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/cover-regel.ts:17 Argumente getauscht coverVonHand",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/cover-regel.ts",
+        "suche": "coverVonHand(titelId, plakatVon(), tmdbPlakate())",
+        "ersetze": "coverVonHand(plakatVon(), titelId, tmdbPlakate())",
+        "zeile": 17
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-cover-von-hand.ts",
+      "npx tsx pipeline/check-cover-quelle.ts",
+      "npx tsx pipeline/check-cover-luecken-bau.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/cover-regel.ts:17 Parameter am Aufrufort entfernt coverVonHand (1. von 3)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/cover-regel.ts",
+        "suche": "coverVonHand(titelId, plakatVon(), tmdbPlakate())",
+        "ersetze": "coverVonHand(plakatVon(), tmdbPlakate())",
+        "zeile": 17
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-cover-von-hand.ts",
+      "npx tsx pipeline/check-cover-quelle.ts",
+      "npx tsx pipeline/check-cover-luecken-bau.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/cover-regel.ts:17 Parameter am Aufrufort entfernt coverVonHand (2. von 3)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/cover-regel.ts",
+        "suche": "coverVonHand(titelId, plakatVon(), tmdbPlakate())",
+        "ersetze": "coverVonHand(titelId, tmdbPlakate())",
+        "zeile": 17
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-cover-von-hand.ts",
+      "npx tsx pipeline/check-cover-quelle.ts",
+      "npx tsx pipeline/check-cover-luecken-bau.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/cover-regel.ts:17 Parameter am Aufrufort entfernt coverVonHand (3. von 3)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/cover-regel.ts",
+        "suche": "coverVonHand(titelId, plakatVon(), tmdbPlakate())",
+        "ersetze": "coverVonHand(titelId, plakatVon())",
+        "zeile": 17
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-cover-von-hand.ts",
+      "npx tsx pipeline/check-cover-quelle.ts",
+      "npx tsx pipeline/check-cover-luecken-bau.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/cover-regel.ts:17 Argument → Nachbar coverVonHand (1. durch 2.)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/cover-regel.ts",
+        "suche": "coverVonHand(titelId, plakatVon(), tmdbPlakate())",
+        "ersetze": "coverVonHand(plakatVon(), plakatVon(), tmdbPlakate())",
+        "zeile": 17
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-cover-von-hand.ts",
+      "npx tsx pipeline/check-cover-quelle.ts",
+      "npx tsx pipeline/check-cover-luecken-bau.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/cover-regel.ts:17 Argument → Nachbar coverVonHand (2. durch 1.)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/cover-regel.ts",
+        "suche": "coverVonHand(titelId, plakatVon(), tmdbPlakate())",
+        "ersetze": "coverVonHand(titelId, titelId, tmdbPlakate())",
+        "zeile": 17
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-cover-von-hand.ts",
+      "npx tsx pipeline/check-cover-quelle.ts",
+      "npx tsx pipeline/check-cover-luecken-bau.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/cover-regel.ts:17 Argument → Nachbar coverVonHand (2. durch 3.)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/cover-regel.ts",
+        "suche": "coverVonHand(titelId, plakatVon(), tmdbPlakate())",
+        "ersetze": "coverVonHand(titelId, tmdbPlakate(), tmdbPlakate())",
+        "zeile": 17
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-cover-von-hand.ts",
+      "npx tsx pipeline/check-cover-quelle.ts",
+      "npx tsx pipeline/check-cover-luecken-bau.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/cover-regel.ts:17 Argument → Nachbar coverVonHand (3. durch 2.)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/cover-regel.ts",
+        "suche": "coverVonHand(titelId, plakatVon(), tmdbPlakate())",
+        "ersetze": "coverVonHand(titelId, plakatVon(), plakatVon())",
+        "zeile": 17
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-cover-von-hand.ts",
+      "npx tsx pipeline/check-cover-quelle.ts",
+      "npx tsx pipeline/check-cover-luecken-bau.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/produkt-regel.ts:72 Objekt-Eigenschaft entfernt bannerImage",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/produkt-regel.ts",
+        "suche": "bannerImage: bannerGesperrt(t.id) ? undefined : nurEigenesBild(t.id) ? t.bannerImage : bannerNachRegel(t.id, t.bannerImage, t.episodes)",
+        "ersetze": "...{}",
+        "zeile": 72
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-banner-staffel.ts",
+      "npx tsx pipeline/check-banner-serienbild.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/produkt-regel.ts:72 ?: Zweige vertauscht",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/produkt-regel.ts",
+        "suche": "bannerGesperrt(t.id) ? undefined : nurEigenesBild(t.id) ? t.bannerImage : bannerNachRegel(t.id, t.bannerImage, t.episodes)",
+        "ersetze": "bannerGesperrt(t.id) ? nurEigenesBild(t.id) ? t.bannerImage : bannerNachRegel(t.id, t.bannerImage, t.episodes) : undefined",
+        "zeile": 72
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-banner-staffel.ts",
+      "npx tsx pipeline/check-banner-serienbild.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/produkt-regel.ts:72 Parameter am Aufrufort entfernt bannerGesperrt (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/produkt-regel.ts",
+        "suche": "bannerGesperrt(t.id)",
+        "ersetze": "bannerGesperrt()",
+        "zeile": 72
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-banner-staffel.ts",
+      "npx tsx pipeline/check-banner-serienbild.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/produkt-regel.ts:72 ?: Zweige vertauscht",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/produkt-regel.ts",
+        "suche": "nurEigenesBild(t.id) ? t.bannerImage : bannerNachRegel(t.id, t.bannerImage, t.episodes)",
+        "ersetze": "nurEigenesBild(t.id) ? bannerNachRegel(t.id, t.bannerImage, t.episodes) : t.bannerImage",
+        "zeile": 72
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-banner-staffel.ts",
+      "npx tsx pipeline/check-banner-serienbild.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/produkt-regel.ts:72 Parameter am Aufrufort entfernt nurEigenesBild (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/produkt-regel.ts",
+        "suche": "nurEigenesBild(t.id)",
+        "ersetze": "nurEigenesBild()",
+        "zeile": 72
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-banner-staffel.ts",
+      "npx tsx pipeline/check-banner-serienbild.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/produkt-regel.ts:72 Argumente getauscht bannerNachRegel",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/produkt-regel.ts",
+        "suche": "bannerNachRegel(t.id, t.bannerImage, t.episodes)",
+        "ersetze": "bannerNachRegel(t.bannerImage, t.id, t.episodes)",
+        "zeile": 72
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-banner-staffel.ts",
+      "npx tsx pipeline/check-banner-serienbild.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/produkt-regel.ts:72 Parameter am Aufrufort entfernt bannerNachRegel (1. von 3)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/produkt-regel.ts",
+        "suche": "bannerNachRegel(t.id, t.bannerImage, t.episodes)",
+        "ersetze": "bannerNachRegel(t.bannerImage, t.episodes)",
+        "zeile": 72
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-banner-staffel.ts",
+      "npx tsx pipeline/check-banner-serienbild.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/produkt-regel.ts:72 Parameter am Aufrufort entfernt bannerNachRegel (2. von 3)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/produkt-regel.ts",
+        "suche": "bannerNachRegel(t.id, t.bannerImage, t.episodes)",
+        "ersetze": "bannerNachRegel(t.id, t.episodes)",
+        "zeile": 72
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-banner-staffel.ts",
+      "npx tsx pipeline/check-banner-serienbild.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/produkt-regel.ts:72 Parameter am Aufrufort entfernt bannerNachRegel (3. von 3)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/produkt-regel.ts",
+        "suche": "bannerNachRegel(t.id, t.bannerImage, t.episodes)",
+        "ersetze": "bannerNachRegel(t.id, t.bannerImage)",
+        "zeile": 72
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-banner-staffel.ts",
+      "npx tsx pipeline/check-banner-serienbild.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/produkt-regel.ts:72 Argument → Nachbar bannerNachRegel (1. durch 2.)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/produkt-regel.ts",
+        "suche": "bannerNachRegel(t.id, t.bannerImage, t.episodes)",
+        "ersetze": "bannerNachRegel(t.bannerImage, t.bannerImage, t.episodes)",
+        "zeile": 72
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-banner-staffel.ts",
+      "npx tsx pipeline/check-banner-serienbild.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/produkt-regel.ts:72 Argument → Nachbar bannerNachRegel (2. durch 1.)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/produkt-regel.ts",
+        "suche": "bannerNachRegel(t.id, t.bannerImage, t.episodes)",
+        "ersetze": "bannerNachRegel(t.id, t.id, t.episodes)",
+        "zeile": 72
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-banner-staffel.ts",
+      "npx tsx pipeline/check-banner-serienbild.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/produkt-regel.ts:72 Argument → Nachbar bannerNachRegel (2. durch 3.)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/produkt-regel.ts",
+        "suche": "bannerNachRegel(t.id, t.bannerImage, t.episodes)",
+        "ersetze": "bannerNachRegel(t.id, t.episodes, t.episodes)",
+        "zeile": 72
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-banner-staffel.ts",
+      "npx tsx pipeline/check-banner-serienbild.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/produkt-regel.ts:72 Argument → Nachbar bannerNachRegel (3. durch 2.)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/produkt-regel.ts",
+        "suche": "bannerNachRegel(t.id, t.bannerImage, t.episodes)",
+        "ersetze": "bannerNachRegel(t.id, t.bannerImage, t.bannerImage)",
+        "zeile": 72
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-banner-staffel.ts",
+      "npx tsx pipeline/check-banner-serienbild.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:83 || → &&",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "r.cover?.nsfw === 18 || (r.genres?.tags ?? []).includes('Keine Jugendfreigabe')",
+        "ersetze": "r.cover?.nsfw === 18 && (r.genres?.tags ?? []).includes('Keine Jugendfreigabe')",
+        "zeile": 83
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:83 === → !==",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "r.cover?.nsfw === 18",
+        "ersetze": "r.cover?.nsfw !== 18",
+        "zeile": 83
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:83 Zahl 18 → 0",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "18",
+        "ersetze": "0",
+        "zeile": 83,
+        "nr": 2
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:83 Parameter am Aufrufort entfernt (r.genres?.tags ?? []).includes (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "(r.genres?.tags ?? []).includes('Keine Jugendfreigabe')",
+        "ersetze": "(r.genres?.tags ?? []).includes()",
+        "zeile": 83
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:87 Parameter am Aufrufort entfernt istHentaiAniSearch (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "istHentaiAniSearch(r)",
+        "ersetze": "istHentaiAniSearch()",
+        "zeile": 87
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:89 && → ||",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "mal && anilistHentai.has(mal)",
+        "ersetze": "mal || anilistHentai.has(mal)",
+        "zeile": 89
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:89 Parameter am Aufrufort entfernt anilistHentai.has (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "anilistHentai.has(mal)",
+        "ersetze": "anilistHentai.has()",
+        "zeile": 89
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:90 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "return istUnnoetig(r) ? 'unnoetig' : undefined",
+        "ersetze": "{ if (false) return istUnnoetig(r) ? 'unnoetig' : undefined }",
+        "zeile": 90
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:90 ?: Zweige vertauscht",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "istUnnoetig(r) ? 'unnoetig' : undefined",
+        "ersetze": "istUnnoetig(r) ? undefined : 'unnoetig'",
+        "zeile": 90
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:90 Parameter am Aufrufort entfernt istUnnoetig (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "istUnnoetig(r)",
+        "ersetze": "istUnnoetig()",
+        "zeile": 90
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:97 Parameter-Vorgabe → 0 holeMedien",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "holeMedien = mediaByMalIds",
+        "ersetze": "holeMedien = 0",
+        "zeile": 97
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-ab18-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:98 Parameter am Aufrufort entfernt rohe.flatMap (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "rohe.flatMap((r) => (r.external_ids?.myanimelist && !istHentaiAniSearch(r) && !istUnnoetig(r) ? [r.external_ids.myanimelist] : []))",
+        "ersetze": "rohe.flatMap()",
+        "zeile": 98
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:98 ?: Zweige vertauscht",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "r.external_ids?.myanimelist && !istHentaiAniSearch(r) && !istUnnoetig(r) ? [r.external_ids.myanimelist] : []",
+        "ersetze": "r.external_ids?.myanimelist && !istHentaiAniSearch(r) && !istUnnoetig(r) ? [] : [r.external_ids.myanimelist]",
+        "zeile": 98
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:98 && → ||",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "r.external_ids?.myanimelist && !istHentaiAniSearch(r) && !istUnnoetig(r)",
+        "ersetze": "r.external_ids?.myanimelist && !istHentaiAniSearch(r) || !istUnnoetig(r)",
+        "zeile": 98
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:98 && → ||",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "r.external_ids?.myanimelist && !istHentaiAniSearch(r)",
+        "ersetze": "r.external_ids?.myanimelist || !istHentaiAniSearch(r)",
+        "zeile": 98
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:98 Parameter am Aufrufort entfernt istHentaiAniSearch (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "istHentaiAniSearch(r)",
+        "ersetze": "istHentaiAniSearch()",
+        "zeile": 98
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:98 Parameter am Aufrufort entfernt istUnnoetig (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "istUnnoetig(r)",
+        "ersetze": "istUnnoetig()",
+        "zeile": 98
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:100 ?: Zweige vertauscht",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "mals.length ? await holeMedien(mals, undefined, true) : []",
+        "ersetze": "mals.length ? [] : await holeMedien(mals, undefined, true)",
+        "zeile": 100
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:100 Argumente getauscht holeMedien",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "holeMedien(mals, undefined, true)",
+        "ersetze": "holeMedien(undefined, mals, true)",
+        "zeile": 100
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:100 Parameter am Aufrufort entfernt holeMedien (1. von 3)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "holeMedien(mals, undefined, true)",
+        "ersetze": "holeMedien(undefined, true)",
+        "zeile": 100
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:100 Parameter am Aufrufort entfernt holeMedien (2. von 3)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "holeMedien(mals, undefined, true)",
+        "ersetze": "holeMedien(mals, true)",
+        "zeile": 100
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:100 Parameter am Aufrufort entfernt holeMedien (3. von 3)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "holeMedien(mals, undefined, true)",
+        "ersetze": "holeMedien(mals, undefined)",
+        "zeile": 100
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:100 Argument → Nachbar holeMedien (1. durch 2.)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "holeMedien(mals, undefined, true)",
+        "ersetze": "holeMedien(undefined, undefined, true)",
+        "zeile": 100
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:100 Argument → Nachbar holeMedien (2. durch 1.)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "holeMedien(mals, undefined, true)",
+        "ersetze": "holeMedien(mals, mals, true)",
+        "zeile": 100
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:101 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "return { hentai: new Set(medien.filter(([, m]) => istHentaiAniList(m)).map(([mal]) => mal)), ab18: new Set(medien.filter(([, m]) => m.isAdult).map(([mal]) => mal)) }",
+        "ersetze": "{ if (false) return { hentai: new Set(medien.filter(([, m]) => istHentaiAniList(m)).map(([mal]) => mal)), ab18: new Set(medien.filter(([, m]) => m.isAdult).map(([mal]) => mal)) } }",
+        "zeile": 101
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:101 Objekt-Eigenschaft entfernt hentai",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "hentai: new Set(medien.filter(([, m]) => istHentaiAniList(m)).map(([mal]) => mal))",
+        "ersetze": "...{}",
+        "zeile": 101
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:101 Parameter am Aufrufort entfernt Set (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "new Set(medien.filter(([, m]) => istHentaiAniList(m)).map(([mal]) => mal))",
+        "ersetze": "new Set()",
+        "zeile": 101
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:101 Parameter am Aufrufort entfernt medien.filter(([, m]) => istHentaiAniList(m)).map (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "medien.filter(([, m]) => istHentaiAniList(m)).map(([mal]) => mal)",
+        "ersetze": "medien.filter(([, m]) => istHentaiAniList(m)).map()",
+        "zeile": 101
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:101 Parameter am Aufrufort entfernt medien.filter (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "medien.filter(([, m]) => istHentaiAniList(m))",
+        "ersetze": "medien.filter()",
+        "zeile": 101
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:101 Parameter am Aufrufort entfernt istHentaiAniList (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "istHentaiAniList(m)",
+        "ersetze": "istHentaiAniList()",
+        "zeile": 101
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:101 Objekt-Eigenschaft entfernt ab18",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "ab18: new Set(medien.filter(([, m]) => m.isAdult).map(([mal]) => mal))",
+        "ersetze": "...{}",
+        "zeile": 101
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:101 Parameter am Aufrufort entfernt Set (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "new Set(medien.filter(([, m]) => m.isAdult).map(([mal]) => mal))",
+        "ersetze": "new Set()",
+        "zeile": 101
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:101 Parameter am Aufrufort entfernt medien.filter(([, m]) => m.isAdult).map (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "medien.filter(([, m]) => m.isAdult).map(([mal]) => mal)",
+        "ersetze": "medien.filter(([, m]) => m.isAdult).map()",
+        "zeile": 101
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:101 Parameter am Aufrufort entfernt medien.filter (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "medien.filter(([, m]) => m.isAdult)",
+        "ersetze": "medien.filter()",
+        "zeile": 101
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:103 Aufruf entfernt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "warn(`AniList-Gegenprüfung auf Hentai nicht möglich (${(err as Error).message}); Einträge mit MAL-Kennung warten auf den nächsten Lauf`)",
+        "ersetze": "void 0",
+        "zeile": 103
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:103 Parameter am Aufrufort entfernt warn (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "warn(`AniList-Gegenprüfung auf Hentai nicht möglich (${(err as Error).message}); Einträge mit MAL-Kennung warten auf den nächsten Lauf`)",
+        "ersetze": "warn()",
+        "zeile": 103
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:104 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "return undefined",
+        "ersetze": "{ if (false) return undefined }",
+        "zeile": 104
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-ab18-lauf.ts"
+    ],
+    "gleichwertig": "return undefined ist die letzte Anweisung der async-Funktion anilistUrteilZu: Ohne sie endet der catch-Zweig ebenfalls mit undefined."
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:113 Zahl 0 → 1",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "0",
+        "ersetze": "1",
+        "zeile": 113
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:115 Parameter am Aufrufort entfernt String (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "String(r.id)",
+        "ersetze": "String()",
+        "zeile": 115
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:117 ?: Zweige vertauscht",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "alt ? undefined : auslassGrund(r, anilist?.hentai ?? new Set())",
+        "ersetze": "alt ? auslassGrund(r, anilist?.hentai ?? new Set()) : undefined",
+        "zeile": 117
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:117 Argumente getauscht auslassGrund",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "auslassGrund(r, anilist?.hentai ?? new Set())",
+        "ersetze": "auslassGrund(anilist?.hentai ?? new Set(), r)",
+        "zeile": 117
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:117 Parameter am Aufrufort entfernt auslassGrund (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "auslassGrund(r, anilist?.hentai ?? new Set())",
+        "ersetze": "auslassGrund(anilist?.hentai ?? new Set())",
+        "zeile": 117
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:117 Parameter am Aufrufort entfernt auslassGrund (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "auslassGrund(r, anilist?.hentai ?? new Set())",
+        "ersetze": "auslassGrund(r)",
+        "zeile": 117
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:117 Argument → Nachbar auslassGrund (1. durch 2.)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "auslassGrund(r, anilist?.hentai ?? new Set())",
+        "ersetze": "auslassGrund(anilist?.hentai ?? new Set(), anilist?.hentai ?? new Set())",
+        "zeile": 117
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:117 Argument → Nachbar auslassGrund (2. durch 1.)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "auslassGrund(r, anilist?.hentai ?? new Set())",
+        "ersetze": "auslassGrund(r, r)",
+        "zeile": 117
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:118 && → ||",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "!alt && !grund && !anilist && mal",
+        "ersetze": "!alt && !grund && !anilist || mal",
+        "zeile": 118
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:118 && → ||",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "!alt && !grund && !anilist",
+        "ersetze": "!alt && !grund || !anilist",
+        "zeile": 118
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:118 && → ||",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "!alt && !grund",
+        "ersetze": "!alt || !grund",
+        "zeile": 118
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:119 Aufruf entfernt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "Object.assign(alt, { syn: synonyme(r), ...(beziehungen(r) ? { rel: beziehungen(r) } : {}) })",
+        "ersetze": "void 0",
+        "zeile": 119
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:119 Argumente getauscht Object.assign",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "Object.assign(alt, { syn: synonyme(r), ...(beziehungen(r) ? { rel: beziehungen(r) } : {}) })",
+        "ersetze": "Object.assign({ syn: synonyme(r), ...(beziehungen(r) ? { rel: beziehungen(r) } : {}) }, alt)",
+        "zeile": 119
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:119 Parameter am Aufrufort entfernt Object.assign (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "Object.assign(alt, { syn: synonyme(r), ...(beziehungen(r) ? { rel: beziehungen(r) } : {}) })",
+        "ersetze": "Object.assign({ syn: synonyme(r), ...(beziehungen(r) ? { rel: beziehungen(r) } : {}) })",
+        "zeile": 119
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:119 Parameter am Aufrufort entfernt Object.assign (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "Object.assign(alt, { syn: synonyme(r), ...(beziehungen(r) ? { rel: beziehungen(r) } : {}) })",
+        "ersetze": "Object.assign(alt)",
+        "zeile": 119
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:119 Objekt-Eigenschaft entfernt syn",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "syn: synonyme(r)",
+        "ersetze": "...{}",
+        "zeile": 119
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:119 Parameter am Aufrufort entfernt synonyme (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "synonyme(r)",
+        "ersetze": "synonyme()",
+        "zeile": 119
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:119 Objekt-Eigenschaft entfernt ...",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "...(beziehungen(r) ? { rel: beziehungen(r) } : {})",
+        "ersetze": "...{}",
+        "zeile": 119
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:119 ?: Zweige vertauscht",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "beziehungen(r) ? { rel: beziehungen(r) } : {}",
+        "ersetze": "beziehungen(r) ? {} : { rel: beziehungen(r) }",
+        "zeile": 119
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:119 Parameter am Aufrufort entfernt beziehungen (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "beziehungen(r)",
+        "ersetze": "beziehungen()",
+        "zeile": 119,
+        "nr": 1
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:119 Objekt-Eigenschaft entfernt rel",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "rel: beziehungen(r)",
+        "ersetze": "...{}",
+        "zeile": 119
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:119 Parameter am Aufrufort entfernt beziehungen (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "beziehungen(r)",
+        "ersetze": "beziehungen()",
+        "zeile": 119,
+        "nr": 2
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:120 Parameter am Aufrufort entfernt String (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "String(r.id)",
+        "ersetze": "String()",
+        "zeile": 120
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:120 Objekt-Eigenschaft entfernt g",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "g: grund",
+        "ersetze": "...{}",
+        "zeile": 120
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:120 Objekt-Eigenschaft entfernt ...",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "...(mal ? { mal } : {})",
+        "ersetze": "...{}",
+        "zeile": 120
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:120 ?: Zweige vertauscht",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "mal ? { mal } : {}",
+        "ersetze": "mal ? {} : { mal }",
+        "zeile": 120
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:120 Objekt-Eigenschaft entfernt mal",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "mal",
+        "ersetze": "...{}",
+        "zeile": 120,
+        "nr": 2
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:121 Parameter am Aufrufort entfernt String (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "String(r.id)",
+        "ersetze": "String()",
+        "zeile": 121
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:121 Objekt-Eigenschaft entfernt ...",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "...kompakt(r)",
+        "ersetze": "...{}",
+        "zeile": 121
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:121 Parameter am Aufrufort entfernt kompakt (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "kompakt(r)",
+        "ersetze": "kompakt()",
+        "zeile": 121
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:121 Objekt-Eigenschaft entfernt ...",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "...(mal && anilist?.ab18.has(mal) ? { a18: 1 } : {})",
+        "ersetze": "...{}",
+        "zeile": 121
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:121 ?: Zweige vertauscht",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "mal && anilist?.ab18.has(mal) ? { a18: 1 } : {}",
+        "ersetze": "mal && anilist?.ab18.has(mal) ? {} : { a18: 1 }",
+        "zeile": 121
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:121 && → ||",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "mal && anilist?.ab18.has(mal)",
+        "ersetze": "mal || anilist?.ab18.has(mal)",
+        "zeile": 121
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:121 Parameter am Aufrufort entfernt anilist?.ab18.has (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "anilist?.ab18.has(mal)",
+        "ersetze": "anilist?.ab18.has()",
+        "zeile": 121
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:121 Objekt-Eigenschaft entfernt a18",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "a18: 1",
+        "ersetze": "...{}",
+        "zeile": 121
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:121 Zahl 1 → 0",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "1",
+        "ersetze": "0",
+        "zeile": 121,
+        "nr": 3
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:124 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "return neu",
+        "ersetze": "{ if (false) return neu }",
+        "zeile": 124
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:130 Parameter am Aufrufort entfernt Object.values (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "Object.values(ausgelassen)",
+        "ersetze": "Object.values()",
+        "zeile": 130
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:130 Aufruf entfernt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "zahl.set(e.g, (zahl.get(e.g) ?? 0) + 1)",
+        "ersetze": "void 0",
+        "zeile": 130
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:130 Argumente getauscht zahl.set",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "zahl.set(e.g, (zahl.get(e.g) ?? 0) + 1)",
+        "ersetze": "zahl.set((zahl.get(e.g) ?? 0) + 1, e.g)",
+        "zeile": 130
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:130 Parameter am Aufrufort entfernt zahl.set (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "zahl.set(e.g, (zahl.get(e.g) ?? 0) + 1)",
+        "ersetze": "zahl.set((zahl.get(e.g) ?? 0) + 1)",
+        "zeile": 130
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:130 Parameter am Aufrufort entfernt zahl.set (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "zahl.set(e.g, (zahl.get(e.g) ?? 0) + 1)",
+        "ersetze": "zahl.set(e.g)",
+        "zeile": 130
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:130 Argument → Nachbar zahl.set (1. durch 2.)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "zahl.set(e.g, (zahl.get(e.g) ?? 0) + 1)",
+        "ersetze": "zahl.set((zahl.get(e.g) ?? 0) + 1, (zahl.get(e.g) ?? 0) + 1)",
+        "zeile": 130
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:130 Argument → Nachbar zahl.set (2. durch 1.)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "zahl.set(e.g, (zahl.get(e.g) ?? 0) + 1)",
+        "ersetze": "zahl.set(e.g, e.g)",
+        "zeile": 130
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:130 Parameter am Aufrufort entfernt zahl.get (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "zahl.get(e.g)",
+        "ersetze": "zahl.get()",
+        "zeile": 130
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:130 Zahl 0 → 1",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "0",
+        "ersetze": "1",
+        "zeile": 130
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:130 Zahl 1 → 0",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "1",
+        "ersetze": "0",
+        "zeile": 130
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:131 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "return [...zahl].sort((a, b) => b[1] - a[1]).map(([g, n]) => `${n} ${g}`).join(', ')",
+        "ersetze": "{ if (false) return [...zahl].sort((a, b) => b[1] - a[1]).map(([g, n]) => `${n} ${g}`).join(', ') }",
+        "zeile": 131
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:131 Parameter am Aufrufort entfernt [...zahl].sort((a, b) => b[1] - a[1]).map(([g, n]) => `${n} ${g}`).join (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "[...zahl].sort((a, b) => b[1] - a[1]).map(([g, n]) => `${n} ${g}`).join(', ')",
+        "ersetze": "[...zahl].sort((a, b) => b[1] - a[1]).map(([g, n]) => `${n} ${g}`).join()",
+        "zeile": 131
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:131 Parameter am Aufrufort entfernt [...zahl].sort((a, b) => b[1] - a[1]).map (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "[...zahl].sort((a, b) => b[1] - a[1]).map(([g, n]) => `${n} ${g}`)",
+        "ersetze": "[...zahl].sort((a, b) => b[1] - a[1]).map()",
+        "zeile": 131
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:131 Parameter am Aufrufort entfernt [...zahl].sort (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "[...zahl].sort((a, b) => b[1] - a[1])",
+        "ersetze": "[...zahl].sort()",
+        "zeile": 131
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:131 Zahl 1 → 0",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "1",
+        "ersetze": "0",
+        "zeile": 131,
+        "nr": 1
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:131 Zahl 1 → 0",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "1",
+        "ersetze": "0",
+        "zeile": 131,
+        "nr": 2
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:152 Objekt-Eigenschaft entfernt ...",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "...(istAb18AniSearch(r) ? { a18: 1 } : {})",
+        "ersetze": "...{}",
+        "zeile": 152
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:152 ?: Zweige vertauscht",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "istAb18AniSearch(r) ? { a18: 1 } : {}",
+        "ersetze": "istAb18AniSearch(r) ? {} : { a18: 1 }",
+        "zeile": 152
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:152 Parameter am Aufrufort entfernt istAb18AniSearch (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "istAb18AniSearch(r)",
+        "ersetze": "istAb18AniSearch()",
+        "zeile": 152
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:152 Objekt-Eigenschaft entfernt a18",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "a18: 1",
+        "ersetze": "...{}",
+        "zeile": 152
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/fetch-anisearch-eintraege.ts:152 Zahl 1 → 0",
+    "aenderungen": [
+      {
+        "datei": "pipeline/fetch-anisearch-eintraege.ts",
+        "suche": "1",
+        "ersetze": "0",
+        "zeile": 152,
+        "nr": 3
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/ab18-bild.ts:17 Parameter-Vorgabe → 0 wurzel",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/ab18-bild.ts",
+        "suche": "wurzel: string = ROOT",
+        "ersetze": "wurzel: string = 0",
+        "zeile": 17
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/ab18-bild.ts:18 Argumente getauscht resolve",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/ab18-bild.ts",
+        "suche": "resolve(wurzel, GEPRUEFT)",
+        "ersetze": "resolve(GEPRUEFT, wurzel)",
+        "zeile": 18
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/ab18-bild.ts:18 Parameter am Aufrufort entfernt resolve (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/ab18-bild.ts",
+        "suche": "resolve(wurzel, GEPRUEFT)",
+        "ersetze": "resolve(GEPRUEFT)",
+        "zeile": 18
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/ab18-bild.ts:18 Parameter am Aufrufort entfernt resolve (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/ab18-bild.ts",
+        "suche": "resolve(wurzel, GEPRUEFT)",
+        "ersetze": "resolve(wurzel)",
+        "zeile": 18
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/ab18-bild.ts:18 Argument → Nachbar resolve (1. durch 2.)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/ab18-bild.ts",
+        "suche": "resolve(wurzel, GEPRUEFT)",
+        "ersetze": "resolve(GEPRUEFT, GEPRUEFT)",
+        "zeile": 18
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/ab18-bild.ts:18 Argument → Nachbar resolve (2. durch 1.)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/ab18-bild.ts",
+        "suche": "resolve(wurzel, GEPRUEFT)",
+        "ersetze": "resolve(wurzel, wurzel)",
+        "zeile": 18
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/ab18-bild.ts:19 ?: Zweige vertauscht",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/ab18-bild.ts",
+        "suche": "existsSync(datei) ? ((yaml.load(readFileSync(datei, 'utf8')) as { id: number; nurCover?: boolean; tmdb?: boolean }[] | null) ?? []) : []",
+        "ersetze": "existsSync(datei) ? [] : ((yaml.load(readFileSync(datei, 'utf8')) as { id: number; nurCover?: boolean; tmdb?: boolean }[] | null) ?? [])",
+        "zeile": 19
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/ab18-bild.ts:19 Parameter am Aufrufort entfernt existsSync (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/ab18-bild.ts",
+        "suche": "existsSync(datei)",
+        "ersetze": "existsSync()",
+        "zeile": 19
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/ab18-bild.ts:19 Parameter am Aufrufort entfernt yaml.load (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/ab18-bild.ts",
+        "suche": "yaml.load(readFileSync(datei, 'utf8'))",
+        "ersetze": "yaml.load()",
+        "zeile": 19
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/ab18-bild.ts:19 Argumente getauscht readFileSync",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/ab18-bild.ts",
+        "suche": "readFileSync(datei, 'utf8')",
+        "ersetze": "readFileSync('utf8', datei)",
+        "zeile": 19
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/ab18-bild.ts:19 Parameter am Aufrufort entfernt readFileSync (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/ab18-bild.ts",
+        "suche": "readFileSync(datei, 'utf8')",
+        "ersetze": "readFileSync('utf8')",
+        "zeile": 19
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/ab18-bild.ts:19 Parameter am Aufrufort entfernt readFileSync (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/ab18-bild.ts",
+        "suche": "readFileSync(datei, 'utf8')",
+        "ersetze": "readFileSync(datei)",
+        "zeile": 19
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ],
+    "gleichwertig": "yaml.load wandelt die Eingabe mit String(input) (js-yaml 4.3.1, loadDocuments); String(Buffer) dekodiert als UTF-8, also derselbe Text."
+  },
+  {
+    "name": "pipeline/lib/ab18-bild.ts:20 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/ab18-bild.ts",
+        "suche": "return new Map(zeilen.map((z) => [z.id, z]))",
+        "ersetze": "{ if (false) return new Map(zeilen.map((z) => [z.id, z])) }",
+        "zeile": 20
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/ab18-bild.ts:20 Parameter am Aufrufort entfernt Map (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/ab18-bild.ts",
+        "suche": "new Map(zeilen.map((z) => [z.id, z]))",
+        "ersetze": "new Map()",
+        "zeile": 20
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/ab18-bild.ts:20 Parameter am Aufrufort entfernt zeilen.map (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/ab18-bild.ts",
+        "suche": "zeilen.map((z) => [z.id, z])",
+        "ersetze": "zeilen.map()",
+        "zeile": 20
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/ab18-bild.ts:28 Parameter am Aufrufort entfernt Set (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/ab18-bild.ts",
+        "suche": "new Set(Object.values(eintraege).flatMap((e) => (e.mal && !e.a18 && e.dub && e.dub !== '-' ? [e.mal] : [])))",
+        "ersetze": "new Set()",
+        "zeile": 28
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/ab18-bild.ts:28 Parameter am Aufrufort entfernt Object.values(eintraege).flatMap (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/ab18-bild.ts",
+        "suche": "Object.values(eintraege).flatMap((e) => (e.mal && !e.a18 && e.dub && e.dub !== '-' ? [e.mal] : []))",
+        "ersetze": "Object.values(eintraege).flatMap()",
+        "zeile": 28
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/ab18-bild.ts:28 Parameter am Aufrufort entfernt Object.values (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/ab18-bild.ts",
+        "suche": "Object.values(eintraege)",
+        "ersetze": "Object.values()",
+        "zeile": 28
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/ab18-bild.ts:28 ?: Zweige vertauscht",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/ab18-bild.ts",
+        "suche": "e.mal && !e.a18 && e.dub && e.dub !== '-' ? [e.mal] : []",
+        "ersetze": "e.mal && !e.a18 && e.dub && e.dub !== '-' ? [] : [e.mal]",
+        "zeile": 28
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/ab18-bild.ts:28 && → ||",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/ab18-bild.ts",
+        "suche": "e.mal && !e.a18 && e.dub && e.dub !== '-'",
+        "ersetze": "e.mal && !e.a18 && e.dub || e.dub !== '-'",
+        "zeile": 28
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/ab18-bild.ts:28 && → ||",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/ab18-bild.ts",
+        "suche": "e.mal && !e.a18 && e.dub",
+        "ersetze": "e.mal && !e.a18 || e.dub",
+        "zeile": 28
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/ab18-bild.ts:28 && → ||",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/ab18-bild.ts",
+        "suche": "e.mal && !e.a18",
+        "ersetze": "e.mal || !e.a18",
+        "zeile": 28
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/ab18-bild.ts:28 !== → ===",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/ab18-bild.ts",
+        "suche": "e.dub !== '-'",
+        "ersetze": "e.dub === '-'",
+        "zeile": 28
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/ab18-bild.ts:35 Parameter-Vorgabe → 0 geprueft",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/ab18-bild.ts",
+        "suche": "geprueft: Geprueft = ladeGeprueft()",
+        "ersetze": "geprueft: Geprueft = 0",
+        "zeile": 35
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/ab18-bild.ts:36 Parameter am Aufrufort entfernt Set (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/ab18-bild.ts",
+        "suche": "new Set(ab18)",
+        "ersetze": "new Set()",
+        "zeile": 36
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/ab18-bild.ts:37 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/ab18-bild.ts",
+        "suche": "ohneCover = new Set(alle.filter((id) => !geprueft.has(id)))",
+        "ersetze": "{ if (false) ohneCover = new Set(alle.filter((id) => !geprueft.has(id))) }",
+        "zeile": 37
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/ab18-bild.ts:37 Parameter am Aufrufort entfernt Set (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/ab18-bild.ts",
+        "suche": "new Set(alle.filter((id) => !geprueft.has(id)))",
+        "ersetze": "new Set()",
+        "zeile": 37
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/ab18-bild.ts:37 Parameter am Aufrufort entfernt alle.filter (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/ab18-bild.ts",
+        "suche": "alle.filter((id) => !geprueft.has(id))",
+        "ersetze": "alle.filter()",
+        "zeile": 37
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/ab18-bild.ts:37 Parameter am Aufrufort entfernt geprueft.has (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/ab18-bild.ts",
+        "suche": "geprueft.has(id)",
+        "ersetze": "geprueft.has()",
+        "zeile": 37
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/ab18-bild.ts:38 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/ab18-bild.ts",
+        "suche": "ohneBanner = new Set(alle.filter((id) => !geprueft.has(id) || geprueft.get(id)!.nurCover))",
+        "ersetze": "{ if (false) ohneBanner = new Set(alle.filter((id) => !geprueft.has(id) || geprueft.get(id)!.nurCover)) }",
+        "zeile": 38
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/ab18-bild.ts:38 Parameter am Aufrufort entfernt Set (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/ab18-bild.ts",
+        "suche": "new Set(alle.filter((id) => !geprueft.has(id) || geprueft.get(id)!.nurCover))",
+        "ersetze": "new Set()",
+        "zeile": 38
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/ab18-bild.ts:38 Parameter am Aufrufort entfernt alle.filter (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/ab18-bild.ts",
+        "suche": "alle.filter((id) => !geprueft.has(id) || geprueft.get(id)!.nurCover)",
+        "ersetze": "alle.filter()",
+        "zeile": 38
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/ab18-bild.ts:38 || → &&",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/ab18-bild.ts",
+        "suche": "!geprueft.has(id) || geprueft.get(id)!.nurCover",
+        "ersetze": "!geprueft.has(id) && geprueft.get(id)!.nurCover",
+        "zeile": 38
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/ab18-bild.ts:38 Parameter am Aufrufort entfernt geprueft.has (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/ab18-bild.ts",
+        "suche": "geprueft.has(id)",
+        "ersetze": "geprueft.has()",
+        "zeile": 38
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/ab18-bild.ts:38 Parameter am Aufrufort entfernt geprueft.get (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/ab18-bild.ts",
+        "suche": "geprueft.get(id)",
+        "ersetze": "geprueft.get()",
+        "zeile": 38
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/ab18-bild.ts:39 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/ab18-bild.ts",
+        "suche": "ohneTmdb = new Set(alle.filter((id) => geprueft.has(id) && !geprueft.get(id)!.tmdb))",
+        "ersetze": "{ if (false) ohneTmdb = new Set(alle.filter((id) => geprueft.has(id) && !geprueft.get(id)!.tmdb)) }",
+        "zeile": 39
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/ab18-bild.ts:39 Parameter am Aufrufort entfernt Set (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/ab18-bild.ts",
+        "suche": "new Set(alle.filter((id) => geprueft.has(id) && !geprueft.get(id)!.tmdb))",
+        "ersetze": "new Set()",
+        "zeile": 39
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/ab18-bild.ts:39 Parameter am Aufrufort entfernt alle.filter (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/ab18-bild.ts",
+        "suche": "alle.filter((id) => geprueft.has(id) && !geprueft.get(id)!.tmdb)",
+        "ersetze": "alle.filter()",
+        "zeile": 39
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/ab18-bild.ts:39 && → ||",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/ab18-bild.ts",
+        "suche": "geprueft.has(id) && !geprueft.get(id)!.tmdb",
+        "ersetze": "geprueft.has(id) || !geprueft.get(id)!.tmdb",
+        "zeile": 39
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/ab18-bild.ts:39 Parameter am Aufrufort entfernt geprueft.has (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/ab18-bild.ts",
+        "suche": "geprueft.has(id)",
+        "ersetze": "geprueft.has()",
+        "zeile": 39
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/ab18-bild.ts:39 Parameter am Aufrufort entfernt geprueft.get (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/ab18-bild.ts",
+        "suche": "geprueft.get(id)",
+        "ersetze": "geprueft.get()",
+        "zeile": 39
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/ab18-bild.ts:40 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/ab18-bild.ts",
+        "suche": "return ohneCover.size",
+        "ersetze": "{ if (false) return ohneCover.size }",
+        "zeile": 40
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/ab18-bild.ts:43 Parameter am Aufrufort entfernt ohneCover.has (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/ab18-bild.ts",
+        "suche": "ohneCover.has(titelId)",
+        "ersetze": "ohneCover.has()",
+        "zeile": 43
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/ab18-bild.ts:44 Parameter am Aufrufort entfernt ohneBanner.has (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/ab18-bild.ts",
+        "suche": "ohneBanner.has(titelId)",
+        "ersetze": "ohneBanner.has()",
+        "zeile": 44
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/ab18-bild.ts:46 Parameter am Aufrufort entfernt ohneTmdb.has (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/ab18-bild.ts",
+        "suche": "ohneTmdb.has(titelId)",
+        "ersetze": "ohneTmdb.has()",
+        "zeile": 46
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/anilist.ts:369 Objekt-Eigenschaft entfernt ...",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/anilist.ts",
+        "suche": "...(m.isAdult ? { ab18: true } : {})",
+        "ersetze": "...{}",
+        "zeile": 369
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/anilist.ts:369 ?: Zweige vertauscht",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/anilist.ts",
+        "suche": "m.isAdult ? { ab18: true } : {}",
+        "ersetze": "m.isAdult ? {} : { ab18: true }",
+        "zeile": 369
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/anilist.ts:369 Objekt-Eigenschaft entfernt ab18",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/anilist.ts",
+        "suche": "ab18: true",
+        "ersetze": "...{}",
+        "zeile": 369
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/anisearch-cover-eigen.ts:65 Parameter am Aufrufort entfernt Set (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/anisearch-cover-eigen.ts",
+        "suche": "new Set(Object.entries(readJson<Record<string, { a18?: 1 }>>('data/anisearch-eintraege.json', {})).filter(([, e]) => e.a18).map(([id]) => id))",
+        "ersetze": "new Set()",
+        "zeile": 65
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-anisearch-cover-eigen.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/anisearch-cover-eigen.ts:65 Parameter am Aufrufort entfernt Object.entries(readJson<Record<string, { a18?: 1 }>>('data/anisearch-eintraege.json', {})).filter(([, e]) => e.a18).map (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/anisearch-cover-eigen.ts",
+        "suche": "Object.entries(readJson<Record<string, { a18?: 1 }>>('data/anisearch-eintraege.json', {})).filter(([, e]) => e.a18).map(([id]) => id)",
+        "ersetze": "Object.entries(readJson<Record<string, { a18?: 1 }>>('data/anisearch-eintraege.json', {})).filter(([, e]) => e.a18).map()",
+        "zeile": 65
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-anisearch-cover-eigen.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/anisearch-cover-eigen.ts:65 Parameter am Aufrufort entfernt Object.entries(readJson<Record<string, { a18?: 1 }>>('data/anisearch-eintraege.json', {})).filter (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/anisearch-cover-eigen.ts",
+        "suche": "Object.entries(readJson<Record<string, { a18?: 1 }>>('data/anisearch-eintraege.json', {})).filter(([, e]) => e.a18)",
+        "ersetze": "Object.entries(readJson<Record<string, { a18?: 1 }>>('data/anisearch-eintraege.json', {})).filter()",
+        "zeile": 65
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-anisearch-cover-eigen.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/anisearch-cover-eigen.ts:65 Parameter am Aufrufort entfernt Object.entries (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/anisearch-cover-eigen.ts",
+        "suche": "Object.entries(readJson<Record<string, { a18?: 1 }>>('data/anisearch-eintraege.json', {}))",
+        "ersetze": "Object.entries()",
+        "zeile": 65
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-anisearch-cover-eigen.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/anisearch-cover-eigen.ts:65 Argumente getauscht readJson",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/anisearch-cover-eigen.ts",
+        "suche": "readJson<Record<string, { a18?: 1 }>>('data/anisearch-eintraege.json', {})",
+        "ersetze": "readJson<Record<string, { a18?: 1 }>>({}, 'data/anisearch-eintraege.json')",
+        "zeile": 65
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-anisearch-cover-eigen.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/anisearch-cover-eigen.ts:65 Parameter am Aufrufort entfernt readJson (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/anisearch-cover-eigen.ts",
+        "suche": "readJson<Record<string, { a18?: 1 }>>('data/anisearch-eintraege.json', {})",
+        "ersetze": "readJson<Record<string, { a18?: 1 }>>({})",
+        "zeile": 65
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-anisearch-cover-eigen.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/anisearch-cover-eigen.ts:65 Parameter am Aufrufort entfernt readJson (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/anisearch-cover-eigen.ts",
+        "suche": "readJson<Record<string, { a18?: 1 }>>('data/anisearch-eintraege.json', {})",
+        "ersetze": "readJson<Record<string, { a18?: 1 }>>('data/anisearch-eintraege.json')",
+        "zeile": 65
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-anisearch-cover-eigen.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/anisearch-cover-eigen.ts:68 Parameter-Vorgabe → 0 ab18",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/anisearch-cover-eigen.ts",
+        "suche": "ab18: ReadonlySet<string> = ab18Seiten()",
+        "ersetze": "ab18: ReadonlySet<string> = 0",
+        "zeile": 68
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-anisearch-cover-eigen.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/anisearch-cover-eigen.ts:70 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/anisearch-cover-eigen.ts",
+        "suche": "return [...new Set(ids)].filter((id) => !ab18.has(id) && (!manifest[id] || neuVersuchen(manifest[id]!))).sort((a, b) => Number(a) - Number(b))",
+        "ersetze": "{ if (false) return [...new Set(ids)].filter((id) => !ab18.has(id) && (!manifest[id] || neuVersuchen(manifest[id]!))).sort((a, b) => Number(a) - Number(b)) }",
+        "zeile": 70
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-anisearch-cover-eigen.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/anisearch-cover-eigen.ts:70 Parameter am Aufrufort entfernt [...new Set(ids)].filter((id) => !ab18.has(id) && (!manifest[id] || neuVersuchen(manifest[id]!))).sort (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/anisearch-cover-eigen.ts",
+        "suche": "[...new Set(ids)].filter((id) => !ab18.has(id) && (!manifest[id] || neuVersuchen(manifest[id]!))).sort((a, b) => Number(a) - Number(b))",
+        "ersetze": "[...new Set(ids)].filter((id) => !ab18.has(id) && (!manifest[id] || neuVersuchen(manifest[id]!))).sort()",
+        "zeile": 70
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-anisearch-cover-eigen.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/anisearch-cover-eigen.ts:70 Parameter am Aufrufort entfernt [...new Set(ids)].filter (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/anisearch-cover-eigen.ts",
+        "suche": "[...new Set(ids)].filter((id) => !ab18.has(id) && (!manifest[id] || neuVersuchen(manifest[id]!)))",
+        "ersetze": "[...new Set(ids)].filter()",
+        "zeile": 70
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-anisearch-cover-eigen.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/anisearch-cover-eigen.ts:70 Parameter am Aufrufort entfernt Set (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/anisearch-cover-eigen.ts",
+        "suche": "new Set(ids)",
+        "ersetze": "new Set()",
+        "zeile": 70
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-anisearch-cover-eigen.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/anisearch-cover-eigen.ts:70 && → ||",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/anisearch-cover-eigen.ts",
+        "suche": "!ab18.has(id) && (!manifest[id] || neuVersuchen(manifest[id]!))",
+        "ersetze": "!ab18.has(id) || (!manifest[id] || neuVersuchen(manifest[id]!))",
+        "zeile": 70
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-anisearch-cover-eigen.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/anisearch-cover-eigen.ts:70 Parameter am Aufrufort entfernt ab18.has (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/anisearch-cover-eigen.ts",
+        "suche": "ab18.has(id)",
+        "ersetze": "ab18.has()",
+        "zeile": 70
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-anisearch-cover-eigen.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/anisearch-cover-eigen.ts:70 || → &&",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/anisearch-cover-eigen.ts",
+        "suche": "!manifest[id] || neuVersuchen(manifest[id]!)",
+        "ersetze": "!manifest[id] && neuVersuchen(manifest[id]!)",
+        "zeile": 70
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-anisearch-cover-eigen.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/anisearch-cover-eigen.ts:70 Parameter am Aufrufort entfernt neuVersuchen (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/anisearch-cover-eigen.ts",
+        "suche": "neuVersuchen(manifest[id]!)",
+        "ersetze": "neuVersuchen()",
+        "zeile": 70
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-anisearch-cover-eigen.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/anisearch-cover-eigen.ts:70 Parameter am Aufrufort entfernt Number (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/anisearch-cover-eigen.ts",
+        "suche": "Number(a)",
+        "ersetze": "Number()",
+        "zeile": 70
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-anisearch-cover-eigen.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/anisearch-cover-eigen.ts:70 Parameter am Aufrufort entfernt Number (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/anisearch-cover-eigen.ts",
+        "suche": "Number(b)",
+        "ersetze": "Number()",
+        "zeile": 70
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-anisearch-cover-eigen.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/hentai.ts:16 Parameter am Aufrufort entfernt [...(r.genres?.main ?? []), ...(r.genres?.tags ?? [])].some (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/hentai.ts",
+        "suche": "[...(r.genres?.main ?? []), ...(r.genres?.tags ?? [])].some((g) => /hentai/i.test(g))",
+        "ersetze": "[...(r.genres?.main ?? []), ...(r.genres?.tags ?? [])].some()",
+        "zeile": 16
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/hentai.ts:16 Parameter am Aufrufort entfernt /hentai/i.test (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/hentai.ts",
+        "suche": "/hentai/i.test(g)",
+        "ersetze": "/hentai/i.test()",
+        "zeile": 16
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/hentai.ts:18 Parameter am Aufrufort entfernt (m.genres ?? []).includes (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/hentai.ts",
+        "suche": "(m.genres ?? []).includes('Hentai')",
+        "ersetze": "(m.genres ?? []).includes()",
+        "zeile": 18
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/hentai.ts:23 Parameter-Vorgabe → 0 liste",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/hentai.ts",
+        "suche": "liste: Ausgelassen = readJson<Ausgelassen>(AUSGELASSEN, {})",
+        "ersetze": "liste: Ausgelassen = 0",
+        "zeile": 23
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/hentai.ts:23 Argumente getauscht readJson",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/hentai.ts",
+        "suche": "readJson<Ausgelassen>(AUSGELASSEN, {})",
+        "ersetze": "readJson<Ausgelassen>({}, AUSGELASSEN)",
+        "zeile": 23
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/hentai.ts:23 Parameter am Aufrufort entfernt readJson (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/hentai.ts",
+        "suche": "readJson<Ausgelassen>(AUSGELASSEN, {})",
+        "ersetze": "readJson<Ausgelassen>({})",
+        "zeile": 23
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/hentai.ts:23 Parameter am Aufrufort entfernt readJson (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/hentai.ts",
+        "suche": "readJson<Ausgelassen>(AUSGELASSEN, {})",
+        "ersetze": "readJson<Ausgelassen>(AUSGELASSEN)",
+        "zeile": 23
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/hentai.ts:24 Objekt-Eigenschaft entfernt ids",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/hentai.ts",
+        "suche": "ids: new Set()",
+        "ersetze": "...{}",
+        "zeile": 24
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/hentai.ts:24 Objekt-Eigenschaft entfernt mal",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/hentai.ts",
+        "suche": "mal: new Set()",
+        "ersetze": "...{}",
+        "zeile": 24
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/hentai.ts:25 Parameter am Aufrufort entfernt Object.entries (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/hentai.ts",
+        "suche": "Object.entries(liste)",
+        "ersetze": "Object.entries()",
+        "zeile": 25
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/hentai.ts:26 !== → ===",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/hentai.ts",
+        "suche": "e.g !== 'hentai'",
+        "ersetze": "e.g === 'hentai'",
+        "zeile": 26
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/hentai.ts:27 Aufruf entfernt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/hentai.ts",
+        "suche": "laut.ids.add(Number(id))",
+        "ersetze": "void 0",
+        "zeile": 27
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/hentai.ts:27 Parameter am Aufrufort entfernt laut.ids.add (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/hentai.ts",
+        "suche": "laut.ids.add(Number(id))",
+        "ersetze": "laut.ids.add()",
+        "zeile": 27
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/hentai.ts:27 Parameter am Aufrufort entfernt Number (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/hentai.ts",
+        "suche": "Number(id)",
+        "ersetze": "Number()",
+        "zeile": 27
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/hentai.ts:28 Aufruf entfernt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/hentai.ts",
+        "suche": "laut.mal.add(e.mal)",
+        "ersetze": "void 0",
+        "zeile": 28
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/hentai.ts:28 Parameter am Aufrufort entfernt laut.mal.add (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/hentai.ts",
+        "suche": "laut.mal.add(e.mal)",
+        "ersetze": "laut.mal.add()",
+        "zeile": 28
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/hentai.ts:30 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/hentai.ts",
+        "suche": "return laut",
+        "ersetze": "{ if (false) return laut }",
+        "zeile": 30
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/hentai.ts:35 Parameter am Aufrufort entfernt istHentaiAniList (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/hentai.ts",
+        "suche": "istHentaiAniList(m)",
+        "ersetze": "istHentaiAniList()",
+        "zeile": 35
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/hentai.ts:36 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/hentai.ts",
+        "suche": "return (m.idMal && laut.mal.has(m.idMal)) || (anisearchId && laut.ids.has(anisearchId)) ? 'aniSearch' : undefined",
+        "ersetze": "{ if (false) return (m.idMal && laut.mal.has(m.idMal)) || (anisearchId && laut.ids.has(anisearchId)) ? 'aniSearch' : undefined }",
+        "zeile": 36
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/hentai.ts:36 ?: Zweige vertauscht",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/hentai.ts",
+        "suche": "(m.idMal && laut.mal.has(m.idMal)) || (anisearchId && laut.ids.has(anisearchId)) ? 'aniSearch' : undefined",
+        "ersetze": "(m.idMal && laut.mal.has(m.idMal)) || (anisearchId && laut.ids.has(anisearchId)) ? undefined : 'aniSearch'",
+        "zeile": 36
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/hentai.ts:36 || → &&",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/hentai.ts",
+        "suche": "(m.idMal && laut.mal.has(m.idMal)) || (anisearchId && laut.ids.has(anisearchId))",
+        "ersetze": "(m.idMal && laut.mal.has(m.idMal)) && (anisearchId && laut.ids.has(anisearchId))",
+        "zeile": 36
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/hentai.ts:36 && → ||",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/hentai.ts",
+        "suche": "m.idMal && laut.mal.has(m.idMal)",
+        "ersetze": "m.idMal || laut.mal.has(m.idMal)",
+        "zeile": 36
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/hentai.ts:36 Parameter am Aufrufort entfernt laut.mal.has (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/hentai.ts",
+        "suche": "laut.mal.has(m.idMal)",
+        "ersetze": "laut.mal.has()",
+        "zeile": 36
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/hentai.ts:36 && → ||",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/hentai.ts",
+        "suche": "anisearchId && laut.ids.has(anisearchId)",
+        "ersetze": "anisearchId || laut.ids.has(anisearchId)",
+        "zeile": 36
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/hentai.ts:36 Parameter am Aufrufort entfernt laut.ids.has (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/hentai.ts",
+        "suche": "laut.ids.has(anisearchId)",
+        "ersetze": "laut.ids.has()",
+        "zeile": 36
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/katalog-eingefroren.ts:68 Parameter am Aufrufort entfernt malAlsZeile (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/katalog-eingefroren.ts",
+        "suche": "malAlsZeile(readJson('data/anisearch-eintraege.json', {}))",
+        "ersetze": "malAlsZeile()",
+        "zeile": 68
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-katalog-eingefroren.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/katalog-eingefroren.ts:68 Argumente getauscht readJson",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/katalog-eingefroren.ts",
+        "suche": "readJson('data/anisearch-eintraege.json', {})",
+        "ersetze": "readJson({}, 'data/anisearch-eintraege.json')",
+        "zeile": 68
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-katalog-eingefroren.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/katalog-eingefroren.ts:68 Parameter am Aufrufort entfernt readJson (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/katalog-eingefroren.ts",
+        "suche": "readJson('data/anisearch-eintraege.json', {})",
+        "ersetze": "readJson({})",
+        "zeile": 68
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-katalog-eingefroren.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/katalog-eingefroren.ts:68 Parameter am Aufrufort entfernt readJson (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/katalog-eingefroren.ts",
+        "suche": "readJson('data/anisearch-eintraege.json', {})",
+        "ersetze": "readJson('data/anisearch-eintraege.json')",
+        "zeile": 68
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-katalog-eingefroren.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/katalog-eingefroren.ts:69 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/katalog-eingefroren.ts",
+        "suche": "return mischeKatalog(cache, ladeEingefrorene()).filter((e) => !hentaiGrund({ idMal: e.mal, genres: e.genres }, laut) && !(e.ab18 && e.mal && zeilen.has(e.mal)))",
+        "ersetze": "{ if (false) return mischeKatalog(cache, ladeEingefrorene()).filter((e) => !hentaiGrund({ idMal: e.mal, genres: e.genres }, laut) && !(e.ab18 && e.mal && zeilen.has(e.mal))) }",
+        "zeile": 69
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-katalog-eingefroren.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/katalog-eingefroren.ts:69 Parameter am Aufrufort entfernt mischeKatalog(cache, ladeEingefrorene()).filter (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/katalog-eingefroren.ts",
+        "suche": "mischeKatalog(cache, ladeEingefrorene()).filter((e) => !hentaiGrund({ idMal: e.mal, genres: e.genres }, laut) && !(e.ab18 && e.mal && zeilen.has(e.mal)))",
+        "ersetze": "mischeKatalog(cache, ladeEingefrorene()).filter()",
+        "zeile": 69
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-katalog-eingefroren.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/katalog-eingefroren.ts:69 Argumente getauscht mischeKatalog",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/katalog-eingefroren.ts",
+        "suche": "mischeKatalog(cache, ladeEingefrorene())",
+        "ersetze": "mischeKatalog(ladeEingefrorene(), cache)",
+        "zeile": 69
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-katalog-eingefroren.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/katalog-eingefroren.ts:69 Parameter am Aufrufort entfernt mischeKatalog (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/katalog-eingefroren.ts",
+        "suche": "mischeKatalog(cache, ladeEingefrorene())",
+        "ersetze": "mischeKatalog(ladeEingefrorene())",
+        "zeile": 69
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-katalog-eingefroren.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/katalog-eingefroren.ts:69 Parameter am Aufrufort entfernt mischeKatalog (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/katalog-eingefroren.ts",
+        "suche": "mischeKatalog(cache, ladeEingefrorene())",
+        "ersetze": "mischeKatalog(cache)",
+        "zeile": 69
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-katalog-eingefroren.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/katalog-eingefroren.ts:69 Argument → Nachbar mischeKatalog (1. durch 2.)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/katalog-eingefroren.ts",
+        "suche": "mischeKatalog(cache, ladeEingefrorene())",
+        "ersetze": "mischeKatalog(ladeEingefrorene(), ladeEingefrorene())",
+        "zeile": 69
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-katalog-eingefroren.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/katalog-eingefroren.ts:69 Argument → Nachbar mischeKatalog (2. durch 1.)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/katalog-eingefroren.ts",
+        "suche": "mischeKatalog(cache, ladeEingefrorene())",
+        "ersetze": "mischeKatalog(cache, cache)",
+        "zeile": 69
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-katalog-eingefroren.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/katalog-eingefroren.ts:69 && → ||",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/katalog-eingefroren.ts",
+        "suche": "!hentaiGrund({ idMal: e.mal, genres: e.genres }, laut) && !(e.ab18 && e.mal && zeilen.has(e.mal))",
+        "ersetze": "!hentaiGrund({ idMal: e.mal, genres: e.genres }, laut) || !(e.ab18 && e.mal && zeilen.has(e.mal))",
+        "zeile": 69
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-katalog-eingefroren.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/katalog-eingefroren.ts:69 Argumente getauscht hentaiGrund",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/katalog-eingefroren.ts",
+        "suche": "hentaiGrund({ idMal: e.mal, genres: e.genres }, laut)",
+        "ersetze": "hentaiGrund(laut, { idMal: e.mal, genres: e.genres })",
+        "zeile": 69
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-katalog-eingefroren.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/katalog-eingefroren.ts:69 Parameter am Aufrufort entfernt hentaiGrund (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/katalog-eingefroren.ts",
+        "suche": "hentaiGrund({ idMal: e.mal, genres: e.genres }, laut)",
+        "ersetze": "hentaiGrund(laut)",
+        "zeile": 69
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-katalog-eingefroren.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/katalog-eingefroren.ts:69 Parameter am Aufrufort entfernt hentaiGrund (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/katalog-eingefroren.ts",
+        "suche": "hentaiGrund({ idMal: e.mal, genres: e.genres }, laut)",
+        "ersetze": "hentaiGrund({ idMal: e.mal, genres: e.genres })",
+        "zeile": 69
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-katalog-eingefroren.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/katalog-eingefroren.ts:69 Objekt-Eigenschaft entfernt idMal",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/katalog-eingefroren.ts",
+        "suche": "idMal: e.mal",
+        "ersetze": "...{}",
+        "zeile": 69
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-katalog-eingefroren.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/katalog-eingefroren.ts:69 Objekt-Eigenschaft entfernt genres",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/katalog-eingefroren.ts",
+        "suche": "genres: e.genres",
+        "ersetze": "...{}",
+        "zeile": 69
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-katalog-eingefroren.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/katalog-eingefroren.ts:69 && → ||",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/katalog-eingefroren.ts",
+        "suche": "e.ab18 && e.mal && zeilen.has(e.mal)",
+        "ersetze": "e.ab18 && e.mal || zeilen.has(e.mal)",
+        "zeile": 69
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-katalog-eingefroren.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/katalog-eingefroren.ts:69 && → ||",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/katalog-eingefroren.ts",
+        "suche": "e.ab18 && e.mal",
+        "ersetze": "e.ab18 || e.mal",
+        "zeile": 69
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-katalog-eingefroren.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/katalog-eingefroren.ts:69 Parameter am Aufrufort entfernt zeilen.has (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/katalog-eingefroren.ts",
+        "suche": "zeilen.has(e.mal)",
+        "ersetze": "zeilen.has()",
+        "zeile": 69
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts",
+      "npx tsx pipeline/check-katalog-eingefroren.ts"
+    ]
+  }
+]

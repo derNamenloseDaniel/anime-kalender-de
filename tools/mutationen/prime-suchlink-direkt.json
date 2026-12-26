@@ -903,13 +903,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-3-termin-suchen.ts:53 Objekt-Eigenschaft entfernt probleme",
+    "name": "pipeline/bau/13-3-termin-suchen.ts:55 Objekt-Eigenschaft entfernt probleme",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-3-termin-suchen.ts",
         "suche": "probleme",
         "ersetze": "...{}",
-        "zeile": 53
+        "zeile": 55
       }
     ],
     "tests": [

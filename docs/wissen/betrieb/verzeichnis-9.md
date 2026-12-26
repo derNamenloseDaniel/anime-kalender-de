@@ -7,3 +7,4 @@ Fortsetzung der Teile von `docs/wissen/betrieb.md`. Einstieg: [betrieb.md](../be
 - [Titelseite: Das Panel startet aus den Daten der Seite (25.12.2026)](titelseite-startet-aus-der-seite-25-12-2026.md)
 - [Neue große Datendatei: erst die Zeile, dann die Datei (25.12.2026)](neue-datendatei-erst-in-die-quellen-liste-25-12-2026.md)
 - [Zeitprobe: was allein durch Zeitablauf rot wird (25.12.2026)](zeitprobe-25-12-2026.md)
+- [Zug-Abfahrt: Der Bestandsbau senkt während der Kette eine Grenze (26.12.2026)](zug-abfahrt-gesenkte-grenzen-26-12-2026.md)

@@ -167,8 +167,10 @@ export function kopfSchluesselOhneBeleg(art: true | 'anbieter'): 'detail.statusA
 }
 
 /** Der Tooltip an „Auf Deutsch seit …“: woher das Datum stammt. */
-export function deSeitQuelleSchluessel(quelle: 'wikipedia' | 'disc' | 'beleg' | undefined): 'antwort.deSeitWikipedia' | 'antwort.deSeitDisc' | 'antwort.deSeitBeleg' | 'antwort.deSeitQuelle' {
+export function deSeitQuelleSchluessel(quelle: 'wikipedia' | 'disc' | 'beleg' | undefined, beleg?: string): 'antwort.deDatumWikipedia' | 'antwort.deSeitWikipedia' | 'antwort.deSeitDisc' | 'antwort.deSeitBeleg' | 'antwort.deSeitQuelle' {
   if (quelle === 'beleg') return 'antwort.deSeitBeleg'
+  /* Mit Adresse (nur Cartoons) stammt das Datum aus dem Artikel, nicht aus einer Episodenliste. */
+  if (quelle === 'wikipedia' && beleg) return 'antwort.deDatumWikipedia'
   return quelle === 'wikipedia' ? 'antwort.deSeitWikipedia' : quelle === 'disc' ? 'antwort.deSeitDisc' : 'antwort.deSeitQuelle'
 }
 
@@ -242,7 +244,7 @@ export const erschieneneFuerFolgenliste = (a: { art: string; raus?: unknown } | 
 export function erstausgabeAlsNeuigkeit(title: Pick<Title, 'deErstausgabe'> & Partial<Pick<Title, 'angebotSeit' | 'streams'>>, heute = todayIso(), releases: Release[] = []): boolean {
   const von = title.deErstausgabe?.von
   /* „Spätestens seit“ ist kein Ereignis: keine Neuigkeit, die Zeile bleibt im Kasten (Issue 8049 D). */
-  if (title.deErstausgabe?.spaetestens) return false
+  if (title.deErstausgabe?.spaetestens || title.deErstausgabe?.spracheAngenommen) return false
   if (!title.deErstausgabe?.synchro || !von || !/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(von) || von > heute) return false
   /* Steht Vol. 1 noch aus, war die Erstausgabe noch nicht (Virgin Road): keine Zeile, der Kasten nennt den Termin. */
   if (erstausgabeVorDisc(title, releases, heute)) return false

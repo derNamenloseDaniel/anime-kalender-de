@@ -33,6 +33,11 @@
   grund: 'Die Serie „Code Geass“ führt nur Lelouch und R2'
   beleg: '#7856'
   entferntAm: '2026-12-23'
+- anilistId: 108972
+  url: https://www.crunchyroll.com/de/series/G63K4W296/space-dandy
+  grund: 'Die Serie „Space Dandy“ führt nur die 26 Folgen der beiden Staffeln, nicht die drei Picture Dramas (Katalog 21.12.2026)'
+  beleg: 'https://www.crunchyroll.com/de/series/G63K4W296/space-dandy'
+  entferntAm: '2026-12-26'
 - anilistId: 101811
   url: https://www.crunchyroll.com/de/code-geass
   grund: 'Die Serie „Code Geass“ führt nur Lelouch und R2'

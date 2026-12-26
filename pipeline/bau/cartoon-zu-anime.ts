@@ -1,16 +1,16 @@
 import type { StreamLink, Title } from '../../shared/types.ts'
 import { readJson, writeJson, log, warn } from '../lib/util.ts'
 import { mitHandvorrang } from '../lib/tmdb-von-hand.ts'
-import { findeZwillinge, tmdbJeAnimeAus, ZWILLING_AUSNAHMEN } from '../lib/cartoon-zwilling.ts'
+import { findeZwillinge, HERKUNFT_GEPRUEFT, ohneKandidat, tmdbJeAnimeAus, ZWILLING_AUSNAHMEN } from '../lib/cartoon-zwilling.ts'
 import { alsTitel, type CartoonEintrag } from '../lib/cartoons.ts'
-import { ohneTote } from '../lib/cartoon-aufnahme.ts'
+import { ohneTote, SERIE_VON_HAND } from '../lib/cartoon-aufnahme.ts'
 import { loadDubChecks, neinHandbelege, wegVerneint } from '../lib/dub-confirmed.ts'
 import { ladeGeteilteFilme } from '../lib/tmdb-eindeutig.ts'
 import { handVerweisSchluessel } from '../lib/verweise-von-hand.ts'
 import { fuelleWegAdressen } from './11-2-8-weg-adresse-aus-jw.ts'
 import { OUT } from './grundlagen.ts'
 
-/** Gedächtnis der umgezogenen Cartoons als `[Cartoon-Kennung, Anime-Kennung]`; es wächst nur, damit gemerkte Titel auch nach einem Abruf ohne den Cartoon umziehen. */
+/** Gedächtnis der umgezogenen Cartoons als `[Cartoon-Kennung, Anime-Kennung]` (bei `SERIE_VON_HAND` die Kennung des bleibenden Cartoons); es wächst nur, damit gemerkte Titel auch nach einem Abruf ohne den Cartoon umziehen. */
 export const UMZUG_DATEI = 'data/cartoon-umzug.json'
 
 /** Die Dateien, in denen ein Anime-Titel steht (`titles-core.json` ist ein Ausschnitt von `titles.json`, `woche.json` wird danach aus ihm geschnitten). */
@@ -29,6 +29,19 @@ export function fehlendeAnbieter(cartoon: Pick<Title, 'streams'>, anime: Partial
 /** Umzüge, deren Cartoon tot ist (`tmdbTot`, kein ADN): `ohneTote` hält seine Anbieter vom Anime-Titel fern, der Umzug selbst bleibt. */
 export function umzuegeMitTotemCartoon(umzug: [number, number][], roh: Record<string, CartoonEintrag>): [number, number][] {
   return umzug.filter(([c]) => roh[String(c)] && !ohneTote({ k: roh[String(c)]! }).k)
+}
+
+/** Doppelte Cartoons (`SERIE_VON_HAND`), deren bleibender Eintrag ausgeliefert wird: Ihre alte Kennung zieht auf ihn um. */
+export function umzuegeDoppelter(cartoons: Pick<Title, 'id'>[], doppelt = SERIE_VON_HAND): [number, number][] {
+  const da = new Set(cartoons.map((c) => c.id))
+  return Object.entries(doppelt).flatMap(([weicht, bleibt]): [number, number][] => (da.has(bleibt) && !da.has(Number(weicht)) ? [[Number(weicht), bleibt]] : []))
+}
+
+/** Warnt vor Cartoons, die nach Herkunft oder Studio ein Anime sein könnten, aber keinen Kandidaten haben (`ohneKandidat`). */
+function meldeOhneKandidat(cartoons: Title[], anime: Title[], roh: Record<string, CartoonEintrag>, erledigt: number[]): void {
+  for (const id of ohneKandidat(cartoons, anime, (c) => roh[String(c)]?.land, new Set(erledigt))) {
+    if (!(id in HERKUNFT_GEPRUEFT) && !(id in ZWILLING_AUSNAHMEN)) warn(`Cartoon ${id} nennt Japan oder ein Anime-Studio, trifft aber keinen Anime — zuordnen (ZWILLING_VON_HAND) oder in HERKUNFT_GEPRUEFT begründen`)
+  }
 }
 
 /** Füllt die leeren Adressen der neuen Wege; verneint ein Handbeleg genau die gefundene Seite, entfällt der Weg wieder. */
@@ -91,10 +104,12 @@ export function ordneCartoonsZuAnime(istTot: AdressQuellen['istTot']): void {
   if (mitBeleg.length) warn(`Handbeleg(e) für umgezogene Cartoons ${[...new Set(mitBeleg.map((b) => b.anilistId))].join(', ')} — auf den Anime-Titel umhängen`)
   if (weg.size) writeJson(`${OUT}/cartoons.json`, cartoons.filter((c) => !weg.has(c.id)))
   const bekannt = new Set(bisher.map(([c]) => c))
-  const umzug = [...bisher, ...zwillinge.filter((z) => !bekannt.has(z.cartoonId)).map((z) => [z.cartoonId, z.zwilling] as [number, number])]
+  const neue = [...zwillinge.map((z): [number, number] => [z.cartoonId, z.zwilling]), ...umzuegeDoppelter(cartoons)]
+  const umzug = [...bisher, ...neue.filter(([c]) => !bekannt.has(c))]
   if (umzug.length !== bisher.length) writeJson(UMZUG_DATEI, umzug)
   /* Die Anbieter kommen aus dem Cartoon (mit JustWatch-Adresse); ist er schon aus `cartoons.json`, aus dem rohen TMDB-Eintrag. */
   const rohAlle = readJson<Record<string, CartoonEintrag>>('data/cartoons.json', {})
+  meldeOhneKandidat(cartoons, anime, rohAlle, [...zwillinge, ...unsicher].map((z) => z.cartoonId))
   const tot = umzuegeMitTotemCartoon(umzug, rohAlle)
   if (tot.length) warn(`Umzug: Cartoon mit toter TMDB-Kennung, seine Anbieter kommen nicht an den Anime-Titel: ${tot.map(([c, a]) => `${c}→${a}`).join(', ')}`)
   const roh = ohneTote(rohAlle)

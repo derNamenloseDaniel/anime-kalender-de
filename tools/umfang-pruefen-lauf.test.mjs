@@ -89,6 +89,29 @@ try {
   git('update-ref', 'refs/remotes/origin/main', 'main')
   writeFileSync(join(R, 'tools/umfang-grenzen.json'), JSON.stringify(grenzen))
 
+  // --wurzel (Abfahrt des Zugs): anderer Ordner gegen dessen feste Zahlen; ohne Schalter misst derselbe Aufruf den eigenen Ordner (Überlänge 200, rot).
+  const anderer = join(R, 'anderer')
+  const wurzelLauf = (laenge, grenze) => {
+    writeFileSync(join(anderer, 'extension/b.js'), Array.from({ length: laenge - 1 }, (_, i) => `x${i}()`).join('\n') + '\n')
+    writeFileSync(join(anderer, 'tools/umfang-grenzen.json'), JSON.stringify({ ueberlaenge: { extension: { funktionen: 0, dateien: grenze, ketten: 0 } } }))
+    return lauf('--wurzel', anderer)
+  }
+  for (const o of ['extension', 'tools']) mkdirSync(join(anderer, o), { recursive: true })
+  execFileSync('git', ['init', '-q', '-b', 'main', anderer], { timeout: 30_000 })
+  // Datei im Index, im Ordner gelöscht: zählt nicht und stört nicht
+  writeFileSync(join(anderer, 'extension/weg.js'), 'x()\n')
+  execFileSync('git', ['-C', anderer, 'add', 'extension/weg.js'], { timeout: 30_000 })
+  rmSync(join(anderer, 'extension/weg.js'))
+  const haelt = wurzelLauf(850, 50)
+  assert.equal(haelt.exit, 0, 'anderer Ordner hält seine Zahl genau ein (50 ≤ 50), obwohl der eigene Ordner rot ist')
+  assert.equal(haelt.text, `Umfang in Ordnung (${anderer}, feste Zahlen).\n`)
+  const drueber = wurzelLauf(851, 50)
+  assert.equal(drueber.exit, 1, 'anderer Ordner eine Zeile darüber: rot')
+  assert.equal(drueber.text, '✖ extension: Überlänge der dateien 51 statt höchstens 50\n')
+  assert.notEqual(lauf('--wurzel').exit, 0, 'ohne Ordner: kein Urteil, nie grün')
+  assert.notEqual(lauf('--wurzel', join(R, 'fehlt')).exit, 0, 'Ordner fehlt: nie grün')
+  rmSync(anderer, { recursive: true, force: true })
+
   // Konvexität: a.js 790 Zeilen (ohne Überlänge), b.js 900 (Überlänge 100 = Grenze); zwei PR je +10 in a.js
   const zeilen = (n) => Array.from({ length: n - 1 }, (_, i) => `x${i}()`).join('\n') + '\n'
   const stand = (a) => vermessen(['extension/a.js', 'extension/b.js'], (p) => (p === 'extension/a.js' ? zeilen(a) : zeilen(900))).stand

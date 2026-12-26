@@ -1,16 +1,13 @@
 /**
- * Karte „Handlung“ im Detail-Panel (28.11.2026): Mit `satz` steht der Satz als Text, der Volltext erst nach dem Klick und keine
- * 200-Zeichen-Vorschau daneben; ohne `satz` bleibt alles wie vorher. Rendert `plotVon` → `HandlungAbschnitt`. Aufruf: `npm run check:logic`.
+ * Karte „Handlung“ im Detail-Panel (26.12.2026): nur unser Satz, nie der lange Text einer Quelle, kein Knopf „mehr anzeigen“, kein geliehener Text
+ * eines anderen Teils; ohne Satz der Hinweis. Rendert das echte `DetailPanel` mit Gruppendateien, wie sie bis dahin ausgeliefert wurden (`de`, `en`
+ * neben `satz`): Auch wenn ein Text ankäme, zeigte ihn die Karte nicht. Anime und Cartoons. Aufruf: `npm run check:logic`.
  */
-import { createElement as h } from 'react'
-import { renderToStaticMarkup } from 'react-dom/server'
-import type { FranchiseMember } from '../shared/types.ts'
-import type { Synopsis } from '../web/src/lib/data.ts'
-import { ignoriereCss } from '../tools/mini-dom.ts'
-ignoriereCss()
-await import('../web/src/lib/i18n-spaet.ts')
-const { HandlungAbschnitt } = await import('../web/src/components/detail/abschnitte.tsx')
-const { plotVon } = await import('../web/src/components/detail/plot.ts')
+import { act, createElement as h } from 'react'
+import { createRoot } from 'react-dom/client'
+import { attrappeUhr, ignoriereCss, installiereMiniDom } from '../tools/mini-dom.ts'
+import { synopsenDatei } from '../shared/synopsis-gruppe.ts'
+import type { Title } from '../shared/types.ts'
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
@@ -19,43 +16,106 @@ function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
   console.error(`  ✖ ${name}${gefunden === undefined ? '' : ` — gefunden: ${JSON.stringify(gefunden)}`}`)
 }
 
-const ANFANG = 'Asta und Yuno wurden gemeinsam ausgesetzt und wachsen als Rivalen auf.'
-const VOLL = `${ANFANG} ${'Beide wollen Magier-Kaiser werden und trainieren dafür jahrelang in verschiedenen Ritterorden. '.repeat(4)}ENDEVOLL`
-const SATZ = 'Ein Junge ohne Magie will trotzdem Magier-Kaiser werden.'
-const von = { id: 2, name: 'Staffel 1', al: 5 } as FranchiseMember
+const HINWEIS = 'Zu diesem Titel liegt uns noch keine Handlung vor. Sobald es Infos gibt, tragen wir sie nach.'
+const lang = (wer: string): string => `Langtext ${wer}. ${'Beide wollen Magier-Kaiser werden und trainieren jahrelang in verschiedenen Orden. '.repeat(6)}ENDEVOLL`
+const quelle = { name: 'anisearch.de', url: 'https://www.anisearch.de/anime/1,x' }
 
-function karte(opts: { synopsis?: Synopsis; ersatz?: { plot: Synopsis; von: FranchiseMember }; offen: boolean }): string {
-  const { plot } = plotVon({ synopsis: opts.synopsis, anilistId: 7, ersatz: opts.ersatz })
-  return renderToStaticMarkup(h(HandlungAbschnitt, { plot, t: (k: string) => k, plotOffen: opts.offen, setPlotOffen: () => {} }))
+/* Kennungen: Reihe 900100 (Staffel 1 bis 3), zwei Titel nur mit Englisch, zwei Cartoons, zwei Katalogtitel, einer mit gesperrter Datei. */
+const [S1, S2, S3, NUR_EN, NUR_EN_2, KATALOG, KATALOG_MIT, GESPERRT] = [900100, 900101, 900102, 900113, 900114, 900125, 900126, 900137]
+const [CARTOON, CARTOON_OHNE] = [-900110, -900111]
+const EINTRAEGE: Record<number, object> = {
+  [S1]: { de: lang('S1'), en: lang('en S1'), deSource: quelle, satz: 'Satz von Staffel 1.' },
+  [S3]: { en: 'Sequel to Season 2.' },
+  [NUR_EN]: { en: lang('en') },
+  [NUR_EN_2]: { en: lang('en'), satz: 'Satz zum englischen Text.' },
+  [KATALOG_MIT]: { de: lang('Katalog'), deSource: quelle },
+  [CARTOON]: { de: lang('Cartoon'), deSource: { name: 'themoviedb.org', url: 'https://www.themoviedb.org/tv/1' }, satz: 'Satz des Cartoons.' },
+  [CARTOON_OHNE]: { de: lang('Cartoon 2'), deSource: { name: 'themoviedb.org', url: 'https://www.themoviedb.org/tv/2' } },
+}
+const DATEIEN: Record<string, Record<number, object>> = {}
+for (const [id, e] of Object.entries(EINTRAEGE)) (DATEIEN[`${synopsenDatei(Number(id))}.json`] ??= {})[Number(id)] = e
+const GESPERRTE_DATEI = `${synopsenDatei(GESPERRT)}.json`
+
+const ort = { hash: '', pathname: '/', search: '', href: 'http://x/', origin: 'http://x' }
+const speicher = new Map<string, string>()
+const lager = { getItem: (k: string) => speicher.get(k) ?? null, setItem: (k: string, w: string) => void speicher.set(k, w), removeItem: (k: string) => void speicher.delete(k) }
+class Beobachter {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+}
+async function netz(adresse: unknown) {
+  const datei = /synopses\/([^?]+)/.exec(String(adresse))?.[1] ?? ''
+  const rumpf = DATEIEN[datei]
+  const status = datei === GESPERRTE_DATEI ? 403 : rumpf ? 200 : 404
+  return { ok: status === 200, status, json: async () => rumpf ?? {}, text: async () => '' }
+}
+Object.assign(globalThis, { IntersectionObserver: Beobachter, ResizeObserver: Beobachter, history: { replaceState() {}, pushState() {}, state: null }, location: ort, localStorage: lager, sessionStorage: lager })
+Object.assign(globalThis, { fetch: netz, cancelAnimationFrame() {}, requestAnimationFrame: () => 0 })
+ignoriereCss()
+const { DetailPanel } = await import('../web/src/components/DetailPanel.tsx')
+
+const dom = installiereMiniDom(
+  { ...attrappeUhr(), matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }), location: ort, scrollTo() {}, innerWidth: 400, getComputedStyle: () => ({}) } as never,
+  () => ({}),
+)
+Object.assign(document, { querySelector: () => null, querySelectorAll: () => [], title: 'Start' })
+Object.assign(Object.getPrototypeOf(dom.wurzel), { querySelector: () => null, closest: () => null })
+
+const titel = (id: number, mehr: object = {}): Title =>
+  ({ id, slug: `t-${id}`, al: Math.abs(id), format: 'TV', jpYear: 2020, titleDe: `Titel ${id}`, genres: [], keywords: [], streams: [], watchLinks: [], ...mehr }) as unknown as Title
+const REIHE = [S1, S2, S3].map((id, i) => titel(id, { franchiseId: S1, jpYear: 2020 + i, titleDe: `Probe Staffel ${i + 1}` }))
+
+/** Die Karte „Handlung“ im echten Panel des Titels, `undefined` ohne Karte; `vorher` ist im selben Panel zuerst offen. */
+async function karte(alle: Title[], id: number, vorher?: number): Promise<{ text: string; knoepfe: string[]; links: (string | null)[]; hinweis: boolean } | undefined> {
+  const wurzel = createRoot(dom.wurzel as unknown as Element)
+  const data = { titles: alle, titleById: new Map(alle.map((t) => [t.id, t])), releases: [], releaseBySlug: new Map(), events: [], eventsByDate: new Map(), nurUntertitelByTitle: new Map(), releasesByTitle: new Map(), meta: {} }
+  const e = { data, favorites: new Set<number>(), hidden: new Set(), onToggleFavorite() {}, onToggleHidden() {}, onClose() {}, onFilterBy() {}, onOpenTitle() {} }
+  for (const titleId of vorher === undefined ? [id] : [vorher, id]) {
+    await act(async () => wurzel.render(h(DetailPanel as never, { ...e, titleId } as never)))
+    await act(async () => void (await new Promise((fertig) => setTimeout(fertig, 5))))
+  }
+  const s = dom.wurzel.finde((k) => k.tagName === 'SECTION' && k.getAttribute('aria-label') === 'Handlung')[0]
+  const stand = s && {
+    text: s.textContent,
+    knoepfe: s.finde((k) => k.tagName === 'BUTTON').map((k) => k.textContent),
+    links: s.finde((k) => k.tagName === 'A').map((k) => k.getAttribute('href')),
+    hinweis: s.finde((k) => k.getAttribute('data-handlung-offen') !== null).length > 0,
+  }
+  await act(async () => wurzel.unmount())
+  return stand
 }
 
-const mit = karte({ synopsis: { de: VOLL, satz: SATZ }, offen: false })
-pruefe('mit Satz, zu: der Satz steht da', mit.includes(SATZ), mit)
-pruefe('mit Satz, zu: kein Volltext, keine Vorschau, kein „…“', !mit.includes('Asta und Yuno') && !mit.includes('ENDEVOLL') && !mit.includes('…'), mit)
-pruefe('mit Satz, zu: der Aufklapper „detail.plotMore“ ist da', mit.includes('detail.plotMore') && mit.includes('aria-expanded="false"'), mit)
+for (const [name, alle, id, satz] of [
+  ['Staffel 1 mit Satz und Langtext', REIHE, S1, 'Satz von Staffel 1.'],
+  ['Cartoon mit Satz und TMDB-Text', [titel(CARTOON)], CARTOON, 'Satz des Cartoons.'],
+  ['englischer Text und Satz', [titel(NUR_EN_2)], NUR_EN_2, 'Satz zum englischen Text.'],
+] as const) {
+  const k = await karte([...alle], id)
+  pruefe(`${name}: der Satz steht da, kein Langtext, kein Hinweis`, !!k && k.text.includes(satz) && !k.text.includes('Langtext') && !k.text.includes('ENDEVOLL') && !k.hinweis, k)
+  pruefe(`${name}: einziger Knopf ist die Quellenangabe, kein Link nach außen`, k?.knoepfe.join() === 'anime-kalender.de ⓘ' && k.links.length === 0, k)
+}
 
-const offen = karte({ synopsis: { de: VOLL, satz: SATZ }, offen: true })
-pruefe('mit Satz, offen: der Volltext steht da', offen.includes('ENDEVOLL'), offen)
-pruefe('mit Satz, offen: der Satz steht nicht zusätzlich da', !offen.includes(SATZ), offen)
+for (const [name, alle, id] of [
+  ['nur englischer Text', [titel(NUR_EN)], NUR_EN],
+  ['Staffel 2 ohne Eintrag', REIHE, S2],
+  ['Staffel 3 mit „Sequel to …“', REIHE, S3],
+  ['Cartoon nur mit TMDB-Text', [titel(CARTOON_OHNE)], CARTOON_OHNE],
+  ['Katalogtitel mit Text einer Quelle', [titel(KATALOG_MIT, { ohneSynchro: true })], KATALOG_MIT],
+] as const) {
+  const k = await karte([...alle], id)
+  pruefe(`${name}: der Hinweis und sonst nichts`, k?.text === `Handlung${HINWEIS}` && k.hinweis && k.knoepfe.length === 0 && k.links.length === 0, k)
+}
 
-const kurz = karte({ synopsis: { de: ANFANG, satz: ANFANG }, offen: false })
-pruefe('Satz gleich Text: kein Aufklapper', !kurz.includes('detail.plotMore'), kurz)
+pruefe('Katalogtitel ohne deutsche Synchro und ohne Eintrag: keine Karte', (await karte([titel(KATALOG, { ohneSynchro: true })], KATALOG)) === undefined)
+pruefe('Datei nicht ladbar: keine Karte, auch kein Hinweis (wir wissen es nicht)', (await karte([titel(GESPERRT)], GESPERRT)) === undefined)
 
-const ohne = karte({ synopsis: { de: VOLL }, offen: false })
-pruefe('ohne Satz, zu: Vorschau mit „…“, kein Volltext', ohne.includes(' …') && !ohne.includes('ENDEVOLL') && ohne.includes('detail.plotMore'), ohne)
-pruefe('ohne Satz, offen: Volltext', karte({ synopsis: { de: VOLL }, offen: true }).includes('ENDEVOLL'))
-const kurzOhne = karte({ synopsis: { de: ANFANG }, offen: false })
-pruefe('ohne Satz, kurzer Text: ganz, ohne Aufklapper', kurzOhne.includes(ANFANG) && !kurzOhne.includes('detail.plotMore'), kurzOhne)
+/* Wechsel im offenen Panel */
+const nachWechsel = await karte([...REIHE], S2, S1)
+pruefe('Wechsel von Staffel 1 zu Staffel 2: der Hinweis, nicht mehr der Satz von Staffel 1', !!nachWechsel?.hinweis && !nachWechsel.text.includes('Satz von'), nachWechsel)
+const nachFehlschlag = await karte([...REIHE, titel(GESPERRT)], GESPERRT, S1)
+pruefe('Wechsel zu einem Titel, dessen Datei fehlschlägt: der Satz des vorigen steht nicht mehr da', nachFehlschlag === undefined, nachFehlschlag)
 
-const ersatz = karte({ synopsis: undefined, ersatz: { plot: { de: VOLL, satz: SATZ }, von }, offen: false })
-pruefe('Ersatz aus der Reihe: Satz des Teils, Hinweis auf den Teil bleibt', ersatz.includes(SATZ) && !ersatz.includes('ENDEVOLL') && ersatz.includes('detail.plotVonTeil'), ersatz)
-
-const platzhalter = karte({ synopsis: { en: 'Sequel to X.', satz: 'Satz des Platzhalter-Titels.' }, ersatz: { plot: { de: VOLL, satz: SATZ }, von }, offen: false })
-pruefe('Platzhalter-Text durch Ersatz ersetzt: der Satz gehört dem Ersatz', platzhalter.includes(SATZ) && !platzhalter.includes('Platzhalter-Titels'), platzhalter)
-
-const englisch = karte({ synopsis: { en: `${'English plot. '.repeat(12)}ENDEEN`, satz: SATZ }, offen: false })
-pruefe('nur Englisch mit Satz, zu: Satz ohne „nur Englisch“-Hinweis', englisch.includes(SATZ) && !englisch.includes('detail.plotOnlyEnglish'), englisch)
-pruefe('nur Englisch mit Satz, offen: Hinweis „nur Englisch“', karte({ synopsis: { en: `${'English plot. '.repeat(12)}ENDEEN`, satz: SATZ }, offen: true }).includes('detail.plotOnlyEnglish'))
-
+dom.entferne()
 console.log(`check-handlung-satz-anzeige: ${verletzt === 0 ? 'alle Fälle grün' : `${verletzt} verletzt`}`)
 process.exit(verletzt === 0 ? 0 : 1)

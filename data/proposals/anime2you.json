@@ -1,15 +1,28 @@
 {
-  "scrapedAt": "2026-12-26T04:02:09.797Z",
+  "scrapedAt": "2026-12-26T12:01:59.328Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 8,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
-    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 4,
     "schon in einem Rubrik-Feed gelesen": 7,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 12,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 14,
+    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 2,
     "Sprachhinweis älter als 45 Tage": 5
   },
   "proposals": [
+    {
+      "articleTitle": "Zwei Anime-Neuzugänge ab sofort bei aniverse verfügbar",
+      "articleUrl": "https://www.anime2you.de/news/1089661/aniverse-berserk-und-mehr-verfuegbar/",
+      "publishedAt": "2026-12-26",
+      "category": "streaming",
+      "platforms": [
+        "primevideo",
+        "aniverse"
+      ],
+      "dates": [],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
     {
       "articleTitle": "aniverse kündigt vier neue Simulcasts für Winter 2027 an",
       "articleUrl": "https://www.anime2you.de/news/1089400/aniverse-vier-neue-winter-2027-simulcasts/",

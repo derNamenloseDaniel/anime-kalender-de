@@ -10,7 +10,7 @@ import { ReihenListe } from './reihen-liste.tsx'
 import { AntwortBereichOderNichts } from './kasten-leer.tsx'
 import { UnterDerAntwort } from './unter-der-antwort.tsx'
 import { SchlagworteAbschnitt } from './Schlagworte.tsx'
-import type { plotVon } from './plot.ts'
+import type { Plot } from './plot.ts'
 import type { usePanelAntwort } from './panel-antwort.ts'
 import type { useReiheZustand } from './panel-reihe-zustand.ts'
 import type { useReihenWechsel, useDiscAusgaben } from './panel-laden.ts'
@@ -30,9 +30,9 @@ interface PanelKoerperProps extends Pick<DetailPanelProps, 'data' | 'favorites' 
   a: ReturnType<typeof usePanelAntwort>
   discAusgaben: ReturnType<typeof useDiscAusgaben>
   discZuerst: boolean
-  plot: ReturnType<typeof plotVon>['plot']
+  plot: Plot | undefined
   asZiel: string | undefined
-  /** Inhaltsangabe und Aufklapp-Zustände (Handlung, Schlagworte, Genres). */
+  /** Angaben zur Handlung und Aufklapp-Zustände (Schlagworte, Genres). */
   s: ReturnType<typeof usePanelSynopse>
   reihenTeile: FranchiseMember[]
   reihenName: string
@@ -49,7 +49,7 @@ function legendeVon(p: PanelKoerperProps, t: Translate): string | undefined {
 export function PanelKoerper(p: PanelKoerperProps) {
   const { t } = useLang()
   const ruhe = usePanelRuhe(p.title, fragtKinoZuletzt(p.a.antwort))
-  const { title, today, jetzt, releases, favorites, verbindung, onToggleFavorite, a, s } = p
+  const { title, today, jetzt, releases, favorites, verbindung, onToggleFavorite, a } = p
   return (
     <div className="relative flex flex-col gap-3 px-4 pb-8">
       {/* Antwortzeile: erster Block nach der Bühne; der Kino-Banner trägt die Auskunft, dann schweigt der Kasten (design-regeln/detail-panel-reihenfolge-der-abschnitte-und-ihre-gruende-23.md, „Detail-Panel“). */}
@@ -85,7 +85,7 @@ export function PanelKoerper(p: PanelKoerperProps) {
         antwort={a.antwort}
         favorites={favorites}
         ruhe={ruhe}
-        handlung={<HandlungAbschnitt plot={p.plot} t={t} plotOffen={s.plotOffen} setPlotOffen={s.setPlotOffen} />}
+        handlung={<HandlungAbschnitt plot={p.plot} t={t} />}
         reihe={
           <ReihenListe
             reihenTeile={p.reihenTeile}

@@ -5,14 +5,6 @@ import { berlinToUtc } from '@shared/time.ts'
 
 export const KEYWORD_PREVIEW = 8
 
-/**
- * Wie viel von der Handlung ohne Klick zu sehen ist.
- *
- * 200 Zeichen sind etwa zwei Sätze — genug, um zu entscheiden, ob man
- * weiterlesen will, und kurz genug, dass alles Übrige im Bild bleibt.
- */
-export const PLOT_PREVIEW = 200
-
 export function downloadIcs(events: ReleaseEvent[], filename: string): void {
   const blob = new Blob([buildIcs(events, { calendarName: filename, erinnerung: true })], {
     type: 'text/calendar;charset=utf-8',

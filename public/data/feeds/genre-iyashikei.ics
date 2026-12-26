@@ -12,7 +12,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:auto-189123-netflix@2026-12-20@anime-kalender-de
-DTSTAMP:20261226T091326Z
+DTSTAMP:20261226T122619Z
 DTSTART;VALUE=DATE:20261220
 DTEND;VALUE=DATE:20261221
 SUMMARY:Blue Box: Staffel 2 – Folge 12/12
@@ -25,10 +25,10 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kikis-kleiner-lieferservice-prosieben-fun-2026-12@2026-12-22@anime-kale
  nder-de
-DTSTAMP:20261226T091326Z
+DTSTAMP:20261226T122619Z
 DTSTART;VALUE=DATE:20261222
 DTEND;VALUE=DATE:20261223
-SUMMARY:Kiki's Delivery Service (neu bei Prime Video) (laut Anime2You)
+SUMMARY:Kikis kleiner Lieferservice (neu bei Prime Video) (laut Anime2You)
 DESCRIPTION:Plattform: Prime Video\nRelease-Art: Film\nDer Film ist ab dies
  em Tag im Angebot.\nLaut Anime2You\, vom Anbieter noch nicht bestätigt.\n
  Uhrzeit noch nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter gen
@@ -39,10 +39,11 @@ END:VEVENT
 BEGIN:VEVENT
 UID:traenen-der-erinnerung-prosieben-fun-2026-12@2026-12-22@anime-kalender-
  de
-DTSTAMP:20261226T091326Z
+DTSTAMP:20261226T122619Z
 DTSTART;VALUE=DATE:20261222
 DTEND;VALUE=DATE:20261223
-SUMMARY:Only Yesterday (neu bei Prime Video) (laut Anime2You)
+SUMMARY:Tränen der Erinnerung: Only Yesterday (neu bei Prime Video) (laut 
+ Anime2You)
 DESCRIPTION:Plattform: Prime Video\nRelease-Art: Film\nDer Film ist ab dies
  em Tag im Angebot.\nLaut Anime2You\, vom Anbieter noch nicht bestätigt.\n
  Uhrzeit noch nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter gen
@@ -52,7 +53,7 @@ CATEGORIES:Prime Video
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-170577-disc@2027-02-19@anime-kalender-de
-DTSTAMP:20261226T091326Z
+DTSTAMP:20261226T122619Z
 DTSTART;VALUE=DATE:20270219
 DTEND;VALUE=DATE:20270220
 SUMMARY:Campfire Cooking in Another World with My Absurd Skill: Staffel 2 (

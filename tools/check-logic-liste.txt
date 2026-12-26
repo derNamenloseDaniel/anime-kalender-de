@@ -190,6 +190,7 @@ pipeline/check-bestand-vorher.ts
 pipeline/check-bild-und-synchro.ts
 pipeline/check-bookworm-dublette.ts
 pipeline/check-by-id-eingefroren.ts
+pipeline/check-animationsfilm.ts
 pipeline/check-cartoon-aufnahme-bau.ts
 pipeline/check-cartoon-aufnahme.ts
 pipeline/check-cartoon-belege-bau.ts
@@ -467,7 +468,6 @@ pipeline/check-handlung-eigen-hinweis.ts
 pipeline/check-handlung-eigen.ts
 pipeline/check-handlung-hinter-toggle.ts
 pipeline/check-handlung-offen.ts
-pipeline/check-handlung-quelle-panel.ts
 pipeline/check-handlung-quelle-zeile.ts
 pipeline/check-handlung-quelle.ts
 pipeline/check-handlung-satz-anzeige.ts
@@ -766,7 +766,6 @@ pipeline/check-pille-fuss-rand.ts
 pipeline/check-pille-nur-untertitel.ts
 pipeline/check-pillen-ziel.ts
 pipeline/check-plattform-rang.ts
-pipeline/check-plot-erschienen.ts
 pipeline/check-pokemon-staffeln.ts
 pipeline/check-poster-karte-saal.ts
 pipeline/check-premiere.ts

@@ -162,6 +162,7 @@ case "$LAUF" in
     S 12m "Anime2You" -- npm run data:anime2you
     S 8m "Sammelartikel (Vorschläge)" -- npm run data:sammelartikel
     S 15m "Westliche Animationsserien" -- npm run data:cartoons
+    S 15m "Westliche Animationsfilme" -- npm run data:animationsfilme
     S 15m "Reihen der westlichen Animationsserien" -- npm run data:cartoon-reihen
     S 20m "Deutsche Trailer" -- npm run data:trailer
     S 10m "YouTube-Kaufangebote" -- npm run data:youtube:kauf -- --limit 30

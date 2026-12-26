@@ -28,10 +28,10 @@ const ZWEI = 900604
 const DREI = 900605
 const HANDLUNG = 'Ein Junge zieht aus, um der Beste zu werden.'
 const INHALT: Record<string, unknown> = {
-  synopses: { [ID]: { de: HANDLUNG } },
-  [`synopses/${gruppeVon(ZWEI)}.json`]: { [ZWEI]: { de: HANDLUNG } },
+  synopses: { [ID]: { satz: HANDLUNG } },
+  [`synopses/${gruppeVon(ZWEI)}.json`]: { [ZWEI]: { satz: HANDLUNG } },
   [`disc/${gruppeVon(ZWEI)}.json`]: {},
-  [`synopses/${gruppeVon(DREI)}.json`]: { [DREI]: { de: HANDLUNG } },
+  [`synopses/${gruppeVon(DREI)}.json`]: { [DREI]: { satz: HANDLUNG } },
   'news.json': [ID, ZWEI].map((id) => ({ am: '2026-11-01', titelId: id, titel: 'Probe', slug: `probe-${id}`, meldungen: [{ art: 'neu', platform: 'netflix', anbieter: 'Netflix' }] })),
   'geschichte.json': {},
   'index.json': [],

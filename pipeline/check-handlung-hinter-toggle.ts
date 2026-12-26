@@ -1,7 +1,7 @@
 /**
- * Ein Titel mit eigenem deutschen Text im Repo (`data/handlung-eigen.yaml`) zeigt ihn, auch hinter dem Schalter „ohne deutsche Synchro“ (25.12.2026:
+ * Ein eigener deutscher Text im Repo (`data/handlung-eigen.yaml`) steht im Bestand, auch hinter dem Schalter „ohne deutsche Synchro“ (25.12.2026:
  * neun Januar-Starts zeigten nichts oder die Handlung des Vorgängers). Geprüft über den echten Aufrufer im Bau (`schreibeZusatzdateien`), an den
- * geschriebenen Gruppendateien und an dem, was das Panel daraus macht (`plotVon`). Kulisse über `AK_ROOT`, ohne Netz.
+ * geschriebenen Gruppendateien und an dem, was die Seite davon bekommt (`fuerAuslieferung`). Kulisse über `AK_ROOT`, ohne Netz.
  *
  * Aufruf: npx tsx pipeline/check-handlung-hinter-toggle.ts
  */
@@ -46,7 +46,7 @@ try {
 
   const { schreibeZusatzdateien } = await import('./bau/13-4-zusatzdateien.ts')
   const { gruppeVon } = await import('../shared/synopsis-gruppe.ts')
-  const { plotVon } = await import('../web/src/components/detail/plot.ts')
+  const { fuerAuslieferung } = await import('./lib/handlung-ausliefern.ts')
   const slim = [...SICHTBAR, ...MIT_QUELLE].map((id) => ({ id, titleRomaji: `T ${id}`, streams: [] }) as unknown as Title)
   const synopses = Object.fromEntries(MIT_QUELLE.map((id) => [id, { de: `Quelltext ${id}`, deSource: { name: 'themoviedb.org', url: `https://www.themoviedb.org/tv/${id}` } }]))
   /* Was vor dem Schritt schon am Eintrag steht (Ein-Satz-Handlung, deutsche Folgenzahl, Englisch, Plakat, aniSearch-Seite): bleibt. */
@@ -79,10 +79,9 @@ try {
   pruefe('hinter dem Schalter ohne eigenen Text: kein Eintrag', lies(OHNE_EIGENEN) === undefined, lies(OHNE_EIGENEN))
   pruefe('Titel in keiner Liste: kein Eintrag', lies(UNBEKANNT) === undefined, lies(UNBEKANNT))
 
-  /* Was das Panel daraus macht: der eigene Text, nicht die Handlung des Vorgängers. */
-  const vorgaenger = { plot: { de: 'Text des Vorgängers' }, von: { id: 1, name: 'Staffel 1' } as never }
-  const panel = plotVon({ synopsis: lies(HINTER[1]!) as never, anilistId: undefined, ersatz: vorgaenger }).plot
-  pruefe('Panel: eigener Text statt Vorgänger', panel?.text === `Eigener Text ${HINTER[1]}` && panel.vonTeil === undefined, panel)
+  /* Was die Seite davon bekommt: die Quellen, nicht den Text (26.12.2026). */
+  const seite = fuerAuslieferung(lies(HINTER[1]!) as never)
+  pruefe('Auslieferung: Quellen und Lizenz ohne den Text', JSON.stringify(seite.eigen) === JSON.stringify(lies(HINTER[1]!)?.eigen) && !JSON.stringify(seite).includes('Eigener Text'), seite)
 } finally {
   rmSync(wurzel, { recursive: true, force: true })
 }

@@ -325,7 +325,7 @@ function ImpressumHaftung() {
       <div>
         <h2 className="font-semibold text-ak-text">Urheberrecht</h2>
         <p>
-          Titelbilder stammen von TMDB, wo es dort ein Plakat gibt, sonst von AniList oder aniSearch; Titel und Beschreibungstexte von AniList und den jeweiligen
+          Titelbilder stammen von TMDB, wo es dort ein Plakat gibt, sonst von AniList oder aniSearch; Titel von AniList und den jeweiligen
           Rechteinhabern und werden hier lediglich eingebunden. Alle Marken- und Bildrechte liegen bei
           ihren Inhabern. Der Quellcode dieser Seite steht unter der MIT-Lizenz, die selbst gepflegten
           Termindaten unter CC BY 4.0 (<a className="underline" href="#/abo">Hinweise für Webseiten und Apps</a>).

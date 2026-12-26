@@ -68,7 +68,8 @@ export function zuAlt(body: string, hoechstens: number, jetzt: number): string |
 async function checkServer(site: Site, adresse: string): Promise<CheckResult> {
   const started = Date.now()
   try {
-    const res = await fetch(adresse, { redirect: 'error', signal: AbortSignal.timeout(TIMEOUT_MS) })
+    // `redirect: 'error'` kennt Cloudflare nicht: fetch wirft sofort, ohne eine Anfrage zu stellen (Fehlalarm am 26.12.2026)
+    const res = await fetch(adresse, { redirect: 'manual', signal: AbortSignal.timeout(TIMEOUT_MS) })
     const ms = Date.now() - started
     const body = await leseAnfang(res)
     const reason = res.status === 200 ? zuAlt(body, site.hoechstensMinutenAlt ?? 60, Date.now()) : `Server: HTTP ${res.status}`

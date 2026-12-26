@@ -79,6 +79,7 @@ console.log('\nRegel 3: offener Weg neben voll belegter Pille desselben Kanals:'
   const zwei = [prime({ kanal: 'Aniverse', dub: true }), prime({ kanal: 'aniverse', url: 'https://www.amazon.de/gp/video/detail/B0C9QB3TQ8' })]
   pruefe('Film: der offene zweite Verweis entfällt', bei(zwei, [], 'MOVIE') === 'primevideo(Aniverse)', bei(zwei, [], 'MOVIE'))
   pruefe('Serie: zwei Seiten eines Kanals bleiben (andere Folgen möglich)', bei(zwei, []).split(',').length === 2, bei(zwei, []))
+  pruefe('Serie: auch mit belegtem Bezugsweg weicht der offene Verweis keinem belegten Verweis', bei(zwei, [weg('Aniverse', 'B0BELEG000', { dubRanges: belegt })]) === 'primevideo(Aniverse),primevideo(aniverse)', bei(zwei, [weg('Aniverse', 'B0BELEG000', { dubRanges: belegt })]))
 }
 
 console.log('\nÜberschrift und leere Gruppen:')

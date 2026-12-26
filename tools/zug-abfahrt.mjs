@@ -29,13 +29,23 @@ export function istBotPfad(datei) {
   return BOT_PRAEFIXE.some((p) => datei.startsWith(p))
 }
 
-/** Aus `git log --format=%x01%H%x09%an --name-only`: Commits, die kein Bot-Commit auf Bot-Pfaden sind, je { sha, grund }. */
-export function fremdeCommits(log) {
-  const fremd = []
-  for (const block of log.split('\x01').slice(1)) {
+/** Format für `git log --name-only`, das leseCommits liest. */
+const LOG_FORMAT = '--format=%x01%H%x09%an'
+
+/** Commits aus einem Log mit LOG_FORMAT: { sha, autor, dateien }. */
+export function leseCommits(log) {
+  return log.split('\x01').slice(1).map((block) => {
     const [kopf, ...rest] = block.split('\n')
     const [sha, autor] = kopf.split('\t')
-    const ausserhalb = rest.map((z) => z.trim()).filter((d) => d !== '' && !istBotPfad(d))
+    return { sha, autor, dateien: rest.map((z) => z.trim()).filter(Boolean) }
+  })
+}
+
+/** Commits (leseCommits), die kein Bot-Commit auf Bot-Pfaden sind, je { sha, grund }. */
+export function fremdeCommits(commits) {
+  const fremd = []
+  for (const { sha, autor, dateien } of commits) {
+    const ausserhalb = dateien.filter((d) => !istBotPfad(d))
     if (!BOT_AUTOREN.includes(autor)) fremd.push({ sha, grund: `Autor ${autor}` })
     else if (ausserhalb.length > 0) fremd.push({ sha, grund: `Pfad ${ausserhalb[0]}` })
   }
@@ -87,7 +97,7 @@ export function holeBotStand(git, zugKopf) {
   let grund = ''
   for (let versuch = 1; versuch <= 2; versuch++) {
     git(['fetch', '--quiet', 'origin', 'main'])
-    const fremd = fremdeCommits(git(['log', '--format=%x01%H%x09%an', '--name-only', `${zugKopf}..origin/main`]))
+    const fremd = fremdeCommits(leseCommits(git(['log', LOG_FORMAT, '--name-only', `${zugKopf}..origin/main`])))
     if (fremd.length > 0) return { art: 'nein', grund: `fremde Commits auf main: ${fremd.map((f) => `${f.sha.slice(0, 9)} (${f.grund})`).join(', ')}` }
     const merge = mergeAuf(git, zugKopf, BOT_MERGE)
     if (merge.dateien) return { art: 'nein', grund: `Konflikt mit dem Bot-Stand in: ${merge.dateien.join(', ')}` }

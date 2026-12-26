@@ -5,7 +5,7 @@
 import { existsSync, mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import { ausnahmenZeile, fahrtenHeute, fremdeCommits, holeBotStand, istBotPfad, nachzug } from './zug-abfahrt.mjs'
+import { ausnahmenZeile, fahrtenHeute, fremdeCommits, holeBotStand, istBotPfad, leseCommits, nachzug } from './zug-abfahrt.mjs'
 import { bereiteFahrt, gitIn, main, start, urteil } from './zug-fahrt.mjs'
 import { BAU_DATEIEN, LISTEN_DATEIEN, ZUG_BOT_DATEIEN, mainGewinnt, nenne } from './zug-bau-dateien.mjs'
 
@@ -104,9 +104,9 @@ for (const [datei, soll] of [['public/data/titles.json', true], ['public/og/a.pn
 }
 {
   const log = `\x01${'a'.repeat(40)}\t${BOT}\npublic/data/a.json\ndata/b.json\n\n\x01${'b'.repeat(40)}\tgithub-actions[bot]\ntools/umfang-grenzen.json\n\n\x01${'c'.repeat(40)}\tDaniel\npublic/data/a.json\n\n\x01${'d'.repeat(40)}\tanime-kalender-bot\n`
-  const f = fremdeCommits(log)
+  const f = fremdeCommits(leseCommits(log))
   pruefe('Bot auf Bot-Pfaden zählt nicht, Bot auf tools/ und Mensch auf Daten zählen; Merge ohne Dateien vom Bot zählt nicht', JSON.stringify(f) === JSON.stringify([{ sha: 'b'.repeat(40), grund: 'Pfad tools/umfang-grenzen.json' }, { sha: 'c'.repeat(40), grund: 'Autor Daniel' }]), f)
-  pruefe('leeres Log → keine fremden', fremdeCommits('').length === 0)
+  pruefe('leeres Log → keine fremden', fremdeCommits(leseCommits('')).length === 0)
 }
 
 console.log('Tagesgrenze: Zählung auf origin/main seit Berliner Mitternacht')

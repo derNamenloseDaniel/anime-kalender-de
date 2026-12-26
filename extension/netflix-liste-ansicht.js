@@ -298,6 +298,7 @@ function ansichtKopf(o) {
   if (o.gemeldet > 0) neu('gemeldet', `${o.gemeldet} gemeldet`, 'Nur die gemeldeten Titel zeigen')
   kopf.appendChild(unten)
   if (globalThis.akNetflixStand?.aktuell) kopf.appendChild(ansichtStand(globalThis.akNetflixStand.aktuell, o.klick))
+  globalThis.AK_TAGESLIMIT?.hinweisAnhaengen(kopf)
   return { kopf, suche, tabelle: tabelle?.wurzel ?? null }
 }
 

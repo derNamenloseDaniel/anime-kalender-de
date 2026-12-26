@@ -320,5 +320,13 @@ const knopf = (wurzel, text) => finde(wurzel, (el) => el.tagName === 'BUTTON' &&
   pruefe('Zeile mit anderem Grund: kein Zusatz', !/Tage/.test(zellenZu('Netflix zeigt ihn nicht (E103)').textContent))
 }
 
+{
+  /* Am Tageslimit (26.12.2026) nennt der Kopf Grund und Uhrzeit der gezeigten Liste; `tageslimit.js` hängt die Zeile an. */
+  kontext.AK_TAGESLIMIT = { hinweisAnhaengen: (kopf) => kopf.appendChild({ className: 'ak-tageslimit-grund' }) }
+  pruefe('am Tageslimit steht der Hinweis im Kopf', baue({}).kopf.kinder.at(-1).className === 'ak-tageslimit-grund')
+  delete kontext.AK_TAGESLIMIT
+  pruefe('ohne tageslimit.js kein Hinweis', baue({}).kopf.kinder.at(-1).className === 'ak-kopf-unten')
+}
+
 console.log(fehler.length ? `\n✗ ${fehler.length} Fehler` : '\n✓ netflix-liste-ansicht: alle Zusicherungen halten')
 process.exit(fehler.length ? 1 : 0)

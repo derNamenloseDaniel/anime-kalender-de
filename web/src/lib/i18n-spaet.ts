@@ -1,4 +1,5 @@
-import { registriereSpaeteTexte } from './i18n-spaet-ablage.ts'
+import { KEYWORD_DE } from '@shared/mappings-keywords.ts'
+import { registriereSchlagworte, registriereSpaeteTexte } from './i18n-spaet-ablage.ts'
 import { TEXTE_ANTWORT } from './i18n-antwort.ts'
 
 /**
@@ -790,3 +791,4 @@ export const TEXTE_SPAET = {
 }
 
 registriereSpaeteTexte(TEXTE_SPAET)
+registriereSchlagworte(KEYWORD_DE)

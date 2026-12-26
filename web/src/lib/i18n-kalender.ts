@@ -76,7 +76,7 @@ export const TEXTE_KALENDER = {
   'kal.imAngebotFilmHinweis': 'Der Film ist ab diesem Tag im Angebot.',
   /* Mit Trennstelle (U+00AD): das lange Wort passt sonst nicht in die schmale Kachel und würde abgeschnitten. */
   'kal.erstausgabe': 'Erstver­öffentlichung',
-  'kal.erstausgabeHinweis': 'Erster Tag der deutschen Fassung, laut aniSearch.',
+  'kal.erstausgabeHinweis': 'Erster Tag der deutschen Fassung.',
   'kal.favorit': 'Favorit',
   'kal.startHinweis': 'Ab hier gibt es diese Staffel mit deutscher Synchro.',
   'kal.finaleHinweis': 'Letzte Folge der Staffel — danach ist sie auf Deutsch vollständig.',

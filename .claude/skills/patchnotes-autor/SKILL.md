@@ -1,6 +1,6 @@
 ---
 name: patchnotes-autor
-description: "Patch Notes („Neu auf der Webseite“) schreiben: vor jeder neuen oder geänderten Datei in data/patchnotes/. Eigene Zeile oder Thema, Schreibregeln, Vorrat."
+description: "Vor jeder neuen oder geänderten Datei in data/patchnotes/."
 ---
 
 # Patch-Notes-Autor: die Stimme der Webseite

@@ -34,7 +34,7 @@ erledigt werden kann (🟢 im Footer), wird **in derselben Antwort** erledigt �
 nicht für den nächsten Prompt aufgehoben, und schon gar nicht als Frage gestellt, ob es gewünscht
 sei. Ein Anstupsen von Daniel ist der Beweis, dass eine machbare Aufgabe stillgelegen hat. Ein
 laufender Hintergrundlauf ist kein Grund anzuhalten. Abschlussprüfung, die Abgrenzung zu 🟡/⏳/🙋
-und die Gründe, die ein Anhalten wirklich rechtfertigen, stehen im Skill `bis-nichts-mehr-offen-ist`.
+und die Gründe, die ein Anhalten wirklich rechtfertigen, stehen im Blatt `arbeitsablauf`.
 
 **Ein 🟢 im Footer der eigenen Endantwort ist ein Widerspruch** (Daniel, 22.09.2026: „warum
 grünes todo? wenn es auf mich gewartet hat, dann hätte es gelb sein müssen, wenn es auf nichts
@@ -42,7 +42,7 @@ gewartet hat, hättest du direkt weitermachen sollen"). Vor dem Absenden jede �
 Kann ich sie jetzt anfangen? Dann wird sie angefangen, nicht aufgeschrieben. Hängt sie an etwas,
 ist sie 🟡 oder 🙋 — mit dem Grund.
 
-**Der Satz „als nächstes mache ich X" ist ein Abbruch, kein Plan.** Die Ankündigung fühlt sich an wie Fortschritt und ersetzt ihn (zwei reale Fälle im Skill `bis-nichts-mehr-offen-ist`).
+**Der Satz „als nächstes mache ich X" ist ein Abbruch, kein Plan.** Die Ankündigung fühlt sich an wie Fortschritt und ersetzt ihn.
 
 **Zwei Griffe, ausnahmslos:**
 

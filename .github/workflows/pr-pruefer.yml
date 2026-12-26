@@ -39,6 +39,11 @@ concurrency:
   group: pr-pruefer-${{ inputs.pr }}
   cancel-in-progress: true
 
+env:
+  # Stehender git fetch: nach 60 s abbrechen, der Checkout versucht es erneut (tools/git-frist.mjs)
+  GIT_HTTP_LOW_SPEED_LIMIT: '1000'
+  GIT_HTTP_LOW_SPEED_TIME: '60'
+
 jobs:
   # Ziel prüfen (tools/pr-pruefer-start.mjs, Skript aus main): offener, prüfpflichtiger PR (kein Entwurf, Fork, daten/, zug-fahrt,
   # zug-probe; Basis main oder zug), Kopf noch der aus `sha`. Sonst `los=0` und alle Jobs danach entfallen.

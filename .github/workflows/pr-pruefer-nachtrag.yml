@@ -38,6 +38,11 @@ concurrency:
   group: ${{ github.event_name == 'issue_comment' && startsWith(github.event.comment.body, '## Nachtrag (Abnahme Dirigent') && 'abnahme-freigabe-' || 'pr-pruefer-nachtrag-' }}${{ github.event_name == 'pull_request_target' && 'basis-' || '' }}${{ github.event.issue.number || github.event.workflow_run.head_sha || github.event.pull_request.number }}${{ github.event.workflow_run.conclusion == 'cancelled' && '-abgebrochen' || '' }}
   cancel-in-progress: false
 
+env:
+  # Stehender git fetch: nach 60 s abbrechen, der Checkout versucht es erneut (tools/git-frist.mjs)
+  GIT_HTTP_LOW_SPEED_LIMIT: '1000'
+  GIT_HTTP_LOW_SPEED_TIME: '60'
+
 jobs:
   neustart:
     name: Prüfer neu starten

@@ -59,6 +59,11 @@ concurrency:
   group: zug-fahrt
   cancel-in-progress: false
 
+env:
+  # Stehender git fetch: nach 60 s abbrechen, der Checkout versucht es erneut (tools/git-frist.mjs)
+  GIT_HTTP_LOW_SPEED_LIMIT: '1000'
+  GIT_HTTP_LOW_SPEED_TIME: '60'
+
 jobs:
   fahrt:
     name: Fahrt
@@ -91,6 +96,8 @@ jobs:
 
       # Der Merge von main in den Zug braucht den ganzen Verlauf (der Checkout holt nur den Kopf).
       - name: Verlauf holen und Kennung setzen
+        env:
+          GIT_HTTP_LOW_SPEED_TIME: '300' # der ganze Verlauf braucht 2 bis 3 min, der Server rechnet dabei länger still
         run: |
           # Ein vorübergehender Netzfehler darf die Fahrt nicht kippen (Orchester-Bericht 14.12.2026, Issue 4420): dreimal, Pausen 10 s und 30 s.
           if [ "$(git rev-parse --is-shallow-repository)" = true ]; then

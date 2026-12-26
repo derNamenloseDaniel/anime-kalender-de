@@ -78,6 +78,11 @@ concurrency:
   group: ${{ (github.event_name == 'push' && github.actor == 'anime-kalender-daten[bot]') && format('app-push-{0}', github.run_id) || 'bau' }}
   cancel-in-progress: false
 
+env:
+  # Stehender git fetch: nach 60 s abbrechen, der Checkout versucht es erneut (tools/git-frist.mjs)
+  GIT_HTTP_LOW_SPEED_LIMIT: '1000'
+  GIT_HTTP_LOW_SPEED_TIME: '60'
+
 jobs:
   # Zwei Merges im Abstand von Sekunden lösen zwei Push-Läufe aus; der erste baut `main` schon mit beiden (11.10.2026: 12:05:32/37 und
   # 12:36:12/17). Der zweite überspringt den Bau, wenn nach seinem Auslöser schon ein Bau-Commit auf main steht.

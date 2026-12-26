@@ -1,5 +1,5 @@
 {
-  "scrapedAt": "2026-12-26T00:03:27.967Z",
+  "scrapedAt": "2026-12-26T04:02:09.797Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 8,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
@@ -7,7 +7,7 @@
     "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 4,
     "schon in einem Rubrik-Feed gelesen": 7,
     "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 12,
-    "Sprachhinweis älter als 45 Tage": 6
+    "Sprachhinweis älter als 45 Tage": 5
   },
   "proposals": [
     {
@@ -399,7 +399,7 @@
         }
       ],
       "dub": "ja",
-      "alreadyCurated": false
+      "alreadyCurated": true
     },
     {
       "articleTitle": "Letzte Chance vor Weihnachten: Amazon lockt mit XXL-Anime-Schnäppchen",
@@ -754,7 +754,7 @@
         }
       ],
       "dub": "unklar",
-      "alreadyCurated": false,
+      "alreadyCurated": true,
       "sammel": [
         {
           "titel": "Durarara!!",

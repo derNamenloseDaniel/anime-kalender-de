@@ -1,17 +1,18 @@
 /*
-  Cartoons tragen eine negative Kennung und haben keine Gruppendatei (Befund U-07):
-  `loadDiscAusgaben(-5)` und `loadSynopsis(-5)` dürfen nichts abrufen (`disc/-5.json` gibt es nicht)
-  und liefern das leere Ergebnis; eine positive Kennung (37) fragt Gruppe 5 an.
+  Cartoons tragen eine negative Kennung und haben keine Disc-Ausgaben (Befund U-07):
+  `loadDiscAusgaben(-5)` darf nichts abrufen (`disc/-5.json` gibt es nicht) und liefert das leere Ergebnis;
+  ihre Handlung steht in eigenen Dateien (`synopses/c5.json`, 26.12.2026). Eine positive Kennung (37) fragt Gruppe 5 an.
   Der Abruf ist über `globalThis.fetch` gestubbt; geprüft wird der echte Aufrufweg `loadJson`.
 */
 import assert from 'node:assert/strict'
-import { gruppeVon } from '../shared/synopsis-gruppe.ts'
+import { SYNOPSEN_DATEIEN, gruppeVon, synopsenDatei } from '../shared/synopsis-gruppe.ts'
 import { loadDiscAusgaben, loadSynopsis } from '../web/src/lib/data.ts'
 
 const abgerufen: string[] = []
 globalThis.fetch = (async (adresse: unknown) => {
   const a = String(adresse)
   abgerufen.push(a)
+  if (a.includes('synopses/c5.json')) return new Response(JSON.stringify({ [-37]: { de: 'Cartoon' } }), { status: 200, headers: { 'content-type': 'application/json' } })
   const gruppe = /(disc|synopses)\/(-?\d+)\.json/.exec(a)
   if (gruppe && gruppe[2] === '5') {
     const inhalt = gruppe[1] === 'disc' ? { 37: [['Box 1', 'b', 'g', '2020-01-01', 1]] } : { 37: { de: 'Text' } }
@@ -21,7 +22,7 @@ globalThis.fetch = (async (adresse: unknown) => {
 }) as typeof fetch
 
 function dateien(): string[] {
-  return abgerufen.map((a) => /(disc|synopses)\/-?\d+\.json/.exec(a)?.[0] ?? a)
+  return abgerufen.map((a) => /(disc|synopses)\/[-c]?\d+\.json/.exec(a)?.[0] ?? a)
 }
 
 // gruppeVon: reine Funktion mit festen Werten
@@ -34,10 +35,15 @@ assert.equal(gruppeVon(-1), undefined)
 assert.equal(gruppeVon(1.5), undefined)
 assert.equal(gruppeVon(Number.NaN), undefined)
 
-// negative Kennung: kein Abruf, leeres Ergebnis
+// synopsenDatei: Anime und Cartoons mit derselben Gruppe haben verschiedene Dateien
+assert.deepEqual([0, 37, 31, 32, -37, -31, -32, -1, 1.5, Number.NaN].map(synopsenDatei), ['0', '5', '31', '0', 'c5', 'c31', 'c0', 'c1', undefined, undefined])
+assert.equal(SYNOPSEN_DATEIEN.length, 64)
+assert.equal(new Set(SYNOPSEN_DATEIEN).size, 64)
+assert.ok([0, 31, 37, -1, -31, -32].every((id) => SYNOPSEN_DATEIEN.includes(synopsenDatei(id)!)))
+
+// negative Kennung: keine Disc-Datei, leeres Ergebnis
 assert.deepEqual(await loadDiscAusgaben(-5), [])
-assert.equal(await loadSynopsis(-5), undefined)
-assert.deepEqual(dateien(), [], 'negative Kennung darf nichts abrufen')
+assert.deepEqual(dateien(), [], 'negative Kennung darf keine Disc-Datei abrufen')
 
 // positive Kennung: genau die eigene Gruppe, mit Inhalt
 assert.deepEqual(await loadDiscAusgaben(37), [['Box 1', 'b', 'g', '2020-01-01', 1]])
@@ -49,8 +55,13 @@ assert.deepEqual(await loadDiscAusgaben(69), [])
 assert.equal(await loadSynopsis(69), undefined)
 assert.equal(dateien().length, 2, 'Gruppe 5 nur einmal abrufen')
 
-// weitere negative Kennung nach einem positiven Abruf: weiterhin kein Abruf
-await loadDiscAusgaben(-69)
-await loadSynopsis(-69)
-assert.equal(dateien().length, 2)
-console.log('ok: negative Kennung ruft weder disc noch synopses ab')
+// Cartoon: eigene Datei, nicht die gemerkte Anime-Gruppe 5; die zweite Kennung der Gruppe kommt aus dem Speicher
+assert.deepEqual(await loadDiscAusgaben(-69), [])
+assert.deepEqual(await loadSynopsis(-37), { de: 'Cartoon' })
+assert.equal(await loadSynopsis(-69), undefined)
+assert.deepEqual(dateien(), ['disc/5.json', 'synopses/5.json', 'synopses/c5.json'])
+
+// nicht ganzzahlig: kein Abruf
+assert.equal(await loadSynopsis(1.5), undefined)
+assert.equal(dateien().length, 3)
+console.log('ok: negative Kennung ruft keine Disc-Datei ab, ihre Handlung aus synopses/c<n>.json')

@@ -1,7 +1,7 @@
-# Belege ohne Fundstelle (54)
+# Belege ohne Fundstelle (57)
 
 Je Adresse die Titel, für die die letzte Lesung keine Zeile mit Titel und Termin gefunden hat (Fundstelle nur außerhalb des Bildausschnitts zählt nicht; Adressen ohne zugeordneten Titel und aniSearch-Kurzadressen neben ihrer Slug-Form fehlen). Von Hand prüfen: steht der Name im Seitentext, hat das Lesen die Marke verloren (der Lauf meldet es als Warnung „stehen im Seitentext, haben aber keine Marke“); sonst nennt der Artikel den Titel oder den Termin nicht, oder in verschiedenen Zeilen. Fehlt eines davon, ist der Beleg hinfällig und der Termin braucht eine andere Quelle.
-Stand je Titel (89): 13 durch eine andere Adresse mit demselben Tag markiert, 11 von Hand belegt, 63 unsicher, 2 ungeprüft.
+Stand je Titel (94): 14 durch eine andere Adresse mit demselben Tag markiert, 11 von Hand belegt, 63 unsicher, 6 ungeprüft.
 
 - https://www.anime2you.de/news/1044447/miss-kobayashis-dragon-maid-steelbook-edition/ (gelesen 2026-12-15) — Kobayashi-san Chi no Maidragon S (107717) [unsicher 2026-12-24: Staffel 2 Steelbook mit deutscher Sprache; der Termin 6.11. dort ist überholt (heute 4.12.)]
 - https://www.anisearch.de/article/185053,gods-games-we-play-gesamtausgabe-blu-ray (gelesen 2026-11-07) — Kami wa Game ni Ueteiru. (144176) [unsicher 2026-12-24: einzige Quelle, kein Abruf erlaubt; der Termin trägt schon „≈“]
@@ -29,7 +29,7 @@ Stand je Titel (89): 13 durch eine andere Adresse mit demselben Tag markiert, 11
 - https://news.animationdigitalnetwork.com/de/2026/11/03/adn-bringt-tv-app-heraus-streame-anime-auf-fernseher-und-konsole/ (gelesen 2026-12-25) — Shingeki no Kyojin (16498) [unsicher 2026-12-24: ADN wird nicht abgerufen; Zeile mit Titel und Termin nicht nachgelesen]
 - https://www.joyn.de/serien/clannad-dpp0mkvw37d3 (gelesen 2026-11-07) — ＣＬＡＮＮＡＤ -クラナド- (2167) [unsicher 2026-12-24: Joyn wird nicht abgerufen; einzige Quelle der Meldung], ＣＬＡＮＮＡＤ ~After Story~ クラナド アフターストーリー (4181) [unsicher 2026-12-24: Joyn wird nicht abgerufen; einzige Quelle der Meldung]
 - https://www.anime2you.de/news/1068595/28-blu-ray-verschiebungen/ (gelesen 2026-12-16) — Bishoujo Senshi Sailor Moon R (740) [belegt 2026-12-24: Sailor Moon Staffel 2 auf 20.11., Kaiju No. 8 Staffel 2 Komplettbox auf 5.3.], Kaiju No. 8 – Staffel 2 – Komplettbox (178754) [belegt 2026-12-24: Sailor Moon Staffel 2 auf 20.11., Kaiju No. 8 Staffel 2 Komplettbox auf 5.3.]
-- https://www.joyn.de/serien/yaiba-samurai-legend (gelesen 2026-12-14) — Shin Samurai-den YAIBA (177476) [anderswo markiert]
+- https://www.joyn.de/serien/yaiba-samurai-legend (gelesen 2026-12-26) — Shin Samurai-den YAIBA (177476) [anderswo markiert]
 - https://news.animationdigitalnetwork.com/de/2026/11/02/i-parry-everything-jetzt-auf-deutsch-im-stream-bei-adn/ (gelesen 2026-12-06) — Ore wa Subete wo [Parry] Suru: Gyaku Kanchigai no Sekai Saikyou wa Boukensha ni Naritai (170695) [unsicher 2026-12-24: ADN wird nicht abgerufen; Zeile mit Titel und Termin nicht nachgelesen]
 - https://www.joyn.de/serien/to-love-ru-darkness (gelesen 2026-11-13) — To Love Ru: Darkness 2nd (20995) [unsicher 2026-12-24: Joyn wird nicht abgerufen; einzige Quelle der Meldung], To LOVEる -とらぶる- ダークネス (13663) [unsicher 2026-12-24: Joyn wird nicht abgerufen; einzige Quelle der Meldung]
 - https://www.joyn.de/filme/akira (gelesen 2026-11-30) — Akira (47) [unsicher 2026-12-24: Joyn wird nicht abgerufen; einzige Quelle der Meldung]
@@ -53,7 +53,10 @@ Stand je Titel (89): 13 durch eine andere Adresse mit demselben Tag markiert, 11
 - https://news.animationdigitalnetwork.com/de/2026/12/21/dan-da-dan-staffel-3-juli-2027-film-2028/ (gelesen 2026-12-24) — Dan Da Dan (171018) [unsicher 2026-12-24: ADN wird nicht abgerufen; Zeile mit Titel und Termin nicht nachgelesen], Dan Da Dan: Staffel 2 (185660) [unsicher 2026-12-24: ADN wird nicht abgerufen; Zeile mit Titel und Termin nicht nachgelesen]
 - https://news.animationdigitalnetwork.com/de/2026/12/21/my-hero-academia-neuer-film/ (gelesen 2026-12-24) — Boku no Hero Academia (21459) [unsicher 2026-12-24: ADN wird nicht abgerufen; Zeile mit Titel und Termin nicht nachgelesen], My Hero Academia Season 2 (21856) [unsicher 2026-12-24: ADN wird nicht abgerufen; Zeile mit Titel und Termin nicht nachgelesen]
 - https://news.animationdigitalnetwork.com/de/2026/12/18/dreamland-neues-visual-zum-finale/ (gelesen 2026-12-24) — Dreamland (-204084) [anderswo markiert]
-- https://www.joyn.de/filme/z-wie-zorro-der-film (gelesen 2026-12-24) — Z wie Zorro – Der Film (5000001) [anderswo markiert]
+- https://www.anime2you.de/news/1088208/streaming-guide-52-2026/ (gelesen 2026-12-24) — Kenpuu Denki Berserk (33) [anderswo markiert], Das letzte Einhorn (5000004), Oshi no Ko: Mein Star (150672)
 - https://www.joyn.de/filme/nausicaae-prinzessin-aus-dem-tal-der-winde (gelesen 2026-12-24) — Nausicaä of the Valley of the Wind (572) [unsicher 2026-12-24: Joyn wird nicht abgerufen; einzige Quelle der Meldung]
 - https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/ (gelesen 2026-12-24) — The Tri-Magicathlon Divine Visionary Final Exam Arc (177704) [unsicher 2026-12-24: dort als „Mashle“ Staffel 3: Start 9.1.2027, Deutsch mit offenem Termin]
 - https://de.wikipedia.org/wiki/Yashahime:_Princess_Half-Demon (gelesen 2026-12-25) — Yashahime: Princess Half-Demon (118399), Yashahime: Princess Half-Demon - The Second Act (131264)
+- https://www.anime2you.de/news/611818/crunchyroll-vier-katalog-neuzugaenge/ (gelesen 2026-12-26) — Play It Cool, Guys (147885)
+- https://www.anime2you.de/news/576051/crunchyroll-fuenf-sommer-simuldubs-2022/ (gelesen 2026-12-26) — ORIENT: Awajishima Gekitou-hen (146637)
+- https://www.disneyplus.com/de-de/browse/entity-f81ee1cb-3794-4631-a8ff-adcf2c10e1f5 (gelesen 2026-12-26) — Disney Twisted-Wonderland: THE ANIMATION - Season 2: EPISODE of SAVANACLAW (202282) [anderswo markiert]

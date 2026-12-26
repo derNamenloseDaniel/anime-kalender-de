@@ -5328,5 +5328,802 @@
     "inhaltAm": "2026-12-22"
   },
   "cr-GY4PD7Z06": {},
-  "concrete-revolutio-the-last-song-primevideo": {}
+  "concrete-revolutio-the-last-song-primevideo": {},
+  "arrietty-prosieben-fun-2026-12": {
+    "tmdbId": 51739,
+    "fsk": 0,
+    "justwatchUrl": "https://www.themoviedb.org/movie/51739-jie-rigurashinoariettei/watch?locale=DE",
+    "offers": [
+      {
+        "name": "Netflix",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Netflix Kids",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Joyn Plus",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Netflix Standard with Ads",
+        "kind": "flatrate"
+      },
+      {
+        "name": "ProSieben Fun Amazon Channel",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Seven Entertainment Amazon Channel",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Apple TV Store",
+        "kind": "rent"
+      },
+      {
+        "name": "Amazon Video",
+        "kind": "rent"
+      },
+      {
+        "name": "YouTube",
+        "kind": "rent"
+      },
+      {
+        "name": "MagentaTV",
+        "kind": "rent"
+      },
+      {
+        "name": "maxdome Store",
+        "kind": "rent"
+      },
+      {
+        "name": "Sky Store",
+        "kind": "rent"
+      },
+      {
+        "name": "Videoload",
+        "kind": "rent"
+      },
+      {
+        "name": "Freenet meinVOD",
+        "kind": "rent"
+      }
+    ],
+    "providers": [
+      "netflix",
+      "joyn",
+      "primevideo"
+    ],
+    "inhaltAm": "2026-12-26"
+  },
+  "das-schloss-im-himmel-prosieben-fun-2026-12": {
+    "tmdbId": 10515,
+    "fsk": 6,
+    "justwatchUrl": "https://www.themoviedb.org/movie/10515-tian-kong-no-cheng-rapiyuta/watch?locale=DE",
+    "offers": [
+      {
+        "name": "Netflix",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Joyn Plus",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Netflix Standard with Ads",
+        "kind": "flatrate"
+      },
+      {
+        "name": "ProSieben Fun Amazon Channel",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Seven Entertainment Amazon Channel",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Apple TV Store",
+        "kind": "rent"
+      },
+      {
+        "name": "Amazon Video",
+        "kind": "rent"
+      },
+      {
+        "name": "YouTube",
+        "kind": "rent"
+      },
+      {
+        "name": "MagentaTV",
+        "kind": "rent"
+      },
+      {
+        "name": "maxdome Store",
+        "kind": "rent"
+      },
+      {
+        "name": "Sky Store",
+        "kind": "rent"
+      },
+      {
+        "name": "Videoload",
+        "kind": "rent"
+      },
+      {
+        "name": "Freenet meinVOD",
+        "kind": "rent"
+      }
+    ],
+    "providers": [
+      "netflix",
+      "joyn",
+      "primevideo"
+    ],
+    "inhaltAm": "2026-12-26"
+  },
+  "das-wandelnde-schloss-prosieben-fun-2026-12": {
+    "tmdbId": 4935,
+    "fsk": 6,
+    "justwatchUrl": "https://www.themoviedb.org/movie/4935-hauruno-dong-ku-cheng/watch?locale=DE",
+    "offers": [
+      {
+        "name": "Netflix",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Joyn Plus",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Netflix Standard with Ads",
+        "kind": "flatrate"
+      },
+      {
+        "name": "ProSieben Fun Amazon Channel",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Seven Entertainment Amazon Channel",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Apple TV Store",
+        "kind": "rent"
+      },
+      {
+        "name": "Amazon Video",
+        "kind": "rent"
+      },
+      {
+        "name": "YouTube",
+        "kind": "rent"
+      },
+      {
+        "name": "MagentaTV",
+        "kind": "rent"
+      },
+      {
+        "name": "maxdome Store",
+        "kind": "rent"
+      },
+      {
+        "name": "Sky Store",
+        "kind": "rent"
+      },
+      {
+        "name": "Videoload",
+        "kind": "rent"
+      },
+      {
+        "name": "Freenet meinVOD",
+        "kind": "rent"
+      }
+    ],
+    "providers": [
+      "netflix",
+      "joyn",
+      "primevideo"
+    ],
+    "inhaltAm": "2026-12-26"
+  },
+  "der-mohnblumenberg-prosieben-fun-2026-12": {
+    "tmdbId": 83389,
+    "fsk": 0,
+    "justwatchUrl": "https://www.themoviedb.org/movie/83389-kokuriko-ban-kara/watch?locale=DE",
+    "offers": [
+      {
+        "name": "Netflix",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Joyn Plus",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Netflix Standard with Ads",
+        "kind": "flatrate"
+      },
+      {
+        "name": "ProSieben Fun Amazon Channel",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Seven Entertainment Amazon Channel",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Apple TV Store",
+        "kind": "rent"
+      },
+      {
+        "name": "Amazon Video",
+        "kind": "rent"
+      },
+      {
+        "name": "YouTube",
+        "kind": "rent"
+      },
+      {
+        "name": "MagentaTV",
+        "kind": "rent"
+      },
+      {
+        "name": "maxdome Store",
+        "kind": "rent"
+      },
+      {
+        "name": "Sky Store",
+        "kind": "rent"
+      },
+      {
+        "name": "Videoload",
+        "kind": "rent"
+      },
+      {
+        "name": "Verleihshop",
+        "kind": "rent"
+      },
+      {
+        "name": "Freenet meinVOD",
+        "kind": "rent"
+      }
+    ],
+    "providers": [
+      "netflix",
+      "joyn",
+      "primevideo"
+    ],
+    "inhaltAm": "2026-12-26"
+  },
+  "kikis-kleiner-lieferservice-prosieben-fun-2026-12": {
+    "tmdbId": 16859,
+    "fsk": 0,
+    "justwatchUrl": "https://www.themoviedb.org/movie/16859-mo-nu-no-zhai-ji-bian/watch?locale=DE",
+    "offers": [
+      {
+        "name": "Netflix",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Joyn Plus",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Netflix Standard with Ads",
+        "kind": "flatrate"
+      },
+      {
+        "name": "ProSieben Fun Amazon Channel",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Seven Entertainment Amazon Channel",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Apple TV Store",
+        "kind": "rent"
+      },
+      {
+        "name": "Amazon Video",
+        "kind": "rent"
+      },
+      {
+        "name": "YouTube",
+        "kind": "rent"
+      },
+      {
+        "name": "MagentaTV",
+        "kind": "rent"
+      },
+      {
+        "name": "maxdome Store",
+        "kind": "rent"
+      },
+      {
+        "name": "Sky Store",
+        "kind": "rent"
+      },
+      {
+        "name": "Videoload",
+        "kind": "rent"
+      },
+      {
+        "name": "Freenet meinVOD",
+        "kind": "rent"
+      }
+    ],
+    "providers": [
+      "netflix",
+      "joyn",
+      "primevideo"
+    ],
+    "inhaltAm": "2026-12-26"
+  },
+  "nausicaae-prosieben-fun-2026-12": {
+    "tmdbId": 81,
+    "fsk": 12,
+    "justwatchUrl": "https://www.themoviedb.org/movie/81-feng-no-gu-nonaushika/watch?locale=DE",
+    "offers": [
+      {
+        "name": "Netflix",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Joyn Plus",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Netflix Standard with Ads",
+        "kind": "flatrate"
+      },
+      {
+        "name": "ProSieben Fun Amazon Channel",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Seven Entertainment Amazon Channel",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Apple TV Store",
+        "kind": "rent"
+      },
+      {
+        "name": "Amazon Video",
+        "kind": "rent"
+      },
+      {
+        "name": "YouTube",
+        "kind": "rent"
+      },
+      {
+        "name": "MagentaTV",
+        "kind": "rent"
+      },
+      {
+        "name": "maxdome Store",
+        "kind": "rent"
+      },
+      {
+        "name": "Sky Store",
+        "kind": "rent"
+      },
+      {
+        "name": "Videoload",
+        "kind": "rent"
+      },
+      {
+        "name": "Freenet meinVOD",
+        "kind": "rent"
+      }
+    ],
+    "providers": [
+      "netflix",
+      "joyn",
+      "primevideo"
+    ],
+    "inhaltAm": "2026-12-26"
+  },
+  "pom-poko-prosieben-fun-2026-12": {
+    "tmdbId": 15283,
+    "fsk": 6,
+    "justwatchUrl": "https://www.themoviedb.org/movie/15283-ping-cheng-li-he-zhan-ponpoko/watch?locale=DE",
+    "offers": [
+      {
+        "name": "Netflix",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Joyn Plus",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Netflix Standard with Ads",
+        "kind": "flatrate"
+      },
+      {
+        "name": "ProSieben Fun Amazon Channel",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Seven Entertainment Amazon Channel",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Apple TV Store",
+        "kind": "rent"
+      },
+      {
+        "name": "Amazon Video",
+        "kind": "rent"
+      },
+      {
+        "name": "YouTube",
+        "kind": "rent"
+      },
+      {
+        "name": "MagentaTV",
+        "kind": "rent"
+      },
+      {
+        "name": "maxdome Store",
+        "kind": "rent"
+      },
+      {
+        "name": "Sky Store",
+        "kind": "rent"
+      },
+      {
+        "name": "Videoload",
+        "kind": "rent"
+      },
+      {
+        "name": "Freenet meinVOD",
+        "kind": "rent"
+      }
+    ],
+    "providers": [
+      "netflix",
+      "joyn",
+      "primevideo"
+    ],
+    "inhaltAm": "2026-12-26"
+  },
+  "stimme-des-herzens-prosieben-fun-2026-12": {
+    "tmdbId": 37797,
+    "fsk": 0,
+    "justwatchUrl": "https://www.themoviedb.org/movie/37797-er-osumaseba/watch?locale=DE",
+    "offers": [
+      {
+        "name": "Netflix",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Netflix Kids",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Joyn Plus",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Netflix Standard with Ads",
+        "kind": "flatrate"
+      },
+      {
+        "name": "ProSieben Fun Amazon Channel",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Seven Entertainment Amazon Channel",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Apple TV Store",
+        "kind": "rent"
+      },
+      {
+        "name": "Amazon Video",
+        "kind": "rent"
+      },
+      {
+        "name": "YouTube",
+        "kind": "rent"
+      },
+      {
+        "name": "MagentaTV",
+        "kind": "rent"
+      },
+      {
+        "name": "maxdome Store",
+        "kind": "rent"
+      },
+      {
+        "name": "Sky Store",
+        "kind": "rent"
+      },
+      {
+        "name": "Videoload",
+        "kind": "rent"
+      },
+      {
+        "name": "Freenet meinVOD",
+        "kind": "rent"
+      }
+    ],
+    "providers": [
+      "netflix",
+      "joyn",
+      "primevideo"
+    ],
+    "inhaltAm": "2026-12-26"
+  },
+  "traenen-der-erinnerung-prosieben-fun-2026-12": {
+    "tmdbId": 15080,
+    "fsk": 0,
+    "justwatchUrl": "https://www.themoviedb.org/movie/15080-omohideporoporo/watch?locale=DE",
+    "offers": [
+      {
+        "name": "Netflix",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Netflix Kids",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Joyn Plus",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Netflix Standard with Ads",
+        "kind": "flatrate"
+      },
+      {
+        "name": "ProSieben Fun Amazon Channel",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Seven Entertainment Amazon Channel",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Apple TV Store",
+        "kind": "rent"
+      },
+      {
+        "name": "Amazon Video",
+        "kind": "rent"
+      },
+      {
+        "name": "YouTube",
+        "kind": "rent"
+      },
+      {
+        "name": "MagentaTV",
+        "kind": "rent"
+      },
+      {
+        "name": "maxdome Store",
+        "kind": "rent"
+      },
+      {
+        "name": "Sky Store",
+        "kind": "rent"
+      },
+      {
+        "name": "Videoload",
+        "kind": "rent"
+      },
+      {
+        "name": "Freenet meinVOD",
+        "kind": "rent"
+      }
+    ],
+    "providers": [
+      "netflix",
+      "joyn",
+      "primevideo"
+    ],
+    "inhaltAm": "2026-12-26"
+  },
+  "wie-der-wind-sich-hebt-prosieben-fun-2026-12": {
+    "tmdbId": 149870,
+    "fsk": 6,
+    "justwatchUrl": "https://www.themoviedb.org/movie/149870-feng-li-chinu/watch?locale=DE",
+    "offers": [
+      {
+        "name": "Netflix",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Joyn Plus",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Netflix Standard with Ads",
+        "kind": "flatrate"
+      },
+      {
+        "name": "ProSieben Fun Amazon Channel",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Seven Entertainment Amazon Channel",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Apple TV Store",
+        "kind": "rent"
+      },
+      {
+        "name": "Amazon Video",
+        "kind": "rent"
+      },
+      {
+        "name": "YouTube",
+        "kind": "rent"
+      },
+      {
+        "name": "MagentaTV",
+        "kind": "rent"
+      },
+      {
+        "name": "maxdome Store",
+        "kind": "rent"
+      },
+      {
+        "name": "Sky Store",
+        "kind": "rent"
+      },
+      {
+        "name": "Videoload",
+        "kind": "rent"
+      },
+      {
+        "name": "Freenet meinVOD",
+        "kind": "rent"
+      }
+    ],
+    "providers": [
+      "netflix",
+      "joyn",
+      "primevideo"
+    ],
+    "inhaltAm": "2026-12-26"
+  },
+  "deep-insanity-the-lost-child-crunchyroll-de-2023-03-25": {
+    "tmdbId": 128118,
+    "justwatchUrl": "https://www.themoviedb.org/tv/128118-deipuinsanitei-za-rosutochiyairudo/watch?locale=DE",
+    "offers": [
+      {
+        "name": "Crunchyroll",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Crunchyroll Amazon Channel",
+        "kind": "flatrate"
+      }
+    ],
+    "providers": [
+      "crunchyroll"
+    ],
+    "inhaltAm": "2026-12-26"
+  },
+  "cautious-hero-crunchyroll-de-2022-06-01": {
+    "tmdbId": 93256,
+    "fsk": 16,
+    "justwatchUrl": "https://www.themoviedb.org/tv/93256-tueee/watch?locale=DE",
+    "offers": [
+      {
+        "name": "Crunchyroll",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Animation Digital Network",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Crunchyroll Amazon Channel",
+        "kind": "flatrate"
+      }
+    ],
+    "providers": [
+      "crunchyroll",
+      "adn"
+    ],
+    "inhaltAm": "2026-12-26"
+  },
+  "sing-a-bit-of-harmony-crunchyroll-de-2023-11-21": {
+    "tmdbId": 741335,
+    "fsk": 6,
+    "justwatchUrl": "https://www.themoviedb.org/movie/741335-aino-ge-sheng-o-ting-kasete/watch?locale=DE",
+    "offers": [
+      {
+        "name": "Crunchyroll",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Crunchyroll Amazon Channel",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Amazon Video",
+        "kind": "rent"
+      },
+      {
+        "name": "maxdome Store",
+        "kind": "rent"
+      },
+      {
+        "name": "Freenet meinVOD",
+        "kind": "rent"
+      }
+    ],
+    "providers": [
+      "crunchyroll",
+      "primevideo"
+    ],
+    "inhaltAm": "2026-12-26"
+  },
+  "k-on-extrafolge-livemusik-klub-crunchyroll-de-2021-02-17": {},
+  "play-it-cool-guys-crunchyroll-de-2022-12-19": {
+    "tmdbId": 198170,
+    "justwatchUrl": "https://www.themoviedb.org/tv/198170-kurudoji-nan-zi/watch?locale=DE",
+    "offers": [
+      {
+        "name": "Crunchyroll",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Crunchyroll Amazon Channel",
+        "kind": "flatrate"
+      }
+    ],
+    "providers": [
+      "crunchyroll"
+    ],
+    "inhaltAm": "2026-12-26"
+  },
+  "shinobi-no-ittoki-crunchyroll-de-2022-10-25": {
+    "tmdbId": 158293,
+    "justwatchUrl": "https://www.themoviedb.org/tv/158293-ren-no-yi-shi/watch?locale=DE",
+    "offers": [
+      {
+        "name": "Crunchyroll",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Crunchyroll Amazon Channel",
+        "kind": "flatrate"
+      }
+    ],
+    "providers": [
+      "crunchyroll"
+    ],
+    "inhaltAm": "2026-12-26"
+  },
+  "lycoris-recoil-crunchyroll-de-2022-07-23": {
+    "tmdbId": 154494,
+    "fsk": 16,
+    "justwatchUrl": "https://www.themoviedb.org/tv/154494-rikorisu-rikoiru/watch?locale=DE",
+    "offers": [
+      {
+        "name": "Crunchyroll",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Crunchyroll Amazon Channel",
+        "kind": "flatrate"
+      }
+    ],
+    "providers": [
+      "crunchyroll"
+    ],
+    "inhaltAm": "2026-12-26"
+  },
+  "orient-cour-2-crunchyroll-de-2022-09-19": {}
 }

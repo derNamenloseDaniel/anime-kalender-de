@@ -1,10 +1,11 @@
 import { ANILIST_COVER_BASIS } from '@shared/mappings.ts'
-import { datenAdresse } from './daten-adresse.ts'
+import { datenAdresse, imBau } from './daten-adresse.ts'
 import { DatenLadefehler, gemerkt, holeMitNeuversuch, zusageVon, type NeuversuchOptionen } from './lade-neuversuch.ts'
 import { gibGrosseFrei, nachGrossen, nachKopfBild } from './kopf-bild-signal.ts'
 import { ecchiZeigen, istEcchi, ohneEcchi } from './ecchi.ts'
 import { merkeSammelartikel } from './sammel-belege.ts'
 import type { DiscAusgabe, GeschichteEintrag, Geschichten } from '@shared/types.ts'
+import { istFilmKennung } from '@shared/film-kennung.ts'
 import { gruppeVon, synopsenDatei } from '@shared/synopsis-gruppe.ts'
 import type { WochenDatei } from '@shared/wochen-datei.ts'
 import { DB_KACHEL_DATEI } from '@shared/datenbank-kacheln.ts'
@@ -240,8 +241,8 @@ export function loadDatenbankStart(data: Dataset): Promise<Title[]> {
  */
 export async function ladeTitelBestand(data: Dataset, id: number): Promise<void> {
   if (data.ladeTitel) return data.ladeTitel(id)
-  /* Eine negative Kennung ist ein Cartoon; die beiden großen Dateien führen keinen. */
-  if (id < 0) return void (await loadCartoons(data))
+  /* Eine negative Kennung ist ein Cartoon oder westlicher Film; die beiden großen Dateien führen keinen. */
+  if (id < 0) return void (await ladeWestliche(data, istFilmKennung(id) ? FILME : 'cartoons.json'))
   await loadAllTitles(data)
   if (!data.titleById.has(id)) await loadOhneSynchro(data)
 }
@@ -310,9 +311,22 @@ export function loadOhneSynchroNamen(): Promise<Title[]> {
  * Die Titel wandern in denselben Index wie alle anderen — sonst fände das
  * Detail-Panel einen gemerkten Titel nicht wieder.
  */
-export function loadCartoons(data: Dataset): Promise<Title[]> {
-  return fuehreEin(data, gemerkt('cartoons', () => loadJson<Title[]>('cartoons.json'), () => []), nurNeue)
+export async function loadCartoons(data: Dataset): Promise<Title[]> {
+  const [serien, filme] = await Promise.all([ladeWestliche(data, 'cartoons.json'), imBau(FILME, KENNUNGEN) ? ladeWestliche(data, FILME) : []])
+  if (!filme.length) return serien
+  const da = westlicheListe.get(serien)
+  if (da?.filme === filme) return da.liste
+  const liste = [...serien, ...filme]
+  westlicheListe.set(serien, { filme, liste })
+  return liste
 }
+
+const FILME = 'animationsfilme.json'
+
+/** Serien und Filme zusammen: Jeder Aufruf gibt dieselbe Liste zurück, sonst rechnet die Datenbank ihre Filter neu. */
+const westlicheListe = new WeakMap<Title[], { filme: Title[]; liste: Title[] }>()
+
+const ladeWestliche = (data: Dataset, datei: string): Promise<Title[]> => fuehreEin(data, gemerkt(datei, () => loadJson<Title[]>(datei), () => []), nurNeue)
 
 /** Wie ein Eintrag in `ohne-synchro.json` wirklich aussieht — drei Felder fehlen. */
 type OhneSynchroRoh = Omit<Title, 'slug' | 'keywords' | 'streams'>

@@ -40,6 +40,11 @@ permissions:
 # (199 s Nachlauf mit Kachelmessung), 16 von 22 Läufen warteten darauf, im Median etwa 330 s. Bau und Prüfungen verschiedener Läufe laufen jetzt nebeneinander;
 # dass ein älterer Lauf dabei nie einen neueren überschreibt, sichert der Schritt „Veraltet?“ (tools/deploy-veraltet.mjs) in beiden Deploy-Jobs.
 
+env:
+  # Stehender git fetch: nach 60 s abbrechen, der Checkout versucht es erneut (tools/git-frist.mjs)
+  GIT_HTTP_LOW_SPEED_LIMIT: '1000'
+  GIT_HTTP_LOW_SPEED_TIME: '60'
+
 jobs:
   # **Zwei Wege zum Deploy** (Daniel, 08.10.2026): Der Bau und die Prüfungen laufen nebeneinander. **Hart** (Standard): Deployt wird erst, wenn beides grün ist.
   # **Schlank** (`[schlank]` in der Commit-Nachricht, gesetzt von `bash tools/pushen.sh --schlank`): Für kleine Änderungen, die lokal vollständig geprüft sind. Deployt wird

@@ -52,9 +52,7 @@ export const DOKU_PRUEFUNGEN = [
   { pfad: 'pipeline/check-tbt-drift.ts', liest: 'docs', grund: 'liest docs/wissen/lighthouse-laeufe-2026-11-21.tsv (fester Messstand)' },
   { pfad: 'tools/zugangs-waechter.test.mjs', liest: 'docs', grund: 'zählt die Befunde in docs/wissen/betrieb.md gegen das Zugangsregister' },
   { pfad: 'pipeline/check-patchnotes.ts', liest: 'patchnotes', grund: 'Zusicherung für data/patchnotes (Pflichtfelder, Titel, Länge, Auslieferung)' },
-  { pfad: 'pipeline/check-patchnotes-stempel.ts', liest: 'patchnotes', grund: 'Stempel `_ueberarbeitet-bis.txt` gegen die echten Einträge' },
   { pfad: 'pipeline/check-patchnotes-fassung.ts', liest: 'patchnotes', grund: 'Kennungen aus den Dateinamen in data/patchnotes eindeutig und an jedem ausgelieferten Eintrag' },
-  { pfad: 'pipeline/check-patchnotes-stempel-regel.ts', liest: 'patchnotes', grund: 'Stempelregel der PR-Kette liest die echten Einträge' },
   { pfad: 'pipeline/check-patchnotes-titel.ts', liest: 'patchnotes', grund: 'Titel der geänderten Einträge gegen titles.json' },
   { pfad: 'tools/wissensbaum-pruefen.mjs', liest: 'baum', grund: 'prüft Größe der Kerne, Blätter und Indizes, Verweise und Handgriffe im Wissensbaum (.claude/baum, .claude/agents, .claude/handgriffe, Wurzel in .claude/rules); der Pfad wird aus Ordnernamen zusammengesetzt, das Netz des Inventars fing ihn bisher nicht' },
   { pfad: 'tools/wissensbaum-erhalt.test.mjs', liest: 'baum', grund: 'liest .claude/baum und .claude/agents: Erhalt der Regeln beim Umbau des Wissensbaums' },
@@ -93,7 +91,7 @@ export const DOKU_AUSNAHMEN = [
   ...aus('schreibt .md-Dateien in einen Temp-Baum (git init im Systemtemp) und misst deren Größe; liest keine Doku des Repos', 'tools/token-kennzahl.test.mjs'),
   ...aus(
     KULISSE,
-    'pipeline/check-lib-direkt-o.ts', 'pipeline/check-patchnotes-historie.ts', 'pipeline/check-patchnotes-render.ts', 'pipeline/check-patchnotes-stempel-flach.ts', 'pipeline/check-patchnotes-tag-grenze.ts', 'pipeline/check-patchnotes-themen.ts', 'pipeline/check-patchnotes-titel-ablauf.ts', 'pipeline/check-patchnotes-vorrat.ts',
+    'pipeline/check-lib-direkt-o.ts', 'pipeline/check-patchnotes-historie.ts', 'pipeline/check-patchnotes-historie-flach.ts', 'pipeline/check-patchnotes-tag-grenze.ts', 'pipeline/check-patchnotes-themen.ts', 'pipeline/check-patchnotes-titel-ablauf.ts', 'pipeline/check-patchnotes-vorrat.ts',
     'tools/bau-vergleich-stand.test.mjs', 'tools/bilder-ordner.test.mjs', 'tools/cartoon-termine-messen.test.mjs', 'tools/datum-sprung-bild.test.mjs', 'tools/disney-kasten-bild.test.mjs', 'tools/einstellungen-bild.test.mjs',
     'tools/kachel-titel-messen.test.mjs', 'tools/kino-kasten-bild.test.mjs', 'tools/md-groesse.test.mjs', 'tools/wissen-abschnitt.test.mjs', 'tools/wissen-aufteilen.test.mjs', 'tools/patchnotes-gestagt.test.mjs', 'tools/wissen-bezeichner.test.mjs', 'tools/wissen-hook-pfade.test.mjs', 'tools/liegegut.test.mjs', 'tools/logik-beleg.test.mjs', 'tools/zug-tests-lauf.test.mjs',
     '.claude/hooks/meldungen-drosseln-test.mjs', '.claude/hooks/watch-test.mjs', 'tools/kontextlast.test.mjs', 'tools/urteile-aus-kopie.test.mjs',
@@ -102,8 +100,8 @@ export const DOKU_AUSNAHMEN = [
     ZEICHENKETTE,
     '.claude/hooks/befehlsregister-test.mjs', '.claude/hooks/d1-sperre-test.mjs',
     'tools/bau-eingaben.test.mjs', 'tools/bau-vergleich-protokoll.test.mjs', 'tools/buehne-umfang.test.mjs', 'tools/cloud-abgabe.test.mjs', 'tools/deploy-aus-build-holen.test.mjs', 'tools/hauptordner-sperre.test.mjs', 'tools/nacht-merger.test.mjs', 'tools/neuversuch-art.test.mjs', 'tools/ohne-wirkung.test.mjs',
-    'tools/pr-aussehen-betroffen.test.mjs', 'tools/pr-einreichen.test.mjs', 'tools/pr-nachrechnen-bot-pfade.test.mjs', 'tools/pr-nur-doku.test.mjs', 'tools/pr-nur-mod.test.mjs', 'tools/pr-stufe.test.mjs', 'tools/pr-vorpruefung-betroffen.test.mjs', 'tools/pr-vorpruefung-hinweise.test.mjs',
-    'tools/pr-vorpruefung-lauf.test.mjs', 'tools/pr-vorpruefung.test.mjs', 'tools/union-listen.test.mjs', 'tools/urteilsformat-tor.test.mjs', 'tools/wissen-npm-skripte.test.mjs', 'tools/wissen-pfade.test.mjs', 'tools/wissen-zeilen.test.mjs', 'tools/zug.test.mjs', 'tools/zweig-kategorien.test.mjs',
+    'tools/pr-aussehen-betroffen.test.mjs', 'tools/pr-einreichen.test.mjs', 'tools/pr-nachrechnen-bot-pfade.test.mjs', 'tools/pr-nur-doku.test.mjs', 'tools/pr-nur-mod.test.mjs', 'tools/pr-stufe.test.mjs', 'tools/pr-vorpruefung-betroffen.test.mjs',
+    'tools/pr-vorpruefung.test.mjs', 'tools/union-listen.test.mjs', 'tools/urteilsformat-tor.test.mjs', 'tools/wissen-npm-skripte.test.mjs', 'tools/wissen-pfade.test.mjs', 'tools/wissen-zeilen.test.mjs', 'tools/zug.test.mjs', 'tools/zweig-kategorien.test.mjs',
   ),
 ]
 

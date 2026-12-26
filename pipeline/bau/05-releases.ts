@@ -1,3 +1,4 @@
+import { schreibeAnimationsfilme } from './animationsfilme.ts'
 import { schreibeCartoons } from './nebendateien.ts'
 import { type Release, type Schedule, type Title } from '../../shared/types.ts'
 import { warn, ROOT } from '../lib/util.ts'
@@ -279,7 +280,7 @@ export function baueReleases({
   */
   schreibeCartoons()
 
-  const releases: Release[] = []
+  const releases: Release[] = schreibeAnimationsfilme([...titles.values()])
   const seenSlugs = new Set<string>()
   const usedCrKeys = new Set<string>()
   // Kuratierte Termine, die der Crunchyroll-Kalender nicht bestätigt.

@@ -35,6 +35,11 @@ export interface SaisonDatei {
 /** Wie weit wir die deutsche Fassung kennen — vom sichersten zum offensten Zustand. */
 export type Stufe = 'auf-deutsch' | 'bestaetigt' | 'angekuendigt' | 'termin' | 'ungeklaert' | 'offen'
 
+const STUFEN_RANG: Record<Stufe, number> = { 'auf-deutsch': 0, bestaetigt: 1, angekuendigt: 2, termin: 3, ungeklaert: 4, offen: 5 }
+
+/** Auf Deutsch zuerst, dann angekündigt, „noch offen“ zum Schluss (Daniel, 26.12.2026); das Datum ordnet nur innerhalb einer Stufe. */
+export const nachStufe = (a: SaisonZeile, b: SaisonZeile): number => STUFEN_RANG[a.stufe] - STUFEN_RANG[b.stufe]
+
 /**
  * Die Stufe aus unserem Wissensstand (Daniel, 07.10.2026: „deutsch bestätigt oder deutsch angekündigt, je nach Wissensstand"; Tank Chair stand schon im Kalender und war doch „noch offen"):
  * **Ein Termin im Kalender ist ein deutscher Termin** — der Kalender führt nur Veröffentlichungen mit deutscher Fassung (Untertitel allein gehören nicht hinein). Ein abgeleiteter Termin
@@ -78,7 +83,7 @@ export function katalogZeile(k: SaisonKatalogTitel, heute: string): SaisonZeile 
 }
 
 /**
- * **Die Fernseh- und Web-Serien einer Saison** (Daniel, 07.10.2026: Saison-Überblick). Titel mit japanischem Start in dieser Saison, Deutsch zuerst, dann nach
+ * **Die Fernseh- und Web-Serien einer Saison** (Daniel, 07.10.2026: Saison-Überblick). Titel mit japanischem Start in dieser Saison, geordnet nach Stufe (`nachStufe`), dann nach
  * erstem deutschen Termin. Der Ausblick (`ausblick`) nimmt zusätzlich die Katalogtitel mit angekündigtem Japan-Start aus `saison.json` auf. **Ein deutscher Termin allein macht keinen Titel zur
  * Serie der Saison** (07.10.2026: „Afro Samurai", 2007, stand wegen einer Disc-Neuausgabe im März 2027 als Serie des Winters 2027 da) — lieber „noch nichts bekannt" als ein alter Titel als neuer.
  */
@@ -102,5 +107,5 @@ export function zeilenDerSaison(
     const bekannt = new Set(zeilen.map((z) => z.id))
     for (const k of datei?.katalog ?? []) if (!bekannt.has(k.id) && (k.jpSeason ? k.jpYear === s.jahr && k.jpSeason === s.saison : k.jpStart && k.jpStart >= von && k.jpStart <= bis)) zeilen.push(katalogZeile(k, heute))
   }
-  return zeilen.sort((a, b) => Number(b.erschienen) - Number(a.erschienen) || Number(b.deutsch) - Number(a.deutsch) || (a.de ?? a.jp ?? '9').localeCompare(b.de ?? b.jp ?? '9') || a.id - b.id)
+  return zeilen.sort((a, b) => Number(b.erschienen) - Number(a.erschienen) || nachStufe(a, b) || (a.de ?? a.jp ?? '9').localeCompare(b.de ?? b.jp ?? '9') || a.id - b.id)
 }

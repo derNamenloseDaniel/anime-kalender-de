@@ -4,7 +4,6 @@
  * ohne YAML-Bibliothek. Die Schema-Prüfung der Einträge steht in `pipeline/lib/patchnotes-vorrat.ts`.
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
-import { heuteBerlin } from './patchnotes-stempel-alter.mjs'
 
 export const VORRAT_ORDNER = 'data/patchnotes/vorrat'
 /** Mehr Tage darf ein Eintrag im Vorrat liegen, bevor die Wache warnt. */
@@ -12,6 +11,8 @@ export const VORRAT_MAX_TAGE = 7
 
 const tagNummer = (tag) => Date.parse(`${tag}T00:00:00Z`) / 86400000
 const ISO_TAG = /^\d{4}-\d{2}-\d{2}$/
+/** Heutiger Tag in Berlin (JJJJ-MM-TT). */
+const heuteBerlin = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin' }).format(new Date())
 
 /** Warntexte für Einträge `{ name, seit, wartetAuf }`, die länger als `maxTage` im Vorrat liegen, ältester zuerst. Ohne gültiges `seit` zählt ein Eintrag nicht (das meldet die Schema-Prüfung). */
 export function veralteterVorrat(eintraege, heute, maxTage = VORRAT_MAX_TAGE) {

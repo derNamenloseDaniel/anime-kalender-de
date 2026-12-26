@@ -29,7 +29,7 @@ const aktion = () => ({
 })
 const doc = () => ({
   permissions: { contents: 'read' },
-  env: { TZ: 'Europe/Berlin' },
+  env: { TZ: 'Europe/Berlin', GIT_HTTP_LOW_SPEED_LIMIT: '1000', GIT_HTTP_LOW_SPEED_TIME: '60' },
   on: { pull_request: { branches: ['main', 'zug'], types: ['opened', 'synchronize', 'reopened', 'ready_for_review'] } },
 })
 const pflicht = () => [['a', { 'runs-on': 'ubuntu-latest', 'timeout-minutes': 30 }], ['b', { 'runs-on': 'ubuntu-latest', 'timeout-minutes': 5 }]]
@@ -42,6 +42,7 @@ const rahmen = [
   ['permissions', (d) => { d.permissions = { contents: 'write' } }, /permissions sind nicht exakt/],
   ['permissions erweitert', (d) => { d.permissions['id-token'] = 'write' }, /permissions sind nicht exakt/],
   ['env', (d) => { d.env = { TZ: 'UTC' } }, /env ist nicht exakt/],
+  ['env ohne git-Frist', (d) => { delete d.env.GIT_HTTP_LOW_SPEED_TIME }, /env ist nicht exakt/],
   ['env zusätzlich', (d) => { d.env.X = '1' }, /env ist nicht exakt/],
   ['Trigger', (d) => { d.on = { pull_request_target: d.on.pull_request } }, /on ist nicht exakt/],
   ['Trigger-types', (d) => { d.on.pull_request.types.pop() }, /on ist nicht exakt/],

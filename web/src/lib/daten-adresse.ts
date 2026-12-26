@@ -1,4 +1,10 @@
 /**
+ * Kennt dieser Bau die Datei? Zwischen dem Merge eines neuen Sammlers und dem nächsten Bestandsbau fehlt sie; ein Abruf wäre ein 404 je Aufruf.
+ * Ohne Tabelle (Entwicklungsserver) gilt jede Datei als da.
+ */
+export const imBau = (pfad: string, kennungen: Record<string, string>): boolean => pfad in kennungen || !Object.keys(kennungen).length
+
+/**
  * Adresse einer Datendatei mit der Inhalts-Kennung dieser Datei (`tools/daten-kennungen.ts`): die Datei selbst, sonst ihr Ordner,
  * sonst `ersatz` (Entwicklungsserver, nicht erfasste Datei). Unveränderte Dateien behalten ihre Adresse und bleiben in Browser-
  * und Service-Worker-Cache stehen.

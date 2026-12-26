@@ -1,6 +1,6 @@
 /**
- * Test für 13 Typdateien (`tools/*.d.mts`) gegen ihre Schwester `tools/*.mjs` (Paket H, N-95):
- * netflix-zweite-kennung.d.mts, netz-sperre.d.mts, patchnotes-stempel-alter.d.mts, patchnotes-vorrat-alter.d.mts, pr-basis.d.mts,
+ * Test für 12 Typdateien (`tools/*.d.mts`) gegen ihre Schwester `tools/*.mjs` (Paket H, N-95):
+ * netflix-zweite-kennung.d.mts, netz-sperre.d.mts, patchnotes-vorrat-alter.d.mts, pr-basis.d.mts,
  * pruef-bestand.d.mts, pruef-schaltung.d.mts, quarantaene.d.mts, quarantaene-kennzeichen.d.mts, quellen-fristen.d.mts, quellen-leer.d.mts, streaming-weg-zaehlen.d.mts, synchro-wartezeit.d.mts.
  * Beide Dateien werden mit dem TypeScript-Parser gelesen (nichts wird importiert, also läuft kein Werkzeug-Code):
  * - jede `export`-Deklaration der Typdatei (Funktion, Konstante) hat einen gleichnamigen Export in der `.mjs`, bei Funktionen mit gleicher Parameterzahl
@@ -22,7 +22,6 @@ const ts = createRequire(import.meta.url)(join(wurzel, 'node_modules', 'typescri
 const PAARE = [
   { name: 'netflix-zweite-kennung', typdatei: 'tools/netflix-zweite-kennung.d.mts', undeklariert: [] },
   { name: 'netz-sperre', typdatei: 'tools/netz-sperre.d.mts', undeklariert: [] },
-  { name: 'patchnotes-stempel-alter', typdatei: 'tools/patchnotes-stempel-alter.d.mts', undeklariert: [] },
   { name: 'patchnotes-vorrat-alter', typdatei: 'tools/patchnotes-vorrat-alter.d.mts', undeklariert: [] },
   { name: 'pr-basis', typdatei: 'tools/pr-basis.d.mts', undeklariert: ['vorladeBasis'] },
   {
@@ -106,5 +105,5 @@ for (const p of PAARE) {
   paare++
   namen += exporte(typ, p.typdatei).size
 }
-assert.equal(paare, 13)
+assert.equal(paare, 12)
 console.log(`typdateien-gleich-exporte.test: ${paare} Typdateien, ${namen} deklarierte Exporte stimmen mit der .mjs überein`)

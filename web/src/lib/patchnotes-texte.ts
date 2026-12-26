@@ -15,8 +15,6 @@ export const PT = {
   bugfix: 'Bugfix',
   heute: 'heute',
   gestern: 'gestern',
-  /** Tooltip am Stift der Überschrift eines noch nicht überarbeiteten Tages; der tägliche Überarbeitungslauf (Fable) sucht diese Konstante. */
-  heuteHinweis: 'Entwurf: Texte werden noch überarbeitet.',
   highlight: 'HIGHLIGHT',
   ansehen: 'ansehen ›',
   laden: 'Lädt …',

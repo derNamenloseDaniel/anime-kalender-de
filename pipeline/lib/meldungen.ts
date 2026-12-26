@@ -466,7 +466,14 @@ function basisDerMeldung(v: Vorschlag, titel: Title[], cartoons: Title[], tag: s
   const sammel = istSammelMeldung(v) ? sammelTitel(v.articleTitle, titel, synonyme) : undefined
   if (sammel) return { titel: sammel }
   const befund = praefixTitel(v, titel, teilAusUeberschrift(ohneSammelName(v.articleTitle))?.nummer !== undefined)
-  return befund && ('titel' in befund ? { titel: befund.titel, praefix: true } : befund)
+  if (befund) return 'titel' in befund ? { titel: befund.titel, praefix: true } : befund
+  return alterFilm(v, cartoons)
+}
+
+/** Ein Animationsfilm kommt auch Jahrzehnte nach dem Start neu zu einem Anbieter („Das letzte Einhorn“, 1982): nur der genaue Name zählt. */
+function alterFilm(v: Vorschlag, cartoons: Title[]): Basis {
+  const treffer = findeTitel(v.articleTitle, cartoons.filter((c) => c.format === 'MOVIE'))
+  return treffer && !('mehrdeutig' in treffer) && treffer.genau ? { titel: treffer.titel } : undefined
 }
 
 /** Der Termin einer Meldung als Release (Slug ohne Datum, siehe Kommentar am Slug). */

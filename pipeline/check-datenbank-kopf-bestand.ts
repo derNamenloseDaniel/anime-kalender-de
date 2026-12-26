@@ -10,6 +10,7 @@ import { DB_KOPF_DATEI, DB_SEITE, kopfSeite, pruefeDatenbankKopf, type Datenbank
 import { DB_KACHEL_DATEI } from '../shared/datenbank-kacheln.ts'
 import { vorgabeListe } from '../web/src/lib/datenbank-vorgabe.ts'
 import { ladeAkVon, uebersetzeDatei } from './lib/ausgabe-kennung.ts'
+import { liesWestliche } from './bau/westliche.ts'
 import { addDays } from '../shared/time.ts'
 import { bestandGleichstand } from '../tools/bestand-gleichstand.mjs'
 
@@ -29,7 +30,7 @@ else {
   const urteil = bestandGleichstand('.')
   pruefe(urteil ? urteil.text : 'Bestand: Kopfdatei und meta.json stammen aus demselben Bau', urteil === null)
   const kopf = lies<DatenbankKopf>(name)
-  const [kacheln, cartoons, kern, releases] = [lies<Title[]>(`${DB_KACHEL_DATEI}.json`), lies<Title[]>('cartoons.json'), lies<Title[]>('titles-core.json'), lies<Release[]>('releases.json')]
+  const [kacheln, cartoons, kern, releases] = [lies<Title[]>(`${DB_KACHEL_DATEI}.json`), liesWestliche(), lies<Title[]>('titles-core.json'), lies<Release[]>('releases.json')]
   /* Mit dem Tag des Baus gerechnet, nicht mit heute: Die Datei darf einen Tag alt sein, solange die Dateien daneben von demselben Bau stammen. */
   const { liste, gesamt } = vorgabeListe(kacheln, cartoons, kern, releases, kopf.stand)
   /* Übergang (25.12.2026): Dateien aus Bauten davor tragen den Folgetag nicht und gelten nur am Bautag. Der Bau selbst verlangt ihn (`13-14-1-datenbank-kopf.ts`). */

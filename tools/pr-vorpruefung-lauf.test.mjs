@@ -143,12 +143,6 @@ try {
   const mutant = lauf('mutant', SORTIERT, undefined, 0, { basis: { 'a.ts': 'a', 'tools/mutationsanker-verrutscht-bekannt.json': '{}\n' }, extra: { 'tools/mutationen/x.json': MUT }, zusatz: ' tools/mutationen/x.json' })
   assert.match(mutant.text, /! Hinweis: tools\/mutationen\/x\.json: neuer Mutant „neu“ ohne Feld tests/, 'main meldet den Mutanten ohne tests')
   assert.equal(mutant.status, 0, `der Hinweis bricht nicht ab: ${mutant.text}`)
-  // Ein alter Stempel (feste Vergangenheit, nie „heute“) bei umgeschriebenem Eintrag; ein neuer Eintrag löst nichts aus.
-  const alt = { 'data/patchnotes/a.yaml': 'text: x\n', 'data/patchnotes/_ueberarbeitet-bis.txt': '2000-01-01\n' }
-  const stempel = lauf('stempel', SORTIERT, undefined, 0, { basis: alt, extra: { 'data/patchnotes/a.yaml': 'text: y\n' }, zusatz: ' data/patchnotes/a.yaml' })
-  assert.match(stempel.text, /! Hinweis: Patch-Notes-Texte umgeschrieben, .* steht auf 2000-01-01/, 'main meldet den alten Stempel')
-  const neuerEintrag = lauf('neueintrag', SORTIERT, undefined, 0, { basis: alt, extra: { 'data/patchnotes/b.yaml': 'text: y\n' }, zusatz: ' data/patchnotes/b.yaml' })
-  assert.doesNotMatch(neuerEintrag.text, /Patch-Notes-Texte umgeschrieben/, 'neuer Eintrag löst keinen Stempel-Hinweis aus')
   // Neue Testdatei (tools/zeit.test.mjs): Hinweis ohne Beleg „rot an der Basis“, mit Beleg keiner; beides bricht nicht ab.
   const ohneBeleg = lauf('ohnebeleg', SORTIERT)
   assert.match(ohneBeleg.text, /! Hinweis: Neuer Test tools\/zeit\.test\.mjs: kein Beleg „rot an der Basis“/, 'main meldet den fehlenden Basis-Beleg')

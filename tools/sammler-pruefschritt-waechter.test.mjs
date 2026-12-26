@@ -201,7 +201,7 @@ assert.match(abruf.find((x) => String(x.uses).includes('actions/einreichen')).wi
 // Exit-Code als eigener Prozess: Wächter und Repo-Teile in einem Wegwerf-Ordner, einmal unverändert (0), einmal mit Array-Form im Token-Job (1).
 const ordner = mkdtempSync(join(tmpdir(), 'sammler-waechter-'))
 try {
-  for (const teil of ['.github', 'tools/sammler-pruefschritt-waechter.mjs', 'tools/app-token-sperre.mjs', 'node_modules/yaml', 'package.json']) cpSync(join(WURZEL, teil), join(ordner, teil), { recursive: true })
+  for (const teil of ['.github', 'tools/sammler-pruefschritt-waechter.mjs', 'tools/app-token-sperre.mjs', 'tools/git-frist.mjs', 'node_modules/yaml', 'package.json']) cpSync(join(WURZEL, teil), join(ordner, teil), { recursive: true })
   for (const sh of Object.keys(original.skripte)) cpSync(join(WURZEL, 'tools', sh), join(ordner, 'tools', sh))
   const lauf = () => spawnMitLimit(process.execPath, [join(ordner, 'tools/sammler-pruefschritt-waechter.mjs')], { cwd: ordner, encoding: 'utf8' })
   const gruen = lauf()

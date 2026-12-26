@@ -91,6 +91,14 @@ console.log('Dateien des Messwerkzeugs')
   pruefe('Skript, mittelbare Importe (auch im Kreis), Sperrdatei; kein Ordner, kein Paket, nichts Unbeteiligtes', ohne.sort().join() === 'package-lock.json,tools/a.mjs,tools/b.mjs,tools/c.mjs', ohne)
   const mit = werkzeugDateien(o, { skript: 'tools/d.mjs', konfig: 'konfig.js' })
   pruefe('Konfiguration samt ihren Importen', mit.sort().join() === 'konfig.js,package-lock.json,tools/d.mjs,tools/e.mjs', mit)
+  for (const [grenze, ...dazu] of [
+    ['tools/stumme-pfade-grenzen.json', 'eslint.stumm.config.js', 'tools/eslint-datei-url-pfad.mjs'],
+    ['tools/kalender-plausibilitaet-grenzen.json', 'tsconfig.json', 'pipeline/lib/kalender-plausibilitaet.ts'],
+    ['tools/erstausgabe-abruf-grenze.json', 'tsconfig.json', 'pipeline/lib/erstausgabe-ankuendigung.ts'],
+  ]) {
+    const echt = werkzeugDateien(REPO, RATSCHEN[grenze])
+    pruefe(`${grenze}: echtes Werkzeug samt ${dazu.join(' und ')}`, dazu.every((d) => echt.includes(d)), dazu)
+  }
 }
 
 console.log('Pakete: echtes npm ci ohne Netz')
@@ -154,11 +162,10 @@ console.log('Ordner und Umgebung des Wächters')
   pruefe('Messordner: eigener Name im Temp-Ordner', s.ordner?.startsWith(path.join(wurzel, 'zug-ratschen-')) && s.ordner.endsWith('/main'), s.ordner)
   pruefe('Messordner ist weg', !readdirSync(wurzel).some((o) => /^zug-ratschen-(?!test)/.test(o)), readdirSync(wurzel))
 
-  w.git(['checkout', '-q', '-B', 'main', 'origin/main'])
-  writeFileSync(path.join(w.klon, WAECHTER), 'process.exit(1)\n')
-  w.git(['commit', '-qam', 'stiller Wächter'])
-  w.git(['push', '-q', 'origin', 'main'])
-  const still = rechneNach(w.git, w.git(['rev-parse', 'HEAD']).trim(), [GRENZE])
+  const mitWaechter = (text) => rechneNach(w.git, w.aufMain({ [WAECHTER]: text }), [GRENZE])
+  const drei = mitWaechter("console.error('höchstens eins\\nhöchstens zwei\\nhöchstens drei')\nprocess.exit(1)\n")
+  pruefe('drei Zeilen mit Verstoß → die ersten zwei', drei.endsWith('json: höchstens eins; höchstens zwei'), drei)
+  const still = mitWaechter('process.exit(1)\n')
   pruefe('Wächter scheitert ohne ein Wort → der Grund nennt den Befehl', /: Wächter ohne Urteil, Command failed: \S+ tools\/heute-utc\.mjs --quelle /.test(still), still)
 
   const ohneGit = rechneNach(() => {

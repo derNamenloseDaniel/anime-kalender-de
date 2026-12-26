@@ -62,7 +62,7 @@ export function grundVon(e) {
   return (zeilen.find((z) => /^(?:npm )?(?:\w*error|err!|fatal|fehler)\b/i.test(z)) ?? zeilen[0]).trim()
 }
 
-/** Hebt einer der Commits eine Grenze an, statt sie zu senken? '' = nein. `commits`: { sha, eltern, dateien }. */
+/** Hebt einer der Commits eine Grenze an, statt sie zu senken? Grund oder nichts. `commits`: { sha, eltern, dateien }. */
 export function hebtAn(git, commits) {
   const lies = (ref, datei) => JSON.parse(git(['show', `${ref}:${datei}`]))
   for (const { sha, eltern, dateien } of commits) {
@@ -75,14 +75,13 @@ export function hebtAn(git, commits) {
       }
     }
   }
-  return ''
 }
 
 /** Frist je Kindprozess; gemessen am 26.12.2026: npm ci 6 s, der längste Wächter (stumme Pfade) 47 s. Der Job hat 10 Minuten. */
 const FRIST_MS = 180_000
 const DURCHREICHEN = ['PATH', 'HOME', 'TMPDIR', 'TEMP', 'SystemRoot', 'HTTPS_PROXY', 'NODE_EXTRA_CA_CERTS']
 /** Umgebung der Kindprozesse: nur das Nötigste, also kein GH_TOKEN, und kein GITHUB_* (die Wächter messen im PR-Ereignis anders). */
-const umgebung = (mehr = {}) => ({ ...Object.fromEntries(DURCHREICHEN.filter((k) => process.env[k] !== undefined).map((k) => [k, process.env[k]])), ...mehr })
+const umgebung = (mehr) => ({ ...Object.fromEntries(DURCHREICHEN.filter((k) => process.env[k] !== undefined).map((k) => [k, process.env[k]])), ...mehr })
 const starte = (befehl, args, optionen) => mitLimit(befehl, args, { encoding: 'utf8', stdio: ['ignore', 'ignore', 'pipe'], env: umgebung(), ...optionen }, { limitMs: FRIST_MS })
 
 /** Pakete nach der Sperrdatei von main, ohne Installationsskripte. */

@@ -143,8 +143,8 @@ console.log('Grenze angehoben statt gesenkt')
 for (const [name, dateien, muster] of [
   ['Zahl steigt', { [UTC]: utc(3) }, /^[0-9a-f]{9} hebt tools\/heute-utc-grenzen\.json an \(erlaubt 2 → 3\)$/],
   ['eine sinkt, eine andere steigt', { [FARBE]: zeile({ vorkommen: { 'Hex in .ts': 1, 'Hex in .css': 1 } }) }, /hebt tools\/design-klassen-grenzen\.json an \(vorkommen\/Hex in \.css 0 → 1\)/],
-  ['Datei unlesbar', { [UTC]: '{ kaputt' }, /^tools\/heute-utc-grenzen\.json in [0-9a-f]{9} nicht vergleichbar/],
-  ['Datei gelöscht', { [UTC]: null }, /^tools\/heute-utc-grenzen\.json in [0-9a-f]{9} nicht vergleichbar/],
+  ['Datei unlesbar', { [UTC]: '{ kaputt' }, /^tools\/heute-utc-grenzen\.json in [0-9a-f]{9} nicht vergleichbar \(.*JSON.*\)$/],
+  ['Datei gelöscht', { [UTC]: null }, /^tools\/heute-utc-grenzen\.json in [0-9a-f]{9} nicht vergleichbar \(fatal: .*\)$/],
 ]) {
   const w = welt()
   w.aufMain(dateien)

@@ -1,6 +1,6 @@
 # Prüfliste: Wo läuft es wirklich auf Deutsch?
 
-Stand 2026-12-26 · **14 offene Verweise** in **14 Zeilen**.
+Stand 2026-12-26 · **15 offene Verweise** in **15 Zeilen**.
 
 Erzeugt von `npm run data:dub-checks`, **nicht von Hand pflegen**. Was geprüft ist, gehört
 nach `data/dub-confirmed.yaml`; beim nächsten Lauf verschwindet es hier.
@@ -33,7 +33,7 @@ Synchro und zweiter ohne, Zeile 4 tot.
 
 | Offen je Anbieter | Verweise |
 |---|---|
-| [Netflix](07-netflix.md) | 5 |
+| [Netflix](07-netflix.md) | 6 |
 | [Prime Video](07-primevideo.md) | 5 |
 | [ADN](07-adn.md) | 2 |
 | [Pluto TV](07-plutotv.md) | 1 |
@@ -50,13 +50,14 @@ Synchro und zweiter ohne, Zeile 4 tot.
 | 5 | 2020-06-26 | Titipo: Der kleine Zug | [Titipo Titipo 2](https://www.netflix.com/title/81099976) |
 | 6 | 2020-06-26 | Titipo: Der kleine Zug | [Titipo Titipo 2](https://www.amazon.de/gp/video/detail/B0FVF9T7ZP) |
 | 7 | 2020-06-17 | Dorohedoro | [Teuflische Anekdoten](https://animationdigitalnetwork.com/de/video/1375-dorohedoro/31275-ova-13) |
-| 8 | 2019-12-13 | Dr. Stone | [Hauptserie](https://pluto.tv/gsa/shows/dr-stone/) |
-| 9 | 2019-07-28 | JoJo’s Bizarre Adventure | [Golden Wind](https://animationdigitalnetwork.com/de/video/444-jojo-s-bizarre-adventure?s=4) |
-| 10 | 2016-05-24 | Miraculous: Geschichten von Ladybug und Cat Noir | [Hauptserie]() |
+| 8 | 2020-02-15 | Twittering Birds Never Fly: The Clouds Gather | [Hauptserie](https://www.netflix.com/title/81789438) |
+| 9 | 2019-12-13 | Dr. Stone | [Hauptserie](https://pluto.tv/gsa/shows/dr-stone/) |
+| 10 | 2019-07-28 | JoJo’s Bizarre Adventure | [Golden Wind](https://animationdigitalnetwork.com/de/video/444-jojo-s-bizarre-adventure?s=4) |
 | 11 | 2016-05-24 | Miraculous: Geschichten von Ladybug und Cat Noir | [Hauptserie]() |
-| 12 | 2009-03-27 | Black Butler | [Hauptserie](https://watch.amazon.de/detail?gti=amzn1.dv.gti.6aad68c8-1e46-46e9-be1e-3d4de43488a5) |
-| 13 | 2006-05-06 | Sonic X | [The Metarex Saga](https://watch.amazon.de/detail?gti=amzn1.dv.gti.38b96790-6f2f-1299-0807-4b7dbf607245) |
-| 14 | 2003-10-22 | Ikki Tousen: Dragon Girls | [Hauptserie](https://watch.amazon.de/detail?gti=amzn1.dv.gti.a91edae6-6d15-43a2-b5cc-a9a417105282) |
+| 12 | 2016-05-24 | Miraculous: Geschichten von Ladybug und Cat Noir | [Hauptserie]() |
+| 13 | 2009-03-27 | Black Butler | [Hauptserie](https://watch.amazon.de/detail?gti=amzn1.dv.gti.6aad68c8-1e46-46e9-be1e-3d4de43488a5) |
+| 14 | 2006-05-06 | Sonic X | [The Metarex Saga](https://watch.amazon.de/detail?gti=amzn1.dv.gti.38b96790-6f2f-1299-0807-4b7dbf607245) |
+| 15 | 2003-10-22 | Ikki Tousen: Dragon Girls | [Hauptserie](https://watch.amazon.de/detail?gti=amzn1.dv.gti.a91edae6-6d15-43a2-b5cc-a9a417105282) |
 
 ## Warum die einzelnen Anbieter unsicher sind
 

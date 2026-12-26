@@ -82,9 +82,9 @@
     "lastCount": 1069
   },
   "rohfolgen": {
-    "lastOk": "2026-12-26T00:16:24.741Z",
-    "lastRun": "2026-12-26T05:15:49.178Z",
-    "lastCount": 0
+    "lastOk": "2026-12-26T05:44:22.820Z",
+    "lastRun": "2026-12-26T05:44:22.820Z",
+    "lastCount": 1
   },
   "anisearch-folgen": {
     "lastOk": "2026-12-22T19:37:42.852Z",
@@ -112,8 +112,8 @@
     "lastCount": 11
   },
   "vorfaelle": {
-    "lastOk": "2026-12-26T05:15:44.538Z",
-    "lastRun": "2026-12-26T05:15:44.538Z",
+    "lastOk": "2026-12-26T05:44:14.458Z",
+    "lastRun": "2026-12-26T05:44:14.458Z",
     "lastCount": 0,
     "leerSeit": "2026-12-26T01:16:58.437Z"
   },

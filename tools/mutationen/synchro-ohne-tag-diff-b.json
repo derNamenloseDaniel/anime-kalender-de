@@ -2288,13 +2288,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-kopf.tsx:409 ?: Zweige vertauscht",
+    "name": "web/src/components/detail/antwort-kopf.tsx:408 ?: Zweige vertauscht",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "antwort.hatSynchro ? undefined : ohneTagVon(title)",
         "ersetze": "antwort.hatSynchro ? ohneTagVon(title) : undefined",
-        "zeile": 409
+        "zeile": 408
       }
     ],
     "tests": [
@@ -2305,13 +2305,47 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-kopf.tsx:409 Parameter am Aufrufort entfernt ohneTagVon (1. von 1)",
+    "name": "web/src/components/detail/antwort-kopf.tsx:408 Parameter am Aufrufort entfernt ohneTagVon (1. von 1)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "ohneTagVon(title)",
         "ersetze": "ohneTagVon()",
-        "zeile": 409
+        "zeile": 408
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
+      "npx tsx pipeline/check-termin-offen-karte.ts",
+      "npx tsx pipeline/check-synchro-termin-offen.ts",
+      "npx tsx pipeline/check-omu-ohne-termin.ts"
+    ]
+  },
+  {
+    "name": "web/src/components/detail/antwort-kopf.tsx:410 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/antwort-kopf.tsx",
+        "suche": "haupt = T('antwort.synchroAngekuendigt')",
+        "ersetze": "{ if (false) haupt = T('antwort.synchroAngekuendigt') }",
+        "zeile": 410
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
+      "npx tsx pipeline/check-termin-offen-karte.ts",
+      "npx tsx pipeline/check-synchro-termin-offen.ts",
+      "npx tsx pipeline/check-omu-ohne-termin.ts"
+    ]
+  },
+  {
+    "name": "web/src/components/detail/antwort-kopf.tsx:410 Parameter am Aufrufort entfernt T (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/antwort-kopf.tsx",
+        "suche": "T('antwort.synchroAngekuendigt')",
+        "ersetze": "T()",
+        "zeile": 410
       }
     ],
     "tests": [
@@ -2326,8 +2360,8 @@
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
-        "suche": "haupt = T('antwort.synchroAngekuendigt')",
-        "ersetze": "{ if (false) haupt = T('antwort.synchroAngekuendigt') }",
+        "suche": "neben = synchroOhneTagZeile(ohneTag)",
+        "ersetze": "{ if (false) neben = synchroOhneTagZeile(ohneTag) }",
         "zeile": 411
       }
     ],
@@ -2339,12 +2373,12 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-kopf.tsx:411 Parameter am Aufrufort entfernt T (1. von 1)",
+    "name": "web/src/components/detail/antwort-kopf.tsx:411 Parameter am Aufrufort entfernt synchroOhneTagZeile (1. von 1)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
-        "suche": "T('antwort.synchroAngekuendigt')",
-        "ersetze": "T()",
+        "suche": "synchroOhneTagZeile(ohneTag)",
+        "ersetze": "synchroOhneTagZeile()",
         "zeile": 411
       }
     ],
@@ -2360,8 +2394,8 @@
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
-        "suche": "neben = synchroOhneTagZeile(ohneTag)",
-        "ersetze": "{ if (false) neben = synchroOhneTagZeile(ohneTag) }",
+        "suche": "nebenTitel = ohneTagQuelle(ohneTag, T)",
+        "ersetze": "{ if (false) nebenTitel = ohneTagQuelle(ohneTag, T) }",
         "zeile": 412
       }
     ],
@@ -2373,12 +2407,46 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-kopf.tsx:412 Parameter am Aufrufort entfernt synchroOhneTagZeile (1. von 1)",
+    "name": "web/src/components/detail/antwort-kopf.tsx:412 Argumente getauscht ohneTagQuelle",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
-        "suche": "synchroOhneTagZeile(ohneTag)",
-        "ersetze": "synchroOhneTagZeile()",
+        "suche": "ohneTagQuelle(ohneTag, T)",
+        "ersetze": "ohneTagQuelle(T, ohneTag)",
+        "zeile": 412
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
+      "npx tsx pipeline/check-termin-offen-karte.ts",
+      "npx tsx pipeline/check-synchro-termin-offen.ts",
+      "npx tsx pipeline/check-omu-ohne-termin.ts"
+    ]
+  },
+  {
+    "name": "web/src/components/detail/antwort-kopf.tsx:412 Parameter am Aufrufort entfernt ohneTagQuelle (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/antwort-kopf.tsx",
+        "suche": "ohneTagQuelle(ohneTag, T)",
+        "ersetze": "ohneTagQuelle(T)",
+        "zeile": 412
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
+      "npx tsx pipeline/check-termin-offen-karte.ts",
+      "npx tsx pipeline/check-synchro-termin-offen.ts",
+      "npx tsx pipeline/check-omu-ohne-termin.ts"
+    ]
+  },
+  {
+    "name": "web/src/components/detail/antwort-kopf.tsx:412 Parameter am Aufrufort entfernt ohneTagQuelle (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/antwort-kopf.tsx",
+        "suche": "ohneTagQuelle(ohneTag, T)",
+        "ersetze": "ohneTagQuelle(ohneTag)",
         "zeile": 412
       }
     ],
@@ -2394,77 +2462,9 @@
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
-        "suche": "nebenTitel = ohneTagQuelle(ohneTag, T)",
-        "ersetze": "{ if (false) nebenTitel = ohneTagQuelle(ohneTag, T) }",
-        "zeile": 413
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
-      "npx tsx pipeline/check-termin-offen-karte.ts",
-      "npx tsx pipeline/check-synchro-termin-offen.ts",
-      "npx tsx pipeline/check-omu-ohne-termin.ts"
-    ]
-  },
-  {
-    "name": "web/src/components/detail/antwort-kopf.tsx:413 Argumente getauscht ohneTagQuelle",
-    "aenderungen": [
-      {
-        "datei": "web/src/components/detail/antwort-kopf.tsx",
-        "suche": "ohneTagQuelle(ohneTag, T)",
-        "ersetze": "ohneTagQuelle(T, ohneTag)",
-        "zeile": 413
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
-      "npx tsx pipeline/check-termin-offen-karte.ts",
-      "npx tsx pipeline/check-synchro-termin-offen.ts",
-      "npx tsx pipeline/check-omu-ohne-termin.ts"
-    ]
-  },
-  {
-    "name": "web/src/components/detail/antwort-kopf.tsx:413 Parameter am Aufrufort entfernt ohneTagQuelle (1. von 2)",
-    "aenderungen": [
-      {
-        "datei": "web/src/components/detail/antwort-kopf.tsx",
-        "suche": "ohneTagQuelle(ohneTag, T)",
-        "ersetze": "ohneTagQuelle(T)",
-        "zeile": 413
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
-      "npx tsx pipeline/check-termin-offen-karte.ts",
-      "npx tsx pipeline/check-synchro-termin-offen.ts",
-      "npx tsx pipeline/check-omu-ohne-termin.ts"
-    ]
-  },
-  {
-    "name": "web/src/components/detail/antwort-kopf.tsx:413 Parameter am Aufrufort entfernt ohneTagQuelle (2. von 2)",
-    "aenderungen": [
-      {
-        "datei": "web/src/components/detail/antwort-kopf.tsx",
-        "suche": "ohneTagQuelle(ohneTag, T)",
-        "ersetze": "ohneTagQuelle(ohneTag)",
-        "zeile": 413
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
-      "npx tsx pipeline/check-termin-offen-karte.ts",
-      "npx tsx pipeline/check-synchro-termin-offen.ts",
-      "npx tsx pipeline/check-omu-ohne-termin.ts"
-    ]
-  },
-  {
-    "name": "web/src/components/detail/antwort-kopf.tsx:414 Anweisung → if (false)",
-    "aenderungen": [
-      {
-        "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "gedaempft = false",
         "ersetze": "{ if (false) gedaempft = false }",
-        "zeile": 414
+        "zeile": 413
       }
     ],
     "tests": [
@@ -2475,13 +2475,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-kopf.tsx:443 ?: Zweige vertauscht",
+    "name": "web/src/components/detail/antwort-kopf.tsx:442 ?: Zweige vertauscht",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "title.westlich || title.ankuendigung?.synchro === 'angekuendigt' ? undefined : title.synchroAnkuendigung",
         "ersetze": "title.westlich || title.ankuendigung?.synchro === 'angekuendigt' ? title.synchroAnkuendigung : undefined",
-        "zeile": 443
+        "zeile": 442
       }
     ],
     "tests": [
@@ -2492,13 +2492,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-kopf.tsx:443 || → &&",
+    "name": "web/src/components/detail/antwort-kopf.tsx:442 || → &&",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "title.westlich || title.ankuendigung?.synchro === 'angekuendigt'",
         "ersetze": "title.westlich && title.ankuendigung?.synchro === 'angekuendigt'",
-        "zeile": 443
+        "zeile": 442
       }
     ],
     "tests": [
@@ -2509,13 +2509,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-kopf.tsx:443 === → !==",
+    "name": "web/src/components/detail/antwort-kopf.tsx:442 === → !==",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "title.ankuendigung?.synchro === 'angekuendigt'",
         "ersetze": "title.ankuendigung?.synchro !== 'angekuendigt'",
-        "zeile": 443
+        "zeile": 442
       }
     ],
     "tests": [
@@ -2526,13 +2526,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-kopf.tsx:447 Anweisung → if (false)",
+    "name": "web/src/components/detail/antwort-kopf.tsx:446 Anweisung → if (false)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "return T('antwort.ankuendigungQuelle', { anbieter: hostVon(ohneTag.quelle), datum: formatDate(ohneTag.stand) })",
         "ersetze": "{ if (false) return T('antwort.ankuendigungQuelle', { anbieter: hostVon(ohneTag.quelle), datum: formatDate(ohneTag.stand) }) }",
-        "zeile": 447
+        "zeile": 446
       }
     ],
     "tests": [
@@ -2543,13 +2543,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-kopf.tsx:447 Argumente getauscht T",
+    "name": "web/src/components/detail/antwort-kopf.tsx:446 Argumente getauscht T",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "T('antwort.ankuendigungQuelle', { anbieter: hostVon(ohneTag.quelle), datum: formatDate(ohneTag.stand) })",
         "ersetze": "T({ anbieter: hostVon(ohneTag.quelle), datum: formatDate(ohneTag.stand) }, 'antwort.ankuendigungQuelle')",
-        "zeile": 447
+        "zeile": 446
       }
     ],
     "tests": [
@@ -2560,13 +2560,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-kopf.tsx:447 Parameter am Aufrufort entfernt T (1. von 2)",
+    "name": "web/src/components/detail/antwort-kopf.tsx:446 Parameter am Aufrufort entfernt T (1. von 2)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "T('antwort.ankuendigungQuelle', { anbieter: hostVon(ohneTag.quelle), datum: formatDate(ohneTag.stand) })",
         "ersetze": "T({ anbieter: hostVon(ohneTag.quelle), datum: formatDate(ohneTag.stand) })",
-        "zeile": 447
+        "zeile": 446
       }
     ],
     "tests": [
@@ -2577,13 +2577,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-kopf.tsx:447 Parameter am Aufrufort entfernt T (2. von 2)",
+    "name": "web/src/components/detail/antwort-kopf.tsx:446 Parameter am Aufrufort entfernt T (2. von 2)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "T('antwort.ankuendigungQuelle', { anbieter: hostVon(ohneTag.quelle), datum: formatDate(ohneTag.stand) })",
         "ersetze": "T('antwort.ankuendigungQuelle')",
-        "zeile": 447
+        "zeile": 446
       }
     ],
     "tests": [
@@ -2594,13 +2594,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-kopf.tsx:447 Objekt-Eigenschaft entfernt anbieter",
+    "name": "web/src/components/detail/antwort-kopf.tsx:446 Objekt-Eigenschaft entfernt anbieter",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "anbieter: hostVon(ohneTag.quelle)",
         "ersetze": "...{}",
-        "zeile": 447
+        "zeile": 446
       }
     ],
     "tests": [
@@ -2611,13 +2611,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-kopf.tsx:447 Parameter am Aufrufort entfernt hostVon (1. von 1)",
+    "name": "web/src/components/detail/antwort-kopf.tsx:446 Parameter am Aufrufort entfernt hostVon (1. von 1)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "hostVon(ohneTag.quelle)",
         "ersetze": "hostVon()",
-        "zeile": 447
+        "zeile": 446
       }
     ],
     "tests": [
@@ -2628,13 +2628,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-kopf.tsx:447 Objekt-Eigenschaft entfernt datum",
+    "name": "web/src/components/detail/antwort-kopf.tsx:446 Objekt-Eigenschaft entfernt datum",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "datum: formatDate(ohneTag.stand)",
         "ersetze": "...{}",
-        "zeile": 447
+        "zeile": 446
       }
     ],
     "tests": [
@@ -2645,13 +2645,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-kopf.tsx:447 Parameter am Aufrufort entfernt formatDate (1. von 1)",
+    "name": "web/src/components/detail/antwort-kopf.tsx:446 Parameter am Aufrufort entfernt formatDate (1. von 1)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "formatDate(ohneTag.stand)",
         "ersetze": "formatDate()",
-        "zeile": 447
+        "zeile": 446
       }
     ],
     "tests": [
@@ -2662,13 +2662,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-kopf.tsx:493 Parameter am Aufrufort entfernt ohneTagVon (1. von 1)",
+    "name": "web/src/components/detail/antwort-kopf.tsx:492 Parameter am Aufrufort entfernt ohneTagVon (1. von 1)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "ohneTagVon(title)",
         "ersetze": "ohneTagVon()",
-        "zeile": 493
+        "zeile": 492
       }
     ],
     "tests": [
@@ -2679,13 +2679,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-kopf.tsx:498 Parameter am Aufrufort entfernt synchroOhneTagZeile (1. von 1)",
+    "name": "web/src/components/detail/antwort-kopf.tsx:497 Parameter am Aufrufort entfernt synchroOhneTagZeile (1. von 1)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "synchroOhneTagZeile(ohneTag)",
         "ersetze": "synchroOhneTagZeile()",
-        "zeile": 498
+        "zeile": 497
       }
     ],
     "tests": [
@@ -2696,13 +2696,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-kopf.tsx:498 Argumente getauscht deSeitZeile",
+    "name": "web/src/components/detail/antwort-kopf.tsx:497 Argumente getauscht deSeitZeile",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "deSeitZeile(title, T, !premiere)",
         "ersetze": "deSeitZeile(T, title, !premiere)",
-        "zeile": 498
+        "zeile": 497
       }
     ],
     "tests": [
@@ -2713,13 +2713,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-kopf.tsx:498 Parameter am Aufrufort entfernt deSeitZeile (1. von 3)",
+    "name": "web/src/components/detail/antwort-kopf.tsx:497 Parameter am Aufrufort entfernt deSeitZeile (1. von 3)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "deSeitZeile(title, T, !premiere)",
         "ersetze": "deSeitZeile(T, !premiere)",
-        "zeile": 498
+        "zeile": 497
       }
     ],
     "tests": [
@@ -2730,13 +2730,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-kopf.tsx:498 Parameter am Aufrufort entfernt deSeitZeile (2. von 3)",
+    "name": "web/src/components/detail/antwort-kopf.tsx:497 Parameter am Aufrufort entfernt deSeitZeile (2. von 3)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "deSeitZeile(title, T, !premiere)",
         "ersetze": "deSeitZeile(title, !premiere)",
-        "zeile": 498
+        "zeile": 497
       }
     ],
     "tests": [
@@ -2747,13 +2747,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-kopf.tsx:498 Parameter am Aufrufort entfernt deSeitZeile (3. von 3)",
+    "name": "web/src/components/detail/antwort-kopf.tsx:497 Parameter am Aufrufort entfernt deSeitZeile (3. von 3)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "deSeitZeile(title, T, !premiere)",
         "ersetze": "deSeitZeile(title, T)",
-        "zeile": 498
+        "zeile": 497
       }
     ],
     "tests": [
@@ -2764,13 +2764,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-kopf.tsx:500 Argumente getauscht ohneTagQuelle",
+    "name": "web/src/components/detail/antwort-kopf.tsx:499 Argumente getauscht ohneTagQuelle",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "ohneTagQuelle(ohneTag, T)",
         "ersetze": "ohneTagQuelle(T, ohneTag)",
-        "zeile": 500
+        "zeile": 499
       }
     ],
     "tests": [
@@ -2781,13 +2781,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-kopf.tsx:500 Parameter am Aufrufort entfernt ohneTagQuelle (1. von 2)",
+    "name": "web/src/components/detail/antwort-kopf.tsx:499 Parameter am Aufrufort entfernt ohneTagQuelle (1. von 2)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "ohneTagQuelle(ohneTag, T)",
         "ersetze": "ohneTagQuelle(T)",
-        "zeile": 500
+        "zeile": 499
       }
     ],
     "tests": [
@@ -2798,13 +2798,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-kopf.tsx:500 Parameter am Aufrufort entfernt ohneTagQuelle (2. von 2)",
+    "name": "web/src/components/detail/antwort-kopf.tsx:499 Parameter am Aufrufort entfernt ohneTagQuelle (2. von 2)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "ohneTagQuelle(ohneTag, T)",
         "ersetze": "ohneTagQuelle(ohneTag)",
-        "zeile": 500
+        "zeile": 499
       }
     ],
     "tests": [
@@ -2815,13 +2815,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-kopf.tsx:503 ?: Zweige vertauscht",
+    "name": "web/src/components/detail/antwort-kopf.tsx:502 ?: Zweige vertauscht",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "title.deErstausgabe && (!premiere || title.deErstausgabe.quelle)\n      ? T(deSeitQuelleSchluessel(title.deErstausgabe.quelle, title.deErstausgabe.beleg))\n      : undefined",
         "ersetze": "title.deErstausgabe ? undefined : T(deSeitQuelleSchluessel(title.deErstausgabe.quelle))",
-        "zeile": 503
+        "zeile": 502
       }
     ],
     "tests": [

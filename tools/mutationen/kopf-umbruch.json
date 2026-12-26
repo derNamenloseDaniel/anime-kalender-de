@@ -1,0 +1,3 @@
+[
+  { "name": "Kopf: Überschrift ohne Wortumbruch", "tests": ["npx tsx pipeline/check-herkunft-zeile.ts"], "aenderungen": [{ "datei": "web/src/components/detail/kopf-text.tsx", "zeile": 31, "suche": " break-words", "ersetze": "" }] }
+]

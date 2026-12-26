@@ -2270,7 +2270,7 @@
     "datei": "pipeline/lib/titel-seite.ts",
     "suche": "t && synchroBelegt(t)",
     "ersetze": "synchroBelegt(t!)",
-    "zeile": 58
+    "zeile": 64
    }
   ]
  },
@@ -2284,7 +2284,7 @@
     "datei": "pipeline/lib/titel-seite.ts",
     "suche": "t && synchroBelegt(t)",
     "ersetze": "!(t && synchroBelegt(t))",
-    "zeile": 58
+    "zeile": 64
    }
   ]
  },
@@ -2298,7 +2298,7 @@
     "datei": "pipeline/lib/titel-seite.ts",
     "suche": "t && synchroBelegt(t)",
     "ersetze": "true",
-    "zeile": 58
+    "zeile": 64
    }
   ]
  },
@@ -2312,7 +2312,7 @@
     "datei": "pipeline/lib/titel-seite.ts",
     "suche": "t && synchroBelegt(t)",
     "ersetze": "synchroBelegt(t!)",
-    "zeile": 63
+    "zeile": 69
    }
   ]
  },
@@ -2326,7 +2326,7 @@
     "datei": "pipeline/lib/titel-seite.ts",
     "suche": "t && synchroBelegt(t)",
     "ersetze": "!(t && synchroBelegt(t))",
-    "zeile": 63
+    "zeile": 69
    }
   ]
  },
@@ -2340,7 +2340,7 @@
     "datei": "pipeline/lib/titel-seite.ts",
     "suche": "t && synchroBelegt(t)",
     "ersetze": "true",
-    "zeile": 63
+    "zeile": 69
    }
   ]
  },
@@ -2354,7 +2354,7 @@
     "datei": "pipeline/lib/titel-seite.ts",
     "suche": "inLanguage: 'de'",
     "ersetze": "inLanguage: 'en'",
-    "zeile": 63
+    "zeile": 69
    }
   ]
  },
@@ -2368,7 +2368,7 @@
     "datei": "pipeline/lib/titel-seite.ts",
     "suche": "andere.length ?",
     "ersetze": "true ?",
-    "zeile": 90
+    "zeile": 96
    }
   ]
  },
@@ -2382,7 +2382,7 @@
     "datei": "pipeline/lib/titel-seite.ts",
     "suche": "andere.map(esc)",
     "ersetze": "andere",
-    "zeile": 90
+    "zeile": 96
    }
   ]
  },
@@ -2396,7 +2396,7 @@
     "datei": "pipeline/lib/titel-seite.ts",
     "suche": "join(' · ')",
     "ersetze": "join(', ')",
-    "zeile": 90
+    "zeile": 96
    }
   ]
  },
@@ -2410,7 +2410,7 @@
     "datei": "pipeline/lib/titel-seite.ts",
     "suche": "Auch bekannt als: ",
     "ersetze": "Auch bekannt: ",
-    "zeile": 90
+    "zeile": 96
    }
   ]
  },
@@ -2424,7 +2424,7 @@
     "datei": "pipeline/lib/titel-seite.ts",
     "suche": "synopsis ?",
     "ersetze": "true ?",
-    "zeile": 127
+    "zeile": 133
    }
   ]
  },
@@ -2438,7 +2438,7 @@
     "datei": "pipeline/lib/titel-seite.ts",
     "suche": "esc(synopsis.text)",
     "ersetze": "synopsis.text",
-    "zeile": 127
+    "zeile": 133
    }
   ]
  },
@@ -2452,7 +2452,7 @@
     "datei": "pipeline/lib/titel-seite.ts",
     "suche": "${synopsis.quelle}",
     "ersetze": "${esc(synopsis.quelle)}",
-    "zeile": 127
+    "zeile": 133
    }
   ]
  },
@@ -2466,7 +2466,7 @@
     "datei": "pipeline/lib/titel-seite.ts",
     "suche": "${synopsis.quelle}",
     "ersetze": "",
-    "zeile": 127
+    "zeile": 133
    }
   ]
  }

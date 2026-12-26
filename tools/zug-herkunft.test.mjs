@@ -183,6 +183,19 @@ console.log('Nebenlauf nach dem Merge (PR 8227, 26.12.2026: Kette grün, danach 
   halt('keine Checks (null) → fremd, nicht unlesbar', 'Kette offen', null)
   halt('gar keine Kette, nur ein Teiljob und der Nebenlauf → fremd', 'Kette offen', [TEIL, neben])
 
+  // Ein Lauf der Kette, der beim Merge lief: Seine späteren Jobs gehören dazu. Ein erst danach gestarteter Lauf nicht.
+  const imLauf = (nr, c) => ({ ...c, workflowName: 'PR-Prüfkette', detailsUrl: `https://github.com/x/y/actions/runs/${nr}/job/1` })
+  const alterLauf = [imLauf(1, kette()), imLauf(1, TEIL)]
+  const neuerLauf = (von, ...jobs) => [imLauf(2, check('Kette – Umfang', von, von + 5, 'SUCCESS')), ...jobs.map((j) => imLauf(2, j))]
+  halt('älterer Lauf grün, neuer lief beim Merge, sein Sammeljob danach rot → fremd', 'Kette rot', [...alterLauf, ...neuerLauf(-30, check('PR-Prüfkette', 60, 70, 'FAILURE'))])
+  halt('… sein Teiljob danach rot, Sammeljob fehlt noch → fremd', 'Kette rot', [...alterLauf, ...neuerLauf(-30, check('Kette – Logik 2', 5, 70, 'FAILURE'))])
+  gut('… alle seine Jobs grün → ok', [...alterLauf, ...neuerLauf(-30, check('PR-Prüfkette', 60, 70, 'SUCCESS'))])
+  gut('neuer Lauf begann erst nach dem Merge, rot → ok, der alte stand grün', [...alterLauf, ...neuerLauf(30, check('PR-Prüfkette', 60, 70, 'FAILURE'))])
+  halt('Kette beim Merge nur übersprungen (Entwurf), danach rot → fremd', 'Kette rot', [imLauf(1, kette('SKIPPED')), ...neuerLauf(30, check('PR-Prüfkette', 60, 70, 'FAILURE'))])
+  gut('Kette übersprungen, danach ganz grün → ok', [imLauf(1, kette('SKIPPED')), ...neuerLauf(30, check('PR-Prüfkette', 60, 70, 'SUCCESS'))])
+  gut('Nebenlauf begann vor dem Merge, sein späterer Job abgebrochen → ok', [...alterLauf, { ...UEBERSPRUNGEN, startedAt: '2026-12-01T08:59:58Z', detailsUrl: 'https://github.com/x/y/actions/runs/3/job/1' }, { ...neben, detailsUrl: 'https://github.com/x/y/actions/runs/3/job/2' }])
+
+  gut('Kette ohne Adresse: ein Nebenlauf ohne Adresse gehört nicht zu ihr → ok', [{ ...kette(), workflowName: 'PR-Prüfkette' }, TEIL, check(NEBEN, 11, 60, 'FAILURE')])
   halt('Merge-Zeit unlesbar → alle Checks zählen, abgebrochener Nebenlauf hält', 'Kette offen', [kette(), TEIL, neben], { merged_at: 'unlesbar' })
   gut('Merge-Zeit unlesbar, alle Checks grün → ok', [kette(), TEIL, UEBERSPRUNGEN], { merged_at: 'unlesbar' })
   for (const startedAt of [undefined, null, '', '0001-01-01T00:00:00Z']) halt(`Beginn unbekannt (${JSON.stringify(startedAt)}) → Check zählt`, 'Kette offen', [kette(), TEIL, { ...neben, startedAt }])

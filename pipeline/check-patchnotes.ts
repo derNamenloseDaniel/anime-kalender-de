@@ -128,7 +128,9 @@ function fensterFehler(eingang: { datum: string; text: string }[], aus: { datum:
   if (!aus.every((e, i) => i === 0 || aus[i - 1]!.datum >= e.datum)) meldungen.push('nicht neueste zuerst')
   return meldungen
 }
-const eingang = mitDatum(dateien, (namen) => new Map(namen.map((n) => [n, '2026-10-10']))) as { datum: string; text: string }[]
+// Der Text ist hier der Dateiname: Einträge mit `thema` haben keinen eigenen Text, ihr Satz kommt mehrfach vor.
+const jeDatei = dateien.map((d) => ({ name: d.name, eintrag: { datum: d.eintrag.datum, kategorie: d.eintrag.kategorie, highlight: d.eintrag.highlight, text: d.name } }))
+const eingang = mitDatum(jeDatei, (namen) => new Map(namen.map((n) => [n, '2026-10-10']))) as { datum: string; text: string }[]
 const ausgeliefert = auslieferbarePatchnotes(eingang)
 const ordnerFehler = fensterFehler(eingang, ausgeliefert)
 // Ergebniszeile (der Kettenlog-Auszug greift „N von M“): Umfang des Fensters am echten Ordner, damit ein Lauf nicht nur aus ✓-Zeilen besteht.

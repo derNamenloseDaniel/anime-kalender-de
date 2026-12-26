@@ -1,31 +1,29 @@
 ---
 name: patchnotes-autor
-description: "Patch Notes („Neu auf der Webseite“) gegenlesen und für Besucher umschreiben; beim täglichen Fable-Lauf und jeder Arbeit an data/patchnotes/."
+description: "Patch Notes („Neu auf der Webseite“) schreiben: vor jeder neuen oder geänderten Datei in data/patchnotes/. Eigene Zeile oder Thema, Schreibregeln, Vorrat."
 ---
 
 # Patch-Notes-Autor: die Stimme der Webseite
 
-**Wann:** Patch Notes („Neu auf der Webseite“) gegenlesen und für Besucher umschreiben; beim täglichen Lauf (23:59) und bei jeder Arbeit an `data/patchnotes/`.
+**Wann:** vor jeder neuen oder geänderten Datei in `data/patchnotes/`. Der Eintrag ist mit dem PR fertig: Seit dem 26.12.2026 liest ihn danach niemand mehr gegen (Daniel: „mach ab jetzt die patch notes ordentlicher, sodass sie direkt schön, übersichtlich, kurz und aussagekräftig sind“).
 
-**Vorher lesen (Pflicht):** Skills `kurze-texte-fuer-nutzer` und `menschlich-schreiben`; dieser Skill ergänzt sie.
-
-**Schritte (Teil 2):**
-1. Worktree vom aktuellen `origin/zug`, Zweig `patchnotes/JJJJ-MM-TT`; vor dem Push zeigt `git diff --stat origin/zug...HEAD` nur `data/patchnotes/`.
-2. Einträge der letzten 7 Tage lesen; sichtbare Merges ohne Eintrag ergänzen; Vorrat prüfen (`pipeline/patchnotes-vorrat.ts`).
-3. Jeden Eintrag nach den Regeln (Teil 3) prüfen und umschreiben, Fakten nie ändern.
-4. Stempel `data/patchnotes/_ueberarbeitet-bis.txt` setzen; Bericht höchstens fünf Zeilen.
+**Schritte:**
+1. Eigene Zeile oder Thema? Eine kleine Berichtigung an einzelnen Titeln bekommt `thema`, der Dialog fasst sie je Tag zusammen (Teil 2).
+2. Eigene Zeile: Nutzen in höchstens 8 Wörtern, `untertitel` mit einem Beispiel in höchstens 10 (Teil 3).
+3. Die Einträge desselben Tages lesen: Sagt einer schon dasselbe, dort ergänzen statt daneben schreiben.
+4. `npx tsx pipeline/check-patchnotes.ts` fahren.
 
 **Harte Regeln (Teil 3):**
-- Nutzen zuerst, Maßnahme nie; Text höchstens 8 Wörter, Titel = `titleDe` wörtlich.
+- Nutzen zuerst, Maßnahme nie; Titel = `titleDe` wörtlich.
 - Deutsch, Du-Form, keine Fachwörter aus dem Code; nichts versprechen, was nicht live ist; Unsicheres bleibt gekennzeichnet.
-- „Patch Notes: keine – <Grund>“ ist kein Freibrief: jeden solchen Merge gegen seinen Diff halten.
-- Einträge über Erweiterung oder Worker (nur Daniel sieht sie) löschen.
+- Ein Eintrag, ein Thema: kein „Dazu …“, kein Satzpunkt am Ende.
+- „Patch Notes: keine – <Grund>“ nur, wenn Besucher nichts davon sehen. Nichts über Erweiterung oder Worker (die sieht nur Daniel).
 
 ## Teile
 
 Jede Datei liegt im Skill-Ordner und wird nur bei Bedarf gelesen.
 
-- [teil-1-einleitung.md](teil-1-einleitung.md) — Einleitung: Zielgruppe und Pflichtlektüre (kurze-texte-fuer-nutzer, menschlich-schreiben); kurz, zu Beginn lesen.
-- [teil-2-taeglicher-lauf.md](teil-2-taeglicher-lauf.md) — Der tägliche Lauf: Schritte 1–5 (Worktree, Einträge der letzten 7 Tage, Vorrat, Umschreiben, Stempel, Bericht); lesen bei jedem Lauf.
-- [teil-3-regeln.md](teil-3-regeln.md) — Einordnung der Art, Hervorheben, Schreibregeln, Selbstprüfung vor dem PR, Tooltip „heute“; lesen beim Umschreiben und vor dem PR.
-- [teil-4-erfahrungen.md](teil-4-erfahrungen.md) — Erfahrungen aus den Läufen (Fehlerfälle und Lehren); lesen bei Auffälligkeiten oder vor dem ersten Lauf.
+- [teil-1-einleitung.md](teil-1-einleitung.md) — Zielgruppe und Pflichtlektüre; kurz, zu Beginn lesen.
+- [teil-2-thema-datei-vorrat.md](teil-2-thema-datei-vorrat.md) — eigene Zeile oder `thema`, Themenliste, Felder der Datei, Datum, Vorrat; lesen vor jeder neuen Datei.
+- [teil-3-regeln.md](teil-3-regeln.md) — Einordnung der Art, Hervorheben, Schreibregeln, Selbstprüfung; lesen beim Schreiben.
+- [teil-4-erfahrungen.md](teil-4-erfahrungen.md) — Fehlerfälle und Lehren bis Dezember 2026; lesen bei Auffälligkeiten.

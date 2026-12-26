@@ -69,6 +69,10 @@ try {
   assert.match(lokal.stdout, /nur im PR-Ereignis geprüft/)
   merge('fix/anders', 'b.txt')
   assert.equal(laufe('pull_request', { head: { ref: 'fix/anders' }, body: 'x' }).status, 0, 'nur die Basis änderte die Historie')
+  // Nur Committetes zählt, nicht der Arbeitsbaum.
+  writeFileSync(path.join(repo, HISTORIE), 'offen\n')
+  assert.equal(laufe('pull_request', { head: { ref: 'fix/anders' }, body: 'x' }).status, 0, 'nur im Arbeitsbaum')
+  git('checkout', '-q', '--', HISTORIE)
   // Umbenannt zählt als geändert (ohne --no-renames nennte git nur den neuen Namen).
   git('checkout', '-q', '-b', 'fix/um', 'main')
   git('mv', HISTORIE, 'neu.json')

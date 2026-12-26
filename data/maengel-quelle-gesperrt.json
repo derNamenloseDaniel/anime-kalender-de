@@ -15,6 +15,11 @@
       "grund": "Der Weg joyn hat keine Adresse; Joyn darf nicht selbst ausgelesen werden (docs/wissen/quellen.md), gespeicherte Abrufe nennen keine Seite zu diesem Film.",
       "beleg": "2026-12-19 N-743: Joyn gesperrt, gespeicherte Abrufe im Repo ohne Joyn-Adresse zu 108553"
     },
+    "150672": {
+      "quelle": "joyn.de",
+      "grund": "Der Weg joyn hat keine Adresse; Joyn darf nicht selbst ausgelesen werden (docs/wissen/quellen.md), Anime2You verlinkt nur die Senderseite mediatheken/prosieben-maxx, JustWatch führt kein Joyn-Angebot.",
+      "beleg": "2026-12-26 N104: Anime2You 1088208 (Streaming-Guide 52/2026) gelesen, Link nur auf die Senderseite; data/justwatch-audio.json ohne Joyn zu 150672"
+    },
     "3231": {
       "quelle": "aniverse.de",
       "grund": "Der Weg aniverse hat keine Adresse; aniverse.de ist für Abrufe gesperrt, die Quelle des Termins (Anime2You) nennt keine Titelseite.",

@@ -42,14 +42,24 @@ try {
   ]
   writeFileSync(join(wurzel, 'data/anisearch-folgen.json'), JSON.stringify({ 778: { folgen: tayo }, 779: { folgen: sechsundachtzig }, 780: { folgen: tayo } }))
   writeFileSync(join(wurzel, 'data/anisearch.json'), JSON.stringify({ 188055: { anisearchId: 778 }, 900001: { anisearchId: 780 }, 131586: { anisearchId: 779 } }))
-  const nummern = (id: number): number[] => {
-    const k = spawnSync(process.execPath, [tsx, join(wurzelRepo, 'pipeline/lib/kulisse-folgen-nummern.ts')], { env: { ...process.env, AK_ROOT: wurzel, TITEL_ID: String(id) }, encoding: 'utf8', windowsHide: true, timeout: 120_000 })
+  const nummern = (id: number, felder: object = {}): number[] => {
+    const k = spawnSync(process.execPath, [tsx, join(wurzelRepo, 'pipeline/lib/kulisse-folgen-nummern.ts')], { env: { ...process.env, AK_ROOT: wurzel, TITEL_ID: String(id), TITEL: JSON.stringify(felder) }, encoding: 'utf8', windowsHide: true, timeout: 120_000 })
     assert.equal(k.status, 0, k.stderr.slice(-400))
     return (JSON.parse(k.stdout.trim().split('\n').pop()!) as [number, string][]).map(([nr]) => nr)
   }
   assert.deepEqual(nummern(188055), [1, 2, 27], 'die leere Zeile 26 fällt bei 188055')
   assert.deepEqual(nummern(900001), [1, 2, 26, 27], 'derselbe Eintrag unter einem anderen Titel bleibt')
   assert.deepEqual(nummern(131586), [9, 10, 11], 'die Zusammenfassung (zweite Nummer 10) fällt bei 131586')
+
+  /* Geschätzte Überzahl über den echten Aufrufer: 900002 (aniSearch schätzt 12, unser Titel hat 10), 900003 (dieselbe Liste, feste Zahl). */
+  const leer = Array.from({ length: 12 }, (_, i) => ({ nr: i + 1 }))
+  writeFileSync(join(wurzel, 'data/anisearch-folgen.json'), JSON.stringify({ 781: { folgen: leer }, 782: { folgen: leer } }))
+  writeFileSync(join(wurzel, 'data/anisearch.json'), JSON.stringify({ 900002: { anisearchId: 781, info: { episodes: 12, episodesEstimated: true } }, 900003: { anisearchId: 782, info: { episodes: 12 } } }))
+  const weg = (bis: number, dub: boolean) => ({ streams: [{ platform: 'crunchyroll', url: 'u', dub: true, dubRanges: [{ from: 1, to: 6, dub: true }, { from: 7, to: bis, dub }] }] })
+  assert.equal(nummern(900002, { episodes: 10 }).at(-1), 10, 'leere Zeilen 11 und 12 fallen')
+  assert.equal(nummern(900003, { episodes: 10 }).at(-1), 12, 'feste aniSearch-Zahl: die Liste bleibt')
+  assert.equal(nummern(900002, { episodes: 10, ...weg(11, true) }).at(-1), 11, 'deutsch belegte Folge 11 bleibt')
+  assert.equal(nummern(900002, { episodes: 10, ...weg(11, false) }).at(-1), 10, 'ein Bereich ohne Deutsch hält keine Zeile')
 } finally {
   rmSync(wurzel, { recursive: true, force: true })
 }

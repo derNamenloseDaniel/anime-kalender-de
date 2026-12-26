@@ -12111,5 +12111,15 @@
       "gesehenAm": "2026-12-26",
       "stand": "aktuell"
     }
+  ],
+  "adn-1135": [
+    {
+      "url": "https://gw.api.animationdigitalnetwork.com/video/show/1135",
+      "name": "ADN API",
+      "gesehenAm": "2026-12-26",
+      "stand": "aktuell",
+      "gelesenAm": "2026-12-22",
+      "bestaetigt": "2023-10-01"
+    }
   ]
 }

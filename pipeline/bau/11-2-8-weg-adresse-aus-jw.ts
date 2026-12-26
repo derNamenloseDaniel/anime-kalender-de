@@ -87,17 +87,19 @@ export function passendeAngebote(s: StreamLink, pool: JwAngebot[]): JwAngebot[] 
  * `data/justwatch-audio.json` sie kennt (Mangel `weg-ohne-adresse`). Eindeutig heißt: bei einer Serie mit mehreren JustWatch-Staffeln
  * eine einzige mögliche Staffel, und genau eine Adresse desselben Anbieters bzw. Prime-Kanals. Die Regel urteilt nicht über den Ton
  * (`dub`, `dubRanges` bleiben); ein Handverweis (`data/verweise-von-hand.yaml`) für denselben Titel und Anbieter geht ihr vor.
- * Jeder Fall, der nichts einträgt, wird gezählt und im Log genannt.
+ * Jeder Fall, der nichts einträgt, wird gezählt und im Log genannt. `nur` begrenzt auf diese Titel; die übrigen dienen der Staffelzählung.
  */
-export function fuelleWegAdressen({ titles, jw, tmdbMehrdeutig, istTot, handVerweise }: {
+export function fuelleWegAdressen({ titles, jw, tmdbMehrdeutig, istTot, handVerweise, nur }: {
   titles: Map<number, Title>
   jw: Record<string, JwEintrag>
   tmdbMehrdeutig: ReadonlySet<string>
   istTot: IstTot
   handVerweise: ReadonlySet<string>
+  nur?: { has: (id: number) => boolean }
 }): AdresseBilanz {
   const b: AdresseBilanz = { gefuellt: [], mehrdeutig: [], staffelzweifel: [], staffelzweifelPlattformen: [], keinAngebot: 0, tot: 0, doppelt: 0, hand: 0 }
   for (const title of titles.values()) {
+    if (nur && !nur.has(title.id)) continue
     for (const s of title.streams ?? []) {
       if (s.url) continue
       const e = jw[String(title.id)]

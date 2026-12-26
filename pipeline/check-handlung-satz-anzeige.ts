@@ -66,13 +66,15 @@ const titel = (id: number, mehr: object = {}): Title =>
   ({ id, slug: `t-${id}`, al: Math.abs(id), format: 'TV', jpYear: 2020, titleDe: `Titel ${id}`, genres: [], keywords: [], streams: [], watchLinks: [], ...mehr }) as unknown as Title
 const REIHE = [S1, S2, S3].map((id, i) => titel(id, { franchiseId: S1, jpYear: 2020 + i, titleDe: `Probe Staffel ${i + 1}` }))
 
-/** Text der Karte „Handlung“ im echten Panel des ersten Titels; `undefined` ohne Karte. */
-async function karte(alle: Title[], id: number): Promise<{ text: string; knoepfe: string[]; links: (string | null)[]; hinweis: boolean } | undefined> {
+/** Die Karte „Handlung“ im echten Panel des Titels, `undefined` ohne Karte; `vorher` ist im selben Panel zuerst offen. */
+async function karte(alle: Title[], id: number, vorher?: number): Promise<{ text: string; knoepfe: string[]; links: (string | null)[]; hinweis: boolean } | undefined> {
   const wurzel = createRoot(dom.wurzel as unknown as Element)
   const data = { titles: alle, titleById: new Map(alle.map((t) => [t.id, t])), releases: [], releaseBySlug: new Map(), events: [], eventsByDate: new Map(), nurUntertitelByTitle: new Map(), releasesByTitle: new Map(), meta: {} }
-  const e = { data, titleId: id, favorites: new Set<number>(), hidden: new Set(), onToggleFavorite() {}, onToggleHidden() {}, onClose() {}, onFilterBy() {}, onOpenTitle() {} }
-  await act(async () => wurzel.render(h(DetailPanel as never, e as never)))
-  await act(async () => void (await new Promise((fertig) => setTimeout(fertig, 5))))
+  const e = { data, favorites: new Set<number>(), hidden: new Set(), onToggleFavorite() {}, onToggleHidden() {}, onClose() {}, onFilterBy() {}, onOpenTitle() {} }
+  for (const titleId of vorher === undefined ? [id] : [vorher, id]) {
+    await act(async () => wurzel.render(h(DetailPanel as never, { ...e, titleId } as never)))
+    await act(async () => void (await new Promise((fertig) => setTimeout(fertig, 5))))
+  }
   const s = dom.wurzel.finde((k) => k.tagName === 'SECTION' && k.getAttribute('aria-label') === 'Handlung')[0]
   const stand = s && {
     text: s.textContent,
@@ -107,6 +109,12 @@ for (const [name, alle, id] of [
 
 pruefe('Katalogtitel ohne deutsche Synchro und ohne Eintrag: keine Karte', (await karte([titel(KATALOG, { ohneSynchro: true })], KATALOG)) === undefined)
 pruefe('Datei nicht ladbar: keine Karte, auch kein Hinweis (wir wissen es nicht)', (await karte([titel(GESPERRT)], GESPERRT)) === undefined)
+
+/* Wechsel im offenen Panel */
+const nachWechsel = await karte([...REIHE], S2, S1)
+pruefe('Wechsel von Staffel 1 zu Staffel 2: der Hinweis, nicht mehr der Satz von Staffel 1', !!nachWechsel?.hinweis && !nachWechsel.text.includes('Satz von'), nachWechsel)
+const nachFehlschlag = await karte([...REIHE, titel(GESPERRT)], GESPERRT, S1)
+pruefe('Wechsel zu einem Titel, dessen Datei fehlschlägt: der Satz des vorigen steht nicht mehr da', nachFehlschlag === undefined, nachFehlschlag)
 
 dom.entferne()
 console.log(`check-handlung-satz-anzeige: ${verletzt === 0 ? 'alle Fälle grün' : `${verletzt} verletzt`}`)

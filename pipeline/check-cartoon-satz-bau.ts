@@ -90,6 +90,7 @@ try {
   uebersetzeVerzeichnis(aus, join(wurzel, 'data', 'kennungen.json'))
   erwarte('Ausgabe: Cartoon-Dateien gleich benannt, Anime 12 und 44 in Gruppe 3, 76 in Gruppe 4', readdirSync(join(aus, 'synopses')).sort().join() === '3.json,4.json,c11.json,c12.json,c13.json', readdirSync(join(aus, 'synopses')))
   erwarte('Ausgabe: Cartoons ohne TMDB-Text, Satz und Quelle bleiben', gleich(lies('synopses/c12.json'), { [-900044]: { deSource: quelle(900044) }, [-900012]: { deSource: quelle(900012), satz: 'Satz B' } }), lies('synopses/c12.json'))
+  erwarte('Ausgabe: ein Satz ohne Beschreibung einer Quelle behauptet kein Englisch', gleich(lies('synopses/c13.json'), { [-900013]: { satz: 'Satz C' } }), lies('synopses/c13.json'))
   erwarte('Ausgabe: Anime ohne die Texte, Satz, aniSearch-Seite und Plakat bleiben; ein Satz zur Reihe geht nicht mit', gleich(lies('synopses/3.json'), { 35: { asUrl: 'https://www.anisearch.de/anime/12', cg: ['/p.jpg', 7, 10], satz: 'Satz 12' }, 67: { deSource: quelle(44) } }), lies('synopses/3.json'))
   erwarte('Ausgabe: nur auf Englisch beschrieben steht als Merkmal da, nicht als Text', gleich(lies('synopses/4.json'), { 100: { satz: 'Satz 76', nurEn: true } }), lies('synopses/4.json'))
   erwarte('Ausgabe: Disc-Ausgaben unverändert', gleich(lies('disc/3.json'), { 35: [['de', 'b']] }), lies('disc/3.json'))

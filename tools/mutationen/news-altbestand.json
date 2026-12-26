@@ -30,5 +30,11 @@
   { "name": "E3 Datensatz: Bestand erst nach dem Schreiben gelesen", "aenderungen": [
     { "datei": "pipeline/bau/13-schreiben.ts", "suche": "  const bekannteSeiten = bekannteSeitenAusBestand()\n", "ersetze": "" },
     { "datei": "pipeline/bau/13-schreiben.ts", "suche": "  const { newsFuerRss } = schreibeKernUndNews(", "ersetze": "  const bekannteSeiten = bekannteSeitenAusBestand()\n  const { newsFuerRss } = schreibeKernUndNews(" }
-  ], "tests": ["npx tsx pipeline/check-news-altbestand.ts"] }
+  ], "tests": ["npx tsx pipeline/check-news-altbestand.ts"] },
+  { "name": "E1 Hand: Bau trägt nichts ein", "datei": "pipeline/bau/13-5-kerndateien.ts", "suche": "    traegeHandAltbestandEin(newsHistorie, readJson<HandAltbestand[]>(HAND_ALTBESTAND, []))\n", "ersetze": "", "tests": ["npx tsx pipeline/check-news-altbestand.ts"] },
+  { "name": "E2 Hand: gemerktes Datum bleibt", "datei": "pipeline/lib/news-altbestand.ts", "suche": "for (const e of eintraege) historie.anbieter[`${e.id}:${e.anbieter}`] = '0000-00-00'", "ersetze": "for (const e of eintraege) historie.anbieter[`${e.id}:${e.anbieter}`] ??= '0000-00-00'", "tests": ["npx tsx pipeline/check-news-altbestand.ts"] },
+  { "name": "E3 Hand: Feld wird angelegt", "datei": "pipeline/lib/news-altbestand.ts", "suche": "if (historie.anbieter) for (const e of eintraege) historie.anbieter[", "ersetze": "for (const e of eintraege) (historie.anbieter ??= {})[", "tests": ["npx tsx pipeline/check-news-altbestand.ts"] },
+  { "name": "E4 Hand: nur der erste Eintrag", "datei": "pipeline/lib/news-altbestand.ts", "suche": "for (const e of eintraege) historie", "ersetze": "for (const e of eintraege.slice(0, 1)) historie", "tests": ["npx tsx pipeline/check-news-altbestand.ts"] },
+  { "name": "E5 Hand: Schlüssel ohne Anbieter", "datei": "pipeline/lib/news-altbestand.ts", "suche": "`${e.id}:${e.anbieter}`", "ersetze": "`${e.id}`", "tests": ["npx tsx pipeline/check-news-altbestand.ts"] },
+  { "name": "E6 Hand: anderer Dateiname", "datei": "pipeline/lib/news-altbestand.ts", "suche": "'data/news-altbestand-hand.json'", "ersetze": "'data/news-altbestand-hand2.json'", "tests": ["npx tsx pipeline/check-news-altbestand.ts"] }
 ]

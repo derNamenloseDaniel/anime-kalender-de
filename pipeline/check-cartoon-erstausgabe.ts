@@ -63,6 +63,8 @@ const vermutet = { ...b, deErstausgabe: { ...b.deErstausgabe, spracheAngenommen:
 const kv = kopf(vermutet)
 erwarte('Annahme: keine Behauptung „erschienen“, gedämpft, Sprache als angenommen genannt', kv.haupt === 'antwort.westlichFassung' && kv.neben === 'antwort.deAngenommen' && kv.gedaempft === true, JSON.stringify(kv))
 erwarte('Annahme: die Fassung bleibt belegt', synchroBelegt(vermutet))
+const ks = kopf({ ...b, deErstausgabe: { ...b.deErstausgabe, spracheAngenommen: true, spaetestens: true } } as Title)
+erwarte('Annahme mit „spätestens“: beides steht in der Zeile', ks.neben === 'antwort.deAngenommenSpaetestens', JSON.stringify(ks))
 const tag = (o: Partial<NonNullable<Title['deErstausgabe']>>) => ({ deErstausgabe: { von: '1999-09-05', synchro: true, ...o } })
 erwarte('Annahme: keine Neuigkeit „erscheint erstmals auf Deutsch“', !erstausgabeAlsNeuigkeit(tag({ spracheAngenommen: true }), '2026-12-26') && erstausgabeAlsNeuigkeit(tag({}), '2026-12-26'))
 erwarte('Marke kommt aus der Handdatei', handErstausgabe({ von: '1999-09-05', spracheAngenommen: true }, a).spracheAngenommen === true && handErstausgabe({ von: '1999-09-05' }, a).spracheAngenommen === undefined)
@@ -72,7 +74,7 @@ erwarte('Seitentitel ohne Weg verspricht kein Streaming', seitenTitel('Erfunden'
 erwarte('Seitentitel ohne Weg mit Termin', seitenTitel('Erfunden', a, true) === 'Erfunden auf Deutsch: Termine', seitenTitel('Erfunden', a, true))
 erwarte('Seitentitel mit Weg nennt Streaming', seitenTitel('Erfunden', mitWeg, false) === 'Erfunden auf Deutsch: Streaming')
 
-for (const sender of ['RTL', 'RTL II', 'RTLplus', 'Cartoon Network', 'MTV', 'Tele 5', 'Das Erste', 'Deutsches Fernsehen', 'kabel eins', 'Dritte Programme']) {
+for (const sender of ['RTL', 'RTL II', 'RTLplus', 'Cartoon Network', 'MTV', 'Tele 5', 'Das Erste', 'Deutsches Fernsehen', 'kabel eins', 'Dritte Programme', 'KiKA', 'Comedy Central', 'K-Toon', 'Junior', 'Südwest 3']) {
   erwarte(`Sender ${sender} ist kein Disc-Weg`, !erstausgabeIstDiscWeg({ publisher: sender }))
 }
 erwarte('ein Disc-Verlag bleibt Disc-Weg', erstausgabeIstDiscWeg({ publisher: 'Turtle Entertainment' }) && erstausgabeIstDiscWeg({ publisher: 'Universum Anime' }))

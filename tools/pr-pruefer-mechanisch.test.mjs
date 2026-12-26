@@ -61,7 +61,7 @@ const ausJobs = baueStand({ kopf: KOPF, lauf: { status: 'completed', conclusion:
 pruefe('baueStand: Job, Ergebnis und roter Eintrag', ausJobs.rot[0]?.eintraege[0] === 'pipeline/check-a.ts (Exit 1)' && ausJobs.jobs[0].conclusion === 'failure' && !ausJobs.basisOffen, ausJobs)
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'mechanisch-'))
 const gh = (args) => (args.join(' ').includes('/jobs?') ? '1\tKette – Logik 1\tcompleted\tfailure\n' : args.some((a) => a.endsWith('/logs')) ? log : '5\tcompleted\tfailure\n')
-await schreibeKettenlog({ repo: 'o/r', sha: KOPF, ordner: path.join(tmp, 'pruefer'), frist: 0, gh, warte: async () => {}, jetzt: Date.now })
+await schreibeKettenlog({ repo: 'o/r', sha: KOPF, ordner: path.join(tmp, 'pruefer'), frist: 0, gh, warte: async () => {}, jetzt: () => 0 })
 const geschrieben = JSON.parse(fs.readFileSync(path.join(tmp, 'pruefer', 'kettenlog-stand.json'), 'utf8'))
 pruefe('schreibeKettenlog: legt kettenlog-stand.json ab', geschrieben.lauf?.conclusion === 'failure' && geschrieben.jobs.length === 1, geschrieben)
 
@@ -87,7 +87,7 @@ const gerufen = path.join(tmp, 'gh.log')
 const kommentarDatei = path.join(tmp, 'kommentar.md')
 fs.writeFileSync(path.join(bin, 'gh'), `#!/bin/sh\necho "$1 $2 $*" >> "${gerufen}"\n[ "$1 $2" = "pr view" ] && echo ${KOPF}\n[ "$1 $2" = "pr comment" ] && cp "$7" "${kommentarDatei}"\nexit 0\n`, { mode: 0o755 })
 const env = { ...process.env, PATH: `${bin}${path.delimiter}${process.env.PATH}`, RUNNER_TEMP: tmp, HEAD_SHA: KOPF, PR: '7', GH_TOKEN: 'tok-test', GITHUB_REPOSITORY: 'o/r', GITHUB_OUTPUT: ausgabe }
-const fuehre = (skript, extra = {}) => spawnSync(BASH, ['-e', '-c', skript], { cwd: WURZEL, env: { ...env, ...extra }, encoding: 'utf8' })
+const fuehre = (skript, extra = {}) => spawnSync(BASH, ['-e', '-c', skript], { cwd: WURZEL, env: { ...env, ...extra }, encoding: 'utf8', timeout: 60_000 })
 fs.writeFileSync(ausgabe, '')
 const lauf = fuehre(mech.run)
 pruefe('Ablauf: rote Kette meldet mechanisch=1', lauf.status === 0 && fs.readFileSync(ausgabe, 'utf8') === 'mechanisch=1\n', lauf.stderr)

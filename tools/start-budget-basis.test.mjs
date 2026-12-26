@@ -26,7 +26,7 @@ pruefe('Zeile: PR nicht messbar', zeile(102_400, null).includes('PR nicht messba
 
 // Wegwerf-Repo: HEAD^1 hat die kleine, HEAD die große Startdatei; die Bauschritte sind Attrappen, die `dist/` aus `seite.js` schreiben.
 const wurzel = fs.mkdtempSync(path.join(os.tmpdir(), 'start-basis-test-'))
-const git = (...args) => spawnSync('git', ['-C', wurzel, ...args], { encoding: 'utf8' })
+const git = (...args) => spawnSync('git', ['-C', wurzel, ...args], { encoding: 'utf8', timeout: 60_000 })
 const schreibe = (name, inhalt) => {
   fs.mkdirSync(path.dirname(path.join(wurzel, name)), { recursive: true })
   fs.writeFileSync(path.join(wurzel, name), inhalt)
@@ -43,7 +43,7 @@ git('add', '-A')
 git('commit', '-qm', 'basis')
 schreibe('seite.js', randomBytes(8192).toString('hex'))
 git('commit', '-qam', 'pr')
-spawnSync(process.execPath, ['node_modules/vite/bin/vite.js'], { cwd: wurzel })
+spawnSync(process.execPath, ['node_modules/vite/bin/vite.js'], { cwd: wurzel, timeout: 60_000 })
 
 const ausgaben = []
 const code = lauf({ sha: '', wurzel, ausgabe: (z) => ausgaben.push(z) })

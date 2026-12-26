@@ -1,4 +1,4 @@
-# Anlässe aus den am 26.12.2026 gelöschten Skills
+# Anlässe und Fallen aus den am 26.12.2026 gelöschten Skills
 
 Daniels Wortlaut zu Regeln, die in den Blättern unter `.claude/baum/` stehen. Volltexte: Git-Historie.
 
@@ -31,3 +31,10 @@ Daniels Wortlaut zu Regeln, die in den Blättern unter `.claude/baum/` stehen. V
 **Befehle und Links**
 - 23.08.2026: „wann immer du console commands für mich zum in die web console pasten gibst, mach das es automatisch das erwartete ergebnis in die zwischenablage packt.“
 - 21.08.2026: „mach die links immer absolut, nie relative“
+
+## Gemessene Fallen
+
+- Dateilink auf eine Datei, die erst ein offener PR anlegt: die Fassung im Worktree verlinken (11.10.2026).
+- Windows-Pfad als Text in `.md` nur in Backticks, auch im Linktext: `\_` ist ein Escape (E42, 04.11.2026). Ein Dateiname in Backticks ist dagegen kein Link (23.08.2026).
+- Link-Vorschau: Crawler führen kein JavaScript aus, Hash-Routen brauchen eine eigene Teilen-Seite (`pipeline/build-share-pages.ts`); `?v=2` umgeht den Cache nicht, solange `og:url` kanonisch ist.
+- Array bauen und `every`/`includes` gegen `Set` mit frühem Abbruch, 1.175 Folgen, 50 Aufrufe: 61 ms gegen 5 ms (26.08.2026).

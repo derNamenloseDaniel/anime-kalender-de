@@ -86,7 +86,7 @@
       "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
     },
     "docs/wissen/karte.md": {
-      "bytes": 26719,
+      "bytes": 26758,
       "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
     },
     "docs/wissen/konzept-dev-prod-und-agenten.md": {
@@ -150,7 +150,7 @@
       "grund": "Bestand 16.12.2026; wird aufgeteilt zu Einstiegsdatei plus Teilen ≤ 5 KB (Folgeauftrag, ein PR je Datei, häufig geladene zuerst)"
     },
     "ZIELE.md": {
-      "bytes": 10587,
+      "bytes": 10625,
       "grund": "Bestand 16.12.2026; wird aufgeteilt zu Einstiegsdatei plus Teilen ≤ 5 KB (Folgeauftrag, ein PR je Datei, häufig geladene zuerst)"
     }
   }

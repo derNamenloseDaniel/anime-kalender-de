@@ -20,8 +20,8 @@ bevor die Antwort rausgeht.
 Zielort: im Skill des betroffenen Werkzeugs, in `ai_agent_learnings.md`, in der
 Projekt-`CLAUDE.md`, im Memory oder als Kommentar direkt neben dem Code. Wo möglich zusätzlich
 als Test oder Zusicherung, damit sie im Weg steht statt überlesen zu werden. Gibt es keinen
-passenden Skill, wird einer angelegt. Vorgehen und Zielwahl stehen im Skill
-Blatt `regeln-pflegen`. Faustregel: **Jede Hürde darf genau einmal kosten.**
+passenden Skill, wird einer angelegt. Vorgehen und Zielwahl stehen im Blatt
+`regeln-pflegen`. Faustregel: **Jede Hürde darf genau einmal kosten.**
 
 **Eine Korrektur von Daniel gilt der Regel, nicht dem Einzelfall:** Korrigiert er eine
 Arbeitsweise, fragt nach, warum etwas so aussieht, oder weist auf einen Widerspruch hin, dann

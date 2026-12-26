@@ -31,5 +31,5 @@
   {"name":"Handeintrag ohne „spaetestens“ und Quelle","datei":"pipeline/lib/erstausgabe-von-hand.ts","zeile":85,"suche":"...(e.spaetestens ? { spaetestens: true as const, quelle: 'beleg' as const } : {}),","ersetze":"","tests":["npx tsx pipeline/check-erstausgabe-spaetestens.ts"]},
   {"name":"Handeintrag ohne Quelle „beleg“","datei":"pipeline/lib/erstausgabe-von-hand.ts","zeile":85,"suche":", quelle: 'beleg' as const","ersetze":"","tests":["npx tsx pipeline/check-erstausgabe-spaetestens.ts"]},
   {"name":"Bau überschreibt den echten Start","datei":"pipeline/bau/09-5-0-erstausgabe.ts","zeile":56,"suche":"if (echterStartGehtVor(e, title.deErstausgabe)) continue","ersetze":"if (false) continue","tests":["npx tsx pipeline/check-erstausgabe-spaetestens.ts"]},
-  {"name":"„Erstveröffentlichung“ aus „spätestens“","datei":"pipeline/bau/erstausgabe-markieren.ts","zeile":108,"suche":" || erst.spaetestens","ersetze":"","tests":["npx tsx pipeline/check-erstausgabe-spaetestens.ts"]}
+  {"name":"„Erstveröffentlichung“ aus „spätestens“","datei":"pipeline/bau/erstausgabe-markieren.ts","zeile":110,"suche":" || erst.spaetestens","ersetze":"","tests":["npx tsx pipeline/check-erstausgabe-spaetestens.ts"]}
 ]

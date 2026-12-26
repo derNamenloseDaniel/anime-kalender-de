@@ -6,7 +6,9 @@ import { amazonAdresseRichten, amazonTitelAdresse } from '../lib/amazon-adresse.
 import { kanalAdresseGemerkt, kanalWissen } from '../lib/kanal-wissen.ts'
 import { rohDeutsch } from '../lib/kanal-titel.ts'
 import { istSchwaechereSchwester } from '../lib/staerkste-seite.ts'
-import { log } from '../lib/util.ts'
+import { baueSeitenUrteil } from '../lib/prime-gelesene-seite.ts'
+import type { GtiBelegt } from '../lib/prime-gleiche-gti.ts'
+import { log, readJson } from '../lib/util.ts'
 
 /**
  * **Was Daniel bei Prime gemeldet hat, wird zum Verweis.**
@@ -51,6 +53,8 @@ interface PrimeMeldungenKontext {
   checksJePlattform: Map<string, DubCheck[]>
 }
 
+type MeldungsKontext = PrimeMeldungenKontext & { giltDerSeite: ReturnType<typeof baueSeitenUrteil> }
+
 /** Was ein Lauf verbucht hat; `verarbeiteMeldung` und seine Helfer erhöhen die Felder. */
 interface PrimeMeldungenZaehler {
   ausRoh: number
@@ -64,8 +68,10 @@ interface PrimeMeldungenZaehler {
 export function uebernehmePrimeMeldungen(kontext: PrimeMeldungenKontext) {
   const meldungen = leseZugeordnet<PrimeMeldung>()
   const zaehler: PrimeMeldungenZaehler = { ausRoh: 0, adressen: 0, uebersprungen: 0, fremdeAdresse: 0 }
+  const giltDerSeite = baueSeitenUrteil(meldungen, kanalWissen(kontext.alleChecks), readJson<GtiBelegt>('data/amazon-gti-belegt.json', {}))
+  const mitUrteil = { ...kontext, giltDerSeite }
   for (const [schluessel, eintrag] of Object.entries(meldungen)) {
-    verarbeiteMeldung(kontext, schluessel, eintrag, zaehler)
+    verarbeiteMeldung(mitUrteil, schluessel, eintrag, zaehler)
   }
   meldeZaehler(zaehler)
 }
@@ -81,7 +87,7 @@ function meldeZaehler({ ausRoh, adressen, uebersprungen, fremdeAdresse }: PrimeM
 }
 
 function verarbeiteMeldung(
-  { titles, checks, alleChecks, lautPruefungTot, checksJePlattform }: PrimeMeldungenKontext,
+  { titles, checks, alleChecks, lautPruefungTot, checksJePlattform, giltDerSeite }: MeldungsKontext,
   schluessel: string,
   eintrag: PrimeMeldung,
   zaehler: PrimeMeldungenZaehler,
@@ -132,8 +138,10 @@ function verarbeiteMeldung(
     return
   }
   seite = gewaehlt
-  const belegt = rohDeutsch(eintrag.folgen, eintrag.titleId, plattform === 'primevideo' ? { seite: eintrag.seite, url: gemeldeteAdresse } : null, kanalWissen(alleChecks))
-  if (belegt === undefined) return
+  const deutsch = rohDeutsch(eintrag.folgen, eintrag.titleId, plattform === 'primevideo' ? { seite: eintrag.seite, url: gemeldeteAdresse } : null, kanalWissen(alleChecks))
+  if (deutsch === undefined) return
+  /* Der Weg bleibt auch ohne Häkchen: Die Adresse ist gemeldet, nur ihre Sprache ist offen. */
+  const belegt = deutsch && giltDerSeite(eintrag, seite)
   /* Kein Schreibzweig für eine Adresse, die irgendein Handbeleg verneint — `checks` kennt je Titel nur den letzten (Date A Live, 19.10.2026). */
   if (adresseVerneint(alleChecks, eintrag.titleId, plattform, seite)) return
 

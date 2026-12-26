@@ -30,6 +30,7 @@ const ids = (plattform: string, adresse: string | null | undefined, checks = lis
 
 erwarte('beide Schreibweisen der Seite, in Listenreihenfolge', ids('primevideo', dp('B0SEITEAAA')), [900501, 900505])
 erwarte('zweite Frage an dieselbe Liste: gleiche Antwort', ids('primevideo', gp('B0SEITEAAA')), [900501, 900505])
+erwarte('das Verzeichnis entsteht einmal je Liste', belegeZurAdresse(liste, 'primevideo', dp('B0SEITEAAA')) === belegeZurAdresse(liste, 'primevideo', gp('B0SEITEAAA')), true)
 erwarte('andere Seite', ids('primevideo', dp('B0SEITEBBB')), [900503])
 erwarte('anderer Anbieter unter derselben Adresse', ids('netflix', dp('B0SEITEAAA')), [900504])
 erwarte('unbekannte Seite', ids('primevideo', dp('B0SEITECCC')), [])

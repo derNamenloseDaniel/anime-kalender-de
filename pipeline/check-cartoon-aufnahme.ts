@@ -59,6 +59,10 @@ console.log('\nHandkorrekturen:')
   const handpaar = Object.entries(SERIE_VON_HAND)[0]!
   const echt = datei(roh(-Number(handpaar[0]), { titleDe: 'Alt' }), roh(-handpaar[1]))
   pruefe('ohneTote (News, ADN, Umzug) wendet die Handliste an', Object.keys(ohneTote(echt)).join() === String(handpaar[1]) && ohneTote(echt)[String(handpaar[1])]!.titleDe === 'Alt')
+  const gleich = [[-127736, -103938], [-72119, -197065]].map(([weicht, bleibt]) => Object.keys(ohneTote(datei(roh(-weicht!), roh(-bleibt!)))).join() === String(bleibt))
+  pruefe('Cousteau und Petit Poilu (Little Furry) stehen je nur einmal da', gleich.every(Boolean) && gleich.length === 2)
+  const lucky = ohneTote(datei(roh(59429, { titleEn: 'Lucky Fred', beschreibungDe: 'Der vom Pech verfolgte Kobold Happy McSweeney erlebt das Abenteuer seines Lebens.' })))['-59429']!
+  pruefe('Lucky Fred verliert nur die Beschreibung, sonst nichts', lucky.beschreibungDe === undefined && lucky.titleEn === 'Lucky Fred' && lucky.tmdbId === 59429)
   pruefe('Die Paare der Handliste sind Cartoons, keiner steht auf beiden Seiten', Object.entries(SERIE_VON_HAND).every(([w, z]) => Number(w) < 0 && z < 0 && !(z in SERIE_VON_HAND)))
   pruefe('Jede falsche Beschreibung nennt genug Text, um nur sie zu treffen', Object.values(FALSCHE_BESCHREIBUNG).every((t) => t.length > 20))
 }

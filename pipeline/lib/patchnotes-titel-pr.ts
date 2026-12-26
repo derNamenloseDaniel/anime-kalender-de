@@ -30,8 +30,8 @@ export function geaenderteEintraege(basis: string, git: Git): { name: string; te
   return geaenderteEintragsPfade(nameStatus).map((p) => eintragsText(p, readFileSync(p, 'utf8')))
 }
 
-/** Titel und Cartoons der Basis (nie der Arbeitsbaum): der Bestand bewegt sich täglich, die Basis ist fest. */
+/** Titel, Cartoons und westliche Filme der Basis (nie der Arbeitsbaum): der Bestand bewegt sich täglich, die Basis ist fest. */
 export function basisTitel(basis: string, git: Git): TitelNamen[] {
   const lesen = (datei: string): TitelNamen[] => JSON.parse(git('show', `${basis}:public/data/${datei}`)) as TitelNamen[]
-  return [...lesen('titles.json'), ...lesen('cartoons.json')]
+  return [...lesen('titles.json'), ...lesen('cartoons.json'), ...lesen('animationsfilme.json')]
 }

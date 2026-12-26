@@ -27,6 +27,7 @@ import { hatStreamingWeg } from '../tools/streaming-weg-zaehlen.mjs'
 import { alteHandZeilen, alteWegZeilen } from '../tools/maengel.mjs'
 import { ohneSprachurteil as keinSprachurteil } from './lib/ohne-sprachurteil.ts'
 import { zaehleVerwaisteTermine } from './lib/verwaiste-termine.ts'
+import { liesWestliche } from './bau/westliche.ts'
 import { MAENGEL_DATEI, offeneJeArt, type Register } from './lib/maengel-register.ts'
 import { VERLAUF_DATEI } from './lib/streaming-rueckgang.ts'
 import { warnZeilen } from './lib/qualitaet-warnzeilen.ts'
@@ -82,7 +83,7 @@ function main(): void {
   const events = readJson<{ date?: string; titleId?: number }[]>('public/data/events.json', [])
   const heute = todayIso()
   const ids = new Set(titles.map((t) => t.id))
-  const cartoonIds = readJson<{ id: number }[]>('public/data/cartoons.json', []).map((c) => c.id)
+  const westlicheIds = liesWestliche().map((t) => t.id)
 
   let verweise = 0
   let mitSynchro = 0
@@ -115,7 +116,7 @@ function main(): void {
     kuenftigeTermine: events.filter((e) => (e.date ?? '') >= heute).length,
     dubFalseImBestand: dubFalse,
     doppelteAdressen: doppelt,
-    verwaisteTermine: zaehleVerwaisteTermine(events, ids, cartoonIds),
+    verwaisteTermine: zaehleVerwaisteTermine(events, ids, westlicheIds),
   }
   const register = readJson<Register | null>(MAENGEL_DATEI, null)
   if (register) zahlen.maengel = offeneJeArt(register)

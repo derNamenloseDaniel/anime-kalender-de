@@ -1,5 +1,5 @@
 /**
- * Verdrahtung (16.11.2026): `check-qualitaet.ts` zählt einen Termin eines Cartoons (ID in `cartoons.json`) nicht als verwaist,
+ * Verdrahtung (16.11.2026): `check-qualitaet.ts` zählt einen Termin eines westlichen Titels (ID in `cartoons.json` oder `animationsfilme.json`) nicht als verwaist,
  * einen Termin mit unbekannter ID schon (Exit 1, HART-Zeile). Aufruf: `npm run check:logic`.
  */
 import { spawnSync } from 'node:child_process'
@@ -27,6 +27,7 @@ function lauf(terminIds: number[]): { status: number | null; text: string } {
     const d = (n: string, v: unknown): void => writeFileSync(join(ak, 'public', 'data', n), JSON.stringify(v))
     d('titles.json', [{ id: 900001, titleRomaji: 'A', format: 'TV', episodes: 12, streams: [] }])
     d('cartoons.json', [{ id: -900002, titleEn: 'C', format: 'TV' }])
+    d('animationsfilme.json', [{ id: -100900003, titleEn: 'F', format: 'MOVIE' }])
     d('events.json', terminIds.map((titleId) => ({ titleId, date: '2000-01-01' })))
     const r = spawnSync(process.execPath, [tsx, join(wurzel, 'pipeline/check-qualitaet.ts')], {
       env: { ...process.env, AK_ROOT: ak },
@@ -42,8 +43,10 @@ function lauf(terminIds: number[]): { status: number | null; text: string } {
 
 const bestand = lauf([900001, -900002])
 pruefe('Termine von Titel und Cartoon: Exit 0', bestand.status === 0, bestand)
+const film = lauf([900001, -100900003])
+pruefe('Termin eines westlichen Films: Exit 0', film.status === 0, film)
 const waise = lauf([900001, -900002, -900099])
 pruefe('unbekannte ID: Exit 1 mit verwaisteTermine: 1', waise.status === 1 && waise.text.includes('verwaisteTermine: 1'), waise)
 
 if (verletzt) process.exit(1)
-console.log('check-qualitaet-verwaiste-lauf: 2 Fälle grün')
+console.log('check-qualitaet-verwaiste-lauf: 3 Fälle grün')

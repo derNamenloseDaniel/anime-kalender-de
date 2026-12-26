@@ -1,0 +1,142 @@
+/**
+ * Grenzdateien des Bestandsbaus bei der Abfahrt des Zugs (Anlass 26.12.2026, Fahrt-Lauf 51886069413). Der Bestandsbau senkt sie in der Stunde 02 UTC auf main
+ * (`grenzen_festschreiben` in tools/commit-data.sh), also während der Kette der Fahrt von 02:00. Bis dahin zählte das als fremder Commit und die Fahrt fiel aus.
+ * Die Kette hat den Zug noch gegen die alte Zahl geprüft. Darum fährt er nur, wenn
+ *   1. der Commit vom Bestandsbau stammt (`formFehler`: Verfasser und Einreicher samt Adresse, Betreff, genau ein Elternteil),
+ *   2. er Grenzen nur senkt (`gestiegen`) und
+ *   3. der zusammengeführte Stand jede neue Grenze einhält (`rechneNach`): je geänderter Grenzdatei läuft ihr eigener Wächter, sonst nichts aus der Kette.
+ * Gemessen wird mit dem Werkzeug von main in einem Wegwerf-Ordner (`git archive`, `npm ci`), nie mit Code aus dem Zug: Der Job hält das App-Token. Ändert der Zug
+ * das Werkzeug selbst, gilt nach der Abfahrt eine andere Messung als hier, also keine Abfahrt. Jeder Fehler heißt „nicht nachgerechnet“: keine Abfahrt.
+ * Nur Bordmittel: zug-fahrt.yml lädt keine Pakete, `npm ci` läuft erst hier und nur bei einer geänderten Grenzdatei.
+ */
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { istQuelle, verweise } from './abhaengigkeits-graph.mjs'
+import { mitLimit } from './kind-mit-limit.mjs'
+
+/** So committet tools/commit-data.sh im Bestandsbau (BOT_NAME, BOT_MAIL; Betreff aus bestand-bauen.yml). */
+export const BAU_KENNUNG = 'github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>'
+export const BAU_BETREFF = 'chore(data): Bestand neu gebaut'
+
+/**
+ * Jede Grenzdatei, die der Bestandsbau senkt, mit ihrem Wächter (Vollständigkeit gegen commit-data.sh: zug-ratschen.test.mjs).
+ * `args(stand, grenze)`: Ordner mit dem zusammengeführten Stand und dessen Grenzdatei; `konfig`: Datei, die der Wächter lädt, ohne sie zu importieren.
+ * Wächter in TypeScript lesen den Ordner aus AK_ROOT.
+ */
+export const RATSCHEN = {
+  'tools/umfang-grenzen.json': { skript: 'tools/umfang-pruefen.mjs', args: (stand) => ['--wurzel', stand] },
+  'tools/design-klassen-grenzen.json': { skript: 'tools/design-klassen.mjs', args: (stand, grenze) => ['--quelle', join(stand, 'web/src'), '--grenzen', grenze] },
+  'tools/shared-ungetestet-grenzen.json': { skript: 'tools/shared-ungetestet.mjs', args: (stand) => [stand] },
+  'tools/detektiv-ungetestet-grenze.json': { skript: 'tools/detektiv-ungetestet.mjs', args: (stand) => [stand] },
+  'tools/stumme-pfade-grenzen.json': { skript: 'tools/stumme-pfade.mjs', konfig: 'eslint.stumm.config.js', args: (stand, grenze) => ['--wurzel', stand, '--git', stand, '--grenzen', grenze] },
+  'tools/uhr-in-tests-grenzen.json': { skript: 'tools/uhr-in-tests.mjs', args: (stand, grenze) => ['--quelle', stand, '--grenzen', grenze] },
+  'tools/heute-utc-grenzen.json': { skript: 'tools/heute-utc.mjs', args: (stand, grenze) => ['--quelle', stand, '--grenzen', grenze] },
+  'tools/kalender-plausibilitaet-grenzen.json': { skript: 'pipeline/check-kalender-plausibilitaet-bestand.ts', konfig: 'tsconfig.json', args: () => [] },
+  'tools/erstausgabe-abruf-grenze.json': { skript: 'pipeline/check-erstausgabe-ankuendigung-bestand.ts', konfig: 'tsconfig.json', args: () => [] },
+}
+export const istGrenzdatei = (datei) => Object.hasOwn(RATSCHEN, datei)
+
+/** Stammt der Commit vom Bestandsbau? '' = ja, sonst der Grund. `commit`: { verfasser, einreicher, eltern, betreff } (leseCommits in tools/zug-abfahrt.mjs). */
+export function formFehler({ verfasser, einreicher, eltern, betreff }) {
+  if (verfasser !== BAU_KENNUNG) return `Verfasser ${verfasser}, nicht der Bestandsbau`
+  if (einreicher !== BAU_KENNUNG) return `eingereicht von ${einreicher}, nicht vom Bestandsbau`
+  if (betreff !== BAU_BETREFF) return `Betreff „${betreff}“, nicht „${BAU_BETREFF}“`
+  return eltern.length === 1 ? '' : `${eltern.length} Eltern statt einem`
+}
+
+/** Stellen, an denen `neu` mehr erlaubt als `alt`; fehlt dort eine Zahl, galt 0. Eine Liste zählt nach Länge, `_hinweis` ist frei, anderes muss gleich sein. */
+export function gestiegen(alt, neu, ort = '') {
+  if (Array.isArray(neu)) return gestiegen(Array.isArray(alt) ? alt.length : 0, neu.length, ort)
+  if (typeof neu === 'number') {
+    const bisher = typeof alt === 'number' ? alt : 0
+    return neu > bisher ? [`${ort} ${bisher} → ${neu}`] : []
+  }
+  if (typeof neu === 'object' && neu !== null) return Object.entries(neu).flatMap(([k, wert]) => (k === '_hinweis' ? [] : gestiegen(alt?.[k], wert, ort === '' ? k : `${ort}/${k}`)))
+  return neu === alt ? [] : [`${ort} ist ${JSON.stringify(neu)}`]
+}
+
+/** Zeile, die den Fehler nennt (ein Absturz von Node beginnt mit der Fundstelle), sonst die erste. */
+export function grundVon(e) {
+  const zeilen = String(e?.stderr || e?.message || e).trim().split('\n')
+  return (zeilen.find((z) => /^(?:npm )?(?:\w*error|err!|fatal|fehler)\b/i.test(z)) ?? zeilen[0]).trim()
+}
+
+/** Hebt einer der Commits eine Grenze an, statt sie zu senken? Grund oder nichts. `commits`: { sha, eltern, dateien }. */
+export function hebtAn(git, commits) {
+  const lies = (ref, datei) => JSON.parse(git(['show', `${ref}:${datei}`]))
+  for (const { sha, eltern, dateien } of commits) {
+    for (const datei of dateien.filter(istGrenzdatei)) {
+      try {
+        const mehr = gestiegen(lies(eltern[0], datei), lies(sha, datei))
+        if (mehr.length > 0) return `${sha.slice(0, 9)} hebt ${datei} an (${mehr[0]})`
+      } catch (e) {
+        return `${datei} in ${sha.slice(0, 9)} nicht vergleichbar (${grundVon(e)})`
+      }
+    }
+  }
+}
+
+/** Frist je Kindprozess; gemessen am 26.12.2026: npm ci 6 s, der längste Wächter (stumme Pfade) 47 s. Der Job hat 10 Minuten. */
+const FRIST_MS = 180_000
+const DURCHREICHEN = ['PATH', 'HOME', 'TMPDIR', 'TEMP', 'SystemRoot', 'HTTPS_PROXY', 'NODE_EXTRA_CA_CERTS']
+/** Umgebung der Kindprozesse: nur das Nötigste, also kein GH_TOKEN, und kein GITHUB_* (die Wächter messen im PR-Ereignis anders). */
+const umgebung = (mehr) => ({ ...Object.fromEntries(DURCHREICHEN.filter((k) => process.env[k] !== undefined).map((k) => [k, process.env[k]])), ...mehr })
+const starte = (befehl, args, optionen) => mitLimit(befehl, args, { encoding: 'utf8', stdio: ['ignore', 'ignore', 'pipe'], env: umgebung(), ...optionen }, { limitMs: FRIST_MS })
+
+/** Pakete nach der Sperrdatei von main, ohne Installationsskripte. */
+export const installierePakete = (ordner) => starte('npm', ['ci', '--ignore-scripts', '--no-audit', '--no-fund'], { cwd: ordner })
+
+/** Code von main ohne Daten und Doku (die liegen im Stand) nach `ordner`. */
+function legeWerkzeugAn(git, ordner) {
+  const paket = `${ordner}.tar`
+  git(['archive', '--format=tar', '-o', paket, 'origin/main', '--', '.', ...['data', 'public', 'docs', 'daniel-zum-abarbeiten'].map((o) => `:(exclude)${o}`)])
+  starte('tar', ['-xf', paket, '-C', ordner])
+}
+
+/** Wächter samt allem, was er (auch mittelbar) importiert, dazu seine Konfiguration und die Sperrdatei der Pakete: Pfade im Repo. */
+export function werkzeugDateien(ordner, { skript, konfig }) {
+  const gibtEs = (p) => existsSync(join(ordner, p)) && statSync(join(ordner, p)).isFile()
+  const dateien = new Set([skript, ...(konfig ? [konfig] : [])])
+  // Ein Set läuft in Einfügereihenfolge und nimmt neue Einträge mit.
+  for (const p of dateien) if (istQuelle(p)) for (const ziel of verweise(p, readFileSync(join(ordner, p), 'utf8'), gibtEs)) dateien.add(ziel)
+  return [...dateien, 'package-lock.json']
+}
+
+/** Zeilen des Wächters, die den Verstoß nennen, höchstens zwei; ohne solche fiel kein Urteil (Absturz, Frist), dann die erste Zeile. */
+function verstoss(e) {
+  const treffer = String(e?.stderr ?? '').split('\n').map((z) => z.trim()).filter((z) => /höchstens|FEHLER/.test(z))
+  return (treffer.length > 0 ? treffer.slice(0, 2).join('; ') : `Wächter ohne Urteil, ${grundVon(e)}`).slice(0, 600)
+}
+
+/** Wächter zu `datei` aus `werkzeug` über den Ordner `stand`: Grund, wenn die Grenze nicht belegt eingehalten ist, sonst nichts. */
+function miss(werkzeug, stand, datei) {
+  const { skript, args } = RATSCHEN[datei]
+  const vorspann = skript.endsWith('.ts') ? ['--import', 'tsx'] : []
+  try {
+    starte(process.execPath, [...vorspann, skript, ...args(stand, join(stand, datei))], { cwd: werkzeug, env: umgebung({ AK_ROOT: stand }) })
+  } catch (e) {
+    return `${datei}: ${verstoss(e)}`
+  }
+}
+
+/** Hält der zusammengeführte Stand (`kopf`, ausgecheckt im Klon) die Grenzen in `dateien` ein? '' = ja, sonst der Grund gegen die Abfahrt. */
+export function rechneNach(git, kopf, dateien) {
+  const ordner = mkdtempSync(join(tmpdir(), 'zug-ratschen-'))
+  const werkzeug = join(ordner, 'main')
+  try {
+    mkdirSync(werkzeug)
+    legeWerkzeugAn(git, werkzeug)
+    const pfade = [...new Set(dateien.flatMap((d) => werkzeugDateien(werkzeug, RATSCHEN[d])))]
+    const anders = git(['diff', '--no-renames', '--name-only', 'origin/main', kopf, '--', ...pfade]).split('\n').filter(Boolean)
+    if (anders.length > 0) return `neue Grenze nicht nachrechenbar, der Zug ändert das Messwerkzeug (${anders.slice(0, 3).join(', ')})`
+    installierePakete(werkzeug)
+    const stand = git(['rev-parse', '--show-toplevel']).trim()
+    const zuViel = dateien.map((d) => miss(werkzeug, stand, d)).filter(Boolean)
+    return zuViel.length > 0 ? `die neue Grenze von main ist mit dem Zug nicht belegt eingehalten: ${zuViel.join(' | ')}` : ''
+  } catch (e) {
+    return `neue Grenze nicht nachgerechnet (${grundVon(e)})`
+  } finally {
+    rmSync(ordner, { recursive: true })
+  }
+}

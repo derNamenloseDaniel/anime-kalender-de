@@ -16,7 +16,7 @@ const BEDARF: Record<ViewId, DatenBedarf> = {
   datenbank: 'voll',
   news: 'voll',
   saison: 'voll',
-  verpasst: 'voll',
+  verpasst: 'meta' /* die Liste der Favoriten wartet in der Ansicht auf den vollen Datensatz (`data.teil`) */,
   entdecken: 'voll',
   newsletter: 'voll' /* zeigt die Namen übernommener Titel (`uebernommene-namen.ts`) */,
   abo: 'meta',
@@ -24,6 +24,9 @@ const BEDARF: Record<ViewId, DatenBedarf> = {
   impressum: 'nichts',
   datenschutz: 'nichts',
 }
+
+/** Die Ansichten, die ohne Titel, Veröffentlichungen und Termine zeichnen; das Vorlade-Skript im Kopf holt für sie nur `meta.json` (`tools/vite-vorladen.ts`). */
+export const NUR_META = (Object.keys(BEDARF) as ViewId[]).filter((v) => BEDARF[v] !== 'voll')
 
 /** Was die Adresse an Daten braucht; ein geöffneter Titel (Panel, geteilter Link) braucht immer alles. */
 export function datenBedarf(route: Pick<AppRoute, 'view' | 'title'>): DatenBedarf {
@@ -48,5 +51,6 @@ export function metaDataset(meta: DataMeta): Dataset {
     releasesByTitle: new Map(),
     nurUntertitelByTitle: new Map(),
     meta,
+    teil: true,
   }
 }

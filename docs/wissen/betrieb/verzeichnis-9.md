@@ -10,4 +10,5 @@ Fortsetzung der Teile von `docs/wissen/betrieb.md`. Einstieg: [betrieb.md](../be
 - [Zug-Tor: 240 s, nahe Prüfungen zuerst, gleicher Inhalt zählt nicht (26.12.2026)](zug-tor-240-s-und-gleicher-inhalt-26-12-2026.md)
 - [Zug-Abfahrt: Der Bestandsbau senkt während der Kette eine Grenze (26.12.2026)](zug-abfahrt-gesenkte-grenzen-26-12-2026.md)
 - [Zug-Herkunft: Läufe nach dem Merge zählen nicht (26.12.2026)](zug-herkunft-nebenlauf-nach-dem-merge-26-12-2026.md)
+- [Reiter starten aus kleinen Kopfdateien (26.12.2026)](reiter-starten-aus-kopfdateien-26-12-2026.md)
 - [Prüfstand: höchstens alle zwei Minuten eine neue Fassung (26.12.2026)](pruefstand-hoechstens-alle-zwei-minuten-neu-26-12-2026.md)

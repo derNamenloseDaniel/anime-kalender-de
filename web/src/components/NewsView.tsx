@@ -1,3 +1,4 @@
+import '../lib/i18n-spaet.ts' // Texte der nachgeladenen Ansichten
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useUeberlaeuft } from '../lib/use-ueberlaeuft.ts'
 import { type NewsArt, type NewsEintrag } from '@shared/types.ts'

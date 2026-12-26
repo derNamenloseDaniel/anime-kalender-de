@@ -1,10 +1,9 @@
 import '../../lib/i18n-spaet.ts' // Texte der nachgeladenen Ansichten
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import type { Dataset } from '../../lib/data.ts'
 import { useEmpfehlungsDaten } from '../../lib/empfehlung-daten.ts'
 import { empfehlungGesehen, empfehlungVerworfen, useReiseAnbieter } from '../../lib/empfehlung-speicher.ts'
 import { baueAktionen, nimmWeg } from '../../lib/empfehlung-aktionen.ts'
-import { mosaikIds } from '../../lib/empfehlung-reise.ts'
 import { useFavorites, useHidden } from '../../lib/favorites.ts'
 import { useLang } from '../../lib/i18n.tsx'
 import { AnbieterBlatt, poolAnbieter } from './AnbieterBlatt.tsx'
@@ -15,12 +14,10 @@ import { Fortsetzen } from './Fortsetzen.tsx'
 import { Kopfzeile, AnbieterLasche } from './Kopfzeile.tsx'
 import { Leinwand } from './Leinwand.tsx'
 import { useReise } from './use-reise.ts'
+import { useVorab } from './use-vorab.ts'
 import { zeichnung } from '../../lib/empfehlung-zeichnung.ts'
 import { Vorschlaege } from './Vorschlaege.tsx'
 import './empfehlung.css'
-
-/** Zahl der Cover im Mosaik der Einleitung. */
-const MOSAIK_COVER = 24
 
 const zufallsStart = (): number => Math.floor(Math.random() * 1e6)
 
@@ -36,7 +33,7 @@ export default function EmpfehlungView({ data }: { data: Dataset }) {
   const [blatt, setBlatt] = useState(false)
   const [schein, setSchein] = useState<string>()
   const reise = useReise(kontext, { favoriten: favorites, ausgeblendet: hidden, gesehen: gesehen.ids, verworfen: verworfen.ids, eigene }, zufallsStart)
-  const mosaik = useMemo(() => mosaikIds(kontext?.datei.einstiege ?? [], MOSAIK_COVER), [kontext])
+  const vorab = useVorab(data, kontext, !!fehler, reise.neu)
   const kandidat = (id: number) => kontext!.datei.einstiege[kontext!.index.get(id)!]
   const genresVon = (id: number) => kandidat(id).g.map((i) => kontext!.datei.genres[i])
   const aktionen = baueAktionen({ gesehen: empfehlungGesehen, verworfen: empfehlungVerworfen, favorit: toggle, oeffne: reise.oeffne, entferne: reise.entferne })
@@ -55,13 +52,13 @@ export default function EmpfehlungView({ data }: { data: Dataset }) {
       <Hintergrund url={schein} />
       <Kopfzeile phase={phase} anbieter={eigene.length} blattOffen={blatt} vorschlaege={() => reise.setPhase('ergebnis')} blatt={() => setBlatt(true)} />
       {fehler && <p className="m-auto text-ak-fehler-text">{t('empf.fehler')}</p>}
-      {!fehler && !kontext && <p className="m-auto text-ak-leise">{t('empf.laedt')}</p>}
-      {kontext && abschnitt === 'einleitung' && <Einleitung titel={titel} ids={mosaik} los={reise.neu} />}
+      {!fehler && !kontext && !vorab.zeigen && <p className="m-auto text-ak-leise">{t('empf.laedt')}</p>}
+      {(kontext ? abschnitt === 'einleitung' : vorab.zeigen) && <Einleitung titel={titel ?? vorab.cover} ids={vorab.mosaik} los={vorab.los} />}
       {kontext && abschnitt === 'fortsetzen' && (
         <Fortsetzen
           vorschau={reise.vorschau.map(kandidat)}
           titel={titel}
-          mosaik={mosaik}
+          mosaik={vorab.mosaik}
           offenesDuell={!!reise.stehen && !reise.stehen.fertig}
           fortfahren={reise.fortfahren}
           neu={reise.verwerfenUndNeu}

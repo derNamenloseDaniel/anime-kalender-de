@@ -14,12 +14,12 @@ import { aenderungHaken, BELEGT_ANTEIL, DATEIEN_JE_ROUTE, erstladenMessen, FOLGE
 // Jede Route hat ihre Liste, keine Liste ohne Route, keine leer
 assert.deepEqual(Object.keys(DATEIEN_JE_ROUTE).sort(), [...ROUTEN].sort())
 assert.ok(Object.values(DATEIEN_JE_ROUTE).every((d) => d.includes('events.json')))
-assert.deepEqual(FOLGETAG_ROUTEN.map((r) => [r.route, r.dateien.at(-1)]), [['#/woche', 'events.json'], ['#/datenbank', 'DatenbankBereich.js'], ['#/saison', 'SeitenAnsicht.js']])
+assert.deepEqual(FOLGETAG_ROUTEN.map((r) => [r.route, r.dateien.at(-1)]), [['#/woche', 'events.json'], ['#/datenbank', 'DatenbankBereich.js'], ['#/saison', 'SaisonView.js']])
 assert.deepEqual([RUHE_NACH_DATEI_MS, BELEGT_ANTEIL, RUHE_TAKT_MS], [1000, 0.5, 250])
 // Jede Route wartet auf ihre letzten Daten und auf das Paket ihrer Ansicht (die Woche steckt im Startskript)
 assert.deepEqual(
   ROUTEN.map((r) => [r, DATEIEN_JE_ROUTE[r].filter((d) => d.endsWith('.js'))]),
-  [['#/woche', []], ['#/monat', ['MonthView.js']], ['#/datenbank', ['DatenbankBereich.js']], ['#/datenbank?sort=titel', ['DatenbankBereich.js']], ['#/datenbank?q=wolf', ['DatenbankBereich.js']], ['#/news', ['SeitenAnsicht.js']], ['#/saison', ['SeitenAnsicht.js']], ['#/entdecken', ['EmpfehlungView.js']], ['#/abo', ['SeitenAnsicht.js']], ['#/newsletter', ['SeitenAnsicht.js']], ['#/quellen', ['SeitenAnsicht.js']]],
+  [['#/woche', []], ['#/monat', ['MonthView.js']], ['#/datenbank', ['DatenbankBereich.js']], ['#/datenbank?sort=titel', ['DatenbankBereich.js']], ['#/datenbank?q=wolf', ['DatenbankBereich.js']], ['#/news', ['NewsView.js']], ['#/saison', ['SaisonView.js']], ['#/verpasst', ['VerpasstLeer.js']], ['#/entdecken', ['EmpfehlungView.js']], ['#/abo', ['SeitenAnsicht.js']], ['#/newsletter', ['SeitenAnsicht.js']], ['#/quellen', ['SeitenAnsicht.js']]],
 )
 assert.ok(DATEIEN_JE_ROUTE['#/news'].includes('news.json') && DATEIEN_JE_ROUTE['#/entdecken'].includes('empfehlung.json'))
 

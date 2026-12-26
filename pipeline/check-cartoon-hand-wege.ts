@@ -3,7 +3,6 @@
  * ohne Quelle oder ohne Titel nicht, und dieselbe Adresse nie doppelt. Aufruf: `npm run check:logic`.
  */
 import { ergaenzeCartoonHandWege } from './bau/cartoon-belege.ts'
-import { loadWatchLinks } from './lib/curated.ts'
 import { ohneStreamingWeg } from '../shared/ohne-weg.ts'
 import type { Title } from '../shared/types.ts'
 
@@ -31,7 +30,7 @@ erwarte('leere sources: kein Weg', ergaenzeCartoonHandWege([ohneQuelle], [eintra
 erwarte('unbekannter Titel: nichts', ergaenzeCartoonHandWege([ohneQuelle], [eintrag(-3, ['x'])]) === 0)
 
 const echt = titel(-66554)
-ergaenzeCartoonHandWege([echt], loadWatchLinks())
+ergaenzeCartoonHandWege([echt])
 erwarte('Beutolomäus und die Prinzessin bekommt den ZDF-Weg aus der Datei', echt.watchLinks?.[0]?.name === 'ZDF' && !ohneStreamingWeg(echt))
 
 if (verletzt) process.exit(1)

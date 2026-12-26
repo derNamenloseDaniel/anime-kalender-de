@@ -63,6 +63,8 @@ const vermutet = { ...b, deErstausgabe: { ...b.deErstausgabe, spracheAngenommen:
 const kv = kopf(vermutet)
 erwarte('Annahme: keine Behauptung „erschienen“, gedämpft, Sprache als angenommen genannt', kv.haupt === 'antwort.westlichFassung' && kv.neben === 'antwort.deAngenommen' && kv.gedaempft === true, JSON.stringify(kv))
 erwarte('Annahme: die Fassung bleibt belegt', synchroBelegt(vermutet))
+const ks = kopf({ ...b, deErstausgabe: { ...b.deErstausgabe, spracheAngenommen: true, spaetestens: true } } as Title)
+erwarte('Annahme mit „spätestens“: beides steht in der Zeile', ks.neben === 'antwort.deAngenommenSpaetestens', JSON.stringify(ks))
 const tag = (o: Partial<NonNullable<Title['deErstausgabe']>>) => ({ deErstausgabe: { von: '1999-09-05', synchro: true, ...o } })
 erwarte('Annahme: keine Neuigkeit „erscheint erstmals auf Deutsch“', !erstausgabeAlsNeuigkeit(tag({ spracheAngenommen: true }), '2026-12-26') && erstausgabeAlsNeuigkeit(tag({}), '2026-12-26'))
 erwarte('Marke kommt aus der Handdatei', handErstausgabe({ von: '1999-09-05', spracheAngenommen: true }, a).spracheAngenommen === true && handErstausgabe({ von: '1999-09-05' }, a).spracheAngenommen === undefined)

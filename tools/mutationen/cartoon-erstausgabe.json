@@ -14,5 +14,6 @@
   {"name":"cartoon-erstausgabe: Annahme wird Neuigkeit","datei":"web/src/components/detail/antwort-regeln.ts","suche":"|| title.deErstausgabe?.spracheAngenommen) return false","ersetze":") return false","tests":["npx tsx pipeline/check-cartoon-erstausgabe.ts"]},
   {"name":"cartoon-erstausgabe: Cartoon-Datum heißt Episodenliste","datei":"web/src/components/detail/antwort-regeln.ts","suche":"quelle === 'wikipedia' && beleg","ersetze":"false","tests":["npx tsx pipeline/check-cartoon-erstausgabe.ts"]},
   { "name": "cartoon-erstausgabe: RTL gilt als Disc-Verlag", "datei": "shared/verlag-anbieter.ts", "suche": "\\bRTL(plus| II)?\\b|", "ersetze": "", "tests": ["npx tsx pipeline/check-cartoon-erstausgabe.ts"] },
-  { "name": "cartoon-erstausgabe: KiKA, Comedy Central, K-Toon gelten als Disc-Verlag", "datei": "shared/verlag-anbieter.ts", "suche": "\\bkika\\b|comedy central|k-toon|", "ersetze": "", "tests": ["npx tsx pipeline/check-cartoon-erstausgabe.ts"] }
+  { "name": "cartoon-erstausgabe: KiKA, Comedy Central, K-Toon gelten als Disc-Verlag", "datei": "shared/verlag-anbieter.ts", "suche": "\\bkika\\b|comedy central|k-toon|", "ersetze": "", "tests": ["npx tsx pipeline/check-cartoon-erstausgabe.ts"] },
+  { "name": "cartoon-erstausgabe: „spätestens“ verschweigt die Annahme", "datei": "web/src/components/detail/antwort-kopf.tsx", "suche": "e.spaetestens ? 'antwort.deAngenommenSpaetestens' : 'antwort.deAngenommen'", "ersetze": "'antwort.deAngenommen'", "tests": ["npx tsx pipeline/check-cartoon-erstausgabe.ts"] }
 ]

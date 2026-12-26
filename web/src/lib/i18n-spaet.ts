@@ -294,6 +294,7 @@ export const TEXTE_SPAET = {
   'antwort.westlichPremiere': 'Mit deutscher Synchro erschienen',
   'antwort.westlichFassung': 'Deutsche Fassung vorhanden',
   'antwort.deAngenommen': 'Erstausstrahlung {datum} (Deutsch angenommen)',
+  'antwort.deAngenommenSpaetestens': 'Erstausstrahlung spätestens {datum} (Deutsch angenommen)',
   'antwort.westlichJwNeben': 'Für die Serie, nicht je Folge: {anbieter}',
   'antwort.faktErschienen': 'erschienen',
   'antwort.faktFsk': 'Altersfreigabe',

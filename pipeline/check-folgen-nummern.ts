@@ -3,7 +3,7 @@
  * Ergänzende Zeilen werden eine, widersprechende (echte Doppelungen) bleiben beide; der Bestandswächter kennt nur die vermerkten.
  */
 import assert from 'node:assert/strict'
-import { doppelteNummern, eineZeileJeNummer, ohneKeineFolge, unerlaubteDoppelte, type NummernFolge } from './bau/folgen-nummern.ts'
+import { doppelteNummern, eineZeileJeNummer, ohneGeschaetzteUeberzahl, ohneKeineFolge, unerlaubteDoppelte, type NummernFolge } from './bau/folgen-nummern.ts'
 
 const siebenSchatten: NummernFolge[] = [
   { nr: 1, datum: '2022-10-27', minuten: 2, ja: 'Operation 1: Shichi Kage wa Sakusen o Seikou Sasetai! (オペレーション.1「七陰は作戦を成功させたい!」)' },
@@ -78,5 +78,15 @@ const tayo = [zeile(25, { minuten: 11, de: 'Unser erster Tag im Schnee' }), zeil
 assert.deepEqual(ohneKeineFolge(188055, tayo).map((x) => x.nr), [25, 27])
 assert.deepEqual(ohneKeineFolge(188055, [zeile(26, { de: 'x' })]).length, 1)
 assert.equal(ohneKeineFolge(188055, [zeile(5)]).length, 1, 'eine leere Zeile mit anderer Nummer bleibt')
+
+/* Geschätzte Überzahl (26.12.2026, Psyren 204011, aniSearch 21084 „vorläufige Schätzung“ 12, AniList 10): leere Zeilen über der Folgenzahl fallen. */
+const psyren = [zeile(1, { de: 'Eine urbane Legende' }), ...Array.from({ length: 11 }, (_, i) => zeile(i + 2))]
+const nummern = (f: NummernFolge[]): number[] => f.map((x) => x.nr)
+assert.deepEqual(nummern(ohneGeschaetzteUeberzahl(psyren, 10, true, 6)), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 'Nummer 10 bleibt, 11 und 12 fallen')
+assert.equal(ohneGeschaetzteUeberzahl(psyren, 10, false, 6).length, 12, 'feste aniSearch-Zahl: die Liste bleibt')
+assert.equal(ohneGeschaetzteUeberzahl(psyren, undefined, true, 6).length, 12, 'ohne Folgenzahl bleibt die Liste')
+assert.deepEqual(nummern(ohneGeschaetzteUeberzahl(psyren, 10, true, 11)), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], 'deutsch belegt bis 11: nur 12 fällt')
+const mitFeld = [zeile(10), zeile(11, { minuten: 24 }), zeile(12, { datum: '2027-01-04' }), zeile(13, { ja: 'Titel' }), zeile(14)]
+assert.deepEqual(nummern(ohneGeschaetzteUeberzahl(mitFeld, 10, true, 0)), [10, 11, 12, 13], 'eine Zeile mit Minuten, Datum oder Titel bleibt')
 
 console.log('check-folgen-nummern: ok (Zusammenführen, echte Doppelungen, Wächter-Regel)')

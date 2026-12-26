@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-25T23:12:15.915Z",
+  "stand": "2026-12-26T05:28:06.776Z",
   "verweise": [
     {
       "titleId": 99629,
@@ -6932,6 +6932,17 @@
       "letzterWeg": true
     },
     {
+      "titleId": 118465,
+      "titel": "World’s End Harem",
+      "plattform": "crunchyroll",
+      "url": "https://www.crunchyroll.com/de/worlds-end-harem",
+      "seriesId": null,
+      "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
+      "geprueftAm": null,
+      "entferntAm": "2026-12-26",
+      "letzterWeg": true
+    },
+    {
       "titleId": 119964,
       "titel": "Pokétoon: The Pokémon Cartoon Animation",
       "plattform": "youtube",
@@ -7023,7 +7034,7 @@
       "titleId": 130298,
       "titel": "The Eminence in Shadow",
       "plattform": "adn",
-      "url": "https://animationdigitalnetwork.com/de/video/973-the-eminence-in-shadow",
+      "url": "https://animationdigitalnetwork.com/de/video/973-the-eminence-in-shadow?s=1",
       "seriesId": null,
       "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
       "geprueftAm": null,
@@ -7078,7 +7089,7 @@
       "titleId": 139587,
       "titel": "Reincarnated as a Sword",
       "plattform": "adn",
-      "url": "https://animationdigitalnetwork.com/de/video/970-reincarnated-as-a-sword",
+      "url": "https://animationdigitalnetwork.com/de/video/970-reincarnated-as-a-sword?s=1",
       "seriesId": null,
       "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
       "geprueftAm": null,
@@ -7133,7 +7144,7 @@
       "titleId": 141821,
       "titel": "Demon Slave: The Chained Soldier",
       "plattform": "adn",
-      "url": "https://animationdigitalnetwork.com/de/video/1125",
+      "url": "https://animationdigitalnetwork.com/de/video/1125?s=1",
       "seriesId": null,
       "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
       "geprueftAm": null,
@@ -7570,6 +7581,17 @@
       "letzterWeg": false
     },
     {
+      "titleId": 174188,
+      "titel": "Nukitashi: Welcome to Love Island!",
+      "plattform": "primevideo",
+      "url": "https://www.amazon.de/gp/video/detail/amzn1.dv.gti.234d22cb-bca3-4855-b0f7-04a79eecdbcd?tag=justat1218-21&token=491B3E20E8D6C755745FD7E34BCE779F25003CB2",
+      "seriesId": null,
+      "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
+      "geprueftAm": null,
+      "entferntAm": "2026-12-26",
+      "letzterWeg": true
+    },
+    {
       "titleId": 175914,
       "titel": "Call of the Night: Season 2",
       "plattform": "adn",
@@ -7892,7 +7914,7 @@
       "titleId": 197824,
       "titel": "Farming Life in Another World 2",
       "plattform": "adn",
-      "url": "https://animationdigitalnetwork.com/de/video/1008-farming-life-in-another-world",
+      "url": "https://animationdigitalnetwork.com/de/video/1008-farming-life-in-another-world?s=2",
       "seriesId": null,
       "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
       "geprueftAm": null,
@@ -7922,17 +7944,6 @@
       "letzterWeg": false
     },
     {
-      "titleId": 118465,
-      "titel": "World’s End Harem",
-      "plattform": "crunchyroll",
-      "url": "https://www.crunchyroll.com/de/worlds-end-harem",
-      "seriesId": null,
-      "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
-      "geprueftAm": null,
-      "entferntAm": "2026-12-26",
-      "letzterWeg": true
-    },
-    {
       "titleId": 159042,
       "titel": "Reincarnated as a Sword: Season 2",
       "plattform": "adn",
@@ -7942,17 +7953,6 @@
       "geprueftAm": null,
       "entferntAm": "2026-12-26",
       "letzterWeg": false
-    },
-    {
-      "titleId": 174188,
-      "titel": "Nukitashi: Welcome to Love Island!",
-      "plattform": "primevideo",
-      "url": "https://www.amazon.de/gp/video/detail/amzn1.dv.gti.234d22cb-bca3-4855-b0f7-04a79eecdbcd?tag=justat1218-21&token=491B3E20E8D6C755745FD7E34BCE779F25003CB2",
-      "seriesId": null,
-      "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
-      "geprueftAm": null,
-      "entferntAm": "2026-12-26",
-      "letzterWeg": true
     },
     {
       "titleId": 185515,

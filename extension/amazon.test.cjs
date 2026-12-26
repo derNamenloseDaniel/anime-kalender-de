@@ -861,11 +861,11 @@ function veraltetTest(schritte) {
   // eslint-disable-next-line no-eval
   eval(imPlayerCode)
 
-  const kulisse = ({ container = null, videos = [], hoehe = 900 }) => {
+  const kulisse = ({ container = null, zweiter = container, videos = [], hoehe = 900 }) => {
     window = { innerHeight: hoehe }
     document = {
-      querySelector: () => container,
-      querySelectorAll: () => videos,
+      querySelector: (s) => (s.includes('webPlayerSDKContainer') ? container : zweiter),
+      getElementsByTagName: () => videos,
     }
   }
 
@@ -877,6 +877,15 @@ function veraltetTest(schritte) {
 
   kulisse({ container: { offsetHeight: 40 } })
   pruefe('… aber nur mit Höhe — auf der Übersicht steht er ohne', !imPlayer())
+
+  /* Zwei einzelne Abfragen statt einer Liste: es gilt weiter das erste der beiden im Dokument (4 = der andere folgt danach). */
+  const stelle = (offsetHeight, danach) => ({ offsetHeight, compareDocumentPosition: () => (danach ? 4 : 2) })
+  kulisse({ zweiter: { offsetHeight: 700 } })
+  pruefe('der Container zählt auch allein über data-testid', imPlayer())
+  kulisse({ container: stelle(40, true), zweiter: { offsetHeight: 700 } })
+  pruefe('beide da, der Klassen-Container zuerst: er entscheidet', !imPlayer())
+  kulisse({ container: stelle(40, false), zweiter: { offsetHeight: 700 } })
+  pruefe('beide da, data-testid zuerst: dann das', imPlayer())
 
   /* Der Fall vom 02.09.2026: Vollbild ohne den bekannten Container. */
   kulisse({ videos: [{ muted: false, readyState: 4, offsetHeight: 820 }] })

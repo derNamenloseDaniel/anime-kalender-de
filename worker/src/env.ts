@@ -25,6 +25,8 @@ export interface Env extends MailEnv, PushEnv {
   GITHUB_WECKER_TOKEN?: string
   /** Empfänger der Überwachungsmeldungen. Fehlt sie, wird nur geprüft, nicht gemeldet. */
   MONITOR_EMAIL?: string
+  /** Statusadresse des eigenen Servers (JSON mit `zeit`), siehe `sites.ts`. Geheim, weil der Quelltext öffentlich ist. */
+  SERVER_STATUS_URL?: string
   /** Private Beleg-Ablage (Screenshots, HTML). Optional: Ohne Bindung antwortet /beleg mit 503. */
   BELEGE?: R2Bucket
   /** Ablage des gebauten Datenstands (/stand/<name>, nur mit LAUF_TOKEN). Optional: Ohne Bindung antwortet /stand mit 503. */

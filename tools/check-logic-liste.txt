@@ -764,6 +764,7 @@ pipeline/check-premiere.ts
 pipeline/check-prime-gleiche-gti.ts
 pipeline/check-prime-seite-andere-staffel.ts
 pipeline/check-prime-kanal.ts
+pipeline/check-prime-kanalseite-ohne-aussage.ts
 pipeline/check-prime-kaufweg-ablauf.ts
 pipeline/check-prime-kaufweg.ts
 pipeline/check-prime-meldung-gelesene-seite.ts

@@ -809,10 +809,9 @@
   quellen: [anisearch]
   geprueftAm: 2026-11-26
 - id: 108972
-  satz: "Alienjäger Dandy sucht mit Roboter QT und dem Katzenalien Meow im All nach unregistrierten Arten, um Belohnungen zu kassieren, und scheitert meist."
-  quellen: [eigen]
-  geprueftAm: 2026-11-26
-  umfang: reihe
+  satz: "Drei gezeichnete Bonusgeschichten um Alienjäger Dandy heißen sinngemäß „Weck mich auf“, „Der Weg zum Debüt ist hart“ und „Noch ein Bad“."
+  quellen: [wikipedia, anilist, eigen]
+  geprueftAm: 2026-12-26
 - id: 108981
   satz: "Die jungen Spieler Muscheng Su und Xiu Ye wollen mit dem Online-Spiel Glory ihr Geld verdienen und treten im Team Excellent Era bei der ersten Profiliga an."
   quellen: [anisearch, tmdb, anilist]

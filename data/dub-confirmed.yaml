@@ -6026,17 +6026,17 @@
 - anilistId: 3231
   title: "Gunslinger Girl il teatrino"
   platform: primevideo
-  url: https://www.amazon.de/gp/video/detail/B0C8WS43WW
+  url: https://www.amazon.de/gp/video/detail/B0G1KJL6FL
   dub: true
   checkedAt: '2026-08-25'
-  note: "Tonspuren: Deutsch, 日本語 — Amazon-Seite B0C8WS43WW: alle 15 Folgen geprüft, Abos: Prime, animedigitalde, Seitenadresse: B0G1KJL6FL, laut Adresse Staffel 2, zugang=abo"
+  note: "Tonspuren: Deutsch, 日本語 — Amazon-Seite B0G1KJL6FL: alle 15 Folgen geprüft, Abos: Prime, animedigitalde, Seitenadresse: B0G1KJL6FL, laut Adresse Staffel 2, zugang=abo (berichtigt am 26.12.2026: aufgerufen war B0C8WS43WW, gelesen wurde laut Seitenadresse B0G1KJL6FL)"
 - anilistId: 4765
   title: "Gunslinger Girl il teatrino OVA"
   platform: primevideo
-  url: https://www.amazon.de/gp/video/detail/B0C8WS43WW
+  url: https://www.amazon.de/gp/video/detail/B0G1KJL6FL
   dub: true
   checkedAt: '2026-08-25'
-  note: "Tonspuren: Deutsch, 日本語 — Amazon-Seite B0C8WS43WW: alle 15 Folgen geprüft, Abos: Prime, animedigitalde, Seitenadresse: B0G1KJL6FL, laut Adresse Staffel 2, zugang=abo"
+  note: "Tonspuren: Deutsch, 日本語 — Amazon-Seite B0G1KJL6FL: alle 15 Folgen geprüft, Abos: Prime, animedigitalde, Seitenadresse: B0G1KJL6FL, laut Adresse Staffel 2, zugang=abo (berichtigt am 26.12.2026: aufgerufen war B0C8WS43WW, gelesen wurde laut Seitenadresse B0G1KJL6FL)"
 - anilistId: 1663
   title: "Marco"
   platform: primevideo
@@ -6694,6 +6694,7 @@
   dub: true
   checkedAt: '2026-08-25'
   note: "Tonspuren: Deutsch, 日本語 — Amazon-Seite B0CVKVFXYC: alle 25 Folgen geprüft, Abos: aniversede, laut Adresse Staffel 3, zugang=abo_und_kauf — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+  zweiteQuelle: "Anime2You 2024-08-28: Ab 12.09.: »Monster Rancher« – Staffel 3 (Dub + Sub); „Die dritte Staffel von »Monster Rancher« ist ab dem 12. September 2024 mit deutscher Synchronisation“ — https://www.anime2you.de/news/823212/aniverse-september-2024-neuzugaenge/"
 - anilistId: 100749
   title: "Mirai: Das Mädchen aus der Zukunft"
   platform: primevideo
@@ -19521,6 +19522,7 @@
   dub: true
   checkedAt: '2026-09-28'
   note: "Tonspuren: Deutsch, 日本語 — Amazon-Seite B0CVKVFXYC: alle 25 Folgen geprüft, Abos: aniversede, zugang=abo, gti=amzn1.dv.gti.c31757fe-ff31-4836-843d-be214a65c187 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+  zweiteQuelle: "Anime2You 2024-08-28: Ab 12.09.: »Monster Rancher« – Staffel 3 (Dub + Sub); „Die dritte Staffel von »Monster Rancher« ist ab dem 12. September 2024 mit deutscher Synchronisation“ — https://www.anime2you.de/news/823212/aniverse-september-2024-neuzugaenge/"
 - anilistId: 1469
   title: "Monster Rancher"
   platform: primevideo
@@ -33220,14 +33222,7 @@
   kanalMessung: ja
   checkedAt: '2026-10-13'
   note: "Tonspuren: Deutsch, 日本語 — Amazon-Seite B0CVKVFXYC: alle 25 Folgen geprüft, Abos: aniversede, zugang=abo, gti=amzn1.dv.gti.c31757fe-ff31-4836-843d-be214a65c187 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
-- anilistId: 13201
-  title: "Monster Rancher"
-  platform: primevideo
-  url: https://www.amazon.de/gp/video/detail/B0CVLG57S5
-  dub: true
-  kanalMessung: ja
-  checkedAt: '2026-10-13'
-  note: "Tonspuren: Deutsch, 日本語 — Amazon-Seite B0CVLG57S5: alle 22 Folgen geprüft, Abos: aniversede, zugang=abo, gti=amzn1.dv.gti.03bb395c-8ecf-448e-8fcc-bb682cbebb40 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+  zweiteQuelle: "Anime2You 2024-08-28: Ab 12.09.: »Monster Rancher« – Staffel 3 (Dub + Sub); „Die dritte Staffel von »Monster Rancher« ist ab dem 12. September 2024 mit deutscher Synchronisation“ — https://www.anime2you.de/news/823212/aniverse-september-2024-neuzugaenge/"
 - anilistId: 20698
   title: "My Teen Romantic Comedy SNAFU: TOO!"
   platform: primevideo
@@ -43513,8 +43508,8 @@
   dub: true
   checkedAt: '2026-12-24'
   note: "Tonspuren: Deutsch, 日本語 — Amazon-Seite B0DJ2TBLJF: alle 1 Folge geprüft, Abos: Prime, zugang=abo_und_kauf, gti=amzn1.dv.gti.45fb7e7b-9935-4bb7-abc3-5b6a4d04aa37"
-- anilistId: 3231
-  title: "Gunslinger Girl: Il Teatrino"
+- anilistId: 134
+  title: "Gunslinger Girl"
   platform: primevideo
   url: https://www.amazon.de/gp/video/detail/B0C8WS43WW
   dub: true

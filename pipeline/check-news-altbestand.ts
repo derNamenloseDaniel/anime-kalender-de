@@ -8,6 +8,7 @@ import { copyFileSync, cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import ts from 'typescript'
+import type { HandAltbestand } from './lib/news-altbestand.ts'
 import type { DataMeta, NewsMeldung, Release, ReleaseEvent, StreamLink, Title } from '../shared/types.ts'
 
 const wurzel = mkdtempSync(join(tmpdir(), 'news-altbestand-'))
@@ -20,7 +21,7 @@ for (const datei of readdirSync(handDaten).filter((d) => d.endsWith('.yaml'))) c
 cpSync(join(handDaten, 'curated'), join(wurzel, 'data', 'curated'), { recursive: true })
 process.env.AK_ROOT = wurzel
 const { baueNews } = await import('./lib/news.ts')
-const { adresseVergleich, traegeAltbestandEin, vorigeWatchAdressen } = await import('./lib/news-altbestand.ts')
+const { adresseVergleich, HAND_ALTBESTAND, traegeAltbestandEin, traegeHandAltbestandEin, vorigeWatchAdressen } = await import('./lib/news-altbestand.ts')
 const { bekannteSeitenAusBestand, schreibeKernUndNews } = await import('./bau/13-5-kerndateien.ts')
 type NewsHistorie = Parameters<typeof baueNews>[4]
 
@@ -140,6 +141,21 @@ pruefe('Bau: bekannte Seite schreibt die Marke ins Gedächtnis', mit.historie.an
 pruefe('Bau: bekannte Seite erzeugt keine Meldung in news.json', mit.meldungen.length === 0, mit.meldungen)
 const ohneSeiten = bauSchritt(new Map())
 pruefe('Bau: ohne bekannte Seiten entsteht die Meldung (Kulisse unterscheidet sich)', ohneSeiten.meldungen.length === 1 && ohneSeiten.historie.anbieter?.['109963:primevideo'] !== '0000-00-00', ohneSeiten)
+
+/* 9b. Altbestand von Hand: Der Bau trägt ihn ein, auch über ein gemerktes Datum; andere Schlüssel bleiben. */
+const hand: HandAltbestand[] = [{ id: 109963, anbieter: 'primevideo', beleg: '#1' }, { id: 7, anbieter: 'joyn', beleg: '#1' }]
+const hHand: NewsHistorie = { zuerst: {}, anbieter: { '7:joyn': '2026-11-19', '8:joyn': '2026-11-20' } }
+traegeHandAltbestandEin(hHand, hand)
+pruefe('Hand: gemerktes Datum wird Altbestand, fremde Schlüssel bleiben', JSON.stringify(hHand.anbieter) === JSON.stringify({ '7:joyn': '0000-00-00', '8:joyn': '2026-11-20', '109963:primevideo': '0000-00-00' }), hHand.anbieter)
+const ohneFeld: NewsHistorie = { zuerst: {} }
+traegeHandAltbestandEin(ohneFeld, hand)
+pruefe('Hand: ohne Gedächtnisfeld sät weiter baueNews', ohneFeld.anbieter === undefined, ohneFeld)
+writeFileSync(join(wurzel, HAND_ALTBESTAND), JSON.stringify(hand))
+const vonHand = bauSchritt(new Map())
+pruefe('Bau: Altbestand von Hand steht im Gedächtnis und erzeugt keine Meldung', vonHand.meldungen.length === 0 && vonHand.historie.anbieter?.['109963:primevideo'] === '0000-00-00', vonHand)
+rmSync(join(wurzel, HAND_ALTBESTAND))
+const handDatei = JSON.parse(readFileSync(join(import.meta.dirname, '..', HAND_ALTBESTAND), 'utf8')) as HandAltbestand[]
+pruefe('Handdatei: Kennung, Anbieter und Beleg an jedem Eintrag, kein Doppel', handDatei.every((e) => Number.isInteger(e.id) && e.anbieter && e.beleg) && new Set(handDatei.map((e) => `${e.id}:${e.anbieter}`)).size === handDatei.length)
 
 /* 10. Reihenfolge in `schreibeDatensatz` (Syntaxbaum): der vorige Bestand wird als Erstes gelesen, bevor irgendein Schritt titles.json neu schreibt, und geht an den News-Schritt. */
 const quelle = ts.createSourceFile('x.ts', readFileSync(join(import.meta.dirname, 'bau', '13-schreiben.ts'), 'utf8'), ts.ScriptTarget.Latest, true)

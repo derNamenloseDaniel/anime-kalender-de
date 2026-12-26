@@ -70,6 +70,9 @@ function angabeAusDub(s: Weg | undefined, title: Title, t: Translate, deutsch: B
 const inStaffel = <T extends { episode?: number }>(events: T[], versatz: number): T[] =>
   versatz ? events.map((ev) => (ev.episode ? { ...ev, episode: ev.episode - versatz } : ev)) : events
 
+/** Die Uhr der App, ohne sie der Mittag von `today`. */
+const uhr = (e: Eingabe): Date => e.jetzt ?? berlinToUtc(e.today, '12:00')
+
 /** Was die Termine bis jetzt als erschienen zählen, als Bereich oder Anzahl; leer ohne erschienene Folge. */
 function erschieneneFolgen(e: Eingabe, s: Weg | undefined, zaehlend: Release[], jetzt: Date): string {
   /* In Staffelzählung wie der Folgenbereich: JoJo Steel Ball Run 2nd & 3rd STAGE läuft bei Netflix als Folge 2–12, der Titel hat 11 (`staffelVersatz`). */
@@ -83,7 +86,7 @@ function erschieneneFolgen(e: Eingabe, s: Weg | undefined, zaehlend: Release[], 
 /** Die Angabe aus den Releases des Anbieters (laufende Sichtung, Wochenserie, belegte Bereiche); `undefined`, wenn sie nichts entscheiden. */
 function angabeAusReleases(e: Eingabe, s: Weg | undefined, bestandsPlattform: string | undefined, anbieterReleases: Release[], deutsch: Bereiche): string | undefined {
   const { t, today } = e
-  const jetzt = e.jetzt ?? berlinToUtc(today, '12:00')
+  const jetzt = uhr(e)
   const release = bestandsPlattform ? e.releaseJePlattform.get(bestandsPlattform) : undefined
   /*
     Ein RTL+-Wochentermin setzt mitten in der Serie ein (Beyblade X ab Folge 101); die
@@ -145,7 +148,7 @@ function folgenAngabe(e: Eingabe, s: Weg | undefined): string {
     Ende den 26.12. Ohne Zahl hielt die Prüfliste die Pille für eine Lücke und verlangte dieselbe Meldung noch einmal.
   */
   const wochenplan = anbieterReleases.filter((r) => r.releaseType === 'weekly' && !r.sprache)
-  return erschieneneFolgen(e, s, wochenplan, e.jetzt ?? berlinToUtc(today, '12:00'))
+  return erschieneneFolgen(e, s, wochenplan, uhr(e))
 }
 
 export function folgenAuskunft(eingabe: Eingabe): (s: Weg | undefined) => string {

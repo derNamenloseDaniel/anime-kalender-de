@@ -44531,7 +44531,6 @@
   dub: true
   checkedAt: '2026-12-26'
   note: "Tonspuren: Deutsch, English — Amazon-Seite 0HSDJ3AQ2IYCKNMUY0NFSQ1K9V: alle 4 Folgen geprüft, Abos: Prime, zugang=abo_und_kauf, gti=amzn1.dv.gti.ae7a8390-18ab-4b82-baff-30937cee1dd6"
-
 # --- Anime2You-Automatik, 2026-12-26: Synchro-Aussage im Artikel, Titel und Weg eindeutig ---
 
 - anilistId: 21500
@@ -44557,7 +44556,6 @@
   nurArtikel: true
   checkedAt: '2026-12-26'
   note: "Anime2You 1088208 (anime2you.de/news/1088208/streaming-guide-52-2026/): „24. Dezember: »Das letzte Einhorn« Laufzeit: 93 Minuten Sprache: Deutsch Stream: RTL+“; Anime2You 1089414 (25.12.2026) meldet den Film dort als abrufbar. RTL+ nicht abgerufen. Ohne Adresse: der Weg kommt aus dem Termin; mit Adresse fielen Amazon- und Videobuster-Weg weg."
-
 - anilistId: 12979
   title: "Naruto Spin off! Rock Lee & seine Ninja-Kumpels"
   platform: primevideo
@@ -44566,7 +44564,6 @@
   kanalMessung: ja
   checkedAt: '2026-10-13'
   note: "Tonspuren: Deutsch — Amazon-Seite B07NLB57CX: alle 26 Folgen geprüft, Abos: aniversede, zugang=abo_und_kauf, gti=amzn1.dv.gti.d8b4fc71-feea-afce-01cb-f31a274bcae7 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
-
 - anilistId: 12979
   title: "Naruto Spin off! Rock Lee & seine Ninja-Kumpels"
   platform: primevideo
@@ -44575,7 +44572,6 @@
   kanalMessung: ja
   checkedAt: '2026-10-13'
   note: "Tonspuren: Deutsch — Amazon-Seite B0DND69B6W: alle 26 Folgen geprüft, Abos: aniversede, zugang=abo_und_kauf, gti=amzn1.dv.gti.d8b4fc71-feea-afce-01cb-f31a274bcae7 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
-
 - anilistId: 12979
   title: "Naruto Spin off! Rock Lee & seine Ninja-Kumpels"
   platform: primevideo
@@ -44584,7 +44580,6 @@
   kanalMessung: ja
   checkedAt: '2026-10-13'
   note: "Tonspuren: Deutsch — Amazon-Seite B0DNCB9LWT: alle 26 Folgen geprüft, Abos: aniversede, zugang=abo_und_kauf, gti=amzn1.dv.gti.d8b4fc71-feea-afce-01cb-f31a274bcae7 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
-
 # --- Aus dem Browser gemeldet, abgeholt am 2026-12-26 ---
 
 - anilistId: -99588
@@ -44595,3 +44590,13 @@
   kanalMessung: ja
   checkedAt: '2026-10-12'
   note: "Tonspuren: Deutsch, English, English [Audio Description] — Amazon-Seite B0DY16K6Q7: alle 13 Folgen geprüft, Abos: paramountplusde, zugang=abo_und_kauf, gti=amzn1.dv.gti.f83b03e0-20ed-4043-aff9-27a7fa9b7b9b — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+# --- Aus dem Browser gemeldet, abgeholt am 2026-12-26 ---
+
+- anilistId: 179054
+  title: "Black Butler: Emerald Witch Arc"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0DZ75H7NL
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-06'
+  note: "Tonspuren: Deutsch, English, Español (Latinoamérica), Français, Português (Brasil), 日本語, Deutsch [Audiobeschreibung], Español (Latinoamérica) [descripción de audio], Français [Audiodescription], Português (Brasil) [Descrição do áudio], English [Audio Description] — Amazon-Seite B0DZ75H7NL: alle 13 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.ff93ef83-20fc-43e9-bf74-1de8f3addd6f — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"

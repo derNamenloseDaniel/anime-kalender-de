@@ -28,3 +28,4 @@ Teile von `docs/wissen/datensatz.md` in der Reihenfolge der Quelle (ungefähr al
 - [Vertont gemeldet, Start steht aus: ein Titel, keine zweite Zeile (25.12.2026, Titel 213131)](vertont-vor-dem-start-25-12-2026.md)
 - [Alte Adressen, die weiterleiten, und der Wächter über tote Links (25.12.2026)](alte-adressen-leiten-weiter-25-12-2026.md)
 - [Titel an der falschen aniSearch-Seite (25.12.2026, Sekiro: No Defeat)](titel-an-der-falschen-anisearch-seite-25-12-2026.md)
+- [Handlung der Cartoons in Gruppendateien, Satz im Datenlauf nur Warnung (26.12.2026)](handlung-der-cartoons-in-gruppendateien-26-12-2026.md)

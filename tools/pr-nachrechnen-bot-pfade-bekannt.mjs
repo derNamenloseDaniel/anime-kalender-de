@@ -56,8 +56,9 @@ const WEGWERF_WURZEL = {
   'tools/pruefliste-url-ohne-weg.test.mjs': ['data/anbieter-vorschlaege.json', 'data/kanal-widerspruch.json', 'data/pillen-luecken.json'],
   // Fixtures für die Stempelregeln (Texte im Test, echte Dateien werden nie gelesen); Wegwerf-Repo im Prozesstest.
   'tools/stempel-nur.test.mjs': ['daniel-zum-abarbeiten/listen/12-verpasste-termine.md', 'daniel-zum-abarbeiten/listen/17-vorfaelle.md', 'data/abruf-stempel.json', 'data/bestand-historie.jsonl', 'data/source-health.json'],
-  // Grenzdatei als Kulisse in einem Wegwerf-Repo; die echte wird nie gelesen.
+  // Grenzdatei als Kulisse in einem Wegwerf-Repo bzw. nur als Name in der Liste der Wächter; die echte wird nie gelesen.
   'tools/zug-ratschen-alle.test.mjs': ['tools/kalender-plausibilitaet-grenzen.json'],
+  'tools/zug-ratschen.test.mjs': ['tools/kalender-plausibilitaet-grenzen.json'],
 }
 
 // Wächter, die das Lesen verbieten oder prüfen, nennen den Namen als Muster.

@@ -9,6 +9,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { HANDLUNG_SATZ_ORDNER, kennungAusFehler, ladeSaetze, satzBestandFehler, satzDateiFehler, SATZ_MAX, teilDateien } from './lib/handlung-satz.ts'
 import { ergaenzeCartoonSaetze, ergaenzeSaetze } from './bau/handlung-satz-einbinden.ts'
+import { handlungsSatz } from './lib/handlung-ausliefern.ts'
 import { type SynopsisEintrag } from './bau/13-1-anreichern.ts'
 import { liesMarken } from '../tools/quarantaene.mjs'
 
@@ -49,6 +50,7 @@ try {
   const syn2: Record<number, SynopsisEintrag> = {}
   ergaenzeSaetze(syn2, new Set([1, 2]), gut)
   pruefe('Bau: Titel ohne Synopse bekommt einen Eintrag, Reihe ist gekennzeichnet', syn2[1]!.satz !== undefined && !syn2[1]!.satzReihe && syn2[2]!.satzReihe === true)
+  pruefe('Seite: der Satz zum Titel zählt, der zur Reihe nicht, ohne Eintrag keiner', handlungsSatz(syn2[1]) === 'Ein Junge sucht seinen Vater.' && handlungsSatz(syn2[2]) === undefined && handlungsSatz(undefined) === undefined)
   let geworfen = false
   try {
     ergaenzeSaetze({}, new Set([1, 3]), dateien)

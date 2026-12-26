@@ -1,0 +1,641 @@
+# Ein Satz Handlung, Cartoons Teil 04 (Kennung negativ, wie in cartoons.json), eigene Worte, Quellenfamilien statt Texte
+- id: -67549
+  satz: "Milo, Nachkomme des Erfinders von Murphys Gesetz, zieht jedes Unglück an, meistert das Chaos aber fröhlich mit seinem Rucksack und Zack und Melissa."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -61886
+  satz: "Der gestiefelte Kater bricht versehentlich den Schutzzauber der verborgenen Stadt San Lorenzo und muss sie nun gegen Diebe verteidigen."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -63181
+  satz: "Die Truppe um Star-Lord und Gamora sucht die kosmische Saat, mit der sich ein Universum erschaffen lässt, ehe Schurken sie in die Finger kriegen."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -2264
+  satz: "Hoch über den Wolken, im Herzbärchiland, wohnen die Glücksbärchis, spüren, was Menschen fühlen, und wollen vor allem Kindern ihr Glück bewahren."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -31499
+  satz: "In den Aquarien einer Zoohandlung gehen Milo, sein vorsichtiger Bruder Oscar und die aufgeregte Freundin Bea zur Schule und erleben Abenteuer."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -68394
+  satz: "Nach der Vision eines Kaninchens vom Untergang ihres Baus sucht eine kleine Gruppe ein neues Zuhause, bedroht von Raubtieren und einer brutalen Kolonie."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -68837
+  satz: "Superman, Batman und Wonder Woman führen die Justice League in den Kampf mit DC-Schurken, mit viel Action und auch Humor."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -70420
+  satz: "Leo kann mit Geistern reden, reist auf einem magischen Schiff durch die Zeit und kämpft nach einem Angriff auf seine Stadt mit Freunden gegen Monster."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -93221
+  satz: "In Alaska will der alleinerziehende Vater Beef Tobin seine Familie beisammenhalten, während Tochter Judy künstlerische Träume ins Einkaufszentrum ziehen."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -25
+  satz: "Zwischen den Kinofilmen haben R2-D2 und sein Kollege C-3PO wechselnde Besitzer und Ärger mit Raumpiraten, Gangstern und dem Imperium."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -81026
+  satz: "Die Turtles entdecken mystische Kräfte und eine verborgene Welt unter New York und müssen erst zum Team werden, diesmal angeführt von Raphael."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -66149
+  satz: "Die drei Powerpuff Girls, im Labor von Professor Utonium erschaffen, beschützen ihre Stadt vor Schurken und wollen nebenbei ganz normale Kinder sein."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -107422
+  satz: "Die außerirdischen Reporter Ixbee, Pixbee und Squee sollen die Erde erkunden und versuchen, aus den Menschen und ihren Hobbys schlau zu werden."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -154647
+  satz: "Im Feriencamp geraten Red, Bomb und Chuck, hier noch Jungvögel, mit den fiesen Schweinen vom anderen Seeufer aneinander, die Chaos stiften wollen."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -46974
+  satz: "Mit 16 entdeckt Max übernatürliche Kräfte und wird zusammen mit dem Außerirdischen Steel zum Superhelden, der für die Organisation N-Tek die Erde schützt."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -127366
+  satz: "Der legendäre Spion Sam Fisher kehrt zurück und soll gemeinsam mit der neuen Agentin Zinnia McKenna eine weltweite Verschwörung aufdecken."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -39373
+  satz: "Zwei Soldatentrupps bekriegen sich in einer öden Schlucht, doch der angebliche Bürgerkrieg ist nur eine Übung: eine Shooter-Parodie im Halo-Universum."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -65392
+  satz: "Cowboy Lucky Luke zieht mit seinem Pferd Jolly Jumper und oft dem Wachhund Rantanplan durch den Wilden Westen und legt sich mit den Daltons an."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -157285
+  satz: "Als der außerirdische Superheld Marvelous Man stirbt, gerät der Frieden ins Wanken, und Knight Hawk geht dem Tod nach, um einen Atomkrieg zu verhindern."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -733
+  satz: "Sabrina besucht die Mittelschule und schlägt sich neben dem üblichen Schulärger mit ihren neuen Hexenkräften herum, beraten von Tanten und Kater Salem."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -296756
+  satz: "Der Präsident der USA und sein schräger Stab übernehmen Krisen, die Rick Sanchez nicht anrühren würde, etwa Diplomatie mit anderen Dimensionen oder Spuk."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -72468
+  satz: "K.O. jobbt neben Radicles und Enid im Laden für Heldenbedarf von Herrn Gar und arbeitet daran, zum größten Helden überhaupt aufzusteigen."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -116249
+  satz: "Der junge Kid findet in einem abgestürzten Raumschiff fünf kosmische Steine, wird zum Helden und muss mit einem bunten Team die Erde verteidigen."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -133620
+  satz: "Die junge Rapperin Karma Grant entdeckt, welche Kraft Worte und Musik haben, und will mit ihren Liedern die Welt verändern."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -67175
+  satz: "Die 16-jährige Elena hat Avalor von einer bösen Zauberin befreit und muss nun mit Hilfe ihrer Großeltern lernen, das Königreich zu regieren."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -18131
+  satz: "Jake, Eddie und Gorilla Tracy jagen von einem alten Herrenhaus aus Geister und bekommen es mit dem finsteren Prime Evil und seinen Helfern zu tun."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -40044
+  satz: "Hulk bekämpft mit Verwandten wie She-Hulk und Red Hulk Superschurken, gefilmt von Drohnen für eine Online-Show, die seinen Ruf bessern soll."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -98198
+  satz: "Parkverwalter Owen und seine Familie wollen verhindern, dass eine reiche Hotelerbin den Central Park an sich reißt und bebaut, mit viel Musik."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -21500
+  satz: "Rennfahrer Vert Wheeler gerät in eine fremde Dimension und stellt mit dem Wesen Sage ein Team auf, das mit bewaffneten Autos um die Erde kämpft."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -93233
+  satz: "Ein Kriegspferd landet vom Schlachtfeld in einem Land singender Zentauren und sucht mit einer kleinen Herde neuer Freunde den Weg zurück nach Hause."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -114419
+  satz: "Die Serie erklärt Grundlagen und Techniken der Meditation, etwa gegen Stress oder für mehr Wertschätzung, und endet je Folge mit einer geführten Übung."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-26
+- id: -46698
+  satz: "Schüler Randy wird heimlich zum neuen Ninja von Norrisville bestimmt und muss die Stadt vor den Plänen eines gefangenen Zauberers schützen."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -65228
+  satz: "Die sprechenden Tiere von New York City, von liebeskranken Ratten bis zu Bettwanzen in der Krise, plagen sich mit allzu menschlichen Problemen."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -80587
+  satz: "Familie Green verliert ihre Farm und zieht zur Großmutter in die Großstadt, wo der unbekümmerte Cricket mit seinem Optimismus für Wirbel sorgt."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -300480
+  satz: "Verwilderte Katzen stiften in dieser schonungslosen Comedy von Ricky Gervais Chaos auf den Straßen und geraten von einem Missgeschick ins nächste."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-26
+- id: -64572
+  satz: "Ziehvater Dave stellen die Chipmunks Alvin, Simon und Theodore täglich auf die Probe, und auch die drei Chipettes mischen mit."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -103214
+  satz: "Weihnachtself Candy Smalls will als erste Frau Santa Claus werden und wittert ihre Chance, als der vorgesehene Nachfolger zu Amazon wechselt."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -130077
+  satz: "Für Diane ist das Leben in Chicago eine einzige Party, bis ihr Partner sie verlässt, der neue Chef Ärger macht und ihre Wohnung verkauft werden soll."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -2198
+  satz: "Die Dalmatinerwelpen Lucky, Rolly und ihre kleine Schwester leben auf einem Bauernhof, den ihre Nachbarin Cruella de Vil unbedingt an sich bringen will."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -3035
+  satz: "Prinz Adam hütet das Geheimnis von Grayskull und verwandelt sich bei Gefahr in He-Man, um Eternia gegen Skeletor zu verteidigen."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -1232
+  satz: "Der kleine Elefant Babar flieht nach dem Tod seiner Mutter in die Stadt, lernt bei einer alten Dame viel und wird später im Dschungel König."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -1542
+  satz: "Superschurke Killface und sein Erzfeind Awesome X, im Alltag der Milliardär Xander Crews, liefern sich Kämpfe, die Superhelden-Klischees verspotten."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -46262
+  satz: "Die sechsjährige Dottie will Ärztin werden wie ihre Mutter und verarztet im Garten Spielzeug und Kuscheltiere, die durch Zauber lebendig werden."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -156935
+  satz: "Ein geflickter Spielzeughase mit Erinnerungslücken zieht übers Land, um seinen besten Freund Billy wiederzufinden."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -1863
+  satz: "Donalds Neffen sind jetzt Teenager und reisen mit dem Kameramann und Reporterin Daisy auf der Suche nach Nachrichten um die Welt."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -3218
+  satz: "Caillou lebt mit Eltern und kleiner Schwester Rosie und macht aus alltäglichen Erlebnissen mit viel Fantasie kleine Abenteuer."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -80805
+  satz: "George und Harold, zwei Viertklässler mit Faible für Comics und Streiche, verwandeln ihren Schulrektor in einen Helden, der in Unterhosen loszieht."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-26
+- id: -229153
+  satz: "Ein alberner, leichtgläubiger Kapitän übernimmt einen Luxusdampfer und dient einem Schmugglerring dabei als idealer Sündenbock."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-26
+- id: -71412
+  satz: "Kurzfilme zeigen Abenteuer von Heldinnen wie Leia, Rey und Ahsoka aus dem Star-Wars-Universum, mal alltäglich und mal ganz und gar nicht."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -158139
+  satz: "Barney und Norma jobben in einem Freizeitpark voller Dämonen, wo ein sprechender Mops an ihrer Seite steht und die Apokalypse droht."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -3090
+  satz: "Leo, June, Quincy und Annie fliegen mit der Rakete Rocket um die Welt und lösen Aufgaben, bei denen Kunstwerke und klassische Musik mitspielen."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -44256
+  satz: "Gemeinsam mit seinen Freunden erlebt der kleine Maulwurf, gezeichnet vom Prager Zdeněk Miler, ein Abenteuer nach dem anderen."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-26
+- id: -3474
+  satz: "Geheimagent Danger Mouse rettet mit seinem Gehilfen die Welt und durchkreuzt die Pläne seines Erzfeinds Baron Etzmolch, eine Bond-Parodie."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -65417
+  satz: "Tagsüber Schulfreunde, nachts Catboy, Eulette und Gecko: Connor, Amaya und Greg jagen in Pyjamas die Schurken der Nacht."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -96715
+  satz: "Chip und Chap, der eine nervös, der andere verträumt, erleben im Stadtpark auf der Jagd nach Eicheln Ärger, ganz ohne Worte."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -18828
+  satz: "Der Hund Dudley und die Katze Kitty arbeiten für eine Geheimorganisation und schützen Petropolis vor Schurken."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -5195
+  satz: "Der bierselige Randy in Unterhemd, seine namenlose Frau und Sohn Sparky erleben banale bis bizarre Alltagsszenen, von David Lynch gesprochen."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -110126
+  satz: "Elvis Presley tauscht den Jumpsuit gegen ein geheimes Spionageprogramm der Regierung und legt sich mit finsteren Kräften an."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -91246
+  satz: "Katzenheld Mao Mao bleibt im niedlichen Pure Heart Valley hängen und beschützt dessen Bewohner mit den Gefährten Badgerclops und Adorabat."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -1647
+  satz: "Der achtjährige Diego, Doras Cousin, eilt mit seinem Jaguar bedrängten Tieren zu Hilfe, meist mitten im Dschungel."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -61174
+  satz: "Die arbeitslose Bee nimmt das Wesen PuppyCat auf und übernimmt mit ihm seltsame Zeitarbeitsjobs in fernen Welten, um ihre Miete zu zahlen."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -86957
+  satz: "Der fröhliche Jack will eine Hühnergiraffe aus dem Zoo in die Freiheit bringen und zieht dabei den mürrischen Erfinder Mick in seine Reise hinein."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -35094
+  satz: "Die Zoologen Chris und Martin Kratt reisen um den Globus, erforschen wilde Tiere und eilen ihnen zu Hilfe, wenn sie in Not geraten."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -136752
+  satz: "Weil unser Planet dem Untergang entgegengeht, schicken Forscher genetisch verbesserte Hunde ins All, die für die Menschheit eine neue Heimat suchen."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -34891
+  satz: "Der junge Piratenanführer Jake jagt mit Izzy, Cubby und Papagei Skully Schätzen nach und muss dabei immer wieder Captain Hook austricksen."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -199175
+  satz: "Barbie aus Malibu und Barbie aus Brooklyn teilen in New York den Traum vom Erfolg mit Musik und nehmen schräge Nebenjobs für ein Demo-Tape an."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -202864
+  satz: "Prinz Fichael und sein Team verlassen die schützende Kuppel ihrer Stadt, um Menschen vor menschenfressenden Außerirdischen zu retten."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -88071
+  satz: "Die Verlierer aus dem Trailerpark in Nova Scotia, teils mit Knasterfahrung, treiben es nach ihrer Realserie nun als Cartoon noch bunter."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -85000
+  satz: "Surreale Stop-Motion-Geschichten voll schwarzem Humor erzählen von wahr gewordenen Albträumen über Alltag, Tod und menschliche Natur."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -87846
+  satz: "Ein Schwarzmagier herrscht über die Zauberwelt Idhún, und zwei junge Erdlinge stellen sich dem Killer, den er auf die Geflohenen ansetzt."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -133529
+  satz: "Eine Clipshow um Kater Gumball aus Elmore bündelt Momente zu Themen, etwa zur Schulwahl, für die Gumball noch einen Mitstreiter sucht."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -64198
+  satz: "Der schlaue Monstertruck Blaze kann sich in fast jede Maschine verwandeln und löst mit Fahrer AJ und Mechanikerin Gabby technische Probleme."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -4627
+  satz: "Die Waisen Todd und Riley bestellen bei der Firma Fleemco neue Eltern, eine Superspionin und einen Stuntman, und tauschen fortan Erwachsene aus."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -55924
+  satz: "Scotty, Greta und Kurt verbringen den Sommer in einem gruseligen Ferienlager voller Monster, deren großes Herz sie erst nach und nach entdecken."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -91249
+  satz: "Snoopy, Charlie Brown, Woodstock und die übrigen Peanuts starten ein großes Abenteuer und erkunden den Weltraum."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-26
+- id: -188
+  satz: "Menschen zerstören den Thalerwald, und seine Tiere schwören, einander nicht zu fressen, während sie gemeinsam zum Weißhirschpark ziehen."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -18096
+  satz: "Nach dem Mord am Comedian ermittelt Rorschach und stößt auf eine Verschwörung, während ein Atomkrieg droht."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -37472
+  satz: "Käpt'n Barnius und sein Tierteam leben in einer Unterwasserbasis, erforschen das Meer und helfen seinen Bewohnern aus der Not."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -157221
+  satz: "Kopfgeldjäger Terry muss mitten in einem Auftrag Vater sein, weil seine Kinder Lisa und Sean aus Versehen mit auf die Reise durch das All geraten."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -9834
+  satz: "Ein kleiner, verträumter Bär entdeckt mit Ente, Eule und anderen Freunden die Welt, umsorgt von Mutter Bär und dem Fischer Vater Bär."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -62475
+  satz: "Die Waise Heidi lebt beim Großvater in den Schweizer Alpen, freundet sich mit Peter an und lernt neben dem Spaß, Verantwortung zu übernehmen."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -63090
+  satz: "Weil ihm Optimus Prime erscheint, kehrt Bumblebee zur Erde zurück und muss mit einem neuen Team entkommene Decepticon-Gefangene einfangen."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -1763
+  satz: "Die Schülerin Sharon Spitz will einfach die High School überstehen, doch ihre elektrisch geladene Zahnspange sorgt ständig für Chaos."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -60789
+  satz: "Susan Murphy und die übrigen Monster teilen sich mit Aliens eine geheime Basis unter der Erde und streiten darum, wer die besseren Weltretter sind."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -81665
+  satz: "Elefant Oscar und Hedgehog, beste Freunde, landen in einem Sommercamp mit Hexen als Betreuerinnen, Aliens und sprechenden Bäumen."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -66837
+  satz: "Die Geschwister Freemaker leben vom Schrott der Galaxis, bis Rowan ein geheimnisvolles Schwert findet, das eine Jedi-Kämpferin anlockt."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -204358
+  satz: "Blaue Wesen auf einem fernen Planeten versuchen, Leben, Liebe und Freundschaft zu verstehen, sehr menschlich und höchst sonderbar."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -93953
+  satz: "Drei bei einem Kampfkunstmeister aufgewachsene Waisen wollen im Mexiko der 1970er seinen Mord rächen und geraten an Kartelle und Dämonen."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -125438
+  satz: "Die Prouds sind zurück: Penny wird langsam erwachsen, und das treibt ihren nervösen Vater Oscar an den Rand der Verzweiflung."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -2849
+  satz: "Der 400 Jahre alte Zwergenarzt David lebt mit seiner Frau Lisa im Wald und eilt auf dem Fuchs Swift kranken Waldbewohnern zu Hilfe."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -10548
+  satz: "Im Detroit der Zukunft kämpfen Optimus Prime und seine Autobots gegen Megatrons Decepticons um das mächtige Artefakt AllSpark."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -69919
+  satz: "Die Feen vom Winx Club suchen als Talentscouts einer Castingshow begabte Kinder und schützen sie vor einem rätselhaften Talentdieb."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -126824
+  satz: "Der jugendliche Patrick Star wohnt noch bei seiner Familie und macht daheim seine eigene Show, mit Schwester Squidina als Produzentin."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -131033
+  satz: "König Tyrannis will in einer der frühesten Städte überhaupt gerecht regieren, doch seine Sippe aus Göttern und Monstern macht ständig Ärger."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -131532
+  satz: "Clawdeen Wolf, Draculaura und Frankie Stein erleben mit anderen Monsterkindern die Höhen und Tiefen des Schulalltags an der Monster High."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -6589
+  satz: "Kugelrunde Tiere mit sehr menschlichen Gewohnheiten und eigenen Marotten erleben kurze Geschichten, hinter deren Schlichtheit ernste Themen stecken."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -1886
+  satz: "Nach 3000 Jahren erwacht ein zehnjähriger König als Mumie, und Cleo muss ihm mit Luxor, einer Katze, die reden kann, beibringen, dass seine Zeit um ist."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -61520
+  satz: "Sanjay holt sich die sprechende Schlange Craig ins Haus, und die beiden wollen cool sein, verhalten sich aber ziemlich kindisch."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -82653
+  satz: "Die Harts aus North Carolina sind ständig pleite, halten aber zusammen, während Kellnerin Jenny dem amerikanischen Traum nachjagt."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -92684
+  satz: "Als Monster und Zombies seine Stadt überrennen, tut sich der 13-jährige Waise Jack im Baumhaus mit Freunden zusammen, um zu überleben."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -221504
+  satz: "Eine dunkle Macht bedroht Unicorn Island, und eine mutige Jugendliche rettet mit fünf Mitschülern die geliebte Zauberakademie."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -3945
+  satz: "Die ACME-Agenten Zack und Ivy jagen die Meisterdiebin Carmen Sandiego, die einst selbst in ihren Reihen stand und nun Schätze stiehlt."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -39107
+  satz: "Molly, Gil und ihre Freunde mit Fischflossen gehen in der Unterwasserstadt Bubbletucky zur Schule und lernen dabei auch Berufe kennen."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -74044
+  satz: "Der eitle, reiche Kaz Kaan sucht mit seinem Mech-Butler in Neo Yokio nach Liebe und Mode und muss nebenbei Dämonen jagen."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -290295
+  satz: "Zur Paarungszeit im Wald stolpern Bär Josh, Waschbär Ray, Fuchs Penelope und Reh Fawn durch Affären, Liebeskummer und fragwürdige Entscheidungen."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -74153
+  satz: "Sechs legendäre Helden brechen zu einer großen Mission auf und wollen mit der Kraft der Naturelemente die Mächte des Bösen stoppen."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-26
+- id: -76205
+  satz: "Königin Poppy hält das Trolldorf mit Partys und Wettbewerben bei Laune, und Branch will versuchen, endlich selbst mehr Spaß zu haben."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -113378
+  satz: "Poppy und Branch bauen TrollsTopia auf, wo alle Troll-Stämme zusammenleben und die Kulturen der anderen kennenlernen sollen."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -114481
+  satz: "Im Nigeria der Zukunft wächst Tola auf einer Insel der Reichen auf und befreundet sich zum Ärger ihres Vaters mit dem jungen Gärtner Kole."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -128071
+  satz: "Yogi Bär, Huckleberry Hound und viele andere Hanna-Barbera-Figuren leben in einem Städtchen zusammen und machen sich das Leben gern selbst schwer."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -3478
+  satz: "Auf dem Waldmond Endor erlebt der Ewok Wicket mit Freunden Abenteuer und muss sich vor Hexe Morag und den feindlichen Duloks hüten."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -4745
+  satz: "Erfinder Doc Brown lebt mit Frau, zwei Söhnen und Hund in Hill Valley und kann auch als Familienvater das Zeitreisen nicht lassen."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -30778
+  satz: "Der kleine T-Rex Buddy, von Pteranodons adoptiert, fährt mit seiner Familie im Zug durch die Urzeit und lernt dabei viele Saurier kennen."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -31623
+  satz: "Die winzigen Helden Milli, Geo und Roboter Bot lösen mit Mathematik die Alltagsprobleme in Umi-City, gemeinsam mit den jungen Zuschauern."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -34867
+  satz: "Tiere aus Knete werden interviewt und erzählen, wie es sich im Zoo lebt, vom engen Käfig bis zum schlechten Essen."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -52051
+  satz: "Seit dem Tod ihrer Eltern reist Mia durch ein geerbtes Buch ins Reich Centopia, wo sie als Elfe Einhörner versteht und gegen Königin Panthea kämpft."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -62290
+  satz: "Die fünf Brüder Tracy rücken von einer versteckten Insel im Pazifik mit Hightech-Fahrzeugen aus, um Menschen aus Katastrophen zu retten."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -157433
+  satz: "Yi, Jin, Peng und Yeti Everest entdecken eine Welt voller magischer Wesen, die ihre Hilfe brauchen, und machen sich auf den Weg."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -5373
+  satz: "Die freche, fantasievolle Angela liefert sich in ihrer Kleinstadt und Grundschule mit der vornehmen Streberin Nanette eine Dauerfehde."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -63722
+  satz: "Nach dem Sieg über das Imperium erzählen C-3PO und R2-D2 ihre Erlebnisse, bis R2 entführt wird und C-3PO ihn suchen muss."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -78254
+  satz: "Apfel und Lauch, beste Freunde und Zimmergenossen, suchen in einer Großstadt voller Lebensmittel Anschluss und singen dabei selbst erfundene Lieder."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -204684
+  satz: "Der kugelrunde James nörgelt an allem herum und erlebt mit seinen Freunden, etwa Krokodil Max, Abenteuer, die oft im Chaos enden."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -247246
+  satz: "Die zehnjährige Hazel fühlt sich nach dem Umzug nach Dimmadelphia einsam, bis sie entdeckt, dass ihre Nachbarn Elfen sind."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -446
+  satz: "Juniper Lee bewahrt mit übernatürlichen Kräften das Gleichgewicht zwischen Menschen und Monstern, doch der Alltag fällt ihr schwer."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -10219
+  satz: "Handwerker Manny repariert mit seinen sprechenden Werkzeugen in Sheet Rock Hills, was die Bewohner kaputt bekommen."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -27318
+  satz: "Die Enten SwaySway und Buhdeuce liefern mit ihrem Raketenvan Brot auf dem wasserreichen Planeten Teichea aus und erleben dabei viele Abenteuer."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -92649
+  satz: "Ein verpatzter Fluch bindet den grantigen Geist Scratch an die stets gut gelaunte Molly, die neu in Brighton ist, und aus Ärger wird Freundschaft."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -134364
+  satz: "Tierexperte Bradley Trevor Greive gerät auf Reisen rund um den Globus in verrückte Abenteuer und erzählt seltsame, aber wahre Fakten über die Natur."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-26
+- id: -4167
+  satz: "Als Kinder legen sich Fred Feuerstein und Barney in Steintal, unterstützt von Betty und Wilma, mit dem fiesen Rocky und seiner Bande an."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -121567
+  satz: "In der australischen Stadt Dapto will Familienvater Kevin als Koala Man ohne jede Superkraft Regeln durchsetzen und zieht seine Familie mit hinein."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -202667
+  satz: "Die Alien-Chirurginnen Sleech und Klak behandeln in einem Krankenhaus im All bizarre Fälle und haben ein ziemlich trostloses Privatleben."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -231727
+  satz: "Hirtenjunge Drew entdeckt, dass er als letzter Werwolf seiner Ahnenreihe auf den Thron gehört, und muss dafür die Löwenherrscher stürzen."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -11982
+  satz: "Die siebenjährige Häsin Ruby und ihr frecher dreijähriger Bruder Max meistern den Alltag und räumen kleine Streitereien mit Humor aus."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -98566
+  satz: "Mitarbeitende der Disney-Studios reichen eigene Ideen ein, und ausgewählte werden zu kurzen Filmen, die Neues in Stil und Erzählweise wagen."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -104127
+  satz: "Der gutmütige Patrick wird Knappe am Königshof, doch dort herrschen Lüstlinge und Betrüger, und seine kriminellen Geschwister setzen ihm zu."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -223447
+  satz: "Zurück in ihrer texanischen Heimatstadt entdeckt die Teenagerin Jentry Chau unterdrückte Kräfte und muss sich Dämonen aus der Unterwelt stellen."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -10867
+  satz: "Meerschweinchen Linny, Schildkröte Tuck und Entchen Ming-Ming, Haustiere einer Vorschulklasse, retten nach Schulschluss Tiere in Not."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -15886
+  satz: "Insekten und andere Kleintiere schlagen sich vor echten Naturaufnahmen durch ihren Alltag, ganz ohne Worte und mit viel Situationskomik."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -30688
+  satz: "In der Münchner Werkstatt von Schreiner Eder bleibt Kobold Pumuckl am Leimtopf kleben, wird für ihn sichtbar und muss nun bei ihm bleiben."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -200753
+  satz: "Kite Man und seine Freundin Golden Glider übernehmen in Gotham die berüchtigte Spelunke Noonan's und wagen damit den nächsten Schritt als Paar."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -211069
+  satz: "Die vier Teletubbies wohnen in einem Erdhaus auf einer bunten Wiese, spielen dort und erleben kleine Übergänge, wie sie das Leben bringt."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -262375
+  satz: "Die Geschwister Avi, Shira und Yoshi aus einer jüdischen Familie in Kalifornien blicken in Zeitsprüngen als Erwachsene auf ihre Kindheit zurück."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -92788
+  satz: "Das 13-jährige Genie Lunella holt versehentlich einen T-Rex nach New York und beschützt mit ihm als Superheldin Moon Girl ihr Viertel."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -119819
+  satz: "Der kleine, schlaue Kajko und der starke Kokosz dienen als Krieger im Dorf Mirmiłowo und legen sich mit einem Orden von Schurkenrittern an."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -71680
+  satz: "Die zwölfjährige Lucky zieht in ein Westernstädtchen, befreit den gefangenen Junghengst Spirit und erlebt mit zwei Freundinnen Abenteuer."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -74415
+  satz: "Kaum ist der Ranger weg, macht es sich Grizzlybär Grizzy in dessen Hütte bequem, bis wilde blaue Lemminge ihm den Luxus streitig machen."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -74495
+  satz: "Die Kinder berühmter Monster verwandeln sich abends im Kindergarten in ihre Monstergestalt und üben dort, mit ihren Kräften umzugehen."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -78938
+  satz: "Juni und Carmen Cortez führen an ihrer Spionageschule ein Team junger Agenten gegen den Schurken Golden Brain und seine fiese Organisation."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -248664
+  satz: "Der zehnjährige Samuel hält im Tagebuch fest, wie seine Kindheit in den Nullerjahren endet, mit Freundschaften, Unsicherheit und erster Liebe."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -2641
+  satz: "Roboterjunge Olie lebt mit seiner Familie in einem Teekannenhaus auf einem Planeten aus geometrischen Formen und lernt bei Abenteuern dazu."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -16361
+  satz: "Lok Lambert entdeckt das Vermächtnis seines verschollenen Vaters und kämpft nun mit anderen Suchenden und Titanen gegen eine böse Organisation."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -133152
+  satz: "Traktor Otis von der Long Hill Farm ist klein, hat aber ein großes Herz und rollt sofort los, sobald jemand Hilfe braucht."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-26
+- id: -156934
+  satz: "Ein New Yorker Teenager handelt mit magischen Artefakten für Hexen und Zauberer und merkt, wie riskant dieses Geschäft ist."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-26
+- id: -92885
+  satz: "Hobbydetektiv Josh löst mit den Hinweisen seiner blauen Hündin Blue Rätsel, und die Kinder vor dem Bildschirm helfen dabei mit."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26
+- id: -157747
+  satz: "Als der Krieg der Autobots und Decepticons vorbei ist, entstehen auf der Erde die Terrans, neue Transformers, eng verbunden mit Robby und Mo."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -5200
+  satz: "Im walisischen Pontypandy muss Feuerwehrmann Sam mit seinem Team oft ausrücken, weil der Lausbub Norman wieder etwas angestellt hat."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -15641
+  satz: "Die neunjährige Pfadfinderin Bessie will alle Abzeichen der Honigbienen sammeln, denn sie glaubt, dann zur Superheldin zu werden."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -68435
+  satz: "Der Drache Spyro und seine Gefährten lernen bei Meister Eon, die Skylands vor dem bösen Kaos und anderen Schurken zu schützen."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -83414
+  satz: "Drei schwule Freunde, Kollegen in einem Kaufhaus, werden heimlich zu Dragqueen-Superheldinnen und verteidigen die LGBT-Gemeinschaft."
+  quellen: [tmdb, wikipedia]
+  geprueftAm: 2026-12-26
+- id: -118546
+  satz: "An einer Highschool voller Klone berühmter Persönlichkeiten, heimlich Teil eines Experiments, tobt der ganz normale Teenie-Wahnsinn."
+  quellen: [wikipedia]
+  geprueftAm: 2026-12-26

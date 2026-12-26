@@ -65,8 +65,8 @@ const SHAMAN = {
   ],
 }
 
-function zustaende({ meldungen = [], eintrag = SHAMAN, anzahl = 52 } = {}) {
-  const roh = Array.from({ length: anzahl }, (_, i) => ({ nummer: i + 1, staffel: 1, seasonId: 's1', videoId: 1000 + i + 1 }))
+function zustaende({ meldungen = [], eintrag = SHAMAN, anzahl = 52, roh: folgen } = {}) {
+  const roh = folgen ?? Array.from({ length: anzahl }, (_, i) => ({ nummer: i + 1, staffel: 1, seasonId: 's1', videoId: 1000 + i + 1 }))
   const kontext = {
     anbieterStaffeln: {},
     offeneTitel: { '81239555': eintrag },
@@ -118,6 +118,54 @@ pruefe(
   nurTag?.every((z) => z.zustand === 'erneut'),
   nurTag?.filter((z) => z.zustand !== 'erneut').slice(0, 3),
 )
+
+/*
+  5. Steel Ball Run, 26.12.2026: zwei Staffeln, Netflix zählt durch, Folge 2 bis 12 nach der Wiedervorlage ohne Staffel gemeldet. Worker
+  und Bau geben sie keiner Staffel, der Auftrag bleibt offen; also dürfen sie auch hier nicht als gemeldet gelten.
+*/
+const PHASEN = {
+  titel: 'Steel Ball Run',
+  laut: 'anbieter',
+  staffeln: [
+    { nr: 1, folgen: 1, erste: 1, film: false, offen: false, zustand: 'belegt', am: '2026-09-25' },
+    { nr: 2, folgen: 11, erste: 2, film: false, offen: true, zustand: 'erneut', seit: '2026-10-09' },
+  ],
+}
+const phase2 = Array.from({ length: 11 }, (_, i) => ({ nummer: i + 2, staffel: 2, seasonId: 's2', videoId: 1002 + i }))
+const ohneStaffel = phase2.map((f) => ({ ...meldung(f.nummer, '2026-12-25T17:39:56Z'), staffelBekannt: false }))
+const frueher = { ...meldung(2, '2026-09-25T14:59:43Z'), staffel: 2 }
+const stand = (meldungen, eintrag = PHASEN) => zustaende({ meldungen, eintrag, roh: phase2 })
+const zaehle = (liste, zustand) => liste?.filter((z) => z.zustand === zustand).length
+pruefe('mehrere Staffeln: Meldungen ohne Staffel lassen die Wiedervorlage offen', zaehle(stand([frueher, ...ohneStaffel]), 'erneut') === 11, stand([frueher, ...ohneStaffel])?.[1])
+pruefe('dieselben Folgen mit Staffel gemeldet: erledigt', zaehle(stand([...ohneStaffel, ...ohneStaffel.map((m) => ({ ...m, staffel: 2, staffelBekannt: true }))]), 'gemeldet') === 11)
+pruefe('die Reihenfolge ist egal: später ohne Staffel nimmt nichts weg', zaehle(stand([...ohneStaffel.map((m) => ({ ...m, staffel: 2, staffelBekannt: true })), ...ohneStaffel]), 'gemeldet') === 11)
+const eine = { ...PHASEN, staffeln: [{ ...PHASEN.staffeln[1], nr: 1 }] }
+pruefe('eine Staffel: Meldungen ohne Staffel zählen weiter', zaehle(stand(ohneStaffel, eine), 'gemeldet') === 11, stand(ohneStaffel, eine)?.[0])
+const mitFilm = { ...eine, staffeln: [...eine.staffeln, { nr: 9, folgen: 1, erste: 1, film: true, offen: false, zustand: 'belegt' }] }
+pruefe('ein Film daneben ist keine zweite Staffel', zaehle(stand(ohneStaffel, mitFilm), 'gemeldet') === 11, stand(ohneStaffel, mitFilm)?.[0])
+
+/* 6. Was sich der Briefkasten je Folge merkt, und die Auskunft des Dialogs, der nur die Nummer kennt. */
+const wahlWelt = {}
+new Function('globalThis', WAHL)(wahlWelt)
+const { ergaenzt } = wahlWelt.akStaffelWahl
+const bekannt = ergaenzt(undefined, { staffel: 2, staffelBekannt: true }, '2026-09-25')
+const danach = ergaenzt(bekannt, { staffel: 1, staffelBekannt: false }, '2026-12-25')
+pruefe('spätere Meldung ohne Staffel lässt die bekannte Staffel und ihr Datum stehen', danach.staffel === 2 && danach.mit === '2026-09-25' && danach.am === '2026-12-25', danach)
+const aelter = ergaenzt(danach, { staffel: 2, staffelBekannt: true }, '2026-09-01')
+pruefe('eine ältere Meldung macht kein Datum älter', aelter.am === '2026-12-25' && aelter.mit === '2026-09-25', aelter)
+const nieBekannt = ergaenzt(undefined, { staffel: 1, staffelBekannt: false }, '2026-12-25')
+pruefe('nur ohne Staffel gemeldet: keine Staffel, kein Datum mit Staffel', nieBekannt.staffel === null && nieBekannt.mit === undefined, nieBekannt)
+
+const dialog = (meldungen, eintrag) => {
+  const welt = { anbieterStaffeln: {}, offeneTitel: { 1: eintrag }, zaehltDurch: () => true, meldungen, ergebnis: null }
+  vm.createContext(welt)
+  const code = [WAHL, 'const MELDUNGEN = new Map()', ...['meldungenMerken', 'meldungAm'].map(schneide)].join('\n\n')
+  vm.runInContext(`${code}\nmeldungenMerken('1', meldungen)\nergebnis = meldungAm('1', 2, 3)`, welt)
+  return welt.ergebnis
+}
+const folge3 = ohneStaffel.filter((m) => m.nummer === 3)
+pruefe('Dialog, durchgezählt: Nummer ohne Staffel gilt bei zwei Staffeln nicht', dialog(folge3, PHASEN) === undefined, dialog(folge3, PHASEN))
+pruefe('Dialog, durchgezählt: bei einer Staffel gilt sie', dialog(folge3, eine) === '2026-12-25T17:39:56Z', dialog(folge3, eine))
 
 console.log('')
 if (fehler.length) {

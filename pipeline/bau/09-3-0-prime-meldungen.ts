@@ -142,17 +142,22 @@ function verarbeiteMeldung(
   if (deutsch === undefined) return
   /* Der Weg bleibt auch ohne Häkchen: Die Adresse ist gemeldet, nur ihre Sprache ist offen. */
   const belegt = deutsch && giltDerSeite(eintrag, seite)
-  /* Kein Schreibzweig für eine Adresse, die irgendein Handbeleg verneint — `checks` kennt je Titel nur den letzten (Date A Live, 19.10.2026). */
-  if (adresseVerneint(alleChecks, eintrag.titleId, plattform, seite)) return
-
-  /* Keine Adresse, die die Linkprüfung als tot kennt (17.09.2026) — weder als neuer Weg noch als Ersatz einer Suchadresse (Fairy Tail, 05.11.2026). */
-  if (seite && lautPruefungTot(seite)) return
+  if (adresseAusgeschieden({ alleChecks, lautPruefungTot }, eintrag.titleId, plattform, seite)) return
+  if (deutsch && plattform === 'primevideo' && !istTitelseite(gemeldeteAdresse)) seite = seiteStattFolge({ alleChecks, lautPruefungTot }, title, eintrag, seite)
   const da = findeVorhandenenVerweis(title, plattform, seite)
   if (da) {
     ergaenzeVerweis(da, belegt, seite, zaehler)
   } else if (seite) {
     legeVerweisAn({ title, plattform, seite, belegt, belegeDerPlattform: checksJePlattform.get(dubKey(eintrag.titleId, plattform)) ?? [] }, zaehler)
   }
+}
+
+/**
+ * Kein Schreibzweig für eine Adresse, die irgendein Handbeleg verneint — `checks` kennt je Titel nur den letzten (Date A Live, 19.10.2026) —
+ * oder die die Linkprüfung als tot kennt (17.09.2026), weder als neuer Weg noch als Ersatz einer Suchadresse (Fairy Tail, 05.11.2026).
+ */
+function adresseAusgeschieden({ alleChecks, lautPruefungTot }: Pick<PrimeMeldungenKontext, 'alleChecks' | 'lautPruefungTot'>, titleId: number, plattform: PlatformId, adresse: string | null): boolean {
+  return adresseVerneint(alleChecks, titleId, plattform, adresse) || (adresse !== null && lautPruefungTot(adresse))
 }
 
 /**
@@ -173,6 +178,9 @@ function handbelegSperrt(alleChecks: DubCheck[], beleg: DubCheck | undefined, ei
   return beleg ? !beleg.url || adressGleich(beleg.url, seite ?? undefined) : kanalAdresseGemerkt(alleChecks, eintrag.titleId, plattform, seite)
 }
 
+/** Ist die aufgerufene Adresse selbst eine Titelseite, keine Suche und keine gti-Adresse? */
+const istTitelseite = (adresse: string): boolean => /amazon\.[a-z.]+\/(?:dp|gp\/video\/detail)\//i.test(adresse)
+
 /*
   **Die gemeldete Adresse ist die Seite — die ASIN je Zeile ist die Folge.**
 
@@ -183,18 +191,41 @@ function handbelegSperrt(alleChecks: DubCheck[], beleg: DubCheck | undefined, ei
   führte elf Zeilen mit elf verschiedenen ASINs, die erste `B0GSSL7BMZ`.
   Ein Verweis darauf führt auf eine einzelne Folge statt auf den Titel.
 
-  Die ASIN bleibt der Weg für Meldungen von einer **Suchadresse** — dort
-  gibt es keine Seite, auf die man verweisen könnte, und genau dafür ist
-  sie mitgeschickt worden.
+  Die ASIN bleibt der erste Anhalt für Meldungen von einer **Suche** oder
+  gti-Adresse; kennt die Meldung die gelesene Seite, tritt sie danach an
+  ihre Stelle (`seiteStattFolge`).
 */
 function gemeldeteSeite(plattform: PlatformId, gemeldeteAdresse: string, asin: string | null): string | null {
   return plattform !== 'primevideo'
     ? germanizeUrl(plattform, gemeldeteAdresse)
-    : /amazon\.[a-z.]+\/(?:dp|gp\/video\/detail)\//i.test(gemeldeteAdresse)
+    : istTitelseite(gemeldeteAdresse)
       ? amazonAdresseRichten(gemeldeteAdresse)
       : asin
         ? amazonTitelAdresse(asin)
         : null
+}
+
+/** Eine vollständige Seitenkennung: ASIN (10 Zeichen) oder lange Kennung (26). Die Meldung kürzt längere Angaben ab (`amzn1.dv.gti.…`, 40 Zeichen). */
+const SEITENKENNUNG = /^(?:[A-Z0-9]{10}|[A-Z0-9]{26})$/
+
+/**
+ * **Meldung von der Suche oder einer gti-Adresse: der Weg zeigt auf die gelesene Seite, nicht auf die erste Folge** (26.12.2026).
+ *
+ * Beide gehören zu derselben Folgenliste, also zur selben Staffel; gelesen und belegt ist aber die Seite, und ist sie schon ein Weg des
+ * Titels, war die erste Folge ein zweiter Weg zum selben Angebot (Sankarea 11499, Jujutsu Kaisen Staffel 3 172463). Die Riegel davor gelten
+ * weiter der ersten Folge: Diese Regel legt keinen Weg an, den es ohne sie nicht gäbe.
+ *
+ * Es bleibt bei der ersten Folge, wo die Seite nicht taugt: Kennung unvollständig, laut Handbeleg (auch) die Seite eines anderen Titels
+ * (Attack on Titan Staffel 3, zwei Teile auf B0HLSJNZNQ), verneint oder tot; ebenso, wo die Seite schon als Bezugsweg dasteht, der den Kanal
+ * nennt und neben einem gleichen Weg entfiele („Amazon Prime (Crunchyroll)“, Ikki Tousen 1956). Eine Kanal-Seite ohne zweite Quelle kommt hier nicht an
+ * (`deutsch` ist dort `false`): Ihr Deutsch belegt nichts, der Titel verlöre es mit dem Wechsel (Haikyu!! 153658).
+ */
+function seiteStattFolge(kontext: Pick<PrimeMeldungenKontext, 'alleChecks' | 'lautPruefungTot'>, title: Title, eintrag: PrimeMeldung, folge: string | null): string | null {
+  if (!folge || !eintrag.seite || !SEITENKENNUNG.test(eintrag.seite)) return folge
+  const gelesen = amazonTitelAdresse(eintrag.seite)
+  const fremd = adresseFremdBelegt(kanalWissen(kontext.alleChecks), title.id, 'primevideo', gelesen)
+  const bezugsweg = title.watchLinks?.some((w) => adressGleich(w.url, gelesen))
+  return fremd || bezugsweg || adresseAusgeschieden(kontext, title.id, 'primevideo', gelesen) ? folge : gelesen
 }
 
 /**

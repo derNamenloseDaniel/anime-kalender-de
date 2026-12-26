@@ -32,6 +32,8 @@ const roh = Object.fromEntries([
 ])
 writeFileSync(join(wurzel, 'data', 'cartoons.json'), JSON.stringify(roh))
 writeFileSync(join(wurzel, 'data', 'kino-ankuendigungen.yaml'), '[]\n')
+/* Titelbeleg ohne Weg: Erstausstrahlung aus der Handdatei (26.12.2026). */
+writeFileSync(join(wurzel, 'data', 'erstausgabe-von-hand.yaml'), "- anilistId: -16\n  von: '1999-09-05'\n  publisher: 'RTL'\n  sources:\n    - https://de.wikipedia.org/wiki/Erfunden\n")
 
 const zeile = (id: number, platform: string, url: string, urteil: string, tag = '12') =>
   `- anilistId: ${id}\n  title: "Erfunden ${-id}"\n  platform: ${platform}\n  url: ${url}\n  ${urteil}\n  checkedAt: '2026-10-${tag}'\n`
@@ -113,6 +115,8 @@ try {
   erwarte('Altes Ja, jüngeres „nicht verfügbar“ zur selben Adresse neben anderem Ja: Weg trägt das andere', w21.length === 1 && w21[0].dub === true && w21[0].url.endsWith('G21'), JSON.stringify(w21))
   const w22 = wege(-22)
   erwarte('Ja ohne Adresse, danach Kanal-Zeile: Weg mit Deutsch behält seine Adresse', w22.length === 1 && w22[0].dub === true && !w22[0].url.endsWith('K22'), JSON.stringify(w22))
+  const erst = (aus as unknown as { id: number; deErstausgabe?: { von?: string; synchro?: boolean } }[]).find((t) => t.id === -16)?.deErstausgabe
+  erwarte('Erstausstrahlung aus der Handdatei kommt an den Cartoon', erst?.von === '1999-09-05' && erst.synchro === true, JSON.stringify(erst))
   erwarte('Beleg zu unbekanntem Titel legt keinen an', !aus.some((t) => t.id === -99), String(aus.length))
   const titel = [{ id: -1, streams: [] }, { id: -2, streams: [] }] as unknown as Title[]
   const ja = (anilistId: number, kennung: string) => ({ anilistId, platform: 'primevideo' as const, url: prime(kennung), dub: true })

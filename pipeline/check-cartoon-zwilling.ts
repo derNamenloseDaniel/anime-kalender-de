@@ -5,7 +5,7 @@
  * Aufruf: npm run check:logic (steckt darin) oder `tsx pipeline/check-cartoon-zwilling.ts`; der Bestandsteil steht in `check-cartoon-zwilling-bestand.ts`
  */
 import type { Title } from '../shared/types.ts'
-import { findeZwillinge, folgenPassen } from './lib/cartoon-zwilling.ts'
+import { findeZwillinge, folgenPassen, HERKUNFT_GEPRUEFT, ohneKandidat, ZWILLING_AUSNAHMEN, ZWILLING_VON_HAND } from './lib/cartoon-zwilling.ts'
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
@@ -41,6 +41,26 @@ console.log('\nCartoon oder Anime (Werkvergleich):')
   const saber = cartoon({ id: -13889, titleEn: 'Saber Rider', jpYear: 1987, episodes: 52 })
   pruefe('Von Hand zugeordnet: anderes Jahr und anderer Name, trotzdem Zwilling', findeZwillinge([saber], bismarck, new Map()).zwillinge[0]?.zwilling === 2361)
   pruefe('Von Hand zugeordnet, Anime nicht ausgeliefert: Cartoon bleibt', findeZwillinge([saber], anime, new Map()).zwillinge.length === 0)
+  /* TMDB führt Serien doppelt unter dem Namen eines anderen Landes, teils ohne Jahr: Name, Jahr und Folgenzahl treffen nichts. */
+  const fremd = (id: number, titleEn: string, ziel: number) => findeZwillinge([cartoon({ id, titleEn, jpYear: undefined, episodes: 1, tmdbId: 9 })], [...anime, t({ id: ziel, titleEn: 'Ganz anders', jpYear: 1984, episodes: 51 })], new Map())
+  for (const [id, name, ziel] of [[-107305, 'El Jinete Sable y los comisarios estrella', 2361], [-132278, 'Bambou et compagnie', 2822], [-19381, 'Οι Περιπέτειες του Πινόκιο', 2567], [-87247, 'Bakugan', 108852]] as const) {
+    pruefe(`Fremdsprachiger oder anders gezählter TMDB-Eintrag „${name}“ gehört zum Anime ${ziel}`, fremd(id, name, ziel).zwillinge[0]?.zwilling === ziel, fremd(id, name, ziel))
+  }
+  pruefe('Kein Cartoon ist zugeordnet und zugleich als anderes Werk begründet', Object.keys(ZWILLING_VON_HAND).every((id) => !(id in ZWILLING_AUSNAHMEN) && !(id in HERKUNFT_GEPRUEFT)))
+}
+
+console.log('\nCartoon ohne Kandidaten, der auf einen Anime deutet:')
+{
+  const bestand = [t({ id: 1, studios: ['Zauberwerk'] }), t({ id: 2, studios: ['Studio Pierlot', 'Mondbild Co., Ltd.'] }), t({ id: 3 })]
+  const land: Record<number, string[]> = { [-900001]: ['FR', 'JP'], [-900002]: ['US'] }
+  const deutet = (c: Partial<Title> & { id: number }, erledigt: number[] = []) => ohneKandidat([t({ id: -900009, jpYear: 2001 }), t(c), t({ id: -900008, studios: ['Unbekannt'] })], bestand, (id) => land[id], new Set(erledigt)).join()
+  pruefe('Japan unter den Herkunftsländern, nicht nur als erstes, auch mit Jahr', deutet({ id: -900001, jpYear: 1996 }) === '-900001', deutet({ id: -900001, jpYear: 1996 }))
+  pruefe('Ohne Jahr und mit einem Anime-Studio (TMDB schreibt es ohne „Studio“)', deutet({ id: -900002, studios: ['World Events', 'Pierlot'] }) === '-900002')
+  pruefe('Firmenzusätze zählen nicht zum Namen', deutet({ id: -900002, studios: ['Mondbild'] }) === '-900002')
+  pruefe('Mit Jahr genügt das Studio nicht (Name und Jahr hätten getroffen)', deutet({ id: -900002, jpYear: 2012, studios: ['Pierlot'] }) === '')
+  pruefe('Ohne Jahr, fremdes Studio: unverdächtig', deutet({ id: -900002, studios: ['Pierlot Bros'] }) === '' && deutet({ id: -900002 }) === '')
+  pruefe('Schon zugeordnet oder als unsicher gemeldet: kein zweites Mal', deutet({ id: -900001 }, [-900001]) === '')
+  pruefe('Jeder geprüfte Fall nennt seinen Grund', Object.values(HERKUNFT_GEPRUEFT).every((g) => g.length > 20))
 }
 
 console.log(verletzt ? `\n${verletzt} Zusicherung(en) verletzt.` : '\nAlle Zusicherungen halten.')

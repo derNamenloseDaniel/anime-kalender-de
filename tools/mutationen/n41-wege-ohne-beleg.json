@@ -62,7 +62,7 @@
     "datei": "pipeline/bau/beleg-art-laden.ts",
     "suche": "startsWith('TV')",
     "ersetze": "startsWith('OVA')",
-    "zeile": 39
+    "zeile": 41
    }
   ],
   "tests": [
@@ -76,7 +76,7 @@
     "datei": "pipeline/bau/beleg-art-laden.ts",
     "suche": "f.beiwerk !== 'vorschau' && ",
     "ersetze": "",
-    "zeile": 40
+    "zeile": 42
    }
   ],
   "tests": [
@@ -90,7 +90,7 @@
     "datei": "pipeline/bau/beleg-art-laden.ts",
     "suche": "!(serie && f.beiwerk)",
     "ersetze": "!f.beiwerk",
-    "zeile": 40
+    "zeile": 42
    }
   ],
   "tests": [
@@ -104,7 +104,7 @@
     "datei": "pipeline/bau/beleg-art-laden.ts",
     "suche": "staffel: staffeln[titleId]",
     "ersetze": "staffel: undefined",
-    "zeile": 40
+    "zeile": 42
    }
   ],
   "tests": [
@@ -118,7 +118,7 @@
     "datei": "pipeline/bau/beleg-art.ts",
     "suche": "b.audioDeutsch === true && ",
     "ersetze": "",
-    "zeile": 186
+    "zeile": 197
    }
   ],
   "tests": [
@@ -132,7 +132,7 @@
     "datei": "pipeline/bau/beleg-art.ts",
     "suche": "!b.andereFassung && ",
     "ersetze": "",
-    "zeile": 186
+    "zeile": 197
    }
   ],
   "tests": [
@@ -146,7 +146,7 @@
     "datei": "pipeline/bau/beleg-art.ts",
     "suche": "b.kategorie !== 'Trailers'",
     "ersetze": "true",
-    "zeile": 186
+    "zeile": 197
    }
   ],
   "tests": [
@@ -160,7 +160,7 @@
     "datei": "pipeline/bau/beleg-art.ts",
     "suche": "s.platform === 'youtube' && ",
     "ersetze": "false && ",
-    "zeile": 206
+    "zeile": 217
    }
   ],
   "tests": [

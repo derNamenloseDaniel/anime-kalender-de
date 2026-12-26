@@ -71,22 +71,20 @@ const film = block('Film', folgen('2024-03-01', 1))
 const mitFilm = lauf([serie(DM, 'G3KHEV04J', [dmBlock, film])], [dm1, dm2, titel(900003, DM, 1, '2024-01-10', { format: 'MOVIE' })])
 pruefe('ein eigener Block mit einer Folge (Film) zählt mit', mitFilm.kurz.join() === [...DM_SOLL, '900003 2024-03-01 2024-03-01 1 batch'].join(), mitFilm)
 
-console.log('\nSpace Dandy: ein Block, zwei Staffeln und ein kurzes Picture Drama an einer Kennung')
+console.log('\nSpace Dandy: ein Block, zwei Staffeln und ein Picture Drama (Special) an einer Kennung')
 const SD = 'https://www.crunchyroll.com/de/space-dandy'
 const SD2 = 'https://www.crunchyroll.com/de/series/G63K4W296/space-dandy'
 const sdBlock = block('Space Dandy', folgen('2022-05-10', 26, 0))
-const sd1 = titel(900057, SD, 13, '2014-03-27', { runtimeMin: 24 })
-const sd2 = titel(900066, SD, 13, '2014-09-25', { runtimeMin: 24 })
-const drama = (mehr: object = {}) => titel(900072, SD2, 3, '2015-01-28', { format: 'SPECIAL', runtimeMin: 6, ...mehr })
+const sd1 = titel(900057, SD, 13, '2014-03-27')
+const sd2 = titel(900066, SD, 13, '2014-09-25')
+const drama = (mehr: object = {}) => titel(900072, SD2, 3, '2015-01-28', { format: 'SPECIAL', ...mehr })
 const sdLauf = (b: object, extra: Title) => lauf([serie(SD, 'G63K4W296', [b], '2026-11-23'), serie(SD2, 'G63K4W296', [b])], [sd1, sd2, extra])
 const SD_SOLL = '900057 2022-05-10 2022-05-10 13 batch,900066 2022-05-10 2022-05-10 13 batch'
-pruefe('beide Staffeln bekommen den 10.05.2022, das Beiwerk keinen Termin', sdLauf(sdBlock, drama()).kurz.join() === SD_SOLL, sdLauf(sdBlock, drama()))
-pruefe('genau halbe Laufzeit ist noch Beiwerk', sdLauf(sdBlock, drama({ runtimeMin: 12 })).kurz.join() === SD_SOLL)
-pruefe('mehr als halbe Laufzeit zählt mit: nichts geraten', sdLauf(sdBlock, drama({ runtimeMin: 13 })).termine.length === 0)
+pruefe('beide Staffeln bekommen den 10.05.2022, das Special keinen Termin', sdLauf(sdBlock, drama()).kurz.join() === SD_SOLL, sdLauf(sdBlock, drama()))
 pruefe('eine kurze TV-Serie zählt mit: nichts geraten', sdLauf(sdBlock, drama({ format: 'TV' })).termine.length === 0)
-pruefe('ohne Laufzeit zählt das Beiwerk mit: nichts geraten', sdLauf(sdBlock, drama({ runtimeMin: undefined })).termine.length === 0)
+pruefe('eine OVA zählt mit: nichts geraten', sdLauf(sdBlock, drama({ format: 'OVA' })).termine.length === 0)
 const mitDrama = sdLauf(block('Space Dandy', folgen('2022-05-10', 29, 0)), drama())
-pruefe('trägt der Block das Beiwerk mit (29 Folgen), bekommt es seinen Teil', mitDrama.kurz.join() === `${SD_SOLL},900072 2022-05-10 2022-05-10 3 batch`, mitDrama.kurz)
+pruefe('trägt der Block das Special mit (29 Folgen), bekommt es seinen Teil', mitDrama.kurz.join() === `${SD_SOLL},900072 2022-05-10 2022-05-10 3 batch`, mitDrama.kurz)
 
 console.log('\nNichts wird geraten')
 const nichts = (name: string, serien: CrSerie[], alle: Title[]) => {

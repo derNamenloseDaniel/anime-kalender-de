@@ -160,6 +160,14 @@ try {
   const en = nah.ankern()
   pruefe('Zeile von damals gelöscht, ein Treffer in der Nähe: die übliche Regel verankert (3), keine Meldung', en.status === 0 && gleich(nah.zeilen(), [3]), zeige(nah, en))
 
+  // Echter Fall 3 (shared/logic.ts nach dem Zug-Merge): die Bedingung wurde umgeschrieben, die Zeile darunter trägt den Suchtext auch.
+  const BEDINGUNG = "  else if (release.releaseType === 'movie' && !release.erstausgabe && !KEIN_STREAMING_FILM.has(release.platform)) for (const e of termine) e.imAngebot = true"
+  const NEU = "  else if (release.releaseType === 'movie' && (release.erstausgabe || !release.exklusivBeleg) && !KEIN_STREAMING_FILM.has(release.platform)) for (const e of termine) e[release.erstausgabe ? 'erstausgabe' : 'imAngebot'] = true"
+  const RUECK = '  if (release.rueckkehr && termine[0] && !KEIN_STREAMING_FILM.has(release.platform)) Object.assign(termine[0], { rueckkehr: true })'
+  const f3 = verschoben(['a()', BEDINGUNG, 'b()'], ['neu()', 'a()', NEU, RUECK, 'b()'], ['!KEIN_STREAMING_FILM.has', 2])
+  const e3 = f3.ankern()
+  pruefe('umgeschriebene Bedingung: der Anker folgt der klar ähnlichsten Zeile (3), nicht der Nachbarin und ohne Meldung', e3.status === 0 && gleich(f3.zeilen(), [3]), zeige(f3, e3))
+
   // Reine Funktionen.
   const { kartiere, leseHunks, leseVerlauf, herkunft, zielZeile } = await import('./mutationsanker-bezug.mjs')
   const hunks = leseHunks('@@ -2,0 +3,2 @@\n+a\n+b\n@@ -5 +7 @@\n-c\n+d\n@@ -8,2 +9,0 @@\n-e\n-f\n')
@@ -170,6 +178,10 @@ try {
   pruefe('zielZeile: wortgleiche Zeile (anders eingerückt) schlägt den Ersatzblock', gleich(zielZeile('a\n  ja(1)\n', 'neu(1)\nb\n    ja(1)\n', [{ alt: 2, altZahl: 1, neu: 1, neuZahl: 1 }], a), { zeile: 3 }))
   pruefe('zielZeile: unveränderte Zeile, auf deren Nachfolger der Suchtext fehlt, ist unklar', gleich(zielZeile('a\nja(1)\n', 'a\nnein\n', [], a), { unklar: [] }))
   pruefe('zielZeile: Suchtext nur noch woanders (eindeutig, andere Zeile) ist unklar', gleich(zielZeile('a\nja(1)\n', 'a\nnein\nja(1)\n', [], a), { unklar: [] }))
+  const eins = { suche: 'eins', ersetze: 'X', zeile: 1 }
+  const imBlockZiel = (neu) => zielZeile('foo(bar, baz, eins)\n', neu, [{ alt: 1, altZahl: 1, neu: 1, neuZahl: 2 }], eins)
+  pruefe('ähnlichste Zeile unter der Hälfte gemeinsam: unklar, auch mit Abstand zur zweiten', gleich(imBlockZiel('eins(bar) + q + r + s + t\neins\n'), { unklar: [1, 2] }))
+  pruefe('zwei gleich ähnliche Zeilen: unklar', gleich(imBlockZiel('foo(bar, baz, eins, x)\nfoo(bar, baz, eins, y)\n'), { unklar: [1, 2] }))
   const verlauf = leseVerlauf(`C ${'3'.repeat(40)}\n:100644 100644 b1 b2 M\ttools/mutationen/l.json\nC ${'2'.repeat(40)}\n:100644 100644 b2 b1 M\ttools/mutationen/l.json\nC ${'1'.repeat(40)}\n:000000 100644 b0 b2 A\ttools/mutationen/l.json\n`).get('tools/mutationen/l.json')
   const traegt = (blob) => blob !== 'b0'
   pruefe('herkunft: Hin-und-zurück im Verlauf endet (kein Kreislauf) beim ältesten Eintrag', herkunft(verlauf, 'b2', 'k', traegt) === '1'.repeat(40))

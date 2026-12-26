@@ -41,19 +41,35 @@ export function kartiere(hunks, zeile) {
   return { zeile: zeile + versatz }
 }
 
+const zeichen = (zeile) => new Set(zeile.match(/\w+|[^\s\w]/g))
+
+/** Anteil gemeinsamer Wörter und Zeichen zweier Zeilen (0 bis 1). */
+function aehnlichkeit(a, b) {
+  const [x, y] = [zeichen(a), zeichen(b)]
+  const gemeinsam = [...x].filter((t) => y.has(t)).length
+  return gemeinsam / (x.size + y.size - gemeinsam || 1)
+}
+
+/** Die Kandidatenzeile, die der Zeile von damals klar am ähnlichsten ist (mindestens zur Hälfte, deutlich vor der zweiten), sonst null. */
+function klarAehnlichste(wortlaut, zeilen, kandidaten) {
+  const [erste, zweite] = kandidaten.map((z) => ({ z, wert: aehnlichkeit(wortlaut, zeilen[z - 1]) })).sort((x, y) => y.wert - x.wert)
+  return erste && erste.wert >= 0.5 && erste.wert - (zweite?.wert ?? 0) >= 0.15 ? erste.z : null
+}
+
 /**
  * Neue Zeile eines Ankers, der in `alt` auf `a.zeile` stand: { zeile } oder { unklar: Kandidaten }. Geänderte Zeile: zuerst die einzige wortgleiche
- * (ohne Einrückung) Zeile der neuen Quelle, sonst die einzige Zeile des Ersatzblocks, auf der der Anker steht.
+ * (ohne Einrückung) Zeile der neuen Quelle, sonst im Ersatzblock die einzige oder klar ähnlichste Zeile, auf der der Anker steht.
  */
 export function zielZeile(alt, neu, hunks, a) {
   const k = kartiere(hunks, a.zeile)
   if (k.zeile !== undefined) return stehtAuf(neu, a, k.zeile) ? { zeile: k.zeile } : { unklar: [] }
   const wortlaut = alt.split('\n')[a.zeile - 1].trim()
-  const gleich = neu.split('\n').flatMap((z, i) => (z.trim() === wortlaut && stehtAuf(neu, a, i + 1) ? [i + 1] : []))
+  const zeilen = neu.split('\n')
+  const gleich = zeilen.flatMap((z, i) => (z.trim() === wortlaut && stehtAuf(neu, a, i + 1) ? [i + 1] : []))
   if (gleich.length === 1) return { zeile: gleich[0] }
   const imBlock = k.bereich.filter((z) => stehtAuf(neu, a, z))
-  if (imBlock.length === 1) return { zeile: imBlock[0] }
-  return { unklar: imBlock.length ? imBlock : gleich }
+  const treffer = imBlock.length === 1 ? imBlock[0] : klarAehnlichste(wortlaut, zeilen, imBlock)
+  return treffer ? { zeile: treffer } : { unklar: imBlock.length ? imBlock : gleich }
 }
 
 /** Die Anker einer Listenfassung als Schlüsselmenge; unlesbare oder alte Fassungen enthalten nichts. */

@@ -3,6 +3,7 @@ import { log, readJson } from '../lib/util.ts'
 import { type Title, type WatchLink } from '../../shared/types.ts'
 import { providerName, stripAffiliate } from '../../shared/mappings-anbieter.ts'
 import { wegVerneint } from '../lib/dub-confirmed.ts'
+import { nurVomHandbeleg } from '../lib/handbeleg-weg.ts'
 import { plattformVon } from '../lib/cartoons.ts'
 import type { JwDateiAngebot, JwDateiEintrag, JwDateiStaffel, JwDateiTeil } from '../lib/jw-eintrag.ts'
 
@@ -77,8 +78,10 @@ export function ergaenzeWegeOhneWeg({ titles, jw, handNein, tmdbMehrdeutig, istT
     if (!b || b.ohneTreffer || !b.angebote?.length) continue
     const wege: WatchLink[] = []
     const da = vorhandeneAnbieter(title)
+    /* Ein Handbeleg kostet keine Wege (N111): Was erst er angelegt hat, zählt für „ohne jeden Weg“ und für Amazon-Kanäle nicht. */
+    const ohneHand = new Set<string>((title.streams ?? []).filter((s) => !nurVomHandbeleg(title, s)).map((s) => s.platform))
     /* Nur der aniSearch-Disc-Link am Titel (ohne Stream) gilt weiter als „ohne jeden Weg“ (PR 3029). */
-    const leer = !da.plattformen.size && [...da.namen].every((n) => n === 'aniSearch')
+    const leer = !ohneHand.size && [...da.namen].every((n) => n === 'aniSearch')
     for (const a of nachArt(b.angebote)) {
       if (!a.url || /^justwatch/i.test(a.anbieter)) continue
       if (istTot(a.url)) continue
@@ -88,7 +91,8 @@ export function ergaenzeWegeOhneWeg({ titles, jw, handNein, tmdbMehrdeutig, istT
       const plattform = plattformVon(a.anbieter)
       /* Amazon Video (Leihe, Kauf) führt zu derselben Seite wie der Prime-Weg. */
       const gleich = plattform ?? (name === 'Amazon Video' ? 'primevideo' : undefined)
-      if (gleich && da.plattformen.has(gleich)) continue
+      /* Derselbe Anbieter: unsere Adresse ist die geprüfte. Der Amazon-Kanal ist ein eigener Weg neben einem Handbeleg-Weg. */
+      if (gleich && (/channel/i.test(a.anbieter) ? ohneHand : da.plattformen).has(gleich)) continue
       if (!leer && gleich && entfernt.has(`${title.id}|${gleich}`)) continue
       if (plattform && wegVerneint(handNein, title.id, plattform, a.url)) continue
       /*

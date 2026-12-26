@@ -107,7 +107,12 @@ try {
     kennungen: new Map(seiten.map((s) => [900000 + s, s])),
   })
   const luecke = jeSeite([3, 6, 50, 51, 52, 53])
+  const echtesLog = console.log
+  const protokoll: string[] = []
+  console.log = (...teile: unknown[]) => void protokoll.push(teile.join(' '))
   const zahl = ergaenzeStudiosAusArchiv(luecke.titles, dir, luecke.kennungen, nurEintrag)
+  console.log = echtesLog
+  pruefe('Protokoll nennt die Herkunft: 3 von 6 (offen waren 6), davon 1 archivierte Seite und 2 Eintragsdatei', protokoll.length === 1 && protokoll[0]!.includes('3 von 6') && protokoll[0]!.includes('(1 archivierte Seite, 2 Eintragsdatei)'), JSON.stringify(protokoll))
   const studiosVon = (s: number): string => JSON.stringify(luecke.titles.get(900000 + s)!.studios)
   pruefe('Eintragsdatei: ohne archivierte Seite gilt das Studio des Eintrags, in der Schreibweise des Bestands', studiosVon(50) === JSON.stringify(['TMS Entertainment', 'Studio Dadashow']), studiosVon(50))
   pruefe('Eintragsdatei: archivierte Seite ohne Studio-Feld, der Eintrag füllt die Lücke', studiosVon(3) === JSON.stringify(['GRIZZLY']), studiosVon(3))

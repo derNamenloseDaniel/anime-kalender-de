@@ -74,7 +74,7 @@ export default function App() {
   useEffect(speicherSichern, [])
   const today = useHeute()
   /* Die Wochenansicht startet aus der kleinen Wochen-Datei; `data` ist bis zum vollen Datensatz (`voll`) nur diese Woche. */
-  const { data, voll, dbStart, error, neuLaden } = useStartdaten(route, today, { grouped, zeigeOhneSynchro })
+  const { data, voll, dbStart, panel, ohneTermine, error, neuLaden } = useStartdaten(route, today, { grouped, zeigeOhneSynchro })
   useCoverSicherung(data, today)
   useTastenSpruenge(route, navigate)
   const nachgeladen = useNachladeTitel(data, voll, route, zeigeOhneSynchro, dbStart, { heute: today, grouped })
@@ -82,7 +82,7 @@ export default function App() {
   const kalenderOffen = route.view === 'woche' || route.view === 'monat'
   const { eventListe, eventsVeraltet, termintage } = useKalenderTermine(data, voll, kalenderFilters, today, favorites, tvAus, kalenderOffen)
   const datenbank = useTitelAnsicht({ data, filters: route.filters, today, favorites, grouped, setGrouped, zeigeOhneSynchro, setZeigeOhneSynchro, nachgeladen, sort: route.sort })
-  const kalenderBereit = useErstesErgebnis(kalenderOffen && !!data, eventsVeraltet)
+  const kalenderBereit = useErstesErgebnis(kalenderOffen && !!data && !ohneTermine, eventsVeraltet)
 
   const setFilters = (filters: FilterState) => navigate({ filters: { ...filters, search: route.filters.search } })
   /* Gesucht wird nur in der Datenbank; von anderen Seiten aus führt die Suche dorthin. */
@@ -132,7 +132,7 @@ export default function App() {
       <InstallDialog />
       <KuerzungsHinweisFlaeche />
 
-      {!!route.title && voll && <AppDetail {...merkliste} data={data} route={route} navigate={navigate} titleId={route.title} />}
+      {!!route.title && panel && <AppDetail {...merkliste} data={panel} route={route} navigate={navigate} titleId={route.title} />}
     </div>
   )
 }

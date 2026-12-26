@@ -176,6 +176,10 @@ in der ein erwarteter Text fehlt (`expect`). Abgelaufene Zertifikate fallen als
 Verbindungsfehler auf; die Restlaufzeit im Voraus zu lesen, geht in einem Worker
 nicht.
 
+**Eigener Server:** Der Eintrag „Homestream“ prüft mit dem Secret `SERVER_STATUS_URL` nicht die Projektseite,
+sondern eine Statusdatei auf dem Server (JSON mit `zeit`). Ist sie älter als 60 Minuten, gilt das als Ausfall, auch
+wenn der Webserver noch antwortet. Die Adresse steht weder im Quelltext noch in `/status`, beide sind öffentlich.
+
 Neue Seite aufnehmen: Zeile in `src/sites.ts` ergänzen, `npm run deploy`.
 
 ## Wann verschickt wird

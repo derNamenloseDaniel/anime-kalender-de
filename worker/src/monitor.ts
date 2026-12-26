@@ -17,6 +17,7 @@
  * Wächters. Ohne sie sähe ein ausgefallener Wächter genauso aus wie „alles in
  * Ordnung": still.
  */
+import type { Env } from './env.ts'
 import { SITES, type Site } from './sites.ts'
 
 export interface CheckResult {
@@ -48,7 +49,38 @@ export async function leseAnfang(res: Response, grenze = LESE_GRENZE): Promise<s
   return text
 }
 
-async function checkOne(site: Site): Promise<CheckResult> {
+type Adressen = Pick<Env, 'SERVER_STATUS_URL'>
+
+/** Grund, warum der Zeitstempel eines eigenen Servers nicht reicht; `undefined` heißt frisch. */
+export function zuAlt(body: string, hoechstens: number, jetzt: number): string | undefined {
+  let zeit = NaN
+  try {
+    zeit = Date.parse((JSON.parse(body) as { zeit?: string }).zeit ?? '')
+  } catch {
+    // kein JSON: gilt unten als unlesbar
+  }
+  if (Number.isNaN(zeit)) return 'Stand des Servers nicht lesbar'
+  const minuten = Math.floor((jetzt - zeit) / 60_000)
+  return minuten > hoechstens ? `Server antwortet, sein letzter Lauf ist aber ${minuten} min her` : undefined
+}
+
+/** Prüft den eigenen Server über die geheime Adresse. Sie steht nie im Grund, denn der ist über `/status` öffentlich. */
+async function checkServer(site: Site, adresse: string): Promise<CheckResult> {
+  const started = Date.now()
+  try {
+    const res = await fetch(adresse, { redirect: 'error', signal: AbortSignal.timeout(TIMEOUT_MS) })
+    const ms = Date.now() - started
+    const body = await leseAnfang(res)
+    const reason = res.status === 200 ? zuAlt(body, site.hoechstensMinutenAlt ?? 60, Date.now()) : `Server: HTTP ${res.status}`
+    return { site, ok: !reason, status: res.status, ms, reason }
+  } catch {
+    return { site, ok: false, status: 0, ms: Date.now() - started, reason: 'Server antwortet nicht' }
+  }
+}
+
+async function checkOne(site: Site, adressen: Adressen): Promise<CheckResult> {
+  const geheim = site.geheimeAdresse && adressen[site.geheimeAdresse]
+  if (geheim) return checkServer(site, geheim)
   const started = Date.now()
   try {
     const res = await fetch(site.url, {
@@ -91,10 +123,10 @@ async function checkOne(site: Site): Promise<CheckResult> {
   }
 }
 
-export async function checkAllSites(): Promise<CheckResult[]> {
+export async function checkAllSites(adressen: Adressen): Promise<CheckResult[]> {
   const results: CheckResult[] = []
   for (let i = 0; i < SITES.length; i += BATCH) {
-    results.push(...(await Promise.all(SITES.slice(i, i + BATCH).map(checkOne))))
+    results.push(...(await Promise.all(SITES.slice(i, i + BATCH).map((s) => checkOne(s, adressen)))))
   }
   return results
 }
@@ -128,12 +160,12 @@ const schlafe = (ms: number) => new Promise((r) => setTimeout(r, ms))
  * Verzug — zu viel für einen Wächter, dessen Zweck es ist, früh Bescheid zu
  * sagen.
  */
-export async function confirmOutages(rot: CheckResult[]): Promise<CheckResult[]> {
+export async function confirmOutages(rot: CheckResult[], adressen: Adressen): Promise<CheckResult[]> {
   if (!rot.length) return []
   let verdaechtig = rot
   for (let runde = 1; runde <= RECHECKS && verdaechtig.length; runde++) {
     await schlafe(RECHECK_PAUSE_MS)
-    const erneut = await Promise.all(verdaechtig.map((r) => checkOne(r.site)))
+    const erneut = await Promise.all(verdaechtig.map((r) => checkOne(r.site, adressen)))
     // Wer jetzt antwortet, fliegt raus; der Rest geht in die nächste Runde.
     verdaechtig = erneut.filter((r) => !r.ok)
   }

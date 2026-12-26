@@ -23,7 +23,7 @@ Exit 0, Squash-Merge „<Titel> (#<PR>)“ auf genau dem gemerkten Kopf. Bei Bas
 
 Exit 7: Der PR war ein Entwurf und ist jetzt auf bereit gesetzt, gemergt ist nichts. `ready_for_review` startet die Prüfkette neu; nach grüner Kette erneut aufrufen.
 
-Exit 10: Eine Prüfung ist erst zusammen mit zug rot, die Meldung nennt sie. zug in den Zweig mergen, beheben, neue Kette abwarten. Liegt der Kopf hinter zug, dauert der Aufruf bis zu sechs Minuten (Frist im Bash-Aufruf entsprechend setzen).
+Exit 10: Eine Prüfung ist erst zusammen mit zug rot, die Meldung nennt sie. zug in den Zweig mergen, beheben, neue Kette abwarten. Liegt der Kopf hinter zug, dauert der Aufruf bis zu neuneinhalb Minuten (Frist im Bash-Aufruf entsprechend setzen).
 
 ## Fallen
 - Exit 7 ist kein Fehler, sondern der Entwurf-Fall (siehe „Erwartet“). Jeder andere Exit ≠ 0 kommt aus `pr-nachrechnen.mjs` (Prüfer-ok fehlt, Zug-Tor zu, nicht mergebar, Mergebarkeit noch UNKNOWN); den gemeldeten Schritt beheben, nicht umgehen.

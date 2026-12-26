@@ -28,7 +28,7 @@ function gleich(name, ist, soll) {
   gleich('Merger: reicht die Zeit gerade noch, wird gefragt', fall({ art: 'frei', zeilen: [] }, { zeit: grenze }).gefragt, [7])
   const spaet = fall({ art: 'frei', zeilen: [] }, { zeit: grenze + 1 })
   gleich('Merger: eine Millisekunde später: unentschieden, nächster Lauf', [spaet.tor, spaet.gefragt], [{ grund: 'Zeit bis zum Job-Ende reicht nicht für die Prüfungen auf zug + PR, kommt im nächsten Lauf dran', unentschieden: true }, []])
-  gleich('Zeiten: Job 19 min, Tor höchstens 390 s, darin beide Gegenproben, 120 s Pakete und zwei Stände je 30 s', [JOB_MS, HOECHSTENS_MS, HOECHSTENS_MS >= TESTS_FRIST_MS + 2 * GEGENPROBE_MS + 180_000], [1_140_000, 390_000, true])
+  gleich('Zeiten: Job 19 min, Tor höchstens 510 s, darin beide Gegenproben, 120 s Pakete und zwei Stände je 30 s', [JOB_MS, HOECHSTENS_MS, HOECHSTENS_MS >= TESTS_FRIST_MS + 2 * GEGENPROBE_MS + 180_000], [1_140_000, 510_000, true])
 }
 const KOPF = 'a'.repeat(40)
 const BASIS = 'e'.repeat(40)

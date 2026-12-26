@@ -30444,6 +30444,7 @@
   dub: true
   kanalMessung: ja
   checkedAt: '2026-10-13'
+  zweiteQuelle: "Anime2You 994767 (26.03.2026): „Die zweite Staffel von »Encouragement of Climb« steht ab dem 2. April 2026 mit deutscher und japanischer Synchronisation bei aniverse zur Verfügung.“ — https://www.anime2you.de/news/994767/"
   note: "Tonspuren: Deutsch, 日本語 — Amazon-Seite B0GKC63VC9: alle 24 Folgen geprüft, Abos: FVOD, aniversede, zugang=abo, gti=amzn1.dv.gti.d99be817-e175-4d61-9918-27c5392ea4fd — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
 - anilistId: 98866
   title: "Encouragement of Climb Season 3"
@@ -30452,6 +30453,7 @@
   dub: true
   kanalMessung: ja
   checkedAt: '2026-10-13'
+  zweiteQuelle: "Anime2You 1005551 (29.04.2026): „Die dritte Staffel von »Encouragement of Climb« wird ab dem 21. Mai 2026 auf Deutsch sowie in der Originalvertonung bei aniverse angeboten.“ — https://www.anime2you.de/news/1005551/"
   note: "Tonspuren: Deutsch, 日本語 — Amazon-Seite B0GNH738G2: alle 13 Folgen geprüft, Abos: FVOD, aniversede, zugang=abo, gti=amzn1.dv.gti.0bdd7b99-c096-4af0-acef-2423e132f685 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
 - anilistId: 14355
   title: "Encouragement of Climb"
@@ -44539,3 +44541,19 @@
   nurArtikel: true
   checkedAt: '2026-12-26'
   note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1088700/13-anime-filme-auf-joyn/ (2026-12-25): „»Digimon Adventure tri. Chapter 2 – Determination« Laufzeit: 88 Minuten Sprache: Deutsch Stream: Joyn“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
+# --- N108 (26.12.2026): gelesene Artikel und Anbieterkatalog; Anbieterseiten nicht abgerufen ---
+- anilistId: 127090
+  title: "Harem in the Labyrinth of Another World"
+  platform: crunchyroll
+  url: https://www.crunchyroll.com/de/series/GG5H5X002/harem-in-the-labyrinth-of-another-world
+  dub: false
+  checkedAt: '2026-12-26'
+  note: "Crunchyrolls deutscher Katalog (data/cr-katalog-de.json, geholt 09.09.2026) führt die Serie GG5H5X002 nur mit Ton ja-JP, Deutsch nur als Untertitel; Anime2You 856241 (12.12.2024): „Alle Episoden stehen bereits mit deutschen Untertiteln bei Crunchyroll zur Verfügung.“ Die deutsche Synchro ist die Disc von AniMoon."
+  zweiteQuelle: "Anime2You 856241 (12.12.2024): „Alle Episoden stehen bereits mit deutschen Untertiteln bei Crunchyroll zur Verfügung.“ — https://www.anime2you.de/news/856241/"
+- anilistId: 5000004
+  title: "Das letzte Einhorn"
+  platform: rtlplus
+  dub: true
+  nurArtikel: true
+  checkedAt: '2026-12-26'
+  note: "Anime2You 1088208 (anime2you.de/news/1088208/streaming-guide-52-2026/): „24. Dezember: »Das letzte Einhorn« Laufzeit: 93 Minuten Sprache: Deutsch Stream: RTL+“; Anime2You 1089414 (25.12.2026) meldet den Film dort als abrufbar. RTL+ nicht abgerufen. Ohne Adresse: der Weg kommt aus dem Termin; mit Adresse fielen Amazon- und Videobuster-Weg weg."

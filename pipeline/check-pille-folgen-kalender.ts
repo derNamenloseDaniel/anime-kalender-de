@@ -250,6 +250,20 @@ const kopf = renderToStaticMarkup(createElement(KastenKopfblock, kopfEingabe as 
 const anbieterImKopf = Object.values(PLATFORMS).map((p) => p.name).filter((n) => kopf.replace(/<[^>]+>/g, ' ').includes(n))
 pruefe('Kopf des Kastens nennt keinen Anbieternamen', anbieterImKopf.length === 0, anbieterImKopf)
 
+console.log('\nTokyo Revengers (Disney+): Deutsch endet am 25.12., Japan laut AniList am 26.12.')
+const revengers = { slug: 'tr', titleId: 178083, name: 'Tokyo Revengers', platform: 'disneyplus', releaseType: 'weekly', schedule: { firstEpisodeDate: '2026-10-02', time: '19:00', episodeCount: 13 }, sources: [] } as unknown as Release
+const revengersWeg = { platform: 'disneyplus', url: 'https://www.disneyplus.com/browse/entity-d45b72d4', dub: true } as StreamLink
+const revengersTitel = { id: 178083, slug: 'tr', format: 'TV', episodes: 13, jpYear: 2026, jpEnd: '2026-12-26', streams: [revengersWeg], watchLinks: [] } as unknown as Title
+const revengersPille = (today: string, release = revengers, weg = revengersWeg): string =>
+  folgenAuskunft({ releases: [release], title: revengersTitel, t, releaseJePlattform: new Map([['disneyplus', release]]), today })(weg)
+pruefe('am letzten deutschen Tag zählt der Wochenplan', revengersPille('2026-12-25') === 'Fg. 1–12', revengersPille('2026-12-25'))
+pruefe('Tag danach, Japan noch offen: alle 13 Folgen', revengersPille('2026-12-26') === 'Fg. 1–13', revengersPille('2026-12-26'))
+pruefe('Japan zu Ende: Folgenzahl des Titels', revengersPille('2026-12-28') === '13 Fg.', revengersPille('2026-12-28'))
+pruefe('Termin „Synchro offen“ belegt kein Deutsch: keine Zahl', revengersPille('2026-12-26', { ...revengers, sprache: 'offen' } as unknown as Release) === '')
+pruefe('Weg ohne Sprachurteil: keine Zahl', revengersPille('2026-12-26', revengers, { ...revengersWeg, dub: undefined } as StreamLink) === '')
+pruefe('Plan noch vor dem Start: keine Zahl', revengersPille('2026-10-01') === '', revengersPille('2026-10-01'))
+pruefe('kein Wochenplan (alles auf einmal), Japan offen: keine Zahl', revengersPille('2026-12-26', { ...revengers, releaseType: 'batch' } as unknown as Release) === '')
+
 if (verletzt) {
   console.error(`\n✖ ${verletzt} Verletzung(en)`)
   process.exit(1)

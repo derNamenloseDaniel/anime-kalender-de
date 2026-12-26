@@ -43,8 +43,8 @@ const jung = gesucht('2027-01-10')
 gleich('Start: heute und seit der Suche fällig; am Suchtag, davor und morgen nicht', [[HEUTE], ['2027-01-11'], ['2027-01-10'], ['2027-01-09'], ['2027-01-21']].map((s) => wann(jung, s) ?? '-'), ['Start am 2027-01-20', 'Start am 2027-01-11', '-', '-', '-'])
 gleich('Meldung: heute und seit der Suche fällig; am Suchtag, davor und morgen nicht', [[HEUTE], ['2027-01-11'], ['2027-01-10'], ['2027-01-09'], ['2027-01-21']].map((s) => wann(jung, [], s) ?? '-'), ['Meldung vom 2027-01-20', 'Meldung vom 2027-01-11', '-', '-', '-'])
 gleich('mehrere: die jüngste zählt, die Meldung geht dem Start vor', [wann(jung, ['2027-01-12', '2027-01-15', '2027-01-13', '2027-02-01']), wann(jung, ['2027-01-15'], ['2027-01-12', '2027-01-11'])], ['Start am 2027-01-15', 'Meldung vom 2027-01-12'])
-gleich('Suchdatum morgen: fällig statt für immer still', wann(gesucht('2027-01-21')), 'Suchdatum 2027-01-21 liegt in der Zukunft')
-gleich('ruhend = nicht fällig, auch bei Cartoons', [...ruhendeOffene({ 900001: gesucht('2026-12-01'), 900002: jung, '-900004': jung, '-900005': jung }, HEUTE, [start(-900005, HEUTE)], [])], [900002, -900004])
+gleich('Suchdatum morgen: fällig statt für immer still; heute gesucht ruht', [wann(gesucht('2027-01-21')), wann(gesucht(HEUTE)) ?? '-'], ['Suchdatum 2027-01-21 liegt in der Zukunft', '-'])
+gleich('ruhend = nicht fällig, auch bei Cartoons', [...ruhendeOffene({ 900001: gesucht('2026-12-01'), 900002: jung, '-900004': jung, '-900005': jung, '-900006': jung }, HEUTE, [start(-900005, HEUTE)], [{ titelId: -900006, am: HEUTE }])], [900002, -900004])
 
 /* Eigener Satz: der Satz zur Reihe zählt nicht. */
 gleich('hatEigenenSatz', [{ satz: 'S' }, { satz: 'S', satzReihe: true }, { satz: '' }, {}, undefined].map(hatEigenenSatz), [true, false, false, false, false])

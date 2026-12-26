@@ -264,21 +264,22 @@ try {
     const gross = (x) => x + 100000 // Kennungen mit fünf Stellen wie in der echten Datei
     writeFileSync(join(lbWurzel, 'public/data/titles.json'), JSON.stringify(lbTitel.map((t) => ({ ...t, id: gross(t.id) }))))
     writeFileSync(join(lbWurzel, 'public/data/events.json'), JSON.stringify(lbEvents.map((e) => ({ ...e, titleId: gross(e.titleId) }))))
-    /* Drei Cartoons ohne Satz: -12 ruht, -13 hat seit der Suche eine Meldung, -14 einen Start; die beiden stehen mit Namen da. */
+    /* Vier Cartoons ohne Satz: -12 ruht, -13 hat seit der Suche eine Meldung, -14 einen Start, bei -15 ist die Suche über 30 Tage her; die drei stehen mit Namen da. */
     const gesucht = (gesuchtAm) => ({ titel: 'x', gesuchtAm, gesucht: ['TMDB'], grund: 'x' })
-    writeFileSync(join(lbWurzel, 'public/data/cartoons.json'), JSON.stringify([-12, -13, -14].map((id) => ({ id, titleDe: `Cartoon ${-id}` }))))
+    writeFileSync(join(lbWurzel, 'public/data/cartoons.json'), JSON.stringify([-12, -13, -14, -15].map((id) => ({ id, titleDe: `Cartoon ${-id}` }))))
     writeFileSync(join(lbWurzel, 'public/data/news.json'), JSON.stringify([{ titelId: -13, am: '2026-11-10' }]))
     writeFileSync(join(lbWurzel, 'public/data/releases.json'), JSON.stringify([{ titleId: -14, schedule: { firstEpisodeDate: '2026-11-11' } }]))
-    writeFileSync(join(lbWurzel, 'data/handlung-offen.json'), JSON.stringify({ 100006: gesucht('2026-11-01'), [-12]: gesucht('2026-11-01'), [-13]: gesucht('2026-11-01'), [-14]: gesucht('2026-11-01') }))
-    writeFileSync(join(lbWurzel, 'data/maengel.json'), JSON.stringify({ stand: HEUTE, zeilen: [...lbRegister.zeilen.map((z) => ({ ...z, t: gross(z.t) })), ...[-12, -13, -14].map((t) => zeile(t, 'handlung-satz', 2, 'hand:handlung-satz'))] }))
+    writeFileSync(join(lbWurzel, 'data/handlung-offen.json'), JSON.stringify({ 100006: gesucht('2026-11-01'), [-12]: gesucht('2026-11-01'), [-13]: gesucht('2026-11-01'), [-14]: gesucht('2026-11-01'), [-15]: gesucht('2026-10-01') }))
+    writeFileSync(join(lbWurzel, 'data/maengel.json'), JSON.stringify({ stand: HEUTE, zeilen: [...lbRegister.zeilen.map((z) => ({ ...z, t: gross(z.t) })), ...[-12, -13, -14, -15].map((t) => zeile(t, 'handlung-satz', 2, 'hand:handlung-satz'))] }))
     const lbLauf = lauf({ AK_ROOT: lbWurzel }, '--top', '10', '--loesbar')
     assert.equal(lbLauf.status, 0, lbLauf.stderr)
-    assert.equal(lbLauf.stdout.split('\n').filter((z) => /^ *-?\d+ {2}W/.test(z)).length, 5, '--loesbar: fünf Titel (Titel 6 und Cartoon -12 ruhen)')
+    assert.equal(lbLauf.stdout.split('\n').filter((z) => /^ *-?\d+ {2}W/.test(z)).length, 6, '--loesbar: sechs Titel (Titel 6 und Cartoon -12 ruhen)')
     assert.match(lbLauf.stdout, /^ +-13 {2}W2 .*Cartoon 13 — handlung-satz$/m, 'Cartoon mit Namen, wieder fällig durch eine Meldung')
     assert.match(lbLauf.stdout, /^ +-14 {2}W2 .*Cartoon 14 — handlung-satz$/m, 'wieder fällig durch den Start')
+    assert.match(lbLauf.stdout, /^ +-15 {2}W2 .*Cartoon 15 — handlung-satz$/m, 'wieder fällig nach 30 Tagen am Stand des Registers')
     assert.match(lbLauf.stdout, /^verdeckt durch Auslassliste \(data\/handlung-offen\.json\): 2 Zeilen an 2 Titeln$/m, 'Zählzeile am Ende')
     assert.match(lbLauf.stdout, /^ +Weg handlung-satz: Satz in data\/curated\/ein-satz-handlung\//m, 'Weg unter der Zeile')
-    assert.equal(lauf({ AK_ROOT: lbWurzel }, '--top', '20').stdout.split('\n').filter((z) => /^ *-?\d+ {2}W/.test(z)).length, 13, 'ohne --loesbar alle dreizehn offenen Titel')
+    assert.equal(lauf({ AK_ROOT: lbWurzel }, '--top', '20').stdout.split('\n').filter((z) => /^ *-?\d+ {2}W/.test(z)).length, 14, 'ohne --loesbar alle vierzehn offenen Titel')
   } finally {
     rmSync(lbWurzel, { recursive: true, force: true })
   }

@@ -66,7 +66,7 @@ const mitReleases = (...r: Release[]) => kontext({ releases: new Map([[1, r]]) }
 const ohneFolgen = kontext({ folgen: () => undefined })
 
 pruefe('vollständiger Titel: keine Regel schlägt an', arten(gut(1)).length === 0, arten(gut(1)))
-pruefe('Tabelle: jede Art einmal, jede mit Wirkung 1–3 und wer', new Set(REGELN.map((r) => r.art)).size === REGELN.length && REGELN.every((r) => r.wirkung >= 1 && r.wirkung <= 3 && r.wer), REGELN.map((r) => r.art))
+pruefe('Tabelle: jede Art einmal, jede mit Gruppe, Wirkung 1–3 und wer', new Set(REGELN.map((r) => r.art)).size === REGELN.length && REGELN.every((r) => r.wirkung >= 1 && r.wirkung <= 3 && r.wer && ['fehlend', 'schwach', 'falsch'].includes(r.gruppe)), REGELN.map((r) => r.art))
 
 pruefe('cover: Treffer', arten(gut(1, { coverImage: undefined })).join() === 'cover')
 pruefe('cover: auf der Handliste cover-ohne-bekannt ist Ausnahme', arten(gut(1, { coverImage: undefined }), kontext({ coverBekannt: { 1: 'TMDB führt ihn nicht' } })).join() === 'cover:ohne-bekanntes-cover')
@@ -113,7 +113,7 @@ pruefe('banner: Titel ohne TMDB-Serie, Teil mit Banner in der Reihe: offen', art
 pruefe('bild-fremdsprachig: AniList-Banner und -Cover, Titel ohne TMDB-Serie und ohne Plakat: Ausnahme', arten(gut(1, { coverImage: ANILIST, bannerImage: ANILIST }), kontext({ plakat: () => null, banner: ohneSerie })).join() === 'bild-fremdsprachig:keine-lesbare-fassung')
 pruefe('titel-de: Treffer mit Weg', arten(gut(1, { titleDe: undefined })).join() === 'titel-de')
 pruefe('titel-de: ohne Weg und Erstausgabe zu Recht leer', arten(gut(1, { titleDe: undefined, streams: [], watchLinks: [], deErstausgabe: undefined })).join() === 'titel-de:ohne-deutsche-fassung,kein-weg')
-const mitSynopse = (s: Record<string, unknown> | undefined) => arten(gut(1), kontext({ synopse: () => s as never })).join()
+const mitSynopse = (s: Record<string, unknown> | undefined) => arten(gut(1), kontext({ synopse: (id) => (id === 1 ? s : undefined) as never })).join()
 pruefe('handlung-satz: ohne Eintrag, nur mit Langtext oder mit leerem Satz ein Mangel, und nur dieser eine', [undefined, { de: 'Langer Text' }, { de: 'Langer Text', en: 'only' }, { satz: '' }].every((s) => mitSynopse(s) === 'handlung-satz'))
 pruefe('handlung-satz: ein Satz zur Reihe zählt nicht, der eigene schon', mitSynopse({ satz: 'Satz', satzReihe: true }) === 'handlung-satz' && mitSynopse({ satz: 'Satz' }) === '')
 pruefe('nur handlung-satz gilt auch für Cartoons', REGELN.filter((r) => r.cartoons).map((r) => r.art).join() === 'handlung-satz')

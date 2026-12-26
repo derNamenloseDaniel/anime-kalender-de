@@ -1,24 +1,6 @@
 {
-  "stand": "2026-12-25",
+  "stand": "2026-12-26",
   "eintraege": [
-    {
-      "titel": "Berserk",
-      "artikel": "https://www.anime2you.de/news/1088208/streaming-guide-52-2026/",
-      "tag": "2026-12-24",
-      "anbieter": [
-        "primevideo"
-      ],
-      "quelle": "Sammelartikel"
-    },
-    {
-      "titel": "Das letzte Einhorn",
-      "artikel": "https://www.anime2you.de/news/1088208/streaming-guide-52-2026/",
-      "tag": "2026-12-24",
-      "anbieter": [
-        "rtlplus"
-      ],
-      "quelle": "Sammelartikel"
-    },
     {
       "titel": "Danganronpa 3 – Future & Despair",
       "artikel": "https://www.anime2you.de/news/1035676/aniverse-august-2026-neuzugaenge/",
@@ -27,15 +9,6 @@
         "primevideo"
       ],
       "quelle": "Sammelartikel"
-    },
-    {
-      "titel": "Zwei Prime-Video-Channels bieten zehn Anime-Klassiker auf Deutsch an",
-      "artikel": "https://www.anime2you.de/news/1088709/zehn-anime-klassiker-prime-video-channels/",
-      "tag": "2027-01-04",
-      "anbieter": [
-        "primevideo"
-      ],
-      "quelle": "Einzelartikel"
     },
     {
       "titel": "Die Tagebücher der Apothekerin: Der Schatz einer verstorbenen Dame",

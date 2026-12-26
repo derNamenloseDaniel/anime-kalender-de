@@ -6,6 +6,7 @@ import type { Title } from '../../shared/types.ts'
 import type { AniListMedia } from '../lib/anilist.ts'
 import type { AnisearchEintrag } from './01-quellen.ts'
 import { baueTitel } from './02-titel.ts'
+import { zuletztGebaut } from './gemeldet-aus-katalog.ts'
 import { ANISEARCH_ID_BASIS } from './anisearch-titel.ts'
 import { FELDER, type FeldName, type Spalte, type Urteil, anilistSpalte, anisearchSpalte, urteil } from './anisearch-spalte.ts'
 
@@ -111,7 +112,7 @@ let messfehler = 0
 
 /** Bau-Phase `baueTitel` samt anschließender Messung. Die Messung darf den Bau nie stoppen: ein Fehler wird gezählt und gewarnt, der Bau läuft weiter. */
 export function baueTitelGemessen(q: Parameters<typeof baueTitel>[0] & Pick<Quellen, 'anisearch'>) {
-  const gebaut = baueTitel(q)
+  const gebaut = baueTitel({ zuletzt: zuletztGebaut, ...q })
   try {
     schreibeAnisearchAbweichungen({ titles: gebaut.titles, byMal: q.byMal, byAniId: q.byAniId, anisearch: q.anisearch })
   } catch (e) {

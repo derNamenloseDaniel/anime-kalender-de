@@ -28,7 +28,7 @@ const gesucht = (gesuchtAm: string, titel = 'T') => ({ titel, gesuchtAm, gesucht
 const gut = gesucht('2027-01-10')
 gleich('Form: vollständige Einträge (Anime und Cartoon) sind in Ordnung', offenFehler({ 900001: gut, '-900002': gut }), [])
 const falsch = (e: unknown, kennung = '900001') => offenFehler({ 900003: gut, [kennung]: e })
-for (const [feld, werte] of Object.entries({ titel: ['', ' ', 5], gesuchtAm: ['', '26.12.2026', '2026-13-01', 5], gesucht: [[], ['TMDB', ''], 'TMDB'], grund: ['', undefined] })) {
+for (const [feld, werte] of Object.entries({ titel: ['', ' ', 5], gesuchtAm: ['', '26.12.2026', '2026-13-01', '12/26/2026', 5], gesucht: [[], ['TMDB', ''], 'TMDB'], grund: ['', undefined] })) {
   for (const wert of werte) pruefe(`Form: ${feld} ${JSON.stringify(wert)} ist genau ein Fehler`, falsch({ ...gut, [feld]: wert }).length === 1 && falsch({ ...gut, [feld]: wert })[0]!.startsWith(`900001: ${feld} `), falsch({ ...gut, [feld]: wert }))
 }
 gleich('Form: Kennung 0 oder Text ist ein Fehler', [falsch(gut, '0'), falsch(gut, 'abc'), falsch(gut, '-0')].map((f) => f.length), [1, 1, 1])

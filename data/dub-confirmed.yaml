@@ -44526,3 +44526,13 @@
   dub: true
   checkedAt: '2026-12-26'
   note: "Tonspuren: Deutsch, English — Amazon-Seite 0HSDJ3AQ2IYCKNMUY0NFSQ1K9V: alle 4 Folgen geprüft, Abos: Prime, zugang=abo_und_kauf, gti=amzn1.dv.gti.ae7a8390-18ab-4b82-baff-30937cee1dd6"
+
+# --- Anime2You-Automatik, 2026-12-26: Synchro-Aussage im Artikel, Titel und Weg eindeutig ---
+
+- anilistId: 21500
+  title: "Digimon Adventure tri. - Chapter 2: Determination"
+  platform: joyn
+  dub: true
+  nurArtikel: true
+  checkedAt: '2026-12-26'
+  note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1088700/13-anime-filme-auf-joyn/ (2026-12-25): „»Digimon Adventure tri. Chapter 2 – Determination« Laufzeit: 88 Minuten Sprache: Deutsch Stream: Joyn“ Aussage des Artikels; Seite des Anbieters nicht geprüft."

@@ -160,7 +160,7 @@
     "aenderungen": [
       {
         "datei": "web/src/components/detail/weg-termine.ts",
-        "suche": " && merkbareTermine(r, today).length > 0)\n",
+        "suche": " && (nurGemeldet || merkbareTermine(r, today).length > 0))\n",
         "ersetze": ")\n"
       }
     ],

@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs'
 import type { Release, Title } from '../shared/types.ts'
 import { fskQuelleFehler } from './bau/11-2-1-fsk-justwatch.ts'
-import { fskAusTerminen, uebernehmeFskAusTermin } from './bau/11-2-1-fsk-termin.ts'
+import { adnAlterJeSerie, fskAusAdnSerie, fskAusTerminen, uebernehmeFskAusTermin } from './bau/11-2-1-fsk-termin.ts'
 import { schliesseWegeAb } from './bau/11-wege-abschluss.ts'
 import { suchadressenInTemp } from './lib/suchadressen-temp.ts'
 
@@ -65,4 +65,31 @@ pruefe('Termin-FSK: im Abschluss bleibt der Titel mit widersprüchlichen Termine
 const reihe = new Map([{ ...t(900070, 16), franchiseId: 1 }, { ...t(900071), franchiseId: 1 }].map((x) => [x.id, { ...x, streams: [] } as unknown as Title]))
 abschluss(reihe, [r(900071, 12)])
 pruefe('Termin-FSK: der Termin geht der Reihe vor', reihe.get(900071)!.fsk === 12 && reihe.get(900071)!.fskQuelle === 'termin')
+
+// ADN-Serienseite: Altersangabe der Serie (86: EIGHTY-SIX, ADN 16+, kein Termin im Bestand)
+const adn = (url: string, platform = 'adn') => ({ platform, url })
+const serie = (id: number, format: string, ...streams: { platform: string; url: string }[]): Title => ({ id, format, streams }) as unknown as Title
+const seite = 'https://animationdigitalnetwork.com/de/video/'
+const alter = new Map([[1423, '16+'], [1500, '12+'], [1600, '10+']])
+pruefe('ADN-Serie: Serienseite mit Slug und Staffelangabe gibt die Altersangabe', fskAusAdnSerie(serie(1, 'TV', adn(`${seite}1423-eighty-six?s=1`)), alter) === 16)
+pruefe('ADN-Serie: Serienseite ohne Slug (ONA)', fskAusAdnSerie(serie(1, 'ONA', adn(`${seite}1500?s=1`)), alter) === 12)
+pruefe('ADN-Serie: Serienseite mit Schrägstrich und ohne Anhang', fskAusAdnSerie(serie(1, 'TV', adn(`${seite}1423-eighty-six/`)), alter) === 16 && fskAusAdnSerie(serie(1, 'TV', adn(`${seite}1500`)), alter) === 12)
+pruefe('ADN-Serie: ein Folgen-Link erbt nichts', fskAusAdnSerie(serie(1, 'TV', adn(`${seite}1423-eighty-six/29929-folge-1`)), alter) === undefined && fskAusAdnSerie(serie(1, 'TV', adn(`${seite}1500/12-folge-2`)), alter) === undefined)
+pruefe('ADN-Serie: OVA und Special erben nichts', ['OVA', 'SPECIAL', 'MOVIE'].every((f) => fskAusAdnSerie(serie(1, f, adn(`${seite}1423`)), alter) === undefined))
+pruefe('ADN-Serie: Adresse eines anderen Anbieters zählt nicht', fskAusAdnSerie(serie(1, 'TV', adn(`${seite}1423`, 'netflix')), alter) === undefined)
+pruefe('ADN-Serie: 10+ ist keine Stufe, unbekannte Serie auch nicht', fskAusAdnSerie(serie(1, 'TV', adn(`${seite}1600`)), alter) === undefined && fskAusAdnSerie(serie(1, 'TV', adn(`${seite}9999`)), alter) === undefined)
+pruefe('ADN-Serie: zwei Serienseiten mit verschiedener Angabe ergeben nichts, mit gleicher den Wert', fskAusAdnSerie(serie(1, 'TV', adn(`${seite}1423`), adn(`${seite}1500`)), alter) === undefined && fskAusAdnSerie(serie(1, 'TV', adn(`${seite}1423`), adn(`${seite}1423?s=2`)), alter) === 16)
+pruefe('ADN-Serie: ohne Wege nichts', fskAusAdnSerie({ id: 1, format: 'TV' } as Title, alter) === undefined)
+
+// Verdrahtung am echten Katalog: eine Serie mit 16+ aus data/adn-catalog.json oder data/adn.json
+const echt = [...adnAlterJeSerie()].find(([, a]) => a === '16+')![0]
+const offen = (id: number) => ({ ...serie(id, 'TV', adn(`${seite}${echt}`)) })
+const karteSerie = new Map([offen(900080), offen(900081), offen(900082)].map((x) => [x.id, x]))
+uebernehmeFskAusTermin(karteSerie, [r(900081, 12, 'a'), r(900081, 16, 'b'), r(900082, 12)])
+pruefe('ADN-Serie: offener Titel bekommt den Wert, gekennzeichnet', karteSerie.get(900080)!.fsk === 16 && karteSerie.get(900080)!.fskQuelle === 'termin')
+pruefe('ADN-Serie: widersprüchliche Termine lassen den Titel offen', karteSerie.get(900081)!.fsk === undefined)
+pruefe('ADN-Serie: der Termin geht der Serienseite vor', karteSerie.get(900082)!.fsk === 12)
+const karteAbschluss = new Map([offen(900090)].map((x) => [x.id, x]))
+abschluss(karteAbschluss, [])
+pruefe('ADN-Serie: schliesseWegeAb setzt den Wert', karteAbschluss.get(900090)!.fsk === 16)
 if (verletzt) process.exit(1)

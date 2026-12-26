@@ -3,6 +3,11 @@
  * (`pruefliste-angenommen.mjs`). Je Grenze ein Fall mit und ohne Fund.
  */
 import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join, resolve } from 'node:path'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 import type { Release, Title } from '../shared/types.ts'
 import { tonNurAngenommen } from './daten-detektiv/regeln-seite-ungemessen.ts'
 import type { SeitenBestand as Bestand } from './daten-detektiv/seite-hilfen.ts'
@@ -136,6 +141,30 @@ assert.deepEqual(angenommenAbschnitt([]), [])
   assert.deepEqual(rest.liste.B0PROBE003!.eintraege, [{ id: 3, name: 'Titel 3', folgen: null, offen: true }])
   /* Kreislauf: Die Meldung zur Seite (Kanal: nur `kanalMessung`) nimmt den Eintrag herunter. */
   assert.equal(mitAngenommenen({}, zwei.slice(2, 3), [beleg(3, { url: seite(3), kanalMessung: 'nein' })], {}).dazu, 0)
+}
+
+// ---- Joyn hat keine Erweiterung: `report-dub-checks` schreibt den Abschnitt in seine Liste, sonst keine ----
+for (const offen of [false, true]) {
+  const wurzel = mkdtempSync(join(tmpdir(), 'joyn-liste-'))
+  try {
+    mkdirSync(join(wurzel, 'public', 'data'), { recursive: true })
+    mkdirSync(join(wurzel, 'data', 'curated'), { recursive: true })
+    /* Ein Weg ohne Angabe: dann schreibt die Zeilenschleife die Joyn-Datei, sonst die Leerfassung. */
+    const ohne = offen ? [titel(3, [{ platform: 'joyn', url: 'https://www.joyn.de/serien/p3' }], { jpEnd: '2020-01-01' })] : []
+    writeFileSync(join(wurzel, 'public', 'data', 'titles.json'), JSON.stringify([titel(1, [joyn(1)]), ...ohne]))
+    writeFileSync(join(wurzel, 'public', 'data', 'cartoons.json'), JSON.stringify([titel(-2, [joyn(2)])]))
+    const skript = fileURLToPath(new URL('../pipeline/report-dub-checks.ts', import.meta.url))
+    const tsx = pathToFileURL(resolve(import.meta.dirname, '..', 'node_modules', 'tsx', 'dist', 'loader.mjs')).href
+    execFileSync(process.execPath, ['--import', tsx, skript], { env: { ...process.env, AK_ROOT: wurzel }, stdio: 'pipe', timeout: 60_000, windowsHide: true })
+    const liste = (name: string) => join(wurzel, 'daniel-zum-abarbeiten', 'listen', name)
+    const text = readFileSync(liste('07-joyn.md'), 'utf8')
+    assert.match(text, /## Nur angenommen, Seite nie gelesen \(2\)/)
+    assert.match(text, /\| Titel -2 \| -2 \|/)
+    assert.match(text, offen ? /\*\*1 offene Verweise\*\*/ : /keine Verweise ohne Angabe/)
+    assert.ok(!existsSync(liste('07-netflix.md')), 'nur Joyn bekommt eine Liste ohne Verweise ohne Angabe')
+  } finally {
+    rmSync(wurzel, { recursive: true, force: true })
+  }
 }
 
 console.log('ok ton-nie-gemessen')

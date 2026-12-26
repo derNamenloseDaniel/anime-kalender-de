@@ -12,7 +12,9 @@ import { wiedervorlagePruefung } from './wiedervorlage-luecken.mjs'
 
 const seite = (n) => `https://www.amazon.de/dp/B0PROBE00${n}`
 const titel = (id, streams = []) => ({ id, titleDe: `Titel ${id}`, format: 'MOVIE', episodes: 1, jpYear: 2015, jpSeason: 'SPRING', streams })
-const TITEL = [titel(20763), titel(2, [{ platform: 'primevideo', url: seite(2) }]), titel(3), titel(4), titel(5, [{ platform: 'netflix', url: 'https://www.netflix.com/title/81000005' }])]
+/* Titel 6: nur angenommenes Deutsch, nie gelesen. Er kommt hinten auf die Liste; Titel 7 hat dieselbe Lage mit Handbeleg und bleibt weg. */
+const geerbt = (n) => ({ platform: 'primevideo', url: seite(n), kanal: 'Crunchyroll', dub: true, dubAbgeleitet: 'kanal-erbt' })
+const TITEL = [titel(6, [geerbt(6)]), titel(7, [geerbt(7)]), titel(20763), titel(2, [{ platform: 'primevideo', url: seite(2) }]), titel(3), titel(4), titel(5, [{ platform: 'netflix', url: 'https://www.netflix.com/title/81000005' }])]
 /* Titel 4 ist aus anderem Grund verdächtig (ungemessene Folgen, mit Adresse): Seine Zeile bleibt die der fälligen Termine. */
 const RELEASES = [{ slug: 'r4', titleId: 4, platform: 'primevideo', platformUrl: seite(4), releaseType: 'weekly', schedule: { firstEpisodeDate: addDays(todayIso(), -35), episodeCount: 11 } }] // uhr-echt: der Erzeuger liest selbst den heutigen Tag
 const eintrag = (id, extra) => `- { anilistId: ${id}, platform: primevideo, seit: '2026-12-24', grund: Probe${extra} }\n`
@@ -31,7 +33,7 @@ try {
   schreibe('data/kanal-widerspruch.json', { faelle: [] })
   for (const d of ['link-check', 'anisearch', 'justwatch-audio']) schreibe(`data/${d}.json`, {})
   schreibe('data/pruefliste-regeln.json', { erweitert: true })
-  schreibe('data/dub-confirmed.yaml', '[]\n')
+  schreibe('data/dub-confirmed.yaml', `- anilistId: 7\n  platform: primevideo\n  url: ${seite(7)}\n  kanalMessung: nein\n  checkedAt: '2026-12-24'\n`)
   schreibe('data/erneut-melden.yaml', eintrag(20763, `, url: '${seite(1)}'`) + eintrag(2, `, url: '${seite(9)}'`) + eintrag(3, '') + eintrag(5, `, url: '${seite(5)}'`))
   schreibe('extension/leer', '')
 
@@ -39,7 +41,9 @@ try {
   assert.equal(lauf.status, 0, lauf.stderr)
   const text = readFileSync(join(wurzel, 'extension/offene-amazon.js'), 'utf8')
   const liste = JSON.parse(text.replace(/^[^{]*=\s*/, ''))
-  assert.deepEqual(Object.keys(liste).sort(), ['B0PROBE001', 'B0PROBE002', 'B0PROBE004', 'B0PROBE005'], text.slice(0, 600))
+  assert.deepEqual(Object.keys(liste).sort(), ['B0PROBE001', 'B0PROBE002', 'B0PROBE004', 'B0PROBE005', 'B0PROBE006'], text.slice(0, 600))
+  assert.equal(Object.keys(liste).at(-1), 'B0PROBE006')
+  assert.match(liste.B0PROBE006.erneut, /nur angenommen/)
   assert.equal(liste.B0PROBE004.titel, undefined, 'ungemessene Folgen: die Zeile kommt wie bisher nur von den fälligen Terminen')
   assert.equal(liste.B0PROBE001.url, seite(1))
   assert.deepEqual(liste.B0PROBE001.eintraege.map((e) => [e.id, e.offen]), [[20763, true]])

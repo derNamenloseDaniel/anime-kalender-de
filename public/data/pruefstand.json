@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-12-26T04:48:30.478Z",
+ "erzeugtAm": "2026-12-26T05:29:21.247Z",
  "anbieter": [
   {
    "name": "Amazon",
@@ -604,6 +604,7 @@
     "B0CJLB4CMP": 25,
     "B0CJYLSY3D": 13,
     "B0H45KB3MK": 23,
+    "B0H2NR6TYH": 23,
     "B0CKL9J95C": 24,
     "B0G75LX98H": 13,
     "0GEKDMWNS2NDILGKJP0T7BHI3E": 12,
@@ -625,6 +626,7 @@
     "B0H8NJSHG8": 12,
     "B0DMGBPB65": 12,
     "B0DQTBWY5K": 13,
+    "B0DCNKVZ43": 25,
     "0LT5I796GDNEXFC0NA9A653MJR": 24,
     "B0FZLQTT9W": 13,
     "B0GZD5N2GP": 10,
@@ -653,8 +655,8 @@
    "name": "Netflix",
    "plattform": "netflix",
    "gemeldet": 796,
-   "gesamt": 958,
-   "offen": 162,
+   "gesamt": 959,
+   "offen": 163,
    "ohneSeite": 19,
    "ziel": "https://www.netflix.com/title/81608820",
    "ziele": [
@@ -735,6 +737,10 @@
       3,
       4
      ]
+    },
+    {
+     "url": "https://www.netflix.com/title/81789438",
+     "titel": "Twittering Birds Never Fly: The Clouds Gather"
     },
     {
      "url": "https://www.netflix.com/title/80186475",
@@ -1063,11 +1069,6 @@
      "hinweis": "Staffeln unklar: TMDB zählt 129 Folgen insgesamt, der Anbieter kann sie anders schneiden"
     },
     {
-     "url": "https://www.netflix.com/title/70171947",
-     "titel": "Mission Scooby-Doo",
-     "hinweis": "Staffeln unklar: TMDB zählt 52 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
      "url": "https://www.netflix.com/title/70230414",
      "titel": "Angelo!",
      "hinweis": "Staffeln unklar: TMDB zählt 338 Folgen insgesamt, der Anbieter kann sie anders schneiden"
@@ -1111,6 +1112,13 @@
      "url": "https://www.netflix.com/title/70177040",
      "titel": "Danger Mouse · …177040",
      "hinweis": "Staffeln unklar: TMDB zählt 89 Folgen insgesamt, der Anbieter kann sie anders schneiden"
+    },
+    {
+     "url": "https://www.netflix.com/title/70171947",
+     "titel": "Mission Scooby-Doo",
+     "staffeln": [
+      2
+     ]
     },
     {
      "url": "https://www.netflix.com/title/70234440",

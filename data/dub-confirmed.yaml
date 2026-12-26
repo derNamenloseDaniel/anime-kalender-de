@@ -44539,3 +44539,41 @@
   nurArtikel: true
   checkedAt: '2026-12-26'
   note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1088700/13-anime-filme-auf-joyn/ (2026-12-25): „»Digimon Adventure tri. Chapter 2 – Determination« Laufzeit: 88 Minuten Sprache: Deutsch Stream: Joyn“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
+
+- anilistId: 12979
+  title: "Naruto Spin off! Rock Lee & seine Ninja-Kumpels"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B07NLB57CX
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-10-13'
+  note: "Tonspuren: Deutsch — Amazon-Seite B07NLB57CX: alle 26 Folgen geprüft, Abos: aniversede, zugang=abo_und_kauf, gti=amzn1.dv.gti.d8b4fc71-feea-afce-01cb-f31a274bcae7 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+
+- anilistId: 12979
+  title: "Naruto Spin off! Rock Lee & seine Ninja-Kumpels"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B07NLB57CX
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-10-13'
+  note: "Tonspuren: Deutsch — Amazon-Seite B0DND69B6W: alle 26 Folgen geprüft, Abos: aniversede, zugang=abo_und_kauf, gti=amzn1.dv.gti.d8b4fc71-feea-afce-01cb-f31a274bcae7 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+
+- anilistId: 12979
+  title: "Naruto Spin off! Rock Lee & seine Ninja-Kumpels"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0DNCB9LWT
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-10-13'
+  note: "Tonspuren: Deutsch — Amazon-Seite B0DNCB9LWT: alle 26 Folgen geprüft, Abos: aniversede, zugang=abo_und_kauf, gti=amzn1.dv.gti.d8b4fc71-feea-afce-01cb-f31a274bcae7 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+
+# --- Aus dem Browser gemeldet, abgeholt am 2026-12-26 ---
+
+- anilistId: -99588
+  title: "Kamp Koral: SpongeBobs Kinderjahre"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0DY16K6Q7
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-10-12'
+  note: "Tonspuren: Deutsch, English, English [Audio Description] — Amazon-Seite B0DY16K6Q7: alle 13 Folgen geprüft, Abos: paramountplusde, zugang=abo_und_kauf, gti=amzn1.dv.gti.f83b03e0-20ed-4043-aff9-27a7fa9b7b9b — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"

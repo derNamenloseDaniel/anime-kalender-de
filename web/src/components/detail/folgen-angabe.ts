@@ -70,6 +70,16 @@ function angabeAusDub(s: Weg | undefined, title: Title, t: Translate, deutsch: B
 const inStaffel = <T extends { episode?: number }>(events: T[], versatz: number): T[] =>
   versatz ? events.map((ev) => (ev.episode ? { ...ev, episode: ev.episode - versatz } : ev)) : events
 
+/** Was die Termine bis jetzt als erschienen zählen, als Bereich oder Anzahl; leer ohne erschienene Folge. */
+function erschieneneFolgen(e: Eingabe, s: Weg | undefined, zaehlend: Release[], jetzt: Date): string {
+  /* In Staffelzählung wie der Folgenbereich: JoJo Steel Ball Run 2nd & 3rd STAGE läuft bei Netflix als Folge 2–12, der Titel hat 11 (`staffelVersatz`). */
+  const events = zaehlend.flatMap((r) => inStaffel(expandEvents(r), staffelVersatz(r.schedule, e.title?.episodes)))
+  const spanne = erschieneneSpanne(events, jetzt)
+  const raus = zaehleErschienen(events, jetzt)
+  const text = spanne ? e.t('detail.folgenBereich', { bereich: spanne }) : raus ? e.t('detail.folgenKurz', { n: raus }) : ''
+  return text && ungefaehr(text, planGeschaetzt(events, s?.dubRanges, s?.ergaenzteFolgen, jetzt))
+}
+
 /** Die Angabe aus den Releases des Anbieters (laufende Sichtung, Wochenserie, belegte Bereiche); `undefined`, wenn sie nichts entscheiden. */
 function angabeAusReleases(e: Eingabe, s: Weg | undefined, bestandsPlattform: string | undefined, anbieterReleases: Release[], deutsch: Bereiche): string | undefined {
   const { t, today } = e
@@ -86,12 +96,7 @@ function angabeAusReleases(e: Eingabe, s: Weg | undefined, bestandsPlattform: st
   /* Nennt der Weg deutsche Bereiche, zählt ein Termin „Synchro offen“ nicht dazu: Der Kalender belegt dort kein Deutsch (Tougen Anki, 26.12.2026). */
   const zaehlend = deutsch.length ? anbieterReleases.filter((r) => !r.sprache) : anbieterReleases
   if ((wochenlauf && !(deutsch.length && release.sprache)) || (zaehlend.length > 1 && zaehlend.some((r) => r.releaseType === 'weekly'))) {
-    /* In Staffelzählung wie der Folgenbereich: JoJo Steel Ball Run 2nd & 3rd STAGE läuft bei Netflix als Folge 2–12, der Titel hat 11 (`staffelVersatz`). */
-    const events = zaehlend.flatMap((r) => inStaffel(expandEvents(r), staffelVersatz(r.schedule, e.title?.episodes)))
-    const spanne = erschieneneSpanne(events, jetzt)
-    const raus = zaehleErschienen(events, jetzt)
-    const text = spanne ? t('detail.folgenBereich', { bereich: spanne }) : raus ? t('detail.folgenKurz', { n: raus }) : ''
-    return text && ungefaehr(text, planGeschaetzt(events, s?.dubRanges, s?.ergaenzteFolgen, jetzt))
+    return erschieneneFolgen(e, s, zaehlend, jetzt)
   }
   /* Liegen Bereiche vor, nennt die Pille immer sie selbst — nie eine Zählung ab 1 aus den Releases: Bei Mushoku Tensei Cour 2 steht der Beleg in Staffelzählung (1–12), Netflix zählt durchgehend 12–23 (11.10.2026; Belege umgerechnet 28.10.2026). */
   if (deutsch.length) return ungefaehr(t('detail.folgenBereich', { bereich: bereicheKurz(zusammengefasst(deutsch)) }), ergaenzungGeschaetzt(anbieterReleases, s?.ergaenzteFolgen, jetzt))

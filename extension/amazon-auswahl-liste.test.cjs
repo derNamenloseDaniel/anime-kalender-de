@@ -200,6 +200,8 @@ const suchliste = { [SUCHE]: { titel: 'Black Butler', folgen: 24 }, [SUCHE2]: { 
   const knopf = globalThis.akPrimeKnopfText
   pruefe('nichts offen: „alles geprüft“', knopf(0, 0, false, 0) === 'Prime: alles geprüft' && knopf(0, 0, false) === 'Prime: alles geprüft', knopf(0, 0, false))
   pruefe('nichts offen, Liste veraltet: der Hinweis zur Erweiterung', knopf(0, 0, true, 0) === 'Prime-Liste veraltet — Erweiterung aktualisieren')
+  const veraltet = globalThis.akPrimeListeVeraltet
+  pruefe('veraltet nur, wenn die Seite es sagt und der Worker schweigt', veraltet(true, false) === true && veraltet(true, true) === false && veraltet(false, false) === false && veraltet(false, true) === false)
   pruefe('keine Titel, keine Suchen, eine gewählte Karte offen: nicht „alles geprüft“', knopf(0, 0, false, 1) === '1 gewählte Treffer offen', knopf(0, 0, false, 1))
   pruefe('nur Titel / nur Suchen (wie bisher)', knopf(2, 0, false, 0) === '2 Prime-Titel offen' && knopf(0, 3, false, 0) === '3 Prime-Suchen offen')
   pruefe('Titel und Suchen (wie bisher)', knopf(2, 3, false, 0) === '2 Prime-Titel · 3 Suchen offen')

@@ -233,6 +233,17 @@ function adresseMehrfachErstZumStart(t: Title, k: Kontext): string | undefined {
   return streams.length > 0 && streams.every(spaeter) ? 'adresse-erst-zum-start' : undefined
 }
 
+/**
+ * Zu Recht schwach (26.12.2026): Die deutsche Fassung ist erst angekündigt. Der Titel hat einen belegten Kino- oder Disc-Termin, und kein Termin mit deutscher
+ * Sprache (ohne `sprache` omu/offen) liegt zurück, es gibt also noch nichts zu belegen (Mahoutsukai no Yoru, Housenka). Nach dem Starttag zählt er wieder.
+ */
+function synchroErstZumStart(t: Title, k: Kontext): string | undefined {
+  if (hatSynchro(t)) return undefined
+  const termine = (k.releases.get(t.id) ?? []).filter((r) => !r.sprache)
+  const angekuendigt = termine.some((r) => (r.platform === 'disc' || r.platform === 'kino') && (r.sources?.length ?? 0) > 0)
+  return angekuendigt && termine.every((r) => (r.schedule?.firstEpisodeDate ?? '') >= k.heute) ? 'synchro-erst-zum-start' : undefined
+}
+
 export const REGELN: Regel[] = [
   { art: 'cover', gruppe: 'fehlend', wirkung: 3, wer: 'auto:tmdb-poster', zaehle: luecke('c'), ausnahme: (t, k) => (k.coverBekannt[t.id] ? 'ohne-bekanntes-cover' : undefined) },
   { art: 'banner', gruppe: 'fehlend', wirkung: 1, wer: 'auto:tmdb-banner', zaehle: (t) => !t.bannerImage, ausnahme: keinBannerBekannt },
@@ -252,7 +263,7 @@ export const REGELN: Regel[] = [
   { art: 'erstausgabe-ohne-weg', gruppe: 'fehlend', wirkung: 3, wer: 'daniel', zaehle: (t, k) => zaehleErstausgabeOhneWeg([t], k.discTitel) === 1, ausnahme: (t, k) => (verlagVerneint(t, k) ? 'belegtes-nein' : undefined) },
   { art: 'termin-fehlt-laufend', gruppe: 'fehlend', wirkung: 3, wer: 'auto:anbieterkalender', zaehle: terminFehltLaufend, ausnahme: nurSichtungen },
   { art: 'sprachurteil-offen', gruppe: 'schwach', wirkung: 2, wer: 'hand:synchro-belegen', zaehle: ohneSprachurteil },
-  { art: 'synchro-schwach', gruppe: 'schwach', wirkung: 2, wer: 'hand:synchro-belegen', zaehle: (t) => t.dubConfidence === 'low' },
+  { art: 'synchro-schwach', gruppe: 'schwach', wirkung: 2, wer: 'hand:synchro-belegen', zaehle: (t) => t.dubConfidence === 'low', ausnahme: synchroErstZumStart },
   { art: 'erschienen-ohne-weg', gruppe: 'falsch', wirkung: 3, wer: 'hand:synchro-belegen', zaehle: erschienenOhneWeg, ausnahme: belegtesNein },
   { art: 'termin-trotz-nein', gruppe: 'falsch', wirkung: 3, wer: 'hand:synchro-belegen', zaehle: terminTrotzNein },
   { art: 'termin-geschaetzt-ohne-weg', gruppe: 'schwach', wirkung: 2, wer: 'hand:synchro-belegen', zaehle: geschaetztOhneWeg },

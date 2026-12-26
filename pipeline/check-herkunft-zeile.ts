@@ -46,6 +46,10 @@ pruefe('mit weiteren Titeln steht der Trenner davor', mit.startsWith('25 Min. ·
 const leer = sichtbar(kopf({ titleNative: 'Fixtura' }, ''))
 pruefe('ohne Metaangaben kein Trenner am Anfang', leer.startsWith('<button'), leer)
 
+/* Ein Name aus einem Wort („Grotesqqque“) war bei 320 px mit Rollbalken rechts abgeschnitten (N117). Gemessen im Browser, hier nur die Klasse. */
+const ueberschrift = /<h2 class="([^"]*)"/.exec(kopf({}, ''))?.[1]?.split(' ') ?? []
+pruefe('die Überschrift bricht ein langes Wort um, statt es abzuschneiden', ueberschrift.includes('break-words') && ueberschrift.includes('line-clamp-2'), ueberschrift)
+
 if (verletzt) {
   console.error(`\n${verletzt} Zusicherung(en) verletzt`)
   process.exit(1)

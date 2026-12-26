@@ -3259,6 +3259,11 @@
       "am": "2026-12-08",
       "vorschlaege": 0
     },
+    "1082443": {
+      "am": "2026-12-26",
+      "vorschlaege": 0,
+      "grund": "Merchandise-Release in Japan, kein Deutschland-Bezug"
+    },
     "1082461": {
       "am": "2026-12-08",
       "vorschlaege": 2
@@ -4529,6 +4534,11 @@
     },
     "1089433": {
       "am": "2026-12-25",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
+    "1089555": {
+      "am": "2026-12-26",
       "vorschlaege": 0,
       "uebersprungen": "kein Deutschland-Bezug"
     },

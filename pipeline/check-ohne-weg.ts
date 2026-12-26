@@ -149,7 +149,8 @@ console.log('\nKennungen und Anzeigetext')
 const ak = (n: number) => (n < 0 ? n : n + 1_000_000)
 const uebersetzt = uebersetzeDatei('ohne-weg.json', { 900001: gut[1], '-7': gut[3] }, ak) as Record<string, OhneWegEintrag>
 pruefe('Schlüssel auf ak übersetzt, negative Kennung bleibt, Inhalt unverändert', Object.keys(uebersetzt).sort().join() === '-7,1900001' && uebersetzt['1900001']?.ab === '2026-12-01', uebersetzt)
-pruefe('Text kein-dub nennt den Tag deutsch', ohneWegText(gut[2]!) === 'Bisher nur im Originalton gefunden, geprüft am 26.10.2026.', ohneWegText(gut[2]!))
+/* Der Handbeleg gilt dem Stream eines Anbieters, nicht dem Werk: Daneben darf „Auf Deutsch“ (Disc-Ausgabe) stehen (N117, 127090). */
+pruefe('Text kein-dub nennt den Stream und den Tag deutsch', ohneWegText(gut[2]!) === 'Im Stream bisher nur im Originalton gefunden, geprüft am 26.10.2026.', ohneWegText(gut[2]!))
 pruefe('Text angekuendigt: keiner (der Starttag steht schon im Kasten)', ohneWegText(gut[1]!) === undefined)
 pruefe('Text offen nennt kein Datum', ohneWegText(gut[3]!) === 'Ein Streaming-Angebot ist noch nicht belegt.')
 pruefe('Text nur-kauf und film-ohne-abo nennen JustWatch und den Tag', ohneWegText({ reason: 'nur-kauf', checkedAt: '2026-11-17' })?.includes('17.11.2026') === true && ohneWegText({ reason: 'film-ohne-abo', checkedAt: '2026-11-17' })?.includes('kein Streaming-Angebot') === true)

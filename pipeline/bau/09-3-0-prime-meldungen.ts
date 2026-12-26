@@ -142,17 +142,21 @@ function verarbeiteMeldung(
   if (deutsch === undefined) return
   /* Der Weg bleibt auch ohne Häkchen: Die Adresse ist gemeldet, nur ihre Sprache ist offen. */
   const belegt = deutsch && giltDerSeite(eintrag, seite)
-  /* Kein Schreibzweig für eine Adresse, die irgendein Handbeleg verneint — `checks` kennt je Titel nur den letzten (Date A Live, 19.10.2026). */
-  if (adresseVerneint(alleChecks, eintrag.titleId, plattform, seite)) return
-
-  /* Keine Adresse, die die Linkprüfung als tot kennt (17.09.2026) — weder als neuer Weg noch als Ersatz einer Suchadresse (Fairy Tail, 05.11.2026). */
-  if (seite && lautPruefungTot(seite)) return
+  if (adresseAusgeschieden({ alleChecks, lautPruefungTot }, eintrag.titleId, plattform, seite)) return
   const da = findeVorhandenenVerweis(title, plattform, seite)
   if (da) {
     ergaenzeVerweis(da, belegt, seite, zaehler)
   } else if (seite) {
     legeVerweisAn({ title, plattform, seite, belegt, belegeDerPlattform: checksJePlattform.get(dubKey(eintrag.titleId, plattform)) ?? [] }, zaehler)
   }
+}
+
+/**
+ * Kein Schreibzweig für eine Adresse, die irgendein Handbeleg verneint — `checks` kennt je Titel nur den letzten (Date A Live, 19.10.2026) —
+ * oder die die Linkprüfung als tot kennt (17.09.2026), weder als neuer Weg noch als Ersatz einer Suchadresse (Fairy Tail, 05.11.2026).
+ */
+function adresseAusgeschieden({ alleChecks, lautPruefungTot }: Pick<PrimeMeldungenKontext, 'alleChecks' | 'lautPruefungTot'>, titleId: number, plattform: PlatformId, adresse: string | null): boolean {
+  return adresseVerneint(alleChecks, titleId, plattform, adresse) || (adresse !== null && lautPruefungTot(adresse))
 }
 
 /**
@@ -173,6 +177,9 @@ function handbelegSperrt(alleChecks: DubCheck[], beleg: DubCheck | undefined, ei
   return beleg ? !beleg.url || adressGleich(beleg.url, seite ?? undefined) : kanalAdresseGemerkt(alleChecks, eintrag.titleId, plattform, seite)
 }
 
+/** Ist die aufgerufene Adresse selbst eine Titelseite, keine Suche und keine gti-Adresse? */
+const istTitelseite = (adresse: string): boolean => /amazon\.[a-z.]+\/(?:dp|gp\/video\/detail)\//i.test(adresse)
+
 /*
   **Die gemeldete Adresse ist die Seite — die ASIN je Zeile ist die Folge.**
 
@@ -190,7 +197,7 @@ function handbelegSperrt(alleChecks: DubCheck[], beleg: DubCheck | undefined, ei
 function gemeldeteSeite(plattform: PlatformId, gemeldeteAdresse: string, asin: string | null): string | null {
   return plattform !== 'primevideo'
     ? germanizeUrl(plattform, gemeldeteAdresse)
-    : /amazon\.[a-z.]+\/(?:dp|gp\/video\/detail)\//i.test(gemeldeteAdresse)
+    : istTitelseite(gemeldeteAdresse)
       ? amazonAdresseRichten(gemeldeteAdresse)
       : asin
         ? amazonTitelAdresse(asin)

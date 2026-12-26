@@ -225,4 +225,7 @@ export function plausibilitaet(b: Bestand): Record<Regel, Treffer[]> {
   return Object.fromEntries(REGELN.map((r) => [r, PRUEFUNG[r](b)])) as Record<Regel, Treffer[]>
 }
 
-export const panelLink = (titleId: number, karte: AkKarte = akKarte(), mitSeite?: ReadonlySet<number>): string => panelAdresse(titleId, karte, undefined, mitSeite) ?? `AniList ${titleId} (ohne eigene Kennung)`
+/** Die Liste verlinkt immer das Panel: Welche Titel eine Seite haben, steht im gebauten Bestand, und den darf `check:logic` nicht lesen (`tools/bestand-sperre.cjs`). */
+const OHNE_SEITEN: ReadonlySet<number> = new Set()
+
+export const panelLink = (titleId: number, karte: AkKarte = akKarte()): string => panelAdresse(titleId, karte, undefined, OHNE_SEITEN) ?? `AniList ${titleId} (ohne eigene Kennung)`

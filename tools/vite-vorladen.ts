@@ -6,6 +6,8 @@ import { START_KOEPFE, type KopfAnsicht } from '../shared/start-koepfe.ts'
 import { KACHEL_DATEI } from '../shared/wochen-kacheln.ts'
 import { datenAdresse } from '../web/src/lib/daten-adresse.ts'
 import { NUR_META } from '../web/src/lib/routen-daten.ts'
+import { CARTOON_SEITEN_MUSTER } from '../shared/cartoon-seiten.ts'
+import { TITEL_BLOCK, TITEL_WEICHE, titelHolen, titelPakete } from './vite-vorladen-titel.ts'
 import type { PaketGruppe } from './vite-vorladen-pakete.ts'
 
 /**
@@ -20,7 +22,8 @@ import type { PaketGruppe } from './vite-vorladen-pakete.ts'
  * sie nicht reicht. Fehlt die Angabe (Entwicklungsserver), entscheidet die App selbst.
  *
  * Eine Titelseite, die ihren Titel selbst trägt (`window.__akTitelStart`, `pipeline/lib/titel-start-seite.ts`), holt die vollen Dateien nicht vor: nur `meta.json` und,
- * wenn Datum und heute in der Woche des Baus liegen, die Wochen-Datei für die Ansicht hinter dem Panel (`web/src/lib/titel-start.ts`).
+ * wenn Datum und heute in der Woche des Baus liegen, die Wochen-Datei für die Ansicht hinter dem Panel (`web/src/lib/titel-start.ts`). Dasselbe gilt für einen Titel
+ * in der Raute von Woche und Datenbank, dessen Seite das Skript holt (`vite-vorladen-titel.ts`).
  *
  * Den Reiter nennt die Raute oder, bei leerer Raute, der Pfad (`/saison/`, wie `parseHash`). Bis 26.12.2026 las das Skript nur die Raute und hielt jede Seite eines Reiters
  * für die Woche: Sie holte die Wochen-Datei umsonst und erst nach dem Bündel die vollen Dateien (LCP 5 bis 6 s). „News“ und „Entdecken“ starten aus ihrer Kopfdatei
@@ -40,17 +43,17 @@ type Fenster = { von: string; bis: string }
 export type KopfBild = { src: string; srcSet?: string; sizes?: string }
 /** Das größte Bild einer Ansicht aus der Kopfdatei; mit Tag nur an diesem (`''`: immer). */
 export type KopfBilder = Partial<Record<KopfAnsicht, [tag: string, bild: KopfBild][]>>
-type VorladeOptionen = { base: string; kennungen: Record<string, string>; ersatz: string; woche?: Fenster; datenbank?: Fenster; saison?: Fenster; bilder?: KopfBild[]; bilderMorgen?: KopfBild[]; pakete?: PaketGruppe[]; kopfBilder?: KopfBilder }
+type VorladeOptionen = { base: string; kennungen: Record<string, string>; ersatz: string; woche?: Fenster; datenbank?: Fenster; saison?: Fenster; bilder?: KopfBild[]; bilderMorgen?: KopfBild[]; pakete?: PaketGruppe[]; kopfBilder?: KopfBilder; panel?: string[] }
 
 export function vorladeSkript(opt: VorladeOptionen): string {
-  const { base, kennungen, ersatz, woche, datenbank, saison, bilder = [], bilderMorgen = [], pakete = [], kopfBilder = {} } = opt
+  const { base, kennungen, ersatz, woche, datenbank, saison, bilder = [], bilderMorgen = [], pakete = [], kopfBilder = {}, panel = [] } = opt
   /* Nur Kopfdateien, die der Bau geschrieben hat: ohne Kennung kein Link (wie bei der Saison). */
   const koepfe = Object.fromEntries(Object.entries(KOEPFE).filter(([a]) => kennungen[`${START_KOEPFE[a as KopfAnsicht]}.json`]))
-  const adressen = Object.fromEntries([...VOLL, ...WOCHE, ...DATENBANK, ...SAISON, ...SAISON_DAZU, ...Object.values(koepfe).flat(), UMLEITUNG].map((n) => [n, datenAdresse(base, `${n}.json`, kennungen, ersatz)]))
+  const adressen = Object.fromEntries([...VOLL, ...WOCHE, ...DATENBANK, ...SAISON, ...SAISON_DAZU, ...Object.values(koepfe).flat(), CARTOON_SEITEN_MUSTER, UMLEITUNG].map((n) => [n, datenAdresse(base, `${n}.json`, kennungen, ersatz)]))
   if (saison === undefined) delete adressen[SAISON_KOPF_DATEI] // nicht eingecheckt, ohne `schreibeSaisonKopf` keine Kennung: der Ersatz-Stempel fiele in `daten-adressen-pruefen` auf (PR 7442)
   return `<script>
       (function () {
-        var A = ${JSON.stringify(adressen)}, voll = ${JSON.stringify(VOLL)}, teil = ${JSON.stringify(WOCHE)}, db = ${JSON.stringify(DATENBANK)}, sa = ${JSON.stringify([...SAISON, ...SAISON_DAZU])}, koepfe = ${JSON.stringify(koepfe)}, kopfBilder = ${JSON.stringify(kopfBilder).replace(/</g, '\\u003c')}, pakete = ${JSON.stringify(pakete)}, nimm = voll, kopf = '';
+        var A = ${JSON.stringify(adressen)}, voll = ${JSON.stringify(VOLL)}, teil = ${JSON.stringify(WOCHE)}, db = ${JSON.stringify(DATENBANK)}, sa = ${JSON.stringify([...SAISON, ...SAISON_DAZU])}, koepfe = ${JSON.stringify(koepfe)}, kopfBilder = ${JSON.stringify(kopfBilder).replace(/</g, '\\u003c')}, pakete = ${JSON.stringify(pakete)}, nimm = voll, kopf = '', fremd = '';
         function paket(p) {
           var l = document.createElement('link');
           if (/\\.css$/.test(p)) { l.rel = 'preload'; l.as = 'style'; } else l.rel = 'modulepreload';
@@ -70,7 +73,9 @@ export function vorladeSkript(opt: VorladeOptionen): string {
           var heute = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' }), d = q.get('d') || heute;
           var eigenerTitel = /\\/t\\/\\d+\\/?$/.test(location.pathname);
           var kalender = ['', 'woche', 'agenda', 'favoriten'].indexOf(h[0]) >= 0;
-          var dabei = kalender && window.__akTitelStart && (q.get('t') || eigenerTitel && location.pathname.split('/t/')[1].replace('/', '')) == window.__akTitelStart;
+          var mitPanel = kalender || h[0] === 'datenbank';
+          var dabei = mitPanel && window.__akTitelStart && (q.get('t') || eigenerTitel && location.pathname.split('/t/')[1].replace('/', '')) == window.__akTitelStart;
+          ${TITEL_WEICHE}
           if (dabei) nimm = ['meta'];
           if (W && (dabei || !eigenerTitel && !q.get('t')) && kalender && !(q.get('q') || '').trim() && d >= W.von && d <= W.bis && heute >= W.von && heute <= W.bis) nimm = teil;
           else if (K && !eigenerTitel && h[0] === 'datenbank' && !h[1] && heute >= K.von && heute <= K.bis && localStorage.getItem('groupSeasons') !== '1' && localStorage.getItem('ecchiZeigen') !== '1') nimm = db;
@@ -94,16 +99,18 @@ export function vorladeSkript(opt: VorladeOptionen): string {
         (kopfBilder[kopf] || []).forEach(function (x) { if (!x[0] || x[0] === heute) bild(x[1]); });
         var uk = /\\/t\\/\\d+\\/?$/.test(location.pathname) || /[?&]t=-?\\d+/.test(location.hash);
         try { uk = uk || ${JSON.stringify(UMLEITUNG_SPEICHER)}.some(function (k) { return localStorage.getItem(k) !== null; }); } catch (e) {}
-${bilderSkript(bilder, bilderMorgen)}        (uk ? [${JSON.stringify(UMLEITUNG)}].concat(nimm) : nimm).forEach(daten);
+${bilderSkript(bilder, bilderMorgen)}        ${titelHolen(base)}
+        (uk ? [${JSON.stringify(UMLEITUNG)}].concat(nimm) : nimm).forEach(daten);
+        ${titelPakete(panel)}
       })();
     </script>`
 }
 
 /**
- * Das HTML einer Titelseite ohne die Listen der Reiter (Kopfdateien, Bilder, Pakete; rund 2 KB): Die Seite öffnet ihren Titel über der Woche und braucht sie nie, sie stünden
- * dort aber 4.500-mal. Der übrige Ablauf bleibt gleich.
+ * Das HTML einer Titelseite ohne die Listen der Reiter (Kopfdateien, Bilder, Pakete; rund 2 KB) und ohne das Holen einer fremden Titelseite: Die Seite öffnet ihren Titel
+ * über der Woche und braucht beides nie, es stünde dort aber 4.500-mal. Der übrige Ablauf bleibt gleich.
  */
-export const ohneReiterListen = (html: string): string => html.replace(/koepfe = \{.*\}, kopfBilder = \{.*\}, pakete = \[.*\], nimm = voll/, 'koepfe = {}, kopfBilder = {}, pakete = [], nimm = voll')
+export const ohneReiterListen = (html: string): string => html.replace(TITEL_BLOCK, '').replace(/koepfe = \{.*\}, kopfBilder = \{.*\}, pakete = \[.*\], nimm = voll/, 'koepfe = {}, kopfBilder = {}, pakete = [], nimm = voll')
 
 /**
  * `ak-umleitung.json` (`web/src/lib/ak-umleitung.ts`) hält das erste Rendern an, wenn die Adresse einen Titel trägt oder gemerkte Listen im Speicher liegen (N-645).

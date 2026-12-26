@@ -4,7 +4,7 @@
  * Geprüft am echten Aufrufer `digestFuer`, HTML und Textfassung: Neuzugang (gemerkt, aus der Reihe), weiterer Anbieter, Neuigkeit.
  */
 import { titelZiel } from '../shared/teilen.ts'
-import type { NewsEintrag } from '../shared/types.ts'
+import type { NewsEintrag, ReleaseEvent } from '../shared/types.ts'
 import { digestFuer, type DigestKontext, type SubscriberRow } from '../worker/src/digest-inhalt.ts'
 import { newsBlock, newsText, titelLink } from '../worker/src/mail-abschnitte.ts'
 import { digestMail, type NeuMitSynchro } from '../worker/src/templates.ts'
@@ -53,6 +53,9 @@ gleich('digestFuer, Text: dieselben Ziele', linksIn(mail.text, /^ {2}(https:\/\/
 const ohne = digestMail([], 'weekly', `${S}/`, 'u', { neuMitSynchro: [neu(900002)], auchBei: [anbieter(900004)], news: [meldung(900004)] })
 gleich('ohne Auskunft (Reihen-Datei nicht abrufbar): überall das Panel', /\/t\/\d/.test(ohne.html + ohne.text), false)
 gleich('newsBlock und newsText ohne Auskunft: das Panel', [newsBlock([meldung(900004)], S), newsText([meldung(900004)], S)].map((t) => t.includes(`${S}/#/datenbank?t=900004`)), [true, true])
+
+const termin = { id: 'r@2026-12-21', releaseSlug: 'r', titleId: 900002, name: 'Neu', date: '2026-12-21', releaseType: 'weekly', platform: 'crunchyroll' } as ReleaseEvent
+gleich('der Einleitungssatz folgt dem Rhythmus', (['daily', 'weekly'] as const).map((r) => /Das steht [^:]*/.exec(digestMail([termin], r, `${S}/`, 'u').html)?.[0]), ['Das steht heute an', 'Das steht in den nächsten sieben Tagen an'])
 
 if (fehler) process.exit(1)
 console.log('Mail-Links: jeder Titel führt auf eine Adresse, die es gibt')

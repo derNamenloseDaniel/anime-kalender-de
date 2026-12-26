@@ -26,6 +26,6 @@ Befund: `/saison/`, `/news/`, `/verpasst/`, `/entdecken/` warteten auf den volle
 | Abo | 2,95 → 2,32 | 0,001 → 0,001 | 286 → 211 |
 | Verpasst | 5,85 → 2,46 | 0,001 → 0,001 | 779 → 199 |
 
-„Titel“ schwankt zwischen zwei Werten (6,5 und 7,3 s), je nachdem ob das Banner oder ein Cover der Liste das größte Bild wird; sieben weitere Läufe je Stand zeigen keinen Unterschied.
+„Titel“ schwankt zwischen zwei Werten (6,5 und 7,3 s), je nachdem ob das Banner oder ein Cover der Liste das größte Bild wird; über zehn Läufe je Stand liegt das Mittel bei 6,99 und 6,97 s.
 
 **Offen, über 2,5 s:** News: `news.json` (49 KB) trägt alle Monate, gezeigt werden 14 Tage (17 KB); dazu Dialoge der Patch Notes und Belege im Paket. Entdecken: Rechenzeit und Start-Bündel (146 KB gzip, darin der ganze Kalender). Titel (`#/datenbank?t=…`): wartet auf den vollen Datensatz; die Titelseite `/t/<ak>/` trägt ihre Startdaten schon, das Panel in der App könnte sie von dort lesen.

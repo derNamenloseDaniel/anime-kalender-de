@@ -9,15 +9,13 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import type { StaffelGrenzen } from './pokemon-staffeln.ts'
+import { synopsenDatei } from '../../shared/synopsis-gruppe.ts'
 import { ladeGrenzenDatei, mitVersatz, staffelVersatz } from './staffel-versatz.ts'
 
 /** Die Horizonte-Staffeln neben `kennungen.json` (`curated/horizonte-staffeln.yaml`; fehlt sie in einer Kulisse, kein Versatz). */
 const staffelGrenzenNeben = (kennungenPfad: string): StaffelGrenzen[] => ladeGrenzenDatei(join(dirname(kennungenPfad), 'curated', 'horizonte-staffeln.yaml'))
 
 export type AkVon = (anilist: number) => number
-
-/** Gruppengröße der Teildateien `synopses/` und `disc/` (`SYNOPSIS_GROUPS` im Web). */
-const GRUPPEN = 32
 
 /** Eine Zeile von `data/kennungen.json`: `[ak, AniList-Kennung, aniSearch-Kennung, zuAk?]`; `zuAk` nennt den Nachfolger einer zusammengeführten Kennung. */
 export type KennungsZeile = [number, number, number, number?]
@@ -158,13 +156,14 @@ function uebersetzeTeildateien(wurzel: string, ak: AkVon): void {
   for (const ordner of ['synopses', 'disc']) {
     const pfad = join(wurzel, ordner)
     if (!existsSync(pfad)) continue
-    const gruppen = new Map<number, Record<string, unknown>>()
+    const gruppen = new Map<string, Record<string, unknown>>()
     for (const datei of readdirSync(pfad)) {
       for (const [k, v] of Object.entries(lies(join(pfad, datei)) as Record<string, unknown>)) {
         const neu = ak(Number(k))
-        const g = gruppen.get(neu % GRUPPEN) ?? {}
+        const gruppe = synopsenDatei(neu)!
+        const g = gruppen.get(gruppe) ?? {}
         g[String(neu)] = v
-        gruppen.set(neu % GRUPPEN, g)
+        gruppen.set(gruppe, g)
       }
       rmSync(join(pfad, datei))
     }

@@ -30,25 +30,11 @@
       "seit": "2026-11-24"
     },
     {
-      "titel": "Das letzte Einhorn",
-      "id": 5000004,
-      "anbieter": "rtlplus",
-      "start": "2026-12-24",
-      "seit": "2026-12-26"
-    },
-    {
       "titel": "The Great Ruler 3",
       "id": 221557,
       "anbieter": "unbekannt",
       "start": "2026-12-25",
       "seit": "2026-12-25"
-    },
-    {
-      "titel": "Das letzte Einhorn",
-      "id": 5000004,
-      "anbieter": "tv: RTLZWEI",
-      "start": "2026-12-25",
-      "seit": "2026-12-26"
     },
     {
       "titel": "Spirit Circle",
@@ -654,6 +640,13 @@
       "titel": "Grotesqqque",
       "seit": "2026-12-25",
       "beleg": "2026-12-25",
+      "tage": 0
+    },
+    {
+      "id": 5000004,
+      "titel": "Das letzte Einhorn",
+      "seit": "2026-12-26",
+      "beleg": "2026-12-26",
       "tage": 0
     }
   ]

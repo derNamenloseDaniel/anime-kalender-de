@@ -201,6 +201,8 @@ export interface KatalogEintrag {
    */
   synonyme?: string[] | null
   genres: string[]
+  /** AniList `isAdult`: kein Ausschluss, aber Bilder erst nach Ansehen (`ab18-bild.ts`). */
+  ab18?: boolean
   score: number | null
   /**
    * Cover **ohne** Adressvorsatz — nur der Dateiname.
@@ -292,8 +294,8 @@ export async function katalogSeite(
   const query = `query ($p: Int, ${datumsArgs} ${kennungen ? '$ids: [Int],' : ''} ${formatlose ? '' : '$f: [MediaFormat]'}) {
     Page(page: $p, perPage: 50) {
       pageInfo { hasNextPage }
-      media(type: ANIME, isAdult: false, ${kennungen ? 'id_in: $ids,' : ''} ${formatlose ? '' : 'format_in: $f,'} ${datumsFilter} sort: ${absteigend ? 'ID_DESC' : 'ID'}) {
-        id idMal
+      media(type: ANIME, genre_not_in: ["Hentai"], ${kennungen ? 'id_in: $ids,' : ''} ${formatlose ? '' : 'format_in: $f,'} ${datumsFilter} sort: ${absteigend ? 'ID_DESC' : 'ID'}) {
+        id idMal isAdult
         title { romaji english native }
         synonyms countryOfOrigin
         format episodes seasonYear averageScore status
@@ -332,6 +334,7 @@ export interface KatalogMedium {
   startDate?: { year: number | null; month: number | null; day: number | null } | null
   averageScore: number | null
   genres: string[]
+  isAdult?: boolean
   coverImage: { large: string | null }
   relations?: {
     edges: {
@@ -363,6 +366,7 @@ export function katalogEintragAus(m: KatalogMedium): KatalogEintrag {
     synonyme: m.synonyms?.length ? m.synonyms.slice(0, 8) : undefined,
     folgen: m.episodes,
     genres: m.genres ?? [],
+    ...(m.isAdult ? { ab18: true } : {}),
     score: m.averageScore,
     cover: m.coverImage?.large?.startsWith(ANILIST_COVER_BASIS)
       ? m.coverImage.large.slice(ANILIST_COVER_BASIS.length)

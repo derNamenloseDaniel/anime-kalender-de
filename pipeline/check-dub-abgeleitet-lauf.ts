@@ -23,7 +23,7 @@ let verletzt = 0
 try {
   const { auslieferungsInvarianten } = await import(pathToFileURL(join(repo, 'pipeline', 'bau', 'auslieferung-pruefen.ts')).href)
   const lauf = (streams: object[], datei = 'titles.json'): string[] => {
-    for (const d of ['titles.json', 'cartoons.json']) writeFileSync(join(kulisse, 'public', 'data', d), titel(d === datei ? streams : []))
+    for (const d of ['titles.json', 'cartoons.json', 'animationsfilme.json']) writeFileSync(join(kulisse, 'public', 'data', d), titel(d === datei ? streams : []))
     return (auslieferungsInvarianten([]) as string[]).filter((f) => f.includes('dubAbgeleitet'))
   }
   const falsch = lauf([netflix])
@@ -41,9 +41,22 @@ try {
     verletzt++
     console.error(`  ✖ Kennzeichen in cartoons.json: erwartet 1 Fehler aus dem Aufrufer, gefunden ${JSON.stringify(cartoon)}`)
   } else console.log('  ✓ Aufrufer prüft auch cartoons.json')
+  const film = lauf([netflix], 'animationsfilme.json')
+  if (film.length !== 1) {
+    verletzt++
+    console.error(`  ✖ Kennzeichen in animationsfilme.json: erwartet 1 Fehler aus dem Aufrufer, gefunden ${JSON.stringify(film)}`)
+  } else console.log('  ✓ Aufrufer prüft auch animationsfilme.json')
+  const suchlink = 'https://www.anisearch.de/anime/index?text=X'
+  lauf([])
+  writeFileSync(join(kulisse, 'public', 'data', 'animationsfilme.json'), JSON.stringify([{ id: -100900001, slug: 'x', streams: [], anisearch: suchlink }]))
+  const suche = (auslieferungsInvarianten([]) as string[]).filter((f) => f.includes('animationsfilme.json'))
+  if (suche.length !== 1) {
+    verletzt++
+    console.error(`  ✖ aniSearch-Suchlink in animationsfilme.json: erwartet 1 Fehler, gefunden ${JSON.stringify(suche)}`)
+  } else console.log('  ✓ Aufrufer sucht aniSearch-Suchlinks auch in animationsfilme.json')
 } finally {
   if (lstatSync(handDaten).isSymbolicLink()) unlinkSync(handDaten)
   rmSync(kulisse, { recursive: true, force: true })
 }
 if (verletzt) process.exit(1)
-console.log('\ncheck-dub-abgeleitet-lauf: 3 Prüfungen ok')
+console.log('\ncheck-dub-abgeleitet-lauf: 5 Prüfungen ok')

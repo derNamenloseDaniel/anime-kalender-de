@@ -102,6 +102,7 @@ const KENNUNGEN = JSON.stringify({ titel: [[7, 1, 0], [8, 2, 0], [1, 3, 0]] })
 const bestand = (titel: unknown[] = TITEL): Dateien => ({
   'public/data/titles.json': JSON.stringify(titel),
   'public/data/cartoons.json': '[]',
+  'public/data/animationsfilme.json': '[]',
   'public/data/ohne-synchro.json': JSON.stringify([{ id: 2, titleDe: 'Gachiakuta' }, { id: 3, titleDe: 'Fremder Titel' }]),
   'data/kennungen.json': KENNUNGEN,
 })
@@ -135,6 +136,8 @@ function faelle(): void {
   pruefe('Leere titles.json der Basis: Exit 1 (kein stilles Grün)', leer.status === 1, leer.ausgabe)
   const cartoon = lauf({ basis: { ...bestand(), 'public/data/cartoons.json': JSON.stringify([{ id: -1, titleEn: 'Marvel Zombies Show', titleRomaji: 'Zombie Hero: Marvel' }]) }, kopf: note('neu', 'bei Zombie Hero') })
   pruefe('Cartoons der Basis werden mitgeprüft: Exit 1', cartoon.status === 1, cartoon.ausgabe)
+  const film = lauf({ basis: { ...bestand(), 'public/data/animationsfilme.json': JSON.stringify([{ id: -100000001, titleEn: 'Marvel Zombies Show', titleRomaji: 'Zombie Hero: Marvel' }]) }, kopf: note('neu', 'bei Zombie Hero') })
+  pruefe('Westliche Filme der Basis werden mitgeprüft: Exit 1', film.status === 1, film.ausgabe)
   const alt = { ...bestand(), ...note('alt', 'bei Overgeared') }
   const fremd = lauf({ basis: alt, main: note('fremd', 'bei Tempal'), kopf: { 'README.md': 'x' } })
   pruefe('Veraltetes base.sha: fremder „Tempal“-Eintrag von main zählt nicht, Exit 0', fremd.status === 0 && /: 0 neue oder/.test(fremd.ausgabe), fremd.ausgabe)

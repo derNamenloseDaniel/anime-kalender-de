@@ -3,13 +3,13 @@
  *
  * Anlass (11.10.2026): Links mit der AniList-Kennung (`?t=20464`, Haikyu!!) zeigten „keine Metadaten", weil die Seite seit der Stufe 1
  * (05.10.2026) nur noch die eigene Kennung `ak` kennt (Haikyu!! = 7031). Gemessen wird deshalb gegen `dist/data/`, das schon in `ak`
- * geschrieben ist: je Quelldatei (Kern, Hauptbestand, Cartoons, Katalog ohne Synchro) ein paar gleichmäßig verteilte Titel.
+ * geschrieben ist: je Quelldatei (Kern, Hauptbestand, Cartoons, westliche Filme, Katalog ohne Synchro) ein paar gleichmäßig verteilte Titel.
  */
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { anzeigeName } from '../shared/titles.ts'
 
-const QUELLEN = ['titles-core.json', 'titles.json', 'cartoons.json', 'ohne-synchro.json']
+const QUELLEN = ['titles-core.json', 'titles.json', 'cartoons.json', 'animationsfilme.json', 'ohne-synchro.json']
 const JE_QUELLE = 3
 
 /** Gleichmäßig über die Datei verteilte Titel (nicht die ersten, die oft Sonderfälle der Reihenfolge sind). */

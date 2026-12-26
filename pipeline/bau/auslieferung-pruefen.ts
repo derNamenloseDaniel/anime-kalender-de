@@ -18,10 +18,11 @@ import { ohneSynchroVonHand } from './ohne-beleg.ts'
 import { alle as anisearchEintraege } from './anisearch-titel.ts'
 import { anisearchZeilenDoppelt } from './anisearch-dubletten.ts'
 import { werkDoppelt } from './werk-doppelt-bau.ts'
+import { liesWestliche } from './westliche.ts'
 
 /** Die Dateien, in denen aniSearch-Wege stehen und die zu diesem Zeitpunkt des Baus schon frisch geschrieben sind (`releases.json` folgt erst danach; `check:logic` prüft sie nach). */
 function auslieferungstexte(): { datei: string; text: string }[] {
-  const dateien = ['titles.json', 'titles-core.json', 'ohne-synchro.json', 'cartoons.json']
+  const dateien = ['titles.json', 'titles-core.json', 'ohne-synchro.json', 'cartoons.json', 'animationsfilme.json']
   const synopsenOrdner = resolve(ROOT, OUT, 'synopses')
   const synopses = existsSync(synopsenOrdner) ? readdirSync(synopsenOrdner).map((f) => `synopses/${f}`) : []
   return [...dateien, ...synopses].filter((d) => existsSync(resolve(ROOT, OUT, d))).map((datei) => ({ datei, text: readFileSync(resolve(ROOT, OUT, datei), 'utf8') }))
@@ -53,7 +54,7 @@ export function auslieferungsInvarianten(releases: Release[]): string[] {
     ...reihenVerweiseAufgeloest(auslieferung),
     ...geplantNichtDeutschHeute(releases, new Map(auslieferung.titles.map((t) => [t.id, t])), ladeGeplantQuelle()),
     ...kanalFehler([...auslieferung.titles, ...auslieferung.ohneSynchro], releases),
-    ...dubAbgeleitetFehler([...auslieferung.titles, ...auslieferung.ohneSynchro, ...auslieferung.cartoons]),
+    ...dubAbgeleitetFehler([...auslieferung.titles, ...auslieferung.ohneSynchro, ...liesWestliche()]),
     ...keinAnisearchSuchlink(auslieferungstexte()),
     ...hochOhneBeleg(auslieferung.titles, ladeBelegsignale([])).map((id) => `Titel ${id}: Belegstärke high ohne starke oder zwei mittlere Quellen`),
   ]

@@ -94,7 +94,7 @@ try {
   gleich('Prüfung: Exit 0 trotz neuer Titel, genau diese Zeilen', [l.exit, ...l.zeilen], [
     0,
     'Handlungssatz: 8 von 11 Titeln ohne eigenen Satz (3 neu, 2 aus dem Vorrat von 5, 3 vergeblich gesucht)',
-    '⚠ WARNUNG Neuer Titel ohne Handlungssatz (Rezept .claude/handgriffe/handlung/): 3: Nur Reihe (900002), En 900003 (900003), Cartoon neu (-900002)',
+    '⚠ WARNUNG Neuer Titel ohne Handlungssatz (Handgriff „handlung“): 3: Nur Reihe (900002), En 900003 (900003), Cartoon neu (-900002)',
     '⚠ WARNUNG Handlung erneut suchen: 2: Mit Meldung (900006, Meldung vom 2027-01-18), Cartoon mit Start (-900004, Start am 2027-01-19)',
     `⚠ WARNUNG Handlungssatz vorhanden, Eintrag in ${HANDLUNG_OFFEN_DATEI} streichen: 1: Erledigt (900007)`,
     'VERSTÖSSE: 0',

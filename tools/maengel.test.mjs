@@ -14,6 +14,11 @@ assert.match(readFileSync(new URL('./maengel.d.mts', import.meta.url), 'utf8'), 
 
 const HEUTE = '2026-11-16'
 const KOPIEN = ['maengel.mjs', 'handlung-offen.mjs']
+
+// Typdatei `tools/handlung-offen.d.mts` für den Import aus `pipeline/`: Sie nennt genau die Exporte des Werkzeugs.
+const exporte = (datei) => [...readFileSync(new URL(`./${datei}`, import.meta.url), 'utf8').matchAll(/^export (?:const|function) (\w+)/gm)].map((m) => m[1]).sort()
+assert.deepEqual(exporte('handlung-offen.d.mts'), exporte('handlung-offen.mjs'))
+assert.equal(exporte('handlung-offen.mjs').length, 5)
 const zeile = (t, art, wirkung, wer, status = 'offen') => ({ t, art, wirkung, wer, status, seit: '2026-11-01' })
 const register = {
   zeilen: [

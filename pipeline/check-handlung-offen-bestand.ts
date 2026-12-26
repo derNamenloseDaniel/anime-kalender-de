@@ -44,7 +44,7 @@ if (!anime.length || !cartoons.length) {
   const faellig = faelligeOffene(offen, heute, readJson<Release[]>('public/data/releases.json', []), readJson('public/data/news.json', []))
   const ohne = stand.neu.length + stand.vorrat.length + stand.gesucht.length
   console.log(`Handlungssatz: ${ohne} von ${nachId.size} Titeln ohne eigenen Satz (${stand.neu.length} neu, ${stand.vorrat.length} aus dem Vorrat von ${vorrat.start}, ${stand.gesucht.length} vergeblich gesucht)`)
-  warne('Neuer Titel ohne Handlungssatz (Rezept .claude/handgriffe/handlung/)', stand.neu.map((id) => name(id)))
+  warne('Neuer Titel ohne Handlungssatz (Handgriff „handlung“)', stand.neu.map((id) => name(id)))
   warne('Handlung erneut suchen', stand.gesucht.filter((id) => faellig.has(id)).map((id) => name(id, `, ${faellig.get(id)}`)))
   warne(`Handlungssatz vorhanden, Eintrag in ${HANDLUNG_OFFEN_DATEI} streichen`, stand.erledigt.map((id) => name(id)))
 }

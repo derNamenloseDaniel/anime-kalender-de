@@ -150,3 +150,4 @@ pipeline/check-cr-fremde-serie-bestand.ts
 pipeline/check-cr-zuordnung-bestand.ts
 tools/wiedervorlage-bestand-pruefen.mjs
 pipeline/check-termin-bekannt-bestand.ts
+pipeline/check-panel-gegen-kalender-bestand.ts

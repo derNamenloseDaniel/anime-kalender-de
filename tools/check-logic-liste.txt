@@ -1361,3 +1361,4 @@ pipeline/check-folgentitel-wikipedia.ts
 pipeline/check-termin-ab-meldung.ts
 pipeline/check-termin-bekannt.ts
 pipeline/check-erstausgabe-exklusiv.ts
+pipeline/check-panel-gegen-kalender.ts

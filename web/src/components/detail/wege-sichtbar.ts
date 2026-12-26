@@ -14,6 +14,9 @@ const kanalVon = (w: { shop: string; gebuendelt?: boolean }): string | undefined
 const deckt = (bereiche: Array<{ from: number; to: number; dub: boolean }> | undefined, folgen: number | undefined): boolean =>
   !bereiche?.length || bereiche.some((r) => r.dub && r.from <= 1 && r.to >= (folgen ?? Infinity))
 
+/** Alle Kanäle einer Pille, klein geschrieben: der eigene und die gebündelten. */
+const kanaeleDer = (s: Wege[number]['plattformen'][number]): (string | undefined)[] => [s.kanal, ...(s.kanaele ?? [])].map((k) => k?.toLowerCase())
+
 /** Trägt die Zeile eine Sprachaussage (Beleg, JustWatch, laut Anbieter) — nicht offen, nicht nur Untertitel, nicht abgeleitet? */
 const belegt = (art: ReturnType<typeof streamStatus>): boolean => art !== 'offen' && art !== 'omu' && art !== 'schwester'
 
@@ -39,7 +42,7 @@ export function sichtbareWege(gruppen: Wege, title: Title, releases: Release[]):
   const verweisBelegt = new Set(verweise.filter((s) => belegt(streamStatus(title, s, releases))).map((s) => s.kanal!.toLowerCase()))
   const verweisKanaele = new Set(verweise.map((s) => s.kanal!.toLowerCase()))
   const vollBelegt = (s: Wege[number]['plattformen'][number]): boolean => deckt(s.dubRanges, title.episodes) && streamStatus(title, s, releases) === 'belegt'
-  const volleKanaele = new Set(ohneOmu.flatMap((g) => g.plattformen).filter(vollBelegt).flatMap((s) => [s.kanal, ...(s.kanaele ?? [])].map((k) => k?.toLowerCase())))
+  const volleKanaele = new Set(ohneOmu.flatMap((g) => g.plattformen).filter(vollBelegt).flatMap(kanaeleDer))
   const wegBelegt = new Set(ohneOmu.flatMap((g) => g.streamWege).filter((w) => belegt(streamWegStatus(w, title))).map(kanalVon))
   return ohneOmu
     .map((g) => ({
@@ -68,7 +71,7 @@ export function sichtbareWege(gruppen: Wege, title: Title, releases: Release[]):
 const sichtbareKanaele = (wege: Wege): Set<string> =>
   new Set(
     wege
-      .flatMap((g) => [...g.plattformen.flatMap((s) => [s.kanal, ...(s.kanaele ?? [])].map((k) => k?.toLowerCase())), ...g.streamWege.map((w) => PRIME_KANAL_WEG.exec(w.shop)?.[1].toLowerCase())])
+      .flatMap((g) => [...g.plattformen.flatMap(kanaeleDer), ...g.streamWege.map((w) => PRIME_KANAL_WEG.exec(w.shop)?.[1].toLowerCase())])
       .filter((k): k is string => Boolean(k)),
   )
 

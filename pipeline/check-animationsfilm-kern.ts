@@ -1,9 +1,9 @@
 /**
  * Westliche Animationsfilme im Kern: Filme mit Termin stehen in `titles-core.json` (Kalender und Woche lesen nur ihn), kommen in die Neuigkeiten,
- * folgen dem Bestand beim Kern-Abgleich, und eine Meldung über einen alten Film wird zum Termin.
+ * folgen dem Bestand beim Kern-Abgleich, tragen den Rang der Titelsortierung, und eine Meldung über einen alten Film wird zum Termin.
  * Läuft ganz in einer Wegwerf-Wurzel (`AK_ROOT`), Eingaben sind erfunden.
  */
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { isDeepStrictEqual } from 'node:util'
@@ -53,6 +53,7 @@ try {
   const { cartoonsAusReleases, schreibeKern } = await import('./bau/cartoon-kern.ts')
   const { gleicheKernAn } = await import('./bau/13-5-kern-gleich.ts')
   const { ergaenzeTermineAusNewsUndTv } = await import('./bau/08-news-tv.ts')
+  const { ergaenzeTitelRang } = await import('./bau/titel-rang.ts')
 
   console.log('Leser:')
   legeBestand(null, null)
@@ -75,6 +76,15 @@ try {
   schreibe(ausgabe('titles'), [{ id: 900504, titleDe: 'Anime neu' }])
   still(gleicheKernAn)
   pruefe('Kernzeilen von Anime, Serie und Film folgen dem Bestand', kern().map((t) => t.streams?.[0] ?? t.titleDe), ['Anime neu', 'neu', 'neu'])
+
+  console.log('Rang:')
+  const raenge = (name: string): (number | undefined)[] => (JSON.parse(readFileSync(pfad(ausgabe(name)), 'utf8')) as { tr?: number }[]).map((t) => t.tr)
+  legeBestand(SERIEN, FILME)
+  still(ergaenzeTitelRang)
+  pruefe('Filme, Serien und Anime teilen eine Reihenfolge nach Name', [raenge('titles'), raenge('animationsfilme'), raenge('cartoons')], [[0], [1, 2], [3, 4]])
+  legeBestand(SERIEN, null)
+  still(ergaenzeTitelRang)
+  pruefe('ohne Filmdatei: Rang für den Rest, keine Datei angelegt', [raenge('titles'), raenge('cartoons'), existsSync(pfad(ausgabe('animationsfilme')))], [[0], [1, 2], false])
 
   console.log('Meldung:')
   const meldung = (articleTitle: string, n: number) => ({ articleTitle, articleUrl: `https://www.anime2you.de/news/${n}/x/`, publishedAt: '2026-11-01T10:00:00+01:00', platforms: ['netflix'], category: 'termin', dates: [{ iso: '2999-01-10', context: 'startet am 10. Januar 2999' }], dub: 'deutsch' })

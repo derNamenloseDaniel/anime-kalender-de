@@ -8,15 +8,17 @@
  * 4. Saison: Kopfdatei und voller Bestand ergeben dieselbe Reihenfolge, auch wenn jede Stufe vorkommt.
  * Die echte Anzeige prüft `check-ansicht-start-anzeige.ts`. Aufruf: `npm run check:logic` oder `npx tsx pipeline/check-ansicht-start.ts`.
  */
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import vm from 'node:vm'
 import type { EmpfehlungsDatei } from '../shared/empfehlung-pool.ts'
+import { einstiegeOhneEcchi } from '../shared/entdecken-mosaik.ts'
 import { kinoFilmeAus } from '../shared/kino-filme.ts'
 import { baueSaisonKopf } from '../shared/saison-kopf.ts'
 import { baueEntdeckenKopf, baueNewsKopf } from '../shared/start-koepfe.ts'
 import type { Release, Title } from '../shared/types.ts'
+import { eigeneKennungen, uebersetzteKopie } from '../tools/vite-kennungen.ts'
 import { ansichtPakete, type Paket } from '../tools/vite-vorladen-pakete.ts'
 import { kopfAnsichtBilder } from '../tools/vite-vorladen-bilder.ts'
 import { ohneReiterListen, vorladeSkript } from '../tools/vite-vorladen.ts'
@@ -79,6 +81,9 @@ console.log('\nAuswahl der Kinofilme (`shared/kino-filme.ts`)')
   pruefe('laufende zuerst, der jüngste vorn; dann kommende, der nächste vorn; ein Start heute zählt als kommend', gleich(filme(k(5, '2027-02-01'), k(1, '2026-12-05'), k(4, HEUTE), k(2, '2026-12-20'), k(6, '2027-01-02')), ['2 2026-12-20', '1 2026-12-05', `4 ${HEUTE}`, '6 2027-01-02', '5 2027-02-01']))
   pruefe('mehrere Termine: der laufende vor dem kommenden, gleich in welcher Reihenfolge', gleich(filme(k(1, '2027-01-09'), k(1, '2026-12-20')), ['1 2026-12-20']) && gleich(filme(k(1, '2026-12-20'), k(1, '2027-01-09')), ['1 2026-12-20']))
   pruefe('zwei laufende: der jüngere; zwei kommende: der nähere', gleich(filme(k(1, '2026-12-05'), k(1, '2026-12-20'), k(1, '2026-12-10')), ['1 2026-12-20']) && gleich(filme(k(1, '2027-02-01'), k(1, '2027-01-09'), k(1, '2027-01-20')), ['1 2027-01-09']))
+  pruefe('… auch wenn die Datei andersherum steht', gleich(filme(k(2, '2026-12-20'), k(1, '2026-12-05'), k(6, '2027-01-02'), k(5, '2027-02-01')), ['2 2026-12-20', '1 2026-12-05', '6 2027-01-02', '5 2027-02-01']))
+  pruefe('ein Start heute ist noch kein laufender Film: der laufende gewinnt, gleich in welcher Reihenfolge', gleich(filme(k(1, HEUTE), k(1, '2026-12-20')), ['1 2026-12-20']) && gleich(filme(k(1, '2026-12-20'), k(1, HEUTE)), ['1 2026-12-20']))
+  pruefe('bei gleichem Start bleibt der erste Eintrag', gleich(filme(k(1, '2026-12-20', '2027-01-10'), k(1, '2026-12-20')), ['1 2026-12-20 bis 2027-01-10']) && gleich(filme(k(1, '2027-01-09', '2027-01-10'), k(1, '2027-01-09')), ['1 2027-01-09 bis 2027-01-10']))
   pruefe('ohne Datum und außerhalb des Kinos: nichts', filme(release(1, 'netflix', '2026-12-20'), { ...k(2, HEUTE), schedule: undefined } as never).length === 0)
 }
 
@@ -96,6 +101,9 @@ console.log('\nSchnitt: Entdecken')
   const cover = (id: number) => entdeckenKopf.titles.find((t) => t.id === id)?.coverImage
   pruefe('Cover aus titles.json, der Kern geht vor', cover(900101) === tmdb('900101') && cover(900103) === tmdb('kern'), [cover(900101), cover(900103)])
   pruefe('ein Titel, den titles.json nicht führt, behält seinen Platz ohne Cover (wie nach dem vollen Laden)', cover(900105) === undefined && cover(900107) === undefined, [cover(900105), cover(900107)])
+  pruefe('ein Kurz-Titel ist vollständig genug zum Rechnen', gleich(entdeckenKopf.titles[0], { id: 900101, slug: '900101', genres: [], keywords: [], streams: [], dubConfidence: 'low', coverImage: tmdb('900101') }), entdeckenKopf.titles[0])
+  const ohne = einstiegeOhneEcchi(POOL)
+  pruefe('ohne Ecchi fehlt nur der eine Einstieg, der Rest der Datei bleibt', ohne.einstiege.length === 48 && gleich({ ...ohne, einstiege: [] }, { ...POOL, einstiege: [] }))
   pruefe('nur Kennung und Cover: die Datei bleibt klein', entdeckenKopf.titles.every((t) => t.streams.length + t.keywords.length + t.genres.length === 0 && t.titleDe === undefined) && entdeckenKopf.releases.length === 0)
 }
 
@@ -126,11 +134,41 @@ console.log('\nSeitenbau: Dateien')
   }
 }
 
+console.log('\nSeitenbau: beide Kopien tragen die Kopfdateien mit unseren Kennungen')
+{
+  const wurzel = mkdtempSync(join(tmpdir(), 'start-koepfe-bau-'))
+  const vorher = process.cwd()
+  try {
+    const quelle = join(wurzel, 'public/data')
+    for (const d of [quelle, join(wurzel, 'data'), join(wurzel, 'dist')]) mkdirSync(d, { recursive: true })
+    for (const [n, d] of Object.entries({ 'titles-core': [titel(5)], releases: [release(5, 'kino', HEUTE)], news: [{ titelId: 5, meldungen: [] }] })) writeFileSync(join(quelle, `${n}.json`), JSON.stringify(d))
+    writeFileSync(join(wurzel, 'data/kennungen.json'), JSON.stringify({ titel: [[1, 5, 0]] }))
+    const lies = (ordner: string) => (existsSync(join(ordner, 'news-kopf.json')) ? readFileSync(join(ordner, 'news-kopf.json'), 'utf8') : '{}')
+    const kopie = uebersetzteKopie(wurzel)
+    const kopf = JSON.parse(lies(kopie)) as { titles?: Title[]; releases?: Release[] }
+    pruefe('die Kopie, an der die Kennungen gerechnet werden', kopf.titles?.[0]?.id === 1 && kopf.releases?.[0]?.titleId === 1, kopf)
+    cpSync(quelle, join(wurzel, 'dist/data'), { recursive: true })
+    process.chdir(wurzel)
+    const liefereAus = eigeneKennungen(kopie).closeBundle as () => void
+    liefereAus()
+    pruefe('die ausgelieferte Fassung ist dieselbe', lies(join(wurzel, 'dist/data')) === lies(kopie) && lies(kopie) !== '{}')
+  } finally {
+    process.chdir(vorher)
+    rmSync(wurzel, { recursive: true, force: true })
+  }
+}
+
 const KENNUNGEN = Object.fromEntries(['meta', 'titles-core', 'releases', 'events', 'woche-kacheln', 'datenbank-kopf', 'saison-kopf', 'saison', 'news-kopf', 'news', 'entdecken-kopf', 'empfehlung', 'ak-umleitung'].map((n) => [`${n}.json`, 'v']))
 const HEUTE_BIS_MORGEN = { von: HEUTE, bis: MORGEN }
 const BILDER = { news: [[HEUTE, { src: 'heute.jpg', srcSet: 'heute.jpg 92w', sizes: '150px' }], [MORGEN, { src: 'morgen.jpg' }]], entdecken: [['', { src: 'eins.jpg' }], ['', { src: 'zwei.jpg' }]] } as never
 const PAKETE: [string[], string[]][] = [[['news'], ['/assets/News.js', '/assets/News.css']], [['abo', 'quellen'], ['/assets/Seiten.js']]]
 type Link = { rel: string; as?: string; href: string; crossOrigin?: string }
+
+/** Ein Element, das sich seine Attribute merkt. */
+function neuesElement() {
+  const attribute: Record<string, string> = {}
+  return { attribute, setAttribute: (k: string, v: string) => void (attribute[k] = v) }
+}
 
 /** Fährt das Skript mit Adresse, Tag und Speicher; liefert die Dateien, die übrigen Links und die Marken am Fenster. */
 function lauf(pfad: string, hash: string, opt: { titelseite?: boolean; heute?: string; lager?: Record<string, string> | null; base?: string; kennungen?: Record<string, string> } = {}) {
@@ -141,7 +179,7 @@ function lauf(pfad: string, hash: string, opt: { titelseite?: boolean; heute?: s
   const marken: Record<string, unknown> = {}
   vm.runInNewContext(skript.replace(/^<script>/, '').replace(/<\/script>$/, ''), {
     location: { pathname: pfad, hash },
-    document: { createElement: () => { const attribute: Record<string, string> = {}; return { attribute, setAttribute: (k: string, v: string) => void (attribute[k] = v) } }, head: { appendChild: (l: never) => links.push(l) } },
+    document: { createElement: neuesElement, head: { appendChild: (l: never) => links.push(l) } },
     window: marken,
     localStorage: { getItem: (k: string) => { if (lager === null) throw new Error('gesperrt'); return lager[k] ?? null } },
     URLSearchParams,
@@ -199,6 +237,8 @@ console.log('\nVorladen: Paket und größtes Bild')
   pruefe('Entdecken: Bilder ohne Tag gelten immer', bilder('/entdecken/', '2027-03-01').map((b) => b.href).join() === 'eins.jpg,zwei.jpg')
   const b = bilder('/news/')[0]!
   pruefe('mit Vorrang, srcset und sizes der Karte', b.attribute.fetchpriority === 'high' && b.attribute.imagesrcset === 'heute.jpg 92w' && b.attribute.imagesizes === '150px', b.attribute)
+  const heikel = vorladeSkript({ base: '/', kennungen: KENNUNGEN, ersatz: 'e', kopfBilder: { news: [['', { src: 'https://x/</script>.jpg' }]] } })
+  pruefe('ein `<` in einer Bildadresse schließt das Skript nicht und kommt unverändert an', !heikel.slice(8, -9).includes('</script>') && heikel.includes('https://x/\\u003c/script>.jpg'))
   pruefe('kein Bild ohne Kopfdatei', bilder('/saison/').length === 0 && lauf('/entdecken/', '', { lager: { ecchiZeigen: '1' } }).sonst.length === 0)
 }
 
@@ -217,13 +257,13 @@ console.log('\nPakete aus dem Bündel')
   const chunk = (fileName: string, wurzel: string | null, imports: string[] = [], css: string[] = [], isEntry = false): [string, Paket] => [fileName, { type: 'chunk', fileName, facadeModuleId: wurzel && `/x/web/src/${wurzel}`, imports, isEntry, viteMetadata: { importedCss: new Set(css) } }]
   const WURZELN = ['components/MonthView.tsx', 'components/DatenbankBereich.tsx', 'components/SaisonView.tsx', 'components/verpasst/VerpasstLeer.tsx', 'components/empfehlung/EmpfehlungView.tsx', 'components/SeitenAnsicht.tsx']
   const buendel = Object.fromEntries([
-    chunk('index.js', null, ['kern.js'], ['index.css'], true), chunk('kern.js', null), chunk('texte.js', null, ['kern.js']), chunk('tief.js', null, ['texte.js'], ['tief.css']),
+    chunk('index.js', null, ['kern.js'], ['index.css'], true), chunk('kern.js', null), chunk('texte.js', null, ['kern.js', 'tief.js', 'fremd.js']), chunk('tief.js', null, ['texte.js'], ['tief.css']),
     chunk('News.js', 'components/NewsView.tsx', ['index.js', 'tief.js'], ['News.css', 'index.css']), ...WURZELN.map((w, i) => chunk(`p${i}.js`, w, ['index.js'])),
     ['bild.png', { type: 'asset', fileName: 'bild.png' }] as [string, Paket],
   ])
   const p = ansichtPakete(buendel, '/')
   const von = (a: string) => p.find(([ansichten]) => ansichten.includes(a))?.[1]
-  pruefe('Paket, mittelbare Importe und ihr CSS, ohne alles aus dem Start-Bündel', gleich(von('news'), ['/News.js', '/News.css', '/tief.js', '/tief.css', '/texte.js']), von('news'))
+  pruefe('Paket, mittelbare Importe (auch im Kreis) und ihr CSS, ohne Fremdes und ohne alles aus dem Start-Bündel', gleich(von('news'), ['/News.js', '/News.css', '/tief.js', '/tief.css', '/texte.js']), von('news'))
   pruefe('jeder Reiter hat eins, die Textseiten teilen sich eins', ['monat', 'datenbank', 'news', 'saison', 'abo', 'newsletter', 'quellen', 'verpasst', 'entdecken', 'impressum', 'datenschutz'].every((a) => von(a)?.length) && von('abo') === von('impressum') && p.length === 7, p.length)
   const { 'News.js': _, ...ohne } = buendel
   let fehler = ''
@@ -239,6 +279,7 @@ console.log('\nDas größte Bild')
   pruefe('News: ein ausgeblendeter Film zählt nicht', b.news?.[0]?.[1].src.includes('/900001.jpg') === true, b.news?.[0]?.[1].src)
   const wechsel = kopfAnsichtBilder({ news: baueNewsKopf(KERN, [release(900001, 'kino', '2026-11-28'), release(900002, 'kino', '2027-01-05')], []) }, HEUTE)
   pruefe('News: läuft der erste Film morgen nicht mehr mit, hat jeder Tag sein Bild', gleich(wechsel.news?.map(([tag, x]) => [tag, x.src.slice(-10)]), [[HEUTE, '900001.jpg'], [MORGEN, '900002.jpg']]), wechsel.news?.map(([tag, x]) => [tag, x.src]))
+  pruefe('… beide in der Breite der Karte', wechsel.news?.every(([, x]) => x.sizes === '150px') === true, wechsel.news)
   pruefe('Entdecken: das siebte und achte Cover des Mosaiks', gleich(b.entdecken?.map(([tag, x]) => [tag, x.src.slice(-10), x.sizes]), [['', '900113.jpg', '92px'], ['', '900115.jpg', '92px']]), b.entdecken)
   pruefe('ohne Kopfdateien keine Bilder', gleich(kopfAnsichtBilder({}, HEUTE), {}))
 }

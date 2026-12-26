@@ -7,6 +7,7 @@
  * 5. Ein vorab geladenes Paket zeichnet ohne Platzhalter.
  * Schnitt und Vorladen prüft `check-ansicht-start.ts`. Aufruf: `npm run check:logic` oder `npx tsx pipeline/check-ansicht-start-anzeige.ts`.
  */
+import { spawnSync } from 'node:child_process'
 import { registerHooks } from 'node:module'
 import { act, createElement as h, Suspense } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -26,8 +27,10 @@ function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
 const HEUTE = '2026-12-26'
 festeUhr(`${HEUTE}T12:00:00Z`)
 /* Vite setzt `import.meta.env`, Node nicht. */
+const module: string[] = []
 registerHooks({
   load: (url, kontext, weiter) => {
+    module.push(url)
     const r = weiter(url, kontext)
     return url.includes('/web/src/') && r.source ? { ...r, source: `import.meta.env ??= { BASE_URL: '/' };${r.source}` } : r
   },
@@ -46,14 +49,17 @@ const DATEIEN: Record<string, unknown> = {
   'releases.json': [],
   'events.json': [{ id: 'e1', releaseSlug: 'r1', titleId: 900001, date: '2026-12-20', platform: 'crunchyroll', releaseType: 'weekly', name: 'Titel 900001', episode: 3 }],
   'titles.json': EINSTIEGE.map((k) => titel(k.id)),
-  'news-kopf.json': { titles: [titel(900001)], releases: [] },
+  'news-kopf.json': { titles: [titel(900001)], releases: [{ slug: 'k', titleId: 900001, name: 'x', platform: 'kino', releaseType: 'movie', sources: [], schedule: { firstEpisodeDate: '2026-12-20' } }] },
   'entdecken-kopf.json': { titles: MOSAIK.map(titel), releases: [] },
   'saison-kopf.json': { stand: HEUTE, saison: { jahr: 2026, saison: 'FALL' }, titles: [], releases: [] },
   'empfehlung.json': { pool: 48, genres: ['Action', 'Comedy', 'Drama', 'Sport'], keywords: ['a', 'b', 'c', 'd'], einstiege: EINSTIEGE, reihe: {} },
 }
 const VOLLE = ['titles-core.json', 'releases.json', 'events.json']
 let gefragt: string[] = []
+/** Über alle Fälle: Eine Kopfdatei wird je Seite einmal geholt und dann gemerkt. */
+const jeGefragt = new Set<string>()
 let kaputt = false
+let fehlt = ''
 Object.assign(globalThis, {
   localStorage: lager,
   sessionStorage: lager,
@@ -61,17 +67,24 @@ Object.assign(globalThis, {
   fetch: async (adresse: string) => {
     const name = String(adresse).split('/').pop()!.split('?')[0]!
     gefragt.push(name)
-    const da = DATEIEN[name] !== undefined && !(kaputt && VOLLE.includes(name))
+    jeGefragt.add(name)
+    const da = DATEIEN[name] !== undefined && !(kaputt && VOLLE.includes(name)) && name !== fehlt
     return { ok: da, status: da ? 200 : 404, json: async () => structuredClone(DATEIEN[name]) }
   },
 })
 /** Die Takte von `planeNachladen`; der Test löst sie von Hand aus. */
 let takte: (() => void)[] = []
 const dom = installiereMiniDom({ ...attrappeUhr(), matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }), localStorage: lager, setInterval: (f: () => void) => takte.push(f), clearInterval: (n: number) => void (takte[n - 1] = () => {}), requestIdleCallback: (f: () => void) => void f(), cancelIdleCallback() {}, location: { hash: '', pathname: '/', href: 'https://anime-kalender.de/' }, dispatchEvent: () => true } as never, () => ({ decode: () => Promise.resolve() }))
-Object.assign(document, { querySelectorAll: () => [{ complete: true, getBoundingClientRect: () => ({ top: 0, bottom: 10 }) }] })
+/** Wonach die App ihre Bilder sucht. */
+const wahlen = new Set<string>()
+Object.assign(document, { querySelectorAll: (wahl: string) => wahlen.add(wahl) && [{ complete: true, getBoundingClientRect: () => ({ top: 0, bottom: 10 }) }] })
 Object.assign(window, { innerHeight: 800 })
 Object.assign(globalThis, { setInterval: (f: () => void) => takte.push(f), clearInterval: (n: number) => void (takte[n - 1] = () => {}) })
-Object.assign(Object.getPrototypeOf(dom.wurzel), { querySelectorAll: () => [] })
+/* Bilder gelten als geladen; gesucht wird nach dem Merkmal der frühen (`KACHEL_BILD_WAHL`). */
+Object.assign(Object.getPrototypeOf(dom.wurzel), {
+  complete: true,
+  querySelectorAll(this: MiniKnoten, wahl: string) { return wahl === 'img[data-kachel-bild]' ? this.finde((k) => k.tagName === 'IMG' && k.getAttribute('data-kachel-bild') !== null) : [] },
+})
 
 const { useStartdaten } = await import('../web/src/lib/start-daten.ts')
 const { paketVorab, SeitenAnsichtLazy } = await import('../web/src/components/SeitenAnsichtLazy.tsx')
@@ -81,7 +94,58 @@ const { VerpasstLeer } = await import('../web/src/components/verpasst/VerpasstLe
 const { default: EmpfehlungView } = await import('../web/src/components/empfehlung/EmpfehlungView.tsx')
 const { baueDataset } = await import('../web/src/lib/data.ts')
 const { metaDataset } = await import('../web/src/lib/routen-daten.ts')
-/* Die Pakete einmal vorab: Der Hook wartet auf sie, der erste Import dauert unter Node Sekunden. */
+const geladen = (datei: string) => module.some((u) => u.includes(`/components/${datei}`))
+const bis = async (da: () => boolean) => { for (let i = 0; i < 1500 && !da(); i++) await act(async () => { await new Promise((r) => setTimeout(r, 10)) }) }
+
+/* Ein eigener Prozess: Der Pool wird einmal je Seite geholt, ein Fehler bliebe für alle folgenden Fälle. */
+if (process.argv[2] === 'pool-fehlt') {
+  fehlt = 'empfehlung.json'
+  const wurzel = createRoot(dom.wurzel as never)
+  await act(async () => wurzel.render(h(EmpfehlungView, { data: { ...baueDataset(MOSAIK.map(titel) as never, [], [], META as never), teil: true as const } })))
+  await act(async () => { for (const f of [...takte]) f() })
+  await bis(() => dom.wurzel.textContent.includes('nicht'))
+  console.log(`FEHLERBILD ${dom.wurzel.textContent}`)
+  process.exit(0)
+}
+
+console.log('\nDas Paket der Ansicht')
+{
+  const vorher = geladen('SeitenAnsicht.tsx')
+  await paketVorab('datenbank')
+  await paketVorab('woche')
+  pruefe('Kalender und Datenbank laden keins', !geladen('SeitenAnsicht.tsx') && !geladen('NewsView.tsx'))
+  await paketVorab('verpasst')
+  const bild = (favoriten: number[]) => renderToStaticMarkup(h(SeitenAnsichtLazy, { route: { view: 'verpasst', date: HEUTE } as never, ersetze() {}, data: metaDataset(META as never), favorites: new Set(favoriten), oeffne() {} }))
+  pruefe('„Verpasst?“ ohne Favoriten: nur das kleine Paket ist da', bild([]).includes('Markiere Titel') && bild([900001]).includes('data-ladeplatz') && !bild([900001]).includes('verpasst-titel'), [bild([]).slice(0, 80), bild([900001]).slice(0, 80)])
+  pruefe('(vorher war keins geladen)', !vorher)
+}
+
+/* Die übrigen einmal vorab: Der Hook wartet auf sie, der erste Import dauert unter Node Sekunden. */
+const holtSelbst = async (view: 'abo' | 'news', datei: string) => {
+  let stand: ReturnType<typeof useStartdaten> | undefined
+  const Probe = () => { stand = useStartdaten({ view, date: HEUTE, filters: {} } as never, HEUTE); return null }
+  const wurzel = createRoot(dom.wurzel as unknown as Element)
+  await act(async () => wurzel.render(h(Probe)))
+  await bis(() => stand?.data !== undefined)
+  pruefe(`${view}: der Start holt das Paket selbst, nicht erst das Zeichnen`, geladen(datei) && stand?.data !== undefined, [geladen(datei), stand?.data !== undefined])
+  await act(async () => wurzel.unmount())
+}
+{
+  fehlt = 'meta.json'
+  const warnung = console.warn
+  console.warn = () => {}
+  const Probe = () => { useStartdaten({ view: 'abo', date: HEUTE, filters: {} } as never, HEUTE); return null }
+  const wurzel = createRoot(dom.wurzel as unknown as Element)
+  await act(async () => wurzel.render(h(Probe)))
+  await bis(() => VOLLE.every((d) => gefragt.includes(d)))
+  pruefe('fehlt meta.json, läuft der volle Weg an', VOLLE.every((d) => gefragt.includes(d)), gefragt)
+  await act(async () => wurzel.unmount())
+  await act(async () => { await new Promise((r) => setTimeout(r, 20)) })
+  console.warn = warnung
+  fehlt = ''
+}
+await holtSelbst('abo', 'SeitenAnsicht.tsx')
+await holtSelbst('news', 'NewsView.tsx')
 for (const v of ['news', 'saison', 'entdecken', 'verpasst', 'abo'] as const) await paketVorab(v)
 
 const runde = () => act(async () => { for (let i = 0; i < 5; i++) await new Promise((r) => setImmediate(r)) })
@@ -89,16 +153,20 @@ const bilderFertig = () => act(async () => { for (const f of [...takte]) f(); aw
 type Stand = ReturnType<typeof useStartdaten>
 
 /** Mountet den Hook auf der Adresse; `nachher` läuft, bevor er wieder abgebaut wird. */
-async function starte(view: string, nachher: (stand: () => Stand) => Promise<void>, title?: number): Promise<void> {
+async function starte(view: string, nachher: (stand: () => Stand, wechsle: (r: object) => Promise<void>) => Promise<void>, title?: number): Promise<void> {
   gefragt = []
   takte = []
   let stand: Stand | undefined
-  const route = { view, title, date: HEUTE, filters: {} } as never
+  let route = { view, title, date: HEUTE, filters: {} } as never
   const Probe = () => { stand = useStartdaten(route, HEUTE); return null }
   const wurzel = createRoot(dom.wurzel as unknown as Element)
   await act(async () => wurzel.render(h(Probe)))
   await runde()
-  await nachher(() => stand!)
+  await nachher(() => stand!, async (r) => {
+    route = { date: HEUTE, filters: {}, ...r } as never
+    await act(async () => wurzel.render(h(Probe)))
+    await runde()
+  })
   await act(async () => wurzel.unmount())
 }
 const volle = () => VOLLE.filter((d) => gefragt.includes(d)).length
@@ -106,7 +174,7 @@ const volle = () => VOLLE.filter((d) => gefragt.includes(d)).length
 console.log('\nStart der Reiter')
 for (const [view, datei] of [['news', 'news-kopf.json'], ['entdecken', 'entdecken-kopf.json'], ['saison', 'saison-kopf.json'], ['verpasst', 'meta.json']] as const) {
   await starte(view, async (stand) => {
-    pruefe(`${view}: die Ansicht hat Daten aus ${datei}, keine volle Datei ist angefragt`, stand().data?.teil === true && stand().voll === undefined && (view === 'verpasst' || gefragt.includes(datei)) && volle() === 0, gefragt)
+    pruefe(`${view}: die Ansicht hat Daten aus ${datei}, keine volle Datei ist angefragt`, stand().data?.teil === true && stand().voll === undefined && jeGefragt.has(datei) && volle() === 0, gefragt)
     await bilderFertig()
     await runde()
     pruefe(`${view}: nach den Bildern kommen die vollen Dateien und lösen den Ausschnitt ab`, volle() === 3 && stand().voll !== undefined && stand().data === stand().voll && stand().data?.teil === undefined, [gefragt, takte.length])
@@ -115,6 +183,16 @@ for (const [view, datei] of [['news', 'news-kopf.json'], ['entdecken', 'entdecke
 await starte('news', async (stand) => {
   pruefe('ein Titel in der Adresse: sofort alles, die Kopfdatei nicht', volle() === 3 && !gefragt.includes('news-kopf.json') && stand().voll !== undefined, gefragt)
 }, 900001)
+await starte('news', async (stand) => {
+  pruefe('News trägt Titel und Kino-Releases der Kopfdatei', stand().data?.titleById.has(900001) === true && stand().data?.releasesByTitle.get(900001)?.[0]?.slug === 'k' && stand().data?.meta.titleCount === 7)
+})
+for (const [was, r] of [['ein geöffneter Titel', { view: 'news', title: 900001 }], ['der Wechsel zur Saison', { view: 'saison' }]] as const) {
+  await starte('news', async (stand, wechsle) => {
+    const vorher = volle()
+    await wechsle(r)
+    pruefe(`${was} holt sofort die vollen Dateien, ohne auf Bilder zu warten`, vorher === 0 && volle() === 3 && stand().voll !== undefined, [vorher, gefragt])
+  })
+}
 speicher.set('favorites', '[900001]')
 await starte('verpasst', async (stand) => {
   pruefe('„Verpasst?“ mit Favoriten: die vollen Dateien ohne Warten auf Bilder', volle() === 3 && stand().voll !== undefined, gefragt)
@@ -150,6 +228,8 @@ console.log('\n„Verpasst?“')
   pruefe('ohne Favoriten: dasselbe HTML wie die volle Ansicht', leer === zeige(voll, []) && leer.includes('Markiere Titel mit dem Stern'), leer.slice(0, 200))
   const ausschnitt = zeige(metaDataset(META as never), [900001])
   pruefe('mit Favoriten und erst `meta.json`: Überschrift und Ladeplatz, kein „nichts verpasst“', ausschnitt.includes('Folge verpasst?') && ausschnitt.includes('data-ladeplatz') && !ausschnitt.includes('<p class="mt-6'), ausschnitt)
+  pruefe('ohne Favoriten und erst `meta.json`: der Satz, kein Ladeplatz', zeige(metaDataset(META as never), []) === leer)
+  pruefe('Überschrift und Einleitung im Wortlaut', leer.includes('Folge verpasst?') && leer.includes('Erschienen, aber noch nicht gesehen.'))
   const liste = zeige(voll, [900001])
   pruefe('mit dem vollen Datensatz: die Liste, kein Ladeplatz', liste.includes('Titel 900001') && !liste.includes('data-ladeplatz'))
   pruefe('mit Favoriten ohne Verpasstes: der Satz wie bisher', zeige(voll, [900077]).includes('<p class="mt-6') && !zeige(voll, [900077]).includes('data-ladeplatz'))
@@ -169,6 +249,10 @@ console.log('\n„Entdecken“')
     await nachher(wurzel)
     await act(async () => wurzel.unmount())
   }
+  await zeichne(async () => {}, ausschnitt)
+  await bilderFertig()
+  pruefe('verlässt jemand die Seite vorher, wird der Pool nicht mehr geholt', gefragt.length === 0, gefragt)
+  wahlen.clear()
   await zeichne(async (wurzel) => {
     const zuerst = knopf()
     pruefe('die Einleitung steht vor dem Pool, nichts ist angefragt', zuerst !== undefined && gefragt.length === 0, [gefragt, dom.wurzel.textContent.slice(0, 80)])
@@ -177,6 +261,11 @@ console.log('\n„Entdecken“')
     await runde()
     pruefe('danach kommt der Pool, der Titelbestand noch nicht', gefragt.join() === 'empfehlung.json', gefragt)
     const alle = bilder()
+    pruefe('und die übrigen Cover, alle an ihrem Platz', alle.join() === MOSAIK.join(), alle)
+    pruefe('gewartet wird auf die Bilder der Ansicht', [...wahlen].join() === 'main img', [...wahlen])
+    const img = dom.wurzel.finde((k) => k.tagName === 'IMG')
+    const hoch = img.filter((k) => (k.getAttribute('fetchpriority') ?? k.getAttribute('fetchPriority')) === 'high')
+    pruefe('hoher Vorrang, kein `lazy` und das Merkmal nur an den beiden, alle übrigen `lazy`', hoch.length === 2 && hoch.every((k) => k.getAttribute('loading') === null && k.getAttribute('data-kachel-bild') === '') && img.filter((k) => k.getAttribute('loading') === 'lazy').length === 22 && img.filter((k) => k.getAttribute('data-kachel-bild') !== null).length === 2, [hoch.length, img.map((k) => k.getAttribute('loading'))])
     const vorgeladen = kopfAnsichtBilder({ entdecken: { titles: ausschnitt.titles, releases: [] } }, HEUTE).entdecken!.map(([, b]) => `${b.src} ${b.srcSet} ${b.sizes}`)
     const imMosaik = dom.wurzel.finde((k) => k.tagName === 'IMG' && k.getAttribute('data-kachel-bild') !== null).map((b) => `${b.getAttribute('src')} ${b.getAttribute('srcSet') ?? b.getAttribute('srcset')} ${b.getAttribute('sizes')}`)
     pruefe('die beiden sind genau die vorgeladenen Bilder', vorgeladen.length === 2 && vorgeladen.join() === imMosaik.join(), [vorgeladen, imMosaik])
@@ -198,6 +287,12 @@ console.log('\n„Entdecken“')
   }, voll)
 }
 
+{
+  const r = spawnSync(process.execPath, [...process.execArgv, process.argv[1]!, 'pool-fehlt'], { encoding: 'utf8', timeout: 30000 })
+  const bild = /^FEHLERBILD (.*)$/m.exec(r.stdout)?.[1] ?? r.stderr.slice(-300)
+  pruefe('fehlt der Pool, sagt die Ansicht es statt der Einleitung', bild.includes('nicht') && !bild.includes('Los'), bild)
+}
+
 console.log('\nWelches Paket zu welcher Adresse gehört')
 {
   const voll = baueDataset([titel(900001)] as never, [{ slug: 'k', titleId: 900001, name: 'x', platform: 'kino', releaseType: 'movie', sources: [], schedule: { firstEpisodeDate: '2026-12-20' } }] as never, [], META as never)
@@ -210,6 +305,12 @@ console.log('\nWelches Paket zu welcher Adresse gehört')
   await paketVorab('verpasst')
   speicher.clear()
   pruefe('„Verpasst?“ mit Favoriten: die volle Ansicht', !zeige('verpasst', [900001]).includes('Markiere Titel') && zeige('verpasst', [900001]).includes('Folge verpasst?'))
+  const reiter: unknown[] = []
+  const wurzel = createRoot(dom.wurzel as never)
+  await act(async () => wurzel.render(h(SeitenAnsichtLazy, { route: { view: 'saison', date: HEUTE } as never, ersetze: (r: unknown) => void reiter.push(r), data: voll, favorites: new Set<number>(), oeffne() {} })))
+  klicke(dom.wurzel, dom.wurzel.finde((k) => k.getAttribute('role') === 'tab').at(-1)!)
+  await act(async () => wurzel.unmount())
+  pruefe('ein Klick auf „Ausblick“ stellt den Reiter der Saison um', JSON.stringify(reiter) === '[{"saison":"ausblick"}]', reiter)
   /* Das Bild im Karussell ist genau das vorgeladene (`kopfAnsichtBilder`), sonst lädt es der Browser zweimal. */
   const vorgeladen = kopfAnsichtBilder({ news: { titles: voll.titles, releases: voll.releases } }, HEUTE).news![0]![1]
   const karte = zeige('news')

@@ -192,7 +192,7 @@ function leiteAlteAdressenUm(akVon: AkVon, kennungsZeilen: KennungsZeile[], rahm
 
 /** Eine Seite je Titel: Hat er Termine, trägt sie den nächsten (sonst den letzten) samt der übrigen; sonst die schlichte Titelseite. */
 export function schreibeTitelSeiten(mitAk: { t: Title; ak: number; adresse: string }[], rahmen: SeitenRahmen, umfeldRahmen: UmfeldRahmen): void {
-  const r = { ...rahmen, before: ohneReiterListen(rahmen.before), after: ohneReiterListen(rahmen.after) }
+  const r = { ...rahmen, after: ohneReiterListen(rahmen.after) } // das Vorlade-Skript steht am Ende des Kopfs, hinter den Markern
   const grenzen = staffelListen(ladeStaffelGrenzen())
   const startdaten = ladeTitelStartBauer()
   for (const { t, ak, adresse } of mitAk) {

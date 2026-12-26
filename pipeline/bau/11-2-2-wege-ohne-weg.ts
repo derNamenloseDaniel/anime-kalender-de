@@ -5,6 +5,7 @@ import { providerName, stripAffiliate } from '../../shared/mappings-anbieter.ts'
 import { wegVerneint } from '../lib/dub-confirmed.ts'
 import { nurVomHandbeleg } from '../lib/handbeleg-weg.ts'
 import { plattformVon } from '../lib/cartoons.ts'
+import { amazonKanalName } from '../lib/amazon-kanal-name.ts'
 import type { JwDateiAngebot, JwDateiEintrag, JwDateiStaffel, JwDateiTeil } from '../lib/jw-eintrag.ts'
 
 export type JwAngebot = JwDateiTeil<JwDateiAngebot, 'anbieter' | 'art', 'url' | 'audio'>
@@ -51,9 +52,10 @@ const istAnisearchDisc = (w: WatchLink): boolean => w.kind === 'buy' && w.name =
  *
  * | Riegel | warum |
  * |---|---|
- * | nur Anbieter, die der Titel **noch nicht** hat (`vorhandeneAnbieter`) | unsere Adresse beim selben Anbieter ist die geprüfte; ein anderer Stream beantwortet die Frage nach Netflix oder Disney+ nicht (06.11.2026: 292 von 298 Titeln mit JustWatch-Angeboten blieben so ohne sie); gilt nur bei Titeln mit Stream, ohne Stream schließt jeder Bezugsweg außer dem aniSearch-Disc-Link (PR 3029, `check-disc-folgewirkung.ts`) |
+ * | nur Anbieter, die der Titel **noch nicht** hat (`vorhandeneAnbieter`) | unsere Adresse beim selben Anbieter ist die geprüfte; ein anderer Stream beantwortet die Frage nach Netflix oder Disney+ nicht (06.11.2026: 292 von 298 Titeln mit JustWatch-Angeboten blieben so ohne sie); der aniSearch-Disc-Link zählt nicht (PR 3029, `check-disc-folgewirkung.ts`) |
  * | nichts, was einmal entfernt wurde | sonst kommt ein belegtes Nein über die Hintertür zurück |
  * | „JustWatch TV" fliegt raus | die Eigenwerbung des Dienstes, führt zurück auf justwatch.com |
+ * | ohne Stream, aber mit anderem Weg: nur digitale Wege, kein Disc-Händler | ein geprüfter Weg bei einem Anbieter beantwortet die Frage nach den anderen nicht (26.12.2026) |
  * | höchstens vier je Titel | eine Liste von zwölf Amazon-Varianten beantwortet keine Frage |
  */
 export function ergaenzeWegeOhneWeg({ titles, jw, handNein, tmdbMehrdeutig, istTot, entfernt = new Set(), crNein = () => false }: {
@@ -70,8 +72,8 @@ export function ergaenzeWegeOhneWeg({ titles, jw, handNein, tmdbMehrdeutig, istT
 }) {
   let jwWege = 0
   for (const title of titles.values()) {
-    /* Mit Stream gilt `vorhandeneAnbieter`; ohne Stream schließt jeder Bezugsweg außer dem aniSearch-Disc-Link den Riegel (PR 3029). */
-    if (!(title.streams ?? []).length && (title.watchLinks ?? []).some((w) => !istAnisearchDisc(w))) continue
+    /* Ohne Stream, aber mit anderem Bezugsweg: nur digitale Wege dazu, nie ein Disc-Händler (PR 3018, PR 3029). */
+    const eigenerWeg = !(title.streams ?? []).length && (title.watchLinks ?? []).some((w) => !istAnisearchDisc(w))
     /* JustWatch findet den Titel über dieselbe TMDB-Kennung — mehrdeutig heißt auch hier: nicht verwenden. */
     if (tmdbMehrdeutig.has(String(title.id))) continue
     const b = jw[String(title.id)]
@@ -87,12 +89,15 @@ export function ergaenzeWegeOhneWeg({ titles, jw, handNein, tmdbMehrdeutig, istT
       if (istTot(a.url)) continue
       if (istAmazonMxPlayer(a.anbieter)) continue
       const name = providerName(a.anbieter)
-      if (!name || wege.some((w) => w.name === name) || da.namen.has(name)) continue
+      if (!name || wege.some((w) => w.name === name) || (!eigenerWeg && da.namen.has(name))) continue
       const plattform = plattformVon(a.anbieter)
       /* Amazon Video (Leihe, Kauf) führt zu derselben Seite wie der Prime-Weg. */
       const gleich = plattform ?? (name === 'Amazon Video' ? 'primevideo' : undefined)
       /* Derselbe Anbieter: unsere Adresse ist die geprüfte. Der Amazon-Kanal ist ein eigener Weg neben einem Handbeleg-Weg. */
       if (gleich && (/channel/i.test(a.anbieter) ? ohneHand : da.plattformen).has(gleich)) continue
+      if (eigenerWeg && stehtSchon(title, a.url, name, /channel/i.test(a.anbieter) ? undefined : gleich)) continue
+      /* Ein Kanal ist eine Amazon-Seite: Ein Nein-Handbeleg zu Prime gilt auch ihm (Towa no Yuugure, „Ton ja, nur Untertitel“). */
+      if (eigenerWeg && AMAZON.test(a.url) && wegVerneint(handNein, title.id, 'primevideo', a.url)) continue
       if (!leer && gleich && entfernt.has(`${title.id}|${gleich}`)) continue
       if (plattform && wegVerneint(handNein, title.id, plattform, a.url)) continue
       /*
@@ -110,10 +115,11 @@ export function ergaenzeWegeOhneWeg({ titles, jw, handNein, tmdbMehrdeutig, istT
       */
       const physisch = PHYSISCHE_SHOPS.test(a.anbieter)
       /* Disc ist eine eigene Runde: ein Händler kommt nur zu Titeln ohne jeden Weg (wie bisher). */
-      if (physisch && !leer) continue
-      if (!leer && ohneBelegDeutsch(a)) continue
+      if (physisch && (!leer || eigenerWeg)) continue
+      /* Am Titel ohne Stream kennzeichnen statt weglassen: Der JustWatch-Ton ist weder Beleg noch Gegenbeleg („Sprache offen“). */
+      if (!leer && !eigenerWeg && ohneBelegDeutsch(a)) continue
       /* Ohne Weg zählt der JustWatch-Ton nicht (weder Beleg noch Gegenbeleg): den Crunchyroll-Weg streicht nur ein Nein des Katalogs selbst, fehlt es, bleibt er. */
-      if (leer && CR_DIENST.test(a.anbieter) && crNein(title, a.url)) continue
+      if ((leer || eigenerWeg) && CR_DIENST.test(a.anbieter) && crNein(title, a.url)) continue
       wege.push({
         name,
         /* JustWatch hängt an Amazon-Links seine Partnerkennung (`tag=movie0c6-21`). */
@@ -126,11 +132,23 @@ export function ergaenzeWegeOhneWeg({ titles, jw, handNein, tmdbMehrdeutig, istT
       if (wege.length >= 4) break
     }
     if (!wege.length) continue
-    title.watchLinks = [...wege, ...(title.watchLinks ?? [])]
+    /* Ein geprüfter eigener Weg bleibt vorn. */
+    title.watchLinks = eigenerWeg ? [...(title.watchLinks ?? []), ...wege] : [...wege, ...(title.watchLinks ?? [])]
     jwWege += wege.length
   }
   if (jwWege) log(`${jwWege} Bezugswege aus JustWatch für Anbieter ergänzt, die der Titel noch nicht hatte`)
 }
+
+/** Führt ein Weg am Titel schon auf diese Seite oder (digital) zu diesem Anbieter? Dann ist unsere Adresse die geprüfte. */
+function stehtSchon(title: Title, url: string, name: string, plattform: string | undefined): boolean {
+  /* `13-1` benennt Kanäle mit Amazon-Adresse um; der Name am Titel kann schon die neue Form tragen. */
+  const namen = AMAZON.test(url) && !/^amazon/i.test(name) ? [name, amazonKanalName(name)] : [name]
+  return (title.watchLinks ?? []).some(
+    (w) => w.url === stripAffiliate(url) || (w.kind === 'stream' && (namen.includes(w.name) || (!!plattform && plattformVon(w.name) === plattform))),
+  )
+}
+
+const AMAZON = /\/\/[^/]*amazon\.de\//i
 
 /** Sub-Dienste mit eigener Sprachquelle (Crunchyroll, ADN, Aniverse): fehlt dort der Weg, ist das ein Befund, kein Loch. */
 const CR_DIENST = /crunchyroll/i

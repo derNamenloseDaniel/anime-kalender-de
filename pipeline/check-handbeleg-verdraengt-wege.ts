@@ -46,6 +46,11 @@ try {
     ergaenzeWegeOhneWeg({ titles: new Map([[t.id, t]]), jw: { [t.id]: { angebote: jwAngebote } }, handNein, tmdbMehrdeutig: new Set(), istTot: () => false })
     return (t.watchLinks ?? []).slice(0, (t.watchLinks ?? []).length - vorher).map((w) => w.name)
   }
+  /* Alle Wege des Titels nach dem Lauf, in Reihenfolge. */
+  const wege2 = (t: Title, handNein = new Set<string>(), entfernt = new Set<string>(), angebote = jwAngebote, crNein = () => false) => {
+    ergaenzeWegeOhneWeg({ titles: new Map([[t.id, t]]), jw: { [t.id]: { angebote } }, handNein, tmdbMehrdeutig: new Set(), istTot: () => false, entfernt, crNein })
+    return (t.watchLinks ?? []).map((w) => w.name)
+  }
   /* 09-2 legt den Weg aus dem Handbeleg an: zwei Titel ohne Stream, einer mit Stream aus der Quelle. */
   const lege = (...titles: Title[]) => {
     const checks = new Map(titles.map((t) => [`${t.id}`, { anilistId: t.id, ...rtl, dub: true, checkedAt: '2026-12-26' }]))
@@ -75,6 +80,29 @@ try {
   wendeCartoonBelegeAn([cartoon, cartoonAlt], [-401, -402].map((anilistId) => ({ anilistId, ...rtl, dub: true })))
   pruefe('Cartoon, Weg erst aus dem Beleg', wege(cartoon), OHNE_RTL)
   pruefe('Cartoon, Weg war schon da: nur der andere Anbieter', wege(cartoonAlt), ['Netflix'])
+
+  console.log('\nOhne Stream, mit geprüftem eigenem Weg')
+  const eigen = (id: number, name: string, url: string, kind = 'stream') => ({ ...titel(id), watchLinks: [{ name, url, kind }] }) as unknown as Title
+  const videobuster = eigen(900409, 'Videobuster', 'https://www.videobuster.de/x')
+  pruefe('digitale Wege kommen dazu, der Disc-Händler nicht', wege2(videobuster), ['Videobuster', 'Netflix', 'RTL+', 'RTL+ Max Amazon Channel'])
+  pruefe('zweiter Titel: derselbe Anbieter unter anderer Adresse kommt nicht doppelt', wege2(eigen(900410, 'RTL+', 'https://plus.rtl.de/hand')), ['RTL+', 'Netflix', 'RTL+ Max Amazon Channel'])
+  pruefe('dieselbe Adresse unter anderem Namen kommt nicht doppelt', wege2(eigen(900411, 'Heimkino', 'https://www.netflix.com/title/80000001')), ['Heimkino', 'RTL+', 'RTL+ Max Amazon Channel'])
+  pruefe('ein Disc-Kauf desselben Anbieters verdeckt den Stream nicht', wege2(eigen(900412, 'Netflix Shop', 'https://shop.example/x', 'buy')), ['Netflix Shop', 'Netflix', 'RTL+', 'RTL+ Max Amazon Channel'])
+  pruefe('Nein-Handbeleg gilt weiter', wege2(eigen(900413, 'Videobuster', 'https://v/y'), new Set(['900413|netflix'])), ['Videobuster', 'RTL+', 'RTL+ Max Amazon Channel'])
+  const entfernt = eigen(900414, 'Videobuster', 'https://v/z')
+  pruefe('von Hand entfernt bleibt entfernt', wege2(entfernt, new Set(), new Set(['900414|netflix'])), ['Videobuster', 'RTL+', 'RTL+ Max Amazon Channel'])
+  const crJw = [angebot('Crunchyroll', 'FLATRATE', 'https://www.crunchyroll.com/watch/G1', ['ja'])]
+  pruefe('Ton ohne Deutsch streicht am Titel ohne Stream nichts', wege2(eigen(900415, 'Videobuster', 'https://v/c'), new Set(), new Set(), crJw), ['Videobuster', 'Crunchyroll'])
+  pruefe('Nein des Crunchyroll-Katalogs streicht den Crunchyroll-Weg', wege2(eigen(900416, 'Videobuster', 'https://v/d'), new Set(), new Set(), crJw, () => true), ['Videobuster'])
+
+  const aniverse = [angebot('Aniverse Amazon Channel', 'FLATRATE', 'https://watch.amazon.de/detail?gti=neu', ['ja'])]
+  pruefe('der Kanal unter seinem neuen Namen steht schon', wege2(eigen(900417, 'Amazon Prime (Aniverse)', 'https://watch.amazon.de/detail?gti=alt'), new Set(), new Set(), aniverse), ['Amazon Prime (Aniverse)'])
+  pruefe('ein anderer Kanal daneben kommt', wege2(eigen(900418, 'Amazon Prime (ADN)', 'https://watch.amazon.de/detail?gti=alt'), new Set(), new Set(), aniverse), ['Amazon Prime (ADN)', 'Aniverse Amazon Channel'])
+  pruefe('ein Disc-Weg gleichen Namens verdeckt den Stream nicht', wege2(eigen(900419, 'Netflix', 'https://shop.example/n', 'buy')), ['Netflix', 'Netflix', 'RTL+', 'RTL+ Max Amazon Channel'])
+  pruefe('Nein-Handbeleg zu Prime gilt dem Amazon-Kanal', wege2(eigen(900420, 'Videobuster', 'https://v/e'), new Set(['900420|primevideo']), new Set(), aniverse), ['Videobuster'])
+  pruefe('Nein-Handbeleg zu Prime nimmt keine andere Seite', wege2(eigen(900421, 'Videobuster', 'https://v/f'), new Set(['900421|primevideo'])), ['Videobuster', 'Netflix', 'RTL+'])
+  const { amazonKanalName } = await import('./lib/amazon-kanal-name.ts')
+  pruefe('Kanalname', ['Aniverse Amazon Channel', 'ADN'].map(amazonKanalName), ['Amazon Prime (Aniverse)', 'Amazon Prime (ADN)'])
 
   console.log('\nMerker je Titel und Plattform')
   const { merkeHandWeg, nurVomHandbeleg } = await import('./lib/handbeleg-weg.ts')

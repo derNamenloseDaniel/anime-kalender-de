@@ -78,8 +78,8 @@ export function deSeitZeile(
       ? T('antwort.deSeitFremdPublisher', { datum: wann, publisher: e.publisher })
       : T('antwort.deSeitFremd', { datum: wann })
   }
+  if (e.spracheAngenommen) return T(e.spaetestens ? 'antwort.deAngenommenSpaetestens' : 'antwort.deAngenommen', { datum: e.publisher ? `${wann} · ${e.publisher}` : wann })
   if (e.spaetestens) return T('antwort.deSpaetestens', { datum: wann })
-  if (e.spracheAngenommen) return T('antwort.deAngenommen', { datum: e.publisher ? `${wann} · ${e.publisher}` : wann })
   /* Ein Zeitraum („10.1990 - 03.1991") bekommt kein „seit" (Stichprobe 16.09.2026). */
   if (!e.von && zeitraumOffen?.includes('-')) {
     const zeitraum = zeitraumOffen

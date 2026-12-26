@@ -2,6 +2,7 @@ import { readJson, log } from '../lib/util.ts'
 import { type Title } from '../../shared/types.ts'
 import { blockJeFolge, fremdeFolge, namensverzeichnis, type SerieMitFolgen } from '../lib/cr-fremde-serie.ts'
 import { type JwEintrag } from './11-2-2-wege-ohne-weg.ts'
+import { ohneSerienDisc } from './11-2-11-serien-disc.ts'
 
 /**
  * **JustWatch-Angebote, deren Crunchyroll-Adresse eine Folge eines anderen Titels öffnet, fallen weg** (23.12.2026): JustWatch führt an „Steins;Gate“
@@ -26,11 +27,12 @@ export function ohneFremdeFolgen(jw: Record<string, JwEintrag>, titles: Readonly
   return aus
 }
 
-/** Der gespeicherte JustWatch-Befund ohne diese Angebote; alle Runden, die daraus Wege anlegen, lesen ihn hierüber. */
+/** Der gespeicherte JustWatch-Befund ohne diese Angebote und ohne die Disc der Serie an Folgestaffeln (`ohneSerienDisc`); alle Runden, die daraus Wege anlegen, lesen ihn hierüber. */
 export function jwBefund(titles: ReadonlyMap<number, Title>): Record<string, JwEintrag> {
-  return ohneFremdeFolgen(
+  const befund = ohneFremdeFolgen(
     readJson<Record<string, JwEintrag>>('data/justwatch-audio.json', {}),
     titles,
     readJson<{ serien?: SerieMitFolgen[] }>('data/crunchyroll-dub.json', {}).serien ?? [],
   )
+  return ohneSerienDisc(befund, titles)
 }

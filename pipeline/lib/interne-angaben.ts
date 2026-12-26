@@ -26,6 +26,8 @@ export const NAMEN_AUSNAHMEN: readonly Ausnahme[] = [
   { datei: /^synopses\/[^/]+\.json$/, felder: ['de', 'en', 'satz'] },
   { datei: /^folgen\/[^/]+\.json$/, felder: ['f'] },
   { datei: /^(cartoons|ohne-synchro|ohne-synchro-namen|titles|titles-core|saison-kopf)\.json$/, felder: ['slug', 'url', 'titleDe', 'titleEn', 'titleRomaji'] },
+  /* Der Satz Handlung eines Cartoons steht am Titel und nennt Figuren; mit dem Titel wandert er in Kern, Woche und Kopfdatei. */
+  { datei: /^(cartoons|titles-core|woche|datenbank-kopf)\.json$/, felder: ['satz'] },
 ]
 
 function erlaubt(datei: string, feld: string): boolean {

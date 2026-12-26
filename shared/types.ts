@@ -452,6 +452,7 @@ export interface Title {
   /** Kennung des Titels derselben Reihe, dessen Banner übernommen wurde (`bau/banner-franchise.ts`); fehlt = eigenes Banner. */
   bannerVon?: number
   synopsis?: string
+  satz?: string // nur Cartoons: ein selbst geschriebener Satz Handlung (`data/curated/ein-satz-handlung/`); bei Anime steht er in `synopses/`
   studios?: string[]
   /** Bewertung in Prozent (aniSearch-Klarwert). */
   score?: number

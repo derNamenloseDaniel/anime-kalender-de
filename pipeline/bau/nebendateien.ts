@@ -28,6 +28,7 @@ import { eigenesJa, zaehltAlsDeutscherTermin } from '../lib/news.ts'
 import { quellenName, quellenZusammenfuehren, type Vorschlag, meldungenAus } from '../lib/meldungen.ts'
 import { mehrdeutigeMeldungenZeile, reihenZuordnungZeile } from '../lib/meldungen-ohne-release-zeilen.ts'
 import { reihenFuerKatalog } from './titel-hilfen.ts'
+import { setzeCartoonSaetze } from './handlung-satz-einbinden.ts'
 import { mitArtikeldaten, type BelegGedaechtnis } from '../lib/beleg-lesung.ts'
 import { mitUeberholtDurchTermin, sagtFolgtAusgabe } from '../lib/quelle-ueberholt.ts'
 import { behalteLesetag, ladeAdnLesetage, mitLesetag, ohneFehlzuordnung } from './adn-lesetag.ts'
@@ -210,6 +211,7 @@ export function schreibeCartoons(): void {
   verteileWege(titel, jw, ungeprueft)
   ordneCartoonReihen(titel)
   markiereCartoonReihenteile(titel)
+  setzeCartoonSaetze(titel)
   writeJson(`${OUT}/cartoons.json`, titel)
   log(`${titel.length} westliche Animationsserien geschrieben`)
 }

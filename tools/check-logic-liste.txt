@@ -979,6 +979,8 @@ pipeline/check-termine-uebersicht.ts
 pipeline/check-termine-woche-lauf.ts
 pipeline/check-time-berlin.ts
 pipeline/check-titel-namen.ts
+pipeline/check-titel-start.ts
+pipeline/check-titel-start-seitenbau.ts
 pipeline/check-titel-termin-frist.ts
 pipeline/check-titel-vor-eintrag.ts
 pipeline/check-titel-vorschau.ts
@@ -1349,3 +1351,4 @@ pipeline/check-frist-datum.ts
 pipeline/check-weg-folgen-seit.ts
 pipeline/check-news-karte-zurueckgezogen.ts
 pipeline/check-folgentitel-wikipedia.ts
+pipeline/check-erstausgabe-exklusiv.ts

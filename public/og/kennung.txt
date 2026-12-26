@@ -184,6 +184,7 @@ apothecary-diaries-s3-cour1 fa9d3729fc
 appraisal-aristocrat-s3-crunchyroll a9aa0b1530
 armed-girl-s-machiavellism-crunchyroll-de-2020-11-24 f42ab78e4f
 armed-girl-s-machiavellism-herzklopfen-betriebsausflug-der-fuenf-schw-2020-11-24 532e2a4921
+arrietty-prosieben-fun-2026-12 749e6079c9
 as-a-reincarnated-aristocrat-i-ll-use-my-appraisal-skill-to-rise-in-t-2024-04-28 a0010bd5bd
 as-a-reincarnated-aristocrat-i-ll-use-my-appraisal-skill-to-rise-in-t-2024-10-20 6337379bbb
 as-a-reincarnated-aristocrat-s1-vol1 bba7c4719b
@@ -264,7 +265,7 @@ auto-177476-netflix f3b48ebe5d
 auto-177686-disc e5d0beacd5
 auto-178025-tv-prosieben-maxx 8911ce11a7
 auto-178869-disc 6d78413fc8
-auto-178972-netflix 408f6c8f8a
+auto-178972-netflix e787a0a979
 auto-179813-netflix c143f826aa
 auto-179950-disc 62d6dfac81
 auto-180523-disc e1ad0b369f
@@ -311,6 +312,7 @@ auto-5000001-primevideo cab48b195f
 auto-5000002-joyn 906cf9433d
 auto-5000002-primevideo 0a2b7a3b47
 auto-5000003-primevideo 84ee06be96
+auto-5000004-rtlplus 7f049b480b
 auto-5027-tv-disney-channel ddb377a21e
 auto-527-disc 7f22a57344
 auto-544-disc 3867784ac6
@@ -486,7 +488,9 @@ das-band-der-unterwelt-crunchyroll-de-2026-04-04 49d31544bd
 das-band-der-unterwelt-netflix e63a4ef976
 das-band-der-unterwelt-netflix-folge-1-11 2594fa0f8d
 das-reisetagebuch-des-sammlers-crunchyroll-de-2025-10-20 bbdccb8936
+das-schloss-im-himmel-prosieben-fun-2026-12 434f0a1d28
 das-verschwinden-der-haruhi-suzumiya-crunchyroll-de-2023-06-17 91d1394503
+das-wandelnde-schloss-prosieben-fun-2026-12 f04787750f
 date-a-bullet-dead-or-bullet-blu-ray-2022-02-07 f8bfdc9ff8
 date-a-bullet-nightmare-or-queen-blu-ray-2022-02-07 f8bfdc9ff8
 dead-mount-death-play-cour-2-crunchyroll-de-2023-10-31 186938ebc8
@@ -507,6 +511,7 @@ demon-slayer-s1-primevideo de7c67c39b
 demon-slayer-s1-steelbook 8d3d09c1b1
 demon-slayer-swordsmith-village-arc-primevideo 474dab5180
 der-koenig-der-affen-limited-deluxe-edition-2022-11-25 63a26b28fa
+der-mohnblumenberg-prosieben-fun-2026-12 1bf7993f2a
 der-staerkste-held-mit-dem-mal-der-schwaeche-crunchyroll-de-2022-01-08 7ad51e6266
 detective-conan-box9 b9d3124f64
 detektei-layton-katrielles-raetselhafte-faelle-2026-10-22 aab82d3edd
@@ -630,6 +635,7 @@ kamisama-kiss-staffel-2-2026-11-15 ee399b1108
 kandagawa-jet-girls-crunchyroll-de-2022-06-15 51605d6d28
 kase-san-and-morning-glories-crunchyroll-de-2021-06-16 c4d53d79a1
 keijo-crunchyroll-de-2022-08-04 5d738a3435
+kikis-kleiner-lieferservice-prosieben-fun-2026-12 04b3310e5b
 kill-blue-crunchyroll-de-2026-09-06 1b9f8baab8
 king-s-game-crunchyroll-de-2022-06-01 c43af24858
 kishibe-rohan-netflix-2021 7932e4a071
@@ -806,6 +812,7 @@ naruto-shippuden-the-movie-5-blood-prison-2026-11-19 6d1a281381
 naruto-shippuden-the-movie-bonds-2026-11-19 2c9a457b6d
 naruto-shippuden-the-movie-die-erben-des-willens-des-feuers-2026-11-19 e2fabf7d31
 naruto-shippuden-the-ova-naruto-ein-genie-und-drei-wuensche-2026-11-19 0c47db8ee3
+nausicaae-prosieben-fun-2026-12 a1afeb4f56
 new-saga-crunchyroll-de-2025-07-23 0748b13e74
 nicht-schon-wieder-takagi-san-crunchyroll-de-2023-02-23 b9a57bfdbb
 nier-automata-ver1-1a-cour-2-crunchyroll-de-2024-10-18 5037ffe01d
@@ -813,6 +820,7 @@ nier-automata-ver1-1a-crunchyroll-de-2023-02-04 41d15bb496
 night-is-short-walk-on-girl-crunchyroll-de-2021-04-14 b27abee99f
 nina-the-starry-bride-crunchyroll-de-2024-10-07 6d5610430c
 no-guns-life-crunchyroll-de-2021-10-21 3010500ff3
+noblesse-crunchyroll-de-2020-11-18 5efe4adfe5
 nukitashi-vol1 5e45d4f0a3
 nyaight-of-the-living-cat-crunchyroll-de-2025-07-27 a22a3268c0
 one-piece-film-red-crunchyroll-de-2023-09-01 03026a4cae
@@ -847,6 +855,7 @@ pokemon-die-macht-in-uns-rtlplus f78e6eaccd
 pokemon-du-bist-dran-rtlplus fa081c1b0f
 pokemon-horizonte-s4-rtlplus 5c53be0b79
 pokemon-schwarz-und-weiss-staffel-14-16-dvd 0dd2019d66
+pom-poko-prosieben-fun-2026-12 45c3255c20
 possibly-the-greatest-alchemist-of-all-time-crunchyroll-de-2025-01-22 9ffc6bbc83
 princess-principal-2026-09-04 d61ba0bd36
 project-itoh-genocidal-organ-crunchyroll-de-2021-02-17 565f73243d
@@ -945,6 +954,7 @@ steel-ball-run-1st-stage 8a368ce39b
 steel-ball-run-2nd-3rd-stage 8a2511496e
 steel-ball-run-4th-6th-stage 08eac10f69
 steins-gate-0-2026-10-16 a490c9c3cf
+stimme-des-herzens-prosieben-fun-2026-12 3b0c613ec3
 strike-witches-s2-vol1 49dace07c3
 summer-wars-ultimate-edition 6bb9effcd0
 suzume-crunchyroll-de-2023-11-17 c5940a2432
@@ -974,6 +984,8 @@ the-dawn-of-the-witch-crunchyroll-de-2022-04-28 a246f90c89
 the-detective-is-already-dead-crunchyroll-de-2023-02-25 bcb457d168
 the-devil-is-a-part-timer-ii-2026-09-04 6d6d243b40
 the-familiar-of-zero-2026-12-04 aa62f74615
+the-faraway-paladin-crunchyroll-de-2021-11-27 9f7d4be260
+the-faraway-paladin-the-lord-of-rust-mountains-crunchyroll-de-2023-11-05 b20526c565
 the-garden-of-sinners-der-leere-tempel-crunchyroll-de-2021-12-08 06956c097f
 the-garden-of-sinners-epilog-crunchyroll-de-2021-12-08 1cfc39ba79
 the-garden-of-sinners-mordverdacht-crunchyroll-de-2021-12-08 eac6bc9ab0
@@ -999,6 +1011,7 @@ the-ribbon-hero-netflix 9dc6c7419e
 the-sky-crawlers-primevideo f5e7e8171f
 the-unaware-atelier-meister-crunchyroll-de-2025-03-30 5807c6aa76
 the-weakest-tamer-began-a-journey-to-pick-up-trash-crunchyroll-de-2024-01-13 6dba1ec6f9
+the-world-s-finest-assassin-gets-reincarnated-in-another-world-as-an-2021-11-24 0d45673a3d
 though-i-am-an-inept-villainess 2860cc3205
 thunder-3 14e0580455
 to-be-hero-x-crunchyroll-de-2025-04-05 4e7b149f58
@@ -1010,7 +1023,9 @@ tomo-chan-is-a-girl-crunchyroll-de-2023-01-26 afebcfb1d7
 tougen-anki-crunchyroll-de-2025-11-14 a867a2a0f4
 tougen-anki-part1 76c0cea334
 tougen-anki-part2 768e05903b
+traenen-der-erinnerung-prosieben-fun-2026-12 32e320cf7d
 trapped-in-a-dating-sim-s2 22f90afe82
+tribe-nine-crunchyroll-de-2023-03-07 277fec3716
 trigun-stampede-crunchyroll-de-2023-02-04 0ead64ecb6
 trigun-stargaze-crunchyroll-de-2026-01-31 b3789a3580
 tsubasa-chronicle-2-crunchyroll-de-2020-11-24 3c66f49b37
@@ -1037,6 +1052,7 @@ voltron-verteidiger-des-universums-collection-4-dvd-2009-01-26 fb40a29fe9
 voltron-verteidiger-des-universums-collection-5-dvd-2010-05-28 0d861d66a4
 voltron-verteidiger-des-universums-collection-6-dvd-2011-04-29 023b41adb1
 vom-landei-zum-schwertheiligen-2 1a6aa4cf64
+wie-der-wind-sich-hebt-prosieben-fun-2026-12 c959af26c0
 wind-breaker-crunchyroll-de-2024-04-26 a90a90e2f4
 wind-breaker-s2-vol1 6374960c6f
 wind-breaker-s2-vol2 ee02cbedab

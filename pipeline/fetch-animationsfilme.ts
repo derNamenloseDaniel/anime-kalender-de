@@ -11,7 +11,7 @@
  * Aufruf: `tsx pipeline/fetch-animationsfilme.ts [--limit N]` (N = höchstens so viele Einzelabrufe, neue zuerst)
  */
 import { fetchJson, log, readJson, sleep, warn, writeJson } from './lib/util.ts'
-import { recordSource } from './lib/health.ts'
+import { recordSource, zuSuchenMitBeleg } from './lib/health.ts'
 import { faelligeFilme, FILM_DATEI, mitAngeboten, uebernimm, type FilmAntwort, type FilmRoh } from './lib/animationsfilm-roh.ts'
 import { holeFilmkatalog, type FilmAngebot } from './lib/jw-filmkatalog.ts'
 import { todayIso } from '../shared/time.ts'
@@ -108,7 +108,7 @@ async function main(): Promise<void> {
   if (jw) mitAngeboten(bestand, jw)
 
   writeJson(FILM_DATEI, bestand)
-  recordSource('animationsfilme', dran.length - ohneAuskunft, undefined, dran.length, true)
+  recordSource('animationsfilme', dran.length - ohneAuskunft, undefined, dran.length, true, undefined, zuSuchenMitBeleg(ids.length, faellig.length))
   log(`${neu} neu, ${ohneAuskunft} ohne Auskunft · ${Object.keys(bestand).length} Filme im Rohbestand`)
 }
 

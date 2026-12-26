@@ -28,8 +28,8 @@ function gleich(name, ist, soll) {
   gleich('Läufer: die lange zuerst (ab 10 s), dann wie bestellt; jede bekommt nur die Restzeit, ohne Rest startet keine', gestartet, [['lang', 10], ['rot', 4], ['kurz', 3]])
   gleich('Läufer: von der Frist beendet oder nie gestartet ist „zeit“, nicht rot; Reihenfolge wie bestellt', e, [{ pfad: 'rot', stand: 'rot', ende: ['rot'] }, { pfad: 'kurz', stand: 'zeit', ende: ['kurz'] }, { pfad: 'nie', stand: 'zeit', ende: [] }, { pfad: 'lang', stand: 'gruen', ende: [] }])
   gestartet.length = 0
-  await fahre({ ort: { art: 'direkt', baum: '/b' }, fristMs: 99_000, pruefungen: [['nah', 2], ['fern', 5], ['lang-10', 10], ['fernste', 1], ['lang-30', 30]].map(([pfad, dauer]) => ({ pfad, tsx: false, dauer })) }, { env: {}, plaetze: 1, starte, jetzt: () => 0 })
-  gleich('Läufer: unter den langen die längste zuerst, damit keine am Ende allein läuft', gestartet.map(([pfad]) => pfad), ['lang-30', 'lang-10', 'nah', 'fern', 'fernste'])
+  await fahre({ ort: { art: 'direkt', baum: '/b' }, fristMs: 99_000, pruefungen: [['nah', 2], ['knapp', 9.9], ['lang-10', 10], ['fernste', 1], ['lang-30', 30]].map(([pfad, dauer]) => ({ pfad, tsx: false, dauer })) }, { env: {}, plaetze: 1, starte, jetzt: () => 0 })
+  gleich('Läufer: unter den langen die längste zuerst, damit keine am Ende allein läuft', gestartet.map(([pfad]) => pfad), ['lang-30', 'lang-10', 'nah', 'knapp', 'fernste'])
 }
 {
   const auftraege = []

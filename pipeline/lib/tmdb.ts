@@ -47,9 +47,11 @@ export function readOffers(de: {
 
 const FSK_VALUES: Fsk[] = [0, 6, 12, 16, 18]
 
-function parseFsk(raw: string | undefined): Fsk | undefined {
-  if (!raw) return undefined
-  const n = Number(raw.replace(/[^\d]/g, ''))
+/** Altersangabe eines Dienstes → FSK-Stufe. Ohne Ziffer („NR“, leer, fehlend) ist es keine Angabe, nie „FSK 0“. */
+export function parseFsk(raw: string | undefined): Fsk | undefined {
+  const ziffern = (raw ?? '').replace(/\D+/g, '')
+  if (!ziffern) return undefined
+  const n = Number(ziffern)
   return FSK_VALUES.includes(n as Fsk) ? (n as Fsk) : undefined
 }
 

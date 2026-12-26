@@ -15,33 +15,44 @@
   "tests": ["npx tsx pipeline/check-fsk-termin.ts"]
  },
  {
-  "name": "pipeline/bau/11-2-1-fsk-termin.ts:13 Termine ohne Freigabe zählen als Wert",
-  "aenderungen": [{ "datei": "pipeline/bau/11-2-1-fsk-termin.ts", "suche": "r.titleId === titelId && r.fsk !== undefined", "ersetze": "r.titleId === titelId", "zeile": 13 }],
+  "name": "pipeline/bau/11-2-1-fsk-termin.ts:14 Termine ohne Freigabe zählen als Wert",
+  "aenderungen": [{ "datei": "pipeline/bau/11-2-1-fsk-termin.ts", "suche": "r.titleId === titelId && r.fsk !== undefined", "ersetze": "r.titleId === titelId", "zeile": 14 }],
   "tests": ["npx tsx pipeline/check-fsk-termin.ts"]
  },
  {
-  "name": "pipeline/bau/11-2-1-fsk-termin.ts:13 Termine anderer Titel zählen mit",
-  "aenderungen": [{ "datei": "pipeline/bau/11-2-1-fsk-termin.ts", "suche": "r.titleId === titelId && r.fsk !== undefined", "ersetze": "r.fsk !== undefined", "zeile": 13 }],
+  "name": "pipeline/bau/11-2-1-fsk-termin.ts:14 Termine anderer Titel zählen mit",
+  "aenderungen": [{ "datei": "pipeline/bau/11-2-1-fsk-termin.ts", "suche": "r.titleId === titelId && r.fsk !== undefined", "ersetze": "r.fsk !== undefined", "zeile": 14 }],
   "tests": ["npx tsx pipeline/check-fsk-termin.ts"]
  },
  {
-  "name": "pipeline/bau/11-2-1-fsk-termin.ts:14 Widerspruch gilt (erster Wert gewinnt)",
-  "aenderungen": [{ "datei": "pipeline/bau/11-2-1-fsk-termin.ts", "suche": "werte.size === 1 ?", "ersetze": "werte.size >= 1 ?", "zeile": 14 }],
+  "name": "pipeline/bau/11-2-1-fsk-termin.ts:15 Widerspruch gilt (erster Wert gewinnt)",
+  "aenderungen": [{ "datei": "pipeline/bau/11-2-1-fsk-termin.ts", "suche": "werte.size === 1 ?", "ersetze": "werte.size >= 1 ?", "zeile": 15 }],
   "tests": ["npx tsx pipeline/check-fsk-termin.ts"]
  },
  {
-  "name": "pipeline/bau/11-2-1-fsk-termin.ts:25 vorhandene Freigabe wird überschrieben",
-  "aenderungen": [{ "datei": "pipeline/bau/11-2-1-fsk-termin.ts", "suche": "if (t.fsk !== undefined || tmdbFsk(t.id) !== undefined) continue", "ersetze": "if (tmdbFsk(t.id) !== undefined) continue", "zeile": 25 }],
+  "name": "pipeline/bau/11-2-1-fsk-termin.ts:47 vorhandene Freigabe wird überschrieben",
+  "aenderungen": [{ "datei": "pipeline/bau/11-2-1-fsk-termin.ts", "suche": "if (t.fsk !== undefined || tmdbFsk(t.id) !== undefined) continue", "ersetze": "if (tmdbFsk(t.id) !== undefined) continue", "zeile": 47 }],
   "tests": ["npx tsx pipeline/check-fsk-termin.ts"]
  },
  {
-  "name": "pipeline/bau/11-2-1-fsk-termin.ts:25 TMDB-Freigabe wird nicht geachtet",
-  "aenderungen": [{ "datei": "pipeline/bau/11-2-1-fsk-termin.ts", "suche": "if (t.fsk !== undefined || tmdbFsk(t.id) !== undefined) continue", "ersetze": "if (t.fsk !== undefined) continue", "zeile": 25 }],
+  "name": "pipeline/bau/11-2-1-fsk-termin.ts:47 TMDB-Freigabe wird nicht geachtet",
+  "aenderungen": [{ "datei": "pipeline/bau/11-2-1-fsk-termin.ts", "suche": "if (t.fsk !== undefined || tmdbFsk(t.id) !== undefined) continue", "ersetze": "if (t.fsk !== undefined) continue", "zeile": 47 }],
   "tests": ["npx tsx pipeline/check-fsk-termin.ts"]
  },
  {
-  "name": "pipeline/bau/11-2-1-fsk-termin.ts:29 Kennzeichnung fehlt",
-  "aenderungen": [{ "datei": "pipeline/bau/11-2-1-fsk-termin.ts", "suche": "    t.fskQuelle = 'termin'\n", "ersetze": "", "zeile": 29 }],
+  "name": "pipeline/bau/11-2-1-fsk-termin.ts:53 Kennzeichnung fehlt",
+  "aenderungen": [{ "datei": "pipeline/bau/11-2-1-fsk-termin.ts", "suche": "    t.fskQuelle = 'termin'\n", "ersetze": "", "zeile": 53 }],
   "tests": ["npx tsx pipeline/check-fsk-termin.ts"]
- }
+ },
+ {"name":"pipeline/bau/11-2-1-fsk-termin.ts:50 Aufrufer: Serienseite entfällt","aenderungen":[{"datei":"pipeline/bau/11-2-1-fsk-termin.ts","suche":": fskAusAdnSerie(t, alter)","ersetze":": undefined","zeile":50}],"tests":["npx tsx pipeline/check-fsk-termin.ts"]},
+ {"name":"pipeline/bau/11-2-1-fsk-termin.ts:50 Serienseite entscheidet trotz widersprüchlicher Termine","aenderungen":[{"datei":"pipeline/bau/11-2-1-fsk-termin.ts","suche":"const stufe = termine ? fskAusTerminen(t.id, termine) : fskAusAdnSerie(t, alter)","ersetze":"const stufe = (termine && fskAusTerminen(t.id, termine)) || fskAusAdnSerie(t, alter)","zeile":50}],"tests":["npx tsx pipeline/check-fsk-termin.ts"]},
+ {"name":"pipeline/bau/11-2-1-fsk-termin.ts:50 Serienseite geht dem Termin vor","aenderungen":[{"datei":"pipeline/bau/11-2-1-fsk-termin.ts","suche":"const stufe = termine ? fskAusTerminen(t.id, termine) : fskAusAdnSerie(t, alter)","ersetze":"const stufe = fskAusAdnSerie(t, alter) ?? (termine ? fskAusTerminen(t.id, termine) : undefined)","zeile":50}],"tests":["npx tsx pipeline/check-fsk-termin.ts"]},
+ {"name":"pipeline/bau/11-2-1-fsk-termin.ts:28 Format-Bedingung entfernt","aenderungen":[{"datei":"pipeline/bau/11-2-1-fsk-termin.ts","suche":"if (titel.format !== 'TV' && titel.format !== 'ONA') return undefined","ersetze":"","zeile":28}],"tests":["npx tsx pipeline/check-fsk-termin.ts"]},
+ {"name":"pipeline/bau/11-2-1-fsk-termin.ts:28 ONA zählt nicht","aenderungen":[{"datei":"pipeline/bau/11-2-1-fsk-termin.ts","suche":"titel.format !== 'ONA'","ersetze":"titel.format !== 'MOVIE'","zeile":28}],"tests":["npx tsx pipeline/check-fsk-termin.ts"]},
+ {"name":"pipeline/bau/11-2-1-fsk-termin.ts:31 Anbieter egal","aenderungen":[{"datei":"pipeline/bau/11-2-1-fsk-termin.ts","suche":"s.platform === 'adn' ?","ersetze":"true ?","zeile":31}],"tests":["npx tsx pipeline/check-fsk-termin.ts"]},
+ {"name":"pipeline/bau/11-2-1-fsk-termin.ts:31 Folgen-Link erbt","aenderungen":[{"datei":"pipeline/bau/11-2-1-fsk-termin.ts","suche":"\\/?(?:[?#]|$)/","ersetze":"/","zeile":31}],"tests":["npx tsx pipeline/check-fsk-termin.ts"]},
+ {"name":"pipeline/bau/11-2-1-fsk-termin.ts:31 Schrägstrich am Ende nicht erlaubt","aenderungen":[{"datei":"pipeline/bau/11-2-1-fsk-termin.ts","suche":"\\/?(?:[?#]|$)/","ersetze":"(?:[?#]|$)/","zeile":31}],"tests":["npx tsx pipeline/check-fsk-termin.ts"]},
+ {"name":"pipeline/bau/11-2-1-fsk-termin.ts:31 Slug nicht erlaubt","aenderungen":[{"datei":"pipeline/bau/11-2-1-fsk-termin.ts","suche":"(?:-[^/?#]*)?","ersetze":"","zeile":31}],"tests":["npx tsx pipeline/check-fsk-termin.ts"]},
+ {"name":"pipeline/bau/11-2-1-fsk-termin.ts:35 Widerspruch zweier Seiten: erster Wert","aenderungen":[{"datei":"pipeline/bau/11-2-1-fsk-termin.ts","suche":"return werte.size === 1 ? [...werte][0] : undefined\n}\n\n/** Läuft","ersetze":"return [...werte][0]\n}\n\n/** Läuft","zeile":35}],"tests":["npx tsx pipeline/check-fsk-termin.ts"]},
+ {"name":"pipeline/bau/11-2-1-fsk-termin.ts:21 Katalog nicht gelesen","aenderungen":[{"datei":"pipeline/bau/11-2-1-fsk-termin.ts","suche":"['data/adn-catalog.json', 'data/adn.json']","ersetze":"['data/adn.json']","zeile":21}],"tests":["npx tsx pipeline/check-fsk-termin.ts"]}
 ]

@@ -7,7 +7,7 @@ Abschnitt „JustWatch-Ton je Seite“. Unsere Messung (Handbeleg, Meldung der E
 <!-- anime:start -->
 ## Anime
 
-Flagge „Deutsch“: 50 Wege, nur Hinweis: 1.
+Flagge „Deutsch“: 49 Wege, nur Hinweis: 1.
 
 JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine Flagge): mehrere Staffeln 8, Mehrteiler 25.
 
@@ -16,7 +16,7 @@ JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine
 | aniverse | 2 | 0 | 0.0 % | Flagge |
 | crunchyroll | 9 | 0 | 0.0 % | Flagge |
 | disneyplus | 15 | 0 | 0.0 % | Flagge |
-| primevideo | 145 | 0 | 0.0 % | Flagge |
+| primevideo | 146 | 0 | 0.0 % | Flagge |
 
 ### Widersprüche (0)
 
@@ -227,7 +227,7 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Blast of Tempest (14075) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.f3d8651f-a97c-487d-aa7d-fe3687260db9 | ja |
 | Girls & Panzer (14131) | Amazon Prime Video | amazon:amzn1.dv.gti.64cb8090-6003-4494-992d-fcc9e372cd66 | ja |
 | Girls & Panzer (14131) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.e8b7906d-c17f-4fbc-ac1f-361abfae39d5 | ja |
-| Hanasaku Iroha the Movie: Home Sweet Home (14175) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.5d29727c-d196-45af-9935-f1b9ca27fa22 | nein |
+| Hanasaku Iroha the Movie: Home Sweet Home (14175) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.5d29727c-d196-45af-9935-f1b9ca27fa22 | ja |
 | Detektiv Conan: Detektiv auf hoher See (14735) | Crunchyroll | crunchyroll:GWDU8PZ8G | ja |
 | Detektiv Conan: Detektiv auf hoher See (14735) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.8015f388-a711-4bab-9091-de3995b6960a | ja |
 | Detektiv Conan: Detektiv auf hoher See (14735) | Amazon Video | amazon:amzn1.dv.gti.18b90e10-94f8-6846-7c60-706a338f1ee3 | ja |
@@ -310,7 +310,7 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Project Itoh: The Empire of Corpses (20965) | Crunchyroll | crunchyroll:G0DUN3D8G | ja |
 | Project Itoh: The Empire of Corpses (20965) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.30b90e04-2dc1-beaf-1dda-2135aa3f5ee5 | ja |
 | Yamada-kun & the 7 Witches (20966) | Crunchyroll | crunchyroll:GYQWK9E9Y | ja |
-| Yamada-kun & the 7 Witches (20966) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.18857412-67bb-4be6-8b32-3cce7230dcc5 | nein |
+| Yamada-kun & the 7 Witches (20966) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.18857412-67bb-4be6-8b32-3cce7230dcc5 | ja |
 | Der Junge und das Biest (20981) | RTL+ Max Amazon Channel | amazon:amzn1.dv.gti.ce40960b-efa3-4020-a529-a3d7e2cfa9f7 | ja |
 | Der Junge und das Biest (20981) | MUBI Amazon Channel | amazon:amzn1.dv.gti.8391117f-289b-45e4-83fa-dbf3099a7c0f | ja |
 | Der Junge und das Biest (20981) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.95cb435f-161a-455a-af63-2c8babd37a91 | ja |
@@ -589,7 +589,6 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | The Dawn of the Witch (133175) | Crunchyroll | crunchyroll:GMKUX8D78 | ja |
 | The Dawn of the Witch (133175) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.5bff1017-b719-414f-affc-d9443bedd596 | ja |
 | Dragon Ball Super: Super Hero (133898) | Crunchyroll | crunchyroll:G2XU041M5 | nein |
-| Dragon Ball Super: Super Hero (133898) | RTL+ Max Amazon Channel | amazon:amzn1.dv.gti.b7e226ee-ce27-4f7b-bc33-0723bca5ac99 | ja |
 | Deep Insanity: The Lost Child (136947) | Crunchyroll | crunchyroll:GVWU097PN | ja |
 | Deep Insanity: The Lost Child (136947) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.6ef36287-256e-4492-a058-19360a14c8b6 | nein |
 | Fruits Basket: Prelude (136192) | Crunchyroll | crunchyroll:GMEE00119156DEDE | ja |
@@ -840,14 +839,15 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Miraculous World: Shanghai, die Legende von Ladydragon (10017074) | Disney Plus | disney:entity-69553fcf-b2e8-4066-a37c-f90d1d8a1221 | nein |
 | Detektiv Conan: Lovestory im Polizeihauptquartier - Am Abend vor der Hochzeit (10017859) | Crunchyroll | crunchyroll:GZ7UVE793 | nein |
 | Attack on Titan: The Last Attack (10019527) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.1af3f16e-7da6-4d78-aac7-1713988ecd89 | nein |
+| Das letzte Einhorn (5000004) | RTL+ Max Amazon Channel | amazon:amzn1.dv.gti.deb8e669-bac0-6eef-5626-4aed63b63bcd | nein |
 <!-- anime:end -->
 
 <!-- cartoons:start -->
 ## Cartoons
 
-Flagge „Deutsch“: 27 Wege, nur Hinweis: 0.
+Flagge „Deutsch“: 28 Wege, nur Hinweis: 0.
 
-JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine Flagge): mehrere Staffeln 209, Mehrteiler 1.
+JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine Flagge): mehrere Staffeln 211, Mehrteiler 1.
 
 | Anbieter | mit eigener Messung | Widersprüche | Anteil | Anzeige |
 |---|---|---|---|---|
@@ -859,7 +859,7 @@ JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine
 | Titel | Anbieter | Adresse | JustWatch | Gemessen |
 |---|---|---|---|---|
 
-### Kandidaten für neue Wege (132)
+### Kandidaten für neue Wege (133)
 
 JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „Weg ohne Kennung“: ein Weg zum Anbieter steht, seine Adresse trägt aber keine Seitenkennung.
 
@@ -997,4 +997,5 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Doktor Dolittle (-14789) | Kixi Select Amazon Channel | amazon:amzn1.dv.gti.ca8b9f87-41fb-48bb-89ff-885e8964764e | nein |
 | Captain Scarlet und die Rache der Mysterons (-486) | FlimmerkisteTV Amazon Channel | amazon:amzn1.dv.gti.25ba45ee-1394-40ec-8545-9350058fb394 | nein |
 | Die Peanuts Classics (-335652) | Apple TV Amazon Channel | amazon:amzn1.dv.gti.e67273cb-f2c7-459b-b371-3e4fdca94a1b | nein |
+| Kiwi & Strit (-88128) | ARD Plus Amazon channel  | amazon:amzn1.dv.gti.428fabdc-8ad4-4c2d-a5af-bb9dd517f056 | nein |
 <!-- cartoons:end -->

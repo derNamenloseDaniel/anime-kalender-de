@@ -1,8 +1,8 @@
 {
-  "stand": "2026-12-25",
+  "stand": "2026-12-26",
   "bestand": {
-    "inReihen": 3051,
-    "reihen": 825,
+    "inReihen": 3055,
+    "reihen": 827,
     "pruefliste": [
       {
         "art": "verschmilzt",
@@ -1586,7 +1586,7 @@
     ]
   },
   "katalog": {
-    "inReihen": 12091,
+    "inReihen": 12084,
     "reihen": 3072,
     "pruefliste": [
       {
@@ -3006,7 +3006,7 @@
           {
             "id": 8644,
             "name": "Sylvanian Families",
-            "titel": 13
+            "titel": 12
           },
           {
             "id": 182157,

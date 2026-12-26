@@ -20,6 +20,8 @@ import { tempLauf } from './temp-lauf.mjs'
 import { STEHT, kapselBefehl } from './zug-tests-kapsel.mjs'
 
 const MINDEST_REST_S = 1
+/** Ab dieser Messdauer startet eine Prüfung vor allen anderen: Finge sie spät an, liefe sie am Ende allein weiter. */
+const LANG_S = 10
 /** Die Kapsel beendet sich selbst; der Läufer greift erst danach ein. */
 const KAPSEL_RESERVE_S = 5
 /** Obergrenze für das Vorwärmen, es läuft neben den ersten Prüfungen her. */
@@ -68,10 +70,19 @@ function vorwaermen(ort, pfade) {
 
 const stehtKapsel = (teile) => teile.some(([, d]) => String(d).includes(STEHT))
 
-/** Fährt `pruefungen` (längste zuerst, damit keine lange am Ende allein läuft); `starte(auftrag, fristS)` und `jetzt()` sind für Tests einspeisbar. */
+/**
+ * Startreihenfolge: erst die langen, dann wie bestellt (das Tor bestellt die nächsten zuerst). Läuft die Frist ab, fehlen so die entfernten. „Längste zuerst“ für alle
+ * ließ die kurzen liegen, gleich wie nah: bei PR 8192 159 der näheren Hälfte, jetzt keine; der ganze Durchgang dauert dafür bis zu 3 s länger (an den Messdauern gerechnet).
+ */
+function startfolge(pruefungen) {
+  const lang = pruefungen.filter((p) => p.dauer >= LANG_S).sort((a, b) => b.dauer - a.dauer)
+  return [...lang, ...pruefungen.filter((p) => p.dauer < LANG_S)]
+}
+
+/** Fährt `pruefungen` in der `startfolge`; `starte(auftrag, fristS)` und `jetzt()` sind für Tests einspeisbar. */
 export async function fahre({ ort, fristMs, pruefungen }, { env = process.env, plaetze = PLAETZE, starte = starteMitWiederholung, jetzt = () => performance.now() } = {}) {
   const ende = jetzt() + fristMs
-  const reihe = [...pruefungen].sort((a, b) => b.dauer - a.dauer)
+  const reihe = startfolge(pruefungen)
   const mitTypen = reihe.filter((p) => p.tsx).map((p) => p.pfad)
   // Ohne tsx wäre jede TypeScript-Prüfung rot, hier und in der Gegenprobe, und zählte dann als „schon auf zug rot“
   const pakete = ort.art === 'direkt' ? join(ort.baum, 'node_modules') : (ort.pakete ?? '')

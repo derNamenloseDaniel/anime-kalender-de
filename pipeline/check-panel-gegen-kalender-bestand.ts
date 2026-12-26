@@ -11,7 +11,7 @@ import { readFileSync } from 'node:fs'
 import { expandEvents, istErschienen } from '../shared/logic.ts'
 import { fuerBesucher } from '../shared/nur-deutsch.ts'
 import { staffelVersatz } from '../shared/staffel-versatz.ts'
-import { todayIso } from '../shared/time.ts'
+import { toIsoDate } from '../shared/time.ts'
 import type { Release, Title } from '../shared/types.ts'
 import { berechneAntwort } from '../web/src/components/detail/antwort-berechnen.ts'
 import { titelMitTerminBereichen } from '../web/src/components/detail/stream-bereiche.ts'
@@ -22,7 +22,7 @@ import { melde } from './lib/quarantaene.ts'
 
 const lies = <T>(datei: string): T => JSON.parse(readFileSync(new URL(`../public/data/${datei}`, import.meta.url), 'utf8')) as T
 const jetzt = new Date(lies<{ generatedAt: string }>('meta.json').generatedAt)
-const heute = todayIso(jetzt)
+const heute = toIsoDate(jetzt)
 const titel = [...lies<Title[]>('titles.json'), ...lies<Title[]>('cartoons.json')]
 const releases = lies<Release[]>('releases.json')
 const jeTitel = new Map<number, Release[]>()

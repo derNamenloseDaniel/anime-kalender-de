@@ -6,6 +6,8 @@ export function ergaenzeWegeVonHand({ titles }: {
   titles: Map<number, Title>
 }) {
   for (const entry of loadWatchLinks()) {
+    /* Cartoons (negative Kennung) liegen nicht in dieser Zuordnung; ihre Handwege setzt `ergaenzeCartoonHandWege`. */
+    if (entry.anilistId < 0) continue
     const title = titles.get(entry.anilistId)
     if (!title) {
       warn(`watch-links.yaml: AniList-ID ${entry.anilistId} (${entry.title ?? '?'}) ist unbekannt`)

@@ -32,7 +32,7 @@ meiner Arbeitsweise (dann sofort die Regel schärfen)? **Neuheit ist keine Dring
 bei jeder Nachricht wechselt, hinterlässt nur halbe Sachen. Real am 07.09.2026: drei Prompts in
 drei Minuten, drei Vollwechsel, nichts fertig; Daniel: „du sollst nicht immer wechseln, du hast
 vorher an anderer aufgabe gearbeitet." Die vier Schubladen, die Abarbeitungsreihenfolge und was
-ein „sicherer Stand" ist, stehen im Skill `neue-prompts-einordnen`.
+ein „sicherer Stand" ist, stehen im Blatt `prompt-eingang`.
 
 **Und die Einordnung wird angesagt, bevor irgendetwas anderes passiert:** erste Zeile der
 nächsten Antwort, vor jedem Werkzeugaufruf, in ein bis zwei Sätzen — wie ich den Prompt
@@ -48,4 +48,4 @@ Datei zum Gegenlesen), steht das **oben in derselben Antwort**: was fertig ist, 
 um es zu sehen, und **ob die übrigen Punkte es noch anfassen**. Nur wenn nicht, lohnt sein Blick
 jetzt — sonst prüft er, was ich gleich überschreibe. Daniel, 07.09.2026: „während du noch mit
 2-10 beschäftigt bist bereits parallel zu deiner arbeit schon feedback zu 1 geben … nicht erst
-ganz am ende der 10 aufgaben." Formulierung und Ausnahme im Skill `neue-prompts-einordnen`.
+ganz am ende der 10 aufgaben." Formulierung und Ausnahme im Blatt `prompt-eingang`.

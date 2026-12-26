@@ -4,8 +4,8 @@
 
 *Fortsetzung eines Abschnitts aus der alten SKILL.md.*
 
-**Dazu gehört, den Weg dorthin zu ebnen.** Der Skill `befehle-fuer-daniel` sagt, wie ein Befehl
-aussehen muss, damit er bei ihm funktioniert; `links-im-windows-client` sagt, wie die Datei
+**Dazu gehört, den Weg dorthin zu ebnen.** Das Blatt `system-und-sicherheit` sagt, wie ein Befehl
+aussehen muss, damit er bei ihm funktioniert; `texte-und-links` sagt, wie die Datei
 klickbar wird. Ein Messskript, dessen Link ins Leere zeigt, ist keine Messung — auch das ist in
 derselben Nacht passiert.
 

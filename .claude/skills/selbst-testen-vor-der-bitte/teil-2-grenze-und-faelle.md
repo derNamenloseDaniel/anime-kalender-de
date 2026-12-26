@@ -31,7 +31,7 @@ beide wären an der Prüffrage oben gescheitert.
 - `pruefen-und-belegen` — dort geht es um **Aussagen**, hier um **Bitten**. Der Unterschied ist
   der Auslöser: Dieser Skill greift, sobald eine Antwort einen Link, einen Befehl, einen
   Testfall oder eine Frage an Daniel enthält.
-- `befehle-fuer-daniel` — wie ein Befehl aussehen muss, damit er bei ihm läuft. Ob er läuft,
+- Blatt `system-und-sicherheit` — wie ein Befehl aussehen muss, damit er bei ihm läuft. Ob er läuft,
   klärt dieser Skill.
 
 ## Eine schnelle Rückmeldung ersetzt keinen Test — sie verdeckt, dass er fehlt

@@ -31,6 +31,9 @@ concurrency:
   cancel-in-progress: false
 
 env:
+  # Stehender git fetch: nach 60 s abbrechen, der Checkout versucht es erneut (tools/git-frist.mjs)
+  GIT_HTTP_LOW_SPEED_LIMIT: '1000'
+  GIT_HTTP_LOW_SPEED_TIME: '60'
   LAUF_ZWECK: 'Wöchentlicher Tiefendurchlauf über alle Quellen von anime-kalender.de'
   LAUF_ZIEL: 'ADN-Katalog, Sprecher, Crunchyroll-Synchro, aniSearch, TMDB, JustWatch und Link-Prüfung auffrischen'
   LAUF_TOKEN: ${{ secrets.LAUF_TOKEN }}

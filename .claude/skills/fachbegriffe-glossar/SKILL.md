@@ -1,6 +1,6 @@
 ---
 name: fachbegriffe-glossar
-description: "Etablierte Fachbegriffe statt Eindeutschungen, mit Daniels Korrekturliste. Bei deutschem Text über Technik: Kommentare, Commits, Doku, Oberflächen, Chat."
+description: "Deutscher Text über Technik: Daniels beanstandete Wörter."
 ---
 
 # Fachbegriffe: das etablierte Wort, nicht das selbst gebaute

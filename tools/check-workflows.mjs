@@ -25,6 +25,7 @@ import { parse } from 'yaml'
 import { OHNE_BEFUND } from './oder-true-ausnahmen.mjs'
 import { pruefe as pruefeOderTrue, sammleFunde, zaehleArten } from './oder-true-wache.mjs'
 import { AUSNAHMEN as COE_AUSNAHMEN, pruefeContinueOnError } from './coe-pruefschritt-wache.mjs'
+import { pruefeGitFrist } from './git-frist.mjs'
 import { AUSNAHMEN as MELDUNG_AUSNAHMEN, pruefeMeldung } from './coe-meldung-wache.mjs'
 
 const DIR = resolve(process.cwd(), '.github/workflows')
@@ -609,6 +610,11 @@ const coeMeldung = pruefeMeldung(process.cwd())
 coeMeldung.meldungen.forEach((meldung) => console.error(meldung))
 fehler += coeMeldung.meldungen.length
 console.log(`✓ coe-meldung: ${MELDUNG_AUSNAHMEN.length} Ausnahmen, ${coeMeldung.treffer} stille Schritte von ${coeMeldung.geduldet} mit continue-on-error`)
+
+const gitFrist = pruefeGitFrist(process.cwd())
+gitFrist.meldungen.forEach((meldung) => console.error(meldung))
+fehler += gitFrist.meldungen.length
+console.log(`✓ git-frist: ${gitFrist.geprueft} Workflows mit Checkout geprüft`)
 
 if (fehler) {
   console.error(`\n${fehler} Problem(e) in den Workflow-Dateien.`)

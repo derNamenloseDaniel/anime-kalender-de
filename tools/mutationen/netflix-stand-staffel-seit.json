@@ -7,5 +7,5 @@
   {"name":"pruefstand.mjs:204 gelesene Netflix-Zählung ohne Staffeln","tests":["node tools/netflix-stand-staffel-seit.test.mjs"],"aenderungen":[{"datei":"tools/pruefstand.mjs","zeile":204,"suche":"new Set(['anbieter', 'anbieter-gerechnet'])","ersetze":"new Set(['anbieter-gerechnet'])"}]},
   {"name":"pruefstand.mjs:204 gerechnete Netflix-Zählung ohne Staffeln","tests":["node tools/netflix-stand-staffel-seit.test.mjs"],"aenderungen":[{"datei":"tools/pruefstand.mjs","zeile":204,"suche":"new Set(['anbieter', 'anbieter-gerechnet'])","ersetze":"new Set(['anbieter'])"}]},
   {"name":"pruefstand.mjs:220 eigene Zählung geht mit","tests":["node tools/netflix-stand-staffel-seit.test.mjs"],"aenderungen":[{"datei":"tools/pruefstand.mjs","zeile":220,"suche":"NETFLIX_ZAEHLUNG.has(wert?.laut)","ersetze":"true"}]},
-  {"name":"melder.js:2352 Wiedervorlage öffnet die Reihe nicht mehr","tests":["node tools/netflix-stand-staffel-seit.test.mjs"],"aenderungen":[{"datei":"extension/melder.js","zeile":2352,"suche":"if (offene.some((st) => st.zustand === 'erneut')) return true","ersetze":""}]}
+  {"name":"melder.js:2351 Wiedervorlage öffnet die Reihe nicht mehr","tests":["node tools/netflix-stand-staffel-seit.test.mjs"],"aenderungen":[{"datei":"extension/melder.js","zeile":2351,"suche":"if (offene.some((st) => st.zustand === 'erneut')) return true","ersetze":""}]}
 ]

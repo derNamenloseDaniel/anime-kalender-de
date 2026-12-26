@@ -378,16 +378,16 @@ function schluss() {
   {
     const code = schneide('gruppeOffen')
     const SEIT = '2026-09-24T16:11:12.558Z'
-    function offen({ meldungen = {}, staffeln = [{ nr: 1, offen: true, zustand: 'erneut', seit: SEIT }] }) {
+    function offen({ meldungen = {}, mitStaffel = true, staffeln = [{ nr: 1, offen: true, zustand: 'erneut', seit: SEIT }] }) {
       const kontext = {
         offeneTitel: { 1: { staffeln } },
-        MELDUNGEN: new Map([['1', { jeFolge: new Map(Object.entries(meldungen).map(([id, am]) => [id, { am }])) }]]),
+        MELDUNGEN: new Map([['1', { jeFolge: new Map(Object.entries(meldungen).map(([id, am]) => [id, { am, mit: mitStaffel ? am : undefined }])) }]]),
         DURCHLAUF: { gemeldet: new Set() },
         gruppe: [{ videoId: 11 }, { videoId: 12 }, { videoId: 13 }],
         ergebnis: null,
       }
       vm.createContext(kontext)
-      vm.runInContext(`${code}\nergebnis = gruppeOffen(1, gruppe)`, kontext)
+      vm.runInContext(`${WAHL}\n${code}\nergebnis = gruppeOffen(1, gruppe)`, kontext)
       return kontext.ergebnis
     }
     pruefe('Hochzeit: Folgen nur im August gemeldet, Wiedervorlage heute → offen', offen({ meldungen: { 11: '2026-08-22', 12: '2026-08-22', 13: '2026-08-22' } }) === true)
@@ -401,6 +401,12 @@ function schluss() {
     pruefe('eine Folge ohne Meldung → offen', offen({ meldungen: { 11: '2026-09-24T17:00:00Z', 12: '2026-09-24T17:00:00Z' } }) === true)
     pruefe('ohne offene Staffel beim Titel → nie offen', offen({ staffeln: [{ nr: 1, offen: false }] }) === false)
     pruefe('ohne Wiedervorlage: gemeldet ist gemeldet, egal wann', offen({ staffeln: [{ nr: 1, offen: true, zustand: 'melden' }], meldungen: { 11: '2026-08-22', 12: '2026-08-22', 13: '2026-08-22' } }) === false)
+    /* Meldungen ohne Staffel (26.12.2026): bei zwei Staffeln bleibt die Gruppe offen, bei einer nicht. */
+    const alle3 = { 11: '2026-12-25', 12: '2026-12-25', 13: '2026-12-25' }
+    const zwei = [{ nr: 1, offen: false }, { nr: 2, offen: true, zustand: 'melden' }]
+    pruefe('zwei Staffeln, ohne Staffel gemeldet → offen', offen({ staffeln: zwei, meldungen: alle3, mitStaffel: false }) === true)
+    pruefe('zwei Staffeln, mit Staffel gemeldet → fertig', offen({ staffeln: zwei, meldungen: alle3 }) === false)
+    pruefe('eine Staffel, ohne Staffel gemeldet → fertig', offen({ staffeln: [zwei[1]], meldungen: alle3, mitStaffel: false }) === false)
     /* Steel Ball Run (25.09.2026): ONA mit einer Folge → in der Liste `film: true`, sonst nichts. */
     const film = { nr: 1, offen: true, film: true, zustand: 'erneut', seit: '2026-09-25' }
     pruefe('nur ein offener Film-Eintrag → trotzdem offen', offen({ staffeln: [film] }) === true)

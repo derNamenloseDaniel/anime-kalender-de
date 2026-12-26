@@ -20,8 +20,8 @@ bevor die Antwort rausgeht.
 Zielort: im Skill des betroffenen Werkzeugs, in `ai_agent_learnings.md`, in der
 Projekt-`CLAUDE.md`, im Memory oder als Kommentar direkt neben dem Code. Wo möglich zusätzlich
 als Test oder Zusicherung, damit sie im Weg steht statt überlesen zu werden. Gibt es keinen
-passenden Skill, wird einer angelegt. Vorgehen und Zielwahl stehen im Skill
-`erkenntnisse-festhalten`. Faustregel: **Jede Hürde darf genau einmal kosten.**
+passenden Skill, wird einer angelegt. Vorgehen und Zielwahl stehen im Blatt
+`regeln-pflegen`. Faustregel: **Jede Hürde darf genau einmal kosten.**
 
 **Eine Korrektur von Daniel gilt der Regel, nicht dem Einzelfall:** Korrigiert er eine
 Arbeitsweise, fragt nach, warum etwas so aussieht, oder weist auf einen Widerspruch hin, dann
@@ -61,9 +61,9 @@ nachschauen, ob es schon da ist oder ein vorhandenes die Frage beantwortet. Wird
 Neues besorgt und es bewährt sich: dauerhaft unter `C:\code\ai\__assets\tools\` ablegen (nicht
 im Scratchpad — der wird gelöscht) und mit getestetem Aufrufbefehl eintragen.
 
-**Und „wo liegt eigentlich X?" ist eine Werkzeugfrage, keine Suchfrage.** Zuerst wird `ai_agent_tools.md` gelesen, erst danach das Dateisystem durchsucht — auch und gerade bei Selbstgebautem. Was dort nicht steht, wird eingetragen, bevor weitergearbeitet wird (Anlass im Skill `werkzeugkasten-zuerst`).
+**Und „wo liegt eigentlich X?" ist eine Werkzeugfrage, keine Suchfrage.** Zuerst wird `ai_agent_tools.md` gelesen, erst danach das Dateisystem durchsucht — auch und gerade bei Selbstgebautem. Was dort nicht steht, wird eingetragen, bevor weitergearbeitet wird.
 
-**Und „das kann ich nicht" ist dieselbe Frage, nur gefährlicher:** Eine Suche kostet Minuten, eine falsche Absage die Aufgabe — und sie klingt nach einer Feststellung, die niemand hinterfragt (zwei reale Fälle im Skill `werkzeugkasten-zuerst`).
+**Und „das kann ich nicht" ist dieselbe Frage, nur gefährlicher:** Eine Suche kostet Minuten, eine falsche Absage die Aufgabe — und sie klingt nach einer Feststellung, die niemand hinterfragt.
 
 **Prüffrage vor jedem Satz der Form „ich kann X nicht", „dafür fehlt mir der
 Zugang", „das musst du selbst machen": Steht X in `ai_agent_tools.md`?** Und wenn

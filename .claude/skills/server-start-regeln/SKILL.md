@@ -1,6 +1,6 @@
 ---
 name: server-start-regeln
-description: "Bevor etwas mit Port oder Dauerlauf startet (npm run dev, vite, ng serve, http.server, docker, preview_start, Tunnel): was zustimmungspflichtig ist, wie gefragt und aufgeräumt wird."
+description: "Bevor etwas mit Port oder Dauerlauf startet."
 ---
 
 # Server starten — nur mit Zustimmung

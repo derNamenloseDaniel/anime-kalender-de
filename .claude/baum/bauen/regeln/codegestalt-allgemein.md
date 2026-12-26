@@ -16,4 +16,5 @@ Commit oder Doku, eine Zahl im Kommentar trägt trotzdem ihr Datum.
 
 **Umbau und Verhaltensänderung nie im selben Commit;** der Umbau wird vorher/nachher mit
 denselben Eingaben verglichen. Größen- oder Komplexitätsgrenzen eines Repos nie anheben;
-Wegwerfskripte ins Scratchpad. Prüfliste und Vorgehen: Skill `sauberer-code`.
+Wegwerfskripte ins Scratchpad. Ein Merkmal aus mehreren Flags oder Quellen gehört in genau einen
+Helfer, den alle Stellen nutzen (11.10.2026).

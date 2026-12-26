@@ -492,3 +492,15 @@
       kind: stream
   sources:
     - https://www.amazon.de/gp/video/detail/B0CN3Q9DH8
+
+# Beutolomäus und die Prinzessin (Cartoon, deutsche Produktion): Serienseite beim ZDF, Folge 1 „Weihnachten im Sommer“,
+# verfügbar bis 01.11.2031 (Abruf 26.12.2026). JustWatch führt unter dem Namen nur einen Film von 2011.
+- anilistId: -66554
+  title: Beutolomäus und die Prinzessin
+  links:
+    - name: ZDF
+      url: https://www.zdf.de/serien/collection-index-page-kika-collection-kika-853dfc2a-aa2c-4510-979f-18800cd7bd54-184
+      kind: stream
+  sources:
+    - https://www.zdf.de/serien/collection-index-page-kika-collection-kika-853dfc2a-aa2c-4510-979f-18800cd7bd54-184
+    - https://www.zdf.de/video/serien/collection-index-page-kika-collection-kika-853dfc2a-aa2c-4510-979f-18800cd7bd54-144/page-video-kika-1-weihnachten-im-sommer-100

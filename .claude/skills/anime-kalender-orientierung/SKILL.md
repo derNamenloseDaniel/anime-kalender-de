@@ -1,6 +1,6 @@
 ---
 name: anime-kalender-orientierung
-description: "Vor jeder Arbeit an Daten, Pipeline, Web-App, Worker oder Erweiterung und bei „wo gehört das hin?“ oder Fragen zur Datenrichtigkeit: Repo-Karte, Prüfwege, Werkzeugfallen."
+description: "Vor Arbeit an Daten, Pipeline, Web-App, Worker oder Erweiterung; „wo gehört das hin?“"
 ---
 
 # Orientierung: anime-kalender-de

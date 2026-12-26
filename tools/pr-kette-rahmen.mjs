@@ -5,14 +5,15 @@
  * (`git checkout origin/main -- .`, `npm pkg set`, Schreiben nach `$GITHUB_ENV`) die Kette main statt den PR prüfen lassen.
  */
 import { isDeepStrictEqual } from 'node:util'
+import { GIT_FRIST } from './git-frist.mjs'
 
 const CHECKOUT = 'actions/checkout@v4'
 const EINRICHTEN = './.github/actions/kette-einrichten'
 const FRIST_MAX = 30
 const RUNNER = 'ubuntu-latest'
 const SOLL_PERMISSIONS = { contents: 'read' }
-/** Einzige erlaubte Workflow-env: Ortszeit wie Daniels Rechner, damit Berlin-Fehler (00:30 Berlin = 22:30 UTC) in der Kette auffallen. */
-const SOLL_ENV = { TZ: 'Europe/Berlin' }
+/** Einzige erlaubte Workflow-env: Ortszeit wie Daniels Rechner, damit Berlin-Fehler (00:30 Berlin = 22:30 UTC) in der Kette auffallen; dazu die Frist für stehende Abrufe. */
+const SOLL_ENV = { TZ: 'Europe/Berlin', ...GIT_FRIST }
 const SOLL_TRIGGER = { pull_request: { branches: ['main', 'zug'], types: ['opened', 'synchronize', 'reopened', 'ready_for_review'] } }
 
 const NM_SCHLUESSEL = "nm-${{ runner.os }}-node22-${{ hashFiles('package.json', 'package-lock.json') }}"
@@ -85,7 +86,7 @@ export function pruefeSchrittfolge(id, steps) {
 export function pruefeRahmen(doc, pflichtJobs, aktion) {
   const fehler = []
   if (!isDeepStrictEqual(doc.permissions, SOLL_PERMISSIONS)) fehler.push('Workflow: permissions sind nicht exakt { contents: read }')
-  if (!isDeepStrictEqual(doc.env, SOLL_ENV)) fehler.push('Workflow: env ist nicht exakt { TZ: Europe/Berlin }')
+  if (!isDeepStrictEqual(doc.env, SOLL_ENV)) fehler.push('Workflow: env ist nicht exakt { TZ: Europe/Berlin } mit der Frist aus tools/git-frist.mjs')
   if (!isDeepStrictEqual(doc.on, SOLL_TRIGGER)) fehler.push('Workflow: on ist nicht exakt pull_request auf main mit den vier types')
   for (const [id, job] of pflichtJobs) {
     if (job['runs-on'] !== RUNNER) fehler.push(`Job "${id}": runs-on ist nicht ${RUNNER}`)

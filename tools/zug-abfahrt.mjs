@@ -4,11 +4,13 @@
  *    Commit auf origin/main seit Berliner Mitternacht, höchstens TAGES_GRENZE je Tag.
  *  - Ist main während der Kette weitergelaufen und stammt alles Neue von Daten-Bots auf Bot-Pfaden, wird „geprüfter Kopf plus neues main“ gemergt und ohne
  *    --force geschoben (keine neue Kette: die Bots schreiben nur erzeugte Daten). Fremde Commits oder ein Konflikt außerhalb der erzeugten Dateien: keine
- *    Fahrt, Grund ins Log. Konflikte nur in erzeugten Dateien löst der Stand von main (tools/zug-bau-dateien.mjs), auch beim Nachzug.
+ *    Fahrt, Grund ins Log. Konflikte nur in erzeugten Dateien löst der Stand von main (tools/zug-bau-dateien.mjs), auch beim Nachzug; die News-Historie
+ *    wird zusammengeführt (tools/zug-zusammenfuehren.mjs), das Log nennt es mit „ACHTUNG“.
  *  - Nach dem Schieben holt der Nachzug main in den Zug, damit die nächste Fahrt nichts doppelt trägt.
  */
 import { berlinTagesanfang } from './berlin-tagesanfang.mjs'
 import { loeseMergeKonflikt, nenne } from './zug-bau-dateien.mjs'
+import { zusammenText } from './zug-zusammenfuehren.mjs'
 
 export const TAGES_GRENZE = 12
 export const FAHRT_MERGE = "Merge branch 'main' into zug"
@@ -63,18 +65,18 @@ export function ausnahmenZeile(gh, jetzt, label) {
   return `${titel}: ${liste.length}${liste.length > 0 ? ` (${liste.map((p) => `#${p.number}`).join(', ')})` : ''}`
 }
 
-/** Merge im losgelösten Kopf; Konflikt außerhalb der erzeugten Dateien: abgebrochen, { dateien }, sonst { kopf, botDateien } (was von main kam). */
+/** Merge im losgelösten Kopf; Konflikt außerhalb der erzeugten Dateien: abgebrochen, { dateien }, sonst { kopf, botDateien, zusammen } (was von main kam, was zusammengeführt wurde). */
 function mergeAuf(git, basis, text) {
   git(['checkout', '-q', '--detach', basis])
-  let botDateien = []
+  let geloest = { botDateien: [], zusammen: [] }
   try {
     git(['merge', '--no-edit', '-m', text, 'origin/main'])
   } catch (e) {
     const r = loeseMergeKonflikt(git)
     if (r.dateien) return { dateien: r.dateien.length > 0 ? r.dateien : [fehlerText(e)] }
-    botDateien = r.botDateien
+    geloest = r
   }
-  return { kopf: git(['rev-parse', 'HEAD']).trim(), botDateien }
+  return { kopf: git(['rev-parse', 'HEAD']).trim(), ...geloest }
 }
 
 /**
@@ -91,7 +93,7 @@ export function holeBotStand(git, zugKopf) {
     if (merge.dateien) return { art: 'nein', grund: `Konflikt mit dem Bot-Stand in: ${merge.dateien.join(', ')}` }
     try {
       git(['push', 'origin', `${merge.kopf}:refs/heads/main`])
-      return { art: 'geholt', kopf: merge.kopf, botDateien: merge.botDateien }
+      return { art: 'geholt', kopf: merge.kopf, botDateien: merge.botDateien, zusammen: merge.zusammen }
     } catch (e) {
       grund = `Push abgelehnt (${fehlerText(e)})`
     }
@@ -114,6 +116,7 @@ export function nachzug(git) {
       if (merge.dateien) return { zeile: `ALARM Nachzug: Konflikt beim Holen von main in den Zug (${merge.dateien.join(', ')}), der Zug hält an`, alarm: true }
       ziel = merge.kopf
       if (merge.botDateien.length > 0) geloest = `; Konflikt gelöst, vom Stand main übernommen: ${nenne(merge.botDateien)}`
+      if (merge.zusammen.length > 0) geloest += `; ${zusammenText(merge.zusammen)}`
     }
     try {
       git(['push', 'origin', `${ziel}:refs/heads/zug`])

@@ -39,6 +39,8 @@ type Fall = {
   discs?: Disc[]
   termine?: { tag: string; sprache?: string }[]
   wiki?: string
+  /** aniSearchs deutsche Verlage; sonst Crunchyroll und KSM. */
+  verlage?: string[]
 }
 const EIGEN: Block = { name: 'Season 1', ab: '2022-10-22', n: 12 }
 const FAELLE: Fall[] = [
@@ -86,6 +88,9 @@ const FAELLE: Fall[] = [
   { name: 'die Tonspur schlägt den Zusatz im Namen: OmU mit deutschem Ton zählt', von: DISC, discs: [{ edition: 'Kulisse + Film (OmU)', datum: DISC, ton: ['Deutsch', 'Japanisch'] }] },
   { name: 'ohne Zusatz, aber nur japanischer Ton: die nächste mit Deutsch', von: '2024-05-01', discs: [{ edition: 'Kulisse - Komplettset', datum: DISC, ton: ['Japanisch'] }, { edition: 'Kulisse - Gesamtausgabe', datum: '2024-05-01', ton: ['Deutsch'] }] },
   { name: 'leere Tonspurliste: der Name entscheidet', von: DISC, discs: [{ edition: 'Kulisse - Komplettset', datum: DISC, ton: [] }] },
+  { name: 'Viewster zuerst genannt, Disc später: der Disc-Tag', von: DISC, verlage: ['Viewster AG', 'KSM Anime'] },
+  { name: 'Viewster zuerst genannt, keine Disc: der Tag am japanischen Start ist keiner', von: undefined, verlage: ['Viewster AG', 'KSM Anime'], discs: [] },
+  { name: 'nur Viewster, keine Disc: nichts', von: undefined, verlage: ['Viewster AG'], discs: [] },
 ]
 const kennung = (i: number): number => 900501 + i
 const deutschTag = (iso: string): string => iso.split('-').reverse().join('.')
@@ -118,7 +123,7 @@ function schreibeKulisse(): void {
   schreibe('anisearch.json', {
     ...je((f) => ({ info: { languages: [
       { language: 'Japanisch', released: deutschTag(f.japan ?? '2022-10-01') },
-      { language: 'Deutsch', released: `${deutschTag(f.japan ?? '2022-10-01')} - 17.12.2022`, publisher: ['Crunchyroll', 'KSM Anime'], dubbed: true },
+      { language: 'Deutsch', released: `${deutschTag(f.japan ?? '2022-10-01')} - 17.12.2022`, publisher: f.verlage ?? ['Crunchyroll', 'KSM Anime'], dubbed: true },
     ] } })),
     ...Object.fromEntries(FAELLE.flatMap((f, i) => (f.naechste ? [[kennung(i) + 200, blockJapan(f.naechste)], [kennung(i) + 400, blockJapan(UEBERNAECHSTE)]] : []))),
   })
@@ -175,6 +180,8 @@ try {
   pruefe('die Baumeldung zählt und nennt die Titel', entfallen, ['15', String(kennung(0)), String(kennung(4))])
   pruefe('mit dem Tag entfällt der Disc-Verlag, die Synchro bleibt', erster, { synchro: true })
   pruefe('gilt der Disc-Tag, steht der Verlag dabei', welt.titles.get(kennung(1))?.deErstausgabe, { von: DISC, publisher: 'KSM Anime', synchro: true })
+  const viewster = FAELLE.flatMap((f, i) => (f.verlage ? [welt.titles.get(kennung(i))?.deErstausgabe] : []))
+  pruefe('Viewster steht nie als Disc-Verlag', viewster, [{ von: DISC, publisher: 'KSM Anime', synchro: true }, { publisher: 'KSM Anime', synchro: true }, undefined])
   /* Yaiba: Samurai Legend (25.12.2026): Joyn lief ab 05.11., die Disc kam am 04.12. Ohne Disc-Tag fand der spätere Schritt nichts, „spätestens seit“ ging verloren. */
   const { entfalleneDiscTage, setzeSpaetestensSeit } = await import('./bau/erstausgabe-spaetestens.ts')
   const adn = FAELLE.findIndex((f) => f.name.startsWith('eigener deutscher Termin vor der Disc'))

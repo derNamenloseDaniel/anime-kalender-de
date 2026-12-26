@@ -163,6 +163,7 @@
         "prime-listen-zeilen.js",
         "prime-briefkasten.js",
         "prime-seiten-lage.js",
+        "amazon-quelltext.js",
         "amazon-player.js",
         "amazon-knopf-zeichnen.js",
         "amazon-knopf-ungeladen.js",

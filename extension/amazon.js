@@ -113,10 +113,11 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
    * Solange er zur Adresse gehört, ist er der Quelltext.
    */
   let ersatzQuelltext = null
+  const quelltextLesen = globalThis.akAmazonQuelltextLeser(document)
   function seitenHtml() {
     if (ersatzQuelltext && ersatzQuelltext.fuerPfad === location.pathname) return ersatzQuelltext.html
     if (htmlZwischenspeicher === null || Date.now() - htmlGelesenAm > HTML_FRIST_MS) {
-      htmlZwischenspeicher = document.documentElement?.innerHTML ?? ''
+      htmlZwischenspeicher = quelltextLesen()
       htmlGelesenAm = Date.now()
     }
     return htmlZwischenspeicher
@@ -199,11 +200,17 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
 
   let lage = null
   let lageZu = -1
+  /** Woraus `lage` entstand: Sind sichtbarer Text und Quelltext dieselben, gilt sie weiter (Mustersuche und XPath entfallen). */
+  let lageAus = { sichtbar: '', html: '' }
   function seitenLage() {
     const html = seitenHtml()
     if (lage && lageZu === htmlGelesenAm) return lage
     const sichtbar = document.body?.innerText ?? ''
-    lage = globalThis.akPrimeSeitenLage(sichtbar, html, regionFolgenAusDom(), folgenAusText(sichtbar))
+    /* Ein nachgeholter Quelltext sagt nichts über das Dokument, aus dem `regionFolgenAusDom()` liest. */
+    if (!lage || ersatzQuelltext || sichtbar !== lageAus.sichtbar || html !== lageAus.html) {
+      lage = globalThis.akPrimeSeitenLage(sichtbar, html, regionFolgenAusDom(), folgenAusText(sichtbar))
+      lageAus = { sichtbar, html }
+    }
     lageZu = htmlGelesenAm
     return lage
   }
@@ -649,6 +656,8 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
   const LEERLAUF_MS = 30000
   /* Adresswechsel zählt für die Leerlauf-Bremse als Aktivität; `letzterFortschritt` bleibt unberührt (Geduld und Freigabefristen hängen daran). */
   let letzterAdresswechsel = Date.now()
+  /** So lange nach Wechsel oder Fortschritt frischt auch eine fremde Nachricht den Quelltext auf. */
+  const WECHSEL_FRISCH_MS = 10_000
   let frischeStaffel = null
   let eintrag = null
   let meldeSperre = null
@@ -4679,7 +4688,9 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     if (antwortUeberholt(e)) return
     // Ein Ereignis schlägt jede Frist: Was der Mitleser meldet, kann den Stand
     // der Seite geändert haben — dann wird der Quelltext sofort neu gelesen.
-    htmlNeuLesen()
+    // Fremde Nachrichten (Amazons eigene) zählen nur kurz nach einem Wechsel oder Fortschritt; sonst baute jede davon Megabytes neu (26.12.2026).
+    const frischNoetig = Date.now() - Math.max(letzterFortschritt, letzterAdresswechsel) < WECHSEL_FRISCH_MS
+    if (frischNoetig || /^ak-/.test(String(e?.data?.marke ?? ''))) htmlNeuLesen()
     /**
      * Eine gezielt geholte Staffel **ersetzt** den Zählstand.
      *
@@ -5711,7 +5722,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
         }
         /* Nur bei echter Änderung schreiben — sonst flackert der Kasten. */
         if (z.textContent !== wasGemeldetWird) z.textContent = wasGemeldetWird
-        z.dataset.kennung = kennungJetzt ?? ''
+        if (z.dataset.kennung !== (kennungJetzt ?? '')) z.dataset.kennung = kennungJetzt ?? ''
       } else if (z) {
         z.remove()
       }

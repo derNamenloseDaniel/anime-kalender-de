@@ -71,6 +71,7 @@
     "amazon-dialog.js",
     "amazon-kasten.js",
     "amazon-player.js",
+    "amazon-quelltext.js",
     "disney-dialog.js",
     "leser-hilfen.js"
   ]

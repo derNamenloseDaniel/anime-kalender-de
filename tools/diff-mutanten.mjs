@@ -142,7 +142,10 @@ export function testFuer(datei, existiert = existsSync) {
   return treffer ? befehlFuer(treffer) : null
 }
 
-const befehlFuer = (test) => (/\.[cm]js$/.test(test) ? `node ${test}` : `node node_modules/tsx/dist/cli.mjs ${test}`)
+/** Die Tests der Erweiterung brauchen das Testgerüst, genau wie in `tools/extension-tests.mjs`; ohne es ist schon der Grundlauf rot. */
+const geruest = (test) => (/^extension\/[^/]+\.test\.cjs$/.test(test) ? '--require ./extension/test-kontext.cjs ' : '')
+
+const befehlFuer = (test) => (/\.[cm]js$/.test(test) ? `node ${geruest(test)}${test}` : `node node_modules/tsx/dist/cli.mjs ${test}`)
 
 /** Namen im Ordner `ordner`; leer, wenn es ihn nicht gibt. */
 const ordnerNamen = (ordner) => (existsSync(ordner) ? readdirSync(ordner) : [])

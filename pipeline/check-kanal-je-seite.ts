@@ -71,10 +71,11 @@ interface Fall {
   erwartet: boolean
 }
 const faelle: Fall[] = [
-  { id: 9001, name: 'Seite ≠ Adresse, Seite ohne Kanal-Beleg: Deutsch zählt', kanalSeite: 'B0KANALAAA', kaufSeite: 'B0ANDERSEE', url: dp('B0KANALAAA'), seite: 'B0ANDERSEE', de: 4, von: 4, erwartet: true },
+  { id: 9001, name: 'umgeleitete Adresse (gelesen immer B0ANDERSEE), die Seite ohne Kanal-Beleg: Deutsch zählt', kanalSeite: 'B0KANALAAA', kaufSeite: 'B0ANDERSEE', url: dp('B0UMLEITUN'), seite: 'B0ANDERSEE', de: 4, von: 4, erwartet: true },
+  { id: 9009, name: 'Adresse ist selbst als Kanal-Seite gelesen, Deutsch stand auf einer anderen Seite: kein Häkchen (26.12.2026)', kanalSeite: 'B0KANALHHH', url: dp('B0KANALHHH'), seite: 'B0ANDERSEF', de: 4, von: 4, erwartet: false },
   { id: 9002, name: 'Kanal-Seite unter eigener Adresse: kein Häkchen', kanalSeite: 'B0KANALBBB', url: dp('B0KANALBBB'), seite: 'B0KANALBBB', de: 4, von: 4, erwartet: false },
   { id: 9003, name: 'gemischte Kanal-Seite (19 von 20): kein Häkchen', kanalSeite: 'B0CH1GVRKK', kanalUrl: dp('B0CG7S59KL'), url: dp('B0CG7S59KL'), seite: 'B0CH1GVRKK', de: 19, von: 20, erwartet: false },
-  { id: 9004, name: 'Suchadresse, gelesene Seite ohne Kanal: Deutsch zählt', kanalSeite: 'B0KANALCCC', url: suche('eins'), seite: 'B0ANDERSEE', de: 3, von: 3, erwartet: true },
+  { id: 9004, name: 'Suchadresse, gelesene Seite ohne Kanal: Deutsch zählt', kanalSeite: 'B0KANALCCC', url: suche('eins'), seite: 'B0ANDERSEG', de: 3, von: 3, erwartet: true },
   { id: 9005, name: 'Suchadresse, gelesene Seite ist Kanal: kein Häkchen', kanalSeite: 'B0KANALDDD', url: suche('zwei'), seite: 'B0KANALDDD', de: 3, von: 3, erwartet: false },
   { id: 9006, name: 'ohne gelesene Seite zählt die Kanal-Adresse', kanalSeite: 'B0KANALEEE', url: dp('B0KANALEEE'), seite: null, de: 3, von: 3, erwartet: false },
   { id: 9007, name: 'ohne gelesene Seite zählt eine Suchadresse nie als Kanal', kanalSeite: 'B0KANALFFF', kanalUrl: suche('drei'), url: suche('drei'), seite: null, de: 3, von: 3, erwartet: true },

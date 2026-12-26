@@ -174,6 +174,7 @@ pipeline/check-beleg-stoerung.ts
 pipeline/check-beleg-wege-protokoll.ts
 pipeline/check-belege-entfernt.ts
 pipeline/check-gesperrte-belege-streichen.ts
+pipeline/check-belege-je-adresse.ts
 pipeline/check-belege-riegel-schreiben.ts
 pipeline/check-belegstaerke-forum.ts
 pipeline/check-belegstaerke-handbelegt.ts
@@ -765,6 +766,7 @@ pipeline/check-prime-kanal.ts
 pipeline/check-prime-kanalseite-ohne-aussage.ts
 pipeline/check-prime-kaufweg-ablauf.ts
 pipeline/check-prime-kaufweg.ts
+pipeline/check-prime-meldung-gelesene-seite.ts
 pipeline/check-prime-nein-beleg.ts
 pipeline/check-prime-phase-laufzeit.ts
 pipeline/check-prime-pille.ts

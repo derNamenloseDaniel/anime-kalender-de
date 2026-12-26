@@ -41,7 +41,9 @@ export function KopfText({ title, name, unter, fsk, meta, unterzeileKommt }: {
           </p>
         )}
         <div className="mt-1 text-t4 text-ak-leise">
-          {meta ? `${meta} · ` : ''}
+          {/* Ohne weitere Titel kein Trenner am Zeilenende (Cartoons haben meist nur einen Namen). */}
+          {meta}
+          {meta && weitere ? ' · ' : ''}
           <WeitereTitel title={title} />
         </div>
       </div>

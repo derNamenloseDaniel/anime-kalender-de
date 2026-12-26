@@ -1,0 +1,18 @@
+[
+{"name":"Kontrolle (unmutiert)","aenderungen":[],"tests":["npx tsx pipeline/check-cr-sammelblock.ts","npx tsx pipeline/check-jw-folgenlage.ts"]},
+  {"name": "beiwerk: kein zweiter Versuch (alte Zeile)", "aenderungen": [{"datei": "pipeline/lib/cr-sammelblock.ts", "suche": " ?? teileRestlos(bloecke, titel.filter((t) => t.format === 'TV'))", "ersetze": ""}], "tests": ["npx tsx pipeline/check-cr-sammelblock.ts"]},
+  {"name": "beiwerk: immer nur TV", "aenderungen": [{"datei": "pipeline/lib/cr-sammelblock.ts", "suche": "teileRestlos(bloecke, titel) ?? ", "ersetze": ""}], "tests": ["npx tsx pipeline/check-cr-sammelblock.ts"]},
+  {"name": "beiwerk: nur Specials fallen", "aenderungen": [{"datei": "pipeline/lib/cr-sammelblock.ts", "suche": "t.format === 'TV'", "ersetze": "t.format !== 'SPECIAL'"}], "tests": ["npx tsx pipeline/check-cr-sammelblock.ts"]},
+  {"name": "beiwerk: nur Specials bleiben", "aenderungen": [{"datei": "pipeline/lib/cr-sammelblock.ts", "suche": "t.format === 'TV'", "ersetze": "t.format === 'SPECIAL'"}], "tests": ["npx tsx pipeline/check-cr-sammelblock.ts"]},
+{"name":"amazon: Filter nicht angewendet","aenderungen":[{"datei":"pipeline/bau/11-2-5-wege-nach-begrenzung.ts","suche":"const e = ohneFremdeSeiten(id, roh, titel, reihen, verworfen)","ersetze":"const e = roh"}],"tests":["npx tsx pipeline/check-jw-folgenlage.ts"]},
+{"name":"amazon: Kennung nicht gezählt","aenderungen":[{"datei":"pipeline/bau/11-2-5-wege-nach-begrenzung.ts","suche":"if (verworfen) (verworfen.seiten ??= new Set()).add(id)","ersetze":""}],"tests":["npx tsx pipeline/check-jw-folgenlage.ts"]},
+{"name":"amazon: Baulog ohne Kennungen","aenderungen":[{"datei":"pipeline/bau/11-2-5-wege-nach-begrenzung.ts","suche":"${ids.length ? `: ${ids.join(', ')}` : ''}","ersetze":""}],"tests":["npx tsx pipeline/check-jw-folgenlage.ts"]},
+{"name":"amazon: auch Staffel 1 wird geprüft","aenderungen":[{"datei":"pipeline/bau/11-2-9-folgenlage.ts","suche":"!nummer || nummer < 2","ersetze":"!nummer"}],"tests":["npx tsx pipeline/check-jw-folgenlage.ts"]},
+{"name":"amazon: Folgenbereich übergangen","aenderungen":[{"datei":"pipeline/bau/11-2-9-folgenlage.ts","suche":"  if (lage) return lage\n","ersetze":""}],"tests":["npx tsx pipeline/check-jw-folgenlage.ts"]},
+{"name":"amazon: Folgenzahl zählt nicht","aenderungen":[{"datei":"pipeline/bau/11-2-9-folgenlage.ts","suche":"s.nr === nummer || s === zahl","ersetze":"s.nr === nummer"}],"tests":["npx tsx pipeline/check-jw-folgenlage.ts"]},
+{"name":"amazon: Nummer zählt nicht","aenderungen":[{"datei":"pipeline/bau/11-2-9-folgenlage.ts","suche":"s.nr === nummer || s === zahl","ersetze":"s === zahl"}],"tests":["npx tsx pipeline/check-jw-folgenlage.ts"]},
+{"name":"amazon: jede Adresse gilt als Staffelseite","aenderungen":[{"datei":"pipeline/lib/jw-staffel-des-titels.ts","suche":" || !url?.startsWith('https://watch.amazon.de/detail?gti=')","ersetze":" || !url"}],"tests":["npx tsx pipeline/check-jw-folgenlage.ts"]},
+{"name":"amazon: unbekannte Staffel zählt als fremd","aenderungen":[{"datei":"pipeline/lib/jw-staffel-des-titels.ts","suche":"if (!eigene.length || ","ersetze":"if ("}],"tests":["npx tsx pipeline/check-jw-folgenlage.ts"]},
+{"name":"amazon: Seite an keiner Staffel ist fremd","aenderungen":[{"datei":"pipeline/lib/jw-staffel-des-titels.ts","suche":"fuehrend.length > 0 && ","ersetze":""}],"tests":["npx tsx pipeline/check-jw-folgenlage.ts"]},
+{"name":"amazon: eine eigene Staffel schützt nicht","aenderungen":[{"datei":"pipeline/lib/jw-staffel-des-titels.ts","suche":"!fuehrend.some((s) => eigene.includes(s))","ersetze":"fuehrend.some((s) => !eigene.includes(s))"}],"tests":["npx tsx pipeline/check-jw-folgenlage.ts"]}
+]

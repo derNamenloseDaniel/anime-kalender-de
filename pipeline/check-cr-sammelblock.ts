@@ -71,6 +71,27 @@ const film = block('Film', folgen('2024-03-01', 1))
 const mitFilm = lauf([serie(DM, 'G3KHEV04J', [dmBlock, film])], [dm1, dm2, titel(900003, DM, 1, '2024-01-10', { format: 'MOVIE' })])
 pruefe('ein eigener Block mit einer Folge (Film) zählt mit', mitFilm.kurz.join() === [...DM_SOLL, '900003 2024-03-01 2024-03-01 1 batch'].join(), mitFilm)
 
+console.log('\nSpace Dandy: ein Block, zwei Staffeln und ein Picture Drama (Special) an einer Kennung')
+const SD = 'https://www.crunchyroll.com/de/space-dandy'
+const SD2 = 'https://www.crunchyroll.com/de/series/G63K4W296/space-dandy'
+const sdBlock = block('Space Dandy', folgen('2022-05-10', 26, 0))
+const sd1 = titel(900057, SD, 13, '2014-03-27')
+const sd2 = titel(900066, SD, 13, '2014-09-25')
+const drama = (mehr: object = {}) => titel(900072, SD2, 3, '2015-01-28', { format: 'SPECIAL', ...mehr })
+const sdLauf = (b: object, extra: Title) => lauf([serie(SD, 'G63K4W296', [b], '2026-11-23'), serie(SD2, 'G63K4W296', [b])], [sd1, sd2, extra])
+const SD_SOLL = '900057 2022-05-10 2022-05-10 13 batch,900066 2022-05-10 2022-05-10 13 batch'
+pruefe('beide Staffeln bekommen den 10.05.2022, das Special keinen Termin', sdLauf(sdBlock, drama()).kurz.join() === SD_SOLL, sdLauf(sdBlock, drama()))
+pruefe('eine kurze TV-Serie zählt mit: nichts geraten', sdLauf(sdBlock, drama({ format: 'TV' })).termine.length === 0)
+pruefe('auch eine OVA ohne Platz im Block bleibt ohne Termin', sdLauf(sdBlock, drama({ format: 'OVA' })).kurz.join() === SD_SOLL)
+const P5 = 'https://www.crunchyroll.com/de/persona5-the-animation'
+const p5 = lauf(
+  [serie(P5, 'G6VDWKM76', [block('PERSONA5', folgen('2022-06-15', 26, 0)), block('THE DAY BREAKERS', folgen('2022-06-15', 2, 0))])],
+  [titel(900093, P5, 26, '2018-09-30'), titel(900106, P5, 1, '2018-12-31', { format: 'SPECIAL' }), titel(900107, P5, 1, '2019-03-23', { format: 'SPECIAL' }), titel(900109, P5, 1, '2019-05-29', { format: 'OVA' }), titel(900110, P5, 1, '2019-06-26', { format: 'OVA' })],
+)
+pruefe('Persona 5: ein Block, dessen Titel nicht feststehen, wird nicht auf die OVAs verteilt', p5.termine.every((x) => ![900106, 900107, 900109, 900110].includes(x.titleId)), p5.kurz)
+const mitDrama = sdLauf(block('Space Dandy', folgen('2022-05-10', 29, 0)), drama())
+pruefe('trägt der Block das Special mit (29 Folgen), bekommt es seinen Teil', mitDrama.kurz.join() === `${SD_SOLL},900072 2022-05-10 2022-05-10 3 batch`, mitDrama.kurz)
+
 console.log('\nNichts wird geraten')
 const nichts = (name: string, serien: CrSerie[], alle: Title[]) => {
   const r = lauf(serien, alle)

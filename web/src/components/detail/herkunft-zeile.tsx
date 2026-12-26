@@ -2,6 +2,7 @@ import type { Title } from '@shared/types.ts'
 import type { Translate } from '../../lib/i18n.tsx'
 import { herkunftVon } from '../../lib/herkunft.ts'
 import { Flagge } from '../filter/Flagge.tsx'
+import { LandFlagge } from './land-flagge.tsx'
 import { herkunftName } from '../filter/herkunft-gruppe.tsx'
 
 const LAENDER = new Intl.DisplayNames(['de'], { type: 'region' })
@@ -21,7 +22,8 @@ export function HerkunftZeile({ title, t }: { title: Title; t: Translate }) {
   return (
     <p className="mb-2 flex items-center gap-1.5 text-t3 text-ak-text/85">
       <span className="text-t4 text-ak-leise">{t('filter.herkunft')}</span>
-      <Flagge land={h} />
+      {/* „US“ ist die Filtergruppe „USA & Co.“: In der Zeile steht die Flagge des belegten Lands, sonst keine. */}
+      {h === 'US' && title.land && title.land !== 'US' ? <LandFlagge code={title.land} /> : <Flagge land={h} />}
       {title.land ? landName(title.land) : herkunftName(t, h)}
     </p>
   )

@@ -474,6 +474,7 @@ pipeline/check-hauptrelease.ts
 pipeline/check-herkunft-je-folge.ts
 pipeline/check-herkunftsfilter.ts
 pipeline/check-herkunftsland.ts
+pipeline/check-herkunft-zeile.ts
 pipeline/check-hinweis-anzeige.ts
 pipeline/check-hoechstens-ratsche.ts
 pipeline/check-horizonte-kachel.ts

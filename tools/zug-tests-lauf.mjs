@@ -72,7 +72,7 @@ const stehtKapsel = (teile) => teile.some(([, d]) => String(d).includes(STEHT))
 
 /**
  * Startreihenfolge: erst die langen, dann wie bestellt (das Tor bestellt die nächsten zuerst). Läuft die Frist ab, fehlen so die entfernten. „Längste zuerst“ für alle
- * ließ die kurzen liegen, gleich wie nah: bei PR 8192 159 der näheren Hälfte, jetzt keine; der ganze Durchgang dauert dafür bis zu 3 s länger (an den Messdauern gerechnet).
+ * ließ die kurzen liegen, gleich wie nah: bei PR 8192 159 der näheren Hälfte, jetzt keine; der ganze Durchgang dauert dafür bis zu 4 s länger (an den Messdauern gerechnet).
  */
 function startfolge(pruefungen) {
   const lang = pruefungen.filter((p) => p.dauer >= LANG_S).sort((a, b) => b.dauer - a.dauer)

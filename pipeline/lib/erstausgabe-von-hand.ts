@@ -29,6 +29,8 @@ export interface ErstausgabeVonHand {
   zeitraum?: string
   /** An `von` lief die deutsche Fassung schon, der Beginn ist unbekannt („spätestens seit“); ohne `publisher`. */
   spaetestens?: true
+  /** Die Quelle nennt Datum und Sender, aber nicht, dass diese Ausstrahlung deutsch gesprochen war. */
+  spracheAngenommen?: true
   publisher?: string
   sources?: string[]
   deFolgen?: DeFolgenHand
@@ -85,6 +87,7 @@ export function handErstausgabe(e: ErstausgabeVonHand, title: Title): NonNullabl
     ...(e.spaetestens ? { spaetestens: true as const, quelle: 'beleg' as const } : {}),
     ...(e.publisher ? { publisher: e.publisher } : {}),
     synchro: true,
+    ...(e.spracheAngenommen ? { spracheAngenommen: true as const } : {}),
     ...(deFolgenGilt(e.deFolgen, title.episodes) ? { teil: true } : {}),
   }
 }

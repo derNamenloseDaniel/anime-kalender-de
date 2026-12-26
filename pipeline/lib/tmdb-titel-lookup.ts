@@ -1,20 +1,12 @@
 /** Abruf eines Titels bei TMDB (Suche, Detail, Freigaben, Anbieter); `holen` und `pause` sind einspeisbar, damit ein Test ohne Netz läuft. */
-import type { Fsk, PlatformId, Title } from '../../shared/types.ts'
+import type { PlatformId, Title } from '../../shared/types.ts'
 import { fetchJson, sleep, warn } from './util.ts'
-import { providerToPlatform, readOffers } from './tmdb.ts'
+import { parseFsk, providerToPlatform, readOffers } from './tmdb.ts'
 import { waehleBesten, type Bester, type SearchHit } from './tmdb-titel-treffer.ts'
 import { kinostartsDe, type ReleaseDatesAntwort } from './tmdb-kino-zuletzt.ts'
 import type { TmdbTitle } from '../fetch-tmdb-titles.ts'
 
 const BASE = 'https://api.themoviedb.org/3'
-
-const FSK_VALUES: Fsk[] = [0, 6, 12, 16, 18]
-
-function parseFsk(raw: string | undefined): Fsk | undefined {
-  if (!raw) return undefined
-  const n = Number(raw.replace(/[^\d]/g, ''))
-  return FSK_VALUES.includes(n as Fsk) ? (n as Fsk) : undefined
-}
 
 /** Die Anbieter-Zuordnung steht an einer Stelle (`lib/tmdb.ts`); hier nur durchgereicht. */
 export { providerToPlatform }

@@ -9,6 +9,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { HANDLUNG_SATZ_ORDNER, kennungAusFehler, ladeSaetze, satzBestandFehler, satzDateiFehler, SATZ_MAX, teilDateien } from './lib/handlung-satz.ts'
 import { ergaenzeCartoonSaetze, ergaenzeSaetze } from './bau/handlung-satz-einbinden.ts'
+import { handlungsSatz } from './lib/handlung-ausliefern.ts'
 import { type SynopsisEintrag } from './bau/13-1-anreichern.ts'
 import { liesMarken } from '../tools/quarantaene.mjs'
 
@@ -34,6 +35,11 @@ try {
   pruefe('Struktur: Quellen, Datum und Umfang sind Pflicht', satzDateiFehler([{ datei: 'a', eintraege: [{ id: 1, satz: 's', quellen: [], geprueftAm: 'gestern', umfang: 'staffel' as never }] }]).length === 3)
   pruefe('Lader: fehlender Ordner ist leer', ladeSaetze(join(ordner, 'gibt-es-nicht')).length === 0)
 
+  /* Ein wörtlich gleicher Satz passt höchstens zu einem Teil (87482/87483, 26.12.2026); mit `umfang: reihe` zeigt ihn die Seite nicht. */
+  const gleich = (...umfang: ('reihe' | undefined)[]) => satzDateiFehler([{ datei: 'a', eintraege: umfang.map((u, i) => ({ id: i + 11, satz: i % 2 ? 'Derselbe Satz. ' : 'Derselbe Satz.', quellen: ['x'], geprueftAm: '2026-12-26', ...(u && { umfang: u }) })) }])
+  pruefe('Struktur: derselbe Satz bei drei Titeln wird beim zweiten und dritten gemeldet', gleich(undefined, undefined, undefined).map((z) => /Titel (\d+): gleicher Satz wie Titel 11/.exec(z)?.[1]).join() === '12,13', gleich(undefined, undefined, undefined).join('; '))
+  pruefe('Struktur: gilt er nur für einen Titel und sonst für die Reihe, ist es in Ordnung', gleich('reihe', undefined, 'reihe').length === 0 && gleich(undefined, 'reihe').length === 0 && gleich('reihe', 'reihe').length === 0)
+
   /* Bau: nur die ersten Einträge ohne Fehler; Reihe wird gekennzeichnet, de/en bleiben. */
   const gut = [dateien[0]!]
   const syn: Record<number, SynopsisEintrag> = { 1: { de: 'Text', en: 'Text en' } }
@@ -44,6 +50,7 @@ try {
   const syn2: Record<number, SynopsisEintrag> = {}
   ergaenzeSaetze(syn2, new Set([1, 2]), gut)
   pruefe('Bau: Titel ohne Synopse bekommt einen Eintrag, Reihe ist gekennzeichnet', syn2[1]!.satz !== undefined && !syn2[1]!.satzReihe && syn2[2]!.satzReihe === true)
+  pruefe('Seite: der Satz zum Titel zählt, der zur Reihe nicht, ohne Eintrag keiner', handlungsSatz(syn2[1]) === 'Ein Junge sucht seinen Vater.' && handlungsSatz(syn2[2]) === undefined && handlungsSatz(undefined) === undefined)
   let geworfen = false
   try {
     ergaenzeSaetze({}, new Set([1, 3]), dateien)

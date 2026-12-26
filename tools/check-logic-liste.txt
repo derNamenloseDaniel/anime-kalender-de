@@ -432,6 +432,7 @@ pipeline/check-fsk-kopf-render.ts
 pipeline/check-feed-kennungen.ts
 pipeline/check-fsk-tmdb-geteilt.ts
 pipeline/check-fsk-termin.ts
+pipeline/check-fsk-stufe.ts
 pipeline/check-fsk-von-hand.ts
 pipeline/check-geheimnis-testlauf.ts
 pipeline/check-genre-aus-tmdb.ts
@@ -457,6 +458,7 @@ pipeline/check-handbeleg-nummernsprung.ts
 pipeline/check-nummernsprung-markieren.ts
 pipeline/check-handbeleg-serienton.ts
 pipeline/check-handbeleg-staffelzaehlung.ts
+pipeline/check-handbeleg-verdraengt-wege.ts
 pipeline/check-handbeleg-weg.ts
 pipeline/check-handbelege-anbieter-zaehlung-lauf.ts
 pipeline/check-handbelege-erstausgabe-lauf.ts
@@ -466,7 +468,6 @@ pipeline/check-handlung-eigen-hinweis.ts
 pipeline/check-handlung-eigen.ts
 pipeline/check-handlung-hinter-toggle.ts
 pipeline/check-handlung-offen.ts
-pipeline/check-handlung-quelle-panel.ts
 pipeline/check-handlung-quelle-zeile.ts
 pipeline/check-handlung-quelle.ts
 pipeline/check-handlung-satz-anzeige.ts
@@ -475,6 +476,7 @@ pipeline/check-hauptrelease.ts
 pipeline/check-herkunft-je-folge.ts
 pipeline/check-herkunftsfilter.ts
 pipeline/check-herkunftsland.ts
+pipeline/check-herkunft-zeile.ts
 pipeline/check-hinweis-anzeige.ts
 pipeline/check-hoechstens-ratsche.ts
 pipeline/check-horizonte-kachel.ts
@@ -764,7 +766,6 @@ pipeline/check-pille-fuss-rand.ts
 pipeline/check-pille-nur-untertitel.ts
 pipeline/check-pillen-ziel.ts
 pipeline/check-plattform-rang.ts
-pipeline/check-plot-erschienen.ts
 pipeline/check-pokemon-staffeln.ts
 pipeline/check-poster-karte-saal.ts
 pipeline/check-premiere.ts
@@ -1363,3 +1364,5 @@ pipeline/check-folgentitel-wikipedia.ts
 pipeline/check-termin-ab-meldung.ts
 pipeline/check-termin-bekannt.ts
 pipeline/check-erstausgabe-exklusiv.ts
+pipeline/check-panel-gegen-kalender.ts
+pipeline/check-film-name.ts

@@ -9,11 +9,12 @@
  * Alles andere ist fremd (Halt). Ein Abruffehler ist keine Auskunft: unlesbar, keine Fahrt, kein Halt.
  * Ist „Kette offen“ der einzige Grund gegen einen PR-Commit (Merge-Lauf noch nicht fertig, Anlass 10.12.2026: PR 6443), wartet die Fahrt:
  * wie unlesbar keine Fahrt, kein Halt; ein fremder Commit weiter oben in der Linie hält trotzdem.
+ * Checks, die erst nach dem Merge begannen (Nebenläufe am gemergten Kopf, Anlass 26.12.2026: PR 8227), zählen nicht (checksBeimMerge).
  */
 import { kopfZeitVon } from './liegegut.mjs'
 import { nenne, planeLoesung } from './zug-bau-dateien.mjs'
 import { ZUG } from './zug-aktiv.mjs'
-import { sperrGruende } from './zug.mjs'
+import { KETTE_NAME, sperrGruende } from './zug.mjs'
 import { konfliktStufen } from './zug-zusammenfuehren.mjs'
 
 const PR_FELDER = 'number,isDraft,headRefOid,statusCheckRollup,comments'
@@ -103,12 +104,23 @@ export function zugPrVonCommit(gh, sha) {
   return prs.find((p) => p.merge_commit_sha === sha && p.base?.ref === ZUG && p.merged_at)
 }
 
+/**
+ * Checks, die vor dem Merge (oder in derselben Sekunde) begannen; ihr Ergebnis zählt, auch wenn es später kam. Alle zählen, wenn die Merge-Zeit
+ * unlesbar ist oder die Kette selbst darunter fehlt: Ein erneuter Lauf ersetzt ihren alten Eintrag, ihr Stand beim Merge ist dann nicht zu sehen.
+ */
+function checksBeimMerge(rollup, gemergtAm) {
+  const merge = Date.parse(gemergtAm)
+  const vorher = rollup.filter((c) => !(Date.parse(c.startedAt) > merge))
+  return vorher.some((c) => c.name === KETTE_NAME) ? vorher : rollup
+}
+
 /** Gemergter Unter-PR? { art: 'pr', nr } oder { grund }. Abruffehler werfen (unlesbar). */
 function alsZugPr(gh, c, jetzt) {
   const pr = zugPrVonCommit(gh, c.sha)
   if (!pr) return { grund: 'kein gemergter PR mit Basis zug' }
   const daten = JSON.parse(gh(['pr', 'view', String(pr.number), '--json', PR_FELDER]))
-  const gruende = sperrGruende({ ...daten, kopfZeit: kopfZeitVon(gh, daten, new Map()) })
+  const statusCheckRollup = checksBeimMerge(daten.statusCheckRollup ?? [], pr.merged_at)
+  const gruende = sperrGruende({ ...daten, statusCheckRollup, kopfZeit: kopfZeitVon(gh, daten, new Map()) })
   if (gruende.length === 0) return { art: 'pr', nr: pr.number }
   const grund = `PR #${pr.number}: ${gruende.join(', ')}`
   const frisch = jetzt - Date.parse(pr.merged_at) < WARTE_FRIST_MS

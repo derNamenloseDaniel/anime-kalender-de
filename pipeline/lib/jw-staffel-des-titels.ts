@@ -74,3 +74,13 @@ export function waehleStaffeln(e: MitStaffeln, episodes: number | null | undefin
   const nah = alle.length === 1 ? undefined : staffelNachNummer(e, episodes, nummer)
   return { alle, moegliche: nah ? [nah] : alle, bestimmt: !!nah }
 }
+
+/**
+ * **Amazon vergibt je Staffel eine eigene Seite** (`gti`). Nennt JustWatch die Adresse nur an Staffeln, die nicht zum Titel gehören, ist sie die Seite
+ * einer anderen Staffel (Sonic X, The Metarex Saga: die Seite der JustWatch-Staffel 1; Jujutsu Kaisen Staffel 2 ebenso). `eigene` leer heißt: nicht gewusst.
+ */
+export function fremdeAmazonSeite(e: MitStaffeln, url: string | undefined, eigene: Staffel[]): boolean {
+  if (!eigene.length || !url?.startsWith('https://watch.amazon.de/detail?gti=')) return false
+  const fuehrend = (e.staffeln ?? []).filter((s) => (s.angebote ?? []).some((a) => a.url === url))
+  return fuehrend.length > 0 && !fuehrend.some((s) => eigene.includes(s))
+}

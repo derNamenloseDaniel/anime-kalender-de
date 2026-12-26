@@ -15,6 +15,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { ladeAkVon, uebersetzeDatei } from '../pipeline/lib/ausgabe-kennung.ts'
+import { fuerAuslieferung } from '../pipeline/lib/handlung-ausliefern.ts'
 import { namensIndex } from '../pipeline/bau/ohne-synchro-namen.ts'
 import { markiereUnterreihen } from '../pipeline/bau/unterreihe.ts'
 import yaml from 'js-yaml'
@@ -174,7 +175,7 @@ function teildateien(ids, ak) {
   const folgen = {}
   for (const id of ids) {
     const s = liesWennDa(`synopses/${gruppe(id)}.json`, {})[id]
-    if (s) synopsen[ak(id)] = ohneGrossbild(s)
+    if (s) synopsen[ak(id)] = ohneGrossbild(fuerAuslieferung(s))
     const d = liesWennDa(`disc/${gruppe(id)}.json`, {})[id]
     if (d) disc[ak(id)] = d
     const v = liesWennDa(`voices/${id}.json`, undefined)

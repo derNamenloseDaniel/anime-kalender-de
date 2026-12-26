@@ -99,7 +99,7 @@ export function eigeneTexteAktiv(
 }
 
 /** Synopsen, wie die Teilen-Seiten sie lesen (`public/data/synopses/`). */
-export type SynopsenFuerSeiten = Record<string, { de?: string; en?: string; eigen?: { quellen: EigeneQuelle[]; lizenz: string } }>
+export type SynopsenFuerSeiten = Record<string, { satz?: string; satzReihe?: true; eigen?: { quellen: EigeneQuelle[]; lizenz: string } }>
 
 /** Zeile unter dem Text einer Teilen-Seite (kein Panel, keine Link-Leiste): Quellen und Lizenz eines eigenen Textes mit Links; sonst leer. */
 export function seitenQuelle(s: SynopsenFuerSeiten[string] | undefined): string {

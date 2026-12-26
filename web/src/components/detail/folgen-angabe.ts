@@ -83,9 +83,11 @@ function angabeAusReleases(e: Eingabe, s: Weg | undefined, bestandsPlattform: st
     return t('detail.neuAm', { d: formatDate(release.tvLetzteSichtung) })
   /* Wochenserie, oder mehrere Releases mit einer Wochenserie: gezählt wird, was bei diesem Anbieter schon da ist (Abwurf Folge 1–11 plus Wochentakt ab 12 ergibt 15). */
   const wochenlauf = release?.releaseType === 'weekly' && releaseStatus(release, today) === 'airing'
-  if (wochenlauf || (anbieterReleases.length > 1 && anbieterReleases.some((r) => r.releaseType === 'weekly'))) {
+  /* Nennt der Weg deutsche Bereiche, zählt ein Termin „Synchro offen“ nicht dazu: Der Kalender belegt dort kein Deutsch (Tougen Anki, 26.12.2026). */
+  const zaehlend = deutsch.length ? anbieterReleases.filter((r) => !r.sprache) : anbieterReleases
+  if ((wochenlauf && !(deutsch.length && release.sprache)) || (zaehlend.length > 1 && zaehlend.some((r) => r.releaseType === 'weekly'))) {
     /* In Staffelzählung wie der Folgenbereich: JoJo Steel Ball Run 2nd & 3rd STAGE läuft bei Netflix als Folge 2–12, der Titel hat 11 (`staffelVersatz`). */
-    const events = anbieterReleases.flatMap((r) => inStaffel(expandEvents(r), staffelVersatz(r.schedule, e.title?.episodes)))
+    const events = zaehlend.flatMap((r) => inStaffel(expandEvents(r), staffelVersatz(r.schedule, e.title?.episodes)))
     const spanne = erschieneneSpanne(events, jetzt)
     const raus = zaehleErschienen(events, jetzt)
     const text = spanne ? t('detail.folgenBereich', { bereich: spanne }) : raus ? t('detail.folgenKurz', { n: raus }) : ''

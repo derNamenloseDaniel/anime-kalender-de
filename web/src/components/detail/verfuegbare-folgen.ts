@@ -17,7 +17,7 @@ function hoechsteAusBereichen({ title }: Belege): number {
 /** Höchste Folge aus gestarteten Releases mit belegter Folgenzahl. Discbände und eine „1“ zählen nicht: Das ist die Zahl der Termine (Bocchi Vol. 1, Death Parade). */
 function hoechsteAusReleases({ releases = [], heute }: Belege): number {
   return releases.reduce((hoechste, { releaseType, sprache, schedule: s }) => {
-    const zaehlt = releaseType !== 'disc' && sprache !== 'omu' && sprache !== 'erwartet' && !s.episodeCountAssumed && (s.firstEpisodeDate ?? '9') <= heute
+    const zaehlt = releaseType !== 'disc' && !sprache && !s.episodeCountAssumed && (s.firstEpisodeDate ?? '9') <= heute
     return zaehlt && (s.episodeCount ?? 0) > 1 ? Math.max(hoechste, (s.firstEpisodeNumber ?? 1) + s.episodeCount! - 1) : hoechste
   }, 0)
 }

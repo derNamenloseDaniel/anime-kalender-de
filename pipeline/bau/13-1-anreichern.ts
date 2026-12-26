@@ -1,3 +1,4 @@
+import { amazonKanalName } from '../lib/amazon-kanal-name.ts'
 import { readJson, log } from '../lib/util.ts'
 import { type Title, type Release } from '../../shared/types.ts'
 import { amazonAdresseRichten } from '../lib/amazon-adresse.ts'
@@ -11,7 +12,6 @@ import { ladeHandbelege } from '../lib/dub-confirmed.ts'
 import { setzeJoynFenster } from './13-1-joyn-fenster.ts'
 import { setzeToggoFenster } from './13-1-toggo-fenster.ts'
 import { setzeToggoSeiten } from './13-1-toggo-seiten.ts'
-import { providerName } from '../../shared/mappings-anbieter.ts'
 
 /** Handlung je Titel, mit belegter Herkunft der deutschen Fassung. */
 export interface SynopsisEintrag {
@@ -131,8 +131,7 @@ function richteAmazonWege(allTitles: Title[]): { gerichtet: number; kanalBenannt
     for (const w of t.watchLinks ?? []) {
       if (w.kind !== 'stream' || !/(^|\.)amazon\.de\//i.test(w.url.replace(/^https?:\/\//, '')) || /^amazon/i.test(w.name))
         continue
-      const kanal = / Amazon Channel$/i.test(w.name) ? providerName(w.name.replace(/ Amazon Channel$/i, '')) : w.name
-      w.name = `Amazon Prime (${kanal})`
+      w.name = amazonKanalName(w.name)
       kanalBenannt++
     }
   }

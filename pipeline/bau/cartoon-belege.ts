@@ -1,4 +1,5 @@
 import { dubKey, neinHandbelege, type DubCheck } from '../lib/dub-confirmed.ts'
+import { merkeHandWeg } from '../lib/handbeleg-weg.ts'
 import { handErstausgabe, ladeErstausgabeVonHand, type ErstausgabeVonHand } from '../lib/erstausgabe-von-hand.ts'
 import type { PlatformId, Title } from '../../shared/types.ts'
 
@@ -23,6 +24,7 @@ export function wendeCartoonBelegeAn(titel: Title[], belege: CartoonBeleg[]): nu
     if (!s) {
       s = { platform: b.platform as PlatformId, url: '' }
       t.streams.push(s)
+      merkeHandWeg(t, s.platform)
     }
     if (b.url && (b.dub === true || !jaAdresse.has(s))) s.url = b.url // dub-lesart: handbeleg – gemessenes Ja des Belegs, nicht abgeleitet
     if (b.dub === true) { // dub-lesart: handbeleg – gemessenes Ja des Belegs, nicht abgeleitet

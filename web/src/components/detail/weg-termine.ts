@@ -21,12 +21,14 @@ export function termineDesWegs(s: Weg, releases: Release[]): Release[] {
 
 /**
  * Termine, die eine eigene Angabe brauchen: der Titel hat keinen Weg bei dem Anbieter, oder der Termin gehört zu keinem davon und steht noch aus
- * (Peter Pan läuft im Prime-Abo und kommt am 24.12. in den Aniverse-Kanal).
+ * (Peter Pan läuft im Prime-Abo und kommt am 24.12. in den Aniverse-Kanal). Ein nur **gemeldeter** Kanal bleibt auch nach dem Starttag:
+ * Der Kalender nennt ihn „laut …“, ein Weg dazu ist nicht bestätigt (26.12.2026).
  */
 export function termineOhneWeg(termine: Release[], streams: StreamLink[], today: string): Release[] {
   return termine.filter((r) => {
     const wege = streams.filter((s) => s.platform === r.platform)
-    return !wege.length || (!wege.some((s) => termineDesWegs(s, [r]).length) && merkbareTermine(r, today).length > 0)
+    const nurGemeldet = Boolean(r.kanal && r.gemeldet && !r.widerlegt)
+    return !wege.length || (!wege.some((s) => termineDesWegs(s, [r]).length) && (nurGemeldet || merkbareTermine(r, today).length > 0))
   })
 }
 

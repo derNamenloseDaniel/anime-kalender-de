@@ -1,0 +1,13 @@
+[
+  { "name": "Kontrolle unmutiert", "aenderungen": [], "tests": ["npx tsx pipeline/check-maengel-regeln.ts"] },
+  { "name": "synchro-schwach: Ausnahme nicht verdrahtet", "datei": "pipeline/lib/maengel-regeln.ts", "suche": ", ausnahme: synchroErstZumStart },", "ersetze": " },", "tests": ["npx tsx pipeline/check-maengel-regeln.ts"] },
+  { "name": "synchro-schwach: vorhandene Synchro zählt nicht", "datei": "pipeline/lib/maengel-regeln.ts", "suche": "if (hatSynchro(t)) return undefined", "ersetze": "if (!t) return undefined", "tests": ["npx tsx pipeline/check-maengel-regeln.ts"] },
+  { "name": "synchro-schwach: Untertitel-Termine zählen mit", "datei": "pipeline/lib/maengel-regeln.ts", "suche": "(k.releases.get(t.id) ?? []).filter((r) => !r.sprache)", "ersetze": "(k.releases.get(t.id) ?? [])", "tests": ["npx tsx pipeline/check-maengel-regeln.ts"] },
+  { "name": "synchro-schwach: Disc zählt nicht", "datei": "pipeline/lib/maengel-regeln.ts", "suche": "r.platform === 'disc' || r.platform === 'kino'", "ersetze": "r.platform === 'kino'", "tests": ["npx tsx pipeline/check-maengel-regeln.ts"] },
+  { "name": "synchro-schwach: Kino zählt nicht", "datei": "pipeline/lib/maengel-regeln.ts", "suche": "r.platform === 'disc' || r.platform === 'kino'", "ersetze": "r.platform === 'disc'", "tests": ["npx tsx pipeline/check-maengel-regeln.ts"] },
+  { "name": "synchro-schwach: Stream-Termin reicht als Ankündigung", "datei": "pipeline/lib/maengel-regeln.ts", "suche": "(r.platform === 'disc' || r.platform === 'kino') &&", "ersetze": "", "tests": ["npx tsx pipeline/check-maengel-regeln.ts"] },
+  { "name": "synchro-schwach: Termin ohne Quelle reicht", "datei": "pipeline/lib/maengel-regeln.ts", "suche": "&& (r.sources?.length ?? 0) > 0)\n  return angekuendigt", "ersetze": ")\n  return angekuendigt", "tests": ["npx tsx pipeline/check-maengel-regeln.ts"] },
+  { "name": "synchro-schwach: ein künftiger Termin genügt", "datei": "pipeline/lib/maengel-regeln.ts", "suche": "angekuendigt && termine.every(", "ersetze": "angekuendigt && termine.some(", "tests": ["npx tsx pipeline/check-maengel-regeln.ts"] },
+  { "name": "synchro-schwach: Ausnahme läuft nie ab", "datei": "pipeline/lib/maengel-regeln.ts", "suche": "(r.schedule?.firstEpisodeDate ?? '') >= k.heute) ? 'synchro", "ersetze": "(r.schedule?.firstEpisodeDate ?? '') >= '') ? 'synchro", "tests": ["npx tsx pipeline/check-maengel-regeln.ts"] },
+  { "name": "synchro-schwach: am Starttag schon wieder offen", "datei": "pipeline/lib/maengel-regeln.ts", "suche": "(r.schedule?.firstEpisodeDate ?? '') >= k.heute) ? 'synchro", "ersetze": "(r.schedule?.firstEpisodeDate ?? '') > k.heute) ? 'synchro", "tests": ["npx tsx pipeline/check-maengel-regeln.ts"] }
+]

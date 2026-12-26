@@ -52,7 +52,7 @@ try {
   const aus = join(wurzel, 'public', 'data')
   const lies = <T = Title[]>(datei: string) => JSON.parse(readFileSync(join(aus, datei), 'utf8')) as T
   /* 900011, 900012, 900013, 900044 % 32 = 11, 12, 13, 12; die Anime-Gruppe 12 entstand vorher und bleibt, die alte Cartoon-Gruppe 9 geht. */
-  mkdirSync(join(aus, 'synopses'))
+  for (const ordner of ['synopses', 'disc']) mkdirSync(join(aus, ordner))
   writeFileSync(join(aus, 'synopses', '12.json'), '{"12":{"de":"Anime"}}')
   writeFileSync(join(aus, 'synopses', 'c9.json'), '{"-9":{"de":"entfallen"}}')
 
@@ -81,13 +81,19 @@ try {
   lagereCartoonHandlungenAus()
   erwarte('zweiter Lauf auf dem vorigen Stand: die Handlungen gehen nicht verloren', gleich(lies('synopses/c11.json'), { [-900011]: { de: 'Text A', deSource: quelle(900011) } }))
 
-  /* Ausgabe in eigenen Kennungen (`dist/data`): Cartoons behalten Kennung und Datei, Anime wechseln beides. */
+  /* Ausgabe in eigenen Kennungen (`dist/data`): Cartoons behalten Kennung und Datei, Anime wechseln beides; die Texte der Quellen bleiben im Bestand. */
   const { uebersetzeVerzeichnis } = await import('./lib/ausgabe-kennung.ts')
-  writeFileSync(join(wurzel, 'data', 'kennungen.json'), JSON.stringify({ titel: [[35, 12, 0]] }))
+  writeFileSync(join(wurzel, 'data', 'kennungen.json'), JSON.stringify({ titel: [[35, 12, 0], [67, 44, 0], [100, 76, 0]] }))
   for (const datei of ['cartoons.json', 'titles-core.json']) rmSync(join(aus, datei))
-  const vorher = readFileSync(join(aus, 'synopses', 'c12.json'), 'utf8')
+  writeFileSync(join(aus, 'synopses', '12.json'), JSON.stringify({ 12: { de: 'Anime', en: 'Anime en', satz: 'Satz 12', asUrl: 'https://www.anisearch.de/anime/12', cg: ['/p.jpg', 7, 10] }, 44: { de: 'Reihe', satz: 'Satz der Reihe', satzReihe: true, deSource: quelle(44) }, 76: { en: 'Nur Englisch', satz: 'Satz 76' } }))
+  writeFileSync(join(aus, 'disc', '12.json'), '{"12":[["de","b"]]}')
   uebersetzeVerzeichnis(aus, join(wurzel, 'data', 'kennungen.json'))
-  erwarte('Ausgabe: Cartoon-Dateien gleich benannt, Anime 12 steht als 35 in Gruppe 3', readdirSync(join(aus, 'synopses')).sort().join() === '3.json,c11.json,c12.json,c13.json' && gleich(lies('synopses/c12.json'), JSON.parse(vorher)) && gleich(lies('synopses/3.json'), { 35: { de: 'Anime' } }), readdirSync(join(aus, 'synopses')))
+  erwarte('Ausgabe: Cartoon-Dateien gleich benannt, Anime 12 und 44 in Gruppe 3, 76 in Gruppe 4', readdirSync(join(aus, 'synopses')).sort().join() === '3.json,4.json,c11.json,c12.json,c13.json', readdirSync(join(aus, 'synopses')))
+  erwarte('Ausgabe: Cartoons ohne TMDB-Text, Satz und Quelle bleiben', gleich(lies('synopses/c12.json'), { [-900044]: { deSource: quelle(900044) }, [-900012]: { deSource: quelle(900012), satz: 'Satz B' } }), lies('synopses/c12.json'))
+  erwarte('Ausgabe: ein Satz ohne Beschreibung einer Quelle behauptet kein Englisch', gleich(lies('synopses/c13.json'), { [-900013]: { satz: 'Satz C' } }), lies('synopses/c13.json'))
+  erwarte('Ausgabe: Anime ohne die Texte, Satz, aniSearch-Seite und Plakat bleiben; ein Satz zur Reihe geht nicht mit', gleich(lies('synopses/3.json'), { 35: { asUrl: 'https://www.anisearch.de/anime/12', cg: ['/p.jpg', 7, 10], satz: 'Satz 12' }, 67: { deSource: quelle(44) } }), lies('synopses/3.json'))
+  erwarte('Ausgabe: nur auf Englisch beschrieben steht als Merkmal da, nicht als Text', gleich(lies('synopses/4.json'), { 100: { satz: 'Satz 76', nurEn: true } }), lies('synopses/4.json'))
+  erwarte('Ausgabe: Disc-Ausgaben unverändert', gleich(lies('disc/3.json'), { 35: [['de', 'b']] }), lies('disc/3.json'))
 } finally {
   rmSync(wurzel, { recursive: true, force: true })
 }

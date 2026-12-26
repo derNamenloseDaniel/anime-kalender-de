@@ -27,7 +27,8 @@ const ARTEN_KOPF = 'export const LAUF_ARTEN = ['
 const werkzeug = join(temp, 'tools/check-workflows.mjs')
 const probe = join(temp, '.github/workflows/zz-probe.yml')
 
-const KOPF = 'name: Probe\non: workflow_dispatch\n'
+const KOPF_OHNE_FRIST = 'name: Probe\non: workflow_dispatch\n'
+const KOPF = `${KOPF_OHNE_FRIST}env:\n  GIT_HTTP_LOW_SPEED_LIMIT: '1000'\n  GIT_HTTP_LOW_SPEED_TIME: '60'\n`
 const job = (env, schritte) =>
   `${KOPF}jobs:\n  a:\n    runs-on: ubuntu-latest\n${env}    steps:\n${schritte}`
 const CHECKOUT = '      - uses: actions/checkout@v4\n'
@@ -58,6 +59,7 @@ const rot = (name, inhalt, muster) => {
 }
 
 try {
+  rot('Checkout ohne Frist für einen stehenden git fetch', `${KOPF_OHNE_FRIST}jobs:\n  a:\n    runs-on: ubuntu-latest\n    steps:\n${CHECKOUT}`, /zz-probe\.yml: im obersten `env` fehlt GIT_HTTP_LOW_SPEED_LIMIT/)
   gut('echter Bestand ohne Probe', null)
   gut('gültiger Minimal-Workflow', job('', `${CHECKOUT}      - run: echo hallo\n`))
 

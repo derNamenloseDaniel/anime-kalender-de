@@ -19,7 +19,7 @@ import { ghMitLimit } from './gh-ratelimit.mjs'
 import { budgetHinweise } from './pr-kettenlog-budget.mjs'
 import { ERGEBNIS_MUSTER } from './ergebnis-muster.mjs'
 import { basisNummer, basisZeile } from './pr-pruefer-basis-offen.mjs'
-import { rotKopfzeilen } from './pr-kettenlog-rot.mjs'
+import { rotEintraege, rotKopfzeilen } from './pr-kettenlog-rot.mjs'
 import { baueZitateDatei, zitateAusBeschreibung } from './pr-kettenlog-zitate.mjs'
 import { leseZip } from './zip-lesen.mjs'
 
@@ -83,6 +83,17 @@ export function baueDateien({ kopf, lauf, jobs, fehler = '', basis = '' }) {
     voll.push('', `=== ${sauber(j.name)} (${j.conclusion || 'ohne Ergebnis'}) ===`, ...zeilen)
   }
   return { uebersicht: `${uebersicht.join('\n')}\n`, voll: `${voll.join('\n')}\n` }
+}
+
+/** Derselbe Stand maschinenlesbar für tools/pr-pruefer-mechanisch.mjs: Job-Namen und Ergebnisse aus der API, rote Einträge aus den Logs. */
+export function baueStand({ kopf, lauf, jobs, basis = '' }) {
+  return {
+    kopf,
+    lauf: lauf ? { status: lauf.status, conclusion: lauf.conclusion } : null,
+    basisOffen: basis !== '',
+    jobs: jobs.map((j) => ({ name: j.name, conclusion: j.status === 'completed' ? j.conclusion : '' })),
+    rot: jobs.filter((j) => j.status === 'completed').map((j) => ({ job: j.name, eintraege: rotEintraege(bereinige(j.log ?? '')) })).filter((r) => r.eintraege.length),
+  }
 }
 
 /** Wartet im Takt bis der Lauf abgeschlossen ist oder die Frist abläuft; liefert { lauf, jobs } wie zuletzt gesehen. */
@@ -273,6 +284,7 @@ export async function schreibeKettenlog({ repo, sha, ordner, frist, gh, warte, j
   fs.writeFileSync(path.join(ordner, 'kettenlog.txt'), uebersicht)
   fs.writeFileSync(path.join(ordner, 'kettenlog-voll.txt'), voll)
   fs.writeFileSync(path.join(ordner, 'kettenlog-zitate.txt'), zitateDatei(sha, mitLog, beschreibung))
+  fs.writeFileSync(path.join(ordner, 'kettenlog-stand.json'), JSON.stringify(baueStand({ kopf: sha, lauf, jobs: mitLog, basis })))
   return `Kettenlog ${sha.slice(0, 9)}: ${lauf ? `Lauf ${lauf.id} (${lauf.status})` : `kein Lauf${fehler ? ` (Abruffehler: ${fehler})` : ''}`},${uebersicht.split('\n').length} Übersichtszeilen, ${voll.split('\n').length} Zeilen gesamt${diagnosezeile(mitLog)}${archiv.hinweis ? `; ${archiv.hinweis}` : ''}`
 }
 

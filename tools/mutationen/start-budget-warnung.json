@@ -3,9 +3,11 @@
   {"name":"Kettenlog: budgetHinweise nicht eingebunden","datei":"tools/pr-kettenlog.mjs","suche":"...budgetHinweise(jobs, (j) => bereinige(j.log ?? ''), sauber)","ersetze":"...[]", "tests": ["node tools/pr-kettenlog-budget.test.mjs"] },
   {"name":"Kettenlog: Namensbereiniger fehlt","datei":"tools/pr-kettenlog.mjs","suche":"bereinige(j.log ?? ''), sauber)]","ersetze":"bereinige(j.log ?? ''), (n) => n)]", "tests": ["node tools/pr-kettenlog-budget.test.mjs"] },
   {"name":"budgetHinweise: laufender Job zählt","datei":"tools/pr-kettenlog-budget.mjs","suche":"if (j.status !== 'completed') continue","ersetze":"if (false) continue", "tests": ["node tools/pr-kettenlog-budget.test.mjs"] },
-  {"name":"budgetHinweise: Luft treffer[1] -> [2]","datei":"tools/pr-kettenlog-budget.mjs","suche":"nur noch ${treffer[1]} KB","ersetze":"nur noch ${treffer[2]} KB", "tests": ["node tools/pr-kettenlog-budget.test.mjs"] },
-  {"name":"budgetHinweise: Schwelle treffer[2] -> [1]","datei":"tools/pr-kettenlog-budget.mjs","suche":"unter ${treffer[2]} KB)","ersetze":"unter ${treffer[1]} KB)", "tests": ["node tools/pr-kettenlog-budget.test.mjs"] },
-  {"name":"budgetHinweise: Name ohne Bereiniger","datei":"tools/pr-kettenlog-budget.mjs","suche":"Job „${name(j.name)}“","ersetze":"Job „${j.name}“", "tests": ["node tools/pr-kettenlog-budget.test.mjs"] },
-  {"name":"budgetHinweise: find -> nie","datei":"tools/pr-kettenlog-budget.mjs","suche":".find(Boolean)","ersetze":".find((x) => !x)", "tests": ["node tools/pr-kettenlog-budget.test.mjs"] },
-  {"name":"budgetHinweise: Warnzeile nur ganze Zahlen","datei":"tools/pr-kettenlog-budget.mjs","suche":"nur noch (\\d+(?:\\.\\d+)?) KB","ersetze":"nur noch (\\d+) KB", "tests": ["node tools/pr-kettenlog-budget.test.mjs"] }
+  {"name":"budgetHinweise: Luft treffer[1] -> [2]","datei":"tools/pr-kettenlog-budget.mjs","suche":"nur noch ${warnung[1]} KB","ersetze":"nur noch ${warnung[2]} KB", "tests": ["node tools/pr-kettenlog-budget.test.mjs"] },
+  {"name":"budgetHinweise: Schwelle treffer[2] -> [1]","datei":"tools/pr-kettenlog-budget.mjs","suche":"unter ${warnung[2]} KB)","ersetze":"unter ${warnung[1]} KB)", "tests": ["node tools/pr-kettenlog-budget.test.mjs"] },
+  {"name":"budgetHinweise: Name ohne Bereiniger","datei":"tools/pr-kettenlog-budget.mjs","suche":"Job „${name(j.name)}“ meldet","ersetze":"Job „${j.name}“ meldet", "tests": ["node tools/pr-kettenlog-budget.test.mjs"] },
+  {"name":"budgetHinweise: find -> nie","datei":"tools/pr-kettenlog-budget.mjs","suche":"WARNZEILE.exec(z)).find(Boolean)","ersetze":"WARNZEILE.exec(z)).find((x) => !x)", "tests": ["node tools/pr-kettenlog-budget.test.mjs"] },
+  {"name":"budgetHinweise: Warnzeile nur ganze Zahlen","datei":"tools/pr-kettenlog-budget.mjs","suche":"nur noch (\\d+(?:\\.\\d+)?) KB","ersetze":"nur noch (\\d+) KB", "tests": ["node tools/pr-kettenlog-budget.test.mjs"] },
+  {"name":"budgetHinweise: Vergleich nicht gelesen","datei":"tools/pr-kettenlog-budget.mjs","suche":"VERGLEICH.exec(z)).find(Boolean)","ersetze":"VERGLEICH.exec(z)).find((x) => !x)", "tests": ["node tools/pr-kettenlog-budget.test.mjs"] },
+  {"name":"budgetHinweise: Vergleich ohne Zeilenanfang","datei":"tools/pr-kettenlog-budget.mjs","suche":"/^start-budget: (Basis","ersetze":"/start-budget: (Basis", "tests": ["node tools/pr-kettenlog-budget.test.mjs"] }
 ]

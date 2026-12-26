@@ -18,6 +18,7 @@
 import { writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { ghApiJsonMitLimit } from './gh-ratelimit.mjs'
+import { MARKE_MECHANISCH } from './pr-pruefer-mechanisch.mjs'
 
 const VERTRAUT = new Set(['OWNER', 'MEMBER', 'COLLABORATOR'])
 const CI_BOT = 'github-actions[bot]'
@@ -41,6 +42,8 @@ function leseCi(k) {
   if (!m || m[2].startsWith('nicht beurteilt')) return null // „Kette lief noch“ ist kein Urteil: Modus und Auflagen bleiben die der Runde davor
   // Im Abnahme-Modus steht die Zeile „Abnahme-Modus: …“ vor dem Protokoll, daher Zeilenanfang irgendwo statt Textanfang.
   if (body.split('\n').some((zeile) => zeile.startsWith(VERWORFEN_TEXT))) return null
+  // Urteil ohne Modellaufruf (rote Kette, Mutanten): keine Prüfrunde, sonst folgte Abnahme statt voller Prüfung.
+  if (MARKE_MECHANISCH.test(body)) return null
   const marke = MARKE.exec(body.trimEnd().split('\n').at(-1))
   return { kopf: m[1].slice(0, 9), wort: m[2].split(',')[0], modus: marke ? marke[1] : 'voll', text: body }
 }

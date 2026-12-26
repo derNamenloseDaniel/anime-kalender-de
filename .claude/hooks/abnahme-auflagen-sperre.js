@@ -11,6 +11,8 @@ const ABNAHME_KOPF = /^## Nachtrag \(Abnahme Dirigent/
 const URTEIL_KOPF = /^\s*\*\*Prüfer-Review\*\*\s+für/
 const MIT_WERT = /^(-R|--repo|-b|--body|-F|--body-file)$/
 const URTEIL_AENDERN = /Urteil:\s*\**\s*(aendern|ändern)/i
+// Urteil ohne Modellaufruf (tools/pr-pruefer-mechanisch.mjs) ist keine Prüfrunde.
+const MECHANISCH = /^<!-- pruefer-mechanisch: /m
 
 /** Auflagennummern eines Prüferurteils: A-Kennungen, sonst die nummerierten Zeilen im Abschnitt Befunde (ohne Abschnitt: im ganzen Urteil). Rein. */
 function auflagen(urteil) {
@@ -30,7 +32,7 @@ function auflagen(urteil) {
 
 /** Das erste Prüferurteil „ändern“ (Runde 1) aus Kommentaren ({body, created_at}), sonst null. Rein. */
 function ersteAendern(kommentare) {
-  const urteile = kommentare.filter((k) => URTEIL_KOPF.test(k.body || '') && URTEIL_AENDERN.test(k.body))
+  const urteile = kommentare.filter((k) => URTEIL_KOPF.test(k.body || '') && URTEIL_AENDERN.test(k.body) && !MECHANISCH.test(k.body))
   urteile.sort((a, b) => Date.parse(a.created_at) - Date.parse(b.created_at))
   return urteile[0] || null
 }

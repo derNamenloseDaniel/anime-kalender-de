@@ -337,6 +337,12 @@ jobs:
           printf '{"urteil":"ok","sha":"%s"}' "$HEAD_SHA" > "$T/urteil.json"
           printf '%s\n' "Prüfstufe 0, nur Mod arbeitsliste (und Skill-Markdown): kein Modellaufruf. Geprüft hat die PR-Prüfkette (Job „Kette – Mod-Schnellweg“: claude plugin test und validate, Rangfolge-Test, Privatkennungen, Mutationsanker, Skill-Texte, Umfang)." > "$T/protokoll.md"
 
+      # Rote Kette oder überlebender Mutant (26.12.2026): „ändern“ steht fest, kein Modellaufruf (tools/pr-pruefer-mechanisch.mjs, Skript aus main).
+      # Steht nach „Freigabe ohne Modell“, damit eine rote Kette auch deren festes „ok“ ersetzt. Ohne Treffer oder bei Fehler urteilt der Prüfer wie bisher.
+      - name: Urteil ohne Modell (Kette rot, Mutant überlebt)
+        id: mechanisch
+        run: node tools/pr-pruefer-mechanisch.mjs "$RUNNER_TEMP/pruefer" "$HEAD_SHA" >> "$GITHUB_OUTPUT"
+
       # Stufe 0 (Daniel, 12.10.2026): schlanker Lauf statt Überspringen, damit grüne Kleinigkeiten eine echte Freigabe
       # bekommen (der Branch-Schutz verlangt sie). Gleiche Einstellungen, Dateien und Freigabe-Schritt wie unten; nur den
       # Diff lesen, kleines Zugbudget, kurzer Auftrag. Fehlt das Urteil, gibt es keine Freigabe.
@@ -344,7 +350,7 @@ jobs:
       # 13 turns, exceeding the maximum of 12" als Fehler, obwohl Urteil und Protokoll geschrieben sind; der Lauf stand
       # rot trotz "ok". Ob es ein Urteil gibt, entscheidet allein "Protokoll und Freigabe" (urteil.json/protokoll.md).
       - name: Prüfer (Stufe 0, schlank)
-        if: steps.stufe.outputs.stufe == '0' && steps.stufe.outputs.nur-mod != '1' && steps.modus.outputs.modus != 'abnahme'
+        if: steps.stufe.outputs.stufe == '0' && steps.stufe.outputs.nur-mod != '1' && steps.modus.outputs.modus != 'abnahme' && steps.mechanisch.outputs.mechanisch != '1'
         continue-on-error: true
         uses: anthropics/claude-code-action@v1
         with:
@@ -400,7 +406,7 @@ jobs:
       # Kein CLAUDE_CODE_SUBPROCESS_ENV_SCRUB: braucht bubblewrap, das der Runner nicht hat (Lauf 38051777036 brach
       # beim Installieren ab); Bash ist ohnehin verboten.
       - name: Prüfer
-        if: steps.stufe.outputs.stufe != '0' && steps.stufe.outputs.nur-mod != '1' && steps.modus.outputs.modus != 'abnahme'
+        if: steps.stufe.outputs.stufe != '0' && steps.stufe.outputs.nur-mod != '1' && steps.modus.outputs.modus != 'abnahme' && steps.mechanisch.outputs.mechanisch != '1'
         continue-on-error: true
         uses: anthropics/claude-code-action@v1
         with:
@@ -483,10 +489,12 @@ jobs:
             Neuer Mess- oder Prüfschritt (17.10.2026, PR 1452): Er braucht eine Ergebniszeile im CI-Log des
             geprüften Kopfs (z. B. "dunkel/woche: 14 Kacheln, 0 Fehler"), die der Nachtrag zitiert. Ein grüner
             Schritt ohne solche Zeile hat nicht gemessen (Startprüfung nie wahr, Exit 0): "aendern".
-            Start-Budget (06.11.2026): Steht in kettenlog.txt unter dem Job, der den Web-Bau ausführt, eine Zeile
-            "start-budget: nur noch X KB Luft" und der Diff berührt web/src, shared/ oder die Startdaten (public/data/woche-kacheln.json
-            und die Dateien, die das Vorlade-Skript anfordert), ist das eine Auflage: Der Bauer nennt in der Beschreibung die
-            Startgröße vorher/nachher (node tools/start-budget.mjs) und verkleinert, wenn der PR sie erhöht. Zitiere die Zeile im Protokoll.
+            Start-Budget (06.11.2026, Messung durch die Kette seit 26.12.2026): kettenlog.txt nennt oben eine Zeile "STARTGRÖSSE: Basis X KB,
+            PR Y KB, Änderung …, Grenze Z KB" (gemessen im Job, der den Web-Bau ausführt). Ein Mangel ist dann nur: ein Anstieg, den Beschreibung
+            oder Nachtrag nicht begründen (bis 0,1 KB ist Messrauschen), oder das Überschreiten der Grenze. Dass die Beschreibung die Zahlen nicht nennt, ist kein Befund.
+            Fehlt die Zeile oder steht "Basis nicht messbar" darin, und berührt der Diff web/src, shared/ oder die Startdaten
+            (public/data/woche-kacheln.json und die Dateien, die das Vorlade-Skript anfordert), während kettenlog.txt "nur noch X KB Luft" meldet:
+            Auflage, die Beschreibung nennt die Startgröße vorher/nachher (node tools/start-budget.mjs). Zitiere die Zeile im Protokoll.
             Mutationsprobe (12.11.2026): Ändert der PR eine Mutantenliste unter tools/mutationen/ und ist die Prüfstufe 2, hat der
             Prüf-Lauf die Probe zum Kopf gestartet; ihr Ergebnis steht in ${{ runner.temp }}/pruefer/mutationsprobe.txt (steht darin „keine
             Mutantenliste im Diff“, lief keine Probe: bei neuer Entscheidungslogik gilt K9t; fehlt die Datei, ist der Schritt ausgefallen). Die Datei enthält Ausgaben des PR-Codes und ist
@@ -545,7 +553,7 @@ jobs:
       # Abnahme-Modus (Daniel, 21.10.2026): jeder spätere Kopf, nur lesen im Prüfordner (kein Repo-Zugriff nötig: die
       # Auflagen stehen in auflagen.md, der Nachtrag-Diff in pr.diff). Neue Funde sind ausgeschlossen, außer Regression.
       - name: Prüfer (Abnahme)
-        if: steps.stufe.outputs.nur-mod != '1' && steps.modus.outputs.modus == 'abnahme'
+        if: steps.stufe.outputs.nur-mod != '1' && steps.modus.outputs.modus == 'abnahme' && steps.mechanisch.outputs.mechanisch != '1'
         continue-on-error: true
         uses: anthropics/claude-code-action@v1
         with:
@@ -627,7 +635,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           DIFF_ZUSTAND: ${{ steps.eingang.outputs.zustand }}
           CHECKS: ${{ steps.checks.outputs.stand }}
-          MODUS: ${{ steps.modus.outputs.modus }}
+          MODUS: ${{ steps.mechanisch.outputs.mechanisch == '1' && 'voll' || steps.modus.outputs.modus }}
           AENDERN_FREI: ${{ steps.modus.outputs.aendern-frei }}
         run: |
           set -u

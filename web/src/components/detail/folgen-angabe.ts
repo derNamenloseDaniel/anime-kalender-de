@@ -139,7 +139,13 @@ function folgenAngabe(e: Eingabe, s: Weg | undefined): string {
   */
   if (s && s.dub !== true) return ''
   const abgeleitet = abgeleiteteFolgen(title, releases, today)
-  return abgeleitet ? ungefaehr(t('detail.folgenKurz', { n: abgeleitet }), !anbieterReleases.some((r) => reichtBis(r, abgeleitet))) : ''
+  if (abgeleitet) return ungefaehr(t('detail.folgenKurz', { n: abgeleitet }), !anbieterReleases.some((r) => reichtBis(r, abgeleitet)))
+  /*
+    **Deutsch zu Ende, Japan laut AniList noch nicht** (Tokyo Revengers bei Disney+, 26.12.2026): letzte Folge am 25.12., AniList nennt als
+    Ende den 26.12. Ohne Zahl hielt die Prüfliste die Pille für eine Lücke und verlangte dieselbe Meldung noch einmal.
+  */
+  const beendet = anbieterReleases.filter((r) => r.releaseType === 'weekly' && !r.sprache && releaseStatus(r, today) === 'abgeschlossen')
+  return beendet.length ? erschieneneFolgen(e, s, beendet, e.jetzt ?? berlinToUtc(today, '12:00')) : ''
 }
 
 export function folgenAuskunft(eingabe: Eingabe): (s: Weg | undefined) => string {

@@ -12,6 +12,7 @@
  * Berührt der Diff eine Datei, die eine Mutationsliste ankert, rechnet sie den Bestand „verrutschte Anker nur sinkend“ wie die Kette nach (pr-vorpruefung-anker-zeilen.mjs, seit 16.12.2026).
  * Seit 22.12.2026 nach Auswertung von 215 Urteilen „aendern“ (docs/wissen/betrieb/vorpruefung-haeufigste-auflagen-22-12-2026.md): Rot-Beleg neuer Tests und Verdrahtung
  * (pr-vorpruefung-rotbeleg.mjs), Ankerziele (pr-vorpruefung-ankerziel.mjs), Diff-Größe (pr-vorpruefung-diffgroesse.mjs) und betroffene Prüfungen in der Restzeit (pr-vorpruefung-betroffen.mjs).
+ * Ändert der Diff die News-Historie von Hand, nennt sie den Weg über den Altbestand von Hand (news-historie-hand.mjs, seit 26.12.2026).
  * Der Diff ist `git diff origin/<Basis>...HEAD` (nur Committetes; Basis wie in pr-einreichen.sh: PR_BASIS, sonst `zug` bei gelegtem Schalter tools/zug-aktiv.json, sonst main).
  * Exit 1 bei jedem roten Befund, Hinweise (gelb) brechen nicht ab.
  */
@@ -37,6 +38,7 @@ import { kindFristRot } from './pr-vorpruefung-kind-frist.mjs'
 import { lastRot } from './pr-vorpruefung-last.mjs'
 import { lintNetzRot } from './pr-vorpruefung-lint.mjs'
 import { rotBeleg, verdrahtungHinweise } from './pr-vorpruefung-rotbeleg.mjs'
+import { newsHistorieRot } from './news-historie-hand.mjs'
 import { leckschutzRot } from './pr-leckschutz-privat.mjs'
 import { UEBERHOLT } from './wissen-pfade.mjs'
 import { werkzeugOhneTestRot } from './pr-vorpruefung-werkzeug.mjs'
@@ -158,7 +160,7 @@ export function vorpruefe({ dateien, neu, vorrat = [], text, zweig, existiert, t
   const patch = bewerte({ dateien, neu, vorrat, beschreibung: text, zweig, titel })
   const t = pruefeText({ dateien, text, existiert })
   const d = pruefeDateien({ dateien, text, zweig })
-  const rot = [...(patch.ok ? [] : [`Patch-Notes-Pflicht: ${patch.grund}`]), ...t.rot, ...d.rot, ...ankerRot(dateien ?? [], lies)]
+  const rot = [...(patch.ok ? [] : [`Patch-Notes-Pflicht: ${patch.grund}`]), ...t.rot, ...d.rot, ...newsHistorieRot({ dateien, zweig, text }), ...ankerRot(dateien ?? [], lies)]
   return { rot, gelb: t.gelb }
 }
 

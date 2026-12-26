@@ -105,6 +105,8 @@ pipeline/check-anisearch-folgen-kennung.ts
 pipeline/check-anisearch-folgen-liste.ts
 pipeline/check-anisearch-folgen-seite.ts
 pipeline/check-anisearch-folgen-uebernahme.ts
+pipeline/check-ab18.ts
+pipeline/check-ab18-lauf.ts
 pipeline/check-anisearch-genres.ts
 pipeline/check-anisearch-handlung.ts
 pipeline/check-anisearch-katalog-abgleich.ts
@@ -1156,6 +1158,7 @@ tools/link-faelligkeit.test.ts
 tools/link-nie-abrufen.test.ts
 tools/mockup-freigabe-pflicht.mjs
 tools/neuigkeiten-ueberholt-klick.test.tsx
+tools/news-historie-hand.mjs
 tools/neuigkeiten-ueberholt.test.tsx
 tools/panel-reiter-sofort.test.tsx
 tools/quarantaene-pruefungen.test.ts

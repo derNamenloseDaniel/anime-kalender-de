@@ -8,5 +8,13 @@
   {"name":"app-token-sperre: Frist mit jedem Wert erlaubt","datei":"tools/app-token-sperre.mjs","suche":" && String(wert) === GIT_FRIST[name]","ersetze":"","tests":["node tools/app-token-sperre.test.mjs"]},
   {"name":"app-token-sperre: Frist gesperrt","datei":"tools/app-token-sperre.mjs","suche":" && !istGitFrist(e)","ersetze":"","tests":["node tools/app-token-sperre.test.mjs"]},
   {"name":"pr-kette-rahmen: Frist nicht im Soll","datei":"tools/pr-kette-rahmen.mjs","suche":", ...GIT_FRIST }","ersetze":" }","tests":["node tools/pr-kette-rahmen.test.mjs"]},
-  {"name":"pr-pruefer-kulisse: env des Workflows fehlt","datei":"tools/pr-pruefer-kulisse.mjs","suche":"workflow: ['env', ","ersetze":"workflow: [","tests":["node tools/pr-pruefer-ablauf.test.mjs"]}
+  {"name":"pr-pruefer-kulisse: env des Workflows fehlt","datei":"tools/pr-pruefer-kulisse.mjs","suche":"workflow: ['env', ","ersetze":"workflow: [","tests":["node tools/pr-pruefer-ablauf.test.mjs"]},
+  {"name":"Voller Verlauf: Funde fallen weg","datei":"tools/git-frist.mjs","suche":"    meldungen.push(...ohneVolleFrist(datei, doc))\n","ersetze":"","tests":["node tools/git-frist.test.mjs"]},
+  {"name":"Voller Verlauf: fetch-depth 0 zählt nicht","datei":"tools/git-frist.mjs","suche":"String(s.with?.['fetch-depth']) === '0'","ersetze":"String(s.with?.['fetch-depth']) === 'x'","tests":["node tools/git-frist.test.mjs"]},
+  {"name":"Voller Verlauf: jede Tiefe zählt","datei":"tools/git-frist.mjs","suche":"String(s.with?.['fetch-depth']) === '0'","ersetze":"s.with?.['fetch-depth'] !== undefined","tests":["node tools/git-frist.test.mjs"]},
+  {"name":"Voller Verlauf: --unshallow zählt nicht","datei":"tools/git-frist.mjs","suche":"|| /git fetch [^\\n]*--unshallow/.test(s.run ?? '')","ersetze":"","tests":["node tools/git-frist.test.mjs"]},
+  {"name":"Voller Verlauf: jeder Wert genügt","datei":"tools/git-frist.mjs","suche":"String(s.env?.GIT_HTTP_LOW_SPEED_TIME) !== VOLL_FRIST","ersetze":"s.env?.GIT_HTTP_LOW_SPEED_TIME === undefined","tests":["node tools/git-frist.test.mjs"]},
+  {"name":"zug-fahrt: längere Frist am Verlauf fehlt","datei":".github/workflows/zug-fahrt.yml","suche":"          GIT_HTTP_LOW_SPEED_TIME: '300' # der ganze Verlauf","ersetze":"          GIT_HTTP_LOW_SPEED_TIME: '60' # der ganze Verlauf","tests":["node tools/git-frist.test.mjs"]},
+  {"name":"app-token-sperre: Checkout-Frist mit jedem Wert","datei":"tools/app-token-sperre.mjs","suche":" && String(env.GIT_HTTP_LOW_SPEED_TIME) === VOLL_FRIST","ersetze":"","tests":["node tools/app-token-sperre.test.mjs"]},
+  {"name":"app-token-sperre: Checkout mit fremdem env","datei":"tools/app-token-sperre.mjs","suche":"Object.keys(env).join() === 'GIT_HTTP_LOW_SPEED_TIME' && ","ersetze":"","tests":["node tools/app-token-sperre.test.mjs"]}
 ]

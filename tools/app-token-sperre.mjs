@@ -8,7 +8,7 @@
  *  2. In einem Token-Job gibt genau ein Schritt das Token weiter (jede Nennung von `steps.<id>` zählt, auch in Job-Outputs), in fester Form je Art.
  *  3. In der Aktion `einreichen` sieht nur der Schritt `pr` das Token, und er ruft genau `tools/quellen-pr.sh`; keine andere Aktion holt ein App-Token.
  */
-import { GIT_FRIST } from './git-frist.mjs'
+import { GIT_FRIST, VOLL_FRIST } from './git-frist.mjs'
 
 const APP_SCHRITT = 'actions/create-github-app-token@v3'
 const EINREICHEN = '.github/actions/einreichen'
@@ -49,6 +49,8 @@ export const QUELLEN_PR_AKTION = 'bash tools/quellen-pr.sh "$NACHRICHT"'
 const UMGEBUNG = ['LAUF_ZWECK', 'LAUF_ZIEL', 'LAUF_SCHRITTE', 'LAUF_TOKEN', 'JOB_ANZEIGE']
 /* Dazu die zwei Zahlen aus tools/git-frist.mjs, nur mit genau diesem Wert. */
 const istGitFrist = ([name, wert]) => Object.hasOwn(GIT_FRIST, name) && String(wert) === GIT_FRIST[name]
+/* Ein Checkout mit ganzem Verlauf trägt genau die längere Frist, sonst kein eigenes `env`. */
+const istVollFrist = (env) => env === undefined || (Object.keys(env).join() === 'GIT_HTTP_LOW_SPEED_TIME' && String(env.GIT_HTTP_LOW_SPEED_TIME) === VOLL_FRIST)
 const EINREICHEN_SCHLUESSEL = ['name', 'id', 'if', 'uses', 'with']
 /* Schlüssel eines Weitergabe-Schritts: `shell`, `working-directory` oder fremde env (NODE_OPTIONS, BASH_ENV) könnten den Befehl umleiten. */
 const RUN_SCHLUESSEL = ['name', 'id', 'if', 'env', 'run', 'continue-on-error', 'timeout-minutes']
@@ -100,7 +102,7 @@ function pruefeSecrets(datei, doc) {
 /** Prüft die Form des einen Weitergabe-Schritts je Art; `ausdruck` ist `${{ steps.<id>.outputs.token }}`. */
 function formFehler(art, s, ausdruck) {
   if (art === 'checkout') {
-    const ok = s.uses === 'actions/checkout@v4' && s.env === undefined && Object.keys(s.with ?? {}).every((k) => ['ref', 'token', 'fetch-depth'].includes(k)) && (s.with?.['fetch-depth'] ?? 0) === 0 && s.with?.token === ausdruck
+    const ok = s.uses === 'actions/checkout@v4' && istVollFrist(s.env) && Object.keys(s.with ?? {}).every((k) => ['ref', 'token', 'fetch-depth'].includes(k)) && (s.with?.['fetch-depth'] ?? 0) === 0 && s.with?.token === ausdruck
     return ok ? [] : ['nur actions/checkout@v4 mit with.token (und ref, fetch-depth: 0)']
   }
   const fehler = []

@@ -44,6 +44,8 @@ jobs:
           permission-contents: write
 
       - uses: actions/checkout@v4
+        env:
+          GIT_HTTP_LOW_SPEED_TIME: '300' # ganzer Verlauf: der Server rechnet länger still (tools/git-frist.mjs)
         with:
           ref: main
           token: ${{ steps.app.outputs.token }}

@@ -50,6 +50,8 @@ jobs:
     steps:
       # Voller Verlauf: „Veraltet?“ vergleicht diesen Stand mit dem jüngsten `main`.
       - uses: actions/checkout@v4
+        env:
+          GIT_HTTP_LOW_SPEED_TIME: '300' # ganzer Verlauf: der Server rechnet länger still (tools/git-frist.mjs)
         with:
           fetch-depth: 0
 

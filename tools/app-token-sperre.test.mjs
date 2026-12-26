@@ -77,6 +77,10 @@ erwarte('defaults im Job', (s) => { job(s, ...MERGEN.slice(0, 2)).defaults = { r
 erwarte('defaults im Workflow', (s) => { s.workflows['claude-wache-urteil.yml'].defaults = { run: { shell: 'node {0}' } } }, /Job urteilen holt ein App-Token.*defaults/)
 erwarteOk('Checkout mit fetch-depth 0 (Versionszähler, 04.12.2026)', (s) => { job(s, 'delta-wache.yml', 'wache').steps.find((x) => x.with?.token === TOKEN).with['fetch-depth'] = 0 })
 erwarte('Checkout mit fetch-depth 1', (s) => { job(s, 'delta-wache.yml', 'wache').steps.find((x) => x.with?.token === TOKEN).with['fetch-depth'] = 1 }, /delta-wache\.yml: Job wache.*\(checkout\)/)
+const checkoutEnv = (env) => (s) => { job(s, 'delta-wache.yml', 'wache').steps.find((x) => x.with?.token === TOKEN).env = env }
+erwarteOk('Checkout mit der Frist für den ganzen Verlauf', checkoutEnv({ GIT_HTTP_LOW_SPEED_TIME: '300' }))
+erwarte('Checkout mit anderer Frist', checkoutEnv({ GIT_HTTP_LOW_SPEED_TIME: '9999' }), /delta-wache\.yml: Job wache.*\(checkout\)/)
+erwarte('Checkout mit fremdem env neben der Frist', checkoutEnv({ GIT_HTTP_LOW_SPEED_TIME: '300', NODE_OPTIONS: '--require x' }), /delta-wache\.yml: Job wache.*\(checkout\)/)
 erwarte('Checkout mit weiterem with', (s) => { job(s, 'delta-wache.yml', 'wache').steps.find((x) => x.with?.token === TOKEN).with['persist-credentials'] = 'true' }, /delta-wache\.yml: Job wache.*\(checkout\)/)
 
 // Wer das Token sieht: genau ein Schritt. Der zweite steht einmal vor, einmal nach dem erlaubten (der richtige in der Mitte).

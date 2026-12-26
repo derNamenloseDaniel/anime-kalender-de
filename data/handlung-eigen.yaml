@@ -1137,6 +1137,16 @@
     - name: "aniSearch (Ghost in the Shell: Stand Alone Complex 2nd GIG)"
       url: https://www.anisearch.de/anime/2569
 
+- id: 154147 # Girls und Panzer Heartful Tank Disc: Fushou Akiyama Yukari no Sensha Kouza (2013, 2 Bonus-Kurzfilme)
+  umfang: titel
+  lizenz: CC BY-SA 4.0
+  text: >-
+    Yukari Akiyama, die Panzerkennerin aus „Girls und Panzer“, gibt in diesen Extras wieder Unterricht. Eines davon lief zuerst im April 2013 vor Publikum auf einer Fanveranstaltung. Im anderen nimmt sie das Endspiel des Turniers auseinander und erklärt, was die beiden Schulen vorhatten. Beide liegen einer Fandisc bei, die im September 2013 in Japan erschien.
+  quellen:
+    - name: AniList
+      url: https://anilist.co/anime/154147
+    - name: Wikipedia (JA)
+      url: https://ja.wikipedia.org/wiki/%E3%82%AC%E3%83%BC%E3%83%AB%E3%82%BA%26%E3%83%91%E3%83%B3%E3%83%84%E3%82%A1%E3%83%BC
 - id: 108972 # Space☆Dandy 2 Picture Drama (2014, 3 Bonus-Kurzfolgen, ~6 min; Quellen beschreiben die Serie)
   umfang: reihe
   lizenz: CC BY-SA 4.0

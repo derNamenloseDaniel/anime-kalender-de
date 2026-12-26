@@ -66,7 +66,8 @@ for (let i = 0; i < 30; i++) {
 pruefe(gesendet.length === 0, '30 Meldungen: noch nichts gesendet')
 pruefe(alarm === start + 15_000, 'Dauerfeuer: Alarm bei der Höchstfrist (15 s nach der ersten), nicht weiter geschoben')
 pruefe((await fassung()) === '', 'vor dem Alarm keine Fassung')
-pruefe(angekuendigt.length === 1 && angekuendigt[0] === start + 2000, 'Serie: genau eine Ankündigung, mit dem Zeitpunkt des Abrufs')
+pruefe(angekuendigt[0] === start + 2000 && angekuendigt.at(-1) === alarm, 'Serie: erste und letzte Ankündigung nennen den jeweils gültigen Abruf')
+pruefe(angekuendigt.length === 14 && new Set(angekuendigt).size === 14, 'Serie: eine Ankündigung je neuem Zeitpunkt, an der Höchstfrist keine mehr')
 pruefe(JSON.parse(await objekt.begruessung()).ab === alarm, 'Begrüßung während der Serie nennt den Abruf')
 
 jetzt = alarm!

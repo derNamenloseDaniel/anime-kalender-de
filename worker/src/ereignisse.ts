@@ -42,17 +42,17 @@ export class Ereignisse implements DurableObject {
   }
 
   /**
-   * Ein Ereignis `pruefung` vormerken und den Alarm setzen; der Beginn der Serie bleibt im Speicher. Die erste Meldung
-   * einer Serie kündigt den Abruf an (`{typ:'pruefung-wartet', ab}`), damit die Anzeige herunterzählen kann.
+   * Ein Ereignis `pruefung` vormerken und den Alarm setzen; der Beginn der Serie bleibt im Speicher. Jeder neue
+   * Zeitpunkt des Abrufs wird angekündigt (`{typ:'pruefung-wartet', ab}`), damit die Anzeige herunterzählen kann.
    */
   private async buendeln(jetzt: number): Promise<void> {
-    const laufend = await this.state.storage.get<number>(SERIE_BEGINN)
-    const erster = laufend ?? jetzt
+    const erster = (await this.state.storage.get<number>(SERIE_BEGINN)) ?? jetzt
     await this.state.storage.put(SERIE_BEGINN, erster)
     const vorige = (await this.state.storage.get<number>(FASSUNG)) ?? 0
     const ab = alarmZeit(jetzt, erster, vorige)
+    const bisher = await this.state.storage.getAlarm()
     await this.state.storage.setAlarm(ab)
-    if (laufend === undefined) this.verteilen(JSON.stringify({ typ: 'pruefung-wartet', ab }))
+    if (ab !== bisher) this.verteilen(JSON.stringify({ typ: 'pruefung-wartet', ab }))
   }
 
   /** Die erste Nachricht einer neuen Verbindung: aktuelle Fassung und, falls Meldungen warten, der Zeitpunkt des Abrufs. */

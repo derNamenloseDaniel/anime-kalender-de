@@ -27,6 +27,9 @@ permissions:
 
 # Ortszeit wie Daniels Rechner (Windows, Berlin): Tests mit UTC-Annahme fallen sonst erst lokal auf (19.10.2026).
 env:
+  # Stehender git fetch: nach 60 s abbrechen, der Checkout versucht es erneut (tools/git-frist.mjs)
+  GIT_HTTP_LOW_SPEED_LIMIT: '1000'
+  GIT_HTTP_LOW_SPEED_TIME: '60'
   TZ: Europe/Berlin
 
 concurrency:
@@ -162,6 +165,12 @@ jobs:
         env:
           PAGES_BASE: /
         run: npm run check:install
+      # Startgröße Basis (HEAD^1) und PR als eine Zeile für den Prüfer (tools/start-budget-basis.mjs, 26.12.2026); immer Exit 0, die Grenze prüft der Bau.
+      - name: Startgröße der Basis
+        env:
+          PAGES_BASE: /
+          VITE_NEWSLETTER_API: ${{ vars.NEWSLETTER_API_URL }}
+        run: node tools/start-budget-basis.mjs
       # Der Deploy nach dem Merge liefert diesen geprüften Bau aus, wenn der Git-Baum des Merge-Commits dem hier gebauten gleicht
       # (`dist/version.json` trägt ihn; tools/deploy-aus-build.mjs). Letzter Schritt: nur ein Bau, der `check:install` bestand.
       - name: Bau für den Deploy bereithalten

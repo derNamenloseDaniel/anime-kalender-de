@@ -4,7 +4,7 @@
 erreicht: kein Migrationscode, Daniel bittet man stattdessen um den Handgriff. Sonst Migration
 mit Datum und Ablaufbedingung. Tote Rückfallzweige nicht schreiben. Schlanker Code ist
 Arbeitsgrundlage; bei gleichem Ergebnis die sparsamere Bauweise (Skill
-`gleicher-effekt-weniger-aufwand`).
+`performance-zuerst`).
 
 **Übergabe-Dateien** (Downloads, `C:\code\ai\__assets\_shared files user to agent\` samt
 Unterordnern) beim Empfang sofort aus Daniels Sicht verschieben (Scratchpad; Personendaten nur
@@ -26,6 +26,6 @@ frage ich vorher und wechsle mit `change_directory`. Kein Hook erzwingt das; Sco
 
 **Eine Antwort endet erst, wenn nichts Grünes mehr offen ist.** Wer in der Endantwort noch Erledigbares
 offen lässt, widerspricht sich; „als nächstes mache ich X" ist ein Abbruch — tun oder
-anfangen (Skill `bis-nichts-mehr-offen-ist`). Nie im Vordergrund auf einen Lauf warten
+anfangen; Umfang ist kein Grund, erst später zu beginnen. Nie im Vordergrund auf einen Lauf warten
 (`run_in_background`), und wer einen Lauf anstößt, stellt im selben Zug den Beobachter. Ein
 Auftrag über einen Zeitraum braucht als Erstes einen Wecker (Skill `autonomer-modus`).

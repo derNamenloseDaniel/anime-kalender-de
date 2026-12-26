@@ -199,6 +199,7 @@ pipeline/check-cartoon-aufnahme-bau.ts
 pipeline/check-cartoon-aufnahme.ts
 pipeline/check-cartoon-belege-bau.ts
 pipeline/check-cartoon-erstausgabe.ts
+pipeline/check-cartoon-hand-wege.ts
 pipeline/check-cartoon-handliste-lauf.ts
 pipeline/check-cartoon-handliste.ts
 pipeline/check-cartoon-jw-wege-bau.ts
@@ -1265,6 +1266,7 @@ pipeline/check-erstausgabe-tv-sichtung.ts
 pipeline/check-datenbank-kacheln.ts
 pipeline/check-datenbank-kopf.ts
 pipeline/check-saison-kopf.ts
+pipeline/check-saison-reihenfolge.ts
 pipeline/check-datenbank-start.ts
 pipeline/check-datenbank-erste-liste.ts
 pipeline/check-release-folgen-regel.ts

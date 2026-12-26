@@ -14,12 +14,18 @@
  * **Antwortet der Worker stattdessen dreimal hintereinander mit 5xx auf eine Meldung** (12.10.2026:
  * das D1-Leselimit riss, Netflix lief weiter, Prime pausierte stumm), gilt dieselbe Pause für 30
  * Minuten, mit dem Grund „Server antwortet nicht". Ein erfolgreicher Aufruf setzt den Zähler zurück.
+ *
+ * **Der Prüfstand (`?stand=1`) überlebt die Pause** (26.12.2026): Ohne ihn rechnen die Listen aus dem Paket und
+ * nannten 68 statt 3 offene Netflix-Titel. Die letzte gute Antwort liegt darum im Speicher und wird bei 429 und
+ * 5xx an ihrer Stelle ausgeliefert, für alle drei Anbieter; der Hinweis in der Liste nennt ihre Uhrzeit.
  */
 (() => {
   const SCHLUESSEL = 'akTageslimitBis'
   const ART = 'akTageslimitArt'
   const FEHLER = 'akWorkerFehlerReihe'
+  const LETZTER_STAND = 'akLetzterPruefstand'
   const WORKER = 'https://newsletter.animekalender.workers.dev/'
+  const STAND = `${WORKER}pruefung?stand=1`
   const SERVER_FEHLER_REIHE = 3
   const SERVER_PAUSE_SEKUNDEN = 30 * 60
   /* Prime macht nach der Pause von allein weiter; Netflix und Disney+ enden und brauchen einen neuen Start. */
@@ -28,6 +34,8 @@
   let bis = 0
   let art = null
   let reihe = 0
+  /** Zeitpunkt (ms) des gemerkten Prüfstands, solange dieser Frame ihn statt eines frischen zeigt. */
+  let standVon = null
 
   const aktiv = () => bis > Date.now()
 
@@ -39,13 +47,25 @@
     return PRIME ? `Server antwortet nicht, nächster Versuch ${uhr}` : `Server antwortet nicht, Durchgang ab ${uhr} neu starten`
   }
 
-  /** Prime-Liste: der Grund der Pause als Zeile im Kopf (`eltern`), nur solange sie gilt. */
+  /** „18:22", an einem anderen Tag mit Datum („25.12., 18:22"). */
+  function standUhr() {
+    const teile = (o) => new Date(standVon).toLocaleString('de-DE', { timeZone: 'Europe/Berlin', ...o })
+    const uhr = teile({ hour: '2-digit', minute: '2-digit' })
+    const tag = teile({ day: '2-digit', month: '2-digit' })
+    const heute = new Date(Date.now()).toLocaleString('de-DE', { timeZone: 'Europe/Berlin', day: '2-digit', month: '2-digit' })
+    return tag === heute ? uhr : `${tag}, ${uhr}`
+  }
+
+  /**
+   * Prime- und Netflix-Liste: der Grund der Pause als Zeile im Kopf (`eltern`), solange sie gilt. Auch ohne Pause
+   * steht die Zeile da, wenn die Liste auf dem gemerkten Stand beruht (einzelne 5xx, 429 von Cloudflare selbst).
+   */
   function hinweisAnhaengen(eltern) {
-    const grundText = text()
+    const grundText = text() ?? (standVon ? 'Server antwortet nicht' : null)
     if (!grundText) return
     const zeile = eltern.ownerDocument.createElement('div')
     zeile.className = 'ak-hinweis ak-tageslimit-grund'
-    zeile.textContent = grundText
+    zeile.textContent = standVon ? `${grundText} · Liste von ${standUhr()}` : grundText
     eltern.appendChild(zeile)
   }
 
@@ -148,13 +168,39 @@
     }
   }
 
+  /**
+   * Antwort auf `?stand=1`: eine gute merken, bei 429 und 5xx die gemerkte liefern. Ohne gemerkte bleibt die
+   * Fehlerantwort, dann gilt wie bisher die Rechnung aus dem Paket.
+   */
+  async function standAntwort(antwort) {
+    try {
+      if (antwort.ok) {
+        const inhalt = await antwort.clone().json()
+        if (!Array.isArray(inhalt?.anbieter)) return antwort
+        standVon = null
+        speichern({ [LETZTER_STAND]: { am: Date.now(), inhalt } })
+        return antwort
+      }
+      if (antwort.status !== 429 && antwort.status < 500) return antwort
+      const letzter = (await globalThis.akKontext.lesen(LETZTER_STAND))?.[LETZTER_STAND]
+      if (!Array.isArray(letzter?.inhalt?.anbieter)) return antwort
+      standVon = letzter.am
+      return new Response(JSON.stringify(letzter.inhalt), { status: 200, headers: { 'Content-Type': 'application/json' } })
+    } catch {
+      /* Kein lesbarer Inhalt oder kein Speicher: die Antwort geht unverändert weiter. */
+      return antwort
+    }
+  }
+
+  const istStand = ([ziel]) => (typeof ziel === 'string' ? ziel : (ziel?.url ?? String(ziel))).startsWith(STAND)
+
   const echtesFetch = globalThis.fetch
   if (typeof echtesFetch === 'function') {
     globalThis.fetch = async function (...args) {
       const antwort = await echtesFetch.apply(this, args)
       if (antwort.status === 429) await pruefen(args[0], antwort)
       else if (istMeldung(args)) meldungZaehlen(antwort.status)
-      return antwort
+      return istStand(args) ? standAntwort(antwort) : antwort
     }
   }
 

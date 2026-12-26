@@ -4,7 +4,7 @@ Teil 4 von 4 des Skills `korrektur-schaerft-die-regel`; Einstieg: [SKILL.md](SKI
 
 ## 6 · Abgrenzung
 
-- **`erkenntnisse-festhalten`** greift bei einer **technischen** Hürde, die ich selbst
+- Das Blatt **`regeln-pflegen`** greift bei einer **technischen** Hürde, die ich selbst
   überwunden habe. Auslöser ist der Fix. Hier ist der Auslöser **Daniels Rückmeldung**,
   und das Ziel ist ein steuerndes Dokument, kein Wissensspeicher. Trifft beides zu,
   greift beides.

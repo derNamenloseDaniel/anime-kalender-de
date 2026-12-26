@@ -1,6 +1,6 @@
 ---
 name: prueftisch
-description: "Dauerauftrag: nebenbei und an Terminen Architektur, Workflows, Code, Skills und Regeln auf Schwachstellen prüfen. Lesen beim autonomen Modus und wenn Daniel eine Schwachstelle selbst fand."
+description: "Schwachstellenprüfung: autonomer Modus, oder Daniel fand eine Lücke selbst."
 ---
 
 # Prüftisch: Schwachstellen finden, bevor Daniel sie findet

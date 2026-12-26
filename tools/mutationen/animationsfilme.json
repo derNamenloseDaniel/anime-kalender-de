@@ -1470,5 +1470,19 @@
     "tests": [
       "npx tsx pipeline/check-animationsfilm.ts"
     ]
+  },
+  {
+    "name": "Titelrang ohne die Filmdatei",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/titel-rang.ts",
+        "suche": ", FILME_AUSGABE]",
+        "ersetze": "]",
+        "zeile": 9
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm-kern.ts"
+    ]
   }
 ]

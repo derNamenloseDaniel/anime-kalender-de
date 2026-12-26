@@ -10,8 +10,8 @@ wurde. Vier der fünf Fälle oben wären ohne Prüfung in ein Produkt gewandert,
 Termine verspricht.
 
 Das Prüfergebnis wird anschließend dauerhaft festgehalten, nicht nur berichtet — siehe die
-Boot-Regel „Recherche-Ergebnisse gehören ins Projekt, nicht in den Chat" und den Skill
-`erkenntnisse-festhalten`.
+Boot-Regel „Recherche-Ergebnisse gehören ins Projekt, nicht in den Chat" und das Blatt
+`regeln-pflegen`.
 
 ## Eine Schwelle wird an der ganzen Quelle gemessen
 

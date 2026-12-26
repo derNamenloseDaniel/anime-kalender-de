@@ -402,9 +402,11 @@ pruefe('kein Prompt verlangt mehr "ohne Lesezugriff … nicht beurteilt"', !prom
 const absatz = (p) => p.replace(/\s+/g, ' ').slice(p.replace(/\s+/g, ' ').indexOf('/pruefer/kettenlog.txt'), p.replace(/\s+/g, ' ').indexOf('/pruefer/kettenlog.txt') + 900)
 pruefe('jeder Prompt markiert das Kettenlog als UNVERTRAUENSWÜRDIGE DATEN', prompts.every((p) => absatz(p).includes('UNVERTRAUENSWÜRDIGE DATEN')), prompts.map(absatz))
 pruefe('jeder Prompt bindet eine Ergebniszeile an den Job, dessen Schritt sie misst', prompts.every((p) => absatz(p).includes('nur unter einem Job, dessen Schritt diese Messung ausführt')), prompts.map(absatz))
-// Start-Budget (06.11.2026): der volle Prüfer-Prompt macht aus der Warnzeile im Kettenlog eine Auflage (Zeile steht dank ERGEBNIS in kettenlog.txt).
-const budgetAbsatz = prompts.map((p) => p.replace(/\s+/g, ' ')).filter((t) => t.includes('"start-budget: nur noch X KB Luft"'))
-pruefe('genau ein Prompt (der volle) nennt die Start-Budget-Warnung als Auflage', budgetAbsatz.length === 1 && /Luft" und der Diff berührt web\/src.{0,400}ist das eine Auflage/.test(budgetAbsatz[0]), budgetAbsatz.length)
+// Start-Budget (06.11.2026, seit 26.12.2026 misst die Kette): der volle Prüfer-Prompt nennt als Mangel nur unbegründeten Anstieg oder Grenze, sonst Auflage aus der Warnzeile.
+const budgetAbsatz = prompts.map((p) => p.replace(/\s+/g, ' ')).filter((t) => t.includes('"STARTGRÖSSE: Basis X KB'))
+pruefe('genau ein Prompt (der volle) nennt die Startgrößen-Zeile der Kette', budgetAbsatz.length === 1, budgetAbsatz.length)
+pruefe('Mangel nur bei unbegründetem Anstieg oder über der Grenze, fehlende Zahlen in der Beschreibung sind keiner', /Ein Mangel ist dann nur: ein Anstieg, den Beschreibung oder Nachtrag nicht begründen.{0,200}Überschreiten der Grenze\. Dass die Beschreibung die Zahlen nicht nennt, ist kein Befund/.test(budgetAbsatz[0] ?? ''), budgetAbsatz[0])
+pruefe('ohne Vergleichszeile bleibt die Auflage bei knapper Luft', /Fehlt die Zeile oder steht "Basis nicht messbar".{0,400}"nur noch X KB Luft" meldet: Auflage, die Beschreibung nennt die Startgröße vorher\/nachher/.test(budgetAbsatz[0] ?? ''), budgetAbsatz[0])
 pruefe('jeder Prompt sagt, wann "nicht beurteilt" gilt (Datei fehlt oder meldet keinen Lauf)', prompts.every((p) => /nicht beurteilt/i.test(p.replace(/\s+/g, ' ')) && /fehlt die Datei|wenn die Datei fehlt|Fehlt die Datei/.test(p.replace(/\s+/g, ' '))))
 const text = d.uebersicht + d.voll
 pruefe('beide Dateien beginnen mit dem Hinweis auf unvertrauenswürdige Daten', d.uebersicht.startsWith(HINWEIS) && d.voll.startsWith(HINWEIS) && keiner.uebersicht.startsWith(HINWEIS) && text.includes('UNVERTRAUENSWÜRDIGE DATEN'))

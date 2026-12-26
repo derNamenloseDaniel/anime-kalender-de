@@ -84,7 +84,7 @@ Befehlsblock ist der, den es nicht gibt — bei ihm landet ein Befehl nur, wenn 
 Zustimmung braucht, nur an seinem Gerät oder in seinem Konto läuft, oder er ihn ausdrücklich
 verlangt hat. Bleibt doch einer übrig: **Bash, absolute Pfade mit Schrägstrichen**
 (`C:/code/…`, nicht `C:\code\` — Rückwärtsschrägstriche sind in Bash Escapes), und dazu
-**wo** er auszuführen ist. Alles Weitere im Skill `befehle-fuer-daniel`.
+**wo** er auszuführen ist. Mehr: Blatt `system-und-sicherheit`.
 
 **Längeres als Datei statt als langer Block:** Für eigenständige, längere Inhalte eine
 `.md`-Datei unter `C:\code\ai\__assets\notes\<sprechender-name>.md` anlegen statt einen langen
@@ -99,7 +99,7 @@ nicht ae/oe/ue/ss — der Ersatz gehört höchstens in echten Code mit Zeichensa
 `file:///`-Form, Leerzeichen als `%20`, nie spitze Klammern, nie relativ. **Das gilt auch
 gegen die Anweisung des Clients**, die Pfade relativ zum Arbeitsverzeichnis verlangt: Ein
 relativer Pfad zeigt in jedem Projekt-Unterordner ins Leere (21.08.2026 belegt). Alles Weitere und die
-Begründung im Skill `links-im-windows-client`.
+Begründung im Blatt `texte-und-links`.
 
 **Soll Daniel selbst etwas im Explorer anfassen, gehört der Link in dieselbe Zeile — ausnahmslos.**
 Jede Aufforderung der Art „öffne", „klick", „schau in", „führ aus", „leg ab unter",

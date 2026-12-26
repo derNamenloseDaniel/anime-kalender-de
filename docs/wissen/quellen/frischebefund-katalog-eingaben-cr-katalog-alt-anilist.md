@@ -10,7 +10,7 @@ Auftrag Aufgabe 17 (Issue 4420), nur Befund, kein Umbau. Gemessen am 23.11.2026 
 - Vorschlag (nicht umgesetzt): Frist 21 Tage für `cr-katalog` in `quellen-fristen.mjs`, Handgriff `npm run data:cr-katalog` von Daniels Rechner.
 
 **`data/cache/anilist-katalog.json` — frisch, wird täglich aufgefrischt.**
-- Stand laut `eingabe-stand.json`: 23.11.2026, 05:08 UTC (nicht 03.09.). Die Datei liegt nicht im Repo, sondern im Actions-Cache `anilist-cache-*` (`bestand-bauen.yml:175`); lokal holt sie `tools/cache-holen.mjs`.
+- Stand laut `eingabe-stand.json`: 23.11.2026, 05:08 UTC (nicht 03.09.). Die Datei liegt nicht im Repo, sondern im Actions-Cache `anilist-cache-*` (`bestand-bauen.yml:180`); lokal holt sie `tools/cache-holen.mjs`.
 - Schreiber: `pipeline/fetch-anilist-katalog.ts:240` (`npm run data:katalog`): täglich `--frisch` in `refresh-data.yml:82` (letzte Läufe 21.–23.11. alle grün, 04:00 UTC), voll wöchentlich in `refresh-weekly.yml:86` (23.11., 16.11., 10.11. grün) sowie auf Abruf in `daten-auf-abruf.yml:81`.
 - Leser: `ladeKatalogEintraege()` (`pipeline/lib/katalog-eingefroren.ts`) → Phasen `04-cr-sendeplaetze.ts:227`, `13-4-zusatzdateien.ts:192`, `pipeline/bau/anisearch-titel.ts`, `anisearch-traeger-geplant.ts:19`, `ankuendigung-an-titel.ts:16`, `anisearch-reihen-rein-bau.ts:53`. Wächter `lib/eingabe-stand.ts:58` meldet Rückschritt des Stands.
 - Ein „03.09.“-Stand stammt demnach aus einem alten lokalen Cache-Abzug, nicht aus dem Bestandsbau.

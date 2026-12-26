@@ -1,7 +1,7 @@
 /**
  * **Warum ein Titel keinen Streaming-Weg hat — nur mit Beleg** (18.11.2026, `ohne-weg.json`). Wer kein Beleg trägt, steht als `offen` da.
  *
- * Reihenfolge: Start in der Zukunft, Handbeleg „nur Originalton“, JustWatch „nur Kauf/Leihe“, Film ohne Streaming-Angebot bei JustWatch,
+ * Reihenfolge: Start in der Zukunft, Handbeleg „nur Originalton“, JustWatch „nur Kauf/Leihe“, Film ohne Streaming-Angebot bei JustWatch (Kino zählt nicht),
  * Abo bei JustWatch ohne deutschen Ton, schon erschienene Disc ohne Streaming-Fund, zuletzt frischer JustWatch-Befund ohne Treffer.
  * Nie ein Grund: ein künftiger **Disc**-Termin allein (Blu-ray-Bundles) und ein veralteter oder verfehlter JustWatch-Befund.
  * `ohneTreffer` (der Titel wurde dort nicht gefunden) ist kein Beleg „laut JustWatch“, nur „bei der Prüfung nichts gefunden“: mit erschienener Disc
@@ -94,7 +94,8 @@ function grundVon(
   const jw = jwZugeordnet(e.roh, e.geteilt, e.heute) ? e.roh : undefined
   const angebote = jw?.angebote ?? []
   if (jw && angebote.length && angebote.every((a) => KAUF.has(a.art))) return { reason: 'nur-kauf', checkedAt: jw.geprueftAm, source: 'justwatch' }
-  if (jw && !angebote.length && t.format === 'MOVIE') return { reason: 'film-ohne-abo', checkedAt: jw.geprueftAm, source: 'justwatch' }
+  /* Kino ist kein Streaming: Ein Film, den JustWatch nur im Kino führt, hat dort kein Streaming-Angebot (Detektiv Conan Film 29). */
+  if (jw && t.format === 'MOVIE' && angebote.every((a) => a.art === 'CINEMA')) return { reason: 'film-ohne-abo', checkedAt: jw.geprueftAm, source: 'justwatch' }
   if (handbelegJa) return { reason: 'offen' }
   if (jw && aboOhneDeutsch(jw)) return { reason: 'abo-ohne-ton', checkedAt: jw.geprueftAm, source: 'justwatch' }
   if (jw && aboAndereStaffel(jw, e.staffelNr, !!e.geschwisterMitWeg)) return { reason: 'abo-andere-staffel', checkedAt: jw.geprueftAm, source: 'justwatch' }

@@ -178,9 +178,9 @@ pruefe('Drei Prüfer-Schritte (Stufe 0, voll, Abnahme)', pruefer.length === 3, p
 // Abnahme-Modus (21.10.2026): jeder Kopf läuft durch genau einen der drei Prüfer; der Modus-Schritt steht vor der Sperre.
 const bedingung = (name) => String(pruefer.find((s) => s.name === name)?.if ?? '')
 // Seit 20.11.2026 (Mod-Schnellweg) entfällt jeder Modellschritt bei `nur-mod == '1'`; tools/pr-pruefer-nur-mod.test.mjs prüft die Freigabe ohne Modell.
-pruefe('Stufe 0 läuft nur außerhalb der Abnahme', bedingung('Prüfer (Stufe 0, schlank)') === "steps.stufe.outputs.stufe == '0' && steps.stufe.outputs.nur-mod != '1' && steps.modus.outputs.modus != 'abnahme'", bedingung('Prüfer (Stufe 0, schlank)'))
-pruefe('Voller Prüfer läuft nur außerhalb der Abnahme', bedingung('Prüfer') === "steps.stufe.outputs.stufe != '0' && steps.stufe.outputs.nur-mod != '1' && steps.modus.outputs.modus != 'abnahme'", bedingung('Prüfer'))
-pruefe('Abnahme-Prüfer läuft nur im Abnahme-Modus', bedingung('Prüfer (Abnahme)') === "steps.stufe.outputs.nur-mod != '1' && steps.modus.outputs.modus == 'abnahme'", bedingung('Prüfer (Abnahme)'))
+pruefe('Stufe 0 läuft nur außerhalb der Abnahme', bedingung('Prüfer (Stufe 0, schlank)') === "steps.stufe.outputs.stufe == '0' && steps.stufe.outputs.nur-mod != '1' && steps.modus.outputs.modus != 'abnahme' && steps.mechanisch.outputs.mechanisch != '1'", bedingung('Prüfer (Stufe 0, schlank)'))
+pruefe('Voller Prüfer läuft nur außerhalb der Abnahme', bedingung('Prüfer') === "steps.stufe.outputs.stufe != '0' && steps.stufe.outputs.nur-mod != '1' && steps.modus.outputs.modus != 'abnahme' && steps.mechanisch.outputs.mechanisch != '1'", bedingung('Prüfer'))
+pruefe('Abnahme-Prüfer läuft nur im Abnahme-Modus', bedingung('Prüfer (Abnahme)') === "steps.stufe.outputs.nur-mod != '1' && steps.modus.outputs.modus == 'abnahme' && steps.mechanisch.outputs.mechanisch != '1'", bedingung('Prüfer (Abnahme)'))
 const indexVon = (id) => schritte.findIndex((s) => s.id === id)
 pruefe('Reihenfolge: Prüfstufe, Prüfmodus, Sperre, dann die Prüfer', indexVon('stufe') < indexVon('modus') && indexVon('modus') < indexVon('eingang') && indexVon('eingang') < schritte.indexOf(pruefer[0]))
 const abnahmePrompt = String(pruefer.find((s) => s.name === 'Prüfer (Abnahme)')?.with?.prompt ?? '')

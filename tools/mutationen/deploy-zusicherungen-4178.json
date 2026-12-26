@@ -100,7 +100,7 @@
     "datei": ".github/workflows/deploy.yml",
     "suche": "        id: herkunft\n",
     "ersetze": "        id: herkunft_x\n",
-    "zeile": 372
+    "zeile": 377
    }
   ],
   "tests": [
@@ -161,7 +161,7 @@
     "datei": ".github/workflows/deploy.yml",
     "suche": "      treffer: ${{ steps.herkunft.outputs.treffer }}",
     "ersetze": "      treffer: '1'",
-    "zeile": 349
+    "zeile": 354
    }
   ],
   "tests": [
@@ -222,7 +222,7 @@
     "datei": ".github/workflows/deploy.yml",
     "suche": "      - name: Vollständig auschecken\n        if: ${{ steps.herkunft.outputs.treffer != '1' }}",
     "ersetze": "      - name: Vollständig auschecken\n        if: false",
-    "zeile": 376
+    "zeile": 381
    }
   ],
   "tests": [
@@ -238,7 +238,7 @@
     "datei": ".github/workflows/deploy.yml",
     "suche": "          fetch-depth: 30",
     "ersetze": "          fetch-depth: 2",
-    "zeile": 364
+    "zeile": 369
    }
   ],
   "tests": [

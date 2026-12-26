@@ -70,11 +70,13 @@ assert.equal(gedeckt(900002, [2, '2026-12-24'], [3, '2026-12-24']), true, 'Meldu
 */
 const melder = readFileSync(new URL('../extension/melder.js', import.meta.url), 'utf8').replaceAll('\r', '')
 const gruppeOffen = /^function gruppeOffen[^]*?^}/m.exec(melder)[0]
+// gruppeOffen liest das Meldedatum über akStaffelWahl.gemeldetAm; „mit“ = die Meldung nannte ihre Staffel
+new Function(readFileSync(new URL('../extension/netflix-staffelwahl.js', import.meta.url), 'utf8'))()
 /** Bietet der Durchgang eine Folge, die am Tag „am“ gemeldet wurde, noch an? */
 const bietetAn = (staffeln, am) =>
   new Function('offeneTitel', 'MELDUNGEN', 'DURCHLAUF', gruppeOffen + '\nreturn gruppeOffen(900002, [{ videoId: 21 }])')(
     { 900002: { staffeln } },
-    new Map([['900002', { jeFolge: new Map([['21', { am }]]) }]]),
+    new Map([['900002', { jeFolge: new Map([['21', { am, mit: am }]]) }]]),
     {},
   )
 const wiedervorlage = paket[900002].staffeln.map((st) => ({ ...st, zustand: 'erneut' }))

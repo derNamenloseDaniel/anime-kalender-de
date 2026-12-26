@@ -19,7 +19,7 @@
    verschwinden." Zwei Läufe standen dort drei Stunden rot, beide durch meine eigenen
    Commits verursacht — bei jeder Wachphase sichtbar gewesen, wenn ich hingesehen hätte.
    - **Nebenbei beobachten** (Skill `prueftisch`, fünf Linsen: Performance, Stabilität, Effizienz, Last-Ort, Ideen) — auch Last auf Daniels PC (`prozess-inventur`, Anzahl Ordner unter `C:/code/_worktrees/`), und jeden Vorschlag der Agenten im selben Zug entscheiden.
-3. **Arbeiten, bis nichts Grünes mehr offen ist** — nach `bis-nichts-mehr-offen-ist`. Eine
+3. **Arbeiten, bis nichts Grünes mehr offen ist**. Eine
    Wachphase ist kein Statusbericht, sie ist eine Arbeitseinheit: **Arbeit an Subagenten
    delegieren, Berichte auswerten und nachprüfen, entscheiden, committen, ausliefern**
    (Skill `delegieren-und-parallelisieren`); selbst nur kleine Handgriffe.

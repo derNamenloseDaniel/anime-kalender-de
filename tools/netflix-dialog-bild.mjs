@@ -71,6 +71,7 @@ const kontext = {
   zeilen: null,
 }
 vm.createContext(kontext)
+vm.runInContext(readFileSync('extension/netflix-staffelwahl.js', 'utf8'), kontext) // akStaffelWahl: Staffel und Datum einer Meldung
 vm.runInContext(
   ['const MELDUNGEN = new Map()', ...namen.map(schneide)].join('\n\n') +
     `

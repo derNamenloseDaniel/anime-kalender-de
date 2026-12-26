@@ -163,15 +163,15 @@ const terminTrotzNein = (t: Title, k: Kontext): boolean =>
  * Ein zweiter Weg `primevideo` mit derselben Adresse wäre eine doppelte Pille, der Mangel mit Daten nicht lösbar. Andere Plattform, anderer Kanal oder kein Kanal zählen weiter.
  */
 const kanalWegVorhanden = (r: Release, t: Title): boolean => r.platform === 'primevideo' && !!r.kanal && (t.streams ?? []).some((s) => s.platform === r.kanal!.toLowerCase())
-const geschaetztOhneWeg = (t: Title, k: Kontext): boolean => begonnenOhneWegAlle(t, k).some((r) => r.schedule?.estimated && !kanalWegVorhanden(r, t) && !aniverseTerminAmTag(r, t, k))
+const geschaetztOhneWeg = (t: Title, k: Kontext): Release[] => begonnenOhneWegAlle(t, k).filter((r) => r.schedule?.estimated && !kanalWegVorhanden(r, t) && !aniverseTerminAmTag(r, t, k))
 /** Ein belegter Aniverse-Termin (ist er selbst geschätzt, bleibt er als eigener Mangel offen) desselben Titels am selben Tag bedient den geschätzten Prime-Termin mit Kanal „Aniverse“ (N-457); anderer Kanal, anderer Tag oder anderer Titel nicht. */
 const aniverseTerminAmTag = (r: Release, t: Title, k: Kontext): boolean =>
   r.platform === 'primevideo' && r.kanal?.toLowerCase() === 'aniverse'
   && (k.releases.get(t.id) ?? []).some((a) => a.platform === 'aniverse' && (a.sources?.length ?? 0) > 0 && a.schedule?.firstEpisodeDate === r.schedule?.firstEpisodeDate)
 
-/** Zu Recht ohne Weg: Für jeden dieser Termine belegt ein Handbeleg „nicht verfügbar“ (nicht älter als der Termin) oder „ohne deutschen Ton“. */
-const belegtesNein = (t: Title, k: Kontext): string | undefined =>
-  begonnenOhneWeg(t, k).every((r) => k.neinGilt(t.id, r.platform, r.schedule?.firstEpisodeDate ?? '')) ? 'belegtes-nein' : undefined
+/** Zu Recht ohne Weg: Für jeden dieser Termine (`termine`) belegt ein Handbeleg „nicht verfügbar“ (nicht älter als der Termin) oder „ohne deutschen Ton“. */
+const belegtesNein = (termine: (t: Title, k: Kontext) => Release[]) => (t: Title, k: Kontext): string | undefined =>
+  termine(t, k).every((r) => k.neinGilt(t.id, r.platform, r.schedule?.firstEpisodeDate ?? '')) ? 'belegtes-nein' : undefined
 
 function terminFehltLaufend(t: Title, k: Kontext): boolean {
   if (!(t.format === 'TV' || t.format === 'ONA') || !t.streams?.some((s) => s.dub === true)) return false
@@ -253,9 +253,9 @@ export const REGELN: Regel[] = [
   { art: 'termin-fehlt-laufend', gruppe: 'fehlend', wirkung: 3, wer: 'auto:anbieterkalender', zaehle: terminFehltLaufend, ausnahme: nurSichtungen },
   { art: 'sprachurteil-offen', gruppe: 'schwach', wirkung: 2, wer: 'hand:synchro-belegen', zaehle: ohneSprachurteil },
   { art: 'synchro-schwach', gruppe: 'schwach', wirkung: 2, wer: 'hand:synchro-belegen', zaehle: (t) => t.dubConfidence === 'low' },
-  { art: 'erschienen-ohne-weg', gruppe: 'falsch', wirkung: 3, wer: 'hand:synchro-belegen', zaehle: erschienenOhneWeg, ausnahme: belegtesNein },
+  { art: 'erschienen-ohne-weg', gruppe: 'falsch', wirkung: 3, wer: 'hand:synchro-belegen', zaehle: erschienenOhneWeg, ausnahme: belegtesNein(begonnenOhneWeg) },
   { art: 'termin-trotz-nein', gruppe: 'falsch', wirkung: 3, wer: 'hand:synchro-belegen', zaehle: terminTrotzNein },
-  { art: 'termin-geschaetzt-ohne-weg', gruppe: 'schwach', wirkung: 2, wer: 'hand:synchro-belegen', zaehle: geschaetztOhneWeg },
+  { art: 'termin-geschaetzt-ohne-weg', gruppe: 'schwach', wirkung: 2, wer: 'hand:synchro-belegen', zaehle: (t, k) => geschaetztOhneWeg(t, k).length > 0, ausnahme: belegtesNein(geschaetztOhneWeg) },
   { art: 'folgenzahl-widerspruch', gruppe: 'falsch', wirkung: 2, wer: 'hand:synchro-belegen', zaehle: folgenzahlWiderspruch, ausnahme: (t, k) => folgenzahlAusnahme(t, k.releases.get(t.id) ?? [], listenLaenge(t, k), k.franchiseTeile(t), (k.folgen(t.id)?.f ?? []).map((x) => x[1] ?? '')) ?? filmInListe(t, k) },
   { art: 'adresse-mehrfach', gruppe: 'falsch', wirkung: 3, wer: 'hand:synchro-belegen', zaehle: (t, k) => k.adresseMehrfach.has(t.id), ausnahme: (t, k) => (k.adresseMehrfach.get(t.id) === 'franchise' ? 'gleiches-franchise' : adresseMehrfachErstZumStart(t, k)) },
   { art: 'staffel-zuordnung', gruppe: 'falsch', wirkung: 2, wer: 'hand:synchro-belegen', zaehle: (t, k) => k.staffelZuordnung.has(t.id), ausnahme: (t, k) => STAFFEL_AUSNAHME[k.staffelZuordnung.get(t.id)!] ?? (laeuftNoch(t, k) ? 'laeuft' : undefined) },

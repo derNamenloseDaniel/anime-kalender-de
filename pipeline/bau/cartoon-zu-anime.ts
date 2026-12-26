@@ -2,7 +2,8 @@ import type { StreamLink, Title } from '../../shared/types.ts'
 import { readJson, writeJson, log, warn } from '../lib/util.ts'
 import { mitHandvorrang } from '../lib/tmdb-von-hand.ts'
 import { findeZwillinge, tmdbJeAnimeAus, ZWILLING_AUSNAHMEN } from '../lib/cartoon-zwilling.ts'
-import { alsTitel, type CartoonEintrag } from '../lib/cartoons.ts'
+import { alsTitel, plattformVon, type CartoonEintrag } from '../lib/cartoons.ts'
+import type { JwDateiAngebot } from '../lib/jw-eintrag.ts'
 import { ohneTote } from '../lib/cartoon-aufnahme.ts'
 import { loadDubChecks, neinHandbelege, wegVerneint } from '../lib/dub-confirmed.ts'
 import { OUT } from './grundlagen.ts'
@@ -13,14 +14,34 @@ export const UMZUG_DATEI = 'data/cartoon-umzug.json'
 /** Die Dateien, in denen ein Anime-Titel steht (`titles-core.json` ist ein Ausschnitt von `titles.json`, `woche.json` wird danach aus ihm geschnitten). */
 const ANIME_DATEIEN = ['titles.json', 'ohne-synchro.json', 'titles-core.json']
 
+type JwAngebote = Partial<Pick<JwDateiAngebot, 'anbieter' | 'art' | 'url'>>[]
+
+/**
+ * Die Titelseite, die JustWatch für den Anime bei diesem Anbieter nennt: TMDB nennt nur den Dienst, der Weg stand sonst ohne Ziel da (26.12.2026: My Daemon
+ * und Miraculous bei Netflix und Disney+). Nur Ansehen im Abo oder kostenlos, nie eine Amazon-Seite für einen anderen Dienst („Crunchyroll Amazon Channel“);
+ * nennt JustWatch mehrere Seiten, bleibt die Adresse leer.
+ */
+export function adresseLautJustWatch(platform: StreamLink['platform'], angebote: JwAngebote): string {
+  const seiten = new Set<string>()
+  for (const { anbieter = '', art = '', url } of angebote) {
+    if (!url || art === 'BUY' || art === 'RENT' || plattformVon(anbieter) !== platform) continue
+    if (platform !== 'primevideo' && /^https?:\/\/([\w-]+\.)*amazon\./.test(url)) continue
+    seiten.add(url)
+  }
+  return seiten.size === 1 ? [...seiten][0]! : ''
+}
+
 /**
  * Die Anbieter des Cartoons (TMDB, Deutschland), die dem Anime-Zwilling fehlen, als Weg ohne Sprachangabe: Der Cartoon nannte nur den Dienst,
  * ob dort Deutsch läuft, sagt allein der Dub-Stand des Anime-Titels. Hat der Anime den Anbieter schon (auch als „nicht mehr im Katalog"), bleibt er unberührt;
- * einen Anbieter, den ein Nein-Handbeleg des Anime-Titels verneint (`wegVerneint`), legt er nicht neu an.
+ * einen Anbieter, den ein Nein-Handbeleg des Anime-Titels verneint (`wegVerneint`), legt er nicht neu an. Fehlt dem Cartoon die Adresse, gilt `adresseLautJustWatch`.
  */
-export function fehlendeAnbieter(cartoon: Pick<Title, 'streams'>, anime: Partial<Pick<Title, 'streams'>> & Pick<Title, 'id'>, handNein: ReadonlySet<string>): StreamLink[] {
+export function fehlendeAnbieter(cartoon: Pick<Title, 'streams'>, anime: Partial<Pick<Title, 'streams'>> & Pick<Title, 'id'>, handNein: ReadonlySet<string>, angebote: JwAngebote = []): StreamLink[] {
   const hat = new Set((anime.streams ?? []).map((s) => s.platform))
-  return cartoon.streams.filter((s) => !hat.has(s.platform) && !wegVerneint(handNein, anime.id, s.platform, s.url)).map((s) => ({ platform: s.platform, url: s.url, herkunft: 'tmdb' as const, zugang: 'unbekannt' as const }))
+  return cartoon.streams
+    .filter((s) => !hat.has(s.platform))
+    .map((s) => ({ platform: s.platform, url: s.url || adresseLautJustWatch(s.platform, angebote), herkunft: 'tmdb' as const, zugang: 'unbekannt' as const }))
+    .filter((s) => !wegVerneint(handNein, anime.id, s.platform, s.url))
 }
 
 /** Umzüge, deren Cartoon tot ist (`tmdbTot`, kein ADN): `ohneTote` hält seine Anbieter vom Anime-Titel fern, der Umzug selbst bleibt. */
@@ -29,7 +50,7 @@ export function umzuegeMitTotemCartoon(umzug: [number, number][], roh: Record<st
 }
 
 /** Schreibt die Anbieter in die Titel-Dateien von `ausgabe` (nur die Prüfung nimmt einen anderen Ordner als `OUT`). */
-export function uebernehmeAnbieter(umzug: [number, number][], cartoons: Map<number, Title>, ausgabe = OUT): number {
+export function uebernehmeAnbieter(umzug: [number, number][], cartoons: Map<number, Title>, ausgabe = OUT, jw: Record<string, { angebote?: JwAngebote }> = {}): number {
   const handNein = neinHandbelege(loadDubChecks())
   const ergaenzt = new Set<number>()
   for (const datei of ANIME_DATEIEN) {
@@ -39,7 +60,7 @@ export function uebernehmeAnbieter(umzug: [number, number][], cartoons: Map<numb
       const cartoon = cartoons.get(cartoonId)
       const anime = titel.find((t) => t.id === animeId)
       if (!cartoon || !anime) continue
-      const neu = fehlendeAnbieter(cartoon, anime, handNein)
+      const neu = fehlendeAnbieter(cartoon, anime, handNein, jw[String(animeId)]?.angebote)
       if (!neu.length) continue
       anime.streams = [...(anime.streams ?? []), ...neu]
       ergaenzt.add(animeId)
@@ -80,6 +101,6 @@ export function ordneCartoonsZuAnime(): void {
   const roh = ohneTote(rohAlle)
   const quellen = new Map<number, Title>(Object.values(roh).map((e) => [e.id, alsTitel(e)]))
   for (const c of cartoons) quellen.set(c.id, c)
-  const mitAnbieter = uebernehmeAnbieter(umzug, quellen)
+  const mitAnbieter = uebernehmeAnbieter(umzug, quellen, OUT, readJson('data/justwatch-audio.json', {}))
   if (weg.size) log(`${weg.size} Cartoons sind auch Anime und stehen dort: ${zwillinge.map((z) => `${z.cartoonId}→${z.zwilling}`).join(', ')}; ${mitAnbieter} Anime-Titel bekamen Anbieter des Cartoons dazu`)
 }

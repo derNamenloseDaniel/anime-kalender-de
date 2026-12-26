@@ -144,8 +144,9 @@ export const istEinzelsendung = (s: { titel: string; folge?: string }): boolean 
 /** Formate einer Serie: eine Einzelsendung ist dort kein Termin einer Folge. Filme, Specials und unbekanntes Format bleiben wie bisher zugeordnet. */
 const SERIEN_FORMATE = new Set(['TV', 'TV_SHORT', 'ONA'])
 
-/** Ein Werk mit genau einer Folge, das kein Serienformat ist (Special, Film, OVA): Es hat keine Folgennummer zu vergeben. */
-export const istEinzelwerk = (t: Pick<Title, 'format' | 'episodes'> | undefined): boolean => t?.episodes === 1 && !SERIEN_FORMATE.has(t.format ?? '')
+/** Ein Werk mit genau einer Folge, das kein Serienformat ist (Special, Film, OVA): Es hat keine Folgennummer zu vergeben. Ein Film ohne Folgenzahl zählt mit (Eigentitel: Das letzte Einhorn). */
+export const istEinzelwerk = (t: Pick<Title, 'format' | 'episodes'> | undefined): boolean =>
+  !!t && !SERIEN_FORMATE.has(t.format ?? '') && (t.episodes === 1 || (t.format === 'MOVIE' && t.episodes === undefined))
 
 /** Die Bau-Warnung über verschobene Einzelsendungen: Zahl und Liste (Kennung, Titel, Tag). */
 export const einzelsendungenMeldung = (verschoben: TvSendung[]): string =>

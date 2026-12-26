@@ -269,6 +269,16 @@ pruefe('termin-geschaetzt-ohne-weg: sicherer Termin, Weg vorhanden, künftiger T
   adnTermin(), mitReleases(rel({ platform: 'netflix', schedule: { firstEpisodeDate: '2026-01-01', estimated: true } as never })),
   mitReleases(rel({ platform: 'adn', schedule: { firstEpisodeDate: '2999-01-01', estimated: true } as never })), mitReleases(rel({ platform: 'adn', sources: [], schedule: { firstEpisodeDate: '2026-01-01', estimated: true } as never })),
 ].every((k) => !arten(gut(1), k).includes('termin-geschaetzt-ohne-weg')))
+/* DRAMAtical Murder (20677): Anime2You nennt Deutsch ab 21.12.2026, die Seite trägt laut Handbeleg vom 23.12. nur Japanisch. */
+const geschaetztRel = (platform: string, ueber: Partial<Release> = {}) => rel({ platform, schedule: { firstEpisodeDate: '2026-01-01', estimated: true }, ...ueber } as never)
+const neinFuer = (...plattformen: string[]) => (id: number, plattform: string, ab: string) => id === 1 && plattformen.includes(plattform) && ab === '2026-01-01'
+pruefe('termin-geschaetzt-ohne-weg: Handbeleg „ohne deutschen Ton“ für den Termin: Ausnahme belegtes-nein',
+  arten(gut(1), { ...mitReleases(geschaetztRel('primevideo')), neinGilt: neinFuer('primevideo') }).join() === 'termin-geschaetzt-ohne-weg:belegtes-nein')
+pruefe('termin-geschaetzt-ohne-weg: Nein für einen anderen Anbieter oder nur für einen von zwei Terminen: bleibt offen',
+  arten(gut(1), { ...mitReleases(geschaetztRel('primevideo')), neinGilt: neinFuer('adn') }).join() === 'termin-geschaetzt-ohne-weg'
+  && arten(gut(1), { ...mitReleases(geschaetztRel('primevideo'), geschaetztRel('adn')), neinGilt: neinFuer('primevideo') }).join() === 'termin-geschaetzt-ohne-weg')
+pruefe('termin-geschaetzt-ohne-weg: ein sicherer Termin ohne Weg daneben zählt für die eigene Art, nicht gegen das Nein des geschätzten',
+  arten(gut(1), { ...mitReleases(geschaetztRel('primevideo'), rel({ platform: 'adn' })), neinGilt: neinFuer('primevideo') }).join() === 'erschienen-ohne-weg,termin-geschaetzt-ohne-weg:belegtes-nein')
 const kanalTermin = (kanal: string) => mitReleases(rel({ platform: 'primevideo', kanal, schedule: { firstEpisodeDate: '2026-01-01', estimated: true } as never }))
 const mitWeg = (platform: string) => gut(1, { streams: [{ platform, url: 'u1' }] as Title['streams'] })
 const geschaetztOffen = (t: Title, k: Kontext): boolean => arten(t, k).includes('termin-geschaetzt-ohne-weg')

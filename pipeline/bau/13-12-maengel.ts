@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process'
 import { existsSync } from 'node:fs'
-import { SYNOPSIS_GROUPS } from '../../shared/types.ts'
+import { synopsenDatei } from '../../shared/synopsis-gruppe.ts'
 import type { Release, Title } from '../../shared/types.ts'
 import { todayIso } from '../../shared/time.ts'
 import { log, readJson, ROOT, warn, writeText } from '../lib/util.ts'
@@ -28,13 +28,13 @@ import { serienDaten } from './produkt-regel.ts'
 
 const OUT = 'public/data'
 
-/** Liest je Kennung die Folgen- bzw. Synopsen-Datei erst beim Zugriff (nur Serien brauchen die eine, 32 Gruppen die andere). */
+/** Liest je Kennung die Folgen- bzw. Synopsen-Datei erst beim Zugriff (nur Serien brauchen die eine, 32 Gruppen je Sorte die andere). */
 function leser(): Pick<Kontext, 'folgen' | 'synopse'> {
-  const gruppen = new Map<number, Record<number, { de?: string; en?: string }>>()
+  const gruppen = new Map<string, Record<number, ReturnType<Kontext['synopse']>>>()
   return {
     folgen: (id) => (existsSync(`${ROOT}/${OUT}/folgen/${id}.json`) ? readJson(`${OUT}/folgen/${id}.json`, {}) : undefined),
     synopse: (id) => {
-      const g = id % SYNOPSIS_GROUPS
+      const g = synopsenDatei(id)!
       if (!gruppen.has(g)) gruppen.set(g, readJson(`${OUT}/synopses/${g}.json`, {}))
       return gruppen.get(g)![id]
     },
@@ -156,15 +156,17 @@ function ladeVorfassung(): { alt: Register | null; hinweis?: string } {
 
 /**
  * Schreibt `data/maengel.json`: je Mangelart die Titel, bei denen es fehlt, schwach oder falsch ist (Regeln: `pipeline/lib/maengel-regeln.ts`), mit `seit` aus der
- * committeten Vorfassung. Nur Hauptbestand (`titles.json`); der Katalog ohne Synchro fehlt zu Recht fast überall.
+ * committeten Vorfassung. Hauptbestand (`titles.json`), für Arten mit `cartoons` auch `cartoons.json`; der Katalog ohne Synchro fehlt zu Recht fast überall.
  */
 export function schreibeMaengel(): void {
   const heute = todayIso()
   const titel = readJson<Title[]>(`${OUT}/titles.json`, [])
-  const treffer = zaehleMaengel(titel, baueKontext(titel, heute))
+  const cartoons = readJson<Title[]>(`${OUT}/cartoons.json`, [])
+  const kontext = baueKontext(titel, heute)
+  const treffer = [...zaehleMaengel(titel, kontext), ...zaehleMaengel(cartoons, kontext, REGELN.filter((r) => r.cartoons))]
   const { alt, hinweis } = ladeVorfassung()
   const arten = REGELN.map((r) => ({ art: r.art, wirkung: r.wirkung, wer: r.wer }))
-  const neu = { ...schreibeFort(alt, treffer, arten, heute, new Set(titel.map((t) => t.id))), ...(hinweis ? { hinweis } : {}) }
+  const neu = { ...schreibeFort(alt, treffer, arten, heute, new Set([...titel, ...cartoons].map((t) => t.id))), ...(hinweis ? { hinweis } : {}) }
   writeText(MAENGEL_DATEI, serialisiere(neu))
   const offen = Object.values(neu.zaehler).reduce((s, z) => s + z.offen, 0)
   const blockiert = Object.values(neu.zaehler).reduce((s, z) => s + (z.blockiert ?? 0), 0)

@@ -15,7 +15,7 @@ import type { SaisonTag } from '@shared/saison.ts'
 import { KACHEL_DATEI } from '@shared/wochen-kacheln.ts'
 import { entpackeKachel } from '@shared/wochen-packen.ts'
 import { fuerBesucher, istNurUntertitel } from '@shared/nur-deutsch.ts'
-import type { DataMeta, Franchises, Meldung, NewsEintrag, Release, ReleaseEvent, Title } from '@shared/types.ts'
+import type { DataMeta, FranchiseMember, Franchises, Meldung, NewsEintrag, Release, ReleaseEvent, Title } from '@shared/types.ts'
 
 export interface Dataset {
   titles: Title[]
@@ -30,6 +30,12 @@ export interface Dataset {
   meta: DataMeta
   /** Nur die Serien der laufenden Saison (Kopfdatei, `shared/saison-kopf.ts`): Ansichten, die mehr lesen, warten auf den vollen Datensatz. */
   teil?: true
+  /** Nur im Ausschnitt einer Titelseite (`titel-start-laden.ts`): holt einen Titel, den er nicht kennt. */
+  ladeTitel?: (id: number) => Promise<void>
+  /** Ebenda: ruft `f` mit dem vollen Datensatz, sobald er da ist. */
+  dannVoll?: (f: (voll: Dataset) => void) => void
+  /** Reihen, die schon mit einer Titelseite kamen; für sie holt das Panel `franchises.json` nicht. */
+  reihen?: Franchises
 }
 
 /**
@@ -126,7 +132,7 @@ export function loadSaisonKopfStart(): Promise<SaisonStart> {
   })))
 }
 
-function baueDataset(alleTitel: Title[], releasesRoh: Release[], eventsRoh: ReleaseEvent[], meta: DataMeta): Dataset {
+export function baueDataset(alleTitel: Title[], releasesRoh: Release[], eventsRoh: ReleaseEvent[], meta: DataMeta): Dataset {
   /* Nur deutsche Fassungen sind sichtbar (`shared/nur-deutsch.ts`); die Releases mit Untertiteln allein bleiben als `nurUntertitelByTitle` für die Wege. */
   const alleReleases = fuerBesucher(releasesRoh)
   const alleEvents = fuerBesucher(eventsRoh)
@@ -174,6 +180,31 @@ function baueDataset(alleTitel: Title[], releasesRoh: Release[], eventsRoh: Rele
   return { titles, titleById, releases, releaseBySlug, events, eventsByDate, releasesByTitle, nurUntertitelByTitle, meta: filterMeta }
 }
 
+type Einfuehren = (roh: Title[], data: Dataset) => Title[]
+const eingefuehrt = new WeakMap<Title[], WeakMap<Dataset, Title[]>>()
+
+/**
+ * Eine gemerkte Titeldatei in den Index **dieses** Datensatzes bringen, je Datensatz einmal (dieselbe Liste bei jedem Aufruf). Eine Titelseite hat zwei: den
+ * Ausschnitt ihres Panels und danach den vollen. Vorher bekam nur der erste Aufrufer die Titel; das Panel verschwand beim Antippen eines ähnlichen Titels.
+ * Der Ausschnitt nimmt nur die Liste: Er kennt zu fremden Titeln keine Veröffentlichungen. Den Index bekommt der volle Datensatz, sobald er da ist.
+ */
+async function fuehreEin(data: Dataset, datei: Promise<Title[]>, ein: Einfuehren): Promise<Title[]> {
+  const roh = await datei
+  const je = eingefuehrt.get(roh) ?? new WeakMap<Dataset, Title[]>()
+  eingefuehrt.set(roh, je)
+  const da = je.get(data)
+  if (da) return da
+  const liste = ein(roh, data.dannVoll ? { ...data, titleById: new Map(data.titleById) } : data)
+  je.set(data, liste)
+  data.dannVoll?.((voll) => void fuehreEin(voll, datei, ein))
+  return liste
+}
+
+/** Nur was der Index noch nicht kennt. */
+const nurNeue: Einfuehren = (roh, data) => {
+  for (const t of roh) if (!data.titleById.has(t.id)) data.titleById.set(t.id, t)
+  return roh
+}
 
 /**
  * Vollständige Titelliste — mehrere Megabyte, deshalb erst beim Öffnen der
@@ -182,15 +213,13 @@ function baueDataset(alleTitel: Title[], releasesRoh: Release[], eventsRoh: Rele
  */
 export function loadAllTitles(data: Dataset): Promise<Title[]> {
   gibGrosseFrei() /* `franchises.json` wartete auf diese Anforderung (`kopf-bild-signal.ts`, N-640) */
-  return gemerkt('allTitles', () => loadJson<Title[]>('titles.json').then((titles) => {
-    for (const t of titles) {
-      const existing = data.titleById.get(t.id)
-      // Kuratierte Ergänzungen aus dem Kern-Datensatz nicht überschreiben.
-      // `t` kommt frisch aus der Datei und gehört sonst niemandem: ergänzen statt die ~50 Felder in ein neues Objekt zu kopieren.
-      data.titleById.set(t.id, existing ? Object.assign(t, existing) : t)
-    }
-    return ohneEcchi(titles.map((t) => data.titleById.get(t.id)!))
-  }))
+  return fuehreEin(data, gemerkt('allTitles', () => loadJson<Title[]>('titles.json')), (titles, ziel) => ohneEcchi(titles.map((t) => {
+    const existing = ziel.titleById.get(t.id)
+    // Kuratierte Ergänzungen aus dem Kern-Datensatz nicht überschreiben. Kopie statt `Object.assign(t, …)`: `t` gehört beiden Datensätzen (~800 Titel, rund 1 ms).
+    const ganz = existing ? { ...t, ...existing } : t
+    ziel.titleById.set(t.id, ganz)
+    return ganz
+  })))
 }
 
 /**
@@ -210,6 +239,9 @@ export function loadDatenbankStart(data: Dataset): Promise<Title[]> {
  * nur, wenn der Titel dort noch fehlt. Vorher holte jeder Titel außerhalb des Kalenders beide (Stand 08.10.2026).
  */
 export async function ladeTitelBestand(data: Dataset, id: number): Promise<void> {
+  if (data.ladeTitel) return data.ladeTitel(id)
+  /* Eine negative Kennung ist ein Cartoon; die beiden großen Dateien führen keinen. */
+  if (id < 0) return void (await loadCartoons(data))
   await loadAllTitles(data)
   if (!data.titleById.has(id)) await loadOhneSynchro(data)
 }
@@ -227,9 +259,8 @@ export async function ladeTitelBestand(data: Dataset, id: number): Promise<void>
  * fände das Detail-Panel einen gemerkten Titel nicht wieder.
  */
 export function loadOhneSynchro(data: Dataset): Promise<Title[]> {
-  return gemerkt('ohneSynchro', () => loadJson<OhneSynchroRoh[]>('ohne-synchro.json')
-    .then((roh) => {
-      const titles = roh.map((t) => ({
+  return fuehreEin(data, gemerkt('ohneSynchro', () => loadJson<OhneSynchroRoh[]>('ohne-synchro.json')
+    .then((roh) => roh.map((t): Title => ({
         ...t,
         // Der Adressvorsatz der Cover fehlt in der Datei — siehe
         // ANILIST_COVER_BASIS. Hier ist die einzige Stelle, an der er wieder
@@ -250,11 +281,8 @@ export function loadOhneSynchro(data: Dataset): Promise<Title[]> {
         slug: String(t.id),
         keywords: [],
         streams: [],
-      }))
-      for (const t of titles) data.titleById.set(t.id, data.titleById.get(t.id) ?? t)
-      return ohneEcchi(titles)
-    })
-    , () => [])
+      })))
+    , () => []), (roh, ziel) => ohneEcchi(nurNeue(roh, ziel)))
 }
 
 
@@ -283,17 +311,18 @@ export function loadOhneSynchroNamen(): Promise<Title[]> {
  * Detail-Panel einen gemerkten Titel nicht wieder.
  */
 export function loadCartoons(data: Dataset): Promise<Title[]> {
-  return gemerkt('cartoons', () => loadJson<Title[]>('cartoons.json')
-    .then((titles) => {
-      for (const t of titles) data.titleById.set(t.id, data.titleById.get(t.id) ?? t)
-      return titles
-    })
-    , () => [])
+  return fuehreEin(data, gemerkt('cartoons', () => loadJson<Title[]>('cartoons.json'), () => []), nurNeue)
 }
 
 /** Wie ein Eintrag in `ohne-synchro.json` wirklich aussieht — drei Felder fehlen. */
 type OhneSynchroRoh = Omit<Title, 'slug' | 'keywords' | 'streams'>
 
+
+/** Der Adressvorsatz der Cover fehlt in der Datei — hier kommt er zurück, an genau einer Stelle. Siehe ANILIST_COVER_BASIS. */
+export function ergaenzeReihenCover(reihe: FranchiseMember[]): FranchiseMember[] {
+  for (const m of reihe) if (m.cover && !m.cover.startsWith('http')) m.cover = ANILIST_COVER_BASIS + m.cover
+  return reihe
+}
 
 /**
  * Welche Staffeln, Filme und Specials zu einer Reihe gehören.
@@ -307,13 +336,7 @@ type OhneSynchroRoh = Omit<Title, 'slug' | 'keywords' | 'streams'>
 export function loadFranchises(): Promise<Franchises> {
   return gemerkt('franchises', () => loadJson<Franchises>('franchises.json')
     .then((reihen) => {
-      // Der Adressvorsatz der Cover fehlt in der Datei — hier kommt er zurück,
-      // an genau einer Stelle. Siehe ANILIST_COVER_BASIS.
-      for (const mitglieder of Object.values(reihen)) {
-        for (const m of mitglieder) {
-          if (m.cover && !m.cover.startsWith('http')) m.cover = ANILIST_COVER_BASIS + m.cover
-        }
-      }
+      Object.values(reihen).forEach(ergaenzeReihenCover)
       return reihen
     })
     , () => ({}) as Franchises)

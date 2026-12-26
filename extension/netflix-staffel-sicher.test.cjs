@@ -399,6 +399,7 @@ function sichtRegeln({ w, A, B }) {
   const seite = (k, bis = 5) => R[0][1].slice(0, bis).map((f, i) => `${f.titel}\n${k} erzählt Kapitel ${i + 1}.`).join('\n')
   pruefe('gleiche Folgentitel: die Beschreibung nennt die Staffel, auch bei anderen Leerzeichen', sichtbar(seite('zwei'), R) === 'zwei' && sichtbar(seite('drei'), R) === 'drei')
   pruefe('… mit nur zwei Beschreibungen nicht', sichtbar(seite('drei', 2), R) === null)
+  pruefe('… auch wenn die Seite die Beschreibung umbricht', sichtbar(seite('zwei').replace(/erzählt /g, 'erzählt\n  '), R) === 'zwei')
   pruefe('… ohne Beschreibung auf der Seite nicht', sichtbar('Teil 1\nTeil 2\nTeil 3\nTeil 4\nTeil 5', R) === null)
   pruefe('… und nicht, wenn auch die Beschreibungen gleich sind', sichtbar(seite('zwei'), [teile('zwei'), ['drei', R[0][1]]]) === null)
   const beides = ['x', [1, 2, 3].map((n) => ({ titel: `Kapitel x${n}`, felder: { 'contextualSynopsis.text': `Text x${n}` } }))]

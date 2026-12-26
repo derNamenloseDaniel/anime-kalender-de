@@ -28,14 +28,17 @@ import { PLAETZE } from './zug-tests-lauf.mjs'
 import { betroffene, planen, pruefungen } from './zug-tests-wahl.mjs'
 import { ZUG } from './zug-aktiv.mjs'
 
-/** Frist für den ersten Durchgang; gemessen an 25 PRs reicht sie bei 4 Plätzen für 19 bis 21 davon vollständig (22.12.2026). */
-export const TESTS_FRIST_MS = 120_000
+/**
+ * Frist für den ersten Durchgang. 120 s rissen in 2 von 21 Toren mit Prüfungen (30 Läufe, 25. und 26.12.2026): 500 und 681 s Messdauer auf 5 Plätzen, der Läufer
+ * braucht bis zum 1,5-Fachen davon, also bis 207 s. Eine Kette am nachgezogenen Kopf kostet 20 bis 30 min.
+ */
+export const TESTS_FRIST_MS = 240_000
 /** Frist je Gegenprobe der roten Prüfungen (Wiederholung, dann zug allein). */
 export const GEGENPROBE_MS = 45_000
 /** So lange gilt ein Nachzug als frisch: Kette, Prüfer und Wartezeit bis zum nächsten Merger-Lauf passen hinein. */
 export const FRISCH_MS = 6 * 60 * 60_000
 /** Obergrenze eines Tors: Pakete 120 s, zwei Stände je 30 s, erster Durchgang und beide Gegenproben; der Nacht-Merger beginnt keins, das über sein Job-Ende hinausliefe. */
-export const HOECHSTENS_MS = 390_000
+export const HOECHSTENS_MS = 510_000
 /** Mehr rote Prüfungen stehen nicht im Grund. */
 const ROTE_IM_GRUND = 5
 
@@ -93,21 +96,24 @@ function auswahlZeilen(entfallen, pr, zug) {
 }
 
 /**
- * Auswahl auf dem gemergten Stand: { plan, rest, zeilen } (siehe `planen`). Dateien, deren Änderung für andere nichts ändert, verbinden nicht (`ohne-wirkung.mjs`). Union-Listen (`.gitattributes`) zählen nicht als geändert: fast jeder PR ergänzt
- * `check-logic-liste.txt`, daran hingen im Fall 7788/7795 47 von 99 Prüfungen, und zwei neue Zeilen stören sich dort nicht.
+ * Auswahl auf dem gemergten Stand `sha`: { plan, rest, zeilen } (siehe `planen`). Die Seite des PR ist, was `sha` von zug unterscheidet, die Seite von zug, was ihn vom
+ * Kopf unterscheidet: Sieht eine Prüfung nur eine davon, kennt sie den Stand schon von der anderen. Was beide gleich geändert haben, steht damit auf keiner Seite, und
+ * wohin git eine auf zug umbenannte Datei des PR legt, zählt unter dem neuen Namen. Dateien, deren Änderung für andere nichts ändert, verbinden nicht (`ohne-wirkung.mjs`).
+ * Union-Listen (`.gitattributes`) zählen nicht als geändert: fast jeder PR ergänzt `check-logic-liste.txt`, daran hingen im Fall 7788/7795 47 von 99 Prüfungen, und
+ * zwei neue Zeilen stören sich dort nicht.
  */
-function waehle(buehne, { sha, basis, kopf, zugSha }, prPfade, zugPfade, plaetze) {
+function waehle(buehne, { sha, kopf, zugSha }, plaetze) {
   const { alle, texte } = buehne.lese(sha)
   const ohneListen = (pfade) => {
     const union = new Set(unionPfade(texte.get('.gitattributes') ?? '', pfade))
     return pfade.filter((p) => !union.has(p))
   }
   const [liste, zurueck] = [pruefungen(texte), rueckwaerts(texte, alle)]
-  const [vomPr, vomZug] = [ohneListen(prPfade), ohneListen(zugPfade)]
+  const [vomPr, vomZug] = [ohneListen(buehne.verschieden(zugSha, sha)), ohneListen(buehne.verschieden(kopf, sha))]
   const gewaehlt = betroffene(liste, zurueck, vomPr, vomZug)
   if (gewaehlt.length === 0) return { plan: [], rest: [], zeilen: [] }
-  const seite = (pfade, stand) => wirksame(pfade, { alt: buehne.inhalte(basis, pfade), neu: buehne.inhalte(stand, pfade), texte, pruefungen: new Set(liste.map((p) => p.pfad)) })
-  const [pr, zug] = [seite(vomPr, kopf), seite(vomZug, zugSha)]
+  const seite = (pfade, stand) => wirksame(pfade, { alt: buehne.inhalte(stand, pfade), neu: buehne.inhalte(sha, pfade), texte, pruefungen: new Set(liste.map((p) => p.pfad)) })
+  const [pr, zug] = [seite(vomPr, zugSha), seite(vomZug, kopf)]
   const bleibt = bleibende(gewaehlt, betroffene(liste, zurueck, pr.start, zug.start), texte)
   return { ...planen(bleibt, TESTS_FRIST_MS / 1000, plaetze), zeilen: auswahlZeilen(gewaehlt.length - bleibt.length, pr.ohne, zug.ohne) }
 }
@@ -135,7 +141,7 @@ function urteil(lage, { buehne, werk, git, gh, repoPfad, fahre, plaetze, jetzt }
   const { sha, konflikt } = buehne.zusammen(basis, zugSha, kopf)
   if (konflikt !== undefined) return { art: 'nachziehen', grund: `Konflikt mit ${ZUG} in ${konflikt.join(', ')}`, zeilen: [] }
   lage.frisch = istFrisch(buehne.commit(kopf), basis, jetzt())
-  const { plan, rest, zeilen } = waehle(buehne, { sha, basis, kopf, zugSha }, prPfade, zugPfade, plaetze)
+  const { plan, rest, zeilen } = waehle(buehne, { sha, kopf, zugSha }, plaetze)
   if (plan.length + rest.length === 0) return { art: 'frei', zeilen: [...zeilen, `keine Prüfung hängt am PR und an ${zugPfade.length} auf ${ZUG} geänderten Dateien`] }
   const zuViele = (offen) => `Frist ${TESTS_FRIST_MS / 1000} s reicht nicht für ${offen.length} von ${plan.length + rest.length} Prüfungen (${namen(offen)})`
   if (rest.length > 0 && !lage.frisch) return { art: 'nachziehen', grund: zuViele(rest), zeilen }

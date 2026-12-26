@@ -112,6 +112,8 @@ export function neueBuehne({ git, ordner, wurzel, installieren = npmCi }) {
       return { sha: gitOk(ordner, ['commit-tree', m.baum, '-p', zug, '-p', kopf, '-m', 'zug + PR'], { env: AUTOR }).stdout.trim() }
     },
     lese: (sha) => leseStand(ordner, sha),
+    /** Dateien, die sich zwischen zwei Ständen unterscheiden (Umbenennung: beide Namen). */
+    verschieden: (a, b) => gitOk(ordner, ['diff', '--name-only', '-z', '--no-renames', a, b]).stdout.split('\0').filter((p) => p !== ''),
     /** Inhalte der Dateien `pfade` am Stand als Map Pfad -> Text, null = dort nicht vorhanden. */
     inhalte: (sha, pfade) => leseObjekte(ordner, pfade.map((p) => [p, `${sha}:${p}`])),
     /** Rohdaten eines Commits: { eltern, zeitMs }; `cat-file` nennt die Eltern auch an der Grenze eines flachen Klons. */

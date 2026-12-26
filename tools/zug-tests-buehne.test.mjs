@@ -66,6 +66,11 @@ try {
   const eigenmaechtig = commit(eins, { '.gitattributes': '* merge=union\n', 'shared/z.ts': 'w\n' })
   assert.deepEqual(buehne.zusammen(eins, x, eigenmaechtig), { konflikt: ['shared/z.ts'] }, 'Merge-Regeln kommen von zug: ein PR kann seinen Konflikt nicht selbst wegregeln')
 
+  git(['checkout', '-q', '--detach', eins])
+  git(['mv', 'shared/ä.ts', 'shared/ö.ts'])
+  assert.deepEqual(buehne.verschieden(eins, commit(null, { 'data/x.json': '[]' })), ['data/x.json', 'shared/ä.ts', 'shared/ö.ts'], 'Unterschied zweier Stände: beide Namen einer Umbenennung, Umlaute unmaskiert')
+  assert.deepEqual(buehne.verschieden(eins, eins), [])
+
   assert.throws(() => buehne.lese('0'.repeat(40)), /^Error: git ls-tree Exit 128: fatal: [^\n]+$/, 'git-Fehler nennt Befehl, Exit und nur die erste Zeile')
   const pfad = process.env.PATH
   process.env.PATH = wurzel

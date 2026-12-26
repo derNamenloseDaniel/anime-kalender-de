@@ -464,6 +464,7 @@ pipeline/check-handbelege-veraltet-lauf.ts
 pipeline/check-handlung-eigen-hinweis.ts
 pipeline/check-handlung-eigen.ts
 pipeline/check-handlung-hinter-toggle.ts
+pipeline/check-handlung-offen.ts
 pipeline/check-handlung-quelle-panel.ts
 pipeline/check-handlung-quelle-zeile.ts
 pipeline/check-handlung-quelle.ts
@@ -570,6 +571,7 @@ pipeline/check-katalog-jahrgang.ts
 pipeline/check-katalog-release.ts
 pipeline/check-katalogstart-kasten.ts
 pipeline/check-katalogstart-tag.ts
+pipeline/check-katalog-subtag.ts
 pipeline/check-kein-weg-trotz-quelle.ts
 pipeline/check-kern-angebot-seit-verdrahtung.ts
 pipeline/check-kern-erwartet.ts

@@ -30,9 +30,11 @@ export const EXIT_ZUG_TESTS_ROT = 10
 
 /**
  * Ein Abruf `compare/zug...<kopf>` liefert, was es zum Abstand braucht: `behind_by`, die Merge-Basis und die Dateien, die der PR seit ihr ändert
- * (bei Umbenennung beide Namen). GitHub liefert höchstens `COMPARE_DATEIEN_MAX` Dateien; so viele heißt „Liste vielleicht unvollständig“.
+ * (bei Umbenennung beide Namen), je Zeile mit Tabulator dahinter der Blob am Kopf oder `weg`; ohne Angabe ist er unbekannt. GitHub liefert höchstens
+ * `COMPARE_DATEIEN_MAX` Dateien; so viele heißt „Liste vielleicht unvollständig“.
  */
-export const ZUG_ABSTAND_JQ = '.behind_by, .merge_base_commit.sha, (.files | length), (.files[] | .filename, (.previous_filename // empty))'
+const WEG = 'weg'
+export const ZUG_ABSTAND_JQ = `.behind_by, .merge_base_commit.sha, (.files | length), (.files[] | "\\(.filename)\\t\\(if .status == "removed" then "${WEG}" else (.sha // "") end)", ((.previous_filename // empty) + (if .status == "renamed" then "\\t${WEG}" else "" end)))`
 const DATEIEN_JQ = '(.files | length), (.files[] | .filename, (.previous_filename // empty))'
 export const COMPARE_DATEIEN_MAX = 300
 const SHA = /^[0-9a-f]{40}$/
@@ -44,16 +46,24 @@ function dateiListe(zahl, namen) {
   return /^\d+$/.test(zahl) && Number(zahl) < COMPARE_DATEIEN_MAX && Number(zahl) <= liste.length ? liste : null
 }
 
+/** Wie `zugAbstandVon`, dazu `blobs`: Map Pfad -> Blob am Kopf oder `WEG`, nur wo compare ihn nennt. */
+function abstandMitBlobs(gh, repoPfad, kopf) {
+  const [roh = '', basis = '', zahl = '', ...zeilen] = zeilenVon(gh(['api', `repos/${repoPfad}/compare/${ZUG}...${kopf}`, '--jq', ZUG_ABSTAND_JQ]))
+  if (!/^\d+$/.test(roh)) throw new Error(`compare ${ZUG}...${kopf.slice(0, 9)}: behind_by „${roh}“ unlesbar`)
+  const basisOk = SHA.test(basis) ? basis : null
+  const dateien = zeilen.map((z) => z.split('\t'))
+  const blobs = new Map(dateien.filter(([, blob]) => blob === WEG || SHA.test(blob)))
+  // Die Basis bleibt auch bei unlesbarer Liste (über 300 Dateien): `prPfadeSeit` liest die PR-Dateien dann über git
+  return { hinter: Number(roh), basis: basisOk, pfade: basisOk === null ? null : dateiListe(zahl, dateien.map(([name]) => name)), blobs }
+}
+
 /**
  * Abstand des Kopfs zu zug: { hinter, basis, pfade }. `hinter` = Commits, die zug dem Kopf voraus hat (unlesbar wirft); `basis` (Merge-Basis) nur,
  * wenn ein SHA; `pfade` (Dateien des PR) nur, wenn lesbar und vollständig (unter 300), sonst null (dann liest `prPfadeSeit` über git, fail closed).
  */
 export function zugAbstandVon(gh, repoPfad, kopf) {
-  const [roh = '', basis = '', zahl = '', ...namen] = zeilenVon(gh(['api', `repos/${repoPfad}/compare/${ZUG}...${kopf}`, '--jq', ZUG_ABSTAND_JQ]))
-  if (!/^\d+$/.test(roh)) throw new Error(`compare ${ZUG}...${kopf.slice(0, 9)}: behind_by „${roh}“ unlesbar`)
-  const basisOk = SHA.test(basis) ? basis : null
-  // Die Basis bleibt auch bei unlesbarer Liste (über 300 Dateien): `prPfadeSeit` liest die PR-Dateien dann über git
-  return { hinter: Number(roh), basis: basisOk, pfade: basisOk === null ? null : dateiListe(zahl, namen) }
+  const { hinter, basis, pfade } = abstandMitBlobs(gh, repoPfad, kopf)
+  return { hinter, basis, pfade }
 }
 
 /** git im aktuellen Ordner (Klon des Repos), mit Frist; wirft bei Exit ≠ 0. */
@@ -68,19 +78,22 @@ export function gitLokal(args) {
  * (flacher Checkout im Workflow: nur Basis und Spitze mit Tiefe 1 holen; das Repo ist öffentlich), scheitert das, ein REST-Abruf `compare/<basis>...zug`.
  * Geholt wird nach dem compare des Kopfs: die Spitze ist mindestens so neu wie dort, zu viel gezählt ist die sichere Seite. null = unlesbar.
  */
-export function zugPfadeSeit(basis, { gh, git = gitLokal, repoPfad = '{owner}/{repo}' }) {
+export const zugPfadeSeit = (basis, wege) => zugSeite(basis, wege).pfade
+
+/** Wie `zugPfadeSeit`, als { pfade, spitzeDa }: `spitzeDa` = die zug-Spitze ist eben geholt, `refs/remotes/origin/zug` also nicht veraltet. */
+function zugSeite(basis, { gh, git = gitLokal, repoPfad = '{owner}/{repo}' }) {
   try {
     const flach = git(['rev-parse', '--is-shallow-repository']).trim() === 'true'
     git(['fetch', '--quiet', '--no-tags', ...(flach ? ['--depth=1'] : []), 'origin', ...(flach ? [basis] : []), `+refs/heads/${ZUG}:refs/remotes/origin/${ZUG}`])
-    return zeilenVon(git(['diff', '--name-only', '--no-renames', basis, `refs/remotes/origin/${ZUG}`])).filter((z) => z !== '')
+    return { pfade: zeilenVon(git(['diff', '--name-only', '--no-renames', basis, `refs/remotes/origin/${ZUG}`])).filter((z) => z !== ''), spitzeDa: true }
   } catch {
     try {
       const [zahl = '', ...namen] = zeilenVon(gh(['api', `repos/${repoPfad}/compare/${basis}...${ZUG}`, '--jq', DATEIEN_JQ]))
-      return dateiListe(zahl, namen)
+      return { pfade: dateiListe(zahl, namen), spitzeDa: false }
     } catch (e) {
       // sichtbar im Protokoll; der Aufrufer nimmt dann den bisherigen Weg (Nachzug, Grund „Überschneidung unlesbar“)
       console.error(`zug-Dateien seit ${basis.slice(0, 9)} unlesbar (git und REST gescheitert): ${String(e?.message ?? e).split('\n')[0]}`)
-      return null
+      return { pfade: null, spitzeDa: false }
     }
   }
 }
@@ -104,17 +117,43 @@ export function prPfadeSeit(basis, kopf, git = gitLokal) {
 
 /**
  * Stand des Kopfs gegenüber zug für das Tor (F176, Daniel 11.12.2026): { hinter, ueberschneidung }. `ueberschneidung` = Dateien, die der PR ändert
- * und zug seit der Merge-Basis auch geändert hat ([] = keine, null = unlesbar). Enthält der Kopf die Spitze, wird nichts weiter gelesen.
+ * und zug seit der Merge-Basis auch geändert hat ([] = keine, null = unlesbar), ohne Union-Listen und ohne Dateien, die auf beiden Seiten gleich
+ * sind. Enthält der Kopf die Spitze, wird nichts weiter gelesen.
  * Abrufe: ein compare je Aufruf (wie vorher), git statt REST für die zug-Seite; nur wenn git scheitert, ein zweiter compare. Die PR-Seite kommt aus
  * dem compare, bei Liste unlesbar (300 und mehr Dateien) aus git (`prPfadeSeit`).
  */
 export function zugStandAmKopf(gh, repoPfad, kopf, git = gitLokal) {
-  const a = zugAbstandVon(gh, repoPfad, kopf)
+  const a = abstandMitBlobs(gh, repoPfad, kopf)
   if (a.hinter === 0) return { hinter: 0, ueberschneidung: [] }
   const prPfade = a.pfade ?? (a.basis === null ? null : prPfadeSeit(a.basis, kopf, git))
   if (prPfade === null) return { hinter: a.hinter, ueberschneidung: null }
-  const zugPfade = zugPfadeSeit(a.basis, { gh, git, repoPfad })
-  return { hinter: a.hinter, ueberschneidung: zugPfade === null ? null : ohneUnionDateien(ueberschneidung(prPfade, zugPfade), git) }
+  const zug = zugSeite(a.basis, { gh, git, repoPfad })
+  if (zug.pfade === null) return { hinter: a.hinter, ueberschneidung: null }
+  const gemeinsam = ohneUnionDateien(ueberschneidung(prPfade, zug.pfade), git)
+  return { hinter: a.hinter, ueberschneidung: zug.spitzeDa ? ohneGleiche(gemeinsam, a.pfade === null ? kopf : a.blobs, git) : gemeinsam }
+}
+
+/** Blob je Pfad am Stand `ref` (im Klon vorhanden) als Map; `WEG`, wo es die Datei dort nicht gibt. */
+function blobsAm(ref, pfade, git) {
+  const da = new Map(git(['ls-tree', '-z', ref, '--', ...pfade]).split('\0').map((z) => /^\d+ \w+ ([0-9a-f]{40})\t([\s\S]+)$/.exec(z)).filter((m) => m !== null).map((m) => [m[2], m[1]]))
+  return new Map(pfade.map((p) => [p, da.get(p) ?? WEG]))
+}
+
+/**
+ * Aus der Überschneidung die Dateien streichen, die am Kopf und auf zug denselben Inhalt haben (oder in beiden fehlen): daraus wird weder ein Konflikt noch
+ * ein Stand, den nicht schon beide Seiten kennen. Anlass 26.12.2026, Lauf 51902750385: PR 8200 und 8216 trugen denselben nachgezogenen Mutanten-Anker wie
+ * zug, jeder kostete eine Kette. `amKopf` = Map Pfad -> Blob, oder der Kopf selbst, wenn git ihn schon geholt hat. Was unbekannt ist, zählt weiter.
+ */
+function ohneGleiche(gemeinsam, amKopf, git) {
+  if (gemeinsam.length === 0) return gemeinsam
+  try {
+    const hier = typeof amKopf === 'string' ? blobsAm(amKopf, gemeinsam, git) : amKopf
+    const dort = blobsAm(`refs/remotes/origin/${ZUG}`, gemeinsam, git)
+    return gemeinsam.filter((p) => hier.get(p) !== dort.get(p))
+  } catch (e) {
+    console.error(`Inhalt der gemeinsamen Dateien unlesbar, alle zählen: ${String(e?.message ?? e).split('\n')[0]}`)
+    return gemeinsam
+  }
 }
 
 /**

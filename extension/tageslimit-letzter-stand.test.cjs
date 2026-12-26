@@ -87,6 +87,15 @@ async function lauf() {
   assert.equal((await seite(speicher, () => json({}, 500)).k.fetch(STAND)).status, 200, '500: gemerkter Stand')
   assert.equal((await seite(speicher, () => json({}, 404)).k.fetch(STAND)).status, 404, '404 bleibt 404')
 
+  /* Eine einzelne 503 und eine 429 von Cloudflare selbst (kein JSON von uns) lösen keine Pause aus: Der alte Stand trägt trotzdem seine Uhrzeit. */
+  for (const antwort of [() => json({}, 503), () => new Response('error code: 1015', { status: 429 })]) {
+    const ohnePause = seite({ akLetzterPruefstand: speicher.akLetzterPruefstand }, antwort, '2026-12-26T17:30:00Z')
+    assert.deepEqual(hinweis(ohnePause.k), [], 'vor dem Abruf kein Hinweis')
+    assert.equal((await ohnePause.k.fetch(STAND)).status, 200)
+    assert.equal(ohnePause.k.AK_TAGESLIMIT.aktiv(), false, 'keine Pause')
+    assert.deepEqual(hinweis(ohnePause.k), ['Server antwortet nicht · Liste von 18:22'])
+  }
+
   /* Andere Abrufe bekommen nie den Stand, und er wird von ihnen nie überschrieben. */
   assert.equal((await danach.k.fetch(BASIS + '?gemeldet=x')).status, 429, '?gemeldet= bleibt 429')
   await seite(speicher, () => json({ anbieter: [] })).k.fetch('https://fremd.example/?stand=1')
@@ -106,6 +115,12 @@ async function lauf() {
   art = 200
   await wieder.k.fetch(STAND)
   assert.deepEqual(hinweis(wieder.k), ['Tageslimit erreicht, weiter ab 19:30'])
+  let status = 503
+  const erholt = seite({ akLetzterPruefstand: speicher.akLetzterPruefstand }, () => (status === 503 ? json({}, 503) : json(gut)), '2026-12-26T17:30:00Z')
+  await erholt.k.fetch(STAND)
+  status = 200
+  await erholt.k.fetch(STAND)
+  assert.deepEqual(hinweis(erholt.k), [], 'nach dem frischen Stand ist der Hinweis weg')
 
   console.log('tageslimit-letzter-stand: alles ok')
 }

@@ -56,9 +56,12 @@
     return tag === heute ? uhr : `${tag}, ${uhr}`
   }
 
-  /** Prime- und Netflix-Liste: der Grund der Pause als Zeile im Kopf (`eltern`), nur solange sie gilt. */
+  /**
+   * Prime- und Netflix-Liste: der Grund der Pause als Zeile im Kopf (`eltern`), solange sie gilt. Auch ohne Pause
+   * steht die Zeile da, wenn die Liste auf dem gemerkten Stand beruht (einzelne 5xx, 429 von Cloudflare selbst).
+   */
   function hinweisAnhaengen(eltern) {
-    const grundText = text()
+    const grundText = text() ?? (standVon ? 'Server antwortet nicht' : null)
     if (!grundText) return
     const zeile = eltern.ownerDocument.createElement('div')
     zeile.className = 'ak-hinweis ak-tageslimit-grund'

@@ -13,6 +13,7 @@ import { aufgenommeneSeiten } from '../lib/anisearch-aufgenommen.ts'
 import { genreLueckenText, genresAusAnisearch } from '../lib/anisearch-genres.ts'
 import { ohneUnbekanntes, spaetesterTag } from '../lib/start-tag.ts'
 import { startAussteht } from '../lib/synchro-widerspruch.ts'
+import { katalogTage } from '../lib/katalog-subtag.ts'
 
 /**
  * **Titel, die nur bei aniSearch stehen** (Daniel, 06.10.2026: „wir nehmen alle Kennungen von aniSearch und tragen alle Titel so ein, wie
@@ -148,7 +149,10 @@ function erstausgabeUebernehmen(titles: Map<number, Title>): void {
   for (const [anilist, anisearchId] of [...zusatzPaare, ...Object.entries(anisearchHand)]) {
     const t = titles.get(Number(anilist))
     const e = alle()[String(anisearchId)]
-    if (t && e && e.dub !== '-' && e.dub !== 'p' && !t.deErstausgabe) t.deErstausgabe = erstausgabeAus(e)
+    if (t && e && e.dub !== '-' && e.dub !== 'p' && !t.deErstausgabe) {
+      t.deErstausgabe = erstausgabeAus(e)
+      katalogTage.set(t.id, e)
+    }
   }
   /* Ein Paar aus `setzeZusatzPaare` hat noch keinen aniSearch-Abruf: der deutsche Name käme sonst mit der Zeile abhanden. */
   for (const [anilist, anisearchId] of zusatzPaare) {
@@ -224,6 +228,7 @@ export function ergaenzeAnisearchTitel(titles: Map<number, Title>, jpStart: Map<
       streams: [],
       ...(e.dub !== '-' && e.dub !== 'p' ? { deErstausgabe: erstausgabeAus(e) } : {}),
     } as Title)
+    katalogTage.set(id, e)
     if (e.von) {
       jpStart.set(id, spaetesterTag(e.von))
       jpStartAnzeige.set(id, e.von)

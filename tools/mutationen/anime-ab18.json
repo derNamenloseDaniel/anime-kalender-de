@@ -1558,13 +1558,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/anisearch-titel.ts:79 Objekt-Eigenschaft entfernt ...",
+    "name": "pipeline/bau/anisearch-titel.ts:80 Objekt-Eigenschaft entfernt ...",
     "aenderungen": [
       {
         "datei": "pipeline/bau/anisearch-titel.ts",
         "suche": "...Object.fromEntries(zusatzPaare.map(([anilist, anisearchId]) => [anilist, { anisearchId }]))",
         "ersetze": "...{}",
-        "zeile": 79
+        "zeile": 80
       }
     ],
     "tests": [
@@ -1572,13 +1572,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/anisearch-titel.ts:79 Parameter am Aufrufort entfernt Object.fromEntries (1. von 1)",
+    "name": "pipeline/bau/anisearch-titel.ts:80 Parameter am Aufrufort entfernt Object.fromEntries (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/anisearch-titel.ts",
         "suche": "Object.fromEntries(zusatzPaare.map(([anilist, anisearchId]) => [anilist, { anisearchId }]))",
         "ersetze": "Object.fromEntries()",
-        "zeile": 79
+        "zeile": 80
       }
     ],
     "tests": [
@@ -1586,13 +1586,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/anisearch-titel.ts:79 Parameter am Aufrufort entfernt zusatzPaare.map (1. von 1)",
+    "name": "pipeline/bau/anisearch-titel.ts:80 Parameter am Aufrufort entfernt zusatzPaare.map (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/anisearch-titel.ts",
         "suche": "zusatzPaare.map(([anilist, anisearchId]) => [anilist, { anisearchId }])",
         "ersetze": "zusatzPaare.map()",
-        "zeile": 79
+        "zeile": 80
       }
     ],
     "tests": [
@@ -1600,13 +1600,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/anisearch-titel.ts:79 Objekt-Eigenschaft entfernt anisearchId",
+    "name": "pipeline/bau/anisearch-titel.ts:80 Objekt-Eigenschaft entfernt anisearchId",
     "aenderungen": [
       {
         "datei": "pipeline/bau/anisearch-titel.ts",
         "suche": "anisearchId",
         "ersetze": "...{}",
-        "zeile": 79,
+        "zeile": 80,
         "nr": 2
       }
     ],
@@ -1615,13 +1615,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/anisearch-titel.ts:148 Parameter am Aufrufort entfernt Object.entries (1. von 1)",
+    "name": "pipeline/bau/anisearch-titel.ts:149 Parameter am Aufrufort entfernt Object.entries (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/anisearch-titel.ts",
         "suche": "Object.entries(anisearchHand)",
         "ersetze": "Object.entries()",
-        "zeile": 148
+        "zeile": 149
       }
     ],
     "tests": [
@@ -1629,13 +1629,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/anisearch-titel.ts:155 Parameter am Aufrufort entfernt titles.get (1. von 1)",
+    "name": "pipeline/bau/anisearch-titel.ts:159 Parameter am Aufrufort entfernt titles.get (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/anisearch-titel.ts",
         "suche": "titles.get(anilist)",
         "ersetze": "titles.get()",
-        "zeile": 155
+        "zeile": 159
       }
     ],
     "tests": [
@@ -1643,13 +1643,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/anisearch-titel.ts:156 Parameter am Aufrufort entfernt String (1. von 1)",
+    "name": "pipeline/bau/anisearch-titel.ts:160 Parameter am Aufrufort entfernt String (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/anisearch-titel.ts",
         "suche": "String(anisearchId)",
         "ersetze": "String()",
-        "zeile": 156
+        "zeile": 160
       }
     ],
     "tests": [
@@ -1657,13 +1657,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/anisearch-titel.ts:157 && → ||",
+    "name": "pipeline/bau/anisearch-titel.ts:161 && → ||",
     "aenderungen": [
       {
         "datei": "pipeline/bau/anisearch-titel.ts",
         "suche": "t && de && !t.titleDe",
         "ersetze": "t && de || !t.titleDe",
-        "zeile": 157
+        "zeile": 161
       }
     ],
     "tests": [
@@ -1671,13 +1671,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/anisearch-titel.ts:157 && → ||",
+    "name": "pipeline/bau/anisearch-titel.ts:161 && → ||",
     "aenderungen": [
       {
         "datei": "pipeline/bau/anisearch-titel.ts",
         "suche": "t && de",
         "ersetze": "t || de",
-        "zeile": 157
+        "zeile": 161
       }
     ],
     "tests": [

@@ -492,18 +492,3 @@
       kind: stream
   sources:
     - https://www.amazon.de/gp/video/detail/B0CN3Q9DH8
-
-# Das letzte Einhorn (N106, 26.12.2026): Mit dem Artikelbeleg bei RTL+ (data/dub-confirmed.yaml) legt der Bau JustWatch-Wege ohne eigene
-# Tonangabe nicht mehr an; diese zwei standen vorher am Titel (Adressen aus data/justwatch-audio.json, Stand 26.12.2026).
-- anilistId: 5000004
-  title: Das letzte Einhorn
-  links:
-    - name: Amazon Prime (RTL+ Max)
-      url: https://watch.amazon.de/detail?gti=amzn1.dv.gti.deb8e669-bac0-6eef-5626-4aed63b63bcd
-      kind: stream
-    - name: Videobuster
-      url: https://www.videobuster.de/dvd-bluray-verleih/68145/das-letzte-einhorn?campaign=vb50feed#rental&rental-bluray
-      kind: buy
-  sources:
-    - https://watch.amazon.de/detail?gti=amzn1.dv.gti.deb8e669-bac0-6eef-5626-4aed63b63bcd
-    - https://www.videobuster.de/dvd-bluray-verleih/68145/das-letzte-einhorn?campaign=vb50feed#rental&rental-bluray

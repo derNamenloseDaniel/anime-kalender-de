@@ -5,6 +5,7 @@ import { OUT, mitAnkuendigung } from './grundlagen.ts'
 import { nachTagUndZeit } from './10-termine.ts'
 import { schreibeKatalogReleaseVonHand } from '../lib/katalog-belege.ts'
 import { markiereErstausgabe, synchroPruefungen, type SynchroPruefungen } from './erstausgabe-markieren.ts'
+import { markiereExklusiv } from './exklusiv-markieren.ts'
 import { markiereRueckkehr } from './rueckkehr-markieren.ts'
 import { ladeGeschichten } from '../lib/titel-geschichte.ts'
 import type { Geschichten } from '../../shared/news-typen.ts'
@@ -30,6 +31,7 @@ export function terminiereNeueReleases({ events, neue, alle, titles, handNein, p
 }): ReleaseEvent[] {
   markiereRueckkehr(neue, geschichten)
   markiereErstausgabe({ alle, pruefen: neue, titles, handNein, pruefungen })
+  markiereExklusiv({ alle, pruefen: neue, titles, handNein, pruefungen })
   const termine = fuegeTermineEin(events, neue)
   schreibeKatalogReleaseVonHand(termine, neue)
   return termine

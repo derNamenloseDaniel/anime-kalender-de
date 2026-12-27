@@ -36,6 +36,7 @@ import { pruefeAdressen } from './ansicht-adressen.mjs'
 import { pruefeHoverCover } from './ansicht-hover-cover.mjs'
 import { pruefeStatusfarben } from './ansicht-statusfarben.mjs'
 import { distPruefen } from './dist-frisch.mjs'
+import { dateiFuer } from './dist-http.mjs'
 import { pruefeTvReihe, meldeTvReihe } from './ansicht-tv-reihe.mjs'
 import { pruefeSaisonChip, meldeSaisonChip } from './ansicht-saison-chip.mjs'
 import { pruefeFahne, meldeFahne } from './ansicht-fahne.mjs'
@@ -568,9 +569,8 @@ async function antworteAusDist(route) {
   if (url.hostname !== 'ak.test') {
     return route.fulfill({ status: 200, contentType: 'image/png', body: EIN_PUNKT })
   }
-  const rel = url.pathname === '/' ? '/index.html' : url.pathname
-  const datei = path.join(DIST, rel)
-  if (!datei.startsWith(DIST) || !existsSync(datei)) return route.fulfill({ status: 404, body: '' })
+  const datei = dateiFuer(DIST, url.pathname)
+  if (!datei || !existsSync(datei)) return route.fulfill({ status: 404, body: '' })
   return route.fulfill({
     status: 200,
     contentType: TYPEN[path.extname(datei)] ?? 'application/octet-stream',

@@ -27,7 +27,7 @@ const PAARE = [
   {
     name: 'pruef-bestand',
     typdatei: 'tools/pruef-bestand.d.mts',
-    undeklariert: ['ausgeblendet', 'brauchtUrteil', 'eintragsInfo', 'inStichprobe', 'ladeBestand', 'ladeCartoons', 'nachRang', 'rangVon', 'sortiereListe', 'wartet'],
+    undeklariert: ['ausgeblendet', 'brauchtUrteil', 'eintragsInfo', 'inStichprobe', 'ladeBestand', 'ladeCartoons', 'nachRang', 'rangVon', 'restStaffelWartet', 'sortiereListe', 'wartet'],
   },
   { name: 'pruef-schaltung', typdatei: 'tools/pruef-schaltung.d.mts', undeklariert: [] },
   { name: 'quarantaene', typdatei: 'tools/quarantaene.d.mts', undeklariert: [] },

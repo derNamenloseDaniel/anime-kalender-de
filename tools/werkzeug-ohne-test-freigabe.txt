@@ -22,3 +22,6 @@ tools/verdacht.d.mts # reine Typdeklaration zu verdacht.mjs, ohne Laufzeitcode; 
 tools/verdacht-ungemessene-folgen.d.mts # reine Typdeklaration zu verdacht-ungemessene-folgen.mjs, ohne Laufzeitcode; die Passung prüft tsc über rueckkehr-nachmessen.test.ts, die Funktionen testet dieselbe Datei
 tools/prime-schwester-seiten.d.mts # reine Typdeklaration zu prime-schwester-seiten.mjs, ohne Laufzeitcode; die Passung prüft tsc über pillen-luecken.ts, die Funktionen testet amazon-liste-schliesst.test.mjs
 tools/netflix-ohne-staffel-mock.d.mts # reine Typdeklaration zu netflix-ohne-staffel-mock.mjs, ohne Laufzeitcode; die Passung prüft tsc über check-netflix-ohne-staffel-lauf.ts, die Kulisse fährt derselbe Test
+tools/offen-erschienen.d.mts # reine Typdeklaration zu offen-erschienen.mjs, ohne Laufzeitcode; die Passung prüft tsc über beleg-datum-vorruecken.ts, die Funktionen testet offen-erschienen.test.mjs
+tools/pruefliste-angenommen.d.mts # reine Typdeklaration zu pruefliste-angenommen.mjs, ohne Laufzeitcode; die Funktion testet ton-nie-gemessen.test.ts
+tools/pruefliste-termin-ohne-weg.d.mts # reine Typdeklaration zu pruefliste-termin-ohne-weg.mjs, ohne Laufzeitcode; die Funktion testet pruefliste-termin-ohne-weg.test.mjs

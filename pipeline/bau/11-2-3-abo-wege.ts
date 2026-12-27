@@ -4,16 +4,9 @@ import { type StreamLink, type Title } from '../../shared/types.ts'
 import { stripAffiliate } from '../../shared/mappings-anbieter.ts'
 import { dubKey, wegVerneint, type DubCheck } from '../lib/dub-confirmed.ts'
 import { plattformVon } from '../lib/cartoons.ts'
+import { amazonKanal } from '../lib/amazon-kanal-name.ts'
 import { hatStreamingWeg } from '../../tools/streaming-weg-zaehlen.mjs'
 import type { JwDateiAngebot, JwDateiEintrag, JwDateiTeil } from '../lib/jw-eintrag.ts'
-
-/** Der Kanalname eines Amazon-Kanal-Angebots in der Schreibweise der Wege („ADN“, „aniverse“), sonst `undefined`. */
-export function amazonKanal(anbieter: string): string | undefined {
-  if (!/ Amazon Channel$/i.test(anbieter)) return undefined
-  const name = anbieter.replace(/ Amazon Channel$/i, '')
-  if (/^Anime Digital Network$/i.test(name)) return 'ADN'
-  return /^Aniverse$/i.test(name) ? 'aniverse' : name
-}
 
 export type JwAbo = JwDateiTeil<JwDateiEintrag, never, 'ohneTreffer'> & { angebote?: JwDateiTeil<JwDateiAngebot, 'anbieter' | 'art', 'url' | 'audio'>[] }
 

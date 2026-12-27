@@ -52,6 +52,10 @@ assert.match(meldungsText(regel('DD-27', ['1', '2'])), /^Seiten-Detektiv DD-27 \
   assert.match(k, /… und 5 weitere/)
   assert.match(k, /- Fund m \(\/t\/m\/\)/, 'Funde der Messung stehen mit im Issue')
   assert.match(issueKoerper(ergebnis(regel('DD-27', []))), /\*\*Keine offenen Funde\.\*\*/)
+  assert.doesNotMatch(issueKoerper(ergebnis(regel('DD-28', []))), /### DD-28/)
+  assert.doesNotMatch(issueKoerper(ergebnis(regel('DD-27', Array.from({ length: ISSUE_JE_REGEL }, (_, i) => String(i))))), /weitere/, 'genau die Grenze: kein Rest')
+  assert.match(issueKoerper(ergebnis(regel('DD-27', ['1']), regel('DD-28', []))), /\*\*1 Regel\(n\) mit Funden/)
+  assert.match(issueKoerper(ergebnis(regel('DD-64', ['1'], { hinweis: 'je Anbieter: Joyn 1' }))), /Folge DD-64\.\n\nje Anbieter: Joyn 1\n\n- Fund 1/)
 }
 
 // ---- Issue abgleichen (gh ist eine Attrappe) ----

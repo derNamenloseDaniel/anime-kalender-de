@@ -2,12 +2,13 @@
 /**
  * Prüft am gebauten `dist/`, dass die Datenadressen die Inhalts-Kennung der Datei tragen (`tools/daten-kennungen.ts`):
  * `meta.json` nennt `dateien`, die Vorlade-Links im HTML tragen genau diese Kennungen (meta und patchnotes: die Code-Version),
- * jede Kopfdatei (`shared/start-koepfe.ts`) ist dabei, die vorgeladenen Pakete der Ansichten liegen im Bau, ihre größten Bilder sind die aus den ausgelieferten Kopfdateien,
+ * jede Kopfdatei (`shared/start-koepfe.ts`) und `cartoon-seiten/` sind dabei, die vorgeladenen Pakete der Ansichten und des Panels liegen im Bau, ihre größten Bilder sind die aus den ausgelieferten Kopfdateien,
  * und das Bündel kennt sie, aus denen `loadJson()` seine Adressen baut. `dateien` wird am ausgelieferten `dist/data` neu gerechnet.
  * Aufruf: node tools/daten-adressen-pruefen.mjs [--dist <ordner>]
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
+import { CARTOON_SEITEN_MUSTER } from '../shared/cartoon-seiten.ts'
 import { START_KOEPFE } from '../shared/start-koepfe.ts'
 import { toIsoDate } from '../shared/time.ts'
 import { NACH_DEM_BAU_UMGESCHRIEBEN, dateiKennungen } from './daten-kennungen.ts'
@@ -29,20 +30,24 @@ for (const [name, kennung] of eintraege) if (!/^[0-9a-f]{8}$/.test(kennung)) feh
 for (const name of ['meta.json', 'patchnotes.json']) if (name in dateien) fehler.push(`${name} wird nach dem Kopieren umgeschrieben und darf keinen Inhalts-Hash tragen`)
 
 const html = lies('index.html')
-const vorgeladen = [...html.matchAll(/"([\w-]+)":"[^"]*?\/data\/([\w-]+\.json)\?v=([^"]+)"/g)]
+const vorgeladen = [...html.matchAll(/"([\w/-]+)":"[^"]*?\/data\/([\w/-]+\.json)\?v=([^"]+)"/g)]
 if (vorgeladen.length === 0) fehler.push('index.html lädt keine Startdaten vor')
 for (const [, , datei, v] of vorgeladen) {
-  const soll = datei in dateien ? dateien[datei] : version
+  const ordner = `${datei.split('/')[0]}/`
+  const soll = datei.includes('/') ? dateien[ordner] : datei in dateien ? dateien[datei] : version
   if (v !== soll) fehler.push(`Vorladen ${datei}: ?v=${v}, erwartet ${soll}`)
 }
 const vorgeladeneDateien = vorgeladen.map((m) => m[2])
 /* Fehlte eine Kopfdatei, startete ihre Ansicht still wieder aus den vollen Dateien. */
-for (const datei of ['meta.json', 'titles-core.json', 'releases.json', 'events.json', ...Object.values(START_KOEPFE).map((n) => `${n}.json`)]) if (!vorgeladeneDateien.includes(datei)) fehler.push(`Vorladen: ${datei} fehlt`)
+for (const datei of ['meta.json', 'titles-core.json', 'releases.json', 'events.json', `${CARTOON_SEITEN_MUSTER}.json`, ...Object.values(START_KOEPFE).map((n) => `${n}.json`)]) if (!vorgeladeneDateien.includes(datei)) fehler.push(`Vorladen: ${datei} fehlt`)
 
 /** Die Paketliste des Vorlade-Skripts (`tools/vite-vorladen-pakete.ts`). */
 const pakete = [...new Set([...(/ pakete = (\[.*?\]), nimm = /.exec(html)?.[1] ?? '').matchAll(/"(\/[^"]+\.(?:js|css))"/g)].map((m) => m[1]))]
 if (pakete.length === 0) fehler.push('Vorladen: kein Paket einer Ansicht')
-for (const p of pakete) if (!existsSync(join(dist, p))) fehler.push(`Vorladen: Paket ${p} fehlt im Bau`)
+/** Die Pakete des Panels über einem Titel in der Raute (`tools/vite-vorladen-titel.ts`). */
+const panel = JSON.parse(/if \(fremd\) (\[.*?\])\.forEach\(paket\)/.exec(html)?.[1] ?? '[]')
+for (const name of ['DetailPanel', 'titel-start-laden']) if (!panel.some((p) => p.includes(`/${name}-`))) fehler.push(`Vorladen: Paket ${name} des Panels fehlt`)
+for (const p of [...pakete, ...panel]) if (!existsSync(join(dist, p))) fehler.push(`Vorladen: Paket ${p} fehlt im Bau`)
 
 /* Nachgerechnet aus `dist/data`: Fehlte die Übergabe in `vite.config.ts`, lüde das größte Bild still wieder erst nach dem Bündel. */
 const kopfVon = (ansicht) => {
@@ -60,4 +65,4 @@ if (fehler.length) {
   console.error('✖ Daten-Adressen:', fehler.join('; '))
   process.exit(1)
 }
-console.log(`  ✓ Daten-Adressen: ${eintraege.length} Kennungen in meta.json, Vorladen und Bündel gleich (${vorgeladen.length} vorgeladene Links, ${pakete.length} Paketdateien)`)
+console.log(`  ✓ Daten-Adressen: ${eintraege.length} Kennungen in meta.json, Vorladen und Bündel gleich (${vorgeladen.length} vorgeladene Links, ${pakete.length + panel.length} Paketdateien)`)

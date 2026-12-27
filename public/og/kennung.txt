@@ -204,7 +204,7 @@ auto-10490-primevideo cf5d1634da
 auto-108553-joyn ec24c69722
 auto-109-disc 23f228b197
 auto-110547-disc 972afb9b15
-auto-112153-tv-toggo-plus da89aedc01
+auto-112153-tv-toggo-plus 32598ac63e
 auto-112609-disc 7e081be463
 auto-1132-disc efde7112fc
 auto-11433-primevideo 6433f8b1f9
@@ -242,7 +242,6 @@ auto-156092-disc 6a71741f96
 auto-158871-tv-super-rtl a1f8e39f92
 auto-158871-tv-toggo-plus a1f8e39f92
 auto-158927-disc 91d069ceee
-auto-1638-primevideo 949f2b8240
 auto-164-disc 462705ef6b
 auto-16498-primevideo 9c0d32090f
 auto-165159-rtlplus-staffel-3 f8598df2a8
@@ -280,7 +279,6 @@ auto-189123-netflix d54917fb46
 auto-196144-disc 9f2aa64255
 auto-196144-disneyplus 42d6d9597b
 auto-196144-primevideo cc6ff8b2ee
-auto-197619-netflix 342e1f75dd
 auto-198113-disc f1aa0654c0
 auto-202282-disneyplus afa374f876
 auto-20462-primevideo ed6591cb27
@@ -347,6 +345,7 @@ auto-a2y-128715-disc-2027-02-19 34c8486626
 auto-a2y-128893-disc-2027-03-05 8654ec9637
 auto-a2y-133845-aniverse 4114579a3d
 auto-a2y-151801-disc-2027-02-05 9ee4dfa625
+auto-a2y-1638-aniverse 949f2b8240
 auto-a2y-164-tv-prosieben-maxx 737e1368f8
 auto-a2y-170695-primevideo 296dcbb2d4
 auto-a2y-1735-disneyplus-folge-284-348 d3e65c1a95
@@ -358,6 +357,7 @@ auto-a2y-178869-disc-2027-02-05 ae320a3652
 auto-a2y-179054-disc-2026-12-04 9860a62f50
 auto-a2y-180746-disc-2027-01-29 d3ba8e7abc
 auto-a2y-186794-disc-2027-03-05 8402f2a334
+auto-a2y-197619-netflix 342e1f75dd
 auto-a2y-198113-disc-2027-01-29 f5326a762f
 auto-a2y-201903-netflix acadda7ea3
 auto-a2y-20701-aniverse b024a8df6e
@@ -419,6 +419,7 @@ burn-the-witch-crunchyroll-de-2021-03-15 f7bf677fbe
 bye-bye-earth-crunchyroll-de-2024-08-03 8de5780ac9
 bye-bye-earth-staffel-2-crunchyroll-de-2025-04-26 7e1642e3e3
 cafe-terrace-and-its-goddesses-s1-box d5fffc1dd8
+call-of-the-night-s2-prosieben-maxx e9c054a85a
 call-of-the-night-s2-vol2 ef34b1d4b6
 campfire-cooking-in-another-world-with-my-absurd-skill-crunchyroll-de-2025-04-11 b7ba360fdc
 campfire-cooking-in-another-world-with-my-absurd-skill-staffel-2-crun-2025-10-07 bb7882bebb
@@ -525,6 +526,7 @@ detektiv-conan-movie-29-kino e2f78fb287
 devil-may-cry-s2-netflix 12b59ea07b
 devils-crest-primevideo f0fe4400e8
 die-biene-maja-staffel-1-rtlplus 6285508d09
+die-legende-der-prinzessin-kaguya-prosieben-maxx-2026-12-31 29388ef0d2
 die-parallelwelt-chroniken-des-aristokraten-crunchyroll-de-2023-04-30 a7eba59b20
 die-schleim-tagebuecher-crunchyroll-de-2021-09-17 5724861145
 die-tagebuecher-der-apothekerin-crunchyroll-de-2023-11-18 c29f0620c7
@@ -540,6 +542,7 @@ dragon-ball-daima-rtlplus c9c6f81009
 dragon-ball-daima-toggo-plus 92b6230fde
 dragon-ball-super-broly-crunchyroll-de-2023-07-07 1ac91bdfe8
 dragon-ball-super-super-hero-crunchyroll-de-2023-07-13 066bd87710
+dragon-ball-super-super-hero-prosieben-maxx-2026-12-31 5d812771af
 dragon-ball-z-filmbox-1-der-staerkste-auf-erden 0349e2d711
 dragon-ball-z-filmbox-1-die-entscheidungsschlacht 1d3700b147
 dragon-ball-z-filmbox-1-die-todeszone-des-garlic-jr 1d81699e06
@@ -637,6 +640,7 @@ kandagawa-jet-girls-crunchyroll-de-2022-06-15 51605d6d28
 kase-san-and-morning-glories-crunchyroll-de-2021-06-16 c4d53d79a1
 keijo-crunchyroll-de-2022-08-04 5d738a3435
 kikis-kleiner-lieferservice-prosieben-fun-2026-12 3f7944a33b
+kikis-kleiner-lieferservice-prosieben-maxx-2026-12-31 062612b3e6
 kill-blue-crunchyroll-de-2026-09-06 1b9f8baab8
 king-s-game-crunchyroll-de-2022-06-01 c43af24858
 kino-film-1016069 2c945faec5
@@ -722,6 +726,7 @@ magical-girl-raising-project-crunchyroll-de-2023-02-23 621c33552e
 magical-girl-spec-ops-asuka-crunchyroll-de-2022-06-01 afc9624014
 manga-love-story-step-up-gesamtausgabe-ova 9e271b9c05
 maria-the-virgin-witch-crunchyroll-de-2021-11-17 dbfac99766
+mary-und-die-blume-der-hexen-prosieben-maxx-2026-12-31 4850556811
 may-i-ask-for-one-final-thing-crunchyroll-de-2025-10-03 855229213d
 meine-wiedergeburt-als-schleim-in-einer-anderen-welt-der-film-die-tra-2026-07-31 7f3b0804d6
 meisterdetektiv-ron-kamonohashi-crunchyroll-de-2024-02-14 cfdbefc963
@@ -1002,7 +1007,9 @@ steel-ball-run-2nd-3rd-stage 8a2511496e
 steel-ball-run-4th-6th-stage 08eac10f69
 steins-gate-0-2026-10-16 a490c9c3cf
 stimme-des-herzens-prosieben-fun-2026-12 e0e35e4fb6
+stimme-des-herzens-prosieben-maxx-2026-12-31 1f5c915891
 strike-witches-s2-vol1 49dace07c3
+strike-witches-s2-vol2 6b3944dcff
 summer-wars-ultimate-edition 6bb9effcd0
 suzume-crunchyroll-de-2023-11-17 c5940a2432
 sweet-reincarnation-crunchyroll-de-2023-07-24 35e0031347
@@ -1071,6 +1078,7 @@ tougen-anki-crunchyroll-de-2025-11-14 a867a2a0f4
 tougen-anki-part1 76c0cea334
 tougen-anki-part2 768e05903b
 traenen-der-erinnerung-prosieben-fun-2026-12 a298142dd9
+traenen-der-erinnerung-prosieben-maxx-2026-12-31 0c167a2f39
 trapped-in-a-dating-sim-s2 22f90afe82
 tribe-nine-crunchyroll-de-2023-03-07 277fec3716
 trigun-stampede-crunchyroll-de-2023-02-04 0ead64ecb6

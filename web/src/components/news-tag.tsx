@@ -2,7 +2,7 @@ import { type NewsEintrag } from '@shared/types.ts'
 import { todayIso, addDays } from '@shared/time.ts'
 import { useLang } from '../lib/i18n.tsx'
 import { datumKurz } from '../lib/news-text.ts'
-import { teileGleichmelder } from '../lib/news-gruppen.ts'
+import { gruppeVon, teileGleichmelder } from '../lib/news-gruppen.ts'
 import { type Verlaeufe } from '../lib/news-verlauf.ts'
 import { schluesselVon } from '../lib/use-news-aufklappen.ts'
 import { ARTEN, NewsEintragInhalt } from './news-eintrag.tsx'
@@ -42,9 +42,9 @@ export function NewsTag({ tag, alle, offen, gleichOffen, schalteGleich, umschalt
       */}
       <ul className="mt-1 grid grid-cols-1 gap-x-4 sm:grid-cols-2">
         {liste.map((e) => {
-          const sortiert = [...e.meldungen].sort((a, b) => ARTEN.indexOf(a.art) - ARTEN.indexOf(b.art))
+          const sortiert = [...e.meldungen].sort((a, b) => ARTEN.indexOf(gruppeVon(a)) - ARTEN.indexOf(gruppeVon(b)))
           /* Ein Chip je Art, mit Zähler erst ab zwei — „Disc 1" sagt nichts. */
-          const arten = ARTEN.map((a) => [a, sortiert.filter((m) => m.art === a).length] as const).filter(
+          const arten = ARTEN.map((a) => [a, sortiert.filter((m) => gruppeVon(m) === a).length] as const).filter(
             ([, n]) => n > 0,
           )
           return (

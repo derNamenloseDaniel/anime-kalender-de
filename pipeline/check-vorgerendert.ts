@@ -44,7 +44,7 @@ pruefe('Ohne Vorgerendertes: nichts', vorgerendertFuer(21, undefined) === undefi
 /* Verdrahtung: Die App reicht das Vorgerenderte nur für die Titel-Adresse ans Gerüst, das Gerüst zeigt Name und Beschreibung. */
 const app = readFileSync(new URL('../web/src/App.tsx', import.meta.url), 'utf8')
 const geruest = readFileSync(new URL('../web/src/components/StartGeruest.tsx', import.meta.url), 'utf8')
-pruefe('App: das Gerüst bekommt das Vorgerenderte für den geöffneten Titel', app.includes('StartGeruest({ kopf, titel: vorgerendertFuer(route.title) })'))
+pruefe('App: das Gerüst bekommt das Vorgerenderte für den geöffneten Titel', app.includes('const vorgerendert = useVorgerendert(route.title)') && app.includes('StartGeruest({ kopf, titel: vorgerendert })'))
 pruefe('Gerüst: Name als Überschrift und Beschreibung als Absatz', geruest.includes('{titel.name}</h1>') && geruest.includes('{titel.beschreibung}</p>'))
 
 if (fehler) process.exit(1)

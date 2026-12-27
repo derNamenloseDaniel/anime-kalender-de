@@ -63,7 +63,7 @@ import { gunzipSync } from 'node:zlib'
 import { resolve } from 'node:path'
 import { log, ROOT, warn } from './util.ts'
 import { keineFolge } from './adn-ausreisser.ts'
-import { ladeUngeklaerteFolgen } from './adn-ungeklaert.ts'
+import { ungeklaerteKennungen } from './adn-ungeklaert.ts'
 import {
   ergaenzeAusHistorie,
   ladeVdeHistorie,
@@ -190,8 +190,7 @@ export function ladeAdnArchiv(optionen: { pflegen?: boolean; schreibWurzel?: str
    * ausdrücklich verworfene Rückschluss-Regel stehen in `adn-vde-historie.ts`.
    */
   const historie = ladeVdeHistorie()
-  const sprung = ladeUngeklaerteFolgen(ROOT)
-  const ungeklaert = new Set([...sprung.entfaellt, ...sprung.offen])
+  const ungeklaert = ungeklaerteKennungen(ROOT)
   const heute = todayIso()
   let neu = 0
   let wieder = 0

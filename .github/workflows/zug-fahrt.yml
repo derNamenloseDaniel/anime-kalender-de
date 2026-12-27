@@ -91,6 +91,21 @@ jobs:
           permission-contents: write
 
       - uses: actions/checkout@v4
+        id: checkout
+        timeout-minutes: 2
+        continue-on-error: true
+        with:
+          token: ${{ steps.app.outputs.token }}
+      - name: Reste des ersten Checkouts räumen
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 1
+        run: |
+          echo "::warning::Der erste Checkout scheiterte oder hing, zweiter Versuch (tools/checkout-zweitversuch.mjs)"
+          if pkill -KILL '^git'; then echo 'Hängende git-Prozesse beendet'; fi
+          rm -rf .git
+      - uses: actions/checkout@v4
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 5
         with:
           token: ${{ steps.app.outputs.token }}
 
@@ -100,10 +115,13 @@ jobs:
           GIT_HTTP_LOW_SPEED_TIME: '300' # der ganze Verlauf braucht 2 bis 3 min, der Server rechnet dabei länger still
         run: |
           # Ein vorübergehender Netzfehler darf die Fahrt nicht kippen (Orchester-Bericht 14.12.2026, Issue 4420): dreimal, Pausen 10 s und 30 s.
+          # Je Versuch höchstens 240 s (27.12.2026, normal 105 bis 165 s): wartet der Server, bevor Daten kommen, greift GIT_HTTP_LOW_SPEED_* nicht. Ein
+          # hängender Versuch und ein guter passen in die Job-Frist. Ein abgebrochener Abruf kann shallow.lock hinterlassen, der nächste scheiterte daran.
           if [ "$(git rev-parse --is-shallow-repository)" = true ]; then
             geholt=0
             for versuch in 1 2 3; do
-              if git fetch --quiet --unshallow origin; then geholt=1; break; fi
+              if timeout -k 5 240 git fetch --quiet --unshallow origin; then geholt=1; break; fi
+              rm -f .git/shallow.lock
               if [ "$versuch" = 1 ]; then sleep 10; elif [ "$versuch" = 2 ]; then sleep 30; fi
             done
             if [ "$geholt" != 1 ]; then

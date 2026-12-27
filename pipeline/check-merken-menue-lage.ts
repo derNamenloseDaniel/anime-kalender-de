@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs'
 import { act, createElement as h } from 'react'
 import { createRoot } from 'react-dom/client'
 import { attrappeUhr, ignoriereCss, installiereMiniDom, klicke, MiniKnoten } from '../tools/mini-dom.ts'
-import { MERKEN_MENUE_HOEHE, merkenMenueLage } from '../web/src/components/detail/merken-optik.ts'
+import { MERKEN_MENUE_HOEHE, merkenKnopfBewegt, merkenMenueLage } from '../web/src/components/detail/merken-optik.ts'
 ignoriereCss()
 await import('../web/src/lib/i18n-spaet.ts')
 const { MerkenKnopf } = await import('../web/src/components/detail/merken.tsx')
@@ -26,6 +26,10 @@ assert.ok('bottom' in merkenMenueLage({ top: genau - 43, bottom: genau + 1 }, HO
 /* Weder oben noch unten Platz: am unteren Rand, im Bild. */
 assert.deepEqual(merkenMenueLage({ top: 40, bottom: 84 }, 120), { bottom: 4 })
 
+/* Bruchteile eines Pixels sind keine Bewegung, mehr als eines schon, in beiden Richtungen und Achsen. */
+assert.equal(merkenKnopfBewegt({ top: 400, left: 175 }, { top: 401, left: 174 }), false)
+for (const jetzt of [{ top: 401.5, left: 175 }, { top: 398.5, left: 175 }, { top: 400, left: 176.5 }, { top: 400, left: 173.5 }]) assert.equal(merkenKnopfBewegt({ top: 400, left: 175 }, jetzt), true)
+
 /* Der echte Knopf: Lage aus Knopf und Fensterhöhe landet am Menü. */
 let knopfLage = { top: 100, bottom: 144, right: 300 }
 Object.assign(MiniKnoten.prototype, { getBoundingClientRect: function (this: MiniKnoten) { return this.tagName === 'BUTTON' ? knopfLage : { width: 390 } } })
@@ -40,7 +44,7 @@ const knopf = dom.wurzel.finde((k) => k.tagName === 'BUTTON')[0]!
 async function menueNachKlick(lage: typeof knopfLage) {
   knopfLage = lage
   await act(async () => klicke(dom.wurzel, knopf))
-  const menue = (document.body as unknown as MiniKnoten).finde((k) => /\bw-max\b/.test(k.getAttribute('class') ?? ''))[0]!
+  const menue = (document.body as unknown as MiniKnoten).finde((k) => /\bleft-2\b/.test(k.getAttribute('class') ?? ''))[0]!
   const stil = { top: menue.style.top, bottom: menue.style.bottom, right: menue.style.right }
   await act(async () => klicke(dom.wurzel, knopf))
   return stil

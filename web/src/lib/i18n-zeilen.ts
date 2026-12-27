@@ -32,7 +32,6 @@ export const TEXTE_ZEILEN = {
   'detail.folgeAb': 'Fg. {n} ab {d}',
   'detail.folgeAbVorlesen': 'Folge {n} ab {d}',
   'detail.folgeAbEtwaVorlesen': 'Folge {n} ab etwa {d}',
-  'detail.merkenAnbieter': 'In den Kalender: {anbieter}',
   'detail.joynAblauf': 'Folge {bereich} nur noch bis {bis}',
   'detail.joynAblaufMehrere': 'Folgen {bereich} nur noch bis {bis}',
   'detail.joynAblaufTitel': 'Joyn nimmt eine Folge heraus, sobald die Folge 20 Nummern später gesendet ist, spätestens am 29. Tag nach der Ausstrahlung um 23:59.',

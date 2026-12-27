@@ -9,6 +9,8 @@ export const TEXTE_KALENDER = {
   'detail.gruppeNeuverfilmung': 'Neuverfilmung',
   // Unterreihe mit eigener Staffelfolge (Baki Hanma zählt für sich, nicht als Staffel 5 von Baki).
   'detail.gruppeUnterreihe': 'Eigene Staffelfolge',
+  // Der Knopf steht im Panel und bei den Vorschlägen von „Entdecken“: Beide brauchen den Text, deshalb nicht in `i18n-zeilen.ts`.
+  'detail.merkenAnbieter': 'In den Kalender: {anbieter}',
   // Original noch nicht erschienen (Reihenliste, Datenbankkarte).
   'kopf.startseite': 'Anime-Kalender DE — zur aktuellen Woche',
   'kopf.neueVersion': 'Neue Version – hier klicken zum Neuladen',

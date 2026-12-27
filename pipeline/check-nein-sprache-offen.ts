@@ -57,13 +57,21 @@ console.log('\nAusnahmen:')
   pruefe('deutscher Weg bei einer anderen Plattform ändert nichts', ohneJa.sprache === 'offen')
 }
 
-console.log('\nVerdrahtung in Bauphase 9 (echter Auslöser: Trinity Seven, Aniverse, Handbeleg-Nein vom 14.09.2026):')
+console.log('\nVerdrahtung in Bauphase 9 (Auslöser: Trinity Seven, Aniverse, Handbeleg-Nein vom 14.09.2026; Belege als Fixture):')
 {
-  const echt = termin({ slug: 'auto-103631-primevideo', titleId: 103631 })
+  const nein = (anilistId: number, extra = {}) => ({ anilistId, platform: 'primevideo', url: `https://www.amazon.de/dp/B0000${anilistId}`, dub: false, checkedAt: '2026-09-14', ...extra })
+  const handbelege = [
+    nein(103631),
+    nein(900002),
+    nein(900002, { dub: undefined, kanalOhneBeleg: true, checkedAt: '2026-10-16' }),
+    nein(900003),
+    nein(900003, { dub: true, kanalMessung: 'ja', zweiteQuelle: 'Anime2You', checkedAt: '2026-10-16' }),
+  ]
+  const [verneint, stumm, belegt, fremd] = [103631, 900002, 900003, 900004].map((titleId) => termin({ slug: `auto-${titleId}-primevideo`, titleId }))
   const schreibWurzel = mkdtempSync(join(tmpdir(), 'nein-sprache-offen-'))
   try {
     pruefeSynchroJePlattform({
-      releases: [echt],
+      releases: [verneint!, stumm!, belegt!, fremd!],
       titles: new Map(),
       crBySeriesId: new Map(),
       tmdbMehrdeutig: new Set(),
@@ -77,15 +85,19 @@ console.log('\nVerdrahtung in Bauphase 9 (echter Auslöser: Trinity Seven, Anive
       adnVerweiseErgaenzt: 0,
       vorherTitles: [],
       schreibWurzel,
+      handbelege: handbelege as never,
     })
   } finally {
     rmSync(schreibWurzel, { recursive: true, force: true })
   }
-  pruefe('Phase 9 kennzeichnet den echten Termin', echt.sprache === 'offen', echt.sprache)
+  pruefe('Phase 9 kennzeichnet den verneinten Termin', verneint!.sprache === 'offen', verneint!.sprache)
+  pruefe('jüngere Kanal-Messung ohne zweite Quelle: bleibt „offen“', stumm!.sprache === 'offen', stumm!.sprache)
+  pruefe('jüngere Messung mit Deutsch und zweiter Quelle: nicht mehr „offen“', belegt!.sprache === undefined, belegt!.sprache)
+  pruefe('Nein eines anderen Titels kennzeichnet nichts', fremd!.sprache === undefined, fremd!.sprache)
 }
 
 if (verletzt) {
   console.error(`\n${verletzt} Fehler`)
   process.exit(1)
 }
-console.log('\nNein-Termine als „Synchro offen“: 14 Fälle, 0 Fehler')
+console.log('\nNein-Termine als „Synchro offen“: 17 Fälle, 0 Fehler')

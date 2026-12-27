@@ -8,7 +8,7 @@
  * Die Reihenfolge der Rubriken und die Einordnung eines Termins stehen in `mail-sorten.ts` —
  * dort ohne HTML, damit man die Regeln lesen kann.
  */
-import { titelAdresse } from '../../shared/teilen.ts'
+import { titelAdresse, titelZiel } from '../../shared/teilen.ts'
 import { SPRACHE_HINWEIS, SPRACHE_MARKE, gemeldetHinweis, gemeldetMarke } from '../../shared/ics.ts'
 import { ankuendigungsWort, tagIstAngekuendigt } from '../../shared/news-typen.ts'
 import { toIsoDate } from '../../shared/time.ts'
@@ -49,6 +49,13 @@ export function escapeHtml(value: string): string {
 export function calendarUrl(ctx: RowContext, ev: ReleaseEvent): string {
   return `${ctx.siteUrl.replace(/\/$/, '')}/${titelAdresse(ev.titleId, ev.titleId, ev.date)}`
 }
+
+/** Ob ein Titel sicher seine Seite `/t/<ak>/` hat (`digestFuer`); ohne Auskunft führt der Link auf das Panel. */
+export type HatSeite = (ak: number) => boolean
+
+/** Der Link auf einen Titel ohne Termin (Neuzugang, weiterer Anbieter, Neuigkeit). */
+export const titelLink = (siteUrl: string, ak: number, hatSeite: HatSeite = () => false): string =>
+  `${siteUrl.replace(/\/$/, '')}/${titelZiel(ak, hatSeite(ak))}`
 
 /** Der kleine Link am Ende einer Zeile: führt zur Titelseite im Kalender. */
 export function kalenderLink(url: string): string {
@@ -176,7 +183,7 @@ export function newsSatz(m: NewsMeldung): string {
  * (`pipeline/lib/news.ts`: `neu`, `folgen`, `angekuendigt`, `disc`, `kino`, `verspaetet`).
  * Der Link führt auf die Titelseite, wo die Belege stehen.
  */
-export function newsBlock(eintraege: NewsEintrag[], siteUrl: string): string {
+export function newsBlock(eintraege: NewsEintrag[], siteUrl: string, hatSeite?: HatSeite): string {
   const bloecke = eintraege.map((e) => {
     /*
       **Jede Meldung nennt ihre Quelle**. Angezeigt
@@ -189,7 +196,7 @@ export function newsBlock(eintraege: NewsEintrag[], siteUrl: string): string {
           : escapeHtml(newsSatz(m)),
       )
       .filter(Boolean)
-    const link = `${siteUrl.replace(/\/$/, '')}#/datenbank?t=${e.titelId}`
+    const link = titelLink(siteUrl, e.titelId, hatSeite)
     return `<p style="margin:10px 0 0;padding-top:8px;border-top:1px solid #232c40;">
         <a href="${link}" style="color:#fff;text-decoration:none;"><strong>${escapeHtml(e.titel)}</strong></a><br>
         <span style="color:#9aa5bd;font-size:13px;">${saetze.join(' · ')} —
@@ -211,14 +218,14 @@ export function wiederholungsText(events: ReleaseEvent[]): string {
 }
 
 /** Dieselben Neuigkeiten für die Textfassung. */
-export function newsText(eintraege: NewsEintrag[], siteUrl: string): string {
+export function newsText(eintraege: NewsEintrag[], siteUrl: string, hatSeite?: HatSeite): string {
   return eintraege
     .map((e) => {
       const saetze = e.meldungen
         .map((m) => (istLink(m.quelle) ? `${newsSatz(m)} (Quelle: ${hostVon(m.quelle)})` : newsSatz(m)))
         .filter(Boolean)
         .join(' · ')
-      return `* ${e.titel} — ${saetze}\n  ${siteUrl.replace(/\/$/, '')}#/datenbank?t=${e.titelId}`
+      return `* ${e.titel} — ${saetze}\n  ${titelLink(siteUrl, e.titelId, hatSeite)}`
     })
     .join('\n')
 }

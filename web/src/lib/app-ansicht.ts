@@ -53,7 +53,8 @@ export function useNachladeTitel(data: Dataset | undefined, voll: Dataset | unde
      was am Ende der großen Dateien hängt (N-640). `titles.json` folgt nach diesen Bildern und ersetzt die Liste (`starteDatenbankLaden`). */
   const heute = kopfLage?.heute
   const kopfListe = !!kopfLage && kopfListeMoeglich(route, kopfZuerst, { grouped: kopfLage.grouped, zeigeOhneSynchro })
-  if (nurKopf && kopfMerk !== dbStart) setKopfMerk(dbStart)
+  /* Auch neben dem vollen Datensatz: Hinter dem Panel eines Titels liegen beide bereit, und die Kachel-Datei kommt erst nach dem Schließen (`zeigeDatenbank`). */
+  if (dbStart && kopfMerk !== dbStart) setKopfMerk(dbStart)
   /* Die Datenbank startet aus der Kachel-Datei (`datenbank-laden.ts`); `titles.json`, Synonyme und Cartoons folgen, sobald die ersten Bilder da sind. Der Kalender führt nur die Titel mit Termin.
      Liegt ein Panel über der Liste (`kopfZuerst`), warten die großen Dateien zusätzlich auf dessen Kopfbild (N-442). */
   useEffect(() => {

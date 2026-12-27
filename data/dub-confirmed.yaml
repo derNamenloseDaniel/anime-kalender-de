@@ -36459,6 +36459,7 @@
   kanalMessung: ja
   checkedAt: '2026-10-16'
   note: "Tonspuren: Deutsch, 日本語 — Amazon-Seite B0HFKQ7R7T: alle 1 Folge geprüft, Abos: aniversede, crunchyrollde, zugang=abo_und_kauf, gti=amzn1.dv.gti.df415539-adfc-46dd-8caa-0fc24443b1ef — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+  zweiteQuelle: "Anime2You: aniverse-Neuzugänge Oktober 2026, 15. Oktober „Trinity Seven – Heavens Library & Crimson Lord“, Sprache: Deutsch, Japanisch (UT) (Abruf 27.12.2026) — https://www.anime2you.de/news/1056322/aniverse-oktober-2026-neuzugaenge/"
 - anilistId: -99560
   title: "Troy the Train of Car City"
   platform: primevideo
@@ -48164,3 +48165,47 @@
   dub: true
   checkedAt: '2026-12-26'
   note: "Tonspuren: Deutsch — Amazon-Seite amzn1.dv.gti.53f8a74c-8685-461c-9c96-33802f045466: alle 1 Folge geprüft, Abos: keine Angabe, zugang=kauf_oder_leihe, gti=amzn1.dv.gti.8eb96f47-9cf3-4446-83f0-114700b73f4a"
+
+# --- Aus dem Browser gemeldet, abgeholt am 2026-12-24 ---
+
+- anilistId: 186541
+  title: "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0HKFFGQ7F
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-27'
+  note: "Tonspuren: Deutsch, Deutsch [Audiobeschreibung], English, English [Audio Description], Español (Latinoamérica), Español (Latinoamérica) [descripción de audio], Français, Français [Audiodescription], Português (Brasil), Português (Brasil) [Descrição do áudio], 日本語 — Amazon-Seite B0HKFFGQ7F: alle 12 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.80fd4dc2-965d-45ca-b862-9dab077f6d0b — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+
+# --- Aus dem Browser gemeldet, abgeholt am 2026-12-27 ---
+
+- anilistId: 190327
+  title: "Steel Ball Run: Jojo’s Bizarre Adventure - Phase 1"
+  platform: netflix
+  url: https://www.netflix.com/title/82116553
+  dub: true
+  checkedAt: '2026-12-27'
+  note: "Folge 1 mit deutschem Ton — Tonspuren: de|Deutsch, ja|Japanisch [Original], uk|Ukrainisch, it|Italienisch, fr|Französisch, en|Englisch, hi|Hindi, ko|Koreanisch, pt-BR|Portugiesisch (Brasilien), ro|Rumänisch, es|Spanisch (Lateinamerika), es-ES|Spanisch (Spanien), ta|Tamil, te|Telugu, th|Thailändisch — Durchlauf: Folge 1: STEEL BALL RUN — Netflix: PHASE 1"
+
+- anilistId: 220622
+  title: "JoJo's Bizarre Adventure: Steel Ball Run – 4th–6th STAGE"
+  platform: netflix
+  available: false
+  checkedAt: '2026-12-27'
+  note: "Der Anbieter führt unter dieser Adresse nur 2 Staffel(n); diese ist nicht darunter"
+
+- anilistId: 210482
+  title: "Steel Ball Run: Jojo’s Bizarre Adventure - Phase 2-3"
+  platform: netflix
+  url: https://www.netflix.com/title/82116553
+  dub: true
+  checkedAt: '2026-12-27'
+  note: "Folgen 1–11 mit deutschem Ton — Tonspuren: de|Deutsch, ja|Japanisch [Original], uk|Ukrainisch, it|Italienisch, fr|Französisch, en|Englisch, hi|Hindi, ko|Koreanisch, pt-BR|Portugiesisch (Brasilien), ro|Rumänisch, es|Spanisch (Lateinamerika), es-ES|Spanisch (Spanien), ta|Tamil, te|Telugu, th|Thailändisch — Gemessen in der Randprobe — gemessen: Folge 2 und 12, dazwischen nicht geprüft — Folge 12: Ziel: Cañon City — Netflix: PHASE 2–3"
+
+- anilistId: 10018789
+  title: "My Daemon"
+  platform: netflix
+  url: https://www.netflix.com/title/81261227
+  dub: true
+  checkedAt: '2026-12-27'
+  note: "Folgen 1–13 mit deutschem Ton — Tonspuren: de|Deutsch, ja|Japanisch [Original], tr|Türkisch, it|Italienisch, fr|Französisch, en|Englisch, hi|Hindi, id|Indonesisch, pl|Polnisch, pt-BR|Portugiesisch (Brasilien), es|Spanisch (Lateinamerika), es-ES|Spanisch (Spanien), th|Thailändisch, cs|Tschechisch, hu|Ungarisch, vi|Vietnamesisch — Gemessen in der Randprobe — gemessen: Folge 1 und 13, dazwischen nicht geprüft — Folge 13: Um jeden Preis"

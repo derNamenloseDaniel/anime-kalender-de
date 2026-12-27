@@ -1,0 +1,11 @@
+[
+{"name":"Kontrolle (unmutiert)","aenderungen":[],"tests":["node tools/zug-ratschen-kulisse.test.mjs"]},
+{"name":"tools/zug-ratschen-kulisse.mjs:31 Kette nie rot","aenderungen":[{"datei":"tools/zug-ratschen-kulisse.mjs","suche":"process.exit(kette ? 1 : 0)","ersetze":"process.exit(0)","zeile":31}],"tests":["node tools/zug-ratschen-kulisse.test.mjs"]},
+{"name":"tools/zug-ratschen-kulisse.mjs:31 immer rot","aenderungen":[{"datei":"tools/zug-ratschen-kulisse.mjs","suche":"process.exit(kette ? 1 : 0)","ersetze":"process.exit(1)","zeile":31}],"tests":["node tools/zug-ratschen-kulisse.test.mjs"]},
+{"name":"tools/zug-ratschen-kulisse.mjs:31 Äste getauscht","aenderungen":[{"datei":"tools/zug-ratschen-kulisse.mjs","suche":"process.exit(kette ? 1 : 0)","ersetze":"process.exit(kette ? 0 : 1)","zeile":31}],"tests":["node tools/zug-ratschen-kulisse.test.mjs"]},
+{"name":"tools/zug-ratschen-kulisse.mjs:29 Kette nie erkannt","aenderungen":[{"datei":"tools/zug-ratschen-kulisse.mjs","suche":"process.env.CI === 'true'","ersetze":"false","zeile":29}],"tests":["node tools/zug-ratschen-kulisse.test.mjs"]},
+{"name":"tools/zug-ratschen-kulisse.mjs:29 jeder Wert von CI zählt","aenderungen":[{"datei":"tools/zug-ratschen-kulisse.mjs","suche":"process.env.CI === 'true'","ersetze":"process.env.CI !== undefined","zeile":29}],"tests":["node tools/zug-ratschen-kulisse.test.mjs"]},
+{"name":"tools/zug-ratschen-kulisse.mjs:29 === → !==","aenderungen":[{"datei":"tools/zug-ratschen-kulisse.mjs","suche":"process.env.CI === 'true'","ersetze":"process.env.CI !== 'true'","zeile":29}],"tests":["node tools/zug-ratschen-kulisse.test.mjs"]},
+{"name":"tools/zug-ratschen-kulisse.mjs:30 Marke der Warnung entfernt","aenderungen":[{"datei":"tools/zug-ratschen-kulisse.mjs","suche":"${kette ? '' : '⚠ WARNUNG '}","ersetze":"","zeile":30}],"tests":["node tools/zug-ratschen-kulisse.test.mjs"]},
+{"name":"tools/zug-ratschen-kulisse.mjs:28 sudo gilt immer als vorhanden","aenderungen":[{"datei":"tools/zug-ratschen-kulisse.mjs","suche":"if (sudoGeht()) return","ersetze":"return","zeile":28}],"tests":["node tools/zug-ratschen-kulisse.test.mjs"]}
+]

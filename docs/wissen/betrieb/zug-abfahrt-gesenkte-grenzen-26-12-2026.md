@@ -7,10 +7,14 @@
 **Regel** (`tools/zug-ratschen.mjs`, aufgerufen von `holeBotStand` in `tools/zug-abfahrt.mjs`): Abfahrt nur, wenn
 1. der Commit die Form des Bestandsbaus hat (Verfasser und Einreicher samt Adresse, Betreff, ein Elternteil) und sonst nur Bot-Pfade ändert,
 2. jede Zahl gleich bleibt oder sinkt,
-3. der zusammengeführte Stand die neue Grenze einhält. Je geänderter Datei läuft genau ihr Wächter, mit dem Code von main in einem Wegwerf-Ordner (`git archive`, `npm ci --ignore-scripts`) und ohne Token.
+3. der zusammengeführte Stand die neue Grenze einhält. Je geänderter Datei läuft genau ihr Wächter, mit dem Code von main und in der Kapsel (unten).
 
 Sonst keine Abfahrt, das Fahrt-Log nennt Datei und Zahlen. Auch dann nicht, wenn der Zug den Wächter, einen seiner Importe oder `package-lock.json` ändert: Nach der Abfahrt gälte eine andere Messung. Am ehesten trifft das `kalender-plausibilitaet` (rund 150 Importe).
 
+**Kapsel (27.12.2026).** Anfangs liefen `npm ci` und die Wächter im Benutzer des Jobs, nur ohne Token in der eigenen Umgebung. Ein Paket aus `node_modules` konnte trotzdem das App-Token lesen (`.git/config`, dort legt es `actions/checkout` ab), das Workflow-Token (`/proc/<eltern>/environ`), und in den Klon schreiben. Jetzt läuft beides in der Kapsel des Nacht-Mergers ([Bedrohungsmodell](nacht-merger-pr-code-nur-in-der-kapsel-23-12-2026.md)). Der Stand liegt dafür in einem eigenen Repo ohne die Konfiguration des Klons; Daten und Doku nur, wenn ein Wächter sie liest (`daten` in `RATSCHEN`). Test: `tools/zug-ratschen-trennung.test.mjs`. Ein Paket kann weiterhin das Ergebnis seines Wächters fälschen, dann führe der Zug über eine gerissene Grenze.
+
+**Steht die Kapsel nicht:** keine Abfahrt, im Log „keine Trennung vom Merger (…)“, kein Halt. Die nächste Fahrt holt die gesenkte Grenze mit main in den Schnappschuss, ihre Kette prüft sie, nachgerechnet wird nichts.
+
 **Neue Grenzdatei im Bestandsbau:** Zeile in `RATSCHEN` und Fall in `tools/zug-ratschen-alle.test.mjs`; ohne die Zeile ist `tools/zug-ratschen.test.mjs` rot.
 
-**Dauer:** am echten Fall 25 s für die Abfahrt samt Nachrechnen, je Wächter 9 bis 50 s; ohne geänderte Grenzdatei ein `git diff` mehr.
+**Dauer:** am echten Fall 25 s für die Abfahrt samt Nachrechnen, je Wächter 9 bis 50 s, die Kapsel kostet rund 4 s mehr; ohne geänderte Grenzdatei ein `git diff` mehr.

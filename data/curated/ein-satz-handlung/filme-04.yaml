@@ -1,6 +1,6 @@
 # Ein Satz Handlung, westliche Filme Block 4 (Kennung wie in animationsfilme.json), eigene Worte, Quellenfamilien statt Texte
 - id: -100354857
-  satz: "Ein verbitterter Ex-Lehrer will die Zeit auslöschen, und Mordecai und Rigby reisen mit ihren Kollegen in die Schulzeit zurück, um ihn zu stoppen."
+  satz: "Ein rachsüchtiger Ex-Lehrer will die Zeit auslöschen, und Mordecai und Rigby reisen mit ihren Kollegen in die Schulzeit zurück, um ihn zu stoppen."
   quellen: [Wikipedia]
   geprueftAm: 2026-12-27
 - id: -100005393
@@ -12,7 +12,7 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -101155089
-  satz: "Barry Allen wird durch die Zeit gerissen, während Antimateriewellen Welten vernichten und Helden vieler Erden sich zusammentun."
+  satz: "Antimateriewellen löschen ganze Erden aus, und Helden vieler Welten sammeln sich, um die Vernichtung mit Schutztürmen aufzuhalten."
   quellen: [Wikipedia]
   geprueftAm: 2026-12-27
 - id: -100285733
@@ -64,7 +64,7 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100022504
-  satz: "Die gemalten Figuren Schäferin und Schornsteinfeger erwachen verliebt und fliehen mit Hilfe eines bunten Vogels vor einem tyrannischen König."
+  satz: "Die gemalten Figuren Schäferin und Schornsteinfeger erwachen, verlieben sich und fliehen mit Hilfe eines bunten Vogels vor einem tyrannischen König."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100874299
@@ -116,7 +116,7 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100843906
-  satz: "Scooby-Doo und seine Freunde landen in Nowhere, Kansas, wo Riesenzikaden angreifen, und tun sich mit Muriel und Eustace Bagge zusammen."
+  satz: "Scooby-Doo und seine Freunde verschlägt es nach Nowhere, Kansas, wo sie Courage und die Bagges treffen und eine riesige Zikadenkönigin angreift."
   quellen: [Wikipedia]
   geprueftAm: 2026-12-27
 - id: -100017711
@@ -180,7 +180,7 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100489412
-  satz: "Bill leidet an einer unheilbaren Krankheit, sein Gedächtnis zerfällt, und er nimmt die kleinen Dinge des Lebens immer genauer wahr."
+  satz: "Bill lebt mit einer unbekannten, tödlichen Krankheit, und nach und nach lassen ihn Gedächtnis und Sprache im Stich."
   quellen: [Wikipedia]
   geprueftAm: 2026-12-27
 - id: -100023685
@@ -304,7 +304,7 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -101209290
-  satz: "Die übrigen Erden treiben in einer gefährlichen Zwischendimension, und Batman und die anderen suchen nach dem Ursprung der Krise."
+  satz: "Die überlebenden Erden hängen in einem Raum zwischen den Universen fest, während Batman und andere John Constantines Herkunft nachgehen."
   quellen: [Wikipedia]
   geprueftAm: 2026-12-27
 - id: -101239251
@@ -380,11 +380,11 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100664996
-  satz: "Im Sommer 1969 verfolgt ein begeistertes Kind aus Houston, das neben der NASA lebt, die erste Mondlandung vor dem Fernseher."
+  satz: "Im Sommer 1969 verfolgt ein begeistertes Kind aus Houston, das nahe der NASA lebt, die erste Mondlandung vor dem Fernseher."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -101465063
-  satz: "An ihrem letzten gemeinsamen Abend geraten Jo und Raissa durch ein Portal auf eine Zauberinsel, die ihre Erinnerungen an die Freundschaft bedroht."
+  satz: "In ihrer letzten gemeinsamen Nacht geraten Jo und Raissa durch ein Portal auf eine Zauberinsel, die ihre Erinnerungen an die Freundschaft bedroht."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100520946
@@ -496,7 +496,7 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -101003581
-  satz: "Die Justice League soll Warworld befreien, einen künstlichen Planeten, auf dem Gefangene als Gladiatoren kämpfen müssen."
+  satz: "Die Justice League muss sich zusammentun, um Warworld zu befreien, eine Welt, auf der Gladiatorenkämpfe herrschen."
   quellen: [Wikipedia]
   geprueftAm: 2026-12-27
 - id: -100013479
@@ -516,7 +516,7 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -101209288
-  satz: "Während Antimateriewellen und Schattendämonen weiter angreifen, bringt der Psycho-Pirate die Helden gegeneinander auf."
+  satz: "Während Schattendämonen die Türme der Helden angreifen, bringt der Psycho-Pirate die Verteidiger gegeneinander auf."
   quellen: [Wikipedia]
   geprueftAm: 2026-12-27
 - id: -100013355
@@ -556,7 +556,7 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100804370
-  satz: "Arco aus einer fernen Zukunft stürzt beim ersten verbotenen Flug ins Jahr 2075, und die zehnjährige Iris will ihn heimbringen."
+  satz: "Arco aus einer fernen Zukunft stürzt beim ersten heimlichen Flug ins Jahr 2075, und die zehnjährige Iris will ihn heimbringen."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100009389
@@ -660,7 +660,7 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100021448
-  satz: "Ein Schneesturm hält Mickys Weihnachtsgäste aus vielen Disney-Filmen fest, bis alte Weihnachtsvideos die Stimmung retten."
+  satz: "Ein Schneesturm überrascht Mickys Weihnachtsgäste aus vielen Disney-Filmen, bis alte Weihnachtsvideos die Stimmung retten."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100361380
@@ -732,7 +732,7 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100016225
-  satz: "Gierig nach Unsterblichkeit überfällt der Minenarbeiter Tyler eine Kolonie, doch die Überlebende Julie nimmt die Verfolgung auf."
+  satz: "Gierig nach Unsterblichkeit verschleppt und tötet der Minenarbeiter Tyler die Bewohner einer Zone, doch die Überlebende Julie nimmt die Verfolgung auf."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100042979
@@ -756,7 +756,7 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100523536
-  satz: "Der schüchterne Alex bekommt von seinem Onkel eine Ninja-Puppe mit Karomuster, die quicklebendig ist und ihm hilft, sich zu wehren."
+  satz: "Onkels Geschenk, eine Ninja-Puppe mit Karomuster, ist quicklebendig und macht dem schüchternen Alex Mut, Probleme anzugehen."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100472983

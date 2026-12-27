@@ -46,7 +46,7 @@ const EINSTIEGE = Array.from({ length: 48 }, (_, i) => ({ id: 900100 + i, n: `T 
 const MOSAIK = EINSTIEGE.filter((_, i) => i % 2 === 0).map((k) => k.id)
 const META = { generatedAt: '2026-12-26T03:00:00Z', genres: ['Action'], keywords: [], titleCount: 7, releaseCount: 1, eventCount: 1, attribution: [], platforms: [] }
 /** Zwei Meldungen im Fenster von 14 Tagen, eine davor; die erste mit Cover von TMDB, die zweite mit gekürzter AniList-Adresse. */
-const MELDUNGEN = [['2026-12-26', 900011, 'https://image.tmdb.org/t/p/w500/m1.jpg'], ['2026-12-20', 900012, 'medium/m2.jpg'], ['2026-11-02', 900013, 'https://image.tmdb.org/t/p/w500/m3.jpg']].map(([am, titelId, cover]) => ({ am, titelId, cover, titel: `Titel ${titelId}`, slug: String(titelId), meldungen: [{ art: 'neu', platform: 'netflix' }] }))
+const MELDUNGEN = [['2026-12-26', 900011, 'https://image.tmdb.org/t/p/w500/m1.jpg'], ['2026-12-20', 900012, 'medium/m2.jpg'], ['2026-11-02', 900013, 'https://image.tmdb.org/t/p/w500/m3.jpg']].map(([am, titelId, cover]) => ({ am, titelId, cover, titel: `Titel ${titelId}`, slug: String(titelId), meldungen: [{ art: 'neu', platform: 'netflix', belege: [{ url: titelId === 900013 ? 'https://x.test/einzeln' : 'https://x.test/sammel', name: 'x.test' }] }] }))
 const spielt = (titleId: number, firstEpisodeDate: string) => ({ slug: `k${titleId}`, titleId, name: 'x', platform: 'kino', releaseType: 'movie', sources: [], schedule: { firstEpisodeDate } })
 const DATEIEN: Record<string, unknown> = {
   'meta.json': META,
@@ -306,6 +306,12 @@ console.log('\n„News“')
   await zeichne({ ...voll(), teil: true as const }, async () => {
     await bis(() => steht(900011))
     pruefe('trägt die Kopfdatei keine Meldungen (alter Stand), kommen sie aus news.json', steht(900011) && steht(900012), dom.wurzel.textContent.slice(0, 120))
+    await bilderFertig()
+    await bilderFertig()
+    const liste = dom.wurzel.finde((k) => k.tagName === 'IMG').slice(-2).map((k) => `${k.getAttribute('src')} ${k.getAttribute('sizes')}`)
+    pruefe('… mit ergänzter Cover-Adresse in der Größe der Zeile', liste.join() === 'https://image.tmdb.org/t/p/w92/m1.jpg 40px,https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/m2.jpg 40px', liste)
+    const { istSammelartikel } = await import('../web/src/lib/sammel-belege.ts')
+    pruefe('… und die Sammelartikel sind gemerkt', istSammelartikel('https://x.test/sammel') && !istSammelartikel('https://x.test/einzeln'))
   })
 }
 

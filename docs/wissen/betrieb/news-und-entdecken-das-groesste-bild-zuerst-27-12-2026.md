@@ -2,7 +2,7 @@
 
 Befund: Nach den Kopfdateien ([Reiter starten aus kleinen Kopfdateien](reiter-starten-aus-kopfdateien-26-12-2026.md)) lagen live News bei 3,6 s und Entdecken bei 2,9 s (Lighthouse mobil, Median aus fünf Läufen). Das Ziel sind 2,5 s.
 
-**Womit der LCP rechnet.** Der Graph der Simulation (`LanternLargestContentfulPaint`, Artefakte aus `lighthouse -G`) zeigt es Knoten für Knoten:
+**Womit der LCP rechnet.** Der Graph der Simulation (in Lighthouse „Lantern“, lesbar aus den Artefakten eines Laufs mit `-G`) zeigt es Knoten für Knoten:
 
 - Er zählt alles mit, was im echten Verlauf vor dem größten Bild angefragt war. News fragte mit dem vordersten Kinocover vierzehn weitere und rund fünfzig Listenbilder an: bis 1 s zusätzlich, je nach Lauf.
 - Dateien einer Adresse laufen nacheinander durch eine Leitung, in Runden von 150 ms zu höchstens 30 KB. Darum springt der Wert in Stufen: Einige KB weniger bringen nichts oder gleich 150 ms.
@@ -14,6 +14,8 @@ Befund: Nach den Kopfdateien ([Reiter starten aus kleinen Kopfdateien](reiter-st
 - **Texte:** Beide laden nur ihre eigene Tafel (`i18n-spaet-news.ts`, `i18n-spaet-entdecken.ts`; je 2 statt 18 KB). `check-start-texte.ts` geht die Dateien des Pakets durch und ist rot, wenn ein Text fehlt.
 - **Meldungen:** `news-kopf.json` trägt die Meldungen der letzten 14 Tage samt ihren Vorgängern (`newsFenster`), die Filme ohne Belege. `news.json` folgt mit dem vollen Datensatz oder auf „Ältere News“. Fällt sie aus, bleibt die Liste stehen.
 - **Entdecken:** Duell, Vorschläge und Leinwand laden mit dem Pool (`schritte-lazy.ts`), nicht mit der Einleitung.
+
+Wirkung (alter und neuer Bau im Wechsel, ausgeliefert wie live, Median aus fünf Läufen): News 3,52 → 2,78 s, Entdecken 2,78 → 2,62 s. Saison (2,32 s), Verpasst (2,17 s), Abo (2,32 s) und Kalender (0,98 s) blieben gleich.
 
 **Geprüft und verworfen** (je gemessen):
 

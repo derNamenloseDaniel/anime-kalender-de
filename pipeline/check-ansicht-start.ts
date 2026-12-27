@@ -15,7 +15,7 @@ import vm from 'node:vm'
 import type { EmpfehlungsDatei } from '../shared/empfehlung-pool.ts'
 import { einstiegeOhneEcchi } from '../shared/entdecken-mosaik.ts'
 import { kinoFilmeAus } from '../shared/kino-filme.ts'
-import { newsFenster } from '../shared/news-fenster.ts'
+import { NEWS_TAGE, newsAussage, newsFenster } from '../shared/news-fenster.ts'
 import { baueSaisonKopf } from '../shared/saison-kopf.ts'
 import { baueEntdeckenKopf, baueNewsKopf } from '../shared/start-koepfe.ts'
 import type { NewsEintrag, Release, Title } from '../shared/types.ts'
@@ -74,23 +74,24 @@ console.log('\nSchnitt: News')
   pruefe('Meldungen zu ausgeblendeten Titeln (Ecchi) fehlen, alle anderen stehen da', gleich(sichtbar, [900007, 900098]) && gleich(sichtbar, ohneAusgeblendete(NEWS, voll.titleById).map((n) => n.titelId)), sichtbar)
   pruefe('mit: Kinotitel und gemeldete Ecchi-Titel, ohne: alles Übrige', gleich(newsKopf.titles.map((t) => t.id), [900002, 900005, 900001, 900003, 900004]), newsKopf.titles.map((t) => t.id))
   pruefe('nur Kino-Releases', newsKopf.releases.length === 5 && newsKopf.releases.every((r) => r.platform === 'kino'))
-  const reich = titel(900001, { titleEn: 'En', titleRomaji: 'Ro', studios: ['S'], watchLinks: [{ url: 'https://x' }], bannerImage: 'b.jpg' })
+  const reich = titel(900001, { slug: 'film-1', titleEn: 'En', titleRomaji: 'Ro', studios: ['S'], watchLinks: [{ url: 'https://x' }], bannerImage: 'b.jpg' })
   const klein1 = baueNewsKopf([reich], [release(900001, 'kino', HEUTE, { sources: ['https://x'], quellen: [{ url: 'https://x' }], cinemaUntil: MORGEN, sprache: 'de', year: 2026 })], [], STAND)
-  pruefe('ein Kinotitel trägt nur Cover, Namen und Genres', gleich(klein1.titles, [{ id: 900001, slug: '900001', genres: ['Action'], keywords: [], streams: [], dubConfidence: 'low', coverImage: tmdb('900001'), titleDe: 'Titel 900001', titleEn: 'En', titleRomaji: 'Ro' }]), klein1.titles)
+  pruefe('ein Kinotitel trägt nur Cover, Namen und Genres', gleich(klein1.titles, [{ id: 900001, slug: 'film-1', genres: ['Action'], keywords: [], streams: [], dubConfidence: 'low', coverImage: tmdb('900001'), titleDe: 'Titel 900001', titleEn: 'En', titleRomaji: 'Ro' }]), klein1.titles)
   pruefe('… sein Release Start, letzten Spieltag und Sprache, ohne Belege', gleich(klein1.releases, [{ slug: `r-900001-${HEUTE}`, titleId: 900001, name: 'R 900001', year: 2026, platform: 'kino', releaseType: 'movie', sources: [], schedule: { firstEpisodeDate: HEUTE }, cinemaUntil: MORGEN, sprache: 'de' }]), klein1.releases)
 }
 
 console.log('\nSchnitt: Meldungen (`shared/news-fenster.ts`)')
 {
   const verschoben = (datum: string, neu?: string) => ({ art: 'angekuendigt', release: 'r', datum, ...(neu ? { ersetzt: { datum: neu } } : {}) })
-  /* 900011: heute gemeldet, löst eine alte Meldung ab, die ihrerseits eine noch ältere ablöste. 900012: alt, ohne Bezug. 900013: dieselbe Aussage bei einem anderen Titel. 900014: am ersten Tag des Fensters, 900015 am Tag davor; ohne Release löst nichts etwas ab, die alte Meldung zu 900014 zählt nicht. */
+  /* 900011: heute gemeldet, löst eine alte Meldung ab, die ihrerseits eine noch ältere ablöste. 900012: alt, ohne Bezug. 900013: dieselbe Aussage bei einem anderen Titel. 900014: am ersten Tag des Fensters, 900015 am Tag davor; ohne Release löst nichts etwas ab, die alte Meldung zu 900014 zählt nicht. Eine andere Art zum selben Titel und Release (Disc) auch nicht. */
   const alle = [
-    meldung(900011, HEUTE, verschoben('2027-03-01')), meldung(900014, '2026-12-12', { art: 'neu', platform: 'netflix' }), meldung(900015, '2026-12-11', { art: 'neu', platform: 'netflix' }),
+    meldung(900011, HEUTE, verschoben('2027-03-01')), meldung(900014, '2026-12-12', { art: 'neu', platform: 'netflix' }, { art: 'angekuendigt', release: 's', datum: '2027-04-01' }), meldung(900015, '2026-12-11', { art: 'neu', platform: 'netflix' }),
     meldung(900011, '2026-11-20', verschoben('2027-02-01', '2027-03-01')), meldung(900012, '2026-11-10', verschoben('2027-01-01')), meldung(900011, '2026-10-01', verschoben('2027-01-01', '2027-02-01')),
     meldung(900013, '2026-10-01', { art: 'disc', release: 'r' }), meldung(900016, '2026-09-01', { art: 'neu', platform: 'joyn' }), meldung(900014, '2026-09-01', { art: 'neu', platform: 'joyn' }),
+    meldung(900014, '2026-08-01', { art: 'angekuendigt', release: 's', datum: '2027-03-15', ersetzt: { datum: '2027-04-01' } }), meldung(900011, '2026-08-01', { art: 'disc', release: 'r' }),
   ]
   const auswahl = newsFenster(alle, HEUTE)
-  pruefe('14 Tage, der erste Tag eingeschlossen, dazu die Vorgänger einer gezeigten Meldung', gleich(auswahl.map((e) => `${e.titelId} ${e.am}`), [`900011 ${HEUTE}`, '900014 2026-12-12', '900011 2026-11-20', '900011 2026-10-01']), auswahl.map((e) => `${e.titelId} ${e.am}`))
+  pruefe('14 Tage, der erste Tag eingeschlossen, dazu die Vorgänger einer gezeigten Meldung', gleich(auswahl.map((e) => `${e.titelId} ${e.am}`), [`900011 ${HEUTE}`, '900014 2026-12-12', '900011 2026-11-20', '900011 2026-10-01', '900014 2026-08-01']), auswahl.map((e) => `${e.titelId} ${e.am}`))
   for (const tag of [HEUTE, '2027-01-02']) {
     const ab = tag === HEUTE ? '2026-12-12' : '2026-12-19'
     const seite = (liste: NewsEintrag[]) => {
@@ -98,8 +99,9 @@ console.log('\nSchnitt: Meldungen (`shared/news-fenster.ts`)')
       const sichtbar = ohneEingeordnete(liste.filter((e) => e.am >= ab), v.eingeordnet)
       return sichtbar.map((e) => ({ e, verlauf: e.meldungen.map((m) => v.vorgaenger.get(m)) }))
     }
-    pruefe(`am ${tag} zeigt die Seite aus dem Ausschnitt dieselben Meldungen mit demselben Verlauf wie aus allen`, gleich(seite(auswahl), seite(alle)) && seite(alle)[0]?.verlauf[0]?.length === 2, seite(auswahl))
+    pruefe(`am ${tag} zeigt die Seite aus dem Ausschnitt dieselben Meldungen mit demselben Verlauf wie aus allen`, gleich(seite(auswahl), seite(alle)) && gleich(seite(alle)[0]?.verlauf[0]?.map((v) => [v.m.datum, v.am, v.ueberholtAm]), [['2027-02-01', '2026-11-20', HEUTE], ['2027-01-01', '2026-10-01', '2026-11-20']]), seite(auswahl))
   }
+  pruefe('dieselbe Aussage: Teil (sonst Titel), Release und Art', NEWS_TAGE === 14 && newsAussage({ titelId: 7 }, { art: 'disc', release: 'r' } as never) === '7|r|disc' && newsAussage({ titelId: 7 }, { art: 'neu', teilId: 8 } as never) === '8||neu')
   const kopf = baueNewsKopf([titel(900012, { genres: ['Ecchi'] }), titel(900014, { genres: ['Ecchi'] })], [], alle, STAND)
   pruefe('die Kopfdatei trägt den Ausschnitt bis zum Stand der Daten und nur dessen Ecchi-Titel', gleich(kopf.news, auswahl) && kopf.titles.map((t) => t.id).join() === '900014', [kopf.news?.length, kopf.titles.map((t) => t.id)])
 }

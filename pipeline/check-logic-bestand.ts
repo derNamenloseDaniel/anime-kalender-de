@@ -9,7 +9,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import yaml from 'js-yaml'
 import { loadCurated } from './lib/curated.ts'
-import { belegeUeberFolgenzahl } from './lib/dub-confirmed.ts'
+import { zuordnungsfaelle, type BelegBereich, type TitelInReihe } from './lib/bereich-begrenzen.ts'
 import { malDublettenFunde } from './lib/mal-dubletten.ts'
 import { meldeTitel } from './lib/quarantaene.ts'
 import type { Title } from '../shared/types.ts'
@@ -209,13 +209,9 @@ console.log('\nHandbelege gegen den Bestand')
     laut Streaming Availability API zu keinem Titel gehören — gekappt, nicht
     umgebucht.
   */
-  const folgenJeTitel = new Map(
-    (JSON.parse(readFileSync('public/data/titles.json', 'utf8')) as { id: number; episodes?: number }[]).map(
-      (t) => [t.id, t.episodes ?? 0],
-    ),
-  )
   /* Jeder Treffer nennt Titel, Plattform, Adresse und bis-Folge/Folgenzahl, damit eine Überschreitung ohne Suche zuzuordnen ist (20.10.2026). */
-  const drueber = belegeUeberFolgenzahl(liste as Parameters<typeof belegeUeberFolgenzahl>[0], folgenJeTitel)
+  /* Zählt der Anbieter nur eine Zusatzfolge mit, endet der Bereich im Bau an der Folgenzahl (27.12.2026, Miraculous): kein Fall, er belegt keinen der acht Plätze. */
+  const drueber = zuordnungsfaelle(liste as BelegBereich[], JSON.parse(readFileSync('public/data/titles.json', 'utf8')) as TitelInReihe[])
   /*
     15.09.2026: Die Netflix-Belege von FGO Babylonia (1–22 bei 21 Folgen) und
     Shiboyugi (1–12 bei 11) über die Folgentitel zugeordnet — Netflix-Folge 1

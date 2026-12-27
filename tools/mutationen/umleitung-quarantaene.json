@@ -1,0 +1,7 @@
+[
+{"name":"Zurückgestellter Titel führt wieder zu seinem fehlenden Panel","aenderungen":[{"datei":"pipeline/lib/seiten-umleitungen.ts","suche":"zurueckgestellt.has(ak) ? '' : `?t=${ak}`","ersetze":"`?t=${ak}`"}],"tests":["npx tsx pipeline/check-seiten-umleitungen.ts"]},
+{"name":"Jeder Titel ohne Seite führt nur zur Datenbank","aenderungen":[{"datei":"pipeline/lib/seiten-umleitungen.ts","suche":"zurueckgestellt.has(ak) ? '' : `?t=${ak}`","ersetze":"''"}],"tests":["npx tsx pipeline/check-seiten-umleitungen.ts"]},
+{"name":"Zurückgestellter Titel mit Seite führt zur Datenbank","aenderungen":[{"datei":"pipeline/lib/seiten-umleitungen.ts","suche":"const zurSeite = seiten.has(adresse)","ersetze":"const zurSeite = seiten.has(adresse) && !zurueckgestellt.has(ak)"}],"tests":["npx tsx pipeline/check-seiten-umleitungen.ts"]},
+{"name":"Seitenbau reicht die Quarantäne nicht durch","aenderungen":[{"datei":"pipeline/build-share-pages.ts","suche":", new Set([...zurueckgestellt().ids].map(akVon)))","ersetze":")"}],"tests":["npx tsx pipeline/check-seiten-umleitungen-lauf.ts"]},
+{"name":"Seitenbau vergleicht AniList-Kennung statt unserer","aenderungen":[{"datei":"pipeline/build-share-pages.ts","suche":"new Set([...zurueckgestellt().ids].map(akVon))","ersetze":"zurueckgestellt().ids"}],"tests":["npx tsx pipeline/check-seiten-umleitungen-lauf.ts"]}
+]

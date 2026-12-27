@@ -26,6 +26,7 @@ import { todayIso } from '../shared/time.ts'
 import { ROOT, log, readJson } from './lib/util.ts'
 import { hauptRelease } from './lib/haupt-release.ts'
 import { alteAdressen, schreibeUmleitungen } from './lib/seiten-umleitungen.ts'
+import { zurueckgestellt } from './lib/quarantaene.ts'
 import type { CartoonEintrag } from './lib/cartoons.ts'
 import { ladeStaffelGrenzen, staffelListen } from './lib/pokemon-staffeln.ts'
 import { ARTIKEL_STIL as STIL, SITE, esc, titelName, titelInhalt, titelKopf } from './lib/titel-seite.ts'
@@ -186,7 +187,7 @@ function leiteAlteAdressenUm(akVon: AkVon, kennungsZeilen: KennungsZeile[], rahm
     cartoons: readJson<Record<string, CartoonEintrag>>('data/cartoons.json', {}),
     fruehere: readJson<[number, string][]>('data/cartoon-alte-adressen.json', []),
     akVon,
-  }), seiten)
+  }), seiten, new Set([...zurueckgestellt().ids].map(akVon)))
   log(`Weiterleitungen: ${zahl.seite} zur Titelseite, ${zahl.panel} zum Panel`)
 }
 

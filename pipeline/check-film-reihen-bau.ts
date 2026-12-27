@@ -67,7 +67,7 @@ try {
   pruefe('der Daten-Detektiv kennt die Filme', ladeBestand('2026-12-27').filme?.length, 5)
 
   /* Der echte Vergeber liest franchises.json aus seinem Arbeitsordner. */
-  execFileSync(process.execPath, [join(import.meta.dirname, '..', 'tools', 'kennungen-erzeugen.mjs')], { cwd: wurzel, timeout: 60_000, stdio: 'ignore', windowsHide: true })
+  execFileSync(process.execPath, [join(import.meta.dirname, '..', 'tools', 'kennungen-erzeugen.mjs')], { cwd: wurzel, timeout: 60_000, stdio: 'ignore', windowsHide: true, env: { ...process.env, NODE_OPTIONS: '' } })
   pruefe('eigene Kennungen: für den Anime, keine für negative Reihenschlüssel', lies<{ titel: [number, number, number][] }>('data/kennungen.json').titel.map((z) => z[1]), [900501, 900502])
 
   /* Die Titelseite liest die ausgelieferten Dateien unter dist/data. */

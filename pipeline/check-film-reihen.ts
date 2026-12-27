@@ -134,7 +134,7 @@ function pruefePanel(): void {
   const knapp = [film(900031, undefined, 2026), film(900033, '2026-05-01'), film(900032, '2026-05-01')].map((f) => alsTitel({ ...f, titleDe: `Film ${f.id}`, ...(f.jpStart ? {} : { jpStatus: 'NOT_YET_RELEASED' }) }))
   const knappTeile = knapp.map((t) => glied(t, { name: t.titleDe! }))
   pruefe('Nummern bei gleichem Tag nach Kennung, der künftige Film ohne Tag zuletzt', reihenReiterVon(knapp[0]!, knappTeile, 'Reihe', knapp, HEUTE).map((r) => [r.id, r.nochNichtErschienen]), [[id(900032), false], [id(900033), false], [id(900031), true]])
-  const gruppen = reihenOrdnung(teile, 'Reihe', (k) => k).gruppen
+  const gruppen = reihenOrdnung(teile, 'Reihe', (k) => k).gruppen // uhr-echt: die Uhr steht über festeUhr
   pruefe('Reihenliste in derselben Folge', gruppen.map((g) => ids(g.teile)), [soll])
   const kopf = kopfNameVon(offen, reihe, reihenNameVon(offen, reihe, data))
   pruefe('der Kopf nennt den Film selbst, ohne Unterzeile', [kopf, teilNameVon(offen, kopf, teile)], ['Netzheld: Teil 2', 'Netzheld: Teil 2'])

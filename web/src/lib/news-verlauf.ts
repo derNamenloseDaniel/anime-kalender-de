@@ -6,6 +6,7 @@
  * Tagesliste verschwinden sie. Fehlt der Nachfolger in den Daten, bleibt die alte Meldung, wo sie ist.
  * Reine Rechnung — die Darstellung liegt in `components/news-verlauf.tsx`.
  */
+import { newsAussage } from '@shared/news-fenster.ts'
 import type { NewsEintrag, NewsMeldung } from '@shared/types.ts'
 
 export interface Stand {
@@ -23,15 +24,12 @@ export interface Verlaeufe {
   eingeordnet: Set<NewsMeldung>
 }
 
-/** Dieselbe Aussage: gleicher Teil, gleiches Release, gleiche Art. */
-const aussage = (e: NewsEintrag, m: NewsMeldung): string => `${m.teilId ?? e.titelId}|${m.release ?? ''}|${m.art}`
-
 export function verlaeufeAus(liste: NewsEintrag[]): Verlaeufe {
   const nachAussage = new Map<string, { m: NewsMeldung; am: string }[]>()
   for (const e of liste)
     for (const m of e.meldungen) {
       if (!m.release) continue
-      const k = aussage(e, m)
+      const k = newsAussage(e, m)
       nachAussage.set(k, [...(nachAussage.get(k) ?? []), { m, am: e.am }])
     }
   const direkt = new Map<NewsMeldung, Stand[]>()
@@ -39,7 +37,7 @@ export function verlaeufeAus(liste: NewsEintrag[]): Verlaeufe {
   for (const e of liste)
     for (const m of e.meldungen) {
       if (!m.ersetzt?.datum || !m.release) continue
-      const nachfolger = (nachAussage.get(aussage(e, m)) ?? []).find((x) => x.m !== m && x.m.datum === m.ersetzt!.datum)
+      const nachfolger = (nachAussage.get(newsAussage(e, m)) ?? []).find((x) => x.m !== m && x.m.datum === m.ersetzt!.datum)
       if (!nachfolger) continue
       eingeordnet.add(m)
       direkt.set(nachfolger.m, [...(direkt.get(nachfolger.m) ?? []), { m, am: e.am, ueberholtAm: nachfolger.am }])

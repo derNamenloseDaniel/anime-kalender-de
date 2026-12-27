@@ -6,6 +6,8 @@ export interface Paket {
   fileName: string
   isEntry?: boolean
   facadeModuleId?: string | null
+  isDynamicEntry?: boolean
+  moduleIds?: string[]
   imports?: string[]
   viteMetadata?: { importedCss: Set<string> }
 }
@@ -32,6 +34,7 @@ export type PaketGruppe = [ansichten: string[], dateien: string[]]
 /**
  * Die Dateien, die eine Ansicht nach dem Start-Bündel nachlädt, als Adressen für das Vorlade-Skript (`pakete` in `tools/vite-vorladen.ts`): das Paket, seine statischen
  * Importe und ihr CSS, ohne alles, was die Seite schon mit dem Start-Bündel lädt. Ohne sie fände der Browser das Paket erst, wenn das Bündel gelaufen ist und die Daten da sind.
+ * Teilt die Ansicht Module mit einem Paket, das sie selbst nachlädt („Entdecken“), nennt Rollup keine Fassade; dann gilt das nachgeladene Paket, das die Wurzel enthält.
  * Wirft, wenn das Paket einer Ansicht fehlt (umbenannte Datei): Sonst fiele das Vorladen still weg.
  */
 export function ansichtPakete(buendel: Record<string, Paket>, base: string): PaketGruppe[] {
@@ -58,7 +61,7 @@ function paketDateien(buendel: Record<string, Paket>, base: string): (wurzel: st
   const start = new Set<string>()
   for (const p of pakete) if (p.isEntry) sammle(p.fileName, start)
   return (wurzel) => {
-    const p = pakete.find((x) => x.facadeModuleId?.endsWith(`/${wurzel}`))
+    const p = pakete.find((x) => x.facadeModuleId?.endsWith(`/${wurzel}`)) ?? pakete.find((x) => x.isDynamicEntry && x.moduleIds?.some((m) => m.endsWith(`/${wurzel}`)))
     if (!p) throw new Error(`Vorladen: kein Paket für ${wurzel}`)
     return [...sammle(p.fileName, new Set())].filter((d) => !start.has(d)).map((d) => base + d)
   }

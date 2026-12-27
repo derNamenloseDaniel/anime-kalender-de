@@ -1,4 +1,4 @@
-import '../../lib/i18n-spaet.ts' // Texte der nachgeladenen Ansichten
+import '../../lib/i18n-spaet-entdecken.ts' // Texte dieser Ansicht
 import { useState } from 'react'
 import type { Dataset } from '../../lib/data.ts'
 import { useEmpfehlungsDaten } from '../../lib/empfehlung-daten.ts'
@@ -8,15 +8,13 @@ import { useFavorites, useHidden } from '../../lib/favorites.ts'
 import { useLang } from '../../lib/i18n.tsx'
 import { AnbieterBlatt, poolAnbieter } from './AnbieterBlatt.tsx'
 import { Hintergrund } from './bilder.tsx'
-import { Duell } from './Duell.tsx'
 import { Einleitung } from './Einleitung.tsx'
 import { Fortsetzen } from './Fortsetzen.tsx'
 import { Kopfzeile, AnbieterLasche } from './Kopfzeile.tsx'
-import { Leinwand } from './Leinwand.tsx'
+import { Duell, Leinwand, Vorschlaege } from './schritte-lazy.ts'
 import { useReise } from './use-reise.ts'
 import { useVorab } from './use-vorab.ts'
 import { zeichnung } from '../../lib/empfehlung-zeichnung.ts'
-import { Vorschlaege } from './Vorschlaege.tsx'
 import './empfehlung.css'
 
 const zufallsStart = (): number => Math.floor(Math.random() * 1e6)

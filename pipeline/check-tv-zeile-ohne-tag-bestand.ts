@@ -1,6 +1,7 @@
 /**
  * Tägliche Prüfung (`check:bestand`, N135): Jede neu gelesene TV-Zeile mit Sender und Uhrzeit, der kein Tag zugeordnet werden konnte, als Zeile
- * „⚠ WARNUNG“ mit Artikelnummer und Titel. Nur Warnung (Exit 0): Die Lücke soll ein Handeintrag schließen, der Bau läuft weiter.
+ * „⚠ WARNUNG“ mit Artikelnummer und Titel, ebenso jede neu gelesene Fernsehserie mit Sendetakt ohne Eintrag (N155). Nur Warnung (Exit 0): Die Lücke soll ein
+ * Handeintrag schließen, der Bau läuft weiter.
  *
  * Aufruf: npx tsx pipeline/check-tv-zeile-ohne-tag-bestand.ts [--heute JJJJ-MM-TT]
  */
@@ -8,6 +9,7 @@ import { todayIso } from '../shared/time.ts'
 import type { Release } from '../shared/types.ts'
 import type { Bestand } from './lib/anime2you-bestand.ts'
 import { ALTBESTAND_BIS, fundText, tvZeilenOhneTag } from './lib/anime2you-tv-ohne-tag.ts'
+import { serienText, tvSerienOhneEintrag } from './lib/anime2you-tv-serie.ts'
 import { readJson } from './lib/util.ts'
 
 /** Mehr Funde nennt die Zeile nicht; die Zahl davor zählt alle. */
@@ -23,7 +25,10 @@ if (!bestand.vorschlaege.length || !releases.length) {
 } else {
   const { neu, alt } = tvZeilenOhneTag(bestand.vorschlaege, releases, heute)
   console.log(`TV-Zeilen ohne Tag: ${neu.length} offen, ${alt} im Altbestand (gelesen bis ${ALTBESTAND_BIS}, nicht erneut gemeldet)`)
-  const rest = neu.length > HOECHSTENS ? `, … +${neu.length - HOECHSTENS}` : ''
-  if (neu.length) console.log(`  ⚠ WARNUNG TV-Zeile ohne Tag (Artikel lesen, Termin von Hand nachtragen): ${neu.length}: ${neu.slice(0, HOECHSTENS).map(fundText).join(', ')}${rest}`)
+  const serien = tvSerienOhneEintrag(bestand.vorschlaege, releases, heute)
+  console.log(`TV-Serien mit Sendetakt ohne Eintrag: ${serien.length} offen`)
+  const liste = (texte: string[]): string => `${texte.length}: ${texte.slice(0, HOECHSTENS).join(', ')}${texte.length > HOECHSTENS ? `, … +${texte.length - HOECHSTENS}` : ''}`
+  if (neu.length) console.log(`  ⚠ WARNUNG TV-Zeile ohne Tag (Artikel lesen, Termin von Hand nachtragen): ${liste(neu.map(fundText))}`)
+  if (serien.length) console.log(`  ⚠ WARNUNG TV-Serie ohne Eintrag (Artikel lesen, Sendetakt von Hand nachtragen): ${liste(serien.map(serienText))}`)
 }
 console.log('VERSTÖSSE: 0')

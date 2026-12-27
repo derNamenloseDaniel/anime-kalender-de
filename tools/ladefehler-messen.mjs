@@ -50,20 +50,24 @@ async function neueSeite(browser, b, thema, stoerung) {
   return { kontext, seite, zaehler }
 }
 
-/** Wartet auf einen Zustand; läuft die Frist ab, steht der Grund im Log und das Urteil folgt aus der Messung danach. */
+/** Wartet auf einen Zustand; läuft die Frist ab, steht der Grund im Log und die Antwort ist `false`. */
 async function warteAuf(stelle, state) {
   try {
     await stelle.waitFor({ state, timeout: 30_000 })
+    return true
   } catch (e) {
     console.error(`  Frist abgelaufen (${state}): ${String(e).split('\n')[0]}`)
+    return false
   }
 }
 
 const fehlerDa = (seite) => seite.getByText(FEHLER_SATZ).isVisible()
-/** Geladen heißt: das Lade-Gerüst ist weg und der Kopf steht. */
+/** Ladeschirm der index.html, Gerüst des Starts und Platzhalter einer Ansicht. Nicht jedes `role=status`: Der Rahmen des Versionshinweises steht immer da. */
+const LADEZEICHEN = '#ak-ladeschirm, [role=status][aria-label], [data-ladeplatz]'
+/** Geladen heißt: der Kopf steht und kein Ladezeichen mehr. Eine abgelaufene Frist zählt als nicht geladen, sonst wartet die Prüfung unbemerkt ins Leere. */
 async function geladen(seite) {
-  await warteAuf(seite.locator('[role=status]').first(), 'detached')
-  return (await seite.locator('header').first().isVisible()) && !(await fehlerDa(seite))
+  const steht = (await warteAuf(seite.locator('header').first(), 'visible')) && (await warteAuf(seite.locator(LADEZEICHEN).first(), 'detached'))
+  return steht && !(await fehlerDa(seite))
 }
 
 async function aussetzer(browser, fehler) {

@@ -4,7 +4,7 @@
  { "name": "Verpasst als Raute statt Seitenadresse", "datei": "tools/lighthouse-grenzen.mjs", "suche": "Verpasst: 'verpasst/'", "ersetze": "Verpasst: '#/verpasst'", "tests": ["node tools/lighthouse-urteil.test.mjs"] },
  { "name": "GRENZEN live ohne Reiter-Grenzen", "datei": "tools/lighthouse-grenzen.mjs", "suche": ", ...BASIS_REITER }", "ersetze": " }", "tests": ["node tools/lighthouse-urteil.test.mjs", "node tools/lighthouse-messen.test.mjs"] },
  { "name": "SEO der Reiter 100 (noindex übersehen)", "datei": "tools/lighthouse-grenzen.mjs", "suche": "seo: 69 })", "ersetze": "seo: 100 })", "tests": ["node tools/lighthouse-urteil.test.mjs"] },
- { "name": "News LCP 12000 -> 13000", "datei": "tools/lighthouse-grenzen.mjs", "suche": "News: reiter(12000,", "ersetze": "News: reiter(13000,", "tests": ["node tools/lighthouse-urteil.test.mjs"] },
+ { "name": "News LCP 3300 -> 4300", "datei": "tools/lighthouse-grenzen.mjs", "suche": "News: reiter(3300,", "ersetze": "News: reiter(4300,", "tests": ["node tools/lighthouse-urteil.test.mjs"] },
  { "name": "Abo Bytes 1000000 -> 500000", "datei": "tools/lighthouse-grenzen.mjs", "suche": "reiter(5500, 1000000)", "ersetze": "reiter(5500, 500000)", "tests": ["node tools/lighthouse-urteil.test.mjs"] },
  { "name": "Reiter mit Bändern des Titels", "datei": "tools/lighthouse-grenzen.mjs", "suche": "cls: 0.1, ...BAND_DATENBANK, bytes, accessibility", "ersetze": "cls: 0.1, ...BAND_TITEL, bytes, accessibility", "tests": ["node tools/lighthouse-urteil.test.mjs"] },
  { "name": "messen: immer die PR-Seiten", "datei": "tools/lighthouse-messen.mjs", "suche": "SEITEN_JE_PROFIL[profil]", "ersetze": "SEITEN_JE_PROFIL.pr", "tests": ["node tools/lighthouse-messen.test.mjs"] },

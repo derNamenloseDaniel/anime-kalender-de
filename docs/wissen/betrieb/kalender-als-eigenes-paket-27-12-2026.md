@@ -28,6 +28,6 @@ Befund: Der Kalender steckte mit 16 KB im Start-Bündel. Wer News, „Entdecken�
 
 **Echte Drosselung** (Pixelbreite 390, CPU vierfach, 1,6 Mbit/s, 150 ms): erste Karte der Woche 1,73 → 1,73 s (elf Läufe), Panel der Titelseite 3,04 → 2,89 s (neun). CLS überall 0.
 
-**Verworfen:** das Vorlade-Skript vor Bündel und Stylesheet stellen. Die Dateien starten dann 0,4 s früher, teilen sich aber die Leitung mit dem Bündel; der Kalender wurde 40 ms langsamer, News und „Entdecken“ blieben im Streubereich.
+**Verworfen:** das Vorlade-Skript vor Bündel und Stylesheet stellen. Die Dateien starten dann früher, teilen sich aber die Leitung mit dem Bündel; der Kalender wurde 40 ms langsamer, News und „Entdecken“ blieben im Streubereich.
 
 **Preis:** Wer in der ersten Sekunde nach dem Öffnen der News in den Kalender wechselt, wartet 3,6 statt 3,4 s. Beide Male fehlen noch die vollen Dateien (500 KB), jetzt kommt das Paket dazu. Danach steht der Kalender beim Wechsel so schnell da wie vorher (0,34 statt 0,33 s).

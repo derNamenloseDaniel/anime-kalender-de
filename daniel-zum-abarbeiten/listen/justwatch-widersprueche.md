@@ -7,23 +7,23 @@ Abschnitt „JustWatch-Ton je Seite“. Unsere Messung (Handbeleg, Meldung der E
 <!-- anime:start -->
 ## Anime
 
-Flagge „Deutsch“: 49 Wege, nur Hinweis: 1.
+Flagge „Deutsch“: 57 Wege, nur Hinweis: 1.
 
-JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine Flagge): mehrere Staffeln 8, Mehrteiler 24.
+JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine Flagge): mehrere Staffeln 8, Mehrteiler 25.
 
 | Anbieter | mit eigener Messung | Widersprüche | Anteil | Anzeige |
 |---|---|---|---|---|
 | aniverse | 2 | 0 | 0.0 % | Flagge |
 | crunchyroll | 9 | 0 | 0.0 % | Flagge |
 | disneyplus | 15 | 0 | 0.0 % | Flagge |
-| primevideo | 154 | 0 | 0.0 % | Flagge |
+| primevideo | 161 | 0 | 0.0 % | Flagge |
 
 ### Widersprüche (0)
 
 | Titel | Anbieter | Adresse | JustWatch | Gemessen |
 |---|---|---|---|---|
 
-### Kandidaten für neue Wege (803)
+### Kandidaten für neue Wege (796)
 
 JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „Weg ohne Kennung“: ein Weg zum Anbieter steht, seine Adresse trägt aber keine Seitenkennung.
 
@@ -50,7 +50,6 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Meine Nachbarn die Yamadas (415) | Amazon Video | amazon:amzn1.dv.gti.076472c2-a46b-4fc2-a257-6b71e04ce869 | ja |
 | Pòrco Rósso (416) | Amazon Video | amazon:amzn1.dv.gti.07ad8e58-2d16-4218-a60d-497362a27b8d | ja |
 | Fullmetal Alchemist: Der Eroberer von Shamballa (430) | Amazon Video | amazon:amzn1.dv.gti.8eb26765-2b40-1f95-0b31-3bad1131ab70 | ja |
-| Das wandelnde Schloss (431) | ProSieben Fun Amazon Channel | amazon:amzn1.dv.gti.1512fe22-b27c-4d93-8dcb-a9b25a857ee3 | ja |
 | The Place Promised In Our Early Days (433) | Amazon Video | amazon:amzn1.dv.gti.57728133-fec4-4632-b31b-a45ace773bd6 | ja |
 | Perfect Blue (437) | Amazon Video | amazon:amzn1.dv.gti.ca4802a6-3783-4c86-98f3-9b197cbab4f6 | ja |
 | Naruto: The Movie - Geheimmission im Land des ewigen Schnees (442) | RTL+ Max Amazon Channel | amazon:amzn1.dv.gti.8dc8b879-f1d6-4ff8-ad4f-fa4157cb2c3c | nein |
@@ -66,11 +65,9 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | One Piece: Baron Omatsuri und die geheimnisvolle Insel (464) | Anime Digital Network Amazon Channel | amazon:amzn1.dv.gti.1502bd6d-1949-4566-9476-98bc88d0046e | nein |
 | One Piece: Schloss Karakuris Metall-Soldaten (465) | Anime Digital Network Amazon Channel | amazon:amzn1.dv.gti.d9b03c3c-dbe9-4760-b606-c7b3e66cf58f | nein |
 | Ghost in the Shell 2: Innocence (468) | Amazon Video | amazon:amzn1.dv.gti.29848106-f134-4199-9cb4-6f7acf56c123 | ja |
-| Kikis kleiner Lieferservice (512) | ProSieben Fun Amazon Channel | amazon:amzn1.dv.gti.7f994203-b16f-483f-9c4d-5e507647e5a8 | ja |
-| Das Schloss im Himmel (513) | ProSieben Fun Amazon Channel | amazon:amzn1.dv.gti.b2f56714-3642-4d09-b96d-de44baa2e974 | ja |
 | Mein Nachbar Totoro (523) | Amazon Video | amazon:amzn1.dv.gti.683ce9d1-db7c-4796-b7bb-5ab40c6b0fe3 | ja |
 | Pokémon: Der Film - Mewtu gegen Mew (528) | Amazon Video | amazon:amzn1.dv.gti.76b90393-37a7-064b-3d8e-091fe62a0364 | ja |
-| Nausicaä aus dem Tal der Winde (572) | ProSieben Fun Amazon Channel | amazon:amzn1.dv.gti.b9f4c88e-2c30-46e5-b213-e6bfefdd1126 | ja |
+| Stimme des Herzens: Whisper of the Heart (585) | ProSieben Fun Amazon Channel | amazon:amzn1.dv.gti.d80cfa8e-16ef-4540-a4da-8b91bf29e1c1 | ja |
 | Ninja Scroll (617) | Amazon Video | amazon:amzn1.dv.gti.9265d2a9-27f4-4954-bba5-bb811d1beeb5 | ja |
 | Vampire Hunter D (732) | Amazon Video | amazon:amzn1.dv.gti.124692a7-6dd2-4f93-b099-a60ffc917fbc | ja |
 | Flüstern des Meeres: Ocean Waves (743) | Amazon Video | amazon:amzn1.dv.gti.7a036d65-02c5-4117-a31a-aed7721fc80b | ja |
@@ -87,7 +84,6 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Naruto: The Movie 2 - Die Legende des Steins von Gelel (936) | RTL+ Max Amazon Channel | amazon:amzn1.dv.gti.50b6a7aa-fcb2-0101-245e-1d77ed4d33c2 | ja |
 | Tränen der Erinnerung: Only Yesterday (1029) | ProSieben Fun Amazon Channel | amazon:amzn1.dv.gti.07849700-3808-4a31-9955-3728ed69c9d1 | ja |
 | Tränen der Erinnerung: Only Yesterday (1029) | Amazon Video | amazon:amzn1.dv.gti.d09397e7-d132-4e24-b038-3e4566c17938 | ja |
-| Pom Poko (1030) | ProSieben Fun Amazon Channel | amazon:amzn1.dv.gti.44c14fb0-0222-4180-8091-1c7daf9a5fd7 | ja |
 | Millennium Actress (1033) | Amazon Video | amazon:amzn1.dv.gti.26bbdb61-4898-3fee-f856-e7c6276404a5 | nein |
 | Pokémon 2: Die Macht des Einzelnen (1117) | Amazon Video | amazon:amzn1.dv.gti.deb27c74-25a4-b579-555f-04a7d40ed797 | ja |
 | Pokémon: Im Bann der Icognito (1118) | Amazon Video | amazon:amzn1.dv.gti.5cb902bc-59e8-88a2-f314-751b7fc7f464 | ja |
@@ -185,7 +181,6 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Das Verschwinden der Haruhi Suzumiya (7311) | Crunchyroll | crunchyroll:GQJUGQKEG | ja |
 | Das Verschwinden der Haruhi Suzumiya (7311) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.01332582-7386-4470-b378-2a5e29a3e35e | ja |
 | Pokémon: Zoroark - Meister der Illusionen (7695) | Amazon Video | amazon:amzn1.dv.gti.56b27e08-e123-3c29-a105-ea352cb6060b | ja |
-| Arrietty: Die wundersame Welt der Borger (7711) | ProSieben Fun Amazon Channel | amazon:amzn1.dv.gti.a0030c02-5c2a-495a-b0ed-4752bbf8532d | ja |
 | Die Polar-Bären (7729) | Kixi Select Amazon Channel | amazon:amzn1.dv.gti.3aad4d32-bc9c-e779-159d-40e7e8646073 | nein |
 | Highschool of the Dead (8074) | Anime Digital Network Amazon Channel | amazon:amzn1.dv.gti.47e91e2b-0b70-4020-b9ac-a9a9b0ef2a8d | nein |
 | Colorful (8142) | Amazon Prime Video | amazon:amzn1.dv.gti.0722b01c-a8e5-49a2-b7fc-1ddca7b06322 | ja |
@@ -201,7 +196,6 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Die Reise nach Agartha (9760) | Amazon Video | amazon:amzn1.dv.gti.e1378c8f-8984-4c02-b790-f39e1cbd5319 | ja |
 | Detektiv Conan: Die 15 Minuten der Stille (9963) | Crunchyroll | crunchyroll:GD9UV2ENK | ja |
 | AnoHana: Die Blume, die wir an jenem Tag sahen (9989) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.b4b0302e-b8f6-12c7-468b-79b9e698c146 | ja |
-| Der Mohnblumenberg (10029) | ProSieben Fun Amazon Channel | amazon:amzn1.dv.gti.863e0dd6-b461-4d65-acc1-ea1bfd73648f | ja |
 | Ein Brief an Momo (10389) | Amazon Video | amazon:amzn1.dv.gti.64a9f6b5-208b-fc5c-a720-81f53f632866 | ja |
 | Blood-C: Die Serie (10490) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.d67ec152-07b3-4681-8901-26cfc3c31850 | ja |
 | Penguindrum (10721) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.8f04a958-2996-4d8e-b8d9-25aca51e011b | ja |
@@ -235,7 +229,6 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Samurai Girls 2: Samurai Bride (15377) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.16b6b212-4591-6c85-ab40-05ccb26f71a0 | ja |
 | Aku no Hana: Die Blumen des Bösen (16201) | Crunchyroll | crunchyroll:G9DUEQDG8 | ja |
 | Aku no Hana: Die Blumen des Bösen (16201) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.68d9152f-b5e7-4466-afb3-4a370960b606 | ja |
-| Wie der Wind sich hebt (16662) | ProSieben Fun Amazon Channel | amazon:amzn1.dv.gti.9af5c743-27c0-47c3-8454-c7aaff17b35c | ja |
 | Die Legende der Prinzessin Kaguya (16664) | Amazon Video | amazon:amzn1.dv.gti.53b9a0d8-e188-474f-a523-a713e8f35edb | ja |
 | Pokémon: Der Film - Genesect und die wiedererwachte Legende (16680) | Amazon Video | amazon:amzn1.dv.gti.cab9026f-046e-f652-d1d4-87d73467ac88 | ja |
 | K: Missing Kings (16904) | Amazon Prime Video | amazon:amzn1.dv.gti.44b5acba-c08b-cfbf-4170-4cad74d2913f | ja |
@@ -837,21 +830,21 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 <!-- cartoons:start -->
 ## Cartoons
 
-Flagge „Deutsch“: 26 Wege, nur Hinweis: 0.
+Flagge „Deutsch“: 4 Wege, nur Hinweis: 0.
 
-JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine Flagge): mehrere Staffeln 204, Mehrteiler 1.
+JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine Flagge): mehrere Staffeln 165, Mehrteiler 1.
 
 | Anbieter | mit eigener Messung | Widersprüche | Anteil | Anzeige |
 |---|---|---|---|---|
 | disneyplus | 61 | 0 | 0.0 % | Flagge |
-| primevideo | 28 | 0 | 0.0 % | Flagge |
+| primevideo | 12 | 0 | 0.0 % | Flagge |
 
 ### Widersprüche (0)
 
 | Titel | Anbieter | Adresse | JustWatch | Gemessen |
 |---|---|---|---|---|
 
-### Kandidaten für neue Wege (134)
+### Kandidaten für neue Wege (151)
 
 JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „Weg ohne Kennung“: ein Weg zum Anbieter steht, seine Adresse trägt aber keine Seitenkennung.
 
@@ -881,6 +874,7 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | BE@RBRICK (-225303) | Apple TV Amazon Channel | amazon:amzn1.dv.gti.387eb37d-cca3-4098-af7e-c34980fab667 | nein |
 | E.B. White's Charlotte's Web (-205192) | HBO Max Amazon Channel | amazon:amzn1.dv.gti.0bfe70b2-ed24-4f82-8be6-f02162673c32 | nein |
 | Klincus - Die fantastische Welt von Frondosa (-280563) | ZDF Select Amazon Channel  | amazon:amzn1.dv.gti.c1cdd743-f527-4c97-b634-c6439b44a622 | nein |
+| Die Legenden von Paris (-280102) | Amazon Prime Video | amazon:amzn1.dv.gti.87c63bcd-6737-43ce-a300-2d679ab51ae5 | ja |
 | Mermaid Magic – Die magische Welt der Meerjungfrauen (-231725) | Amazon Prime Video | amazon:amzn1.dv.gti.7e7d159f-8489-404b-be00-2c658f9ceaec | ja |
 | Barney's World (-226126) | HBO Max Amazon Channel | amazon:amzn1.dv.gti.d7d9baf5-0360-4c40-adc8-5a41455c58dc | nein |
 | Creature Commandos (-219543) | HBO Max Amazon Channel | amazon:amzn1.dv.gti.215e4f90-cd45-4927-a7c3-1992f752defe | nein |
@@ -891,6 +885,8 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Strange Planet (-204358) | Apple TV Amazon Channel | amazon:amzn1.dv.gti.d8ddbff6-846e-4333-af24-df16010aab37 | nein |
 | Jessica's Big Little World (-203696) | HBO Max Amazon Channel | amazon:amzn1.dv.gti.a62bab77-46ef-4913-9e2d-7fcf62e48c8a | nein |
 | Meet the Batwheels (-307904) | HBO Max Amazon Channel | amazon:amzn1.dv.gti.397b1809-2f4a-4ab4-bff0-186dfe4636f9 | nein |
+| Miliki Family (-244983) | Amazon Prime Video | amazon:amzn1.dv.gti.ecb41cf5-4e72-4aa5-b229-07a4623d754c | ja |
+| Edmund und Luzie (-218079) | Amazon Prime Video | amazon:amzn1.dv.gti.2e6b4a0d-e6bb-4c91-a10f-e4742cafc3c1 | ja |
 | Petronix Defenders (-216113) | RTL+ Max Amazon Channel | amazon:amzn1.dv.gti.4eb7c47d-63e5-49a9-9a22-c70a219f0117 | nein |
 | Karma & Jonar (-215688) | Viaplay Amazon Channel | amazon:amzn1.dv.gti.b45a40d2-33cd-4b54-8366-0373b2e5261c | nein |
 | Interstellar Ella (-212171) | HBO Max Amazon Channel | amazon:amzn1.dv.gti.46f63af3-8ebe-4588-8c47-499bd41b7137 | nein |
@@ -902,10 +898,12 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Santa Inc. (-103214) | Lionsgate+ Amazon Channel | amazon:amzn1.dv.gti.229ba2f4-85bb-48a1-8c2b-7e7a03d4a2f3 | nein |
 | The Gumball Chronicles (-133529) | HBO Max Amazon Channel | amazon:amzn1.dv.gti.02bbed9d-726c-632d-e712-c40bb0d6a326 | nein |
 | Pikwik Pack (-128072) | RTL+ Max Amazon Channel | amazon:amzn1.dv.gti.bae7771e-831b-4fa6-8bab-25b8564031b3 | nein |
+| Stinki Stinkehund (-111723) | Amazon Prime Video | amazon:amzn1.dv.gti.631c2629-cafd-4fb1-892a-3f98402a23fc | ja |
 | Lieselotte (-105110) | Kixi Select Amazon Channel | amazon:amzn1.dv.gti.9f8ec71d-2887-44d7-9628-9a5ca3a5886d | nein |
 | Onyx Equinox (-99777) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.3c467fa5-a8ee-4f6b-845d-9b9735dc446f | nein |
 | Adventure Time: Ferne Länder (-94810) | HBO Max Amazon Channel | amazon:amzn1.dv.gti.1e7f3228-c946-482d-ac94-86791c2935ac | nein |
 | Talking Tom Heroes: Suddenly Super (-208313) | Amazon Prime Video | amazon:amzn1.dv.gti.0eba6d76-ed99-baa1-9625-01b9104cea8f | ja |
+| Leo da Vinci (-201031) | Amazon Prime Video | amazon:amzn1.dv.gti.840d97cc-3477-434a-b3b7-96054b5b8cd6 | ja |
 | Kingdom Force (-114771) | RTL+ Max Amazon Channel | amazon:amzn1.dv.gti.fe9bc35c-5c3b-43b8-b7c4-2dc953153f8e | nein |
 | Kingdom Force (-114771) | Amazon Video | amazon:amzn1.dv.gti.a75e2168-5776-427e-a9d6-f278e781cb44 | nein |
 | Kleine lustige Krabbler (-97598) | ZDF Select Amazon Channel  | amazon:amzn1.dv.gti.be8a5c74-83a6-4d78-864b-463bc164ad6c | nein |
@@ -913,6 +911,7 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Steven Universe Future (-94280) | HBO Max Amazon Channel | amazon:amzn1.dv.gti.c9b04bfe-d640-470a-a1b7-3e701be51fc6 | nein |
 | Little Baby Bum Classic (-219002) | Amazon Prime Video | amazon:amzn1.dv.gti.2c76e0e4-848e-4469-a8b7-7fd156d716e3 | ja |
 | Hatchimals: Adventures in Hatchtopia (-124648) | Kidjo TV Amazon Channel | amazon:amzn1.dv.gti.187f8e83-6b2c-4cba-ae2d-63d7b0185b51 | nein |
+| Max & Maestro (-83418) | Amazon Prime Video | amazon:amzn1.dv.gti.3eb88c4c-93a1-7477-cb55-38c338329b85 | ja |
 | Petzi (-82465) | Kixi Select Amazon Channel | amazon:amzn1.dv.gti.60b33fc8-5fb2-aa68-8331-c733766ebc8d | nein |
 | Arthur und die Minimoys (-82140) | Kixi Select Amazon Channel | amazon:amzn1.dv.gti.74baf447-cc6e-24bb-efa8-4b5852b03c5a | nein |
 | Die Abenteuer von Kid Danger (-76534) | Paramount+ Amazon Channel | amazon:amzn1.dv.gti.bc9ee3b8-36ff-4e0a-aa48-cba3593b0e03 | nein |
@@ -922,6 +921,7 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Nils Holgersson (-74498) | ZDF Select Amazon Channel  | amazon:amzn1.dv.gti.1d09ff5a-2ab5-4808-b5d2-4989db7edb57 | nein |
 | Danger and Eggs (-71986) | Amazon Prime Video | amazon:amzn1.dv.gti.f895680a-80dd-4903-9e5a-674fc5b36ada | nein |
 | fußball HELDEN comic (-292648) | ZDF Select Amazon Channel  | amazon:amzn1.dv.gti.7eaacc89-927a-e652-ca21-61673e0d6bf3 | nein |
+| Hullabalooba (-128037) | Amazon Prime Video | amazon:amzn1.dv.gti.c0b88101-cbcb-4479-dc0c-a00e2a6d45d8 | ja |
 | Insectibles (-82070) | ZDF Select Amazon Channel  | amazon:amzn1.dv.gti.3fdb0514-54b6-4cbc-875e-d0b3d0499aa4 | nein |
 | Nele und Nora (-79766) | Kinderwelt Amazon Channel | amazon:amzn1.dv.gti.6dc6efda-5a42-4631-bfec-a092df2f8e0c | nein |
 | Real City Heroes (-236493) | Kidjo TV Amazon Channel | amazon:amzn1.dv.gti.2d293135-c916-464d-b359-8f97ee707069 | nein |
@@ -941,6 +941,8 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Kein Keks für Kobolde (-53401) | ZDF Select Amazon Channel  | amazon:amzn1.dv.gti.5ccff558-c61c-475c-ac3e-b7ba312e2225 | nein |
 | Robot and Monster (-51808) | Wow Fiction Amazon Channel | amazon:amzn1.dv.gti.434cbb8b-d4e9-459e-b357-9244f469a212 | nein |
 | Sherlock Yack – der Zoodetektiv (-54478) | RTL+ Max Amazon Channel | amazon:amzn1.dv.gti.18371fc5-1f38-4c14-b687-f1f4d2907452 | nein |
+| Originalos? (-92606) | Amazon Prime Video | amazon:amzn1.dv.gti.8472619e-bcce-4e59-b714-08f6147b5324 | ja |
+| LOU ! (-120145) | Amazon Prime Video | amazon:amzn1.dv.gti.fa198360-75d6-4afb-a467-dc405815b4a9 | ja |
 | Zigby, das Zebra (-99994) | Kixi Select Amazon Channel | amazon:amzn1.dv.gti.712ab4b0-ad55-48aa-b34f-f7fc84d438ef | nein |
 | Zigby, das Zebra (-99994) | Amazon Video | amazon:amzn1.dv.gti.40a9f6e1-a318-483f-ba5c-440a0dd4c011 | nein |
 | Mama Muh (-69502) | Kixi Select Amazon Channel | amazon:amzn1.dv.gti.708711ee-5a55-44a7-966a-ae1316fd4b27 | nein |
@@ -960,6 +962,8 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Hugo, das Dschungeltier (-51891) | Fix And Foxi Amazon Channel | amazon:amzn1.dv.gti.96ace780-923c-0f3d-9e60-b826c0acabcc | nein |
 | Talis und die tausend Aufgaben (-308817) | Kixi Select Amazon Channel | amazon:amzn1.dv.gti.76bb7db2-ecb8-e034-b9b0-56fb84e16a1a | nein |
 | Mission Odyssey (-153728) | Fix And Foxi Amazon Channel | amazon:amzn1.dv.gti.0b17c55f-9503-44ef-8676-0d40a2666613 | nein |
+| Timm Thaler (-94395) | Amazon Prime Video | amazon:amzn1.dv.gti.d2b7022a-4090-7c47-88d6-4e7882cd15d1 | ja |
+| Malo Korrigan (-20815) | Amazon Prime Video | amazon:amzn1.dv.gti.77eaf6d5-430a-4271-a9a2-76c064739d3c | ja |
 | Hlapićeve nove zgode (-17962) | Kixi Select Amazon Channel | amazon:amzn1.dv.gti.33237187-2398-4ce0-bcef-165e6ff87f07 | nein |
 | Lucky Luke - Die neuen Abenteuer (-62318) | Kixi Select Amazon Channel | amazon:amzn1.dv.gti.fcad5cec-ec4b-9daf-ccb5-4d05337fa50c | nein |
 | Kong: The Animated Series (-12620) | Kixi Select Amazon Channel | amazon:amzn1.dv.gti.60bbc577-3aab-6e10-f097-8500be9202bb | nein |
@@ -982,13 +986,19 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Arsène Lupin, der Meisterdieb (-11816) | Fix And Foxi Amazon Channel | amazon:amzn1.dv.gti.21580310-04a1-41d4-abc4-fe7df9cf0f67 | nein |
 | Arsène Lupin, der Meisterdieb (-11816) | Kixi Select Amazon Channel | amazon:amzn1.dv.gti.92b9dadf-f3a4-5192-7edb-6f28c7fb27c8 | nein |
 | Quack Pack (-1863) | Amazon Video | amazon:amzn1.dv.gti.f47a7ab8-4bd9-441c-878d-fa658e584d6e | nein |
+| Les tres bessones (-66695) | Amazon Prime Video | amazon:amzn1.dv.gti.80b8f331-2eb1-0e8b-e10a-df306f5cc68b | ja |
 | Tobias Totz und sein Löwe (-254506) | Fix And Foxi Amazon Channel | amazon:amzn1.dv.gti.fbefc014-7842-425c-b2e9-51427a339e4b | nein |
 | Der Märchenkater erzählt (-94228) | Fix And Foxi Amazon Channel | amazon:amzn1.dv.gti.2aace775-3a6f-0bb1-d1d8-c5e8eeec0dd1 | nein |
+| The World of Eric Carle (-67525) | Amazon Prime Video | amazon:amzn1.dv.gti.68a9f6b1-323c-368b-d495-58742cad7249 | ja |
 | Ottifanten (-63749) | Mosaik Amazon Channel | amazon:amzn1.dv.gti.56a9f6b3-630e-c414-48ad-d4d44b03d659 | nein |
+| Lady Lockenlicht (-14130) | Amazon Prime Video | amazon:amzn1.dv.gti.6e53d511-a187-4645-abb4-bee7f7b7ffcc | ja |
+| Galaxy Rangers (-325) | Amazon Prime Video | amazon:amzn1.dv.gti.93c7ad0b-cafd-4d05-987a-11ab91132c63 | ja |
 | David der Kabauter (-2849) | FlimmerkisteTV Amazon Channel | amazon:amzn1.dv.gti.b611ac9a-382d-4baa-9eea-d6ce8ab70c2e | nein |
+| Die Kuschelbären (-82417) | Amazon Prime Video | amazon:amzn1.dv.gti.2eb1d736-62d6-a764-8e6a-202926d4719b | ja |
 | Doctor Snuggles (-3133) | Kinderwelt Amazon Channel | amazon:amzn1.dv.gti.03dcc4e7-2e57-47ba-b1f8-a4abf5c81738 | nein |
 | Doktor Dolittle (-14789) | Kixi Select Amazon Channel | amazon:amzn1.dv.gti.ca8b9f87-41fb-48bb-89ff-885e8964764e | nein |
 | Captain Scarlet und die Rache der Mysterons (-486) | FlimmerkisteTV Amazon Channel | amazon:amzn1.dv.gti.25ba45ee-1394-40ec-8545-9350058fb394 | nein |
 | Die Peanuts Classics (-335652) | Apple TV Amazon Channel | amazon:amzn1.dv.gti.e67273cb-f2c7-459b-b371-3e4fdca94a1b | nein |
+| Digley and Dazey (-280331) | Amazon Prime Video | amazon:amzn1.dv.gti.291be64b-85cc-468c-b169-0d9403e2650a | ja |
 | Kiwi & Strit (-88128) | ARD Plus Amazon channel  | amazon:amzn1.dv.gti.428fabdc-8ad4-4c2d-a5af-bb9dd517f056 | nein |
 <!-- cartoons:end -->

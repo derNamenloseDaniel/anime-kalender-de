@@ -1,19 +1,25 @@
 {
- "erzeugtAm": "2026-12-26T22:03:30.705Z",
+ "erzeugtAm": "2026-12-26T23:22:46.929Z",
  "anbieter": [
   {
    "name": "Amazon",
    "plattform": "primevideo",
-   "gemeldet": 959,
-   "gesamt": 1084,
-   "offen": 125,
+   "gemeldet": 1118,
+   "gesamt": 1131,
+   "offen": 13,
    "ohneSeite": 2,
    "suchAdressen": [
     "https://www.amazon.de/s?k=The%20Birth%20Of%20Kitaro%20-%20Das%20Geheimnis%20von%20Gegege&i=instant-video",
     "https://www.amazon.de/s?k=Black%20Butler&i=instant-video"
    ],
-   "ziel": "https://www.amazon.de/gp/video/detail/B0HKGYPFYP",
+   "ziel": "https://www.amazon.de/gp/video/detail/B0HKFFGQ7F",
    "ziele": [
+    {
+     "url": "https://www.amazon.de/gp/video/detail/B0HKFFGQ7F",
+     "titel": "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!",
+     "seit": "2026-12-27",
+     "erneut": "Fällig seit 27.12.: Folge 13 mit deutschem Ton da? Bitte melden"
+    },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0HKGYPFYP",
      "titel": "Tougen Anki"
@@ -37,12 +43,6 @@
      "erneut": "Wiedervorlage: Kanal-Nachmessung: altes Ja nur aus Amazons Kanal-Angabe, ohne Gegenprobe mit Deutsch (12.10.2026) — bitte erneut melden"
     },
     {
-     "url": "https://www.amazon.de/gp/video/detail/B0CVRTQBWV",
-     "titel": "Wie der Wind sich hebt",
-     "seit": "2026-12-22",
-     "erneut": "Seit 22.12. nur laut Anime2You: ProSieben FUN führt den Titel mit deutschem Ton da? Bitte melden"
-    },
-    {
      "url": "https://www.amazon.de/gp/video/detail/B0CVFNLP9D",
      "titel": "A Certain Scientific Railgun S",
      "seit": "2026-10-13",
@@ -55,358 +55,20 @@
      "erneut": "Wiedervorlage: Kanal-Nachmessung: altes Ja nur aus Amazons Kanal-Angabe, ohne Gegenprobe mit Deutsch (12.10.2026) — bitte erneut melden"
     },
     {
-     "url": "https://www.amazon.de/gp/video/detail/B0CV86MKKJ",
-     "titel": "Der Mohnblumenberg",
-     "seit": "2026-12-22",
-     "erneut": "Seit 22.12. nur laut Anime2You: ProSieben FUN führt den Titel mit deutschem Ton da? Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CWXSSQY8",
-     "titel": "Arrietty: Die wundersame Welt der Borger",
-     "seit": "2026-12-22",
-     "erneut": "Seit 22.12. nur laut Anime2You: ProSieben FUN führt den Titel mit deutschem Ton da? Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0G1KJL6FL",
-     "titel": "Gunslinger Girl: Il Teatrino (Gunslinger Girl -Il Teatrino-)",
-     "seit": "2026-12-24",
-     "erneut": "Seit 17.12. nur laut Anime2You: Aniverse führt den Titel mit deutschem Ton da? Bitte melden"
-    },
-    {
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.6aad68c8-1e46-46e9-be1e-3d4de43488a5",
      "titel": "Black Butler"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CXXG53QX",
-     "titel": "Das wandelnde Schloss",
-     "seit": "2026-12-22",
-     "erneut": "Seit 22.12. nur laut Anime2You: ProSieben FUN führt den Titel mit deutschem Ton da? Bitte melden"
     },
     {
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.a91edae6-6d15-43a2-b5cc-a9a417105282",
      "titel": "Ikki Tousen: Dragon Girls (Battle Vixens: Ikki Tousen)"
     },
     {
-     "url": "https://www.amazon.de/gp/video/detail/0RY2PY40LFJORLE5NIXEH1SFCX",
-     "titel": "Stimme des Herzens: Whisper of the Heart",
-     "seit": "2026-12-22",
-     "erneut": "Seit 22.12. nur laut Anime2You: ProSieben FUN führt den Titel mit deutschem Ton da? Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CVHHQRVW",
-     "titel": "Pom Poko",
-     "seit": "2026-12-22",
-     "erneut": "Seit 22.12. nur laut Anime2You: ProSieben FUN führt den Titel mit deutschem Ton da? Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CVV72GH3",
-     "titel": "Tränen der Erinnerung: Only Yesterday",
-     "seit": "2026-12-22",
-     "erneut": "Seit 22.12. nur laut Anime2You: ProSieben FUN führt den Titel mit deutschem Ton da? Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CVN15ZH5",
-     "titel": "Kikis kleiner Lieferservice",
-     "seit": "2026-12-22",
-     "erneut": "Seit 22.12. nur laut Anime2You: ProSieben FUN führt den Titel mit deutschem Ton da? Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0FDLGW7JQ",
-     "titel": "Das Schloss im Himmel",
-     "seit": "2026-12-22",
-     "erneut": "Seit 22.12. nur laut Anime2You: ProSieben FUN führt den Titel mit deutschem Ton da? Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CXHTQD9W",
-     "titel": "Nausicaä aus dem Tal der Winde",
-     "seit": "2026-12-22",
-     "erneut": "Seit 22.12. nur laut Anime2You: ProSieben FUN führt den Titel mit deutschem Ton da? Bitte melden"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.87c63bcd-6737-43ce-a300-2d679ab51ae5",
-     "titel": "Die Legenden von Paris (L'Armée des romantiques)",
-     "hinweis": "Staffeln unklar: TMDB zählt 4 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.ecb41cf5-4e72-4aa5-b229-07a4623d754c",
-     "titel": "Miliki Family"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.2e6b4a0d-e6bb-4c91-a10f-e4742cafc3c1",
-     "titel": "Edmund und Luzie (Edmond et Lucy)",
-     "hinweis": "Staffeln unklar: TMDB zählt 52 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.83f46f51-0d84-4474-9c55-26d165ed9f74",
-     "titel": "Gus - Der klitzekleine Ritter (Gus, le chevalier minus)",
-     "hinweis": "Staffeln unklar: TMDB zählt 156 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.97be969c-6421-437a-8302-7cd759659639",
-     "titel": "Die Schlümpfe (Les Schtroumpfs)",
-     "hinweis": "Staffeln unklar: TMDB zählt 156 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.2c69f4fb-1f86-4c5c-9b07-e886d59ac20e",
-     "titel": "Droners",
-     "hinweis": "Staffeln unklar: TMDB zählt 52 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.631c2629-cafd-4fb1-892a-3f98402a23fc",
-     "titel": "Stinki Stinkehund (Chien Pourri !)",
-     "hinweis": "Staffeln unklar: TMDB zählt 52 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.840d97cc-3477-434a-b3b7-96054b5b8cd6",
-     "titel": "Leo da Vinci",
-     "hinweis": "Staffeln unklar: TMDB zählt 104 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.9acbb57e-abe8-4072-8c4a-77fddccf28df",
-     "titel": "Broadcast My Ass",
-     "hinweis": "Staffeln unklar: TMDB zählt 32 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.934cd18f-f106-4345-8f30-d434cc8e53d1",
-     "titel": "Morphle",
-     "hinweis": "Staffeln unklar: TMDB zählt 89 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.18b45fc8-65d0-ad37-1a34-dbb7d4efedcb",
-     "titel": "Cry Babies Magic Tears (Bebés Llorones Lágrimas Mágicas)",
-     "hinweis": "Staffeln unklar: TMDB zählt 128 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.3eb88c4c-93a1-7477-cb55-38c338329b85",
-     "titel": "Max & Maestro",
-     "hinweis": "Staffeln unklar: TMDB zählt 52 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.44b69da7-d905-017f-c691-54059237c2a9",
      "titel": "Sylvanian Families",
      "hinweis": "Staffeln unklar: TMDB zählt 62 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.3719a94e-6538-4f49-b510-4ff415799e21",
-     "titel": "Licht an",
-     "hinweis": "Staffeln unklar: TMDB zählt 20 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.fbfab206-6030-4875-8ad2-ca98f7eb7a17",
-     "titel": "Regal Academy",
-     "hinweis": "Staffeln unklar: TMDB zählt 52 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.c0b88101-cbcb-4479-dc0c-a00e2a6d45d8",
-     "titel": "Hullabalooba",
-     "hinweis": "Staffeln unklar: TMDB zählt 13 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.1dd6057e-58ae-4744-a1af-33a70f781d78",
-     "titel": "Zoom - Der weiße Delfin (Oum le dauphin blanc)",
-     "hinweis": "Staffeln unklar: TMDB zählt 156 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.3929458b-fe7f-427b-b994-e9de4590485c",
-     "titel": "Robin Hood - Schlitzohr von Sherwood (Robin des Bois : Malice à Sherwood)",
-     "hinweis": "Staffeln unklar: TMDB zählt 208 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.26395cc3-3468-45f5-b8ee-db2cd2bd808e",
-     "titel": "Der kleine Drache Kokosnuss",
-     "hinweis": "Staffeln unklar: TMDB zählt 104 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.32b7d7b2-ac94-0f5d-01ac-6cf222017866",
-     "titel": "Booba",
-     "hinweis": "Staffeln unklar: TMDB zählt 144 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.3da7d2e4-71d1-4111-b8b5-2eb975341f10",
-     "titel": "Polo (Polo, l'explorateur de l'imaginaire)",
-     "hinweis": "Staffeln unklar: TMDB zählt 104 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.401fad59-e7a8-43f8-8c62-6bb34319a4ae",
-     "titel": "Die Abenteuer des jungen Marco Polo",
-     "hinweis": "Staffeln unklar: TMDB zählt 52 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.12b50391-1dbd-baed-d7bf-8a40702bbe2d",
-     "titel": "Lenas Ranch (Le Ranch)",
-     "hinweis": "Staffeln unklar: TMDB zählt 52 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.62a9f6c2-7650-2f22-12e2-5c6fb0a7d48c",
-     "titel": "Die Biene Maja",
-     "hinweis": "Staffeln unklar: TMDB zählt 129 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.ec7a2128-ecff-4cec-a45e-00baff69d1e2",
-     "titel": "Peter Pan – Neue Abenteuer (Les nouvelles aventures de Peter Pan)",
-     "hinweis": "Staffeln unklar: TMDB zählt 52 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.967d7724-29eb-4099-a92c-5393d627f5ab",
-     "titel": "Meine Freundin Conni",
-     "hinweis": "Staffeln unklar: TMDB zählt 52 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.58b82cc5-2731-739f-8d1a-0b8f96f3f6a4",
-     "titel": "High 5 – Auf Siegestour (Baskup Tony Parker)",
-     "hinweis": "Staffeln unklar: TMDB zählt 52 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.16b9948a-3d75-1fda-8f22-45e139857eb3",
-     "titel": "Rekkit Riesenhase (Rekkit)",
-     "hinweis": "Staffeln unklar: TMDB zählt 104 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.8472619e-bcce-4e59-b714-08f6147b5324",
-     "titel": "Originalos?",
-     "hinweis": "Staffeln unklar: TMDB zählt 26 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.fa198360-75d6-4afb-a467-dc405815b4a9",
-     "titel": "LOU !",
-     "hinweis": "Staffeln unklar: TMDB zählt 52 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.b3d9957a-e6b3-4e0d-aab6-109fca28729b",
-     "titel": "Mascha und der Bär (Masha and the Bear)",
-     "hinweis": "Staffeln unklar: TMDB zählt 208 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.bab4d313-48d2-e05e-5a68-04a4241e5286",
-     "titel": "Trotro (L'Âne Trotro)",
-     "hinweis": "Staffeln unklar: TMDB zählt 78 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.c6bbe61e-5464-d995-af89-6d8440b6976c",
-     "titel": "Winx Club",
-     "hinweis": "Staffeln unklar: TMDB zählt 208 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.76ba8204-b808-40d1-84e3-d08458520ccb",
-     "titel": "Nijntje en haar vriendjes",
-     "hinweis": "Staffeln unklar: TMDB zählt 78 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.d2b7022a-4090-7c47-88d6-4e7882cd15d1",
-     "titel": "Timm Thaler",
-     "hinweis": "Staffeln unklar: TMDB zählt 26 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.77eaf6d5-430a-4271-a9a2-76c064739d3c",
-     "titel": "Malo Korrigan",
-     "hinweis": "Staffeln unklar: TMDB zählt 26 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.90b720e0-3fcb-94bf-ee00-a27156070602",
-     "titel": "Totally Spies! (Totally Spies !)",
-     "hinweis": "Staffeln unklar: TMDB zählt 208 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.14bc0b03-40d0-62ab-0c52-7049ba7afd97",
-     "titel": "SimsalaGrimm",
-     "hinweis": "Staffeln unklar: TMDB zählt 52 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.e12f1d69-b84a-491a-bde9-b6d9b9f71f14",
-     "titel": "Bob der Baumeister (Bob the Builder)",
-     "hinweis": "Staffeln unklar: TMDB zählt 256 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.ce86f16c-498e-49e6-8354-459d0e02af94",
-     "titel": "SpongeBob Schwammkopf (SpongeBob SquarePants)",
-     "hinweis": "Staffeln unklar: TMDB zählt 665 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.811ce4ae-bf77-442a-85e7-c6ba62555a07",
-     "titel": "Der kleine König",
-     "hinweis": "Staffeln unklar: TMDB zählt 73 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.1780be59-2c31-4b5b-bb56-e56165290184",
-     "titel": "Bob und Margaret (Bob and Margaret)",
-     "hinweis": "Staffeln unklar: TMDB zählt 52 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.1f2397b7-10dd-4ad1-a534-9f1be61ac89b",
-     "titel": "Flying Rhino Junior High",
-     "hinweis": "Staffeln unklar: TMDB zählt 26 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.d5598ad5-9ba3-4df5-be00-5cbf4214bb4b",
-     "titel": "Oiski! Poiski! - Neues von Noahs Insel (Noah’s Island)",
-     "hinweis": "Staffeln unklar: TMDB zählt 39 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.e6785476-f736-454d-acb3-700dd65d197f",
-     "titel": "Franklin",
-     "hinweis": "Staffeln unklar: TMDB zählt 156 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.80b8f331-2eb1-0e8b-e10a-df306f5cc68b",
-     "titel": "Les tres bessones",
-     "hinweis": "Staffeln unklar: TMDB zählt 104 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.e004c807-0ecc-4186-8769-c6a65f27a44a",
-     "titel": "Der kleine Bär (Little Bear)",
-     "hinweis": "Staffeln unklar: TMDB zählt 195 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.68a9f6b1-323c-368b-d495-58742cad7249",
-     "titel": "The World of Eric Carle",
-     "hinweis": "Staffeln unklar: TMDB zählt 5 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.e54826f1-6bda-4595-915f-d1efccfe0d29",
-     "titel": "Geschichten aus der Gruft (Tales from the Cryptkeeper)",
-     "hinweis": "Staffeln unklar: TMDB zählt 39 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.83964978-41d0-4da0-8638-0d7b4407b05c",
-     "titel": "Dog City",
-     "hinweis": "Staffeln unklar: TMDB zählt 31 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.6e53d511-a187-4645-abb4-bee7f7b7ffcc",
-     "titel": "Lady Lockenlicht (Lady Lovely Locks and the Pixietails)",
-     "hinweis": "Staffeln unklar: TMDB zählt 20 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.6e7926de-2a92-4c60-9dda-3ad5b3339e22",
-     "titel": "Feuerwehrmann Sam (Sam Tân)",
-     "hinweis": "Staffeln unklar: TMDB zählt 359 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.93c7ad0b-cafd-4d05-987a-11ab91132c63",
-     "titel": "Galaxy Rangers (The Adventures of the Galaxy Rangers)",
-     "hinweis": "Staffeln unklar: TMDB zählt 65 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.984c4ef0-bdd4-499c-bc5a-86b855698c1b",
-     "titel": "Die Raccoons (The Raccoons)",
-     "hinweis": "Staffeln unklar: TMDB zählt 60 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.2eb1d736-62d6-a764-8e6a-202926d4719b",
-     "titel": "Die Kuschelbären (Trzy misie)"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.0f7b9f4b-21dd-4516-9881-6c0b006c2851",
-     "titel": "Meister Eder und sein Pumuckl",
-     "hinweis": "Staffeln unklar: TMDB zählt 52 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.291be64b-85cc-468c-b169-0d9403e2650a",
-     "titel": "Digley and Dazey",
-     "hinweis": "Staffeln unklar: TMDB zählt 2 Folgen insgesamt, der Anbieter kann sie anders schneiden"
     }
    ],
-   "naechster": "Tougen Anki",
+   "naechster": "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!",
    "bekannt": {
     "B0FC7GPC31": 13,
     "B0DGGZSKRM": 13,
@@ -611,9 +273,9 @@
   {
    "name": "Netflix",
    "plattform": "netflix",
-   "gemeldet": 816,
+   "gemeldet": 830,
    "gesamt": 968,
-   "offen": 152,
+   "offen": 138,
    "ohneSeite": 17,
    "ziel": "https://www.netflix.com/title/81608820",
    "ziele": [
@@ -700,17 +362,9 @@
      ]
     },
     {
-     "url": "https://www.netflix.com/title/81789438",
-     "titel": "Twittering Birds Never Fly: The Clouds Gather"
-    },
-    {
      "url": "https://www.netflix.com/title/80186475",
      "titel": "Pokémon: Die TV-Serie - Sonne & Mond",
      "seit": "2026-10-21"
-    },
-    {
-     "url": "https://www.netflix.com/title/80164216",
-     "titel": "Miraculous: Geschichten von Ladybug und Cat Noir"
     },
     {
      "url": "https://www.netflix.com/title/80075178",
@@ -747,11 +401,6 @@
      ]
     },
     {
-     "url": "https://www.netflix.com/title/81738479",
-     "titel": "Due spicci – Das nötige Kleingeld",
-     "hinweis": "Staffeln unklar: TMDB zählt 8 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
      "url": "https://www.netflix.com/title/81306317",
      "titel": "Splinter Cell: Deathwatch",
      "staffeln": [
@@ -759,46 +408,11 @@
      ]
     },
     {
-     "url": "https://www.netflix.com/title/81316606",
-     "titel": "Asterix & Obelix: Der Kampf der Häuptlinge",
-     "hinweis": "Staffeln unklar: TMDB zählt 5 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.netflix.com/title/81902051",
-     "titel": "Winx Club - Die Magie ist zurück",
-     "hinweis": "Staffeln unklar: TMDB zählt 26 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.netflix.com/title/81946732",
-     "titel": "Gupi",
-     "hinweis": "Staffeln unklar: TMDB zählt 8 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.netflix.com/title/82063102",
-     "titel": "Kurukshetra: The Great War of Mahabharata",
-     "hinweis": "Staffeln unklar: TMDB zählt 18 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.netflix.com/title/81322703",
-     "titel": "Der kleine Bheem: einfach stark im Kindergarten",
-     "hinweis": "Staffeln unklar: TMDB zählt 10 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.netflix.com/title/81760506",
-     "titel": "Larva in Mars",
-     "hinweis": "Staffeln unklar: TMDB zählt 20 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
      "url": "https://www.netflix.com/title/81936702",
      "titel": "Die Abenteuer der Teenage Mutant Ninja Turtles",
      "staffeln": [
       1
      ]
-    },
-    {
-     "url": "https://www.netflix.com/title/81662953",
-     "titel": "Questo mondo non mi renderà cattivo",
-     "hinweis": "Staffeln unklar: TMDB zählt 6 Folgen insgesamt, der Anbieter kann sie anders schneiden"
     },
     {
      "url": "https://www.netflix.com/title/81936142",
@@ -838,11 +452,6 @@
      ]
     },
     {
-     "url": "https://www.netflix.com/title/81297382",
-     "titel": "Karate Schaf",
-     "hinweis": "Staffeln unklar: TMDB zählt 91 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
      "url": "https://www.netflix.com/title/81593310",
      "titel": "Teletubbies",
      "staffeln": [
@@ -879,21 +488,6 @@
      ]
     },
     {
-     "url": "https://www.netflix.com/title/81304528",
-     "titel": "An der perforierten Linie abreißen",
-     "hinweis": "Staffeln unklar: TMDB zählt 6 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.netflix.com/title/81330960",
-     "titel": "Die Schlümpfe",
-     "hinweis": "Staffeln unklar: TMDB zählt 156 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.netflix.com/title/81438813",
-     "titel": "Masameer County",
-     "hinweis": "Staffeln unklar: TMDB zählt 14 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
      "url": "https://www.netflix.com/title/81691739",
      "titel": "Lukas, die Spinne",
      "staffeln": [
@@ -915,11 +509,6 @@
      ]
     },
     {
-     "url": "https://www.netflix.com/title/81297404",
-     "titel": "Bogdan Boner: Exorzist",
-     "hinweis": "Staffeln unklar: TMDB zählt 91 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
      "url": "https://www.netflix.com/title/81397437",
      "titel": "Rainbow High",
      "seit": "2026-11-12",
@@ -934,11 +523,6 @@
      "staffeln": [
       1
      ]
-    },
-    {
-     "url": "https://www.netflix.com/title/81689583",
-     "titel": "Morphle",
-     "hinweis": "Staffeln unklar: TMDB zählt 89 Folgen insgesamt, der Anbieter kann sie anders schneiden"
     },
     {
      "url": "https://www.netflix.com/title/80152350",
@@ -1205,6 +789,20 @@
      ]
     },
     {
+     "url": "https://www.netflix.com/title/81297404",
+     "titel": "Bogdan Boner: Exorzist",
+     "staffeln": [
+      2
+     ]
+    },
+    {
+     "url": "https://www.netflix.com/title/81330960",
+     "titel": "Die Schlümpfe",
+     "staffeln": [
+      2
+     ]
+    },
+    {
      "url": "https://www.netflix.com/title/81516765",
      "titel": "Karmas Welt",
      "staffeln": [
@@ -1317,9 +915,9 @@
   {
    "name": "Disney+",
    "plattform": "disneyplus",
-   "gemeldet": 233,
-   "gesamt": 347,
-   "offen": 114,
+   "gemeldet": 244,
+   "gesamt": 342,
+   "offen": 98,
    "ohneSeite": 16,
    "ziel": "https://www.disneyplus.com/browse/entity-27cceaed-30a3-4922-8a7e-36393f00658a",
    "ziele": [
@@ -1342,11 +940,6 @@
      "url": "https://www.disneyplus.com/browse/entity-7edca109-0b98-4722-a997-8c5f7db4c747",
      "titel": "RoboGobo",
      "hinweis": "Staffeln unklar: TMDB zählt 100 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-b9290a90-3733-4f17-8997-d30add6312a8",
-     "titel": "Halbe Helden",
-     "hinweis": "Staffeln unklar: TMDB zählt 52 Folgen insgesamt, der Anbieter kann sie anders schneiden"
     },
     {
      "url": "https://www.disneyplus.com/browse/entity-330decec-d3f8-4d4e-8f9d-a406e826478b",
@@ -1384,11 +977,6 @@
      "hinweis": "Staffeln unklar: TMDB zählt 50 Folgen insgesamt, der Anbieter kann sie anders schneiden"
     },
     {
-     "url": "https://www.disneyplus.com/browse/entity-101a04b2-ff84-44c4-9ca4-f1ef52493d2b",
-     "titel": "Nils Holgersson",
-     "hinweis": "Staffeln unklar: TMDB zählt 52 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
      "url": "https://www.disneyplus.com/browse/entity-f8943a45-a9dd-4554-92ba-5c43560ee888",
      "titel": "Vampirina",
      "hinweis": "Staffeln unklar: TMDB zählt 147 Folgen insgesamt, der Anbieter kann sie anders schneiden"
@@ -1414,24 +1002,9 @@
      "hinweis": "Staffeln unklar: TMDB zählt 140 Folgen insgesamt, der Anbieter kann sie anders schneiden"
     },
     {
-     "url": "https://www.disneyplus.com/browse/entity-f9b7a2dd-196d-4b0c-9a7d-c6d5e8d89d9d",
-     "titel": "Wickie und die starken Männer",
-     "hinweis": "Staffeln unklar: TMDB zählt 78 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-9434f5cc-9ec1-4adf-b253-15293dd5a100",
-     "titel": "Ritter Rost",
-     "hinweis": "Staffeln unklar: TMDB zählt 52 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
      "url": "https://www.disneyplus.com/browse/entity-29a8b74d-bc37-4a10-842e-420e8eb764ec",
      "titel": "Sheriff Callie's Wilder Westen",
      "hinweis": "Staffeln unklar: TMDB zählt 90 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-f9f758a1-a219-4f65-8b75-95e5d6c17dae",
-     "titel": "Prinzessin Lillifee",
-     "hinweis": "Staffeln unklar: TMDB zählt 26 Folgen insgesamt, der Anbieter kann sie anders schneiden"
     },
     {
      "url": "https://www.disneyplus.com/browse/entity-ed27c1b6-937b-48d8-a086-d7eebf509384",
@@ -1442,11 +1015,6 @@
      "url": "https://www.disneyplus.com/browse/entity-40e21824-c423-4293-a524-0a1e77ea7a40",
      "titel": "Jake und die Nimmerland Piraten",
      "hinweis": "Staffeln unklar: TMDB zählt 214 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-612bdb51-efb2-4a84-bb20-7b6e61fd3a61",
-     "titel": "Loriot - Die vollständige Fernseh-Edition",
-     "hinweis": "Staffeln unklar: TMDB zählt 18 Folgen insgesamt, der Anbieter kann sie anders schneiden"
     },
     {
      "url": "https://www.disneyplus.com/browse/entity-8eb7e28e-c013-4c11-b355-b8b297d78cb4",
@@ -1469,39 +1037,9 @@
      "hinweis": "Staffeln unklar: TMDB zählt 460 Folgen insgesamt, der Anbieter kann sie anders schneiden"
     },
     {
-     "url": "https://www.disneyplus.com/browse/entity-85bf4cc1-cd8b-4469-ad87-7289217a0b74",
-     "titel": "Futurama",
-     "hinweis": "Staffeln unklar: TMDB zählt 164 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
      "url": "https://www.disneyplus.com/browse/entity-52b8dd8a-eff2-4ed2-9b8d-7c0039df1c53",
      "titel": "King of the Hill",
      "hinweis": "Staffeln unklar: TMDB zählt 275 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-c01511b3-394a-4ebe-8373-808732c009c9",
-     "titel": "Quack Pack",
-     "hinweis": "Staffeln unklar: TMDB zählt 39 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-a1654073-b1a9-4da5-b54e-e100eb3816f1",
-     "titel": "Gargoyles - Auf den Schwingen der Gerechtigkeit",
-     "hinweis": "Staffeln unklar: TMDB zählt 78 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-8eaac297-16fe-4d83-bb0f-ca0a280b8b82",
-     "titel": "X-Men - The Animated Series",
-     "hinweis": "Staffeln unklar: TMDB zählt 76 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-1ffff54e-8da9-472d-8594-39405f7d7e28",
-     "titel": "Goofy und Max",
-     "hinweis": "Staffeln unklar: TMDB zählt 78 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-1544a003-8113-4d2b-a55e-404662e8f31c",
-     "titel": "Käpt'n Balu und seine tollkühne Crew",
-     "hinweis": "Staffeln unklar: TMDB zählt 65 Folgen insgesamt, der Anbieter kann sie anders schneiden"
     },
     {
      "url": "https://www.disneyplus.com/browse/entity-cac75c8f-a9e2-4d95-ac73-1cf1cc7b9568",
@@ -1512,16 +1050,6 @@
      "url": "https://www.disneyplus.com/browse/entity-03118541-d264-413f-a5af-1fc0a2b5a2bb",
      "titel": "Die Ewoks",
      "hinweis": "Staffeln unklar: TMDB zählt 35 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-0c0d1bd1-e88c-4be0-a61d-83871eb8baf2",
-     "titel": "Star Wars - Freunde im All",
-     "hinweis": "Staffeln unklar: TMDB zählt 13 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-10f0e60b-3820-4cf3-b1c7-aaeb73db7779",
-     "titel": "Grisu, der kleine Drache",
-     "hinweis": "Staffeln unklar: TMDB zählt 52 Folgen insgesamt, der Anbieter kann sie anders schneiden"
     }
    ],
    "naechster": "Goldie & Bear",

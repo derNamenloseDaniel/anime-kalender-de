@@ -20,7 +20,6 @@ import { FILME_AUSGABE } from './animationsfilme.ts'
 import { OUT } from './grundlagen.ts'
 import { termineAusEigenen } from './eigene-termine.ts'
 import { todayIso, addDays } from '../../shared/time.ts'
-import { type TvSendung } from '../fetch-tv-programm.ts'
 import { type WikiListen, einzelsendungenMelden, releasesAusTvProgramm, sendungenAnhaengen } from '../lib/tv-termine.ts'
 import { sendungenZuordnen } from '../lib/tv-staffelwechsel.ts'
 import { belegeHandTermine } from '../lib/tv-hand-belege.ts'
@@ -37,7 +36,7 @@ import { type Title, type Release } from '../../shared/types.ts'
 import { juengereMeldungImBau } from '../lib/disc-juengere-meldung.ts'
 import { claudeDiscDoppelteEntfernen, discsAbschliessen, schreibeLeserSchatten, termineAusClaude } from './claude-termine.ts'
 import { stelleGeschaetzteDoppelstartsEin } from './doppelter-start.ts'
-import { mitGuideSendungen } from './tv-guides.ts'
+import { mitGuideSendungen, programmSendungen } from './tv-guides.ts'
 
 export function ergaenzeTermineAusNewsUndTv({ titles, releases }: {
   titles: Map<number, Title>
@@ -116,12 +115,6 @@ export function ergaenzeTermineAusNewsUndTv({ titles, releases }: {
   if (ausTv.length) log(`${ausTv.length} TV-Termine aus Programmseiten und TV-Guides: ${ausTv.map((r) => `${r.name} (${r.sender})`).join(', ')}`)
 
   quellenPflegen(releases)
-}
-
-/** Die Sendungen der Programmseiten. Der Schlüssel „tvde_<sender>+<kennung>" trägt die tv.de-Kennung der Sendung — für den Link zum Programm. */
-function programmSendungen(): (TvSendung & { kennung?: string })[] {
-  const { sendungen } = readJson<{ sendungen?: Record<string, TvSendung> }>('data/tv-programm.json', {})
-  return Object.entries(sendungen ?? {}).map(([k, s]) => ({ ...s, kennung: /^tvde_[^+]+\+(\d+)$/.exec(k)?.[1] }))
 }
 
 /** Woher `folgenListen` liest; im Test ersetzt. */

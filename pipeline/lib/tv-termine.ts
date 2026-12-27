@@ -85,6 +85,11 @@ const slugTeil = (s: string) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '')
 
+/** Herkunft eines Guide-Termins. Guide-Sendungen werden getrennt gruppiert (`mitGuideTerminen`): Trägt die erste eine `quelle`, tragen alle eine. */
+function guideHerkunft(liste: TvSendung[]): { herkunft: string; sources: string[] } {
+  return { herkunft: `Automatisch aus dem TV-Guide von Anime2You (${liste.length} Sendungen).`, sources: [...new Set(liste.map((s) => s.quelle!))] }
+}
+
 /**
  * **Eine Nummer jenseits der Staffel gehört in die nächste** (19.09.2026). ProSieben MAXX
  * zeigt „Solo Leveling" mit „Das war dir wohl nicht bewusst" — bei TMDB Folge 14 einer
@@ -124,8 +129,7 @@ function sendungenJeTermin(
   const start = (r: Release) => r.schedule?.firstEpisodeDate ?? ''
   const jeTermin = new Map<Release, (TvSendung & { kennung?: string })[]>()
   for (const s of sendungen) {
-    /* Ohne Ende (letzte Sendung eines Blocks im TV-Guide) bleibt am Termin „Ende nicht bekannt“. */
-    if (!s.ende || berlinTag(s.ende) < gestern) continue
+    if (!s.ende || berlinTag(s.ende) < gestern) continue // Ohne Ende (letzte Sendung eines Guide-Blocks) bleibt „Ende nicht bekannt“.
     const kandidaten = releases
       .filter((r) => r.platform === 'tv' && r.titleId === s.titleId && (r.sender ?? '').toLowerCase() === s.sender.toLowerCase())
       .filter((r) => !nurEinTag(r) || start(r) === berlinTag(s.start))
@@ -526,8 +530,7 @@ function herkunftUndQuellen(
   ausAnhang = false,
 ): { herkunft: string; sources: string[] } {
   const erste = liste[0]!
-  /* Guide-Sendungen werden getrennt gruppiert (`mitGuideTerminen`): Trägt die erste eine `quelle`, tragen alle eine. */
-  if (erste.quelle) return { herkunft: `Automatisch aus dem TV-Guide von Anime2You (${liste.length} Sendungen).`, sources: [...new Set(liste.map((s) => s.quelle!))] }
+  if (erste.quelle) return guideHerkunft(liste)
   const tvde = TVDE_NACH_NAME.get(erste.sender.toLowerCase())
   const teil = ohneNummer ? ` ${ohneNummer} davon ohne Treffer in der Liste, ohne Folgennummer.` : ''
   const quelleName = ausAdn ? 'den Folgentiteln von ADN' : wikiListe?.url ? wikiListe.seite : 'der Episodenliste der Wikipedia'

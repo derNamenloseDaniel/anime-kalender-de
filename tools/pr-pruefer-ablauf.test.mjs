@@ -17,14 +17,16 @@ const pruefe = (name, ok, info) => {
   console.error(`  ✗ ${name}${info === undefined ? '' : ` — ${JSON.stringify(info)}`}`)
 }
 
-const wf = workflowOhneZweitversuch(parse(fs.readFileSync(new URL('../.github/workflows/pr-pruefer.yml', import.meta.url), 'utf8')))
+/** Wie im Repo, für den Ablauf; `wf` fasst Checkout und zweiten Versuch zusammen, für die Formprüfungen. */
+const wfRoh = parse(fs.readFileSync(new URL('../.github/workflows/pr-pruefer.yml', import.meta.url), 'utf8'))
+const wf = workflowOhneZweitversuch(wfRoh)
 // `gh … -q` endet mit Zeilenumbruch, daher drei vor dem Nachträge-Kopf.
 const ERWARTET = 'Titel: Titel 7\nZweig: zweig-7\n\nBeschreibung 7\n'
   + '\n\n## Nachträge (gelten als Teil der Beschreibung, spätere gehen vor)\n\n## Nachtrag eins\n\n**Nachtrag zwei'
   + '\n\n## Commits des PR (älteste zuerst, je Commit die geänderten Dateien)'
   + `\n- aaaaaaaaa fix: eins — a.ts\n- bbbbbbbbb refactor: zwei — lib/x.ts\n- ${KOPF.slice(0, 9)} test: drei — a.test.ts`
 
-const gut = laufeBisEingang(wf, { 7: prDaten(7, KOPF), 1: prDaten(1, 'f'.repeat(40)) })
+const gut = laufeBisEingang(wfRoh, { 7: prDaten(7, KOPF), 1: prDaten(1, 'f'.repeat(40)) })
 pruefe('Ablauf: alle Schritte bis zur Sperre laufen durch', gut.fehler === undefined, gut.fehler)
 pruefe('Ablauf: Beschreibung mit Nachträgen und Commit-Liste kommt beim Prüfer an', gut.beschreibung === ERWARTET, gut.beschreibung)
 pruefe('Ablauf: Sperre meldet zustand=ok', gut.ausgaben?.eingang?.zustand === 'ok', gut.ausgaben)

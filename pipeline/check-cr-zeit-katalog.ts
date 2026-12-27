@@ -161,6 +161,12 @@ try {
   pruefe('Phase: Kalendertermin cr-GT00384015 steht auf 11:30, Folge 1 auf 10:30', kalender.schedule.time === '11:30' && gleich(kalender.schedule.zeiten, { 1: '10:30' }), kalender.schedule)
   pruefe('Phase: auch der Handtermin folgt den zwei jüngsten Stempeln (`cr-zeit-hand.ts`)', kuratiert.schedule.time === '11:30' && gleich(kuratiert.schedule.zeiten, { 1: '10:30' }), kuratiert.schedule)
   pruefe('Phase: das Log zählt genau einen korrigierten Termin', zeilen.some((z) => /(^|\D)1 Crunchyroll-Wochentermine mit der Uhrzeit aus dem Katalog/.test(z)), zeilen)
+  /* Mit eigener Zeit je Folge fasst nur die Handregel den Termin an; das Log nennt ihn samt Folgenzahl. */
+  const eigene = termin('the-vermilion-mask-crunchyroll')
+  eigene.schedule.zeiten = { 1: '09:00' }
+  const handZeilen = phase([eigene])
+  pruefe('Phase: Handtermin mit eigener Folgenzeit: 11:30, Folge 1 bleibt 09:00', eigene.schedule.time === '11:30' && gleich(eigene.schedule.zeiten, { 1: '09:00' }), eigene.schedule)
+  pruefe('Phase: das Log nennt den Handtermin und die Zahl seiner Folgen', handZeilen.some((z) => z.includes('Handeinträge mit der Uhrzeit aus dem Katalog (Folgen): the-vermilion-mask-crunchyroll 11')), handZeilen)
   const zweiter = phase([kalender])
   pruefe('Phase, zweiter Lauf: unverändert, keine Zählzeile', kalender.schedule.time === '11:30' && !zweiter.some((z) => z.includes('Uhrzeit aus dem Katalog')), zweiter)
   const mitBeleg = termin('cr-GT00384015')

@@ -37,7 +37,7 @@ export const SOLL_SCHRITTE = [
   { name: 'Bau holen', uses: 'actions/download-artifact@v4', with: { name: ARTEFAKT, path: '${{ runner.temp }}/bau' } },
   { name: 'Bau entpacken', run: 'tar -xzmf "$RUNNER_TEMP/bau/dist.tar.gz"' },
   { name: 'Umfang der Bühne-Messung', id: 'umfang', if: 'matrix.scheibe', run: 'node tools/buehne-umfang.mjs HEAD^1 HEAD | tee -a "$GITHUB_OUTPUT"' },
-  { env: { BUEHNE_MOCKUPS: '${{ steps.umfang.outputs.mockups }}', BUEHNE_SCHEIBE: '${{ matrix.scheibe }}' }, run: '${{ matrix.befehl }}' },
+  { env: { BUEHNE_MOCKUPS: '${{ steps.umfang.outputs.mockups }}', BUEHNE_SCHEIBE: '${{ matrix.scheibe || matrix.basisScheibe }}' }, run: '${{ matrix.befehl }}' },
 ]
 
 /** Verstöße des Baujobs und der Schritte der Aussehen-Matrix gegen die Sollfassung. */

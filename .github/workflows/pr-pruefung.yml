@@ -600,25 +600,30 @@ jobs:
             befehl: npm run check:lighthouse
           - teil: Leerlauf
             befehl: npm run check:leerlauf
-          # Bühne-Messen in 5 Scheiben (CI 20.11.2026: eine Scheibe 1214 s abgebrochen); der Umfang (nur berührte Mockups?) kommt aus tools/buehne-umfang.mjs.
-          - teil: Bühne-Messen 1/5
+          # Bühne-Messen in 3 Scheiben; der Umfang (nur berührte Mockups?) kommt aus tools/buehne-umfang.mjs.
+          - teil: Bühne-Messen 1/3
             befehl: npm run check:buehne-messen
-            scheibe: 1/5
-          - teil: Bühne-Messen 2/5
+            scheibe: 1/3
+          - teil: Bühne-Messen 2/3
             befehl: npm run check:buehne-messen
-            scheibe: 2/5
-          - teil: Bühne-Messen 3/5
+            scheibe: 2/3
+          - teil: Bühne-Messen 3/3
             befehl: npm run check:buehne-messen
-            scheibe: 3/5
-          - teil: Bühne-Messen 4/5
-            befehl: npm run check:buehne-messen
-            scheibe: 4/5
-          - teil: Bühne-Messen 5/5
-            befehl: npm run check:buehne-messen
-            scheibe: 5/5
-          - teil: Bühne-Basis
+            scheibe: 3/3
+          # Bühne-Basis misst Basis und Kopf nacheinander, in einem Job 706 s (27.12.2026, längster der Kette): 3 Scheiben. Eigener Schlüssel
+          # `basisScheibe`, weil der Umfang (`scheibe`) hier nicht gilt: Die Basis vergleicht immer alle Mockups.
+          - teil: Bühne-Basis 1/3
             befehl: npm run check:buehne-basis
-            frist: 25 # CI-Messung 12.11.2026: Einrichtung 2 + Basis 7 + Kopf 7 min; Fristen 10 + 10 min in buehne-basis.mjs
+            basisScheibe: 1/3
+            frist: 25 # Fristen 10 + 10 min in buehne-basis.mjs, dazu die Einrichtung
+          - teil: Bühne-Basis 2/3
+            befehl: npm run check:buehne-basis
+            basisScheibe: 2/3
+            frist: 25 # Fristen 10 + 10 min in buehne-basis.mjs, dazu die Einrichtung
+          - teil: Bühne-Basis 3/3
+            befehl: npm run check:buehne-basis
+            basisScheibe: 3/3
+            frist: 25 # Fristen 10 + 10 min in buehne-basis.mjs, dazu die Einrichtung
     steps:
       - uses: actions/checkout@v4
         id: checkout
@@ -655,5 +660,5 @@ jobs:
         run: node tools/buehne-umfang.mjs HEAD^1 HEAD | tee -a "$GITHUB_OUTPUT"
       - env:
           BUEHNE_MOCKUPS: ${{ steps.umfang.outputs.mockups }}
-          BUEHNE_SCHEIBE: ${{ matrix.scheibe }}
+          BUEHNE_SCHEIBE: ${{ matrix.scheibe || matrix.basisScheibe }}
         run: ${{ matrix.befehl }}

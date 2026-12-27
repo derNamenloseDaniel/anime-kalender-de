@@ -162,6 +162,7 @@ function baueDokument() {
     addEventListener() {},
     removeEventListener() {},
     getElementById: () => null,
+    contains: () => false,
     elementFromPoint: () => null,
     dispatchEvent: () => true,
     hidden: false,

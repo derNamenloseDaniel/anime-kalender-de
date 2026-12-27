@@ -2,7 +2,8 @@
  * Zusicherung: **Eine Prime-Meldung belegt nur die Seite, auf der sie gelesen wurde** (26.12.2026, `lib/prime-gelesene-seite.ts`).
  * Teil 1 prüft das Urteil je Meldung und Adresse, Teil 2 fährt die Prime-Phase (`09-3-0-prime-meldungen.ts`) gegen eine Kulisse
  * (`AK_ROOT`): Häkchen nur an der gelesenen Seite; Umleitung und gleiche gti behalten es. Eine Meldung von der Suche oder einer gti-Adresse
- * verweist auf die gelesene Seite; taugt die nicht, bleibt der Weg auf der ersten Folge der Liste.
+ * verweist auf die gelesene Seite; taugt die nicht, bleibt der Weg auf der ersten Folge der Liste. Steht eine reine Kanal-Seite schon am Titel,
+ * entsteht kein zweiter Weg (27.12.2026).
  * Läuft in `check:logic`.
  */
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
@@ -104,7 +105,9 @@ interface PhasenFall {
   /** Erste Folge der Liste, sonst B0FOLGE001; `null`: die Meldung kennt keine. */
   folge?: string | null
   kanalSeite?: string
-  /** Prime-Wege vor der Phase. */
+  /** Was die Notizen zur Kanal-Seite über Abos und Zugang sagen, je Beleg eine; `titel` für einen anderen Titel, `belegt`: mit zweiter Quelle. */
+  angebot?: { notiz: string; titel?: number; belegt?: true }[]
+  /** Prime-Wege vor der Phase: Kennung oder ganze Adresse. */
   vorher?: string[]
   /** Seite, die schon als Bezugsweg mit Kanalnamen am Titel steht. */
   bezugsweg?: string
@@ -113,6 +116,9 @@ interface PhasenFall {
   tot?: string
   erwartet: string[]
 }
+
+const NUR_KANAL = 'Abos: crunchyrollde, zugang=abo, gti=x'
+const OHNE_ANGEBOT: NonNullable<PhasenFall['angebot']> = [{ notiz: '' }]
 
 /** Teil 2: die Phase. `erwartet` sind die Prime-Wege danach als „Kennung:Häkchen“. */
 const phasenFaelle = [
@@ -146,6 +152,17 @@ const phasenFaelle = [
   { id: 900720, name: 'die Seite steht schon als Bezugsweg mit Kanalnamen da: erste Folge (Ikki Tousen)', meldungen: [[suche('bezug'), 'B0BEZUGSWE', [1, 2]]], bezugsweg: 'B0BEZUGSWE', erwartet: ['B0FOLGE001:de'] },
   { id: 900721, name: 'ein Bezugsweg auf eine andere Seite stört nicht', meldungen: [[suche('andere'), 'B0EIGENESE', [1, 2]]], bezugsweg: 'B0ANDEREBE', erwartet: ['B0EIGENESE:de'] },
   { id: 900718, name: 'die erste Folge ist gesperrt: die Seite legt keinen zusätzlichen Weg an', vorher: ['B0SCHONDAB'], folge: 'B0FOLGE718', meldungen: [[suche('zu'), 'B0NEUESEIT', [1, 2]]], belege: [{ url: 'B0FOLGE718', dub: false }], erwartet: ['B0SCHONDAB:-'] },
+  { id: 900724, name: 'reine Kanal-Seite, ihre gti-Adresse ist schon ein Weg: kein zweiter auf die erste Folge (The Detective Is Already Dead Staffel 2)', vorher: [gtiAdresse(11)], meldungen: [[gtiAdresse(11), 'B0KANALGTI', [1, 2]]], kanalSeite: 'B0KANALGTI', angebot: [{ notiz: NUR_KANAL }], erwartet: [`detail?gti=${GTI(11)}:-`] },
+  { id: 900725, name: 'reine Kanal-Seite ist selbst schon ein Weg: ebenso (Black Butler Public School Arc)', vorher: ['B0KANALWEG'], meldungen: [[gtiAdresse(12), 'B0KANALWEG', [1, 2]]], kanalSeite: 'B0KANALWEG', angebot: [{ notiz: NUR_KANAL }, { notiz: 'Abos: animedigitalde, crunchyrollde, zugang=abo' }], erwartet: ['B0KANALWEG:-'] },
+  { id: 900726, name: 'die Kanal-Seite ist auch zu kaufen: der zweite Weg steht für den Kauf (NieR:Automata)', vorher: ['B0KANALKAU'], meldungen: [[gtiAdresse(13), 'B0KANALKAU', [1, 2]]], kanalSeite: 'B0KANALKAU', angebot: [{ notiz: NUR_KANAL }, { notiz: 'Abos: crunchyrollde, zugang=abo_und_kauf, gti=x' }], erwartet: ['B0KANALKAU:-', 'B0FOLGE001:-'] },
+  { id: 900727, name: 'der Titel läuft auch im Prime-Abo: der zweite Weg bleibt', vorher: ['B0AUCHPRIM'], meldungen: [[gtiAdresse(14), 'B0AUCHPRIM', [1, 2]]], kanalSeite: 'B0AUCHPRIM', angebot: [{ notiz: 'Abos: crunchyrollde, Prime, zugang=abo' }], erwartet: ['B0AUCHPRIM:-', 'B0FOLGE001:-'] },
+  { id: 900728, name: 'der Titel läuft kostenlos mit Werbung (FVOD): der zweite Weg bleibt', vorher: ['B0AUCHFVOD'], meldungen: [[gtiAdresse(15), 'B0AUCHFVOD', [1, 2]]], kanalSeite: 'B0AUCHFVOD', angebot: [{ notiz: 'Abos: FVOD, crunchyrollde, zugang=abo' }], erwartet: ['B0AUCHFVOD:-', 'B0FOLGE001:-'] },
+  { id: 900729, name: 'die Notiz nennt kein Abo: nicht gewusst, der zweite Weg bleibt', vorher: ['B0OHNEABOS'], meldungen: [[gtiAdresse(16), 'B0OHNEABOS', [1, 2]]], kanalSeite: 'B0OHNEABOS', angebot: [{ notiz: 'Abos: keine Angabe, zugang=abo' }], erwartet: ['B0OHNEABOS:-', 'B0FOLGE001:-'] },
+  { id: 900730, name: 'die Notiz nennt keinen Zugang: nicht gewusst, der zweite Weg bleibt', vorher: ['B0OHNEZUGA'], meldungen: [[gtiAdresse(17), 'B0OHNEZUGA', [1, 2]]], kanalSeite: 'B0OHNEZUGA', angebot: [{ notiz: 'Abos: crunchyrollde' }], erwartet: ['B0OHNEZUGA:-', 'B0FOLGE001:-'] },
+  { id: 900731, name: 'weder Seite noch aufgerufene Adresse stehen am Titel: die erste Folge bleibt sein Prime-Weg', vorher: ['B0ANDERERB'], meldungen: [[gtiAdresse(18), 'B0KANALNEU', [1, 2]]], kanalSeite: 'B0KANALNEU', angebot: [{ notiz: NUR_KANAL }], erwartet: ['B0ANDERERB:-', 'B0FOLGE001:-'] },
+  { id: 900732, name: 'nur ein anderer Titel kennt die Seite als reine Kanal-Seite: der zweite Weg bleibt', vorher: ['B0FREMDKAN'], meldungen: [[gtiAdresse(19), 'B0FREMDKAN', [null]]], kanalSeite: 'B0FREMDKAN', angebot: [{ notiz: NUR_KANAL, titel: 900799 }], erwartet: ['B0FREMDKAN:-', 'B0FOLGE001:de'] },
+  { id: 900733, name: 'von einer Titelseite gemeldet: die aufgerufene Adresse bleibt ein eigener Weg', vorher: ['B0KANALTIT'], meldungen: [[gp('B0AUFGERUG'), 'B0KANALTIT', [1, 2]]], kanalSeite: 'B0KANALTIT', angebot: [{ notiz: NUR_KANAL }], erwartet: ['B0KANALTIT:-', 'B0AUFGERUG:-'] },
+  { id: 900734, name: 'Kanal-Seite mit zweiter Quelle: der neue Weg zeigt auf sie und bleibt (To Love-Ru: Trouble)', vorher: [gtiAdresse(20)], meldungen: [[gtiAdresse(20), 'B0KANALBEL', [1, 2]]], kanalSeite: 'B0KANALBEL', angebot: [{ notiz: NUR_KANAL, belegt: true }], erwartet: [`detail?gti=${GTI(20)}:-`, 'B0KANALBEL:de'] },
   { id: 900722, name: 'Meldung ohne erste Folge legt weiter keinen Weg an', meldungen: [[suche('ohne'), 'B0OHNEFOLG', [1, 2]]], folge: null, erwartet: [] },
   { id: 900723, name: 'die Seite trägt nur einen Handbeleg dieses Titels: der Weg zeigt auf sie', meldungen: [[suche('eigen'), 'B0EIGENHAN', [1, 2]]], belege: [{ url: 'B0EIGENHAN' }], erwartet: ['B0EIGENHAN:de'] },
   { id: 900719, name: 'aufgerufene Titelseite: es bleibt die aufgerufene Adresse', meldungen: [[dp('B0AUFGERUF'), 'B0GELESENN', [1, 2]]], erwartet: ['B0AUFGERUF:de'] },
@@ -162,12 +179,17 @@ async function pruefePhase(): Promise<void> {
   schreibe(join('data', 'amazon-gti-belegt.json'), JSON.stringify({ 'amazon:b0gleichaa': GTI(1), 'amazon:b0gleichbb': GTI(1) }))
   const { uebernehmePrimeMeldungen } = await import('./bau/09-3-0-prime-meldungen.ts')
   const { dubKey } = await import('./lib/dub-confirmed.ts')
-  const kanal = phasenFaelle.filter((f) => f.kanalSeite).map((f) => ({ ...beleg(f.id, gp(f.kanalSeite!), f.kanalSeite), kanalOhneBeleg: true as const }))
+  const kanal = phasenFaelle.filter((f) => f.kanalSeite).flatMap((f) =>
+    (f.angebot ?? OHNE_ANGEBOT).map((a) => {
+      const b = beleg(a.titel ?? f.id, gp(f.kanalSeite!), f.kanalSeite)
+      return { ...b, note: `${b.note}, ${a.notiz} — ACHTUNG: Kanal-Titel`, ...(a.belegt ? {} : { kanalOhneBeleg: true as const }) }
+    }),
+  )
   /* Ein jüngerer Beleg zu einer anderen Seite, sonst überspringt die Phase die Adresse des letzten Belegs. */
   const juenger = phasenFaelle.filter((f) => f.kanalSeite || f.belege).map((f) => beleg(f.id, gp('B0ANDEREXX')))
   const weitere = phasenFaelle.flatMap((f) => (f.belege ?? []).map((b) => ({ ...beleg(b.titel ?? f.id, gp(b.url)), dub: b.dub ?? true })))
   const tot = new Set(phasenFaelle.flatMap((f) => (f.tot ? [gp(f.tot)] : [])))
-  const wege = (f: PhasenFall) => (f.vorher ?? []).map((asin) => ({ platform: 'primevideo', url: gp(asin) }))
+  const wege = (f: PhasenFall) => (f.vorher ?? []).map((asin) => ({ platform: 'primevideo', url: asin.startsWith('https:') ? asin : gp(asin) }))
   const titles = new Map<number, Title>(phasenFaelle.map((f) => [f.id, { id: f.id, slug: `gelesen-${f.id}`, streams: wege(f), ...(f.bezugsweg ? { watchLinks: [{ name: 'Aniverse', url: 'https://aniverse.example/x', kind: 'stream' }, { name: 'Amazon Prime (Crunchyroll)', url: dp(f.bezugsweg), kind: 'stream' }] } : {}) } as unknown as Title]))
   uebernehmePrimeMeldungen({
     titles,

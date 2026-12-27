@@ -5,6 +5,7 @@
 import { decodeEntities, stripHtml } from './feed.ts'
 import { dubBefund, deutschlandBezug } from './sprachbefund.ts'
 import type { PrimeKanalFund } from './anime2you-prime-kanal.ts'
+import type { DiscLinks } from './anime2you-disc-kauf.ts'
 
 /** Mehr liest Claude je Artikel nicht — die Aussagen stehen vor dem Ablauf- und Kommentarteil. */
 export const TEXT_HOECHSTENS = 6000
@@ -49,6 +50,8 @@ export interface Kandidat {
   rubriken?: string[]
   /** Stream-Zeilen mit Prime-Kanal-Link (`anime2you-prime-kanal.ts`), nur aus dem HTML lesbar. */
   primeKanaele?: PrimeKanalFund[]
+  /** Produktseiten der Discs (`anime2you-disc-kauf.ts`), nur aus dem HTML lesbar. */
+  discLinks?: DiscLinks
 }
 
 /** Rubriken der Seite: `articleSection` des Artikel-Knotens im JSON-LD (Liste, Entitäten aufgelöst); leer, wenn die Seite keine nennt oder sie sich geändert hat. */

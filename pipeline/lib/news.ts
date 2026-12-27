@@ -30,6 +30,7 @@ import { pflegeTerminverlauf, type DatiertNews, type TerminGedaechtnis } from '.
 import { bereinigeNews } from './news-bereinigen.ts'
 import { ausgabeKurz } from './news-ausgabe.ts'
 import { addDays, todayIso, toIsoDate } from '../../shared/time.ts'
+import { buendelKennung } from '../../shared/film-kennung.ts'
 import { eindeutschenStaffel } from '../../shared/titles.ts'
 import { hostVon, istApiAdresse } from '../../shared/quelle.ts'
 import { adnApiBeleg } from './beleg-api.ts'
@@ -375,8 +376,6 @@ const kopf = (t: Title) => ({ titel: t })
  */
 const name = (t: Title) => eindeutschenStaffel(t.titleDe ?? t.titleEn ?? t.titleRomaji ?? String(t.id))
 
-const wurzelVon = (t: Title) => t.franchiseId ?? t.id
-
 /*
   1. Erstmals mit deutscher Synchro — **aber erst, wenn man sie an dem Tag auch sehen kann**
   (Daniel, 19.09.2026, an „Witch on the Holy Night": „neu auf deutsch … sollten nur titel
@@ -513,8 +512,8 @@ function datiereMeldungen(roh: RohMeldung[], historie: NewsHistorie, heute: stri
 function gruppiereNachTagUndReihe(datiert: DatiertNews[]): Gruppe[] {
   const gruppen = new Map<string, Gruppe>()
   for (const m of datiert) {
-    const schluessel = `${m.am}|${wurzelVon(m.titel)}`
-    const g = gruppen.get(schluessel) ?? { am: m.am, wurzel: wurzelVon(m.titel), teile: [] }
+    const schluessel = `${m.am}|${buendelKennung(m.titel)}`
+    const g = gruppen.get(schluessel) ?? { am: m.am, wurzel: buendelKennung(m.titel), teile: [] }
     g.teile.push(m)
     gruppen.set(schluessel, g)
   }
@@ -600,10 +599,10 @@ export function baueNews(
   vergissAlte(historie, addDays(heute, -400))
 
   const kopfTitel = new Map<number, Title>()
-  for (const t of titles) if (wurzelVon(t) === t.id) kopfTitel.set(t.id, t)
+  for (const t of titles) if (buendelKennung(t) === t.id) kopfTitel.set(t.id, t)
 
   datiert = ohneDoppelteTakte(ohneDoppelteFolgen(verschmelzeGleicheQuelle(datiert)))
-  datiert.push(...pflegeTerminverlauf({ datiert, nachId, historie, vorherige, name, wurzel: wurzelVon, grenze, heute, nurOriginalton, releases }))
+  datiert.push(...pflegeTerminverlauf({ datiert, nachId, historie, vorherige, name, wurzel: buendelKennung, grenze, heute, nurOriginalton, releases }))
   datiert = haltFelderFest(historie, bereinigeNews(ohneKuenstlicheAnkuendigung(datiert)), vorherige)
 
   const eintraege = gruppiereNachTagUndReihe(datiert).map((g) => eintragVon(g, kopfTitel))

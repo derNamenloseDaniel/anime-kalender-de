@@ -12,6 +12,7 @@ import { releaseStatus } from '@shared/logic.ts'
 import type { Dataset } from './data.ts'
 import { sucheGen, treibe, type Fundstelle, type FundstelleArt, type Suchfeld } from './search.ts'
 import { tvPremiere } from './tv-premiere.ts'
+import { buendelKennung } from '@shared/film-kennung.ts'
 import { anzeigeName, nachAusstrahlung, reihenVertreter } from '@shared/titles.ts'
 import { kostenloseFolgen } from '@shared/kostenlos.ts'
 import { synonymeFuer } from './data.ts'
@@ -545,14 +546,14 @@ export function* titelFuerAnsichtGen(
 export function reihenKopf(quelle: Title[]): (t: Title) => string {
   const nachReihe = new Map<number, Title[]>()
   for (const t of quelle) {
-    const k = t.franchiseId ?? t.id
+    const k = buendelKennung(t)
     const liste = nachReihe.get(k)
     if (liste) liste.push(t)
     else nachReihe.set(k, [t])
   }
   const kopf = new Map<number, Title>()
   for (const [k, mitglieder] of nachReihe) kopf.set(k, reihenVertreter(mitglieder.slice().sort(nachAusstrahlung)))
-  return (t) => anzeigeName(kopf.get(t.franchiseId ?? t.id) ?? t)
+  return (t) => anzeigeName(kopf.get(buendelKennung(t)) ?? t)
 }
 
 export function toggleValue<T>(list: T[], value: T): T[] {

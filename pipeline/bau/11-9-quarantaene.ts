@@ -1,5 +1,5 @@
 import { warn } from '../lib/util.ts'
-import { ladeQuarantaene } from '../lib/quarantaene.ts'
+import { ladeBelegSperren, ladeQuarantaene } from '../lib/quarantaene.ts'
 import { vermerkeGeteilteAdressen } from './geteilte-adressen.ts'
 import type { Release, ReleaseEvent, Title } from '../../shared/types.ts'
 import type { DataMeta, ZurueckgestellterTitel } from '../../shared/meta-typ.ts'
@@ -37,7 +37,10 @@ export function stelleZurueck(
   return ergebnis
 }
 
-/** Nennt die zurückgestellten Titel in `meta.json`; ohne Quarantäne fehlt das Feld (Leser: Bestandsprüfungen, `lib/quarantaene.ts`). */
-export function vermerkeQuarantaene(meta: DataMeta, liste: ZurueckgestellterTitel[]): void {
+/** Nennt die zurückgestellten Titel und Handbelege in `meta.json`; ohne Quarantäne fehlen die Felder (Leser: Bestandsprüfungen, `lib/quarantaene.ts`). */
+export function vermerkeQuarantaene(meta: DataMeta, liste: ZurueckgestellterTitel[], belege = ladeBelegSperren()): void {
   if (liste.length) meta.quarantaene = liste
+  if (!belege.length) return
+  meta.belegeZurueckgestellt = belege
+  warn(`${belege.length} Handbeleg(e) nicht verwendet: ${belege.map((e) => `${e.titleId} an ${e.beleg}`).join(', ')}`)
 }

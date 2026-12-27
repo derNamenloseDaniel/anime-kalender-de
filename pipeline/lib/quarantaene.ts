@@ -5,12 +5,13 @@
 import { readFileSync } from 'node:fs'
 import { markenZeile, type QuarantaeneEintrag } from '../../tools/quarantaene.mjs'
 import type { DataMeta } from '../../shared/types.ts'
+import type { AusgesetzterBeleg } from '../../shared/meta-typ.ts'
 import { readJson } from './util.ts'
 import type { TerminGedaechtnis } from './news-verlauf.ts'
 
 /** Eine Zeilen-Prüfung meldet einen Titel, an dem sie rot ist; `tools/commit-data.sh` stellt ihn dann zurück (höchstens drei). */
-export function melde(titleId: number, pruefung: string, grund: string): void {
-  console.log(markenZeile(titleId, pruefung, grund))
+export function melde(titleId: number, pruefung: string, grund: string, beleg?: string): void {
+  console.log(markenZeile(titleId, pruefung, grund, beleg ? { beleg } : undefined))
 }
 
 /** Die Titel, an denen `verletzt` zutrifft, je mit Marke gemeldet; die Prüfung nennt sie in ihrem Fehler. */
@@ -25,9 +26,19 @@ export function meldeTitel(ids: Iterable<number>, pruefung: string, grund: strin
   for (const id of new Set(ids)) melde(id, pruefung, grund)
 }
 
-/** Was der Bau zurückstellen soll: JSON-Liste in der Datei aus `BAU_QUARANTAENE` (setzt nur `tools/commit-data.sh`); ohne Variable nichts. */
-export function ladeQuarantaene(pfad = process.env.BAU_QUARANTAENE): QuarantaeneEintrag[] {
+/** Die JSON-Liste in der Datei aus `BAU_QUARANTAENE` (setzt nur `tools/commit-data.sh`); ohne Variable nichts. */
+function ladeListe(pfad: string | undefined): QuarantaeneEintrag[] {
   return pfad ? (JSON.parse(readFileSync(pfad, 'utf8')) as QuarantaeneEintrag[]) : []
+}
+
+/** Die Titel, die der Bau zurückstellen soll (ohne die Beleg-Einträge). */
+export function ladeQuarantaene(pfad = process.env.BAU_QUARANTAENE): QuarantaeneEintrag[] {
+  return ladeListe(pfad).filter((e) => !e.beleg)
+}
+
+/** Die Handbelege (Titel und Seite), die der Bau nicht verwenden soll (`lib/beleg-sperre.ts`). */
+export function ladeBelegSperren(pfad = process.env.BAU_QUARANTAENE): AusgesetzterBeleg[] {
+  return ladeListe(pfad).flatMap(({ titleId, beleg, pruefung, grund }) => (beleg ? [{ titleId, beleg, pruefung, grund }] : []))
 }
 
 /** Ohne die Einträge zurückgestellter Titel — für Bau-Schritte, die Titel außerhalb des Hauptbestands führen (`ohne-synchro.json`). */

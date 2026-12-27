@@ -18,6 +18,7 @@ import { NewsBilderFrei } from './news-kachel.tsx'
 /** So viele Einträge eines Bündels stehen offen da: drei (am Rechner eine Zeile), am Handy vor gestern nur einer. */
 const OFFEN = 3
 const OFFEN_HANDY_FERN = 1
+export const offenVorn = (tag: string, gestern: string, breit: boolean): number => (breit || tag >= gestern ? OFFEN : OFFEN_HANDY_FERN)
 
 interface NewsAusgabeProps {
   tag: string
@@ -154,7 +155,7 @@ export function NewsAusgabe({ tag, alle, buendelOffen, schalteBuendel, gesicht, 
             b={b}
             auf={buendelOffen.has(`${tag}|${b.schluessel}`)}
             schalte={() => schalteBuendel(`${tag}|${b.schluessel}`)}
-            offenZahl={rest.filter ? b.liste.length : breit || tag >= gestern ? OFFEN : OFFEN_HANDY_FERN}
+            offenZahl={rest.filter ? b.liste.length : offenVorn(tag, gestern, breit)}
             {...zeilen}
           />
         ))}

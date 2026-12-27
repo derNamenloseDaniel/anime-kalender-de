@@ -32,7 +32,7 @@ const grosse = (news: NewsEintrag[], weg?: (id: number) => boolean): number[] =>
 const zurueck = { zurueckgezogen: { grund: 'x' } }
 
 console.log('\nRang einer Meldung')
-gleich('erste deutsche Fassung vor Ankündigung vor Kino vor weiterem Anbieter vor Disc und Folgen', [m('neu'), m('angekuendigt'), m('offiziell'), m('kino'), m('angekuendigt', undefined, { weiterer: true }), m('neu', undefined, { weiterer: true }), m('disc'), m('folgen'), m('verschoben' as never)].map(artWert), [50, 45, 40, 35, 20, 15, 10, 8, 5])
+gleich('erste deutsche Fassung vor Ankündigung vor Kino vor weiterem Anbieter vor Disc und Folgen', [m('neu'), m('angekuendigt'), m('offiziell'), m('kino'), m('angekuendigt', undefined, { weiterer: true }), m('neu', undefined, { weiterer: true }), m('disc'), m('aktion'), m('folgen'), m('verschoben' as never)].map(artWert), [50, 45, 40, 35, 20, 15, 10, 10, 8, 5])
 gleich('früher schon deutsch zählt wie ein weiterer Anbieter', artWert(m('neu', undefined, { frueher: { x: 1 } })), 15)
 gleich('Fernsehen: Premiere hoch, Wiederholung niedrig', [artWert(m('angekuendigt', undefined, { platform: 'tv', premiere: true })), artWert(m('angekuendigt', undefined, { platform: 'tv' }))], [40, 10])
 gleich('es gilt nicht: zurückgezogen, ersetzt, geschätzt, nur Untertitel', [{}, zurueck, { ersetzt: {} }, { geschaetzt: true }, { omu: 'nur' }, { omu: 'synchro-angekuendigt' }].map((x) => meldungGilt(m('neu', undefined, x))), [true, false, false, false, false, true])
@@ -46,6 +46,7 @@ console.log('\nGroße Kacheln')
   const [da] = aufmacherAus([e(1, [m('neu', '2026-12-25')])], HEUTE)
   pruefe('jetzt da: ohne Frist', da !== undefined && !('tage' in da), da)
   gleich('heute und in 400 Tagen ja; gestern, in 401 Tagen, ohne Tag, nur Monat und Disc nein', grosse([e(1, [m('kino', HEUTE)])]).concat(grosse([e(2, [m('kino', '2028-01-31')])]), grosse([e(3, [m('kino', '2026-12-26')]), e(4, [m('kino', '2028-02-01')]), e(5, [m('kino')]), e(6, [m('kino', '2027-03')]), e(7, [m('disc', '2027-01-03')])])), [1, 2])
+  gleich('ein Termin mit Uhrzeit zählt wie sein Tag', aufmacherAus([e(1, [m('angekuendigt', '2027-01-15T20:15')])], HEUTE).map((x) => x.tage), [19])
   gleich('„jetzt da“ zählt sieben Tage lang', grosse([e(1, [m('neu')], { am: '2026-12-20' }), e(2, [m('neu')], { am: '2026-12-19' })]), [1])
   gleich('eine Ankündigung, solange die Seite sie zeigt', grosse([e(1, [m('kino', '2027-01-19')], { am: '2026-12-13' }), e(2, [m('kino', '2027-01-19')], { am: '2026-12-12' })]), [1])
   gleich('je Titel eine, höchstens zwei je Rubrik, höchstens vier', grosse([1, 2, 3].map((n) => e(n, [m('neu')], { beliebt: 40 - n })).concat(e(1, [m('kino', '2027-01-01')]), [4, 5, 6].map((n) => e(n, [m('kino', '2027-01-10')], { beliebt: 30 - n })), e(7, [m('angekuendigt', '2027-01-10', { platform: 'tv', premiere: true })], { beliebt: 0 }))), [1, 2, 4, 5])
@@ -66,10 +67,11 @@ console.log('\nGesicht je Tag')
     ['2026-12-26', [e(2, [m('neu')], { ...banner, beliebt: 10 }), e(1, [m('neu')], banner)]],
     ['2026-12-25', [e(4, [m('disc')], { ...banner, beliebt: 39 })]],
     ['2026-12-24', [e(5, [m('disc')], { ...banner, beliebt: 40 })]],
+    ['2026-12-23', [e(6, [m('neu')], { ...banner, beliebt: 1 }), e(7, [m('neu')], { ...banner, beliebt: 9 })]],
   ]
   const gesicht = (weg: number[]) => [...gesichterJeTag(tage, new Set(weg))].map(([tag, x]) => `${tag.slice(8)}:${x.titelId}`)
-  gleich('der wichtigste Eintrag mit Banner, jeder Titel nur einmal, erst ab Rang 50', gesicht([]), ['27:1', '26:2', '24:5'])
-  gleich('was ganz oben schon groß steht, nicht noch einmal', gesicht([1]), ['27:2', '24:5'])
+  gleich('der wichtigste Eintrag mit Banner, jeder Titel nur einmal, erst ab Rang 50', gesicht([]), ['27:1', '26:2', '24:5', '23:7'])
+  gleich('was ganz oben schon groß steht, nicht noch einmal', gesicht([1]), ['27:2', '24:5', '23:7'])
 }
 
 console.log('\nSeitenbau')
@@ -123,6 +125,10 @@ console.log('\nBündel eines Tages')
   const kurz = (liste: NewsEintrag[], nur?: 'disc') => buendleTag(liste, nur).map((b) => `${b.ueberschrift}: ${ids(b.liste).join()}`)
   const tv = (n: number, datum: string, anbieter = 'ProSieben MAXX', mehr: object = {}) => e(n, [m('angekuendigt', datum, { platform: 'tv', anbieter })], mehr)
   gleich('Festtag: Sender und Zahl, die Beliebtesten zuerst', kurz([tv(1, '2026-12-31'), tv(2, '2026-12-31', undefined, { beliebt: 30 }), tv(3, '2026-12-31T20:15')]), ['Silvester bei ProSieben MAXX: 3 Titel: 2,1,3'])
+  gleich('jeder Festtag trägt seinen Namen', ['2026-12-24', '2026-12-25', '2026-12-26', '2027-01-01'].map((d) => kurz([1, 2, 3].map((n) => tv(n, `${d}T20:15`)))[0]!.split(' bei ')[0]), ['Heiligabend', 'Weihnachten', 'Weihnachten', 'Neujahr'])
+  gleich('ohne Sender oder Tag kein eigenes Bündel', [...kurz([1, 2, 3].map((n) => e(n, [m('angekuendigt', '2027-01-15', { platform: 'tv' })]))), ...kurz([1, 2, 3].map((n) => e(n, [m('angekuendigt', undefined, { platform: 'tv', anbieter: 'X' })])))], ['3 Titel demnächst im Fernsehen: 1,2,3', '3 Titel demnächst im Fernsehen: 1,2,3'])
+  gleich('drei Zurückgezogene desselben Senders und Tages bleiben unter „zurückgezogen“', kurz([1, 2, 3].map((n) => tv(n, '2027-01-15')).map((x) => ({ ...x, meldungen: x.meldungen.map((y) => ({ ...y, ...zurueck })) }) as NewsEintrag)), ['3 Angaben zurückgezogen: 1,2,3'])
+  gleich('mit Filter bündelt der Kontext der gewählten Art', kurz([1, 2, 3].map((n) => e(n, [m('disc', '2027-01-02'), m('neu', undefined, { platform: 'joyn', weiterer: true })])), 'disc'), ['3 Veröffentlichungen auf Disc im Januar: 1,2,3'])
   gleich('anderer Tag: Wochentag und Datum', kurz([1, 2, 3].map((n) => tv(n, '2027-01-15'))), ['Freitag, 15. Januar bei ProSieben MAXX: 3 Titel: 1,2,3'])
   gleich('zu zweit oder an verschiedenen Tagen und Sendern: gemeinsam „demnächst im Fernsehen“', kurz([tv(1, '2027-01-15'), tv(2, '2027-01-15'), tv(3, '2027-01-16'), tv(4, '2027-01-15', 'ProSieben FUN')]), ['4 Titel demnächst im Fernsehen: 1,2,3,4'])
   gleich('ein einzelner Fernsehtermin', kurz([tv(1, '2027-01-15')]), ['Demnächst im Fernsehen: 1'])

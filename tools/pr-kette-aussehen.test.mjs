@@ -15,10 +15,10 @@ const lies = () => workflowOhneZweitversuch(parse(readFileSync(resolve(import.me
 
 /**
  * Die Teile der Kette (`<skript>[ <scheibe>]`). Nur mit Absicht kürzen: Was hier steht, muss in der Kette laufen.
- * 27.12.2026: Bühne-Messen 3 statt 5 Scheiben, Bühne-Basis 3 statt einer; gemessen wird dasselbe, nur anders verteilt.
+ * 27.12.2026: Bühne-Messen 3 statt 5 Scheiben, Bühne-Basis 3 statt einer, Ansichten am Rechner in drei Teilen; gemessen wird dasselbe, nur anders verteilt.
  */
 const VORHER = [
-  'check:panel', 'check:ansichten-desktop', 'check:ansichten-handy', 'check:cls-erstladen', 'check:cls-wechsel', 'check:einstellungen', 'check:suchhinweis', 'check:filter-tempo',
+  'check:panel', 'check:ansichten-desktop', 'check:ansichten-allein', 'check:ansichten-kanten', 'check:ansichten-handy', 'check:cls-erstladen', 'check:cls-wechsel', 'check:einstellungen', 'check:suchhinweis', 'check:filter-tempo',
   'check:lighthouse', 'check:leerlauf', 'check:buehne-fenster', 'check:buehne-messen 1/3', 'check:buehne-messen 2/3', 'check:buehne-messen 3/3',
   'check:buehne-basis 1/3', 'check:buehne-basis 2/3', 'check:buehne-basis 3/3', 'check:buehne-panel', 'check:kasten',
 ]
@@ -27,7 +27,7 @@ const teile = (jobs) => jobs.aussehen.strategy.matrix.include.flatMap((e) => ein
 const fehlend = (jobs) => VORHER.filter((v) => !teile(jobs).includes(v))
 
 const jetzt = teile(lies())
-assert.equal(VORHER.length, 19)
+assert.equal(VORHER.length, 21)
 assert.deepEqual(fehlend(lies()), [], 'Aussehen-Teil fehlt in der Kette')
 assert.equal(new Set(jetzt).size, jetzt.length, `ein Teil läuft doppelt: ${jetzt}`)
 {

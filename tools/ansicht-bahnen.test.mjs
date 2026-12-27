@@ -96,4 +96,13 @@ assert.deepEqual([abbruch.exitCode, abbruch.beendet], [1, [1]], 'abgebrochen: de
 assert.deepEqual((await lauf(['--handy', 'woche', 'monat', 'datenbank'])).namen, ['Ansichten'], 'am Handy keine Rechner-Prüfungen')
 assert.deepEqual((await lauf(['--docs', 'entdecken'])).namen, ['Ansichten', 'Entdecken', 'Kopfleiste in Entdecken'], 'gewählte Ansicht, Schalter zählen nicht als Ansicht')
 
+// Zwei Jobs der Kette: `--bahnen` und `--allein` ergeben zusammen genau den ganzen Lauf, keine Prüfung doppelt oder verloren.
+{
+  const [bahnen, allein] = [(await lauf(['--bahnen'])).namen, (await lauf(['--allein'])).namen]
+  assert.deepEqual(allein, ['Such-Icon-Fokus', 'Cover-Vorschau'])
+  assert.deepEqual([...bahnen, ...allein].sort(), [...gruen.namen].sort())
+  await assert.rejects(lauf(['--allein', 'news']), /Keine Prüfung gewählt: --allein news/, 'ein leerer Lauf ist nicht grün')
+  await assert.rejects(lauf(['--allein', '--handy']), /Keine Prüfung gewählt/)
+}
+
 console.log(`ansicht-bahnen.test: ok (zwei Bahnen, allein, rot, abgebrochen, ohne Urteil, Exit-Code; ${VORHER.length} Prüfungen am Rechner)`)

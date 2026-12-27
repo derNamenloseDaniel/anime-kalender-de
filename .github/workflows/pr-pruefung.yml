@@ -575,8 +575,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          # „Ansichten“ war mit 596 s der längste Job (Kette zu 588a61c0b, 27.12.2026): Die Kanten-Messungen (166 s) laufen darum nach „Panel“, die beiden
+          # Prüfungen ohne Nebenlast (164 s) nach „Ansichtswechsel“. Je einzeln hintereinander, kein Job kommt dazu.
           - teil: Panel
-            befehl: npm run check:panel
+            befehl: node tools/aussehen-gruppe.mjs --allein "npm run check:panel" "npm run check:ansichten-kanten"
           - teil: Ansichten
             befehl: npm run check:ansichten-desktop
           - teil: Ansichten Handy
@@ -584,7 +586,7 @@ jobs:
           - teil: Erstladen
             befehl: npm run check:cls-erstladen
           - teil: Ansichtswechsel
-            befehl: npm run check:cls-wechsel
+            befehl: node tools/aussehen-gruppe.mjs --allein "npm run check:cls-wechsel" "npm run check:ansichten-allein"
           # Sechs kurze Prüfungen in einem Job (23.12.2026: zusammen rund 210 s, der längste Teil „Ansichten“ rund 820 s). Die Bühnen-Prüfungen schreiben alle
           # buehne-dist/ und teilen sich darum eine Spur; Filter-Tempo misst Zeit und läuft danach allein.
           - teil: Kurze Teile

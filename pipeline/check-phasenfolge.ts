@@ -77,10 +77,18 @@ const LEBT = 'https://www.netflix.com/title/90000712'
 /** Ohne `schedule` überspringt `baueReleases` den Eintrag: Eingabe nicht leer, Ausgabe leer. */
 const OHNE_TERMIN = KURATIERT.replace('  schedule:', '  zeitplan:').replace('    firstEpisodeDate:', '    erster:')
 
+const PRIME_WEG = `- anilistId: 900001
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0PHASEN01
+  dub: true
+  available: true
+  checkedAt: '2026-11-01'
+`
+
 /** Handdateien, die der Bau voraussetzt (ohne sie bricht er mit ENOENT ab). */
 const HAND = ['kino-ankuendigungen.yaml', 'ohne-synchro-von-hand.yaml', 'ankuendigungen.yaml', 'anisearch-ids-hand.yaml', 'fanservice-urteil.yaml', 'shop-wege-falsches-ziel.yaml']
 const wurzel = mkdtempSync(join(tmpdir(), 'phasenfolge-'))
-function fahre(name: string, kuratiertYaml: string, umgebung: Record<string, string> = {}) {
+function fahre(name: string, kuratiertYaml: string, umgebung: Record<string, string> = {}, belege = '') {
   const ordner = join(wurzel, name)
   mkdirSync(join(ordner, 'data', 'cache'), { recursive: true })
   mkdirSync(join(ordner, 'data', 'curated'), { recursive: true })
@@ -89,7 +97,7 @@ function fahre(name: string, kuratiertYaml: string, umgebung: Record<string, str
   writeFileSync(join(ordner, 'data', 'curated', 'probe.yaml'), kuratiertYaml)
   /* Zwei Quellen von „tot“: die Linkprüfung kennt TOT_PRUEFUNG, ein Handbeleg „nicht verfügbar“ kennt TOT_HAND. */
   writeFileSync(join(ordner, 'data', 'link-check.json'), JSON.stringify({ [TOT_PRUEFUNG]: { status: 404, geprueftAm: '2026-11-01' } }))
-  writeFileSync(join(ordner, 'data', 'dub-confirmed.yaml'), `- anilistId: 900001\n  platform: netflix\n  url: ${TOT_HAND}\n  available: false\n  checkedAt: '2026-11-01'\n`)
+  writeFileSync(join(ordner, 'data', 'dub-confirmed.yaml'), `- anilistId: 900001\n  platform: netflix\n  url: ${TOT_HAND}\n  available: false\n  checkedAt: '2026-11-01'\n${belege}`)
   /* Die Markierung eigener Werke läuft in der Folge mit: der Probetitel steht in der Handliste der Spin-offs. */
   writeFileSync(join(ordner, 'data', 'spinoff-von-hand.yaml'), '- ids: [900001]\n  grund: Probe\n  quelle: https://example.org/\n')
   const bau = pathToFileURL(join(import.meta.dirname, 'bau')).href
@@ -99,7 +107,7 @@ function fahre(name: string, kuratiertYaml: string, umgebung: Record<string, str
     `import { ladeQuellen } from '${bau}/01-quellen.ts'
 import { bauePhasenfolge } from '${bau}/phasenfolge.ts'
 const e = bauePhasenfolge(ladeQuellen())
-console.log('ERGEBNIS ' + JSON.stringify({ titel: e.titles.size, releases: e.releases.length, events: e.events.length, totPruefung: e.istTot('${TOT_PRUEFUNG}'), totHand: e.istTot('${TOT_HAND}'), lebt: e.istTot('${LEBT}'), eigenesWerk: e.titles.get(900001)?.eigenesWerk === true }))
+console.log('ERGEBNIS ' + JSON.stringify({ titel: e.titles.size, releases: e.releases.length, events: e.events.length, totPruefung: e.istTot('${TOT_PRUEFUNG}'), totHand: e.istTot('${TOT_HAND}'), lebt: e.istTot('${LEBT}'), eigenesWerk: e.titles.get(900001)?.eigenesWerk === true, plattformen: [e.releases[0]?.platform, ...e.events.map((x) => x.platform)] }))
 `,
   )
   return spawnSync(process.execPath, ['--import', 'tsx', skript], {
@@ -125,6 +133,12 @@ try {
   const rueckweg = fahre('rueckweg', KURATIERT, { REIHEN_QUELLE: 'anilist' })
   const rueckZeile = rueckweg.stdout.split('\n').find((z) => z.startsWith('ERGEBNIS '))
   pruefe('Rückweg REIHEN_QUELLE=anilist markiert eigene Werke ebenfalls', rueckweg.status === 0 && !!rueckZeile && JSON.parse(rueckZeile.slice(9)).eigenesWerk === true, { status: rueckweg.status, log: rueckweg.stdout.slice(-300) })
+
+  /* Der Abschluss macht aus Aniverse den Prime-Kanal; die Termine sind da schon ausgerollt und ziehen nach (27.12.2026). */
+  const kanal = fahre('kanal', KURATIERT.replace('platform: crunchyroll', 'platform: aniverse').replace('    estimated: true\n', ''), {}, PRIME_WEG)
+  const kanalZeile = kanal.stdout.split('\n').find((z) => z.startsWith('ERGEBNIS '))
+  const plattformen: string[] = kanalZeile ? JSON.parse(kanalZeile.slice(9)).plattformen : []
+  pruefe('Aniverse mit Prime-Seite: Release und alle Termine nennen Prime', plattformen.length > 2 && plattformen.every((x) => x === 'primevideo'), { plattformen, stderr: kanal.stderr.slice(-300) })
 
   const leer = fahre('leer', OHNE_TERMIN)
   pruefe('Kuratierter Eintrag ohne Titel: Prozess endet mit Fehler', leer.status !== 0 && !leer.stdout.includes('ERGEBNIS'), { status: leer.status })

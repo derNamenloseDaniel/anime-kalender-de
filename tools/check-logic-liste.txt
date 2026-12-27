@@ -291,6 +291,7 @@ pipeline/check-cr-termine-laufend.ts
 pipeline/check-cr-us-nein-adresse.ts
 pipeline/check-cr-zaehlung.ts
 pipeline/check-cr-zeit-katalog.ts
+pipeline/check-cr-zeit-hand.ts
 pipeline/check-cr-zeit-woche.ts
 pipeline/check-cr-zwillingsblock.ts
 pipeline/check-datei-kennungen.ts
@@ -1304,6 +1305,7 @@ pipeline/check-ohne-jeden-beleg-regel.ts
 pipeline/check-geteilt-vermerk-regel.ts
 pipeline/check-einrollen-kern.ts
 pipeline/check-kalender-start-lasten.ts
+pipeline/check-kalender-status-und-disc.ts
 pipeline/check-premiere-grenzen.ts
 pipeline/check-termin-zustand-grenzen.ts
 pipeline/check-toggo-fenster-grenzen.ts

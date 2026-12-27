@@ -278,18 +278,25 @@ function DiscKasten({
         {termine.length > 0 && ` · ${termine.length}`}
         <BereichAuge auge={auge} bereich={t('kal.imHandel')} klasse="text-ak-leise hover:text-ak-text" />
       </h3>
-      <ul className="flex flex-col">
-        {termine.map((ev) => (
-          <DiscZeile
-            key={ev.id}
-            ev={ev}
-            cover={hidden.has(ev.titleId) ? undefined : data.titleById.get(ev.titleId)?.coverImage}
-            versteckt={hidden.has(ev.titleId)}
-            onOpen={onOpen}
-          />
-        ))}
-      </ul>
+      <DiscListe termine={termine} data={data} hidden={hidden} onOpen={onOpen} />
     </div>
+  )
+}
+
+/** Die Zeilen „Im Handel": eine Liste für jede Ansicht. */
+export function DiscListe({ termine, data, hidden, onOpen }: { termine: ReleaseEvent[]; data: Dataset; hidden: Set<number>; onOpen: (slug: string, date: string) => void }) {
+  return (
+    <ul className="flex flex-col">
+      {termine.map((ev) => (
+        <DiscZeile
+          key={ev.id}
+          ev={ev}
+          cover={hidden.has(ev.titleId) ? undefined : data.titleById.get(ev.titleId)?.coverImage}
+          versteckt={hidden.has(ev.titleId)}
+          onOpen={onOpen}
+        />
+      ))}
+    </ul>
   )
 }
 
@@ -311,6 +318,7 @@ function DiscZeile({
     <li {...zeiger}>
       <button
         type="button"
+        data-schliesst
         onClick={() => onOpen(ev.releaseSlug, ev.date)}
         className="flex w-full cursor-pointer items-center gap-2 rounded-lg py-1 text-left text-[13px] transition hover:bg-ak-flaeche-2"
       >

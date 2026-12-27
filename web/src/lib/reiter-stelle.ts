@@ -84,11 +84,9 @@ export function setzeVermesser(f: (() => Platz) | undefined): void {
   vermesse = f
 }
 
-/** Einmal je Rückkehr: Die Woche steht schon an ihrer alten Stelle, der Sprung zu „heute“ entfällt. */
+/** Rückkehr in den Kalender: Die Woche steht schon an ihrer alten Stelle, der Sprung zu „heute“ entfällt. */
 export function wocheStehtSchon(): boolean {
-  const steht = wocheSteht
-  wocheSteht = false
-  return steht
+  return wocheSteht
 }
 
 /** Woran die Datenbank eine Liste wiedererkennt: alles, was ihren Inhalt oder ihre Reihenfolge ändert. */

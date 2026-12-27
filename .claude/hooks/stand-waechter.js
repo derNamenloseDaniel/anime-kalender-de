@@ -152,7 +152,7 @@ function dateiAufbau(kennung, text, mtime) {
   if (bekannt.some((r, i) => i > 0 && r < bekannt[i - 1])) {
     meldungen.push(`Jetzt-Datei ${kennung}: Abschnitte nicht in der Reihenfolge Aufgabe, Worum, Warum, Permanent, Archiv`)
   }
-  meldungen.push(...warumGrund(kennung, zeilen), ...permanentLeer(kennung, zeilen), ...aufgabeKurzantwort(kennung, zeilen), ...standUndWarnung(kennung, text, mtime))
+  meldungen.push(...warumGrund(kennung, zeilen), ...permanentLeer(kennung, zeilen), ...aufgabeKurzantwort(kennung, zeilen), ...seiteOhneLink(kennung, zeilen), ...standUndWarnung(kennung, text, mtime))
   return meldungen
 }
 
@@ -330,6 +330,19 @@ function waechterAbschnitte(text, jetzt) {
     meldungen.push(`Kopfzeile von ${s[1]}.${s[2]}. ${s[4]}:${s[5]} ist älter als 24 h — Stand erneuern`)
   }
   return meldungen.join('; ')
+}
+
+const FREMDE_SEITE = /Netflix|\bADN\b|Prime|Amazon|Disney|Crunchyroll|Joyn|YouTube|Cloudflare|GitHub|Google|Gmail|Resend|Oracle|PayPal|Webseite|Dashboard|Search Console/
+const SEITE_BESUCHEN = /öffne|aufrufe|anmelde|einlogge|ausschalte|abschalte|einschalte|nachsehe|ansehe/i
+/**
+ * Lässt „Deine Aufgabe“ eine Webseite öffnen, steht dort ihr direkter https-Link (Daniel, 27.12.2026: E179 und E180 „beauftragen mich
+ * eine bestimmte webseite zu öffnen, beinhalten aber nicht den direkt link“). Ob der Link die richtige Seite trifft, prüft der Schreiber.
+ */
+function seiteOhneLink(kennung, zeilen) {
+  const inhalt = abschnittZeilen(zeilen, DATEI_ABSCHNITTE[0])
+  if (!inhalt || inhalt.some((z) => z.includes('https://'))) return []
+  const z = inhalt.find((s) => FREMDE_SEITE.test(s) && SEITE_BESUCHEN.test(s))
+  return z ? [`Jetzt-Datei ${kennung}: „Deine Aufgabe“ lässt eine Webseite öffnen, ohne direkten https-Link auf genau diese Seite`] : []
 }
 
 module.exports = { MAX_ZEILEN, MAX_ALTER, LEER, waechter, aenderungVon, berlinEpoche }

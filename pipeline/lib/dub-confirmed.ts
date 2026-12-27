@@ -23,6 +23,7 @@ import { loadCurated } from './curated.ts'
 import { dubChecksAusTerminen } from './dub-aus-terminen.ts'
 import { kanalJaUeberholtNein, ohneKanalSprache } from './kanal-titel.ts'
 import { istEinzelneBrowserTotmeldung } from './browser-tot-einzeln.ts'
+import { nurAusAdnSprung } from './handbeleg-adn-sprung.ts'
 import { ergaenzeMerkliste, MERKLISTE } from './kanal-merkliste.ts'
 
 export interface DubCheck {
@@ -228,11 +229,12 @@ function eintragGenuegt(item: DubCheck): boolean {
   return true
 }
 
-/** Die Zeilen der Datei unverschmolzen: `verschmelze` behält das jüngste Datum, wer den Tag jeder Prüfung braucht (`synchroPruefungen`), verlöre ihn. */
+/** Die Zeilen der Datei unverschmolzen: `verschmelze` behält das jüngste Datum, wer den Tag jeder Prüfung braucht (`synchroPruefungen`), verlöre ihn. Ein Ja allein aus einem ADN-Sprung ist keine Prüfung. */
 export function roheHandbelege(): Pick<DubCheck, 'anilistId' | 'platform' | 'dub' | 'checkedAt' | 'nurArtikel'>[] {
   if (!existsSync(DATEI)) return []
   const raw = ladeYaml(readFileSync(DATEI, 'utf8'))
-  return Array.isArray(raw) ? (raw as DubCheck[]) : []
+  const nurSprung = nurAusAdnSprung()
+  return Array.isArray(raw) ? (raw as DubCheck[]).filter((e) => !nurSprung(e)) : []
 }
 
 export function ladeHandbelege(): DubCheck[] {
@@ -242,7 +244,8 @@ export function ladeHandbelege(): DubCheck[] {
   const out: DubCheck[] = []
   // Schlüssel (Titel, Plattform, Adresskern) → Platz in `out`; ein Suchlauf je Eintrag war quadratisch.
   const stelle = new Map<string, number>()
-  for (const eintrag of (raw as DubCheck[]).filter((e) => !istEinzelneBrowserTotmeldung(e)).map(ohneKanalSprache)) {
+  const nurSprung = nurAusAdnSprung()
+  for (const eintrag of (raw as DubCheck[]).filter((e) => !istEinzelneBrowserTotmeldung(e) && !nurSprung(e)).map(ohneKanalSprache)) {
     const item = ohneKanalLuecken(eintrag)
     if (!eintragGenuegt(item)) continue
     /**

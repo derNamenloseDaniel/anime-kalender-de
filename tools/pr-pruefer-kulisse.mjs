@@ -4,6 +4,7 @@
  * `gh` ist das Node-Programm unter dem Namen gh; `gh api …`/`gh pr …` laden so die Attrappe `api` bzw. `pr` im Arbeitsordner.
  * Die Attrappe antwortet nur auf die Aufrufe, die der Workflow heute macht (Pfad und Parameter genau), sonst HTTP 404.
  */
+import { workflowOhneZweitversuch } from './checkout-zweitversuch.mjs'
 import { spawnMitLimit } from './kind-mit-limit.mjs'
 import fs from 'node:fs'
 import os from 'node:os'
@@ -146,7 +147,8 @@ function fuehreRunAus(s, i, kontext, ctx) {
 }
 
 /** Führt den Job `opt.job` bis zum Schritt mit der id `opt.ende` (null = alle Schritte) aus; liefert Ausgaben, Dateien, gh-Aufrufe oder `fehler`. */
-function laufeSchritte(wf, ordner, prs, opt) {
+function laufeSchritte(roh, ordner, prs, opt) {
+  const wf = workflowOhneZweitversuch(roh) // der Checkout gelingt hier immer, sein zweiter Versuch entfällt
   const job = wf.jobs?.[opt.job]
   const fremd = [...fremdeSchluessel(wf, SCHLUESSEL.workflow), ...fremdeSchluessel(job, SCHLUESSEL.job)]
   if (fremd.length) return { fehler: `Schlüssel nicht nachgebildet: ${fremd.join(', ')}` }

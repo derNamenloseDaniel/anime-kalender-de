@@ -117,6 +117,7 @@ const DB = '/datenbank/'
 console.log('\nFertig, Schleier, Escape: die Wahl bleibt')
 pruefe('zwei Filter gewählt, Fertig', await lauf([NEWS, DB], auf, waehle('Magie'), waehle('Magie', 'Cartoon'), fertig), { adresse: '/datenbank/#?kw=Magie,Cartoon', kw: ['Magie', 'Cartoon'], offen: false, stelle: 2 })
 pruefe('… der Eintrag gehört danach keinem Fenster mehr', hier().state, null)
+pruefe('… und die Rollstelle bleibt Sache des Browsers', 'scrollRestoration' in verlauf, false)
 pruefe('… danach nimmt ein Zurück die Wahl zurück und bleibt in der Datenbank', await lauf([NEWS, DB], auf, waehle('Magie'), waehle('Magie', 'Cartoon'), fertig, zurueck), { adresse: DB, kw: [], offen: false, stelle: 1 })
 pruefe('… und Vor holt sie wieder', await lauf([NEWS, DB], auf, waehle('Magie'), fertig, zurueck, vor), { adresse: '/datenbank/#?kw=Magie', kw: ['Magie'], offen: false, stelle: 2 })
 pruefe('geteilter Link mit Filter: Zurück führt auf den Filter des Links', await lauf([NEWS, `${DB}#?kw=Magie`], auf, waehle('Magie', 'Cartoon'), fertig, zurueck), { adresse: '/datenbank/#?kw=Magie', kw: ['Magie'], offen: false, stelle: 1 })

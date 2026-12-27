@@ -183,3 +183,13 @@
   grund: 'Erste Folge der Seite B0DZ75H7NL, die am Titel steht: nur im Crunchyroll-Kanal, der Weg ohne Kanal versprach das Prime-Abo'
   beleg: 'https://www.amazon.de/gp/video/detail/B0DZ75H7NL'
   entferntAm: '2026-12-27'
+- anilistId: 204650
+  url: https://animationdigitalnetwork.com/de/video/1311-tougen-anki?s=2
+  grund: 'Folge 1 im ADN-Player am 27.12.2026 nur mit japanischem Ton; das Ja gab nur ADNs Umstellung vom 03.12.2026 wieder'
+  beleg: 'https://animationdigitalnetwork.com/de/video/1311-tougen-anki/32922-folge-1'
+  entferntAm: '2026-12-27'
+- anilistId: 105228
+  url: https://animationdigitalnetwork.com/de/video/1375-dorohedoro
+  grund: 'ADN kündigte Staffel 1 nur mit japanischem Ton an; das Ja gab nur ADNs Umstellung vom 03.12.2026 wieder, es gilt wieder das Nein vom 15.10.2026'
+  beleg: 'https://news.animationdigitalnetwork.com/de/2026/03/16/dorohedoro-staffel-1-jetzt-bei-adn-verfuegbar/'
+  entferntAm: '2026-12-27'

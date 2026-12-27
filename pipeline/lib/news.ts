@@ -173,6 +173,11 @@ function premiereSteht(r: Release): boolean {
   return premiereBelegtTv(r) && !!quelle && (belegeVonRelease(r) ?? []).some((b) => b.url === quelle)
 }
 
+/** Sendetage aus dem TV-Guide neben einem früheren Termin desselben Titels beim selben Sender (`tv-guide-termine.ts`): Die Reihe läuft dort schon, neu ist nichts. */
+const laeuftDortSchon = (r: Release, releases: Release[]): boolean =>
+  Boolean(r.tvLetzteSichtung) &&
+  releases.some((x) => x.platform === 'tv' && x.titleId === r.titleId && x.sender === r.sender && (x.schedule?.firstEpisodeDate ?? '9999') < r.schedule.firstEpisodeDate)
+
 /**
  * **Die Termine als Meldungen** — angekündigt, auf Disc, im Kino, verschoben.
  *
@@ -194,7 +199,7 @@ function terminMeldungen(
     const datum = r.schedule?.firstEpisodeDate
     /* Die Folgen nach einem rückwirkend eingetragenen Start stehen schon in dessen Meldung. */
     const folgetermin = !r.nachtrag && (r.schedule?.firstEpisodeNumber ?? 1) > 1 && releases.some((x) => x.titleId === r.titleId && x.nachtrag)
-    if (datum && !folgetermin) {
+    if (datum && !folgetermin && !laeuftDortSchon(r, releases)) {
       /*
         **„Im Kino" sagt die Plattform, nicht die Art des Werks.**
 

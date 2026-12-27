@@ -18,7 +18,7 @@ const GLEICH_MINUTEN = 10
 const WIDERSPRUCH_TAGE = 7
 
 /** Namen des Guides (als `namensKern`), die zwei Staffeln gehören oder die der Bestand anders schreibt; der Guide zählt über die Staffeln durch, es gilt die erste. */
-const GUIDE_NAMEN: Record<string, number> = {
+export const GUIDE_NAMEN: Record<string, number> = {
   'yashahime princess half demon': 118399,
   'frieren nach dem ende der reise': 154587,
   'magical girl special ops asuka': 103222,

@@ -596,8 +596,8 @@ function releasesEinerQuelle(
   sendungen: TvSendung[],
   titles: Map<number, Title>,
   vorhanden: Release[],
-  wiki: WikiListen = {},
-  nurVollstaendig = false,
+  wiki: WikiListen,
+  nurVollstaendig: boolean,
 ): Release[] {
   sendungen = einzelsendungenBeiSerien(sendungenZuordnen(sendungen, titles, vorhanden, wiki), titles, wiki).behalten
   const belegt = handStart(vorhanden)

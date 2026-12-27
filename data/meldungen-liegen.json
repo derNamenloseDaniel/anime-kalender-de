@@ -916,7 +916,22 @@
    27830,
    27831,
    28100,
-   28102
+   28102,
+   29018,
+   29019,
+   29022,
+   29023,
+   29043,
+   29051,
+   29052,
+   29062,
+   29063,
+   29065,
+   29066,
+   29068,
+   29069,
+   29086,
+   29087
   ],
   "Seite B0B8JJS62B als Verweis an den Titel von Staffel 4 eintragen": [
    27864
@@ -962,7 +977,8 @@
   ],
   "Kein Treffer im Bestand: Seite öffnen, Titel anlegen oder verwerfen": [
    28117,
-   28119
+   28119,
+   29098
   ],
   "Seite B0HNK15V9M als Verweis an den Titel von Staffel 2 eintragen": [
    28136
@@ -1022,6 +1038,81 @@
   ],
   "Seite B0HKCX6TVD als Verweis an den Titel von Staffel 7 eintragen": [
    29000
+  ],
+  "Name stimmt, aber Seite nennt 12 Folgen, der Titel hat 25: den richtigen Titel wählen, die Seite als Verweis eintragen": [
+   29009
+  ],
+  "Name stimmt, aber der Titel gehört zu einer Reihe mit 5 Einträgen, die Staffel der Seite ist nicht bestimmt: den richtigen Titel wählen, die Seite als Verweis eintragen": [
+   29027,
+   29029
+  ],
+  "Name stimmt, aber Seite nennt 1 Folgen, der Titel hat 24: den richtigen Titel wählen, die Seite als Verweis eintragen": [
+   29028,
+   29030,
+   29031,
+   29032,
+   29033,
+   29034,
+   29035,
+   29036,
+   29037,
+   29038,
+   29039,
+   29040
+  ],
+  "Name stimmt, aber Seite nennt 10 Folgen, der Titel hat 25: den richtigen Titel wählen, die Seite als Verweis eintragen": [
+   29045
+  ],
+  "Name stimmt, aber der Titel gehört zu einer Reihe mit 18 Einträgen, die Staffel der Seite ist nicht bestimmt: den richtigen Titel wählen, die Seite als Verweis eintragen": [
+   29046
+  ],
+  "Name stimmt, aber der Titel gehört zu einer Reihe mit 6 Einträgen, die Staffel der Seite ist nicht bestimmt: den richtigen Titel wählen, die Seite als Verweis eintragen": [
+   29055
+  ],
+  "Name stimmt, aber der Titel gehört zu einer Reihe mit 12 Einträgen, die Staffel der Seite ist nicht bestimmt: den richtigen Titel wählen, die Seite als Verweis eintragen": [
+   29058
+  ],
+  "Seite B0H2NR6TYH gehört schon einem anderen Titel: Zuordnung klären (Beleg wird nicht geschrieben)": [
+   29060
+  ],
+  "Name stimmt, aber der Titel gehört zu einer Reihe mit 7 Einträgen, die Staffel der Seite ist nicht bestimmt: den richtigen Titel wählen, die Seite als Verweis eintragen": [
+   29071,
+   29073
+  ],
+  "Name stimmt, aber Seite nennt 1 Folgen, der Titel hat 12: den richtigen Titel wählen, die Seite als Verweis eintragen": [
+   29072,
+   29074,
+   29075,
+   29076,
+   29077,
+   29078,
+   29079,
+   29080,
+   29081,
+   29082,
+   29083,
+   29084
+  ],
+  "Name stimmt, aber Seite nennt 8 Folgen, der Titel hat 500: den richtigen Titel wählen, die Seite als Verweis eintragen": [
+   29089
+  ],
+  "Name stimmt, aber Seite nennt 7 Folgen, der Titel hat 500: den richtigen Titel wählen, die Seite als Verweis eintragen": [
+   29090
+  ],
+  "Name stimmt, aber Seite nennt 2 Folgen, der Titel hat 500: den richtigen Titel wählen, die Seite als Verweis eintragen": [
+   29091
+  ],
+  "Name stimmt, aber Seite nennt 9 Folgen, der Titel hat 500: den richtigen Titel wählen, die Seite als Verweis eintragen": [
+   29092
+  ],
+  "Name stimmt, aber Seite nennt 1 Folgen, der Titel hat 500: den richtigen Titel wählen, die Seite als Verweis eintragen": [
+   29094
+  ],
+  "Name stimmt, aber Seite nennt 4 Folgen, der Titel hat 500: den richtigen Titel wählen, die Seite als Verweis eintragen": [
+   29095
+  ],
+  "Name stimmt, aber der Titel gehört zu einer Reihe mit 4 Einträgen, die Staffel der Seite ist nicht bestimmt: den richtigen Titel wählen, die Seite als Verweis eintragen": [
+   29101
   ],
   "Staffelaufteilung der Seite prüfen": [
    222000200000,

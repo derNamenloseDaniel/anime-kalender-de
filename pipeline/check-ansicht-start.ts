@@ -83,11 +83,11 @@ console.log('\nSchnitt: News')
 console.log('\nSchnitt: Meldungen (`shared/news-fenster.ts`)')
 {
   const verschoben = (datum: string, neu?: string) => ({ art: 'angekuendigt', release: 'r', datum, ...(neu ? { ersetzt: { datum: neu } } : {}) })
-  /* 900011: heute gemeldet, löst eine alte Meldung ab, die ihrerseits eine noch ältere ablöste. 900012: alt, ohne Bezug. 900013: dieselbe Aussage bei einem anderen Titel. 900014: am ersten Tag des Fensters, 900015 am Tag davor. */
+  /* 900011: heute gemeldet, löst eine alte Meldung ab, die ihrerseits eine noch ältere ablöste. 900012: alt, ohne Bezug. 900013: dieselbe Aussage bei einem anderen Titel. 900014: am ersten Tag des Fensters, 900015 am Tag davor; ohne Release löst nichts etwas ab, die alte Meldung zu 900014 zählt nicht. */
   const alle = [
     meldung(900011, HEUTE, verschoben('2027-03-01')), meldung(900014, '2026-12-12', { art: 'neu', platform: 'netflix' }), meldung(900015, '2026-12-11', { art: 'neu', platform: 'netflix' }),
     meldung(900011, '2026-11-20', verschoben('2027-02-01', '2027-03-01')), meldung(900012, '2026-11-10', verschoben('2027-01-01')), meldung(900011, '2026-10-01', verschoben('2027-01-01', '2027-02-01')),
-    meldung(900013, '2026-10-01', { art: 'disc', release: 'r' }), meldung(900016, '2026-09-01', { art: 'neu', platform: 'joyn' }),
+    meldung(900013, '2026-10-01', { art: 'disc', release: 'r' }), meldung(900016, '2026-09-01', { art: 'neu', platform: 'joyn' }), meldung(900014, '2026-09-01', { art: 'neu', platform: 'joyn' }),
   ]
   const auswahl = newsFenster(alle, HEUTE)
   pruefe('14 Tage, der erste Tag eingeschlossen, dazu die Vorgänger einer gezeigten Meldung', gleich(auswahl.map((e) => `${e.titelId} ${e.am}`), [`900011 ${HEUTE}`, '900014 2026-12-12', '900011 2026-11-20', '900011 2026-10-01']), auswahl.map((e) => `${e.titelId} ${e.am}`))

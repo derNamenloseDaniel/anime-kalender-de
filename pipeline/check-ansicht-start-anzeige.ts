@@ -197,6 +197,7 @@ await starte('news', async (stand) => {
 }, 900001)
 await starte('news', async (stand) => {
   pruefe('News trägt Titel und Kino-Releases der Kopfdatei', stand().data?.titleById.has(900001) === true && stand().data?.releasesByTitle.get(900001)?.[0]?.slug === 'k' && stand().data?.meta.titleCount === 7)
+  pruefe('… und die Meldungen, die gekürzte Cover-Adresse ergänzt', stand().data?.news?.map((n) => `${n.titelId} ${n.cover}`).join() === '900011 https://image.tmdb.org/t/p/w500/m1.jpg,900012 https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/m2.jpg', stand().data?.news)
 })
 for (const [was, r] of [['ein geöffneter Titel', { view: 'news', title: 900001 }], ['der Wechsel zur Saison', { view: 'saison' }]] as const) {
   await starte('news', async (stand, wechsle) => {
@@ -336,6 +337,8 @@ console.log('\n„Entdecken“')
     await bilderFertig()
     await runde()
     pruefe('danach kommt der Pool, der Titelbestand noch nicht', gefragt.join() === 'empfehlung.json', gefragt)
+    await bis(() => geladen('empfehlung/Duell.tsx'))
+    pruefe('… und mit ihm das Paket der Schritte, bevor jemand „Los“ drückt', geladen('empfehlung/Duell.tsx') && geladen('empfehlung/Leinwand.tsx') && geladen('empfehlung/Vorschlaege.tsx'))
     const alle = bilder()
     pruefe('und die übrigen Cover, alle an ihrem Platz', alle.join() === MOSAIK.join(), alle)
     pruefe('gewartet wird auf die Bilder der Ansicht', [...wahlen].join() === 'main img', [...wahlen])

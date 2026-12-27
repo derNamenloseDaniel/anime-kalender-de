@@ -437,22 +437,22 @@ globalThis.akNetflixLaufSchreiben = (speicher, schluessel, eintraege) => {
 
 const FERTIG_SCHLUESSEL = 'ak-netflix-fertig'
 
-/** Die abgeschlossenen Titel des Laufs als `Set`, das sich im `sessionStorage` merkt (`add` und `clear` schreiben). */
-globalThis.akNetflixFertigSet = (speicher = sitzungSpeicher()) => {
+/** Titel des Laufs als `Set`, das sich unter `schluessel` im `sessionStorage` merkt (`add` und `clear` schreiben); Vorgabe: die abgeschlossenen. */
+globalThis.akNetflixFertigSet = (speicher = sitzungSpeicher(), schluessel = FERTIG_SCHLUESSEL) => {
   class Fertig extends Set {
     constructor() {
-      super(globalThis.akNetflixLaufLesen(speicher, FERTIG_SCHLUESSEL))
+      super(globalThis.akNetflixLaufLesen(speicher, schluessel))
     }
 
     add(k) {
       super.add(k)
-      globalThis.akNetflixLaufSchreiben(speicher, FERTIG_SCHLUESSEL, [...this])
+      globalThis.akNetflixLaufSchreiben(speicher, schluessel, [...this])
       return this
     }
 
     clear() {
       super.clear()
-      globalThis.akNetflixLaufSchreiben(speicher, FERTIG_SCHLUESSEL, [])
+      globalThis.akNetflixLaufSchreiben(speicher, schluessel, [])
     }
   }
   return new Fertig()

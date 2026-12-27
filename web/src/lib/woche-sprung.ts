@@ -117,7 +117,7 @@ function useSprungBeiAnkunft(
     // Karte öffnet, soll nicht wieder nach unten gerissen werden.
     if (jumpedFor.current === monday || lesestelleFuehrt(days, jumpedFor, monday)) return
     /* Rückkehr aus einem anderen Reiter: Die Woche steht schon, wo der Besucher sie verließ. */
-    if (wocheStehtSchon(monday)) {
+    if (wocheStehtSchon()) {
       jumpedFor.current = monday
       return
     }

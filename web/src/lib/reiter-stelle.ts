@@ -1,5 +1,4 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { startOfWeek } from '@shared/time.ts'
 import type { FilterState } from './filters.ts'
 import type { AppRoute, ViewId } from './router.ts'
 import { BERUEHRUNG } from './lesestelle.ts'
@@ -50,7 +49,7 @@ const werte = new Map<string, number>()
 /** Der nächste Wechsel kommt von einem Klick in der Seite, nicht von Zurück/Vor. */
 let gewollt = false
 let sprung: { y: number; zeit: number } | undefined
-let gemerkteWoche: string | undefined
+let wocheSteht = false
 /** Bricht das Warten auf eine Stelle ab, für die die Seite noch zu kurz ist. */
 let warten: (() => void) | undefined
 let vermesse: (() => Platz) | undefined
@@ -86,10 +85,10 @@ export function setzeVermesser(f: (() => Platz) | undefined): void {
 }
 
 /** Einmal je Rückkehr: Die Woche steht schon an ihrer alten Stelle, der Sprung zu „heute“ entfällt. */
-export function wocheStehtSchon(montag: string): boolean {
-  if (gemerkteWoche !== montag) return false
-  gemerkteWoche = undefined
-  return true
+export function wocheStehtSchon(): boolean {
+  const steht = wocheSteht
+  wocheSteht = false
+  return steht
 }
 
 /** Woran die Datenbank eine Liste wiedererkennt: alles, was ihren Inhalt oder ihre Reihenfolge ändert. */
@@ -137,11 +136,11 @@ function wechsle(alt: Ansicht, neu: Ansicht, stand: Stand, klick: boolean): void
   const andere = alt.view !== neu.view
   if (andere && stand.bereit && !warten) stellen.set(alt.view, { y: stand.y, liste: alt.liste, platz: stand.platz })
   warten?.()
-  gemerkteWoche = undefined
+  wocheSteht = false
   if (!klick || (istKalender(alt.view) && istKalender(neu.view))) return
   const stelle = andere ? stellen.get(neu.view) : undefined
   const passt = stelle?.liste === neu.liste
-  if (neu.view === 'woche' && passt) gemerkteWoche = startOfWeek(neu.liste)
+  wocheSteht = neu.view === 'woche' && passt
   const y = passt ? stelle.y : 0
   /* Oben nach oben: nichts zu tun, und das Setzen erzwänge ein Layout (Tippen in der Suche). */
   if (y > 0 || stand.y > 0) setze(y, stand.springt)

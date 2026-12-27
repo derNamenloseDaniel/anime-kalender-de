@@ -6092,9 +6092,9 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     const nichtAbrufbar = knopf.dataset.tot === 'true'
     const sprachen = sprachenAusFolgen()
     const geladen = geladeneFolgen()
-    // Ein toter Verweis der Prüfliste hat naturgemäß keine Folgen; eine unbekannte Seite meldet ohne gelesene Folge nie "weg"
-    // (der Bau könnte sie per Namen einem Titel zuordnen und dessen Wege aufheben).
-    if (!geladen && (!nichtAbrufbar || eintrag.unbekannt)) {
+    // Ein toter Verweis der Liste hat keine Folgen; eine unbekannte Seite meldet ohne gelesene
+    // Folge nur ihre Sperre (`prime-region.js`).
+    if (!geladen && globalThis.akPrimeLeerAbweisen({ nichtAbrufbar, geladen, eintrag, gesehen, seitenLage, asin, kennungAus })) {
       abweisenMitGrund(globalThis.akPrimeLeerGrund(knopf.textContent))
       return null
     }

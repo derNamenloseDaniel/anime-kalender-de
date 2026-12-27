@@ -2,6 +2,7 @@ import { todayIso } from '../../shared/time.ts'
 import type { Release, Title } from '../../shared/types.ts'
 import { adressGleich, adressKern, type DubCheck } from '../lib/dub-confirmed.ts'
 import { ladeKanalWissen } from '../lib/kanal-wissen.ts'
+import { mitGesperrten } from '../lib/staffelseite-gesperrt.ts'
 import { bestandVorher } from '../lib/bestand-vorher.ts'
 import { kanalTitelOhneBeleg, kanalWegEntfernt, kanalWegVerloren } from '../lib/invarianten-kanal.ts'
 import { kanalAdressenOhneAussage, kanalAdressenOhneBeleg } from '../lib/kanal-titel.ts'
@@ -37,6 +38,6 @@ export function kanalFehler(titles: Iterable<Title>, releases: Release[]): strin
   return [
     ...kanalTitelOhneBeleg(alle, kanalAdressenOhneBeleg(checks), (t) => mitTermin.has(t.id) || deutschLautAnisearch(t)),
     ...kanalWegEntfernt(entfernt, kanalAdressenOhneAussage(checks)),
-    ...kanalWegVerloren(bestandVorher(), alle, kanalAdressenOhneBeleg(checks), primeWegBegruendet(entfernt, checks)),
+    ...kanalWegVerloren(bestandVorher(), alle, kanalAdressenOhneBeleg(checks), primeWegBegruendet(entfernt, mitGesperrten(checks))),
   ]
 }

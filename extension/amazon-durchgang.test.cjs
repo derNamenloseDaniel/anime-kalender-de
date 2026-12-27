@@ -929,8 +929,8 @@ for (const [text, teil, ort] of [
 }
 
 /*
-  Naruto Shippuden (27.12.2026): Staffel 1, 6, 10 und 12 bis 15 abrufbar, die anderen in der Region gesperrt. Gesendet werden nur die
-  abrufbaren; jede gesperrte steht mit wahrem Grund und dem Link ihrer eigenen Staffelseite (samt Query) unter „übersprungen“, nicht unter
+  Naruto Shippuden (27.12.2026): Staffel 1, 6, 10 und 12 bis 15 abrufbar, die anderen in der Region gesperrt. Seit dem Beleg je
+  Staffelseite sendet der Klick auch die gesperrten; hier weist er sie ab (Seite ohne Kennung). Jede abgewiesene steht mit wahrem Grund und dem Link ihrer eigenen Staffelseite (samt Query) unter „übersprungen“, nicht unter
   „selbst prüfen“. Staffel 23 und 24 teilen sich eine ASIN.
 */
 {

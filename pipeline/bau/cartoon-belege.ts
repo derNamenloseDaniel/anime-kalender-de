@@ -1,6 +1,7 @@
-import { dubKey, loadDubChecks, neinHandbelege, type DubCheck } from '../lib/dub-confirmed.ts'
+import { adressGleich, dubKey, loadDubChecks, neinHandbelege, type DubCheck } from '../lib/dub-confirmed.ts'
 import { baueIstTot, type IstTot } from '../lib/adresse-tot.ts'
 import { merkeHandWeg } from '../lib/handbeleg-weg.ts'
+import { mitGesperrten } from '../lib/staffelseite-gesperrt.ts'
 import { loadWatchLinks, type CuratedWatch } from '../lib/curated.ts'
 import { handErstausgabe, ladeErstausgabeVonHand, type ErstausgabeVonHand } from '../lib/erstausgabe-von-hand.ts'
 import type { PlatformId, Title } from '../../shared/types.ts'
@@ -12,9 +13,10 @@ export type CartoonBeleg = Pick<DubCheck, 'anilistId' | 'platform' | 'url' | 'du
  * Erst kommen alle Ja, dann nimmt `neinHandbelege` den Weg nur, wenn das Nein der ganzen Plattform gilt: Ein Nein zu einer anderen
  * Prime-Ausgabe nimmt den Weg einer Ausgabe mit Ja nicht mit (Hazbin Hotel: zwei Ja, ein Nein, das spätere Nein löschte den Prime-Weg ganz).
  * Die Adresse eines Wegs mit Ja kommt aus einer Ja-Zeile; eine Zeile ohne Urteil (Kanal-Ausgabe) überschreibt sie nicht.
+ * `gesperrt` sind die gesperrten Staffelseiten: Sie nehmen nur den Weg mit genau ihrer Adresse.
  * Gibt die Zahl der Ja-Wege zurück.
  */
-export function wendeCartoonBelegeAn(titel: Title[], belege: CartoonBeleg[]): number {
+export function wendeCartoonBelegeAn(titel: Title[], belege: CartoonBeleg[], gesperrt: readonly CartoonBeleg[] = []): number {
   const nachId = new Map(titel.map((t) => [t.id, t]))
   let belegt = 0
   const jaAdresse = new Set<Title['streams'][number]>()
@@ -37,7 +39,8 @@ export function wendeCartoonBelegeAn(titel: Title[], belege: CartoonBeleg[]): nu
     }
   }
   const nein = neinHandbelege(belege)
-  for (const t of titel) t.streams = t.streams.filter((s) => !nein.has(dubKey(t.id, s.platform)))
+  const seiteGesperrt = (t: Title, s: Title['streams'][number]) => gesperrt.some((g) => g.anilistId === t.id && g.platform === s.platform && adressGleich(g.url, s.url))
+  for (const t of titel) t.streams = t.streams.filter((s) => !nein.has(dubKey(t.id, s.platform)) && !seiteGesperrt(t, s))
   return belegt
 }
 
@@ -62,7 +65,7 @@ export function ergaenzeCartoonHandWege(titel: Title[], eintraege: CuratedWatch[
 }
 
 function totLautHandbeleg(): IstTot {
-  return baueIstTot(new Set(loadDubChecks().flatMap((c) => (c.available === false && c.url ? [c.url] : []))), () => false)
+  return baueIstTot(new Set(mitGesperrten(loadDubChecks()).flatMap((c) => (c.available === false && c.url ? [c.url] : []))), () => false)
 }
 
 /**

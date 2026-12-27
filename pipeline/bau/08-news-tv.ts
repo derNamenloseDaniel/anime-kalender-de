@@ -94,10 +94,7 @@ export function ergaenzeTermineAusNewsUndTv({ titles, releases }: {
 
   // --- Termine aus dem TV-Programm (RTL+) -------------------------------------
   // Nach den Handeinträgen: Ein gepflegter TV-Termin kennt die Folgennummern und gewinnt.
-  /* Der Schlüssel „tvde_<sender>+<kennung>" trägt die tv.de-Kennung der Sendung — für den Link zum Programm. */
-  const tvProgramm = Object.entries(
-    readJson<{ sendungen?: Record<string, TvSendung> }>('data/tv-programm.json', {}).sendungen ?? {},
-  ).map(([k, s]) => ({ ...s, kennung: /^tvde_[^+]+\+(\d+)$/.exec(k)?.[1] }))
+  const tvProgramm = programmSendungen()
   const tvFolgenListen = folgenListen(titles)
   /*
     Erst umhängen, dann beides füttern: Die Termine entstehen aus den zugeordneten Sendungen, und
@@ -119,6 +116,12 @@ export function ergaenzeTermineAusNewsUndTv({ titles, releases }: {
   if (ausTv.length) log(`${ausTv.length} TV-Termine aus Programmseiten und TV-Guides: ${ausTv.map((r) => `${r.name} (${r.sender})`).join(', ')}`)
 
   quellenPflegen(releases)
+}
+
+/** Die Sendungen der Programmseiten. Der Schlüssel „tvde_<sender>+<kennung>" trägt die tv.de-Kennung der Sendung — für den Link zum Programm. */
+function programmSendungen(): (TvSendung & { kennung?: string })[] {
+  const { sendungen } = readJson<{ sendungen?: Record<string, TvSendung> }>('data/tv-programm.json', {})
+  return Object.entries(sendungen ?? {}).map(([k, s]) => ({ ...s, kennung: /^tvde_[^+]+\+(\d+)$/.exec(k)?.[1] }))
 }
 
 /** Woher `folgenListen` liest; im Test ersetzt. */

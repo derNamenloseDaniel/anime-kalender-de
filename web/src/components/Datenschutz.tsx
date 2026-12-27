@@ -27,16 +27,16 @@ function BrowserAbschnitte() {
       <Abschnitt titel="Aufruf der Seite">
         <p>
           Diese Seite ist statisch. Sie setzt keine Cookies, kein Tracking, keine Analyse-Werkzeuge und
-          keine Werbenetzwerke ein. Beim Abruf verarbeitet der Hoster GitHub Pages (GitHub Inc., 88
-          Colin P Kelly Jr Street, San Francisco, CA 94107, USA) technisch notwendige Server-Logdaten
-          wie IP-Adresse, Zeitpunkt und aufgerufene Datei. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f
-          DSGVO (berechtigtes Interesse am sicheren Betrieb). GitHub ist nach dem EU-US Data Privacy
-          Framework zertifiziert und sichert zusätzlich Standardvertragsklauseln zu, nachzulesen in
-          den{' '}
-          <a className="underline" href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">
-            Datenschutzbestimmungen
+          keine Werbenetzwerke ein. Beim Abruf verarbeitet der Hoster Cloudflare (Cloudflare, Inc., 101
+          Townsend Street, San Francisco, CA 94107, USA) technisch notwendige Server-Logdaten wie
+          IP-Adresse, Zeitpunkt und aufgerufene Datei. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO
+          (berechtigtes Interesse am sicheren Betrieb). Cloudflare ist nach dem EU-US Data Privacy
+          Framework zertifiziert, es besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO.
+          Mehr dazu in der{' '}
+          <a className="underline" href="https://www.cloudflare.com/privacypolicy/">
+            Datenschutzerklärung
           </a>{' '}
-          von GitHub.
+          von Cloudflare.
         </p>
       </Abschnitt>
 

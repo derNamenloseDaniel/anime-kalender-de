@@ -120,7 +120,10 @@ function bestandLauf(satz: string, id = 1, umgebung: Record<string, string> = LO
     writeFileSync(join(kulisse, 'public/data/cartoons.json'), JSON.stringify([{ id: -900001, titleEn: 'A' }, { id: -900456, titleDe: 'Titel Zwei' }, { id: -900457, titleEn: 'B' }]))
     /* 900456 % 32 = 8 */
     writeFileSync(join(kulisse, 'public/data/synopses/c8.json'), '{"-900456":{"de":"Ein Hund und seine Freunde retten jeden Tag die kleine Stadt am Meer."}}')
-    writeFileSync(join(kulisse, HANDLUNG_SATZ_ORDNER, 'teil-01.yaml'), `- id: ${id}\n  satz: ${satz}\n  quellen: [aniSearch]\n  geprueftAm: 2026-11-26\n`)
+    /* Drei westliche Filme, der gemeinte in der Mitte; 100900002 % 32 = 2 */
+    writeFileSync(join(kulisse, 'public/data/animationsfilme.json'), JSON.stringify([{ id: -100900001, titleEn: 'C' }, { id: -100900002, titleDe: 'Film Zwei' }, { id: -100900003, titleEn: 'D' }]))
+    writeFileSync(join(kulisse, 'public/data/synopses/c2.json'), '{"-100900002":{"de":"Ein Junge reist heimlich in das Reich der Toten um seinen Ahnen zu finden."}}')
+    writeFileSync(join(kulisse, HANDLUNG_SATZ_ORDNER, 'filme-01.yaml'), `- id: ${id}\n  satz: ${satz}\n  quellen: [aniSearch]\n  geprueftAm: 2026-11-26\n`)
     const r = spawnSync(process.execPath, ['--import', 'tsx', fileURLToPath(new URL('./check-handlung-satz-bestand.ts', import.meta.url))], { env: { ...process.env, ...umgebung, AK_ROOT: kulisse }, encoding: 'utf8', timeout: 60000 })
     return { status: r.status, aus: `${r.stdout}${r.stderr}` }
   } finally {
@@ -152,6 +155,11 @@ const cartoonTitel = bestandLauf('Titel Zwei', -900456)
 pruefe('Bestandswächter: Cartoon-Satz gleich Titel ist ein Verstoß', cartoonTitel.status === 1 && cartoonTitel.aus.includes('nur der Titel'), `${cartoonTitel.status} ${cartoonTitel.aus.slice(-300)}`)
 const cartoonFremd = bestandLauf('Ein Satz ohne Titel.', -900999)
 pruefe('Bestandswächter: unbekannter Cartoon wird mit seiner Kennung gewarnt', cartoonFremd.status === 0 && /WARNUNG .*: -900999$/m.test(cartoonFremd.aus), `${cartoonFremd.status} ${cartoonFremd.aus.slice(-300)}`)
+
+const filmSauber = bestandLauf('Ein Kind sucht seine Familie bei den Verstorbenen.', -100900002)
+pruefe('Bestandswächter: Film mit eigenem Satz ist bekannt, ohne Befund', filmSauber.status === 0 && !filmSauber.aus.includes('WARNUNG'), `${filmSauber.status} ${filmSauber.aus.slice(-300)}`)
+const filmNah = bestandLauf('Er reist heimlich in das Reich der Toten.', -100900002)
+pruefe('Bestandswächter: Film-Satz zu nah am TMDB-Text ist ein Verstoß mit seiner Kennung', filmNah.status === 1 && filmNah.aus.includes('gleich mit de') && filmNah.aus.includes('"titleId":-100900002'), `${filmNah.status} ${filmNah.aus.slice(-300)}`)
 
 /* Die echten Dateien: Struktur muss stimmen (Bestand: `check-handlung-satz-bestand.ts`). */
 const echt = satzDateiFehler(ladeSaetze())

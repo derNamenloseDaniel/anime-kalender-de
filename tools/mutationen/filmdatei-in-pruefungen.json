@@ -3,5 +3,6 @@
   { "name": "Verwaiste Termine: westliche Titel weg", "aenderungen": [{ "datei": "pipeline/lib/verwaiste-termine.ts", "suche": ", ...westlicheIds]", "ersetze": "]" }], "tests": ["npx tsx pipeline/check-qualitaet-verwaiste-lauf.ts"] },
   { "name": "Auslieferung: Kennzeichen der westlichen Titel ungeprüft", "aenderungen": [{ "datei": "pipeline/bau/auslieferung-pruefen.ts", "suche": ", ...liesWestliche()]", "ersetze": ", ...auslieferung.cartoons]" }], "tests": ["npx tsx pipeline/check-dub-abgeleitet-lauf.ts"] },
   { "name": "Auslieferung: Filmdatei ohne Suchlink-Prüfung", "aenderungen": [{ "datei": "pipeline/bau/auslieferung-pruefen.ts", "suche": "'cartoons.json', 'animationsfilme.json']", "ersetze": "'cartoons.json']" }], "tests": ["npx tsx pipeline/check-dub-abgeleitet-lauf.ts"] },
-  { "name": "Patch Notes: Filme der Basis fehlen", "aenderungen": [{ "datei": "pipeline/lib/patchnotes-titel-pr.ts", "suche": ", ...lesen('animationsfilme.json')]", "ersetze": "]" }], "tests": ["npx tsx pipeline/check-patchnotes-titel-ablauf.ts"] }
+  { "name": "Patch Notes: Filme der Basis fehlen", "aenderungen": [{ "datei": "pipeline/lib/patchnotes-titel-pr.ts", "suche": ", ...lesen('animationsfilme.json')]", "ersetze": "]" }], "tests": ["npx tsx pipeline/check-patchnotes-titel-ablauf.ts"] },
+  { "name": "Handlungs-Wächter kennt die Filme nicht", "aenderungen": [{ "datei": "pipeline/check-handlung-satz-bestand.ts", "suche": "...liesWestliche()]", "ersetze": "...readJson<Title[]>('public/data/cartoons.json', [])]" }], "tests": ["npx tsx pipeline/check-handlung-satz.ts"] }
 ]

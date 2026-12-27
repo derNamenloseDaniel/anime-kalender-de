@@ -11,7 +11,8 @@ import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import type { StreamLink, Title } from '../shared/types.ts'
 import { neinHandbelege } from './lib/dub-confirmed.ts'
-import { amazonKanal, ergaenzeAboWege, handJaOhneAdresse } from './bau/11-2-3-abo-wege.ts'
+import { amazonKanal, istAmazonKanal } from './lib/amazon-kanal-name.ts'
+import { ergaenzeAboWege, handJaOhneAdresse } from './bau/11-2-3-abo-wege.ts'
 
 const GEORGIE = 'https://www.amazon.de/dp/B0DMHSFLGQ'
 const UTENA = 'https://animationdigitalnetwork.com/de/video/1338'
@@ -79,6 +80,8 @@ if (process.argv[2] === '--kind') {
   pruefe('amazonKanal: Crunchyroll behält den Namen', amazonKanal('Crunchyroll Amazon Channel') === 'Crunchyroll')
   pruefe('amazonKanal: RTL+ Max behält den Namen (nicht RTL+)', amazonKanal('RTL+ Max Amazon Channel') === 'RTL+ Max')
   pruefe('amazonKanal: kein Kanal → undefined', amazonKanal('Amazon Prime Video') === undefined && amazonKanal('Crunchyroll') === undefined)
+  pruefe('istAmazonKanal: „ProSieben Fun“ und „ProSieben FUN“ sind derselbe Kanal', istAmazonKanal('ProSieben Fun Amazon Channel', 'ProSieben FUN'))
+  pruefe('istAmazonKanal: RTL+ ist nicht RTL+ Max, Crunchyroll selbst kein Kanal', !istAmazonKanal('RTL+ Max Amazon Channel', 'RTL+') && !istAmazonKanal('Crunchyroll', 'Crunchyroll'))
   pruefe('Kanal ohne Prime-Weg: primevideo mit Kanalname, nie RTL+', kurz(abo(titel(900001), [kanalAngebot('RTL+ Max Amazon Channel')])) === 'primevideo|RTL+ Max|abo')
   pruefe('Kanal Aniverse: primevideo|aniverse', kurz(abo(titel(900002), [kanalAngebot('Aniverse Amazon Channel')])) === 'primevideo|aniverse|abo')
   const zwei = abo(titel(900003), [kanalAngebot('Aniverse Amazon Channel'), kanalAngebot('Anime Digital Network Amazon Channel')])

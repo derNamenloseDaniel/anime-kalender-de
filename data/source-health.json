@@ -5,10 +5,9 @@
     "lastCount": 0
   },
   "anime2you": {
-    "lastOk": "2026-12-27T07:04:08.808Z",
-    "lastRun": "2026-12-27T08:02:14.067Z",
-    "lastCount": 0,
-    "lastError": "Abruf gescheitert (alle Feeds): https://www.anime2you.de/streaming-news/feed/: HTTP 403"
+    "lastOk": "2026-12-27T09:02:43.085Z",
+    "lastRun": "2026-12-27T09:02:43.085Z",
+    "lastCount": 41
   },
   "anisearch": {
     "lastOk": "2026-12-27T06:01:50.205Z",
@@ -21,8 +20,8 @@
     "lastCount": 125
   },
   "crunchyroll-dub": {
-    "lastOk": "2026-12-26T15:02:31.736Z",
-    "lastRun": "2026-12-26T15:02:31.736Z",
+    "lastOk": "2026-12-27T09:02:21.396Z",
+    "lastRun": "2026-12-27T09:02:21.396Z",
     "lastCount": 1167
   },
   "anime-offline-database": {
@@ -119,9 +118,9 @@
     "leerSeit": "2026-12-27T08:48:53.641Z"
   },
   "crunchyroll-neu": {
-    "lastOk": "2026-12-27T08:02:03.022Z",
-    "lastRun": "2026-12-27T08:02:03.022Z",
-    "lastCount": 265
+    "lastOk": "2026-12-27T09:02:00.038Z",
+    "lastRun": "2026-12-27T09:02:00.038Z",
+    "lastCount": 266
   },
   "cartoons": {
     "lastOk": "2026-12-27T04:18:15.083Z",
@@ -140,8 +139,8 @@
     "lastCount": 2
   },
   "tv-programm": {
-    "lastOk": "2026-12-27T08:02:17.292Z",
-    "lastRun": "2026-12-27T08:02:17.292Z",
+    "lastOk": "2026-12-27T09:02:46.696Z",
+    "lastRun": "2026-12-27T09:02:46.696Z",
     "lastCount": 305
   },
   "tv-de": {
@@ -176,10 +175,9 @@
     "lastCount": 3
   },
   "crunchyroll-woche": {
-    "lastOk": "2026-12-27T07:03:35.376Z",
-    "lastRun": "2026-12-27T08:02:00.544Z",
-    "lastCount": 0,
-    "lastError": "Kein Wochenprogramm-Artikel in der Kategorie gefunden"
+    "lastOk": "2026-12-27T09:01:57.507Z",
+    "lastRun": "2026-12-27T09:01:57.507Z",
+    "lastCount": 46
   },
   "adn-news": {
     "lastOk": "2026-12-27T04:09:24.804Z",
@@ -187,8 +185,8 @@
     "lastCount": 55
   },
   "messbelege": {
-    "lastOk": "2026-12-27T08:02:16.430Z",
-    "lastRun": "2026-12-27T08:02:16.430Z",
+    "lastOk": "2026-12-27T09:02:45.531Z",
+    "lastRun": "2026-12-27T09:02:45.531Z",
     "lastCount": 0,
     "leerSeit": "2026-11-06T18:01:33.610Z"
   },

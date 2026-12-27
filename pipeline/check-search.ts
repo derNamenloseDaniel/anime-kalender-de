@@ -54,6 +54,18 @@ console.log('Wortweise Suche (Stufe 1):')
   pruefe('Wortreihenfolge ist gleichgültig', enthaelt(b, AESTHETICA), b.length)
 }
 
+console.log('\nTippabstand und Buchstabenpaare an festen Wörtern:')
+{
+  const lang = String.fromCharCode(...Array.from({ length: 130 }, (_, i) => 0x4e00 + i))
+  const trifft = (q: string, name: string) => sucheZweistufig([name], q, () => [], (n) => [n]).length === 1
+  pruefe('ein Tippfehler in einem kurzen Wort trifft', trifft('blaech', 'bleach') === false && trifft('bleech', 'bleach'))
+  pruefe('ein fehlender und ein überzähliger Buchstabe treffen', trifft('narto', 'naruto') && trifft('narrto', 'naruto'))
+  pruefe('zwei Tippfehler treffen erst ab sieben Zeichen', trifft('vamqxre', 'vampire') && !trifft('naqxto', 'naruto'))
+  pruefe('60 % gemeinsame Buchstabenpaare treffen trotz drei Tippfehlern', trifft('xhigekinokyojxnx', 'shigekinokyojin') && !trifft('xhxgxkxnxkyojin', 'shigekinokyojin'))
+  pruefe('doppelte Buchstabenpaare zählen einmal', !trifft('nananananaba', 'nanaxyzuvw'))
+  pruefe('ein Wort über 64 Zeichen wird ganz verglichen', trifft('x' + lang.slice(1), lang) && !trifft(lang, lang.slice(0, 64) + String.fromCharCode(...Array.from({ length: 66 }, (_, i) => 0x5e00 + i))))
+}
+
 console.log('\nTippfehler und Eindeutschung (Stufe 2):')
 {
   const a = suche('ästhetik')

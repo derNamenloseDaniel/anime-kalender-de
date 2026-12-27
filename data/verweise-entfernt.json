@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-27T15:36:37.337Z",
+  "stand": "2026-12-27T16:51:26.538Z",
   "verweise": [
     {
       "titleId": 99629,
@@ -6536,6 +6536,17 @@
       "letzterWeg": true
     },
     {
+      "titleId": 105228,
+      "titel": "Dorohedoro",
+      "plattform": "adn",
+      "url": "https://animationdigitalnetwork.com/de/video/1375-dorohedoro",
+      "seriesId": null,
+      "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
+      "geprueftAm": null,
+      "entferntAm": "2026-12-27",
+      "letzterWeg": false
+    },
+    {
       "titleId": 105334,
       "titel": "Fruits Basket",
       "plattform": "crunchyroll",
@@ -7992,6 +8003,17 @@
       "titel": "Tougen Anki: Nikko Kegon Falls Arc",
       "plattform": "crunchyroll",
       "url": "https://www.crunchyroll.com/de/series/GP5HJ84D2/tougen-anki",
+      "seriesId": null,
+      "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
+      "geprueftAm": null,
+      "entferntAm": "2026-12-27",
+      "letzterWeg": false
+    },
+    {
+      "titleId": 204650,
+      "titel": "Tougen Anki: Nikko Kegon Falls Arc",
+      "plattform": "adn",
+      "url": "https://animationdigitalnetwork.com/de/video/1311-tougen-anki?s=2",
       "seriesId": null,
       "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
       "geprueftAm": null,

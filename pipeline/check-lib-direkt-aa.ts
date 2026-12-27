@@ -726,7 +726,7 @@ async function pruefeSchreibeLueckenListen(): Promise<void> {
   gleich('schreibeLueckenListen: Liste A leer und Liste B mit dem leeren Titel beim Feld Cover SD', [e[0]!.a.length, e[0]!.b.map((z) => [z.t.id, z.grund])], [0, [[2, 'kein Cover']]])
   gleich('schreibeLueckenListen: 15 Feldlisten plus Übersicht liegen im Ordner', readdirSync(ordner).length, 16)
   const cover = readFileSync(join(ordner, 'cover-sd.md'), 'utf8')
-  gleich('schreibeLueckenListen: Feldliste nennt Stand, Zahl und die Zeile des Titels (Klammern und Strich entschärft)', [cover.includes('Stand 2026-12-08. Fehlt bei 1 von 2 Titeln des Hauptbestands.'), cover.includes('| [Be/ta x](https://anime-kalender.de/#/woche?t=502) | 502 | – | 0 | – | kein Cover | – |')], [true, true])
+  gleich('schreibeLueckenListen: Feldliste nennt Stand, Zahl und die Zeile des Titels (Klammern und Strich entschärft)', [cover.includes('Stand 2026-12-08. Fehlt bei 1 von 2 Titeln des Hauptbestands.'), cover.includes('| [Be/ta x](https://anime-kalender.de/t/502/) | 502 | – | 0 | – | kein Cover | – |')], [true, true])
   const uebersicht = readFileSync(join(ordner, '00-uebersicht.md'), 'utf8')
   gleich('schreibeLueckenListen: Übersicht nennt Hauptbestand und Zeile des Feldes', [uebersicht.includes('Hauptbestand 2 Titel: Liste A 1, Liste B 1.'), uebersicht.includes('| [Cover SD](cover-sd.md) | Pflicht | 2 | 0 | 1 | 1 |')], [true, true])
   gleich('schreibeLueckenListen: Beleg-Feld gilt nur für Titel mit Termin (1 von 2) und ist dort erfüllt', [e[9]!.feld.datei, e[9]!.gilt, e[9]!.a.length + e[9]!.b.length], ['beleg-bild.md', 1, 0])

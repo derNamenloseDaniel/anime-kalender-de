@@ -1,0 +1,10 @@
+[
+  {"name":"Kontrolle (unmutiert)","aenderungen":[],"tests":["node extension/netflix-stand-ziele.test.cjs","node extension/netflix-stand.test.cjs"]},
+  {"name":"Abgleich nicht verdrahtet","aenderungen":[{"datei":"extension/melder.js","suche":"akNetflixStandEinarbeiten(offeneTitel, netflix.ziele)","ersetze":"new Set(netflix.ziele.map((z) => z.url))"}],"tests":["node extension/netflix-stand-ziele.test.cjs"]},
+  {"name":"Paket-Eintrag wird überschrieben","aenderungen":[{"datei":"extension/netflix-stand-ziele.js","suche":" || liste[id] !== undefined","ersetze":""}],"tests":["node extension/netflix-stand-ziele.test.cjs"]},
+  {"name":"Titel ohne Namen kommt dazu","aenderungen":[{"datei":"extension/netflix-stand-ziele.js","suche":" || !z.titel","ersetze":""}],"tests":["node extension/netflix-stand-ziele.test.cjs"]},
+  {"name":"Wiedervorlage verliert ihren Zustand","aenderungen":[{"datei":"extension/netflix-stand-ziele.js","suche":"z.seit ? 'erneut' : 'melden'","ersetze":"'melden'"}],"tests":["node extension/netflix-stand-ziele.test.cjs"]},
+  {"name":"Platzhalter ohne Marke","aenderungen":[{"datei":"extension/netflix-stand-ziele.js","suche":"nurStand: true, ","ersetze":""}],"tests":["node extension/netflix-stand-ziele.test.cjs"]},
+  {"name":"Platzhalter belegt Staffel 1","aenderungen":[{"datei":"extension/netflix-staffel-sicher.js","suche":" || eigene[0].nurStand","ersetze":""}],"tests":["node extension/netflix-stand-ziele.test.cjs"]},
+  {"name":"Stand: kein Takt nach dem Laden","aenderungen":[{"datei":"extension/netflix-stand.js","suche":"    .then(() => (o.takt === 0 ? undefined : stand.takt()))\n","ersetze":""}],"tests":["node extension/netflix-stand.test.cjs"]}
+]

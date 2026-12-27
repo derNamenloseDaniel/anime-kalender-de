@@ -137,7 +137,7 @@ export function lastEpisodeDate(release: Release): string | undefined {
   let guard = 0
   while (produced < letzte && guard++ < 400) {
     date = sendeplatz(s, date, 1)
-    if (!skips.has(date)) produced++
+    if (!skips.has(date)) produced += s.folgenJeSendetag ?? 1
   }
   return date
 }
@@ -558,7 +558,7 @@ function folgenDatum(s: Plan, anchors: Stuetzpunkt[], skips: Set<string>, first:
   }
 
   return anchor
-    ? (nachOriginalFrei(s, episode, anchor, skips) ?? sendeplatz(s, anchor.date, episode - anchor.episode, skips))
+    ? (nachOriginalFrei(s, episode, anchor, skips) ?? sendeplatz(s, anchor.date, Math.ceil((episode - anchor.episode) / (s.folgenJeSendetag ?? 1)), skips))
     : sendeplatz(s, ersterSendeplatz(s, skips), episode - first, skips)
 }
 
@@ -716,7 +716,7 @@ function schiebeGleichTagFolgen(events: ReleaseEvent[], slug: string, s: NonNull
     let schutz = 0
     while (
       schutz++ < 60 &&
-      events.some((a) => a !== ev && a.date === ev.date && (a.episode ?? 0) < (ev.episode ?? 0))
+      events.filter((a) => a !== ev && a.date === ev.date && (a.episode ?? 0) < (ev.episode ?? 0)).length >= (s.folgenJeSendetag ?? 1)
     ) {
       const weiter = sendeplatz(s, ev.date, 1, skips)
       /* Hinter einem belegten Ende wird nichts mehr angesetzt — dort gilt der Abbruch von oben. */

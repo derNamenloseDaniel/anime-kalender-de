@@ -16,3 +16,4 @@ Teile von `docs/wissen/quellen.md`, neue Abschnitte. Einstieg: [quellen.md](../q
 - [Anime2You: Der Tag steht über der Programmliste (27.12.2026)](anime2you-tag-ueber-der-programmliste-27-12-2026.md)
 - [Anime2You: Verlag der Disc aus Überschrift und Vorspann (27.12.2026, N164)](anime2you-disc-verlag-27-12-2026.md)
 - [Anime2You-Lesungen bleiben bis zu ihrem Termin (27.12.2026)](anime2you-lesungen-bis-zum-termin-27-12-2026.md)
+- [ADN: `vde` aus einer Umstellung ist kein Beleg, auch nicht im Handbeleg (27.12.2026)](adn-vde-umstellung-kein-beleg-27-12-2026.md)

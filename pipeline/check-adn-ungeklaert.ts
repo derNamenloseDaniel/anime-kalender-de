@@ -31,7 +31,7 @@ function pruefe(name: string, bedingung: boolean, gefunden?: unknown): void {
 console.log('\nFestgehaltene Wechsel (eingefroren, Stand 24.12.2026)')
 const echt = JSON.parse(readFileSync(resolve(import.meta.dirname, 'fixtures', 'adn-ungeklaert-sprung.json'), 'utf8')) as UngeklaertDatei
 const urteil = ungeklaerteFolgen({ tage: Object.fromEntries(Object.entries(echt.tage).filter(([tag]) => tag <= '2026-12-24')) })
-pruefe('498 Folgen setzen keinen Termin', urteil.entfaellt.size === 498, urteil.entfaellt.size)
+pruefe('534 Folgen setzen keinen Termin', urteil.entfaellt.size === 534, urteil.entfaellt.size)
 pruefe('11 Folgen (Tougen Anki Staffel 2) bleiben mit „Synchro offen“', urteil.offen.size === 11 && urteil.offen.has(32922) && urteil.offen.has(32930), [...urteil.offen])
 
 console.log('\nGrenzen')
@@ -40,26 +40,28 @@ const folgen = (n: number, am = '2026-01-01', ab = 1, staffel = '1'): Wechsel['f
   Object.fromEntries(Array.from({ length: n }, (_, i) => [String(ab + i), { am, staffel }]))
 const tag = (...reihen: Wechsel[]): UngeklaertDatei => ({ tage: { [TAG]: Object.fromEntries(reihen.map((w, i) => [String(i + 1), w])) } })
 const zahl = (d: UngeklaertDatei) => ungeklaerteFolgen(d).entfaellt.size
-pruefe('6 alte Folgen in einer teils deutschen Reihe: Sprung', zahl(tag({ vorher: true, folgen: folgen(6) })) === 6)
-pruefe('5 alte Folgen: kein Sprung', zahl(tag({ vorher: true, folgen: folgen(5) })) === 0)
-pruefe('39 Folgen ohne früheres Deutsch: kein Sprung', zahl(tag({ vorher: false, folgen: folgen(39) })) === 0)
-pruefe('40 am Tag über zwei Reihen: Sprung, auch die kleine', zahl(tag({ vorher: false, folgen: folgen(39) }, { vorher: false, folgen: folgen(1, '2026-01-01', 100) })) === 40)
-pruefe('genau 14 Tage alt zählt nicht als alt', zahl(tag({ vorher: true, folgen: folgen(6, '2026-11-19') })) === 0)
-pruefe('15 Tage alt zählt', zahl(tag({ vorher: true, folgen: folgen(6, '2026-11-18') })) === 6)
-const laufend = ungeklaerteFolgen(tag({ vorher: true, folgen: { ...folgen(6), ...folgen(1, '2026-11-30', 7), ...folgen(2, '2026-01-01', 20, '2') } }))
+pruefe('6 alte Folgen in einer Reihe: Sprung, auch ohne früheres Deutsch', zahl(tag({ folgen: folgen(6) })) === 6)
+pruefe('5 alte Folgen: kein Sprung', zahl(tag({ folgen: folgen(5) })) === 0)
+const klein = (n: number) => Array.from({ length: n }, (_, i) => ({ folgen: folgen(5, '2026-01-01', 1 + 10 * i) }))
+pruefe('35 am Tag in sieben Reihen zu je 5: kein Sprung', zahl(tag(...klein(7))) === 0)
+pruefe('39 am Tag: kein Sprung', zahl(tag(...klein(7), { folgen: folgen(4, '2026-01-01', 90) })) === 0)
+pruefe('40 am Tag über lauter kleine Reihen: Sprung', zahl(tag(...klein(8))) === 40)
+pruefe('genau 14 Tage alt zählt nicht als alt', zahl(tag({ folgen: folgen(6, '2026-11-19') })) === 0)
+pruefe('15 Tage alt zählt', zahl(tag({ folgen: folgen(6, '2026-11-18') })) === 6)
+const laufend = ungeklaerteFolgen(tag({ folgen: { ...folgen(6), ...folgen(1, '2026-11-30', 7), ...folgen(2, '2026-01-01', 20, '2') } }))
 pruefe('laufende Staffel bleibt ganz „offen“, die alte Nachbarstaffel fällt', laufend.offen.size === 7 && laufend.entfaellt.size === 2, [[...laufend.offen], [...laufend.entfaellt]])
-pruefe('freigegebene Folge ist weder noch', zahl({ ...tag({ vorher: true, folgen: folgen(6) }), freigegeben: [1] }) === 5)
+pruefe('freigegebene Folge ist weder noch', zahl({ ...tag({ folgen: folgen(6) }), freigegeben: [1] }) === 5)
 
 console.log('\nWache: was beim Abruf als Wechsel zählt')
 const v = (id: number, sprachen: string[]) => ({ id, languages: sprachen, releaseDate: '2026-01-01T10:00:00Z', season: '1' })
 const ohne = ['vostde']
 const mit = ['vostde', 'vde']
 const w = wechselAufVde([v(1, ohne), v(2, mit), v(3, ohne)], [v(1, mit), v(2, mit), v(3, ohne), v(4, mit)])
-pruefe('nur die bekannte Folge ohne vde, die jetzt eines hat', JSON.stringify(w) === JSON.stringify({ vorher: true, folgen: { 1: { am: '2026-01-01', staffel: '1' } } }), w)
-pruefe('ohne früheres vde: vorher = false', wechselAufVde([v(1, ohne)], [v(1, mit)])?.vorher === false)
+pruefe('nur die bekannte Folge ohne vde, die jetzt eines hat', JSON.stringify(w) === JSON.stringify({ folgen: { 1: { am: '2026-01-01', staffel: '1' } } }), w)
+pruefe('neue Folge, die gleich vde trägt: kein Wechsel, sie zählt', wechselAufVde([v(1, mit)], [v(1, mit), v(2, mit)]) === undefined)
 pruefe('schon im Gedächtnis: kein Wechsel', wechselAufVde([v(1, ohne)], [v(1, mit)], { 1: '2026-08-24' }) === undefined)
 pruefe('ohne Archivdatei gibt es nichts zu vergleichen', archivFolgen(join(wurzel, 'data', 'adn-raw'), 9).length === 0)
-const teil = (ab: number, n: number): Wechsel => ({ vorher: true, folgen: folgen(n, '2026-01-01', ab) })
+const teil = (ab: number, n: number): Wechsel => ({ folgen: folgen(n, '2026-01-01', ab) })
 pruefe('erster Lauf unter der Schwelle: kein Alarm', merkeWechsel(5, teil(1, 4), wurzel, TAG).length === 0)
 pruefe('zweiter Lauf desselben Tages überschreitet sie: Alarm über alle 6', merkeWechsel(5, teil(5, 2), wurzel, TAG).length === 6)
 pruefe('derselbe Sprung meldet nicht zweimal', merkeWechsel(5, teil(5, 2), wurzel, TAG).length === 0)
@@ -103,7 +105,7 @@ writeFileSync(
   join(wurzel, 'data', 'adn.json'),
   JSON.stringify({ scrapedAt: '', window: { from: '', to: '' }, shows: [show(5, alt, (n) => n, am), show(7, lauf, (n) => 30 + n, am)] }),
 )
-merkeWechsel(7, { vorher: true, folgen: { ...folgen(6, '2026-10-01', 31), 37: { am: '2026-11-30', staffel: '1' } } }, wurzel, TAG)
+merkeWechsel(7, { folgen: { ...folgen(6, '2026-10-01', 31), 37: { am: '2026-11-30', staffel: '1' } } }, wurzel, TAG)
 const titel = (id: number) => ({ id, titleRomaji: `Reihe ${id}`, streams: [] }) as unknown as Title
 const titles = new Map([5, 7, 8].map((id) => [id, titel(id)]))
 /* Ein kuratierter Termin derselben offenen Staffel darf aus ADNs vde keinen Beleg ziehen. */

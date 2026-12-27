@@ -61,21 +61,18 @@ export function bildeFilmReihen(filme: FilmTitel[], roh: ReihenRoh, zwillinge: R
 /**
  * Die Filme in `franchises.json`: in der Reihenfolge des Kinostarts, ohne die Marke „ohne Synchro“ (ob es eine deutsche Fassung gibt, ist bei ihnen offen
  * oder „laut JustWatch“, nie widerlegt). Ein Film ohne jedes Datum gilt als noch nicht erschienen. Reihen ohne Film bleiben, wie sie sind.
- * In einer Reihe nur aus Filmen fehlt das Cover: Ihre Teile stehen als Nummern da, das Bild trägt der Film selbst, und die Datei lädt jedes Panel.
  */
 export function mitFilmGliedern(reihen: Franchises): Franchises {
   for (const glieder of Object.values(reihen)) {
     if (!glieder.some((m) => istFilmKennung(m.id))) continue
-    const nurFilme = glieder.every((m) => istFilmKennung(m.id))
-    for (const m of glieder) if (istFilmKennung(m.id)) richteFilmGlied(m, nurFilme)
+    for (const m of glieder) if (istFilmKennung(m.id)) richteFilmGlied(m)
     glieder.sort(nachKinostart)
   }
   return reihen
 }
 
-function richteFilmGlied(m: FranchiseMember, ohneCover: boolean): void {
+function richteFilmGlied(m: FranchiseMember): void {
   delete m.ohneSynchro
-  if (ohneCover) delete m.cover
   if (!m.jpStart && !m.jpYear) m.jpStatus = 'NOT_YET_RELEASED'
 }
 

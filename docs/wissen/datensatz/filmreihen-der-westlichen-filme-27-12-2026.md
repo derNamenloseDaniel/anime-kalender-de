@@ -8,6 +8,6 @@ Anlass: „Spider-Man: Beyond the Spider-Verse“ (`-100911916`) zeigte keine Nu
 - **Reihenfolge:** `nachKinostart` (`shared/film-reihe.ts`), nicht `nachJahrUndId`: Film-Kennungen sind negativ, innerhalb eines Jahres liefen sie rückwärts (20 Reihen, etwa Monster High 2012).
 - **Kein „ohne Synchro“ am Film:** `ohneBelegteSynchro` traf 81 Filme, 43 davon tragen „laut JustWatch deutsch“. Offen ist nicht widerlegt.
 - **Bündeln:** Datenbank, Suche und News nehmen `buendelKennung` (`shared/film-kennung.ts`), nie `franchiseId ?? id`: Ein Film bleibt dort eine eigene Karte.
-- **Größe:** Reihen nur aus Filmen führen kein Cover in `franchises.json` (jedes Panel lädt die Datei); das Bild steht am Film. `cover-luecken.ts` lässt Filme deshalb aus, und `kennungen-erzeugen.mjs` vergibt keine Kennung für negative Reihenschlüssel.
+- **Cover bleibt in `franchises.json`** (rund 14 der 34 KB gzip Zuwachs): Die Reihenliste zeigt Filme als Karten, und aus dem Kalender geöffnet kennt das Panel die übrigen Filme nur aus dieser Datei. `cover-luecken.ts` lässt Filme aus, `kennungen-erzeugen.mjs` vergibt keine Kennung für negative Reihenschlüssel.
 - **Ohne eigene Seite:** 133 der 653 Filme haben keine Seite unter `/t/` (`vergibSeiten`, Dateibudget). Ihre Nummer öffnet das Panel wie jede andere.
 - **Prüfungen:** `check-film-reihen.ts`, `check-film-reihen-bau.ts`, am Bestand `check-film-reihen-bestand.ts`.

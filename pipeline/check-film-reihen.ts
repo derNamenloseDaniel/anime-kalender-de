@@ -86,9 +86,9 @@ function pruefeGlieder(): void {
   pruefe('nach Kinostart; die Marke „ohne Synchro“ fällt nur am westlichen Film', reihen[-1]!.map((m) => [m.id, m.ohneSynchro ?? false]), [[900050, true], [id(900002), false], [id(900009), false], [id(900004), false]])
   pruefe('ohne jedes Datum: noch nicht erschienen; mit Jahr oder Tag kein erfundener Status', reihen[-1]!.map((m) => m.jpStatus ?? null), [null, null, null, 'NOT_YET_RELEASED'])
   const bild = { cover: 'x.jpg' }
-  const cover = mitFilmGliedern({ [-2]: [glied(film(900001, '2020-01-01'), bild), glied(film(900002, '2021-01-01'), bild)], 8: [glied({ id: 900070, jpYear: 2001 }, bild), glied(film(900003, '2022-01-01'), bild)] })
-  pruefe('Cover: weg, wo nur Filme stehen (sie sind Nummern); bleibt in einer gemischten Reihe', [cover[-2]!.map((m) => m.cover ?? null), cover[8]!.map((m) => m.cover)], [[null, null], ['x.jpg', 'x.jpg']])
-  pruefe('Cover-Lücken zählen keine westlichen Filme', [...ohneCover(cover, [{ id: 900080 }])], [900080])
+  const cover = mitFilmGliedern({ [-2]: [glied(film(900001, '2020-01-01'), bild), glied(film(900002, '2021-01-01'))] })[-2]!
+  pruefe('das Cover bleibt am Glied: Aus dem Kalender geöffnet kennt das Panel die übrigen Filme nur hieraus', cover.map((m) => m.cover ?? null), ['x.jpg', null])
+  pruefe('Cover-Lücken zählen keine westlichen Filme', [...ohneCover({ [-2]: cover }, [{ id: 900080 }])], [900080])
   pruefe('Reihe ohne westlichen Film bleibt, wie sie ist', reihen[7], [glied({ id: 900061 }, { ohneSynchro: true }), glied({ id: 900060, jpYear: 2001 })])
 }
 

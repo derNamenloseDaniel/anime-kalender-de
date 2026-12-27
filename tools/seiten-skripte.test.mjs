@@ -3,9 +3,14 @@
  * Die Kulisse setzt fremde Skripte so ein, wie es am Rand geschieht: im HTML, nachgeladen, verspätet und von der Seite selbst gesperrt.
  */
 import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
+import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright'
 import { browserDa } from './browser-weiche.mjs'
-import { ADRESSEN, DATENSCHUTZ, fremderHost, messe, messeOderFehler, zeile } from './seiten-skripte.mjs'
+import { ADRESSEN, DATENSCHUTZ, fremderHost, main, messe, messeOderFehler, zeile } from './seiten-skripte.mjs'
 import { browserPfad, starteBrowser } from './seiten-bedienung/seite.mjs'
 
 const EIGEN = 'anime-kalender.de'
@@ -24,8 +29,16 @@ assert.equal(zeile({ fremde: [{ host: 'a.example' }, { host: 'b.example' }] }), 
 const KOPF = '<script src="/assets/eigen.js"></script>'
 /** Der Text steht wie auf der echten Seite nur in der Ansicht „Datenschutz“. */
 const TEXT = "<p>Kalender</p><script>if (location.hash === '#/datenschutz') document.body.insertAdjacentHTML('beforeend', '<h1>Datenschutzerklärung</h1><p>Cloudflare Web Analytics</p>')</script>"
-const SPAET = "<script>addEventListener('load', () => setTimeout(() => document.body.append(Object.assign(document.createElement('script'), { src: 'https://spaet.example/s.js' })), 100))</script>"
+const SPAET = "<script>addEventListener('load', () => setTimeout(() => document.body.append(Object.assign(document.createElement('script'), { src: 'https://spaet.example/s.js' })), 50))</script>"
 const EINGESETZT = '<script type="module" src="https://rand.example/beacon.min.js"></script>'
+
+// Der Einstieg als Prozess: ohne Ziel Exit 2, ohne Netz und ohne Datei.
+const ordner = mkdtempSync(join(tmpdir(), 'seiten-skripte-'))
+process.on('exit', () => rmSync(ordner, { recursive: true, force: true }))
+const ohneZiel = spawnSync(process.execPath, [fileURLToPath(new URL('./seiten-skripte.mjs', import.meta.url))], { cwd: ordner, encoding: 'utf8', timeout: 30_000 })
+assert.equal(ohneZiel.status, 2, ohneZiel.stderr)
+assert.match(ohneZiel.stderr, /^Aufruf: /)
+assert.deepEqual(readdirSync(ordner), [])
 
 /** Kontext, der jede Adresse aus `html` bedient; Skripte: `rand.example` lädt `kette.example` nach. */
 const kulisse = (html, { status = 200, gesehen = [] } = {}) => async (kontext) => {
@@ -42,7 +55,7 @@ const kulisse = (html, { status = 200, gesehen = [] } = {}) => async (kontext) =
 
 if (browserDa('seiten-skripte', { executablePath: () => browserPfad() ?? chromium.executablePath() })) {
   const browser = await starteBrowser()
-  const hosts = async (html) => (await messe(browser, { nachlauf: 800, vorbereiten: kulisse(html) })).fremde.map((f) => f.host).sort()
+  const hosts = async (html) => (await messe(browser, { nachlauf: 250, vorbereiten: kulisse(html) })).fremde.map((f) => f.host).sort()
   const grund = async (html, optionen) => (await messeOderFehler(starteBrowser, { nachlauf: 0, vorbereiten: kulisse(html, optionen) })).fehler
   try {
     assert.ok(ADRESSEN.includes(DATENSCHUTZ) && ADRESSEN.includes('/'))
@@ -64,6 +77,15 @@ if (browserDa('seiten-skripte', { executablePath: () => browserPfad() ?? chromiu
     assert.match(await grund(`${KOPF}<p>Wartung</p>`), /Datenschutztext nicht gefunden/)
     assert.deepEqual(await messeOderFehler(async () => { throw new Error('kein Browser\nStapel') }), { fremde: [], datenschutz: '', fehler: 'kein Browser' })
     assert.equal(await grund(KOPF + TEXT), undefined)
+
+    /* Der ganze Weg mit dem Browserstart des Tageslaufs; die Kulisse beantwortet jede Anfrage. */
+    const ziel = join(ordner, 'aus.json')
+    assert.equal(await main(['--aus', ziel], { nachlauf: 250, vorbereiten: kulisse(KOPF + EINGESETZT + TEXT) }), 0)
+    const datei = JSON.parse(readFileSync(ziel, 'utf8'))
+    assert.deepEqual([datei.fremde.map((f) => f.host).sort(), datei.fehler], [['kette.example', 'rand.example'], undefined])
+    assert.equal(await main(['--aus', ziel], { nachlauf: 0, vorbereiten: kulisse(KOPF, { status: 503 }) }), 0, 'gescheiterte Messung reißt den Tageslauf nicht mit')
+    assert.match(JSON.parse(readFileSync(ziel, 'utf8')).fehler, /Antwort 503/)
+    assert.deepEqual(readdirSync(ordner), ['aus.json'])
   } finally {
     await browser.close()
   }

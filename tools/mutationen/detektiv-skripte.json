@@ -29,5 +29,10 @@
   {"name":"ohne Datenschutztext trotzdem gemessen","aenderungen":[{"datei":"tools/seiten-skripte.mjs","suche":"if (!datenschutz.includes('Datenschutzerklärung')) throw","ersetze":"if (false) throw"}],"tests":["node tools/seiten-skripte.test.mjs"]},
   {"name":"letzte statt erste Fundstelle","aenderungen":[{"datei":"tools/seiten-skripte.mjs","suche":"if (host && !fremde.has(host))","ersetze":"if (host)"}],"tests":["node tools/seiten-skripte.test.mjs"]},
   {"name":"Text der ersten statt der Datenschutzseite","aenderungen":[{"datei":"tools/seiten-skripte.mjs","suche":"if (pfad === DATENSCHUTZ) datenschutz = text","ersetze":"datenschutz ||= text"}],"tests":["node tools/seiten-skripte.test.mjs"]},
+  {"name":"--aus wird ignoriert","aenderungen":[{"datei":"tools/seiten-skripte.mjs","suche":"args[0] === '--aus' ? args[1] : undefined","ersetze":"'seiten-skripte.json'"}],"tests":["node tools/seiten-skripte.test.mjs"]},
+  {"name":"Datei wird nicht geschrieben","aenderungen":[{"datei":"tools/seiten-skripte.mjs","suche":"  writeFileSync(ziel, JSON.stringify(ergebnis, null, 1))\n","ersetze":""}],"tests":["node tools/seiten-skripte.test.mjs"]},
+  {"name":"ohne Ziel Exit 0","aenderungen":[{"datei":"tools/seiten-skripte.mjs","suche":"return 2","ersetze":"return 0"}],"tests":["node tools/seiten-skripte.test.mjs"]},
+  {"name":"Browser startet nicht","aenderungen":[{"datei":"tools/seiten-skripte.mjs","suche":"chromium.launch({ executablePath: browserPfad() })","ersetze":"chromium.launch({ executablePath: '/fehlt' })"}],"tests":["node tools/seiten-skripte.test.mjs"]},
+  {"name":"Exit-Code geht verloren","aenderungen":[{"datei":"tools/seiten-skripte.mjs","suche":"process.exit(await main(process.argv.slice(2)))","ersetze":"await main(process.argv.slice(2))"}],"tests":["node tools/seiten-skripte.test.mjs"]},
   {"name":"Absturz statt Grund","aenderungen":[{"datei":"tools/seiten-skripte.mjs","suche":"return { fremde: [], datenschutz: '', fehler: e.message.split('\\n')[0] }","ersetze":"throw e"}],"tests":["node tools/seiten-skripte.test.mjs"]}
 ]

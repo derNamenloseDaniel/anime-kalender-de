@@ -80,9 +80,17 @@ export async function messeOderFehler(starte, optionen) {
 /** Die Zeile für das Lauf-Log. */
 export const zeile = (e) => (e.fehler ? `Live-Seite nicht geprüft: ${e.fehler}` : `Fremde Skript-Hosts: ${e.fremde.map((f) => f.host).join(', ') || 'keine'}`)
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const i = process.argv.indexOf('--aus')
-  const ergebnis = await messeOderFehler(() => chromium.launch({ executablePath: browserPfad() }))
-  writeFileSync(i > 0 ? process.argv[i + 1] : 'seiten-skripte.json', JSON.stringify(ergebnis, null, 1))
+/** Misst und schreibt nach `--aus`; liefert den Exit-Code (2 ohne Ziel). `optionen` gehen an `messe`. */
+export async function main(args, optionen) {
+  const ziel = args[0] === '--aus' ? args[1] : undefined
+  if (!ziel) {
+    console.error('Aufruf: node tools/seiten-skripte.mjs --aus <datei>')
+    return 2
+  }
+  const ergebnis = await messeOderFehler(() => chromium.launch({ executablePath: browserPfad() }), optionen)
+  writeFileSync(ziel, JSON.stringify(ergebnis, null, 1))
   console.log(zeile(ergebnis))
+  return 0
 }
+
+if (import.meta.url === pathToFileURL(process.argv[1]).href) process.exit(await main(process.argv.slice(2)))

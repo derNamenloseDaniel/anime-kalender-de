@@ -22,6 +22,7 @@ import { eigeneKennungen, uebersetzteKopie } from '../tools/vite-kennungen.ts'
 import { ansichtPakete, type Paket } from '../tools/vite-vorladen-pakete.ts'
 import { kopfAnsichtBilder } from '../tools/vite-vorladen-bilder.ts'
 import { ohneReiterListen, vorladeSkript } from '../tools/vite-vorladen.ts'
+import { TITEL_BLOCK } from '../tools/vite-vorladen-titel.ts'
 import { ergaenzeStartKoepfe } from './lib/start-koepfe.ts'
 
 const g = globalThis as Record<string, unknown>
@@ -247,7 +248,8 @@ console.log('\nTitelseite: ohne die Listen der Reiter')
 {
   const voll = vorladeSkript({ base: '/', kennungen: KENNUNGEN, ersatz: 'ersatz', pakete: PAKETE, kopfBilder: BILDER })
   const kurz = ohneReiterListen(voll)
-  pruefe('Kopfdateien, Bilder und Pakete sind weg, sonst nichts', kurz.includes('koepfe = {}, kopfBilder = {}, pakete = [], nimm = voll') && !/News\.js|heute\.jpg/.test(kurz) && kurz.split('\n').length === voll.split('\n').length && kurz.split('\n').filter((z, i) => z !== voll.split('\n')[i]).length === 1)
+  const ohneTitelBlock = voll.replace(TITEL_BLOCK, '')
+  pruefe('Kopfdateien, Bilder, Pakete und das Holen einer fremden Titelseite sind weg, sonst nichts', kurz.includes('koepfe = {}, kopfBilder = {}, pakete = [], nimm = voll') && !/News\.js|heute\.jpg/.test(kurz) && !kurz.includes('__akTitelSeite') && gleich(ohneTitelBlock.split('\n').filter((z, i) => z !== kurz.split('\n')[i]).length, 1) && ohneTitelBlock.split('\n').length === kurz.split('\n').length)
   const t = (pfad: string, hash: string) => lauf(pfad, hash, { titelseite: true })
   pruefe('Titel und Woche laden wie zuvor', gleich(t('/t/21/', ''), lauf('/t/21/', '')) && gleich(t('/', ''), lauf('/', '')), t('/t/21/', '').dateien)
   pruefe('ein Reiter in der Raute startet dort aus den vollen Dateien, die App erfährt es', t('/', '#/news').dateien === VOLL && t('/', '#/news').marken.__akKopf === '')

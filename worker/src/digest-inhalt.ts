@@ -22,7 +22,7 @@ export interface SubscriberRow {
   created_at: string
 }
 
-/** Je Titel seine Reihe und sein Jahr — siehe `reihen.json` im Bau. */
+/** Je Titel des Hauptbestands seine Reihe und sein Jahr — siehe `reihen.json` im Bau. */
 export type Reihen = Record<string, { f: number; j: number | null }>
 
 /** Was für alle Abonnenten eines Durchgangs gleich ist. */
@@ -146,6 +146,8 @@ export function digestFuer(sub: SubscriberRow, k: DigestKontext): DigestPost | n
     neuMitSynchro,
     auchBei,
     news: meineNews,
+    /* `reihen.json` führt genau die Titel des Hauptbestands, und genau die haben ihre Seite; Titel ohne Synchro und Cartoons fehlen dort. */
+    hatSeite: (ak) => k.reihen[String(ak)] !== undefined,
   })
   return { sub, mail, unsubUrl, syncToken }
 }

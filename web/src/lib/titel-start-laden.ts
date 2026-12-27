@@ -1,11 +1,14 @@
 import './i18n-spaet.ts' // Texte der nachgeladenen Ansichten
 import { startTransition } from 'react'
 import type { DataMeta } from '@shared/types.ts'
+import { datenbankVorab } from '../components/DatenbankBereichLazy.tsx'
 import { reihenWurzel, TITEL_START_ELEMENT, type TitelStartDaten } from '@shared/titel-start.ts'
 import { wocheDeckt } from '@shared/wochen-datei.ts'
 import { baueDataset, ergaenzeReihenCover, ladeTitelBestand, loadMeta, loadWochenStart, type Dataset, type WochenStart } from './data.ts'
+import { ladeKopfListe } from './datenbank-nach-kopf.ts'
 import { metaDataset } from './routen-daten.ts'
 import type { AppRoute } from './router.ts'
+import { seiteMitStartdaten } from './geholte-titelseite.ts'
 import { beiVoll, type TitelStartZiel } from './titel-start.ts'
 
 /** Die eingebetteten Daten der Seite; wirft, wenn sie fehlen oder unlesbar sind (dann startet die Seite aus den vollen Dateien). */
@@ -57,6 +60,20 @@ async function zeigeWoche(woche: Promise<WochenStart | undefined>, ziel: TitelSt
 }
 
 /**
+ * Dasselbe für die Datenbank: Nach dem Bild des Panels laden ihre Kopfdatei und ihr Paket. Ohne sie kam die Liste am gedrosselten Handy 5,5 s nach dem Schließen,
+ * weil Paket und Kachel-Datei erst dann auf den Weg gingen. Scheitert etwas, wartet die Ansicht auf den vollen Datensatz.
+ */
+async function zeigeDatenbank(heute: string, ziel: TitelStartZiel): Promise<void> {
+  const setze = ziel.setDatenbank
+  if (!setze) return
+  const kopf = await ladeKopfListe(heute)
+  await datenbankVorab()
+  if (!kopf) return
+  await ziel.riegel.current?.frei
+  startTransition(() => setze(kopf))
+}
+
+/**
  * Fordert das Plakat an, bevor das Panel zeichnet (dieselbe Adresse wie `Posterkarte`, kein zweiter Abruf): Bei Titeln ohne Termin ist es das größte Bild (LCP).
  * Erst hier, nicht als `preload` im Kopf der Seite: Dort stritt es mit den Paketen um die Leitung, das Panel kam 0,4 s später.
  */
@@ -71,7 +88,7 @@ function holePlakat(d: TitelStartDaten): void {
  * bis die vollen Dateien da sind.
  */
 export async function ladeTitelStart(route: AppRoute, heute: string, ziel: TitelStartZiel): Promise<void> {
-  const d = liesTitelStart(document, route.title!)
+  const d = liesTitelStart(await seiteMitStartdaten(), route.title!)
   holePlakat(d)
   const woche = ladeWoche(route.date, heute)
   const meta = await loadMeta()
@@ -81,6 +98,7 @@ export async function ladeTitelStart(route: AppRoute, heute: string, ziel: Titel
       los(v)
     }),
   )
-  ziel.setTitel({ id: d.id, data: titelDataset(d, meta, voll), hintergrund: metaDataset(meta) })
+  ziel.setTitel({ id: d.id, view: route.view, data: titelDataset(d, meta, voll), hintergrund: metaDataset(meta) })
   void zeigeWoche(woche, ziel)
+  void zeigeDatenbank(heute, ziel)
 }

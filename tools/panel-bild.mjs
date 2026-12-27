@@ -29,6 +29,7 @@ import { existsSync } from 'node:fs'
 import path from 'node:path'
 import { bilderOrdner } from './bilder-ordner.mjs'
 import { distPruefen } from './dist-frisch.mjs'
+import { dateiFuer } from './dist-http.mjs'
 import { pruefeSperreUndSchliesse } from './panel-sperre.mjs'
 import { abschnittAusArgumenten, abschnittsbild } from './panel-abschnitt.mjs'
 
@@ -160,9 +161,8 @@ async function beantworteAnfrage(route) {
   if (url.hostname !== 'ak.test') {
     return route.fulfill({ status: 200, contentType: 'image/png', body: EIN_PUNKT })
   }
-  const rel = url.pathname === '/' ? '/index.html' : url.pathname
-  const datei = path.join(DIST, rel)
-  if (!datei.startsWith(DIST) || !existsSync(datei)) return route.fulfill({ status: 404, body: '' })
+  const datei = dateiFuer(DIST, url.pathname)
+  if (!datei || !existsSync(datei)) return route.fulfill({ status: 404, body: '' })
   return route.fulfill({
     status: 200,
     contentType: TYPEN[path.extname(datei)] ?? 'application/octet-stream',

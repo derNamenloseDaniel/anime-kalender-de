@@ -40,7 +40,7 @@ assert.equal(nurTermin.a.length + nurTermin.b.length, 3)
 
 const md = feldMarkdown(e, kontext)
 assert.ok(md.indexOf('## Liste A') < md.indexOf('## Liste B'), 'A steht vor B')
-assert.ok(md.includes('https://anime-kalender.de/#/woche?t=77)'), 'Link ins Detail-Panel mit der eigenen Kennung')
+assert.ok(md.includes('](https://anime-kalender.de/t/77/)'), 'Link auf die Titelseite mit der eigenen Kennung')
 assert.ok(uebersichtMarkdown([e], kontext).includes('Stand 2026-10-14'), 'Übersicht trägt das Datum')
 
 const tage = sammleTage(

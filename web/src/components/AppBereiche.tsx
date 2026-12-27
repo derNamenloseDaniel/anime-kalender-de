@@ -58,6 +58,8 @@ interface Merkliste {
 
 export interface InhaltProps extends Merkliste {
   data: Dataset
+  /** `data` trägt nur `meta` (hinter dem Panel eines Titels): Es steht das Skelett, bis der volle Datensatz da ist. */
+  nurGeruest: boolean
   route: AppRoute
   navigate: Navigate
   ersetze: Navigate
@@ -79,7 +81,7 @@ export function AppInhalt(p: InhaltProps) {
   const kalender = route.view === 'woche' || route.view === 'monat'
   return (
     <main className="mx-auto w-full max-w-[1600px] flex-1 px-4 py-6 sm:px-6 lg:px-10">
-      {kalender && !p.kalenderBereit && <WochenSkelett />}
+      {(p.nurGeruest || (kalender && !p.kalenderBereit)) && <WochenSkelett />}
       {kalender && p.kalenderBereit && (
         <KalenderBereich
           data={data}
@@ -96,7 +98,7 @@ export function AppInhalt(p: InhaltProps) {
         />
       )}
 
-      {route.view === 'datenbank' && (
+      {route.view === 'datenbank' && !p.nurGeruest && (
         <DatenbankBereichLazy
           data={data}
           route={route}

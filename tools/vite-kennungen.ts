@@ -9,7 +9,7 @@ import { extname, join, normalize } from 'node:path'
 import type { Plugin } from 'vite'
 import { uebersetzeVerzeichnis } from '../pipeline/lib/ausgabe-kennung.ts'
 import { ergaenzeFeeds } from '../pipeline/lib/abo-feeds.ts'
-import { ergaenzeStartKoepfe } from '../pipeline/lib/start-koepfe.ts'
+import { ergaenzeCartoonSeiten, ergaenzeStartKoepfe } from '../pipeline/lib/start-koepfe.ts'
 
 const KENNUNGEN = 'data/kennungen.json'
 const MARKE = '.eigene-kennungen'
@@ -22,6 +22,7 @@ export function uebersetzteKopie(wurzel = process.cwd()): string {
   uebersetzeVerzeichnis(kopie, join(wurzel, KENNUNGEN))
   ergaenzeFeeds(kopie)
   ergaenzeStartKoepfe(kopie)
+  ergaenzeCartoonSeiten(kopie)
   return kopie
 }
 
@@ -42,6 +43,7 @@ export function eigeneKennungen(kopie: string): Plugin {
       uebersetzeVerzeichnis(ziel, join(process.cwd(), KENNUNGEN))
       ergaenzeFeeds(ziel)
       ergaenzeStartKoepfe(ziel)
+      ergaenzeCartoonSeiten(ziel)
       writeFileSync(join(ziel, MARKE), '')
     },
   }

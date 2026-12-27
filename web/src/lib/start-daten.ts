@@ -110,7 +110,7 @@ export interface Startdaten {
   dbStart?: DatenbankStart
   /** Der Datensatz des Panels: der volle; auf einer Titelseite ihr Ausschnitt (`titel-start.ts`), auch noch nach dem Nachladen, solange ihr Titel offen ist (er trägt dasselbe, das Panel rechnet nicht noch einmal). */
   panel?: Dataset
-  /** `data` trägt nur `meta`: Hinter dem Panel einer Titelseite steht das Wochen-Skelett, bis die Termine da sind. */
+  /** `data` trägt nur `meta`: Hinter dem Panel, das aus der Titelseite startete, steht das Skelett, bis Woche oder voller Datensatz da sind. */
   ohneTermine: boolean
   error?: string
   neuLaden: () => void
@@ -215,8 +215,8 @@ export function useStartdaten(route: AppRoute, heute: string, schalter: DbSchalt
     /* „News“ und „Entdecken“ starten aus ihrer Kopfdatei (`ansicht-start.ts`). */
     const kopfAnsicht = ansichtStartFuer(erste)
     if (kopfAnsicht) return holeKopf(heute, setKopfTeil, starteVoll, mitPaket<AnsichtStart>(() => ladeAnsichtStart(kopfAnsicht), kopfAnsicht), () => true)
-    /* Die Titelseite trägt ihren Titel selbst (`titel-start.ts`). */
-    if (titelStartMoeglich(erste)) return holeTitelStart(erste, heute, { setTitel: setTitelTeil, setWoche: setTeil, starteVoll, riegel, beiBedienung: (f) => planeNachladen(f, null) })
+    /* Die Titelseite trägt ihren Titel selbst, einem Titel in der Raute holt sie das Skript im Kopf (`titel-start.ts`). */
+    if (titelStartMoeglich(erste)) return holeTitelStart(erste, heute, { setTitel: setTitelTeil, setWoche: setTeil, setDatenbank: datenbankVorgabe(erste, startSchalter.current) ? setDbTeil : undefined, starteVoll, riegel, beiBedienung: (f) => planeNachladen(f, null) })
     /* Das Skript im Kopf der Seite hat schon entschieden, welche Dateien vorgeladen sind (`tools/vite-vorladen.ts`). */
     if (!wochenStartMoeglich(erste) || (window as { __akWoche?: boolean }).__akWoche === false) return starteVoll()
     loadWochenStart()
@@ -235,7 +235,7 @@ export function useStartdaten(route: AppRoute, heute: string, schalter: DbSchalt
   const kopf = ansichtLage(kopfTeil, route, error !== undefined)
   const titel = titelLage(titelTeil, route, error !== undefined)
   const wocheReicht = teilGueltig && route.title === undefined
-  const verlangtVoll = ((teil !== undefined || titelTeil !== undefined) && !wocheReicht && !titel.gueltig) || (dbTeil !== undefined && (!dbGueltig || route.title !== undefined)) || (metaTeil !== undefined && !metaGueltig) || (saisonTeil !== undefined && !saison.gueltig) || (kopfTeil !== undefined && !kopf.gueltig)
+  const verlangtVoll = ((teil !== undefined || titelTeil !== undefined) && !wocheReicht && !titel.gueltig) || (dbTeil !== undefined && (route.title === undefined ? !dbGueltig : !titel.gueltig)) || (metaTeil !== undefined && !metaGueltig) || (saisonTeil !== undefined && !saison.gueltig) || (kopfTeil !== undefined && !kopf.gueltig)
   useEffect(() => {
     if (!verlangtVoll) return
     riegel.current?.auf()

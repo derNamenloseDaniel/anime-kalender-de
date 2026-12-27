@@ -23,6 +23,9 @@ const WURZELN: Record<Exclude<AnsichtMitSeite, 'monat' | 'datenbank'>, string> =
   datenschutz: 'components/SeitenAnsicht.tsx',
 }
 
+/** Die Pakete des Panels, das über der Raute eines Titels aufgeht (`web/src/lib/titel-start.ts`). */
+const PANEL_WURZELN = ['components/DetailPanel.tsx', 'lib/titel-start-laden.ts']
+
 /** Ansichten mit demselben Paket stehen zusammen: Das Skript steht im Kopf von 4.500 Titelseiten, jede Wiederholung zählt dort. */
 export type PaketGruppe = [ansichten: string[], dateien: string[]]
 
@@ -32,6 +35,17 @@ export type PaketGruppe = [ansichten: string[], dateien: string[]]
  * Wirft, wenn das Paket einer Ansicht fehlt (umbenannte Datei): Sonst fiele das Vorladen still weg.
  */
 export function ansichtPakete(buendel: Record<string, Paket>, base: string): PaketGruppe[] {
+  const dateien = paketDateien(buendel, base)
+  return [...new Set(Object.values(WURZELN))].map((w) => [Object.entries(WURZELN).filter(([, x]) => x === w).map(([a]) => a), dateien(w)])
+}
+
+/** Dasselbe für das Panel (`tools/vite-vorladen-titel.ts`). */
+export function panelPakete(buendel: Record<string, Paket>, base: string): string[] {
+  return [...new Set(PANEL_WURZELN.flatMap(paketDateien(buendel, base)))]
+}
+
+/** Je Wurzel ihre Dateien, ohne die des Start-Bündels. */
+function paketDateien(buendel: Record<string, Paket>, base: string): (wurzel: string) => string[] {
   const sammle = (name: string, in_: Set<string>): Set<string> => {
     const p = buendel[name]
     if (!p || in_.has(name)) return in_
@@ -43,10 +57,9 @@ export function ansichtPakete(buendel: Record<string, Paket>, base: string): Pak
   const pakete = Object.values(buendel).filter((p) => p.type === 'chunk')
   const start = new Set<string>()
   for (const p of pakete) if (p.isEntry) sammle(p.fileName, start)
-  const dateien = (wurzel: string): string[] => {
+  return (wurzel) => {
     const p = pakete.find((x) => x.facadeModuleId?.endsWith(`/${wurzel}`))
     if (!p) throw new Error(`Vorladen: kein Paket für ${wurzel}`)
     return [...sammle(p.fileName, new Set())].filter((d) => !start.has(d)).map((d) => base + d)
   }
-  return [...new Set(Object.values(WURZELN))].map((w) => [Object.entries(WURZELN).filter(([, x]) => x === w).map(([a]) => a), dateien(w)])
 }

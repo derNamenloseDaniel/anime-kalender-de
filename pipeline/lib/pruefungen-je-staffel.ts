@@ -11,26 +11,32 @@ import type { Pruefung } from './pruefungen-hilfen.ts'
 import { readJson } from './util.ts'
 
 export interface GruppeJeStaffel {
-  /** Die Bereiche des Cartoons, je Staffel gezählt; `null`: der übliche Weg gilt. */
-  cartoon: JeStaffel<Pruefung> | null
+  /** Die Bereiche des Cartoons, je Staffel gezählt; fehlt, wo der übliche Weg gilt. */
+  cartoon?: JeStaffel<Pruefung>
   /** Meldungen, zu denen keine Folge entstanden ist: sie bleiben im Briefkasten. */
   nichtAngekommen: Pruefung[]
 }
 
-/** Der Cartoon mit dem Schnitt, nach dem gezählt wird; TMDBs Staffeln stehen nur in `data/cartoons.json` und werden erst bei Bedarf gelesen. */
-function mitSchnitt(titel: CartoonTitel | undefined): CartoonTitel | undefined {
-  if (!titel || titel.id >= 0) return titel
-  const tmdb = () => readJson<Record<string, { staffeln?: CartoonStaffel[] }>>('data/cartoons.json', {})[String(titel.id)]?.staffeln
-  return { ...titel, staffeln: passenderSchnitt(titel, undefined) ?? passenderSchnitt(titel, tmdb()) }
+type ListenCartoon = CartoonTitel & { id: number }
+
+interface Seite {
+  gruppe: Pruefung[]
+  ids: number[]
+  liste: readonly ListenCartoon[]
+  staffeln: Staffeleintrag[]
+  anbieterStaffeln: DisneyStaffel[] | undefined
 }
 
-export function ordneJeStaffel(o: { gruppe: Pruefung[]; ids: number[]; liste: readonly CartoonTitel[]; staffeln: Staffeleintrag[]; anbieterStaffeln: DisneyStaffel[] | undefined }): GruppeJeStaffel {
-  const anbieter = o.anbieterStaffeln ?? []
-  const disney = o.gruppe[0]?.plattform === 'disneyplus'
-  const titel = disney && o.ids.length === 1 ? mitSchnitt(o.liste.find((t) => t.id === o.ids[0])) : undefined
-  const cartoon = cartoonJeStaffel(o.gruppe, titel, anbieter)
+/** TMDBs Staffeln eines Cartoons; sie stehen nur in `data/cartoons.json`. */
+const tmdbStaffeln = (id: number): CartoonStaffel[] | undefined => readJson<Record<string, { staffeln?: CartoonStaffel[] }>>('data/cartoons.json', {})[id]?.staffeln
+
+/** Nur Disney+ zählt je Staffel neu und meldet dabei eine Liste, in der die Größe fehlen kann. */
+export function ordneJeStaffel({ gruppe, ids, liste, staffeln, anbieterStaffeln = [] }: Seite): GruppeJeStaffel {
+  if (gruppe.some((m) => m.plattform !== 'disneyplus')) return { nichtAngekommen: [] }
+  const titel = liste.find((t) => ids.length === 1 && t.id === ids[0] && t.id < 0)
+  const cartoon = titel && cartoonJeStaffel(gruppe, { episodes: titel.episodes, staffeln: passenderSchnitt(titel, () => tmdbStaffeln(titel.id)) }, anbieterStaffeln)
   if (cartoon) return { cartoon, nichtAngekommen: cartoon.offen }
-  return { cartoon, nichtAngekommen: o.gruppe.filter((m) => disney && m.befund !== 'weg' && versatzUnbekannt(m.staffel, o.staffeln, anbieter)) }
+  return { nichtAngekommen: gruppe.filter((m) => m.befund !== 'weg' && versatzUnbekannt(m.staffel, staffeln, anbieterStaffeln)) }
 }
 
 /** Hakt die angekommenen Meldungen einer geschriebenen Gruppe ab; die übrigen stehen mit ihren Staffeln in der Arbeitsliste. */

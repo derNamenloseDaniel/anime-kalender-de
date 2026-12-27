@@ -18,9 +18,9 @@ const pruefe = (name: string, ist: unknown, soll: unknown) => {
 }
 
 let id = 0
-const folge = (staffel: number | null, nr: number | null, mehr: Partial<StaffelMeldung> = {}): StaffelMeldung => ({ id: ++id, plattform: 'disneyplus', befund: 'dub', folge_nr: nr, staffel, gemeldet_am: '2026-12-26T20:00:00Z', ...mehr })
+const folge = (staffel: number | null, nr: number | null, mehr: Partial<StaffelMeldung> = {}): StaffelMeldung => ({ id: ++id, befund: 'dub', folge_nr: nr, staffel, gemeldet_am: '2026-12-26T20:00:00Z', ...mehr })
 const staffel = (nr: number | null, von: number, bis: number, mehr: Partial<StaffelMeldung> = {}) => Array.from({ length: bis - von + 1 }, (_, i) => folge(nr, von + i, mehr))
-const titel = (...folgen: number[]) => ({ id: -900001, episodes: folgen.reduce((n, f) => n + f, 0), staffeln: folgen.map((f, i) => ({ nr: i + 1, folgen: f })) })
+const titel = (...folgen: number[]) => ({ episodes: folgen.reduce((n, f) => n + f, 0), staffeln: folgen.map((f, i) => ({ nr: i + 1, folgen: f })) })
 const spannen = (e: ReturnType<typeof cartoonJeStaffel>) => e?.bereiche.map((b) => [b.von, b.bis, b.dub]) ?? null
 const nein = { befund: 'kein_dub' }
 
@@ -40,6 +40,8 @@ const zuViel = cartoonJeStaffel([...staffel(1, 1, 16), ...staffel(2, 1, 22)], dr
 pruefe('Nummern hinter unserem Staffelende fallen weg', spannen(zuViel), [[1, 35, true]])
 pruefe('und die Meldungen gelten als angekommen', zuViel?.offen.length, 0)
 
+pruefe('zwölf Staffeln: nach der Zahl geordnet, nicht nach dem Text', cartoonJeStaffel([...staffel(10, 1, 5), ...staffel(2, 1, 5)], titel(...Array.from({ length: 12 }, () => 5)))?.staffeln, [2, 10])
+
 console.log('\nDisney+ schneidet anders')
 const halb = titel(50, 50, 50)
 pruefe('Halbfolgen, alle deutsch: nur die gemessenen Nummern je Staffel', spannen(cartoonJeStaffel([...staffel(1, 1, 25), ...staffel(3, 1, 20)], halb)), [[1, 25, true], [101, 120, true]])
@@ -53,27 +55,34 @@ pruefe('eine Folge mehr Abstand: offen', spannen(cartoonJeStaffel(gemischt, halb
 const vier = [13, 13, 13, 13].flatMap((n, i) => staffel(i + 1, 1, n))
 const anbieterVier = [1, 2, 3, 4].map((seq) => ({ seq, folgen: 13, gesamt: null }))
 pruefe('Summe geht auf, Schnitt anders: der übliche Weg gilt', cartoonJeStaffel(vier, titel(26, 26), anbieterVier), null)
+pruefe('die Summe geht auf: drei Folgen mehr oder weniger, nicht vier', [titel(26, 29), titel(26, 23), titel(26, 30), titel(26, 22)].map((t) => cartoonJeStaffel(vier, t, anbieterVier) === null), [true, true, false, false])
+const zwei = (a: number, b: number) => cartoonJeStaffel([...staffel(1, 1, a), ...staffel(2, 1, b)], titel(26, 26), [{ seq: 1, folgen: a }, { seq: 2, folgen: b }])
+pruefe('gleich geschnitten: drei Folgen über unserer Staffel', spannen(zwei(29, 23)), [[1, 49, true]])
+pruefe('vier darüber: anders geschnitten', zwei(30, 22), null)
 const nurZwei = cartoonJeStaffel(vier, titel(26, 40), anbieterVier)
 pruefe('Summe geht nicht auf: bekannte Staffeln gelten, Staffel 3 und 4 bleiben offen', [spannen(nurZwei), nurZwei?.offen.length], [[[1, 13, true], [27, 39, true]], 26])
 pruefe('gleicher Schnitt geht der Summe vor: Staffel 2 fehlt und wird nicht behauptet', spannen(cartoonJeStaffel([...staffel(1, 1, 26), ...staffel(3, 1, 26)], titel(26, 2, 26), [{ seq: 1, folgen: 26 }, { seq: 3, folgen: 26 }])), [[1, 26, true], [29, 54, true]])
 
 const st = (...folgen: number[]) => titel(...folgen).staffeln
-pruefe('Schnitt: eigene Staffeln, solange die Summe passt (3 Abstand)', passenderSchnitt({ ...titel(20, 20), episodes: 43 }, st(43)), st(20, 20))
-pruefe('Schnitt: ein Abstand mehr, TMDB gilt', passenderSchnitt({ ...titel(20, 20), episodes: 44 }, st(24, 20)), st(24, 20))
-pruefe('Schnitt: passt keiner, keiner', passenderSchnitt({ ...titel(20, 20), episodes: 60 }, st(24, 20)), undefined)
-pruefe('Schnitt: ohne Folgenzahl keiner', passenderSchnitt({ ...titel(20, 20), episodes: undefined }, st(40)), undefined)
+let gefragt = 0
+const nieTmdb = () => (gefragt++, undefined)
+pruefe('Schnitt: eigene Staffeln, solange die Summe passt (3 Abstand)', passenderSchnitt({ ...titel(20, 20), episodes: 43 }, nieTmdb), st(20, 20))
+pruefe('und TMDB wird dafür nicht gelesen', gefragt, 0)
+pruefe('Schnitt: ein Abstand mehr, TMDB gilt', passenderSchnitt({ ...titel(20, 20), episodes: 44 }, () => st(24, 20)), st(24, 20))
+pruefe('Schnitt: passt keiner, keiner', passenderSchnitt({ ...titel(20, 20), episodes: 60 }, () => st(24, 20)), undefined)
+pruefe('Schnitt: ohne Folgenzahl keiner', passenderSchnitt({ ...titel(20, 20), episodes: undefined }, () => st(40)), undefined)
+pruefe('Schnitt: keine Quelle nennt Staffeln', passenderSchnitt({ episodes: 40 }, nieTmdb), undefined)
 
 console.log('\nWer gemeint ist')
-const extras = cartoonJeStaffel([...staffel(-1, 1, 5), ...staffel(null, 1, 5), ...staffel(1, 1, 13), folge(1, null, { befund: 'weg' })], drei)
+const extras = cartoonJeStaffel([...staffel(-1, 1, 5), folge(0, 1), ...staffel(null, 1, 5), ...staffel(1, 1, 13), folge(1, null, { befund: 'weg' })], drei)
 pruefe('Extras ohne Staffel: kein Bereich, nicht offen', [spannen(extras), extras?.offen.length], [[[1, 13, true]], 0])
 pruefe('Staffel, die wir nicht kennen: offen', cartoonJeStaffel([...staffel(1, 1, 13), ...staffel(9, 1, 4)], drei)?.offen.length, 4)
 const doppelt = cartoonJeStaffel([folge(2, 5, { ...nein, gemeldet_am: '2026-12-26T21:00:00Z' }), folge(2, 5), folge(2, 6, nein)], drei)
 pruefe('die jüngere Meldung gewinnt, gleich in welcher Reihenfolge; der Widerspruch steht durchlaufend da', [spannen(doppelt), doppelt?.widersprueche], [[[18, 19, false]], [18]])
 pruefe('nur Extras: nicht betroffen', cartoonJeStaffel(staffel(null, 1, 5), drei), null)
-pruefe('Anime mit positiver Kennung: nicht betroffen', cartoonJeStaffel(staffel(2, 1, 5), { ...drei, id: 900001 }), null)
 pruefe('ein Cartoon mit einer Staffel: nicht betroffen', cartoonJeStaffel(staffel(1, 1, 5), titel(13)), null)
-pruefe('anderer Anbieter: nicht betroffen', cartoonJeStaffel(staffel(2, 1, 5, { plattform: 'netflix' }), drei), null)
-pruefe('Titel unbekannt: nicht betroffen', cartoonJeStaffel(staffel(2, 1, 5), undefined), null)
+pruefe('ein Cartoon mit zwei Staffeln schon', spannen(cartoonJeStaffel(staffel(2, 1, 5), titel(13, 5))), [[14, 18, true]])
+pruefe('Staffeln unbekannt: nicht betroffen', cartoonJeStaffel(staffel(2, 1, 5), { episodes: 18 }), null)
 
 console.log('\nAnime mit einer Kennung: Versatz unbekannt')
 const SH = [{ id: 1735, titel: 'Naruto Shippuden', folgen: 500 }]
@@ -84,27 +93,35 @@ pruefe('Größe nicht sicher: Staffel 2 wird nicht über Staffel 1 gelegt', nr(2
 pruefe('Staffel 1 bleibt', nr(1, 7, ohneGroesse), 7)
 pruefe('Summe geht auf (3 Abstand): Versatz aus der Summe', nr(2, 1, ohneGroesse, [{ ...SH[0]!, folgen: 169 }]), 54)
 pruefe('ein Abstand mehr: unzugeordnet', nr(2, 1, ohneGroesse, [{ ...SH[0]!, folgen: 170 }]), null)
+pruefe('zwei Staffeln gemeldet, Größe nicht sicher', versatzUnbekannt(2, SH, ohneGroesse.slice(0, 2)), true)
+pruefe('es zählt die Größe der eigenen Staffel', [2, 3].map((n) => versatzUnbekannt(n, SH, ds([53, 59, null]))), [false, true])
 pruefe('nur eine Staffel gemeldet: nichts liegt übereinander', versatzUnbekannt(2, SH, [ohneGroesse[1]!]), false)
 pruefe('Größe bekannt: nicht betroffen', versatzUnbekannt(2, SH, ds([53, 59, 54])), false)
 pruefe('ältere Meldung ohne das Feld: bisheriger Weg', versatzUnbekannt(2, SH, ohneGroesse.map(({ gesamt: _g, ...rest }) => rest)), false)
 pruefe('zwei Titel an der Adresse: nicht betroffen', versatzUnbekannt(2, [...SH, { id: 8, titel: 'B', folgen: 20 }], ohneGroesse), false)
 
 console.log('\nAbhaken: nur was angekommen ist')
-const pruefungen = (liste: StaffelMeldung[]) => liste.map((m) => ({ ...m, url: 'https://x', titel: 'Reihe', serientitel: null })) as unknown as Pruefung[]
+const pruefungen = (liste: StaffelMeldung[]) => liste.map((m) => ({ ...m, plattform: 'disneyplus', url: 'https://x', titel: 'Reihe', serientitel: null })) as unknown as Pruefung[]
 const reihe = pruefungen([...staffel(1, 1, 2), ...staffel(2, 1, 3), folge(2, null, { befund: 'weg' }), ...staffel(3, 1, 1)])
 const anime = ordneJeStaffel({ gruppe: reihe, ids: [1735], liste: [{ id: 1735, episodes: 500 }], staffeln: SH, anbieterStaffeln: ohneGroesse })
-pruefe('Anime ohne Staffelgröße: Staffel 2 und 3 nicht angekommen, ein „weg“ schon', [anime.cartoon, anime.nichtAngekommen.map((m) => m.staffel)], [null, [2, 2, 2, 3]])
+pruefe('Anime ohne Staffelgröße: Staffel 2 und 3 nicht angekommen, ein „weg“ schon', [anime.cartoon, anime.nichtAngekommen.map((m) => m.staffel)], [undefined, [2, 2, 2, 3]])
 pruefe('dieselbe Seite bei Netflix: nicht betroffen', ordneJeStaffel({ gruppe: reihe.map((m) => ({ ...m, plattform: 'netflix' })), ids: [1735], liste: [], staffeln: SH, anbieterStaffeln: ohneGroesse }).nichtAngekommen, [])
-const zweiIds = ordneJeStaffel({ gruppe: pruefungen(staffel(2, 1, 3)), ids: [-900001, -900002], liste: [drei], staffeln: [], anbieterStaffeln: undefined })
-pruefe('zwei Titel an der Adresse: der übliche Weg', [zweiIds.cartoon, zweiIds.nichtAngekommen], [null, []])
-const einCartoon = ordneJeStaffel({ gruppe: pruefungen(gemischt), ids: [-900001], liste: [{ ...drei, id: -5 }, halb, { ...drei, id: -6 }], staffeln: [], anbieterStaffeln: undefined })
+const zweiIds = ordneJeStaffel({ gruppe: pruefungen(staffel(2, 1, 3)), ids: [-900001, -900002], liste: [{ ...drei, id: -900001 }], staffeln: [], anbieterStaffeln: undefined })
+pruefe('zwei Titel an der Adresse: der übliche Weg', [zweiIds.cartoon, zweiIds.nichtAngekommen], [undefined, []])
+const animeMitStaffeln = ordneJeStaffel({ gruppe: pruefungen(staffel(2, 1, 3)), ids: [900001], liste: [{ ...drei, id: 900001 }], staffeln: SH, anbieterStaffeln: undefined })
+pruefe('Anime mit positiver Kennung: der übliche Weg', animeMitStaffeln.cartoon, undefined)
+const aufgehend = ordneJeStaffel({ gruppe: pruefungen(vier), ids: [-900001], liste: [{ ...titel(26, 26), id: -900001 }], staffeln: [], anbieterStaffeln: ds([13, 13, 13, 13], [13, 13, 13, 13]) })
+pruefe('die Staffelliste der Seite reicht bis zur Regel: Summe geht auf', aufgehend.cartoon, undefined)
+const einCartoon = ordneJeStaffel({ gruppe: pruefungen(gemischt), ids: [-900001], liste: [{ ...drei, id: -5 }, { ...halb, id: -900001 }, { ...drei, id: -6 }], staffeln: [], anbieterStaffeln: undefined })
 pruefe('Cartoon: offen ist, was keine Staffel fand', [einCartoon.cartoon?.bereiche, einCartoon.nichtAngekommen.length], [[], 25])
 const [erledigt, warnungen, arbeit] = [new Set<number>(), [] as string[], [] as { url: string; name: string; zuTun?: string }[]]
 hakeAngekommeneAb({ gruppe: reihe, nichtAngekommen: anime.nichtAngekommen, erledigteIds: erledigt, offenGeblieben: warnungen, ohneZuordnung: arbeit as never, ids: [1735] })
 pruefe('abgehakt sind Staffel 1 und das „weg“', [...erledigt], reihe.filter((m) => m.staffel === 1 || m.befund === 'weg').map((m) => m.id))
-pruefe('der Rest steht mit seinen Staffeln in der Arbeitsliste', [warnungen.length, arbeit[0]?.name], [1, 'Reihe — Staffel 2, 3 nicht zuzuordnen'])
+pruefe('der Rest steht mit seinen Staffeln in der Arbeitsliste', [warnungen.length, arbeit[0]?.name, arbeit[0]?.zuTun], [1, 'Reihe — Staffel 2, 3 nicht zuzuordnen', 'Staffelaufteilung der Seite klären'])
 hakeAngekommeneAb({ gruppe: reihe, nichtAngekommen: [], erledigteIds: erledigt, offenGeblieben: warnungen, ohneZuordnung: arbeit as never, ids: [1735] })
 pruefe('alles angekommen: alles abgehakt, keine Zeile', [erledigt.size, warnungen.length], [reihe.length, 1])
+hakeAngekommeneAb({ gruppe: reihe, nichtAngekommen: reihe.slice(0, 1), erledigteIds: new Set(), offenGeblieben: warnungen, ohneZuordnung: arbeit as never, ids: [1735] })
+pruefe('auch eine einzelne liegende Meldung steht in der Arbeitsliste', [warnungen.length, arbeit[1]?.name], [2, 'Reihe — Staffel 1 nicht zuzuordnen'])
 
 console.log('\nNachlesen: bis der Beleg berichtigt ist')
 const FALL = { id: -7, url: 'https://x/7', bis: 25 }

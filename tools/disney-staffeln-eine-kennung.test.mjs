@@ -44,7 +44,7 @@ const seite = (adresse, staffeln, mehr = () => ({})) => {
 const ABGEHAKT = seite(SIMPSONS_URL, SIMPSONS.slice(0, BEI_DISNEY).map((f, i) => [i + 1, f]), () => ({ titel_id: -456 }))
 const HALB = seite(url(2), [[1, 25], [2, 24]])
 const GEMISCHT = seite(url(3), [[1, 25], [3, 20]], (staffel, nr) => (staffel === 1 && nr > 10 ? { befund: 'kein_dub' } : {}))
-const QUELLEN = seite(url(4), [[1, 9], [2, 20], [3, 15]])
+const QUELLEN = seite(url(4), [[1, 9], [2, 20]])
 const REIHE = seite(url(1), [[1, 53], [2, 59], [3, 54]])
 const FALSCH = `- anilistId: -456\n  title: "Die Simpsons"\n  platform: disneyplus\n  url: ${SIMPSONS_URL}\n  dub: true\n  dubRanges:\n    - from: 1\n      to: 25\n      dub: true\n  checkedAt: '2026-12-26'\n  note: "Folgen 1–25 mit deutschem Ton"\n`
 
@@ -142,7 +142,7 @@ try {
   assert.deepEqual(beleg(-456).staffelnGemessen, Array.from({ length: BEI_DISNEY }, (_, i) => i + 1))
   assert.deepEqual(beleg(-900002).dubRanges.map(spanne), [[1, 25, true], [51, 74, true]], 'Halbfolgen: je Staffel nur die gemessenen Nummern')
   assert.deepEqual(beleg(-900003).dubRanges.map(spanne), [[101, 120, true]], 'Ja und Nein bei fremder Zählung: Staffel 1 wird nicht behauptet')
-  assert.deepEqual(beleg(-900004).dubRanges ?? beleg(-900004).note.slice(0, 11), 'Folgen 1–44', 'widersprechen sich die Quellen, zählt der Schnitt, der zur Folgenzahl passt')
+  assert.deepEqual(beleg(-900004).dubRanges.map(spanne), [[1, 29, true]], 'widersprechen sich die Quellen, zählt der Schnitt, der zur Folgenzahl passt')
   assert.deepEqual(beleg(900010).dubRanges.map(spanne), [[1, 53, true]], 'Anime: Staffel 2 und 3 werden nicht über Staffel 1 gelegt')
 
   /* Abgehakt wird je Meldung: Was keine Staffel fand, bleibt mit Grund liegen; Nachgelesenes geht nicht noch einmal an den Worker. */

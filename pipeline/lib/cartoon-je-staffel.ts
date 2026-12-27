@@ -20,7 +20,6 @@ const SPIELRAUM = SUMMEN_TOLERANZ
 
 export interface StaffelMeldung {
   id: number
-  plattform: string
   befund: string
   folge_nr: number | null
   staffel: number | null
@@ -28,7 +27,6 @@ export interface StaffelMeldung {
 }
 
 export interface CartoonTitel {
-  id: number
   episodes?: number
   staffeln?: CartoonStaffel[]
 }
@@ -54,15 +52,18 @@ export interface JeStaffel<M> {
 /**
  * Die Staffeln, nach denen gezählt wird: die des Titels, wenn ihre Summe zu seiner Folgenzahl passt, sonst die von TMDB (daher stammt die
  * Folgenzahl). Futurama: JustWatch 14 Staffeln mit 188 Folgen, der Titel hat 164; mit JustWatchs Schnitt lägen die letzten Staffeln hinter
- * dem Ende. Passt keine, `undefined`.
+ * dem Ende. Passt keine, `undefined`. `tmdb` wird nur gefragt, wo die eigenen nicht passen.
  */
-export function passenderSchnitt(titel: CartoonTitel, tmdb: CartoonStaffel[] | undefined): CartoonStaffel[] | undefined {
-  return [titel.staffeln, tmdb].find((s) => s?.length && titel.episodes && Math.abs(summe(s) - titel.episodes) <= SPIELRAUM)
+export function passenderSchnitt(titel: CartoonTitel, tmdb: () => CartoonStaffel[] | undefined): CartoonStaffel[] | undefined {
+  const passt = (s: CartoonStaffel[] | undefined) => s !== undefined && titel.episodes !== undefined && Math.abs(summe(s) - titel.episodes) <= SPIELRAUM
+  if (passt(titel.staffeln)) return titel.staffeln
+  const andere = tmdb()
+  return passt(andere) ? andere : undefined
 }
 
 type Gezaehlt = StaffelMeldung & { folge_nr: number; staffel: number }
 
-const gezaehlt = <M extends StaffelMeldung>(m: M): m is M & Gezaehlt => m.befund !== 'weg' && m.folge_nr != null && m.folge_nr >= 1 && m.staffel != null && m.staffel >= 1
+const gezaehlt = <M extends StaffelMeldung>(m: M): m is M & Gezaehlt => m.befund !== 'weg' && m.folge_nr != null && m.staffel != null && m.staffel >= 1
 
 const laenge = (b: StaffelBereich): number => b.bis - b.von + 1
 
@@ -81,11 +82,10 @@ function summeGehtAuf(anbieter: readonly AnbieterZahl[], episodes: number | unde
 
 /** Die Bereiche einer Staffel in ihrer eigenen Zählung; `null`, wo Ja und Nein nebeneinander stehen und die Folgenzahlen nicht passen. */
 function bereicheDerStaffel(liste: Gezaehlt[], b: StaffelBereich, gesamt: number | null | undefined) {
-  const alle = bildeBereiche(liste.map((m) => ({ folge: m.folge_nr, dub: m.befund === 'dub' })))
+  const meldungen = liste.map((m) => ({ folge: m.folge_nr, dub: m.befund === 'dub' }))
   const folgen = gesamt ?? Math.max(...liste.map((m) => m.folge_nr))
-  if (alle.bereiche.length > 1 && Math.abs(folgen - laenge(b)) > SPIELRAUM) return null
-  const passend = liste.filter((m) => m.folge_nr <= laenge(b))
-  return { ...bildeBereiche(passend.map((m) => ({ folge: m.folge_nr, dub: m.befund === 'dub' }))), widersprueche: alle.widersprueche }
+  if (bildeBereiche(meldungen).bereiche.length > 1 && Math.abs(folgen - laenge(b)) > SPIELRAUM) return null
+  return bildeBereiche(meldungen.filter((m) => m.folge <= laenge(b)))
 }
 
 /** Schließt ein Bereich lückenlos an den vorigen an und sagt dasselbe, ist es einer. */
@@ -107,13 +107,13 @@ function nachStaffel<M extends StaffelMeldung>(gruppe: readonly M[]): Map<number
 }
 
 /**
- * Die Meldungen einer Disney+-Adresse je Staffel unseres Cartoons. `null`: Fall nicht betroffen (anderer Anbieter, kein Cartoon mit mehreren
- * Staffeln, keine Staffelnummern) oder die Summe geht auf und Disney+ schneidet anders; dann gilt der übliche Weg.
+ * Die Meldungen einer Disney+-Adresse je Staffel unseres Cartoons (`titel`: Folgenzahl und Staffeln aus `passenderSchnitt`). `null`: keine
+ * mehreren Staffeln, keine Staffelnummern, oder die Summe geht auf und Disney+ schneidet anders; dann gilt der übliche Weg.
  */
-export function cartoonJeStaffel<M extends StaffelMeldung>(gruppe: readonly M[], titel: CartoonTitel | undefined, anbieter: readonly AnbieterZahl[] = []): JeStaffel<M> | null {
-  if (!titel || titel.id >= 0 || (titel.staffeln?.length ?? 0) < 2 || gruppe[0]?.plattform !== 'disneyplus') return null
+export function cartoonJeStaffel<M extends StaffelMeldung>(gruppe: readonly M[], titel: CartoonTitel, anbieter: readonly AnbieterZahl[] = []): JeStaffel<M> | null {
+  if (!titel.staffeln || titel.staffeln.length < 2) return null
   const jeStaffel = nachStaffel(gruppe)
-  const unsere = new Map(staffelBereiche(titel.staffeln!).map((b) => [b.nr, b]))
+  const unsere = new Map(staffelBereiche(titel.staffeln).map((b) => [b.nr, b]))
   if (!jeStaffel.size || (!gleichGeschnitten(jeStaffel, unsere) && summeGehtAuf(anbieter, titel.episodes))) return null
   const aus: JeStaffel<M> = { bereiche: [], staffeln: [], widersprueche: [], offen: [] }
   for (const [nr, liste] of jeStaffel) {

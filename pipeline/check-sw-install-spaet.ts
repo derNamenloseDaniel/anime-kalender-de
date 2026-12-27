@@ -19,7 +19,9 @@ function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
 }
 
 const quelltext = readFileSync(new URL('../public/sw.js', import.meta.url), 'utf8')
-const VORLADEN = vorladeSkript({ base: '/', kennungen: {}, ersatz: 'e', pakete: [[['', 'woche', 'monat'], ['/assets/KalenderBereich-k.js', '/assets/Werkzeug-w.js']], [['news'], ['/assets/NewsView-n.js']]], panel: ['/assets/DetailPanel-d.js'] })
+/* Mit den Bildern von „Entdecken“: Auch deren Liste beginnt mit einem leeren Namen und steht vor den Paketen. */
+const MOSAIK = { entdecken: [['', { src: 'https://x/7.jpg' }], ['', { src: 'https://x/8.jpg' }]] as [string, { src: string }][] }
+const VORLADEN = vorladeSkript({ base: '/', kennungen: {}, ersatz: 'e', kopfBilder: MOSAIK, pakete: [[['', 'woche', 'monat'], ['/assets/KalenderBereich-k.js', '/assets/Werkzeug-w.js']], [['news'], ['/assets/NewsView-n.js']]], panel: ['/assets/DetailPanel-d.js'] })
 const SHELL_HTML = `<script src="/assets/index-abc.js"></script><link href="/assets/index-abc.css">${VORLADEN}`
 
 /** Läuft den echten Worker in einer Kulisse; liefert, was er an Adressen abgelegt hat, je Cache. */

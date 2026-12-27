@@ -78,9 +78,12 @@ export async function messeOderFehler(starte, optionen) {
   }
 }
 
+/** Die Zeile für das Lauf-Log. */
+export const zeile = (e) => (e.fehler ? `Live-Seite nicht geprüft: ${e.fehler}` : `Fremde Skript-Hosts: ${e.fremde.map((f) => f.host).join(', ') || 'keine'}`)
+
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const i = process.argv.indexOf('--aus')
   const ergebnis = await messeOderFehler(() => chromium.launch({ executablePath: browserPfad() }))
   writeFileSync(i > 0 ? process.argv[i + 1] : 'seiten-skripte.json', JSON.stringify(ergebnis, null, 1))
-  console.log(ergebnis.fehler ? `Live-Seite nicht geprüft: ${ergebnis.fehler}` : `Fremde Skript-Hosts: ${ergebnis.fremde.map((f) => f.host).join(', ') || 'keine'}`)
+  console.log(zeile(ergebnis))
 }

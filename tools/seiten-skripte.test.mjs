@@ -5,7 +5,7 @@
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
 import { browserDa } from './browser-weiche.mjs'
-import { ADRESSEN, DATENSCHUTZ, fremderHost, messe, messeOderFehler } from './seiten-skripte.mjs'
+import { ADRESSEN, DATENSCHUTZ, fremderHost, messe, messeOderFehler, zeile } from './seiten-skripte.mjs'
 import { browserPfad, starteBrowser } from './seiten-bedienung/seite.mjs'
 
 const EIGEN = 'anime-kalender.de'
@@ -16,6 +16,10 @@ assert.equal(fremderHost('https://www.anime-kalender.de/a.js', EIGEN), undefined
 assert.equal(fremderHost('https://boese-anime-kalender.de/a.js', EIGEN), 'boese-anime-kalender.de')
 assert.equal(fremderHost('blob:https://fremd.example/1', EIGEN), undefined)
 assert.equal(fremderHost('data:text/javascript,1', EIGEN), undefined)
+
+assert.equal(zeile({ fremde: [], fehler: 'Antwort 503' }), 'Live-Seite nicht geprüft: Antwort 503')
+assert.equal(zeile({ fremde: [] }), 'Fremde Skript-Hosts: keine')
+assert.equal(zeile({ fremde: [{ host: 'a.example' }, { host: 'b.example' }] }), 'Fremde Skript-Hosts: a.example, b.example')
 
 const KOPF = '<script src="/assets/eigen.js"></script>'
 const TEXT = '<h1>Datenschutzerklärung</h1><p>Cloudflare Web Analytics</p>'

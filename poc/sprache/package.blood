@@ -1,0 +1,6 @@
+/// Unscharfe Titelsuche aus `web/src/lib/search.ts` als Messprobe.
+Package {
+    name: "suche"
+    src: "."
+    entry: "suche.main"
+}

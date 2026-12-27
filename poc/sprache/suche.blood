@@ -1,0 +1,99 @@
+/// Unscharfe Titelsuche: dieselben Regeln wie `wortTrifftUngefaehr` in `web/src/lib/search.ts`.
+namespace suche
+
+/// Die Zeichen eines Wortes als Codepunkte, damit Umlaute und Japanisch wie in JavaScript zählen.
+pub fn zeichen(s: str) -> Vec<u32> {
+    let out: Vec<u32> = []
+    for c in s.chars() { out.push(c) }
+    out
+}
+
+/// Levenshtein-Abstand, abgebrochen sobald `max` überschritten ist.
+pub fn abstand(a: [u32], b: [u32], max: u64) -> u64 {
+    let unterschied: u64 = if a.len() > b.len() { a.len() - b.len() } else { b.len() - a.len() }
+    if unterschied > max { return max + 1 }
+    let vorige: Vec<u64> = Vec.with_capacity(b.len() + 1)
+    for j in 0..b.len() + 1 { vorige.push(j) }
+    for i in 1..a.len() + 1 {
+        let aktuelle: Vec<u64> = Vec.with_capacity(b.len() + 1)
+        aktuelle.push(i)
+        let zeilen_min: u64 = i
+        for j in 1..b.len() + 1 {
+            let kosten: u64 = if a[i - 1] == b[j - 1] { 0 } else { 1 }
+            let wert: u64 = std.num.min(std.num.min(aktuelle[j - 1] + 1, vorige[j] + 1), vorige[j - 1] + kosten)
+            aktuelle.push(wert)
+            if wert < zeilen_min { zeilen_min = wert }
+        }
+        if zeilen_min > max { return max + 1 }
+        vorige = aktuelle
+    }
+    vorige[b.len()]
+}
+
+/// Alle Buchstabenpaare eines Wortes, jedes als eine Zahl.
+pub fn bigramme(w: [u32]) -> Set<u64> {
+    let out: Set<u64> = Set.new()
+    for i in 1..w.len() { out.insert(w[i - 1].to_u64() * 4294967296 + w[i].to_u64()) }
+    out
+}
+
+/// Haben beide Wörter mindestens 60 % ihrer Buchstabenpaare gemeinsam (Dice-Koeffizient)?
+pub fn aehnlich(paare: Set<u64>, b: [u32]) -> bool {
+    let andere = bigramme(b)
+    let gemeinsam: u64 = 0
+    for p in paare.items_view() {
+        if andere.contains(p) { gemeinsam += 1 }
+    }
+    gemeinsam * 20 >= (paare.len() + andere.len()) * 6
+}
+
+/// Wie viele Tippfehler ein Wort dieser Länge verzeiht.
+pub fn toleranz(laenge: u64) -> u64 {
+    if laenge <= 2 { 0 } else if laenge <= 6 { 1 } else { 2 }
+}
+
+/// Beginnt `a` mit `b`?
+fn beginnt(a: [u32], b: [u32]) -> bool {
+    a.len() >= b.len() && a[0..b.len()].eq(b)
+}
+
+/// Trifft das Suchwort ungefähr auf eines der Wörter im Heuhaufen?
+pub fn trifft(suchwort: [u32], heu: Vec<Vec<u32>>) -> bool {
+    let tol = toleranz(suchwort.len())
+    if tol == 0 { return false }
+    let paare: Set<u64> = if suchwort.len() >= 5 { bigramme(suchwort) } else { Set.new() }
+    for wort in heu {
+        if suchwort.len() >= 4 && wort.len() >= 4 && (beginnt(wort, suchwort) || beginnt(suchwort, wort)) { return true }
+        if abstand(suchwort, wort, tol) <= tol { return true }
+        if suchwort.len() >= 5 && wort.len() >= 5 && aehnlich(paare, wort) { return true }
+    }
+    false
+}
+
+/// Liest eine Datei mit einem Titel je Zeile, Wörter durch Leerzeichen getrennt.
+pub fn titel_aus(text: str) -> Vec<Vec<Vec<u32>>> {
+    let out: Vec<Vec<Vec<u32>>> = []
+    for zeile in text.lines() {
+        let woerter: Vec<Vec<u32>> = []
+        for w in zeile.split(" ") {
+            if !w.is_empty() { woerter.push(zeichen(w)) }
+        }
+        out.push(woerter)
+    }
+    out
+}
+
+/// Zählt die Treffer aller Suchwörter; die Summe aus Titel- und Suchwortnummer belegt, dass es dieselben sind.
+pub fn suche(titel: Vec<Vec<Vec<u32>>>, fragen: Vec<Vec<Vec<u32>>>) -> (u64, u64) {
+    let anzahl: u64 = 0
+    let summe: u64 = 0
+    for q in 0..fragen.len() {
+        for t in 0..titel.len() {
+            if trifft(fragen[q][0], titel[t]) {
+                anzahl += 1
+                summe += (t + 1) * (q + 1)
+            }
+        }
+    }
+    (anzahl, summe)
+}

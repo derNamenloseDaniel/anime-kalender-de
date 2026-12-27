@@ -1,0 +1,46 @@
+name: Messprobe Blood (Browser)
+# Wegwerf-Zweig, kein PR: misst nur, schreibt nichts zurück.
+on:
+  push:
+    branches: [poc/blood-messung]
+    paths: ['poc/browser/**', '.github/workflows/poc-blood-browser.yml']
+permissions:
+  contents: read
+concurrency:
+  group: poc-blood-browser
+  cancel-in-progress: true
+jobs:
+  browser:
+    name: ${{ matrix.teil }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        teil: [seiten, pruefungen]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/kette-einrichten
+        with:
+          playwright: 'true'
+      - name: Blood Browser 0.1.8 holen und Prüfsumme prüfen
+        run: |
+          mkdir -p "$RUNNER_TEMP/bb" && cd "$RUNNER_TEMP/bb"
+          basis=https://github.com/context-dot-dev/blood-browser/releases/download/v0.1.8
+          curl -fsSLO "$basis/blood-browser-linux-x64.gz"
+          curl -fsSLO "$basis/SHA256SUMS"
+          cat SHA256SUMS
+          grep 'blood-browser-linux-x64.gz$' SHA256SUMS | sha256sum -c -
+          gunzip blood-browser-linux-x64.gz && chmod +x blood-browser-linux-x64
+          ls -l; ./blood-browser-linux-x64 --version || true
+          echo "BLOOD_BROWSER=$PWD/blood-browser-linux-x64" >> "$GITHUB_ENV"
+      - run: npx vite build && npx tsx pipeline/build-share-pages.ts
+      - run: node poc/browser/${{ matrix.teil }}.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ergebnis-${{ matrix.teil }}
+          path: ergebnis
+          retention-days: 7

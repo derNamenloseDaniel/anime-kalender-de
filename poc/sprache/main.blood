@@ -1,0 +1,19 @@
+namespace suche
+
+/// Aufruf: `suche TITELDATEI FRAGENDATEI RUNDEN`
+pub fn main() fails { std.sys.IoError, std.Malformed, std.Overflow } {
+    provide { std.sys.Host } {
+        let a = std.os.args()
+        let titel = titel_aus(std.sys.Fs.read_text(a[0])?)
+        let fragen = titel_aus(std.sys.Fs.read_text(a[1])?)
+        let runden = std.num.parse_u64(a[2])?
+        let anzahl: u64 = 0
+        let summe: u64 = 0
+        for _ in 0..runden {
+            let r = suche(titel, fragen)
+            anzahl = r.0
+            summe += r.1
+        }
+        std.sys.Stdio.write_out("treffer $anzahl summe $summe\n")?
+    }
+}

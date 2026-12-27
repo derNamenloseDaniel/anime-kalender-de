@@ -1,0 +1,24 @@
+namespace suche
+
+test "abstand zaehlt Tippfehler" {
+    assert abstand(zeichen("naruto"), zeichen("narutu"), 2) == 1
+    assert abstand(zeichen("bleach"), zeichen("bleach"), 2) == 0
+    assert abstand(zeichen("bleach"), zeichen("naruto"), 2) == 3
+}
+
+test "abstand zaehlt Umlaute und Japanisch als ein Zeichen" {
+    assert abstand(zeichen("mädchen"), zeichen("madchen"), 2) == 1
+    assert abstand(zeichen("転生"), zeichen("転死"), 2) == 1
+}
+
+test "trifft verzeiht je nach Laenge" {
+    assert trifft(zeichen("narutu"), [zeichen("naruto")])
+    assert !trifft(zeichen("sa"), [zeichen("so")])
+    assert trifft(zeichen("aesthetic"), [zeichen("aesthetica")])
+    assert !trifft(zeichen("xqzvwkkk"), [zeichen("x")])
+}
+
+test "aehnlich ab 60 Prozent gemeinsamer Paare" {
+    assert aehnlich(bigramme(zeichen("shippuden")), zeichen("shippuuden"))
+    assert !aehnlich(bigramme(zeichen("shippuden")), zeichen("kaisen"))
+}

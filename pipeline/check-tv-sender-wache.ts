@@ -17,7 +17,7 @@ function gleich(name: string, ist: unknown, soll: unknown): void {
 const heute = '2026-12-27'
 const namen = (stille: { sender: string }[]) => stille.map((e) => e.sender)
 
-/* Grenze: 2 Tage ohne Programm ist frisch, 3 und 4 sind still; älteste zuerst, nie gelesene ganz vorn, Gleichstand nach Name. */
+/* Grenze: 2 Tage ohne Programm ist frisch, 3 und 4 sind still; älteste zuerst, ohne Lesetag ganz vorn, Gleichstand nach Name. */
 const stand = { Vier: '2026-12-23', Zwei: '2026-12-25', Drei: '2026-12-24', Heute: heute, 'Auch Vier': '2026-12-23' }
 gleich('Grenze und Reihenfolge', namen(stilleSender(stand, ['Nie', 'Heute'], heute)), ['Nie', 'Auch Vier', 'Vier', 'Drei'])
 gleich('Tage über den Jahreswechsel', stilleSender({ A: '2026-12-30' }, [], '2027-01-02').map((e) => e.tage), [3])
@@ -27,7 +27,7 @@ gleich(
   'Zeilen nennen Sender, Tage und letzten Lesetag',
   stilleSenderZeilen(stilleSender({ 'ProSieben MAXX': '2026-11-13' }, ['KiKA'], heute)),
   [
-    '⚠ WARNUNG TV-Sender KiKA: noch nie ein Programm gelesen — Quelle ausgefallen oder gesperrt?',
+    '⚠ WARNUNG TV-Sender KiKA: kein Lesetag bekannt — Quelle ausgefallen oder gesperrt?',
     '⚠ WARNUNG TV-Sender ProSieben MAXX: seit 44 Tagen kein Programm gelesen (zuletzt 2026-11-13) — Quelle ausgefallen oder gesperrt?',
   ],
 )
@@ -42,7 +42,7 @@ gleich(
     ['Gelesen', 'Frisch'],
     heute,
   ),
-  { Frisch: heute, Gelesen: heute, MAXX: '2026-11-13', Neuer: '2026-12-20', Weg: '2026-08-01' },
+  { Weg: '2026-08-01', Neuer: '2026-12-20', MAXX: '2026-11-13', Gelesen: heute, Frisch: heute },
 )
 
 /* Meldung: neu still → sofort, dann Ruhe bis Tag 27, ab Tag 28 wieder; wer zurück ist, fällt aus dem Merkstand. */
@@ -51,7 +51,7 @@ const zwei = [
   { sender: 'MAXX', letzte: '2026-11-13', tage: 44 },
 ]
 const text =
-  'TV-Sender ohne Programm, neue Sendungen und Endzeiten fehlen: KiKA (noch nie gelesen), MAXX (zuletzt gelesen 2026-11-13). Grund je Quelle: Quellen-Gesundheit, tv-de und tv-programm.'
+  'TV-Sender ohne Programm, neue Sendungen und Endzeiten fehlen: KiKA (kein Lesetag bekannt), MAXX (zuletzt gelesen 2026-11-13). Grund je Quelle: Quellen-Gesundheit, tv-de und tv-programm.'
 gleich('neu still: eine Meldung für alle', senderMeldung(zwei, {}, heute), { text, gemeldet: { KiKA: heute, MAXX: heute } })
 gleich('27 Tage nach der Meldung: Ruhe, Rückkehrer entfällt', senderMeldung(zwei, { KiKA: '2026-11-30', MAXX: '2026-11-30', Zurück: '2026-11-30' }, heute), {
   gemeldet: { KiKA: '2026-11-30', MAXX: '2026-11-30' },

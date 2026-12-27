@@ -98,6 +98,7 @@ gleich('gesperrt: eine Meldung im Posteingang', ersterTag.meldungen.length, 1)
 gleich('gesperrt: sie nennt MAXX mit letztem Lesetag', ersterTag.meldungen[0]?.includes('ProSieben MAXX (zuletzt gelesen 2026-11-13)'), true)
 gleich('gesperrt: sie nennt RTL nicht', ersterTag.meldungen[0]?.includes('RTL'), false)
 gleich('gesperrt: der Lauf bleibt grün', ersterTag.exit, 0)
+gleich('gesperrt: tv.de ruht bis morgen', (JSON.parse(readFileSync(programmDatei, 'utf8')) as { tvdeGeholtAm: string }).tvdeGeholtAm, '2026-12-27')
 
 gleich('gesperrt: Absender, Schwere und Datei der Meldung', [ersterTag.roh[0]?.quelle, ersterTag.roh[0]?.schwere, ersterTag.roh[0]?.datei2], ['tv-programm', 'warnung', ['data', 'tv-programm.json'].join('/')])
 gleich('RTL+: Anime steht mit Sendername im Protokoll', ersterTag.ausgabe.includes('[pipeline]   TOGGO plus 2026-12-27T10:00 Kulissenserie — Folgenname → 900041'), true)
@@ -120,7 +121,7 @@ gleich('Sperre vorbei: keine neue Meldung', zurueck.meldungen, [])
 gleich('Sperre vorbei: MAXX-Sendung mit Ende aus der nächsten Sendung', Object.values(bestand()).filter((s) => s.sender === 'ProSieben MAXX').map((s) => [s.start.slice(11, 16), s.ende.slice(11, 16)]), [['18:00', '20:15']])
 gleich('Sperre vorbei: Zähler im Protokoll (45 Tagesseiten, 1 Detailseite, 9 Treffer, 1 neu)', zurueck.ausgabe.slice(-3).map((z) => z.replace('[pipeline] ', '')), [
   'tv.de: 46 Seiten, 9 Anime-Sendungen aus dem Bestand.',
-  '⚠ WARNUNG TV-Sender KiKA: noch nie ein Programm gelesen — Quelle ausgefallen oder gesperrt?',
+  '⚠ WARNUNG TV-Sender KiKA: kein Lesetag bekannt — Quelle ausgefallen oder gesperrt?',
   '1 neue Anime-Sendungen, 3 im Bestand.',
 ])
 gleich('zwei Tage später wieder gesperrt: noch still', (await lauf('2027-04-04', gesperrt)).warnt, ['KiKA'])

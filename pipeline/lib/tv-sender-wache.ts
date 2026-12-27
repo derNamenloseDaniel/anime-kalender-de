@@ -39,10 +39,10 @@ export function senderGelesenNeu(
     if (s.gesehenAm && s.gesehenAm > (stand[s.sender] ?? '')) stand[s.sender] = s.gesehenAm
   }
   for (const sender of gelesen) stand[sender] = heute
-  return Object.fromEntries(Object.entries(stand).sort(([a], [b]) => a.localeCompare(b)))
+  return stand
 }
 
-/** Sender, deren Programm seit `TV_SENDER_STILL_TAGE` Tagen oder nie gelesen wurde; `erwartet` nennt die Sender, die der Lauf abfragt. Älteste zuerst. */
+/** Sender, deren Programm seit `TV_SENDER_STILL_TAGE` Tagen nicht gelesen wurde oder ohne Lesetag ist; `erwartet` nennt die Sender, die der Lauf abfragt. Älteste zuerst. */
 export function stilleSender(gelesen: SenderTage, erwartet: string[], heute: string): StillerSender[] {
   return [...new Set([...erwartet, ...Object.keys(gelesen)])]
     .map((sender) => {
@@ -58,7 +58,7 @@ export function stilleSenderZeilen(stille: StillerSender[]): string[] {
   return stille.map(({ sender, letzte, tage }) =>
     letzte
       ? `⚠ WARNUNG TV-Sender ${sender}: seit ${tage} Tagen kein Programm gelesen (zuletzt ${letzte}) — Quelle ausgefallen oder gesperrt?`
-      : `⚠ WARNUNG TV-Sender ${sender}: noch nie ein Programm gelesen — Quelle ausgefallen oder gesperrt?`,
+      : `⚠ WARNUNG TV-Sender ${sender}: kein Lesetag bekannt — Quelle ausgefallen oder gesperrt?`,
   )
 }
 
@@ -72,7 +72,7 @@ export function senderMeldung(stille: StillerSender[], gemeldet: SenderTage, heu
   if (!faellig) {
     return { gemeldet: Object.fromEntries(stille.map(({ sender }) => [sender, gemeldet[sender]!])) }
   }
-  const liste = stille.map(({ sender, letzte }) => `${sender} (${letzte ? `zuletzt gelesen ${letzte}` : 'noch nie gelesen'})`)
+  const liste = stille.map(({ sender, letzte }) => `${sender} (${letzte ? `zuletzt gelesen ${letzte}` : 'kein Lesetag bekannt'})`)
   return {
     text: `TV-Sender ohne Programm, neue Sendungen und Endzeiten fehlen: ${liste.join(', ')}. Grund je Quelle: Quellen-Gesundheit, tv-de und tv-programm.`,
     gemeldet: Object.fromEntries(stille.map(({ sender }) => [sender, heute])),

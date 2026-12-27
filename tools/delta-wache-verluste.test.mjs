@@ -161,6 +161,14 @@ try {
   assert.equal(objektDa(flach, ersterCommit, false), false)
   const geholt = vergleichsstand(flach, { ...vorzeile, stand: summe })
   assert.deepEqual([geholt.passt, geholt.bestand.length], [true, 19], 'nachgeladen und passend')
+
+  // --- Gesperrte Staffelseite: Der Wegfall genau dieser Seite ist erklärt ------------------------------------------------------
+  const AMZ_TAUSCH = AMZ('B000900199')
+  schreibe('public/data/titles.json', jetzt.map((x) => (x.id === 900101 ? t(900101, 'Tausch') : x.id === 900110 ? t(900110, 'Joyn verloren', ja('joyn', JOYN)) : x)))
+  writeFileSync(join(repo, 'data/dub-confirmed.yaml'), readFileSync(join(repo, 'data/dub-confirmed.yaml'), 'utf8') + block(900101, 'primevideo', AMZ_TAUSCH, 'staffelseiteGesperrt: true', 'nur-staffelseite=1'))
+  const drei = starte()
+  assert.equal(drei.erklaert.some((z) => z.includes(`Tausch (900101): ${AMZ_TAUSCH} (Handbeleg 2026-12-21: nicht verfügbar)`)), true, JSON.stringify(drei.erklaert))
+
   for (const falsch of [undefined, 123, 'HEAD', summe.slice(0, 12), `${summe} --upload-pack=x`]) assert.equal(objektDa(flach, falsch, true), false, `kein ganzer Hash: ${falsch}`)
 } finally {
   rmSync(wegwerf, { recursive: true, force: true })

@@ -3,7 +3,7 @@ import { ROOT, readJson } from './util.ts'
 import { istEntfernt, ladeBelegeEntfernt, type BelegEntfernt } from './belege-entfernt.ts'
 import { belegeZurAdresse } from './belege-je-adresse.ts'
 import type { DubCheck } from './dub-confirmed.ts'
-import { gesperrteStaffelseiten } from './staffelseite-gesperrt.ts'
+import { seiteGesperrt } from './staffelseite-gesperrt.ts'
 
 /** Führt ein Handbeleg eines **anderen** Titels diese Adresse auf dieser Plattform? Dann gilt die Meldung nicht ihr. */
 export function adresseFremdBelegt(alleChecks: DubCheck[], titleId: number, plattform: string, adresse: string | null): boolean {
@@ -16,7 +16,7 @@ export function adresseFremdBelegt(alleChecks: DubCheck[], titleId: number, plat
  * Bewusst nicht `wegVerneint`: Das sperrt die ganze Plattform und würde 11 Wege entfernen, die der Datensatz heute führt (Messung 19.10.2026).
  */
 export function adresseVerneint(alleChecks: DubCheck[], titleId: number, plattform: string, adresse: string | null): boolean {
-  if (belegeZurAdresse(gesperrteStaffelseiten(alleChecks), plattform, adresse).some((c) => c.anilistId === titleId)) return true
+  if (seiteGesperrt(alleChecks, titleId, plattform, adresse)) return true
   return belegeZurAdresse(alleChecks, plattform, adresse).some((c) => c.anilistId === titleId && (c.available === false || c.dub === false))
 }
 

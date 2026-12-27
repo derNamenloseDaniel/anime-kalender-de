@@ -11,6 +11,7 @@
  * - Nennt ein älterer Beleg derselben Seite eine **andere Staffel**, führt die Adresse mehrere Staffeln (Kuroko's Basketball,
  *   B09ZJW8HGH: Staffel 1 und 2). Dann sagt die Sperre nichts über den Weg und wirkt nicht.
  */
+import { belegeZurAdresse } from './belege-je-adresse.ts'
 import type { DubCheck } from './dub-confirmed.ts'
 
 const jeListe = new WeakMap<readonly DubCheck[], readonly DubCheck[]>()
@@ -23,6 +24,10 @@ export function merkeGesperrte(belege: DubCheck[], gesperrt: readonly DubCheck[]
 
 /** Die gesperrten Staffelseiten zu einer Belegliste des Laders, je mit `available: false`. Nur mit der Adresse vergleichen, nie je Titel oder Anbieter. */
 export const gesperrteStaffelseiten = (belege: readonly DubCheck[]): readonly DubCheck[] => jeListe.get(belege) ?? []
+
+/** Die Sperre genau dieser Seite des Titels, sonst nichts. */
+export const seiteGesperrt = (belege: readonly DubCheck[], titelId: number, plattform: string, adresse: string | null | undefined): DubCheck | undefined =>
+  belegeZurAdresse(gesperrteStaffelseiten(belege), plattform, adresse).find((c) => c.anilistId === titelId)
 
 /** Die Belegliste samt gesperrter Seiten, für Leser, die nur Adressen vergleichen. */
 export function mitGesperrten(belege: DubCheck[]): DubCheck[] {

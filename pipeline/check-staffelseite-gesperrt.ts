@@ -21,6 +21,7 @@ function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
 
 const kulisse = mkdtempSync(join(tmpdir(), 'ak-staffelseite-gesperrt-'))
 mkdirSync(join(kulisse, 'data', 'curated'), { recursive: true })
+writeFileSync(join(kulisse, 'data', 'kino-ankuendigungen.yaml'), '[]\n')
 process.env.AK_ROOT = kulisse
 const { sammleBelege } = await import('./bau/09-1-belege.ts')
 const { werteLinkpruefungAus } = await import('./bau/09-2-linkpruefung.ts')
@@ -29,7 +30,19 @@ const { ergaenzeWegeAusTerminen, ueberholteNeins } = await import('./bau/11-7-we
 const { belegGestrichen } = await import('./bau/beleg-wege-protokoll.ts')
 const { wendeCartoonBelegeAn } = await import('./bau/cartoon-belege.ts')
 const { ladeHandbelege, loadDubChecks, neinHandbelege } = await import('./lib/dub-confirmed.ts')
-const { gesperrteStaffelseiten, mitGesperrten } = await import('./lib/staffelseite-gesperrt.ts')
+const { gesperrteStaffelseiten, merkeGesperrte, mitGesperrten, seiteGesperrt, wirksameSperren } = await import('./lib/staffelseite-gesperrt.ts')
+const { erneuereStaffelseiten } = await import('./lib/staffelseite-datum.ts')
+const { ersetzeDatum } = await import('./lib/nein-datum-erneuern.ts')
+const { staffelEinsFremdeSeite } = await import('./lib/pruefungen-staffel-eins.ts')
+const { istStaffelseite, nimmStaffelseiten } = await import('./lib/pruefungen-staffelseite.ts')
+const { fuehreReihenZusammen } = await import('./bau/03-reihen.ts')
+const { ergaenzeCartoonHandWege } = await import('./bau/cartoon-belege.ts')
+const { ergaenzeCartoonJwWege } = await import('./bau/cartoon-jw-wege.ts')
+const { kanalFehler } = await import('./bau/kanal-fehler.ts')
+const { schreibeVerweiseGedaechtnis } = await import('./bau/verweise-schreiben.ts')
+const { baueFilmTitel } = await import('./bau/animationsfilme.ts')
+const { animeFilmIndex } = await import('./lib/animationsfilm-zwilling.ts')
+const { merkeBestandVorher } = await import('./lib/bestand-vorher.ts')
 const { kanalWissen } = await import('./lib/kanal-wissen.ts')
 const { baueNeinGilt } = await import('./lib/maengel-nein.ts')
 const { haengeBelegeAn } = await import('./lib/belege-anhaengen.ts')
@@ -159,6 +172,80 @@ function leser(): void {
   pruefe('Artikelseite gesperrt: zu prüfen ist die eigene Seite des Termins', seiteZuPruefen(termin, [roh]) === AMAZON + A && seiteZuPruefen(termin, []) === AMAZON + C)
 }
 
+/** Jede Bauphase, die Adressen gegen „nicht verfügbar“ hält, durch ihren echten Aufrufer: die gesperrte Seite fällt, die Nachbarseite bleibt. */
+function phasen(): void {
+  console.log('\nBauphasen mit eigener Adressliste')
+  const stream = (seite: string) => ({ platform: 'primevideo', url: AMAZON + seite }) as StreamLink
+  lade([sperre(C), sperre(C, '2026-12-27', 5, -5)])
+
+  const titel = { id: ID, titleRomaji: 'x', streams: [] } as unknown as Title
+  const angebot = (seite: string) => ({ justwatchUrl: AMAZON + seite, offers: [{ name: 'maxdome Store', kind: 'buy' as const }] })
+  const kaufwege = (seite: string) => {
+    const t = { ...titel, streams: [], watchLinks: undefined } as unknown as Title
+    fuehreReihenZusammen({ byAniId: {}, byMal: {}, titles: new Map([[ID, t]]), tmdbTitles: { [ID]: angebot(seite) }, anisearch: {} })
+    return (t.watchLinks ?? []).length
+  }
+  pruefe('03-reihen: Kaufweg auf die gesperrte Seite fällt, auf die Nachbarseite bleibt', kaufwege(C) === 0 && kaufwege(A) === 1, [kaufwege(C), kaufwege(A)])
+
+  const cartoon = () => ({ id: -5, titleRomaji: 'c', streams: [] }) as unknown as Title
+  const hand = (seite: string) => ergaenzeCartoonHandWege([cartoon()], [{ anilistId: -5, sources: ['https://example.org/x'], links: [{ name: 'Probe', url: AMAZON + seite, kind: 'stream' }] }] as never)
+  pruefe('Cartoon-Handwege', hand(C) === 0 && hand(A) === 1, [hand(C), hand(A)])
+  const jw = (seite: string) => {
+    const t = { ...cartoon(), streams: [{ platform: 'netflix', url: 'https://www.netflix.com/title/1' }] } as unknown as Title
+    return ergaenzeCartoonJwWege([t], { '-5': { angebote: [{ anbieter: 'maxdome Store', art: 'BUY', url: AMAZON + seite, audio: ['de'] }] } })
+  }
+  pruefe('Cartoon-Wege von JustWatch', jw(C) === 0 && jw(A) === 1, [jw(C), jw(A)])
+  const film = (seite: string) => {
+    const roh = { id: -5, tmdbId: 1, titleOrig: 'Filmprobe', sprache: 'en', jahr: 2020, start: '2020-03-01', laufzeit: 90, genres: [], anbieterDe: ['Amazon Prime Video'], land: ['US'], studios: ['Studio'], stimmen: 500, geholtAm: '2026-12-27', jw: [{ anbieter: 'Amazon Prime Video', art: 'FLATRATE', url: AMAZON + seite }] }
+    return baueFilmTitel({ a: roh }, animeFilmIndex([], {}), loadDubChecks(), '2026-12-27')
+  }
+  const filmWege = (seite: string) => (film(seite).titel[0]?.streams ?? []).filter((s) => s.platform === 'primevideo').map((s) => s.url)
+  pruefe('Animationsfilme: der Weg auf die gesperrte Seite fällt, der andere bleibt', filmWege(C).length === 0 && filmWege(A).length === 1, [filmWege(C), filmWege(A)])
+
+  mkdirSync(join(kulisse, 'public', 'data'), { recursive: true })
+  const bestand = (streams: StreamLink[]) => [{ id: ID, titleRomaji: 'x', titleDe: 'Naruto Shippuden', streams }] as unknown as Title[]
+  const vorigerBestand = (seite: string) => {
+    writeFileSync(join(kulisse, 'public', 'data', 'titles.json'), JSON.stringify(bestand([stream(seite)])))
+    writeFileSync(join(kulisse, 'public', 'data', 'ohne-synchro.json'), '[]')
+    merkeBestandVorher()
+  }
+  const kanal = [A, C].map((s) => ({ anilistId: ID, platform: 'primevideo', url: AMAZON + s, checkedAt: '', note: `Amazon-Seite ${s} — ACHTUNG: Kanal-Titel`, kanalOhneBeleg: true }))
+  writeFileSync(join(kulisse, 'data', 'kanal-seiten.json'), JSON.stringify(kanal))
+  const verloren = (seite: string) => (vorigerBestand(seite), kanalFehler(bestand([]), []).filter((f) => f.includes('kein')).length)
+  pruefe('kanal-fehler: der Wegfall der gesperrten Kanal-Seite ist begründet, der einer anderen nicht', verloren(C) === 0 && verloren(A) === 1, [verloren(C), verloren(A)])
+  rmSync(join(kulisse, 'data', 'kanal-seiten.json'))
+
+  vorigerBestand(C)
+  schreibeVerweiseGedaechtnis(bestand([]), [])
+  const gedaechtnis = JSON.parse(readFileSync(join(kulisse, 'data', 'verweise-entfernt.json'), 'utf8')) as { belegWege?: { url: string }[] }
+  pruefe('verweise-entfernt.json führt den Weg im Wachprotokoll', gedaechtnis.belegWege?.map((w) => w.url).join() === AMAZON + C, gedaechtnis)
+}
+
+function bausteine(): void {
+  console.log('\nBausteine')
+  const zeile = (o: Partial<DubCheck>): DubCheck => ({ anilistId: ID, platform: 'primevideo', url: AMAZON + C, checkedAt: '2026-12-27', ...o })
+  const s = zeile({ staffelseiteGesperrt: true })
+  const schluessel = (c: DubCheck) => `${c.anilistId}|${c.url}`
+  const ladefehler = zeile({ dub: false, checkedAt: '2026-12-28' })
+  pruefe('wirksameSperren: ein Ladefehler hebt nichts auf, eine Messung schon', wirksameSperren([s, ladefehler], schluessel, () => false).size === 1 && wirksameSperren([s, ladefehler], schluessel, () => true).size === 0)
+  pruefe('wirksameSperren: ohne Adresse keine Sperre', wirksameSperren([zeile({ staffelseiteGesperrt: true, url: undefined })], schluessel, () => true).size === 0)
+  const liste = merkeGesperrte([], [{ ...s, available: false }])
+  pruefe('seiteGesperrt: nur Titel, Anbieter und Adresse zusammen', Boolean(seiteGesperrt(liste, ID, 'primevideo', AMAZON + C)) && !seiteGesperrt(liste, 2, 'primevideo', AMAZON + C) && !seiteGesperrt(liste, ID, 'netflix', AMAZON + C) && !seiteGesperrt(liste, ID, 'primevideo', AMAZON + A) && !seiteGesperrt(liste, ID, 'primevideo', undefined) && !seiteGesperrt([], ID, 'primevideo', AMAZON + C))
+  pruefe('ersetzeDatum ändert nur die Datumszeile', ersetzeDatum(['- anilistId: 1', "  checkedAt: '2026-01-01'"], '2027-02-03').join('|') === "- anilistId: 1|  checkedAt: '2027-02-03'")
+  const ohneSperre = ja(C)
+  pruefe('erneuereStaffelseiten: ohne Sperre im Bestand bleibt der Text', erneuereStaffelseiten(ohneSperre, ja(C, '2027-01-01').split('\n')).text === ohneSperre)
+
+  const reihe = [1, 2].map((n) => ({ id: n, name: n === 1 ? 'Reihe' : 'Reihe 2', format: 'TV', jpStart: `202${n}-01-01` }))
+  const p = { url: AMAZON + A, seiten_kennung: C }
+  pruefe('staffelEinsFremdeSeite: Staffel 1 einer fremden Seite am Auftrag von Staffel 2', staffelEinsFremdeSeite(p, new Set([1]), 2, reihe) === C)
+  pruefe('… nicht am Auftrag von Staffel 1, nicht bei Staffel 2, nicht auf der eigenen Seite, nicht ohne Reihe', [staffelEinsFremdeSeite(p, new Set([1]), 1, reihe), staffelEinsFremdeSeite(p, new Set([2]), 2, reihe), staffelEinsFremdeSeite(p, new Set([1, 2]), 2, reihe), staffelEinsFremdeSeite({ ...p, seiten_kennung: A }, new Set([1]), 2, reihe), staffelEinsFremdeSeite(p, new Set([1]), 2, undefined)].every((x) => x === null))
+
+  const meldung = { id: 1, plattform: 'primevideo', url: AMAZON + C, sprachen: null, befund: 'weg' as const, titel: null, folgen: 0, folge_nr: null, staffel: 5, staffeln: null, serientitel: null, notiz: 'x, nur-staffelseite=1', teil_von: null, teil_bis: null, gemeldet_am: '2026-12-27T10:00:00.000Z', seiten_kennung: C }
+  pruefe('istStaffelseite: nur Prime, nur ohne Folge, nur mit Seitenkennung', istStaffelseite(meldung) && !istStaffelseite({ ...meldung, plattform: 'netflix' }) && !istStaffelseite({ ...meldung, folge_nr: 1 }) && !istStaffelseite({ ...meldung, seiten_kennung: null }))
+  const nichts = nimmStaffelseiten({ pruefungen: [{ ...meldung, notiz: null }], liste: [], handbelege: [], nachUrl: new Map(), zugeordnet: [], zeilen: [], erledigteIds: new Set(), verworfen: [], heute: '2026-12-27', log: () => {} })
+  pruefe('nimmStaffelseiten: ohne solche Meldung geht alles unverändert weiter', nichts.rest.length === 1 && nichts.geschrieben === 0)
+}
+
 function einlesen(zeilen: string): string[] {
   const protokoll: string[] = []
   haengeBelegeAn({ datei: DATEI, zeilen: zeilen.split('\n'), heute: '2027-02-01', log: (t) => protokoll.push(t), warn: (t) => protokoll.push(t), faellig: new Map() })
@@ -186,7 +273,9 @@ function datum(): void {
 try {
   bauweg()
   leser()
+  phasen()
   datum()
+  bausteine()
 } finally {
   rmSync(kulisse, { recursive: true, force: true })
 }

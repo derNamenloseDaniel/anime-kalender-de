@@ -7,8 +7,11 @@
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { startOfWeek, todayIso } from '../shared/time.ts'
-import { wochenMontag } from './lib/tv-guide-anime2you.ts'
+import { festeUhr } from '../tools/feste-uhr.ts'
+
+/* Mittwoch der KW 52: Der Guide der Kulisse gilt der laufenden Woche. */
+const HEUTE = '2026-12-23'
+festeUhr(`${HEUTE}T11:00:00Z`)
 
 const wurzel = mkdtempSync(join(tmpdir(), 'ak-tv-rtl-main-'))
 const ordner = join(wurzel, 'da' + 'ta')
@@ -39,7 +42,7 @@ function lauf(text: string): { abruf: typeof fetch; aufrufe: () => string[] } {
 }
 
 function zustand(): void {
-  writeFileSync(join(ordner, 'tv-programm.json'), JSON.stringify({ tvdeGeholtAm: todayIso(), sendungen: {} }))
+  writeFileSync(join(ordner, 'tv-programm.json'), JSON.stringify({ tvdeGeholtAm: HEUTE, sendungen: {} }))
   rmSync(join(ordner, 'source-' + 'health.json'), { force: true })
   process.exitCode = 0
 }
@@ -71,21 +74,19 @@ const gutExit = process.exitCode
 const gutHealth = health()
 
 /* Bestand von vor der Dekodierung: zwei maskierte und eine saubere Sendung (die Seite liefert sie nicht mehr), der Lauf schreibt sie dekodiert zurück. */
-const eintrag = (folge: string) => ({ titleId: 900041, titel: 'Pokémon Reisen: Die Serie', folge, sender: 'TOGGO plus', start: `${todayIso()}T21:15:00+01:00`, ende: `${todayIso()}T21:40:00+01:00`, gesehenAm: todayIso() })
+const eintrag = (folge: string) => ({ titleId: 900041, titel: 'Pokémon Reisen: Die Serie', folge, sender: 'TOGGO plus', start: `${HEUTE}T21:15:00+01:00`, ende: `${HEUTE}T21:40:00+01:00`, gesehenAm: HEUTE })
 writeFileSync(
   join(ordner, 'tv-programm.json'),
-  JSON.stringify({ tvdeGeholtAm: todayIso(), sendungen: { k1: eintrag('Spitzen \\u002F Laschok'), k2: eintrag('Caf\\u00e9 Pi\\u00f1ata'), k3: eintrag('Familienzuwachs!') } }),
+  JSON.stringify({ tvdeGeholtAm: HEUTE, sendungen: { k1: eintrag('Spitzen \\u002F Laschok'), k2: eintrag('Caf\\u00e9 Pi\\u00f1ata'), k3: eintrag('Familienzuwachs!') } }),
 )
 await main(lauf(gut).abruf, async () => {})
 const geschrieben = JSON.parse(readFileSync(join(ordner, 'tv-programm.json'), 'utf8')).sendungen as Record<string, { folge: string }>
 
-/* TV-Guide der laufenden Woche. Die Kalenderwoche steht als Montag im Guide, die Überschrift der Kulisse nennt sie. */
-const montag = startOfWeek(todayIso())
-const woche = [0, 1, 2].map((d) => Number(todayIso().slice(0, 4)) - 1 + d).flatMap((jahr) => Array.from({ length: 53 }, (_, i) => ({ jahr, kw: i + 1 }))).find((w) => wochenMontag(w.jahr, w.kw) === montag)!
+/* TV-Guide der laufenden Woche. */
 const karte =
   '<h2 class="sender-card__title">ProSieben MAXX</h2><h3 class="day-title">Montag</h3><ul><li class="schedule-item"><div class="schedule-time">17:15</div>' +
   '<div class="schedule-title">Kulissen-Serie</div><div class="schedule-meta">Folge 7</div></li></ul>'
-const guideKopf = { id: 5, modified: 'a', title: { rendered: `TV-Guide: Anime im deutschen Fernsehen in KW ${woche.kw}/${woche.jahr}` } }
+const guideKopf = { id: 5, modified: 'a', title: { rendered: 'TV-Guide: Anime im deutschen Fernsehen in KW 52/2026' } }
 const mitGuide = (async (url: string) => {
   if (!String(url).includes('anime2you.de')) return new Response(gut, { status: 200 })
   return Response.json(String(url).includes('/posts/5?') ? { link: 'https://www.anime2you.de/news/5/', content: { rendered: karte } } : [guideKopf])
@@ -105,9 +106,9 @@ pruefe('leer: drei Abrufe von RTL+, sonst nur die Guide-Liste', ohneGuide(leerLa
 pruefe('leer: Exit 1', leerExit === 1)
 pruefe('leer: Health nennt „keine Sendung gelesen“', leerHealth?.lastError?.startsWith('keine Sendung gelesen (HTTP 200') === true)
 pruefe('gut: ein RTL+-Abruf und die Guide-Liste, Exit 0', ohneGuide(gutLauf.aufrufe()).length === 1 && gutLauf.aufrufe().length === 2 && gutExit === 0)
-pruefe('Guide: roh gespeichert, Tag aus der Kalenderwoche', JSON.stringify(nachGuide.guides?.['5']?.eintraege) === JSON.stringify([{ sender: 'ProSieben MAXX', titel: 'Kulissen-Serie', tag: montag, zeit: '17:15', nr: 7 }]))
+pruefe('Guide: roh gespeichert, Tag aus der Kalenderwoche', JSON.stringify(nachGuide.guides?.['5']?.eintraege) === JSON.stringify([{ sender: 'ProSieben MAXX', titel: 'Kulissen-Serie', tag: '2026-12-21', zeit: '17:15', nr: 7 }]))
 pruefe('Guide: gelesener Stand steht in der Datei', nachGuide.guides?.['5']?.geaendert === 'a')
-pruefe('Guide: ProSieben MAXX zählt als gelesen', nachGuide.senderGelesen?.['ProSieben MAXX'] === todayIso())
+pruefe('Guide: ProSieben MAXX zählt als gelesen', nachGuide.senderGelesen?.['ProSieben MAXX'] === HEUTE)
 pruefe('Guide: Gesundheit zählt die Einträge, ohne Fehler', guideHealth?.lastCount === 1 && guideHealth.lastError === undefined)
 pruefe('gut: keine Fehlermeldung in der Health', gutHealth !== undefined && gutHealth.lastError === undefined)
 pruefe('Bestand: maskierte Folge im geschriebenen Bestand dekodiert', geschrieben.k1?.folge === 'Spitzen / Laschok')

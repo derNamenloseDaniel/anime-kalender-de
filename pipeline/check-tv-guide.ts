@@ -109,8 +109,8 @@ assert.equal(staffelDerNummer(10, 64, titles), undefined)
 
 /* Die Reihe folgt Jahr und Jahreszeit, nicht der Kennung; Filme und Titel ohne Folgenzahl zählen nicht. */
 const saison = (id: number, jpYear: number, jpSeason: string | undefined, mehr: Partial<Title> = {}): Title => ({ ...titel(id, 12, 40, jpYear, 'S'), jpSeason, ...mehr }) as Title
-const reihe = [saison(41, 2021, 'FALL'), saison(42, 2021, 'SUMMER'), saison(44, 2021, 'SPRING'), saison(43, 2021, 'WINTER'), saison(45, 2020, 'FALL'), saison(46, 2020, 'WINTER', { format: 'MOVIE' }), saison(47, 2020, 'WINTER', { episodes: undefined }), saison(48, 2020, 'WINTER', { franchiseId: 41 })]
-assert.deepEqual(staffelReihe(reihe[0]!, new Map(reihe.map((t) => [t.id, t]))).map((t) => t.id), [45, 43, 44, 42, 41])
+const reihe = [saison(41, 2021, 'FALL'), saison(42, 2021, 'SUMMER'), saison(44, 2021, 'SPRING'), saison(49, 2021, undefined), saison(43, 2021, 'WINTER'), saison(45, 2020, 'FALL'), saison(46, 2020, 'WINTER', { format: 'MOVIE' }), saison(47, 2020, 'WINTER', { episodes: undefined }), saison(48, 2020, 'WINTER', { franchiseId: 41 })]
+assert.deepEqual(staffelReihe(reihe[0]!, new Map(reihe.map((t) => [t.id, t]))).map((t) => t.id), [45, 49, 43, 44, 42, 41])
 
 /* Abruf: nur Neues lesen, Geändertes ersetzen, jeder Ausfall behält die alte Lesung und wird gemeldet. */
 const guide = (inhalt: string, modified: string, titel = 'TV-Guide: Anime im deutschen Fernsehen in KW 52/2026') => ({ kopf: { id: 7, modified, title: { rendered: titel } }, inhalt })

@@ -7,8 +7,12 @@ import assert from 'node:assert/strict'
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { addDays, todayIso } from '../shared/time.ts'
 import type { Release } from '../shared/types.ts'
+import { festeUhr } from '../tools/feste-uhr.ts'
+
+const heute = '2027-01-08'
+const gestern = '2027-01-07'
+festeUhr(`${heute}T11:00:00Z`)
 
 const wurzel = mkdtempSync(join(tmpdir(), 'tv-guide-bau-'))
 process.env.AK_ROOT = wurzel
@@ -22,8 +26,6 @@ const TITEL = [titel(900001, 'Kulissen-Serie', 'TV', 24), titel(900002, 'Hand-Se
 writeFileSync(join(wurzel, 'public', 'data', 'titles.json'), JSON.stringify(TITEL))
 
 const G = 'https://www.anime2you.de/news/7/'
-const heute = todayIso()
-const gestern = addDays(heute, -1)
 const eintrag = (name: string, tag: string, zeit: string, bis: string, nr?: number) => ({ sender: 'ProSieben MAXX', titel: name, tag, zeit, ende: { tag, zeit: bis }, ...(nr === undefined ? {} : { nr }) })
 const guide = {
   geaendert: 'a',
@@ -49,7 +51,7 @@ const { ergaenzeTermineAusNewsUndTv } = await import('./bau/08-news-tv.ts')
 function bau(guides: unknown): { releases: Release[]; protokoll: string } {
   writeFileSync(join(wurzel, 'data', 'tv-programm.json'), JSON.stringify({ guides, sendungen: PROGRAMM }))
   const releases = [
-    { slug: 'hand', titleId: 900002, name: 'Hand-Serie', platform: 'tv', sender: 'ProSieben MAXX', releaseType: 'weekly', sources: ['https://example.org/hand'], schedule: { firstEpisodeDate: addDays(heute, -3), episodeCount: 12 } },
+    { slug: 'hand', titleId: 900002, name: 'Hand-Serie', platform: 'tv', sender: 'ProSieben MAXX', releaseType: 'weekly', sources: ['https://example.org/hand'], schedule: { firstEpisodeDate: '2027-01-05', episodeCount: 12 } },
     { slug: 'film', titleId: 900003, name: 'Kulissen-Fuchs', platform: 'tv', sender: 'ProSieben MAXX', releaseType: 'movie', sources: ['https://example.org/film'], schedule: { firstEpisodeDate: heute, time: '20:15' } },
   ] as unknown as Release[]
   const zeilen: string[] = []

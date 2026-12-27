@@ -92,6 +92,13 @@ export function neueBuehne({ git, ordner, wurzel, installieren = npmCi }) {
     const flach = ausKlon('shallow')
     if (existsSync(flach)) copyFileSync(flach, join(ordner, '.git', 'shallow'))
   }
+  const checkeAus = (sha) => {
+    anlegen()
+    gitOk(ordner, ['checkout', '-q', '--force', '--detach', sha])
+    gitOk(ordner, ['clean', '-fdq'])
+    // Ein leerer Status belegt den vollständigen Stand, der Exit von `git checkout` allein nicht
+    if (gitOk(ordner, ['status', '--porcelain']).stdout !== '') throw new Error('Stand unvollständig ausgecheckt')
+  }
   return {
     ordner,
     eigenePakete,
@@ -122,12 +129,11 @@ export function neueBuehne({ git, ordner, wurzel, installieren = npmCi }) {
       const committer = kopfzeilen.find((z) => z.startsWith('committer ')) ?? ''
       return { eltern: kopfzeilen.filter((z) => z.startsWith('parent ')).map((z) => z.slice(7)), zeitMs: Number(/ (\d+) [+-]\d{4}$/.exec(committer)?.[1]) * 1000 }
     },
+    /** Stellt nur die Dateien von `sha` auf die Platte, ohne Pakete; Reste sind danach weg. */
+    checkeAus,
     /** Stellt `sha` samt Paketen auf die Platte; Reste der letzten Prüfungen sind danach weg. */
     stelle(sha) {
-      gitOk(ordner, ['checkout', '-q', '--force', '--detach', sha])
-      gitOk(ordner, ['clean', '-fdq'])
-      // Ein leerer Status belegt den vollständigen Stand, der Exit von `git checkout` allein nicht
-      if (gitOk(ordner, ['status', '--porcelain']).stdout !== '') throw new Error('Stand unvollständig ausgecheckt')
+      checkeAus(sha)
       const lock = join(ordner, 'package-lock.json')
       const fassung = existsSync(lock) ? readFileSync(lock, 'utf8') : ''
       if (fassung === pakete || fassung === '') return

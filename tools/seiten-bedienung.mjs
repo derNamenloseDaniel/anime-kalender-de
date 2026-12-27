@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /**
  * **Die Seite bedienen** (Issue 7883): lädt die gebaute Seite aus `dist/` (ohne Server, `page.route`) in Breiten 320, 390, 820 und 1280,
- * hell und dunkel, und gibt nur Verstöße aus — Knöpfe ohne Wirkung, Überstand, Überdeckung, Tippziele unter 44 px, Konsolenfehler,
+ * hell und dunkel, und gibt nur Verstöße aus — Knöpfe ohne Wirkung, Überstand, Überdeckung, Knöpfe neben ihrer Pille, Tippziele unter 44 px, Konsolenfehler,
  * Zurück, Escape, Merken über Neuladen, Kalender-Zeichen, Stelle je Reiter. Teile in `tools/seiten-bedienung/`.
  *
- * Reicht die Zeit nicht für alles, laufen zuerst die täglichen Prüfungen und die Scheibe des Tages (`reihenfolge`), und die Ausgabe nennt das Ausgelassene.
+ * Titel mit kommendem TV-Termin laufen jeden Tag zuerst (`tvAuftraege`). Reicht die Zeit nicht für alles, folgt die Scheibe des Tages (`reihenfolge`), und die Ausgabe nennt das Ausgelassene.
  *
  * Aufruf: npx vite build && node tools/seiten-bedienung.mjs [--dist <ordner>] [--titel 40] [--json <datei>] [--nur <Ansicht>]
  * Exit 0 ohne Verstöße, 1 mit Verstößen, 2 wenn nichts geprüft werden konnte.
@@ -16,7 +16,7 @@ import { laden, neueSeite, starteBrowser, vermerkt } from './seiten-bedienung/se
 import { pruefeFilterBleibt } from './seiten-bedienung/filterfenster.mjs'
 import { pruefeLayout } from './seiten-bedienung/layout.mjs'
 import { bedieneAnsicht } from './seiten-bedienung/bedienen.mjs'
-import { titelAus } from './seiten-bedienung/titel.mjs'
+import { titelAus, tvTitelAus } from './seiten-bedienung/titel.mjs'
 import { pruefeScrollStelle } from './seiten-bedienung/scroll-stelle.mjs'
 import { pruefeEscape, pruefeKalenderZeichen, pruefeMerken, pruefeVerpasstGleich, pruefeZurueck } from './seiten-bedienung/verhalten.mjs'
 
@@ -146,6 +146,7 @@ function panelAuftrag(umfeld, ergebnis, titel, breite, thema) {
         await laden(seite, `#/datenbank?t=${titel.id}`)
         if (!(await seite.locator('[data-panel="titel"]').count())) return ergebnis.melde('Titelpanel', breite, [{ art: 'Werkzeug', text: `Titel ${titel.id} (${titel.gruppe}) öffnet kein Panel` }])
         ergebnis.geprueft('Titelpanel', breite)
+        if (titel.gruppe === 'tv' && !(await seite.locator('[data-tv-karte]').count())) ergebnis.melde('Titelpanel', breite, [{ art: 'aus der Pille', text: `Titel ${titel.id}: TV-Termin steht aus, aber keine TV-Karte zu sehen` }])
         /* Trefferflächen hängen nicht vom Thema ab. */
         const tippen = breite < 1024 && thema === 'light'
         const funde = await pruefeLayout(seite, tippen)
@@ -197,6 +198,12 @@ function panelAuftraege(umfeld, ergebnis, titel) {
   return titel.flatMap((t, j) => [0, 2].map((v) => panelAuftrag(umfeld, ergebnis, t, BREITEN[(j + v) % 4], Math.floor(j / 4) % 2 ? 'dark' : 'light')))
 }
 
+/** Jede TV-Karte auf Handy (schmal, üblich) und Rechner; ein Titel mit TV-Termin ohne Karte ist auch ein Fund. */
+export function tvAuftraege(umfeld, ergebnis, titel, nur) {
+  if (nur && nur !== 'Titelpanel') return []
+  return titel.flatMap((t) => [320, 390, 1280].map((b) => panelAuftrag(umfeld, ergebnis, t, b, 'light')))
+}
+
 export function auftraege(umfeld, ergebnis, titel, nur) {
   const ansichten = ANSICHTEN.filter((a) => !nur || a.name === nur)
   const panel = !nur || nur === 'Titelpanel'
@@ -210,8 +217,13 @@ export function auftraege(umfeld, ergebnis, titel, nur) {
   return liste
 }
 
+/** Die Aufträge eines Laufs: zuerst jeden Tag die TV-Karten, dann die Scheibe des Tages und der Rest. */
+export function tagesliste(umfeld, ergebnis, titel, tvTitel, nur) {
+  return [...tvAuftraege(umfeld, ergebnis, tvTitel, nur), ...reihenfolge(auftraege(umfeld, ergebnis, titel, nur), umfeld.heute)]
+}
+
 export function bericht(ergebnis) {
-  const rang = ['ohne Wirkung', 'nicht klickbar', 'Konsole', 'Merken', 'Verpasst', 'Scroll-Stelle', 'Zurück', 'Escape', 'Fokus', 'Kalender-Zeichen', 'Überstand', 'verdeckt', 'Tippziel', 'Werkzeug']
+  const rang = ['ohne Wirkung', 'nicht klickbar', 'Konsole', 'Merken', 'Verpasst', 'Scroll-Stelle', 'Zurück', 'Escape', 'Fokus', 'Kalender-Zeichen', 'Überstand', 'aus der Pille', 'verdeckt', 'Tippziel', 'Werkzeug']
   const funde = [...ergebnis.funde.values()].sort((a, b) => rang.indexOf(a.art) - rang.indexOf(b.art) || b.wo.size - a.wo.size)
   return funde.map((f) => `${f.art}: ${f.text} — ${[...f.wo].slice(0, 4).join(', ')}${f.wo.size > 4 ? ` +${f.wo.size - 4}` : ''}`)
 }
@@ -235,7 +247,7 @@ async function main() {
   const umfeld = { browser, dist, heute, ende: start + BUDGET_MS, offen: [], erledigt: {}, merkliste: { favorites: JSON.stringify(titel.slice(0, 12).map((t) => t.id)) } }
   const ergebnis = sammler()
   const nur = argument('--nur', '')
-  const liste = reihenfolge(auftraege(umfeld, ergebnis, titel, nur), heute)
+  const liste = tagesliste(umfeld, ergebnis, titel, tvTitelAus(dist, heute), nur)
   const ausgelassen = await abarbeiten(liste, umfeld.ende, ergebnis)
   if (!nur) ergebnis.melde('Verpasst', 390, await pruefeVerpasstGleich(browser, dist, titel.map((t) => t.id)))
   /* Täglich, auch wenn die Zeit für die Aufträge aus ist; allein mit `--nur Filterfenster`. */

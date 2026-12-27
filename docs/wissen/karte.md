@@ -87,7 +87,7 @@ Hash-Router (`web/src/lib/router.ts`): `#/woche`, `#/monat`, `#/datenbank`, `#/n
 **Die fünf Schnellfilter** (Nur Favoriten, Kostenlos, Nur bestätigte, Disc ausblenden, Nur verfügbar) sind seit 02.10.2026 **Vorlieben in
 `localStorage`** (`lib/vorlieben.ts`, Schlüssel `vorlieben.kalender` und `vorlieben.datenbank`; TV ausblenden: `tvAus`); `fav=1`, `frei=1`, `wo=1` werden nur noch gelesen
 (einmalige Aktivierung, z. B. Push-Link), nie geschrieben; `sicher=1` liest der Router nicht mehr. Der offene Titel steht **im Pfad**: `/r/<release-slug>/` (vorgerenderte Teilen-Seite mit
-OG-Tags, `build-share-pages.ts`) bzw. `/t/<ak>/` (Cartoons: Slug). Alte Adressen `#/agenda|favoriten|wo|empfehlung` leiten um (`ALTE_ANSICHTEN`, `router.ts:64`).
+OG-Tags, `build-share-pages.ts`) bzw. `/t/<ak>/` (Cartoons: Slug). Alte Adressen `#/agenda|favoriten|wo|empfehlung` leiten um (`ALTE_ANSICHTEN`, `router.ts`).
 
 | Soll geändert werden … | … dann hier |
 |---|---|

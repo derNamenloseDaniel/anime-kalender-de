@@ -17,6 +17,8 @@ import { SCHILD_KLASSE, STATUS_KLASSE, STATUS_TEXT, istVollDeutsch, schildSichtb
 const RING = '[--pille-ring:var(--pille-ring-wert)]'
 const PILLE_MARKE = 'bg-ak-pille text-ak-text shadow-[inset_0_0_0_1px_var(--pille-ring),inset_3px_0_0_var(--marke)]'
 const PILLE_OHNE_MARKE = 'bg-ak-pille text-ak-text shadow-[inset_0_0_0_1px_var(--pille-ring)]'
+/** Ring, Fläche und (mit Markenfarbe) Streifen, auch für die TV-Karte. */
+export const PILLE_FLAECHE = (mitMarke: boolean): string => `${RING} ${mitMarke ? PILLE_MARKE : PILLE_OHNE_MARKE}`
 /** Hover nur, wenn die Pille ein Link ist (`href`); ohne Link („Link folgt“) bleibt die Fläche ruhig. */
 const PILLE_HOVER = 'transition hover:bg-ak-pille-hover'
 /* Mit Fußzeile malt das Kind (`<a>`) seinen Hover-Hintergrund über einen inset-Schatten des Außen-div; Ring und Streifen
@@ -94,7 +96,7 @@ export function Pille({ name, anbieter, farbe, ziel, url, unten, titel, titelKop
   )
   if (fuss) {
     return (
-      <div style={marke} className={`relative w-full max-w-full rounded-xl ${RING} ${farbe ? FUSS_RING_MARKE : FUSS_RING}`}>
+      <div data-pille style={marke} className={`relative w-full max-w-full rounded-xl ${RING} ${farbe ? FUSS_RING_MARKE : FUSS_RING}`}>
         {kopf}
         <div className="mx-1 flex items-center gap-1 border-t border-ak-linie pb-1 pt-1">{fuss}</div>
       </div>
@@ -102,7 +104,7 @@ export function Pille({ name, anbieter, farbe, ziel, url, unten, titel, titelKop
   }
   return (
     /* Mit Eckknopf so breit wie die Pille (`w-fit`): in einem Block-Elternteil säße der Knopf sonst am Rand des Bereichs (`tools/pille-eckknopf-messen.ts`). */
-    <div className={`relative flex min-w-0 max-w-full items-center gap-1 ${raster ? 'w-full' : eckKnopf ? 'w-fit' : ''} ${durchgestrichen ? 'opacity-70' : ''}`}>
+    <div data-pille className={`relative flex min-w-0 max-w-full items-center gap-1 ${raster ? 'w-full' : eckKnopf ? 'w-fit' : ''} ${durchgestrichen ? 'opacity-70' : ''}`}>
       {kopf}
       {eckKnopf}
       {aktion}

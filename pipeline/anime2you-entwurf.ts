@@ -10,7 +10,7 @@ import { resolve } from 'node:path'
 import { readJson, ROOT } from './lib/util.ts'
 import yaml from 'js-yaml'
 import { artikelNummer, eintragEntwurf, tabelle, urteile, type Bestandseintrag } from './lib/anime2you-entwurf.ts'
-import type { Bestand } from './lib/anime2you-bestand.ts'
+import { mitWiderspruechen, type Bestand } from './lib/anime2you-bestand.ts'
 
 const wert = (name: string, vorgabe: string): string => process.argv[process.argv.indexOf(name) + 1] ?? vorgabe
 const bestandsDatei = process.argv.includes('--bestand') ? wert('--bestand', '') : resolve(ROOT, 'data/proposals/anime2you-extraktion.json')
@@ -41,7 +41,7 @@ function curatedEintraege(): Bestandseintrag[] {
 }
 
 const bestand = readJson<Bestand>(bestandsDatei, { gelesen: {}, vorschlaege: [] })
-const liste = urteile(bestand.vorschlaege, curatedEintraege())
+const liste = urteile(mitWiderspruechen(bestand.vorschlaege), curatedEintraege())
 const neu = liste.filter((u) => u.status === 'neu')
 const kopf = [
   '# Entwurf aus data/proposals/anime2you-extraktion.json (npx tsx pipeline/anime2you-entwurf.ts).',

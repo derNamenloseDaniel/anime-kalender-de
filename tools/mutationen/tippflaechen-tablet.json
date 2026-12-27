@@ -728,13 +728,13 @@
     ]
   },
   {
-    "name": "tools/seiten-bedienung/layout.mjs:65 Chip Breite",
+    "name": "tools/seiten-bedienung/layout.mjs:88 Chip Breite",
     "aenderungen": [
       {
         "datei": "tools/seiten-bedienung/layout.mjs",
         "suche": "if (art === 'chip') return w >= 44 && h >= 32",
         "ersetze": "if (art === 'chip') return w >= 43 && h >= 32",
-        "zeile": 65
+        "zeile": 88
       }
     ],
     "tests": [
@@ -742,13 +742,13 @@
     ]
   },
   {
-    "name": "tools/seiten-bedienung/layout.mjs:65 Chip Hoehe",
+    "name": "tools/seiten-bedienung/layout.mjs:88 Chip Hoehe",
     "aenderungen": [
       {
         "datei": "tools/seiten-bedienung/layout.mjs",
         "suche": "if (art === 'chip') return w >= 44 && h >= 32",
         "ersetze": "if (art === 'chip') return w >= 44 && h >= 31",
-        "zeile": 65
+        "zeile": 88
       }
     ],
     "tests": [
@@ -756,13 +756,13 @@
     ]
   },
   {
-    "name": "tools/seiten-bedienung/layout.mjs:66 Spalte Breite",
+    "name": "tools/seiten-bedienung/layout.mjs:89 Spalte Breite",
     "aenderungen": [
       {
         "datei": "tools/seiten-bedienung/layout.mjs",
         "suche": "if (art === 'spalte') return w >= 44 && h >= 32",
         "ersetze": "if (art === 'spalte') return w >= 43 && h >= 32",
-        "zeile": 66
+        "zeile": 89
       }
     ],
     "tests": [
@@ -770,13 +770,13 @@
     ]
   },
   {
-    "name": "tools/seiten-bedienung/layout.mjs:66 Spalte Hoehe",
+    "name": "tools/seiten-bedienung/layout.mjs:89 Spalte Hoehe",
     "aenderungen": [
       {
         "datei": "tools/seiten-bedienung/layout.mjs",
         "suche": "if (art === 'spalte') return w >= 44 && h >= 32",
         "ersetze": "if (art === 'spalte') return w >= 44 && h >= 31",
-        "zeile": 66
+        "zeile": 89
       }
     ],
     "tests": [
@@ -784,13 +784,13 @@
     ]
   },
   {
-    "name": "tools/seiten-bedienung/layout.mjs:67 Reihe Breite",
+    "name": "tools/seiten-bedienung/layout.mjs:90 Reihe Breite",
     "aenderungen": [
       {
         "datei": "tools/seiten-bedienung/layout.mjs",
         "suche": "if (art === 'reihe') return w >= 22 && h >= 44",
         "ersetze": "if (art === 'reihe') return w >= 21 && h >= 44",
-        "zeile": 67
+        "zeile": 90
       }
     ],
     "tests": [
@@ -798,13 +798,13 @@
     ]
   },
   {
-    "name": "tools/seiten-bedienung/layout.mjs:67 Reihe Hoehe",
+    "name": "tools/seiten-bedienung/layout.mjs:90 Reihe Hoehe",
     "aenderungen": [
       {
         "datei": "tools/seiten-bedienung/layout.mjs",
         "suche": "if (art === 'reihe') return w >= 22 && h >= 44",
         "ersetze": "if (art === 'reihe') return w >= 22 && h >= 43",
-        "zeile": 67
+        "zeile": 90
       }
     ],
     "tests": [
@@ -812,13 +812,13 @@
     ]
   },
   {
-    "name": "tools/seiten-bedienung/layout.mjs:68 Aktion Breite",
+    "name": "tools/seiten-bedienung/layout.mjs:91 Aktion Breite",
     "aenderungen": [
       {
         "datei": "tools/seiten-bedienung/layout.mjs",
         "suche": "if (art === 'aktion-eng') return w >= 44 && h >= 38",
         "ersetze": "if (art === 'aktion-eng') return w >= 43 && h >= 38",
-        "zeile": 68
+        "zeile": 91
       }
     ],
     "tests": [
@@ -826,13 +826,13 @@
     ]
   },
   {
-    "name": "tools/seiten-bedienung/layout.mjs:68 Aktion Hoehe",
+    "name": "tools/seiten-bedienung/layout.mjs:91 Aktion Hoehe",
     "aenderungen": [
       {
         "datei": "tools/seiten-bedienung/layout.mjs",
         "suche": "if (art === 'aktion-eng') return w >= 44 && h >= 38",
         "ersetze": "if (art === 'aktion-eng') return w >= 44 && h >= 37",
-        "zeile": 68
+        "zeile": 91
       }
     ],
     "tests": [
@@ -840,13 +840,13 @@
     ]
   },
   {
-    "name": "tools/seiten-bedienung/layout.mjs:69 Monatscover nicht ausgenommen",
+    "name": "tools/seiten-bedienung/layout.mjs:92 Monatscover nicht ausgenommen",
     "aenderungen": [
       {
         "datei": "tools/seiten-bedienung/layout.mjs",
         "suche": "art === 'monatscover' ||",
         "ersetze": "",
-        "zeile": 69
+        "zeile": 92
       }
     ],
     "tests": [
@@ -854,13 +854,13 @@
     ]
   },
   {
-    "name": "tools/seiten-bedienung/layout.mjs:69 Cover Breite",
+    "name": "tools/seiten-bedienung/layout.mjs:92 Cover Breite",
     "aenderungen": [
       {
         "datei": "tools/seiten-bedienung/layout.mjs",
         "suche": "&& w >= 36 && h >= 44",
         "ersetze": "&& w >= 35 && h >= 44",
-        "zeile": 69
+        "zeile": 92
       }
     ],
     "tests": [
@@ -868,13 +868,13 @@
     ]
   },
   {
-    "name": "tools/seiten-bedienung/layout.mjs:69 Cover Hoehe",
+    "name": "tools/seiten-bedienung/layout.mjs:92 Cover Hoehe",
     "aenderungen": [
       {
         "datei": "tools/seiten-bedienung/layout.mjs",
         "suche": "&& w >= 36 && h >= 44",
         "ersetze": "&& w >= 36 && h >= 43",
-        "zeile": 69
+        "zeile": 92
       }
     ],
     "tests": [

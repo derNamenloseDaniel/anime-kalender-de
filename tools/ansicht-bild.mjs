@@ -18,12 +18,16 @@
  * Dort sind sie getrackt — ein gewöhnlicher Prüflauf soll keinen Diff erzeugen. Dazu je Ansicht die Zahl
  * der Konsolenfehler und ein Hinweis, wenn die Seite waagerecht scrollt — das
  * ist der Mangel, den man auf einem Bild am leichtesten übersieht.
+ *
+ * Am Rechner laufen die Prüfungen mit eigenem Browser neben den Bildern in zwei Bahnen (`ansicht-bahnen.mjs`).
  */
 import { chromium } from 'playwright'
 import { readFile } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import path from 'node:path'
+import { pathToFileURL } from 'node:url'
 import { bilderOrdner } from './bilder-ordner.mjs'
+import { fahreBahnen } from './ansicht-bahnen.mjs'
 import { installiereLinuxSchrift } from './linux-schrift.mjs'
 import { pruefeFilterfenster } from './ansicht-filterfenster.mjs'
 import { pruefeFilterfensterRechner } from './ansicht-filterfenster-rechner.mjs'
@@ -483,10 +487,15 @@ async function meldeSuchIconFokus() {
   const r = await pruefeSuchIconFokus(chromium, 20, antworteAusDist, { drossel: 4, sofort: true })
   console.log(`\nSuch-Icon fokussiert das Suchfeld und behält den Fokus (Rechner 1366 und Handy 390 px, Start und Datenbank, Klick direkt nach dem Laden, je 20 Versuche): ${r.abweichungen.length ? '' : 'ok'}`)
   for (const l of r.abweichungen) console.log(`  ✕ ${l}`)
+  return r.abweichungen.length > 0
+}
+
+/** Dasselbe Icon per Tastatur; wahr, wenn rot. */
+async function meldeSuchIconTastatur() {
   const t = await pruefeSuchIconTastatur(chromium, 6, antworteAusDist)
   console.log(`Such-Icon per Tastatur (Tab, Enter, Leertaste fokussieren das Feld; Escape am aufklappbaren Handy-Feld schließt und gibt den Fokus ans Icon, je 6 Versuche): ${t.abweichungen.length ? '' : 'ok'}`)
   for (const l of t.abweichungen) console.log(`  ✕ ${l}`)
-  return r.abweichungen.length + t.abweichungen.length > 0
+  return t.abweichungen.length > 0
 }
 
 /** Klick neben das Filterfeld der Woche schließt nur das Feld, ohne die Karte dahinter zu öffnen; wahr, wenn rot. */
@@ -510,25 +519,41 @@ async function meldeEscapeStapel() {
   return r.abweichungen.length > 0
 }
 
-/** Die Zusatzprüfungen nach den Bildern; wahr, wenn eine rot ist. */
+/** Filterfenster am Rechner; wahr, wenn rot. */
+async function meldeFilterfensterRechner() {
+  const r = await pruefeFilterfensterRechner(chromium, antworteAusDist)
+  console.log(`\nFilterfenster am Rechner (1280 px, Woche und Datenbank): ${r.abweichungen.length ? '' : 'ok'}`)
+  for (const l of r.abweichungen) console.log(`  ✕ ${l}`)
+  return r.abweichungen.length > 0
+}
+
+/**
+ * Prüfungen am Rechner mit eigenem Browser, soweit ihre Ansichten gewählt sind; `lauf` druckt den Befund und ist wahr, wenn er rot ist.
+ * Reihenfolge nach Dauer (CI-Job 161124563125: 103 s Filter-Knopf bis 4 s Klick), damit beide Bahnen etwa zugleich enden. `allein`: Die eine misst
+ * unter vierfach gedrosselter CPU, die andere die Zeit bis zur Vorschau. Kachel-Ecken bleibt ein eigener Lauf danach (package.json): die Pixelmessung war
+ * mit drei weiteren Browsern daneben einmal rot (27.12.2026).
+ */
+export function rechnerAufgaben(ansichten) {
+  const aufgaben = [
+    { name: 'Filter-Knopf', braucht: ['datenbank'], lauf: meldeFilterknopf },
+    { name: 'Entdecken', braucht: ['entdecken'], lauf: meldeEmpfehlung },
+    { name: 'Kopfleiste in Entdecken', braucht: ['entdecken'], lauf: meldeZuruecksetzen },
+    { name: 'Escape-Stapel', braucht: ['datenbank'], lauf: meldeEscapeStapel },
+    { name: 'Such-Icon per Tastatur', braucht: ['datenbank'], lauf: meldeSuchIconTastatur },
+    { name: 'Filterfenster am Rechner', braucht: ['woche', 'datenbank'], lauf: meldeFilterfensterRechner },
+    { name: 'Klick neben das Filterfeld', braucht: ['woche'], lauf: meldeKlickDaneben },
+    { name: 'Such-Icon-Fokus', braucht: ['datenbank'], lauf: meldeSuchIconFokus, allein: true },
+    { name: 'Cover-Vorschau', braucht: ['woche'], lauf: meldeHoverCover, allein: true },
+  ]
+  return aufgaben.filter((a) => a.braucht.every((name) => ansichten.includes(name)))
+}
+
+/** Die Zusatzprüfungen auf der Seite der Bilder; wahr, wenn eine rot ist. */
 async function meldeZusatzpruefungen(seite, ansichten, handy) {
   /* Der Cartoon-Filter wird am Rechner geprüft; am Handy liegt der Schalter im geschlossenen Filterfenster. */
   let rot = ansichten.includes('datenbank') && !handy ? await meldeCartoonFilter(seite) : false
   if (ansichten.includes('datenbank') && !handy && (await pruefeAdressen(seite, DIST))) rot = true
   if (['datenbank', 'news'].every((a) => ansichten.includes(a)) && !handy && (await pruefeStatusfarben(seite))) rot = true
-  if (!handy && ['woche', 'datenbank'].every((a) => ansichten.includes(a))) {
-    const rechner = await pruefeFilterfensterRechner(chromium, antworteAusDist)
-    console.log(`\nFilterfenster am Rechner (1280 px, Woche und Datenbank): ${rechner.abweichungen.length ? '' : 'ok'}`)
-    for (const l of rechner.abweichungen) console.log(`  ✕ ${l}`)
-    if (rechner.abweichungen.length) rot = true
-  }
-  if (!handy && ansichten.includes('datenbank') && (await meldeFilterknopf())) rot = true
-  if (!handy && ansichten.includes('datenbank') && (await meldeEscapeStapel())) rot = true
-  if (!handy && ansichten.includes('datenbank') && (await meldeSuchIconFokus())) rot = true
-  if (!handy && ansichten.includes('woche') && (await meldeHoverCover())) rot = true
-  if (!handy && ansichten.includes('woche') && (await meldeKlickDaneben())) rot = true
-  if (!handy && ansichten.includes('entdecken') && (await meldeEmpfehlung())) rot = true
-  if (!handy && ansichten.includes('entdecken') && (await meldeZuruecksetzen())) rot = true
   if (handy && ['woche', 'monat', 'datenbank'].every((a) => ansichten.includes(a))) {
     const leiste = await pruefeWerkzeugleiste(seite)
     console.log(`\nWerkzeugleiste unten (320/360/393/440 px): ${leiste.length ? '' : 'ok'}`)
@@ -578,17 +603,13 @@ async function antworteAusDist(route) {
   })
 }
 
-async function main() {
-  if (!distPruefen(WURZEL)) return
-  const gewaehlt = process.argv.slice(2).filter((a) => !a.startsWith('--'))
-  const ansichten = gewaehlt.length ? gewaehlt : ALLE
-
+/** Bildet die Ansichten in beiden Themen ab, zählt Konsolenfehler und Überbreite und fährt die Zusatzprüfungen auf derselben Seite; wahr, wenn rot. */
+async function pruefeAnsichten(ansichten, HANDY) {
   /*
     **Zwei Breiten, nicht eine.** Ein Kalender wird unterwegs aufgerufen — und
     375 × 812 ist der Zustand, in dem eine Sieben-Spalten-Woche zuerst bricht.
     Aufruf: `node tools/ansicht-bild.mjs --handy [<ansicht> …]`.
   */
-  const HANDY = process.argv.includes('--handy')
   const breite = HANDY ? 375 : 1280
   const hoehe = HANDY ? 812 : 900
   const browser = await chromium.launch()
@@ -643,8 +664,20 @@ async function main() {
     for (const f of b.fehler.slice(0, 3)) console.log(`      ${f}`)
     if (b.ueberbreite > 1 || b.fehler.length || !handyLeistenOk(b) || (b.punkte && monatPunkteRot(b.punkte))) rot = true
   }
-  console.log(rot ? '\n  ✕ etwas stimmt nicht — siehe oben' : '\n  ok  keine Überbreite, keine Fehler')
-  if (rot) process.exitCode = 1
+  return rot
 }
 
-await main()
+/** Der Lauf nach den Aufrufargumenten; `fahre` und `prozess` sind eingespeist, damit der Test Aufgaben und Exit-Code ohne Browser prüft. */
+export async function laufe(argv, { fahre = fahreBahnen, prozess = process, log = console.log } = {}) {
+  const gewaehlt = argv.filter((a) => !a.startsWith('--'))
+  const ansichten = gewaehlt.length ? gewaehlt : ALLE
+  const HANDY = argv.includes('--handy')
+  const bilder = { name: 'Ansichten', lauf: () => pruefeAnsichten(ansichten, HANDY) }
+  const { rot, fehler } = await fahre([bilder, ...(HANDY ? [] : rechnerAufgaben(ansichten))])
+  log(rot.length ? `\n  ✕ etwas stimmt nicht — siehe oben: ${rot.join(', ')}` : '\n  ok  keine Überbreite, keine Fehler')
+  if (rot.length) prozess.exitCode = 1
+  /* Der Browser einer abgebrochenen Prüfung ist noch offen und hielte den Prozess am Leben. */
+  if (fehler.length) prozess.exit(1)
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href && distPruefen(WURZEL)) await laufe(process.argv.slice(2))

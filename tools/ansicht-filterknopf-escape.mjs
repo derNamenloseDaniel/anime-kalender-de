@@ -4,6 +4,7 @@
  *  - Sprecher-Eingabe mit Text: der erste Escape leert nur das Eingabefeld (das Feld bleibt offen), der zweite schließt;
  *  - `aria-controls` des offenen Knopfs zeigt auf ein vorhandenes Element im Feld.
  */
+import { warteAufKnopf } from './ansicht-filterknopf-ruhe.mjs'
 
 /** Abweichungen aus den Messwerten von `messeEscape`. */
 export function escapeAbweichungen(wo, m) {
@@ -22,16 +23,16 @@ export async function messeEscape(seite, knopf) {
   const taste = seite.locator(knopf)
   const offen = async () => (await taste.getAttribute('aria-expanded')) === 'true'
   await taste.click()
-  await seite.waitForTimeout(500)
+  await warteAufKnopf(seite, knopf, true, 500)
   const controls = await taste.getAttribute('aria-controls')
   const controlsGefunden = !!controls && (await seite.locator(`[id="${controls}"]`).count()) === 1
   await seite.getByPlaceholder(/durchsuchen/).click()
   await seite.keyboard.press('Escape')
-  await seite.waitForTimeout(300)
+  await warteAufKnopf(seite, knopf, false, 300)
   const feldZu = !(await offen())
   const feldFokusKnopf = await taste.evaluate((e) => e === document.activeElement)
   await taste.click()
-  await seite.waitForTimeout(500)
+  await warteAufKnopf(seite, knopf, true, 500)
   /* Sprecher steht hinter „mehr Filter“ (16.11.2026). */
   await seite.locator('.border-dashed button[aria-expanded]').first().click()
   const sprecher = seite.getByPlaceholder(/Sprecher suchen/)
@@ -42,7 +43,7 @@ export async function messeEscape(seite, knopf) {
   const sprecherGeleert = (await sprecher.inputValue({ timeout: 2000 }).catch(() => null)) === ''
   const sprecherFeldOffen = await offen()
   await seite.keyboard.press('Escape')
-  await seite.waitForTimeout(300)
+  await warteAufKnopf(seite, knopf, false, 300)
   const sprecherZweiterZu = !(await offen())
   return { controlsGefunden, feldZu, feldFokusKnopf, sprecherGeleert, sprecherFeldOffen, sprecherZweiterZu }
 }

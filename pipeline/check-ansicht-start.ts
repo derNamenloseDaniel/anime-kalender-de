@@ -120,20 +120,20 @@ console.log('\nSchnitt: der Anfang der News (`pipeline/lib/news-kopf-teilen.ts`)
   const kino = (datum: string, mehr: object = {}) => ({ art: 'kino', platform: 'kino', datum, ...mehr })
   const e = (id: number, am: string, beliebt: number, ...m: object[]) => ({ ...meldung(id, am, ...m), beliebt }) as NewsEintrag
   const ECCHI = [900021, 900022]
-  /* Neueste Ausgabe ist der 25.12.: Vom 26. gibt es nur einen Ecchi-Titel (900021). Groß stehen 900031 bis 900034 aus älteren Tagen; am 27. ist der Termin von 900031 vorbei, 900035 rückt nach.
+  /* Neueste Ausgabe ist der 25.12.: Vom 26. gibt es nur einen Ecchi-Titel (900021). Groß stehen 900031 bis 900034 aus älteren Tagen; am 27. ist der Termin von 900031 vorbei, 900035 rückt nach. 900022 (Ecchi) steht nur groß, wenn jemand Ecchi zeigt.
      900036 löst am 25.12. eine Meldung vom 14.12. ab, die am 14. nicht mehr mitzählt. 900037 liegt vor dem Fenster und gehört zu nichts. */
   const alle = [
     e(900021, '2026-12-26', 40, kino('2027-01-05')), e(900040, '2026-12-25', 0, { art: 'disc' }, { art: 'neu', platform: 'joyn', weiterer: true }), e(900036, '2026-12-25', 0, { art: 'folgen', release: 'r', datum: '2027-02-01' }),
-    e(900041, '2026-12-24', 0, { art: 'disc' }), e(900031, '2026-12-23', 40, kino(HEUTE)), e(900032, '2026-12-23', 39, kino('2027-01-06')), e(900022, '2026-12-22', 0, { art: 'disc' }, { art: 'disc' }),
+    e(900041, '2026-12-24', 0, { art: 'disc' }), e(900031, '2026-12-23', 40, kino(HEUTE)), e(900032, '2026-12-23', 39, kino('2027-01-06')), e(900022, '2026-12-22', 40, { art: 'angekuendigt', platform: 'netflix', datum: '2027-01-06' }, { art: 'disc' }),
     e(900033, '2026-12-20', 38, { art: 'angekuendigt', platform: 'netflix', datum: '2027-01-07' }), e(900034, '2026-12-19', 37, { art: 'angekuendigt', platform: 'netflix', datum: '2027-01-08' }), e(900035, '2026-12-18', 36, kino('2027-01-09')),
     e(900036, '2026-12-14', 0, { art: 'folgen', release: 'r', datum: '2027-01-01', ersetzt: { datum: '2027-02-01' } }), e(900042, '2026-12-12', 0, { art: 'disc' }), e(900037, '2026-11-01', 0, { art: 'disc' }),
   ]
-  const ganz = { titles: [titel(900001), ...ECCHI.map((id) => titel(id, { genres: ['Ecchi'] })), titel(900002)], releases: [release(900001, 'kino', '2026-12-20'), release(900002, 'kino', MORGEN), release(900021, 'kino', MORGEN), release(900099, 'kino', MORGEN)], news: alle }
+  const ganz = { titles: [titel(900001), ...[...ECCHI, 900023].map((id) => titel(id, { genres: ['Ecchi'] })), titel(900002)], releases: [release(900001, 'kino', '2026-12-20'), release(900002, 'kino', MORGEN), release(900021, 'kino', MORGEN), release(900099, 'kino', MORGEN)], news: alle }
   const { kopf, rest } = teileNewsKopf(ganz, HEUTE)
   const erst = kopf.erst!
-  pruefe('im Anfang: ab der neuesten sichtbaren Ausgabe alles, die großen Kacheln beider Tage, der Verlauf', gleich(kopf.news!.map((n) => `${n.titelId} ${n.am.slice(8)}`), ['900021 26', '900040 25', '900036 25', '900031 23', '900032 23', '900033 20', '900034 19', '900035 18', '900036 14']), kopf.news!.map((n) => `${n.titelId} ${n.am.slice(8)}`))
-  pruefe('… und nur die Ecchi-Titel davon, kein Release', gleich(kopf.titles.map((t) => t.id), [900021]) && kopf.releases.length === 0, kopf.titles.map((t) => t.id))
-  pruefe('… der Rest trägt alles andere, beides zusammen ist die ganze Liste in ihrer Reihenfolge', gleich(rest!.news!.map((n) => n.titelId), [900041, 900022, 900042, 900037]) && gleich(fuegeEin(kopf.news!, rest!.news!, erst.plaetze), alle) && gleich(rest!.titles, ganz.titles) && gleich(rest!.releases, ganz.releases), rest!.news!.map((n) => n.titelId))
+  pruefe('im Anfang: ab der neuesten sichtbaren Ausgabe alles, die großen Kacheln beider Tage, der Verlauf', gleich(kopf.news!.map((n) => `${n.titelId} ${n.am.slice(8)}`), ['900021 26', '900040 25', '900036 25', '900031 23', '900032 23', '900022 22', '900033 20', '900034 19', '900035 18', '900036 14']), kopf.news!.map((n) => `${n.titelId} ${n.am.slice(8)}`))
+  pruefe('… und nur die Ecchi-Titel davon, kein Release', gleich(kopf.titles.map((t) => t.id), [900021, 900022]) && kopf.releases.length === 0, kopf.titles.map((t) => t.id))
+  pruefe('… der Rest trägt alles andere, beides zusammen ist die ganze Liste in ihrer Reihenfolge', gleich(rest!.news!.map((n) => n.titelId), [900041, 900042, 900037]) && gleich(fuegeEin(kopf.news!, rest!.news!, erst.plaetze), alle) && gleich(rest!.titles, ganz.titles) && gleich(rest!.releases, ganz.releases), rest!.news!.map((n) => n.titelId))
   pruefe('gilt am Tag des Baus und am Tag danach', [erst.von, erst.bis, erst.ab].join() === '2026-12-26,2026-12-27,2026-12-25' && gleich(['2026-12-25', HEUTE, MORGEN, '2026-12-28'].map((t) => erstReicht(erst, t)), [false, true, true, false]))
   pruefe('zählt die Filme des Karussells ohne Ecchi und ohne unbekannte Titel', erst.kino === 2, erst.kino)
   for (const tag of [HEUTE, MORGEN]) for (const weg of [new Set<number>(), new Set(ECCHI)]) {
@@ -143,7 +143,7 @@ console.log('\nSchnitt: der Anfang der News (`pipeline/lib/news-kopf-teilen.ts`)
   pruefe('… und sie unterscheiden sich zwischen den Tagen', !gleich(aufmacherAus(alle, HEUTE).map((a) => a.e.titelId), aufmacherAus(alle, MORGEN).map((a) => a.e.titelId)))
   const zahl = (grenze: string, mitEcchi: boolean) => Object.fromEntries([...zaehleErst(erst, grenze, mitEcchi)].sort())
   pruefe('Zahlen an den Filtern: jede Meldung im Fenster, ohne die abgelöste und ohne Ecchi', gleich(zahl('2026-12-12', false), { angekuendigt: 2, disc: 3, folgen: 1, kino: 3, neuBei: 1 }), zahl('2026-12-12', false))
-  pruefe('… mit Ecchi deren dazu', gleich(zahl('2026-12-12', true), { angekuendigt: 2, disc: 5, folgen: 1, kino: 4, neuBei: 1 }), zahl('2026-12-12', true))
+  pruefe('… mit Ecchi deren dazu', gleich(zahl('2026-12-12', true), { angekuendigt: 3, disc: 4, folgen: 1, kino: 4, neuBei: 1 }), zahl('2026-12-12', true))
   pruefe('… am Tag danach fällt der älteste Tag heraus', gleich(zahl('2026-12-13', false), { angekuendigt: 2, disc: 2, folgen: 1, kino: 3, neuBei: 1 }), zahl('2026-12-13', false))
   const nurEcchi = { ...ganz, news: alle.filter((n) => ECCHI.includes(n.titelId)) }
   pruefe('ohne sichtbare Meldung bleibt die Datei ganz', teileNewsKopf(nurEcchi, HEUTE).kopf === nurEcchi && teileNewsKopf(nurEcchi, HEUTE).rest === undefined && teileNewsKopf({ ...ganz, news: [] }, HEUTE).rest === undefined)

@@ -373,7 +373,7 @@ console.log('\n„News“')
   halt = new Promise<void>((f) => (los = f))
   await mitBild(false, () => zeichne(anfang(), async () => {
     await act(async () => klicke(dom.wurzel, chip('Neu auf Deutsch')))
-    pruefe('ein Filter holt den Rest, ohne auf das Bild zu warten; bis dahin Ladeplatz statt „noch keine Meldungen“', gefragt.join() === 'news-rest.json' && da('data-ladeplatz') === 1 && !dom.wurzel.textContent.includes('Noch keine Meldungen'), [gefragt, dom.wurzel.textContent.slice(0, 200)])
+    pruefe('ein Filter holt den Rest, ohne auf das Bild zu warten; bis dahin Ladeplatz statt „noch keine Meldungen“', gefragt.join() === 'news-rest.json' && da('data-ladeplatz') === 1 && !steht(900015) && !dom.wurzel.textContent.includes('Noch keine Meldungen'), [gefragt, dom.wurzel.textContent.slice(0, 200)])
     los()
     await bis(() => steht(900012))
     pruefe('… dann steht die Liste', steht(900012) && da('data-ladeplatz') === 0)

@@ -1,13 +1,21 @@
 
 
 
-import { isValidElement, type ReactNode } from 'react'
+import { isValidElement, useContext, type ReactNode } from 'react'
 import type { Release } from '@shared/types.ts'
 import { type Antwort } from './antwort-typ.ts'
 import { type Gruppe } from './stream-pillen.ts'
 import { BereichKasten } from './bereich-kopf.tsx'
 import { alleDeutsch, jeAnbieterEine, teilsDeutsch } from './sammel-pille.tsx'
-import { DeutschZeigen, PillenRaster } from './pille.tsx'
+import { DeutschZeigen, KopfSagtOffen, PillenRaster } from './pille.tsx'
+
+/**
+ * Überschrift eines Bereichs. „Weitere Anbieter“ setzt voraus, dass darüber schon einer steht (Daniel, 27.12.2026, Ray Gunn: nur Netflix).
+ * `kopfOffen` (`KopfSagtOffen`): Bei angekündigter Synchro nennt die Karte darüber den Anbieter, dort bleiben es „weitere“.
+ */
+export function bereichText(g: Exclude<Gruppe, 'frei'>, gruppen: (Gruppe | 'sonst')[], kopfOffen: boolean): string {
+  return kopfOffen && gruppen.every((x) => x === 'offen') ? 'bereich.offenAllein' : `bereich.${g}`
+}
 
 export function KastenPillen({ pillen, mitBereichen, gruppeVon, kostenlosKopf, T }: {
   pillen: ReactNode[]
@@ -16,6 +24,7 @@ export function KastenPillen({ pillen, mitBereichen, gruppeVon, kostenlosKopf, T
   kostenlosKopf: string | undefined
   T: (k: string, v?: Record<string, string | number>) => string
 }) {
+  const kopfOffen = useContext(KopfSagtOffen)
   return (
     <PillenRaster.Provider value>
       {pillen.length > 0 && (
@@ -34,7 +43,7 @@ export function KastenPillen({ pillen, mitBereichen, gruppeVon, kostenlosKopf, T
                   if (!teil.length) return null
                   if (g === 'sonst') return <div key={g} data-bereich={g} className={PILLEN_RASTER}>{uebereinander(teil)}</div>
                   return (
-                    <BereichKasten key={g} gruppe={g} text={g === 'frei' ? (kostenlosKopf ?? 'Kostenlos') : T(`bereich.${g}`)} hinweis={alleDeutsch(teil) ? T(teil.length > 1 ? 'detail.alleDeutsch' : 'detail.einerDeutsch') : undefined}>
+                    <BereichKasten key={g} gruppe={g} text={g === 'frei' ? (kostenlosKopf ?? 'Kostenlos') : T(bereichText(g, pillen.map(gruppeVon), kopfOffen))} hinweis={alleDeutsch(teil) ? T(teil.length > 1 ? 'detail.alleDeutsch' : 'detail.einerDeutsch') : undefined}>
                       <div className={PILLEN_RASTER}><DeutschZeigen.Provider value={teilsDeutsch(teil)}>{uebereinander(teil)}</DeutschZeigen.Provider></div>
                     </BereichKasten>
                   )

@@ -1,0 +1,6 @@
+[
+  {"name":"Kontrolle (unmutiert)","aenderungen":[],"tests":["npx tsx pipeline/check-pille-ohne-angabe.ts"]},
+  {"name":"Karte mit Anbieter wird übersehen","aenderungen":[{"datei":"web/src/components/detail/antwort-kasten-teile.tsx","suche":"return kopfOffen && ","ersetze":"return "}],"tests":["npx tsx pipeline/check-pille-ohne-angabe.ts"]},
+  {"name":"belegter Anbieter darüber wird übersehen","aenderungen":[{"datei":"web/src/components/detail/antwort-kasten-teile.tsx","suche":"kopfOffen && gruppen.every((x) => x === 'offen')","ersetze":"kopfOffen"}],"tests":["npx tsx pipeline/check-pille-ohne-angabe.ts"]},
+  {"name":"immer „Weitere Anbieter“","aenderungen":[{"datei":"web/src/components/detail/antwort-kasten-teile.tsx","suche":"? 'bereich.offenAllein'","ersetze":"? 'bereich.offen'"}],"tests":["npx tsx pipeline/check-pille-ohne-angabe.ts"]}
+]

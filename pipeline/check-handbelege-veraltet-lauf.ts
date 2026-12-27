@@ -4,6 +4,7 @@
  * Fall 1: die jüngste Zeile (`available: true` ohne Adresse) trägt für `loadDubChecks()` keine Aussage und fällt weg: ein verschluckter Beleg, Exit 1.
  * Fall 2: die jüngste Zeile ist ein Ladefehler-Nein (Chaika, 28.09.): kein Fund, Exit 0.
  * Fall 3: dieselbe Zeile, aber ein echtes Nein liegt dazwischen und ist jünger als das Ja: gewählt wird das Nein, Exit 0.
+ * Dazu: Der Beleg eines Animationsfilms (`animationsfilme.json`) zeigt nicht ins Leere, eine unbekannte Kennung schon (Ray Gunn, 27.12.2026).
  * Dazu: ein zitierter Artikel ohne `nurArtikel` gibt eine Warnung und bricht nicht ab (`artikelMarkeFehler`).
  * Geprüft wird auch der Text, damit ein Absturz nicht als Rot zählt.
  */
@@ -40,12 +41,15 @@ const ECHTES_NEIN = `${kopf(true, '2026-09-10')}  dub: false
 const VERSCHLUCKT = `${kopf(false, '2026-09-28')}  available: true
 `
 
+const FILM = [{ id: -100940009, slug: '', format: 'MOVIE', streams: [{ platform: 'netflix', url: 'https://www.netflix.com/title/81756797', dub: true }] }]
+
 function lauf(yamlText: string, dub = true): { status: number; text: string } {
   const wurzel = mkdtempSync(join(tmpdir(), 'check-handbelege-veraltet-'))
   try {
     for (const d of ['data/curated', 'public/data']) mkdirSync(join(wurzel, d), { recursive: true })
     writeFileSync(join(wurzel, 'data/dub-confirmed.yaml'), yamlText)
     writeFileSync(join(wurzel, 'public/data/titles.json'), JSON.stringify(titel(dub)))
+    writeFileSync(join(wurzel, 'public/data/animationsfilme.json'), JSON.stringify(FILM))
     for (const d of ['cartoons', 'ohne-synchro', 'releases']) writeFileSync(join(wurzel, `public/data/${d}.json`), '[]')
     try {
       const text = execFileSync(process.execPath, [WAECHTER], { cwd: wurzel, env: { ...process.env, AK_ROOT: wurzel }, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true, timeout: 120000 })
@@ -82,6 +86,19 @@ const ohneMarke = lauf(ARTIKEL)
 pruefe('Artikel ohne nurArtikel: Warnung mit Titel und Anbieter, Exit 0', ohneMarke.status === 0 && /⚠ WARNUNG Handbelege: 1 Zeile\(n\).*900201 primevideo/.test(ohneMarke.text), ohneMarke)
 const mitMarke = lauf(`${ARTIKEL}  nurArtikel: true\n`)
 pruefe('Artikel mit nurArtikel: keine Warnung', mitMarke.status === 0 && !mitMarke.text.includes('⚠ WARNUNG Handbelege') && mitMarke.text.includes('trägt nurArtikel'), mitMarke)
+
+const filmBeleg = (id: number): string => `- anilistId: ${id}
+  title: "Ray Gunn"
+  platform: netflix
+  url: https://www.netflix.com/title/81756797
+  dub: true
+  checkedAt: '2026-12-27'
+  note: "Sichtung: deutsche Tonspur vorhanden"
+`
+const film = lauf(filmBeleg(-100940009))
+pruefe('Beleg eines Animationsfilms: Titel bekannt, Exit 0', film.status === 0 && /im Datensatz bestätigt\s*: 1\b/.test(film.text), film)
+const unbekannt = lauf(filmBeleg(-100940010))
+pruefe('unbekannte Filmkennung: zeigt ins Leere, Exit 1', unbekannt.status === 1 && unbekannt.text.includes('zeigen ins Leere'), unbekannt)
 
 if (fehler) {
   console.error(`FEHL check-handbelege-veraltet-lauf: ${fehler}`)

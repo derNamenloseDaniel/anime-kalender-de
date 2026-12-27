@@ -2066,7 +2066,7 @@ async function standHolen() {
     offenLautStand = netflix.offen
     /* Die offenen Adressen selbst — `fertig()` fragt sie (14.09.2026). */
     if (Array.isArray(netflix.ziele)) {
-      standZieleNetflix = akNetflixStandEinarbeiten(offeneTitel, netflix.ziele)
+      standZieleNetflix = globalThis.akNetflixStandEinarbeiten(offeneTitel, netflix.ziele)
       for (const id of [...frischGemeldetNetflix]) {
         if (!standZieleNetflix.has(`https://www.netflix.com/title/${id}`)) frischGemeldetNetflix.delete(id)
       }

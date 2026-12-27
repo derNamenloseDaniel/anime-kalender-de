@@ -177,6 +177,7 @@ pipeline/check-beleg-sonderfolgen.ts
 pipeline/check-beleg-stoerung.ts
 pipeline/check-beleg-wege-protokoll.ts
 pipeline/check-belege-entfernt.ts
+pipeline/check-geerbte-staffelliste.ts
 pipeline/check-gesperrte-belege-streichen.ts
 pipeline/check-belege-je-adresse.ts
 pipeline/check-belege-riegel-schreiben.ts

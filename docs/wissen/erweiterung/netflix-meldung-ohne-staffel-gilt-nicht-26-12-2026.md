@@ -11,3 +11,5 @@
 **Umfang am 26.12.2026:** 112 Titel der Liste, zwei mit Folgen nur ohne Staffel (Steel Ball Run; Sword Art Online, dort belegte Staffeln).
 
 Tests: `wiedervorlage-durchgang.test.cjs`. Mutanten: `tools/mutationen/netflix-meldung-ohne-staffel.json`.
+
+**Nachtrag 27.12.2026: Die zwölf Meldungen blieben trotzdem liegen.** Der Riegel gab ihnen die Staffel („12 mit Staffel aus der Folgenkennung“), der Abgleich danach scheiterte in jedem Bestandslauf an „Staffel 2: Anbieter 1 Folgen, wir 11“. Eine Meldung ohne Staffel trägt die Liste einer früheren (`erbtStaffelliste`), und die stammt aus der Zeit, als Staffel 2 eine Folge hatte. Das Nachspiel vom 26.12. hatte diese Liste nicht. Jetzt wächst eine geerbte Liste mit den gemeldeten Folgen (`pipeline/lib/geerbte-staffelliste.ts`): nur bei bekannter Staffel, nur lückenlos, nie über den Beginn der nächsten Staffel. Nachgespielt mit den Meldungen aus `data/anbieter-roh.json`: zwei Belege, zwölf abgehakt. Tests: `pipeline/check-geerbte-staffelliste.ts`, `pipeline/check-netflix-ohne-staffel-lauf.ts`.

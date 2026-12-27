@@ -49,7 +49,7 @@ const belegt = (yaml: string) => [...new Set([...yaml.matchAll(/anilistId: (-?\d
 const p = lauf('fetch-pruefungen.ts')
 pruefe('Meldungen: Lauf', p.aus.startsWith('EXIT0'), p.aus.slice(-900))
 const yaml = p.datei('data/dub-confirmed.yaml')
-pruefe('Meldungen: Folgentitel nach Staffel 1, durchgezählter Einteiler nach seinem Titel, Staffel 1 nach der Kennung', JSON.stringify(belegt(yaml)) === '[7001,7003,7004,7009]', yaml)
+pruefe('Meldungen: Folgentitel nach Staffel 1, durchgezählter Einteiler nach seinem Titel, Staffel 1 nach der Kennung', JSON.stringify(belegt(yaml)) === '[7001,7003,7004,7009,7011,7012]', yaml)
 pruefe('Meldungen: keine Folge ohne Folgentitel bei Staffel 2', !yaml.includes('anilistId: 7002'), yaml)
 pruefe('Meldungen: Zurückgehaltenes mit Titel und Zahl gewarnt', p.aus.includes('Netflix ohne Staffel: Doppelreihe (https://www.netflix.com/title/100): 2 zurückgehalten, 2 über den Folgentitel'), p.aus)
 pruefe('Meldungen: in den Auffälligkeiten und der Statuswarnung', p.datei('data/meldungs-auffaelligkeiten.json').includes('Doppelreihe') && p.datei('github-env').includes('DATEN_WARNUNG='))
@@ -61,9 +61,16 @@ pruefe('Rohbestand hält auch die durchgelassene Meldung einer Riegel-Adresse', 
 
 pruefe('Rohbestand hält die Kennungszeile im Original (ohne Staffel)', JSON.parse(p.datei('data/anbieter-roh.json') || '{}').netflix?.['300']?.folgen?.['13']?.s === null, p.datei('data/anbieter-roh.json'))
 pruefe('Geerbte Liste: kein available: false', !yaml.includes('available: false'), yaml)
+/* Steel Ball Run (27.12.2026): Die geerbte Liste nennt für Staffel 2 eine Folge, gemeldet sind elf. An der Basis bleiben alle zwölf liegen. */
+const eintrag = (id: number) => yaml.split(/\n(?=- )/).find((b) => b.startsWith(`- anilistId: ${id}\n`)) ?? ''
+pruefe('Alte geerbte Liste: elf Folgen an Staffel 2', eintrag(7012).includes('note: "Folgen 1–11 mit deutschem Ton'), eintrag(7012))
+pruefe('Alte geerbte Liste: Folge 1 an Staffel 1', eintrag(7011).includes('note: "Folge 1 mit deutschem Ton'), eintrag(7011))
+const liegt = p.datei('data/meldungen-liegen.json')
+pruefe('Alte geerbte Liste: nichts bleibt liegen', !liegt.includes('Phasenreihe'), liegt)
+pruefe('Lücke in den Meldungen: die Liste wächst nur bis zu ihr, die Meldungen bleiben liegen', liegt.includes('Staffel 2: Anbieter 2 Folgen, wir 11') && !belegt(yaml).includes(7022), liegt)
 const listen = p.datei('data/anbieter-staffeln.json')
 const stand = JSON.parse(listen) as Record<string, { gemeldetAm?: string }>
-pruefe('Geerbte Liste: kein neues Datum', !stand['100']?.gemeldetAm && !stand['300']?.gemeldetAm, listen)
+pruefe('Geerbte Liste: kein neues Datum', !stand['100']?.gemeldetAm && !stand['300']?.gemeldetAm && !stand['500']?.gemeldetAm, listen)
 pruefe('Eigene Liste (Meldung mit Staffel): datiert', !!stand['200']?.gemeldetAm, listen)
 const rohbestand = p.datei('data/anbieter-roh.json')
 pruefe('Geerbte Liste: im Rohbestand nicht datiert', JSON.parse(rohbestand || '{}').netflix?.['100'] !== undefined && !JSON.parse(rohbestand || '{}').netflix['100'].staffelnAm, rohbestand)

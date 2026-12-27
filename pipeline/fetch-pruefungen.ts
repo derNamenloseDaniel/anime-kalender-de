@@ -59,6 +59,7 @@ import { ordneNachFolgentitel } from './lib/folgentitel-nebenausgabe.ts'
 import { sammleAmazonGti } from './lib/amazon-gti-sammeln.ts'
 import { ladeRoh, schreibeRoh } from './lib/anbieter-roh-datei.ts'
 import { erbtStaffelliste, uebernimmRoh, type RohMeldung } from './lib/anbieter-roh.ts'
+import { mitVerlaengerterListe } from './lib/geerbte-staffelliste.ts'
 import { berichtZeilen, ladeRiegel, meldeRiegel, riegelAufPruefungen } from './lib/netflix-ohne-staffel-wege.ts'
 import { INDEX_DATEI, indexText, merkeFolgenStaffeln, type StaffelIndex } from './lib/netflix-folgen-staffel.ts'
 
@@ -107,12 +108,12 @@ if (!antwort.ok) {
 const { pruefungen: offene, gesperrt, zurueckgestellt } = sperreAufPruefungen(((await antwort.json()) as { pruefungen: Pruefung[] }).pruefungen)
 /* Netflix ohne Staffel: nur sicher Zugeordnetes geht weiter, der Rest bleibt liegen und wird je Adresse gemeldet. */
 const riegel = riegelAufPruefungen(offene, ladeRiegel())
-const pruefungen = riegel.zeilen
+/* Meldungen mit geerbter Staffelliste: am Eingang bestimmt, der Riegel füllt Staffeln nach. */
+const geerbt = new Set(offene.filter(erbtStaffelliste).map((x) => x.id))
+const pruefungen = mitVerlaengerterListe(riegel.zeilen, geerbt)
 /* Vom Riegel berührte Meldungen: nur sie stehen schon im Original im Rohbestand. */
 const riegelIds = new Set([...riegel.zurueck, ...riegel.zugeordnet].map((x) => x.id))
 meldeRiegel('Meldungen', riegel.jeAdresse)
-/* Meldungen mit geerbter Staffelliste: am Eingang bestimmt, der Riegel füllt Staffeln nach. */
-const geerbt = new Set(offene.filter(erbtStaffelliste).map((x) => x.id))
 
 /*
   **Welche gti trägt die gemeldete Amazon-Seite?** (gti-Brücke, 17.09.2026)

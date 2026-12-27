@@ -5,6 +5,8 @@
  * der Frist, dritt) und die dabei gesendeten Abrufe. Neu schreiben: `node extension/netflix-liste-golden.test.cjs --schreiben <datei>`
  * (nur gegen eine Fassung, deren Ausgabe als richtig gilt).
  */
+/* Die Uhrzeit „Stand von 13:00“ im Golden-Stand ist Berliner Ortszeit; ohne feste Zone zeigte der CI (UTC) „12:00“ (Lauf 52152029022, 27.12.2026). */
+process.env.TZ = 'Europe/Berlin'
 const FEST = Date.UTC(2026, 10, 29, 12, 0, 0)
 const { Date: EchtDatum } = globalThis
 class FestDatum extends EchtDatum {

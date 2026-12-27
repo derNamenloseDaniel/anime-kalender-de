@@ -291,6 +291,7 @@ pipeline/check-cr-termine-laufend.ts
 pipeline/check-cr-us-nein-adresse.ts
 pipeline/check-cr-zaehlung.ts
 pipeline/check-cr-zeit-katalog.ts
+pipeline/check-cr-zeit-hand.ts
 pipeline/check-cr-zeit-woche.ts
 pipeline/check-cr-zwillingsblock.ts
 pipeline/check-datei-kennungen.ts

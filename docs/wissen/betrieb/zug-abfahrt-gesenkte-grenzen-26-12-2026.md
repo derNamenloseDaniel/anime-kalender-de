@@ -17,4 +17,4 @@ Sonst keine Abfahrt, das Fahrt-Log nennt Datei und Zahlen. Auch dann nicht, wenn
 
 **Neue Grenzdatei im Bestandsbau:** Zeile in `RATSCHEN` und Fall in `tools/zug-ratschen-alle.test.mjs`; ohne die Zeile ist `tools/zug-ratschen.test.mjs` rot.
 
-**Dauer:** am echten Fall 25 s für die Abfahrt samt Nachrechnen, je Wächter 9 bis 50 s, die Kapsel kostet rund 3 s mehr; ohne geänderte Grenzdatei ein `git diff` mehr.
+**Dauer:** am echten Fall 25 s für die Abfahrt samt Nachrechnen, je Wächter 9 bis 50 s, die Kapsel kostet rund 4 s mehr; ohne geänderte Grenzdatei ein `git diff` mehr.

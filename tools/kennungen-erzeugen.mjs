@@ -37,7 +37,8 @@ for (const datei of ['public/data/titles.json', 'public/data/ohne-synchro.json']
 /* Auch Reihen-Mitglieder, Termine und Meldungen nennen Titel, die in keiner der beiden Listen stehen; die Übersetzung der Ausgabe braucht für jede genannte Kennung eine eigene. */
 const reihen = lies('public/data/franchises.json', {})
 for (const [schluessel, mitglieder] of Object.entries(reihen)) {
-  ids.add(Number(schluessel))
+  /* Eine Reihe nur aus westlichen Titeln trägt deren negative Kennung; die bleibt in der Ausgabe, wie sie ist (`ausgabe-kennung.ts`). */
+  if (Number(schluessel) > 0) ids.add(Number(schluessel))
   for (const m of mitglieder) if (Number.isInteger(m?.id) && m.id > 0) ids.add(m.id)
 }
 for (const [datei, feld] of [['releases', 'titleId'], ['events', 'titleId'], ['meldungen', 'titleId'], ['news', 'titelId'], ['neu-mit-synchro', 'id']]) {

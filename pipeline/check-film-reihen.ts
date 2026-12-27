@@ -6,6 +6,7 @@
 import { isDeepStrictEqual } from 'node:util'
 import { bildeFilmReihen, filmReihenFehler, mitFilmGliedern, zwillingeJeTmdb } from './lib/film-reihen.ts'
 import { uebersetzeDatei } from './lib/ausgabe-kennung.ts'
+import { ohneCover } from './lib/cover-luecken.ts'
 import { baueNews } from './lib/news.ts'
 import { buendelKennung, filmKennung } from '../shared/film-kennung.ts'
 import { nachKinostart, reihenOrdnungVon } from '../shared/film-reihe.ts'
@@ -51,10 +52,13 @@ function pruefeReihenfolge(): void {
 function pruefeBildung(): void {
   console.log('Bildung:')
   const bestand = [film(900002, '2023-05-31'), film(900003, '2027-06-16'), film(900001, '2018-12-06'), film(900010, '2020-01-01'), film(900011, '2021-01-01'), film(900012, '2022-01-01')]
-  const rohe = alsRoh([roh(900001, 50), roh(900002, 50), roh(900003, 50), roh(900004, 50), roh(900010, 60), roh(900011), roh(900012), roh(900013, 60)])
+  const rohe = alsRoh([roh(900003, 50), roh(900001, 50), roh(900002, 50), roh(900004, 50), roh(900010, 60), roh(900011), roh(900012), roh(900013, 60)])
   pruefe('drei Filme nach Kinostart, kleinste Kennung als Reihe; nicht ausgelieferter vierter fehlt; einzelner Film und Filme ohne Reihe bleiben allein', bildeFilmReihen(bestand, rohe, new Map()), [
     { id: id(900003), tmdb: 50, filme: [900001, 900002, 900003].map(id), zwillinge: [] },
   ])
+
+  const zweiReihen = bildeFilmReihen(bestand, alsRoh([roh(900001, 50), roh(900002, 50), roh(900010, 60), roh(900011, 60)]), new Map())
+  pruefe('mehrere Reihen, geordnet nach ihrer Kennung', zweiReihen.map((r) => r.id), [id(900011), id(900002)])
 
   const tmdb = { 900101: { tmdbId: 900013, kind: 'movie' }, 900102: { tmdbId: 900004, kind: 'tv' }, 900103: { tmdbId: 900020, kind: 'movie' }, 900104: { tmdbId: 900020, kind: 'movie' }, 900105: { kind: 'movie' } }
   const anime: Teil[] = [{ id: 900101, franchiseId: 900100, jpStart: '2019-01-01' }, { id: 900102 }, { id: 900103 }, { id: 900104 }, { id: 900105 }]
@@ -81,6 +85,10 @@ function pruefeGlieder(): void {
   })
   pruefe('nach Kinostart; die Marke „ohne Synchro“ fällt nur am westlichen Film', reihen[-1]!.map((m) => [m.id, m.ohneSynchro ?? false]), [[900050, true], [id(900002), false], [id(900009), false], [id(900004), false]])
   pruefe('ohne jedes Datum: noch nicht erschienen; mit Jahr oder Tag kein erfundener Status', reihen[-1]!.map((m) => m.jpStatus ?? null), [null, null, null, 'NOT_YET_RELEASED'])
+  const bild = { cover: 'x.jpg' }
+  const cover = mitFilmGliedern({ [-2]: [glied(film(900001, '2020-01-01'), bild), glied(film(900002, '2021-01-01'), bild)], 8: [glied({ id: 900070, jpYear: 2001 }, bild), glied(film(900003, '2022-01-01'), bild)] })
+  pruefe('Cover: weg, wo nur Filme stehen (sie sind Nummern); bleibt in einer gemischten Reihe', [cover[-2]!.map((m) => m.cover ?? null), cover[8]!.map((m) => m.cover)], [[null, null], ['x.jpg', 'x.jpg']])
+  pruefe('Cover-Lücken zählen keine westlichen Filme', [...ohneCover(cover, [{ id: 900080 }])], [900080])
   pruefe('Reihe ohne westlichen Film bleibt, wie sie ist', reihen[7], [glied({ id: 900061 }, { ohneSynchro: true }), glied({ id: 900060, jpYear: 2001 })])
 }
 
@@ -98,6 +106,10 @@ function pruefeWaechter(): void {
   pruefe('ein Film fehlt in franchises.json', funde(filme, { [R]: reihe[R]!.slice(1) }), [id(900001)])
   pruefe('die Reihe fehlt ganz', funde(filme, {}).length, 3)
   pruefe('Glied ohne ausgelieferten Titel', funde(filme, { [R]: [...reihe[R]!, glied(film(900099))] }), [id(900099)])
+  const paar = filme.slice(0, 2)
+  const texte = (f: Teil[], fr: Record<number, FranchiseMember[]>) => filmReihenFehler(f, rohe, fr, alle).map((x) => x.text)
+  pruefe('schon zwei Filme genügen; die Meldung nennt Film, TMDB-Reihe und Lage', texte(paar.map((f) => ({ ...f, franchiseId: undefined })), {}), paar.map((f) => `Film ${f.id}: TMDB-Reihe 50 mit 2 Filmen, aber keine gemeinsame Reihe (keine statt keiner)`))
+  pruefe('Meldung bei Lücke in franchises.json und bei einer Nummer ohne Titel', texte(paar, { [R]: [glied(paar[0]!), glied(film(900099))] }), [`Film ${id(900002)}: fehlt in franchises.json unter ${R}`, `Reihe ${R}: „Film 100900099“ (${id(900099)}) ist kein ausgelieferter Titel`])
   pruefe('eine Reihe ohne westlichen Film prüft DD-15, nicht dieser Wächter', funde(filme, { ...reihe, 7: [glied({ id: 900077 })] } as typeof reihe), [])
   pruefe('ein einzelner Film seiner TMDB-Reihe braucht keine', funde([...filme, film(900005)]), [])
 }
@@ -118,6 +130,10 @@ function pruefePanel(): void {
   pruefe('Teile nach Kinostart, auch aus dem geladenen Bestand allein', [ids(teile), ids(reihenTeileVon(offen, [], data))], [soll, soll])
   const reiter = reihenReiterVon(offen, teile, reihenNameVon(offen, reihe, data), filme, HEUTE)
   pruefe('Nummern 1, 2, 3 öffnen die Filme in dieser Folge; der künftige ist gekennzeichnet', reiter.map((r) => [r.label, r.id, r.nochNichtErschienen]), [['1', soll[0], false], ['2', soll[1], false], ['3', soll[2], true]])
+  /* Derselbe Tag, und ein künftiger Film nur mit Jahr neben einem erschienenen desselben Jahres. */
+  const knapp = [film(900031, undefined, 2026), film(900033, '2026-05-01'), film(900032, '2026-05-01')].map((f) => alsTitel({ ...f, titleDe: `Film ${f.id}`, ...(f.jpStart ? {} : { jpStatus: 'NOT_YET_RELEASED' }) }))
+  const knappTeile = knapp.map((t) => glied(t, { name: t.titleDe! }))
+  pruefe('Nummern bei gleichem Tag nach Kennung, der künftige Film ohne Tag zuletzt', reihenReiterVon(knapp[0]!, knappTeile, 'Reihe', knapp, HEUTE).map((r) => [r.id, r.nochNichtErschienen]), [[id(900032), false], [id(900033), false], [id(900031), true]])
   const gruppen = reihenOrdnung(teile, 'Reihe', (k) => k).gruppen
   pruefe('Reihenliste in derselben Folge', gruppen.map((g) => ids(g.teile)), [soll])
   const kopf = kopfNameVon(offen, reihe, reihenNameVon(offen, reihe, data))
@@ -142,8 +158,8 @@ function pruefeBuendel(): void {
 function pruefeKennung(): void {
   console.log('Eigene Kennungen:')
   const ak = (n: number): number => (n < 0 ? n : n - 900_000 + 5)
-  const zeilen = [{ id: id(900008), franchiseId: 900301 }, { id: id(900001), franchiseId: id(900003) }, { id: id(900002) }]
-  const soll = [{ id: id(900008), franchiseId: 306 }, { id: id(900001), franchiseId: id(900003) }, { id: id(900002) }]
+  const zeilen = [{ id: id(900008), franchiseId: 900301 }, { id: id(900001), franchiseId: id(900003) }, { id: id(900002) }, { id: 900301, franchiseId: 900301 }]
+  const soll = [{ id: id(900008), franchiseId: 306 }, { id: id(900001), franchiseId: id(900003) }, { id: id(900002) }, { id: 306, franchiseId: 306, al: 900301 }]
   for (const datei of ['animationsfilme.json', 'titles-core.json']) pruefe(`${datei}: die Reihe eines Anime läuft auf unsere Kennung, der Film behält seine`, uebersetzeDatei(datei, zeilen, ak), soll)
 }
 

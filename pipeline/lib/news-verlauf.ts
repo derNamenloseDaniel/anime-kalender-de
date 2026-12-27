@@ -192,6 +192,14 @@ function terminAussage(titelId: number, platform: PlatformId | undefined, art: N
 }
 
 /**
+ * **Hängt derselbe Termin jetzt am richtigen Titel derselben Reihe, ist er nicht zurückgezogen** (27.12.2026, THE ONE PIECE: der Artikel zum Reboot hing
+ * an der Serie von 1999): gleiche Reihe, gleicher Anbieter, gleicher Tag, gleicher Artikel. Die Ankündigung steht dann am anderen Titel.
+ */
+function artikelAussage(wurzel: number, m: { platform?: PlatformId; art: NewsArt; datum?: string; quelle?: string }): string {
+  return istTermin(m.art) && m.platform && m.quelle ? `${wurzel}|${m.platform}|${tag(m.datum)}|${m.quelle}` : ''
+}
+
+/**
  * **Die Kette ausliefern.** Jede abgelöste Fassung zeigt auf die nächste
  * Meldung derselben Art — bei der letzten auf den geltenden Stand, sonst auf
  * „zurückgezogen". Altes jenseits des Fensters fällt aus dem Gedächtnis.
@@ -224,6 +232,8 @@ function verlaufsKette({
   const raus: DatiertNews[] = []
   const geltend = new Set([...jetztProRelease.values()].flat().map((n) => terminAussage(n.titel.id, n.platform, n.art, n.datum)))
   geltend.delete('')
+  const imArtikel = new Set([...jetztProRelease.values()].flat().map((n) => artikelAussage(n.titel.franchiseId ?? n.titel.id, n)))
+  imArtikel.delete('')
   for (const [release, kette] of Object.entries(vergangen)) {
     const aktuell = jetztProRelease.get(release) ?? []
     for (let i = 0; i < kette.length; i++) {
@@ -237,6 +247,7 @@ function verlaufsKette({
       /* „Nachgereicht“ unter einer Kennung, die es nicht mehr gibt, zählt wie ihr Termin: Die neue Ankündigung nennt den Tag (Black Clover). */
       const art = alt.art === 'nachgereicht' && !kennungen.has(release) ? 'angekuendigt' : alt.art
       if (!nachfolger && geltend.has(terminAussage(alt.titelId, alt.platform, art, alt.datum))) continue
+      if (!nachfolger && imArtikel.has(artikelAussage(alt.wurzel, alt))) continue
       const umgezogen = !nachfolger && alt.platform === 'disc' && istTermin(alt.art) ? verschoben(alt.titelId, tag(alt.datum)) : undefined
       const ersetzt = nachfolger ? { datum: nachfolger.datum, release, quelle: nachfolger.quelle } : umgezogen
       raus.push({

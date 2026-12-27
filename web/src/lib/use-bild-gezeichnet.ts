@@ -19,10 +19,14 @@ export function useBildGezeichnet(wurzel: RefObject<HTMLElement | null>, bereit:
     let halt = () => {}
     const los = () => (halt = nachDemZeichnen(() => setGezeichnet(true)))
     if (!bild || bild.complete) los()
-    else for (const ereignis of ['load', 'error']) bild.addEventListener(ereignis, los, { once: true })
+    else {
+      bild.addEventListener('load', los, { once: true })
+      bild.addEventListener('error', los, { once: true })
+    }
     return () => {
       halt()
-      for (const ereignis of ['load', 'error']) bild?.removeEventListener(ereignis, los)
+      bild?.removeEventListener('load', los)
+      bild?.removeEventListener('error', los)
     }
   }, [wurzel, bereit, gezeichnet])
   return gezeichnet

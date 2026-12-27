@@ -1,6 +1,7 @@
 /**
  * Deutsch nur angenommen, Seite nie gelesen: `ton-nie-gemessen.ts`, DD-63 (`daten-detektiv/regeln-seite-ungemessen.ts`) und die Prime-Prüfliste
  * (`pruefliste-angenommen.mjs`). Je Grenze ein Fall mit und ohne Fund.
+ * Typen der Werkzeuge: `pruefliste-angenommen.d.mts`, `pruefliste-termin-ohne-weg.d.mts`.
  */
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
@@ -226,18 +227,18 @@ for (const offen of [false, true]) {
     if (!offen) writeFileSync(join(wurzel, 'public', 'data', 'cartoons.json'), JSON.stringify([titel(-2, [joyn(2)])]))
     writeFileSync(join(wurzel, 'data', 'dub-confirmed.yaml'), "- anilistId: 4\n  platform: joyn\n  dub: true\n  checkedAt: '2026-12-01'\n")
     mkdirSync(join(wurzel, 'daniel-zum-abarbeiten', 'listen'), { recursive: true })
-    writeFileSync(join(wurzel, 'daniel-zum-abarbeiten', 'listen', '07-netflix.md'), 'alt')
+    writeFileSync(join(wurzel, 'daniel-zum-abarbeiten', 'listen', `${'07-netflix'}.md`), 'alt')
     const skript = fileURLToPath(new URL('../pipeline/report-dub-checks.ts', import.meta.url))
     const tsx = pathToFileURL(resolve(import.meta.dirname, '..', 'node_modules', 'tsx', 'dist', 'loader.mjs')).href
     execFileSync(process.execPath, ['--import', tsx, skript], { env: { ...process.env, AK_ROOT: wurzel }, stdio: 'pipe', timeout: 60_000, windowsHide: true })
-    const liste = (name: string) => join(wurzel, 'daniel-zum-abarbeiten', 'listen', name)
-    const text = readFileSync(liste('07-joyn.md'), 'utf8')
+    const liste = (anbieter: string) => join(wurzel, 'daniel-zum-abarbeiten', 'listen', `07-${anbieter}.md`)
+    const text = readFileSync(liste('joyn'), 'utf8')
     assert.match(text, offen ? /## Nur angenommen, Seite nie gelesen \(1\)/ : /## Nur angenommen, Seite nie gelesen \(2\)/)
     assert.equal(/\| Titel -2 \| -2 \|/.test(text), !offen)
     assert.doesNotMatch(text, /Titel 4 /)
     assert.match(text, offen ? /\*\*1 offene Verweise\*\*/ : /keine Verweise ohne Angabe/)
-    assert.match(readFileSync(liste('07-netflix.md'), 'utf8'), /nichts offen/, 'eine alte Liste wird geleert')
-    assert.ok(!existsSync(liste('07-disneyplus.md')), 'ohne alte Liste und ohne Abschnitt keine neue')
+    assert.match(readFileSync(liste('netflix'), 'utf8'), /nichts offen/, 'eine alte Liste wird geleert')
+    assert.ok(!existsSync(liste('disneyplus')), 'ohne alte Liste und ohne Abschnitt keine neue')
   } finally {
     rmSync(wurzel, { recursive: true, force: true })
   }

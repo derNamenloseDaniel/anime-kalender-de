@@ -53,6 +53,8 @@ import { berichteLauf } from './lib/pruefungen-bericht.ts'
 import { urteilsZeilenDerGruppe } from './lib/pruefungen-eintrag.ts'
 import { kopfZeilenDerGruppe } from './lib/pruefungen-eintrag-kopf.ts'
 import { ordneNachAnbieterStaffeln } from './lib/pruefungen-nicht-gefuehrt.ts'
+import { hakeAngekommeneAb, ordneJeStaffel } from './lib/pruefungen-je-staffel.ts'
+import { ohneNachgelesene } from './lib/meldungen-nachlesen.ts'
 import { merkeAnbieterStruktur } from './lib/anbieter-struktur-merken.ts'
 import { ergaenzeVorschlagsAdressen } from './lib/pruefungen-adressen-ergaenzen.ts'
 import { ordneNachFolgentitel } from './lib/folgentitel-nebenausgabe.ts'
@@ -120,9 +122,7 @@ const geerbt = new Set(offene.filter(erbtStaffelliste).map((x) => x.id))
   unabhängig davon, ob die Meldung ein Urteil ergibt; der Bau stellt einen Verweis nur
   um, wenn diese gti mit JustWatchs übereinstimmt.
 */
-{
-  sammleAmazonGti({ pruefungen, TROCKEN })
-}
+sammleAmazonGti({ pruefungen, TROCKEN })
 
 if (!offene.length && !gesperrt.length) {
   log('Keine neuen Prüfungen.')
@@ -626,7 +626,9 @@ for (const gruppe of jeAdresse.values()) {
   /* Roh 1:1 festhalten, auch wenn die Zuordnung gleich scheitert: jede Meldung der Gruppe mit der Nummer des Anbieters. */
   for (const x of gruppe) if (!riegelIds.has(x.id)) uebernimmRoh(anbieterRoh, x as unknown as RohMeldung)
 
-  const summenGrund = staffeln.length === 1 ? summePasstNicht(staffeln[0]!.folgen, anbieterStaffeln, weitere) : null
+  /* Ein Cartoon mit vielen Disney+-Staffeln: jede zählt für sich, statt alle übereinander (Die Simpsons, 27.12.2026). */
+  const { cartoon, nichtAngekommen } = ordneJeStaffel({ gruppe, ids, liste, staffeln, anbieterStaffeln })
+  const summenGrund = staffeln.length === 1 && !cartoon ? summePasstNicht(staffeln[0]!.folgen, anbieterStaffeln, weitere) : null
   if (summenGrund && gruppe.some((x) => x.folge_nr != null)) {
     liegenGeblieben(offenGeblieben, ohneZuordnung, p, summenGrund, ids, 'Folgenzählung klären')
     continue
@@ -648,7 +650,7 @@ for (const gruppe of jeAdresse.values()) {
    */
   // Ein Problemtext neben gültigen Paaren ist nur eine Anmerkung — abgebrochen
   // wird erst, wenn gar keine Zuordnung zustande kam.
-  if (zuordnung?.problem && !zuordnung.paare.length && !summe?.ok && gruppe.some((x) => x.folge_nr != null)) {
+  if (!cartoon && zuordnung?.problem && !zuordnung.paare.length && !summe?.ok && gruppe.some((x) => x.folge_nr != null)) {
     const name = p.serientitel ?? p.titel ?? ''
     ohneZuordnung.push({
       url: p.url,
@@ -668,7 +670,7 @@ for (const gruppe of jeAdresse.values()) {
     const t = liste.find((x) => x.id === id)
     /** Die Bereiche dieser Staffel, in ihrer eigenen Zählung. */
     let eigene = bereiche
-    const widerspruch = adnJeTitel?.get(id)?.widersprueche ?? widersprueche
+    const widerspruch = cartoon?.widersprueche ?? adnJeTitel?.get(id)?.widersprueche ?? widersprueche
     if (nichtGefuehrt.has(id)) {
       // Der Anbieter führt diese Staffel nicht — dann ist der Verweis falsch,
       // und über den deutschen Ton ist damit nichts gesagt.
@@ -684,7 +686,8 @@ for (const gruppe of jeAdresse.values()) {
       geschrieben++
       continue
     }
-    if (anbieterStaffeln) {
+    if (cartoon) eigene = cartoon.bereiche
+    else if (anbieterStaffeln) {
       const meldungen = jeStaffel.get(id)
       if (!meldungen?.length) continue
       eigene = bildeBereiche(meldungen).bereiche
@@ -697,7 +700,7 @@ for (const gruppe of jeAdresse.values()) {
     /* Summenseite (Haikyu!! Staffel 4, 20.10.2026): Bereiche über die Folgenzahl des Titels hinaus gehören anderen Titeln. */
     const gekappt = begrenzeAufFolgenzahl(eigene, t?.episodes)
     if (gekappt !== eigene) warn(`Titel ${id}: ${beschreibeBereiche(eigene)} über der Folgenzahl ${t?.episodes} — ${gekappt.length ? 'gekappt' : 'verworfen'}`)
-    if (gekappt !== eigene && !gekappt.length) continue
+    if ((cartoon || gekappt !== eigene) && !gekappt.length) continue
     eigene = gekappt
 
     /**
@@ -744,13 +747,13 @@ for (const gruppe of jeAdresse.values()) {
     }
 
     kopfZeilenDerGruppe({ zeilen, id, t, p, gruppe })
-    urteilsZeilenDerGruppe({ gruppe, eigene, p, weg, zeilen, t, verteilbar, adnJeTitel, sprachen, widerspruch, notizJeStaffel, id, summe })
+    urteilsZeilenDerGruppe({ gruppe, eigene, p, weg, zeilen, t, verteilbar, adnJeTitel, sprachen, widerspruch, notizJeStaffel, id, summe, staffelnGemessen: cartoon?.staffeln })
     uebernommen++
     geschrieben++
   }
   /* Nichts geschrieben und nicht abgehakt (der Kanal-Zweig oben hakt selbst ab): sonst läge die Meldung unbemerkt im Briefkasten (Kengan Ashura, 11.10.2026). */
   geschrieben -= zieheFremdeBelegeZurueck(besitz, zeilen, von, gruppe, p, offenGeblieben, ohneZuordnung)
-  if (geschrieben) for (const x of gruppe) erledigteIds.add(x.id)
+  if (geschrieben) hakeAngekommeneAb({ gruppe, nichtAngekommen, erledigteIds, offenGeblieben, ohneZuordnung, ids })
   else if (!erledigteIds.has(gruppe[0]!.id) && !besitz.gruppen.has(gruppe[0]!.id)) liegenGeblieben(offenGeblieben, ohneZuordnung, p, 'keine Folge der Meldung fällt in die Zielstaffeln', ids, 'Staffelaufteilung der Seite prüfen')
 }
 
@@ -787,7 +790,7 @@ if (TROCKEN) {
   log(String(erledigteIds.size) + " Meldungen waeren abgehakt worden (Trockenlauf: der Briefkasten bleibt, wie er ist)")
   process.exit(0)
 }
-if (erledigteIds.size) {
+if (ohneNachgelesene(erledigteIds, pruefungen).size) {
   legeAbhakenAb(resolve(ROOT, OFFEN, PRUEFUNGEN_ABHAKEN), erledigteIds)
   log(`${erledigteIds.size} Meldungen werden nach dem Commit abgehakt`)
 }

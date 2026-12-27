@@ -785201,7 +785201,7 @@
         "Nukige Mitai na Shima ni Sunderu Watashi wa Dou Surya Ii desu ka? (抜きゲーみたいな島に住んでる貧乳はどうすりゃいいですか？)"
       ]
     },
-    "fetchedAt": "2026-12-27T04:02:24.338Z"
+    "fetchedAt": "2026-12-27T06:01:10.244Z"
   },
   "174390": {
     "anisearchId": 19453,
@@ -878217,6 +878217,47 @@
     },
     "fetchedAt": "2026-10-10T18:22:52.979Z"
   },
+  "214380": {
+    "anisearchId": 22197,
+    "streams": [],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Kidou Senshi Gundam RG: XARX-ZERO",
+          "titleNative": "Kidō Senshi Gundam RG: XARX-ZERO",
+          "status": "Zukünftig",
+          "released": "04.2027 - ?"
+        }
+      ],
+      "issues": [
+        "Episodenanzahl: vorläufige Schätzung"
+      ],
+      "format": "TV-Serie",
+      "episodes": 12,
+      "episodesEstimated": true,
+      "season": "Frühling 2027",
+      "studios": [
+        "Sola Animation"
+      ],
+      "adaptedFrom": "Andere",
+      "websites": [
+        {
+          "name": "Gundam Official",
+          "url": "https://gundam-official.com/titles/rg-project/xarx-zero/"
+        },
+        {
+          "name": "En Gundam Official",
+          "url": "https://en.gundam-official.com/titles/rg-project/xarx-zero/"
+        }
+      ],
+      "synonyms": [
+        "Kidou Senshi Gundam RG: Alex-Zero",
+        "Mobile Suit Gundam RG: XARX-ZERO"
+      ]
+    },
+    "fetchedAt": "2026-12-27T06:01:37.220Z"
+  },
   "214426": {
     "anisearchId": 21926,
     "streams": [],
@@ -885596,5 +885637,42 @@
       ]
     },
     "fetchedAt": "2026-12-26T06:07:55.034Z"
+  },
+  "221653": {
+    "anisearchId": 22194,
+    "streams": [],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Tensei Shita Daiseijo wa, Seijo de Aru Koto o Hitakakusu Dai 2 Ki",
+          "titleNative": "転生した大聖女は、聖女であることをひた隠す 第2期",
+          "status": "Zukünftig",
+          "released": "?"
+        }
+      ],
+      "issues": [
+        "Episodenanzahl: vorläufige Schätzung"
+      ],
+      "format": "TV-Serie",
+      "episodes": 12,
+      "episodesEstimated": true,
+      "adaptedFrom": "Light Novel",
+      "websites": [
+        {
+          "name": "X",
+          "url": "https://x.com/daiseijo_anime"
+        },
+        {
+          "name": "Daiseijo Anime",
+          "url": "https://daiseijo-anime.com/"
+        }
+      ],
+      "synonyms": [
+        "Tensei Shita Daiseijo wa",
+        "Seijo de Aru Koto wo Hitakakusu Dai 2 Ki"
+      ]
+    },
+    "fetchedAt": "2026-12-27T06:01:43.971Z"
   }
 }

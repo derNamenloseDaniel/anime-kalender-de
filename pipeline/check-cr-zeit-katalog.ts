@@ -177,6 +177,19 @@ try {
   const mitBeleg = termin('cr-GT00384015')
   phase([mitBeleg], beleg('GT00384015', '2026-10-31', '10:00'))
   pruefe('Phase reicht die Wochenprogramm-Belege durch: Folge 1 am ersten Tag 10:00', mitBeleg.schedule.time === '11:30' && gleich(mitBeleg.schedule.zeiten, { 1: '10:00' }), mitBeleg.schedule)
+
+  /* Nachtrag der Tage (`trageFolgenTageNach`): nur Folgen von der ersten bis zur letzten des Termins. */
+  const nachtrag = (slug: string, schedule: Partial<Schedule>): [string, unknown] => {
+    const r = termin(slug)
+    r.schedule = { firstEpisodeDate: '2026-10-31', time: '10:30', ...schedule } as Schedule
+    return [phase([r]).find((z) => z.includes('mit ihrem deutschen Tag nachgetragen')) ?? '', r.schedule.observed]
+  }
+  const [logAb1, ab1] = nachtrag('a-crunchyroll', { episodeCount: 2, observed: { 1: '2026-10-31' } })
+  pruefe('Nachtrag ohne erste Folgennummer: bis zur zweiten Folge, nicht weiter', gleich(ab1, { 1: '2026-10-31', 2: '2026-11-07' }) && /(^|\D)1 Crunchyroll-Folgen/.test(logAb1), [logAb1, ab1])
+  const [logAb2, ab2] = nachtrag('b-crunchyroll', { firstEpisodeNumber: 2, episodeCount: 2, observed: { 2: '2026-11-07' } })
+  pruefe('Nachtrag ab Folge 2: Folge 1 davor bleibt weg, Folge 3 ist die letzte', gleich(ab2, { 2: '2026-11-07', 3: '2026-11-14' }) && /(^|\D)1 Crunchyroll-Folgen/.test(logAb2), [logAb2, ab2])
+  const [logOhne, ohne] = nachtrag('c-crunchyroll', { observed: { 2: '2026-11-07' } })
+  pruefe('Nachtrag ohne Folgenzahl: nichts, keine Zählzeile', gleich(ohne, { 2: '2026-11-07' }) && logOhne === '', [logOhne, ohne])
 } finally {
   rmSync(wurzel, { recursive: true, force: true })
 }

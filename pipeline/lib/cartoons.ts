@@ -52,6 +52,8 @@ export interface CartoonEintrag {
   gesendet?: string
   /** Tag, an dem TMDB die Kennung mit 404 beantwortete und keine neue eindeutig zu finden war; der Eintrag erscheint dann nicht. */
   tmdbTot?: string
+  /** Nur im Bau gesetzt (`cartoon-namensvetter.ts`): Die Anbieterliste gehörte einem gleichnamigen Titel, `anbieterDe` ist darum leer. */
+  anbieterFremd?: true
   geholtAm: string
 }
 

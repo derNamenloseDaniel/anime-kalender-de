@@ -60,6 +60,8 @@ export const FRISTEN = {
   */
   adn: 3,
   anime2you: 3,
+  // Stündlich, liest die TV-Guides von Anime2You; ein nicht lesbarer Guide steht als `lastError` in der Gesundheit (N170, 27.12.2026).
+  'tv-guide': 3,
   'anisearch-dubs': 3,
   'anisearch-zuordnung': 3,
   messbelege: 3,

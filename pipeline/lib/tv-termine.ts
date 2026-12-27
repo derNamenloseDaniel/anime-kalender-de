@@ -27,9 +27,9 @@ import { ersatzNummerGilt } from './tv-folgen-ersatz.ts'
 import { doppelfolgeNummer } from './tv-doppelfolge.ts'
 import { staffelReihe } from './staffel-reihe.ts'
 import { sendungenZuordnen } from './tv-staffelwechsel.ts'
+import { mitGuideTerminen } from './tv-guide-termine.ts'
 
 export { staffelReihe }
-import { mitGuideTerminen } from './tv-guide-termine.ts'
 
 /**
  * Folgenlisten je Titel. Ohne `url` ist `seite` eine Wikipedia-Seite; mit `url` stammt die
@@ -124,7 +124,8 @@ function sendungenJeTermin(
   const start = (r: Release) => r.schedule?.firstEpisodeDate ?? ''
   const jeTermin = new Map<Release, (TvSendung & { kennung?: string })[]>()
   for (const s of sendungen) {
-    if (berlinTag(s.ende) < gestern) continue
+    /* Ohne Ende (letzte Sendung eines Blocks im TV-Guide) bleibt am Termin „Ende nicht bekannt“. */
+    if (!s.ende || berlinTag(s.ende) < gestern) continue
     const kandidaten = releases
       .filter((r) => r.platform === 'tv' && r.titleId === s.titleId && (r.sender ?? '').toLowerCase() === s.sender.toLowerCase())
       .filter((r) => !nurEinTag(r) || start(r) === berlinTag(s.start))
@@ -222,7 +223,7 @@ export function sendungenAnhaengen(
         const url = s.kennung ? `https://tv.de/sendung/r/s,${s.kennung}/` : undefined
         return {
           start: s.start.slice(0, 16),
-          ende: s.ende.slice(0, 16),
+          ende: s.ende!.slice(0, 16),
           ...(s.folge ? { folge: s.folge } : {}),
           ...(nr ?? doppel ? { nr: nr ?? doppel } : {}),
           ...(url ? { url } : {}),
@@ -587,7 +588,7 @@ export function releasesAusTvProgramm(
   nurVollstaendig = false,
 ): Release[] {
   const teil = (guide: boolean): Release[] => releasesEinerQuelle(sendungen.filter((s) => Boolean(s.quelle) === guide), titles, vorhanden, wiki, nurVollstaendig)
-  return einzigeJeSlug(mitGuideTerminen(teil(false), teil(true)))
+  return einzigeJeSlug(mitGuideTerminen(teil(false), teil(true), (id) => istEinzelfilm(titles.get(id)!)))
 }
 
 /** Die Termine aus den Sendungen einer Quellenart (Programmseiten oder TV-Guide). */

@@ -37,6 +37,7 @@ import { type Title, type Release } from '../../shared/types.ts'
 import { juengereMeldungImBau } from '../lib/disc-juengere-meldung.ts'
 import { claudeDiscDoppelteEntfernen, discsOhneKaufweg, schreibeLeserSchatten, termineAusClaude } from './claude-termine.ts'
 import { stelleGeschaetzteDoppelstartsEin } from './doppelter-start.ts'
+import { mitGuideSendungen } from './tv-guides.ts'
 
 export function ergaenzeTermineAusNewsUndTv({ titles, releases }: {
   titles: Map<number, Title>
@@ -109,12 +110,13 @@ export function ergaenzeTermineAusNewsUndTv({ titles, releases }: {
   if (gehalten) log(`${gehalten} TV-Sendungen bleiben bei ihrer Kennung, weil die Folgen vor der ersten Sendung der Zielstaffel unbelegt sind`)
   const tvZugeordnet = sendungenZuordnen(tvGehalten, titles, releases, tvFolgenListen)
   einzelsendungenMelden(tvZugeordnet, titles, tvFolgenListen)
-  const ausTv = releasesAusTvProgramm(tvZugeordnet, titles, releases, tvFolgenListen)
+  const tvSendungen = mitGuideSendungen(tvZugeordnet, titles, tvFolgenListen)
+  const ausTv = releasesAusTvProgramm(tvSendungen, titles, releases, tvFolgenListen)
   releases.push(...ausTv)
-  const handBelegt = belegeHandTermine(releases, tvZugeordnet, titles, tvFolgenListen)
+  const handBelegt = belegeHandTermine(releases, tvSendungen, titles, tvFolgenListen)
   if (handBelegt) log(`${handBelegt} Hand-TV-Termine mit den Tagen ihrer gesichteten Folgen belegt`)
-  sendungenAnhaengen(releases, tvZugeordnet, addDays(todayIso(), -1), tvFolgenListen)
-  if (ausTv.length) log(`${ausTv.length} TV-Termine aus dem RTL+-Programm: ${ausTv.map((r) => `${r.name} (${r.sender})`).join(', ')}`)
+  sendungenAnhaengen(releases, tvSendungen, addDays(todayIso(), -1), tvFolgenListen)
+  if (ausTv.length) log(`${ausTv.length} TV-Termine aus Programmseiten und TV-Guides: ${ausTv.map((r) => `${r.name} (${r.sender})`).join(', ')}`)
 
   quellenPflegen(releases)
 }

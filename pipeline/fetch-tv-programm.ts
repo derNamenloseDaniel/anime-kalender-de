@@ -33,7 +33,7 @@ import { todayIso } from '../shared/time.ts'
 import { meldeAnClaude } from './lib/meldung.ts'
 import { senderGelesenNeu, senderMeldung, stilleSender, stilleSenderZeilen, type SenderTage } from './lib/tv-sender-wache.ts'
 import { istKalenderTag } from './lib/kalender-tag.ts'
-import { guidesLesen, type GuideStand } from './lib/tv-guide-abruf.ts'
+import { guidesLesen, type Guides } from './lib/tv-guide-abruf.ts'
 
 const DATEI = 'data/tv-programm.json'
 const UA =
@@ -60,7 +60,8 @@ export interface TvSendung {
   folge?: string
   sender: string
   start: string
-  ende: string
+  /** Fehlt nur bei der letzten Sendung eines Blocks im TV-Guide: Dann ist das Ende unbekannt. */
+  ende?: string
   gesehenAm: string
   /** Nur im Bau gesetzt (`sendungNeuZuordnen`): der Titel, dessen Liste die Folge zählt, wenn der Vorspann die Sendung einem Geschwister zugeordnet hat. */
   nummernAus?: number
@@ -163,7 +164,7 @@ export const TVDE_SENDER: Record<string, string> = {
 export const TV_NAMEN: Record<string, number> = { yashahime: 118399 }
 
 /** Berliner Zeitversatz eines Tages als „+02:00". */
-function berlinVersatz(tag: string): string {
+export function berlinVersatz(tag: string): string {
   const teil = new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Berlin', timeZoneName: 'shortOffset' })
     .formatToParts(new Date(`${tag}T12:00:00Z`))
     .find((x) => x.type === 'timeZoneName')?.value ?? 'GMT+1'
@@ -362,7 +363,7 @@ export async function rtlProgrammLesen(
 
 type SendungsBestand = Record<string, TvSendung>
 /** `senderGelesen`: wann das Programm je Sender zuletzt gelesen wurde; `senderGemeldet`: wann sein Ausfall im Posteingang stand (`lib/tv-sender-wache.ts`). */
-type TvDatei = { guides?: GuideStand; sendungen?: SendungsBestand; tvdeGeholtAm?: string; senderGelesen?: SenderTage; senderGemeldet?: SenderTage }
+type TvDatei = { guides?: Guides; sendungen?: SendungsBestand; tvdeGeholtAm?: string; senderGelesen?: SenderTage; senderGemeldet?: SenderTage }
 const TVDE_UA = 'anime-kalender-de (https://anime-kalender.de; einmal am Tag, nur Anime)'
 
 /** Sendername aus der RTL+-Kennung `rtlde_<sender>+<nr>+<tag>`. */
@@ -466,15 +467,6 @@ async function tvdeNachtBloecke(abruf: typeof fetch, bestand: SendungsBestand, h
   return { seiten, neu: nacht }
 }
 
-/** ProSieben MAXX und FUN aus den TV-Guides von Anime2You (`lib/tv-guide-abruf.ts`). */
-async function guideProgramm(abruf: typeof fetch, bestand: SendungsBestand, alt: GuideStand, namen: Map<string, number>, heute: string, pause?: () => Promise<void>) {
-  const roh = readJson<Title[] | Record<string, Title>>('public/data/titles.json', [])
-  const titles = new Map((Array.isArray(roh) ? roh : Object.values(roh)).map((t) => [t.id, t]))
-  const lauf = await guidesLesen(bestand, alt, { abruf, titles, zuordnen: (t) => titelZuordnen(t, namen), versatz: berlinVersatz, heute, pause })
-  recordSource('tv-guide', Object.keys(bestand).filter((k) => k.startsWith('a2y_')).length, lauf.fehler)
-  return lauf
-}
-
 /** 120 Tage reichen für jede Staffel; ältere Sendungen fallen heraus. */
 function aelteresEntfernen(bestand: SendungsBestand): void {
   const grenze = new Date(Date.now() - 120 * 864e5).toISOString().slice(0, 10)
@@ -510,8 +502,9 @@ export async function main(abruf: typeof fetch = fetch, rtlPause?: () => Promise
     neu += nacht.neu
   }
   log(`tv.de: ${tvdeSeiten} Seiten, ${lauf.tvde} Anime-Sendungen aus dem Bestand.`)
-  const guide = await guideProgramm(abruf, bestand, datei.guides ?? {}, namen, heute, guidePause)
-  neu += guide.neu
+  /* ProSieben MAXX und FUN: die TV-Guides von Anime2You, roh gespeichert; zugeordnet werden sie im Bau (`lib/tv-guide-sendungen.ts`). */
+  const guide = await guidesLesen(datei.guides ?? {}, { abruf, heute, pause: guidePause })
+  recordSource('tv-guide', guide.eintraege, guide.fehler)
 
   const geheilt = bestandEntmaskieren(bestand)
   if (geheilt) log(`${geheilt} maskiert gespeicherte Sendungen dekodiert.`)
@@ -529,7 +522,7 @@ export async function main(abruf: typeof fetch = fetch, rtlPause?: () => Promise
     tvdeGeholtAm: tvdeMarke(tvdeSeiten, lauf.gesperrt, heute, datei.tvdeGeholtAm),
     senderGelesen,
     senderGemeldet: meldung.gemeldet,
-    guides: guide.stand,
+    guides: guide.guides,
     sendungen: bestand,
   })
   if (sendungen.length) recordSource('tv-programm', sendungen.length)

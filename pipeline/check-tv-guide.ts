@@ -1,13 +1,14 @@
 /**
- * TV-Guides von Anime2You als Sichtungen (N170): Lesen, Zählen, Abruf, Zusammenlegen mit der Programmseite. Kulissen im Aufbau der echten Seite;
+ * TV-Guides von Anime2You als Sichtungen (N170): Lesen, Abruf, Zuordnung und Zählung, Zusammenlegen mit der Programmseite. Kulissen im Aufbau der echten Seite;
  * ohne Netz und ohne Datenbestand.
  */
 import assert from 'node:assert/strict'
 import type { Release, Title } from '../shared/types.ts'
 import type { TvSendung } from './fetch-tv-programm.ts'
-import { blockTage, folgenNummern, guideEintraege, guideWoche, staffelDerNummer, wochenMontag } from './lib/tv-guide-anime2you.ts'
-import { doppelteEntfernen, guidesLesen, type GuideUmfeld } from './lib/tv-guide-abruf.ts'
-import { releasesAusTvProgramm } from './lib/tv-termine.ts'
+import { blockTage, folgenNummern, guideEintraege, guideWoche, staffelDerNummer, wochenMontag, type GuideEintrag } from './lib/tv-guide-anime2you.ts'
+import { guidesLesen, type Guides, type GuideUmfeld } from './lib/tv-guide-abruf.ts'
+import { guideSendungen } from './lib/tv-guide-sendungen.ts'
+import { releasesAusTvProgramm, sendungenAnhaengen, type WikiListen } from './lib/tv-termine.ts'
 
 type Zeile = [zeit: string, titel: string, meta?: string, badge?: string]
 const zeile = ([zeit, titel, meta, badge]: Zeile): string =>
@@ -50,114 +51,149 @@ const seite =
     ),
     /* Donnerstag fehlt ganz (Pause); am Freitag läuft Sport statt der Serie. */
     block('Freitag', ['17:00', 'Kein Anime'], ['23:50', 'Chainsaw Man', 'Folge 2'], ['00:15', 'Eminence', 'Folge 32', 'end']),
-    block('Nacht von Freitag auf Samstag', ['20:15', 'Two Heroes', 'Film', 'film'], ['00:45', 'Oshi no Ko', 'Folge 1', 'start']),
-    block('Samstag', ['05:45', 'Dragon Ball', 'Folge 52', 'repeat'], ['07:00', 'Ponyo', 'Film']),
+    block('Nacht von Freitag auf Samstag', ['20:15', 'Two Heroes', 'ignoriert', 'film'], ['22:10', 'Kein Anime'], ['00:45', 'Oshi no Ko', 'Folge 1', 'start']),
+    /* Ein Tagesblock kann vor fünf Uhr anfangen (gleicher Tag) und nach Mitternacht enden (nächster Tag). */
+    block('Samstag', ['04:45', 'Dragon Ball', 'Folge 51'], ['05:45', 'Dragon Ball', 'Folge 52', 'repeat'], ['07:00', 'Ponyo', 'x', 'film'], ['11:00', 'Kiki', 'x', 'film'], ['15:01', 'Kein Anime'], ['23:50', 'Hero', 'Folge 3'], ['00:20', 'Hero', 'Folge 4'], ['00:50', 'Hero', 'Spezial']),
+    block('Nacht von Samstag auf Sonntag', ['05:15', 'Hero', 'Folge 5']),
   ) +
   karte('ProSieben FUN', block('Montag', ['20:55', 'Dragon Ball', 'Folge 10'], ['21:20', 'Dragon Ball', 'Folge 11'])) +
   karte('TOGGO plus', block('Montag', ['21:15', 'Dragon Ball', 'Folge 99']))
 
 const lesung = guideEintraege(seite, KW52)
-const kurz = lesung.eintraege.map((e) => `${e.sender.split(' ')[1]} ${e.titel} ${e.nr} ${e.tag} ${e.zeit}-${e.ende.zeit}`)
+const kurz = lesung.eintraege.map((e) => `${e.sender.split(' ')[1]} ${e.titel} ${e.nr} ${e.tag} ${e.zeit}-${e.ende ? `${e.ende.tag.slice(8)}. ${e.ende.zeit}` : 'offen'}`)
 assert.deepEqual(kurz, [
-  'MAXX Dragon Ball 53 2026-12-21 17:10-17:35',
-  'MAXX Dragon Ball 55 2026-12-22 17:10-17:35',
-  'MAXX Dragon Ball 57 2026-12-23 17:10-17:35',
-  'MAXX Detektiv Conan 177 2026-12-21 17:35-18:00',
-  'MAXX Detektiv Conan 178 2026-12-22 17:35-18:00',
-  'MAXX Detektiv Conan 179 2026-12-23 17:35-18:00',
-  'MAXX Chainsaw Man 2 2026-12-25 23:50-00:15',
-  'MAXX Eminence 32 2026-12-26 00:15-00:40',
-  'MAXX Oshi no Ko 1 2026-12-26 00:45-01:10',
-  'FUN Dragon Ball 10 2026-12-21 20:55-21:20',
-  'FUN Dragon Ball 11 2026-12-21 21:20-21:45',
+  'MAXX Dragon Ball 53 2026-12-21 17:10-21. 17:35',
+  'MAXX Dragon Ball 55 2026-12-22 17:10-22. 17:35',
+  'MAXX Dragon Ball 57 2026-12-23 17:10-23. 17:35',
+  'MAXX Detektiv Conan 177 2026-12-21 17:35-21. 18:00',
+  'MAXX Detektiv Conan 178 2026-12-22 17:35-22. 18:00',
+  'MAXX Detektiv Conan 179 2026-12-23 17:35-23. 18:00',
+  'MAXX Chainsaw Man 2 2026-12-25 23:50-26. 00:15',
+  'MAXX Eminence 32 2026-12-26 00:15-offen',
+  'MAXX Two Heroes undefined 2026-12-25 20:15-25. 22:10',
+  'MAXX Oshi no Ko 1 2026-12-26 00:45-offen',
+  'MAXX Dragon Ball 51 2026-12-26 04:45-26. 05:45',
+  'MAXX Ponyo undefined 2026-12-26 07:00-26. 11:00',
+  'MAXX Kiki undefined 2026-12-26 11:00-offen',
+  'MAXX Hero 3 2026-12-26 23:50-27. 00:20',
+  'MAXX Hero 4 2026-12-27 00:20-27. 00:50',
+  'MAXX Hero 5 2026-12-27 05:15-offen',
+  'FUN Dragon Ball 10 2026-12-21 20:55-21. 21:20',
+  'FUN Dragon Ball 11 2026-12-21 21:20-offen',
 ])
-assert.equal(lesung.unklar.length, 1, 'zwei Folgen auf drei Tage: kein Tag geraten')
-assert.match(lesung.unklar[0]!, /Folge 1-2/)
+assert.deepEqual(lesung.sender, ['ProSieben MAXX', 'ProSieben FUN'])
+assert.deepEqual(lesung.unklar, ['ProSieben MAXX Montag bis Mittwoch 18:00 Detektiv Conan: Folge 1-2', 'ProSieben MAXX Samstag 00:50 Hero: Spezial'], 'kein Tag geraten, nichts still verworfen')
 
 const titel = (id: number, episodes: number | undefined, franchiseId: number, jpYear: number, name: string): Title =>
   ({ id, episodes, franchiseId, jpYear, format: 'TV', titleDe: name, titleRomaji: name, genres: [], streams: [] }) as unknown as Title
 const titles = new Map(
-  [titel(1, undefined, 1, 1996, 'Detektiv Conan'), titel(2, 153, 2, 1986, 'Dragon Ball'), titel(10, 13, 10, 2016, 'Hero'), titel(11, 25, 10, 2017, 'Hero 2'), titel(12, 25, 10, 2018, 'Hero 3')].map((t) => [t.id, t]),
+  [titel(235, undefined, 1, 1996, 'Detektiv Conan'), titel(2, 153, 2, 1986, 'Dragon Ball'), titel(10, 13, 10, 2016, 'Hero'), titel(11, 25, 10, 2017, 'Hero 2'), titel(12, 25, 10, 2018, 'Hero 3'), titel(118399, 24, 30, 2020, 'Yashahime'), titel(131264, 24, 30, 2021, 'Yashahime 2')]
+    .concat({ ...titel(20, 1, 20, 2019, 'Fuchs'), format: 'MOVIE' })
+    .map((t) => [t.id, t]),
 )
-assert.deepEqual(staffelDerNummer(1, 211, titles), { titleId: 1, nr: 211 })
+assert.deepEqual(staffelDerNummer(235, 211, titles), { titleId: 235, nr: 211 })
 assert.deepEqual(staffelDerNummer(10, 13, titles), { titleId: 10, nr: 13 })
 assert.deepEqual(staffelDerNummer(10, 14, titles), { titleId: 11, nr: 1 })
 assert.deepEqual(staffelDerNummer(10, 63, titles), { titleId: 12, nr: 25 })
 assert.equal(staffelDerNummer(10, 64, titles), undefined)
 
-/* Abruf: nur Neues lesen, Geändertes ersetzen, Ausfall behält den Stand. */
-const guide = (inhalt: string, modified: string) => ({ kopf: { id: 7, modified, title: { rendered: 'TV-Guide: Anime im deutschen Fernsehen in KW 52/2026' } }, inhalt })
-function umfeld(g: ReturnType<typeof guide>, aufrufe: string[], status = 200): GuideUmfeld {
+/* Abruf: nur Neues lesen, Geändertes ersetzen, jeder Ausfall behält die alte Lesung und wird gemeldet. */
+const guide = (inhalt: string, modified: string, titel = 'TV-Guide: Anime im deutschen Fernsehen in KW 52/2026') => ({ kopf: { id: 7, modified, title: { rendered: titel } }, inhalt })
+function umfeld(g: ReturnType<typeof guide>, aufrufe: string[] = [], { status = 200, heute = '2026-12-22' } = {}): GuideUmfeld {
   const abruf = (async (url: string) => {
     aufrufe.push(url)
     const einzeln = url.includes('/posts/7?')
-    return { ok: !einzeln || status === 200, status: einzeln ? status : 200, json: async () => (einzeln ? { link: 'https://www.anime2you.de/news/7/', content: { rendered: g.inhalt } } : [g.kopf]) }
+    return { ok: !einzeln || status === 200, status: einzeln ? status : 200, json: async () => (einzeln ? { link: G, content: { rendered: g.inhalt } } : [g.kopf]) }
   }) as unknown as typeof fetch
-  const namen: Record<string, number> = { 'Dragon Ball': 2, 'Detektiv Conan': 1 }
-  return { abruf, titles, zuordnen: (t) => namen[t], versatz: () => '+01:00', heute: '2026-12-22', pause: async () => {} }
+  return { abruf, heute, pause: async () => {} }
 }
+const G = 'https://www.anime2you.de/news/7/'
 const maxx = (...z: Zeile[]) => karte('ProSieben MAXX', block('Mittwoch', ...z))
-const bestand: Record<string, TvSendung> = {}
+const db = { sender: 'ProSieben MAXX', titel: 'Dragon Ball', tag: '2026-12-23', zeit: '17:15', ende: { tag: '2026-12-23', zeit: '18:00' }, nr: 125 }
 const aufrufe: string[] = []
-const erst = await guidesLesen(bestand, {}, umfeld(guide(maxx(['17:15', 'Dragon Ball', 'Folge 125'], ['18:00', 'Detektiv Conan', 'Folge 211'], ['18:30', 'Unbekannt', 'Folge 1']), 'a'), aufrufe))
-assert.equal(erst.neu, 2)
+const erst = await guidesLesen({}, umfeld(guide(maxx(['17:15', 'Dragon Ball', 'Folge 125'], ['18:00', 'Kein Anime']), 'a'), aufrufe))
+assert.deepEqual(erst.guides, { 7: { geaendert: 'a', gelesenAm: '2026-12-22', montag: '2026-12-21', link: G, sender: ['ProSieben MAXX'], eintraege: [db] } })
+assert.equal(erst.eintraege, 1)
 assert.equal(erst.fehler, undefined)
 assert.deepEqual(erst.gelesen, ['ProSieben MAXX'])
-assert.deepEqual(erst.stand, { 7: 'a' })
-assert.deepEqual(Object.values(bestand)[0], {
-  titleId: 2,
-  titel: 'Dragon Ball',
-  sender: 'ProSieben MAXX',
-  start: '2026-12-23T17:15:00+01:00',
-  ende: '2026-12-23T18:00:00+01:00',
-  gesehenAm: '2026-12-22',
-  staffelFolge: 125,
-  quelle: 'https://www.anime2you.de/news/7/',
-})
+assert.equal(aufrufe.length, 2)
+for (const [heute, gelesen] of [['2026-12-20', []], ['2026-12-21', ['ProSieben MAXX']], ['2026-12-27', ['ProSieben MAXX']], ['2026-12-28', []]] as const)
+  assert.deepEqual((await guidesLesen(erst.guides, umfeld(guide('', 'a'), [], { heute }))).gelesen, gelesen, `gelesen am ${heute}`)
 aufrufe.length = 0
-assert.equal((await guidesLesen(bestand, erst.stand, umfeld(guide('', 'a'), aufrufe))).neu, 0)
+assert.deepEqual((await guidesLesen(erst.guides, umfeld(guide('', 'a'), aufrufe))).guides, erst.guides)
 assert.equal(aufrufe.length, 1, 'unveränderter Guide wird nicht erneut geholt')
-const gesperrt = await guidesLesen(bestand, erst.stand, umfeld(guide('', 'b'), [], 403))
-assert.match(gesperrt.fehler!, /HTTP 403/)
-assert.deepEqual(gesperrt.stand, {})
-assert.equal(Object.keys(bestand).length, 2)
-const leer = await guidesLesen(bestand, erst.stand, umfeld(guide('<p>umgebaut</p>', 'b'), []))
-assert.match(leer.fehler!, /ohne Folgen/)
-assert.equal(Object.keys(bestand).length, 2)
-const geaendert = await guidesLesen(bestand, erst.stand, umfeld(guide(maxx(['17:15', 'Dragon Ball', 'Folge 125']), 'c'), []))
-assert.equal(geaendert.neu, 0)
-assert.deepEqual(Object.values(bestand).map((s) => s.staffelFolge), [125], 'ausgefallene Sendung verschwindet mit der neuen Lesung')
+const gesperrt = await guidesLesen(erst.guides, umfeld(guide('', 'b'), [], { status: 403 }))
+assert.match(gesperrt.fehler!, /Guide 7: HTTP 403/)
+assert.deepEqual(gesperrt.guides, erst.guides, 'alter Stand bleibt, der nächste Lauf liest wieder')
+const leer = await guidesLesen(erst.guides, umfeld(guide('<p>umgebaut</p>', 'b')))
+assert.match(leer.fehler!, /keine Sendung gelesen/)
+assert.deepEqual(leer.guides, erst.guides)
+const andererTitel = await guidesLesen(erst.guides, umfeld(guide('', 'b', 'Fernsehprogramm der Woche')))
+assert.match(andererTitel.fehler!, /kein TV-Guide unter 1 Artikeln/, 'eine leere Trefferliste ist ein Ausfall, kein „nichts Neues“')
+const geaendert = await guidesLesen(erst.guides, umfeld(guide(maxx(['17:20', 'Dragon Ball', 'Folge 125']), 'c')))
+assert.deepEqual(geaendert.guides['7']!.eintraege.map((e) => e.zeit), ['17:20'], 'die neue Lesung ersetzt die alte ganz')
+const [grenze, davor] = [await guidesLesen(erst.guides, umfeld(guide('', 'a'), [], { heute: '2027-04-20' })), await guidesLesen(erst.guides, umfeld(guide('', 'x'), [], { heute: '2027-04-21', status: 500 }))]
+assert.deepEqual([Object.keys(grenze.guides), Object.keys(davor.guides)], [['7'], []], 'nach 120 Tagen fällt der Guide heraus')
 
-const sendung = (titleId: number, name: string, sender: string, tag: string, zeit: string, mehr: Partial<TvSendung>): TvSendung => ({
-  titleId,
-  titel: name,
-  sender,
-  start: `${tag}T${zeit}:00+01:00`,
-  ende: `${tag}T23:59:00+01:00`,
-  gesehenAm: tag,
-  ...mehr,
-})
-const G = 'https://www.anime2you.de/news/7/'
-const ausGuide = (titleId: number, name: string, tag: string, nr: number, zeit = '17:15', sender = 'ProSieben MAXX') =>
-  sendung(titleId, name, sender, tag, zeit, { staffelFolge: nr, quelle: G })
-const doppelt: Record<string, TvSendung> = {
-  'tvde_prosieben-maxx+1': sendung(2, 'Dragon Ball', 'ProSieben MAXX', '2026-12-23', '17:10', {}),
-  'a2y_x+nah': ausGuide(2, 'Dragon Ball', '2026-12-23', 125),
-  'a2y_x+fern': ausGuide(2, 'Dragon Ball', '2026-12-23', 126, '17:40'),
-  'a2y_x+fun': ausGuide(2, 'Dragon Ball', '2026-12-23', 10, '17:15', 'ProSieben FUN'),
-}
-assert.equal(doppelteEntfernen(doppelt), 1)
-assert.deepEqual(Object.keys(doppelt), ['tvde_prosieben-maxx+1', 'a2y_x+fern', 'a2y_x+fun'])
+/* Zuordnung und Zählung gegen die Programmseite. */
+const sendung = (titleId: number, name: string, sender: string, tag: string, zeit: string, mehr: Partial<TvSendung>): TvSendung => ({ titleId, titel: name, sender, start: `${tag}T${zeit}:00+01:00`, ende: `${tag}T23:59:00+01:00`, gesehenAm: tag, ...mehr })
+const e = (titel: string, tag: string, zeit: string, nr?: number, sender = 'ProSieben MAXX'): GuideEintrag => ({ sender, titel, tag, zeit, ...(nr === undefined ? {} : { nr }) })
+const ein = (...eintraege: GuideEintrag[]): Guides => ({ 7: { geaendert: 'a', gelesenAm: '2026-12-22', montag: '2026-12-21', link: G, sender: ['ProSieben MAXX'], eintraege } })
+const liste = (id: number, ...dt: string[]): WikiListen => ({ [id]: { seite: String(id), folgen: dt.map((d, i) => ({ nr: i + 1, dt: d })) } })
+const namen: Record<string, number> = { 'Dragon Ball': 2, 'Detektiv Conan': 235, Hero: 10, Fuchs: 20 }
+const ordne = (guides: Guides, programm: TvSendung[] = [], wiki: WikiListen = {}) => guideSendungen(guides, programm, { titles, wiki, zuordnen: (t) => namen[t] })
+const knapp = (r: { sendungen: TvSendung[] }) => r.sendungen.map((s) => `${s.titleId}/${s.staffelFolge ?? '-'} ${s.start.slice(0, 16)}`)
+
+const einzeln = ordne(ein({ ...e('Dragon Ball', '2026-12-23', '17:15', 125), ende: { tag: '2026-12-24', zeit: '00:05' } }, e('Hero', '2026-07-01', '18:00', 14), e('Fuchs', '2026-12-25', '20:15')))
+assert.deepEqual(einzeln.sendungen[0], { titleId: 2, titel: 'Dragon Ball', sender: 'ProSieben MAXX', start: '2026-12-23T17:15:00+01:00', ende: '2026-12-24T00:05:00+01:00', gesehenAm: '2026-12-22', bleibt: true, staffelFolge: 125, quelle: G })
+assert.deepEqual(knapp(einzeln), ['2/125 2026-12-23T17:15', '11/1 2026-07-01T18:00', '20/- 2026-12-25T20:15'])
+assert.equal(einzeln.sendungen[1]!.start.slice(-6), '+02:00', 'Sommerzeit')
+assert.ok(!('ende' in einzeln.sendungen[1]!), 'kein erfundenes Ende')
+assert.deepEqual(einzeln.meldungen, [])
+
+const fremd = ordne(ein(e('Unbekannt', '2026-12-23', '17:15', 1), e('Fuchs', '2026-12-23', '18:00', 1), e('Dragon Ball', '2026-12-23', '19:00'), e('Hero', '2026-12-23', '20:00', 64)))
+assert.deepEqual(knapp(fremd), [])
+assert.deepEqual(fremd.meldungen, ['TV-Guide: 3 Titel ohne Eintrag im Bestand: Unbekannt, Fuchs, Dragon Ball', 'TV-Guide: 1 Folgen jenseits der letzten Staffel: Hero 64 (ProSieben MAXX 2026-12-23 20:00)'])
+assert.deepEqual(knapp(ordne(ein(e('Yashahime: Princess Half-Demon', '2026-12-23', '16:45', 25)))), ['131264/1 2026-12-23T16:45'], 'Name zweier Staffeln: durchgezählt ab der ersten')
+
+/* Die Programmseite geht auf ihrem Sendeplatz vor: gleicher Platz bis 10 Minuten, eigener Sender. */
+const dbFolgen = liste(2, 'Erster Teil', 'Zweiter Teil', 'Dritter Teil', 'Vierter Teil')
+const prog = (tag: string, zeit: string, folge?: string, sender = 'ProSieben MAXX') => sendung(2, 'Dragon Ball', sender, tag, zeit, folge ? { folge } : {})
+const platz = ordne(ein(e('Dragon Ball', '2026-12-23', '17:20', 1), e('Dragon Ball', '2026-12-23', '17:41', 2), e('Dragon Ball', '2026-12-23', '17:10', 3, 'ProSieben FUN')), [prog('2026-12-23', '17:10', 'Erster Teil'), prog('2026-12-23', '17:30')], dbFolgen)
+assert.deepEqual(knapp(platz), ['2/2 2026-12-23T17:41', '2/3 2026-12-23T17:10'])
+assert.equal(platz.doppelt, 1)
+assert.deepEqual(platz.meldungen, [])
+const besetzt = ordne(ein(e('Hero', '2026-12-23', '17:10', 1)), [prog('2026-12-23', '17:10')])
+assert.deepEqual([besetzt.sendungen, besetzt.doppelt], [[], 0])
+assert.match(besetzt.meldungen[0]!, /es gilt die Programmseite: Hero 1 \(ProSieben MAXX 2026-12-23 17:10\) gegen Dragon Ball/)
+
+/* Zählt der Guide einen Titel überwiegend anders, gelten nur Tag und Uhrzeit; eine einzelne Abweichung bleibt eine Meldung. */
+const drei = [prog('2026-12-21', '17:10', 'Erster Teil'), prog('2026-12-22', '17:10', 'Zweiter Teil'), prog('2026-12-23', '17:10', 'Dritter Teil')]
+const zaehlung = (a: number, b: number, c: number) => ordne(ein(e('Dragon Ball', '2026-12-21', '17:10', a), e('Dragon Ball', '2026-12-22', '17:10', b), e('Dragon Ball', '2026-12-23', '17:10', c), e('Dragon Ball', '2026-12-30', '17:10', 40)), drei, dbFolgen)
+assert.deepEqual(knapp(zaehlung(1, 2, 3)), ['2/40 2026-12-30T17:10'])
+assert.deepEqual(zaehlung(1, 2, 3).meldungen, [])
+assert.deepEqual(knapp(zaehlung(1, 2, 9)), ['2/40 2026-12-30T17:10'])
+assert.deepEqual(zaehlung(1, 2, 9).meldungen, ['TV-Guide zählt 2|ProSieben MAXX an einzelnen Tagen anders: 2026-12-23 Guide 9, Programm 3'])
+assert.deepEqual(knapp(zaehlung(1, 8, 9)), ['2/- 2026-12-30T17:10'])
+assert.match(zaehlung(1, 8, 9).meldungen[0]!, /anders, nur Tag und Uhrzeit gelten; in ZAEHLT_ANDERS eintragen .*2026-12-22 Guide 8, Programm 2; 2026-12-23 Guide 9, Programm 3/)
+const staffeln = ordne(ein(e('Hero', '2026-12-21', '17:10', 5), e('Hero', '2026-12-22', '17:10', 6)), [sendung(10, 'Hero', 'ProSieben MAXX', '2026-12-21', '17:10', { folge: 'Erster Teil' })], liste(10, 'Erster Teil'))
+assert.deepEqual(staffeln.sendungen, [], 'ohne verlässliche Nummer ist die Staffel offen')
+assert.match(staffeln.meldungen.at(-1)!, /1 Sendungen ohne sichere Staffel: Hero 6/)
+/* Bekannte Abweichung: gilt auch, wenn die Programmseite den Zeitraum nicht mehr führt, aber nur beim genannten Sender. */
+const bekannt = ordne(ein(e('Detektiv Conan', '2026-12-23', '18:00', 211), e('Detektiv Conan', '2026-12-23', '18:00', 211, 'ProSieben FUN')))
+assert.deepEqual(knapp(bekannt), ['235/- 2026-12-23T18:00', '235/211 2026-12-23T18:00'])
+
+/* Dieselbe Folge an zwei nahen Tagen wird gemeldet, eine spätere Ausstrahlung nicht. */
+const tagStreit = (tag: string) => ordne(ein(e('Dragon Ball', tag, '17:10', 1)), [prog('2026-12-21', '17:10', 'Erster Teil')], dbFolgen).meldungen
+assert.deepEqual(tagStreit('2026-12-28'), ['TV-Guide: 1 Folgen an einem anderen Tag als auf der Programmseite: Dragon Ball 1 (ProSieben MAXX 2026-12-28 17:10), Programmseite am 2026-12-21'])
+assert.deepEqual(tagStreit('2026-12-29'), [])
 
 /* Termine: nur Guide, zwei Sender. */
-const nur = releasesAusTvProgramm(
-  [ausGuide(2, 'Dragon Ball', '2026-12-22', 123), ausGuide(2, 'Dragon Ball', '2026-12-23', 125), ausGuide(2, 'Dragon Ball', '2026-12-21', 10, '20:55', 'ProSieben FUN')],
-  titles,
-  [],
-)
-assert.deepEqual(nur.map((r) => [r.sender, r.schedule.observed, r.sources]), [
-  ['ProSieben MAXX', { 123: '2026-12-22', 125: '2026-12-23' }, [G]],
-  ['ProSieben FUN', { 10: '2026-12-21' }, [G]],
+const ausGuide = (titleId: number, name: string, tag: string, nr?: number, zeit = '17:15', sender = 'ProSieben MAXX') => sendung(titleId, name, sender, tag, zeit, { ...(nr === undefined ? {} : { staffelFolge: nr }), quelle: G })
+const nur = releasesAusTvProgramm([ausGuide(2, 'Dragon Ball', '2026-12-22', 123), ausGuide(2, 'Dragon Ball', '2026-12-23', 125), ausGuide(2, 'Dragon Ball', '2026-12-21', 10, '20:55', 'ProSieben FUN')], titles, [])
+assert.deepEqual(nur.map((r) => [r.sender, r.schedule.observed, r.sources, r.folgenBelegt]), [
+  ['ProSieben MAXX', { 123: '2026-12-22', 125: '2026-12-23' }, [G], true],
+  ['ProSieben FUN', { 10: '2026-12-21' }, [G], true],
 ])
 assert.equal(nur[0]!.schedule.time, '17:15')
 assert.match(nur[0]!.herkunft!, /TV-Guide von Anime2You/)
@@ -167,29 +203,49 @@ assert.equal(nur[0]!.tvLetzteSichtung, '2026-12-23')
 const hand = { slug: 'hand', titleId: 2, platform: 'tv', sender: 'ProSieben MAXX', schedule: { firstEpisodeDate: '2026-12-01' } } as unknown as Release
 assert.deepEqual(releasesAusTvProgramm([ausGuide(2, 'Dragon Ball', '2026-12-23', 125)], titles, [hand]), [])
 
-/* Gezählte Programmsendungen und Guide: der Guide gilt, nur frühere gezählte Folgen bleiben. */
-const programm = (tag: string, folge: string) => sendung(1, 'Detektiv Conan', 'ProSieben MAXX', tag, '18:00', { folge })
-const [gezaehlt] = releasesAusTvProgramm(
-  [programm('2026-11-02', 'A'), programm('2026-11-03', 'B'), programm('2026-11-04', 'C'), ausGuide(1, 'Detektiv Conan', '2026-11-23', 3, '18:05'), ausGuide(1, 'Detektiv Conan', '2026-11-24', 4, '18:05')],
-  titles,
-  [],
-)
-assert.deepEqual(gezaehlt!.schedule.observed, { 1: '2026-11-02', 2: '2026-11-03', 3: '2026-11-23', 4: '2026-11-24' })
-assert.deepEqual(gezaehlt!.schedule.zeiten, { 1: '18:00', 2: '18:00', 3: '18:05', 4: '18:05' })
-assert.equal(gezaehlt!.folgenBelegt, true)
-assert.equal(gezaehlt!.schedule.episodeCount, 4)
+/* Die Programmseite kennt keine Nummern: Alle ihre Tage bleiben, der Guide füllt den fehlenden, gezählt wird nach Tag. */
+const conanAm = (tag: string, folge: string) => sendung(235, 'Detektiv Conan', 'ProSieben MAXX', tag, '18:00', { folge })
+const gezaehlt = releasesAusTvProgramm([conanAm('2026-11-02', 'A'), conanAm('2026-11-04', 'C'), ausGuide(235, 'Detektiv Conan', '2026-11-03', 177, '18:05'), ausGuide(235, 'Detektiv Conan', '2026-11-04', 178, '19:05')], titles, [])
+assert.equal(gezaehlt.length, 1)
+assert.deepEqual(gezaehlt[0]!.schedule.observed, { 1: '2026-11-02', 2: '2026-11-03', 3: '2026-11-04' })
+assert.deepEqual(gezaehlt[0]!.schedule.zeiten, { 1: '18:00', 2: '18:05', 3: '18:00' })
+assert.equal(gezaehlt[0]!.schedule.time, undefined)
+assert.equal(gezaehlt[0]!.schedule.episodeCount, 3)
+assert.equal(gezaehlt[0]!.folgenBelegt, undefined, 'gezählte Tage werden nicht zu belegten Folgen')
 
-/* Nummern aus der Folgenliste gelten; der Guide ergänzt die späteren Tage. */
-const wiki = { '1': { seite: 'Conan', folgen: [{ nr: 1, dt: 'Der erste Fall' }, { nr: 2, dt: 'Die Entführung' }] } }
-const [belegt, ...rest] = releasesAusTvProgramm(
-  [programm('2026-11-02', 'Der erste Fall'), programm('2026-11-03', 'Die Entführung'), ausGuide(1, 'Detektiv Conan', '2026-11-23', 2), ausGuide(1, 'Detektiv Conan', '2026-11-24', 3)],
-  titles,
-  [],
-  wiki,
-)
+/* Nummern aus der Folgenliste gelten samt Tag; der Guide ergänzt nur die fehlende Folge. */
+const wiki = liste(235, 'Der erste Fall', 'Die Entführung')
+const mitListe = [conanAm('2026-11-02', 'Der erste Fall'), conanAm('2026-11-03', 'Die Entführung')]
+const [belegt, ...rest] = releasesAusTvProgramm([...mitListe, ausGuide(235, 'Detektiv Conan', '2026-11-23', 2), ausGuide(235, 'Detektiv Conan', '2026-11-24', 4)], titles, [], wiki)
 assert.equal(rest.length, 0)
-assert.deepEqual(belegt!.schedule.observed, { 1: '2026-11-02', 2: '2026-11-03', 3: '2026-11-24' })
+assert.deepEqual(belegt!.schedule.observed, { 1: '2026-11-02', 2: '2026-11-03', 4: '2026-11-24' })
+assert.deepEqual(belegt!.schedule.zeiten, { 1: '18:00', 2: '18:00', 4: '17:15' })
+assert.equal(belegt!.schedule.episodeCount, 4)
 assert.equal(belegt!.tvLetzteSichtung, '2026-11-24')
+assert.match(belegt!.herkunft!, /Weitere Sendetage aus dem TV-Guide/)
 assert.ok(belegt!.sources!.includes(G) && belegt!.sources!.length > 1)
+const ohneNeues = releasesAusTvProgramm([...mitListe, ausGuide(235, 'Detektiv Conan', '2026-11-23', 2)], titles, [], wiki)
+assert.deepEqual(ohneNeues, releasesAusTvProgramm(mitListe, titles, [], wiki), 'nichts Neues: Termin samt Quellen unverändert')
+
+/* Ohne brauchbare Nummer stehen die Sendetage neben den belegten Folgen in einem eigenen Termin. */
+const zwei = releasesAusTvProgramm([...mitListe, ausGuide(235, 'Detektiv Conan', '2026-11-24')], titles, [], wiki)
+assert.deepEqual(zwei.map((r) => [r.slug, r.schedule.observed, r.folgenBelegt, r.sources!.includes(G)]), [
+  ['auto-235-tv-prosieben-maxx', { 1: '2026-11-02', 2: '2026-11-03' }, true, false],
+  ['auto-235-tv-prosieben-maxx-guide', { 1: '2026-11-24' }, undefined, true],
+])
+assert.match(zwei[1]!.herkunft!, /Folgennummer in unserer Zählung ist nicht belegt/)
+
+/* Ein Film bleibt ein Werk: Der Guide legt ihn an, macht aus der zweiten Sendung aber keine Folge 2. */
+const film = (tag: string, mehr: Partial<TvSendung>) => sendung(20, 'Fuchs', 'ProSieben MAXX', tag, '20:15', mehr)
+assert.deepEqual(releasesAusTvProgramm([film('2027-01-08', { quelle: G })], titles, []).map((r) => [r.slug, r.schedule.observed]), [['auto-20-tv-prosieben-maxx', { 1: '2027-01-08' }]])
+assert.deepEqual(releasesAusTvProgramm([film('2027-01-08', {}), film('2027-01-15', { quelle: G })], titles, []).map((r) => r.schedule.observed), [{ 1: '2027-01-08' }])
+
+/* Black Fox (08.01.2027): Das Ende kommt aus dem Guide an den vorhandenen Termin; ohne Ende bleibt es offen. */
+const kino = (): Release => ({ slug: 'film', titleId: 20, platform: 'tv', sender: 'ProSieben MAXX', releaseType: 'movie', schedule: { firstEpisodeDate: '2027-01-08', time: '20:15' } }) as unknown as Release
+const [mitEnde, ohneEnde] = [kino(), kino()]
+sendungenAnhaengen([mitEnde], [film('2027-01-08', { ende: '2027-01-08T22:10:00+01:00', quelle: G })], '2027-01-07')
+sendungenAnhaengen([ohneEnde], [{ ...film('2027-01-08', { quelle: G }), ende: undefined }], '2027-01-07')
+assert.deepEqual(mitEnde!.sendungen, [{ start: '2027-01-08T20:15', ende: '2027-01-08T22:10' }])
+assert.equal(ohneEnde!.sendungen, undefined)
 
 console.log('check-tv-guide: ok')

@@ -1,38 +1,41 @@
 /**
  * **Die TV-Guides von Anime2You als Programmquelle** (N170, 27.12.2026). tv.de sperrt die Läufer seit dem 06.11.2026, und ProSieben MAXX und
- * ProSieben FUN hat keine andere Quelle: Dragon Ball und Detektiv Conan standen ohne Termine da. Der wöchentliche Guide nennt je Sender, Tag und
- * Uhrzeit Titel und Folgennummer.
+ * ProSieben FUN haben keine andere Quelle. Der wöchentliche Guide nennt je Sender, Tag und Uhrzeit Titel und Folgennummer.
  *
- * Regeln: Nur Serienfolgen („Folge 5“, „Folge 39-41“, „Folge 53, 55, 57“) der Sender ohne eigene Quelle; Filme, Wiederholungen und OmU zählen nicht.
- * Über mehrere Tage („Montag bis Mittwoch“) nur, wenn es so viele Folgen wie Tage sind. Gezählt wird durchlaufend; über die Staffelgrenze hinaus
- * zählt die spätere Staffel der Reihe. Was der Guide nicht nennt (Sport, Pause), ist keine Sichtung; nichts wird fortgeschrieben.
+ * Hier wird nur gelesen, roh wie im Guide: Serienfolgen („Folge 5“, „Folge 39-41“, „Folge 53, 55, 57“) und Filme der Sender ohne eigene Quelle,
+ * keine Wiederholungen und kein Originalton. Über mehrere Tage („Montag bis Mittwoch“) nur, wenn es so viele Folgen wie Tage sind. Was der Guide
+ * nicht nennt (Sport, Pause), ist keine Sichtung; nichts wird fortgeschrieben. Zuordnung und Zählung: `tv-guide-sendungen.ts`.
  */
 import type { Title } from '../../shared/types.ts'
 import { addDays, startOfWeek } from '../../shared/time.ts'
 import { staffelReihe } from './staffel-reihe.ts'
 
-/** Nur diese Sender: die übrigen des Guides liefern RTL+ (RTL-Gruppe) oder haben keine laufende Serie bei uns. */
+/** Die Sender ohne andere Quelle. Der Disney Channel fehlt: Seine einzige Serie zählt der Guide anders als tv.de, und ihre Staffel ist damit offen. */
 export const GUIDE_SENDER = ['ProSieben MAXX', 'ProSieben FUN']
 
 const WOCHENTAGE = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag']
-/** Vor dieser Uhrzeit gehört eine Sendung zur Nacht nach dem genannten Tag. */
-const SENDETAG_BEGINN = '05:00'
-/** Ende der letzten Sendung eines Blocks, wenn keine folgt. */
-const PLATZ_MINUTEN = 25
+/** „Nacht von Freitag auf Samstag“ beginnt um 20:15 Uhr; was vor dem Mittag steht, läuft schon am zweiten Tag. */
+const NACHT_ENDE = '12:00'
+/** Länger läuft keine Sendung: Beginnt die nächste Zeile später, fehlt dazwischen etwas, und das Ende ist unbekannt (längster Film bisher: 130 Minuten). */
+const HOECHSTENS_MINUTEN = 240
 
 export interface GuideEintrag {
   sender: string
   titel: string
-  /** Sendetag (ISO) nach Mitternachtsregel. */
+  /** Kalendertag (ISO), nach Mitternacht der folgende. */
   tag: string
   zeit: string
-  ende: { tag: string; zeit: string }
-  nr: number
+  /** Beginn der nächsten Zeile; fehlt bei der letzten Sendung eines Blocks, dann ist das Ende unbekannt. */
+  ende?: Zeitpunkt
+  /** Folgennummer, wie der Guide sie zählt; fehlt bei einem Film. */
+  nr?: number
 }
 
 export interface GuideLesung {
   eintraege: GuideEintrag[]
-  /** Zeilen, deren Tage und Folgen nicht zusammenpassen. */
+  /** Die gelesenen Sender, auch ohne Eintrag: ihr Programm der Woche ist bekannt. */
+  sender: string[]
+  /** Zeilen, die weder Folge noch Film nennen oder deren Tage und Folgen nicht zusammenpassen. */
   unklar: string[]
 }
 
@@ -84,6 +87,7 @@ interface Zeile {
   zeit: string
   titel: string
   meta: string
+  film: boolean
   wiederholung: boolean
 }
 
@@ -96,44 +100,49 @@ function blockZeilen(block: string): Zeile[] {
       const titel = /schedule-title">([\s\S]*?)<\/div>/.exec(li)?.[1]
       if (!zeit || !titel) return []
       const meta = /schedule-meta">([\s\S]*?)(?:<div class="schedule-badges"|<\/div>)/.exec(li)?.[1] ?? ''
-      return [{ zeit, titel: klartext(titel), meta: klartext(meta), wiederholung: li.includes('badge--repeat') }]
+      return [{ zeit, titel: klartext(titel), meta: klartext(meta), film: li.includes('badge--film'), wiederholung: li.includes('badge--repeat') }]
     })
 }
 
-const nachMitternacht = (tag: string, zeit: string): string => (zeit < SENDETAG_BEGINN ? addDays(tag, 1) : tag)
-
-function spaeter(tag: string, zeit: string, minuten: number): { tag: string; zeit: string } {
-  const d = new Date(Date.parse(`${tag}T${zeit}:00Z`) + minuten * 60_000).toISOString()
-  return { tag: d.slice(0, 10), zeit: d.slice(11, 16) }
+/** Tagesversatz jeder Zeile: In der Nacht zählt die Uhrzeit, sonst beginnt der nächste Tag, sobald die Uhrzeit zurückspringt (ein Tagesblock kann um 04:15 Uhr anfangen). */
+function tagesVersatz(kopf: string, zeilen: Zeile[]): number[] {
+  if (kopf.startsWith('Nacht ')) return zeilen.map((z) => (z.zeit < NACHT_ENDE ? 1 : 0))
+  let versatz = 0
+  return zeilen.map((z, i) => (versatz = i && z.zeit < zeilen[i - 1]!.zeit ? 1 : versatz))
 }
+
+type Zeitpunkt = { tag: string; zeit: string }
+const minuten = (von: Zeitpunkt, bis: Zeitpunkt): number => (Date.parse(`${bis.tag}T${bis.zeit}Z`) - Date.parse(`${von.tag}T${von.zeit}Z`)) / 60_000
 
 /** Die Sendungen eines Tagesblocks; das Ende ist der Beginn der nächsten Zeile (auch „Kein Anime“). */
 function ausBlock(sender: string, kopf: string, zeilen: Zeile[], montag: string, aus: GuideLesung): void {
   const tage = blockTage(kopf).map((i) => addDays(montag, i))
+  const versatz = tagesVersatz(kopf, zeilen)
   zeilen.forEach((z, i) => {
-    const nummern = folgenNummern(z.meta)
-    if (!nummern.length || z.wiederholung || /\(OmU\)/i.test(z.titel)) return
-    if (!tage.length || (tage.length > 1 && nummern.length !== tage.length)) {
-      aus.unklar.push(`${sender} ${kopf} ${z.zeit} ${z.titel}: ${z.meta}`)
+    if (z.wiederholung || z.titel === 'Kein Anime' || /\(OmU\)/i.test(z.titel)) return
+    const nummern = z.film ? [undefined] : folgenNummern(z.meta)
+    if (!nummern.length || !tage.length || (tage.length > 1 && nummern.length !== tage.length)) {
+      aus.unklar.push(`${sender} ${kopf} ${z.zeit} ${z.titel}: ${z.meta || 'ohne Angabe'}`)
       return
     }
     nummern.forEach((nr, k) => {
       const basis = tage[tage.length > 1 ? k : 0]!
-      const tag = nachMitternacht(basis, z.zeit)
-      const naechste = zeilen[i + 1]?.zeit
-      const ende = naechste ? { tag: nachMitternacht(basis, naechste), zeit: naechste } : spaeter(tag, z.zeit, PLATZ_MINUTEN)
-      aus.eintraege.push({ sender, titel: z.titel, tag, zeit: z.zeit, ende, nr })
+      const beginn = { tag: addDays(basis, versatz[i]!), zeit: z.zeit }
+      const naechste = zeilen[i + 1]
+      const ende = naechste && { tag: addDays(basis, versatz[i + 1]!), zeit: naechste.zeit }
+      aus.eintraege.push({ sender, titel: z.titel, ...beginn, ...(ende && minuten(beginn, ende) <= HOECHSTENS_MINUTEN ? { ende } : {}), ...(nr === undefined ? {} : { nr }) })
     })
   })
 }
 
 /** Liest die Programmkarten eines Guides. Reine Funktion. */
 export function guideEintraege(html: string, woche: { jahr: number; kw: number }): GuideLesung {
-  const aus: GuideLesung = { eintraege: [], unklar: [] }
+  const aus: GuideLesung = { eintraege: [], sender: [], unklar: [] }
   const montag = wochenMontag(woche.jahr, woche.kw)
   for (const karte of html.split(/(?=<h2 class="sender-card__title">)/)) {
     const sender = klartext(/^<h2[^>]*>([\s\S]*?)<\/h2>/.exec(karte)?.[1] ?? '')
     if (!GUIDE_SENDER.includes(sender)) continue
+    aus.sender.push(sender)
     for (const block of karte.split(/(?=<h3 class="day-title">)/).slice(1)) {
       ausBlock(sender, klartext(/^<h3[^>]*>([\s\S]*?)<\/h3>/.exec(block)?.[1] ?? ''), blockZeilen(block), montag, aus)
     }

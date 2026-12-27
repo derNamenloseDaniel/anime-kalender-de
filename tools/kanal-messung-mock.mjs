@@ -12,7 +12,7 @@ const attrappe = {
   franchises: {},
   cartoons: [],
 }
-const bestandDatei = /(?:^|[\\/])public[\\/]data[\\/](titles|franchises|cartoons)\.json$/
+const bestandDatei = /(?:^|[\\/])public[\\/]data[\\/](titles|franchises|cartoons|animationsfilme)\.json$/
 const belegDatei = /(?:^|[\\/])data[\\/]dub-confirmed\.yaml$/
 
 /* Die Merkliste der Kanal-Seiten (`data/kanal-seiten.json`) liegt wie die Belegdatei in einer Wegwerfdatei (KANAL_MOCK_MERKLISTE). */
@@ -23,7 +23,7 @@ const echteLesung = fs.readFileSync
 fs.readFileSync = (p, ...rest) => {
   if (typeof p !== 'string') return echteLesung(p, ...rest)
   const bestand = bestandDatei.exec(p)
-  if (bestand) return JSON.stringify(attrappe[bestand[1]])
+  if (bestand) return JSON.stringify(attrappe[bestand[1]] ?? [])
   return echteLesung(ziel(p) ?? p, ...rest)
 }
 const echteSchreibung = fs.writeFileSync

@@ -12,12 +12,12 @@ const attrappe = {
   franchises: {},
   cartoons: [],
 }
-const bestandDatei = /(?:^|[\\/])public[\\/]data[\\/](titles|franchises|cartoons)\.json$/
+const bestandDatei = /(?:^|[\\/])public[\\/]data[\\/](titles|franchises|cartoons|animationsfilme)\.json$/
 
 const echteLesung = fs.readFileSync
 fs.readFileSync = (p, ...rest) => {
   const treffer = typeof p === 'string' ? bestandDatei.exec(p) : null
-  return treffer ? JSON.stringify(attrappe[treffer[1]]) : echteLesung(p, ...rest)
+  return treffer ? JSON.stringify(attrappe[treffer[1]] ?? []) : echteLesung(p, ...rest)
 }
 syncBuiltinESMExports()
 

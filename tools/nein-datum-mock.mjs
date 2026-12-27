@@ -13,14 +13,14 @@ const primeNein = ['- anilistId: 900010', '  title: "Testserie"', '  platform: p
 const alt = { nein: [...nein, ''], ja: [...nein, '', ...ja, ''], kanal: [...primeNein, ''], leer: [''] }[process.env.NEIN_DATUM_ALT ?? 'leer'].join('\n')
 
 const attrappe = { titles: [{ id: 900010, titleDe: 'Testserie', episodes: 12, streams: [{ platform: 'disneyplus', url: ADRESSE }, ...(process.env.NEIN_DATUM_ALT === 'kanal' ? [{ platform: 'primevideo', url: KANAL_ADRESSE }] : [])] }], franchises: {}, cartoons: [] }
-const bestandDatei = /(?:^|[\\/])public[\\/]data[\\/](titles|franchises|cartoons)\.json$/
+const bestandDatei = /(?:^|[\\/])public[\\/]data[\\/](titles|franchises|cartoons|animationsfilme)\.json$/
 const belegDatei = /(?:^|[\\/])data[\\/]dub-confirmed\.yaml$/
 const echteLesung = fs.readFileSync
 fs.readFileSync = (p, ...rest) => {
   if (typeof p !== 'string') return echteLesung(p, ...rest)
   if (belegDatei.test(p)) return alt
   const treffer = bestandDatei.exec(p)
-  return treffer ? JSON.stringify(attrappe[treffer[1]]) : echteLesung(p, ...rest)
+  return treffer ? JSON.stringify(attrappe[treffer[1]] ?? []) : echteLesung(p, ...rest)
 }
 const log = fs.openSync(process.env.NEIN_DATUM_LOG, 'a')
 const schreibe = (p, inhalt) => fs.writeSync(log, JSON.stringify({ pfad: String(p), inhalt: String(inhalt) }) + '\n')

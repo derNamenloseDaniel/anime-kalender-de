@@ -46,7 +46,7 @@
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "hinweisMitKopf(titelKopf, [titel",
         "ersetze": "hinweisMitKopf(undefined, [titel",
-        "zeile": 86
+        "zeile": 88
       }
     ],
     "tests": [

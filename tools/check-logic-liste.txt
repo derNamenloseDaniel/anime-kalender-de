@@ -1062,6 +1062,7 @@ pipeline/check-tv-guide.ts
 pipeline/check-tv-hand-belege.ts
 pipeline/check-tv-jetzt.ts
 pipeline/check-tv-luecken-spanne.ts
+pipeline/check-einzeltermin.ts
 pipeline/check-tv-premiere-merker.ts
 pipeline/check-tv-rtl-main.ts
 pipeline/check-tv-rtl-maskierung.ts
@@ -1082,6 +1083,7 @@ pipeline/check-urteile-ablauf.ts
 pipeline/check-us-nein-adresse.ts
 pipeline/check-verlauf-eintrag.ts
 pipeline/check-filter-bleibt.ts
+pipeline/check-kalenderfilter-wirken.ts
 pipeline/check-vermerk-berliner-tag.ts
 pipeline/check-vermutung-beleg-bau.ts
 pipeline/check-vermutung-beleg.ts

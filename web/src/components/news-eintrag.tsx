@@ -94,7 +94,7 @@ function NewsEintragKopf({ umschalten, e, auf, erste, t, arten, sortiert }: Pick
 }
 
 /** Ein Chip je Art, mit Zähler ab zwei. Sind alle Meldungen der Art zurückgezogen, ist er gestrichen und die Karte sagt es. */
-function ArtChips({ arten, sortiert, t }: Pick<NewsEintragInhaltProps, 'arten' | 'sortiert' | 't'>) {
+export function ArtChips({ arten, sortiert, t }: Pick<NewsEintragInhaltProps, 'arten' | 'sortiert' | 't'>) {
   return (
     <>
       {arten.map(([a, anzahl]) => {
@@ -126,7 +126,7 @@ function KurzForm({ klasse, e, erste, t }: { klasse: string; e: NewsEintrag; ers
   )
 }
 
-function NewsMeldungsListe({ e, sortiert, oeffne, verlaeufe }: Pick<NewsEintragInhaltProps, 'e' | 'sortiert' | 'oeffne' | 'verlaeufe'>) {
+export function NewsMeldungsListe({ e, sortiert, oeffne, verlaeufe }: Pick<NewsEintragInhaltProps, 'e' | 'sortiert' | 'oeffne' | 'verlaeufe'>) {
   return (
     <ul className="mb-1.5 ml-10 space-y-0.5 border-l border-ak-linie pl-3">
       {sortiert.map((m, i) => (
@@ -182,7 +182,6 @@ export function NewsFilterKnoepfe({ setFilter, filter, t, jeArt }: {
 
 /** Gewählter Filter (eins von n), einheitlich mit Reitern und Segmenten (design-regeln.md). */
 const GEWAEHLT = 'bg-ak-gewaehlt font-bold text-ak-auf-gewaehlt'
-
 
 /**
  * **Eine Meldungszeile** — Art-Pille, Teil-Nennung, Satz und Quelle (29.09.2026 herausgelöst: Die

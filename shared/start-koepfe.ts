@@ -30,6 +30,15 @@ const nurSpielzeit = ({ slug, titleId, name, year, platform, releaseType, schedu
 const nurKarte = ({ id, slug, coverImage, titleDe, titleEn, titleRomaji, genres }: Title): Title => ({ ...nurCover(id, coverImage), slug, titleDe, titleEn, titleRomaji, genres })
 
 /**
+ * Von den Belegen nur, was Text und Link brauchen; Bild und Prüfdaten zeigt erst der Quellen-Dialog, sie kommen mit `news.json` (gemessen am 27.12.2026: ein
+ * Sechstel der Datei, die vor der Seite ankommen muss).
+ */
+const ohneArchiv = (e: NewsEintrag): NewsEintrag => ({
+  ...e,
+  meldungen: e.meldungen.map((m) => (m.belege ? { ...m, belege: m.belege.map(({ url, name, veroeffentlichtAm }) => ({ url, name, veroeffentlichtAm })) } : m)),
+})
+
+/**
  * „News“: die Meldungen, mit denen die Seite öffnet, die Kinofilme des Karussells mit ihren Kino-Releases und die Ecchi-Titel mit einer Meldung (ihre Meldungen
  * sind ausgeblendet, `ohneAusgeblendete`). Alle Kino-Releases, nicht nur die laufenden: Welcher Film heute läuft, rechnet die Ansicht (`kinoFilme`).
  */
@@ -39,7 +48,7 @@ export function baueNewsKopf(kern: Title[], releases: Release[], news: NewsEintr
   const fenster = newsFenster(news, meta.generatedAt.slice(0, 10))
   const gemeldet = new Set(fenster.map((n) => n.titelId))
   const titles = kern.filter((t) => imKino.has(t.id) || (gemeldet.has(t.id) && t.genres.includes('Ecchi')))
-  return { titles: titles.map(nurKarte), releases: kino.map(nurSpielzeit), news: fenster }
+  return { titles: titles.map(nurKarte), releases: kino.map(nurSpielzeit), news: fenster.map(ohneArchiv) }
 }
 
 /** „Entdecken“: die Cover des Mosaiks hinter der Einleitung (ohne Ecchi), in dessen Reihenfolge. Der Kern geht vor, wie in `loadAllTitles`. */

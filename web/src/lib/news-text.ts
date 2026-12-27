@@ -137,7 +137,7 @@ export function newsKurz(m: NewsMeldung): string {
       if (m.omu && !m.datum) return t('news.kurz.synchroOhneTag', { was: synchroOhneTagWas(m) })
       if (m.omu === 'synchro-erwartet') return t('news.kurz.omuErwartet', { datum, anbieter })
       if (m.omu === 'synchro-offen-reihe') return t('news.kurz.omuOffenReihe', { datum, anbieter })
-      return t('news.kurz.angekuendigt', { datum, anbieter })
+      return t('news.kurz.angekuendigt', { datum, anbieter: (m.platform === 'tv' && m.anbieter) || anbieter })
     case 'rhythmus':
       return t('news.kurz.angekRhythmus', { zahl: folgenProWoche(m.proWoche ?? [0, 0]), datum, anbieter })
     case 'takt':

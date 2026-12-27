@@ -263,7 +263,7 @@ ecchiSetzen(false)
 // A2: Kinofilme im Nachrichten-Reiter
 const kino = (slug: string, titleId: number) => ({ slug, titleId, platform: 'kino', schedule: { firstEpisodeDate: '2999-01-01' } })
 const kinoDaten = { ...data, releases: [kino('k-1', 900001), kino('k-2', 900002), kino('k-3', 900099)] }
-const kinoSeite = () => renderToStaticMarkup(h(KinoKarussell, { data: kinoDaten as never, oeffne: () => {} }))
+const kinoSeite = () => renderToStaticMarkup(h(KinoKarussell, { data: kinoDaten as never, frei: true, oeffne: () => {} }))
 const kinoAus = kinoSeite()
 pruefe('Kinofilme: nur der normale Titel', kinoAus.includes('Frostwind Chronicle') && !kinoAus.includes('Frostwind Seduction'), kinoAus.length)
 ecchiSetzen(true)

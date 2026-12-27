@@ -5,11 +5,11 @@
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import type { NewsEintrag, NewsMeldung } from '../shared/types.ts'
-import { NewsTag } from '../web/src/components/news-tag.tsx'
+import { NewsAusgabe } from '../web/src/components/news-ausgabe.tsx'
 import { NewsFilterKnoepfe } from '../web/src/components/news-eintrag.tsx'
 import { NEWS_FARBE } from '../web/src/components/news-farben.ts'
 import { translate } from '../web/src/lib/i18n.tsx'
-import { teileGleichmelder, type NewsGruppe } from '../web/src/lib/news-gruppen.ts'
+import type { NewsGruppe } from '../web/src/lib/news-gruppen.ts'
 import { artLabel } from '../web/src/lib/news-text.ts'
 import { useNewsListe, type NewsListe } from '../web/src/lib/use-news-liste.ts'
 import '../web/src/lib/i18n-spaet.ts'
@@ -24,15 +24,17 @@ function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
 const meldung = (art: NewsMeldung['art'], datum: string, weg: boolean): NewsMeldung =>
   ({ art, datum, platform: 'primevideo', ...(weg ? { zurueckgezogen: { grund: 'x' } } : {}) }) as NewsMeldung
 
-function karte(meldungen: NewsMeldung[]): string {
-  const e = { am: '2026-12-21', titelId: 900001, titel: 'Beispiel', slug: '900001', meldungen } as NewsEintrag
-  return renderToStaticMarkup(createElement(NewsTag, { tag: e.am, alle: [e], offen: new Set<string>(), gleichOffen: false, schalteGleich: () => {}, umschalten: () => {}, oeffne: () => {}, verlaeufe: { vorgaenger: new Map() } } as never))
-}
+/** Eine Tagesausgabe ohne Hover und Klick; `auf`: die aufgeklappten Bündel. */
+const ausgabe = (alle: NewsEintrag[], mehr: object = {}): string =>
+  renderToStaticMarkup(createElement(NewsAusgabe, { tag: '2026-12-21', alle, offen: new Set<string>(), buendelOffen: new Set<string>(), schalteBuendel: () => {}, umschalten: () => {}, oeffne: () => {}, verlaeufe: { vorgaenger: new Map() } as never, ...mehr }))
+
+const karte = (meldungen: NewsMeldung[]): string => ausgabe([{ am: '2026-12-21', titelId: 900001, titel: 'Beispiel', slug: '900001', meldungen } as NewsEintrag])
 const text = (h: string): string => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
 const gestrichen = (h: string): string[] => [...h.matchAll(/<span class="[^"]*line-through[^"]*">(.*?)<\/span>/g)].map((m) => m[1]!)
 
 const zurueck = karte([meldung('angekuendigt', '2026-12-21', true)])
 pruefe('zurückgezogen: die Karte sagt es', text(zurueck).includes('zurückgezogen'), text(zurueck))
+pruefe('… und steht unter einer eigenen Überschrift, nicht unter den Ankündigungen', text(zurueck).includes('Angabe zurückgezogen') && !text(zurueck).includes('Neu angekündigt'), text(zurueck))
 pruefe('… Art und Termin gestrichen', gestrichen(zurueck).join('|').includes('Angekündigt') && gestrichen(zurueck).join('|').includes('21.12.2026'), gestrichen(zurueck))
 
 const gilt = karte([meldung('angekuendigt', '2026-12-21', false)])
@@ -47,7 +49,7 @@ pruefe('… und sie steht in der Kurzform', text(halb).includes('05.02.2027') &&
 
 /* Zwei Arten, eine zurückgezogen: nur deren Chip ist gestrichen. */
 const zwei = karte([meldung('angekuendigt', '2026-12-21', false), meldung('disc', '2027-01-15', true)])
-pruefe('nur die zurückgezogene Art ist gestrichen', gestrichen(zwei).length === 1 && gestrichen(zwei)[0]!.includes('Disc') && text(zwei).split('zurückgezogen').length === 2, gestrichen(zwei))
+pruefe('nur die zurückgezogene Art ist gestrichen', gestrichen(zwei).length === 1 && gestrichen(zwei)[0]!.includes('Disc') && text(zwei).split('zurückgezogen').length === 2 && text(zwei).includes('Neu angekündigt'), gestrichen(zwei))
 
 /* Weiterer Anbieter ist eine eigene Gruppe: eigene Pille, hinter „Neu auf Deutsch“, eigener Filter (27.12.2026). */
 const bei = (platform: string, weiterer: boolean): NewsMeldung => ({ art: 'neu', datum: '2026-12-21', platform, ...(weiterer ? { weiterer } : {}) }) as NewsMeldung
@@ -76,21 +78,31 @@ const knoepfe = renderToStaticMarkup(createElement(NewsFilterKnoepfe, { setFilte
 pruefe('Filterknöpfe: beide Gruppen mit Name und Zahl', text(knoepfe).includes('Neu auf Deutsch 1') && text(knoepfe).includes('Neuer Anbieter 2'), text(knoepfe))
 pruefe('… beide in der Farbe der Art „neu“', knoepfe.split(NEWS_FARBE.neu).length === 3, knoepfe)
 
-const vier = [1, 2, 3, 4].map((n) => eintrag(900010 + n, [bei('adn', true)]))
-const sammel = text(renderToStaticMarkup(createElement(NewsTag, { tag: '2026-12-21', alle: vier, offen: new Set<string>(), gleichOffen: false, schalteGleich: () => {}, umschalten: () => {}, oeffne: () => {}, verlaeufe: { vorgaenger: new Map() } } as never)))
-pruefe('vier reine Anbieter-Meldungen eingeklappt', sammel.includes('4 weitere „Neu bei …“-Meldungen anzeigen'), sammel)
-
-/* Reihenfolge, Farbe, Randfälle der Sammelzeile und der Pillentexte (überlebende Mutanten der ersten Probe). */
+/* Reihenfolge und Farbe (überlebende Mutanten der ersten Probe). */
 const andersherum = text(karte([bei('crunchyroll', false), bei('adn', true)]))
 pruefe('erste Fassung bleibt vorn, auch wenn sie zuerst kommt', andersherum.indexOf('Neu auf Deutsch') < andersherum.indexOf('Neu bei ADN') && andersherum.includes('bei Crunchyroll') && !andersherum.includes('mit deutscher Synchro'), andersherum)
 pruefe('Pille „Neu bei“ in der Farbe der Art „neu“', karte([bei('adn', true)]).includes(NEWS_FARBE.neu) && !karte([bei('adn', true)]).includes('undefined'), karte([bei('adn', true)]))
 
-const tagMit = (alle: NewsEintrag[], gleichOffen: boolean): string =>
-  text(renderToStaticMarkup(createElement(NewsTag, { tag: '2026-12-21', alle, offen: new Set<string>(), gleichOffen, schalteGleich: () => {}, umschalten: () => {}, oeffne: () => {}, verlaeufe: { vorgaenger: new Map() } } as never)))
-pruefe('aufgeklappte Sammelzeile bietet das Einklappen an', tagMit(vier, true).includes('„Neu bei …“-Meldungen einklappen'), tagMit(vier, true))
-const erstmals = [1, 2, 3, 4].map((n) => eintrag(900020 + n, [bei('adn', false)]))
-pruefe('erste Fassungen werden nie eingeklappt', !tagMit(erstmals, false).includes('weitere „Neu bei'), tagMit(erstmals, false))
-pruefe('Einträge ohne Meldung zählen nicht als Anbieter-Meldung', teileGleichmelder([1, 2, 3, 4].map((n) => eintrag(900030 + n, []))).gleich.length === 0)
+/* Bündel: Überschrift aus dem Zusammenhang, der Rest hinter einem Knopf, der ihn benennt (27.12.2026). */
+const fuenf = [1, 2, 3, 4, 5].map((n) => eintrag(900010 + n, [bei('adn', true)]))
+const zu = text(ausgabe(fuenf))
+pruefe('fünf neue Titel bei einem Anbieter: eine Überschrift nennt ihn und die Zahl', zu.includes('5 Titel neu bei ADN'), zu)
+pruefe('… drei stehen offen, der Knopf sagt, was fehlt', ['11', '12', '13'].every((n) => zu.includes(`Beispiel 9000${n} mit`)) && zu.includes('2 weitere Beispiel 900014, Beispiel 900015'), zu)
+const auf = ausgabe(fuenf, { buendelOffen: new Set(['2026-12-21|neuBei|ADN']) })
+pruefe('… aufgeklappt stehen alle da, der Knopf klappt wieder ein', fuenf.every((e) => text(auf).includes(`${e.titel} mit`)) && text(auf).includes('Weniger anzeigen') && auf.includes('aria-expanded="true"') && !text(auf).includes('weitere'), text(auf))
+pruefe('ein einzelner Rest wird nicht versteckt', !text(ausgabe(fuenf.slice(0, 4))).includes('weitere'), text(ausgabe(fuenf.slice(0, 4))))
+pruefe('mit Filter steht alles offen', !text(ausgabe(fuenf, { filter: 'neuBei' })).includes('weitere'))
+
+/* Mit Filter spricht der Eintrag für die gewählte Art (Dragon Ball stand unter „Demnächst im Fernsehen“, gefiltert war „Auf Disc“). */
+const beides = [eintrag(900020, [{ art: 'angekuendigt', platform: 'tv', anbieter: 'ProSieben MAXX', datum: '2026-12-31' } as NewsMeldung, meldung('disc', '2027-03-19', false)])]
+const [ungefiltert, gefiltert] = [text(ausgabe(beides)), text(ausgabe(beides, { filter: 'disc' }))]
+pruefe('ohne Filter: Fernsehtermin vorn, beide Etiketten', ungefiltert.includes('Demnächst im Fernsehen') && ungefiltert.includes('31.12.2026') && ungefiltert.includes('Angekündigt') && ungefiltert.includes('Auf Disc'), ungefiltert)
+pruefe('mit Filter „Auf Disc“: Überschrift und Termin der Disc', gefiltert.includes('Neu auf Disc') && gefiltert.includes('19.03.2027') && !gefiltert.includes('Fernsehen'), gefiltert)
+
+/* Das Gesicht des Tages steht groß da und in keinem Bündel. */
+const gesicht = { ...eintrag(900030, [{ ...meldung('angekuendigt', '2099-01-19', false), platform: 'netflix' } as NewsMeldung]), banner: 'https://image.tmdb.org/t/p/w500/b.jpg' }
+const mitGesicht = ausgabe([gesicht, ...fuenf], { gesicht })
+pruefe('das Gesicht des Tages steht einmal, mit Frist und Termin', mitGesicht.split('data-gesicht').length === 2 && text(mitGesicht).split('Beispiel 900030').length === 2 && /noch \d+ Tage/.test(text(mitGesicht)) && text(mitGesicht).includes('19.01.2099'), text(mitGesicht))
 
 pruefe('neuer Anbieter ohne Namen', artLabel({ art: 'neu', weiterer: true } as NewsMeldung) === 'Neuer Anbieter', artLabel({ art: 'neu', weiterer: true } as NewsMeldung))
 pruefe('„weiterer“ macht aus keiner anderen Art eine Ankündigung', artLabel({ art: 'disc', weiterer: true } as NewsMeldung) === 'Auf Disc', artLabel({ art: 'disc', weiterer: true } as NewsMeldung))

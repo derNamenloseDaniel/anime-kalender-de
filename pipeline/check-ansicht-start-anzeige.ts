@@ -47,6 +47,8 @@ const MOSAIK = EINSTIEGE.filter((_, i) => i % 2 === 0).map((k) => k.id)
 const META = { generatedAt: '2026-12-26T03:00:00Z', genres: ['Action'], keywords: [], titleCount: 7, releaseCount: 1, eventCount: 1, attribution: [], platforms: [] }
 /** Zwei Meldungen im Fenster von 14 Tagen, eine davor; die erste mit Cover von TMDB, die zweite mit gekürzter AniList-Adresse. */
 const MELDUNGEN = [['2026-12-26', 900011, 'https://image.tmdb.org/t/p/w500/m1.jpg'], ['2026-12-20', 900012, 'medium/m2.jpg'], ['2026-11-02', 900013, 'https://image.tmdb.org/t/p/w500/m3.jpg']].map(([am, titelId, cover]) => ({ am, titelId, cover, titel: `Titel ${titelId}`, slug: String(titelId), meldungen: [{ art: 'neu', platform: 'netflix', belege: [{ url: titelId === 900013 ? 'https://x.test/einzeln' : 'https://x.test/sammel', name: 'x.test' }] }] }))
+/** Wie `MELDUNGEN`, die neueste mit Termin, Rang und Banner: Sie steht groß oben (`aufmacherAus`). */
+const MIT_KACHEL = MELDUNGEN.map((e, i) => (i ? e : { ...e, beliebt: 40, banner: 'https://image.tmdb.org/t/p/w500/gross.jpg', meldungen: [{ art: 'angekuendigt', platform: 'netflix', datum: '2027-01-19' }] }))
 const spielt = (titleId: number, firstEpisodeDate: string) => ({ slug: `k${titleId}`, titleId, name: 'x', platform: 'kino', releaseType: 'movie', sources: [], schedule: { firstEpisodeDate } })
 const DATEIEN: Record<string, unknown> = {
   'meta.json': META,
@@ -305,29 +307,34 @@ console.log('\n„News“')
   await vergissAeltere()
   console.warn = warnung
   fehlt = ''
-  await zeichne(ausschnitt(), async (neu) => {
-    pruefe('die Meldungen der Kopfdatei stehen im ersten Bild, news.json ist nicht angefragt', steht(900011) && steht(900012) && gefragt.length === 0, gefragt)
-    pruefe('zuerst lädt nur das vorderste Kinocover', bilder().join() === '900001.jpg', bilder())
+  await zeichne(ausschnitt({ news: structuredClone(MIT_KACHEL.slice(0, 2)) as never }), async (neu) => {
+    pruefe('die große Kachel und die neueste Ausgabe stehen im ersten Bild, news.json ist nicht angefragt', dom.wurzel.textContent.startsWith('Freu dich drauf') && dom.wurzel.textContent.split('Titel 900011').length === 3 && dom.wurzel.textContent.includes('noch 24 Tage') && gefragt.length === 0, [dom.wurzel.textContent.slice(0, 200), gefragt])
+    pruefe('… die älteren Ausgaben warten auf ihr Bild', !steht(900012) && dom.wurzel.textContent.includes('Im Kino'))
+    pruefe('zuerst lädt nur das Banner der großen Kachel', bilder().join() === 'gross.jpg', bilder())
     const erstes = dom.wurzel.finde((k) => k.tagName === 'IMG')[0]!
     pruefe('… mit hohem Vorrang, ohne `lazy` und mit dem Merkmal', (erstes.getAttribute('fetchpriority') ?? erstes.getAttribute('fetchPriority')) === 'high' && erstes.getAttribute('loading') === null && erstes.getAttribute('data-kachel-bild') === '')
     await bilderFertig()
     pruefe('fertig geladen, aber noch nicht gezeichnet: die übrigen warten eine Prüfung länger', bilder().length === 1, bilder())
     await bilderFertig()
-    pruefe('danach die übrigen Filme und die Bilder der Liste, alle `lazy`', bilder().join() === '900001.jpg,900002.jpg,900003.jpg,m1.jpg,m2.jpg' && dom.wurzel.finde((k) => k.tagName === 'IMG').slice(1).every((k) => k.getAttribute('loading') === 'lazy' && k.getAttribute('data-kachel-bild') === null), bilder())
+    pruefe('danach die ältere Ausgabe, die Kinofilme und die Bilder der Liste, alle `lazy`', steht(900012) && bilder().join() === 'gross.jpg,m1.jpg,900001.jpg,900002.jpg,900003.jpg,m2.jpg' && dom.wurzel.finde((k) => k.tagName === 'IMG').slice(1).every((k) => k.getAttribute('loading') === 'lazy' && k.getAttribute('data-kachel-bild') === null), bilder())
     const zeile = dom.wurzel.finde((k) => k.tagName === 'IMG').at(-1)
     await neu(voll())
     await bis(() => aeltere() !== undefined)
     pruefe('mit dem vollen Datensatz kommen alle Meldungen; was schon stand, bleibt derselbe Knoten', gefragt.join() === 'news.json' && aeltere() !== undefined && !steht(900013) && dom.wurzel.finde((k) => k.tagName === 'IMG').at(-1) === zeile, gefragt)
   })
-  await zeichne({ ...baueDataset([titel(900001)].map((t) => ({ ...t, coverImage: undefined })) as never, KINO.slice(0, 1) as never, [], META as never), teil: true as const, news: structuredClone(MELDUNGEN.slice(0, 2)) as never }, async () => {
-    pruefe('ohne ein Kinocover warten die Bilder der Liste auf nichts', bilder().join() === 'm1.jpg,m2.jpg', bilder())
+  await zeichne(ausschnitt(), async () => {
+    pruefe('ohne große Kachel wartet nichts: alle Ausgaben und Bilder sofort', steht(900011) && steht(900012) && bilder().join() === 'm1.jpg,900001.jpg,900002.jpg,900003.jpg,m2.jpg', bilder())
+    pruefe('… und „Was sich getan hat“ steht einmal, als erste Überschrift', dom.wurzel.textContent.startsWith('Was sich getan hat') && dom.wurzel.textContent.split('Was sich getan hat').length === 2, dom.wurzel.textContent.slice(0, 120))
+    const filter = dom.wurzel.finde((k) => k.tagName === 'BUTTON' && k.textContent.startsWith('Neu auf Deutsch')).at(0)!
+    await act(async () => klicke(dom.wurzel, filter))
+    pruefe('mit Filter stehen nur die Meldungen da, kein Kino', steht(900011) && steht(900012) && !dom.wurzel.textContent.includes('Im Kino'))
   })
   await zeichne({ ...voll(), teil: true as const }, async () => {
     await bis(() => steht(900011))
     pruefe('trägt die Kopfdatei keine Meldungen (alter Stand), kommen sie aus news.json', steht(900011) && steht(900012), dom.wurzel.textContent.slice(0, 120))
     await bilderFertig()
     await bilderFertig()
-    const liste = dom.wurzel.finde((k) => k.tagName === 'IMG').slice(-2).map((k) => `${k.getAttribute('src')} ${k.getAttribute('sizes')}`)
+    const liste = dom.wurzel.finde((k) => k.tagName === 'IMG').filter((k) => /\/m\d\.jpg$/.test(k.getAttribute('src') ?? '')).map((k) => `${k.getAttribute('src')} ${k.getAttribute('sizes')}`)
     pruefe('… mit ergänzter Cover-Adresse in der Größe der Zeile', liste.join() === 'https://image.tmdb.org/t/p/w92/m1.jpg 40px,https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/m2.jpg 40px', liste)
     const { istSammelartikel } = await import('../web/src/lib/sammel-belege.ts')
     pruefe('… und die Sammelartikel sind gemerkt', istSammelartikel('https://x.test/sammel') && !istSammelartikel('https://x.test/einzeln'))
@@ -415,10 +422,12 @@ console.log('\nWelches Paket zu welcher Adresse gehört')
   klicke(dom.wurzel, dom.wurzel.finde((k) => k.getAttribute('role') === 'tab').at(-1)!)
   await act(async () => wurzel.unmount())
   pruefe('ein Klick auf „Ausblick“ stellt den Reiter der Saison um', JSON.stringify(reiter) === '[{"saison":"ausblick"}]', reiter)
-  /* Das Bild im Karussell ist genau das vorgeladene (`kopfAnsichtBilder`), sonst lädt es der Browser zweimal. */
-  const vorgeladen = kopfAnsichtBilder({ news: { titles: voll.titles, releases: voll.releases } }, HEUTE).news![0]![1]
-  const karte = zeige('news')
-  pruefe('News: src, srcset und sizes der Karte sind die des vorgeladenen Bilds', karte.includes(`src="${vorgeladen.src}"`) && karte.includes(`srcSet="${vorgeladen.srcSet}"`) && karte.includes(`sizes="${vorgeladen.sizes}"`), vorgeladen)
+  /* Das Bild der großen Kachel ist genau das vorgeladene (`kopfAnsichtBilder`), sonst lädt es der Browser zweimal. */
+  const news = structuredClone(MIT_KACHEL.slice(0, 2)) as never
+  const vorgeladen = kopfAnsichtBilder({ news: { titles: voll.titles, releases: voll.releases, news } }, HEUTE).news![0]![1]
+  const karte = renderToStaticMarkup(h(SeitenAnsichtLazy, { route: { view: 'news', date: HEUTE } as never, ersetze() {}, data: { ...voll, teil: true, news } as never, favorites: new Set([900012]), oeffne() {} }))
+  pruefe('News: die Favoriten kommen bis zur Ansicht', karte.includes('data-news-favoriten') && !zeige('news').includes('data-news-favoriten'))
+  pruefe('News: src, srcset und sizes der großen Kachel sind die des vorgeladenen Bilds', karte.includes(`src="${vorgeladen.src}"`) && karte.includes(`srcSet="${vorgeladen.srcSet}"`) && karte.includes(`sizes="${vorgeladen.sizes}"`), vorgeladen)
 }
 
 console.log('\nPaket vorab')

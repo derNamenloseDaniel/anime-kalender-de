@@ -1,6 +1,6 @@
 # Prüfliste: Wo läuft es wirklich auf Deutsch?
 
-Stand 2026-12-27 · **12 offene Verweise** in **12 Zeilen**.
+Stand 2026-12-27 · **11 offene Verweise** in **11 Zeilen**.
 
 Erzeugt von `npm run data:dub-checks`, **nicht von Hand pflegen**. Was geprüft ist, gehört
 nach `data/dub-confirmed.yaml`; beim nächsten Lauf verschwindet es hier.
@@ -33,8 +33,8 @@ Synchro und zweiter ohne, Zeile 4 tot.
 
 | Offen je Anbieter | Verweise |
 |---|---|
-| [Prime Video](07-primevideo.md) | 5 |
 | [Netflix](07-netflix.md) | 4 |
+| [Prime Video](07-primevideo.md) | 4 |
 | [ADN](07-adn.md) | 2 |
 | [Pluto TV](07-plutotv.md) | 1 |
 
@@ -45,15 +45,14 @@ Synchro und zweiter ohne, Zeile 4 tot.
 | 1 | 2026-12-18 | Tougen Anki | [Nikko Kegon Falls Arc](https://www.netflix.com/title/81969861) |
 | 2 | 2026-12-18 | Tougen Anki | [Nikko Kegon Falls Arc](https://www.amazon.de/gp/video/detail/B0HKGYPFYP) |
 | 3 | 2026-10-06 | My Hero Academia | [Vigilantes Staffel 2](https://www.netflix.com/title/82036361) |
-| 4 | 2021-03-01 | Twittering Birds Never Fly: The Clouds Gather | [Twittering Birds Never Fly: Don’t Stay Gold](https://watch.amazon.de/detail?gti=amzn1.dv.gti.4c59c632-1a81-4a20-8dde-ae3b4790a25f) |
-| 5 | 2020-06-26 | Titipo: Der kleine Zug | [Titipo Titipo 2](https://www.netflix.com/title/81099976) |
-| 6 | 2020-06-26 | Titipo: Der kleine Zug | [Titipo Titipo 2](https://www.amazon.de/gp/video/detail/B0FVF9T7ZP) |
-| 7 | 2020-06-17 | Dorohedoro | [Teuflische Anekdoten](https://animationdigitalnetwork.com/de/video/1375-dorohedoro/31275-ova-13) |
-| 8 | 2019-12-13 | Dr. Stone | [Hauptserie](https://pluto.tv/gsa/shows/dr-stone/) |
-| 9 | 2019-07-28 | JoJo’s Bizarre Adventure | [Golden Wind](https://animationdigitalnetwork.com/de/video/444-jojo-s-bizarre-adventure?s=4) |
-| 10 | 2016-05-24 | Miraculous: Geschichten von Ladybug und Cat Noir | [Hauptserie](https://www.netflix.com/title/80164216) |
-| 11 | 2009-03-27 | Black Butler | [Hauptserie](https://watch.amazon.de/detail?gti=amzn1.dv.gti.6aad68c8-1e46-46e9-be1e-3d4de43488a5) |
-| 12 | 2003-10-22 | Ikki Tousen: Dragon Girls | [Hauptserie](https://watch.amazon.de/detail?gti=amzn1.dv.gti.a91edae6-6d15-43a2-b5cc-a9a417105282) |
+| 4 | 2020-06-26 | Titipo: Der kleine Zug | [Titipo Titipo 2](https://www.netflix.com/title/81099976) |
+| 5 | 2020-06-26 | Titipo: Der kleine Zug | [Titipo Titipo 2](https://www.amazon.de/gp/video/detail/B0FVF9T7ZP) |
+| 6 | 2020-06-17 | Dorohedoro | [Teuflische Anekdoten](https://animationdigitalnetwork.com/de/video/1375-dorohedoro/31275-ova-13) |
+| 7 | 2019-12-13 | Dr. Stone | [Hauptserie](https://pluto.tv/gsa/shows/dr-stone/) |
+| 8 | 2019-07-28 | JoJo’s Bizarre Adventure | [Golden Wind](https://animationdigitalnetwork.com/de/video/444-jojo-s-bizarre-adventure?s=4) |
+| 9 | 2016-05-24 | Miraculous: Geschichten von Ladybug und Cat Noir | [Hauptserie](https://www.netflix.com/title/80164216) |
+| 10 | 2009-03-27 | Black Butler | [Hauptserie](https://watch.amazon.de/detail?gti=amzn1.dv.gti.6aad68c8-1e46-46e9-be1e-3d4de43488a5) |
+| 11 | 2003-10-22 | Ikki Tousen: Dragon Girls | [Hauptserie](https://watch.amazon.de/detail?gti=amzn1.dv.gti.a91edae6-6d15-43a2-b5cc-a9a417105282) |
 
 ## Warum die einzelnen Anbieter unsicher sind
 

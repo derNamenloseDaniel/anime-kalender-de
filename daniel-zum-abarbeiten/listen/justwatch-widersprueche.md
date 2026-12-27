@@ -7,7 +7,7 @@ Abschnitt „JustWatch-Ton je Seite“. Unsere Messung (Handbeleg, Meldung der E
 <!-- anime:start -->
 ## Anime
 
-Flagge „Deutsch“: 59 Wege, nur Hinweis: 1.
+Flagge „Deutsch“: 57 Wege, nur Hinweis: 1.
 
 JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine Flagge): mehrere Staffeln 8, Mehrteiler 23.
 
@@ -16,14 +16,14 @@ JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine
 | aniverse | 2 | 0 | 0.0 % | Flagge |
 | crunchyroll | 9 | 0 | 0.0 % | Flagge |
 | disneyplus | 15 | 0 | 0.0 % | Flagge |
-| primevideo | 162 | 0 | 0.0 % | Flagge |
+| primevideo | 161 | 0 | 0.0 % | Flagge |
 
 ### Widersprüche (0)
 
 | Titel | Anbieter | Adresse | JustWatch | Gemessen |
 |---|---|---|---|---|
 
-### Kandidaten für neue Wege (796)
+### Kandidaten für neue Wege (795)
 
 JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „Weg ohne Kennung“: ein Weg zum Anbieter steht, seine Adresse trägt aber keine Seitenkennung.
 
@@ -771,7 +771,7 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | The After-Dinner Mysteries (184989) | Amazon Prime Video | amazon:amzn1.dv.gti.791957df-f3b5-4986-8eb5-d366996f3866 | ja |
 | Mobile Suit Gundam GQuuuuuuX (185213) | Amazon Prime Video | amazon:amzn1.dv.gti.f5ad8a9d-f1e5-4d09-934b-6d462852c8e3 | ja |
 | Alice im Wunderland: Dive in Wonderland (186181) | Anime Digital Network Amazon Channel | amazon:amzn1.dv.gti.c916af87-7d88-4180-afae-d285303cf578 | nein |
-| Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship! (186541) | Crunchyroll | crunchyroll:GE00389229FRFR | nein |
+| Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship! (186541) | Crunchyroll | crunchyroll:GE00389229DEDE | nein |
 | Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship! (186541) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.9926471d-ad66-4a84-8ec3-ae569f0ca1f6 | ja |
 | Ein Stern, heller als die Sonne (186621) | Amazon Prime Video | amazon:amzn1.dv.gti.4604d36e-9206-4746-9b00-9ffd17026546 | ja |
 | My Status as an Assassin Obviously Exceeds the Hero’s (186794) | Crunchyroll | crunchyroll:GE00362143DEDE | nein |
@@ -824,7 +824,6 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Miraculous World: Shanghai, die Legende von Ladydragon (10017074) | Disney Plus | disney:entity-69553fcf-b2e8-4066-a37c-f90d1d8a1221 | nein |
 | Detektiv Conan: Lovestory im Polizeihauptquartier - Am Abend vor der Hochzeit (10017859) | Crunchyroll | crunchyroll:GZ7UVE793 | nein |
 | Attack on Titan: The Last Attack (10019527) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.1af3f16e-7da6-4d78-aac7-1713988ecd89 | nein |
-| Das letzte Einhorn (5000004) | RTL+ Max Amazon Channel | amazon:amzn1.dv.gti.deb8e669-bac0-6eef-5626-4aed63b63bcd | nein |
 <!-- anime:end -->
 
 <!-- cartoons:start -->
@@ -832,7 +831,7 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 
 Flagge „Deutsch“: 4 Wege, nur Hinweis: 0.
 
-JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine Flagge): mehrere Staffeln 165, Mehrteiler 1.
+JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine Flagge): mehrere Staffeln 163, Mehrteiler 1.
 
 | Anbieter | mit eigener Messung | Widersprüche | Anteil | Anzeige |
 |---|---|---|---|---|
@@ -844,7 +843,7 @@ JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine
 | Titel | Anbieter | Adresse | JustWatch | Gemessen |
 |---|---|---|---|---|
 
-### Kandidaten für neue Wege (151)
+### Kandidaten für neue Wege (149)
 
 JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „Weg ohne Kennung“: ein Weg zum Anbieter steht, seine Adresse trägt aber keine Seitenkennung.
 
@@ -999,6 +998,4 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Doktor Dolittle (-14789) | Kixi Select Amazon Channel | amazon:amzn1.dv.gti.ca8b9f87-41fb-48bb-89ff-885e8964764e | nein |
 | Captain Scarlet und die Rache der Mysterons (-486) | FlimmerkisteTV Amazon Channel | amazon:amzn1.dv.gti.25ba45ee-1394-40ec-8545-9350058fb394 | nein |
 | Die Peanuts Classics (-335652) | Apple TV Amazon Channel | amazon:amzn1.dv.gti.e67273cb-f2c7-459b-b371-3e4fdca94a1b | nein |
-| Digley and Dazey (-280331) | Amazon Prime Video | amazon:amzn1.dv.gti.291be64b-85cc-468c-b169-0d9403e2650a | ja |
-| Kiwi & Strit (-88128) | ARD Plus Amazon channel  | amazon:amzn1.dv.gti.428fabdc-8ad4-4c2d-a5af-bb9dd517f056 | nein |
 <!-- cartoons:end -->

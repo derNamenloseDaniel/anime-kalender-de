@@ -11,7 +11,6 @@
  * Anfrage aus `dist/`, gerendert wird also genau das, was ausgeliefert wird.
  *
  * Aufruf: node tools/ansicht-bild.mjs [--handy] [--docs] [<ansicht> …]   (Vorgabe: alle)
- *         --kachel-ecken: fährt `kachel-ecken-messen.mjs` als weitere Aufgabe mit
  *         --linux-schrift: DejaVu statt Windows-Systemschrift wie auf dem CI-Läufer (linux-schrift.mjs)
  *         npm run check:ansichten
  *
@@ -28,7 +27,7 @@ import { existsSync } from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { bilderOrdner } from './bilder-ordner.mjs'
-import { fahreBahnen, fahreWerkzeug } from './ansicht-bahnen.mjs'
+import { fahreBahnen } from './ansicht-bahnen.mjs'
 import { installiereLinuxSchrift } from './linux-schrift.mjs'
 import { pruefeFilterfenster } from './ansicht-filterfenster.mjs'
 import { pruefeFilterfensterRechner } from './ansicht-filterfenster-rechner.mjs'
@@ -530,12 +529,12 @@ async function meldeFilterfensterRechner() {
 
 /**
  * Prüfungen am Rechner mit eigenem Browser, soweit ihre Ansichten gewählt sind; `lauf` druckt den Befund und ist wahr, wenn er rot ist.
- * Reihenfolge nach Dauer (CI-Job 161124563125: 117 s Kachel-Ecken bis 4 s Klick), damit beide Bahnen etwa zugleich enden. `allein`: Die eine misst
- * unter vierfach gedrosselter CPU, die andere die Zeit bis zur Vorschau.
+ * Reihenfolge nach Dauer (CI-Job 161124563125: 103 s Filter-Knopf bis 4 s Klick), damit beide Bahnen etwa zugleich enden. `allein`: Die eine misst
+ * unter vierfach gedrosselter CPU, die andere die Zeit bis zur Vorschau. Kachel-Ecken bleibt ein eigener Lauf danach (package.json): die Pixelmessung war
+ * mit drei weiteren Browsern daneben einmal rot (27.12.2026).
  */
-export function rechnerAufgaben(ansichten, kachelEcken = false) {
+export function rechnerAufgaben(ansichten) {
   const aufgaben = [
-    ...(kachelEcken ? [{ name: 'Kachel-Ecken', braucht: [], lauf: () => fahreWerkzeug([path.join(WURZEL, 'tools/kachel-ecken-messen.mjs')]) }] : []),
     { name: 'Filter-Knopf', braucht: ['datenbank'], lauf: meldeFilterknopf },
     { name: 'Entdecken', braucht: ['entdecken'], lauf: meldeEmpfehlung },
     { name: 'Kopfleiste in Entdecken', braucht: ['entdecken'], lauf: meldeZuruecksetzen },
@@ -674,7 +673,7 @@ async function main() {
   const ansichten = gewaehlt.length ? gewaehlt : ALLE
   const HANDY = process.argv.includes('--handy')
   const bilder = { name: 'Ansichten', lauf: () => pruefeAnsichten(ansichten, HANDY) }
-  const { rot, fehler } = await fahreBahnen([bilder, ...(HANDY ? [] : rechnerAufgaben(ansichten, process.argv.includes('--kachel-ecken')))])
+  const { rot, fehler } = await fahreBahnen([bilder, ...(HANDY ? [] : rechnerAufgaben(ansichten))])
   console.log(rot.length ? `\n  ✕ etwas stimmt nicht — siehe oben: ${rot.join(', ')}` : '\n  ok  keine Überbreite, keine Fehler')
   if (rot.length) process.exitCode = 1
   /* Der Browser einer abgebrochenen Prüfung ist noch offen und hielte den Prozess am Leben. */

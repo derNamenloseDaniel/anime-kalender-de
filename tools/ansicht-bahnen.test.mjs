@@ -4,10 +4,7 @@
  * Aufruf: node tools/ansicht-bahnen.test.mjs
  */
 import assert from 'node:assert/strict'
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
-import { tmpdir } from 'node:os'
-import { join } from 'node:path'
-import { fahreBahnen, fahreWerkzeug } from './ansicht-bahnen.mjs'
+import { fahreBahnen } from './ansicht-bahnen.mjs'
 import { rechnerAufgaben } from './ansicht-bild.mjs'
 
 /** Aufgaben, die erst auf Zuruf enden; `verlauf` hält Start und Ende fest. */
@@ -64,34 +61,15 @@ for (const urteil of [undefined, null, 0, 'ok']) {
 }
 assert.deepEqual(await fahreBahnen([{ name: 'a', lauf: async () => false }], { log: () => {} }), { rot: [], fehler: [] })
 
-// Werkzeug als Prozess: Urteil aus dem Exit-Code, Ausgabe beider Ströme in einem Stück.
-{
-  const ordner = mkdtempSync(join(tmpdir(), 'bahnen-'))
-  try {
-    const skript = join(ordner, 'w.mjs')
-    writeFileSync(skript, "console.log('eins')\nconsole.error('zwei')\nprocess.exitCode = Number(process.argv[2])\n")
-    for (const [code, rot] of [['0', false], ['1', true], ['3', true]]) {
-      const zeilen = []
-      assert.equal(await fahreWerkzeug([skript, code], (z) => zeilen.push(z)), rot, `Exit ${code}`)
-      assert.equal(zeilen.length, 1)
-      assert.deepEqual(zeilen[0].trim().split('\n').sort(), ['eins', 'zwei'])
-    }
-    assert.equal(await fahreWerkzeug([join(ordner, 'fehlt.mjs')], () => {}), true, 'fehlendes Werkzeug ist rot')
-  } finally {
-    rmSync(ordner, { recursive: true, force: true })
-  }
-}
-
 // Aufgabenliste: die Prüfungen des Jobs 161124563125 (27.12.2026, vor den Bahnen). Nur mit Absicht kürzen.
 const VORHER = [
-  'Cover-Vorschau', 'Entdecken', 'Escape-Stapel', 'Filter-Knopf', 'Filterfenster am Rechner', 'Kachel-Ecken', 'Klick neben das Filterfeld', 'Kopfleiste in Entdecken',
+  'Cover-Vorschau', 'Entdecken', 'Escape-Stapel', 'Filter-Knopf', 'Filterfenster am Rechner', 'Klick neben das Filterfeld', 'Kopfleiste in Entdecken',
   'Such-Icon per Tastatur', 'Such-Icon-Fokus',
 ]
 const namen = (liste) => liste.map((a) => a.name).sort()
 const ALLE = ['woche', 'monat', 'datenbank', 'news', 'entdecken']
-const alle = rechnerAufgaben(ALLE, true)
+const alle = rechnerAufgaben(ALLE)
 assert.deepEqual(namen(alle), VORHER)
-assert.deepEqual(namen(rechnerAufgaben(ALLE)), VORHER.filter((n) => n !== 'Kachel-Ecken'))
 assert.deepEqual(namen(alle.filter((a) => a.allein)), ['Cover-Vorschau', 'Such-Icon-Fokus'], 'CPU-Drossel und Zeitmessung laufen ohne Nebenlast')
 assert.equal(new Set(alle.map((a) => a.lauf)).size, VORHER.length, 'jede Aufgabe hat ihre eigene Prüfung')
 assert.deepEqual(namen(rechnerAufgaben(['woche'])), ['Cover-Vorschau', 'Klick neben das Filterfeld'])

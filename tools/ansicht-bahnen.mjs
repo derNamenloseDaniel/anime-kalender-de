@@ -6,7 +6,6 @@
  *  - Eine rote oder abgebrochene Prüfung hält keine andere auf. Jede druckt ihren Befund am Ende in einem Zug, darum bleibt er am Stück;
  *    „▶“ steht beim Start da, so nennt das Log nach einer Fristüberschreitung die hängende.
  */
-import { spawn } from 'node:child_process'
 
 /** `aufgaben`: { name, lauf, allein? }; `lauf` liefert wahr (rot) oder falsch. Liefert die Namen der roten und die geworfenen Fehler. */
 export async function fahreBahnen(aufgaben, { bahnen = 2, log = console.log, uhr = Date.now } = {}) {
@@ -35,18 +34,4 @@ export async function fahreBahnen(aufgaben, { bahnen = 2, log = console.log, uhr
   await Promise.all(Array.from({ length: bahnen }, bahn))
   for (const a of aufgaben.filter((x) => x.allein)) await einer(a)
   return { rot, fehler }
-}
-
-/** Fährt ein Node-Werkzeug als eigenen Prozess und druckt seine Ausgabe am Stück; wahr, wenn es nicht mit 0 endet. */
-export function fahreWerkzeug(args, log = console.log) {
-  return new Promise((fertig, scheitert) => {
-    let aus = ''
-    const kind = spawn(process.execPath, args, { stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true })
-    for (const strom of [kind.stdout, kind.stderr]) strom.setEncoding('utf8').on('data', (t) => { aus += t })
-    kind.once('error', scheitert)
-    kind.once('close', (code) => {
-      log(`\n${aus.trimEnd()}`)
-      fertig(code !== 0)
-    })
-  })
 }

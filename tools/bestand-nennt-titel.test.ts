@@ -90,7 +90,7 @@ const LOGIK: Fall = {
     'data/dub-confirmed.yaml': [],
     'data/anisearch-eintraege.json': { '900020': { mal: 77 }, '900021': { mal: 78 } },
     'data/kennungen.json': { titel: [] },
-    'data/titel-de.yaml': [{ id: 900003, titleDe: 'Von Hand' }, { id: 900001, titleDe: 'Gut' }],
+    'data/titel-de.yaml': [{ id: 900003, titleDe: 'Von Hand' }, { id: 900001, titleDe: 'Gut' }, { id: -900009, titleDe: 'Film von Hand' }, { id: -900010, titleDe: 'Guter Film' }],
     'data/ohne-synchro-von-hand.yaml': [{ anilistId: 900004, sources: ['https://quelle.example/1'] }, { anilistId: 900007, sources: ['https://quelle.example/1'] }],
     'data/curated/a.yaml': [{ slug: 'kuratiert-5', titleDe: 'Reihe – Staffel 2' }, { slug: 'kuratiert-1', titleDe: 'Reihe – Staffel 3' }],
     [`${D}folgen/index.json`]: [],
@@ -108,8 +108,9 @@ const LOGIK: Fall = {
       titel(BASIS + 900021),
     ],
     [`${D}ohne-synchro.json`]: [titel(900007, { ohneSynchro: true })],
+    [`${D}animationsfilme.json`]: [titel(-900009, { titleDe: 'Aus der Datenbank' }), titel(-900010, { titleDe: 'Guter Film' })],
   },
-  marken: [900002, 900003, 900004, 900005, 900006, 900008, BASIS + 900020],
+  marken: [900002, 900003, 900004, 900005, 900006, 900008, BASIS + 900020, -900009],
 }
 
 /* Cartoons: negative Kennungen; der Bestandsbau stellt sie nicht zurück, der Sammel-PR hält ihren neuen Stand draußen (`tools/pr-quarantaene-probe.mjs`). */

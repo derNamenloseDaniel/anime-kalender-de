@@ -60,12 +60,15 @@ const ECHTE_UHR: BildUhr = { setInterval: (f, ms) => setInterval(f, ms), clearIn
 
 /**
  * Prüft alle `KACHEL_BILD_PRUEFUNG_MS`, ob die frühen Cover im Raster fertig sind (oder die Frist um ist), und ruft dann einmal `frei`; danach läuft kein Zeitgeber mehr.
+ * `gezeichnet`: erst eine Prüfung später. Fertig geladen heißt noch nicht gezeichnet, und was in dieser Lücke anfragt, zählt gegen das größte Bild.
  * Gibt die Aufräumfunktion zurück (hält den Zeitgeber an, ruft `frei` nicht mehr).
  */
-export function beobachteFruehBilder(raster: () => Parameters<typeof fruehBilder>[0], frei: () => void, uhr: BildUhr = ECHTE_UHR): () => void {
+export function beobachteFruehBilder(raster: () => Parameters<typeof fruehBilder>[0], frei: () => void, uhr: BildUhr = ECHTE_UHR, gezeichnet = false): () => void {
   const begonnen = uhr.jetzt()
+  let warte = gezeichnet
   const takt = uhr.setInterval(() => {
     if (!bilderFreigeben(fruehBilder(raster()), uhr.jetzt() - begonnen)) return
+    if (warte) return void (warte = false)
     uhr.clearInterval(takt)
     frei()
   }, KACHEL_BILD_PRUEFUNG_MS)

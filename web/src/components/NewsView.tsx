@@ -1,8 +1,9 @@
-import '../lib/i18n-spaet.ts' // Texte der nachgeladenen Ansichten
-import { useEffect, useMemo, useRef, useState } from 'react'
+import '../lib/i18n-spaet-news.ts' // Texte dieser Ansicht
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useKachelBilderFrei } from '../lib/use-kachel-bilder.ts'
 import { useUeberlaeuft } from '../lib/use-ueberlaeuft.ts'
-import { type NewsEintrag } from '@shared/types.ts'
-import { feedUrl, loadNews, type Dataset } from '../lib/data.ts'
+import { NEWS_TAGE } from '@shared/news-fenster.ts'
+import { feedUrl, type Dataset } from '../lib/data.ts'
 import { useLang } from '../lib/i18n.tsx'
 import { datumKurz } from '../lib/news-text.ts'
 import { todayIso, addDays } from '@shared/time.ts'
@@ -13,8 +14,10 @@ import { PatchnotesKnopf } from './PatchnotesKnopf.tsx'
 import { useGemerkteZahl } from '../lib/reiter-stelle.ts'
 import { AELTERE_SCHRITT_TAGE, type NewsGruppe } from '../lib/news-gruppen.ts'
 import { NewsFilterKnoepfe } from './news-eintrag.tsx'
+import { NewsBilderFrei } from './news-kachel.tsx'
 import { NewsTag } from './news-tag.tsx'
 import { useNewsListe } from '../lib/use-news-liste.ts'
+import { useNewsMeldungen } from '../lib/use-news-meldungen.ts'
 import { useNewsAufklappen } from '../lib/use-news-aufklappen.ts'
 import { Ladeplatz } from './Ladeplatz.tsx'
 
@@ -26,18 +29,28 @@ import { Ladeplatz } from './Ladeplatz.tsx'
  *
  * Quelle sind die Kino-Releases des Datensatzes. Laufende stehen vorn, dann die
  * kommenden nach Starttermin. Eine Karte öffnet das Detail-Panel.
+ *
+ * Zuerst lädt das vorderste Cover (am Handy das größte Bild der Seite), danach die übrigen und die Bilder der Liste (`beiFrei`): Sonst teilen sich
+ * rund siebzig Bilder die Leitung.
  */
 export function KinoKarussell({
   data,
   oeffne,
+  beiFrei,
 }: {
   data: Dataset
   oeffne: (titelId: number) => void
+  beiFrei?: () => void
 }): React.JSX.Element | null {
   const { t } = useLang()
   const leiste = useRef<HTMLUListElement>(null); const ueberlaeuft = useUeberlaeuft(leiste, data)
   const heute = todayIso()
   const filme = useMemo(() => kinoFilme(data, heute), [data, heute])
+  const frei = useKachelBilderFrei(leiste, true)
+  const erstes = filme.find((f) => data.titleById.get(f.titelId)?.coverImage)
+  useEffect(() => {
+    if (frei || !erstes) beiFrei?.()
+  }, [frei, erstes, beiFrei])
 
   if (!filme.length) return null
 
@@ -75,7 +88,7 @@ export function KinoKarussell({
       </div>
       <ul ref={leiste} data-kino="" className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 [scrollbar-width:thin]">
         {filme.map((f) => (
-          <KinoKarte key={f.titelId} film={f} data={data} heute={heute} oeffne={oeffne} kurz={kurz} t={t} />
+          <KinoKarte key={f.titelId} film={f} data={data} heute={heute} bild={f === erstes ? 'zuerst' : frei ? 'frei' : 'wartet'} oeffne={oeffne} kurz={kurz} t={t} />
         ))}
       </ul>
     </div>
@@ -119,7 +132,6 @@ export function KinoKarussell({
  */
 export function NewsView({ data, oeffne }: { data: Dataset; oeffne: (titelId: number) => void }): React.JSX.Element {
   const { t } = useLang()
-  const [meldungen, setMeldungen] = useState<NewsEintrag[] | null>(null)
   const [filter, setFilter] = useState<NewsGruppe | null>(null)
   /*
     **Vorn stehen die letzten 14 Tage, Älteres auf Knopfdruck** (Daniel,
@@ -129,18 +141,11 @@ export function NewsView({ data, oeffne }: { data: Dataset; oeffne: (titelId: nu
   */
   const [aeltereTage, zeigeAeltere] = useGemerkteZahl('news-tage', 0)
   const [gleichOffen, setGleichOffen] = useState<Set<string>>(new Set())
-  const grenze = addDays(todayIso(), -14 - aeltereTage)
+  const grenze = addDays(todayIso(), -NEWS_TAGE - aeltereTage)
+  const [bilderFrei, setBilderFrei] = useState(false)
+  const beiFrei = useCallback(() => setBilderFrei(true), [])
 
-  useEffect(() => {
-    let abgebrochen = false
-    void loadNews().then((liste) => {
-      if (!abgebrochen) setMeldungen(liste)
-    })
-    return () => {
-      abgebrochen = true
-    }
-  }, [])
-
+  const meldungen = useNewsMeldungen(data, aeltereTage > 0)
   const { verlaeufe, jeArt, tage, aeltereGibtEs } = useNewsListe(data, meldungen, grenze, filter)
   const { offen, umschalten } = useNewsAufklappen(oeffne)
 
@@ -157,7 +162,7 @@ export function NewsView({ data, oeffne }: { data: Dataset; oeffne: (titelId: nu
         </Tooltip>
       </div>
       <PatchnotesKnopf stand={data.meta.patchnotesStand} />
-      <KinoKarussell data={data} oeffne={oeffne} />
+      <KinoKarussell data={data} oeffne={oeffne} beiFrei={beiFrei} />
 
       {/* Filterleiste: nur Arten, die wirklich vorkommen (ein leerer Filter ist eine Sackgasse). py-2.5 fängt die 44-px-Trefferfläche (.ak-tz::after) ein, sonst scrollt die Leiste senkrecht; auf dem Handy eine rollbare Reihe statt vier Zeilen Chips. */}
       {meldungen && meldungen.length > 0 && (
@@ -169,19 +174,21 @@ export function NewsView({ data, oeffne }: { data: Dataset; oeffne: (titelId: nu
       {!meldungen && <Ladeplatz />}
       {meldungen && !tage.length && <p className="text-sm text-ak-leise">{t('news.leer')}</p>}
 
-      {tage.map(([tag, alle]) => (
-        <NewsTag
-          key={tag}
-          tag={tag}
-          alle={alle}
-          offen={offen}
-          gleichOffen={gleichOffen.has(tag)}
-          schalteGleich={() => setGleichOffen((alt) => { const neu = new Set(alt); if (!neu.delete(tag)) neu.add(tag); return neu })}
-          umschalten={umschalten}
-          oeffne={oeffne}
-          verlaeufe={verlaeufe}
-        />
-      ))}
+      <NewsBilderFrei value={bilderFrei}>
+        {tage.map(([tag, alle]) => (
+          <NewsTag
+            key={tag}
+            tag={tag}
+            alle={alle}
+            offen={offen}
+            gleichOffen={gleichOffen.has(tag)}
+            schalteGleich={() => setGleichOffen((alt) => { const neu = new Set(alt); if (!neu.delete(tag)) neu.add(tag); return neu })}
+            umschalten={umschalten}
+            oeffne={oeffne}
+            verlaeufe={verlaeufe}
+          />
+        ))}
+      </NewsBilderFrei>
 
       {aeltereGibtEs && (
         <button

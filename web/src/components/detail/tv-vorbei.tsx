@@ -23,8 +23,8 @@ export const tvVorbeiGruppen = (liste: TvZuletzt[]): Array<readonly [string, 'tv
 export function tvVorbeiPillen(liste: TvZuletzt[], titel: string, today: string, satz: string): ReactElement[] {
   if (!liste.length) return []
   return [
-    ...liste.map(({ release, text }) => (
-      <TerminZeile key={`${release.slug}|vorbei`} release={release} titel={titel} today={today} tvText={{ text, premiere: false }} />
+    ...liste.map(({ release, text, termin }) => (
+      <TerminZeile key={`${release.slug}|vorbei`} release={release} titel={titel} today={today} tvText={{ text, termin, premiere: false, vorbei: true }} />
     )),
     <p key="tv-vorbei-satz" className="py-1 text-t4 text-ak-leise">{satz}</p>,
   ]

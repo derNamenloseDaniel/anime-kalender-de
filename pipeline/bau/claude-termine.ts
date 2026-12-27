@@ -10,6 +10,7 @@ import { discIndexLaden, type DiscIndex } from '../lib/disc-ean.ts'
 import { bekannteDiscSlugs } from '../lib/disc-ohne-produktseite.ts'
 import { ergaenzeProtokoll, LESER_DATEI, leserFuerBau, leserScharf, leserZeile, schattenLauf, type LeserEintrag, type LeserLauf, type LeserProtokoll } from '../lib/anime2you-leser.ts'
 import { istClaudeLesung } from '../lib/claude-lesung.ts'
+import { mitWiderspruechen } from '../lib/anime2you-bestand.ts'
 import { quellenName } from '../lib/meldungen.ts'
 import { todayIso } from '../../shared/time.ts'
 import type { Release, Title } from '../../shared/types.ts'
@@ -27,7 +28,9 @@ export function termineAusClaude(
   lies: typeof readJson = readJson,
   scharf: ReturnType<typeof leserScharf> = leserScharf(),
 ): { releases: Release[]; nichtZugeordnet: NichtZugeordnet[]; leser: LeserLauf } {
-  const bestand = lies<Bestand>('data/proposals/anime2you-extraktion.json', { gelesen: {}, vorschlaege: [] })
+  const gespeichert = lies<Bestand>('data/proposals/anime2you-extraktion.json', { gelesen: {}, vorschlaege: [] })
+  /* Die gespeicherten Uhrzeit-Warnungen stammen vom letzten Lesen neuer Artikel: hier gilt die heutige Regel. */
+  const bestand = { ...gespeichert, vorschlaege: mitWiderspruechen(gespeichert.vorschlaege) }
   const roh = lies<{ aussagen?: LeserEintrag[] }>('data/proposals/aussagen.json', {}).aussagen
   const aussagen = (Array.isArray(roh) ? roh : []).flatMap((e) => (e?.ergebnis?.quelle ? [e.ergebnis] : []))
   const heute = todayIso()

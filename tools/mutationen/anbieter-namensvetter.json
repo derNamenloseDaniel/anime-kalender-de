@@ -27,5 +27,5 @@
   {"name":"regeln-seite-namensvetter.ts:35 fünf Jahre genügen nicht","aenderungen":[{"datei":"tools/daten-detektiv/regeln-seite-namensvetter.ts","zeile":35,"suche":">= NAMENSVETTER_JAHRE","ersetze":"> NAMENSVETTER_JAHRE"}],"tests":["npx tsx tools/daten-detektiv-regeln-namensvetter.test.ts"]},
   {"name":"regeln-seite-namensvetter.ts:43 nur Anime","aenderungen":[{"datei":"tools/daten-detektiv/regeln-seite-namensvetter.ts","zeile":43,"suche":", ...b.cartoons","ersetze":""}],"tests":["npx tsx tools/daten-detektiv-regeln-namensvetter.test.ts"]},
   {"name":"regeln-seite-namensvetter.ts:45 nur der ältere wird geprüft","aenderungen":[{"datei":"tools/daten-detektiv/regeln-seite-namensvetter.ts","zeile":45,"suche":"nurVomAnderen(a, c) ? [a, c] : [c, a]","ersetze":"[a, c]"}],"tests":["npx tsx tools/daten-detektiv-regeln-namensvetter.test.ts"]},
-  {"name":"seiten-liste.ts:38 die Regel läuft nicht täglich","aenderungen":[{"datei":"tools/daten-detektiv/seiten-liste.ts","zeile":38,"suche":", anbieterVomNamensvetter(b)]","ersetze":"]"}],"tests":["npx tsx tools/daten-detektiv-regeln-namensvetter.test.ts"]}
+  {"name":"seiten-liste.ts:39 die Regel läuft nicht täglich","aenderungen":[{"datei":"tools/daten-detektiv/seiten-liste.ts","zeile":39,"suche":", anbieterVomNamensvetter(b), ","ersetze":", "}],"tests":["npx tsx tools/daten-detektiv-regeln-namensvetter.test.ts"]}
 ]

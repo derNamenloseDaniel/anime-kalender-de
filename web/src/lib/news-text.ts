@@ -6,6 +6,7 @@ import { omuDatumText, synchroOhneTagWas } from '@shared/ankuendigung.ts'
 import { folgenProWoche } from '@shared/folgenrhythmus.ts'
 import { taktKurz, taktSatz } from '@shared/takt-text.ts'
 import { endeKurz } from '@shared/preisaktion.ts'
+import { gruppeVon, type NewsGruppe } from './news-gruppen.ts'
 
 /**
  * **Der Satz zu einer Meldung — für die Nachrichtenseite und den RSS-Feed.**
@@ -35,9 +36,15 @@ export function anbieterDerMeldung(m: Pick<NewsMeldung, 'platform' | 'anbieter' 
   return m.kanal ? `${name} (${m.kanal})` : name
 }
 
-/** Die Beschriftung der Art-Pille: „Angekündigt · neuer Anbieter", wo der Titel schon bei einem anderen Anbieter auf Deutsch läuft. */
+/** „Neu bei Prime Video": Den Titel gab es anderswo schon auf Deutsch, neu ist nur der Anbieter (Daniel, 27.12.2026: oft liest man nur die Pille). */
+const neuBei = (m: NewsMeldung): string => {
+  const anbieter = anbieterDerMeldung(m)
+  return anbieter ? t('news.neuBei', { anbieter }) : t('news.art.neuBei')
+}
+
+/** Die Beschriftung der Art-Pille; „Neu auf Deutsch" nur bei der ersten deutschen Fassung. */
 export const artLabel = (m: NewsMeldung): string =>
-  t(m.omu === 'synchro-erwartet' ? 'news.art.synchroErwartet' : m.frueher ? 'news.art.wieder' : m.art === 'angekuendigt' && m.weiterer ? 'news.art.angekuendigtNeuerAnbieter' : (`news.art.${m.art}` as never))
+  gruppeVon(m) === 'neuBei' ? neuBei(m) : t(m.omu === 'synchro-erwartet' ? 'news.art.synchroErwartet' : m.frueher ? 'news.art.wieder' : m.art === 'angekuendigt' && m.weiterer ? 'news.art.angekuendigtNeuerAnbieter' : (`news.art.${m.art}` as never))
 
 /**
  * **Beide Daten offen nennen** (Daniel, 05.10.2026): Der Eintrag trägt den Tag, an dem wir die Meldung veröffentlichen; war die Quelle älter, steht ihr Tag dabei —
@@ -47,6 +54,13 @@ function lautQuelle(m: NewsMeldung, am?: string): string {
   if (!am || (m.art !== 'angekuendigt' && m.art !== 'disc' && m.art !== 'kino')) return ''
   const frueh = (m.belege ?? []).filter((b) => b.veroeffentlichtAm && b.veroeffentlichtAm < am).sort((a, b) => a.veroeffentlichtAm!.localeCompare(b.veroeffentlichtAm!))[0]
   return frueh ? ` ${t('news.lautQuelle', { quelle: frueh.name, datum: datumKurz(frueh.veroeffentlichtAm!) })}` : ''
+}
+
+/** Die Beschriftung für mehrere Meldungen einer Gruppe: ein Anbieter mit Namen, mehrere als Zahl. */
+export function gruppenLabel(gruppe: NewsGruppe, meldungen: NewsMeldung[]): string {
+  if (gruppe !== 'neuBei') return t(`news.art.${gruppe}`)
+  const anbieter = new Set(meldungen.map(neuBei))
+  return anbieter.size === 1 ? [...anbieter][0]! : t('news.neuBeiMehreren', { n: anbieter.size })
 }
 
 /** Der ausführliche Satz — auf der Seite im aufgeklappten Bereich, im Feed als Eintrag; mit `am` (Tag des Eintrags) nennt er das ältere Quelldatum. */
@@ -112,7 +126,7 @@ export function newsKurz(m: NewsMeldung): string {
   const datum = m.datum ? datumKurz(m.datum) : ''
   switch (m.art) {
     case 'neu':
-      if (m.weiterer) return t('news.kurz.auchBei', { anbieter })
+      if (m.weiterer) return t('news.kurz.auchBei')
       return anbieter ? t('news.kurz.neu', { anbieter }) : t('news.art.neu')
     case 'folgen':
     case 'nachgereicht':

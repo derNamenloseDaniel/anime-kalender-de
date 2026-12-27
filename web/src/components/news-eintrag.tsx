@@ -1,11 +1,12 @@
 /** Bausteine der News-Seite: Eintragszeile mit aufklappbaren Meldungen und die Filterknöpfe je Art. */
 import { Fragment, type Dispatch, type SetStateAction } from 'react'
-import { type NewsArt, type NewsEintrag, type NewsMeldung } from '@shared/types.ts'
+import { type NewsEintrag, type NewsMeldung } from '@shared/types.ts'
 import { istLink, hostVon } from '@shared/quelle.ts'
 import { QuellenKnopf } from './beleg-dialog.tsx'
 import type { Stand, Verlaeufe } from '../lib/news-verlauf.ts'
 import { NEWS_FARBE } from './news-farben.ts'
-import { artLabel, newsKurz, newsSatz } from '../lib/news-text.ts'
+import { artLabel, gruppenLabel, newsKurz, newsSatz } from '../lib/news-text.ts'
+import { artDerGruppe, gruppeVon, type NewsGruppe } from '../lib/news-gruppen.ts'
 import { AbgeloestHinweis } from './news-abgeloest.tsx'
 import { NachtragText } from './news-nachtrag.tsx'
 import { Klapptext } from './klapptext.tsx'
@@ -19,7 +20,7 @@ interface NewsEintragInhaltProps {
   auf: boolean
   erste: NewsMeldung
   t: Translate
-  arten: (readonly [NewsArt, number])[]
+  arten: (readonly [NewsGruppe, number])[]
   sortiert: NewsMeldung[]
   oeffne: (titelId: number) => void
   verlaeufe: Verlaeufe
@@ -97,11 +98,12 @@ function ArtChips({ arten, sortiert, t }: Pick<NewsEintragInhaltProps, 'arten' |
   return (
     <>
       {arten.map(([a, n]) => {
-        const weg = sortiert.every((m) => m.art !== a || m.zurueckgezogen)
+        const dieser = sortiert.filter((m) => gruppeVon(m) === a)
+        const weg = dieser.every((m) => m.zurueckgezogen)
         return (
           <Fragment key={a}>
-            <span className={`shrink-0 rounded px-1.5 py-px text-[11px] ${weg ? 'bg-ak-flaeche-2 text-ak-leise line-through' : NEWS_FARBE[a]}`}>
-              {t(`news.art.${a}`)}
+            <span className={`max-w-full shrink-0 truncate rounded px-1.5 py-px text-[11px] ${weg ? 'bg-ak-flaeche-2 text-ak-leise line-through' : NEWS_FARBE[artDerGruppe(a)]}`}>
+              {gruppenLabel(a, dieser)}
               {n > 1 && <span className="ml-1 tabular-nums">{n}</span>}
             </span>
             {weg && <span className="shrink-0 text-[11px] text-ak-fehler-text">{t('news.zurueckgezogen')}</span>}
@@ -139,10 +141,10 @@ function NewsMeldungsListe({ e, sortiert, oeffne, verlaeufe }: Pick<NewsEintragI
 }
 
 export function NewsFilterKnoepfe({ setFilter, filter, t, jeArt }: {
-  setFilter: Dispatch<SetStateAction<NewsArt | null>>
-  filter: NewsArt | null
+  setFilter: Dispatch<SetStateAction<NewsGruppe | null>>
+  filter: NewsGruppe | null
   t: Translate
-  jeArt: Map<NewsArt, number>
+  jeArt: Map<NewsGruppe, number>
 }) {
   return (
     <>
@@ -165,7 +167,7 @@ export function NewsFilterKnoepfe({ setFilter, filter, t, jeArt }: {
           onClick={() => setFilter(filter === a ? null : a)}
           aria-pressed={filter === a}
           className={`ak-tz shrink-0 rounded-full px-2.5 py-1 text-xs whitespace-nowrap transition ${
-            filter === a ? GEWAEHLT : `hover:ring-1 hover:ring-inset hover:ring-ak-leise ${NEWS_FARBE[a]}`
+            filter === a ? GEWAEHLT : `hover:ring-1 hover:ring-inset hover:ring-ak-leise ${NEWS_FARBE[artDerGruppe(a)]}`
           }`}
         >
           {t(`news.art.${a}`)} <span className="tabular-nums">{jeArt.get(a)}</span>
@@ -184,10 +186,10 @@ const GEWAEHLT = 'bg-ak-gewaehlt font-bold text-ak-auf-gewaehlt'
  * wieder. Sie ist zugleich die Rangfolge: Was hier vorn steht, formuliert die
  * Satzzeile der Übersicht.
  */
-export const ARTEN = ['neu', 'angekuendigt', 'nachgetragen', 'verspaetet', 'nachgereicht', 'rhythmus', 'takt', 'offiziell', 'aktion', 'kino', 'disc', 'folgen'] as const satisfies readonly NewsArt[]
+export const ARTEN = ['neu', 'neuBei', 'angekuendigt', 'nachgetragen', 'verspaetet', 'nachgereicht', 'rhythmus', 'takt', 'offiziell', 'aktion', 'kino', 'disc', 'folgen'] as const satisfies readonly NewsGruppe[]
 
-/* Fehlt eine `NewsArt` in `ARTEN`, ist diese Zuweisung ein Typfehler (sonst ohne Chip und mit Rang -1). */
-const _artenVollstaendig: Exclude<NewsArt, (typeof ARTEN)[number]> extends never ? true : never = true
+/* Fehlt eine `NewsGruppe` in `ARTEN`, ist diese Zuweisung ein Typfehler (sonst ohne Chip und mit Rang -1). */
+const _artenVollstaendig: Exclude<NewsGruppe, (typeof ARTEN)[number]> extends never ? true : never = true
 void _artenVollstaendig
 
 /**

@@ -20,6 +20,7 @@
  * ist der Mangel, den man auf einem Bild am leichtesten übersieht.
  *
  * Am Rechner laufen die Prüfungen mit eigenem Browser neben den Bildern in zwei Bahnen (`ansicht-bahnen.mjs`).
+ *         --bahnen: ohne die Prüfungen, die allein laufen müssen; --allein: nur diese (zwei Jobs der PR-Kette, 27.12.2026)
  */
 import { chromium } from 'playwright'
 import { readFile } from 'node:fs/promises'
@@ -673,7 +674,10 @@ export async function laufe(argv, { fahre = fahreBahnen, prozess = process, log 
   const ansichten = gewaehlt.length ? gewaehlt : ALLE
   const HANDY = argv.includes('--handy')
   const bilder = { name: 'Ansichten', lauf: () => pruefeAnsichten(ansichten, HANDY) }
-  const { rot, fehler } = await fahre([bilder, ...(HANDY ? [] : rechnerAufgaben(ansichten))])
+  const gewuenscht = (a) => (argv.includes('--allein') ? !!a.allein : !(argv.includes('--bahnen') && a.allein))
+  const aufgaben = [bilder, ...(HANDY ? [] : rechnerAufgaben(ansichten))].filter(gewuenscht)
+  if (!aufgaben.length) throw new Error(`Keine Prüfung gewählt: ${argv.join(' ')}`)
+  const { rot, fehler } = await fahre(aufgaben)
   log(rot.length ? `\n  ✕ etwas stimmt nicht — siehe oben: ${rot.join(', ')}` : '\n  ok  keine Überbreite, keine Fehler')
   if (rot.length) prozess.exitCode = 1
   /* Der Browser einer abgebrochenen Prüfung ist noch offen und hielte den Prozess am Leben. */

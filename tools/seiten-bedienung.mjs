@@ -13,6 +13,7 @@ import { existsSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { laden, neueSeite, starteBrowser, vermerkt } from './seiten-bedienung/seite.mjs'
+import { pruefeFilterBleibt } from './seiten-bedienung/filterfenster.mjs'
 import { pruefeLayout } from './seiten-bedienung/layout.mjs'
 import { bedieneAnsicht } from './seiten-bedienung/bedienen.mjs'
 import { titelAus, tvTitelAus } from './seiten-bedienung/titel.mjs'
@@ -246,6 +247,11 @@ async function main() {
   const liste = tagesliste(umfeld, ergebnis, titel, tvTitelAus(dist, heute), nur)
   const ausgelassen = await abarbeiten(liste, umfeld.ende, ergebnis)
   if (!nur) ergebnis.melde('Verpasst', 390, await pruefeVerpasstGleich(browser, dist, titel.map((t) => t.id)))
+  /* Täglich, auch wenn die Zeit für die Aufträge aus ist; allein mit `--nur Filterfenster`. */
+  if (!nur || nur === 'Filterfenster') {
+    ergebnis.geprueft('Filterfenster', 390)
+    ergebnis.melde('Filterfenster', 390, await pruefeFilterBleibt(browser, dist))
+  }
   await browser.close()
   const zeilen = bericht(ergebnis)
   console.log(zeilen.join('\n'))

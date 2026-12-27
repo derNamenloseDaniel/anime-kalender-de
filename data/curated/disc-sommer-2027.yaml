@@ -1,0 +1,27 @@
+# Disc-Termine Mai und Juni 2027 (N150, gelesen 27.12.2026).
+# Anime2You 1072337 (17.11.2026), Verschiebungstabelle: „Pokémon – Staffel 6 bis 9 (Limitierte Komplettbox) | 18.12. | 28.05.“ und „… Staffel 10 bis 13 … | 18.12. | 25.06.“ (alt, neu).
+# Staffelbereiche übernimmt die Automatik nicht, darum von Hand. Der Eintrag hängt am Titel der ersten Staffel der Box. Kaufweg: Produktseite im Shop, im Artikel verlinkt.
+
+- slug: pokemon-rubin-und-saphir-staffel-6-9-dvd
+  anilistId: 1564
+  titleDe: "Pokémon: Rubin und Saphir – Staffel 6 bis 9"
+  platform: disc
+  releaseType: disc
+  publisher: "polyband anime"
+  edition: "Limitierte Komplettbox, DVD"
+  hinweis: "Die Box umfasst die Staffeln 6 bis 9."
+  schedule: { firstEpisodeDate: "2027-05-28" }
+  buyUrl: https://shop.polyband.de/Pokemon-Die-TV-Serie-Rubin-und-Saphir-Staffel-6-9-Generation-3-LTD.-DVD/7777455POY
+  sources: [https://www.anime2you.de/news/1072337/animoon-polyband-20-disc-verschiebungen/]
+
+- slug: pokemon-diamant-und-perl-staffel-10-13-dvd
+  anilistId: 1565
+  titleDe: "Pokémon: Diamant und Perl – Staffel 10 bis 13"
+  platform: disc
+  releaseType: disc
+  publisher: "polyband anime"
+  edition: "Limitierte Komplettbox, DVD"
+  hinweis: "Die Box umfasst die Staffeln 10 bis 13."
+  schedule: { firstEpisodeDate: "2027-06-25" }
+  buyUrl: https://shop.polyband.de/Pokemon-Die-TV-Serie-Diamant-und-Perl-Staffel-10-13-Generation-4-LTD.-DVD/7777456POY
+  sources: [https://www.anime2you.de/news/1072337/animoon-polyband-20-disc-verschiebungen/]

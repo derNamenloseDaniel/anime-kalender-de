@@ -126,63 +126,7 @@
   ]
  },
  {
-  "name": "anime2you-produktzusatz.ts:63 Band im Titel zaehlt nicht",
-  "tests": [
-   "npx tsx pipeline/check-disc-band-im-namen.ts"
-  ],
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/anime2you-produktzusatz.ts",
-    "zeile": 63,
-    "suche": "if (volNummer(titel) !== undefined) return",
-    "ersetze": "if (false) return"
-   }
-  ]
- },
- {
-  "name": "anime2you-produktzusatz.ts:66 zwei Baende: der erste gilt",
-  "tests": [
-   "npx tsx pipeline/check-disc-band-im-namen.ts"
-  ],
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/anime2you-produktzusatz.ts",
-    "zeile": 66,
-    "suche": "dahinter.size === 1 ?",
-    "ersetze": "dahinter.size >= 1 ?"
-   }
-  ]
- },
- {
-  "name": "anime2you-produktzusatz.ts:66 Satz ohne Titel zaehlt",
-  "tests": [
-   "npx tsx pipeline/check-disc-band-im-namen.ts"
-  ],
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/anime2you-produktzusatz.ts",
-    "zeile": 66,
-    "suche": "!dahinter.size && zitat.includes(`»${titel}«`)",
-    "ersetze": "!dahinter.size"
-   }
-  ]
- },
- {
-  "name": "anime2you-produktzusatz.ts:66 Satzweg entfaellt",
-  "tests": [
-   "npx tsx pipeline/check-disc-band-im-namen.ts"
-  ],
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/anime2you-produktzusatz.ts",
-    "zeile": 66,
-    "suche": "? bandImSatz(zitat) : undefined",
-    "ersetze": "? undefined : undefined"
-   }
-  ]
- },
- {
-  "name": "anime2you-produktzusatz.ts:65 Staffel zwischen Titel und Band nicht erlaubt",
+  "name": "anime2you-produktzusatz.ts:65 Band im Titel zaehlt nicht",
   "tests": [
    "npx tsx pipeline/check-disc-band-im-namen.ts"
   ],
@@ -190,6 +134,62 @@
    {
     "datei": "pipeline/lib/anime2you-produktzusatz.ts",
     "zeile": 65,
+    "suche": "if (volNummer(titel) !== undefined) return",
+    "ersetze": "if (false) return"
+   }
+  ]
+ },
+ {
+  "name": "anime2you-produktzusatz.ts:68 zwei Baende: der erste gilt",
+  "tests": [
+   "npx tsx pipeline/check-disc-band-im-namen.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/anime2you-produktzusatz.ts",
+    "zeile": 68,
+    "suche": "dahinter.size === 1 ?",
+    "ersetze": "dahinter.size >= 1 ?"
+   }
+  ]
+ },
+ {
+  "name": "anime2you-produktzusatz.ts:68 Satz ohne Titel zaehlt",
+  "tests": [
+   "npx tsx pipeline/check-disc-band-im-namen.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/anime2you-produktzusatz.ts",
+    "zeile": 68,
+    "suche": "!dahinter.size && zitat.includes(`»${titel}«`)",
+    "ersetze": "!dahinter.size"
+   }
+  ]
+ },
+ {
+  "name": "anime2you-produktzusatz.ts:68 Satzweg entfaellt",
+  "tests": [
+   "npx tsx pipeline/check-disc-band-im-namen.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/anime2you-produktzusatz.ts",
+    "zeile": 68,
+    "suche": "? bandImSatz(zitat) : undefined",
+    "ersetze": "? undefined : undefined"
+   }
+  ]
+ },
+ {
+  "name": "anime2you-produktzusatz.ts:67 Staffel zwischen Titel und Band nicht erlaubt",
+  "tests": [
+   "npx tsx pipeline/check-disc-band-im-namen.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/anime2you-produktzusatz.ts",
+    "zeile": 67,
     "suche": "(?:\\\\s*[–-]\\\\s*Staffel \\\\d{1,2})?",
     "ersetze": ""
    }
@@ -378,15 +378,14 @@
   ]
  },
  {
-  "name": "anime2you-uebernahme.ts:177 Claude-Name ohne Band",
+  "name": "anime2you-uebernahme.ts:193 Claude-Name ohne Band",
   "tests": [
    "npx tsx pipeline/check-disc-band-im-namen.ts"
   ],
   "aenderungen": [
    {
     "datei": "pipeline/lib/anime2you-uebernahme.ts",
-    "zeile": 177,
-    "suche": "(platform === 'disc' ? bandZusatz(v.titel, v.zitat) : '')",
+    "suche": "(platform === 'disc' ? bandZusatz(z?.name ?? v.titel, v.zitat) : '')",
     "ersetze": "''"
    }
   ]

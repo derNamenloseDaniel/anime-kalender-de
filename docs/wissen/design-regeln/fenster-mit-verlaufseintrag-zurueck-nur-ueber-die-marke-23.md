@@ -1,3 +1,5 @@
 ## Fenster mit Verlaufseintrag: Zurück nur über die Marke (23.11.2026)
 
 `useVerlaufEintrag` (Filterfenster, Cover groß) markiert den Eintrag vor dem Fenster (`vorFenster`); nur ein Zurück dorthin schließt. Die alte Prüfung „Eintrag weg und Adresse gleich“ schloss das Filterfenster in der Datenbank beim dritten Klick auf einen Chip (kw → xkw → ohne: die Adresse kehrt zum Wert beim Öffnen zurück). Wächter: `pipeline/check-verlauf-eintrag.ts` (Verlaufsspeicher wie im Browser, Hash-Wechsel feuert popstate). Neues Fenster mit Verlaufseintrag nimmt den Hook, keine eigene popstate-Logik.
+
+**Die Wahl bleibt (27.12.2026):** Seit PR 5986 ersetzt ein Chip im Fenster die Adresse des Fenster-Eintrags; das Schließen ging trotzdem einen Eintrag zurück und warf den Filter weg. Jetzt bleibt der Eintrag stehen, wenn sich die Adresse geändert hat, und beim Zurück bekommt der Eintrag davor die neue Adresse (`wahlUebernehmen`, vom Router vor dem Lesen gerufen: Hörer am `window` feuern in der Reihenfolge der Anmeldung, `capture` zählt dort nicht). Wächter: `pipeline/check-filter-bleibt.ts`, täglich `tools/seiten-bedienung/filterfenster.mjs`.

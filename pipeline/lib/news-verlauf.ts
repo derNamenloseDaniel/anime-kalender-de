@@ -193,7 +193,7 @@ function terminAussage(titelId: number, platform: PlatformId | undefined, art: N
 
 /**
  * **Hängt derselbe Termin jetzt am richtigen Titel derselben Reihe, ist er nicht zurückgezogen** (27.12.2026, THE ONE PIECE: der Artikel zum Reboot hing
- * an der Serie von 1999): gleiche Reihe, gleicher Anbieter, gleicher Tag, gleicher Artikel. Die Ankündigung steht dann am anderen Titel.
+ * an der Serie von 1999): gleiche Reihe, gleicher Anbieter, gleicher Tag, gleicher Artikel. Die Ankündigung steht dann am anderen Titel, mit dem Tag, an dem sie zuerst dastand.
  */
 function artikelAussage(wurzel: number, m: { platform?: PlatformId; art: NewsArt; datum?: string; quelle?: string }): string {
   return istTermin(m.art) && m.platform && m.quelle ? `${wurzel}|${m.platform}|${tag(m.datum)}|${m.quelle}` : ''
@@ -232,7 +232,7 @@ function verlaufsKette({
   const raus: DatiertNews[] = []
   const geltend = new Set([...jetztProRelease.values()].flat().map((n) => terminAussage(n.titel.id, n.platform, n.art, n.datum)))
   geltend.delete('')
-  const imArtikel = new Set([...jetztProRelease.values()].flat().map((n) => artikelAussage(n.titel.franchiseId ?? n.titel.id, n)))
+  const imArtikel = new Map([...jetztProRelease.values()].flat().map((n) => [artikelAussage(n.titel.franchiseId ?? n.titel.id, n), n]))
   imArtikel.delete('')
   for (const [release, kette] of Object.entries(vergangen)) {
     const aktuell = jetztProRelease.get(release) ?? []
@@ -247,7 +247,11 @@ function verlaufsKette({
       /* „Nachgereicht“ unter einer Kennung, die es nicht mehr gibt, zählt wie ihr Termin: Die neue Ankündigung nennt den Tag (Black Clover). */
       const art = alt.art === 'nachgereicht' && !kennungen.has(release) ? 'angekuendigt' : alt.art
       if (!nachfolger && geltend.has(terminAussage(alt.titelId, alt.platform, art, alt.datum))) continue
-      if (!nachfolger && imArtikel.has(artikelAussage(alt.wurzel, alt))) continue
+      const umgehaengt = nachfolger ? undefined : imArtikel.get(artikelAussage(alt.wurzel, alt))
+      if (umgehaengt) {
+        umgehaengt.am = alt.am < umgehaengt.am ? alt.am : umgehaengt.am
+        continue
+      }
       const umgezogen = !nachfolger && alt.platform === 'disc' && istTermin(alt.art) ? verschoben(alt.titelId, tag(alt.datum)) : undefined
       const ersetzt = nachfolger ? { datum: nachfolger.datum, release, quelle: nachfolger.quelle } : umgezogen
       raus.push({

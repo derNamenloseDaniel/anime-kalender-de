@@ -189,6 +189,10 @@ try {
   const jetzt = (aus: Partial<DatiertNews> = {}, titel: object = { id: NEU, franchiseId: ALT }): DatiertNews => ({ art: 'angekuendigt', platform: 'netflix', datum: '2027-02-04', release: 'auto-171630-netflix', quelle, am: '2026-12-02', titel, schluessel: 'x', ...aus }) as unknown as DatiertNews
   const zurueck = (m: DatiertNews, vorher: TerminVerlauf = alt) => pflegeTerminverlauf({ datiert: [m], nachId: new Map(), historie: { termine: { 'auto-21-netflix': [vorher] } }, vorherige: [], name: (t) => String(t.id), wurzel: (t) => t.franchiseId ?? t.id, grenze: '2026-11-01', heute: HEUTE, nurOriginalton: new Set() }).filter((x) => x.zurueckgezogen).length
   pruefe('derselbe Artikel, Tag und Anbieter am Titel derselben Reihe: nicht „zurückgezogen“', zurueck(jetzt()) === 0)
+  const [umgezogen, aelter] = [jetzt({ am: HEUTE }), jetzt({ am: '2026-11-30' })]
+  zurueck(umgezogen)
+  zurueck(aelter)
+  pruefe('die Ankündigung behält ihren ersten Tag', umgezogen.am === '2026-12-02' && aelter.am === '2026-11-30', [umgezogen.am, aelter.am])
   const faelle: [string, DatiertNews, TerminVerlauf?][] = [
     ['anderer Artikel', jetzt({ quelle: `${ARTIKEL}9/` })], ['anderer Tag', jetzt({ datum: '2027-02-05' })], ['anderer Anbieter', jetzt({ platform: 'disneyplus' })],
     ['andere Reihe', jetzt({}, { id: 900098 })], ['keine Terminaussage', jetzt({ art: 'verspaetet' })], ['ohne Quelle', jetzt({ quelle: undefined }), { ...alt, quelle: undefined }],

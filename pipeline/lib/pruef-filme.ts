@@ -35,7 +35,7 @@ export function leseFilme(wurzel: string): PruefFilm[] {
 export function ohneGeteilteAdressen(filme: PruefFilm[], andere: readonly Pick<Title, 'streams'>[]): { filme: PruefFilm[]; geteilt: StreamLink[] } {
   const adressen = andere.flatMap((t) => (t.streams ?? []).flatMap((s) => [s.url, s.seite]))
   const belegt = new Set(adressen.filter((u): u is string => Boolean(u)).map(schluesselAdresse))
-  const istGeteilt = (s: StreamLink): boolean => Boolean(s.url) && belegt.has(schluesselAdresse(s.url))
+  const istGeteilt = (s: StreamLink): boolean => belegt.has(schluesselAdresse(s.url))
   return {
     filme: filme.map((t) => ({ ...t, streams: t.streams.filter((s) => !istGeteilt(s)) })),
     geteilt: filme.flatMap((t) => t.streams).filter(istGeteilt),

@@ -18,7 +18,7 @@
   {"name":"Prüflisten zählen den Artikel als Messung","aenderungen":[{"datei":"tools/pruefliste-termin-ohne-weg.mjs","suche":"(b.dub !== undefined && !b.nurArtikel)","ersetze":"(b.dub !== undefined)","zeile":12}],"tests":["node tools/nur-artikel.test.mjs"]},
   {"name":"Wiedervorlage schließt der Artikel","aenderungen":[{"datei":"tools/verdacht.mjs","suche":"b.nurArtikel ? '' : String(b.checkedAt ?? '')","ersetze":"String(b.checkedAt ?? '')","zeile":231}],"tests":["node tools/nur-artikel.test.mjs"]},
   {"name":"laufende Serie: Artikel gilt als Messtag","aenderungen":[{"datei":"tools/verdacht-ungemessene-folgen.mjs","suche":"b.nurArtikel ? undefined : b.checkedAt","ersetze":"b.checkedAt","zeile":25}],"tests":["node tools/nur-artikel.test.mjs"]},
-  {"name":"Netflix-Liste: Artikel als Prüftag","aenderungen":[{"datei":"tools/extension-offene-liste.mjs","suche":" || b.nurArtikel) continue","ersetze":") continue","zeile":138}],"tests":["node tools/nur-artikel.test.mjs"]},
+  {"name":"Netflix-Liste: Artikel als Prüftag","aenderungen":[{"datei":"tools/extension-offene-liste.mjs","suche":" || b.nurArtikel) continue","ersetze":") continue","zeile":139}],"tests":["node tools/nur-artikel.test.mjs"]},
   {"name":"Zustand: Handbeleg aus Artikel bestätigt","aenderungen":[{"datei":"shared/anbieter-stand.ts","suche":"b.dub === false || b.nurArtikel","ersetze":"b.dub === false","zeile":83}],"tests":["npx tsx pipeline/check-nur-artikel.ts"]},
   {"name":"Zustand: Artikel hebt „nicht da“ auf","aenderungen":[{"datei":"shared/anbieter-stand.ts","suche":"&& !x.nurArtikel ","ersetze":"","zeile":46}],"tests":["npx tsx pipeline/check-nur-artikel.ts"]},
   {"name":"Zustand: Weg mit artikel@ bestätigt","aenderungen":[{"datei":"shared/anbieter-stand.ts","suche":" && !x.dubBeleg?.startsWith('artikel@')","ersetze":"","zeile":46}],"tests":["npx tsx pipeline/check-nur-artikel.ts"]},
@@ -41,5 +41,5 @@
   {"name":"Wächter: auch ein Nein braucht das Feld","aenderungen":[{"datei":"pipeline/lib/nur-artikel.ts","suche":"z.dub === true && !z.nurArtikel","ersetze":"!z.nurArtikel","zeile":19}],"tests":["npx tsx pipeline/check-nur-artikel.ts"]},
   {"name":"Wächter: Feld am Nein erlaubt","aenderungen":[{"datei":"pipeline/lib/nur-artikel.ts","suche":"z.dub !== true || /Tonspuren","ersetze":"/Tonspuren","zeile":20}],"tests":["npx tsx pipeline/check-nur-artikel.ts"]},
   {"name":"Wächter: Feld an gelesener Tonspur erlaubt","aenderungen":[{"datei":"pipeline/lib/nur-artikel.ts","suche":" || /Tonspuren:/.test(note)","ersetze":"","zeile":20}],"tests":["npx tsx pipeline/check-nur-artikel.ts"]},
-  {"name":"check-handbelege warnt nicht","aenderungen":[{"datei":"pipeline/check-handbelege.ts","suche":"artikelMarkeFehler(rohBelege as DubCheck[])","ersetze":"[] as string[]","zeile":408}],"tests":["npx tsx pipeline/check-handbelege-veraltet-lauf.ts"]}
+  {"name":"check-handbelege warnt nicht","aenderungen":[{"datei":"pipeline/check-handbelege.ts","suche":"artikelMarkeFehler(rohBelege as DubCheck[])","ersetze":"[] as string[]","zeile":409}],"tests":["npx tsx pipeline/check-handbelege-veraltet-lauf.ts"]}
 ]

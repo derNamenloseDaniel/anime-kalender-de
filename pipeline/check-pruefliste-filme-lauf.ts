@@ -152,6 +152,7 @@ function pruefeVorher(protokoll: string): void {
   assert.deepEqual(netflix[GETEILT]!.staffeln!.map((s) => s.id), [-7], 'die geteilte Seite steht einmal da, beim Cartoon')
   assert.equal(netflix[NUMMER.netflix.ja]!.staffeln![0]!.film, true)
   assert.match(protokoll, /Filme Netflix: 4 zu messen, 0 warten auf einen Platz, 1 deutsch laut JustWatch \(nicht auf der Liste\), 0 beantwortet, 0 ohne Adresse, 1 an der Adresse/)
+  assert.match(protokoll, /Filme Disney\+: .*, 0 an der Adresse/)
 }
 
 function pruefeNachher(): void {
@@ -172,7 +173,13 @@ async function pruefeWiedervorlage(): Promise<void> {
   inDaten('erneut-melden.yaml', [n.jw, n.ja].map((x) => `- { anilistId: ${id(x)}, platform: disneyplus, seit: '2026-12-28', grund: Probe }\n`).join(''))
   await listen()
   assert.deepEqual(offeneFilme('disneyplus'), [n.ja, n.offen, n.jw].sort())
-  assert.equal(stand('disneyplus').ziele.length, 3)
+  assert.deepEqual([stand('disneyplus').ziele.length, stand('disneyplus').gesamt], [3, 3], 'der Prüfstand zählt den erbetenen Film mit')
+}
+
+/** Ohne `erweitert` bleibt die Liste, wie sie ohne Cartoons und Filme war. */
+async function pruefeSchalter(): Promise<void> {
+  await starte([join(REPO, 'tools/extension-offene-liste.mjs')], { PRUEFLISTE_ERWEITERT: '0' })
+  assert.deepEqual(lies('extension/offene-netflix.js'), {})
 }
 
 try {
@@ -185,6 +192,7 @@ try {
   assert.match(handbelege, /im Datensatz bestätigt : 3\n[^]*korrekt entfernt {7}: 6\n/, 'check:handbelege kennt Film-Kennungen')
   pruefeNachher()
   await pruefeWiedervorlage()
+  await pruefeSchalter()
   console.log('✓ pruefliste-filme-lauf: je Anbieter Ja, Nein, nicht verfügbar, offen und „laut JustWatch“ vom Listeneintrag bis zum Weg')
 } finally {
   rmSync(wurzel, { recursive: true, force: true })

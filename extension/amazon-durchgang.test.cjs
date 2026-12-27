@@ -941,11 +941,14 @@ for (const [text, teil, ort] of [
   vm.runInContext('primeLaufStarten()', w.kontext)
   const nr = (el) => Number(/_s(\d+)$/.exec(el.src)?.[1] ?? (el.src.endsWith('B07VP6VPVR') ? 1 : el.src.slice(-2)))
   const besucht = []
+  /* Der Wortlaut kommt aus den echten Helfern: Ein umformulierter Grund darf die Gruppierung nicht still verfehlen. */
+  const k = w.kontext
+  const abgewiesen = k.akPrimeAbweisungAntwort({ ok: false, abgewiesen: k.akPrimeLeerGrund('✕ in dieser Region nicht mehr verfügbar — melden') })
   while (w.offen().length && w.lauf()?.titel === 'B07VP6VPVR') {
     const el = w.offen()[0]
     const n = nr(el)
     besucht.push(n)
-    const antwort = offen.includes(n) ? {} : { ok: false, gesendet: false, grund: 'nicht gesendet: in dieser Region gesperrt' }
+    const antwort = offen.includes(n) ? {} : { ...abgewiesen, gesendet: false }
     w.ergebnis(el, { hier: asin(n), staffeln, ...antwort })
   }
   pruefe('Shippuden: jede der 24 Staffeln genau einmal besucht', besucht.length === 24 && new Set(besucht).size === 24, besucht)

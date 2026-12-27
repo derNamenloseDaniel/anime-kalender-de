@@ -1,9 +1,9 @@
-import { readJson, writeJson, log } from '../lib/util.ts'
+import { readJson, writeJson, log, warn } from '../lib/util.ts'
 import { alsTitel, type CartoonEintrag } from '../lib/cartoons.ts'
 import { ohneTote } from '../lib/cartoon-aufnahme.ts'
 import { synonymeJeTitel } from '../lib/sammel-titel.ts'
 import type { NichtZugeordnet } from '../lib/sammel-unzugeordnet.ts'
-import { uebernahmeAus, uebernahmeZeile } from '../lib/anime2you-uebernahme.ts'
+import { riegelWarnung, uebernahmeAus, uebernahmeZeile } from '../lib/anime2you-uebernahme.ts'
 import type { Bestand } from '../lib/anime2you-bestand.ts'
 import { ergaenzeProtokoll, LESER_DATEI, leserFuerBau, leserScharf, leserZeile, schattenLauf, type LeserEintrag, type LeserLauf, type LeserProtokoll } from '../lib/anime2you-leser.ts'
 import { istClaudeLesung } from '../lib/claude-lesung.ts'
@@ -41,6 +41,8 @@ export function termineAusClaude(
     synonyme: synonymeJeTitel([...titles.keys()], lies),
   })
   log(uebernahmeZeile(erg.gezaehlt))
+  const amRiegel = riegelWarnung(erg.gezaehlt)
+  if (amRiegel) warn(amRiegel)
   if (erg.releases.length) log(`Aus Claude-Vorschlägen übernommen: ${erg.releases.map((r) => `${r.name} (${r.sender ?? r.platform}, ${r.schedule.firstEpisodeDate})`).join(', ')}`)
   const nichtZugeordnet = [
     ...erg.verluste.map(({ v, grund, text }) => ({ titel: v.titel, artikel: v.quelle, tag: v.datum!, anbieter: [v.plattform ?? ''], quelle: v.leser ? 'Leser' : 'Claude-Lesung', grund: `${grund}: ${text}` })),

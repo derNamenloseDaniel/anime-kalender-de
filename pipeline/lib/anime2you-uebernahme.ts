@@ -25,11 +25,11 @@ import { meintTeil, teilbereich, teilZahlen, type Teilbereich } from './anime2yo
 import { mitFolgenbereich } from './folgenbereich-meldung.ts'
 
 /**
- * Höchstens so viele neue Termine je Lauf aus dieser Quelle. Claude liefert im Schnitt 28 belastbare Termine je Woche (Bericht 05.12.2026), der Bestand
- * hält 90 Tage; 60 deckt den Rückstand der ersten Übernahme (49 fehlende) und gut zwei Wochen Zufluss, verhindert aber, dass eine kaputte
- * Extraktion den Kalender flutet (Vorbild: 10 Auto-Belege je Tag). Der Rest wird mit Grund `riegel` gelistet, nicht still gekappt.
+ * Höchstens so viele Termine aus dieser Quelle. Gezählt wird bei jedem Bau der ganze Bestand der letzten 90 Tage, nicht nur der Zufluss: am 27.12.2026 waren es
+ * 58, mit den Disc-Zeilen aus N147 64, und die alte Grenze 60 hätte drei bestehende Termine der ältesten Artikel gestrichen. 120 ist das Doppelte des Bestands und
+ * hält weiter auf, dass eine kaputte Extraktion den Kalender flutet. Was darüber liegt, steht mit Grund `riegel` in der Verlustliste und als Warnung im Lauf.
  */
-export const HOECHSTENS_JE_LAUF = 60
+export const HOECHSTENS_JE_LAUF = 120
 /** Ein Tag, der mehr als so viele Tage vor dem Artikel liegt, braucht ein Jahr im Zitat (Kaiju No. 8: „07.05.“ im Oktober-Artikel, gemeint 2027). */
 export const JAHRESPROBE_TAGE = 60
 
@@ -297,7 +297,7 @@ export function uebernahmeAus(e: UebernahmeEingabe): UebernahmeErgebnis {
   for (const [i, { v, t, platform, bereich, z }] of kandidaten.entries()) {
     if (i >= (e.hoechstens ?? HOECHSTENS_JE_LAUF)) {
       zaehle(gezaehlt, 'riegel')
-      verluste.push({ v, grund: 'riegel', text: `Höchstens ${e.hoechstens ?? HOECHSTENS_JE_LAUF} neue Termine je Lauf aus dieser Quelle` })
+      verluste.push({ v, grund: 'riegel', text: `Höchstens ${e.hoechstens ?? HOECHSTENS_JE_LAUF} Termine je Lauf aus dieser Quelle` })
       continue
     }
     const grund = releaseAus(v, t, platform, v.datum!, e.heute, sicht.slugs, z)
@@ -317,6 +317,10 @@ export const alsMeldung = (v: GespeicherterVorschlag): Vorschlag => ({
   dates: v.datum ? [{ iso: v.datum, context: v.zitat }] : [],
   ...(v.sprache.startsWith('deutsch') ? { dub: 'zugesagt' } : {}),
 })
+
+/** Der Riegel streicht die ältesten Termine, auch solche, die schon auf der Seite stehen: darum eine Warnung, nicht nur die Zahl im Protokoll. */
+export const riegelWarnung = (z: Record<string, number>): string | undefined =>
+  z.riegel ? `${z.riegel} Termine aus Claude-Vorschlägen am Riegel gestrichen (höchstens ${HOECHSTENS_JE_LAUF}): Extraktion prüfen oder HOECHSTENS_JE_LAUF anheben` : undefined
 
 /** Eine Zeile für das Bauprotokoll: Zahl der Termine und der Verluste mit Gründen. */
 export const uebernahmeZeile = (z: Record<string, number>): string =>

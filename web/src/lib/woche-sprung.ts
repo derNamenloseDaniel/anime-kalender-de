@@ -3,6 +3,7 @@ import { nowHhMm } from '@shared/time.ts'
 import { type ReleaseEvent } from '@shared/types.ts'
 import { minutenTakt } from './minuten-takt.ts'
 import { lesestelleFuehrt, starteWiederherstellungImBrowser } from './lesestelle.ts'
+import { meldeSprung, wocheStehtSchon } from './reiter-stelle.ts'
 
 /**
  * Unterhalb dieser Breite steht ein Tag als einzelne senkrechte Spalte —
@@ -36,8 +37,10 @@ function ersteUhrzeit(): string {
 /** Weich scrollen, außer wer Bewegung abgestellt hat. */
 function scrolleZu(ziel: HTMLElement): void {
   const offset = klebendeUnterkante() + LEAD_PX
+  const top = Math.max(0, ziel.getBoundingClientRect().top + window.scrollY - offset)
+  meldeSprung(top)
   window.scrollTo({
-    top: Math.max(0, ziel.getBoundingClientRect().top + window.scrollY - offset),
+    top,
     // Wer Bewegung abgestellt hat, bekommt keine — und im versteckten Tab
     // liefe eine weiche Bewegung ohnehin nicht.
     behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
@@ -113,6 +116,11 @@ function useSprungBeiAnkunft(
     // Einmal je Ankunft. Wer innerhalb der Woche filtert, blättert oder eine
     // Karte öffnet, soll nicht wieder nach unten gerissen werden.
     if (jumpedFor.current === monday || lesestelleFuehrt(days, jumpedFor, monday)) return
+    /* Rückkehr aus einem anderen Reiter: Die Woche steht schon, wo der Besucher sie verließ. */
+    if (wocheStehtSchon()) {
+      jumpedFor.current = monday
+      return
+    }
     // Auf jeder Breite: Die Poster-Woche steht überall untereinander. Ohne anstehende Karte zählt der Tageskopf.
     const el = landingRef.current ?? document.querySelector<HTMLElement>('[data-heute="1"]')
     if (!el) return

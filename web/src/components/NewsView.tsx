@@ -11,6 +11,7 @@ import { KinoKarte } from './kino-karte.tsx'
 import { Tooltip } from './ui.tsx'
 import { kinoFilme } from '../lib/kino-filme.ts'
 import { PatchnotesKnopf } from './PatchnotesKnopf.tsx'
+import { useGemerkteZahl } from '../lib/reiter-stelle.ts'
 import { AELTERE_SCHRITT_TAGE, type NewsGruppe } from '../lib/news-gruppen.ts'
 import { NewsFilterKnoepfe } from './news-eintrag.tsx'
 import { NewsBilderFrei } from './news-kachel.tsx'
@@ -138,7 +139,7 @@ export function NewsView({ data, oeffne }: { data: Dataset; oeffne: (titelId: nu
     einen button ‚ältere News' anbieten"). Die Filterzähler zählen, was gerade
     gezeigt wird — sonst stünde „Disc 12" über einer Liste mit drei.
   */
-  const [aeltereTage, setAeltereTage] = useState(0)
+  const [aeltereTage, zeigeAeltere] = useGemerkteZahl('news-tage', 0)
   const [gleichOffen, setGleichOffen] = useState<Set<string>>(new Set())
   const grenze = addDays(todayIso(), -NEWS_TAGE - aeltereTage)
   const [bilderFrei, setBilderFrei] = useState(false)
@@ -192,7 +193,7 @@ export function NewsView({ data, oeffne }: { data: Dataset; oeffne: (titelId: nu
       {aeltereGibtEs && (
         <button
           type="button"
-          onClick={() => setAeltereTage((n) => n + AELTERE_SCHRITT_TAGE)}
+          onClick={() => zeigeAeltere(AELTERE_SCHRITT_TAGE)}
           className="ak-tz mt-1 w-full rounded-lg border border-ak-rand py-2 text-sm text-ak-leise transition hover:bg-ak-flaeche-2"
         >
           {t('news.aeltere', { datum: datumKurz(addDays(grenze, -AELTERE_SCHRITT_TAGE)) })}

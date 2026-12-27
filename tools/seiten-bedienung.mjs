@@ -2,7 +2,7 @@
 /**
  * **Die Seite bedienen** (Issue 7883): lädt die gebaute Seite aus `dist/` (ohne Server, `page.route`) in Breiten 320, 390, 820 und 1280,
  * hell und dunkel, und gibt nur Verstöße aus — Knöpfe ohne Wirkung, Überstand, Überdeckung, Knöpfe neben ihrer Pille, Tippziele unter 44 px, Konsolenfehler,
- * Zurück, Escape, Merken über Neuladen, Kalender-Zeichen. Teile in `tools/seiten-bedienung/`.
+ * Zurück, Escape, Merken über Neuladen, Kalender-Zeichen, Stelle je Reiter. Teile in `tools/seiten-bedienung/`.
  *
  * Titel mit kommendem TV-Termin laufen jeden Tag zuerst (`tvAuftraege`). Reicht die Zeit nicht für alles, folgt die Scheibe des Tages (`reihenfolge`), und die Ausgabe nennt das Ausgelassene.
  *
@@ -17,6 +17,7 @@ import { pruefeFilterBleibt } from './seiten-bedienung/filterfenster.mjs'
 import { pruefeLayout } from './seiten-bedienung/layout.mjs'
 import { bedieneAnsicht } from './seiten-bedienung/bedienen.mjs'
 import { titelAus, tvTitelAus } from './seiten-bedienung/titel.mjs'
+import { pruefeScrollStelle } from './seiten-bedienung/scroll-stelle.mjs'
 import { pruefeEscape, pruefeKalenderZeichen, pruefeMerken, pruefeVerpasstGleich, pruefeZurueck } from './seiten-bedienung/verhalten.mjs'
 
 export const BREITEN = [320, 390, 820, 1280]
@@ -72,13 +73,14 @@ export function sammler() {
 }
 
 /**
- * Jeder siebte Auftrag bildet eine Scheibe; die Scheibe des Tages läuft zuerst, danach alles Übrige in der gewohnten Folge.
+ * Aufträge mit `taeglich` laufen immer als erste. Von den übrigen bildet jeder siebte eine Scheibe; die Scheibe des Tages kommt zuerst, danach alles Übrige in der gewohnten Folge.
  * Schafft jeder Lauf mindestens die Scheibe, ist nach einer Woche jeder Auftrag dran gewesen.
  */
 export function reihenfolge(liste, heute) {
   const tag = (Date.parse(heute) / 86_400_000) % SCHEIBEN
   const dran = (_, i) => i % SCHEIBEN === tag
-  return [...liste.filter(dran), ...liste.filter((a, i) => !dran(a, i))]
+  const uebrige = liste.filter((a) => !a.taeglich)
+  return [...liste.filter((a) => a.taeglich), ...uebrige.filter(dran), ...uebrige.filter((a, i) => !dran(a, i))]
 }
 
 /** „Woche 1280, Titelpanel 390 ×12“ */
@@ -183,6 +185,7 @@ function verhaltenAuftraege(umfeld, ergebnis, titel) {
   })
   const laufend = titel.filter((t) => t.gruppe === 'laufend')
   return [390, 1280].flatMap((breite) => [
+    { ...einer('Scroll-Stelle', breite, (s) => pruefeScrollStelle(s)), taeglich: true },
     einer('Zurück', breite, (s) => pruefeZurueck(s, ['#/woche', '#/monat', '#/datenbank', '#/news', '#/saison', '#/verpasst'])),
     einer('Escape', breite, (s) => pruefeEscape(s, `#/datenbank?t=${titel[0].id}`)),
     einer('Merken', breite, (s) => pruefeMerken(s, (laufend[0] ?? titel[0]).id)),
@@ -220,7 +223,7 @@ export function tagesliste(umfeld, ergebnis, titel, tvTitel, nur) {
 }
 
 export function bericht(ergebnis) {
-  const rang = ['ohne Wirkung', 'nicht klickbar', 'Konsole', 'Merken', 'Verpasst', 'Zurück', 'Escape', 'Fokus', 'Kalender-Zeichen', 'Überstand', 'aus der Pille', 'verdeckt', 'Tippziel', 'Werkzeug']
+  const rang = ['ohne Wirkung', 'nicht klickbar', 'Konsole', 'Merken', 'Verpasst', 'Scroll-Stelle', 'Zurück', 'Escape', 'Fokus', 'Kalender-Zeichen', 'Überstand', 'aus der Pille', 'verdeckt', 'Tippziel', 'Werkzeug']
   const funde = [...ergebnis.funde.values()].sort((a, b) => rang.indexOf(a.art) - rang.indexOf(b.art) || b.wo.size - a.wo.size)
   return funde.map((f) => `${f.art}: ${f.text} — ${[...f.wo].slice(0, 4).join(', ')}${f.wo.size > 4 ? ` +${f.wo.size - 4}` : ''}`)
 }

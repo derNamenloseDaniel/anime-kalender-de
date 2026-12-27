@@ -8,8 +8,10 @@
 import { titelUndZusatz } from './aussagen-tabellen.ts'
 
 /** Wörter einer Ausgabe-Angabe; Zahlen gelten nur direkt hinter `vol`, `box` oder `staffel`. */
-const AUSGABE_WORT = new Set(['vol', 'box', 'limited', 'limitierte', 'edition', 'special', 'steelbook', 'komplettbox', 'gesamtausgabe', 'mit', 'sammelschuber', 'schuber', 'staffel'])
+const AUSGABE_WORT = new Set(['vol', 'box', 'limited', 'limitierte', 'limitierten', 'edition', 'special', 'standard', 'steelbook', 'mediabook', '4k', 'komplettbox', 'gesamtausgabe', 'im', 'mit', 'sammelschuber', 'doppelcover', 'schuber', 'staffel'])
 const MIT_ZAHL = new Set(['vol', 'box', 'staffel'])
+/** Die Fußnotenziffer am letzten Wort („Steelbook3“, Artikel 1085891) gehört nicht zum Wort; „Box3“, „Vol3“ und „Staffel3“ sind Nummern und bleiben unbekannt. */
+const ohneFussnote = (w: string): string => (AUSGABE_WORT.has(w.slice(0, -1)) && !MIT_ZAHL.has(w.slice(0, -1)) ? w.replace(/\d$/, '') : w)
 
 export interface OhneProduktzusatz {
   /** Der Titel vor dem Zusatz. */
@@ -22,7 +24,7 @@ export interface OhneProduktzusatz {
 export function ohneProduktzusatz(name: string): OhneProduktzusatz | undefined {
   const { titel, zusatz } = titelUndZusatz(name.replace(/\s+/g, ' ').trim())
   if (!zusatz || !titel) return undefined
-  const worte = zusatz.toLowerCase().split(/[^\p{L}\d.]+/u).map((w) => w.replace(/\.$/, '')).filter(Boolean)
+  const worte = zusatz.toLowerCase().split(/[^\p{L}\d.]+/u).map((w) => ohneFussnote(w.replace(/\.$/, ''))).filter(Boolean)
   const staffeln: number[] = []
   for (const [i, w] of worte.entries()) {
     if (/^\d{1,2}$/.test(w)) {

@@ -1,6 +1,6 @@
 [
   { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["npx tsx pipeline/check-disc-oger-termin.ts"] },
-  { "name": "nachlauf: Belege der Lesung gehen verloren", "datei": "pipeline/bau/claude-termine.ts", "suche": "releases[j] = mitUeberholtenBelegen(releases[j]!, r)", "ersetze": "releases[j] = releases[j]!", "tests": ["npx tsx pipeline/check-disc-oger-termin.ts"] },
+  { "name": "nachlauf: Belege der Lesung gehen verloren", "datei": "pipeline/bau/claude-termine.ts", "suche": "const bleibt = mitUeberholtenBelegen(releases[j]!, r)", "ersetze": "const bleibt = releases[j]!", "tests": ["npx tsx pipeline/check-disc-oger-termin.ts"] },
   { "name": "nachlauf: auch ohne Treffer entfernen (j < -1)", "datei": "pipeline/bau/claude-termine.ts", "suche": "if (j < 0) continue", "ersetze": "if (j < -1) continue", "tests": ["npx tsx pipeline/check-anime2you-uebernahme-bau.ts"] },
   { "name": "nachlauf: erster Listenplatz zaehlt nicht als Treffer (j < 1)", "datei": "pipeline/bau/claude-termine.ts", "suche": "if (j < 0) continue", "ersetze": "if (j < 1) continue", "tests": ["npx tsx pipeline/check-anime2you-uebernahme-bau.ts"] },
   { "name": "belege: auch aktuelle Belege wandern", "datei": "pipeline/bau/claude-termine.ts", "suche": "q.stand === 'ueberholt' && !bekannt.has(q.url)", "ersetze": "!bekannt.has(q.url)", "tests": ["npx tsx pipeline/check-disc-oger-termin.ts"] },

@@ -15,6 +15,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import yaml from 'js-yaml'
 import { expandEvents, istErschienen } from '../shared/logic.ts'
+import { addDays, todayIso } from '../shared/time.ts'
 
 /** Zahl der Folgen, die in `bereiche` (`{ from, to }`) stehen; sich überschneidende zählen einmal. */
 function folgenInBereichen(bereiche) {
@@ -43,13 +44,31 @@ function erschieneneJeWeg(releases, jetzt) {
  * Folgenbereiche der Handbelege je `Titel|Anbieter`. Nur Belege mit Bereichen zählen: „nicht in deinem
  * Gebiet verfügbar“ (Spy × Family, 26.08.2026) sagt nichts über Folgen, die erst danach erschienen.
  */
-function handbelegeJeWeg(wurzel) {
+function handbelegeJeWeg(belege) {
   const raus = new Map()
-  const belege = yaml.load(readFileSync(resolve(wurzel, 'data/dub-confirmed.yaml'), 'utf8')) ?? []
   for (const b of belege) {
     if (!b?.anilistId || !b.platform || !b.dubRanges?.length) continue
     const schluessel = `${b.anilistId}|${b.platform}`
     raus.set(schluessel, [...(raus.get(schluessel) ?? []), ...b.dubRanges])
+  }
+  return raus
+}
+
+/**
+ * So lange gilt ein Disney+-Durchgang auch für die Staffeln, die er nicht fand (27.12.2026, Die Simpsons). Er liest alle Staffeln der Seite;
+ * was danach fehlt, führt Disney+ nicht. Ohne die Frist käme der Titel nach jedem vollen Durchgang wieder, und jeder mäße dasselbe. Ein
+ * halbes Jahr, weil Disney+ laufende Serien etwa einmal im Jahr um eine Staffel ergänzt.
+ */
+export const REST_STAFFEL_TAGE = 180
+
+/** Je `Titel|Anbieter` der Tag, ab dem die nicht gefundenen Staffeln wieder offen sind; nur Belege, die ihre Staffeln nennen (`staffelnGemessen`). */
+export function restStaffelnAb(belege) {
+  const raus = new Map()
+  for (const b of belege) {
+    if (!b?.staffelnGemessen?.length || !b.checkedAt) continue
+    const schluessel = `${b.anilistId}|${b.platform}`
+    const ab = addDays(String(b.checkedAt), REST_STAFFEL_TAGE)
+    if (ab > (raus.get(schluessel) ?? '')) raus.set(schluessel, ab)
   }
   return raus
 }
@@ -59,7 +78,8 @@ const geladen = new Map()
 function zaehlungen(wurzel, jetzt) {
   if (!geladen.has(wurzel)) {
     const releases = JSON.parse(readFileSync(resolve(wurzel, 'public/data/releases.json'), 'utf8'))
-    geladen.set(wurzel, { erschienen: erschieneneJeWeg(releases, jetzt), hand: handbelegeJeWeg(wurzel) })
+    const belege = yaml.load(readFileSync(resolve(wurzel, 'data/dub-confirmed.yaml'), 'utf8')) ?? []
+    geladen.set(wurzel, { erschienen: erschieneneJeWeg(releases, jetzt), hand: handbelegeJeWeg(belege), restAb: restStaffelnAb(belege) })
   }
   return geladen.get(wurzel)
 }
@@ -74,6 +94,12 @@ export function wartet(wurzel, t, plattform, weg = {}, jetzt = new Date()) {
   if (!erschienen.has(schluessel)) return false
   const belegt = folgenInBereichen([...(weg.dubRanges ?? []), ...(hand.get(schluessel) ?? [])])
   return erschienen.get(schluessel) <= belegt
+}
+
+/** Hat ein Durchgang die Staffeln dieses Titels gelesen und diese nicht gefunden? Zählt nur für Wege ohne Urteil (`brauchtUrteil`). */
+export function restStaffelWartet(wurzel, t, plattform, heute = todayIso()) {
+  const ab = zaehlungen(wurzel, new Date()).restAb.get(`${t.id}|${plattform}`)
+  return ab !== undefined && heute < ab
 }
 
 /** Fehlt dem Weg ein Urteil, und gibt es etwas zu prüfen? `e` ist ein Listeneintrag mit `dub` und `wartet`. */

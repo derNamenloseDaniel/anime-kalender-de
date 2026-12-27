@@ -4,6 +4,7 @@
  * Nichts wird erfunden: Die Legende nennt keine Zahl und kein Datum. Aufruf: `npm run check:logic`.
  */
 import type { Release, StreamLink, Title, WatchLink } from '../shared/types.ts'
+import { bereichText } from '../web/src/components/detail/antwort-kasten-teile.tsx'
 import { legendeDerZeilen } from '../web/src/components/detail/legende-zeilen.ts'
 import { pilleUnten } from '../web/src/components/detail/pille-unten.ts'
 import { sichtbareWege } from '../web/src/components/detail/wege-sichtbar.ts'
@@ -49,6 +50,14 @@ pruefe('Legende nennt keine Zahl und kein Datum', !/\d/.test(satz))
 console.log('\nJustWatch-Stand an der Pille:')
 const unten = pilleUnten({ title: titel({}, [disney]), s: disney, releases: [], folgenAngabe: '', today: HEUTE, t })
 pruefe('Zeile heißt „JustWatch-Stand 12.12.2026“, nicht „Stand …“ allein', unten === 'JustWatch-Stand 12.12.2026', unten)
+
+console.log('\nÜberschrift über Anbietern ohne Sprachbeleg (Daniel, 27.12.2026, Ray Gunn):')
+const kopf = (gruppen: Parameters<typeof bereichText>[1], kopfOffen = true): string => TEXTE_ZEILEN[bereichText('offen', gruppen, kopfOffen) as keyof typeof TEXTE_ZEILEN]
+pruefe('nur Netflix, sonst nichts → „Zu sehen bei“', kopf(['offen']) === 'Zu sehen bei', kopf(['offen']))
+pruefe('mehrere, alle ohne Beleg → „Zu sehen bei“', kopf(['offen', 'offen']) === 'Zu sehen bei')
+pruefe('ein belegter Anbieter steht darüber → „Weitere Anbieter“', kopf(['abo', 'offen']) === 'Weitere Anbieter')
+pruefe('die Karte „Termin offen“ nennt schon einen Anbieter → „Weitere Anbieter“', kopf(['offen'], false) === 'Weitere Anbieter')
+pruefe('andere Bereiche behalten ihren Text', bereichText('abo', ['abo'], true) === 'bereich.abo')
 
 if (verletzt) {
   console.error(`\n${verletzt} Zusicherung(en) verletzt.`)

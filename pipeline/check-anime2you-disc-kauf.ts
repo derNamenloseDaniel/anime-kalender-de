@@ -146,7 +146,7 @@ try {
   const satz = 'Infinite Stratos – Staffel 2 (Komplettbox) 29.01. Blu-ray'
   const feed = `<rss><channel><item><title>Infinite Stratos auf Blu-ray</title><link>${QUELLE}</link><pubDate>Thu, 26 Nov 2026 12:00:00 +0100</pubDate><description>x</description></item></channel></rss>`
   /* Der Zusatz „streaming“ hält den Leser der reinen Tabellen heraus, damit die Antwortdatei des Tests gilt. */
-  const html = tabelle.replace('<table>', '<p>»Infinite Stratos« läuft bei Crunchyroll mit deutscher Synchronisation.</p><table>')
+  const html = tabelle.replace('<table>', '<p>»Infinite Stratos« läuft bei Crunchyroll mit deutscher Synchronisation.</p><h3>polyband anime:</h3><table>')
   const mock = join(tmp, 'mock.mjs')
   writeFileSync(mock, `const feed = ${JSON.stringify(feed)}\nconst html = ${JSON.stringify(html)}\nglobalThis.fetch = async (u) => new Response(String(u).includes('/news/') ? html : String(u).includes('paged=') ? '<rss><channel></channel></rss>' : feed, { status: 200 })\n`)
   const ak = join(tmp, 'wurzel')
@@ -165,6 +165,8 @@ try {
   gleich('--uebernehmen endet mit 0', lauf('--uebernehmen').status, 0)
   const abgelegt = JSON.parse(readFileSync(join(ak, 'data', 'proposals', `anime2you-${'extraktion'}.json`), 'utf8')) as { vorschlaege: GespeicherterVorschlag[] }
   gleich('der gespeicherte Vorschlag trägt die Produktseite seiner Zeile', abgelegt.vorschlaege.map((v) => v.kauf), [S2])
+  const verlage = JSON.parse(readFileSync(join(ak, 'data', 'proposals', 'anime2you-disc-verlage.json'), 'utf8')) as Record<string, { zeilen?: string[][] }>
+  gleich('die Verlagsüberschrift ist je Artikel gemerkt', [Object.keys(verlage), verlage[QUELLE]?.zeilen?.every((z) => z[1] === 'polyband anime')], [[QUELLE], true])
 } finally {
   rmSync(tmp, { recursive: true, force: true })
 }

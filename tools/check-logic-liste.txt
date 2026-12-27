@@ -916,6 +916,7 @@ pipeline/check-staffel-anzeige.ts
 pipeline/check-staffel-aufrufer.ts
 pipeline/check-jw-folgenlage-bau.ts
 pipeline/check-jw-folgenlage.ts
+pipeline/check-jw-serien-disc.ts
 pipeline/check-stand-vor-hinweis-datum.ts
 pipeline/check-stand-vor-hinweis.ts
 pipeline/check-staffel-des-titels.ts

@@ -307,9 +307,9 @@ auto-213805-netflix 2f1d3a2a17
 auto-21596-tv-prosieben-maxx 9f24a14f13
 auto-21685-adn ea2fb6070f
 auto-2225-rtlplus e8a6ec61c0
-auto-223-tv-prosieben-maxx a6ab56c1b3
+auto-223-tv-prosieben-maxx 43eec4b766
 auto-235-tv-prosieben-maxx cb66c10b33
-auto-235-tv-prosieben-maxx-guide 44b1aae5f5
+auto-235-tv-prosieben-maxx-guide 821fe9c544
 auto-237-disc ff9a26ca79
 auto-269-disneyplus baa1c7cc25
 auto-27-primevideo 1f3cbaa6a9

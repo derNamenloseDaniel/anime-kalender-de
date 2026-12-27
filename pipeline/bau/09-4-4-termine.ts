@@ -14,6 +14,7 @@ import { quellenMitZeit, zeitHinweis } from '../lib/cr-zeit-woche.ts'
 import { ladeZeitBelege, merkeZeitKorrekturen } from '../lib/cr-zeit-merkliste.ts'
 import { setzeKatalogZeit } from '../lib/cr-zeit-katalog.ts'
 import { berichtigeEinzelkacheln } from '../lib/cr-einzelkachel.ts'
+import { setzeHandZeit } from '../lib/cr-zeit-hand.ts'
 
 interface CrVerweiseEingaben {
   titles: Map<number, Title>
@@ -67,9 +68,10 @@ export function legeCrVerweiseUndTermineAn({ titles, anisearch, belegt, crDub, v
           (termineSchonDa ? ` (${termineSchonDa} hatten schon einen)` : ''),
       )
 
-    const { folgenDatiert, zeitenKorrigiert } = trageFolgenTageNach(releases, crDub, zeitBelege)
+    const { folgenDatiert, zeitenKorrigiert, handZeiten } = trageFolgenTageNach(releases, crDub, zeitBelege)
     if (folgenDatiert) log(`${folgenDatiert} Crunchyroll-Folgen mit ihrem deutschen Tag nachgetragen (vorher geschätzt)`)
     if (zeitenKorrigiert) log(`${zeitenKorrigiert} Crunchyroll-Wochentermine mit der Uhrzeit aus dem Katalog statt aus dem Wochenprogramm`)
+    if (handZeiten.length) log(`Handeinträge mit der Uhrzeit aus dem Katalog (Folgen): ${handZeiten.join(', ')}`)
 }
 
 /**
@@ -190,26 +192,35 @@ function trageFolgenTageNach(
   releases: Release[],
   crDub: CrDubData,
   zeitBelege: ReturnType<typeof ladeZeitBelege>,
-): { folgenDatiert: number; zeitenKorrigiert: number } {
+): { folgenDatiert: number; zeitenKorrigiert: number; handZeiten: string[] } {
   const crNachKennung = reichsteSerieJeKennung(crDub.serien)
   let folgenDatiert = 0
   let zeitenKorrigiert = 0
+  const handZeiten: string[] = []
   for (const r of releases) {
-    if (r.platform !== 'crunchyroll' || r.releaseType !== 'weekly' || !r.schedule.observed) continue
+    if (r.platform !== 'crunchyroll' || r.releaseType !== 'weekly') continue
     const kennung = /series\/([A-Z0-9]+)/.exec(r.platformUrl ?? '')?.[1]
     const serie = kennung ? crNachKennung.get(kennung) : undefined
     if (!serie) continue
-    const erste = r.schedule.firstEpisodeNumber ?? 1
-    const letzte = erste + (r.schedule.episodeCount ?? 0) - 1
-    const neu = Object.entries(beobachtungenAusBlock(serie, r.schedule.observed)).filter(
-      ([n]) => Number(n) >= erste && Number(n) <= letzte,
-    )
-    for (const [n, datum] of neu) r.schedule.observed[Number(n)] = datum
-    folgenDatiert += neu.length
+    /* Ein Handtermin ohne Beobachtung hat keine Tage nachzutragen, seine Uhrzeit paart sich über die geplanten Tage (`cr-zeit-hand.ts`). */
+    if (r.schedule.observed) {
+      const erste = r.schedule.firstEpisodeNumber ?? 1
+      const letzte = erste + (r.schedule.episodeCount ?? 0) - 1
+      const neu = Object.entries(beobachtungenAusBlock(serie, r.schedule.observed)).filter(
+        ([n]) => Number(n) >= erste && Number(n) <= letzte,
+      )
+      for (const [n, datum] of neu) r.schedule.observed[Number(n)] = datum
+      folgenDatiert += neu.length
+    }
     /* Nur Termine aus dem Crunchyroll-Kalender (`06-cr-simuldubs.ts`, Slug `cr-…`): ihre Zeit stammt aus dem Wochenprogramm. */
-    if (r.slug.startsWith('cr-') && setzeKatalogZeit(r.schedule, serie, zeitBelege)) zeitenKorrigiert++
+    if (r.slug.startsWith('cr-')) {
+      if (setzeKatalogZeit(r.schedule, serie, zeitBelege)) zeitenKorrigiert++
+    } else {
+      const folgen = setzeHandZeit(r, serie)
+      if (folgen) handZeiten.push(`${r.slug} ${folgen}`)
+    }
   }
-  return { folgenDatiert, zeitenKorrigiert }
+  return { folgenDatiert, zeitenKorrigiert, handZeiten }
 }
 
 /** Schreibt die verworfenen Serien der Terminableitung in die Datei und meldet einen Zuwachs. */

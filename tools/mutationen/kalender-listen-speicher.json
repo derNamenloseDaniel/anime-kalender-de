@@ -1,12 +1,12 @@
 [
   {
-    "name": "kalender-listen-speicher.ts:48 Versionsprüfung entfernt",
+    "name": "kalender-listen-speicher.ts:51 Versionsprüfung entfernt",
     "aenderungen": [
       {
         "datei": "web/src/lib/kalender-listen-speicher.ts",
         "suche": " || roh.v !== VERSION",
         "ersetze": "",
-        "zeile": 48
+        "zeile": 51
       }
     ],
     "tests": [
@@ -84,13 +84,13 @@
     ]
   },
   {
-    "name": "kalender-listen-speicher.ts:53 Disc beim Lesen nicht entfernt",
+    "name": "kalender-listen-speicher.ts:56 Disc beim Lesen nicht entfernt",
     "aenderungen": [
       {
         "datei": "web/src/lib/kalender-listen-speicher.ts",
         "suche": "ausgeschlossen.releaseTypes.filter((a) => a !== 'disc')",
         "ersetze": "ausgeschlossen.releaseTypes",
-        "zeile": 53
+        "zeile": 56
       }
     ],
     "tests": [
@@ -110,7 +110,7 @@
         "datei": "web/src/lib/kalender-listen-speicher.ts",
         "suche": "minScore: typeof roh.minScore === 'number'",
         "ersetze": "minConfidence: (roh.minConfidence ?? 'low') as 'low', minScore: typeof roh.minScore === 'number'",
-        "zeile": 54
+        "zeile": 57
       }
     ],
     "tests": [
@@ -118,13 +118,13 @@
     ]
   },
   {
-    "name": "kalender-listen-speicher.ts:54 Wertung ohne Obergrenze",
+    "name": "kalender-listen-speicher.ts:57 Wertung ohne Obergrenze",
     "aenderungen": [
       {
         "datei": "web/src/lib/kalender-listen-speicher.ts",
         "suche": " && roh.minScore <= 100",
         "ersetze": "",
-        "zeile": 54
+        "zeile": 57
       }
     ],
     "tests": [
@@ -132,13 +132,13 @@
     ]
   },
   {
-    "name": "kalender-listen-speicher.ts:54 Wertung ohne Zahlenprüfung",
+    "name": "kalender-listen-speicher.ts:57 Wertung ohne Zahlenprüfung",
     "aenderungen": [
       {
         "datei": "web/src/lib/kalender-listen-speicher.ts",
         "suche": "typeof roh.minScore === 'number' && ",
         "ersetze": "",
-        "zeile": 54
+        "zeile": 57
       }
     ],
     "tests": [
@@ -146,13 +146,13 @@
     ]
   },
   {
-    "name": "kalender-listen-speicher.ts:55 ohneWertungAus truthy",
+    "name": "kalender-listen-speicher.ts:58 ohneWertungAus truthy",
     "aenderungen": [
       {
         "datei": "web/src/lib/kalender-listen-speicher.ts",
         "suche": "roh.ohneWertungAus === true",
         "ersetze": "!!roh.ohneWertungAus",
-        "zeile": 55
+        "zeile": 58
       }
     ],
     "tests": [
@@ -160,13 +160,13 @@
     ]
   },
   {
-    "name": "kalender-listen-speicher.ts:56 Modus nicht gelesen",
+    "name": "kalender-listen-speicher.ts:59 Modus nicht gelesen",
     "aenderungen": [
       {
         "datei": "web/src/lib/kalender-listen-speicher.ts",
         "suche": "modus: modusLesen(roh.modus)",
         "ersetze": "modus: {}",
-        "zeile": 56
+        "zeile": 59
       }
     ],
     "tests": [
@@ -174,13 +174,13 @@
     ]
   },
   {
-    "name": "kalender-listen-speicher.ts:67 Disc beim Schreiben nicht entfernt",
+    "name": "kalender-listen-speicher.ts:70 Disc beim Schreiben nicht entfernt",
     "aenderungen": [
       {
         "datei": "web/src/lib/kalender-listen-speicher.ts",
         "suche": "releaseTypes: f.excluded.releaseTypes.filter((a) => a !== 'disc')",
         "ersetze": "releaseTypes: f.excluded.releaseTypes",
-        "zeile": 67
+        "zeile": 70
       }
     ],
     "tests": [
@@ -188,13 +188,13 @@
     ]
   },
   {
-    "name": "kalender-listen-speicher.ts:66 Einschlüsse nicht geschrieben",
+    "name": "kalender-listen-speicher.ts:69 Einschlüsse nicht geschrieben",
     "aenderungen": [
       {
         "datei": "web/src/lib/kalender-listen-speicher.ts",
         "suche": "LISTEN.map((k) => [k, f[k]])",
         "ersetze": "LISTEN.map((k) => [k, []])",
-        "zeile": 66
+        "zeile": 69
       }
     ],
     "tests": [
@@ -202,13 +202,13 @@
     ]
   },
   {
-    "name": "kalender-listen-speicher.ts:71 Version falsch geschrieben",
+    "name": "kalender-listen-speicher.ts:74 Version falsch geschrieben",
     "aenderungen": [
       {
         "datei": "web/src/lib/kalender-listen-speicher.ts",
         "suche": "JSON.stringify({ v: VERSION,",
         "ersetze": "JSON.stringify({ v: 0,",
-        "zeile": 71
+        "zeile": 74
       }
     ],
     "tests": [

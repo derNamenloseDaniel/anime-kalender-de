@@ -10,7 +10,7 @@ import { useAbSm } from '../lib/use-breit.ts'
 import { coverBild } from '../lib/cover.ts'
 import { istStaffelstart } from '../lib/staffelstart.ts'
 import { ART_STIL, anbieterNamenDerKachel, artName, kartenArt, randKlassen, termineDerKachel, type KartenArt } from '../lib/kachel-folgen.ts'
-import { tageDerWoche, type Tag } from './WeekView.tsx'
+import { DiscListe, tageDerWoche, type Tag } from './WeekView.tsx'
 import { buendeleKacheln } from '../lib/buendel.ts'
 import { anbieterVerlauf, eigenstaendigBeiAnbietern, kanalAnbieterVon, vereineAnbieter, zeitGemeinsam, type AnbieterKachel } from '../lib/anbieter-kachel.ts'
 import { AnbieterAngaben } from './kalender/AnbieterAngaben.tsx'
@@ -18,6 +18,7 @@ import { Schwebe } from './kalender/Schwebe.tsx'
 import { TvKasten } from './kalender/TvKasten.tsx'
 import { FernsehZeichen } from './kalender/Zeichen.tsx'
 import { TREFFER_24_HOCH } from './detail/tippziel.ts'
+import { DiscZeichen } from './ui.tsx'
 import { anbieterUndFolge, anbieterZeile, SpracheMarke, ZeitMarke } from './kalender/Marken.tsx'
 import { PremiereMarke } from './kalender/PremiereMarke.tsx'
 
@@ -52,7 +53,8 @@ const LABEL_TITEL = 5
 /**
  * Der Poster-Monat (26.09.2026): je Tag die Cover ohne Text. Zeigen auf ein Cover nennt Titel, Zeit
  * und Folge, ein Klick öffnet das Panel; „+N" klappt alle Termine des Tages auf, die TV-Zeile zeigt
- * beim Zeigen die Ausstrahlungen.
+ * beim Zeigen die Ausstrahlungen. Discs stehen wie in der Woche nicht als Cover da, sondern als leise Zeile „3 im Handel“ (27.12.2026):
+ * Kopf und Filter zählten sie schon, zu sehen waren sie hier nicht.
  */
 export function MonthView(p: MonatProps) {
   const { t } = useLang()
@@ -130,7 +132,7 @@ function MonatsZelle({ tag, p: alle, heute, vorbei, t }: { tag: Tag; p: MonatPro
 
 type ZellProps = { tag: Tag; stream: ReleaseEvent[]; tv: ReleaseEvent[]; p: MonatProps; heute: boolean; t: ReturnType<typeof useLang>['t'] }
 
-/** Ab `sm`: Tageszahl, Cover mit Details beim Zeigen, „+N" und die TV-Zeile. */
+/** Ab `sm`: Tageszahl, Cover mit Details beim Zeigen, „+N", die TV-Zeile und die Zeile „im Handel". */
 function ZelleGross({ tag, stream, tv, p, heute, t }: ZellProps) {
   const zeigen = stream.length > PLATZ ? stream.slice(0, PLATZ - 1) : stream
   const mehr = stream.length - zeigen.length
@@ -163,6 +165,38 @@ function ZelleGross({ tag, stream, tv, p, heute, t }: ZellProps) {
           </button>
         </Schwebe>
       )}
+      {tag.disc.length > 0 && <DiscZeileGross tag={tag} p={p} unten={!tv.length} />}
+    </div>
+  )
+}
+
+/** „3 im Handel" unter den Covern: Zeigen oder Klick nennt die Discs des Tages. */
+function DiscZeileGross({ tag, p, unten }: { tag: Tag; p: MonatProps; unten: boolean }) {
+  const { t } = useLang()
+  const label = t('kal.handelAmTag', { datum: formatDate(tag.date) })
+  return (
+    <Schwebe art="beides" breite={340} label={label} className={unten ? 'mt-auto block' : 'block'} inhalt={<DiscInhalt tag={tag} p={p} titel={label} />}>
+      <button
+        type="button"
+        data-monatsdisc
+        className={`ak-tz-tvzeile ak-tz-disczeile flex cursor-pointer items-center gap-1.5 rounded-md text-left text-xs font-bold text-ak-leise hover:underline ${TREFFER_24_HOCH}`}
+        aria-label={label}
+      >
+        <DiscZeichen />
+        {t('kal.imHandelZahl', { n: tag.disc.length })}
+      </button>
+    </Schwebe>
+  )
+}
+
+/** Die Discs eines Tages mit Kopf, in der eigenen Karte und unter „Alle Termine". */
+function DiscInhalt({ tag, p, titel }: { tag: Tag; p: MonatProps; titel: string }) {
+  return (
+    <div className="flex flex-col gap-1 px-1.5">
+      <span className="flex items-center gap-1.5 pt-0.5 pb-1 text-[11px] font-bold uppercase tracking-[0.1em] text-ak-leise">
+        <DiscZeichen /> {titel}
+      </span>
+      <DiscListe termine={tag.disc} data={p.data} hidden={p.hidden} onOpen={p.onOpen} />
     </div>
   )
 }
@@ -173,24 +207,36 @@ function ZelleGross({ tag, stream, tv, p, heute, t }: ZellProps) {
  */
 function ZelleHandy({ tag, stream, tv, p, heute, t }: ZellProps) {
   const datum = formatDate(tag.date)
+  const disc = tag.disc.length
+  const leer = !stream.length && !tv.length && !disc
   const knopf = (
     <button
       type="button"
-      onClick={stream.length + tv.length ? undefined : () => p.onPickDay(tag.date)}
-      aria-label={stream.length + tv.length ? punkteLabel(stream, tv.length, datum, p, t) : t('kal.tagOeffnen', { datum })}
+      onClick={leer ? () => p.onPickDay(tag.date) : undefined}
+      aria-label={leer ? t('kal.tagOeffnen', { datum }) : punkteLabel(stream, tv.length, datum, p, t, disc)}
       className="flex size-full min-h-[74px] cursor-pointer flex-col items-start gap-1 p-1.5 text-left"
     >
       <TagesZahl tag={tag} heute={heute} />
       <PunkteReihe stream={stream} p={p} />
-      {tv.length > 0 && (
-        <span className="mt-auto flex items-center gap-0.5 text-[11px] font-bold text-ak-tv">
-          <FernsehZeichen groesse={11} />
-          {tv.length}
+      {tv.length + disc > 0 && (
+        <span className="mt-auto flex flex-wrap items-center gap-x-1.5 text-[11px] font-bold text-ak-tv">
+          {tv.length > 0 && (
+            <span className="flex items-center gap-0.5">
+              <FernsehZeichen groesse={11} />
+              {tv.length}
+            </span>
+          )}
+          {disc > 0 && (
+            <span data-monatsdisc className="flex items-center gap-0.5 text-ak-leise">
+              <DiscZeichen className="size-[11px]" />
+              {disc}
+            </span>
+          )}
         </span>
       )}
     </button>
   )
-  if (!stream.length && !tv.length) return <div className="flex sm:hidden">{knopf}</div>
+  if (leer) return <div className="flex sm:hidden">{knopf}</div>
   return (
     <Schwebe art="klick" breite={360} label={t('kal.alleAmTag', { datum })} className="flex h-full sm:hidden" inhalt={<TagesListe tag={tag} stream={stream} tv={tv} p={p} />}>
       {knopf}
@@ -220,7 +266,7 @@ export function PunkteReihe({ stream, p }: { stream: ReleaseEvent[]; p: MonatPro
 }
 
 /** Farbe und Ring tragen nie allein: Der Knopf nennt Titel, Anbieter und Staffelstart/-finale der ersten Termine. */
-export function punkteLabel(stream: ReleaseEvent[], tvZahl: number, datum: string, p: MonatProps, t: ReturnType<typeof useLang>['t']): string {
+export function punkteLabel(stream: ReleaseEvent[], tvZahl: number, datum: string, p: MonatProps, t: ReturnType<typeof useLang>['t'], discZahl = 0): string {
   const titel = stream.slice(0, LABEL_TITEL).map((ev) => {
     const a = p.arten?.get(ev.id)
     const koepfe = (p.mehrere?.get(ev.id) ?? [[ev]]).map((b) => b[0]!)
@@ -229,7 +275,7 @@ export function punkteLabel(stream: ReleaseEvent[], tvZahl: number, datum: strin
     return `${ev.name} (${[anbieter, a ? artName(a, termine, t, p.data) : ''].filter(Boolean).join(', ')})`
   })
   const rest = stream.length - titel.length
-  const teile = [...titel, ...(rest > 0 ? [t('kal.undWeitere', { n: rest })] : []), ...(tvZahl ? [t('kal.imTvZahl', { n: tvZahl })] : [])]
+  const teile = [...titel, ...(rest > 0 ? [t('kal.undWeitere', { n: rest })] : []), ...(tvZahl ? [t('kal.imTvZahl', { n: tvZahl })] : []), ...(discZahl ? [t('kal.imHandelZahl', { n: discZahl })] : [])]
   return t('kal.tagMitTiteln', { datum, titel: teile.join(', ') })
 }
 
@@ -301,7 +347,7 @@ function MehrKnopf({ tag, stream, tv, mehr, p }: { tag: Tag; stream: ReleaseEven
   )
 }
 
-/** Alle Termine eines Tages in der aufgeklappten Karte: erst Streaming, dann Fernsehen. */
+/** Alle Termine eines Tages in der aufgeklappten Karte: erst Streaming, dann Fernsehen, dann Discs. */
 function TagesListe({ tag, stream, tv, p }: { tag: Tag; stream: ReleaseEvent[]; tv: ReleaseEvent[]; p: MonatProps }) {
   const { t } = useLang()
   return (
@@ -325,6 +371,7 @@ function TagesListe({ tag, stream, tv, p }: { tag: Tag; stream: ReleaseEvent[]; 
           </div>
         </>
       )}
+      {tag.disc.length > 0 && <DiscInhalt tag={tag} p={p} titel={t('kal.imHandel')} />}
     </div>
   )
 }

@@ -14,7 +14,7 @@ import { FilterSuche } from './filter/filter-suchfeld.tsx'
 import { FilterSuchHinweis } from './filter/such-hinweis.tsx'
 import { FilmSerieChips } from './filter/film-serie-gruppe.tsx'
 import { WertungInhalt, wertungTexte } from './filter/wertung-gruppe.tsx'
-import { filterMode, modusVon, type ModusFeld, type FilterState, type ListKey } from '../lib/filters.ts'
+import { filterMode, modusVon, TERMIN_STATUS, type ModusFeld, type FilterState, type ListKey } from '../lib/filters.ts'
 import { nachZahlGeordnet } from '../lib/filter-liste.ts'
 import { zyklusFilter } from '../lib/filter-zyklus.ts'
 import { useGenreSicht } from './filter/genre-sicht.tsx'
@@ -541,6 +541,7 @@ function Grundgruppen({
 }: Pick<FilterMehrProps, 't' | 'meta' | 'filters' | 'modusVon2' | 'chipState' | 'pick' | 'suche' | 'set' | 'tRelease' | 'kalender'>) {
   const zaehlung = useContext(FilterZaehlungContext)
   const statusLabel = t('filter.status')
+  const statusListe = kalender ? TERMIN_STATUS : STATUS_OPTIONS
   const fskLabel = t('filter.fsk')
   const jahrLabel = t('filter.year')
   const filmSerieLabel = t('filter.filmSerie')
@@ -551,8 +552,8 @@ function Grundgruppen({
         <FilmSerieChips t={t} filters={filters} set={set} labelFilm={tRelease('movie')} />
       </Bereich>
 
-      <Bereich label={statusLabel} suche={suche} texte={STATUS_OPTIONS.map((s) => t(STATUS_LABEL_KEY[s]))}>
-        {STATUS_OPTIONS.filter((s) => zeigePille(suche, statusLabel, t(STATUS_LABEL_KEY[s]))).map((s) => (
+      <Bereich label={statusLabel} suche={suche} texte={statusListe.map((s) => t(STATUS_LABEL_KEY[s]))}>
+        {statusListe.filter((s) => zeigePille(suche, statusLabel, t(STATUS_LABEL_KEY[s]))).map((s) => (
           <Chip key={s} zahl={zaehlung?.statuses.get(s) ?? (zaehlung ? 0 : undefined)} {...chipState('statuses', s)} onClick={() => pick('statuses', s)}>
             {t(STATUS_LABEL_KEY[s])}
           </Chip>

@@ -4,6 +4,7 @@
  */
 import { addDays } from '../../shared/time.ts'
 import type { GepruefterVorschlag } from './anime2you-vorschlag.ts'
+import { hatSendezeit, sendungsSchluessel, widersprechende } from './anime2you-widerspruch.ts'
 
 export interface GelesenerArtikel {
   am: string
@@ -40,7 +41,6 @@ export interface Bestand {
 export const AUFBEWAHREN_TAGE = 90
 
 const schluessel = (v: GespeicherterVorschlag): string => [v.artikelId, v.titel, v.art, v.datum ?? '', v.plattform ?? v.anbieter ?? ''].join('|')
-const titelSchluessel = (v: GespeicherterVorschlag): string => `${v.titel.toLowerCase().replace(/[^a-z0-9äöü]+/g, '')}|${v.plattform ?? v.sender ?? v.anbieter}`
 
 /** Neue Vorschläge an den Bestand hängen (gleicher Artikel, Titel, Art, Tag und Weg nur einmal) und Altes nach `AUFBEWAHREN_TAGE` entfernen. */
 export function ergaenzeBestand(alt: Bestand, neu: GespeicherterVorschlag[], gelesen: Record<string, GelesenerArtikel>, heute: string): Bestand {
@@ -53,17 +53,23 @@ export function ergaenzeBestand(alt: Bestand, neu: GespeicherterVorschlag[], gel
   }
 }
 
+const UHRZEIT_WARNUNG = 'Uhrzeit widerspricht '
+
 /**
- * Widerspricht sich die Uhrzeit zwischen zwei Artikeln zum selben Titel und Weg (bei gleichem oder fehlendem Tag)? Dann trägt jeder der beiden eine
- * Warnung (YAIBA am 10.10.2026: 18:25 im eigenen Artikel, 18:30 im Schwesterartikel zu One Piece).
+ * Geben zwei Artikel derselben Sendung verschiedene Uhrzeiten, trägt jeder der beiden Vorschläge eine Warnung und wird kein Termin (YAIBA am 05.11.2026: 18:25
+ * im eigenen Artikel, 18:30 im Schwesterartikel zu One Piece). Was dieselbe Sendung ist, sagt `anime2you-widerspruch.ts`. Gespeicherte Warnungen dieser Art
+ * werden neu gerechnet, nicht ergänzt: eine überholte sperrte den Termin sonst, bis der Artikel aus dem Bestand fällt.
  */
 export function mitWiderspruechen(liste: GespeicherterVorschlag[]): GespeicherterVorschlag[] {
+  const jeWeg = new Map<string, GespeicherterVorschlag[]>()
+  for (const v of liste.filter(hatSendezeit)) {
+    const k = sendungsSchluessel(v)
+    jeWeg.set(k, [...(jeWeg.get(k) ?? []), v])
+  }
   return liste.map((v) => {
-    if (!v.uhrzeit) return v
-    const andere = liste.filter(
-      (w) => w.artikelId !== v.artikelId && w.uhrzeit && w.uhrzeit !== v.uhrzeit && titelSchluessel(w) === titelSchluessel(v) && (!w.datum || !v.datum || w.datum === v.datum),
-    )
-    const text = `Uhrzeit widerspricht ${andere.map((w) => `${w.uhrzeit} (Artikel ${w.artikelId})`).join(', ')} – gegenlesen`
-    return andere.length && !v.warnungen.includes(text) ? { ...v, warnungen: [...v.warnungen, text] } : v
+    const uebrig = v.warnungen.filter((w) => !w.startsWith(UHRZEIT_WARNUNG))
+    const andere = hatSendezeit(v) ? widersprechende(v, jeWeg.get(sendungsSchluessel(v))!) : []
+    if (!andere.length) return uebrig.length === v.warnungen.length ? v : { ...v, warnungen: uebrig }
+    return { ...v, warnungen: [...uebrig, `${UHRZEIT_WARNUNG}${andere.map((w) => `${w.uhrzeit} (Artikel ${w.artikelId})`).join(', ')} – gegenlesen`] }
   })
 }

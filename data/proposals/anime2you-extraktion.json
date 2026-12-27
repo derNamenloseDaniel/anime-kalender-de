@@ -1919,11 +1919,6 @@
       "am": "2026-11-17",
       "vorschlaege": 1
     },
-    "1072712": {
-      "am": "2026-12-27",
-      "vorschlaege": 0,
-      "grund": "Merchandise in Japan, kein Deutschland-Bezug"
-    },
     "1072767": {
       "am": "2026-11-30",
       "vorschlaege": 1
@@ -3221,19 +3216,10 @@
       "am": "2026-12-08",
       "vorschlaege": 0
     },
-    "1082181": {
-      "am": "2026-12-27",
-      "vorschlaege": 0,
-      "grund": "nur japanischer Termin"
-    },
     "1082261": {
       "am": "2026-12-08",
       "vorschlaege": 0,
       "uebersprungen": "kein Deutschland-Bezug"
-    },
-    "1082300": {
-      "am": "2026-12-26",
-      "vorschlaege": 2
     },
     "1082328": {
       "am": "2026-12-08",
@@ -3268,11 +3254,6 @@
     "1082439": {
       "am": "2026-12-08",
       "vorschlaege": 0
-    },
-    "1082443": {
-      "am": "2026-12-26",
-      "vorschlaege": 0,
-      "grund": "Merchandise-Release in Japan, kein Deutschland-Bezug"
     },
     "1082461": {
       "am": "2026-12-08",
@@ -3522,10 +3503,6 @@
       "am": "2026-12-11",
       "vorschlaege": 0,
       "uebersprungen": "kein Deutschland-Bezug"
-    },
-    "1083957": {
-      "am": "2026-12-26",
-      "vorschlaege": 1
     },
     "1083973": {
       "am": "2026-12-11",
@@ -3798,10 +3775,6 @@
     "1085599": {
       "am": "2026-12-16",
       "vorschlaege": 3
-    },
-    "1085611": {
-      "am": "2026-12-27",
-      "vorschlaege": 1
     },
     "1085641": {
       "am": "2026-12-15",
@@ -4134,15 +4107,6 @@
       "vorschlaege": 0,
       "grund": "Wirtschaftsbericht ohne Deutschland-Bezug"
     },
-    "1087662": {
-      "am": "2026-12-27",
-      "vorschlaege": 1
-    },
-    "1087665": {
-      "am": "2026-12-27",
-      "vorschlaege": 0,
-      "uebersprungen": "kein Deutschland-Bezug"
-    },
     "1087682": {
       "am": "2026-12-19",
       "vorschlaege": 3
@@ -4318,11 +4282,6 @@
       "am": "2026-12-23",
       "vorschlaege": 15
     },
-    "1088485": {
-      "am": "2026-12-27",
-      "vorschlaege": 0,
-      "uebersprungen": "kein Deutschland-Bezug"
-    },
     "1088488": {
       "am": "2026-12-23",
       "vorschlaege": 0,
@@ -4376,11 +4335,6 @@
     "1088690": {
       "am": "2026-12-22",
       "vorschlaege": 4
-    },
-    "1088698": {
-      "am": "2026-12-27",
-      "vorschlaege": 0,
-      "grund": "Jahresvoting ohne Termin-Aussage"
     },
     "1088700": {
       "am": "2026-12-25",
@@ -4453,11 +4407,6 @@
       "am": "2026-12-23",
       "vorschlaege": 1
     },
-    "1089012": {
-      "am": "2026-12-27",
-      "vorschlaege": 0,
-      "uebersprungen": "kein Deutschland-Bezug"
-    },
     "1089018": {
       "am": "2026-12-24",
       "vorschlaege": 1
@@ -4515,11 +4464,6 @@
       "am": "2026-12-24",
       "vorschlaege": 2
     },
-    "1089274": {
-      "am": "2026-12-26",
-      "vorschlaege": 0,
-      "uebersprungen": "kein Deutschland-Bezug"
-    },
     "1089278": {
       "am": "2026-12-24",
       "vorschlaege": 0,
@@ -4556,11 +4500,6 @@
       "vorschlaege": 0,
       "grund": "nur bestehende Verfügbarkeit bei Crunchyroll/Netflix genannt, kein neuer Termin"
     },
-    "1089403": {
-      "am": "2026-12-26",
-      "vorschlaege": 0,
-      "uebersprungen": "kein Deutschland-Bezug"
-    },
     "1089405": {
       "am": "2026-12-25",
       "vorschlaege": 0,
@@ -4575,92 +4514,14 @@
       "vorschlaege": 0,
       "uebersprungen": "kein Deutschland-Bezug"
     },
-    "1089555": {
-      "am": "2026-12-26",
-      "vorschlaege": 0,
-      "uebersprungen": "kein Deutschland-Bezug"
-    },
     "1089557": {
       "am": "2026-12-25",
       "vorschlaege": 0,
       "uebersprungen": "kein Deutschland-Bezug"
     },
-    "1089606": {
-      "am": "2026-12-26",
-      "vorschlaege": 1
-    },
     "1089608": {
       "am": "2026-12-25",
       "vorschlaege": 1
-    },
-    "1089622": {
-      "am": "2026-12-27",
-      "vorschlaege": 0,
-      "grund": "Trailer ohne Deutschland-Bezug"
-    },
-    "1089647": {
-      "am": "2026-12-27",
-      "vorschlaege": 0,
-      "grund": "nur japanische TV-Panne, kein Deutschland-Bezug"
-    },
-    "1089661": {
-      "am": "2026-12-26",
-      "vorschlaege": 2
-    },
-    "1089666": {
-      "am": "2026-12-27",
-      "vorschlaege": 0,
-      "grund": "deutscher Kinotermin steht noch aus"
-    },
-    "1089687": {
-      "am": "2026-12-27",
-      "vorschlaege": 2
-    },
-    "1089694": {
-      "am": "2026-12-27",
-      "vorschlaege": 2
-    },
-    "1089719": {
-      "am": "2026-12-27",
-      "vorschlaege": 1
-    },
-    "1089727": {
-      "am": "2026-12-27",
-      "vorschlaege": 0,
-      "grund": "Staffel 2 angekündigt, Simulcast unbestätigt"
-    },
-    "1089740": {
-      "am": "2026-12-27",
-      "vorschlaege": 0,
-      "grund": "Finale Staffel angekündigt, Simulcast unbestätigt"
-    },
-    "1089765": {
-      "am": "2026-12-27",
-      "vorschlaege": 0,
-      "grund": "nur japanischer Starttermin, Simulcast offen"
-    },
-    "1089772": {
-      "am": "2026-12-27",
-      "vorschlaege": 1
-    },
-    "1089779": {
-      "am": "2026-12-27",
-      "vorschlaege": 3
-    },
-    "1089780": {
-      "am": "2026-12-27",
-      "vorschlaege": 0,
-      "uebersprungen": "kein Deutschland-Bezug"
-    },
-    "1089782": {
-      "am": "2026-12-27",
-      "vorschlaege": 0,
-      "uebersprungen": "kein Deutschland-Bezug"
-    },
-    "1089792": {
-      "am": "2026-12-27",
-      "vorschlaege": 0,
-      "grund": "nur japanische TV-Termine, weichen laut Artikel von DE ab"
     }
   },
   "vorschlaege": [
@@ -4847,7 +4708,10 @@
       "unsicher": null,
       "wochentag": "Donnerstag",
       "warnungen": [
-        "Uhrzeit widerspricht 18:55 (Artikel 1066723) – gegenlesen"
+        "Uhrzeit widerspricht 18:55 (Artikel 1060030) – gegenlesen",
+        "Uhrzeit widerspricht 18:55 (Artikel 1060030), 18:30 (Artikel 1063795) – gegenlesen",
+        "Uhrzeit widerspricht 18:55 (Artikel 1060030), 18:30 (Artikel 1063795), 18:55 (Artikel 1066723) – gegenlesen",
+        "Uhrzeit widerspricht 18:55 (Artikel 1060030), 18:30 (Artikel 1063795), 18:55 (Artikel 1066723), 18:30 (Artikel 1084925) – gegenlesen"
       ],
       "artikelId": "1059541",
       "artikel": "ProSieben MAXX wiederholt »Whole Cake Island«-Arc von »One Piece«",
@@ -4870,7 +4734,8 @@
       "unsicher": "Kein eigener Wochentag für YAIBA genannt, nur die Übernahme des 18:30-Sendeplatzes ab diesem Zeitpunkt.",
       "wochentag": "Donnerstag",
       "warnungen": [
-        "Uhrzeit widerspricht 18:25 (Artikel 1059480) – gegenlesen"
+        "Uhrzeit widerspricht 18:25 (Artikel 1059480) – gegenlesen",
+        "Uhrzeit widerspricht 18:25 (Artikel 1059480), 18:25 (Artikel 1081768) – gegenlesen"
       ],
       "artikelId": "1059541",
       "artikel": "ProSieben MAXX wiederholt »Whole Cake Island«-Arc von »One Piece«",
@@ -5177,7 +5042,9 @@
       "folgen": "3-4",
       "unsicher": null,
       "wochentag": null,
-      "warnungen": [],
+      "warnungen": [
+        "Uhrzeit widerspricht 22:10 (Artikel 1088255) – gegenlesen"
+      ],
       "artikelId": "1060030",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 42/2026",
       "quelle": "https://www.anime2you.de/news/1060030/anime-tv-programm-42-2026/",
@@ -5198,7 +5065,9 @@
       "folgen": "42",
       "unsicher": null,
       "wochentag": null,
-      "warnungen": [],
+      "warnungen": [
+        "Uhrzeit widerspricht 12:55 (Artikel 1066723) – gegenlesen"
+      ],
       "artikelId": "1060030",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 42/2026",
       "quelle": "https://www.anime2you.de/news/1060030/anime-tv-programm-42-2026/",
@@ -5219,7 +5088,13 @@
       "folgen": "120",
       "unsicher": null,
       "wochentag": null,
-      "warnungen": [],
+      "warnungen": [
+        "Uhrzeit widerspricht 20:40 (Artikel 1066723) – gegenlesen",
+        "Uhrzeit widerspricht 20:40 (Artikel 1066723), 20:40 (Artikel 1075001) – gegenlesen",
+        "Uhrzeit widerspricht 20:40 (Artikel 1066723), 20:40 (Artikel 1075001), 20:40 (Artikel 1078367) – gegenlesen",
+        "Uhrzeit widerspricht 20:40 (Artikel 1066723), 20:40 (Artikel 1075001), 20:40 (Artikel 1078367), 20:40 (Artikel 1081768) – gegenlesen",
+        "Uhrzeit widerspricht 20:40 (Artikel 1066723), 20:40 (Artikel 1075001), 20:40 (Artikel 1078367), 20:40 (Artikel 1081768), 20:40 (Artikel 1084925) – gegenlesen"
+      ],
       "artikelId": "1060030",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 42/2026",
       "quelle": "https://www.anime2you.de/news/1060030/anime-tv-programm-42-2026/",
@@ -5240,7 +5115,13 @@
       "folgen": "ab 1101",
       "unsicher": null,
       "wochentag": null,
-      "warnungen": [],
+      "warnungen": [
+        "Uhrzeit widerspricht 18:50 (Artikel 1059541) – gegenlesen",
+        "Uhrzeit widerspricht 18:50 (Artikel 1059541), 18:30 (Artikel 1063795) – gegenlesen",
+        "Uhrzeit widerspricht 18:50 (Artikel 1059541), 18:30 (Artikel 1063795), 06:45 (Artikel 1068887) – gegenlesen",
+        "Uhrzeit widerspricht 18:50 (Artikel 1059541), 18:30 (Artikel 1063795), 06:45 (Artikel 1068887), 18:30 (Artikel 1074310) – gegenlesen",
+        "Uhrzeit widerspricht 18:50 (Artikel 1059541), 18:30 (Artikel 1063795), 06:45 (Artikel 1068887), 18:30 (Artikel 1074310), 18:30 (Artikel 1084925) – gegenlesen"
+      ],
       "artikelId": "1060030",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 42/2026",
       "quelle": "https://www.anime2you.de/news/1060030/anime-tv-programm-42-2026/",
@@ -6708,7 +6589,12 @@
       "unsicher": null,
       "wochentag": "Donnerstag",
       "warnungen": [
-        "Uhrzeit widerspricht 18:30 (Artikel 1059541), 18:30 (Artikel 1066723) – gegenlesen"
+        "Uhrzeit widerspricht 18:30 (Artikel 1059541) – gegenlesen",
+        "Uhrzeit widerspricht 18:30 (Artikel 1059541), 18:30 (Artikel 1066723) – gegenlesen",
+        "Uhrzeit widerspricht 18:30 (Artikel 1059541), 18:30 (Artikel 1066723), 18:30 (Artikel 1069021) – gegenlesen",
+        "Uhrzeit widerspricht 18:30 (Artikel 1059541), 18:30 (Artikel 1066723), 18:30 (Artikel 1069021), 18:30 (Artikel 1069143) – gegenlesen",
+        "Uhrzeit widerspricht 18:30 (Artikel 1059541), 18:30 (Artikel 1066723), 18:30 (Artikel 1069021), 18:30 (Artikel 1069143), 18:30 (Artikel 1078367) – gegenlesen",
+        "Uhrzeit widerspricht 18:30 (Artikel 1059541), 18:30 (Artikel 1066723), 18:30 (Artikel 1069021), 18:30 (Artikel 1069143), 18:30 (Artikel 1078367), 18:30 (Artikel 1081768), 18:30 (Artikel 1081768) – gegenlesen"
       ],
       "artikelId": "1059480",
       "artikel": "Starttermin von »YAIBA: Samurai Legend« auf ProSieben MAXX",
@@ -8709,7 +8595,9 @@
       "folgen": "5-6",
       "unsicher": null,
       "wochentag": null,
-      "warnungen": [],
+      "warnungen": [
+        "Uhrzeit widerspricht 22:10 (Artikel 1088255) – gegenlesen"
+      ],
       "artikelId": "1062070",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 43/2026",
       "quelle": "https://www.anime2you.de/news/1062070/anime-tv-programm-43-2026/",
@@ -8730,7 +8618,9 @@
       "folgen": "43",
       "unsicher": null,
       "wochentag": null,
-      "warnungen": [],
+      "warnungen": [
+        "Uhrzeit widerspricht 12:55 (Artikel 1066723) – gegenlesen"
+      ],
       "artikelId": "1062070",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 43/2026",
       "quelle": "https://www.anime2you.de/news/1062070/anime-tv-programm-43-2026/",
@@ -8751,7 +8641,13 @@
       "folgen": "121",
       "unsicher": null,
       "wochentag": null,
-      "warnungen": [],
+      "warnungen": [
+        "Uhrzeit widerspricht 20:40 (Artikel 1066723) – gegenlesen",
+        "Uhrzeit widerspricht 20:40 (Artikel 1066723), 20:40 (Artikel 1075001) – gegenlesen",
+        "Uhrzeit widerspricht 20:40 (Artikel 1066723), 20:40 (Artikel 1075001), 20:40 (Artikel 1078367) – gegenlesen",
+        "Uhrzeit widerspricht 20:40 (Artikel 1066723), 20:40 (Artikel 1075001), 20:40 (Artikel 1078367), 20:40 (Artikel 1081768) – gegenlesen",
+        "Uhrzeit widerspricht 20:40 (Artikel 1066723), 20:40 (Artikel 1075001), 20:40 (Artikel 1078367), 20:40 (Artikel 1081768), 20:40 (Artikel 1084925) – gegenlesen"
+      ],
       "artikelId": "1062070",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 43/2026",
       "quelle": "https://www.anime2you.de/news/1062070/anime-tv-programm-43-2026/",
@@ -10547,7 +10443,9 @@
       "folgen": "7-8",
       "unsicher": null,
       "wochentag": null,
-      "warnungen": [],
+      "warnungen": [
+        "Uhrzeit widerspricht 22:10 (Artikel 1088255) – gegenlesen"
+      ],
       "artikelId": "1063795",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 44/2026",
       "quelle": "https://www.anime2you.de/news/1063795/anime-tv-programm-44-2026/",
@@ -10568,7 +10466,9 @@
       "folgen": "44",
       "unsicher": null,
       "wochentag": null,
-      "warnungen": [],
+      "warnungen": [
+        "Uhrzeit widerspricht 12:55 (Artikel 1066723) – gegenlesen"
+      ],
       "artikelId": "1063795",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 44/2026",
       "quelle": "https://www.anime2you.de/news/1063795/anime-tv-programm-44-2026/",
@@ -10589,7 +10489,13 @@
       "folgen": "122",
       "unsicher": null,
       "wochentag": null,
-      "warnungen": [],
+      "warnungen": [
+        "Uhrzeit widerspricht 20:40 (Artikel 1066723) – gegenlesen",
+        "Uhrzeit widerspricht 20:40 (Artikel 1066723), 20:40 (Artikel 1075001) – gegenlesen",
+        "Uhrzeit widerspricht 20:40 (Artikel 1066723), 20:40 (Artikel 1075001), 20:40 (Artikel 1078367) – gegenlesen",
+        "Uhrzeit widerspricht 20:40 (Artikel 1066723), 20:40 (Artikel 1075001), 20:40 (Artikel 1078367), 20:40 (Artikel 1081768) – gegenlesen",
+        "Uhrzeit widerspricht 20:40 (Artikel 1066723), 20:40 (Artikel 1075001), 20:40 (Artikel 1078367), 20:40 (Artikel 1081768), 20:40 (Artikel 1084925) – gegenlesen"
+      ],
       "artikelId": "1063795",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 44/2026",
       "quelle": "https://www.anime2you.de/news/1063795/anime-tv-programm-44-2026/",
@@ -10610,7 +10516,11 @@
       "folgen": "1122",
       "unsicher": "Letzte Folge der laufenden Ausstrahlung bei diesem Sender, keine Aussage zur Fortsetzung.",
       "wochentag": null,
-      "warnungen": [],
+      "warnungen": [
+        "Uhrzeit widerspricht 18:50 (Artikel 1059541), 18:55 (Artikel 1060030) – gegenlesen",
+        "Uhrzeit widerspricht 18:50 (Artikel 1059541), 18:55 (Artikel 1060030), 18:55 (Artikel 1066723) – gegenlesen",
+        "Uhrzeit widerspricht 18:50 (Artikel 1059541), 18:55 (Artikel 1060030), 18:55 (Artikel 1066723), 06:45 (Artikel 1068887) – gegenlesen"
+      ],
       "artikelId": "1063795",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 44/2026",
       "quelle": "https://www.anime2you.de/news/1063795/anime-tv-programm-44-2026/",
@@ -10652,7 +10562,11 @@
       "folgen": "20",
       "unsicher": null,
       "wochentag": "Freitag",
-      "warnungen": [],
+      "warnungen": [
+        "Uhrzeit widerspricht 23:55 (Artikel 1065927) – gegenlesen",
+        "Uhrzeit widerspricht 23:55 (Artikel 1065927), 23:55 (Artikel 1080480) – gegenlesen",
+        "Uhrzeit widerspricht 23:55 (Artikel 1065927), 23:55 (Artikel 1080480), 23:40 (Artikel 1081768) – gegenlesen"
+      ],
       "artikelId": "1063716",
       "artikel": "»Anime Night« auf ProSieben MAXX kehrt verkürzt zurück",
       "quelle": "https://www.anime2you.de/news/1063716/prosieben-maxx-anime-night-kehrt-verkuerzt-zurueck/",
@@ -10695,7 +10609,10 @@
       "unsicher": null,
       "wochentag": "Samstag",
       "warnungen": [
-        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 23:55 (Artikel 1065927) – gegenlesen",
+        "Uhrzeit widerspricht 23:55 (Artikel 1065927), 23:55 (Artikel 1080480) – gegenlesen",
+        "Uhrzeit widerspricht 23:55 (Artikel 1065927), 23:55 (Artikel 1080480), 23:40 (Artikel 1081768) – gegenlesen"
       ],
       "artikelId": "1063716",
       "artikel": "»Anime Night« auf ProSieben MAXX kehrt verkürzt zurück",
@@ -12034,7 +11951,9 @@
       "unsicher": null,
       "wochentag": null,
       "warnungen": [
-        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 22:10 (Artikel 1081768) – gegenlesen",
+        "Uhrzeit widerspricht 22:10 (Artikel 1081768), 22:20 (Artikel 1084925) – gegenlesen"
       ],
       "artikelId": "1065927",
       "artikel": "»Anime Night« auf ProSieben MAXX kehrt mit Film und TV-Premiere zurück",
@@ -12057,7 +11976,9 @@
       "unsicher": null,
       "wochentag": null,
       "warnungen": [
-        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 23:25 (Artikel 1063716), 23:20 (Artikel 1063716) – gegenlesen",
+        "Uhrzeit widerspricht 23:25 (Artikel 1063716), 23:20 (Artikel 1063716), 23:40 (Artikel 1081768) – gegenlesen"
       ],
       "artikelId": "1065927",
       "artikel": "»Anime Night« auf ProSieben MAXX kehrt mit Film und TV-Premiere zurück",
@@ -12080,7 +12001,9 @@
       "unsicher": null,
       "wochentag": null,
       "warnungen": [
-        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 00:15 (Artikel 1080480) – gegenlesen",
+        "Uhrzeit widerspricht 00:15 (Artikel 1080480), 00:15 (Artikel 1088255) – gegenlesen"
       ],
       "artikelId": "1065927",
       "artikel": "»Anime Night« auf ProSieben MAXX kehrt mit Film und TV-Premiere zurück",
@@ -12709,7 +12632,9 @@
       "unsicher": null,
       "wochentag": null,
       "warnungen": [
-        "Uhrzeit widerspricht 18:25 (Artikel 1059480) – gegenlesen"
+        "Uhrzeit widerspricht 18:25 (Artikel 1059480) – gegenlesen",
+        "Uhrzeit widerspricht 18:25 (Artikel 1059480), 06:15 (Artikel 1068887) – gegenlesen",
+        "Uhrzeit widerspricht 18:25 (Artikel 1059480), 06:15 (Artikel 1068887), 18:25 (Artikel 1081768) – gegenlesen"
       ],
       "artikelId": "1066723",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 45/2026",
@@ -12752,7 +12677,9 @@
       "folgen": "9-10",
       "unsicher": null,
       "wochentag": null,
-      "warnungen": [],
+      "warnungen": [
+        "Uhrzeit widerspricht 22:10 (Artikel 1088255) – gegenlesen"
+      ],
       "artikelId": "1066723",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 45/2026",
       "quelle": "https://www.anime2you.de/news/1066723/anime-tv-programm-45-2026/",
@@ -12773,7 +12700,9 @@
       "folgen": "45",
       "unsicher": null,
       "wochentag": null,
-      "warnungen": [],
+      "warnungen": [
+        "Uhrzeit widerspricht 13:00 (Artikel 1060030), 13:00 (Artikel 1062070), 13:00 (Artikel 1063795) – gegenlesen"
+      ],
       "artikelId": "1066723",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 45/2026",
       "quelle": "https://www.anime2you.de/news/1066723/anime-tv-programm-45-2026/",
@@ -12794,7 +12723,10 @@
       "folgen": "123",
       "unsicher": null,
       "wochentag": null,
-      "warnungen": [],
+      "warnungen": [
+        "Uhrzeit widerspricht 20:45 (Artikel 1060030), 20:45 (Artikel 1062070), 20:45 (Artikel 1063795) – gegenlesen",
+        "Uhrzeit widerspricht 20:45 (Artikel 1060030), 20:45 (Artikel 1062070), 20:45 (Artikel 1063795), 20:45 (Artikel 1088255) – gegenlesen"
+      ],
       "artikelId": "1066723",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 45/2026",
       "quelle": "https://www.anime2you.de/news/1066723/anime-tv-programm-45-2026/",
@@ -12816,7 +12748,10 @@
       "unsicher": null,
       "wochentag": null,
       "warnungen": [
-        "Uhrzeit widerspricht 18:50 (Artikel 1059541) – gegenlesen"
+        "Uhrzeit widerspricht 18:50 (Artikel 1059541), 18:30 (Artikel 1063795) – gegenlesen",
+        "Uhrzeit widerspricht 18:50 (Artikel 1059541), 18:30 (Artikel 1063795), 06:45 (Artikel 1068887) – gegenlesen",
+        "Uhrzeit widerspricht 18:50 (Artikel 1059541), 18:30 (Artikel 1063795), 06:45 (Artikel 1068887), 18:30 (Artikel 1074310) – gegenlesen",
+        "Uhrzeit widerspricht 18:50 (Artikel 1059541), 18:30 (Artikel 1063795), 06:45 (Artikel 1068887), 18:30 (Artikel 1074310), 18:30 (Artikel 1084925) – gegenlesen"
       ],
       "artikelId": "1066723",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 45/2026",
@@ -13635,7 +13570,9 @@
       "folgen": null,
       "unsicher": null,
       "wochentag": "Samstag",
-      "warnungen": [],
+      "warnungen": [
+        "Uhrzeit widerspricht 16:15 (Artikel 1078367) – gegenlesen"
+      ],
       "artikelId": "1067953",
       "artikel": "Starttermin der vierten »Pokémon Horizonte«-Staffel auf TOGGO",
       "quelle": "https://www.anime2you.de/news/1067953/pokemon-horizonte-staffel-4-toggo-start/",
@@ -14645,7 +14582,13 @@
       "folgen": null,
       "unsicher": "Artikel nennt die Uhrzeit nur als „circa“ (ungefähre Angabe).",
       "wochentag": "Montag",
-      "warnungen": [],
+      "warnungen": [
+        "Uhrzeit widerspricht 18:30 (Artikel 1066723) – gegenlesen",
+        "Uhrzeit widerspricht 18:30 (Artikel 1066723), 18:30 (Artikel 1069021) – gegenlesen",
+        "Uhrzeit widerspricht 18:30 (Artikel 1066723), 18:30 (Artikel 1069021), 18:30 (Artikel 1069143) – gegenlesen",
+        "Uhrzeit widerspricht 18:30 (Artikel 1066723), 18:30 (Artikel 1069021), 18:30 (Artikel 1069143), 18:30 (Artikel 1078367) – gegenlesen",
+        "Uhrzeit widerspricht 18:30 (Artikel 1066723), 18:30 (Artikel 1069021), 18:30 (Artikel 1069143), 18:30 (Artikel 1078367), 18:30 (Artikel 1081768), 18:25 (Artikel 1081768), 18:30 (Artikel 1081768) – gegenlesen"
+      ],
       "artikelId": "1068887",
       "artikel": "ProSieben MAXX startet zweiten werktäglichen Anime-Block",
       "quelle": "https://www.anime2you.de/news/1068887/prosieben-maxx-zweiter-werktaeglicher-anime-block/",
@@ -14666,7 +14609,10 @@
       "folgen": null,
       "unsicher": null,
       "wochentag": "Montag",
-      "warnungen": [],
+      "warnungen": [
+        "Uhrzeit widerspricht 18:55 (Artikel 1060030), 18:30 (Artikel 1063795), 18:55 (Artikel 1066723) – gegenlesen",
+        "Uhrzeit widerspricht 18:55 (Artikel 1060030), 18:30 (Artikel 1063795), 18:55 (Artikel 1066723), 18:30 (Artikel 1084925) – gegenlesen"
+      ],
       "artikelId": "1068887",
       "artikel": "ProSieben MAXX startet zweiten werktäglichen Anime-Block",
       "quelle": "https://www.anime2you.de/news/1068887/prosieben-maxx-zweiter-werktaeglicher-anime-block/",
@@ -14732,7 +14678,10 @@
       "folgen": null,
       "unsicher": null,
       "wochentag": null,
-      "warnungen": [],
+      "warnungen": [
+        "Uhrzeit widerspricht 18:25 (Artikel 1059480), 06:15 (Artikel 1068887) – gegenlesen",
+        "Uhrzeit widerspricht 18:25 (Artikel 1059480), 06:15 (Artikel 1068887), 18:25 (Artikel 1081768) – gegenlesen"
+      ],
       "artikelId": "1069021",
       "artikel": "Zwei weitere Anime-Neuzugänge ab sofort auf Joyn verfügbar",
       "quelle": "https://www.anime2you.de/news/1069021/joyn-yaiba-samurai-legend-und-mehr/",
@@ -14798,7 +14747,10 @@
       "folgen": "3-6",
       "unsicher": null,
       "wochentag": null,
-      "warnungen": [],
+      "warnungen": [
+        "Uhrzeit widerspricht 18:25 (Artikel 1059480), 06:15 (Artikel 1068887) – gegenlesen",
+        "Uhrzeit widerspricht 18:25 (Artikel 1059480), 06:15 (Artikel 1068887), 18:25 (Artikel 1081768) – gegenlesen"
+      ],
       "artikelId": "1069143",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 46/2026",
       "quelle": "https://www.anime2you.de/news/1069143/anime-tv-programm-46-2026/",
@@ -14840,7 +14792,9 @@
       "folgen": "11-12",
       "unsicher": null,
       "wochentag": null,
-      "warnungen": [],
+      "warnungen": [
+        "Uhrzeit widerspricht 22:10 (Artikel 1088255) – gegenlesen"
+      ],
       "artikelId": "1069143",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 46/2026",
       "quelle": "https://www.anime2you.de/news/1069143/anime-tv-programm-46-2026/",
@@ -14987,7 +14941,9 @@
       "folgen": null,
       "unsicher": null,
       "wochentag": null,
-      "warnungen": [],
+      "warnungen": [
+        "Uhrzeit widerspricht 16:15 (Artikel 1078367) – gegenlesen"
+      ],
       "artikelId": "1068443",
       "artikel": "Offizielles »Pokémon«-Kissen mit Evoli-Motiven vorgestellt",
       "quelle": "https://www.anime2you.de/news/1068443/pokemon-kissen-mit-evoli-motiven/",
@@ -16719,7 +16675,9 @@
       "folgen": "1324–1370",
       "unsicher": null,
       "wochentag": null,
-      "warnungen": [],
+      "warnungen": [
+        "Uhrzeit widerspricht 16:15 (Artikel 1078367) – gegenlesen"
+      ],
       "artikelId": "1072274",
       "artikel": "Dritte »Pokémon Horizonte«-Staffel erscheint doch noch auf DVD",
       "quelle": "https://www.anime2you.de/news/1072274/dritte-pokemon-horizonte-staffel-auf-dvd/",
@@ -18761,7 +18719,9 @@
       "folgen": null,
       "unsicher": null,
       "wochentag": "Montag",
-      "warnungen": [],
+      "warnungen": [
+        "Uhrzeit widerspricht 18:55 (Artikel 1060030), 18:55 (Artikel 1066723) – gegenlesen"
+      ],
       "artikelId": "1074310",
       "artikel": "ProSieben MAXX zeigt »One Piece« bald wieder in Doppelfolgen",
       "quelle": "https://www.anime2you.de/news/1074310/prosieben-maxx-one-piece-bald-wieder-in-doppelfolgen/",
@@ -19219,7 +19179,9 @@
       "folgen": "15-16",
       "unsicher": null,
       "wochentag": null,
-      "warnungen": [],
+      "warnungen": [
+        "Uhrzeit widerspricht 22:10 (Artikel 1088255) – gegenlesen"
+      ],
       "artikelId": "1075001",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 48/2026",
       "quelle": "https://www.anime2you.de/news/1075001/anime-tv-programm-48-2026/",
@@ -19240,7 +19202,10 @@
       "folgen": "126",
       "unsicher": null,
       "wochentag": null,
-      "warnungen": [],
+      "warnungen": [
+        "Uhrzeit widerspricht 20:45 (Artikel 1060030), 20:45 (Artikel 1062070), 20:45 (Artikel 1063795) – gegenlesen",
+        "Uhrzeit widerspricht 20:45 (Artikel 1060030), 20:45 (Artikel 1062070), 20:45 (Artikel 1063795), 20:45 (Artikel 1088255) – gegenlesen"
+      ],
       "artikelId": "1075001",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 48/2026",
       "quelle": "https://www.anime2you.de/news/1075001/anime-tv-programm-48-2026/",
@@ -20434,7 +20399,9 @@
       "folgen": null,
       "unsicher": null,
       "wochentag": "Samstag",
-      "warnungen": [],
+      "warnungen": [
+        "Uhrzeit widerspricht 16:15 (Artikel 1078367) – gegenlesen"
+      ],
       "artikelId": "1077542",
       "artikel": "Neue »Pokémon«-Staffel für 2027 angekündigt + Teaser",
       "quelle": "https://www.anime2you.de/news/1077542/pokemon-neue-staffel-fuer-2027-angekuendigt/",
@@ -20693,7 +20660,9 @@
       "unsicher": null,
       "wochentag": "Donnerstag",
       "warnungen": [
-        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 07:30 (Artikel 1079536) – gegenlesen",
+        "Uhrzeit widerspricht 07:30 (Artikel 1079536), 18:35 (Artikel 1081013) – gegenlesen"
       ],
       "artikelId": "1077600",
       "artikel": "ProSieben MAXX zeigt 13 Anime-Filme zu Weihnachten 2026",
@@ -20716,7 +20685,8 @@
       "unsicher": null,
       "wochentag": "Donnerstag",
       "warnungen": [
-        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 09:25 (Artikel 1079536) – gegenlesen"
       ],
       "artikelId": "1077600",
       "artikel": "ProSieben MAXX zeigt 13 Anime-Filme zu Weihnachten 2026",
@@ -20739,7 +20709,9 @@
       "unsicher": null,
       "wochentag": "Donnerstag",
       "warnungen": [
-        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 11:15 (Artikel 1079536) – gegenlesen",
+        "Uhrzeit widerspricht 11:15 (Artikel 1079536), 09:50 (Artikel 1081013) – gegenlesen"
       ],
       "artikelId": "1077600",
       "artikel": "ProSieben MAXX zeigt 13 Anime-Filme zu Weihnachten 2026",
@@ -20762,7 +20734,8 @@
       "unsicher": null,
       "wochentag": "Donnerstag",
       "warnungen": [
-        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 13:30 (Artikel 1079536) – gegenlesen"
       ],
       "artikelId": "1077600",
       "artikel": "ProSieben MAXX zeigt 13 Anime-Filme zu Weihnachten 2026",
@@ -20785,7 +20758,9 @@
       "unsicher": null,
       "wochentag": "Donnerstag",
       "warnungen": [
-        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 16:05 (Artikel 1079536) – gegenlesen",
+        "Uhrzeit widerspricht 16:05 (Artikel 1079536), 16:45 (Artikel 1081013) – gegenlesen"
       ],
       "artikelId": "1077600",
       "artikel": "ProSieben MAXX zeigt 13 Anime-Filme zu Weihnachten 2026",
@@ -21229,7 +21204,8 @@
       "unsicher": null,
       "wochentag": "Donnerstag",
       "warnungen": [
-        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 13:30 (Artikel 1079536) – gegenlesen"
       ],
       "artikelId": "1078075",
       "artikel": "ProSieben MAXX kündigt sechs Anime-Filmpremieren an",
@@ -21252,7 +21228,9 @@
       "unsicher": null,
       "wochentag": "Donnerstag",
       "warnungen": [
-        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 11:15 (Artikel 1079536) – gegenlesen",
+        "Uhrzeit widerspricht 11:15 (Artikel 1079536), 09:50 (Artikel 1081013) – gegenlesen"
       ],
       "artikelId": "1078075",
       "artikel": "ProSieben MAXX kündigt sechs Anime-Filmpremieren an",
@@ -21387,7 +21365,10 @@
       "folgen": "15-19",
       "unsicher": null,
       "wochentag": null,
-      "warnungen": [],
+      "warnungen": [
+        "Uhrzeit widerspricht 18:25 (Artikel 1059480), 06:15 (Artikel 1068887) – gegenlesen",
+        "Uhrzeit widerspricht 18:25 (Artikel 1059480), 06:15 (Artikel 1068887), 18:25 (Artikel 1081768) – gegenlesen"
+      ],
       "artikelId": "1078367",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 49/2026",
       "quelle": "https://www.anime2you.de/news/1078367/anime-tv-programm-49-2026/",
@@ -21408,7 +21389,10 @@
       "folgen": "1-3",
       "unsicher": null,
       "wochentag": null,
-      "warnungen": [],
+      "warnungen": [
+        "Uhrzeit widerspricht 22:10 (Artikel 1081768) – gegenlesen",
+        "Uhrzeit widerspricht 22:10 (Artikel 1081768), 22:20 (Artikel 1084925) – gegenlesen"
+      ],
       "artikelId": "1078367",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 49/2026",
       "quelle": "https://www.anime2you.de/news/1078367/anime-tv-programm-49-2026/",
@@ -21450,7 +21434,9 @@
       "folgen": "12-13",
       "unsicher": null,
       "wochentag": null,
-      "warnungen": [],
+      "warnungen": [
+        "Uhrzeit widerspricht 22:10 (Artikel 1088255) – gegenlesen"
+      ],
       "artikelId": "1078367",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 49/2026",
       "quelle": "https://www.anime2you.de/news/1078367/anime-tv-programm-49-2026/",
@@ -21492,7 +21478,10 @@
       "folgen": "127",
       "unsicher": null,
       "wochentag": null,
-      "warnungen": [],
+      "warnungen": [
+        "Uhrzeit widerspricht 20:45 (Artikel 1060030), 20:45 (Artikel 1062070), 20:45 (Artikel 1063795) – gegenlesen",
+        "Uhrzeit widerspricht 20:45 (Artikel 1060030), 20:45 (Artikel 1062070), 20:45 (Artikel 1063795), 20:45 (Artikel 1088255) – gegenlesen"
+      ],
       "artikelId": "1078367",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 49/2026",
       "quelle": "https://www.anime2you.de/news/1078367/anime-tv-programm-49-2026/",
@@ -21555,7 +21544,9 @@
       "folgen": null,
       "unsicher": null,
       "wochentag": null,
-      "warnungen": [],
+      "warnungen": [
+        "Uhrzeit widerspricht 12:55 (Artikel 1067953), 12:55 (Artikel 1068443), 12:55 (Artikel 1072274), 12:55 (Artikel 1077542) – gegenlesen"
+      ],
       "artikelId": "1078367",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 49/2026",
       "quelle": "https://www.anime2you.de/news/1078367/anime-tv-programm-49-2026/",
@@ -22198,7 +22189,11 @@
       "unsicher": null,
       "wochentag": null,
       "warnungen": [
-        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 09:10 (Artikel 1077600) – gegenlesen",
+        "Uhrzeit widerspricht 09:10 (Artikel 1077600), 09:10 (Artikel 1079563) – gegenlesen",
+        "Uhrzeit widerspricht 09:10 (Artikel 1077600), 09:10 (Artikel 1079563), 18:35 (Artikel 1081013) – gegenlesen",
+        "Uhrzeit widerspricht 09:10 (Artikel 1077600), 09:10 (Artikel 1079563), 18:35 (Artikel 1081013), 09:10 (Artikel 1088443) – gegenlesen"
       ],
       "artikelId": "1079536",
       "artikel": "ProSieben MAXX zeigt sieben Anime-Filme an Silvester 2026",
@@ -22221,7 +22216,10 @@
       "unsicher": null,
       "wochentag": null,
       "warnungen": [
-        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 11:05 (Artikel 1077600) – gegenlesen",
+        "Uhrzeit widerspricht 11:05 (Artikel 1077600), 11:05 (Artikel 1079563) – gegenlesen",
+        "Uhrzeit widerspricht 11:05 (Artikel 1077600), 11:05 (Artikel 1079563), 11:05 (Artikel 1088443) – gegenlesen"
       ],
       "artikelId": "1079536",
       "artikel": "ProSieben MAXX zeigt sieben Anime-Filme an Silvester 2026",
@@ -22244,7 +22242,12 @@
       "unsicher": null,
       "wochentag": null,
       "warnungen": [
-        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 12:55 (Artikel 1077600), 12:55 (Artikel 1078075) – gegenlesen",
+        "Uhrzeit widerspricht 12:55 (Artikel 1077600), 12:55 (Artikel 1078075), 12:55 (Artikel 1079563) – gegenlesen",
+        "Uhrzeit widerspricht 12:55 (Artikel 1077600), 12:55 (Artikel 1078075), 12:55 (Artikel 1079563), 09:50 (Artikel 1081013) – gegenlesen",
+        "Uhrzeit widerspricht 12:55 (Artikel 1077600), 12:55 (Artikel 1078075), 12:55 (Artikel 1079563), 09:50 (Artikel 1081013), 12:55 (Artikel 1088255) – gegenlesen",
+        "Uhrzeit widerspricht 12:55 (Artikel 1077600), 12:55 (Artikel 1078075), 12:55 (Artikel 1079563), 09:50 (Artikel 1081013), 12:55 (Artikel 1088255), 12:55 (Artikel 1088443) – gegenlesen"
       ],
       "artikelId": "1079536",
       "artikel": "ProSieben MAXX zeigt sieben Anime-Filme an Silvester 2026",
@@ -22267,7 +22270,10 @@
       "unsicher": null,
       "wochentag": null,
       "warnungen": [
-        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 15:10 (Artikel 1077600), 15:10 (Artikel 1078075) – gegenlesen",
+        "Uhrzeit widerspricht 15:10 (Artikel 1077600), 15:10 (Artikel 1078075), 15:10 (Artikel 1088255) – gegenlesen",
+        "Uhrzeit widerspricht 15:10 (Artikel 1077600), 15:10 (Artikel 1078075), 15:10 (Artikel 1088255), 15:10 (Artikel 1088443) – gegenlesen"
       ],
       "artikelId": "1079536",
       "artikel": "ProSieben MAXX zeigt sieben Anime-Filme an Silvester 2026",
@@ -22290,7 +22296,10 @@
       "unsicher": null,
       "wochentag": null,
       "warnungen": [
-        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 17:45 (Artikel 1077600) – gegenlesen",
+        "Uhrzeit widerspricht 17:45 (Artikel 1077600), 16:45 (Artikel 1081013) – gegenlesen",
+        "Uhrzeit widerspricht 17:45 (Artikel 1077600), 16:45 (Artikel 1081013), 17:45 (Artikel 1088443) – gegenlesen"
       ],
       "artikelId": "1079536",
       "artikel": "ProSieben MAXX zeigt sieben Anime-Filme an Silvester 2026",
@@ -22913,7 +22922,9 @@
       "folgen": null,
       "unsicher": null,
       "wochentag": "Donnerstag",
-      "warnungen": [],
+      "warnungen": [
+        "Uhrzeit widerspricht 06:45 (Artikel 1088255) – gegenlesen"
+      ],
       "artikelId": "1080346",
       "artikel": "Free-TV-Termine von »Das letzte Einhorn« an Weihnachten 2026",
       "quelle": "https://www.anime2you.de/news/1080346/das-letzte-einhorn-weihnachten-2026-termine/",
@@ -23030,7 +23041,8 @@
       "unsicher": null,
       "wochentag": null,
       "warnungen": [
-        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 22:05 (Artikel 1087072) – gegenlesen"
       ],
       "artikelId": "1080480",
       "artikel": "ProSieben MAXX beendet wochenlange Pause der »Anime Night« mit TV-Premiere",
@@ -23053,7 +23065,9 @@
       "unsicher": null,
       "wochentag": null,
       "warnungen": [
-        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 23:25 (Artikel 1063716), 23:20 (Artikel 1063716) – gegenlesen",
+        "Uhrzeit widerspricht 23:25 (Artikel 1063716), 23:20 (Artikel 1063716), 23:40 (Artikel 1081768) – gegenlesen"
       ],
       "artikelId": "1080480",
       "artikel": "ProSieben MAXX beendet wochenlange Pause der »Anime Night« mit TV-Premiere",
@@ -23076,7 +23090,8 @@
       "unsicher": null,
       "wochentag": null,
       "warnungen": [
-        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 00:20 (Artikel 1065927) – gegenlesen"
       ],
       "artikelId": "1080480",
       "artikel": "ProSieben MAXX beendet wochenlange Pause der »Anime Night« mit TV-Premiere",
@@ -23541,7 +23556,9 @@
       "unsicher": null,
       "wochentag": "Donnerstag",
       "warnungen": [
-        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 07:30 (Artikel 1079536) – gegenlesen",
+        "Uhrzeit widerspricht 07:30 (Artikel 1079536), 18:35 (Artikel 1081013) – gegenlesen"
       ],
       "artikelId": "1079563",
       "artikel": "Alle Anime-Filme im Dezember 2026 auf ProSieben MAXX",
@@ -23564,7 +23581,8 @@
       "unsicher": null,
       "wochentag": "Donnerstag",
       "warnungen": [
-        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 09:25 (Artikel 1079536) – gegenlesen"
       ],
       "artikelId": "1079563",
       "artikel": "Alle Anime-Filme im Dezember 2026 auf ProSieben MAXX",
@@ -23587,7 +23605,9 @@
       "unsicher": null,
       "wochentag": "Donnerstag",
       "warnungen": [
-        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 11:15 (Artikel 1079536) – gegenlesen",
+        "Uhrzeit widerspricht 11:15 (Artikel 1079536), 09:50 (Artikel 1081013) – gegenlesen"
       ],
       "artikelId": "1079563",
       "artikel": "Alle Anime-Filme im Dezember 2026 auf ProSieben MAXX",
@@ -23633,7 +23653,10 @@
       "unsicher": "Artikel nennt als Sendetag Sonntag, 6. Dezember 2026; dieses Datum steht nicht im gewählten Zitat.",
       "wochentag": null,
       "warnungen": [
-        "sender „ProSieben FUN“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+        "sender „ProSieben FUN“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 12:55 (Artikel 1077600), 12:55 (Artikel 1078075), 11:15 (Artikel 1079536), 12:55 (Artikel 1079563) – gegenlesen",
+        "Uhrzeit widerspricht 12:55 (Artikel 1077600), 12:55 (Artikel 1078075), 11:15 (Artikel 1079536), 12:55 (Artikel 1079563), 12:55 (Artikel 1088255) – gegenlesen",
+        "Uhrzeit widerspricht 12:55 (Artikel 1077600), 12:55 (Artikel 1078075), 11:15 (Artikel 1079536), 12:55 (Artikel 1079563), 12:55 (Artikel 1088255), 12:55 (Artikel 1088443), 11:15 (Artikel 1088443) – gegenlesen"
       ],
       "artikelId": "1081013",
       "artikel": "Zehn Studio-Ghibli-Filme morgen im deutschen Fernsehen",
@@ -23725,7 +23748,9 @@
       "unsicher": "Artikel nennt als Sendetag Sonntag, 6. Dezember 2026; dieses Datum steht nicht im gewählten Zitat.",
       "wochentag": null,
       "warnungen": [
-        "sender „ProSieben FUN“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+        "sender „ProSieben FUN“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 17:45 (Artikel 1077600), 16:05 (Artikel 1079536) – gegenlesen",
+        "Uhrzeit widerspricht 17:45 (Artikel 1077600), 16:05 (Artikel 1079536), 17:45 (Artikel 1088443), 16:05 (Artikel 1088443) – gegenlesen"
       ],
       "artikelId": "1081013",
       "artikel": "Zehn Studio-Ghibli-Filme morgen im deutschen Fernsehen",
@@ -23748,7 +23773,9 @@
       "unsicher": "Artikel nennt als Sendetag Sonntag, 6. Dezember 2026; dieses Datum steht nicht im gewählten Zitat.",
       "wochentag": null,
       "warnungen": [
-        "sender „ProSieben FUN“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+        "sender „ProSieben FUN“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 09:10 (Artikel 1077600), 07:30 (Artikel 1079536), 09:10 (Artikel 1079563) – gegenlesen",
+        "Uhrzeit widerspricht 09:10 (Artikel 1077600), 07:30 (Artikel 1079536), 09:10 (Artikel 1079563), 09:10 (Artikel 1088443), 07:30 (Artikel 1088443) – gegenlesen"
       ],
       "artikelId": "1081013",
       "artikel": "Zehn Studio-Ghibli-Filme morgen im deutschen Fernsehen",
@@ -23858,7 +23885,9 @@
       "folgen": null,
       "unsicher": "Artikel nennt die Uhrzeit nur als Richtwert („ab circa 22:25 Uhr“).",
       "wochentag": null,
-      "warnungen": [],
+      "warnungen": [
+        "Uhrzeit widerspricht 22:05 (Artikel 1087072) – gegenlesen"
+      ],
       "artikelId": "1080994",
       "artikel": "Zwei neue Anime-Titel ab sofort kostenlos auf Joyn verfügbar",
       "quelle": "https://www.anime2you.de/news/1080994/joyn-elainas-reise-und-mehr/",
@@ -24656,7 +24685,9 @@
       "folgen": "20-24",
       "unsicher": null,
       "wochentag": null,
-      "warnungen": [],
+      "warnungen": [
+        "Uhrzeit widerspricht 18:25 (Artikel 1059480), 06:15 (Artikel 1068887) – gegenlesen"
+      ],
       "artikelId": "1081768",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 50/2026",
       "quelle": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/",
@@ -24677,7 +24708,9 @@
       "folgen": "20-24",
       "unsicher": null,
       "wochentag": null,
-      "warnungen": [],
+      "warnungen": [
+        "Uhrzeit widerspricht 18:30 (Artikel 1059541), 18:30 (Artikel 1066723), 06:15 (Artikel 1068887), 18:30 (Artikel 1069021), 18:30 (Artikel 1069143), 18:30 (Artikel 1078367) – gegenlesen"
+      ],
       "artikelId": "1081768",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 50/2026",
       "quelle": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/",
@@ -24698,7 +24731,10 @@
       "folgen": "4-6",
       "unsicher": null,
       "wochentag": null,
-      "warnungen": [],
+      "warnungen": [
+        "Uhrzeit widerspricht 22:25 (Artikel 1065927), 22:25 (Artikel 1078367) – gegenlesen",
+        "Uhrzeit widerspricht 22:25 (Artikel 1065927), 22:25 (Artikel 1078367), 22:20 (Artikel 1084925) – gegenlesen"
+      ],
       "artikelId": "1081768",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 50/2026",
       "quelle": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/",
@@ -24740,7 +24776,9 @@
       "folgen": "14-15",
       "unsicher": null,
       "wochentag": null,
-      "warnungen": [],
+      "warnungen": [
+        "Uhrzeit widerspricht 22:10 (Artikel 1088255) – gegenlesen"
+      ],
       "artikelId": "1081768",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 50/2026",
       "quelle": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/",
@@ -24782,7 +24820,10 @@
       "folgen": "128",
       "unsicher": null,
       "wochentag": null,
-      "warnungen": [],
+      "warnungen": [
+        "Uhrzeit widerspricht 20:45 (Artikel 1060030), 20:45 (Artikel 1062070), 20:45 (Artikel 1063795) – gegenlesen",
+        "Uhrzeit widerspricht 20:45 (Artikel 1060030), 20:45 (Artikel 1062070), 20:45 (Artikel 1063795), 20:45 (Artikel 1088255) – gegenlesen"
+      ],
       "artikelId": "1081768",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 50/2026",
       "quelle": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/",
@@ -24866,7 +24907,9 @@
       "folgen": "24",
       "unsicher": "Artikel nennt es Staffelfinale; ob danach eine Pause folgt, wird nicht gesagt.",
       "wochentag": null,
-      "warnungen": [],
+      "warnungen": [
+        "Uhrzeit widerspricht 18:25 (Artikel 1059480), 06:15 (Artikel 1068887) – gegenlesen"
+      ],
       "artikelId": "1081768",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 50/2026",
       "quelle": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/",
@@ -24887,7 +24930,9 @@
       "folgen": "25",
       "unsicher": "Artikel nennt es Letzte Folge; ob die Serie damit endet, wird nicht gesagt.",
       "wochentag": null,
-      "warnungen": [],
+      "warnungen": [
+        "Uhrzeit widerspricht 23:25 (Artikel 1063716), 23:20 (Artikel 1063716), 23:55 (Artikel 1065927), 23:55 (Artikel 1080480) – gegenlesen"
+      ],
       "artikelId": "1081768",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 50/2026",
       "quelle": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/",
@@ -27645,7 +27690,9 @@
       "folgen": "7-9",
       "unsicher": null,
       "wochentag": null,
-      "warnungen": [],
+      "warnungen": [
+        "Uhrzeit widerspricht 22:25 (Artikel 1065927), 22:25 (Artikel 1078367), 22:10 (Artikel 1081768) – gegenlesen"
+      ],
       "artikelId": "1084925",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 51/2026",
       "quelle": "https://www.anime2you.de/news/1084925/tv-guide-51-2026/",
@@ -27687,7 +27734,9 @@
       "folgen": "21-22",
       "unsicher": null,
       "wochentag": null,
-      "warnungen": [],
+      "warnungen": [
+        "Uhrzeit widerspricht 22:10 (Artikel 1088255) – gegenlesen"
+      ],
       "artikelId": "1084925",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 51/2026",
       "quelle": "https://www.anime2you.de/news/1084925/tv-guide-51-2026/",
@@ -27729,7 +27778,10 @@
       "folgen": "129",
       "unsicher": null,
       "wochentag": null,
-      "warnungen": [],
+      "warnungen": [
+        "Uhrzeit widerspricht 20:45 (Artikel 1060030), 20:45 (Artikel 1062070), 20:45 (Artikel 1063795) – gegenlesen",
+        "Uhrzeit widerspricht 20:45 (Artikel 1060030), 20:45 (Artikel 1062070), 20:45 (Artikel 1063795), 20:45 (Artikel 1088255) – gegenlesen"
+      ],
       "artikelId": "1084925",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 51/2026",
       "quelle": "https://www.anime2you.de/news/1084925/tv-guide-51-2026/",
@@ -27771,7 +27823,9 @@
       "folgen": null,
       "unsicher": null,
       "wochentag": null,
-      "warnungen": [],
+      "warnungen": [
+        "Uhrzeit widerspricht 18:50 (Artikel 1059541), 18:55 (Artikel 1060030), 18:55 (Artikel 1066723), 06:45 (Artikel 1068887) – gegenlesen"
+      ],
       "artikelId": "1084925",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 51/2026",
       "quelle": "https://www.anime2you.de/news/1084925/tv-guide-51-2026/",
@@ -29648,7 +29702,8 @@
       "unsicher": null,
       "wochentag": "Freitag",
       "warnungen": [
-        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 22:25 (Artikel 1080480), 22:25 (Artikel 1080994) – gegenlesen"
       ],
       "artikelId": "1087072",
       "artikel": "ProSieben MAXX lässt »Anime Night« für Kochshow-Marathon ausfallen",
@@ -30635,7 +30690,10 @@
       "folgen": null,
       "unsicher": null,
       "wochentag": null,
-      "warnungen": [],
+      "warnungen": [
+        "Uhrzeit widerspricht 11:15 (Artikel 1079536), 09:50 (Artikel 1081013) – gegenlesen",
+        "Uhrzeit widerspricht 11:15 (Artikel 1079536), 09:50 (Artikel 1081013), 11:15 (Artikel 1088443) – gegenlesen"
+      ],
       "artikelId": "1088255",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 52/2026",
       "quelle": "https://www.anime2you.de/news/1088255/tv-guide-52-2026/",
@@ -30656,7 +30714,10 @@
       "folgen": null,
       "unsicher": null,
       "wochentag": null,
-      "warnungen": [],
+      "warnungen": [
+        "Uhrzeit widerspricht 13:30 (Artikel 1079536) – gegenlesen",
+        "Uhrzeit widerspricht 13:30 (Artikel 1079536), 13:30 (Artikel 1088443) – gegenlesen"
+      ],
       "artikelId": "1088255",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 52/2026",
       "quelle": "https://www.anime2you.de/news/1088255/tv-guide-52-2026/",
@@ -30677,7 +30738,9 @@
       "folgen": "Filme 4-6",
       "unsicher": null,
       "wochentag": null,
-      "warnungen": [],
+      "warnungen": [
+        "Uhrzeit widerspricht 07:35 (Artikel 1088623) – gegenlesen"
+      ],
       "artikelId": "1088255",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 52/2026",
       "quelle": "https://www.anime2you.de/news/1088255/tv-guide-52-2026/",
@@ -30719,7 +30782,9 @@
       "folgen": "130",
       "unsicher": null,
       "wochentag": null,
-      "warnungen": [],
+      "warnungen": [
+        "Uhrzeit widerspricht 20:40 (Artikel 1066723), 20:40 (Artikel 1075001), 20:40 (Artikel 1078367), 20:40 (Artikel 1081768), 20:40 (Artikel 1084925) – gegenlesen"
+      ],
       "artikelId": "1088255",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 52/2026",
       "quelle": "https://www.anime2you.de/news/1088255/tv-guide-52-2026/",
@@ -30761,7 +30826,10 @@
       "folgen": null,
       "unsicher": "Zweite, wohl wiederholte Ausstrahlung nach der Erstausstrahlung am Donnerstag.",
       "wochentag": null,
-      "warnungen": [],
+      "warnungen": [
+        "Uhrzeit widerspricht 18:25 (Artikel 1080346) – gegenlesen",
+        "Uhrzeit widerspricht 18:25 (Artikel 1080346), 18:25 (Artikel 1088618) – gegenlesen"
+      ],
       "artikelId": "1088255",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 52/2026",
       "quelle": "https://www.anime2you.de/news/1088255/tv-guide-52-2026/",
@@ -30824,7 +30892,9 @@
       "folgen": null,
       "unsicher": "Letzte Episode der Serie, laut Artikel Serienfinale.",
       "wochentag": null,
-      "warnungen": [],
+      "warnungen": [
+        "Uhrzeit widerspricht 21:45 (Artikel 1060030), 21:45 (Artikel 1062070), 21:45 (Artikel 1063795), 21:45 (Artikel 1066723), 21:45 (Artikel 1069143), 21:45 (Artikel 1075001), 21:45 (Artikel 1078367), 21:45 (Artikel 1081768), 21:45 (Artikel 1084925) – gegenlesen"
+      ],
       "artikelId": "1088255",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 52/2026",
       "quelle": "https://www.anime2you.de/news/1088255/tv-guide-52-2026/",
@@ -30866,7 +30936,9 @@
       "folgen": "32",
       "unsicher": "Letzte Episode der zweiten Staffel, laut Artikel Staffelfinale.",
       "wochentag": null,
-      "warnungen": [],
+      "warnungen": [
+        "Uhrzeit widerspricht 00:20 (Artikel 1065927) – gegenlesen"
+      ],
       "artikelId": "1088255",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 52/2026",
       "quelle": "https://www.anime2you.de/news/1088255/tv-guide-52-2026/",
@@ -31270,7 +31342,9 @@
       "folgen": null,
       "unsicher": "Genauer Tag nur als „Weihnachten“ genannt, nicht als Datum im Zitat; nur drei der sechs Filme sind Erstausstrahlungen.",
       "wochentag": null,
-      "warnungen": [],
+      "warnungen": [
+        "Uhrzeit widerspricht 12:45 (Artikel 1088255) – gegenlesen"
+      ],
       "artikelId": "1088623",
       "artikel": "Ausgerechnet an Weihnachten zeigt ProSieben MAXX einen verstörenden Horrorfilm",
       "quelle": "https://www.anime2you.de/news/1088623/prosieben-maxx-zeigt-verstoerenden-horrorfilm/",
@@ -31531,7 +31605,9 @@
       "folgen": null,
       "unsicher": null,
       "wochentag": "Donnerstag",
-      "warnungen": [],
+      "warnungen": [
+        "Uhrzeit widerspricht 06:45 (Artikel 1088255) – gegenlesen"
+      ],
       "artikelId": "1088618",
       "artikel": "Was »Das letzte Einhorn« mit dem legendären Studio Ghibli zu tun hat",
       "quelle": "https://www.anime2you.de/news/1088618/das-letzte-einhorn-studio-ghibli-verbindung/",
@@ -31751,7 +31827,8 @@
       "unsicher": null,
       "wochentag": "Donnerstag",
       "warnungen": [
-        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 07:30 (Artikel 1079536), 18:35 (Artikel 1081013) – gegenlesen"
       ],
       "artikelId": "1088443",
       "artikel": "ProSieben MAXX feiert Heiligabend mit XXL-Ghibli-Marathon inklusive Premieren",
@@ -31774,7 +31851,8 @@
       "unsicher": null,
       "wochentag": "Donnerstag",
       "warnungen": [
-        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 09:25 (Artikel 1079536) – gegenlesen"
       ],
       "artikelId": "1088443",
       "artikel": "ProSieben MAXX feiert Heiligabend mit XXL-Ghibli-Marathon inklusive Premieren",
@@ -31797,7 +31875,8 @@
       "unsicher": null,
       "wochentag": "Donnerstag",
       "warnungen": [
-        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 11:15 (Artikel 1079536), 09:50 (Artikel 1081013) – gegenlesen"
       ],
       "artikelId": "1088443",
       "artikel": "ProSieben MAXX feiert Heiligabend mit XXL-Ghibli-Marathon inklusive Premieren",
@@ -31820,7 +31899,8 @@
       "unsicher": null,
       "wochentag": "Donnerstag",
       "warnungen": [
-        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 13:30 (Artikel 1079536) – gegenlesen"
       ],
       "artikelId": "1088443",
       "artikel": "ProSieben MAXX feiert Heiligabend mit XXL-Ghibli-Marathon inklusive Premieren",
@@ -31843,7 +31923,8 @@
       "unsicher": null,
       "wochentag": "Donnerstag",
       "warnungen": [
-        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 16:05 (Artikel 1079536), 16:45 (Artikel 1081013) – gegenlesen"
       ],
       "artikelId": "1088443",
       "artikel": "ProSieben MAXX feiert Heiligabend mit XXL-Ghibli-Marathon inklusive Premieren",
@@ -31889,7 +31970,8 @@
       "unsicher": null,
       "wochentag": "Donnerstag",
       "warnungen": [
-        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 18:35 (Artikel 1081013) – gegenlesen"
       ],
       "artikelId": "1088443",
       "artikel": "ProSieben MAXX feiert Heiligabend mit XXL-Ghibli-Marathon inklusive Premieren",
@@ -31935,7 +32017,8 @@
       "unsicher": null,
       "wochentag": "Donnerstag",
       "warnungen": [
-        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 09:50 (Artikel 1081013), 12:55 (Artikel 1088255) – gegenlesen"
       ],
       "artikelId": "1088443",
       "artikel": "ProSieben MAXX feiert Heiligabend mit XXL-Ghibli-Marathon inklusive Premieren",
@@ -31958,7 +32041,8 @@
       "unsicher": null,
       "wochentag": "Donnerstag",
       "warnungen": [
-        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 15:10 (Artikel 1088255) – gegenlesen"
       ],
       "artikelId": "1088443",
       "artikel": "ProSieben MAXX feiert Heiligabend mit XXL-Ghibli-Marathon inklusive Premieren",
@@ -31981,7 +32065,8 @@
       "unsicher": null,
       "wochentag": "Donnerstag",
       "warnungen": [
-        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 16:45 (Artikel 1081013) – gegenlesen"
       ],
       "artikelId": "1088443",
       "artikel": "ProSieben MAXX feiert Heiligabend mit XXL-Ghibli-Marathon inklusive Premieren",
@@ -33151,395 +33236,6 @@
       "quelle": "https://www.anime2you.de/news/1086157/disc-neuheiten-januar-2027/",
       "veroeffentlicht": "2026-12-25",
       "gelesenAm": "2026-12-25"
-    },
-    {
-      "titel": "Berserk – Part 2",
-      "zitat": "»Berserk« – Part 2 Episoden: 12 (komplett) Sprache: Deutsch, Japanisch (UT)",
-      "art": "folgen",
-      "sprache": "deutsch+omu",
-      "plattform": "aniverse",
-      "datum": null,
-      "uhrzeit": null,
-      "anbieter": "aniverse",
-      "sender": null,
-      "wochentage": null,
-      "folgen": "12 (komplett)",
-      "unsicher": null,
-      "wochentag": null,
-      "warnungen": [
-        "anbieter „aniverse“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
-        "plattform „aniverse“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
-      ],
-      "artikelId": "1089661",
-      "artikel": "Zwei Anime-Neuzugänge ab sofort bei aniverse verfügbar",
-      "quelle": "https://www.anime2you.de/news/1089661/aniverse-berserk-und-mehr-verfuegbar/",
-      "veroeffentlicht": "2026-12-26",
-      "gelesenAm": "2026-12-26"
-    },
-    {
-      "titel": "Peter Pan",
-      "zitat": "»Peter Pan« Episoden: 41 (komplett) Sprache: Deutsch, Japanisch (UT)",
-      "art": "start",
-      "sprache": "deutsch+omu",
-      "plattform": "aniverse",
-      "datum": null,
-      "uhrzeit": null,
-      "anbieter": "aniverse",
-      "sender": null,
-      "wochentage": null,
-      "folgen": "41 (komplett)",
-      "unsicher": null,
-      "wochentag": null,
-      "warnungen": [
-        "anbieter „aniverse“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
-        "plattform „aniverse“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
-      ],
-      "artikelId": "1089661",
-      "artikel": "Zwei Anime-Neuzugänge ab sofort bei aniverse verfügbar",
-      "quelle": "https://www.anime2you.de/news/1089661/aniverse-berserk-und-mehr-verfuegbar/",
-      "veroeffentlicht": "2026-12-26",
-      "gelesenAm": "2026-12-26"
-    },
-    {
-      "titel": "The Apothecary Diaries",
-      "zitat": "Die dritte Staffel startete am 2. Oktober 2026 im Simulcast, während die zweite Staffel seit Dezember 2026 auf DVD und Blu-ray erscheint.",
-      "art": "start",
-      "sprache": "unklar",
-      "plattform": null,
-      "datum": "2026-10-02",
-      "uhrzeit": null,
-      "anbieter": null,
-      "sender": null,
-      "wochentage": null,
-      "folgen": null,
-      "unsicher": null,
-      "wochentag": "Freitag",
-      "warnungen": [],
-      "artikelId": "1082300",
-      "artikel": "Offizielle Armbanduhren zu »The Apothecary Diaries« vorgestellt",
-      "quelle": "https://www.anime2you.de/news/1082300/offizielle-the-apothecary-diaries-armbanduhren/",
-      "veroeffentlicht": "2026-12-26",
-      "gelesenAm": "2026-12-26"
-    },
-    {
-      "titel": "The Apothecary Diaries",
-      "zitat": "Die dritte Staffel startete am 2. Oktober 2026 im Simulcast, während die zweite Staffel seit Dezember 2026 auf DVD und Blu-ray erscheint.",
-      "art": "disc",
-      "sprache": "unklar",
-      "plattform": "disc",
-      "datum": null,
-      "uhrzeit": null,
-      "anbieter": null,
-      "sender": null,
-      "wochentage": null,
-      "folgen": null,
-      "unsicher": null,
-      "wochentag": null,
-      "warnungen": [],
-      "artikelId": "1082300",
-      "artikel": "Offizielle Armbanduhren zu »The Apothecary Diaries« vorgestellt",
-      "quelle": "https://www.anime2you.de/news/1082300/offizielle-the-apothecary-diaries-armbanduhren/",
-      "veroeffentlicht": "2026-12-26",
-      "gelesenAm": "2026-12-26"
-    },
-    {
-      "titel": "Godzilla Minus Zero",
-      "zitat": "Der neueste Franchise-Film »Godzilla Minus Zero« läuft seit dem 3. November 2026 in den deutschen Kinos.",
-      "art": "kino",
-      "sprache": "unklar",
-      "plattform": "kino",
-      "datum": "2026-11-03",
-      "uhrzeit": null,
-      "anbieter": null,
-      "sender": null,
-      "wochentage": null,
-      "folgen": null,
-      "unsicher": null,
-      "wochentag": "Dienstag",
-      "warnungen": [],
-      "artikelId": "1083957",
-      "artikel": "Streng limitierte und extrem kleine »Godzilla«-Miniatur aus Gold angekündigt",
-      "quelle": "https://www.anime2you.de/news/1083957/godzilla-miniatur-aus-gold/",
-      "veroeffentlicht": "2026-12-26",
-      "gelesenAm": "2026-12-26"
-    },
-    {
-      "titel": "I Lost My Adventurer’s License",
-      "zitat": "Die Fantasy-Serie wird ab dem 7. Januar 2027 im japanischen Fernsehen ausgestrahlt und hierzulande beim Streaming-Dienst Crunchyroll im Originalton mit deutschen Untertiteln im Simulcast zu sehen sein.",
-      "art": "start",
-      "sprache": "omu",
-      "plattform": "crunchyroll",
-      "datum": "2027-01-07",
-      "uhrzeit": null,
-      "anbieter": "Crunchyroll",
-      "sender": null,
-      "wochentage": null,
-      "folgen": null,
-      "unsicher": null,
-      "wochentag": "Donnerstag",
-      "warnungen": [],
-      "artikelId": "1089606",
-      "artikel": "Neuer Trailer zum Fantasy-Anime »I Lost My Adventurer’s License« + Ending",
-      "quelle": "https://www.anime2you.de/news/1089606/i-lost-my-adventurers-license-trailer-ending/",
-      "veroeffentlicht": "2026-12-26",
-      "gelesenAm": "2026-12-26"
-    },
-    {
-      "titel": "Kino’s Journey",
-      "zitat": "»Kino’s Journey« Verfügbar bis: 14. Januar 2027 Episoden: 13 (komplett) Sprache: Japanisch (UT)",
-      "art": "abgang",
-      "sprache": "omu",
-      "plattform": "netflix",
-      "datum": "2027-01-14",
-      "uhrzeit": null,
-      "anbieter": "Netflix",
-      "sender": null,
-      "wochentage": null,
-      "folgen": null,
-      "unsicher": null,
-      "wochentag": "Donnerstag",
-      "warnungen": [
-        "anbieter „Netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
-        "plattform „netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
-      ],
-      "artikelId": "1089694",
-      "artikel": "Netflix kündigt zwei Anime-Abgänge für nächsten Monat an",
-      "quelle": "https://www.anime2you.de/news/1089694/netflix-entfernt-kinos-journey-und-mehr/",
-      "veroeffentlicht": "2026-12-26",
-      "gelesenAm": "2026-12-27"
-    },
-    {
-      "titel": "Oshi no Ko",
-      "zitat": "»Oshi no Ko« Verfügbar bis: 14. Januar 2027 Episoden: 24 (Staffel 1 und 2) Sprache: Deutsch, Japanisch (UT)",
-      "art": "abgang",
-      "sprache": "deutsch+omu",
-      "plattform": "netflix",
-      "datum": "2027-01-14",
-      "uhrzeit": null,
-      "anbieter": "Netflix",
-      "sender": null,
-      "wochentage": null,
-      "folgen": null,
-      "unsicher": null,
-      "wochentag": "Donnerstag",
-      "warnungen": [
-        "anbieter „Netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
-        "plattform „netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
-      ],
-      "artikelId": "1089694",
-      "artikel": "Netflix kündigt zwei Anime-Abgänge für nächsten Monat an",
-      "quelle": "https://www.anime2you.de/news/1089694/netflix-entfernt-kinos-journey-und-mehr/",
-      "veroeffentlicht": "2026-12-26",
-      "gelesenAm": "2026-12-27"
-    },
-    {
-      "titel": "Disney Twisted-Wonderland: Episode of Savanaclaw",
-      "zitat": "»Disney Twisted-Wonderland: Episode of Savanaclaw« Episoden: 1 von 8 Sprache: Deutsch, Japanisch (UT) Simulcast: Jeden Mittwoch",
-      "art": "start",
-      "sprache": "deutsch+omu",
-      "plattform": "disneyplus",
-      "datum": null,
-      "uhrzeit": null,
-      "anbieter": "Disney+",
-      "sender": null,
-      "wochentage": "Jeden Mittwoch",
-      "folgen": null,
-      "unsicher": null,
-      "wochentag": null,
-      "warnungen": [
-        "anbieter „Disney+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
-        "plattform „disney+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
-      ],
-      "artikelId": "1089687",
-      "artikel": "Zwei Anime-Neuzugänge ab sofort bei Disney+ verfügbar",
-      "quelle": "https://www.anime2you.de/news/1089687/disney-plus-twisted-wonderland-staffel-2-und-mehr/",
-      "veroeffentlicht": "2026-12-26",
-      "gelesenAm": "2026-12-27"
-    },
-    {
-      "titel": "Tokyo Revengers",
-      "zitat": "»Tokyo Revengers« – Staffel 4 (Finale) Episoden: 13 (komplett) Sprache: Deutsch, Japanisch (UT)",
-      "art": "start",
-      "sprache": "deutsch+omu",
-      "plattform": "disneyplus",
-      "datum": null,
-      "uhrzeit": null,
-      "anbieter": "Disney+",
-      "sender": null,
-      "wochentage": null,
-      "folgen": null,
-      "unsicher": "Bei Disney+ als dritte Staffel gelistet, Artikel nennt Staffel 4",
-      "wochentag": null,
-      "warnungen": [
-        "anbieter „Disney+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
-        "plattform „disney+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
-      ],
-      "artikelId": "1089687",
-      "artikel": "Zwei Anime-Neuzugänge ab sofort bei Disney+ verfügbar",
-      "quelle": "https://www.anime2you.de/news/1089687/disney-plus-twisted-wonderland-staffel-2-und-mehr/",
-      "veroeffentlicht": "2026-12-26",
-      "gelesenAm": "2026-12-27"
-    },
-    {
-      "titel": "Cosmic Princess Kaguya!",
-      "zitat": "»Cosmic Princess Kaguya!« entstand in den Studios Colorido und Chromato und steht seit dem 22. Januar 2026 mit deutscher Synchronisation sowie im japanischen Originalton mit Untertiteln bei Netflix zur Verfügung.",
-      "art": "start",
-      "sprache": "deutsch+omu",
-      "plattform": "netflix",
-      "datum": "2026-01-22",
-      "uhrzeit": null,
-      "anbieter": "Netflix",
-      "sender": null,
-      "wochentage": null,
-      "folgen": null,
-      "unsicher": null,
-      "wochentag": "Donnerstag",
-      "warnungen": [],
-      "artikelId": "1089719",
-      "artikel": "Netflix-Film »Cosmic Princess Kaguya!« erhält Spin-off-Anime + Teaser",
-      "quelle": "https://www.anime2you.de/news/1089719/cosmic-princess-kaguya-erhaelt-spin-off-anime/",
-      "veroeffentlicht": "2026-12-27",
-      "gelesenAm": "2026-12-27"
-    },
-    {
-      "titel": "Blue Box",
-      "zitat": "Auf der offiziellen Website der Anime-Umsetzung von »Blue Box« wurde nach dem heutigen Finale der zweiten Staffel verkündet, dass die Serie demnächst eine dritte Staffel erhält.",
-      "art": "ankuendigung",
-      "sprache": "unklar",
-      "plattform": "netflix",
-      "datum": null,
-      "uhrzeit": null,
-      "anbieter": "Netflix",
-      "sender": null,
-      "wochentage": null,
-      "folgen": null,
-      "unsicher": null,
-      "wochentag": null,
-      "warnungen": [
-        "anbieter „Netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
-        "plattform „netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
-      ],
-      "artikelId": "1089772",
-      "artikel": "Netflix-Serie »Blue Box« erhält eine dritte Staffel + Teaser",
-      "quelle": "https://www.anime2you.de/news/1089772/blue-box-staffel-3-angekuendigt/",
-      "veroeffentlicht": "2026-12-27",
-      "gelesenAm": "2026-12-27"
-    },
-    {
-      "titel": "The Apothecary Diaries",
-      "zitat": "Der erste Teil der dritten Staffel von »The Apothecary Diaries« lief in der Herbst-Season 2026 im japanischen Fernsehen sowie bei Crunchyroll im Simulcast. Der zweite Teil startet am 2. April 2027.",
-      "art": "start",
-      "sprache": "unklar",
-      "plattform": "crunchyroll",
-      "datum": "2027-04-02",
-      "uhrzeit": null,
-      "anbieter": "Crunchyroll",
-      "sender": null,
-      "wochentage": null,
-      "folgen": null,
-      "unsicher": "Crunchyroll wird im Satz nur für den ersten Teil ausdrücklich genannt, für den zweiten Teil ist der Anbieter nicht sicher belegt.",
-      "wochentag": "Freitag",
-      "warnungen": [],
-      "artikelId": "1087662",
-      "artikel": "Wie Google Maps die dritte »Apotherkerin«-Staffel mitgestaltet",
-      "quelle": "https://www.anime2you.de/news/1087662/apotherkerin-staffel-3-google-maps/",
-      "veroeffentlicht": "2026-12-27",
-      "gelesenAm": "2026-12-27"
-    },
-    {
-      "titel": "Attack on Titan: The Last Attack",
-      "zitat": "»Attack on Titan: The Last Attack« erscheint nach derzeitigem Stand am 5. März 2027 in einer limitierten Steelbook-Edition mit einer 4K-Blu-ray und einer regulären Blu-ray.",
-      "art": "disc",
-      "sprache": "unklar",
-      "plattform": "disc",
-      "datum": "2027-03-05",
-      "uhrzeit": null,
-      "anbieter": "Crunchyroll",
-      "sender": null,
-      "wochentage": null,
-      "folgen": null,
-      "unsicher": "Der Termin gilt laut Artikel vorläufig, und die Angabe zu deutscher und japanischer Tonspur steht an anderer Stelle im Text, nicht im selben Satz wie der Termin.",
-      "wochentag": "Freitag",
-      "warnungen": [
-        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
-      ],
-      "artikelId": "1085611",
-      "artikel": "»Attack on Titan: The Last Attack« erscheint als limitierte 4K-Steelbook-Edition",
-      "quelle": "https://www.anime2you.de/news/1085611/attack-on-titan-the-last-attack-4k-steelbook/",
-      "veroeffentlicht": "2026-12-27",
-      "gelesenAm": "2026-12-27"
-    },
-    {
-      "titel": "Spirit Circle",
-      "zitat": "Bei dem Simulcast-Neustart handelt es sich um die Anime-Umsetzung von »Spirit Circle«, deren erste sieben Episoden ab sofort im Originalton mit Untertiteln zur Verfügung stehen.",
-      "art": "start",
-      "sprache": "omu",
-      "plattform": "crunchyroll",
-      "datum": null,
-      "uhrzeit": null,
-      "anbieter": "Crunchyroll",
-      "sender": null,
-      "wochentage": null,
-      "folgen": "1–7",
-      "unsicher": null,
-      "wochentag": null,
-      "warnungen": [
-        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
-        "plattform „crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
-      ],
-      "artikelId": "1089779",
-      "artikel": "Crunchyroll ergänzt zwei Anime-Neuzugänge + Synchro",
-      "quelle": "https://www.anime2you.de/news/1089779/crunchyroll-ergaenzt-spirit-circle-und-mehr/",
-      "veroeffentlicht": "2026-12-27",
-      "gelesenAm": "2026-12-27"
-    },
-    {
-      "titel": "Spirit Circle",
-      "zitat": "»Spirit Circle« (Simulcast) Episoden: 7 von 18 verfügbar Sprache: Japanisch (UT) Simulcast: Ab 8. Januar 2027 jeden Freitag",
-      "art": "folgen",
-      "sprache": "omu",
-      "plattform": "crunchyroll",
-      "datum": "2027-01-08",
-      "uhrzeit": null,
-      "anbieter": "Crunchyroll",
-      "sender": null,
-      "wochentage": "jeden Freitag",
-      "folgen": null,
-      "unsicher": null,
-      "wochentag": "Freitag",
-      "warnungen": [
-        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
-        "plattform „crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
-      ],
-      "artikelId": "1089779",
-      "artikel": "Crunchyroll ergänzt zwei Anime-Neuzugänge + Synchro",
-      "quelle": "https://www.anime2you.de/news/1089779/crunchyroll-ergaenzt-spirit-circle-und-mehr/",
-      "veroeffentlicht": "2026-12-27",
-      "gelesenAm": "2026-12-27"
-    },
-    {
-      "titel": "Demon Slayer",
-      "zitat": "»Demon Slayer« – Staffel 1 (Synchro) Episoden: 26 (komplett) Sprache: Deutsch, Japanisch (UT) Hinweis: Deutsche Synchronfassung wieder verfügbar",
-      "art": "sprachfassung",
-      "sprache": "deutsch+omu",
-      "plattform": "crunchyroll",
-      "datum": null,
-      "uhrzeit": null,
-      "anbieter": "Crunchyroll",
-      "sender": null,
-      "wochentage": null,
-      "folgen": "26",
-      "unsicher": null,
-      "wochentag": null,
-      "warnungen": [
-        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
-        "plattform „crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
-      ],
-      "artikelId": "1089779",
-      "artikel": "Crunchyroll ergänzt zwei Anime-Neuzugänge + Synchro",
-      "quelle": "https://www.anime2you.de/news/1089779/crunchyroll-ergaenzt-spirit-circle-und-mehr/",
-      "veroeffentlicht": "2026-12-27",
-      "gelesenAm": "2026-12-27"
     }
   ]
 }

@@ -114,6 +114,8 @@ async function regel(): Promise<void> {
   console.log('\ncartoonsMitFremderListe (Recess, Yakari, Sylvanian Families und Barbie nachgebaut):')
   const { cartoonsMitFremderListe, ohneFremdeAnbieter } = await import('./lib/cartoon-namensvetter.ts')
   const { hatAufnahmeBeleg } = await import('./lib/cartoon-aufnahme.ts')
+  const { anbieterMenge } = await import('./lib/tmdb-angebote-kopie.ts')
+  gleich('Anbieterlisten: Reihenfolge, Schreibweise und Doppel zählen nicht, Videoload ist MagentaTV', anbieterMenge(['Netflix', 'Videoload', 'Apple TV Store', 'NETFLIX', 'MagentaTV']), 'appletvstore|magentatv|netflix')
   gleich('nur Titel mit der Liste eines gleichnamigen aus anderem Jahr, den JustWatch führt', [...cartoonsMitFremderListe(roh, JW)], FREMD)
   const zeilen: string[] = []
   const alt = console.log

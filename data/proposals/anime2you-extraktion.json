@@ -1919,6 +1919,11 @@
       "am": "2026-11-17",
       "vorschlaege": 1
     },
+    "1072712": {
+      "am": "2026-12-27",
+      "vorschlaege": 0,
+      "grund": "Merchandise in Japan, kein Deutschland-Bezug"
+    },
     "1072767": {
       "am": "2026-11-30",
       "vorschlaege": 1
@@ -4610,6 +4615,11 @@
       "am": "2026-12-27",
       "vorschlaege": 0,
       "grund": "Finale Staffel angekündigt, Simulcast unbestätigt"
+    },
+    "1089765": {
+      "am": "2026-12-27",
+      "vorschlaege": 0,
+      "grund": "nur japanischer Starttermin, Simulcast offen"
     }
   },
   "vorschlaege": [

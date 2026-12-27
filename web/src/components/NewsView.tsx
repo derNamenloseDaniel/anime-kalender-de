@@ -1,7 +1,7 @@
 import '../lib/i18n-spaet.ts' // Texte der nachgeladenen Ansichten
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useUeberlaeuft } from '../lib/use-ueberlaeuft.ts'
-import { type NewsArt, type NewsEintrag } from '@shared/types.ts'
+import { type NewsEintrag } from '@shared/types.ts'
 import { feedUrl, loadNews, type Dataset } from '../lib/data.ts'
 import { useLang } from '../lib/i18n.tsx'
 import { datumKurz } from '../lib/news-text.ts'
@@ -11,7 +11,7 @@ import { Tooltip } from './ui.tsx'
 import { kinoFilme } from '../lib/kino-filme.ts'
 import { PatchnotesKnopf } from './PatchnotesKnopf.tsx'
 import { useGemerkteZahl } from '../lib/reiter-stelle.ts'
-import { AELTERE_SCHRITT_TAGE } from '../lib/news-gruppen.ts'
+import { AELTERE_SCHRITT_TAGE, type NewsGruppe } from '../lib/news-gruppen.ts'
 import { NewsFilterKnoepfe } from './news-eintrag.tsx'
 import { NewsTag } from './news-tag.tsx'
 import { useNewsListe } from '../lib/use-news-liste.ts'
@@ -120,7 +120,7 @@ export function KinoKarussell({
 export function NewsView({ data, oeffne }: { data: Dataset; oeffne: (titelId: number) => void }): React.JSX.Element {
   const { t } = useLang()
   const [meldungen, setMeldungen] = useState<NewsEintrag[] | null>(null)
-  const [filter, setFilter] = useState<NewsArt | null>(null)
+  const [filter, setFilter] = useState<NewsGruppe | null>(null)
   /*
     **Vorn stehen die letzten 14 Tage, Älteres auf Knopfdruck** (Daniel,
     15.09.2026: „news seite auf letzte 14 tage beschränken und für ältere news

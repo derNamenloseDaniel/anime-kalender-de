@@ -1,84 +1,74 @@
 /**
- * Zusicherungen zum Sender-Wächter im TV-Bestand (04.12.2026): ein bisher gesehener Sender ohne Sichtung seit 3 Tagen
- * bekommt eine `⚠ WARNUNG`-Zeile mit Sender und letzter Sichtung. Reine Funktion mit festen Daten, dazu der echte Aufrufer
- * (`main()` gegen Kulisse), denn Baustein-Tests allein belegen die Verdrahtung nicht.
+ * Zusicherungen zu den Rechenregeln der Senderwache (`lib/tv-sender-wache.ts`, 04.12.2026, neu gefasst 27.12.2026): Grenze 3 Tage,
+ * Erinnerung nach 28 Tagen, Fortschreibung des Lesetags. Den echten Aufrufer `main()` fährt `check-tv-sender-ausfall.ts`.
  */
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
-import { tmpdir } from 'node:os'
-import { join } from 'node:path'
-import { stilleSender, stilleSenderZeilen, TV_SENDER_STILL_TAGE } from './lib/tv-sender-wache.ts'
-import { festeUhr } from '../tools/feste-uhr.ts'
+import { senderGelesenNeu, senderMeldung, stilleSender, stilleSenderZeilen } from './lib/tv-sender-wache.ts'
+import { tvDeHatProgramm } from './fetch-tv-programm.ts'
 
 let fehler = 0
-function pruefe(name: string, ok: boolean): void {
-  if (!ok) {
-    fehler++
-    console.error(`FEHLER: ${name}`)
-  }
+let faelle = 0
+function gleich(name: string, ist: unknown, soll: unknown): void {
+  faelle++
+  if (JSON.stringify(ist) === JSON.stringify(soll)) return
+  fehler++
+  console.error(`FEHLER: ${name}\n  ist:  ${JSON.stringify(ist)}\n  soll: ${JSON.stringify(soll)}`)
 }
 
+const heute = '2026-12-27'
+const namen = (stille: { sender: string }[]) => stille.map((e) => e.sender)
+
+/* Grenze: 2 Tage ohne Programm ist frisch, 3 und 4 sind still; älteste zuerst, ohne Lesetag ganz vorn, Gleichstand nach Name. */
+const stand = { Vier: '2026-12-23', Zwei: '2026-12-25', Drei: '2026-12-24', Heute: heute, 'Auch Vier': '2026-12-23' }
+gleich('Grenze und Reihenfolge', namen(stilleSender(stand, ['Nie', 'Heute'], heute)), ['Nie', 'Auch Vier', 'Vier', 'Drei'])
+gleich('Tage über den Jahreswechsel', stilleSender({ A: '2026-12-30' }, [], '2027-01-02').map((e) => e.tage), [3])
+gleich('alles frisch: niemand still', stilleSender({ Heute: heute }, ['Heute'], heute), [])
+
+gleich(
+  'Zeilen nennen Sender, Tage und letzten Lesetag',
+  stilleSenderZeilen(stilleSender({ 'ProSieben MAXX': '2026-11-13' }, ['KiKA'], heute)),
+  [
+    '⚠ WARNUNG TV-Sender KiKA: kein Lesetag bekannt — Quelle ausgefallen oder gesperrt?',
+    '⚠ WARNUNG TV-Sender ProSieben MAXX: seit 44 Tagen kein Programm gelesen (zuletzt 2026-11-13) — Quelle ausgefallen oder gesperrt?',
+  ],
+)
+
+/* Fortschreibung: jüngste Sichtung zählt, ein älterer Bestand senkt den Stand nicht, heute gelesen schlägt alles, Fehlendes bleibt. */
 const e = (sender: string, gesehenAm: string) => ({ sender, gesehenAm })
-const heute = '2026-12-04'
-
-pruefe('Schwelle ist 3 Tage', TV_SENDER_STILL_TAGE === 3)
-
-/* Grenzen: 2 Tage still = frisch, 3 = Warnung, 4 = Warnung. */
-const grenze = stilleSender({ a: e('Zwei', '2026-12-02'), b: e('Drei', '2026-12-01'), c: e('Vier', '2026-11-30'), d: e('Heute', heute) }, heute)
-pruefe('Grenze: 2 Tage warnt nicht, 3 und 4 warnen, heute nicht', grenze.map((x) => x.sender).join() === 'Vier,Drei')
-pruefe('Tage werden gezählt', grenze[0]!.tage === 4 && grenze[1]!.tage === 3)
-
-/* Mehrere Sichtungen: die jüngste zählt, nicht die erste in der Liste. */
-const jung = stilleSender({ a: e('MAXX', '2026-11-13'), b: e('MAXX', '2026-12-03'), c: e('MAXX', '2026-11-20') }, heute)
-pruefe('jüngste Sichtung je Sender zählt', jung.length === 0)
-
-/* Der echte Befund vom 04.12.2026 (gemessen in data/tv-programm.json). */
-const befund = stilleSenderZeilen(
-  {
-    a: e('ProSieben MAXX', '2026-11-13'),
-    b: e('ProSieben FUN', '2026-11-13'),
-    c: e('Disney Channel', '2026-11-13'),
-    d: e('Super RTL', '2026-12-04'),
-    f: e('TOGGO plus', '2026-12-04'),
-  },
-  heute,
+gleich(
+  'Lesetag je Sender',
+  senderGelesenNeu(
+    { Weg: '2026-08-01', Neuer: '2026-12-20' },
+    { a: e('MAXX', '2026-11-10'), b: e('MAXX', '2026-11-13'), c: e('MAXX', '2026-11-11'), d: e('Neuer', '2026-12-01'), f: e('Gelesen', '2026-12-02'), g: e('Ohne', '') },
+    ['Gelesen', 'Frisch'],
+    heute,
+  ),
+  { Weg: '2026-08-01', Neuer: '2026-12-20', MAXX: '2026-11-13', Gelesen: heute, Frisch: heute },
 )
-pruefe('drei stille Sender, zwei frische', befund.length === 3)
-pruefe(
-  'Zeile nennt Sender, Tage und letzte Sichtung',
-  befund.some((z) => z.startsWith('⚠ WARNUNG') && z.includes('ProSieben MAXX') && z.includes('21 Tagen') && z.includes('2026-11-13')),
-)
-pruefe('frische Sender kommen nicht vor', !befund.some((z) => z.includes('Super RTL') || z.includes('TOGGO plus')))
-pruefe('leerer Bestand: keine Zeile', stilleSenderZeilen({}, heute).length === 0)
 
-/* Echter Aufrufer: main() mit Kulisse schreibt die Zeile ins Lauf-Protokoll, ohne Exit-Code zu ändern. */
-const wurzel = mkdtempSync(join(tmpdir(), 'ak-tv-sender-wache-'))
-const ordner = join(wurzel, 'da' + 'ta')
-mkdirSync(ordner, { recursive: true })
-process.env.AK_ROOT = wurzel
-const { main } = await import('./fetch-tv-programm.ts')
-const uhrZurueck = festeUhr(`${heute}T12:00:00+01:00`)
-const sendung = (sender: string, tag: string) => ({ titleId: 900041, titel: 'Kulisse', sender, start: `${heute}T21:15:00+01:00`, ende: `${heute}T21:40:00+01:00`, gesehenAm: tag })
-writeFileSync(
-  join(ordner, 'tv-programm.json'),
-  JSON.stringify({ tvdeGeholtAm: heute, sendungen: { x1: sendung('ProSieben MAXX', '2026-11-14'), x2: sendung('Disney Channel', '2026-12-03') } }),
-)
-const ausgabe: string[] = []
-const alt = { log: console.log, warn: console.warn }
-console.log = (...teile: unknown[]) => void ausgabe.push(teile.join(' '))
-console.warn = () => {}
-const rtl = '{"start":{"date":"2026-11-12T10:00:00+01:00"},"end":{"date":"2026-11-12T10:20:00+01:00"},"title":"Unbekannt","extraTitle":null,"x":1}'
-await main((async () => new Response(rtl, { status: 200, headers: { 'content-type': 'text/html' } })) as typeof fetch, async () => {})
-console.log = alt.log
-console.warn = alt.warn
-/* Das Kulissen-RTL+ liefert nichts Lesbares: main() setzt dafür Exit 1, das gehört nicht zu dieser Prüfung. */
-process.exitCode = 0
-uhrZurueck()
-const zeilen = ausgabe.filter((z) => z.includes('⚠ WARNUNG TV-Sender'))
-pruefe('main(): genau eine Warnzeile, für MAXX', zeilen.length === 1 && zeilen[0]!.includes('ProSieben MAXX') && zeilen[0]!.includes('2026-11-14') && zeilen[0]!.includes('20 Tagen'))
-pruefe('main(): frischer Sender (Disney Channel, gestern) ohne Zeile', !zeilen.some((z) => z.includes('Disney Channel')))
+/* Meldung: neu still → sofort, dann Ruhe bis Tag 27, ab Tag 28 wieder; wer zurück ist, fällt aus dem Merkstand. */
+const zwei = [
+  { sender: 'KiKA', tage: Number.POSITIVE_INFINITY },
+  { sender: 'MAXX', letzte: '2026-11-13', tage: 44 },
+]
+const text =
+  'TV-Sender ohne Programm, neue Sendungen und Endzeiten fehlen: KiKA (kein Lesetag bekannt), MAXX (zuletzt gelesen 2026-11-13). Grund je Quelle: Quellen-Gesundheit, tv-de und tv-programm.'
+gleich('neu still: eine Meldung für alle', senderMeldung(zwei, {}, heute), { text, gemeldet: { KiKA: heute, MAXX: heute } })
+gleich('27 Tage nach der Meldung: Ruhe, Rückkehrer entfällt', senderMeldung(zwei, { KiKA: '2026-11-30', MAXX: '2026-11-30', Zurück: '2026-11-30' }, heute), {
+  gemeldet: { KiKA: '2026-11-30', MAXX: '2026-11-30' },
+})
+gleich('28 Tage nach der Meldung: Erinnerung', senderMeldung(zwei, { KiKA: '2026-11-29', MAXX: '2026-11-29' }, heute).text, text)
+gleich('ein Sender kommt dazu: sofort', senderMeldung(zwei, { KiKA: '2026-12-26' }, heute), { text, gemeldet: { KiKA: heute, MAXX: heute } })
+gleich('niemand still: nichts', senderMeldung([], { MAXX: '2026-11-29' }, heute), { gemeldet: {} })
+
+/* tv.de: Programm ist da, sobald ein Abschnitt eine Uhrzeit trägt, auch ohne Anime; beide Schreibweisen des Markups. */
+const abschnitt = (z: string, zeit: string) => `<section class="tw${z}flex tw${z}flex-row x"><span class="tw${z}uppercase y">${zeit}</span></section>`
+gleich('Programm mit „tw-“', tvDeHatProgramm(`<main>${abschnitt('-', '20:15')}</main>`), true)
+gleich('Programm mit „tw:“, Uhrzeit erst im zweiten Abschnitt', tvDeHatProgramm(`<main>${abschnitt(':', '')}${abschnitt(':', '20:15')}</main>`), true)
+gleich('Uhrzeit nur außerhalb der Abschnitte', tvDeHatProgramm('<span class="tw:uppercase">20:15</span>'), false)
+gleich('Abschnitt ohne Uhrzeit', tvDeHatProgramm(abschnitt(':', 'Programm folgt')), false)
 
 if (fehler) {
-  console.error(`${fehler} Zusicherung(en) verletzt.`)
+  console.error(`${fehler} von ${faelle} Zusicherungen verletzt.`)
   process.exit(1)
 }
-console.log('check-tv-sender-wache: alle Zusicherungen erfüllt')
+console.log(`check-tv-sender-wache: ${faelle} Zusicherungen erfüllt`)

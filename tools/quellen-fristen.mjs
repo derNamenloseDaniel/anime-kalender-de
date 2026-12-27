@@ -69,7 +69,7 @@ export const FRISTEN = {
     HTTP 200). Eine Sperre aus der Cloud umgehen wir nicht (CLAUDE.md); der Lauf fragt weiter einmal täglich und beendet
     sich beim ersten 403, ein Ende der Sperre heilt die Quelle von selbst. 90 Tage statt 3 (bis 12.12.2026 30: die Wochenmeldung
     wiederholte ab Tag 31 nur das Bekannte; Beleg: quellen/tv-de-stumm-37-tage-ursache-runner-sperre-frist-30-90-n-300.md, „tv-de stumm 37 Tage“). Sichtbar bleibt die Lücke trotzdem:
-    Blocker (gesperrt > 7 Tage, `quellen-gesperrt.mjs`) und Sender-Wächter je Sender.
+    Senderwache im Posteingang alle 28 Tage (`tv-sender-wache.ts`); der Blocker (`quellen-gesperrt.mjs`) steht nur im Baulauf, nicht live (27.12.2026).
   */
   'tv-de': 90,
   /*

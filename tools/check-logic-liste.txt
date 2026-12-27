@@ -207,6 +207,7 @@ pipeline/check-cartoon-erstausgabe.ts
 pipeline/check-cartoon-hand-wege.ts
 pipeline/check-cartoon-handliste-lauf.ts
 pipeline/check-cartoon-handliste.ts
+pipeline/check-cartoon-je-staffel.ts
 pipeline/check-cartoon-jw-wege-bau.ts
 pipeline/check-cartoon-kandidaten.ts
 pipeline/check-cartoon-lauf.ts
@@ -1060,6 +1061,8 @@ pipeline/check-tv-rtl-main.ts
 pipeline/check-tv-rtl-maskierung.ts
 pipeline/check-tv-rtl-nachversuch.ts
 pipeline/check-tv-schaetzung.ts
+pipeline/check-tv-de-ende.ts
+pipeline/check-tv-sender-ausfall.ts
 pipeline/check-tv-sender-wache.ts
 pipeline/check-tv-sichtungen-vor-start.ts
 pipeline/check-unbekannte-seite.ts

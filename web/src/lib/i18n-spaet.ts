@@ -1,7 +1,6 @@
 import { KEYWORD_DE } from '@shared/mappings-keywords.ts'
 import { TEXTE_TAFELN } from './i18n-spaet-tafeln.ts'
 import { registriereSchlagworte, registriereSpaeteTexte } from './i18n-spaet-ablage.ts'
-import { TEXTE_ANTWORT } from './i18n-antwort.ts'
 
 /**
  * Texte, die nur nachgeladene Ansichten brauchen (Detail-Panel, Datenbank, News, Seiten, Empfehlung, Einstellungen, Filterfeld, Monat).
@@ -10,7 +9,6 @@ import { TEXTE_ANTWORT } from './i18n-antwort.ts'
  */
 export const TEXTE_SPAET = {
   ...TEXTE_TAFELN,
-  ...TEXTE_ANTWORT,
   'antwort.zurueckUngemessen': 'Laut {quelle} wieder auf Deutsch — noch nicht bestätigt',
   'antwort.teilweiseOhneZahl': 'Teilweise auf Deutsch — die Synchro wurde abgebrochen',
   'antwort.deSeitBeleg': 'An diesem Tag lief es laut unserer Prüfung schon auf Deutsch. Seit wann genau, ist nicht belegt.',
@@ -32,6 +30,9 @@ export const TEXTE_SPAET = {
   'news.kino.zurueck': 'Zurück',
   'news.kino.weiter': 'Weiter',
   'news.art.neu': 'Neu auf Deutsch',
+  'news.art.neuBei': 'Neuer Anbieter',
+  'news.neuBei': 'Neu bei {anbieter}',
+  'news.neuBeiMehreren': 'Neu bei {n} Anbietern',
   'news.art.folgen': 'Neue Folgen',
   'news.art.angekuendigt': 'Angekündigt',
   'news.art.synchroErwartet': 'Synchro erwartet',
@@ -40,7 +41,7 @@ export const TEXTE_SPAET = {
   'news.art.verspaetet': 'Nicht erschienen',
   'news.neu': 'Erstmals mit deutscher Synchro bei {anbieter}',
   'news.auchBei': 'Jetzt auch auf Deutsch bei {anbieter}',
-  'news.kurz.auchBei': 'auch bei {anbieter}',
+  'news.kurz.auchBei': 'mit deutscher Synchro',
   'news.neuOhne': 'Erstmals mit deutscher Synchro',
   'news.folge': 'Folge {von} auf Deutsch bei {anbieter}',
   'news.folgen': 'Folgen {von}–{bis} auf Deutsch bei {anbieter}',
@@ -64,8 +65,8 @@ export const TEXTE_SPAET = {
   'news.weitere': '+{n} weitere',
   'news.aeltere': 'Ältere News (bis {datum})',
   'news.seit': 'seit {datum}',
-  'news.gleich': '{n} weitere „auch bei …“-Meldungen anzeigen',
-  'news.gleichZu': '„auch bei …“-Meldungen einklappen',
+  'news.gleich': '{n} weitere „Neu bei …“-Meldungen anzeigen',
+  'news.gleichZu': '„Neu bei …“-Meldungen einklappen',
   'news.kurz.neu': 'bei {anbieter}',
   'news.kurz.folge': 'E{von} · {anbieter}',
   'news.kurz.folgen': 'E{von}–{bis} · {anbieter}',

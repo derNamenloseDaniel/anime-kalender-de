@@ -67,7 +67,7 @@
   },
   {
     "name": "Abholer: Urteilszeilen des Eintrags nicht geschrieben",
-    "aenderungen": [{ "datei": "pipeline/fetch-pruefungen.ts", "suche": "urteilsZeilenDerGruppe({ gruppe, eigene, p, weg, zeilen, t, verteilbar, adnJeTitel, sprachen, widerspruch, notizJeStaffel, id, summe })", "ersetze": "void 0" }],
+    "aenderungen": [{ "datei": "pipeline/fetch-pruefungen.ts", "suche": "urteilsZeilenDerGruppe({ gruppe, eigene, p, weg, zeilen, t, verteilbar, adnJeTitel, sprachen, widerspruch, notizJeStaffel, id, summe, staffelnGemessen: cartoon?.staffeln })", "ersetze": "void 0" }],
     "tests": ["npx tsx pipeline/check-fetch-pruefungen-nahtstellen.ts", "npx tsx pipeline/check-fetch-pruefungen-bausteine.ts"]
   },
   {

@@ -126,6 +126,7 @@ if (process.argv[2]?.startsWith('kalender')) {
     console.log(`KALENDER ${JSON.stringify({ skelett: ohne.includes(renderToStaticMarkup(h(WochenSkelett))), danach: mit.includes('animate-pulse'), woche: mit.includes(`data-datum="${HEUTE}"`) })}`)
     process.exit(0)
   }
+  if (process.argv[2] === 'kalender-ohne-woche') fehlt = 'woche-kacheln.json'
   const vorher = da()
   let stand: ReturnType<typeof useStartdaten> | undefined
   let zuerst: boolean | undefined
@@ -338,6 +339,8 @@ console.log('\nDer Kalender')
   }
   const start = frage('kalender')
   pruefe('die Woche startet aus ihrer Datei und holt sein Paket selbst, nicht erst das Zeichnen', start === '{"vorher":false,"zuerst":true,"voll":0}', start)
+  const ohneWoche = frage('kalender-ohne-woche')
+  pruefe('fehlt die Wochendatei, startet er aus den vollen Dateien', ohneWoche === '{"vorher":false,"zuerst":true,"voll":3}', ohneWoche)
   const bild = frage('kalender-skelett')
   pruefe('ist es noch nicht da, steht das Skelett des Starts da, danach die Woche ohne Platzhalter', bild === '{"skelett":true,"danach":false,"woche":true}', bild)
 }

@@ -136,6 +136,10 @@ console.log('\nTexte')
     return spaet.filter((k) => text.includes(`'${k}'`) || anfaenge.some((a) => k.startsWith(a))).map((k) => `${datei}: ${k}`)
   })
   pruefe('es gibt späte Texte', spaet.length > 600, spaet.length)
+  /* Fiele eine der eigenen Tafeln aus `i18n-spaet-tafeln.ts`, stünden im Panel und in den Filtern rohe Schlüssel. */
+  const { TEXTE_SPAET } = await import('../web/src/lib/i18n-spaet.ts')
+  const tafeln = readdirSync(LIB).filter((n) => /^i18n-[a-z-]+\.ts$/.test(n) && !start.has(`${SRC}/lib/${n}`) && schluessel(n).length > 0)
+  pruefe(`${tafeln.length} späte Tafeln kommen alle mit i18n-spaet.ts an`, tafeln.length >= 6 && spaet.every((k) => k in TEXTE_SPAET), [tafeln, spaet.filter((k) => !(k in TEXTE_SPAET))])
   /* `ui.tsx` zeigt die Zahl der Filterpille nur im Filterfeld, das seine Texte selbst mitbringt. */
   const erlaubt = genannt.filter((g) => g.startsWith('components/ui.tsx: '))
   pruefe('der Kalender nennt keinen, sonst stünde dort der rohe Schlüssel', genannt.length === erlaubt.length, genannt.filter((g) => !erlaubt.includes(g)))

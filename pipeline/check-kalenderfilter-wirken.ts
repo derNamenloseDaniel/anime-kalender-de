@@ -8,7 +8,7 @@
  */
 import { act, createElement as h, useState } from 'react'
 import { RELEASE_TYPES, type Release, type ReleaseEvent, type Title } from '../shared/types.ts'
-import { attrappeUhr, ignoriereCss, installiereMiniDom, klicke, type MiniKnoten } from '../tools/mini-dom.ts'
+import { attrappeUhr, ignoriereCss, installiereMiniDom, klicke, MiniKnoten } from '../tools/mini-dom.ts'
 import type { Dataset } from '../web/src/lib/data.ts'
 import { EMPTY_FILTERS, eventsFuerAnsichtGen, type FilterState } from '../web/src/lib/filters.ts'
 import type { AppRoute } from '../web/src/lib/router.ts'
@@ -81,6 +81,7 @@ Object.assign(window, { localStorage: speicher, innerHeight: 800, scrollTo() {},
 Object.assign(document, { querySelector: () => null, querySelectorAll: () => [] })
 const { createRoot } = await import('react-dom/client')
 const { FilterFeld } = await import('../web/src/components/kalender/FilterFeld.tsx')
+const { FilterDetailsFeld } = await import('../web/src/components/FilterDetails.tsx')
 const { AktiveChips } = await import('../web/src/components/filter/AktiveChips.tsx')
 const { SucheLeerenContext } = await import('../web/src/lib/suche-leeren-kontext.ts')
 const { KalenderBereich } = await import('../web/src/components/kalender/KalenderBereich.tsx')
@@ -202,6 +203,63 @@ const nurSuche = await chips({ ...EMPTY_FILTERS, search: 'naruto' })
 pruefe('Datenbank, nur Suche: der Suchbegriff bleibt entfernbar, kein „Alle zurücksetzen“', nurSuche.length === 1 && nurSuche[0]!.includes('naruto'), nurSuche)
 const sucheUndFilter = await chips({ ...EMPTY_FILTERS, search: 'naruto', fsk: [12] })
 pruefe('Datenbank, Suche und Filter: beides und der Knopf', sucheUndFilter.length === 3 && sucheUndFilter[2] === RUECK, sucheUndFilter)
+
+let geleert: FilterState | undefined
+const s2 = await zeichne(h(AktiveChips, { filters: { ...EMPTY_FILTERS, fsk: [12] }, onChange: (f) => void (geleert = f) }))
+await s2.tippe(s2.knopf(RUECK)!)
+await s2.ende()
+pruefe('… der Knopf nimmt alle Filter weg', JSON.stringify(geleert) === JSON.stringify(EMPTY_FILTERS), geleert)
+
+/* Das echte Filterfenster der Datenbank am Handy; es hängt sich an die Leiste seines Knopfs und legt einen Verlaufseintrag an. */
+Object.assign(MiniKnoten.prototype, {
+  closest(this: MiniKnoten) {
+    let k: MiniKnoten | null = this
+    while (k && k.getAttribute('role') !== 'toolbar') k = k.parentNode
+    return k
+  },
+  querySelector: () => null,
+  offsetHeight: 60,
+})
+Object.assign(document.body, { children: [] })
+const verlauf = { state: null, pushState() {}, replaceState() {}, back() {} }
+Object.assign(window, { history: verlauf, location: { href: 'https://x.test/', hash: '' } })
+const { DbKopfbereich } = await import('../web/src/components/filter/DbWerkzeug.tsx')
+async function dbFenster(filters: FilterState) {
+  const gesetzt: FilterState[] = []
+  const nichts = () => undefined
+  const props = { meta: data.meta, filters, onFiltersChange: (f: FilterState) => void gesetzt.push(f), favoriteCount: 0, ergebnisse: 1, mitSynchro: 1, suche: filters.search, sort: 'relevanz', onSortChange: nichts, ohneSynchro: false, onOhneSynchroChange: nichts, laedt: false, grouped: false, onGroupedChange: nichts, onHinweisLoesen: nichts }
+  const s = await zeichne(h(DbKopfbereich, props as unknown as Parameters<typeof DbKopfbereich>[0]))
+  const koerper = document.body as unknown as MiniKnoten
+  const alleKnoepfe = () => koerper.finde((k) => k.tagName === 'BUTTON')
+  await act(async () => klicke(koerper, alleKnoepfe().find((k) => k.getAttribute('aria-controls') === 'ak-filter')!))
+  const fuss = () => koerper.finde((k) => k.getAttribute('id') === 'ak-filter')[0]!.finde((k) => k.tagName === 'BUTTON')
+  const rueck = fuss().find((k) => k.textContent.trim() === RUECK)
+  const fertig = fuss().some((k) => k.textContent.trim() === 'Fertig')
+  /* Das Fenster ist ein Portal in der Leiste: Dort hört React zu, nicht am `body`. */
+  if (rueck) await act(async () => klicke(koerper.finde((k) => k.getAttribute('role') === 'toolbar')[0]!, rueck))
+  await s.ende()
+  return { rueck: !!rueck, fertig, gesetzt }
+}
+const d1 = await dbFenster({ ...EMPTY_FILTERS, search: 'naruto' })
+pruefe('Fenster der Datenbank, nur Suche: kein Knopf, „Fertig“ bleibt', !d1.rueck && d1.fertig, d1)
+const d2 = await dbFenster({ ...EMPTY_FILTERS, search: 'naruto', fsk: [12] })
+pruefe('… mit einem Filter: Knopf, die Suche bleibt beim Zurücksetzen (Daniel, 29.09.2026)', d2.rueck && d2.gesetzt.length === 1 && d2.gesetzt[0]!.fsk.length === 0 && d2.gesetzt[0]!.search === 'naruto', d2)
+
+console.log('\nIn der Datenbank bleibt der Schalter bei Plattform und Art (ein Titel hat mehrere Wege):')
+{
+  let f: FilterState = { ...EMPTY_FILTERS, platforms: ['netflix', 'crunchyroll'], releaseTypes: ['weekly', 'batch'] }
+  const s = await zeichne(h(FilterDetailsFeld, { meta: data.meta, filters: f, onChange: (n) => void (f = n), showConfidence: true }))
+  await s.tippe(s.knoepfe().find((k) => k.textContent.includes('mehr Filter'))!)
+  const schalter = s.knoepfe().filter((k) => k.textContent.trim() === 'alle' && gruppeVon(k) === '')
+  const felder: string[] = []
+  for (const k of schalter) {
+    f = EMPTY_FILTERS
+    await s.tippe(k)
+    felder.push(Object.keys(f.modus).join())
+  }
+  pruefe('je ein Schalter für Plattform und Art', felder.join() === 'platforms,releaseTypes', felder)
+  await s.ende()
+}
 
 console.log('\nLeerer Monat:')
 async function monat(filters: FilterState, sichtbar: ReleaseEvent[], tvAn = true, datum = '2026-12-01') {

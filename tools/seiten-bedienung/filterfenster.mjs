@@ -3,7 +3,7 @@
  * gebauten Seite: Datenbank und Woche, je mit „Fertig“, Tippen daneben, Escape und Zurück. Danach führt ein Zurück nach „Fertig“ in der
  * Datenbank auf die Liste vor der Wahl.
  */
-import { laden, neueSeite, ruhe, vermerkt } from './seite.mjs'
+import { laden, neueSeite, ruhe } from './seite.mjs'
 
 /** Eine Wahl, die es in beiden Fenstern gibt und die nicht von den Daten abhängt. */
 const CHIP = /^ab 12/
@@ -36,7 +36,7 @@ async function gehe(seite, start, weg) {
   const vorher = await lage(seite)
   await seite.locator(KNOPF).tap()
   await seite.locator(`${FENSTER} button`).filter({ hasText: CHIP }).first().tap()
-  await seite.waitForFunction(([knopf, alt]) => document.querySelector(knopf)?.getAttribute('aria-label') !== alt, [KNOPF, 'Filter']).catch(vermerkt('Wahl zählt nicht'))
+  await abwarten(seite)
   const gewaehlt = await lage(seite)
   await WEGE[weg](seite)
   await abwarten(seite)

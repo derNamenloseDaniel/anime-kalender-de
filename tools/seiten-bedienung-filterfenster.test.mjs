@@ -37,7 +37,7 @@ knopf.onclick = () => {
   fertig.onclick = schliesse
   document.querySelector('i').onclick = schliesse
 }
-onkeydown = (e) => { if (e.key === 'Escape') schliesse() }
+onkeydown = (e) => { if (e.key === 'Escape' && (${behaelt} || !woche)) schliesse() }
 onpopstate = () => {
   if (${behaelt} && history.state?.vor && document.querySelector('#ak-filter')) history.replaceState(history.state, '', wahl)
   weg()
@@ -79,19 +79,20 @@ async function imBrowser() {
       assert.deepEqual(await pruefeFilterBleibt(browser, kulisse(wurzel, 'gut', true)), [])
       const ohneFenster = await pruefeFilterBleibt(browser, join(wurzel, 'fehlt'), { Datenbank: 'gibtsnicht.html' })
       assert.equal(ohneFenster.length, 4)
-      assert.match(ohneFenster[0].text, /^Filterfenster Datenbank, Fertig: /)
+      assert.match(ohneFenster[0].text, /^Filterfenster Datenbank, Fertig: page\.goto: .*$/)
       assert.equal(ohneFenster[0].art, 'Werkzeug')
     } finally {
       await browser.close()
     }
-    /* Der echte Aufruf: Verstöße nur in der Datenbank, in der Woche steht der Filter nicht in der Adresse. */
+    /* Der echte Aufruf: In der Woche steht der Filter nicht in der Adresse und bleibt, dort schließt nur Escape nicht. */
     const lauf = spawnSync(process.execPath, [join(import.meta.dirname, 'seiten-bedienung.mjs'), '--dist', kulisse(wurzel, 'schlecht', false), '--nur', 'Filterfenster', '--json', join(wurzel, 'lauf.json')], { encoding: 'utf8', timeout: 90_000, windowsHide: true })
     assert.equal(lauf.status, 1, lauf.stderr)
     const zeilen = lauf.stdout.trim().split('\n')
-    assert.equal(zeilen.length, 5, lauf.stdout)
+    assert.equal(zeilen.length, 6, lauf.stdout)
+    assert.ok(zeilen.includes('Merken: Filterfenster Woche: nach Escape noch offen — Filterfenster 390'))
     for (const weg of ['Fertig', 'Tippen daneben', 'Escape', 'Zurück']) assert.ok(zeilen.some((z) => z.startsWith(`Merken: Filterfenster Datenbank: Filter nach ${weg} weg (1 → 0`)), weg)
     assert.ok(zeilen.some((z) => z.includes('Zurück nach Fertig führt auf') && z.endsWith('— Filterfenster 390')))
-    assert.deepEqual(JSON.parse(readFileSync(join(wurzel, 'lauf.json'), 'utf8')).zaehler, { 'Filterfenster|390': { geprueft: 1, funde: 5 } })
+    assert.deepEqual(JSON.parse(readFileSync(join(wurzel, 'lauf.json'), 'utf8')).zaehler, { 'Filterfenster|390': { geprueft: 1, funde: 6 } })
   } finally {
     rmSync(wurzel, { recursive: true, force: true })
   }

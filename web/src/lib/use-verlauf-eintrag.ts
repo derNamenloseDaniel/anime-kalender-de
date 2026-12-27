@@ -9,8 +9,8 @@ export interface VerlaufUmgebung {
 }
 
 let zaehler = 0
-/** Das offene Fenster: seine Marke und die Adresse mit allem, was darin gewählt wurde. */
-let fenster: { marke: number; adresse: string } | undefined
+/** Das offene Fenster: seine Marke und, sobald etwas gewählt wurde, die Adresse damit. */
+let fenster: { marke: number; adresse?: string } | undefined
 
 /**
  * Legt den Verlaufseintrag eines offenen Fensters an und gibt die Rücknahme zurück.
@@ -26,7 +26,7 @@ export function oeffneVerlaufEintrag(schliessen: () => void, umg: VerlaufUmgebun
   const vorher = umg.location.href
   umg.history.replaceState({ ...umg.history.state, vorFenster: marke }, '')
   umg.history.pushState({ filter: 1 }, '')
-  fenster = { marke, adresse: vorher }
+  fenster = { marke }
   const zurueck = () => {
     if (umg.history.state?.vorFenster === marke) schliessen()
   }

@@ -9,11 +9,12 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import type { Release, Title } from '../shared/types.ts'
+import { EINSTUFUNG } from './daten-detektiv/einstufung.ts'
 import { tonNurAngenommen } from './daten-detektiv/regeln-seite-ungemessen.ts'
 import type { SeitenBestand as Bestand } from './daten-detektiv/seite-hilfen.ts'
 import { MESSUNG } from './daten-detektiv/seiten-liste.ts'
 import { HOECHSTENS, mitAngenommenen } from './pruefliste-angenommen.mjs'
-import { angenommenAbschnitt, angenommeneWege, jeAnbieterText, teileNachMessung } from './ton-nie-gemessen.ts'
+import { angenommenAbschnitt, angenommeneWege, ART_TEXT, jeAnbieterText, nachBekanntheit, teileNachMessung } from './ton-nie-gemessen.ts'
 
 const seite = (n: number) => `https://www.amazon.de/dp/B0PROBE0${String(n).padStart(2, '0')}`
 const kanal = (n: number, extra: object = {}) => ({ platform: 'primevideo', url: seite(n), kanal: 'Crunchyroll', dub: true, dubAbgeleitet: 'kanal-erbt', ...extra })
@@ -94,6 +95,61 @@ const ids = (w: { t: Title }[]) => w.map((x) => x.t.id)
   assert.deepEqual(nein(lesung('ja', '2026-10-31'), lesung('nein', '2026-10-13')), [])
 }
 
+// ---- Felder des Wegs, Adressformen, Gleichstand ----
+{
+  const [mitSeite, bezug] = angenommeneWege([titel(1, [kanal(1, { seite: seite(2) })], { watchLinks: [{ name: 'Videoload', url: 'https://v/1', dubAbgeleitet: 'telekom-annahme' }] })])
+  assert.deepEqual([mitSeite!.url, mitSeite!.seite, bezug!.url, bezug!.art], [seite(1), seite(2), 'https://v/1', 'telekom-annahme'])
+  assert.deepEqual(teileNachMessung([mitSeite!], [beleg(1, { url: seite(2), dub: true })]).nie, [], 'die Seite hinter der Adresse zählt')
+  const gti = 'amzn1.dv.gti.0a1b2c3d-1111-2222-3333-444455556666'
+  const beiGti = angenommeneWege([titel(1, [kanal(1, { url: `https://watch.amazon.de/detail?gti=${gti}` })])])
+  const unterDetail = `https://www.amazon.de/gp/video/detail/${gti}`
+  assert.deepEqual(teileNachMessung(beiGti, [beleg(1, { url: unterDetail, dub: true })]).nie, [], 'Beleg: dieselbe Kennung in anderer Form')
+  assert.deepEqual(teileNachMessung(beiGti, [], { [unterDetail]: { titleId: 1, plattform: 'primevideo' } }).nie, [], 'Meldung: dieselbe Kennung in anderer Form')
+  const netflix = angenommeneWege([titel(1, [{ platform: 'netflix', url: 'https://www.netflix.com/title/81', dub: true, dubBeleg: 'netflix-eigen' }])])
+  const beimNetflix = 'http://netflix.com/title/81/'
+  assert.deepEqual(teileNachMessung(netflix, [beleg(1, { platform: 'netflix', url: beimNetflix, dub: true })]).nie, [], 'Beleg: Adresse ohne Amazon-Kennung')
+  assert.deepEqual(teileNachMessung(netflix, [], { [beimNetflix]: { titleId: 1, plattform: 'netflix' } }).nie, [], 'Meldung: Adresse ohne Amazon-Kennung')
+  const gleichTags = (a: string, b: string) => teileNachMessung([mitSeite!], [a, b].map((kanalMessung) => beleg(1, { url: seite(1), kanalMessung }))).nein.length
+  assert.deepEqual([gleichTags('ja', 'nein'), gleichTags('nein', 'ja')], [1, 0], 'am selben Tag gilt die spätere Zeile')
+}
+{
+  const weg = (id: number, bezug: boolean, score?: number, jpYear?: number) => ({ t: titel(id, [], { score, jpYear }), bezug }) as never
+  const reihe = (...w: never[]) => [...w].sort(nachBekanntheit).map((x: { t: Title }) => x.t.id)
+  assert.deepEqual(reihe(weg(1, true, 99), weg(2, false, 1)), [2, 1], 'Anbieter-Weg vor Bezugsweg')
+  assert.deepEqual(reihe(weg(2, false, 1), weg(1, true, 99)), [2, 1])
+  assert.deepEqual(reihe(weg(1, false), weg(2, false, 1)), [2, 1], 'ohne Bewertung zählt als 0')
+  assert.deepEqual(reihe(weg(2, false, 1), weg(1, false)), [2, 1])
+  assert.deepEqual(reihe(weg(1, false, 5), weg(2, false, 5, 1)), [2, 1], 'ohne Jahr zählt als 0')
+  assert.deepEqual(reihe(weg(2, false, 5, 1), weg(1, false, 5)), [2, 1])
+  assert.deepEqual(reihe(weg(1, false, 5, 2000), weg(2, false, 5, 2020)), [2, 1], 'jüngeres Jahr zuerst')
+  assert.deepEqual(reihe(weg(2, false, 5, 2000), weg(1, false, 5, 2000)), [1, 2])
+}
+{
+  const arten = ['kanal-erbt', 'telekom-annahme', 'schwester-shop'].map((art, i) => titel(i + 1, [kanal(i + 1, { dubAbgeleitet: art })]))
+  const belegArt = ['anderswo', 'netflix-eigen'].map((dubBeleg, i) => titel(i + 4, [{ platform: 'netflix', url: `https://www.netflix.com/title/${i}`, dub: true, dubBeleg }]))
+  const r = tonNurAngenommen({ heute: '2026-12-26', titles: [...arten, ...belegArt], cartoons: [], releases: [] } as unknown as Bestand)
+  for (const t of r.treffer) assert.match(t.text, /: Deutsch (vom|aus der|von einer) .+, Seite nie gemessen$/)
+  assert.equal(r.treffer.length, 5)
+  assert.equal(Object.keys(ART_TEXT).length, 6)
+  assert.equal(r.treffer[0]!.ort, seite(1))
+  assert.match(r.hinweis!, /Weg behauptet es: 0$/)
+}
+{
+  const namenlos = (id: number, extra: object) => ({ id, streams: [kanal(id)], ...extra }) as unknown as Title
+  const rel = (slug: string, datum: string) => ({ slug, titleId: 9, name: slug, platform: 'adn', releaseType: 'batch', schedule: { firstEpisodeDate: datum } }) as unknown as Release
+  const basis = { heute: '2026-12-26', titles: [namenlos(1, {}), namenlos(2, { titleEn: 'Zwei' })], cartoons: [], releases: [rel('a-frueh', '2019-01-01'), rel('b-spaet', '2025-01-01')] }
+  const nein = [1, 2].map((id) => beleg(id, { url: seite(id), kanalMessung: 'nein' }))
+  const r = tonNurAngenommen({ ...basis, handbelege: nein } as unknown as Bestand)
+  assert.deepEqual(r.treffer.map((t) => t.schluessel), ['b-spaet', 'a-frueh'], 'jüngste Starts zuerst')
+  assert.match(r.hinweis!, /Weg behauptet es: 2 \(1 1, Zwei 2\)$/)
+  assert.equal(r.name, 'Deutsch nur angenommen, Seite nie gemessen (ganzer Bestand)')
+  assert.equal(r.folge, 'Besucher schaltet ein und hört kein Deutsch')
+  const meldungen = { [seite(1)]: { titleId: 1, plattform: 'primevideo' } }
+  assert.equal(tonNurAngenommen({ ...basis, releases: [], primeMeldungen: meldungen } as unknown as Bestand).treffer.length, 1, 'eine Meldung zählt als gelesen')
+  assert.deepEqual(EINSTUFUNG['DD-63'] && [EINSTUFUNG['DD-63'].wirkung, EINSTUFUNG['DD-63'].sicherheit, EINSTUFUNG['DD-63'].empfehlung], [3, 0.5, 'nein'])
+  assert.match(EINSTUFUNG['DD-63']!.stichprobe!, /Altbestand als Messung/)
+}
+
 // ---- DD-63: ohne Altersgrenze, je Anbieter ausgewiesen, nur Messung ----
 {
   const rel = (slug: string, titleId: number, datum: string, platform = 'adn') =>
@@ -125,6 +181,12 @@ assert.deepEqual(angenommenAbschnitt([]), [])
   assert.match(text, /\| Titel 2 \| 2 \| \[öffnen\]\(https:\/\/www\.joyn\.de\/serien\/p2\) \|\n\| Titel 1 \| 1 \|/)
 }
 
+{
+  const roh = (id: number, extra: object) => ({ id, streams: [joyn(id)], ...extra }) as unknown as Title
+  const text = angenommenAbschnitt(angenommeneWege([roh(1, { titleDe: 'A|B', score: 3 }), roh(2, { titleEn: 'Nur englisch', score: 2 }), roh(3, { titleRomaji: 'Romaji', score: 1 }), roh(4, {})])).join('\n')
+  for (const zeile of ['| A/B | 1 |', '| Nur englisch | 2 |', '| Romaji | 3 |', '| 4 | 4 |']) assert.ok(text.includes(zeile), zeile)
+}
+
 // ---- Prime-Prüfliste: hinten dran, höchstens `HOECHSTENS`, Vorhandenes und Gesehenes nicht ----
 {
   const viele = Array.from({ length: HOECHSTENS + 5 }, (_, i) => titel(i + 1, [kanal(i + 1)], { score: i }))
@@ -139,6 +201,15 @@ assert.deepEqual(angenommenAbschnitt([]), [])
   assert.deepEqual(Object.keys(rest.liste), ['B0PROBE001', 'B0PROBE003'])
   assert.equal(rest.liste.B0PROBE001!.titel, 'schon da')
   assert.deepEqual(rest.liste.B0PROBE003!.eintraege, [{ id: 3, name: 'Titel 3', folgen: null, offen: true }])
+  const einer = titel(3, [kanal(3, { seite: seite(8) })], { episodes: 12 })
+  assert.deepEqual(mitAngenommenen({}, [einer], [], {}).liste.B0PROBE008, {
+    titel: 'Titel 3',
+    url: seite(8),
+    erneut: 'Prime Video (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden',
+    eintraege: [{ id: 3, name: 'Titel 3', folgen: 12, offen: true }],
+  })
+  assert.equal(mitAngenommenen({}, [{ id: 7, streams: [kanal(7)] } as unknown as Title], [], {}).liste.B0PROBE007!.titel, '7')
+  assert.equal(mitAngenommenen({}, zwei.slice(2, 3), [], { [seite(3)]: { titleId: 3, plattform: 'primevideo' } }).dazu, 0, 'eine Meldung zählt als gelesen')
   /* Kreislauf: Die Meldung zur Seite (Kanal: nur `kanalMessung`) nimmt den Eintrag herunter. */
   assert.equal(mitAngenommenen({}, zwei.slice(2, 3), [beleg(3, { url: seite(3), kanalMessung: 'nein' })], {}).dazu, 0)
 }
@@ -151,17 +222,22 @@ for (const offen of [false, true]) {
     mkdirSync(join(wurzel, 'data', 'curated'), { recursive: true })
     /* Ein Weg ohne Angabe: dann schreibt die Zeilenschleife die Joyn-Datei, sonst die Leerfassung. */
     const ohne = offen ? [titel(3, [{ platform: 'joyn', url: 'https://www.joyn.de/serien/p3' }], { jpEnd: '2020-01-01' })] : []
-    writeFileSync(join(wurzel, 'public', 'data', 'titles.json'), JSON.stringify([titel(1, [joyn(1)]), ...ohne]))
-    writeFileSync(join(wurzel, 'public', 'data', 'cartoons.json'), JSON.stringify([titel(-2, [joyn(2)])]))
+    writeFileSync(join(wurzel, 'public', 'data', 'titles.json'), JSON.stringify([titel(1, [joyn(1)]), titel(4, [joyn(4)]), ...ohne]))
+    if (!offen) writeFileSync(join(wurzel, 'public', 'data', 'cartoons.json'), JSON.stringify([titel(-2, [joyn(2)])]))
+    writeFileSync(join(wurzel, 'data', 'dub-confirmed.yaml'), "- anilistId: 4\n  platform: joyn\n  dub: true\n  checkedAt: '2026-12-01'\n")
+    mkdirSync(join(wurzel, 'daniel-zum-abarbeiten', 'listen'), { recursive: true })
+    writeFileSync(join(wurzel, 'daniel-zum-abarbeiten', 'listen', '07-netflix.md'), 'alt')
     const skript = fileURLToPath(new URL('../pipeline/report-dub-checks.ts', import.meta.url))
     const tsx = pathToFileURL(resolve(import.meta.dirname, '..', 'node_modules', 'tsx', 'dist', 'loader.mjs')).href
     execFileSync(process.execPath, ['--import', tsx, skript], { env: { ...process.env, AK_ROOT: wurzel }, stdio: 'pipe', timeout: 60_000, windowsHide: true })
     const liste = (name: string) => join(wurzel, 'daniel-zum-abarbeiten', 'listen', name)
     const text = readFileSync(liste('07-joyn.md'), 'utf8')
-    assert.match(text, /## Nur angenommen, Seite nie gelesen \(2\)/)
-    assert.match(text, /\| Titel -2 \| -2 \|/)
+    assert.match(text, offen ? /## Nur angenommen, Seite nie gelesen \(1\)/ : /## Nur angenommen, Seite nie gelesen \(2\)/)
+    assert.equal(/\| Titel -2 \| -2 \|/.test(text), !offen)
+    assert.doesNotMatch(text, /Titel 4 /)
     assert.match(text, offen ? /\*\*1 offene Verweise\*\*/ : /keine Verweise ohne Angabe/)
-    assert.ok(!existsSync(liste('07-netflix.md')), 'nur Joyn bekommt eine Liste ohne Verweise ohne Angabe')
+    assert.match(readFileSync(liste('07-netflix.md'), 'utf8'), /nichts offen/, 'eine alte Liste wird geleert')
+    assert.ok(!existsSync(liste('07-disneyplus.md')), 'ohne alte Liste und ohne Abschnitt keine neue')
   } finally {
     rmSync(wurzel, { recursive: true, force: true })
   }

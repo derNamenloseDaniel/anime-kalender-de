@@ -52,6 +52,7 @@ assert.match(meldungsText(regel('DD-27', ['1', '2'])), /^Seiten-Detektiv DD-27 \
   assert.match(k, /… und 5 weitere/)
   assert.match(k, /- Fund m \(\/t\/m\/\)/, 'Funde der Messung stehen mit im Issue')
   assert.match(issueKoerper(ergebnis(regel('DD-27', []))), /\*\*Keine offenen Funde\.\*\*/)
+  assert.doesNotMatch(issueKoerper(ergebnis(regel('DD-28', []))), /### DD-28/)
   assert.match(issueKoerper(ergebnis(regel('DD-63', ['1'], { hinweis: 'je Anbieter: Joyn 1' }))), /Folge DD-63\.\n\nje Anbieter: Joyn 1\n\n- Fund 1/)
 }
 

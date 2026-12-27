@@ -707,7 +707,7 @@ if (ohneSeite) console.log(`  ${ohneSeite} fällige(r) Prime-Termin(e) ohne Tite
 /* Meldungen kommen auch unter einer anderen Kennung derselben Seite an; die Wache fragt sie mit (`auch`). */
 const zugeordnet = leseZugeordnet()
 /* Danach, was nur angenommen deutsch ist und nie gelesen wurde (`pruefliste-angenommen.mjs`), ohne die ausgeblendeten Wege. */
-const sichtbar = [...titel, ...ladeCartoons(wurzel)].map((t) => ({ ...t, streams: (t.streams ?? []).filter((s) => !ausgeblendet(t, 'primevideo', s)) }))
+const sichtbar = [...titel, ...ladeCartoons(wurzel)].map((t) => ({ ...t, streams: (t.streams ?? []).filter((s) => !ausgeblendet(t, 'primevideo', s, regeln(wurzel))) }))
 const angenommen = mitAngenommenen(offenMitFaelligen, sichtbar, ladeHandbelege(), zugeordnet, { gesehen: geprueftePrime.kennungen, name: listenName })
 if (angenommen.dazu) console.log(`  ${angenommen.dazu} Seite(n) mit nur angenommenem Deutsch hinten angestellt`)
 offen = mitSchwesterAdressen(angenommen.liste, schwesterSeiten(zugeordnet))

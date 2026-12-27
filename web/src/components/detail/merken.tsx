@@ -18,7 +18,7 @@ function useMerkenMenue() {
   const knopf = useRef<HTMLButtonElement>(null)
   const [pos, setPos] = useState<MenueStelle | null>(null)
   /** Wo der Knopf beim Öffnen stand. */
-  const start = useRef<DOMRect>()
+  const start = useRef<DOMRect | undefined>(undefined)
   useEffect(() => {
     if (!offen) return
     const zu = () => setOffen(false)

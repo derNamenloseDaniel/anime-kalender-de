@@ -28,6 +28,7 @@ import yaml from 'js-yaml'
 import { regeln } from './pruef-bestand.mjs'
 import { ladeNeinFaelle } from '../pipeline/lib/nein-wiedervorlage-lesen.ts'
 import { hoechsteEchteFolge } from '../pipeline/lib/dub-confirmed.ts'
+import { belegBegrenzbar } from '../pipeline/lib/bereich-begrenzen.ts'
 import { endetOhneDeutsch } from '../pipeline/bau/13-0-stand-vor-hinweis.ts'
 import { jwDeutschSeit, trageDeutschSeitNach } from '../pipeline/lib/jw-deutsch-seit.ts'
 import { todayIso } from '../shared/time.ts'
@@ -130,7 +131,7 @@ function ausKanalWiderspruch(wurzel, plattform, raus) {
 function ausAnbieterZaehlung(wurzel, plattform, raus) {
   try {
     const titel = JSON.parse(readFileSync(resolve(wurzel, 'public/data/titles.json'), 'utf8'))
-    const folgen = new Map((Array.isArray(titel) ? titel : Object.values(titel)).map((t) => [t.id, t.episodes ?? 0]))
+    const nachId = new Map((Array.isArray(titel) ? titel : Object.values(titel)).map((t) => [t.id, t]))
     const belege = yaml.load(readFileSync(resolve(wurzel, 'data/dub-confirmed.yaml'), 'utf8')) ?? []
     /*
       Es gilt der jüngste Beleg je Titel und Adresse (Solo Leveling, 17.09.2026):
@@ -146,10 +147,11 @@ function ausAnbieterZaehlung(wurzel, plattform, raus) {
     }
     for (const b of juengster.values()) {
       if (raus.has(b.anilistId)) continue
-      const n = folgen.get(b.anilistId) ?? 0
+      const n = nachId.get(b.anilistId)?.episodes ?? 0
       /* Sonderfolgen des Anbieters (Higurashi Kai Folge 25) zählen nicht, wie in `check:logic`. */
       const bis = Math.max(0, ...(b.dubRanges ?? []).map((r) => hoechsteEchteFolge(r, b.sonderfolgen ?? [])))
-      if (n > 0 && bis > n) raus.set(b.anilistId, { anbieterZaehlung: { bis, folgen: n } })
+      /* Nur eine Zusatzfolge mehr (Miraculous, Disney+ 27 statt 26): Der Bau begrenzt den Bereich, eine neue Messung ergäbe dieselbe Zahl. */
+      if (n > 0 && bis > n && !belegBegrenzbar(b, nachId)) raus.set(b.anilistId, { anbieterZaehlung: { bis, folgen: n } })
     }
   } catch {
     /* Ohne Titel oder Belege gibt es nichts zu vergleichen. */

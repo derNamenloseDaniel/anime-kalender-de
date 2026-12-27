@@ -34,3 +34,4 @@ Teile von `docs/wissen/datensatz.md` in der Reihenfolge der Quelle (ungefähr al
 - [Handlung: die Seite zeigt nur unseren Satz (26.12.2026)](handlung-nur-unser-satz-26-12-2026.md)
 - [Starttag gemeldet, Sprache offen: Termin ab dem Tag der Meldung (26.12.2026, GROTESQQQUE)](termin-ab-meldung-26-12-2026.md)
 - [„Weltweit exklusiv“ ist eine Erstveröffentlichung, kein „Neu bei“ (26.12.2026, GROTESQQQUE)](weltweit-exklusiv-ist-erstveroeffentlichung-26-12-2026.md)
+- [Handlung der westlichen Filme: Dateischema und Prüfung (27.12.2026)](handlung-der-westlichen-filme-27-12-2026.md)

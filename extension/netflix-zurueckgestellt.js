@@ -89,12 +89,12 @@ function zurueckDatumQuelle(grund, datum) {
 }
 
 /**
- * Woran das Urteil „Staffel gibt es bei Netflix nicht“ hängt: wie viele Staffeln Netflix laut Prüfliste führt und welche offenen dahinter stehen
- * (samt Wiedervorlage). Ändert sich das, ist das Urteil hinfällig und der Titel wieder offen.
+ * Woran das Urteil „Staffel gibt es bei Netflix nicht“ hängt: wie viele Staffeln Netflix laut Prüfliste führt und welche Staffeln offen sind (samt
+ * Wiedervorlage). Ändert sich das, auch durch eine wieder offene Netflix-Staffel, ist das Urteil hinfällig und der Titel wieder offen.
  */
 function zurueckMerkmal(eintrag) {
   const alle = eintrag?.staffeln ?? []
-  return `${alle.filter((st) => !st.ausserhalb).length}|${alle.filter((st) => st.offen && st.ausserhalb).map((st) => `${st.nr}@${st.seit ?? ''}`).join()}`
+  return `${alle.filter((st) => !st.ausserhalb).length}|${alle.filter((st) => st.offen).map((st) => `${st.nr}@${st.seit ?? ''}`).join()}`
 }
 
 /** Die Einträge aus dem Speicher (`get(null)`): ein Schlüssel je Titel; `migrieren` = Titel, die nur im alten Sammelschlüssel stehen. */

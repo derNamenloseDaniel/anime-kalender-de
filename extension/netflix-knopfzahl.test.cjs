@@ -21,7 +21,7 @@ const pruefe = (name, bedingung, gefunden) => {
 
 /** Eine Seite mit Prüfliste (Kennung → Eintrag), Merkliste und Worker-Stand als Mengen; Protokoll und Knopf als Attrappe. */
 function seiteBauen() {
-  const welt = { liste: {}, zurueck: new Set(), fertig: new Set(), protokoll: [], knopf: [] }
+  const welt = { liste: {}, zurueck: new Set(), fertig: new Set(), fehlt: new Set(), protokoll: [], knopf: [] }
   const k = {
     console: { log() {} },
     window: { addEventListener() {} },
@@ -35,7 +35,7 @@ function seiteBauen() {
   vm.runInContext(
     `var DURCHLAUF = {}
 var offeneTitel = {}
-var selbstUebersprungen = { zurueckgestellt: (id) => welt.zurueck.has(id), staffelFehlt: () => false, nichtOffen: (id) => welt.zurueck.has(id) || welt.fertig.has(id) }
+var selbstUebersprungen = { zurueckgestellt: (id) => welt.zurueck.has(id), staffelFehlt: (id) => welt.fehlt.has(id), nichtOffen: (id) => welt.zurueck.has(id) || welt.fertig.has(id) || welt.fehlt.has(id) }
 function fertig(id) { return welt.fertig.has(id) }
 ${funktion('offeneTitelZahl')}
 function uebersichtZeigen() { welt.knopf.push(offeneTitelZahl()) }`,
@@ -45,7 +45,8 @@ function uebersichtZeigen() { welt.knopf.push(offeneTitelZahl()) }`,
   vm.runInContext(lies('netflix-protokoll.js'), k)
   const zeigen = () => vm.runInContext('uebersichtZeigen()', k)
   const eintraege = () => welt.protokoll.filter((e) => e.art === 'knopfzahl')
-  return { welt, zeigen, eintraege }
+  const lage = () => vm.runInContext('nfpZahlLage()', k)
+  return { welt, zeigen, eintraege, lage }
 }
 
 function teilAusloeser() {
@@ -76,6 +77,20 @@ function teilAusloeser() {
   s.zeigen()
   const n = s.eintraege().at(-1)
   pruefe('Danach zählt nur, was neu ist: Titel 4 (nicht die beiden aufgehobenen), 4 → 3', n.ausloeser === 'merkliste' && n.ids.join() === '4' && n.vorher === 4 && n.nachher === 3, n)
+}
+
+/** Ein Urteil „Staffel gibt es bei Netflix nicht“ senkt die Zahl; die Lage nennt je Titel seinen Zustand (27.12.2026). */
+function teilStaffelFehlt() {
+  const s = seiteBauen()
+  for (const id of ['1', '2', '3', '4']) s.welt.liste[id] = {}
+  s.welt.zurueck.add('3')
+  s.welt.fertig.add('4')
+  s.zeigen()
+  s.welt.fehlt.add('2')
+  s.zeigen()
+  const e = s.eintraege().at(-1)
+  pruefe('Urteil zur fehlenden Staffel: 2 → 1, der Titel steht im Eintrag', e.vorher === 2 && e.nachher === 1 && e.ids.join() === '2' && e.ausloeser === 'gemeldet', e)
+  pruefe('Lage: offen, staffel fehlt, zurück, fertig', JSON.stringify(s.lage()) === JSON.stringify({ 1: 'offen', 2: 'staffel fehlt', 3: 'zurück', 4: 'fertig' }), s.lage())
 }
 
 /** Ein Zufallsweg über Liste, Merkliste und Worker-Stand: jede Änderung der angezeigten Zahl hat genau einen Eintrag mit passendem vorher/nachher. */
@@ -113,6 +128,7 @@ function teilNieOhneEintrag() {
 
 console.log('Netflix: Knopfzahl nur mit Protokolleintrag (4071, Schnitt 3)')
 teilAusloeser()
+teilStaffelFehlt()
 teilNieOhneEintrag()
 if (fehler.length) {
   console.log(`\n${fehler.length} Fall/Fälle rot`)

@@ -56,7 +56,10 @@ function zaehlung() {
   pruefe('… der Text nennt alles', ende.text === ` · besucht 4, gemessen 1, ${FEHLT} 1, Staffel nicht erkannt 2, wartet auf Übernahme 0`, ende.text)
   const text = JSON.parse(vorfaelle[0][1].text)
   pruefe('… der Vorfall nennt die Kennungen je Grund', vorfaelle.length === 1 && text.titel['Staffel nicht erkannt'].join() === '80164216,80227705' && text.gemessen === 1, text)
-  pruefe('… das Protokoll ebenso', k.protokoll[0].daten.titel[FEHLT].join() === '81691739', k.protokoll)
+  pruefe('… das Protokoll ebenso', k.protokoll[0].daten.titel[FEHLT].join() === '81691739' && k.protokoll[0].daten.besucht === 4 && k.protokoll[0].daten.gemessen === 1, k.protokoll)
+  const offen = { 1: { staffeln: [{ nr: 1, offen: true }] }, 2: { staffeln: [{ nr: 1, offen: true }] } }
+  const warten = k.akNetflixEnde('x', new Map(), new Set(['1']), ['1'], offen, new Set(['1', '2']), null, new Map())
+  pruefe('ein besuchter Titel zählt nicht zusätzlich als wartend', warten.zaehlung.wartend === 1, warten.zaehlung)
 
   const kasten = k.akDurchgangEndeText(k.akNetflixEndeDaten(ende, 0, (id) => ({ titel: `T${id}`, grund: gruende.get(id) })))
   pruefe(
@@ -75,6 +78,9 @@ function zaehlung() {
   pruefe('Farbe: nur schon Gemessenes: grün', stufe([['1', 'fertig']]).join() === 'gut,false' && stufe([['1', 'schon gemessen, steht noch auf der Prüfliste']]).join() === 'gut,false', stufe([['1', 'fertig']]))
   pruefe('Farbe: Staffel nicht erkannt und nichts gemessen: rot', stufe([['1', 'Staffel nicht erkannt, nicht gemeldet']]).join() === 'fehler,true', stufe([['1', 'Staffel nicht erkannt, nicht gemeldet']]))
   pruefe('Farbe: Ton nicht lesbar und nichts gemessen: rot', stufe([['1', 'Ton nicht lesbar']]).join() === 'fehler,true')
+  const ohneGrund = k.akNetflixEnde('kein offener Auftrag mehr', new Map(), new Set(['1']), ['1', '2'], {}, new Set(), null, new Map())
+  const kastenOhne = k.akDurchgangEndeModell(k.akNetflixEndeDaten(ohneGrund, 0, () => null))
+  pruefe('Farbe: einer gemessen, einer ohne Ergebnis: gelb', kastenOhne.stufe === 'pruefen' && kastenOhne.zahlen.find((z) => z.wort === 'ohne Ergebnis')?.n === 1, kastenOhne)
   zaehlungGrenzen(k)
 }
 
@@ -114,6 +120,7 @@ function urteil() {
   const gelesen = (menue, gruppen) => k.akNetflixGeleseneStaffeln(menue.map((nr) => ({ nr })), new Map(gruppen.map((g) => [g, []])))
   pruefe('gelesen: Menü mit mehreren Einträgen gilt, mit ihren Nummern', JSON.stringify(gelesen([1, null, 3], ['a'])) === '[1,null,3]', gelesen([1, null, 3], ['a']))
   pruefe('gelesen: ohne Menü die eine geladene Staffel', JSON.stringify(gelesen([], ['a'])) === '[1]' && JSON.stringify(gelesen([2], ['a'])) === '[2]')
+  pruefe('gelesen: ein einzelner Eintrag ohne Nummer ist die eine Staffel', JSON.stringify(gelesen([null], ['a'])) === '[1]', gelesen([null], ['a']))
   pruefe('gelesen: ohne Menü keine oder zwei geladene Staffeln: unbekannt', gelesen([], []) === null && gelesen([], ['a', 'b']) === null)
 }
 
@@ -175,6 +182,7 @@ async function merkliste() {
     ['Netflix führt eine Staffel mehr', { staffeln: [netflix(1), netflix(2), aus(3)] }],
     ['die offene Staffel trägt eine andere Nummer', { staffeln: [netflix(1), aus(3)] }],
     ['eine Wiedervorlage kommt dazu', lukas({ seit: '2027-01-20' })],
+    ['Netflix’ eigene Staffel ist wieder offen', { staffeln: [netflix(1, { offen: true }), aus(2)] }],
   ]) {
     const kopie = { ...speicher.daten }
     karte = await seite({ 1: titel })
@@ -183,6 +191,14 @@ async function merkliste() {
     pruefe('… und das Urteil ist gelöscht', stand(speicher)['1'] === undefined, stand(speicher))
     Object.assign(speicher.daten, kopie)
   }
+  const lebend = liste()
+  karte = await seite(lebend)
+  lebend[1].staffeln.splice(1, 0, netflix(2))
+  pruefe('ändert sich die Liste auf der offenen Seite, gilt das Urteil sofort nicht mehr', !karte.has('1') && !karte.nichtOffen('1'))
+  await karte.geladen()
+  const vermerke = k.protokoll.filter((p) => p.art === 'merkliste' && p.daten.kennung === '1').map((p) => p.daten.aenderung)
+  pruefe('das Protokoll nennt Setzen, Verlängern und Aufheben', ['gesetzt', 'verlängert', 'staffelzahl'].every((v) => vermerke.includes(v)), vermerke)
+  Object.assign(speicher.daten, { 'netflixZurueck:1': { grund: FEHLT, bis: T0 + 60 * TAG, am: T0, merkmal: '1|2@' } })
   karte = await seite({})
   pruefe('fehlt der Titel in der Prüfliste, bleibt das Urteil stehen und zählt nicht', !karte.staffelFehlt('1') && stand(speicher)['1'] !== undefined)
   karte = await seite(liste(), (id) => id === '1')
@@ -199,6 +215,7 @@ async function durchgang({ staffeln, laengen = [26], menue = null, ton = ['de', 
   const alle = folgen(laengen)
   const w = await zweiWelten({ reihe: REIHE, titel: { titel: 'Lukas', laut: 'anbieter', staffeln }, ton: ton ? Object.fromEntries(alle.map((f) => [f.videoId, ton])) : {}, menue })
   const url = `https://www.netflix.com/title/${REIHE}`
+  const WARTET = '81000009' // liegt schon im Briefkasten, wird nicht geöffnet
   const vorfaelle = []
   const zurueck = []
   const geoeffnet = []
@@ -211,7 +228,7 @@ async function durchgang({ staffeln, laengen = [26], menue = null, ton = ['de', 
     if (opt?.method === 'POST' && a.includes('zurueck=1')) zurueck.push(JSON.parse(opt.body).eintraege)
     if (opt?.method === 'POST' && netzWeg && a.endsWith('/pruefung')) throw new Error('offline')
     if (opt?.method === 'POST' && lehntAb && a.endsWith('/pruefung')) return { ok: true, status: 200, json: async () => ({ ergebnisse: [] }) }
-    if (opt?.method !== 'POST' && a.includes('gemeldet=')) return { ok: true, status: 200, json: async () => ({ paare, nummern: [] }) }
+    if (opt?.method !== 'POST' && a.includes('gemeldet=')) return { ok: true, status: 200, json: async () => ({ paare: a.endsWith(WARTET) ? [{ nummer: 1, staffel: 1, am: '2026-12-27T10:00:00Z' }] : paare, nummern: [] }) }
     return echt(adresse, opt)
   }
   const schieben = w.umgebung.history.pushState
@@ -221,6 +238,7 @@ async function durchgang({ staffeln, laengen = [26], menue = null, ton = ['de', 
   }
   w.ziele.push({ url, titel: 'Lukas', staffeln: staffeln.filter((st) => st.offen).map((st) => st.nr) })
   w.run(`DURCHLAUF.alleFolgen = ${JSON.stringify(alle)}; DURCHLAUF.folgen = DURCHLAUF.alleFolgen; DURCHLAUF.listeFuer = '${REIHE}'`)
+  w.ziele.push({ url: `https://www.netflix.com/title/${WARTET}`, titel: 'Wartet', staffeln: [1] })
   w.run('void standHolen()')
   await w.vergehen(500)
   w.run('laufStarten()')
@@ -235,13 +253,20 @@ async function ganzeLaeufe() {
   const a = await durchgang({ staffeln: lukas, gemeldet: true })
   pruefe('Lukas: ein Anlauf, der Player bleibt zu', a.versuche === 1 && a.geoeffnet.length === 0, [a.versuche, a.geoeffnet])
   pruefe('… Ende: besucht 1, gemessen 0, Grund „Staffel gibt es bei Netflix nicht“, nicht rot', a.ende?.zaehlung.besucht === 1 && a.ende.zaehlung.gemessen === 0 && a.ende.zaehlung.gruende[FEHLT] === 1 && !a.ende.rot, a.ende)
-  pruefe('… der Titel steht in keiner Zahl mehr', a.w.run('offeneTitelZahl()') === 0 && a.w.run('selbstUebersprungen.zurueckZahl()') === 0 && a.w.run('dialogEintraege().length') === 0)
+  pruefe('… der Titel steht in keiner Zahl mehr', a.w.run('offeneTitelZahl()') === 0 && a.w.run('selbstUebersprungen.zurueckZahl()') === 0 && !a.w.run('dialogEintraege().map(([id]) => id)').includes(REIHE), a.w.run('dialogEintraege().map(([id]) => id)'))
   pruefe('… das Urteil geht mit den Zurückstellungen an den Worker, nicht als Meldung über den Titel', a.zurueck.at(-1)?.[REIHE]?.grund === FEHLT && a.w.posts.length === 0, [a.zurueck, a.w.posts])
   pruefe('… ein neuer Durchgang hat hier keinen Auftrag', a.w.run('laufStarten()') === false)
+  /* Von Hand im Player gemeldet, während ein Durchgang läuft: zählt; „keine Folge abrufbar“ ist keine Messung. */
+  a.w.run("meldungVermerken({ spuren: null, ohneFolge: true, deutsch: false, reihe: '81000001' }); meldungVermerken({ spuren: [], ohneFolge: false, deutsch: true, reihe: 81000002 })")
+  pruefe('Handmeldung mit Tonspur gilt als gesendet, „keine Folge abrufbar“ nicht', a.w.run('[...gesendeteTitel].join()') === '81000002', a.w.run('[...gesendeteTitel].join()'))
 
   const frisch = [{ ...lukas[0], offen: true, zustand: 'melden' }]
   const b = await durchgang({ staffeln: frisch })
   pruefe('angenommene Meldung: gemessen 1, beim Worker liegen alle 26 Folgen', b.ende?.zaehlung.gemessen === 1 && Object.keys(b.ende.zaehlung.gruende).length === 0 && b.w.posts.length === 26, [b.ende?.zaehlung, b.w.posts.length])
+  pruefe('… die gesendeten Titel überstehen das Neuladen unter eigenem Schlüssel', b.w.merker.get('ak-netflix-gesendet') === `["${REIHE}"]` && b.w.run("[...akNetflixGesendetSet()].join()") === REIHE, [...b.w.merker.keys()])
+  pruefe('… regulär beendet, der Titel gilt als fertig, ein anderer wartet im Briefkasten', b.ende?.grund === 'kein offener Auftrag mehr' && b.w.run(`fertigeTitel.has('${REIHE}')`) && b.ende.zaehlung.wartend === 1, [b.ende, b.w.run('[...fertigeTitel]')])
+  const film = await durchgang({ staffeln: [{ ...frisch[0], folgen: 1 }], laengen: [1] })
+  pruefe('… auch eine einzelne Folge zählt als gemessen, sobald der Worker sie annimmt', film.ende?.zaehlung.gemessen === 1 && film.ende.zaehlung.besucht === 1 && film.w.posts.length === 1, [film.ende, film.w.posts.length])
   pruefe('… der Vorfall sagt dasselbe', b.zahlen.length === 1 && b.zahlen[0].gemessen === 1 && b.zahlen[0].besucht === 1, b.zahlen)
 
   const c = await durchgang({ staffeln: frisch, lehntAb: true })
@@ -251,7 +276,12 @@ async function ganzeLaeufe() {
 
   const d = await durchgang({ staffeln: frisch, ton: null })
   pruefe('keine Tonspur: „Ton nicht lesbar“ nach zwei Anläufen, rot', d.ende?.zaehlung.gruende['Ton nicht lesbar'] === 1 && d.versuche === 2 && d.ende.rot, [d.ende, d.versuche])
+  pruefe('… ein weiter offener Titel gilt nicht als fertig', !d.w.run(`fertigeTitel.has('${REIHE}')`))
   pruefe('… der Diagnosebericht belegt es je Titel: 2 Läufe, 4 Folgen ohne Ton, nichts gesendet', JSON.stringify(d.bericht.ausgaenge?.[REIHE]) === JSON.stringify({ laeufe: 2, nichtGestartet: 0, gelesen: 0, ohneTon: 4, fremd: 0, abgelehnt: 0, gesendet: false, grund: 'Ton nicht lesbar' }), d.bericht.ausgaenge)
+  d.w.run('akNetflixZaehlerSetze(1, 5)')
+  const nachSprung = d.w.run('Object.keys(akNetflixAusgaenge()).length')
+  d.w.run('akNetflixZaehlerSetze(0, 5)')
+  pruefe('… bleibt beim Sprung stehen und ist beim nächsten Start leer', nachSprung === 1 && d.w.run('Object.keys(akNetflixAusgaenge()).length') === 0, nachSprung)
 
   /* Ein möglicher Weg von Miraculous (nicht belegt): mehrere Netflix-Staffeln, wir führen eine, keine Nummer zu erkennen. */
   const eintraege = ['Die Anfänge (26 Folgen)', 'Die Rückkehr (26 Folgen)', ALLE]

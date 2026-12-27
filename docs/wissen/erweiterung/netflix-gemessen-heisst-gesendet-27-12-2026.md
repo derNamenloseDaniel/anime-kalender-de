@@ -14,7 +14,7 @@ Anlass: Ein Lauf endete mit „4 besucht, 4 gemessen, 0 warten auf Übernahme“
 
 **„Staffel gibt es bei Netflix nicht“:** Teilen sich zwei Titel eine Adresse, hängt die Prüfliste den zweiten mit `ausserhalb: true` hinter Netflix' Staffeln an. Führt die Seite diese Nummer nicht, kann der Durchgang ihn nie messen und kam jeden Tag wieder.
 - `akNetflixStaffelFehlt` urteilt nur, wenn alle offenen Staffeln `ausserhalb` sind und die Seite mindestens so viele Staffeln zeigt, wie die Prüfliste von Netflix kennt.
-- Das Urteil läuft über die Zurückstellungen (`?zurueck=1`, eine Zeile je Anbieter). Es gilt, bis sich `zurueckMerkmal` ändert (Zahl der Netflix-Staffeln, offene Nummern, Wiedervorlage), und verlängert sich alle 30 Tage ohne Besuch. Liste, Knopf, Endkasten und Worker (`GRUND_STAFFEL_FEHLT`) zählen den Titel nirgends mit.
+- Das Urteil läuft über die Zurückstellungen (`?zurueck=1`, eine Zeile je Anbieter). Es gilt, bis sich `zurueckMerkmal` ändert (Zahl der Netflix-Staffeln, alle offenen Staffeln, Wiedervorlage), und verlängert sich alle 30 Tage ohne Besuch. Liste, Knopf, Endkasten und Worker (`GRUND_STAFFEL_FEHLT`) zählen den Titel nirgends mit.
 - **Nicht `staffelWegMelden`:** Diese Meldung nimmt dem Titel den Netflix-Weg. Die fehlende Nummer sagt aber nur etwas über die Staffelliste: Auf der Seite von „Lukas“ lief gerade die Serie des angehängten Titels (PR 8446).
 
 Tests: `netflix-durchgang-bilanz.test.cjs`, `tools/worker-netflix-zurueck.test.ts`; Mutanten `tools/mutationen/netflix-gemessen-heisst-gesendet.json`.

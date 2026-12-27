@@ -70,6 +70,9 @@ const bestand: Title[] = [
   titel(176301, 2025, 'Die Tagebücher der Apothekerin: Staffel 2', 'The Apothecary Diaries Season 2'),
   titel(21776, 2017, 'Miss Kobayashi’s Dragon Maid'),
   titel(107717, 2021, 'Miss Kobayashi’s Dragon Maid S'),
+  titel(16498, 2013, 'Attack on Titan'),
+  titel(20958, 2017, 'Attack on Titan: Staffel 2', undefined, { franchiseId: 16498 }),
+  titel(110277, 2021, 'Attack on Titan: Final Season', undefined, { franchiseId: 16498 }),
   /* Neuauflage: zwei Reihen beginnen mit demselben Namen. */
   titel(2966, 2008, 'Spice and Wolf'),
   titel(5341, 2009, 'Spice and Wolf II', undefined, { franchiseId: 2966 }),
@@ -134,6 +137,8 @@ console.log('\nKlasse 1: die Staffel steht nur im Zitat')
 gleich('Spy x Family Staffel 2 geht an die Staffel 2', ergebnis(zeile('Spy x Family', 'Spy x Family – Staffel 2 (Gesamtausgabe mit Sammelschuber)')), '158927 Spy × Family: Staffel 2')
 gleich('Die Tagebücher der Apothekerin Staffel 2 Vol. 1 aus der Liste', ergebnis(lesung('Die Tagebücher der Apothekerin', LISTE, '2026-12-04')), '176301 Die Tagebücher der Apothekerin: Staffel 2 – Vol. 1')
 gleich('Jujutsu Kaisen Staffel 1 aus der Liste: andere Staffeln der Liste zählen nicht', ergebnis(lesung('Jujutsu Kaisen', LISTE, '2026-12-04')), '113415 Jujutsu Kaisen')
+gleich('Miss Kobayashi Staffel 1 aus der Liste, obwohl die Serie „S“ gleich beginnt', ergebnis(lesung("Miss Kobayashi's Dragon Maid", LISTE, '2026-12-04')), '21776 Miss Kobayashi’s Dragon Maid')
+gleich('Attack on Titan Staffel 2: der genaue Name gilt, auch wenn „Final Season“ gleich beginnt', ergebnis(zeile('Attack on Titan', 'Attack on Titan – Staffel 2 (Komplettbox)')), '20958 Attack on Titan: Staffel 2')
 gleich('Infinite Stratos Staffel 2 heißt im Bestand „Infinite Stratos 2“', ergebnis(zeile('Infinite Stratos – Staffel 2 (Komplettbox)')), '18247 Infinite Stratos 2')
 gleich('Gegenprobe: Staffel 3 gibt es im Bestand nicht', ergebnis(zeile('Infinite Stratos – Staffel 3 (Komplettbox)')), 'ohneTeil')
 gleich('Gegenprobe: ein Cour ist nicht die Staffel', ergebnis(zeile('Spy x Family – Staffel 2 (Komplettbox)'), bestand.filter((t) => t.id !== 158927)), 'ohneTeil')
@@ -154,6 +159,7 @@ console.log('\nKlasse 3: Kurzname mit Staffel')
 gleich('The 100 Girlfriends Staffel 2 Vol. 2', ergebnis(zeile('The 100 Girlfriends', 'The 100 Girlfriends – Staffel 2 – Vol. 2')), `172258 ${GIRLFRIENDS} – Staffel 2 – Vol. 2`)
 gleich('BOFURI Staffel 2', ergebnis(zeile('BOFURI – Staffel 2 (Gesamtausgabe mit Schuber)')), `116867 ${BOFURI} Staffel 2`)
 gleich('Gegenprobe: Kurzname ohne Staffel', ergebnis(zeile('BOFURI (Gesamtausgabe mit Schuber)')), 'ohneTitel')
+gleich('Gegenprobe: Kurzname ohne Staffel, auch wenn nur Staffel 1 erschienen ist', ergebnis(zeile('Kurzname (Komplettbox)')), 'ohneTitel')
 gleich('Gegenprobe: Kurzname mit Staffel 1 (der Bestand kennt die erste Serie womöglich nicht)', ergebnis(zeile('BOFURI – Staffel 1 (Gesamtausgabe mit Schuber)')), 'ohneTitel')
 gleich('Gegenprobe: Staffel 4 gibt es nicht', ergebnis(zeile('The 100 Girlfriends – Staffel 4 – Vol. 1')), 'ohneTitel')
 gleich('Gegenprobe: halbes Wort ist kein Kurzname („Bofu“)', ergebnis(zeile('Bofu – Staffel 2 (Komplettbox)')), 'ohneTitel')
@@ -169,6 +175,7 @@ gleich('Filme, OVAs und Cartoons sind keine Serien', serien.filter((s) => s.t.id
 const direkt = (kopf: string, staffel: number | undefined, tag: string): number | undefined => discTitel({ name: kopf, kopf, staffel }, tag, serien, [])?.id
 gleich('im Startjahr der Staffel gilt sie, im Jahr davor nicht', [direkt('BOFURI', 2, '2023-01-05'), direkt('BOFURI', 2, '2022-12-31')], [116867, undefined])
 gleich('auch Staffel 1 erst ab ihrem Startjahr', [direkt(BOFURI, 1, '2020-03-01'), direkt(BOFURI, 1, '2019-03-01')], [106479, undefined])
+gleich('Season 2 Part 2 ist nicht Staffel 2', direkt(MUSHOKU, 2, '2027-02-05'), 146065)
 gleich('Name ohne Treffer', direkt('Gibt es nicht', 2, '2027-02-05'), undefined)
 
 console.log('\nNeuauflage: zwei Reihen beginnen gleich')

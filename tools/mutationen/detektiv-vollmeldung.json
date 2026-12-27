@@ -19,5 +19,5 @@
   {"name":"Weg ohne Bereiche geprüft","aenderungen":[{"datei":"tools/daten-detektiv/regeln-seite-vollmeldung.ts","suche":"!bis || !s.dubRanges?.length","ersetze":"!bis","zeile":45}],"tests":["npx tsx tools/daten-detektiv-regeln-vollmeldung.test.ts"]},
   {"name":"gleich viele zählen als Fund","aenderungen":[{"datei":"tools/daten-detektiv/regeln-seite-vollmeldung.ts","suche":"zahl < bis","ersetze":"zahl <= bis","zeile":48}],"tests":["npx tsx tools/daten-detektiv-regeln-vollmeldung.test.ts"]},
   {"name":"nicht in der Liste","aenderungen":[{"datei":"tools/daten-detektiv/seiten-liste.ts","suche":"wegUnterVollmeldung(b), ","ersetze":"","zeile":38}],"tests":["npx tsx tools/daten-detektiv-regeln-meldungen.test.ts"]},
-  {"name":"Lader liest keine Belegzeilen","aenderungen":[{"datei":"tools/daten-detektiv/seite-hilfen.ts","suche":"liesWurzel('data/dub-confirmed.yaml') ?? '[]'","ersetze":"'[]'","zeile":64}],"tests":["npx tsx tools/daten-detektiv-seite-laden.test.ts"]}
+  {"name":"Lader liest keine Belegzeilen","aenderungen":[{"datei":"tools/daten-detektiv/seite-hilfen.ts","suche":"liesWurzel('data/dub-confirmed.yaml') ?? '[]'","ersetze":"'[]'","zeile":69}],"tests":["npx tsx tools/daten-detektiv-seite-laden.test.ts"]}
 ]

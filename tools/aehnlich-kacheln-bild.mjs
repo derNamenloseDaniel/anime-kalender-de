@@ -14,6 +14,7 @@ import { existsSync } from 'node:fs'
 import path from 'node:path'
 import { akVon } from './ak-von.mjs'
 import { distPruefen } from './dist-frisch.mjs'
+import { dateiFuer } from './dist-http.mjs'
 
 const WURZEL = path.resolve(import.meta.dirname, '..')
 const DIST = path.join(WURZEL, 'dist')
@@ -92,8 +93,8 @@ async function main() {
       const url = new URL(route.request().url())
       if (url.protocol !== 'http:' && url.protocol !== 'https:') return route.continue()
       if (url.hostname !== 'ak.test') return route.fulfill({ status: 200, contentType: 'image/svg+xml', body: HOHES_BILD })
-      const datei = path.join(DIST, url.pathname === '/' ? '/index.html' : url.pathname)
-      if (!datei.startsWith(DIST) || !existsSync(datei)) return route.fulfill({ status: 404, body: '' })
+      const datei = dateiFuer(DIST, url.pathname)
+      if (!datei || !existsSync(datei)) return route.fulfill({ status: 404, body: '' })
       return route.fulfill({ status: 200, contentType: TYPEN[path.extname(datei)] ?? 'application/octet-stream', body: await readFile(datei) })
     })
     for (const thema of ['dunkel', 'hell']) {

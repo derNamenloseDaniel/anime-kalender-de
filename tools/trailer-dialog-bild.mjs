@@ -25,6 +25,7 @@ import { readFile } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { dateiFuer } from './dist-http.mjs'
 
 const WURZEL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const DIST = path.join(WURZEL, 'dist')
@@ -89,8 +90,8 @@ await seite.route('**/*', async (route) => {
   if (url.hostname !== 'ak.test') {
     return route.fulfill({ status: 200, contentType: 'image/png', body: Buffer.alloc(0) })
   }
-  const datei = path.join(DIST, url.pathname === '/' ? 'index.html' : url.pathname)
-  if (!existsSync(datei)) {
+  const datei = dateiFuer(DIST, url.pathname)
+  if (!datei || !existsSync(datei)) {
     return route.fulfill({ status: 200, contentType: 'text/html', body: await readFile(path.join(DIST, 'index.html')) })
   }
   return route.fulfill({

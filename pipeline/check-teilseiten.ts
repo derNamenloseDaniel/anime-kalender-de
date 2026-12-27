@@ -169,9 +169,17 @@ function reiterSeitenMaengel(): string[] {
   return mangel
 }
 
+/** Die Mails verlinken `/t/<ak>/` für jeden Titel aus `reihen.json` (`digestFuer` in `worker/src/digest-inhalt.ts`): Jeder davon braucht seine Seite. */
+function mailLinkMaengel(): string[] {
+  const ids = Object.keys(lies<Record<string, unknown>>('reihen.json'))
+  const ohne = ids.filter((id) => !existsSync(resolve(DIST, teilenPfad(id), 'index.html')))
+  console.log(`[teilseiten] Mail-Links: ${ids.length} Titel, ${ohne.length} ohne Seite`)
+  return ohne.map((id) => `Mail-Link ohne Seite: ${teilenPfad(id)}`)
+}
+
 function main(): void {
   const alle = lies<Title[]>('titles.json')
-  const fehler: string[] = [...reiterSeitenMaengel(), ...startseitenMaengel(), ...erreichbarkeitsMaengel(), ...lastmodMaengel(), ...uebersichtMaengel(), ...iconAdressMaengel(), ...plakatSeitenMaengel(alle), ...coverVorschauMaengel(alle)]
+  const fehler: string[] = [...reiterSeitenMaengel(), ...startseitenMaengel(), ...erreichbarkeitsMaengel(), ...lastmodMaengel(), ...uebersichtMaengel(), ...iconAdressMaengel(), ...plakatSeitenMaengel(alle), ...coverVorschauMaengel(alle), ...mailLinkMaengel()]
   for (const [art, titel] of quellen()) {
     const teilbar = new Map(titel.map((t) => [t.id, teilbarerSlug(t)]))
     const mitSlug = [...teilbar].filter((z): z is [number, string] => z[1] !== undefined)

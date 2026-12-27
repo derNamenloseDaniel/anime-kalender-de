@@ -98,13 +98,19 @@
     ]
   },
   {
-    "name": "kalender-listen-speicher.ts:55 beliebige Stufe",
+    "name": "kalender-filter.ts:40 Belegstärke wirkt wieder",
     "aenderungen": [
       {
+        "datei": "web/src/lib/kalender-filter.ts",
+        "suche": "minScore: eigen.minScore,",
+        "ersetze": "minConfidence: eigen.minConfidence, minScore: eigen.minScore,",
+        "zeile": 40
+      },
+      {
         "datei": "web/src/lib/kalender-listen-speicher.ts",
-        "suche": "STUFEN.includes(roh.minConfidence as string)",
-        "ersetze": "true",
-        "zeile": 55
+        "suche": "minScore: typeof roh.minScore === 'number'",
+        "ersetze": "minConfidence: (roh.minConfidence ?? 'low') as 'low', minScore: typeof roh.minScore === 'number'",
+        "zeile": 54
       }
     ],
     "tests": [

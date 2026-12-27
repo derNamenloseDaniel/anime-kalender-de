@@ -63,7 +63,7 @@ export function FilterFeld(p: FilterFeldProps) {
           meta={p.data.meta}
           filters={p.filters}
           onChange={p.onChange}
-          showConfidence
+          showConfidence={false /* „Streambar" und „Belegstärke" filtern nur Titel (`passtTitel`), keine Termine (`releaseMatches`). */}
           favoriteCount={p.favoriteCount}
           tvAn={p.tvAn}
           setTvAn={p.setTvAn}

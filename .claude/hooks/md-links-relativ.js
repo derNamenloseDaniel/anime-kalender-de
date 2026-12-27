@@ -75,10 +75,11 @@ function geaendertePfade(roh) {
 }
 
 /** Nur Dateien, die vom Git-Stand abweichen oder neu sind: was `git pull` frisch geschrieben hat, bleibt unberührt,
- *  sonst wird der Hauptordner nach jedem Pull schmutzig und das nächste `pull --ff-only` scheitert (06.11.2026). */
+ *  sonst wird der Hauptordner nach jedem Pull schmutzig und das nächste `pull --ff-only` scheitert (06.11.2026).
+ *  `--ignored`: Daniels Ordner steht in `.git/info/exclude`; ohne den Schalter fehlte jede per Skript geschriebene Datei, ihr Link blieb tot (F199, 27.12.2026). */
 function nurGeaenderte(dateien) {
   if (dateien.length === 0) return dateien
-  const r = require('node:child_process').spawnSync('git', ['status', '--porcelain', '-z', '--untracked-files=all', '--', '.'], { cwd: WURZEL, encoding: 'utf8' })
+  const r = require('node:child_process').spawnSync('git', ['status', '--porcelain', '-z', '--untracked-files=all', '--ignored', '--', '.'], { cwd: WURZEL, encoding: 'utf8' })
   if (r.status !== 0) return dateien // ohne Git-Stand lieber zu viel umschreiben als Links liegen lassen
   const top = require('node:child_process').spawnSync('git', ['rev-parse', '--show-toplevel'], { cwd: WURZEL, encoding: 'utf8' }).stdout.trim().replace(/\\/g, '/')
   const offen = new Set(geaendertePfade(r.stdout).map((p) => (top + '/' + p).toLowerCase()))

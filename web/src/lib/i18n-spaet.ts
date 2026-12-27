@@ -475,6 +475,7 @@ export const TEXTE_SPAET = {
   'kal.zurWoche': 'In der Woche zeigen',
   'kal.tagOeffnen': 'Woche mit dem {datum} öffnen',
   'kal.tvAmTag': 'Im Fernsehen am {datum}',
+  'kal.handelAmTag': 'Im Handel am {datum}',
   'filter.schnell': 'Schnell',
   'filter.schnell.zweitanbieter': 'Zweitanbieter',
   'filter.mehr': 'mehr Filter ▾',

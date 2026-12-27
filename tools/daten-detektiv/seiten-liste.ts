@@ -14,14 +14,14 @@ import { reiterGegenKasten } from './regeln-seite-reiter.ts'
 import { neuTrotzRueckkehr } from './regeln-seite-rueckkehr.ts'
 import { synchroTrotzOffen } from './regeln-seite-sprache.ts'
 import { verpasstVerschwindet } from './regeln-seite-verpasst.ts'
-import { startNieGemessen } from './regeln-seite-ungemessen.ts'
+import { startNieGemessen, tonNurAngenommen } from './regeln-seite-ungemessen.ts'
 import { wegUnterVollmeldung } from './regeln-seite-vollmeldung.ts'
 import { startTrotzFruehererFassung } from './regeln-seite-wiederholung.ts'
 import { verpasstBeimErscheinen, verpasstImTageslauf, widerspruchNachDemTermin } from './regeln-seite-zeit.ts'
 import { anbieterOderZielMehrfach } from './regeln-seite-ziel.ts'
 
 /** Kennungen, die nur messen (Bestandsliste, kein Urteil): sie stehen im Sammel-Issue, lösen aber keine Meldung aus. */
-export const MESSUNG = new Set(['DD-30'])
+export const MESSUNG = new Set(['DD-30', 'DD-64'])
 
 /** Rundgang vom 22.12.2026: Datenbank, Panel, Disc, Suche, Abo und News gegeneinander (`docs/wissen/daten-detektiv/seiten-detektiv-rundgang.md`). */
 const regelnRundgang = (b: Bestand): Regel[] => [
@@ -35,4 +35,4 @@ const regelnMeldungen = (b: Bestand): Regel[] => [verpasstGegenPanel(b), anbiete
 /** Zweiter Rundgang (23.12.2026): an kommenden Zeitpunkten gerechnet (`docs/wissen/daten-detektiv/seiten-detektiv-zeit.md`). */
 const regelnZeit = (b: Bestand): Regel[] => [verpasstBeimErscheinen(b), widerspruchNachDemTermin(b), verpasstVerschwindet(b), verpasstImTageslauf(b)]
 
-export const regelnSeite = (b: Bestand): Regel[] => [alleFolgenOhneGesehenBis(b), reiterGegenKasten(b), wegIstSuchadresse(b), wegOhneBeleg(b), katalogBelegWirktNicht(b), erstausgabeAmSelbenTag(b), ...regelnRundgang(b), ...regelnMeldungen(b), ...regelnZeit(b), startTrotzFruehererFassung(b), neuTrotzRueckkehr(b), startNieGemessen(b), wegUnterVollmeldung(b), faelligUnbestaetigt(b), handbelegOhneWeg(b), erstmalsTrotzGeschichte(b), synchroTrotzOffen(b), geschichteGegenBestand(b), anbieterVomNamensvetter(b)]
+export const regelnSeite = (b: Bestand): Regel[] => [alleFolgenOhneGesehenBis(b), reiterGegenKasten(b), wegIstSuchadresse(b), wegOhneBeleg(b), katalogBelegWirktNicht(b), erstausgabeAmSelbenTag(b), ...regelnRundgang(b), ...regelnMeldungen(b), ...regelnZeit(b), startTrotzFruehererFassung(b), neuTrotzRueckkehr(b), startNieGemessen(b), tonNurAngenommen(b), wegUnterVollmeldung(b), faelligUnbestaetigt(b), handbelegOhneWeg(b), erstmalsTrotzGeschichte(b), synchroTrotzOffen(b), geschichteGegenBestand(b), anbieterVomNamensvetter(b)]

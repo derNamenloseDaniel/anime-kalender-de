@@ -59,6 +59,7 @@ assert.deepEqual(
 {
   const r = rechne([rel('kanal', '2026-12-10', { kanal: 'Aniverse', platformUrl: 'https://www.amazon.de/dp/B0' }), rel('ohne-seite', '2026-12-09')])
   assert.deepEqual([r.id, r.name], ['DD-58', 'Start als deutsch geführt, Ton nie gemessen'])
+  assert.equal(r.folge, 'Besucher schaltet ein und hört kein Deutsch')
   assert.deepEqual(r.treffer.map((t) => t.text), [
     'kanal, Prime Video (Aniverse), seit 2026-12-10 als deutsch geführt: Ton beim Anbieter nie gemessen',
     'ohne-seite, Prime Video, seit 2026-12-09 als deutsch geführt: Ton beim Anbieter nie gemessen, Titelseite fehlt',

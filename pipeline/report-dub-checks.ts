@@ -25,7 +25,8 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { log, readJson, ROOT, writeText } from './lib/util.ts'
-import { loadDubChecks, dubKey } from './lib/dub-confirmed.ts'
+import { ladeHandbelege, loadDubChecks, dubKey } from './lib/dub-confirmed.ts'
+import { angenommenAbschnitt, angenommeneWege, teileNachMessung } from '../tools/ton-nie-gemessen.ts'
 import { loadWatchLinks } from './lib/curated.ts'
 import { lastEpisodeDate } from '../shared/logic.ts'
 import { anzeigeName, ohneStaffelEins, reihenVertreter } from '../shared/titles.ts'
@@ -350,6 +351,11 @@ for (const z of zuPruefen) {
   jeAnbieter.get(z.platform)!.push(z)
 }
 
+/* Joyn hat keine Erweiterung: Was dort nur angenommen deutsch ist, steht mit in seiner Liste (`tools/ton-nie-gemessen.ts`). */
+const cartoons = readJson<Title[]>('public/data/cartoons.json', [])
+const joynWege = angenommeneWege([...titles, ...cartoons]).filter((w) => w.platform === 'joyn')
+const joynAngenommen = angenommenAbschnitt(teileNachMessung(joynWege, ladeHandbelege()).nie)
+
 const dateiJeAnbieter = new Map<PlatformId, string>()
 for (const [platform, zeilenDesAnbieters] of jeAnbieter) {
   const name = `daniel-zum-abarbeiten/listen/07-${platform}.md`
@@ -374,6 +380,7 @@ for (const [platform, zeilenDesAnbieters] of jeAnbieter) {
       return `| ${i + 1} | ${z.datum} | ${z.reihe.replace(/\|/g, '\\|')} | ${eintraege} |`
     }),
     '',
+    ...(platform === 'joyn' ? joynAngenommen : []),
   ].join('\n')
   writeText(name, text)
 }
@@ -386,16 +393,18 @@ for (const [platform, zeilenDesAnbieters] of jeAnbieter) {
 */
 for (const platform of Object.keys(PLATFORMS) as PlatformId[]) {
   const name = `daniel-zum-abarbeiten/listen/07-${platform}.md`
-  if (dateiJeAnbieter.has(platform) || !existsSync(resolve(ROOT, name))) continue
+  const anhang = platform === 'joyn' ? joynAngenommen : []
+  if (dateiJeAnbieter.has(platform) || (!anhang.length && !existsSync(resolve(ROOT, name)))) continue
   writeText(
     name,
     [
       `# ${PLATFORMS[platform].name}: was noch zu prüfen ist`,
       '',
-      `Stand ${heute} · **nichts offen**.`,
+      `Stand ${heute} · **${anhang.length ? 'keine Verweise ohne Angabe' : 'nichts offen'}**.`,
       '',
       'Erzeugt von `npm run data:dub-checks`, **nicht von Hand pflegen**.',
       '',
+      ...anhang,
     ].join('\n'),
   )
 }

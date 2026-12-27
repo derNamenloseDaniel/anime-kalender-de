@@ -194,7 +194,7 @@ function hatFruehereFolgen(release: Release, releaseBySlug: Map<string, Release>
  * (`episodeCountAssumed`) macht aus der letzten bekannten Folge kein Finale. Der Vermerk eines ausgebliebenen Tages
  * ist keins: das Finale steht an dem Tag, an dem die Folge kommt.
  *
- * Das Ende muss am Release stehen (26.10.2026): Ohne `episodeCount` zählt `expandEvents` eine Folge („Folge 1/1“), und eine Sichtung
+ * Das Ende muss am Release stehen (26.10.2026): Ohne `episodeCount` zählt `expandEvents` eine Folge ohne Nenner, und eine Sichtung
  * (`tvLetzteSichtung`) kennt nur die letzte gesehene Folge, kein Ende — es sei denn, ein Enddatum belegt es.
  */
 export function istStaffelfinale(e: ReleaseEvent, data: MitReleases): boolean {

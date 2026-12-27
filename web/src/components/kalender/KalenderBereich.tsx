@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 import type { ReleaseEvent } from '@shared/types.ts'
 import type { Dataset } from '../../lib/data.ts'
 import type { AppRoute } from '../../lib/router.ts'
-import { activeFilterCount, type FilterState } from '../../lib/filters.ts'
+import { activeFilterCount, EMPTY_FILTERS, type FilterState } from '../../lib/filters.ts'
 import { addDays, monthName, startOfMonth, startOfWeek, todayIso } from '@shared/time.ts'
 import { useLang } from '../../lib/i18n.tsx'
 import { merkeZielTag } from '../../lib/ziel-tag.ts'
@@ -71,6 +71,11 @@ export function KalenderBereich(p: KalenderBereichProps) {
     navigate({ view: 'woche', date: datum })
   }
   const heute = todayIso()
+  const gefiltert = activeFilterCount(route.filters) > 0
+  const zuruecksetzen = () => {
+    setFilters({ ...EMPTY_FILTERS })
+    p.setTvAn(true)
+  }
 
   return (
     <div className="flex flex-col gap-4">
@@ -93,7 +98,7 @@ export function KalenderBereich(p: KalenderBereichProps) {
         onMonat={() => navigate({ view: 'monat' })}
       />
       {monat ? (
-        <MonatLazy data={p.data} events={p.events} anchorDate={route.date} hidden={p.hidden} onOpen={oeffnen} onPickDay={zurWoche} favorites={p.favorites} />
+        <MonatLazy data={p.data} events={p.events} anchorDate={route.date} hidden={p.hidden} onOpen={oeffnen} onPickDay={zurWoche} favorites={p.favorites} zuruecksetzen={gefiltert || !p.tvAn ? zuruecksetzen : undefined} />
       ) : (
         <WeekView
           data={p.data}
@@ -104,7 +109,7 @@ export function KalenderBereich(p: KalenderBereichProps) {
           tvAn={p.tvAn}
           discAn={schnellZustand(route.filters, 'disc') !== 'nein'}
           augeUmschalten={augeUmschalten}
-          gefiltert={activeFilterCount(route.filters) > 0}
+          gefiltert={gefiltert}
           onToggleFavorite={p.onToggleFavorite}
           onToggleHidden={p.onToggleHidden}
           onOpen={oeffnen}

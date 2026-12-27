@@ -311,7 +311,14 @@ function merkeFundstellen<T>(
 
 const herkunftOderUnbekannt = (title: Title | undefined): Herkunft => (title ? herkunftVon(title) : 'XX')
 
-/** Prüft einen einzelnen Release gegen die Filter. */
+/** Trägt der Titel die gewählten Werte: alle oder mindestens einen, je nach Schalter der Gruppe (`modusVon`)? */
+function traegt(gewaehlt: string[], werte: string[], modus: 'und' | 'oder'): boolean {
+  if (!gewaehlt.length) return true
+  const hat = (w: string) => werte.includes(w)
+  return modus === 'und' ? gewaehlt.every(hat) : gewaehlt.some(hat)
+}
+
+/** Prüft einen einzelnen Release gegen die Filter; Plattform und Art entscheidet der Termin (`filterEventsGen`). */
 export function releaseMatches(
   release: Release,
   title: Title | undefined,
@@ -324,7 +331,6 @@ export function releaseMatches(
 
   // Ausschluss zuerst — er schlägt jeden Einschluss.
   const x = f.excluded
-  if (!passtAmTermin(release.platform, release.releaseType, f)) return false
   if (x.years.includes(release.year)) return false
   if (release.fsk !== undefined && x.fsk.includes(release.fsk)) return false
   if (x.statuses.includes(status)) return false
@@ -347,8 +353,7 @@ export function releaseMatches(
   /* Die Wertung wird nur gelesen, wenn der Filter gesetzt ist: Die Kachel-Datei des Wochenstarts trägt `score` nicht (`TITEL_OHNE`). */
   if (wertungGesetzt(f) && !passtWertung(title?.score, f.minScore, f.ohneWertungAus)) return false
 
-  if (f.genres.length && !f.genres.every((g) => genres.includes(g))) return false
-  if (f.keywords.length && !f.keywords.every((k) => keywords.includes(k))) return false
+  if (!traegt(f.genres, genres, modusVon(f, 'genres')) || !traegt(f.keywords, keywords, modusVon(f, 'keywords'))) return false
   // Der Suchbegriff wird **nicht** hier geprüft: Er läuft zweistufig über die
   // ganze Liste (siehe search.ts) und braucht dafür das Gesamtergebnis, nicht
   // ein Einzelurteil.
@@ -383,7 +388,8 @@ export function* filterEventsGen(
   merkeFundstellen(gesucht, (r) => r.slug, fundstellen)
 
   const allowed = new Set(gesucht.map((t) => t.item.slug))
-  return data.events.filter((e) => allowed.has(e.releaseSlug) && !(f.zweitanbieterExcluded && e.zweitanbieter))
+  /* Die Plattform des Termins gilt, nicht die des Release: Sie steht auf der Karte, und die Zahl am Chip zählt sie (`FilterFeld`), wie beim Push (`terminSichtbar`). */
+  return data.events.filter((e) => allowed.has(e.releaseSlug) && passtAmTermin(e.platform, e.releaseType, f) && !(f.zweitanbieterExcluded && e.zweitanbieter))
 }
 
 /** Dasselbe in einem Zug. */

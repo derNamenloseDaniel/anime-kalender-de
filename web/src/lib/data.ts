@@ -31,6 +31,8 @@ export interface Dataset {
   meta: DataMeta
   /** Nur ein Ausschnitt (Kopfdatei oder `meta.json` allein): Ansichten, die mehr lesen, warten auf den vollen Datensatz. */
   teil?: true
+  /** Nur aus der Kopfdatei der News: die Meldungen, die ihre Seite beim Öffnen zeigt (`shared/news-fenster.ts`). */
+  news?: NewsEintrag[]
   /** Nur im Ausschnitt einer Titelseite (`titel-start-laden.ts`): holt einen Titel, den er nicht kennt. */
   ladeTitel?: (id: number) => Promise<void>
   /** Ebenda: ruft `f` mit dem vollen Datensatz, sobald er da ist. */
@@ -378,13 +380,14 @@ export function loadFranchisesNachTiteln(): Promise<Franchises> {
  * Termine sehen, nicht die Chronik. 275 Meldungen sind rund 60 KB.
  */
 export function loadNews(): Promise<NewsEintrag[]> {
-  return gemerkt('news', () => loadJson<NewsEintrag[]>('news.json')
-    .then((liste) => {
-      for (const m of liste) if (m.cover && !m.cover.startsWith('http')) m.cover = ANILIST_COVER_BASIS + m.cover
-      merkeSammelartikel(liste)
-      return liste
-    })
-    , () => [])
+  return gemerkt('news', () => loadJson<NewsEintrag[]>('news.json').then(bereiteNewsAuf), () => [])
+}
+
+/** Ergänzt die gekürzten Cover-Adressen und merkt sich die Sammelartikel der Liste. */
+export function bereiteNewsAuf(liste: NewsEintrag[]): NewsEintrag[] {
+  for (const m of liste) if (m.cover && !m.cover.startsWith('http')) m.cover = ANILIST_COVER_BASIS + m.cover
+  merkeSammelartikel(liste)
+  return liste
 }
 
 

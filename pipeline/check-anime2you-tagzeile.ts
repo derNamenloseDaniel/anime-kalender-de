@@ -9,6 +9,8 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { pruefeVorschlag } from './lib/anime2you-vorschlag.ts'
 import { unbelastbarGrund } from './lib/anime2you-entwurf.ts'
+import { tagDerProgrammzeile } from './lib/anime2you-tagzeile.ts'
+import { istTvZeileOhneTag } from './lib/anime2you-tv-ohne-tag.ts'
 import type { GespeicherterVorschlag } from './lib/anime2you-bestand.ts'
 import { ROOT } from './lib/util.ts'
 
@@ -83,6 +85,11 @@ gleich('die Uhrzeit muss die der Zeile sein', tag(lies(SILVESTER, KIKI, { zitat:
 gleich('nur TV-Zeilen mit passender Uhrzeit', [tag(lies(SILVESTER, KIKI, { art: 'ankuendigung' })), tag(lies(SILVESTER, KIKI, { plattform: 'joyn', sender: null, anbieter: 'Joyn' })), tag(lies(SILVESTER, KIKI, { uhrzeit: null }))], ['ohne', 'ohne', 'ohne'])
 const doppelt = `${KIKI}\n${MARY}`
 gleich('Zitat mit zwei Sendungen oder mit Vortext: kein Tag', [doppelt, `Filme am 31. Dezember 2026:\n${KIKI}`].map((zitat) => tag(lies(SILVESTER, KIKI, { zitat, sprache: 'unklar' }))), ['ohne', 'ohne'])
+
+/* Die Bausteine einzeln: Überschrift fehlt, Zeile der Prüfung ohne Art. */
+gleich('tagDerProgrammzeile ohne Überschrift: die Datumszeile reicht', tagDerProgrammzeile({ zitat: KIKI, uhrzeit: '07:30' }, { text: SILVESTER, veroeffentlicht: '2026-12-02' }), '2026-12-31')
+const probe = { plattform: 'tv', sender: 'S', uhrzeit: '07:30', datum: null, wochentage: null, art: 'folgen' } as GespeicherterVorschlag
+gleich('istTvZeileOhneTag: Programmzeile ja, Termin-Art „kino“ nein', [istTvZeileOhneTag(probe), istTvZeileOhneTag({ ...probe, art: 'kino' })], [true, false])
 
 /* Tägliche Prüfung: eigene Wurzel, echter Prozess. */
 const skript = join(dirname(fileURLToPath(import.meta.url)), 'check-tv-zeile-ohne-tag-bestand.ts')

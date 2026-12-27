@@ -139,5 +139,25 @@ const liesBau = ((pfad: string, leer: unknown) => (pfad === VERLAGE_DATEI ? date
 const zurueck = discsAbschliessen([imBau], titel, liesBau, { ausgaben: {}, artikel: {} })
 assert.deepEqual(zurueck.map((z) => z.tag), ['2027-03-05'], 'ohne Kaufweg zurückgehalten')
 assert.equal(imBau.publisher, 'KSM Anime')
+/* Ein Termin mit Produktseite im übergebenen Index bleibt stehen, und das Protokoll nennt die Zahl; ohne Fund keine Zeile. */
+const mitSeite = { ausgaben: { '1': [{ datum: '2027-03-05', url: 'https://x/article/1', format: 'Blu-ray' }] }, artikel: { '1': { ean: '4006381333931' } as never }, asin: { '4006381333931': 'B000000001' } }
+const protokoll = (releases: Release[], lies: typeof readJson): string[] => {
+  const zeilen: string[] = []
+  const bisher = console.log
+  console.log = (...t: unknown[]) => void zeilen.push(t.join(' '))
+  try {
+    assert.deepEqual(discsAbschliessen(releases, titel, lies, mitSeite), [])
+  } finally {
+    console.log = bisher
+  }
+  return zeilen.filter((z) => z.includes('Verlag'))
+}
+assert.deepEqual(protokoll([disc('Burst Angel', ['ohne'])], liesBau), ['[pipeline] 1 automatische Disc-Termine mit dem Verlag aus ihrem Artikel'])
+/* Fehlen Verlagsdatei und Lesungen, läuft der Bau weiter und der Termin bleibt ohne Verlag. */
+const ohneDateien = disc('Burst Angel', ['liste'])
+assert.deepEqual(protokoll([ohneDateien], ((_: string, leer: unknown) => leer) as typeof readJson), [])
+assert.equal(ohneDateien.publisher, undefined)
+/* Ohne eigenen Leser liest der Schritt die echten Dateien. */
+assert.deepEqual(discsAbschliessen([], titel, undefined, mitSeite), [])
 
 console.log('✓ Disc-Verlag aus Überschrift und Vorspann, Gegenbeispiele bleiben leer')

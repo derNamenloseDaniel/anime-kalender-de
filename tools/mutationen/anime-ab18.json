@@ -1,12 +1,12 @@
 [
   {
-    "name": "pipeline/bau/02-titel.ts:25 ?: Zweige vertauscht",
+    "name": "pipeline/bau/02-titel.ts:26 ?: Zweige vertauscht",
     "aenderungen": [
       {
         "datei": "pipeline/bau/02-titel.ts",
         "suche": "m?.id ? hentaiGrund(m, laut, Number(bruecke.get(String(m.id))) || undefined) : undefined",
         "ersetze": "m?.id ? undefined : hentaiGrund(m, laut, Number(bruecke.get(String(m.id))) || undefined)",
-        "zeile": 25
+        "zeile": 26
       }
     ],
     "tests": [
@@ -14,13 +14,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/02-titel.ts:25 Argumente getauscht hentaiGrund",
+    "name": "pipeline/bau/02-titel.ts:26 Argumente getauscht hentaiGrund",
     "aenderungen": [
       {
         "datei": "pipeline/bau/02-titel.ts",
         "suche": "hentaiGrund(m, laut, Number(bruecke.get(String(m.id))) || undefined)",
         "ersetze": "hentaiGrund(laut, m, Number(bruecke.get(String(m.id))) || undefined)",
-        "zeile": 25
+        "zeile": 26
       }
     ],
     "tests": [
@@ -28,13 +28,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/02-titel.ts:25 Parameter am Aufrufort entfernt hentaiGrund (1. von 3)",
+    "name": "pipeline/bau/02-titel.ts:26 Parameter am Aufrufort entfernt hentaiGrund (1. von 3)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/02-titel.ts",
         "suche": "hentaiGrund(m, laut, Number(bruecke.get(String(m.id))) || undefined)",
         "ersetze": "hentaiGrund(laut, Number(bruecke.get(String(m.id))) || undefined)",
-        "zeile": 25
+        "zeile": 26
       }
     ],
     "tests": [
@@ -42,13 +42,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/02-titel.ts:25 Parameter am Aufrufort entfernt hentaiGrund (2. von 3)",
+    "name": "pipeline/bau/02-titel.ts:26 Parameter am Aufrufort entfernt hentaiGrund (2. von 3)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/02-titel.ts",
         "suche": "hentaiGrund(m, laut, Number(bruecke.get(String(m.id))) || undefined)",
         "ersetze": "hentaiGrund(m, Number(bruecke.get(String(m.id))) || undefined)",
-        "zeile": 25
+        "zeile": 26
       }
     ],
     "tests": [
@@ -56,13 +56,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/02-titel.ts:25 Parameter am Aufrufort entfernt hentaiGrund (3. von 3)",
+    "name": "pipeline/bau/02-titel.ts:26 Parameter am Aufrufort entfernt hentaiGrund (3. von 3)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/02-titel.ts",
         "suche": "hentaiGrund(m, laut, Number(bruecke.get(String(m.id))) || undefined)",
         "ersetze": "hentaiGrund(m, laut)",
-        "zeile": 25
+        "zeile": 26
       }
     ],
     "tests": [
@@ -70,13 +70,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/02-titel.ts:25 Argument → Nachbar hentaiGrund (1. durch 2.)",
+    "name": "pipeline/bau/02-titel.ts:26 Argument → Nachbar hentaiGrund (1. durch 2.)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/02-titel.ts",
         "suche": "hentaiGrund(m, laut, Number(bruecke.get(String(m.id))) || undefined)",
         "ersetze": "hentaiGrund(laut, laut, Number(bruecke.get(String(m.id))) || undefined)",
-        "zeile": 25
+        "zeile": 26
       }
     ],
     "tests": [
@@ -84,13 +84,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/02-titel.ts:25 Argument → Nachbar hentaiGrund (2. durch 1.)",
+    "name": "pipeline/bau/02-titel.ts:26 Argument → Nachbar hentaiGrund (2. durch 1.)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/02-titel.ts",
         "suche": "hentaiGrund(m, laut, Number(bruecke.get(String(m.id))) || undefined)",
         "ersetze": "hentaiGrund(m, m, Number(bruecke.get(String(m.id))) || undefined)",
-        "zeile": 25
+        "zeile": 26
       }
     ],
     "tests": [
@@ -98,13 +98,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/02-titel.ts:25 Argument → Nachbar hentaiGrund (2. durch 3.)",
+    "name": "pipeline/bau/02-titel.ts:26 Argument → Nachbar hentaiGrund (2. durch 3.)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/02-titel.ts",
         "suche": "hentaiGrund(m, laut, Number(bruecke.get(String(m.id))) || undefined)",
         "ersetze": "hentaiGrund(m, Number(bruecke.get(String(m.id))) || undefined, Number(bruecke.get(String(m.id))) || undefined)",
-        "zeile": 25
+        "zeile": 26
       }
     ],
     "tests": [
@@ -112,13 +112,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/02-titel.ts:25 Argument → Nachbar hentaiGrund (3. durch 2.)",
+    "name": "pipeline/bau/02-titel.ts:26 Argument → Nachbar hentaiGrund (3. durch 2.)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/02-titel.ts",
         "suche": "hentaiGrund(m, laut, Number(bruecke.get(String(m.id))) || undefined)",
         "ersetze": "hentaiGrund(m, laut, laut)",
-        "zeile": 25
+        "zeile": 26
       }
     ],
     "tests": [
@@ -126,13 +126,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/02-titel.ts:25 || → &&",
+    "name": "pipeline/bau/02-titel.ts:26 || → &&",
     "aenderungen": [
       {
         "datei": "pipeline/bau/02-titel.ts",
         "suche": "Number(bruecke.get(String(m.id))) || undefined",
         "ersetze": "Number(bruecke.get(String(m.id))) && undefined",
-        "zeile": 25
+        "zeile": 26
       }
     ],
     "tests": [
@@ -140,13 +140,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/02-titel.ts:25 Parameter am Aufrufort entfernt Number (1. von 1)",
+    "name": "pipeline/bau/02-titel.ts:26 Parameter am Aufrufort entfernt Number (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/02-titel.ts",
         "suche": "Number(bruecke.get(String(m.id)))",
         "ersetze": "Number()",
-        "zeile": 25
+        "zeile": 26
       }
     ],
     "tests": [
@@ -154,13 +154,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/02-titel.ts:25 Parameter am Aufrufort entfernt bruecke.get (1. von 1)",
+    "name": "pipeline/bau/02-titel.ts:26 Parameter am Aufrufort entfernt bruecke.get (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/02-titel.ts",
         "suche": "bruecke.get(String(m.id))",
         "ersetze": "bruecke.get()",
-        "zeile": 25
+        "zeile": 26
       }
     ],
     "tests": [
@@ -168,26 +168,12 @@
     ]
   },
   {
-    "name": "pipeline/bau/02-titel.ts:25 Parameter am Aufrufort entfernt String (1. von 1)",
+    "name": "pipeline/bau/02-titel.ts:26 Parameter am Aufrufort entfernt String (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/02-titel.ts",
         "suche": "String(m.id)",
         "ersetze": "String()",
-        "zeile": 25
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-ab18.ts"
-    ]
-  },
-  {
-    "name": "pipeline/bau/02-titel.ts:26 Aufruf entfernt",
-    "aenderungen": [
-      {
-        "datei": "pipeline/bau/02-titel.ts",
-        "suche": "gruende.set(m!.id, grund)",
-        "ersetze": "void 0",
         "zeile": 26
       }
     ],
@@ -196,13 +182,27 @@
     ]
   },
   {
-    "name": "pipeline/bau/02-titel.ts:26 Argumente getauscht gruende.set",
+    "name": "pipeline/bau/02-titel.ts:27 Aufruf entfernt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/02-titel.ts",
+        "suche": "gruende.set(m!.id, grund)",
+        "ersetze": "void 0",
+        "zeile": 27
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/02-titel.ts:27 Argumente getauscht gruende.set",
     "aenderungen": [
       {
         "datei": "pipeline/bau/02-titel.ts",
         "suche": "gruende.set(m!.id, grund)",
         "ersetze": "gruende.set(grund, m!.id)",
-        "zeile": 26
+        "zeile": 27
       }
     ],
     "tests": [
@@ -210,13 +210,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/02-titel.ts:26 Parameter am Aufrufort entfernt gruende.set (1. von 2)",
+    "name": "pipeline/bau/02-titel.ts:27 Parameter am Aufrufort entfernt gruende.set (1. von 2)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/02-titel.ts",
         "suche": "gruende.set(m!.id, grund)",
         "ersetze": "gruende.set(grund)",
-        "zeile": 26
+        "zeile": 27
       }
     ],
     "tests": [
@@ -224,13 +224,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/02-titel.ts:26 Parameter am Aufrufort entfernt gruende.set (2. von 2)",
+    "name": "pipeline/bau/02-titel.ts:27 Parameter am Aufrufort entfernt gruende.set (2. von 2)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/02-titel.ts",
         "suche": "gruende.set(m!.id, grund)",
         "ersetze": "gruende.set(m!.id)",
-        "zeile": 26
+        "zeile": 27
       }
     ],
     "tests": [
@@ -238,13 +238,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/02-titel.ts:26 Argument → Nachbar gruende.set (1. durch 2.)",
+    "name": "pipeline/bau/02-titel.ts:27 Argument → Nachbar gruende.set (1. durch 2.)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/02-titel.ts",
         "suche": "gruende.set(m!.id, grund)",
         "ersetze": "gruende.set(grund, grund)",
-        "zeile": 26
+        "zeile": 27
       }
     ],
     "tests": [
@@ -252,13 +252,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/02-titel.ts:26 Argument → Nachbar gruende.set (2. durch 1.)",
+    "name": "pipeline/bau/02-titel.ts:27 Argument → Nachbar gruende.set (2. durch 1.)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/02-titel.ts",
         "suche": "gruende.set(m!.id, grund)",
         "ersetze": "gruende.set(m!.id, m!.id)",
-        "zeile": 26
+        "zeile": 27
       }
     ],
     "tests": [
@@ -266,13 +266,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/02-titel.ts:28 Parameter am Aufrufort entfernt [...gruende.values()].filter (1. von 1)",
+    "name": "pipeline/bau/02-titel.ts:29 Parameter am Aufrufort entfernt [...gruende.values()].filter (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/02-titel.ts",
         "suche": "[...gruende.values()].filter((x) => x === g)",
         "ersetze": "[...gruende.values()].filter()",
-        "zeile": 28
+        "zeile": 29
       }
     ],
     "tests": [
@@ -280,26 +280,12 @@
     ]
   },
   {
-    "name": "pipeline/bau/02-titel.ts:28 === → !==",
+    "name": "pipeline/bau/02-titel.ts:29 === → !==",
     "aenderungen": [
       {
         "datei": "pipeline/bau/02-titel.ts",
         "suche": "x === g",
         "ersetze": "x !== g",
-        "zeile": 28
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-ab18.ts"
-    ]
-  },
-  {
-    "name": "pipeline/bau/02-titel.ts:29 Aufruf entfernt",
-    "aenderungen": [
-      {
-        "datei": "pipeline/bau/02-titel.ts",
-        "suche": "log(`Hentai ausgelassen: ${gruende.size} AniList-Titel (${nach('AniList')} nach AniList-Genre, ${nach('aniSearch')} nur nach aniSearch)`)",
-        "ersetze": "void 0",
         "zeile": 29
       }
     ],
@@ -308,13 +294,27 @@
     ]
   },
   {
-    "name": "pipeline/bau/02-titel.ts:29 Parameter am Aufrufort entfernt log (1. von 1)",
+    "name": "pipeline/bau/02-titel.ts:30 Aufruf entfernt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/02-titel.ts",
+        "suche": "log(`Hentai ausgelassen: ${gruende.size} AniList-Titel (${nach('AniList')} nach AniList-Genre, ${nach('aniSearch')} nur nach aniSearch)`)",
+        "ersetze": "void 0",
+        "zeile": 30
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ab18.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/02-titel.ts:30 Parameter am Aufrufort entfernt log (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/02-titel.ts",
         "suche": "log(`Hentai ausgelassen: ${gruende.size} AniList-Titel (${nach('AniList')} nach AniList-Genre, ${nach('aniSearch')} nur nach aniSearch)`)",
         "ersetze": "log()",
-        "zeile": 29
+        "zeile": 30
       }
     ],
     "tests": [
@@ -322,13 +322,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/02-titel.ts:29 Parameter am Aufrufort entfernt nach (1. von 1)",
+    "name": "pipeline/bau/02-titel.ts:30 Parameter am Aufrufort entfernt nach (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/02-titel.ts",
         "suche": "nach('AniList')",
         "ersetze": "nach()",
-        "zeile": 29
+        "zeile": 30
       }
     ],
     "tests": [
@@ -336,13 +336,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/02-titel.ts:29 Parameter am Aufrufort entfernt nach (1. von 1)",
+    "name": "pipeline/bau/02-titel.ts:30 Parameter am Aufrufort entfernt nach (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/02-titel.ts",
         "suche": "nach('aniSearch')",
         "ersetze": "nach()",
-        "zeile": 29
+        "zeile": 30
       }
     ],
     "tests": [
@@ -350,13 +350,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/02-titel.ts:30 Anweisung → if (false)",
+    "name": "pipeline/bau/02-titel.ts:31 Anweisung → if (false)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/02-titel.ts",
         "suche": "return new Set(gruende.keys())",
         "ersetze": "{ if (false) return new Set(gruende.keys()) }",
-        "zeile": 30
+        "zeile": 31
       }
     ],
     "tests": [
@@ -364,13 +364,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/02-titel.ts:30 Parameter am Aufrufort entfernt Set (1. von 1)",
+    "name": "pipeline/bau/02-titel.ts:31 Parameter am Aufrufort entfernt Set (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/02-titel.ts",
         "suche": "new Set(gruende.keys())",
         "ersetze": "new Set()",
-        "zeile": 30
+        "zeile": 31
       }
     ],
     "tests": [
@@ -378,13 +378,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/02-titel.ts:53 Parameter am Aufrufort entfernt sammleHentai (1. von 1)",
+    "name": "pipeline/bau/02-titel.ts:54 Parameter am Aufrufort entfernt sammleHentai (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/02-titel.ts",
         "suche": "sammleHentai([...Object.values(byMal), ...Object.values(byAniId)])",
         "ersetze": "sammleHentai()",
-        "zeile": 53
+        "zeile": 54
       }
     ],
     "tests": [
@@ -392,13 +392,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/02-titel.ts:53 Parameter am Aufrufort entfernt Object.values (1. von 1)",
+    "name": "pipeline/bau/02-titel.ts:54 Parameter am Aufrufort entfernt Object.values (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/02-titel.ts",
         "suche": "Object.values(byMal)",
         "ersetze": "Object.values()",
-        "zeile": 53
+        "zeile": 54
       }
     ],
     "tests": [
@@ -406,13 +406,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/02-titel.ts:53 Parameter am Aufrufort entfernt Object.values (1. von 1)",
+    "name": "pipeline/bau/02-titel.ts:54 Parameter am Aufrufort entfernt Object.values (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/02-titel.ts",
         "suche": "Object.values(byAniId)",
         "ersetze": "Object.values()",
-        "zeile": 53
+        "zeile": 54
       }
     ],
     "tests": [
@@ -420,13 +420,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/02-titel.ts:55 Parameter am Aufrufort entfernt malAlsZeile (1. von 1)",
+    "name": "pipeline/bau/02-titel.ts:56 Parameter am Aufrufort entfernt malAlsZeile (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/02-titel.ts",
         "suche": "malAlsZeile(anisearchEintraege())",
         "ersetze": "malAlsZeile()",
-        "zeile": 55
+        "zeile": 56
       }
     ],
     "tests": [
@@ -434,13 +434,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/02-titel.ts:57 Parameter am Aufrufort entfernt Set (1. von 1)",
+    "name": "pipeline/bau/02-titel.ts:58 Parameter am Aufrufort entfernt Set (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/02-titel.ts",
         "suche": "new Set(Object.values(byMal).flatMap((m) => (m?.isAdult && m.idMal && zeilen.has(m.idMal) && !byAniId[m.id] ? [m.id] : [])))",
         "ersetze": "new Set()",
-        "zeile": 57
+        "zeile": 58
       }
     ],
     "tests": [
@@ -448,13 +448,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/02-titel.ts:57 Parameter am Aufrufort entfernt Object.values(byMal).flatMap (1. von 1)",
+    "name": "pipeline/bau/02-titel.ts:58 Parameter am Aufrufort entfernt Object.values(byMal).flatMap (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/02-titel.ts",
         "suche": "Object.values(byMal).flatMap((m) => (m?.isAdult && m.idMal && zeilen.has(m.idMal) && !byAniId[m.id] ? [m.id] : []))",
         "ersetze": "Object.values(byMal).flatMap()",
-        "zeile": 57
+        "zeile": 58
       }
     ],
     "tests": [
@@ -462,13 +462,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/02-titel.ts:57 Parameter am Aufrufort entfernt Object.values (1. von 1)",
+    "name": "pipeline/bau/02-titel.ts:58 Parameter am Aufrufort entfernt Object.values (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/02-titel.ts",
         "suche": "Object.values(byMal)",
         "ersetze": "Object.values()",
-        "zeile": 57
+        "zeile": 58
       }
     ],
     "tests": [
@@ -476,13 +476,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/02-titel.ts:57 ?: Zweige vertauscht",
+    "name": "pipeline/bau/02-titel.ts:58 ?: Zweige vertauscht",
     "aenderungen": [
       {
         "datei": "pipeline/bau/02-titel.ts",
         "suche": "m?.isAdult && m.idMal && zeilen.has(m.idMal) && !byAniId[m.id] ? [m.id] : []",
         "ersetze": "m?.isAdult && m.idMal && zeilen.has(m.idMal) && !byAniId[m.id] ? [] : [m.id]",
-        "zeile": 57
+        "zeile": 58
       }
     ],
     "tests": [
@@ -490,13 +490,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/02-titel.ts:57 && → ||",
+    "name": "pipeline/bau/02-titel.ts:58 && → ||",
     "aenderungen": [
       {
         "datei": "pipeline/bau/02-titel.ts",
         "suche": "m?.isAdult && m.idMal && zeilen.has(m.idMal) && !byAniId[m.id]",
         "ersetze": "m?.isAdult && m.idMal && zeilen.has(m.idMal) || !byAniId[m.id]",
-        "zeile": 57
+        "zeile": 58
       }
     ],
     "tests": [
@@ -504,13 +504,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/02-titel.ts:57 && → ||",
+    "name": "pipeline/bau/02-titel.ts:58 && → ||",
     "aenderungen": [
       {
         "datei": "pipeline/bau/02-titel.ts",
         "suche": "m?.isAdult && m.idMal && zeilen.has(m.idMal)",
         "ersetze": "m?.isAdult && m.idMal || zeilen.has(m.idMal)",
-        "zeile": 57
+        "zeile": 58
       }
     ],
     "tests": [
@@ -518,13 +518,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/02-titel.ts:57 && → ||",
+    "name": "pipeline/bau/02-titel.ts:58 && → ||",
     "aenderungen": [
       {
         "datei": "pipeline/bau/02-titel.ts",
         "suche": "m?.isAdult && m.idMal",
         "ersetze": "m?.isAdult || m.idMal",
-        "zeile": 57
+        "zeile": 58
       }
     ],
     "tests": [
@@ -532,13 +532,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/02-titel.ts:57 Parameter am Aufrufort entfernt zeilen.has (1. von 1)",
+    "name": "pipeline/bau/02-titel.ts:58 Parameter am Aufrufort entfernt zeilen.has (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/02-titel.ts",
         "suche": "zeilen.has(m.idMal)",
         "ersetze": "zeilen.has()",
-        "zeile": 57
+        "zeile": 58
       }
     ],
     "tests": [
@@ -546,13 +546,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/02-titel.ts:60 || → &&",
+    "name": "pipeline/bau/02-titel.ts:61 || → &&",
     "aenderungen": [
       {
         "datei": "pipeline/bau/02-titel.ts",
         "suche": "!media?.id || hentai.has(media.id) || alsZeile.has(media.id)",
         "ersetze": "!media?.id || hentai.has(media.id) && alsZeile.has(media.id)",
-        "zeile": 60
+        "zeile": 61
       }
     ],
     "tests": [
@@ -560,13 +560,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/02-titel.ts:60 || → &&",
+    "name": "pipeline/bau/02-titel.ts:61 || → &&",
     "aenderungen": [
       {
         "datei": "pipeline/bau/02-titel.ts",
         "suche": "!media?.id || hentai.has(media.id)",
         "ersetze": "!media?.id && hentai.has(media.id)",
-        "zeile": 60
+        "zeile": 61
       }
     ],
     "tests": [
@@ -574,13 +574,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/02-titel.ts:60 Parameter am Aufrufort entfernt hentai.has (1. von 1)",
+    "name": "pipeline/bau/02-titel.ts:61 Parameter am Aufrufort entfernt hentai.has (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/02-titel.ts",
         "suche": "hentai.has(media.id)",
         "ersetze": "hentai.has()",
-        "zeile": 60
+        "zeile": 61
       }
     ],
     "tests": [
@@ -588,13 +588,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/02-titel.ts:60 Parameter am Aufrufort entfernt alsZeile.has (1. von 1)",
+    "name": "pipeline/bau/02-titel.ts:61 Parameter am Aufrufort entfernt alsZeile.has (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/02-titel.ts",
         "suche": "alsZeile.has(media.id)",
         "ersetze": "alsZeile.has()",
-        "zeile": 60
+        "zeile": 61
       }
     ],
     "tests": [
@@ -602,13 +602,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/02-titel.ts:71 || → &&",
+    "name": "pipeline/bau/02-titel.ts:72 || → &&",
     "aenderungen": [
       {
         "datei": "pipeline/bau/02-titel.ts",
         "suche": "!media?.id || titles.has(media.id) || hentai.has(media.id)",
         "ersetze": "!media?.id || titles.has(media.id) && hentai.has(media.id)",
-        "zeile": 71
+        "zeile": 72
       }
     ],
     "tests": [
@@ -616,13 +616,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/02-titel.ts:71 || → &&",
+    "name": "pipeline/bau/02-titel.ts:72 || → &&",
     "aenderungen": [
       {
         "datei": "pipeline/bau/02-titel.ts",
         "suche": "!media?.id || titles.has(media.id)",
         "ersetze": "!media?.id && titles.has(media.id)",
-        "zeile": 71
+        "zeile": 72
       }
     ],
     "tests": [
@@ -630,13 +630,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/02-titel.ts:71 Parameter am Aufrufort entfernt titles.has (1. von 1)",
+    "name": "pipeline/bau/02-titel.ts:72 Parameter am Aufrufort entfernt titles.has (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/02-titel.ts",
         "suche": "titles.has(media.id)",
         "ersetze": "titles.has()",
-        "zeile": 71
+        "zeile": 72
       }
     ],
     "tests": [
@@ -644,13 +644,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/02-titel.ts:71 Parameter am Aufrufort entfernt hentai.has (1. von 1)",
+    "name": "pipeline/bau/02-titel.ts:72 Parameter am Aufrufort entfernt hentai.has (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/02-titel.ts",
         "suche": "hentai.has(media.id)",
         "ersetze": "hentai.has()",
-        "zeile": 71
+        "zeile": 72
       }
     ],
     "tests": [
@@ -658,13 +658,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/02-titel.ts:79 Aufruf entfernt",
+    "name": "pipeline/bau/02-titel.ts:80 Aufruf entfernt",
     "aenderungen": [
       {
         "datei": "pipeline/bau/02-titel.ts",
         "suche": "bereiteAb18Vor([...Object.values(byMal), ...Object.values(byAniId)].filter((m) => !hentai.has(m?.id ?? 0) && !alsZeile.has(m?.id ?? 0)))",
         "ersetze": "void 0",
-        "zeile": 79
+        "zeile": 80
       }
     ],
     "tests": [
@@ -672,13 +672,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/02-titel.ts:79 Parameter am Aufrufort entfernt bereiteAb18Vor (1. von 1)",
+    "name": "pipeline/bau/02-titel.ts:80 Parameter am Aufrufort entfernt bereiteAb18Vor (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/02-titel.ts",
         "suche": "bereiteAb18Vor([...Object.values(byMal), ...Object.values(byAniId)].filter((m) => !hentai.has(m?.id ?? 0) && !alsZeile.has(m?.id ?? 0)))",
         "ersetze": "bereiteAb18Vor()",
-        "zeile": 79
+        "zeile": 80
       }
     ],
     "tests": [
@@ -686,13 +686,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/02-titel.ts:79 Parameter am Aufrufort entfernt [...Object.values(byMal), ...Object.values(byAniId)].filter (1. von 1)",
+    "name": "pipeline/bau/02-titel.ts:80 Parameter am Aufrufort entfernt [...Object.values(byMal), ...Object.values(byAniId)].filter (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/02-titel.ts",
         "suche": "[...Object.values(byMal), ...Object.values(byAniId)].filter((m) => !hentai.has(m?.id ?? 0) && !alsZeile.has(m?.id ?? 0))",
         "ersetze": "[...Object.values(byMal), ...Object.values(byAniId)].filter()",
-        "zeile": 79
+        "zeile": 80
       }
     ],
     "tests": [
@@ -700,13 +700,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/02-titel.ts:79 Parameter am Aufrufort entfernt Object.values (1. von 1)",
+    "name": "pipeline/bau/02-titel.ts:80 Parameter am Aufrufort entfernt Object.values (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/02-titel.ts",
         "suche": "Object.values(byMal)",
         "ersetze": "Object.values()",
-        "zeile": 79
+        "zeile": 80
       }
     ],
     "tests": [
@@ -714,13 +714,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/02-titel.ts:79 Parameter am Aufrufort entfernt Object.values (1. von 1)",
+    "name": "pipeline/bau/02-titel.ts:80 Parameter am Aufrufort entfernt Object.values (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/02-titel.ts",
         "suche": "Object.values(byAniId)",
         "ersetze": "Object.values()",
-        "zeile": 79
+        "zeile": 80
       }
     ],
     "tests": [
@@ -728,13 +728,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/02-titel.ts:79 && → ||",
+    "name": "pipeline/bau/02-titel.ts:80 && → ||",
     "aenderungen": [
       {
         "datei": "pipeline/bau/02-titel.ts",
         "suche": "!hentai.has(m?.id ?? 0) && !alsZeile.has(m?.id ?? 0)",
         "ersetze": "!hentai.has(m?.id ?? 0) || !alsZeile.has(m?.id ?? 0)",
-        "zeile": 79
+        "zeile": 80
       }
     ],
     "tests": [
@@ -742,13 +742,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/02-titel.ts:79 Parameter am Aufrufort entfernt hentai.has (1. von 1)",
+    "name": "pipeline/bau/02-titel.ts:80 Parameter am Aufrufort entfernt hentai.has (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/02-titel.ts",
         "suche": "hentai.has(m?.id ?? 0)",
         "ersetze": "hentai.has()",
-        "zeile": 79
+        "zeile": 80
       }
     ],
     "tests": [
@@ -756,13 +756,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/02-titel.ts:79 Zahl 0 → 1",
+    "name": "pipeline/bau/02-titel.ts:80 Zahl 0 → 1",
     "aenderungen": [
       {
         "datei": "pipeline/bau/02-titel.ts",
         "suche": "0",
         "ersetze": "1",
-        "zeile": 79,
+        "zeile": 80,
         "nr": 1
       }
     ],
@@ -772,13 +772,13 @@
     "gleichwertig": "Der Ersatzwert greift nur bei einem fehlenden Medium (undefined). Ob der Filter es durchlässt, ist gleich: bereiteAb18Vor verwirft jedes Medium ohne id (bau/ab18.ts, flatMap mit m?.id)."
   },
   {
-    "name": "pipeline/bau/02-titel.ts:79 Parameter am Aufrufort entfernt alsZeile.has (1. von 1)",
+    "name": "pipeline/bau/02-titel.ts:80 Parameter am Aufrufort entfernt alsZeile.has (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/02-titel.ts",
         "suche": "alsZeile.has(m?.id ?? 0)",
         "ersetze": "alsZeile.has()",
-        "zeile": 79
+        "zeile": 80
       }
     ],
     "tests": [
@@ -786,13 +786,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/02-titel.ts:79 Zahl 0 → 1",
+    "name": "pipeline/bau/02-titel.ts:80 Zahl 0 → 1",
     "aenderungen": [
       {
         "datei": "pipeline/bau/02-titel.ts",
         "suche": "0",
         "ersetze": "1",
-        "zeile": 79,
+        "zeile": 80,
         "nr": 2
       }
     ],

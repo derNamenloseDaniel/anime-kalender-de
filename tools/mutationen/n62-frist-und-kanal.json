@@ -1,7 +1,7 @@
 [
 {"name":"Kontrolle (unmutiert)","aenderungen":[],"tests":["npx tsx pipeline/check-frist-datum.ts","npx tsx pipeline/check-meldungen-ohne-release.ts","npx tsx pipeline/check-frueher-deutsch.ts","npx tsx pipeline/check-lib-direkt-s.ts","npx tsx pipeline/check-erstausgabe-spaetestens.ts","npx tsx pipeline/check-folgen-erschienen-je-weg.ts"]},
-{"name":"meldungen.ts:273 alte Fehlerzeile: Frist gilt als Termin","aenderungen":[{"datei":"pipeline/lib/meldungen.ts","suche":" && !istFristTag(d)","ersetze":"","zeile":273}],"tests":["npx tsx pipeline/check-frist-datum.ts"]},
-{"name":"meldungen.ts:273 nur Fristen gelten als Termin","aenderungen":[{"datei":"pipeline/lib/meldungen.ts","suche":"!istFristTag(d)","ersetze":"istFristTag(d)","zeile":273}],"tests":["npx tsx pipeline/check-frist-datum.ts"]},
+{"name":"meldungen.ts:274 alte Fehlerzeile: Frist gilt als Termin","aenderungen":[{"datei":"pipeline/lib/meldungen.ts","suche":" && !istFristTag(d)","ersetze":"","zeile":274}],"tests":["npx tsx pipeline/check-frist-datum.ts"]},
+{"name":"meldungen.ts:274 nur Fristen gelten als Termin","aenderungen":[{"datei":"pipeline/lib/meldungen.ts","suche":"!istFristTag(d)","ersetze":"istFristTag(d)","zeile":274}],"tests":["npx tsx pipeline/check-frist-datum.ts"]},
 {"name":"frist-datum.ts:10 ohne Tag kein Abbruch","aenderungen":[{"datei":"pipeline/lib/frist-datum.ts","suche":"if (!d.iso) return false","ersetze":"if (!d.iso) return true","zeile":10}],"tests":["npx tsx pipeline/check-frist-datum.ts"]},
 {"name":"frist-datum.ts:12 jede Frist genügt nicht: every","aenderungen":[{"datei":"pipeline/lib/frist-datum.ts","suche":".some((m) =>","ersetze":".every((m) =>","zeile":12}],"tests":["npx tsx pipeline/check-frist-datum.ts"]},
 {"name":"frist-datum.ts:12 Tag egal","aenderungen":[{"datei":"pipeline/lib/frist-datum.ts","suche":"Number(m[1]) === tag && ","ersetze":"","zeile":12}],"tests":["npx tsx pipeline/check-frist-datum.ts"]},

@@ -2,7 +2,7 @@
   {"name":"Kontrolle A","aenderungen":[],"tests":["npx tsx pipeline/check-termin-ab-meldung.ts"]},
   {"name":"Kontrolle B","aenderungen":[],"tests":["npx tsx pipeline/check-termin-bekannt.ts"]},
   {"name":"Kontrolle C","aenderungen":[],"tests":["npx tsx tools/pruef-bestand.test.mjs"]},
-  {"name":"alt: der Bau holt keinen gemeldeten Titel aus dem Katalog","aenderungen":[{"datei":"pipeline/bau/02-titel.ts","suche":"  if (zuletzt) holeGemeldeteAusKatalog","ersetze":"  if (false && zuletzt) holeGemeldeteAusKatalog"}],"tests":["npx tsx pipeline/check-termin-ab-meldung.ts"]},
+  {"name":"alt: der Bau holt keinen gemeldeten Titel aus dem Katalog","aenderungen":[{"datei":"pipeline/bau/02-titel.ts","suche":"    holeGemeldeteAusKatalog(","ersetze":"    if (false) holeGemeldeteAusKatalog("}],"tests":["npx tsx pipeline/check-termin-ab-meldung.ts"]},
   {"name":"der Bau gibt den letzten Bestand nicht mit","aenderungen":[{"datei":"pipeline/bau/anisearch-abweichungen.ts","suche":"zuletzt: zuletztGebaut, ","ersetze":""}],"tests":["npx tsx pipeline/check-termin-ab-meldung.ts"]},
   {"name":"Jahr passt nicht zum Termin, kommt trotzdem","aenderungen":[{"datei":"pipeline/bau/gemeldet-aus-katalog.ts","suche":"hinter.filter((t) => cartoonPasstZumTermin(t, tag))","ersetze":"hinter"}],"tests":["npx tsx pipeline/check-termin-ab-meldung.ts"]},
   {"name":"Handurteil „keine Synchro“ wird übergangen","aenderungen":[{"datei":"pipeline/bau/gemeldet-aus-katalog.ts","suche":"!e || handNein.has(id)","ersetze":"!e"}],"tests":["npx tsx pipeline/check-termin-ab-meldung.ts"]},

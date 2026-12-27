@@ -106,3 +106,19 @@
   sources:
     - https://www.anime2you.de/news/1053560/rascal-does-not-dream-of-a-dear-friend-kinoliste/
     - https://www.anime2you.de/news/1049457/rascal-does-not-dream-of-a-dear-friend-deutscher-kinostart/
+
+# Nachtrag 27.12.2026: Anime2You 1083003 (09.12.2026), bestätigt in 1087320 (18.12.) und 1089130 (25.12.): Kinostart 30.03.2027, deutsche Fassung und Originalton mit
+# Untertiteln. Der Titel stand nur im AniList-Katalog; der Bau holt ihn von dort (`pipeline/bau/zugesagt-aus-katalog.ts`), bis der tägliche Abruf ihn voll liefert.
+- slug: apothekerin-film-schatz-kino
+  anilistId: 200929
+  search: "Kusuriya no Hitorigoto: Bouhi no Hihou"
+  titleDe: "Die Tagebücher der Apothekerin: Der Schatz einer verstorbenen Dame"
+  platform: kino
+  releaseType: movie
+  publisher: "Crunchyroll / Sony Pictures"
+  hinweis: "Läuft mit deutscher Synchronfassung und im Originalton mit deutschen Untertiteln."
+  schedule: { firstEpisodeDate: "2027-03-30" }
+  sources:
+    - https://www.anime2you.de/news/1083003/tagebuecher-der-apothekerin-film-kinostart/
+    - https://www.anime2you.de/news/1087320/apothekerin-staffel-3-teil-2-starttermin/
+    - https://www.anime2you.de/news/1089130/apothekerin-film-titelsong-historischer-rekord/

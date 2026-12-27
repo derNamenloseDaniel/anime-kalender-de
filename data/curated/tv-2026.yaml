@@ -218,3 +218,229 @@
   hinweis: "Jeden Freitag drei Folgen am Stück, ab etwa 22:15 Uhr."
   sources:
     - https://www.anime2you.de/news/1087061/
+
+# Laufende und startende Serien auf ProSieben MAXX und ProSieben FUN (N155, 27.12.2026). tv.de ist für beide Sender gesperrt, die Übernahme aus Anime2You macht aus
+# Fernsehserien keinen Termin. Alle Artikel am 27.12.2026 gelesen; Folgennummern der Wochen 48 bis 52 aus dem TV-Guide. Doppelfolgen tragen die Zeit des Blockbeginns.
+
+# Black Clover, Folgen 155–170 — Anime2You 1080642 (08.12.2026): „Die vierte Staffel …, die mit Episode 155 beginnt, ist ab dem 28. Dezember 2026 jeweils von Montag bis
+# Freitag um 16:50 Uhr“, „erneut mit deutscher Sprachfassung“, „16-teiligen vierten Staffel“. Pausen: 31.12. laufen um 16:05 und 18:15 Filme (1079536), am 01.01. zeigt der
+# Sender „sowohl tagsüber als auch zur Primetime“ einen Kochshow-Marathon (1087072).
+- slug: black-clover-s4-prosieben-maxx
+  anilistId: 97940
+  search: "Black Clover"
+  platform: tv
+  sender: ProSieben MAXX
+  releaseType: weekly
+  schedule:
+    firstEpisodeDate: "2026-12-28"
+    firstEpisodeNumber: 155
+    time: "16:50"
+    episodeCount: 16
+    wochentage: [1, 2, 3, 4, 5]
+    skipDates: ["2026-12-31", "2027-01-01"]
+  hinweis: "Wiederholung der vierten Staffel (Folgen 155 bis 170)."
+  sources:
+    - https://www.anime2you.de/news/1080642/
+    - https://www.anime2you.de/news/1079536/
+    - https://www.anime2you.de/news/1087072/
+
+# Higurashi GOU — Anime2You 1082964 (10.12.2026): „startet demzufolge am 28. Dezember 2026 und läuft fortan jeden Montag ab 21:45 Uhr in Doppelfolgen auf ProSieben FUN“,
+# „erneut mit deutscher Vertonung“, „Alle 24 Episoden“.
+- slug: higurashi-gou-prosieben-fun
+  anilistId: 114446
+  search: "Higurashi: When They Cry - GOU"
+  platform: tv
+  sender: ProSieben FUN
+  releaseType: weekly
+  schedule:
+    firstEpisodeDate: "2026-12-28"
+    time: "21:45"
+    episodeCount: 24
+    wochentage: [1]
+    observed:
+      1: "2026-12-28"
+      2: "2026-12-28"
+      3: "2027-01-04"
+      4: "2027-01-04"
+      5: "2027-01-11"
+      6: "2027-01-11"
+      7: "2027-01-18"
+      8: "2027-01-18"
+      9: "2027-01-25"
+      10: "2027-01-25"
+      11: "2027-02-01"
+      12: "2027-02-01"
+      13: "2027-02-08"
+      14: "2027-02-08"
+      15: "2027-02-15"
+      16: "2027-02-15"
+      17: "2027-02-22"
+      18: "2027-02-22"
+      19: "2027-03-01"
+      20: "2027-03-01"
+      21: "2027-03-08"
+      22: "2027-03-08"
+      23: "2027-03-15"
+      24: "2027-03-15"
+  hinweis: "Wiederholung, jeden Montag zwei Folgen am Stück ab 21:45 Uhr."
+  sources:
+    - https://www.anime2you.de/news/1082964/
+
+# The Promised Neverland, Staffel 1 — Anime2You 1080666 (07.12.2026): „ab dem 21. Dezember 2026 jeden Montag ab 22:35 Uhr in Doppelfolgen auf ProSieben FUN“, „erneut mit
+# deutscher Vertonung“, erste Staffel „mit zwölf Episoden“; TV-Guide KW 52 (1088255): Folge 1–2 am Montag ab 22:35 Uhr.
+- slug: the-promised-neverland-prosieben-fun
+  anilistId: 101759
+  search: "The Promised Neverland"
+  platform: tv
+  sender: ProSieben FUN
+  releaseType: weekly
+  schedule:
+    firstEpisodeDate: "2026-12-21"
+    time: "22:35"
+    episodeCount: 12
+    wochentage: [1]
+    observed:
+      1: "2026-12-21"
+      2: "2026-12-21"
+      3: "2026-12-28"
+      4: "2026-12-28"
+      5: "2027-01-04"
+      6: "2027-01-04"
+      7: "2027-01-11"
+      8: "2027-01-11"
+      9: "2027-01-18"
+      10: "2027-01-18"
+      11: "2027-01-25"
+      12: "2027-01-25"
+  hinweis: "Wiederholung, jeden Montag zwei Folgen am Stück ab 22:35 Uhr."
+  sources:
+    - https://www.anime2you.de/news/1080666/
+    - https://www.anime2you.de/news/1088255/
+
+# Akame ga Kill! — Anime2You 1063292 (23.10.2026): „startet am 16. November 2026 um 20:55 Uhr auf ProSieben FUN. Zum Auftakt wird zunächst nur eine Episode ausgestrahlt,
+# bevor die Serie ab dem 23. November 2026 jeden Montagabend um 20:55 Uhr in Doppelfolgen läuft“, „mit deutscher Sprachfassung“, „insgesamt 24 Episoden“.
+# TV-Guides KW 48 bis 52 (1075001, 1078367, 1081768, 1084925, 1088255): Folgen 2–3, 4–5, 6–7, 8–9, 10–11.
+- slug: akame-ga-kill-prosieben-fun
+  anilistId: 20613
+  search: "Akame ga Kill!"
+  platform: tv
+  sender: ProSieben FUN
+  releaseType: weekly
+  schedule:
+    firstEpisodeDate: "2026-11-16"
+    time: "20:55"
+    episodeCount: 24
+    wochentage: [1]
+    observed:
+      1: "2026-11-16"
+      2: "2026-11-23"
+      3: "2026-11-23"
+      4: "2026-11-30"
+      5: "2026-11-30"
+      6: "2026-12-07"
+      7: "2026-12-07"
+      8: "2026-12-14"
+      9: "2026-12-14"
+      10: "2026-12-21"
+      11: "2026-12-21"
+      12: "2026-12-28"
+      13: "2026-12-28"
+      14: "2027-01-04"
+      15: "2027-01-04"
+      16: "2027-01-11"
+      17: "2027-01-11"
+      18: "2027-01-18"
+      19: "2027-01-18"
+      20: "2027-01-25"
+      21: "2027-01-25"
+      22: "2027-02-01"
+      23: "2027-02-01"
+      24: "2027-02-08"
+  hinweis: "Pay-TV-Premiere, jeden Montag zwei Folgen am Stück ab 20:55 Uhr."
+  sources:
+    - https://www.anime2you.de/news/1063292/
+    - https://www.anime2you.de/news/1088255/
+
+# Elainas Reise — TV-Premiere freitags in der „Anime Night“, je drei Folgen: 04.12. ab 22:25 (Anime2You 1080480), 11.12. ab 22:10 (TV-Guide 1081768, Folge 4–6), 18.12. ab 22:20
+# (1084925, Folge 7–9), nach der Pause am 01.01. „ab 22:05 Uhr die letzten drei Episoden“ am 08.01.2027 (1087072). Deutsch: 1080994.
+- slug: elainas-reise-prosieben-maxx
+  anilistId: 112609
+  search: "Wandering Witch: The Journey of Elaina"
+  platform: tv
+  sender: ProSieben MAXX
+  releaseType: weekly
+  schedule:
+    firstEpisodeDate: "2026-12-04"
+    time: "22:05"
+    zeiten: { 1: "22:25", 2: "22:25", 3: "22:25", 4: "22:10", 5: "22:10", 6: "22:10", 7: "22:20", 8: "22:20", 9: "22:20" }
+    episodeCount: 12
+    wochentage: [5]
+    skipDates: ["2026-12-25", "2027-01-01"]
+    observed:
+      1: "2026-12-04"
+      2: "2026-12-04"
+      3: "2026-12-04"
+      4: "2026-12-11"
+      5: "2026-12-11"
+      6: "2026-12-11"
+      7: "2026-12-18"
+      8: "2026-12-18"
+      9: "2026-12-18"
+      10: "2027-01-08"
+      11: "2027-01-08"
+      12: "2027-01-08"
+  hinweis: "TV-Premiere, freitags drei Folgen am Stück; die letzten drei am 8. Januar ab 22:05 Uhr."
+  sources:
+    - https://www.anime2you.de/news/1080480/
+    - https://www.anime2you.de/news/1080994/
+    - https://www.anime2you.de/news/1081768/
+    - https://www.anime2you.de/news/1084925/
+    - https://www.anime2you.de/news/1087072/
+
+# Chainsaw Man — Anime2You 1074300 (21.11.2026): „Die zwölfteilige Anime-Serie … ab dem 18. Dezember 2026 jeden Freitag um 23:50 Uhr erneut mit deutscher Vertonung“.
+# TV-Guides: Folge 1 am 18.12. (1084925), Folge 2 am 25.12. (1088255); 01.01. Pause, am 08.01. geht es weiter (1087072). Danach rechnet der Wochentakt.
+- slug: chainsaw-man-prosieben-maxx
+  anilistId: 127230
+  search: "Chainsaw Man"
+  platform: tv
+  sender: ProSieben MAXX
+  releaseType: weekly
+  schedule:
+    firstEpisodeDate: "2026-12-18"
+    time: "23:50"
+    episodeCount: 12
+    wochentage: [5]
+    skipDates: ["2027-01-01"]
+    observed:
+      1: "2026-12-18"
+      2: "2026-12-25"
+      3: "2027-01-08"
+  hinweis: "Wiederholung, freitags in der Anime Night."
+  sources:
+    - https://www.anime2you.de/news/1074300/
+    - https://www.anime2you.de/news/1084925/
+    - https://www.anime2you.de/news/1088255/
+    - https://www.anime2you.de/news/1087072/
+
+# Oshi no Ko, Staffel 1 — Anime2You 1078101 (29.11.2026): erste Episode „in der Nacht vom 25. auf den 26. Dezember 2026 um 00:45 Uhr“, „erneut mit deutscher Sprachausgabe“,
+# „Weitere Episoden werden wöchentlich am Freitagabend im Rahmen der »Anime Night« gezeigt“; Pause am 01.01., am 08.01. nach »Chainsaw Man« (1087072, dort 23:50 Uhr: also
+# nach Mitternacht). Die Uhrzeit ist nur für Folge 1 belegt.
+- slug: oshi-no-ko-s1-prosieben-maxx
+  anilistId: 150672
+  search: "Oshi no Ko"
+  platform: tv
+  sender: ProSieben MAXX
+  releaseType: weekly
+  schedule:
+    firstEpisodeDate: "2026-12-26"
+    zeiten: { 1: "00:45" }
+    episodeCount: 11
+    wochentage: [6]
+    skipDates: ["2027-01-02"]
+    observed:
+      1: "2026-12-26"
+  hinweis: "Wiederholung, kurz nach Mitternacht im Anschluss an »Chainsaw Man«."
+  sources:
+    - https://www.anime2you.de/news/1078101/
+    - https://www.anime2you.de/news/1088255/
+    - https://www.anime2you.de/news/1087072/

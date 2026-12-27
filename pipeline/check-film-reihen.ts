@@ -153,6 +153,8 @@ function pruefeBuendel(): void {
   const kino = (t: Title): Release => ({ slug: `kino-${t.id}`, titleId: t.id, name: t.titleDe!, platform: 'kino', releaseType: 'movie', schedule: { firstEpisodeDate: '2027-02-04' }, sources: ['https://www.themoviedb.org/movie/1'], sprache: 'offen' }) as unknown as Release
   const news = baueNews(filme, filme.map(kino), [], [], { zuerst: {} }, [], [], new Set(), [], [])
   pruefe('News: drei Filme einer Reihe am selben Tag bleiben drei Einträge', news.map((n) => n.titelId).sort(), ids(filme).sort())
+  const nurZweite = baueNews(serie.map((t) => ({ ...t, streams: [] })), [kino(serie[1]!)], [], [], { zuerst: {} }, [], [], new Set(), [], [])
+  pruefe('News: der zweite Teil einer Serie steht weiter unter ihrem Kopf', nurZweite.map((n) => [n.titelId, n.titel, n.meldungen[0]?.teilId]), [[900301, 'Serie', 900302]])
 }
 
 function pruefeKennung(): void {

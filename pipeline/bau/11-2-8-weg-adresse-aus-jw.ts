@@ -7,7 +7,7 @@ import { adressePasst } from '../../shared/adresse-passt.ts'
 import { adressGleich } from '../../shared/adresse-kern.ts'
 import { moeglicheStaffeln } from '../lib/jw-staffel-des-titels.ts'
 import { staffelDesTitels } from './widerlegung-staffel.ts'
-import { amazonKanal } from './11-2-3-abo-wege.ts'
+import { istAmazonKanal } from '../lib/amazon-kanal-name.ts'
 import { type JwAngebot, type JwEintrag } from './11-2-2-wege-ohne-weg.ts'
 
 export type AdresseBilanz = {
@@ -66,13 +66,12 @@ function laufendeStaffel(e: JwEintrag, episodes: number | null | undefined, numm
 export function passendeAngebote(s: StreamLink, pool: JwAngebot[]): JwAngebot[] {
   return pool.filter((a) => {
     if (!a.url || (a.art && !ABO.has(a.art))) return false
-    const kanal = amazonKanal(a.anbieter)
     /* Alle Aniverse-Wege im Bestand führen zu Amazon (164 von 164, N-384): dort gilt der Aniverse-Kanal, nicht der Host. */
-    if (s.platform === 'aniverse') return kanal?.toLowerCase() === 'aniverse'
+    if (s.platform === 'aniverse') return istAmazonKanal(a.anbieter, 'aniverse')
     /* Sonst trägt der Host den Anbieter des Wegs: ein Amazon-Kanal-Angebot gibt dem Weg „crunchyroll“ keine Adresse. */
     if (!adressePasst(stripAffiliate(a.url), s.platform)) return false
     if (s.platform === 'primevideo') {
-      if (s.kanal) return kanal?.toLowerCase() === s.kanal.toLowerCase()
+      if (s.kanal) return istAmazonKanal(a.anbieter, s.kanal)
       return s.zugang !== 'kauf' && /^Amazon Prime Video/i.test(a.anbieter)
     }
     return true

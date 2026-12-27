@@ -3,6 +3,7 @@
  * Er speist den Bau über `anime2you-uebernahme.ts` (belastbare Vorschläge, seit 05.12.2026); alles andere wird erst durch einen Handeintrag zum Termin.
  */
 import { addDays } from '../../shared/time.ts'
+import { bleibtBisZumTermin } from './aufbewahrung.ts'
 import type { GepruefterVorschlag } from './anime2you-vorschlag.ts'
 
 export interface GelesenerArtikel {
@@ -38,19 +39,19 @@ export interface Bestand {
   vorschlaege: GespeicherterVorschlag[]
 }
 
-/** So lange bleibt ein gelesener Artikel im Bestand – länger reicht kein Feed zurück. */
+/** So lange bleibt ein gelesener Artikel im Bestand – länger reicht kein Feed zurück. Eine Lesung, deren Tag noch kommt, bleibt länger (`bleibtBisZumTermin`). */
 export const AUFBEWAHREN_TAGE = 90
 
 const schluessel = (v: GespeicherterVorschlag): string => [v.artikelId, v.titel, v.art, v.datum ?? '', v.plattform ?? v.anbieter ?? ''].join('|')
 export { mitWiderspruechen } from './anime2you-widerspruch.ts'
 
-/** Neue Vorschläge an den Bestand hängen (gleicher Artikel, Titel, Art, Tag und Weg nur einmal) und Altes nach `AUFBEWAHREN_TAGE` entfernen. */
+/** Neue Vorschläge an den Bestand hängen (gleicher Artikel, Titel, Art, Tag und Weg nur einmal) und Altes nach `AUFBEWAHREN_TAGE` entfernen, außer sein Tag kommt noch. */
 export function ergaenzeBestand(alt: Bestand, neu: GespeicherterVorschlag[], gelesen: Record<string, GelesenerArtikel>, heute: string): Bestand {
   const grenze = addDays(heute, -AUFBEWAHREN_TAGE)
   const vorhanden = new Set(alt.vorschlaege.map(schluessel))
   const dazu = neu.filter((v) => !vorhanden.has(schluessel(v)))
   return {
     gelesen: Object.fromEntries(Object.entries({ ...alt.gelesen, ...gelesen }).filter(([, g]) => g.am >= grenze)),
-    vorschlaege: [...alt.vorschlaege, ...dazu].filter((v) => v.gelesenAm >= grenze),
+    vorschlaege: [...alt.vorschlaege, ...dazu].filter((v) => v.gelesenAm >= grenze || bleibtBisZumTermin(v.gelesenAm, v.datum, heute)),
   }
 }

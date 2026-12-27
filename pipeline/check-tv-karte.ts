@@ -7,7 +7,6 @@
 import { createElement, Fragment, type ReactElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import type { Release, Title } from '../shared/types.ts'
-import { todayIso } from '../shared/time.ts'
 import { festeUhr } from '../tools/feste-uhr.ts'
 import { KastenPillen } from '../web/src/components/detail/antwort-kasten-teile.tsx'
 import { tvVorbeiPillen } from '../web/src/components/detail/tv-vorbei.tsx'
@@ -46,7 +45,7 @@ const html = (els: ReactElement[]): string => renderToStaticMarkup(createElement
 function karten(rs: Release[], berlin: string): string {
   const zurueck = festeUhr(`${berlin}:00+01:00`)
   try {
-    return html(terminPillen(rs, TITEL, rs, todayIso(), (() => '') as never))
+    return html(terminPillen(rs, TITEL, rs, berlin.slice(0, 10), (() => '') as never))
   } finally {
     zurueck()
   }

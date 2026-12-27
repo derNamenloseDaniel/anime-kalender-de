@@ -53,7 +53,7 @@ const titelGruppen = () => {
 /* Jeden Tag, vor der Scheibe: Titel mit TV-Termin nach heute, der nächste zuerst, je Titel einmal. */
 const tvTitel = () => {
   const e = (titleId, date, platform = 'tv') => ({ titleId, date, platform })
-  const termine = [e(5, '2027-01-15'), e(7, '2027-01-08'), e(5, '2027-01-03'), e(8, '2026-12-27'), e(9, '2027-01-02', 'netflix')]
+  const termine = [e(7, '2027-01-08'), e(5, '2027-01-15'), e(5, '2027-01-03'), e(8, '2026-12-27'), e(9, '2027-01-02', 'netflix')]
   assert.deepEqual(mitTvTermin(termine, '2026-12-27'), [{ id: 5, gruppe: 'tv' }, { id: 7, gruppe: 'tv' }])
   assert.deepEqual(mitTvTermin(termine, '2026-12-27', 1).map((t) => t.id), [5])
   const liste = tvAuftraege({}, sammler(), [{ id: 5, gruppe: 'tv' }, { id: 7, gruppe: 'tv' }], '')

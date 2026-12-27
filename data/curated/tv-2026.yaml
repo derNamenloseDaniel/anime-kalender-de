@@ -162,6 +162,30 @@
     - https://www.anime2you.de/news/1079536/
     - https://www.anime2you.de/news/1079563/
 
+# Pokémon Horizonte nach der Pause — Anime2You 1088255 (20.12.2026): „Am 2. Januar 2027 geht es mit den Folgen 4 und 5 weiter.“ Folge 4 der 4. Staffel
+# (140) lief schon am 19.12., neu ist Folge 5 (141). Sender wie an den Samstagen davor (RTL+-Programm, `data/tv-programm.json`). Keine Uhrzeit: der
+# Artikel nennt keine. Eine einzelne Folge: Die späteren Sichtungen beider Sender laufen weiter (`tv-termine.ts`, `nurEinTag`).
+- slug: pokemon-horizonte-super-rtl-2027-01-02
+  anilistId: 158871
+  search: "Pokémon Horizonte"
+  platform: tv
+  sender: Super RTL
+  releaseType: weekly
+  schedule: { firstEpisodeDate: "2027-01-02", firstEpisodeNumber: 141, episodeCount: 1, episodeCountNurGesichtet: true }
+  hinweis: "Nach der Pause: Folge 5 der 4. Staffel, davor noch einmal Folge 4."
+  sources:
+    - https://www.anime2you.de/news/1088255/
+- slug: pokemon-horizonte-toggo-plus-2027-01-02
+  anilistId: 158871
+  search: "Pokémon Horizonte"
+  platform: tv
+  sender: TOGGO plus
+  releaseType: weekly
+  schedule: { firstEpisodeDate: "2027-01-02", firstEpisodeNumber: 141, episodeCount: 1, episodeCountNurGesichtet: true }
+  hinweis: "Nach der Pause: Folge 5 der 4. Staffel, davor noch einmal Folge 4."
+  sources:
+    - https://www.anime2you.de/news/1088255/
+
 # Call of the Night, Staffel 2 — Anime2You 1087061 (19.12.2026): „läuft ab dem 15. Januar 2027 jeden Freitag ab circa 22:15 Uhr“, „mit jeweils drei
 # Episoden am Stück auf Deutsch“, „zwölfteilige Fortsetzung“. Vier Freitage zu je drei Folgen; die Folgezeiten nennt der Artikel nicht (Blockbeginn).
 - slug: call-of-the-night-s2-prosieben-maxx

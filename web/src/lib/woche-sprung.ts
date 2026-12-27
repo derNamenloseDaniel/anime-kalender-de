@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo, useRef, type MutableRefObject } from 'react'
+import { useState, useEffect, useLayoutEffect, useMemo, useRef, type MutableRefObject } from 'react'
 import { nowHhMm } from '@shared/time.ts'
 import { type ReleaseEvent } from '@shared/types.ts'
 import { minutenTakt } from './minuten-takt.ts'
@@ -26,6 +26,8 @@ interface SprungEingabe {
   days: SprungTage[]
   today: string
   monday: string
+  /** Über heute stehen erst Plätze (`TagPlatz`): Der erste Sprung geschieht vor dem Zeichnen, statt weich an ihnen vorbeizurollen. */
+  sofort?: boolean
 }
 
 /** Erste Uhrzeit des Hooks; vorher liest `lesestelle.ts` die gemerkte Lesestelle, damit der Sprung unten sie kennt (Zusage: `check-sprung-lesestelle.ts`). */
@@ -34,8 +36,8 @@ function ersteUhrzeit(): string {
   return nowHhMm()
 }
 
-/** Weich scrollen, außer wer Bewegung abgestellt hat. */
-function scrolleZu(ziel: HTMLElement): void {
+/** Weich scrollen, außer `sofort` und wer Bewegung abgestellt hat. */
+function scrolleZu(ziel: HTMLElement, sofort = false): void {
   const offset = klebendeUnterkante() + LEAD_PX
   const top = Math.max(0, ziel.getBoundingClientRect().top + window.scrollY - offset)
   meldeSprung(top)
@@ -43,7 +45,7 @@ function scrolleZu(ziel: HTMLElement): void {
     top,
     // Wer Bewegung abgestellt hat, bekommt keine — und im versteckten Tab
     // liefe eine weiche Bewegung ohnehin nicht.
-    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+    behavior: sofort || window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
   })
 }
 
@@ -105,26 +107,35 @@ function useWochenwechselNachOben({ days, today, monday }: SprungEingabe): void 
 
 /** Sprung zur nächsten Folge von heute, einmal je Ankunft (`jumpedFor` merkt die Woche). */
 function useSprungBeiAnkunft(
-  { days, today, monday }: SprungEingabe,
+  { days, today, monday, sofort }: SprungEingabe,
   landingId: string | undefined,
   landingRef: MutableRefObject<HTMLDivElement | null>,
   jumpedFor: MutableRefObject<string | undefined>,
 ): void {
-  useEffect(() => {
+  /** Das Ziel, wenn der Sprung noch aussteht; danach gilt er als getan. */
+  const nimmZiel = (): HTMLElement | undefined => {
     const showsToday = days.some((d) => d.date === today)
-    if (!showsToday) return
+    if (!showsToday) return undefined
     // Einmal je Ankunft. Wer innerhalb der Woche filtert, blättert oder eine
     // Karte öffnet, soll nicht wieder nach unten gerissen werden.
-    if (jumpedFor.current === monday || lesestelleFuehrt(days, jumpedFor, monday)) return
+    if (jumpedFor.current === monday || lesestelleFuehrt(days, jumpedFor, monday)) return undefined
     /* Rückkehr aus einem anderen Reiter: Die Woche steht schon, wo der Besucher sie verließ. */
     if (wocheStehtSchon()) {
       jumpedFor.current = monday
-      return
+      return undefined
     }
     // Auf jeder Breite: Die Poster-Woche steht überall untereinander. Ohne anstehende Karte zählt der Tageskopf.
     const el = landingRef.current ?? document.querySelector<HTMLElement>('[data-heute="1"]')
+    if (el) jumpedFor.current = monday
+    return el ?? undefined
+  }
+  useLayoutEffect(() => {
+    const el = sofort ? nimmZiel() : undefined
+    if (el) scrolleZu(sprungZiel(el), true)
+  })
+  useEffect(() => {
+    const el = nimmZiel()
     if (!el) return
-    jumpedFor.current = monday
 
     // Das Ziel kann bis zum Frame ersetzt worden sein (volle Daten setzen die Liste neu): dann das aktuelle nehmen.
     const jump = () => {
@@ -177,7 +188,7 @@ function useSprungAufZuruf(landingRef: MutableRefObject<HTMLDivElement | null>):
  * Die Wochenansicht springt zum nächsten Termin von heute — einmal je Ankunft und auf Zuruf
  * („heute" in der Kopfleiste). Liefert die Uhrzeit, das Sprungziel und seinen Anker.
  */
-export function useSprungZuHeute({ days, today, monday }: SprungEingabe) {
+export function useSprungZuHeute({ days, today, monday, sofort }: SprungEingabe) {
   const now = useJetzt()
   const landingId = useLandingId(days, today, now)
 
@@ -186,7 +197,7 @@ export function useSprungZuHeute({ days, today, monday }: SprungEingabe) {
   const jumpedFor = useRef<string | undefined>(undefined)
 
   useWochenwechselNachOben({ days, today, monday })
-  useSprungBeiAnkunft({ days, today, monday }, landingId, landingRef, jumpedFor)
+  useSprungBeiAnkunft({ days, today, monday, sofort }, landingId, landingRef, jumpedFor)
   useSprungAufZuruf(landingRef)
 
   // Verlässt man die Woche mit heute, darf beim nächsten Besuch wieder

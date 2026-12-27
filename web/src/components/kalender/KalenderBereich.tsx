@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
 import type { ReleaseEvent } from '@shared/types.ts'
+import type { WochenErst } from '@shared/wochen-teil.ts'
 import type { Dataset } from '../../lib/data.ts'
 import type { AppRoute } from '../../lib/router.ts'
 import { activeFilterCount, EMPTY_FILTERS, type FilterState } from '../../lib/filters.ts'
@@ -27,7 +28,7 @@ export interface KalenderBereichProps {
   onToggleHidden: (id: number) => void
   tvAn: boolean
   setTvAn: (an: boolean) => void
-  termine: { alle: string[]; sichtbar: string[] }
+  termine: { alle: string[]; sichtbar: string[]; erst?: WochenErst }
 }
 
 /** Von–bis des gezeigten Zeitraums: die Woche des Ankers oder sein Monat. */
@@ -104,6 +105,7 @@ export function KalenderBereich(p: KalenderBereichProps) {
         <WeekView
           data={p.data}
           events={p.events}
+          erst={p.termine.erst}
           anchorDate={route.date}
           favorites={p.favorites}
           hidden={p.hidden}

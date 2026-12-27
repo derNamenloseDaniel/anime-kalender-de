@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { ReleaseEvent } from '@shared/types.ts'
+import type { WochenErst } from '@shared/wochen-teil.ts'
 import type { Dataset } from '../../lib/data.ts'
 import type { ViewId } from '../../lib/router.ts'
 import { useEscape } from '../../lib/escape.ts'
@@ -18,7 +19,8 @@ export interface KalenderFilterProps {
   tvAn: boolean
   setTvAn: (an: boolean) => void
   favoriteCount: number
-  termine: { alle: string[]; sichtbar: string[] }
+  /** `erst`: Ein Teil der Woche ist noch unterwegs; bis er da ist, wartet das Filterfeld mit seinen Zahlen. */
+  termine: { alle: string[]; sichtbar: string[]; erst?: WochenErst }
   /** Alle Termine des gezeigten Zeitraums, ungefiltert. */
   zeitraum: ReleaseEvent[]
   /** Treffer im Zeitraum nach den Filtern. */
@@ -56,6 +58,7 @@ export function KalenderFilter(p: KalenderFilterProps) {
            Filter stehen **im** Feld (`FilterFeld`), nicht mehr als eigene Zeile darüber. */
         <div className="fixed inset-x-2 bottom-[4.5rem] z-30 mx-auto flex max-h-[calc(100dvh-10rem)] max-w-[1180px] flex-col rounded-3xl shadow-[0_24px_60px_rgba(0,0,0,.45)]">
           <FilterFeldLazy
+            wartet={!!p.termine.erst}
             data={p.data}
             filters={p.filters}
             onChange={p.setFilters}

@@ -56,8 +56,8 @@ export function discZeile(v: { titel: string; zitat: string; plattform: string |
 
 const SERIE = new Set(['TV', 'TV_SHORT', 'ONA'])
 const ROEMISCH = ['ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix']
-/** Eine Marke am Ende eines Namens: „: Staffel 2“, „2nd Season“, „(Cour 2)“, „Part 2“, bloße „2“ oder „II“. */
-const MARKE = /[\s:.–-]+\(?(?:(staffel|season|part|cour|teil)\s0?(\d{1,2})|(\d{1,2})(?:st|nd|rd|th)\sseason|([2-9])|(ii|iii|iv|v|vi|vii|viii|ix))\)?$/i
+/** Eine Marke am Ende eines Namens: „: Staffel 2“, „2nd Season“, „(Cour 2)“, „Part 2“, bloße „2“ oder „II“. „Seasons 1 & 2“ ist ein Bereich, keine Staffel 2. */
+const MARKE = /(?<!&)[\s:.–-]+\(?(?:(staffel|season|part|cour|teil)\s0?(\d{1,2})|(\d{1,2})(?:st|nd|rd|th)\sseason|([2-9])|(ii|iii|iv|v|vi|vii|viii|ix))\)?$/i
 
 interface Kettenglied {
   /** Der Name ohne alle Marken am Ende, als Wortfolge. */

@@ -26,7 +26,7 @@ import { mitFolgenbereich } from './folgenbereich-meldung.ts'
 
 /**
  * Höchstens so viele Termine aus dieser Quelle. Gezählt wird bei jedem Bau der ganze Bestand der letzten 90 Tage, nicht nur der Zufluss: am 27.12.2026 waren es
- * 58, mit den Disc-Zeilen aus N147 64, und die alte Grenze 60 hätte drei bestehende Termine der ältesten Artikel gestrichen. 120 ist das Doppelte des Bestands und
+ * 58, mit den Disc-Zeilen aus N147 65, und die alte Grenze 60 hätte drei sichtbare Termine der ältesten Artikel gestrichen. 120 ist das Doppelte des Bestands und
  * hält weiter auf, dass eine kaputte Extraktion den Kalender flutet. Was darüber liegt, steht mit Grund `riegel` in der Verlustliste und als Warnung im Lauf.
  */
 export const HOECHSTENS_JE_LAUF = 120

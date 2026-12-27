@@ -73,6 +73,8 @@ const bestand: Title[] = [
   titel(16498, 2013, 'Attack on Titan'),
   titel(20958, 2017, 'Attack on Titan: Staffel 2', undefined, { franchiseId: 16498 }),
   titel(110277, 2021, 'Attack on Titan: Final Season', undefined, { franchiseId: 16498 }),
+  titel(143277, 2022, 'Urusei Yatsura', 'Urusei Yatsura (2022) Seasons 1 & 2'),
+  titel(155645, 2024, 'Urusei Yatsura: Staffel 2', 'Urusei Yatsura (2022) Seasons 3 & 4', { franchiseId: 143277 }),
   /* Neuauflage: zwei Reihen beginnen mit demselben Namen. */
   titel(2966, 2008, 'Spice and Wolf'),
   titel(5341, 2009, 'Spice and Wolf II', undefined, { franchiseId: 2966 }),
@@ -176,6 +178,7 @@ const direkt = (kopf: string, staffel: number | undefined, tag: string): number 
 gleich('im Startjahr der Staffel gilt sie, im Jahr davor nicht', [direkt('BOFURI', 2, '2023-01-05'), direkt('BOFURI', 2, '2022-12-31')], [116867, undefined])
 gleich('auch Staffel 1 erst ab ihrem Startjahr', [direkt(BOFURI, 1, '2020-03-01'), direkt(BOFURI, 1, '2019-03-01')], [106479, undefined])
 gleich('Season 2 Part 2 ist nicht Staffel 2', direkt(MUSHOKU, 2, '2027-02-05'), 146065)
+gleich('„Seasons 1 & 2“ im englischen Namen macht keine Staffel 2', direkt('Urusei Yatsura', 2, '2027-02-05'), 155645)
 gleich('Name ohne Treffer', direkt('Gibt es nicht', 2, '2027-02-05'), undefined)
 
 console.log('\nNeuauflage: zwei Reihen beginnen gleich')

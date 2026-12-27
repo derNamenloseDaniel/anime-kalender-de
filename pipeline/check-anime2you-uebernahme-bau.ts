@@ -136,7 +136,7 @@ pruefe('Riegel: es bleiben die Termine der neuesten Artikel, der älteste Artike
 const mehr = uebernahmeAus({ vorschlaege: [...viele, vorschlag('Film D', { veroeffentlicht: '2026-11-30', artikelId: '1009', quelle: 'https://www.anime2you.de/news/1009/x/' })], titel: ['A', 'B', 'C', 'D'].map((t, i) => film(300 + i, `Film ${t}`)), vorhanden: [], heute: '2026-12-05', hoechstens: 2 })
 pruefe('Folgelauf mit neuerem Artikel: ein früher übernommener Termin kann vom Riegel verdrängt werden und steht dann als Verlust (bekanntes Verhalten, im Log sichtbar)', mehr.releases.map((r) => r.name).join() === 'Film D,Film C' && mehr.verluste.some((x) => x.v.titel === 'Film B' && x.grund === 'riegel'), mehr.releases.map((r) => r.name))
 
-console.log('\nRiegel im Bau (N147, 27.12.2026): 64 Lesungen des Bestands sind kein Ausreißer')
+console.log('\nRiegel im Bau (N147, 27.12.2026): 65 Lesungen des Bestands sind kein Ausreißer')
 const riegelBau = (n: number): { termine: number; warnungen: string[] } => {
   const namen = Array.from({ length: n }, (_, i) => `Film Nummer ${i + 1000}`)
   const warnungen: string[] = []
@@ -149,8 +149,8 @@ const riegelBau = (n: number): { termine: number; warnungen: string[] } => {
     console.warn = bisher
   }
 }
-const ueblich = riegelBau(64)
-pruefe('64 Termine kommen alle durch, ohne Warnung (die alte Grenze 60 strich vier)', ueblich.termine === 64 && ueblich.warnungen.length === 0, ueblich)
+const ueblich = riegelBau(65)
+pruefe('65 Termine kommen alle durch, ohne Warnung (die alte Grenze 60 strich fünf)', ueblich.termine === 65 && ueblich.warnungen.length === 0, ueblich)
 const flut = riegelBau(122)
 pruefe('122 Termine: 120 bleiben, die Warnung nennt die zwei gestrichenen', flut.termine === 120 && flut.warnungen.length === 1 && flut.warnungen[0]!.includes('2 Termine') && flut.warnungen[0]!.includes('höchstens 120'), flut)
 

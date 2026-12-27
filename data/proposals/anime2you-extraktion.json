@@ -4587,6 +4587,10 @@
       "am": "2026-12-27",
       "vorschlaege": 2
     },
+    "1089719": {
+      "am": "2026-12-27",
+      "vorschlaege": 1
+    },
     "1089727": {
       "am": "2026-12-27",
       "vorschlaege": 0,
@@ -33537,6 +33541,27 @@
       "artikel": "Zwei Anime-Neuzugänge ab sofort bei Disney+ verfügbar",
       "quelle": "https://www.anime2you.de/news/1089687/disney-plus-twisted-wonderland-staffel-2-und-mehr/",
       "veroeffentlicht": "2026-12-26",
+      "gelesenAm": "2026-12-27"
+    },
+    {
+      "titel": "Cosmic Princess Kaguya!",
+      "zitat": "»Cosmic Princess Kaguya!« entstand in den Studios Colorido und Chromato und steht seit dem 22. Januar 2026 mit deutscher Synchronisation sowie im japanischen Originalton mit Untertiteln bei Netflix zur Verfügung.",
+      "art": "start",
+      "sprache": "deutsch+omu",
+      "plattform": "netflix",
+      "datum": "2026-01-22",
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [],
+      "artikelId": "1089719",
+      "artikel": "Netflix-Film »Cosmic Princess Kaguya!« erhält Spin-off-Anime + Teaser",
+      "quelle": "https://www.anime2you.de/news/1089719/cosmic-princess-kaguya-erhaelt-spin-off-anime/",
+      "veroeffentlicht": "2026-12-27",
       "gelesenAm": "2026-12-27"
     }
   ]

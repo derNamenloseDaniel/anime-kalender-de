@@ -1,0 +1,5 @@
+[
+  {"name":"Kontrolle (unmutiert)","aenderungen":[],"tests":["node extension/test-kontext.test.cjs"]},
+  {"name":"Testgerüst setzt keine Zeitzone","aenderungen":[{"datei":"extension/test-kontext.cjs","suche":"process.env.TZ = 'Europe/Berlin'\n","ersetze":""}],"tests":["node extension/test-kontext.test.cjs"]},
+  {"name":"Testgerüst setzt UTC","aenderungen":[{"datei":"extension/test-kontext.cjs","suche":"'Europe/Berlin'","ersetze":"'UTC'"}],"tests":["node extension/test-kontext.test.cjs"]}
+]

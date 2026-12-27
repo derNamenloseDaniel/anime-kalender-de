@@ -80,8 +80,9 @@
   publisher: "polyband anime"
   edition: "DVD-Box"
   hinweis: "Die Box umfasst die ersten beiden Staffeln."
-  schedule: { firstEpisodeDate: "2026-11-27" }
-  sources: [https://www.anime2you.de/news/1046360/akiba-pass-shop-vier-polyband-neuheiten/]
+  # Erst 27.11. (1046360, 03.09.), neuer 18.12.: 1062901 (21.10., alle acht Generationsboxen) und 1065270 (29.10., „Die Anfänge (Staffel 1 und 2)“).
+  schedule: { firstEpisodeDate: "2026-12-18" }
+  sources: [https://www.anime2you.de/news/1065270/amazon-evangelion-und-mehr-vorbestellbar/]
 
 - slug: pokemon-schwarz-und-weiss-staffel-14-16-dvd
   anilistId: 9107

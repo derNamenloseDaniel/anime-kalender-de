@@ -50,6 +50,8 @@ const TITEL = [
   titel(900241, undefined, 'Fixture Allein', 2011),
   titel(900251, 9305, 'Fixture Eine Staffel', 2011),
   titel(900252, 9305, 'Fixture Eine Staffel Season 2', 2013),
+  titel(900261, 9306, 'Fixture Ohne Disc', 2011),
+  titel(900262, 9306, 'Fixture Ohne Disc Season 2', 2013),
 ]
 /* 900221 hat eine eigene JustWatch-Serie; 900222 und 900223 teilen eine zweite (Dragon Ball Z Kai): Die Disc gehört dort dem ersten der beiden. */
 const JW = {
@@ -69,6 +71,9 @@ const JW = {
   900241: eintrag('ts-a'),
   900251: eintrag('ts-e', [24]),
   900252: eintrag('ts-e', [24]),
+  /* Nur ein digitales Angebot: nichts zu verwerfen, der Titel steht nicht in der Zählung. */
+  900261: { ...eintrag('ts-f'), angebote: [digital] },
+  900262: { ...eintrag('ts-f'), angebote: [digital] },
 }
 const alsMap = (): Map<number, Title> => new Map(structuredClone(TITEL).map((t) => [t.id, t]))
 const ALLES = 'Amazon DVD / Blu-ray,Thalia,Videobuster,Amazon Video'

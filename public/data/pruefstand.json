@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-12-27T06:41:32.284Z",
+ "erzeugtAm": "2026-12-27T10:42:06.410Z",
  "anbieter": [
   {
    "name": "Amazon",
@@ -402,8 +402,8 @@
   {
    "name": "Netflix",
    "plattform": "netflix",
-   "gemeldet": 831,
-   "gesamt": 968,
+   "gemeldet": 832,
+   "gesamt": 969,
    "offen": 137,
    "ohneSeite": 16,
    "ziel": "https://www.netflix.com/title/81608820",
@@ -1036,144 +1036,19 @@
   {
    "name": "Disney+",
    "plattform": "disneyplus",
-   "gemeldet": 245,
+   "gemeldet": 342,
    "gesamt": 343,
-   "offen": 98,
+   "offen": 1,
    "ohneSeite": 15,
-   "ziel": "https://www.disneyplus.com/browse/entity-27cceaed-30a3-4922-8a7e-36393f00658a",
+   "ziel": "https://www.disneyplus.com/browse/entity-b4164759-c6f0-4a75-a66b-ea37ab71ab6a",
    "ziele": [
-    {
-     "url": "https://www.disneyplus.com/browse/entity-27cceaed-30a3-4922-8a7e-36393f00658a",
-     "titel": "Goldie & Bear",
-     "hinweis": "Staffeln unklar: TMDB zählt 49 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-b7115365-988a-4ffc-b4d3-8f4d9f4ea616",
-     "titel": "Randy Cunningham - Der Ninja aus der 9. Klasse",
-     "hinweis": "Staffeln unklar: TMDB zählt 100 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-dc471806-a107-436c-9bec-0e4455c7249c",
-     "titel": "Micky Maus Wunderhaus+",
-     "hinweis": "Staffeln unklar: TMDB zählt 40 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-7edca109-0b98-4722-a997-8c5f7db4c747",
-     "titel": "RoboGobo",
-     "hinweis": "Staffeln unklar: TMDB zählt 100 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-330decec-d3f8-4d4e-8f9d-a406e826478b",
-     "titel": "GhostForce",
-     "hinweis": "Staffeln unklar: TMDB zählt 61 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-daa19b2a-6232-4b2e-a703-784dd0d3e408",
-     "titel": "Ahoy Pirates!",
-     "hinweis": "Staffeln unklar: TMDB zählt 75 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-b34deb87-bc07-4888-8302-21b829dca922",
-     "titel": "Gigantosaurus",
-     "hinweis": "Staffeln unklar: TMDB zählt 156 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
     {
      "url": "https://www.disneyplus.com/browse/entity-b4164759-c6f0-4a75-a66b-ea37ab71ab6a",
      "titel": "Welpen Freunde",
      "hinweis": "Staffeln unklar: TMDB zählt 232 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-76df5563-b3fe-488d-89f9-09808373a01b",
-     "titel": "Fancy Nancy Clancy",
-     "hinweis": "Staffeln unklar: TMDB zählt 123 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-37f02ccf-ad68-4ee1-b5a1-4dc153a39560",
-     "titel": "Muppet Babies",
-     "hinweis": "Staffeln unklar: TMDB zählt 141 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-87e682e6-e581-4971-a19b-a1486a36831f",
-     "titel": "Disney Junior Music Nursery Rhymes",
-     "hinweis": "Staffeln unklar: TMDB zählt 50 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-f8943a45-a9dd-4554-92ba-5c43560ee888",
-     "titel": "Vampirina",
-     "hinweis": "Staffeln unklar: TMDB zählt 147 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-9deca978-0d17-451d-9c8b-673133716a7c",
-     "titel": "PJ Masks: Music Videos",
-     "hinweis": "Staffeln unklar: TMDB zählt 43 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-5a9fbaf9-15a7-4266-94e4-5693883842ab",
-     "titel": "Schlimmer geht’s immer mit Milo Murphy",
-     "hinweis": "Staffeln unklar: TMDB zählt 73 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-8fb5c26f-6d8f-42b3-8967-6eca8b9371d8",
-     "titel": "Robin Hood - Schlitzohr von Sherwood",
-     "hinweis": "Staffeln unklar: TMDB zählt 208 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-d772d3ad-b8d8-4f85-a6a7-ede8452db70b",
-     "titel": "Star gegen die Mächte des Bösen",
-     "hinweis": "Staffeln unklar: TMDB zählt 140 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-29a8b74d-bc37-4a10-842e-420e8eb764ec",
-     "titel": "Sheriff Callie's Wilder Westen",
-     "hinweis": "Staffeln unklar: TMDB zählt 90 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-ed27c1b6-937b-48d8-a086-d7eebf509384",
-     "titel": "Mia and Me - Abenteuer in Centopia",
-     "hinweis": "Staffeln unklar: TMDB zählt 104 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-40e21824-c423-4293-a524-0a1e77ea7a40",
-     "titel": "Jake und die Nimmerland Piraten",
-     "hinweis": "Staffeln unklar: TMDB zählt 214 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-8eb7e28e-c013-4c11-b355-b8b297d78cb4",
-     "titel": "Star Wars - Clone Wars",
-     "hinweis": "Staffeln unklar: TMDB zählt 25 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-d673a574-2b5f-4565-abe5-32829bc7135d",
-     "titel": "Lauras Stern",
-     "hinweis": "Staffeln unklar: TMDB zählt 52 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-91862331-d76b-4255-9765-66b58f732226",
-     "titel": "The Book of Pooh",
-     "hinweis": "Staffeln unklar: TMDB zählt 106 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-3c3c0f8b-7366-4d15-88ab-18050285978e",
-     "titel": "Family Guy",
-     "hinweis": "Staffeln unklar: TMDB zählt 460 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-52b8dd8a-eff2-4ed2-9b8d-7c0039df1c53",
-     "titel": "King of the Hill",
-     "hinweis": "Staffeln unklar: TMDB zählt 275 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-cac75c8f-a9e2-4d95-ac73-1cf1cc7b9568",
-     "titel": "Die Simpsons",
-     "hinweis": "Staffeln unklar: TMDB zählt 816 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-03118541-d264-413f-a5af-1fc0a2b5a2bb",
-     "titel": "Die Ewoks",
-     "hinweis": "Staffeln unklar: TMDB zählt 35 Folgen insgesamt, der Anbieter kann sie anders schneiden"
     }
    ],
-   "naechster": "Goldie & Bear",
+   "naechster": "Welpen Freunde",
    "bekannt": {
     "bc2dae95-23e6-45dc-8177-066425b10fa0": 57,
     "6g48QKlgQdWK": 51,

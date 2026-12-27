@@ -1,5 +1,5 @@
 import { useContext } from 'react'
-import { EMPTY_FILTERS, type FilterState } from '../../lib/filters.ts'
+import { EMPTY_FILTERS, isFilterActive, type FilterState } from '../../lib/filters.ts'
 import { useLang } from '../../lib/i18n.tsx'
 import { SucheLeerenContext } from '../../lib/suche-leeren-kontext.ts'
 import { useEintraege } from '../kalender/AktiveFilter.tsx'
@@ -35,15 +35,18 @@ export function AktiveChips({ filters, onChange }: { filters: FilterState; onCha
           </li>
         )
       })}
-      <li className="shrink-0">
-        <button
-          type="button"
-          onClick={() => onChange({ ...EMPTY_FILTERS })}
-          className="h-11 cursor-pointer text-[13px] font-semibold whitespace-nowrap text-ak-leise underline"
-        >
-          {t('filter.alleZuruecksetzen')}
-        </button>
-      </li>
+      {/* Die Suche bleibt beim Zurücksetzen (Daniel, 29.09.2026); steht nur sie da, hätte der Knopf nichts zu tun. */}
+      {isFilterActive(filters) && (
+        <li className="shrink-0">
+          <button
+            type="button"
+            onClick={() => onChange({ ...EMPTY_FILTERS })}
+            className="h-11 cursor-pointer text-[13px] font-semibold whitespace-nowrap text-ak-leise underline"
+          >
+            {t('filter.alleZuruecksetzen')}
+          </button>
+        </li>
+      )}
     </ul>
   )
 }

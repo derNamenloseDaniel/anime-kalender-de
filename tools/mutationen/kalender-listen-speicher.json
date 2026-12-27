@@ -14,13 +14,13 @@
     ]
   },
   {
-    "name": "kalender-listen-speicher.ts:22 Zahlenliste invertiert",
+    "name": "kalender-listen-speicher.ts:23 Zahlenliste invertiert",
     "aenderungen": [
       {
         "datei": "web/src/lib/kalender-listen-speicher.ts",
-        "suche": "(ZAHLENLISTEN.includes(schluessel)",
-        "ersetze": "(!ZAHLENLISTEN.includes(schluessel)",
-        "zeile": 22
+        "suche": "return ZAHLENLISTEN.includes(schluessel)",
+        "ersetze": "return !ZAHLENLISTEN.includes(schluessel)",
+        "zeile": 23
       }
     ],
     "tests": [
@@ -28,13 +28,13 @@
     ]
   },
   {
-    "name": "kalender-listen-speicher.ts:24 leere Zeichenkette erlaubt",
+    "name": "kalender-listen-speicher.ts:25 leere Zeichenkette erlaubt",
     "aenderungen": [
       {
         "datei": "web/src/lib/kalender-listen-speicher.ts",
         "suche": "typeof x === 'string' && x !== ''",
         "ersetze": "typeof x === 'string'",
-        "zeile": 24
+        "zeile": 25
       }
     ],
     "tests": [
@@ -42,13 +42,13 @@
     ]
   },
   {
-    "name": "kalender-listen-speicher.ts:20 Nicht-Liste durchgelassen",
+    "name": "kalender-listen-speicher.ts:22 Nicht-Liste durchgelassen",
     "aenderungen": [
       {
         "datei": "web/src/lib/kalender-listen-speicher.ts",
         "suche": "if (!Array.isArray(roh)) return []",
         "ersetze": "if (!Array.isArray(roh)) return roh as string[]",
-        "zeile": 20
+        "zeile": 22
       }
     ],
     "tests": [
@@ -192,8 +192,8 @@
     "aenderungen": [
       {
         "datei": "web/src/lib/kalender-listen-speicher.ts",
-        "suche": "LIST_KEYS.map((k) => [k, f[k]])",
-        "ersetze": "LIST_KEYS.map((k) => [k, []])",
+        "suche": "LISTEN.map((k) => [k, f[k]])",
+        "ersetze": "LISTEN.map((k) => [k, []])",
         "zeile": 66
       }
     ],
@@ -216,13 +216,13 @@
     ]
   },
   {
-    "name": "kalender-listen-speicher.ts:14 fsk als Textliste",
+    "name": "kalender-listen-speicher.ts:16 fsk als Textliste",
     "aenderungen": [
       {
         "datei": "web/src/lib/kalender-listen-speicher.ts",
         "suche": "['years', 'fsk']",
         "ersetze": "['years']",
-        "zeile": 14
+        "zeile": 16
       }
     ],
     "tests": [

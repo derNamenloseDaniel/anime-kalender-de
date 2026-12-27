@@ -155,6 +155,7 @@ adn-991 46af0cd42a
 adn-999 1a84201960
 afro-samurai-steelbook 97c1693685
 air-gear-komplett-bundle bdc126c050
+akame-ga-kill-prosieben-fun c22bf8c4ef
 aku-no-hana-die-blumen-des-boesen-crunchyroll-de-2022-08-04 bcd32382dc
 all-you-need-is-kill-disc 10fe55de9f
 all-you-need-is-kill-kino 9cee24fddd
@@ -181,6 +182,7 @@ apothecary-diaries-s1-steelbook 92647fae7b
 apothecary-diaries-s2-vol1 3007af0d1b
 apothecary-diaries-s2-vol2 d0be293bb8
 apothecary-diaries-s3-cour1 fa9d3729fc
+apothekerin-film-schatz-kino d298863ba2
 appraisal-aristocrat-s3-crunchyroll a9aa0b1530
 armed-girl-s-machiavellism-crunchyroll-de-2020-11-24 f42ab78e4f
 armed-girl-s-machiavellism-herzklopfen-betriebsausflug-der-fuenf-schw-2020-11-24 532e2a4921
@@ -255,6 +257,7 @@ auto-169969-netflix 7d7d1657d5
 auto-170577-disc f994a66b7e
 auto-171018-disc a6bd2f65d6
 auto-171019-disc 6de4d2fa1a
+auto-171630-netflix f0b7fed8d6
 auto-173693-disc 4b34a62ac4
 auto-175914-primevideo 1afcc406df
 auto-176276-disc b53cb7fc13
@@ -282,11 +285,9 @@ auto-196144-primevideo cc6ff8b2ee
 auto-198113-disc f1aa0654c0
 auto-202282-disneyplus afa374f876
 auto-20462-primevideo ed6591cb27
-auto-20613-tv-prosieben-fun e260d4247e
 auto-20677-primevideo a22aec56ee
 auto-20806-primevideo f2b6459d58
 auto-20981-primevideo e51b4f4cba
-auto-21-netflix 5d186612f4
 auto-21-tv-prosieben-maxx 6d74d7812e
 auto-21175-tv-prosieben-maxx 9cfc3e0188
 auto-21220-tv-prosieben-maxx cfea242913
@@ -313,7 +314,6 @@ auto-5000003-primevideo 84ee06be96
 auto-5000004-rtlplus 7f049b480b
 auto-5000004-tv-rtlzwei 53a2cc4499
 auto-5027-tv-disney-channel ddb377a21e
-auto-527-disc 7f22a57344
 auto-544-disc 3867784ac6
 auto-5681-primevideo 26f70e84f4
 auto-6547-adn 8f89750e23
@@ -368,6 +368,7 @@ auto-a2y-2571-primevideo 017b7a0ff1
 auto-a2y-2836-primevideo 4a0a19b4c5
 auto-a2y-2890-tv-prosieben-maxx 14f34239d7
 auto-a2y-3231-aniverse 8fc476531a
+auto-a2y-5000004-tv-rtl-zwei a12056da1f
 auto-a2y-60-aniverse 875a1b2096
 auto-a2y-7311-tv-prosieben-maxx fe9bfebbeb
 auto-a2y-759-tv-zdfneo 1d77613a7d
@@ -396,6 +397,7 @@ black-butler-public-school-arc-crunchyroll-de-2024-05-05 4596704e55
 black-clover-s1-disneyplus 3ec6d00ccb
 black-clover-s2-crunchyroll-synchro 51fbd16547
 black-clover-s3-bundle c64ee42bce
+black-clover-s4-prosieben-maxx c216f45453
 black-fox-crunchyroll-de-2021-11-24 5eb2ae5b7c
 black-torch edbc230ec0
 bleach-diamonddust-rebellion-adn ac1b2bd46e
@@ -412,6 +414,7 @@ bocchi-the-rock-vol1 875b167909
 bocchi-the-rock-vol2 4ac221feb8
 bocchi-the-rock-vol3 a87b32837f
 bofuri-i-don-t-want-to-get-hurt-so-i-ll-max-out-my-defense-crunchyrol-2024-01-17 bb9e093dc5
+bofuri-s2-gesamtausgabe 9430b96086
 boruto-naruto-the-movie-2026-11-19 7d1944a16e
 brave-story-ein-abenteuer-jenseits-der-realitaet-crunchyroll-de-2021-11-17 9060a6315c
 bucchigiri-crunchyroll-de-2024-02-04 bbd0d0302a
@@ -432,6 +435,7 @@ cells-at-work-crunchyroll-de-2022-06-01 249ad93634
 cells-at-work-erkaeltung-crunchyroll-de-2022-06-01 e23da9c990
 cells-at-work-staffel-2-crunchyroll-de-2023-04-22 3c5c433da0
 chainsaw-man-crunchyroll-de-2022-11-01 226eae6841
+chainsaw-man-prosieben-maxx cf38ae025a
 chainsaw-man-s1-bundle 90bc499103
 chainsaw-man-the-movie-reze-arc-crunchyroll-de-2026-05-01 68411f0e5b
 chihiro-jubilaeum-kino-2026 21777d1e77
@@ -478,6 +482,7 @@ cr-GW4HM7WK9 3364b6e356
 cr-GY4PD7Z06 56096b90e5
 cr-GYZJ43JMR bc2e069700
 cyberpunk-edgerunners-2-netflix 42a14b8c59
+cyborg-009-call-of-justice-bluray 07ebd7696c
 d-gray-man-komplett-bundle cf9ba4c559
 daimidaler-prince-vs-penguin-empire-crunchyroll-de-2023-11-28 db92d03f6b
 dan-da-dan-crunchyroll-de-2024-10-03 703cc72d06
@@ -551,10 +556,12 @@ dragon-ball-z-filmbox-2-angriff-der-cyborgs bd68e1bdcd
 dragon-ball-z-filmbox-2-coolers-rueckkehr f6e77bb409
 dragon-ball-z-filmbox-2-der-legendaere-super-saiyajin f3d064add7
 dragon-ball-z-filmbox-2-rache-fuer-freezer bc83955ab4
+dragon-ball-z-movies-box-3 ec337113b0
 dragon-maid-lonely-dragon-movie-disc a3bd1d7a40
 dragon-maid-s1-steelbook 9069bf501a
 ein-fremder-am-strand-crunchyroll-de-2022-08-12 44e8f0ee74
 elainas-reise-joyn b51a7a8323
+elainas-reise-prosieben-maxx b279f8b834
 evangelion-1-11-netflix 7c95ccbaa9
 evangelion-2-22-netflix 72fef601ba
 evangelion-3-0-1-01-netflix e9c07a9019
@@ -563,6 +570,7 @@ exception-netflix-2022 163249c717
 failure-frame-box cb0afd9c40
 failure-frame-i-became-the-strongest-and-annihilated-everything-with-2025-02-04 d7c4d42671
 fairy-tail-100-years-quest-crunchyroll-de-2024-08-11 b1860696f1
+farm-related-skills-komplettbox 525eead21e
 fate-stay-night-heavens-feel-1-presage-flower-gesamtausgabe 52a7652026
 fate-stay-night-heavens-feel-2-lost-butterfly-gesamtausgabe 5eb7e2783c
 fate-stay-night-heavens-feel-3-spring-song-gesamtausgabe 7daae317ff
@@ -598,6 +606,7 @@ hells-paradise-s1-joyn 496df1b1fe
 hensuki-are-you-willing-to-fall-in-love-with-a-pervert-as-long-as-she-2021-10-22 17a4fb3f26
 higehiro-after-being-rejected-i-shaved-and-took-in-a-high-school-runa-2023-11-07 a31e9f955c
 high-school-prodigies-have-it-easy-even-in-another-world-crunchyroll-2021-11-18 c00ecdd371
+higurashi-gou-prosieben-fun bbeb878460
 honey-lemon-soda-crunchyroll-de-2025-01-29 d57eb62262
 honey-lemon-soda-disneyplus 5040b6c6dc
 hybrid-heart-magias-academy-ataraxia-crunchyroll-de-2022-12-01 824a4f154d
@@ -616,6 +625,7 @@ in-the-land-of-leadale-crunchyroll-de-2022-02-16 62fc9c4b56
 inazuma-eleven-movie-team-oger a773954dab
 inazuma-eleven-s1-box 8a04fdd8c5
 infinite-dendrogram-vol2 19569c8523
+infinite-stratos-s2-komplettbox 573be27405
 inuyasha-crunchyroll-de-2026-02-26 c048cad074
 inuyasha-der-film-das-traumschloss-im-inneren-der-spiegel-crunchyroll-2026-02-26 72d2f60dee
 inuyasha-der-film-die-insel-hourai-im-flammenmeer-crunchyroll-de-2026-02-26 7ecccc574f
@@ -831,6 +841,7 @@ motn-99423-crunchyroll 12b10017bb
 motn-99699-crunchyroll 3ecc6be813
 motn-99726-crunchyroll a5df905450
 motn-9989-primevideo 32479c20ce
+mushoku-tensei-s1-gesamtausgabe f36468ee4e
 mushoku-tensei-s3 6f6608a558
 my-gift-lvl-9999-unlimited-gacha-backstabbed-in-a-backwater-dungeon-i-m-out-for- 3d9e8d6e91
 my-happy-marriage-special-netflix 08c3c72f32
@@ -882,6 +893,7 @@ one-punch-man-s1-disneyplus f5a50519a8
 one-punch-man-s2-disneyplus f2ea3a8fa4
 orient-cour-2-crunchyroll-de-2022-09-19 aa819bfd4b
 orient-crunchyroll-de-2022-02-23 20a5929a4f
+oshi-no-ko-s1-prosieben-maxx 3e4b2cf1c0
 oshi-no-ko-s3-vol1 d34ec20ab5
 oshi-no-ko-s3-vol2 6e7b8abf65
 ouran-high-school-host-club-komplett-bundle 8b7f4075c7
@@ -902,11 +914,16 @@ platinum-end-crunchyroll-de-2021-11-18 9a0c95a482
 play-it-cool-guys-crunchyroll-de-2022-12-19 18a9fd810d
 please-put-them-on-takamine-vol1 fe1616ed8d
 please-put-them-on-takamine-vol2 dcbde76579
-pokemon-die-anfaenge-staffel-1-2-dvd c567eda67d
+pokemon-diamant-und-perl-staffel-10-13-dvd 0da6602acb
+pokemon-die-anfaenge-staffel-1-2-dvd 9539228e4b
 pokemon-die-macht-in-uns-rtlplus 6c99bb3a44
 pokemon-du-bist-dran-rtlplus 054d136793
 pokemon-horizonte-s4-rtlplus 5c53be0b79
-pokemon-schwarz-und-weiss-staffel-14-16-dvd 0dd2019d66
+pokemon-reisen-staffel-23-25-dvd bc530dd479
+pokemon-rubin-und-saphir-staffel-6-9-dvd 6bc28c6dcb
+pokemon-schwarz-und-weiss-staffel-14-16-dvd dc95f5bc02
+pokemon-sonne-mond-staffel-20-22-dvd a744bba248
+pokemon-xy-staffel-17-19-dvd 133a32039e
 pom-poko-prosieben-fun-2026-12 45c3255c20
 possibly-the-greatest-alchemist-of-all-time-crunchyroll-de-2025-01-22 9ffc6bbc83
 princess-principal-2026-09-04 d61ba0bd36
@@ -996,6 +1013,7 @@ spice-and-wolf-merchant-meets-the-wise-wolf-crunchyroll-de-2024-04-22 9a240d73d8
 spy-family-code-white-crunchyroll-de-2024-09-05 82a9281cef
 spy-family-cour-2-crunchyroll-de-2022-10-22 83fbb9f826
 spy-family-crunchyroll-de-2022-04-16 2a3633ba54
+spy-family-s1-steelbook 7525e3223a
 spy-family-staffel-2-crunchyroll-de-2023-11-04 cbfbd859d3
 spy-family-staffel-3-crunchyroll-de-2025-10-25 9da71b4f15
 spy-x-family-s1-teil1-disneyplus f9cb62cc27
@@ -1024,6 +1042,7 @@ tales-of-wedding-rings-staffel-2-crunchyroll-de-2025-10-25 61145dc3d4
 tank-chair-primevideo 9ba34f6731
 techno-police-das-gesetz-der-zukunft-dvd-2017-08-31 ad98587e7e
 the-100-girlfriends-s2-vol1 63bf628a3a
+the-100-girlfriends-s2-vol2 2a75db2063
 the-100-girlfriends-who-really-really-really-really-really-love-you-c-2023-10-29 8364cddd7f
 the-100-girlfriends-who-really-really-really-really-really-love-you-c-2025-02-02 73276010e2
 the-ancient-magus-bride-staffel-2-2026-09-18 524a7f3ab1
@@ -1059,6 +1078,7 @@ the-legendary-hero-is-dead-crunchyroll-de-2023-04-27 0b875c8576
 the-maid-i-hired-recently-is-mysterious-crunchyroll-de-2022-08-14 245457e0d8
 the-mighty-nein-s2-primevideo 144a9ae643
 the-promised-neverland-crunchyroll-de-2022-06-15 7cd13cf3a7
+the-promised-neverland-prosieben-fun 76578e21f9
 the-quintessential-quintuplets-2-2026-09-18 ed13836983
 the-quintessential-quintuplets-2026-09-18 14d5a3434f
 the-ribbon-hero-netflix 9dc6c7419e
@@ -1085,6 +1105,7 @@ trigun-stampede-crunchyroll-de-2023-02-04 0ead64ecb6
 trigun-stargaze-crunchyroll-de-2026-01-31 b3789a3580
 tsubasa-chronicle-2-crunchyroll-de-2020-11-24 3c66f49b37
 tsubasa-chronicle-crunchyroll-de-2020-11-24 178e98d988
+tsukimichi-s1-gesamtausgabe a9c2c7574f
 typhoon-noruda-crunchyroll-de-2022-08-18 9e26274800
 unnamed-memory-crunchyroll-de-2024-04-30 da31c53834
 unnamed-memory-crunchyroll-de-2025-01-28 0e3e31abd7

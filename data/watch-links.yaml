@@ -504,13 +504,3 @@
   sources:
     - https://www.zdf.de/serien/collection-index-page-kika-collection-kika-853dfc2a-aa2c-4510-979f-18800cd7bd54-184
     - https://www.zdf.de/video/serien/collection-index-page-kika-collection-kika-853dfc2a-aa2c-4510-979f-18800cd7bd54-144/page-video-kika-1-weihnachten-im-sommer-100
-
-# YAIBA: Samurai Legend bei Netflix ab 01.01.2027 (Anime2You 1088383, deutsch). Die Titelseite 82030192 trägt den Namen der Serie (24 Folgen, 2025;
-# Websuche 27.12.2026), `data/link-check.json` führt sie mit 200 (09.11.2026).
-- anilistId: 177476
-  title: "YAIBA: Samurai Legend"
-  streams:
-    - platform: netflix
-      url: https://www.netflix.com/title/82030192
-  sources:
-    - https://www.netflix.com/title/82030192

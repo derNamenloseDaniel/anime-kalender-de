@@ -712,3 +712,16 @@
   sources:
     - https://www.anime2you.de/news/1077624/adn-neuzugaenge-im-dezember-2026/
     - https://gw.api.animationdigitalnetwork.com/show/1327
+
+# YAIBA: Samurai Legend bei Netflix (27.12.2026): ersetzt die automatische Übernahme aus Anime2You 1088383, die keine Titelseite nannte („Link folgt“).
+# Adresse: die Titelseite 82030192 trägt den Namen der Serie (24 Folgen, 2025; Websuche 27.12.2026), `data/link-check.json` führt sie mit 200 (09.11.2026).
+- slug: auto-177476-netflix
+  anilistId: 177476
+  platform: netflix
+  platformUrl: https://www.netflix.com/title/82030192
+  releaseType: batch
+  dateMeaning: available-from
+  schedule: { firstEpisodeDate: "2027-01-01", episodeCount: 24 }
+  sources:
+    - https://www.anime2you.de/news/1088383/netflix-anime-neu-im-januar-2027/
+    - https://www.netflix.com/title/82030192

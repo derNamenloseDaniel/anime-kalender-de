@@ -12,7 +12,7 @@ export type BelegSonder = { anilistId?: number; platform?: string; url?: string;
 type Weg = { platform: string; url: string; dubRanges?: { from?: number; to?: number }[] }
 type TitelMitWegen = { id: number; episodes?: number; streams?: Weg[] }
 
-export type BereichUeber = { titleId: number; platform: string; url: string; bis: number; folgen: number }
+export type BereichUeber = { titleId: number; platform: string; url: string; bis: number; folgen: number; weg: Weg }
 
 export type BereichErgebnis = {
   treffer: BereichUeber[]
@@ -31,6 +31,7 @@ export function sonderfolgenDesWegs(belege: readonly BelegSonder[], titleId: num
 
 /** Wege, deren höchste Bereichsfolge (ohne Sonderfolgen) über `episodes` liegt. Bereich genau bis `episodes` und Titel ohne `episodes` melden nichts. */
 export function bereicheUeberFolgenzahl(titel: readonly TitelMitWegen[], belege: readonly BelegSonder[]): BereichErgebnis {
+  const mitSonder = belege.filter((b) => b.sonderfolgen?.length)
   const treffer: BereichUeber[] = []
   let geprueft = 0
   let ohneFolgenzahl = 0
@@ -42,9 +43,9 @@ export function bereicheUeberFolgenzahl(titel: readonly TitelMitWegen[], belege:
         continue
       }
       geprueft++
-      const sonder = sonderfolgenDesWegs(belege, t.id, s)
+      const sonder = sonderfolgenDesWegs(mitSonder, t.id, s)
       const bis = Math.max(0, ...s.dubRanges.map((r) => hoechsteEchteFolge(r, sonder)))
-      if (bis > t.episodes) treffer.push({ titleId: t.id, platform: s.platform, url: s.url, bis, folgen: t.episodes })
+      if (bis > t.episodes) treffer.push({ titleId: t.id, platform: s.platform, url: s.url, bis, folgen: t.episodes, weg: s })
     }
   }
   return { treffer, geprueft, ohneFolgenzahl }

@@ -13,6 +13,7 @@ import { todayIso } from '../../shared/time.ts'
 import { ergaenzeWegeAusTerminen, ueberholteNeins } from './11-7-wege-aus-terminen.ts'
 import { ergaenzeWegAdressenAusAudio } from './11-2-8-weg-adresse-aus-jw.ts'
 import { vermerkeGeteilteAdressen } from './geteilte-adressen.ts'
+import { begrenzeBereicheImBau } from './11-10-bereich-begrenzen.ts'
 import { kennzeichneFreenetLautSchwester } from './11-8-schwester-shop.ts'
 import { verwirfKapitelShopWege } from './11-9-kapitel-shop.ts'
 import { uebernehmeFskAusJustwatch } from './11-2-1-fsk-justwatch.ts'
@@ -109,6 +110,7 @@ export function schliesseWegeAb({
   fuehrePrimeSeitenZusammen(titles.values(), releases, readJson<GtiBelegt>('data/amazon-gti-belegt.json', {}))
   baueEanHaendlerWege(titles)
   vermerkeGeteilteAdressen(titles.values())
+  begrenzeBereicheImBau(titles, alleChecks)
   // Das Cover steht nach allen Wege-Änderungen fest und vor `baueMeta`, damit Hauptbestand, Verschobene, Reihen und Meldungen dasselbe Bild sehen.
   setzeCoverNachRegel(titles)
   setzeProduktFelder(titles)

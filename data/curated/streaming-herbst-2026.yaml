@@ -717,6 +717,7 @@
 # Adresse: die Titelseite 82030192 trägt den Namen der Serie (24 Folgen, 2025; Websuche 27.12.2026), `data/link-check.json` führt sie mit 200 (09.11.2026).
 - slug: auto-177476-netflix
   anilistId: 177476
+  titleDe: "Yaiba: Samurai Legend"
   platform: netflix
   platformUrl: https://www.netflix.com/title/82030192
   releaseType: batch

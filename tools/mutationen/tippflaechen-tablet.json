@@ -378,13 +378,13 @@
     ]
   },
   {
-    "name": "web/src/components/MonthView.tsx:131 Tageszahl ohne Klasse",
+    "name": "web/src/components/MonthView.tsx:143 Tageszahl ohne Klasse",
     "aenderungen": [
       {
         "datei": "web/src/components/MonthView.tsx",
         "suche": "\"ak-tz-tag flex",
         "ersetze": "\"flex",
-        "zeile": 131
+        "zeile": 143
       }
     ],
     "tests": [
@@ -392,13 +392,13 @@
     ]
   },
   {
-    "name": "web/src/components/MonthView.tsx:146 TV-Zeile ohne Klasse",
+    "name": "web/src/components/MonthView.tsx:158 TV-Zeile ohne Klasse",
     "aenderungen": [
       {
         "datei": "web/src/components/MonthView.tsx",
         "suche": "`ak-tz-tvzeile flex",
         "ersetze": "`flex",
-        "zeile": 146
+        "zeile": 158
       }
     ],
     "tests": [
@@ -406,13 +406,13 @@
     ]
   },
   {
-    "name": "web/src/components/MonthView.tsx:258 Cover ohne Marke",
+    "name": "web/src/components/MonthView.tsx:270 Cover ohne Marke",
     "aenderungen": [
       {
         "datei": "web/src/components/MonthView.tsx",
         "suche": "        data-monatscover\n        onClick",
         "ersetze": "        onClick",
-        "zeile": 258
+        "zeile": 270
       }
     ],
     "tests": [
@@ -420,13 +420,13 @@
     ]
   },
   {
-    "name": "web/src/components/MonthView.tsx:282 Mehr-Knopf ohne Marke",
+    "name": "web/src/components/MonthView.tsx:294 Mehr-Knopf ohne Marke",
     "aenderungen": [
       {
         "datei": "web/src/components/MonthView.tsx",
         "suche": "        data-monatscover\n        aria-label",
         "ersetze": "        aria-label",
-        "zeile": 282
+        "zeile": 294
       }
     ],
     "tests": [

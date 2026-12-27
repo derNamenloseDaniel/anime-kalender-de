@@ -49,8 +49,8 @@ const { createRoot } = await import('react-dom/client')
 const { FilterFeld } = await import('../web/src/components/kalender/FilterFeld.tsx')
 const { FilterDetailsFeld } = await import('../web/src/components/FilterDetails.tsx')
 const meta = { genres: ['Action'], platforms: ['netflix', 'tv'], keywords: ['Magie'], years: [2024], providers: ['maxdome'] }
-/** Die Schnellfilter des Fensters und ob hinter „mehr Filter" die Gruppe „Belegstärke" steht. */
-async function gezeigt(fenster: ReactElement): Promise<{ schnell: string; beleg: boolean; anbieter: boolean }> {
+/** Die Schnellfilter des Fensters und ob hinter „mehr Filter" „Belegstärke", „Bezugsquelle" und Keywords stehen. */
+async function gezeigt(fenster: ReactElement): Promise<{ schnell: string; beleg: boolean; anbieter: boolean; keyword: boolean }> {
   const behaelter = document.createElement('div') as unknown as MiniKnoten
   const wurzel = createRoot(behaelter as unknown as Element)
   const knoepfe = () => behaelter.finde((k) => k.tagName === 'BUTTON')
@@ -59,14 +59,14 @@ async function gezeigt(fenster: ReactElement): Promise<{ schnell: string; beleg:
   const schnell = knoepfe().flatMap((k) => /^([^:]+): nicht gewählt/.exec(k.getAttribute('aria-label') ?? '')?.[1] ?? []).join()
   const text = behaelter.textContent
   await act(async () => wurzel.unmount())
-  return { schnell, beleg: text.includes('Belegstärke'), anbieter: text.includes('maxdome') }
+  return { schnell, beleg: text.includes('Belegstärke'), anbieter: text.includes('maxdome'), keyword: text.includes('Magie') }
 }
 const nichts = () => undefined
 const kalender = await gezeigt(h(FilterFeld, { data: { meta, titleById: new Map() } as never, filters: EMPTY_FILTERS, onChange: nichts, tvAn: true, setTvAn: nichts, favoriteCount: 0, zeitraum: [], treffer: 0, zeitraumWort: 'in dieser Woche', schliessen: nichts }))
 pruefe('Kalenderfenster: alle Schnellfilter außer „Streambar"', kalender.schnell === 'Favoriten,Cartoon,kostenlos,TV,Disc,bestätigt,Zweitanbieter', kalender)
-pruefe('Kalenderfenster: keine „Belegstärke", die Anbieter daneben bleiben', !kalender.beleg && kalender.anbieter, kalender)
+pruefe('Kalenderfenster: weder „Belegstärke" noch „Bezugsquelle", die Keywords daneben bleiben', !kalender.beleg && !kalender.anbieter && kalender.keyword, kalender)
 const datenbank = await gezeigt(h(FilterDetailsFeld, { meta: meta as never, filters: EMPTY_FILTERS, onChange: nichts, showConfidence: true, favoriteCount: 0 }))
-pruefe('Datenbankfenster: „Streambar" und „Belegstärke" bleiben', datenbank.schnell === 'Favoriten,Cartoon,kostenlos,Disc,Streambar' && datenbank.beleg, datenbank)
+pruefe('Datenbankfenster: „Streambar", „Belegstärke" und „Bezugsquelle" bleiben', datenbank.schnell === 'Favoriten,Cartoon,kostenlos,Disc,Streambar' && datenbank.beleg && datenbank.anbieter, datenbank)
 
 if (verletzt) {
   console.error(`\ncheck-filter-ebenen: ${verletzt} Verletzung(en)`)

@@ -289,7 +289,7 @@ const termin = (observed: Record<number, string>, mehr: Partial<Release['schedul
   ({ slug: 's', titleId: 2, platform: 'tv', sender: 'ProSieben MAXX', folgenBelegt: true, herkunft: 'H.', ...rest, schedule: { firstEpisodeDate: Object.values(observed).sort()[0], episodeCount: 1, episodeCountAssumed: true, observed, ...mehr } }) as unknown as Release
 const [basisTermin, guideTermin] = [
   termin({ 7: '2026-12-02' }, { time: '17:15', firstEpisodeNumber: 7 }, { tvLetzteSichtung: '2026-12-02', sources: ['p'] }),
-  termin({ 5: '2026-12-01', 7: '2026-12-09' }, { time: '17:15', firstEpisodeNumber: 5 }, { tvLetzteSichtung: '2026-12-09', sources: ['p', 'g'] }),
+  termin({ 5: '2026-12-01', 7: '2026-12-09' }, { time: '17:15', firstEpisodeNumber: 5 }, { tvLetzteSichtung: '2026-12-09', herkunft: 'G.', sources: ['p', 'g'] }),
 ]
 assert.deepEqual(mitGuideTerminen([basisTermin], [guideTermin], () => false), [
   { ...basisTermin, tvLetzteSichtung: '2026-12-09', herkunft: 'H. Weitere Sendetage aus dem TV-Guide von Anime2You.', sources: ['p', 'g'], schedule: { firstEpisodeDate: '2026-12-01', time: '17:15', firstEpisodeNumber: 5, episodeCount: 3, episodeCountAssumed: true, observed: { 5: '2026-12-01', 7: '2026-12-02' } } },

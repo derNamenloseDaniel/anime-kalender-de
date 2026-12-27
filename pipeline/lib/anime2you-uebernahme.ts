@@ -18,6 +18,8 @@ import { slugify } from './util.ts'
 import { CLAUDE_SLUG } from './claude-lesung.ts'
 import { bandImSatz, bandZusatz, ohneProduktzusatz, volNummer, type OhneProduktzusatz } from './anime2you-produktzusatz.ts'
 import { titelUndUntertitel, untertitelBelegt, weicheNamen } from './anime2you-weicher-name.ts'
+import { filmKurznamen, filmSchreibweise } from './anime2you-filmname.ts'
+import { folgenGleich, streamStaffel } from './anime2you-stream-staffel.ts'
 import type { GespeicherterVorschlag } from './anime2you-bestand.ts'
 import { discNummerImZitat } from './disc-termin.ts'
 import { discSerien, discTitel, discZeile, staffelZusatz, type DiscZeile, type Serie } from './anime2you-disc-zeile.ts'
@@ -89,7 +91,9 @@ function zuordnen(name: string, tag: string, index: NamenIndex): Title | 'ohneTi
   }
   const tu = titelUndUntertitel(name)
   const kopfTreffer = tu ? zuordnenGenau(tu.kopf, tag, index.genau) : 'ohneTitel'
-  return tu && typeof kopfTreffer !== 'string' && untertitelBelegt(tu.untertitel, kopfTreffer) ? kopfTreffer : 'ohneTitel'
+  if (tu && typeof kopfTreffer !== 'string' && untertitelBelegt(tu.untertitel, kopfTreffer)) return kopfTreffer
+  const schreibweise = filmSchreibweise(name)
+  return schreibweise ? zuordnenGenau(schreibweise, tag, (index.schreibweise ??= schreibweisen(index.titel))) : 'ohneTitel'
 }
 
 /**
@@ -147,11 +151,13 @@ function teilPasst(v: Pick<GespeicherterVorschlag, 'titel' | 'zitat'>, t: Title)
  * Der Titel einer Lesung und ob er die genannte Staffel trägt. Eine Disc-Zeile zählt mit dem Produkt aus dem Zitat (`discZeile`), nicht mit dem ganzen Zitat: in
  * einer Liste gehören die übrigen Staffeln und Filme zu anderen Titeln. Erst wenn das keinen passenden Titel ergibt, sucht `discTitel` in der Reihe.
  */
-function titelUndTeil(v: GespeicherterVorschlag, z: DiscZeile | undefined, tag: string, index: NamenIndex): { t: Title | 'ohneTitel' | 'mehrdeutig'; passt: boolean } {
+function titelUndTeil(v: GespeicherterVorschlag, z: DiscZeile | undefined, tag: string, index: NamenIndex): { t: Title | 'ohneTitel' | 'mehrdeutig'; passt: boolean; zeile?: DiscZeile } {
   const t = zuordnen(z?.name ?? v.titel, tag, index)
   const passt = typeof t !== 'string' && teilPasst(z ? { titel: z.name, zitat: '' } : v, t)
-  const ausReihe = z && !passt ? discTitel(z, tag, (index.serien ??= discSerien(index.titel)), index.genau.get(glatt(z.kopf)) ?? []) : undefined
-  return ausReihe ? { t: ausReihe, passt: true } : { t, passt }
+  const zeile = z ?? (passt ? undefined : streamStaffel(v))
+  const ausReihe = zeile && !passt ? discTitel(zeile, tag, (index.serien ??= discSerien(index.titel)), index.genau.get(glatt(zeile.kopf)) ?? []) : undefined
+  /* Eine Streaming-Staffel braucht zusätzlich dieselbe Folgenzahl: Anbieter zählen Staffeln oft anders (`anime2you-stream-staffel.ts`). */
+  return ausReihe && (z || folgenGleich(v, ausReihe)) ? { t: ausReihe, passt: true, zeile } : { t, passt, zeile: z }
 }
 
 /** Der genaue Namensindex und der schwächere der zweiten Stufe (nur Filme, `weicheNamen`). */
@@ -159,19 +165,30 @@ interface NamenIndex {
   genau: Map<string, Title[]>
   weich: Map<string, Title[]>
   titel: Title[]
+  /** Dritte Stufe, nur Filme, erst beim ersten Bedarf gefüllt (`schreibweisen`). */
+  schreibweise?: Map<string, Title[]>
   /** Erst beim ersten Bedarf gefüllt (`discSerien`). */
   serien?: Serie[]
+}
+
+function trage(index: Map<string, Title[]>, t: Title, namen: string[]): void {
+  for (const n of new Set(namen.map(glatt).filter(Boolean))) index.set(n, [...(index.get(n) ?? []), t])
+}
+
+/** Alle Filme unter ihrem Namen ohne Filmnummer und mit einfachen Mitlauten (`filmSchreibweise`). */
+function schreibweisen(titel: Title[]): Map<string, Title[]> {
+  const index = new Map<string, Title[]>()
+  for (const t of titel) if (t.format === 'MOVIE') trage(index, t, titelNamen(t).flatMap((n) => filmSchreibweise(n) ?? []))
+  return index
 }
 
 function nameIndex(titel: Title[], synonyme: Map<number, string[]>): NamenIndex {
   const genau = new Map<string, Title[]>()
   const weich = new Map<string, Title[]>()
-  const trage = (index: Map<string, Title[]>, t: Title, namen: string[]): void => {
-    for (const n of new Set(namen.map(glatt).filter(Boolean))) index.set(n, [...(index.get(n) ?? []), t])
-  }
+  const kurz = filmKurznamen(titel)
   for (const t of titel) {
     trage(genau, t, [...titelNamen(t), ...(synonyme.get(t.id) ?? [])])
-    trage(weich, t, weicheNamen(t))
+    trage(weich, t, [...weicheNamen(t), ...(kurz.get(t.id) ?? [])])
   }
   return { genau, weich, titel }
 }
@@ -250,8 +267,7 @@ export function uebernahmeAus(e: UebernahmeEingabe): UebernahmeErgebnis {
     }
     const tag = v.datum!
     const verlust = (g: Verlustgrund, text: string): void => void (zaehle(gezaehlt, g), verluste.push({ v, grund: g, text }))
-    const z = vorab ? undefined : discZeile(v)
-    const { t, passt } = vorab ? { t: vorab, passt: teilPasst(v, vorab) } : titelUndTeil(v, z, tag, index)
+    const { t, passt, zeile: z } = vorab ? { t: vorab, passt: teilPasst(v, vorab) } : titelUndTeil(v, discZeile(v), tag, index)
     if (typeof t === 'string') {
       verlust(t, t === 'ohneTitel' ? 'Kein Titel im Bestand mit genau diesem Namen (neuer Titel bekommt keinen Termin)' : 'Der Name passt zu mehreren Titeln: keiner wird geraten')
       continue

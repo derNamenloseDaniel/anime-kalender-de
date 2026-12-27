@@ -426,7 +426,7 @@
     "datei": "shared/anbieter-stand.ts",
     "suche": "!magazin(u)",
     "ersetze": "!MAGAZINE[wirt(u)]",
-    "zeile": 138
+    "zeile": 144
    }
   ],
   "tests": [

@@ -12,6 +12,7 @@
  */
 import { KEIN_STREAMING_FILM } from '../../shared/logic.ts'
 import type { Release } from '../../shared/types.ts'
+import { istAmazonKanal } from './amazon-kanal-name.ts'
 import { adressKern } from './dub-confirmed.ts'
 
 export interface JwAngebotKurz {
@@ -54,7 +55,7 @@ const DIREKT: Record<string, RegExp> = {
 }
 
 function passtAnbieter(r: Release, anbieter: string): boolean {
-  if (r.kanal) return anbieter === `${r.kanal} Amazon Channel`
+  if (r.kanal) return istAmazonKanal(anbieter, r.kanal)
   return DIREKT[r.platform]?.test(anbieter) ?? false
 }
 
@@ -64,7 +65,7 @@ const namenIn = (befunde: Record<string, JwBefundKurz>): Set<string> =>
 
 /**
  * Führt JustWatch den Anbieter dieses Termins überhaupt unter einem Namen, den wir zuordnen können? Sonst sagt sein Fehlen nichts: RTL+, WOW oder ein Kanal
- * mit anderer Schreibweise stünden immer als „nicht dabei“ da, und ein richtiger Termin fiele still weg.
+ * mit anderem Namen (JustWatch: „RTL+ Max“) stünden immer als „nicht dabei“ da, und ein richtiger Termin fiele still weg.
  */
 const anbieterErkennbar = (r: Release, namen: ReadonlySet<string>): boolean => [...namen].some((n) => passtAnbieter(r, n))
 

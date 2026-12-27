@@ -66,6 +66,15 @@ function entferne(pfad) {
   else if (s !== undefined) rmSync(pfad, { recursive: true, force: true })
 }
 
+/** Aufruf von git, nach dem `checkout` die Ordner `ohne` weglässt (Pfade ab der Wurzel). */
+export const ohneOrdner = (ohne) => ['sparse-checkout', 'set', '--no-cone', '/*', ...ohne.map((o) => `!/${o}/`)]
+
+/** `node_modules` in `woher`, wenn die Paketliste dort dieselbe Fassung ist, sonst null. */
+const eigenePakete = (fassung, woher) => {
+  const [liste, ordnerDort] = [join(woher, 'package-lock.json'), join(woher, 'node_modules')]
+  return existsSync(ordnerDort) && existsSync(liste) && readFileSync(liste, 'utf8') === fassung ? ordnerDort : null
+}
+
 const npmCi = (ordner) => spawnSync('npm', ['ci', '--ignore-scripts', '--no-audit', '--no-fund', '--prefer-offline'], { cwd: ordner, encoding: 'utf8', timeout: NPM_FRIST_MS, windowsHide: true, shell: process.platform === 'win32', env: testUmgebung() })
 
 /**
@@ -75,11 +84,6 @@ const npmCi = (ordner) => spawnSync('npm', ['ci', '--ignore-scripts', '--no-audi
 export function neueBuehne({ git, ordner, wurzel, installieren = npmCi }) {
   let pakete = null
   const ausKlon = (name) => resolve(git(['rev-parse', '--git-path', name]).trim())
-  /** `node_modules` in `woher`, wenn die Paketliste dort dieselbe Fassung ist, sonst null. */
-  const eigenePakete = (fassung, woher) => {
-    const [liste, ordnerDort] = [join(woher, 'package-lock.json'), join(woher, 'node_modules')]
-    return existsSync(ordnerDort) && existsSync(liste) && readFileSync(liste, 'utf8') === fassung ? ordnerDort : null
-  }
   const anlegen = () => {
     if (!existsSync(join(ordner, '.git'))) {
       // Ohne Vorlagen: sonst liefen Hooks des Nutzers mit
@@ -91,6 +95,14 @@ export function neueBuehne({ git, ordner, wurzel, installieren = npmCi }) {
     // Der flache Klon bekommt je PR neue Grenzen
     const flach = ausKlon('shallow')
     if (existsSync(flach)) copyFileSync(flach, join(ordner, '.git', 'shallow'))
+  }
+  const checkeAus = (sha, { ohne } = {}) => {
+    anlegen()
+    if (ohne) gitOk(ordner, ohneOrdner(ohne))
+    gitOk(ordner, ['checkout', '-q', '--force', '--detach', sha])
+    gitOk(ordner, ['clean', '-fdq'])
+    // Ein leerer Status belegt den vollständigen Stand, der Exit von `git checkout` allein nicht
+    if (gitOk(ordner, ['status', '--porcelain']).stdout !== '') throw new Error('Stand unvollständig ausgecheckt')
   }
   return {
     ordner,
@@ -122,12 +134,13 @@ export function neueBuehne({ git, ordner, wurzel, installieren = npmCi }) {
       const committer = kopfzeilen.find((z) => z.startsWith('committer ')) ?? ''
       return { eltern: kopfzeilen.filter((z) => z.startsWith('parent ')).map((z) => z.slice(7)), zeitMs: Number(/ (\d+) [+-]\d{4}$/.exec(committer)?.[1]) * 1000 }
     },
+    /** Stellt nur die Dateien von `sha` auf die Platte, ohne Pakete und ohne die Ordner `ohne`; Reste sind danach weg. */
+    checkeAus,
+    /** Trägt `sha` als `origin/<name>` ein: Eine Prüfung, die gegen main vergleicht, sucht es unter diesem Namen. */
+    merkeZweig: (name, sha) => void gitOk(ordner, ['update-ref', `refs/remotes/origin/${name}`, sha]),
     /** Stellt `sha` samt Paketen auf die Platte; Reste der letzten Prüfungen sind danach weg. */
     stelle(sha) {
-      gitOk(ordner, ['checkout', '-q', '--force', '--detach', sha])
-      gitOk(ordner, ['clean', '-fdq'])
-      // Ein leerer Status belegt den vollständigen Stand, der Exit von `git checkout` allein nicht
-      if (gitOk(ordner, ['status', '--porcelain']).stdout !== '') throw new Error('Stand unvollständig ausgecheckt')
+      checkeAus(sha)
       const lock = join(ordner, 'package-lock.json')
       const fassung = existsSync(lock) ? readFileSync(lock, 'utf8') : ''
       if (fassung === pakete || fassung === '') return

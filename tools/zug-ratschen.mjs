@@ -5,7 +5,9 @@
  *   1. der Commit vom Bestandsbau stammt (`formFehler`: Verfasser und Einreicher samt Adresse, Betreff, genau ein Elternteil),
  *   2. er Grenzen nur senkt (`gestiegen`) und
  *   3. der zusammengeführte Stand jede neue Grenze einhält (`rechneNach`): je geänderter Grenzdatei läuft ihr eigener Wächter, sonst nichts aus der Kette.
- * Gemessen wird mit dem Werkzeug von main in einem Wegwerf-Ordner (`git archive`, `npm ci`), nie mit Code aus dem Zug: Der Job hält das App-Token. Ändert der Zug
+ * Gemessen wird mit dem Werkzeug von main, nie mit Code aus dem Zug: Der Job hält das App-Token (`.git/config`) und das Workflow-Token (Umgebung). Auch die Pakete
+ * des Werkzeugs sind fremder Code. Darum laufen `npm ci` und jeder Wächter in der Kapsel (tools/zug-tests-kapsel.mjs): anderer Benutzer, kein fremder Prozess
+ * sichtbar, Checkout und Heimatordner verdeckt, Umgebung leer. Steht sie nicht, läuft nichts davon, also keine Abfahrt. Ändert der Zug
  * das Werkzeug selbst, gilt nach der Abfahrt eine andere Messung als hier, also keine Abfahrt. Jeder Fehler heißt „nicht nachgerechnet“: keine Abfahrt.
  * Nur Bordmittel: zug-fahrt.yml lädt keine Pakete, `npm ci` läuft erst hier und nur bei einer geänderten Grenzdatei.
  */
@@ -13,7 +15,8 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync } fr
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { istQuelle, verweise } from './abhaengigkeits-graph.mjs'
-import { mitLimit } from './kind-mit-limit.mjs'
+import { neueBuehne } from './zug-tests-buehne.mjs'
+import { neueKapsel } from './zug-tests-kapsel.mjs'
 
 /** So committet tools/commit-data.sh im Bestandsbau (BOT_NAME, BOT_MAIL; Betreff aus bestand-bauen.yml). */
 export const BAU_KENNUNG = 'github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>'
@@ -22,7 +25,7 @@ export const BAU_BETREFF = 'chore(data): Bestand neu gebaut'
 /**
  * Jede Grenzdatei, die der Bestandsbau senkt, mit ihrem Wächter (Vollständigkeit gegen commit-data.sh: zug-ratschen.test.mjs).
  * `args(stand, grenze)`: Ordner mit dem zusammengeführten Stand und dessen Grenzdatei; `konfig`: Datei, die der Wächter lädt, ohne sie zu importieren.
- * Wächter in TypeScript lesen den Ordner aus AK_ROOT.
+ * `daten`: Er misst die Daten selbst. Wächter in TypeScript lesen den Ordner aus AK_ROOT.
  */
 export const RATSCHEN = {
   'tools/umfang-grenzen.json': { skript: 'tools/umfang-pruefen.mjs', args: (stand) => ['--wurzel', stand] },
@@ -32,8 +35,8 @@ export const RATSCHEN = {
   'tools/stumme-pfade-grenzen.json': { skript: 'tools/stumme-pfade.mjs', konfig: 'eslint.stumm.config.js', args: (stand, grenze) => ['--wurzel', stand, '--git', stand, '--grenzen', grenze] },
   'tools/uhr-in-tests-grenzen.json': { skript: 'tools/uhr-in-tests.mjs', args: (stand, grenze) => ['--quelle', stand, '--grenzen', grenze] },
   'tools/heute-utc-grenzen.json': { skript: 'tools/heute-utc.mjs', args: (stand, grenze) => ['--quelle', stand, '--grenzen', grenze] },
-  'tools/kalender-plausibilitaet-grenzen.json': { skript: 'pipeline/check-kalender-plausibilitaet-bestand.ts', konfig: 'tsconfig.json', args: () => [] },
-  'tools/erstausgabe-abruf-grenze.json': { skript: 'pipeline/check-erstausgabe-ankuendigung-bestand.ts', konfig: 'tsconfig.json', args: () => [] },
+  'tools/kalender-plausibilitaet-grenzen.json': { skript: 'pipeline/check-kalender-plausibilitaet-bestand.ts', konfig: 'tsconfig.json', daten: true, args: () => [] },
+  'tools/erstausgabe-abruf-grenze.json': { skript: 'pipeline/check-erstausgabe-ankuendigung-bestand.ts', konfig: 'tsconfig.json', daten: true, args: () => [] },
 }
 export const istGrenzdatei = (datei) => Object.hasOwn(RATSCHEN, datei)
 
@@ -77,22 +80,14 @@ export function hebtAn(git, commits) {
   }
 }
 
-/** Frist je Kindprozess; gemessen am 26.12.2026: npm ci 6 s, der längste Wächter (stumme Pfade) 47 s. Der Job hat 10 Minuten. */
-const FRIST_MS = 180_000
-const DURCHREICHEN = ['PATH', 'HOME', 'TMPDIR', 'TEMP', 'SystemRoot', 'HTTPS_PROXY', 'NODE_EXTRA_CA_CERTS']
-/** Umgebung der Kindprozesse: nur das Nötigste, also kein GH_TOKEN, und kein GITHUB_* (die Wächter messen im PR-Ereignis anders). */
-const umgebung = (mehr) => ({ ...Object.fromEntries(DURCHREICHEN.filter((k) => process.env[k] !== undefined).map((k) => [k, process.env[k]])), ...mehr })
-const starte = (befehl, args, optionen) => mitLimit(befehl, args, { encoding: 'utf8', stdio: ['ignore', 'ignore', 'pipe'], env: umgebung(), ...optionen }, { limitMs: FRIST_MS })
-
-/** Pakete nach der Sperrdatei von main, ohne Installationsskripte. */
-export const installierePakete = (ordner) => starte('npm', ['ci', '--ignore-scripts', '--no-audit', '--no-fund'], { cwd: ordner })
-
-/** Code von main ohne Daten und Doku (die liegen im Stand) nach `ordner`. */
-function legeWerkzeugAn(git, ordner) {
-  const paket = `${ordner}.tar`
-  git(['archive', '--format=tar', '-o', paket, 'origin/main', '--', '.', ...['data', 'public', 'docs', 'daniel-zum-abarbeiten'].map((o) => `:(exclude)${o}`)])
-  starte('tar', ['-xf', paket, '-C', ordner])
-}
+/** Frist je Wächter; gemessen am 26.12.2026: der längste (stumme Pfade) 47 s. Der Job hat 10 Minuten. */
+const FRIST_S = 180
+/** Daten und Doku, über 600 MB: Nur Wächter mit `daten` lesen sie, und nur im Stand. Listet ein anderer dort eine Datei, scheitert er am Lesen, also keine Abfahrt. */
+const OHNE = ['data', 'public/data', 'public/og', 'docs', 'daniel-zum-abarbeiten']
+/** Der zusammengeführte Stand, wie ihn ein Befehl in der Kapsel sieht: nur lesbar. */
+const STAND = '/mnt/quelle'
+/** AK_ROOT für die Wächter in TypeScript. Der Stand gehört dort einem anderen Benutzer; ohne die Freigabe liest git ihn nicht. */
+const VARIABLEN = { AK_ROOT: STAND, GIT_CONFIG_COUNT: '1', GIT_CONFIG_KEY_0: 'safe.directory', GIT_CONFIG_VALUE_0: STAND }
 
 /** Wächter samt allem, was er (auch mittelbar) importiert, dazu seine Konfiguration und die Sperrdatei der Pakete: Pfade im Repo. */
 export function werkzeugDateien(ordner, { skript, konfig }) {
@@ -109,34 +104,49 @@ function verstoss(e) {
   return (treffer.length > 0 ? treffer.slice(0, 2).join('; ') : `Wächter ohne Urteil, ${grundVon(e)}`).slice(0, 600)
 }
 
-/** Wächter zu `datei` aus `werkzeug` über den Ordner `stand`: Grund, wenn die Grenze nicht belegt eingehalten ist, sonst nichts. */
-function miss(werkzeug, stand, datei) {
+/** Wächter zu `datei` im Werk der Kapsel über den Stand: Grund, wenn die Grenze nicht belegt eingehalten ist, sonst nichts. */
+function miss(kapsel, datei) {
   const { skript, args } = RATSCHEN[datei]
   const vorspann = skript.endsWith('.ts') ? ['--import', 'tsx'] : []
   try {
-    starte(process.execPath, [...vorspann, skript, ...args(stand, join(stand, datei))], { cwd: werkzeug, env: umgebung({ AK_ROOT: stand }) })
+    kapsel.fahre([process.execPath, ...vorspann, skript, ...args(STAND, join(STAND, datei))], FRIST_S, VARIABLEN)
   } catch (e) {
     return `${datei}: ${verstoss(e)}`
   }
 }
 
-/** Hält der zusammengeführte Stand (`kopf`, ausgecheckt im Klon) die Grenzen in `dateien` ein? '' = ja, sonst der Grund gegen die Abfahrt. */
+/** Kapsel, die den Stand `kopf` als Quelle sieht: eigenes Repo in `ordner` mit den Objekten des Klons, ohne dessen Git-Konfiguration und ohne die Ordner `ohne`. `main` steht dort als origin/main. */
+function richteEin(git, ordner, { kopf, main, ohne }) {
+  const unter = (name) => {
+    mkdirSync(join(ordner, name))
+    return join(ordner, name)
+  }
+  // Die Bühne fragt git nur nach Pfaden im Klon; ganz ausgeschrieben gelten sie in jedem Ordner
+  const pfadImKlon = ([befehl, ...rest]) => git([befehl, '--path-format=absolute', ...rest])
+  const buehne = neueBuehne({ git: pfadImKlon, ordner: unter('stand') })
+  buehne.checkeAus(kopf, { ohne })
+  buehne.merkeZweig('main', main)
+  return neueKapsel({ buehne, ordner: unter('kapsel'), wurzel: git(['rev-parse', '--show-toplevel']).trim() })
+}
+
+/** Hält der zusammengeführte Stand `kopf` die Grenzen in `dateien` ein? '' = ja, sonst der Grund gegen die Abfahrt. */
 export function rechneNach(git, kopf, dateien) {
   const ordner = mkdtempSync(join(tmpdir(), 'zug-ratschen-'))
-  const werkzeug = join(ordner, 'main')
+  let kapsel = null
   try {
-    mkdirSync(werkzeug)
-    legeWerkzeugAn(git, werkzeug)
-    const pfade = [...new Set(dateien.flatMap((d) => werkzeugDateien(werkzeug, RATSCHEN[d])))]
-    const anders = git(['diff', '--no-renames', '--name-only', 'origin/main', kopf, '--', ...pfade]).split('\n').filter(Boolean)
+    const main = git(['rev-parse', 'origin/main']).trim()
+    kapsel = richteEin(git, ordner, { kopf, main, ohne: dateien.some((d) => RATSCHEN[d].daten) ? undefined : OHNE })
+    kapsel.stelle(main, { ohne: OHNE })
+    const pfade = [...new Set(dateien.flatMap((d) => werkzeugDateien(join(kapsel.ort().werk, 'stand'), RATSCHEN[d])))]
+    const anders = git(['diff', '--no-renames', '--name-only', main, kopf, '--', ...pfade]).split('\n').filter(Boolean)
     if (anders.length > 0) return `neue Grenze nicht nachrechenbar, der Zug ändert das Messwerkzeug (${anders.slice(0, 3).join(', ')})`
-    installierePakete(werkzeug)
-    const stand = git(['rev-parse', '--show-toplevel']).trim()
-    const zuViel = dateien.map((d) => miss(werkzeug, stand, d)).filter(Boolean)
+    const zuViel = dateien.map((d) => miss(kapsel, d)).filter(Boolean)
     return zuViel.length > 0 ? `die neue Grenze von main ist mit dem Zug nicht belegt eingehalten: ${zuViel.join(' | ')}` : ''
   } catch (e) {
     return `neue Grenze nicht nachgerechnet (${grundVon(e)})`
   } finally {
+    // Was in der Kapsel entstand, gehört einem anderen Benutzer und muss vor dem Ordner weg
+    kapsel?.ende()
     rmSync(ordner, { recursive: true })
   }
 }

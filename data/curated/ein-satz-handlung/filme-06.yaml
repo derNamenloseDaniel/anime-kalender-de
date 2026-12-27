@@ -1,6 +1,6 @@
 # Ein Satz Handlung, westliche Filme Block 6 (Kennung wie in animationsfilme.json), eigene Worte, Quellenfamilien statt Texte
 - id: -100026809
-  satz: "Elf Wayne wartet vergeblich auf die Beförderung und bekommt stattdessen den übereifrigen Neuling Lanny, während ein Schneesturm das Fest bedroht."
+  satz: "Elf Wayne wartet vergeblich auf die Beförderung und bekommt stattdessen den übereifrigen Lanny als Partner, während ein Schneesturm das Fest bedroht."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100041394
@@ -100,7 +100,7 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100067713
-  satz: "Als Popeye an Sindbads Insel vorbeisegelt, lässt der prahlerische Seefahrer seine Freundin rauben und stellt ihn auf die Probe."
+  satz: "Popeye segelt an Sindbads Insel vorbei, und der prahlerische Seefahrer lässt Popeyes Freundin rauben, um sich mit ihm zu messen."
   quellen: [Wikipedia]
   geprueftAm: 2026-12-27
 - id: -100234862
@@ -248,7 +248,7 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100268092
-  satz: "Während Cybertron wiederaufgebaut wird, will ein wiedererweckter Feind den Kern des Planeten zerstören, was zu ungewohnten Bündnissen zwingt."
+  satz: "Kaum ist Cybertron wiederhergestellt, will ein wiedererweckter Feind den Planeten vernichten, was zu ungewohnten Bündnissen zwingt."
   quellen: [Wikipedia]
   geprueftAm: 2026-12-27
 - id: -100518596
@@ -548,7 +548,7 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100656561
-  satz: "Eine Elfe verwechselt einen Außerirdischen mit einem Spielzeug, das die Schwerkraft ausschalten und alle Geschenke stehlen will."
+  satz: "Eine Elfe hält einen Außerirdischen für ein Geschenk, doch der will die Schwerkraft ausschalten und sämtliche Präsente klauen."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100050166

@@ -3,6 +3,7 @@ import { registriereSchlagworte, registriereSpaeteTexte } from './i18n-spaet-abl
 import { TEXTE_ANTWORT } from './i18n-antwort.ts'
 import { TEXTE_ENTDECKEN } from './i18n-spaet-entdecken.ts'
 import { TEXTE_NEWS } from './i18n-spaet-news.ts'
+import { TEXTE_TV } from './i18n-tv.ts'
 
 /**
  * Texte, die nur nachgeladene Ansichten brauchen (Detail-Panel, Datenbank, News, Seiten, Empfehlung, Einstellungen, Filterfeld, Monat).
@@ -13,6 +14,7 @@ export const TEXTE_SPAET = {
   ...TEXTE_ANTWORT,
   ...TEXTE_NEWS,
   ...TEXTE_ENTDECKEN,
+  ...TEXTE_TV,
   'antwort.zurueckUngemessen': 'Laut {quelle} wieder auf Deutsch — noch nicht bestätigt',
   'antwort.teilweiseOhneZahl': 'Teilweise auf Deutsch — die Synchro wurde abgebrochen',
   'antwort.deSeitBeleg': 'An diesem Tag lief es laut unserer Prüfung schon auf Deutsch. Seit wann genau, ist nicht belegt.',
@@ -255,13 +257,6 @@ export const TEXTE_SPAET = {
   'detail.close': 'Schließen',
   'detail.hiddenNote': 'Dieser Titel ist von dir ausgeblendet. Bis du ihn wieder einblendest, wird hier nichts gezeigt.',
   'detail.noMeta': 'Zu diesem Eintrag liegen keine Metadaten vor.',
-  'tv.premiereHinweis': 'Erstmals auf Deutsch, im TV. Nicht verpassen!',
-  'tv.laeuft': 'Läuft',
-  'tv.imProgramm': 'Im TV-Programm',
-  'tv.live': 'Live auf {name}',
-  'tv.liveKnopf': '{sender} live',
-  'tv.liveSender': '{sender} live auf {name}',
-  'tv.quelle': 'Quelle des Termins: {name}',
   'detail.ueberTmdb': '{name} (über TMDB)',
   'quellen.heading': 'Woher diese Angaben stammen ({count})',
   'quellen.colSource': 'Quelle',

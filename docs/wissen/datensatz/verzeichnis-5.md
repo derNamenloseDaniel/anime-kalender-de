@@ -36,3 +36,4 @@ Teile von `docs/wissen/datensatz.md` in der Reihenfolge der Quelle (ungefähr al
 - [„Weltweit exklusiv“ ist eine Erstveröffentlichung, kein „Neu bei“ (26.12.2026, GROTESQQQUE)](weltweit-exklusiv-ist-erstveroeffentlichung-26-12-2026.md)
 - [Handlung der westlichen Filme: Dateischema und Prüfung (27.12.2026)](handlung-der-westlichen-filme-27-12-2026.md)
 - [Synchro-Bereich endet an der Folgenzahl (27.12.2026, Miraculous)](synchro-bereich-endet-an-der-folgenzahl-27-12-2026.md)
+- [Ein belegter Termin holt seinen Titel aus dem Katalog (27.12.2026)](termin-am-katalogtitel-27-12-2026.md)

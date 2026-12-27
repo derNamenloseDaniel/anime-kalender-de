@@ -441,7 +441,7 @@
     - https://www.anime2you.de/news/1079563/prosieben-maxx-filme-dezember-2026/
 
 # Anime2You 1080994 (05.12.2026): die ersten drei der zwölf Folgen „ebenfalls auf Deutsch“ bei Joyn, „Sprache: Deutsch“; weitere Folgen freitags nach der TV-Ausstrahlung auf ProSieben MAXX.
-# Nur der belegte Start ist eingetragen (drei Folgen am Meldetag); die TV-Termine (je Freitag drei Folgen, Uhrzeit uneinheitlich 22:10/22:25/22:55) bleiben ohne Eintrag, solange kein Modell für drei Folgen je Sendetag besteht.
+# Nur der belegte Start ist eingetragen (drei Folgen am Meldetag); die TV-Termine stehen seit 27.12.2026 in `tv-2026.yaml` (`elainas-reise-prosieben-maxx`).
 - slug: elainas-reise-joyn
   anilistId: 112609
   platform: joyn

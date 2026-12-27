@@ -44,6 +44,7 @@ import { bereichBelegtVermerkt, bereichPasst, mitFolgenbereich, type Folgenberei
 import { reihenTeil, teilAusUeberschrift } from './reihen-teil.ts'
 import { shopZusatz } from './disc-shop-termin.ts'
 import { bandZusatz } from './anime2you-produktzusatz.ts'
+import { nameDerNeufassung } from './neufassung-name.ts'
 
 /** Ein Fund, wie ihn `scrape-anime2you.ts` ablegt. */
 export interface Vorschlag {
@@ -460,9 +461,11 @@ function basisDerMeldung(v: Vorschlag, titel: Title[], cartoons: Title[], tag: s
     const t = kandidaten.find((k) => k.id === v.titleId)
     return t && { titel: t }
   }
-  const treffer = findeTitel(v.articleTitle, kandidaten, v.category)
+  const neufassung = nameDerNeufassung(v, tag)
+  const treffer = findeTitel(neufassung ? `»${neufassung}«` : v.articleTitle, kandidaten, v.category)
   if (treffer && 'mehrdeutig' in treffer) return { mehrdeutig: true }
   if (treffer?.genau) return { titel: treffer.titel, ...(treffer.reihe && { reihe: true as const }) }
+  if (neufassung) return undefined // der eigene Name fehlt im Bestand: kein Termin am alten Werk
   const sammel = istSammelMeldung(v) ? sammelTitel(v.articleTitle, titel, synonyme) : undefined
   if (sammel) return { titel: sammel }
   const befund = praefixTitel(v, titel, teilAusUeberschrift(ohneSammelName(v.articleTitle))?.nummer !== undefined)

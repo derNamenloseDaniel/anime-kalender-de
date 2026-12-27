@@ -427,7 +427,7 @@ async function sammeldurchgang() {
   x.run(`selbstAn = true; selbstGesammelt.add('${KAKEGURUI.reihe}'); void selbstStartenSchritt()`)
   await x.vergehen(600_000, () => x.run(`selbstUebersprungen.get('${KAKEGURUI.reihe}') !== undefined`))
   const offen = x.run(`[selbstUebersprungen.get('${KAKEGURUI.reihe}'), selbstVersuche.get('${KAKEGURUI.reihe}')]`)
-  pruefe('Sammeldurchgang, Staffel erkannt, keine Tonspur: zwei Anläufe, alter Grund', /^nach 2 Versuchen noch offen/.test(offen[0]) && offen[1] === 2 && x.posts.length === 0, offen)
+  pruefe('Sammeldurchgang, Staffel erkannt, keine Tonspur: zwei Anläufe, Grund „Ton nicht lesbar“', offen[0] === 'Ton nicht lesbar' && offen[1] === 2 && x.posts.length === 0, offen)
 }
 
 async function alles() {

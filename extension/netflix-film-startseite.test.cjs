@@ -108,16 +108,16 @@ pruefe('b: Takt-Ergebnis trägt die Frist des Wartens (Film 8 s, Serie 20 s)', f
 {
   /* Seit 13.12.2026 der gemeinsame Endkasten (`durchgang-ende.js`): Kopf, Zahlen, Gruppen; geprüft am Text des Kastens. */
   vm.runInContext(lies('durchgang-ende.js'), k)
-  const ende = (grund, uebersprungen) => k.akNetflixEnde(grund, new Map(uebersprungen.map((id) => [id, 'Titelfenster ohne Inhalt'])), new Set(), 5, { 70023531: { staffeln: [{ offen: true }] } }, new Set(), null, new Set(['a', 'b', 'c', 'd']))
+  const ende = (grund, uebersprungen, leer = []) => k.akNetflixEnde(grund, new Map(uebersprungen.map((id) => [id, 'Titelfenster ohne Inhalt'])), new Set(), ['a', 'b', 'c', 'd', ...uebersprungen, ...leer], { 70023531: { staffeln: [{ offen: true }] } }, new Set(), null, new Map(['a', 'b', 'c', 'd'].map((id) => [id, 'Umleitung auf Startseite'])))
   const daten = (e) => k.akNetflixEndeDaten(e, 0, () => ({ titel: 'Film', grund: 'Titelfenster ohne Inhalt' }))
   const text = (e) => k.akDurchgangEndeText(daten(e))
   const alle = text(ende('kein offener Auftrag mehr', ['70023531']))
   pruefe('d: alle Titel durchlaufen, 1 offen: „Durchgang fertig“ und eine Gruppe mit 1 Titel', /^Durchgang fertig\n/.test(alle) && /übersprungen, bleiben offen \(1\):\n• Film – Titelfenster ohne Inhalt/.test(alle) && !/abgebrochen/.test(alle), alle)
   pruefe('d: Zähler im Schlusstext: besucht 5, gemessen 0, 4 nicht bei Netflix', /5 besucht · 0 gemessen · 4 nicht bei Netflix \(gemeldet\)/.test(alle), alle)
   pruefe('d: ohne Offenes nur Kopf und Zahlen, grün', !/offen/.test(text(ende('kein offener Auftrag mehr', []))) && k.akDurchgangEndeModell(daten(ende('kein offener Auftrag mehr', []))).stufe === 'gut')
-  const bremse = text(ende('Netflix zeigte 1 Titel ohne Inhalt, sie bleiben offen', []))
+  const bremse = text(ende('Netflix zeigte 1 Titel ohne Inhalt, sie bleiben offen', [], ['e']))
   pruefe('d (A3): alle durchlaufen, Bremse hält 1 Titel offen (Fall der Aufnahme): fertig, „1 ohne Inhalt, bleiben offen“', /^Durchgang fertig\n/.test(bremse) && /1 ohne Inhalt, bleiben offen/.test(bremse) && !/abgebrochen/.test(bremse), bremse)
-  const beides = text(ende('Netflix zeigte 2 Titel ohne Inhalt, sie bleiben offen', ['70023531']))
+  const beides = text(ende('Netflix zeigte 2 Titel ohne Inhalt, sie bleiben offen', ['70023531'], ['e', 'f']))
   pruefe('d: Bremse und Übersprungenes stehen beide (2 ohne Inhalt, 1 übersprungen)', /2 ohne Inhalt, bleiben offen/.test(beides) && /übersprungen, bleiben offen \(1\)/.test(beides), beides)
   for (const grund of ['abgebrochen', 'Fehler: x', 'Schutz: zu viele Sprünge']) {
     const t = text(ende(grund, ['70023531']))
@@ -129,14 +129,14 @@ pruefe('b: Takt-Ergebnis trägt die Frist des Wartens (Film 8 s, Serie 20 s)', f
 {
   const s = speicherNeu()
   k.akNetflixZaehlerSetze(0, 5, s)
-  pruefe('e: Laufbeginn: besucht 0', k.akNetflixBesuchtStand(s) === 0)
+  pruefe('e: Laufbeginn: besucht 0', k.akNetflixBesuchtStand(s).length === 0)
   /* Fünf Sprünge des Laufs; vier gibt der Sprung zurück („nicht bei Netflix“: gezaehlt − 1 und wieder + 1), der fünfte ist der Film. */
   for (let i = 0; i < 5; i++) k.akNetflixZaehlerSetze(1, 5, s, `Titel ${i}`)
-  pruefe('e: fünf Titel angesprungen (vier „nicht bei Netflix“, ein Film): besucht 5, auch nach dem Neuladen', k.akNetflixBesuchtStand(s) === 5, k.akNetflixBesuchtStand(s))
+  pruefe('e: fünf Titel angesprungen (vier „nicht bei Netflix“, ein Film): besucht 5, auch nach dem Neuladen', k.akNetflixBesuchtStand(s).length === 5, k.akNetflixBesuchtStand(s).length)
   k.akNetflixZaehlerSetze(0, 5, s, null, true)
-  pruefe('e: beginnt der Lauf auf einem offenen Titel, zählt er mit', k.akNetflixBesuchtStand(s) === 1, k.akNetflixBesuchtStand(s))
+  pruefe('e: beginnt der Lauf auf einem offenen Titel, zählt er mit', k.akNetflixBesuchtStand(s).length === 1, k.akNetflixBesuchtStand(s).length)
   k.akNetflixZaehlerSetze(0, 5, s)
-  pruefe('e: ein neuer Lauf beginnt wieder bei 0', k.akNetflixBesuchtStand(s) === 0)
+  pruefe('e: ein neuer Lauf beginnt wieder bei 0', k.akNetflixBesuchtStand(s).length === 0)
 }
 
 /* --- f: „gerade: …“ läuft mit dem Zähler --- */

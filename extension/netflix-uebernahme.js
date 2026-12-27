@@ -109,32 +109,73 @@ globalThis.akNetflixTotGemeldet = async (id, frisch, merkeTot) => {
   await merkeTot(id)
 }
 
+/** Gründe ohne Messung, die trotzdem eine Antwort sind: kein Fehler, kein roter Bericht. */
+const AUSKUNFT = /^(?:Erinnern-Knopf|schon gemessen|Staffel gibt es bei Netflix nicht)/
+/** Besucht, aber niemand hat einen Grund vermerkt (Abbruch mitten im Titel, leeres Titelfenster). */
+globalThis.AK_NETFLIX_OHNE_ERGEBNIS = 'ohne Ergebnis'
+globalThis.akNetflixIstAuskunft = (grund) => AUSKUNFT.test(String(grund))
+
 /**
- * Das Ende eines Durchgangs mit Zählung (23.10.2026): besucht (geöffnet), gemessen (abgeschlossen),
- * wartend (Meldung für jede offene Staffel im Briefkasten, nie geöffnet), übersprungen (nach Grund).
- * Ohne Zählung ließ sich nicht sagen, ob der Durchgang jeden Titel erreicht hat.
+ * Die Besuchten eines Durchgangs, jeder genau einmal (27.12.2026: „4 besucht, 4 gemessen“, beim Worker kam einer an). Gemessen ist nur, wozu der
+ * Worker in diesem Lauf eine Meldung angenommen hat (`gesendet`); „nicht bei Netflix“ ist eine eigene Meldung, der Rest steht je Grund.
+ * `gruende`: Map Kennung → Grund (`selbstUebersprungen`; „fertig“ ohne Meldung heißt: war schon gemessen). Ergebnis: Kennungen je Teil.
  */
-globalThis.akNetflixEnde = (grund, uebersprungen, fertigeTitel, besucht, offeneTitel, wartet = globalThis.akNetflixWartet, melden = null, nichtDa = globalThis.akNetflixNichtDa()) => {
-  const nichtFertig = [...uebersprungen.keys()].filter((r) => !fertigeTitel.has(r))
-  const wartend = Object.entries(offeneTitel).filter(([id, e]) => wartet?.has(id) && !fertigeTitel.has(id) && (e?.staffeln ?? []).some((st) => st.offen)).length
-  const erinnern = nichtFertig.filter((r) => /^Erinnern-Knopf/.test(String(uebersprungen.get(r)))).length
-  const zaehlung = { besucht, gemessen: fertigeTitel.size, wartend, uebersprungen: nichtFertig.length, nichtDa: nichtDa.size }
-  globalThis.akProtokoll?.('durchgang-zaehlung', zaehlung)
+globalThis.akNetflixBilanz = ({ besucht, gesendet, nichtDa, gruende }) => {
+  const alle = new Set([...besucht, ...gesendet, ...nichtDa.keys(), ...gruende.keys()].map(String))
+  const teile = { alle, gemessen: [], nichtDa: [], gruende: new Map() }
+  for (const id of alle) {
+    if (gesendet.has(id)) teile.gemessen.push(id)
+    else if (nichtDa.has(id)) teile.nichtDa.push(id)
+    else {
+      const grund = String(gruende.get(id) ?? globalThis.AK_NETFLIX_OHNE_ERGEBNIS)
+      /* Ohne Zusatz: „Netflix zeigt ihn nicht (E103)“ und „(E100)“ sind ein Grund, ebenso der Erinnern-Knopf mit und ohne Datum. */
+      const art = grund === 'fertig' ? 'schon gemessen' : grund.replace(/^(Erinnern-Knopf) .*$|(?:,| \().*$/, '$1')
+      teile.gruende.set(art, [...(teile.gruende.get(art) ?? []), id])
+    }
+  }
+  return teile
+}
+
+/** Ist mindestens ein Grund eine Antwort (`AUSKUNFT`)? Dann war der Durchgang nicht wirkungslos. */
+globalThis.akNetflixHatAuskunft = (teile) => teile.nichtDa.length > 0 || [...teile.gruende.keys()].some((art) => AUSKUNFT.test(art))
+
+/**
+ * Das Ende eines Durchgangs mit Zählung (23.10.2026): `besucht` (Kennungen) zerfällt ohne Rest in gemessen (`gesendet`: der Worker hat eine Meldung
+ * angenommen), nicht bei Netflix und je Grund den Rest (`akNetflixBilanz`). Daneben: wartend (Meldung für jede offene Staffel im Briefkasten, nie
+ * geöffnet) und übersprungen (Titel, die danach offen bleiben). Bis zum 27.12.2026 zählte jeder abgeschlossene Titel als gemessen.
+ */
+globalThis.akNetflixEnde = (grund, uebersprungen, gesendet, besucht, offeneTitel, wartet = globalThis.akNetflixWartet, melden = null, nichtDa = globalThis.akNetflixNichtDa()) => {
+  const teile = globalThis.akNetflixBilanz({ besucht, gesendet, nichtDa, gruende: uebersprungen })
+  const nichtFertig = [...uebersprungen.keys()].filter((r) => uebersprungen.get(r) !== 'fertig')
+  const wartend = Object.entries(offeneTitel).filter(([id, e]) => wartet?.has(id) && !teile.alle.has(id) && (e?.staffeln ?? []).some((st) => st.offen)).length
+  const gruende = Object.fromEntries([...teile.gruende].map(([art, ids]) => [art, ids.length]))
+  const zaehlung = { besucht: teile.alle.size, gemessen: teile.gemessen.length, wartend, uebersprungen: nichtFertig.length, nichtDa: teile.nichtDa.length, gruende }
+  globalThis.akProtokoll?.('durchgang-zaehlung', { ...zaehlung, titel: Object.fromEntries(teile.gruende) })
   /* Meldeweg `/vorfall` (vorhanden, ohne neues Schema): die Zählung steht als Text; der Vorfall-Abruf listet sie. */
-  void melden?.('durchgang-zaehlung', { text: JSON.stringify(zaehlung) })
-  const rot = akNetflixNullGemessen(zaehlung, erinnern)
-  const urteile = (zaehlung.nichtDa ? `, nicht bei Netflix ${zaehlung.nichtDa} (gemeldet)` : '') + (erinnern ? `, Erinnern-Knopf ${erinnern} (zurückgestellt)` : '')
-  const text = ` · besucht ${besucht}, gemessen ${zaehlung.gemessen}${urteile}, wartet auf Übernahme ${wartend}${rot ? ' · ⚠ NICHTS GEMESSEN — der Durchgang hat nichts geliefert, nicht „ok“ melden' : ''}`
+  void melden?.('durchgang-zaehlung', { text: akNetflixZaehlungText(zaehlung, teile.gruende) })
+  const rot = zaehlung.besucht > 0 && zaehlung.gemessen === 0 && !globalThis.akNetflixHatAuskunft(teile)
+  const rest = (zaehlung.nichtDa ? `, nicht bei Netflix ${zaehlung.nichtDa} (gemeldet)` : '') + Object.entries(gruende).map(([art, n]) => `, ${art} ${n}${art === 'Erinnern-Knopf' ? ' (zurückgestellt)' : ''}`).join('')
+  const text = ` · besucht ${zaehlung.besucht}, gemessen ${zaehlung.gemessen}${rest}, wartet auf Übernahme ${wartend}${rot ? ' · ⚠ NICHTS GEMESSEN — der Durchgang hat nichts geliefert, nicht „ok“ melden' : ''}`
   return { grund, uebersprungen: nichtFertig, zaehlung, text, rot, uebersprungenText: akNetflixUebersprungenZahlen(nichtFertig, uebersprungen) }
 }
 
-/**
- * Besucht, aber nichts gemessen und kein Urteil: der Durchgang war wirkungslos (09.11.2026: 103 besucht, 0 gemessen, niemand merkte es).
- * Ein Urteil „nicht bei Netflix“ (gemeldet) ist eine Auskunft (15.11.2026: sieben Titel, Bericht blieb rot). Ebenso der Erinnern-Knopf:
- * die Seite hat den Titel als angekündigt gezeigt (18.11.2026: sechs Titel, alle mit Erinnern-Knopf, Bericht „NICHTS GEMESSEN" war falsch).
- * Störungen, Notausgang („keine Folgenliste in 20 s") und leere Titelfenster bleiben keine Auskunft.
- */
-const akNetflixNullGemessen = (zaehlung, erinnern = 0) => zaehlung.besucht > 0 && zaehlung.gemessen === 0 && !zaehlung.nichtDa && !erinnern
+/** So lang darf der Vorfall-Text sein: Der Worker kürzt auf 500 Zeichen, ein gekürztes JSON wäre nicht mehr lesbar. */
+const VORFALL_TEXT_HOECHSTENS = 500
+
+/** Die Zählung als JSON, dazu die Kennungen der nicht gemessenen Titel je Grund, soweit sie hineinpassen. */
+function akNetflixZaehlungText(zaehlung, gruende) {
+  let text = JSON.stringify(zaehlung)
+  const titel = {}
+  for (const [art, ids] of gruende) {
+    for (const id of ids) {
+      titel[art] = [...(titel[art] ?? []), id]
+      const mehr = JSON.stringify({ ...zaehlung, titel })
+      if (mehr.length > VORFALL_TEXT_HOECHSTENS) return text
+      text = mehr
+    }
+  }
+  return text
+}
 
 /** Die Titel, die dieser Lauf als „nicht bei Netflix“ gemeldet hat (Kennung → Grund); überlebt das Neuladen, `clear()` beim Start. */
 let nichtDaMap = null

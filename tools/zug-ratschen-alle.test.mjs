@@ -8,9 +8,9 @@ import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { holeBotStand } from './zug-abfahrt.mjs'
-import { npmErsatz, nurLinux, paketeAusRepo, welt } from './zug-ratschen-kulisse.mjs'
+import { brauchtKapsel, welt } from './zug-ratschen-kulisse.mjs'
 
-nurLinux('zug-ratschen-alle.test')
+brauchtKapsel('zug-ratschen-alle.test')
 
 const fehler = []
 const pruefe = (name, ok, info) => {
@@ -19,9 +19,8 @@ const pruefe = (name, ok, info) => {
   console.error(`  ✗ ${name}${info === undefined ? '' : ` — ${JSON.stringify(info)}`}`)
 }
 const wurzel = mkdtempSync(path.join(os.tmpdir(), 'zug-ratschen-alle-'))
-// Nie im Repo stehen: ein falsch gestartetes `npm ci` leerte sonst dessen node_modules (26.12.2026, Mutant ohne cwd).
+// Nie im Repo stehen: ein falsch gestarteter Befehl träfe sonst dessen Dateien (26.12.2026, `npm ci` eines Mutanten ohne cwd).
 process.chdir(wurzel)
-npmErsatz(path.join(wurzel, 'npm'))
 const zeile = (o) => `${JSON.stringify(o, null, 2)}\n`
 const HAND = path.posix.join('data', 'erstausgabe-von-hand.yaml')
 const daten = (name) => path.posix.join('public', 'data', name)
@@ -81,13 +80,11 @@ const altVon = (g, kopiert) => (g === 'tools/stumme-pfade-grenzen.json' ? { work
 
 /** Wie `grenzen_festschreiben` in tools/commit-data.sh: jeder Wächter senkt seine Datei im Klon. */
 function festschreiben(klon) {
-  paketeAusRepo(klon)
   for (const { skript } of Object.values(FAELLE)) {
     const vorspann = skript.endsWith('.ts') ? ['--import', 'tsx'] : []
     const env = { ...process.env, GITHUB_EVENT_NAME: '', GITHUB_BASE_REF: '', NODE_OPTIONS: '' }
     execFileSync(process.execPath, [...vorspann, skript, '--festschreiben'], { cwd: klon, encoding: 'utf8', env, timeout: 120_000, stdio: ['ignore', 'pipe', 'pipe'] })
   }
-  rmSync(path.join(klon, 'node_modules'))
 }
 
 /** Fahrt mit `zug`, während der Kette senkt der Bestandsbau alle neun Grenzen; danach die Abfahrt. */

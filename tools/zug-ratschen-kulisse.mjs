@@ -1,8 +1,9 @@
 /**
  * Kulisse für die Tests der Grenzdateien bei der Abfahrt (tools/zug-abfahrt-ratschen.test.mjs, tools/zug-ratschen-alle.test.mjs): echtes git in einem
  * Wegwerf-Ordner. main trägt die echten Wächter samt Importen, der Zug zwei Unter-PRs, die Fahrt ist gestartet; danach senkt der „Bestandsbau“ auf main.
- * Pakete kommen aus dem Repo (Ersatz-`npm` im PATH), der Klon selbst hat keine: wie im Job von zug-fahrt.yml.
+ * Der Klon hat die Pakete des Repos, die Kapsel hängt sie nur lesbar ein (gleiche Sperrdatei). Im Job hat er keine, dort läuft `npm ci`: Welt mit `pakete: false`.
  */
+import { spawnSync } from 'node:child_process'
 import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { istQuelle, verweise } from './abhaengigkeits-graph.mjs'
@@ -13,27 +14,35 @@ export const BAU = { name: 'github-actions[bot]', mail: '41898282+github-actions
 export const BETREFF = 'chore(data): Bestand neu gebaut'
 const PR_KOPF = 'c'.repeat(40)
 
-/** Pakete des Repos statt `npm ci` (ohne Netz). */
-export const paketeAusRepo = (ordner) => symlinkSync(path.join(REPO, 'node_modules'), path.join(ordner, 'node_modules'), 'dir')
-
 const PATH = process.env.PATH
+const sudoGeht = () => spawnSync('sudo', ['-n', 'true'], { timeout: 10_000, env: { ...process.env, PATH } }).status === 0
 /**
- * Stellt ein Ersatz-`npm` aus `ordner` in den PATH: verweist auf die Pakete des Repos, `befehl` ersetzt das (z. B. `exit 1`). Rückgabe: { aufrufe, umgebung }, beide
- * lesen, was das Ersatz-`npm` notiert hat. Nur für Linux (Shell-Skript), wie der Job.
+ * Test mit echter Kapsel (Linux, `sudo -n`), wie im Job. Fehlt sie unter Linux, ist er rot: Ohne sie fährt der Zug nicht ab, ein grüner Test sagte das Gegenteil.
+ * Unter Windows endet er mit einer Warnung und Exit 0.
  */
-export function npmErsatz(ordner, befehl = `ln -s '${path.join(REPO, 'node_modules')}' node_modules`) {
+export function brauchtKapsel(test) {
+  if (process.platform === 'win32') {
+    console.warn(`⚠ WARNUNG ${test}: NICHT GEPRÜFT, die Kapsel gibt es nur unter Linux; der Job zug-fahrt.yml läuft dort`)
+    process.exit(0)
+  }
+  if (sudoGeht()) return
+  console.error(`${test}: NICHT GEPRÜFT, kein \`sudo -n\` für die Kapsel (tools/zug-tests-kapsel.mjs)`)
+  process.exit(1)
+}
+
+/**
+ * Stellt ein Ersatz-`sudo` aus `ordner` in den PATH, das jeden Aufruf notiert und dann `befehl` fährt (Vorgabe: das echte `sudo`). Rückgabe: { aufrufe, umgebung }:
+ * die Befehle in der Kapsel (was hinter dem letzten `--` steht, erste Zeile) und die Umgebung des letzten Aufrufs. `echtesSudo()` nimmt es wieder heraus.
+ */
+export function sudoZeuge(ordner, befehl = `PATH='${PATH}' exec sudo "$@"`) {
   mkdirSync(ordner, { recursive: true })
-  writeFileSync(path.join(ordner, 'npm'), `#!/bin/sh\necho "$*" >> '${ordner}/aufrufe'\nenv > '${ordner}/umgebung'\n${befehl}\n`, { mode: 0o755 })
+  const notiere = 'for a; do if [ "$a" = -- ]; then z=; else z="$z $a"; fi; done'
+  writeFileSync(path.join(ordner, 'sudo'), `#!/bin/sh\n${notiere}\nprintf '%s\\n' "$z" | head -n 1 >> '${ordner}/aufrufe'\nenv > '${ordner}/umgebung'\n${befehl}\n`, { mode: 0o755 })
   process.env.PATH = `${ordner}${path.delimiter}${PATH}`
   const notiz = (name) => (existsSync(path.join(ordner, name)) ? readFileSync(path.join(ordner, name), 'utf8').trim().split('\n') : [])
   return { aufrufe: () => notiz('aufrufe'), umgebung: () => notiz('umgebung') }
 }
-/** Test nur unter Linux: gibt es hier keinen, endet er mit einer Zeile und Exit 0. */
-export function nurLinux(test) {
-  if (process.platform !== 'win32') return
-  console.log(`${test}: übersprungen, npm und die Kulisse sind Shell-Skripte; der Job zug-fahrt.yml läuft auf Linux`)
-  process.exit(0)
-}
+export const echtesSudo = () => void (process.env.PATH = PATH)
 
 /** Dateien des Repos samt allem, was sie importieren. */
 function mitImporten(start) {
@@ -67,15 +76,16 @@ export function ghAttrappe(kopf = () => 'x') {
 
 /**
  * Welt in `ordner`: main mit den Wächtern `waechter` und `basis` ({ Pfad: Inhalt } oder Funktion der kopierten Pfade), Zug mit `zug` in zwei Unter-PRs, Fahrt gestartet.
- * Rückgabe: git (Klon), klon, kopf (geprüfter Fahrt-Kopf), ref, inhalt(ref, datei), aufMain(dateien, optionen), pushes, zaehlend (git, das Pushes notiert).
+ * `pakete: false`: Klon ohne node_modules. Rückgabe: git (Klon), klon, kopf (geprüfter Fahrt-Kopf), ref, inhalt(ref, datei), aufMain(dateien, optionen), pushes, zaehlend (git, das Pushes notiert).
  */
-export function welt(ordner, { waechter, basis, zug }) {
+export function welt(ordner, { waechter, basis, zug, pakete = true }) {
   mkdirSync(ordner, { recursive: true })
   const klon = path.join(ordner, 'klon')
   gitIn(ordner)(['init', '-q', '--bare', '-b', 'main', 'origin.git'])
   gitIn(ordner)(['clone', '-q', 'origin.git', klon])
   const git = gitIn(klon)
   const origin = gitIn(path.join(ordner, 'origin.git'))
+  if (pakete) symlinkSync(path.join(REPO, 'node_modules'), path.join(klon, 'node_modules'), 'dir')
   git(['symbolic-ref', 'HEAD', 'refs/heads/main'])
   for (const [k, v] of [['user.name', 'anime-kalender-zug'], ['user.email', 'zug@example.invalid'], ['commit.gpgsign', 'false'], ['core.autocrlf', 'false']]) git(['config', k, v])
   /** Dateien schreiben (null = löschen) und committen; `person` ist Verfasser, `einreicher` committet. */

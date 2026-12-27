@@ -131,6 +131,8 @@ export function neueBuehne({ git, ordner, wurzel, installieren = npmCi }) {
     },
     /** Stellt nur die Dateien von `sha` auf die Platte, ohne Pakete; Reste sind danach weg. */
     checkeAus,
+    /** Trägt `sha` als `origin/<name>` ein: Eine Prüfung, die gegen main vergleicht, sucht es unter diesem Namen. */
+    merkeZweig: (name, sha) => void gitOk(ordner, ['update-ref', `refs/remotes/origin/${name}`, sha]),
     /** Stellt `sha` samt Paketen auf die Platte; Reste der letzten Prüfungen sind danach weg. */
     stelle(sha) {
       checkeAus(sha)

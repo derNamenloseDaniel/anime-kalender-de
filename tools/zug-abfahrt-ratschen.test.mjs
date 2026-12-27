@@ -8,9 +8,9 @@ import os from 'node:os'
 import path from 'node:path'
 import { holeBotStand } from './zug-abfahrt.mjs'
 import { main } from './zug-fahrt.mjs'
-import { BAU, BETREFF, ghAttrappe, npmErsatz, nurLinux, welt as baue } from './zug-ratschen-kulisse.mjs'
+import { BAU, BETREFF, brauchtKapsel, echtesSudo, ghAttrappe, sudoZeuge, welt as baue } from './zug-ratschen-kulisse.mjs'
 
-nurLinux('zug-abfahrt-ratschen.test')
+brauchtKapsel('zug-abfahrt-ratschen.test')
 
 const fehler = []
 const pruefe = (name, ok, info) => {
@@ -19,12 +19,11 @@ const pruefe = (name, ok, info) => {
   console.error(`  ✗ ${name}${info === undefined ? '' : ` — ${JSON.stringify(info)}`}`)
 }
 const wurzel = mkdtempSync(path.join(os.tmpdir(), 'zug-abfahrt-ratschen-'))
-// Nie im Repo stehen: ein falsch gestartetes `npm ci` leerte sonst dessen node_modules (26.12.2026, Mutant ohne cwd).
+// Nie im Repo stehen: ein falsch gestarteter Befehl träfe sonst dessen Dateien (26.12.2026, `npm ci` eines Mutanten ohne cwd).
 process.chdir(wurzel)
 // Wegwerf-Ordner der Messung hier hinein: so ist prüfbar, dass keiner liegen bleibt.
 process.env.TMPDIR = wurzel
 delete process.env.GITHUB_STEP_SUMMARY
-const npm = npmErsatz(path.join(wurzel, 'npm'))
 
 const UTC = 'tools/heute-utc-grenzen.json'
 const FARBE = 'tools/design-klassen-grenzen.json'
@@ -32,24 +31,27 @@ const zeile = (o) => `${JSON.stringify(o, null, 2)}\n`
 const utc = (n, hinweis = 'Grundstand') => zeile({ _hinweis: hinweis, erlaubt: n })
 const farbe = (n) => zeile({ _hinweis: 'Grundstand', vorkommen: { 'Hex in .ts': n, 'Hex in .css': 0 } })
 const UTC_TAG = 'export const tag = () => new Date().toISOString().slice(0, 10)\n'
+/** Gültige Sperrdatei, die nichts lädt: so läuft das echte `npm ci` ohne Netz. */
+const OHNE_PAKETE = zeile({ name: 'kulisse', version: '1.0.0', lockfileVersion: 3, packages: { '': { name: 'kulisse', version: '1.0.0' } } })
 const HARMLOS = 'export const eins = 1\n'
 const HEX = "export const farbe = '#123456'\n"
 
 let zaehler = 0
 /** main erlaubt je zwei Vorkommen und hat eines (UTC: tools/alt.mjs, Farbe: web/src/alt.ts). `zug` sind die Dateien des Unter-PR #102. */
-const welt = (zug = { 'tools/neu.mjs': HARMLOS }) =>
+const welt = (zug = { 'tools/neu.mjs': HARMLOS }, { pakete, lock } = {}) =>
   baue(path.join(wurzel, `w${++zaehler}`), {
     waechter: ['tools/heute-utc.mjs', 'tools/design-klassen.mjs'],
-    basis: { [UTC]: utc(2), [FARBE]: farbe(2), 'tools/alt.mjs': UTC_TAG, 'web/src/alt.ts': HEX },
+    basis: { [UTC]: utc(2), [FARBE]: farbe(2), 'tools/alt.mjs': UTC_TAG, 'web/src/alt.ts': HEX, ...(lock === undefined ? {} : { 'package-lock.json': lock }) },
     zug,
+    pakete,
   })
 const hole = (w) => holeBotStand(w.zaehlend, w.kopf)
-/** Wie hole, mit einem Ersatz-npm, das `befehl` ausführt; danach wieder das gute. */
-function holeMitNpm(w, befehl) {
-  npmErsatz(path.join(wurzel, `npm-${++zaehler}`), befehl)
+/** Wie hole, mit einem Ersatz-sudo, das `befehl` ausführt (Vorgabe: das echte). Rückgabe: Ergebnis und die Befehle in der Kapsel. */
+function holeMitSudo(w, befehl) {
+  const zeuge = sudoZeuge(path.join(wurzel, `sudo-${++zaehler}`), befehl)
   const r = hole(w)
-  npmErsatz(path.join(wurzel, 'npm'))
-  return r
+  echtesSudo()
+  return { r, aufrufe: zeuge.aufrufe() }
 }
 /** Keine Abfahrt: Grund passt, kein Push, main unverändert, Klon sauber, kein Wegwerf-Ordner übrig. */
 function abgelehnt(name, w, r, muster) {
@@ -180,26 +182,35 @@ console.log('Nicht nachrechenbar → keine Abfahrt')
   abgelehnt('der Zug ändert vier Dateien des Werkzeugs → drei genannt', w, hole(w), /Messwerkzeug \(package-lock\.json, tools\/netz-exit\.mjs, tools\/ratsche-main\.mjs\)$/)
 }
 {
-  const w = welt()
+  const w = welt(undefined, { pakete: false, lock: '{ kaputt\n' })
   w.aufMain({ [UTC]: utc(1) })
-  abgelehnt('Pakete nicht ladbar', w, holeMitNpm(w, 'echo "npm error network" >&2; echo mehr >&2; exit 1'), /^neue Grenze nicht nachgerechnet \(npm error network\)$/)
+  abgelehnt('Pakete nicht ladbar', w, hole(w), /^neue Grenze nicht nachgerechnet \(npm error .+\)$/)
 }
 {
-  const w = welt()
+  const w = welt(undefined, { pakete: false, lock: OHNE_PAKETE })
   w.aufMain({ [UTC]: utc(1) })
-  abgelehnt('Wächter startet nicht (Pakete fehlen)', w, holeMitNpm(w, ':'), /tools\/heute-utc-grenzen\.json: Wächter ohne Urteil, Error \[ERR_MODULE_NOT_FOUND\]: Cannot find package 'typescript'/)
+  abgelehnt('Wächter startet nicht (Pakete fehlen)', w, hole(w), /tools\/heute-utc-grenzen\.json: Wächter ohne Urteil, Error \[ERR_MODULE_NOT_FOUND\]: Cannot find package 'typescript'/)
 }
 {
   const w = welt({ [UTC]: utc(2, 'vom Zug geändert').replace('2', '1') })
   w.aufMain({ [UTC]: utc(0) })
   abgelehnt('Zug und Bestandsbau ändern dieselbe Grenze', w, hole(w), /^Konflikt mit dem Bot-Stand in: tools\/heute-utc-grenzen\.json$/)
 }
+for (const [name, befehl, muster] of [
+  ['sudo lehnt ab', 'echo "sudo: a password is required" >&2; exit 1', /^neue Grenze nicht nachgerechnet \(keine Trennung vom Merger \(Kapsel Exit 1: sudo: a password is required\)\)$/],
+  ['die Kapsel trennt nicht', 'while [ "$1" != -- ]; do shift; done; shift; exec "$@"', /^neue Grenze nicht nachgerechnet \(keine Trennung vom Merger \((offen: .*|.*ENOENT.*)\)\)$/],
+]) {
+  const w = welt()
+  w.aufMain({ [UTC]: utc(1) })
+  const { r, aufrufe } = holeMitSudo(w, befehl)
+  abgelehnt(name, w, r, muster)
+  pruefe(`${name}: weder npm noch Wächter liefen`, aufrufe.length > 0 && !aufrufe.some((z) => /npm|heute-utc/.test(z)), aufrufe)
+}
 {
-  const vorher = npm.aufrufe().length
   const w = welt()
   w.aufMain({ 'public/data/a.json': '1\n' })
-  const r = hole(w)
-  pruefe('ohne geänderte Grenzdatei wird nichts installiert und nichts gemessen', r.art === 'geholt' && vorher > 0 && npm.aufrufe().length === vorher && r.grenzen?.length === 0, { r, vorher })
+  const { r, aufrufe } = holeMitSudo(w)
+  pruefe('ohne geänderte Grenzdatei startet keine Kapsel', r.art === 'geholt' && r.grenzen?.length === 0 && aufrufe.length === 0, { r, aufrufe })
 }
 
 console.log('Ganzer Weg: urteil nach grüner Kette')

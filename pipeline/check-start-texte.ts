@@ -67,7 +67,7 @@ const tafelVon = (p: string) => TAFEL.exec(quellen.get(p) ?? '')?.[1]?.split('/'
 const ohne = wurzeln.filter((p) => !tafelVon(p))
 pruefe('jede nachgeladene Wurzel importiert eine Tafel der späten Texte', ohne.length === 0, ohne.map((p) => p.replace(SRC, '')))
 
-const tafeln = readdirSync(LIB).filter((n) => /^i18n-(spaet(-[a-z]+)?|antwort)\.ts$/.test(n) && n !== 'i18n-spaet-ablage.ts')
+const tafeln = readdirSync(LIB).filter((n) => /^i18n-(spaet(-[a-z]+)?|antwort|filter|herkunft|sprecher|tv|zeilen)\.ts$/.test(n) && n !== 'i18n-spaet-ablage.ts')
 const jeTafel = new Map(tafeln.map((n) => [n, schluessel(quellen.get(join(LIB, n)) ?? '')] as const))
 const spaet = new Set([...jeTafel.values()].flat())
 pruefe('kein Schlüssel steht in zwei späten Tafeln', spaet.size === [...jeTafel.values()].flat().length, [...jeTafel.values()].flat().filter((k, i, a) => a.indexOf(k) !== i))
@@ -97,7 +97,7 @@ pruefe('kein Schlüssel steht in zwei späten Tafeln', spaet.size === [...jeTafe
   const s = new Set(['a.b', 'a.c', 'news.art.neu', 'news.art.disc', 'news.leer'])
   pruefe('Fall: Schlüssel in jeder Anführung und über den Anfang einer Vorlage', genannteSchluessel("t('a.b') + t(\"a.c\") + t(`news.art.${x}`) + t('fremd.wort')", s).join() === 'a.b,a.c,news.art.neu,news.art.disc', genannteSchluessel("t('a.b') + t(`news.art.${x}`)", s))
 }
-const frueh = readdirSync(LIB).filter((n) => /^i18n(-[a-z]+)?\.tsx?$/.test(n) && !/spaet|knoten|antwort/.test(n)).flatMap((n) => schluessel(quellen.get(join(LIB, n)) ?? ''))
+const frueh = readdirSync(LIB).filter((n) => /^i18n(-[a-z]+)?\.tsx?$/.test(n) && !/spaet|knoten|antwort|filter|herkunft|sprecher|tv|zeilen/.test(n)).flatMap((n) => schluessel(quellen.get(join(LIB, n)) ?? ''))
 pruefe('die späten Texte sind nicht leer', spaet.size > 400, spaet.size)
 pruefe('kein Schlüssel steht in der frühen und der späten Tafel', frueh.every((k) => !spaet.has(k)), frueh.filter((k) => spaet.has(k)))
 pruefe('Fall: Wurzel ohne Import wird erkannt', nachgeladeneWurzeln(new Map([['/x/a.tsx', "x(() => import('./B.tsx'))"]])).join() === resolve('/x/B.tsx'))

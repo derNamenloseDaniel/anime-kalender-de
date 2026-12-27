@@ -1393,6 +1393,8 @@ pipeline/check-frueher-deutsch.ts
 pipeline/check-frist-datum.ts
 pipeline/check-weg-folgen-seit.ts
 pipeline/check-news-karte-zurueckgezogen.ts
+pipeline/check-news-ueberblick.ts
+pipeline/check-news-anzeige.ts
 pipeline/check-folgentitel-wikipedia.ts
 pipeline/check-termin-ab-meldung.ts
 pipeline/check-termin-bekannt.ts

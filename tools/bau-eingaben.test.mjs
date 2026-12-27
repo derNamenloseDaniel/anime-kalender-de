@@ -49,6 +49,7 @@ assert.notEqual(abdruckMit(baum(...BASIS, zeile('data/neu.json'))), A, 'freie Da
 assert.notEqual(abdruckMit(baum(...BASIS.slice(1))), A, 'freie Datei entfernt')
 assert.deepEqual(BAU_EINGABEN, [
   'data/anilist-cover-masse.json',
+  'data/animationsfilme.json',
   'data/cartoon-alte-adressen.json',
   'data/cartoon-cover-masse.json',
   'data/cartoon-umzug.json',

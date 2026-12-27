@@ -6,6 +6,7 @@ import { registriereSpaeteTexte } from './i18n-spaet-ablage.ts'
  */
 export const TEXTE_ENTDECKEN = {
   'detail.merkenTitel': 'In den Kalender übernehmen',
+  'detail.merkenAnbieter': 'In den Kalender: {anbieter}',
   'kino.ab': 'Ab {datum} im Kino',
   'kino.laeuft': 'Läuft im Kino',
   'kino.laeuftBis': 'Im Kino bis {datum}',

@@ -1,4 +1,4 @@
-/** Texte der Anbieterzeilen, ihrer Legende und des Panel-Kopfs (`components/detail/pille.tsx`, `aktionen.tsx`); `TEXTE` in `i18n.tsx` nimmt sie über `i18n-kalender.ts` auf. */
+/** Texte der Anbieterzeilen, ihrer Legende und des Panel-Kopfs (`components/detail/pille.tsx`, `aktionen.tsx`); `i18n-spaet.ts` nimmt sie auf (nachgeladen, 27.12.2026). */
 export const TEXTE_ZEILEN = {
   'detail.statusDeutsch': '✓ Deutsch',
   'detail.statusDeutschLeise': 'Deutsche Synchro',
@@ -22,7 +22,6 @@ export const TEXTE_ZEILEN = {
   'detail.statusJustwatch': 'laut JustWatch',
   'detail.statusSchwester': 'laut Schwester-Shop',
   'detail.statusAnnahme': 'Deutsch angenommen',
-  'detail.statusAnbieter': 'Deutsch laut Anbieter',
   'detail.statusOffen': 'Sprache offen',
   'detail.stand': 'Stand {datum}',
   'detail.standJw': 'JustWatch-Stand {datum}',
@@ -32,7 +31,6 @@ export const TEXTE_ZEILEN = {
   'detail.folgeAb': 'Fg. {n} ab {d}',
   'detail.folgeAbVorlesen': 'Folge {n} ab {d}',
   'detail.folgeAbEtwaVorlesen': 'Folge {n} ab etwa {d}',
-  'detail.merkenAnbieter': 'In den Kalender: {anbieter}',
   'detail.joynAblauf': 'Folge {bereich} nur noch bis {bis}',
   'detail.joynAblaufMehrere': 'Folgen {bereich} nur noch bis {bis}',
   'detail.joynAblaufTitel': 'Joyn nimmt eine Folge heraus, sobald die Folge 20 Nummern später gesendet ist, spätestens am 29. Tag nach der Ausstrahlung um 23:59.',
@@ -44,7 +42,6 @@ export const TEXTE_ZEILEN = {
   'detail.legendeGeschaetzt': '„≈“: Zahl des Werks, beim Anbieter nicht einzeln belegt.',
   'antwort.filmSynchronisiert': 'Deutsch synchronisiert',
   'bereich.offen': 'Weitere Anbieter',
-  'antwort.sprachOffen': 'Anbieter, Sprache offen',
   'kopf.merken': 'Merken',
   'kopf.gemerkt': 'Gemerkt',
   'kopf.kopiert': 'Kopiert',

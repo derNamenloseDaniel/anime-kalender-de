@@ -5563,13 +5563,13 @@
     ]
   },
   {
-    "name": "web/src/lib/i18n-zeilen.ts:30 Objekt-Eigenschaft entfernt 'detail.abVorlesen'",
+    "name": "web/src/lib/i18n-zeilen.ts:29 Objekt-Eigenschaft entfernt 'detail.abVorlesen'",
     "aenderungen": [
       {
         "datei": "web/src/lib/i18n-zeilen.ts",
         "suche": "'detail.abVorlesen': 'ab {d}'",
         "ersetze": "...{}",
-        "zeile": 30
+        "zeile": 29
       }
     ],
     "tests": [
@@ -5581,13 +5581,13 @@
     ]
   },
   {
-    "name": "web/src/lib/i18n-zeilen.ts:31 Objekt-Eigenschaft entfernt 'detail.abEtwaVorlesen'",
+    "name": "web/src/lib/i18n-zeilen.ts:30 Objekt-Eigenschaft entfernt 'detail.abEtwaVorlesen'",
     "aenderungen": [
       {
         "datei": "web/src/lib/i18n-zeilen.ts",
         "suche": "'detail.abEtwaVorlesen': 'ab etwa {d}'",
         "ersetze": "...{}",
-        "zeile": 31
+        "zeile": 30
       }
     ],
     "tests": [

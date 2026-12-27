@@ -73,7 +73,13 @@ gleich('nicht eindeutig: zweiter Tag, „morgen“, gar keiner, Tag nur unter de
   ohne(`${ohneKopf()}\nStand 3. Januar`),
 ], Array(4).fill('ohne'))
 
+gleich('die Meldungszeile „… um 17:55 Uhr“ ist kein zweiter Tag', ohne(ohneKopf('2. Dezember 2026 um 17:55 Uhr'), 'Anime an Silvester'), '2026-12-31')
+gleich('Kopf mit Wochentag, aber ohne Datum: kein Tag von anderswo', ohne(liste('Am Freitag:'), 'Anime an Silvester'), 'ohne')
+gleich('steht die Sendung auch ohne Tag in einer Liste, ist sie nicht eindeutig', ohne(liste('Am 31. Dezember:', [KIKI, 'Am Freitag:', KIKI])), 'ohne')
+
 /* Riegel an der Zeile selbst. */
+const mitHinweis = zitatVon(SILVESTER, KIKI).concat('\nHinweis: Wiederholung vom 24. Dezember 2026 um 09:10 Uhr')
+gleich('die Uhrzeit muss die der Zeile sein', tag(lies(SILVESTER, KIKI, { zitat: mitHinweis, uhrzeit: '09:10' })), 'ohne')
 gleich('nur TV-Zeilen mit passender Uhrzeit', [tag(lies(SILVESTER, KIKI, { art: 'ankuendigung' })), tag(lies(SILVESTER, KIKI, { plattform: 'joyn', sender: null, anbieter: 'Joyn' })), tag(lies(SILVESTER, KIKI, { uhrzeit: null }))], ['ohne', 'ohne', 'ohne'])
 const doppelt = `${KIKI}\n${MARY}`
 gleich('Zitat mit zwei Sendungen oder mit Vortext: kein Tag', [doppelt, `Filme am 31. Dezember 2026:\n${KIKI}`].map((zitat) => tag(lies(SILVESTER, KIKI, { zitat, sprache: 'unklar' }))), ['ohne', 'ohne'])

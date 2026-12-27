@@ -19,6 +19,8 @@ const NETFLIX = 'https://www.netflix.com/title/70234440'
 const DISNEY = 'https://www.disneyplus.com/browse/entity-00000000-kulisse-zebra'
 const ANIME = 'https://www.netflix.com/title/777'
 const FREMD = 'https://www.netflix.com/title/999'
+/* Westlicher Film unter JustWatchs gti (27.12.2026): nur `animationsfilme.json` führt diese Adresse. */
+const FILM = 'https://watch.amazon.de/detail?gti=amzn1.dv.gti.00000000-0000-4000-8000-000000000081'
 
 const zeile = (id: number, url: string, sprachen: string[], plattform: string, titel?: string) => ({
   id,
@@ -48,6 +50,7 @@ const rohfolgen = [
   zeile(5, FREMD, ['Deutsch'], 'primevideo'),
   zeile(6, FREMD, ['Deutsch'], 'primevideo'),
   zeile(7, ANIME, ['Deutsch'], 'netflix', 'Erste Kulissenfolge'),
+  zeile(10, FILM, ['Deutsch'], 'primevideo', 'Testfilm'),
   // Zeile aus dem Bungo-Vorfall (Meldungskopie 24.10.2026, id 18012): vor dem Staffelwechsel-Fix, „Staffel 1“ mit Nummer 5.
   {
     ...zeile(9, 'https://www.amazon.de/dp/B0BZGQZCFT', ['Deutsch'], 'primevideo', 'Die Zukunft ist unvorhersehbar und änderbar'),
@@ -86,6 +89,7 @@ const schreibe = (pfad: string, inhalt: string) => {
 schreibe('rohfolgen.json', JSON.stringify(rohfolgen))
 schreibe('public/data/titles.json', JSON.stringify([anime]))
 schreibe('public/data/cartoons.json', JSON.stringify(cartoons))
+schreibe('public/data/animationsfilme.json', JSON.stringify([{ id: -100900081, titleDe: 'Testfilm', streams: [{ platform: 'primevideo', url: FILM }] }]))
 schreibe('public/data/ohne-synchro.json', '[]')
 schreibe('data/dub-confirmed.yaml', handbelege)
 schreibe('data/cartoon-folgen.json', JSON.stringify({ '-100': { folgen: [{ s: 1, e: 1, en: 'Ausflug zum Leuchtturm' }, { s: 1, e: 2, en: 'Hitch und das Geheimnis' }] } }))
@@ -114,7 +118,7 @@ function pruefeAbhakenNachCommit(): string[] {
   const fehler: string[] = []
   if (existsSync(join(kulisse, 'post.json'))) fehler.push('der Zuordner hat selbst abgehakt — das darf erst nach dem Commit geschehen')
   const gemerkt = (lies(MERKER) as number[]).sort()
-  if (JSON.stringify(gemerkt) !== '[1,2,3,4,7,8,9]') fehler.push(`gemerkt: ${JSON.stringify(gemerkt)}, erwartet [1,2,3,4,7,8,9]`)
+  if (JSON.stringify(gemerkt) !== '[1,10,2,3,4,7,8,9]') fehler.push(`gemerkt: ${JSON.stringify(gemerkt)}, erwartet [1,10,2,3,4,7,8,9]`)
   const vorher = abhaken(200)
   if (vorher.status !== 0 || existsSync(join(kulisse, 'post.json'))) fehler.push('vor der Freigabe abgehakt (Quittung vor dem Commit)')
   if (!existsSync(join(kulisse, MERKER))) fehler.push('Abhaken vor der Freigabe hat den Merker angefasst')
@@ -125,7 +129,7 @@ function pruefeAbhakenNachCommit(): string[] {
   const lauf2 = abhaken(200)
   if (lauf2.status !== 0) fehler.push(`Abhaken endete mit ${lauf2.status}: ${lauf2.stderr.slice(-300)}`)
   const abgehakt = (lies('post.json') as { rohfolgenUebernommen: number[] }).rohfolgenUebernommen.sort()
-  if (JSON.stringify(abgehakt) !== '[1,2,3,4,7,8,9]') fehler.push(`abgehakt: ${JSON.stringify(abgehakt)}, erwartet [1,2,3,4,7,8,9]`)
+  if (JSON.stringify(abgehakt) !== '[1,10,2,3,4,7,8,9]') fehler.push(`abgehakt: ${JSON.stringify(abgehakt)}, erwartet [1,10,2,3,4,7,8,9]`)
   if (existsSync(join(kulisse, FREI))) fehler.push('der Merker bleibt nach erfolgreichem Abhaken liegen')
   return fehler
 }
@@ -136,6 +140,7 @@ try {
   const zugeordnet = lies('data/prime-zugeordnet.json') as Record<string, { titleId: number; folgen: { unsere: number | null }[] }>
   if (zugeordnet[`${NETFLIX}#0`]?.titleId !== -100 && zugeordnet[NETFLIX]?.titleId !== -100) fehler.push('Cartoon-Adresse nicht zugeordnet')
   const unsere = Object.values(zugeordnet).find((z) => z.titleId === -100)?.folgen.map((x) => x.unsere)
+  if (zugeordnet[FILM]?.titleId !== -100900081) fehler.push('Film-Adresse nicht zugeordnet')
   if (JSON.stringify(unsere) !== '[1,2]') fehler.push(`Folgenliste nicht genutzt: ${JSON.stringify(unsere)}`)
   if (zugeordnet[DISNEY]?.titleId !== -987654) fehler.push('Handbeleg-Adresse nicht zugeordnet')
   if (Object.values(zugeordnet).some((z) => z.titleId === -987655)) fehler.push('Anime-Adresse landete im Handbeleg-Weg')

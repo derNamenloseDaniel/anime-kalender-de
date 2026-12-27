@@ -1405,3 +1405,5 @@ pipeline/check-bereich-begrenzen.ts
 pipeline/check-reiter-stelle.ts
 pipeline/check-lesung-bis-zum-termin.ts
 pipeline/check-termin-nur-katalog.ts
+pipeline/check-pruef-filme.ts
+pipeline/check-pruefliste-filme-lauf.ts

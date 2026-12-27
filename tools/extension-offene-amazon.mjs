@@ -46,7 +46,7 @@ import { mitSchwesterAdressen, schwesterSeiten } from './prime-schwester-seiten.
 import { leseZugeordnet } from '../pipeline/lib/prime-meldung-riegel.ts'
 import { todayIso } from '../shared/time.ts'
 import { verdachtsFelder, verdachtHinweis, verdachtsfaelle } from './verdacht.mjs'
-import { ausgeblendet, brauchtUrteil, eintragsInfo, ladeBestand, ladeCartoons, nachRang, regeln, wartet } from './pruef-bestand.mjs'
+import { ausgeblendet, brauchtUrteil, eintragsInfo, ladeBestand, ladeCartoons, ladeFilme, nachRang, regeln, wartet } from './pruef-bestand.mjs'
 import { nachschlagVon } from './prime-nachschlag.mjs'
 import { kennung, listenName, mitTeilnummer, suchbegriffAus } from './prime-liste-namen.mjs'
 /**
@@ -126,10 +126,11 @@ const primeSeite = (s) => {
 }
 
 const mitCartoons = [...titel, ...ladeCartoons(wurzel)]
+const alleTitel = [...mitCartoons, ...ladeFilme(wurzel, 'primevideo', mitCartoons, verdaechtig)]
 
 /** Alle unsere Einträge je Amazon-Kennung — auch die schon beantworteten. */
 const jeAsin = new Map()
-for (const t of mitCartoons) {
+for (const t of alleTitel) {
   for (const s of t.streams ?? []) {
     if (s.platform !== 'primevideo') continue
     const seite = primeSeite(s)
@@ -140,7 +141,7 @@ for (const t of mitCartoons) {
 }
 
 /* Belegte Titelseite aus `erneut-melden.yaml` für einen Titel ohne Prime-Weg: Ohne sie hätte er keine Zeile (20763, Issue 8043). */
-for (const t of mitCartoons) {
+for (const t of alleTitel) {
   const v = verdaechtig.get(t.id)
   const asin = v?.wiedervorlage && v.url && kennung(v.url)
   if (!asin || (t.streams ?? []).some((s) => s.platform === 'primevideo')) continue

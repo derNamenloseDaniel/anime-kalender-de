@@ -8,12 +8,15 @@
  * - Die Zeit der kommenden Folgen ändert sich erst, wenn die zwei jüngsten gestempelten Tage sich einig sind: Eine
  *   einzelne verspätete Folge (Apothekerin 20.11., 17:40) verschiebt nichts.
  * - Stempel aus der Woche einer Zeitumstellung zählen nicht (`cr-zeit-woche.ts`).
+ * - Eine geänderte Zeit trägt ihre Quelle: Die Serienseite kommt an den Termin, wenn er sie noch nicht nennt.
  */
 import { expandEvents } from '../../shared/logic.ts'
 import type { Release, ReleaseEvent, Schedule } from '../../shared/types.ts'
 import type { CrSerie, CrStaffel } from './crunchyroll-dub.ts'
 import { nachBerlin } from './crunchyroll-termine.ts'
 import { inUmstellungswoche } from './cr-zeit-woche.ts'
+import { kennungAusPfad } from './cr-kennung-gedaechtnis.ts'
+import { quellenName } from './meldungen.ts'
 
 /** Ab dieser Abweichung in Minuten gilt ein Stempel als andere Uhrzeit. */
 const AB_MINUTEN = 30
@@ -60,6 +63,15 @@ function neueRegelzeit(stempel: Map<number, Stempel>, bisher: string, nach: stri
   return anders(letzter.zeit, bisher) && anders(vorletzter.zeit, bisher) ? letzter : undefined
 }
 
+/** Die Serienseite, deren Katalog die Zeit nennt, in `sources` und (nach `quellenPflegen`) in `quellen`; eine andere Schreibweise derselben Serie genügt. */
+function belegeMitSerienseite(release: Release, serie: CrSerie): void {
+  if (release.sources.some((u) => kennungAusPfad(u) === kennungAusPfad(serie.url))) return
+  release.sources = [...release.sources, serie.url]
+  if (!release.quellen) return
+  const seite = { url: serie.url, name: quellenName(serie.url), gesehenAm: serie.geprueftAm, stand: 'aktuell' as const }
+  release.quellen = [...release.quellen.filter((q) => q.url !== serie.url), seite]
+}
+
 /** Setzt `time` und `zeiten` eines Handtermins nach dem Katalog; gibt die Zahl der Folgen mit neuer Uhrzeit zurück. */
 export function setzeHandZeit(release: Release, serie: CrSerie): number {
   const s: Schedule = release.schedule
@@ -82,6 +94,7 @@ export function setzeHandZeit(release: Release, serie: CrSerie): number {
     else zeiten[nr] = soll
   }
   if (!geaendert) return 0
+  belegeMitSerienseite(release, serie)
   s.time = regel
   if (Object.keys(zeiten).length) s.zeiten = zeiten
   else delete s.zeiten

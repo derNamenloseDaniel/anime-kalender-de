@@ -19,14 +19,16 @@ function pruefe(name: string, ist: unknown, soll: unknown): void {
 /* Freitage in der Winterzeit: 15:00Z = 16:00, 16:00Z = 17:00 Berlin. */
 const TAGE = ['2026-11-06', '2026-11-13', '2026-11-20', '2026-11-27', '2026-12-04']
 const utc = (tag: string, zeit: string) => `${tag}T${String(Number(zeit.slice(0, 2)) - 1).padStart(2, '0')}:${zeit.slice(3)}:00Z`
+const MELDUNG = 'https://www.anisearch.de/news/anime/1'
+const SEITE = 'https://www.crunchyroll.com/de/series/GABC1/k'
 type Folge = { nummer?: number; laufend?: number; verfuegbarAb?: string }
 const block = (folgen: Folge[]) => ({ name: 'S', deutscheFolgen: folgen.map((f, i) => ({ guid: `g${i}`, ...f })) })
 const serie = (folgen: Folge[], katalog = 'de', weitere: Folge[][] = []) =>
-  ({ url: 'u', katalog, staffeln: [block(folgen), ...weitere.map(block)] }) as unknown as CrSerie
+  ({ url: SEITE, geprueftAm: '2026-12-14', katalog, staffeln: [block(folgen), ...weitere.map(block)] }) as unknown as CrSerie
 /** Folge i am Freitag i mit der Uhrzeit `zeiten[i]` (leer: ohne Stempel), gezählt ab 49 und nach Stelle. */
 const folgen = (...zeiten: (string | undefined)[]): Folge[] => zeiten.map((z, i) => ({ nummer: 49 + i, laufend: i + 1, ...(z ? { verfuegbarAb: utc(TAGE[i]!, z) } : {}) }))
 const termin = (schedule: Partial<Schedule> = {}, mehr: Partial<Release> = {}): Release =>
-  ({ slug: 'hand', titleId: 900001, name: 'K', platform: 'crunchyroll', releaseType: 'weekly', schedule: { firstEpisodeDate: TAGE[0]!, time: '17:00', episodeCount: 6, ...schedule }, ...mehr }) as Release
+  ({ slug: 'hand', titleId: 900001, name: 'K', platform: 'crunchyroll', releaseType: 'weekly', sources: [MELDUNG], schedule: { firstEpisodeDate: TAGE[0]!, time: '17:00', episodeCount: 6, ...schedule }, ...mehr }) as Release
 const zeitenDer = (r: Release) => expandEvents(r).map((e) => e.time)
 function lauf(r: Release, s: CrSerie): [number, string[]] {
   return [setzeHandZeit(r, s), zeitenDer(r) as string[]]
@@ -113,6 +115,22 @@ pruefe('jüngste Tage, nicht höchste Nummern', verdreht.schedule.time, '16:00')
 const halb = termin({ observed: { 1: TAGE[0]!, 2: TAGE[1]!, 3: TAGE[1]! } })
 setzeHandZeit(halb, serie(folgen('16:00', '16:00')))
 pruefe('zweite Folge des jüngsten Tages ohne Stempel bleibt', expandEvents(halb).find((e) => e.episode === 3)?.time, '17:00')
+
+/* Die Quelle der neuen Zeit: Die Serienseite steht danach am Termin, einmal und nur bei einer Änderung. */
+const quellenNach = (mehr: Partial<Release>, zeit = '16:00') => {
+  const r = termin({}, mehr)
+  setzeHandZeit(r, serie(folgen(zeit, zeit)))
+  return [r.sources, r.quellen]
+}
+const alt = { url: MELDUNG, name: 'anisearch.de', gesehenAm: '2026-10-01', stand: 'aktuell' as const }
+const neueSeite = { url: SEITE, name: 'crunchyroll.com', gesehenAm: '2026-12-14', stand: 'aktuell' as const }
+pruefe('geänderte Zeit: die Serienseite kommt zu den Quellen', quellenNach({}), [[MELDUNG, SEITE], undefined])
+pruefe('… auch in die Herkunftsangaben, mit dem Tag der Katalogprüfung', quellenNach({ quellen: [alt] }), [[MELDUNG, SEITE], [alt, neueSeite]])
+pruefe('… und löst dort ihren überholten Eintrag ab', quellenNach({ quellen: [{ ...neueSeite, stand: 'vermutlich-ueberholt' }, alt] }), [[MELDUNG, SEITE], [alt, neueSeite]])
+const kurz = 'https://www.crunchyroll.com/de/series/GABC1'
+pruefe('dieselbe Serie in anderer Schreibweise: keine zweite Adresse', quellenNach({ sources: [kurz], quellen: [alt] }), [[kurz], [alt]])
+pruefe('andere Serie desselben Anbieters zählt nicht', quellenNach({ sources: [`${kurz}2`] })[0], [`${kurz}2`, SEITE])
+pruefe('ohne Änderung keine neue Quelle', quellenNach({}, '17:00'), [[MELDUNG], undefined])
 
 if (fehler) {
   console.error(`✖ check-cr-zeit-hand: ${fehler} von ${faelle} Fällen verletzt`)

@@ -167,7 +167,7 @@ function DiscZeileGross({ tag, p, unten }: { tag: Tag; p: MonatProps; unten: boo
       <button
         type="button"
         data-monatsdisc
-        className={`ak-tz-tvzeile flex cursor-pointer items-center gap-1.5 rounded-md text-xs font-bold text-ak-leise hover:underline ${TREFFER_24_HOCH}`}
+        className={`ak-tz-tvzeile ak-tz-disczeile flex cursor-pointer items-center gap-1.5 rounded-md text-xs font-bold text-ak-leise hover:underline ${TREFFER_24_HOCH}`}
         aria-label={label}
       >
         <DiscZeichen />

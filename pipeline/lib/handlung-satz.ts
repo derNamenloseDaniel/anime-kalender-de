@@ -12,7 +12,7 @@ export const HANDLUNG_SATZ_ORDNER = 'data/curated/ein-satz-handlung'
 export const SATZ_MAX = 160
 
 export interface EinSatz {
-  /** Kennung des Titels; negativ = Cartoon (`cartoons.json`). */
+  /** Kennung des Titels; negativ = Cartoon (`cartoons.json`) oder westlicher Film (`animationsfilme.json`). */
   id: number
   satz: string
   /** Quellenfamilien, aus denen die Fakten stammen (z. B. `Wikipedia`, `aniSearch`). */

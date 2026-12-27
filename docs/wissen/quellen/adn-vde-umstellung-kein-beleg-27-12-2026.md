@@ -6,7 +6,7 @@ Am 03.12.2026 setzte ADN bei 509 alten Folgen in 10 Reihen auf einen Schlag `vde
 
 **Freigabe:** Belegt eine zweite Quelle oder der Player den Ton, kommen die Videokennungen nach `freigegeben` in `data/adn-ungeklaert.json`. Freigegeben sind Dragon Hatchling (1347: ADN-News vom 01.08. und 15.10.2026 zur deutschen Synchro) und I Parry Everything (1207: ADN-News vom 02.11.2026 „jetzt auf Deutsch“).
 
-**Handbeleg** (`pipeline/lib/handbeleg-adn-sprung.ts`): Ein ADN-Ja ab dem Tag des Sprungs zählt nur mit „Player“ in der `note`, einem Artikel oder einer `zweiteQuelle`, die nicht ADNs Schnittstelle ist. Auch „Tonspuren: ja, de“ aus der Erweiterung ist bei ADN keine Messung, sie liest dieselbe Schnittstelle. Der Bau überliest solche Zeilen; `check:handbelege` bricht bei von Hand geschriebenen ab und warnt bei gemeldeten.
+**Handbeleg** (`pipeline/lib/handbeleg-adn-sprung.ts`): Ein ADN-Ja ab dem Tag des Sprungs zählt nur mit einer Messung im Player („im Player gemessen“ in der `note`), einem Artikel mit Adresse oder einer `zweiteQuelle`, die nicht wieder ADN selbst ist (Schnittstelle, Katalog, Titelseite). „Im Player nicht gemessen“ oder „Prüfung im Player steht aus“ ist keine Messung. Auch „Tonspuren: ja, de“ aus der Erweiterung ist bei ADN keine Messung, sie liest dieselbe Schnittstelle. Der Bau überliest solche Zeilen; `check:handbelege` bricht bei von Hand geschriebenen ab und warnt bei gemeldeten.
 
 **Zwei Nebenwege geschlossen:** Der Katalogabgleich (`belegeAdnUeberKatalog`) und der ADN-Weg am Cartoon (`adnShowsLesen`) lasen `adn-catalog.json` ohne diese Regel. Am 27.12. betraf das keinen Titel.
 

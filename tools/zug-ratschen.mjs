@@ -25,7 +25,7 @@ export const BAU_BETREFF = 'chore(data): Bestand neu gebaut'
 /**
  * Jede Grenzdatei, die der Bestandsbau senkt, mit ihrem Wächter (Vollständigkeit gegen commit-data.sh: zug-ratschen.test.mjs).
  * `args(stand, grenze)`: Ordner mit dem zusammengeführten Stand und dessen Grenzdatei; `konfig`: Datei, die der Wächter lädt, ohne sie zu importieren.
- * Wächter in TypeScript lesen den Ordner aus AK_ROOT.
+ * `daten`: Er misst die Daten selbst. Wächter in TypeScript lesen den Ordner aus AK_ROOT.
  */
 export const RATSCHEN = {
   'tools/umfang-grenzen.json': { skript: 'tools/umfang-pruefen.mjs', args: (stand) => ['--wurzel', stand] },
@@ -35,8 +35,8 @@ export const RATSCHEN = {
   'tools/stumme-pfade-grenzen.json': { skript: 'tools/stumme-pfade.mjs', konfig: 'eslint.stumm.config.js', args: (stand, grenze) => ['--wurzel', stand, '--git', stand, '--grenzen', grenze] },
   'tools/uhr-in-tests-grenzen.json': { skript: 'tools/uhr-in-tests.mjs', args: (stand, grenze) => ['--quelle', stand, '--grenzen', grenze] },
   'tools/heute-utc-grenzen.json': { skript: 'tools/heute-utc.mjs', args: (stand, grenze) => ['--quelle', stand, '--grenzen', grenze] },
-  'tools/kalender-plausibilitaet-grenzen.json': { skript: 'pipeline/check-kalender-plausibilitaet-bestand.ts', konfig: 'tsconfig.json', args: () => [] },
-  'tools/erstausgabe-abruf-grenze.json': { skript: 'pipeline/check-erstausgabe-ankuendigung-bestand.ts', konfig: 'tsconfig.json', args: () => [] },
+  'tools/kalender-plausibilitaet-grenzen.json': { skript: 'pipeline/check-kalender-plausibilitaet-bestand.ts', konfig: 'tsconfig.json', daten: true, args: () => [] },
+  'tools/erstausgabe-abruf-grenze.json': { skript: 'pipeline/check-erstausgabe-ankuendigung-bestand.ts', konfig: 'tsconfig.json', daten: true, args: () => [] },
 }
 export const istGrenzdatei = (datei) => Object.hasOwn(RATSCHEN, datei)
 
@@ -82,8 +82,8 @@ export function hebtAn(git, commits) {
 
 /** Frist je Wächter; gemessen am 26.12.2026: der längste (stumme Pfade) 47 s. Der Job hat 10 Minuten. */
 const FRIST_S = 180
-/** Ordner von main, die kein Wächter aus seinem eigenen Stand liest: Er misst den zusammengeführten. */
-const OHNE = ['data', 'public', 'docs', 'daniel-zum-abarbeiten']
+/** Daten und Doku, über 600 MB: Nur Wächter mit `daten` lesen sie, und nur im Stand. Listet ein anderer dort eine Datei, scheitert er am Lesen, also keine Abfahrt. */
+const OHNE = ['data', 'public/data', 'public/og', 'docs', 'daniel-zum-abarbeiten']
 /** Der zusammengeführte Stand, wie ihn ein Befehl in der Kapsel sieht: nur lesbar. */
 const STAND = '/mnt/quelle'
 /** AK_ROOT für die Wächter in TypeScript. Der Stand gehört dort einem anderen Benutzer; ohne die Freigabe liest git ihn nicht. */
@@ -115,8 +115,8 @@ function miss(kapsel, datei) {
   }
 }
 
-/** Kapsel, die den Stand `kopf` als Quelle sieht: eigenes Repo in `ordner` mit den Objekten des Klons, ohne dessen Git-Konfiguration. `main` steht dort als origin/main. */
-function richteEin(git, ordner, kopf, main) {
+/** Kapsel, die den Stand `kopf` als Quelle sieht: eigenes Repo in `ordner` mit den Objekten des Klons, ohne dessen Git-Konfiguration und ohne die Ordner `ohne`. `main` steht dort als origin/main. */
+function richteEin(git, ordner, { kopf, main, ohne }) {
   const unter = (name) => {
     mkdirSync(join(ordner, name))
     return join(ordner, name)
@@ -125,7 +125,7 @@ function richteEin(git, ordner, kopf, main) {
   // Die Bühne fragt git nur nach Pfaden im Klon; ganz ausgeschrieben gelten sie in jedem Ordner
   const pfadImKlon = ([befehl, ...rest]) => git([befehl, '--path-format=absolute', ...rest])
   const buehne = neueBuehne({ git: pfadImKlon, ordner: unter('stand'), wurzel })
-  buehne.checkeAus(kopf)
+  buehne.checkeAus(kopf, { ohne })
   buehne.merkeZweig('main', main)
   return neueKapsel({ buehne, ordner: unter('kapsel'), wurzel })
 }
@@ -136,7 +136,7 @@ export function rechneNach(git, kopf, dateien) {
   let kapsel = null
   try {
     const main = git(['rev-parse', 'origin/main']).trim()
-    kapsel = richteEin(git, ordner, kopf, main)
+    kapsel = richteEin(git, ordner, { kopf, main, ohne: dateien.some((d) => RATSCHEN[d].daten) ? [] : OHNE })
     kapsel.stelle(main, { ohne: OHNE })
     const pfade = [...new Set(dateien.flatMap((d) => werkzeugDateien(join(kapsel.ort().werk, 'stand'), RATSCHEN[d])))]
     const anders = git(['diff', '--no-renames', '--name-only', main, kopf, '--', ...pfade]).split('\n').filter(Boolean)

@@ -15,7 +15,7 @@ import { spawnSync } from 'node:child_process'
 import { chmodSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
-import { testUmgebung } from './zug-tests-buehne.mjs'
+import { ohneOrdner, testUmgebung } from './zug-tests-buehne.mjs'
 
 /** Benutzer und Gruppe „nobody“; als Zahl, damit kein Eintrag in /etc/passwd nötig ist. */
 export const FREMDER = 65534
@@ -202,7 +202,7 @@ const auschecken = (sha, mitPaketen, ohne) => [
   'echo node_modules > .git/info/exclude',
   'echo /mnt/quelle/.git/objects > .git/objects/info/alternates',
   'if [ -f /mnt/quelle/.git/shallow ]; then cp /mnt/quelle/.git/shallow .git/shallow; fi',
-  ...(ohne.length > 0 ? [`git sparse-checkout set --no-cone '/*' ${ohne.map((o) => `'!/${o}/'`).join(' ')}`] : []),
+  ...(ohne.length > 0 ? [`git ${ohneOrdner(ohne).map((a) => `'${a}'`).join(' ')}`] : []),
   `git checkout -q --detach ${sha}`,
   'stand=$(git status --porcelain)',
   'if [ -n "$stand" ]; then echo "Stand unvollständig ausgecheckt" >&2; exit 1; fi',

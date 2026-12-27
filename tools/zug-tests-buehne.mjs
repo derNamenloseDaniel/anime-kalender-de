@@ -66,6 +66,9 @@ function entferne(pfad) {
   else if (s !== undefined) rmSync(pfad, { recursive: true, force: true })
 }
 
+/** Aufruf von git, nach dem `checkout` die Ordner `ohne` weglässt (Pfade ab der Wurzel). */
+export const ohneOrdner = (ohne) => ['sparse-checkout', 'set', '--no-cone', '/*', ...ohne.map((o) => `!/${o}/`)]
+
 /** `node_modules` in `woher`, wenn die Paketliste dort dieselbe Fassung ist, sonst null. */
 const eigenePakete = (fassung, woher) => {
   const [liste, ordnerDort] = [join(woher, 'package-lock.json'), join(woher, 'node_modules')]
@@ -93,8 +96,9 @@ export function neueBuehne({ git, ordner, wurzel, installieren = npmCi }) {
     const flach = ausKlon('shallow')
     if (existsSync(flach)) copyFileSync(flach, join(ordner, '.git', 'shallow'))
   }
-  const checkeAus = (sha) => {
+  const checkeAus = (sha, { ohne = [] } = {}) => {
     anlegen()
+    if (ohne.length > 0) gitOk(ordner, ohneOrdner(ohne))
     gitOk(ordner, ['checkout', '-q', '--force', '--detach', sha])
     gitOk(ordner, ['clean', '-fdq'])
     // Ein leerer Status belegt den vollständigen Stand, der Exit von `git checkout` allein nicht
@@ -130,7 +134,7 @@ export function neueBuehne({ git, ordner, wurzel, installieren = npmCi }) {
       const committer = kopfzeilen.find((z) => z.startsWith('committer ')) ?? ''
       return { eltern: kopfzeilen.filter((z) => z.startsWith('parent ')).map((z) => z.slice(7)), zeitMs: Number(/ (\d+) [+-]\d{4}$/.exec(committer)?.[1]) * 1000 }
     },
-    /** Stellt nur die Dateien von `sha` auf die Platte, ohne Pakete; Reste sind danach weg. */
+    /** Stellt nur die Dateien von `sha` auf die Platte, ohne Pakete und ohne die Ordner `ohne`; Reste sind danach weg. */
     checkeAus,
     /** Trägt `sha` als `origin/<name>` ein: Eine Prüfung, die gegen main vergleicht, sucht es unter diesem Namen. */
     merkeZweig: (name, sha) => void gitOk(ordner, ['update-ref', `refs/remotes/origin/${name}`, sha]),

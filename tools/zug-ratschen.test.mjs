@@ -108,17 +108,17 @@ console.log('Ordner und Umgebung des Wächters')
   /** Ersatzwächter: meldet, was er sieht, und scheitert, damit die Meldung im Grund steht. */
   const MELDER = [
     "import { execFileSync } from 'node:child_process'",
-    "import { existsSync, readFileSync, readdirSync } from 'node:fs'",
+    "import { readFileSync, readdirSync } from 'node:fs'",
     "const i = process.argv.indexOf('--quelle') + 1",
     "const stand = process.argv[i]",
     "const git = (...a) => execFileSync('git', ['-C', stand, ...a], { encoding: 'utf8', timeout: 20000 }).trim()",
-    "const sicht = { variablen: Object.keys(process.env).sort(), main: git('rev-parse', 'origin/main'), kopf: git('rev-parse', 'HEAD'), akRoot: process.env.AK_ROOT === stand, ordner: process.cwd(), cwd: readdirSync('.').sort(), stand: existsSync(stand + '/data/nur-stand.txt') && readFileSync(stand + '/tools/zug.mjs', 'utf8'), grenze: process.argv.at(-1) === stand + '/tools/heute-utc-grenzen.json' }",
+    "const sicht = { variablen: Object.keys(process.env).sort(), main: git('rev-parse', 'origin/main'), kopf: git('rev-parse', 'HEAD'), akRoot: process.env.AK_ROOT === stand, ordner: process.cwd(), cwd: readdirSync('.').sort(), stand: readFileSync(stand + '/tools/zug.mjs', 'utf8'), public: readdirSync(stand + '/public'), ordnerDesStands: readdirSync(stand).filter((o) => o !== '.git').sort(), grenze: process.argv.at(-1) === stand + '/tools/heute-utc-grenzen.json' }",
     "console.error('erste Zeile ohne Urteil\\nFEHLER ' + JSON.stringify(sicht) + '\\nhöchstens zwei ' + 'x'.repeat(900) + '\\nhöchstens drei')",
     'process.exit(1)',
   ].join('\n')
   const w = welt(path.join(wurzel, 'w1'), {
     waechter: [],
-    basis: { [WAECHTER]: MELDER, [GRENZE]: '{ "erlaubt": 2 }\n', [path.posix.join('data', 'nur-stand.txt')]: 'x\n', 'docs/a.md': 'x\n', 'public/a.txt': 'x\n', 'daniel-zum-abarbeiten/a.md': 'x\n', 'shared/a.ts': '\n' },
+    basis: { [WAECHTER]: MELDER, [GRENZE]: '{ "erlaubt": 2 }\n', [path.posix.join('data', 'nur-stand.txt')]: 'x\n', 'docs/a.md': 'x\n', 'public/a.txt': 'x\n', [path.posix.join('public', 'data', 'a.txt')]: 'x\n', 'daniel-zum-abarbeiten/a.md': 'x\n', 'shared/a.ts': '\n' },
     zug: { 'tools/zug.mjs': 'aus dem Zug\n' },
   })
   const mainKopf = w.aufMain({ [GRENZE]: '{ "erlaubt": 1 }\n' })
@@ -136,11 +136,20 @@ console.log('Ordner und Umgebung des Wächters')
   pruefe('der Wächter sieht nur die Variablen der Kapsel und seine eigenen, AK_ROOT zeigt auf den Stand', s.variablen?.join() === erlaubt.join() && s.akRoot === true, grund)
   pruefe('git im Stand: Kopf ist der zusammengeführte, origin/main der von main', s.kopf === kopf && s.main === mainKopf && kopf !== mainKopf, s)
   pruefe('er liest den zusammengeführten Stand und dessen Grenzdatei', s.stand === 'aus dem Zug\n' && s.grenze === true, s)
-  pruefe('er läuft im Code von main: ohne Daten, Doku und ohne Datei des Zugs', s.cwd?.join() === '.git,.gitignore,node_modules,package-lock.json,package.json,shared,tools', s.cwd)
+  pruefe('er läuft im Code von main, ohne Daten und Doku', s.cwd?.join() === '.git,.gitignore,node_modules,package-lock.json,package.json,public,shared,tools', s.cwd)
   pruefe('Grund: höchstens zwei Zeilen mit dem Verstoß, gekürzt auf 600 Zeichen', /^höchstens zwei x+$/.test(rest) && meldung.length === 600, rest)
   pruefe('schon der Aufruf der Kapsel trägt kein Token', sudo.umgebung().some((z) => z.startsWith('PATH=')) && !sudo.umgebung().some((z) => /TOKEN|SECRET|^GITHUB_/.test(z)), sudo.umgebung())
   pruefe('er steht im Werk der Kapsel', s.ordner === '/mnt/werk', s.ordner)
   pruefe('Messordner ist weg', !readdirSync(wurzel).some((o) => /^zug-ratschen-(?!test)/.test(o)), readdirSync(wurzel))
+
+  pruefe('ohne Daten und Doku auf der Platte, die er nicht liest', s.ordnerDesStands?.join() === '.gitignore,package-lock.json,package.json,public,shared,tools,web' && s.public?.join() === 'a.txt', s)
+
+  const mitDaten = Object.entries(RATSCHEN).filter(([, r]) => r.skript.endsWith('.ts'))
+  const LIEST = "import { readFileSync } from 'node:fs'\nfor (const p of ['/data/nur-stand.txt', '/public/data/a.txt']) if (readFileSync(process.env.AK_ROOT + p, 'utf8') !== 'x\\n') process.exit(1)\n"
+  for (const [grenze, { skript }] of mitDaten) {
+    const gemessen = rechneNach(w.git, w.aufMain({ [skript]: LIEST, 'tsconfig.json': '{}\n' }), [grenze])
+    pruefe(`${grenze}: dieser Wächter findet die Daten im Stand`, mitDaten.length === 2 && gemessen === '', gemessen)
+  }
 
   const mitWaechter = (text) => rechneNach(w.git, w.aufMain({ [WAECHTER]: text }), [GRENZE])
   const drei = mitWaechter("console.error('höchstens eins\\nhöchstens zwei\\nhöchstens drei')\nprocess.exit(1)\n")

@@ -7451,6 +7451,18 @@
   ],
   "yaiba-samurai-legend-prosieben-maxx": [
     {
+      "url": "https://www.anime2you.de/news/1075001/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1081768/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.tvspielfilm.de/tv-programm/sendungen/?filter=1&order=time&date=2026-11-13",
       "name": "tvspielfilm.de",
       "gesehenAm": "2026-11-13",
@@ -7575,6 +7587,24 @@
     }
   ],
   "one-piece-whole-cake-island-prosieben-maxx": [
+    {
+      "url": "https://www.anime2you.de/news/1081768/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1084925/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1088255/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    },
     {
       "url": "https://www.tvspielfilm.de/tv-programm/sendungen/?filter=1&order=time&date=2026-11-13",
       "name": "tvspielfilm.de",
@@ -12944,6 +12974,32 @@
       "name": "anime2you.de",
       "gesehenAm": "2026-12-27",
       "sagt": "2026-12-24",
+      "stand": "aktuell"
+    }
+  ],
+  "dragon-ball-daima-toggo-plus-2026-12": [
+    {
+      "url": "https://www.anime2you.de/news/1072212/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1081768/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1084925/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1088255/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
       "stand": "aktuell"
     }
   ]

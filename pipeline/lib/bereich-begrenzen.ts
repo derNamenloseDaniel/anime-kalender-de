@@ -6,12 +6,12 @@
  * Titels deutsch, egal wie der Anbieter zählt (Special eingereiht, Doppelfolge geteilt): Der Bereich endet dann an der Folgenzahl.
  *
  * Die Grenze liegt bei `KAPPUNG_AB_UEBERSCHREITUNG`, wie beim Einlesen der Meldungen. Alle Handbelege seit August (186 Stände der Datei):
- * Lückenlose Bereiche mit 1 oder 2 Folgen mehr waren Zusatzfolgen (FGO Babylonia 22/21, Shiboyugi 12/11, Dorohedoro 13/12, Tokyo Revengers
- * 26/24); ab 12 mehr zählte der Beleg die ganze Serie (Spy × Family 25/12, Haikyu!! To the Top 25/13).
+ * Lückenlose Bereiche mit 1 oder 2 Folgen mehr zählten immer Zusatzfolgen mit (Shiboyugi 12/11, Dorohedoro 13/12, Tokyo Revengers 26/24);
+ * ab 12 mehr zählte der Beleg die ganze Serie (Spy × Family 25/12, Haikyu!! To the Top 25/13).
  */
 import type { StreamLink, Title } from '../../shared/types.ts'
 import { bereicheUeberFolgenzahl, type BelegSonder } from './bereich-folgenzahl.ts'
-import { hoechsteEchteFolge } from './dub-confirmed.ts'
+import { belegeUeberFolgenzahl, hoechsteEchteFolge } from './dub-confirmed.ts'
 import { KAPPUNG_AB_UEBERSCHREITUNG } from './folgenbereiche.ts'
 import { begannVor } from './news-omu.ts'
 import { geteilteAdresse } from './teilseiten.ts'
@@ -48,7 +48,7 @@ export function mitnutzer(t: TitelInReihe, weg: Weg, alle: Iterable<TitelInReihe
 }
 
 /** Der Grund, warum ein Bereich bis Folge `bis` nicht an der Folgenzahl endet und gemeldet bleibt; `undefined`: begrenzen. */
-export function grundGegenBegrenzung(t: TitelInReihe, weg: Weg, bis: number, belege: readonly BelegBereich[], alle: Iterable<TitelInReihe>): string | undefined {
+function grundGegenBegrenzung(t: TitelInReihe, weg: Weg, bis: number, belege: readonly BelegBereich[], alle: Iterable<TitelInReihe>): string | undefined {
   const folgen = t.episodes ?? bis
   const ueber = bis - folgen
   if (ueber >= KAPPUNG_AB_UEBERSCHREITUNG) return `${ueber} Folgen zu viel`
@@ -63,7 +63,7 @@ export function grundGegenBegrenzung(t: TitelInReihe, weg: Weg, bis: number, bel
 }
 
 /**
- * Zählt dieser Handbeleg nur eine Zusatzfolge des Anbieters mit? Dann ist er weder ein Zuordnungsfall (`check-logic-bestand.ts`) noch ein
+ * Zählt dieser Handbeleg nur eine Zusatzfolge des Anbieters mit? Dann ist er weder ein Zuordnungsfall (`zuordnungsfaelle`) noch ein
  * Anlass zum Nachmessen (`tools/verdacht.mjs`): Eine neue Messung ergäbe wieder dieselbe Zahl. Führt die Seite noch einen Titel von uns,
  * bleibt er ein Fall: Die Zusatzfolge gehört dann vermutlich dorthin.
  */
@@ -75,6 +75,12 @@ export function belegBegrenzbar(b: BelegBereich, titel: ReadonlyMap<number, Tite
   const url = b.url ?? t.streams?.find((s) => s.platform === b.platform)?.url ?? ''
   const weg: Weg = { platform: b.platform as Weg['platform'], url, dubRanges: b.dubRanges }
   return !mitnutzer(t, weg, titel.values()).length && !grundGegenBegrenzung(t, weg, bis, [b], titel.values())
+}
+
+/** Handbelege über der Folgenzahl ihres Titels, die jemand zuordnen muss, je als Zeile (`belegeUeberFolgenzahl` ohne die begrenzbaren). */
+export function zuordnungsfaelle(belege: readonly BelegBereich[], titel: readonly TitelInReihe[]): string[] {
+  const nachId = new Map(titel.map((t) => [t.id, t]))
+  return belegeUeberFolgenzahl(belege.filter((b) => !belegBegrenzbar(b, nachId)), new Map(titel.map((t) => [t.id, t.episodes ?? 0])))
 }
 
 export type Begrenzt = { titleId: number; platform: string; bis: number; folgen: number }

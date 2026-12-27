@@ -66,6 +66,16 @@ pruefe('doppelter Cartoon: seine alte Seite führt zur Seite des bleibenden', zu
 pruefe('doppelter Cartoon, bleibender ohne Rohdaten: Panel mit dessen Kennung', zumPanel('doppelt-ohne-ziel-900011', -900012), seite('doppelt-ohne-ziel-900011'))
 pruefe('Zählung: 6 zur Seite, 7 zum Panel', zahl.seite === 6 && zahl.panel === 7, zahl)
 
+/* Titel in Quarantäne (26.12.2026, Miraculous): weder Seite noch Panel, das Panel eines anderen Titels bleibt. Mit Seite geht die Seite vor. */
+const zurueck = mkdtempSync(join(tmpdir(), 'umleitungen-zurueck-'))
+const zurueckZahl = schreibeUmleitungen(zurueck, [{ von: 'a', ak: 31, adresse: '31' }, { von: 'b', ak: 32, adresse: '32' }, { von: 'c', ak: 33, adresse: '33' }], new Set(['33']), new Set([31, 33]))
+const zielIn = (s: string) => /content="0; url=([^"]*)"/.exec(readFileSync(join(zurueck, 't', s, 'index.html'), 'utf8'))?.[1]
+pruefe('zurückgestellter Titel ohne Seite: Datenbank ohne Kennung', zielIn('a') === 'https://anime-kalender.de/#/datenbank', zielIn('a'))
+pruefe('anderer Titel ohne Seite: weiter sein Panel', zielIn('b') === 'https://anime-kalender.de/#/datenbank?t=32', zielIn('b'))
+pruefe('zurückgestellt, aber mit Seite: die Seite', zielIn('c') === 'https://anime-kalender.de/t/33/', zielIn('c'))
+pruefe('Zählung mit Zurückgestellten: 1 zur Seite, 2 zum Panel', zurueckZahl.seite === 1 && zurueckZahl.panel === 2, zurueckZahl)
+rmSync(zurueck, { recursive: true, force: true })
+
 const frisch = mkdtempSync(join(tmpdir(), 'umleitungen-neu-'))
 schreibeUmleitungen(frisch, [{ von: '1', ak: 2, adresse: '2' }], new Set())
 pruefe('ohne Ordner t/: er entsteht', existsSync(join(frisch, 't/1/index.html')))

@@ -1,5 +1,5 @@
 import '../lib/i18n-spaet-news.ts' // Texte dieser Ansicht
-import { Fragment, useMemo, useRef, useState } from 'react'
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { aufmacherAus, gesichterJeTag } from '@shared/news-aufmacher.ts'
 import { NEWS_TAGE } from '@shared/news-fenster.ts'
 import { addDays, todayIso } from '@shared/time.ts'
@@ -10,6 +10,7 @@ import { useLang } from '../lib/i18n.tsx'
 import { AELTERE_SCHRITT_TAGE, type NewsGruppe } from '../lib/news-gruppen.ts'
 import { datumKurz } from '../lib/news-text.ts'
 import { stelleVon, useGemerkteZahl } from '../lib/reiter-stelle.ts'
+import { useBildGezeichnet } from '../lib/use-bild-gezeichnet.ts'
 import { useKachelBilderFrei } from '../lib/use-kachel-bilder.ts'
 import { useNewsAufklappen } from '../lib/use-news-aufklappen.ts'
 import { useNewsListe } from '../lib/use-news-liste.ts'
@@ -20,7 +21,7 @@ import { NewsAusgabe } from './news-ausgabe.tsx'
 import { NewsFilterKnoepfe } from './news-eintrag.tsx'
 import { NewsFavoriten } from './news-favoriten.tsx'
 import { NewsBilderFrei } from './news-kachel.tsx'
-import { KinoKarussell } from './news-kino.tsx'
+import { NewsKino, newsSpaetVorab } from './news-spaet-lazy.tsx'
 import { PatchnotesKnopf } from './PatchnotesKnopf.tsx'
 import { Tooltip } from './ui.tsx'
 
@@ -33,6 +34,23 @@ function useAufmacher(data: Dataset, meldungen: NewsEintrag[] | null) {
   const bereich = useRef<HTMLDivElement>(null)
   const gezeichnet = useKachelBilderFrei(bereich, true)
   return { liste, bereich, frei: gezeichnet || (meldungen !== null && !liste.length) }
+}
+
+/**
+ * Was die Seite zuerst zeigt, und wann der Rest kommt (`news-rest.json`, das Paket `news-spaet.tsx`): sobald das größte Bild zu sehen ist, mit `sofort` (ein Filter) gleich.
+ * `daten`: der Datensatz dazu; der volle geht vor.
+ */
+function useNewsTeile(data: Dataset, aeltere: boolean, sofort: boolean) {
+  const { meldungen, erst, daten: ausschnitt, holeRest } = useNewsMeldungen(data, aeltere)
+  const daten = (data.teil && ausschnitt) || data
+  const { liste: grosse, bereich, frei } = useAufmacher(daten, meldungen)
+  const weiter = useBildGezeichnet(bereich, meldungen !== null) || sofort
+  useEffect(() => {
+    if (!weiter) return
+    void newsSpaetVorab()
+    holeRest()
+  }, [weiter, holeRest])
+  return { meldungen, erst, daten, grosse, bereich, frei }
 }
 
 /**
@@ -64,15 +82,14 @@ export function NewsView({ data, favorites = KEINE, oeffne }: { data: Dataset; f
   const [aeltereTage, zeigeAeltere] = useGemerkteZahl('news-tage', 0)
   const [buendelOffen, setBuendelOffen] = useState<Set<string>>(new Set())
   const grenze = addDays(todayIso(), -NEWS_TAGE - aeltereTage)
-  const meldungen = useNewsMeldungen(data, aeltereTage > 0)
-  const { liste: grosse, bereich, frei } = useAufmacher(data, meldungen)
-  const { verlaeufe, jeArt, tage, aeltereGibtEs } = useNewsListe(data, meldungen, grenze, filter)
+  const { meldungen, erst, daten, grosse, bereich, frei } = useNewsTeile(data, aeltereTage > 0, filter !== null)
+  const { verlaeufe, jeArt, tage, aeltereGibtEs } = useNewsListe(daten, meldungen, grenze, filter, erst)
   const { offen, umschalten } = useNewsAufklappen(oeffne)
   const schalteBuendel = (k: string) => setBuendelOffen((alt) => { const neu = new Set(alt); if (!neu.delete(k)) neu.add(k); return neu })
   const gesichter = useMemo(() => (filter ? undefined : gesichterJeTag(tage, new Set(grosse.map((a) => a.e.titelId)))), [grosse, tage, filter])
   /* Zurück im Reiter: gleich alles, damit die gemerkte Stelle (`reiter-stelle.ts`) schon da ist. */
   const [zurueck] = useState(() => stelleVon('news') !== undefined)
-  const kino = filter ? null : <KinoKarussell data={data} oeffne={oeffne} frei={frei} />
+  const kino = filter ? null : <NewsKino data={daten} oeffne={oeffne} frei={frei} />
 
   return (
     <section className="mx-auto w-full max-w-5xl px-3 py-4">
@@ -100,7 +117,7 @@ export function NewsView({ data, favorites = KEINE, oeffne }: { data: Dataset; f
         {meldungen && meldungen.length > 0 && <Filterleiste setFilter={setFilter} filter={filter} jeArt={jeArt} />}
 
         {!meldungen && <Ladeplatz />}
-        {meldungen && !tage.length && <p className="text-sm text-ak-leise">{t('news.leer')}</p>}
+        {meldungen && !erst && !tage.length && <p className="text-sm text-ak-leise">{t('news.leer')}</p>}
 
         {/* Vor der großen Kachel nur die neueste Ausgabe: Alle auf einmal zu zeichnen hielte am Handy ihr Bild auf. */}
         {(frei || zurueck || filter ? tage : tage.slice(0, 1)).map(([tag, alle], i) => (
@@ -122,9 +139,10 @@ export function NewsView({ data, favorites = KEINE, oeffne }: { data: Dataset; f
           </Fragment>
         ))}
         {!tage.length && kino}
+        {erst && filter && <Ladeplatz />}
       </NewsBilderFrei>
 
-      {aeltereGibtEs && (
+      {!erst && aeltereGibtEs && (
         <button
           type="button"
           onClick={() => zeigeAeltere(AELTERE_SCHRITT_TAGE)}

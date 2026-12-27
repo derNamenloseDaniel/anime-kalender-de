@@ -19,12 +19,16 @@ import { NEWS_TAGE, newsAussage, newsFenster } from '../shared/news-fenster.ts'
 import { baueSaisonKopf } from '../shared/saison-kopf.ts'
 import { baueEntdeckenKopf, baueNewsKopf } from '../shared/start-koepfe.ts'
 import type { NewsEintrag, Release, Title } from '../shared/types.ts'
+import { festeUhr } from '../tools/feste-uhr.ts'
 import { eigeneKennungen, uebersetzteKopie } from '../tools/vite-kennungen.ts'
 import { ansichtPakete, type Paket } from '../tools/vite-vorladen-pakete.ts'
 import { kopfAnsichtBilder } from '../tools/vite-vorladen-bilder.ts'
 import { BANNER_KACHEL_SIZES } from '../web/src/lib/news-bild.ts'
 import { ohneReiterListen, vorladeSkript } from '../tools/vite-vorladen.ts'
 import { TITEL_BLOCK } from '../tools/vite-vorladen-titel.ts'
+import { aufmacherAus } from '../shared/news-aufmacher.ts'
+import { erstReicht, fuegeEin, zaehleErst } from '../shared/news-teil.ts'
+import { teileNewsKopf } from './lib/news-kopf-teilen.ts'
 import { ergaenzeStartKoepfe } from './lib/start-koepfe.ts'
 
 const g = globalThis as Record<string, unknown>
@@ -111,6 +115,40 @@ console.log('\nSchnitt: Meldungen (`shared/news-fenster.ts`)')
   pruefe('die Kopfdatei trägt den Ausschnitt bis zum Stand der Daten und nur dessen Ecchi-Titel', gleich(kopf.news, auswahl) && kopf.titles.map((t) => t.id).join() === '900014', [kopf.news?.length, kopf.titles.map((t) => t.id)])
 }
 
+console.log('\nSchnitt: der Anfang der News (`pipeline/lib/news-kopf-teilen.ts`)')
+{
+  const kino = (datum: string, mehr: object = {}) => ({ art: 'kino', platform: 'kino', datum, ...mehr })
+  const e = (id: number, am: string, beliebt: number, ...m: object[]) => ({ ...meldung(id, am, ...m), beliebt }) as NewsEintrag
+  const ECCHI = [900021, 900022]
+  /* Neueste Ausgabe ist der 25.12.: Vom 26. gibt es nur einen Ecchi-Titel (900021). Groß stehen 900031 bis 900034 aus älteren Tagen; am 27. ist der Termin von 900031 vorbei, 900035 rückt nach.
+     900036 löst am 25.12. eine Meldung vom 14.12. ab, die am 14. nicht mehr mitzählt. 900037 liegt vor dem Fenster und gehört zu nichts. */
+  const alle = [
+    e(900021, '2026-12-26', 40, kino('2027-01-05')), e(900040, '2026-12-25', 0, { art: 'disc' }, { art: 'neu', platform: 'joyn', weiterer: true }), e(900036, '2026-12-25', 0, { art: 'folgen', release: 'r', datum: '2027-02-01' }),
+    e(900041, '2026-12-24', 0, { art: 'disc' }), e(900031, '2026-12-23', 40, kino(HEUTE)), e(900032, '2026-12-23', 39, kino('2027-01-06')), e(900022, '2026-12-22', 0, { art: 'disc' }, { art: 'disc' }),
+    e(900033, '2026-12-20', 38, { art: 'angekuendigt', platform: 'netflix', datum: '2027-01-07' }), e(900034, '2026-12-19', 37, { art: 'angekuendigt', platform: 'netflix', datum: '2027-01-08' }), e(900035, '2026-12-18', 36, kino('2027-01-09')),
+    e(900036, '2026-12-14', 0, { art: 'folgen', release: 'r', datum: '2027-01-01', ersetzt: { datum: '2027-02-01' } }), e(900042, '2026-12-12', 0, { art: 'disc' }), e(900037, '2026-11-01', 0, { art: 'disc' }),
+  ]
+  const ganz = { titles: [titel(900001), ...ECCHI.map((id) => titel(id, { genres: ['Ecchi'] })), titel(900002)], releases: [release(900001, 'kino', '2026-12-20'), release(900002, 'kino', MORGEN), release(900021, 'kino', MORGEN), release(900099, 'kino', MORGEN)], news: alle }
+  const { kopf, rest } = teileNewsKopf(ganz, HEUTE)
+  const erst = kopf.erst!
+  pruefe('im Anfang: ab der neuesten sichtbaren Ausgabe alles, die großen Kacheln beider Tage, der Verlauf', gleich(kopf.news!.map((n) => `${n.titelId} ${n.am.slice(8)}`), ['900021 26', '900040 25', '900036 25', '900031 23', '900032 23', '900033 20', '900034 19', '900035 18', '900036 14']), kopf.news!.map((n) => `${n.titelId} ${n.am.slice(8)}`))
+  pruefe('… und nur die Ecchi-Titel davon, kein Release', gleich(kopf.titles.map((t) => t.id), [900021]) && kopf.releases.length === 0, kopf.titles.map((t) => t.id))
+  pruefe('… der Rest trägt alles andere, beides zusammen ist die ganze Liste in ihrer Reihenfolge', gleich(rest!.news!.map((n) => n.titelId), [900041, 900022, 900042, 900037]) && gleich(fuegeEin(kopf.news!, rest!.news!, erst.plaetze), alle) && gleich(rest!.titles, ganz.titles) && gleich(rest!.releases, ganz.releases), rest!.news!.map((n) => n.titelId))
+  pruefe('gilt am Tag des Baus und am Tag danach', [erst.von, erst.bis, erst.ab].join() === '2026-12-26,2026-12-27,2026-12-25' && gleich(['2026-12-25', HEUTE, MORGEN, '2026-12-28'].map((t) => erstReicht(erst, t)), [false, true, true, false]))
+  pruefe('zählt die Filme des Karussells ohne Ecchi und ohne unbekannte Titel', erst.kino === 2, erst.kino)
+  for (const tag of [HEUTE, MORGEN]) for (const weg of [new Set<number>(), new Set(ECCHI)]) {
+    const grosse = (liste: NewsEintrag[]) => aufmacherAus(liste, tag, (id) => weg.has(id)).map((a) => a.e.titelId)
+    pruefe(`dieselben großen Kacheln wie aus allen Meldungen (${tag}, Ecchi ${weg.size ? 'aus' : 'an'})`, gleich(grosse(kopf.news!), grosse(alle)) && grosse(alle).length === 4, [grosse(kopf.news!), grosse(alle)])
+  }
+  pruefe('… und sie unterscheiden sich zwischen den Tagen', !gleich(aufmacherAus(alle, HEUTE).map((a) => a.e.titelId), aufmacherAus(alle, MORGEN).map((a) => a.e.titelId)))
+  const zahl = (grenze: string, mitEcchi: boolean) => Object.fromEntries([...zaehleErst(erst, grenze, mitEcchi)].sort())
+  pruefe('Zahlen an den Filtern: jede Meldung im Fenster, ohne die abgelöste und ohne Ecchi', gleich(zahl('2026-12-12', false), { angekuendigt: 2, disc: 3, folgen: 1, kino: 3, neuBei: 1 }), zahl('2026-12-12', false))
+  pruefe('… mit Ecchi deren dazu', gleich(zahl('2026-12-12', true), { angekuendigt: 2, disc: 5, folgen: 1, kino: 4, neuBei: 1 }), zahl('2026-12-12', true))
+  pruefe('… am Tag danach fällt der älteste Tag heraus', gleich(zahl('2026-12-13', false), { angekuendigt: 2, disc: 2, folgen: 1, kino: 3, neuBei: 1 }), zahl('2026-12-13', false))
+  const nurEcchi = { ...ganz, news: alle.filter((n) => ECCHI.includes(n.titelId)) }
+  pruefe('ohne sichtbare Meldung bleibt die Datei ganz', teileNewsKopf(nurEcchi, HEUTE).kopf === nurEcchi && teileNewsKopf(nurEcchi, HEUTE).rest === undefined && teileNewsKopf({ ...ganz, news: [] }, HEUTE).rest === undefined)
+}
+
 console.log('\nAuswahl der Kinofilme (`shared/kino-filme.ts`)')
 {
   const filme = (...r: Release[]) => kinoFilmeAus(r, HEUTE).map((f) => `${f.titelId} ${f.start}${f.bis ? ` bis ${f.bis}` : ''}`)
@@ -167,7 +205,8 @@ console.log('\nSeitenbau: Dateien')
     for (const [n, d] of Object.entries({ titles: TITEL, empfehlung: POOL })) writeFileSync(join(ordner, `${n}.json`), JSON.stringify(d))
     pruefe('mit allen Quellen beide', gleich(ergaenzeStartKoepfe(ordner), ['news', 'entdecken']))
     const lies = (n: string) => JSON.parse(readFileSync(join(ordner, `${n}.json`), 'utf8'))
-    pruefe('geschrieben ist der Schnitt', gleich(lies('news-kopf'), newsKopf) && lies('entdecken-kopf').titles.length === 24)
+    const { kopf, rest } = teileNewsKopf(newsKopf, HEUTE)
+    pruefe('geschrieben ist der Schnitt, bei den News in zwei Dateien', gleich(lies('news-kopf'), kopf) && gleich(lies('news-rest'), rest) && lies('entdecken-kopf').titles.length === 24)
   } finally {
     rmSync(ordner, { recursive: true, force: true })
   }
@@ -182,15 +221,16 @@ console.log('\nSeitenbau: beide Kopien tragen die Kopfdateien mit unseren Kennun
     for (const d of [quelle, join(wurzel, 'data'), join(wurzel, 'dist')]) mkdirSync(d, { recursive: true })
     for (const [n, d] of Object.entries({ 'titles-core': [titel(5)], releases: [release(5, 'kino', HEUTE)], news: [{ titelId: 5, am: HEUTE, meldungen: [] }], meta: STAND })) writeFileSync(join(quelle, `${n}.json`), JSON.stringify(d))
     writeFileSync(join(wurzel, 'data/kennungen.json'), JSON.stringify({ titel: [[1, 5, 0]] }))
-    const lies = (ordner: string) => (existsSync(join(ordner, 'news-kopf.json')) ? readFileSync(join(ordner, 'news-kopf.json'), 'utf8') : '{}')
+    const lies = (ordner: string, name = 'news-kopf') => (existsSync(join(ordner, `${name}.json`)) ? readFileSync(join(ordner, `${name}.json`), 'utf8') : '{}')
     const kopie = uebersetzteKopie(wurzel)
     const kopf = JSON.parse(lies(kopie)) as { titles?: Title[]; releases?: Release[]; news?: NewsEintrag[] }
-    pruefe('die Kopie, an der die Kennungen gerechnet werden', kopf.titles?.[0]?.id === 1 && kopf.releases?.[0]?.titleId === 1 && kopf.news?.[0]?.titelId === 1, kopf)
+    const rest = JSON.parse(lies(kopie, 'news-rest')) as typeof kopf
+    pruefe('die Kopie, an der die Kennungen gerechnet werden', rest.titles?.[0]?.id === 1 && rest.releases?.[0]?.titleId === 1 && kopf.news?.[0]?.titelId === 1, [kopf, rest])
     cpSync(quelle, join(wurzel, 'dist/data'), { recursive: true })
     process.chdir(wurzel)
     const liefereAus = eigeneKennungen(kopie).closeBundle as () => void
     liefereAus()
-    pruefe('die ausgelieferte Fassung ist dieselbe', lies(join(wurzel, 'dist/data')) === lies(kopie) && lies(kopie) !== '{}')
+    pruefe('die ausgelieferte Fassung ist dieselbe', ['news-kopf', 'news-rest'].every((n) => lies(join(wurzel, 'dist/data'), n) === lies(kopie, n) && lies(kopie, n) !== '{}'))
   } finally {
     process.chdir(vorher)
     rmSync(wurzel, { recursive: true, force: true })
@@ -209,10 +249,10 @@ function neuesElement() {
   return { attribute, setAttribute: (k: string, v: string) => void (attribute[k] = v) }
 }
 
-/** Fährt das Skript mit Adresse, Tag und Speicher; liefert die Dateien, die übrigen Links und die Marken am Fenster. */
-function lauf(pfad: string, hash: string, opt: { titelseite?: boolean; heute?: string; lager?: Record<string, string> | null; base?: string; kennungen?: Record<string, string> } = {}) {
-  const { titelseite = false, heute = HEUTE, lager = {}, base = '/', kennungen = KENNUNGEN } = opt
-  const seite = vorladeSkript({ base, kennungen, ersatz: 'ersatz', woche: { von: '2026-12-21', bis: '2026-12-27' }, datenbank: HEUTE_BIS_MORGEN, saison: HEUTE_BIS_MORGEN, pakete: PAKETE, kopfBilder: BILDER })
+/** Fährt das Skript mit Adresse, Tag, Speicher und den Tagen der geteilten News-Kopfdatei; liefert die Dateien, die übrigen Links und die Marken am Fenster. */
+function lauf(pfad: string, hash: string, opt: { titelseite?: boolean; heute?: string; lager?: Record<string, string> | null; base?: string; kennungen?: Record<string, string>; newsErst?: { von: string; bis: string } } = {}) {
+  const { titelseite = false, heute = HEUTE, lager = {}, base = '/', kennungen = KENNUNGEN, newsErst } = opt
+  const seite = vorladeSkript({ base, kennungen, ersatz: 'ersatz', woche: { von: '2026-12-21', bis: '2026-12-27' }, datenbank: HEUTE_BIS_MORGEN, saison: HEUTE_BIS_MORGEN, pakete: PAKETE, kopfBilder: BILDER, newsErst })
   const skript = titelseite ? ohneReiterListen(seite) : seite
   const links: (Link & { attribute: Record<string, string> })[] = []
   const marken: Record<string, unknown> = {}
@@ -262,6 +302,13 @@ console.log('\nVorladen: was im Browser gemerkt ist')
   pruefe('„Entdecken“ mit eingeschaltetem Ecchi: alles', mit('entdecken', { ecchiZeigen: '1' }).dateien === VOLL)
   pruefe('beides berührt die News nicht', mit('news', { ecchiZeigen: '1', 'empfehlung:reise': '{}' }).dateien === 'meta,news-kopf')
   pruefe('gesperrter Speicher: News aus der Kopfdatei, Entdecken aus den vollen Dateien', mit('news', null).dateien === 'meta,news-kopf' && mit('entdecken', null).dateien === VOLL)
+  {
+    const geteilt = (heute: string, lager: Record<string, string> | null = {}, ansicht = 'news') => lauf(`/${ansicht}/`, '', { heute, lager, newsErst: HEUTE_BIS_MORGEN }).dateien
+    pruefe('geteilte News am Tag des Baus und danach: nur der Anfang', geteilt(HEUTE) === 'meta,news-kopf' && geteilt(MORGEN) === 'meta,news-kopf' && geteilt(HEUTE, null) === 'meta,news-kopf', [geteilt(HEUTE), geteilt(MORGEN), geteilt(HEUTE, null)])
+    pruefe('… an jedem anderen Tag auch der Rest', geteilt('2026-12-28') === 'meta,news-kopf,news-rest' && geteilt('2026-12-25') === 'meta,news-kopf,news-rest', [geteilt('2026-12-28'), geteilt('2026-12-25')])
+    pruefe('… mit Favoriten auch, mit geleerter Merkliste nicht', geteilt(HEUTE, { favorites: '[21]' }) === 'ak-umleitung,meta,news-kopf,news-rest' && geteilt(HEUTE, { favorites: '[]' }) === 'ak-umleitung,meta,news-kopf', geteilt(HEUTE, { favorites: '[21]' }))
+    pruefe('… andere Ansichten nie', geteilt('2026-12-28', { favorites: '[21]' }, 'abo') === 'ak-umleitung,meta' && !geteilt('2026-12-28', {}, 'entdecken').includes('news-rest'))
+  }
   pruefe('die Marke nennt die Ansicht der Kopfdatei', mit('news', {}).marken.__akKopf === 'news' && mit('entdecken', {}).marken.__akKopf === 'entdecken' && mit('saison', {}).marken.__akKopf === '' && mit('saison', {}).marken.__akSaison === true)
 }
 
@@ -291,6 +338,41 @@ console.log('\nTitelseite: ohne die Listen der Reiter')
   const t = (pfad: string, hash: string) => lauf(pfad, hash, { titelseite: true })
   pruefe('Titel und Woche laden wie zuvor', gleich(t('/t/21/', ''), lauf('/t/21/', '')) && gleich(t('/', ''), lauf('/', '')), t('/t/21/', '').dateien)
   pruefe('ein Reiter in der Raute startet dort aus den vollen Dateien, die App erfährt es', t('/', '#/news').dateien === VOLL && t('/', '#/news').marken.__akKopf === '')
+}
+
+console.log('\nStart der News aus der geteilten Kopfdatei')
+{
+  const erst = { von: HEUTE, bis: MORGEN, ab: HEUTE, zahlen: [], kino: 1, plaetze: [0] }
+  const n = (id: number, cover: string) => ({ ...meldung(id, HEUTE), cover })
+  const DATEIEN: Record<string, unknown> = { 'news-kopf.json': { titles: [], releases: [], news: [n(900001, 'a.jpg')], erst }, 'meta.json': META, 'news-rest.json': { titles: [titel(900007)], releases: [release(900007, 'kino', HEUTE)], news: [n(900002, 'b.jpg')] } }
+  let gefragt: string[] = []
+  let fehlt = 'news-rest.json'
+  g.fetch = async (adresse: string) => {
+    const name = String(adresse).split('/').pop()!.split('?')[0]!
+    gefragt.push(name)
+    return { ok: name !== fehlt, status: name === fehlt ? 404 : 200, json: async () => structuredClone(DATEIEN[name]) }
+  }
+  const { newsZumStart, ladeAnsichtStart } = await import('../web/src/lib/ansicht-start.ts')
+  const anfang = () => ({ ...baueDataset([], [], [], META), teil: true as const, news: [n(900001, 'https://x/a.jpg')], newsErst: erst })
+  const am = async (tag: string, data = anfang()) => {
+    festeUhr(`${tag}T12:00:00Z`)
+    gefragt = []
+    const d = await newsZumStart(data)
+    return [gefragt.join(), d.news?.map((x) => x.titelId).join(), d.newsErst !== undefined].join(' ')
+  }
+  pruefe('am Tag des Baus und danach ohne Favoriten: der Anfang, nichts angefragt', (await am(HEUTE)) === ' 900001 true' && (await am(MORGEN)) === ' 900001 true')
+  speicher.set('favorites', '[21]')
+  pruefe('fehlt der Rest, startet die Seite trotzdem', (await am(HEUTE)) === 'news-rest.json 900001 true', await am(HEUTE))
+  fehlt = ''
+  pruefe('mit Favoriten: gleich alle Meldungen', (await am(HEUTE)) === 'news-rest.json 900001,900002 false')
+  speicher.clear()
+  pruefe('an einem späteren Tag auch, die Datei ist gemerkt', (await am('2026-12-28')) === ' 900001,900002 false')
+  const { newsErst: _, ...ungeteilt } = anfang()
+  pruefe('eine ungeteilte Kopfdatei bleibt, wie sie ist', (await am('2026-12-28', ungeteilt as never)) === ' 900001 false')
+  const { data } = await ladeAnsichtStart('news')
+  pruefe('der Start selbst geht diesen Weg, mit Kino, Covern und als Ausschnitt', data.news?.length === 2 && data.releases[0]?.titleId === 900007 && data.titleById.has(900007) && data.news[1]!.cover?.startsWith('https://s4.anilist.co/') === true && data.teil === true, data.news)
+  const uhr = festeUhr(`${HEUTE}T12:00:00Z`)
+  void uhr
 }
 
 console.log('\nPakete aus dem Bündel')

@@ -13,7 +13,7 @@ import { useAbSm } from '../lib/use-breit.ts'
 import { schluesselVon } from '../lib/use-news-aufklappen.ts'
 import { Marke } from './news-aufmacher.tsx'
 import { NewsEintragInhalt } from './news-eintrag.tsx'
-import { NewsMeldungsListe } from './news-meldungsliste.tsx'
+import { NewsMeldungsListe } from './news-spaet-lazy.tsx'
 import { NEWS_PUNKT } from './news-farben.ts'
 import { NewsBilderFrei } from './news-kachel.tsx'
 

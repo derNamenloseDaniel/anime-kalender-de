@@ -7,7 +7,7 @@ import { gruppenLabel, newsKurz } from '../lib/news-text.ts'
 import { ARTEN, artDerGruppe, gruppeVon, type NewsGruppe } from '../lib/news-gruppen.ts'
 import type { Translate } from '../lib/i18n.tsx'
 import { NewsCover } from './news-kachel.tsx'
-import { NewsMeldungsListe } from './news-meldungsliste.tsx'
+import { NewsMeldungsListe } from './news-spaet-lazy.tsx'
 
 interface NewsEintragInhaltProps {
   umschalten: (e: NewsEintrag) => void

@@ -9,6 +9,7 @@ import { haengeAnkuendigungAn } from './ankuendigung-an-titel.ts'
 import { holeTraegerGeplanterSynchro } from './anisearch-traeger-geplant.ts'
 import { holeVertonteAusKatalog } from './vertont-aus-katalog.ts'
 import { holeGemeldeteAusKatalog, type ZuletztGebaut } from './gemeldet-aus-katalog.ts'
+import { holeZugesagteAusKatalog, type Kuratiert } from './zugesagt-aus-katalog.ts'
 import { log, ROOT } from '../lib/util.ts'
 import { hentaiGrund, hentaiLautAniSearch } from '../lib/hentai.ts'
 import { anisearchBruecke } from '../lib/anisearch-katalog-ids.ts'
@@ -30,13 +31,13 @@ function sammleHentai(medien: (AniListMedia | undefined)[]): Set<number> {
   return new Set(gruende.keys())
 }
 
-export function baueTitel({ byMal, confidenceRaw, byAniId, zuletzt }: {
+export function baueTitel({ byMal, confidenceRaw, byAniId, zuletzt, ...kuratiert }: {
   byMal: Record<string, AniListMedia>
   confidenceRaw: Record<string, DubConfidence>
   byAniId: Record<string, AniListMedia>
   /** Der zuletzt gebaute Bestand (`zuletztGebaut`); der Bau gibt ihn mit (`baueTitelGemessen`), Prüfungen ohne Bestand lassen ihn weg. */
   zuletzt?: () => ZuletztGebaut
-}) {
+} & Kuratiert) {
   const titles = new Map<number, Title>()
   /**
    * Beginn der japanischen Ausstrahlung, nur für den Bau.
@@ -80,7 +81,11 @@ export function baueTitel({ byMal, confidenceRaw, byAniId, zuletzt }: {
   holeTraegerGeplanterSynchro(titles, jpStart, jpStartAnzeige)
   /* Alle Träger-Schritte vor den eigenen aniSearch-Zeilen: Eine Seite, deren Träger im Bestand steht, bekommt keine. */
   holeVertonteAusKatalog(titles, jpStart, jpStartAnzeige, Object.values(byMal).filter((m) => m?.id))
-  if (zuletzt) holeGemeldeteAusKatalog(titles, jpStart, jpStartAnzeige, zuletzt())
+  if (zuletzt) {
+    const stand = zuletzt()
+    holeGemeldeteAusKatalog(titles, jpStart, jpStartAnzeige, stand)
+    holeZugesagteAusKatalog(titles, jpStart, jpStartAnzeige, stand, kuratiert)
+  }
   ergaenzeAnisearchTitel(titles, jpStart, jpStartAnzeige, freizugebendeSeiten(titles))
   ergaenzeEigeneTitel(titles)
   entferneSammeltitel(titles, jpStart, jpStartAnzeige)

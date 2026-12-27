@@ -391,14 +391,14 @@
   ]
  },
  {
-  "name": "meldungen.ts:499 Feed-Name ohne Band",
+  "name": "meldungen.ts:502 Feed-Name ohne Band",
   "tests": [
    "npx tsx pipeline/check-disc-band-im-namen.ts"
   ],
   "aenderungen": [
    {
     "datei": "pipeline/lib/meldungen.ts",
-    "zeile": 499,
+    "zeile": 502,
     "suche": "bandZusatz(name, v.dates?.find((d) => d.iso === tag)?.context ?? '')",
     "ersetze": "''"
    }

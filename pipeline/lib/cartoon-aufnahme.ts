@@ -20,11 +20,14 @@ export function istWebkanal(netzwerk: string | undefined): boolean {
   return WEBKANAELE.some((k) => n.startsWith(k))
 }
 
-/** Ein Eintrag der ADN-Handliste (`adnId`) ist durch ADN belegt, auch ohne deutschen TMDB-Anbieter. */
-export function hatAufnahmeBeleg(e: Pick<CartoonEintrag, 'anbieterDe' | 'netzwerk' | 'studios' | 'adnId' | 'tmdbTot' | 'start' | 'gesendet'>): boolean {
+/**
+ * Ein Eintrag der ADN-Handliste (`adnId`) ist durch ADN belegt, auch ohne deutschen TMDB-Anbieter. Ein Titel, dem der Bau eine fremde Anbieterliste
+ * nimmt (`anbieterFremd`), bleibt: Er verliert falsche Wege, eine deutsche Fassung widerlegt das nicht.
+ */
+export function hatAufnahmeBeleg(e: Pick<CartoonEintrag, 'anbieterDe' | 'anbieterFremd' | 'netzwerk' | 'studios' | 'adnId' | 'tmdbTot' | 'start' | 'gesendet'>): boolean {
   if (e.adnId) return true
   if (e.tmdbTot) return false
-  if (e.anbieterDe.length) return true
+  if (e.anbieterDe.length || e.anbieterFremd) return true
   if (istWebkanal(e.netzwerk)) return false
   /* Schon gesendet, ohne Startdatum und nicht in Deutschland: eine laufende Serie anderswo, keine Ankündigung (KIKO, RCTI 2016). */
   if (e.gesendet && !e.start) return false

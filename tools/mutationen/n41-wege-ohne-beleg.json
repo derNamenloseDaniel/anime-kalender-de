@@ -580,7 +580,7 @@
     "datei": "tools/daten-detektiv/seiten-liste.ts",
     "suche": "wegOhneBeleg(b), ",
     "ersetze": "",
-    "zeile": 37
+    "zeile": 38
    }
   ],
   "tests": [

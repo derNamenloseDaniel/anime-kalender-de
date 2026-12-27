@@ -20,7 +20,8 @@ export type JwBefundKopf = Partial<Pick<JwDateiEintrag, 'ohneTreffer' | 'jwId'>>
 /** Gleicher Anbieter unter wechselnder Schreibweise; Videoload und MagentaTV sind derselbe Telekom-Katalog. */
 const kern = (name: string): string => name.toLowerCase().replace(/[^a-z0-9]/g, '').replace('videoload', 'magentatv')
 
-const anbieterMenge = (namen: string[]): string => [...new Set(namen.map(kern))].sort().join('|')
+/** Die Anbieter einer Liste ohne Reihenfolge und Doppel, zum Vergleich zweier Listen (auch `cartoon-namensvetter.ts`). */
+export const anbieterMenge = (namen: string[]): string => [...new Set(namen.map(kern))].sort().join('|')
 
 /** Kennungen (Schlüssel von `tmdb-titles.json`), deren `offers` die Kopie der Liste eines anderen JustWatch-Eintrags im Bestand sind. */
 export function titelMitKopierterAnbieterliste(

@@ -200,6 +200,8 @@ pipeline/check-animationsfilm-panel.ts
 pipeline/check-cartoon-aufnahme-bau.ts
 pipeline/check-cartoon-aufnahme.ts
 pipeline/check-cartoon-belege-bau.ts
+pipeline/check-cartoon-namensvetter.ts
+tools/daten-detektiv-regeln-namensvetter.test.ts
 pipeline/check-cartoon-erstausgabe.ts
 pipeline/check-cartoon-hand-wege.ts
 pipeline/check-cartoon-handliste-lauf.ts
@@ -915,6 +917,7 @@ pipeline/check-staffel-anzeige.ts
 pipeline/check-staffel-aufrufer.ts
 pipeline/check-jw-folgenlage-bau.ts
 pipeline/check-jw-folgenlage.ts
+pipeline/check-jw-serien-disc.ts
 pipeline/check-stand-vor-hinweis-datum.ts
 pipeline/check-stand-vor-hinweis.ts
 pipeline/check-staffel-des-titels.ts
@@ -1375,3 +1378,4 @@ pipeline/check-termin-bekannt.ts
 pipeline/check-erstausgabe-exklusiv.ts
 pipeline/check-panel-gegen-kalender.ts
 pipeline/check-film-name.ts
+pipeline/check-bereich-begrenzen.ts

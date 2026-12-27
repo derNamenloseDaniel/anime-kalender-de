@@ -81,5 +81,8 @@ console.log = log
 console.warn = warn
 gleich('Bau am 01.05.2027: der Disc-Termin vom 21.05. steht noch da, der vom Januar nicht mehr', releases.map((r) => `${r.titleId} ${r.schedule.firstEpisodeDate}`), ['900001 2027-05-21'])
 
+const { bleibtBisZumTermin } = await import('./lib/aufbewahrung.ts')
+gleich('die Regel allein: nur der Tag zählt, nie die Frische', FAELLE.filter(([, gelesen, tag]) => bleibtBisZumTermin(gelesen, tag, HEUTE)).map(([name]) => name), bleiben.filter((name) => !name.startsWith('frisch')))
+
 console.log(`VERSTÖSSE: ${verletzt}`)
 process.exit(verletzt ? 1 : 0)

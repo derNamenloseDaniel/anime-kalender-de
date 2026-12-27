@@ -92,7 +92,7 @@ async function rolleDurch() {
   }
   scrollTo(0, 0)
   /* Nur Geladenes: `decode()` eines aufgeschobenen Bildes kehrt nie zurück. */
-  await Promise.all([...document.images].filter((b) => b.complete).map((b) => b.decode().catch(() => undefined)))
+  await Promise.all([...document.images].filter((b) => b.complete && b.naturalWidth > 0).map((b) => b.decode()))
 }
 
 async function messe(browser, breite, thema, kaputt) {

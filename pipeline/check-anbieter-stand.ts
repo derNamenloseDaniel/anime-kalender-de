@@ -4,7 +4,7 @@
  */
 import assert from 'node:assert/strict'
 import { EMPTY_FILTERS, releaseMatches } from '../web/src/lib/filters.ts'
-import { anbieterStand, entferneKanalWege, entferneWiderlegte, kennzeichneGemeldet, magazineVon, type StandBeleg } from '../shared/anbieter-stand.ts'
+import { anbieterStand, entferneKanalWege, entferneWiderlegte, kennzeichneGemeldet, magazineVon, seitenDesBelegs, type StandBeleg } from '../shared/anbieter-stand.ts'
 import { eventDescription, eventSummary, gemeldetHinweis, gemeldetMarke } from '../shared/ics.ts'
 import { badge } from '../worker/src/mail-abschnitte.ts'
 import { expandEvents } from '../shared/logic.ts'
@@ -80,6 +80,26 @@ const GTI = 'amzn1.dv.gti.fff5a93d-9b0c-4d3f-9d20-f5f3eda5fd30'
 const mitGti = { ...prime, meldungSeite: `https://watch.amazon.de/detail?gti=${GTI}` }
 assert.equal(anbieterStand(mitGti, [beleg({ url: undefined, note: `Abos: Prime, zugang=abo, gti=${GTI}` })]), 'bestaetigt')
 assert.equal(anbieterStand(prime, [], [{ platform: 'primevideo', url: SEITE, herkunft: 'justwatch' }, { platform: 'primevideo', url: SEITE, dub: true, dubBeleg: 'adn' }]), 'gemeldet')
+
+/*
+  Die Notiz nennt die gelesene Seite, auch wenn die Meldung unter einer anderen Adresse liegt (27.12.2026: Eine ASIN hat zehn Zeichen, verlangt
+  waren elf). Sie bestätigt und widerlegt wie die eigene Adresse; ein Wort nach „Amazon-Seite“ und eine andere Seite tun es nicht.
+*/
+const UNTER = 'https://www.amazon.de/gp/video/detail/B0CN3Q9DH8'
+assert.equal(anbieterStand(prime, [beleg({ url: UNTER })]), 'bestaetigt')
+assert.equal(anbieterStand(prime, [beleg({ url: UNTER, note: 'Amazon-Seite B0CN3Q9DH8: alle 13 Folgen geprüft, Seitenadresse: B0DPZW2L8B' })]), 'bestaetigt')
+assert.equal(anbieterStand(release(), [beleg({ url: UNTER })]), 'widerlegt')
+assert.equal(anbieterStand(release(), [{ ...aniverse, url: UNTER }]), 'bestaetigt')
+assert.equal(anbieterStand(prime, [beleg({ url: UNTER, note: 'Amazon-Seite B0GZDK1NTM: alle 13 Folgen geprüft' })]), 'gemeldet')
+const LANG = '0L0V6EM9LA7CP1FC5X2XACRT0B'
+const seiten = (note: string | undefined, url?: string) => seitenDesBelegs({ note, url })
+assert.deepEqual(seiten(`Amazon-Seite B0DPZW2L8B: alle 13 Folgen, Seitenadresse: ${LANG}, gti=${GTI} — ACHTUNG`, UNTER), ['B0CN3Q9DH8', 'B0DPZW2L8B', LANG, GTI])
+assert.deepEqual(seiten('gelesen auf Amazon-Seite B0DPZW2L8B'), ['B0DPZW2L8B'])
+/* Keine Kennung: zehnstellige Wörter, ASIN ohne die Nennung davor, zu kurze, zu lange und abgeschnittene Kennungen. */
+for (const note of ['Amazon-Seite gesprochen', 'Amazon-Seite GESPROCHEN', 'Amazon-Seite 27.08.2026', 'Folge B0DPZW2L8B', 'Amazon-Seite B0DPZW2L8', 'Amazon-Seite B0DPZW2L8BX', 'Amazon-Seite B0DPZW2L8Bx', `Amazon-Seite ${LANG}7`, `gti=${GTI.slice(0, 40)}`, `gti=${GTI}0`])
+  assert.deepEqual(seiten(note), [], note)
+assert.deepEqual(seiten(undefined, SEITE), ['B0DPZW2L8B'])
+assert.deepEqual(seiten(undefined, 'https://www.netflix.com/title/1'), [''])
 
 /* Die Seite am Termin ist tot, dieselbe Messrunde zeigt den Titel auf anderen Seiten mit Deutsch (Yu-Gi-Oh! 5D’s): nicht widerlegt. */
 const tot = release({ slug: 'y', kanal: undefined, meldungSeite: undefined, platformUrl: SEITE })

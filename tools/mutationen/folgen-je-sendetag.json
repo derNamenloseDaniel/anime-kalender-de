@@ -1,0 +1,10 @@
+[
+  {"name":"Kontrolle (unmutiert)","aenderungen":[],"tests":["npx tsx pipeline/check-sendepause-folge.ts"]},
+  {"name":"Doppelfolgen: Rechnung ohne die Angabe","datei":"shared/logic.ts","suche":"Math.ceil((episode - anchor.episode) / (s.folgenJeSendetag ?? 1))","ersetze":"episode - anchor.episode","tests":["npx tsx pipeline/check-sendepause-folge.ts"]},
+  {"name":"Doppelfolgen: abgerundet statt aufgerundet","datei":"shared/logic.ts","suche":"Math.ceil((episode - anchor.episode) / (s.folgenJeSendetag ?? 1))","ersetze":"Math.floor((episode - anchor.episode) / (s.folgenJeSendetag ?? 1))","tests":["npx tsx pipeline/check-sendepause-folge.ts"]},
+  {"name":"Doppelfolgen: Rückfall zwei statt eins","datei":"shared/logic.ts","suche":"(episode - anchor.episode) / (s.folgenJeSendetag ?? 1)","ersetze":"(episode - anchor.episode) / (s.folgenJeSendetag ?? 2)","tests":["npx tsx pipeline/check-sendepause-folge.ts"]},
+  {"name":"Doppelfolgen: Ende zählt eine Folge je Tag","datei":"shared/logic.ts","suche":"produced += s.folgenJeSendetag ?? 1","ersetze":"produced += 1","tests":["npx tsx pipeline/check-sendepause-folge.ts"]},
+  {"name":"Doppelfolgen: Ende, Rückfall zwei","datei":"shared/logic.ts","suche":"produced += s.folgenJeSendetag ?? 1","ersetze":"produced += s.folgenJeSendetag ?? 2","tests":["npx tsx pipeline/check-sendepause-folge.ts"]},
+  {"name":"Doppelfolgen: zweite Folge des Tages wird weggeschoben","datei":"shared/logic.ts","suche":".length >= (s.folgenJeSendetag ?? 1)","ersetze":".length >= 1","tests":["npx tsx pipeline/check-sendepause-folge.ts"]},
+  {"name":"Doppelfolgen: gleicher Tag erst ab zwei Vorgängern","datei":"shared/logic.ts","suche":".length >= (s.folgenJeSendetag ?? 1)","ersetze":".length > (s.folgenJeSendetag ?? 1)","tests":["npx tsx pipeline/check-sendepause-folge.ts"]}
+]

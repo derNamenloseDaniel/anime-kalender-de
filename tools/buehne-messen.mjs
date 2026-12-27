@@ -105,14 +105,18 @@ export async function lauf({ starte, filter, ausgabe, liste = LISTE, basis = nul
       /* Befunde dieser Einheit: nur der erfolgreiche Versuch zählt (durchlaufe übernimmt ihn), sonst stünden sie nach einer Wiederholung doppelt. */
       const befunde = []
       const schluesselVorFall = `${mockup}/${fall}${zeit ? `@${zeit.slice(11, 16)}` : ''}`
-      for (const z of zellen.filter((c) => c.schluessel.startsWith('vorher'))) {
-        vorher.set(`${schluesselVorFall}/${ort(z.schluessel)}`, await messeZelle(z))
+      /* Alle Zellen gleichzeitig: Jede wartet 500 ms auf ihr eigenes Rollen, hintereinander wären das je Seite mehrere Sekunden ohne Arbeit. */
+      const teil = (art) => zellen.filter((c) => c.schluessel.startsWith(art))
+      const gewaehlt = nurVorher ? teil('vorher') : [...teil('vorher'), ...teil('nachher')]
+      const messungen = new Map(await Promise.all(gewaehlt.map(async (z) => [z, await messeZelle(z)])))
+      for (const z of teil('vorher')) {
+        vorher.set(`${schluesselVorFall}/${ort(z.schluessel)}`, messungen.get(z))
         if (basis) befunde.push(...(await appBefunde(z, schluesselVorFall, vorher, basis)))
         if (nurVorher) gemessen++
       }
       if (nurVorher) return befunde
-      for (const z of zellen.filter((c) => c.schluessel.startsWith('nachher'))) {
-        const messung = await messeZelle(z)
+      for (const z of teil('nachher')) {
+        const messung = messungen.get(z)
         const [geraet, thema] = ort(z.schluessel).split('-')
         const alt = vorher.get(`${schluesselVorFall}/${geraet}-${thema}`)
         const andere = vorher.get(`${schluesselVorFall}/${geraet}-${thema === 'hell' ? 'dunkel' : 'hell'}`)

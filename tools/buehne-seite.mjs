@@ -92,18 +92,18 @@ function warteBisRuhig() {
   )
 }
 
-/** Wartet, bis jeder Zellenrahmen geladen, gerendert und ruhig ist. */
+/** Wartet, bis jeder Zellenrahmen geladen, gerendert und ruhig ist; alle zugleich, sonst kostet jeder Rahmen seine 600 ms Ruhe einzeln. */
 async function warteAufZellen(seite) {
   const rahmen = await seite.locator('iframe[data-zelle]').elementHandles()
-  const frames = []
-  for (const r of rahmen) {
-    const frame = await r.contentFrame()
-    await frame.waitForLoadState('load')
-    await frame.waitForFunction(() => document.getElementById('root')?.childElementCount > 0, null, { timeout: 30_000 })
-    await frame.evaluate(warteBisRuhig)
-    frames.push({ schluessel: await r.getAttribute('data-zelle'), frame, figur: await r.evaluateHandle((el) => el.closest('figure')) })
-  }
-  return frames
+  return Promise.all(
+    rahmen.map(async (r) => {
+      const frame = await r.contentFrame()
+      await frame.waitForLoadState('load')
+      await frame.waitForFunction(() => document.getElementById('root')?.childElementCount > 0, null, { timeout: 30_000 })
+      await frame.evaluate(warteBisRuhig)
+      return { schluessel: await r.getAttribute('data-zelle'), frame, figur: await r.evaluateHandle((el) => el.closest('figure')) }
+    }),
+  )
 }
 
 /** Öffnet eine Ansicht der Bühne (Gerät und Thema `beide`) und gibt die Zellen zurück: `{ schluessel: 'vorher-375-hell', frame, figur }`. */

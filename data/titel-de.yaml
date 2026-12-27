@@ -499,3 +499,10 @@
   quellen:
     - https://www.netflix.com/title/80234491
     - https://www.themoviedb.org/movie/513347
+- id: -100539745
+  titleDe: "Aufstand der Tiere"
+  geprueftAm: "2026-12-27"
+  note: "Animationsfilm von Andy Serkis (TMDB movie/539745, Original Animal Farm). Beide Quellen nennen den deutschen Kinotitel; Moviepilot führt den Start am 25.03.2027 wie TMDB, Filmstarts nannte früher den 29.10.2026. Der Zeichentrickfilm von 1954 heißt auf Deutsch genauso."
+  quellen:
+    - https://www.filmstarts.de/nachrichten/1000213888.html
+    - https://moviepilot.de/movies/animal-farm--2

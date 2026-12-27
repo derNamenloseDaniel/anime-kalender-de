@@ -35,7 +35,7 @@ import type { AdnData } from '../lib/adn.ts'
 import { quellenHistorieLaden, quellenPflegen } from './nebendateien.ts'
 import { type Title, type Release } from '../../shared/types.ts'
 import { juengereMeldungImBau } from '../lib/disc-juengere-meldung.ts'
-import { claudeDiscDoppelteEntfernen, discsOhneKaufweg, schreibeLeserSchatten, termineAusClaude } from './claude-termine.ts'
+import { claudeDiscDoppelteEntfernen, discsAbschliessen, schreibeLeserSchatten, termineAusClaude } from './claude-termine.ts'
 import { stelleGeschaetzteDoppelstartsEin } from './doppelter-start.ts'
 import { mitGuideSendungen } from './tv-guides.ts'
 
@@ -84,7 +84,7 @@ export function ergaenzeTermineAusNewsUndTv({ titles, releases }: {
   juengereMeldungImBau(releases, rohVorschlaege.proposals ?? [])
   const claudeDoppelt = claudeDiscDoppelteEntfernen(releases)
   if (claudeDoppelt.length) log(`${claudeDoppelt.length} Disc-Termine aus Claude-Lesungen entfallen, weil ein anderer Eintrag desselben Titels den Tag führt: ${claudeDoppelt.map((r) => `${r.name} (${r.schedule.firstEpisodeDate})`).join(', ')}`)
-  schreibeUnzugeordnet(sammelV, ausMeldungen, abgedeckt, verluste, [...ausClaude.nichtZugeordnet, ...discsOhneKaufweg(releases), ...staffelUnklarMelden(rohVorschlaege.proposals ?? [])])
+  schreibeUnzugeordnet(sammelV, ausMeldungen, abgedeckt, verluste, [...ausClaude.nichtZugeordnet, ...discsAbschliessen(releases, titles), ...staffelUnklarMelden(rohVorschlaege.proposals ?? [])])
   stelleGeschaetzteDoppelstartsEin(releases)
   if (ausMeldungen.length)
     log(

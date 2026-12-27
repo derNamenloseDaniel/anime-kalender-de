@@ -9,6 +9,7 @@ import { FILM_DATEI, type FilmRoh } from '../lib/animationsfilm-roh.ts'
 import { plattformVon, tonAnbieterNamen } from '../lib/cartoons.ts'
 import { loadDubChecks, type DubCheck } from '../lib/dub-confirmed.ts'
 import { mitHandvorrang } from '../lib/tmdb-von-hand.ts'
+import { ladeTitelDe, type TitelDe } from '../lib/titel-de.ts'
 import { log, readJson, slugify, warn, writeJson } from '../lib/util.ts'
 import { cartoonMitSynchroBeleg } from '../../shared/teilen.ts'
 import { istSuchadresse } from '../../shared/pillen-ziel.ts'
@@ -135,9 +136,15 @@ export function filmKinoReleases(filme: FilmRoh[]): Release[] {
   })
 }
 
+/** Ein von Hand geprüfter deutscher Name (`data/titel-de.yaml`) schlägt den von TMDB, wie bei den Anime. */
+export function mitHandTitel(roh: Record<string, FilmRoh>, hand: TitelDe[]): Record<string, FilmRoh> {
+  const name = new Map(hand.map((e) => [e.id, e.titleDe]))
+  return Object.fromEntries(Object.entries(roh).map(([k, f]) => [k, name.has(f.id) ? { ...f, titleDe: name.get(f.id) } : f]))
+}
+
 /** Schreibt die Ausgabedateien und gibt die Kinotermine zurück. Ohne Rohdatei bleibt der letzte Stand stehen. */
 export function schreibeAnimationsfilme(anime: Title[]): Release[] {
-  const roh = readJson<Record<string, FilmRoh>>(FILM_DATEI, {})
+  const roh = mitHandTitel(readJson<Record<string, FilmRoh>>(FILM_DATEI, {}), ladeTitelDe())
   if (!Object.keys(roh).length) {
     warn(`Keine ${FILM_DATEI} — ${FILME_AUSGABE} bleibt auf dem letzten Stand.`)
     return []

@@ -155,6 +155,7 @@ adn-991 46af0cd42a
 adn-999 1a84201960
 afro-samurai-steelbook 97c1693685
 air-gear-komplett-bundle bdc126c050
+akame-ga-kill-prosieben-fun c22bf8c4ef
 aku-no-hana-die-blumen-des-boesen-crunchyroll-de-2022-08-04 bcd32382dc
 all-you-need-is-kill-disc 10fe55de9f
 all-you-need-is-kill-kino 9cee24fddd
@@ -181,6 +182,7 @@ apothecary-diaries-s1-steelbook 92647fae7b
 apothecary-diaries-s2-vol1 3007af0d1b
 apothecary-diaries-s2-vol2 d0be293bb8
 apothecary-diaries-s3-cour1 fa9d3729fc
+apothekerin-film-schatz-kino d298863ba2
 appraisal-aristocrat-s3-crunchyroll a9aa0b1530
 armed-girl-s-machiavellism-crunchyroll-de-2020-11-24 f42ab78e4f
 armed-girl-s-machiavellism-herzklopfen-betriebsausflug-der-fuenf-schw-2020-11-24 532e2a4921
@@ -255,6 +257,7 @@ auto-169969-netflix 7d7d1657d5
 auto-170577-disc f994a66b7e
 auto-171018-disc a6bd2f65d6
 auto-171019-disc 6de4d2fa1a
+auto-171630-netflix f0b7fed8d6
 auto-173693-disc 4b34a62ac4
 auto-175914-primevideo 1afcc406df
 auto-176276-disc b53cb7fc13
@@ -282,11 +285,9 @@ auto-196144-primevideo cc6ff8b2ee
 auto-198113-disc f1aa0654c0
 auto-202282-disneyplus afa374f876
 auto-20462-primevideo ed6591cb27
-auto-20613-tv-prosieben-fun e260d4247e
 auto-20677-primevideo a22aec56ee
 auto-20806-primevideo f2b6459d58
 auto-20981-primevideo e51b4f4cba
-auto-21-netflix 5d186612f4
 auto-21-tv-prosieben-maxx 6d74d7812e
 auto-21175-tv-prosieben-maxx 9cfc3e0188
 auto-21220-tv-prosieben-maxx cfea242913
@@ -367,6 +368,7 @@ auto-a2y-2571-primevideo 017b7a0ff1
 auto-a2y-2836-primevideo 4a0a19b4c5
 auto-a2y-2890-tv-prosieben-maxx 14f34239d7
 auto-a2y-3231-aniverse 8fc476531a
+auto-a2y-5000004-tv-rtl-zwei a12056da1f
 auto-a2y-60-aniverse 875a1b2096
 auto-a2y-7311-tv-prosieben-maxx fe9bfebbeb
 auto-a2y-759-tv-zdfneo 1d77613a7d
@@ -395,6 +397,7 @@ black-butler-public-school-arc-crunchyroll-de-2024-05-05 4596704e55
 black-clover-s1-disneyplus 3ec6d00ccb
 black-clover-s2-crunchyroll-synchro 51fbd16547
 black-clover-s3-bundle c64ee42bce
+black-clover-s4-prosieben-maxx c216f45453
 black-fox-crunchyroll-de-2021-11-24 5eb2ae5b7c
 black-torch edbc230ec0
 bleach-diamonddust-rebellion-adn ac1b2bd46e
@@ -432,6 +435,7 @@ cells-at-work-crunchyroll-de-2022-06-01 249ad93634
 cells-at-work-erkaeltung-crunchyroll-de-2022-06-01 e23da9c990
 cells-at-work-staffel-2-crunchyroll-de-2023-04-22 3c5c433da0
 chainsaw-man-crunchyroll-de-2022-11-01 226eae6841
+chainsaw-man-prosieben-maxx cf38ae025a
 chainsaw-man-s1-bundle 90bc499103
 chainsaw-man-the-movie-reze-arc-crunchyroll-de-2026-05-01 68411f0e5b
 chihiro-jubilaeum-kino-2026 21777d1e77
@@ -557,6 +561,7 @@ dragon-maid-lonely-dragon-movie-disc a3bd1d7a40
 dragon-maid-s1-steelbook 9069bf501a
 ein-fremder-am-strand-crunchyroll-de-2022-08-12 44e8f0ee74
 elainas-reise-joyn b51a7a8323
+elainas-reise-prosieben-maxx b279f8b834
 evangelion-1-11-netflix 7c95ccbaa9
 evangelion-2-22-netflix 72fef601ba
 evangelion-3-0-1-01-netflix e9c07a9019
@@ -601,6 +606,7 @@ hells-paradise-s1-joyn 496df1b1fe
 hensuki-are-you-willing-to-fall-in-love-with-a-pervert-as-long-as-she-2021-10-22 17a4fb3f26
 higehiro-after-being-rejected-i-shaved-and-took-in-a-high-school-runa-2023-11-07 a31e9f955c
 high-school-prodigies-have-it-easy-even-in-another-world-crunchyroll-2021-11-18 c00ecdd371
+higurashi-gou-prosieben-fun bbeb878460
 honey-lemon-soda-crunchyroll-de-2025-01-29 d57eb62262
 honey-lemon-soda-disneyplus 5040b6c6dc
 hybrid-heart-magias-academy-ataraxia-crunchyroll-de-2022-12-01 824a4f154d
@@ -887,6 +893,7 @@ one-punch-man-s1-disneyplus f5a50519a8
 one-punch-man-s2-disneyplus f2ea3a8fa4
 orient-cour-2-crunchyroll-de-2022-09-19 aa819bfd4b
 orient-crunchyroll-de-2022-02-23 20a5929a4f
+oshi-no-ko-s1-prosieben-maxx 3e4b2cf1c0
 oshi-no-ko-s3-vol1 d34ec20ab5
 oshi-no-ko-s3-vol2 6e7b8abf65
 ouran-high-school-host-club-komplett-bundle 8b7f4075c7
@@ -1071,6 +1078,7 @@ the-legendary-hero-is-dead-crunchyroll-de-2023-04-27 0b875c8576
 the-maid-i-hired-recently-is-mysterious-crunchyroll-de-2022-08-14 245457e0d8
 the-mighty-nein-s2-primevideo 144a9ae643
 the-promised-neverland-crunchyroll-de-2022-06-15 7cd13cf3a7
+the-promised-neverland-prosieben-fun 76578e21f9
 the-quintessential-quintuplets-2-2026-09-18 ed13836983
 the-quintessential-quintuplets-2026-09-18 14d5a3434f
 the-ribbon-hero-netflix 9dc6c7419e

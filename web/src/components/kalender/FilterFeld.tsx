@@ -8,6 +8,7 @@ import { nachZahlGeordnet } from '../../lib/filter-liste.ts'
 import { zaehleHerkunft } from '../../lib/herkunft.ts'
 import { HerkunftZaehlungContext } from '../../lib/herkunft-zaehlung.ts'
 import { FilterDetailsFeld } from '../FilterDetails.tsx'
+import { FilterFuss } from '../filter/filter-abschnitte.tsx'
 import { AktiveFilter } from './AktiveFilter.tsx'
 
 export interface FilterFeldProps {
@@ -79,31 +80,14 @@ export function FilterFeld(p: FilterFeldProps) {
           }
         />
       </HerkunftZaehlungContext.Provider>
-      <FilterFuss {...p} />
-    </section>
-  )
-}
-
-function FilterFuss(p: FilterFeldProps) {
-  const { t } = useLang()
-  return (
-    <div className="flex shrink-0 flex-wrap items-center gap-3 border-t border-ak-linie bg-ak-flaeche px-4 py-3">
-      <span className="text-sm text-ak-leise">
-        <b className="font-extrabold text-ak-text">{p.treffer}</b> {t('filter.treffer', { gesamt: p.zeitraum.length, zeitraum: p.zeitraumWort })}
-      </span>
-      <button
-        type="button"
-        onClick={() => {
+      <FilterFuss
+        treffer={<><b className="font-extrabold text-ak-text">{p.treffer}</b> {t('filter.treffer', { gesamt: p.zeitraum.length, zeitraum: p.zeitraumWort })}</>}
+        zuruecksetzen={() => {
           p.onChange({ ...EMPTY_FILTERS })
           p.setTvAn(true)
         }}
-        className="ml-auto h-11 cursor-pointer rounded-full border border-ak-rand px-4 text-sm font-bold text-ak-text hover:bg-ak-flaeche-2"
-      >
-        {t('filter.alleZuruecksetzen')}
-      </button>
-      <button type="button" onClick={p.schliessen} className="h-11 cursor-pointer rounded-full bg-ak-akzent px-5 text-sm font-extrabold text-ak-auf-akzent hover:bg-ak-akzent-hover">
-        {t('filter.fertig')}
-      </button>
-    </div>
+        fertig={p.schliessen}
+      />
+    </section>
   )
 }

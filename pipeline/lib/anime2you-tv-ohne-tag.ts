@@ -11,8 +11,8 @@ export const ALTBESTAND_BIS = '2026-12-27'
 /** So lange nach der Meldung wird die Zeile genannt; danach ist die Sendung vorbei. */
 export const MELDEN_TAGE = 30
 
-const glatt = (s: string | undefined | null): string => (s ?? '').toLowerCase().replace(/[^\p{L}\d]+/gu, '')
-const adresse = (url: string): string => url.replace(/\/$/, '')
+export const glatt = (s: string | undefined | null): string => (s ?? '').toLowerCase().replace(/[^\p{L}\d]+/gu, '')
+export const adresse = (url: string): string => url.replace(/\/$/, '')
 
 /** Eine Programmzeile ohne Tag. Mit `wochentage` ist sie ein Wochenplatz (TV-Guide), dem kein Tag fehlt. */
 export const istTvZeileOhneTag = (v: GespeicherterVorschlag): boolean =>

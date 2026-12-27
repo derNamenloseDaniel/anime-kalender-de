@@ -103,7 +103,7 @@ function zusatzFaelle(): void {
   console.log('A3: TV, Pille, ICS')
   const tv = { ...plan({ estimated: true }), platform: 'tv' } as Release
   const pille = tvAngabe(tv, {} as Title, [], HEUTE, '12:00')
-  pruefe(!!pille && pille.text.includes('17:00') && !pille.text.includes('≈') && pille.zeit?.includes('≈') === false, `TV-Pille: ${pille?.text}`)
+  pruefe(!!pille && pille.text.includes('17:00') && !pille.text.includes('≈') && pille.termin?.zeit === '17:00', `TV-Pille: ${pille?.text}`)
   const tvGemessen = tvAngabe({ ...plan({}), platform: 'tv' } as Release, {} as Title, [], HEUTE, '12:00')
   pruefe(!!tvGemessen && tvGemessen.text.includes('17:00') && !tvGemessen.text.includes('≈'), 'TV-Pille gemessen ohne ≈')
   const vergangen = tvZuletzt([{ ...plan({ estimated: true, firstEpisodeDate: '2026-10-01', episodeCount: 1 }), platform: 'tv' } as Release], HEUTE, '12:00')

@@ -93,7 +93,7 @@ const KATALOG: [number, string, number, string][] = [
 ]
 const REIHE: Record<number, number> = { [NEU]: ALT, 900015: ERSTE }
 const hinter = KATALOG.map(([id, titleRomaji, jpYear, format]) => ({ id, titleRomaji, titleEn: titleRomaji, jpYear, format, ...(REIHE[id] ? { franchiseId: REIHE[id] } : {}) }))
-schreibe(['data', 'cache', 'anilist-katalog.json'], { eintraege: KATALOG.map(([id, name, jahr, format]) => ({ id, mal: id + 1, t: [name, name, null], format, jahr, folgen: format === 'MOVIE' ? 1 : 7, start: jahr === 2027 ? '2027-02-04' : `${jahr}-12-11`, genres: [], score: null, cover: null, rel: [] })) })
+schreibe(['data', 'cache', 'anilist-katalog.json'], { eintraege: [...KATALOG, [ERSTE, 'Erste Reihe laut Katalog', 2025, 'TV'] as const].map(([id, name, jahr, format]) => ({ id, mal: id + 1, t: [name, name, null], format, jahr, folgen: format === 'MOVIE' ? 1 : 7, start: jahr === 2027 ? '2027-02-04' : `${jahr}-12-11`, genres: [], score: null, cover: null, rel: [] })) })
 schreibe(['data', 'anisearch-dubs.json'], Object.fromEntries(KATALOG.map(([id]) => [id, '-'])))
 schreibe(['data', 'ohne-synchro-von-hand.yaml'], '- anilistId: 900004\n  sources:\n    - https://example.org/probe\n')
 schreibe(['data', 'ankuendigungen.yaml'], 'eintraege: []\n')
@@ -107,6 +107,7 @@ const KURATIERT = [
   kurator('kuratiert-ohne-termin', { anilistId: 900021, schedule: undefined }),
   kurator('kuratiert-untertitel', { anilistId: 900022, sprache: 'omu' }),
   kurator('kuratiert-ueber-slug'),
+  kurator('kuratiert-schon-da', { anilistId: ERSTE }),
 ]
 const SLUGS = { 'kuratiert-ueber-slug': 900023 }
 
@@ -167,7 +168,14 @@ try {
   pruefe('kein Termin zeigt auf einen fehlenden Titel (sonst steht der Bau)', ohneTitel(erster).length === 0, ohneTitel(erster))
   pruefe('nur mit Untertiteln: Titel und Termin bleiben draußen', !erster.titles.has(900022) && !termineVon(erster, 900022).length, termineVon(erster, 900022))
   pruefe('ohne Termin kommt er nicht', !erster.titles.has(900021))
-  const { kuratierteKennungen } = await import('./bau/zugesagt-aus-katalog.ts')
+  pruefe('ein abgerufener Titel bleibt, wie er ist', erster.titles.get(ERSTE)?.titleRomaji === 'Erste Reihe', erster.titles.get(ERSTE)?.titleRomaji)
+  const { holeZugesagteAusKatalog, kuratierteKennungen } = await import('./bau/zugesagt-aus-katalog.ts')
+  const [nichts, zeilen] = [new Map<number, Title>(), [] as string[]]
+  const log = console.log
+  console.log = (...a: unknown[]) => void zeilen.push(a.join(' '))
+  const ohneKatalog = holeZugesagteAusKatalog(nichts, new Map(), new Map(), { haupt: [], hinter: [] }, { curated: [kurator('x', { anilistId: 900090 })] as never }, HEUTE)
+  console.log = log
+  pruefe('steht er auch nicht im Katalog, sagt es das Protokoll', !ohneKatalog.length && !nichts.size && zeilen.some((z) => z.includes('1 auch dort nicht gefunden (900090)')), zeilen)
   const gezaehlt = kuratierteKennungen({ curated: [kurator('a', { anilistId: 900031 }), kurator('b', { anilistId: 900032, sources: [] }), kurator('c', { anilistId: 900033, schedule: undefined }), kurator('d'), kurator('e'), kurator('f', { anilistId: -7 })] as never, curatedIds: { e: 900034 } })
   pruefe('gezählt wird nur, wer Termin, Quelle und Kennung hat', gezaehlt.join() === '900031,900034', gezaehlt)
 
@@ -197,9 +205,12 @@ try {
   console.log('Zweiter Bau, die Titel stehen jetzt im Hauptbestand:')
   const zweiter = await bau({ haupt: [...erster.titles.values()], hinter: hinter.filter((t) => !erster.titles.has(t.id)) })
   pruefe('dieselben Titel und Termine', JSON.stringify([...zweiter.titles.keys()].sort()) === JSON.stringify([...erster.titles.keys()].sort()) && zweiter.releases.map((r) => r.slug).join() === erster.releases.map((r) => r.slug).join(), zweiter.releases.map((r) => r.slug))
-  const vetter = { id: 900099, titleRomaji: 'Lesung Deutsch', titleEn: 'Lesung Deutsch', jpYear: 2027, format: 'MOVIE' }
-  const mitVetter = await bau({ haupt: [...erster.titles.values()], hinter: [...hinter.filter((t) => !erster.titles.has(t.id)), vetter] })
-  pruefe('ein Namensvetter im Katalog verdrängt ihn nicht', mitVetter.titles.has(900001) && termineVon(mitVetter, 900001).length === 1, termineVon(mitVetter, 900001))
+  const vetter = [
+    { id: 900099, titleRomaji: 'Lesung Deutsch', titleEn: 'Lesung Deutsch', jpYear: 2027, format: 'MOVIE' },
+    { id: 900098, titleRomaji: 'Meldung Deutsch', titleEn: 'Meldung Deutsch', jpYear: 2027, format: 'ONA' },
+  ]
+  const mitVetter = await bau({ haupt: [...erster.titles.values()], hinter: [...hinter.filter((t) => !erster.titles.has(t.id)), ...vetter] })
+  pruefe('ein Namensvetter im Katalog verdrängt ihn nicht', [900001, 900011].every((id) => mitVetter.titles.has(id) && termineVon(mitVetter, id).length === 1), [...mitVetter.titles.keys()])
 
   console.log('Neuigkeit zum umgehängten Termin:')
   const { pflegeTerminverlauf } = await import('./lib/news-verlauf.ts')

@@ -1,6 +1,6 @@
 # Angekündigt, aber noch nicht im Datensatz
 
-Stand: 2026-12-26. Erzeugt von `npm run data:report` aus den Anime2You-Vorschlägen.
+Stand: 2026-12-27. Erzeugt von `npm run data:report` aus den Anime2You-Vorschlägen.
 
 ## Kuratierung: was noch fehlt
 
@@ -26,7 +26,6 @@ Stand: 2026-12-26. Erzeugt von `npm run data:report` aus den Anime2You-Vorschlä
 | 2026-12-04, 2026-12 (Monat) | ? | – unklar | [ProSieben MAXX zeigt »Wandering Witch: Elainas Reise« als TV-Premiere](https://www.anime2you.de/news/1066039/prosieben-maxx-zeigt-wandering-witch-elainas-reise/) |
 | 2026-12-23, 2026-12 (Monat) | disneyplus | – unklar | [Starttermin der zweiten »Disney Twisted-Wonderland«-Staffel + Visual](https://www.anime2you.de/news/1065177/disney-twisted-wonderland-staffel-2-starttermin/) |
 | 2026-12 (Monat) | kino | – unklar | [»Umamusume: Pretty Derby – Beginning of a New Era« kommt ins Kino](https://www.anime2you.de/news/1064556/umamusume-pretty-derby-film-im-kino/) |
-| 2026-12-26 | ? | – unklar | [»Detektiv Conan« wagt ungewöhnliches KI-Experiment bei Anime-Special](https://www.anime2you.de/news/1078246/detektiv-conan-ungewoehnliches-ki-experiment/) |
 | 2026-12-27 | ? | – unklar | [TV-Guide: Anime im deutschen Fernsehen in KW 52/2026](https://www.anime2you.de/news/1088255/tv-guide-52-2026/) |
 | 2026-12-29, 2027-01-05, 2027-01 (Monat) | ? | – unklar | [»Suikoden« legt Pause vor Start des zweiten Teils ein + Trailer](https://www.anime2you.de/news/1088964/suikoden-pause-vor-start-des-zweiten-teils/) |
 | 2026-12-30, 2027-01-06 | ? | – unklar | [Termin von »The Reincarnated Elf Left on a Journey to Master His Magic« + Trailer](https://www.anime2you.de/news/1073422/the-reincarnated-elf-left-on-a-journey-to-master-his-magic-termin/) |
@@ -48,6 +47,7 @@ Stand: 2026-12-26. Erzeugt von `npm run data:report` aus den Anime2You-Vorschlä
 | 2027-01 (Monat) | ? | – unklar | [Start des Action-Anime »Tsugumi Project« + Visual](https://www.anime2you.de/news/1070626/start-von-tsugumi-project/) |
 | 2027-01 (Monat) | crunchyroll | – unklar | [Crunchyroll zeigt zweite »Medaka Kuroiwa«-Staffel im Simulcast](https://www.anime2you.de/news/1070341/medaka-kuroiwa-staffel-2-crunchyroll/) |
 | 2027-01 (Monat) | netflix | ❌ nur Originalton | [Netflix zeigt Slice-of-Life-Anime »Hirayasumi« im Simulcast + Teaser](https://www.anime2you.de/news/1069203/netflix-zeigt-hirayasumi-im-simulcast/) |
+| 2027-01 (Monat) | crunchyroll | – unklar | [Crunchyroll zeigt dritte »Mashle«-Staffel im Simulcast](https://www.anime2you.de/news/1064990/crunchyroll-dritte-mashle-staffel/) |
 
 … und 88 weitere.
 
@@ -58,51 +58,52 @@ Dazu 68 Disc-Meldungen mit künftigem Termin; sie laufen über die Disc-Übersic
 | Quelle | zuletzt erfolgreich | Treffer |
 |---|---|---|
 | adn | 0.0 Tage her | 0 |
-| adn-catalog | 3.4 Tage her | 125 |
-| adn-news | 0.1 Tage her | 57 |
-| anilist-voices | 3.4 Tage her | 0 |
-| anime-offline-database | 3.4 Tage her | 8876 |
-| anime2you | 0.1 Tage her | 0 |
-| anisearch | 0.5 Tage her | 300 |
-| anisearch-cover-eigen | 51.6 Tage her | 138 |
-| anisearch-dubs | 0.5 Tage her | 12006 |
-| anisearch-eintraege | 3.4 Tage her | 400 |
-| anisearch-folgen | 3.4 Tage her | 1356 |
-| anisearch-slugs | 3.4 Tage her | 14970 |
-| anisearch-zuordnung | 3.0 Tage her | 18583 |
-| ann-voices | 3.4 Tage her | 8876 |
-| beleg-lesungen | 0.0 Tage her | 58 |
-| cartoon-folgen | 3.4 Tage her | 368 |
-| cartoon-reihen | 1.0 Tage her | 1 |
-| cartoons | 1.0 Tage her | 1 |
-| cinestar | 3.4 Tage her | 1 |
-| cr-einzelwerke | 42.5 Tage her | 1 |
-| cr-filmbloecke | 42.5 Tage her | 1 |
-| crunchyroll-dub | 0.5 Tage her | 1167 |
-| crunchyroll-neu | 0.0 Tage her | 262 |
-| crunchyroll-offene | 3.3 Tage her | 11 |
-| crunchyroll-woche | 0.1 Tage her | 46 |
-| justwatch-audio | 0.2 Tage her | 427 |
-| kinoheld | 3.4 Tage her | 0 |
-| kitsu-folgen | 3.4 Tage her | 2 |
-| link-check | 3.4 Tage her | 4 |
-| messbelege | 0.1 Tage her | 0 |
-| motn | 13.0 Tage her | 2218 |
-| motn-changes | 0.0 Tage her | 6 |
-| rohfolgen | 0.2 Tage her | 0 |
-| rtlplus-folgen | 3.4 Tage her | 3 |
-| tmdb-banner | 3.4 Tage her | 1 |
-| tmdb-folgen | 3.4 Tage her | 1069 |
-| tmdb-kino | 3.4 Tage her | 3 |
-| tmdb-poster | 3.4 Tage her | 196 |
-| tmdb-titles | 3.4 Tage her | 400 |
+| adn-catalog | 4.4 Tage her | 125 |
+| adn-news | 0.0 Tage her | 55 |
+| anilist-voices | 4.4 Tage her | 0 |
+| animationsfilme | 0.2 Tage her | 10 |
+| anime-offline-database | 4.4 Tage her | 8876 |
+| anime2you | 0.0 Tage her | 84 |
+| anisearch | 0.9 Tage her | 58 |
+| anisearch-cover-eigen | 52.6 Tage her | 138 |
+| anisearch-dubs | 1.0 Tage her | 12008 |
+| anisearch-eintraege | 4.4 Tage her | 400 |
+| anisearch-folgen | 4.4 Tage her | 1356 |
+| anisearch-slugs | 4.4 Tage her | 14970 |
+| anisearch-zuordnung | 1.0 Tage her | 18650 |
+| ann-voices | 4.4 Tage her | 8876 |
+| beleg-lesungen | 0.0 Tage her | 60 |
+| cartoon-folgen | 4.4 Tage her | 368 |
+| cartoon-reihen | 1.0 Tage her | 423 |
+| cartoons | 1.0 Tage her | 0 |
+| cinestar | 4.4 Tage her | 1 |
+| cr-einzelwerke | 43.5 Tage her | 1 |
+| cr-filmbloecke | 43.5 Tage her | 1 |
+| crunchyroll-dub | 0.6 Tage her | 1167 |
+| crunchyroll-neu | 0.0 Tage her | 265 |
+| crunchyroll-offene | 4.3 Tage her | 11 |
+| crunchyroll-woche | 0.0 Tage her | 46 |
+| justwatch-audio | 1.0 Tage her | 1 |
+| kinoheld | 4.4 Tage her | 0 |
+| kitsu-folgen | 4.4 Tage her | 2 |
+| link-check | 4.4 Tage her | 4 |
+| messbelege | 0.0 Tage her | 0 |
+| motn | 14.0 Tage her | 2218 |
+| motn-changes | 0.0 Tage her | 5 |
+| rohfolgen | 0.0 Tage her | 0 |
+| rtlplus-folgen | 4.4 Tage her | 3 |
+| tmdb-banner | 4.4 Tage her | 1 |
+| tmdb-folgen | 4.4 Tage her | 1069 |
+| tmdb-kino | 4.4 Tage her | 3 |
+| tmdb-poster | 4.4 Tage her | 196 |
+| tmdb-titles | 4.4 Tage her | 400 |
 | toggo | 0.0 Tage her | 24 |
-| trailer | 1.0 Tage her | 2 |
-| tv-de | 50.2 Tage her | 0 |
-| tv-programm | 0.1 Tage her | 229 |
+| trailer | 1.0 Tage her | 7 |
+| tv-de | 51.2 Tage her | 0 |
+| tv-programm | 0.0 Tage her | 288 |
 | vorfaelle | 0.0 Tage her | 0 |
-| wikidata-imdb | 3.4 Tage her | 5407 |
-| wikidata-titel | 3.4 Tage her | 2 |
+| wikidata-imdb | 4.4 Tage her | 5407 |
+| wikidata-titel | 4.4 Tage her | 2 |
 | wikipedia-folgen | 0.0 Tage her | 10 |
 | wikipedia-sprecher | 0.0 Tage her | 74 |
-| youtube-check | 3.4 Tage her | 1 |
+| youtube-check | 4.4 Tage her | 1 |

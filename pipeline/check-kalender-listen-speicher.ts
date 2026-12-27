@@ -125,13 +125,14 @@ speicher.set(LISTEN_SCHLUESSEL, JSON.stringify({ v: 1, eingeschlossen: { platfor
 pruefe('Gespeicherte Belegstärke aus alten Besuchen zählt nicht mehr mit, der Anbieter bleibt', activeFilterCount(besuch().filters) === 1 && besuch().filters.platforms.join() === 'netflix', activeFilterCount(besuch().filters))
 pruefe('Verknüpfung: nur bekannte Felder und Werte', JSON.stringify(teilweise.modus) === '{"genres":"oder"}', teilweise.modus)
 
-console.log('\nGespeicherte Anbieterwahl in alter Schreibweise:')
+console.log('\nGespeicherte Bezugsquelle aus alten Besuchen (bis 27.12.2026 im Kalender wählbar, ohne Wirkung):')
 speicher.clear()
-speicher.set(LISTEN_SCHLUESSEL, JSON.stringify({ v: 1, eingeschlossen: { providers: ['Rtl+', 'Amazon Prime (Kixi)', 'Netflix', '', 5], genres: ['Ard'] }, ausgeschlossen: { providers: ['Wow', 'Wow Fiction'] } }))
-const altWahl = listenfilterLesen()
-pruefe('Anbieter trägt die heutige Schreibweise', JSON.stringify(altWahl.providers) === '["RTL+","Amazon Prime (KIXI)","Netflix"]', altWahl.providers)
-pruefe('Auch ausgeschlossene Anbieter; „Wow Fiction“ bleibt', JSON.stringify(altWahl.excluded.providers) === '["WOW","Wow Fiction"]', altWahl.excluded.providers)
-pruefe('Andere Listen bleiben unberührt', JSON.stringify(altWahl.genres) === '["Ard"]', altWahl.genres)
+speicher.set(LISTEN_SCHLUESSEL, JSON.stringify({ v: 1, eingeschlossen: { providers: ['Apple TV', 'RTL+'], genres: ['Drama'] }, ausgeschlossen: { providers: ['WOW'], fsk: [18] } }))
+const altWahl = besuch().filters
+pruefe('sie zählt nicht mehr mit, auch nicht als Ausschluss', altWahl.providers.length === 0 && altWahl.excluded.providers.length === 0 && activeFilterCount(altWahl) === 2, [altWahl.providers, altWahl.excluded.providers, activeFilterCount(altWahl)])
+pruefe('Andere Listen bleiben unberührt', JSON.stringify([altWahl.genres, altWahl.excluded.fsk]) === '[["Drama"],[18]]', altWahl)
+besuch().navigate({ filters: { ...altWahl, genres: ['Action'] } })
+pruefe('die nächste Wahl räumt sie aus dem Gerät', !speicher.get(LISTEN_SCHLUESSEL)!.includes('Apple TV') && besuch().filters.genres.join() === 'Action', speicher.get(LISTEN_SCHLUESSEL))
 
 console.log('\nGesperrter Speicher:')
 Object.defineProperty(globalThis, 'localStorage', {

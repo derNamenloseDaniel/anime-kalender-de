@@ -585,27 +585,27 @@
     ]
   },
   {
-    "name": "web/src/lib/filters.ts:330 Argumente getauscht passtAmTermin",
+    "name": "web/src/lib/filters.ts:395 Argumente getauscht passtAmTermin",
     "aenderungen": [
       {
         "datei": "web/src/lib/filters.ts",
-        "suche": "passtAmTermin(release.platform, release.releaseType, f)",
-        "ersetze": "passtAmTermin(release.releaseType, release.platform, f)",
-        "zeile": 330
+        "suche": "passtAmTermin(e.platform, e.releaseType, f)",
+        "ersetze": "passtAmTermin(e.releaseType, e.platform, f)",
+        "zeile": 395
       }
     ],
     "tests": [
-      "node node_modules/tsx/dist/cli.mjs pipeline/check-push-filter.ts"
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-kalenderfilter-wirken.ts"
     ]
   },
   {
-    "name": "web/src/lib/filters.ts:508 Argumente getauscht tvSichtbar",
+    "name": "web/src/lib/filters.ts:514 Argumente getauscht tvSichtbar",
     "aenderungen": [
       {
         "datei": "web/src/lib/filters.ts",
         "suche": "tvSichtbar(e.platform, tvPremiere(e, data), tvAus)",
         "ersetze": "tvSichtbar(tvPremiere(e, data), e.platform, tvAus)",
-        "zeile": 508
+        "zeile": 514
       }
     ],
     "tests": [
@@ -613,13 +613,13 @@
     ]
   },
   {
-    "name": "web/src/lib/filters.ts:508 Argumente getauscht tvPremiere",
+    "name": "web/src/lib/filters.ts:514 Argumente getauscht tvPremiere",
     "aenderungen": [
       {
         "datei": "web/src/lib/filters.ts",
         "suche": "tvPremiere(e, data)",
         "ersetze": "tvPremiere(data, e)",
-        "zeile": 508
+        "zeile": 514
       }
     ],
     "tests": [

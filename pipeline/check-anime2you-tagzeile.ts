@@ -132,6 +132,7 @@ try {
   gleich('Prüfung: nennt die offenen Zeilen mit Artikelnummer, Altbestand nur als Zahl', laufe([eintrag({}), eintrag({ sender: 'RTL ZWEI', schedule: { time: '07:30' } }), eintrag({ schedule: { time: '11:00' }, sources: ['https://example.org/'] })]).split('\n'), [
     '0',
     'TV-Zeilen ohne Tag: 3 offen, 1 im Altbestand (gelesen bis 2026-12-27, nicht erneut gemeldet)',
+    'TV-Serien mit Sendetakt ohne Eintrag: 0 offen',
     '  ⚠ WARNUNG TV-Zeile ohne Tag (Artikel lesen, Termin von Hand nachtragen): 3: 900001 „Fehlt A“ (ProSieben MAXX 07:30), 900001 „Fehlt B“ (ProSieben MAXX 11:00), 900001 „Erster neuer Tag“ (ProSieben MAXX 07:30)',
     'VERSTÖSSE: 0',
   ])

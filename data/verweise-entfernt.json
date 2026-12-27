@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-27T03:44:49.378Z",
+  "stand": "2026-12-27T06:40:17.552Z",
   "verweise": [
     {
       "titleId": 99629,
@@ -6424,17 +6424,6 @@
       "geprueftAm": null,
       "entferntAm": "2026-12-27",
       "letzterWeg": false
-    },
-    {
-      "titleId": 103631,
-      "titel": "Trinity Seven: Heavens Library & Crimson Lord",
-      "plattform": "primevideo",
-      "url": "https://www.amazon.de/gp/video/detail/B0HFKQ7R7T",
-      "seriesId": null,
-      "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
-      "geprueftAm": null,
-      "entferntAm": "2026-12-27",
-      "letzterWeg": true
     },
     {
       "titleId": 103223,

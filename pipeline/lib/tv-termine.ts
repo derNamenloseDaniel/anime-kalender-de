@@ -394,7 +394,8 @@ const nurEinTag = (r: Release): boolean => r.releaseType === 'weekly' && r.sched
 /** Die Sendungen ohne die Tage, die ein Ein-Tages-Handtermin belegt. */
 function ohneHandTage(sendungen: TvSendung[], vorhanden: Release[]): TvSendung[] {
   const schluessel = (titleId: number, sender: string | undefined, tag: string) => `${titleId}|${(sender ?? '').toLowerCase()}|${tag}`
-  const tage = new Set(vorhanden.filter((r) => r.platform === 'tv' && nurEinTag(r)).map((r) => schluessel(r.titleId, r.sender, r.schedule.firstEpisodeDate)))
+  /* Ohne Sender (Stream, Disc) trifft der Schlüssel keine Sendung. */
+  const tage = new Set(vorhanden.filter(nurEinTag).map((r) => schluessel(r.titleId, r.sender, r.schedule.firstEpisodeDate)))
   return tage.size ? sendungen.filter((s) => !tage.has(schluessel(s.titleId, s.sender, berlinTag(s.start)))) : sendungen
 }
 

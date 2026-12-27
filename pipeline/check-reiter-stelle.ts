@@ -479,6 +479,30 @@ console.log('\nVerdrahtung: AppInhalt')
   await s.ende()
 }
 
+console.log('\nNews: „Ältere anzeigen“ bleibt aufgeklappt')
+{
+  /* Eine Meldung aus 2020: Es gibt an jedem Tag Älteres, und der Knopf nennt den Tag, bis zu dem die Liste schon reicht. */
+  const alt = [{ titelId: 900_001, titel: 'Titel', am: '2020-01-01', meldungen: [{ art: 'neu', titelId: 900_001, titel: 'Titel', am: '2020-01-01', datum: '2020-01-01', platform: 'netflix', quelle: 'https://example.org' }] }]
+  Object.assign(globalThis, { fetch: async (adresse: string) => ({ ok: true, status: 200, json: async () => (String(adresse).includes('news') ? alt : []) }) })
+  const { NewsView } = await import('../web/src/components/NewsView.tsx')
+  const data = { meta: {}, titles: [], releases: [], events: [], titleById: new Map([[900_001, { id: 900_001, titleDe: 'Titel', genres: [], keywords: [] }]]), releasesByTitle: new Map() } as never
+  const knopf = () => (dom.wurzel as MiniKnoten).finde((k) => k.localName === 'button' && (k.getAttribute('class') ?? '').includes('mt-1 w-full')).at(-1)
+  const oeffneNews = async () => {
+    const wurzel = createRoot(dom.wurzel as unknown as Element)
+    await act(async () => wurzel.render(h(NewsView, { data, oeffne: () => undefined })))
+    await act(async () => void (await new Promise((f) => setTimeout(f, 20))))
+    return wurzel
+  }
+  let wurzel = await oeffneNews()
+  const zuerst = knopf()?.textContent
+  await act(async () => klicke(dom.wurzel as MiniKnoten, knopf()!))
+  const danach = knopf()?.textContent
+  await act(async () => wurzel.unmount())
+  wurzel = await oeffneNews()
+  pruefe('nach dem Reiterwechsel reicht die Liste so weit zurück wie vorher', !!zuerst && zuerst !== danach && knopf()?.textContent === danach, [zuerst, danach, knopf()?.textContent])
+  await act(async () => wurzel.unmount())
+}
+
 console.log('\nGemerkte Zahl')
 {
   let mehr: (n: number) => void = () => undefined

@@ -73,7 +73,16 @@ gleich('nicht eindeutig: zweiter Tag, „morgen“, gar keiner, Tag nur unter de
   ohne(ohneKopf('Schon morgen geht es los.'), 'Anime an Silvester'),
   ohne(ohneKopf()),
   ohne(`${ohneKopf()}\nStand 3. Januar`),
-], Array(4).fill('ohne'))
+  ohne(`${ohneKopf()}\nStand 3. Januar\nMehr zum Thema.`),
+  ohne(ohneKopf('Die Serie läuft täglich.'), 'Anime an Silvester'),
+], Array(6).fill('ohne'))
+
+/* Block ohne kompakte Liste: nur die Datumszeile unmittelbar darüber. */
+const nurBlock = (...davor: string[]): string => ['ProSieben MAXX', ...davor, block(KIKI, 'Hinweis: neu')].join('\n')
+gleich('Block ohne Liste: Datumszeile direkt darüber, sonst keiner', [ohne(nurBlock('Am 31. Dezember:')), ohne(nurBlock('Am 31. Dezember:', 'Ein Satz dazwischen.'))], ['2026-12-31', 'ohne'])
+gleich('gleiche Uhrzeit zweier Zeilen ist kein Sprung über Mitternacht', ohne(liste('Am 31. Dezember:', ['07:30 Uhr: »Anderes«', KIKI])), '2026-12-31')
+const einstellig = liste('Am 31. Dezember:', ['7:30 Uhr: »Kikis kleiner Lieferservice«'])
+gleich('einstellige Stunde im Artikel', tagDerProgrammzeile({ zitat: '7:30 Uhr: »Kikis kleiner Lieferservice«', uhrzeit: '07:30' }, { text: einstellig, veroeffentlicht: '2026-12-02' }), '2026-12-31')
 
 gleich('die Meldungszeile „… um 17:55 Uhr“ ist kein zweiter Tag', ohne(ohneKopf('2. Dezember 2026 um 17:55 Uhr'), 'Anime an Silvester'), '2026-12-31')
 gleich('Kopf mit Wochentag, aber ohne Datum: kein Tag von anderswo', ohne(liste('Am Freitag:'), 'Anime an Silvester'), 'ohne')
@@ -109,7 +118,7 @@ const vorschlaege = [
   zeile('Pause', { art: 'pause' }),
   zeile('Stream', { plattform: 'joyn' }),
 ]
-const eintrag = (mehr: Record<string, unknown>) => ({ platform: 'tv', sender: 'ProSieben Maxx', schedule: { time: '09:00' }, sources: [url.slice(0, -1)], ...mehr })
+const eintrag = (mehr: Record<string, unknown>) => ({ platform: 'tv', sender: 'Pro-Sieben Maxx', schedule: { time: '09:00' }, sources: [url.slice(0, -1)], ...mehr })
 const wurzel = mkdtempSync(join(tmpdir(), 'tv-ohne-tag-'))
 function laufe(releases: unknown[]): string {
   for (const [pfad, inhalt] of [[join('data', 'proposals', 'anime2you-extraktion.json'), { gelesen: {}, vorschlaege }], [join('public', 'data', 'releases.json'), releases]] as const) {

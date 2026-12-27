@@ -1,4 +1,5 @@
 import { KEYWORD_DE } from '@shared/mappings-keywords.ts'
+import { TEXTE_TAFELN } from './i18n-spaet-tafeln.ts'
 import { registriereSchlagworte, registriereSpaeteTexte } from './i18n-spaet-ablage.ts'
 import { TEXTE_ANTWORT } from './i18n-antwort.ts'
 
@@ -8,6 +9,7 @@ import { TEXTE_ANTWORT } from './i18n-antwort.ts'
  * Code außerhalb von web/src wörtlich nutzt, bleiben in `i18n.tsx`.
  */
 export const TEXTE_SPAET = {
+  ...TEXTE_TAFELN,
   ...TEXTE_ANTWORT,
   'antwort.zurueckUngemessen': 'Laut {quelle} wieder auf Deutsch — noch nicht bestätigt',
   'antwort.teilweiseOhneZahl': 'Teilweise auf Deutsch — die Synchro wurde abgebrochen',

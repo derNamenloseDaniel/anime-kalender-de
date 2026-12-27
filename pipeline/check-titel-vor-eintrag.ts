@@ -6,7 +6,7 @@
  */
 import { EMPTY_FILTERS } from '../web/src/lib/filters.ts'
 import { schreiber, setzeTabTitelQuelle, type AppRoute, type Umgebung } from '../web/src/lib/router.ts'
-import { GRUNDTITEL, tabTitelFuerId } from '../web/src/components/detail/titelwechsel.ts'
+import { GRUNDTITEL, tabTitelFuerId } from '../web/src/lib/tab-titel.ts'
 import type { Title } from '../shared/types.ts'
 
 let verletzt = 0

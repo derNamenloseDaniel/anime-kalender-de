@@ -9,7 +9,7 @@ import { ansichtLage, ansichtStartFuer, ladeAnsichtStart, listeBrauchtVoll, mitP
 import { istVorgabe } from './datenbank-kopf-start.ts'
 import { ecchiZeigen } from './ecchi.ts'
 import { setzeTabTitelQuelle, type AppRoute } from './router.ts'
-import { tabTitelFuerId } from '../components/detail/titelwechsel.ts'
+import { tabTitelFuerId } from './tab-titel.ts'
 import { nachladeVorwaermen } from './nachlade-vorwaermen.ts'
 import { brauchtNurMeta, metaDataset } from './routen-daten.ts'
 import { holeTitelStart, meldeVoll, titelLage, titelNachladen, titelStartMoeglich, type Riegel, type TitelStart } from './titel-start.ts'

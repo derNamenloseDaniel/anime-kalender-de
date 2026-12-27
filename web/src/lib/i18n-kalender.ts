@@ -2,17 +2,7 @@
  * Texte der Poster-Gestaltung (26.09.2026): Kopfleiste, Abo-Menü, Kalenderkopf, Filterfeld, Woche
  * und Monat. Eigene Datei, weil `i18n.tsx` über 800 Zeilen liegt; `TEXTE` dort nimmt sie auf.
  */
-/* Die Texte des Sprecher-Filters reisen mit: `i18n.tsx` ist über der Dateigrenze und wächst nicht mehr. */
-import { TEXTE_SPRECHER } from './i18n-sprecher.ts'
-import { TEXTE_HERKUNFT } from './i18n-herkunft.ts'
-import { TEXTE_FILTER } from './i18n-filter.ts'
-import { TEXTE_ZEILEN } from './i18n-zeilen.ts'
-
 export const TEXTE_KALENDER = {
-  ...TEXTE_SPRECHER,
-  ...TEXTE_HERKUNFT,
-  ...TEXTE_FILTER,
-  ...TEXTE_ZEILEN,
   // Fortsetzung mit eigenem Titel in der Reihenliste, keine Staffel.
   'detail.gruppeEigene': 'Eigene Serien',
   // Neuverfilmung einer Serie der Reihe samt ihren Fortsetzungen; zählt für sich (Yaiba 2025).

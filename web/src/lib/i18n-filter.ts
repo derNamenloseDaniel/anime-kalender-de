@@ -1,4 +1,4 @@
-/** Texte der Filtergruppen „Film / Serie“ und „Wertung“ (`components/filter/`); `TEXTE_KALENDER` nimmt sie auf. */
+/** Texte der Filtergruppen „Film / Serie“ und „Wertung“ (`components/filter/`); `i18n-spaet-tafeln.ts` nimmt sie auf. */
 export const TEXTE_FILTER = {
   'filter.filmSerie': 'Film / Serie',
   'filter.serie': 'Serie',

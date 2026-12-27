@@ -9,7 +9,8 @@ import ts from 'typescript'
 import type { FranchiseMember, Title } from '../shared/types.ts'
 import { useLang } from '../web/src/lib/i18n.tsx'
 import { ReihenCover } from '../web/src/components/detail/reihen-cover.tsx'
-import { GRUNDTITEL, tabTitel, useTitelwechsel } from '../web/src/components/detail/titelwechsel.ts'
+import { useTitelwechsel } from '../web/src/components/detail/titelwechsel.ts'
+import { GRUNDTITEL, tabTitel } from '../web/src/lib/tab-titel.ts'
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean, gefunden?: unknown): void {

@@ -1,4 +1,4 @@
-/** Texte des Herkunftsfilters (`components/filter/herkunft-gruppe.tsx`); `TEXTE` in `i18n.tsx` nimmt sie über `i18n-kalender.ts` auf. */
+/** Texte des Herkunftsfilters (`components/filter/herkunft-gruppe.tsx`); `i18n-spaet-tafeln.ts` nimmt sie auf. */
 export const TEXTE_HERKUNFT = {
   'filter.herkunft': 'Herkunft',
   'filter.herkunft.JP': 'Japan',

@@ -1,21 +1,12 @@
 import { useEffect, useMemo, useRef } from 'react'
 import type { Title } from '@shared/types.ts'
-import { anzeigeName } from '@shared/titles.ts'
-import { seitenTitel } from '@shared/seiten-titel.ts'
 import { useTeilenAdresse } from './teilen-adresse.ts'
 import { PANEL_KENNUNG } from './reihen-spur-regeln.ts'
 import { titelMitTerminBereichen } from './stream-bereiche.ts'
 import type { Dataset } from '../../lib/data.ts'
+import { GRUNDTITEL, tabTitel } from '../../lib/tab-titel.ts'
 
-/** Tab-Titel der Ansicht ohne offenes Panel; gleicht `<title>` in `web/index.html` (Test in `pipeline/check-titelwechsel.ts`). */
-export const GRUNDTITEL = 'Deutscher Anime-Kalender: Anime mit deutscher Synchro'
-
-/** Tab-Titel eines offenen Titels, im Format der Teilseite; „Termine“ nur, wo der Titel welche hat. */
-export function tabTitel(title: Title, mitTermin: boolean): string {
-  return seitenTitel(anzeigeName(title), title, mitTermin)
-}
-
-/** Der Titel, wie das Panel ihn zeigt (Bereiche eingerechnet), und ob er Termine hat — eine Rechnung für Panel und Tab-Titel. */
+/** Der Titel, wie das Panel ihn zeigt (Bereiche eingerechnet), und ob er Termine hat — der Tab-Titel vor dem Panel steht in `lib/tab-titel.ts`. */
 export function panelTitel(data: Pick<Dataset, 'titleById' | 'releasesByTitle'>, id: number): { title: Title | undefined; mitTermin: boolean } {
   const releases = data.releasesByTitle.get(id) ?? []
   return { title: titelMitTerminBereichen(data.titleById.get(id), releases), mitTermin: releases.length > 0 }
@@ -29,12 +20,6 @@ export function usePanelTitel(data: Pick<Dataset, 'titleById' | 'releasesByTitle
   const roh = data.titleById.get(id)
   // eslint-disable-next-line react-hooks/exhaustive-deps -- `roh` ist der Auslöser, kein Eingabewert
   return useMemo(() => panelTitel(data, id), [roh, data, id])
-}
-
-/** Tab-Titel zu einer Kennung, wie das Panel ihn setzt; ohne Titel in den Daten nichts. */
-export function tabTitelFuerId(data: Pick<Dataset, 'titleById' | 'releasesByTitle'>, id: number): string | undefined {
-  const { title, mitTermin } = panelTitel(data, id)
-  return title ? tabTitel(title, mitTermin) : undefined
 }
 
 /**

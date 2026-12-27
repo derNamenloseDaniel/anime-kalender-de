@@ -29,7 +29,7 @@ const S2 = `${AKIBA}26pol058-infinite-stratos-season-2-komplette-staffel-softbox
 const a = (url: string, text: string): string => `<a target="_blank" rel="noopener nofollow sponsored" href="${url}">${text}</a>`
 const tr = (link: string, zusatz: string, tag: string): string => `<tr> <td>${link} <small>(${zusatz})</small></td> <td>${tag}</td> <td>Blu-ray</td> </tr>`
 const JPC = 'https://partner.jpc.de/go.cgi?pid=434&#038;wmid=cc&#038;cpid=1&#038;target=https%3A%2F%2Fjpc.de%2Fx'
-const tabelle = `<html><nav>${a(`${AKIBA}fremd`, 'Werbung')}</nav><article><p>${a('https://akibapassshop.de/?ref=ANIME2YOU', 'AKIBA PASS SHOP')}</p><table>${tr(a(`${S1}?ref=ANIME2YOU`, 'Infinite Stratos – Staffel 1'), 'Komplettbox', '29.01.')}${tr(a(`${S2}?ref=ANIME2YOU`, 'Infinite Stratos – Staffel 2'), 'Komplettbox', '29.01.')}${tr(a(JPC, 'Arte'), 'Komplettbox', '29.01.')}</table></article></html>`
+const tabelle = `<html><nav>${a(`${AKIBA}fremd`, 'Werbung')}</nav><article><p>${a('https://akibapassshop.de/?ref=ANIME2YOU', 'AKIBA PASS SHOP')}</p><table>${tr(a(`${S1}?ref=ANIME2YOU`, 'Infinite Stratos – Staffel 1'), 'Komplettbox', '29.01.')}${tr(a(`${S2}?ref=ANIME2YOU`, 'Infinite Stratos – Staffel 2'), 'Komplettbox', '29.01.')}${tr(a(JPC, 'Arte'), 'Komplettbox', '29.01.')}</table></article><table>${tr(a(`${AKIBA}fremd`, 'Werbung'), 'Komplettbox', '29.01.')}</table></html>`
 const einzeln = (...punkte: string[]): string => `<article><p>Text</p><ul>${punkte.map((p) => `<li>${p}</li>`).join('')}</ul></article>`
 
 console.log('\nProduktseite')
@@ -122,6 +122,8 @@ function bau(vorschlaege: GespeicherterVorschlag[], vorhanden: Release[] = [], o
 const mit = bau([lesung('Infinite Stratos', ZWEI, { kauf: S2 })])
 gleich('mit Link: der Termin trägt die Produktseite, die Wache bleibt grün', mit, { releases: [`auto-a2y-18247-disc-2027-01-29 ${S2}`], liste: [], warnungen: 0, rot: [] })
 const stream = disc('auto-900001-netflix', 900001, { platform: 'netflix', releaseType: 'weekly', sources: ['https://x/'] })
+const EINS = ZWEI.replace('Staffel 2', 'Staffel 1')
+gleich('zwei Staffeln aus einem Artikel: jeder Termin trägt seine eigene Produktseite', bau([lesung('Infinite Stratos', EINS, { kauf: S1 }), lesung('Infinite Stratos', ZWEI, { kauf: S2 })]).releases, [`auto-a2y-9041-disc-2027-01-29 ${S1}`, `auto-a2y-18247-disc-2027-01-29 ${S2}`])
 const ohne = bau([lesung('Virgin Road', 'Virgin Road – Vol. 2 29.01. Blu-ray')], [stream])
 gleich('ohne Link: nur der Disc-Termin fehlt, die übrigen Termine des Titels bleiben, die Wache bleibt grün', [ohne.releases, ohne.rot, ohne.warnungen], [['auto-900001-netflix -'], [], 1])
 gleich('ohne Link: der Termin steht mit Grund, Tag und Artikel in der Liste', ohne.liste.map((e) => [e.titel, e.tag, e.artikel, e.anbieter, e.grund!.split(':')[0]]), [['Virgin Road – Vol. 2', '2027-01-29', QUELLE, ['disc'], 'ohneKaufweg']])

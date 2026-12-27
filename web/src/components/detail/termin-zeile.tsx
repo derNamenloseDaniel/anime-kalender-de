@@ -191,9 +191,10 @@ export function TerminZeile({ release, titel, today, tvText, deutsch }: {
   const ab = terminAbBlase(release, tvText, today, t, Boolean(deutsch))
   const laut = release.gemeldet ? `${t('kal.laut', { quelle: release.gemeldet })}. ${t('kal.nichtBestaetigt')}` : ''
   const offen = release.sprache === 'offen' && !deutsch ? t('kal.synchroOffen') : ''
-  const text = [offen, zweite, deutsch?.folgen || fortschrittVon(release, t), ab ? '' : terminTeil(release, tvText, today, t), laut].filter(Boolean).join(' · ')
+  const teil = ab ? '' : terminTeil(release, tvText, today, t)
+  const text = [offen, zweite, deutsch?.folgen || fortschrittVon(release, t), teil, laut].filter(Boolean).join(' · ')
   const name = terminName(release, titel, t, zeigtPremiere(release, tvText?.premiere))
-  if (tv) return <TvKarte release={release} name={name} farbe={farbeVon(release)} today={today} tv={tvText} dazu={[offen, zweite, tvText ? '' : terminTeil(release, tvText, today, t), laut].filter(Boolean).join(' · ')} />
+  if (tv) return <TvKarte release={release} name={name} farbe={farbeVon(release)} today={today} tv={tvText} dazu={[offen, zweite, tvText ? '' : teil, laut].filter(Boolean).join(' · ')} />
   return (
     <Pille
       name={name}

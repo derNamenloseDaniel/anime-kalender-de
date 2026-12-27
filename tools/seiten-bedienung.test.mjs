@@ -14,7 +14,7 @@ import { ausgenommen, pruefeLayout } from './seiten-bedienung/layout.mjs'
 import { browserPfad, laden, neueSeite, starteBrowser } from './seiten-bedienung/seite.mjs'
 import { gruppen, mitTvTermin, waehle } from './seiten-bedienung/titel.mjs'
 import { ansichtVon, icsTage, pruefeKalenderZeichen } from './seiten-bedienung/verhalten.mjs'
-import { abarbeiten, bericht, ergebnisDatei, nenne, reihenfolge, sammler, tvAuftraege, zeitAus } from './seiten-bedienung.mjs'
+import { abarbeiten, bericht, ergebnisDatei, nenne, reihenfolge, sammler, tagesliste, tvAuftraege, zeitAus } from './seiten-bedienung.mjs'
 
 const reine = () => {
   const zeilen = Array.from({ length: 9 }, (_, n) => ({ n, art: 'karte' }))
@@ -60,6 +60,12 @@ const tvTitel = () => {
   assert.deepEqual(liste.map((a) => `${a.ansicht} ${a.breite}`), ['Titelpanel 320', 'Titelpanel 390', 'Titelpanel 1280', 'Titelpanel 320', 'Titelpanel 390', 'Titelpanel 1280'])
   assert.equal(tvAuftraege({}, sammler(), [{ id: 5, gruppe: 'tv' }], 'Titelpanel').length, 3)
   assert.equal(tvAuftraege({}, sammler(), [{ id: 5, gruppe: 'tv' }], 'Woche').length, 0)
+  /* Zwei Tage, zwei Scheiben: vorn stehen immer die TV-Karten, dahinter fehlt nichts. */
+  for (const heute of ['2026-12-27', '2026-12-28']) {
+    const tag = tagesliste({ heute, erledigt: {} }, sammler(), [{ id: 1, gruppe: 'film' }], [{ id: 5, gruppe: 'tv' }], 'Titelpanel')
+    assert.deepEqual(tag.map((a) => a.breite).slice(0, 3), [320, 390, 1280])
+    assert.equal(tag.length, 3 + 2 + 2)
+  }
 }
 
 const berichtOhneDoppel = () => {

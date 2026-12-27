@@ -213,6 +213,11 @@ export function auftraege(umfeld, ergebnis, titel, nur) {
   return liste
 }
 
+/** Die Aufträge eines Laufs: zuerst jeden Tag die TV-Karten, dann die Scheibe des Tages und der Rest. */
+export function tagesliste(umfeld, ergebnis, titel, tvTitel, nur) {
+  return [...tvAuftraege(umfeld, ergebnis, tvTitel, nur), ...reihenfolge(auftraege(umfeld, ergebnis, titel, nur), umfeld.heute)]
+}
+
 export function bericht(ergebnis) {
   const rang = ['ohne Wirkung', 'nicht klickbar', 'Konsole', 'Merken', 'Verpasst', 'Zurück', 'Escape', 'Fokus', 'Kalender-Zeichen', 'Überstand', 'aus der Pille', 'verdeckt', 'Tippziel', 'Werkzeug']
   const funde = [...ergebnis.funde.values()].sort((a, b) => rang.indexOf(a.art) - rang.indexOf(b.art) || b.wo.size - a.wo.size)
@@ -238,7 +243,7 @@ async function main() {
   const umfeld = { browser, dist, heute, ende: start + BUDGET_MS, offen: [], erledigt: {}, merkliste: { favorites: JSON.stringify(titel.slice(0, 12).map((t) => t.id)) } }
   const ergebnis = sammler()
   const nur = argument('--nur', '')
-  const liste = [...tvAuftraege(umfeld, ergebnis, tvTitelAus(dist, heute), nur), ...reihenfolge(auftraege(umfeld, ergebnis, titel, nur), heute)]
+  const liste = tagesliste(umfeld, ergebnis, titel, tvTitelAus(dist, heute), nur)
   const ausgelassen = await abarbeiten(liste, umfeld.ende, ergebnis)
   if (!nur) ergebnis.melde('Verpasst', 390, await pruefeVerpasstGleich(browser, dist, titel.map((t) => t.id)))
   await browser.close()

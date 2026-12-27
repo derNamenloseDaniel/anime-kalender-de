@@ -20,7 +20,7 @@ import { faelligeTermine } from '../pipeline/lib/faellige-termine.ts'
 import { todayIso } from '../shared/time.ts'
 import { istErweitert } from './pruef-schaltung.mjs'
 
-export { brauchtUrteil, wartet } from './offen-erschienen.mjs'
+export { brauchtUrteil, restStaffelWartet, wartet } from './offen-erschienen.mjs'
 
 const WURZEL = resolve(import.meta.dirname, '..')
 const zwischen = new Map()

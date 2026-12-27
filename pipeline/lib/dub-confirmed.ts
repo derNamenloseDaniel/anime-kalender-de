@@ -86,6 +86,11 @@ export interface DubCheck {
    */
   staffeln?: CartoonStaffel[]
   /**
+   * Nur Cartoons bei Disney+: die Staffeln, zu denen die Meldung Folgen gemessen hat (`lib/cartoon-je-staffel.ts`, vom Lauf gesetzt). Ein Durchgang
+   * liest alle Staffeln der Seite; was hier fehlt, führte Disney+ an diesem Tag nicht (Leser: `restStaffelWartet` in `tools/offen-erschienen.mjs`).
+   */
+  staffelnGemessen?: number[]
+  /**
    * Der Titel steht **bewusst** nicht in unserem Bestand.
    *
    * Ein Beleg ohne Titel ist normalerweise ein Fehler — eine falsche Kennung

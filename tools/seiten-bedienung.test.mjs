@@ -12,9 +12,9 @@ import { browserDa } from './browser-weiche.mjs'
 import { auswahl, bedieneAnsicht, linkUrteil } from './seiten-bedienung/bedienen.mjs'
 import { ausgenommen, pruefeLayout } from './seiten-bedienung/layout.mjs'
 import { browserPfad, laden, neueSeite, starteBrowser } from './seiten-bedienung/seite.mjs'
-import { gruppen, waehle } from './seiten-bedienung/titel.mjs'
+import { gruppen, mitTvTermin, waehle } from './seiten-bedienung/titel.mjs'
 import { ansichtVon, icsTage, pruefeKalenderZeichen } from './seiten-bedienung/verhalten.mjs'
-import { abarbeiten, bericht, ergebnisDatei, nenne, reihenfolge, sammler, zeitAus } from './seiten-bedienung.mjs'
+import { abarbeiten, bericht, ergebnisDatei, nenne, reihenfolge, sammler, tagesliste, tvAuftraege, zeitAus } from './seiten-bedienung.mjs'
 
 const reine = () => {
   const zeilen = Array.from({ length: 9 }, (_, n) => ({ n, art: 'karte' }))
@@ -48,6 +48,24 @@ const titelGruppen = () => {
   const gewaehlt = waehle({ a: viele, b: viele.slice(0, 3) }, 40)
   assert.equal(gewaehlt.length, 40)
   assert.equal(new Set(gewaehlt.map((t) => t.id)).size, 40)
+}
+
+/* Jeden Tag, vor der Scheibe: Titel mit TV-Termin nach heute, der nächste zuerst, je Titel einmal. */
+const tvTitel = () => {
+  const e = (titleId, date, platform = 'tv') => ({ titleId, date, platform })
+  const termine = [e(7, '2027-01-08'), e(5, '2027-01-15'), e(5, '2027-01-03'), e(8, '2026-12-27'), e(9, '2027-01-02', 'netflix')]
+  assert.deepEqual(mitTvTermin(termine, '2026-12-27'), [{ id: 5, gruppe: 'tv' }, { id: 7, gruppe: 'tv' }])
+  assert.deepEqual(mitTvTermin(termine, '2026-12-27', 1).map((t) => t.id), [5])
+  const liste = tvAuftraege({}, sammler(), [{ id: 5, gruppe: 'tv' }, { id: 7, gruppe: 'tv' }], '')
+  assert.deepEqual(liste.map((a) => `${a.ansicht} ${a.breite}`), ['Titelpanel 320', 'Titelpanel 390', 'Titelpanel 1280', 'Titelpanel 320', 'Titelpanel 390', 'Titelpanel 1280'])
+  assert.equal(tvAuftraege({}, sammler(), [{ id: 5, gruppe: 'tv' }], 'Titelpanel').length, 3)
+  assert.equal(tvAuftraege({}, sammler(), [{ id: 5, gruppe: 'tv' }], 'Woche').length, 0)
+  /* Zwei Tage, zwei Scheiben: vorn stehen immer die TV-Karten, dahinter fehlt nichts. */
+  for (const heute of ['2026-12-27', '2026-12-28']) {
+    const tag = tagesliste({ heute, erledigt: {} }, sammler(), [{ id: 1, gruppe: 'film' }], [{ id: 5, gruppe: 'tv' }], 'Titelpanel')
+    assert.deepEqual(tag.map((a) => a.breite).slice(0, 3), [320, 390, 1280])
+    assert.equal(tag.length, 3 + 2 + 2)
+  }
 }
 
 const berichtOhneDoppel = () => {
@@ -93,6 +111,33 @@ const KULISSE = `<!doctype html><html lang="de"><meta name="viewport" content="w
 <div style="width:700px;height:10px;background:red">Balken</div>
 <div style="position:relative;width:120px;height:60px"><button class="c" id="unten">Unten</button><div style="position:absolute;inset:0"><button style="width:120px;height:60px" onclick="this.after('o')">Oben</button></div></div>
 </body></html>`
+
+/* Links die TV-Pille vor dem 27.12.2026 (halbe Breite, Knöpfe daneben), rechts dieselbe über die ganze Breite; der Eckknopf hängt mit Absicht über. */
+const PILLEN = `<!doctype html><html lang="de"><meta name="viewport" content="width=device-width"><body style="margin:0"><style>a,button{display:inline-block;flex-shrink:0;width:44px;height:44px;padding:0}</style>
+<div data-pille style="width:140px"><div style="display:flex"><a href="#a" style="width:120px">Halb live</a><button>Halb Kalender</button></div></div>
+<div data-pille style="width:300px"><div style="display:flex"><a href="#b" style="width:120px">Ganz live</a><button>Ganz Kalender</button></div></div>
+<div data-pille style="position:relative;width:140px;height:50px">Netflix<span style="position:absolute;right:-6px;bottom:-6px"><button>Eck Kalender</button></span></div>
+<div data-pille style="width:140px;height:20px"><button>Unten hinaus</button></div>
+</body></html>`
+
+async function pillen(browser, dist) {
+  writeFileSync(join(dist, 'pillen.html'), PILLEN)
+  const { kontext, seite } = await neueSeite(browser, { dist, breite: 390 })
+  await laden(seite, 'pillen.html')
+  const funde = (await pruefeLayout(seite, false)).filter((f) => f.art === 'aus der Pille').map((f) => f.text)
+  assert.deepEqual(funde, ['button „Halb Kalender“ ragt 24 px aus der Pille „Halb liveHalb Kalender“', 'button „Unten hinaus“ ragt 24 px aus der Pille „Unten hinaus“'])
+  await kontext.close()
+}
+
+/* Ein Titel mit TV-Termin, dessen Panel keine TV-Karte zeigt, ist ein Fund; mit Karte nicht. */
+async function tvKarteFehlt(browser, dist) {
+  for (const [karte, erwartet] of [['', 1], ['<div data-tv-karte="vorher">x</div>', 0]]) {
+    writeFileSync(join(dist, 'index.html'), `<!doctype html><div data-panel="titel">${karte}</div>`)
+    const ergebnis = sammler()
+    for (const a of tvAuftraege({ browser, dist }, ergebnis, [{ id: 7, gruppe: 'tv' }], '')) await a.lauf()
+    assert.equal([...ergebnis.funde.values()].filter((f) => /Titel 7: TV-Termin steht aus/.test(f.text)).length, erwartet)
+  }
+}
 
 /* Zwei Kalender-Knöpfe: eine Ladung je Knopf, keine nach dem letzten. */
 const KALENDER = `<!doctype html><div data-panel="titel"><button aria-label="In den Kalender: A">A</button><button aria-label="In den Kalender: B">B</button><button>Kalenderdatei (.ics)</button></div>
@@ -140,6 +185,8 @@ async function kulisse() {
     assert.match(je, /nicht klickbar button „Unten“/)
     assert.doesNotMatch(je, /Wirkt|Aus|„An“|Außen|Haken|input|„k“|Oben/)
     await kalender(browser, dist)
+    await pillen(browser, dist)
+    await tvKarteFehlt(browser, dist)
   } finally {
     await browser.close()
     rmSync(dist, { recursive: true, force: true })
@@ -148,6 +195,7 @@ async function kulisse() {
 
 reine()
 titelGruppen()
+tvTitel()
 berichtOhneDoppel()
 await rotation()
 await kulisse()

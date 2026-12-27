@@ -1,5 +1,5 @@
 /**
- * Layout-Prüfungen für `tools/seiten-bedienung.mjs`: Inhalt über dem Rand, verdeckte Knöpfe, zu kleine Tippziele (Messung der Bühne:
+ * Layout-Prüfungen für `tools/seiten-bedienung.mjs`: Inhalt über dem Rand, verdeckte Knöpfe, Knöpfe neben ihrer Pille, zu kleine Tippziele (Messung der Bühne:
  * `buehne-messung.mjs`). Die Funktionen mit `ImBrowser` laufen in der Seite und brauchen keine Außenwelt.
  */
 import { MIN_TIPPZIEL, tippzieleImRahmen } from '../buehne-messung.mjs'
@@ -55,6 +55,29 @@ export function verdecktImBrowser() {
 }
 
 /**
+ * Ragt ein Knopf oder Link aus seiner Pille (`data-pille`)? Black Fox, 27.12.2026: Livestream, Programm und Kalender standen bis 159 px neben der
+ * halb breiten TV-Pille; am Fensterrand (`ueberstandImBrowser`) fiel das nicht auf. Was `absolute` sitzt, hängt mit Absicht (Eckknopf, Fläche über der Pille).
+ */
+export function knopfAusPilleImBrowser() {
+  const kurz = (el) => (el.getAttribute('aria-label') || el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 30)
+  const haengt = (el, pille) => {
+    for (let k = el; k !== pille; k = k.parentElement) if (['absolute', 'fixed'].includes(getComputedStyle(k).position)) return true
+    return false
+  }
+  const funde = []
+  for (const pille of document.querySelectorAll('[data-pille]')) {
+    const p = pille.getBoundingClientRect()
+    if (!p.width) continue
+    for (const el of pille.querySelectorAll('a[href], button')) {
+      const r = el.getBoundingClientRect()
+      const ragt = Math.round(Math.max(r.right - p.right, p.left - r.left, r.bottom - p.bottom, p.top - r.top))
+      if (r.width && ragt > 1 && !haengt(el, pille)) funde.push(`${el.tagName.toLowerCase()} „${kurz(el)}“ ragt ${ragt} px aus der Pille „${kurz(pille)}“`)
+    }
+  }
+  return funde.slice(0, 8)
+}
+
+/**
  * Begründete Ausnahmen: 1×1 ist der unsichtbare Detail-Knopf einer Karte (die Karte ist das Ziel, wie in `buehne-messen.mjs`);
  * ein Tag im Monatsraster mit sieben Spalten kann auf 320 px nicht 44 px breit sein, ein Cover dort ist 38 px breit (beide ab 36×44);
  * Anbieter-Chips stehen 32 px auseinander, die erste Abo-Aktion hat unter 364 px nur 38 px frei; die Knöpfe auf den Karten
@@ -75,6 +98,7 @@ export async function pruefeLayout(seite, beruehrung) {
   await animationenFertig(seite)
   for (const t of await seite.evaluate(ueberstandImBrowser)) funde.push({ art: 'Überstand', text: t })
   for (const t of await seite.evaluate(verdecktImBrowser)) funde.push({ art: 'verdeckt', text: t })
+  for (const t of await seite.evaluate(knopfAusPilleImBrowser)) funde.push({ art: 'aus der Pille', text: t })
   if (beruehrung) {
     await seite.evaluate(() => { window.__akMitKlasse = true })
     for (const f of await seite.evaluate(tippzieleImRahmen, MIN_TIPPZIEL)) if (!ausgenommen(f)) funde.push({ art: 'Tippziel', text: `${f.schluessel} nur ${f.w}×${f.h} px`, gruppe: f.klasse })

@@ -1,0 +1,8 @@
+[
+  {"name":"Kontrolle (unmutiert)","aenderungen":[],"tests":["npx tsx pipeline/check-pruefung-stand-anbieter.ts"]},
+  {"name":"erledigt nur unter der eigenen Schreibweise","aenderungen":[{"datei":"worker/src/pruefung-stand-anbieter.ts","suche":"schreibweisen(url).some(","ersetze":"[url].some("}],"tests":["npx tsx pipeline/check-pruefung-stand-anbieter.ts"]},
+  {"name":"Staffeln nur unter der eigenen Schreibweise","aenderungen":[{"datei":"worker/src/pruefung-stand-anbieter.ts","suche":"schreibweisen(z.url).flatMap(","ersetze":"[z.url].flatMap("}],"tests":["npx tsx pipeline/check-pruefung-stand-anbieter.ts"]},
+  {"name":"dp in der Liste nicht erkannt","aenderungen":[{"datei":"worker/src/pruefung-stand-anbieter.ts","suche":"(?:dp|gp\\/video\\/detail)","ersetze":"(?:gp\\/video\\/detail)"}],"tests":["npx tsx pipeline/check-pruefung-stand-anbieter.ts"]},
+  {"name":"detail in der Liste nicht erkannt","aenderungen":[{"datei":"worker/src/pruefung-stand-anbieter.ts","suche":"(?:dp|gp\\/video\\/detail)","ersetze":"(?:dp)"}],"tests":["npx tsx pipeline/check-pruefung-stand-anbieter.ts"]},
+  {"name":"Wiedervorlage ohne Meldezeit erledigt","aenderungen":[{"datei":"worker/src/pruefung-stand-anbieter.ts","suche":"(zeiten?.get(url) ?? '') >= seit","ersetze":"true"}],"tests":["npx tsx pipeline/check-pruefung-stand-anbieter.ts"]}
+]

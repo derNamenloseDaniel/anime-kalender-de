@@ -54,6 +54,7 @@ const NICHT = [
   'im Player nicht gemessen',
   'Im ADN-Player noch nicht geprüft',
   'nicht im Player gemessen',
+  'Deutsch laut Titelseite, nicht im Player', // ohne Verb: nur die Regel „nicht … Player“ greift
   'im Player nie gehört',
   'im Player ungeprüft',
   'ohne Messung im Player',
